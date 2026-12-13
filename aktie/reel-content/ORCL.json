@@ -1,24 +1,58 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "ORCL",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-08-31",
   "hook": "Der Datenbank-Veteran baut jetzt *Rechenzentren* im Akkord.",
   "satz": "Ein Softwarekonzern, dessen Datenbanken und Firmenprogramme in vielen Großunternehmen laufen und der inzwischen Rechenleistung für KI vermietet.",
   "karte": "Datenbanken und KI-Cloud",
   "bausteine": [
-    { "icon": "box", "name": "Datenbanken" },
-    { "icon": "building", "name": "Firmensoftware" },
-    { "icon": "cloud", "name": "Cloud" }
+    {
+      "icon": "box",
+      "name": "Datenbanken"
+    },
+    {
+      "icon": "building",
+      "name": "Firmensoftware"
+    },
+    {
+      "icon": "cloud",
+      "name": "Cloud"
+    }
   ],
   "geldquellen": {
     "gj": 2026,
     "items": [
-      { "name": "Software", "icon": "key", "anteil": 36, "text": "Lizenzen und laufender Support für Datenbanken und Programme beim Kunden. 24,5 Mrd. $." },
-      { "name": "Cloud-Infrastruktur", "icon": "cloud", "anteil": 27, "text": "Kunden mieten Server, Speicher und KI-Rechenleistung in Oracle-Rechenzentren. 18,1 Mrd. $." },
-      { "name": "Cloud-Anwendungen", "icon": "building", "anteil": 24, "text": "Programme für Buchhaltung, Personal und Vertrieb im Abo aus der Cloud. 15,9 Mrd. $." },
-      { "name": "Dienstleistungen", "icon": "users", "anteil": 9, "text": "Beratung, Einführung und Schulung rund um die Oracle-Produkte. 5,7 Mrd. $." },
-      { "name": "Hardware", "icon": "chip", "anteil": 5, "text": "Eigene Server und Speichersysteme samt Wartung. 3,1 Mrd. $." }
+      {
+        "name": "Software",
+        "icon": "key",
+        "anteil": 36,
+        "text": "Lizenzen und laufender Support für Datenbanken und Programme beim Kunden. 24,5 Mrd. $."
+      },
+      {
+        "name": "Cloud-Infrastruktur",
+        "icon": "cloud",
+        "anteil": 27,
+        "text": "Kunden mieten Server, Speicher und KI-Rechenleistung in Oracle-Rechenzentren. 18,1 Mrd. $."
+      },
+      {
+        "name": "Cloud-Anwendungen",
+        "icon": "building",
+        "anteil": 24,
+        "text": "Programme für Buchhaltung, Personal und Vertrieb im Abo aus der Cloud. 15,9 Mrd. $."
+      },
+      {
+        "name": "Dienstleistungen",
+        "icon": "users",
+        "anteil": 9,
+        "text": "Beratung, Einführung und Schulung rund um die Oracle-Produkte. 5,7 Mrd. $."
+      },
+      {
+        "name": "Hardware",
+        "icon": "chip",
+        "anteil": 5,
+        "text": "Eigene Server und Speichersysteme samt Wartung. 3,1 Mrd. $."
+      }
     ]
   },
   "schaetzfrage": {
@@ -28,26 +62,148 @@
     "text": "55,7 Mrd. $ Investitionen bei 67,4 Mrd. $ Umsatz im Geschäftsjahr 2026 – rund 83 $ je 100 $ Umsatz."
   },
   "staerken": [
-    { "icon": "lock", "titel": "Tief verankert beim Kunden", "kurz": "Datenbanken tauscht man nicht einfach.", "text": "Auf Oracle-Datenbanken laufen in vielen Konzernen zentrale Abläufe. Ein Wechsel ist aufwendig, deshalb zahlen Kunden über Jahre für Support." },
-    { "icon": "cal", "titel": "Riesiger Auftragsbestand", "kurz": "664 Mrd. $ zugesagte Verträge.", "text": "Die noch zu erfüllenden Vertragsverpflichtungen stiegen bis 31.08.2026 auf 664 Mrd. $, fast das Zehnfache des Jahresumsatzes. Rund 13 % davon sollen in zwölf Monaten Umsatz werden." },
-    { "icon": "up", "titel": "Cloud wächst schnell", "kurz": "Cloud-Umsatz plus 62 % im Quartal.", "text": "Im Quartal bis 31.08.2026 stieg der Cloud-Umsatz um 62 % auf 11,6 Mrd. $, die Cloud-Infrastruktur allein um 121 %. Im Geschäftsjahr 2026 waren es 34,0 Mrd. $." }
+    {
+      "icon": "lock",
+      "titel": "Tief verankert beim Kunden",
+      "kurz": "Fast alle Support-Kunden verlängern.",
+      "text": "Auf Oracle-Datenbanken laufen in vielen Konzernen zentrale Abläufe. Laut Jahresbericht verlängern fast alle Support-Kunden; der Support brachte 2026 19,8 Mrd. $."
+    },
+    {
+      "icon": "cal",
+      "titel": "Riesiger Auftragsbestand",
+      "kurz": "664 Mrd. $ zugesagte Verträge.",
+      "text": "Die noch zu erfüllenden Vertragsverpflichtungen stiegen bis 31.08.2026 auf 664 Mrd. $, fast das Zehnfache des Jahresumsatzes. Rund 13 % davon sollen in zwölf Monaten Umsatz werden."
+    },
+    {
+      "icon": "up",
+      "titel": "Cloud wächst schnell",
+      "kurz": "Cloud-Umsatz plus 62 % im Quartal.",
+      "text": "Im Quartal bis 31.08.2026 stieg der Cloud-Umsatz um 62 % auf 11,6 Mrd. $, die Cloud-Infrastruktur allein um 121 %. Im Geschäftsjahr 2026 waren es 34,0 Mrd. $."
+    }
   ],
   "risiken": [
-    { "icon": "dollar", "titel": "Mehr Ausgaben als Einnahmen", "kurz": "Investitionen über dem Geldzufluss.", "text": "Im Geschäftsjahr 2026 lag der freie Cashflow bei minus 23,7 Mrd. $. Im Quartal bis 31.08.2026 investierte Oracle 28,5 Mrd. $ in Rechenzentren, freier Cashflow: minus 5,4 Mrd. $." },
-    { "icon": "bank", "titel": "Schulden und neue Aktien", "kurz": "Ausbau mit Krediten und Aktien bezahlt.", "text": "Ende August 2026 standen 125,3 Mrd. $ Finanzschulden in der Bilanz. Im selben Quartal kamen 19,9 Mrd. $ aus neuen Aktien, im November 2026 je 10 Mrd. $ aus Aktien und Anleihen." },
-    { "icon": "clock", "titel": "Aufträge müssen erst liefern", "kurz": "Wenige Großkunden, viel Vorleistung.", "text": "Das Cloud-Infrastrukturgeschäft hängt laut Jahresbericht an wenigen großen Kunden. Der Auftragsbestand wird erst Umsatz, wenn Rechenzentren und Strom bereitstehen und die Kunden zahlen." }
+    {
+      "icon": "dollar",
+      "titel": "Mehr Ausgaben als Einnahmen",
+      "kurz": "Investitionen über dem Geldzufluss.",
+      "text": "Im Geschäftsjahr 2026 lag der freie Cashflow bei minus 23,7 Mrd. $. Im Quartal bis 31.08.2026 investierte Oracle 28,5 Mrd. $ in Rechenzentren, freier Cashflow: minus 5,4 Mrd. $."
+    },
+    {
+      "icon": "bank",
+      "titel": "Schulden und neue Aktien",
+      "kurz": "Ausbau mit Krediten und Aktien bezahlt.",
+      "text": "Ende August 2026 standen 125,3 Mrd. $ Finanzschulden in der Bilanz. Im selben Quartal kamen 19,9 Mrd. $ aus neuen Aktien, im November 2026 je 10 Mrd. $ aus Aktien und Anleihen."
+    },
+    {
+      "icon": "clock",
+      "titel": "Aufträge müssen erst liefern",
+      "kurz": "Wenige Großkunden, viel Vorleistung.",
+      "text": "Das Cloud-Infrastrukturgeschäft hängt laut Jahresbericht an wenigen großen Kunden. Der Auftragsbestand wird erst Umsatz, wenn Rechenzentren und Strom bereitstehen und die Kunden zahlen."
+    }
   ],
   "quiz": {
     "frage": "Was brachte Oracle im Geschäftsjahr 2026 am meisten Umsatz?",
-    "optionen": ["Hardware", "Cloud", "Dienstleistungen"],
+    "optionen": [
+      "Hardware",
+      "Cloud",
+      "Dienstleistungen"
+    ],
     "richtig": 1,
     "text": "Cloud: 34,0 Mrd. $ von 67,4 Mrd. $ Umsatz. Hardware brachte 3,1 Mrd. $."
   },
   "belege": [
-    { "titel": "Oracle Announces Record Q4 and FY 2026 Results (Investor Relations)", "url": "https://investor.oracle.com/investor-news/news-details/2026/Oracle-Announces-Record-Q4-and-FY-2026-Results-Driven-by-Cloud-Infrastructure--Cloud-Applications/default.aspx", "abgerufen": "2026-12-06" },
-    { "titel": "Oracle: Form 10-K zum Geschäftsjahr bis 31.05.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/orcl-20260531.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Oracle: Pressemitteilung zum ersten Quartal des Geschäftsjahres 2027 (8-K, Exhibit 99.1, 10.09.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526387905/orcl-ex99_1.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Oracle: Form 10-Q zum Quartal bis 31.08.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Oracle: 8-K zur Aktien- und Anleihe-Emission (04.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526447507/d131790d8k.htm", "abgerufen": "2026-12-09" }
+    {
+      "titel": "Oracle Announces Record Q4 and FY 2026 Results (Investor Relations)",
+      "url": "https://investor.oracle.com/investor-news/news-details/2026/Oracle-Announces-Record-Q4-and-FY-2026-Results-Driven-by-Cloud-Infrastructure--Cloud-Applications/default.aspx",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Oracle: Form 10-K zum Geschäftsjahr bis 31.05.2026 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/orcl-20260531.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Oracle: Pressemitteilung zum ersten Quartal des Geschäftsjahres 2027 (8-K, Exhibit 99.1, 10.09.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526387905/orcl-ex99_1.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Oracle: Form 10-Q zum Quartal bis 31.08.2026 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Oracle: 8-K zur Aktien- und Anleihe-Emission (04.11.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526447507/d131790d8k.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "TechInsights (Synergy Research): Cloud Infrastructure Services Market, Q3 2026 Update (30.10.2026)",
+      "url": "https://techinsights.com/blog/global-cloud-market-q3-2026-growth",
+      "abgerufen": "2026-12-13"
+    }
+  ],
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "building",
+        "titel": "Wer zahlt",
+        "text": "Unternehmen, Behörden und Schulen; 87 % des Umsatzes 2026 kamen aus Cloud und Software."
+      },
+      {
+        "icon": "cloud",
+        "titel": "Wofür",
+        "text": "Gemietete Rechenleistung und Programme (Cloud, 51 % vom Umsatz) sowie Datenbank-Lizenzen, Support."
+      },
+      {
+        "icon": "cal",
+        "titel": "Wie das Geld fließt",
+        "text": "Cloud-Verträge laufen über die Vertragszeit; Lizenzen zählen bei Lieferung, Support jährlich."
+      }
+    ],
+    "beleg": [
+      1,
+      0
+    ]
+  },
+  "burggraben": {
+    "fall": "klar",
+    "arten": [
+      "wechselkosten"
+    ],
+    "satz": "Wer Oracle-Datenbank und Firmenprogramme nutzt, wechselt kaum: Fast alle Support-Kunden verlängern (Support 19,8 Mrd. $ 2026), die operative Marge liegt bei 31 %.",
+    "vergleich": [
+      {
+        "name": "Amazon",
+        "text": "Größter Cloud-Infrastruktur-Betreiber mit 26 % Weltmarktanteil im 3. Quartal 2026 (Synergy)."
+      },
+      {
+        "name": "Microsoft",
+        "text": "Zweitgrößter mit 19 %; Oracle zählt laut Synergy zu den am schnellsten wachsenden der zweiten Reihe."
+      }
+    ],
+    "beleg": [
+      1,
+      0,
+      5
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-11-04",
+      "art": "boerse",
+      "text": "Oracle legt neue Aktien und Anleihen über je 10 Mrd. $ auf.",
+      "beleg": [
+        4
+      ]
+    },
+    {
+      "datum": "2026-09-10",
+      "art": "ergebnis",
+      "text": "Erstes Quartal des Geschäftsjahres 2027: Cloud-Umsatz plus 62 % auf 11,6 Mrd. $.",
+      "beleg": [
+        2
+      ]
+    }
   ]
 }
