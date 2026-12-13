@@ -116,11 +116,13 @@ test('IN-8 · News-Start nach Prototyp „App-Konzept 2“ (#news): Titelbild, R
   assert.ok(hub.includes(`<h1><a class="in-dehn" href="/insights/${artikel[0].slug}/">`), 'neuester Artikel im Titelbild');
   const heute = hub.slice(hub.indexOf('id="heute"'), hub.indexOf('id="magazin"'));
   assert.equal((heute.match(/class="in-art"/g) || []).length, Math.min(3, artikel.length - 1), 'drei Artikelzeilen unter „Heute“');
-  // Jede Zeile: Bild, Rubrik, Titel-Link, jede Aktie als Vorschau-Ziel mit Platz für die Tagesbewegung, Datum
+  // Jede Zeile: Bild, Rubrik, Titel-Link, jede Aktie mit Platz für die Tagesbewegung, Datum.
+  // Owner 13.12.2026: kein Link in die App (Testphase) - die Aktie ist Logo ohne Ziel.
   for (const a of artikel.slice(1)) {
     const z = hub.match(new RegExp(`<div class="in-art" data-in-tk="${a.ticker.join(' ')}">[\\s\\S]*?href="/insights/${a.slug}/"[\\s\\S]*?</time></div></div></div>`))?.[0] || '';
     assert.ok(z.includes('<img ') && z.includes(`<time class="in-zeit" datetime="${a.datum}">`), `${a.slug}: Zeile mit Bild und Datum`);
-    for (const t of a.ticker) assert.ok(z.includes(`href="/aktie/#/${t}" data-vu-stock="${t}" data-vu-stock-name="`) && z.includes(`data-in-chg="${t}"`), `${a.slug}: Aktie ${t}`);
+    for (const t of a.ticker) assert.ok(z.includes(`<span class="in-tkl" role="img" aria-label="`) && z.includes(`data-in-chg="${t}"`), `${a.slug}: Aktie ${t}`);
+    assert.ok(!z.includes('href="/aktie/'), `${a.slug}: kein Link in die App`);
   }
   // Aktienmagazin: Kachel mit Titelseite, Nummer, Seitenzahl, Lesefortschritt (news.js) und Knopf; „Alle Ausgaben“
   if (heft) {
@@ -137,12 +139,13 @@ test('IN-8 · News-Start nach Prototyp „App-Konzept 2“ (#news): Titelbild, R
   const heftSeite = pages[`insights/magazin/nr-${heft.nr}/index.html`];
   assert.match(stage(heftSeite, 'nacht'), /<h1>/);
   for (const [s] of heft.inhalt) assert.ok(heftSeite.includes(`<a class="in-seite" href="#s${String(s).padStart(2, '0')}">`) && heftSeite.includes(`<img id="s${String(s).padStart(2, '0')}"`));
-  // Artikel: Titelbild im Rahmen des Prototyps mit der einzigen h1, Aktien als Vorschau-Ziele
+  // Artikel: Titelbild im Rahmen des Prototyps mit der einzigen h1, Aktien ohne Ziel
   for (const a of artikel) {
     const html = pages[`insights/${a.slug}/index.html`];
     assert.equal((html.match(/<h1[ >]/g) || []).length, 1, `${a.slug}: genau eine h1`);
     assert.ok(html.includes('<div class="in-held in-held--artikel">') && html.includes(`<h1>${a.titel.replace(/&/g, '&amp;').replace(/"/g, '&quot;')}</h1>`), `${a.slug}: Titelbild`);
-    for (const t of a.ticker) assert.ok(html.includes(`data-vu-stock="${t}"`), `${a.slug}: ${t} als Vorschau-Ziel`);
+    /* Owner 13.12.2026: keine Aktien-Vorschau aus dem Artikel, solange die App in der Testphase ist. */
+    for (const t of a.ticker) assert.ok(html.includes(`data-in-chg="${t}"`) && !html.includes(`data-vu-stock="${t}"`), `${a.slug}: ${t} ohne Vorschau-Ziel`);
   }
   // Farben: Schwarz, Weiß, Graustufen, Neongrün, das Nachtschwarz der Bausteine und das Rot der Tagesbewegung (Owner 15.11.2026)
   for (const hex of read('insights/insights.css').match(/#[0-9a-f]{3,8}\b/gi) || []) {
@@ -223,4 +226,24 @@ test('IN-30 · Säulendiagramme: Höhe je Wert sichtbar (Owner 07.12.2026, alle 
     const w = `landing/news/${a.slug}/index.html`;
     if (fs.existsSync(w) && read(w).includes('na-dia-sp')) assert.match(read(w), /<div class="na-dia-sp"><em class="na-dia-spur"><i /, `${w}: Säule nicht in der Spur`);
   }
+});
+
+test('IN-NOLINK · Keine Links in die App (Owner 13.12.2026: Testphase)', async () => {
+  const { readdirSync, readFileSync, existsSync } = await import('node:fs');
+  const wurzel = new URL('../../../', import.meta.url);
+  const research = new URL('insights/', wurzel), www = new URL('landing/news/', wurzel);
+  let n = 0;
+  for (const d of readdirSync(research, { withFileTypes: true })) {
+    const f = new URL(d.name + '/index.html', research);
+    if (!d.isDirectory() || !existsSync(f)) continue;
+    const html = readFileSync(f, 'utf8'); n += 1;
+    assert.ok(!/href="\/aktie\//.test(html) && !/class="in-phone" href=/.test(html), `insights/${d.name}: Link in die App`);
+  }
+  for (const d of readdirSync(www, { withFileTypes: true })) {
+    const f = new URL(d.name + '/index.html', www);
+    if (!d.isDirectory() || !existsSync(f)) continue;
+    assert.ok(!readFileSync(f, 'utf8').includes('href="https://research.visionuniverse.de'), `landing/news/${d.name}: Link nach research`);
+    n += 1;
+  }
+  assert.ok(n > 20);
 });
