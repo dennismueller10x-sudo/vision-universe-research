@@ -36,11 +36,13 @@ draussen.
 | `/social/meta/disconnect` | **POST** | Admin-Schluessel | Trennen, loeschen, bei Meta widerrufen |
 | `/health` | GET | oeffentlich | Lebendtest, ohne Kontodaten |
 | `/social/story/prepare` | POST | Admin-Schluessel | Story-Bilder (JPEG) annehmen, im Worker ablegen, Karte ins Approval Center. Veroeffentlicht nichts |
+| `/social/story/approve` | POST | Admin-Schluessel | Freigabe des Owners aus dem Claude-Chat: `{candidateId, contentHash}`; derselbe Kern wie der Knopf im Approval Center, nur Stories |
 | `/social/story/asset/<token>/<n>.jpg` | GET | oeffentlich (Zufallstoken) | Die abgelegten Story-Bilder, damit Meta sie abholen kann |
 
 **Stories (12.12.2026):** `social.yml`, Teil `story`, baut aus der Live-Seite (juengstes Marktbriefing, zwei
 juengste News) Bilder 1080x1920 (`products/social/producer/ig-story.mjs`) und ruft `/social/story/prepare`.
-Gepostet wird nur nach Freigabe im Approval Center: je Bild ein Container mit `media_type=STORIES`, dieselben
+Gepostet wird nur nach Freigabe des Owners, im Approval Center oder im Claude-Chat (Teil `story`,
+`story_aktion=freigeben` mit `candidateId`, `story_abdruck` = contentHash aus prepare.json und `bestaetigung=FREIGEBEN`): je Bild ein Container mit `media_type=STORIES`, dieselben
 Tore wie beim Bildbeitrag (Abdruck inkl. `mediaType`, Anspruch, Bytes erneut gegen die Freigabe). Ein Link-Sticker
 ist ueber die API nicht moeglich; die Bilder verweisen auf die Bio. Tests: `tests/story.test.mjs`,
 `products/social/tests/ig-story.test.mjs`.

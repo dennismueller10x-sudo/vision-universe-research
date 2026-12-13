@@ -73,3 +73,13 @@ test("ST7 · Hilfsfunktionen", () => {
   assert.equal(entity("S&amp;P &#8211; &#x2212;1"), "S&P – −1");
   assert.deepEqual(parseArgs(["build", "--out", "x", "--news", "3"]), { _: ["build"], out: "x", news: "3" });
 });
+
+test("ST8 · Freigabe-Eingaben: nur mit FREIGEBEN, Story-Kandidat und vollem Abdruck", async () => {
+  const { freigabeEingaben } = await import("../producer/ig-story.mjs");
+  const ok = { STORY_BESTAETIGUNG: "FREIGEBEN", STORY_KANDIDAT: "cand_story_story_2026-12-13_ab12cd34", STORY_ABDRUCK: "A".repeat(64) };
+  assert.deepEqual(freigabeEingaben(ok), { candidateId: ok.STORY_KANDIDAT, contentHash: "a".repeat(64) });
+  assert.ok(freigabeEingaben({ ...ok, STORY_BESTAETIGUNG: "ja" }).fehler);
+  assert.ok(freigabeEingaben({ ...ok, STORY_KANDIDAT: "cand_reel_x" }).fehler);
+  assert.ok(freigabeEingaben({ ...ok, STORY_ABDRUCK: "abc" }).fehler);
+  assert.ok(freigabeEingaben({}).fehler);
+});
