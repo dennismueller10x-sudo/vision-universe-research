@@ -1,22 +1,49 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "YUMC",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "hook": "Über 14.000 KFC-Filialen und keine einzige davon in den *USA*.",
   "satz": "Yum China betreibt KFC, Pizza Hut und weitere Restaurantketten in China. Seit August 2026 gehört ihr die Marke Pizza Hut dort selbst.",
   "karte": "KFC und Pizza Hut in China",
   "bausteine": [
-    { "icon": "food", "name": "KFC" },
-    { "icon": "store", "name": "Pizza Hut" },
-    { "icon": "truck", "name": "Lieferdienst" }
+    {
+      "icon": "food",
+      "name": "KFC"
+    },
+    {
+      "icon": "store",
+      "name": "Pizza Hut"
+    },
+    {
+      "icon": "truck",
+      "name": "Lieferdienst"
+    }
   ],
   "segmente": {
     "gj": 2025,
     "einheit": "Mrd. $",
     "items": [
-      { "name": "KFC", "icon": "food", "umsatz": 8.871, "gewinn": 1.285, "text": "Brathähnchen-Kette mit 12.997 Filialen in China. 8,87 Mrd. $ Umsatz, 1,29 Mrd. $ operativer Gewinn." },
-      { "name": "Pizza Hut", "icon": "store", "umsatz": 2.324, "gewinn": 0.183, "text": "Pizza-Restaurants mit 4.168 Filialen. 2,32 Mrd. $ Umsatz, 183 Mio. $ operativer Gewinn." },
-      { "name": "Sonstige Ketten", "icon": "dots", "umsatz": 0.934, "gewinn": -0.001, "text": "Kleinere Marken und Dienste mit 936 Filialen. 934 Mio. $ Umsatz vor Verrechnung, 1 Mio. $ operativer Verlust." }
+      {
+        "name": "KFC",
+        "icon": "food",
+        "umsatz": 8.871,
+        "gewinn": 1.285,
+        "text": "Brathähnchen-Kette mit 12.997 Filialen in China. 8,87 Mrd. $ Umsatz, 1,29 Mrd. $ operativer Gewinn."
+      },
+      {
+        "name": "Pizza Hut",
+        "icon": "store",
+        "umsatz": 2.324,
+        "gewinn": 0.183,
+        "text": "Pizza-Restaurants mit 4.168 Filialen. 2,32 Mrd. $ Umsatz, 183 Mio. $ operativer Gewinn."
+      },
+      {
+        "name": "Sonstige Ketten",
+        "icon": "dots",
+        "umsatz": 0.934,
+        "gewinn": -0.001,
+        "text": "Kleinere Marken und Dienste mit 936 Filialen. 934 Mio. $ Umsatz vor Verrechnung, 1 Mio. $ operativer Verlust."
+      }
     ]
   },
   "schaetzfrage": {
@@ -26,26 +53,133 @@
     "text": "Rund 48 % der Umsätze in eigenen Restaurants liefen 2025 über Lieferdienste, nach 39 % im Vorjahr."
   },
   "staerken": [
-    { "icon": "pin", "titel": "Riesiges Filialnetz", "kurz": "19.989 Restaurants Ende September 2026.", "text": "Ende September 2026 zählte Yum China 19.989 Restaurants, davon 14.307 KFC und 4.740 Pizza Hut. Das Netz reicht bis in kleinere Städte." },
-    { "icon": "users", "titel": "Hunderte Millionen Mitglieder", "kurz": "Über 278 Millionen aktive Mitglieder.", "text": "KFC und Pizza Hut zählten im dritten Quartal 2026 über 278 Millionen aktive Mitglieder, die in den letzten zwölf Monaten bestellt haben, 6 % mehr als ein Jahr zuvor." },
-    { "icon": "pct", "titel": "Marge gestiegen", "kurz": "13,0 % operative Marge im Q3 2026.", "text": "Im dritten Quartal 2026 blieben 451 Mio. $ operativer Gewinn bei 3,48 Mrd. $ Umsatz, eine Marge von 13,0 % nach 12,5 %. Bei Pizza Hut fielen seit August Lizenzgebühren weg." }
+    {
+      "icon": "pin",
+      "titel": "Riesiges Filialnetz",
+      "kurz": "19.989 Restaurants Ende September 2026.",
+      "text": "Ende September 2026 zählte Yum China 19.989 Restaurants, davon 14.307 KFC und 4.740 Pizza Hut. Das Netz reicht bis in kleinere Städte."
+    },
+    {
+      "icon": "users",
+      "titel": "Hunderte Millionen Mitglieder",
+      "kurz": "Über 278 Millionen aktive Mitglieder.",
+      "text": "KFC und Pizza Hut zählten im dritten Quartal 2026 über 278 Millionen aktive Mitglieder, die in den letzten zwölf Monaten bestellt haben, 6 % mehr als ein Jahr zuvor."
+    },
+    {
+      "icon": "pct",
+      "titel": "Marge gestiegen",
+      "kurz": "13,0 % operative Marge im Q3 2026.",
+      "text": "Im dritten Quartal 2026 blieben 451 Mio. $ operativer Gewinn bei 3,48 Mrd. $ Umsatz, eine Marge von 13,0 % nach 12,5 %. Bei Pizza Hut fielen seit August Lizenzgebühren weg."
+    }
   ],
   "risiken": [
-    { "icon": "globe", "titel": "Alles hängt an China", "kurz": "Gleiche Filialen setzten 3 % weniger um.", "text": "Das gesamte Geschäft liegt in China. Im dritten Quartal 2026 sank der Umsatz in bestehenden Filialen um 3 %. Schwacher Konsum oder Spannungen mit den USA treffen es direkt." },
-    { "icon": "lock", "titel": "KFC nur geliehen", "kurz": "Die Marke gehört Yum! Brands.", "text": "KFC und Taco Bell nutzt Yum China per Lizenz von Yum! Brands gegen Gebühr. Nur die Marke Pizza Hut für China kaufte sie im August 2026 für 1,2 Mrd. $ in bar." },
-    { "icon": "coin", "titel": "Währung", "kurz": "Verdient in Yuan, berichtet in Dollar.", "text": "Die Einnahmen fallen in chinesischen Yuan an, der Bericht erfolgt in US-Dollar. Ohne Wechselkurseffekte wuchs der Umsatz im dritten Quartal 2026 nur um 2 % statt 8 %." }
+    {
+      "icon": "globe",
+      "titel": "Alles hängt an China",
+      "kurz": "Gleiche Filialen setzten 3 % weniger um.",
+      "text": "Das gesamte Geschäft liegt in China. Im dritten Quartal 2026 sank der Umsatz in bestehenden Filialen um 3 %. Schwacher Konsum oder Spannungen mit den USA treffen es direkt."
+    },
+    {
+      "icon": "lock",
+      "titel": "KFC nur geliehen",
+      "kurz": "Die Marke gehört Yum! Brands.",
+      "text": "KFC und Taco Bell nutzt Yum China per Lizenz von Yum! Brands gegen Gebühr. Nur die Marke Pizza Hut für China kaufte sie im August 2026 für 1,2 Mrd. $ in bar."
+    },
+    {
+      "icon": "coin",
+      "titel": "Währung",
+      "kurz": "Verdient in Yuan, berichtet in Dollar.",
+      "text": "Die Einnahmen fallen in chinesischen Yuan an, der Bericht erfolgt in US-Dollar. Ohne Wechselkurseffekte wuchs der Umsatz im dritten Quartal 2026 nur um 2 % statt 8 %."
+    }
   ],
   "quiz": {
     "frage": "Welche Kette bringt Yum China den meisten Umsatz?",
-    "optionen": ["Pizza Hut", "KFC", "Taco Bell"],
+    "optionen": [
+      "Pizza Hut",
+      "KFC",
+      "Taco Bell"
+    ],
     "richtig": 1,
     "text": "KFC brachte 2025 rund 8,87 Mrd. $ Umsatz, Pizza Hut 2,32 Mrd. $."
   },
   "belege": [
-    { "titel": "Yum China: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1673358/000119312526444429/yumc-ex99_1.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Yum China: Quartalsbericht Form 10-Q zum 30.09.2026", "url": "https://www.sec.gov/Archives/edgar/data/1673358/000119312526448295/yumc-20260930.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Yum China: Kauf der Marke Pizza Hut in China abgeschlossen (Form 8-K, 07.08.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1673358/000119312526339048/yumc-20260807.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Yum China Reports Fourth Quarter 2025 Results (Pressemitteilung)", "url": "https://yumchinaholdingsinc.gcs-web.com/news-releases/news-release-details/yum-china-reports-fourth-quarter-2025-results", "abgerufen": "2026-12-09" }
+    {
+      "titel": "Yum China: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1673358/000119312526444429/yumc-ex99_1.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Yum China: Quartalsbericht Form 10-Q zum 30.09.2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/1673358/000119312526448295/yumc-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Yum China: Kauf der Marke Pizza Hut in China abgeschlossen (Form 8-K, 07.08.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1673358/000119312526339048/yumc-20260807.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Yum China Reports Fourth Quarter 2025 Results (Pressemitteilung)",
+      "url": "https://yumchinaholdingsinc.gcs-web.com/news-releases/news-release-details/yum-china-reports-fourth-quarter-2025-results",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Yum China: Jahresbericht (Form 10-K) 2025, Item 1 (Wettbewerb, Mitglieder, Lizenz)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1673358/000119312526082824/yumc-20251231.htm",
+      "abgerufen": "2026-12-13"
+    }
   ],
-  "datenstand": "2026-09-30"
+  "datenstand": "2026-09-30",
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "users",
+        "titel": "Wer zahlt",
+        "text": "Gäste in über 18.000 Restaurants; 83 % führt Yum China selbst, den Rest Franchisenehmer."
+      },
+      {
+        "icon": "store",
+        "titel": "Wofür",
+        "text": "Essen bei KFC und Pizza Hut; Lieferung machte 2025 rund 48 % des Eigenumsatzes aus."
+      },
+      {
+        "icon": "wallet",
+        "titel": "Wie das Geld fließt",
+        "text": "Je Bestellung; Franchisenehmer zahlen Startgebühr und einen Anteil vom Umsatz."
+      }
+    ],
+    "beleg": [
+      4
+    ]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [
+      "marke"
+    ],
+    "satz": "Viele Gäste bestellen als Mitglied: 61 % des Umsatzes von KFC und Pizza Hut kamen 2025 von Mitgliedern, das Programm zählt über 590 Mio.",
+    "vergleich": [
+      {
+        "name": "McDonald's und Dicos",
+        "text": "Westliche Burger- und Hähnchenketten, laut Jahresbericht die Hauptwettbewerber von KFC in China."
+      },
+      {
+        "name": "Domino's und Papa John's",
+        "text": "Westliche Pizzaketten, laut Jahresbericht die Hauptwettbewerber von Pizza Hut in China."
+      }
+    ],
+    "beleg": [
+      4
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-08-07",
+      "art": "uebernahme",
+      "text": "Yum China schließt den Erwerb der Marke Pizza Hut für China ab und zahlt dafür 1,2 Mrd. $ in bar.",
+      "beleg": [
+        2
+      ]
+    }
+  ]
 }

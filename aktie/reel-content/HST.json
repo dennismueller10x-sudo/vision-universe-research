@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "HST",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Auf dem Schild steht Marriott, im *Grundbuch* steht Host.",
   "satz": "Host Hotels & Resorts besitzt 77 große Hotels mit rund 41.800 Zimmern, die unter Marken wie Marriott und Hyatt geführt werden (Stand November 2026).",
@@ -42,11 +42,36 @@
     "richtig": 0,
     "text": "Host gehört das Gebäude. Marken wie Marriott oder Hyatt führen den Hotelbetrieb."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Hotelgäste für Zimmer, Essen und Tagungen; rund 60 % der Hotelerlöse 2025 kamen aus Zimmern." },
+      { "icon": "building", "titel": "Wofür", "text": "Luxus- und gehobene Hotels; Host besitzt die Häuser, Marken wie Marriott und Hyatt betreiben sie." },
+      { "icon": "cal", "titel": "Wie das Geld fließt", "text": "Die Hotelerlöse gehen an Host; Betreiber erhalten 2 bis 3 % vom Umsatz plus 10 bis 20 % vom Gewinn." }
+    ],
+    "beleg": [5]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Host besitzt die Häuser, Marriott, Hyatt und andere betreiben sie; laut 10-K ist die Branche hart umkämpft, 60 % der Hotelerlöse 2025 kamen aus Zimmern.",
+    "worauf": [
+      { "icon": "chart", "titel": "Zimmerpreise", "text": "Erlös je Zimmer: im dritten Quartal 2026 plus 8,8 % auf 219,50 $ in den vergleichbaren Hotels." },
+      { "icon": "pin", "titel": "Lage", "text": "Host zielt auf Märkte mit hohen Eintrittshürden und knappem Neubau; Wettbewerber sind andere Hotelbesitzer." },
+      { "icon": "coin", "titel": "Gebühren der Betreiber", "text": "Betreiber erhalten 2 bis 3 % vom Umsatz plus 10 bis 20 % vom Gewinn; Host zahlt Rücklagen von 4 bis 5 %." }
+    ],
+    "beleg": [5, 2]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-12", "art": "sonstiges", "text": "Host richtet ein Programm ein, über das bis zu 600 Mio. $ neue Aktien ausgegeben werden können, für Zukäufe.", "beleg": [4] },
+    { "datum": "2026-10-21", "art": "sonstiges", "text": "Host ersetzt seine Bankkredite durch neue über 2,5 Mrd. $; sie laufen bis 2031 und 2032 statt bis 2027 und 2028.", "beleg": [6] }
+  ],
   "belege": [
     { "titel": "Host Hotels & Resorts, Inc. Reports Results for 2025 (Pressemitteilung)", "url": "https://hosthotels.gcs-web.com/node/27966", "abgerufen": "2026-12-06" },
     { "titel": "Host Hotels & Resorts, Inc. Reports Results for 2025 (Volltext bei MFN)", "url": "https://mfn.se/all/a/host-hotels-and-resorts-inc/host-hotels-and-resorts-inc-reports-results-for-2025-1a843de0", "abgerufen": "2026-12-06" },
     { "titel": "Host Hotels & Resorts: Ergebnisse drittes Quartal 2026 (SEC, Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1070750/000107075026000152/hst-ex991.htm", "abgerufen": "2026-12-09" },
     { "titel": "Host Hotels & Resorts: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1070750/000107075026000156/hst-20260930.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Host Hotels & Resorts: Form 8-K vom 12.11.2026, Aktienverkaufsprogramm über 600 Mio. $ (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1070750/000162828026073508/hst-20261112.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Host Hotels & Resorts: Form 8-K vom 12.11.2026, Aktienverkaufsprogramm über 600 Mio. $ (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1070750/000162828026073508/hst-20261112.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Host Hotels & Resorts: Jahresbericht 2025 (Form 10-K, Item 1 Business, Competition)", "url": "https://www.sec.gov/Archives/edgar/data/1070750/000107075026000054/hst-20251231.htm", "abgerufen": "2026-12-13" },
+    { "titel": "Host Hotels & Resorts: Form 8-K vom 26.10.2026 (Kreditvertrag)", "url": "https://www.sec.gov/Archives/edgar/data/1070750/000107075026000150/hst-20261021.htm", "abgerufen": "2026-12-13" }
   ]
 }

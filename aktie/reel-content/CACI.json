@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "CACI",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Fast jeder Dollar Umsatz kommt vom *Staat*.",
   "satz": "Ein IT- und Technikdienstleister, der für das US-Militär, die Geheimdienste und Bundesbehörden Software, Systeme und Fachleute stellt.",
@@ -70,9 +70,9 @@
     },
     {
       "icon": "lock",
-      "titel": "Hohe Hürden für Neue",
-      "kurz": "Geheimschutz und Erfahrung zählen.",
-      "text": "Viele Aufträge verlangen Sicherheitsüberprüfungen für Personal und Standorte. CACI beschäftigt rund 27.000 Menschen, die solche Arbeit leisten."
+      "titel": "Sicherheitsfreigaben nötig",
+      "kurz": "Neue brauchen Zeit für Freigaben.",
+      "text": "Viele Aufträge verlangen Sicherheitsüberprüfungen, die laut Bericht schwer und langsam zu bekommen sind. CACI beschäftigt rund 27.000 Menschen, die solche Arbeit leisten."
     }
   ],
   "risiken": [
@@ -105,6 +105,23 @@
     "richtig": 2,
     "text": "Rund 54 % des Umsatzes im Geschäftsjahr 2026 kamen vom US-Verteidigungsministerium."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Die US-Regierung: 95,6 % vom Umsatz, davon 53,6 % Verteidigung, 24,6 % Geheimdienste." },
+      { "icon": "shield", "titel": "Wofür", "text": "IT, Software und Fachleute für Militär, Geheimdienste und Behörden." },
+      { "icon": "wallet", "titel": "Wie das Geld fließt", "text": "Kosten plus Gebühr 56,0 %, Festpreis 30,4 %, Stunden und Material 13,6 % (2026)." }
+    ],
+    "beleg": [4]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Viele Aufträge brauchen Sicherheitsfreigaben und laufen über Jahre, doch läuft ein Vertrag aus, wird oft neu ausgeschrieben. Auftragsbestand 9/2026: 34,0 Mrd. $.",
+    "beleg": [3,4]
+  },
+  "zuletzt": [
+    { "datum": "2026-06-22", "art": "chefwechsel", "text": "CACI ernennt Dr. David Young, zuvor bei Lockheed Martin, zum Chief Operating Officer.", "beleg": [5] }
+  ],
   "belege": [
     {
       "titel": "CACI: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Pressemitteilung, Business Wire)",
@@ -125,6 +142,8 @@
       "titel": "CACI: Quartalsbericht (Form 10-Q) zum 30.09.2026, Wechsel des Geschäftsjahrs auf 31.12.",
       "url": "https://www.sec.gov/Archives/edgar/data/16058/000162828026066827/caci-20260930.htm",
       "abgerufen": "2026-12-09"
-    }
+    },
+    { "titel": "CACI: Jahresbericht Geschäftsjahr 2026 (Form 10-K, Item 1 Competition, Customers, Vertragsarten)", "url": "https://www.sec.gov/Archives/edgar/data/16058/000162828026054195/caci-20260630.htm", "abgerufen": "2026-12-13" },
+    { "titel": "CACI: Form 8-K vom 22.06.2026 (Ernennung Chief Operating Officer)", "url": "https://www.sec.gov/Archives/edgar/data/16058/000162828026044492/caci-20260622.htm", "abgerufen": "2026-12-13" }
   ]
 }

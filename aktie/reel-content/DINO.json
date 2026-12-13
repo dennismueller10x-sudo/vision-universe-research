@@ -1,23 +1,52 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "DINO",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Der *Dinosaurier* an der Tankstelle gehört zu einem Raffineriekonzern.",
   "satz": "HF Sinclair macht in eigenen Raffinerien aus Rohöl Benzin, Diesel und Kerosin, dazu erneuerbaren Diesel und Schmierstoffe. Letztere sollen 2027 abgespalten werden.",
   "karte": "Raffinerien mit Dino-Marke",
   "bausteine": [
-    { "icon": "factory", "name": "Raffinerien" },
-    { "icon": "car", "name": "Tankstellen" },
-    { "icon": "drop", "name": "Schmierstoffe" }
+    {
+      "icon": "factory",
+      "name": "Raffinerien"
+    },
+    {
+      "icon": "car",
+      "name": "Tankstellen"
+    },
+    {
+      "icon": "drop",
+      "name": "Schmierstoffe"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Raffinerien", "icon": "factory", "anteil": 76, "text": "Benzin, Diesel, Kerosin und Asphalt aus Rohöl. 20,5 von 26,9 Mrd. $ Umsatz mit fremden Kunden." },
-      { "name": "Marke Sinclair", "icon": "car", "anteil": 12, "text": "Kraftstoff für mehr als 1.700 Tankstellen mit der Marke und Lizenzgebühren. 3,1 Mrd. $." },
-      { "name": "Schmierstoffe", "icon": "drop", "anteil": 9, "text": "Grundöle und Spezialschmierstoffe aus den USA, Kanada und den Niederlanden. 2,5 Mrd. $." },
-      { "name": "Erneuerbar & Pipelines", "icon": "leaf", "anteil": 3, "text": "Erneuerbarer Diesel (551 Mio. $) sowie Pipelines und Tanklager für Dritte (121 Mio. $)." }
+      {
+        "name": "Raffinerien",
+        "icon": "factory",
+        "anteil": 76,
+        "text": "Benzin, Diesel, Kerosin und Asphalt aus Rohöl. 20,5 von 26,9 Mrd. $ Umsatz mit fremden Kunden."
+      },
+      {
+        "name": "Marke Sinclair",
+        "icon": "car",
+        "anteil": 12,
+        "text": "Kraftstoff für mehr als 1.700 Tankstellen mit der Marke und Lizenzgebühren. 3,1 Mrd. $."
+      },
+      {
+        "name": "Schmierstoffe",
+        "icon": "drop",
+        "anteil": 9,
+        "text": "Grundöle und Spezialschmierstoffe aus den USA, Kanada und den Niederlanden. 2,5 Mrd. $."
+      },
+      {
+        "name": "Erneuerbar & Pipelines",
+        "icon": "leaf",
+        "anteil": 3,
+        "text": "Erneuerbarer Diesel (551 Mio. $) sowie Pipelines und Tanklager für Dritte (121 Mio. $)."
+      }
     ]
   },
   "schaetzfrage": {
@@ -27,29 +56,182 @@
     "text": "363 von 927 Mio. $ operativem Gewinn 2025. Die Sparte arbeitet vor allem für die eigenen Raffinerien."
   },
   "staerken": [
-    { "icon": "dots", "titel": "Mehrere Standbeine", "kurz": "Nicht nur Raffinerien verdienen Geld.", "text": "2025 kamen operativ 363 Mio. $ aus Pipelines und Lagern, 165 Mio. $ aus Schmierstoffen und 73 Mio. $ aus dem Markengeschäft, neben 563 Mio. $ aus den Raffinerien." },
-    { "icon": "star", "titel": "Bekannte Tankstellenmarke", "kurz": "Der Sinclair-Dino ist in den USA bekannt.", "text": "Ende 2025 trugen 1.744 Tankstellen die Marke, 117 mehr als ein Jahr zuvor. Mehr als 350 weitere Standorte nutzen sie in Lizenz." },
-    { "icon": "up", "titel": "Sehr starkes Jahr 2026", "kurz": "Neun Monate: 3,555 Mrd. $ Gewinn.", "text": "In den ersten neun Monaten 2026 verdiente HF Sinclair 3,555 Mrd. $ nach 607 Mio. $ ein Jahr zuvor. Knappe Kraftstoffe und hohe Raffineriemargen trieben das Ergebnis." }
+    {
+      "icon": "dots",
+      "titel": "Mehrere Standbeine",
+      "kurz": "Nicht nur Raffinerien verdienen Geld.",
+      "text": "2025 kamen operativ 363 Mio. $ aus Pipelines und Lagern, 165 Mio. $ aus Schmierstoffen und 73 Mio. $ aus dem Markengeschäft, neben 563 Mio. $ aus den Raffinerien."
+    },
+    {
+      "icon": "star",
+      "titel": "Wachsendes Markennetz",
+      "kurz": "1.744 Tankstellen tragen die Marke.",
+      "text": "Ende 2025 trugen 1.744 Tankstellen die Marke, 117 mehr als ein Jahr zuvor. Mehr als 350 weitere Standorte nutzen sie in Lizenz."
+    },
+    {
+      "icon": "up",
+      "titel": "Sehr starkes Jahr 2026",
+      "kurz": "Neun Monate: 3,555 Mrd. $ Gewinn.",
+      "text": "In den ersten neun Monaten 2026 verdiente HF Sinclair 3,555 Mrd. $ nach 607 Mio. $ ein Jahr zuvor. Knappe Kraftstoffe und hohe Raffineriemargen trieben das Ergebnis."
+    }
   ],
   "risiken": [
-    { "icon": "chart", "titel": "Schwankende Raffineriemargen", "kurz": "2026 außergewöhnlich hoch.", "text": "Im dritten Quartal 2026 blieben 54,22 $ je Barrel, nach 19,16 $ ein Jahr zuvor. Dazu kamen Ausnahmen der Umweltbehörde EPA für kleine Raffinerien. 2024 schrieb die Sparte Verlust." },
-    { "icon": "factory", "titel": "Werksschließung und Abspaltung", "kurz": "109 Mio. $ Kosten für Mississauga.", "text": "Die Schmierstoff-Raffinerie in Mississauga (Kanada) wird stillgelegt, das kostete im dritten Quartal 2026 109 Mio. $. Die Abspaltung der Schmierstoffe im Lauf von 2027 kann sich verzögern." },
-    { "icon": "users", "titel": "Wechsel an der Spitze", "kurz": "Neuer Chef und Finanzchef ab 2027.", "text": "Konzernchef Timothy Go ging im Februar 2026 in Urlaub und schied im Mai aus, auch der Finanzchef wurde beurlaubt. Ab 1. Januar 2027 führt Steve Ledbetter, Shawn Carsten wird Finanzchef." }
+    {
+      "icon": "chart",
+      "titel": "Schwankende Raffineriemargen",
+      "kurz": "2026 außergewöhnlich hoch.",
+      "text": "Im dritten Quartal 2026 blieben 54,22 $ je Barrel, nach 19,16 $ ein Jahr zuvor. Dazu kamen Ausnahmen der Umweltbehörde EPA für kleine Raffinerien. 2024 schrieb die Sparte Verlust."
+    },
+    {
+      "icon": "factory",
+      "titel": "Werksschließung und Abspaltung",
+      "kurz": "109 Mio. $ Kosten für Mississauga.",
+      "text": "Die Schmierstoff-Raffinerie in Mississauga (Kanada) wird stillgelegt, das kostete im dritten Quartal 2026 109 Mio. $. Die Abspaltung der Schmierstoffe im Lauf von 2027 kann sich verzögern."
+    },
+    {
+      "icon": "users",
+      "titel": "Wechsel an der Spitze",
+      "kurz": "Neuer Chef und Finanzchef ab 2027.",
+      "text": "Konzernchef Timothy Go ging im Februar 2026 in Urlaub und schied im Mai aus, auch der Finanzchef wurde beurlaubt. Ab 1. Januar 2027 führt Steve Ledbetter, Shawn Carsten wird Finanzchef."
+    }
   ],
   "quiz": {
     "frage": "Welche Sparte von HF Sinclair machte 2025 einen operativen Verlust?",
-    "optionen": ["Raffinerien", "Erneuerbarer Diesel", "Schmierstoffe"],
+    "optionen": [
+      "Raffinerien",
+      "Erneuerbarer Diesel",
+      "Schmierstoffe"
+    ],
     "richtig": 1,
     "text": "Erneuerbarer Diesel brachte 2025 ein operatives Minus von 133 Mio. $."
   },
   "belege": [
-    { "titel": "HF Sinclair Reports 2025 Fourth Quarter and Unaudited Full Year Results (Unternehmensmitteilung, PDF)", "url": "https://s29.q4cdn.com/382181944/files/doc_news/HF-Sinclair-Reports-2025-Fourth-Quarter-and-Unaudited-Full-Year-Results-and-Announces-Regular-Cash-Dividend-2026.pdf", "abgerufen": "2026-12-06" },
-    { "titel": "HF Sinclair Reports 2025 Fourth Quarter and Unaudited Full Year Results (Business Wire)", "url": "https://www.businesswire.com/news/home/20260218265777/en/HF-Sinclair-Reports-2025-Fourth-Quarter-and-Unaudited-Full-Year-Results-and-Announces-Regular-Cash-Dividend", "abgerufen": "2026-12-06" },
-    { "titel": "HF Sinclair: Mitschrift der Telefonkonferenz zum vierten Quartal 2025 (Motley Fool)", "url": "https://www.fool.com/earnings/call-transcripts/2026/02/18/hf-sinclair-dino-q4-2025-earnings-transcript/", "abgerufen": "2026-12-06" },
-    { "titel": "HF Sinclair: Quartalsbericht 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1915657/000191565726000074/dino-20260930.htm", "abgerufen": "2026-12-09" },
-    { "titel": "HF Sinclair: Ergebnisse drittes Quartal 2026 (Pressemitteilung, 8-K Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1915657/000191565726000071/dinoex99109-30x2026.htm", "abgerufen": "2026-12-09" },
-    { "titel": "HF Sinclair: 8-K vom 12.05.2026 (Ausscheiden von Timothy Go)", "url": "https://www.sec.gov/Archives/edgar/data/1915657/000119312526218135/d45151d8k.htm", "abgerufen": "2026-12-09" },
-    { "titel": "HF Sinclair: 8-K vom 28.10.2026 (Steve Ledbetter wird Konzernchef)", "url": "https://www.sec.gov/Archives/edgar/data/1915657/000191565726000071/dino-20261028.htm", "abgerufen": "2026-12-09" },
-    { "titel": "HF Sinclair: 8-K vom 19.11.2026 (neuer Finanzchef ab 2027)", "url": "https://www.sec.gov/Archives/edgar/data/1915657/000162828026074947/dino-20261119.htm", "abgerufen": "2026-12-09" }
+    {
+      "titel": "HF Sinclair Reports 2025 Fourth Quarter and Unaudited Full Year Results (Unternehmensmitteilung, PDF)",
+      "url": "https://s29.q4cdn.com/382181944/files/doc_news/HF-Sinclair-Reports-2025-Fourth-Quarter-and-Unaudited-Full-Year-Results-and-Announces-Regular-Cash-Dividend-2026.pdf",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "HF Sinclair Reports 2025 Fourth Quarter and Unaudited Full Year Results (Business Wire)",
+      "url": "https://www.businesswire.com/news/home/20260218265777/en/HF-Sinclair-Reports-2025-Fourth-Quarter-and-Unaudited-Full-Year-Results-and-Announces-Regular-Cash-Dividend",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "HF Sinclair: Mitschrift der Telefonkonferenz zum vierten Quartal 2025 (Motley Fool)",
+      "url": "https://www.fool.com/earnings/call-transcripts/2026/02/18/hf-sinclair-dino-q4-2025-earnings-transcript/",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "HF Sinclair: Quartalsbericht 10-Q zum 30.09.2026 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1915657/000191565726000074/dino-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "HF Sinclair: Ergebnisse drittes Quartal 2026 (Pressemitteilung, 8-K Anlage 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1915657/000191565726000071/dinoex99109-30x2026.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "HF Sinclair: 8-K vom 12.05.2026 (Ausscheiden von Timothy Go)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1915657/000119312526218135/d45151d8k.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "HF Sinclair: 8-K vom 28.10.2026 (Steve Ledbetter wird Konzernchef)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1915657/000191565726000071/dino-20261028.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "HF Sinclair: 8-K vom 19.11.2026 (neuer Finanzchef ab 2027)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1915657/000162828026074947/dino-20261119.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "HF Sinclair: Jahresbericht 2025 (Form 10-K, Item 1 Business, Competition, Customers)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "titel": "HF Sinclair: 8-K vom 26.08.2026 (neues Rückkaufprogramm über 1,5 Mrd. $)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1915657/000162828026059117/dino-20260826.htm",
+      "abgerufen": "2026-12-13"
+    }
+  ],
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "store",
+        "titel": "Wer zahlt",
+        "text": "Andere Raffinerien, Tankstellenketten, Händler, Bahnen; 2025 kein Abnehmer mit 10 % Umsatzanteil."
+      },
+      {
+        "icon": "factory",
+        "titel": "Wofür",
+        "text": "Sieben Raffinerien (678.000 Barrel Rohöl am Tag) liefern Benzin, Diesel, Kerosin und Schmierstoffe."
+      },
+      {
+        "icon": "dollar",
+        "titel": "Wie das Geld fließt",
+        "text": "Verkauf der Produkte an Abnehmer; dazu Lizenzgebühren für die Marke an über 350 weiteren Standorten."
+      }
+    ],
+    "beleg": [
+      8,
+      5
+    ]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Benzin und Diesel stellen auch andere Raffinerien her, an der Golfküste laut Bericht billiger. Operativer Gewinn: 2022 4.054 Mio. $, 2024 nur 261 Mio. $.",
+    "begruendung": "Raffinerien liefern ein austauschbares Produkt; die Gewinne schwanken stark (2020 operativer Verlust, 2022 Rekord). Es gibt keinen belegten Schutz, der die Spanne stabil hält.",
+    "worauf": [
+      {
+        "icon": "chart",
+        "titel": "Raffineriemarge",
+        "text": "Im dritten Quartal 2026 blieben 54,22 $ je Barrel, ein Jahr zuvor 19,16 $."
+      },
+      {
+        "icon": "factory",
+        "titel": "Kostenlage",
+        "text": "Raffinerien an der Golfküste haben laut Bericht meist niedrigere Produktionskosten."
+      },
+      {
+        "icon": "scale",
+        "titel": "Abspaltung 2027",
+        "text": "Die Schmierstoffe sollen 2027 abgespalten werden; die Stilllegung in Mississauga kostete 109 Mio. $."
+      }
+    ],
+    "beleg": [
+      3,
+      4,
+      8
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-08-26",
+      "art": "sonstiges",
+      "text": "Der Verwaltungsrat genehmigt ein neues Rückkaufprogramm für eigene Aktien über 1,5 Mrd. $ und löst das alte ab.",
+      "beleg": [
+        9
+      ]
+    },
+    {
+      "datum": "2026-10-28",
+      "art": "chefwechsel",
+      "text": "Steve Ledbetter, bisher Präsident und Betriebschef, wird ab 1.1.2027 Konzernchef; Franklin Myers wird Executive Chairperson.",
+      "beleg": [
+        6
+      ]
+    },
+    {
+      "datum": "2026-11-19",
+      "art": "chefwechsel",
+      "text": "Shawn Carsten, bisher Finanzchef von Golden Pass LNG, wird ab 1.1.2027 Finanzchef von HF Sinclair.",
+      "beleg": [
+        7
+      ]
+    }
   ]
 }
