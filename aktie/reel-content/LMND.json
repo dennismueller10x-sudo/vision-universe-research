@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "LMND",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Ein Versicherer, bei dem ein *Chatbot* fast alle Policen abschließt.",
   "satz": "Ein digitaler Versicherer aus New York: Versicherungen für Mieter, Hausbesitzer, Haustiere, Autos und Leben per App, mit Bots für Abschluss und Schäden.",
@@ -42,10 +42,52 @@
     "richtig": 1,
     "text": "AI Jim nimmt Schadenmeldungen im Chat auf und zahlt manche Schäden in Sekunden. AI Maya schließt die Policen ab."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Mieter, Hausbesitzer, Haustierhalter und Autofahrer; knapp 3 Mio. Kunden Ende 2025." },
+      { "icon": "shield", "titel": "Wofür", "text": "Versicherungsschutz; der Bot AI Maya und Schnittstellen schließen 98 % der Policen ab." },
+      { "icon": "loop", "titel": "Wie das Geld fließt", "text": "Prämien; ein Teil geht an Rückversicherer. Verdiente Prämien 2025: 536,3 Mio. $." }
+    ],
+    "beleg": [0, 1]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Policen gibt es auch bei Allstate, Progressive und GEICO, oft im Paket: Lemonade verlor 2025 bei 737,9 Mio. $ Umsatz 165,5 Mio. $.",
+    "worauf": [
+      { "icon": "pct", "titel": "Schadenquote", "text": "Von 100 $ Bruttoprämie gingen 2025 64 $ in Schäden, nach 73 $ im Jahr 2024." },
+      { "icon": "down", "titel": "Weg aus den Verlusten", "text": "Nettoverlust 122,9 Mio. $ in den ersten neun Monaten 2026, im Gesamtjahr 2025 165,5 Mio. $." },
+      { "icon": "loop", "titel": "Fremdes Kapital", "text": "Rückversicherer tragen einen Teil der Prämien; Hannover Re finanziert ab 2027 Werbung bis 250 Mio. $." }
+    ],
+    "begruendung": "Der Bericht nennt Wettbewerb über Preis, Leistung und Service; Konkurrenten haben laut Bericht mehr Kapital und bekanntere Namen. Eine Kundenbindung in Zahlen nennt er nicht.",
+    "beleg": [0, 1, 2, 3]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-11-05",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Umsatz 336,1 Mio. $, Nettoverlust 43,7 Mio. $; in neun Monaten 888,5 Mio. $ Umsatz.",
+      "beleg": [4, 2]
+    },
+    {
+      "datum": "2026-07-27",
+      "art": "chefwechsel",
+      "text": "Nick Stead wird ab 1. Januar 2027 Finanzchef; Tim Bixby wechselt vom Finanzchef in den Verwaltungsrat.",
+      "beleg": [5]
+    },
+    {
+      "datum": "2026-06-22",
+      "art": "sonstiges",
+      "text": "Hannover Re sagt Lemonade 2027 und 2028 Kapital für Werbeausgaben zu, höchstens 250 Mio. $ gleichzeitig.",
+      "beleg": [3]
+    }
+  ],
   "belege": [
     { "titel": "Lemonade: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1691421/000169142126000016/lmnd-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "Lemonade: Aktionärsbrief viertes Quartal 2025", "url": "https://www.sec.gov/Archives/edgar/data/1691421/000169142126000006/lmndshareholderletterq42.htm", "abgerufen": "2026-12-06" },
     { "titel": "Lemonade: Quartalsbericht drittes Quartal 2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/1691421/000169142126000068/lmnd-20260930.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Lemonade: Finanzierungsvertrag mit Hannover Re (Form 8-K, 24.06.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1691421/000169142126000041/lmnd-20260622.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Lemonade: Finanzierungsvertrag mit Hannover Re (Form 8-K, 24.06.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1691421/000169142126000041/lmnd-20260622.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Lemonade: Ergebnismitteilung drittes Quartal 2026 (Form 8-K, Item 2.02, 05.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1691421/000169142126000064/lmnd-20261105.htm", "abgerufen": "2026-12-13" },
+    { "titel": "Lemonade: neuer Finanzchef Nick Stead (Form 8-K, Item 5.02, 27.07.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1691421/000169142126000050/lmnd-20260727.htm", "abgerufen": "2026-12-13" }
   ]
 }
