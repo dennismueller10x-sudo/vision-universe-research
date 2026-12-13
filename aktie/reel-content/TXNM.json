@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "TXNM",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Strom für Albuquerque – und für ein Rechenzentrum von *Meta*.",
   "satz": "Eine Holding mit zwei regulierten Stromversorgern in New Mexico und Texas, die rund 842.000 Haushalte und Firmen beliefern oder anschließen.",
@@ -41,12 +41,32 @@
     "richtig": 1,
     "text": "TNMP betreibt Leitungen und bringt Strom von Händlern zu den Kunden. Eigene Kraftwerke hat nur PNM."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "home", "titel": "Wer zahlt", "text": "Rund 842.000 Haushalte und Firmen in New Mexico; in Texas zahlen Stromhändler für die Leitungen." },
+      { "icon": "bolt", "titel": "Wofür", "text": "Strom erzeugen, transportieren und verteilen (PNM) sowie reiner Netzbetrieb in Texas (TNMP)." },
+      { "icon": "scale", "titel": "Wie das Geld fließt", "text": "Tarife setzt die Aufsicht; PNM beantragte am 24.11.2026 ab Oktober 2027 plus 172 Mio. $." }
+    ],
+    "beleg": [0, 3, 5]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["lizenz"],
+    "satz": "In New Mexico gibt es laut 10-K keinen direkten Wettbewerb um Stromkunden, die Aufsicht setzt die Preise; operative Marge 2020 bis 2025 zwischen 12 % und 23 %.",
+    "beleg": [0, 6]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-24", "art": "sonstiges", "text": "PNM beantragt in New Mexico neue Tarife ab Oktober 2027: 172,2 Mio. $ mehr Erlös.", "beleg": [5] },
+    { "datum": "2026-10-30", "art": "ergebnis", "text": "Neun Monate 2026: Gewinn 238,4 Mio. $ nach 161,2 Mio. $ im Vorjahreszeitraum.", "beleg": [3] },
+    { "datum": "2026-10-27", "art": "uebernahme", "text": "Anhörungen zur Übernahme durch Blackstone Infrastructure sind in New Mexico für 19.01. bis 01.02.2027 angesetzt.", "beleg": [4] }
+  ],
   "belege": [
     { "titel": "TXNM Energy: Form 10-K für das Geschäftsjahr 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1108426/000110842626000006/pnm-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "TXNM Energy und Blackstone Infrastructure verlängern die Fusionsvereinbarung (Juli 2026)", "url": "https://www.barchart.com/story/news/3342020/txnm-energy-and-blackstone-infrastructure-extend-merger-agreement", "abgerufen": "2026-12-06" },
     { "titel": "Albuquerque Journal: TXNM und Blackstone verlängern Frist nach Rückschlag bei der Aufsicht", "url": "https://www.abqjournal.com/business/txnm-blackstone-extend-115-billion-sale-deadline-after-regulatory-setback/3084994", "abgerufen": "2026-12-06" },
     { "titel": "TXNM Energy: Quartalsbericht drittes Quartal 2026 (Form 10-Q, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1108426/000110842626000070/pnm-20260930.htm", "abgerufen": "2026-12-09" },
     { "titel": "TXNM Energy: Stand der Fusion, neuer Zeitplan der Aufsicht in New Mexico (Form 8-K, 27.10.2026, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1108426/000110842626000064/pnm-20261027.htm", "abgerufen": "2026-12-09" },
-    { "titel": "PNM: Antrag auf neue Tarife 2027 (Form 8-K, 24.11.2026, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1108426/000110842626000072/pnm-20261124.htm", "abgerufen": "2026-12-09" }
+    { "titel": "PNM: Antrag auf neue Tarife 2027 (Form 8-K, 24.11.2026, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1108426/000110842626000072/pnm-20261124.htm", "abgerufen": "2026-12-09" },
+    { "titel": "SEC: Finanzdaten von TXNM Energy (XBRL companyfacts, Umsatz und operatives Ergebnis 2020 bis 2025)", "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001108426.json", "abgerufen": "2026-12-13" }
   ]
 }
