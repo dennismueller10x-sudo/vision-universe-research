@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "CDP",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Der Vermieter, dessen wichtigste Mieter beim *Militär* arbeiten.",
   "satz": "Ein Immobilienfonds (REIT), der Büros und Rechenzentrums-Hüllen direkt an US-Militärstandorten an Regierung und Rüstungsfirmen vermietet.",
@@ -41,11 +41,31 @@
     "richtig": 2,
     "text": "96,5 % der Defense/IT-Flächen waren Ende 2025 vermietet, die Rechenzentrums-Hüllen sogar zu 100 %."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "bank", "titel": "Wer zahlt", "text": "US-Regierung (35,4 % der Jahresmiete) und ein Cloud-Konzern (11,3 %); die zehn größten: 64,4 %." },
+      { "icon": "building", "titel": "Wofür", "text": "Büros nahe Stützpunkten und 33 Rechenzentrums-Hüllen in Nord-Virginia, oft nach Mieterwunsch." },
+      { "icon": "cal", "titel": "Wie das Geld fließt", "text": "Miete: Regierungsverträge meist ein Jahr mit Verlängerung, Rechenzentren langfristig, Staffelmiete." }
+    ],
+    "beleg": [5, 0]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["wechselkosten"],
+    "satz": "Mieter mit Sicherheitsausbau (SCIF, Zutrittskontrolle) ziehen ungern um: Seit zehn Jahren bleiben mindestens 75 %, 2025 waren es 79,3 %.",
+    "begruendung": "Belegt ist die Bindung der Mieter in Zahlen; Wettbewerber nennt der Bericht nicht, nur harten Wettbewerb um Zukäufe. Daher nische statt klar.",
+    "beleg": [5, 0]
+  },
+  "zuletzt": [
+    { "datum": "2026-12-01", "art": "chefwechsel", "text": "Konzernchef Stephen Budorick ist vorübergehend abwesend; Betriebschef Britt Snider führt das Unternehmen übergangsweise.", "beleg": [4] },
+    { "datum": "2026-10-29", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 208,8 Mio. $, Gewinn 49,8 Mio. $, FFO 0,71 $ je Aktie.", "beleg": [3] }
+  ],
   "belege": [
     { "titel": "COPT Defense: Ergebnisse Gesamtjahr 2025 (Pressemitteilung, Exhibit 99.1)", "url": "https://investors.copt.com/financial-information/sec-filings/content/0000860546-26-000007/cdp12312025ex991.htm", "abgerufen": "2026-12-06" },
     { "titel": "Business Wire: COPT Defense Reports Strong Full Year 2025 Results", "url": "https://www.businesswire.com/news/home/20260205614011/en/COPT-Defense-Reports-Strong-Full-Year-2025-Results", "abgerufen": "2026-12-06" },
     { "titel": "COPT Defense: Quartalsbericht drittes Quartal 2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/860546/000086054626000048/cdp-20260930.htm", "abgerufen": "2026-12-09" },
     { "titel": "COPT Defense: Ergebnisse drittes Quartal 2026 (8-K, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/860546/000086054626000044/cdp09302026ex991.htm", "abgerufen": "2026-12-09" },
-    { "titel": "COPT Defense: 8-K vom 01.12.2026 (Chef in Krankheitsauszeit, Interims-CEO)", "url": "https://www.sec.gov/Archives/edgar/data/860546/000086054626000052/cdp-20261130.htm", "abgerufen": "2026-12-09" }
+    { "titel": "COPT Defense: 8-K vom 01.12.2026 (Chef in Krankheitsauszeit, Interims-CEO)", "url": "https://www.sec.gov/Archives/edgar/data/860546/000086054626000052/cdp-20261130.htm", "abgerufen": "2026-12-09" },
+    { "titel": "COPT Defense: Jahresbericht 2025 (Form 10-K, Item 1 und Lagebericht, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/860546/000086054626000011/cdp-20251231.htm", "abgerufen": "2026-12-13" }
   ]
 }

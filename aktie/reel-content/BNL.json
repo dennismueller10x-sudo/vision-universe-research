@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "BNL",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Ein Vermieter, dessen größter Mieter eine *Großbäckerei* ist.",
   "satz": "Ein Immobilienkonzern (REIT), der rund 770 Hallen, Fabriken, Läden und Restaurants besitzt und langfristig an jeweils einen Mieter vermietet.",
@@ -33,10 +33,35 @@
     "richtig": 1,
     "text": "Lager, Fabriken und Lebensmittelwerke brachten Ende 2025 rund 62 % der Jahresmiete, Handel rund 30 %."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "building", "titel": "Wer zahlt", "text": "206 Mieter aus 57 Branchen; der größte, Roskam Baking, bringt 3,9 % der Jahresmiete." },
+      { "icon": "factory", "titel": "Wofür", "text": "Nutzung von 771 Hallen, Fabriken und Läden, meist an einen Mieter je Objekt vermietet." },
+      { "icon": "cal", "titel": "Wie das Geld fließt", "text": "Miete über Verträge von mindestens 10 Jahren, fast alle mit jährlicher Erhöhung." }
+    ],
+    "beleg": [0, 3]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Fonds und Investoren mit billigerem Kapital konkurrieren um dieselben Objekte; Halt geben Verträge: 9,6 Jahre Restlaufzeit, 99,8 % vermietet.",
+    "begruendung": "Laut Bericht ist der Markt hart umkämpft, Wettbewerber haben mehr Mittel und niedrigere Kapitalkosten; einen eigenen Vorsprung nennt er nicht.",
+    "worauf": [
+      { "icon": "users", "titel": "Zahlungsfähige Mieter", "text": "Die zehn größten Mieter bringen 21,1 % der Jahresmiete, die 20 größten 34,3 %." },
+      { "icon": "pct", "titel": "Zinsen und Kapital", "text": "Wachstum durch Zukäufe: Schulden von 2,52 Mrd. $ Ende 2025 und neue Aktien im August 2026." },
+      { "icon": "cal", "titel": "Laufzeit der Verträge", "text": "Restlaufzeit im Schnitt 9,6 Jahre; 97,6 % der Mieten steigen laut Vertrag um durchschnittlich 2,1 % im Jahr." }
+    ],
+    "beleg": [0, 3]
+  },
+  "zuletzt": [
+    { "datum": "2026-10-28", "art": "ergebnis", "text": "Drittes Quartal 2026: Erlöse 121,9 Mio. $, Gewinn 28,1 Mio. $, bereinigter Betriebsertrag (AFFO) 0,39 $ je Aktie.", "beleg": [2] },
+    { "datum": "2026-07-28", "art": "sonstiges", "text": "Neuer Terminkredit über 300 Mio. $, fällig im Januar 2030.", "beleg": [4] }
+  ],
   "belege": [
     { "titel": "Broadstone Net Lease: Jahresbericht 2025 (Form 10-K, Portfolio nach Objektart und Mieter)", "url": "https://www.sec.gov/Archives/edgar/data/1424182/000142418226000012/bnl-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "Broadstone Net Lease: Mitteilung zu den Ergebnissen 2025 (SEC 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1424182/000142418226000005/bnl-20260218.htm", "abgerufen": "2026-12-06" },
     { "titel": "Broadstone Net Lease Announces Third Quarter 2026 Results (Pressemitteilung, Portfolio und Aktienverkauf)", "url": "https://finviz.com/news/410645/broadstone-net-lease-announces-third-quarter-2026-results", "abgerufen": "2026-12-09" },
-    { "titel": "SEC: Broadstone Net Lease, Quartalsbericht Form 10-Q bis 30.09.2026 (Kennzahlen über die XBRL-Schnittstelle)", "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001424182.json", "abgerufen": "2026-12-09" }
+    { "titel": "SEC: Broadstone Net Lease, Quartalsbericht Form 10-Q bis 30.09.2026 (Kennzahlen über die XBRL-Schnittstelle)", "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001424182.json", "abgerufen": "2026-12-09" },
+    { "titel": "Broadstone Net Lease: Term Loan II über 300 Mio. $ (Form 8-K, 28.07.2026, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1424182/000142418226000065/bnl-20260728.htm", "abgerufen": "2026-12-13" }
   ]
 }
