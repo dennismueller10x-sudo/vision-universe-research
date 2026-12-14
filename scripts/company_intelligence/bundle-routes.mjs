@@ -12,7 +12,6 @@
 export const SIGNATURES = {
   'company-intelligence/config/rollout.js': 'VUCompanyIntelligenceRollout',
   'company-intelligence/api/contract.js': 'PRODUCTION_GENERATION_MISMATCH',
-  'company-intelligence/ui/stock-section.js': 'VUCompanyIntelligenceStock=',
   'discover/ui/detail.js': 'dv3-profi'
 };
 

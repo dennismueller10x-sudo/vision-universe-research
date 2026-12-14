@@ -357,8 +357,11 @@
     if (!U || !CI || !CIR || !CIR.enabled(st.ticker, {})) return;
     var ex = CIR.eligibility ? CIR.eligibility[st.ticker] : null;
     st.ci = { state: "LOADING" };
-    function done(ci) { if (state !== st) return; st.ci = ci; if (st.mode === "analyse") fillAnalyse(); }
-    CI.load(st.ticker, { enabled: true, base: CIR.base, expectedGeneration: CIR.stage === 1 ? CIR.expectedGeneration : undefined }).then(function (p) {
+    /* Höchstens 10 s (wie zuvor die Discover-Anzeige): danach „nicht verfügbar“ statt endlos laden. Ein Wechsel der Aktie bricht
+       die Anfrage nicht ab; eine späte Antwort ändert die neue Seite nicht (state !== st). */
+    var ctl = typeof AbortController === "function" ? new AbortController() : null, deadline = ctl ? root.setTimeout(function () { ctl.abort(); }, 10000) : 0;
+    function done(ci) { if (deadline) root.clearTimeout(deadline); deadline = 0; if (state !== st) return; st.ci = ci; if (st.mode === "analyse") fillAnalyse(); }
+    CI.load(st.ticker, { enabled: true, base: CIR.base, expectedGeneration: CIR.stage === 1 ? CIR.expectedGeneration : undefined, signal: ctl ? ctl.signal : undefined }).then(function (p) {
       if (!p || p.state !== "AVAILABLE" || (ex && p.companyId !== ex.companyId)) return done({ state: "UNAVAILABLE", reason: p && p.reason });
       st.company = U.build(p, { modules: ex ? ex.modules : null });
       if (st.masterOnly && st.company.name) st.view = masterView(st.ticker, st.company.name);

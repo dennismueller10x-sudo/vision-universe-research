@@ -124,3 +124,15 @@ test("UN-7 · Aktie nur aus dem Stamm: das freigegebene Kapitel ist nie leer (ED
   assert.ok(empty, "Hinweis bei leerem Kapitel");
   for (const banned of ["keine Meldungen enthalten", "Kein bestätigter kommender Termin"]) assert.ok(!empty[2].includes(banned), banned);
 });
+
+test('UN-8 · Umsatzwachstum: ein schwächerer Rückgang bleibt ein Rückgang, der Wechsel über null ist ausdrücklich (aus der früheren Discover-Anzeige übernommen)', () => {
+  const { direction } = require("../../../aktie/unternehmen.js");
+  for (const [previous, current, word] of [
+    [-48, -22.93, "Rückgang schwächer"], [-5, -10, "Rückgang stärker"],
+    [-5, 5, "wieder Wachstum"], [5, -5, "jetzt Rückgang"],
+    [-5, 0, "kein Rückgang mehr"], [5, 0, "kein Wachstum mehr"],
+    [0, 5, "jetzt Wachstum"], [0, -5, "jetzt Rückgang"],
+    [18, 24, "beschleunigt"], [24, 18, "verlangsamt"], [-5, -5, "unverändert"]
+  ]) assert.equal(direction({ metric: "revenue_growth", previous, current }), word, previous + " -> " + current);
+  assert.equal(direction({ metric: "total_debt", previous: 1, current: 2 }), "gestiegen");
+});

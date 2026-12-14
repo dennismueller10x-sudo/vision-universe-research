@@ -3,15 +3,10 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 const context={VUCompanyIntelligence:{safeLink:url=>{try{const u=new URL(url);return u.protocol==='https:'&&!u.username&&!u.password?u.href:null;}catch{return null;}}}};
-vm.runInNewContext(readFileSync('company-intelligence/ui/stock-section.js','utf8'),context);
-const {viewModel,freshness,storyType,changeLabel}=context.VUCompanyIntelligenceStock;
-test('report titles use explicit source form/year and never guess an ambiguous year',()=>{
- const name=context.VUCompanyIntelligenceStock.materialName;
- assert.equal(name({type:'FINANCIAL_REPORT',label:'View the 2025 SEC Form 10-K'}),'Jahresbericht 2025');
- assert.equal(name({type:'FINANCIAL_REPORT',label:'Form 20-F Annual Report'}),'Jahresbericht');
- assert.equal(name({type:'FINANCIAL_REPORT',label:'Form 10-K 2024 and 2025'}),'Jahresbericht');
- assert.equal(name({type:'FINANCIAL_REPORT',label:'Form 10-Q 2026'}),'Quartalsbericht');
-});
+// 13.12.2026: Das Datenbild steht in company-intelligence/api/view-model.js; Titel, Etiketten und Veraenderungswoerter der
+// Anzeige prueft products/aktie/tests/unternehmen.test.mjs (Aktienanalyse, UN-1 bis UN-7).
+context.globalThis=context;vm.runInNewContext(readFileSync('company-intelligence/api/view-model.js','utf8'),context);
+const {viewModel,freshness}=context.VUCompanyIntelligenceViewModel;
 const now=Date.parse('2026-10-07T15:00:00Z'),cid='iss_cik_0001318605';
 const news=(id,date,extra={})=>({companyId:cid,newsId:id,canonicalUrl:'https://www.tesla.com/'+id,publishedAt:date,eventType:'NEWS',...extra});
 test('publication freshness never substitutes observation/update timestamps',()=>{
@@ -43,24 +38,11 @@ test('confirmed results supersede only the same issuer and fiscal-period estimat
  assert.equal(viewModel(payload,now).estimates.length,0);assert.equal(viewModel(payload,now).confirmed.length,2);assert.equal(payload.events.length,3);
  for(const change of [{companyId:'other'},{fiscalQuarter:'Q4'},{fiscalYear:2025},{fiscalQuarter:null},{eventType:'EARNINGS_CALL'},{confirmationStatus:'ESTIMATED'},{eventStatus:'CANCELLED'}])assert.equal(viewModel({companyId:cid,events:[estimate,{...result,...change}]},now).estimates.length,1);
 });
-test('type pills reuse existing deterministic categories without inferring new facts',()=>{
- assert.equal(storyType({eventType:'NEWS',categories:['Buyback']}),'Aktienrückkauf');assert.equal(storyType({eventType:'NEWS',categories:['Other']}),'Unternehmensmeldung');assert.equal(storyType({eventType:'MATERIAL_SEC_EVENT'}),'SEC / Regulatorisch');assert.equal(storyType({eventType:'EARNINGS_PUBLISHED'}),'Geschäftszahlen');
-});
-test('revenue contraction remains a decline even when its rate improves; crossing zero is explicit',()=>{
- for(const [previous,current,label] of [
-  [-48,-22.93,'Rückgang abgeschwächt'],[-5,-10,'Rückgang verstärkt'],
-  [-5,5,'Wachstum statt Rückgang'],[5,-5,'Rückgang statt Wachstum'],
-  [-5,0,'Kein Umsatzrückgang'],[5,0,'Kein Umsatzwachstum'],
-  [0,5,'Umsatzwachstum'],[0,-5,'Umsatzrückgang'],
-  [18,24,'Beschleunigt'],[24,18,'Verlangsamt'],[-5,-5,'Unverändert']
- ])assert.equal(changeLabel({metric:'revenue_growth',previous,current}),label);
- assert.equal(changeLabel({metric:'total_debt',previous:1,current:2}),'Gestiegen');
-});
 
 test('new official earnings news does not silently freshen stale normalized financial metrics',()=>{
  const f={state:'AVAILABLE',stale:true,reportingPeriod:'2025-12-31',metrics:{cash_and_equivalents:{current:{value:100,unit:'CNY'}}},whatChanged:[]};
  const payload={companyId:cid,latestFinancials:f,news:[news('q2-release','2026-08-24',{categories:['Earnings'],headline:'Second Quarter 2026 Unaudited Financial Results'})]};
- const m=viewModel(payload,now);assert.equal(m.recent.length,1);assert.equal(storyType(m.recent[0]),'Geschäftszahlen');assert.equal(payload.latestFinancials.stale,true);assert.equal(payload.latestFinancials.reportingPeriod,'2025-12-31');assert.deepEqual(Array.from(m.metrics),['cash_and_equivalents']);
+ const m=viewModel(payload,now);assert.equal(m.recent.length,1);assert.deepEqual(Array.from(m.recent[0].categories),['Earnings']);assert.equal(payload.latestFinancials.stale,true);assert.equal(payload.latestFinancials.reportingPeriod,'2025-12-31');assert.deepEqual(Array.from(m.metrics),['cash_and_equivalents']);
 });
 
 test('90-day publication boundary respects a real clock and retains date-only precision',()=>{
