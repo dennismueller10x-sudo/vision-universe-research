@@ -3,7 +3,7 @@
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {resolve,dirname} from 'node:path';
 import {createHash} from 'node:crypto';
-export const KEEP_SEPARATE=/^\/(?:company-intelligence\/(?:config\/rollout|api\/contract|ui\/stock-section)|discover\/ui\/detail)\.js$/;
+export const KEEP_SEPARATE=/^\/(?:company-intelligence\/(?:config\/rollout|api\/contract)|discover\/ui\/detail)\.js$/;
 export async function bundleDiscover({root,output,readSource = p => readFile(resolve(root,p),'utf8')}) {
  const page=resolve(output,'discover/index.html');
  let html=await readFile(page,'utf8');const chunks=[],sources=new Map();

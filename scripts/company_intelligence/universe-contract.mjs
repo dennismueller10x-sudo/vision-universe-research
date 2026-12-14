@@ -9,7 +9,7 @@ import {validateManifest} from './public-delivery.mjs';
 import {eligibilityValid,moduleNames} from './universe-approval.mjs';
 import {failureDetail} from './failure-detail.mjs';
 const require=createRequire(import.meta.url),api=require('../../company-intelligence/api/contract.js');
-const sandbox={VUCompanyIntelligence:api};runInNewContext(readFileSync(new URL('../../company-intelligence/ui/stock-section.js',import.meta.url),'utf8'),sandbox);
+const sandbox={VUCompanyIntelligence:api};sandbox.globalThis=sandbox;runInNewContext(readFileSync(new URL('../../company-intelligence/api/view-model.js',import.meta.url),'utf8'),sandbox);
 export async function universeContracts(directory){
  let currentIssuer=null;
  try {
@@ -20,7 +20,7 @@ export async function universeContracts(directory){
   const p=JSON.parse(b);values.set(path,p);
   if(path==='index.json'||path.includes('/lookup/'))continue;
   currentIssuer=p.companyId;const r=m.eligibility[p.companyId];assert(r,p.companyId);assert.deepEqual(p.eligibility.modules,r.modules);assert.equal(p.sourceUsagePolicy,undefined); // provenance policy lives in generation manifest
-  const vm=sandbox.VUCompanyIntelligenceStock.viewModel(p,Date.parse(m.generatedAt));
+  const vm=sandbox.VUCompanyIntelligenceViewModel.viewModel(p,Date.parse(m.generatedAt));
   assert.equal(Boolean(p.companyProfile),r.modules.profile,p.companyId+':profile');
   assert.equal(p.latestFinancials.state==='AVAILABLE'&&vm.metrics.length>0,r.modules.financials,p.companyId+':financials');
   assert.equal(vm.changes.length>0,r.modules.whatChanged,p.companyId+':whatChanged');

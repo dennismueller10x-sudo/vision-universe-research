@@ -81,9 +81,12 @@
   function direction(c) {
     if (c.metric === "revenue_growth") {
       if (c.current === c.previous) return "unverändert";
+      /* Ein schwächerer Rückgang bleibt ein Rückgang; der Wechsel über null wird ausdrücklich benannt. */
       if (c.current < 0 && c.previous < 0) return c.current > c.previous ? "Rückgang schwächer" : "Rückgang stärker";
       if (c.current > 0 && c.previous < 0) return "wieder Wachstum";
       if (c.current < 0 && c.previous > 0) return "jetzt Rückgang";
+      if (c.current === 0) return c.previous < 0 ? "kein Rückgang mehr" : "kein Wachstum mehr";
+      if (c.previous === 0) return c.current > 0 ? "jetzt Wachstum" : "jetzt Rückgang";
       return c.current > c.previous ? "beschleunigt" : "verlangsamt";
     }
     if (c.metric === "gross_margin" || c.metric === "operating_margin") return c.absolute > 0 ? "ausgeweitet" : c.absolute < 0 ? "verringert" : "unverändert";
