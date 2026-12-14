@@ -577,6 +577,29 @@
         official: price && isNum(price.value) && price.date ? { value: price.value, date: String(price.date).slice(0, 10) } : null });
     }).catch(function () { return null; });
   }
+  /* Kopf tickt mit (Steuerung 14.12.2026): In der Hauptsitzung meldet dayLive den letzten Punkt desselben 1T-Takts wie das
+     Chartende (assets/vu-day-chart.js#feed: Tagesverlauf und Live-Punkte), Prozent gegen den veröffentlichten Vortagesschluss -
+     wie die Live-Köpfe von Quant, Technical und Discover. Nach Sitzungsende bleibt der letzte Wert, bis der Tag wechselt (dann null).
+     Form wie core/session-quote.js#provisional ({value, changePct, base, label}), damit rangePct gleich rechnet. Nur Anzeige (ADR-002).
+     Liefert eine Funktion zum Abmelden. */
+  function dayLive(ticker, price, fn) {
+    var DC = root.VUDayChart, F = DC && DC.feed ? DC.feed(ticker) : null, DV = root.VUCore && root.VUCore.DayView, live = null;
+    if (!F || !F.sub || !DV || !price || !isNum(price.value) || price.value <= 0 || !price.date) return function () {};
+    var off = String(price.date).slice(0, 10);
+    return F.sub(function () {
+      var fs = F.st;
+      if (!fs) return;
+      if (live && live.day !== fs.day) { live = null; fn(null); }
+      /* Ist der amtliche Schluss schon vom gezeigten Tag, gilt er selbst. */
+      if (!fs.regular || off >= fs.day) return;
+      var m = F.model(), pts = m && m.points ? m.points.filter(function (x) { return x[0] >= fs.session.open && x[0] <= fs.session.close; }) : [];
+      var last = pts[pts.length - 1];
+      if (!last || !isNum(last[1]) || (live && live.at === last[0] && live.value === last[1])) return;
+      var stand = "Stand " + DV.berlinHm(last[0]) + " Uhr";
+      live = { value: last[1], changePct: (last[1] / price.value - 1) * 100, base: price.value, at: last[0], day: fs.day, stand: stand, label: "live · " + stand };
+      fn(live);
+    });
+  }
   /**
    * Kurschart mit der einen Zeitleiste in host. opt: {onRange({id, pct, label}), height, label}.
    * @returns {Promise<{dispose:function}|null>}
@@ -710,10 +733,10 @@
       if (!el) return false;
       el.setAttribute("data-vsk-ticker", t);
       bindHearts(el);
-      var chartHost = el.querySelector("[data-vsk-chart]"), quote = null, lastRange = null;
+      var chartHost = el.querySelector("[data-vsk-chart]"), quoteSQ = null, lastRange = null;
       /* Kopf: vorläufiger Sitzungskurs, solange der amtliche Schluss dieser Sitzung fehlt (sessionQuote). */
       function paintHead(r) {
-        var mv = el.querySelector("[data-vsk-move]"), since = el.querySelector("[data-vsk-since]"), px = el.querySelector("[data-vsk-price]");
+        var mv = el.querySelector("[data-vsk-move]"), since = el.querySelector("[data-vsk-since]"), px = el.querySelector("[data-vsk-price]"), quote = live || quoteSQ;
         if (px && quote) px.textContent = money(quote.value, v.price.currency);
         var day = !r || r.id === "1T";
         var SQ = root.VUCore && root.VUCore.SessionQuote;
@@ -724,8 +747,12 @@
         if (dh) dh.setRange(day ? "1T" : r.id);
       }
       var dh = null, row = el.querySelector("[data-vsk-price]");
-      dayHead(row && row.parentNode, t, v.price).then(function (h) { if (!h) return; if (!el.isConnected) { h.dispose(); return; } dh = h; paintHead(lastRange); });
-      sessionQuote(t, v.price).then(function (q) { if (!q || !el.isConnected) return; quote = q; paintHead(lastRange); });
+      var live = null, liveStop = null;
+      dayHead(row && row.parentNode, t, v.price).then(function (h) {
+        if (!h) return; if (!el.isConnected) { h.dispose(); return; } dh = h; paintHead(lastRange);
+        liveStop = dayLive(t, v.price, function (x) { if (!el.isConnected) { if (liveStop) liveStop(); return; } live = x; paintHead(lastRange); });
+      });
+      sessionQuote(t, v.price).then(function (q) { if (!q || !el.isConnected) return; quoteSQ = q; paintHead(lastRange); });
       if (chartHost) mountChart(chartHost, t, { height: 170, bleed: false,
         extendedReference: function () { return v.price && isNum(v.price.value) && v.price.date ? { price: v.price.value, date: String(v.price.date).slice(0, 10) } : null; },
         onRange: function (r) { lastRange = r; paintHead(r); } }).then(function (c) { if (!c) loadSeries(t).then(function (p) { if (el.isConnected) drawPreviewChart(el, p); }); });
@@ -762,7 +789,7 @@
     fmt: Object.freeze({ num: num, pct: pct, money: money, compact: compact, dateShort: dateShort, esc: esc }),
     html: Object.freeze({ preview: previewHtml, compare: compareHtml }),
     data: Object.freeze({ ready: ready, getJSON: getJSON, load: load, loadWatch: loadWatch, loadSeries: loadSeries, loadIntraday: loadIntraday, loadDetail: loadDetail, seriesPath: seriesPath, script: script, sessionQuote: sessionQuote, dayReady: dayReady }),
-    chart: Object.freeze({ mount: mountChart, dayHead: dayHead }),
+    chart: Object.freeze({ mount: mountChart, dayHead: dayHead, dayLive: dayLive }),
     ui: Object.freeze({ popup: popup, bindHearts: bindHearts, toast: toast, watchStore: watchStore, openCompare: openCompare, comparePartner: comparePartner })
   });
 });
