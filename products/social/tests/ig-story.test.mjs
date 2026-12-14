@@ -83,3 +83,13 @@ test("ST8 · Freigabe-Eingaben: nur mit FREIGEBEN, Story-Kandidat und vollem Abd
   assert.ok(freigabeEingaben({ ...ok, STORY_ABDRUCK: "abc" }).fehler);
   assert.ok(freigabeEingaben({}).fehler);
 });
+
+test("ST9 · Briefing nur am Tag nach dem Boersenschluss, nie zweimal", async () => {
+  const { briefingFuerTag } = await import("../producer/ig-story.mjs");
+  const um = (d) => new Date(d + "T11:40:00Z");
+  assert.equal(briefingFuerTag("2026-12-11", um("2026-12-12")), true, "Freitag am Samstag");
+  assert.equal(briefingFuerTag("2026-12-11", um("2026-12-13")), false, "nicht am Sonntag");
+  assert.equal(briefingFuerTag("2026-12-11", um("2026-12-14")), false, "nicht am Montag");
+  assert.equal(briefingFuerTag("2026-12-14", um("2026-12-15")), true, "Montag am Dienstag");
+  assert.equal(briefingFuerTag("2026-12-15", um("2026-12-15")), false, "nicht am selben Tag");
+});
