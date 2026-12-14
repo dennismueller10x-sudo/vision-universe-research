@@ -105,6 +105,9 @@ try{
   await page.addInitScript(({key,state})=>localStorage.setItem(key,JSON.stringify(state)),{key:STORAGE_KEY,state});
   page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.url().includes('/company-intelligence/data/'))responses.push({url:r.url(),status:r.status()});});
   await gotoWithRetry(page,consumerUrl(origin,ticker),{waitUntil:'domcontentloaded'});await showChapter(page);
+  /* Aktienanalyse zeigt das Kapitel schon im Laden (aria-busy=true); gezaehlt und geprueft wird erst der fertige Stand
+     (14.12.2026: TSLA zaehlte 2 von 3 Datenpfaden, der dritte war noch unterwegs). Die Pruefungen selbst bleiben. */
+  await chapterSettled(page);
   const chapter=page.locator('.ci-company-intelligence');assert(!(await chapter.innerText()).includes('derzeit nicht verfügbar'),ticker);assert.deepEqual(errors,[]);await eventually(async()=>!(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)));assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
   assertConsumerResponses(responses,ticker);
   await chapterSettled(page);assert.equal(await page.locator('vu-navigation').count(),1);assert(await chapter.locator('a').count()>0);await scrollForScreenshot(chapter);const screenshot=await shoot(page,out+'/'+ticker+'-390.png');
