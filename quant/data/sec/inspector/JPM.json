@@ -1,15 +1,15 @@
 {
   "cik": "0000019617",
-  "generated_at_utc": "2026-12-07T06:08:24+00:00",
+  "generated_at_utc": "2026-12-14T06:09:09+00:00",
   "versions": {
     "normalization_schema": "1.0.0",
-    "normalization_logic": "1.19.0",
-    "formula": "1.5.2",
+    "normalization_logic": "1.20.0",
+    "formula": "1.6.0",
     "provider_adapter": "sec-edgar-1.0.0",
     "quality_rules": "1.1.0",
     "metric_registry": {
       "schema_version": 1,
-      "mapping_version": "1.10.0"
+      "mapping_version": "1.12.0"
     }
   },
   "profile": {
@@ -44,7 +44,7 @@
       {
         "name": "JPMORGAN CHASE & CO",
         "from": "2009-02-02T05:00:00.000Z",
-        "to": "2026-12-04T05:00:00.000Z"
+        "to": "2026-12-11T05:00:00.000Z"
       },
       {
         "name": "J P MORGAN CHASE & CO",
@@ -64,7 +64,7 @@
     ],
     "entity_type": "operating",
     "state_of_incorporation": "DE",
-    "retrieved_at": "2026-12-07T06:07:54+00:00",
+    "retrieved_at": "2026-12-14T06:08:44+00:00",
     "is_financial": true
   },
   "calendar": {
@@ -155,15 +155,15 @@
   },
   "quality_summary": {
     "rules_version": "1.1.0",
-    "total": 41933,
+    "total": 41702,
     "by_severity": {
-      "INFO": 41590,
+      "INFO": 41359,
       "WARNING": 343
     },
     "by_code": {
       "CONCEPT_DISAGREEMENT": 313,
       "RESTATEMENT_CONFLICT": 30,
-      "UNKNOWN_CONCEPT": 41590
+      "UNKNOWN_CONCEPT": 41359
     }
   },
   "quality_errors": {
@@ -22281,7 +22281,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.5.2",
+      "formula_version": "1.6.0",
       "inputs": [
         "net_income@FY2015FY",
         "operating_cash_flow@FY2015FY",
@@ -22374,7 +22374,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.5.2",
+      "formula_version": "1.6.0",
       "inputs": [
         "net_income@FY2016FY",
         "operating_cash_flow@FY2016FY",
@@ -22467,7 +22467,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.5.2",
+      "formula_version": "1.6.0",
       "inputs": [
         "net_income@FY2017FY",
         "operating_cash_flow@FY2017FY",
@@ -22560,7 +22560,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.5.2",
+      "formula_version": "1.6.0",
       "inputs": [
         "net_income@FY2018FY",
         "operating_cash_flow@FY2018FY",
@@ -22653,7 +22653,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.5.2",
+      "formula_version": "1.6.0",
       "inputs": [
         "net_income@FY2019FY",
         "operating_cash_flow@FY2019FY",
@@ -22746,7 +22746,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.5.2",
+      "formula_version": "1.6.0",
       "inputs": [
         "net_income@FY2020FY",
         "operating_cash_flow@FY2020FY",
@@ -22839,7 +22839,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.5.2",
+      "formula_version": "1.6.0",
       "inputs": [
         "net_income@FY2021FY",
         "operating_cash_flow@FY2021FY",
@@ -22932,7 +22932,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.5.2",
+      "formula_version": "1.6.0",
       "inputs": [
         "net_income@FY2022FY",
         "operating_cash_flow@FY2022FY",
@@ -23025,7 +23025,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.5.2",
+      "formula_version": "1.6.0",
       "inputs": [
         "net_income@FY2023FY",
         "operating_cash_flow@FY2023FY",
@@ -23118,7 +23118,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.5.2",
+      "formula_version": "1.6.0",
       "inputs": [
         "net_income@FY2024FY",
         "operating_cash_flow@FY2024FY",
@@ -23211,7 +23211,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.5.2",
+      "formula_version": "1.6.0",
       "inputs": [
         "net_income@FY2025FY",
         "operating_cash_flow@FY2025FY",
@@ -23381,7 +23381,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.5.2",
+      "formula_version": "1.6.0",
       "inputs": [
         "net_income@FY2022Q1",
         "operating_cash_flow@FY2022Q1",
@@ -23474,7 +23474,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.5.2",
+      "formula_version": "1.6.0",
       "inputs": [
         "net_income@FY2022Q2",
         "operating_cash_flow@FY2022Q2",
@@ -23567,7 +23567,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.5.2",
+      "formula_version": "1.6.0",
       "inputs": [
         "net_income@FY2022Q3",
         "operating_cash_flow@FY2022Q3",
@@ -23660,7 +23660,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.5.2",
+      "formula_version": "1.6.0",
       "inputs": [
         "net_income@FY2022Q4",
         "operating_cash_flow@FY2022Q4",
@@ -23753,7 +23753,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.5.2",
+      "formula_version": "1.6.0",
       "inputs": [
         "net_income@FY2023Q1",
         "operating_cash_flow@FY2023Q1",
@@ -23846,7 +23846,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.5.2",
+      "formula_version": "1.6.0",
       "inputs": [
         "net_income@FY2023Q2",
         "operating_cash_flow@FY2023Q2",
@@ -23939,7 +23939,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.5.2",
+      "formula_version": "1.6.0",
       "inputs": [
         "net_income@FY2023Q3",
         "operating_cash_flow@FY2023Q3",
@@ -24032,7 +24032,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.5.2",
+      "formula_version": "1.6.0",
       "inputs": [
         "net_income@FY2023Q4",
         "operating_cash_flow@FY2023Q4",
@@ -24125,7 +24125,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.5.2",
+      "formula_version": "1.6.0",
       "inputs": [
         "net_income@FY2024Q1",
         "operating_cash_flow@FY2024Q1",
@@ -24218,7 +24218,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.5.2",
+      "formula_version": "1.6.0",
       "inputs": [
         "net_income@FY2024Q2",
         "operating_cash_flow@FY2024Q2",
@@ -24311,7 +24311,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.5.2",
+      "formula_version": "1.6.0",
       "inputs": [
         "net_income@FY2024Q3",
         "operating_cash_flow@FY2024Q3",
@@ -24404,7 +24404,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.5.2",
+      "formula_version": "1.6.0",
       "inputs": [
         "net_income@FY2024Q4",
         "operating_cash_flow@FY2024Q4",
@@ -24497,7 +24497,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.5.2",
+      "formula_version": "1.6.0",
       "inputs": [
         "net_income@FY2025Q1",
         "operating_cash_flow@FY2025Q1",
@@ -24590,7 +24590,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.5.2",
+      "formula_version": "1.6.0",
       "inputs": [
         "net_income@FY2025Q2",
         "operating_cash_flow@FY2025Q2",
@@ -24683,7 +24683,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.5.2",
+      "formula_version": "1.6.0",
       "inputs": [
         "net_income@FY2025Q3",
         "operating_cash_flow@FY2025Q3",
@@ -24776,7 +24776,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.5.2",
+      "formula_version": "1.6.0",
       "inputs": [
         "net_income@FY2025Q4",
         "operating_cash_flow@FY2025Q4",
@@ -24869,7 +24869,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.5.2",
+      "formula_version": "1.6.0",
       "inputs": [
         "net_income@FY2026Q1",
         "operating_cash_flow@FY2026Q1",
@@ -24962,7 +24962,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.5.2",
+      "formula_version": "1.6.0",
       "inputs": [
         "net_income@FY2026Q2",
         "operating_cash_flow@FY2026Q2",
@@ -25055,7 +25055,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.5.2",
+      "formula_version": "1.6.0",
       "inputs": [
         "net_income@FY2026Q3",
         "operating_cash_flow@FY2026Q3",
