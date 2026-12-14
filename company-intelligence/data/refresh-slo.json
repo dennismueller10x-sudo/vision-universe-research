@@ -1,10 +1,10 @@
 {
  "schema": 1,
- "asOf": "2026-12-14T00:58:03.377Z",
+ "asOf": "2026-12-14T04:57:46.720Z",
  "reportAsOf": null,
- "status": "OFF",
+ "status": "WARNING",
  "refreshBasis": null,
- "refreshSLO": "HEALTHY",
+ "refreshSLO": "WARNING",
  "backlogSLO": null,
  "backlogRatio": null,
  "backlogBasis": null,
@@ -15,15 +15,18 @@
  "eligibleSourcesAvailable": null,
  "dueOverSevenDaysBlocked": null,
  "blockedByOperator": null,
- "buildSLO": "HEALTHY",
+ "buildSLO": "WARNING",
  "publicationSLO": "OFF",
  "freezeSLO": "HEALTHY",
  "rollbackFreeze": {
   "state": "VALID",
-  "hoursToExpiry": 146.4,
+  "hoursToExpiry": 142.4,
   "expiresAt": "2026-12-20T03:22:58.000Z"
  },
- "statusDrivers": [],
+ "statusDrivers": [
+  "refreshSLO",
+  "buildSLO"
+ ],
  "deliveryDeferred": null,
  "blockedByOperatorSLO": null,
  "blockedByOperatorState": null,
