@@ -187,3 +187,11 @@ html.ts-dark .nav .links>a[aria-current="page"]{background:#fff;color:#000}
 .uu-wir i{font-style:normal;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--lime);color:#000;font-weight:900}
 .uu-nur{padding-top:70px}
 @media (max-width:760px){.uu-tr{grid-template-columns:1fr 1fr 1fr}.uu-tr>b{grid-column:1/-1;padding-bottom:4px;background:#fff}.uu-th>span:first-child{display:none}.uu-tr>*{padding:12px 12px;font-size:13px}}
+.uu-engine{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:12px;align-items:stretch;margin-top:18px}
+.uu-engine>div{display:flex;flex-direction:column;gap:6px;padding:22px;border-radius:22px;background:#f2f2f0}
+.uu-engine>.uu-engine-k{background:#000;color:#fff}
+.uu-engine small{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--lime);color:#000;font-weight:900;font-size:13px}
+.uu-engine b{font-size:19px;font-weight:900;letter-spacing:-.02em}
+.uu-engine span{font-size:14px;line-height:1.45;opacity:.75}
+.uu-engine>i{align-self:center;font-style:normal;font-size:24px;font-weight:900}
+@media (max-width:760px){.uu-engine{grid-template-columns:1fr}.uu-engine>i{transform:rotate(90deg);justify-self:center}}
