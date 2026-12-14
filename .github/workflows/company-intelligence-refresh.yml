@@ -78,14 +78,15 @@ jobs:
     runs-on: ubuntu-24.04
     # Gemessen (Laeufe 23./24.11.2026): Pipeline vor dem Pages-Schritt 41-49 min (nicht mehr 25), Pages-Schritt 20-25 min. Mit publicMaxSeconds 1400
     # (universe-rollout.json, +380 s) rechnet pipelineMaxMs mit 56 min.
-    # 130 min = 56 Pipeline + >= 49 Pages-Wartefrist (refresh-dispatch-wait.mjs, Mindestwartezeit 40 min)
-    # + 15 Live-QA-Budget + 10 Reserve fuer Rollback, disable, OFF-Dispatch und Upload (refresh-live-verify.mjs, LIMITS).
-    timeout-minutes: 130
+    # 140 min = 56 Pipeline + >= 49 Pages-Wartefrist (refresh-dispatch-wait.mjs, Mindestwartezeit 40 min)
+    # + 25 Live-QA-Budget + 10 Reserve fuer Rollback, disable, OFF-Dispatch und Upload (refresh-live-verify.mjs, LIMITS).
+    # 130 -> 140 (14.12.2026): Live-QA-Budget 15 -> 25 min, damit nach langsamem Hosting (503) eine volle Wiederholung passt.
+    timeout-minutes: 140
     steps:
       - uses: actions/checkout@v4
       - name: Record job start (hard deadline for bounded live re-verification)
         # Ueberschreitet ein Schritt das Job-Timeout, wird er cancelled statt failure und der Rollback liefe nicht.
-        # refresh-live-verify.mjs plant darum alle Wiederholungen gegen JOB_STARTED_AT + 130 min - 10 min Reserve (ebenso die Wartefrist in refresh-dispatch-wait.mjs).
+        # refresh-live-verify.mjs plant darum alle Wiederholungen gegen JOB_STARTED_AT + 140 min - 10 min Reserve (ebenso die Wartefrist in refresh-dispatch-wait.mjs).
         run: echo "JOB_STARTED_AT=$(date +%s)" >> "$GITHUB_ENV"
       - uses: actions/checkout@v4
         with:

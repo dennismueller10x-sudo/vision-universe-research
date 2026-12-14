@@ -30,10 +30,10 @@
  *     abgebrochen, damit er nicht NACH dem Rollback mit altem Stand ausliefert. Ein laufender Lauf wird nie abgebrochen.
  *
  * FRIST-RECHNUNG (alles ab Jobstart `JOB_STARTED_AT`, siehe planDeadlines/guaranteedWaitMs):
- *   Job-Timeout 130 min - Reserve 10 min (Rollback, disable, OFF-Dispatch, Upload; Teil von refresh-live-verify) = Frist der Live-QA t=120.
- *   Wartefrist endet 15 min (Gesamtbudget der Live-QA) davor, t=105. Der Refresh selbst braucht gemessen 41-49 min (23./24.11.2026), mit
+ *   Job-Timeout 140 min - Reserve 10 min (Rollback, disable, OFF-Dispatch, Upload; Teil von refresh-live-verify) = Frist der Live-QA t=130.
+ *   Wartefrist endet 25 min (Gesamtbudget der Live-QA, seit 14.12.2026; vorher 15 min bei 130 min Job) davor, t=105. Der Refresh selbst braucht gemessen 41-49 min (23./24.11.2026), mit
  *   publicMaxSeconds 1400 hoechstens ca. 56 min (frueher fuer 25 min gerechnet; die Rechnung war seit dem Vollumfang veraltet).
- *   Garantiertes Warten = 130 - 10 - 15 - 56 = 49 min. EHRLICH: das sind rund 8 warme (6 min) oder rund 4 kalte Pages-Laeufe (13 min,
+ *   Garantiertes Warten = 140 - 10 - 25 - 56 = 49 min. EHRLICH: das sind rund 8 warme (6 min) oder rund 4 kalte Pages-Laeufe (13 min,
  *   FULL_UNIVERSE_ROLLOUT.md) hintereinander. Eine laengere Warteschlange scheitert weiterhin (dann Rollback nach der Frist).
  * GRENZEN (dokumentiert in CONTINUOUS_REFRESH.md): "eigener Lauf" = neuer workflow_dispatch-Lauf auf main seit dem ersten Dispatch; ein
  *   fremder Dispatch (manuell, Re-Freeze, profile-source) kann so als eigen zaehlen. Jeder (Re-)Dispatch belegt den einen Wartesteckplatz
