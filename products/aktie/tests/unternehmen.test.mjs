@@ -86,3 +86,15 @@ test('UN-5 · die Aktienseite bindet Vertrag und Rollout so ein, dass Kill-Switc
     assert.match(readFileSync(join(out, 'aktie', 'index.html'), 'utf8'), /<script src="\/company-intelligence\/config\/rollout\.js\?v=[a-f0-9]{16}"/);
   } finally { rmSync(out, { recursive: true, force: true }); }
 });
+
+test('UN-6 · jeder Link im Unternehmensteil der Aktienanalyse ist mindestens 44 px hoch (Pruefung refresh-qa.mjs)', async () => {
+  const { readFileSync } = await import('node:fs');
+  const css = readFileSync(new URL('../../../aktie/app.css', import.meta.url), 'utf8');
+  for (const sel of ['.ak .ak-an-doc{', '.ak .ak-an-news{', '.ak .ak-an-bel a{']) {
+    const i = css.indexOf(sel);
+    assert.ok(i >= 0, sel);
+    const rule = css.slice(i, css.indexOf('}', i));
+    const m = rule.match(/min-height:(\d+)px/);
+    assert.ok(m && Number(m[1]) >= 44, sel + ' min-height >= 44px');
+  }
+});
