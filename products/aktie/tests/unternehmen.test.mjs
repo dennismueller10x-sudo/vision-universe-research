@@ -86,3 +86,23 @@ test('UN-5 · die Aktienseite bindet Vertrag und Rollout so ein, dass Kill-Switc
     assert.match(readFileSync(join(out, 'aktie', 'index.html'), 'utf8'), /<script src="\/company-intelligence\/config\/rollout\.js\?v=[a-f0-9]{16}"/);
   } finally { rmSync(out, { recursive: true, force: true }); }
 });
+
+test("UN-6 · jeder Link im Company-Intelligence-Kapitel ist ein Tippziel von mindestens 44 px (auch Quellen des Reels)", () => {
+  /* Anlass 13./14.12.2026: Seit dem Umzug in die Aktienanalyse (#2914) liegen „Quellen des Reels“ im Kapitel
+     (.ci-company-intelligence). Ihre Links waren 35,9 px hoch; Chromium misst sie auch im zugeklappten <details>.
+     Die Kandidaten-QA (scripts/company_intelligence/refresh-qa.mjs: Links mit Hoehe > 0 brauchen >= 44 px und https)
+     scheiterte daran in jedem Refresh (CANDIDATE_QA), Company Intelligence blieb live aus. */
+  const css = readFileSync(new URL("../../../aktie/app.css", import.meta.url), "utf8");
+  const app = readFileSync(new URL("../../../aktie/app.js", import.meta.url), "utf8");
+  const fn = (name) => { const i = app.indexOf("function " + name + "("); assert.ok(i >= 0, name); return app.slice(i, app.indexOf("\n  }\n", i)); };
+  // Die Links des Kapitels entstehen nur in anNews (secs[3]) und anDocs (secs[4]).
+  assert.match(app, /secs\[3\] \+ secs\[4\] \+ "<\/div>"/);
+  const anchors = [...(fn("anNews") + fn("anDocs")).matchAll(/'<a ([^>]*?)href=/g)].map((m) => (m[1].match(/class="([^"]+)"/) || [])[1] || null);
+  assert.deepEqual(anchors.sort(), ["ak-an-doc ci-doc k-tap", "ak-an-news ci-story k-tap", null].sort());
+  const rule = (sel) => { const m = css.match(new RegExp(sel.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\{([^}]*)\\}")); assert.ok(m, sel); return m[1]; };
+  for (const sel of [".ak .ak-an-news", ".ak .ak-an-doc", ".ak .ak-an-bel a"]) {
+    const r = rule(sel), h = Number((r.match(/(?:^|;)min-height:(\d+)px/) || [])[1]);
+    assert.ok(h >= 44, sel + " min-height " + h);
+    assert.match(r, /box-sizing:border-box/, sel);
+  }
+});
