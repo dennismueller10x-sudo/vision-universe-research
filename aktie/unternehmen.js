@@ -110,7 +110,7 @@
     options = options || {};
     var now = options.now == null ? Date.now() : options.now, today = new Date(now).toISOString().slice(0, 10), mods = options.modules || null;
     function on(k) { return !mods || mods[k] === true; }
-    var seen = {}, out = { generatedAt: p.generatedAt || null, name: null, profile: null, next: null, news: [], changes: [], docs: [], calls: [] };
+    var seen = {}, out = { generatedAt: p.generatedAt || null, name: null, figures: [], figuresPeriod: null, figuresStale: false, profile: null, next: null, news: [], changes: [], docs: [], calls: [] };
 
     var pr = p.companyProfile;
     if (on("profile") && pr && pr.state === "AVAILABLE" && pr.companyId === p.companyId && pr.language === "de") out.profile = { text: pr.description, website: safe(pr.officialWebsite) };
@@ -139,6 +139,16 @@
         .sort(function (a, b) { return order.indexOf(a.metric) - order.indexOf(b.metric); }).slice(0, 4)
         .map(function (c) { var u = c.unit === "percentage_points" ? "percent" : c.unit; return { label: METRICS[c.metric], from: value(c.previous, u), to: value(c.current, u), word: direction(c), basis: BASES[c.comparison], up: c.current >= c.previous }; });
       out.period = period(f);
+    }
+
+    /* Zuletzt berichtete Zahlen der Lieferung (Freigabe „financials“). Die Aktienanalyse zeigt sie, wo keine SEC-Kennzahlen aus
+       Discover vorliegen (Aktien nur aus dem Stamm); vorher zeigte sie die Discover-Anzeige. */
+    if (on("financials") && f && f.state === "AVAILABLE" && f.metrics) {
+      out.figures = ["revenue", "eps_diluted", "free_cash_flow", "gross_margin", "operating_margin", "net_income", "cash_and_equivalents", "total_debt"]
+        .filter(function (k) { var m = f.metrics[k]; return m && m.current && isNum(m.current.value); })
+        .map(function (k) { return { label: METRICS[k], value: value(f.metrics[k].current.value, f.metrics[k].current.unit) }; });
+      out.figuresPeriod = period(f);
+      out.figuresStale = f.stale === true;
     }
 
     if (on("documents")) {

@@ -95,8 +95,9 @@ test("UN-6 · jeder Link im Company-Intelligence-Kapitel ist ein Tippziel von mi
   const css = readFileSync(new URL("../../../aktie/app.css", import.meta.url), "utf8");
   const app = readFileSync(new URL("../../../aktie/app.js", import.meta.url), "utf8");
   const fn = (name) => { const i = app.indexOf("function " + name + "("); assert.ok(i >= 0, name); return app.slice(i, app.indexOf("\n  }\n", i)); };
-  // Die Links des Kapitels entstehen nur in anNews (secs[3]) und anDocs (secs[4]).
+  // Die Links des Kapitels entstehen nur in anNews (secs[3]) und anDocs (secs[4]); anFigures hat keine.
   assert.match(app, /secs\[3\] \+ secs\[4\] \+ "<\/div>"/);
+  assert.doesNotMatch(fn("anFigures"), /<a /);
   const anchors = [...(fn("anNews") + fn("anDocs")).matchAll(/'<a ([^>]*?)href=/g)].map((m) => (m[1].match(/class="([^"]+)"/) || [])[1] || null);
   assert.deepEqual(anchors.sort(), ["ak-an-doc ci-doc k-tap", "ak-an-news ci-story k-tap", null].sort());
   const rule = (sel) => { const m = css.match(new RegExp(sel.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\{([^}]*)\\}")); assert.ok(m, sel); return m[1]; };
@@ -135,4 +136,16 @@ test('UN-8 · Umsatzwachstum: ein schwächerer Rückgang bleibt ein Rückgang, d
     [18, 24, "beschleunigt"], [24, 18, "verlangsamt"], [-5, -5, "unverändert"]
   ]) assert.equal(direction({ metric: "revenue_growth", previous, current }), word, previous + " -> " + current);
   assert.equal(direction({ metric: "total_debt", previous: 1, current: 2 }), "gestiegen");
+});
+
+test('UN-9 · zuletzt berichtete Zahlen nur mit Freigabe „financials“, nur wo die SEC-Kennzahlen fehlen', () => {
+  const now = Date.parse("2026-12-13T12:00:00Z"), p = companyPayload(now);
+  const on = U.build(p, { now, modules: { financials: true } });
+  assert.deepEqual(on.figures.map((x) => x.label), ["Umsatz", "Gewinn je Aktie", "Bruttomarge"]);
+  assert.equal(on.figures[0].value, "180,2 Mrd. $");
+  assert.equal(on.figuresStale, false);
+  assert.deepEqual(U.build(p, { now, modules: { aktuelles: true } }).figures, []);
+  const app = require("node:fs").readFileSync(new URL("../../../aktie/app.js", import.meta.url), "utf8");
+  assert.match(app, /anFigures\(co, st\) \+ \(ci\.state === "AVAILABLE" && !secs\[3\] && !secs\[4\] \?/, "Zahlen im Kapitel, vor dem Hinweis");
+  assert.match(app, /if \(!co \|\| !co\.figures\.length \|\| anFacts\(st\.src\.detail\)\) return "";/, "keine Zahlen doppelt zu den SEC-Kennzahlen");
 });

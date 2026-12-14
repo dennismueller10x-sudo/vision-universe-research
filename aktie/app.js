@@ -404,6 +404,12 @@
       anRow("Website", co && co.profile && co.profile.website ? '<a class="ak-an-link" href="' + esc(co.profile.website) + '" target="_blank" rel="noopener noreferrer">' + esc(co.profile.website.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")) + " ↗</a>" : "");
     return rows ? '<dl class="ak-an-box k-px">' + rows + "</dl>" : "";
   }
+  /* Zahlen aus der Lieferung nur, wo die SEC-Kennzahlen oben fehlen (sonst stünde dasselbe zweimal). */
+  function anFigures(co, st) {
+    if (!co || !co.figures.length || anFacts(st.src.detail)) return "";
+    return '<div class="ak-an-figs"><div class="ak-an-lab k-px"><span>Zuletzt berichtet' + (co.figuresPeriod ? " · " + esc(co.figuresPeriod) : "") + (co.figuresStale ? " · nicht mehr aktuell" : "") + '</span></div><div class="ak-an-facts k-px"><div>' +
+      co.figures.slice(0, 3).map(function (x) { return '<p class="ci-kpi"><b>' + esc(x.value) + "</b><span>" + esc(x.label) + "</span></p>"; }).join("") + "</div></div></div>";
+  }
   function anSec(id, no, label, h2, body) {
     return '<section id="' + id + '" class="ak-an-s k-px"><div class="ak-an-no">' + no + " · " + esc(label) + "</div>" + (h2 ? '<h2 class="ak-an-h2">' + h2 + "</h2>" : "") + body + "</section>";
   }
@@ -482,7 +488,7 @@
       (ci ? '<div class="ci-company-intelligence" data-experience="aktie" data-state="' + esc(ci.state) + '"' + (ci.companyId ? ' data-company-id="' + esc(ci.companyId) + '" data-generated-at="' + esc(ci.generatedAt) + '"' : "") + ' aria-busy="' + (ci.state === "LOADING") + '">' +
         (ci.state === "UNAVAILABLE" ? '<p class="ak-an-ft k-px">Unternehmensmeldungen sind derzeit nicht verfügbar. Bitte später erneut versuchen.</p>' : "") +
         /* Freigegeben, aber ohne Meldungen, Unterlagen und SEC-Kennung: das Kapitel bleibt sichtbar statt leer (0 px). */
-        (ci.state === "AVAILABLE" && !secs[3] && !secs[4] ? '<p class="ak-an-ft k-px ci-empty">Aus den letzten 90 Tagen liegen zu diesem Unternehmen keine neuen Unternehmensmeldungen vor.</p>' : "") + secs[3] + secs[4] + "</div>" : secs[3] + secs[4]) +
+        anFigures(co, st) + (ci.state === "AVAILABLE" && !secs[3] && !secs[4] ? '<p class="ak-an-ft k-px ci-empty">Aus den letzten 90 Tagen liegen zu diesem Unternehmen keine neuen Unternehmensmeldungen vor.</p>' : "") + secs[3] + secs[4] + "</div>" : secs[3] + secs[4]) +
       '<p class="ak-an-ft k-px">' + (st.masterOnly ? "Angaben" : "Zahlen") + ' aus den Berichten des Unternehmens an die SEC' + (co && co.generatedAt ? ", Meldungen Stand " + esc(U.day(co.generatedAt)) : "") + ". Keine Empfehlung.</p></div>";
   }
   function fillAnalyse() {
