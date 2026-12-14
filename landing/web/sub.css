@@ -174,3 +174,16 @@ html.ts-dark .nav .links>a[aria-current="page"]{background:#fff;color:#000}
 .uu-spiel-l li{display:flex;flex-direction:column;gap:3px;padding-left:18px;border-left:4px solid var(--lime)}
 .uu-spiel-l b{font-size:17px;font-weight:900}
 .uu-spiel-l span{font-size:14.5px;line-height:1.45;opacity:.75}
+.uu-vgl{padding-top:90px}
+.uu-vgl-s{max-width:720px;margin-top:18px;font-size:clamp(16px,1.4vw,19px);line-height:1.5;opacity:.8}
+.uu-tab{margin-top:30px;border-radius:28px;overflow:hidden;background:#f2f2f0}
+.uu-tr{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;align-items:center;border-top:1px solid #e2e2de}
+.uu-tr>*{padding:18px 20px;font-size:14.5px;line-height:1.4}
+.uu-tr>b{font-weight:800;font-size:15.5px}
+.uu-tr>span{opacity:.75}
+.uu-th{border-top:0}.uu-th>span{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;opacity:.6}
+.uu-tr>.uu-wir{background:#000;color:#fff;opacity:1;height:100%;display:flex;align-items:center}
+.uu-th>.uu-wir{color:var(--lime);opacity:1}
+.uu-wir i{font-style:normal;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--lime);color:#000;font-weight:900}
+.uu-nur{padding-top:70px}
+@media (max-width:760px){.uu-tr{grid-template-columns:1fr 1fr 1fr}.uu-tr>b{grid-column:1/-1;padding-bottom:4px;background:#fff}.uu-th>span:first-child{display:none}.uu-tr>*{padding:12px 12px;font-size:13px}}
