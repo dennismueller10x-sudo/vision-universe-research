@@ -164,6 +164,15 @@ async function main() {
         const after = await page.evaluate((s) => +(document.querySelector(s + ".vu-day")?.getAttribute("data-points") || 0), scope);
         if (!(after > before)) fails.push("Live-Tick verlängert die Linie nicht (" + before + " -> " + after + ") " + await page.evaluate((T) => { const F = window.VUDayChart && window.VUDayChart.feed(T); return F ? JSON.stringify({ ticks: F.ticks.slice(-3).map((p) => [new Date(p[0]).toISOString(), p[1]]), live: F.st && F.st.live, lastQuote: new Date(F.lastQuote).toISOString(), now: new Date().toISOString(), qa: window.__qaLive, tail: (F.model() || { points: [] }).points.slice(-2).map((p) => new Date(p[0]).toISOString()) }) : "kein Feed"; }, T));
       }
+      /* Kopf tickt mit (Steuerung 14.12.2026): in der Hauptsitzung zeigt der Kopf der Aktienseite den Wert am Chartende. */
+      if (TICKS && time === "sitzung" && (world === "aktie" || world === "vorschau")) {
+        const kc = await page.evaluate((s) => {
+          const zahl = (t) => Number(String(t || "").replace(/[^0-9,]/g, "").replace(",", "."));
+          const end = document.querySelector(s + ".vu-day-label-live, " + s + ".vu-day-label-last"), kopf = document.querySelector(s + (s ? "[data-vsk-price]" : "#ak-price"));
+          return { end: end ? zahl(end.textContent) : null, kopf: kopf ? zahl(kopf.textContent) : null };
+        }, scope);
+        if (!(kc.end > 0) || Math.abs(kc.kopf - kc.end) > 0.005) fails.push("Kopfkurs " + kc.kopf + " ungleich Chartende " + kc.end);
+      }
       const m = await page.evaluate((s) => {
         const day = document.querySelector(s + ".vu-day"), svg = day && day.querySelector("svg");
         const ticks = svg ? [...svg.querySelectorAll(".vu-day-tick")].map((e) => e.textContent) : [];

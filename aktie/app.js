@@ -65,7 +65,7 @@
      Schluss der laufenden bzw. eben beendeten Hauptsitzung fehlt, der vorläufige Sitzungskurs (Owner-Lesart 11.12.2026,
      core/session-quote.js: „vorläufig · Stand HH:MM Uhr MEZ“; nie Vor-/Nachbörse). Andere Zeiträume: Bewegung des Charts. */
   function paintHead() {
-    var st = state, v = st && st.view, r = st && st.lastRange, q = st && st.quote;
+    var st = state, v = st && st.view, r = st && st.lastRange, q = st && (st.live || st.quote);
     if (!v || !v.price) return;
     var px = doc.getElementById("ak-price"), mv = doc.getElementById("ak-move"), since = doc.getElementById("ak-since"), note = doc.getElementById("ak-chart-note");
     if (px) px.textContent = F.money(q ? q.value : v.price.value, v.price.currency);
@@ -586,6 +586,15 @@
       if (!h) return;
       if (state !== st) { h.dispose(); return; }
       st.dayHead = h; paintHead();
+      liveKopf(st);
+    });
+  }
+  /* Kopf tickt mit (Steuerung 14.12.2026): in der Hauptsitzung der Wert am Chartende (assets/vu-stock-sheet.js#dayLive). */
+  function liveKopf(st) {
+    if (st.liveStop || !S.chart.dayLive) return;
+    st.liveStop = S.chart.dayLive(st.ticker, st.view.price, function (x) {
+      if (state !== st) { if (st.liveStop) { st.liveStop(); st.liveStop = null; } return; }
+      st.live = x; paintHead();
     });
   }
   /* ------------------------------------------------------------- Geldfluss
@@ -638,6 +647,7 @@
   }
   function show(ticker, mod) {
     if (state && state.dayHead) state.dayHead.dispose();
+    if (state && state.liveStop) { state.liveStop(); state.liveStop = null; }
     var st = state = { ticker: ticker, range: "1J", daily: null, long: null, src: null, view: null, mode: mod === "analyse" ? "analyse" : "page", pending: mod && mod !== "analyse" ? mod : null, settled: false };
     main.setAttribute("aria-busy", "true");
     root.scrollTo(0, 0);
