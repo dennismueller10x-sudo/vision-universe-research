@@ -106,3 +106,21 @@ test("UN-6 · jeder Link im Company-Intelligence-Kapitel ist ein Tippziel von mi
     assert.match(r, /box-sizing:border-box/, sel);
   }
 });
+
+test("UN-7 · Aktie nur aus dem Stamm: das freigegebene Kapitel ist nie leer (EDGAR aus iss_cik_, sonst Hinweis)", () => {
+  /* Anlass 14.12.2026: Wiederherstellung 49221205551 scheiterte in der Profil-QA (universe-browser-qa.mjs) an BNT. Ohne
+     Discover-Daten (masterOnly) und ohne Meldungen war .ci-company-intelligence leer (0 px, "element is not visible"). */
+  const app = readFileSync(new URL("../../../aktie/app.js", import.meta.url), "utf8");
+  const i = app.indexOf("function anDocs("), docs = app.slice(i, app.indexOf("\n  }\n", i));
+  const m = docs.match(/\/\^iss_cik_\(\\d\{1,10\}\)\$\//);
+  assert.ok(m, "CIK aus der Firmenkennung");
+  const re = new RegExp(m[0].slice(1, -1));
+  assert.equal(re.exec("iss_cik_0001837429")[1], "0001837429");
+  assert.equal(re.exec("vu_0123456789abcd"), null);
+  assert.match(U.edgarUrl("0001837429"), /^https:\/\/www\.sec\.gov\/cgi-bin\/browse-edgar\?action=getcompany&CIK=0001837429/);
+  assert.match(docs, /if \(!cik && st\.ci && st\.ci\.state === "AVAILABLE"\)/);
+  // Ohne Meldungen, Unterlagen und CIK steht ein sichtbarer Hinweis im Kapitel; keine der von den QAs verbotenen Wendungen.
+  const empty = app.match(/ci\.state === "AVAILABLE" && !secs\[3\] && !secs\[4\] \? '(<p class="[^"]*ci-empty[^"]*">([^<]+)<\/p>)'/);
+  assert.ok(empty, "Hinweis bei leerem Kapitel");
+  for (const banned of ["keine Meldungen enthalten", "Kein bestätigter kommender Termin"]) assert.ok(!empty[2].includes(banned), banned);
+});

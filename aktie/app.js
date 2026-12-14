@@ -448,7 +448,11 @@
       co.docs.forEach(function (x) { rows.push([x.badge, x.title, x.date ? U.day(x.date) : "", x.url]); });
       co.calls.forEach(function (x) { rows.push(["Call", x.title, x.date ? U.day(x.date) : "", x.url]); });
     }
-    var edgar = U && d.fundamentals && U.edgarUrl(d.fundamentals.cik);
+    /* Aktien nur aus dem Stamm (masterOnly) haben keine Discover-Fundamentaldaten: die CIK steht dann in der geprüften
+       Firmenkennung der Lieferung (iss_cik_<CIK>). So hat das Kapitel auch ohne Meldungen und Unterlagen eine Quelle. */
+    var cik = d.fundamentals && d.fundamentals.cik;
+    if (!cik && st.ci && st.ci.state === "AVAILABLE") cik = (/^iss_cik_(\d{1,10})$/.exec(String(st.ci.companyId || "")) || [])[1];
+    var edgar = U && cik && U.edgarUrl(cik);
     if (edgar) rows.push(["SEC", "Alle Berichte bei der SEC", "EDGAR", edgar]);
     var bel = (c && c.belege || []).filter(function (b) { return b && b.url && /^https:\/\//.test(b.url); });
     if (!rows.length && !bel.length) return "";
@@ -473,7 +477,9 @@
       /* Marke für die Live-Prüfung der Auslieferung (scripts/company_intelligence/*-qa.mjs): nur wenn die Auslieferung die
          Unternehmensdaten für diese Aktie freigibt; Zustand, Firma und Datenstand wie bisher am Kapitel. */
       (ci ? '<div class="ci-company-intelligence" data-experience="aktie" data-state="' + esc(ci.state) + '"' + (ci.companyId ? ' data-company-id="' + esc(ci.companyId) + '" data-generated-at="' + esc(ci.generatedAt) + '"' : "") + ' aria-busy="' + (ci.state === "LOADING") + '">' +
-        (ci.state === "UNAVAILABLE" ? '<p class="ak-an-ft k-px">Unternehmensmeldungen sind derzeit nicht verfügbar. Bitte später erneut versuchen.</p>' : "") + secs[3] + secs[4] + "</div>" : secs[3] + secs[4]) +
+        (ci.state === "UNAVAILABLE" ? '<p class="ak-an-ft k-px">Unternehmensmeldungen sind derzeit nicht verfügbar. Bitte später erneut versuchen.</p>' : "") +
+        /* Freigegeben, aber ohne Meldungen, Unterlagen und SEC-Kennung: das Kapitel bleibt sichtbar statt leer (0 px). */
+        (ci.state === "AVAILABLE" && !secs[3] && !secs[4] ? '<p class="ak-an-ft k-px ci-empty">Aus den letzten 90 Tagen liegen zu diesem Unternehmen keine neuen Unternehmensmeldungen vor.</p>' : "") + secs[3] + secs[4] + "</div>" : secs[3] + secs[4]) +
       '<p class="ak-an-ft k-px">' + (st.masterOnly ? "Angaben" : "Zahlen") + ' aus den Berichten des Unternehmens an die SEC' + (co && co.generatedAt ? ", Meldungen Stand " + esc(U.day(co.generatedAt)) : "") + ". Keine Empfehlung.</p></div>";
   }
   function fillAnalyse() {
