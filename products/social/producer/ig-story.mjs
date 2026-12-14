@@ -125,7 +125,17 @@ async function bildAlsDataUrl(url) {
   return "data:" + typ + ";base64," + Buffer.from(await r.arrayBuffer()).toString("base64");
 }
 
-export async function sammeln({ anzahlNews = 2, heute = new Date(), maxBriefingAlterTage = 2 } = {}) {
+/** Das Briefing kommt genau EINMAL in die Story: am Tag nach seinem Boersenschluss
+ *  (Owner 14.12.2026). Freitag laeuft am Samstag; Sonntag und Montag ohne Briefing,
+ *  statt dasselbe noch einmal zu posten. Datum nach Berliner Kalender. */
+export function briefingFuerTag(briefingDatum, heute = new Date()) {
+  const tag = new Date(heute.toLocaleString("en-US", { timeZone: "Europe/Berlin" }));
+  tag.setDate(tag.getDate() - 1);
+  const gestern = tag.getFullYear() + "-" + String(tag.getMonth() + 1).padStart(2, "0") + "-" + String(tag.getDate()).padStart(2, "0");
+  return String(briefingDatum) === gestern;
+}
+
+export async function sammeln({ anzahlNews = 2, heute = new Date() } = {}) {
   const index = await holen(SITE + "/news/");
   const kandidaten = [];
   for (const p of newsLinks(index).slice(0, 8)) {
@@ -137,10 +147,7 @@ export async function sammeln({ anzahlNews = 2, heute = new Date(), maxBriefingA
   let briefing = null;
   const daten = briefingDates(await holen(SITE + "/marktbriefing/"));
   if (daten.length) {
-    const alter = (heute - new Date(daten[0] + "T22:00:00Z")) / 86400000;
-    /* Ein Briefing von vorgestern ist keine Tagesnachricht mehr (Wochenende: Freitag zaehlt bis Sonntag). */
-    const grenze = maxBriefingAlterTage + ([0, 1].includes(heute.getUTCDay()) ? 1.5 : 0);
-    if (alter <= grenze) {
+    if (briefingFuerTag(daten[0], heute)) {
       const b = parseBriefing(await holen(SITE + "/marktbriefing/" + daten[0] + "/"));
       if (b) briefing = Object.assign(b, { datum: daten[0], url: SITE + "/marktbriefing/" + daten[0] + "/" });
     }
