@@ -530,7 +530,7 @@
       "role": "Pressemitteilungen, Earnings, Praesentationen je Emittent (issuerId).",
       "producer": "scripts/company_intelligence/cli.py",
       "workflow": "company-intelligence.yml",
-      "schedule": "Takte aus core/registry/schedule.json (Werktage 00:17, 03:10, 05:05, 07:00, 09:35, 12:10, 20:40; am Wochenende alle 3 h; Refresh-Kette company-intelligence-refresh.yml)",
+      "schedule": "Takte aus core/registry/schedule.json (Werktage 00:17, 03:10, 05:05, 07:00, 09:35, 12:10, 20:40; am Wochenende alle 3 h bis 18:17, dann 20:40; Refresh-Kette company-intelligence-refresh.yml)",
       "freshness": { "kind": "none" },
       "consumers": ["/company-intelligence/ (Vorschau)"]
     },
