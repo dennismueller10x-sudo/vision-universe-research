@@ -25,7 +25,9 @@ export function companyPayload(now = Date.parse("2026-12-13T12:00:00Z")) {
     materials: [{ companyId, type: "PRESENTATION", fiscalQuarter: "Q3", fiscalYear: 2026, date: day(-45), url: "https://ir.aboutamazon.com/q3-2026-slides.pdf" },
       { companyId, type: "SEC_FACT_FILING_REFERENCE", url: "https://www.sec.gov/fact.htm" }],
     earningsBundles: [], timeline: [],
-    latestFinancials: { state: "AVAILABLE", fiscalQuarter: "Q3", fiscalYear: 2026, whatChanged: [
+    latestFinancials: { state: "AVAILABLE", fiscalQuarter: "Q3", fiscalYear: 2026, stale: false,
+      metrics: { revenue: { current: { value: 180200000000, unit: "USD" } }, eps_diluted: { current: { value: 1.95, unit: "USD/shares" } }, gross_margin: { current: { value: 53.17, unit: "percent" } } },
+      whatChanged: [
       { metric: "revenue_growth", comparison: "PREVIOUS_QUARTER_YOY_GROWTH", previous: 19.62, current: 12.09, unit: "percent" },
       { metric: "free_cash_flow", comparison: "YEAR_AGO_QUARTER", previous: 430000000, current: -34840000000, unit: "USD" },
       { metric: "gross_margin", comparison: "YEAR_AGO_QUARTER", previous: 50.79, current: 53.17, absolute: 2.38, unit: "percentage_points" },
