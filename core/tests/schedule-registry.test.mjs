@@ -206,8 +206,13 @@ test("SZ-CI-1 · Company Intelligence Takte (25.11.2026): Werktags-Slot 05:05, W
   const werktag = ci.filter((e) => e.cron.endsWith(" * * 1-5")).map(min).sort((a, b) => a - b);
   const wochenende = ci.filter((e) => e.cron.endsWith(" * * 0,6"));
   assert.deepEqual(werktag, [17, 190, 305, 420, 575, 730, 1240], "00:17 03:10 05:05 07:00 09:35 12:10 20:40");
-  assert.equal(wochenende.length, 1);
-  assert.equal(wochenende[0].cron, "17 */3 * * 0,6", "Wochenende alle 3 h, 8 Slots");
+  /* Wochenende: alle 3 h bis 18:17, dann 20:40 statt 21:17 (14.12.2026): Job refresh 140 min, Worst Case 21:17 + 140 = 23:37 laege im
+     Fenster 23-00 UTC; 20:40 + 140 = 23:00 wie werktags. */
+  assert.deepEqual(wochenende.map((e) => e.cron).sort(), ["17 0-18/3 * * 0,6", "40 20 * * 0,6"], "Wochenende 7 Slots alle 3 h bis 18:17, dann 20:40");
+  const JOB_MIN = 140;
+  assert.equal(Number(/timeout-minutes: (\d+)/.exec(wf("company-intelligence-refresh.yml").split("\n  refresh:")[1] || "")?.[1]), JOB_MIN, "Job refresh 140 min");
+  const starts = [...werktag, ...[0, 3, 6, 9, 12, 15, 18].map((h) => h * 60 + 17), 20 * 60 + 40];
+  for (const m of starts) assert.ok(m + JOB_MIN <= 23 * 60, "Start " + m + " laeuft im Worst Case in 23-00 UTC");
   // Lauf ca. 75-80 min (Pipeline + Auslieferung + Live-QA) plus Wache 30 min: Abstand mindestens 110 min, auch ueber Mitternacht.
   const GUARD_MIN = 30, RUN_MIN = 80;
   for (let i = 0; i < werktag.length; i++) {

@@ -14,6 +14,7 @@ import {runCaseWithOneRetry,isRetriable,assertHostingStatuses} from './qa-retry.
 import {accessGateDiagnostics} from './browser-diagnostics.mjs';
 import {readLiveAsset,isTransientNetworkError,networkError,LIVE_SETTLE_MS,LIVE_READ_CONCURRENCY} from './live-asset-read.mjs';
 import {waitForHydratedConsumer} from './hydrated-consumer-review.mjs';
+import {qaDeadline,isBudgetError,assertCaseBudget,waitBudget,isHostingRetry} from './qa-budget.mjs';
 // Wartezeit je Seite: Runner mit hoher Last brauchten ueber 30 s (Laeufe 43256989488, 43298776094: TimeoutError, Kandidaten-QA rot).
 const QA_WAIT_MS=90000;
 const require=createRequire(import.meta.url),{chromium}=require('playwright');
@@ -21,13 +22,16 @@ const args=process.argv.slice(2),arg=k=>args[args.indexOf(k)+1],live=args.includ
 const origin='https://research.visionuniverse.de';mkdirSync(dirname(out),{recursive:true});
 const sample=JSON.parse(readFileSync(arg('--sample')));
 // Transienter Netzfehler beim Lesen der Live-Auslieferung: Bericht mit typisiertem Fehler statt Absturz ohne Bericht (die Live-Verifikation darf nur diesen Fall wiederholen).
-const transientExit=e=>{if(!live||!isTransientNetworkError(e))throw e;const t=networkError('live read',e);writeFileSync(out,JSON.stringify({status:'FAIL',mode:'ACTUAL_PRODUCTION',error:{name:t.name,code:t.code}},null,2)+'\n');console.error(t.message);process.exit(1);};
+/* Zeitbudget (qa-budget.mjs, nur live): Frist von refresh-live-verify. Vor dem harten Abbruch endet die QA selbst mit Bericht
+   (error.name QaBudgetExhausted) und belegten Hosting-Wiederholungen; ob wiederholt wird, entscheidet refresh-live-verify (decide). */
+const deadline=live?qaDeadline():null,hosting={assetHostingRetries:0,caseHostingRetries:0,caseTimeoutRetries:0};
+const transientExit=e=>{if(!live||!(isTransientNetworkError(e)||isBudgetError(e)))throw e;const t=isBudgetError(e)?e:networkError('live read',e);writeFileSync(out,JSON.stringify({status:'FAIL',mode:'ACTUAL_PRODUCTION',error:{name:t.name,code:t.code},hosting},null,2)+'\n');console.error(t.message);process.exit(1);};
 const proof=live?await(async()=>(await fetch(origin+'/company-intelligence-refresh.json?qa='+Date.now())).json())().catch(transientExit):null;
 const m=live?proof.manifest:JSON.parse(readFileSync(join(directory,'manifest.json')));assert(eligibilityValid(m));assert.equal(m.generation,sample.generation);
 const payloads=new Map();
 if(live)await new Promise(r=>setTimeout(r,Number(process.env.VU_LIVE_SETTLE_MS??LIVE_SETTLE_MS))); // Hosting nach dem Deploy setzen lassen
 await objectPool(Object.entries(m.assets),async ([path,meta])=>{
- const b=live?await readLiveAsset(origin+'/company-intelligence/data/'+path,meta,{onRetry:r=>console.log(JSON.stringify({hostingRetry:path,...r}))}):readFileSync(join(directory,path));
+ const b=live?await readLiveAsset(origin+'/company-intelligence/data/'+path,meta,{deadline,onRetry:r=>{if(isHostingRetry(r))hosting.assetHostingRetries++;console.log(JSON.stringify({hostingRetry:path,...r}));}}):readFileSync(join(directory,path));
  assert.equal(b.length,meta.bytes,path);assert.equal(createHash('sha256').update(b).digest('hex'),meta.sha256,path);payloads.set(path,b);
 },live?LIVE_READ_CONCURRENCY:12).catch(transientExit);
 const browser=await chromium.launch({headless:true,args:['--no-sandbox']}),cases=[];
@@ -58,6 +62,7 @@ try{
  // Datenrequest. Darum: (1) Diagnose im Fehlerbericht (Schranke sichtbar, Live-Commit vor/nach dem Fehler), (2) genau EINE Wiederholung mit frischer
  // Seite, nur nach einem TimeoutError des Warte-Schritts; jede inhaltliche Pruefung (assert) bleibt unveraendert streng und wird nie wiederholt.
  const runCase=async ({ticker,width,theme},attempt)=>{
+  assertCaseBudget(deadline,attempt>1?'CASE_RETRY':'CASES'); // zu wenig Zeit: Bericht statt Abbruch
   const cid=Object.keys(m.eligibility).find(c=>m.eligibility[c].tickers.includes(ticker));assert(cid,ticker);
   const expected=JSON.parse(payloads.get(`snapshots/${m.generation}/${cid}.json`)),flags=m.eligibility[cid].modules;
   const page=await browser.newPage({serviceWorkers:'block',viewport:{width,height:860},colorScheme:theme}),errors=[],requests=[],scriptFailures=[],stockResponses=[];
@@ -66,10 +71,10 @@ try{
    page.on('pageerror',e=>errors.push(String(e.stack||e.message).slice(0,500)));page.on('response',r=>{if(r.url().includes('/company-intelligence/data/'))requests.push({path:new URL(r.url()).pathname,status:r.status()});if(r.url().includes('/discover/data/stocks/'))stockResponses.push({path:new URL(r.url()).pathname,status:r.status()});if(r.request().resourceType()==='script'&&r.status()>=400)scriptFailures.push({path:new URL(r.url()).pathname,status:r.status()});});page.on('requestfailed',r=>{if(r.resourceType()==='script')scriptFailures.push({path:new URL(r.url()).pathname,error:r.failure()?.errorText});if(r.url().includes('/discover/data/stocks/'))stockResponses.push({path:new URL(r.url()).pathname,error:r.failure()?.errorText});});
    const navigationStarted=Date.now();
    await page.goto(consumerUrl(origin,ticker),{waitUntil:'domcontentloaded'});
-   await page.waitForFunction(({cid,generatedAt,main})=>{const e=document.querySelector('.ci-company-intelligence');return document.querySelector(main)?.getAttribute('aria-busy')==='false'&&e?.dataset.state==='AVAILABLE'&&e.dataset.companyId===cid&&e.dataset.generatedAt===generatedAt&&e.getAttribute('aria-busy')==='false';},{cid,generatedAt:expected.generatedAt,main:CONSUMER_MAIN},{timeout:QA_WAIT_MS});
+   await page.waitForFunction(({cid,generatedAt,main})=>{const e=document.querySelector('.ci-company-intelligence');return document.querySelector(main)?.getAttribute('aria-busy')==='false'&&e?.dataset.state==='AVAILABLE'&&e.dataset.companyId===cid&&e.dataset.generatedAt===generatedAt&&e.getAttribute('aria-busy')==='false';},{cid,generatedAt:expected.generatedAt,main:CONSUMER_MAIN},{timeout:waitBudget(deadline,QA_WAIT_MS)});
    // Price/screener hydration can replace the chapter after its first ready
    // marker. Inspect the settled real page, preserving every content assertion.
-   await waitForHydratedConsumer(page,{companyId:cid,generatedAt:expected.generatedAt,timeout:QA_WAIT_MS});
+   await waitForHydratedConsumer(page,{companyId:cid,generatedAt:expected.generatedAt,timeout:waitBudget(deadline,QA_WAIT_MS)});
    const consumerReadyMilliseconds=Date.now()-navigationStarted;
    const chapter=page.locator('.ci-company-intelligence'),text=await chapter.innerText();
    /* Erwartung aus demselben Modul wie die Seite (aktie/unternehmen.js) mit den Freigaben der Lieferung. Das Profil steht im
@@ -110,16 +115,18 @@ try{
   }catch(e){failure={ticker,cid,width,theme,attempt,message:String(e.message).slice(0,600),errors,requests,scriptFailures,stockResponses,visibleText:(await page.locator(CONSUMER_MAIN).innerText().catch(()=>'' )).slice(0,500),diagnosis:await diagnose(page)};await page.screenshot({path:out+(attempt>1?'-failure.png':'-failure-attempt1.png')}).catch(()=>{});throw e;}finally{await page.close();await new Promise(r=>setTimeout(r,750));}
  };
  await objectPool(work,c=>runCaseWithOneRetry(runCase,c,{retriable:isRetriable,onRetry:e=>{
+  if(e?.name==='TransientHostingError')hosting.caseHostingRetries++;else hosting.caseTimeoutRetries++;
   retriedAfterTimeout.push({ticker:c.ticker,width:c.width,theme:c.theme,message:String(e.message).slice(0,200),diagnosis:failure?.diagnosis||null});
   console.log(JSON.stringify({retriedAfterTimeout:{ticker:c.ticker,width:c.width,theme:c.theme,gateShown:failure?.diagnosis?.dom?.gateShown??null,liveReleaseChangedDuringQa:failure?.diagnosis?.liveReleaseChangedDuringQa??null}}));
   failure=null;
  }}),1);
  for(const ticker of sample.ineligible){
+  assertCaseBudget(deadline,'INELIGIBLE');
   const page=await browser.newPage({serviceWorkers:'block',viewport:{width:390,height:860}});await routes(page);await page.addInitScript(({key,state})=>localStorage.setItem(key,JSON.stringify(state)),{key:STORAGE_KEY,state});let requests=0;const errors=[];
   page.on('request',r=>{if(r.url().includes('/company-intelligence/data/'))requests++;});page.on('pageerror',e=>errors.push(e.message));
-  await page.goto(consumerUrl(origin,ticker));await page.waitForFunction(main=>document.querySelector(main)?.getAttribute('aria-busy')==='false',CONSUMER_MAIN,{timeout:QA_WAIT_MS});
+  await page.goto(consumerUrl(origin,ticker));await page.waitForFunction(main=>document.querySelector(main)?.getAttribute('aria-busy')==='false',CONSUMER_MAIN,{timeout:waitBudget(deadline,QA_WAIT_MS)});
   assert.equal(requests,0,ticker+':ineligible-request');assert.equal(await page.locator('.ci-company-intelligence').count(),0,ticker);assert.equal(await page.locator('vu-navigation').count(),1);assert.deepEqual(errors,[]);
   cases.push({ticker,status:'PASS',eligible:false,consumerRequests:0});await page.close();
  }
- writeFileSync(out,JSON.stringify({status:'PASS',mode:live?'ACTUAL_PRODUCTION':'REAL_CONSUMER_ROUTED_CANDIDATE',generation:m.generation,sourceCommit:release.sourceCommit,seed:sample.seed,verifiedAssets:payloads.size,protectedAccess:true,retriedAfterTimeout,cases},null,2)+'\n');
-}catch(e){writeFileSync(out,JSON.stringify({status:'FAIL',mode:live?'ACTUAL_PRODUCTION':'REAL_CONSUMER_ROUTED_CANDIDATE',generation:m.generation,failure,retriedAfterTimeout,completedCases:cases.length},null,2)+'\n');throw e;}finally{await browser.close();}
+ writeFileSync(out,JSON.stringify({status:'PASS',mode:live?'ACTUAL_PRODUCTION':'REAL_CONSUMER_ROUTED_CANDIDATE',generation:m.generation,sourceCommit:release.sourceCommit,seed:sample.seed,verifiedAssets:payloads.size,protectedAccess:true,retriedAfterTimeout,hosting,cases},null,2)+'\n');
+}catch(e){writeFileSync(out,JSON.stringify({status:'FAIL',mode:live?'ACTUAL_PRODUCTION':'REAL_CONSUMER_ROUTED_CANDIDATE',generation:m.generation,...(isBudgetError(e)?{error:{name:e.name,code:e.code}}:{}),failure,retriedAfterTimeout,hosting,completedCases:cases.length,totalCases:work.length+sample.ineligible.length},null,2)+'\n');throw e;}finally{await browser.close();}

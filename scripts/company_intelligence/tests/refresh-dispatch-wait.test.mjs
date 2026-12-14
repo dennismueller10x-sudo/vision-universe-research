@@ -99,8 +99,8 @@ const scenarios={
   assert.equal(ro.reason,'PRODUCTION_PUBLICATION_SLO_FAILED');assert.equal(ro.unchanged,undefined);assert.deepEqual(o.log.cancel,[1000]);
  },
  async runningRunGetsGraceAndIsNeverCancelled(mod){
-  // jobStart = T0-70 min -> Wartefrist T0+5, harte Frist T0+15 (Live-QA-Frist T0+20)
-  const late=sim(mod,{plans:[runPlan([0,'queued'],[3,'in_progress'],[16,'completed','success'])],deliveredAtMin:16.5,jobStartMin:-100});
+  // jobStart = T0-100 min -> Wartefrist T0+5, harte Frist T0+25 (Live-QA-Frist T0+30; Job 140 min, Live-QA-Budget 25 min seit 14.12.2026)
+  const late=sim(mod,{plans:[runPlan([0,'queued'],[3,'in_progress'],[26,'completed','success'])],deliveredAtMin:26.5,jobStartMin:-100});
   const r=await late.run();
   assert.equal(r.served,false);assert.equal(r.reason,'RUN_STILL_ACTIVE_AT_HARD_DEADLINE');assert.deepEqual(late.log.cancel,[],'laufender Lauf wird nie abgebrochen');
   const grace=sim(mod,{plans:[runPlan([0,'queued'],[3,'in_progress'],[8,'completed','success'])],deliveredAtMin:9,jobStartMin:-100});
@@ -188,7 +188,7 @@ test('Frist: Rechnung - Pipeline 56 min (gemessen 41-49 plus 6,3 durch publicMax
  const pipelineEnd=jobStart+L.pipelineMaxMs;
  assert.ok(d.waitDeadlineMs-pipelineEnd>=L.minWaitMs,'>= 40 min Wartefrist nach dem Pipelineende');
  assert.equal(real.guaranteedWaitMs(L),d.waitDeadlineMs-pipelineEnd);
- assert.equal(real.guaranteedWaitMs(L),49*MIN,'130 - 10 - 15 - 56');
+ assert.equal(real.guaranteedWaitMs(L),49*MIN,'140 - 10 - 25 - 56');
  // Worst Case: Warten bis zur harten Frist, danach bleibt mindestens minVerify; Reserve fuer Rollback bleibt immer unberuehrt
  assert.ok(d.hardDeadlineMs<d.verifyDeadlineMs&&d.verifyDeadlineMs-d.hardDeadlineMs>=L.minVerifyMs);
  assert.ok(d.verifyDeadlineMs+L.reserveMs===jobStart+WF_TIMEOUT_MS,'Rollback-Schritt laeuft innerhalb des Job-Timeouts');
