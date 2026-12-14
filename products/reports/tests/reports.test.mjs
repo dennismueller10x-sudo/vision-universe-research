@@ -4,7 +4,7 @@
 //   RP-3  Seite: Rahmen, Reihenfolge der Skripte, PDF-Regeln nur in #pdf, Release-Bau schreibt den Datenstand
 //   RP-5  PDF nur im Leser der App (Owner 07.12.2026): Vollbild, kein Drucken, kein Speichern als Datei, kein Teilen
 //   RP-4  Wortwahl: keine Empfehlung, kein Kursziel, kein Signal
-//   RP-6  Termine und Dividende (eigene Schätzung aus dem Berichtsrhythmus), Sektor als Grundmenge, Was auffällt, Ausgaben
+//   RP-6  Stand heute (keine geschätzten Termine, Owner 14.12.2026), Dividende, Sektor als Grundmenge, Was auffällt, Ausgaben, Profilseiten
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
@@ -104,9 +104,8 @@ test('RP-5 · PDF nur im Vollbild-Leser der App: kein Drucken, kein Speichern al
   assert.ok(!/In der App öffnen|Rezept dieses Reports/.test(core), 'keine Hinweise für weitergegebene PDFs');
 });
 
-test('RP-6 · Termine, Dividende, Sektor, Was auffällt, Ausgaben', () => {
-  // Berichtsrhythmus: jüngster Zeitraum Q3 (Ende 27.09., eingereicht 05.11. = 39 Tage), Q4 des Vorjahres endete am 28.12.
-  // Nächstes Quartalsende 27.12. (+364 Tage), Jahresbericht 20 Tage länger: 59 Tage -> 24.02.; ältere Zeiträume tragen das Datum der Wiederholung
+test('RP-6 · Stand heute, Dividende, Sektor, Was auffällt, Ausgaben, Profile', () => {
+  // Nur Vergangenes: jüngster Zeitraum Q3 (Ende 27.09., eingereicht 05.11.); keine Schätzung künftiger Termine
   const tmp = mkdtempSync(join(tmpdir(), 'vu-rp6-'));
   try {
     const dir = join(tmp, 'consumer'); mkdirSync(dir, { recursive: true });
@@ -115,27 +114,35 @@ test('RP-6 · Termine, Dividende, Sektor, Was auffällt, Ausgaben', () => {
     writeFileSync(join(dir, 'CIK2.json'), JSON.stringify({ tickers: ['ALT'], quarterly: { revenue: [[2019, 'Q1', '2019-03-31', 1, '2019-05-01']] }, annual: { dividends_paid: [[2018, 'FY', '2018-12-31', -1e9, '2019-02-20']] } }));
     const r = reportCalendar({ dir, tickers: ['AAPL', 'ALT'], asOf: '2026-12-04' });
     assert.equal(r.ago.AAPL, 29, 'gemeldet vor 29 Tagen (05.11.)');
-    assert.equal(r.next.AAPL, 82, 'geschätzt 24.02.2027');
+    assert.equal(r.next, undefined, 'keine geschätzten Termine');
     assert.equal(r.div.AAPL, 2e9);
-    assert.equal(r.next.ALT, undefined, 'überfällige Schätzung bleibt leer');
     assert.equal(r.div.ALT, undefined, 'alte Dividende zählt nicht');
   } finally { rmSync(tmp, { recursive: true, force: true }); }
 
   const V = core({ 'vu-discover-watchlist-v1': '[]' });
-  for (const k of ['divYield', 'repIn', 'repAgo', 'perf1w', 'divYrs']) assert.ok(Array.isArray(V.C[k]) && V.C[k].length === 3, 'Spalte ' + k);
-  assert.ok(V.C.repIn.every((v) => v === null) && V.C.divYield.every((v) => v === null), 'ohne SEC-Daten nichts erfunden');
-  V.C.repIn[0] = 3; V.C.repAgo[1] = 2; V.C.sec = ['tech', 'tech', 'fin']; V.D.sectors = { tech: 'Technologie', fin: 'Finanzen' };
-  assert.equal(V.fmt('repIn', 3), '~ Mo 07.12.', 'Schätzung als Tag mit Tilde');
+  for (const k of ['divYield', 'repAgo', 'perf1w', 'divYrs']) assert.ok(Array.isArray(V.C[k]) && V.C[k].length === 3, 'Spalte ' + k);
+  assert.equal(V.C.repIn, undefined, 'keine Spalte mit geschätzten Terminen');
+  assert.equal(V.F.repIn, undefined, 'kein Feld für geschätzte Termine');
+  assert.ok(V.C.repAgo.every((v) => v === null) && V.C.divYield.every((v) => v === null), 'ohne SEC-Daten nichts erfunden');
+  V.C.repAgo[1] = 2; V.C.sec = ['tech', 'tech', 'fin']; V.D.sectors = { tech: 'Technologie', fin: 'Finanzen' };
   assert.equal(V.fmt('repAgo', 2), 'Mi 02.12.');
   assert.equal(V.fmt('divYrs', 12), '12 Jahren');
-  const base = { t: 'T', sub: '', c: ['repIn'], s: ['repIn', 1], n: 25, k: ['cover'] };
-  assert.deepEqual(Array.from(V.run({ ...base, b: 'all', f: [['repIn', 'lte', 7]] }).all, (i) => V.C.s[i]), ['NVDA'], 'feste Bedingung in Tagen');
+  const base = { t: 'T', sub: '', c: ['repAgo'], s: ['repAgo', 1], n: 25, k: ['cover'] };
+  assert.deepEqual(Array.from(V.run({ ...base, b: 'all', f: [['repAgo', 'lte', 7]] }).all, (i) => V.C.s[i]), ['AAPL'], 'feste Bedingung in Tagen');
   assert.deepEqual(Array.from(V.run({ ...base, b: 'sec:tech', f: [] }).all, (i) => V.C.s[i]).sort(), ['AAPL', 'NVDA'], 'Sektor als Grundmenge');
   assert.match(V.ruleText({ ...base, b: 'sec:fin', f: [] }), /^Sektor Finanzen/);
   const fx = V.facts({ ...base, b: 'all', s: ['perf1y', -1], f: [] }, V.run({ ...base, b: 'all', f: [] }));
-  assert.ok(fx.some((t) => /NVIDIA legt voraussichtlich/.test(t)) && fx.some((t) => /Apple hat in den letzten 7 Tagen/.test(t)), 'Was auffällt nennt Termine');
+  assert.ok(fx.some((t) => /Apple hat in den letzten 7 Tagen/.test(t)), 'Was auffällt nennt gerade gemeldete Zahlen');
+  assert.ok(!fx.some((t) => /voraussichtlich/.test(t)), 'Was auffällt schätzt keine Termine');
   for (const t of fx) assert.ok(!/Empfehlung|Kursziel|\bSignal\b|kaufen|verkaufen/i.test(t), 'beschreibend: ' + t);
   const app = read('reports/app.js');
   assert.match(app, /localStorage\.setItem\('vu-rs-ed'/, 'Ausgaben liegen nur im Gerät');
   assert.ok(app.includes('rdkeep') && app.includes("'#/alle-themen'"), 'Ablegen im Leser, Seite mit allen Themen');
+  assert.ok(!/Wann kommen Zahlen|geschätzt/.test(app), 'keine geschätzten Termine in der App');
+  // Profilseiten: Unternehmensprofil aus der Aktienseite (aktie/reel-content), statisch, beschreibend
+  const core_ = read('reports/core.js');
+  assert.ok(core_.includes("'/aktie/reel-content/'") && /'profile'/.test(core_), 'Profilseite liest das Profil der Aktienseite');
+  for (const t of ['So verdient es Geld', 'Geldquellen', 'Stärken', 'Risiken', 'Zuletzt passiert']) assert.ok(core_.includes(t), 'Profil zeigt ' + t);
+  assert.match(core_, /keine Bewertung/, 'Profil ist beschreibend');
+  assert.ok(app.includes('V.loadProfiles('), 'PDF wartet auf die Profile');
 });

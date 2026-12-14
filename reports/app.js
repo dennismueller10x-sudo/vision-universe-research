@@ -81,7 +81,7 @@
     { q: 'Wie läuft der Kurs?', bw: 'kurs', items: [['up', 'Im Aufwind', 'perf6m', 'gte', [10, 25, 50], 'der Kurs im Aufwind ist'], ['hi', 'Nahe am Hoch', 'dist52wH', 'gte', [-10, -5, -2], 'der Kurs nahe am Hoch steht'], ['lo', 'Weit unter dem Hoch', 'dist52wH', 'lte', [-20, -35, -50], 'der Kurs weit unter dem Hoch steht'], ['rs', 'Stärker als der Markt', 'rsPct', 'gte', [70, 80, 90], 'der Kurs stärker läuft als der Markt'], ['dn', 'Ein Jahr im Minus', 'perf1y', 'lte', [0, -20, -40], 'der Kurs seit einem Jahr im Minus ist']] },
     { q: 'Wie groß?', bw: 'ueberblick', items: [['big', 'Groß', 'mcap', 'gte', [10, 50, 200], 'das Unternehmen groß ist'], ['small', 'Klein', 'mcap', 'lte', [10, 5, 2], 'das Unternehmen klein ist']] },
     { q: 'Schüttet es aus?', bw: 'dividende', items: [['dy', 'Dividendenrendite', 'divYield', 'gte', [2, 3, 5], 'die Dividendenrendite hoch ist'], ['ds', 'Dividende steigt seit Jahren', 'divYrs', 'gte', [5, 10, 15], 'die Dividende seit Jahren steigt'], ['dg', 'Dividende wächst', 'divGr', 'gte', [5, 10, 20], 'die Dividende wächst']] },
-    { q: 'Wann kommen Zahlen?', bw: 'termine', items: [['soon', 'Zahlen bald (geschätzt)', 'repIn', 'lte', [30, 14, 7], 'bald Zahlen kommen'], ['just', 'Gerade Zahlen gemeldet', 'repAgo', 'lte', [30, 14, 7], 'gerade Zahlen gemeldet wurden', 'gemeldet']] },
+    { q: 'Zuletzt gemeldet?', bw: 'gemeldet', items: [['just', 'Gerade Zahlen gemeldet', 'repAgo', 'lte', [30, 14, 7], 'gerade Zahlen gemeldet wurden', 'gemeldet']] },
     { q: 'Mehr Kennzahlen', bw: 'quant', items: [['qv', 'Quant: Bewertung hoch', 'fValue', 'gte', [60, 70, 80], 'der Quant-Faktor Bewertung hoch ist'], ['qm', 'Quant: Momentum hoch', 'fMomentum', 'gte', [60, 70, 80], 'der Quant-Faktor Momentum hoch ist'], ['qr', 'Ruhiger Kurs', 'fRisk', 'gte', [60, 70, 80], 'der Kurs ruhig läuft'],
       ['wk', 'Starke Woche', 'perf1w', 'gte', [3, 5, 10], 'die Woche stark war', 'woche'], ['rsl', 'RSI niedrig', 'rsi14', 'lte', [40, 35, 30], 'der RSI niedrig ist', 'kurs'], ['rsh', 'RSI hoch', 'rsi14', 'gte', [60, 65, 70], 'der RSI hoch ist', 'kurs'],
       ['pb', 'Niedriges KBV', 'pb', 'lte', [3, 2, 1], 'das KBV niedrig ist', 'bewertung'], ['ev', 'Niedriges EV/EBITDA', 'evEbitda', 'lte', [15, 10, 7], 'das EV/EBITDA niedrig ist', 'bewertung'], ['fcm', 'Hohe FCF-Marge', 'fcfMargin', 'gte', [10, 15, 25], 'die FCF-Marge hoch ist', 'cashflow']] }
@@ -95,11 +95,10 @@
     qualitaet: ['Qualität', ['fQuality', 'fProfitability', 'roic', 'netMargin', 'debtToEquity', 'mcap'], ['fQuality', -1]],
     kurs: ['Kurs', ['perf1y', 'perf6m', 'perf1m', 'dist52wH', 'rsPct', 'mcap'], ['perf1y', -1]],
     quant: ['Quant-Faktoren', ['fQuality', 'fGrowth', 'fProfitability', 'fValue', 'fMomentum', 'fRisk'], ['fQuality', -1]],
-    woche: ['Woche', ['perf1w', 'perf1m', 'perfYtd', 'dist52wH', 'repIn', 'mcap'], ['perf1w', -1]],
+    woche: ['Woche', ['perf1w', 'perf1m', 'perfYtd', 'dist52wH', 'rsPct', 'mcap'], ['perf1w', -1]],
     cashflow: ['Cashflow', ['fcfYield', 'fcfMargin', 'netMargin', 'roic', 'debtToEquity', 'pe'], ['fcfYield', -1]],
     dividende: ['Dividende', ['divYield', 'divGr', 'divYrs', 'payout', 'fcfYield', 'mcap'], ['divYield', -1]],
-    termine: ['Termine', ['repIn', 'repAgo', 'perf1w', 'revGrowth', 'niGrowthTtm', 'mcap'], ['repIn', 1]],
-    gemeldet: ['Gemeldet', ['repAgo', 'revGrowth', 'niGrowthTtm', 'perf1w', 'repIn', 'mcap'], ['repAgo', 1]]
+    gemeldet: ['Gemeldet', ['repAgo', 'revGrowth', 'niGrowthTtm', 'netMargin', 'perf1w', 'mcap'], ['repAgo', 1]]
   };
   var STR = ['locker', 'mittel', 'streng'];
   function thr(x, lv) { var v = x.v[lv], u = F[x.f].u; return (x.op === 'gte' ? 'ab ' : 'bis ') + V.limit(x.f, v); }
@@ -115,7 +114,7 @@
     var b = BW[bwOf(s)];
     var lsort = !s.bw && !s.s && s.wo.indexOf('list:') === 0 && !lensIds(s).length && LISTN[s.wo.slice(5)] && LISTN[s.wo.slice(5)][2];
     return { t: s.t || autoTitle(s), sub: '', b: s.wo, f: (s.x || []).concat(lensIds(s).map(function (k) { var x = LENS[k]; return [x.f, x.op, x.v[s.L[k]]]; })),
-      c: (s.c || b[1]).slice(), s: (s.s || lsort || b[2]).slice(), n: s.n || 25, k: ['cover', 'notes', 'chart', 'table', 'cards', 'method'] };
+      c: (s.c || b[1]).slice(), s: (s.s || lsort || b[2]).slice(), n: s.n || 25, k: ['cover', 'notes', 'chart', 'table', 'cards', 'profile', 'method'] };
   }
   var runS = function (s) { return V.run(recipe(s)); };
   var count = function (s) { return runS(s).all.length; };
@@ -139,9 +138,9 @@
     mk('Nasdaq-100: KGV gesunken', 'NDX', { dpe: 1 }, 'zeit', 50), mk('Große Namen unter dem Hoch', 'all', { big: 1, lo: 1 }, 'kurs'), mk('Meine Watchlist', 'wl', {}, 'kurs')];
   var QUANT = [mk('Qualität hoch', 'all', { qq: 2 }, 'quant', 50), mk('Wachstum hoch', 'all', { qg: 2 }, 'quant', 50), mk('Profitabilität hoch', 'all', { qp: 2 }, 'quant', 50), mk('Stark in drei Faktoren', 'all', { qq: 1, qg: 1, qp: 0 }, 'quant', 50),
     mk('Bewertung hoch', 'all', { qv: 2 }, 'quant', 50, { s: ['fValue', -1] }), mk('Momentum hoch', 'all', { qm: 2 }, 'quant', 50, { s: ['fMomentum', -1] }), mk('Ruhiger Kurs', 'all', { qr: 2, big: 0 }, 'quant', 50, { s: ['fRisk', -1] })];
-  /* Diese Woche: Termine (eigene Schätzung aus dem Berichtsrhythmus) und die Watchlist-Woche */
-  var WEEK = [mk('Zahlen in den nächsten 7 Tagen', 'all', {}, 'termine', 50, { x: [['repIn', 'lte', 7]] }), mk('S&P 500: Zahlen in 14 Tagen', 'SP500', {}, 'termine', 50, { x: [['repIn', 'lte', 14]] }),
-    mk('Gerade Zahlen gemeldet', 'all', {}, 'gemeldet', 50, { x: [['repAgo', 'lte', 7]] }), mk('Meine Watchlist: die Woche', 'wl', {}, 'woche', 50)];
+  /* Diese Woche: Stand heute, ohne Blick in die Zukunft (Owner 14.12.2026: keine Termine) */
+  var WEEK = [mk('Gerade Zahlen gemeldet', 'all', {}, 'gemeldet', 50, { x: [['repAgo', 'lte', 7]] }), mk('Meine Watchlist: die Woche', 'wl', {}, 'woche', 50),
+    mk('Die Woche: Stärkste im S&P 500', 'SP500', {}, 'woche', 25), mk('Starke Woche, große Werte', 'all', { big: 1, wk: 1 }, 'woche', 30)];
   /* Rückblick: Woche, Monat und laufendes Jahr, stärkste und schwächste */
   var BACK = [mk('Die Woche: Stärkste im S&P 500', 'SP500', {}, 'woche', 25), mk('Die Woche: Schwächste im S&P 500', 'SP500', {}, 'woche', 25, { s: ['perf1w', 1] }),
     mk('Der Monat: Stärkste im S&P 500', 'SP500', {}, 'kurs', 25, { c: KURS, s: ['perf1m', -1] }), mk('Der Monat: Schwächste im S&P 500', 'SP500', {}, 'kurs', 25, { c: KURS, s: ['perf1m', 1] }),
@@ -154,8 +153,7 @@
   var MARKT = mk('Der Markt nach Sektoren', 'all', { big: 0 }, 'ueberblick', 50);
   /* Report des Tages: wechselt täglich durch alle fertigen Reports mit Frage; übersprungen wird, was heute unter 5 Treffer hat */
   var POOL = DAILY.concat([
-    ['Diese Woche', 'Zahlen in den nächsten 7 Tagen', 'Wer legt in den nächsten sieben Tagen voraussichtlich Zahlen vor?', WEEK[0]],
-    ['Diese Woche', 'Gerade Zahlen gemeldet', 'Wer hat in den letzten Tagen neue Zahlen gemeldet?', WEEK[2]],
+    ['Diese Woche', 'Gerade Zahlen gemeldet', 'Wer hat in den letzten sieben Tagen neue Zahlen gemeldet?', WEEK[0]],
     ['Rückblick', 'Stärkste Woche im S&P 500', 'Welche S&P-500-Aktien hatten die stärkste Woche?', BACK[0]],
     ['Rückblick', 'Schwächster Monat im Nasdaq-100', 'Welche Nasdaq-100-Aktien hatten den schwächsten Monat?', BACK[5]],
     ['Dividende', 'Dividende steigt seit 10 Jahren', 'Wer erhöht seit mindestens zehn Jahren die Dividende?', DIV[0]],
@@ -202,7 +200,7 @@
     var h = hero(d, r);
     h += '<div class="tabs2">' + TABS.map(function (t) { return '<button class="tab" data-go="' + t[1] + '">' + t[0] + '</button>'; }).join('') + '</div>';
     h += '<section class="build" id="sec-bauen"><div class="eb">Dein eigener Report · in einem Satz</div><div class="s">Zeig mir Aktien aus <u>dem S&amp;P 500</u>, bei denen <u>der Umsatz wächst</u> und <u>das KGV gesunken ist</u>.</div><div class="bb"><a class="btn bk tap" href="' + link('b', fresh('all')) + '">Report bauen</a><button class="btn o tap" id="dice2">' + sv(I.dice, 18) + 'Überrasch mich</button></div></section>';
-    h += shead('sec-woche', 'Diese Woche', 'Termine geschätzt') + rail(WEEK);
+    h += shead('sec-woche', 'Diese Woche', 'Stand heute') + rail(WEEK);
     h += shead('sec-beliebt', 'Beliebte Reports', 'Trefferzahl von heute') + rail(POP);
     h += shead('sec-discover', 'Aus Discover', LIDS.length + ' Listen') + rail(LIDS.map(function (id) { return lst(id); }));
     h += shead('sec-themen', 'Themen als Report', THEMES.length + ' Themen · 1 Jahr') + '<div class="rail">' + FEAT.filter(function (t) { return DLIST['thema-' + t[0]]; }).map(themeTile).join('') +
@@ -221,7 +219,7 @@
     h += shead('sec-ausgaben', 'Meine Ausgaben', eds.length + ' abgelegt') + '<div class="px">' + (eds.length ? eds.map(function (e, k) {
       return '<div class="tile mine"><a class="fl g12 f1" href="#/e/' + k + '"><span class="edc">' + sv(I.pdf, 20) + '</span><span class="f1"><b style="display:block;font-size:15.5px">' + esc(e.t) + '</b><span class="sm mut">Ausgabe vom ' + V.dateDe(e.a) + ' · bleibt so</span></span></a><button class="x" data-edel="' + k + '" aria-label="Ausgabe entfernen">' + sv(I.x, 14, 2.8) + '</button></div>';
     }).join('') : '<div class="tile mut" style="font-size:14px">Noch keine Ausgabe abgelegt. Im PDF legt „Ablegen“ den Report mit dem Datenstand des Tages hier ab, wie ein Heft. Er wird nicht neu gerechnet.</div>') + '</div>';
-    h += '<p class="legal">Trefferlisten nach eingestellten Regeln auf dem Datenstand vom ' + V.dateDe(D.asOf) + '. Termine für Quartalszahlen sind eigene Schätzungen aus dem bisherigen Berichtsrhythmus. Keine Anlageberatung, keine Empfehlung.' + '</p>';
+    h += '<p class="legal">Trefferlisten nach eingestellten Regeln auf dem Datenstand vom ' + V.dateDe(D.asOf) + '. Keine Anlageberatung, keine Empfehlung.' + '</p>';
     paint('', hdr('Start'), h, '', keep === true);
     V.pdf(recipe(d[3]));
   }
@@ -273,7 +271,7 @@
       var mx = Math.max.apply(null, rows.map(function (i) { return Math.abs(C[sf][i] || 0); })) || 1, sub = cols.filter(function (k) { return k !== sf; }).slice(0, 2);
       h += '<div class="px"><div class="tile rk">' + rows.map(function (i, n) {
         var v = C[sf][i];
-        return '<a class="rr" href="' + AKTIE + C.s[i] + '"><span class="no">' + (n + 1) + '</span>' + logo(i, 's') + '<span class="f1"><span class="nm" style="display:block">' + esc(C.n[i]) + '</span><span class="sub" style="display:block">' + sub.map(function (k) { return esc(F[k].l) + ' ' + V.fmt(k, C[k][i]); }).join(' · ') + '</span><span class="mb"><i class="' + (v < 0 ? 'neg' : '') + '" style="width:' + (v == null ? 0 : Math.max(3, Math.abs(v) / mx * 100)).toFixed(1) + '%"></i></span></span><span class="c">' + spark(i, 46, 26, { sw: 1.6, color: '#fff' }) + '</span>' + val(sf, v) + '</a>';
+        return '<a class="rr" href="' + AKTIE + C.s[i] + '"><span class="no">' + (n + 1) + '</span>' + logo(i, 's') + '<span class="f1"><span class="nm" style="display:block">' + esc(C.n[i]) + '</span>' + (C.was[i] ? '<span class="sub wa" style="display:block">' + esc(C.was[i]) + '</span>' : '') + '<span class="sub" style="display:block">' + sub.map(function (k) { return esc(F[k].l) + ' ' + V.fmt(k, C[k][i]); }).join(' · ') + '</span><span class="mb"><i class="' + (v < 0 ? 'neg' : '') + '" style="width:' + (v == null ? 0 : Math.max(3, Math.abs(v) / mx * 100)).toFixed(1) + '%"></i></span></span><span class="c">' + spark(i, 46, 26, { sw: 1.6, color: '#fff' }) + '</span>' + val(sf, v) + '</a>';
       }).join('') + '</div></div>';
       var sec = {}; rows.forEach(function (i) { var s = D.sectors[C.sec[i]] || 'Sonstige'; sec[s] = (sec[s] || 0) + 1; });
       var sl = Object.keys(sec).sort(function (a, b) { return sec[b] - sec[a]; }), top = sl.slice(0, 4), rest = sl.slice(4).reduce(function (a, s) { return a + sec[s]; }, 0), col = ['#c8f531', '#ffffff', '#8f959d', '#5d636b', '#2f3134'];
@@ -353,10 +351,11 @@
   var RD = null;
   var ED = null; /* geöffnete Ausgabe (Nummer) oder null */
   function pdfView() {
-    view = 'p'; ED = null; var rc = recipe(S); R = V.pdf(rc);
+    view = 'p'; ED = null; var rc = recipe(S), at = location.hash;
     paint('pvs', hdr('PDF'), '', '', false);
     document.body.className = 'pv';
-    reader(rc, D.asOf, true);
+    $('#pdf').innerHTML = '<div class="rd-wait">Profile der Unternehmen werden geladen …</div>';
+    V.loadProfiles(rc).then(function () { if (location.hash !== at || view !== 'p') return; R = V.pdf(rc); reader(rc, D.asOf, true); });
   }
   function edView(k) {
     var e = editions()[k]; if (!e) return nav('#/meine');
@@ -448,7 +447,7 @@
     for (var t = 0; t < 60 && !best; t++) {
       var s = fresh(['all', 'all', 'all', 'SP500', 'NDX'][Math.random() * 5 | 0]), k = 2 + (Math.random() * 2 | 0);
       while (lensIds(s).length < k) s.L[keys[Math.random() * keys.length | 0]] = Math.random() * 3 | 0;
-      if ((s.L.hi != null && s.L.lo != null) || (s.L.big != null && s.L.small != null) || (s.L.up != null && s.L.dn != null) || (s.L.rsl != null && s.L.rsh != null) || (s.L.soon != null && s.L.just != null)) continue;
+      if ((s.L.hi != null && s.L.lo != null) || (s.L.big != null && s.L.small != null) || (s.L.up != null && s.L.dn != null) || (s.L.rsl != null && s.L.rsh != null)) continue;
       var n = count(s); if (n >= 5 && n <= 60) best = s;
     }
     if (!best) return toast('Kein Wurf gefunden. Noch einmal?');
