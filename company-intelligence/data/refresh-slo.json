@@ -1,18 +1,18 @@
 {
  "schema": 1,
- "asOf": "2026-12-14T20:58:03.965Z",
- "reportAsOf": "2026-12-14T12:16:18Z",
+ "asOf": "2026-12-15T00:57:58.662Z",
+ "reportAsOf": "2026-12-14T20:47:39Z",
  "status": "CRITICAL",
  "refreshBasis": "BACKLOG_RATIO_FULL_SCOPE",
  "refreshSLO": "CRITICAL",
  "backlogSLO": "CRITICAL",
- "backlogRatio": 0.266,
+ "backlogRatio": 0.283,
  "backlogBasis": "AVAILABLE_SOURCES_EXCL_BLOCKED_BY_OPERATOR",
- "backlogRatioRaw": 0.246,
- "dueOverSevenDays": 1289,
- "eligibleSources": 5245,
- "dueOverSevenDaysAvailable": 1051,
- "eligibleSourcesAvailable": 3946,
+ "backlogRatioRaw": 0.258,
+ "dueOverSevenDays": 1354,
+ "eligibleSources": 5244,
+ "dueOverSevenDaysAvailable": 1116,
+ "eligibleSourcesAvailable": 3945,
  "dueOverSevenDaysBlocked": 238,
  "blockedByOperator": {
   "sources": 1299,
@@ -23,41 +23,36 @@
   "basis": "ROBOTS_TXT_HTTP_403_OR_401"
  },
  "buildSLO": "HEALTHY",
- "publicationSLO": "WARNING",
+ "publicationSLO": "HEALTHY",
  "freezeSLO": "HEALTHY",
  "rollbackFreeze": {
   "state": "VALID",
-  "hoursToExpiry": 126.4,
+  "hoursToExpiry": 122.4,
   "expiresAt": "2026-12-20T03:22:58.000Z"
  },
  "statusDrivers": [
   "refreshSLO"
  ],
- "deliveryDeferred": {
-  "state": "DELIVERY_DEFERRED",
-  "basis": "PROFILE_SOURCE_MARKER",
-  "markerAt": "2026-12-14T17:56:48.547Z",
-  "deadline": "2026-12-14T23:30:00.000Z"
- },
+ "deliveryDeferred": null,
  "blockedByOperatorSLO": "WARNING",
  "blockedByOperatorState": "MEASURED",
  "blockedByOperatorAsOf": "2026-12-14T03:14:59.202Z",
- "pythonRuntimeSeconds": 1100.523,
+ "pythonRuntimeSeconds": 1100.906,
  "runtimeSLO": "HEALTHY",
- "newsLaneSLO": "WARNING",
- "secLaneSLO": "WARNING",
+ "newsLaneSLO": "HEALTHY",
+ "secLaneSLO": "HEALTHY",
  "robotsRun": {
-  "failed": 49,
-  "checked": 147,
-  "share": 0.3333,
+  "failed": 0,
+  "checked": 113,
+  "share": 0,
   "basis": "ROBOTS_TEMPORARY_FAILURE_OF_CHECKED_SOURCES_IN_RUN"
  },
  "robotsRolling3": {
   "runs": 3,
-  "failed": 117,
-  "checked": 421,
-  "share": 0.2779,
-  "slo": "WARNING"
+  "failed": 50,
+  "checked": 365,
+  "share": 0.137,
+  "slo": "HEALTHY"
  },
  "history": [
   {
@@ -950,6 +945,23 @@
    "robotsFailed": 49,
    "robotsChecked": 147,
    "robotsShare": 0.3333
+  },
+  {
+   "asOf": "2026-12-14T20:47:39Z",
+   "status": "CRITICAL",
+   "backlogRatio": 0.283,
+   "dueOverSevenDays": 1354,
+   "eligibleSources": 5244,
+   "blockedByOperatorShare": 0.2425,
+   "blockedByOperatorSources": 1299,
+   "backlogRatioRaw": 0.258,
+   "dueOverSevenDaysAvailable": 1116,
+   "dueOverSevenDaysBlocked": 238,
+   "blockedByOperatorOverdue": 238,
+   "blockedByOperatorLongRest": 16,
+   "robotsFailed": 0,
+   "robotsChecked": 113,
+   "robotsShare": 0
   }
  ],
  "privateOperationalRowsIncluded": false,
