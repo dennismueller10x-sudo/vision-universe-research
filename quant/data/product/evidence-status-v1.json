@@ -1,6 +1,6 @@
 {
  "schemaVersion": "evidence-status-1.0.0",
- "generatedAt": "2026-12-12T07:29:02.890Z",
+ "generatedAt": "2026-12-15T00:55:45.469Z",
  "kinds": [
   {
    "id": "HISTORICAL_REPLAY",
@@ -35,22 +35,22 @@
     "outOfSample": "nicht anwendbar - beschreibt, prüft keine Regel"
    },
    "coverage": {
-    "universe": 5331,
-    "covered": 5037,
-    "available": 4121,
+    "universe": 5332,
+    "covered": 5048,
+    "available": 4075,
     "sufficient": {
-     "m1": 2055,
-     "m3": 1983,
-     "m6": 1930,
-     "m12": 1849
+     "m1": 1947,
+     "m3": 1877,
+     "m6": 1817,
+     "m12": 1745
     },
     "broad": {
-     "m6": 735
+     "m6": 673
     },
     "reasons": {
-     "NOT_COVERED": 294,
-     "NO_PRICE_CONDITION_TODAY": 844,
-     "NO_COMPARABLE_CASE": 72
+     "NOT_COVERED": 284,
+     "NO_PRICE_CONDITION_TODAY": 902,
+     "NO_COMPARABLE_CASE": 71
     }
    }
   },
@@ -78,7 +78,7 @@
     }
    },
    "trust": {
-    "sample": 928418,
+    "sample": 928457,
     "period": [
      "1992-01-31",
      "2026-12-11"
@@ -109,7 +109,7 @@
      "id": "HISTORICAL_UNIVERSE",
      "label": "Historische Index-Zugehörigkeit (Point-in-Time)",
      "required": "mindestens 24 Stichtage",
-     "measured": "11 Stichtage",
+     "measured": "12 Stichtage",
      "state": "FAIL"
     },
     {
@@ -169,7 +169,7 @@
      "id": "PIT",
      "label": "Stände unverändert (contentHash)",
      "required": "bestanden",
-     "measured": "53 von 53 geprüft",
+     "measured": "54 von 54 geprüft",
      "state": "PASS"
     },
     {
@@ -183,14 +183,14 @@
      "id": "HISTORYDATES",
      "label": "veröffentlichte Stichtage",
      "required": "120",
-     "measured": "53",
+     "measured": "54",
      "state": "FAIL"
     },
     {
      "id": "HISTORYSPAN",
      "label": "Spanne der Historie",
      "required": "180 Tage",
-     "measured": "92 Tage",
+     "measured": "95 Tage",
      "state": "FAIL"
     },
     {
@@ -274,8 +274,8 @@
     {
      "id": "MOMENTUM_DETERIORATED",
      "trust": "LIMITED",
-     "n": 86817,
-     "titles": 4863,
+     "n": 86818,
+     "titles": 4864,
      "displayAllowed": true,
      "failed": [
       "oos",
@@ -337,22 +337,22 @@
    "setupRules": 9
   },
   "HISTORICAL_REPLAY_COVERAGE": {
-   "universe": 5331,
-   "covered": 5037,
-   "available": 4121,
+   "universe": 5332,
+   "covered": 5048,
+   "available": 4075,
    "sufficient": {
-    "m1": 2055,
-    "m3": 1983,
-    "m6": 1930,
-    "m12": 1849
+    "m1": 1947,
+    "m3": 1877,
+    "m6": 1817,
+    "m12": 1745
    },
    "broad": {
-    "m6": 735
+    "m6": 673
    },
    "reasons": {
-    "NOT_COVERED": 294,
-    "NO_PRICE_CONDITION_TODAY": 844,
-    "NO_COMPARABLE_CASE": 72
+    "NOT_COVERED": 284,
+    "NO_PRICE_CONDITION_TODAY": 902,
+    "NO_COMPARABLE_CASE": 71
    }
   }
  }

@@ -1,58 +1,58 @@
 {
  "schemaVersion": "decision-intelligence-1.0.0",
- "generatedAt": "2026-12-12T07:29:04.182Z",
- "asOf": "2026-12-11",
+ "generatedAt": "2026-12-15T00:55:46.556Z",
+ "asOf": "2026-12-14",
  "measures": {
-  "RADAR_EVENTS_TOTAL": 823,
+  "RADAR_EVENTS_TOTAL": 1519,
   "RADAR_EVENTS_BY_TYPE": {
-   "SETUP_CONFIRMED": 9,
-   "SETUP_NEW": 67,
-   "STRATEGY_MATCH_NEW": 25,
-   "NEW_52W_HIGH": 69,
-   "MOMENTUM_IMPROVED": 72,
-   "TREND_UP": 76,
+   "SETUP_CONFIRMED": 4,
+   "SETUP_NEW": 41,
+   "STRATEGY_MATCH_NEW": 32,
+   "NEW_52W_HIGH": 71,
+   "MOMENTUM_IMPROVED": 75,
+   "TREND_UP": 47,
    "PATTERN_MATCH_NEW": 0,
-   "FACTOR_CHANGED": 205,
-   "RISK_RISING": 3,
-   "SETUP_WEAKENED": 67,
+   "FACTOR_CHANGED": 224,
+   "RISK_RISING": 7,
+   "SETUP_WEAKENED": 71,
    "SETUP_INVALIDATED": 0,
    "STRATEGY_MATCH_LOST": 32,
-   "MOMENTUM_DETERIORATED": 115,
-   "TREND_DOWN": 82,
-   "EVIDENCE_CHANGED": 1
+   "MOMENTUM_DETERIORATED": 113,
+   "TREND_DOWN": 110,
+   "EVIDENCE_CHANGED": 692
   },
-  "SETUPS_TRACKED": 849,
-  "SETUP_TRANSITIONS": 13171,
-  "SETUP_TRANSITIONS_LATEST": 206,
+  "SETUPS_TRACKED": 819,
+  "SETUP_TRANSITIONS": 13341,
+  "SETUP_TRANSITIONS_LATEST": 170,
   "BACKTEST_ELIGIBLE_RULES": 97,
   "BACKTEST_WITHHELD_RULES": 83,
   "HISTORICAL_REPLAY_COVERAGE": {
-   "universe": 5331,
-   "covered": 5037,
-   "available": 4121,
+   "universe": 5332,
+   "covered": 5048,
+   "available": 4075,
    "sufficient": {
-    "m1": 2055,
-    "m3": 1983,
-    "m6": 1930,
-    "m12": 1849
+    "m1": 1947,
+    "m3": 1877,
+    "m6": 1817,
+    "m12": 1745
    },
    "broad": {
-    "m6": 735
+    "m6": 673
    },
    "reasons": {
-    "NOT_COVERED": 294,
-    "NO_PRICE_CONDITION_TODAY": 844,
-    "NO_COMPARABLE_CASE": 72
+    "NOT_COVERED": 284,
+    "NO_PRICE_CONDITION_TODAY": 902,
+    "NO_COMPARABLE_CASE": 71
    }
   },
-  "WATCHLIST_TRACKABLE_TITLES": 5277,
-  "ALERT_READY_EVENTS": 823
+  "WATCHLIST_TRACKABLE_TITLES": 5256,
+  "ALERT_READY_EVENTS": 1519
  },
  "criteria": [
   {
    "question": "welche Aktien heute interessant werden",
    "pass": true,
-   "measured": "694 Karten aus 823 Ereignissen"
+   "measured": "1265 Karten aus 1519 Ereignissen"
   },
   {
    "question": "warum",
@@ -62,7 +62,7 @@
   {
    "question": "welches Setup vorliegt",
    "pass": true,
-   "measured": "5277 Titel mit Setup-Zustand"
+   "measured": "5256 Titel mit Setup-Zustand"
   },
   {
    "question": "wo Trigger / Invalidation / Ziele liegen",
@@ -72,12 +72,12 @@
   {
    "question": "wie sich der Zustand verändert",
    "pass": true,
-   "measured": "13171 gemessene Setup-Wechsel, 206 zum letzten Stand"
+   "measured": "13341 gemessene Setup-Wechsel, 170 zum letzten Stand"
   },
   {
    "question": "was historisch bei derselben Lage geschah",
    "pass": true,
-   "measured": "1930 Titel mit ≥ 10 abgeschlossenen 6-Monats-Fällen"
+   "measured": "1817 Titel mit ≥ 10 abgeschlossenen 6-Monats-Fällen"
   },
   {
    "question": "wie belastbar diese Evidenz ist",
@@ -106,8 +106,8 @@
      142,
      150
     ],
-    "stop": 177,
-    "invalidation": 177,
+    "stop": 176,
+    "invalidation": 176,
     "targets": [
      [
       113,
@@ -120,15 +120,15 @@
     ],
     "trigger": "Kurs scheitert an der Entry Zone bzw. dem letzten Strukturhoch und erzeugt ein neues Lower Low.",
     "rr": {
-     "low": 0.54,
-     "high": 1.37,
-     "target2Low": 1,
-     "target2High": 1.78
+     "low": 0.56,
+     "high": 1.42,
+     "target2Low": 1.03,
+     "target2High": 1.85
     },
     "direction": "BEARISH"
    },
    "replay": {
-    "episodes": 24,
+    "episodes": 25,
     "horizon": "m6",
     "evidence": "THIN",
     "positiveShare": 0.6086956521739131,
@@ -149,42 +149,44 @@
    "levels": {
     "entry": [
      339,
-     342
+     347
     ],
     "stop": 322,
     "invalidation": 322,
     "targets": [
      [
-      374,
-      381
+      379,
+      386
      ],
      [
-      394,
-      405
+      399,
+      410
      ]
     ],
     "trigger": "Kurs haelt die Entry Zone bzw. das letzte Strukturtief und erzeugt ein neues Higher High.",
     "rr": {
-     "low": 1.6,
-     "high": 2.47,
-     "target2Low": 2.6,
-     "target2High": 3.88
+     "low": 1.28,
+     "high": 2.76,
+     "target2Low": 2.08,
+     "target2High": 4.18
     },
     "direction": "BULLISH"
    },
    "replay": {
-    "episodes": 76,
+    "episodes": 38,
     "horizon": "m6",
     "evidence": "BROAD",
-    "positiveShare": 0.8082191780821918,
-    "medianReturn": 0.15683865683865683
+    "positiveShare": 0.6842105263157895,
+    "medianReturn": 0.10966165382907744
    },
    "factors": 6
   },
   {
    "ticker": "MSFT",
    "kind": "Großwert",
-   "radarEvents": [],
+   "radarEvents": [
+    "EVIDENCE_CHANGED"
+   ],
    "setup": {
     "state": "NO_SETUP",
     "since": "2026-12-09",
@@ -193,7 +195,7 @@
    },
    "levels": {
     "entry": [
-     483,
+     478,
      501
     ],
     "stop": 567,
@@ -201,28 +203,28 @@
     "targets": [
      [
       401,
-      432
+      419
      ],
      [
-      271,
-      295
+      381,
+      398
      ]
     ],
     "trigger": "Kurs scheitert an der Entry Zone bzw. dem letzten Strukturhoch und erzeugt ein neues Lower Low.",
     "rr": {
-     "low": 0.61,
+     "low": 0.66,
      "high": 1.52,
-     "target2Low": 2.24,
-     "target2High": 3.48
+     "target2Low": 0.9,
+     "target2High": 1.82
     },
     "direction": "BEARISH"
    },
    "replay": {
-    "episodes": 50,
+    "episodes": 26,
     "horizon": "m6",
-    "evidence": "BROAD",
-    "positiveShare": 0.6122448979591837,
-    "medianReturn": 0.0224839400428265
+    "evidence": "THIN",
+    "positiveShare": 0.64,
+    "medianReturn": 0.056553305311425106
    },
    "factors": 6
   },
@@ -238,27 +240,27 @@
    },
    "levels": {
     "entry": [
-     330,
-     337
+     318,
+     327
     ],
     "stop": 364,
     "invalidation": 364,
     "targets": [
      [
-      287,
-      298
-     ],
-     [
       278,
       285
+     ],
+     [
+      268,
+      272
      ]
     ],
     "trigger": "Kurs scheitert an der Entry Zone bzw. dem letzten Strukturhoch und erzeugt ein neues Lower Low.",
     "rr": {
-     "low": 0.94,
-     "high": 1.85,
-     "target2Low": 1.32,
-     "target2High": 2.19
+     "low": 0.72,
+     "high": 1.32,
+     "target2Low": 1,
+     "target2High": 1.59
     },
     "direction": "BEARISH"
    },
@@ -266,8 +268,8 @@
     "episodes": 34,
     "horizon": "m6",
     "evidence": "BROAD",
-    "positiveShare": 0.45454545454545453,
-    "medianReturn": -0.028996865203761768
+    "positiveShare": 0.4411764705882353,
+    "medianReturn": -0.031125510986678984
    },
    "factors": 6
   },
@@ -327,33 +329,33 @@
      456,
      507
     ],
-    "stop": 613,
-    "invalidation": 613,
+    "stop": 612,
+    "invalidation": 612,
     "targets": [
      [
       360,
       402
      ],
      [
-      209,
-      240
+      213,
+      243
      ]
     ],
     "trigger": "Kurs scheitert an der Entry Zone bzw. dem letzten Strukturhoch und erzeugt ein neues Lower Low.",
     "rr": {
-     "low": 0.34,
-     "high": 1.39,
-     "target2Low": 1.38,
-     "target2High": 2.81
+     "low": 0.35,
+     "high": 1.4,
+     "target2Low": 1.37,
+     "target2High": 2.8
     },
     "direction": "BEARISH"
    },
    "replay": {
-    "episodes": 19,
+    "episodes": 18,
     "horizon": "m6",
     "evidence": "THIN",
-    "positiveShare": 0.5789473684210527,
-    "medianReturn": 0.09596662030598035
+    "positiveShare": 0.6111111111111112,
+    "medianReturn": 0.20684977644753721
    },
    "factors": 6
   },
@@ -362,34 +364,34 @@
    "kind": "Großwert",
    "radarEvents": [],
    "setup": {
-    "state": "WATCH",
-    "since": "2026-12-11",
+    "state": "NO_SETUP",
+    "since": "2026-12-14",
     "sinceIsLowerBound": false,
-    "previous": "NO_SETUP"
+    "previous": "WATCH"
    },
    "levels": {
     "entry": [
      612,
-     639
+     641
     ],
-    "stop": 546,
-    "invalidation": 546,
+    "stop": 545,
+    "invalidation": 545,
     "targets": [
      [
-      705,
-      731
+      704,
+      735
      ],
      [
-      735,
+      737,
       759
      ]
     ],
     "trigger": "Kurs haelt die Entry Zone bzw. das letzte Strukturtief und erzeugt ein neues Higher High.",
     "rr": {
-     "low": 0.71,
-     "high": 1.8,
-     "target2Low": 1.03,
-     "target2High": 2.23
+     "low": 0.66,
+     "high": 1.84,
+     "target2Low": 1,
+     "target2High": 2.19
     },
     "direction": "BULLISH"
    },
@@ -439,11 +441,11 @@
     "direction": "BEARISH"
    },
    "replay": {
-    "episodes": 33,
+    "episodes": 36,
     "horizon": "m6",
     "evidence": "BROAD",
-    "positiveShare": 0.59375,
-    "medianReturn": 0.025020644586807195
+    "positiveShare": 0.6285714285714286,
+    "medianReturn": 0.16770379589296835
    },
    "factors": 6
   },
@@ -459,27 +461,27 @@
    },
    "levels": {
     "entry": [
-     78.6,
+     78.2,
      80
     ],
     "stop": 87,
     "invalidation": 87,
     "targets": [
      [
-      70,
-      71.1
-     ],
-     [
       68.4,
       69.6
+     ],
+     [
+      66.1,
+      67.8
      ]
     ],
     "trigger": "Kurs scheitert an der Entry Zone bzw. dem letzten Strukturhoch und erzeugt ein neues Lower Low.",
     "rr": {
-     "low": 0.89,
-     "high": 1.43,
-     "target2Low": 1.07,
-     "target2High": 1.66
+     "low": 0.98,
+     "high": 1.66,
+     "target2Low": 1.18,
+     "target2High": 1.99
     },
     "direction": "BEARISH"
    },
@@ -541,8 +543,8 @@
    },
    "levels": {
     "entry": [
-     47,
-     51
+     46,
+     50
     ],
     "stop": 60,
     "invalidation": 60,
@@ -552,16 +554,16 @@
       37
      ],
      [
-      17,
-      25
+      14,
+      22
      ]
     ],
     "trigger": "Kurs scheitert an der Entry Zone bzw. dem letzten Strukturhoch und erzeugt ein neues Lower Low.",
     "rr": {
-     "low": 0.77,
-     "high": 1.89,
-     "target2Low": 1.69,
-     "target2High": 3.78
+     "low": 0.64,
+     "high": 1.6,
+     "target2Low": 1.71,
+     "target2High": 3.6
     },
     "direction": "BEARISH"
    },
