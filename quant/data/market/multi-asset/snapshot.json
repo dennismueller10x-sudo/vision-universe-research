@@ -1,8 +1,8 @@
 {
  "schemaVersion": "vu-multi-asset-snapshot-1.0.0",
  "contractVersion": "multi-asset-contract-1.1.0",
- "generatedAt": "2026-12-15T06:23:24.780Z",
- "asOfRun": "2026-12-15T06:23:12.181Z",
+ "generatedAt": "2026-12-15T09:23:08.561Z",
+ "asOfRun": "2026-12-15T09:22:54.618Z",
  "note": "Product Contract des Multi-Asset-Segments. Freshness ist zum Bauzeitpunkt bewertet; Consumer bewerten sie mit VUMultiAssetContract.refresh() zur Anzeigezeit neu.",
  "summary": {
   "INDEX:CAPABILITY_GAP": 12,
@@ -73,7 +73,7 @@
     "freshness": {
      "state": "UNAVAILABLE",
      "reason": "noObservation",
-     "checkedAt": "2026-12-15T06:23:12.181Z"
+     "checkedAt": "2026-12-15T09:22:54.618Z"
     },
     "sourceState": "UNAVAILABLE",
     "frequency": null,
@@ -215,7 +215,7 @@
     "freshness": {
      "state": "UNAVAILABLE",
      "reason": "noObservation",
-     "checkedAt": "2026-12-15T06:23:12.181Z"
+     "checkedAt": "2026-12-15T09:22:54.618Z"
     },
     "sourceState": "UNAVAILABLE",
     "frequency": null,
@@ -350,7 +350,7 @@
     "freshness": {
      "state": "UNAVAILABLE",
      "reason": "noObservation",
-     "checkedAt": "2026-12-15T06:23:12.181Z"
+     "checkedAt": "2026-12-15T09:22:54.618Z"
     },
     "sourceState": "UNAVAILABLE",
     "frequency": null,
@@ -472,7 +472,7 @@
     "changeReferenceDate": null
    },
    "market": {
-    "state": "CLOSED",
+    "state": "OPEN",
     "sessionProfile": "INDEX_EU",
     "sessionExchange": "XETR",
     "publisherProfile": null,
@@ -490,7 +490,7 @@
     "freshness": {
      "state": "UNAVAILABLE",
      "reason": "noObservation",
-     "checkedAt": "2026-12-15T06:23:12.181Z"
+     "checkedAt": "2026-12-15T09:22:54.618Z"
     },
     "sourceState": "UNAVAILABLE",
     "frequency": null,
@@ -607,7 +607,7 @@
     "changeReferenceDate": null
    },
    "market": {
-    "state": "CLOSED",
+    "state": "OPEN",
     "sessionProfile": "INDEX_EU",
     "sessionExchange": "XETR",
     "publisherProfile": null,
@@ -625,7 +625,7 @@
     "freshness": {
      "state": "UNAVAILABLE",
      "reason": "noObservation",
-     "checkedAt": "2026-12-15T06:23:12.181Z"
+     "checkedAt": "2026-12-15T09:22:54.618Z"
     },
     "sourceState": "UNAVAILABLE",
     "frequency": null,
@@ -747,7 +747,7 @@
     "changeReferenceDate": null
    },
    "market": {
-    "state": "CLOSED",
+    "state": "OPEN",
     "sessionProfile": "INDEX_EU",
     "sessionExchange": "XLON",
     "publisherProfile": null,
@@ -765,7 +765,7 @@
     "freshness": {
      "state": "UNAVAILABLE",
      "reason": "noObservation",
-     "checkedAt": "2026-12-15T06:23:12.181Z"
+     "checkedAt": "2026-12-15T09:22:54.618Z"
     },
     "sourceState": "UNAVAILABLE",
     "frequency": null,
@@ -891,7 +891,7 @@
     "changeReferenceDate": "2026-12-11"
    },
    "market": {
-    "state": "OPEN",
+    "state": "CLOSED",
     "sessionProfile": "INDEX_ASIA",
     "sessionExchange": "XTKS",
     "publisherProfile": null,
@@ -910,13 +910,13 @@
      "nikkeiOfficial": "nikkei_stock_average_daily_en.csv"
     },
     "freshness": {
-     "state": "CURRENT",
-     "reason": "lastCompletedSession",
-     "checkedAt": "2026-12-15T06:23:12.181Z"
+     "state": "LAST_SESSION",
+     "reason": "closePendingWithinGrace",
+     "checkedAt": "2026-12-15T09:22:54.618Z"
     },
-    "sourceState": "CURRENT",
+    "sourceState": "LAST_SESSION",
     "frequency": "DAILY",
-    "checkedAt": "2026-12-15T06:23:12.220Z",
+    "checkedAt": "2026-12-15T09:22:54.657Z",
     "realtime": false,
     "delayed": false,
     "eod": true,
@@ -928,7 +928,7 @@
      "publicDisplay": true,
      "attribution": "Quelle: Nikkei Inc., via FRED, Federal Reserve Bank of St. Louis",
      "priceSemantics": "INDEX_CLOSE_DAILY",
-     "fetchedAt": "2026-12-15T06:23:12.220Z"
+     "fetchedAt": "2026-12-15T09:22:54.657Z"
     }
    },
    "history": {
@@ -1349,7 +1349,7 @@
     "freshness": {
      "state": "UNAVAILABLE",
      "reason": "noObservation",
-     "checkedAt": "2026-12-15T06:23:12.181Z"
+     "checkedAt": "2026-12-15T09:22:54.618Z"
     },
     "sourceState": "UNAVAILABLE",
     "frequency": null,
@@ -1489,7 +1489,7 @@
     "freshness": {
      "state": "UNAVAILABLE",
      "reason": "noObservation",
-     "checkedAt": "2026-12-15T06:23:12.181Z"
+     "checkedAt": "2026-12-15T09:22:54.618Z"
     },
     "sourceState": "UNAVAILABLE",
     "frequency": null,
@@ -1604,7 +1604,7 @@
     "changeReferenceDate": null
    },
    "market": {
-    "state": "CLOSED",
+    "state": "OPEN",
     "sessionProfile": "INDEX_EU",
     "sessionExchange": "XPAR",
     "publisherProfile": null,
@@ -1622,7 +1622,7 @@
     "freshness": {
      "state": "UNAVAILABLE",
      "reason": "noObservation",
-     "checkedAt": "2026-12-15T06:23:12.181Z"
+     "checkedAt": "2026-12-15T09:22:54.618Z"
     },
     "sourceState": "UNAVAILABLE",
     "frequency": null,
@@ -1734,7 +1734,7 @@
     "changeReferenceDate": null
    },
    "market": {
-    "state": "CLOSED",
+    "state": "OPEN",
     "sessionProfile": "INDEX_EU",
     "sessionExchange": "XSWX",
     "publisherProfile": null,
@@ -1752,7 +1752,7 @@
     "freshness": {
      "state": "UNAVAILABLE",
      "reason": "noObservation",
-     "checkedAt": "2026-12-15T06:23:12.181Z"
+     "checkedAt": "2026-12-15T09:22:54.618Z"
     },
     "sourceState": "UNAVAILABLE",
     "frequency": null,
@@ -1864,7 +1864,7 @@
     "changeReferenceDate": null
    },
    "market": {
-    "state": "OPEN",
+    "state": "CLOSED",
     "sessionProfile": "INDEX_ASIA",
     "sessionExchange": "XHKG",
     "publisherProfile": null,
@@ -1882,7 +1882,7 @@
     "freshness": {
      "state": "UNAVAILABLE",
      "reason": "noObservation",
-     "checkedAt": "2026-12-15T06:23:12.181Z"
+     "checkedAt": "2026-12-15T09:22:54.618Z"
     },
     "sourceState": "UNAVAILABLE",
     "frequency": null,
@@ -2002,7 +2002,7 @@
     "changeReferenceDate": null
    },
    "market": {
-    "state": "OPEN",
+    "state": "CLOSED",
     "sessionProfile": "INDEX_ASIA",
     "sessionExchange": "XSHG",
     "publisherProfile": null,
@@ -2020,7 +2020,7 @@
     "freshness": {
      "state": "UNAVAILABLE",
      "reason": "noObservation",
-     "checkedAt": "2026-12-15T06:23:12.181Z"
+     "checkedAt": "2026-12-15T09:22:54.618Z"
     },
     "sourceState": "UNAVAILABLE",
     "frequency": null,
@@ -2118,7 +2118,7 @@
     "state": "AVAILABLE",
     "valueSemantics": "PRICE",
     "valueKind": "SCALAR",
-    "value": 3695.66,
+    "value": 3696.62,
     "range": null,
     "unit": "PRICE_PER_OUNCE",
     "unitId": "USD_PER_TROY_OUNCE",
@@ -2126,12 +2126,12 @@
     "decimals": 2,
     "nativeCurrency": "USD",
     "currencyContext": null,
-    "asOf": "2026-12-15T06:23:12.860000+00:00",
+    "asOf": "2026-12-15T09:22:54.494000+00:00",
     "observationDate": "2026-12-15",
     "change": {
      "semantics": "PERCENT_OF_VALUE",
-     "absolute": 31.24,
-     "percent": 0.85
+     "absolute": 32.2,
+     "percent": 0.88
     },
     "changeReferenceDate": "2026-12-14"
    },
@@ -2156,11 +2156,11 @@
     "freshness": {
      "state": "CURRENT",
      "reason": "latestSnapshot",
-     "checkedAt": "2026-12-15T06:23:12.181Z"
+     "checkedAt": "2026-12-15T09:22:54.618Z"
     },
     "sourceState": "CURRENT",
     "frequency": "INTRADAY",
-    "checkedAt": "2026-12-15T06:23:12.938Z",
+    "checkedAt": "2026-12-15T09:22:55.199Z",
     "realtime": false,
     "delayed": true,
     "eod": false,
@@ -2172,7 +2172,7 @@
      "publicDisplay": true,
      "attribution": "Daten: Tiingo",
      "priceSemantics": "MID_QUOTE",
-     "fetchedAt": "2026-12-15T06:23:12.938Z"
+     "fetchedAt": "2026-12-15T09:22:55.199Z"
     }
    },
    "history": {
@@ -2553,7 +2553,7 @@
     "state": "AVAILABLE",
     "valueSemantics": "PRICE",
     "valueKind": "SCALAR",
-    "value": 42.533,
+    "value": 42.6525,
     "range": null,
     "unit": "PRICE_PER_OUNCE",
     "unitId": "USD_PER_TROY_OUNCE",
@@ -2561,12 +2561,12 @@
     "decimals": 2,
     "nativeCurrency": "USD",
     "currencyContext": null,
-    "asOf": "2026-12-15T06:23:11.340000+00:00",
+    "asOf": "2026-12-15T09:22:55.262000+00:00",
     "observationDate": "2026-12-15",
     "change": {
      "semantics": "PERCENT_OF_VALUE",
-     "absolute": 0.61,
-     "percent": 1.46
+     "absolute": 0.7295,
+     "percent": 1.74
     },
     "changeReferenceDate": "2026-12-14"
    },
@@ -2591,11 +2591,11 @@
     "freshness": {
      "state": "CURRENT",
      "reason": "latestSnapshot",
-     "checkedAt": "2026-12-15T06:23:12.181Z"
+     "checkedAt": "2026-12-15T09:22:54.618Z"
     },
     "sourceState": "CURRENT",
     "frequency": "INTRADAY",
-    "checkedAt": "2026-12-15T06:23:13.185Z",
+    "checkedAt": "2026-12-15T09:22:55.618Z",
     "realtime": false,
     "delayed": true,
     "eod": false,
@@ -2607,7 +2607,7 @@
      "publicDisplay": true,
      "attribution": "Daten: Tiingo",
      "priceSemantics": "MID_QUOTE",
-     "fetchedAt": "2026-12-15T06:23:13.185Z"
+     "fetchedAt": "2026-12-15T09:22:55.618Z"
     }
    },
    "history": {
@@ -2987,7 +2987,7 @@
     "state": "AVAILABLE",
     "valueSemantics": "PRICE",
     "valueKind": "SCALAR",
-    "value": 1309.615,
+    "value": 1308.875,
     "range": null,
     "unit": "PRICE_PER_OUNCE",
     "unitId": "USD_PER_TROY_OUNCE",
@@ -2995,12 +2995,12 @@
     "decimals": 2,
     "nativeCurrency": "USD",
     "currencyContext": null,
-    "asOf": "2026-12-15T06:23:11.623000+00:00",
+    "asOf": "2026-12-15T09:22:54.624000+00:00",
     "observationDate": "2026-12-15",
     "change": {
      "semantics": "PERCENT_OF_VALUE",
-     "absolute": 24.745,
-     "percent": 1.93
+     "absolute": 24.005,
+     "percent": 1.87
     },
     "changeReferenceDate": "2026-12-14"
    },
@@ -3025,11 +3025,11 @@
     "freshness": {
      "state": "CURRENT",
      "reason": "latestSnapshot",
-     "checkedAt": "2026-12-15T06:23:12.181Z"
+     "checkedAt": "2026-12-15T09:22:54.618Z"
     },
     "sourceState": "CURRENT",
     "frequency": "INTRADAY",
-    "checkedAt": "2026-12-15T06:23:13.439Z",
+    "checkedAt": "2026-12-15T09:22:55.948Z",
     "realtime": false,
     "delayed": true,
     "eod": false,
@@ -3041,7 +3041,7 @@
      "publicDisplay": true,
      "attribution": "Daten: Tiingo",
      "priceSemantics": "MID_QUOTE",
-     "fetchedAt": "2026-12-15T06:23:13.439Z"
+     "fetchedAt": "2026-12-15T09:22:55.948Z"
     }
    },
    "history": {
@@ -3420,7 +3420,7 @@
     "state": "AVAILABLE",
     "valueSemantics": "PRICE",
     "valueKind": "SCALAR",
-    "value": 901.705,
+    "value": 901.54,
     "range": null,
     "unit": "PRICE_PER_OUNCE",
     "unitId": "USD_PER_TROY_OUNCE",
@@ -3428,12 +3428,12 @@
     "decimals": 2,
     "nativeCurrency": "USD",
     "currencyContext": null,
-    "asOf": "2026-12-15T06:23:11.423000+00:00",
+    "asOf": "2026-12-15T09:22:55.320000+00:00",
     "observationDate": "2026-12-15",
     "change": {
      "semantics": "PERCENT_OF_VALUE",
-     "absolute": 19.155,
-     "percent": 2.17
+     "absolute": 18.99,
+     "percent": 2.15
     },
     "changeReferenceDate": "2026-12-14"
    },
@@ -3458,11 +3458,11 @@
     "freshness": {
      "state": "CURRENT",
      "reason": "latestSnapshot",
-     "checkedAt": "2026-12-15T06:23:12.181Z"
+     "checkedAt": "2026-12-15T09:22:54.618Z"
     },
     "sourceState": "CURRENT",
     "frequency": "INTRADAY",
-    "checkedAt": "2026-12-15T06:23:13.685Z",
+    "checkedAt": "2026-12-15T09:22:56.218Z",
     "realtime": false,
     "delayed": true,
     "eod": false,
@@ -3474,7 +3474,7 @@
      "publicDisplay": true,
      "attribution": "Daten: Tiingo",
      "priceSemantics": "MID_QUOTE",
-     "fetchedAt": "2026-12-15T06:23:13.685Z"
+     "fetchedAt": "2026-12-15T09:22:56.218Z"
     }
    },
    "history": {
@@ -3891,11 +3891,11 @@
     "freshness": {
      "state": "CURRENT",
      "reason": "publicationPendingWithinLag",
-     "checkedAt": "2026-12-15T06:23:12.181Z"
+     "checkedAt": "2026-12-15T09:22:54.618Z"
     },
     "sourceState": "CURRENT",
     "frequency": "DAILY",
-    "checkedAt": "2026-12-15T06:23:13.905Z",
+    "checkedAt": "2026-12-15T09:22:56.548Z",
     "realtime": false,
     "delayed": false,
     "eod": true,
@@ -3907,7 +3907,7 @@
      "publicDisplay": true,
      "attribution": "Quelle: U.S. Energy Information Administration",
      "priceSemantics": "SPOT_FOB_DAILY",
-     "fetchedAt": "2026-12-15T06:23:13.905Z"
+     "fetchedAt": "2026-12-15T09:22:56.548Z"
     }
    },
    "history": {
@@ -4337,11 +4337,11 @@
     "freshness": {
      "state": "CURRENT",
      "reason": "publicationPendingWithinLag",
-     "checkedAt": "2026-12-15T06:23:12.181Z"
+     "checkedAt": "2026-12-15T09:22:54.618Z"
     },
     "sourceState": "CURRENT",
     "frequency": "DAILY",
-    "checkedAt": "2026-12-15T06:23:13.985Z",
+    "checkedAt": "2026-12-15T09:22:56.562Z",
     "realtime": false,
     "delayed": false,
     "eod": true,
@@ -4353,7 +4353,7 @@
      "publicDisplay": true,
      "attribution": "Quelle: U.S. Energy Information Administration",
      "priceSemantics": "SPOT_FOB_DAILY",
-     "fetchedAt": "2026-12-15T06:23:13.985Z"
+     "fetchedAt": "2026-12-15T09:22:56.562Z"
     }
    },
    "history": {
@@ -4776,7 +4776,7 @@
     "freshness": {
      "state": "UNAVAILABLE",
      "reason": "noObservation",
-     "checkedAt": "2026-12-15T06:23:12.181Z"
+     "checkedAt": "2026-12-15T09:22:54.618Z"
     },
     "sourceState": "UNAVAILABLE",
     "frequency": null,
@@ -4915,11 +4915,11 @@
     "freshness": {
      "state": "CURRENT",
      "reason": "publicationPendingWithinLag",
-     "checkedAt": "2026-12-15T06:23:12.181Z"
+     "checkedAt": "2026-12-15T09:22:54.618Z"
     },
     "sourceState": "CURRENT",
     "frequency": "DAILY",
-    "checkedAt": "2026-12-15T06:23:14.008Z",
+    "checkedAt": "2026-12-15T09:22:56.570Z",
     "realtime": false,
     "delayed": false,
     "eod": true,
@@ -4931,7 +4931,7 @@
      "publicDisplay": true,
      "attribution": "Quelle: U.S. Energy Information Administration",
      "priceSemantics": "SPOT_DAILY",
-     "fetchedAt": "2026-12-15T06:23:14.008Z"
+     "fetchedAt": "2026-12-15T09:22:56.570Z"
     }
    },
    "history": {
@@ -5323,7 +5323,7 @@
     "state": "AVAILABLE",
     "valueSemantics": "PRICE",
     "valueKind": "SCALAR",
-    "value": 44163.230029601014,
+    "value": 44566.97331160114,
     "range": null,
     "unit": "CRYPTO_QUOTE",
     "unitId": "USD_PER_BTC",
@@ -5331,12 +5331,12 @@
     "decimals": 2,
     "nativeCurrency": "USD",
     "currencyContext": null,
-    "asOf": "2026-12-15T06:20:00+00:00",
+    "asOf": "2026-12-15T09:20:00+00:00",
     "observationDate": "2026-12-15",
     "change": {
      "semantics": "PERCENT_OF_VALUE",
-     "absolute": -1540.09949,
-     "percent": -3.37
+     "absolute": -1136.356208,
+     "percent": -2.49
     },
     "changeReferenceDate": "2026-12-14"
    },
@@ -5361,11 +5361,11 @@
     "freshness": {
      "state": "CURRENT",
      "reason": "latestSnapshot",
-     "checkedAt": "2026-12-15T06:23:12.181Z"
+     "checkedAt": "2026-12-15T09:22:54.618Z"
     },
     "sourceState": "CURRENT",
     "frequency": "INTRADAY",
-    "checkedAt": "2026-12-15T06:23:14.018Z",
+    "checkedAt": "2026-12-15T09:22:56.576Z",
     "realtime": false,
     "delayed": true,
     "eod": false,
@@ -5377,7 +5377,7 @@
      "publicDisplay": true,
      "attribution": "Daten: Tiingo",
      "priceSemantics": "AGGREGATED_LAST",
-     "fetchedAt": "2026-12-15T06:23:14.018Z"
+     "fetchedAt": "2026-12-15T09:22:56.576Z"
     }
    },
    "history": {
@@ -5770,7 +5770,7 @@
     "state": "AVAILABLE",
     "valueSemantics": "PRICE",
     "valueKind": "SCALAR",
-    "value": 1369.5124129892693,
+    "value": 1370.4360583396233,
     "range": null,
     "unit": "CRYPTO_QUOTE",
     "unitId": "USD_PER_ETH",
@@ -5778,12 +5778,12 @@
     "decimals": 2,
     "nativeCurrency": "USD",
     "currencyContext": null,
-    "asOf": "2026-12-15T06:20:00+00:00",
+    "asOf": "2026-12-15T09:20:00+00:00",
     "observationDate": "2026-12-15",
     "change": {
      "semantics": "PERCENT_OF_VALUE",
-     "absolute": -14.048266,
-     "percent": -1.02
+     "absolute": -13.124621,
+     "percent": -0.95
     },
     "changeReferenceDate": "2026-12-14"
    },
@@ -5808,11 +5808,11 @@
     "freshness": {
      "state": "CURRENT",
      "reason": "latestSnapshot",
-     "checkedAt": "2026-12-15T06:23:12.181Z"
+     "checkedAt": "2026-12-15T09:22:54.618Z"
     },
     "sourceState": "CURRENT",
     "frequency": "INTRADAY",
-    "checkedAt": "2026-12-15T06:23:14.823Z",
+    "checkedAt": "2026-12-15T09:22:57.650Z",
     "realtime": false,
     "delayed": true,
     "eod": false,
@@ -5824,7 +5824,7 @@
      "publicDisplay": true,
      "attribution": "Daten: Tiingo",
      "priceSemantics": "AGGREGATED_LAST",
-     "fetchedAt": "2026-12-15T06:23:14.823Z"
+     "fetchedAt": "2026-12-15T09:22:57.650Z"
     }
    },
    "history": {
@@ -6215,7 +6215,7 @@
     "state": "AVAILABLE",
     "valueSemantics": "PRICE",
     "valueKind": "SCALAR",
-    "value": 54.998668661039176,
+    "value": 55.62382076174991,
     "range": null,
     "unit": "CRYPTO_QUOTE",
     "unitId": "USD_PER_SOL",
@@ -6223,12 +6223,12 @@
     "decimals": 2,
     "nativeCurrency": "USD",
     "currencyContext": null,
-    "asOf": "2026-12-15T06:20:00+00:00",
+    "asOf": "2026-12-15T09:20:00+00:00",
     "observationDate": "2026-12-15",
     "change": {
      "semantics": "PERCENT_OF_VALUE",
-     "absolute": -0.84006,
-     "percent": -1.5
+     "absolute": -0.214908,
+     "percent": -0.38
     },
     "changeReferenceDate": "2026-12-14"
    },
@@ -6253,11 +6253,11 @@
     "freshness": {
      "state": "CURRENT",
      "reason": "latestSnapshot",
-     "checkedAt": "2026-12-15T06:23:12.181Z"
+     "checkedAt": "2026-12-15T09:22:54.618Z"
     },
     "sourceState": "CURRENT",
     "frequency": "INTRADAY",
-    "checkedAt": "2026-12-15T06:23:15.593Z",
+    "checkedAt": "2026-12-15T09:22:58.648Z",
     "realtime": false,
     "delayed": true,
     "eod": false,
@@ -6269,7 +6269,7 @@
      "publicDisplay": true,
      "attribution": "Daten: Tiingo",
      "priceSemantics": "AGGREGATED_LAST",
-     "fetchedAt": "2026-12-15T06:23:15.593Z"
+     "fetchedAt": "2026-12-15T09:22:58.648Z"
     }
    },
    "history": {
@@ -6652,7 +6652,7 @@
     "state": "AVAILABLE",
     "valueSemantics": "PRICE",
     "valueKind": "SCALAR",
-    "value": 0.7356004748534077,
+    "value": 0.7398049298609612,
     "range": null,
     "unit": "CRYPTO_QUOTE",
     "unitId": "USD_PER_XRP",
@@ -6660,12 +6660,12 @@
     "decimals": 2,
     "nativeCurrency": "USD",
     "currencyContext": null,
-    "asOf": "2026-12-15T06:20:00+00:00",
+    "asOf": "2026-12-15T09:20:00+00:00",
     "observationDate": "2026-12-15",
     "change": {
      "semantics": "PERCENT_OF_VALUE",
-     "absolute": -0.009843,
-     "percent": -1.32
+     "absolute": -0.005638,
+     "percent": -0.76
     },
     "changeReferenceDate": "2026-12-14"
    },
@@ -6690,11 +6690,11 @@
     "freshness": {
      "state": "CURRENT",
      "reason": "latestSnapshot",
-     "checkedAt": "2026-12-15T06:23:12.181Z"
+     "checkedAt": "2026-12-15T09:22:54.618Z"
     },
     "sourceState": "CURRENT",
     "frequency": "INTRADAY",
-    "checkedAt": "2026-12-15T06:23:16.393Z",
+    "checkedAt": "2026-12-15T09:22:59.437Z",
     "realtime": false,
     "delayed": true,
     "eod": false,
@@ -6706,7 +6706,7 @@
      "publicDisplay": true,
      "attribution": "Daten: Tiingo",
      "priceSemantics": "AGGREGATED_LAST",
-     "fetchedAt": "2026-12-15T06:23:16.393Z"
+     "fetchedAt": "2026-12-15T09:22:59.437Z"
     }
    },
    "history": {
@@ -7133,7 +7133,7 @@
     "freshness": {
      "state": "CURRENT",
      "reason": "withinFxLimit",
-     "checkedAt": "2026-12-15T06:23:12.181Z"
+     "checkedAt": "2026-12-15T09:22:54.618Z"
     },
     "sourceState": "CURRENT",
     "frequency": "DAILY",
@@ -7580,11 +7580,11 @@
     "freshness": {
      "state": "CURRENT",
      "reason": "latestPublication",
-     "checkedAt": "2026-12-15T06:23:12.181Z"
+     "checkedAt": "2026-12-15T09:22:54.618Z"
     },
     "sourceState": "CURRENT",
     "frequency": "DAILY",
-    "checkedAt": "2026-12-15T06:23:17.506Z",
+    "checkedAt": "2026-12-15T09:23:00.408Z",
     "realtime": false,
     "delayed": false,
     "eod": true,
@@ -7596,7 +7596,7 @@
      "publicDisplay": true,
      "attribution": "Quelle: U.S. Department of the Treasury",
      "priceSemantics": "PAR_YIELD_CMT",
-     "fetchedAt": "2026-12-15T06:23:17.506Z"
+     "fetchedAt": "2026-12-15T09:23:00.408Z"
     }
    },
    "history": {
@@ -8041,11 +8041,11 @@
     "freshness": {
      "state": "CURRENT",
      "reason": "latestPublication",
-     "checkedAt": "2026-12-15T06:23:12.181Z"
+     "checkedAt": "2026-12-15T09:22:54.618Z"
     },
     "sourceState": "CURRENT",
     "frequency": "DAILY",
-    "checkedAt": "2026-12-15T06:23:17.731Z",
+    "checkedAt": "2026-12-15T09:23:00.612Z",
     "realtime": false,
     "delayed": false,
     "eod": true,
@@ -8057,7 +8057,7 @@
      "publicDisplay": true,
      "attribution": "Quelle: U.S. Department of the Treasury",
      "priceSemantics": "PAR_YIELD_CMT",
-     "fetchedAt": "2026-12-15T06:23:17.731Z"
+     "fetchedAt": "2026-12-15T09:23:00.612Z"
     }
    },
    "history": {
@@ -8500,11 +8500,11 @@
     "freshness": {
      "state": "CURRENT",
      "reason": "latestPublication",
-     "checkedAt": "2026-12-15T06:23:12.181Z"
+     "checkedAt": "2026-12-15T09:22:54.618Z"
     },
     "sourceState": "CURRENT",
     "frequency": "DAILY",
-    "checkedAt": "2026-12-15T06:23:17.743Z",
+    "checkedAt": "2026-12-15T09:23:00.620Z",
     "realtime": false,
     "delayed": false,
     "eod": true,
@@ -8516,7 +8516,7 @@
      "publicDisplay": true,
      "attribution": "Quelle: U.S. Department of the Treasury",
      "priceSemantics": "PAR_YIELD_CMT",
-     "fetchedAt": "2026-12-15T06:23:17.743Z"
+     "fetchedAt": "2026-12-15T09:23:00.620Z"
     }
    },
    "history": {
@@ -8962,11 +8962,11 @@
     "freshness": {
      "state": "CURRENT",
      "reason": "latestPublication",
-     "checkedAt": "2026-12-15T06:23:12.181Z"
+     "checkedAt": "2026-12-15T09:22:54.618Z"
     },
     "sourceState": "CURRENT",
     "frequency": "DAILY",
-    "checkedAt": "2026-12-15T06:23:17.752Z",
+    "checkedAt": "2026-12-15T09:23:00.627Z",
     "realtime": false,
     "delayed": false,
     "eod": true,
@@ -8978,7 +8978,7 @@
      "publicDisplay": true,
      "attribution": "Quelle: U.S. Department of the Treasury",
      "priceSemantics": "PAR_YIELD_CMT",
-     "fetchedAt": "2026-12-15T06:23:17.752Z"
+     "fetchedAt": "2026-12-15T09:23:00.627Z"
     }
    },
    "history": {
@@ -9421,11 +9421,11 @@
     "freshness": {
      "state": "CURRENT",
      "reason": "latestPublication",
-     "checkedAt": "2026-12-15T06:23:12.181Z"
+     "checkedAt": "2026-12-15T09:22:54.618Z"
     },
     "sourceState": "CURRENT",
     "frequency": "DAILY",
-    "checkedAt": "2026-12-15T06:23:17.760Z",
+    "checkedAt": "2026-12-15T09:23:00.634Z",
     "realtime": false,
     "delayed": false,
     "eod": true,
@@ -9437,7 +9437,7 @@
      "publicDisplay": true,
      "attribution": "Quelle: Deutsche Bundesbank",
      "priceSemantics": "SVENSSON_TERM_STRUCTURE_YIELD",
-     "fetchedAt": "2026-12-15T06:23:17.760Z"
+     "fetchedAt": "2026-12-15T09:23:00.634Z"
     }
    },
    "history": {
@@ -9880,11 +9880,11 @@
     "freshness": {
      "state": "CURRENT",
      "reason": "latestPublication",
-     "checkedAt": "2026-12-15T06:23:12.181Z"
+     "checkedAt": "2026-12-15T09:22:54.618Z"
     },
     "sourceState": "CURRENT",
     "frequency": "DAILY",
-    "checkedAt": "2026-12-15T06:23:19.513Z",
+    "checkedAt": "2026-12-15T09:23:02.177Z",
     "realtime": false,
     "delayed": false,
     "eod": true,
@@ -9896,7 +9896,7 @@
      "publicDisplay": true,
      "attribution": "Quelle: Deutsche Bundesbank",
      "priceSemantics": "SVENSSON_TERM_STRUCTURE_YIELD",
-     "fetchedAt": "2026-12-15T06:23:19.513Z"
+     "fetchedAt": "2026-12-15T09:23:02.177Z"
     }
    },
    "history": {
@@ -10339,11 +10339,11 @@
     "freshness": {
      "state": "CURRENT",
      "reason": "latestPublication",
-     "checkedAt": "2026-12-15T06:23:12.181Z"
+     "checkedAt": "2026-12-15T09:22:54.618Z"
     },
     "sourceState": "CURRENT",
     "frequency": "DAILY",
-    "checkedAt": "2026-12-15T06:23:20.597Z",
+    "checkedAt": "2026-12-15T09:23:02.430Z",
     "realtime": false,
     "delayed": false,
     "eod": true,
@@ -10355,7 +10355,7 @@
      "publicDisplay": true,
      "attribution": "Quelle: Deutsche Bundesbank",
      "priceSemantics": "SVENSSON_TERM_STRUCTURE_YIELD",
-     "fetchedAt": "2026-12-15T06:23:20.597Z"
+     "fetchedAt": "2026-12-15T09:23:02.430Z"
     }
    },
    "history": {
@@ -10801,11 +10801,11 @@
     "freshness": {
      "state": "CURRENT",
      "reason": "stepSeriesValidUntilNextDecision",
-     "checkedAt": "2026-12-15T06:23:12.181Z"
+     "checkedAt": "2026-12-15T09:22:54.618Z"
     },
     "sourceState": "CURRENT",
     "frequency": "EVENT",
-    "checkedAt": "2026-12-15T06:23:21.645Z",
+    "checkedAt": "2026-12-15T09:23:03.097Z",
     "realtime": false,
     "delayed": false,
     "eod": true,
@@ -10817,7 +10817,7 @@
      "publicDisplay": true,
      "attribution": "Quelle: Federal Reserve Bank of New York",
      "priceSemantics": "POLICY_TARGET_RANGE",
-     "fetchedAt": "2026-12-15T06:23:21.645Z"
+     "fetchedAt": "2026-12-15T09:23:03.097Z"
     }
    },
    "history": {
@@ -11132,11 +11132,11 @@
     "freshness": {
      "state": "CURRENT",
      "reason": "publicationPendingWithinLag",
-     "checkedAt": "2026-12-15T06:23:12.181Z"
+     "checkedAt": "2026-12-15T09:22:54.618Z"
     },
     "sourceState": "CURRENT",
     "frequency": "DAILY",
-    "checkedAt": "2026-12-15T06:23:22.437Z",
+    "checkedAt": "2026-12-15T09:23:03.705Z",
     "realtime": false,
     "delayed": false,
     "eod": true,
@@ -11148,7 +11148,7 @@
      "publicDisplay": true,
      "attribution": "Quelle: Federal Reserve Bank of New York",
      "priceSemantics": "VOLUME_WEIGHTED_MEDIAN",
-     "fetchedAt": "2026-12-15T06:23:22.437Z"
+     "fetchedAt": "2026-12-15T09:23:03.705Z"
     }
    },
    "history": {
@@ -11591,11 +11591,11 @@
     "freshness": {
      "state": "CURRENT",
      "reason": "stepSeriesValidUntilNextDecision",
-     "checkedAt": "2026-12-15T06:23:12.181Z"
+     "checkedAt": "2026-12-15T09:22:54.618Z"
     },
     "sourceState": "CURRENT",
     "frequency": "EVENT",
-    "checkedAt": "2026-12-15T06:23:22.442Z",
+    "checkedAt": "2026-12-15T09:23:03.709Z",
     "realtime": false,
     "delayed": false,
     "eod": true,
@@ -11607,7 +11607,7 @@
      "publicDisplay": true,
      "attribution": "Quelle: Europaeische Zentralbank",
      "priceSemantics": "POLICY_RATE",
-     "fetchedAt": "2026-12-15T06:23:22.442Z"
+     "fetchedAt": "2026-12-15T09:23:03.709Z"
     }
    },
    "history": {
@@ -12020,7 +12020,7 @@
     "changeReferenceDate": "2026-12-11"
    },
    "market": {
-    "state": "CLOSED",
+    "state": "PRE_MARKET",
     "sessionProfile": "US_EQUITY_ETF",
     "sessionExchange": "XNYS",
     "publisherProfile": null,
@@ -12040,11 +12040,11 @@
     "freshness": {
      "state": "LAST_SESSION",
      "reason": "lastCompletedSession",
-     "checkedAt": "2026-12-15T06:23:12.181Z"
+     "checkedAt": "2026-12-15T09:22:54.618Z"
     },
     "sourceState": "LAST_SESSION",
     "frequency": "DAILY",
-    "checkedAt": "2026-12-15T06:23:23.012Z",
+    "checkedAt": "2026-12-15T09:23:04.823Z",
     "realtime": false,
     "delayed": false,
     "eod": true,
@@ -12056,7 +12056,7 @@
      "publicDisplay": true,
      "attribution": "Daten: Tiingo",
      "priceSemantics": "ETF_CLOSE_SPLIT_ADJUSTED; juengster Stand: Tiingo-Referenzkurs (tngoLast) ueber IEX",
-     "fetchedAt": "2026-12-15T06:23:23.012Z"
+     "fetchedAt": "2026-12-15T09:23:04.823Z"
     }
    },
    "history": {
@@ -12497,7 +12497,7 @@
     "changeReferenceDate": "2026-12-11"
    },
    "market": {
-    "state": "CLOSED",
+    "state": "PRE_MARKET",
     "sessionProfile": "US_EQUITY_ETF",
     "sessionExchange": "XNYS",
     "publisherProfile": null,
@@ -12517,11 +12517,11 @@
     "freshness": {
      "state": "LAST_SESSION",
      "reason": "lastCompletedSession",
-     "checkedAt": "2026-12-15T06:23:12.181Z"
+     "checkedAt": "2026-12-15T09:22:54.618Z"
     },
     "sourceState": "LAST_SESSION",
     "frequency": "DAILY",
-    "checkedAt": "2026-12-15T06:23:23.328Z",
+    "checkedAt": "2026-12-15T09:23:05.479Z",
     "realtime": false,
     "delayed": false,
     "eod": true,
@@ -12533,7 +12533,7 @@
      "publicDisplay": true,
      "attribution": "Daten: Tiingo",
      "priceSemantics": "ETF_CLOSE_SPLIT_ADJUSTED; juengster Stand: Tiingo-Referenzkurs (tngoLast) ueber IEX",
-     "fetchedAt": "2026-12-15T06:23:23.328Z"
+     "fetchedAt": "2026-12-15T09:23:05.479Z"
     }
    },
    "history": {
@@ -12974,7 +12974,7 @@
     "changeReferenceDate": "2026-12-11"
    },
    "market": {
-    "state": "CLOSED",
+    "state": "PRE_MARKET",
     "sessionProfile": "US_EQUITY_ETF",
     "sessionExchange": "XNYS",
     "publisherProfile": null,
@@ -12994,11 +12994,11 @@
     "freshness": {
      "state": "LAST_SESSION",
      "reason": "lastCompletedSession",
-     "checkedAt": "2026-12-15T06:23:12.181Z"
+     "checkedAt": "2026-12-15T09:22:54.618Z"
     },
     "sourceState": "LAST_SESSION",
     "frequency": "DAILY",
-    "checkedAt": "2026-12-15T06:23:23.619Z",
+    "checkedAt": "2026-12-15T09:23:06.076Z",
     "realtime": false,
     "delayed": false,
     "eod": true,
@@ -13010,7 +13010,7 @@
      "publicDisplay": true,
      "attribution": "Daten: Tiingo",
      "priceSemantics": "ETF_CLOSE_SPLIT_ADJUSTED; juengster Stand: Tiingo-Referenzkurs (tngoLast) ueber IEX",
-     "fetchedAt": "2026-12-15T06:23:23.619Z"
+     "fetchedAt": "2026-12-15T09:23:06.076Z"
     }
    },
    "history": {
@@ -13451,7 +13451,7 @@
     "changeReferenceDate": "2026-12-11"
    },
    "market": {
-    "state": "CLOSED",
+    "state": "PRE_MARKET",
     "sessionProfile": "US_EQUITY_ETF",
     "sessionExchange": "XNYS",
     "publisherProfile": null,
@@ -13471,11 +13471,11 @@
     "freshness": {
      "state": "LAST_SESSION",
      "reason": "lastCompletedSession",
-     "checkedAt": "2026-12-15T06:23:12.181Z"
+     "checkedAt": "2026-12-15T09:22:54.618Z"
     },
     "sourceState": "LAST_SESSION",
     "frequency": "DAILY",
-    "checkedAt": "2026-12-15T06:23:23.878Z",
+    "checkedAt": "2026-12-15T09:23:06.679Z",
     "realtime": false,
     "delayed": false,
     "eod": true,
@@ -13487,7 +13487,7 @@
      "publicDisplay": true,
      "attribution": "Daten: Tiingo",
      "priceSemantics": "ETF_CLOSE_SPLIT_ADJUSTED; juengster Stand: Tiingo-Referenzkurs (tngoLast) ueber IEX",
-     "fetchedAt": "2026-12-15T06:23:23.878Z"
+     "fetchedAt": "2026-12-15T09:23:06.679Z"
     }
    },
    "history": {
@@ -13928,7 +13928,7 @@
     "changeReferenceDate": "2026-12-11"
    },
    "market": {
-    "state": "CLOSED",
+    "state": "PRE_MARKET",
     "sessionProfile": "US_EQUITY_ETF",
     "sessionExchange": "XNYS",
     "publisherProfile": null,
@@ -13948,11 +13948,11 @@
     "freshness": {
      "state": "LAST_SESSION",
      "reason": "lastCompletedSession",
-     "checkedAt": "2026-12-15T06:23:12.181Z"
+     "checkedAt": "2026-12-15T09:22:54.618Z"
     },
     "sourceState": "LAST_SESSION",
     "frequency": "DAILY",
-    "checkedAt": "2026-12-15T06:23:24.109Z",
+    "checkedAt": "2026-12-15T09:23:07.213Z",
     "realtime": false,
     "delayed": false,
     "eod": true,
@@ -13964,7 +13964,7 @@
      "publicDisplay": true,
      "attribution": "Daten: Tiingo",
      "priceSemantics": "ETF_CLOSE_SPLIT_ADJUSTED; juengster Stand: Tiingo-Referenzkurs (tngoLast) ueber IEX",
-     "fetchedAt": "2026-12-15T06:23:24.109Z"
+     "fetchedAt": "2026-12-15T09:23:07.213Z"
     }
    },
    "history": {
@@ -14405,7 +14405,7 @@
     "changeReferenceDate": "2026-12-11"
    },
    "market": {
-    "state": "CLOSED",
+    "state": "PRE_MARKET",
     "sessionProfile": "US_EQUITY_ETF",
     "sessionExchange": "XNYS",
     "publisherProfile": null,
@@ -14425,11 +14425,11 @@
     "freshness": {
      "state": "LAST_SESSION",
      "reason": "lastCompletedSession",
-     "checkedAt": "2026-12-15T06:23:12.181Z"
+     "checkedAt": "2026-12-15T09:22:54.618Z"
     },
     "sourceState": "LAST_SESSION",
     "frequency": "DAILY",
-    "checkedAt": "2026-12-15T06:23:24.307Z",
+    "checkedAt": "2026-12-15T09:23:07.730Z",
     "realtime": false,
     "delayed": false,
     "eod": true,
@@ -14441,7 +14441,7 @@
      "publicDisplay": true,
      "attribution": "Daten: Tiingo",
      "priceSemantics": "ETF_CLOSE_SPLIT_ADJUSTED; juengster Stand: Tiingo-Referenzkurs (tngoLast) ueber IEX",
-     "fetchedAt": "2026-12-15T06:23:24.307Z"
+     "fetchedAt": "2026-12-15T09:23:07.730Z"
     }
    },
    "history": {
@@ -14882,7 +14882,7 @@
     "changeReferenceDate": "2026-12-11"
    },
    "market": {
-    "state": "CLOSED",
+    "state": "PRE_MARKET",
     "sessionProfile": "US_EQUITY_ETF",
     "sessionExchange": "XNYS",
     "publisherProfile": null,
@@ -14902,11 +14902,11 @@
     "freshness": {
      "state": "LAST_SESSION",
      "reason": "lastCompletedSession",
-     "checkedAt": "2026-12-15T06:23:12.181Z"
+     "checkedAt": "2026-12-15T09:22:54.618Z"
     },
     "sourceState": "LAST_SESSION",
     "frequency": "DAILY",
-    "checkedAt": "2026-12-15T06:23:24.516Z",
+    "checkedAt": "2026-12-15T09:23:08.112Z",
     "realtime": false,
     "delayed": false,
     "eod": true,
@@ -14918,7 +14918,7 @@
      "publicDisplay": true,
      "attribution": "Daten: Tiingo",
      "priceSemantics": "ETF_CLOSE_SPLIT_ADJUSTED; juengster Stand: Tiingo-Referenzkurs (tngoLast) ueber IEX",
-     "fetchedAt": "2026-12-15T06:23:24.516Z"
+     "fetchedAt": "2026-12-15T09:23:08.112Z"
     }
    },
    "history": {
