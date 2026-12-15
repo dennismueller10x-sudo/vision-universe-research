@@ -3,7 +3,7 @@
  "method": "market-briefing-1.0.0",
  "kind": "CLOSE",
  "session": "2026-12-14",
- "generatedAt": "2026-12-15T02:21:41.401Z",
+ "generatedAt": "2026-12-15T04:30:18.111Z",
  "fresh": {
   "ok": true,
   "session": "2026-12-14",
@@ -14,8 +14,8 @@
    "id": "overview",
    "type": "MARKET",
    "kicker": "Wall Street am Montag",
-   "title": "Wall Street schließt im Minus",
-   "sub": null,
+   "title": "Tech liegt für 2026 fast bei null",
+   "sub": "Am Montag fielen der Nasdaq 100 um 1,4 % und der S&P 500 um 1,1 %. Technologie liegt seit Jahresbeginn nur noch 0,4 % im Plus, Finanzwerte sind ins Minus gerutscht. Am Kreditmarkt steigen die Risikoaufschläge auf das Niveau vom April 2025.",
    "stats": [
     {
      "label": "Nasdaq 100",
@@ -861,6 +861,76 @@
    "source": "Indizes über ETF-Proxies (QQQ, SPY) · Tagesverlauf in 5-Minuten-Schritten, verzögert"
   },
   {
+   "id": "third-1",
+   "type": "THIRD",
+   "kicker": "Sektoren",
+   "title": "Nur Energie und Verteidiger tragen das Jahr",
+   "sub": "Seit Jahresbeginn liegt der S&P 500 noch 2,0 % im Plus. Energie, Basiskonsum und Gesundheit führen, Technologie ist auf Platz sieben abgerutscht. Finanzwerte drehten am Montag ins Minus.",
+   "columns": null,
+   "bars": {
+    "unit": "%",
+    "rows": [
+     {
+      "label": "Energie",
+      "value": 29.3
+     },
+     {
+      "label": "Basiskonsum",
+      "value": 15.5
+     },
+     {
+      "label": "Gesundheit",
+      "value": 14.9
+     },
+     {
+      "label": "Immobilien",
+      "value": 8.8
+     },
+     {
+      "label": "Grundstoffe",
+      "value": 7.2
+     },
+     {
+      "label": "Industrie",
+      "value": 4.3
+     },
+     {
+      "label": "S&P 500",
+      "value": 2
+     },
+     {
+      "label": "Technologie",
+      "value": 0.4
+     },
+     {
+      "label": "Zyklischer Konsum",
+      "value": -1.9
+     },
+     {
+      "label": "Versorger",
+      "value": -1.9
+     },
+     {
+      "label": "Finanzwerte",
+      "value": -2.3
+     },
+     {
+      "label": "Kommunikation",
+      "value": -10.5
+     }
+    ]
+   },
+   "quote": null,
+   "stats": null,
+   "line": null,
+   "compare": null,
+   "speaker": null,
+   "lead": true,
+   "source": "Nach Tabellen von X · @bespokeinvest und StockCharts via X · @MikeZaccardi, Stand 14.12. · 14.12.2026",
+   "url": "https://x.com/bespokeinvest/status/2132597553061306657",
+   "publisher": "X"
+  },
+  {
    "id": "indices",
    "type": "MARKET",
    "kicker": "Indizes",
@@ -1025,6 +1095,429 @@
     ]
    },
    "source": "SEC EDGAR (Gewinn je Aktie, verwässert) · eigene Rechnung"
+  },
+  {
+   "id": "third-2",
+   "type": "THIRD",
+   "kicker": "Chartvergleich",
+   "title": "Der Kreditmarkt wird nervös",
+   "sub": "Der Risikoaufschlag für Unternehmensanleihen mit B-Rating stieg seit dem 6. Oktober um 39 % auf 4,21 Prozentpunkte, so hoch wie zuletzt im April 2025. Der S&P 500 verlor im selben Zeitraum 9,6 %. Das Research-Haus DataTrek sieht darin ein Rezessionssignal.",
+   "columns": null,
+   "bars": null,
+   "quote": null,
+   "stats": null,
+   "line": null,
+   "compare": {
+    "label": "Aufschlag B-Anleihen und S&P 500 seit 6. Oktober",
+    "unit": "",
+    "rebase": true,
+    "digits": 1,
+    "series": [
+     {
+      "label": "Aufschlag B-Anleihen",
+      "points": [
+       [
+        "2026-10-06",
+        100
+       ],
+       [
+        "2026-10-07",
+        101.99
+       ],
+       [
+        "2026-10-08",
+        104.3
+       ],
+       [
+        "2026-10-09",
+        102.65
+       ],
+       [
+        "2026-10-12",
+        102.65
+       ],
+       [
+        "2026-10-13",
+        104.97
+       ],
+       [
+        "2026-10-14",
+        108.94
+       ],
+       [
+        "2026-10-15",
+        107.95
+       ],
+       [
+        "2026-10-16",
+        110.93
+       ],
+       [
+        "2026-10-19",
+        111.26
+       ],
+       [
+        "2026-10-20",
+        111.92
+       ],
+       [
+        "2026-10-21",
+        109.93
+       ],
+       [
+        "2026-10-22",
+        114.57
+       ],
+       [
+        "2026-10-23",
+        113.58
+       ],
+       [
+        "2026-10-26",
+        111.26
+       ],
+       [
+        "2026-10-27",
+        106.62
+       ],
+       [
+        "2026-10-28",
+        105.3
+       ],
+       [
+        "2026-10-29",
+        109.93
+       ],
+       [
+        "2026-10-30",
+        119.21
+       ],
+       [
+        "2026-11-02",
+        120.2
+       ],
+       [
+        "2026-11-03",
+        119.87
+       ],
+       [
+        "2026-11-04",
+        116.23
+       ],
+       [
+        "2026-11-05",
+        121.52
+       ],
+       [
+        "2026-11-06",
+        119.54
+       ],
+       [
+        "2026-11-09",
+        115.89
+       ],
+       [
+        "2026-11-10",
+        114.9
+       ],
+       [
+        "2026-11-11",
+        114.9
+       ],
+       [
+        "2026-11-12",
+        112.25
+       ],
+       [
+        "2026-11-13",
+        113.91
+       ],
+       [
+        "2026-11-16",
+        118.21
+       ],
+       [
+        "2026-11-17",
+        121.85
+       ],
+       [
+        "2026-11-18",
+        123.51
+       ],
+       [
+        "2026-11-19",
+        125.83
+       ],
+       [
+        "2026-11-20",
+        135.1
+       ],
+       [
+        "2026-11-23",
+        130.13
+       ],
+       [
+        "2026-11-24",
+        134.11
+       ],
+       [
+        "2026-11-25",
+        136.75
+       ],
+       [
+        "2026-11-26",
+        136.75
+       ],
+       [
+        "2026-11-27",
+        133.77
+       ],
+       [
+        "2026-11-30",
+        130.79
+       ],
+       [
+        "2026-12-01",
+        127.81
+       ],
+       [
+        "2026-12-02",
+        126.16
+       ],
+       [
+        "2026-12-03",
+        126.16
+       ],
+       [
+        "2026-12-04",
+        128.48
+       ],
+       [
+        "2026-12-07",
+        132.12
+       ],
+       [
+        "2026-12-08",
+        131.46
+       ],
+       [
+        "2026-12-09",
+        133.77
+       ],
+       [
+        "2026-12-10",
+        138.08
+       ],
+       [
+        "2026-12-11",
+        139.4
+       ]
+      ]
+     },
+     {
+      "label": "S&P 500",
+      "points": [
+       [
+        "2026-10-06",
+        100
+       ],
+       [
+        "2026-10-07",
+        99.78
+       ],
+       [
+        "2026-10-08",
+        99.31
+       ],
+       [
+        "2026-10-09",
+        99.91
+       ],
+       [
+        "2026-10-12",
+        99.85
+       ],
+       [
+        "2026-10-13",
+        99.83
+       ],
+       [
+        "2026-10-14",
+        98.72
+       ],
+       [
+        "2026-10-15",
+        99.04
+       ],
+       [
+        "2026-10-16",
+        97.96
+       ],
+       [
+        "2026-10-19",
+        98.36
+       ],
+       [
+        "2026-10-20",
+        98.64
+       ],
+       [
+        "2026-10-21",
+        99.21
+       ],
+       [
+        "2026-10-22",
+        98.01
+       ],
+       [
+        "2026-10-23",
+        97.5
+       ],
+       [
+        "2026-10-26",
+        98.18
+       ],
+       [
+        "2026-10-27",
+        98.77
+       ],
+       [
+        "2026-10-28",
+        99.04
+       ],
+       [
+        "2026-10-29",
+        98.74
+       ],
+       [
+        "2026-10-30",
+        96.95
+       ],
+       [
+        "2026-11-02",
+        96.45
+       ],
+       [
+        "2026-11-03",
+        96.8
+       ],
+       [
+        "2026-11-04",
+        98.33
+       ],
+       [
+        "2026-11-05",
+        94.05
+       ],
+       [
+        "2026-11-06",
+        94.35
+       ],
+       [
+        "2026-11-09",
+        96.56
+       ],
+       [
+        "2026-11-10",
+        96.19
+       ],
+       [
+        "2026-11-11",
+        97.45
+       ],
+       [
+        "2026-11-12",
+        97.1
+       ],
+       [
+        "2026-11-13",
+        96.71
+       ],
+       [
+        "2026-11-16",
+        94.85
+       ],
+       [
+        "2026-11-17",
+        93.88
+       ],
+       [
+        "2026-11-18",
+        93.67
+       ],
+       [
+        "2026-11-19",
+        91.78
+       ],
+       [
+        "2026-11-20",
+        88.38
+       ],
+       [
+        "2026-11-23",
+        92.56
+       ],
+       [
+        "2026-11-24",
+        92.1
+       ],
+       [
+        "2026-11-25",
+        91.86
+       ],
+       [
+        "2026-11-27",
+        93.33
+       ],
+       [
+        "2026-11-30",
+        93.94
+       ],
+       [
+        "2026-12-01",
+        94.7
+       ],
+       [
+        "2026-12-02",
+        94.66
+       ],
+       [
+        "2026-12-03",
+        94.72
+       ],
+       [
+        "2026-12-04",
+        93.33
+       ],
+       [
+        "2026-12-07",
+        92.37
+       ],
+       [
+        "2026-12-08",
+        92.81
+       ],
+       [
+        "2026-12-09",
+        92.83
+       ],
+       [
+        "2026-12-10",
+        90.12
+       ],
+       [
+        "2026-12-11",
+        90.37
+       ]
+      ]
+     }
+    ]
+   },
+   "speaker": null,
+   "lead": false,
+   "source": "FRED (ICE BofA), Anstoß über X · @GunjanJS (DataTrek) · 14.12.2026",
+   "url": "https://x.com/GunjanJS/status/2132476094783607196",
+   "publisher": "FRED"
   },
   {
    "id": "breadth",
@@ -1271,6 +1764,24 @@
    "source": "Vision Universe Technical (S&P 500, Tagesschluss 14.12.)"
   },
   {
+   "id": "third-3",
+   "type": "THIRD",
+   "kicker": "Stimme",
+   "title": "„Der Höhepunkt der Fed-Härte“",
+   "sub": "Morgan Stanley zur Zinssitzung der Fed in der vergangenen Woche.",
+   "columns": null,
+   "bars": null,
+   "quote": "Die Fed-Sitzung im Dezember hat unsere Sicht bestätigt, dass die Fed beim Tempo ihrer Straffung den Höhepunkt erreicht hat. Das Ausmaß des Kursrutsches am Donnerstag hatten wir nicht erwartet, es bringt uns aber nicht davon ab.",
+   "stats": null,
+   "line": null,
+   "compare": null,
+   "speaker": "Morgan Stanley, Aktienstrategie (übersetzt)",
+   "lead": false,
+   "source": "Morgan Stanley, via X · @GunjanJS · 14.12.2026",
+   "url": "https://x.com/GunjanJS/status/2132467933137846420",
+   "publisher": "Morgan Stanley"
+  },
+  {
    "kicker": "Thema · Chartsignale",
    "title": "7 Golden Cross, 4 Death Cross",
    "sub": "Golden Cross: Der 50-Tage-Durchschnitt steigt über den 200-Tage-Durchschnitt. Death Cross: Er fällt darunter. Beides beschreibt den Trend, es ist keine Empfehlung.",
@@ -1455,6 +1966,61 @@
    "source": "Liquide US-Aktien (≥ 20 Mio. USD Umsatz, ≥ 5 USD) · Tagesschluss"
   },
   {
+   "id": "third-4",
+   "type": "THIRD",
+   "kicker": "Bitcoin",
+   "title": "Bitcoin unter 46.000 Dollar",
+   "sub": "Der Abverkauf bei Kryptowährungen geht weiter. Bitcoin hat seit dem Hoch im Januar mehr als die Hälfte verloren.",
+   "columns": null,
+   "bars": null,
+   "quote": null,
+   "stats": [
+    {
+     "label": "Bitcoin",
+     "value": 45515,
+     "text": "45.515 $",
+     "sub": "Montag"
+    },
+    {
+     "label": "seit 6. Oktober",
+     "value": -46.8,
+     "unit": "%",
+     "text": "−46,8 %"
+    },
+    {
+     "label": "seit Hoch 14.1.",
+     "value": -53,
+     "unit": "%",
+     "text": "−53,0 %"
+    }
+   ],
+   "line": null,
+   "compare": null,
+   "speaker": null,
+   "lead": false,
+   "source": "FRED (Coinbase), bestätigt über X · @KobeissiLetter · 14.12.2026",
+   "url": "https://x.com/KobeissiLetter/status/2132609609647169808",
+   "publisher": "FRED"
+  },
+  {
+   "id": "third-5",
+   "type": "THIRD",
+   "kicker": "Goldman Sachs",
+   "title": "Goldman warnt vor dem Vermögenseffekt",
+   "sub": "Ein Ausverkauf aus schwindendem Vertrauen in die künftigen Gewinne von KI-Firmen würde laut Goldman Sachs über den Vermögenseffekt den Konsum bremsen und auf Stimmung und Investitionen der Unternehmen drücken.",
+   "columns": null,
+   "bars": null,
+   "quote": null,
+   "stats": null,
+   "line": null,
+   "compare": null,
+   "speaker": null,
+   "lead": false,
+   "source": "Goldman Sachs, via X · @MikeZaccardi · 14.12.2026",
+   "url": "https://x.com/MikeZaccardi/status/2132630728286359607",
+   "publisher": "Goldman Sachs"
+  },
+  {
    "id": "picture",
    "type": "OWN",
    "kicker": "Unser Marktbild",
@@ -1503,6 +2069,77 @@
    ],
    "note": "Das Marktbild beschreibt den beobachteten Zustand aus festen Regeln. Es ist keine Prognose und keine Anlageberatung.",
    "source": "Vision Universe Market Pulse · Tagesschluss"
+  },
+  {
+   "id": "agenda",
+   "type": "AGENDA",
+   "kicker": "Ausblick",
+   "title": "Die nächsten Tage",
+   "sub": null,
+   "agenda": {
+    "days": [
+     {
+      "date": "2026-12-17",
+      "weekday": "Donnerstag",
+      "items": [
+       {
+        "kind": "notenbank",
+        "kindLabel": "Notenbank",
+        "label": "Zinsentscheid Bank of England",
+        "time": "13:00 Uhr",
+        "sub": null,
+        "source": "Bank of England",
+        "url": "https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates"
+       },
+       {
+        "kind": "notenbank",
+        "kindLabel": "Notenbank",
+        "label": "Zinsentscheid EZB",
+        "time": "14:15 Uhr",
+        "sub": null,
+        "source": "EZB",
+        "url": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html"
+       }
+      ]
+     },
+     {
+      "date": "2026-12-18",
+      "weekday": "Freitag",
+      "items": [
+       {
+        "kind": "notenbank",
+        "kindLabel": "Notenbank",
+        "label": "Zinsentscheid Bank of Japan",
+        "time": null,
+        "sub": null,
+        "source": "Bank of Japan",
+        "url": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm"
+       }
+      ]
+     }
+    ],
+    "counts": {
+     "notenbank": 3
+    }
+   },
+   "source": "Termine laut Bank of England, EZB, Bank of Japan",
+   "sources": [
+    {
+     "label": "Zinsentscheid Bank of England",
+     "source": "Bank of England",
+     "url": "https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates"
+    },
+    {
+     "label": "Zinsentscheid EZB",
+     "source": "EZB",
+     "url": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html"
+    },
+    {
+     "label": "Zinsentscheid Bank of Japan",
+     "source": "Bank of Japan",
+     "url": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm"
+    }
+   ]
   }
  ],
  "dropped": [],
@@ -1561,14 +2198,16 @@
  "counts": {
   "MARKET": 5,
   "OWN": 5,
-  "THIRD": 0,
-  "AGENDA": 0
+  "THIRD": 5,
+  "AGENDA": 1
  },
  "summary": [
   "Am Montag, 14. Dezember 2026 verloren der Nasdaq 100 1,4 %, der S&P 500 1,1 % und der Dow Jones 1,0 %.",
+  "Nur Energie und Verteidiger tragen das Jahr (X).",
   "Größte Bewegung unter den Schwergewichten: META −4,1 %.",
   "64 % von 5.023 US-Aktien schlossen im Minus; 42 neuen 52-Wochen-Tiefs standen 5 Hochs gegenüber.",
   "46 S&P-500-Aktien mit RSI unter 30.",
-  "Die Rendite zehnjähriger US-Staatsanleihen fiel um 2 Basispunkte auf 4,86 %."
+  "Die Rendite zehnjähriger US-Staatsanleihen fiel um 2 Basispunkte auf 4,86 %.",
+  "Als Nächstes: Donnerstag Zinsentscheid Bank of England; Freitag Zinsentscheid Bank of Japan."
  ]
 }
