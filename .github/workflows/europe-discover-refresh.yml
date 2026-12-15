@@ -72,11 +72,12 @@ on:
         type: boolean
         default: false
       mode:
-        description: 'refresh (default) or e9-symbol-probe (E9 research probe, at most 64 requests, never on main, no data change)'
+        description: 'refresh (default), e9-symbol-probe (E9 research probe, at most 64 requests, never on main, no data change) or hk-probe (Hongkong-Probe XHKG, at most 10 requests, summary only, no commit)'
         type: choice
         options:
           - refresh
           - e9-symbol-probe
+          - hk-probe
         default: refresh
   # ACTIVATION SWITCH 1 of 2: core/registry/schedule.json (switch 2 is the repository variable, see header).
 permissions:
@@ -92,7 +93,7 @@ jobs:
     # and only as the first attempt.
     if: >-
       github.repository == 'dennismueller10x-sudo/vision-universe-research' &&
-      (((github.event_name == 'workflow_dispatch' && !inputs.zeitplan) && inputs.mode != 'e9-symbol-probe') ||
+      (((github.event_name == 'workflow_dispatch' && !inputs.zeitplan) && inputs.mode != 'e9-symbol-probe' && inputs.mode != 'hk-probe') ||
        ((inputs.zeitplan != '') && vars.EUROPE_REFRESH_SCHEDULE_ENABLED == 'true' &&
         github.ref == 'refs/heads/main' && github.run_attempt == 1))
     runs-on: ubuntu-latest
@@ -252,3 +253,42 @@ jobs:
           if git diff --cached --quiet; then echo "No change"; exit 0; fi
           git commit -m "E9: Marketstack-Symbolprobe, nur Zählungen (Lauf ${GITHUB_RUN_ID})"
           scripts/ci/push-with-retry.sh "${GITHUB_REF_NAME}"
+
+  # Hongkong-Probe (Steuerung 15.12.2026): nur manueller Dispatch, hoechstens
+  # 10 Marketstack-Anfragen (Grenze im Code), Kontingentreserve 5.000. Das
+  # Ergebnis (nur Zaehlungen, keine Kurse) steht in der Job-Zusammenfassung und
+  # als Artefakt; es wird nichts committet.
+  hk-probe:
+    if: >-
+      github.repository == 'dennismueller10x-sudo/vision-universe-research' &&
+      (github.event_name == 'workflow_dispatch' && !inputs.zeitplan) && inputs.mode == 'hk-probe' &&
+      github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Probe regressions (fake provider)
+        run: node --test scripts/marketstack/tests/hk-probe.test.mjs
+      - name: Authenticated Hong Kong probe (<= 10 requests)
+        env:
+          MARKETSTACK_API_KEY: ${{ secrets.MARKETSTACK_API_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "${MARKETSTACK_API_KEY:-}" ]; then echo "::error::MARKETSTACK_API_KEY secret is not configured"; exit 1; fi
+          node scripts/marketstack/hk-probe.mjs --out="${RUNNER_TEMP}/hk-probe.json"
+      - name: No prices in the summary
+        run: |
+          set -euo pipefail
+          if grep -qE '"(open|high|low|close|adj_close|volume)"' "${RUNNER_TEMP}/hk-probe.json"; then echo "::error::price field in summary"; exit 1; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hk-probe
+          path: ${{ runner.temp }}/hk-probe.json
+          retention-days: 30
