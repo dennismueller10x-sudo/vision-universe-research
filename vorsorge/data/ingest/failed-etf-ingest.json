@@ -1,7 +1,15 @@
 {
  "schemaVersion": "vu-vorsorge-failed-ingest-1.0.0",
- "count": 72,
+ "count": 77,
  "failed": [
+  {
+   "symbol": "526020",
+   "endpoint": "prices",
+   "status": 200,
+   "reason": "NO_PRICES",
+   "retryable": false,
+   "attempts": 1
+  },
   {
    "symbol": "526080",
    "endpoint": "prices",
@@ -20,6 +28,14 @@
   },
   {
    "symbol": "561860",
+   "endpoint": "prices",
+   "status": 200,
+   "reason": "NO_PRICES",
+   "retryable": false,
+   "attempts": 1
+  },
+  {
+   "symbol": "562630",
    "endpoint": "prices",
    "status": 200,
    "reason": "NO_PRICES",
@@ -99,7 +115,23 @@
    "attempts": 1
   },
   {
+   "symbol": "BIEQ",
+   "endpoint": "prices",
+   "status": 200,
+   "reason": "NO_PRICES",
+   "retryable": false,
+   "attempts": 1
+  },
+  {
    "symbol": "BITH",
+   "endpoint": "prices",
+   "status": 200,
+   "reason": "NO_PRICES",
+   "retryable": false,
+   "attempts": 1
+  },
+  {
+   "symbol": "BSML",
    "endpoint": "prices",
    "status": 200,
    "reason": "NO_PRICES",
@@ -220,6 +252,14 @@
   },
   {
    "symbol": "ETHK",
+   "endpoint": "prices",
+   "status": 200,
+   "reason": "NO_PRICES",
+   "retryable": false,
+   "attempts": 1
+  },
+  {
+   "symbol": "GATR",
    "endpoint": "prices",
    "status": 200,
    "reason": "NO_PRICES",
