@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "asOf": "2026-12-15T08:57:59.519Z",
- "reportAsOf": "2026-12-15T07:40:47Z",
+ "asOf": "2026-12-15T12:57:57.370Z",
+ "reportAsOf": "2026-12-15T09:41:55Z",
  "status": "CRITICAL",
  "refreshBasis": "BACKLOG_RATIO_FULL_SCOPE",
  "refreshSLO": "CRITICAL",
@@ -9,9 +9,9 @@
  "backlogRatio": 0.285,
  "backlogBasis": "AVAILABLE_SOURCES_EXCL_BLOCKED_BY_OPERATOR",
  "backlogRatioRaw": 0.27,
- "dueOverSevenDays": 1415,
+ "dueOverSevenDays": 1414,
  "eligibleSources": 5243,
- "dueOverSevenDaysAvailable": 1144,
+ "dueOverSevenDaysAvailable": 1143,
  "eligibleSourcesAvailable": 4008,
  "dueOverSevenDaysBlocked": 271,
  "blockedByOperator": {
@@ -23,35 +23,40 @@
   "basis": "ROBOTS_TXT_HTTP_403_OR_401"
  },
  "buildSLO": "HEALTHY",
- "publicationSLO": "HEALTHY",
+ "publicationSLO": "WARNING",
  "freezeSLO": "HEALTHY",
  "rollbackFreeze": {
   "state": "VALID",
-  "hoursToExpiry": 114.4,
+  "hoursToExpiry": 110.4,
   "expiresAt": "2026-12-20T03:22:58.000Z"
  },
  "statusDrivers": [
   "refreshSLO"
  ],
- "deliveryDeferred": null,
+ "deliveryDeferred": {
+  "state": "DELIVERY_DEFERRED",
+  "basis": "TAKT_MARKER",
+  "markerAt": "2026-12-15T12:56:27.427Z",
+  "deadline": "2026-12-15T13:41:27.427Z"
+ },
  "blockedByOperatorSLO": "WARNING",
  "blockedByOperatorState": "MEASURED",
  "blockedByOperatorAsOf": "2026-12-15T03:23:42.077Z",
- "pythonRuntimeSeconds": 1091.659,
+ "pythonRuntimeSeconds": 1110.908,
  "runtimeSLO": "HEALTHY",
  "newsLaneSLO": "HEALTHY",
  "secLaneSLO": "HEALTHY",
  "robotsRun": {
-  "failed": 9,
-  "checked": 118,
-  "share": 0.0763,
+  "failed": 17,
+  "checked": 120,
+  "share": 0.1417,
   "basis": "ROBOTS_TEMPORARY_FAILURE_OF_CHECKED_SOURCES_IN_RUN"
  },
  "robotsRolling3": {
   "runs": 3,
-  "failed": 58,
-  "checked": 378,
-  "share": 0.1534,
+  "failed": 26,
+  "checked": 351,
+  "share": 0.0741,
   "slo": "HEALTHY"
  },
  "history": [
@@ -979,6 +984,23 @@
    "robotsFailed": 9,
    "robotsChecked": 118,
    "robotsShare": 0.0763
+  },
+  {
+   "asOf": "2026-12-15T09:41:55Z",
+   "status": "CRITICAL",
+   "backlogRatio": 0.285,
+   "dueOverSevenDays": 1414,
+   "eligibleSources": 5243,
+   "blockedByOperatorShare": 0.2305,
+   "blockedByOperatorSources": 1235,
+   "backlogRatioRaw": 0.27,
+   "dueOverSevenDaysAvailable": 1143,
+   "dueOverSevenDaysBlocked": 271,
+   "blockedByOperatorOverdue": 271,
+   "blockedByOperatorLongRest": 27,
+   "robotsFailed": 17,
+   "robotsChecked": 120,
+   "robotsShare": 0.1417
   }
  ],
  "privateOperationalRowsIncluded": false,
