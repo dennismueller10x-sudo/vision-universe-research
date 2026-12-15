@@ -2,7 +2,7 @@
 /* =========================================================================
    Instagram-Story aus Marktbriefing und News (www.visionuniverse.de)
 
-     node products/social/producer/ig-story.mjs build   --out <ordner> [--news 2] [--date JJJJ-MM-TT]
+     node products/social/producer/ig-story.mjs build   --out <ordner> [--inhalt alle|briefing|news] [--news 2] [--date JJJJ-MM-TT]
      node products/social/producer/ig-story.mjs prepare --out <ordner>
      node products/social/producer/ig-story.mjs approve --out <ordner>
 
@@ -278,12 +278,28 @@ export function parseArgs(argv) {
   return out;
 }
 
+/** Welche Inhalte in diese Story kommen (Owner 15.12.2026): "briefing" morgens, sobald das
+ *  Marktbriefing da ist; "news" mittags nur die News; "alle" wie bisher beides. */
+export function inhaltWaehlen(daten, inhalt = "alle") {
+  if (inhalt === "briefing") return { briefing: daten.briefing || null, news: [] };
+  if (inhalt === "news") return { briefing: null, news: daten.news || [] };
+  if (inhalt === "alle") return { briefing: daten.briefing || null, news: daten.news || [] };
+  throw new Error("Unbekannter Inhalt: " + inhalt + " (alle | briefing | news)");
+}
+
 async function build(args) {
   const out = resolve(String(args.out || "story-out"));
   mkdirSync(out, { recursive: true });
   const heute = args.date ? new Date(args.date + "T12:00:00Z") : new Date();
-  const daten = await sammeln({ anzahlNews: Number(args.news || 2), heute });
-  if (!daten.briefing && !daten.news.length) throw new Error("Weder Briefing noch News gefunden - keine Story.");
+  const inhalt = String(args.inhalt || process.env.STORY_INHALT || "alle");
+  const daten = inhaltWaehlen(await sammeln({ anzahlNews: inhalt === "briefing" ? 0 : Number(args.news || 2), heute }), inhalt);
+  if (!daten.briefing && !daten.news.length) {
+    /* Kein Fehler: morgens ist das Briefing evtl. schon gelaufen oder (So/Mo) gar nicht faellig. */
+    const grund = inhalt === "briefing" ? "Kein Marktbriefing von gestern." : "Keine News gefunden.";
+    writeFileSync(join(out, "leer.json"), JSON.stringify({ leer: true, inhalt, grund }, null, 2) + "\n");
+    console.log("Nichts zu bauen: " + grund);
+    return;
+  }
   for (const a of daten.news) a.bildData = a.bild ? await bildAlsDataUrl(a.bild).catch(() => null) : null;
   const { dateien, passt } = await rendern(daten, out);
   const datum = heute.toISOString().slice(0, 10);
@@ -304,6 +320,13 @@ async function prepare(args) {
   const out = resolve(String(args.out || "story-out"));
   const key = process.env.VU_SOCIAL_ADMIN_KEY;
   if (!key) { console.error("VU_SOCIAL_ADMIN_KEY ist nicht gesetzt (Umgebung, nicht Datei)."); process.exit(3); }
+  if (!existsSync(join(out, "story.json")) && existsSync(join(out, "leer.json"))) {
+    const leer = JSON.parse(readFileSync(join(out, "leer.json"), "utf8"));
+    const antwort = { prepared: false, nothingNew: true, reason: leer.grund };
+    console.log(JSON.stringify(antwort, null, 2));
+    writeFileSync(join(out, "prepare.json"), JSON.stringify(antwort, null, 2) + "\n");
+    return;
+  }
   if (!existsSync(join(out, "story.json"))) throw new Error("Zuerst build: " + join(out, "story.json") + " fehlt.");
   const story = JSON.parse(readFileSync(join(out, "story.json"), "utf8"));
   const base = String(process.env.VU_SOCIAL_WORKER_URL || "https://social.visionuniverse.de").replace(/\/+$/, "");

@@ -93,6 +93,14 @@ on:
         - bauen
         - freigeben
         default: bauen
+      story_inhalt:
+        description: 'story: Was in die Story kommt (briefing = morgens, news = mittags, alle = beides)'
+        type: choice
+        options:
+        - alle
+        - briefing
+        - news
+        default: alle
       story_abdruck:
         description: 'story: Bei freigeben der contentHash aus prepare.json (die Fassung, die der Owner gesehen hat)'
         type: string
@@ -1742,6 +1750,7 @@ jobs:
         if: inputs.story_aktion != 'freigeben'
         env:
           PLAYWRIGHT_MODULE: /tmp/story-deps/node_modules/playwright/index.mjs
+          STORY_INHALT: ${{ inputs.story_inhalt }}
         run: |
           set -euo pipefail
           node products/social/producer/ig-story.mjs build --out "$RUNNER_TEMP/story"

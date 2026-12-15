@@ -93,3 +93,13 @@ test("ST9 · Briefing nur am Tag nach dem Boersenschluss, nie zweimal", async ()
   assert.equal(briefingFuerTag("2026-12-14", um("2026-12-15")), true, "Montag am Dienstag");
   assert.equal(briefingFuerTag("2026-12-15", um("2026-12-15")), false, "nicht am selben Tag");
 });
+
+test("ST10 · Inhalt waehlen: Briefing morgens, News mittags", async () => {
+  const { inhaltWaehlen } = await import("../producer/ig-story.mjs");
+  const d = { briefing: { titel: "B" }, news: [{ titel: "N1" }, { titel: "N2" }] };
+  assert.deepEqual(inhaltWaehlen(d, "briefing"), { briefing: { titel: "B" }, news: [] });
+  assert.deepEqual(inhaltWaehlen(d, "news"), { briefing: null, news: d.news });
+  assert.deepEqual(inhaltWaehlen(d, "alle"), d);
+  assert.deepEqual(inhaltWaehlen({ briefing: null, news: [] }, "briefing"), { briefing: null, news: [] });
+  assert.throws(() => inhaltWaehlen(d, "xyz"));
+});
