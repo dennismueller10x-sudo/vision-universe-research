@@ -121,3 +121,27 @@ test('QB-11 Die eigene Frist kuerzt die nutzbare QA-Zeit nie unter das fruehere 
  assert.ok(600000-60000<600000);
 });
 
+
+import {budgetTiming,budgetWarning,QA_BUDGET_WARN_SHARE} from '../qa-budget.mjs';
+test('QB-12 Fruehwarnung: Laufzeit gegen die Frist im Bericht, Warnung ab 85 %, ohne Frist nichts; Ergebnis bleibt unveraendert',()=>{
+ assert.equal(QA_BUDGET_WARN_SHARE,0.85);
+ assert.equal(budgetTiming({startedAt:T0,deadline:null,endedAt:T0+1000,completedCases:1,totalCases:1}),null,'ohne Frist (Kandidaten-QA) keine Zeitangabe');
+ const usable=LIMITS.qaTimeoutMs-QA_REPORT_RESERVE_MS;
+ // Gesunder Lauf vom 15.12. (ca. 540 s fuer 113 Faelle) gegen 645 s: 84 %, noch keine Warnung.
+ const ok=budgetTiming({startedAt:T0,deadline:T0+usable,endedAt:T0+540000,completedCases:113,totalCases:113});
+ assert.equal(ok.budgetMs,usable);assert.ok(ok.share<0.85);assert.equal(budgetWarning({status:'PASS',timing:ok}),null);
+ assert.equal(ok.casesAtDeadline,Math.floor(113*usable/540000));
+ const near=budgetTiming({startedAt:T0,deadline:T0+usable,endedAt:T0+Math.ceil(usable*0.85),completedCases:120,totalCases:120});
+ const w=budgetWarning({status:'PASS',timing:near});
+ assert.match(w,/von 645 s \(85 Prozent\), 120 Faelle, bis zur Frist passen etwa 141/);
+ for(const r of [null,{},{timing:null},{timing:{share:'x'}}])assert.equal(budgetWarning(r),null);
+});
+
+test('QB-13 Verdrahtung: QA schreibt timing, refresh-live-verify warnt nur bei PASS und aendert das Ergebnis nicht',()=>{
+ const qa=readFileSync(new URL('../universe-browser-qa.mjs',import.meta.url),'utf8');
+ assert.equal((qa.match(/timing:budgetTiming\(\{startedAt:qaStartedAt,deadline,endedAt:Date\.now\(\)/g)||[]).length,2,'PASS- und FAIL-Bericht');
+ const v=readFileSync(new URL('../refresh-live-verify.mjs',import.meta.url),'utf8');
+ assert.ok(v.includes("const nearBudget = outcome.result === 'PASS' ? budgetWarning(readJson(out)) : null;"));
+ assert.ok(v.includes("::warning title=Live-QA nahe an der Frist::"));
+ assert.doesNotMatch(v,/nearBudget[^\n]*outcome\.result\s*=(?!=)/,'die Warnung setzt nie das Ergebnis');
+});

@@ -33,7 +33,7 @@ import {spawn as nodeSpawn} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
 import {verifyPropagation,retryDecision,CAUSE} from './propagation-proof.mjs';
 import {classifyReport,CLASSES} from './classify-live-failure.mjs';
-import {QA_DEADLINE_ENV,QA_BUDGET_ERROR,deadlineFor,hostingEvidence} from './qa-budget.mjs';
+import {QA_DEADLINE_ENV,QA_BUDGET_ERROR,deadlineFor,hostingEvidence,budgetWarning} from './qa-budget.mjs';
 
 export const ORIGIN = 'https://research.visionuniverse.de';
 export const LIMITS = Object.freeze({
@@ -161,10 +161,14 @@ export async function main(argv = process.argv.slice(2), env = process.env) {
  const jobStartMs = Number.isFinite(started) && started > 0 && started * 1000 <= Date.now() ? started * 1000 : null;
  const deadlineMs = jobStartMs ? jobStartMs + LIMITS.jobTimeoutMs - LIMITS.reserveMs : Date.now() + 300000;
  const outcome = await verifyLive({qa: realQa({out, env}), prove, sleep, deadlineMs});
+ /* Fruehwarnung: bestandener Lauf ueber 85 % seiner nutzbaren Zeit (qa-budget.mjs). Aendert das Ergebnis nicht. */
+ const nearBudget = outcome.result === 'PASS' ? budgetWarning(readJson(out)) : null;
+ if (nearBudget) outcome.budgetWarning = nearBudget;
  try { writeFileSync(out + '.verify.json', JSON.stringify(outcome, null, 2) + '\n'); } catch { /* Beleg optional */ }
  const line = `Refresh-Live-Verifikation: ${outcome.result} (${safe(outcome.reason)}), Laeufe: ${outcome.attempts.filter(a => !a.phase).length}`;
  console.log(line);
  if (env.GITHUB_STEP_SUMMARY) { try { appendFileSync(env.GITHUB_STEP_SUMMARY, line + '\n'); } catch { /* optional */ } }
+ if (nearBudget) { console.log('::warning title=Live-QA nahe an der Frist::' + safe(nearBudget)); if (env.GITHUB_STEP_SUMMARY) { try { appendFileSync(env.GITHUB_STEP_SUMMARY, nearBudget + '\n'); } catch { /* optional */ } } }
  if (outcome.result === 'PASS' && outcome.reason !== 'PASSED') console.log('::warning title=Refresh-Live-QA erst bei Wiederholung bestanden::' + safe(line) + ' - transiente Auslieferung, kein Rollback.');
  return outcome;
 }
