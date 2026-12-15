@@ -157,6 +157,8 @@ async function schonGepostet() {
   if (!key) { console.error("::warning::Ohne VU_SOCIAL_ADMIN_KEY ist unbekannt, was schon lief."); return []; }
   const base = String(process.env.VU_SOCIAL_WORKER_URL || "https://social.visionuniverse.de").replace(/\/+$/, "");
   const r = await fetch(base + "/social/story/posted", { headers: { authorization: "Bearer " + key } });
+  /* 404: Worker noch ohne diese Route (vor dem Deploy) - dann gilt nur die Anzahl. */
+  if (r.status === 404) { console.error("::warning::Worker kennt /social/story/posted noch nicht."); return []; }
   if (!r.ok) throw new Error("Worker /social/story/posted: HTTP " + r.status);
   return (await r.json()).posted || [];
 }
