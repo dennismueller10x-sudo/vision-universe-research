@@ -54,3 +54,26 @@ export function hostingEvidence(hosting){
 }
 /** Lese-Wiederholung als Hosting-Beleg: HTTP 429/5xx oder Netzfehler (status 0). 404/HTML-Fallback (Ausbreitung) zaehlt nicht. */
 export const isHostingRetry=r=>r?.status===0||r?.status===429||(r?.status>=500&&r?.status<600);
+
+/* Fruehwarnung (Steuerung 15.12.2026): Ein bestandener Lauf, der mehr als 85 % seiner nutzbaren Zeit braucht, ist ein Vorbote der
+   naechsten Abschaltung (die Fallzahl waechst). Nur Warnung im Lauf; Ergebnis und fail-closed bleiben unveraendert. */
+export const QA_BUDGET_WARN_SHARE=0.85;
+/** Laufzeit gegen die Frist; null ohne Frist. Hochrechnung: so viele Faelle passen beim gemessenen Tempo bis zur Frist. */
+export function budgetTiming({startedAt,deadline,endedAt,completedCases,totalCases}){
+ if(deadline==null||!Number.isFinite(startedAt)||!Number.isFinite(endedAt))return null;
+ const budgetMs=deadline-startedAt,elapsedMs=endedAt-startedAt;
+ if(!(budgetMs>0)||!(elapsedMs>=0))return null;
+ const done=Number.isInteger(completedCases)&&completedCases>0?completedCases:null;
+ return {elapsedMs,budgetMs,share:Math.round(elapsedMs/budgetMs*1000)/1000,completedCases:done,totalCases:Number.isInteger(totalCases)?totalCases:null,
+  casesAtDeadline:done&&elapsedMs>0?Math.floor(done*budgetMs/elapsedMs):null};
+}
+/** Warntext fuer einen Bericht, dessen Laufzeit die Warnschwelle erreicht; sonst null. */
+export function budgetWarning(report,share=QA_BUDGET_WARN_SHARE){
+ const t=report&&typeof report==='object'?report.timing:null;
+ if(!t||!(t.share>=share))return null;
+ const s=v=>Math.round(v/1000);
+ return `Live-QA brauchte ${s(t.elapsedMs)} s von ${s(t.budgetMs)} s (${Math.round(t.share*100)} Prozent)`+
+  (t.totalCases?`, ${t.totalCases} Faelle`:'')+(t.casesAtDeadline?`, bis zur Frist passen etwa ${t.casesAtDeadline}`:'')+
+  ' - Limit (refresh-live-verify LIMITS.qaTimeoutMs) oder Fallzahl pruefen, bevor ein gesunder Lauf abgeschnitten wird.';
+}
+
