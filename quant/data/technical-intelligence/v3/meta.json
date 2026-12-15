@@ -2,7 +2,7 @@
  "schemaVersion": "vu-ti-api-3.0.0",
  "resultSchema": "vu-technical-analysis-2.0.0",
  "bundle": "ti-bundle-2.0.0",
- "generatedAt": "2026-12-13T05:59:19.307Z",
+ "generatedAt": "2026-12-15T05:59:19.603Z",
  "methodology": "quant/methodology/technical-intelligence-v2.json",
  "elliott": {
   "engine": "v3",
@@ -45,16 +45,16 @@
   "markets": "/quant/data/technical-intelligence/v3/markets/index.json"
  },
  "migration": "docs/technical-intelligence/API_V3_MIGRATION.md",
- "runtimeSec": 1345,
+ "runtimeSec": 1333,
  "projection": {
   "version": "elliott-projection-1.3.0",
   "store": "vu-elliott-projection-theses-1.0.0",
   "status": {
-   "ABSTAIN": 4454,
+   "ABSTAIN": 4450,
    "NO_PROJECTION": 88,
    "AVAILABLE": 33,
    "DATA_INVALID": 196,
-   "WITHHELD": 27,
+   "WITHHELD": 31,
    "UNAVAILABLE": 6
   },
   "consumerVisible": 33,
@@ -143,18 +143,18 @@
      "WAVE_5": 477
     },
     "failedSet": {
+     "G2+G3": 1341,
      "G3+G4": 3155,
      "G2+G3+G4+G5": 1898,
-     "G2+G3": 1341,
-     "G2+G3+G5": 777,
      "G2+G3+G4": 4504,
+     "G2+G3+G5": 777,
      "G2+G4+G5": 446,
      "G4": 486,
      "G2+G4": 554,
      "G3+G5": 618,
-     "G5": 52,
      "G4+G5": 322,
      "G3+G4+G5": 1132,
+     "G5": 52,
      "G3": 953,
      "G2+G5": 81,
      "G2": 67
@@ -175,39 +175,43 @@
     "sessionCompleteUtcHour": 22,
     "calendar": "US_EQUITY"
    },
-   "reference": "2026-12-11",
+   "reference": "2026-12-14",
    "titles": 4799,
    "states": {
-    "FRESH": 4764,
-    "STALE": 26,
-    "DELAYED": 8,
+    "FRESH": 4751,
+    "STALE": 30,
+    "DELAYED": 17,
     "NON_TRADING": 1
    },
    "reasons": {
-    "REFRESH_STOPPED": 34,
+    "REFRESH_STOPPED": 47,
     "SECURITY_INACTIVE": 1
    },
    "reasonsKnown": 1,
-   "delayedWithNotice": 8,
+   "delayedWithNotice": 17,
    "affected": {
-    "titles": 27,
-    "primary": 24,
-    "alternative": 23,
+    "titles": 31,
+    "primary": 28,
+    "alternative": 27,
     "motiveAlternative": 1,
     "exploreHighlights": 2,
     "exploreCandidates": 60,
     "consumerVisibleProjections": 0
    },
    "ageBuckets": {
-    "0-3": 4767,
-    "6-10": 12,
-    "4-5": 5,
-    "11-20": 9,
+    "0-3": 4765,
+    "6-10": 13,
+    "4-5": 3,
+    "11-20": 12,
     ">40": 4,
     "21-40": 2
    },
    "withheldTitles": [
     "AES",
+    "AHT-P-D",
+    "AHT-P-I",
+    "AHT-P-H",
+    "AHT-P-G",
     "BKH",
     "BNT",
     "CLGN",
@@ -221,27 +225,27 @@
     "MERC",
     "MSGS",
     "NWE",
-    "PLCE",
     "PASG",
-    "PHGE",
+    "PLCE",
     "PCRX",
+    "PHGE",
     "RLYB",
-    "SST",
     "SLE",
+    "SST",
     "SSTI",
     "UTZ",
     "VAL",
-    "WALD",
     "UUU",
-    "VBNK"
+    "VBNK",
+    "WALD"
    ],
    "systemic": {
-    "share": 0.0056,
+    "share": 0.0065,
     "maxShare": 0.2,
     "systemic": false
    }
   },
-  "lifecycleEvents": 147,
+  "lifecycleEvents": 0,
   "tracked": 481
  },
  "markets": {
