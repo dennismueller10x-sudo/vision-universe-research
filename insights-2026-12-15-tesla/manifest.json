@@ -1,0 +1,49 @@
+{
+  "job_id": "insights-2026-12-15-tesla",
+  "purpose": "Insights 15.12.2026 Sonderartikel auf Owner-Wunsch: EU-Mitgliedstaaten stimmen Teslas Fahrassistenz (FSD Supervised) zu. KI-Bilder eigens für den Artikel nach Skill insights-tageslauf Stufe 3 (dauerhafte Owner-Freigabe 10.11.2026, Owner 07.12.2026: nie App-Bild als Aufmacher), Limit 0,30 USD.",
+  "job_file": "brand-media/publishing/image-jobs/insights-2026-12-15-tesla.json",
+  "estimate_total_usd": "0.150",
+  "budget_usd": "0.30",
+  "actual_cost": null,
+  "social_upload": false,
+  "images": [
+    {
+      "id": "europa-autobahn",
+      "model": "qwen-image-3",
+      "request_id": "01a279bd-9bb3-7f77-b433-6d817b783e01",
+      "prompt": "Wide editorial photograph from slightly above of a modern unbranded white electric sedan driving on a multi-lane European motorway through green rolling countryside in soft morning light, other cars far behind, blue overhead gantry sign without readable text. Calm, factual, premium finance magazine look, the scene fills the frame edge to edge, high detail, photorealistic, no text, no logos.",
+      "parameters": {
+        "resolution": "2k",
+        "aspect_ratio": "16:9",
+        "negative_prompt": "text, letters, numbers, logo, watermark, brand name, emblem, flag, face, recognizable person, cartoon, fantasy, neon, gloomy, tesla logo, license plate text",
+        "prompt_extend": false,
+        "enable_thinking": false
+      },
+      "references": [],
+      "estimate_usd": "0.075",
+      "status": "completed",
+      "files": [
+        "europa-autobahn.png"
+      ]
+    },
+    {
+      "id": "cockpit-assistenz",
+      "model": "qwen-image-3",
+      "request_id": "01a279bd-e428-7c4a-a12a-207ad68d8609",
+      "prompt": "Wide editorial photograph from the back seat of a modern electric car interior on a European city road: a large central touchscreen showing an abstract visualization of the road and surrounding cars without readable text, a driver's hands resting lightly on the steering wheel, city street visible through the windshield, daylight. Calm, factual, premium finance magazine look, the scene fills the frame edge to edge, high detail, photorealistic, no text, no logos.",
+      "parameters": {
+        "resolution": "2k",
+        "aspect_ratio": "16:9",
+        "negative_prompt": "text, letters, numbers, logo, watermark, brand name, emblem, flag, face, recognizable person, cartoon, fantasy, neon, gloomy, readable screen text, face",
+        "prompt_extend": false,
+        "enable_thinking": false
+      },
+      "references": [],
+      "estimate_usd": "0.075",
+      "status": "completed",
+      "files": [
+        "cockpit-assistenz.png"
+      ]
+    }
+  ]
+}
