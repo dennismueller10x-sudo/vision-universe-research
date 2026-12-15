@@ -135,14 +135,40 @@ export function briefingFuerTag(briefingDatum, heute = new Date()) {
   return String(briefingDatum) === gestern;
 }
 
-export async function sammeln({ anzahlNews = 2, heute = new Date() } = {}) {
+export const newsLabel = (a) => (a.marke ? a.marke + ": " : "") + a.titel;
+const norm = (t) => String(t || "").replace(/\s+/g, " ").trim().slice(0, 120).toLowerCase();
+
+/** Die News fuer diese Story (Owner 15.12.2026: drei Storys am Tag, jede mit dem, was
+ *  noch in keiner Story war): neueste zuerst, hoechstens 48 Stunden alt, ohne alles,
+ *  was laut Worker schon in einer veroeffentlichten Story lief (Adresse oder Titel). */
+export function neueNews(kandidaten, gepostet, heute = new Date(), anzahl = 4, maxStunden = 48) {
+  const quellen = new Set((gepostet || []).map((g) => g && g.quelle).filter(Boolean));
+  const titel = new Set((gepostet || []).map((g) => g && norm(g.titel)).filter(Boolean));
+  return (kandidaten || []).filter((a) => {
+    const t = Date.parse(a.veroeffentlicht || "");
+    if (!Number.isFinite(t) || heute - t > maxStunden * 3600000 || t - heute > 3600000) return false;
+    return !quellen.has(a.url) && !titel.has(norm(newsLabel(a)));
+  }).slice(0, anzahl);
+}
+
+/** Was schon in einer Story lief, vom Worker (Admin). Ohne Schluessel: nichts bekannt. */
+async function schonGepostet() {
+  const key = process.env.VU_SOCIAL_ADMIN_KEY;
+  if (!key) { console.error("::warning::Ohne VU_SOCIAL_ADMIN_KEY ist unbekannt, was schon lief."); return []; }
+  const base = String(process.env.VU_SOCIAL_WORKER_URL || "https://social.visionuniverse.de").replace(/\/+$/, "");
+  const r = await fetch(base + "/social/story/posted", { headers: { authorization: "Bearer " + key } });
+  if (!r.ok) throw new Error("Worker /social/story/posted: HTTP " + r.status);
+  return (await r.json()).posted || [];
+}
+
+export async function sammeln({ anzahlNews = 2, heute = new Date(), gepostet = [] } = {}) {
   const index = await holen(SITE + "/news/");
   const kandidaten = [];
   for (const p of newsLinks(index).slice(0, 8)) {
     try { const a = parseArticle(await holen(SITE + p), p); if (a) kandidaten.push(a); } catch (err) { /* naechster */ }
   }
   kandidaten.sort((a, b) => String(b.veroeffentlicht || "").localeCompare(String(a.veroeffentlicht || "")));
-  const news = kandidaten.slice(0, anzahlNews);
+  const news = neueNews(kandidaten, gepostet, heute, anzahlNews);
 
   let briefing = null;
   const daten = briefingDates(await holen(SITE + "/marktbriefing/"));
@@ -292,7 +318,9 @@ async function build(args) {
   mkdirSync(out, { recursive: true });
   const heute = args.date ? new Date(args.date + "T12:00:00Z") : new Date();
   const inhalt = String(args.inhalt || process.env.STORY_INHALT || "alle");
-  const daten = inhaltWaehlen(await sammeln({ anzahlNews: inhalt === "briefing" ? 0 : Math.min(Math.max(Number(args.news || process.env.STORY_NEWS || 2) || 2, 1), 9), heute }), inhalt);
+  const anzahl = Math.min(Math.max(Number(args.news || process.env.STORY_NEWS || 4) || 4, 1), 9);
+  const gepostet = await schonGepostet();
+  const daten = inhaltWaehlen(await sammeln({ anzahlNews: inhalt === "briefing" ? 0 : anzahl, heute, gepostet }), inhalt);
   if (!daten.briefing && !daten.news.length) {
     /* Kein Fehler: morgens ist das Briefing evtl. schon gelaufen oder (So/Mo) gar nicht faellig. */
     const grund = inhalt === "briefing" ? "Kein Marktbriefing von gestern." : "Keine News gefunden.";
@@ -304,7 +332,7 @@ async function build(args) {
   const { dateien, passt } = await rendern(daten, out);
   const datum = heute.toISOString().slice(0, 10);
   const quellen = [daten.briefing && daten.briefing.url, ...daten.news.map((a) => a.url)].filter(Boolean);
-  const labels = [daten.briefing && ("Marktbriefing: " + daten.briefing.titel), ...daten.news.map((a) => (a.marke ? a.marke + ": " : "") + a.titel)].filter(Boolean);
+  const labels = [daten.briefing && ("Marktbriefing: " + daten.briefing.titel), ...daten.news.map(newsLabel)].filter(Boolean);
   const story = {
     contentId: contentIdFor(datum, quellen.concat(dateien.map((d) => createHash("sha256").update(readFileSync(d)).digest("hex")))),
     datum, title: "Story " + datum + ": " + (daten.briefing ? "Marktbriefing + " : "") + daten.news.length + " News",
@@ -331,7 +359,7 @@ async function prepare(args) {
   const story = JSON.parse(readFileSync(join(out, "story.json"), "utf8"));
   const base = String(process.env.VU_SOCIAL_WORKER_URL || "https://social.visionuniverse.de").replace(/\/+$/, "");
   const body = { contentId: story.contentId, title: story.title,
-    frames: story.frames.map((f) => ({ label: f.label, jpegBase64: readFileSync(join(out, f.file)).toString("base64") })) };
+    frames: story.frames.map((f) => ({ label: f.label, source: f.source || undefined, jpegBase64: readFileSync(join(out, f.file)).toString("base64") })) };
   const res = await fetch(base + "/social/story/prepare", { method: "POST",
     headers: { authorization: "Bearer " + key, "content-type": "application/json" }, body: JSON.stringify(body) });
   const antwort = await res.json().catch(() => ({}));

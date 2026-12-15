@@ -94,7 +94,7 @@ on:
         - freigeben
         default: bauen
       story_inhalt:
-        description: 'story: Was in die Story kommt (briefing = morgens, news = mittags, alle = beides)'
+        description: 'story: alle = Briefing + neue News (morgens), news = nur neue News (mittags/abends), briefing = nur Briefing'
         type: choice
         options:
         - alle
@@ -102,10 +102,10 @@ on:
         - news
         default: alle
       story_news:
-        description: 'story: Wie viele der neuesten News (Standard 2, hoechstens 9)'
+        description: 'story: Hoechstens so viele noch nicht gepostete News (Standard 4, hoechstens 9)'
         type: string
         required: false
-        default: '2'
+        default: '4'
       story_abdruck:
         description: 'story: Bei freigeben der contentHash aus prepare.json (die Fassung, die der Owner gesehen hat)'
         type: string
@@ -1756,6 +1756,8 @@ jobs:
         env:
           PLAYWRIGHT_MODULE: /tmp/story-deps/node_modules/playwright/index.mjs
           STORY_INHALT: ${{ inputs.story_inhalt }}
+          # Nur lesend: welche Artikel schon in einer Story liefen (/social/story/posted).
+          VU_SOCIAL_ADMIN_KEY: ${{ secrets.VU_SOCIAL_ADMIN_KEY }}
           STORY_NEWS: ${{ inputs.story_news }}
         run: |
           set -euo pipefail

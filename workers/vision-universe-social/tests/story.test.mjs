@@ -324,3 +324,20 @@ test("S15 · Chat-Freigabe mit ausgetauschtem Bild sendet nichts", async () => {
   assert.equal((await r.json()).published, false);
   assert.equal(angelegt(g).length, 0);
 });
+
+/* ============================================================ WAS SCHON LIEF */
+
+test("S16 · posted: nur veroeffentlichte Storys, mit Titel und Quelle", async () => {
+  const { env } = await aufbau();
+  const r = await vorbereiten(env, { frames: [1, 2].map((n) => ({ jpegBase64: b64(bild(n)), label: "News " + n,
+    source: "https://www.visionuniverse.de/news/artikel-" + n + "/" })) });
+  const prep = await r.json();
+  const liste = async () => (await worker.fetch(request("/social/story/posted" + KEY), env)).json();
+  assert.equal((await worker.fetch(request("/social/story/posted"), env)).status, 401);
+  assert.deepEqual((await liste()).posted, [], "vorbereitet ist nicht gepostet");
+  const f = await chat(env, { candidateId: prep.candidateId, contentHash: prep.contentHash });
+  assert.equal(f.status, 200);
+  const p = (await liste()).posted;
+  assert.deepEqual(p.map((x) => [x.titel, x.quelle]), [["News 1", "https://www.visionuniverse.de/news/artikel-1/"],
+    ["News 2", "https://www.visionuniverse.de/news/artikel-2/"]]);
+});
