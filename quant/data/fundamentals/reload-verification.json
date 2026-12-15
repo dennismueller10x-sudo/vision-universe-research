@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-05T06:25:58+00:00",
+  "generated_at_utc": "2026-12-15T06:30:22+00:00",
   "versions": {
     "normalization_schema": "1.0.0",
-    "normalization_logic": "1.15.0",
-    "formula": "1.3.0",
+    "normalization_logic": "1.20.0",
+    "formula": "1.6.0",
     "provider_adapter": "sec-edgar-1.0.0",
     "quality_rules": "1.1.0",
     "metric_registry": {
       "schema_version": 1,
-      "mapping_version": "1.8.0"
+      "mapping_version": "1.12.0"
     }
   },
   "note": "Zurueckgeladene Objekte als eigener Faktenspeicher gelesen, kanonisch abgeleitet und mit dem lokalen Stand verglichen. Netzwerkzugriff war waehrend des Vergleichs gesperrt.",
@@ -19,218 +19,218 @@
   "networkBlocked": true,
   "results": [
     {
-      "cik": "0000028917",
+      "cik": "0000008177",
       "localPresent": true,
       "reloadPresent": true,
       "documentsIdentical": true,
-      "canonicalFacts": 813,
-      "canonicalFactsIdentical": true,
-      "currencies": [
-        "USD"
-      ],
-      "annualPeriods": 20,
-      "quarterlyPeriods": 72,
-      "restated": 107,
-      "everyFactHasFilingAndAccession": true,
-      "normalizationLogic": "1.15.0",
-      "empty": false,
-      "pass": true
-    },
-    {
-      "cik": "0000047217",
-      "localPresent": true,
-      "reloadPresent": true,
-      "documentsIdentical": true,
-      "canonicalFacts": 1150,
-      "canonicalFactsIdentical": true,
-      "currencies": [
-        "USD"
-      ],
-      "annualPeriods": 21,
-      "quarterlyPeriods": 76,
-      "restated": 224,
-      "everyFactHasFilingAndAccession": true,
-      "normalizationLogic": "1.15.0",
-      "empty": false,
-      "pass": true
-    },
-    {
-      "cik": "0000078239",
-      "localPresent": true,
-      "reloadPresent": true,
-      "documentsIdentical": true,
-      "canonicalFacts": 1124,
-      "canonicalFactsIdentical": true,
-      "currencies": [
-        "USD"
-      ],
-      "annualPeriods": 20,
-      "quarterlyPeriods": 72,
-      "restated": 199,
-      "everyFactHasFilingAndAccession": true,
-      "normalizationLogic": "1.15.0",
-      "empty": false,
-      "pass": true
-    },
-    {
-      "cik": "0000744187",
-      "localPresent": true,
-      "reloadPresent": true,
-      "documentsIdentical": true,
-      "canonicalFacts": 687,
-      "canonicalFactsIdentical": true,
-      "currencies": [
-        "USD"
-      ],
-      "annualPeriods": 17,
-      "quarterlyPeriods": 55,
-      "restated": 189,
-      "everyFactHasFilingAndAccession": true,
-      "normalizationLogic": "1.15.0",
-      "empty": false,
-      "pass": true
-    },
-    {
-      "cik": "0000919012",
-      "localPresent": true,
-      "reloadPresent": true,
-      "documentsIdentical": true,
-      "canonicalFacts": 793,
-      "canonicalFactsIdentical": true,
-      "currencies": [
-        "USD"
-      ],
-      "annualPeriods": 19,
-      "quarterlyPeriods": 65,
-      "restated": 116,
-      "everyFactHasFilingAndAccession": true,
-      "normalizationLogic": "1.15.0",
-      "empty": false,
-      "pass": true
-    },
-    {
-      "cik": "0001018840",
-      "localPresent": true,
-      "reloadPresent": true,
-      "documentsIdentical": true,
-      "canonicalFacts": 991,
-      "canonicalFactsIdentical": true,
-      "currencies": [
-        "USD"
-      ],
-      "annualPeriods": 20,
-      "quarterlyPeriods": 72,
-      "restated": 165,
-      "everyFactHasFilingAndAccession": true,
-      "normalizationLogic": "1.15.0",
-      "empty": false,
-      "pass": true
-    },
-    {
-      "cik": "0001081745",
-      "localPresent": true,
-      "reloadPresent": true,
-      "documentsIdentical": true,
-      "canonicalFacts": 987,
-      "canonicalFactsIdentical": true,
-      "currencies": [
-        "USD"
-      ],
-      "annualPeriods": 30,
-      "quarterlyPeriods": 80,
-      "restated": 159,
-      "everyFactHasFilingAndAccession": true,
-      "normalizationLogic": "1.15.0",
-      "empty": false,
-      "pass": true
-    },
-    {
-      "cik": "0001261333",
-      "localPresent": true,
-      "reloadPresent": true,
-      "documentsIdentical": true,
-      "canonicalFacts": 467,
-      "canonicalFactsIdentical": true,
-      "currencies": [
-        "USD"
-      ],
-      "annualPeriods": 12,
-      "quarterlyPeriods": 41,
-      "restated": 9,
-      "everyFactHasFilingAndAccession": true,
-      "normalizationLogic": "1.15.0",
-      "empty": false,
-      "pass": true
-    },
-    {
-      "cik": "0001280263",
-      "localPresent": true,
-      "reloadPresent": true,
-      "documentsIdentical": true,
-      "canonicalFacts": 703,
+      "canonicalFacts": 609,
       "canonicalFactsIdentical": true,
       "currencies": [
         "USD"
       ],
       "annualPeriods": 18,
-      "quarterlyPeriods": 63,
-      "restated": 38,
+      "quarterlyPeriods": 65,
+      "restated": 31,
       "everyFactHasFilingAndAccession": true,
-      "normalizationLogic": "1.15.0",
+      "normalizationLogic": "1.20.0",
       "empty": false,
       "pass": true
     },
     {
-      "cik": "0001327688",
+      "cik": "0000027093",
       "localPresent": true,
       "reloadPresent": true,
       "documentsIdentical": true,
-      "canonicalFacts": 581,
-      "canonicalFactsIdentical": true,
-      "currencies": [
-        "USD"
-      ],
-      "annualPeriods": 15,
-      "quarterlyPeriods": 52,
-      "restated": 18,
-      "everyFactHasFilingAndAccession": true,
-      "normalizationLogic": "1.15.0",
-      "empty": false,
-      "pass": true
-    },
-    {
-      "cik": "0001329606",
-      "localPresent": true,
-      "reloadPresent": true,
-      "documentsIdentical": true,
-      "canonicalFacts": 875,
+      "canonicalFacts": 673,
       "canonicalFactsIdentical": true,
       "currencies": [
         "USD"
       ],
       "annualPeriods": 19,
       "quarterlyPeriods": 68,
-      "restated": 195,
+      "restated": 87,
       "everyFactHasFilingAndAccession": true,
-      "normalizationLogic": "1.15.0",
+      "normalizationLogic": "1.20.0",
       "empty": false,
       "pass": true
     },
     {
-      "cik": "0001393052",
+      "cik": "0000064472",
       "localPresent": true,
       "reloadPresent": true,
       "documentsIdentical": true,
-      "canonicalFacts": 567,
+      "canonicalFacts": 709,
+      "canonicalFactsIdentical": true,
+      "currencies": [
+        "USD"
+      ],
+      "annualPeriods": 18,
+      "quarterlyPeriods": 67,
+      "restated": 18,
+      "everyFactHasFilingAndAccession": true,
+      "normalizationLogic": "1.20.0",
+      "empty": false,
+      "pass": true
+    },
+    {
+      "cik": "0000065172",
+      "localPresent": true,
+      "reloadPresent": true,
+      "documentsIdentical": true,
+      "canonicalFacts": 464,
       "canonicalFactsIdentical": true,
       "currencies": [
         "USD"
       ],
       "annualPeriods": 17,
-      "quarterlyPeriods": 61,
-      "restated": 43,
+      "quarterlyPeriods": 66,
+      "restated": 59,
       "everyFactHasFilingAndAccession": true,
-      "normalizationLogic": "1.15.0",
+      "normalizationLogic": "1.20.0",
+      "empty": false,
+      "pass": true
+    },
+    {
+      "cik": "0000935419",
+      "localPresent": true,
+      "reloadPresent": true,
+      "documentsIdentical": true,
+      "canonicalFacts": 1290,
+      "canonicalFactsIdentical": true,
+      "currencies": [
+        "USD"
+      ],
+      "annualPeriods": 19,
+      "quarterlyPeriods": 69,
+      "restated": 349,
+      "everyFactHasFilingAndAccession": true,
+      "normalizationLogic": "1.20.0",
+      "empty": false,
+      "pass": true
+    },
+    {
+      "cik": "0001058811",
+      "localPresent": true,
+      "reloadPresent": true,
+      "documentsIdentical": true,
+      "canonicalFacts": 789,
+      "canonicalFactsIdentical": true,
+      "currencies": [
+        "USD"
+      ],
+      "annualPeriods": 19,
+      "quarterlyPeriods": 67,
+      "restated": 99,
+      "everyFactHasFilingAndAccession": true,
+      "normalizationLogic": "1.20.0",
+      "empty": false,
+      "pass": true
+    },
+    {
+      "cik": "0001357971",
+      "localPresent": true,
+      "reloadPresent": true,
+      "documentsIdentical": true,
+      "canonicalFacts": 1137,
+      "canonicalFactsIdentical": true,
+      "currencies": [
+        "USD"
+      ],
+      "annualPeriods": 18,
+      "quarterlyPeriods": 67,
+      "restated": 216,
+      "everyFactHasFilingAndAccession": true,
+      "normalizationLogic": "1.20.0",
+      "empty": false,
+      "pass": true
+    },
+    {
+      "cik": "0001525769",
+      "localPresent": true,
+      "reloadPresent": true,
+      "documentsIdentical": true,
+      "canonicalFacts": 740,
+      "canonicalFactsIdentical": true,
+      "currencies": [
+        "USD"
+      ],
+      "annualPeriods": 15,
+      "quarterlyPeriods": 50,
+      "restated": 114,
+      "everyFactHasFilingAndAccession": true,
+      "normalizationLogic": "1.20.0",
+      "empty": false,
+      "pass": true
+    },
+    {
+      "cik": "0001557798",
+      "localPresent": true,
+      "reloadPresent": true,
+      "documentsIdentical": true,
+      "canonicalFacts": 574,
+      "canonicalFactsIdentical": true,
+      "currencies": [
+        "USD"
+      ],
+      "annualPeriods": 16,
+      "quarterlyPeriods": 59,
+      "restated": 125,
+      "everyFactHasFilingAndAccession": true,
+      "normalizationLogic": "1.20.0",
+      "empty": false,
+      "pass": true
+    },
+    {
+      "cik": "0001645590",
+      "localPresent": true,
+      "reloadPresent": true,
+      "documentsIdentical": true,
+      "canonicalFacts": 796,
+      "canonicalFactsIdentical": true,
+      "currencies": [
+        "USD"
+      ],
+      "annualPeriods": 15,
+      "quarterlyPeriods": 51,
+      "restated": 193,
+      "everyFactHasFilingAndAccession": true,
+      "normalizationLogic": "1.20.0",
+      "empty": false,
+      "pass": true
+    },
+    {
+      "cik": "0001667313",
+      "localPresent": true,
+      "reloadPresent": true,
+      "documentsIdentical": true,
+      "canonicalFacts": 423,
+      "canonicalFactsIdentical": true,
+      "currencies": [
+        "USD"
+      ],
+      "annualPeriods": 14,
+      "quarterlyPeriods": 48,
+      "restated": 11,
+      "everyFactHasFilingAndAccession": true,
+      "normalizationLogic": "1.20.0",
+      "empty": false,
+      "pass": true
+    },
+    {
+      "cik": "0001713863",
+      "localPresent": true,
+      "reloadPresent": true,
+      "documentsIdentical": true,
+      "canonicalFacts": 549,
+      "canonicalFactsIdentical": true,
+      "currencies": [
+        "USD"
+      ],
+      "annualPeriods": 12,
+      "quarterlyPeriods": 41,
+      "restated": 132,
+      "everyFactHasFilingAndAccession": true,
+      "normalizationLogic": "1.20.0",
       "empty": false,
       "pass": true
     }

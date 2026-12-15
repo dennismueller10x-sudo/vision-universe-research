@@ -942,9 +942,9 @@
       "cik": "0001713863",
       "name": "Rafael Holdings, Inc.",
       "sic": "2834",
-      "rawFacts": 12081,
-      "mappedFacts": 3042,
-      "unmappedFacts": 8912,
+      "rawFacts": 12317,
+      "mappedFacts": 3226,
+      "unmappedFacts": 8991,
       "calendarYears": 12,
       "industry": null,
       "industryMetrics": {},
@@ -954,9 +954,9 @@
       ],
       "status": "INGESTED",
       "annualPeriods": 11,
-      "quarterlyPeriods": 42,
+      "quarterlyPeriods": 44,
       "firstPeriodEnd": "2015-07-31",
-      "lastPeriodEnd": "2026-07-31",
+      "lastPeriodEnd": "2026-10-31",
       "historyYears": 10.0,
       "metrics": {
         "capital_expenditures": {
@@ -968,7 +968,7 @@
         },
         "eps_diluted": {
           "annualPeriods": 9,
-          "quarterlyPeriods": 27,
+          "quarterlyPeriods": 28,
           "firstAvailablePeriod": "2016-07-31",
           "lastAvailablePeriod": "2026-07-31",
           "historyYears": 10.0
@@ -987,60 +987,60 @@
           ]
         },
         "long_term_debt": {
-          "annualPeriods": 0,
-          "quarterlyPeriods": 0,
-          "firstAvailablePeriod": null,
-          "lastAvailablePeriod": null,
-          "historyYears": 0.0
+          "annualPeriods": 4,
+          "quarterlyPeriods": 14,
+          "firstAvailablePeriod": "2019-07-31",
+          "lastAvailablePeriod": "2026-07-31",
+          "historyYears": 7.0
         },
         "net_income": {
           "annualPeriods": 11,
-          "quarterlyPeriods": 39,
+          "quarterlyPeriods": 40,
           "firstAvailablePeriod": "2016-07-31",
           "lastAvailablePeriod": "2026-07-31",
           "historyYears": 10.0
         },
         "operating_cash_flow": {
           "annualPeriods": 11,
-          "quarterlyPeriods": 38,
+          "quarterlyPeriods": 39,
           "firstAvailablePeriod": "2016-07-31",
           "lastAvailablePeriod": "2026-07-31",
           "historyYears": 10.0
         },
         "revenue": {
           "annualPeriods": 11,
-          "quarterlyPeriods": 39,
+          "quarterlyPeriods": 40,
           "firstAvailablePeriod": "2016-07-31",
           "lastAvailablePeriod": "2026-07-31",
           "historyYears": 10.0
         },
         "short_term_debt": {
-          "annualPeriods": 0,
-          "quarterlyPeriods": 2,
-          "firstAvailablePeriod": null,
-          "lastAvailablePeriod": null,
-          "historyYears": 0.0
+          "annualPeriods": 6,
+          "quarterlyPeriods": 19,
+          "firstAvailablePeriod": "2021-07-31",
+          "lastAvailablePeriod": "2026-07-31",
+          "historyYears": 5.0
         },
         "stockholders_equity": {
           "annualPeriods": 11,
-          "quarterlyPeriods": 37,
+          "quarterlyPeriods": 38,
           "firstAvailablePeriod": "2016-07-31",
           "lastAvailablePeriod": "2026-07-31",
           "historyYears": 10.0
         },
         "total_assets": {
           "annualPeriods": 10,
-          "quarterlyPeriods": 36,
+          "quarterlyPeriods": 37,
           "firstAvailablePeriod": "2017-07-31",
           "lastAvailablePeriod": "2026-07-31",
           "historyYears": 9.0
         },
         "total_debt": {
-          "annualPeriods": 0,
-          "quarterlyPeriods": 0,
-          "firstAvailablePeriod": null,
-          "lastAvailablePeriod": null,
-          "historyYears": 0.0,
+          "annualPeriods": 3,
+          "quarterlyPeriods": 10,
+          "firstAvailablePeriod": "2024-07-31",
+          "lastAvailablePeriod": "2026-07-31",
+          "historyYears": 2.0,
           "derivedFrom": [
             [
               "total_debt"
@@ -1053,50 +1053,50 @@
         }
       },
       "quality": {
-        "HIGH": 254,
-        "MEDIUM": 67
+        "HIGH": 293,
+        "MEDIUM": 75
       },
       "pit": {
         "state": "PIT_READY",
-        "datableValues": 321,
-        "resolvedValues": 321
+        "datableValues": 368,
+        "resolvedValues": 368
       },
       "qualitySummary": {
         "rules_version": "1.1.0",
-        "total": 9324,
+        "total": 9434,
         "by_severity": {
-          "INFO": 8912,
+          "INFO": 8991,
           "ERROR": 6,
-          "WARNING": 406
+          "WARNING": 437
         },
         "by_code": {
-          "CONCEPT_DISAGREEMENT": 331,
+          "CONCEPT_DISAGREEMENT": 359,
           "FUTURE_DATA_LEAK": 6,
           "FUTURE_PERIOD_END": 6,
-          "RESTATEMENT_CONFLICT": 65,
+          "RESTATEMENT_CONFLICT": 68,
           "UNEXPECTED_DURATION": 4,
-          "UNKNOWN_CONCEPT": 8912
+          "UNKNOWN_CONCEPT": 8991
         }
       },
       "latestFiling": {
-        "accession": "0001213900-26-113659",
-        "filing_date": "2026-10-29",
-        "form": "10-K",
-        "periodic_filings": 39,
-        "acceptance_datetime": "2026-10-29T15:35:20.000Z"
+        "accession": "0001213900-26-129343",
+        "filing_date": "2026-12-14",
+        "form": "10-Q",
+        "periodic_filings": 40,
+        "acceptance_datetime": "2026-12-14T21:36:42.000Z"
       },
       "versions": {
         "normalization_schema": "1.0.0",
-        "normalization_logic": "1.14.0",
-        "formula": "1.2.0",
+        "normalization_logic": "1.20.0",
+        "formula": "1.6.0",
         "provider_adapter": "sec-edgar-1.0.0",
         "quality_rules": "1.1.0",
         "metric_registry": {
           "schema_version": 1,
-          "mapping_version": "1.7.0"
+          "mapping_version": "1.12.0"
         }
       },
-      "sourceDigest": "3cf275e2544c11607a22ffe8d51baace3cbc7de12c1c5d73537ee39b4587c5b2",
+      "sourceDigest": "f0af88b91628df2314688b891ed7780880c1ff2ad7ecbbea1d2fe2433ee0bbdf",
       "issuerId": "iss_cik_0001713863"
     },
     {
