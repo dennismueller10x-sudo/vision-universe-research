@@ -14,7 +14,8 @@ import {runCaseWithOneRetry,isRetriable,assertHostingStatuses} from './qa-retry.
 import {accessGateDiagnostics} from './browser-diagnostics.mjs';
 import {readLiveAsset,isTransientNetworkError,networkError,LIVE_SETTLE_MS,LIVE_READ_CONCURRENCY} from './live-asset-read.mjs';
 import {waitForHydratedConsumer} from './hydrated-consumer-review.mjs';
-import {qaDeadline,isBudgetError,assertCaseBudget,waitBudget,isHostingRetry} from './qa-budget.mjs';
+import {qaDeadline,isBudgetError,assertCaseBudget,waitBudget,isHostingRetry,budgetTiming} from './qa-budget.mjs';
+const qaStartedAt=Date.now(); // Laufzeit gegen die Frist (Fruehwarnung ab 85 %, refresh-live-verify)
 // Wartezeit je Seite: Runner mit hoher Last brauchten ueber 30 s (Laeufe 43256989488, 43298776094: TimeoutError, Kandidaten-QA rot).
 const QA_WAIT_MS=90000;
 const require=createRequire(import.meta.url),{chromium}=require('playwright');
@@ -128,5 +129,5 @@ try{
   assert.equal(requests,0,ticker+':ineligible-request');assert.equal(await page.locator('.ci-company-intelligence').count(),0,ticker);assert.equal(await page.locator('vu-navigation').count(),1);assert.deepEqual(errors,[]);
   cases.push({ticker,status:'PASS',eligible:false,consumerRequests:0});await page.close();
  }
- writeFileSync(out,JSON.stringify({status:'PASS',mode:live?'ACTUAL_PRODUCTION':'REAL_CONSUMER_ROUTED_CANDIDATE',generation:m.generation,sourceCommit:release.sourceCommit,seed:sample.seed,verifiedAssets:payloads.size,protectedAccess:true,retriedAfterTimeout,hosting,cases},null,2)+'\n');
-}catch(e){writeFileSync(out,JSON.stringify({status:'FAIL',mode:live?'ACTUAL_PRODUCTION':'REAL_CONSUMER_ROUTED_CANDIDATE',generation:m.generation,...(isBudgetError(e)?{error:{name:e.name,code:e.code}}:{}),failure,retriedAfterTimeout,hosting,completedCases:cases.length,totalCases:work.length+sample.ineligible.length},null,2)+'\n');throw e;}finally{await browser.close();}
+ writeFileSync(out,JSON.stringify({status:'PASS',mode:live?'ACTUAL_PRODUCTION':'REAL_CONSUMER_ROUTED_CANDIDATE',generation:m.generation,sourceCommit:release.sourceCommit,seed:sample.seed,verifiedAssets:payloads.size,protectedAccess:true,retriedAfterTimeout,hosting,timing:budgetTiming({startedAt:qaStartedAt,deadline,endedAt:Date.now(),completedCases:cases.length,totalCases:work.length+sample.ineligible.length}),cases},null,2)+'\n');
+}catch(e){writeFileSync(out,JSON.stringify({status:'FAIL',mode:live?'ACTUAL_PRODUCTION':'REAL_CONSUMER_ROUTED_CANDIDATE',generation:m.generation,...(isBudgetError(e)?{error:{name:e.name,code:e.code}}:{}),failure,retriedAfterTimeout,hosting,timing:budgetTiming({startedAt:qaStartedAt,deadline,endedAt:Date.now(),completedCases:cases.length,totalCases:work.length+sample.ineligible.length}),completedCases:cases.length,totalCases:work.length+sample.ineligible.length},null,2)+'\n');throw e;}finally{await browser.close();}
