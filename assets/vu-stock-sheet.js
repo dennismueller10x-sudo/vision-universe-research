@@ -505,11 +505,18 @@
       return { view: WV.view(ix, { instrumentId: id }), strategies: st ? Object.keys(st).length : null, meta: r.meta };
     }).catch(function () { return null; });
   }
-  function seriesPath(ticker, long) { return "/quant/data/market/discover-series" + (long ? "-long" : "") + "/" + ident().securityIdForTicker(ticker) + ".json"; }
-  /** Punkte [[Datum, Schluss]] der kanonischen Reihe (ein Jahr Tagesschlüsse; long: Wochenschlüsse seit Beginn). */
+  function seriesPath(ticker, long, kurz) { return "/quant/data/market/discover-series" + (long ? "-long" : kurz ? "-kurz" : "") + "/" + ident().securityIdForTicker(ticker) + ".json"; }
+  function seriesPoints(s) {
+    return s && s.status === "CALCULATED" && Array.isArray(s.points) ? s.points.filter(function (p) { return p && typeof p[0] === "string" && isNum(p[1]); }) : [];
+  }
+  /** Punkte [[Datum, Schluss]] der kanonischen Reihe (ein Jahr Tagesschlüsse; long: Wochenschlüsse seit Beginn).
+      Neu an der Börse (Owner 15.12.2026, ANT): unter 30 Schlusskursen gibt es discover-series noch nicht; dann gilt die
+      veröffentlichte Kurzreihe discover-series-kurz (dieselbe Tagesreihe, ADR-002, ab dem ersten Handelstag). */
   function loadSeries(ticker, long) {
     return getJSON(seriesPath(ticker, long)).then(function (s) {
-      return s && s.status === "CALCULATED" && Array.isArray(s.points) ? s.points.filter(function (p) { return p && typeof p[0] === "string" && isNum(p[1]); }) : [];
+      var pts = seriesPoints(s);
+      if (pts.length || long || s) return pts;
+      return getJSON(seriesPath(ticker, false, true)).then(function (k) { return k && k.short === true ? seriesPoints(k) : []; });
     });
   }
   /* ------------------------------------------------------------- Kurschart
