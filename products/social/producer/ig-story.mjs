@@ -292,7 +292,7 @@ async function build(args) {
   mkdirSync(out, { recursive: true });
   const heute = args.date ? new Date(args.date + "T12:00:00Z") : new Date();
   const inhalt = String(args.inhalt || process.env.STORY_INHALT || "alle");
-  const daten = inhaltWaehlen(await sammeln({ anzahlNews: inhalt === "briefing" ? 0 : Number(args.news || 2), heute }), inhalt);
+  const daten = inhaltWaehlen(await sammeln({ anzahlNews: inhalt === "briefing" ? 0 : Math.min(Math.max(Number(args.news || process.env.STORY_NEWS || 2) || 2, 1), 9), heute }), inhalt);
   if (!daten.briefing && !daten.news.length) {
     /* Kein Fehler: morgens ist das Briefing evtl. schon gelaufen oder (So/Mo) gar nicht faellig. */
     const grund = inhalt === "briefing" ? "Kein Marktbriefing von gestern." : "Keine News gefunden.";
