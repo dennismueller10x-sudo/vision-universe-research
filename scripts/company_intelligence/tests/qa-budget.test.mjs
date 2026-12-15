@@ -107,3 +107,17 @@ test('QB-10 Verdrahtung in universe-browser-qa.mjs: Frist, Fallbudget, Wartebudg
  for(const needle of ["ticker+':exact-reviewed-profile'","ticker+':overflow'","l.height>=44","assertHostingStatuses(requests)","assert.equal(requests,0,ticker+':ineligible-request')"])assert.ok(src.includes(needle),needle);
  assert.equal(budgetError('X').name,QA_BUDGET_ERROR);
 });
+
+test('QB-11 Die eigene Frist kuerzt die nutzbare QA-Zeit nie unter das fruehere Limit von 600 s (Refresh 49427620145, 15.12.2026)',()=>{
+ // Gesunder Lauf: 110 von 113 Faellen nach 514 s, kein Hosting-Fehler, kein Timeout; die Frist (600 - 60 s Reserve - 30 s Fallminimum)
+ // schnitt ihn ab -> QA_BUDGET_EXHAUSTED -> Rollback. Vor #2924 haette er bestanden.
+ const usable=LIMITS.qaTimeoutMs-QA_REPORT_RESERVE_MS;
+ assert.ok(usable>=600000,'nutzbar '+usable+' ms');
+ assert.ok(usable-QA_CASE_MIN_MS>=600000-QA_CASE_MIN_MS);
+ assert.ok(deadlineFor(T0,LIMITS.qaTimeoutMs)-T0>=600000);
+ // Eine volle Wiederholung passt weiter ins Gesamtbudget.
+ assert.ok(2*LIMITS.qaTimeoutMs+LIMITS.backoffMs[0]+60000<=LIMITS.totalCapMs);
+ // Mutant: altes Paar 600 s / 60 s faellt auf.
+ assert.ok(600000-60000<600000);
+});
+

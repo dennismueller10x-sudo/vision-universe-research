@@ -8,8 +8,9 @@
    Rein, ohne Netz und ohne Browser. */
 export const QA_DEADLINE_ENV='VU_QA_DEADLINE_AT';
 export const QA_BUDGET_ERROR='QaBudgetExhausted';
-/* Vorlauf vor dem harten Abbruch durch refresh-live-verify: Bericht schreiben und Browser schliessen. */
-export const QA_REPORT_RESERVE_MS=60000;
+/* Vorlauf vor dem harten Abbruch durch refresh-live-verify: Bericht schreiben und Browser schliessen (wenige Sekunden).
+   60 -> 45 s (15.12.2026); nutzbare Zeit = qaTimeoutMs - Reserve muss mindestens das fruehere Limit von 600 s sein (Test QB-11). */
+export const QA_REPORT_RESERVE_MS=45000;
 /* Darunter startet kein neuer Fall und keine Wiederholung (ein Fall braucht gemessen 3-15 s, ein Warte-Schritt hoechstens 90 s). */
 export const QA_CASE_MIN_MS=30000;
 /* Sicherheitsabstand zur Frist fuer jedes einzelne Warten. */

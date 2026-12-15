@@ -240,7 +240,7 @@ test('Obergrenzen sind fest und die Reserve fuer den Rollback ist Teil des Vertr
  assert.ok(Object.isFrozen(LIMITS) && Object.isFrozen(LIMITS.backoffMs));
  // 15 -> 25 min (14.12.2026): eine volle Wiederholung nach langsamem Hosting muss passen; das einzelne QA-Limit bleibt 10 min.
  assert.ok(LIMITS.maxRetries <= 2 && LIMITS.totalCapMs <= 25 * 60000);
- assert.equal(LIMITS.qaTimeoutMs, 600000);
+ assert.equal(LIMITS.qaTimeoutMs, 690000); // 600 -> 690 s (15.12.2026): nutzbar nach der Berichtsreserve nie unter den frueheren 600 s
  assert.ok(LIMITS.totalCapMs >= 2 * LIMITS.qaTimeoutMs + LIMITS.backoffMs[0] + 60000, 'eine volle Wiederholung passt ins Gesamtbudget');
  assert.equal(LIMITS.jobTimeoutMs, wf.jobs.refresh['timeout-minutes'] * 60000);
  assert.ok(LIMITS.reserveMs >= 10 * 60000);
