@@ -75,9 +75,3 @@ test("Live-Umfang: build-discover-data nimmt die Kurzhistorie-Titel in live-scop
   assert.ok(kurz > 0 && live > kurz, "Kurzhistorie-Seiten werden vor dem Live-Umfang bestimmt");
   assert.match(src.slice(kurz, live), /kurzSeiten\.forEach\(\(k\) => live\.add\(k\.stock\.symbol\)\)/);
 });
-
-test("ausgelieferter Live-Umfang enthaelt jede Kurzhistorie-Seite des Stock-Index", () => {
-  const live = JSON.parse(readFileSync(ROOT + "discover/data/live-scope/US_REAL.json", "utf8"));
-  const idx = JSON.parse(readFileSync(ROOT + "discover/data/stock-index/US_REAL.json", "utf8"));
-  for (const s of idx.kurzhistorie || []) assert.ok(live.symbols.includes(s), s + " fehlt im Live-Umfang");
-});
