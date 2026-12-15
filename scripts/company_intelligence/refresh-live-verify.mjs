@@ -40,7 +40,9 @@ export const LIMITS = Object.freeze({
  maxRetries: 2,                      // zusaetzlich zum ersten Lauf: hoechstens 3 QA-Laeufe (das Gesamtbudget erlaubt praktisch 2)
  backoffMs: Object.freeze([30000, 60000]), // Pause vor der 1. bzw. 2. Wiederholung
  proofWaitMs: 240000,                // Obergrenze des wartenden Propagationsbeweises je Wiederholung
- qaTimeoutMs: 600000,                // Zeitlimit je QA-Lauf
+ qaTimeoutMs: 690000,                // Zeitlimit je QA-Lauf. 600 -> 690 s (15.12.2026): seit #2924 endet die QA 45 s vor dem Limit selbst
+                                     // (qa-budget.mjs); nutzbar bleiben 645 s, also nie weniger als die frueheren 600 s. Refresh 49427620145
+                                     // (15.12. 01:31) brach einen gesunden Lauf (110/113 Faelle, kein Hosting-Fehler) nach 514 s ab, Rollback.
  minQaMs: 180000,                    // darunter lohnt keine Wiederholung
  totalCapMs: 1500000,                // Gesamtbudget ab Skriptstart (erster Lauf, Beweise, Pausen, Wiederholungen). 15 -> 25 min (14.12.2026):
                                      // ein QA-Lauf braucht gemessen 6,5-9,3 min, eine Wiederholung nach langsamem Hosting passte in 15 min nie
