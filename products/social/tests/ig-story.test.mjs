@@ -116,3 +116,9 @@ test("ST11 · Neue News: nur was noch in keiner Story lief, hoechstens 48 h alt"
   assert.deepEqual(neueNews(k, gepostet, heute, 2).map((x) => x.url.split("/")[4]), ["oracle-2", "tesla"]);
   assert.deepEqual(neueNews(k, [], heute, 9).map((x) => x.url.split("/")[4]), ["oracle-2", "tesla", "oracle-1", "perimeter", "bms"]);
 });
+
+test("ST12 · Briefing-Saetze: Datum wie '20. November' bleibt ganz", () => {
+  const html = BRIEFING.replace(/<p class="mb-say">[\s\S]*?<\/p>/, '<p class="mb-say">Am Dienstag fielen der Dow Jones um 1,6 % und der S&amp;P 500 um 1,3 %. Beide schlossen unter ihren Tiefs vom 20. November. Anleihen gewinnen dagegen.</p>');
+  assert.deepEqual(parseBriefing(html).saetze, ["Am Dienstag fielen der Dow Jones um 1,6 % und der S&P 500 um 1,3 %.",
+    "Beide schlossen unter ihren Tiefs vom 20. November.", "Anleihen gewinnen dagegen."]);
+});

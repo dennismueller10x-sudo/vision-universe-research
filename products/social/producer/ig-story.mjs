@@ -79,8 +79,9 @@ export function parseBriefing(html) {
     .map((m) => ({ label: ohneTags(m[1]), value: ohneTags(m[2]), negativ: /^[−-]/.test(ohneTags(m[2])) }));
   if (!h1 || !say) return null;
   const einleitung = ohneTags(say);
-  /* Saetze an ". " + Grossbuchstabe trennen - "1,3 %" oder "S&P 500" bleiben ganz. */
-  const saetze = einleitung.split(/(?<=\.)\s+(?=[A-ZÄÖÜ])/).map((x) => x.trim()).filter(Boolean);
+  /* Saetze an ". " + Grossbuchstabe trennen - "1,3 %" oder "S&P 500" bleiben ganz, ebenso
+     Datumsangaben wie "vom 20. November" (Ordinalzahl vor dem Punkt ist kein Satzende). */
+  const saetze = einleitung.split(/(?<=(?<!\b\d{1,2})\.)\s+(?=[A-ZÄÖÜ])/).map((x) => x.trim()).filter(Boolean);
   return {
     zeile: ohneTags(eye).replace(/^Marktbriefing\s*·\s*/i, "").replace(/\s+\d{4}$/, ""),
     titel: ohneTags(h1), saetze, chips: chips.slice(0, 4)
