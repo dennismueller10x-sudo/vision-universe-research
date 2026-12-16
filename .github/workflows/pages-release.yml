@@ -200,6 +200,12 @@ jobs:
         run: echo "::notice::Kein Release - der Buendellauf '$TITEL' enthielt keinen Teil mit Seitendaten (Marke [seite] fehlt)."
 
   package:
+    # actions: read nur fuer die Groessenmessung des hochgeladenen Artefakts (scripts/ci/pages-artifact-size.mjs); sonst wie oben.
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+      actions: read
     outputs:
       source_sha: ${{ steps.delivery_contract.outputs.source_sha }}
       ci_enabled: ${{ steps.ci_stage.outputs.enabled }}
@@ -536,8 +542,16 @@ jobs:
           fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
+        id: hochladen
         with:
           path: ${{ runner.temp }}/site
+      # Groesse des hochgeladenen Artefakts (16.12.2026): Warnung ab 950 MB komprimiert, Richtwert GitHub Pages 1 GB.
+      - name: Groesse des Pages-Artefakts
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          ARTEFAKT: ${{ steps.hochladen.outputs.artifact_id }}
+        run: node scripts/ci/pages-artifact-size.mjs --artifact-id="$ARTEFAKT"
 
   # SCHNELLWEG FUER INTRADAY (Steuerung 11.11.2026): hat sich seit dem letzten Voll-Release nichts ausser Intraday-Dateien
   # geaendert, bekommt das ausgelieferte Paket nur die neuen Dateien (kein Bau, kein Browser-Smoke, ~3 Minuten statt ~20).
@@ -679,9 +693,17 @@ jobs:
       - uses: actions/configure-pages@v5
         if: steps.bereit.outputs.fertig == 'true'
       - uses: actions/upload-pages-artifact@v3
+        id: hochladen
         if: steps.bereit.outputs.fertig == 'true'
         with:
           path: ${{ runner.temp }}/basis/site
+      - name: Groesse des Pages-Artefakts
+        if: steps.bereit.outputs.fertig == 'true'
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          ARTEFAKT: ${{ steps.hochladen.outputs.artifact_id }}
+        run: node scripts/ci/pages-artifact-size.mjs --artifact-id="$ARTEFAKT"
 
   deploy-schnell:
     needs: intraday-schnell

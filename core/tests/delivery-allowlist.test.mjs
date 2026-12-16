@@ -82,7 +82,9 @@ test('DA-4: was eine ausgelieferte Seite oder ein ausgeliefertes Skript mit fest
   const broken = [];
   const local = /(?:["'`(=]|url\()\s*(\/[A-Za-z0-9_][A-Za-z0-9_./-]*\.[A-Za-z0-9]{2,11})(?=["'`)?#\s])/g;
   const relative = /\b(?:src|href)\s*=\s*["']([A-Za-z0-9_.][A-Za-z0-9_./-]*\.[A-Za-z0-9]{2,11})(?=["'?#])/g;
-  for (const file of DELIVERED.filter((p) => /\.(html?|js|css)$/.test(p))) {
+  // landing/index.html ersetzt der Bau durch eine Weiterleitung nach www (build-release.mjs, LANDING_WWW); die Quelle laedt www-Dateien.
+  const rewritten = new Set(['landing/index.html']);
+  for (const file of DELIVERED.filter((p) => /\.(html?|js|css)$/.test(p) && !rewritten.has(p))) {
     const text = read(file);
     for (const [, target] of text.matchAll(local)) {
       const p = target.slice(1);
@@ -139,4 +141,22 @@ test('DA-5: Groessengrenze - der Bau und die Auslieferung brechen ueber der Ober
   assert.ok(measure > workflow.indexOf("import {protectRelease} from './scripts/access-gate/build.mjs'"), 'Messung nach der Zugangssperre');
   assert.ok(measure < workflow.indexOf('actions/upload-pages-artifact@v3'), 'Messung vor dem Hochladen');
   assert.ok(existsSync(join(ROOT, 'scripts/access-gate/build.mjs')), 'Zugangssperre bleibt');
+});
+
+test('DA-PA: landing/ geht ueber Cloudflare (www) aus, nach research nur landing/partner/media/; das Pages-Artefakt wird nach dem Hochladen gemessen', async () => {
+  for (const p of ['landing/web/site.css', 'landing/web/img/news/a.jpg', 'landing/marktbriefing/2026-12-15/index.html', 'landing/assets/share/a.jpg', 'landing/partner/index.html'])
+    assert.equal(permitted(p), false, p);
+  for (const p of ['landing/partner/media/quant.mp4', 'landing/partner/media/quant.jpg', 'landing/index.html']) assert.equal(permitted(p), true, p);
+  const bau = read('scripts/vu2/build-release.mjs');
+  assert.match(bau, /writeFile\(resolve\(output,'landing\/index\.html'\)/, 'landing/index.html wird im Bau zur Weiterleitung nach www');
+  const {beurteile} = await import('../../scripts/ci/pages-artifact-size.mjs');
+  const lim = ALLOWLIST.sizeLimit;
+  assert.ok(lim.pagesArtifactWarnBytes < lim.pagesGuidelineBytes && lim.pagesArtifactWarnBytes === 950000000);
+  assert.equal(beurteile(1088196892).status, 'OVER');
+  assert.equal(beurteile(960000000).status, 'WARN');
+  assert.equal(beurteile(940000000).status, 'PASS');
+  assert.equal(beurteile(NaN).status, 'UNKNOWN');
+  const wf = read('.github/workflows/pages-release.yml');
+  assert.equal((wf.match(/pages-artifact-size\.mjs --artifact-id="\$ARTEFAKT"/g) || []).length, 2, 'Voll-Release und Schnellweg messen');
+  assert.equal((wf.match(/ARTEFAKT: \$\{\{ steps\.hochladen\.outputs\.artifact_id \}\}/g) || []).length, 2);
 });
