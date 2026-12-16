@@ -9,7 +9,7 @@
    Je Route mehrere Laeufe, Median. Ergebnis: report.json und report.md. Vergleich mit den Berichten der letzten Laeufe
    (Verlauf ohne Commit: das Workflow-Artefakt "ladezeit" der Vortage, per API geholt) und mit den Zielen in
    ladezeit-targets.json. Alarm (Exit 1, rot, blockiert keinen Code-PR): LCP ueber dem Ziel der Route, LCP mehr als 30 % und
-   300 ms ueber dem Median der letzten 7 Laeufe, CLS ueber 0,1, Requests mehr als 30 % (und 5) ueber dem Median, oder keine Messung.
+   300 ms ueber dem Median der letzten 7 Laeufe (bei gewechseltem LCP-Element und unauffaelligem Zeichen-Ereignis nur ein Hinweis), CLS ueber 0,1, Requests mehr als 30 % (und 5) ueber dem Median, oder keine Messung.
    Das Passwort steht nie in Argumenten, Bericht, Rohdaten oder Artefakt (dieses Skript prueft das vor dem Schreiben);
    es wird nichts aufgezeichnet ausser Kennzahlen.
    ========================================================================= */
@@ -115,8 +115,43 @@ export function baselineFrom(history, key, cpu, limit) {
  return {n: lcp.length, lcp: median(lcp), requests: median(req)};
 }
 
-/** Alarme je Zeile. Rein: Zeilen, Ziele, Verlauf rein, Alarmliste raus. */
-export function evaluate(rows, targets, history) {
+/** Signatur des LCP-Elements (letzter Kandidat des mittleren Laufs): Tag, erste Klasse, Elternklasse. Ohne Kandidaten: Tag und Id. */
+export function lcpSignatur(row) {
+ const k = (row && row.lcpKandidaten || []).slice(-1)[0];
+ if (k) return k.tag + '.' + String(k.cls || '').split(' ')[0] + '<' + String(k.par || '').split(' ')[0];
+ return row && row.lcpElement ? row.lcpElement.tag + '#' + (row.lcpElement.id || '') : null;
+}
+/** Erstes Zeichen-Ereignis der Seite (Name endet auf -drawn, z. B. vu-home-drawn auf Discover): Name und Zeit, sonst null. */
+export function zeichenEreignis(row) {
+ const e = (row && row.ereignisse || []).find((x) => /-drawn$/.test(x.n));
+ return e ? {n: e.n, t: e.t} : null;
+}
+/* LCP-Elementwechsel (Steuerung 16.12.2026): Am 16.12. sprang app/discover/ von 1708 auf 3428 ms, weil ein Poster-Satz auf drei Zeilen
+   umbrach und knapp groesser war (11664 px2) als die bisher zaehlende Kopfzeile (11036 px2); die Seite zeichnete gleich schnell
+   (vu-home-drawn 3248 -> 3324 ms). Wechselt das LCP-Element gegenueber dem Verlauf und hat die Seite ein Zeichen-Ereignis, entscheidet
+   dessen Zeit gegen ihren eigenen Median (dieselben Schwellen wie LCP). Ist sie unauffaellig, wird der LCP-Sprung ein Hinweis statt
+   eines Alarms (steht im Bericht). Ohne Zeichen-Ereignis, ohne genug Verlauf oder bei gleichem Element bleibt es beim Alarm. */
+export function lcpWechselHinweis(row, history, t, d) {
+ const sig = lcpSignatur(row), ev = zeichenEreignis(row);
+ if (!sig || !ev) return null;
+ const sigs = [], zeiten = [];
+ for (const rep of history.slice(0, d.historyRuns)) {
+  const r = (rep.rows || []).find((x) => x.key === row.key && x.cpu === row.cpu);
+  if (!r) continue;
+  const s = lcpSignatur(r); if (s) sigs.push(s);
+  const e = (r.ereignisse || []).find((x) => x.n === ev.n); if (e && typeof e.t === 'number') zeiten.push(e.t);
+ }
+ if (sigs.length < d.historyMinRuns || zeiten.length < d.historyMinRuns) return null;
+ const haeufig = {}; for (const s of sigs) haeufig[s] = (haeufig[s] || 0) + 1;
+ const bisher = Object.keys(haeufig).sort((a, b) => haeufig[b] - haeufig[a])[0];
+ if (bisher === sig) return null;
+ const m = median(zeiten);
+ if (ev.t > m * t.lcpRelativeFactor && ev.t - m > t.lcpRelativeMinMs) return null;
+ return {bisher, jetzt: sig, ereignis: ev.n, t: ev.t, median: Math.round(m)};
+}
+
+/** Alarme je Zeile. Rein: Zeilen, Ziele, Verlauf rein, Alarmliste raus. Hinweise (kein Alarm) landen in der optional uebergebenen Liste. */
+export function evaluate(rows, targets, history, hinweise = []) {
  const d = targets.default, alarms = [];
  for (const row of rows) {
   const t = {...d, ...(targets.routes[row.key] || {})};
@@ -127,8 +162,12 @@ export function evaluate(rows, targets, history) {
   const ohneLcp = (row.lcpRuns || []).filter((x) => x == null).length;
   if (row.lcp == null || ohneLcp > row.runs / 2) { add('keine-messung', 'LCP nicht gemessen (' + ohneLcp + ' von ' + row.runs + ' Laeufen ohne Wert)'); continue; }
   if (typeof t.lcpMs === 'number' && row.lcp > t.lcpMs) add('lcp-ziel', 'LCP ' + Math.round(row.lcp) + ' ms ueber dem Ziel ' + t.lcpMs + ' ms');
-  if (base.n >= d.historyMinRuns && base.lcp != null && row.lcp > base.lcp * t.lcpRelativeFactor && row.lcp - base.lcp > t.lcpRelativeMinMs)
-   add('lcp-verlauf', 'LCP ' + Math.round(row.lcp) + ' ms gegen Median ' + Math.round(base.lcp) + ' ms der letzten ' + base.n + ' Laeufe (+' + Math.round((row.lcp / base.lcp - 1) * 100) + ' %)');
+  if (base.n >= d.historyMinRuns && base.lcp != null && row.lcp > base.lcp * t.lcpRelativeFactor && row.lcp - base.lcp > t.lcpRelativeMinMs) {
+   const text = 'LCP ' + Math.round(row.lcp) + ' ms gegen Median ' + Math.round(base.lcp) + ' ms der letzten ' + base.n + ' Laeufe (+' + Math.round((row.lcp / base.lcp - 1) * 100) + ' %)';
+   const w = lcpWechselHinweis(row, history, t, d);
+   if (w) hinweise.push({key: row.key, cpu: row.cpu, art: 'lcp-element-wechsel', text: text + '; LCP-Element gewechselt (' + w.bisher + ' -> ' + w.jetzt + '), ' + w.ereignis + ' ' + w.t + ' ms gegen Median ' + w.median + ' ms: kein Alarm'});
+   else add('lcp-verlauf', text);
+  }
   if (typeof row.cls === 'number' && row.cls > t.clsMax) add('cls', 'CLS ' + row.cls.toFixed(3) + ' ueber ' + t.clsMax);
   if (base.n >= d.historyMinRuns && base.requests != null && row.requests > base.requests * t.requestsFactor && row.requests - base.requests > t.requestsMin)
    add('requests', row.requests + ' Requests gegen Median ' + base.requests + ' (+' + Math.round((row.requests / base.requests - 1) * 100) + ' %)');
@@ -151,6 +190,7 @@ export function reportMarkdown(report) {
  for (const r of report.rows) L.push('| ' + r.key + (r.label ? ' (' + r.label + ')' : '') + ' | ' + r.cpu + 'x | ' + ((r.invalidRuns || 0) > r.runs / 2 ? 'ungueltig' : r.lcp == null ? '-' : Math.round(r.lcp)) + ' | ' + (r.cls == null ? '-' : r.cls.toFixed(3)) + ' | ' + (r.requests ?? '-') + ' | ' + (r.bytes == null ? '-' : Math.round(r.bytes / 1024)) + ' | ' + r.lcpRuns.join(', ') + ' |');
  L.push('', report.alarms.length ? '## Alarme (' + report.alarms.length + ')' : '## Keine Alarme', '');
  for (const a of report.alarms) L.push('- ' + a.key + ' (' + a.cpu + 'x): ' + a.text);
+ if ((report.hinweise || []).length) { L.push('', '## Hinweise (' + report.hinweise.length + ', kein Alarm)', ''); for (const a of report.hinweise) L.push('- ' + a.key + ' (' + a.cpu + 'x): ' + a.text); }
  L.push('');
  const detail = report.rows;
  const d = [];
@@ -205,10 +245,10 @@ async function main() {
    rows.push(...rowsFromRaw(JSON.parse(readFileSync(rawPath, 'utf8')), site, cpu).map((r) => { const l = (targets.routes[r.key] || {}).label; return l ? {...r, label: l} : r; }));
   }
  }
- const alarms = evaluate(rows, targets, history);
+ const hinweise = [], alarms = evaluate(rows, targets, history, hinweise);
  for (const a of ausfaelle) alarms.push({key: a, cpu: '-', art: 'ausfall', text: 'Messung ausgefallen: ' + a});
  let commit = ''; try { commit = process.env.GITHUB_SHA || ''; } catch { /* ohne */ }
- const report = {schema: 'vu-ladezeit-1', measuredAt: new Date().toISOString(), commit, runs, historyRuns: history.length, rows, alarms};
+ const report = {schema: 'vu-ladezeit-1', measuredAt: new Date().toISOString(), commit, runs, historyRuns: history.length, rows, alarms, hinweise};
  const json = JSON.stringify(report, null, 2) + '\n', md = reportMarkdown(report);
  assertNoSecret(json + md, secrets);
  writeFileSync(join(out, 'report.json'), json); writeFileSync(join(out, 'report.md'), md);
