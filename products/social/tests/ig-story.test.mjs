@@ -1,7 +1,7 @@
 /* Story-Erzeuger (products/social/producer/ig-story.mjs): Parser und Gestaltung, ohne Netz und ohne Browser. */
 import test from "node:test";
 import assert from "node:assert/strict";
-import { newsLinks, briefingDates, parseBriefing, parseArticle, contentIdFor, slidesHtml, entity, parseArgs }
+import { newsLinks, briefingDates, parseBriefing, parseArticle, contentIdFor, slidesHtml, entity, parseArgs, rahmenHtml }
   from "../producer/ig-story.mjs";
 
 const BRIEFING = `<section class="mb-sc l" id="start"><div class="mb-in"><p class="mb-eye">Marktbriefing · Börsenschluss Freitag, 11. Dezember 2026</p><h1 class="mb-claim mb-h1">Tech erholt sich, Energie bricht ein</h1><p class="mb-say">Am Freitag stieg der Nasdaq 100 um 1,3 %, Energiewerte fielen mit dem Ölpreis um 4,8 %. Auf die Woche verlor der S&amp;P 500 3,1 %. Darunter wird die Zinskurve fast flach.</p><div class="mb-chips"><div class="mb-chip">Nasdaq 100<b data-to="1.26">+1,3 %</b></div><div class="mb-chip">S&amp;P 500<b data-to="0.25">+0,3 %</b></div><div class="mb-chip">Dow Jones<b data-to="-0.28">−0,3 %</b></div><div class="mb-chip">AVGO<b data-to="8.72">+8,7 %</b></div></div><div class="mb-acts"></div></div></section>`;
@@ -92,4 +92,11 @@ test("ST9 · Briefing nur am Tag nach dem Boersenschluss, nie zweimal", async ()
   assert.equal(briefingFuerTag("2026-12-11", um("2026-12-14")), false, "nicht am Montag");
   assert.equal(briefingFuerTag("2026-12-14", um("2026-12-15")), true, "Montag am Dienstag");
   assert.equal(briefingFuerTag("2026-12-15", um("2026-12-15")), false, "nicht am selben Tag");
+});
+
+test("ST-K1 · Karussell als Story: Folie 1080x1350 unveraendert mittig im Rahmen 1080x1920", () => {
+  const h = rahmenHtml("data:image/png;base64,AAAA");
+  assert.match(h, /width:1080px;height:1920px/);
+  assert.match(h, /<img id="folie" src="data:image\/png;base64,AAAA" style="display:block;width:1080px;height:1350px">/);
+  assert.deepEqual(parseArgs(["build", "--quelle", "karussell", "--briefing", "b.json"]), { _: ["build"], quelle: "karussell", briefing: "b.json" });
 });

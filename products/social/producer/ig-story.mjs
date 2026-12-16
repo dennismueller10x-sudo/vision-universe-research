@@ -3,6 +3,7 @@
    Instagram-Story aus Marktbriefing und News (www.visionuniverse.de)
 
      node products/social/producer/ig-story.mjs build   --out <ordner> [--news 2] [--date JJJJ-MM-TT]
+     node products/social/producer/ig-story.mjs build   --out <ordner> --quelle karussell --briefing <archiv.json> --ausgabe <landing/marktbriefing/<sitzung>>
      node products/social/producer/ig-story.mjs prepare --out <ordner>
      node products/social/producer/ig-story.mjs approve --out <ordner>
 
@@ -10,6 +11,11 @@
             und die juengsten News-Artikel, baut daraus Story-Bilder 1080x1920 (JPEG)
             und schreibt <ordner>/story.json. Veroeffentlicht nichts, ruft keinen
             Worker auf.
+            Mit --quelle karussell (Owner 16.12.2026: die Marktbriefing-Folien als Story
+            statt als Beitrag) baut build die Karussell-Folien des Marktbriefings
+            (products/news/briefing/social.mjs, 1080x1350) und setzt jede Folie
+            unveraendert mittig in ein Story-Bild 1080x1920; oben und unten steht die
+            Hintergrundfarbe der Folie.
    prepare  schickt die Bilder an den Social-Worker (/social/story/prepare). Der
             legt eine Karte im Approval Center an. Veroeffentlicht nichts.
    approve  die Freigabe des Owners aus dem Claude-Chat: er hat die Bilder gesehen
@@ -278,7 +284,55 @@ export function parseArgs(argv) {
   return out;
 }
 
+/** Story-Rahmen 1080x1920 fuer eine Karussell-Folie 1080x1350: Folie mittig, Rand in ihrer Hintergrundfarbe. */
+export function rahmenHtml(dataUrl) {
+  return `<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;width:1080px;height:1920px;display:flex;align-items:center;justify-content:center;background:#000"><img id="folie" src="${dataUrl}" style="display:block;width:1080px;height:1350px"></body></html>`;
+}
+
+async function buildKarussell(args) {
+  const out = resolve(String(args.out || "story-out"));
+  mkdirSync(out, { recursive: true });
+  if (!args.briefing || !existsSync(String(args.briefing))) throw new Error("--quelle karussell braucht --briefing <archiv.json> (data/live news/marktbriefing/data/archive).");
+  const b = JSON.parse(readFileSync(String(args.briefing), "utf8"));
+  if (!b.session || !Array.isArray(b.cards)) throw new Error("Briefing ohne session oder cards: " + args.briefing);
+  const { writeSocial } = await import(pathToFileURL(join(ROOT, "products/news/briefing/social.mjs")).href);
+  const ordner = join(out, "karussell");
+  const folien = (await writeSocial(b, ordner, { ausgabe: args.ausgabe ? resolve(String(args.ausgabe)) : null })).filter((f) => f.endsWith(".png"));
+  if (!folien.length) throw new Error("Keine Karussell-Folien gebaut.");
+  const mod = process.env.PLAYWRIGHT_MODULE ? pathToFileURL(process.env.PLAYWRIGHT_MODULE).href : "playwright";
+  const { chromium } = await import(mod);
+  const browser = await chromium.launch();
+  const dateien = [];
+  try {
+    const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
+    for (let i = 0; i < folien.length; i += 1) {
+      await page.setContent(rahmenHtml("data:image/png;base64," + readFileSync(folien[i]).toString("base64")), { waitUntil: "load" });
+      await page.evaluate(() => {
+        const img = document.getElementById("folie");
+        const c = document.createElement("canvas"); c.width = img.naturalWidth; c.height = img.naturalHeight;
+        const x = c.getContext("2d"); x.drawImage(img, 0, 0);
+        const d = x.getImageData(4, 4, 1, 1).data;
+        document.body.style.background = `rgb(${d[0]},${d[1]},${d[2]})`;
+      });
+      const datei = join(out, `story-${i + 1}.jpg`);
+      await page.screenshot({ path: datei, type: "jpeg", quality: 90 });
+      dateien.push(datei);
+    }
+  } finally { await browser.close(); }
+  const datum = (args.date ? String(args.date) : new Date().toISOString().slice(0, 10));
+  const url = SITE + "/marktbriefing/" + b.session + "/";
+  const story = {
+    contentId: contentIdFor(datum, [url].concat(dateien.map((d) => createHash("sha256").update(readFileSync(d)).digest("hex")))),
+    datum, title: "Story " + datum + ": Marktbriefing " + b.session + " (" + dateien.length + " Folien)",
+    frames: dateien.map((d, i) => ({ file: d.split("/").pop(), label: "Marktbriefing " + b.session + " · Folie " + (i + 1) + "/" + dateien.length, source: url })),
+    textFits: dateien.map(() => true)
+  };
+  writeFileSync(join(out, "story.json"), JSON.stringify(story, null, 2) + "\n");
+  console.log(JSON.stringify(story, null, 2));
+}
+
 async function build(args) {
+  if (args.quelle === "karussell") return buildKarussell(args);
   const out = resolve(String(args.out || "story-out"));
   mkdirSync(out, { recursive: true });
   const heute = args.date ? new Date(args.date + "T12:00:00Z") : new Date();

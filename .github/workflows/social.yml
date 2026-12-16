@@ -93,6 +93,13 @@ on:
         - bauen
         - freigeben
         default: bauen
+      story_quelle:
+        description: 'story: karussell = die Marktbriefing-Folien als Story (Standard, Owner 16.12.2026), seite = Briefing-Kopf und News von der Live-Seite'
+        type: choice
+        options:
+        - karussell
+        - seite
+        default: karussell
       story_abdruck:
         description: 'story: Bei freigeben der contentHash aus prepare.json (die Fassung, die der Owner gesehen hat)'
         type: string
@@ -1742,9 +1749,21 @@ jobs:
         if: inputs.story_aktion != 'freigeben'
         env:
           PLAYWRIGHT_MODULE: /tmp/story-deps/node_modules/playwright/index.mjs
+          PLAYWRIGHT_PREFIX: /tmp/story-deps
+          STORY_QUELLE: ${{ inputs.story_quelle }}
         run: |
           set -euo pipefail
-          node products/social/producer/ig-story.mjs build --out "$RUNNER_TEMP/story"
+          if [ "${STORY_QUELLE:-karussell}" = "seite" ]; then
+            node products/social/producer/ig-story.mjs build --out "$RUNNER_TEMP/story"
+            exit 0
+          fi
+          # Juengste veroeffentlichte Ausgabe (landing auf main) und ihr Briefing aus data/live.
+          sitzung="$(ls landing/marktbriefing | grep -E '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' | sort | tail -1)"
+          test -n "$sitzung"
+          git fetch --no-tags --depth 1 origin data/live
+          git show "FETCH_HEAD:news/marktbriefing/data/archive/${sitzung}.json" > "$RUNNER_TEMP/briefing.json"
+          node products/social/producer/ig-story.mjs build --quelle karussell --briefing "$RUNNER_TEMP/briefing.json" \
+            --ausgabe "landing/marktbriefing/${sitzung}" --out "$RUNNER_TEMP/story"
       - name: Karte im Approval Center anlegen
         if: inputs.story_aktion != 'freigeben'
         env:
