@@ -37,6 +37,7 @@ draussen.
 | `/health` | GET | oeffentlich | Lebendtest, ohne Kontodaten |
 | `/social/story/prepare` | POST | Admin-Schluessel | Story-Bilder (JPEG) annehmen, im Worker ablegen, Karte ins Approval Center. Veroeffentlicht nichts |
 | `/social/story/approve` | POST | Admin-Schluessel | Freigabe des Owners aus dem Claude-Chat: `{candidateId, contentHash}`; derselbe Kern wie der Knopf im Approval Center, nur Stories |
+| `/social/story/posted` | GET | Admin-Schluessel | Titel und Quelle aller Bilder aus veroeffentlichten Storys, damit die naechste Story nur Neues nimmt |
 | `/social/story/asset/<token>/<n>.jpg` | GET | oeffentlich (Zufallstoken) | Die abgelegten Story-Bilder, damit Meta sie abholen kann |
 
 **Stories (12.12.2026):** `social.yml`, Teil `story`, baut aus der Live-Seite (juengstes Marktbriefing, zwei

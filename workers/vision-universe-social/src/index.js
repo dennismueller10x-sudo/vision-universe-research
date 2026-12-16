@@ -63,7 +63,7 @@ import { readConnection, writeConnection, deleteConnection, readPublic, updateHe
          readClaim, claimPublish, settleClaim, readDecision, settleDecision,
          readPendingReels, addPendingReel, removePendingReel,
          readQueue, writeQueue, putReelItem,
-         listDecisions, markDecisionConsumed, putStoryAsset, readStoryAsset
+         listDecisions, markDecisionConsumed, putStoryAsset, readStoryAsset, readReelItems
 } from "./store.js";
 import { redact, redactText, fingerprint, contentHash } from "./redact.js";
 import { successPage, errorPage, disconnectedPage, indexPage, htmlResponse } from "./pages.js";
@@ -1354,7 +1354,10 @@ async function handleStoryPrepare(request, url, env) {
         message: "Die Masse von Bild " + (i + 1) + " lassen sich nicht lesen." }, 400);
     }
     const titel = frames[i] && typeof frames[i].label === "string" ? frames[i].label.slice(0, 120) : null;
-    gemessen.push({ bytes, masse, sha256: await bytesAbdruck(bytes), titel });
+    /* Quelle (Artikel-/Briefing-Adresse): damit die naechste Story weiss, was schon lief. */
+    const quelle = frames[i] && typeof frames[i].source === "string" && /^https:\/\/[^\s]{1,300}$/.test(frames[i].source)
+      ? frames[i].source : null;
+    gemessen.push({ bytes, masse, sha256: await bytesAbdruck(bytes), titel, quelle });
   }
 
   const zufall = new Uint8Array(16);
@@ -1377,7 +1380,7 @@ async function handleStoryPrepare(request, url, env) {
     payload: { kind: "STORY", contentId, imageUrl: urls[0], imageUrls: urls, videoUrl: null, caption: "" },
     contentHash: abdruck,
     carousel: null,
-    storyFrames: gemessen.map((g, i) => ({ url: urls[i], titel: g.titel })),
+    storyFrames: gemessen.map((g, i) => ({ url: urls[i], titel: g.titel, quelle: g.quelle })),
     text: { captionBase: null, hashtags: [], hashtagSatz: "Eine Story hat keinen Text und keine Hashtags." },
     asset: {
       zustand: "ASSET_PUBLICLY_REACHABLE", grund: null, erreichbar: true, url: urls[0],
@@ -1419,6 +1422,30 @@ async function handleStoryPrepare(request, url, env) {
    deren Bilder der Owner gesehen hat. Passt er nicht: nichts wird gesendet.
    Nur Stories: Beitraege mit Text bleiben beim Approval Center.
    ===================================================================== */
+/* =====================================================================
+   WAS SCHON IN EINER STORY LIEF
+
+   GET /social/story/posted   [Admin]
+
+   Drei Storys am Tag (Owner 15.12.2026: morgens Briefing, mittags und abends
+   News) - jede nimmt nur, was noch in keiner veroeffentlichten Story war.
+   Quelle ist der Anspruch: nur PUBLISHED zaehlt. Liefert je Bild Titel und
+   Quelle (Adresse), aeltere Storys ohne Quelle nur den Titel.
+   ===================================================================== */
+async function handleStoryPosted(env) {
+  const items = (await readReelItems(env)).filter((i) => i && i.payload && i.payload.kind === "STORY");
+  const posted = [];
+  for (const i of items) {
+    const claim = await readClaim(env, i.payload.contentId);
+    if (!claim || claim.state !== "PUBLISHED") continue;
+    for (const f of (Array.isArray(i.storyFrames) ? i.storyFrames : [])) {
+      posted.push({ contentId: i.payload.contentId, titel: f.titel || null, quelle: f.quelle || null,
+        publishedAt: claim.settledAt || null });
+    }
+  }
+  return json({ posted, stories: new Set(posted.map((p) => p.contentId)).size });
+}
+
 async function handleStoryApprove(request, env) {
   let body;
   try { body = await request.json(); } catch (err) { return json({ error: "invalidJson" }, 400); }
@@ -3242,6 +3269,10 @@ export default {
       if (path === "/social/reel/prepare") {
         if (request.method !== "POST") return json({ error: "methodNotAllowed", prepared: false }, 405);
         return await handleReelPrepare(request, url, env);
+      }
+      if (path === "/social/story/posted") {
+        if (request.method !== "GET") return json({ error: "methodNotAllowed" }, 405);
+        return await handleStoryPosted(env);
       }
       if (path === "/social/story/approve") {
         if (request.method !== "POST") return json({ error: "methodNotAllowed" }, 405);
