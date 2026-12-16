@@ -15,7 +15,18 @@ test('current main debt exclusions all survive accepted classification guards',(
  const register=new Map(JSON.parse(readFileSync(new URL('../config/confirmed-non-equity.json',import.meta.url))).records.map(r=>[r.securityId,r]));
  const viaRegister=decisions.filter(row=>row.instrument_type==='DEBT'&&row.product_eligibility==='EXCLUDED'&&String(row.evidence_source||'').includes('CONFIRMED_NON_EQUITY_REGISTER'));
  assert.ok(viaRegister.every(row=>register.get(row.securityId)?.instrumentType==='DEBT'),'DEBT ueber das Register nur mit Registereintrag');
- const fixtures=decisions.filter(row=>row.instrument_type==='DEBT'&&row.product_eligibility==='EXCLUDED'&&!viaRegister.includes(row)).map(row=>({...row,name:directory.get(row.securityId)||names.find(n=>n.securityId===row.securityId)?.companyName}));
+ /* Fehlende Verzeichniszeile (LISTING_ABSENT, apply-exchange-directory.mjs#judgeListingAbsent): Die zuletzt belegte Gattung gilt weiter, einen
+    Namensbeleg gibt es dann nicht mehr (WHFCL am 15.12.2026: Notes, nur noch der Firmenname "WhiteHorse Finance Inc"). Geprueft wird gegen den
+    Beleg im Abgleich: Regel LISTING_ABSENT:DEBT, vorher DEBT mit Verzeichnis- oder Registerbeleg. */
+ const absent=decisions.filter(row=>row.instrument_type==='DEBT'&&row.product_eligibility==='EXCLUDED'&&!viaRegister.includes(row)&&String(row.evidence_source||'').includes('LISTING_ABSENT'));
+ for(const row of absent){
+  const c=(recon.changes||[]).find(x=>x.securityId===row.securityId&&x.source==='LISTING_ABSENT');
+  assert.ok(c,row.ticker+': LISTING_ABSENT ohne Eintrag im Abgleich');
+  assert.equal(c.rule,'LISTING_ABSENT:DEBT',row.ticker);
+  assert.equal(c.evidence?.previousInstrumentType,'DEBT',row.ticker);
+  assert.match(String(c.evidence?.previousEvidenceSource||''),/EXCHANGE_DIRECTORY|CONFIRMED_NON_EQUITY_REGISTER|LISTING_ABSENT/,row.ticker);
+ }
+ const fixtures=decisions.filter(row=>row.instrument_type==='DEBT'&&row.product_eligibility==='EXCLUDED'&&!viaRegister.includes(row)&&!absent.includes(row)).map(row=>({...row,name:directory.get(row.securityId)||names.find(n=>n.securityId===row.securityId)?.companyName}));
  assert.ok(fixtures.every(row=>!!row.name));
  assert.equal(fixtures.filter(row=>!directory.has(row.securityId)).length,22);
  assert.equal(fixtures.length,22+[...directory.keys()].filter(id=>decisions.some(d=>d.securityId===id&&d.instrument_type==='DEBT')).length);
