@@ -1,5 +1,5 @@
 {
-  "generatedAtUtc": "2026-12-15T06:30:48+00:00",
+  "generatedAtUtc": "2026-12-16T06:22:50+00:00",
   "versions": {
     "normalization_schema": "1.0.0",
     "normalization_logic": "1.20.0",
@@ -13,9 +13,9 @@
   },
   "note": "Gezaehlt gegen das Produktuniversum, nicht gegen die ingestierten Emittenten. Ein Nenner aus dem eigenen Bestand wuerde jede Luecke wegdefinieren (\u00a719).",
   "universe": {
-    "PRODUCT_TITLES": 5769,
-    "PRODUCT_ISSUERS": 5288,
-    "PRODUCT_TITLES_WITHOUT_ISSUER": 330,
+    "PRODUCT_TITLES": 5765,
+    "PRODUCT_ISSUERS": 5285,
+    "PRODUCT_TITLES_WITHOUT_ISSUER": 329,
     "MASTER_ISSUERS": 5492
   },
   "identity": {
@@ -24,10 +24,10 @@
     "CIK_AMBIGUOUS": 0
   },
   "fundamentals": {
-    "COMPANY_FACTS_AVAILABLE": 5285,
+    "COMPANY_FACTS_AVAILABLE": 5282,
     "COMPANY_FACTS_UNAVAILABLE": 3,
     "ISSUERS_INGESTED_TOTAL": 5488,
-    "ISSUERS_INGESTED_OUTSIDE_PRODUCT_UNIVERSE": 203,
+    "ISSUERS_INGESTED_OUTSIDE_PRODUCT_UNIVERSE": 206,
     "BY_SOURCE": {
       "INGESTED": 5487,
       "DELIVERED_CANONICAL": 1
@@ -35,48 +35,48 @@
   },
   "metrics": {
     "revenue": {
-      "COUNT": 4300,
-      "PERCENT_OF_PRODUCT_UNIVERSE": 74.5363
+      "COUNT": 4299,
+      "PERCENT_OF_PRODUCT_UNIVERSE": 74.5707
     },
     "net_income": {
-      "COUNT": 4908,
-      "PERCENT_OF_PRODUCT_UNIVERSE": 85.0754
+      "COUNT": 4905,
+      "PERCENT_OF_PRODUCT_UNIVERSE": 85.0824
     },
     "eps_diluted": {
-      "COUNT": 4654,
-      "PERCENT_OF_PRODUCT_UNIVERSE": 80.6726
+      "COUNT": 4652,
+      "PERCENT_OF_PRODUCT_UNIVERSE": 80.6938
     },
     "operating_cash_flow": {
-      "COUNT": 4896,
-      "PERCENT_OF_PRODUCT_UNIVERSE": 84.8674
+      "COUNT": 4893,
+      "PERCENT_OF_PRODUCT_UNIVERSE": 84.8742
     },
     "capital_expenditures": {
-      "COUNT": 4422,
-      "PERCENT_OF_PRODUCT_UNIVERSE": 76.6511
+      "COUNT": 4420,
+      "PERCENT_OF_PRODUCT_UNIVERSE": 76.6696
     },
     "free_cash_flow": {
-      "COUNT": 4412,
-      "PERCENT_OF_PRODUCT_UNIVERSE": 76.4777
+      "COUNT": 4410,
+      "PERCENT_OF_PRODUCT_UNIVERSE": 76.4961
     },
     "total_assets": {
-      "COUNT": 5125,
-      "PERCENT_OF_PRODUCT_UNIVERSE": 88.8369
+      "COUNT": 5122,
+      "PERCENT_OF_PRODUCT_UNIVERSE": 88.8465
     },
     "total_debt": {
-      "COUNT": 2789,
-      "PERCENT_OF_PRODUCT_UNIVERSE": 48.3446
+      "COUNT": 2788,
+      "PERCENT_OF_PRODUCT_UNIVERSE": 48.3608
     },
     "stockholders_equity": {
-      "COUNT": 5097,
-      "PERCENT_OF_PRODUCT_UNIVERSE": 88.3515
+      "COUNT": 5094,
+      "PERCENT_OF_PRODUCT_UNIVERSE": 88.3608
     }
   },
   "pointInTime": {
     "note": "Ein Wert ist zeitpunktgenau abfragbar, wenn er ein Veroeffentlichungsdatum UND eine Einreichung traegt. PIT_READY verlangt das fuer ALLE aufgeloesten Werte eines Emittenten - bei einem Prozent undatierbarer Werte ist ein Backtest nicht mehr vertrauenswuerdig, und man weiss nicht, welcher Wert es war.",
     "denominator": "PRODUCT_TITLES",
-    "PIT_READY_SECURITIES": 5301,
+    "PIT_READY_SECURITIES": 5298,
     "PIT_PARTIAL_SECURITIES": 0,
-    "PIT_UNAVAILABLE_SECURITIES": 468,
+    "PIT_UNAVAILABLE_SECURITIES": 467,
     "BY_ISSUER": {
       "PIT_READY": 5350,
       "PIT_UNAVAILABLE": 138
