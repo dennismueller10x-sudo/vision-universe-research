@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "generated": true,
-  "generated_at_utc": "2026-12-15T06:28:48.729Z",
+  "generated_at_utc": "2026-12-16T06:29:26.722Z",
   "generator": "scripts/universe/build-sec-universe.mjs",
   "description": "SEC-Universum aus dem kanonischen Company Master. NICHT von Hand pflegen - Aenderungen gehoeren in den Master oder in die CIK-Zuordnung. quant/config/sec-universe.json bleibt der handgepflegte Validierungssatz und steht hier an erster Stelle; eine Regression an diesen fuenf Titeln faellt damit weiterhin zuerst auf. Das Feld `cik` ist wie dort ein Hinweis: die Pipeline loest den Ticker gegen die SEC-Ticker-Map auf. Fuer ein generiertes Universum gehoert `--skip-unresolved` dazu - ein Kuerzel, das die SEC nicht kennt, ist hier der Normalfall und kein Konfigurationsfehler.",
   "sources": {
@@ -27,7 +27,7 @@
     "candidates": 5478,
     "companies": 5479,
     "validationSet": 5,
-    "withDeliveredStockPage": 5200,
+    "withDeliveredStockPage": 5193,
     "excluded": {
       "noCik": 1200,
       "notUs": 0,
@@ -9522,20 +9522,6 @@
       "role": "deliveredStockPage"
     },
     {
-      "ticker": "BZAI",
-      "name": "Blaize Holdings, Inc.",
-      "cik": "0001871638",
-      "instrumentId": "vu_608d623930d1cd",
-      "exchange": "NASDAQ",
-      "active": true,
-      "cikSource": "sec:company_tickers_exchange",
-      "why": "Traegt heute eine Aktienseite.",
-      "alsoTickers": [
-        "BZAIW"
-      ],
-      "role": "deliveredStockPage"
-    },
-    {
       "ticker": "BZFD",
       "name": "BuzzFeed, Inc.",
       "cik": "0001828972",
@@ -16204,17 +16190,6 @@
       "name": "DarioHealth Corp.",
       "cik": "0001533998",
       "instrumentId": "vu_37b3b129b27f5a",
-      "exchange": "NASDAQ",
-      "active": true,
-      "cikSource": "sec:company_tickers_exchange",
-      "why": "Traegt heute eine Aktienseite.",
-      "role": "deliveredStockPage"
-    },
-    {
-      "ticker": "DRMA",
-      "name": "Dermata Therapeutics, Inc.",
-      "cik": "0001853816",
-      "instrumentId": "vu_e48459dbb1d34a",
       "exchange": "NASDAQ",
       "active": true,
       "cikSource": "sec:company_tickers_exchange",
@@ -28455,17 +28430,6 @@
       "role": "deliveredStockPage"
     },
     {
-      "ticker": "JBDI",
-      "name": "JBDI Holdings Ltd",
-      "cik": "0001964314",
-      "instrumentId": "vu_abc60384a762cf",
-      "exchange": "NASDAQ",
-      "active": true,
-      "cikSource": "sec:company_tickers_exchange",
-      "why": "Traegt heute eine Aktienseite.",
-      "role": "deliveredStockPage"
-    },
-    {
       "ticker": "JBGS",
       "name": "JBG SMITH Properties",
       "cik": "0001689796",
@@ -34123,20 +34087,6 @@
       "role": "deliveredStockPage"
     },
     {
-      "ticker": "MLEC",
-      "name": "Moolec Science",
-      "cik": "0001937737",
-      "instrumentId": "vu_49d32916750acd",
-      "exchange": "NASDAQ",
-      "active": true,
-      "cikSource": "sec:company_tickers_exchange",
-      "why": "Traegt heute eine Aktienseite.",
-      "alsoTickers": [
-        "MLECW"
-      ],
-      "role": "deliveredStockPage"
-    },
-    {
       "ticker": "MLGO",
       "name": "MicroAlgo Inc.",
       "cik": "0001800392",
@@ -39272,17 +39222,6 @@
       "cik": "0001584207",
       "instrumentId": "vu_8003adc037cc0c",
       "exchange": "NYSE",
-      "active": true,
-      "cikSource": "sec:company_tickers_exchange",
-      "why": "Traegt heute eine Aktienseite.",
-      "role": "deliveredStockPage"
-    },
-    {
-      "ticker": "OMH",
-      "name": "Ohmyswift Ltd",
-      "cik": "0001944902",
-      "instrumentId": "vu_f5249d4333f125",
-      "exchange": "NASDAQ",
       "active": true,
       "cikSource": "sec:company_tickers_exchange",
       "why": "Traegt heute eine Aktienseite.",
@@ -44641,17 +44580,6 @@
       "name": "Chicago Atlantic Real Estate Finance, Inc.",
       "cik": "0001867949",
       "instrumentId": "vu_f3a0e37726346e",
-      "exchange": "NASDAQ",
-      "active": true,
-      "cikSource": "sec:company_tickers_exchange",
-      "why": "Traegt heute eine Aktienseite.",
-      "role": "deliveredStockPage"
-    },
-    {
-      "ticker": "REFR",
-      "name": "Research Frontiers Inc",
-      "cik": "0000793524",
-      "instrumentId": "vu_c05b3b06f24f62",
       "exchange": "NASDAQ",
       "active": true,
       "cikSource": "sec:company_tickers_exchange",
@@ -58789,17 +58717,6 @@
       "role": "deliveredStockPage"
     },
     {
-      "ticker": "ZBAO",
-      "name": "Zhibao Technology Inc.",
-      "cik": "0001966750",
-      "instrumentId": "vu_ee20124f1b1219",
-      "exchange": "NASDAQ",
-      "active": true,
-      "cikSource": "sec:company_tickers_exchange",
-      "why": "Traegt heute eine Aktienseite.",
-      "role": "deliveredStockPage"
-    },
-    {
       "ticker": "ZBH",
       "name": "Zimmer Biomet Holdings, Inc.",
       "cik": "0001136869",
@@ -59913,6 +59830,20 @@
       "role": "universe"
     },
     {
+      "ticker": "BZAI",
+      "name": "Blaize Holdings, Inc.",
+      "cik": "0001871638",
+      "instrumentId": "vu_608d623930d1cd",
+      "exchange": "NASDAQ",
+      "active": true,
+      "cikSource": "sec:company_tickers_exchange",
+      "why": "Aus dem Company Master; US-Emittent mit CIK.",
+      "alsoTickers": [
+        "BZAIW"
+      ],
+      "role": "universe"
+    },
+    {
       "ticker": "BZH",
       "name": "Beazer Homes USA",
       "cik": "0000915840",
@@ -60328,6 +60259,17 @@
       "name": "Direct Digital Holdings, Inc.",
       "cik": "0001880613",
       "instrumentId": "vu_ebb41f5a35889b",
+      "exchange": "NASDAQ",
+      "active": true,
+      "cikSource": "sec:company_tickers_exchange",
+      "why": "Aus dem Company Master; US-Emittent mit CIK.",
+      "role": "universe"
+    },
+    {
+      "ticker": "DRMA",
+      "name": "Dermata Therapeutics, Inc.",
+      "cik": "0001853816",
+      "instrumentId": "vu_e48459dbb1d34a",
       "exchange": "NASDAQ",
       "active": true,
       "cikSource": "sec:company_tickers_exchange",
@@ -61009,6 +60951,17 @@
       "role": "universe"
     },
     {
+      "ticker": "JBDI",
+      "name": "JBDI Holdings Ltd",
+      "cik": "0001964314",
+      "instrumentId": "vu_abc60384a762cf",
+      "exchange": "NASDAQ",
+      "active": true,
+      "cikSource": "sec:company_tickers_exchange",
+      "why": "Aus dem Company Master; US-Emittent mit CIK.",
+      "role": "universe"
+    },
+    {
       "ticker": "JDZG",
       "name": "JIADE Ltd",
       "cik": "0001976908",
@@ -61361,6 +61314,20 @@
       "role": "universe"
     },
     {
+      "ticker": "MLEC",
+      "name": "Moolec Science",
+      "cik": "0001937737",
+      "instrumentId": "vu_49d32916750acd",
+      "exchange": "NASDAQ",
+      "active": true,
+      "cikSource": "sec:company_tickers_exchange",
+      "why": "Aus dem Company Master; US-Emittent mit CIK.",
+      "alsoTickers": [
+        "MLECW"
+      ],
+      "role": "universe"
+    },
+    {
       "ticker": "MOBBW",
       "name": "Mobilicom Ltd",
       "cik": "0001898643",
@@ -61539,6 +61506,17 @@
       "name": "OIO Group",
       "cik": "0001957538",
       "instrumentId": "vu_13a570fc960925",
+      "exchange": "NASDAQ",
+      "active": true,
+      "cikSource": "sec:company_tickers_exchange",
+      "why": "Aus dem Company Master; US-Emittent mit CIK.",
+      "role": "universe"
+    },
+    {
+      "ticker": "OMH",
+      "name": "Ohmyswift Ltd",
+      "cik": "0001944902",
+      "instrumentId": "vu_f5249d4333f125",
       "exchange": "NASDAQ",
       "active": true,
       "cikSource": "sec:company_tickers_exchange",
@@ -61790,6 +61768,17 @@
       "cik": "0000733269",
       "instrumentId": "vu_2ca9d874e506d6",
       "exchange": "NYSE",
+      "active": true,
+      "cikSource": "sec:company_tickers_exchange",
+      "why": "Aus dem Company Master; US-Emittent mit CIK.",
+      "role": "universe"
+    },
+    {
+      "ticker": "REFR",
+      "name": "Research Frontiers Inc",
+      "cik": "0000793524",
+      "instrumentId": "vu_c05b3b06f24f62",
+      "exchange": "NASDAQ",
       "active": true,
       "cikSource": "sec:company_tickers_exchange",
       "why": "Aus dem Company Master; US-Emittent mit CIK.",
@@ -62549,6 +62538,17 @@
         "YHNAR",
         "YHNAU"
       ],
+      "role": "universe"
+    },
+    {
+      "ticker": "ZBAO",
+      "name": "Zhibao Technology Inc.",
+      "cik": "0001966750",
+      "instrumentId": "vu_ee20124f1b1219",
+      "exchange": "NASDAQ",
+      "active": true,
+      "cikSource": "sec:company_tickers_exchange",
+      "why": "Aus dem Company Master; US-Emittent mit CIK.",
       "role": "universe"
     },
     {

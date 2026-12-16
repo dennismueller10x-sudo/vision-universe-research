@@ -6,10 +6,10 @@
       "cik": "0000010048",
       "name": "BARNWELL INDUSTRIES INC",
       "sic": "1311",
-      "rawFacts": 19465,
-      "mappedFacts": 5184,
-      "unmappedFacts": 13973,
-      "calendarYears": 16,
+      "rawFacts": 19891,
+      "mappedFacts": 5132,
+      "unmappedFacts": 14454,
+      "calendarYears": 17,
       "industry": null,
       "industryMetrics": {},
       "fiscalYearEnd": "0930",
@@ -17,11 +17,11 @@
         "BRN"
       ],
       "status": "INGESTED",
-      "annualPeriods": 17,
-      "quarterlyPeriods": 67,
+      "annualPeriods": 18,
+      "quarterlyPeriods": 68,
       "firstPeriodEnd": "2009-09-30",
-      "lastPeriodEnd": "2026-06-30",
-      "historyYears": 16.0,
+      "lastPeriodEnd": "2026-09-30",
+      "historyYears": 17.0,
       "metrics": {
         "capital_expenditures": {
           "annualPeriods": 16,
@@ -31,11 +31,11 @@
           "historyYears": 15.0
         },
         "eps_diluted": {
-          "annualPeriods": 16,
-          "quarterlyPeriods": 65,
+          "annualPeriods": 17,
+          "quarterlyPeriods": 66,
           "firstAvailablePeriod": "2010-09-30",
-          "lastAvailablePeriod": "2025-09-30",
-          "historyYears": 15.0
+          "lastAvailablePeriod": "2026-09-30",
+          "historyYears": 16.0
         },
         "free_cash_flow": {
           "annualPeriods": 16,
@@ -58,25 +58,25 @@
           "historyYears": 13.0
         },
         "net_income": {
-          "annualPeriods": 16,
-          "quarterlyPeriods": 65,
+          "annualPeriods": 17,
+          "quarterlyPeriods": 66,
           "firstAvailablePeriod": "2010-09-30",
-          "lastAvailablePeriod": "2025-09-30",
-          "historyYears": 15.0
+          "lastAvailablePeriod": "2026-09-30",
+          "historyYears": 16.0
         },
         "operating_cash_flow": {
-          "annualPeriods": 16,
-          "quarterlyPeriods": 64,
-          "firstAvailablePeriod": "2010-09-30",
-          "lastAvailablePeriod": "2025-09-30",
-          "historyYears": 15.0
-        },
-        "revenue": {
-          "annualPeriods": 16,
+          "annualPeriods": 17,
           "quarterlyPeriods": 65,
           "firstAvailablePeriod": "2010-09-30",
-          "lastAvailablePeriod": "2025-09-30",
-          "historyYears": 15.0
+          "lastAvailablePeriod": "2026-09-30",
+          "historyYears": 16.0
+        },
+        "revenue": {
+          "annualPeriods": 17,
+          "quarterlyPeriods": 66,
+          "firstAvailablePeriod": "2010-09-30",
+          "lastAvailablePeriod": "2026-09-30",
+          "historyYears": 16.0
         },
         "short_term_debt": {
           "annualPeriods": 7,
@@ -86,18 +86,18 @@
           "historyYears": 6.0
         },
         "stockholders_equity": {
-          "annualPeriods": 17,
-          "quarterlyPeriods": 67,
+          "annualPeriods": 18,
+          "quarterlyPeriods": 68,
           "firstAvailablePeriod": "2009-09-30",
-          "lastAvailablePeriod": "2025-09-30",
-          "historyYears": 16.0
+          "lastAvailablePeriod": "2026-09-30",
+          "historyYears": 17.0
         },
         "total_assets": {
-          "annualPeriods": 16,
-          "quarterlyPeriods": 62,
+          "annualPeriods": 17,
+          "quarterlyPeriods": 63,
           "firstAvailablePeriod": "2010-09-30",
-          "lastAvailablePeriod": "2025-09-30",
-          "historyYears": 15.0
+          "lastAvailablePeriod": "2026-09-30",
+          "historyYears": 16.0
         },
         "total_debt": {
           "annualPeriods": 6,
@@ -117,45 +117,46 @@
         }
       },
       "quality": {
-        "HIGH": 471,
-        "MEDIUM": 122
+        "HIGH": 475,
+        "MEDIUM": 130
       },
       "pit": {
         "state": "PIT_READY",
-        "datableValues": 593,
-        "resolvedValues": 593
+        "datableValues": 605,
+        "resolvedValues": 605
       },
       "qualitySummary": {
-        "rules_version": "1.0.0",
-        "total": 14644,
+        "rules_version": "1.1.0",
+        "total": 15035,
         "by_severity": {
-          "INFO": 13973,
-          "WARNING": 671
+          "INFO": 14454,
+          "WARNING": 581
         },
         "by_code": {
-          "CONCEPT_DISAGREEMENT": 626,
-          "RESTATEMENT_CONFLICT": 45,
-          "UNKNOWN_CONCEPT": 13973
+          "CONCEPT_DISAGREEMENT": 537,
+          "RESTATEMENT_CONFLICT": 44,
+          "UNKNOWN_CONCEPT": 14454
         }
       },
       "latestFiling": {
-        "accession": "0001628280-26-055512",
-        "filing_date": "2026-08-11",
-        "form": "10-Q",
-        "periodic_filings": 94
+        "accession": "0001628280-26-079358",
+        "filing_date": "2026-12-15",
+        "form": "10-K",
+        "periodic_filings": 95,
+        "acceptance_datetime": "2026-12-15T22:01:13.000Z"
       },
       "versions": {
         "normalization_schema": "1.0.0",
-        "normalization_logic": "1.9.0",
-        "formula": "1.2.0",
+        "normalization_logic": "1.20.0",
+        "formula": "1.6.0",
         "provider_adapter": "sec-edgar-1.0.0",
-        "quality_rules": "1.0.0",
+        "quality_rules": "1.1.0",
         "metric_registry": {
           "schema_version": 1,
-          "mapping_version": "1.5.0"
+          "mapping_version": "1.12.0"
         }
       },
-      "sourceDigest": "8baa951093ebd6068f94ad2c3fd9232409b544f0657cd4c6fb4180d3ccbde373",
+      "sourceDigest": "28aaeaf2939a0990f4626be50e5d3953d2bea6a41168b336e7db9afd303cdb09",
       "issuerId": "iss_cik_0000010048"
     },
     {

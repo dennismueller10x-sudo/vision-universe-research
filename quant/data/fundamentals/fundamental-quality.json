@@ -2,32 +2,32 @@
   "note": "Drei Ebenen, drei Nenner. Sie duerfen NICHT addiert werden - die erste zaehlt aufgeloeste Werte, die zweite rohe XBRL-Fakten, die dritte Titel.",
   "values": {
     "denominator": {
-      "RESOLVED_VALUES": 1902293,
+      "RESOLVED_VALUES": 1902874,
       "ISSUERS_WITH_VALUES": 5350
     },
     "byState": {
-      "VALID": 1731616,
-      "WARNING": 170677
+      "VALID": 1732139,
+      "WARNING": 170735
     },
     "note": "Zustand je aufgeloestem Wert. VALID entspricht der internen Stufe HIGH, WARNING der Stufe MEDIUM."
   },
   "findings": {
     "denominator": {
-      "RAW_XBRL_FACTS_WITH_FINDING": 50439208
+      "RAW_XBRL_FACTS_WITH_FINDING": 50443346
     },
     "byState": {
-      "AMBIGUOUS": 1262947,
-      "RESTATED": 304130,
-      "NON_COMPARABLE": 71118,
-      "MISSING": 48783061,
+      "AMBIGUOUS": 1262557,
+      "RESTATED": 304154,
+      "NON_COMPARABLE": 71159,
+      "MISSING": 48787524,
       "WARNING": 17952
     },
     "byCode": {
-      "UNKNOWN_CONCEPT": 48783061,
-      "CONCEPT_DISAGREEMENT": 1252181,
-      "RESTATEMENT_CONFLICT": 304130,
-      "UNEXPECTED_DURATION": 54929,
-      "PERIOD_MISMATCH": 14928,
+      "UNKNOWN_CONCEPT": 48787524,
+      "CONCEPT_DISAGREEMENT": 1251791,
+      "RESTATEMENT_CONFLICT": 304154,
+      "UNEXPECTED_DURATION": 54969,
+      "PERIOD_MISMATCH": 14929,
       "FISCAL_PERIOD_CONFLICT": 12498,
       "FUTURE_DATA_LEAK": 7513,
       "UNPLACEABLE_PERIOD": 3253,
@@ -41,23 +41,23 @@
   },
   "titles": {
     "denominator": {
-      "PRODUCT_TITLES": 5769
+      "PRODUCT_TITLES": 5765
     },
     "byState": {
-      "AVAILABLE": 4846,
-      "PARTIAL": 455,
+      "AVAILABLE": 4845,
+      "PARTIAL": 453,
       "MISSING": 82,
       "NOT_APPLICABLE": 53,
       "REQUIRES_REVIEW": 0,
-      "UNAVAILABLE": 333
+      "UNAVAILABLE": 332
     },
     "note": "AVAILABLE = mindestens drei Jahre aufloesbare Historie. PARTIAL = Werte, aber kuerzer. MISSING = Einreichungen vorhanden, kein aufloesbarer Wert, und die Struktur muesste welche haben. NOT_APPLICABLE = die Kennzahlen existieren fuer diese Struktur nicht (SPAC, geschlossener Fonds). REQUIRES_REVIEW = nicht belastbar einzuordnen. UNAVAILABLE = kein Factbook."
   },
   "metricsByMissingRate": [
     {
       "metric": "total_debt",
-      "MISSING_COUNT": 2488,
-      "MISSING_RATE": 46.5047
+      "MISSING_COUNT": 2485,
+      "MISSING_RATE": 46.4486
     },
     {
       "metric": "revenue",
@@ -81,13 +81,13 @@
     },
     {
       "metric": "operating_cash_flow",
-      "MISSING_COUNT": 295,
-      "MISSING_RATE": 5.514
+      "MISSING_COUNT": 294,
+      "MISSING_RATE": 5.4953
     },
     {
       "metric": "net_income",
-      "MISSING_COUNT": 277,
-      "MISSING_RATE": 5.1776
+      "MISSING_COUNT": 276,
+      "MISSING_RATE": 5.1589
     },
     {
       "metric": "stockholders_equity",
@@ -102,8 +102,8 @@
   ],
   "highestMissingRate": {
     "metric": "total_debt",
-    "MISSING_COUNT": 2488,
-    "MISSING_RATE": 46.5047
+    "MISSING_COUNT": 2485,
+    "MISSING_RATE": 46.4486
   },
   "versions": {
     "normalization_schema": "1.0.0",
@@ -116,5 +116,5 @@
       "mapping_version": "1.12.0"
     }
   },
-  "generatedAtUtc": "2026-12-15T06:30:50+00:00"
+  "generatedAtUtc": "2026-12-16T06:31:33+00:00"
 }

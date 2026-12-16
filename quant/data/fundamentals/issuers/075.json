@@ -482,9 +482,9 @@
       "cik": "0001157075",
       "name": "PharmaCyte Biotech, Inc.",
       "sic": "2836",
-      "rawFacts": 12886,
-      "mappedFacts": 4814,
-      "unmappedFacts": 8305,
+      "rawFacts": 13113,
+      "mappedFacts": 4948,
+      "unmappedFacts": 8543,
       "calendarYears": 16,
       "industry": null,
       "industryMetrics": {},
@@ -494,9 +494,9 @@
       ],
       "status": "INGESTED",
       "annualPeriods": 17,
-      "quarterlyPeriods": 66,
+      "quarterlyPeriods": 67,
       "firstPeriodEnd": "2010-04-30",
-      "lastPeriodEnd": "2026-07-31",
+      "lastPeriodEnd": "2026-10-31",
       "historyYears": 16.0,
       "metrics": {
         "capital_expenditures": {
@@ -508,7 +508,7 @@
         },
         "eps_diluted": {
           "annualPeriods": 6,
-          "quarterlyPeriods": 21,
+          "quarterlyPeriods": 22,
           "firstAvailablePeriod": "2021-04-30",
           "lastAvailablePeriod": "2026-04-30",
           "historyYears": 5.0
@@ -527,60 +527,60 @@
           ]
         },
         "long_term_debt": {
-          "annualPeriods": 1,
-          "quarterlyPeriods": 2,
+          "annualPeriods": 5,
+          "quarterlyPeriods": 12,
           "firstAvailablePeriod": "2011-04-30",
-          "lastAvailablePeriod": "2011-04-30",
-          "historyYears": 0.0
+          "lastAvailablePeriod": "2021-04-30",
+          "historyYears": 10.0
         },
         "net_income": {
           "annualPeriods": 16,
-          "quarterlyPeriods": 65,
+          "quarterlyPeriods": 66,
           "firstAvailablePeriod": "2011-04-30",
           "lastAvailablePeriod": "2026-04-30",
           "historyYears": 15.0
         },
         "operating_cash_flow": {
           "annualPeriods": 16,
-          "quarterlyPeriods": 65,
+          "quarterlyPeriods": 66,
           "firstAvailablePeriod": "2011-04-30",
           "lastAvailablePeriod": "2026-04-30",
           "historyYears": 15.0
         },
         "revenue": {
           "annualPeriods": 16,
-          "quarterlyPeriods": 65,
+          "quarterlyPeriods": 66,
           "firstAvailablePeriod": "2011-04-30",
           "lastAvailablePeriod": "2026-04-30",
           "historyYears": 15.0
         },
         "short_term_debt": {
-          "annualPeriods": 1,
-          "quarterlyPeriods": 4,
+          "annualPeriods": 7,
+          "quarterlyPeriods": 19,
           "firstAvailablePeriod": "2011-04-30",
-          "lastAvailablePeriod": "2011-04-30",
-          "historyYears": 0.0
+          "lastAvailablePeriod": "2021-04-30",
+          "historyYears": 10.0
         },
         "stockholders_equity": {
           "annualPeriods": 17,
-          "quarterlyPeriods": 63,
+          "quarterlyPeriods": 64,
           "firstAvailablePeriod": "2010-04-30",
           "lastAvailablePeriod": "2026-04-30",
           "historyYears": 16.0
         },
         "total_assets": {
           "annualPeriods": 16,
-          "quarterlyPeriods": 62,
+          "quarterlyPeriods": 63,
           "firstAvailablePeriod": "2011-04-30",
           "lastAvailablePeriod": "2026-04-30",
           "historyYears": 15.0
         },
         "total_debt": {
-          "annualPeriods": 1,
-          "quarterlyPeriods": 2,
+          "annualPeriods": 5,
+          "quarterlyPeriods": 12,
           "firstAvailablePeriod": "2011-04-30",
-          "lastAvailablePeriod": "2011-04-30",
-          "historyYears": 0.0,
+          "lastAvailablePeriod": "2021-04-30",
+          "historyYears": 10.0,
           "derivedFrom": [
             [
               "total_debt"
@@ -593,49 +593,49 @@
         }
       },
       "quality": {
-        "HIGH": 425,
-        "MEDIUM": 11
+        "HIGH": 464,
+        "MEDIUM": 13
       },
       "pit": {
         "state": "PIT_READY",
-        "datableValues": 436,
-        "resolvedValues": 436
+        "datableValues": 477,
+        "resolvedValues": 477
       },
       "qualitySummary": {
-        "rules_version": "1.0.0",
-        "total": 8511,
+        "rules_version": "1.1.0",
+        "total": 8723,
         "by_severity": {
-          "INFO": 8305,
+          "INFO": 8543,
           "ERROR": 2,
-          "WARNING": 204
+          "WARNING": 178
         },
         "by_code": {
-          "CONCEPT_DISAGREEMENT": 124,
+          "CONCEPT_DISAGREEMENT": 88,
           "FUTURE_DATA_LEAK": 2,
-          "RESTATEMENT_CONFLICT": 79,
+          "RESTATEMENT_CONFLICT": 89,
           "UNEXPECTED_DURATION": 1,
-          "UNKNOWN_CONCEPT": 8305
+          "UNKNOWN_CONCEPT": 8543
         }
       },
       "latestFiling": {
-        "accession": "0001683168-26-007106",
-        "filing_date": "2026-09-14",
+        "accession": "0001683168-26-009537",
+        "filing_date": "2026-12-15",
         "form": "10-Q",
-        "periodic_filings": 92,
-        "acceptance_datetime": "2026-09-14T20:05:49.000Z"
+        "periodic_filings": 93,
+        "acceptance_datetime": "2026-12-15T21:05:40.000Z"
       },
       "versions": {
         "normalization_schema": "1.0.0",
-        "normalization_logic": "1.10.0",
-        "formula": "1.2.0",
+        "normalization_logic": "1.20.0",
+        "formula": "1.6.0",
         "provider_adapter": "sec-edgar-1.0.0",
-        "quality_rules": "1.0.0",
+        "quality_rules": "1.1.0",
         "metric_registry": {
           "schema_version": 1,
-          "mapping_version": "1.5.0"
+          "mapping_version": "1.12.0"
         }
       },
-      "sourceDigest": "11a68c45d1a7f66dacbfe4fb4bb60d0c64fb937dda01ef8ef8562c38f6c02aa9",
+      "sourceDigest": "4057ed2164e71b03c0ad0ff7611a60b0cae03d5d35e1a1c3dc02ba17d771e13e",
       "issuerId": "iss_cik_0001157075"
     },
     {
