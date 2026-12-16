@@ -13,7 +13,8 @@ test('current main debt exclusions all survive accepted classification guards',(
  /* Ausschluesse ueber das Register belegter Nicht-Aktien (quant/config/confirmed-non-equity.json, Beleg je Titel, z. B. TVA-Anleihen
     mit dem Namen "Tennessee Valley Authority") tragen keinen Namensbeleg; sie werden gegen das Register geprueft, nicht gegen den Namen. */
  const register=new Map(JSON.parse(readFileSync(new URL('../config/confirmed-non-equity.json',import.meta.url))).records.map(r=>[r.securityId,r]));
- const viaRegister=decisions.filter(row=>row.instrument_type==='DEBT'&&row.product_eligibility==='EXCLUDED'&&String(row.evidence_source||'').includes('CONFIRMED_NON_EQUITY_REGISTER'));
+ /* Ein Registereintrag ist der Beleg, auch bevor der naechste Eignungslauf ihn als evidence_source fuehrt (z. B. WHFCL, 16.12.2026). */
+ const viaRegister=decisions.filter(row=>row.instrument_type==='DEBT'&&row.product_eligibility==='EXCLUDED'&&(String(row.evidence_source||'').includes('CONFIRMED_NON_EQUITY_REGISTER')||register.has(row.securityId)));
  assert.ok(viaRegister.every(row=>register.get(row.securityId)?.instrumentType==='DEBT'),'DEBT ueber das Register nur mit Registereintrag');
  const fixtures=decisions.filter(row=>row.instrument_type==='DEBT'&&row.product_eligibility==='EXCLUDED'&&!viaRegister.includes(row)).map(row=>({...row,name:directory.get(row.securityId)||names.find(n=>n.securityId===row.securityId)?.companyName}));
  assert.ok(fixtures.every(row=>!!row.name));
