@@ -199,7 +199,9 @@ test("Relative Staerke: Unterfenster in Chart Studio (model.js#relativeStrength)
     for (const [w, col] of [[63, "rs3m"], [126, "rs6m"]]) {
       const v = Model.relativeStrength(b.timestamps, b.close, bm, w)[t], chart = Number.isFinite(v) ? v : null, scr = c[col][i];
       if ((chart === null) !== (scr === null) || (chart !== null && Math.abs(chart - scr) > 0.00006)) off.push(tk + " " + col + " chart=" + chart + " screener=" + scr);
-      if (chart !== null && w === 126) { both++; if ((chart > 0) !== c.rsPositive[i]) off.push(tk + " rsPositive"); }
+      /* rsPositive ist in screen-row.js die gerundete Spalte rs6m > 0 (4 Stellen, wie die Vorlage „rs6m gt 0“).
+         Ein Chartwert unter 0,00005 rundet dort auf 0 und zaehlt nicht als positiv (RS am 15.12.2026: +0,0000295). */
+      if (chart !== null && w === 126) { both++; if ((Math.round(chart * 1e4) / 1e4 > 0) !== c.rsPositive[i]) off.push(tk + " rsPositive"); }
     }
   }
   assert.deepEqual(off, []);

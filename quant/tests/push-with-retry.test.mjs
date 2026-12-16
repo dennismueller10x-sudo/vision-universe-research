@@ -554,3 +554,45 @@ test("PR18 · long-series: Discover-Neubau ueber push-with-retry statt nacktem g
   const dom = domains.find((d) => d.artifact && d.artifact.startsWith("/discover/data/meta.json"));
   assert.ok(dom && /long-series/.test(String(dom.workflow)), "long-series ist kein eingetragener Schreiber von discover/data/meta.json");
 });
+
+/* PR19 · Social Orchestrator (Laeufe 49336652440, 49591123052; 14./15.12.2026): flacher Checkout, ein Schritt holt main erneut
+   mit --depth=1 (neue flache Wurzel ohne Eltern), main bewegt sich weiter. Vorher: "Rebasing (1/2)", der fremde Takt-Commit wird
+   erneut eingespielt, add/add in jedem Tagesverlauf, Abbruch. Jetzt: begrenzt vertiefen, bis HEAD und origin/main sich verbinden. */
+function zweiWurzeln() {
+  const root = mkdtempSync(join(tmpdir(), "vu-push-flach-"));
+  const remote = join(root, "remote.git");
+  git(root, "init", "-q", "--bare", "-b", "main", remote);
+  const takt = join(root, "takt");
+  git(root, "clone", "-q", remote, takt);
+  const taktCommit = (n) => {
+    schreibe(takt, "quant/data/market/intraday/sitzung/ref_A.json", { takt: n });
+    schreibe(takt, "quant/data/market/intraday/sitzung/ref_B.json", { takt: n });
+    git(takt, "add", "-A"); git(takt, "commit", "-q", "-m", "Intraday-Takt " + n); git(takt, "push", "-q", "origin", "HEAD:main");
+  };
+  taktCommit(1); taktCommit(2);
+  const lauf = join(root, "lauf");
+  git(root, "clone", "-q", "--depth=1", "file://" + remote, lauf);   /* actions/checkout, fetch-depth 1 */
+  taktCommit(3);
+  git(lauf, "fetch", "-q", "--depth=1", "origin", "main");            /* order-d-done.mjs im echten Checkout */
+  taktCommit(4);
+  schreibe(lauf, "social/data/orchestrator.json", { zustand: "AWAITING_OWNER_GATE" });
+  git(lauf, "add", "-A"); git(lauf, "commit", "-q", "-m", "Orchestrator");
+  return { root, remote, lauf };
+}
+
+test("PR19 · zwei flache Wurzeln ohne gemeinsame Basis: vertiefen, genau ein eigener Commit landet, kein fremder Takt doppelt", () => {
+  const w = zweiWurzeln();
+  try {
+    const gemeinsameBasis = () => git(w.lauf, "merge-base", "HEAD", "origin/main");
+    assert.throws(gemeinsameBasis, "Ausgangslage: keine gemeinsame Basis");
+    const r = spawnSync("bash", [SCRIPT, "main", "3"], { cwd: w.lauf, env: ENV, encoding: "utf8" });
+    assert.equal(r.status, 0, r.stdout + r.stderr);
+    assert.match(r.stdout, /Flacher Checkout ohne gemeinsame Basis/);
+    assert.doesNotMatch(r.stdout + r.stderr, /CONFLICT|Rebasing \(1\/2\)/);
+    const pruef = join(w.root, "pruef");
+    git(w.root, "clone", "-q", w.remote, pruef);
+    assert.deepEqual(git(pruef, "log", "--format=%s").split("\n"),
+      ["Orchestrator", "Intraday-Takt 4", "Intraday-Takt 3", "Intraday-Takt 2", "Intraday-Takt 1"]);
+    assert.equal(JSON.parse(readFileSync(join(pruef, "quant/data/market/intraday/sitzung/ref_A.json"), "utf8")).takt, 4);
+  } finally { aufraeumen(w.root); }
+});
