@@ -1,0 +1,49 @@
+{
+  "job_id": "insights-2026-12-16-ackman",
+  "purpose": "Insights 16.12.2026 Frühlauf (Owner-Wunsch): Bill Ackman meidet Nvidia und nennt Amazon und Netflix als besser vorhersehbare Werte. KI-Bilder eigens für den Artikel nach Skill insights-tageslauf Stufe 3 (dauerhafte Owner-Freigabe 10.11.2026, Owner 07.12.2026: nie App-Bild als Aufmacher), keine Darstellung realer Personen, Limit 0,30 USD.",
+  "job_file": "brand-media/publishing/image-jobs/insights-2026-12-16-ackman.json",
+  "estimate_total_usd": "0.150",
+  "budget_usd": "0.30",
+  "actual_cost": null,
+  "social_upload": false,
+  "images": [
+    {
+      "id": "manhattan-buero",
+      "model": "qwen-image-3",
+      "request_id": "01a27cfe-8d4d-7707-a12f-649459170c22",
+      "prompt": "Wide editorial photograph of an empty modern investment firm office high above Midtown Manhattan at dawn: a long wooden conference table with closed notebooks and printed reports without readable text, floor-to-ceiling windows with the city skyline and soft morning light. Calm, factual, premium finance magazine look, the scene fills the frame edge to edge, high detail, photorealistic, no text, no logos.",
+      "parameters": {
+        "resolution": "2k",
+        "aspect_ratio": "16:9",
+        "negative_prompt": "text, letters, numbers, logo, watermark, brand name, emblem, flag, face, recognizable person, cartoon, fantasy, neon, gloomy, person",
+        "prompt_extend": false,
+        "enable_thinking": false
+      },
+      "references": [],
+      "estimate_usd": "0.075",
+      "status": "completed",
+      "files": [
+        "manhattan-buero.png"
+      ]
+    },
+    {
+      "id": "ki-chip-wafer",
+      "model": "qwen-image-3",
+      "request_id": "01a27cfe-d361-7cd3-b5db-d93746420f02",
+      "prompt": "Wide editorial close-up photograph of a large silicon wafer with many AI accelerator chips and a few packaged graphics processors with heat spreaders lying on a dark grey anti-static surface in a semiconductor lab, soft cool lighting, shallow depth of field. Calm, factual, premium finance magazine look, the scene fills the frame edge to edge, high detail, photorealistic, no text, no logos.",
+      "parameters": {
+        "resolution": "2k",
+        "aspect_ratio": "16:9",
+        "negative_prompt": "text, letters, numbers, logo, watermark, brand name, emblem, flag, face, recognizable person, cartoon, fantasy, neon, gloomy, person, hands",
+        "prompt_extend": false,
+        "enable_thinking": false
+      },
+      "references": [],
+      "estimate_usd": "0.075",
+      "status": "completed",
+      "files": [
+        "ki-chip-wafer.png"
+      ]
+    }
+  ]
+}
