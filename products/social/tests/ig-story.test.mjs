@@ -93,3 +93,32 @@ test("ST9 · Briefing nur am Tag nach dem Boersenschluss, nie zweimal", async ()
   assert.equal(briefingFuerTag("2026-12-14", um("2026-12-15")), true, "Montag am Dienstag");
   assert.equal(briefingFuerTag("2026-12-15", um("2026-12-15")), false, "nicht am selben Tag");
 });
+
+test("ST10 · Inhalt waehlen: Briefing morgens, News mittags", async () => {
+  const { inhaltWaehlen } = await import("../producer/ig-story.mjs");
+  const d = { briefing: { titel: "B" }, news: [{ titel: "N1" }, { titel: "N2" }] };
+  assert.deepEqual(inhaltWaehlen(d, "briefing"), { briefing: { titel: "B" }, news: [] });
+  assert.deepEqual(inhaltWaehlen(d, "news"), { briefing: null, news: d.news });
+  assert.deepEqual(inhaltWaehlen(d, "alle"), d);
+  assert.deepEqual(inhaltWaehlen({ briefing: null, news: [] }, "briefing"), { briefing: null, news: [] });
+  assert.throws(() => inhaltWaehlen(d, "xyz"));
+});
+
+test("ST11 · Neue News: nur was noch in keiner Story lief, hoechstens 48 h alt", async () => {
+  const { neueNews } = await import("../producer/ig-story.mjs");
+  const heute = new Date("2026-12-15T17:00:00Z");
+  const a = (slug, zeit, marke, titel) => ({ url: "https://www.visionuniverse.de/news/" + slug + "/", veroeffentlicht: zeit, marke, titel });
+  const k = [a("oracle-2", "2026-12-15T16:00:00+01:00", "Oracle", "B"), a("tesla", "2026-12-15T15:00:00+01:00", "Tesla", "C"),
+    a("oracle-1", "2026-12-15T14:00:00+01:00", "Oracle", "A"), a("perimeter", "2026-12-15T11:00:00+01:00", "Perimeter Group", "P"),
+    a("bms", "2026-12-15T05:00:00+01:00", null, "Bristol: S"), a("alt", "2026-12-12T06:00:00+01:00", "Alt", "X")];
+  const gepostet = [{ quelle: "https://www.visionuniverse.de/news/perimeter/", titel: "Perimeter Group: P" }, { quelle: null, titel: "Bristol: S" }];
+  assert.deepEqual(neueNews(k, gepostet, heute, 4).map((x) => x.url.split("/")[4]), ["oracle-2", "tesla", "oracle-1"]);
+  assert.deepEqual(neueNews(k, gepostet, heute, 2).map((x) => x.url.split("/")[4]), ["oracle-2", "tesla"]);
+  assert.deepEqual(neueNews(k, [], heute, 9).map((x) => x.url.split("/")[4]), ["oracle-2", "tesla", "oracle-1", "perimeter", "bms"]);
+});
+
+test("ST12 · Briefing-Saetze: Datum wie '20. November' bleibt ganz", () => {
+  const html = BRIEFING.replace(/<p class="mb-say">[\s\S]*?<\/p>/, '<p class="mb-say">Am Dienstag fielen der Dow Jones um 1,6 % und der S&amp;P 500 um 1,3 %. Beide schlossen unter ihren Tiefs vom 20. November. Anleihen gewinnen dagegen.</p>');
+  assert.deepEqual(parseBriefing(html).saetze, ["Am Dienstag fielen der Dow Jones um 1,6 % und der S&P 500 um 1,3 %.",
+    "Beide schlossen unter ihren Tiefs vom 20. November.", "Anleihen gewinnen dagegen."]);
+});
