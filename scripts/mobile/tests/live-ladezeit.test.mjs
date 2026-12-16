@@ -175,3 +175,21 @@ test('Bericht nennt die Ereignisse der Seite des mittleren Laufs mit Zeit (was l
  assert.match(md,/app\/discover\/ \(4x\) Ereignisse: vu-home-drawn 2150 ms, vu-fx-ready 3560 ms/);
  assert.match(readFileSync(new URL('../measure.mjs',import.meta.url),'utf8'),/EventTarget\.prototype\.dispatchEvent = function/);
 });
+test('LCP-Elementwechsel: unauffaelliges Zeichen-Ereignis macht aus dem LCP-Sprung einen Hinweis (Discover 16.12.2026)',async()=>{
+ const {lcpSignatur,zeichenEreignis}=await import('../live-ladezeit.mjs');
+ const kopf=[{t:1700,tag:'P',cls:'',par:'dr-head dp-sh',size:11036,len:99}],poster=[...kopf,{t:3428,tag:'SPAN',cls:'dr-poster__s',par:'dr-poster__a',size:11664,len:64}];
+ const ev=t=>[{n:'vu-fx-ready',t:t-30},{n:'vu-home-drawn',t}];
+ const alt=i=>rep('2026-12-1'+i,[row('app/discover/',4,{lcp:1700,lcpKandidaten:kopf,ereignisse:ev(3230)})]);
+ const h=[alt(5),alt(4),alt(3)];
+ assert.equal(lcpSignatur({lcpKandidaten:poster}),'SPAN.dr-poster__s<dr-poster__a');
+ assert.deepEqual(zeichenEreignis({ereignisse:ev(3324)}),{n:'vu-home-drawn',t:3324});
+ const hin=[];
+ assert.deepEqual(evaluate([row('app/discover/',4,{lcp:3428,lcpKandidaten:poster,ereignisse:ev(3324)})],targets,h,hin),[],'Inhaltswechsel ist kein Alarm');
+ assert.equal(hin.length,1);assert.equal(hin[0].art,'lcp-element-wechsel');assert.match(hin[0].text,/vu-home-drawn 3324 ms gegen Median 3230 ms/);
+ assert.equal(evaluate([row('app/discover/',4,{lcp:3428,lcpKandidaten:poster,ereignisse:ev(4800)})],targets,h)[0].art,'lcp-verlauf','Zeichnung selbst langsamer: Alarm');
+ assert.equal(evaluate([row('app/discover/',4,{lcp:3428,lcpKandidaten:kopf,ereignisse:ev(3324)})],targets,h)[0].art,'lcp-verlauf','gleiches Element: Alarm');
+ assert.equal(evaluate([row('app/discover/',4,{lcp:3428,lcpKandidaten:poster})],targets,h)[0].art,'lcp-verlauf','ohne Zeichen-Ereignis: Alarm');
+ assert.equal(evaluate([row('app/discover/',4,{lcp:3428,lcpKandidaten:poster,ereignisse:ev(3324)})],targets,[alt(5),alt(4),rep('x',[row('app/discover/',4,{lcp:1700,lcpKandidaten:kopf})])])[0].art,'lcp-verlauf','zu wenig Ereignis-Verlauf: Alarm');
+ const md=reportMarkdown({measuredAt:'x',commit:'',runs:3,historyRuns:3,rows:[],alarms:[],hinweise:hin});
+ assert.match(md,/## Keine Alarme/);assert.match(md,/## Hinweise \(1, kein Alarm\)/);
+});
