@@ -1,34 +1,42 @@
 {
  "schemaVersion": "geldfluss-1.0.0",
  "method": "geldfluss-m1",
- "generatedAt": "2026-12-15T05:02:23Z",
+ "generatedAt": "2026-12-16T05:02:17Z",
  "source": "SEC EDGAR XBRL (10-K, 20-F, 40-F, 10-Q): Rechenstruktur, Werte und Bezeichnungen der Berichte",
  "shardBy": "core/identity.js#shardKey",
  "rows": "rows/<shardKey>.json",
  "counts": {
-  "universe": 5297,
-  "withCik": 5284,
-  "withFlow": 3688,
-  "skipped": 1596,
-  "unchanged": 5042,
-  "rebuilt": 242,
+  "universe": 5290,
+  "withCik": 5278,
+  "withFlow": 3683,
+  "skipped": 1595,
+  "unchanged": 5033,
+  "rebuilt": 245,
   "errors": 0,
   "deferred": 0,
-  "requests": 5463,
-  "labelsWithoutGerman": 614
+  "requests": 5488,
+  "labelsWithoutGerman": 612
  },
  "validation": {
   "mode": "SEC-Frames",
-  "referenceValues": 83567,
+  "referenceValues": 83596,
   "tolerance": 0.02,
-  "removed": 1,
+  "removed": 2,
   "mismatches": {
-   "RFL": {
-    "end": "2026-07-31",
+   "FEIM": {
+    "end": "2024-04-30",
     "art": "Ergebnis",
-    "wert": -29635000,
+    "wert": 5594000,
     "sec": [
-     -27954000
+     5594
+    ]
+   },
+   "PMCB": {
+    "end": "2025-04-30",
+    "art": "Umsatz",
+    "wert": 41512561,
+    "sec": [
+     0
     ]
    }
   }
@@ -37,7 +45,7 @@
   "keine Jahreswerte nach US-GAAP (z. B. IFRS-Bericht)": 547,
   "Abgleich mit der SEC: Ergebnis weicht ab": 308,
   "Abgleich mit der SEC: Umsatz weicht ab": 253,
-  "kein Jahresbericht (10-K, 20-F, 40-F)": 228,
+  "kein Jahresbericht (10-K, 20-F, 40-F)": 227,
   "keine Jahreswerte (kein 10-K nach US-GAAP)": 115,
   "keine Berechnungsstruktur im Bericht": 78,
   "Einnahmenseite nur als Zwischensumme berichtet": 52,
@@ -2840,8 +2848,8 @@
   "DFSC": {
    "grund": "keine Jahreswerte nach US-GAAP (z. B. IFRS-Bericht)",
    "basis": {
-    "K0": "0001104659-25-124926",
-    "K2": "0001062993-24-001096"
+    "K0": "0001062993-26-006538",
+    "K2": "0001062993-24-021234"
    }
   },
   "DGAC": {
@@ -3658,7 +3666,7 @@
    "basis": {
     "K0": "0001185185-26-002997",
     "K2": "0001185185-24-000753",
-    "Q": "0001185185-26-003983"
+    "Q": "0001185185-26-006053"
    }
   },
   "FENG": {
@@ -7836,7 +7844,7 @@
    "basis": {
     "K0": "0001683168-26-005836",
     "K2": "0001683168-24-005575",
-    "Q": "0001683168-26-007106"
+    "Q": "0001683168-26-009537"
    }
   },
   "PMTR": {
@@ -8378,10 +8386,6 @@
     "K2": "0001281761-24-000010",
     "Q": "0001281761-26-000073"
    }
-  },
-  "RFAM": {
-   "grund": "kein Jahresbericht (10-K, 20-F, 40-F)",
-   "basis": {}
   },
   "RFIL": {
    "grund": "Abgleich mit der SEC: Ergebnis weicht ab",
@@ -10274,7 +10278,7 @@
    "basis": {
     "K0": "0001437749-26-024817",
     "K2": "0001437749-24-023534",
-    "Q": "0001437749-26-030292"
+    "Q": "0001437749-26-039825"
    }
   },
   "VANI": {
@@ -11230,6 +11234,7 @@
   "Flanges Member",
   "Foreign Currency Transaction Gain, before Tax",
   "Foreign currency exchange gain/(loss)",
+  "Foreign exchange (loss)",
   "Foreign exchange gain/(loss), net",
   "Franchise And Managed Revenues Member",
   "Franchise Stores And Wholesale Customers Member",
@@ -11251,7 +11256,6 @@
   "Gain From Derecognition Of Subsidiaries",
   "Gain Loss on Fair Value of Derivative",
   "Gain from disposal of financing receivables",
-  "Gain from disposal of property and equipment",
   "Gain on revaluation of financial asset",
   "Gains (loss) on foreign exchange",
   "Gains Loss On Sale Of Notes Receivable",
@@ -11459,7 +11463,6 @@
   "Products And Solutions Segment",
   "Professional Consultancy Services Member",
   "Professional Fee General And Administrative Expenses",
-  "Professional Fees Related To Listing And Acquisitions",
   "Professional Fees Sales And Marketing Expenses",
   "Professional Service Revenue",
   "Profit From Sale of Vessel",
@@ -11531,7 +11534,6 @@
   "Revenues From Related Parties Member",
   "Revenues From Third Parties Member",
   "Revenues Supply Chain Management And Others Member",
-  "Reversal of the allowance for the expected credit loss",
   "Robot Revenue",
   "Routing and Switching",
   "Royalty",
