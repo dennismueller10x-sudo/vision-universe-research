@@ -60,6 +60,8 @@ Wiederholen: Actions → Workflow → „Run workflow“ auf `main`. Für einen 
 - Läuft `intraday-pacemaker.yml`? Schlägt der Wächter (`pipeline-intraday.yml`, Teil `waechter`) an?
 - Nach Börsenschluss holt der Lauf um 21:35 UTC (`intraday-snapshots.yml`) den Schluss und das Universum.
 - Ist er gescheitert, holt ein manueller Lauf mit `scope=auto` nach. Das Siegel funktioniert seit 03.10. auch mit Bindestrich-Tickern.
+- Blockwechsel (16.12.2026): Ein Taktgeber-Block endet nach 5 h 45 min mitten in der Sitzung (Start 13:00, Ende ~18:47 UTC). Der Block stößt seinen Nachfolger am eigenen Ende selbst an (`run-pacemaker.mjs`, `Pacemaker.nachfolgerNoetig`); vorher wartete der Wechsel auf den nächsten Wecker-Takt, zwischen zwei Takt-Commits lagen 15,6 min (14.12., Wächter `taktAusgefallen`) bzw. 12,8 min (15.12.) statt 6.
+- Social Orchestrator 16:35 UTC rot mit `Rebasing (1/2)` und add/add in Tagesverläufen: ein Schritt hatte `main` im flachen Checkout erneut mit `--depth=1` geholt (zweite flache Wurzel). `push-with-retry.sh` vertieft seit 16.12.2026 in diesem Fall (`basis_verbinden`, Test PR19).
 
 ### Im Blick (Intraday) steht oder zeigt „Experimentell/EOD“ statt der Live-Auswahl
 

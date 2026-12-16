@@ -169,7 +169,21 @@
     return !(letzter && zahl(l.nowMs, Date.now()) - letzter < pause);
   }
 
+  /**
+   * Den Nachfolger selbst anstossen? (16.12.2026, Befund Waechter 14.12. 19:00 UTC)
+   * Ein Block endet nach 5 h 45 min mitten in der Sitzung (13:00 -> 18:47 UTC). Bisher weckte erst der naechste
+   * Fuenf-Minuten-Takt des Cloudflare-Weckers den Nachfolger; mit Checkout und erstem Abruf lagen zwischen dem
+   * letzten und dem naechsten Takt-Commit 15,6 min (14.12.) und 12,8 min (15.12.) statt 6. Der Block stoesst
+   * seinen Nachfolger jetzt am eigenen Ende an; der wartet in der Concurrency-Gruppe und startet, sobald dieser
+   * Lauf endet. Nur bei blockEnde waehrend offener Boerse - sonst weckt der Wecker wie bisher.
+   */
+  function nachfolgerNoetig(l) {
+    l = l || {};
+    return l.grund === "blockEnde" && l.marketState === "OPEN";
+  }
+
   var API = {
+    nachfolgerNoetig: nachfolgerNoetig,
     releaseNoetig: releaseNoetig,
     BLOCK_MAX_MS: BLOCK_MAX_MS,
     MAX_FEHLER_IN_FOLGE: MAX_FEHLER_IN_FOLGE,
