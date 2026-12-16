@@ -30,7 +30,10 @@
     "livePackageFiles": 100828
   },
   "trees": [
-    {"id": "technicalSignals", "prefix": "quant/data/product/technical-signals-v1/", "bytes": 372410342, "files": 6000, "domain": "technical", "why": "Scherben und Ausschnitte je Ticker (der Bau schreibt by-ticker/); die Seiten laden je Aktie eine Datei"},
+    {"id": "technicalSignals", "prefix": "quant/data/product/technical-signals-v1/", "bytes": 372410342, "files": 6000, "domain": "technical", "why": "Scherben und Ausschnitte je Ticker (der Bau schreibt by-ticker/); die Seiten laden je Aktie eine Datei"}
+  ],
+  "pilot": {"since": "2026-12-16", "decision": "Steuerung 16.12.2026: Pilot nur fuer technical-signals-v1 (by-ticker 365 MB komprimiert, groesster Posten des Pages-Artefakts). Erst nach Stufe 1 und 2 und Messung von Groesse und Ladezeit kommen weitere Kandidaten dazu.", "artifactBytesBefore": 1096403076},
+  "candidates": [
     {"id": "discoverStocks", "prefix": "discover/data/stocks/", "bytes": 330435070, "files": 5499, "domain": "discover", "why": "Aktienseite je Ticker; Listen und Suche lesen die Indizes, die im Paket bleiben"},
     {"id": "technicalIntelligenceV3", "prefix": "quant/data/technical-intelligence/v3/", "bytes": 112959211, "files": 645, "domain": "technicalIntelligenceV3", "why": "Scherben je Tickergruppe und Elliott-Ansichten"},
     {"id": "longSeries", "prefix": "quant/data/market/discover-series-long/", "bytes": 102146568, "files": 5765, "domain": "longSeries", "why": "Wochenreihe je Aktie, nur fuer lange Zeitraeume geladen"},

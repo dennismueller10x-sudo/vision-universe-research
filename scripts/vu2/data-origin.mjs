@@ -4,7 +4,7 @@
 // Die Daten bleiben im Repository und bei ihren Erzeugern. Umgezogen wird nur die AUSLIEFERUNG: der Release baut wie bisher,
 // dieses Werkzeug nimmt die Baeume aus dem FERTIGEN Paket (mit Ausschnitten je Ticker, Datenzweig und allem, was der Bau ableitet).
 //
-// Reihenfolge im Release (noch nicht in pages-release.yml verdrahtet, siehe RUNBOOK §14):
+// Reihenfolge im Release (verdrahtet in pages-release.yml seit 16.12.2026, wirkt nur mit enabled; RUNBOOK §14):
 //   1. publish  nach Bau, Datenzweig und Company Intelligence, VOR der Zugangssperre: laedt geaenderte Dateien in die Ablage, die
 //               nicht live ist, prueft sie, schreibt core/data-origin-pointer.json ins Paket und setzt den Umleiter in die Seiten.
 //   2. (Smoke, Browser-QA und Zugangssperre laufen wie bisher am vollstaendigen Paket.)
@@ -14,7 +14,7 @@
 //
 // Aufrufe (alle ohne Netz pruefbar ueber --objects=<Verzeichnis>, Dateisystem-Treiber):
 //   node scripts/vu2/data-origin.mjs plan    --site=<Paket> [--out=<Bericht>]
-//   node scripts/vu2/data-origin.mjs publish --site=<Paket> (--objects=<Verzeichnis> | --s3) --state=<Datei> [--dry-run] [--out=<Bericht>]
+//   node scripts/vu2/data-origin.mjs publish --site=<Paket> (--objects=<Verzeichnis> | --s3) --state=<Datei> [--live-pointer=<Datei>] [--dry-run] [--out=<Bericht>]
 //   node scripts/vu2/data-origin.mjs strip   --site=<Paket> --state=<Datei> [--out=<Bericht>]
 //   node scripts/vu2/data-origin.mjs confirm --site=<Paket> (--objects=<Verzeichnis> | --s3)
 //   --registry=<Datei> liest eine andere Registry (Probelauf mit eingeschaltetem Schalter, ohne die eingecheckte zu aendern).
@@ -124,14 +124,18 @@ export function pointerFor(reg, {slot, generation, files, bytes, sourceCommit = 
 }
 
 /** Hochladen, pruefen, Zeiger schreiben, Umleiter setzen. Schalter aus: {status:'DISABLED'}, nichts wird gelesen oder geschrieben. */
-export async function publish({site, driver, registry = REGISTRY, dryRun = false, verifySample = 200, concurrency = 16, sourceCommit = null}) {
+export async function publish({site, driver, registry = REGISTRY, dryRun = false, verifySample = 200, concurrency = 16, sourceCommit = null, livePointer = null}) {
   if (registry.enabled !== true) return {status: 'DISABLED'};
   const errors = validateRegistry(registry);
   if (errors.length) throw Error('DATA_ORIGIN_REGISTRY_INVALID:' + errors.join(','));
   if (existsSync(join(site, '__research'))) throw Error('DATA_ORIGIN_AFTER_ACCESS_GATE');
   const files = collect(site, registry);
   for (const t of registry.trees) if (!files.some((f) => f.tree === t.id)) throw Error('DATA_ORIGIN_TREE_EMPTY:' + t.id);
-  const live = await readJson(driver, registry.keyPrefix + 'live.json');
+  /* Welche Ablage ist live? Massgeblich ist, worauf die AUSGELIEFERTE Seite zeigt (livePointer, vom Workflow vor dem Bau von
+     research.visionuniverse.de geholt): scheiterte nach einem Deployment das confirm, stuende live.json noch auf der alten Ablage,
+     und der naechste Lauf ueberschriebe die Ablage, die offene Tabs gerade lesen (16.12.2026). live.json bleibt der Rueckfall. */
+  const deployed = livePointer && livePointer.schema === SCHEMA && livePointer.enabled === true && (livePointer.slot === 0 || livePointer.slot === 1) ? livePointer : null;
+  const live = deployed || await readJson(driver, registry.keyPrefix + 'live.json');
   const slot = live && (live.slot === 0 || live.slot === 1) ? 1 - live.slot : 0;
   const prefix = slotPrefix(registry, slot);
   const previous = await readJson(driver, prefix + 'manifest.json');
@@ -263,7 +267,9 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     if (registry.enabled !== true) report = {status: 'DISABLED'};
     else {
       if (!statePath && !flag('dry-run')) throw Error('STATE_REQUIRED');
-      const result = await publish({site, driver: driver(), registry, dryRun: flag('dry-run'), sourceCommit});
+      let livePointer = null;
+      try { if (arg('live-pointer')) livePointer = JSON.parse(readFileSync(arg('live-pointer'), 'utf8')); } catch { livePointer = null; }
+      const result = await publish({site, driver: driver(), registry, dryRun: flag('dry-run'), sourceCommit, livePointer});
       if (result.manifest) writeFileSync(statePath, JSON.stringify(result.manifest));
       const {manifest, ...rest} = result; report = rest;
     }
