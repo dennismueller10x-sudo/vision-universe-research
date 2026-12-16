@@ -3,7 +3,7 @@
  "method": "market-briefing-1.0.0",
  "kind": "CLOSE",
  "session": "2026-12-15",
- "generatedAt": "2026-12-16T02:21:43.232Z",
+ "generatedAt": "2026-12-16T02:52:08.130Z",
  "fresh": {
   "ok": true,
   "session": "2026-12-15",
@@ -14,8 +14,8 @@
    "id": "overview",
    "type": "MARKET",
    "kicker": "Wall Street am Dienstag",
-   "title": "Wall Street schließt im Minus",
-   "sub": null,
+   "title": "S&P 500 und Dow vertiefen die Korrektur",
+   "sub": "Am Dienstag fielen der Dow Jones um 1,6 % und der S&P 500 um 1,3 %. Beide schlossen unter ihren Tiefs vom 20. November. Anleihen gewinnen dagegen, und die Inflationserwartungen sinken auf den tiefsten Stand seit September 2024.",
    "stats": [
     {
      "label": "Nasdaq 100",
@@ -859,6 +859,45 @@
     }
    },
    "source": "Indizes über ETF-Proxies (QQQ, SPY) · Tagesverlauf in 5-Minuten-Schritten, verzögert"
+  },
+  {
+   "id": "third-1",
+   "type": "THIRD",
+   "kicker": "Korrektur",
+   "title": "Die Korrektur geht weiter",
+   "sub": "Der S&P 500 schloss bei 6.893 Punkten und liegt damit 11,8 % unter seinem Rekord vom 6. Oktober. Der Dow Jones liegt 12,2 % unter seinem Hoch vom August. Beide fielen unter ihre Tiefs vom 20. November, nur der Nasdaq 100 hält sich noch darüber.",
+   "columns": null,
+   "bars": null,
+   "quote": null,
+   "stats": [
+    {
+     "label": "S&P 500 seit Rekord",
+     "value": -11.8,
+     "unit": "%",
+     "text": "−11,8 %",
+     "sub": "6.893 Punkte"
+    },
+    {
+     "label": "Dow Jones seit Hoch",
+     "value": -12.2,
+     "unit": "%",
+     "text": "−12,2 %",
+     "sub": "Hoch 5.8."
+    },
+    {
+     "label": "S&P 500 Dienstag",
+     "value": -1.27,
+     "unit": "%",
+     "sub": "Woche −4,9 %"
+    }
+   ],
+   "line": null,
+   "compare": null,
+   "speaker": null,
+   "lead": true,
+   "source": "X · @bespokeinvest, bestätigt über FRED und X · @charliebilello · 15.12.2026",
+   "url": "https://x.com/bespokeinvest/status/2132953877498474553",
+   "publisher": "X"
   },
   {
    "id": "indices",
@@ -2937,6 +2976,437 @@
    "source": "SEC EDGAR (Gewinn je Aktie, verwässert) · eigene Rechnung"
   },
   {
+   "id": "third-2",
+   "type": "THIRD",
+   "kicker": "Chartvergleich",
+   "title": "Anleihen schlagen Aktien",
+   "sub": "Seit dem Rekord des S&P 500 am 6. Oktober brachten US-Unternehmensanleihen 2,4 % Gesamtertrag, der S&P 500 verlor 10,7 % (bis Montag). Laut The Kobeissi Letter fällt das Verhältnis von Aktien zu langen Staatsanleihen so schnell wie seit April 2025 nicht mehr.",
+   "columns": null,
+   "bars": null,
+   "quote": null,
+   "stats": null,
+   "line": null,
+   "compare": {
+    "label": "Unternehmensanleihen und S&P 500 seit 6. Oktober",
+    "unit": "",
+    "rebase": true,
+    "digits": 1,
+    "series": [
+     {
+      "label": "Unternehmensanleihen",
+      "points": [
+       [
+        "2026-10-06",
+        100
+       ],
+       [
+        "2026-10-07",
+        100.02
+       ],
+       [
+        "2026-10-08",
+        100.32
+       ],
+       [
+        "2026-10-09",
+        100.25
+       ],
+       [
+        "2026-10-12",
+        100.29
+       ],
+       [
+        "2026-10-13",
+        100.38
+       ],
+       [
+        "2026-10-14",
+        100.53
+       ],
+       [
+        "2026-10-15",
+        101.09
+       ],
+       [
+        "2026-10-16",
+        101.1
+       ],
+       [
+        "2026-10-19",
+        100.71
+       ],
+       [
+        "2026-10-20",
+        100.9
+       ],
+       [
+        "2026-10-21",
+        100.9
+       ],
+       [
+        "2026-10-22",
+        101.68
+       ],
+       [
+        "2026-10-23",
+        101.38
+       ],
+       [
+        "2026-10-26",
+        101.56
+       ],
+       [
+        "2026-10-27",
+        101.68
+       ],
+       [
+        "2026-10-28",
+        101.55
+       ],
+       [
+        "2026-10-29",
+        101.71
+       ],
+       [
+        "2026-10-30",
+        101.85
+       ],
+       [
+        "2026-11-02",
+        101.9
+       ],
+       [
+        "2026-11-03",
+        101.67
+       ],
+       [
+        "2026-11-04",
+        102.25
+       ],
+       [
+        "2026-11-05",
+        102.38
+       ],
+       [
+        "2026-11-06",
+        102.28
+       ],
+       [
+        "2026-11-09",
+        102.43
+       ],
+       [
+        "2026-11-10",
+        101.76
+       ],
+       [
+        "2026-11-11",
+        101.78
+       ],
+       [
+        "2026-11-12",
+        101.13
+       ],
+       [
+        "2026-11-13",
+        100.98
+       ],
+       [
+        "2026-11-16",
+        101.04
+       ],
+       [
+        "2026-11-17",
+        101.05
+       ],
+       [
+        "2026-11-18",
+        101.28
+       ],
+       [
+        "2026-11-19",
+        101.34
+       ],
+       [
+        "2026-11-20",
+        101.76
+       ],
+       [
+        "2026-11-23",
+        101.91
+       ],
+       [
+        "2026-11-24",
+        101.78
+       ],
+       [
+        "2026-11-25",
+        102.09
+       ],
+       [
+        "2026-11-26",
+        102.1
+       ],
+       [
+        "2026-11-27",
+        101.81
+       ],
+       [
+        "2026-11-30",
+        101.95
+       ],
+       [
+        "2026-12-01",
+        101.31
+       ],
+       [
+        "2026-12-02",
+        101.31
+       ],
+       [
+        "2026-12-03",
+        101.4
+       ],
+       [
+        "2026-12-04",
+        101.72
+       ],
+       [
+        "2026-12-07",
+        101.73
+       ],
+       [
+        "2026-12-08",
+        101.68
+       ],
+       [
+        "2026-12-09",
+        101.99
+       ],
+       [
+        "2026-12-10",
+        102.15
+       ],
+       [
+        "2026-12-11",
+        102.16
+       ],
+       [
+        "2026-12-14",
+        102.37
+       ]
+      ]
+     },
+     {
+      "label": "S&P 500",
+      "points": [
+       [
+        "2026-10-06",
+        100
+       ],
+       [
+        "2026-10-07",
+        99.78
+       ],
+       [
+        "2026-10-08",
+        99.31
+       ],
+       [
+        "2026-10-09",
+        99.91
+       ],
+       [
+        "2026-10-12",
+        99.85
+       ],
+       [
+        "2026-10-13",
+        99.83
+       ],
+       [
+        "2026-10-14",
+        98.72
+       ],
+       [
+        "2026-10-15",
+        99.04
+       ],
+       [
+        "2026-10-16",
+        97.96
+       ],
+       [
+        "2026-10-19",
+        98.36
+       ],
+       [
+        "2026-10-20",
+        98.64
+       ],
+       [
+        "2026-10-21",
+        99.21
+       ],
+       [
+        "2026-10-22",
+        98.01
+       ],
+       [
+        "2026-10-23",
+        97.5
+       ],
+       [
+        "2026-10-26",
+        98.18
+       ],
+       [
+        "2026-10-27",
+        98.77
+       ],
+       [
+        "2026-10-28",
+        99.04
+       ],
+       [
+        "2026-10-29",
+        98.74
+       ],
+       [
+        "2026-10-30",
+        96.95
+       ],
+       [
+        "2026-11-02",
+        96.45
+       ],
+       [
+        "2026-11-03",
+        96.8
+       ],
+       [
+        "2026-11-04",
+        98.33
+       ],
+       [
+        "2026-11-05",
+        94.05
+       ],
+       [
+        "2026-11-06",
+        94.35
+       ],
+       [
+        "2026-11-09",
+        96.56
+       ],
+       [
+        "2026-11-10",
+        96.19
+       ],
+       [
+        "2026-11-11",
+        97.45
+       ],
+       [
+        "2026-11-12",
+        97.1
+       ],
+       [
+        "2026-11-13",
+        96.71
+       ],
+       [
+        "2026-11-16",
+        94.85
+       ],
+       [
+        "2026-11-17",
+        93.88
+       ],
+       [
+        "2026-11-18",
+        93.67
+       ],
+       [
+        "2026-11-19",
+        91.78
+       ],
+       [
+        "2026-11-20",
+        88.38
+       ],
+       [
+        "2026-11-23",
+        92.56
+       ],
+       [
+        "2026-11-24",
+        92.1
+       ],
+       [
+        "2026-11-25",
+        91.86
+       ],
+       [
+        "2026-11-27",
+        93.33
+       ],
+       [
+        "2026-11-30",
+        93.94
+       ],
+       [
+        "2026-12-01",
+        94.7
+       ],
+       [
+        "2026-12-02",
+        94.66
+       ],
+       [
+        "2026-12-03",
+        94.72
+       ],
+       [
+        "2026-12-04",
+        93.33
+       ],
+       [
+        "2026-12-07",
+        92.37
+       ],
+       [
+        "2026-12-08",
+        92.81
+       ],
+       [
+        "2026-12-09",
+        92.83
+       ],
+       [
+        "2026-12-10",
+        90.12
+       ],
+       [
+        "2026-12-11",
+        90.37
+       ],
+       [
+        "2026-12-14",
+        89.33
+       ]
+      ]
+     }
+    ]
+   },
+   "speaker": null,
+   "lead": false,
+   "source": "FRED (ICE BofA, S&P), Anstoß über X · @KobeissiLetter · 15.12.2026",
+   "url": "https://x.com/KobeissiLetter/status/2132979027774189984",
+   "publisher": "FRED"
+  },
+  {
    "id": "breadth",
    "type": "OWN",
    "kicker": "Marktbreite",
@@ -3125,6 +3595,234 @@
    "source": "Vision Universe Marktbreite · US-Aktienuniversum · Tagesschluss"
   },
   {
+   "id": "third-3",
+   "type": "THIRD",
+   "kicker": "Inflationserwartung",
+   "title": "Markt erwartet weniger Inflation",
+   "sub": "Die am Anleihemarkt abgelesene Inflationserwartung für fünf Jahre fiel auf 2,03 %, den tiefsten Stand seit September 2024. Charlie Bilello sieht darin einen Gewinn an Glaubwürdigkeit für die Fed nach ihren Zinserhöhungen.",
+   "columns": null,
+   "bars": null,
+   "quote": null,
+   "stats": null,
+   "line": {
+    "label": "Inflationserwartung 5 Jahre, %",
+    "unit": "%",
+    "digits": 2,
+    "points": [
+     [
+      "2026-01-02",
+      2.28
+     ],
+     [
+      "2026-01-09",
+      2.32
+     ],
+     [
+      "2026-01-16",
+      2.39
+     ],
+     [
+      "2026-01-23",
+      2.46
+     ],
+     [
+      "2026-01-30",
+      2.53
+     ],
+     [
+      "2026-02-06",
+      2.5
+     ],
+     [
+      "2026-02-13",
+      2.42
+     ],
+     [
+      "2026-02-20",
+      2.43
+     ],
+     [
+      "2026-02-27",
+      2.4
+     ],
+     [
+      "2026-03-06",
+      2.56
+     ],
+     [
+      "2026-03-13",
+      2.61
+     ],
+     [
+      "2026-03-20",
+      2.63
+     ],
+     [
+      "2026-03-27",
+      2.56
+     ],
+     [
+      "2026-04-03",
+      2.61
+     ],
+     [
+      "2026-04-10",
+      2.58
+     ],
+     [
+      "2026-04-17",
+      2.56
+     ],
+     [
+      "2026-04-24",
+      2.61
+     ],
+     [
+      "2026-05-01",
+      2.69
+     ],
+     [
+      "2026-05-08",
+      2.62
+     ],
+     [
+      "2026-05-15",
+      2.7
+     ],
+     [
+      "2026-05-22",
+      2.54
+     ],
+     [
+      "2026-05-29",
+      2.52
+     ],
+     [
+      "2026-06-05",
+      2.48
+     ],
+     [
+      "2026-06-12",
+      2.39
+     ],
+     [
+      "2026-06-18",
+      2.27
+     ],
+     [
+      "2026-06-26",
+      2.21
+     ],
+     [
+      "2026-07-02",
+      2.24
+     ],
+     [
+      "2026-07-10",
+      2.28
+     ],
+     [
+      "2026-07-17",
+      2.27
+     ],
+     [
+      "2026-07-24",
+      2.24
+     ],
+     [
+      "2026-07-31",
+      2.26
+     ],
+     [
+      "2026-08-07",
+      2.22
+     ],
+     [
+      "2026-08-14",
+      2.24
+     ],
+     [
+      "2026-08-21",
+      2.34
+     ],
+     [
+      "2026-08-28",
+      2.3
+     ],
+     [
+      "2026-09-04",
+      2.37
+     ],
+     [
+      "2026-09-11",
+      2.4
+     ],
+     [
+      "2026-09-18",
+      2.31
+     ],
+     [
+      "2026-09-25",
+      2.34
+     ],
+     [
+      "2026-10-02",
+      2.37
+     ],
+     [
+      "2026-10-09",
+      2.34
+     ],
+     [
+      "2026-10-16",
+      2.37
+     ],
+     [
+      "2026-10-23",
+      2.48
+     ],
+     [
+      "2026-10-30",
+      2.46
+     ],
+     [
+      "2026-11-06",
+      2.29
+     ],
+     [
+      "2026-11-13",
+      2.3
+     ],
+     [
+      "2026-11-20",
+      2.18
+     ],
+     [
+      "2026-11-27",
+      2.16
+     ],
+     [
+      "2026-12-04",
+      2.12
+     ],
+     [
+      "2026-12-11",
+      2.09
+     ],
+     [
+      "2026-12-15",
+      2.03
+     ]
+    ]
+   },
+   "compare": null,
+   "speaker": null,
+   "lead": false,
+   "source": "FRED (US-Finanzministerium), Anstoß über X · @charliebilello · 15.12.2026",
+   "url": "https://x.com/charliebilello/status/2132854429250400339",
+   "publisher": "FRED"
+  },
+  {
    "id": "rates",
    "type": "MARKET",
    "kicker": "Zinsen und Sachwerte",
@@ -3242,6 +3940,42 @@
    "source": "Liquide US-Aktien (≥ 20 Mio. USD Umsatz, ≥ 5 USD) · Tagesschluss"
   },
   {
+   "id": "third-4",
+   "type": "THIRD",
+   "kicker": "Stimme",
+   "title": "„Ein Dreijahreshoch“",
+   "sub": "Nick Timiraos, Fed-Reporter des Wall Street Journal, nach den Erzeuger- und Verbraucherpreisen.",
+   "columns": null,
+   "bars": null,
+   "quote": "Nach CPI und PPI erwarten die meisten Prognostiker einen weiteren Monat, in dem die Kerninflation nach PCE nahe 3 % liegt. Ein Anstieg um 0,24 % im November würde die Jahresrate auf 3,4 % treiben, ein Dreijahreshoch.",
+   "stats": null,
+   "line": null,
+   "compare": null,
+   "speaker": "Nick Timiraos, Wall Street Journal (übersetzt)",
+   "lead": false,
+   "source": "X · @NickTimiraos · 15.12.2026",
+   "url": "https://x.com/NickTimiraos/status/2132977514209263928",
+   "publisher": "X"
+  },
+  {
+   "id": "third-5",
+   "type": "THIRD",
+   "kicker": "Hedgefonds",
+   "title": "Goldman: Hedgefonds verkaufen leicht",
+   "sub": "Laut dem Prime-Brokerage-Team von Goldman Sachs haben Hedgefonds US-Aktien in der vergangenen Woche leicht netto verkauft. Treiber waren Leerverkäufe in Index- und Makroprodukten, bei Einzelaktien hielten sich Käufe und Verkäufe die Waage.",
+   "columns": null,
+   "bars": null,
+   "quote": null,
+   "stats": null,
+   "line": null,
+   "compare": null,
+   "speaker": null,
+   "lead": false,
+   "source": "Goldman Sachs Prime Book, via X · @dailychartbook · 15.12.2026",
+   "url": "https://x.com/dailychartbook/status/2132960819805900800",
+   "publisher": "Goldman Sachs"
+  },
+  {
    "id": "picture",
    "type": "OWN",
    "kicker": "Unser Marktbild",
@@ -3290,6 +4024,77 @@
    ],
    "note": "Das Marktbild beschreibt den beobachteten Zustand aus festen Regeln. Es ist keine Prognose und keine Anlageberatung.",
    "source": "Vision Universe Market Pulse · Tagesschluss"
+  },
+  {
+   "id": "agenda",
+   "type": "AGENDA",
+   "kicker": "Ausblick",
+   "title": "Die nächsten Tage",
+   "sub": null,
+   "agenda": {
+    "days": [
+     {
+      "date": "2026-12-17",
+      "weekday": "Donnerstag",
+      "items": [
+       {
+        "kind": "notenbank",
+        "kindLabel": "Notenbank",
+        "label": "Zinsentscheid Bank of England",
+        "time": "13:00 Uhr",
+        "sub": null,
+        "source": "Bank of England",
+        "url": "https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates"
+       },
+       {
+        "kind": "notenbank",
+        "kindLabel": "Notenbank",
+        "label": "Zinsentscheid EZB",
+        "time": "14:15 Uhr",
+        "sub": null,
+        "source": "EZB",
+        "url": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html"
+       }
+      ]
+     },
+     {
+      "date": "2026-12-18",
+      "weekday": "Freitag",
+      "items": [
+       {
+        "kind": "notenbank",
+        "kindLabel": "Notenbank",
+        "label": "Zinsentscheid Bank of Japan",
+        "time": null,
+        "sub": null,
+        "source": "Bank of Japan",
+        "url": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm"
+       }
+      ]
+     }
+    ],
+    "counts": {
+     "notenbank": 3
+    }
+   },
+   "source": "Termine laut Bank of England, EZB, Bank of Japan",
+   "sources": [
+    {
+     "label": "Zinsentscheid Bank of England",
+     "source": "Bank of England",
+     "url": "https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates"
+    },
+    {
+     "label": "Zinsentscheid EZB",
+     "source": "EZB",
+     "url": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html"
+    },
+    {
+     "label": "Zinsentscheid Bank of Japan",
+     "source": "Bank of Japan",
+     "url": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm"
+    }
+   ]
   }
  ],
  "dropped": [],
@@ -3309,14 +4114,16 @@
  "counts": {
   "MARKET": 5,
   "OWN": 4,
-  "THIRD": 0,
-  "AGENDA": 0
+  "THIRD": 5,
+  "AGENDA": 1
  },
  "summary": [
   "Am Dienstag, 15. Dezember 2026 verloren der Nasdaq 100 0,8 %, der S&P 500 1,3 % und der Dow Jones 1,6 %.",
+  "Die Korrektur geht weiter (X).",
   "Größte Bewegung unter den Schwergewichten: NVDA −3,6 %.",
   "69 % von 5.033 US-Aktien schlossen im Minus; 37 neuen 52-Wochen-Tiefs standen 4 Hochs gegenüber.",
   "Größter Tagesverlust im S&P 500 seit Dezember 2026.",
-  "Die Rendite zehnjähriger US-Staatsanleihen fiel um 2 Basispunkte auf 4,84 %."
+  "Die Rendite zehnjähriger US-Staatsanleihen fiel um 2 Basispunkte auf 4,84 %.",
+  "Als Nächstes: Donnerstag Zinsentscheid Bank of England; Freitag Zinsentscheid Bank of Japan."
  ]
 }
