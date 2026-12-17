@@ -54,6 +54,6 @@ test('CR-2 Konto-ID aus dem Secret oder dem Endpunkt; ohne Token keine Anfrage; 
   const wf = readFileSync(new URL('../../.github/workflows/maintenance.yml', import.meta.url), 'utf8');
   const job = wf.slice(wf.indexOf('\n  cloudflare-r2-rechte:'), wf.indexOf('\n  # --- tiingo-scale'));
   assert.match(job, /permissions: \{contents: read\}/);
-  assert.doesNotMatch(job, /VU_HISTORY_S3/, 'lizenzierte Rohdaten-Ablage bleibt unberuehrt');
+  assert.doesNotMatch(job, /VU_HISTORY_S3_(BUCKET|ACCESS_KEY_ID|SECRET_ACCESS_KEY|REGION)/, 'lizenzierte Rohdaten-Ablage bleibt unberuehrt: nur der Endpunkt-Host fuer die Konto-ID');
   assert.match(wf, /cloudflare_r2_rechte: \$\{\{ steps\.wahl\.outputs\.cloudflare_r2_rechte \}\}/, 'Ausgang der Auswahl');
 });

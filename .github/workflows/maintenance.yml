@@ -262,6 +262,8 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          # Nur der Host des Endpunkts traegt die Konto-ID (wie deploy.yml); keine Schluessel, kein Zugriff auf diesen Bucket.
+          VU_HISTORY_S3_ENDPOINT: ${{ secrets.VU_HISTORY_S3_ENDPOINT }}
         run: node scripts/core/cloudflare-r2-rechte.mjs --out="$RUNNER_TEMP/cloudflare-r2-rechte.json"
       - uses: actions/upload-artifact@v4
         if: always()
