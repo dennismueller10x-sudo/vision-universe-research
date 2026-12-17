@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "SSYS",
-  "stand": "2026-12-10",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Druckt Bauteile für Flugzeuge statt *Papier*.",
   "satz": "Ein Hersteller von 3D-Druckern für Kunststoff, der Maschinen, Druckmaterial und Service an Industrie, Medizin und Schulen verkauft.",
@@ -19,7 +19,7 @@
   },
   "staerken": [
     { "icon": "wallet", "titel": "Keine Schulden", "kurz": "130,7 Mio. $ Cash, 80,0 Mio. $ Einlagen.", "text": "Ende September 2026 hatte Stratasys 130,7 Mio. $ Barmittel und 80,0 Mio. $ kurzfristige Bankeinlagen und laut Mitteilung keine Schulden." },
-    { "icon": "loop", "titel": "Wiederkehrendes Geschäft", "kurz": "Material und Service laufen mit.", "text": "Wer einen Drucker hat, kauft Material und Wartung nach. Allein der Service brachte 2025 170,8 Mio. $ von 551,1 Mio. $ Umsatz." },
+    { "icon": "loop", "titel": "Wiederkehrendes Geschäft", "kurz": "Material und Service laufen mit.", "text": "Laut Jahresbericht sollen Material und Service wiederkehrende Einnahmen aus den installierten Druckern bringen. Allein der Service brachte 2025 170,8 Mio. $ von 551,1 Mio. $ Umsatz." },
     { "icon": "globe", "titel": "Viele Branchen", "kurz": "Luftfahrt bis Zahnmedizin.", "text": "Kunden kommen aus Luft- und Raumfahrt, Auto, Konsumgütern, Medizin, Mode und Bildung. Ein schwacher Bereich trifft nicht alles." }
   ],
   "risiken": [
@@ -33,9 +33,37 @@
     "richtig": 0,
     "text": "Drucker und Material brachten 380,3 Mio. $, Service 170,8 Mio. $ von 551,1 Mio. $."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Industrie, Medizin und Schulen zahlen für Drucker, später für Material und Wartung." },
+      { "icon": "factory", "titel": "Wofür", "text": "3D-Drucker für Kunststoff, dazu Druckmaterial, Service und Fertigung von Bauteilen." },
+      { "icon": "pct", "titel": "Wie das Geld fließt", "text": "2025: Drucker und Material 380,3 Mio. $, Service und Fertigung im Auftrag 170,8 Mio. $." }
+    ],
+    "beleg": [3]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Der Jahresbericht nennt einen intensiven Wettbewerb, bei dem Anwender je nach Einsatz die Technik wählen; Stratasys schrieb 2025 einen Nettoverlust von 104,3 Mio. $.",
+    "vergleich": [
+      { "name": "3D Systems", "text": "Im Jahresbericht als Wettbewerber im 3D-Druck genannt." },
+      { "name": "HP", "text": "Im Jahresbericht als Wettbewerber im 3D-Druck genannt." },
+      { "name": "Formlabs", "text": "Im Jahresbericht als Wettbewerber im 3D-Druck genannt." }
+    ],
+    "worauf": [
+      { "icon": "plane", "titel": "Luft- und Raumfahrt", "text": "Der größte Bereich wuchs im 3. Quartal 2026 um mehr als 35 %; große Aufträge dauern länger." },
+      { "icon": "loop", "titel": "Material und Service", "text": "Der Service brachte 2025 170,8 Mio. $ von 551,1 Mio. $ Umsatz; Fremdanbieter von Material wären ein Risiko." },
+      { "icon": "wallet", "titel": "Bargeld, keine Schulden", "text": "Ende September 2026: 210,7 Mio. $ Barmittel und kurzfristige Einlagen, keine Schulden." }
+    ],
+    "beleg": [3, 0]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-12", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 142,6 Mio. $ (plus 4,1 %), Nettoverlust 10,2 Mio. $; Jahresprognose auf 556 bis 561 Mio. $ gesenkt.", "beleg": [0] }
+  ],
   "belege": [
     { "titel": "Stratasys Ltd.: Ergebnisse drittes Quartal 2026 (Form 6-K, Anlage 99.1, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1517396/000162828026073109/prq3-266xk.htm", "abgerufen": "2026-12-10" },
     { "titel": "Stratasys: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Investor Relations)", "url": "https://investors.stratasys.com/news-events/press-releases/detail/975/stratasys-releases-fourth-quarter-and-full-year-2025/", "abgerufen": "2026-12-06" },
-    { "titel": "Stratasys Ltd.: Form 6-K mit Jahresergebnis 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1517396/000162828026014999/prq4-256xk.htm", "abgerufen": "2026-12-06" }
+    { "titel": "Stratasys Ltd.: Form 6-K mit Jahresergebnis 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1517396/000162828026014999/prq4-256xk.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Stratasys Ltd.: Jahresbericht 2025 (Form 20-F, Item 4 Competition und Item 5)", "url": "https://www.sec.gov/Archives/edgar/data/1517396/000162828026015079/ssys-20251231.htm", "abgerufen": "2026-12-17" }
   ]
 }

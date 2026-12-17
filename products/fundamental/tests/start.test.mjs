@@ -49,3 +49,30 @@ test('Start: Aktien-Elemente öffnen die Vorschau, Höchste Margen ist die beste
   assert.match(CSS, /\.fp \.fp-race-b\{[^}]*height:30px[^}]*border-radius:9px/, 'Spur 30 px wie im Prototyp');
   assert.match(CSS, /\.fp \.fp-tab::after\{content:"";position:absolute;inset:-4px 0\}/, 'Reiter: 44 px Tippfläche');
 });
+
+/* Ladezeit (17.12.2026): Fundamental liest einen Spaltenauszug des Screener-Universums (~0,5 statt ~1,4 MB uebers Netz). */
+test('Spaltenauszug: jede Spalte, die der Fundamental-Code nennt, steht in UNIVERSE_COLUMNS; Auszug zuerst, volles Universum als Rueckfall', async () => {
+  const { createRequire } = await import('node:module');
+  const { readdirSync } = await import('node:fs');
+  const { universeSubset, COLUMNS } = await import('../../screener/producer/build-universe.mjs');
+  const C = createRequire(import.meta.url)('../../../fundamental/engine/catalog.js');
+  const root = new URL('../../../', import.meta.url);
+  // Alle Spaltennamen des Erzeugers (Liste COLUMNS) gegen die Bezeichner im Fundamental-Code und in den Checklisten
+  const producer = readFileSync(new URL('products/screener/producer/build-universe.mjs', root), 'utf8');
+  const all = COLUMNS.map((c) => (typeof c === 'string' ? c : c.key || c.id || c[0]));
+  assert.ok(all.length > 100 && all.every((c) => typeof c === 'string'));
+  const code = ['fundamental/app.js', ...readdirSync(new URL('fundamental/engine/', root)).map((f) => 'fundamental/engine/' + f), 'screener/engine/checklists.js']
+    .map((f) => readFileSync(new URL(f, root), 'utf8').replace(/UNIVERSE_COLUMNS = \[[^\]]*\]/, '')).join('\n');
+  const tokens = new Set(code.match(/[A-Za-z_][A-Za-z0-9_]*/g));
+  for (const c of all) if (tokens.has(c)) assert.ok(C.UNIVERSE_COLUMNS.includes(c), `Spalte ${c} wird im Fundamental-Code genannt, fehlt aber in UNIVERSE_COLUMNS`);
+  for (const c of ['s', 'n', 'vq', 'mcap', 'netMargin', 'sic2']) assert.ok(C.UNIVERSE_COLUMNS.includes(c), c);
+  // Auszug: gleiche Zeilen und Metadaten, nur die genannten Spalten
+  const art = { schema: 'vu-screener-universe-1.0.0', asOf: '2026-12-16', count: 2, columns: ['s', 'n', 'mcap', 'rsi14'], cols: { s: ['A', 'B'], n: ['Alpha', 'Beta'], mcap: [1, 2], rsi14: [50, 60] } };
+  const sub = universeSubset(art, C.UNIVERSE_COLUMNS, 'fundamental');
+  assert.deepEqual(sub.columns, ['s', 'n', 'mcap']);
+  assert.deepEqual(sub.cols, { s: ['A', 'B'], n: ['Alpha', 'Beta'], mcap: [1, 2] });
+  assert.equal(sub.asOf, art.asOf); assert.equal(sub.subset, 'fundamental');
+  assert.deepEqual(C.universe(sub).get('B'), { i: 1, s: 'B', n: 'Beta', mcap: 2 });
+  assert.match(APP, /fetchJson\(C\.UNIVERSE_SLIM_PATH\)\.then\(parse\)\.catch\(function \(\) \{ return fetchJson\(C\.UNIVERSE_PATH\)/);
+  assert.match(producer, /universe-' \+ UNIVERSE \+ '\.fundamental\.json'/);
+});

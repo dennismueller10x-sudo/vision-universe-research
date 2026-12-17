@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "ESQ",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Eine Bank, deren wichtigste Kunden *Anwaltskanzleien* sind.",
   "satz": "Eine Bank aus Jericho (New York), die vor allem Kanzleien und Klagen finanziert und für kleine Händler Kartenzahlungen abwickelt. Seit August 2026 gehört Signature dazu.",
@@ -45,6 +45,25 @@
     { "titel": "Esquire Financial: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1531031/000110465926005642/esq-20260122xex99d1.htm", "abgerufen": "2026-12-06" },
     { "titel": "Esquire Financial: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1531031/000110465926027706/esq-20251231x10k.htm", "abgerufen": "2026-12-06" },
     { "titel": "Esquire Financial: Ergebnisse drittes Quartal 2026 (8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1531031/000110465926118993/esq-ex99d1.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Esquire Financial: Abschluss der Übernahme von Signature Bancorporation (8-K/A)", "url": "https://www.sec.gov/Archives/edgar/data/1531031/000110465926115958/tm2627509d1_8ka.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Esquire Financial: Abschluss der Übernahme von Signature Bancorporation (8-K/A)", "url": "https://www.sec.gov/Archives/edgar/data/1531031/000110465926115958/tm2627509d1_8ka.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Esquire Financial: Form 8-K, Item 2.01 (Abschluss Signature-Fusion, 03.08.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1531031/000110465926089537/tm2621793d1_8k.htm", "abgerufen": "2026-12-17" }
+  ],
+  "geschaeft": {
+    "schritte": [
+      { "icon": "scale", "titel": "Wer zahlt", "text": "Kanzleien in 33 Staaten als Kreditnehmer; dazu kleine Händler über Zahlungsfirmen." },
+      { "icon": "bank", "titel": "Wofür", "text": "Kredite, Konten und Treuhandkonten für Vergleichsgelder, Abwicklung von Kartenzahlungen." },
+      { "icon": "wallet", "titel": "Wie das Geld fließt", "text": "Zinsen auf Kredite abzüglich Einlagenzinsen; dazu Gebühren, 17 % der Erträge 2025." }
+    ],
+    "beleg": [1]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["kosten"],
+    "satz": "Kanzleien parken Vergleichsgelder bei Esquire; das hält die Einlagenzinsen bei 0,99 % und erlaubt laut 10-K günstigere Kredite als Nicht-Banken.",
+    "beleg": [1, 0]
+  },
+  "zuletzt": [
+    { "datum": "2026-10-27", "art": "ergebnis", "text": "Drittes Quartal 2026: Erträge 61,4 Mio. $ nach 37,6 Mio. $ im Vorjahresquartal, Nettogewinn 17,5 Mio. $.", "beleg": [2] },
+    { "datum": "2026-08-03", "art": "uebernahme", "text": "Zum 1. August 2026 abgeschlossen: Fusion mit Signature Bancorporation (Chicago), Übernahmepreis 466,1 Mio. $.", "beleg": [4, 2] }
   ]
 }

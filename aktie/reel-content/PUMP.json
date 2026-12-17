@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "PUMP",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "hook": "Der Fracking-Dienstleister, der nebenbei *Strom* verkauft.",
   "satz": "Pumpt mit großen Flotten Wasser und Sand unter Hochdruck in Öl- und Gasbohrungen im Perm-Becken und baut daneben Kraftwerke für Förderfirmen.",
   "karte": "Fracking-Dienste mit Stromsparte",
@@ -42,11 +42,37 @@
     "richtig": 1,
     "text": "Rund 510 MW waren laut Firma vertraglich gebunden, Anfang 2026 waren es rund 240 MW."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Öl- und Gasförderer im Perm-Becken; die fünf größten Kunden: 68,2 % des Umsatzes 2025."},
+      {"icon": "drop", "titel": "Wofür", "text": "Fracking, Kabel- und Zementdienste für neue Bohrungen; dazu Strom aus mobilen Kraftwerken."},
+      {"icon": "wallet", "titel": "Wie das Geld fließt", "text": "Festpreis je abgeschlossener Bohrstufe; beim Strom Preis je Einheit oder Mindestmenge je Zeitraum."}
+    ],
+    "beleg": [4, 5]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Laut Jahresbericht ist der Preis für Förderfirmen ein Schlüsselfaktor bei der Wahl des Dienstleisters; 2025 blieben 6,35 Mio. $ Betriebsgewinn bei 1.269,2 Mio. $ Umsatz.",
+    "worauf": [
+      {"icon": "dollar", "titel": "Preis der Dienste", "text": "Laut Jahresbericht zählt der Preis für Förderfirmen zu den wichtigsten Auswahlkriterien."},
+      {"icon": "users", "titel": "Große Einzelkunden", "text": "Top-5-Kunden: 68,2 % des Umsatzes 2025. ExxonMobil: drittes Quartal 2026 ohne Umsatz, ein Jahr zuvor 79,4 Mio. $."},
+      {"icon": "down", "titel": "Bohrpläne der Förderer", "text": "Umsatz in neun Monaten 2026: 931,9 Mio. $ nach 979,5 Mio. $; er folgt den Bohrplänen der Kunden."}
+    ],
+    "beleg": [4, 5]
+  },
+  "zuletzt": [
+    {"datum": "2026-10-28", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 355,4 Mio. $ nach 293,9 Mio. $; Gewinn 13,0 Mio. $ nach 2,4 Mio. $ Verlust im Vorjahresquartal.", "beleg": [5]},
+    {"datum": "2026-12-04", "art": "chefwechsel", "text": "Olesya Chernega wird oberste Bilanzchefin (Chief Accounting Officer); die bisherige Amtsinhaberin ging Ende Oktober.", "beleg": [6]}
+  ],
   "belege": [
     { "titel": "ProPetro: Ergebnisse drittes Quartal 2026 (Pressemitteilung, 28.10.2026)", "url": "https://finviz.com/news/409854/propetro-reports-financial-results-for-the-third-quarter-of-2026", "abgerufen": "2026-12-09" },
     { "titel": "ProPetro: Wandelanleihe über 600 Mio. $ platziert (Pressemitteilung, Mai 2026)", "url": "https://ir.propetroservices.com/news-events/press-releases/detail/148", "abgerufen": "2026-12-09" },
     { "titel": "ProPetro: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Mitteilung mit Sparten-Tabelle, SEC 8-K)", "url": "https://ir.propetroservices.com/sec-filings/all-sec-filings/content/0001680247-26-000024/ex991bearningsreleasefou.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Business Wire: ProPetro Reports Financial Results for the Fourth Quarter and Full Year of 2025", "url": "https://www.businesswire.com/news/home/20260218769367/en", "abgerufen": "2026-12-06" }
+    { "titel": "Business Wire: ProPetro Reports Financial Results for the Fourth Quarter and Full Year of 2025", "url": "https://www.businesswire.com/news/home/20260218769367/en", "abgerufen": "2026-12-06" },
+    {"titel": "ProPetro: Jahresbericht 2025 (Form 10-K, Wettbewerb, Kunden, Leistungen)", "url": "https://www.sec.gov/Archives/edgar/data/1680247/000168024726000028/pump-20251231.htm", "abgerufen": "2026-12-17"},
+    {"titel": "ProPetro: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1680247/000168024726000126/pump-20260930.htm", "abgerufen": "2026-12-17"},
+    {"titel": "ProPetro: Form 8-K vom 04.12.2026 (neue Chief Accounting Officer, Item 5.02)", "url": "https://www.sec.gov/Archives/edgar/data/1680247/000168024726000130/pump-20261204.htm", "abgerufen": "2026-12-17"}
   ],
   "datenstand": "2026-09-30"
 }

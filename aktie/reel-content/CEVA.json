@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "CEVA",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Steckt in 2,1 Milliarden Geräten, ohne einen einzigen *Chip* zu bauen.",
   "satz": "Ceva entwirft Bausteine für Chips, etwa für Bluetooth, WLAN, Mobilfunk und KI, und verkauft Lizenzen dafür an Chiphersteller.",
@@ -33,11 +33,35 @@
     "richtig": 1,
     "text": "Ceva baut keine Chips, sondern lizenziert Baupläne. 2025 kamen 63,6 Mio. $ aus Lizenzen und 46,0 Mio. $ aus Gebühren je Chip."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "chip", "titel": "Wer zahlt", "text": "Chip- und Gerätehersteller, vor allem in Asien: China stand 2025 für 62 % des Umsatzes."},
+      {"icon": "antenna", "titel": "Wofür", "text": "Baupläne (IP) für Bluetooth, WLAN, Mobilfunk und KI, die in deren Chips eingebaut werden."},
+      {"icon": "wallet", "titel": "Wie das Geld fließt", "text": "Lizenzen und Leistungen (63,6 Mio. $ 2025), dazu Gebühr je ausgeliefertem Chip (46,0 Mio. $)."}
+    ],
+    "beleg": [5, 4]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Laut Jahresbericht lizenzieren sieben der zehn größten Mikrocontroller-Hersteller Ceva-Technik; sie steckt dann im Chip. Bruttomarge 2025: 87 %, bei operativem Verlust.",
+    "vergleich": [
+      {"name": "Arm, Cadence, Imagination", "text": "Laut Jahresbericht Anbieter von Prozessor-, DSP- und KI-Bauplänen, die mit Ceva konkurrieren."},
+      {"name": "NXP, STMicroelectronics", "text": "Laut Jahresbericht Kunden, die Ceva-Designs nutzen und teils eigene Kerne einsetzen."}
+    ],
+    "beleg": [5]
+  },
+  "zuletzt": [
+    {"datum": "2026-07-08", "art": "chefwechsel", "text": "Betriebschef Michael Boukaya tritt zurück; sein letzter Arbeitstag als Betriebschef war der 1. August 2026.", "beleg": [6]},
+    {"datum": "2026-11-09", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 29,1 Mio. $ (plus 2 %); in den ersten neun Monaten 85,1 Mio. $ (plus 9 %).", "beleg": [3, 4]}
+  ],
   "belege": [
     { "titel": "Ceva, Inc. Announces Fourth Quarter and Full Year 2025 Financial Results (Pressemitteilung)", "url": "https://finviz.com/news/312354/ceva-inc-announces-fourth-quarter-and-full-year-2025-financial-results", "abgerufen": "2026-12-06" },
     { "titel": "Ceva (CEVA) Q4 2025 Earnings Call Transcript (Motley Fool)", "url": "https://www.fool.com/earnings/call-transcripts/2026/02/17/ceva-ceva-q4-2025-earnings-call-transcript", "abgerufen": "2026-12-06" },
     { "titel": "Ceva, Inc. Announces Fourth Quarter and Full Year 2025 Financial Results (Seeking Alpha)", "url": "https://seekingalpha.com/pr/20400984", "abgerufen": "2026-12-06" },
     { "titel": "Ceva, Inc. Announces Third Quarter 2026 Financial Results (Pressemitteilung)", "url": "https://finviz.com/news/418869/ceva-inc-announces-third-quarter-2026-financial-results", "abgerufen": "2026-12-09" },
-    { "titel": "Ceva: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1173489/000143774926035891/ceva20260930_10q.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Ceva: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1173489/000143774926035891/ceva20260930_10q.htm", "abgerufen": "2026-12-09" },
+    {"titel": "Ceva: Jahresbericht 2025 (Form 10-K, Kunden, Wettbewerb, Patente)", "url": "https://www.sec.gov/Archives/edgar/data/1173489/000143774926006091/ceva20251231_10k.htm", "abgerufen": "2026-12-17"},
+    {"titel": "Ceva: Form 8-K vom 13.07.2026 (Rücktritt des Betriebschefs, Item 5.02)", "url": "https://www.sec.gov/Archives/edgar/data/1173489/000143774926023429/ceva20260712_8k.htm", "abgerufen": "2026-12-17"}
   ]
 }

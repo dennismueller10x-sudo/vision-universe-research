@@ -1,22 +1,43 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "LEU",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Ein Atombrennstoff-Lieferant mit Aufträgen bis ins Jahr *2040*.",
   "satz": "Ein US-Lieferant von angereichertem Uran für Kernkraftwerke, der in Piketon, Ohio, mit eigenen Zentrifugen höher angereichertes HALEU herstellt.",
   "karte": "Brennstoff für Kernkraftwerke",
   "bausteine": [
-    { "icon": "bolt", "name": "Kernbrennstoff" },
-    { "icon": "gear", "name": "Zentrifugen" },
-    { "icon": "building", "name": "Staatsaufträge" }
+    {
+      "icon": "bolt",
+      "name": "Kernbrennstoff"
+    },
+    {
+      "icon": "gear",
+      "name": "Zentrifugen"
+    },
+    {
+      "icon": "building",
+      "name": "Staatsaufträge"
+    }
   ],
   "segmente": {
     "gj": 2025,
     "einheit": "Mio. $",
     "items": [
-      { "name": "LEU (Brennstoff)", "icon": "bolt", "umsatz": 346.2, "gewinn": 111.5, "text": "Verkauf von Anreicherungsleistung und Uran an Kraftwerke. 346,2 Mio. $ Umsatz, 111,5 Mio. $ Bruttogewinn." },
-      { "name": "Technische Dienste", "icon": "gear", "umsatz": 102.5, "gewinn": 6.0, "text": "Vor allem HALEU-Produktion für das US-Energieministerium. 102,5 Mio. $ Umsatz, 6,0 Mio. $ Bruttogewinn." }
+      {
+        "name": "LEU (Brennstoff)",
+        "icon": "bolt",
+        "umsatz": 346.2,
+        "gewinn": 111.5,
+        "text": "Verkauf von Anreicherungsleistung und Uran an Kraftwerke. 346,2 Mio. $ Umsatz, 111,5 Mio. $ Bruttogewinn."
+      },
+      {
+        "name": "Technische Dienste",
+        "icon": "gear",
+        "umsatz": 102.5,
+        "gewinn": 6.0,
+        "text": "Vor allem HALEU-Produktion für das US-Energieministerium. 102,5 Mio. $ Umsatz, 6,0 Mio. $ Bruttogewinn."
+      }
     ]
   },
   "schaetzfrage": {
@@ -26,25 +47,163 @@
     "text": "111,5 von 117,5 Mio. $ Bruttogewinn stammten 2025 aus der LEU-Sparte."
   },
   "staerken": [
-    { "icon": "clock", "titel": "Langer Auftragsbestand", "kurz": "7,0 Mrd. $, verteilt bis 2040.", "text": "Ende September 2026 hatte Centrus Aufträge über rund 7,0 Mrd. $. Davon sind rund 5,4 Mrd. $ an den Ausbau der Anreicherung in Piketon geknüpft." },
-    { "icon": "wallet", "titel": "Volle Kasse", "kurz": "2,24 Mrd. $ Ende September 2026.", "text": "Centrus nahm in den ersten neun Monaten 2026 über neue Aktien und Optionsscheine netto rund 548 Mio. $ auf. Ende September lagen 2,24 Mrd. $ in bar vor." },
-    { "icon": "factory", "titel": "Eigene Zentrifugen", "kurz": "Erste Zentrifugen ausgeliefert.", "text": "Im 3. Quartal 2026 schloss Centrus die Fertigung von Zentrifugen in Oak Ridge ab und begann den Versand. Mit 16 Zentrifugen reichert es HALEU schon für Kunden an." }
+    {
+      "icon": "clock",
+      "titel": "Langer Auftragsbestand",
+      "kurz": "7,0 Mrd. $, verteilt bis 2040.",
+      "text": "Ende September 2026 hatte Centrus Aufträge über rund 7,0 Mrd. $. Davon sind rund 5,4 Mrd. $ an den Ausbau der Anreicherung in Piketon geknüpft."
+    },
+    {
+      "icon": "wallet",
+      "titel": "Volle Kasse",
+      "kurz": "2,24 Mrd. $ Ende September 2026.",
+      "text": "Centrus nahm in den ersten neun Monaten 2026 über neue Aktien und Optionsscheine netto rund 548 Mio. $ auf. Ende September lagen 2,24 Mrd. $ in bar vor."
+    },
+    {
+      "icon": "factory",
+      "titel": "Eigene Zentrifugen",
+      "kurz": "Erste Zentrifugen ausgeliefert.",
+      "text": "Im 3. Quartal 2026 schloss Centrus die Fertigung von Zentrifugen in Oak Ridge ab und begann den Versand. Mit 16 Zentrifugen reichert es HALEU schon für Kunden an."
+    }
   ],
   "risiken": [
-    { "icon": "globe", "titel": "Russisches Uran", "kurz": "Importe unter strengen Regeln.", "text": "Ein Teil des gehandelten Brennstoffs stammt aus Russland. Einfuhrbeschränkungen können Lieferungen und Verkäufe einschränken." },
-    { "icon": "pct", "titel": "Verlust im Tagesgeschäft", "kurz": "29,7 Mio. $ operativer Verlust.", "text": "Im 3. Quartal 2026 sank der Umsatz auf 55,5 Mio. $, operativ verlor Centrus 29,7 Mio. $. Den Gewinn von 31,6 Mio. $ trug eine Bewertungsänderung bei Optionsscheinen." },
-    { "icon": "building", "titel": "Abhängig vom Staat", "kurz": "HALEU-Betrieb ohne neues Staatsgeld.", "text": "Das Energieministerium will weitere Optionen des HALEU-Betriebsvertrags derzeit nicht ziehen. Das betrifft rund 0,8 Mrd. $ des Auftragsbestands." }
+    {
+      "icon": "globe",
+      "titel": "Russisches Uran",
+      "kurz": "Importe unter strengen Regeln.",
+      "text": "Ein Teil des gehandelten Brennstoffs stammt aus Russland. Einfuhrbeschränkungen können Lieferungen und Verkäufe einschränken."
+    },
+    {
+      "icon": "pct",
+      "titel": "Verlust im Tagesgeschäft",
+      "kurz": "29,7 Mio. $ operativer Verlust.",
+      "text": "Im 3. Quartal 2026 sank der Umsatz auf 55,5 Mio. $, operativ verlor Centrus 29,7 Mio. $. Den Gewinn von 31,6 Mio. $ trug eine Bewertungsänderung bei Optionsscheinen."
+    },
+    {
+      "icon": "building",
+      "titel": "Abhängig vom Staat",
+      "kurz": "HALEU-Betrieb ohne neues Staatsgeld.",
+      "text": "Das Energieministerium will weitere Optionen des HALEU-Betriebsvertrags derzeit nicht ziehen. Das betrifft rund 0,8 Mrd. $ des Auftragsbestands."
+    }
   ],
   "quiz": {
     "frage": "Welche Sparte brachte Centrus 2025 den meisten Bruttogewinn?",
-    "optionen": ["LEU (Brennstoff)", "Technische Dienste", "Beide gleich viel"],
+    "optionen": [
+      "LEU (Brennstoff)",
+      "Technische Dienste",
+      "Beide gleich viel"
+    ],
     "richtig": 0,
     "text": "Die LEU-Sparte brachte 111,5 Mio. $, die Technischen Dienste nur 6,0 Mio. $."
   },
   "belege": [
-    { "titel": "Centrus Energy: Ergebnisse drittes Quartal 2026 (PR Newswire, 04.11.2026)", "url": "https://finviz.com/news/416081/centrus-reports-third-quarter-2026-results", "abgerufen": "2026-12-09" },
-    { "titel": "Centrus Energy: Quartalsbericht Form 10-Q bis 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1065059/000162828026070557/leu-20260930.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Centrus Energy: Ergebnisse viertes Quartal und Gesamtjahr 2025 (SEC Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1065059/000162828026006909/ex991-10k2026_02x10.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Centrus Energy: Jahresbericht 2025 (SEC Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1065059/000162828026007117/leu-20251231.htm", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Centrus Energy: Ergebnisse drittes Quartal 2026 (PR Newswire, 04.11.2026)",
+      "url": "https://finviz.com/news/416081/centrus-reports-third-quarter-2026-results",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Centrus Energy: Quartalsbericht Form 10-Q bis 30.09.2026 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1065059/000162828026070557/leu-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Centrus Energy: Ergebnisse viertes Quartal und Gesamtjahr 2025 (SEC Form 8-K, Anlage 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1065059/000162828026006909/ex991-10k2026_02x10.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Centrus Energy: Jahresbericht 2025 (SEC Form 10-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1065059/000162828026007117/leu-20251231.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Centrus Energy: Jahresbericht 2025 (Form 10-K, Item 1 Business, Competition and Foreign Trade; Kunden, Umsatzerfassung)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1065059/000162828026007117/leu-20251231.htm",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "titel": "Centrus Energy: Übernahme von Westerman Holdings (Form 8-K Item 1.01, 16.10.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1065059/000162828026066212/leu-20261016.htm",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "titel": "Centrus Energy: Vertrag mit dem US-Energieministerium über HALEU (Form 8-K Item 1.01, 30.06.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1065059/000162828026046801/leu-20260630.htm",
+      "abgerufen": "2026-12-17"
+    }
+  ],
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "bolt",
+        "titel": "Wer zahlt",
+        "text": "Betreiber von Kernkraftwerken und das US-Energieministerium; die zehn größten Kunden: 77 % (2025)."
+      },
+      {
+        "icon": "factory",
+        "titel": "Wofür",
+        "text": "Anreicherung von Uran (Trennarbeit), dazu Uran und HALEU-Herstellung für neue Reaktoren."
+      },
+      {
+        "icon": "cal",
+        "titel": "Wie das Geld fließt",
+        "text": "Meist mittel- bis langfristige Lieferverträge; Staatsaufträge nach Meilensteinen."
+      }
+    ],
+    "beleg": [
+      4
+    ]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [
+      "lizenz"
+    ],
+    "satz": "Neue Reaktoren brauchen HALEU; laut 10-K ist Centrus die einzige Firma mit NRC-Lizenz, die es bis 20 % anreichert. Im LEU-Markt hält es unter 5 %.",
+    "vergleich": [
+      {
+        "name": "Rosatom (TENEX)",
+        "text": "Russischer Staatskonzern, rund 27 Mio. SWU im Jahr; Einfuhren in die USA unterliegen Beschränkungen."
+      },
+      {
+        "name": "Urenco",
+        "text": "Konsortium im Besitz britischer und niederländischer Regierung und zweier deutscher Versorger; rund 17 Mio. SWU."
+      },
+      {
+        "name": "Orano",
+        "text": "Überwiegend französisch staatlich; Anlage in Frankreich mit rund 8 Mio. SWU im Jahr."
+      }
+    ],
+    "beleg": [
+      4
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-11-04",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Umsatz 55,5 Mio. $ nach 74,9 Mio. $ im Vorjahresquartal; Nettogewinn 31,6 Mio. $ (Bewertungsänderung Optionsscheine).",
+      "beleg": [
+        0,
+        1
+      ]
+    },
+    {
+      "datum": "2026-10-16",
+      "art": "uebernahme",
+      "text": "Centrus übernahm alle Anteile an Westerman Holdings, einem US-Maschinenbauer für den Energiesektor, für rund 116,0 Mio. $, davon 95,0 Mio. $ bar.",
+      "beleg": [
+        5
+      ]
+    },
+    {
+      "datum": "2026-06-30",
+      "art": "sonstiges",
+      "text": "Festpreisvertrag mit dem US-Energieministerium über 900 Mio. $ für neue HALEU-Anreicherung in Piketon; Lieferziel 1 Tonne bis März 2032.",
+      "beleg": [
+        6
+      ]
+    }
   ]
 }
