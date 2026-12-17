@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "WTBA",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Eine Bank mit nur *elf* Filialen und 3,9 Mrd. $ Bilanzsumme.",
   "satz": "West Bancorporation ist die Holding der West Bank aus West Des Moines, die Firmen und Privatleute in Iowa und Minnesota betreut.",
@@ -33,10 +33,33 @@
     "richtig": 0,
     "text": "Die West Bank wurde 1893 gegründet und sitzt in West Des Moines, Iowa."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Firmen und Privatleute in Des Moines, Iowa City und vier Städten Minnesotas." },
+      { "icon": "bank", "titel": "Wofür", "text": "Für Kredite (Gewerbe, Immobilien, Privat), Konten, Cash-Management und Treuhanddienste." },
+      { "icon": "pct", "titel": "Wie das Geld fließt", "text": "Vor allem als Zinsüberschuss (93 % der Erträge 2025), dazu Gebühren und Treuhand." }
+    ],
+    "beleg": [4, 3]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Laut Jahresbericht ist der Markt hart umkämpft: Banken, Kreditgenossenschaften und FinTechs bieten Kredite und Einlagen; bei Einlagen in Iowa liegt West Bank auf Rang 7.",
+    "worauf": [
+      { "icon": "pct", "titel": "Zinsmarge", "text": "Fast alle Erträge sind Zinsüberschuss; die Marge lag im 3. Quartal 2026 bei 2,77 %." },
+      { "icon": "wallet", "titel": "Große Einlagen", "text": "Ende 2025 waren geschätzt 1,74 Mrd. $ der Einlagen nicht versichert; große Kunden können abziehen." },
+      { "icon": "building", "titel": "Gewerbeimmobilien", "text": "Diese Kredite sind laut Jahresbericht ein bedeutender Teil des Kreditbuchs; Immobilienwerte bestimmen die Ausfälle." }
+    ],
+    "beleg": [4, 3]
+  },
+  "zuletzt": [
+    { "datum": "2026-10-29", "art": "ergebnis", "text": "Drittes Quartal 2026: Gewinn 11,6 Mio. $ (0,67 $ je Aktie) nach 9,3 Mio. $ im Vorjahresquartal; keine Kredite ohne Zinszahlung.", "beleg": [3] }
+  ],
   "belege": [
     { "titel": "West Bancorporation: Ergebnisse viertes Quartal 2025 und Dividende (Pressemitteilung)", "url": "https://finviz.com/news/291522/west-bancorporation-inc-announces-fourth-quarter-2025-financial-results-and-declares-quarterly-dividend", "abgerufen": "2026-12-06" },
     { "titel": "Barchart: West Bancorporation announces fourth quarter 2025 financial results", "url": "https://www.barchart.com/story/news/37296499/west-bancorporation-inc-announces-fourth-quarter-2025-financial-results-and-declares-quarterly-dividend", "abgerufen": "2026-12-06" },
     { "titel": "Business Record: West Bancorporation announces fourth-quarter earnings", "url": "https://www.businessrecord.com/west-bancorporation-announces-fourth-quarter-earnings/", "abgerufen": "2026-12-06" },
-    { "titel": "West Bancorporation: Ergebnisse drittes Quartal 2026 (Pressemitteilung, Exhibit 99.1 zum Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1166928/000116692826000043/wtba-20261029exhibit991.htm", "abgerufen": "2026-12-09" }
+    { "titel": "West Bancorporation: Ergebnisse drittes Quartal 2026 (Pressemitteilung, Exhibit 99.1 zum Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1166928/000116692826000043/wtba-20261029exhibit991.htm", "abgerufen": "2026-12-09" },
+    { "titel": "West Bancorporation: Jahresbericht 2025 (Form 10-K, Business, Competition, Einlagen)", "url": "https://www.sec.gov/Archives/edgar/data/1166928/000116692826000010/wtba-20251231.htm", "abgerufen": "2026-12-17" }
   ]
 }

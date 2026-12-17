@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "RLGT",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Ein Spediteur, der *keinen* einzigen Lkw braucht.",
   "satz": "Organisiert Fracht per Lkw, Bahn, Flugzeug und Schiff in Nordamerika und weltweit, ohne eigene Transportmittel zu besitzen.",
@@ -41,10 +41,35 @@
     "richtig": 0,
     "text": "Von über 100 Standorten gehören nur etwa 30 dem Unternehmen; der Rest sind selbstständige Partner."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Firmen, die Fracht verschicken; im Geschäftsjahr 2026 brachte kein Kunde 10 % des Umsatzes." },
+      { "icon": "truck", "titel": "Wofür", "text": "Für Transport per Luft, See, Lkw und Bahn, dazu Lager- und Zollabwicklung, ohne eigene Flotte." },
+      { "icon": "coin", "titel": "Wie das Geld fließt", "text": "Je Sendung ein Auftrag: Radiant bestellt den Transport bei Frachtführern und berechnet ihn weiter." }
+    ],
+    "beleg": [0, 1]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Laut Jahresbericht ist die Branche äußerst umkämpft: Kunden holen oft Angebote mehrerer Anbieter ein, und es zählen vor allem Preis und Servicequalität.",
+    "worauf": [
+      { "icon": "globe", "titel": "Handelsvolumen", "text": "Zölle, Handelsbeschränkungen und Konjunktur bestimmen, wie viel Fracht bewegt wird." },
+      { "icon": "users", "titel": "Partner-Büros", "text": "Etwa 42 % des bereinigten Rohertrags kamen im Geschäftsjahr 2026 über selbstständige Partner." },
+      { "icon": "building", "titel": "Zukäufe", "text": "Radiant wächst auch durch Übernahmen, zuletzt die Dallas-Geschäfte von Whitacre Logistics zum 1. Oktober 2026." }
+    ],
+    "beleg": [0, 2]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-09", "art": "ergebnis", "text": "Erstes Quartal 2026/27: Umsatz 279,8 Mio. $ (+23,4 %), Nettogewinn 6,1 Mio. $ nach 1,3 Mio. $ im Vorjahr.", "beleg": [2] },
+    { "datum": "2026-08-31", "art": "chefwechsel", "text": "David Buss, zuvor Chef von DB Schenker Nordamerika, wird Chief Operating Officer.", "beleg": [3] },
+    { "datum": "2026-08-07", "art": "sonstiges", "text": "Der Kreditrahmen von 200 Mio. $ wird bis August 2031 verlängert; der Spielraum für Zukäufe steigt auf 100 Mio. $.", "beleg": [4] }
+  ],
   "belege": [
     { "titel": "Radiant Logistics: Jahresbericht Geschäftsjahr 2026 (Form 10-K, Segmentangaben)", "url": "https://www.sec.gov/Archives/edgar/data/1171155/000119312526390768/rlgt-20260630.htm", "abgerufen": "2026-12-06" },
     { "titel": "Radiant Logistics: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (SEC, Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/0001171155/000119312526390772/rlgt-ex99_1.htm", "abgerufen": "2026-12-09" },
     { "titel": "Radiant Logistics: Ergebnisse erstes Quartal Geschäftsjahr 2027 (SEC, Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1171155/000117115526000003/rlgt-ex99_1.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Radiant Logistics: Form 8-K Item 5.02, Ernennung David Buss (31.08.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1171155/000119312526382100/rlgt-20260831.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Radiant Logistics: Form 8-K Item 5.02, Ernennung David Buss (31.08.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1171155/000119312526382100/rlgt-20260831.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Radiant Logistics: Form 8-K vom 07.08.2026 (Item 1.01, erneuerter Kreditrahmen)", "url": "https://www.sec.gov/Archives/edgar/data/1171155/000119312526347070/rlgt-20260807.htm", "abgerufen": "2026-12-17" }
   ]
 }
