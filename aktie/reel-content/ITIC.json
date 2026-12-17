@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "ITIC",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Eine Versicherung gegen Fehler, die *vor* dem Kauf passiert sind.",
   "satz": "Ein Versicherer aus den USA, der beim Hauskauf absichert, dass der Verkäufer wirklich Eigentümer ist und keine alten Ansprüche am Grundstück hängen.",
@@ -30,7 +30,7 @@
   "staerken": [
     { "icon": "up", "titel": "Gewinnstarkes Jahr 2025", "kurz": "35,2 Mio. $ Jahresüberschuss.", "text": "Der Gewinn stieg 2025 von 31,1 auf 35,2 Mio. $. In den ersten neun Monaten 2026 lag er bei 30,1 Mio. $ nach 27,7 Mio. $ im Vorjahreszeitraum." },
     { "icon": "loop", "titel": "Mehrere Ertragsquellen", "kurz": "Prämien, Gebühren und Anlagen.", "text": "Neben den Prämien bringen Treuhandgebühren, Dienste außerhalb des Titelgeschäfts und Kapitalanlagen zusammen gut ein Fünftel des Umsatzes." },
-    { "icon": "home", "titel": "Pflichtnahe Leistung", "kurz": "Beim Hauskauf meist dabei.", "text": "Wer in den USA eine Immobilie kauft oder finanziert, schließt in der Regel eine Titelversicherung ab. Jede Transaktion kann so neues Geschäft bringen." }
+    { "icon": "home", "titel": "Pflichtnahe Leistung", "kurz": "Beim Hauskauf meist dabei.", "text": "Wer in den USA eine Immobilie kauft oder finanziert, schließt in der Regel eine Titelversicherung ab. Vertrieb über eigene Büros, Agenturen und Töchter regionaler Banken." }
   ],
   "risiken": [
     { "icon": "home", "titel": "Abhängig vom Immobilienmarkt", "kurz": "Prämien folgen den Transaktionen.", "text": "Im 3. Quartal 2026 stiegen Prämien und Treuhandgebühren um 21,2 % auf 74,2 Mio. $, weil mehr Immobilien den Besitzer wechselten. Sinkt das Volumen, fallen sie auch." },
@@ -43,9 +43,69 @@
     "richtig": 1,
     "text": "Sie deckt Schäden, wenn sich später zeigt, dass Eigentum oder Grundstück mit fremden Ansprüchen belastet war."
   },
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "home",
+        "titel": "Wer zahlt",
+        "text": "Käufer und Kreditgeber von Immobilien, einmalig beim Abschluss."
+      },
+      {
+        "icon": "shield",
+        "titel": "Wofür",
+        "text": "Schutz vor Mängeln im Eigentumsrecht, die schon vor dem Abschluss bestanden."
+      },
+      {
+        "icon": "pct",
+        "titel": "Wie das Geld fließt",
+        "text": "Prämien: 2025 netto 150,8 Mio. $ über Agenturen, 61,9 Mio. $ direkt."
+      }
+    ],
+    "beleg": [
+      3
+    ]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Preis, Service und Größe entscheiden im Titelgeschäft; die vier größten Versicherer halten laut Bericht meist über 80 % des US-Marktes.",
+    "worauf": [
+      {
+        "icon": "home",
+        "titel": "Zahl der Immobiliengeschäfte",
+        "text": "Die Prämie fällt erst beim Abschluss an; im 3. Quartal 2026 stiegen Prämien und Gebühren um 21,2 %."
+      },
+      {
+        "icon": "users",
+        "titel": "Vertrieb über Agenturen",
+        "text": "Rund 71 % der Netto-Prämien 2025 (150,8 von 212,7 Mio. $) kamen über Agenturen."
+      },
+      {
+        "icon": "pin",
+        "titel": "Wenige Bundesstaaten",
+        "text": "North Carolina brachte 2025 35,3 % der Prämien, Texas 27,1 %."
+      }
+    ],
+    "beleg": [
+      3,
+      4
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-11-05",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Umsatz plus 12,1 % auf 81,9 Mio. $, Gewinn 9,4 Mio. $ nach 12,2 Mio. $ im Vorjahr.",
+      "beleg": [
+        2
+      ]
+    }
+  ],
   "belege": [
     { "titel": "Investors Title Company: Ergebnisse viertes Quartal und Geschäftsjahr 2025 (Business Wire)", "url": "https://www.businesswire.com/news/home/20260216492377/en", "abgerufen": "2026-12-06" },
     { "titel": "Investors Title Company: Ergebnisse 2025 mit Erlöstabelle (Stock Titan)", "url": "https://www.stocktitan.net/news/ITIC/investors-title-company-announces-fourth-quarter-and-fiscal-year-yw5sckzf2i0x.html", "abgerufen": "2026-12-06" },
-    { "titel": "Investors Title Company: Form 8-K zu den Ergebnissen drittes Quartal und neun Monate 2026 (05.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/720858/000072085826000034/a3q26earningsreleaseandfin.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Investors Title Company: Form 8-K zu den Ergebnissen drittes Quartal und neun Monate 2026 (05.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/720858/000072085826000034/a3q26earningsreleaseandfin.htm", "abgerufen": "2026-12-09" },
+    {"titel": "Investors Title Company: Form 10-K 2025, Item 1 Business, Competition und Premiums (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/720858/000072085826000011/itic-20251231.htm", "abgerufen": "2026-12-17"},
+    {"titel": "Investors Title Company: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/720858/000072085826000036/itic-20260930.htm", "abgerufen": "2026-12-17"}
   ]
 }

@@ -895,9 +895,9 @@
     Object.keys(sig.strategies).forEach(function (id) {
       var st = sig.strategies[id];
       st.open.forEach(function (x) { rows.push({ kind: 'sig', s: x, id: id, phase: phaseKey(x) }); });
-      st.closed.forEach(function (x) { rows.push({ kind: 'sig', s: x, id: id, phase: 'closed' }); });
-      st.invalidated.forEach(function (x) { rows.push({ kind: 'sig', s: x, id: id, phase: 'inv' }); });
-      st.scanner.top.forEach(function (x) { rows.push({ kind: 'sig', s: Object.assign({ strategyId: id, state: x.stage }, x), id: id, phase: 'cand' }); });
+      (st.closed || []).forEach(function (x) { rows.push({ kind: 'sig', s: x, id: id, phase: 'closed' }); });
+      (st.invalidated || []).forEach(function (x) { rows.push({ kind: 'sig', s: x, id: id, phase: 'inv' }); });
+      ((st.scanner && st.scanner.top) || []).forEach(function (x) { rows.push({ kind: 'sig', s: Object.assign({ strategyId: id, state: x.stage }, x), id: id, phase: 'cand' }); });
     });
     ['CANSLIM', 'PIOTROSKI_F'].forEach(function (id) { var pc = sig.partialChecks && sig.partialChecks[id]; if (pc) pc.candidates.forEach(function (r) { rows.push({ kind: 'partial', s: r, id: id, phase: 'partial' }); }); });
 
@@ -987,7 +987,7 @@
      Seiten, die st-redesign.js im <head> ohne Kennung ankündigen (Start und Aktienseiten, erzeugt von
      scripts/supertrader/build.mjs), laden das Paar st-redesign.js/.css weiter ohne Kennung: der Preload bleibt genutzt,
      beide Dateien stammen aus derselben Anfrage, und keine erzeugte Seite ändert sich. */
-  var ASSET_V = 'st-2026.11.30-1';
+  var ASSET_V = 'st-2026.12.06-1';
   var PAIR_BARE = !!document.querySelector('link[rel="preload"][as="script"][href="' + BASE + 'assets/st-redesign.js"]');
   function stamped(src) {
     if (src.indexOf(BASE + 'assets/') !== 0 || src.indexOf('?') >= 0) return src;
@@ -1670,7 +1670,9 @@
     /* Regeltexte braucht nur die Strategie-Detailseite. */
     if (k === 'registry') return build().then(function (b) { return page !== 'strategy' && b && b.slices && b.slices.registry
       ? getJSON('registry-core.json').catch(function () { return getJSON(FILE.registry); }) : getJSON(FILE.registry); });
-    if (k !== 'signals' || page === 'signals') return getJSON(FILE[k]);
+    /* Treffer (page signals): die neue Ansicht liest nur open, partialChecks, counts und asOf - alles in signals-core.json
+       (126 KB statt 1,1 MB uebers Netz, 15 MB roh; 17.12.2026). Nur die bisherige Ansicht laedt die volle Datei nach. */
+    if (k !== 'signals') return getJSON(FILE[k]);
     return build().then(function (b) {
       var sl = b && b.slices, part = null;
       if (sl && page === 'stock') part = (sl.stock || []).indexOf(SYM) >= 0 ? 'stock/' + SYM + '.json' : null;
@@ -1741,7 +1743,9 @@
          bisherige Ansicht (lensBlock/portfolioCell) liest es und laedt es deshalb erst hier nach. */
       return (page === 'stock' && !('portfolio' in D) ? load('portfolio').catch(function () { return null; }).then(function (p) {
         D.portfolio = p && window.VUUI && window.VUUI.neutralSources ? window.VUUI.neutralSources(p) : p;
-      }) : Promise.resolve()).then(function () {
+      }) : page === 'signals' && D.signals && D.signals.slice === 'core' ? getJSON(FILE.signals).then(function (full) {
+        D.signals = window.VUUI && window.VUUI.neutralSources ? window.VUUI.neutralSources(full) : full;
+      }).catch(function () { return null; }) : Promise.resolve()).then(function () {
         chrome();
         ({ home: renderHome, strategies: renderStrategies, strategy: renderStrategy, signals: renderSignals, stock: renderStock, backtests: renderBacktests, replay: renderReplay, sources: renderSources, house: renderHouse }[page] || renderHome)(D);
         mountResearch();

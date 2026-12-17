@@ -7,6 +7,7 @@ name: Auslieferung (Buendel deploy)
 #   live-worker                  vormals cloudflare-deploy.yml
 #   landing                      vormals landing-pages-publish.yml
 #   navigation                   vormals sync-navigation.yml
+#   daten-worker                 neu (17.12.2026): workers/vu-daten auf daten.visionuniverse.de (R2-Pilot, Owner-Freigabe)
 # Der Job `auswahl` bildet die Ausloeser der Quellen nach (Dispatch `teil`, Zeitplan am Cron, Push nach
 # Zweig/Pfad, workflow_run nach Name/Typ/Zweig, repository_dispatch nach Typ). Generiert, siehe A-Doc.
 
@@ -22,6 +23,7 @@ on:
           - live-worker
           - landing
           - navigation
+          - daten-worker
       liveTest:
         description: 'frage-worker: Nach dem Ausrollen eine echte Testfrage stellen (kostet unter 1 Cent)'
         type: boolean
@@ -46,6 +48,7 @@ on:
       - 'worker/src/**'
       - 'worker/wrangler.toml'
       - 'workers/vu-ask/**'
+      - 'workers/vu-daten/**'
 
 permissions:
   contents: read
@@ -60,6 +63,7 @@ jobs:
       live_worker: ${{ steps.wahl.outputs.live_worker }}
       landing: ${{ steps.wahl.outputs.landing }}
       navigation: ${{ steps.wahl.outputs.navigation }}
+      daten_worker: ${{ steps.wahl.outputs.daten_worker }}
     steps:
       - name: Teil waehlen
         id: wahl
@@ -93,7 +97,7 @@ jobs:
           export PUSH_FILES PUSH_FILES_UNKNOWN
           python3 - <<'PY'
           import fnmatch, json, os, re
-          SPEC = json.loads(r"""{"frage-worker": {"crons": [], "dispatch": true, "push": {"branches": ["main"], "paths": ["workers/vu-ask/**", "quant/engines/technical/ti/ai-tools.js", ".github/workflows/deploy.yml"]}, "required": []}, "landing": {"crons": [], "dispatch": true, "required": []}, "live-worker": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"], "paths": [".github/workflows/deploy.yml", "worker/src/**", "worker/wrangler.toml"]}, "required": []}, "navigation": {"crons": [], "dispatch": true, "push": {"branches": ["main"], "paths": ["**/*.html", "scripts/sync-navigation.mjs"]}, "required": []}}""")
+          SPEC = json.loads(r"""{"frage-worker": {"crons": [], "dispatch": true, "push": {"branches": ["main"], "paths": ["workers/vu-ask/**", "quant/engines/technical/ti/ai-tools.js", ".github/workflows/deploy.yml"]}, "required": []}, "landing": {"crons": [], "dispatch": true, "required": []}, "live-worker": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"], "paths": [".github/workflows/deploy.yml", "worker/src/**", "worker/wrangler.toml"]}, "required": []}, "navigation": {"crons": [], "dispatch": true, "push": {"branches": ["main"], "paths": ["**/*.html", "scripts/sync-navigation.mjs"]}, "required": []}, "daten-worker": {"crons": [], "dispatch": true, "push": {"branches": ["main"], "paths": ["workers/vu-daten/**"]}, "required": []}}""")
           ev, ref = os.environ.get("EVENT", ""), os.environ.get("REF", "")
           def glob_re(p):
               # GitHub-Filtermuster: ** beliebig, * ohne '/', ? ein Zeichen, [..] Klasse; Praefix '!' = Ausschluss
@@ -716,3 +720,71 @@ jobs:
           # Einheitlicher Push (scripts/ci/push-with-retry.sh): neu aufsetzen, wiederholen, bei echtem Konflikt laut scheitern - kein '|| true' (Plattform-Audit 03.10.2026).
           scripts/ci/push-with-retry.sh "${GITHUB_REF_NAME}"
           gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds"
+
+  # --- daten-worker: neu 17.12.2026. workers/vu-daten (daten.visionuniverse.de, Bucket vu-daten) fuer den R2-Piloten
+  # (core/registry/data-origin.json, RUNBOOK §14). Owner-Freigabe 17.12.2026: nur Chart-Signale, kostenloser Rahmen. Der Worker
+  # nimmt nur Schluessel unter technical-signals-v1 (plus Manifest und live.json) an. Upload-Schluessel UPLOAD_KEY = HMAC aus
+  # CLOUDFLARE_API_TOKEN (kein neues GitHub-Secret), als Worker-Secret ueber stdin, nie im Protokoll.
+  daten-worker:
+    needs: [auswahl]
+    if: >-
+      needs.auswahl.outputs.daten_worker == 'true'
+    permissions:
+      contents: read
+    concurrency:
+      group: vu-daten-deploy
+      cancel-in-progress: false
+    name: Daten-Worker ausrollen
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Tests (Schluessel, CORS, Rahmen, Treiber)
+        run: node --test "workers/vu-daten/tests/*.test.mjs"
+      - name: Konto-ID aus dem R2-Endpunkt (nur der Host, wie live-worker)
+        env:
+          VU_HISTORY_S3_ENDPOINT: ${{ secrets.VU_HISTORY_S3_ENDPOINT }}
+        run: |
+          set -e
+          ACC=$(node -e 'const m=/^https:\/\/([0-9a-f]{32})\./i.exec(process.env.VU_HISTORY_S3_ENDPOINT||"");if(!m){console.error("Konto-ID nicht ableitbar.");process.exit(1)}console.log("::add-mask::"+m[1]);console.log(m[1])' | tail -1)
+          echo "::add-mask::$ACC"
+          echo "CLOUDFLARE_ACCOUNT_ID=$ACC" >> "$GITHUB_ENV"
+      - name: Ausrollen
+        working-directory: workers/vu-daten
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          set -o pipefail
+          [ -n "$CLOUDFLARE_API_TOKEN" ] || { echo "::error::CLOUDFLARE_API_TOKEN fehlt"; exit 1; }
+          npx --yes wrangler@4.147.0 deploy 2>&1 | sed -E 's/[0-9a-f]{32}/<maskiert>/g'
+      - name: Upload-Schluessel zu Cloudflare (nie ins Protokoll)
+        working-directory: workers/vu-daten
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          set -e
+          KEY=$(node -e 'process.stdout.write(require("crypto").createHmac("sha256",process.env.CLOUDFLARE_API_TOKEN).update("vu-daten-upload-v1").digest("hex"))')
+          echo "::add-mask::$KEY"
+          printf '%s' "$KEY" | npx --yes wrangler@4.147.0 secret put UPLOAD_KEY > /dev/null 2>&1 && echo "UPLOAD_KEY hinterlegt" || { echo "::error::UPLOAD_KEY nicht hinterlegt"; exit 1; }
+      - name: Smoke (404 mit CORS fuer research, kein CORS fuer Fremde, Upload ohne Schluessel abgewiesen)
+        run: |
+          set -euo pipefail
+          U=https://daten.visionuniverse.de
+          for i in $(seq 1 18); do curl -s -o /dev/null "$U/site/live.json" && break; sleep 10; done
+          code=$(curl -s -o /tmp/vd.out -w '%{http_code}' -H 'Origin: https://research.visionuniverse.de' -D /tmp/vd.h "$U/site/slot-0/quant/data/product/technical-signals-v1/by-ticker/NICHTDA.json.gz")
+          echo "GET unbekannte Datei: $code"; test "$code" = 404
+          grep -qi '^access-control-allow-origin: https://research.visionuniverse.de' /tmp/vd.h
+          curl -s -D /tmp/vd2.h -o /dev/null -H 'Origin: https://fremd.example' "$U/site/live.json"
+          if grep -qi '^access-control-allow-origin' /tmp/vd2.h; then echo "::error::CORS fuer fremde Herkunft"; exit 1; fi
+          code=$(curl -s -o /dev/null -w '%{http_code}' -X POST "$U/_batch" --data-binary 'x')
+          echo "Upload ohne Schluessel: $code"; test "$code" = 403
+          code=$(curl -s -o /dev/null -w '%{http_code}' "$U/site/slot-0/discover/data/stocks/US_REAL/NVDA.json")
+          echo "Pfad ausserhalb der Freigabe: $code"; test "$code" = 404
+      - name: Kein Schluessel im Bericht
+        if: always()
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: node scripts/market/assert-no-secrets.mjs --all

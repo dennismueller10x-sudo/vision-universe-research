@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "VOYG",
-  "stand": "2026-12-10",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Diese Firma baut den *Nachfolger* der Internationalen Raumstation.",
   "satz": "Voyager Technologies liefert Technik für Verteidigung und Raumfahrt und entwickelt mit Partnern die private Raumstation Starlab.",
@@ -26,7 +26,7 @@
     "text": "Die Sparte Verteidigung und nationale Sicherheit brachte 2025 rund 72,1 % des Umsatzes, 2024 waren es 50,9 %."
   },
   "staerken": [
-    { "icon": "star", "titel": "NASA-Auftrag", "kurz": "Ausgewählt für ISS-Nachfolge.", "text": "Die NASA wählte Voyager aus, einen Ersatz für die ISS zu entwickeln, die 2030 außer Dienst gehen soll. Partner sind Airbus, Mitsubishi, MDA Space und Palantir." },
+    { "icon": "star", "titel": "NASA-Förderung", "kurz": "Höchste Phase-I-Förderung für ISS-Ersatz.", "text": "Starlab erhielt die höchste Phase-I-Förderung der NASA für einen ISS-Ersatz (217,5 Mio. $ Zuschuss). Phase II ist offen; nur drei Bieter haben Förderverträge." },
     { "icon": "clock", "titel": "Wachsender Auftragsbestand", "kurz": "742 Mio. $ Ende September 2026.", "text": "Der gesamte Auftragsbestand stieg von 336 Mio. $ Ende Juni auf 742 Mio. $ Ende September 2026, davon 347 Mio. $ aus der Übernahme von Astrobotic." },
     { "icon": "rocket", "titel": "Erfahrung im All", "kurz": "Über 1.400 ISS-Missionen.", "text": "Das Portfolio hat mehr als 1.400 Missionen zur ISS betreut, von Experimenten bis zu Nutzlasten." }
   ],
@@ -41,11 +41,35 @@
     "richtig": 1,
     "text": "Die ISS soll 2030 außer Dienst gehen. Starlab ist als einer ihrer Nachfolger geplant."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Vor allem die US-Regierung: 86,0 % des Umsatzes 2025; dazu Firmen und Ausland."},
+      {"icon": "rocket", "titel": "Wofür", "text": "Antriebe, Funk, Sensoren und Missionsdienste; dazu die Raumstation Starlab im Bau."},
+      {"icon": "wallet", "titel": "Wie das Geld fließt", "text": "Meist Kostenerstattung plus Gebühr (106,9 von 166,4 Mio. $); Starlab bringt noch keinen Umsatz."}
+    ],
+    "beleg": [0]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Voyager ist einer von drei Anbietern mit Fördervertrag der NASA für einen ISS-Ersatz und erhielt die höchste Phase-I-Förderung; die Bruttomarge lag 2025 bei 18,0 %.",
+    "vergleich": [
+      {"name": "Northrop, Raytheon, L3Harris", "text": "Laut Jahresbericht große Rüstungskonzerne, mit denen Voyager im Verteidigungsgeschäft konkurriert."},
+      {"name": "Rocket Lab, Redwire", "text": "Laut Jahresbericht Wettbewerber bei Raumfahrt-Bauteilen und Teilsystemen."}
+    ],
+    "beleg": [0]
+  },
+  "zuletzt": [
+    {"datum": "2026-07-10", "art": "uebernahme", "text": "Voyager übernimmt Astrobotic (Mondtechnik) für 275,4 Mio. $ aus Bargeld, Aktien und Erfolgszahlungen.", "beleg": [5]},
+    {"datum": "2026-09-28", "art": "sonstiges", "text": "Voyager gibt Wandelanleihen über 402,5 Mio. $ bis 2032 aus, ohne laufende Zinsen.", "beleg": [4]},
+    {"datum": "2026-11-02", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 88,7 Mio. $, Auftragsbestand 742 Mio. $, Bruttomarge 11,5 %.", "beleg": [3]}
+  ],
   "belege": [
     { "titel": "Voyager Technologies: Jahresbericht 2025 (Form 10-K, Sparten, Auftragsbestand, Starlab)", "url": "https://www.sec.gov/Archives/edgar/data/1788060/000162828026016543/voyg-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "SEC EDGAR: Einreichung Form 10-K 2025 von Voyager Technologies", "url": "https://www.sec.gov/Archives/edgar/data/1788060/000162828026016543/0001628280-26-016543-index.htm", "abgerufen": "2026-12-06" },
     { "titel": "Voyager: Rekord im dritten Quartal 2026 bei Umsatz, Aufträgen und Auftragsbestand (Pressemitteilung)", "url": "https://www.morningstar.com/news/business-wire/20261102392426/voyager-reports-record-third-quarter-2026-revenue-bookings-and-backlog", "abgerufen": "2026-12-09" },
     { "titel": "Voyager Technologies: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1788060/000162828026068886/q32026-earningsreleasexex9.htm", "abgerufen": "2026-12-10" },
-    { "titel": "Voyager Technologies: Form 8-K vom 28.09.2026, Wandelanleihen über 402,5 Mio. $ (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1788060/000162828026063717/voyg-20260922.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Voyager Technologies: Form 8-K vom 28.09.2026, Wandelanleihen über 402,5 Mio. $ (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1788060/000162828026063717/voyg-20260922.htm", "abgerufen": "2026-12-09" },
+    {"titel": "Voyager Technologies: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC, Übernahme Astrobotic)", "url": "https://www.sec.gov/Archives/edgar/data/1788060/000162828026069548/voyg-20260930.htm", "abgerufen": "2026-12-17"}
   ]
 }
