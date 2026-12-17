@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "TTI",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Ein Ölfeld-Zulieferer, der *Batterie-Elektrolyt* liefert.",
   "satz": "TETRA liefert Salzlösungen und Chemie für Bohrungen, kümmert sich um Wasser auf Ölfeldern und baut in Arkansas eine Bromproduktion auf.",
@@ -41,9 +41,38 @@
     "richtig": 0,
     "text": "TETRA liefert Elektrolyt an Eos, einen Hersteller von Batteriespeichern für Strom."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "drop", "titel": "Wer zahlt", "text": "Öl- und Gasförderer und Servicefirmen; kein Kunde machte 2023 bis 2025 10 % des Umsatzes aus."},
+      {"icon": "flask", "titel": "Wofür", "text": "Salzlösungen für Bohrungen, Wasser und Rückfluss auf Ölfeldern, dazu Chemie für Industrie."},
+      {"icon": "dollar", "titel": "Wie das Geld fließt", "text": "Produkte bei Versand verbucht, Dienste nach Tagessätzen; Zahlung meist nach 30 bis 60 Tagen."}
+    ],
+    "beleg": [3]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Bei Bohrflüssigkeiten entscheiden laut Bericht vor allem Service, Verfügbarkeit und Preis; 2025 blieben von 630,9 Mio. $ Umsatz nur 3,0 Mio. $ Gewinn.",
+    "worauf": [
+      {"icon": "drop", "titel": "Bohr- und Frackaktivität", "text": "Fluids-Nachfrage folgt Offshore-Arbeiten, Wasser-Dienste folgen den Fracks in den USA."},
+      {"icon": "factory", "titel": "Brom-Werk in Arkansas", "text": "39,1 Mio. $ Investition in neun Monaten 2026; Produktion soll Anfang 2028 beginnen."},
+      {"icon": "bolt", "titel": "Eos als Elektrolyt-Abnehmer", "text": "Eos hat sich bis Ende 2027 verpflichtet, seinen gesamten Zinkbromid-Bedarf bei TETRA zu decken."}
+    ],
+    "begruendung": "Der Bericht nennt Service, Verfügbarkeit und Preis als Wettbewerbsfaktoren; die Fluids-Sparte erreichte 33 % EBITDA-Marge, der Konzern 2025 aber nur 0,5 % Nettomarge.",
+    "beleg": [3, 4, 2]
+  },
+  "zuletzt": [
+    {"datum": "2026-10-02", "art": "sonstiges", "text": "TETRA verlängert seinen Kredit bis Ende 2030, senkt den Zinsaufschlag um 0,75 Punkte und setzt Tilgungen bis Mitte 2028 aus.", "beleg": [5]},
+    {"datum": "2026-11-02", "art": "ergebnis", "text": "TETRA meldet 168,0 Mio. $ Umsatz im dritten Quartal 2026, das höchste dritte Quartal seit zehn Jahren.", "beleg": [2]},
+    {"datum": "2026-12-02", "art": "chefwechsel", "text": "Der Leiter der Energiedienste (Senior Vice President) verlässt TETRA; Chef und Finanzchef teilen vorerst seine Aufgaben.", "beleg": [6]}
+  ],
   "belege": [
     { "titel": "TETRA Technologies: Viertes Quartal und Gesamtjahr 2025 (Mitteilung, SEC Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/844965/000084496526000014/a20251231pressrelease.htm", "abgerufen": "2026-12-06" },
     { "titel": "TETRA Technologies: Fourth Quarter and Strong Full Year 2025 Results (Investor Relations)", "url": "https://ir.onetetra.com/news/news-details/2026/TETRA-TECHNOLOGIES-INC--ANNOUNCES-FOURTH-QUARTER-AND-STRONG-FULL-YEAR-2025-RESULTS-AND-PROVIDES-UPDATE-ON-STRATEGIC-INITIATIVES/", "abgerufen": "2026-12-06" },
-    { "titel": "TETRA Technologies: Drittes Quartal 2026 (Mitteilung, SEC Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/844965/000084496526000068/a20260930ttipressrelease.htm", "abgerufen": "2026-12-09" }
+    { "titel": "TETRA Technologies: Drittes Quartal 2026 (Mitteilung, SEC Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/844965/000084496526000068/a20260930ttipressrelease.htm", "abgerufen": "2026-12-09" },
+    {"titel": "TETRA Technologies: Jahresbericht 2025 (Form 10-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/844965/000084496526000015/tti-20251231.htm", "abgerufen": "2026-12-17"},
+    {"titel": "TETRA Technologies: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/844965/000084496526000066/tti-20260930.htm", "abgerufen": "2026-12-17"},
+    {"titel": "TETRA Technologies: Form 8-K vom 02.10.2026 (Kreditänderung, Item 1.01)", "url": "https://www.sec.gov/Archives/edgar/data/844965/000084496526000061/tti-20261002.htm", "abgerufen": "2026-12-17"},
+    {"titel": "TETRA Technologies: Form 8-K vom 02.12.2026 (Abgang eines Bereichsleiters, Item 5.02)", "url": "https://www.sec.gov/Archives/edgar/data/844965/000084496526000074/tti-20261202.htm", "abgerufen": "2026-12-17"}
   ]
 }
