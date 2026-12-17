@@ -1,8 +1,8 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "VALU",
-  "stand": "2026-12-09",
-  "datenstand": "2026-07-31",
+  "stand": "2026-12-17",
+  "datenstand": "2026-10-31",
   "hook": "Ein Börsenbrief, der an Fonds mitverdient, über die er *nicht* abstimmen darf.",
   "satz": "Ein New Yorker Verlag für Aktienanalysen und Börsenbriefe, der zusätzlich Gebühren für seine Ranglisten und Anteile an einer Fondsgesellschaft erhält.",
   "karte": "Verlag für Aktienanalysen",
@@ -28,22 +28,37 @@
   "staerken": [
     { "icon": "star", "titel": "Bekannte Marke", "kurz": "Value Line Investment Survey.", "text": "Die Marke ist bei Anlegern, Bibliotheken und Finanzfirmen bekannt. Darauf bauen auch die Lizenzen für fremde Anlageprodukte." },
     { "icon": "wallet", "titel": "Erträge ohne eigene Kosten", "kurz": "18,97 Mio. $ aus EAM.", "text": "Value Line hält Anteile an Umsatz und Gewinn der Fondsgesellschaft EAM. Die Erträge fließen ohne direkt zugehörige Ausgaben." },
-    { "icon": "coin", "titel": "Eigene Geldanlagen", "kurz": "62,3 Mio. $ Wertpapiere.", "text": "Ende April 2026 hielt die Firma Wertpapiere im Wert von 62,3 Mio. $, ohne die Anteile an EAM gerechnet." }
+    { "icon": "coin", "titel": "Eigene Geldanlagen", "kurz": "87,4 Mio. $ liquide Mittel.", "text": "Ende Oktober 2026 nannte die Firma liquide Mittel von 87,4 Mio. $. Kredite plant sie laut Quartalsbericht nicht." }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Schrumpfende Abos", "kurz": "Verlagsumsatz minus 3,3 %.", "text": "Immer weniger Privatanleger verwalten ihr Depot selbst. Die Zahl der Abos sank 2025/26 um 1,4 %, der Verlagsumsatz das dritte Jahr in Folge. Quartalsumsatz Juli 2026: 8,1 Mio. $ nach 8,6." },
-    { "icon": "bank", "titel": "Abhängig von EAM", "kurz": "Fondsvermögen minus 32,2 %.", "text": "Das Vermögen der Value-Line-Fonds fiel bis Ende Juli 2026 auf 3,40 Mrd. $, 32,2 % weniger als ein Jahr zuvor. Sinkt es weiter, sinken auch die Zahlungen an Value Line." },
-    { "icon": "lock", "titel": "Ein Großaktionär", "kurz": "92,01 % bei AB&Co.", "text": "Die Firma Arnold Bernhard & Co. besitzt fast alle Aktien. Nur ein kleiner Teil wird an der Börse gehandelt." }
+    { "icon": "down", "titel": "Schrumpfende Abos", "kurz": "Quartalsumsatz minus 7,1 %.", "text": "Immer weniger Privatanleger verwalten ihr Depot selbst. Ende Oktober 2026 gab es 4,2 % weniger Abos als ein Jahr zuvor. Der Quartalsumsatz sank auf 7,9 Mio. $ nach 8,6 Mio. $." },
+    { "icon": "bank", "titel": "Abhängig von EAM", "kurz": "Fondsvermögen minus 36,6 %.", "text": "Das Vermögen der Value-Line-Fonds fiel bis Ende Oktober 2026 auf 3,02 Mrd. $, 36,6 % weniger als ein Jahr zuvor. Sinkt es weiter, sinken auch die Zahlungen an Value Line." },
+    { "icon": "lock", "titel": "Ein Großaktionär", "kurz": "92,02 % bei AB&Co.", "text": "Die Firma Arnold Bernhard & Co. besitzt fast alle Aktien. Nur ein kleiner Teil wird an der Börse gehandelt." }
   ],
   "quiz": {
     "frage": "Wie viel der Value-Line-Aktien gehört dem Mehrheitsaktionär?",
     "optionen": ["Rund 51 %", "Rund 75 %", "Rund 92 %"],
     "richtig": 2,
-    "text": "Arnold Bernhard & Co. hielt laut Quartalsbericht bis 31. Juli 2026 92,01 % der Aktien."
+    "text": "Arnold Bernhard & Co. hielt laut Quartalsbericht Ende Oktober 2026 92,02 % der Aktien."
+  },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Leser der Börsenbriefe, Profi-Kunden für Datenpakete und Anbieter von Fonds und ETFs." },
+      { "icon": "chart", "titel": "Wofür", "text": "Analysen und Ranglisten zu Aktien, Fonds und ETFs, gedruckt und online, dazu Marke und Ranglisten." },
+      { "icon": "loop", "titel": "Wie das Geld fließt", "text": "Abos meist jährlich und im Voraus; Lizenzgebühr nach Fondsvermögen; dazu Erträge aus EAM." }
+    ],
+    "beleg": [0]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["marke"],
+    "satz": "Wer Value Line liest, verlängert meist: 90,4 % der digitalen Abo-Bestellungen im Quartal bis Oktober 2026 waren Verlängerungen oder Umstellungen.",
+    "beleg": [0, 3]
   },
   "belege": [
     { "titel": "Value Line: Jahresbericht Geschäftsjahr bis 30.04.2026 (Form 10-K, Umsatz, EAM-Erträge, Risikofaktoren)", "url": "https://www.sec.gov/Archives/edgar/data/717720/000143774926024817/valu20260430_10k.htm", "abgerufen": "2026-12-06" },
     { "titel": "SEC EDGAR: Value Line, Jahresberichte (Form 10-K)", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000717720&type=10-K", "abgerufen": "2026-12-06" },
-    { "titel": "Value Line: Quartalsbericht bis 31.07.2026 (Form 10-Q, Umsatz, EAM-Fondsvermögen, Mehrheitsaktionär)", "url": "https://www.sec.gov/Archives/edgar/data/717720/000143774926030292/valu20260731_10q.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Value Line: Quartalsbericht bis 31.07.2026 (Form 10-Q, Umsatz, EAM-Fondsvermögen, Mehrheitsaktionär)", "url": "https://www.sec.gov/Archives/edgar/data/717720/000143774926030292/valu20260731_10q.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Value Line: Quartalsbericht bis 31.10.2026 (Form 10-Q, Umsatz, Abos, EAM-Fondsvermögen, Mehrheitsaktionär)", "url": "https://www.sec.gov/Archives/edgar/data/717720/000143774926039825/valu20261031_10q.htm", "abgerufen": "2026-12-17" }
   ]
 }

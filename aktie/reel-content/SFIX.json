@@ -1,8 +1,8 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "SFIX",
-  "stand": "2026-12-09",
-  "datenstand": "2026-08-01",
+  "stand": "2026-12-17",
+  "datenstand": "2026-10-31",
   "hook": "Mode per Post: ein *Algorithmus* sucht vor, ein Stylist packt die Box.",
   "satz": "Ein US-Onlinehändler für Mode, der Kleidung per Datenanalyse und Stylisten auswählt und in Boxen zum Anprobieren nach Hause schickt.",
   "karte": "Mode-Box mit Stylisten und Daten",
@@ -23,8 +23,8 @@
     { "icon": "star", "titel": "Eigene Marken", "kurz": "Eigenmarken bringen mehr Marge.", "text": "Neben Fremdmarken verkauft Stitch Fix eigene Kleidungsmarken. Diese tragen laut Jahresbericht in der Regel höhere Margen bei." }
   ],
   "risiken": [
-    { "icon": "users", "titel": "Weniger aktive Kunden", "kurz": "2,277 Mio., 1,4 % weniger.", "text": "Die Zahl der aktiven Kunden sank bis August 2026 auf rund 2,28 Mio. Mehr Kunden hörten auf, als neue dazukamen." },
-    { "icon": "down", "titel": "Noch kein Gewinn", "kurz": "21,7 Mio. $ operativer Verlust.", "text": "Im Geschäftsjahr 2026 lag der operative Verlust bei 21,7 Mio. $ und der Verlust aus fortgeführtem Geschäft bei 12,6 Mio. $." },
+    { "icon": "users", "titel": "Weniger aktive Kunden", "kurz": "2,271 Mio., 1,6 % weniger.", "text": "Die Zahl der aktiven Kunden sank bis Ende Oktober 2026 auf rund 2,27 Mio., 1,6 % weniger als ein Jahr zuvor. Mehr Kunden hörten auf, als neue dazukamen." },
+    { "icon": "down", "titel": "Noch kein Gewinn", "kurz": "21,7 Mio. $ operativer Verlust.", "text": "Im Geschäftsjahr 2026 lag der operative Verlust bei 21,7 Mio. $ und der Verlust aus fortgeführtem Geschäft bei 12,6 Mio. $. Im Quartal bis Oktober 2026: 4,2 Mio. $ Verlust." },
     { "icon": "globe", "titel": "Zölle auf Ware aus China", "kurz": "Der Großteil wird in China gefertigt.", "text": "Fast die gesamte Ware kommt von Lieferanten, die meist in China fertigen. Höhere Zölle verteuern den Einkauf." }
   ],
   "quiz": {
@@ -33,8 +33,33 @@
     "richtig": 1,
     "text": "Am 1. August 2026 waren es rund 2.277.000 aktive Kunden. Insgesamt hat Stitch Fix über 100 Millionen Boxen verschickt."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Privatkunden in den USA: rund 2,27 Mio. aktive Kunden Ende Oktober 2026." },
+      { "icon": "box", "titel": "Wofür", "text": "Kleidung, Schuhe und Accessoires: als Fix-Box mit Stylisten-Auswahl oder direkt im Freestyle-Shop." },
+      { "icon": "dollar", "titel": "Wie das Geld fließt", "text": "Bezahlt wird, was man behält. Je Fix 20 $ Styling-Gebühr oder 49 $ im Jahr, beides wird angerechnet." }
+    ],
+    "beleg": [0, 2]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Kleidung gibt es überall: Stitch Fix konkurriert laut Jahresbericht auch über den Preis. Die Zahl der aktiven Kunden sinkt seit 2023, zuletzt um 1,6 % auf 2,271 Mio.",
+    "worauf": [
+      { "icon": "pct", "titel": "Marge der Ware", "text": "Bruttomarge 44,0 % im Quartal bis Oktober 2026; im Geschäftsjahr 2026 waren es 43,7 %." },
+      { "icon": "up", "titel": "Umsatz je Kunde", "text": "588 $ je aktivem Kunden im Oktober 2026, 5,2 % mehr als ein Jahr zuvor." },
+      { "icon": "globe", "titel": "Einkauf in China", "text": "Fast alle Ware kommt von Lieferanten, die meist in China fertigen lassen. Zölle verteuern den Einkauf." }
+    ],
+    "beleg": [0, 1, 2, 3]
+  },
+  "zuletzt": [
+    { "datum": "2026-12-10", "art": "ergebnis", "text": "Erstes Quartal 2026/27 (bis 31.10.2026): Umsatz 329,4 Mio. $, 3,7 % weniger als ein Jahr zuvor; Verlust 4,2 Mio. $.", "beleg": [2] },
+    { "datum": "2026-09-23", "art": "ergebnis", "text": "Geschäftsjahr 2026 (bis 01.08.2026): Umsatz 1.348,1 Mio. $, 6,4 % mehr als im Vorjahr; Verlust 12,6 Mio. $.", "beleg": [1] }
+  ],
   "belege": [
     { "titel": "Stitch Fix: Jahresbericht Geschäftsjahr 2026 (Form 10-K, Kennzahlen, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1576942/000162828026063365/sfix-20260801.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Stitch Fix: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1576942/000162828026063208/exhibit991-fy26.htm", "abgerufen": "2026-12-06" }
+    { "titel": "Stitch Fix: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1576942/000162828026063208/exhibit991-fy26.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Stitch Fix: Ergebnisse erstes Quartal Geschäftsjahr 2027 (Pressemitteilung, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1576942/000162828026078398/exhibit991-q127.htm", "abgerufen": "2026-12-17" },
+    { "titel": "Stitch Fix: Quartalsbericht bis 31.10.2026 (Form 10-Q, aktive Kunden)", "url": "https://www.sec.gov/Archives/edgar/data/1576942/000162828026078436/sfix-20261031.htm", "abgerufen": "2026-12-17" }
   ]
 }
