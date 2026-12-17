@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "KPLT",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Mietkauf-App, Ladenkette und Kreditgeber sind seit August *eine* Firma.",
   "satz": "Katapult vermietet Möbel und Elektronik auf Raten, mit Aaron's-Läden und Online-Mietkauf, und vergibt über CCFI Kredite an Menschen mit schwacher Bonität.",
@@ -33,9 +33,36 @@
     "richtig": 1,
     "text": "Die Kreditsparte CCFI brachte 448,8 von 753,9 Mio. $, rund 60 %."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Kunden mit schwacher Bonität: Mieter bei Aaron's und Katapult, Kreditnehmer bei Speedy Cash."},
+      {"icon": "store", "titel": "Wofür", "text": "Möbel, Elektronik und Geräte zur Miete mit Kaufoption sowie Kredite und Scheckeinlösung."},
+      {"icon": "pct", "titel": "Wie das Geld fließt", "text": "Mietraten, Zinsen und Gebühren; im 3. Quartal 2026 kamen 448,8 von 753,9 Mio. $ aus Krediten."}
+    ],
+    "beleg": [0]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Laut Quartalsbericht sorgen Mietläden, Ratenanbieter und Kreditgeber für starken Wettbewerb, der zu Preissenkungen zwingen könnte; der Quartalsverlust betrug 28,0 Mio. $.",
+    "worauf": [
+      {"icon": "users", "titel": "Zahlungsfähigkeit der Kunden", "text": "Beide Geschäfte laufen mit Kunden schwacher Bonität; ihre Zahlungen bestimmen die Erlöse."},
+      {"icon": "bank", "titel": "Schulden und Zinsen", "text": "Ende September 2026 standen rund 1,95 Mrd. $ Schulden in den Büchern."},
+      {"icon": "pct", "titel": "Preisdruck im Wettbewerb", "text": "Der Bericht nennt Konkurrenz, die Preise senken oder Prüfregeln lockern könnte."}
+    ],
+    "beleg": [0]
+  },
+  "zuletzt": [
+    {"datum": "2026-08-11", "art": "uebernahme", "text": "Katapult schließt den Zusammenschluss mit CCFI und Aaron's ab; deren Eigentümer erhalten Katapult-Aktien.", "beleg": [3, 0]},
+    {"datum": "2026-11-12", "art": "ergebnis", "text": "Katapult meldet für das dritte Quartal 2026 einen Umsatz von 753,9 Mio. $ und einen Verlust von 28,0 Mio. $.", "beleg": [5, 0]},
+    {"datum": "2026-11-25", "art": "sonstiges", "text": "Katapult schließt eine neue Kreditlinie über 110 Mio. $ ab und zahlt damit rund 63,1 Mio. $ alter Kredite zurück.", "beleg": [4]}
+  ],
   "belege": [
     { "titel": "Katapult Holdings: Quartalsbericht Form 10-Q, Quartal bis 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1785424/000178542426000009/kplt-20260930.htm", "abgerufen": "2026-12-09" },
     { "titel": "Katapult Holdings: Ergebnisse drittes Quartal 2026 (Pressemitteilung, 12.11.2026)", "url": "https://www.financialcontent.com/article/gnwcq-2026-11-12-katapult-holdings-reports-third-quarter-2026-results", "abgerufen": "2026-12-09" },
-    { "titel": "Katapult, The Aaron's Company und CCF Holdings schließen Zusammenschluss ab (Pressemitteilung, 11.08.2026)", "url": "https://finviz.com/news/380600/katapult-the-aarons-company-and-ccf-holdings-complete-business-combination-to-create-a-scaled-financial-solutions-platform-for-nonprime-consumers", "abgerufen": "2026-12-09" }
+    { "titel": "Katapult, The Aaron's Company und CCF Holdings schließen Zusammenschluss ab (Pressemitteilung, 11.08.2026)", "url": "https://finviz.com/news/380600/katapult-the-aarons-company-and-ccf-holdings-complete-business-combination-to-create-a-scaled-financial-solutions-platform-for-nonprime-consumers", "abgerufen": "2026-12-09" },
+    {"titel": "Katapult Holdings: Form 8-K vom 11.08.2026 (Abschluss des Zusammenschlusses, Item 2.01)", "url": "https://www.sec.gov/Archives/edgar/data/1785424/000110465926094116/tm2622446d5_8k.htm", "abgerufen": "2026-12-17"},
+    {"titel": "Katapult Holdings: Form 8-K vom 30.11.2026 (neue Kreditlinie, Item 1.01)", "url": "https://www.sec.gov/Archives/edgar/data/1785424/000178542426000012/kplt-20261125.htm", "abgerufen": "2026-12-17"},
+    {"titel": "Katapult Holdings: Form 8-K vom 12.11.2026 (Ergebnisse drittes Quartal 2026, Item 2.02)", "url": "https://www.sec.gov/Archives/edgar/data/1785424/000178542426000003/aan-20261112.htm", "abgerufen": "2026-12-17"}
   ]
 }

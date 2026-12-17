@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "KEEL",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Ein Bitcoin-Schürfer, der zum *Rechenzentrum*-Anbieter werden will.",
   "satz": "Keel Infrastructure, früher Bitfarms, schürft noch Bitcoin und baut seine Standorte mit Stromanschluss zu Rechenzentren für KI und Hochleistungsrechnen um.",
@@ -12,7 +12,7 @@
     { "icon": "brain", "name": "KI-Rechnen" }
   ],
   "staerken": [
-    { "icon": "bolt", "titel": "Viel Strom gesichert", "kurz": "2,2 GW in der Pipeline.", "text": "Keel hat eine Entwicklungspipeline von 2,2 GW mit bestehenden Netzanschlüssen, davon 478 MW gesicherte Rechenzentrumsleistung. Strom ist für Rechenzentren knapp." },
+    { "icon": "bolt", "titel": "Strom-Pipeline", "kurz": "2,2 GW in der Entwicklung.", "text": "Keel hat eine Entwicklungspipeline von 2,2 GW mit bestehenden Netzanschlüssen, davon 478 MW gesicherte Rechenzentrumsleistung. Ob daraus Mietverträge werden, ist offen." },
     { "icon": "wallet", "titel": "Hohe Liquidität", "kurz": "Rund 780 Mio. $ Bargeld.", "text": "Anfang November 2026 hatte das Unternehmen laut eigener Mitteilung rund 780 Mio. $ frei verfügbares Bargeld. Im dritten Quartal 2026 verkaufte es 2.520 Bitcoin für 192 Mio. $." },
     { "icon": "up", "titel": "Umsatz gewachsen", "kurz": "Plus 72 % auf 229 Mio. $.", "text": "2025 stieg der Umsatz von 133,3 auf 229,3 Mio. $." }
   ],
@@ -27,10 +27,36 @@
     "richtig": 0,
     "text": "Bitfarms benannte sich 2026 in Keel Infrastructure um und zog den Firmensitz in die USA."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "coin", "titel": "Wer zahlt", "text": "Heute das Bitcoin-Netzwerk (Mining in Kanada); künftig sollen Hyperscaler und KI-Firmen mieten."},
+      {"icon": "bolt", "titel": "Wofür", "text": "Rechenleistung zum Bitcoin-Schürfen; geplant: Rechenzentren für KI, 2,2 GW Strom in der Pipeline."},
+      {"icon": "cal", "titel": "Wie das Geld fließt", "text": "Bitcoin-Belohnungen, täglich verkauft; geplant sind langfristige Mietverträge für Rechenzentren."}
+    ],
+    "beleg": [4, 5]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Bitcoin-Mining ist ein Rohstoffgeschäft mit Preis von außen, die Rechenzentren sind noch im Bau: Umsatz im 3. Quartal 2026 27,6 Mio. $ nach 68,0 Mio. $.",
+    "worauf": [
+      {"icon": "coin", "titel": "Bitcoin-Preis", "text": "Das Rest-Mining hängt am Kurs: 10 % Preisänderung ändern den Umsatz im Quartal um 1,9 Mio. $."},
+      {"icon": "clock", "titel": "Umbau am Anfang", "text": "Der erste Umbau für KI-Rechnen begann im September 2026 in Washington (18 MW brutto)."},
+      {"icon": "bolt", "titel": "Strom und Konkurrenz", "text": "Der Bericht nennt günstigen Strom als Schlüssel und große, kapitalstarke Betreiber als Konkurrenz."}
+    ],
+    "beleg": [4, 5]
+  },
+  "zuletzt": [
+    {"datum": "2026-07-06", "art": "chefwechsel", "text": "Ganesh Aiyer, zuvor bei Digital Realty, einem Betreiber von über 300 Rechenzentren, wird President von Keel.", "beleg": [6]},
+    {"datum": "2026-11-05", "art": "ergebnis", "text": "Keel meldet für das dritte Quartal 2026 27,6 Mio. $ Umsatz nach 68,0 Mio. $; das Bitcoin-Mining in den USA endete.", "beleg": [3, 4]}
+  ],
   "belege": [
     { "titel": "Bitfarms Reports Fiscal Year 2025 Results (Mitteilung, Finviz)", "url": "https://finviz.com/news/341099/bitfarms-reports-fiscal-year-2025-results", "abgerufen": "2026-12-06" },
     { "titel": "Keel Infrastructure (KEEL) Q4 2025 earnings summary (Quartr)", "url": "https://quartr.com/events/keel-infrastructure-corp-keel-q4-2025_3gcuvytd", "abgerufen": "2026-12-06" },
     { "titel": "Bitfarms Rebrands To Keel Infrastructure, But Financial Engineering Still Weighs (Seeking Alpha)", "url": "https://seekingalpha.com/article/4888283-bitfarms-rebrands-to-keel-infrastructure-but-financial-engineering-still-weighs", "abgerufen": "2026-12-06" },
-    { "titel": "Keel Infrastructure: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1812477/000181247726000041/keelinfrastructureq326resu.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Keel Infrastructure: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1812477/000181247726000041/keelinfrastructureq326resu.htm", "abgerufen": "2026-12-09" },
+    {"titel": "Keel Infrastructure: Quartalsbericht zum 30.09.2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/1812477/000181247726000040/keel-20260930.htm", "abgerufen": "2026-12-17"},
+    {"titel": "Bitfarms (heute Keel Infrastructure): Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1812477/000121390026037514/ea0282809-10k_bitfarms.htm", "abgerufen": "2026-12-17"},
+    {"titel": "Keel Infrastructure: Neuer President (Form 8-K, 06.07.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1812477/000121390026075205/ea0297077-8k_keelinfra.htm", "abgerufen": "2026-12-17"}
   ]
 }
