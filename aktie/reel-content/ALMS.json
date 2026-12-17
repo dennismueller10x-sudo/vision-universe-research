@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "ALMS",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "hook": "In einem Quartal *94,9 Mio. $* Verlust, bei nur 1,9 Mio. $ Einnahmen.",
   "satz": "Alumis entwickelt Tabletten gegen Immunkrankheiten wie Schuppenflechte und Lupus; ein Medikament ist noch nicht zugelassen.",
   "karte": "Biotech gegen Immunkrankheiten",
@@ -18,11 +18,11 @@
   },
   "staerken": [
     { "icon": "chart", "titel": "Positive Phase-3-Daten", "kurz": "Beide Zulassungsstudien erfolgreich.", "text": "Der Wirkstoff Envudeucitinib (envu) erreichte in den Studien ONWARD1 und ONWARD2 bei Schuppenflechte die Hauptziele, deutlich besser als ein Scheinmedikament." },
-    { "icon": "wallet", "titel": "Volle Kasse", "kurz": "431,3 Mio. $ Ende September 2026.", "text": "Zum 30.09.2026 hatte Alumis 431,3 Mio. $ an Geld und Wertpapieren. Das Geld soll die Entwicklung und den geplanten Zulassungsantrag finanzieren." },
+    { "icon": "wallet", "titel": "Kasse Ende September", "kurz": "431,3 Mio. $ Ende September 2026.", "text": "Zum 30.09.2026 hatte Alumis 431,3 Mio. $ an Geld und Wertpapieren. Laut Quartalsbericht reicht das nicht für 12 Monate; im Dezember 2026 folgte ein Sparplan." },
     { "icon": "key", "titel": "Partner in Japan", "kurz": "Kaken zahlt für die Japan-Rechte.", "text": "Kaken Pharmaceutical hat die Rechte an envu für Hautkrankheiten in Japan. Daraus stammen die 24,1 Mio. $ Einnahmen des Jahres 2025." }
   ],
   "risiken": [
-    { "icon": "flask", "titel": "Noch keine Zulassung", "kurz": "Alles hängt an einem Wirkstoff.", "text": "Alumis hat noch kein Medikament auf dem Markt und hängt an envu. Der US-Zulassungsantrag soll im vierten Quartal 2026 folgen. Bei Lupus verfehlte envu in Phase 2b die Ziele." },
+    { "icon": "flask", "titel": "Noch keine Zulassung", "kurz": "Alles hängt an einem Wirkstoff.", "text": "Alumis hat noch kein Medikament auf dem Markt und hängt an envu. Der US-Zulassungsantrag ist seit Dezember 2026 eingereicht. Bei Lupus verfehlte envu in Phase 2b die Ziele." },
     { "icon": "down", "titel": "Hohe Verluste", "kurz": "94,9 Mio. $ Verlust im 3. Quartal 2026.", "text": "Im Quartal bis 30.09.2026 betrug der Nettoverlust 94,9 Mio. $, der aufgelaufene Verlust 1.232,0 Mio. $. Ohne Zulassung braucht Alumis weiter frisches Geld." },
     { "icon": "users", "titel": "Starke Konkurrenz", "kurz": "Sotyktu ist schon zugelassen.", "text": "Gegen Schuppenflechte gibt es bereits viele Mittel, darunter den zugelassenen TYK2-Hemmer Sotyktu (Deucravacitinib) und weitere Tabletten in Entwicklung." }
   ],
@@ -32,11 +32,36 @@
     "richtig": 1,
     "text": "Die 24,1 Mio. $ im Jahr 2025 kamen aus dem Vertrag mit Kaken. Ein eigenes Medikament ist noch nicht zugelassen."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Bisher nur der Partner Kaken aus Japan; envu ist noch nicht zugelassen." },
+      { "icon": "flask", "titel": "Wofür", "text": "Für die Rechte an envu bei Hautkrankheiten in Japan und für einen Teil der Entwicklungskosten." },
+      { "icon": "cal", "titel": "Wie das Geld fließt", "text": "20 Mio. $ im März 2025, dazu Kostenanteile und Meilensteine; Lizenzgebühren erst nach Zulassung." }
+    ],
+    "beleg": [0, 2]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Ohne zugelassenes Medikament hält nichts Kunden: Die 24,1 Mio. $ Einnahmen 2025 stammen aus dem Kaken-Vertrag; Sotyktu ist schon auf dem Markt.",
+    "worauf": [
+      { "icon": "health", "titel": "Zulassung in den USA", "text": "Der Zulassungsantrag für Schuppenflechte ist bei der FDA eingereicht; ob und wann die Behörde zulässt, ist offen." },
+      { "icon": "wallet", "titel": "Geld reicht nicht", "text": "431,3 Mio. $ (Ende Sept. 2026) reichen laut Quartalsbericht nicht für 12 Monate." },
+      { "icon": "flask", "titel": "Nur ein Anwendungsgebiet", "text": "Bei Lupus verfehlte envu in Phase 2b die Ziele; dort ist die Entwicklung pausiert." }
+    ],
+    "beleg": [0, 2, 4, 5]
+  },
+  "zuletzt": [
+    { "datum": "2026-12-09", "art": "sonstiges", "text": "Sparplan: rund ein Drittel weniger Stellen, Lupus pausiert, Schuppenflechte hat Vorrang; FDA-Antrag eingereicht.", "beleg": [4] },
+    { "datum": "2026-09-01", "art": "sonstiges", "text": "Die Phase-2b-Studie bei Lupus verfehlt die Haupt- und Nebenziele in der Gesamtgruppe.", "beleg": [5] }
+  ],
   "belege": [
     { "titel": "Alumis: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1847367/000184736726000006/alms-20251231x10k.htm", "abgerufen": "2026-12-06" },
     { "titel": "Alumis: Envudeucitinib in Phase-3-Programm bei Schuppenflechte (Pressemitteilung)", "url": "https://investors.alumis.com/news-releases/news-release-details/alumis-envudeucitinib-delivers-leading-skin-clearance-among-next", "abgerufen": "2026-12-06" },
     { "titel": "Alumis: Quartalsbericht zum 30.09.2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/1847367/000184736726000024/alms-20260930x10q.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Alumis: Ergebnisse drittes Quartal 2026 (Pressemitteilung, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1847367/000184736726000022/alms-ex99d1.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Alumis: Ergebnisse drittes Quartal 2026 (Pressemitteilung, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1847367/000184736726000022/alms-ex99d1.htm", "abgerufen": "2026-12-09" },
+    {"titel": "Alumis: Form 8-K vom 09.12.2026 (Item 2.05 Sparplan, Item 5.02 Finanzchef)", "url": "https://www.sec.gov/Archives/edgar/data/1847367/000110465926135956/tm2631443d1_8k.htm", "abgerufen": "2026-12-17"},
+    {"titel": "Alumis: Form 8-K vom 01.09.2026 (Lupus-Studie LUMUS, Phase 2b)", "url": "https://www.sec.gov/Archives/edgar/data/1847367/000110465926104145/tm2624540d1_8k.htm", "abgerufen": "2026-12-17"}
   ],
   "datenstand": "2026-09-30"
 }

@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "BLDP",
-  "stand": "2026-12-10",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Jeder zweite Umsatz-Dollar kommt aus *Bussen*, die mit Wasserstoff fahren.",
   "satz": "Ballard aus Kanada baut Brennstoffzellen, die aus Wasserstoff Strom machen, vor allem für Busse, Züge und Schiffe. Im August 2026 übernahm Ballard GeoPura Limited.",
@@ -44,9 +44,35 @@
     "richtig": 1,
     "text": "Züge: von 2,6 auf 25,5 Mio. $ Umsatz, fast das Zehnfache. Lkw und Stationär schrumpften."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Bus- und Zughersteller sowie Systemintegratoren bestellen Module; seit GeoPura auch Mieter." },
+      { "icon": "bolt", "titel": "Wofür", "text": "Brennstoffzellen-Module, die aus Wasserstoff Strom machen, dazu Strom-Aggregate und Wasserstoff." },
+      { "icon": "dollar", "titel": "Wie das Geld fließt", "text": "Module: Erlös bei Lieferung (Q3 2026: 21,6 Mio. $). Miete und Wasserstoff: 0,9 Mio. $." }
+    ],
+    "beleg": [2, 3]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Ballard hat keinen belegten Schutz: Der Jahresbericht nennt über ein Dutzend Wettbewerber, Batteriebusse sind eine Alternative, die Bruttomarge lag bei 20 %.",
+    "worauf": [
+      { "icon": "box", "titel": "Auftragsbestand", "text": "180,6 Mio. $ Ende September 2026, davon 61,4 Mio. $ für die nächsten 12 Monate." },
+      { "icon": "wallet", "titel": "Bargeld und Verlust", "text": "373,9 Mio. $ Bargeld Ende September 2026 (Vorjahr 525,7); Ziel: positives bereinigtes EBITDA im Q4 2027." },
+      { "icon": "pct", "titel": "Marge und Umsatz", "text": "Bruttomarge 20 % im 3. Quartal 2026 (Vorjahr 15 %); der Umsatz fiel um 31 % auf 22,5 Mio. $." }
+    ],
+    "beleg": [3, 5, 2]
+  },
+  "zuletzt": [
+    { "datum": "2026-08-28", "art": "uebernahme", "text": "Ballard schließt die Übernahme des britischen Anbieters GeoPura Limited ab (Wasserstoff-Stromaggregate, Wasserstofferzeugung).", "beleg": [4] },
+    { "datum": "2026-11-16", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 22,5 Mio. $ (minus 31 %), Bruttomarge 20 %, Bargeld 373,9 Mio. $.", "beleg": [5] }
+  ],
   "belege": [
     { "titel": "Ballard Power Systems: Lagebericht 2025 (MD&A, Exhibit 99.2 zum Form 40-F, Umsatz nach Märkten)", "url": "https://www.sec.gov/Archives/edgar/data/1453015/000162828026017045/ballard40-f992123125mda.htm", "abgerufen": "2026-12-06" },
     { "titel": "Ballard Power Systems: Jahresbericht 2025 (Form 40-F)", "url": "https://www.sec.gov/Archives/edgar/data/1453015/000162828026017045/bldp-20251231_d2.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Ballard Power Systems: Zwischenbericht drittes Quartal 2026 (Form 6-K, MD&A, Exhibit 99.2)", "url": "https://www.sec.gov/Archives/edgar/data/1453015/000162828026074003/bldp093026-ex992mda.htm", "abgerufen": "2026-12-10" }
+    { "titel": "Ballard Power Systems: Zwischenbericht drittes Quartal 2026 (Form 6-K, MD&A, Exhibit 99.2)", "url": "https://www.sec.gov/Archives/edgar/data/1453015/000162828026074003/bldp093026-ex992mda.htm", "abgerufen": "2026-12-10" },
+    { "titel": "Ballard Power Systems: Annual Information Form 2025 (Exhibit 99.3 zum Form 40-F; Wettbewerb, Kunden, Patente)", "url": "https://www.sec.gov/Archives/edgar/data/1453015/000162828026017045/ballard993123125annualinfo.htm", "abgerufen": "2026-12-17" },
+    { "titel": "Ballard Power Systems: Übernahme von GeoPura abgeschlossen (Form 6-K, Exhibit 99.1, 28.08.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1453015/000127956926000834/ex991.htm", "abgerufen": "2026-12-17" },
+    { "titel": "Ballard Power Systems: Ergebnisse drittes Quartal 2026 (Form 6-K, Exhibit 99.1, 16.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1453015/000127956926001079/ex991.htm", "abgerufen": "2026-12-17" }
   ]
 }
