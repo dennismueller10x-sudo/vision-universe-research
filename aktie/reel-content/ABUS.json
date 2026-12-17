@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "ABUS",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "0,3 Mio. $ Umsatz, aber 59,1 Mio. $ Gewinn im Quartal: Grund ist *Genevant*.",
   "satz": "Arbutus entwickelt ein Mittel gegen chronische Hepatitis B und verteidigt Patente auf Fett-Hüllen, mit denen mRNA in Körperzellen gelangt.",
@@ -26,7 +26,7 @@
     "text": "Laut Lizenzvertrag mit Genevant 20 % der 950 Mio. $, nach Abzug der Prozesskosten."
   },
   "staerken": [
-    { "icon": "shield", "titel": "Wertvolle Patente", "kurz": "Fett-Hüllen für mRNA.", "text": "Die LNP-Technik schützt Erbgut-Moleküle auf dem Weg in die Zelle. Moderna einigte sich im März 2026 auf 950 Mio. $ fester Zahlung; im Juli 2026 erhielt Arbutus daraus 178,4 Mio. $." },
+    { "icon": "shield", "titel": "Patent-Einnahmen", "kurz": "Fett-Hüllen für mRNA.", "text": "Die LNP-Technik schützt Erbgut-Moleküle auf dem Weg in die Zelle. Moderna einigte sich im März 2026 auf 950 Mio. $ fester Zahlung; im Juli 2026 erhielt Arbutus daraus 178,4 Mio. $." },
     { "icon": "flask", "titel": "Daten zu Imdusiran", "kurz": "Acht Patienten funktionell geheilt.", "text": "In zwei Phase-2a-Studien erreichten acht Patienten mit chronischer Hepatitis B in Kombination mit anderen Mitteln eine funktionelle Heilung." },
     { "icon": "pct", "titel": "Beteiligung an Genevant", "kurz": "Rund 16 % am Lizenzpartner.", "text": "Arbutus hält rund 16 % an Genevant, das die LNP-Technik an andere Firmen lizenziert, und ist so an deren Erlösen indirekt beteiligt." }
   ],
@@ -41,9 +41,36 @@
     "richtig": 0,
     "text": "73 % kamen von Qilu. Der Moderna-Vergleich wurde erst im März 2026 geschlossen."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Lizenznehmer und Vergleichspartner wie Moderna; für Patienten ist noch kein Mittel zugelassen."},
+      {"icon": "flask", "titel": "Wofür", "text": "Hepatitis-B-Mittel in Studien (Imdusiran, AB-101) und Lizenzen auf Fett-Hüllen (LNP) für mRNA."},
+      {"icon": "coin", "titel": "Wie das Geld fließt", "text": "Einmalzahlungen: 180,4 Mio. $ Umsatz in neun Monaten 2026, fast alles Lizenzumsatz von Genevant."}
+    ],
+    "beleg": [1, 3]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Imdusiran und AB-101 sind noch in Studien; das Geld kam 2026 aus einem Patentvergleich mit Moderna, nicht aus einem Produkt im Absatz.",
+    "worauf": [
+      {"icon": "flask", "titel": "Imdusiran in Studien", "text": "Phase 2a liegt vor; im Mai 2026 einigte man sich mit der FDA auf den Aufbau von Phase 2b. Nicht zugelassen."},
+      {"icon": "flask", "titel": "AB-101", "text": "Oraler PD-L1-Hemmer; die FDA hob am 22.10.2026 den klinischen Stopp (Clinical Hold) auf."},
+      {"icon": "wallet", "titel": "Geld und Rückkauf", "text": "Ende September 2026: 337,5 Mio. $ Mittel, im Oktober 230 Mio. $ für Rückkauf; laut Bericht reicht das Geld 12 Monate."}
+    ],
+    "begruendung": "Kein zugelassenes Mittel; die Umsätze 2026 stammen aus einmaligen Patentzahlungen, nicht aus einem wiederkehrenden Produktgeschäft.",
+    "beleg": [1, 3, 4]
+  },
+  "zuletzt": [
+    {"datum": "2026-11-10", "art": "ergebnis", "text": "Arbutus meldet für das 3. Quartal 2026 einen Gewinn von 59,1 Mio. $, vor allem durch eine Dividende von Genevant (67,3 Mio. $).", "beleg": [0]},
+    {"datum": "2026-07-16", "art": "sonstiges", "text": "Arbutus erhielt am 8.7.2026 rund 178 Mio. $ als Anteil an der Vergleichszahlung von Moderna (950 Mio. $ insgesamt).", "beleg": [5]}
+  ],
   "belege": [
     { "titel": "Arbutus Biopharma: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1, 10.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1447028/000117184326007311/exh_991.htm", "abgerufen": "2026-12-09" },
     { "titel": "Arbutus Biopharma: Jahresbericht 2025 (Form 10-K, Umsatz, Moderna-Vergleich)", "url": "https://www.sec.gov/Archives/edgar/data/1447028/000144702826000017/abus-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Arbutus Biopharma: Mitteilung zum Vergleich mit Moderna (Form 8-K, 03.03.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1447028/000117184326001299/f8k_030326.htm", "abgerufen": "2026-12-06" }
+    { "titel": "Arbutus Biopharma: Mitteilung zum Vergleich mit Moderna (Form 8-K, 03.03.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1447028/000117184326001299/f8k_030326.htm", "abgerufen": "2026-12-06" },
+    {"titel": "Arbutus Biopharma: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1447028/000144702826000064/abus-20260930.htm", "abgerufen": "2026-12-17"},
+    {"titel": "Arbutus Biopharma: Form 8-K vom 22.10.2026 (FDA hebt klinischen Stopp für AB-101 auf)", "url": "https://www.sec.gov/Archives/edgar/data/1447028/000117184326006753/f8k_102126.htm", "abgerufen": "2026-12-17"},
+    {"titel": "Arbutus Biopharma: Form 8-K vom 16.07.2026 (Moderna-Zahlung, Items 1.02 und 5.02)", "url": "https://www.sec.gov/Archives/edgar/data/1447028/000117184326004708/f8k_071626.htm", "abgerufen": "2026-12-17"}
   ]
 }

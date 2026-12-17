@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "ACRS",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Eine Pharmafirma ganz *ohne* eigenes zugelassenes Medikament.",
   "satz": "Entwickelt Wirkstoffe gegen Entzündungskrankheiten wie Neurodermitis und sucht Partner, die sie zur Zulassung und auf den Markt bringen.",
@@ -33,9 +33,35 @@
     "richtig": 1,
     "text": "Lizenzerlöse brachten im 3. Quartal 2026 1,2 von 1,5 Mio. $ Umsatz."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Bisher Lizenznehmer und Laborkunden, nicht Patienten: 1,5 Mio. $ Umsatz im 3. Quartal 2026."},
+      {"icon": "flask", "titel": "Wofür", "text": "Lizenzen auf Patente und Laborleistungen; eigene Medikamente sind noch in Studien."},
+      {"icon": "wallet", "titel": "Wie das Geld fließt", "text": "Lizenz- und Laborzahlungen decken die Kosten nicht; 2026 kam Geld aus Aktienverkäufen."}
+    ],
+    "beleg": [0, 3]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Noch ist kein Medikament zugelassen, und Bosakitug verfehlte im November 2026 das Hauptziel der Phase-2-Studie; andere Firmen zielen auf dasselbe TSLP.",
+    "worauf": [
+      {"icon": "flask", "titel": "Studien und Zulassung", "text": "Bosakitug verfehlte das Hauptziel; ATI-052 soll im 1. Quartal 2027 in Phase 2b starten."},
+      {"icon": "wallet", "titel": "Geld", "text": "Ende September 2026: 204,6 Mio. $ in Kasse; im Oktober kamen netto 46,7 Mio. $ aus neuen Aktien dazu."},
+      {"icon": "key", "titel": "Partner", "text": "Aclaris sucht Partner für Zulassung und Vertrieb; Lizenzumsatz im 3. Quartal 1,2 Mio. $ nach 2,8 Mio. $."}
+    ],
+    "beleg": [0, 3, 4, 5]
+  },
+  "zuletzt": [
+    {"datum": "2026-10-27", "art": "boerse", "text": "Aclaris gibt neue Aktien und Optionsscheine aus: 50,0 Mio. $ brutto, 46,7 Mio. $ netto.", "beleg": [5]},
+    {"datum": "2026-11-16", "art": "sonstiges", "text": "Die Phase-2-Studie ADMIRATION mit Bosakitug gegen Neurodermitis verfehlte ihr Hauptziel nach 24 Wochen.", "beleg": [4]}
+  ],
   "belege": [
     { "titel": "Aclaris Therapeutics: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1557746/000110465926020540/acrs-20251231x10k.htm", "abgerufen": "2026-12-06" },
     { "titel": "SEC EDGAR: Aclaris Therapeutics, Einreichungen", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1557746&type=10-K", "abgerufen": "2026-12-06" },
-    { "titel": "Aclaris Therapeutics: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1557746/000110465926123039/acrs-ex99d1.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Aclaris Therapeutics: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1557746/000110465926123039/acrs-ex99d1.htm", "abgerufen": "2026-12-09" },
+    {"titel": "Aclaris Therapeutics: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1557746/000110465926123374/acrs-20260930x10q.htm", "abgerufen": "2026-12-17"},
+    {"titel": "Aclaris Therapeutics: Form 8-K vom 16.11.2026 (Studienergebnis Bosakitug, Pläne ATI-052)", "url": "https://www.sec.gov/Archives/edgar/data/1557746/000110465926127478/acrs-20261116x8k.htm", "abgerufen": "2026-12-17"},
+    {"titel": "Aclaris Therapeutics: Form 8-K vom 27.10.2026 (Aktienausgabe, Item 1.01)", "url": "https://www.sec.gov/Archives/edgar/data/1557746/000110465926119231/tm2628355d1_8k.htm", "abgerufen": "2026-12-17"}
   ]
 }
