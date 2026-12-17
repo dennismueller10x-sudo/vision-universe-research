@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "VYX",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Sie verkauft Kassen, *baut* sie aber nicht mehr selbst.",
   "satz": "Anbieter von Kassen- und Selbstbedienungsgeräten mit Software, Bezahldiensten und Wartung für Handel und Gastro. Das Bankgeschäft in Japan ist seit 30.9.2026 verkauft.",
@@ -55,5 +55,28 @@
     { "titel": "NCR Voyix Reports Fourth Quarter and Full Year 2025 Results (Pressemitteilung)", "url": "https://www.businesswire.com/news/home/20260226726680/en/NCR-Voyix-Reports-Fourth-Quarter-and-Full-Year-2025-Results/", "abgerufen": "2026-12-06" },
     { "titel": "NCR Voyix: Quartalsbericht zum 30. September 2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/70866/000007086626000039/ncr-20260930.htm", "abgerufen": "2026-12-09" },
     { "titel": "NCR Voyix: Ergebnisse drittes Quartal 2026 (SEC, 8-K Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/70866/000007086626000038/exhibit991-q32026earningsr.htm", "abgerufen": "2026-12-09" }
+  ],
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Händler und Restaurants, von kleinen Betrieben bis zu den größten internationalen Ketten." },
+      { "icon": "cart", "titel": "Wofür", "text": "Kassen, Selbstbedienungskassen, Software, Bezahldienste sowie Wartung und Installation." },
+      { "icon": "loop", "titel": "Wie das Geld fließt", "text": "Hardware einmalig, Software, Wartung und Bezahlvorgänge laufend (62,4 % vom Umsatz 2025)." }
+    ],
+    "beleg": [0, 2]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["wechselkosten"],
+    "satz": "Wer Kassen und Software in vielen Filialen nutzt, tauscht sie nicht nebenbei aus: laufende Erlöse stiegen von 50,9 % (2023) auf 62,4 % (2025).",
+    "vergleich": [
+      { "name": "Toast", "text": "Im 10-K als Wettbewerber genannt; Marktanteile nennt der Bericht nicht." },
+      { "name": "Oracle", "text": "Im 10-K als Wettbewerber genannt; Marktanteile nennt der Bericht nicht." },
+      { "name": "Diebold Nixdorf", "text": "Im 10-K als Wettbewerber genannt; Marktanteile nennt der Bericht nicht." }
+    ],
+    "beleg": [0, 2]
+  },
+  "zuletzt": [
+    { "datum": "2026-09-30", "art": "verkauf", "text": "Der Verkauf des Bankgeschäfts in Japan wurde abgeschlossen; NCR Voyix konzentriert sich auf Handel und Restaurants.", "beleg": [2] },
+    { "datum": "2026-11-05", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 539 Mio. $ nach 677 Mio. $ im Vorjahresquartal, vor allem wegen des Umbaus im Hardware-Geschäft.", "beleg": [3] }
   ]
 }
