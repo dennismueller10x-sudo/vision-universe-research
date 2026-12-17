@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "BSVN",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Eine Bank mit nur *125* Vollzeitkräften und 1,6 Mrd. $ Krediten.",
   "satz": "Bank7 ist eine Geschäftsbank aus Oklahoma City für Firmen-, Hotel- und Energiekredite; seit 1. November 2026 mit Century Financial Services aus New Mexico.",
@@ -41,9 +41,33 @@
     "richtig": 0,
     "text": "Zwölf Filialen in Oklahoma, Texas und Kansas, bei 1,96 Mrd. $ Bilanzsumme Ende 2025."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Firmenkunden und ihre Inhaber in Oklahoma, Texas und Kansas; zwölf Filialen, Sitz in Oklahoma City."},
+      {"icon": "bank", "titel": "Wofür", "text": "Kredite für Gewerbeimmobilien, Hotels, Energie und Betriebe; dazu Firmen- und Privatkonten."},
+      {"icon": "wallet", "titel": "Wie das Geld fließt", "text": "Vor allem Kreditzinsen (117,5 Mio. $ im Jahr 2025), dazu Gebühren und Hypotheken."}
+    ],
+    "beleg": [0, 1]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "worauf": [
+      {"icon": "pct", "titel": "Zinsen und Gebühren", "text": "Laut 10-K zählen Zinsen und Preise im Wettbewerb mit größeren Banken mit mehr Mitteln."},
+      {"icon": "gear", "titel": "Kosten und Filialen", "text": "Die Effizienzquote lag 2025 bei 40,24 % (Vorjahr 37,90 %), bei wenigen kleinen Filialen."},
+      {"icon": "users", "titel": "Einlagen von Großkunden", "text": "Die 20 größten Einlagenbeziehungen hielten Ende 2025 28,5 % aller Einlagen."}
+    ],
+    "satz": "Bank7 arbeitet mit wenigen, kleinen Filialen und Kosten von 40,2 % der Erträge; der Bericht nennt Zinsen und Gebühren als wesentliche Wettbewerbsfaktoren.",
+    "begruendung": "Gewinn 2025: 43,1 Mio. $ bei rund 137 Mio. $ Erträgen, doch der 10-K nennt weder Marktanteil noch geschützte Kundenbasis; Kostenvorteil ohne Vergleichswerte.",
+    "beleg": [0]
+  },
+  "zuletzt": [
+    {"datum": "2026-11-01", "art": "uebernahme", "text": "Bank7 übernimmt Century Financial Services (Santa Fe, New Mexico) für 70,0 Mio. $ in bar und 1,23 Mio. Aktien.", "beleg": [2, 3]}
+  ],
   "belege": [
     { "titel": "Bank7 Corp.: Jahresbericht 2025 (Form 10-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1746129/000114036126009657/ef20060654_10k.htm", "abgerufen": "2026-12-06" },
     { "titel": "Bank7 Corp.: Ergebnisse Q4 und Gesamtjahr 2025 (Pressemitteilung, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1746129/000114036126001264/ef20063170_ex99-1.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Bank7 Corp.: Abschluss der Fusion mit Century Financial Services (Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1746129/000114036126041436/ef20084649_8k.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Bank7 Corp.: Abschluss der Fusion mit Century Financial Services (Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1746129/000114036126041436/ef20084649_8k.htm", "abgerufen": "2026-12-09" },
+    {"titel": "Bank7 Corp.: Quartalsbericht zum 30.09.2026 (Form 10-Q, Übernahme Century)", "url": "https://www.sec.gov/Archives/edgar/data/1746129/000114036126042788/ef20080535_10q.htm", "abgerufen": "2026-12-17"}
   ]
 }
