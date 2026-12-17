@@ -101,7 +101,8 @@ test('VD-4 Treiber und Verdrahtung: Schluessel nur abgeleitet, Fehler laut, depl
   assert.match(toml, /pattern = "daten\.visionuniverse\.de", custom_domain = true/); assert.doesNotMatch(toml.replace(/^#.*$/gm, ""), /usage_model/);
   const dep = readFileSync(new URL('../../../.github/workflows/deploy.yml', import.meta.url), 'utf8');
   const job = dep.slice(dep.indexOf('\n  daten-worker:'));
-  assert.match(job, /update\("vu-daten-upload-v1"\)/); assert.match(job, /secret put UPLOAD_KEY/); assert.doesNotMatch(job, /VU_HISTORY_S3_(BUCKET|ACCESS_KEY_ID|SECRET_ACCESS_KEY)/);
+  assert.match(job, /update\("vu-daten-upload-v1"\)/);
+  assert.match(job, /case "\$c" in 000\|5\?\?\)/, 'Smoke wartet, bis die neue Domain keine 5xx mehr liefert (Lauf 50067787083)'); assert.match(job, /secret put UPLOAD_KEY/); assert.doesNotMatch(job, /VU_HISTORY_S3_(BUCKET|ACCESS_KEY_ID|SECRET_ACCESS_KEY)/);
   const pr = readFileSync(new URL('../../../.github/workflows/pages-release.yml', import.meta.url), 'utf8');
   assert.match(pr, /data-origin\.mjs publish --site="\$SITE_ROOT" --worker/); assert.match(pr, /data-origin\.mjs confirm --site="\$P" --worker/);
   assert.doesNotMatch(pr, /VU_DATA_ORIGIN_S3_/);
