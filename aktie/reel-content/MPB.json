@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "MPB",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Eine Regionalbank, die vor allem durch *Übernahmen* wächst.",
   "satz": "Eine Regionalbank aus Harrisburg in Pennsylvania, die Kredite an Firmen und Privatkunden vergibt und Einlagen von 6,1 Mrd. $ verwaltet.",
@@ -33,11 +33,36 @@
     "richtig": 0,
     "text": "Die Übernahme von William Penn wurde am 30. April 2025 abgeschlossen und brachte 727,7 Mio. $ an Vermögenswerten."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Firmen, Immobilieninvestoren, Privatkunden und Städte in Pennsylvania und New Jersey."},
+      {"icon": "bank", "titel": "Wofür", "text": "Kredite und Konten; Einlagen von 6,1 Mrd. $ finanzieren die Ausleihungen."},
+      {"icon": "wallet", "titel": "Wie das Geld fließt", "text": "Vor allem Zinsüberschuss (185,2 Mio. $ in neun Monaten 2026), dazu Gebühren (30,2 Mio. $)."}
+    ],
+    "beleg": [5, 6]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Mid Penn konkurriert laut Bericht über Zinsen, Service und Nähe zur Kundschaft; nur 15,1 % der Einlagen sind unverzinst, 26,6 % sind Termineinlagen.",
+    "worauf": [
+      {"icon": "pct", "titel": "Zinsspanne", "text": "Netto-Zinsmarge 3,93 % in den ersten neun Monaten 2026 nach 3,48 % im Vorjahreszeitraum."},
+      {"icon": "wallet", "titel": "Kosten der Einlagen", "text": "Nur 15,1 % der Einlagen sind unverzinst; 26,6 % sind Termineinlagen (30.09.2026)."},
+      {"icon": "pin", "titel": "Wirtschaft der Region", "text": "Das Geschäft hängt an 19 Landkreisen in Pennsylvania und 5 in New Jersey."}
+    ],
+    "beleg": [5, 6]
+  },
+  "zuletzt": [
+    {"datum": "2026-10-21", "art": "ergebnis", "text": "Drittes Quartal 2026: Gewinn 21,6 Mio. $ nach 18,3 Mio. $ im Vorjahresquartal.", "beleg": [1, 6]},
+    {"datum": "2026-11-02", "art": "chefwechsel", "text": "Scott Micklewright wird Betriebschef der Bank; der bisherige Betriebschef war Ende Oktober gegangen.", "beleg": [2, 3]}
+  ],
   "belege": [
     { "titel": "Mid Penn Bancorp: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Investor Relations)", "url": "https://investors.midpennbank.com/news-events/press-releases/news-details/2026/Mid-Penn-Bancorp-Inc--Reports-Fourth-Quarter-and-Full-Year-Earnings-Declares-61st-Consecutive-Quarterly-Dividend-and-Special-Dividend/default.aspx", "abgerufen": "2026-12-06" },
     { "titel": "Mid Penn Bancorp: Ergebnisse drittes Quartal 2026 (SEC, Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/879635/000087963526000058/mpb-20260930xexx991.htm", "abgerufen": "2026-12-09" },
     { "titel": "Mid Penn Bancorp: Form 8-K vom 2. November 2026 (neuer Betriebschef)", "url": "https://www.sec.gov/Archives/edgar/data/879635/000087963526000062/mpb-20261102.htm", "abgerufen": "2026-12-09" },
     { "titel": "Mid Penn Bancorp: Form 8-K vom 27. Oktober 2026 (Abgang des Betriebschefs)", "url": "https://www.sec.gov/Archives/edgar/data/879635/000087963526000060/mpb-20261023.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Business Wire: Mid Penn Bancorp meldet Ergebnisse für das vierte Quartal und das Gesamtjahr 2025", "url": "https://www.businesswire.com/news/home/20260121940804/en/Mid-Penn-Bancorp-Inc.-Reports-Fourth-Quarter-and-Full-Year-Earnings-Declares-61st-Consecutive-Quarterly-Dividend-and-Special-Dividend", "abgerufen": "2026-12-06" }
+    { "titel": "Business Wire: Mid Penn Bancorp meldet Ergebnisse für das vierte Quartal und das Gesamtjahr 2025", "url": "https://www.businesswire.com/news/home/20260121940804/en/Mid-Penn-Bancorp-Inc.-Reports-Fourth-Quarter-and-Full-Year-Earnings-Declares-61st-Consecutive-Quarterly-Dividend-and-Special-Dividend", "abgerufen": "2026-12-06" },
+    {"titel": "Mid Penn Bancorp: Jahresbericht 2025 (Form 10-K, Wettbewerb, Einlagen, Märkte)", "url": "https://www.sec.gov/Archives/edgar/data/879635/000087963526000026/mpb-20251231.htm", "abgerufen": "2026-12-17"},
+    {"titel": "Mid Penn Bancorp: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/879635/000087963526000068/mpb-20260930.htm", "abgerufen": "2026-12-17"}
   ]
 }

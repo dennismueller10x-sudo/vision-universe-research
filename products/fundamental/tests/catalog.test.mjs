@@ -158,8 +158,9 @@ test('Routen: Unteransichten im Query-Teil, Ranglisten und Branchen zweiteilig',
 test('Datenquellen der Oberflaeche: nur ausgelieferte Pfade, keine SEC-Rohdaten', () => {
   const src = readFileSync(new URL('../../../fundamental/engine/catalog.js', import.meta.url), 'utf8');
   const paths = [...new Set([...src.matchAll(/['"](\/[a-z0-9-]+\/data\/[^'"]*)['"]/g)].map((m) => m[1]))].sort();
+  // universe-US_REAL.fundamental.json: Spaltenauszug desselben Erzeugers (17.12.2026, Ladezeit)
   // /dashboard/data/analysts/shards/: Analysten-Konsens je Titel fuer das Produktuniversum (06.11.2026, ausgeliefert wie analyst_ratings.json)
-  assert.deepEqual(paths, ['/dashboard/data/analyst_ratings.json', '/dashboard/data/analysts/shards/', '/fundamental/data/history/', '/quant/data/market/discover-series/', '/screener/data/universe-US_REAL.json']);
+  assert.deepEqual(paths, ['/dashboard/data/analyst_ratings.json', '/dashboard/data/analysts/shards/', '/fundamental/data/history/', '/quant/data/market/discover-series/', '/screener/data/universe-US_REAL.fundamental.json', '/screener/data/universe-US_REAL.json']);
   assert.ok(existsSync(new URL('dashboard/data/analyst_ratings.json', root)));
   assert.doesNotMatch(src, /quant\/data\/sec|quant\/data\/fundamentals/);
   const release = readFileSync(new URL('scripts/vu2/build-release.mjs', root), 'utf8');

@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "RGNX",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Verdient das meiste Geld mit der Gentherapie eines *anderen* Konzerns.",
   "satz": "Ein US-Biotechunternehmen, das Gentherapien mit eigenen Virus-Genfähren (AAV) entwickelt und Lizenzgebühren auf das Novartis-Mittel Zolgensma erhält.",
@@ -42,10 +42,37 @@
     "richtig": 1,
     "text": "Novartis verkauft Zolgensma und Itvisma. Regenxbio erhielt daraus 2025 Gebühren von 83,2 Mio. $."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Pharmakonzerne: Novartis zahlt Gebühren, AbbVie und Nippon Shinyaku zahlen für gemeinsame Mittel." },
+      { "icon": "key", "titel": "Wofür", "text": "Für die Nutzung der NAV-Genfähren-Technik und für Entwicklung und Herstellung von Gentherapien." },
+      { "icon": "coin", "titel": "Wie das Geld fließt", "text": "Gebühr auf Partnerumsatz, dazu einmalige Vorab- und Meilensteinzahlungen (AbbVie: 100 Mio. $)." }
+    ],
+    "beleg": [0, 2, 4]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Noch kein eigenes Mittel ist zugelassen. Das Geld kommt aus Gebühren auf Novartis-Produkte und Partnerzahlungen; es reicht laut 10-Q bis ins späte 4. Quartal 2027.",
+    "worauf": [
+      { "icon": "flask", "titel": "RGX-202 gegen Duchenne", "text": "Antrag auf Zulassung laut Firma im 1. Quartal 2027 geplant; mögliche Zulassung 2. Jahreshälfte 2027." },
+      { "icon": "eye", "titel": "Sura-vec bei Augenleiden", "text": "Mit AbbVie: Ergebnisse der beiden Zulassungsstudien bei feuchter AMD stehen laut Firma im 4. Quartal 2026 an." },
+      { "icon": "down", "titel": "Sinkende Zolgensma-Gebühren", "text": "US-Patente liefen im Januar 2026 aus: Umsatz im 3. Quartal 9,2 statt 29,7 Mio. $ im Vorjahr." }
+    ],
+    "beleg": [2, 4, 0]
+  },
+  "zuletzt": [
+    { "datum": "2026-09-23", "art": "sonstiges", "text": "Patentstreit mit Sarepta beigelegt: Sarepta zahlt 39,0 Mio. $ an Regenxbio.", "beleg": [5] },
+    { "datum": "2026-08-24", "art": "sonstiges", "text": "Die FDA stoppt die Studie zu RGX-121 (Hunter-Syndrom); ein neuer Zulassungsantrag ist kurzfristig nicht geplant.", "beleg": [3] },
+    { "datum": "2026-06-29", "art": "sonstiges", "text": "Regenxbio verdient einen Meilenstein von 100 Mio. $ von AbbVie: erster Patient in der Studie bei diabetischer Retinopathie.", "beleg": [6] }
+  ],
   "belege": [
     { "titel": "REGENXBIO: Jahresbericht 10-K 2025 (Umsatz nach Quellen, FDA-Bescheid, Pipeline)", "url": "https://www.sec.gov/Archives/edgar/data/1590877/000119312526094013/rgnx-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "SEC EDGAR: Firmenseite REGENXBIO mit Pflichtmitteilungen", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=RGNX&type=10-K", "abgerufen": "2026-12-06" },
     { "titel": "REGENXBIO: Ergebnisse drittes Quartal 2026 (Form 8-K, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1590877/000119312526448559/rgnx-ex99_1.htm", "abgerufen": "2026-12-09" },
-    { "titel": "REGENXBIO: Form 8-K vom 24.08.2026 (klinischer Stopp RGX-121)", "url": "https://www.sec.gov/Archives/edgar/data/1590877/000119312526363786/rgnx-20260824.htm", "abgerufen": "2026-12-09" }
+    { "titel": "REGENXBIO: Form 8-K vom 24.08.2026 (klinischer Stopp RGX-121)", "url": "https://www.sec.gov/Archives/edgar/data/1590877/000119312526363786/rgnx-20260824.htm", "abgerufen": "2026-12-09" },
+    { "titel": "REGENXBIO: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1590877/000119312526448581/rgnx-20260930.htm", "abgerufen": "2026-12-17" },
+    { "titel": "REGENXBIO: Form 8-K vom 23.09.2026 (Vergleich mit Sarepta, Item 1.01)", "url": "https://www.sec.gov/Archives/edgar/data/1590877/000119312526399377/rgnx-20260923.htm", "abgerufen": "2026-12-17" },
+    { "titel": "REGENXBIO: Form 8-K vom 29.06.2026 (Meilenstein AbbVie, Item 8.01)", "url": "https://www.sec.gov/Archives/edgar/data/1590877/000119312526286825/rgnx-20260623.htm", "abgerufen": "2026-12-17" }
   ]
 }

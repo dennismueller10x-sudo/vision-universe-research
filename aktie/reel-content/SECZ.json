@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "SECZ",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Die Firma, die Fondsanteile von BlackRock auf die *Blockchain* bringt.",
   "satz": "Securitize macht aus Fonds und Wertpapieren digitale Token auf der Blockchain und verwaltet sie, etwa für BlackRocks Fonds BUIDL.",
@@ -33,8 +33,34 @@
     "richtig": 1,
     "text": "Securitize fusionierte mit dem Börsenmantel Cantor Equity Partners II und ist seit Juli 2026 notiert."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Fondsmanager und Emittenten; im 3. Quartal 2026 brachte ein Vertragspartner 48 % des Umsatzes."},
+      {"icon": "code", "titel": "Wofür", "text": "Fonds und Wertpapiere als Token auf der Blockchain, dazu Register, Übertragungen, Fondsbuchhaltung."},
+      {"icon": "wallet", "titel": "Wie das Geld fließt", "text": "Gebühr bei der Anbindung plus laufende Gebühren; 62 % des Umsatzes im 3. Quartal aus Tokenisierung."}
+    ],
+    "beleg": [2, 3]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["lizenz"],
+    "satz": "Securitize bündelt Transfer Agent, Broker-Dealer und Handelssystem in einem Haus; laut eigenem Bericht 20,5 % Marktanteil bei tokenisierten Fonds.",
+    "vergleich": [
+      {"name": "Centrifuge, Superstate", "text": "Tokenisierungs-Plattformen, laut Securitize mit engerem Zulassungsrahmen."},
+      {"name": "Ondo Finance", "text": "Gibt frei übertragbare Token aus; laut RWA.xyz beim Vermögen zuletzt vor Securitize."}
+    ],
+    "beleg": [2, 0]
+  },
+  "zuletzt": [
+    {"datum": "2026-07-01", "art": "uebernahme", "text": "Securitize schließt die Fusion mit dem Börsenmantel Cantor Equity Partners II ab und heißt nun Securitize Corp.", "beleg": [4]},
+    {"datum": "2026-11-09", "art": "ergebnis", "text": "Securitize meldet die ersten Quartalszahlen als börsennotierte Firma: 18,6 Mio. $ Umsatz im 3. Quartal 2026.", "beleg": [5, 3]}
+  ],
   "belege": [
     { "titel": "Finance Magnates: Securitize Reports Record $5 Billion in Tokenized Assets as Ondo Claims the Lead", "url": "https://www.financemagnates.com/fintech/securitize-reports-record-5-billion-in-tokenized-assets-as-ondo-claims-the-lead/", "abgerufen": "2026-12-07" },
-    { "titel": "Yahoo Finance: Securitize revenue rises 39 % ahead of listing", "url": "https://finance.yahoo.com/markets/stocks/articles/securitize-revenue-rises-39-ahead-160200756.html", "abgerufen": "2026-12-07" }
+    { "titel": "Yahoo Finance: Securitize revenue rises 39 % ahead of listing", "url": "https://finance.yahoo.com/markets/stocks/articles/securitize-revenue-rises-39-ahead-160200756.html", "abgerufen": "2026-12-07" },
+    {"titel": "Securitize Holdings: Vorabinformation zur Fusion (Form 424B3, Geschäft, Wettbewerb, Marktanteil)", "url": "https://www.sec.gov/Archives/edgar/data/2094496/000121390026065825/ea0264119-11.htm", "abgerufen": "2026-12-17"},
+    {"titel": "Securitize: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC, Umsatz, Erlöserfassung)", "url": "https://www.sec.gov/Archives/edgar/data/2094496/000162828026073910/secz-20260930.htm", "abgerufen": "2026-12-17"},
+    {"titel": "Securitize: Abschluss der Fusion (Form 8-K, Items 2.01 und 3.01)", "url": "https://www.sec.gov/Archives/edgar/data/2094496/000121390026076444/ea0297239-8k_securitize.htm", "abgerufen": "2026-12-17"},
+    {"titel": "Securitize: Ergebnisse drittes Quartal 2026 (Form 8-K, Item 2.02)", "url": "https://www.sec.gov/Archives/edgar/data/2094496/000162828026072194/secz-20261109.htm", "abgerufen": "2026-12-17"}
   ]
 }

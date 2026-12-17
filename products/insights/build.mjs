@@ -10,6 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
+import { createHash } from 'node:crypto';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '../..');
@@ -101,7 +102,7 @@ function datenBox(t, a) {
 }
 
 // Bild im Text: groß über die Spalte oder als Porträt neben dem Text; Bildnachweis immer sichtbar
-const figur = (b) => `<figure class="in-figur${b.stil === 'portrait' ? ' in-figur--portrait' : ''}"><img src="${b.src}" alt="${esc(b.alt)}" loading="lazy"><figcaption>${b.text ? esc(b.text) + ' · ' : ''}Bild: ${esc(b.quelle)}</figcaption></figure>`;
+const figur = (b) => `<figure class="in-figur${b.stil === 'portrait' ? ' in-figur--portrait' : ''}"><img src="${b.src}"${b.stil === 'portrait' ? '' : srcset(b.src, '(max-width: 720px) 100vw, 672px')} alt="${esc(b.alt)}" loading="lazy"><figcaption>${b.text ? esc(b.text) + ' · ' : ''}Bild: ${esc(b.quelle)}</figcaption></figure>`;
 // Diagramm im Artikel (Owner 18.11.2026: Zahlen im Text bekommen ein Diagramm). Statisches HTML, kein Skript.
 //   "diagramm": { "titel": "...", "art": "saeulen" | "balken", "einheit": "Mrd. $", "quelle": "...", "hinweis": "...",
 //                 "werte": [["Q3 25", 57.0], ["Q3 26", 115.8, true]] }   (true = hervorgehoben, Neongrün)
@@ -132,7 +133,25 @@ const PRUEFVERMERK = {
 // Aufmacher: Pressebild oder, ohne passendes Bild (bild.typ "app"), drei App-Screens der ersten Aktie auf Neongrün
 const aufmacher = (a) => (a.bild.typ === 'app'
   ? `<figure class="in-bild in-bild--app" aria-label="${esc(a.bild.alt)}">${(a.appScreens?.[a.ticker[0]] || []).map((s) => `<img src="${s.src}" alt="${esc(s.label)}-Ansicht in der Vision-Universe-App" width="390" height="844">`).join('')}<figcaption>Vision-Universe-App</figcaption></figure>`
-  : `<figure class="in-bild"><img src="${a.bild.src}" alt="${esc(a.bild.alt)}" width="1600" height="900" fetchpriority="high"><figcaption>${nachweis(a.bild)}</figcaption></figure>`);
+  : `<figure class="in-bild"><img src="${a.bild.src}"${srcset(a.bild.src, '(max-width: 720px) 100vw, 672px')} alt="${esc(a.bild.alt)}" width="1600" height="900" fetchpriority="high"><figcaption>${nachweis(a.bild)}</figcaption></figure>`);
+// Ladezeit (17.12.2026): Listenbilder stehen 104 px (Handy auch 54 px) breit, der Aufmacher auf dem Handy 390 px; die
+// 1600-px-Originale (~300 KB) luden auf der Übersicht über 5 MB. Je Original gibt es deshalb Verkleinerungen auf 320 px (Liste)
+// und 800 px (Aufmacher auf dem Handy) unter insights/img/v/. Der Name trägt den Hash des Originals, damit ein neues Bild unter
+// gleichem Namen nie eine alte Verkleinerung behält. Fehlt eine Verkleinerung, bleibt es beim Original; `node
+// products/insights/build.mjs` legt sie an (ImageMagick convert), `--check` meldet die Seite dann als veraltet.
+export const VARIANTEN = [320, 800];
+const VARIANTE_VERSION = 'v1';
+const varianteHash = new Map();
+export const varianteName = (src, w) => {
+  if (!varianteHash.has(src)) varianteHash.set(src, createHash('sha1').update(fs.readFileSync(path.join(root, src))).update(VARIANTE_VERSION).digest('hex').slice(0, 8));
+  return src.replace(/^\/insights\/img\//, '/insights/img/v/').replace(/\.[a-z]+$/i, '') + `-${varianteHash.get(src)}-${w}.jpg`;
+};
+const istInsightsBild = (src) => typeof src === 'string' && /^\/insights\/img\/[^/]+\.jpe?g$/i.test(src) && fs.existsSync(path.join(root, src));
+const variante = (src, w) => { if (!istInsightsBild(src)) return null; const v = varianteName(src, w); return fs.existsSync(path.join(root, v)) ? v : null; };
+const kleinSrc = (src) => variante(src, 320) || src;
+const srcset = (src, sizes) => { const v = variante(src, 800), g = v && bildGroesse(path.join(root, src)), vg = v && bildGroesse(path.join(root, v)); return g && vg && g.w > vg.w ? ` srcset="${v} ${vg.w}w, ${src} ${g.w}w" sizes="${sizes}"` : ''; };
+// Alle Originale, die eine Verkleinerung bekommen: Aufmacher und Bilder im Text jedes Artikels
+export const variantenQuellen = (artikel) => [...new Set(artikel.flatMap((a) => [a.bild.typ === 'app' ? null : a.bild.src, ...a.abschnitte.flatMap((x) => [].concat(x.bild || []).map((y) => y && y.src))]).filter(istInsightsBild))];
 // Bildgröße aus dem JPEG-Kopf (ohne Abhängigkeiten). Für www zählt nur ein Querformat 16:9 (News-Bühne, Kacheln):
 // ist der Aufmacher anders geschnitten, nimmt www das erste passende Bild aus dem Artikel, sonst keins (Owner 23.11.2026).
 export function bildGroesse(file) {
@@ -303,12 +322,12 @@ const kurzDatum = (iso) => datumDE(iso).slice(0, 6);
 const name = (a, t) => (a.daten?.aktien?.[t]?.name || t).replace(/,$/, '');
 // Logo-Kachel des Prototyps (.lg.s): eingefrorenes Logo des Artikels, sonst das Kürzel; dahinter die Tagesbewegung (news.js)
 const tkLink = (a, t, gross = false) => { const logo = a.daten?.aktien?.[t]?.logo; return `<span class="in-tkl" role="img" aria-label="${esc(name(a, t))} (${t})"><span class="in-lg${gross ? '' : ''}">${logo ? `<img src="${logo}" alt="" width="34" height="34" loading="lazy">` : `<b>${t}</b>`}</span><span class="in-chg" data-in-chg="${t}"></span></span>`; };
-const artBild = (a) => (a.bild.typ === 'app' ? `<span class="in-art-bild in-art-bild--app"><img src="${bildSrc(a)}" alt="" loading="lazy" width="390" height="844"></span>` : `<span class="in-art-bild"><img src="${bildSrc(a)}" alt="" loading="lazy" width="1600" height="900"></span>`);
+const artBild = (a) => (a.bild.typ === 'app' ? `<span class="in-art-bild in-art-bild--app"><img src="${bildSrc(a)}" alt="" loading="lazy" width="390" height="844"></span>` : `<span class="in-art-bild"><img src="${kleinSrc(bildSrc(a))}" alt="" loading="lazy" width="1600" height="900"></span>`);
 // Artikelzeile (Prototyp „art“): Bild 104 px, Rubrik, Titel, Logos mit Tagesbewegung; dazu das Datum wie die Lesezeit im Titelbild
 const zeile = (a) => `<div class="in-art" data-in-tk="${a.ticker.join(' ')}">${artBild(a)}<div class="in-art-text"><span class="in-p in-p--dk in-p--sm">${esc(a.rubrik)}</span><a class="in-art-a" href="/insights/${a.slug}/">${esc(a.titel)}</a><div class="in-art-tk">${a.ticker.map((t) => tkLink(a, t)).join('')}<time class="in-zeit" datetime="${a.datum}">${kurzDatum(a.datum)}</time></div></div></div>`;
 const sh = (titel, mehr = '', href = '', id = '') => `<div class="in-sh"${id ? ` id="${id}"` : ''}><h2>${titel}</h2>${mehr ? `<a href="${href}">${mehr} ›</a>` : ''}</div>`;
 const held = (a) => `<section class="in-held" aria-label="Tagesthema">
-${a.bild.typ === 'app' ? `<span class="in-held-bild in-held-bild--app"><img src="${bildSrc(a)}" alt="" fetchpriority="high" width="390" height="844"></span>` : `<img class="in-held-bild" src="${a.bild.src}" alt="${esc(a.bild.alt)}" fetchpriority="high" width="1600" height="900">`}<span class="in-held-schatten"></span>
+${a.bild.typ === 'app' ? `<span class="in-held-bild in-held-bild--app"><img src="${bildSrc(a)}" alt="" fetchpriority="high" width="390" height="844"></span>` : `<img class="in-held-bild" src="${a.bild.src}"${srcset(a.bild.src, '100vw')} alt="${esc(a.bild.alt)}" fetchpriority="high" width="1600" height="900">`}<span class="in-held-schatten"></span>
 <div class="in-held-text"><span class="in-p in-p--sm">${esc(a.rubrik)} · <time datetime="${a.datum}" data-in-tag>${kurzDatum(a.datum)}</time></span><h1><a class="in-dehn" href="/insights/${a.slug}/">${esc(a.titel)}</a></h1><div class="in-held-tk">${a.ticker.map((t) => tkLink(a, t)).join('')}<span class="in-min">${lesezeit(a)} Min.</span></div></div>
 </section>`;
 // Kachel für Heft oder Report (Prototyp: Aktienmagazin-Kachel mit Titelseite 136 × 192, Pille, Titel, Zeile, Fortschritt, Knopf)
@@ -449,7 +468,25 @@ export function build() {
   return files;
 }
 
+// Verkleinerungen anlegen (nur beim Schreiben in den Arbeitsbaum) und solche ohne Original entfernen
+export function syncVarianten(artikel = loadArtikel()) {
+  const dir = path.join(root, 'insights/img/v'), soll = new Set(), neu = [];
+  fs.mkdirSync(dir, { recursive: true });
+  return import('../../scripts/website/www-news.mjs').then(({ verkleinere }) => {
+    for (const src of variantenQuellen(artikel)) for (const w of VARIANTEN) {
+      const v = varianteName(src, w), ziel = path.join(root, v);
+      soll.add(path.basename(v));
+      if (fs.existsSync(ziel)) continue;
+      try { verkleinere(path.join(root, src), ziel, w); } catch (e) { throw new Error(`Verkleinerung ${v} nicht möglich (ImageMagick convert nötig): ${e.message}`); }
+      neu.push(v);
+    }
+    for (const f of fs.readdirSync(dir)) if (!soll.has(f)) fs.rmSync(path.join(dir, f));
+    return neu;
+  });
+}
+
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+  if (!check && out === root) { const neu = await syncVarianten(); if (neu.length) console.log(`Bildverkleinerungen: ${neu.length} neu`); }
   const files = build(), stale = [];
   for (const [rel, text] of Object.entries(files)) {
     const p = path.join(out, rel), now = fs.existsSync(p) ? fs.readFileSync(p, 'utf8') : null;

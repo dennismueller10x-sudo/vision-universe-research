@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "PXED",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "hook": "Eine Universität, die an der *Börse* notiert ist.",
   "satz": "Die Muttergesellschaft der University of Phoenix, einer privaten Online-Hochschule für berufstätige Erwachsene, gegründet 1976.",
   "karte": "Online-Hochschule für Berufstätige",
@@ -32,10 +32,36 @@
     "richtig": 0,
     "text": "Gegründet 1976. Die Muttergesellschaft ist seit Oktober 2025 an der New Yorker Börse notiert."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Studierende, meist Berufstätige; 88,6 % der Gebühren kommen aus Bundesprogrammen."},
+      {"icon": "building", "titel": "Wofür", "text": "Online-Studiengänge der University of Phoenix, vor allem Bachelor (70 %) und Master (17 %)."},
+      {"icon": "cal", "titel": "Wie das Geld fließt", "text": "Studiengebühr je Kurs; der Umsatz wird gleichmäßig über die Studiendauer verbucht."}
+    ],
+    "beleg": [1]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Viele Hochschulen bieten Online-Studium für Berufstätige, teils billiger; laut Bericht ist Phoenix' früherer Vorteil kleiner geworden. Nettomarge 2026: 8,7 %.",
+    "worauf": [
+      {"icon": "bank", "titel": "Bundesgeld", "text": "88,6 % der Gebühren stammten 2026 aus Bundesprogrammen; die gesetzliche Grenze liegt bei 90 %."},
+      {"icon": "users", "titel": "Einschreibungen", "text": "Im Schnitt 83.700 Studierende im Geschäftsjahr 2026; 35,2 % kamen über Arbeitgeber."},
+      {"icon": "dollar", "titel": "Studiengebühren", "text": "Die Gebühren blieben von 2018 bis 2026 gleich; seit 2. November 2026 steigen sie für Neue."}
+    ],
+    "beleg": [1]
+  },
+  "zuletzt": [
+    {"datum": "2026-09-16", "art": "uebernahme", "text": "Phoenix übernimmt Fuel50 (KI-Plattform für Weiterbildung im Beruf) für rund 31,5 Mio. $ in bar; Abschluss am 30. September.", "beleg": [3, 1]},
+    {"datum": "2026-10-09", "art": "chefwechsel", "text": "Finanzchefin Blair Westblom verlässt die Firma; Michael Cochran wird kommissarischer Finanzchef.", "beleg": [4]},
+    {"datum": "2026-11-03", "art": "ergebnis", "text": "Geschäftsjahr 2026: Umsatz 1.017,0 Mio. $, Gewinn 88,9 Mio. $; Plan 2027: 970 bis 1.000 Mio. $ Umsatz.", "beleg": [0]}
+  ],
   "belege": [
     { "titel": "Phoenix Education Partners: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Pressemitteilung, SEC 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1600222/000119312526445352/pxed-ex99_1.htm", "abgerufen": "2026-12-06" },
     { "titel": "Phoenix Education Partners: Jahresbericht Geschäftsjahr 2026 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1600222/000119312526445323/pxed-20260831.htm", "abgerufen": "2026-12-06" },
-    { "titel": "SEC: Meldungen von Phoenix Education Partners (10-K Geschäftsjahr 2026, 8-K seither)", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001600222&type=8-K", "abgerufen": "2026-12-09" }
+    { "titel": "SEC: Meldungen von Phoenix Education Partners (10-K Geschäftsjahr 2026, 8-K seither)", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001600222&type=8-K", "abgerufen": "2026-12-09" },
+    {"titel": "Phoenix Education Partners: Form 8-K vom 16.09.2026 (Übernahme Fuel50)", "url": "https://www.sec.gov/Archives/edgar/data/1600222/000095014226002563/eh260831783_8k.htm", "abgerufen": "2026-12-17"},
+    {"titel": "Phoenix Education Partners: Form 8-K vom 09.10.2026 (Wechsel des Finanzchefs, Item 5.02)", "url": "https://www.sec.gov/Archives/edgar/data/1600222/000095014226002721/eh260840864_8k.htm", "abgerufen": "2026-12-17"}
   ],
   "datenstand": "2026-08-31"
 }
