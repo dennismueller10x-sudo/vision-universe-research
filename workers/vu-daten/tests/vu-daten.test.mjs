@@ -49,6 +49,13 @@ test('VD-2 Lesen: CORS nur fuer research, ETag/304, 404 ausserhalb; Schreiben nu
   assert.equal(g.headers.get('content-type'), 'application/gzip'); assert.equal(Buffer.from(await g.arrayBuffer()).toString(), 'gzip');
   const fremd = await f(B + '/' + key, {headers: {origin: 'https://fremd.example'}});
   assert.equal(fremd.status, 200); assert.equal(fremd.headers.get('access-control-allow-origin'), null); assert.equal(fremd.headers.get('vary'), 'Origin');
+  // Lokaler Pruefstand des Produktions-Smoke (http://127.0.0.1:<Port>): CORS erlaubt; aehnliche Fremdherkuenfte nicht.
+  for (const lokal of ['http://127.0.0.1:40119', 'http://localhost:8080']) {
+    const r = await f(B + '/' + key, {headers: {origin: lokal}}); assert.equal(r.headers.get('access-control-allow-origin'), lokal, lokal);
+  }
+  for (const nein of ['https://127.0.0.1:40119', 'http://127.0.0.1.fremd.example:80', 'http://localhost', 'http://10.0.0.1:80', 'https://research.visionuniverse.de.fremd.example']) {
+    const r = await f(B + '/' + key, {headers: {origin: nein}}); assert.equal(r.headers.get('access-control-allow-origin'), null, nein);
+  }
   assert.equal((await f(B + '/' + key, {headers: {'if-none-match': g.headers.get('etag')}})).status, 304);
   const h = await f(B + '/' + key, {method: 'HEAD'}); assert.equal(h.status, 200); assert.equal(h.headers.get('content-length'), '4');
   assert.equal((await f(B + '/site/slot-0/discover/data/stocks/US_REAL/NVDA.json')).status, 404);
