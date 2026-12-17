@@ -14,6 +14,13 @@
   var VERSION = 'fundamental-catalog-2.0.0';
   var HISTORY_BASE = '/fundamental/data/history/';
   var UNIVERSE_PATH = '/screener/data/universe-US_REAL.json';
+  /* Ladezeit (17.12.2026): Fundamental liest nur die Fundamentalspalten des Screener-Universums. Der Erzeuger
+   * (products/screener/producer/build-universe.mjs) schreibt daneben einen Spaltenauszug mit genau diesen Spalten
+   * (gleiches Schema, ~0,5 statt ~1,4 MB uebers Netz); fehlt er, liest die Seite das volle Universum. Gemessen mit einem
+   * Proxy ueber alle Ansichten, dazu jede Spalte, deren Name im Fundamental-Code oder in den Checklisten vorkommt
+   * (Test im Fundamental-Produkt). Braucht die Seite eine neue Spalte, gehoert sie hier dazu. */
+  var UNIVERSE_SLIM_PATH = '/screener/data/universe-US_REAL.fundamental.json';
+  var UNIVERSE_COLUMNS = ['s', 'n', 'ex', 'co', 'cls', 'sec', 'sic2', 'ipo', 'idx', 'th', 'was', 'price', 'mcap', 'ev', 'revGrowth', 'revCagr3', 'revCagr10', 'epsGrowth', 'epsCagr3', 'fcfGrowth', 'marginExp3y', 'grossMargin', 'opMargin', 'netMargin', 'fcfMargin', 'roe', 'roa', 'roic', 'cashConversion', 'debtToEquity', 'netDebtEbitda', 'cash', 'totalDebt', 'netCash', 'revenue', 'fcf', 'eps', 'pe', 'peg', 'ps', 'pb', 'evSales', 'evEbitda', 'pFcf', 'fcfYield', 'vq', 'nv'];
   var ANALYST_PATH = '/dashboard/data/analyst_ratings.json';
   /* Konsens je Titel fuer das Produktuniversum (products/analysten/producer/fetch-consensus.mjs): shards/<shardKey>.json, Schluessel securityId. */
   var CONSENSUS_SHARD_PATH = '/dashboard/data/analysts/shards/';
@@ -934,7 +941,7 @@
   function seriesPath(securityId) { return /^ref_[A-Z0-9_]{1,24}$/.test(securityId || '') ? SERIES_BASE + securityId + '.json' : null; }
   function longSeriesPath(p) { return /^\/quant\/data\/market\/discover-series-long\/ref_[A-Z0-9_]{1,24}\.json$/.test(p || '') ? p : null; }
 
-  var api = { VERSION: VERSION, CATS: CATS, METRICS: M, BY_ID: BY_ID, FORMULA: FORMULA, RANKINGS: RANKINGS, SIZES: SIZES, HISTORY_BASE: HISTORY_BASE, UNIVERSE_PATH: UNIVERSE_PATH, ANALYST_PATH: ANALYST_PATH, CONSENSUS_SHARD_PATH: CONSENSUS_SHARD_PATH, consensus: consensus,
+  var api = { VERSION: VERSION, CATS: CATS, METRICS: M, BY_ID: BY_ID, FORMULA: FORMULA, RANKINGS: RANKINGS, SIZES: SIZES, HISTORY_BASE: HISTORY_BASE, UNIVERSE_PATH: UNIVERSE_PATH, UNIVERSE_SLIM_PATH: UNIVERSE_SLIM_PATH, UNIVERSE_COLUMNS: UNIVERSE_COLUMNS, ANALYST_PATH: ANALYST_PATH, CONSENSUS_SHARD_PATH: CONSENSUS_SHARD_PATH, consensus: consensus,
     fromHistory: fromHistory, historicalPe: historicalPe, historicalValuation: historicalValuation, attachValuation: attachValuation, stepChange: stepChange, changeOf: changeOf, positionText: positionText, PEER_MODES: PEER_MODES,
     INDUSTRY_METRICS: INDUSTRY_METRICS, INDUSTRY_SCHEMA: INDUSTRY_SCHEMA, industryPath: industryPath, industrySeries: industrySeries,
     PEERS_PATH: PEERS_PATH, PEERS_SCHEMA: PEERS_SCHEMA, PEER_MIN: PEER_MIN, peerIndex: peerIndex, defaultGroup: defaultGroup, closeAfter: closeAfter, HIST_VAL: HIST_VAL, SHARE_TOLERANCE: SHARE_TOLERANCE, catalogCounts: catalogCounts, QUARTER_SUM: QUARTER_SUM, QUARTER_TOL: QUARTER_TOL, PE_TOLERANCE: PE_TOLERANCE, fromDiscover: fromDiscover, seriesOf: seriesOf, current: current, cagr: cagr, catalogFor: catalogFor, rolling: rolling, snapshot: snapshot, splitJumps: splitJumps, SPINOFF_FACTORS: SPINOFF_FACTORS, SPINOFF_EVIDENCE_VERSION: SPINOFF_EVIDENCE_VERSION, splitBasis: splitBasis,
