@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "PMTS",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "hook": "Die Firma hinter der *Plastikkarte* in vielen US-Geldbörsen.",
   "satz": "CPI Card Group stellt Debit-, Kredit- und Prepaid-Karten für US-Banken und Fintechs her, personalisiert sie und verpackt sie sicher.",
   "karte": "Hersteller von Bankkarten",
@@ -40,11 +40,38 @@
     "richtig": 0,
     "text": "Mit Card@Once bekommen Kunden eine fertig personalisierte Karte sofort in der Filiale."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Banken und Fintechs, oft über Partner; die zehn größten Kunden brachten 2025 über die Hälfte." },
+      { "icon": "card", "titel": "Wofür", "text": "Gedruckte, personalisierte Debit-, Kredit- und Prepaid-Karten, dazu Sofort-Ausgabe in der Filiale." },
+      { "icon": "loop", "titel": "Wie das Geld fließt", "text": "Bestellung nach Menge; Card@Once bringt Erlös für die Geräte und laufend für jede ausgegebene Karte." }
+    ],
+    "beleg": [0]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["lizenz", "wechselkosten"],
+    "satz": "Kartenfabriken brauchen die Sicherheitsfreigabe der Kartennetze, laut Bericht eine Hürde für Neue; Card@Once läuft bei rund 2.500 Banken (14.000 Geräte, Ende 2025).",
+    "vergleich": [
+      { "name": "CompoSecure", "text": "Im Bericht als Wettbewerber im Kartengeschäft genannt." },
+      { "name": "IDEMIA", "text": "Im Bericht als Wettbewerber im Kartengeschäft genannt." },
+      { "name": "Thales", "text": "Im Bericht als Wettbewerber im Kartengeschäft genannt." }
+    ],
+    "beleg": [0]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-04", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 158,4 Mio. $ (plus 15 %), Betriebsergebnis 15,7 Mio. $ nach 13,0 Mio. $ im Vorjahr.", "beleg": [4] },
+    { "datum": "2026-07-02", "art": "sonstiges", "text": "CPI kündigt an, 26,5 Mio. $ der 265,0 Mio. $ Anleihen mit 10 % Zins vorzeitig zurückzuzahlen (am 15.07.2026).", "beleg": [5] },
+    { "datum": "2026-06-29", "art": "chefwechsel", "text": "Terra Grantham, seit Februar 2026 kommissarisch im Amt, wird Finanzchefin.", "beleg": [6] }
+  ],
   "belege": [
     { "titel": "CPI Card Group: Jahresbericht Form 10-K für 2025 (SEC, Segmentangaben)", "url": "https://www.sec.gov/Archives/edgar/data/1641614/000110465926023812/pmts-20251231x10k.htm", "abgerufen": "2026-12-06" },
     { "titel": "CPI Reports Solid Fourth Quarter and Full Year 2025 Results (Pressemitteilung)", "url": "https://www.businesswire.com/news/home/20260305711785/en/CPI-Reports-Solid-Fourth-Quarter-and-Full-Year-2025-Results", "abgerufen": "2026-12-06" },
     { "titel": "CPI Reports Record Third Quarter 2026 Results (Pressemitteilung, 04.11.2026)", "url": "https://finviz.com/news/415262/cpi-reports-record-third-quarter-2026-results", "abgerufen": "2026-12-09" },
-    { "titel": "CPI Expands Proprietary Technology Platform with Acquisition of TRISM Business (24.06.2026)", "url": "https://www.barchart.com/story/news/2627389/cpi-expands-proprietary-technology-platform-with-acquisition-of-trism-business", "abgerufen": "2026-12-09" }
+    { "titel": "CPI Expands Proprietary Technology Platform with Acquisition of TRISM Business (24.06.2026)", "url": "https://www.barchart.com/story/news/2627389/cpi-expands-proprietary-technology-platform-with-acquisition-of-trism-business", "abgerufen": "2026-12-09" },
+    { "titel": "CPI Card Group: Quartalsbericht Form 10-Q zum 30.09.2026", "url": "https://www.sec.gov/Archives/edgar/data/1641614/000164161426000146/pmts-20260930.htm", "abgerufen": "2026-12-17" },
+    { "titel": "CPI Card Group: Form 8-K vom 06.07.2026 (Teilrückzahlung der Anleihen)", "url": "https://www.sec.gov/Archives/edgar/data/1641614/000164161426000108/pmts-20260702.htm", "abgerufen": "2026-12-17" },
+    { "titel": "CPI Card Group: Form 8-K vom 01.07.2026 (Finanzchefin ernannt)", "url": "https://www.sec.gov/Archives/edgar/data/1641614/000164161426000101/pmts-20260629.htm", "abgerufen": "2026-12-17" }
   ],
   "datenstand": "2026-09-30"
 }
