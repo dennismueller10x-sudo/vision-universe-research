@@ -592,8 +592,10 @@
         put(forms, MUSTER_GRID.map(function (p) { return tkForm(p, patternCount(X.meta, p[1]), patternDir(E, p[1])); }));
         if (E && E.doc) { var a = musterHead.querySelector("a"); if (a) a.firstChild.textContent = E.doc.types.length + " Formationen"; }
       });
-      /* „Heute neu im Chart“ braucht die Formationsspalte des Screener-Datensatzes: erst nach dem ersten Bild geladen. */
-      var go = function () { Promise.all([loadScreener(), loadSpark(), loadEvidence()]).then(function (r) { paintFresh(fresh, r[0], asOf, r[2]); }).catch(function () { fresh.removeAttribute("aria-busy"); put(fresh, el("p", { class: "tc-note tk-note", text: "Die Musterliste konnte nicht geladen werden." })); }); };
+      /* „Heute neu im Chart“: fertige Auswahl aus dem Index (Feld fresh, Erzeuger build-screener.mjs). Fehlt sie (Stand vor dem
+         ersten Erzeugerlauf), dieselbe Auswahl aus dem Screener-Datensatz, erst nach dem ersten Bild geladen. */
+      if (Array.isArray(ix.fresh)) { loadEvidence().then(function (E) { paintFresh(fresh, ix.fresh, E); }); return; }
+      var go = function () { Promise.all([loadScreener(), loadSpark(), loadEvidence()]).then(function (r) { paintFresh(fresh, M.freshList(r[0].ds, asOf), r[2]); }).catch(function () { fresh.removeAttribute("aria-busy"); put(fresh, el("p", { class: "tc-note tk-note", text: "Die Musterliste konnte nicht geladen werden." })); }); };
       if (navigator.connection && navigator.connection.saveData) { fresh.removeAttribute("aria-busy"); put(fresh, el("button", { type: "button", class: "vu-btn vu-btn--line vu-btn--sm", text: "Neue Muster laden", onclick: go })); }
       else if (global.requestIdleCallback) global.requestIdleCallback(go, { timeout: 1500 }); else setTimeout(go, 200);
     }).catch(function () {
@@ -602,7 +604,6 @@
     });
   }
   /* Ausgeschlossen: Linien, Kanaele und Kursluecken (zu haeufig fuer „neu im Chart“). */
-  var FRESH_SKIP = { SUPPORT_TRENDLINE: 1, RESISTANCE_TRENDLINE: 1, ASCENDING_CHANNEL: 1, DESCENDING_CHANNEL: 1, GAP_UP: 1, GAP_DOWN: 1 };
   /** Satz einer Musterkarte: „Doppeltop, nach unten aufgelöst“, „Dreieck, in Bildung“; Ausbrüche tragen die Richtung schon im Namen. */
   function freshSentence(f) {
     var name = M.plain(Q.FORMATION_TYPES[f[0]] || f[0]);
@@ -613,21 +614,13 @@
   /** Sechs Aktien mit dem juengsten Muster-Ereignis (Erkennung oder Ausbruch, hoechstens 5 Kalendertage vor dem Stand) als Karten
       wie im Prototyp: Logo, Name, Satz, Kursverlauf über die Kartenbreite, Tagesbewegung als Pille; die Richtung steht klein daneben.
       Ein Tipp öffnet die Aktien-Vorschau (data-vu-stock), „Ganz öffnen“ führt auf /aktie/#/<T>. */
-  function paintFresh(host, D, asOf, E) {
-    var ds = D.ds, C = ds.cols, cut = asOf ? new Date(Date.parse(asOf) - 5 * 864e5).toISOString().slice(0, 10) : "", pick = [];
-    for (var i = 0; i < ds.size; i++) {
-      if (!C.fresh[i] || C.frozenSince[i] || !C.formations[i]) continue;
-      var f = C.formations[i].filter(function (x) { return !FRESH_SKIP[x[0]] && (x[3] || x[2]) >= cut; })[0];
-      /* Nur gehandelte Werte ab 10 $ ohne Tagessprung ueber 15 % (Kleinstwerte und Ausreisser zuerst ausgeblendet). */
-      if (f && C.hasVolume[i] && C.close[i] >= 10 && !(Math.abs(C.chg1d[i]) > 0.15) && !C.suspectJumpAt[i]) pick.push({ i: i, f: f, at: f[3] || f[2], dir: f[1] === "CONFIRMED" && f[4] ? 1 : 0, vol: isNum(C.relVol[i]) ? C.relVol[i] : 0 });
-    }
-    /* Juengstes Ereignis zuerst, bestaetigte Ausbrueche mit Richtung vor Erkennungen, dann hoeheres relatives Volumen. */
-    pick.sort(function (a, b) { return a.at < b.at ? 1 : a.at > b.at ? -1 : b.dir - a.dir || b.vol - a.vol; });
+  function paintFresh(host, list, E) {
     host.removeAttribute("aria-busy");
-    put(host, pick.length ? pick.slice(0, 6).map(function (p) {
-      var row = ds.row(p.i), f = p.f, d = f[1] === "CONFIRMED" && f[4] ? (f[4] === "UP" ? 1 : -1) : patternDir(E, [f[0]]), name = shortName(row.n) || row.s;
+    put(host, list.length ? list.map(function (p) {
+      var f = p.f, row = { s: p.s, n: p.n, chg1d: p.chg1d, formations: [f] }, d = f[1] === "CONFIRMED" && f[4] ? (f[4] === "UP" ? 1 : -1) : patternDir(E, [f[0]]), name = shortName(row.n) || row.s;
+      var spark = p.sp || sparkMap && sparkMap[row.s];
       var sp = el("span", { class: "tk-nc-sp", "aria-hidden": "true" }); /* C06 Kleinform: Linie mit neongrüner Fläche und Endpunkt (assets/vu-chart.js). */
-      sp.innerHTML = sparkMap && sparkMap[row.s] && VC ? VC.sparkline(sparkMap[row.s], { width: 220, height: 80 }) : "";
+      sp.innerHTML = spark && VC ? VC.sparkline(spark, { width: 220, height: 80 }) : "";
       return el("a", { class: "tk-tile tk-tap tk-nc", role: "listitem", href: "/aktie/#/" + encodeURIComponent(row.s), "data-vu-stock": row.s, "data-vu-stock-name": name, title: M.hitSentence(row, [f[0]]) }, [
         el("span", { class: "tk-nc-h" }, [h(U.logo(row.s)), el("span", { class: "tk-f1" }, [el("b", { class: "tk-b8", text: name }), el("span", { class: "tk-xs tk-mut", text: freshSentence(f) })])]), sp,
         el("span", { class: "tk-nc-f" }, [h(U.chg(isNum(row.chg1d) ? row.chg1d * 100 : null)), el("span", { class: "tk-xs tk-mut", text: M.directionWords(d) })])]);

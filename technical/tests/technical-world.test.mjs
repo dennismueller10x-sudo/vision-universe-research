@@ -172,7 +172,9 @@ test("Index fuer Startseite und Chart Studio: deckungsgleich mit dem Datensatz, 
   const art = JSON.parse(readFileSync(join(root, "technical/data/screener-v1.json"), "utf8"));
   const raw = readFileSync(join(root, "technical/data/index-v1.json"), "utf8"), ix = JSON.parse(raw);
   assert.equal(ix.schemaVersion, M.INDEX_SCHEMA);
-  assert.deepEqual(ix, M.homeIndex(art), "Erzeuger und Rueckfall im Browser rechnen gleich");
+  const spark = existsSync(join(root, "technical/data/spark-v1.json")) ? JSON.parse(readFileSync(join(root, "technical/data/spark-v1.json"), "utf8")) : null, want = M.homeIndex(art, spark);
+  if (!("fresh" in ix)) delete want.fresh; // Stand vor dem ersten Erzeugerlauf mit "Heute neu im Chart" im Index (17.12.2026)
+  assert.deepEqual(ix, want, "Erzeuger und Rueckfall im Browser rechnen gleich");
   assert.deepEqual(ix.s, art.cols.s);
   assert.equal(ix.asOf, art.asOf);
   const ds = Q.createDataset(art);
@@ -337,4 +339,28 @@ test("Signal-Evidenz: Vertrag, Einordnung nachrechenbar, keine Signal-Sprache, T
   assert.match(M.READING_SHORT.NOT_SIGNIFICANT, /gesichert/);
   assert.match(M.READING_TEXT.NOT_SIGNIFICANT, /nicht, dass Gleichheit bewiesen ist/);
   for (const k of SE.READINGS) assert.doesNotMatch(M.READING_SHORT[k] + " " + M.READING_TEXT[k], /^kein Unterschied|kein belastbarer Unterschied/, k);
+});
+
+test("Heute neu im Chart: Auswahl steht im Index, die Startseite braucht den Screener-Datensatz nicht", () => {
+  const art = JSON.parse(readFileSync(join(root, "technical/data/screener-v1.json"), "utf8"));
+  const spark = existsSync(join(root, "technical/data/spark-v1.json")) ? JSON.parse(readFileSync(join(root, "technical/data/spark-v1.json"), "utf8")) : null;
+  const fresh = M.homeIndex(art, spark).fresh, ds = Q.createDataset(art), C = ds.cols, pos = {};
+  art.cols.s.forEach((t, i) => { pos[t] = i; });
+  const cut = new Date(Date.parse(art.asOf) - 5 * 864e5).toISOString().slice(0, 10);
+  assert.ok(fresh.length <= 6);
+  for (const p of fresh) {
+    const i = pos[p.s];
+    assert.ok(i >= 0, p.s);
+    assert.equal(p.n, C.n[i]);
+    assert.ok(C.close[i] >= 10 && C.hasVolume[i] && !(Math.abs(C.chg1d[i]) > 0.15), p.s + ": Filter");
+    assert.ok((p.f[3] || p.f[2]) >= cut, p.s + ": Ereignis aelter als fuenf Tage");
+    assert.ok(C.formations[i].some((f) => JSON.stringify(f) === JSON.stringify(p.f)), p.s + ": Formation aus dem Datensatz");
+    if (p.sp) assert.deepEqual(p.sp, spark.spark[spark.s.indexOf(p.s)]);
+    else assert.ok(!spark || spark.s.indexOf(p.s) < 0, p.s + ": Verlauf fehlt");
+  }
+  for (let k = 1; k < fresh.length; k++) assert.ok((fresh[k - 1].f[3] || fresh[k - 1].f[2]) >= (fresh[k].f[3] || fresh[k].f[2]), "juengstes zuerst");
+  assert.deepEqual(M.freshList(ds, art.asOf).map((p) => p.s), fresh.map((p) => p.s), "Rueckfall im Browser waehlt dieselben Titel");
+  assert.ok(JSON.stringify(fresh).length < 4000, "klein genug fuer den Index");
+  const app = readFileSync(join(root, "technical/app.js"), "utf8");
+  assert.match(app, /Array\.isArray\(ix\.fresh\)/, "Startseite nutzt die Auswahl aus dem Index");
 });
