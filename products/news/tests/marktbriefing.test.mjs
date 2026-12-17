@@ -86,6 +86,14 @@ test('MB-1 frische Sitzung: Karten aller Arten, Einordnung und Bewertung als eig
   assert.ok(b.counts.MARKET + b.counts.OWN === b.cards.length);
 });
 
+test('MB-1b Rotation: KGV-Karte setzt aus, wenn sie in den zwei letzten Ausgaben lief', () => {
+  const ids = (rc) => Engine.buildBriefing(inputs({ recentCards: rc })).cards.map((c) => c.id);
+  assert.ok(!ids([['overview', 'valuation'], ['overview']]).includes('valuation'));
+  assert.ok(!ids([['overview'], ['valuation']]).includes('valuation'));
+  assert.ok(ids([['overview'], ['breadth'], ['valuation']]).includes('valuation'));
+  assert.ok(ids([]).includes('valuation'));
+});
+
 test('MB-2 Frische: hängt eine Pflicht-Eingabe hinterher, entsteht kein Briefing', () => {
   const inp = inputs(); inp.series.SPY.points.pop();
   const b = Engine.buildBriefing(inp);
