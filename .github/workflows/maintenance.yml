@@ -66,6 +66,7 @@ jobs:
     outputs:
       r2_audit: ${{ steps.wahl.outputs.r2_audit }}
       cloudflare_audit: ${{ steps.wahl.outputs.cloudflare_audit }}
+      cloudflare_r2_rechte: ${{ steps.wahl.outputs.cloudflare_r2_rechte }}
       tiingo_scale: ${{ steps.wahl.outputs.tiingo_scale }}
       tiingo_abruf: ${{ steps.wahl.outputs.tiingo_abruf }}
       tiingo_24x5: ${{ steps.wahl.outputs.tiingo_24x5 }}
