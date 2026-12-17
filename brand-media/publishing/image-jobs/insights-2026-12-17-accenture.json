@@ -1,0 +1,22 @@
+{
+  "job_id": "insights-2026-12-17-accenture",
+  "purpose": "Insights 17.12.2026 Nachmittagslauf (Owner-Auftrag 15.12.2026): Accenture legt Zahlen zum ersten Quartal des Geschäftsjahres 2027 vor (Umsatz 19,4 Mrd. Dollar, Auftragseingang 21,5 Mrd. Dollar, KI-Beratung). KI-Bilder eigens für den Artikel nach Skill insights-tageslauf Stufe 3 (dauerhafte Owner-Freigabe 10.11.2026, Owner 07.12.2026: nie App-Bild als Aufmacher), keine Darstellung realer Personen, keine Logos, Limit 0,30 USD.",
+  "images": [
+    {
+      "id": "beratung-studio",
+      "model": "qwen-image-3",
+      "aspect_ratio": "16:9",
+      "resolution": "2k",
+      "negative_prompt": "text, letters, numbers, logo, watermark, brand name, emblem, flag, face, recognizable person, cartoon, fantasy, neon, gloomy, person, signage, readable screen",
+      "prompt": "Wide editorial photograph of an empty modern client innovation studio of a global IT consulting firm high above a city in the late afternoon: long meeting table with laptops, a large curved video wall showing abstract flowing data visualizations and network graphs without any text or numbers, glass walls, warm daylight and city skyline outside. Calm, factual, premium finance magazine look, the scene fills the frame edge to edge, high detail, photorealistic, no text, no logos, no people."
+    },
+    {
+      "id": "delivery-center",
+      "model": "qwen-image-3",
+      "aspect_ratio": "16:9",
+      "resolution": "2k",
+      "negative_prompt": "text, letters, numbers, logo, watermark, brand name, emblem, flag, face, recognizable person, cartoon, fantasy, neon, gloomy, person, signage, readable screen",
+      "prompt": "Wide editorial photograph of a large empty open-plan technology delivery center of an IT services company in the early morning: long rows of desks with dual monitors showing abstract blurred colorful code-like patterns without readable characters, ergonomic chairs, plants, big windows with soft light. Calm, factual, premium finance magazine look, the scene fills the frame edge to edge, high detail, photorealistic, no text, no logos, no people."
+    }
+  ]
+}
