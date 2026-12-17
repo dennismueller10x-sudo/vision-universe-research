@@ -1048,3 +1048,40 @@ main,.story,.steps,.step{overflow-x:clip}
 .rv-toast{position:absolute;left:50%;top:110px;z-index:5;margin:0;padding:9px 16px;border-radius:99px;background:#fff;color:#000;font-size:14px;font-weight:900;white-space:nowrap;opacity:0;transform:translate(-50%,-6px);transition:opacity .25s,transform .25s;pointer-events:none}
 .rv-toast.on{opacity:1;transform:translate(-50%,0)}
 @media(max-width:400px){.vr .vr-head .vr-rnd{width:40px;height:40px}}
+/* Vergleich KI-Chat / Profi-Tools / Vision Universe (Startseite und Über uns, Owner 17.12.2026) */
+.uu-vgl{padding-top:90px}
+.uu-vgl-s{max-width:720px;margin-top:18px;font-size:clamp(16px,1.4vw,19px);line-height:1.5;opacity:.8}
+.uu-tab{margin-top:30px;border-radius:28px;overflow:hidden;background:#f2f2f0}
+.uu-tr{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;align-items:center;border-top:1px solid #e2e2de}
+.uu-tr>*{padding:18px 20px;font-size:14.5px;line-height:1.4}
+.uu-tr>b{font-weight:800;font-size:15.5px}
+.uu-tr>span{opacity:.75}
+.uu-th{border-top:0}.uu-th>span{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;opacity:.6}
+.uu-tr>.uu-wir{background:#000;color:#fff;opacity:1;height:100%;display:flex;align-items:center}
+.uu-th>.uu-wir{color:var(--lime);opacity:1}
+.uu-wir i{font-style:normal;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--lime);color:#000;font-weight:900}
+@media (max-width:760px){.uu-tr{grid-template-columns:1fr 1fr 1fr}.uu-tr>b{grid-column:1/-1;padding-bottom:4px;background:#fff}.uu-th>span:first-child{display:none}.uu-tr>*{padding:12px 12px;font-size:13px}}
+.uu-engine{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:12px;align-items:stretch;margin-top:18px}
+.uu-engine>div{display:flex;flex-direction:column;gap:6px;padding:22px;border-radius:22px;background:#f2f2f0}
+.uu-engine>.uu-engine-k{background:#000;color:#fff}
+.uu-engine small{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--lime);color:#000;font-weight:900;font-size:13px}
+.uu-engine b{font-size:19px;font-weight:900;letter-spacing:-.02em}
+.uu-engine span{font-size:14px;line-height:1.45;opacity:.75}
+.uu-engine>i{align-self:center;font-style:normal;font-size:24px;font-weight:900}
+@media (max-width:760px){.uu-engine{grid-template-columns:1fr}.uu-engine>i{transform:rotate(90deg);justify-self:center}}
+/* Alleinstellungsmerkmale (Startseite und Über uns, Owner 17.12.2026) */
+.uu-usp{padding-top:90px}
+.uu-usp-g{display:grid;gap:16px;margin-top:30px}
+@media (min-width:760px){.uu-usp-g{grid-template-columns:1fr 1fr}}
+@media (min-width:1100px){.uu-usp-g{grid-template-columns:repeat(3,1fr)}}
+.uu-usp-c{position:relative;display:flex;justify-content:space-between;gap:14px;min-height:300px;padding:26px 0 0 26px;border-radius:28px;background:#f2f2f0;color:#000;overflow:hidden;transition:transform .3s}
+.uu-usp-c:hover{transform:translateY(-4px)}
+.uu-usp-c.dk{background:#000;color:#fff}
+.uu-usp-c.lime{background:var(--lime)}
+.uu-usp-t{display:flex;flex-direction:column;gap:10px;padding-bottom:26px;flex:1 1 58%}
+.uu-usp-t b{font-size:clamp(22px,2vw,28px);font-weight:900;letter-spacing:-.03em;line-height:1.05}
+.uu-usp-t span{font-size:14.5px;line-height:1.45;opacity:.8}
+.uu-usp-t i{margin-top:auto;font-style:normal;font-weight:800;font-size:14px;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px;text-decoration-color:var(--lime)}
+.uu-usp-c.lime .uu-usp-t i{text-decoration-color:#000}
+.uu-usp-ph{flex:0 0 36%;align-self:flex-end;margin-bottom:-60px;border-radius:20px 20px 0 0;overflow:hidden;box-shadow:0 0 0 4px #000;transform:rotate(-4deg) translateX(6px)}
+.uu-usp-ph img{display:block;width:100%;height:auto}
