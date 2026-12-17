@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "VSTS",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-10-02",
   "hook": "Arbeitskleidung, die man *mietet*: Vestis holt sie ab, wäscht sie und bringt sie zurück.",
   "satz": "Mietwäsche-Dienstleister für Firmen in den USA und Kanada. Chef: Jim Barber, Finanzchef seit September 2026: Russell Tiejema.",
@@ -41,9 +41,34 @@
     "richtig": 1,
     "text": "Rund 95 % des Umsatzes kommen aus Mietverträgen, bei denen Vestis regelmäßig liefert und abholt."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Firmen aller Größen, von Einzelbetrieben bis zu Konzernen: über 300.000 Kundenkonten." },
+      { "icon": "truck", "titel": "Wofür", "text": "Mietkleidung samt Wäsche und Reparatur, dazu Matten, Handtücher, Sanitär- und Erste-Hilfe-Bedarf." },
+      { "icon": "loop", "titel": "Wie das Geld fließt", "text": "Laufende Gebühr für wöchentliche Lieferung, meist mehrjährig; 95 % des Umsatzes im GJ 2026." }
+    ],
+    "beleg": [2]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["wechselkosten"],
+    "satz": "Mehrjährige Verträge mit Ausstiegskosten binden Kunden, doch der Markt ist preisempfindlich: 95 % des Umsatzes sind Miete, trotzdem sank er 2026 um 3,2 %.",
+    "vergleich": [
+      { "name": "Cintas", "text": "Laut Jahresbericht größer als Vestis (Vergleich nach Umsatz, Beschäftigten und Standorten)." },
+      { "name": "UniFirst", "text": "Ebenfalls landesweit tätig; im selben Vergleich des Jahresberichts hinter Vestis." }
+    ],
+    "beleg": [2]
+  },
+  "zuletzt": [
+    { "datum": "2026-09-28", "art": "chefwechsel", "text": "Russell Tiejema wird Finanzchef (EVP und CFO); er war zuvor Finanzchef bei US LBM.", "beleg": [0] },
+    { "datum": "2026-11-24", "art": "ergebnis", "text": "Geschäftsjahr 2026: Umsatz 2.646,3 Mio. $, minus 3,2 %; Nettogewinn 22,9 Mio. $.", "beleg": [1, 2] },
+    { "datum": "2026-11-24", "art": "chefwechsel", "text": "Catherine Shellabarger wird ab 02.12.2026 Chefbuchhalterin; ihr Vorgänger geht am 11.12.2026.", "beleg": [3, 4] }
+  ],
   "belege": [
     { "titel": "Vestis: Meldung zum neuen Finanzchef Russell Tiejema (SEC Form 8-K, Item 5.02)", "url": "https://www.sec.gov/Archives/edgar/data/1967649/000110465926111138/tm2626111d1_8k.htm", "abgerufen": "2026-12-09" },
     { "titel": "Vestis: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (SEC Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/0001967649/000162828026076329/vstsq4fy26earningsrelease-.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Vestis: Jahresbericht Geschäftsjahr 2026 (SEC Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/0001967649/000162828026076330/vsts-20261002.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Vestis: Jahresbericht Geschäftsjahr 2026 (SEC Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/0001967649/000162828026076330/vsts-20261002.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Vestis: Ernennung von Catherine Shellabarger zur Chefbuchhalterin (SEC Form 8-K, Item 5.02, 24.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1967649/000162828026076329/vsts-20261124.htm", "abgerufen": "2026-12-17" },
+    { "titel": "Vestis: Rücktritt des Chefbuchhalters John Laveck zum 11.12.2026 (SEC Form 8-K, Item 5.02, 04.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1967649/000110465926124534/tm2629244d1_8k.htm", "abgerufen": "2026-12-17" }
   ]
 }
