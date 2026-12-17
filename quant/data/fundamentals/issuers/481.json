@@ -321,22 +321,21 @@
       "cik": "0001673481",
       "name": "Sports Entertainment Gaming Global Corp",
       "sic": "7372",
-      "rawFacts": 7595,
-      "mappedFacts": 2889,
-      "unmappedFacts": 4836,
+      "rawFacts": 8150,
+      "mappedFacts": 3197,
+      "unmappedFacts": 5106,
       "calendarYears": 9,
       "industry": null,
       "industryMetrics": {},
       "fiscalYearEnd": "1231",
       "tickers": [
-        "SEGG",
-        "LTRYW"
+        "SEGG"
       ],
       "status": "INGESTED",
       "annualPeriods": 10,
-      "quarterlyPeriods": 37,
+      "quarterlyPeriods": 39,
       "firstPeriodEnd": "2016-12-31",
-      "lastPeriodEnd": "2026-03-31",
+      "lastPeriodEnd": "2026-09-30",
       "historyYears": 9.0,
       "metrics": {
         "capital_expenditures": {
@@ -348,7 +347,7 @@
         },
         "eps_diluted": {
           "annualPeriods": 5,
-          "quarterlyPeriods": 19,
+          "quarterlyPeriods": 21,
           "firstAvailablePeriod": "2021-12-31",
           "lastAvailablePeriod": "2025-12-31",
           "historyYears": 4.0
@@ -367,60 +366,60 @@
           ]
         },
         "long_term_debt": {
-          "annualPeriods": 0,
-          "quarterlyPeriods": 0,
-          "firstAvailablePeriod": null,
-          "lastAvailablePeriod": null,
-          "historyYears": 0.0
+          "annualPeriods": 2,
+          "quarterlyPeriods": 5,
+          "firstAvailablePeriod": "2020-12-31",
+          "lastAvailablePeriod": "2021-12-31",
+          "historyYears": 1.0
         },
         "net_income": {
           "annualPeriods": 9,
-          "quarterlyPeriods": 36,
+          "quarterlyPeriods": 38,
           "firstAvailablePeriod": "2017-12-31",
           "lastAvailablePeriod": "2025-12-31",
           "historyYears": 8.0
         },
         "operating_cash_flow": {
           "annualPeriods": 9,
-          "quarterlyPeriods": 35,
+          "quarterlyPeriods": 37,
           "firstAvailablePeriod": "2017-12-31",
           "lastAvailablePeriod": "2025-12-31",
           "historyYears": 8.0
         },
         "revenue": {
           "annualPeriods": 6,
-          "quarterlyPeriods": 21,
+          "quarterlyPeriods": 23,
           "firstAvailablePeriod": "2020-12-31",
           "lastAvailablePeriod": "2025-12-31",
           "historyYears": 5.0
         },
         "short_term_debt": {
-          "annualPeriods": 1,
-          "quarterlyPeriods": 3,
-          "firstAvailablePeriod": "2021-12-31",
-          "lastAvailablePeriod": "2021-12-31",
-          "historyYears": 0.0
+          "annualPeriods": 6,
+          "quarterlyPeriods": 20,
+          "firstAvailablePeriod": "2020-12-31",
+          "lastAvailablePeriod": "2025-12-31",
+          "historyYears": 5.0
         },
         "stockholders_equity": {
           "annualPeriods": 10,
-          "quarterlyPeriods": 35,
+          "quarterlyPeriods": 37,
           "firstAvailablePeriod": "2016-12-31",
           "lastAvailablePeriod": "2025-12-31",
           "historyYears": 9.0
         },
         "total_assets": {
           "annualPeriods": 9,
-          "quarterlyPeriods": 32,
+          "quarterlyPeriods": 34,
           "firstAvailablePeriod": "2017-12-31",
           "lastAvailablePeriod": "2025-12-31",
           "historyYears": 8.0
         },
         "total_debt": {
-          "annualPeriods": 0,
-          "quarterlyPeriods": 0,
-          "firstAvailablePeriod": null,
-          "lastAvailablePeriod": null,
-          "historyYears": 0.0,
+          "annualPeriods": 2,
+          "quarterlyPeriods": 5,
+          "firstAvailablePeriod": "2020-12-31",
+          "lastAvailablePeriod": "2021-12-31",
+          "historyYears": 1.0,
           "derivedFrom": [
             [
               "total_debt"
@@ -433,48 +432,48 @@
         }
       },
       "quality": {
-        "HIGH": 208,
-        "MEDIUM": 31
+        "HIGH": 244,
+        "MEDIUM": 36
       },
       "pit": {
         "state": "PIT_READY",
-        "datableValues": 239,
-        "resolvedValues": 239
+        "datableValues": 280,
+        "resolvedValues": 280
       },
       "qualitySummary": {
-        "rules_version": "1.0.0",
-        "total": 5284,
+        "rules_version": "1.1.0",
+        "total": 5623,
         "by_severity": {
-          "INFO": 4836,
-          "WARNING": 448
+          "INFO": 5106,
+          "WARNING": 517
         },
         "by_code": {
-          "CONCEPT_DISAGREEMENT": 249,
+          "CONCEPT_DISAGREEMENT": 283,
           "NEGATIVE_WHERE_IMPOSSIBLE": 1,
-          "RESTATEMENT_CONFLICT": 196,
-          "UNEXPECTED_DURATION": 2,
-          "UNKNOWN_CONCEPT": 4836
+          "RESTATEMENT_CONFLICT": 229,
+          "UNEXPECTED_DURATION": 4,
+          "UNKNOWN_CONCEPT": 5106
         }
       },
       "latestFiling": {
-        "accession": "0001493152-26-046279",
-        "filing_date": "2026-10-08",
+        "accession": "0001493152-26-056963",
+        "filing_date": "2026-12-16",
         "form": "10-Q",
-        "periodic_filings": 45,
-        "acceptance_datetime": "2026-10-08T18:56:16.000Z"
+        "periodic_filings": 47,
+        "acceptance_datetime": "2026-12-16T13:09:07.000Z"
       },
       "versions": {
         "normalization_schema": "1.0.0",
-        "normalization_logic": "1.10.0",
-        "formula": "1.2.0",
+        "normalization_logic": "1.20.0",
+        "formula": "1.6.0",
         "provider_adapter": "sec-edgar-1.0.0",
-        "quality_rules": "1.0.0",
+        "quality_rules": "1.1.0",
         "metric_registry": {
           "schema_version": 1,
-          "mapping_version": "1.6.0"
+          "mapping_version": "1.12.0"
         }
       },
-      "sourceDigest": "604b2d9e775fdc2ee6a98be89c778df889c1eba54c0c7465d948dea102436ae7",
+      "sourceDigest": "3eff6b69e8607cf601b4eff5528d278f9e63a58258b27d098ae35124385f1a7d",
       "issuerId": "iss_cik_0001673481"
     },
     {

@@ -164,9 +164,9 @@
       "cik": "0000909832",
       "name": "COSTCO WHOLESALE CORP /NEW",
       "sic": "5331",
-      "rawFacts": 24921,
-      "mappedFacts": 8704,
-      "unmappedFacts": 16221,
+      "rawFacts": 25143,
+      "mappedFacts": 8790,
+      "unmappedFacts": 16367,
       "calendarYears": 19,
       "industry": null,
       "industryMetrics": {},
@@ -176,28 +176,28 @@
       ],
       "status": "INGESTED",
       "annualPeriods": 20,
-      "quarterlyPeriods": 74,
+      "quarterlyPeriods": 75,
       "firstPeriodEnd": "2007-09-02",
-      "lastPeriodEnd": "2026-08-30",
+      "lastPeriodEnd": "2026-11-22",
       "historyYears": 18.92,
       "metrics": {
         "capital_expenditures": {
           "annualPeriods": 19,
-          "quarterlyPeriods": 72,
+          "quarterlyPeriods": 73,
           "firstAvailablePeriod": "2008-08-31",
           "lastAvailablePeriod": "2026-08-30",
           "historyYears": 18.0
         },
         "eps_diluted": {
           "annualPeriods": 18,
-          "quarterlyPeriods": 72,
+          "quarterlyPeriods": 73,
           "firstAvailablePeriod": "2009-08-30",
           "lastAvailablePeriod": "2026-08-30",
           "historyYears": 17.0
         },
         "free_cash_flow": {
           "annualPeriods": 19,
-          "quarterlyPeriods": 72,
+          "quarterlyPeriods": 73,
           "firstAvailablePeriod": "2008-08-31",
           "lastAvailablePeriod": "2026-08-30",
           "historyYears": 18.0,
@@ -210,56 +210,56 @@
         },
         "long_term_debt": {
           "annualPeriods": 18,
-          "quarterlyPeriods": 69,
+          "quarterlyPeriods": 70,
           "firstAvailablePeriod": "2009-08-30",
           "lastAvailablePeriod": "2026-08-30",
           "historyYears": 17.0
         },
         "net_income": {
           "annualPeriods": 19,
-          "quarterlyPeriods": 72,
+          "quarterlyPeriods": 73,
           "firstAvailablePeriod": "2008-08-31",
           "lastAvailablePeriod": "2026-08-30",
           "historyYears": 18.0
         },
         "operating_cash_flow": {
           "annualPeriods": 19,
-          "quarterlyPeriods": 72,
+          "quarterlyPeriods": 73,
           "firstAvailablePeriod": "2008-08-31",
           "lastAvailablePeriod": "2026-08-30",
           "historyYears": 18.0
         },
         "revenue": {
           "annualPeriods": 19,
-          "quarterlyPeriods": 72,
+          "quarterlyPeriods": 73,
           "firstAvailablePeriod": "2008-08-31",
           "lastAvailablePeriod": "2026-08-30",
           "historyYears": 18.0
         },
         "short_term_debt": {
           "annualPeriods": 18,
-          "quarterlyPeriods": 65,
+          "quarterlyPeriods": 66,
           "firstAvailablePeriod": "2009-08-30",
           "lastAvailablePeriod": "2026-08-30",
           "historyYears": 17.0
         },
         "stockholders_equity": {
           "annualPeriods": 20,
-          "quarterlyPeriods": 71,
+          "quarterlyPeriods": 72,
           "firstAvailablePeriod": "2007-09-02",
           "lastAvailablePeriod": "2026-08-30",
           "historyYears": 18.92
         },
         "total_assets": {
           "annualPeriods": 19,
-          "quarterlyPeriods": 70,
+          "quarterlyPeriods": 71,
           "firstAvailablePeriod": "2008-08-31",
           "lastAvailablePeriod": "2026-08-30",
           "historyYears": 18.0
         },
         "total_debt": {
           "annualPeriods": 18,
-          "quarterlyPeriods": 65,
+          "quarterlyPeriods": 66,
           "firstAvailablePeriod": "2009-08-30",
           "lastAvailablePeriod": "2026-08-30",
           "historyYears": 17.0,
@@ -275,19 +275,19 @@
         }
       },
       "quality": {
-        "HIGH": 638,
+        "HIGH": 647,
         "MEDIUM": 166
       },
       "pit": {
         "state": "PIT_READY",
-        "datableValues": 804,
-        "resolvedValues": 804
+        "datableValues": 813,
+        "resolvedValues": 813
       },
       "qualitySummary": {
-        "rules_version": "1.0.0",
-        "total": 17296,
+        "rules_version": "1.1.0",
+        "total": 17442,
         "by_severity": {
-          "INFO": 16221,
+          "INFO": 16367,
           "WARNING": 1075
         },
         "by_code": {
@@ -296,28 +296,28 @@
           "RESTATEMENT_CONFLICT": 6,
           "UNEXPECTED_DURATION": 316,
           "UNIT_MISMATCH": 23,
-          "UNKNOWN_CONCEPT": 16221
+          "UNKNOWN_CONCEPT": 16367
         }
       },
       "latestFiling": {
-        "accession": "0000909832-26-000093",
-        "filing_date": "2026-10-07",
-        "form": "10-K",
-        "periodic_filings": 136,
-        "acceptance_datetime": "2026-10-07T05:13:15.000Z"
+        "accession": "0000909832-26-000185",
+        "filing_date": "2026-12-16",
+        "form": "10-Q",
+        "periodic_filings": 137,
+        "acceptance_datetime": "2026-12-16T21:38:13.000Z"
       },
       "versions": {
         "normalization_schema": "1.0.0",
-        "normalization_logic": "1.10.0",
-        "formula": "1.2.0",
+        "normalization_logic": "1.20.0",
+        "formula": "1.6.0",
         "provider_adapter": "sec-edgar-1.0.0",
-        "quality_rules": "1.0.0",
+        "quality_rules": "1.1.0",
         "metric_registry": {
           "schema_version": 1,
-          "mapping_version": "1.6.0"
+          "mapping_version": "1.12.0"
         }
       },
-      "sourceDigest": "f9d6f569d3c8326c3cd84ebdc4e92e2a43d0fbbd3dad86acb14d56f9af959cf8",
+      "sourceDigest": "bc420eb36fd53b978165260dbf653cea4f1731da78adda3025de4c189e71d8b3",
       "issuerId": "iss_cik_0000909832"
     },
     {
