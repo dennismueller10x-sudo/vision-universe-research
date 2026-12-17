@@ -843,6 +843,30 @@ Regeln (Code: `scripts/research/backtest2/quant-stufen.mjs` 1.1.0, Lauf `merkmal
 - Nicht verwendbar: Aussagen, der Score schlage den Markt oder finde die besten Aktien; die 34,6 % des konzentrierten Depots (§4w, §4x).
 - Belastbarer wird die Aussage mit dem Vorwärtstest ab 12/2026 (§4e, §4x) und der Vorwärtsmessung des Faktor-Monitors.
 
+## 4ab. Stufe 17: Gesamtwert der App in Stufen, breites Universum (17.12.2026, vor dem ersten Lauf festgelegt)
+
+**Forschung, nicht zertifiziert.** Anlass (Owner 17.12.2026): Die Rangliste in der App soll zeigen, was ein hoher Wert früher brachte. Die App veröffentlicht den **Gesamtwert (Durchschnitt)** (`vu-profile-mean-1.0.0`), nicht den gewichteten Score (`compositeAllowed=false`), und die Rangliste zeigt alle bewerteten Aktien, nicht nur die 1.000 größten. Stufe 16 (§4z) maß den gewichteten Score auf den 1.000 größten; ihre Zahlen gehören deshalb nicht über diese Liste.
+
+Festlegung vor dem Lauf:
+
+- **PM:** gleich gewichteter Durchschnitt der sechs Blöcke (Bausteine wie in §4y), ab vier belegten Blöcken, als Perzentil im Universum des Monats. Näherung des App-Werts ohne Branchenvorlagen.
+- **Zwei Universen:** die 1.000 größten wie bisher (PM als weitere Zeile) und **breit** = die 3.600 größten nach Handelsumsatz-Rang, Mindestkurs 5 $ wie bisher. Im breiten Universum nur PM und Q25.
+- Fenster, Stufen (Fünftel), Gleichgewichtung, monatliche Neubildung, Kosten der obersten Stufe, SPY Total Return und Bootstrap wie §4y.
+- **Was in die App darf:** Nur die Zahlen der Zeile, die zur Liste passt (PM, breites Universum), mit Zeitraum, „vor Kosten“ und SPY. Ist die Reihenfolge der Stufen nicht geordnet oder liegt die oberste Stufe nicht über der untersten, wird kein Schaubild gezeigt.
+
+**Ergebnis (Lauf 50114486704, 17.12.2026, 01/2017–09/2026, 117 Monate, SPY 15,0 % p. a., Fingerabdruck `74ca8781…7efe5`):**
+
+| Score | Universum | 80–100 | 60–80 | 40–60 | 20–40 | 0–20 | oben minus unten | geordnet | oben nach Kosten | vs. SPY | p |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Gesamtwert der App (PM) | breit (im Mittel 2.408 Titel) | 12,1 % | 11,3 % | 11,4 % | 9,9 % | 8,7 % | +3,4 Pp | nein | 11,5 % | −3,5 Pp | 0,947 |
+| Gesamtwert der App (PM) | 1.000 größte | 12,2 % | 12,3 % | 11,6 % | 11,1 % | 10,1 % | +2,1 Pp | nein | 11,8 % | −3,2 Pp | 0,945 |
+| Quant-Score v2.5.0 (Q25) | breit | 13,8 % | 13,7 % | 11,5 % | 9,5 % | 5,6 % | +8,1 Pp | ja | 12,8 % | −2,3 Pp | 0,805 |
+| Quant-Score v2.5.0 (Q25) | 1.000 größte | 15,8 % | 12,9 % | 13,1 % | 10,5 % | 5,0 % | +10,8 Pp | nein | 15,3 % | +0,2 Pp | 0,420 |
+
+- **Entscheidung nach der Festlegung oben:** Für den Gesamtwert der App ist die Reihenfolge nicht geordnet und die oberste Stufe liegt unter dem S&P 500. Die Rangliste geht deshalb **ohne Rendite-Schaubild** live (`quant/config/profile-mean-bands-v1.json`, `state: WITHHELD`). Der Satz der Seite „lagen früher nicht besser als der Markt“ bleibt und ist durch diesen Lauf erneut gedeckt.
+- Der gewichtete Score trennt deutlich stärker als der Durchschnitt (+8,1 gegen +3,4 Pp im breiten Universum), liegt im breiten Universum oben aber ebenfalls unter dem S&P 500. Die 15,8 % aus §4z gelten nur für die 1.000 größten; gegenüber §4z weichen die Zeilen um bis zu 0,2 Pp ab (neuerer Datenstand).
+- Offen (Owner): Ein Schaubild „oben gegen unten“ passt nur zu einer Rangliste nach dem gewichteten Score. Der ist im Produkt nicht freigegeben (`compositeAllowed=false`); die Freigabe wäre ein eigener PR mit Vorher/Nachher.
+
 ## 5. Ausführung und Veröffentlichung
 
 - Umsetzung: `scripts/research/backtest2/` (Markt, Signale, Depotführung, Suche, Lauf mit Workern). Workflow `research.yml`, Teil

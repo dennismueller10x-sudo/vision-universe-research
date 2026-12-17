@@ -1,0 +1,20 @@
+{
+ "schemaVersion": "profile-mean-bands-1.0.0",
+ "state": "WITHHELD",
+ "reason": "Stufen nicht geordnet, oberstes Fünftel unter dem S&P 500 (Protokoll §4ab: dann kein Schaubild)",
+ "label": "Forschung, nicht zertifiziert",
+ "source": "scripts/research/backtest2/quant-stufen.mjs, Lauf 50114486704, docs/research/backtest2/PROTOKOLL.md §4ab",
+ "from": "01/2017",
+ "to": "09/2026",
+ "costs": "vor Kosten",
+ "bands": [
+  0.121,
+  0.113,
+  0.114,
+  0.099,
+  0.087
+ ],
+ "benchmark": 0.15,
+ "benchmarkLabel": "S&P 500",
+ "universe": "Gerechnet für die 3.600 größten US-Aktien mit Kurs ab 5 $, also etwa die Aktien dieser Liste; beendete Notierungen sind enthalten."
+}

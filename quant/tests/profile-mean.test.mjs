@@ -32,3 +32,18 @@ test("Rangliste nennt nichts Empfehlungsnahes und liest die Pflicht-Hinweise", (
   assert.doesNotMatch(code, /beste Aktien|Top.?Pick|Kaufempfehlung|Kaufsignal/i);
   assert.match(src, /legal\("ranking"\)/);
 });
+test("Quant-Rangliste: Schaubild nur mit veroeffentlichter Messung, Liste laedt nach, Suche und Erklaerung vorhanden", () => {
+  const src = readFileSync(new URL("../app/page-ranking.js", import.meta.url), "utf8");
+  const bands = JSON.parse(readFileSync(new URL("../config/profile-mean-bands-v1.json", import.meta.url), "utf8"));
+  assert.equal(bands.schemaVersion, "profile-mean-bands-1.0.0");
+  assert.equal(bands.bands.length, 5);
+  /* Protokoll §4ab: ungeordnete Stufen oder oben unter dem Vergleich -> kein Schaubild. */
+  const ordered = bands.bands.every((v, i) => i === 0 || v <= bands.bands[i - 1]);
+  if (!ordered || bands.bands[0] <= bands.benchmark) assert.equal(bands.state, "WITHHELD");
+  assert.match(src, /b\.state === "PUBLISHED"/);
+  assert.match(src, /if \(validBands\(bands\)\) host\.append\(chart\(bands\)\)/);
+  assert.match(src, /IntersectionObserver/);
+  assert.match(src, /type: "search"/);
+  assert.match(src, /U\.q\(bandsExplain\(b\)/);
+  assert.match(src, /Forschung, nicht zertifiziert/);
+});

@@ -22,16 +22,22 @@
  * Kennzahlen: Rendite je Stufe, oberste Stufe nach Kosten gegen SPY, Abstand oben–unten, Trefferquote
  * (Anteil der besten 10 % der Aktien der folgenden 12 Monate, die in der obersten Stufe lagen; Zufall wäre 20 %), Abdeckung der Daten.
  *
+ * Stufe 17 (Protokoll §4ab, 17.12.2026): Die App veröffentlicht nicht den gewichteten Score, sondern den Gesamtwert (Durchschnitt).
+ *   PM   Gesamtwert wie in der App: gleich gewichteter Durchschnitt der sechs Blöcke, ab vier belegten Blöcken (Näherung vu-profile-mean-1.0.0)
+ *   Zusätzlich dieselben Stufen für PM und Q25 auf dem breiten Universum (größte 3.600 statt 1.000), weil die Rangliste alle bewerteten Aktien zeigt.
+ *
  *   node scripts/research/backtest2/quant-stufen.mjs --work-dir D --delisted-dir D --delisted-raw-dir D --fundamentals D --out DIR [--smoke]
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { monthEnds, loadInputs, parseArgs, FEATURES, pctRank } from './merkmale.mjs';
+import { monthEnds, loadInputs, parseArgs, FEATURES, pctRank, UNIVERSE } from './merkmale.mjs';
 import { crossSections, windowStats, QUANT_APPROX, SIGNALS } from './faktor-wf.mjs';
 import { sideBps } from './engine.mjs';
 import { valueAt, bootstrapP } from './search.mjs';
 
-export const VERSION = 'backtest2-quant-stufen-1.1.0';
+export const VERSION = 'backtest2-quant-stufen-1.2.0';
+/** Stufe 17 (Protokoll §4ab): breites Universum wie die Rangliste der App (statt der 1.000 größten). */
+export const WIDE = Object.freeze({ maxRank: 3600 });
 export const R = Object.freeze({ fromYear: 2014, learnMonths: 36, bands: [0.8, 0.6, 0.4, 0.2, 0], minWeight: 0.6, winnersShare: 0.1, horizon: 12, pBeat: 0.10 });
 /** Blockgewichte von quant-v2.5.0 (quant/methodology/quant-v2.json, factorWeights); Revisionen fehlen hier. */
 export const WEIGHTS_V25 = Object.freeze({ momentum: 0.3825, quality: 0.085, growth: 0.0425, value: 0.0425, profitability: 0.255, risk: 0.0425 });
@@ -75,10 +81,10 @@ export function quintileSpread(col, r) {
 }
 const bandOf = (v, bands) => { for (let k = 0; k < bands.length; k++) if (v >= bands[k]) return k; return bands.length - 1; };
 
-export function study(xs0, spyM0, { rules = R, draws = 4999 } = {}) {
+export function study(xs0, spyM0, { rules = R, draws = 4999, only = null } = {}) {
   const from = xs0.findIndex((x) => +x.date.slice(0, 4) >= rules.fromYear), xs = xs0.slice(from), spyM = spyM0.slice(from), E = xs.length, NB = rules.bands.length;
-  const names = ['Q25', 'Q0', ...BLOCKS, 'B3', 'B3F', 'S1', 'S2', 'S3', 'G1', 'G2', 'G3'];
-  const label = { Q25: 'Quant-Score heute (quant-v2.5.0, Näherung)', Q0: 'Quant-Score alt (quant-v2.4.1, Näherung)', B3F: 'Momentum + Profitabilität + Rückkäufe (fest, mit Ersatz bei Lücken)', S1: 'gelernt nach Stufenrendite, sechs Blöcke', S2: 'gelernt nach Stufenrendite, 22 Merkmale', S3: 'Stufenrendite im Nachhinein angepasst (nicht übertragbar)', B3: 'Momentum + Bruttogewinn/Bilanz + Rückkäufe (fest)', G1: 'gelernt auf den sechs Blöcken', G2: 'gelernt auf den 22 Merkmalen', G3: 'im Nachhinein angepasst (nicht übertragbar)', ...BLOCK_NAME };
+  const allNames = ['Q25', 'PM', 'Q0', ...BLOCKS, 'B3', 'B3F', 'S1', 'S2', 'S3', 'G1', 'G2', 'G3'], names = only ? allNames.filter((k) => only.includes(k)) : allNames;
+  const label = { PM: 'Gesamtwert der App (Durchschnitt der sechs Blöcke, ab vier belegten)', Q25: 'Quant-Score heute (quant-v2.5.0, Näherung)', Q0: 'Quant-Score alt (quant-v2.4.1, Näherung)', B3F: 'Momentum + Profitabilität + Rückkäufe (fest, mit Ersatz bei Lücken)', S1: 'gelernt nach Stufenrendite, sechs Blöcke', S2: 'gelernt nach Stufenrendite, 22 Merkmale', S3: 'Stufenrendite im Nachhinein angepasst (nicht übertragbar)', B3: 'Momentum + Bruttogewinn/Bilanz + Rückkäufe (fest)', G1: 'gelernt auf den sechs Blöcken', G2: 'gelernt auf den 22 Merkmalen', G3: 'im Nachhinein angepasst (nicht übertragbar)', ...BLOCK_NAME };
   /* 1. Spalten und Zusammenhang je Monat */
   const blocks = xs.map(blockColumns), feats = xs.map(featureColumns), rr = xs.map((x) => pctRank(Array.from(x.r)));
   const icB = blocks.map((cols, e) => cols.map((c) => rankIc(c, rr[e]))), icF = feats.map((cols, e) => cols.map((c) => rankIc(c, rr[e])));
@@ -87,7 +93,7 @@ export function study(xs0, spyM0, { rules = R, draws = 4999 } = {}) {
   const spB = blocks.map((cols, e) => cols.map((c) => quintileSpread(c, xs[e].r))), spF = feats.map((cols, e) => cols.map((c) => quintileSpread(c, xs[e].r)));
   const wAllSF = weightsFrom(...acc(spF, E)), w25 = BLOCKS.map((b) => WEIGHTS_V25[b]);
   /* 2. Scores je Monat; gelernte Gewichte nur aus Monaten davor (der Zusammenhang des Monats e ist erst am Ende von e bekannt) */
-  const scores = {}, weightsLast = {}; for (const k of names) scores[k] = new Array(E).fill(null);
+  const scores = {}, weightsLast = {}; for (const k of allNames) scores[k] = new Array(E).fill(null);
   for (let e = 0; e < E; e++) {
     const x = xs[e], n = x.s.length;
     scores.Q0[e] = Array.from({ length: n }, (_, r) => P(x, r, QCOL));
@@ -95,6 +101,7 @@ export function study(xs0, spyM0, { rules = R, draws = 4999 } = {}) {
     scores.B3[e] = combine([feats[e][FI.momentum12_1], feats[e][FI.gpa], feats[e][FI.buyback]], [1 / 3, 1 / 3, 1 / 3], 0.99);
     scores.G3[e] = combine(feats[e], wAllF);
     scores.Q25[e] = combine(blocks[e], w25);
+    scores.PM[e] = combine(blocks[e], BLOCKS.map(() => 1 / BLOCKS.length), 0.6);
     /* Ersatz: fehlt der Bruttogewinn je Bilanzsumme, zählt die Eigenkapitalrendite; rechenbar ab zwei von drei Bausteinen */
     const prof = feats[e][FI.gpa].map((v, r) => (v != null ? v : feats[e][FI.roe][r]));
     scores.B3F[e] = combine([feats[e][FI.momentum12_1], prof, feats[e][FI.buyback]], [1 / 3, 1 / 3, 1 / 3], 0.6);
@@ -148,6 +155,9 @@ export function report(res) {
   e.quantWeights.forEach((w, i) => T.push(`| ${w.block} | ${pct(w.weight)} | ${pct(w.weight25)} | ${pp(e.spreadBlocks[i])} | ${f3(e.icBlocks[i].ic)} | ${pct(e.learned.S1[i].weight)} | ${pct(e.learned.G1[i].weight)} |`));
   T.push('', '| Merkmal | im Quant-Score | Daten vorhanden | Abstand oben–unten je Monat | Rangzusammenhang | gelernt nach Stufenrendite (S2) | im Nachhinein (S3) |', '|---|---|---|---|---|---|---|');
   e.coverage.forEach((c, i) => T.push(`| ${c.name} | ${c.inQuant ? 'ja' : 'nein'} | ${pct(c.share)} | ${pp(e.spreadFeatures[i])} | ${f3(e.icFeatures[i].ic)} | ${pct(e.learned.S2[i].weight)} | ${pct(e.learned.S3[i].weight)} |`));
+  if (res.wide) { const w = res.wide;
+    T.push('', `## 4. Breites Universum wie die Rangliste der App (größte ${res.wideMaxRank}, im Mittel ${Math.round(w.rows[0].top.names * 5)} Titel mit Wert; SPY ${pct(w.spy)})`, '', '| Score | 80–100 | 60–80 | 40–60 | 20–40 | 0–20 | oben minus unten | geordnet | oben nach Kosten | vs. SPY | p | max. Verlust | Jahre vor SPY |', '|---|---|---|---|---|---|---|---|---|---|---|---|---|');
+    for (const r of w.rows) T.push(`| ${r.label} | ${r.bandCagr.map(pct).join(' | ')} | ${pp(r.spread)} | ${r.monotone ? 'ja' : 'nein'} | ${pct(r.top.cagr)} | ${pp(r.top.excess)} | ${f3(r.top.pBootstrap)} | ${pct(r.top.maxDrawdown)} | ${r.top.yearsAhead}/${r.top.years} |`); }
   T.push('', '## Lesehilfe', '',
     '- Die Näherung deckt 85 % der Gewichte des Quant-Scores ab; Schätzungsrevisionen fehlen, weil es dafür keine Stände von damals gibt.',
     '- „Zusammenhang“ ist der mittlere Rangzusammenhang zwischen Wert und Rendite des Folgemonats (0 = keiner; 0,02 bis 0,05 gilt als brauchbar).',
@@ -163,7 +173,11 @@ async function main() {
   const xs = crossSections(m, bundleOf), endsT = monthEnds(m.dates), ends = endsT.map((t) => m.dates[t]);
   const spyM = xs.map((x) => valueAt(bench.SPY, ends[ends.indexOf(x.date) + 1]) / valueAt(bench.SPY, x.date) - 1);
   const result = study(xs, spyM);
-  const res = { schema: VERSION, label: 'Forschung, nicht zertifiziert', smoke: !!a.smoke, dataFingerprint: diagnostics.dataFingerprint, result };
+  /* Stufe 17: dieselben Stufen auf dem breiten Universum, nur für den Gesamtwert der App und den gewichteten Score */
+  const xw = crossSections(m, bundleOf, { universe: { ...UNIVERSE, ...WIDE } });
+  const spyW = xw.map((x) => valueAt(bench.SPY, ends[ends.indexOf(x.date) + 1]) / valueAt(bench.SPY, x.date) - 1);
+  const wide = study(xw, spyW, { only: ['PM', 'Q25'] });
+  const res = { schema: VERSION, label: 'Forschung, nicht zertifiziert', smoke: !!a.smoke, dataFingerprint: diagnostics.dataFingerprint, result, wide, wideMaxRank: WIDE.maxRank };
   fs.mkdirSync(a.out, { recursive: true });
   fs.writeFileSync(path.join(a.out, 'quant-stufen.json'), JSON.stringify(res, null, 1));
   fs.writeFileSync(path.join(a.out, 'QUANT-STUFEN.md'), report(res));

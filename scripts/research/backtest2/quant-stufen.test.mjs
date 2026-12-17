@@ -35,7 +35,7 @@ test('Bausteine: Rangzusammenhang, Gewichte nur aus positivem Zusammenhang, Mind
 test('Ein Merkmal mit echter Wirkung: gelernte Scores finden es, der verrauschte Quant-Score nicht; kein Blick voraus', () => {
   const xs = fake(84, 300, 'gpa'), res = study(xs, xs.map(() => 0.008), { draws: 199 });
   const by = Object.fromEntries(res.rows.map((r) => [r.key, r]));
-  assert.equal(res.months, 84 - 36); assert.equal(res.rows.length, 2 + 6 + 2 + 3 + 3);
+  assert.equal(res.months, 84 - 36); assert.equal(res.rows.length, 3 + 6 + 2 + 3 + 3);
   assert.ok(by.S2.spread > 0.3 && by.S2.monotone && by.S2.notable, `S2 ${by.S2.spread}`); assert.ok(res.learned.S2.find((w) => w.name.startsWith('Bruttogewinn je Bilanzsumme')).weight > 0.5);
   assert.ok(by.B3F.coverage >= by.B3.coverage); assert.ok(Math.abs(quintileSpread(Array.from({ length: 50 }, (_, i) => i / 50), Array.from({ length: 50 }, (_, i) => i / 100)) - 0.4) < 1e-9);
   assert.ok(Math.abs(by.Q0.spread) < 0.06, `Quant-Spanne ${by.Q0.spread}`); assert.ok(by.Q0.capture > 0.1 && by.Q0.capture < 0.3);

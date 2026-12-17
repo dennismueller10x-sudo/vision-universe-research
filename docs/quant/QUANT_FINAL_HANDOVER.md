@@ -569,6 +569,13 @@ Owner 30.11.2026 („Bitte alles umsetzen.“ zur Prüfung vom 29.11.). Nur Dars
 - **Entscheidung Gesamtwert (Wortlaut):** Preisseite, Tarifseite und `docs/accounts/WATCHLIST.md` sagen, was nicht freigegeben ist, nämlich der **gewichtete** Quant-Gesamtscore (`composite`, `compositeAllowed=false`), und was Quant zeigt: den Durchschnitt der Eigenschaften („Gesamtwert (Durchschnitt)“, `vu-profile-mean-1.0.0`), keinen gewichteten Score.
 - **Zwei Grundgesamtheiten auf der Aktienseite:** „Rang je Eigenschaft unter bis zu 4.863“ zählt je Eigenschaft alle Aktien mit diesem einen Wert (größte Vergleichsgruppe; andere Eigenschaften haben weniger), „Platz … von 3.579“ zählt die Aktien mit genug gemessenen Eigenschaften für einen Durchschnitt (`quant/engines/profile-mean.js`, mindestens vier). Beide sind jetzt so beschriftet; keine Zahl ändert sich.
 
+## Quant-Rangliste im Aufbau der Aktienseite (17.12.2026, Owner-Auftrag)
+
+Owner 17.12.2026 („wir brauchen eine Quant-Rangliste“, „dann setz es bitte live“). Nur Darstellung von `#/aktien/rangliste` (`quant/app/page-ranking.js`, Stile in `quant/app/stock.css`): Kopf mit einem Satz, „Heute ganz oben“ als Schiene (Platz 1 bis 5), darunter alle Aktien mit Suche, Branchen-Chips, Sortierung und aufklappbaren Zeilen (Profilbalken, Link zur Aktie); die Liste lädt beim Scrollen je 50 Zeilen nach. Sortiert wird weiter nach dem veröffentlichten **Gesamtwert (Durchschnitt)**, kein Wert und kein Rang ändert sich.
+
+- **Entscheidung Schaubild:** Das Schaubild „Hoher Wert, mehr Rendite?“ ist gebaut, erscheint aber nur, wenn `quant/config/profile-mean-bands-v1.json` `PUBLISHED` meldet. Der Lauf zum Gesamtwert auf den Aktien der Liste (PROTOKOLL §4ab) ergab 12,1 / 11,3 / 11,4 / 9,9 / 8,7 % p. a. gegen 15,0 % im S&P 500, also ungeordnet und oben unter dem Markt; nach der vorab gesetzten Regel bleibt es deshalb aus (`WITHHELD`).
+- **Offen (Owner):** Die Zahl „oben 15,8 %, unten 5,0 %“ gehört zum gewichteten Score auf den 1.000 größten Aktien. Der gewichtete Score ist im Produkt nicht freigegeben (`compositeAllowed=false`); eine Rangliste danach samt Schaubild braucht die Freigabe in einem eigenen PR. Ein Menüpunkt „Rangliste“ ändert `assets/site-navigation.js` (UI-Schutz) und braucht eine Revision mit Owner-Freigabe.
+
 ## Stufen im Verlauf und Leerverkäufe auf `/aktie/` (05.12.2026, Owner-Auftrag)
 
 Anlass: Vergleich mit Market Jury (Stufen-Feed, Score „Short-Druck“). Kein Fachmodell geändert; beide Teile beschreiben, sie werten nicht.
