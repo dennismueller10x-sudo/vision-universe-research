@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "ACTG",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Ein Patentverwerter, der auch *Schmutzfänger* für Lkw herstellt.",
   "satz": "Holding, die Patente lizenziert und Firmen kauft: Industriedrucker (Printronix), Öl- und Gasquellen (Benchmark) und Kunststoffwaren (Deflecto).",
@@ -29,7 +29,7 @@
   },
   "staerken": [
     { "icon": "loop", "titel": "Mehrere Standbeine", "kurz": "Patente, Energie, Drucker, Kunststoff.", "text": "Vier Sparten in ganz verschiedenen Branchen. Schwankt eine, können die anderen einen Teil auffangen. Rückkauf bis 10 Mio. $ beschlossen." },
-    { "icon": "key", "titel": "Patente mit hoher Marge", "kurz": "Lizenzen bringen den meisten Gewinn.", "text": "Aus 78,4 Mio. $ Lizenzumsatz blieben 2025 19,4 Mio. $ operativer Gewinn, mehr als in den drei anderen Sparten zusammen." },
+    { "icon": "key", "titel": "Lizenzen mit hoher Marge 2025", "kurz": "2025: 19,4 Mio. $ operativer Gewinn.", "text": "Aus 78,4 Mio. $ Lizenzumsatz blieben 2025 19,4 Mio. $ operativer Gewinn, mehr als in den drei anderen Sparten zusammen. 2024 war die Sparte im Verlust." },
     { "icon": "shield", "titel": "Öl und Gas abgesichert", "kurz": "Preis-Absicherung, wenig Schulden.", "text": "Benchmark kauft laut Bericht Ölfelder mit gleichmäßiger Förderung und sichert Preisrisiken über Termingeschäfte ab, bei niedriger Verschuldung." }
   ],
   "risiken": [
@@ -48,5 +48,28 @@
     { "titel": "Acacia Research: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/934549/000093454926000007/actg-20251231xex991.htm", "abgerufen": "2026-12-06" },
     { "titel": "Acacia Research: Ergebnisse drittes Quartal 2026 (Pressemitteilung, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/934549/000093454926000042/actg-20260930xex991.htm", "abgerufen": "2026-12-09" },
     { "titel": "Acacia Research: Form 8-K vom 09.12.2026 (Rückkaufprogramm bis 10 Mio. $, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/934549/000093454926000053/actg-20261209.htm", "abgerufen": "2026-12-09" }
+  ],
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Lizenznehmer von Patenten sowie Abnehmer von Druckern, Kunststoffwaren, Öl und Gas." },
+      { "icon": "gear", "titel": "Wofür", "text": "Patentlizenzen, Industriedrucker, Kunststoffwaren wie Lüftungsteile, Öl und Gas aus eigenen Quellen." },
+      { "icon": "wallet", "titel": "Wie das Geld fließt", "text": "Lizenzen je Vergleich oder Abschluss, sprunghaft; Waren je Lieferung, Öl und Gas je Förderung." }
+    ],
+    "beleg": [0]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Die vier Geschäfte sind ungleich; beim Zukauf konkurriert Acacia laut Bericht mit finanzstärkeren Wettbewerbern. Der Patent-Umsatz sprang von 19,5 auf 78,4 Mio. $.",
+    "worauf": [
+      { "icon": "key", "titel": "Patent-Vergleiche", "text": "Lizenzumsatz hängt an Vergleichen und Urteilen; 2024 lag die Patentsparte operativ bei minus 13,9 Mio. $." },
+      { "icon": "drop", "titel": "Öl- und Gaspreise", "text": "Umsatz und Gewinn von Benchmark folgen den Preisen; ein Teil ist abgesichert." },
+      { "icon": "pct", "titel": "Dünne Marge bei Deflecto", "text": "Die umsatzstärkste Sparte verdiente 2025 operativ 0,3 Mio. $ bei 114,8 Mio. $." }
+    ],
+    "beleg": [0, 2]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-05", "art": "ergebnis", "text": "3. Quartal 2026: Umsatz 54,4 Mio. $; Bargeld, Aktien und Darlehen rund 346,3 Mio. $, keine Schulden der Muttergesellschaft.", "beleg": [2] },
+    { "datum": "2026-12-07", "art": "sonstiges", "text": "Der Verwaltungsrat beschloss ein Rückkaufprogramm eigener Aktien über bis zu 10 Mio. $, ohne Frist.", "beleg": [3] }
   ]
 }

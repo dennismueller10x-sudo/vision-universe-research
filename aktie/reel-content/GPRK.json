@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "GPRK",
-  "stand": "2026-12-10",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Ihr wichtigster Ölblock hatte beim Kauf 2012 *keinen* Tropfen Förderung.",
   "satz": "Ein Ölförderer mit Sitz auf den Bermudas, der fast sein ganzes Öl in Kolumbien fördert, bohrt seit 2025 in Argentinien und ist seit November 2026 in Venezuela.",
@@ -29,7 +29,7 @@
   },
   "staerken": [
     { "icon": "drop", "titel": "Starker Kernblock", "kurz": "Llanos 34: 17.211 Barrel am Tag.", "text": "GeoPark hält 45 % an Llanos 34 und betreibt den Block. Er enthält zwei der zwölf größten Ölfelder Kolumbiens und lieferte 2025 rund 61 % der Förderung." },
-    { "icon": "pct", "titel": "Hohe Marge im Kerngeschäft", "kurz": "280,1 Mio. $ EBITDA aus Kolumbien.", "text": "Von 461,4 Mio. $ Umsatz in Kolumbien blieben 2025 rund 280,1 Mio. $ bereinigtes EBITDA, also vor Abschreibungen, Zinsen und Steuern." },
+    { "icon": "pct", "titel": "Gewinn im Kerngeschäft", "kurz": "280,1 Mio. $ EBITDA aus Kolumbien.", "text": "Von 461,4 Mio. $ Umsatz in Kolumbien blieben 2025 rund 280,1 Mio. $ bereinigtes EBITDA. Im Quartal bis 30.09.2026 lag die Konzernmarge bei 39 %." },
     { "icon": "up", "titel": "Neues Standbein", "kurz": "Seit 2025 in Vaca Muerta.", "text": "Zwei Blöcke in Vaca Muerta (Argentinien) förderten im Quartal bis 30.09.2026 im Schnitt 2.108 Barrel Öläquivalent am Tag, 50,6 % mehr als im Vorquartal. Im November 2026 kam Venezuela hinzu." }
   ],
   "risiken": [
@@ -43,11 +43,36 @@
     "richtig": 1,
     "text": "GeoPark kaufte Anteile an zwei Blöcken im Schiefergebiet Vaca Muerta in der argentinischen Provinz Neuquén."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Wenige Ölhändler: Drei Abnehmer machten 2025 94 % des Konzernumsatzes." },
+      { "icon": "drop", "titel": "Wofür", "text": "Rohöl aus Kolumbien und Argentinien, Preis nach Brent mit regionalem Abschlag." },
+      { "icon": "dollar", "titel": "Wie das Geld fließt", "text": "Je Barrel: Preis 56,2 $, Betriebskosten 20,7 $ (Quartal bis 30.09.2026)." }
+    ],
+    "beleg": [0, 4]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Öl ist ein Rohstoff: Der Preis folgt Brent minus Abschlag. Im 3. Quartal 2026 fiel er von 67,2 auf 56,2 $ je Barrel Öläquivalent.",
+    "worauf": [
+      { "icon": "drop", "titel": "Ölpreis und Abschlag", "text": "Brent lag bei 91,4 $ (Vorquartal 96,9 $); der Abschlag Vasconia stieg auf 6,67 $ (1,43 $)." },
+      { "icon": "pct", "titel": "Kosten je Barrel", "text": "Betriebskosten 20,7 $ je Barrel Öläquivalent (Vorquartal 17,9 $); EBITDA 45,8 Mio. $ (39 %)." },
+      { "icon": "pin", "titel": "Venezuela-Block", "text": "Seit 2.11.2026 wirksam: 65 % Anteil, GeoPark trägt laut Vertrag alle Investitionen." }
+    ],
+    "beleg": [0, 4, 2]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-03", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 116,2 Mio. $ (minus 19 %), bereinigtes EBITDA 45,8 Mio. $; weitere Anleihe über 550 Mio. $ nach Quartalsende.", "beleg": [4] },
+    { "datum": "2026-11-02", "art": "uebernahme", "text": "Der 25-Jahres-Vertrag für den Venezuela-Block Bare wird wirksam. GeoPark gibt 42,1 Mio. neue Aktien an Grupo Gilinski aus, die damit rund 56,3 % hält.", "beleg": [2] },
+    { "datum": "2026-10-21", "art": "sonstiges", "text": "GeoPark erhält den Block Corralera Noreste im argentinischen Becken Neuquén und verdreifacht damit nach eigener Aussage die Fläche in Vaca Muerta.", "beleg": [5] }
+  ],
   "belege": [
     { "titel": "GeoPark: Jahresbericht Form 20-F für 2025 (Segmente, Förderung, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1464591/000110465926037819/gprk-20251231x20f.htm", "abgerufen": "2026-12-06" },
     { "titel": "GeoPark: Q4 2025 and FY 2025 Results Release (Form 6-K, 25.02.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1464591/000110465926019744/gprk-20260225x6k.htm", "abgerufen": "2026-12-06" },
     { "titel": "GeoPark: Abschluss Venezuela-Geschäft Bare Block, Gilinski wird Mehrheitsaktionär (Form 6-K, 02.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1464591/000110465926121098/gprk-20261102x6k.htm", "abgerufen": "2026-12-09" },
     { "titel": "GeoPark: Neue Verwaltungsratsmitglieder (Form 6-K, 30.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1464591/000110465926132960/gprk-20261130x6k.htm", "abgerufen": "2026-12-09" },
-    { "titel": "GeoPark: Ergebnisse drittes Quartal 2026 (Form 6-K, 03.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1464591/000110465926122221/gprk-20261103x6k.htm", "abgerufen": "2026-12-10" }
+    { "titel": "GeoPark: Ergebnisse drittes Quartal 2026 (Form 6-K, 03.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1464591/000110465926122221/gprk-20261103x6k.htm", "abgerufen": "2026-12-10" },
+    { "titel": "GeoPark: Zuschlag Block Corralera Noreste, Argentinien (Form 6-K, 21.10.2026, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1464591/000110465926117643/gprk-20261021x6k.htm", "abgerufen": "2026-12-17" }
   ]
 }
