@@ -152,23 +152,10 @@ test("UF-7 · nur Umfangsfolgen: committete Eignung, keine Neuberechnung und kei
   assert.match(by(/^Erweiterung/).body, /inputs\.erweiterung != '' \|\| inputs\.neuzugaenge == true \|\| github\.event_name == 'workflow_run'/);
 });
 
-test("UF-8 · die Umfangsfolge legt Quellen ausgeschiedener Emittenten still, im selben Lauf (Steuerung 30.11.2026)", () => {
+test("UF-8 · Company Intelligence abgeschaltet (Owner 17.12.2026): die Umfangsfolge legt keine CI-Quellen mehr still", () => {
   assert.ok(FOLLOW);
-  const aufruf = "python3 scripts/company_intelligence/retire_exited_sources.py --apply";
-  const lauf = FOLLOW.body.split("run: |")[1] || "";
-  assert.ok(lauf.includes(aufruf), "Folge-Schritt ruft retire_exited_sources.py nicht");
-  // nach dem Company Master (load_universe liest quant/data/universe/instruments) und vor dem Commit
-  assert.ok(lauf.indexOf(aufruf) > lauf.indexOf("scripts/universe/verify-company-master.mjs"), "nach dem Company Master");
-  assert.ok(lauf.indexOf(aufruf) < lauf.indexOf("git commit -q -m"), "vor dem Commit der Umfangsfolge");
-  // sources.json wird auch von Hand geaendert: nicht "Lauf gewinnt" (PUSH_OWNED_PATHS), sondern Neubau nach dem Rebase (RB-Vertrag)
-  assert.ok(!ownedPaths(FOLLOW.body).includes("company-intelligence/config/sources.json"), "sources.json darf nicht zu PUSH_OWNED_PATHS gehoeren");
-  assert.match(FOLLOW.body, /PUSH_REGENERATE_PATHS: "company-intelligence\/config\/sources\.json"/);
-  assert.match(FOLLOW.body, /PUSH_REGENERATE: "python3 scripts\/company_intelligence\/retire_exited_sources\.py --apply"/);
-  assert.ok(lauf.lastIndexOf(aufruf) > lauf.indexOf("git pull -q --rebase origin \"${GITHUB_REF_NAME}\"\n            node scripts/discover/build-discover-data.mjs"), "Stilllegung nach dem Rebase erneut (idempotent)");
-  // der Erzeuger legt nur still: kein Loeschen, kein Abruf, kein Schreiben ausserhalb von sources.json
-  const code = readFileSync(join(ROOT, "scripts/company_intelligence/retire_exited_sources.py"), "utf8").replace(/"""[\s\S]*?"""/g, "");
-  assert.doesNotMatch(code, /urllib|requests|\.unlink\(|\.pop\(|\bdel \w/, "keine Abrufe, kein Loeschen");
-  assert.equal([...code.matchAll(/write_text/g)].length, 1, "genau ein Schreibzugriff");
+  assert.doesNotMatch(FOLLOW.body, /company_intelligence|company-intelligence/, "kein Folgeglied fuer company-intelligence/config/sources.json mehr");
+  assert.doesNotMatch(FOLLOW.body, /PUSH_REGENERATE(_PATHS)?:/, "ohne abgeleitete Hand-Datei kein Neubau-Haken nach dem Rebase");
 });
 
 test("UF-9 · die Umfangsfolge friert den Beleg gekuerzter Titel ein, vor dem Commit und nach dem Rebase erneut (Steuerung 01.12.2026)", () => {
@@ -186,7 +173,6 @@ test("UF-9 · die Umfangsfolge friert den Beleg gekuerzter Titel ein, vor dem Co
   assert.equal([...lauf.matchAll(/git ls-files --others --exclude-standard -- 'quant\/config\/listing-cut-evidence-\*\.json'/g)].length, 2);
   // der Beleg ist unveraenderlich: kein "Lauf gewinnt", kein Neubau nach dem Rebase (BAs PUSH_REGENERATE bleibt unveraendert)
   assert.ok(!ownedPaths(FOLLOW.body).some((p) => p.startsWith("quant/config")), "quant/config gehoert nicht zu PUSH_OWNED_PATHS");
-  assert.match(FOLLOW.body, /PUSH_REGENERATE: "python3 scripts\/company_intelligence\/retire_exited_sources\.py --apply"/);
   // der Erzeuger entscheidet nichts ueber die Eignung: der Folge-Schritt ruft ihn, er liest nicht den neu gerechneten Stand
   assert.doesNotMatch(lauf.slice(alle[0], alle[0] + 200), /RUNNER_TEMP\/elig/);
 });
