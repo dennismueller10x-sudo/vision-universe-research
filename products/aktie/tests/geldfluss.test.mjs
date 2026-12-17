@@ -117,6 +117,23 @@ print(json.dumps(gf.latest_filings("0000000009",{"filings":{"recent":{"form":["6
   assert.equal(b, null);
 });
 
+test("GF-1d Plausibilitaet im Lauf (pipeline-daily, Teil geldfluss) prueft dasselbe Schema wie der Erzeuger und die latestFilings", () => {
+  const schema = /^SCHEMA = "([^"]+)"/m.exec(read("products/aktie/producer/build-geldfluss.py"))[1];
+  const wf = read(".github/workflows/pipeline-daily.yml");
+  assert.ok(wf.includes('m.schemaVersion !== "' + schema + '"'), "pipeline-daily.yml prueft " + schema);
+  assert.match(wf, /c\.latestFilings >= 0\.8 \* \(c\.withCik - c\.deferred\)/);
+});
+
+test("GF-1e Scherbe ohne Zeilen (nur latestFilings) stoert die Aktienseite nicht: load ergibt null, filings den Block", async () => {
+  const shard = { asOf: "2026-12-18T05:00:00Z", rows: {}, latestFilings: { TSLA: { cik: "0001318605", annual: { form: "10-K", accn: "0001628280-26-003952", filed: "2026-01-29" } } } };
+  const getJSON = async () => shard;
+  assert.equal(await G.load("TSLA", "TS", getJSON), null);
+  assert.deepEqual(await G.filings("TSLA", "TS", getJSON), shard.latestFilings.TSLA);
+  assert.equal(await G.filings("TSLX", "TS", getJSON), null);
+  assert.equal(await G.filings("TSLA", "TS", async () => ({ asOf: "x", rows: {} })), null, "alte Scherbe ohne latestFilings (Schema 1.0.0)");
+  assert.equal(await G.filings("TSLA", "TS", async () => null), null, "fehlende Scherbe");
+});
+
 test("GF-2 Erzeuger: ohne Rechenstruktur kein Geldfluss, aber ein Grund", () => {
   const meta = JSON.parse(readFileSync(join(out(), "meta.json"), "utf8"));
   assert.ok(meta.skipped.NOCA && /Berechnungsstruktur/.test(meta.skipped.NOCA.grund) || /Zwischensumme|Berechnungsstruktur/.test(JSON.stringify(meta.skipped.NOCA)));
