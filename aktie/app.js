@@ -415,8 +415,8 @@
      Geldfluss-Zeilen (Accession, Datum, Formular), alle Meldungen bei der SEC, dazu die Quellen des Reels. */
   function anDocs(st) {
     var d = st.src.detail || {}, c = st.reelContent, rows = [];
-    if (U) U.reports(st.flow).forEach(function (r) { rows.push([r.form, r.kind === "annual" ? "Letzter Jahresbericht" : "Letzter Quartalsbericht", U.day(r.filed), r.url]); });
-    var cik = (d.fundamentals && d.fundamentals.cik) || (st.flow && st.flow.cik);
+    if (U) U.reports(st.flow, st.filings).forEach(function (r) { rows.push([r.form, r.kind === "annual" ? "Letzter Jahresbericht" : "Letzter Quartalsbericht", U.day(r.filed), r.url]); });
+    var cik = (d.fundamentals && d.fundamentals.cik) || (st.flow && st.flow.cik) || (st.filings && st.filings.cik);
     var edgar = U && cik && U.edgarUrl(cik);
     if (edgar) rows.push(["SEC", "Alle Meldungen bei der SEC", "EDGAR", edgar]);
     var bel = (c && c.belege || []).filter(function (b) { return b && b.url && /^https:\/\//.test(b.url); });
@@ -562,6 +562,8 @@
     var I = root.VUCore && root.VUCore.Identity;
     if (!G || !I) return;
     G.load(st.ticker, I.shardKey(st.ticker), S.data.getJSON).then(function (r) { if (state !== st || !r) return; st.flow = r; if (st.mode === "analyse") fillAnalyse(); else refreshModules(); });
+    /* Letzte Berichte (latestFilings, auch ohne Geldfluss-Zeile) für das Kapitel „Berichte und Quellen“ der Aktienanalyse. */
+    if (G.filings) G.filings(st.ticker, I.shardKey(st.ticker), S.data.getJSON).then(function (f) { if (state !== st || !f) return; st.filings = f; if (st.mode === "analyse") fillAnalyse(); });
   }
   /* „Mehr wie …“: die Kurslinie jeder Karte aus ihrer kanonischen Jahresreihe (bis sie da ist: der Verlauf der Discover-Karte). */
   function sparks() {

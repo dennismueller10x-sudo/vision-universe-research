@@ -672,11 +672,13 @@ jobs:
           node -e '
             const m = require(process.argv[1]);
             const c = m.counts || {};
-            if (m.schemaVersion !== "geldfluss-1.0.0") throw Error("SCHEMA");
+            if (m.schemaVersion !== "geldfluss-1.1.0") throw Error("SCHEMA " + m.schemaVersion);
             if (!(c.withCik > 4000)) throw Error("UNIVERSE_TOO_SMALL " + c.withCik);
             if (c.errors > 0.05 * c.withCik) throw Error("TOO_MANY_ERRORS " + c.errors + "/" + c.withCik);
             // Im Zeitbudget nicht gelesene Aktien (deferred) folgen im naechsten Lauf; der Teilstand wird trotzdem geschrieben.
             if (c.withFlow < 0.3 * (c.withCik - c.deferred)) throw Error("FLOW_COVERAGE " + c.withFlow + "/" + (c.withCik - c.deferred));
+            // latestFilings (Schema 1.1.0): letzte Berichte je Aktie aus der Einreichungsliste, auch ohne Geldfluss-Zeile.
+            if (!(c.latestFilings >= 0.8 * (c.withCik - c.deferred))) throw Error("LATEST_FILINGS " + c.latestFilings + "/" + (c.withCik - c.deferred));
             console.log("Geldfluss " + m.generatedAt + ": " + JSON.stringify(c));' "$PWD/quant/data/product/geldfluss/meta.json"
       - name: In den Datenzweig schreiben (nicht nach main; nur Laeufe auf main)
         if: github.ref == 'refs/heads/main'

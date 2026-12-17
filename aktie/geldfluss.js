@@ -274,5 +274,14 @@
     }, function () { return null; });
   }
 
-  return { PATH: PATH, money: money, periods: periods, startIndex: startIndex, split: split, colors: colors, headline: headline, prevValue: prevValue, periodLabel: periodLabel, sourceText: sourceText, tableHtml: tableHtml, infoHtml: infoHtml, mount: mount, mini: mini, load: load };
+  /** Letzte Berichte einer Aktie (latestFilings der Scherbe, Erzeuger ab Schema 1.1.0): {cik, annual?, quarter?} oder null.
+      Steht auch für Aktien ohne Geldfluss-Zeile; dieselbe Datei wie load (getJSON der Aktienseite hält sie im Speicher). */
+  function filings(ticker, shardKey, getJSON) {
+    return Promise.resolve(getJSON(PATH + shardKey + ".json")).then(function (d) {
+      var f = d && d.latestFilings && d.latestFilings[ticker];
+      return f && (f.annual || f.quarter) ? f : null;
+    }, function () { return null; });
+  }
+
+  return { PATH: PATH, money: money, periods: periods, startIndex: startIndex, split: split, colors: colors, headline: headline, prevValue: prevValue, periodLabel: periodLabel, sourceText: sourceText, tableHtml: tableHtml, infoHtml: infoHtml, mount: mount, mini: mini, load: load, filings: filings };
 });

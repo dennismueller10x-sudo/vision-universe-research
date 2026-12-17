@@ -34,6 +34,25 @@ test("UN-2 · ohne Zeile, ohne CIK oder mit unbrauchbarer Quelle: keine Berichte
   assert.equal(U.filingUrl("x", "0001018724-26-000001"), null);
 });
 
+test("UN-2b · 20-F und 40-F sind Jahresberichte, ein 6-K ist kein Quartalsbericht (Steuerung 17.12.2026)", () => {
+  const row = { cik: "0001234567", periods: [
+    { k: "fy2025", src: ["0001234567-26-000011", "2026-04-20", "20-F"] },
+    { k: "x", src: ["0001234567-26-000020", "2026-08-01", "6-K"] }
+  ] };
+  assert.deepEqual(U.reports(row).map((r) => [r.kind, r.form, r.filed]), [["annual", "20-F", "2026-04-20"]]);
+  assert.deepEqual(U.reports({ cik: "1", periods: [{ src: ["0000000001-26-000001", "2026-03-01", "40-F"] }] }).map((r) => r.form), ["40-F"]);
+});
+
+test("UN-2c · latestFilings geht vor; src bleibt Rückfall; auch ohne Geldfluss-Zeile", () => {
+  const latest = { cik: "0001318605", annual: { form: "10-K", accn: "0001628280-26-003952", filed: "2026-01-29" }, quarter: { form: "10-Q", accn: "0001628280-26-066775", filed: "2026-10-23" } };
+  assert.deepEqual(U.reports(null, latest).map((r) => [r.kind, r.filed, r.url]), [
+    ["quarter", "2026-10-23", "https://www.sec.gov/Archives/edgar/data/1318605/000162828026066775/"],
+    ["annual", "2026-01-29", "https://www.sec.gov/Archives/edgar/data/1318605/000162828026003952/"]]);
+  assert.deepEqual(U.reports(ROW, latest).map((r) => r.filed), ["2026-10-23", "2026-01-29"], "latestFilings statt src");
+  assert.deepEqual(U.reports(ROW, { cik: "0001018724" }).map((r) => r.filed), ["2026-10-31", "2026-02-06"], "leere latestFilings: src");
+  assert.deepEqual(U.reports(null, { cik: "x", annual: latest.annual }), [], "ohne gültige CIK nichts");
+});
+
 test("UN-3 · Link auf alle Meldungen bei der SEC aus der CIK", () => {
   assert.equal(U.edgarUrl("0001018724"), "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001018724&type=&dateb=&owner=include&count=40");
   assert.equal(U.edgarUrl(1018724), "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001018724&type=&dateb=&owner=include&count=40");
@@ -47,7 +66,8 @@ test("UN-4 · die Aktienseite lädt nichts mehr aus Company Intelligence; „Was
   assert.doesNotMatch(app, /function anNews\(|Was gerade <mark>/);
   assert.ok(html.indexOf("/aktie/unternehmen.js") > 0 && html.indexOf("/aktie/unternehmen.js") < html.indexOf("/aktie/app.js"));
   const i = app.indexOf("function anDocs("), docs = app.slice(i, app.indexOf("\n  }\n", i));
-  assert.match(docs, /U\.reports\(st\.flow\)/, "Berichte aus den Geldfluss-Zeilen");
+  assert.match(docs, /U\.reports\(st\.flow, st\.filings\)/, "Berichte aus latestFilings, Rückfall Geldfluss-Zeilen");
+  assert.match(app, /G\.filings\(st\.ticker, I\.shardKey\(st\.ticker\), S\.data\.getJSON\)/);
   assert.match(docs, /Alle Meldungen bei der SEC/);
   assert.match(docs, /anSec\("ak-an-docs", "04", "Quellen", "Berichte und <mark>Quellen\.<\/mark>"/);
 });

@@ -66,7 +66,7 @@ const out = () => (OUT = OUT || runProducer());
 
 test("GF-1 Erzeuger: Säulen gleich hoch, Bereiche, Gewinn, zwölf Monate", () => {
   const meta = JSON.parse(readFileSync(join(out(), "meta.json"), "utf8"));
-  assert.equal(meta.schemaVersion, "geldfluss-1.0.0");
+  assert.equal(meta.schemaVersion, "geldfluss-1.1.0");
   assert.equal(meta.counts.withFlow, 1);
   const file = join(out(), "rows", Identity.shardKey("TSTA") + ".json");
   assert.ok(existsSync(file), "Scherbe je core/identity.js#shardKey");
@@ -86,6 +86,52 @@ test("GF-1 Erzeuger: Säulen gleich hoch, Bereiche, Gewinn, zwölf Monate", () =
   assert.equal(row.labels["seg:CloudMember"].en, "Cloud Services");
   assert.deepEqual(row.basis, { K0: "0000000001-25-000001", K2: "0000000001-23-000001", Q: "0000000001-25-000009" });
   assert.equal(row.fin, false);
+});
+
+test("GF-1b Erzeuger: latestFilings je Scherbe, auch für ausgelassene Aktien; die Zeilen bleiben unberührt (Steuerung 17.12.2026)", () => {
+  const meta = JSON.parse(readFileSync(join(out(), "meta.json"), "utf8"));
+  const shard = JSON.parse(readFileSync(join(out(), "rows", Identity.shardKey("TSTA") + ".json"), "utf8"));
+  assert.deepEqual(Object.keys(shard), ["asOf", "rows", "latestFilings"]);
+  assert.deepEqual(shard.latestFilings.TSTA, { cik: "0000000001", annual: { form: "10-K", accn: "0000000001-25-000001", filed: "2025-02-01" }, quarter: { form: "10-Q", accn: "0000000001-25-000009", filed: "2025-08-01" } });
+  assert.ok(!("latestFilings" in shard.rows.TSTA), "nicht in der Geldfluss-Zeile");
+  assert.ok(meta.skipped.NOCA, "NOCA ist ausgelassen");
+  const noca = JSON.parse(readFileSync(join(out(), "rows", Identity.shardKey("NOCA") + ".json"), "utf8"));
+  assert.deepEqual(noca.rows, {}, "keine Zeile, aber eine Scherbe");
+  assert.equal(noca.latestFilings.NOCA.annual.accn, "0000000001-25-000001");
+  assert.equal(meta.counts.latestFilings, 2);
+  /* Online liest der Erzeuger die Angabe aus der Einreichungsliste, die er ohnehin abruft: kein weiterer Abruf. */
+  const src = read("products/aktie/producer/build-geldfluss.py");
+  const fn = src.slice(src.indexOf("def latest_filings("), src.indexOf("def latest_from_raw("));
+  assert.doesNotMatch(fn, /sec\.get|urllib|fetch/);
+  assert.match(src, /sub = json\.loads\(sec\.get\("https:\/\/data\.sec\.gov\/submissions\/CIK%s\.json" % cik\)\)\n\s+lf\[0\] = latest_filings\(cik, sub\)/);
+});
+
+test("GF-1c Erzeuger: latest_filings nimmt 10-K/20-F/40-F als Jahresbericht und nur 10-Q als Quartalsbericht (kein 6-K)", () => {
+  const py = `import importlib.util,json,sys
+spec=importlib.util.spec_from_file_location("gf",sys.argv[1]);gf=importlib.util.module_from_spec(spec);spec.loader.exec_module(gf)
+sub={"filings":{"recent":{"form":["6-K","20-F","10-Q","10-K"],"accessionNumber":["a6","a20","aq","ak"],"filingDate":["2026-06-01","2026-04-01","2025-11-01","2025-03-01"]}}}
+print(json.dumps(gf.latest_filings("0000000009",sub)))
+print(json.dumps(gf.latest_filings("0000000009",{"filings":{"recent":{"form":["6-K","8-K"],"accessionNumber":["x","y"],"filingDate":["2026-01-01","2026-01-02"]}}})))`;
+  const [a, b] = execFileSync("python3", ["-c", py, join(ROOT, "products/aktie/producer/build-geldfluss.py")], { encoding: "utf8" }).trim().split("\n").map((l) => JSON.parse(l));
+  assert.deepEqual(a, { cik: "0000000009", annual: { form: "20-F", accn: "a20", filed: "2026-04-01" }, quarter: { form: "10-Q", accn: "aq", filed: "2025-11-01" } });
+  assert.equal(b, null);
+});
+
+test("GF-1d Plausibilitaet im Lauf (pipeline-daily, Teil geldfluss) prueft dasselbe Schema wie der Erzeuger und die latestFilings", () => {
+  const schema = /^SCHEMA = "([^"]+)"/m.exec(read("products/aktie/producer/build-geldfluss.py"))[1];
+  const wf = read(".github/workflows/pipeline-daily.yml");
+  assert.ok(wf.includes('m.schemaVersion !== "' + schema + '"'), "pipeline-daily.yml prueft " + schema);
+  assert.match(wf, /c\.latestFilings >= 0\.8 \* \(c\.withCik - c\.deferred\)/);
+});
+
+test("GF-1e Scherbe ohne Zeilen (nur latestFilings) stoert die Aktienseite nicht: load ergibt null, filings den Block", async () => {
+  const shard = { asOf: "2026-12-18T05:00:00Z", rows: {}, latestFilings: { TSLA: { cik: "0001318605", annual: { form: "10-K", accn: "0001628280-26-003952", filed: "2026-01-29" } } } };
+  const getJSON = async () => shard;
+  assert.equal(await G.load("TSLA", "TS", getJSON), null);
+  assert.deepEqual(await G.filings("TSLA", "TS", getJSON), shard.latestFilings.TSLA);
+  assert.equal(await G.filings("TSLX", "TS", getJSON), null);
+  assert.equal(await G.filings("TSLA", "TS", async () => ({ asOf: "x", rows: {} })), null, "alte Scherbe ohne latestFilings (Schema 1.0.0)");
+  assert.equal(await G.filings("TSLA", "TS", async () => null), null, "fehlende Scherbe");
 });
 
 test("GF-2 Erzeuger: ohne Rechenstruktur kein Geldfluss, aber ein Grund", () => {
