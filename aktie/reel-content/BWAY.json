@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "BWAY",
-  "stand": "2026-12-10",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Ein Magnet-*Helm* gegen Depressionen, ganz ohne Tabletten.",
   "satz": "Ein israelisches Medizintechnik-Unternehmen, dessen Helm mit Magnetimpulsen Depressionen, Zwangsstörungen und Rauchsucht behandelt.",
@@ -105,6 +105,30 @@
     "richtig": 1,
     "text": "Rund 85 % kamen aus den USA, dem wichtigsten Markt. Dort verkauft eine eigene Tochter direkt."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "health", "titel": "Wer zahlt", "text": "Kliniken und Ärzte, vor allem in den USA (85 % des Umsatzes 2025); Kassen erstatten die Behandlung."},
+      {"icon": "brain", "titel": "Wofür", "text": "Deep-TMS-System mit Helmspule für Depression, Zwangsstörung und Rauchentwöhnung."},
+      {"icon": "loop", "titel": "Wie das Geld fließt", "text": "Gerät erworben, gemietet oder je Sitzung bezahlt, plus Wartung; Aufträge über rund 85 Mio. $ offen."}
+    ],
+    "beleg": [0, 2]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["lizenz"],
+    "satz": "Laut Firma hat nur BrainsWay Marktzulassungen für Depression, Zwang und Rauchentwöhnung; die Bruttomarge lag 2023 bis 2025 stabil bei 74 bis 75 %.",
+    "vergleich": [
+      {"name": "Neuronetics", "text": "Klassische TMS mit Achterspule; laut Bericht auch für Zwangsstörungen zugelassen."},
+      {"name": "MagVenture", "text": "Klassische TMS mit Achterspule; laut Bericht auch für Zwangsstörungen zugelassen."},
+      {"name": "Magstim", "text": "Im Bericht als direkter Wettbewerber mit klassischer Achterspule genannt."}
+    ],
+    "begruendung": "Laut 20-F stützten sich Wettbewerber bei Zwang-Freigaben auf BrainsWays Zulassung; das früheste US-Patent lief im Januar 2024 ab, 2025 blieb ein Betriebsgewinn von 4,3 Mio. $ bei 52,2 Mio. $ Umsatz.",
+    "beleg": [0, 2, 3]
+  },
+  "zuletzt": [
+    {"datum": "2026-12-07", "art": "zulassung", "text": "Die US-Behörde FDA erweitert die Freigabe: Depression mit begleitenden Symptomen einer Posttraumatischen Belastungsstörung.", "beleg": [3]},
+    {"datum": "2026-11-10", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 18,1 Mio. $ (plus 34 %), Betriebsergebnis 2,6 Mio. $ (Vorjahr 1,3), 130 Systeme ausgeliefert.", "beleg": [2]}
+  ],
   "belege": [
     {
       "titel": "Brainsway: Jahresbericht 2025 (Form 20-F, Umsatz nach Erlösart, Großkunde, Risikofaktoren)",
@@ -116,6 +140,7 @@
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1505065&type=20-F",
       "abgerufen": "2026-12-06"
     },
-    { "titel": "Brainsway: Ergebnisse drittes Quartal 2026 (Pressemitteilung, Form 6-K)", "url": "https://www.sec.gov/Archives/edgar/data/1505065/000117184326007310/exh_991.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Brainsway: Ergebnisse drittes Quartal 2026 (Pressemitteilung, Form 6-K)", "url": "https://www.sec.gov/Archives/edgar/data/1505065/000117184326007310/exh_991.htm", "abgerufen": "2026-12-09" },
+    {"titel": "Brainsway: FDA-Freigabe für Depression mit begleitenden PTSD-Symptomen (Pressemitteilung, Form 6-K, 07.12.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1505065/000117184326007933/exh_991.htm", "abgerufen": "2026-12-17"}
   ]
 }
