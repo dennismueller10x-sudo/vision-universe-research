@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "NGNE",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Eine Gentherapie mit eingebautem *Thermostat*.",
   "satz": "Ein Biotech-Unternehmen ohne Umsatz, das eine Gentherapie gegen das Rett-Syndrom entwickelt, eine schwere Entwicklungsstörung bei Mädchen.",
@@ -33,9 +33,35 @@
     "richtig": 1,
     "text": "90,4 Mio. $ Verlust, vor allem für Forschung und Studien. Umsatz mit Medikamenten gab es keinen."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "wallet", "titel": "Wer zahlt", "text": "Bisher niemand für ein Produkt: Das Geld kommt von Aktionären über Kapitalerhöhungen." },
+      { "icon": "flask", "titel": "Wofür", "text": "Für NGN-401, eine einmalige Gentherapie gegen das Rett-Syndrom, in der Zulassungsstudie Embolden." },
+      { "icon": "coin", "titel": "Wie das Geld fließt", "text": "Kein Umsatz, 90,4 Mio. $ Verlust 2025; Einnahmen gäbe es erst nach einer Zulassung." }
+    ],
+    "beleg": [0, 2]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Noch kein Produkt ist zugelassen, Taysha prüft ebenfalls eine Rett-Gentherapie in einer Zulassungsstudie, und Patente auf EXACT sind laut Bericht erst beantragt.",
+    "worauf": [
+      { "icon": "chart", "titel": "Zulassungsstudie Embolden", "text": "Ergebnis laut Firma in der 2. Hälfte 2027; Erfolg heißt: mindestens 9 von 25 Teilnehmerinnen sprechen an." },
+      { "icon": "wallet", "titel": "Geld bis 2029", "text": "Barmittel von 359,7 Mio. $ reichen laut Firma bis ins 1. Quartal 2029." },
+      { "icon": "users", "titel": "Wettbewerb", "text": "Taysha steht in einer Zulassungsstudie; mit Trofinetide von Acadia gibt es schon ein Medikament." }
+    ],
+    "beleg": [0, 2]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-09", "art": "ergebnis", "text": "Drittes Quartal 2026: Ergebnis der Embolden-Studie für die 2. Hälfte 2027 erwartet; Geld reicht laut Firma bis ins 1. Quartal 2029.", "beleg": [2] },
+    { "datum": "2026-06-30", "art": "sonstiges", "text": "Kapitalerhöhung: 134,8 Mio. $ netto aus dem Ausgeben neuer Aktien und Optionsscheine zu 30 $.", "beleg": [3] },
+    { "datum": "2026-06-29", "art": "sonstiges", "text": "Frühstudie: laut Firma gewannen 10 Teilnehmerinnen im Schnitt 4,7 Entwicklungsstufen, 30 Monate beobachtet.", "beleg": [4] }
+  ],
   "belege": [
     { "titel": "Neurogene: Jahresbericht 2025 (Form 10-K, Studienprogramm, Wettbewerb, Risikofaktoren)", "url": "https://www.sec.gov/Archives/edgar/data/1404644/000140464426000019/ngne-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "Neurogene: Ergebnisse zweites Quartal 2026 und Studiendaten (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1404644/000140464426000056/ngne_2qye26earningsrelease.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Neurogene: Ergebnisse drittes Quartal 2026 (Pressemitteilung, Anlage 99.1 zum Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1404644/000140464426000064/ngne_3qye26earningsrelease.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Neurogene: Ergebnisse drittes Quartal 2026 (Pressemitteilung, Anlage 99.1 zum Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1404644/000140464426000064/ngne_3qye26earningsrelease.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Neurogene: Form 8-K vom 30.06.2026 (Item 1.01, Kapitalerhöhung)", "url": "https://www.sec.gov/Archives/edgar/data/1404644/000140464426000050/ngne-20260630.htm", "abgerufen": "2026-12-17" },
+    { "titel": "Neurogene: Langzeitdaten Phase 1/2 NGN-401 (Pressemitteilung, Anlage 99.1 zum Form 8-K vom 29.06.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1404644/000140464426000046/ngne_irsf2026datapressrele.htm", "abgerufen": "2026-12-17" }
   ]
 }
