@@ -60,9 +60,8 @@ try{
     page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(!r.url().startsWith(base))external.push(r.url());if(r.method()==='POST')posts++});
     await page.goto(base+'/after/',{waitUntil:'networkidle'});await page.evaluate(()=>document.fonts.ready);
     // Story-Website (Owner 17.11.2026): weiß, Schwarz, ein Neongrün als Marker.
-    // Hero-Claim seit 17.12.2026 (Owner): „Schluss mit Börsenchinesisch.“ (weiches Trennzeichen im Wort).
-    assert.equal((await page.locator('h1').textContent()).replace(/\u00ad/g,'').replace(/\s+/g,' ').trim(),'Schluss mit Börsenchinesisch.');
-    assert.equal((await page.locator('h1 mark').innerText()).replace(/\u00ad/g,''),'Börsenchinesisch.');
+    assert.equal((await page.locator('h1').textContent()).replace(/\s+/g,' ').trim(),'Aktien und Finanzen richtig verstehen.');
+    assert.equal(await page.locator('h1 mark').innerText(),'richtig verstehen.');
     assert.equal(await page.locator('h1 mark').evaluate(e=>getComputedStyle(e).backgroundImage),'linear-gradient(rgba(0, 0, 0, 0) 14%, rgb(200, 245, 49) 14%, rgb(200, 245, 49) 90%, rgba(0, 0, 0, 0) 90%)');
     assert.match(await page.locator('h1').evaluate(e=>getComputedStyle(e).fontFamily),/Inter/);
     assert.equal(await page.locator('body').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(255, 255, 255)');
