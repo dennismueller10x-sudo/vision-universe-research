@@ -10,72 +10,8 @@
     "blockMaxMs": 20700000,
     "branch": "main"
   },
-  "updatedAt": "2026-12-17T19:20:58.724Z",
+  "updatedAt": "2026-12-17T19:27:03.891Z",
   "cycles": [
-    {
-      "cycle": 3,
-      "runId": "49876245479",
-      "triggerAt": "2026-12-16T19:26:28.002Z",
-      "marketStateAtTrigger": "OPEN",
-      "localTimeAtTrigger": "14:26:28",
-      "fetchStartAt": "2026-12-16T19:26:28.002Z",
-      "fetchEndAt": "2026-12-16T19:44:40.491Z",
-      "session": "2026-12-16",
-      "written": 1684,
-      "requests": 1904,
-      "notPublishable": 130,
-      "addAt": "2026-12-16T19:44:40.492Z",
-      "commitAt": "2026-12-16T19:44:40.864Z",
-      "pushAt": "2026-12-16T19:44:44.009Z",
-      "sha": "f80fff802d",
-      "changed": true,
-      "ok": true,
-      "reason": null,
-      "parts": [
-        {
-          "part": 1,
-          "of": 3,
-          "fetchStartAt": "2026-12-16T19:26:28.002Z",
-          "fetchEndAt": "2026-12-16T19:32:29.842Z",
-          "ok": true,
-          "written": 558,
-          "requests": 635,
-          "sha": "3d151eda9d",
-          "pushAt": "2026-12-16T19:32:33.555Z",
-          "changed": true
-        },
-        {
-          "part": 2,
-          "of": 3,
-          "fetchStartAt": "2026-12-16T19:32:33.555Z",
-          "fetchEndAt": "2026-12-16T19:38:35.295Z",
-          "ok": true,
-          "written": 552,
-          "requests": 635,
-          "sha": "5cad2c8b0c",
-          "pushAt": "2026-12-16T19:38:38.640Z",
-          "changed": true
-        },
-        {
-          "part": 3,
-          "of": 3,
-          "fetchStartAt": "2026-12-16T19:38:38.640Z",
-          "fetchEndAt": "2026-12-16T19:44:40.491Z",
-          "ok": true,
-          "written": 574,
-          "requests": 634,
-          "sha": "f80fff802d",
-          "pushAt": "2026-12-16T19:44:44.009Z",
-          "changed": true
-        }
-      ],
-      "snapshotAt": "2026-12-16T19:44:40.470Z",
-      "pushed": true,
-      "watchdog": {
-        "verdict": "PASS",
-        "codes": []
-      }
-    },
     {
       "cycle": 4,
       "runId": "49876245479",
@@ -1379,15 +1315,15 @@
       "marketStateAtTrigger": "OPEN",
       "localTimeAtTrigger": "14:08:50",
       "fetchStartAt": "2026-12-17T19:08:50.751Z",
-      "fetchEndAt": "2026-12-17T19:20:58.723Z",
+      "fetchEndAt": "2026-12-17T19:27:03.890Z",
       "session": "2026-12-17",
-      "written": 1127,
-      "requests": 1272,
-      "notPublishable": 83,
-      "addAt": "2026-12-17T19:14:52.580Z",
-      "commitAt": "2026-12-17T19:14:52.973Z",
-      "pushAt": "2026-12-17T19:14:56.705Z",
-      "sha": "a1332bd8b6",
+      "written": 1696,
+      "requests": 1907,
+      "notPublishable": 120,
+      "addAt": "2026-12-17T19:20:58.724Z",
+      "commitAt": "2026-12-17T19:20:59.129Z",
+      "pushAt": "2026-12-17T19:21:01.959Z",
+      "sha": "5a177cde5b",
       "changed": true,
       "ok": true,
       "reason": null,
@@ -1411,10 +1347,22 @@
           "fetchEndAt": "2026-12-17T19:20:58.723Z",
           "ok": true,
           "written": 555,
-          "requests": 636
+          "requests": 636,
+          "sha": "5a177cde5b",
+          "pushAt": "2026-12-17T19:21:01.959Z",
+          "changed": true
+        },
+        {
+          "part": 3,
+          "of": 3,
+          "fetchStartAt": "2026-12-17T19:21:01.959Z",
+          "fetchEndAt": "2026-12-17T19:27:03.890Z",
+          "ok": true,
+          "written": 569,
+          "requests": 635
         }
       ],
-      "snapshotAt": "2026-12-17T19:20:58.701Z",
+      "snapshotAt": "2026-12-17T19:27:03.868Z",
       "pushed": true
     }
   ]
