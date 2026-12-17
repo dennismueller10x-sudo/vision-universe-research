@@ -22,8 +22,7 @@ const read = (p) => readFileSync(join(ROOT, p), 'utf8');
 const TRACKED = execFileSync('git', ['ls-files', '-z'], {cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024}).split('\0').filter(Boolean);
 /* Gesamtumzug (alle zwoelf Baeume, keine Kandidaten offen): daran pruefen DX-3 bis DX-6 das Werkzeug. Die eingecheckte Registry
    ist der Pilot (nur technicalSignals, Steuerung 16.12.2026); DX-1, DX-2, DX-5b und DX-7 pruefen ihn. */
-// Ausgangslage AUS: die Werkzeugpruefungen schalten selbst ein (on()); so bleiben die Fehlfaelle unabhaengig vom Stand der Registry.
-const ALL = {...REGISTRY, enabled: false, strip: false, base: '', trees: [...REGISTRY.trees, ...(REGISTRY.candidates || [])], candidates: []};
+const ALL = {...REGISTRY, trees: [...REGISTRY.trees, ...(REGISTRY.candidates || [])], candidates: []};
 const on = (extra = {}) => ({...ALL, enabled: true, base: 'https://daten.example.invalid', ...extra});
 
 /* Kleines Paket mit zwei Baeumen der Registry und einer Seite. */
@@ -42,12 +41,11 @@ function paket() {
 }
 const snapshot = (site) => execFileSync('find', [site, '-type', 'f', '-exec', 'sha256sum', '{}', '+'], {encoding: 'utf8'}).split('\n').sort().join('\n');
 
-test('DX-1: Registry ist gueltig, Stufe 1 (an, ohne strip), und jeder Baum ist ein ausgelieferter, reiner Datenbaum', () => {
+test('DX-1: Registry ist gueltig, der Schalter steht auf AUS, und jeder Baum ist ein ausgelieferter, reiner Datenbaum', () => {
   assert.deepEqual(validateRegistry(REGISTRY), []);
-  // Stufe 1 (Steuerung 17.12.2026, Owner-Freigabe vu-daten nur fuer die Chart-Signale): eingeschaltet, Pages-Rueckfall bleibt.
-  assert.equal(REGISTRY.enabled, true, 'Stufe 1: Schalter an');
-  assert.equal(REGISTRY.strip, false, 'Stufe 2 (strip) bleibt gesperrt (Kontingent-Bedingung, RUNBOOK §14)');
-  assert.equal(REGISTRY.base, 'https://daten.visionuniverse.de', 'Pilot-Domain des Workers vu-daten');
+  assert.equal(REGISTRY.enabled, false, 'Einschalten braucht Bucket, Domain und Secrets (RUNBOOK §14): nicht in einem PR ohne Owner');
+  assert.equal(REGISTRY.strip, false);
+  assert.equal(REGISTRY.base, '', 'keine Adresse, solange der Schalter aus ist');
   assert.equal(DATA_ORIGIN.enabled, REGISTRY.enabled);
   for (const t of REGISTRY.trees) {
     const files = TRACKED.filter((p) => p.startsWith(t.prefix));
@@ -72,21 +70,18 @@ test('DX-1: Registry ist gueltig, Stufe 1 (an, ohne strip), und jeder Baum ist e
     {...ALL, trees: [...ALL.trees, {id: 'doppelt', prefix: 'discover/data/stocks/US_REAL/'}]}, {...ALL, trees: [{id: 'intraday', prefix: 'quant/data/market/intraday/'}]},
     {...ALL, sizeLimitWhenStripped: {maxBytes: 2000000000, warnBytes: 1}}]) assert.notDeepEqual(validateRegistry(bad), [], JSON.stringify(bad).slice(0, 80));
   assert.deepEqual(validateRegistry(on()), []);
-  assert.deepEqual(validateRegistry({...REGISTRY, enabled: true, mode: 'same-origin', base: ''}), []);
+  assert.deepEqual(validateRegistry({...REGISTRY, enabled: true, mode: 'same-origin'}), []);
 });
 
 test('DX-2: Schalter AUS aendert nichts - kein Hochladen, kein Zeiger, keine Seite, dieselbe Groessengrenze, derselbe Schnellweg', async () => {
   const p = paket();
-  // Der Rueckweg (enabled false) bleibt jederzeit moeglich und wird hier mit einer ausgeschalteten Kopie geprueft.
-  const OFF = {...REGISTRY, enabled: false, strip: false, base: ''};
-  const offFile = join(p.dir, 'data-origin-off.json'); writeFileSync(offFile, JSON.stringify(OFF));
   try {
     const before = snapshot(p.site);
-    assert.deepEqual(await publish({site: p.site, driver: p.driver, registry: OFF}), {status: 'DISABLED'});
-    assert.deepEqual(strip({site: p.site, registry: OFF}), {status: 'SKIPPED', reason: 'DISABLED'});
-    assert.deepEqual(await confirm({site: p.site, driver: p.driver, registry: OFF}), {status: 'DISABLED'});
+    assert.deepEqual(await publish({site: p.site, driver: p.driver}), {status: 'DISABLED'});
+    assert.deepEqual(strip({site: p.site}), {status: 'SKIPPED', reason: 'DISABLED'});
+    assert.deepEqual(await confirm({site: p.site, driver: p.driver}), {status: 'DISABLED'});
     for (const command of ['publish', 'strip', 'confirm']) {
-      const out = execFileSync(process.execPath, [join(ROOT, 'scripts/vu2/data-origin.mjs'), command, '--site=' + p.site, '--objects=' + p.objects, '--registry=' + offFile], {encoding: 'utf8'});
+      const out = execFileSync(process.execPath, [join(ROOT, 'scripts/vu2/data-origin.mjs'), command, '--site=' + p.site, '--objects=' + p.objects], {encoding: 'utf8'});
       assert.match(out, /"status":"(DISABLED|SKIPPED)"/, command);
     }
     assert.equal(snapshot(p.site), before, 'Paket byte-gleich');
@@ -95,11 +90,9 @@ test('DX-2: Schalter AUS aendert nichts - kein Hochladen, kein Zeiger, keine Sei
     assert.equal(treeOf('discover/data/stocks/US_REAL/NVDA.json'), null, 'Pilot: Discover bleibt im Paket');
     assert.equal(treeOf('discover/data/stocks/US_REAL/NVDA.json', ALL), 'discoverStocks');
     assert.equal(treeOf('quant/data/product/technical-signals-v1/by-ticker/NVDA.json.gz'), 'technicalSignals');
-    assert.equal(externalized('quant/data/product/technical-signals-v1/by-ticker/NVDA.json.gz', OFF), false, 'Schalter aus');
-    assert.equal(externalized('quant/data/product/technical-signals-v1/by-ticker/NVDA.json.gz'), true, 'Stufe 1: Schalter an');
-    assert.deepEqual(effectiveSizeLimit(OFF), ALLOWLIST.sizeLimit);
-    assert.deepEqual(effectiveSizeLimit(), ALLOWLIST.sizeLimit, 'ohne strip gilt die heutige Groessengrenze');
-    const report = packageReport(p.site, {dataOrigin: OFF});
+    assert.equal(externalized('quant/data/product/technical-signals-v1/by-ticker/NVDA.json.gz'), false, 'Schalter aus');
+    assert.deepEqual(effectiveSizeLimit(), ALLOWLIST.sizeLimit);
+    const report = packageReport(p.site);
     assert.equal(report.maxBytes, ALLOWLIST.sizeLimit.maxBytes); assert.equal('dataOrigin' in report, false);
     // Der Umleiter ohne Zeiger: fetch bleibt die Funktion, die sie war.
     const root = {fetch: () => 'original'}; const f = root.fetch;
