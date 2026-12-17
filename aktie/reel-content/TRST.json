@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "TRST",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Eine Bank, die fast nur *Eigenheime* finanziert.",
   "satz": "TrustCo aus dem Bundesstaat New York sammelt Spareinlagen und vergibt damit vor allem Baukredite für Wohnhäuser.",
@@ -33,8 +33,29 @@
     "richtig": 1,
     "text": "Neben New York, New Jersey, Vermont und Massachusetts hat TrustCo Filialen in Florida."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "home", "titel": "Wer zahlt", "text": "Hausbesitzer zahlen Kreditzinsen, Sparer legen Geld an. Kunden in New York, Florida und mehr."},
+      {"icon": "bank", "titel": "Wofür", "text": "Spareinlagen und Baukredite für Eigenheime: 93,8 % der Kredite waren Ende 2025 Wohnbaukredite."},
+      {"icon": "pct", "titel": "Wie das Geld fließt", "text": "Zinsüberschuss (Kredit- minus Einlagenzinsen): 137,3 Mio. $ in den ersten neun Monaten 2026."}
+    ],
+    "beleg": [1, 2]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Nach eigener Angabe größte gewinnorientierte Bank mit Sitz im Capital District von New York, doch nur 14,4 % der Einlagen sind unverzinst, 40,5 % Termineinlagen.",
+    "vergleich": [
+      {"name": "Großbanken und Credit Unions", "text": "Laut Jahresbericht Filialen großer US-Banken, dazu Sparkassen und Kreditgenossenschaften vor Ort."}
+    ],
+    "beleg": [1, 2]
+  },
+  "zuletzt": [
+    {"datum": "2026-10-21", "art": "ergebnis", "text": "TrustCo meldet das dritte Quartal 2026: Nettogewinn 17,3 Mio. $ nach 16,3 Mio. $ im Vorjahresquartal.", "beleg": [3, 2]}
+  ],
   "belege": [
     { "titel": "TrustCo: Nettogewinn 2025 von 61,1 Mio. $ (Pressemitteilung)", "url": "https://finviz.com/news/282925/trustco-reports-2025-net-income-of-611-million-for-the-year-posts-total-shareholder-return-three-times-that-of-peers", "abgerufen": "2026-12-06" },
     { "titel": "TrustCo Bank Corp NY: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/357301/000114036126009576/ef20039040_10k.htm", "abgerufen": "2026-12-06" }
-    ,{"titel":"TrustCo Bank Corp NY: Quartalsbericht zum 30.09.2026 (Form 10-Q)","url":"https://www.sec.gov/Archives/edgar/data/357301/000114036126042445/ef20080637_10q.htm","abgerufen":"2026-12-09"}]
+    ,{"titel":"TrustCo Bank Corp NY: Quartalsbericht zum 30.09.2026 (Form 10-Q)","url":"https://www.sec.gov/Archives/edgar/data/357301/000114036126042445/ef20080637_10q.htm","abgerufen":"2026-12-09"},
+    {"titel": "TrustCo Bank Corp NY: Form 8-K vom 21.10.2026 (Ergebnisse drittes Quartal, Item 2.02)", "url": "https://www.sec.gov/Archives/edgar/data/357301/000114036126040403/ef20084125_8k.htm", "abgerufen": "2026-12-17"}]
 }
