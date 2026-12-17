@@ -601,7 +601,7 @@ jobs:
       actions: read
     outputs:
       fertig: ${{ steps.bereit.outputs.fertig }}
-      aufschub: ${{ steps.weiche.outputs.mode == 'AUFSCHUB' }}
+      aufschub: ${{ steps.weiche.outputs.mode == 'AUFSCHUB' && steps.bereit.outputs.fertig != 'true' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -702,9 +702,25 @@ jobs:
           set -euo pipefail
           git fetch --no-tags --depth=1 origin "$BASE"
           node scripts/ci/intraday-fastpath.mjs klassifiziere --base="$BASE" --head=HEAD --fenster=auto --list="$RUNNER_TEMP/fast-liste.txt"
+      # Im Blick (discover/live/*) liegt nur im Datenzweig data/live und erscheint deshalb in keinem Diff von main (Befund 16.12.2026:
+      # I1 16:06 und I2 18:06 erst mit dem Sammelrelease 21:30 auf der Seite, Freshness-Monitor 17:45/19:45 rot). Hier holt der
+      # Schnellweg die Dateien aus dem Zweig und legt sie ueber das Basis-Paket, wenn sie sich unterscheiden und nicht aelter sind
+      # (scripts/ci/intraday-fastpath.mjs#datenzweigLive). Geaenderte Dateien liefern auch im Aufschub aus. Fehler: nichts uebernommen.
+      - name: Im Blick aus dem Datenzweig ueber das Paket legen
+        id: live
+        if: steps.basis.outcome == 'success' && steps.pub.outputs.frei == 'true' && steps.weiche.outcome == 'success' && (steps.weiche.outputs.mode == 'FAST' || steps.weiche.outputs.mode == 'AUFSCHUB')
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/datenzweig-live"; mkdir -p "$D"
+          if git ls-remote --exit-code --heads origin data/live >/dev/null; then
+            git fetch --quiet --no-tags --depth=1 origin refs/heads/data/live
+            git archive FETCH_HEAD discover/live | tar -x -C "$D"
+          fi
+          node scripts/ci/intraday-fastpath.mjs datenzweig-live --data="$D" --site="$RUNNER_TEMP/basis/site"
       - name: Intraday-Dateien ueber das Paket legen und pruefen
         id: bereit
-        if: steps.weiche.outputs.mode == 'FAST'
+        if: steps.weiche.outputs.mode == 'FAST' || (steps.weiche.outputs.mode == 'AUFSCHUB' && steps.live.outcome == 'success' && steps.live.outputs.geaendert != '0' && steps.live.outputs.geaendert != '')
         continue-on-error: true
         run: |
           set -euo pipefail
@@ -713,7 +729,7 @@ jobs:
           node scripts/ci/intraday-fastpath.mjs smoke --repo=. --site="$S" --list="$RUNNER_TEMP/fast-liste.txt"
           echo "fertig=true" >> "$GITHUB_OUTPUT"
       - name: Aufschub im Boersenfenster
-        if: steps.weiche.outputs.mode == 'AUFSCHUB'
+        if: steps.weiche.outputs.mode == 'AUFSCHUB' && steps.bereit.outputs.fertig != 'true'
         run: |
           echo "::notice::Boersenfenster (Mo-Fr 13:30-21:30 UTC): kein Voll-Release (keine Aenderung oder nur Nicht-Intraday-Aenderungen offen, die bis 21:30 UTC warten; Notfall per workflow_dispatch mit notfall=true)."
       - name: Voll-Release noetig
