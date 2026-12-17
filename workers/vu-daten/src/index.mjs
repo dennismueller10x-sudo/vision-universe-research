@@ -22,10 +22,17 @@ export function erlaubterSchluessel(key) {
   return typeof key === 'string' && KEY.test(key) && !key.includes('..') && !key.includes('//');
 }
 
+/* Lokaler Pruefstand: der Produktions-Smoke in pages-release.yml laedt das fertige Paket von http://127.0.0.1:<Port>.
+   Die Daten sind oeffentlich (GET ohne Anmeldung, wie auf GitHub Pages), CORS ohne Credentials; die Loopback-Herkunft
+   gibt also nichts frei, was nicht ohnehin lesbar ist. Ohne sie meldet der Browser im Smoke einen CORS-Fehler, und
+   jeder Voll-Release bricht ab (17.12.2026, Laeufe 50161667037/50163507580). */
+const PRUEFSTAND = /^http:\/\/(127\.0\.0\.1|localhost):\d{1,5}$/;
+export function erlaubteHerkunft(o, env) { return !!o && (o === env.ALLOWED_ORIGIN || PRUEFSTAND.test(o)); }
+
 function cors(req, env, h = new Headers()) {
   h.set('vary', 'Origin');
   const o = req.headers.get('origin');
-  if (o && o === env.ALLOWED_ORIGIN) {
+  if (erlaubteHerkunft(o, env)) {
     h.set('access-control-allow-origin', o);
     h.set('access-control-allow-methods', 'GET, HEAD');
     h.set('access-control-max-age', '3600');
