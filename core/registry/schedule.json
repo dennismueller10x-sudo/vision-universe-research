@@ -57,7 +57,17 @@
   {
    "id": "company-intelligence-refresh",
    "workflow": "company-intelligence-refresh.yml",
-   "cron": "17 */3 * * 0,6",
+   "cron": "17 0-18/3 * * 0,6",
+   "timer": "waker",
+   "inputs": {
+    "verification": false,
+    "universe": false
+   }
+  },
+  {
+   "id": "company-intelligence-refresh-wochenende-abend",
+   "workflow": "company-intelligence-refresh.yml",
+   "cron": "40 20 * * 0,6",
    "timer": "waker",
    "inputs": {
     "verification": false,

@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "ESAB",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-10-02",
   "hook": "Zwei Drittel des Umsatzes kommen aus Teilen, die beim Schweißen *verbraucht* werden.",
   "satz": "Ein 1904 gegründeter Hersteller von Schweißgeräten, Verbrauchsmaterial und Gasreglern aus North Bethesda bei Washington, seit 2026 auch mit Prüftechnik.",
@@ -96,6 +96,75 @@
     "richtig": 1,
     "text": "Verbrauchsmaterial brachte 2025 1.870,6 Mio. $, also 66 % des Umsatzes. Geräte kamen auf 34 %."
   },
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "users",
+        "titel": "Wer zahlt",
+        "text": "Industriefirmen aus Bau und Fertigung, beliefert über unabhängige Händler und eigene Verkäufer."
+      },
+      {
+        "icon": "bolt",
+        "titel": "Wofür",
+        "text": "Schweißgeräte und Verbrauchsmaterial wie Schweißdraht, dazu Gasregler und seit 2026 Prüftechnik."
+      },
+      {
+        "icon": "loop",
+        "titel": "Wie das Geld fließt",
+        "text": "Geräte einmalig, Verbrauchsmaterial laufend nachbestellt: 66 % des Umsatzes 2025, Geräte 34 %."
+      }
+    ],
+    "beleg": [
+      0
+    ]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Kein belegter Vorsprung: Lincoln Electric erzielte 2025 mit 36,2 % fast dieselbe Bruttomarge wie ESAB (36,9 %), und der 10-K nennt Preisdruck als Risiko.",
+    "begruendung": "Verbrauchsmaterial (66 % des Umsatzes) wird laufend nachbestellt, doch der 10-K nennt keinen Wechselschutz, kein Patent ist wesentlich; Nettomarge 2020 bis 2025 nur 7,6 bis 9,8 %.",
+    "worauf": [
+      {
+        "icon": "factory",
+        "titel": "Industrie-Nachfrage",
+        "text": "Geschweißt wird beim Bau und in Fabriken; fällt dort der Bedarf, sinkt der Absatz von Geräten und Draht."
+      },
+      {
+        "icon": "coin",
+        "titel": "Preise und Kosten",
+        "text": "Bruttomarge 2025 bei 36,9 % nach 37,9 % 2024, laut 10-K durch Inflation und Zölle gedrückt."
+      },
+      {
+        "icon": "building",
+        "titel": "Zukauf Eddyfi",
+        "text": "Seit Juni 2026 gehört Eddyfi für 1,45 Mrd. $ dazu; die Schulden lagen im Oktober 2026 bei 2,35 Mrd. $."
+      }
+    ],
+    "beleg": [
+      0,
+      4,
+      5,
+      2
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-12-08",
+      "art": "chefwechsel",
+      "text": "Ranjana Bhagwakar wird zum 3. Dezember 2026 Chief Operating Officer; seit Juli 2026 leitete sie die Betriebsabläufe.",
+      "beleg": [
+        6
+      ]
+    },
+    {
+      "datum": "2026-11-04",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Umsatz 824,5 Mio. $, Gewinn 40,3 Mio. $; Eddyfi steuerte 62,8 Mio. $ Umsatz bei.",
+      "beleg": [
+        2
+      ]
+    }
+  ],
   "belege": [
     {
       "titel": "ESAB Corporation: Form 10-K für das Geschäftsjahr 2025 (SEC)",
@@ -116,6 +185,21 @@
       "titel": "ESAB Corporation: Abschluss der Übernahme von Eddyfi (SEC, Form 8-K, 01.06.2026)",
       "url": "https://www.sec.gov/Archives/edgar/data/1877322/000121390026063775/ea0292710-8k_esab.htm",
       "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "SEC EDGAR: Geschäftszahlen von Lincoln Electric aus 10-K (XBRL, Bruttogewinn und Umsatz 2025)",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000059527.json",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "titel": "SEC EDGAR: Geschäftszahlen von ESAB aus 10-K und 10-Q (XBRL)",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001877322.json",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "titel": "ESAB Corporation: Ernennung des Chief Operating Officer (SEC, Form 8-K, 08.12.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1877322/000121390026127449/ea0314739-8k_esab.htm",
+      "abgerufen": "2026-12-13"
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "IMAX",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "hook": "Ein Drittel der IMAX-Kasse kommt aus Filmen *ohne* Hollywood.",
   "satz": "IMAX liefert Kinos die Riesenleinwand samt Technik und bereitet Filme dafür auf. Dafür bekommt die Firma einen Teil der Ticketeinnahmen.",
   "karte": "Technik für das größte Kinobild",
@@ -41,11 +41,37 @@
     "richtig": 1,
     "text": "Ende 2025 waren es 1.864 IMAX-Systeme in 91 Ländern und Gebieten."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "store", "titel": "Wer zahlt", "text": "Kinobetreiber, die IMAX-Systeme per Verkauf, Miete oder Umsatzbeteiligung bekommen." },
+      { "icon": "film", "titel": "Wofür", "text": "Projektion und Ton für IMAX-Säle, Marke, Wartung und Aufbereitung von Filmen für das Format." },
+      { "icon": "cal", "titel": "Wie das Geld fließt", "text": "Teils einmal beim Systemverkauf, teils als Anteil an der Kasse; dazu jährliche Wartung." }
+    ],
+    "beleg": [4, 3]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["marke"],
+    "satz": "Kinos und Studios setzen auf ein Format, das Zuschauer kennen: IMAX hat 1.864 Systeme, laut Bericht mehr als doppelt so viele wie der nächste Wettbewerber.",
+    "vergleich": [
+      { "name": "Cinemark XD", "text": "Großformat-Säle der Kinokette Cinemark Theatres, ein Format der Kette selbst." },
+      { "name": "Dolby Cinema", "text": "Format mit Bild und Ton von Dolby; laut Hollywood Reporter 2024 in den USA exklusiv bei AMC." }
+    ],
+    "begruendung": "Der Vorsprung gilt nur bei Premium-Leinwänden. Die Bruttomarge lag 2023 bis 2025 zwischen 54 und 60 %; Kinoketten betreiben eigene Großformate.",
+    "beleg": [4, 6]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-16", "art": "chefwechsel", "text": "Mark Welton, bisher President IMAX Global Theatres, wird ab Januar 2027 President, Strategic Partnerships.", "beleg": [5] },
+    { "datum": "2026-11-05", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 174,6 Mio. $, Gewinn 117,1 Mio. $, Bruttogewinn 126,3 Mio. $, 409 Systeme im Auftragsbestand.", "beleg": [3] }
+  ],
   "belege": [
     { "titel": "IMAX: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/921582/000162828026011693/imax-q42025epr.htm", "abgerufen": "2026-12-06" },
     { "titel": "IMAX Corporation Reports Fourth Quarter and Full Year 2025 Results (Business Wire)", "url": "https://www.businesswire.com/news/home/20260225622890/en/IMAX-Corporation-Reports-Fourth-Quarter-and-Full-Year-2025-Results", "abgerufen": "2026-12-06" },
     { "titel": "IMAX: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/921582/000162828026070652/imax-20260930.htm", "abgerufen": "2026-12-09" },
-    { "titel": "IMAX: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/921582/000162828026070630/imax-q32026epr.htm", "abgerufen": "2026-12-09" }
+    { "titel": "IMAX: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/921582/000162828026070630/imax-q32026epr.htm", "abgerufen": "2026-12-09" },
+    { "titel": "IMAX: Jahresbericht 2025 (Form 10-K, Item 1: Geschäft, Netz, Wettbewerb)", "url": "https://www.sec.gov/Archives/edgar/data/921582/000162828026011770/imax-20251231.htm", "abgerufen": "2026-12-13" },
+    { "titel": "IMAX: Anstellungsvertrag Mark Welton (Form 8-K, Item 5.02, 16.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/921582/000162828026074819/imax-20261116.htm", "abgerufen": "2026-12-13" },
+    { "titel": "The Hollywood Reporter (über Yahoo): Premium-Leinwände, Cinemark XD, Dolby Cinema (02.04.2024)", "url": "https://uk.news.yahoo.com/godzilla-dune-power-imax-led-185258406.html", "abgerufen": "2026-12-13" }
   ],
   "datenstand": "2026-09-30"
 }

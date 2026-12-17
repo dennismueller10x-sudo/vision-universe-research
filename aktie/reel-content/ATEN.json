@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "ATEN",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "hook": "Der Türsteher, der Netze gegen *Angriffe* abschirmt.",
   "datenstand": "2026-09-30",
   "satz": "Ein Anbieter von Geräten und Software, die Datenverkehr in Rechenzentren und Mobilfunknetzen verteilen, beschleunigen und gegen Angriffe schützen.",
@@ -41,11 +41,37 @@
     "richtig": 0,
     "text": "Produkte brachten 167,1 Mio. $, Service 123,5 Mio. $ von zusammen 290,6 Mio. $."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "antenna", "titel": "Wer zahlt", "text": "Netzbetreiber (60 % des Umsatzes 2025) und Firmen; fast alles läuft über Vertriebspartner (96 %)."},
+      {"icon": "chip", "titel": "Wofür", "text": "Geräte und Software für Datenverkehr und Schutz vor Angriffen, dazu Wartung und Support."},
+      {"icon": "cal", "titel": "Wie das Geld fließt", "text": "Produkte bei Lieferung, Wartung über die Laufzeit: 2025 Produkte 167,1, Service 123,5 Mio. $."}
+    ],
+    "beleg": [5, 4]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["wechselkosten"],
+    "satz": "Netzbetreiber bauen A10-Systeme in ihre großen Netze ein und verlängern die Wartung meist über denselben Vertriebsweg. Bruttomarge 2020 bis 2025 zwischen 78 und 81 %.",
+    "vergleich": [
+      {"name": "F5", "text": "Nennt der Bericht als Wettbewerber bei Lastverteilung und bei der Abwehr von Überlastungsangriffen."},
+      {"name": "Radware", "text": "Nennt der Bericht als Wettbewerber beim Schutz vor Überlastungsangriffen (DDoS)."}
+    ],
+    "begruendung": "Der Bericht nennt keinen einzelnen beherrschenden Anbieter und keine Erneuerungsquote. Die zehn größten Endkunden brachten 2025 rund 40 % des Umsatzes.",
+    "beleg": [5, 4]
+  },
+  "zuletzt": [
+    {"datum": "2026-12-09", "art": "sonstiges", "text": "A10 vereinbart eine zweite Aktienausgabe: 2,86 Mio. Aktien zu 35 $, Nettoerlös laut Mitteilung rund 96,3 Mio. $.", "beleg": [6]},
+    {"datum": "2026-12-03", "art": "sonstiges", "text": "A10 vereinbart die Ausgabe von 5 Mio. neuen Aktien zu 30,50 $; Nettoerlös laut Mitteilung rund 147,0 Mio. $.", "beleg": [2]},
+    {"datum": "2026-11-05", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 91,5 Mio. $ nach 74,7 Mio. $, Bruttomarge 78,7 %.", "beleg": [0]}
+  ],
   "belege": [
     {"titel": "A10 Networks: Ergebnisse drittes Quartal 2026 (8-K, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1580808/000162828026071062/q3-26exx99111052026earning.htm", "abgerufen": "2026-12-09"},
     {"titel": "A10 Networks Reports Financial Results for the Third Quarter of 2026 (Mitteilung, Finviz)", "url": "https://finviz.com/news/417775/a10-networks-reports-financial-results-for-the-third-quarter-of-2026", "abgerufen": "2026-12-09"},
     {"titel": "A10 Networks: Aktienplatzierung über 152,5 Mio. $ (8-K, 03.12.2026, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1580808/000119312526486925/d178354dex991.htm", "abgerufen": "2026-12-09"},
     {"titel": "A10 Networks: Bezugsrecht für Microsoft (8-K, 03.08.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1580808/000158080826000041/aten-20260803.htm", "abgerufen": "2026-12-09"},
-    {"titel": "A10 Networks: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1580808/000158080826000005/q4ex-9912042026earningsrel.htm", "abgerufen": "2026-12-06"}
+    {"titel": "A10 Networks: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1580808/000158080826000005/q4ex-9912042026earningsrel.htm", "abgerufen": "2026-12-06"},
+    {"titel": "A10 Networks: Jahresbericht 2025 (Form 10-K, Wettbewerb, Kunden, Umsatzerfassung)", "url": "https://www.sec.gov/Archives/edgar/data/1580808/000158080826000014/aten-20251231.htm", "abgerufen": "2026-12-13"},
+    {"titel": "A10 Networks: Aktienausgabe 2,86 Mio. Aktien zu 35 $ (Form 8-K, 09.12.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1580808/000119312526492023/d183901d8k.htm", "abgerufen": "2026-12-13"}
   ]
 }

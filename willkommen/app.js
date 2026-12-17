@@ -393,7 +393,9 @@
   /* Story-Kreise (Prototyp story, Fenster sh-story): Markt, Aktien der jüngsten Artikel, Magazin, Themen. Jede Story zeigt nur
      Veröffentlichtes: Market Pulse, /insights/artikel.json, die Themenreihe aus Discover. „Gesehen“ merkt sich der Browser je Story
      und Datenstand (grauer Ring). */
-  var STORY_SEEN = 'vu-home-stories-v1', MARKT_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V11M9.3 20V5M14.7 20v-7M20 20V8"/></svg>';
+  var STORY_SEEN = 'vu-home-stories-v1', MARKT_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V11M9.3 20V5M14.7 20v-7M20 20V8"/></svg>',
+    /* Marktbriefing: eigenes Zeitungs-Symbol statt eines Ausschnitts aus dem ersten Bild (Owner 12.12.2026: Text im Kreis wirkte abgeschnitten). */
+    BRIEFING_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h11a1 1 0 011 1v14a1 1 0 001 1H6a2 2 0 01-2-2V6a2 2 0 012-2z"/><path d="M18 8h1a1 1 0 011 1v10a1 1 0 01-1 1"/><path d="M8 8h6M8 12h6M8 16h3"/></svg>';
   function storySeen() { try { return JSON.parse(localStorage.getItem(STORY_SEEN) || '{}') || {}; } catch (e) { return {}; } }
   function storyMark(s) {
     var m = storySeen(); m[s.id] = s.stamp;
@@ -404,8 +406,32 @@
     if (s.kind === 'markt') return MARKT_ICON;
     if (s.kind === 'thema') return U().themeIcon(s.slug, big ? 84 : 28);
     if (s.kind === 'magazin') return '<img src="' + esc(s.image) + '" alt="" loading="lazy" decoding="async">';
-    if (s.kind === 'briefing') return '<img class="wk-story-top" src="' + esc(s.image) + '" alt="" loading="lazy" decoding="async">';
+    if (s.kind === 'briefing') return BRIEFING_ICON;
     return U().logo(s.ticker);
+  }
+  /* Briefing-Bilder: erst zeigen, wenn das Bild geladen und dekodiert ist; bis dahin bleibt die vorige Folie stehen. Sonst zeigte iOS-Safari
+     beim Weitertippen eine leere oder halb gezeichnete Fläche (Owner 12.12.2026). Höchstens 4 s warten, dann trotzdem zeigen.
+     Der Speicher gilt für die ganze Seite: die Startseite lädt die ersten Szenen schon vor dem Antippen (warmBriefing). */
+  var shots = {};
+  function shot(src) {
+    if (!src) return Promise.resolve();
+    if (!shots[src]) shots[src] = new Promise(function (done) {
+      var im = new Image(), t = setTimeout(done, 4000);
+      im.onload = function () { clearTimeout(t); if (im.decode) im.decode().then(done, done); else done(); };
+      im.onerror = function () { clearTimeout(t); done(); };
+      im.src = src;
+    });
+    return shots[src];
+  }
+  /* Nacheinander statt alle 18 auf einmal: so bekommt die gerade gebrauchte Szene die Leitung zuerst. */
+  function shotChain(list) {
+    return list.reduce(function (p, src) { return p.then(function () { return shot(src); }); }, Promise.resolve());
+  }
+  function warmBriefing(s, n) {
+    if (!s || s.kind !== 'briefing' || !s.slides) return;
+    var c = global.navigator && global.navigator.connection;
+    if (c && c.saveData && n !== Infinity) return; /* Datensparmodus: erst beim Antippen laden */
+    shotChain(s.slides.slice(0, n).map(function (x) { return x.image; }));
   }
   var homeStories = [];
   function renderStories(pulse, insights, briefing) {
@@ -415,10 +441,16 @@
     if (!homeStories.length) { host.hidden = true; return; }
     var seenMap = storySeen();
     host.innerHTML = homeStories.map(function (s) {
-      return '<div role="listitem"><button class="wk-story-b wk-tap' + (seenMap[s.id] === s.stamp ? ' is-seen' : '') + '" type="button" aria-haspopup="dialog" data-wk-story="' + esc(s.id) + '"><span class="wk-story-r"><span class="wk-story-i">' + storyArt(s, false) + '</span></span><span class="wk-story-t">' + esc(s.label) + '</span><span class="wk-vh">: kurz und aktuell</span></button></div>';
+      return '<div role="listitem"><button class="wk-story-b wk-tap' + (seenMap[s.id] === s.stamp ? ' is-seen' : '') + '" type="button" aria-haspopup="dialog" data-wk-story="' + esc(s.id) + '"><span class="wk-story-r"><span class="wk-story-i' + (s.kind === 'briefing' ? ' wk-story-i--brief' : '') + '">' + storyArt(s, false) + '</span></span><span class="wk-story-t">' + esc(s.label) + '</span><span class="wk-vh">: kurz und aktuell</span></button></div>';
     }).join(''); /* nur maskierte Werte */
     host.hidden = false;
     host.onclick = function (e) { var b = e.target.closest && e.target.closest('[data-wk-story]'); if (b) openHomeStory(b.getAttribute('data-wk-story')); };
+    /* Briefing vorladen: die ersten drei Szenen, sobald die Startseite ruhig ist; beim ersten Berühren des Kreises die ganze Ausgabe. */
+    var brief = homeStories[0] && homeStories[0].kind === 'briefing' ? homeStories[0] : null;
+    if (brief) {
+      (global.requestIdleCallback || function (f) { return setTimeout(f, 800); })(function () { warmBriefing(brief, 3); });
+      host.addEventListener('pointerdown', function (e) { if (e.target.closest && e.target.closest('[data-wk-story="marktbriefing"]')) warmBriefing(brief, Infinity); }, { passive: true });
+    }
     // Menü „Insights → Marktbriefing“ führt auf /willkommen/#marktbriefing und öffnet die Story direkt.
     if (global.location.hash === '#marktbriefing' && homeStories[0] && homeStories[0].id === 'marktbriefing') openHomeStory('marktbriefing');
   }
@@ -432,34 +464,87 @@
     var at = homeStories.findIndex(function (s) { return s.id === id; }), slide = 0, el = null;
     if (at < 0) return;
     function slides(s) { return s.slides ? Promise.resolve(s.slides) : themeSlides(s).then(function (x) { s.slides = x; return x; }); }
+    /* Wie eine Insta-Story (Owner 13.12.2026): links tippen = zurück, rechts tippen = weiter, dazu sichtbare Knöpfe „Zurück“ und „Weiter“.
+       Gilt für jeden Story-Kreis der Startseite gleich; die Knopfleiste sitzt bei allen unten am Blatt. */
+    function next() {
+      var list = homeStories[at].slides || [];
+      if (slide < list.length - 1) { slide++; paint(); return; }
+      if (at < homeStories.length - 1) { at++; slide = 0; paint(); return; }
+      U().closeSheet(el);
+    }
+    function prev() {
+      if (slide > 0) { slide--; paint(); return; }
+      if (at > 0) { at--; slide = -1; paint(); } /* -1: letzte Folie der vorigen Story */
+    }
+    function act(sl, first, last, blank) {
+      return '<div class="wk-s-act"><button class="wk-btn wk-btn--ol wk-tap wk-s-nav" type="button" data-wk-prev' + (first ? ' disabled' : '') + '>Zurück</button>' +
+        '<a class="wk-btn wk-tap" href="' + esc(sl.cta.href) + '"' + (blank ? ' target="_blank" rel="noopener"' : '') + '>' + esc(sl.cta.label) + '</a>' +
+        '<button class="wk-btn wk-btn--ol wk-tap wk-s-nav" type="button" data-wk-next>' + (last && at === homeStories.length - 1 ? 'Fertig' : 'Weiter') + '</button></div>';
+    }
     function paint() {
-      var s = homeStories[at];
+      var s = homeStories[at], want;
       slides(s).then(function (list) {
-        if (!el || !el.isConnected) return;
-        var sl = list[slide], last = slide === list.length - 1, body = el.querySelector('.vu-sheet-body');
+        if (slide < 0) slide = list.length - 1;
+        want = slide;
+        var now = shot(list[slide] && list[slide].image);
+        /* danach die folgenden Szenen der Reihe nach vorladen */
+        now.then(function () { shotChain(list.slice(slide + 1).map(function (x) { return x.image; }).filter(Boolean)); });
+        return now.then(function () { return list; });
+      }).then(function (list) {
+        if (!el || !el.isConnected || homeStories[at] !== s || slide !== want) return; /* schnelles Weitertippen: nur die jüngste Folie zeichnen */
+        var sl = list[slide], last = slide === list.length - 1, first = slide === 0 && at === 0, body = el.querySelector('.vu-sheet-body');
         var bars = '<div class="wk-s-bars" aria-hidden="true">' + list.map(function (_, i) { return '<i' + (i <= slide ? ' class="is-on"' : '') + '></i>'; }).join('') + '</div>';
         if (sl.image) {
-          /* Marktbriefing: eine Szene je Bild; Antippen des Bildes führt weiter, „Ganzes Briefing“ öffnet die Ausgabe auf www. */
-          body.innerHTML = '<div class="wk-s wk-s--img">' + bars + '<img class="wk-s-shot" src="' + esc(sl.image) + '" alt="' + esc(sl.title) + '" decoding="async" data-wk-next>' +
-            '<div class="wk-s-ct"><div class="wk-s-act"><a class="wk-btn wk-tap" href="' + esc(sl.cta.href) + '" target="_blank" rel="noopener">' + esc(sl.cta.label) + '</a><button class="wk-btn wk-btn--ol wk-tap" type="button" data-wk-next>' +
-            (last && at === homeStories.length - 1 ? 'Fertig' : 'Weiter') + '</button></div></div></div>'; /* nur maskierte Werte */
+          /* Marktbriefing: eine Szene je Bild; „Ganzes Briefing“ öffnet die Ausgabe auf www. */
+          body.innerHTML = '<div class="wk-s wk-s--img">' + bars + '<img class="wk-s-shot" src="' + esc(sl.image) + '" alt="' + esc(sl.title) + '" decoding="async">' +
+            '<div class="wk-s-ct">' + act(sl, first, last, true) + '</div></div>'; /* nur maskierte Werte */
         } else
-        body.innerHTML = '<div class="wk-s"><div class="wk-s-bars" aria-hidden="true">' + list.map(function (_, i) { return '<i' + (i <= slide ? ' class="is-on"' : '') + '></i>'; }).join('') + '</div>' +
+        body.innerHTML = '<div class="wk-s">' + bars +
           '<div class="wk-s-art" aria-hidden="true">' + storyArt(s, true) + '</div><div class="wk-s-ct"><span class="wk-pill wk-pill--sm">' + esc(sl.pill + (list.length > 1 ? ' · ' + (slide + 1) + ' von ' + list.length : '')) + '</span>' +
-          '<h2 class="wk-s-h' + (sl.title.length > 28 ? ' is-long' : '') + '">' + esc(sl.title) + '</h2><p class="wk-s-p">' + esc(sl.text) + '</p><div class="wk-s-act">' +
-          '<a class="wk-btn wk-tap" href="' + esc(sl.cta.href) + '">' + esc(sl.cta.label) + '</a><button class="wk-btn wk-btn--ol wk-tap" type="button" data-wk-next>' + (last && at === homeStories.length - 1 ? 'Fertig' : 'Weiter') + '</button></div></div></div>'; /* nur maskierte Werte */
+          '<h2 class="wk-s-h' + (sl.title.length > 28 ? ' is-long' : '') + '">' + esc(sl.title) + '</h2><p class="wk-s-p">' + esc(sl.text) + '</p>' + act(sl, first, last, false) + '</div></div>'; /* nur maskierte Werte */
         el.querySelector('.vu-sheet-ui').setAttribute('aria-label', s.label + ': ' + sl.title);
         el.querySelector('.vu-sheet-ui').scrollTop = 0; /* neue Folie beginnt oben (Briefing-Bilder scrollen) */
         if (last) storyMark(s);
-        var next = function () {
-          if (!last) { slide++; paint(); return; }
-          if (at < homeStories.length - 1) { at++; slide = 0; paint(); return; }
-          U().closeSheet(el);
+        body.querySelector('[data-wk-next]').onclick = next;
+        body.querySelector('[data-wk-prev]').onclick = prev;
+        /* Tippzonen: linkes Drittel zurück, Rest weiter; Links und Knöpfe behalten ihre eigene Wirkung. */
+        body.onclick = function (e) {
+          if (Date.now() < swallow || (e.target.closest && e.target.closest('a,button'))) return;
+          var r = body.getBoundingClientRect();
+          if (e.clientX - r.left < r.width / 3) prev(); else next();
         };
-        Array.prototype.forEach.call(body.querySelectorAll('[data-wk-next]'), function (n) { n.onclick = next; });
       });
     }
     el = U().popup({ id: 'wk-story-pop', cls: 'wk-pop', title: '', body: '<div class="wk-s"></div>' });
+    el.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') next(); else if (e.key === 'ArrowLeft') prev(); });
+    /* Nach unten ziehen schließt die Story, wie bei Instagram (Owner 13.12.2026: das Blatt ließ sich beim Briefing nicht zuklappen,
+       weil nur der schmale Griff oben zog). Greift überall im Blatt, solange es ganz oben steht; nach oben wischen scrollt weiter. */
+    var ui = el.querySelector('.vu-sheet-ui'), pull = null, swallow = 0;
+    ui.addEventListener('touchstart', function (e) {
+      pull = null;
+      if (e.touches.length !== 1 || ui.scrollTop > 0 || (e.target.closest && e.target.closest('.vu-sheet-grab,.vu-gesture-head'))) return;
+      pull = { x: e.touches[0].clientX, y: e.touches[0].clientY, dy: 0, on: false };
+    }, { passive: true });
+    ui.addEventListener('touchmove', function (e) {
+      if (!pull) return;
+      var dx = e.touches[0].clientX - pull.x, dy = e.touches[0].clientY - pull.y;
+      if (!pull.on) {
+        if (dy > 10 && dy > Math.abs(dx) * 1.2 && ui.scrollTop <= 0) pull.on = true;
+        else { if (Math.abs(dx) > 10 || dy < -10) pull = null; return; }
+      }
+      e.preventDefault();
+      pull.dy = Math.max(0, dy);
+      ui.style.transition = 'none'; ui.style.transform = 'translateY(' + pull.dy + 'px)';
+    }, { passive: false });
+    function letGo() {
+      if (!pull) return;
+      var on = pull.on, dy = pull.dy; pull = null;
+      ui.style.transition = ''; ui.style.transform = '';
+      if (!on) return;
+      swallow = Date.now() + 450; /* der Klick nach dem Ziehen blättert nicht */
+      if (dy > 90) U().closeSheet(el);
+    }
+    ui.addEventListener('touchend', letGo); ui.addEventListener('touchcancel', letGo);
     paint();
   }
   /* „Daten & Hinweise“ am Seitenende: der freigegebene Hinweis aus assets/legal-notices.json (VUUI.legal), unverändert. */

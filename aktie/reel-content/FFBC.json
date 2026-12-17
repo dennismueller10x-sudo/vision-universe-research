@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "FFBC",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Eine Regionalbank aus Ohio, die nebenbei *Devisen* tauscht.",
   "satz": "First Financial ist eine Regionalbank mit 134 Filialen in Ohio, Indiana, Kentucky und Illinois, dazu Leasing und Devisengeschäft.",
@@ -44,10 +44,37 @@
     "richtig": 1,
     "text": "Die 134 Filialen liegen in Ohio, Indiana, Kentucky und Illinois."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Privat- und Firmenkunden in Ohio, Indiana, Kentucky und Illinois; Devisenkunden im ganzen Land." },
+      { "icon": "bank", "titel": "Wofür", "text": "Konten, Kredite, Leasing, Vermögensverwaltung und Zahlungen in fremder Währung." },
+      { "icon": "pct", "titel": "Wie das Geld fließt", "text": "Zinsüberschuss 642,0 Mio. $ im Jahr 2025, dazu Gebühren aus Leasing und Devisen." }
+    ],
+    "beleg": [4, 3]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Konten und Kredite sind austauschbar: Im Raum Cincinnati hält First Financial 3,7 % der Einlagen (Rang 4, FDIC, 30.06.2026); laut Bericht können Kunden Einlagen abziehen.",
+    "begruendung": "Der Bericht nennt keine Wettbewerber mit Namen und keine Marktanteile. Leasing und Devisen bringen Zusatzertrag, einen belegten Vorsprung vor anderen Banken gibt es nicht.",
+    "worauf": [
+      { "icon": "pct", "titel": "Zinsmarge", "text": "Zinsüberschuss 2025: 642,0 Mio. $; die Marge sank von 4,05 % auf 3,98 %." },
+      { "icon": "bank", "titel": "Einlagen als Geldquelle", "text": "Einlagen 17,70 Mrd. $ Ende September 2026, davon 3,83 Mrd. $ ohne Zinsen (22 %)." },
+      { "icon": "coin", "titel": "Leasing und Devisen", "text": "Neun Monate 2026: Leasing 67,3 und Devisen 46,9 Mio. $ Ertrag, zusammen 114,2 Mio. $." }
+    ],
+    "beleg": [4, 5, 0]
+  },
+  "zuletzt": [
+    { "datum": "2026-07-21", "art": "uebernahme", "text": "Fusionsvertrag mit Finward Bancorp (Indiana): 1,35 First-Financial-Aktien je Finward-Aktie, Abschluss im vierten Quartal 2026 erwartet.", "beleg": [1] },
+    { "datum": "2026-09-14", "art": "chefwechsel", "text": "James Anderson wird President und bleibt Finanzchef; Malcolm Myers wird Chief Operating Officer, Amanda Neeley Chief Banking Officer.", "beleg": [6] }
+  ],
   "belege": [
     { "titel": "First Financial Bancorp: Quartalsbericht drittes Quartal 2026 (SEC Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/708955/000070895526000212/ffbc-20260930.htm", "abgerufen": "2026-12-09" },
     { "titel": "First Financial Bancorp: Fusionsvertrag mit Finward Bancorp (SEC Form 8-K, 21.07.2026)", "url": "https://www.sec.gov/Archives/edgar/data/708955/000110465926085424/tm2620858d1_8k.htm", "abgerufen": "2026-12-09" },
     { "titel": "Finward Bancorp: Zustimmung der Aktionäre zur Fusion (SEC Form 8-K, November 2026)", "url": "https://www.sec.gov/Archives/edgar/data/919864/000119312526445624/d139041d8k.htm", "abgerufen": "2026-12-09" },
-    { "titel": "First Financial Bancorp: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Form 8-K, Anlage 99.1, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/708955/000070895526000009/a8k4q25earningsreleaseex991.htm", "abgerufen": "2026-12-09" }
+    { "titel": "First Financial Bancorp: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Form 8-K, Anlage 99.1, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/708955/000070895526000009/a8k4q25earningsreleaseex991.htm", "abgerufen": "2026-12-09" },
+    { "titel": "First Financial Bancorp: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/708955/000070895526000028/ffbc-20251231.htm", "abgerufen": "2026-12-13" },
+    { "titel": "FDIC: Summary of Deposits 2026, Raum Cincinnati (Einlagen je Bank, Stand 30.06.2026)", "url": "https://api.fdic.gov/banks/sod?filters=YEAR%3A2026%20AND%20MSABR%3A17140&fields=CERT,NAMEFULL,DEPSUMBR&limit=10000", "abgerufen": "2026-12-13" },
+    { "titel": "First Financial Bancorp: neue Führungsaufgaben (SEC Form 8-K, 14.09.2026)", "url": "https://www.sec.gov/Archives/edgar/data/708955/000070895526000155/ffbc-20260914.htm", "abgerufen": "2026-12-13" }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "CNP",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Wer in *Houston* das Licht anmacht, nutzt dieses Netz.",
   "satz": "CenterPoint Energy betreibt das Stromnetz im Großraum Houston und liefert Strom und Erdgas in weiteren US-Staaten. Das Gasnetz in Ohio wurde im Oktober 2026 abgegeben.",
@@ -27,10 +27,29 @@
     "richtig": 1,
     "text": "Das Stromnetz im Großraum Houston in Texas ist das Kerngeschäft von CenterPoint."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Houston: 67 Stromanbieter zahlen für die Durchleitung zu 2,86 Mio. Zählern." },
+      { "icon": "bolt", "titel": "Wofür", "text": "Betrieb von Strom- und Gasleitungen für Houston und weitere Staaten." },
+      { "icon": "wallet", "titel": "Wie das Geld fließt", "text": "Die Aufsicht genehmigt die Tarife; Houston Electric kassiert je gelieferter Strommenge." }
+    ],
+    "beleg": [4]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["lizenz"],
+    "satz": "In Houston gibt es laut Bericht keinen zweiten Netzbetreiber; ein neuer bräuchte eine Genehmigung der Aufsicht. Houston Electric misst 2,86 Mio. Zähler.",
+    "beleg": [4]
+  },
+  "zuletzt": [
+    { "datum": "2026-10-01", "art": "verkauf", "text": "CenterPoint schließt den Verkauf des Gasnetzes in Ohio für 2,62 Mrd. $ ab.", "beleg": [2] },
+    { "datum": "2026-10-27", "art": "ergebnis", "text": "CenterPoint meldet für das dritte Quartal 2026 einen Nettogewinn von 331 Mio. $ nach 293 Mio. $ im Vorjahr.", "beleg": [1] }
+  ],
   "belege": [
     { "titel": "CenterPoint Energy: Ergebnisse drittes Quartal 2026 (8-K, Exhibit 99.1, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1130310/000110465926118963/tm2628051d1_ex99-1.htm", "abgerufen": "2026-12-09" },
     { "titel": "CenterPoint Energy: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1130310/000113031026000048/cnp-20260930.htm", "abgerufen": "2026-12-09" },
     { "titel": "CenterPoint Energy: Abschluss des Verkaufs von Vectren Energy Delivery of Ohio (8-K, 01.10.2026, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1130310/000110465926112565/tm2626684d1_8k.htm", "abgerufen": "2026-12-09" },
-    { "titel": "CenterPoint Energy: Ergebnisse 4. Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.businesswire.com/news/home/20260218991391/en/centerpoint-energy-reports-strong-q4-and-fy-2025-results-updates-its-progress-on-load-forecast-reiterates-2026-full-year-guidance/", "abgerufen": "2026-12-09" }
+    { "titel": "CenterPoint Energy: Ergebnisse 4. Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.businesswire.com/news/home/20260218991391/en/centerpoint-energy-reports-strong-q4-and-fy-2025-results-updates-its-progress-on-load-forecast-reiterates-2026-full-year-guidance/", "abgerufen": "2026-12-09" },
+    { "titel": "CenterPoint Energy: Jahresbericht 2025 (Form 10-K, Houston Electric, Tarife, Wettbewerb)", "url": "https://www.sec.gov/Archives/edgar/data/1130310/000113031026000008/cnp-20251231.htm", "abgerufen": "2026-12-13" }
   ]
 }

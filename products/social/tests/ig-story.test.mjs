@@ -1,7 +1,7 @@
 /* Story-Erzeuger (products/social/producer/ig-story.mjs): Parser und Gestaltung, ohne Netz und ohne Browser. */
 import test from "node:test";
 import assert from "node:assert/strict";
-import { newsLinks, briefingDates, parseBriefing, parseArticle, contentIdFor, slidesHtml, entity, parseArgs }
+import { newsLinks, briefingDates, parseBriefing, parseArticle, contentIdFor, slidesHtml, entity, parseArgs, rahmenHtml }
   from "../producer/ig-story.mjs";
 
 const BRIEFING = `<section class="mb-sc l" id="start"><div class="mb-in"><p class="mb-eye">Marktbriefing · Börsenschluss Freitag, 11. Dezember 2026</p><h1 class="mb-claim mb-h1">Tech erholt sich, Energie bricht ein</h1><p class="mb-say">Am Freitag stieg der Nasdaq 100 um 1,3 %, Energiewerte fielen mit dem Ölpreis um 4,8 %. Auf die Woche verlor der S&amp;P 500 3,1 %. Darunter wird die Zinskurve fast flach.</p><div class="mb-chips"><div class="mb-chip">Nasdaq 100<b data-to="1.26">+1,3 %</b></div><div class="mb-chip">S&amp;P 500<b data-to="0.25">+0,3 %</b></div><div class="mb-chip">Dow Jones<b data-to="-0.28">−0,3 %</b></div><div class="mb-chip">AVGO<b data-to="8.72">+8,7 %</b></div></div><div class="mb-acts"></div></div></section>`;
@@ -72,4 +72,60 @@ test("ST6 · Gestaltung: ein Bild je Teil, Hinweise auf die richtigen Seiten, Te
 test("ST7 · Hilfsfunktionen", () => {
   assert.equal(entity("S&amp;P &#8211; &#x2212;1"), "S&P – −1");
   assert.deepEqual(parseArgs(["build", "--out", "x", "--news", "3"]), { _: ["build"], out: "x", news: "3" });
+});
+
+test("ST8 · Freigabe-Eingaben: nur mit FREIGEBEN, Story-Kandidat und vollem Abdruck", async () => {
+  const { freigabeEingaben } = await import("../producer/ig-story.mjs");
+  const ok = { STORY_BESTAETIGUNG: "FREIGEBEN", STORY_KANDIDAT: "cand_story_story_2026-12-13_ab12cd34", STORY_ABDRUCK: "A".repeat(64) };
+  assert.deepEqual(freigabeEingaben(ok), { candidateId: ok.STORY_KANDIDAT, contentHash: "a".repeat(64) });
+  assert.ok(freigabeEingaben({ ...ok, STORY_BESTAETIGUNG: "ja" }).fehler);
+  assert.ok(freigabeEingaben({ ...ok, STORY_KANDIDAT: "cand_reel_x" }).fehler);
+  assert.ok(freigabeEingaben({ ...ok, STORY_ABDRUCK: "abc" }).fehler);
+  assert.ok(freigabeEingaben({}).fehler);
+});
+
+test("ST9 · Briefing nur am Tag nach dem Boersenschluss, nie zweimal", async () => {
+  const { briefingFuerTag } = await import("../producer/ig-story.mjs");
+  const um = (d) => new Date(d + "T11:40:00Z");
+  assert.equal(briefingFuerTag("2026-12-11", um("2026-12-12")), true, "Freitag am Samstag");
+  assert.equal(briefingFuerTag("2026-12-11", um("2026-12-13")), false, "nicht am Sonntag");
+  assert.equal(briefingFuerTag("2026-12-11", um("2026-12-14")), false, "nicht am Montag");
+  assert.equal(briefingFuerTag("2026-12-14", um("2026-12-15")), true, "Montag am Dienstag");
+  assert.equal(briefingFuerTag("2026-12-15", um("2026-12-15")), false, "nicht am selben Tag");
+});
+
+test("ST10 · Inhalt waehlen: Briefing morgens, News mittags", async () => {
+  const { inhaltWaehlen } = await import("../producer/ig-story.mjs");
+  const d = { briefing: { titel: "B" }, news: [{ titel: "N1" }, { titel: "N2" }] };
+  assert.deepEqual(inhaltWaehlen(d, "briefing"), { briefing: { titel: "B" }, news: [] });
+  assert.deepEqual(inhaltWaehlen(d, "news"), { briefing: null, news: d.news });
+  assert.deepEqual(inhaltWaehlen(d, "alle"), d);
+  assert.deepEqual(inhaltWaehlen({ briefing: null, news: [] }, "briefing"), { briefing: null, news: [] });
+  assert.throws(() => inhaltWaehlen(d, "xyz"));
+});
+
+test("ST11 · Neue News: nur was noch in keiner Story lief, hoechstens 48 h alt", async () => {
+  const { neueNews } = await import("../producer/ig-story.mjs");
+  const heute = new Date("2026-12-15T17:00:00Z");
+  const a = (slug, zeit, marke, titel) => ({ url: "https://www.visionuniverse.de/news/" + slug + "/", veroeffentlicht: zeit, marke, titel });
+  const k = [a("oracle-2", "2026-12-15T16:00:00+01:00", "Oracle", "B"), a("tesla", "2026-12-15T15:00:00+01:00", "Tesla", "C"),
+    a("oracle-1", "2026-12-15T14:00:00+01:00", "Oracle", "A"), a("perimeter", "2026-12-15T11:00:00+01:00", "Perimeter Group", "P"),
+    a("bms", "2026-12-15T05:00:00+01:00", null, "Bristol: S"), a("alt", "2026-12-12T06:00:00+01:00", "Alt", "X")];
+  const gepostet = [{ quelle: "https://www.visionuniverse.de/news/perimeter/", titel: "Perimeter Group: P" }, { quelle: null, titel: "Bristol: S" }];
+  assert.deepEqual(neueNews(k, gepostet, heute, 4).map((x) => x.url.split("/")[4]), ["oracle-2", "tesla", "oracle-1"]);
+  assert.deepEqual(neueNews(k, gepostet, heute, 2).map((x) => x.url.split("/")[4]), ["oracle-2", "tesla"]);
+  assert.deepEqual(neueNews(k, [], heute, 9).map((x) => x.url.split("/")[4]), ["oracle-2", "tesla", "oracle-1", "perimeter", "bms"]);
+});
+
+test("ST12 · Briefing-Saetze: Datum wie '20. November' bleibt ganz", () => {
+  const html = BRIEFING.replace(/<p class="mb-say">[\s\S]*?<\/p>/, '<p class="mb-say">Am Dienstag fielen der Dow Jones um 1,6 % und der S&amp;P 500 um 1,3 %. Beide schlossen unter ihren Tiefs vom 20. November. Anleihen gewinnen dagegen.</p>');
+  assert.deepEqual(parseBriefing(html).saetze, ["Am Dienstag fielen der Dow Jones um 1,6 % und der S&P 500 um 1,3 %.",
+    "Beide schlossen unter ihren Tiefs vom 20. November.", "Anleihen gewinnen dagegen."]);
+});
+
+test("ST-K1 · Karussell als Story: Folie 1080x1350 unveraendert mittig im Rahmen 1080x1920", () => {
+  const h = rahmenHtml("data:image/png;base64,AAAA");
+  assert.match(h, /width:1080px;height:1920px/);
+  assert.match(h, /<img id="folie" src="data:image\/png;base64,AAAA" style="display:block;width:1080px;height:1350px">/);
+  assert.deepEqual(parseArgs(["build", "--quelle", "karussell", "--briefing", "b.json"]), { _: ["build"], quelle: "karussell", briefing: "b.json" });
 });

@@ -68,6 +68,7 @@ export function capabilityShards(capability){
    Aufbau des Scherbens - Kopffelder, `instruments` und `unavailable` auf
    diesen Titel beschnitten -, damit der Leser (materializedTechnical,
    technicalUnavailability) dieselben Pruefungen durchlaeuft. */
+export const LANDING_WWW='https://www.visionuniverse.de/';
 export const TECHNICAL_TICKER_DIR='quant/data/product/technical-signals-v1/by-ticker/';
 export const TECHNICAL_SHARD_PATH=/^quant\/data\/product\/technical-signals-v1\/[A-Z0-9._-]{2}\.json\.gz$/;
 export function technicalTickerDocs(shard){
@@ -440,6 +441,12 @@ export async function buildRelease({root,output}){
  // Preserve the capitalized entry used in owner-facing launch links.
  await mkdir(resolve(output,'Quant'),{recursive:true});
  await writeFile(resolve(output,'Quant/index.html'),legacyEntry);
+ // landing/ ist www.visionuniverse.de (Cloudflare Pages aus landing/, 16.12.2026): research liefert davon nur die Medien unter
+ // landing/partner/media/ aus (delivery-allowlist.json); die Seite selbst wird ein Sprung auf www statt einer Kopie ohne Bilder.
+ if(paths.includes('landing/index.html')&&permitted('landing/index.html')){
+  await mkdir(resolve(output,'landing'),{recursive:true});
+  await writeFile(resolve(output,'landing/index.html'),'<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="canonical" href="'+LANDING_WWW+'"><meta http-equiv="refresh" content="0;url='+LANDING_WWW+'"><title>Vision Universe</title><script>location.replace("'+LANDING_WWW+'")</script></head><body><a href="'+LANDING_WWW+'">www.visionuniverse.de</a></body></html>');
+ }
  // Screener universe: a release projection of the Discover data shipped in
  // this very release, so the screener never lags the product it filters.
  // A failure must not block the whole site: the screener then shows its

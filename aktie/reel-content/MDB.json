@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "MDB",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-10-31",
   "hook": "Eine Datenbank ohne Tabellen, die man wie Strom nach *Verbrauch* bezahlt.",
   "satz": "MongoDB bietet eine Datenbank für Entwickler an, die Daten als flexible Dokumente speichert, meist als Cloud-Dienst Atlas zur Miete.",
@@ -25,9 +25,67 @@
     "einheit": "%",
     "text": "Rund 1,81 von 2,46 Mrd. $ Umsatz kamen im Geschäftsjahr 2026 aus Atlas, also etwa 73 %."
   },
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "code",
+        "titel": "Wer zahlt",
+        "text": "Über 65.200 Kunden in mehr als 100 Ländern; kein Kunde macht über 10 % vom Umsatz."
+      },
+      {
+        "icon": "cloud",
+        "titel": "Wofür",
+        "text": "Datenbank, auf der Entwickler Anwendungen bauen: als Cloud-Dienst Atlas oder auf eigenen Servern."
+      },
+      {
+        "icon": "loop",
+        "titel": "Wie das Geld fließt",
+        "text": "Atlas (73 % vom Umsatz) nach Verbrauch; Enterprise Advanced (20 %) als Abo mit Lizenz."
+      }
+    ],
+    "beleg": [
+      6
+    ]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Entwickler bauen ihre Anwendungen auf der Datenbank, und Bestandskunden geben mehr aus: Net-ARR-Expansionsrate 121 % im vierten Quartal des Geschäftsjahrs 2026.",
+    "vergleich": [
+      {
+        "name": "Oracle",
+        "text": "Etablierter Anbieter klassischer Datenbanken; im 10-K als Wettbewerber genannt, ebenso IBM und Microsoft."
+      },
+      {
+        "name": "Amazon Web Services",
+        "text": "Cloud-Anbieter mit eigenen Datenbankdiensten; im 10-K neben Google Cloud und Azure als Wettbewerber genannt."
+      }
+    ],
+    "beleg": [
+      6
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-09-28",
+      "art": "chefwechsel",
+      "text": "CEO CJ Desai tritt zurück; Dev Ittycheria übernimmt zum 28. September 2026 als Interims-CEO.",
+      "beleg": [
+        4
+      ]
+    },
+    {
+      "datum": "2026-12-01",
+      "art": "ergebnis",
+      "text": "MongoDB meldet das dritte Quartal: 781,7 Mio. $ Umsatz (plus 24 %), operativer Gewinn 34,1 Mio. $.",
+      "beleg": [
+        3
+      ]
+    }
+  ],
   "staerken": [
     { "icon": "code", "titel": "Beliebt bei Entwicklern", "kurz": "Über 71.900 Kunden.", "text": "Ende Oktober 2026 zählte MongoDB mehr als 71.900 Kunden, nach 65.200 Ende Januar 2026. 3.080 davon bringen je über 100.000 $ wiederkehrenden Umsatz im Jahr." },
-    { "icon": "lock", "titel": "Hohe Wechselkosten", "kurz": "Eine Datenbank tauscht man selten.", "text": "Anwendungen werden um die Datenbank herum gebaut. Ein Umzug auf ein anderes System kostet Zeit und Geld und birgt Ausfallrisiko." },
+    { "icon": "up", "titel": "Kunden weiten Nutzung aus", "kurz": "Net-ARR-Expansionsrate 121 %.", "text": "Im vierten Quartal des Geschäftsjahrs 2026 lag die Net-ARR-Expansionsrate bei 121 %. Entwickler bauen auf der Datenbank neue Anwendungen für Kunden." },
     { "icon": "up", "titel": "Atlas wächst schnell", "kurz": "Plus 29 % im Quartal bis Oktober 2026.", "text": "Im Quartal bis Ende Oktober 2026 stieg der Umsatz um 24 % auf 781,7 Mio. $, Atlas um 29 %. Operativ blieb ein Gewinn von 34,1 Mio. $, nach einem Verlust ein Jahr zuvor." }
   ],
   "risiken": [
@@ -47,6 +105,7 @@
     { "titel": "MongoDB: Quartalsbericht Form 10-Q zum 31.10.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1441816/000162828026076464/mdb-20261031.htm", "abgerufen": "2026-12-09" },
     { "titel": "MongoDB: Ergebnisse drittes Quartal Geschäftsjahr 2027 (Form 8-K, Anlage 99.1, 01.12.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1441816/000162828026076462/mdb-103126xex991xrelease.htm", "abgerufen": "2026-12-09" },
     { "titel": "MongoDB: Rücktritt von CEO CJ Desai, Dev Ittycheria Interims-CEO (Form 8-K, 28.09.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1441816/000162828026063657/mdb-20260924.htm", "abgerufen": "2026-12-09" },
-    { "titel": "MongoDB: Übernahme von Firebolt Analytics (Form 8-K, 17.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1441816/000162828026074373/mdb-20261117.htm", "abgerufen": "2026-12-09" }
+    { "titel": "MongoDB: Übernahme von Firebolt Analytics (Form 8-K, 17.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1441816/000162828026074373/mdb-20261117.htm", "abgerufen": "2026-12-09" },
+    { "titel":"MongoDB: Jahresbericht Form 10-K für das Geschäftsjahr bis 31.01.2026 (Geschäft, Kunden, Wettbewerb)", "url":"https://www.sec.gov/Archives/edgar/data/1441816/000162828026016799/mdb-20260131.htm", "abgerufen":"2026-12-13" }
   ]
 }

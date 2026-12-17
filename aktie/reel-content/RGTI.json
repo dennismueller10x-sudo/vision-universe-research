@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "RGTI",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "2025: 7,1 Mio. $ Umsatz, aber rund *80-mal* so viel Geld auf dem Konto.",
   "satz": "Rigetti baut Quantencomputer mit supraleitenden Chips und verkauft Systeme und Forschungsaufträge an Staaten, Labore und Firmen.",
@@ -33,12 +33,43 @@
     "richtig": 1,
     "text": "Das indische Centre for Development of Advanced Computing (C-DAC) bestellte das System. Die Abnahme erwartete Rigetti im vierten Quartal 2026."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "bank", "titel": "Wer zahlt", "text": "Fast nur Staaten und Forschung: 2025 kamen 90,2 % des Umsatzes von Behörden, 48,0 % von US-Stellen." },
+      { "icon": "chip", "titel": "Wofür", "text": "Entwicklungsaufträge, Quantenchips und Systeme wie Novera sowie Rechenzugang über die Cloud." },
+      { "icon": "cal", "titel": "Wie das Geld fließt", "text": "Meist je Auftrag, einmalig je System; wiederkehrende Cloud-Einnahmen sind laut Bericht Ziel." }
+    ],
+    "beleg": [6, 0]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Rigetti baut Chips in eigener Fabrik, doch IBM, Google und IonQ forschen auch; die Bruttomarge sank von 80,2 % (2021) auf 29,1 % (2025).",
+    "begruendung": "Die Marge fiel über Jahre, der Umsatz sank von 13,1 auf 7,1 Mio. $ und 90 % kommen von Behörden. Der Bericht nennt zahlreiche Wettbewerber.",
+    "worauf": [
+      { "icon": "bank", "titel": "Staatliche Aufträge", "text": "90,2 % des Umsatzes 2025 von Behörden, 48,0 % von US-Stellen; einzelne Verträge bestimmen den Umsatz." },
+      { "icon": "flask", "titel": "Technik und Wettbewerb", "text": "Laut Bericht entwickeln IBM, Google, Microsoft, IonQ und andere ähnliche Rechner." },
+      { "icon": "wallet", "titel": "Geld für die Entwicklung", "text": "Betriebsverlust 2025: 84,7 Mio. $; Barmittel und Anlagen Ende September 2026: 497,1 Mio. $." }
+    ],
+    "vergleich": [
+      { "name": "IBM", "text": "Nennt der Bericht als Entwickler universeller Quantenrechner, ebenso Google und Microsoft." },
+      { "name": "IonQ", "text": "Nennt der Bericht neben D-Wave, Quantinuum und PsiQuantum als Wettbewerber im Quantenrechnerbau." }
+    ],
+    "beleg": [6]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-10", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 1,4 Mio. $ nach 1,9 Mio. $ im Vorjahresquartal.", "beleg": [4, 3] },
+    { "datum": "2026-09-08", "art": "sonstiges", "text": "Vertrag mit dem US-Handelsministerium: bis zu 100 Mio. $ Forschungsgeld, dafür gibt Rigetti Aktien aus.", "beleg": [5] },
+    { "datum": "2026-08-18", "art": "chefwechsel", "text": "David Rivas wird Chief Operating Officer, Andrew Bestwick neuer Technikchef.", "beleg": [7] }
+  ],
   "belege": [
     { "titel": "Quantum Computing Report: Rigetti Computing Reports Fourth Quarter and Full-Year 2025 Financial Results", "url": "https://quantumcomputingreport.com/rigetti-computing-reports-fourth-quarter-and-full-year-2025-financial-results/", "abgerufen": "2026-12-06" },
     { "titel": "The Quantum Insider: Rigetti Posts $216 Million Annual Loss While Expanding Quantum System Deployments", "url": "https://thequantuminsider.com/2026/03/05/rigetti-posts-216-million-annual-loss-while-expanding-quantum-system-deployments/", "abgerufen": "2026-12-06" },
     { "titel": "Rigetti: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://investors.rigetti.com/news-releases/news-release-details/rigetti-computing-reports-fourth-quarter-and-full-year-2025", "abgerufen": "2026-12-06" },
     { "titel": "Rigetti Computing: Quartalsbericht drittes Quartal 2026 (Form 10-Q, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1838359/000110465926125161/rgti-20260930x10q.htm", "abgerufen": "2026-12-09" },
     { "titel": "Rigetti Computing: Ergebnisse drittes Quartal 2026 (Form 8-K, Exhibit 99.1, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1838359/000110465926125152/rgti-ex99d1.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Rigetti Computing: CHIPS-Förderung des US-Handelsministeriums (Form 8-K, 08.09.2026, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1838359/000110465926105662/tm2624940d1_8k.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Rigetti Computing: CHIPS-Förderung des US-Handelsministeriums (Form 8-K, 08.09.2026, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1838359/000110465926105662/tm2624940d1_8k.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Rigetti Computing: Jahresbericht 2025 (Form 10-K, Item 1, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1838359/000110465926023454/rgti-20251231x10k.htm", "abgerufen": "2026-12-13" },
+    { "titel": "Rigetti Computing: Führungswechsel (Form 8-K, 20.08.2026, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1838359/000110465926098877/tm2623611d1_8k.htm", "abgerufen": "2026-12-13" }
   ]
 }

@@ -1,23 +1,50 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "PCAR",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Dieser Lkw-Bauer verdient mehr mit *Ersatzteilen* als mit Lkw.",
   "satz": "Paccar baut schwere Lkw der Marken Kenworth, Peterbilt und DAF, liefert die Ersatzteile dazu und finanziert die Fahrzeuge über eine eigene Bank.",
   "karte": "Lkw, Ersatzteile und Finanzierung",
   "bausteine": [
-    { "icon": "truck", "name": "Lkw" },
-    { "icon": "gear", "name": "Ersatzteile" },
-    { "icon": "bank", "name": "Finanzierung" }
+    {
+      "icon": "truck",
+      "name": "Lkw"
+    },
+    {
+      "icon": "gear",
+      "name": "Ersatzteile"
+    },
+    {
+      "icon": "bank",
+      "name": "Finanzierung"
+    }
   ],
   "segmente": {
     "gj": 2025,
     "einheit": "Mrd. $",
     "items": [
-      { "name": "Lkw", "icon": "truck", "umsatz": 19.37, "gewinn": 0.87, "text": "Schwere und mittelschwere Lkw von Kenworth, Peterbilt und DAF. 19,37 Mrd. $ Umsatz, 0,87 Mrd. $ Gewinn vor Steuern." },
-      { "name": "Ersatzteile", "icon": "gear", "umsatz": 6.87, "gewinn": 1.67, "text": "Teile und Service für die Lkw auf der Straße. 6,87 Mrd. $ Umsatz, 1,67 Mrd. $ Gewinn vor Steuern." },
-      { "name": "Finanzdienste", "icon": "bank", "umsatz": 2.21, "gewinn": 0.49, "text": "Kredite und Leasing für Lkw-Kunden und Händler. 2,21 Mrd. $ Umsatz, 0,49 Mrd. $ Gewinn vor Steuern." }
+      {
+        "name": "Lkw",
+        "icon": "truck",
+        "umsatz": 19.37,
+        "gewinn": 0.87,
+        "text": "Schwere und mittelschwere Lkw von Kenworth, Peterbilt und DAF. 19,37 Mrd. $ Umsatz, 0,87 Mrd. $ Gewinn vor Steuern."
+      },
+      {
+        "name": "Ersatzteile",
+        "icon": "gear",
+        "umsatz": 6.87,
+        "gewinn": 1.67,
+        "text": "Teile und Service für die Lkw auf der Straße. 6,87 Mrd. $ Umsatz, 1,67 Mrd. $ Gewinn vor Steuern."
+      },
+      {
+        "name": "Finanzdienste",
+        "icon": "bank",
+        "umsatz": 2.21,
+        "gewinn": 0.49,
+        "text": "Kredite und Leasing für Lkw-Kunden und Händler. 2,21 Mrd. $ Umsatz, 0,49 Mrd. $ Gewinn vor Steuern."
+      }
     ]
   },
   "schaetzfrage": {
@@ -27,26 +54,154 @@
     "text": "1,67 von zusammen 3,02 Mrd. $ Vorsteuergewinn der drei Sparten kamen 2025 aus den Ersatzteilen, rund 55 %."
   },
   "staerken": [
-    { "icon": "gear", "titel": "Ersatzteile gleichen aus", "kurz": "Rekordumsatz von 6,87 Mrd. $.", "text": "Jeder Lkw braucht über Jahre Teile und Service. Das Teilegeschäft wuchs 2025 um 3 %, obwohl weniger Lkw ausgeliefert wurden. Im dritten Quartal 2026 brachte es Rekordumsatz: 1,78 Mrd. $." },
-    { "icon": "star", "titel": "Starke Marken", "kurz": "Kenworth, Peterbilt und DAF.", "text": "Kenworth und Peterbilt kamen 2025 laut Paccar zusammen auf 30 % Marktanteil bei schweren Lkw der Klasse 8 in den USA und Kanada." },
-    { "icon": "bank", "titel": "Eigene Finanzierung", "kurz": "Kredit und Leasing zum Lkw.", "text": "Die Finanzsparte verwaltet Vermögenswerte von 22,8 Mrd. $ und steigerte ihren Gewinn vor Steuern 2025 um 11 % auf 485 Mio. $." }
+    {
+      "icon": "gear",
+      "titel": "Ersatzteile gleichen aus",
+      "kurz": "Rekordumsatz von 6,87 Mrd. $.",
+      "text": "Jeder Lkw braucht über Jahre Teile und Service. Das Teilegeschäft wuchs 2025 um 3 %, obwohl weniger Lkw ausgeliefert wurden. Im dritten Quartal 2026 brachte es Rekordumsatz: 1,78 Mrd. $."
+    },
+    {
+      "icon": "star",
+      "titel": "Starke Marken",
+      "kurz": "Kenworth, Peterbilt und DAF.",
+      "text": "Kenworth und Peterbilt kamen 2025 laut Paccar zusammen auf 30 % Marktanteil bei schweren Lkw der Klasse 8 in den USA und Kanada."
+    },
+    {
+      "icon": "bank",
+      "titel": "Eigene Finanzierung",
+      "kurz": "Kredit und Leasing zum Lkw.",
+      "text": "Die Finanzsparte verwaltet Vermögenswerte von 22,8 Mrd. $ und steigerte ihren Gewinn vor Steuern 2025 um 11 % auf 485 Mio. $."
+    }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Stark schwankende Nachfrage", "kurz": "144.200 Lkw nach 185.300 im Vorjahr.", "text": "Speditionen bestellen in schwachen Zeiten deutlich weniger. 2025 sank der Lkw-Umsatz von 24,8 auf 19,4 Mrd. $. Im dritten Quartal 2026 lieferte Paccar 40.100 Lkw nach 31.900 ein Jahr zuvor." },
-    { "icon": "scale", "titel": "Rechtsstreit in Europa", "kurz": "350 Mio. $ Belastung in 2025.", "text": "Im ersten Quartal 2025 verbuchte Paccar 350 Mio. $ vor Steuern für Zivilklagen in Europa, die auf ein Verfahren der EU-Kommission zurückgehen. Nach Steuern waren es 264,5 Mio. $." },
-    { "icon": "globe", "titel": "Zölle und Vorschriften", "kurz": "Regeln ändern Kosten und Nachfrage.", "text": "Paccar baut für Nordamerika in den USA, Kanada und Mexiko. Zollregeln für Lkw und strengere Abgasvorschriften können Kosten und Bestellungen verschieben." }
+    {
+      "icon": "down",
+      "titel": "Stark schwankende Nachfrage",
+      "kurz": "144.200 Lkw nach 185.300 im Vorjahr.",
+      "text": "Speditionen bestellen in schwachen Zeiten deutlich weniger. 2025 sank der Lkw-Umsatz von 24,8 auf 19,4 Mrd. $. Im dritten Quartal 2026 lieferte Paccar 40.100 Lkw nach 31.900 ein Jahr zuvor."
+    },
+    {
+      "icon": "scale",
+      "titel": "Rechtsstreit in Europa",
+      "kurz": "350 Mio. $ Belastung in 2025.",
+      "text": "Im ersten Quartal 2025 verbuchte Paccar 350 Mio. $ vor Steuern für Zivilklagen in Europa, die auf ein Verfahren der EU-Kommission zurückgehen. Nach Steuern waren es 264,5 Mio. $."
+    },
+    {
+      "icon": "globe",
+      "titel": "Zölle und Vorschriften",
+      "kurz": "Regeln ändern Kosten und Nachfrage.",
+      "text": "Paccar baut für Nordamerika in den USA, Kanada und Mexiko. Zollregeln für Lkw und strengere Abgasvorschriften können Kosten und Bestellungen verschieben."
+    }
   ],
   "quiz": {
     "frage": "Welche Marke gehört nicht zu Paccar?",
-    "optionen": ["Kenworth", "Freightliner", "DAF"],
+    "optionen": [
+      "Kenworth",
+      "Freightliner",
+      "DAF"
+    ],
     "richtig": 1,
     "text": "Paccar baut Kenworth, Peterbilt und DAF. Freightliner gehört zu Daimler Truck."
   },
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "truck",
+        "titel": "Wer zahlt",
+        "text": "Flotten und Fahrer-Unternehmer; die Lkw gehen über unabhängige Händler, kein Kunde dominiert."
+      },
+      {
+        "icon": "gear",
+        "titel": "Wofür",
+        "text": "Schwere Lkw, Ersatzteile (auch anderer Marken über TRP) sowie Kredit und Leasing."
+      },
+      {
+        "icon": "wallet",
+        "titel": "Wie das Geld fließt",
+        "text": "Lkw-Umsatz, Teile je Bestellung, Zinsen. Anteil 2025: Teile 24 %, Finanzdienste 8 % des Umsatzes."
+      }
+    ],
+    "beleg": [
+      5
+    ]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Jeder Paccar-Lkw braucht Teile: 21 Lager und über 350 TRP-Läden liefern sie. Kenworth und Peterbilt hielten 2025 zusammen 29,9 % der Klasse 8 in USA und Kanada.",
+    "vergleich": [
+      {
+        "name": "Freightliner",
+        "text": "Rang 1 in den USA: 35,2 % der Klasse-8-Verkäufe 2025, Peterbilt 15,3 % und Kenworth 15,1 %."
+      },
+      {
+        "name": "International",
+        "text": "Kam 2025 auf 22.898 Lkw und rund 11 % der Klasse-8-Verkäufe in den USA."
+      }
+    ],
+    "beleg": [
+      5,
+      6
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-10-27",
+      "art": "ergebnis",
+      "text": "Paccar meldet für das dritte Quartal 2026 einen Umsatz von 7,94 Mrd. $ und einen Nettogewinn von 847,5 Mio. $.",
+      "beleg": [
+        1
+      ]
+    },
+    {
+      "datum": "2026-12-10",
+      "art": "chefwechsel",
+      "text": "Kevin Baney wird zum 1. März 2027 Chef von Paccar; Preston Feight geht in den Ruhestand.",
+      "beleg": [
+        7
+      ]
+    }
+  ],
   "belege": [
-    { "titel": "Paccar: Ergebnisse drittes Quartal 2026 (Form 10-Q, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/75362/000119312526436124/pcar-20260930.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Highways Today: Paccar-Gewinn im dritten Quartal 2026 (Zusammenfassung der Mitteilung vom 28.10.2026)", "url": "https://highways.today/2026/10/28/paccar-profits/", "abgerufen": "2026-12-09" },
-    { "titel": "Paccar: PACCAR Achieves Very Good Annual Revenues and Net Income (Mitteilung vom 27.01.2026)", "url": "https://www.businesswire.com/news/home/20260127918107/en/PACCAR-Achieves-Very-Good-Annual-Revenues-and-Net-Income/", "abgerufen": "2026-12-06" },
-    { "titel": "Paccar: Mitteilung und Finanztabellen zum Geschäftsjahr 2025 (PDF)", "url": "https://www.paccar.com/media/4k4fdmuw/combined-file-1272026.pdf", "abgerufen": "2026-12-06" },
-    { "titel": "Seeking Alpha (Pressemitteilung): PACCAR Achieves Very Good Annual Revenues and Net Income", "url": "https://seekingalpha.com/pr/20377037", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Paccar: Ergebnisse drittes Quartal 2026 (Form 10-Q, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/75362/000119312526436124/pcar-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Highways Today: Paccar-Gewinn im dritten Quartal 2026 (Zusammenfassung der Mitteilung vom 28.10.2026)",
+      "url": "https://highways.today/2026/10/28/paccar-profits/",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Paccar: PACCAR Achieves Very Good Annual Revenues and Net Income (Mitteilung vom 27.01.2026)",
+      "url": "https://www.businesswire.com/news/home/20260127918107/en/PACCAR-Achieves-Very-Good-Annual-Revenues-and-Net-Income/",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Paccar: Mitteilung und Finanztabellen zum Geschäftsjahr 2025 (PDF)",
+      "url": "https://www.paccar.com/media/4k4fdmuw/combined-file-1272026.pdf",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Seeking Alpha (Pressemitteilung): PACCAR Achieves Very Good Annual Revenues and Net Income",
+      "url": "https://seekingalpha.com/pr/20377037",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Paccar: Jahresbericht 2025 (Form 10-K, Item 1 Business: Wettbewerb, Marktanteile, Teile)",
+      "url": "https://www.sec.gov/Archives/edgar/data/75362/000119312526057025/pcar-20251231.htm",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "titel": "TheTrucker: US-Klasse-8-Verkäufe 2025 nach Hersteller (Omdia)",
+      "url": "https://www.thetrucker.com/trucking-news/equipment-tech/2025-ends-with-surge-of-new-class-8-truck-sales-but-not-enough-to-offset-declines",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "titel": "Paccar: Form 8-K vom 10.12.2026 (Item 5.02, neuer Chef)",
+      "url": "https://www.sec.gov/Archives/edgar/data/75362/000119312526492836/pcar-20261208.htm",
+      "abgerufen": "2026-12-13"
+    }
   ]
 }

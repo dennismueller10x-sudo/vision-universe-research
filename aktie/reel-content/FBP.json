@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "FBP",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Eine Bank, die fast ihr ganzes Geld mit *Zinsen* verdient.",
   "satz": "Bankkonzern aus Puerto Rico mit Krediten, Konten und Karten für Privatleute und Firmen, auch in Florida und auf den Jungferninseln.",
@@ -131,6 +131,30 @@
       "titel": "Business Wire: First BanCorp Announces Earnings for the Quarter and Year Ended December 31, 2025",
       "url": "https://www.businesswire.com/news/home/20260127184155/en/First-BanCorp.-Announces-Earnings-for-the-Quarter-and-Year-Ended-December-31-2025",
       "abgerufen": "2026-12-06"
-    }
+    },
+    {"titel": "FDIC Summary of Deposits: Einlagen in Puerto Rico nach Bank, Stand 30.06.2026 (Abfrage der FDIC-Schnittstelle)", "url": "https://api.fdic.gov/banks/sod?filters=STALPBR%3A%22PR%22%20AND%20YEAR%3A2026&fields=NAMEFULL%2CDEPSUMBR&limit=10000", "abgerufen": "2026-12-13"},
+    {"titel": "BankRegReports: Einlagenanteile in Puerto Rico nach FDIC-Daten, Stand 30.06.2026", "url": "https://www.bankregreports.com/rankings/deposits-by-state/pr/", "abgerufen": "2026-12-13"}
+  ],
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Kreditnehmer: Privatleute und Firmen in Puerto Rico, Florida und auf den Jungferninseln."},
+      {"icon": "bank", "titel": "Wofür", "text": "Kredite (13,1 Mrd. $ Ende 2025), Konten, Karten und Hypotheken; Einlagen 16,7 Mrd. $."},
+      {"icon": "pct", "titel": "Wie das Geld fließt", "text": "Zinsüberschuss 868,9 Mio. $ im Jahr 2025, dazu 131,9 Mio. $ Gebühren und andere Erträge."}
+    ],
+    "beleg": [2]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Puerto Rico teilen wenige Banken unter sich: FirstBank hielt laut FDIC Mitte 2026 15,8 % der Einlagen (Rang 2); der Gewinn 2025 lag bei 344,9 Mio. $.",
+    "vergleich": [
+      {"name": "Banco Popular", "text": "Größte Bank der Insel: 56,8 Mrd. $ Einlagen, 66,4 % Anteil (FDIC, 30.06.2026)."},
+      {"name": "Oriental Bank", "text": "Rang 3: 9,67 Mrd. $ Einlagen, 11,3 % Anteil (FDIC, 30.06.2026)."}
+    ],
+    "begruendung": "Der Bericht nennt keine Marktanteile; die Zahlen stammen aus FDIC-Daten. Der Vorsprung gilt nur in Puerto Rico, dort ist FirstBank Zweite hinter Popular.",
+    "beleg": [4, 5, 2]
+  },
+  "zuletzt": [
+    {"datum": "2026-10-22", "art": "ergebnis", "text": "Drittes Quartal 2026: Gewinn 96,1 Mio. $ (0,63 $ je Aktie); neues Rückkaufprogramm über 350 Mio. $, Dividende plus 25 %.", "beleg": [0]}
   ]
 }

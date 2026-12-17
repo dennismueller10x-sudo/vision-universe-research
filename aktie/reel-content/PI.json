@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "PI",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Ein Chip ohne Batterie, der in *Etiketten* von Kleidung steckt.",
   "satz": "Impinj entwickelt RAIN-Funkchips für Etiketten sowie Lesegeräte, mit denen Händler und Logistiker Waren ohne Scannen erfassen.",
@@ -99,6 +99,27 @@
     "richtig": 2,
     "text": "Laut Jahresbericht 2025 hat Impinj mehr als 150 Milliarden Gegenstände vernetzt, anfangs vor allem Kleidung und Schuhe im Handel."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Hersteller von Funk-Etiketten bestellen die Chips; drei Kunden stehen für 61 % des Umsatzes." },
+      { "icon": "chip", "titel": "Wofür", "text": "Etiketten-Chips, dazu Leser-Chips, Lesegeräte und Maschinen für die Etikettenfertigung." },
+      { "icon": "coin", "titel": "Wie das Geld fließt", "text": "Chips kosten laut Bericht nur Cent-Beträge je Stück, Lesegeräte Hunderte bis Tausende $." }
+    ],
+    "beleg": [0]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Wer Waren per Funk erfassen will, nutzt den RAIN-Standard, den Impinj mitgründete: über 150 Mrd. Artikel sind angebunden; Bruttomarge 2021 bis 2025: 49,4 bis 53,5 %.",
+    "vergleich": [
+      { "name": "NXP", "text": "Nennt der Bericht als Wettbewerber bei Etiketten-Chips; zahlt seit dem Vergleich 2024 Lizenzgebühren an Impinj." },
+      { "name": "Shanghai Fudan Micro", "text": "Chiphersteller aus Shanghai; nennt der Bericht als Wettbewerber bei Etiketten- und Leser-Chips." }
+    ],
+    "beleg": [0, 4]
+  },
+  "zuletzt": [
+    { "datum": "2026-10-28", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 112,1 Mio. $ nach 96,1 Mio. $, Gewinn 4,7 Mio. $ nach Verlust von 12,8 Mio. $ im Vorjahresquartal.", "beleg": [2] }
+  ],
   "belege": [
     {
       "titel": "Impinj: Jahresbericht 2025 (Form 10-K, Umsatzarten, Regionen, Kunden, NXP-Vergleich)",
@@ -119,6 +140,7 @@
       "titel": "Impinj: Quartalsbericht bis 30.09.2026 (Form 10-Q, SEC)",
       "url": "https://www.sec.gov/Archives/edgar/data/1114995/000119312526436204/pi-20260930.htm",
       "abgerufen": "2026-12-09"
-    }
+    },
+    { "titel": "Impinj: SEC-Jahreszahlen 2021 bis 2025 (XBRL, Bruttomarge)", "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001114995.json", "abgerufen": "2026-12-13" }
   ]
 }

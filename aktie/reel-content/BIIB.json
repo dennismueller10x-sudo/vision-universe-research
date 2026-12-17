@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "BIIB",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Das wichtigste Geschäft *schrumpft*, und das ist der Plan.",
   "satz": "Biogen entwickelt Medikamente vor allem gegen Multiple Sklerose, seltene Krankheiten und Alzheimer. Seit Mai 2026 gehört Apellis dazu.",
@@ -29,7 +29,7 @@
     "text": "4,0 von 9,9 Mrd. $ Umsatz kamen 2025 aus MS-Medikamenten. Im Vorjahr waren es noch 4,35 Mrd. $."
   },
   "staerken": [
-    { "icon": "brain", "titel": "Erfahrung in der Neurologie", "kurz": "Seit Jahrzehnten bei MS vorn dabei.", "text": "Biogen hat mehrere MS-Medikamente auf den Markt gebracht und kennt Ärzte, Kliniken und Zulassungswege in diesem Fachgebiet seit Jahrzehnten." },
+    { "icon": "brain", "titel": "Erfahrung in der Neurologie", "kurz": "Seit Jahrzehnten bei MS im Geschäft.", "text": "Biogen hat mehrere MS-Medikamente auf den Markt gebracht und kennt Ärzte, Kliniken und Zulassungswege in diesem Fachgebiet seit Jahrzehnten." },
     { "icon": "key", "titel": "Erlöse ohne eigenen Vertrieb", "kurz": "1,9 Mrd. $ aus Roche-Medikamenten.", "text": "An den Anti-CD20-Medikamenten des Partners Roche ist Biogen beteiligt. Daraus kamen 2025 rund 1,9 Mrd. $, 6 % mehr als im Vorjahr." },
     { "icon": "up", "titel": "Neue Produkte wachsen", "kurz": "Plus 49 % im dritten Quartal 2026.", "text": "Im dritten Quartal 2026 stieg der Umsatz um 11 % auf 2,8 Mrd. $. Die Wachstumsprodukte, darunter Leqembi und die Mittel von Apellis, legten um 49 % auf 1,26 Mrd. $ zu." }
   ],
@@ -44,12 +44,34 @@
     "richtig": 1,
     "text": "MS-Medikamente brachten 2025 rund 41 % des Umsatzes, Tendenz fallend."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Großhändler: Zwei von ihnen stellten 2025 zusammen rund 43,9 % der Brutto-Produkterlöse." },
+      { "icon": "flask", "titel": "Wofür", "text": "Mittel gegen MS, SMA (Spinraza), Alzheimer (Leqembi, mit Eisai) und Friedreich-Ataxie (Skyclarys)." },
+      { "icon": "key", "titel": "Wie das Geld fließt", "text": "Je Packung bezahlt; dazu Beteiligung an Roches Ocrevus und 50 % des Leqembi-Ertrags (Eisai)." }
+    ],
+    "beleg": [6, 0]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["lizenz"],
+    "satz": "Neuere Biogen-Mittel sind lange geschützt: Zulassungsschutz für Leqembi bis 2035, für Skyclarys bis 2030. Die alten MS-Mittel schrumpften 2025 um 7 %.",
+    "vergleich": [
+      { "name": "Kisunla (Eli Lilly)", "text": "Alzheimer-Mittel von Eli Lilly, in den USA seit 2024, in der EU seit 2025 zugelassen; Wettbewerber von Leqembi." },
+      { "name": "Evrysdi (Risdiplam)", "text": "Mittel zum Einnehmen gegen SMA; der Bericht nennt es neben Zolgensma als Wettbewerber von Spinraza." }
+    ],
+    "beleg": [6, 0]
+  },
+  "zuletzt": [
+    { "datum": "2026-10-28", "art": "ergebnis", "text": "Biogen meldet für das dritte Quartal 2026 einen Umsatz von 2,80 Mrd. $, 11 % mehr als im Vorjahr.", "beleg": [4] }
+  ],
   "belege": [
     { "titel": "Biogen: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, Investor Relations)", "url": "https://investors.biogen.com/node/30141/html", "abgerufen": "2026-12-06" },
     { "titel": "Biogen (BIIB) Q4 2025 Earnings Call Transcript", "url": "https://www.fool.com/earnings/call-transcripts/2026/02/06/biogen-biib-q4-2025-earnings-call-transcript", "abgerufen": "2026-12-06" },
     { "titel": "Zacks: BIIB Beats on Q4 Earnings & Sales", "url": "https://www.zacks.com/stock/news/2837172/biib-beats-on-q4-earnings--sales-stock-gains-on-upbeat-26-eps-view", "abgerufen": "2026-12-06" },
     { "titel": "Biogen: Quartalsbericht drittes Quartal 2026 (SEC Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/875045/000087504526000096/biib-20260930.htm", "abgerufen": "2026-12-09" },
     { "titel": "Biogen Reports Third Quarter 2026 Results (SEC Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/875045/000087504526000094/exhibit991-q32026pressrele.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Biogen: Abschluss der Übernahme von Apellis (SEC Form 8-K, 14.05.2026)", "url": "https://www.sec.gov/Archives/edgar/data/875045/000119312526222908/d109852d8k.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Biogen: Abschluss der Übernahme von Apellis (SEC Form 8-K, 14.05.2026)", "url": "https://www.sec.gov/Archives/edgar/data/875045/000119312526222908/d109852d8k.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Biogen: Jahresbericht 2025 (Form 10-K, Item 1 Business: Competition, Patents, Customers)", "url": "https://www.sec.gov/Archives/edgar/data/875045/000087504526000013/biib-20251231.htm", "abgerufen": "2026-12-13" }
   ]
 }

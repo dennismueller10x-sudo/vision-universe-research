@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
+import {assertPauseFits} from './qa-budget.mjs';
 // Pages edge propagation can briefly return its HTML fallback for a new asset.
 // Retry hosting responses only. JSON integrity failures always fail immediately.
 // Transiente Netzfehler (Verbindungsabbruch, Zeitueberschreitung, "fetch failed") zaehlen wie Hosting-Antworten (16.11.2026 13:57Z:
@@ -27,7 +28,9 @@ const pauseFor=(attempt,r)=>{
  const base=LIVE_READ_PAUSES_MS[Math.min(attempt-1,LIVE_READ_PAUSES_MS.length-1)],header=Number(r?.headers?.get?.('retry-after'));
  return Math.min(30000,Number.isFinite(header)&&header>0?Math.max(base,header*1000):base);
 };
-export async function readLiveAsset(url,meta,{fetcher=fetch,pause=ms=>new Promise(r=>setTimeout(r,ms)),onRetry=()=>{}}={}){
+// deadline (qa-budget.mjs): eine Pause, die die Frist der Live-QA ueberschreiten wuerde, endet mit QaBudgetExhausted (Bericht statt Abbruch).
+export async function readLiveAsset(url,meta,{fetcher=fetch,pause=ms=>new Promise(r=>setTimeout(r,ms)),onRetry=()=>{},deadline=null,now=()=>Date.now()}={}){
+ assertPauseFits(deadline,0,'ASSET_READ',now()); // Frist schon erreicht: kein weiterer Lesezugriff
  for(let attempt=1;attempt<=LIVE_READ_ATTEMPTS;attempt++){
   let r,b=null,hosting;
   try{
@@ -36,10 +39,10 @@ export async function readLiveAsset(url,meta,{fetcher=fetch,pause=ms=>new Promis
    if(!hosting&&r.ok)b=Buffer.from(await r.arrayBuffer());
   }catch(e){
    if(!isTransientNetworkError(e))throw e;
-   if(attempt<LIVE_READ_ATTEMPTS){onRetry({attempt,status:0,contentType:null,error:networkError(url,e).code});await pause(pauseFor(attempt));continue;}
+   if(attempt<LIVE_READ_ATTEMPTS){onRetry({attempt,status:0,contentType:null,error:networkError(url,e).code});assertPauseFits(deadline,pauseFor(attempt),'ASSET_READ',now());await pause(pauseFor(attempt));continue;}
    throw networkError(url,e);
   }
-  if(hosting&&attempt<LIVE_READ_ATTEMPTS){onRetry({attempt,status:r.status,contentType:r.headers.get('content-type')});await r.body?.cancel();await pause(pauseFor(attempt,r));continue;}
+  if(hosting&&attempt<LIVE_READ_ATTEMPTS){onRetry({attempt,status:r.status,contentType:r.headers.get('content-type')});await r.body?.cancel();assertPauseFits(deadline,pauseFor(attempt,r),'ASSET_READ',now());await pause(pauseFor(attempt,r));continue;}
   assert(r.ok&&!hosting,'LIVE_ASSET_HOSTING_FAILURE: '+url);
   assert.equal(b.length,meta.bytes,url);assert.equal(createHash('sha256').update(b).digest('hex'),meta.sha256,url);
   return b;

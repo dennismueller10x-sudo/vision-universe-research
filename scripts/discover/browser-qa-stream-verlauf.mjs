@@ -2,9 +2,11 @@
    VISION UNIVERSE DISCOVER — browser-qa-stream-verlauf.mjs
 
    Aktienseite zur Boersenoeffnung: noch kein Snapshot der laufenden Sitzung,
-   der Strom liefert Ticks. Erwartet: der 1T-Chart zeigt den Verlauf aus dem
-   Strom (nicht den Vortag mit "heutige Kurse fehlen"), die Fussnote nennt
-   ihn ehrlich, kein horizontaler Ueberlauf, keine Konsolenfehler.
+   der Strom liefert Ticks. Erwartet (1T „Variante G“, Owner 12.12.2026): der
+   gemeinsame 1-Tages-Chart (assets/vu-day-chart.js) zeigt den heutigen Tag auf
+   der Achse 07:30-23:00 Uhr, die Ticks verlaengern die Linie, der Punkt
+   pulsiert; Kopf mit Live-Kurs und Prozent zum Vortag, ohne Etikett und ohne
+   Fussnote; kein horizontaler Ueberlauf, keine Konsolenfehler.
    Gefaelschter WebSocket und gestellte Uhr (Freitag 14:40 UTC = 09:40 New York).
 
    Ausfuehren:
@@ -72,27 +74,29 @@ for (const breite of [390, 1440]) {
   const erster = await p.evaluate(() => {
     const kopf = document.querySelector(".dx-chart-hero");
     const pille = kopf && kopf.querySelector(".dx-chart-hero-preis > span.num");
-    return { kopf: kopf ? kopf.textContent : "", pille: pille ? pille.textContent : "", leer: [...document.querySelectorAll(".dx-empty")].some((e) => /Der Verlauf beginnt gleich/.test(e.textContent)) };
+    const tag = document.querySelector(".dx-intraday--g .vu-day");
+    return { kopf: kopf ? kopf.textContent : "", pille: pille ? pille.textContent : "", punkte: tag ? +tag.getAttribute("data-points") : -1,
+      achse: tag ? [...tag.querySelectorAll(".vu-day-tick")].map((e) => e.textContent).join(" ") : "" };
   });
   ok(breite + "px erster Tick: Kopfkurs ist der Live-Kurs", erster.kopf.includes(de(P1)), erster.kopf.slice(0, 80));
-  ok(breite + "px erster Tick: Tagesveraenderung gegen den Vortagesschluss, Live-Etikett", /Live/.test(erster.kopf) && /%/.test(erster.pille) && !/heutige Kurse fehlen/.test(erster.kopf), erster.pille);
-  ok(breite + "px erster Tick: Linie folgt, ehrlicher Hinweis", erster.leer);
+  ok(breite + "px erster Tick: Tagesveraenderung zum Vortag ohne Etikett", /%/.test(erster.pille) && !/heutige Kurse fehlen|Live|vorläufig/.test(erster.kopf), erster.pille);
+  ok(breite + "px erster Tick: gemeinsamer 1T-Chart mit Achse 07:30-23:00", erster.achse === "07:30 11:30 15:30 19:15 23:00" && erster.punkte >= 1, erster.achse + " · " + erster.punkte + " Punkte");
   await senden([[JETZT - 3 * 60000, P2], [JETZT - 1000, P3]]);
   await p.clock.runFor(1500);
   const befund = await p.evaluate(() => {
-    const note = document.querySelector(".dx-intraday-note");
     const kopf = document.querySelector(".dx-chart-hero");
     const label = document.querySelector(".dx-chart-hero-meta");
+    const tag = document.querySelector(".dx-intraday--g .vu-day");
     return {
-      note: note ? note.textContent : null,
+      punkte: tag ? +tag.getAttribute("data-points") : -1,
+      live: !!(tag && tag.getAttribute("data-live") === "true" && tag.querySelector(".vu-day-pulse")),
       kopf: kopf ? kopf.textContent : null,
       label: label ? label.textContent : null,
       stale: !!document.querySelector(".dx-live-label--stale"),
       ueberlauf: document.documentElement.scrollWidth - document.documentElement.clientWidth
     };
   });
-  /* Uhrzeiten in deutscher Zeit (Owner 10.12.2026): 09:3x New York ist 15:3x MEZ (in den Umstellungswochen 14:3x). */
-  ok(breite + "px Fussnote nennt den Verlauf aus dem Strom", !!befund.note && /Verlauf ab 1[45]:3\d aus dem Live-Strom/.test(befund.note) && /Uhrzeiten deutsche Zeit \((?:MEZ|MESZ)\)/.test(befund.note), String(befund.note).slice(0, 220));
+  ok(breite + "px Ticks verlaengern die Linie, Punkt pulsiert", befund.punkte > erster.punkte && befund.live, erster.punkte + " -> " + befund.punkte);
   ok(breite + "px nicht als alter Stand beschriftet", !befund.stale && !/nicht aktuell|heutige Kurse fehlen/.test(befund.label || ""), befund.label);
   ok(breite + "px letzter Kurs ist der Strom-Kurs", (befund.kopf || "").includes(de(P3)), (befund.kopf || "").slice(0, 80));
   ok(breite + "px kein horizontaler Ueberlauf", befund.ueberlauf <= 1, String(befund.ueberlauf));

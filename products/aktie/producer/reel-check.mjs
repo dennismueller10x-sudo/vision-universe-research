@@ -23,6 +23,15 @@ export function gjFehler(feld, gj, aktieGj, jahr = new Date().getFullYear()) {
   return feld + ".gj " + gj + " ist nicht das Geschäftsjahr der Aktiendatei (" + aktieGj + ") oder das folgende";
 }
 
+/* Burggraben gegen die Zahlen (Probelauf 12.12.2026): „keiner“ bei hoher Nettomarge oder „klar“ bei Verlust ist meist ein
+   Recherchefehler. Dann braucht die Datei eine Begründung (burggraben.begruendung), sonst blockiert die Prüfung. */
+export function grabenFehler(g, umsatz, gewinn) {
+  if (!g || g.begruendung || typeof umsatz !== "number" || umsatz <= 0 || typeof gewinn !== "number") return null;
+  const m = gewinn / umsatz;
+  if (g.fall === "keiner" && m >= 0.2) return "burggraben: „keiner“ bei Nettomarge " + Math.round(m * 100) + " %: weitere Quellen prüfen (Skill 4b) oder burggraben.begruendung angeben";
+  if (g.fall === "klar" && m < 0) return "burggraben: „klar“ bei Verlust im Geschäftsjahr: Beleg prüfen oder burggraben.begruendung angeben";
+  return null;
+}
 const facts = (d) => {
   const f = d.fundamentals || {}, a = (f.latest && f.latest.annual) || {}, v = (k) => (a[k] && typeof a[k].v === "number" ? a[k].v : null);
   const gj = (f.latest && f.latest.fiscalYear) || null;
@@ -54,6 +63,8 @@ export function check(t) {
       else if (Math.abs(dev) > 0.06) e.push("Sparten-Umsätze ergeben " + R.usd(sum) + ", Konzernumsatz " + R.usd(k.umsatz) + " (" + (dev * 100).toFixed(1) + " %)");
     }
   }
+  const gf = grabenFehler(c.burggraben, k.umsatz, k.gewinn);
+  if (gf) e.push(gf);
   if (c.geldquellen && k.geschaeftsjahr) { const gjF = gjFehler("geldquellen", c.geldquellen.gj, k.geschaeftsjahr); if (gjF) e.push(gjF); }
   /* Faktenprüfung gegen die SEC-Zahlen der Firma (reel-fakten.mjs, Owner 09.12.2026): Widersprüche blockieren. */
   e.push(...pruefe(c, bundle(t)).fehler);

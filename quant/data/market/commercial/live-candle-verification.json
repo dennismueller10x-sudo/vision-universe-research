@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T15:21:40.047Z",
+  "generatedAt": "2026-12-14T15:06:38.149Z",
   "provider": "tiingo",
   "plan": "commercial",
   "scope": "realtimeStreamAndLiveCandle",
@@ -8,16 +8,16 @@
   "run": {
     "source": "github-actions",
     "repository": "dennismueller10x-sudo/vision-universe-research",
-    "runId": "48333951148",
-    "commit": "33fd0773649bf2b332e46bd168ca85bf201ee064",
+    "runId": "49316269571",
+    "commit": "c6aa7b470f0d178b33c1298042c0dc6bf931cf35",
     "ref": "main",
     "wsUrl": "wss://api.tiingo.com/iex",
     "secondsPerMeasurement": 90
   },
   "sessionAtRun": {
     "phase": "REGULAR",
-    "localDate": "2026-12-09",
-    "localTime": "10:18:30",
+    "localDate": "2026-12-14",
+    "localTime": "10:03:28",
     "closedReason": null,
     "note": "Ein Stromnachweis ausserhalb der regulaeren Sitzung kann nur UNKNOWN ergeben."
   },
@@ -33,8 +33,9 @@
     "classification": "PROVIDER_CONFIRMATION_REQUIRED",
     "probes": 24,
     "matchCountsByField": {
-      "tngoLastMatches": 14,
-      "midMatches": 6
+      "tngoLastMatches": 6,
+      "midMatches": 3,
+      "prevCloseMatches": 1
     },
     "fieldProbeCounts": {
       "tngoLastProbes": 24,
@@ -48,7 +49,7 @@
     "leadingCandidate": {
       "field": "tngoLast",
       "type": "REFERENCE",
-      "matches": 14,
+      "matches": 6,
       "of": 24,
       "note": "Haeufigster Treffer, aber nicht eindeutig genug fuer einen Befund. Ein Indiz, keine Zuordnung."
     },
@@ -57,7 +58,7 @@
       "bidPrice",
       "askPrice"
     ],
-    "evidence": "Kein REST-Feld wurde vom Stromkurs eindeutig und wiederholt getroffen. Am haeufigsten traf tngoLast (14/24). Bemerkenswert: last, bidPrice, askPrice kommen in der Kursabfrage dieses Kontos gar nicht vor - ein Abschlusskurs steht also nicht einmal zum Vergleich zur Verfuegung.",
+    "evidence": "Kein REST-Feld wurde vom Stromkurs eindeutig und wiederholt getroffen. Am haeufigsten traf tngoLast (6/24). Bemerkenswert: last, bidPrice, askPrice kommen in der Kursabfrage dieses Kontos gar nicht vor - ein Abschlusskurs steht also nicht einmal zum Vergleich zur Verfuegung.",
     "known": "Es kommen fortlaufend Kurse, und sie bauen eine bewegte Minutenkerze.",
     "unknown": "Was die Zahl bedeutet - Abschluss, Referenz, Mitte oder Quote - ist offen.",
     "safeForIntradayIntelligence": false,
@@ -103,7 +104,7 @@
     "tradeStreamAvailable": false,
     "quoteMessagesObserved": 0,
     "tradeMessagesObserved": 0,
-    "unparsedPriceMessages": 114,
+    "unparsedPriceMessages": 136,
     "observedMessageShape": [
       {
         "service": "iex",
@@ -191,17 +192,17 @@
       "sessionPhaseChanged": false,
       "connection": {
         "opened": true,
-        "openedAfterMs": 333,
+        "openedAfterMs": 291,
         "subscriptionAck": {
           "messageType": "H",
           "code": 200,
           "message": "HeartBeat",
           "hasSubscriptionId": false
         },
-        "messages": 41,
+        "messages": 121,
         "adminMessages": 3,
         "messageTypes": {
-          "noTypeField": 38
+          "noTypeField": 118
         },
         "messageShape": [
           {
@@ -232,7 +233,7 @@
             ]
           }
         ],
-        "unparsedPriceMessages": 38,
+        "unparsedPriceMessages": 118,
         "tradeMessages": 0,
         "quoteMessages": 0,
         "rejectedSubscription": null,
@@ -240,66 +241,66 @@
         "closeCode": null,
         "closeReason": null,
         "subscriptionForm": "tickers",
-        "payloadBytes": 3942,
-        "payloadBytesPerSecond": 44,
+        "payloadBytes": 11751,
+        "payloadBytesPerSecond": 131,
         "stableForFullDuration": true
       },
       "events": {
-        "count": 38,
-        "firstAfterMs": 608,
-        "lastAfterMs": 89418,
-        "perSecond": 0.43,
+        "count": 118,
+        "firstAfterMs": 1137,
+        "lastAfterMs": 89663,
+        "perSecond": 1.33,
         "gapMs": {
-          "min": 534,
-          "median": 1755,
-          "p90": 4559,
-          "max": 10177
+          "min": 288,
+          "median": 600,
+          "p90": 1100,
+          "max": 6792
         },
         "providerLagSeconds": {
           "min": 0,
           "median": 0,
-          "max": 1
+          "max": 2
         },
-        "withTimestamp": 38,
-        "withSymbol": 38,
+        "withTimestamp": 118,
+        "withSymbol": 118,
         "bySymbol": {
-          "NVDA": 38
+          "NVDA": 118
         },
         "consecutive": true
       },
       "candle": {
         "symbol": "NVDA",
-        "bucket": "2026-12-09T10:20",
-        "ticksInBucket": 1,
+        "bucket": "2026-12-14T10:04",
+        "ticksInBucket": 73,
         "perSymbol": {
           "NVDA": {
-            "bars": 3,
-            "ticksInLastBar": 1,
-            "maxTicksInAnyBar": 23,
-            "rangeRelative": 0
+            "bars": 2,
+            "ticksInLastBar": 73,
+            "maxTicksInAnyBar": 73,
+            "rangeRelative": 0.002537
           }
         },
-        "maxTicksInAnyBucket": 23,
-        "barsFormed": 3,
+        "maxTicksInAnyBucket": 73,
+        "barsFormed": 2,
         "hasOpen": true,
         "hasHigh": true,
         "hasLow": true,
         "hasClose": true,
         "hasTimestamp": true,
-        "rangeRelative": 0,
-        "closeMovedFromOpen": 0,
+        "rangeRelative": 0.002537,
+        "closeMovedFromOpen": 0.002069,
         "origin": "REALTIME_DEVELOPING",
         "confirmed": false,
         "priceTypes": {
-          "UNSPECIFIED": 38
+          "UNSPECIFIED": 118
         },
         "messageForms": {
-          "iexNoTypeField": 38
+          "iexNoTypeField": 118
         },
         "priceTypeVerified": false,
         "mergeStats": {
-          "ticks": 38,
-          "accepted": 3,
+          "ticks": 118,
+          "accepted": 2,
           "rejectedFuture": 0,
           "rejectedConfirmed": 0,
           "rejectedMalformed": 0
@@ -316,12 +317,10 @@
           "highProbes": 8,
           "lowProbes": 8
         },
-        "matchCountsByField": {
-          "tngoLastMatches": 5
-        },
+        "matchCountsByField": {},
         "withinBidAskOf": 0,
         "withinBidAsk": 0,
-        "medianStreamPriceAgeMs": 1455,
+        "medianStreamPriceAgeMs": 668,
         "error": null,
         "note": "Verglichen wird auf exakte Gleichheit zwischen dem letzten Stromkurs und den Feldern der REST-Kursabfrage. Kein Wert wird aufgezeichnet."
       }
@@ -340,7 +339,7 @@
       "sessionPhaseChanged": false,
       "connection": {
         "opened": true,
-        "openedAfterMs": 68,
+        "openedAfterMs": 184,
         "subscriptionAck": {
           "messageType": "E",
           "code": 400,
@@ -432,7 +431,7 @@
       "sessionPhaseChanged": false,
       "connection": {
         "opened": true,
-        "openedAfterMs": 70,
+        "openedAfterMs": 200,
         "subscriptionAck": {
           "messageType": "E",
           "code": 400,
@@ -525,17 +524,17 @@
       "sessionPhaseChanged": false,
       "connection": {
         "opened": true,
-        "openedAfterMs": 69,
+        "openedAfterMs": 196,
         "subscriptionAck": {
           "messageType": "H",
           "code": 200,
           "message": "HeartBeat",
           "hasSubscriptionId": false
         },
-        "messages": 117,
+        "messages": 139,
         "adminMessages": 3,
         "messageTypes": {
-          "noTypeField": 114
+          "noTypeField": 136
         },
         "messageShape": [
           {
@@ -566,7 +565,7 @@
             ]
           }
         ],
-        "unparsedPriceMessages": 114,
+        "unparsedPriceMessages": 136,
         "tradeMessages": 0,
         "quoteMessages": 0,
         "rejectedSubscription": null,
@@ -574,72 +573,72 @@
         "closeCode": null,
         "closeReason": null,
         "subscriptionForm": "tickers",
-        "payloadBytes": 11339,
-        "payloadBytesPerSecond": 126,
+        "payloadBytes": 13484,
+        "payloadBytesPerSecond": 150,
         "stableForFullDuration": true
       },
       "events": {
-        "count": 114,
-        "firstAfterMs": 479,
-        "lastAfterMs": 88773,
-        "perSecond": 1.29,
+        "count": 136,
+        "firstAfterMs": 1532,
+        "lastAfterMs": 89946,
+        "perSecond": 1.54,
         "gapMs": {
-          "min": 0,
-          "median": 684,
-          "p90": 1506,
-          "max": 2832
+          "min": 2,
+          "median": 595,
+          "p90": 1110,
+          "max": 2508
         },
         "providerLagSeconds": {
           "min": 0,
           "median": 0,
           "max": 1
         },
-        "withTimestamp": 114,
-        "withSymbol": 114,
+        "withTimestamp": 136,
+        "withSymbol": 136,
         "bySymbol": {
-          "MSFT": 51,
-          "AAPL": 63
+          "AAPL": 93,
+          "MSFT": 43
         },
         "consecutive": true
       },
       "candle": {
         "symbol": "AAPL",
-        "bucket": "2026-12-09T10:21",
-        "ticksInBucket": 30,
+        "bucket": "2026-12-14T10:06",
+        "ticksInBucket": 40,
         "perSymbol": {
-          "MSFT": {
-            "bars": 2,
-            "ticksInLastBar": 23,
-            "maxTicksInAnyBar": 28,
-            "rangeRelative": 0.000866
-          },
           "AAPL": {
             "bars": 2,
-            "ticksInLastBar": 30,
-            "maxTicksInAnyBar": 33,
-            "rangeRelative": 0.000667
+            "ticksInLastBar": 40,
+            "maxTicksInAnyBar": 53,
+            "rangeRelative": 0.000781
+          },
+          "MSFT": {
+            "bars": 2,
+            "ticksInLastBar": 17,
+            "maxTicksInAnyBar": 26,
+            "rangeRelative": 0.000989
           }
         },
-        "maxTicksInAnyBucket": 33,
+        "maxTicksInAnyBucket": 53,
         "barsFormed": 2,
         "hasOpen": true,
         "hasHigh": true,
         "hasLow": true,
         "hasClose": true,
         "hasTimestamp": true,
-        "rangeRelative": 0.000667,
-        "closeMovedFromOpen": -0.000213,
+        "rangeRelative": 0.000781,
+        "closeMovedFromOpen": -0.000663,
         "origin": "REALTIME_DEVELOPING",
         "confirmed": false,
         "priceTypes": {
-          "UNSPECIFIED": 114
+          "UNSPECIFIED": 136
         },
         "messageForms": {
-          "iexNoTypeField": 114
+          "iexNoTypeField": 136
         },
         "priceTypeVerified": false,
         "mergeStats": {
-          "ticks": 63,
+          "ticks": 93,
           "accepted": 2,
           "rejectedFuture": 0,
           "rejectedConfirmed": 0,
@@ -658,12 +657,13 @@
           "lowProbes": 16
         },
         "matchCountsByField": {
-          "tngoLastMatches": 9,
-          "midMatches": 6
+          "tngoLastMatches": 6,
+          "midMatches": 3,
+          "prevCloseMatches": 1
         },
         "withinBidAskOf": 0,
         "withinBidAsk": 0,
-        "medianStreamPriceAgeMs": 972,
+        "medianStreamPriceAgeMs": 781,
         "error": null,
         "note": "Verglichen wird auf exakte Gleichheit zwischen dem letzten Stromkurs und den Feldern der REST-Kursabfrage. Kein Wert wird aufgezeichnet."
       }

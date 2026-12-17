@@ -16,6 +16,14 @@ test('Ueberlauf, Navigation und Kapitel-Links werden erst abgewartet, dann unver
  assert.match(src, /await chapterSettled\(page\);assert\.equal\(await page\.locator\('vu-navigation'\)\.count\(\),1\);assert\(await chapter\.locator\('a'\)\.count\(\)>0\)/);
 });
 
+/* Zehnte Abschaltung 14.12.2026 (Pages-Lauf 49245367568): die Aktienanalyse zeigt das Kapitel schon im Laden; TSLA zaehlte
+   2 von 3 Datenpfaden, der dritte war noch unterwegs. Gezaehlt und geprueft wird erst nach chapterSettled. */
+test('Datenpfade und Kapiteltext werden erst nach dem fertigen Kapitel geprueft', () => {
+ const loop = src.slice(src.indexOf("{waitUntil:'domcontentloaded'});await showChapter(page);"), src.indexOf('assertConsumerResponses(responses,ticker)'));
+ assert.match(loop, /^\{waitUntil:'domcontentloaded'\}\);await showChapter\(page\);[\s\S]*await chapterSettled\(page\);\n  const chapter=/);
+ assert.ok(loop.indexOf('await chapterSettled(page)') < loop.indexOf("includes('derzeit nicht verfügbar')"));
+});
+
 /* Achte Abschaltung 09.12.2026 (Pages-Lauf 48302748119): Kapitel nach showChapter neu eingehaengt, noch im Laden, 5 s zu kurz.
    chapterSettled wird aus dem Quelltext geladen und mit einer Fake-Seite ausgefuehrt (kein Browser). */
 function loadChapterSettled(showChapter) {

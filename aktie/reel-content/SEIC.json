@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "SEIC",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Die Technik im Hintergrund von Banken, Fonds und *Vermögensberatern*.",
   "satz": "SEI liefert Software, Verwaltung und Anlageprodukte für Banken, Fondsgesellschaften, Berater und Pensionskassen und betreut rund 2 Billionen $.",
@@ -30,7 +30,7 @@
   },
   "staerken": [
     { "icon": "globe", "titel": "Riesige Kundenvermögen", "kurz": "Rund 2 Billionen $ betreut.", "text": "Ende September 2026 verwaltete SEI 606,4 Mrd. $ und betreute weitere 1.410,6 Mrd. $ Kundenvermögen in der Verwaltung." },
-    { "icon": "lock", "titel": "Schwer zu wechseln", "kurz": "Tief in Abläufe der Kunden eingebaut.", "text": "Banken und Fonds lassen Buchhaltung und Abwicklung über SEI laufen. Ein Wechsel des Anbieters ist aufwendig und riskant." },
+    { "icon": "lock", "titel": "Lange Verträge", "kurz": "Outsourcing meist 3 bis 7 Jahre.", "text": "Fondsverwalter binden sich laut Bericht meist für 3 bis 5, Privatbanken für 5 bis 7 Jahre. Viele Verträge lassen aber eine Kündigung mit kurzer Frist zu." },
     { "icon": "up", "titel": "Wachsender Gewinn", "kurz": "Operativer Gewinn plus 26 % (9 Monate).", "text": "2025 stieg der Umsatz um 8 % auf 2.297 Mio. $. In den ersten neun Monaten 2026 wuchs er um 14 % auf 1.926 Mio. $, der operative Gewinn um 26 % auf 585 Mio. $." }
   ],
   "risiken": [
@@ -48,6 +48,32 @@
     { "titel": "SEI Reports Fourth-Quarter 2025 Financial Results (Pressemitteilung)", "url": "https://ir.seic.com/press-releases/detail/1020/sei-reports-fourth-quarter-2025-financial-results", "abgerufen": "2026-12-06" },
     { "titel": "SEI Reports Fourth-Quarter 2025 Financial Results (Finviz)", "url": "https://finviz.com/news/290693/sei-reports-fourth-quarter-2025-financial-results", "abgerufen": "2026-12-06" },
     { "titel": "SEI Investments: Form 10-Q für das dritte Quartal 2026", "url": "https://www.sec.gov/Archives/edgar/data/350894/000035089426000058/seic-20260930.htm", "abgerufen": "2026-12-09" },
-    { "titel": "SEI: Ergebnisse drittes Quartal 2026 (Form 8-K vom 21.10.2026, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/350894/000035089426000051/seic-earningsreleaseex9911.htm", "abgerufen": "2026-12-09" }
+    { "titel": "SEI: Ergebnisse drittes Quartal 2026 (Form 8-K vom 21.10.2026, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/350894/000035089426000051/seic-earningsreleaseex9911.htm", "abgerufen": "2026-12-09" },
+    {"titel": "SEI Investments: Jahresbericht 2025 (Form 10-K, Item 1 Business, Competition)", "url": "https://www.sec.gov/Archives/edgar/data/350894/000035089426000013/seic-20251231.htm", "abgerufen": "2026-12-13"},
+    {"titel": "SEC EDGAR: XBRL-Unternehmensdaten SEI Investments (Umsatz, operatives Ergebnis 2018 bis 2025)", "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000350894.json", "abgerufen": "2026-12-13"},
+    {"titel": "SEI Investments: Form 8-K vom 07.12.2026 (Item 5.02, Abgang Michael Lane)", "url": "https://www.sec.gov/Archives/edgar/data/350894/000035089426000061/seic-20261207.htm", "abgerufen": "2026-12-13"}
+  ],
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Banken, Fondsverwalter, Berater und Pensionskassen; darunter 8 der 20 größten US-Banken." },
+      { "icon": "code", "titel": "Wofür", "text": "Software, Abwicklung und Anlageprodukte: 57 % des Umsatzes 2025 kamen aus Technik und Outsourcing." },
+      { "icon": "loop", "titel": "Wie das Geld fließt", "text": "Laufende Gebühren: rund 80 % des Umsatzes im 3. Quartal 2026; Verträge laufen oft 3 bis 7 Jahre." }
+    ],
+    "beleg": [4, 3]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["wechselkosten"],
+    "satz": "Banken und Fonds geben Buchhaltung und Abwicklung für Jahre aus der Hand: Verträge laufen oft 3 bis 7 Jahre; die operative Marge lag 2018 bis 2025 stets bei 22 bis 29 %.",
+    "vergleich": [
+      { "name": "SS&C", "text": "Im Bericht als Wettbewerber bei Fondsverwaltern genannt, neben State Street und BNY Mellon." },
+      { "name": "FIS", "text": "Im Bericht als Wettbewerber bei Privatbanken genannt, neben Avaloq und FNZ." },
+      { "name": "Envestnet", "text": "Im Bericht als Plattform-Wettbewerber für Anlageberater genannt, ebenso Orion." }
+    ],
+    "beleg": [4, 5, 3]
+  },
+  "zuletzt": [
+    { "datum": "2026-12-07", "art": "chefwechsel", "text": "SEI trennt sich von Michael Lane, Leiter Global Asset Management; laut Mitteilung hat das nichts mit der Geschäftslage zu tun.", "beleg": [6] },
+    { "datum": "2026-10-21", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 662,0 Mio. $; die Neuabschlüsse (sales events) lagen bei 46,8 Mio. $, dem zweithöchsten Quartalswert.", "beleg": [3] }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "SMCI",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "39 Milliarden Dollar Umsatz, und nur rund *elf* Prozent bleiben hängen.",
   "satz": "Super Micro baut Server und ganze Serverschränke für Rechenzentren, vor allem für KI. Seit Oktober 2026 ist Mark Long Finanzchef.",
@@ -33,11 +33,46 @@
     "richtig": 1,
     "text": "Super Micro baut Server und komplette Schränke. Die Chips darin stammen von Zulieferern."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Rechenzentren, Cloud-Firmen und Händler: über 1.000 Kunden in über 100 Ländern." },
+      { "icon": "chip", "titel": "Wofür", "text": "Server und ganze Serverschränke aus Bausteinen, bestückt mit Chips von Nvidia, AMD und Intel." },
+      { "icon": "wallet", "titel": "Wie das Geld fließt", "text": "Einmal bei Lieferung; Dienste und Software brachten 538 von 39.063 Mio. $ Umsatz 2026." }
+    ],
+    "beleg": [5, 0]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Abnehmer vergleichen Anbieter wie Dell, HPE, Lenovo und Foxconn; Super Micro verdiente 2026 nur 10,8 % Bruttomarge auf 39,1 Mrd. $ Umsatz.",
+    "worauf": [
+      { "icon": "truck", "titel": "Ein Zulieferer", "text": "Ein Lieferant stand für 63,1 % der Einkäufe im Geschäftsjahr 2026; Chips und Speicher waren knapp." },
+      { "icon": "users", "titel": "Ein Großkunde", "text": "Im Quartal Juli bis September 2026 kamen 44,0 % des Umsatzes von einem einzigen Kunden." },
+      { "icon": "pct", "titel": "Dünne Marge", "text": "Bruttomarge 10,8 % (Vorjahr 11,1 %); Gegner sind Dell, HPE, Lenovo, Cisco sowie Foxconn, Quanta, Wiwynn." }
+    ],
+    "beleg": [5, 0, 3]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-10-14",
+      "art": "chefwechsel",
+      "text": "Mark Long wird Finanzchef, David Weigand scheidet aus; Long war zuvor Finanzchef von Western Digital.",
+      "beleg": [4]
+    },
+    {
+      "datum": "2026-06-15",
+      "art": "sonstiges",
+      "text": "Super Micro schließt die Ausgabe von 75 Mio. Hinterlegungsscheinen auf Pflichtwandel-Vorzugsaktien (7,00 %) ab.",
+      "beleg": [6]
+    }
+  ],
   "belege": [
     { "titel": "Supermicro: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Anlage zum Form 8-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/0001375365/000137536526000021/exhibit991_20260630.htm", "abgerufen": "2026-12-06" },
     { "titel": "Supermicro Announces Fourth Quarter and Full Fiscal Year 2026 Financial Results (Investor Relations)", "url": "https://ir.supermicro.com/news/news-details/2026/Supermicro-Announces-Fourth-Quarter-and-Full-Fiscal-Year-2026-Financial-Results/default.aspx", "abgerufen": "2026-12-06" },
     { "titel": "Supermicro Announces First Quarter of Fiscal Year 2027 Financial Results (SEC, 8-K, Pressemitteilung, 03.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1375365/000137536526000026/exhibit991_20260930.htm", "abgerufen": "2026-12-09" },
     { "titel": "Super Micro Computer: Quartalsbericht 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1375365/000137536526000027/smci-20260930.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Super Micro Computer: neuer Finanzchef Mark Long (SEC, 8-K, 14.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1375365/000137536526000024/smci-20261014.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Super Micro Computer: neuer Finanzchef Mark Long (SEC, 8-K, 14.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1375365/000137536526000024/smci-20261014.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Super Micro Computer: Jahresbericht Form 10-K für das Geschäftsjahr 2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1375365/000137536526000022/smci-20260630.htm", "abgerufen": "2026-12-13" },
+    { "titel": "Super Micro Computer: 8-K vom 15.06.2026 (Pflichtwandel-Vorzugsaktien, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1375365/000119312526270430/d151436d8k.htm", "abgerufen": "2026-12-13" }
   ]
 }

@@ -854,26 +854,46 @@ ${(i.payload.imageUrls || [i.payload.imageUrl]).map((u, n) =>
  */
 async function handlePublishDecision(candidateId, request, env, options) {
   const formular = await ausFormular(request);
+  const r = await freigebenUndSenden(candidateId, formular.fingerprint, env,
+    { publish: options.publish, decidedBy: "owner" });
+  return r.entscheidung ? entscheidungsSeite(r.entscheidung) : betriebsSeite(r.zustand, candidateId);
+}
+
+/**
+ * Der Kern von "Freigeben": Entscheidung eintragen, dann ueber den EINEN
+ * Veroeffentlichungspfad senden. Zwei Eingaenge rufen ihn: der Knopf im Approval
+ * Center (Sitzungscookie) und /social/story/approve (Admin-Schluessel; der Owner
+ * hat im Claude-Chat freigegeben). Beide muessen den Abdruck nennen, den der
+ * Owner gesehen hat - sonst STALE_CANDIDATE und nichts wird gesendet.
+ *
+ * Rueckgabe: { entscheidung } wenn eine Entscheidung steht (neu oder schon da),
+ * sonst { zustand } mit einem Betriebszustand.
+ */
+export async function freigebenUndSenden(candidateId, fingerprint, env, options = {}) {
+  const decidedBy = options.decidedBy || "owner";
   const schlange = env.VU_SOCIAL_KV ? await readQueue(env) : null;
 
   const schon = await readDecision(env, candidateId);
   /* REEL IN VERARBEITUNG: die Freigabe steht, nur der Versand wartet auf Instagram. Genau
      dann - und nur dann - setzt ein weiterer Druck fort. Der Worker verlangt dafuer
      denselben Abdruck und denselben Container; ein zweites Reel kann daraus nicht entstehen. */
-  const fortsetzen = reelOffen(schon) && formular.fingerprint && formular.fingerprint === schon.contentHash;
+  const fortsetzen = reelOffen(schon) && fingerprint && fingerprint === schon.contentHash;
   if (schon && !fortsetzen) {
     /* §9: der zweite Druck erzeugt keinen zweiten Beitrag. Er zeigt,
        was beim ersten herauskam. */
-    return entscheidungsSeite(schon);
+    return { entscheidung: schon, schonEntschieden: true };
   }
 
-  const befund = await pruefeFreigabe(schlange, candidateId, formular.fingerprint);
-  if (!befund.ok) return betriebsSeite(befund.zustand, candidateId);
+  const befund = await pruefeFreigabe(schlange, candidateId, fingerprint);
+  if (!befund.ok) return { zustand: befund.zustand };
+  if (options.nurArt && befund.eintrag.payload.kind !== options.nurArt) {
+    return { zustand: "NOT_PUBLISHABLE" };
+  }
 
   /* Ohne Veroeffentlichungspfad wird nicht veroeffentlicht - und
      ausdruecklich nichts Eigenes gebaut. */
   if (typeof options.publish !== "function") {
-    return betriebsSeite("NOT_PUBLISHABLE", candidateId);
+    return { zustand: "NOT_PUBLISHABLE" };
   }
 
   const i = befund.eintrag;
@@ -885,12 +905,12 @@ async function handlePublishDecision(candidateId, request, env, options) {
       contentHash: i.contentHash,
       decision: "APPROVED",
       decidedAt: jetzt,
-      decidedBy: "owner"
+      decidedBy
     });
     if (!eingetragen.ok && eingetragen.reason === "alreadyDecided") {
-      return entscheidungsSeite(eingetragen.decision);
+      return { entscheidung: eingetragen.decision, schonEntschieden: true };
     }
-    if (!eingetragen.ok) return betriebsSeite("NOT_PUBLISHABLE", candidateId);
+    if (!eingetragen.ok) return { zustand: "NOT_PUBLISHABLE" };
   }
 
   /* ---------------------------------------------------------------
@@ -923,7 +943,7 @@ async function handlePublishDecision(candidateId, request, env, options) {
     assetDimensions: (i.asset && i.asset.dimensions) || null,
     approval: {
       candidateId,
-      approvedBy: "owner",
+      approvedBy: decidedBy,
       approvedAt: jetzt,
       contentHash: i.contentHash
     }
@@ -940,19 +960,19 @@ async function handlePublishDecision(candidateId, request, env, options) {
       publishedAt: ergebnis.timestamp || new Date().toISOString(),
       lastError: null
     });
-    return entscheidungsSeite(fertig || {
+    return { entscheidung: fertig || {
       candidateId, decision: "APPROVED", published: true,
       mediaId: ergebnis.mediaId, permalink: ergebnis.permalink
-    });
+    } };
   }
 
   const zustand = zustandAus(ergebnis);
   await settleDecision(env, candidateId, { published: false, lastError: zustand });
   if (zustand === "REEL_PROCESSING") {
-    return entscheidungsSeite({ candidateId, decision: "APPROVED", published: false,
-      lastError: zustand, contentHash: i.contentHash });
+    return { entscheidung: { candidateId, decision: "APPROVED", published: false,
+      lastError: zustand, contentHash: i.contentHash } };
   }
-  return betriebsSeite(zustand, candidateId);
+  return { zustand };
 }
 
 /* ------------------------------------------------------------------ */

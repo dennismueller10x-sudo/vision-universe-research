@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-07T06:07:59+00:00",
+  "generated_at_utc": "2026-12-14T06:08:48+00:00",
   "versions": {
     "normalization_schema": "1.0.0",
-    "normalization_logic": "1.19.0",
-    "formula": "1.5.2",
+    "normalization_logic": "1.20.0",
+    "formula": "1.6.0",
     "provider_adapter": "sec-edgar-1.0.0",
     "quality_rules": "1.1.0",
     "metric_registry": {
       "schema_version": 1,
-      "mapping_version": "1.10.0"
+      "mapping_version": "1.12.0"
     }
   },
   "note": "Bilanz EINES Ingest-Laufs. Ein wiederaufgenommener Lauf zaehlt nur, was er selbst geholt hat - uebersprungene Emittenten aus dem Zwischenspeicher erzeugen keine Anfrage.",
@@ -28,7 +28,7 @@
   "requests": {
     "SEC_BULK_REQUESTS": 0,
     "SEC_INDIVIDUAL_REQUESTS": 5,
-    "CACHE_HITS": 84,
+    "CACHE_HITS": 85,
     "RETRIES": 0
   },
   "failures": {

@@ -81,6 +81,13 @@
    "instrumentType": "ETF",
    "evidence": "Boersenverzeichnis (NASDAQ_TRADER_SYMBOL_DIRECTORY, Stand 05.11.2026): \"WTIB|USCF Oil Plus Bitcoin Strategy Fund\", NYSE ARCA, ETF = Y; angewendet im Eignungslauf vom 06.11.2026 (Commit 1af989e, DIRECTORY_NAME:ETF, ETF/EXCLUDED). Ab dem Lauf vom 11.11.2026 (Commit d8b890f) fehlte die Verzeichniszeile, und der Stamm fuehrte WTIB ohne Namen als EQUITY_COMMON/ELIGIBLE.",
    "approval": "Register-Regel vom 19.11.2026: belegtes Nicht-Aktien-Papier bleibt EXCLUDED, wenn das Verzeichnis die Zeile nicht mehr fuehrt (Beleg genuegt, s. evidence)"
+  },
+  {
+   "securityId": "ref_WHFCL",
+   "ticker": "WHFCL",
+   "instrumentType": "DEBT",
+   "evidence": "SEC Form 8-K 0001104659-26-107736 vom 15.09.2026 (WhiteHorse Finance, Inc., CIK 0001552198), Deckblatt, Abschnitt 12(b): \"7.875% Notes due 2028 | WHFCL | The Nasdaq Stock Market LLC (Nasdaq Global Select Market)\" neben der Stammaktie WHF. Das Boersenverzeichnis fuehrt keine Zeile mit Wertpapierbezeichnung, der Stamm kennt nur den Emittentennamen \"WhiteHorse Finance Inc\" und stufte WHFCL am 12.12.2026 als EQUITY_COMMON/ELIGIBLE ein (Abgleich in c4b60614e2); seit dem Eignungslauf vom 15.12.2026 (1584ec5959) DEBT ueber SECURITY_MASTER_REJUDGED+LISTING_ABSENT, ohne Namens- oder Registerbeleg.",
+   "approval": "Register-Regel vom 19.11.2026 (belegtes Nicht-Aktien-Papier bleibt EXCLUDED); Steuerung 16.12.2026"
   }
  ]
 }

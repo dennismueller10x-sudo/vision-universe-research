@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "APD",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "13 Milliarden Dollar Umsatz mit etwas, das man nicht sieht: *Gase*.",
   "satz": "Ein Hersteller von Industriegasen wie Sauerstoff, Stickstoff, Wasserstoff und Helium, oft direkt neben der Fabrik des Kunden.",
@@ -44,9 +44,32 @@
     "richtig": 0,
     "text": "Air Products liefert Gase wie Sauerstoff, Stickstoff, Wasserstoff und Helium an Fabriken."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "factory", "titel": "Wer zahlt", "text": "Industrie, Energie, Chemie, Elektronik; kein Kunde über 10 % des Umsatzes." },
+      { "icon": "flask", "titel": "Wofür", "text": "Sauerstoff, Stickstoff, Wasserstoff und Helium, geliefert per Leitung, Tank oder Flasche." },
+      { "icon": "clock", "titel": "Wie das Geld fließt", "text": "Oft 15 bis 20 Jahre Vertrag mit festen Monatsgebühren oder Mindestabnahme; kleinere kürzer." }
+    ],
+    "beleg": [1]
+  },
+  "burggraben": {
+    "fall": "klar",
+    "arten": ["wechselkosten"],
+    "satz": "Die Gasanlage steht oft am Werk des Kunden, der Vertrag läuft 15 bis 20 Jahre: Ein Wechsel ist aufwendig. So entsteht rund die Hälfte des Umsatzes.",
+    "vergleich": [
+      { "name": "Linde", "text": "Im Jahresbericht als Wettbewerber genannt; Umsatz 2025: 34,0 Mrd. $ bei 29,8 % bereinigter operativer Marge." },
+      { "name": "Air Liquide", "text": "Im Jahresbericht neben Linde und Messer als globaler Gasanbieter und Wettbewerber genannt." }
+    ],
+    "beleg": [1, 0, 3]
+  },
+  "zuletzt": [
+    { "datum": "2026-12-04", "art": "chefwechsel", "text": "Finanzchefin Melissa Schaeffer scheidet Ende 2026 aus; Benjamin Hussa übernimmt am 1. Januar 2027.", "beleg": [2] },
+    { "datum": "2026-11-05", "art": "ergebnis", "text": "Geschäftsjahr 2026 (bis 30.09.): Umsatz 12,99 Mrd. $, bereinigte operative Marge 24,4 % nach 23,7 %.", "beleg": [0] }
+  ],
   "belege": [
     { "titel": "Air Products: Ergebnisse Geschäftsjahr 2026 und viertes Quartal (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/0000002969/000000296926000043/exhibit99130sep26.htm", "abgerufen": "2026-12-09" },
     { "titel": "Air Products: Jahresbericht Geschäftsjahr bis 30.09.2026 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/2969/000000296926000050/apd-20260930.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Air Products: Wechsel der Finanzchefin zum 01.01.2027 (Form 8-K, 04.12.2026)", "url": "https://www.sec.gov/Archives/edgar/data/2969/000119312526487753/d200108d8k.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Air Products: Wechsel der Finanzchefin zum 01.01.2027 (Form 8-K, 04.12.2026)", "url": "https://www.sec.gov/Archives/edgar/data/2969/000119312526487753/d200108d8k.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Linde Reports Full-Year and Fourth-Quarter 2025 Results (Business Wire, 05.02.2026)", "url": "https://markets.financialcontent.com/bpas/article/bizwire-2026-2-5-linde-reports-full-year-and-fourth-quarter-2025-results", "abgerufen": "2026-12-13" }
   ]
 }

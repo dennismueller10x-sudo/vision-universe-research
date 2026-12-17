@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "ILMN",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-27",
   "hook": "Das Gerät ist nur der Anfang: *74* % bringt das Verbrauchsmaterial.",
   "satz": "Illumina baut Geräte, die Erbgut (DNA) auslesen, und verdient vor allem an den Chemikalien und Trägern, die jede Analyse verbraucht. 2026 kam SomaLogic dazu.",
@@ -19,12 +19,7 @@
       { "name": "Geräte", "icon": "gear", "anteil": 11, "text": "Die Sequenziergeräte selbst, vom Tischgerät bis zur großen Anlage. 482 Mio. $." }
     ]
   },
-  "schaetzfrage": {
-    "frage": "Wie viel Prozent vom Umsatz stammen aus Lieferungen außerhalb der USA?",
-    "antwort": 48,
-    "einheit": "%",
-    "text": "2025 gingen 48 % des Umsatzes in Länder außerhalb der USA, genauso viel wie 2024 und 2023."
-  },
+  "schaetzfrage": { "frage": "Wie viel Prozent vom Umsatz stammen aus Lieferungen außerhalb der USA?", "antwort": 48, "einheit": "%", "text": "2025 gingen 48 % des Umsatzes in Länder außerhalb der USA, genauso viel wie 2024 und 2023." },
   "staerken": [
     { "icon": "loop", "titel": "Wiederkehrendes Geschäft", "kurz": "Jede Analyse braucht Material.", "text": "Wer ein Gerät von Illumina nutzt, braucht für jeden Lauf neues Material. Verbrauchsmaterial und Service brachten 2025 zusammen 89 % des Umsatzes." },
     { "icon": "pct", "titel": "Hohe Bruttomarge", "kurz": "66,1 % im Jahr 2025.", "text": "Von 4.343 Mio. $ Umsatz blieben 2025 nach Herstellungskosten 2.870 Mio. $. Der operative Gewinn lag bei 807 Mio. $." },
@@ -41,12 +36,86 @@
     "richtig": 0,
     "text": "Verbrauchsmaterial brachte 2025 rund 3.227 Mio. $, Geräte nur 482 Mio. $."
   },
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "users",
+        "titel": "Wer zahlt",
+        "text": "Labore und Forschungseinrichtungen, die Erbgut auslesen."
+      },
+      {
+        "icon": "flask",
+        "titel": "Wofür",
+        "text": "Geräte zum Auslesen von Erbgut und das Material (Reagenzien, Chips), das jeder Lauf verbraucht."
+      },
+      {
+        "icon": "loop",
+        "titel": "Wie das Geld fließt",
+        "text": "2025: 74 % Verbrauchsmaterial je Lauf, 11 % Geräte, 15 % Service und Sonstiges."
+      }
+    ],
+    "beleg": [
+      0
+    ]
+  },
+  "burggraben": {
+    "fall": "klar",
+    "arten": [
+      "wechselkosten"
+    ],
+    "satz": "Wer ein Illumina-Gerät nutzt, braucht dessen Material: Verbrauchsmaterial 74 % des Umsatzes 2025, 68 % 2023; laut STAT rund 80 % Marktanteil (Schätzung 2024).",
+    "vergleich": [
+      {
+        "name": "Element Biosciences",
+        "text": "Mittelgroßes Gerät Aviti für 289.000 $, Illuminas NextSeq 2000 kostet 335.000 $; 2024 rund 150 Geräte im Einsatz."
+      },
+      {
+        "name": "Ultima Genomics",
+        "text": "UG 100 für 1,5 Mio. $; Reagenzien laut STAT rund 100 $ je Genom bei 33-facher Abdeckung (Januar 2024)."
+      }
+    ],
+    "beleg": [
+      0,
+      6,
+      7
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-10-29",
+      "art": "ergebnis",
+      "text": "Illumina meldet für das dritte Quartal 2026 einen Umsatz von 1,13 Mrd. $ (plus 4,2 %), ohne Zollrückerstattungen plus 7,6 %.",
+      "beleg": [
+        3
+      ]
+    },
+    {
+      "datum": "2026-10-08",
+      "art": "sonstiges",
+      "text": "Illumina richtet ein Commercial-Paper-Programm über bis zu 1 Mrd. $ ein; bisher sind keine Papiere ausstehend.",
+      "beleg": [
+        9
+      ]
+    },
+    {
+      "datum": "2026-08-13",
+      "art": "sonstiges",
+      "text": "Illumina schließt eine neue Kreditlinie über 1 Mrd. $ bis 2031 ab und beendet die Linie von Januar 2023.",
+      "beleg": [
+        8
+      ]
+    }
+  ],
   "belege": [
     { "titel": "Illumina: Form 10-K für das Geschäftsjahr 2025 (Umsatz nach Art und Region, China)", "url": "https://www.sec.gov/Archives/edgar/data/1110803/000111080326000024/ilmn-20251228.htm", "abgerufen": "2026-12-06" },
     { "titel": "Illumina: Ergebnisse viertes Quartal und Geschäftsjahr 2025 (Pressemitteilung)", "url": "https://investor.illumina.com/news/press-release-details/2026/Illumina-Reports-Financial-Results-for-Fourth-Quarter-and-Fiscal-Year-2025/default.aspx", "abgerufen": "2026-12-06" },
     { "titel": "Illumina: Quartalsbericht Form 10-Q zum 27.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1110803/000111080326000207/ilmn-20260927.htm", "abgerufen": "2026-12-09" },
     { "titel": "Illumina: Ergebnisse drittes Quartal 2026 (Pressemitteilung, Form 8-K, 29.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1110803/000111080326000202/q326earningsrelease.htm", "abgerufen": "2026-12-09" },
     { "titel": "Illumina: neue Anleihe über 300 Mio. $ bis 2029 (Form 8-K, 17.08.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1110803/000119312526354010/d51146d8k.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Illumina: Aktienrückkaufprogramm über 1,5 Mrd. $ (Form 8-K, 30.04.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1110803/000111080326000087/ilmn-20260430.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Illumina: Aktienrückkaufprogramm über 1,5 Mrd. $ (Form 8-K, 30.04.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1110803/000111080326000087/ilmn-20260430.htm", "abgerufen": "2026-12-09" },
+    { "titel": "STAT: Element Biosciences will Illumina mit dem Aviti-Sequenzierer herausfordern (14.05.2024)", "url": "https://www.statnews.com/2024/05/14/element-biosciences-ceo-molly-he-aviti-sequencer-illumina-rival/", "abgerufen": "2026-12-13" },
+    { "titel": "STAT: Ultima Genomics bringt Sequenzierer für das 100-Dollar-Genom (30.01.2024)", "url": "https://www.statnews.com/2024/01/30/ultima-genomics-dna-sequencing-100-dollars/", "abgerufen": "2026-12-13" },
+    { "titel": "Illumina: Form 8-K vom 13.08.2026 (neue Kreditlinie über 1 Mrd. $)", "url": "https://www.sec.gov/Archives/edgar/data/1110803/000095015726000888/form8-k.htm", "abgerufen": "2026-12-13" },
+    { "titel": "Illumina: Form 8-K vom 13.10.2026 (Commercial-Paper-Programm)", "url": "https://www.sec.gov/Archives/edgar/data/1110803/000111080326000195/ilmn-20261013.htm", "abgerufen": "2026-12-13" }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "LW",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "hook": "Ein Konzern mit 6,6 Mrd. $ Umsatz, der vor allem *Pommes* verkauft.",
   "satz": "Lamb Weston verarbeitet Kartoffeln zu tiefgekühlten Pommes und anderen Kartoffelprodukten für Restaurants und Supermärkte weltweit.",
   "karte": "Tiefkühl-Kartoffeln für die Welt",
@@ -26,7 +26,7 @@
   },
   "staerken": [
     { "icon": "up", "titel": "Mehr Menge verkauft", "kurz": "Absatz im Geschäftsjahr 2026 +7 %.", "text": "Lamb Weston verkaufte im Geschäftsjahr 2026 rund 7 % mehr Menge. Im ersten Quartal 2027 (bis 30.08.2026) stieg der Absatz in Nordamerika erneut um rund 7 %." },
-    { "icon": "food", "titel": "Starke Stellung in Nordamerika", "kurz": "Hohe Marge im Heimatmarkt.", "text": "Nordamerika brachte 1.142,3 Mio. $ bereinigtes Sparten-EBITDA bei 4.395,2 Mio. $ Umsatz, ein Plus von 3 % beim EBITDA." },
+    { "icon": "food", "titel": "Größte Sparte: Nordamerika", "kurz": "Nummer eins laut eigenem Bericht.", "text": "Lamb Weston nennt sich größten Anbieter in Nordamerika. Die Sparte brachte 1.142,3 Mio. $ bereinigtes Sparten-EBITDA bei 4.395,2 Mio. $ Umsatz, ein Plus von 3 %." },
     { "icon": "store", "titel": "Ketten und Handelsmarken", "kurz": "Fokus auf wachsende Kunden.", "text": "Das Unternehmen verlagert seinen Verkauf in Nordamerika zu schneller wachsenden Restaurantketten und Handelsmarken im Supermarkt." }
   ],
   "risiken": [
@@ -40,12 +40,35 @@
     "richtig": 1,
     "text": "Das Geschäftsjahr 2026 hatte 53 Wochen. Die Extrawoche brachte Nordamerika 86,4 Mio. $ Umsatz."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "store", "titel": "Wer zahlt", "text": "Restaurantketten, Händler und Supermärkte; McDonald's allein steht für rund 15 % des Umsatzes."},
+      {"icon": "food", "titel": "Wofür", "text": "Tiefgekühlte Pommes und Kartoffelprodukte aus 25 Werken, geliefert in über 100 Länder."},
+      {"icon": "truck", "titel": "Wie das Geld fließt", "text": "Verkauf je Lieferung aus Kühllagern; Kartoffeln von langjährigen Anbauern und Jahresverträgen."}
+    ],
+    "beleg": [1, 3]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Lamb Weston beliefert Ketten seit Jahren und nennt sich Nummer eins in Nordamerika: Dort lag das bereinigte Sparten-EBITDA 2026 bei 26 % des Umsatzes, im Ausland bei 5 %.",
+    "vergleich": [
+      {"name": "McCain Foods", "text": "Im Jahresbericht als Wettbewerber genannt."},
+      {"name": "J.R. Simplot", "text": "Im Jahresbericht als Wettbewerber genannt."}
+    ],
+    "beleg": [1, 0]
+  },
+  "zuletzt": [
+    {"datum": "2026-10-05", "art": "chefwechsel", "text": "Der Leiter des Auslandsgeschäfts tritt zurück und bleibt bis 31. Dezember 2026 im Amt.", "beleg": [5]},
+    {"datum": "2026-10-06", "art": "ergebnis", "text": "Lamb Weston meldet das erste Quartal des Geschäftsjahres 2027: Umsatz 1.670,3 Mio. $, Menge plus 2 %, Preis und Mix minus 2 %.", "beleg": [2, 3]}
+  ],
   "belege": [
     { "titel": "Lamb Weston: Ergebnisse Q4 und Geschäftsjahr 2026 (8-K, Anlage 99.1, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/0001679273/000167927326000024/a-lwx20260531xexx991fy26v2.htm", "abgerufen": "2026-12-06" },
     { "titel": "Lamb Weston: Form 10-K für das Geschäftsjahr 2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/0001679273/000167927326000026/lw-20260531.htm", "abgerufen": "2026-12-06" },
     { "titel": "Lamb Weston: Ergebnisse erstes Quartal Geschäftsjahr 2027 (8-K, Anlage 99.1, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1679273/000167927326000051/lw-20260830x8kxexx9911q27.htm", "abgerufen": "2026-12-09" },
     { "titel": "Lamb Weston: Quartalsbericht erstes Quartal Geschäftsjahr 2027 (Form 10-Q, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1679273/000167927326000052/lw-20260830.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Lamb Weston: Vergleich über 25 Mio. $ in Grundwasser-Klage in Oregon (8-K, 12.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1679273/000167927326000056/lw-20261111.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Lamb Weston: Vergleich über 25 Mio. $ in Grundwasser-Klage in Oregon (8-K, 12.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1679273/000167927326000056/lw-20261111.htm", "abgerufen": "2026-12-09" },
+    {"titel": "Lamb Weston: Form 8-K vom 05.10.2026 (Trennungsvereinbarung mit dem Leiter International, Item 5.02)", "url": "https://www.sec.gov/Archives/edgar/data/1679273/000167927326000053/lw-20261005.htm", "abgerufen": "2026-12-13"}
   ],
   "datenstand": "2026-08-30"
 }

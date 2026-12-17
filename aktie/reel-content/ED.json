@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "ED",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Diese Firma heizt Manhattan mit *Dampf* aus der Straße.",
   "satz": "Der Versorger von New York City: Strom für rund 3,8 Millionen Kunden, dazu Erdgas und das größte Dampfnetz der USA.",
@@ -46,9 +46,9 @@
   "staerken": [
     {
       "icon": "lock",
-      "titel": "Monopol in New York City",
-      "kurz": "Kein zweites Netz in der Stadt.",
-      "text": "Con Edison betreibt die Leitungen in einer der am dichtesten bebauten Städte der Welt. Ein zweites Netz daneben zu bauen ist praktisch ausgeschlossen. Die Tarife genehmigt die Aufsicht."
+      "titel": "Großes Netz in New York",
+      "kurz": "Über 3,6 Mio. Stromkunden.",
+      "text": "Con Edison versorgt in New York City und Westchester über 3,6 Mio. Strom- und 1,1 Mio. Gaskunden. Die Tarife genehmigt die Aufsicht, für Strom bei 9,4 % Eigenkapitalrendite."
     },
     {
       "icon": "scale",
@@ -93,6 +93,19 @@
     "richtig": 1,
     "text": "Das Dampfnetz in Manhattan ist das größte der USA und brachte 2025 rund 0,70 Mrd. $ Umsatz."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "home", "titel": "Wer zahlt", "text": "Haushalte und Firmen in New York City und Westchester: über 3,6 Mio. Strom- und 1,1 Mio. Gaskunden." },
+      { "icon": "bolt", "titel": "Wofür", "text": "Strom, Erdgas und Dampf über eigene Leitungen und Rohre; Dampf heizt Gebäude in Manhattan." },
+      { "icon": "scale", "titel": "Wie das Geld fließt", "text": "Tarife, die die Aufsicht genehmigt. Umsatz 2025: Strom 75 %, Gas 21 %, Dampf 4 %." }
+    ],
+    "beleg": [0, 6, 7]
+  },
+  "burggraben": { "fall": "nische", "arten": [], "satz": "Con Edison betreibt das Stromnetz für über 3,6 Mio. Kunden in und um New York City; die Aufsicht setzt die Tarife, für Strom mit 9,4 % Eigenkapitalrendite bis 2028.", "beleg": [6, 7] },
+  "zuletzt": [
+    { "datum": "2026-11-16", "art": "sonstiges", "text": "Con Edison vereinbart einen Terminverkauf von 6 Mio. neuen Aktien zu 119,81 $ je Aktie; die Abwicklung ist bis Ende 2027 vorgesehen.", "beleg": [5] },
+    { "datum": "2026-11-05", "art": "ergebnis", "text": "Con Edison meldet für das dritte Quartal 2026 einen Gewinn von 766 Mio. $, bereinigt 2,07 $ je Aktie.", "beleg": [3] }
+  ],
   "belege": [
     {
       "titel": "Con Edison Reports 2025 Earnings (Mitteilung vom 19.02.2026, Umsatz nach Strom, Gas, Dampf)",
@@ -123,6 +136,8 @@
       "titel": "Con Edison: Form 8-K vom 18.11.2026 (Terminverkauf von 6 Mio. Aktien)",
       "url": "https://www.sec.gov/Archives/edgar/data/1047862/000119312526467177/d182418d8k.htm",
       "abgerufen": "2026-12-09"
-    }
+    },
+    { "titel": "New York Public Service Commission: Strom- und Gastarife für Con Edison 2026 bis 2028 (Mitteilung vom 22.01.2026)", "url": "https://dps.ny.gov/news/psc-dramatically-reduces-con-edisons-rate-request-nearly-90-percent", "abgerufen": "2026-12-13" },
+    { "titel": "Con Edison: Unternehmensdaten (Kunden, Versorgungsgebiet, Dampfnetz)", "url": "https://coned.com/en/about-us/corporate-facts", "abgerufen": "2026-12-13" }
   ]
 }

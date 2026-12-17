@@ -1,10 +1,10 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "IP",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Der Kartonriese gibt sein Europa-Geschäft an die *Aktionäre* weiter.",
-  "satz": "International Paper stellt Wellpappe und Versandkartons her. Das Europa-Geschäft DS Smith sollte am 7. Dezember 2026 als eigene Firma abgespalten werden.",
+  "satz": "International Paper stellt Wellpappe und Versandkartons her. Das Europa-Geschäft DS Smith wurde am 7. Dezember 2026 als eigene Firma abgespalten.",
   "karte": "Versandkartons aus Wellpappe",
   "bausteine": [
     { "icon": "factory", "name": "Papierfabriken" },
@@ -41,12 +41,37 @@
     "richtig": 1,
     "text": "EMEA: 236 Mio. $ operativer Verlust. Nordamerika: 572 Mio. $ operatives Ergebnis."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Lebensmittel-, Agrar- und Industriefirmen; direkt, über Verarbeiter oder Händler." },
+      { "icon": "box", "titel": "Wofür", "text": "Containerboard (Papier für Kartons) und Wellpappe-Verpackungen aus eigenen Papierfabriken." },
+      { "icon": "wallet", "titel": "Wie das Geld fließt", "text": "Je Lieferung, bei Übergabe verbucht. Nordamerika: 11,2 von 18,2 Mrd. $ Umsatz (neun Monate 2026)." }
+    ],
+    "beleg": [1,6]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Der Markt ist laut Bericht groß und zersplittert, Preis, Kosten, Qualität und Service entscheiden. Nordamerika drehte von minus 166 auf plus 427 Mio. $.",
+    "worauf": [
+      { "icon": "box", "titel": "Preis und Auslastung", "text": "Nordamerika: drittes Quartal 2026 427 Mio. $ operativ, ein Jahr zuvor 166 Mio. $ Verlust." },
+      { "icon": "globe", "titel": "Abspaltung Europa", "text": "Europa brachte 6.890 von 18.172 Mio. $ Umsatz (neun Monate 2026) und ist nun abgespalten." },
+      { "icon": "scale", "titel": "Wertberichtigung", "text": "Für die Abspaltung erwartet die Firma eine Wertberichtigung von 4,1 bis 5,0 Mrd. $." }
+    ],
+    "beleg": [6,1,7]
+  },
+  "zuletzt": [
+    { "datum": "2026-12-07", "art": "sonstiges", "text": "International Paper schließt die Abspaltung des Europa-Geschäfts ab: Aktionäre erhalten rund 80,1 % an DS Smith plc.", "beleg": [7] },
+    { "datum": "2026-12-07", "art": "sonstiges", "text": "Für 2026 erwartet die Firma eine Wertberichtigung von 4,1 bis 5,0 Mrd. $ auf das Europa-Geschäft, nicht zahlungswirksam.", "beleg": [7] }
+  ],
   "belege": [
     { "titel": "International Paper: Ergebnisse Gesamtjahr und viertes Quartal 2025 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/51434/000005143426000016/nextgenip-20251231ex991.htm", "abgerufen": "2026-12-06" },
     { "titel": "International Paper: Quartalsbericht drittes Quartal 2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/51434/000005143426000154/ip-20260930.htm", "abgerufen": "2026-12-09" },
     { "titel": "International Paper: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/51434/000005143426000147/nextgenip-20260930ex991.htm", "abgerufen": "2026-12-09" },
     { "titel": "International Paper: Beschluss zur Abspaltung von DS Smith plc (Form 8-K, 22.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/51434/000162828026075360/ip-20261122.htm", "abgerufen": "2026-12-09" },
     { "titel": "International Paper: Trennungsvertrag mit DS Smith plc (Form 8-K, 28.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/51434/000162828026076794/ip-20261128.htm", "abgerufen": "2026-12-09" },
-    { "titel": "International Paper: Ergebnis-Mitteilung viertes Quartal 2025 (PDF)", "url": "https://s202.q4cdn.com/314366415/files/doc_financials/2025/q4/Q4-2025-Earnings-Release-Final.pdf", "abgerufen": "2026-12-06" }
+    { "titel": "International Paper: Ergebnis-Mitteilung viertes Quartal 2025 (PDF)", "url": "https://s202.q4cdn.com/314366415/files/doc_financials/2025/q4/Q4-2025-Earnings-Release-Final.pdf", "abgerufen": "2026-12-06" },
+    { "titel": "International Paper: Jahresbericht 2025 (Form 10-K, Item 1 Competition, Customers)", "url": "https://www.sec.gov/Archives/edgar/data/51434/000005143426000055/ip-20251231.htm", "abgerufen": "2026-12-13" },
+    { "titel": "International Paper: Form 8-K vom 11.12.2026 (Abspaltung DS Smith abgeschlossen, Wertberichtigung)", "url": "https://www.sec.gov/Archives/edgar/data/51434/000162828026078650/ip-20261207.htm", "abgerufen": "2026-12-13" }
   ]
 }

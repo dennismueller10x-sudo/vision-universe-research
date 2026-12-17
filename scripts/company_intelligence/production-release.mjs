@@ -71,9 +71,10 @@ export async function stageProduction(driver,release,{enabled=approval.deliveryE
   if(gate.state!=='AVAILABLE')enabled=false;
  }
  if(!enabled){
-  // Delivery-only kill switch covers both standalone Discover and the shared
-  // renderer already concatenated into Quant. It does not modify repository code.
-  for(const path of ['company-intelligence/config/rollout.js','quant/release-bundle.js']){
+  // Delivery-only kill switch: the only consumer (Aktienanalyse, /aktie/) reads the
+  // standalone rollout.js; Quant and Discover no longer carry the renderer (13.12.2026).
+  // It does not modify repository code.
+  for(const path of ['company-intelligence/config/rollout.js']){
    const file=resolve(release,path);if(!existsSync(file))continue;
    const text=readFileSync(file,'utf8'),needle='const config = {stage:1,';
    if(text.includes(needle))writeFileSync(file,text.replace(needle,'const config = {stage:0,productionOff:true,'));
@@ -93,7 +94,7 @@ export async function stageProduction(driver,release,{enabled=approval.deliveryE
  if(refreshed){
   const {good,...publicResult}=refreshed;
   await saveConsumerCache(output,good,process.env.CI_PUBLIC_CACHE_DIR);
-  for(const path of ['company-intelligence/config/rollout.js','quant/release-bundle.js']){
+  for(const path of ['company-intelligence/config/rollout.js']){
    const file=resolve(release,path);if(!existsSync(file))continue;
    const text=readFileSync(file,'utf8');
    if(!text.includes(approval.consumerGeneration))throw Error('REFRESH_ROLLOUT_BASELINE_MISMATCH');

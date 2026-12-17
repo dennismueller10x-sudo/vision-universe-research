@@ -561,27 +561,29 @@ Regeln:
 - **PDF nur in der App (Owner 07.12.2026):** `#/p/…` öffnet einen Vollbild-Leser wie ein Kiosk-Leser für Zeitschriften: Seiten nebeneinander zum Wischen, doppelt tippen oder zwei Finger zum Vergrößern, Pfeiltasten am Desktop, ganzer Bildschirm wo der Browser es erlaubt. Kein Speichern als Datei, kein Drucken (`@media print` zeigt nur einen Hinweis), kein „Link teilen“; Verweise in den Seiten sind im Leser still. Firmenlogos bleiben im PDF, ohne Quellenangabe (Owner-Entscheidung 07.12.2026, Risiko bewusst getragen). Bildschirmfotos kann eine Web-App nicht verhindern.
 
 **Ausbau (Owner 12.12.2026, „Punkt 1 bis 10 komplett“):**
-- **Fertige Reports auf der Startseite:** Diese Woche (Zahlen in 7 Tagen, S&P 500 in 14 Tagen, gerade gemeldet, Watchlist-Woche),
+- **Fertige Reports auf der Startseite:** Diese Woche (gerade gemeldet, Watchlist-Woche, stärkste im S&P 500, starke Woche große Werte),
   Beliebt, alle 24 Discover-Reihen (Anzeigenamen und Blickwinkel in `LISTN`, `reports/app.js`), Themen (zwölf auf der Startseite,
   alle 54 unter `#/alle-themen`, Reihenfolge und Namen aus `discover/themes.js` über `data.js#themes`), Rückblick (Woche, Monat,
   Jahr: stärkste und schwächste), Dividende (fünf), Sektoren (Markt nach Sektoren und elf Sektor-Reports, Grundmenge `sec:<id>`),
   Quant (sieben Einzelfaktoren). Ein fertiger Report darf feste Spalten, Sortierung und feste Bedingungen tragen (`c`, `s`, `x`).
 - **Report des Tages** wechselt täglich durch alle fertigen Reports mit Frage (`POOL`). Übersprungen wird, was an dem Tag unter fünf
   Treffer hat.
-- **Neue Bedingungen:** Dividendenrendite, Dividende steigt seit Jahren, Dividende wächst, Zahlen bald (geschätzt), gerade Zahlen
+- **Neue Bedingungen:** Dividendenrendite, Dividende steigt seit Jahren, Dividende wächst, gerade Zahlen
   gemeldet, Quant Bewertung, Momentum, ruhiger Kurs, starke Woche, RSI niedrig/hoch, KBV, EV/EBITDA, FCF-Marge. Neue Blickwinkel:
-  Woche, Cashflow, Dividende, Termine, Gemeldet.
+  Woche, Cashflow, Dividende, Gemeldet.
 - **Was auffällt:** drei bis fünf Sätze aus den Zahlen (`VUR.facts`, `core.js`) im Report und auf der PDF-Seite „Auf einen Blick“.
-  Inhalt: Sektor-Schwerpunkt, Kurs gegen den Gesamtmarkt, Abstand zum Hoch, stärkste und schwächste Woche, Termine, Dividende.
+  Inhalt: Sektor-Schwerpunkt, Kurs gegen den Gesamtmarkt, Abstand zum Hoch, stärkste und schwächste Woche, gerade gemeldet, Dividende.
   Im Gerät zusätzlich „neu seit dem letzten Datenstand“ (`vu-rs-seen`). Die Sätze sind Bausteine, ohne KI, und beschreiben nur.
-  Auf derselben PDF-Seite stehen bei Termin-Reports die Termine nach Tag. Breite Reports ab 20 Treffern bekommen dort eine Tabelle
-  nach Sektor.
-- **Termine sind eine eigene Schätzung.** Gemeldet ist der Tag, an dem der jüngste Quartals- oder Jahresbericht bei der SEC
-  eingereicht wurde. „Nächste Zahlen“ ist das Ende des nächsten Quartals plus der Abstand zwischen Quartalsende und Einreichung beim
-  jüngsten Bericht. Ein Jahresbericht bekommt 20 Tage mehr. Die Daten kommen aus `quant/data/sec/consumer`
-  (`build-data.mjs#reportCalendar`). Das ist kein vom Unternehmen genannter Termin. Künftige Termine haben keine freie offizielle
-  Quelle (`quant/data/market/capabilities/free-source-map.json`, Fähigkeit L). Beschriftet ist das überall als „geschätzt“ mit „~“.
-  Fehlt ein jüngerer Bericht in den SEC-Daten, bleibt die Schätzung leer und gilt als überfällig.
+  Breite Reports ab 20 Treffern bekommen auf derselben PDF-Seite eine Tabelle nach Sektor.
+- **Keine Termine, Stand heute (Owner 14.12.2026).** Reports zeigen nur, was heute feststeht. Geschätzte Termine der nächsten
+  Quartalszahlen sind entfernt (keine freie offizielle Quelle, `free-source-map.json`, Fähigkeit L). Es bleibt „gerade Zahlen
+  gemeldet“: der Tag, an dem der jüngste Quartals- oder Jahresbericht bei der SEC eingereicht wurde (`build-data.mjs#reportCalendar`).
+- **Profilseiten (Owner 14.12.2026):** Je Unternehmen eine PDF-Seite „Im Profil“ mit demselben Text wie die Aktienseite
+  (`aktie/reel-content/<T>.json`, Skill `reel-inhalte`): Kurz gesagt, So verdient es Geld (wer zahlt, wofür, wie das Geld fließt),
+  Geldquellen mit Anteilen, was es schwer angreifbar macht, drei Stärken, drei Risiken, zuletzt passiert, acht Kennzahlen,
+  sechs Quant-Faktoren und Kursverlauf. Die ersten zehn Treffer bekommen ein Profil, Watchlist-Reports bis zu 25. Die Profile
+  ersetzen dann die Steckbrief-Seite. Der Leser lädt die Dateien beim Öffnen (je etwa 7 KB, statisch, kein Server-Aufruf);
+  fehlt eine Datei, entfällt nur diese Seite. Der Text ist beschreibend, keine Bewertung.
 - **Dividendenrendite** = gezahlte Dividenden des letzten Geschäftsjahres / Börsenwert heute. Nur gezählt, wenn das Geschäftsjahr
   höchstens 18 Monate zurückliegt. Dividendenwachstum, Jahre in Folge und Ausschüttung / FCF kommen aus dem Screener-Universum.
 - **Ausgaben (wie ein Heft):** Im Leser legt „Ablegen“ den Report mit dem Datenstand des Tages im Gerät ab (`vu-rs-ed`, höchstens
@@ -590,8 +592,7 @@ Regeln:
 - **Kosten:** Gerechnet wird im Browser auf der Datendatei des Abends. Es gibt keinen Server-Aufruf und keinen KI-Aufruf je Nutzer.
 
 Offen: „Meine Reports“ und Ausgaben ins Konto (wie die Watchlist), Knopf „Als Report“ an Discover-Reihen, Kennzahlen aus
-`screener/engine/fields.js` statt der eigenen Liste in `core.js`, Report-Abo per E-Mail (Pro), Termine aus einer bestätigten Quelle
-statt der Schätzung (sobald eine freie oder lizenzierte Quelle steht).
+`screener/engine/fields.js` statt der eigenen Liste in `core.js`, Report-Abo per E-Mail (Pro).
 
 ## 12. Unternehmens-Reel der Aktienseite
 
@@ -610,6 +611,7 @@ Schätzfrage, Wissensfrage und eine Firmenkarte für die eigene Sammlung (Punkte
 - *Falsch:* `products/aktie/producer/reel-fakten.mjs` gleicht jede Datei mit den SEC-Zahlen der Firma ab (`quant/data/sec/consumer`). Ein Datenstand, der kein Periodenende eines Berichts ist, Geldquellen-Anteile neben 100 % oder eine Margen-Schätzfrage zum Konzern, die mehr als 1,5 Punkte von den SEC-Zahlen abweicht, blockieren. Dollarbeträge ohne passende SEC-Kennzahl (meist Sparten) stehen als „offen“ im Aktualisierungs-Paket und brauchen einen Beleg. Stand 09.12.2026: 64 % aller Beträge automatisch bestätigt.
 - *Veraltet:* `reel-queue.mjs --veraltet` (neuer Bericht nach 21 Tagen) und `reel-paket.mjs --ereignisse` (wesentliche 8-K, Form 25, Fusionsunterlagen nach dem Stand der Datei). Kein vorgetäuschter Stand: `reel-fakten.mjs --basis <ref>` findet Änderungen nur an Datum und Belegen (RL-12); endet das SEC-Bündel mehr als 15 Monate zurück, schlägt das Paket keinen Datenstand vor.
 - *Rhythmus (Owner 10.12.2026):* ein Lauf pro Woche (Sonntag), und nur Reels mit Anlass: `reel-paket.mjs --veraltet` (die SEC führt einen neueren Bericht oder eine Ergebnis-Mitteilung 8-K 2.02 als der Datenstand), `reel-paket.mjs --ereignisse` (wesentliche Meldungen und Chefwechsel 5.02 nach dem Stand), `reel-queue.mjs --veraltet` (Aufräumfälle). `reel-fakten.mjs --aktualitaet` zeigt, ob der Text Zahlen des Datenstands nennt.
+- *Geschäftsmodell, Burggraben, Zuletzt passiert (Owner 12.12.2026):* drei optionale Felder, je Aktie einzeln recherchiert (Skill `reel-inhalte` Schritt 4b), keine Vorlage je Branche. `burggraben.fall` ist `klar` (Schutz im Bericht beschrieben und mit Zahlen gestützt, 1–2 feste Arten, 2–3 Wettbewerber aus dem Bericht), `nische` oder `keiner` (dann „Worauf es ankommt“); im Zweifel der schwächere Fall. Der Titel der Stärken-Folie folgt dem Fall und behauptet ohne Einordnung nur „Worin X stark ist“. `zuletzt` nimmt nur Ereignisse aus Pflichtmeldungen und blendet sie nach 183 Tagen aus. Jede Aussage nennt ihre Belege (`beleg`, Nummern in `belege`); Test RL-15.
 - *Doppelt:* eine Firma, ein Inhalt. Aktiengattungen derselben CIK teilen sich die Datei der Hauptgattung; `reel-klassen.mjs --sync` schreibt die Kopien (vorher liefen 22 von 42 Firmen auseinander).
 - *Schnell:* Aktualisieren heißt nicht neu recherchieren. `reel-paket.mjs` legt Kennzahlen, Meldungen seit dem Datenstand und offene Beträge zusammen; gelesen wird nur die Ergebnis-Mitteilung und jede wesentliche Meldung, geändert nur, was der neue Stand berührt.
 

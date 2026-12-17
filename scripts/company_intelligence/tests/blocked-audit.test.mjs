@@ -33,7 +33,8 @@ test('BA-2 aus schedule.json: an jedem Tag (Werktag und Wochenende) startet gena
  const sched=JSON.parse(readFileSync(resolve('core/registry/schedule.json'),'utf8'));
  const entries=(sched.entries||sched.schedules||[]).filter(e=>e.workflow==='company-intelligence-refresh.yml');
  assert.ok(entries.length>=8);
- const hours=f=>f.startsWith('*/')?Array.from({length:24},(_,h)=>h).filter(h=>h%Number(f.slice(2))===0):f.split(',').map(Number);
+ // Stundenfeld: Liste, */n und a-b/n (Wochenende seit 14.12.2026 '17 0-18/3' plus '40 20').
+ const hours=f=>f.split(',').flatMap(p=>{const m=/^(\*|(\d+)-(\d+))\/(\d+)$/.exec(p);if(!m)return [Number(p)];const a=m[1]==='*'?0:Number(m[2]),b=m[1]==='*'?23:Number(m[3]);return Array.from({length:b-a+1},(_,i)=>a+i).filter(h=>(h-a)%Number(m[4])===0);});
  const dows=f=>f.split(',').flatMap(p=>p.includes('-')?Array.from({length:Number(p.split('-')[1])-Number(p.split('-')[0])+1},(_,i)=>Number(p.split('-')[0])+i):[Number(p)]);
  for(const dow of [0,1,2,3,4,5,6]){
   const fires=entries.filter(e=>{const [, , , , d]=e.cron.split(' ');return dows(d).includes(dow);}).flatMap(e=>hours(e.cron.split(' ')[1]).map(h=>({zeitplan:e.cron,h})));

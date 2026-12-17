@@ -52,8 +52,7 @@
     divGr: { l: 'Dividendenwachstum', s: 'Div. +', u: 'pct', tone: 1, g: 'Dividende', d: 'Dividende je Aktie gegenüber dem Vorjahr.' },
     divYrs: { l: 'Dividende steigt seit', s: 'Steigt seit', u: 'yrs', g: 'Dividende', d: 'Geschäftsjahre in Folge mit höherer Dividende je Aktie (split-bereinigt, ab Beginn der SEC-Daten).' },
     payout: { l: 'Ausschüttung / Free Cashflow', s: 'Ausschüttung', u: 'pct', g: 'Dividende', d: '(Dividenden + Aktienrückkäufe) / freier Cashflow. Über 100 %: Es wird mehr ausgeschüttet, als an freiem Cashflow entsteht.' },
-    repAgo: { l: 'Zahlen gemeldet am', s: 'Gemeldet', u: 'ago', g: 'Termine', d: 'Tag, an dem der jüngste Quartals- oder Jahresbericht bei der SEC eingereicht wurde.' },
-    repIn: { l: 'Nächste Zahlen (geschätzt)', s: 'Nächste Zahlen', u: 'in', g: 'Termine', d: 'Eigene Schätzung aus dem bisherigen Berichtsrhythmus (Quartalsende plus übliche Frist bis zur Einreichung bei der SEC). Kein vom Unternehmen genannter Termin.' }
+    repAgo: { l: 'Zahlen gemeldet am', s: 'Gemeldet', u: 'ago', g: 'Termine', d: 'Tag, an dem der jüngste Quartals- oder Jahresbericht bei der SEC eingereicht wurde.' }
   };
   var GROUPS = ['Kurs', 'Bewertung', 'Geschäft', 'Dividende', 'Termine', 'Quant'];
   var PER = 22; /* Tabellenzeilen je A4-Seite */
@@ -71,7 +70,7 @@
     if (!M) return nf(v, dec == null ? 2 : 0) + ' USD';
     return dec == null ? M.formatPrice(v, 'USD', { numberLocale: 'de-DE' }) : M.formatCompact(v, 'USD', { numberLocale: 'de-DE', decimals: dec, trimZeros: dec === 1 });
   };
-  var limit = function (k, v) { var u = F[k].u; return u === 'big' ? usd(v * 1e9, 1) : u === 'usd' ? usd(v) : u === 'yrs' ? v + ' Jahren' : u === 'ago' || u === 'in' ? v + ' Tage' : nf(v, v % 1 ? 1 : 0) + (u === 'pct' ? ' %' : ''); };
+  var limit = function (k, v) { var u = F[k].u; return u === 'big' ? usd(v * 1e9, 1) : u === 'usd' ? usd(v) : u === 'yrs' ? v + ' Jahren' : u === 'ago' ? v + ' Tage' : nf(v, v % 1 ? 1 : 0) + (u === 'pct' ? ' %' : ''); };
   /* Tag relativ zum Datenstand: ago = vor v Tagen, in = in v Tagen */
   var WD = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
   function dayOf(v) { var t = Date.parse(D.asOf + 'T12:00:00Z') + v * 864e5, d = new Date(t); return d; }
@@ -86,7 +85,6 @@
     if (u === 'score') return nf(v, 0);
     if (u === 'yrs') return nf(v, 0) + (v === 1 ? ' Jahr' : ' Jahren');
     if (u === 'ago') return dayDe(-v, 1);
-    if (u === 'in') return '~ ' + dayDe(v, 1);
     return nf(v, 1);
   }
   var plain = function (k, v) { return fmt(k, v).replace(/^\+/, ''); };
@@ -102,7 +100,7 @@
   function cap(t) { return t.charAt(0) + t.slice(1).toLowerCase().replace(/(^|[\s+–-])([a-zäöü])/g, function (m, a, b) { return a + b; }); }
   var enc = function (r) { return btoa(unescape(encodeURIComponent(JSON.stringify(r)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
   var dec = function (s) { try { return JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g, '+').replace(/_/g, '/'))))); } catch (e) { return null; } };
-  var ALLK = ['cover', 'notes', 'chart', 'table', 'cards', 'method'];
+  var ALLK = ['cover', 'notes', 'chart', 'table', 'cards', 'profile', 'method'];
   var store = { get: function (k, d) { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } }, set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
   /* Watchlist: dieselbe Liste im Gerät wie Discover und Screener (screener/engine/store.js) */
   var watchlist = function () { var a = store.get('vu-discover-watchlist-v1', []); return (Array.isArray(a) ? a : []).filter(function (s) { return IDX[s] != null; }); };
@@ -132,6 +130,37 @@
 
   var cur = null, res = null, lastHtml = '';
 
+  /* ---------- Unternehmensprofile: dieselben Texte wie auf der Aktienseite (aktie/reel-content/<T>.json, Skill reel-inhalte) ----------
+     Statische Dateien, je Unternehmen etwa 7 KB, nur für die Profilseiten des PDFs geladen. */
+  var PROF = {};
+  var profN = function (r) { return r.b === 'wl' ? 25 : 10; };
+  function loadProfiles(r, out) {
+    var want = out.rows.slice(0, profN(r)).map(function (i) { return C.s[i]; }).filter(function (t) { return !(t in PROF); });
+    if (!want.length || typeof fetch !== 'function') return Promise.resolve();
+    var one = function (t) { return fetch('/aktie/reel-content/' + encodeURIComponent(t) + '.json').then(function (x) { return x.ok ? x.json() : null; }).then(function (j) { PROF[t] = j && j.satz ? j : null; }, function () { PROF[t] = null; }); };
+    return Promise.race([Promise.all(want.map(one)), new Promise(function (ok) { setTimeout(ok, 6000); })]);
+  }
+  var clean = function (t) { return esc(String(t || '').replace(/\*/g, '')); };
+  function profilePage(i, n, r, run_, foot) {
+    var p = PROF[C.s[i]]; if (!p) return '';
+    var dd = function (iso) { var x = String(iso || '').split('-'); return x.length === 3 ? x[2] + '.' + x[1] + '.' + x[0] : ''; };
+    var gq = p.geldquellen && p.geldquellen.items && p.geldquellen.items.length ? '<div class="h4">Geldquellen' + (p.geldquellen.gj ? ' · Geschäftsjahr ' + p.geldquellen.gj : '') + '</div>' + p.geldquellen.items.slice(0, 5).map(function (g) {
+      return '<div class="br"><span class="bn w">' + clean(g.name) + '</span><span class="bt"><i style="width:' + Math.max(2, Math.min(100, g.anteil || 0)) + '%"></i></span><span class="bv">' + (g.anteil != null ? g.anteil + ' %' : '') + '</span></div>'; }).join('') : '';
+    var gs = p.geschaeft && p.geschaeft.schritte ? '<div class="h4">So verdient es Geld</div>' + p.geschaeft.schritte.slice(0, 3).map(function (x) { return '<p class="pt"><b>' + clean(x.titel) + ':</b> ' + clean(x.text) + '</p>'; }).join('') : '';
+    var bg = p.burggraben && p.burggraben.satz ? '<div class="h4">Was es schwer angreifbar macht</div><p class="pt">' + clean(p.burggraben.satz) + '</p>' : '';
+    var li = function (a, h) { return a && a.length ? '<div class="h4">' + h + '</div>' + a.slice(0, 3).map(function (x) { return '<p class="pt"><b>' + clean(x.titel) + '.</b> ' + clean(x.text || x.kurz) + '</p>'; }).join('') : ''; };
+    var zl = p.zuletzt && p.zuletzt.length ? '<div class="h4">Zuletzt passiert</div>' + p.zuletzt.slice(0, 2).map(function (x) { return '<p class="pt"><b>' + dd(x.datum) + '</b> ' + clean(x.text) + '</p>'; }).join('') : '';
+    var kv = r.c.concat(['pe', 'revGrowth', 'netMargin', 'perf1y', 'dist52wH', 'divYield']).filter(function (k, j, a) { return F[k] && a.indexOf(k) === j && k !== 'mcap'; }).slice(0, 8);
+    return '<div class="page prof">' + run_ + '<div class="pad"><span class="kick">Im Profil · Platz ' + (n + 1) + '</span>' +
+      '<div class="ph2">' + plogo(i, 'b') + '<div class="f1">' + link(i, '<div class="h2 s">' + esc(C.n[i]) + '</div>') + '<span class="tk">' + C.s[i] + ' · ' + esc(D.sectors[C.sec[i]] || '') + ' · Börsenwert ' + fmt('mcap', C.mcap[i]) + '</span></div><div class="psp">' + pspark(i, 220, 44) + '</div></div>' +
+      '<div class="card lime pk"><b>' + clean(p.karte) + '</b><p>' + clean(p.satz) + '</p></div>' +
+      '<div class="two pcol"><div>' + gs + gq + bg + '</div><div>' + li(p.staerken, 'Stärken') + li(p.risiken, 'Risiken') + '</div></div>' + zl +
+      '<div class="kv pkv">' + kv.map(function (k) { return '<div><span>' + esc(F[k].s || F[k].l) + '</span><b>' + fmt(k, C[k][i]) + '</b></div>'; }).join('') + '</div>' +
+      '<div class="qf">' + QF.map(function (k) { var v = C[k][i]; return '<div><span>' + F[k].s + '</span><span class="sc"><i style="width:' + (v || 0) + '%"></i></span><b>' + (v == null ? '–' : nf(v, 0)) + '</b></div>'; }).join('') + '</div>' +
+      '<p class="psrc">Profiltext Stand ' + dd(p.stand) + ', Geschäftszahlen bis ' + dd(p.datenstand) + ' (Unternehmensberichte). Beschreibend, keine Bewertung.</p></div>' + foot() + '</div>';
+  }
+
+
   /* ---------- Was auffällt: Sätze aus den Zahlen (beschreibend, keine Bewertung), für App und PDF ---------- */
   var secKey = function (i) { return D.sectors[C.sec[i]] && C.sec[i] !== 'other' ? C.sec[i] : 'other'; };
   var pctTxt = function (v) { return fmt('perf1y', v); };
@@ -152,9 +181,7 @@
     else if (far.length >= Math.max(2, n * 0.3)) f.push(far.length + ' von ' + n + ' liegen mehr als 30 % unter ihrem 52-Wochen-Hoch.');
     var wk = all.filter(function (i) { return C.perf1w[i] != null; }).sort(function (a, b) { return C.perf1w[b] - C.perf1w[a]; });
     if (wk.length >= 3 && C.perf1w[wk[0]] > 0.02) f.push('Stärkste Woche: ' + C.n[wk[0]] + ' (' + fmt('perf1w', C.perf1w[wk[0]]) + ')' + (C.perf1w[wk[wk.length - 1]] < -0.02 ? ', schwächste: ' + C.n[wk[wk.length - 1]] + ' (' + fmt('perf1w', C.perf1w[wk[wk.length - 1]]) + ').' : '.'));
-    var soon = all.filter(function (i) { return C.repIn[i] != null && C.repIn[i] <= 14; }).sort(function (a, b) { return C.repIn[a] - C.repIn[b]; });
     var just = all.filter(function (i) { return C.repAgo[i] != null && C.repAgo[i] <= 7; });
-    if (soon.length && r.s[0] !== 'repIn') f.push(soon.length === 1 ? names(soon) + ' legt voraussichtlich in den nächsten 14 Tagen Zahlen vor (geschätzt).' : soon.length + ' legen voraussichtlich in den nächsten 14 Tagen Zahlen vor (geschätzt), zuerst ' + names(soon) + '.');
     if (just.length && r.s[0] !== 'repAgo') f.push(just.length === 1 ? names(just) + ' hat in den letzten 7 Tagen neue Zahlen gemeldet.' : just.length + ' haben in den letzten 7 Tagen neue Zahlen gemeldet, darunter ' + names(just) + '.');
     var dv = all.filter(function (i) { return C.divYield[i] > 0; });
     if (dv.length >= Math.max(3, n * 0.5) && r.s[0] !== 'divYield') f.push(dv.length + ' von ' + n + ' zahlen eine Dividende, Rendite im Median ' + plain('divYield', median(dv.map(function (i) { return C.divYield[i]; }))) + '.');
@@ -192,12 +219,7 @@
       (rows.length > 3 ? '<div class="h3">Plätze 4 bis ' + Math.min(TOPN, rows.length) + ' nach ' + esc(F[sf].l) + '</div><table class="t top8"><tbody>' + rows.slice(3, TOPN).map(function (i, n) { return '<tr><td class="rk">' + (n + 4) + '</td><td>' + link(i, plogo(i) + '<b>' + esc(C.n[i]) + '</b> <span class="tk">' + C.s[i] + '</span>') + '</td><td class="mu">' + esc(D.sectors[C.sec[i]] || '') + '</td><td class="r">' + pill(sf, C[sf][i]) + '</td></tr>'; }).join('') + '</tbody></table>' : '') +
       '</div>' + foot() + '</div>');
     if (has('notes') && rows.length) {
-      var fx = facts(r, res), cal = '';
-      if (r.c.indexOf('repIn') >= 0 || r.s[0] === 'repIn') {
-        var byDay = {}; rows.filter(function (i) { return C.repIn[i] != null; }).forEach(function (i) { (byDay[C.repIn[i]] = byDay[C.repIn[i]] || []).push(i); });
-        var days = Object.keys(byDay).map(Number).sort(function (a, b) { return a - b; }).slice(0, 10);
-        if (days.length) cal = '<div class="h3">Voraussichtliche Termine nach Tag (geschätzt)</div><table class="t cal"><tbody>' + days.map(function (d) { return '<tr><td class="dd">' + dayDe(d, 1) + '</td><td>' + byDay[d].map(function (i) { return link(i, plogo(i) + '<b>' + esc(C.n[i]) + '</b> <span class="tk">' + C.s[i] + '</span>'); }).join('<br>') + '</td></tr>'; }).join('') + '</tbody></table>';
-      }
+      var fx = facts(r, res);
       var secT = '';
       if (r.b.indexOf('list:') !== 0 && r.b.indexOf('sec:') !== 0 && r.b !== 'wl' && res.all.length >= 20) {
         var g = {}; res.all.forEach(function (i) { var k = secKey(i); (g[k] = g[k] || []).push(i); });
@@ -206,8 +228,8 @@
         secT = '<div class="h3">Die Treffer nach Sektor (Median)</div><table class="t"><thead><tr><th>Sektor</th><th class="r">Aktien</th><th class="r">1 Jahr</th><th class="r">KGV</th><th class="r">Umsatz +</th><th class="r">Nettomarge</th></tr></thead><tbody>' +
           gk.map(function (k) { var ids = g[k]; return '<tr><td><b>' + esc(D.sectors[k] || 'Sonstige') + '</b></td><td class="r">' + ids.length + '</td><td class="r">' + pill('perf1y', md(ids, 'perf1y')) + '</td><td class="r">' + fmt('pe', md(ids, 'pe')) + '</td><td class="r">' + fmt('revGrowth', md(ids, 'revGrowth')) + '</td><td class="r">' + fmt('netMargin', md(ids, 'netMargin')) + '</td></tr>'; }).join('') + '</tbody></table>';
       }
-      if (fx.length || cal || secT) pages.push('<div class="page">' + run_ + '<div class="pad"><span class="kick">Auf einen Blick</span><div class="h2">Was auffällt</div>' +
-        (fx.length ? '<ol class="fx">' + fx.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ol>' : '') + cal + secT + '</div>' + foot() + '</div>');
+      if (fx.length || secT) pages.push('<div class="page">' + run_ + '<div class="pad"><span class="kick">Auf einen Blick</span><div class="h2">Was auffällt</div>' +
+        (fx.length ? '<ol class="fx">' + fx.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ol>' : '') + secT + '</div>' + foot() + '</div>');
     }
     if (has('chart') && rows.length > 1) {
       var top = rows.filter(function (i) { return C[sf][i] != null; }).slice(0, 12), mx = Math.max.apply(null, top.map(function (i) { return Math.abs(C[sf][i]); })) || 1;
@@ -234,11 +256,13 @@
         '<table class="t main"><thead><tr><th>#</th><th>Aktie</th>' + r.c.map(function (k) { return '<th class="r' + (k === sf ? ' srt' : '') + '">' + esc(F[k].s || F[k].l) + '</th>'; }).join('') + '</tr></thead><tbody>' +
         rows.slice(p, p + PER).map(function (i, n) { return '<tr><td class="rk">' + (p + n + 1) + '</td><td class="nm">' + link(i, plogo(i) + '<span><b>' + esc(C.n[i]) + '</b><span class="tk">' + C.s[i] + ' · ' + esc(D.sectors[C.sec[i]] || '') + '</span></span>') + '</td>' + r.c.map(function (k) { return '<td class="r">' + pill(k, C[k][i]) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>' + foot() + '</div>');
     }
-    if (has('cards') && rows.length) pages.push('<div class="page">' + run_ + '<div class="pad"><span class="kick">Steckbriefe</span><div class="h2">Die ersten ' + Math.min(6, rows.length) + ' im Profil</div><div class="cards">' + rows.slice(0, 6).map(function (i, n) {
+    var profs = has('profile') ? rows.slice(0, profN(r)).map(function (i, n) { return profilePage(i, n, r, run_, foot); }).filter(Boolean) : [];
+    if (has('cards') && rows.length && !profs.length) pages.push('<div class="page">' + run_ + '<div class="pad"><span class="kick">Steckbriefe</span><div class="h2">Die ersten ' + Math.min(6, rows.length) + ' im Profil</div><div class="cards">' + rows.slice(0, 6).map(function (i, n) {
       return '<div class="card"><div class="ch"><span class="rk">' + (n + 1) + '</span>' + plogo(i, 'b') + '<div>' + link(i, '<b>' + esc(C.n[i]) + '</b>') + '<span class="tk">' + C.s[i] + ' · ' + esc(D.sectors[C.sec[i]] || '') + ' · ' + fmt('mcap', C.mcap[i]) + '</span></div></div>' + (C.was[i] ? '<p class="was">' + esc(C.was[i]) + '</p>' : '') +
         '<div class="kv">' + r.c.slice(0, 6).map(function (k) { return '<div><span>' + esc(F[k].s || F[k].l) + '</span><b>' + fmt(k, C[k][i]) + '</b></div>'; }).join('') + '</div>' +
         '<div class="qf">' + QF.map(function (k) { var v = C[k][i]; return '<div><span>' + F[k].s + '</span><span class="sc"><i style="width:' + (v || 0) + '%"></i></span><b>' + (v == null ? '–' : nf(v, 0)) + '</b></div>'; }).join('') + '</div></div>';
     }).join('') + '</div></div>' + foot() + '</div>');
+    pages = pages.concat(profs);
     if (has('method')) {
       var defs = r.c.concat(r.f.map(function (c) { return c[0]; }), [sf]).filter(function (k, i, a) { return F[k] && a.indexOf(k) === i; });
       var l = r.b.indexOf('list:') === 0 ? LISTS[r.b.slice(5)] : null;
@@ -267,6 +291,6 @@
   window.addEventListener('resize', fit);
 
   window.VUR = { F: F, C: C, D: D, run: run, enc: enc, dec: dec, fmt: fmt, limit: limit, nf: nf, ruleText: ruleText, baseLabel: baseLabel, dateDe: dateDe, watchlist: watchlist, store: store,
-    names: NAMES, facts: facts, dayDe: dayDe, html: function () { return lastHtml; }, number: function () { [].forEach.call(document.querySelectorAll('#pdf .pn'), function (e, i, a) { e.textContent = (i + 1) + ' / ' + a.length; }); },
+    names: NAMES, loadProfiles: function (r) { return loadProfiles(r, run(r)); }, facts: facts, dayDe: dayDe, html: function () { return lastHtml; }, number: function () { [].forEach.call(document.querySelectorAll('#pdf .pn'), function (e, i, a) { e.textContent = (i + 1) + ' / ' + a.length; }); },
     pdf: function (r) { cur = r; res = run(r); renderPdf(); return res; } };
 })();

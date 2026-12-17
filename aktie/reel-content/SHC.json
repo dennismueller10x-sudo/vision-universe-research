@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "SHC",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Bevor Spritzen und Katheter ins Krankenhaus kommen, werden sie hier *keimfrei*.",
   "satz": "Sotera Health sterilisiert Medizinprodukte für Hersteller, liefert Kobalt-60 für die Bestrahlung und prüft Produkte im Labor. Chef ist seit Mai 2026 Alton Shader.",
@@ -42,10 +42,33 @@
     "richtig": 2,
     "text": "Sterigenics brachte 2025 756 Mio. $, rund 65 % des Umsatzes."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Hersteller von Medizinprodukten; kein Kunde bringt mehr als 10 % des Umsatzes." },
+      { "icon": "shield", "titel": "Wofür", "text": "Sterilisation mit Gas, Gammastrahlen und Elektronen, dazu Kobalt-60 und Labortests." },
+      { "icon": "loop", "titel": "Wie das Geld fließt", "text": "Mehrjahresverträge: Über 90 % des Sterigenics-Umsatzes 2025 stammten daraus." }
+    ],
+    "beleg": [4]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["wechselkosten"],
+    "satz": "Hersteller validieren ihr Sterilisationsverfahren einmal und bleiben dann bei den Vorgaben: Über 90 % des Sterigenics-Umsatzes sind Mehrjahresverträge, Marge 55 %.",
+    "vergleich": [
+      { "name": "STERIS (AST)", "text": "Nennt der Bericht als weltweiten Wettbewerber in der Auftragssterilisation, dazu kleinere regionale Anbieter." }
+    ],
+    "begruendung": "Vorsprung im Markt für Auftragssterilisation. Sparten-Ergebnis Sterigenics 2025 413 von 756 Mio. $; operative Marge 2019 bis 2024 zwischen 24 und 28 %.",
+    "beleg": [4, 0, 5]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-03", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 324,9 Mio. $, plus 4,4 %; bereinigtes EBITDA 170,7 Mio. $; Nordion-Umsatz minus 12,4 %.", "beleg": [1] }
+  ],
   "belege": [
     { "titel": "Sotera Health: Ergebnisse 2025 (SEC, Form 8-K, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1822479/000182247926000012/february242026-ex991.htm", "abgerufen": "2026-12-09" },
     { "titel": "Sotera Health: Ergebnisse drittes Quartal 2026 (SEC, Form 8-K, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1822479/000182247926000055/november32026-ex991.htm", "abgerufen": "2026-12-09" },
     { "titel": "Sotera Health: Quartalsbericht drittes Quartal 2026 (SEC, Form 10-Q; Ethylenoxid-Klagen)", "url": "https://www.sec.gov/Archives/edgar/data/1822479/000182247926000058/shc-20260930.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Sotera Health: Form 8-K zum Chefwechsel (01.05.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1822479/000182247926000028/shc-20260430.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Sotera Health: Form 8-K zum Chefwechsel (01.05.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1822479/000182247926000028/shc-20260430.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Sotera Health: Jahresbericht 2025 (SEC, Form 10-K; Wettbewerb, Kunden, Verträge)", "url": "https://www.sec.gov/Archives/edgar/data/1822479/000182247926000015/shc-20251231.htm", "abgerufen": "2026-12-13" },
+    { "titel": "SEC XBRL-Jahresdaten Sotera Health (Umsatz, operatives Ergebnis 2019 bis 2024)", "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001822479.json", "abgerufen": "2026-12-13" }
   ]
 }

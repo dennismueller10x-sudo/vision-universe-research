@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "CORZ",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "hook": "Der Bitcoin-Schürfer, der seine Hallen an die *KI* vermietet.",
   "satz": "Betreibt große Rechenzentren in den USA und vermietet dort Platz und Strom für KI-Rechner; das frühere Kerngeschäft Bitcoin-Schürfen schrumpft.",
   "karte": "Rechenzentren für Bitcoin und KI",
@@ -41,11 +41,53 @@
     "richtig": 1,
     "text": "Die Aktionäre lehnten die Fusion am 30.10.2025 ab, der Vertrag wurde beendet. CoreWeave bleibt Kunde."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "building", "titel": "Wer zahlt", "text": "CoreWeave zahlt 100 % der Colocation-Umsätze; dazu kommen Bitcoin aus eigenem Schürfen." },
+      { "icon": "bolt", "titel": "Wofür", "text": "Strom und Platz in zehn Rechenzentren für KI-Rechner; 1,4 GW Anschlussleistung." },
+      { "icon": "cal", "titel": "Wie das Geld fließt", "text": "Feste Zahlung je Leistung plus Verbrauch; Verträge oft zehn Jahre oder länger." }
+    ],
+    "beleg": [0]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Laut Jahresbericht konkurrieren Rechenzentren über Preis und Standort; Core Scientific schrieb 2025 bei 319,0 Mio. $ Umsatz eine operative Marge von minus 77 %.",
+    "worauf": [
+      { "icon": "building", "titel": "Ein Großkunde", "text": "CoreWeave stand 2025 für 100 % des Colocation-Umsatzes; rund 590 MW sind an ihn vermietet." },
+      { "icon": "bolt", "titel": "Strom und Ausbau", "text": "Strom gilt laut Bericht als Engpass; große Anlagen brauchen 18 bis 24 Monate bis zum Anschluss." },
+      { "icon": "coin", "titel": "Bitcoin-Preis", "text": "Eigenes Schürfen brachte 2025 den Großteil des Umsatzes; Erträge folgen dem Bitcoin-Kurs." }
+    ],
+    "beleg": [0, 4]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-08-25",
+      "art": "sonstiges",
+      "text": "Neuer Kreditvertrag mit JPMorgan: Revolver bis 100 Mio. $ und Bürgschaftsrahmen bis 500 Mio. $, Laufzeit drei Jahre.",
+      "beleg": [5]
+    },
+    {
+      "datum": "2026-11-05",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Umsatz 232,9 Mio. $ nach 81,1 Mio. $, davon Colocation 215,4 Mio. $ nach 15,0 Mio. $.",
+      "beleg": [4]
+    },
+    {
+      "datum": "2026-11-23",
+      "art": "sonstiges",
+      "text": "Brückenkredit über 1,125 Mrd. $ mit Morgan Stanley für den Ausbau von Rechenzentren; 925 Mio. $ gezogen, 364 Tage Laufzeit.",
+      "beleg": [6]
+    }
+  ],
   "belege": [
     { "titel": "Core Scientific: Jahresbericht 2025 (Form 10-K, Segmente, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1839341/000162828026013305/core-20251231.htm", "abgerufen": "2026-12-09" },
     { "titel": "Core Scientific: Ergebnis-Mitteilung viertes Quartal und Gesamtjahr 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1839341/000162828026013214/q42025corescientificinc-ea.htm", "abgerufen": "2026-12-09" },
     { "titel": "Core Scientific: Ergebnisse drittes Quartal 2026 (Pressemitteilung, Investing News)", "url": "https://investingnews.com/core-scientific-announces-third-quarter-2026-results/", "abgerufen": "2026-12-09" },
-    { "titel": "SEC: Finanzdaten von Core Scientific aus den Berichten (XBRL, u. a. 10-Q zum 30.09.2026)", "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001839341.json", "abgerufen": "2026-12-09" }
+    { "titel": "SEC: Finanzdaten von Core Scientific aus den Berichten (XBRL, u. a. 10-Q zum 30.09.2026)", "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001839341.json", "abgerufen": "2026-12-09" },
+    { "titel": "Core Scientific: Ergebnisse drittes Quartal 2026 (Pressemitteilung, Anlage 99.1, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1839341/000183934126000028/q32026corescientificinc-ea.htm", "abgerufen": "2026-12-13" },
+    { "titel": "Core Scientific: Kreditvertrag mit JPMorgan (Form 8-K, 27.08.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1839341/000183934126000021/core-20260825.htm", "abgerufen": "2026-12-13" },
+    { "titel": "Core Scientific: Brückenkredit mit Morgan Stanley (Form 8-K, 30.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1839341/000183934126000033/core-20261123.htm", "abgerufen": "2026-12-13" }
   ],
   "datenstand": "2026-09-30"
 }

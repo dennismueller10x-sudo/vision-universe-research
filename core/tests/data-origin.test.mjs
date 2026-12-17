@@ -20,14 +20,17 @@ const require = createRequire(import.meta.url);
 const Shim = require('../data-origin.js');
 const read = (p) => readFileSync(join(ROOT, p), 'utf8');
 const TRACKED = execFileSync('git', ['ls-files', '-z'], {cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024}).split('\0').filter(Boolean);
-const on = (extra = {}) => ({...REGISTRY, enabled: true, base: 'https://daten.example.invalid', ...extra});
+/* Gesamtumzug (alle zwoelf Baeume, keine Kandidaten offen): daran pruefen DX-3 bis DX-6 das Werkzeug. Die eingecheckte Registry
+   ist der Pilot (nur technicalSignals, Steuerung 16.12.2026); DX-1, DX-2, DX-5b und DX-7 pruefen ihn. */
+const ALL = {...REGISTRY, trees: [...REGISTRY.trees, ...(REGISTRY.candidates || [])], candidates: []};
+const on = (extra = {}) => ({...ALL, enabled: true, base: 'https://daten.example.invalid', ...extra});
 
 /* Kleines Paket mit zwei Baeumen der Registry und einer Seite. */
 function paket() {
   const dir = mkdtempSync(join(tmpdir(), 'dx-'));
   const site = join(dir, 'site'), objects = join(dir, 'objects');
   const put = (p, body) => { mkdirSync(dirname(join(site, p)), {recursive: true}); writeFileSync(join(site, p), body); };
-  for (const t of REGISTRY.trees) put(t.prefix + 'a/eins.json', JSON.stringify({tree: t.id, n: 1}));
+  for (const t of ALL.trees) put(t.prefix + 'a/eins.json', JSON.stringify({tree: t.id, n: 1}));
   put('discover/data/stocks/US_REAL/NVDA.json', '{"t":"NVDA"}');
   put('quant/data/product/technical-signals-v1/by-ticker/NVDA.json.gz', Buffer.from([31, 139, 8, 0, 1, 2, 3]));
   put('discover/data/bleibt.json', '{"bleibt":true}');
@@ -54,13 +57,18 @@ test('DX-1: Registry ist gueltig, der Schalter steht auf AUS, und jeder Baum ist
     assert.ok(typeof t.why === 'string' && t.why.length >= 8 && Number.isSafeInteger(t.bytes) && Number.isSafeInteger(t.files));
   }
   for (const n of REGISTRY.neverMove) assert.ok(typeof n.why === 'string' && n.why.length >= 8 && !REGISTRY.trees.some((t) => t.prefix.startsWith(n.prefix) || n.prefix.startsWith(t.prefix)));
-  // Die Rechnung der Registry: die Baeume wiegen mehr, als ueber dem Richtwert liegt, mit Reserve.
-  const moved = REGISTRY.trees.reduce((n, t) => n + t.bytes, 0);
+  // Die Rechnung der Registry: Pilotbaum und Kandidaten zusammen wiegen mehr, als ueber dem Richtwert liegt, mit Reserve.
+  // Pilot (Steuerung 16.12.2026): nur technical-signals-v1 zieht um; die anderen elf stehen unter candidates, gleiche Form.
+  assert.deepEqual(REGISTRY.trees.map((t) => t.id), ['technicalSignals']);
+  const candidates = REGISTRY.candidates || [];
+  assert.equal(candidates.length, 11);
+  assert.deepEqual(validateRegistry({...REGISTRY, trees: [...REGISTRY.trees, ...candidates]}), [], 'Kandidaten sind gueltige Baeume');
+  const moved = [...REGISTRY.trees, ...candidates].reduce((n, t) => n + t.bytes, 0);
   assert.ok(REGISTRY.measured.livePackageBytes - moved <= 0.9 * ALLOWLIST.sizeLimit.pagesGuidelineBytes, 'unter 1 GB mit mindestens 10 % Reserve');
-  for (const bad of [{...REGISTRY, strip: true}, {...REGISTRY, enabled: true}, {...REGISTRY, enabled: true, base: 'http://daten.example.invalid'}, {...REGISTRY, enabled: true, base: 'https://daten.example.invalid/'},
-    {...REGISTRY, slots: 1}, {...REGISTRY, cacheControl: 'no-store'}, {...REGISTRY, mode: 'same-origin', base: 'https://x.example'}, {...REGISTRY, trees: [{id: 'x', prefix: 'quant/', why: 'zu breit'}]},
-    {...REGISTRY, trees: [...REGISTRY.trees, {id: 'doppelt', prefix: 'discover/data/stocks/US_REAL/'}]}, {...REGISTRY, trees: [{id: 'intraday', prefix: 'quant/data/market/intraday/'}]},
-    {...REGISTRY, sizeLimitWhenStripped: {maxBytes: 2000000000, warnBytes: 1}}]) assert.notDeepEqual(validateRegistry(bad), [], JSON.stringify(bad).slice(0, 80));
+  for (const bad of [{...ALL, strip: true}, {...ALL, enabled: true}, {...ALL, enabled: true, base: 'http://daten.example.invalid'}, {...ALL, enabled: true, base: 'https://daten.example.invalid/'},
+    {...ALL, slots: 1}, {...ALL, cacheControl: 'no-store'}, {...ALL, mode: 'same-origin', base: 'https://x.example'}, {...ALL, trees: [{id: 'x', prefix: 'quant/', why: 'zu breit'}]},
+    {...ALL, trees: [...ALL.trees, {id: 'doppelt', prefix: 'discover/data/stocks/US_REAL/'}]}, {...ALL, trees: [{id: 'intraday', prefix: 'quant/data/market/intraday/'}]},
+    {...ALL, sizeLimitWhenStripped: {maxBytes: 2000000000, warnBytes: 1}}]) assert.notDeepEqual(validateRegistry(bad), [], JSON.stringify(bad).slice(0, 80));
   assert.deepEqual(validateRegistry(on()), []);
   assert.deepEqual(validateRegistry({...REGISTRY, enabled: true, mode: 'same-origin'}), []);
 });
@@ -79,7 +87,10 @@ test('DX-2: Schalter AUS aendert nichts - kein Hochladen, kein Zeiger, keine Sei
     assert.equal(snapshot(p.site), before, 'Paket byte-gleich');
     assert.equal(existsSync(p.objects), false, 'nichts hochgeladen');
     assert.equal(externalized('discover/data/stocks/US_REAL/NVDA.json'), false);
-    assert.equal(treeOf('discover/data/stocks/US_REAL/NVDA.json'), 'discoverStocks');
+    assert.equal(treeOf('discover/data/stocks/US_REAL/NVDA.json'), null, 'Pilot: Discover bleibt im Paket');
+    assert.equal(treeOf('discover/data/stocks/US_REAL/NVDA.json', ALL), 'discoverStocks');
+    assert.equal(treeOf('quant/data/product/technical-signals-v1/by-ticker/NVDA.json.gz'), 'technicalSignals');
+    assert.equal(externalized('quant/data/product/technical-signals-v1/by-ticker/NVDA.json.gz'), false, 'Schalter aus');
     assert.deepEqual(effectiveSizeLimit(), ALLOWLIST.sizeLimit);
     const report = packageReport(p.site);
     assert.equal(report.maxBytes, ALLOWLIST.sizeLimit.maxBytes); assert.equal('dataOrigin' in report, false);
@@ -98,7 +109,7 @@ test('DX-3: Veroeffentlichung - erst hochladen und pruefen, dann der Zeiger; nur
     const dry = await publish({site: p.site, driver: p.driver, registry: reg, dryRun: true});
     assert.equal(dry.status, 'DRY_RUN'); assert.equal(existsSync(p.objects), false); assert.equal(existsSync(join(p.site, POINTER_PATH)), false);
     const total = collect(p.site, reg).length;
-    assert.equal(total, REGISTRY.trees.length + 2);
+    assert.equal(total, ALL.trees.length + 2);
     const first = await publish({site: p.site, driver: p.driver, registry: reg, sourceCommit: 'c'.repeat(40)});
     assert.equal(first.status, 'PUBLISHED'); assert.equal(first.slot, 0); assert.equal(first.uploaded, total); assert.equal(first.verified, total);
     assert.equal(first.pointer.base, 'https://daten.example.invalid/site/slot-0');
@@ -164,14 +175,38 @@ test('DX-5: Herausnahme aus dem Paket nur mit strip, nur nachweislich Hochgelade
     assert.equal(half.size.reason, 'EXTERNALIZED_TREE_IN_PACKAGE'); assert.equal(half.maxBytes, 1000000000);
     const fresh = await publish({site: p.site, driver: p.driver, registry: reg});
     const result = strip({site: p.site, state: fresh.manifest, registry: reg});
-    assert.equal(result.status, 'STRIPPED'); assert.equal(result.files, REGISTRY.trees.length + 2);
-    for (const t of REGISTRY.trees) assert.equal(existsSync(join(p.site, t.prefix)), false, t.prefix);
+    assert.equal(result.status, 'STRIPPED'); assert.equal(result.files, ALL.trees.length + 2);
+    for (const t of ALL.trees) assert.equal(existsSync(join(p.site, t.prefix)), false, t.prefix);
     assert.equal(readFileSync(join(p.site, 'discover/data/bleibt.json'), 'utf8'), '{"bleibt":true}', 'was nicht in der Registry steht, bleibt');
     assert.equal(existsSync(join(p.site, POINTER_PATH)), true);
     const report = packageReport(p.site, {dataOrigin: reg});
     assert.equal(report.size.status, 'PASS'); assert.deepEqual(report.dataOrigin, {stripped: true, treesLeftInPackage: []});
     assert.equal(report.warnBytes, 900000000);
     assert.equal(plan(p.site, reg).moved.files, 0);
+  } finally { rmSync(p.dir, {recursive: true, force: true}); }
+});
+
+test('DX-5b: Pilot - nur technical-signals-v1 zieht um; die Grenze 1 GB am entpackten Paket gilt erst ohne offene Kandidaten', async () => {
+  const p = paket(), reg = {...REGISTRY, enabled: true, strip: true, base: 'https://daten.example.invalid'};
+  try {
+    const published = await publish({site: p.site, driver: p.driver, registry: reg});
+    assert.deepEqual(published.pointer.prefixes, ['quant/data/product/technical-signals-v1/']);
+    assert.equal(published.files, 2, 'Scherbe a/eins.json und by-ticker/NVDA.json.gz');
+    assert.equal(existsSync(join(p.objects, 'site/slot-0/discover/data/stocks/US_REAL/NVDA.json')), false, 'Discover bleibt im Paket');
+    // Ausgelieferter Zeiger: er bestimmt die Ablage, auch wenn live.json (confirm gescheitert) noch auf der alten steht.
+    const again = await publish({site: p.site, driver: p.driver, registry: {...reg, strip: false}, livePointer: {...published.pointer}});
+    assert.equal(again.slot, 1, 'die ausgelieferte Ablage 0 bleibt unberuehrt');
+    const third = await publish({site: p.site, driver: p.driver, registry: {...reg, strip: false}, livePointer: {schema: 'x', enabled: true, slot: 1}});
+    assert.equal(third.slot, 0, 'unbrauchbarer Zeiger: Rueckfall auf live.json (fehlt: Ablage 0)');
+    const result = strip({site: p.site, state: third.manifest, registry: reg});
+    assert.equal(result.status, 'STRIPPED'); assert.equal(result.files, 2);
+    assert.equal(existsSync(join(p.site, 'quant/data/product/technical-signals-v1')), false);
+    assert.equal(existsSync(join(p.site, 'discover/data/stocks/US_REAL/NVDA.json')), true);
+    const report = packageReport(p.site, {dataOrigin: reg});
+    assert.equal(report.maxBytes, ALLOWLIST.sizeLimit.maxBytes, 'Pilot: Grenze des Pakets wie bisher');
+    assert.deepEqual(report.dataOrigin, {stripped: true, treesLeftInPackage: []});
+    assert.deepEqual(effectiveSizeLimit(reg), ALLOWLIST.sizeLimit);
+    assert.equal(effectiveSizeLimit({...reg, candidates: []}).maxBytes, 1000000000);
   } finally { rmSync(p.dir, {recursive: true, force: true}); }
 });
 
@@ -222,8 +257,9 @@ test('DX-6: Umleiter in der Seite - nur eigene Herkunft, nur die Baeume, Rueckfa
 
 test('DX-7: Nachbarn - Schnellweg, Service Worker, Zugangssperre und feste Adressen passen zum Entwurf', () => {
   // Schnellweg: ein Baum, den der Schnellweg heute ueber das Paket legt, erzwingt bei eingeschaltetem Schalter den Voll-Release.
-  const fast = REGISTRY.trees.filter((t) => FAST_DIRS.some((d) => t.prefix.startsWith(d)) && !FAST_EXCLUDE.some((d) => t.prefix.startsWith(d))).map((t) => t.id);
-  assert.deepEqual(fast, ['longSeries'], 'neuer Baum im Schnellweg: pruefen, ob der Voll-Release nach jeder Aenderung tragbar ist');
+  const fastOf = (trees) => trees.filter((t) => FAST_DIRS.some((d) => t.prefix.startsWith(d)) && !FAST_EXCLUDE.some((d) => t.prefix.startsWith(d))).map((t) => t.id);
+  assert.deepEqual(fastOf(REGISTRY.trees), [], 'Pilot: kein Baum im Schnellweg');
+  assert.deepEqual(fastOf(REGISTRY.candidates || []), ['longSeries'], 'neuer Baum im Schnellweg: pruefen, ob der Voll-Release nach jeder Aenderung tragbar ist');
   assert.equal(isFastData('quant/data/market/discover-series-long/ref_AAPL.json'), true, 'Schalter aus: wie bisher');
   assert.match(read('scripts/ci/intraday-fastpath.mjs'), /if \(externalized\(path\)\) return false;/);
   // Service Worker: fremde Herkunft bleibt unangetastet (der Umleiter braucht dort nichts).
@@ -236,7 +272,20 @@ test('DX-7: Nachbarn - Schnellweg, Service Worker, Zugangssperre und feste Adres
   assert.ok(REGISTRY.neverMove.some((n) => fixed.startsWith(n.prefix)));
   // Der S3-Treiber gibt Cache-Control mit (signiert wie jeder Kopf).
   assert.match(read('scripts/market/storage/s3-driver.mjs'), /opts\.cacheControl\) extra\["cache-control"\] = opts\.cacheControl;/);
-  // Verdrahtung in pages-release.yml gibt es erst mit Bucket und Secrets (Owner): bis dahin ruft kein Workflow das Werkzeug auf.
+  // Verdrahtung (16.12.2026): nur pages-release.yml ruft das Werkzeug auf, nie im Pull Request, publish vor der Zugangssperre,
+  // strip vor der Groessenmessung, confirm erst nach dem erfolgreichen Deployment und nur mit Zeiger.
   const callers = TRACKED.filter((x) => /^\.github\/workflows\/.*\.ya?ml$/.test(x) && /data-origin\.mjs/.test(read(x)));
-  if (REGISTRY.enabled === false) assert.deepEqual(callers, []);
+  assert.deepEqual(callers, ['.github/workflows/pages-release.yml']);
+  const wf = read('.github/workflows/pages-release.yml');
+  const at = (s) => { const i = wf.indexOf(s); assert.ok(i > 0, s); return i; };
+  assert.ok(at('data-origin.mjs publish') < at('- name: Add central client-side Research access gate'), 'publish vor der Zugangssperre');
+  assert.ok(at('data-origin.mjs strip') < at('- name: Measure final public package'), 'strip vor der Messung');
+  assert.ok(at('data-origin.mjs confirm') > at('\n  deploy:\n'), 'confirm nach dem Deployment');
+  for (const name of ['Datenbaeume in den Objektspeicher (data-origin publish)', 'Datenbaeume aus dem Paket nehmen (data-origin strip)']) {
+    const step = wf.slice(at('- name: ' + name), wf.indexOf('\n      - ', at('- name: ' + name) + 10));
+    assert.match(step, /if: github\.event_name != 'pull_request'/, name);
+  }
+  const job = wf.slice(at('\n  data-origin-confirm:'));
+  assert.match(job, /needs\.deploy\.result == 'success' && needs\.package\.outputs\.data_origin_pointer != ''/);
+  assert.match(wf, /--live-pointer="\$L"/, 'die ausgelieferte Seite sagt, welche Ablage live ist');
 });

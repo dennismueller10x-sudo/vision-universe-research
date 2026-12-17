@@ -39,7 +39,6 @@ export function buildReportData({ root, uni, consumerDir }) {
   const rep = reportCalendar({ root, dir: consumerDir, tickers: cols.s, asOf: uni.asOf });
   cols.divYield = keep.map((i, k) => { const d = rep.div[cols.s[k]]; return d > 0 && c.mcap[i] > 0 ? r4(d / c.mcap[i]) : null; });
   cols.repAgo = cols.s.map((t) => rep.ago[t] ?? null);
-  cols.repIn = cols.s.map((t) => rep.next[t] ?? null);
 
   // Kursverlauf je Aktie (ein Jahr) als Form ohne Kursniveau: 32 Punkte, je 0 bis 61 zwischen Tief und Hoch, ein Zeichen je Punkt.
   const { securityIdForTicker } = createRequire(import.meta.url)(join(root, 'core/identity.js'));
@@ -85,16 +84,14 @@ export function buildReportData({ root, uni, consumerDir }) {
 
 const DAY = 864e5;
 const isoDay = (s) => Date.parse(s + 'T00:00:00Z');
-/* Berichtstermine je Ticker. Gemeldet: Einreichdatum des jüngsten Quartals- oder Jahresberichts (filed des jüngsten
-   Zeitraums; ältere Zeiträume tragen das Datum der letzten Wiederholung und taugen nicht als Termin). Nächster Termin,
-   geschätzt: Ende des nächsten Quartals (Ende desselben Quartals im Vorjahr + 364 Tage) plus der Abstand zwischen
-   Quartalsende und Einreichung beim jüngsten Bericht (Jahresbericht 20 Tage länger als ein Quartalsbericht). Keine Termine des Unternehmens, nur der eigene Rhythmus; null, wenn
-   die Schätzung vor dem Datenstand liegt (überfällig) oder Daten fehlen. Dividende: gezahlte Dividenden des letzten
-   Geschäftsjahres (Betrag). */
+/* Je Ticker aus den SEC-Verbraucherdaten: gemeldet = Tage seit der Einreichung des jüngsten Quartals- oder Jahresberichts
+   (filed des jüngsten Zeitraums; ältere Zeiträume tragen das Datum der letzten Wiederholung). Keine Schätzung künftiger
+   Termine (Owner 14.12.2026: Reports zeigen den Stand heute). Dividende: gezahlte Dividenden des letzten Geschäftsjahres
+   (Betrag), nur wenn es höchstens 18 Monate zurückliegt. */
 export function reportCalendar({ root, dir: dirIn, tickers, asOf }) {
-  const want = new Set(tickers), ago = {}, next = {}, div = {};
+  const want = new Set(tickers), ago = {}, div = {};
   const dir = dirIn || join(root, 'quant/data/sec/consumer');
-  if (!existsSync(dir)) return { ago, next, div };
+  if (!existsSync(dir)) return { ago, div };
   const now = isoDay(asOf);
   for (const f of readdirSync(dir)) {
     if (!f.endsWith('.json')) continue;
@@ -105,22 +102,11 @@ export function reportCalendar({ root, dir: dirIn, tickers, asOf }) {
     const a = (d.annual && d.annual.dividends_paid) || [];
     const lastA = a.length ? a[a.length - 1] : null;
     const dv = lastA && typeof lastA[3] === 'number' && now - isoDay(lastA[2]) < 550 * DAY ? Math.abs(lastA[3]) : null;
-    let gone = null, est = null;
-    if (q.length) {
-      const L = q[q.length - 1], end = isoDay(L[2]), filed = isoDay(L[4]);
-      if (filed - end < 200 * DAY) gone = Math.round((now - filed) / DAY);
-      const nextQ = { Q1: 'Q2', Q2: 'Q3', Q3: 'Q4', Q4: 'Q1', FY: 'Q1' }[L[1]];
-      const prev = [...q].reverse().find((r) => r[1] === nextQ && isoDay(r[2]) < end);
-      if (gone != null) {
-        const nEnd = prev ? isoDay(prev[2]) + 364 * DAY : end + 91 * DAY, lagL = filed - end, yearEnd = (x) => x === 'Q4' || x === 'FY';
-        const lag = yearEnd(nextQ) && !yearEnd(L[1]) ? Math.min(lagL + 20 * DAY, 90 * DAY) : !yearEnd(nextQ) && yearEnd(L[1]) ? Math.max(lagL - 20 * DAY, 25 * DAY) : lagL;
-        const e = Math.round((nEnd + lag - now) / DAY);
-        if (nEnd > end && e >= 0 && e <= 120) est = e;
-      }
-    }
-    for (const t of ts) { if (gone != null) ago[t] = gone; if (est != null) next[t] = est; if (dv) div[t] = dv; }
+    let gone = null;
+    if (q.length) { const L = q[q.length - 1], filed = isoDay(L[4]); if (filed - isoDay(L[2]) < 200 * DAY) gone = Math.round((now - filed) / DAY); }
+    for (const t of ts) { if (gone != null) ago[t] = gone; if (dv) div[t] = dv; }
   }
-  return { ago, next, div };
+  return { ago, div };
 }
 
 export async function writeReportData({ root, universe, out, log = console.log }) {

@@ -133,6 +133,8 @@ Lokal erwartete 404: `technical-signals-v1/by-ticker/` und `/core/data/stock-ava
 
 ## 7. Blockaden und Entscheidungen
 
+- **Auslieferung der Technical-Signale aus R2 (Pilot, Steuerung 16.12.2026):** `quant/data/product/technical-signals-v1/` (by-ticker, rund 365 MB komprimiert, größter Posten des Pages-Artefakts) zieht als erster Baum aus `core/registry/data-origin.json` in einen eigenen R2-Bucket (`daten.visionuniverse.de`); Daten, Erzeuger und Leser bleiben unverändert, der Browser fällt bei jedem Speicherfehler auf Pages zurück; eingeschaltet wird erst nach Einrichtung durch den Owner und Go der Steuerung (RUNBOOK §14).
+
 - Keine neuen Anbieter, Dienste oder Modellaufrufe. Die Passwortsperre ist unverändert.
 - Gates wurden nicht abgeschwächt. Die Isolationsgates von Discover, Supertrader und Company Intelligence werden von diesem PR nicht ausgelöst (keine Pfade unter `discover/**`, `supertrader/**`, `scripts/supertrader/**`).
 - Der Ausbruch über Widerstand verlangt eine Zone mit mindestens zwei Swing-Kontakten. Ohne diese Regel meldeten 18 % des Universums einen „Ausbruch“, mit ihr 9 % (Stichtag 23.10.2026).

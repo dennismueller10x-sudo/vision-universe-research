@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-07T06:08:25+00:00",
+  "generated_at_utc": "2026-12-14T06:09:10+00:00",
   "versions": {
     "normalization_schema": "1.0.0",
-    "normalization_logic": "1.19.0",
-    "formula": "1.5.2",
+    "normalization_logic": "1.20.0",
+    "formula": "1.6.0",
     "provider_adapter": "sec-edgar-1.0.0",
     "quality_rules": "1.1.0",
     "metric_registry": {
       "schema_version": 1,
-      "mapping_version": "1.10.0"
+      "mapping_version": "1.12.0"
     }
   },
   "companies": [
@@ -23,15 +23,15 @@
       "rows": 1504,
       "quality": {
         "rules_version": "1.1.0",
-        "total": 41933,
+        "total": 41702,
         "by_severity": {
-          "INFO": 41590,
+          "INFO": 41359,
           "WARNING": 343
         },
         "by_code": {
           "CONCEPT_DISAGREEMENT": 313,
           "RESTATEMENT_CONFLICT": 30,
-          "UNKNOWN_CONCEPT": 41590
+          "UNKNOWN_CONCEPT": 41359
         }
       }
     },
@@ -111,20 +111,20 @@
       "rows": 1504,
       "quality": {
         "rules_version": "1.1.0",
-        "total": 19667,
+        "total": 19916,
         "by_severity": {
-          "INFO": 19378,
+          "INFO": 19625,
           "ERROR": 5,
-          "WARNING": 284
+          "WARNING": 286
         },
         "by_code": {
-          "CONCEPT_DISAGREEMENT": 175,
+          "CONCEPT_DISAGREEMENT": 177,
           "FISCAL_PERIOD_CONFLICT": 6,
           "FUTURE_DATA_LEAK": 5,
           "FUTURE_PERIOD_END": 1,
           "RESTATEMENT_CONFLICT": 101,
           "UNEXPECTED_DURATION": 1,
-          "UNKNOWN_CONCEPT": 19378
+          "UNKNOWN_CONCEPT": 19625
         }
       }
     }

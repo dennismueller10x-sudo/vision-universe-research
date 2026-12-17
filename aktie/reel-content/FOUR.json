@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "FOUR",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Der Zahlungsabwickler, der Touristen die *Mehrwertsteuer* zurückholt.",
   "satz": "Shift4 wickelt Kartenzahlungen für Händler ab, verkauft Kassen-Software und erstattet seit dem Kauf von Global Blue Touristen die Steuer.",
@@ -27,7 +27,7 @@
   },
   "staerken": [
     { "icon": "up", "titel": "Starkes Wachstum", "kurz": "Bruttoumsatz 2025 plus 25 %.", "text": "Der Bruttoumsatz stieg 2025 um 25 % auf 4,18 Mrd. $. Im dritten Quartal 2026 wuchs der Umsatz nach Netzwerkgebühren um 10 % auf 648 Mio. $." },
-    { "icon": "loop", "titel": "Kasse plus Zahlung", "kurz": "Software bindet die Händler.", "text": "Wer Kassensystem und Zahlungsabwicklung aus einer Hand nutzt, wechselt seltener. Die Software-Abos brachten 2025 454 Mio. $." },
+    { "icon": "loop", "titel": "Kasse plus Zahlung", "kurz": "Software neben der Zahlung.", "text": "Shift4 bietet Kassen-Software und Zahlungsabwicklung aus einer Hand. Abos und Sonstiges brachten 2025 454 Mio. $, das sind 11 % des Bruttoumsatzes." },
     { "icon": "globe", "titel": "Neues Standbein", "kurz": "Global Blue bringt Touristen-Geschäft.", "text": "Mit Global Blue kamen 2025 Tax-Free-Shopping und Währungsumrechnung für Reisende dazu, also ein Geschäft außerhalb der USA." }
   ],
   "risiken": [
@@ -41,6 +41,61 @@
     "richtig": 1,
     "text": "Die Zahlungsabwicklung brachte 3.471 von 4.180 Mio. $, also rund 83 % des Bruttoumsatzes."
   },
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "store",
+        "titel": "Wer zahlt",
+        "text": "Hunderttausende Händler; keiner brachte zuletzt mehr als 3 % des Umsatzes."
+      },
+      {
+        "icon": "card",
+        "titel": "Wofür",
+        "text": "Kartenzahlungen abwickeln, Kassen-Software und Steuererstattung für Reisende (Global Blue)."
+      },
+      {
+        "icon": "pct",
+        "titel": "Wie das Geld fließt",
+        "text": "Prozent vom Zahlungsvolumen oder Gebühr je Zahlung; Software als Abo; Provision bei Tax-Free."
+      }
+    ],
+    "beleg": [
+      0
+    ]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Händlerverträge laufen im Schnitt drei Jahre ohne Exklusivität; von 4,18 Mrd. $ Umsatz blieben 2025 nur 119 Mio. $ Gewinn für die Aktionäre.",
+    "begruendung": "Der Bericht nennt größere Rivalen, die Preise senken könnten, und Händler, die zu Wettbewerbern wechseln. Einen belegten Marktanteil nennt er nicht.",
+    "worauf": [
+      { "icon": "cal", "titel": "Verträge ohne Bindung", "text": "Händlerverträge laufen im Schnitt drei Jahre und enthalten keine Exklusivität." },
+      { "icon": "pct", "titel": "Preise und Gebühren", "text": "Rivalen können niedrigere Gebühren bieten; Gibt Shift4 höhere Netzgebühren weiter, können Händler zu Rivalen wechseln." },
+      { "icon": "bank", "titel": "Zukäufe und Schulden", "text": "Das Wachstum kam auch durch Zukäufe; Ende September 2026 standen 5.483 Mio. $ Schulden aus." }
+    ],
+    "beleg": [
+      0,
+      2
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-07-08",
+      "art": "sonstiges",
+      "text": "Shift4 nimmt einen zusätzlichen besicherten Kredit über 1 Mrd. $ auf; die Kreditlinie läuft nun bis Juli 2031.",
+      "beleg": [
+        3
+      ]
+    },
+    {
+      "datum": "2026-11-05",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Umsatz nach Netzwerkgebühren 648 Mio. $ (plus 10 %), Zahlungsvolumen 61 Mrd. $ (plus 11 %).",
+      "beleg": [
+        1
+      ]
+    }
+  ],
   "belege": [
     { "titel": "Shift4 Payments: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1794669/000179466926000010/four-20251231.htm", "abgerufen": "2026-12-09" },
     { "titel": "Shift4: Brief an die Aktionäre drittes Quartal 2026 (SEC Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1794669/000179466926000049/ex991q3.htm", "abgerufen": "2026-12-09" },

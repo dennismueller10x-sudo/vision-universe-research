@@ -1,11 +1,11 @@
 {
   "schemaVersion": "vu-live-e2e-1.0.0",
   "auftrag": "Zero-Cost Realtime V1 §17 (Last) und §18 (E2E)",
-  "checkedAt": "2026-12-09T15:30:42.772Z",
+  "checkedAt": "2026-12-14T15:15:41.656Z",
   "session": {
     "phase": "REGULAR",
-    "localDate": "2026-12-09",
-    "localTime": "10:30:42",
+    "localDate": "2026-12-14",
+    "localTime": "10:15:41",
     "isOpen": true
   },
   "runtime": {
@@ -27,31 +27,31 @@
       "providerEventsPerSecond": 0.67,
       "providerEventsPerSecondPerSymbol": 0.67,
       "client": {
-        "clientMessages": 260,
-        "entries": 260,
+        "clientMessages": 320,
+        "entries": 320,
         "symbolsSeen": 1,
         "perSymbol": {
-          "AAPL": 260
+          "AAPL": 320
         },
         "denied": 0,
         "statusMessages": 40,
         "coalesceDelayMs": {
-          "count": 260,
-          "mean": 715,
+          "count": 320,
+          "mean": 937,
           "p50": 1001,
           "p95": 1002,
           "max": 1002
         }
       },
-      "fanIn": 0.08,
+      "fanIn": 0.06,
       "cpu": {
-        "userMs": 90,
-        "systemMs": 7,
-        "sharePercent": 0.32
+        "userMs": 106,
+        "systemMs": 11,
+        "sharePercent": 0.39
       },
       "memoryMB": {
-        "before": 6.3,
-        "after": 9
+        "before": 6.4,
+        "after": 9.1
       },
       "budget": {
         "requests": 22,
@@ -67,42 +67,42 @@
       "symbols": 5,
       "clients": 20,
       "seconds": 30,
-      "providerMessages": 52,
-      "providerEventsPerSecond": 1.73,
-      "providerEventsPerSecondPerSymbol": 0.35,
+      "providerMessages": 137,
+      "providerEventsPerSecond": 4.57,
+      "providerEventsPerSecondPerSymbol": 0.91,
       "client": {
-        "clientMessages": 160,
-        "entries": 160,
+        "clientMessages": 336,
+        "entries": 336,
         "symbolsSeen": 5,
         "perSymbol": {
-          "AAPL": 44,
-          "NVDA": 32,
-          "MSFT": 24,
-          "AMZN": 40,
-          "META": 20
+          "AAPL": 84,
+          "NVDA": 96,
+          "MSFT": 36,
+          "AMZN": 84,
+          "META": 36
         },
         "denied": 0,
         "statusMessages": 40,
         "coalesceDelayMs": {
-          "count": 160,
-          "mean": 655,
-          "p50": 700,
-          "p95": 1001,
+          "count": 336,
+          "mean": 421,
+          "p50": 344,
+          "p95": 943,
           "max": 1001
         }
       },
-      "fanIn": 0.33,
+      "fanIn": 0.41,
       "cpu": {
-        "userMs": 34,
-        "systemMs": 6,
-        "sharePercent": 0.13
+        "userMs": 78,
+        "systemMs": 9,
+        "sharePercent": 0.29
       },
       "memoryMB": {
         "before": 8.9,
-        "after": 9.1
+        "after": 9.8
       },
       "budget": {
-        "requests": 24,
+        "requests": 28,
         "requestShare": 0,
         "verdict": "OK",
         "symbolsPeak": 5
@@ -115,47 +115,47 @@
       "symbols": 10,
       "clients": 20,
       "seconds": 30,
-      "providerMessages": 155,
-      "providerEventsPerSecond": 5.17,
-      "providerEventsPerSecondPerSymbol": 0.52,
+      "providerMessages": 196,
+      "providerEventsPerSecond": 6.53,
+      "providerEventsPerSecondPerSymbol": 0.65,
       "client": {
-        "clientMessages": 254,
-        "entries": 254,
+        "clientMessages": 304,
+        "entries": 304,
         "symbolsSeen": 10,
         "perSymbol": {
           "AAPL": 42,
-          "NVDA": 22,
-          "MSFT": 30,
-          "AMZN": 14,
-          "META": 20,
-          "GOOGL": 34,
-          "TSLA": 30,
-          "AVGO": 16,
-          "AMD": 12,
-          "NFLX": 34
+          "NVDA": 52,
+          "MSFT": 20,
+          "AMZN": 40,
+          "META": 22,
+          "GOOGL": 16,
+          "TSLA": 16,
+          "AVGO": 28,
+          "AMD": 26,
+          "NFLX": 42
         },
         "denied": 0,
         "statusMessages": 40,
         "coalesceDelayMs": {
-          "count": 254,
-          "mean": 529,
-          "p50": 518,
+          "count": 304,
+          "mean": 543,
+          "p50": 489,
           "p95": 1001,
           "max": 1001
         }
       },
-      "fanIn": 0.61,
+      "fanIn": 0.64,
       "cpu": {
-        "userMs": 111,
-        "systemMs": 14,
-        "sharePercent": 0.42
+        "userMs": 140,
+        "systemMs": 18,
+        "sharePercent": 0.53
       },
       "memoryMB": {
-        "before": 9.6,
-        "after": 9.8
+        "before": 9.7,
+        "after": 10.3
       },
       "budget": {
-        "requests": 29,
+        "requests": 31,
         "requestShare": 0,
         "verdict": "OK",
         "symbolsPeak": 10
@@ -168,62 +168,62 @@
       "symbols": 25,
       "clients": 20,
       "seconds": 30,
-      "providerMessages": 239,
-      "providerEventsPerSecond": 7.97,
-      "providerEventsPerSecondPerSymbol": 0.32,
+      "providerMessages": 293,
+      "providerEventsPerSecond": 9.77,
+      "providerEventsPerSecondPerSymbol": 0.39,
       "client": {
-        "clientMessages": 175,
-        "entries": 199,
+        "clientMessages": 214,
+        "entries": 236,
         "symbolsSeen": 25,
         "perSymbol": {
           "AAPL": 16,
-          "BAC": 16,
-          "NVDA": 12,
-          "PFE": 7,
-          "MSFT": 14,
-          "KO": 16,
-          "AMZN": 11,
-          "PEP": 1,
-          "CSCO": 11,
-          "META": 3,
-          "GOOGL": 13,
-          "TSLA": 9,
-          "AVGO": 5,
+          "BAC": 5,
+          "NVDA": 26,
+          "PFE": 3,
+          "KO": 20,
+          "MSFT": 17,
+          "AMZN": 17,
+          "PEP": 4,
+          "META": 4,
+          "CSCO": 10,
+          "GOOGL": 7,
+          "TSLA": 7,
+          "AVGO": 12,
           "AMD": 7,
-          "NFLX": 12,
-          "JPM": 3,
-          "V": 1,
-          "MA": 6,
-          "XOM": 4,
-          "CVX": 2,
-          "UNH": 4,
-          "LLY": 6,
-          "COST": 1,
-          "WMT": 17,
-          "HD": 2
+          "NFLX": 16,
+          "JPM": 9,
+          "V": 6,
+          "MA": 2,
+          "XOM": 9,
+          "CVX": 1,
+          "UNH": 3,
+          "LLY": 7,
+          "COST": 6,
+          "WMT": 18,
+          "HD": 4
         },
         "denied": 0,
         "statusMessages": 40,
         "coalesceDelayMs": {
-          "count": 199,
-          "mean": 521,
-          "p50": 499,
-          "p95": 1000,
-          "max": 1002
+          "count": 236,
+          "mean": 485,
+          "p50": 480,
+          "p95": 997,
+          "max": 1001
         }
       },
       "fanIn": 1.37,
       "cpu": {
-        "userMs": 117,
-        "systemMs": 7,
-        "sharePercent": 0.41
+        "userMs": 138,
+        "systemMs": 8,
+        "sharePercent": 0.49
       },
       "memoryMB": {
-        "before": 9.6,
-        "after": 10.4
+        "before": 10.2,
+        "after": 10.8
       },
       "budget": {
-        "requests": 33,
+        "requests": 36,
         "requestShare": 0,
         "verdict": "OK",
         "symbolsPeak": 25
@@ -236,87 +236,88 @@
       "symbols": 50,
       "clients": 20,
       "seconds": 30,
-      "providerMessages": 413,
-      "providerEventsPerSecond": 13.77,
-      "providerEventsPerSecondPerSymbol": 0.28,
+      "providerMessages": 521,
+      "providerEventsPerSecond": 17.37,
+      "providerEventsPerSecondPerSymbol": 0.35,
       "client": {
-        "clientMessages": 259,
-        "entries": 341,
-        "symbolsSeen": 49,
+        "clientMessages": 332,
+        "entries": 428,
+        "symbolsSeen": 50,
         "perSymbol": {
-          "BAC": 11,
-          "PANW": 4,
-          "AAPL": 14,
-          "NVDA": 15,
-          "PFE": 5,
-          "VLO": 1,
-          "KO": 21,
+          "AAPL": 21,
+          "BAC": 7,
+          "PANW": 2,
+          "NVDA": 25,
+          "VLO": 6,
+          "PFE": 7,
           "MSFT": 13,
-          "MRK": 2,
-          "AMZN": 8,
-          "PEP": 3,
-          "ABBV": 6,
-          "CSCO": 8,
-          "META": 9,
-          "TMO": 2,
-          "INTC": 23,
-          "NKE": 13,
-          "GOOGL": 13,
-          "TSLA": 15,
+          "KO": 19,
+          "MRK": 3,
+          "AMZN": 18,
+          "ABBV": 7,
+          "PEP": 1,
+          "CSCO": 10,
+          "TMO": 4,
+          "META": 10,
+          "INTC": 27,
+          "NKE": 10,
+          "GOOGL": 8,
+          "TSLA": 4,
           "QCOM": 2,
-          "MCD": 3,
-          "AVGO": 4,
-          "SBUX": 2,
-          "TXN": 1,
-          "ORCL": 2,
-          "AMD": 7,
-          "LOW": 5,
-          "NFLX": 9,
-          "CRM": 6,
-          "UPS": 1,
-          "JPM": 5,
-          "ADBE": 5,
-          "MU": 12,
+          "MCD": 2,
+          "SBUX": 5,
+          "AVGO": 13,
+          "TXN": 8,
+          "ORCL": 12,
+          "AMD": 5,
+          "LOW": 3,
+          "NFLX": 22,
+          "UPS": 2,
+          "CRM": 3,
+          "JPM": 11,
+          "ADBE": 4,
+          "MU": 17,
+          "V": 11,
+          "GS": 4,
           "MA": 4,
-          "GS": 1,
-          "XOM": 2,
-          "MS": 1,
-          "CVX": 5,
-          "CAT": 4,
+          "MS": 8,
+          "XOM": 12,
+          "CAT": 6,
+          "CVX": 7,
           "UNH": 6,
-          "BA": 6,
-          "LLY": 6,
+          "BA": 3,
           "GE": 3,
-          "T": 5,
-          "COST": 3,
-          "WMT": 20,
-          "VZ": 17,
-          "DIS": 7,
-          "HD": 1
+          "LLY": 2,
+          "COST": 7,
+          "T": 4,
+          "WMT": 18,
+          "VZ": 10,
+          "DIS": 10,
+          "HD": 2
         },
         "denied": 0,
         "statusMessages": 40,
         "coalesceDelayMs": {
-          "count": 341,
-          "mean": 478,
-          "p50": 447,
-          "p95": 1000,
-          "max": 1001
+          "count": 428,
+          "mean": 435,
+          "p50": 383,
+          "p95": 973,
+          "max": 1002
         }
       },
-      "fanIn": 1.59,
+      "fanIn": 1.57,
       "cpu": {
-        "userMs": 185,
-        "systemMs": 24,
-        "sharePercent": 0.7
+        "userMs": 194,
+        "systemMs": 27,
+        "sharePercent": 0.74
       },
       "memoryMB": {
-        "before": 10.3,
-        "after": 10.8
+        "before": 10.7,
+        "after": 11.7
       },
       "budget": {
-        "requests": 42,
-        "requestShare": 0,
+        "requests": 48,
+        "requestShare": 0.001,
         "verdict": "OK",
         "symbolsPeak": 50
       },
@@ -335,43 +336,43 @@
     ],
     "seconds": 60,
     "firstTickMs": {
-      "AAPL": 2010,
-      "NVDA": 2010,
-      "MSFT": 2010,
-      "VLO": 20371,
-      "PANW": 6725
+      "AAPL": 2006,
+      "NVDA": 2006,
+      "MSFT": 2006,
+      "VLO": 3609,
+      "PANW": 7322
     },
     "delivered": {
-      "AAPL": 36,
-      "NVDA": 23,
-      "MSFT": 23,
+      "AAPL": 35,
+      "NVDA": 43,
+      "MSFT": 29,
       "VLO": 7,
-      "PANW": 13
+      "PANW": 4
     },
     "client": {
-      "clientMessages": 42,
-      "entries": 102,
+      "clientMessages": 43,
+      "entries": 118,
       "symbolsSeen": 5,
       "perSymbol": {
-        "AAPL": 36,
-        "NVDA": 23,
-        "MSFT": 23,
-        "PANW": 13,
-        "VLO": 7
+        "AAPL": 35,
+        "NVDA": 43,
+        "MSFT": 29,
+        "VLO": 7,
+        "PANW": 4
       },
       "denied": 0,
       "statusMessages": 2,
       "coalesceDelayMs": {
-        "count": 102,
-        "mean": 623,
-        "p50": 652,
-        "p95": 1001,
+        "count": 118,
+        "mean": 508,
+        "p50": 468,
+        "p95": 1000,
         "max": 1001
       }
     },
-    "providerMessages": 125,
+    "providerMessages": 172,
     "budget": {
-      "requests": 8,
+      "requests": 10,
       "requestShare": 0,
       "verdict": "OK"
     },

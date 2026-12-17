@@ -278,6 +278,33 @@ konflikte_aufloesen() {
   return $offen
 }
 
+# ACHTENS (Social Orchestrator, Laeufe 49591123052 am 15.12. und 49336652440 am 14.12.2026, werktags 16:35 UTC
+# an 7 von 8 Handelstagen seit dem 07.12.): ZWEI FLACHE WURZELN, KEINE GEMEINSAME BASIS.
+# Der Checkout ist flach (fetch-depth 1, Kopf = ein Intraday-Takt-Commit). Ein Schritt dazwischen holte main
+# erneut mit --depth=1 (die Social-Suite ruft order-d-done.mjs/asset-hashtag-done.mjs im echten Checkout auf);
+# damit wurde der neue Kopf von main eine ZWEITE flache Wurzel ohne Eltern. Der Rebase fand keine gemeinsame
+# Basis, spielte den fremden Takt-Commit erneut ein ("Rebasing (1/2)", add/add in jedem Tagesverlauf) und brach
+# ab. Ausserhalb der Sitzung (06:35 UTC, Wochenende) bewegt sich main nicht, dort blieb es gruen.
+# Jetzt: ist der Checkout flach und haben HEAD und origin/<branch> keine gemeinsame Basis, wird die Geschichte
+# begrenzt vertieft (--deepen), bis sie sich verbinden. Meist genuegt ein Commit.
+basis_verbinden() {
+  local tiefe rc
+  [ "$(git rev-parse --is-shallow-repository 2>/dev/null)" = true ] || return 0
+  git merge-base HEAD "origin/$BRANCH" >/dev/null 2>&1 && return 0
+  for tiefe in 1 20 200; do
+    echo "Flacher Checkout ohne gemeinsame Basis mit origin/$BRANCH: Geschichte um ${tiefe} Commit(s) vertiefen."
+    rc=0
+    mit_zeitlimit "$FETCH_TIMEOUT" git fetch --deepen="$tiefe" origin "$BRANCH" || rc=$?
+    if [ "$rc" -ne 0 ]; then
+      echo "Vertiefen fehlgeschlagen (Exit ${rc})." >&2
+      return 1
+    fi
+    if git merge-base HEAD "origin/$BRANCH" >/dev/null 2>&1; then return 0; fi
+  done
+  echo "Keine gemeinsame Basis mit origin/$BRANCH, auch nach dem Vertiefen. Abbruch." >&2
+  return 1
+}
+
 rebase_laeuft() {
   [ -d "$(git rev-parse --git-path rebase-merge)" ] || [ -d "$(git rev-parse --git-path rebase-apply)" ]
 }
@@ -293,6 +320,7 @@ rebase_laeuft() {
 # dem Push steht fest: kein offener Rebase, keine ungeloesten Pfade.
 neu_aufsetzen() {
   holen || return 1
+  basis_verbinden || return 1
   # --autostash: die Regressionssuite laesst Dateien mit neuem
   # Zeitstempel ungestaged zurueck; ohne Autostash verweigert git den
   # Rebase und der Lauf verliert seinen Commit (Lauf 34987245529).

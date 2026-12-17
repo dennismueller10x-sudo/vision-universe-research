@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "GNW",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "hook": "Ein Versicherer, der seine größte Sparte *geschlossen* hat und sie weiter verwaltet.",
   "satz": "Ein US-Versicherer mit Mehrheit am Hypothekenversicherer Enact und großem Pflege-Altbestand. Seit November 2026 ist Jerome Upton Chef.",
   "karte": "Hypothekenschutz plus Pflege-Altbestand",
@@ -50,12 +50,36 @@
     "richtig": 1,
     "text": "Der Closed Block verwaltet nur noch alte Pflege-, Lebens- und Rentenpolicen. Neue Pflegepolicen laufen über CareScout."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "home", "titel": "Wer zahlt", "text": "Kreditgeber (Enact: rund 1.600 Kunden) und Versicherte mit alten Pflegepolicen." },
+      { "icon": "shield", "titel": "Wofür", "text": "Schutz vor Ausfällen bei Baukrediten mit wenig Eigenkapital; im Altbestand Pflegeleistungen." },
+      { "icon": "cal", "titel": "Wie das Geld fließt", "text": "Prämien monatlich oder einmalig; 2025 Prämien 3,50 Mrd. $, Kapitalerträge 3,13 Mrd. $." }
+    ],
+    "beleg": [5, 0]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["lizenz"],
+    "satz": "Wer Kredite mit wenig Eigenkapital absichert, braucht von Fannie Mae und Freddie Mac zugelassenen Schutz; Enact hielt je Quartal 12,0 bis 20,4 % des privaten Marktes.",
+    "vergleich": [
+      { "name": "FHA (US-Behörde)", "text": "Staatlicher Wettbewerber mit 35 % Marktanteil in den ersten drei Quartalen 2025 laut Enact-Bericht." },
+      { "name": "VA (US-Behörde)", "text": "Staatlicher Wettbewerber mit 26 % Marktanteil in den ersten drei Quartalen 2025 laut Enact-Bericht." }
+    ],
+    "begruendung": "Gilt nur für Enact; sechs private Versicherer teilen sich den Markt. Der Pflege-Altbestand hat keinen solchen Schutz: bereinigter operativer Verlust 2025 317 Mio. $.",
+    "beleg": [5, 0]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-23", "art": "chefwechsel", "text": "Jerome Upton wird Vorstandschef für den zurückgetretenen Thomas McInerney; Angela Simmons soll ab 1. Januar 2027 Finanzchefin werden.", "beleg": [4] },
+    { "datum": "2026-11-04", "art": "ergebnis", "text": "Drittes Quartal 2026: Closed Block mit bereinigtem Verlust von 146 Mio. $; Genworth erhielt 122 Mio. $ von Enact.", "beleg": [3] }
+  ],
   "belege": [
     { "titel": "Genworth Financial: Jahresbericht 2025 (Form 10-K, Sparten und Umsatzaufteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1276520/000162828026012828/gnw-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "SEC EDGAR: Jahresberichte von Genworth Financial", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=GNW&type=10-K", "abgerufen": "2026-12-06" },
     { "titel": "Genworth Financial: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1276520/000162828026071072/gnw-20260930.htm", "abgerufen": "2026-12-09" },
     { "titel": "Genworth Financial: Ergebnis-Mitteilung drittes Quartal 2026 (SEC, Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1276520/000162828026070165/quarterlyearningsrelease.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Genworth Financial: Rücktritt von CEO McInerney, Jerome Upton wird Chef (Form 8-K, 23.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1276520/000127652026000051/gnw-20261119.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Genworth Financial: Rücktritt von CEO McInerney, Jerome Upton wird Chef (Form 8-K, 23.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1276520/000127652026000051/gnw-20261119.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Enact Holdings: Jahresbericht 2025 (Form 10-K, Wettbewerb, Kunden, GSE-Zulassung)", "url": "https://www.sec.gov/Archives/edgar/data/1823529/000182352926000060/act-20251231.htm", "abgerufen": "2026-12-13" }
   ],
   "datenstand": "2026-09-30"
 }

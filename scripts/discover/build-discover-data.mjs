@@ -2429,8 +2429,14 @@ for (const universe of universes) {
      holt der Intraday-Ingest (scripts/market/ingest-intraday.mjs
      --scope=discover) waehrend der Sitzung Snapshots. Der Rest des
      Universums bekommt seinen Tagesverlauf nach Handelsschluss. */
+  /* Neu an der Boerse: die schlanke Seite steht im Index (unten), damit die Aktienseite sie statt der Master-Ansicht oeffnet. */
+  const kurzSeiten = universe.kind === "real" ? kurzhistorieSeiten(universe) : [];
+  KURZ_SEITEN.set(universe.universeId, kurzSeiten);
   if (universe.kind === "real") {
     const live = new Set();
+    /* Neuemissionen (Owner 15.12.2026, ANT) stehen auf keiner Flaeche (kein Score, keine Reihe), sind aber gefragt:
+       sie bekommen den Tagesverlauf waehrend der Sitzung wie die Titel der Discover-Flaechen. */
+    kurzSeiten.forEach((k) => live.add(k.stock.symbol));
     for (const [, row] of rowsById) (row.cards || []).forEach((c) => live.add(c.symbol));
     sectorPayload.forEach((sp) => sp.cards.forEach((c) => live.add(c.symbol)));
     featured.forEach((f) => live.add(f.symbol));
@@ -2438,7 +2444,7 @@ for (const universe of universes) {
     write(`live-scope/${universe.universeId}.json`, {
       universeId: universe.universeId, generatedAt: universe.generatedAt, asOf: universe.asOf,
       count: live.size, symbols: [...live].sort(),
-      note: "Titel auf Discover-Flaechen. Umfang des Intraday-Ingests waehrend der Sitzung; " +
+      note: "Titel auf Discover-Flaechen und Neuemissionen (Kurzhistorie). Umfang des Intraday-Ingests waehrend der Sitzung; " +
             "gelesen von scripts/market/ingest-intraday.mjs --scope=discover."
     });
     console.log(`     ${universe.universeId.padEnd(9)} Live-Umfang: ${live.size} Titel`);
@@ -2467,9 +2473,6 @@ for (const universe of universes) {
   /* Suchindex: klein genug fuer einen einzigen Abruf. */
   /* Welche Kuerzel eine Aktienseite tragen - der Vertrag mit dem Company
      Master (scripts/universe/build-sec-universe.mjs liest ihn, main). */
-  /* Neu an der Boerse: die schlanke Seite steht im Index, damit die Aktienseite sie statt der Master-Ansicht oeffnet. */
-  const kurzSeiten = universe.kind === "real" ? kurzhistorieSeiten(universe) : [];
-  KURZ_SEITEN.set(universe.universeId, kurzSeiten);
   write(`stock-index/${universe.universeId}.json`, {
     universeId: universe.universeId,
     /* count = Laenge von symbols (Vertrag fuer prune-dead-refs: count == symbols.length); cardCount = Titel mit voller Karte

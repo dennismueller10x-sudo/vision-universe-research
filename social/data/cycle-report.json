@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-12T06:41:27.829Z",
+  "generatedAt": "2026-12-16T16:43:10.165Z",
   "provider": "mock",
   "creativeProvider": [],
   "health": {
-    "generatedAt": "2026-12-12T06:41:27.829Z",
+    "generatedAt": "2026-12-16T16:43:10.165Z",
     "overall": "UNAVAILABLE",
     "counts": {
       "PASS": 6,
@@ -58,9 +58,9 @@
         "state": "WARNING",
         "dataSource": "social/data/signals.json",
         "lastSuccessAt": "2026-09-19T15:46:36.650Z",
-        "failureMode": "Letzter Erfolg vor 2007 h (Frist 48 h).",
+        "failureMode": "Letzter Erfolg vor 2113 h (Frist 48 h).",
         "nextAction": "Pruefen, warum der Lauf ueberfaellig ist.",
-        "detail": "Letzter Erfolg vor 2007 h (Frist 48 h)."
+        "detail": "Letzter Erfolg vor 2113 h (Frist 48 h)."
       },
       {
         "component": "signals.market",
@@ -147,7 +147,7 @@
         "label": "Warteschlange",
         "state": "PASS",
         "dataSource": null,
-        "lastSuccessAt": "2026-12-12T06:41:27.829Z",
+        "lastSuccessAt": "2026-12-16T16:43:10.165Z",
         "failureMode": null,
         "nextAction": null,
         "detail": "Letzter Erfolg vor 0 h."
@@ -177,7 +177,7 @@
         "label": "Kill Switch",
         "state": "PASS",
         "dataSource": "social/config/kill-switch.json",
-        "lastSuccessAt": "2026-12-12T06:41:27.829Z",
+        "lastSuccessAt": "2026-12-16T16:43:10.165Z",
         "failureMode": null,
         "nextAction": null,
         "detail": "Letzter Erfolg vor 0 h."
@@ -421,7 +421,7 @@
   "slate": {
     "ok": false,
     "grund": "PLATTE_VERALTET",
-    "erklaerung": "Die Platte ist 1892 Stunden alt; zulaessig sind 36. Ihre Kursbelege waeren heute falsch datiert.",
+    "erklaerung": "Die Platte ist 1998 Stunden alt; zulaessig sind 36. Ihre Kursbelege waeren heute falsch datiert.",
     "generatedAt": null,
     "themen": 0
   },
@@ -431,21 +431,21 @@
   "published": [],
   "auditEntries": 0,
   "learning": {
-    "measuredPosts": 50,
-    "maturePosts": 39,
-    "awaitingMaturity": 11,
+    "measuredPosts": 57,
+    "maturePosts": 45,
+    "awaitingMaturity": 12,
     "baselineSufficient": false,
-    "baselineReason": "REEL: 24 Beitraege als Vergleichsbasis. | CAROUSEL: 12 Beitraege als Vergleichsbasis. | IMAGE: Nur 3 Beitraege; ab 5 entsteht eine belastbare Basis.",
+    "baselineReason": "REEL: 30 Beitraege als Vergleichsbasis. | CAROUSEL: 12 Beitraege als Vergleichsbasis. | IMAGE: Nur 3 Beitraege; ab 5 entsteht eine belastbare Basis.",
     "evidenceRegime": "BOOTSTRAP",
     "evidenceRecord": {
       "evidenceRegime": "BOOTSTRAP",
-      "assessedAt": "2026-12-12T06:41:27.829Z",
-      "sampleSize": 39,
+      "assessedAt": "2026-12-16T16:43:10.165Z",
+      "sampleSize": 45,
       "cohorts": [
         {
           "cohort": "REEL",
           "regime": "GROWING",
-          "sampleSize": 24,
+          "sampleSize": 30,
           "activeDimensions": [
             "reach",
             "engagement",
@@ -478,7 +478,7 @@
           ],
           "baselineSufficient": true,
           "methodologyVersion": "1.0.0+growing.reel",
-          "reason": "Von der kanonischen Gewichtung sind 68 % belegt, bei 24 Beitraegen. Fuer GROWING genuegt das; fuer die naechste Stufe fehlen Gewichtung 68 % von 85 % und Stichprobe 24 von 50 (Ziel: MATURE)."
+          "reason": "Von der kanonischen Gewichtung sind 68 % belegt, bei 30 Beitraegen. Fuer GROWING genuegt das; fuer die naechste Stufe fehlen Gewichtung 68 % von 85 % und Stichprobe 30 von 50 (Ziel: MATURE)."
         },
         {
           "cohort": "CAROUSEL",
@@ -615,7 +615,7 @@
         "sampleSize": 2
       },
       "9": {
-        "mean": 29,
+        "mean": 27.5,
         "sampleSize": 2
       },
       "10": {
@@ -627,15 +627,15 @@
         "sampleSize": 3
       },
       "12": {
-        "mean": 28.666666666666668,
+        "mean": 28.333333333333332,
         "sampleSize": 3
       },
       "13": {
-        "mean": 35,
+        "mean": 34.25,
         "sampleSize": 4
       },
       "14": {
-        "mean": 18.25,
+        "mean": 17,
         "sampleSize": 4
       },
       "15": {

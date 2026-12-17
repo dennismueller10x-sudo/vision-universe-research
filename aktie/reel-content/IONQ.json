@@ -1,38 +1,187 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "IONQ",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Ein Quantencomputer-Bauer, der jetzt auch eine *Chipfabrik* besitzt.",
   "satz": "Ein US-Unternehmen, das Quantencomputer mit gefangenen Ionen baut und dazu Chipfertigung, Quanten-Netzwerke, Sensoren, Satellitendaten und Cybersicherheit anbietet.",
   "karte": "Quantencomputer mit Ionen",
   "bausteine": [
-    { "icon": "chip", "name": "Quantenrechner" },
-    { "icon": "factory", "name": "Chipfertigung" },
-    { "icon": "antenna", "name": "Netze" }
+    {
+      "icon": "chip",
+      "name": "Quantenrechner"
+    },
+    {
+      "icon": "factory",
+      "name": "Chipfertigung"
+    },
+    {
+      "icon": "antenna",
+      "name": "Netze"
+    }
   ],
   "staerken": [
-    { "icon": "star", "titel": "Hohe Genauigkeit", "kurz": "99,99 % bei Zwei-Qubit-Gattern.", "text": "IonQ gibt an, als erstes und bisher einziges Quantenunternehmen eine Genauigkeit von 99,99 % bei Rechenschritten mit zwei Qubits erreicht zu haben." },
-    { "icon": "up", "titel": "Umsatz wächst schnell", "kurz": "3. Quartal 2026: 173,8 Mio. $.", "text": "Im dritten Quartal 2026 stieg der Umsatz auf 173,8 Mio. $ nach 39,9 Mio. $, auch durch Zukäufe. Für 2026 erwartet IonQ 505 bis 515 Mio. $ Umsatz." },
-    { "icon": "wallet", "titel": "Volle Kasse", "kurz": "Rund 1,7 Mrd. $ Ende September 2026.", "text": "Ende September 2026 hielt IonQ rund 1,7 Mrd. $ in bar und Wertpapieren. Im Oktober 2026 kamen aus einer Kapitalerhöhung rund 2,0 Mrd. $ dazu." }
+    {
+      "icon": "star",
+      "titel": "Hohe Genauigkeit",
+      "kurz": "99,99 % bei Zwei-Qubit-Gattern.",
+      "text": "IonQ gibt an, als erstes und bisher einziges Quantenunternehmen eine Genauigkeit von 99,99 % bei Rechenschritten mit zwei Qubits erreicht zu haben."
+    },
+    {
+      "icon": "up",
+      "titel": "Umsatz wächst schnell",
+      "kurz": "3. Quartal 2026: 173,8 Mio. $.",
+      "text": "Im dritten Quartal 2026 stieg der Umsatz auf 173,8 Mio. $ nach 39,9 Mio. $, auch durch Zukäufe. Für 2026 erwartet IonQ 505 bis 515 Mio. $ Umsatz."
+    },
+    {
+      "icon": "wallet",
+      "titel": "Volle Kasse",
+      "kurz": "Rund 1,7 Mrd. $ Ende September 2026.",
+      "text": "Ende September 2026 hielt IonQ rund 1,7 Mrd. $ in bar und Wertpapieren. Im Oktober 2026 kamen aus einer Kapitalerhöhung rund 2,0 Mrd. $ dazu."
+    }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Hohe Verluste", "kurz": "Über 1 Mrd. $ operativer Verlust.", "text": "In den ersten neun Monaten 2026 lag der operative Verlust bei 1.041,8 Mio. $. Das Nettoergebnis schwankt stark, weil Optionsscheine laufend neu bewertet werden." },
-    { "icon": "flask", "titel": "Technik noch jung", "kurz": "Breite Nutzung steht noch aus.", "text": "Quantencomputer sind noch nicht für viele Aufgaben im Alltag einsetzbar. Ob und wann sich die Technik breit durchsetzt, ist offen." },
-    { "icon": "gear", "titel": "Zukäufe und neue Aktien", "kurz": "SkyWater, Elisity, Kapitalerhöhung.", "text": "Im Juli 2026 übernahm IonQ den Chipfertiger SkyWater, im November 2026 Elisity gegen rund 32 Mio. neue Aktien. Viele Firmen zusammenzuführen ist teuer, neue Aktien verwässern." }
+    {
+      "icon": "down",
+      "titel": "Hohe Verluste",
+      "kurz": "Über 1 Mrd. $ operativer Verlust.",
+      "text": "In den ersten neun Monaten 2026 lag der operative Verlust bei 1.041,8 Mio. $. Das Nettoergebnis schwankt stark, weil Optionsscheine laufend neu bewertet werden."
+    },
+    {
+      "icon": "flask",
+      "titel": "Technik noch jung",
+      "kurz": "Breite Nutzung steht noch aus.",
+      "text": "Quantencomputer sind noch nicht für viele Aufgaben im Alltag einsetzbar. Ob und wann sich die Technik breit durchsetzt, ist offen."
+    },
+    {
+      "icon": "gear",
+      "titel": "Zukäufe und neue Aktien",
+      "kurz": "SkyWater, Elisity, Kapitalerhöhung.",
+      "text": "Im Juli 2026 übernahm IonQ den Chipfertiger SkyWater, im November 2026 Elisity gegen rund 32 Mio. neue Aktien. Viele Firmen zusammenzuführen ist teuer, neue Aktien verwässern."
+    }
   ],
   "quiz": {
     "frage": "Womit rechnen die Quantencomputer von IonQ?",
-    "optionen": ["Gefangenen Ionen", "Supraleitern", "Lichtteilchen"],
+    "optionen": [
+      "Gefangenen Ionen",
+      "Supraleitern",
+      "Lichtteilchen"
+    ],
     "richtig": 0,
     "text": "IonQ nutzt gefangene, elektrisch geladene Atome (Ionen) als Qubits, die Recheneinheiten des Quantencomputers."
   },
   "belege": [
-    { "titel": "IonQ: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1824920/000119312526071562/ionq-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "IonQ: Einreichung des Jahresberichts 2025 bei der SEC (Übersicht)", "url": "https://www.sec.gov/Archives/edgar/data/1824920/000119312526071562/0001193125-26-071562-index.htm", "abgerufen": "2026-12-06" },
-    { "titel": "IonQ: Quartalsbericht Q3 2026 (SEC, Form 10-Q, Periode bis 30.09.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1824920/000119312526449829/ionq-20260930.htm", "abgerufen": "2026-12-09" },
-    { "titel": "IonQ: Ergebnisse drittes Quartal 2026 (SEC, Form 8-K, Anlage 99.1, 05.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1824920/000119312526449779/ionq-ex99_1.htm", "abgerufen": "2026-12-09" },
-    { "titel": "IonQ: Abschluss der Übernahme von SkyWater Technology (SEC, Form 8-K, 31.07.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1824920/000119312526327127/ionq-20260731.htm", "abgerufen": "2026-12-09" },
-    { "titel": "IonQ: Kapitalerhöhung mit Aktien und Optionsscheinen (SEC, Form 8-K, 16.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1824920/000119312526424230/ionq-20261014.htm", "abgerufen": "2026-12-09" }
+    {
+      "titel": "IonQ: Jahresbericht 2025 (Form 10-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1824920/000119312526071562/ionq-20251231.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "IonQ: Einreichung des Jahresberichts 2025 bei der SEC (Übersicht)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1824920/000119312526071562/0001193125-26-071562-index.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "IonQ: Quartalsbericht Q3 2026 (SEC, Form 10-Q, Periode bis 30.09.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1824920/000119312526449829/ionq-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "IonQ: Ergebnisse drittes Quartal 2026 (SEC, Form 8-K, Anlage 99.1, 05.11.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1824920/000119312526449779/ionq-ex99_1.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "IonQ: Abschluss der Übernahme von SkyWater Technology (SEC, Form 8-K, 31.07.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1824920/000119312526327127/ionq-20260731.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "IonQ: Kapitalerhöhung mit Aktien und Optionsscheinen (SEC, Form 8-K, 16.10.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1824920/000119312526424230/ionq-20261014.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "IonQ: Übernahme von Elisity abgeschlossen (SEC, Form 8-K, Item 2.01, 05.11.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1824920/000119312526449779/ionq-20261103.htm",
+      "abgerufen": "2026-12-13"
+    }
+  ],
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "users",
+        "titel": "Wer zahlt",
+        "text": "Kunden, die Quantenrechner nutzen; laut Bericht stammt viel Umsatz von wenigen Kunden."
+      },
+      {
+        "icon": "chip",
+        "titel": "Wofür",
+        "text": "Ganze Quantensysteme, dazu Zugang über AWS, Azure und Google Cloud sowie Beratung."
+      },
+      {
+        "icon": "loop",
+        "titel": "Wie das Geld fließt",
+        "text": "Systeme per Verkauf, Rechenzeit per Cloud-Zugang; 3. Quartal 2026: 173,8 Mio. $ Umsatz."
+      }
+    ],
+    "beleg": [
+      0,
+      2
+    ]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "IonQ nahm 2025 130,0 Mio. $ ein, verlor im Betrieb aber 633,7 Mio. $; Google, IBM und Quantinuum verfolgen laut Bericht eigene Wege zum Quantenrechner.",
+    "begruendung": "Kein Schutz belegt: Der Bericht nennt viele konkurrierende Qubit-Techniken, die Marge liegt weit im Minus; 610 erteilte Patente allein sind kein belegter Vorsprung.",
+    "worauf": [
+      {
+        "icon": "flask",
+        "titel": "Technik",
+        "text": "Gefangene Ionen gegen Supraleiter (Google, IBM), Photonik (PsiQuantum) und andere; wer vorne liegt, ist offen."
+      },
+      {
+        "icon": "dollar",
+        "titel": "Verluste",
+        "text": "Betriebsverlust 2025: 633,7 Mio. $; in den ersten neun Monaten 2026: 1.041,8 Mio. $."
+      },
+      {
+        "icon": "wallet",
+        "titel": "Geldreserve",
+        "text": "Rund 1,66 Mrd. $ Ende September 2026; im Oktober kam eine Kapitalerhöhung über 2,0 Mrd. $ dazu."
+      }
+    ],
+    "beleg": [
+      0,
+      2,
+      5
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-11-03",
+      "art": "uebernahme",
+      "text": "IonQ schließt die Übernahme von Elisity ab und zahlt mit 32,2 Mio. IonQ-Aktien; bis zu 4,3 Mio. weitere hängen an Zielen.",
+      "beleg": [
+        6
+      ]
+    },
+    {
+      "datum": "2026-10-16",
+      "art": "sonstiges",
+      "text": "Kapitalerhöhung abgeschlossen: 50 Mio. Aktien und Vorab-Optionsscheine zu je 40 $, rund 2,0 Mrd. $ vor Kosten.",
+      "beleg": [
+        5
+      ]
+    },
+    {
+      "datum": "2026-07-31",
+      "art": "uebernahme",
+      "text": "Die Übernahme von SkyWater Technology wird abgeschlossen.",
+      "beleg": [
+        4
+      ]
+    }
   ]
 }

@@ -1,22 +1,46 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "LGND",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Verdient an Medikamenten, die *andere* Firmen vermarkten.",
   "satz": "Ligand finanziert und lizenziert Wirkstoffe und erhält dafür Lizenzgebühren auf Medikamente seiner Partner. Dazu kommt der Hilfsstoff Captisol.",
   "karte": "Lizenzgeber für Medikamente",
   "bausteine": [
-    { "icon": "pct", "name": "Lizenzen" },
-    { "icon": "flask", "name": "Captisol" },
-    { "icon": "users", "name": "Partner" }
+    {
+      "icon": "pct",
+      "name": "Lizenzen"
+    },
+    {
+      "icon": "flask",
+      "name": "Captisol"
+    },
+    {
+      "icon": "users",
+      "name": "Partner"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Lizenzgebühren", "icon": "pct", "anteil": 60, "text": "161,0 Mio. $ als Anteil am Umsatz von Medikamenten, die Partner vermarkten." },
-      { "name": "Vertragserlöse", "icon": "key", "anteil": 25, "text": "66,9 Mio. $, vor allem einmalig aus der Abspaltung und Lizenzvergabe rund um Pelthos." },
-      { "name": "Captisol", "icon": "flask", "anteil": 15, "text": "40,2 Mio. $ aus dem Verkauf eines Hilfsstoffs, der Wirkstoffe besser löslich und haltbar macht." }
+      {
+        "name": "Lizenzgebühren",
+        "icon": "pct",
+        "anteil": 60,
+        "text": "161,0 Mio. $ als Anteil am Umsatz von Medikamenten, die Partner vermarkten."
+      },
+      {
+        "name": "Vertragserlöse",
+        "icon": "key",
+        "anteil": 25,
+        "text": "66,9 Mio. $, vor allem einmalig aus der Abspaltung und Lizenzvergabe rund um Pelthos."
+      },
+      {
+        "name": "Captisol",
+        "icon": "flask",
+        "anteil": 15,
+        "text": "40,2 Mio. $ aus dem Verkauf eines Hilfsstoffs, der Wirkstoffe besser löslich und haltbar macht."
+      }
     ]
   },
   "schaetzfrage": {
@@ -26,28 +50,153 @@
     "text": "Die Lizenzgebühren stiegen von 108,8 auf 161,0 Mio. $, ein Plus von 48 %."
   },
   "staerken": [
-    { "icon": "users", "titel": "Viele Partner", "kurz": "Über 200 Lizenzrechte nach XOMA-Kauf.", "text": "Im Juli 2026 übernahm Ligand XOMA Royalty. In den ersten neun Monaten 2026 stiegen die Lizenzgebühren um 46 % auf 161,3 Mio. $, getragen von XOMA, Filspari und Ohtuvayre." },
-    { "icon": "wallet", "titel": "Schlankes Modell", "kurz": "Kein eigener Medikamentenvertrieb.", "text": "Ligand erhält einen Anteil am Umsatz der Partner, ohne selbst Fabriken oder Vertriebsteams für diese Medikamente zu bezahlen." },
-    { "icon": "flask", "titel": "Captisol als Baustein", "kurz": "Hilfsstoff für fremde Arzneien.", "text": "Captisol ist ein chemisch veränderter Zucker-Ring (Cyclodextrin), der Wirkstoffe löslicher und stabiler macht. Hersteller beziehen ihn von Ligand." }
+    {
+      "icon": "users",
+      "titel": "Viele Partner",
+      "kurz": "Über 200 Lizenzrechte nach XOMA-Kauf.",
+      "text": "Im Juli 2026 übernahm Ligand XOMA Royalty. In den ersten neun Monaten 2026 stiegen die Lizenzgebühren um 46 % auf 161,3 Mio. $, getragen von XOMA, Filspari und Ohtuvayre."
+    },
+    {
+      "icon": "wallet",
+      "titel": "Schlankes Modell",
+      "kurz": "Kein eigener Medikamentenvertrieb.",
+      "text": "Ligand erhält einen Anteil am Umsatz der Partner, ohne selbst Fabriken oder Vertriebsteams für diese Medikamente zu bezahlen."
+    },
+    {
+      "icon": "flask",
+      "titel": "Captisol als Baustein",
+      "kurz": "Hilfsstoff für fremde Arzneien.",
+      "text": "Captisol ist ein chemisch veränderter Zucker-Ring (Cyclodextrin), der Wirkstoffe löslicher und stabiler macht. Hersteller beziehen ihn von Ligand."
+    }
   ],
   "risiken": [
-    { "icon": "users", "titel": "Abhängig von Partnern", "kurz": "Weniger Absatz, weniger Gebühren.", "text": "Ligand hat kaum Einfluss darauf, wie gut Partner ihre Medikamente vermarkten. Mit Viking Therapeutics streitet Ligand seit Mai 2026 über eine gekündigte Lizenz." },
-    { "icon": "bank", "titel": "Schulden für Zukäufe", "kurz": "Wandelanleihen netto 1,13 Mrd. $.", "text": "Für Zukäufe gab Ligand im Juni 2026 eine Wandelanleihe über 700 Mio. $ bis 2031 aus. Übernahmekosten und Bewertungsverluste führten im dritten Quartal 2026 zu 28,5 Mio. $ Verlust." },
-    { "icon": "clock", "titel": "Schwankende Bestellungen", "kurz": "Captisol-Umsatz springt.", "text": "Der Captisol-Umsatz stieg 2025 von 30,9 auf 40,2 Mio. $ und fiel in den ersten neun Monaten 2026 auf 24,6 Mio. $, nach 32,4 Mio. $ ein Jahr zuvor. Grund ist laut Ligand der Bestellzeitpunkt." }
+    {
+      "icon": "users",
+      "titel": "Abhängig von Partnern",
+      "kurz": "Weniger Absatz, weniger Gebühren.",
+      "text": "Ligand hat kaum Einfluss darauf, wie gut Partner ihre Medikamente vermarkten. Mit Viking Therapeutics streitet Ligand seit Mai 2026 über eine gekündigte Lizenz."
+    },
+    {
+      "icon": "bank",
+      "titel": "Schulden für Zukäufe",
+      "kurz": "Wandelanleihen netto 1,13 Mrd. $.",
+      "text": "Für Zukäufe gab Ligand im Juni 2026 eine Wandelanleihe über 700 Mio. $ bis 2031 aus. Übernahmekosten und Bewertungsverluste führten im dritten Quartal 2026 zu 28,5 Mio. $ Verlust."
+    },
+    {
+      "icon": "clock",
+      "titel": "Schwankende Bestellungen",
+      "kurz": "Captisol-Umsatz springt.",
+      "text": "Der Captisol-Umsatz stieg 2025 von 30,9 auf 40,2 Mio. $ und fiel in den ersten neun Monaten 2026 auf 24,6 Mio. $, nach 32,4 Mio. $ ein Jahr zuvor. Grund ist laut Ligand der Bestellzeitpunkt."
+    }
   ],
   "quiz": {
     "frage": "Womit verdient Ligand das meiste Geld?",
-    "optionen": ["Lizenzgebühren", "Eigene Medikamente", "Captisol"],
+    "optionen": [
+      "Lizenzgebühren",
+      "Eigene Medikamente",
+      "Captisol"
+    ],
     "richtig": 0,
     "text": "Lizenzgebühren brachten 2025 mit 161,0 Mio. $ rund 60 % des Umsatzes."
   },
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "health",
+        "titel": "Wer zahlt",
+        "text": "Pharmapartner, die Medikamente mit Ligand-Technik anbieten, etwa Amgen, Travere, Recordati, Merck."
+      },
+      {
+        "icon": "flask",
+        "titel": "Wofür",
+        "text": "Ligand finanziert und lizenziert Wirkstoffe; dazu liefert es den Hilfsstoff Captisol an Hersteller."
+      },
+      {
+        "icon": "wallet",
+        "titel": "Wie das Geld fließt",
+        "text": "Lizenzgebühr als Anteil am Partnerumsatz (3 % bei Ohtuvayre); dazu Captisol-Absatz, Meilensteine."
+      }
+    ],
+    "beleg": [
+      7
+    ]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [
+      "lizenz"
+    ],
+    "satz": "Ligand verdient mit, wenn Partner zugelassene Medikamente absetzen; Captisol-Patente laufen laut Bericht bis 2033. Lizenzeinnahmen 2025: 176,9 Mio. $.",
+    "beleg": [
+      7
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-06-25",
+      "art": "sonstiges",
+      "text": "Ligand begibt Wandelanleihen über 700 Mio. $ ohne laufende Zinsen, fällig am 15. September 2031.",
+      "beleg": [
+        4
+      ]
+    },
+    {
+      "datum": "2026-07-14",
+      "art": "uebernahme",
+      "text": "Ligand schließt die Übernahme von XOMA Royalty ab: 39,00 $ je Aktie in bar, dazu Besserungsrechte (CVR).",
+      "beleg": [
+        3
+      ]
+    },
+    {
+      "datum": "2026-10-29",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Lizenzgebühren 70,3 Mio. $ nach 46,6 Mio. $; Gesamtertrag 78,7 Mio. $.",
+      "beleg": [
+        2
+      ]
+    }
+  ],
   "belege": [
-    { "titel": "Ligand: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, SEC 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/886163/000088616326000003/q42025earningsrelease_ex991.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Barchart: Ligand Reports Fourth Quarter and Full Year 2025 Financial Results", "url": "https://www.barchart.com/story/news/438152/ligand-reports-fourth-quarter-and-full-year-2025-financial-results", "abgerufen": "2026-12-09" },
-    { "titel": "Ligand: Ergebnisse drittes Quartal 2026 (Pressemitteilung, SEC 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/886163/000088616326000058/q32026earningsrelease_ex991.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Ligand: Abschluss der Übernahme von XOMA Royalty (8-K, 14.07.2026)", "url": "https://www.sec.gov/Archives/edgar/data/886163/000119312526302660/d108457d8k.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Ligand: Wandelanleihe 0,00 % fällig 2031 (8-K, 25.06.2026)", "url": "https://www.sec.gov/Archives/edgar/data/886163/000119312526282990/d167360d8k.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Ligand: Kündigung der Lizenz mit Viking Therapeutics (8-K, 30.04.2026)", "url": "https://www.sec.gov/Archives/edgar/data/886163/000088616326000027/lgnd-20260424.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Ligand: Quartalsbericht Form 10-Q zum 30.09.2026", "url": "https://www.sec.gov/Archives/edgar/data/886163/000088616326000060/lgnd-20260930.htm", "abgerufen": "2026-12-09" }
+    {
+      "titel": "Ligand: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, SEC 8-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/886163/000088616326000003/q42025earningsrelease_ex991.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Barchart: Ligand Reports Fourth Quarter and Full Year 2025 Financial Results",
+      "url": "https://www.barchart.com/story/news/438152/ligand-reports-fourth-quarter-and-full-year-2025-financial-results",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Ligand: Ergebnisse drittes Quartal 2026 (Pressemitteilung, SEC 8-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/886163/000088616326000058/q32026earningsrelease_ex991.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Ligand: Abschluss der Übernahme von XOMA Royalty (8-K, 14.07.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/886163/000119312526302660/d108457d8k.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Ligand: Wandelanleihe 0,00 % fällig 2031 (8-K, 25.06.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/886163/000119312526282990/d167360d8k.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Ligand: Kündigung der Lizenz mit Viking Therapeutics (8-K, 30.04.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/886163/000088616326000027/lgnd-20260424.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Ligand: Quartalsbericht Form 10-Q zum 30.09.2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/886163/000088616326000060/lgnd-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Ligand: Jahresbericht 2025 (Form 10-K, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/886163/000088616326000006/lgnd-20251231.htm",
+      "abgerufen": "2026-12-13"
+    }
   ]
 }

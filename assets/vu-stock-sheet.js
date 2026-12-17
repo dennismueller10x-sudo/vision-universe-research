@@ -435,7 +435,7 @@
     return '<div class="k-fl k-g12">' + logo(v.ticker, "b") + '<div class="k-f1"><h2 class="k-h2" style="font-size:24px">' + esc(v.name) + '</h2><div class="k-sm k-mut">' + esc(v.ticker) + "</div></div>" +
       '<button type="button" class="k-rnd k-tap k-heart" data-vsk-heart="' + esc(v.ticker) + '" aria-pressed="' + (opt.saved ? "true" : "false") + '" aria-label="' + esc(v.ticker) + ' merken" style="width:44px;height:44px">' + HEART + "</button></div>" +
       /* Owner 18.11.2026: Kurs mit Pille über dem Chart; die Pille folgt dem Zeitraum der Leiste darunter. */
-      (v.price && isNum(v.price.value) ? '<div class="k-fl k-g8 k-mt12" style="align-items:center;flex-wrap:wrap"><span class="k-num" style="font-size:26px" data-vsk-price>' + esc(money(v.price.value, v.price.currency)) + '</span><span data-vsk-move>' + move(v.price.changePct) + '</span></div><div class="k-xs k-mut k-b7 k-mt4" data-vsk-since>1 Tag · zum Vortag</div>' : "") +
+      (v.price && isNum(v.price.value) ? '<div class="k-fl k-g8 k-mt12" style="align-items:center;flex-wrap:wrap"><span class="k-num" style="font-size:26px" data-vsk-price>' + esc(money(v.price.value, v.price.currency)) + '</span><span data-vsk-move>' + move(v.price.changePct) + '</span></div><div class="k-xs k-mut k-b7 k-mt4" data-vsk-since hidden></div>' : "") +
       '<div data-vsk-chart style="margin-top:8px">' + (opt.values ? line(opt.values, opt.width || 430, 130, { fill: true, base: true, sw: 2.2 }) : "") + "</div>" +
       (cards.length ? '<div class="k-fl k-g6 k-mt12" style="align-items:stretch">' + cards.map(function (c) {
         return '<div class="k-f1 k-card" style="padding:10px;border-radius:16px"><div class="k-xs k-mut k-b7">' + c[0] + '</div><div class="k-sm k-b8 k-mt4' + (c[1].tone === "strong" ? " k-lc" : "") + '" style="line-height:1.1">' + esc(c[1].word) + "</div></div>";
@@ -505,11 +505,18 @@
       return { view: WV.view(ix, { instrumentId: id }), strategies: st ? Object.keys(st).length : null, meta: r.meta };
     }).catch(function () { return null; });
   }
-  function seriesPath(ticker, long) { return "/quant/data/market/discover-series" + (long ? "-long" : "") + "/" + ident().securityIdForTicker(ticker) + ".json"; }
-  /** Punkte [[Datum, Schluss]] der kanonischen Reihe (ein Jahr Tagesschlüsse; long: Wochenschlüsse seit Beginn). */
+  function seriesPath(ticker, long, kurz) { return "/quant/data/market/discover-series" + (long ? "-long" : kurz ? "-kurz" : "") + "/" + ident().securityIdForTicker(ticker) + ".json"; }
+  function seriesPoints(s) {
+    return s && s.status === "CALCULATED" && Array.isArray(s.points) ? s.points.filter(function (p) { return p && typeof p[0] === "string" && isNum(p[1]); }) : [];
+  }
+  /** Punkte [[Datum, Schluss]] der kanonischen Reihe (ein Jahr Tagesschlüsse; long: Wochenschlüsse seit Beginn).
+      Neu an der Börse (Owner 15.12.2026, ANT): unter 30 Schlusskursen gibt es discover-series noch nicht; dann gilt die
+      veröffentlichte Kurzreihe discover-series-kurz (dieselbe Tagesreihe, ADR-002, ab dem ersten Handelstag). */
   function loadSeries(ticker, long) {
     return getJSON(seriesPath(ticker, long)).then(function (s) {
-      return s && s.status === "CALCULATED" && Array.isArray(s.points) ? s.points.filter(function (p) { return p && typeof p[0] === "string" && isNum(p[1]); }) : [];
+      var pts = seriesPoints(s);
+      if (pts.length || long || s) return pts;
+      return getJSON(seriesPath(ticker, false, true)).then(function (k) { return k && k.short === true ? seriesPoints(k) : []; });
     });
   }
   /* ------------------------------------------------------------- Kurschart
@@ -560,16 +567,45 @@
       return SQ() ? SQ().load(ticker, { value: price.value, date: String(price.date).slice(0, 10) }, { getJSON: getJSON, identity: ident() }) : null;
     }).catch(function () { return null; });
   }
-  /* ---------------------------------------------- Verlauf außerhalb der Hauptsitzung
-     Owner-Auftrag 10.12.2026 (Tiingo 24x5): unter dem 1T-Chart ein eigener, klar abgesetzter Teil mit der
-     gestrichelten Linie seit dem letzten Schluss (Nachbörse, Nachthandel, Vorbörse), beschriftet und mit Uhrzeiten
-     in deutscher Zeit. Nur Anzeige (ADR-002): Hauptchart, Pille, Reihen und Modelle bleiben auf der Hauptsitzung.
-     Quelle core/extended-quote.js#loadBars (live.visionuniverse.de/quote/bars, 60 s Kanten-Cache); nichts wird
-     gespeichert. Nur bei gewähltem 1T; neu abgefragt höchstens einmal je Minute, nur außerhalb der Hauptsitzung,
-     nur bei sichtbarem Tab. Ohne Baustein (Seiten ohne core/extended-quote.js) oder ohne Daten bleibt er weg. */
-  function extendedPart(host, ticker, reference) {
-    var XQ = root.VUExtendedQuote;
-    return XQ && XQ.mountPart ? XQ.mountPart(host, ticker, { reference: reference, className: "vsk-ext", width: function () { return (host.clientWidth || 624) - 24; } }) : null;
+  /* ---------------------------------------------- 1T „Variante G“ (Owner 12.12.2026)
+     Der 1-Tages-Chart und die Box „Vorbörse“/„Nachbörse“ unter dem Kurs kommen aus assets/vu-day-chart.js (Regel
+     core/day-view.js), in allen Welten gleich: Achse 07:30–23:00 Uhr deutsche Zeit, eine Linie, live nachgeführt.
+     Der frühere gestrichelte Kasten „Vor-/Nachbörse, Nachthandel“ unter dem Chart entfällt. Nur Anzeige (ADR-002). */
+  function dayReady() {
+    return Promise.all([root.VUCore && root.VUCore.DayView ? true : script("/core/day-view.js"),
+      root.VURealtime && root.VURealtime.MarketHours ? true : script("/quant/engines/realtime/market-hours.js")])
+      .then(function () { return root.VUDayChart ? true : script("/assets/vu-day-chart.js"); }).then(function () { return root.VUDayChart || null; });
+  }
+  /** Box unter dem Kurs und Kopf-Modus (sitzung/ruhe) für einen Kursblock `row` (Element mit Kurs und Pille). */
+  function dayHead(row, ticker, price) {
+    return dayReady().then(function (DC) {
+      if (!DC || !row || !row.isConnected) return null;
+      return DC.headBox({ symbol: ticker, after: row, head: row, currency: (price && price.currency) || "USD",
+        official: price && isNum(price.value) && price.date ? { value: price.value, date: String(price.date).slice(0, 10) } : null });
+    }).catch(function () { return null; });
+  }
+  /* Kopf tickt mit (Steuerung 14.12.2026): In der Hauptsitzung meldet dayLive den letzten Punkt desselben 1T-Takts wie das
+     Chartende (assets/vu-day-chart.js#feed: Tagesverlauf und Live-Punkte), Prozent gegen den veröffentlichten Vortagesschluss -
+     wie die Live-Köpfe von Quant, Technical und Discover. Nach Sitzungsende bleibt der letzte Wert, bis der Tag wechselt (dann null).
+     Form wie core/session-quote.js#provisional ({value, changePct, base, label}), damit rangePct gleich rechnet. Nur Anzeige (ADR-002).
+     Liefert eine Funktion zum Abmelden. */
+  function dayLive(ticker, price, fn) {
+    var DC = root.VUDayChart, F = DC && DC.feed ? DC.feed(ticker) : null, DV = root.VUCore && root.VUCore.DayView, live = null;
+    if (!F || !F.sub || !DV || !price || !isNum(price.value) || price.value <= 0 || !price.date) return function () {};
+    var off = String(price.date).slice(0, 10);
+    return F.sub(function () {
+      var fs = F.st;
+      if (!fs) return;
+      if (live && live.day !== fs.day) { live = null; fn(null); }
+      /* Ist der amtliche Schluss schon vom gezeigten Tag, gilt er selbst. */
+      if (!fs.regular || off >= fs.day) return;
+      var m = F.model(), pts = m && m.points ? m.points.filter(function (x) { return x[0] >= fs.session.open && x[0] <= fs.session.close; }) : [];
+      var last = pts[pts.length - 1];
+      if (!last || !isNum(last[1]) || (live && live.at === last[0] && live.value === last[1])) return;
+      var stand = "Stand " + DV.berlinHm(last[0]) + " Uhr";
+      live = { value: last[1], changePct: (last[1] / price.value - 1) * 100, base: price.value, at: last[0], day: fs.day, stand: stand, label: "live · " + stand };
+      fn(live);
+    });
   }
   /**
    * Kurschart mit der einen Zeitleiste in host. opt: {onRange({id, pct, label}), height, label}.
@@ -577,13 +613,9 @@
    */
   function mountChart(host, ticker, opt) {
     var o = opt || {};
-    /* Teil außerhalb der Hauptsitzung (o.extended): Phase und Abruf bei Bedarf nachladen (Vorschau auf jeder Seite). */
-    var extLaden = !o.extended || root.VUExtendedQuote ? Promise.resolve(true)
-      : (root.VURealtime && root.VURealtime.MarketHours ? Promise.resolve(true) : script("/quant/engines/realtime/market-hours.js")).then(function () { return script("/core/extended-quote.js"); });
-    return Promise.all([root.VUChart ? true : script("/assets/vu-chart.js"), root.VUCore && root.VUCore.ChartStandard ? true : script("/core/chart-standard.js"), loadSeries(ticker), extLaden]).then(function (r) {
-      var C = root.VUChart, daily = r[2];
+    return Promise.all([root.VUChart ? true : script("/assets/vu-chart.js"), root.VUCore && root.VUCore.ChartStandard ? true : script("/core/chart-standard.js"), loadSeries(ticker), dayReady()]).then(function (r) {
+      var C = root.VUChart, daily = r[2], DC = r[3];
       if (!C || !host.isConnected) return null;
-      var ext = o.extended ? extendedPart(host, ticker, o.extendedReference) : null;
       var longP = null;
       function long() {
         if (!longP) longP = loadSeries(ticker, true).then(function (lp) {
@@ -593,7 +625,11 @@
         });
         return longP;
       }
-      var ranges = [{ id: "1T", load: function () { var me = this; return loadIntraday(ticker).then(function (d) { if (!d) return []; me.base = d.base; me.sessionEnd = d.sessionEnd; return d.points; }); } }];
+      /* 1T zeichnet sich selbst (Variante G); ohne Baustein der bisherige Tagesverlauf. */
+      var ranges = [DC ? { id: "1T", custom: function (el) {
+        var ref = o.extendedReference ? o.extendedReference() : null;
+        return DC.mount(el, { symbol: ticker, currency: "USD", official: ref ? { value: ref.price, date: ref.date } : null });
+      } } : { id: "1T", load: function () { var me = this; return loadIntraday(ticker).then(function (d) { if (!d) return []; me.base = d.base; me.sessionEnd = d.sessionEnd; return d.points; }); } }];
       ["1W", "1M", "6M", "1J", "3J", "5J"].forEach(function (id) {
         ranges.push({ id: id, load: function () {
           return coversDays(daily, DAYS[id]) ? Promise.resolve(windowOf(daily, DAYS[id])) : long().then(function (lp) { return windowOf(lp, DAYS[id]); });
@@ -606,8 +642,7 @@
       if (C.RANGES.indexOf(initial) < 0) initial = "1J";
       var chart = C.mount(host, { ranges: ranges, initial: initial, fullBar: true, bleed: o.bleed, currency: "USD", label: o.label || ticker, height: o.height,
         onSelect: function (id) { try { root.localStorage.setItem(RANGE_KEY, id === "Max" ? "MAX" : id); } catch (e) { /* ohne Gedächtnis */ } },
-        onRange: function (id, g) { if (ext) ext.show(id === "1T"); if (o.onRange) o.onRange(Object.assign({ id: id }, C.rangeChange(id, g))); } });
-      if (ext && chart) { var dispose = chart.dispose; chart.dispose = function () { ext.dispose(); if (dispose) dispose.apply(chart, arguments); }; }
+        onRange: function (id, g) { if (o.onRange) o.onRange(Object.assign({ id: id }, C.rangeChange(id, g))); } });
       return chart;
     });
   }
@@ -705,18 +740,27 @@
       if (!el) return false;
       el.setAttribute("data-vsk-ticker", t);
       bindHearts(el);
-      var chartHost = el.querySelector("[data-vsk-chart]"), quote = null, lastRange = null;
+      var chartHost = el.querySelector("[data-vsk-chart]"), quoteSQ = null, lastRange = null;
       /* Kopf: vorläufiger Sitzungskurs, solange der amtliche Schluss dieser Sitzung fehlt (sessionQuote). */
       function paintHead(r) {
-        var mv = el.querySelector("[data-vsk-move]"), since = el.querySelector("[data-vsk-since]"), px = el.querySelector("[data-vsk-price]");
+        var mv = el.querySelector("[data-vsk-move]"), since = el.querySelector("[data-vsk-since]"), px = el.querySelector("[data-vsk-price]"), quote = live || quoteSQ;
         if (px && quote) px.textContent = money(quote.value, v.price.currency);
         var day = !r || r.id === "1T";
-        var pct = day ? (quote ? quote.changePct : v.price && isNum(v.price.changePct) ? v.price.changePct : r && r.pct) : r.pct;
+        var SQ = root.VUCore && root.VUCore.SessionQuote;
+        var pct = day ? (quote ? quote.changePct : v.price && isNum(v.price.changePct) ? v.price.changePct : r && r.pct) : quote && SQ ? SQ.rangePct(r, quote) : r.pct;
         if (mv && isNum(pct)) mv.innerHTML = move(pct);
-        if (since) since.textContent = quote ? (day ? quote.label + " · zum Vortag" : r.label + " · Kurs " + quote.label) : r ? r.label : "1 Tag · zum Vortag";
+        /* Variante G: im 1T keine Zeile unter dem Kurs; die Box „Vorbörse“/„Nachbörse“ steht direkt darunter. */
+        if (since) { since.hidden = day; since.textContent = day ? "" : quote ? r.label + " · Kurs " + quote.label : r.label; }
+        if (dh) dh.setRange(day ? "1T" : r.id);
       }
-      sessionQuote(t, v.price).then(function (q) { if (!q || !el.isConnected) return; quote = q; paintHead(lastRange); });
-      if (chartHost) mountChart(chartHost, t, { height: 170, bleed: false, extended: true,
+      var dh = null, row = el.querySelector("[data-vsk-price]");
+      var live = null, liveStop = null;
+      dayHead(row && row.parentNode, t, v.price).then(function (h) {
+        if (!h) return; if (!el.isConnected) { h.dispose(); return; } dh = h; paintHead(lastRange);
+        liveStop = dayLive(t, v.price, function (x) { if (!el.isConnected) { if (liveStop) liveStop(); return; } live = x; paintHead(lastRange); });
+      });
+      sessionQuote(t, v.price).then(function (q) { if (!q || !el.isConnected) return; quoteSQ = q; paintHead(lastRange); });
+      if (chartHost) mountChart(chartHost, t, { height: 170, bleed: false,
         extendedReference: function () { return v.price && isNum(v.price.value) && v.price.date ? { price: v.price.value, date: String(v.price.date).slice(0, 10) } : null; },
         onRange: function (r) { lastRange = r; paintHead(r); } }).then(function (c) { if (!c) loadSeries(t).then(function (p) { if (el.isConnected) drawPreviewChart(el, p); }); });
       var cmp = el.querySelector("[data-vsk-compare]");
@@ -751,8 +795,8 @@
     draw: Object.freeze({ line: line, bars: bars, radar: radar, ring: ring, move: move, icon: icon, logo: logo, HEART: HEART, CHEV: CHEV }),
     fmt: Object.freeze({ num: num, pct: pct, money: money, compact: compact, dateShort: dateShort, esc: esc }),
     html: Object.freeze({ preview: previewHtml, compare: compareHtml }),
-    data: Object.freeze({ ready: ready, getJSON: getJSON, load: load, loadWatch: loadWatch, loadSeries: loadSeries, loadIntraday: loadIntraday, loadDetail: loadDetail, seriesPath: seriesPath, script: script, sessionQuote: sessionQuote }),
-    chart: Object.freeze({ mount: mountChart }),
+    data: Object.freeze({ ready: ready, getJSON: getJSON, load: load, loadWatch: loadWatch, loadSeries: loadSeries, loadIntraday: loadIntraday, loadDetail: loadDetail, seriesPath: seriesPath, script: script, sessionQuote: sessionQuote, dayReady: dayReady }),
+    chart: Object.freeze({ mount: mountChart, dayHead: dayHead, dayLive: dayLive }),
     ui: Object.freeze({ popup: popup, bindHearts: bindHearts, toast: toast, watchStore: watchStore, openCompare: openCompare, comparePartner: comparePartner })
   });
 });

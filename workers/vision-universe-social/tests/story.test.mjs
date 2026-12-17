@@ -1,5 +1,5 @@
 /* =========================================================================
-   VU SOCIAL — Stories (S1–S12). Test-Doubles fuer die Graph API.
+   VU SOCIAL — Stories (S1–S15). Test-Doubles fuer die Graph API.
    Es wird nie eine echte Story veroeffentlicht.
 
    Die Frage dieser Datei: Geht als Story genau das hinaus, was der Owner im
@@ -272,4 +272,72 @@ test("S12 · Eine Story mit einem Bild geht ebenfalls", async () => {
   const p = await tun(env, cookie, `/approval/${item.candidateId}/publish`, { fingerprint: item.contentHash });
   assert.equal(p.status, 200, await p.clone().text());
   assert.equal(freigaben(g).length, 1);
+});
+
+/* ============================================================ FREIGABE AUS DEM CHAT */
+
+const chat = (env, body, mitSchluessel = true) => worker.fetch(post("/social/story/approve", body, mitSchluessel), env);
+
+test("S13 · Chat-Freigabe: nur mit Admin-Schluessel, POST und dem Abdruck aus der Vorbereitung", async () => {
+  const { env, g } = await aufbau();
+  const { prep } = await vorbereitet(env);
+  assert.match(prep.contentHash, /^[a-f0-9]{64}$/);
+  assert.equal((await chat(env, { candidateId: prep.candidateId, contentHash: prep.contentHash }, false)).status, 401);
+  assert.equal((await worker.fetch(request("/social/story/approve" + KEY), env)).status, 405);
+  assert.equal((await chat(env, { candidateId: prep.candidateId })).status, 400);
+  assert.equal((await chat(env, { candidateId: "cand_x", contentHash: prep.contentHash })).status, 400);
+  const falsch = await chat(env, { candidateId: prep.candidateId, contentHash: "0".repeat(64) });
+  assert.equal(falsch.status, 409);
+  assert.equal((await falsch.json()).error, "STALE_CANDIDATE");
+  assert.equal(angelegt(g).length, 0);
+  assert.equal(await readClaim(env, INHALT), null);
+});
+
+test("S14 · Chat-Freigabe sendet genau die gezeigte Story, ein zweiter Ruf sendet nichts", async () => {
+  const { env, g } = await aufbau();
+  const { prep } = await vorbereitet(env);
+  const r = await chat(env, { candidateId: prep.candidateId, contentHash: prep.contentHash });
+  const e = await r.json();
+  assert.equal(r.status, 200, JSON.stringify(e));
+  assert.equal(e.published, true);
+  assert.equal(angelegt(g).length, 3);
+  assert.equal(freigaben(g).length, 3);
+  for (const a of angelegt(g)) assert.match(a.body + a.url, /STORIES/);
+  const zweit = await chat(env, { candidateId: prep.candidateId, contentHash: prep.contentHash });
+  const z = await zweit.json();
+  assert.equal(z.alreadyDecided, true);
+  assert.equal(z.published, true);
+  assert.equal(freigaben(g).length, 3);
+  /* Das Approval Center zeigt dieselbe Entscheidung: kein zweiter Weg zum zweiten Beitrag. */
+  const cookie = await sitzung(env);
+  await tun(env, cookie, "/approval/" + prep.candidateId + "/publish", { fingerprint: prep.contentHash });
+  assert.equal(freigaben(g).length, 3);
+});
+
+test("S15 · Chat-Freigabe mit ausgetauschtem Bild sendet nichts", async () => {
+  const { env, g } = await aufbau();
+  const { prep, item } = await vorbereitet(env);
+  const token = item.payload.imageUrls[0].split("/").slice(-2)[0];
+  await putStoryAsset(env, token, 2, bild(9));
+  const r = await chat(env, { candidateId: prep.candidateId, contentHash: prep.contentHash });
+  assert.notEqual(r.status, 200);
+  assert.equal((await r.json()).published, false);
+  assert.equal(angelegt(g).length, 0);
+});
+
+/* ============================================================ WAS SCHON LIEF */
+
+test("S16 · posted: nur veroeffentlichte Storys, mit Titel und Quelle", async () => {
+  const { env } = await aufbau();
+  const r = await vorbereiten(env, { frames: [1, 2].map((n) => ({ jpegBase64: b64(bild(n)), label: "News " + n,
+    source: "https://www.visionuniverse.de/news/artikel-" + n + "/" })) });
+  const prep = await r.json();
+  const liste = async () => (await worker.fetch(request("/social/story/posted" + KEY), env)).json();
+  assert.equal((await worker.fetch(request("/social/story/posted"), env)).status, 401);
+  assert.deepEqual((await liste()).posted, [], "vorbereitet ist nicht gepostet");
+  const f = await chat(env, { candidateId: prep.candidateId, contentHash: prep.contentHash });
+  assert.equal(f.status, 200);
+  const p = (await liste()).posted;
+  assert.deepEqual(p.map((x) => [x.titel, x.quelle]), [["News 1", "https://www.visionuniverse.de/news/artikel-1/"],
+    ["News 2", "https://www.visionuniverse.de/news/artikel-2/"]]);
 });

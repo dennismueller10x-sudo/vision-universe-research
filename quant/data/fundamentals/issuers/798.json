@@ -6,10 +6,10 @@
       "cik": "0001557798",
       "name": "Tianci International, Inc.",
       "sic": "3576",
-      "rawFacts": 7470,
-      "mappedFacts": 3063,
-      "unmappedFacts": 4494,
-      "calendarYears": 14,
+      "rawFacts": 8095,
+      "mappedFacts": 3268,
+      "unmappedFacts": 5050,
+      "calendarYears": 15,
       "industry": null,
       "industryMetrics": {},
       "fiscalYearEnd": "0731",
@@ -17,15 +17,15 @@
         "CIIT"
       ],
       "status": "INGESTED",
-      "annualPeriods": 14,
-      "quarterlyPeriods": 57,
+      "annualPeriods": 15,
+      "quarterlyPeriods": 59,
       "firstPeriodEnd": "2012-06-13",
-      "lastPeriodEnd": "2026-04-30",
-      "historyYears": 13.0,
+      "lastPeriodEnd": "2026-10-31",
+      "historyYears": 14.0,
       "metrics": {
         "capital_expenditures": {
           "annualPeriods": 0,
-          "quarterlyPeriods": 4,
+          "quarterlyPeriods": 6,
           "firstAvailablePeriod": null,
           "lastAvailablePeriod": null,
           "historyYears": 0.0
@@ -39,7 +39,7 @@
         },
         "free_cash_flow": {
           "annualPeriods": 0,
-          "quarterlyPeriods": 4,
+          "quarterlyPeriods": 6,
           "firstAvailablePeriod": null,
           "lastAvailablePeriod": null,
           "historyYears": 0.0,
@@ -58,25 +58,25 @@
           "historyYears": 0.0
         },
         "net_income": {
-          "annualPeriods": 13,
-          "quarterlyPeriods": 54,
+          "annualPeriods": 14,
+          "quarterlyPeriods": 56,
           "firstAvailablePeriod": "2013-07-31",
-          "lastAvailablePeriod": "2025-07-31",
-          "historyYears": 12.0
+          "lastAvailablePeriod": "2026-07-31",
+          "historyYears": 13.0
         },
         "operating_cash_flow": {
-          "annualPeriods": 13,
-          "quarterlyPeriods": 54,
+          "annualPeriods": 14,
+          "quarterlyPeriods": 56,
           "firstAvailablePeriod": "2013-07-31",
-          "lastAvailablePeriod": "2025-07-31",
-          "historyYears": 12.0
+          "lastAvailablePeriod": "2026-07-31",
+          "historyYears": 13.0
         },
         "revenue": {
-          "annualPeriods": 10,
-          "quarterlyPeriods": 39,
+          "annualPeriods": 11,
+          "quarterlyPeriods": 41,
           "firstAvailablePeriod": "2016-07-31",
-          "lastAvailablePeriod": "2025-07-31",
-          "historyYears": 9.0
+          "lastAvailablePeriod": "2026-07-31",
+          "historyYears": 10.0
         },
         "short_term_debt": {
           "annualPeriods": 2,
@@ -86,18 +86,18 @@
           "historyYears": 1.0
         },
         "stockholders_equity": {
-          "annualPeriods": 14,
-          "quarterlyPeriods": 57,
+          "annualPeriods": 15,
+          "quarterlyPeriods": 59,
           "firstAvailablePeriod": "2012-07-31",
-          "lastAvailablePeriod": "2025-07-31",
-          "historyYears": 13.0
+          "lastAvailablePeriod": "2026-07-31",
+          "historyYears": 14.0
         },
         "total_assets": {
-          "annualPeriods": 14,
-          "quarterlyPeriods": 56,
+          "annualPeriods": 15,
+          "quarterlyPeriods": 58,
           "firstAvailablePeriod": "2012-07-31",
-          "lastAvailablePeriod": "2025-07-31",
-          "historyYears": 13.0
+          "lastAvailablePeriod": "2026-07-31",
+          "historyYears": 14.0
         },
         "total_debt": {
           "annualPeriods": 0,
@@ -117,47 +117,48 @@
         }
       },
       "quality": {
-        "HIGH": 327,
-        "MEDIUM": 22
+        "HIGH": 338,
+        "MEDIUM": 28
       },
       "pit": {
         "state": "PIT_READY",
-        "datableValues": 349,
-        "resolvedValues": 349
+        "datableValues": 366,
+        "resolvedValues": 366
       },
       "qualitySummary": {
-        "rules_version": "1.0.0",
-        "total": 4809,
+        "rules_version": "1.1.0",
+        "total": 5380,
         "by_severity": {
-          "INFO": 4494,
-          "WARNING": 315
+          "INFO": 5050,
+          "WARNING": 330
         },
         "by_code": {
-          "CONCEPT_DISAGREEMENT": 100,
+          "CONCEPT_DISAGREEMENT": 112,
           "FISCAL_PERIOD_CONFLICT": 4,
-          "RESTATEMENT_CONFLICT": 145,
+          "RESTATEMENT_CONFLICT": 148,
           "UNEXPECTED_DURATION": 66,
-          "UNKNOWN_CONCEPT": 4494
+          "UNKNOWN_CONCEPT": 5050
         }
       },
       "latestFiling": {
-        "accession": "0001683168-26-005026",
-        "filing_date": "2026-06-22",
+        "accession": "0001683168-26-009511",
+        "filing_date": "2026-12-14",
         "form": "10-Q",
-        "periodic_filings": 58
+        "periodic_filings": 61,
+        "acceptance_datetime": "2026-12-14T22:15:54.000Z"
       },
       "versions": {
         "normalization_schema": "1.0.0",
-        "normalization_logic": "1.9.0",
-        "formula": "1.2.0",
+        "normalization_logic": "1.20.0",
+        "formula": "1.6.0",
         "provider_adapter": "sec-edgar-1.0.0",
-        "quality_rules": "1.0.0",
+        "quality_rules": "1.1.0",
         "metric_registry": {
           "schema_version": 1,
-          "mapping_version": "1.5.0"
+          "mapping_version": "1.12.0"
         }
       },
-      "sourceDigest": "50c08319294270a0cfbaef2ad66f7ad9ee935484f2f47132b218b28941753bfc",
+      "sourceDigest": "a1082b1b5e348b42729f832a6f0ab8596e9cd325732459a73ea4aad4fd5e9d63",
       "issuerId": "iss_cik_0001557798"
     }
   ]

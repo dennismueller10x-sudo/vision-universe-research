@@ -352,6 +352,8 @@ body.dv2 .dv2-dm dd>p,body.dv2 .dv2-dm dd>div{margin:0;padding:0;font-size:12.5p
   body.dv2 .dv2-head-actions .v2-watch-button:before{content:"\2661";font-size:20px;line-height:1}
   body.dv2 .dv2-head-actions .v2-watch-button[aria-pressed=true]:before{content:"\2665"}
   body.dv2 .dv2-head .vu-shead-id{align-items:flex-start}
+  /* Herz mittig zum Block aus Logo und Name (Steuerung 13.12.2026). */
+  body.dv2 .dv2-head .vu-shead-actions{align-self:center}
   body.dv2 .dv2-dm dl{grid-template-columns:1fr;gap:2px}
   body.dv2 .dv2-dm dt{margin-top:8px}
 }

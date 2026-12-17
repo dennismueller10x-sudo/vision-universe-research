@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "GPGI",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Metall-Kreditkarten und Maschinen für *Kunststoff*-Verpackungen.",
   "satz": "GPGI, früher CompoSecure, ist eine Holding: Ihr gehören der Hersteller von Metall-Kreditkarten CompoSecure und seit 12.01.2026 der Maschinenbauer Husky.",
@@ -76,6 +76,61 @@
     "richtig": 0,
     "text": "Husky wurde 1953 gegründet und sitzt in Bolton in der kanadischen Provinz Ontario."
   },
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "bank",
+        "titel": "Wer zahlt",
+        "text": "Banken, die Metallkarten bestellen, und Hersteller von Kunststoffteilen und Verpackungen."
+      },
+      {
+        "icon": "card",
+        "titel": "Wofür",
+        "text": "Metall-Zahlkarten (CompoSecure) sowie Spritzgussmaschinen, Formen und Ersatzteile (Husky)."
+      },
+      {
+        "icon": "loop",
+        "titel": "Wie das Geld fließt",
+        "text": "Karten je Auftrag; bei Husky rund 65 % des Umsatzes aus Formen, Ersatzteilen und Service."
+      }
+    ],
+    "beleg": [
+      0
+    ]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [
+      "wechselkosten"
+    ],
+    "satz": "Laut Jahresbericht stützen langjährige Bankkunden CompoSecure (rund 75 % Weltmarkt bei Metallkarten, eigene Angabe); Husky erzielt rund 65 % mit Folgegeschäft.",
+    "vergleich": [
+      {
+        "name": "IDEMIA",
+        "text": "Zweiter im Ranking von ABI Research 2023 für Metallkarten, vorn bei der Umsetzung in vielen Ländern."
+      },
+      {
+        "name": "Thales",
+        "text": "Dritter im Ranking von ABI Research 2023, Zweiter bei Innovation; setzt auf Recycling von Metall."
+      }
+    ],
+    "begruendung": "Vorsprung nur bei Metallkarten, Marktanteil ist eine eigene Angabe. Operative Marge von CompoSecure 2019 bis 2024 zwischen 26 und 36 %; zwei Banken brachten 2025 rund 55 % der Umsätze.",
+    "beleg": [
+      0,
+      5,
+      6
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-11-05",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026 (mit Husky, pro forma): Umsatz 509,6 Mio. $, plus 4,5 %; bereinigtes EBITDA 146,3 Mio. $; Schulden 2,1 Mrd. $.",
+      "beleg": [
+        2
+      ]
+    }
+  ],
   "belege": [
     {
       "titel": "GPGI, Inc.: Jahresbericht 2025 (Form 10-K, Geschäft, Kunden, Umsatz)",
@@ -101,6 +156,16 @@
       "titel": "CompoSecure: Mitteilung zum Abschluss der Husky-Übernahme (Form 8-K, Anlage 99.1)",
       "url": "https://www.sec.gov/Archives/edgar/data/1823144/000110465926003019/tm262889d1_ex99-1.htm",
       "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "ABI Research: CompoSecure, IDEMIA und Thales als Marktführer im Ranking für Metall-Zahlkarten (12.12.2023)",
+      "url": "https://abiresearch.com/press/composecure-idemia-and-thales-named-market-leaders-in-abi-researchs-metal-payment-card-competitive-ranking",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "titel": "SEC XBRL-Jahresdaten GPGI, früher CompoSecure (Umsatz, operatives Ergebnis 2019 bis 2024)",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001823144.json",
+      "abgerufen": "2026-12-13"
     }
   ]
 }

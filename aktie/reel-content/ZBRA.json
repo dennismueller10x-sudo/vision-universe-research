@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "ZBRA",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-10-03",
   "hook": "Der *Piep* an der Kasse ist hier ein Milliardengeschäft.",
   "satz": "Zebra baut Barcode-Scanner, Etikettendrucker und robuste Handcomputer, mit denen Handel, Logistik und Kliniken Waren erfassen.",
@@ -50,12 +50,34 @@
     "richtig": 1,
     "text": "Nordamerika bringt 2.695 von 5.396 Mio. $ Umsatz, also rund 50 %."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Firmen in Handel, Logistik, Kliniken, meist über Händler: drei davon mit 15 bis 29 % des Umsatzes." },
+      { "icon": "phone", "titel": "Wofür", "text": "Handcomputer, Scanner, Drucker und Kassen-Bildschirme, dazu Software und Dienste." },
+      { "icon": "loop", "titel": "Wie das Geld fließt", "text": "Einmal das Gerät über Händler, danach wiederkehrend Dienste, Verbrauchsmaterial und Software." }
+    ],
+    "beleg": [0]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["wechselkosten"],
+    "satz": "Zebras Geräte sind auf Abläufe der Kunden zugeschnitten, das kann laut Bericht den Wechsel teuer machen; die Bruttomarge lag 2018 bis 2025 stets bei 45 bis 48 %.",
+    "vergleich": [
+      { "name": "Honeywell", "text": "Nennt der Bericht bei Druckern, Scannern und Handcomputern als Wettbewerber." },
+      { "name": "Datalogic", "text": "Nennt der Bericht bei Scannern und Handcomputern als Wettbewerber." }
+    ],
+    "beleg": [0,6]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-20", "art": "sonstiges", "text": "Zebra ersetzt seinen Kreditvertrag: Darlehen und Kreditrahmen von je 1,75 Mrd. $, fällig bis November 2031.", "beleg": [5] }
+  ],
   "belege": [
     { "titel": "Zebra Technologies: Jahresbericht Form 10-K für 2025 (Sparten, Regionen, Kunden)", "url": "https://s23.q4cdn.com/838148541/files/doc_financials/2025/q4/365ec2ee-1101-4298-a941-f7ad70acf78f.pdf", "abgerufen": "2026-12-06" },
     { "titel": "Zebra Technologies Announces Fourth Quarter and Full Year 2025 Results (SEC, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/877212/000087721226000003/zbraex991123125.htm", "abgerufen": "2026-12-06" },
     { "titel": "Zebra Technologies Announces Fourth Quarter and Full Year 2025 Results (Investor Relations)", "url": "https://investors.zebra.com/news-and-events/news/news-details/2026/Zebra-Technologies-Announces-Fourth-Quarter-and-Full-Year-2025-Results/default.aspx", "abgerufen": "2026-12-06" },
     { "titel": "Zebra Technologies: Quartalsbericht 10-Q zum 03.10.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/877212/000162828026069444/zbra-20261003.htm", "abgerufen": "2026-12-09" },
     { "titel": "Zebra Technologies: Ergebnisse drittes Quartal 2026 (Pressemitteilung, 8-K Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/877212/000162828026069148/zbraex99120261003.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Zebra Technologies: 8-K vom 24.11.2026 (neuer Kreditvertrag bis 2031)", "url": "https://www.sec.gov/Archives/edgar/data/877212/000162828026075724/zbra-20261120.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Zebra Technologies: 8-K vom 24.11.2026 (neuer Kreditvertrag bis 2031)", "url": "https://www.sec.gov/Archives/edgar/data/877212/000162828026075724/zbra-20261120.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Zebra Technologies: Kennzahlen 2018 bis 2025, Bruttomarge (SEC, XBRL-Unternehmensdaten)", "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000877212.json", "abgerufen": "2026-12-13" }
   ]
 }

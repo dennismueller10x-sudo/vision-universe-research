@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "CSX",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Eine Eisenbahn, die auch *Lastwagen* fährt.",
   "satz": "Eine Güterbahn im Osten der USA, die Chemie, Getreide, Autos, Container und Kohle über ihr eigenes Schienennetz fährt.",
@@ -65,8 +65,8 @@
     {
       "icon": "pin",
       "titel": "Eigenes Schienennetz",
-      "kurz": "Strecken baut niemand einfach nach.",
-      "text": "Die Gleise, Bahnhöfe und Hafenanschlüsse gehören CSX. Ein zweites Netz daneben zu bauen wäre extrem teuer und kaum genehmigungsfähig."
+      "kurz": "Rund 20.000 Streckenmeilen.",
+      "text": "Die Gleise, Bahnhöfe und Hafenanschlüsse gehören CSX: rund 20.000 Streckenmeilen in 26 Staaten östlich des Mississippi."
     },
     {
       "icon": "pct",
@@ -111,6 +111,72 @@
     "richtig": 2,
     "text": "Der Warenverkehr brachte 2025 rund 62 % vom Umsatz, Container 15 % und Kohle 13 %."
   },
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "factory",
+        "titel": "Wer zahlt",
+        "text": "Versender von Chemie, Autos, Lebensmitteln, Containern, Kohle; Chemie allein 2,8 Mrd. $ (2025)."
+      },
+      {
+        "icon": "pin",
+        "titel": "Wofür",
+        "text": "Transport auf rund 20.000 Streckenmeilen in 26 Staaten im Osten, mit Zugang zu über 70 Häfen."
+      },
+      {
+        "icon": "wallet",
+        "titel": "Wie das Geld fließt",
+        "text": "Frachtpreis je Sendung; seit 1980 (Staggers Act) setzen Bahnen ihre Preise selbst, STB überwacht."
+      }
+    ],
+    "beleg": [
+      0
+    ]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Güterzüge brauchen Gleise: CSX betreibt rund 20.000 Streckenmeilen im Osten der USA, mit Norfolk Southern als Hauptrivalen; operative Marge 2025: 32,1 %.",
+    "vergleich": [
+      {
+        "name": "Norfolk Southern",
+        "text": "Hauptrivale auf der Schiene im Gebiet von CSX; will laut Jahresbericht mit Union Pacific fusionieren."
+      },
+      {
+        "name": "Lkw-Frachtführer",
+        "text": "Fahren ähnliche Strecken; laut Jahresbericht ein bedeutender Wettbewerber, Schiffe und Pipelines weniger."
+      }
+    ],
+    "beleg": [
+      0
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-11-17",
+      "art": "sonstiges",
+      "text": "CSX schließt einen neuen Kreditrahmen über 1,2 Mrd. $ (fünf Jahre) und löst den alten ab; nichts gezogen.",
+      "beleg": [
+        8
+      ]
+    },
+    {
+      "datum": "2026-10-21",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Umsatz 4,02 Mrd. $ (+12 %), operative Marge 39,1 %, Menge +5 %.",
+      "beleg": [
+        6
+      ]
+    },
+    {
+      "datum": "2026-10-12",
+      "art": "chefwechsel",
+      "text": "Betriebschef Mike Cory tritt in den Ruhestand; zwei Betriebsleiter berichten nun direkt an CEO Steve Angel.",
+      "beleg": [
+        7
+      ]
+    }
+  ],
   "belege": [
     {
       "titel": "CSX Corp.: Jahresbericht 2025 (Form 10-K, Umsatz nach Geschäftsarten)",
@@ -141,6 +207,9 @@
       "titel": "SEC: CSX Unternehmenszahlen (XBRL, Quartalsbericht Q3 2026)",
       "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000277948.json",
       "abgerufen": "2026-12-09"
-    }
+    },
+    {"titel": "CSX: Ergebnisse drittes Quartal 2026 (Form 8-K, Exhibit 99.1, 21.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/277948/000027794826000039/pressrelease_q32026.htm", "abgerufen": "2026-12-13"},
+    {"titel": "CSX: Ruhestand des Betriebschefs Mike Cory (Form 8-K, Exhibit 99.1, 12.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/277948/000027794826000034/pressrelease_101226.htm", "abgerufen": "2026-12-13"},
+    {"titel": "CSX: Neuer Kreditrahmen über 1,2 Mrd. $ (Form 8-K, 17.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/277948/000095010326017684/dp257074_8k.htm", "abgerufen": "2026-12-13"}
   ]
 }

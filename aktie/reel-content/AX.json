@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "AX",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Eine Bank mit 31 Mrd. $ Bilanz, die Kunden vor allem *online* gewinnt.",
   "satz": "Axos Financial betreibt eine landesweite Online-Bank für Privat- und Firmenkunden und über Axos Clearing Abwicklung und Verwahrung für Broker und Berater.",
@@ -42,11 +42,32 @@
     "richtig": 1,
     "text": "Am 2. Mai 2026 übernahm Axos die US-Privatkundeneinlagen von Jenius Bank, rund 2,3 Mrd. $."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Kreditnehmer zahlen Zinsen, Broker und Berater Gebühren für Abwicklung und Verwahrung." },
+      { "icon": "bank", "titel": "Wofür", "text": "Kredite an Privat- und Firmenkunden, Konten online und Clearing für rund 300 Firmen." },
+      { "icon": "pct", "titel": "Wie das Geld fließt", "text": "Zinsüberschuss ist 84 % der Erträge: Kreditzins minus Einlagenzins; dazu Gebühren." }
+    ],
+    "beleg": [0, 1]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["kosten"],
+    "satz": "Axos wirbt Einlagen über Online-Banking und Partner statt über Filialen, laut Bericht mit mehr Spielraum zum Wachsen. Eigenkapitalrendite 2026: 16,3 % (2025: 17,3 %).",
+    "begruendung": "Der Bericht nennt keine Wettbewerber; der Kostenvorteil ist die Aussage der Firma. Die Effizienzquote stieg 2026 auf 49,5 % (2025: 46,8 %), ein Abstand zu Wettbewerbern ist nicht belegt.",
+    "beleg": [0, 1]
+  },
+  "zuletzt": [
+    { "datum": "2026-10-29", "art": "ergebnis", "text": "Quartal bis 30.09.2026: Gewinn 129,6 Mio. $ (plus 15,4 %), Einlagen 25,4 Mrd. $.", "beleg": [2] },
+    { "datum": "2026-09-21", "art": "uebernahme", "text": "Axos Bank schließt die Übernahme von rund 1,9 Mrd. $ IRA-Einlagen von Capital One ab.", "beleg": [4] },
+    { "datum": "2026-11-25", "art": "chefwechsel", "text": "Raymond Matsumoto, Betriebschef der Axos Bank, geht zum 8. Januar 2027 in den Ruhestand.", "beleg": [5] }
+  ],
   "belege": [
     { "titel": "Axos Financial: Jahresbericht Geschäftsjahr bis 30.06.2026 (Form 10-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1299709/000129970926000060/ax-20260630.htm", "abgerufen": "2026-12-06" },
     { "titel": "Axos Financial: Ergebnisse Geschäftsjahr 2026 (Pressemitteilung, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1299709/000129970926000052/pressrelease20260630axearn.htm", "abgerufen": "2026-12-06" },
     { "titel": "Axos Financial: Ergebnisse Quartal bis 30.09.2026 (SEC, Form 8-K, Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1299709/000129970926000081/pressrelease20260930axearn.htm", "abgerufen": "2026-12-09" },
     { "titel": "Axos Financial: Quartalsbericht bis 30.09.2026 (SEC, Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/1299709/000129970926000083/ax-20260930.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Axos Financial: Übernahme von IRA-Einlagen von Capital One abgeschlossen (SEC, Form 8-K, 21.09.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1299709/000129970926000066/ax-20260921.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Axos Financial: Übernahme von IRA-Einlagen von Capital One abgeschlossen (SEC, Form 8-K, 21.09.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1299709/000129970926000066/ax-20260921.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Axos Financial: Ruhestand des Betriebschefs der Axos Bank (SEC, Form 8-K, 25.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1299709/000129970926000092/ax-20261123.htm", "abgerufen": "2026-12-13" }
   ]
 }

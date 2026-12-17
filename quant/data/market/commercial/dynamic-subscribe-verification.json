@@ -2,7 +2,7 @@
   "schemaVersion": "dynamic-subscribe-verification-1.0.0",
   "frage": "Laesst sich die Tickerliste eines bestehenden Stufe-6-Sockets aendern, ohne die Verbindung neu aufzubauen?",
   "auftrag": "Zero-Cost Realtime V1 §1",
-  "checkedAt": "2026-12-09T15:24:42.548Z",
+  "checkedAt": "2026-12-14T15:09:41.095Z",
   "endpoint": "wss://api.tiingo.com/iex",
   "thresholdLevel": 6,
   "symbols": {
@@ -12,8 +12,8 @@
   "phaseSeconds": 90,
   "session": {
     "phase": "REGULAR",
-    "localDate": "2026-12-09",
-    "localTime": "10:24:42",
+    "localDate": "2026-12-14",
+    "localTime": "10:09:41",
     "isOpen": true,
     "calendarCoverage": true
   },
@@ -24,8 +24,8 @@
     "phase": "control",
     "sekunden": 90,
     "symbols": {
-      "AAPL": 55,
-      "NVDA": 51
+      "AAPL": 95,
+      "NVDA": 133
     },
     "aActive": true,
     "bActive": true,
@@ -34,55 +34,55 @@
   "phases": [
     {
       "phase": "P0_baseline",
-      "from": "2026-12-09T15:26:12.694Z",
-      "to": "2026-12-09T15:27:42.694Z",
+      "from": "2026-12-14T15:11:11.521Z",
+      "to": "2026-12-14T15:12:41.521Z",
       "seconds": 90,
       "symbols": {
-        "AAPL": 81
+        "AAPL": 76
       },
-      "a": 81,
+      "a": 76,
       "b": 0
     },
     {
       "phase": "P1_add",
-      "from": "2026-12-09T15:27:42.694Z",
-      "to": "2026-12-09T15:29:12.695Z",
+      "from": "2026-12-14T15:12:41.521Z",
+      "to": "2026-12-14T15:14:11.521Z",
       "seconds": 90,
       "symbols": {
-        "AAPL": 65,
-        "NVDA": 45
+        "NVDA": 113,
+        "AAPL": 83
       },
-      "a": 65,
-      "b": 45
+      "a": 83,
+      "b": 113
     },
     {
       "phase": "P2_remove",
-      "from": "2026-12-09T15:29:12.695Z",
-      "to": "2026-12-09T15:30:42.696Z",
+      "from": "2026-12-14T15:14:11.521Z",
+      "to": "2026-12-14T15:15:41.523Z",
       "seconds": 90,
       "symbols": {
-        "NVDA": 54
+        "NVDA": 131
       },
       "a": 0,
-      "b": 54
+      "b": 131
     }
   ],
   "serverMessages": [
     {
-      "at": "2026-12-09T15:24:42.663Z",
+      "at": "2026-12-14T15:09:41.416Z",
       "nachricht": {
         "response": {
           "code": 200,
           "message": "Success"
         },
         "data": {
-          "subscriptionId": 62550530
+          "subscriptionId": 64053693
         },
         "messageType": "I"
       }
     },
     {
-      "at": "2026-12-09T15:24:42.663Z",
+      "at": "2026-12-14T15:09:41.416Z",
       "nachricht": {
         "response": {
           "code": 200,
@@ -92,7 +92,7 @@
       }
     },
     {
-      "at": "2026-12-09T15:26:02.665Z",
+      "at": "2026-12-14T15:11:01.416Z",
       "nachricht": {
         "response": {
           "code": 200,
@@ -102,20 +102,20 @@
       }
     },
     {
-      "at": "2026-12-09T15:26:12.722Z",
+      "at": "2026-12-14T15:11:11.578Z",
       "nachricht": {
         "response": {
           "code": 200,
           "message": "Success"
         },
         "data": {
-          "subscriptionId": 62551213
+          "subscriptionId": 64053992
         },
         "messageType": "I"
       }
     },
     {
-      "at": "2026-12-09T15:26:12.722Z",
+      "at": "2026-12-14T15:11:11.578Z",
       "nachricht": {
         "response": {
           "code": 200,
@@ -125,7 +125,7 @@
       }
     },
     {
-      "at": "2026-12-09T15:27:32.723Z",
+      "at": "2026-12-14T15:12:31.580Z",
       "nachricht": {
         "response": {
           "code": 200,
@@ -135,34 +135,7 @@
       }
     },
     {
-      "at": "2026-12-09T15:27:42.708Z",
-      "nachricht": {
-        "response": {
-          "code": 200,
-          "message": "Success"
-        },
-        "data": {
-          "thresholdLevel": "6",
-          "tickers": [
-            "aapl",
-            "nvda"
-          ]
-        },
-        "messageType": "I"
-      }
-    },
-    {
-      "at": "2026-12-09T15:28:52.723Z",
-      "nachricht": {
-        "response": {
-          "code": 200,
-          "message": "HeartBeat"
-        },
-        "messageType": "H"
-      }
-    },
-    {
-      "at": "2026-12-09T15:29:12.710Z",
+      "at": "2026-12-14T15:12:41.576Z",
       "nachricht": {
         "response": {
           "code": 200,
@@ -171,6 +144,33 @@
         "data": {
           "thresholdLevel": "6",
           "tickers": [
+            "nvda",
+            "aapl"
+          ]
+        },
+        "messageType": "I"
+      }
+    },
+    {
+      "at": "2026-12-14T15:13:51.578Z",
+      "nachricht": {
+        "response": {
+          "code": 200,
+          "message": "HeartBeat"
+        },
+        "messageType": "H"
+      }
+    },
+    {
+      "at": "2026-12-14T15:14:11.574Z",
+      "nachricht": {
+        "response": {
+          "code": 200,
+          "message": "Success"
+        },
+        "data": {
+          "thresholdLevel": "6",
+          "tickers": [
             "nvda"
           ]
         },
@@ -178,7 +178,7 @@
       }
     },
     {
-      "at": "2026-12-09T15:30:12.727Z",
+      "at": "2026-12-14T15:15:11.579Z",
       "nachricht": {
         "response": {
           "code": 200,
@@ -190,7 +190,7 @@
   ],
   "sent": [
     {
-      "at": "2026-12-09T15:26:12.694Z",
+      "at": "2026-12-14T15:11:11.521Z",
       "nachricht": {
         "eventName": "subscribe",
         "eventData": {
@@ -203,7 +203,7 @@
       }
     },
     {
-      "at": "2026-12-09T15:27:42.694Z",
+      "at": "2026-12-14T15:12:41.521Z",
       "nachricht": {
         "eventName": "subscribe",
         "eventData": {
@@ -216,7 +216,7 @@
       }
     },
     {
-      "at": "2026-12-09T15:29:12.695Z",
+      "at": "2026-12-14T15:14:11.521Z",
       "nachricht": {
         "eventName": "unsubscribe",
         "eventData": {
@@ -233,14 +233,14 @@
     "stayedOpen": true,
     "closedWith": null,
     "reconnects": 0,
-    "openedAt": "2026-12-09T15:26:12.694Z"
+    "openedAt": "2026-12-14T15:11:11.521Z"
   },
   "evidence": {
     "baselineLeak": 0,
-    "addObserved": 45,
-    "aDuringAdd": 65,
+    "addObserved": 113,
+    "aDuringAdd": 83,
     "aAfterRemove": 0,
-    "bAfterRemove": 54,
+    "bAfterRemove": 131,
     "socketStayedOpen": true,
     "explicitRejection": null
   }

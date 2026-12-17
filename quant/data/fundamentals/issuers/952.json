@@ -466,42 +466,42 @@
     },
     {
       "cik": "0001505952",
-      "name": "DOMO, INC.",
+      "name": "Huckleberry.ai, Inc.",
       "sic": "7372",
-      "rawFacts": 11554,
-      "mappedFacts": 3245,
-      "unmappedFacts": 8682,
+      "rawFacts": 11912,
+      "mappedFacts": 3356,
+      "unmappedFacts": 8936,
       "calendarYears": 10,
       "industry": null,
       "industryMetrics": {},
       "fiscalYearEnd": "0131",
       "tickers": [
-        "DOMO"
+        "HUCK"
       ],
       "status": "INGESTED",
       "annualPeriods": 11,
-      "quarterlyPeriods": 39,
+      "quarterlyPeriods": 40,
       "firstPeriodEnd": "2016-01-31",
-      "lastPeriodEnd": "2026-07-31",
+      "lastPeriodEnd": "2026-10-31",
       "historyYears": 10.0,
       "metrics": {
         "capital_expenditures": {
           "annualPeriods": 10,
-          "quarterlyPeriods": 36,
+          "quarterlyPeriods": 37,
           "firstAvailablePeriod": "2017-01-31",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 9.0
         },
         "eps_diluted": {
           "annualPeriods": 7,
-          "quarterlyPeriods": 22,
+          "quarterlyPeriods": 23,
           "firstAvailablePeriod": "2020-01-31",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 6.0
         },
         "free_cash_flow": {
           "annualPeriods": 10,
-          "quarterlyPeriods": 36,
+          "quarterlyPeriods": 37,
           "firstAvailablePeriod": "2017-01-31",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 9.0,
@@ -514,28 +514,28 @@
         },
         "long_term_debt": {
           "annualPeriods": 9,
-          "quarterlyPeriods": 34,
+          "quarterlyPeriods": 35,
           "firstAvailablePeriod": "2018-01-31",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 8.0
         },
         "net_income": {
           "annualPeriods": 10,
-          "quarterlyPeriods": 37,
+          "quarterlyPeriods": 38,
           "firstAvailablePeriod": "2017-01-31",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 9.0
         },
         "operating_cash_flow": {
           "annualPeriods": 10,
-          "quarterlyPeriods": 36,
+          "quarterlyPeriods": 37,
           "firstAvailablePeriod": "2017-01-31",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 9.0
         },
         "revenue": {
           "annualPeriods": 10,
-          "quarterlyPeriods": 37,
+          "quarterlyPeriods": 38,
           "firstAvailablePeriod": "2017-01-31",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 9.0
@@ -549,14 +549,14 @@
         },
         "stockholders_equity": {
           "annualPeriods": 11,
-          "quarterlyPeriods": 37,
+          "quarterlyPeriods": 38,
           "firstAvailablePeriod": "2016-01-31",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 10.0
         },
         "total_assets": {
           "annualPeriods": 9,
-          "quarterlyPeriods": 34,
+          "quarterlyPeriods": 35,
           "firstAvailablePeriod": "2018-01-31",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 8.0
@@ -579,45 +579,47 @@
         }
       },
       "quality": {
-        "HIGH": 351,
+        "HIGH": 359,
         "MEDIUM": 2
       },
       "pit": {
         "state": "PIT_READY",
-        "datableValues": 353,
-        "resolvedValues": 353
+        "datableValues": 361,
+        "resolvedValues": 361
       },
       "qualitySummary": {
-        "rules_version": "1.0.0",
-        "total": 8699,
+        "rules_version": "1.1.0",
+        "total": 8954,
         "by_severity": {
-          "INFO": 8682,
-          "WARNING": 17
+          "INFO": 8936,
+          "WARNING": 18
         },
         "by_code": {
           "CONCEPT_DISAGREEMENT": 14,
+          "PERIOD_MISMATCH": 1,
           "RESTATEMENT_CONFLICT": 3,
-          "UNKNOWN_CONCEPT": 8682
+          "UNKNOWN_CONCEPT": 8936
         }
       },
       "latestFiling": {
-        "accession": "0001628280-26-060537",
-        "filing_date": "2026-09-03",
+        "accession": "0001628280-26-079360",
+        "filing_date": "2026-12-15",
         "form": "10-Q",
-        "periodic_filings": 33
+        "periodic_filings": 34,
+        "acceptance_datetime": "2026-12-15T22:02:09.000Z"
       },
       "versions": {
         "normalization_schema": "1.0.0",
-        "normalization_logic": "1.9.0",
-        "formula": "1.2.0",
+        "normalization_logic": "1.20.0",
+        "formula": "1.6.0",
         "provider_adapter": "sec-edgar-1.0.0",
-        "quality_rules": "1.0.0",
+        "quality_rules": "1.1.0",
         "metric_registry": {
           "schema_version": 1,
-          "mapping_version": "1.5.0"
+          "mapping_version": "1.12.0"
         }
       },
-      "sourceDigest": "948c9a06dd3b96870b1525fe5d3e72a55a73f2925d2228951976a270f41fcf01",
+      "sourceDigest": "d05e054c91b06e33b4a0350c3108c94503fa57ee5497c494eaac82ad32caa369",
       "issuerId": "iss_cik_0001505952"
     },
     {

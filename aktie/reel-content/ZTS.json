@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "ZTS",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "hook": "Ein Pharmakonzern, dessen Patienten *bellen* und miauen.",
   "satz": "Zoetis entwickelt und verkauft Medikamente, Impfstoffe und Tests für Haustiere und Nutztiere in aller Welt.",
   "karte": "Pharmakonzern für Tiere",
@@ -72,14 +72,14 @@
     {
       "icon": "heart",
       "titel": "Halter zahlen selbst",
-      "kurz": "Kaum Preisdruck durch Krankenkassen.",
-      "text": "Tierarztkosten tragen meist die Halter direkt. Anders als bei Menschenmedizin verhandeln selten Kassen oder Behörden über die Preise."
+      "kurz": "Meist von den Haltern selbst bezahlt.",
+      "text": "Laut Jahresbericht ist das Geschäft überwiegend selbst bezahlt: Die Tierhalter tragen die Kosten meist direkt."
     },
     {
       "icon": "star",
       "titel": "Bekannte Marken",
       "kurz": "Apoquel und Simparica Trio.",
-      "text": "Die Mittel gegen Juckreiz brachten 2025 laut Unternehmen rund 1,7 Mrd. $, die Simparica-Reihe gegen Parasiten rund 1,5 Mrd. $ Umsatz."
+      "text": "Laut Jahresbericht trug Apoquel gegen Juckreiz 2025 rund 12 % zum Umsatz bei, die Simparica-Reihe gegen Parasiten rund 16 %."
     },
     {
       "icon": "globe",
@@ -138,7 +138,74 @@
       "titel": "Zoetis: Quartalsbericht zum 30.09.2026 (Form 10-Q, Umsatz nach Produktgruppen)",
       "url": "https://www.sec.gov/Archives/edgar/data/1555280/000155528026000050/zts-20260930.htm",
       "abgerufen": "2026-12-09"
-    }
+    },
+    { "titel": "Elanco: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://elanco.com/us/newsroom/press-releases/elanco-animal-health-reports-fourth-quarter-2025-results", "abgerufen": "2026-12-13" },
+    { "titel": "Merck: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Animal Health, Bravecto)", "url": "https://www.merck.com/wp-content/uploads/sites/124/2026/02/4Q25-Merck-Earnings-Announcement.pdf", "abgerufen": "2026-12-13" },
+    { "titel": "Zoetis: Form 8-K, neuer Finanzchef (06.08.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1555280/000119312526338080/d166736d8k.htm", "abgerufen": "2026-12-13" }
   ],
-  "datenstand": "2026-09-30"
+  "datenstand": "2026-09-30",
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "users",
+        "titel": "Wer zahlt",
+        "text": "Tierärzte und Landwirte, meist über Großhändler; der größte stand 2025 für 16 % des Umsatzes."
+      },
+      {
+        "icon": "flask",
+        "titel": "Wofür",
+        "text": "Medikamente, Impfstoffe und Tests für Hunde, Katzen, Rinder, Schweine, Geflügel und Fische."
+      },
+      {
+        "icon": "box",
+        "titel": "Wie das Geld fließt",
+        "text": "Je Packung oder Dosis: 2025 kamen 70 % des Umsatzes von Haustieren, 29 % von Nutztieren."
+      }
+    ],
+    "beleg": [
+      0,
+      1
+    ]
+  },
+  "burggraben": {
+    "fall": "klar",
+    "arten": [
+      "marke"
+    ],
+    "satz": "Tierärzte bleiben laut Zoetis oft bei der Marke, auch nach Patentablauf; Zoetis ist nach Umsatz die größte Tiergesundheitsfirma, Bruttomarge 2025: 71,8 %.",
+    "vergleich": [
+      {
+        "name": "Merck Animal Health",
+        "text": "6,4 Mrd. $ Umsatz 2025 (Zoetis: 9,5 Mrd.); Bravecto gegen Parasiten brachte 1,1 Mrd. $, plus 1 %."
+      },
+      {
+        "name": "Elanco",
+        "text": "4,7 Mrd. $ Umsatz 2025; Zenrelia konkurriert im JAK-Markt, laut Elanco mit zweistelligem US-Anteil."
+      }
+    ],
+    "beleg": [
+      0,
+      1,
+      4,
+      5
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-11-05",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Umsatz 2.391 Mio. $, minus 1 %; Haustiere in den USA minus 8 %.",
+      "beleg": [
+        2
+      ]
+    },
+    {
+      "datum": "2026-08-06",
+      "art": "chefwechsel",
+      "text": "James Saccaro wird am 17. August 2026 Finanz- und Betriebschef; Wetteny Joseph gibt den Finanzposten ab.",
+      "beleg": [
+        6
+      ]
+    }
+  ]
 }

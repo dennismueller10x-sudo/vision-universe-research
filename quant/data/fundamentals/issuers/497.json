@@ -634,9 +634,9 @@
       "cik": "0002047497",
       "name": "Rithm Acquisition Corp.",
       "sic": "6770",
-      "rawFacts": 448,
-      "mappedFacts": 146,
-      "unmappedFacts": 253,
+      "rawFacts": 538,
+      "mappedFacts": 181,
+      "unmappedFacts": 308,
       "calendarYears": 1,
       "industry": null,
       "industryMetrics": {},
@@ -647,11 +647,11 @@
         "RAC-WT"
       ],
       "status": "INGESTED",
-      "annualPeriods": 1,
-      "quarterlyPeriods": 7,
+      "annualPeriods": 2,
+      "quarterlyPeriods": 8,
       "firstPeriodEnd": "2024-11-20",
-      "lastPeriodEnd": "2026-06-30",
-      "historyYears": 0.0,
+      "lastPeriodEnd": "2026-09-30",
+      "historyYears": 1.0,
       "metrics": {
         "capital_expenditures": {
           "annualPeriods": 0,
@@ -688,17 +688,17 @@
           "historyYears": 0.0
         },
         "net_income": {
-          "annualPeriods": 0,
-          "quarterlyPeriods": 5,
-          "firstAvailablePeriod": null,
-          "lastAvailablePeriod": null,
+          "annualPeriods": 1,
+          "quarterlyPeriods": 6,
+          "firstAvailablePeriod": "2026-09-30",
+          "lastAvailablePeriod": "2026-09-30",
           "historyYears": 0.0
         },
         "operating_cash_flow": {
-          "annualPeriods": 0,
-          "quarterlyPeriods": 3,
-          "firstAvailablePeriod": null,
-          "lastAvailablePeriod": null,
+          "annualPeriods": 1,
+          "quarterlyPeriods": 4,
+          "firstAvailablePeriod": "2026-09-30",
+          "lastAvailablePeriod": "2026-09-30",
           "historyYears": 0.0
         },
         "revenue": {
@@ -716,18 +716,18 @@
           "historyYears": 0.0
         },
         "stockholders_equity": {
-          "annualPeriods": 1,
-          "quarterlyPeriods": 7,
+          "annualPeriods": 2,
+          "quarterlyPeriods": 8,
           "firstAvailablePeriod": "2025-09-30",
-          "lastAvailablePeriod": "2025-09-30",
-          "historyYears": 0.0
+          "lastAvailablePeriod": "2026-09-30",
+          "historyYears": 1.0
         },
         "total_assets": {
-          "annualPeriods": 1,
-          "quarterlyPeriods": 6,
+          "annualPeriods": 2,
+          "quarterlyPeriods": 7,
           "firstAvailablePeriod": "2025-09-30",
-          "lastAvailablePeriod": "2025-09-30",
-          "historyYears": 0.0
+          "lastAvailablePeriod": "2026-09-30",
+          "historyYears": 1.0
         },
         "total_debt": {
           "annualPeriods": 0,
@@ -747,46 +747,46 @@
         }
       },
       "quality": {
-        "HIGH": 22,
-        "MEDIUM": 1
+        "HIGH": 31
       },
       "pit": {
         "state": "PIT_READY",
-        "datableValues": 23,
-        "resolvedValues": 23
+        "datableValues": 31,
+        "resolvedValues": 31
       },
       "qualitySummary": {
-        "rules_version": "1.0.0",
-        "total": 301,
+        "rules_version": "1.1.0",
+        "total": 363,
         "by_severity": {
-          "INFO": 253,
-          "WARNING": 48
+          "INFO": 308,
+          "WARNING": 55
         },
         "by_code": {
           "CONCEPT_DISAGREEMENT": 3,
           "RESTATEMENT_CONFLICT": 1,
-          "UNEXPECTED_DURATION": 44,
-          "UNKNOWN_CONCEPT": 253
+          "UNEXPECTED_DURATION": 51,
+          "UNKNOWN_CONCEPT": 308
         }
       },
       "latestFiling": {
-        "accession": "0001104659-26-094140",
-        "filing_date": "2026-08-11",
-        "form": "10-Q",
-        "periodic_filings": 6
+        "accession": "0001104659-26-137006",
+        "filing_date": "2026-12-14",
+        "form": "10-K",
+        "periodic_filings": 7,
+        "acceptance_datetime": "2026-12-14T22:09:49.000Z"
       },
       "versions": {
         "normalization_schema": "1.0.0",
-        "normalization_logic": "1.9.0",
-        "formula": "1.2.0",
+        "normalization_logic": "1.20.0",
+        "formula": "1.6.0",
         "provider_adapter": "sec-edgar-1.0.0",
-        "quality_rules": "1.0.0",
+        "quality_rules": "1.1.0",
         "metric_registry": {
           "schema_version": 1,
-          "mapping_version": "1.5.0"
+          "mapping_version": "1.12.0"
         }
       },
-      "sourceDigest": "21b5f4bf06a5f270b83841c1de4871c6c14520e5e3f6e5ba784909fcc8ea84f9",
+      "sourceDigest": "0b1bc9c7f5fdf346aad23160a868f1fe8983a221ac7d992b185d6d089d37e611",
       "issuerId": "iss_cik_0002047497"
     }
   ]

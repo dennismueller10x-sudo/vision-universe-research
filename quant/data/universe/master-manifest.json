@@ -1,8 +1,8 @@
 {
   "version": "company-master-1.0.0",
   "masterId": "VU_COMPANY_MASTER",
-  "generatedAt": "2026-12-12T07:34:41.183Z",
-  "asOf": "2026-12-12",
+  "generatedAt": "2026-12-16T11:25:54.873Z",
+  "asOf": "2026-12-16",
   "provider": "tiingo",
   "source": {
     "kind": "COMMITTED_GATE_UNIVERSES",
@@ -11,7 +11,7 @@
     "complete": false,
     "incompleteReason": "Das vollstaendige Anbieterverzeichnis liegt in der Arbeitsablage (.market-cache) und wird nicht mit dem Repository ausgeliefert. Ohne Anbieterzugang laesst es sich nicht neu ziehen. Aufgenommen ist deshalb der bereits ausgelieferte Auszug - ein echter Auszug derselben Quelle, aber nicht das Ganze. Mit gesetztem TIINGO_API_KEY holt scripts/market/build-market-universe.mjs das Verzeichnis, und derselbe Lauf hier nimmt dann alles auf.",
     "providerSource": {
-      "rows": 109430,
+      "rows": 109639,
       "note": "Zeilenzahl des Anbieterverzeichnisses, aus dem diese Auszuege stammen."
     },
     "providerRowsSeen": 7842,
@@ -24,7 +24,7 @@
       {
         "file": "quant/data/market/scale/universe-ELIGIBLE_US_EQUITY.json",
         "gate": "ELIGIBLE_US_EQUITY",
-        "securities": 5774
+        "securities": 5765
       },
       {
         "file": "quant/data/market/scale/universe-FULL_UNIVERSE.json",
@@ -2697,19 +2697,19 @@
   },
   "run": {
     "source": "github-actions",
-    "runId": "48941516029",
-    "commit": "a810b4183f8520b00bd52b3617d4cc8d1f163711",
-    "normalizeMs": 124,
-    "syncMs": 127,
-    "shardsWritten": 0,
-    "shardsUnchanged": 646,
-    "publishedBytes": 10149535
+    "runId": "49785075531",
+    "commit": "84a297c82961c666f12b3884e3757eb4735eff0d",
+    "normalizeMs": 75,
+    "syncMs": 106,
+    "shardsWritten": 25,
+    "shardsUnchanged": 621,
+    "publishedBytes": 10150974
   },
   "identifiers": {
     "cikMap": {
       "status": "OK",
-      "generatedAt": "2026-12-09T11:26:04.438Z",
-      "entries": 10338,
+      "generatedAt": "2026-12-16T11:25:53.943Z",
+      "entries": 10348,
       "fromConfig": 1,
       "declaredOverrides": 1,
       "successorResolved": 1,
@@ -2717,7 +2717,7 @@
       "reason": null
     },
     "withIssuerId": 6497,
-    "distinctIssuers": 5492,
+    "distinctIssuers": 5491,
     "withCik": 6497,
     "withName": 7618,
     "withoutName": 223,

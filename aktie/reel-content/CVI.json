@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "CVI",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "hook": "Die Ölraffinerie, die nebenbei *Dünger* für die Felder herstellt.",
   "satz": "CVR Energy betreibt zwei Raffinerien in Kansas und Oklahoma, stellt über CVR Partners Stickstoffdünger her und will zwei weitere Raffinerien übernehmen.",
   "karte": "Raffinerie mit Düngerwerk",
@@ -35,13 +35,40 @@
     "richtig": 1,
     "text": "Die Tochter CVR Partners verkaufte 2025 rund 1,19 Mio. Tonnen Flüssigdünger UAN und 246.000 Tonnen Ammoniak."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "truck", "titel": "Wer zahlt", "text": "Händler, Bahnen, Genossenschaften; der größte Kunde: 12 % der Raffinerie-Erlöse 2025." },
+      { "icon": "drop", "titel": "Wofür", "text": "Benzin, Diesel und Flugkraftstoff aus Rohöl; dazu Ammoniak und Flüssigdünger UAN." },
+      { "icon": "dollar", "titel": "Wie das Geld fließt", "text": "Kraftstoff zum Listenpreis am Terminal oder zum Tagespreis; Dünger zum Marktpreis." }
+    ],
+    "beleg": [6, 0]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Kraftstoff und Dünger sind austauschbare Waren; laut Bericht zählen Preis und Liefersicherheit. 2025 blieben bei 7,2 Mrd. $ Umsatz nur 27 Mio. $ Gewinn.",
+    "worauf": [
+      { "icon": "drop", "titel": "Raffinerie-Marge", "text": "Gewinn hängt am Abstand zwischen Rohöl- und Produktpreis: 45,56 $ je Barrel im 3. Quartal 2026." },
+      { "icon": "leaf", "titel": "Düngerpreise", "text": "Ammoniak und UAN sind laut Bericht weltweit gehandelte Waren und folgen dem Weltmarkt." },
+      { "icon": "bank", "titel": "Zukauf von 4,2 Mrd. $", "text": "Die Raffinerien St. Paul Park und Mandan sollen von Marathon übernommen werden; Abschluss steht aus." }
+    ],
+    "begruendung": "Der Bericht nennt Valero, Phillips 66, HF Sinclair und CHS als Wettbewerber in der Region. Der Gewinn schwankt stark mit der Raffinerie-Marge.",
+    "beleg": [6, 2, 3]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-25", "art": "sonstiges", "text": "CVR gibt Anleihen über 1,25 Mrd. $ mit 9,25 % Zins aus, fällig 2032, für den Zukauf von Marathon und zur Ablösung von Anleihen 2028.", "beleg": [4] },
+    { "datum": "2026-11-02", "art": "uebernahme", "text": "CVR vereinbart den Kauf der Raffinerien St. Paul Park und Mandan von Marathon für 4,2 Mrd. $; Abschluss noch offen.", "beleg": [3] },
+    { "datum": "2026-06-18", "art": "chefwechsel", "text": "Dane Neumann, bisher Finanzchef, wird Konzernchef und folgt auf Mark Pytosh.", "beleg": [7] }
+  ],
   "belege": [
     { "titel": "CVR Energy: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, Sparten)", "url": "https://s206.q4cdn.com/146017951/files/doc_news/CVR-Energy-Reports-Fourth-Quarter-and-Full-Year-2025-Results-2026.pdf", "abgerufen": "2026-12-06" },
     { "titel": "CVR Energy Investor Relations: Fourth Quarter and Full-Year 2025 Results", "url": "https://investors.cvrenergy.com/news/news-details/2026/CVR-Energy-Reports-Fourth-Quarter-and-Full-Year-2025-Results/default.aspx", "abgerufen": "2026-12-06" },
     { "titel": "CVR Energy: Ergebnisse drittes Quartal 2026 (Form 8-K, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1376139/000119312526444434/d897437dex991.htm", "abgerufen": "2026-12-09" },
     { "titel": "CVR Energy: Kaufvertrag für St. Paul Park und Mandan, Vorzugsaktien (Form 8-K, 02.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1376139/000119312526444428/d87305d8k.htm", "abgerufen": "2026-12-09" },
     { "titel": "CVR Energy: 9,250 % Senior Secured Notes 2032 über 1,25 Mrd. $ (Form 8-K, 25.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1376139/000137613926000049/cvi-20261125.htm", "abgerufen": "2026-12-09" },
-    { "titel": "CVR Energy: Quartalsbericht 30.09.2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/1376139/000137613926000043/cvi-20260930.htm", "abgerufen": "2026-12-09" }
+    { "titel": "CVR Energy: Quartalsbericht 30.09.2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/1376139/000137613926000043/cvi-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "CVR Energy: Jahresbericht 2025 (Form 10-K, Wettbewerb, Kunden, Düngerpreise)", "url": "https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm", "abgerufen": "2026-12-13" },
+    { "titel": "CVR Energy: Wechsel an der Konzernspitze (Form 8-K, Juni 2026)", "url": "https://www.sec.gov/Archives/edgar/data/1376139/000137613926000034/cvi-20260618.htm", "abgerufen": "2026-12-13" }
   ],
   "datenstand": "2026-09-30"
 }

@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "HWM",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "hook": "Mehr als die Hälfte vom Umsatz hängt an *Verkehrsflugzeugen*.",
   "satz": "Ein Zulieferer, der hoch belastbare Metallteile baut: Schaufeln für Triebwerke, Verbindungselemente, Strukturteile und Lkw-Räder.",
   "karte": "Metallteile für Triebwerke",
@@ -98,8 +98,8 @@
     {
       "icon": "plane",
       "titel": "Teile für heiße Zonen",
-      "kurz": "Schwer zu ersetzen.",
-      "text": "Turbinenschaufeln müssen extreme Hitze aushalten und werden für jedes Triebwerk einzeln zugelassen. Ein Wechsel des Lieferanten ist aufwendig."
+      "kurz": "Strenge Zulassungsregeln.",
+      "text": "Turbinenschaufeln müssen extreme Hitze aushalten. Laut Jahresbericht machen Zulassungs- und Qualifizierungsvorgaben Ersatzquellen nicht leicht verfügbar."
     },
     {
       "icon": "up",
@@ -144,6 +144,63 @@
     "richtig": 2,
     "text": "Triebwerksteile brachten 2025 mit 4.320 Mio. $ gut die Hälfte des Umsatzes."
   },
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "plane",
+        "titel": "Wer zahlt",
+        "text": "Flugzeug-, Triebwerks- und Lkw-Bauer; RTX und GE Aerospace stehen je für rund 11 % der Verkäufe."
+      },
+      {
+        "icon": "gear",
+        "titel": "Wofür",
+        "text": "Triebwerksteile, Verbindungselemente, Strukturen, Räder: 53 % Zivilluftfahrt, 17 % Verteidigung."
+      },
+      {
+        "icon": "loop",
+        "titel": "Wie das Geld fließt",
+        "text": "Je Lieferung, oft über Langfristverträge, die in Abständen neu verhandelt oder neu bepreist werden."
+      }
+    ],
+    "beleg": [
+      5
+    ]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [
+      "lizenz"
+    ],
+    "satz": "Zulassungs- und Qualifizierungsvorgaben machen Ersatzquellen laut 10-K schwer verfügbar; die EBITDA-Marge der Triebwerkssparte stieg von 27,2 % (2023) auf 33,3 % (2025).",
+    "vergleich": [
+      {
+        "name": "Precision Castparts",
+        "text": "Im 10-K genannter Hauptwettbewerber; gehört seit 2016 zu Berkshire Hathaway."
+      },
+      {
+        "name": "ATI",
+        "text": "Mit dem Geschäft für Hochleistungswerkstoffe und -bauteile im 10-K als Wettbewerber genannt."
+      },
+      {
+        "name": "Consol. Precision Products",
+        "text": "Im 10-K genannt; GE Aerospace will CPP laut Aviation Week für 11,75 Mrd. $ übernehmen."
+      }
+    ],
+    "beleg": [
+      5,
+      6
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-10-29",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Umsatz 2,70 Mrd. $, 29 % mehr als im Vorjahresquartal; operativer Gewinn 777 Mio. $.",
+      "beleg": [
+        4
+      ]
+    }
+  ],
   "belege": [
     {
       "titel": "Howmet Aerospace: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Form 8-K, Anlage 99.1)",
@@ -164,6 +221,21 @@
       "titel": "Howmet Aerospace: Segment- und Marktangaben aus dem Jahresbericht 2025",
       "url": "https://app.edgar.tools/companies/HWM/disclosures/segments",
       "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Howmet Aerospace: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1, 29.10.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/4281/000110465926119857/tm2628456d1_ex99-1.htm",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "titel": "Howmet Aerospace: Jahresbericht 2025 (Form 10-K, Item 1 Business, Competition, Customers; Item 1A; Segmentdaten)",
+      "url": "https://www.sec.gov/Archives/edgar/data/4281/000000428126000012/hwm-20251231.htm",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "titel": "Aviation Week: Opinion, Why GE Aerospace's CPP Acquisition Could Be A Masterstroke (15.10.2026)",
+      "url": "https://aviationweek.com/aerospace/manufacturing-supply-chain/opinion-why-ge-aerospaces-cpp-acquisition-could-be",
+      "abgerufen": "2026-12-13"
     }
   ],
   "datenstand": "2026-09-30"

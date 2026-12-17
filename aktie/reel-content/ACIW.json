@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "ACIW",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Software, über die fast alle zehn *größten* Banken der Welt zahlen lassen.",
   "satz": "Ein Softwarehaus für Zahlungsverkehr: Banken, Händler und Rechnungssteller wickeln damit Kartenzahlungen, Echtzeit-Überweisungen und Rechnungen ab.",
@@ -37,7 +37,7 @@
   "staerken": [
     { "icon": "globe", "titel": "Breite Kundenbasis", "kurz": "Kunden in rund 90 Ländern.", "text": "ACI zählt fast alle zehn größten Banken der Welt und über 80.000 Händler zu seinen Kunden. Kein Kunde brachte 2025 mehr als 10 % des Umsatzes." },
     { "icon": "loop", "titel": "Viel wiederkehrender Umsatz", "kurz": "Gebühren laufen Jahr für Jahr.", "text": "In den neun Monaten bis 30.09.2026 waren 958,5 von 1.283,0 Mio. $ Umsatz wiederkehrend, also Betriebsgebühren und Wartung, die über Jahre laufen." },
-    { "icon": "lock", "titel": "Tief in Bankensystemen", "kurz": "Ein Wechsel ist aufwendig.", "text": "Zahlungssysteme laufen rund um die Uhr. Eine Bank tauscht sie nur mit viel Aufwand und Ausfallrisiko aus." }
+    { "icon": "lock", "titel": "Lange Verträge", "kurz": "Mindestens fünf Jahre Laufzeit.", "text": "Laut Jahresbericht laufen Verträge mindestens fünf Jahre (bei manchen SaaS-Verträgen drei); die Einführung leisten überwiegend ACIs eigene Fachleute." }
   ],
   "risiken": [
     { "icon": "users", "titel": "Chef zurückgetreten", "kurz": "Übergangschef seit November 2026.", "text": "Chef Thomas Warsop trat am 18.11.2026 zurück. Seitdem führt Finanzchef Robert Leibrock das Unternehmen übergangsweise." },
@@ -50,6 +50,25 @@
     "richtig": 1,
     "text": "Selbst betriebene Software (SaaS und PaaS) brachte 2025 rund 1,01 Mrd. $, das sind 58 % des Umsatzes."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "bank", "titel": "Wer zahlt", "text": "Banken, Händler und Rechnungssteller in rund 90 Ländern; kein Kunde über 10 % des Umsatzes." },
+      { "icon": "card", "titel": "Wofür", "text": "Software für Kartenzahlungen, Echtzeit-Überweisungen und das Bezahlen von Rechnungen." },
+      { "icon": "loop", "titel": "Wie das Geld fließt", "text": "2025: laufende Gebühren (SaaS, PaaS) 58 %, Lizenzen 26 %, Wartung 11 %, Dienstleistungen 5 %." }
+    ],
+    "beleg": [0, 2]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["wechselkosten"],
+    "satz": "Verträge laufen mindestens fünf Jahre (SaaS drei): Vom 60-Monats-Auftragsbestand von 7,26 Mrd. $ sind 4,96 Mrd. $ geschätzte Verlängerungen.",
+    "begruendung": "Der Bericht nennt Wettbewerber wie FIS, Fiserv und Worldline, aber keine Unterschiede oder Marktanteile. Die Verlängerungen sind eine Schätzung nach früheren Erfahrungswerten.",
+    "beleg": [0, 2]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-18", "art": "chefwechsel", "text": "Chef Thomas Warsop tritt zurück; Finanzchef Robert Leibrock führt ACI übergangsweise als Interim-Chef.", "beleg": [3] },
+    { "datum": "2026-11-05", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 426,8 Mio. $ (minus 12 %), bereinigtes EBITDA 97,5 Mio. $; Prognose für 2026 beim EBITDA angehoben.", "beleg": [1] }
+  ],
   "belege": [
     { "titel": "ACI Worldwide: Jahresbericht 2025 (Form 10-K, Sparten, Erlösarten, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/935036/000093503626000011/aciw-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "ACI Worldwide: Ergebnisse drittes Quartal 2026 (Exhibit 99.1 zum 8-K vom 05.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/935036/000093503626000033/aciw-20261105_exx991.htm", "abgerufen": "2026-12-09" },

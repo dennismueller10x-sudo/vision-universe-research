@@ -6,9 +6,9 @@
       "cik": "0000027093",
       "name": "U.S. GOLD CORP.",
       "sic": "1000",
-      "rawFacts": 13053,
-      "mappedFacts": 4253,
-      "unmappedFacts": 9040,
+      "rawFacts": 13307,
+      "mappedFacts": 4349,
+      "unmappedFacts": 9333,
       "calendarYears": 17,
       "industry": null,
       "industryMetrics": {},
@@ -18,9 +18,9 @@
       ],
       "status": "INGESTED",
       "annualPeriods": 18,
-      "quarterlyPeriods": 67,
+      "quarterlyPeriods": 68,
       "firstPeriodEnd": "2009-04-30",
-      "lastPeriodEnd": "2026-07-31",
+      "lastPeriodEnd": "2026-10-31",
       "historyYears": 17.0,
       "metrics": {
         "capital_expenditures": {
@@ -32,7 +32,7 @@
         },
         "eps_diluted": {
           "annualPeriods": 11,
-          "quarterlyPeriods": 38,
+          "quarterlyPeriods": 39,
           "firstAvailablePeriod": "2010-04-30",
           "lastAvailablePeriod": "2026-04-30",
           "historyYears": 16.0
@@ -59,14 +59,14 @@
         },
         "net_income": {
           "annualPeriods": 17,
-          "quarterlyPeriods": 65,
+          "quarterlyPeriods": 66,
           "firstAvailablePeriod": "2010-04-30",
           "lastAvailablePeriod": "2026-04-30",
           "historyYears": 16.0
         },
         "operating_cash_flow": {
           "annualPeriods": 17,
-          "quarterlyPeriods": 65,
+          "quarterlyPeriods": 66,
           "firstAvailablePeriod": "2010-04-30",
           "lastAvailablePeriod": "2026-04-30",
           "historyYears": 16.0
@@ -79,22 +79,22 @@
           "historyYears": 7.0
         },
         "short_term_debt": {
-          "annualPeriods": 1,
-          "quarterlyPeriods": 2,
-          "firstAvailablePeriod": "2017-04-30",
+          "annualPeriods": 2,
+          "quarterlyPeriods": 9,
+          "firstAvailablePeriod": "2015-04-30",
           "lastAvailablePeriod": "2017-04-30",
-          "historyYears": 0.0
+          "historyYears": 2.0
         },
         "stockholders_equity": {
           "annualPeriods": 18,
-          "quarterlyPeriods": 64,
+          "quarterlyPeriods": 65,
           "firstAvailablePeriod": "2009-04-30",
           "lastAvailablePeriod": "2026-04-30",
           "historyYears": 17.0
         },
         "total_assets": {
           "annualPeriods": 16,
-          "quarterlyPeriods": 62,
+          "quarterlyPeriods": 63,
           "firstAvailablePeriod": "2011-04-30",
           "lastAvailablePeriod": "2026-04-30",
           "historyYears": 15.0
@@ -117,48 +117,49 @@
         }
       },
       "quality": {
-        "HIGH": 432,
+        "HIGH": 445,
         "MEDIUM": 13
       },
       "pit": {
         "state": "PIT_READY",
-        "datableValues": 445,
-        "resolvedValues": 445
+        "datableValues": 458,
+        "resolvedValues": 458
       },
       "qualitySummary": {
-        "rules_version": "1.0.0",
-        "total": 9353,
+        "rules_version": "1.1.0",
+        "total": 9647,
         "by_severity": {
-          "INFO": 9040,
+          "INFO": 9333,
           "ERROR": 1,
-          "WARNING": 312
+          "WARNING": 313
         },
         "by_code": {
-          "CONCEPT_DISAGREEMENT": 192,
+          "CONCEPT_DISAGREEMENT": 191,
           "FUTURE_DATA_LEAK": 1,
-          "RESTATEMENT_CONFLICT": 117,
+          "RESTATEMENT_CONFLICT": 119,
           "UNEXPECTED_DURATION": 3,
-          "UNKNOWN_CONCEPT": 9040
+          "UNKNOWN_CONCEPT": 9333
         }
       },
       "latestFiling": {
-        "accession": "0001493152-26-042381",
-        "filing_date": "2026-09-11",
+        "accession": "0001493152-26-056505",
+        "filing_date": "2026-12-14",
         "form": "10-Q",
-        "periodic_filings": 135
+        "periodic_filings": 136,
+        "acceptance_datetime": "2026-12-11T22:57:17.000Z"
       },
       "versions": {
         "normalization_schema": "1.0.0",
-        "normalization_logic": "1.9.0",
-        "formula": "1.2.0",
+        "normalization_logic": "1.20.0",
+        "formula": "1.6.0",
         "provider_adapter": "sec-edgar-1.0.0",
-        "quality_rules": "1.0.0",
+        "quality_rules": "1.1.0",
         "metric_registry": {
           "schema_version": 1,
-          "mapping_version": "1.5.0"
+          "mapping_version": "1.12.0"
         }
       },
-      "sourceDigest": "a3ac7077a3bf20edef73d657bd4fe0ba708924db1a4d1a832582184db05d1d6b",
+      "sourceDigest": "4dc04e7104099be0867aad91a287ee2304807be05dfc5a17eabf1abc2b11298d",
       "issuerId": "iss_cik_0000027093"
     },
     {
