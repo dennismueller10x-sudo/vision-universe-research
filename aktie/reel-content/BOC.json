@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "BOC",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Plakatwände und Glasfaser – das Bürgschaftsgeschäft wurde *verkauft*.",
   "satz": "Eine Holding aus Omaha, die Werbetafeln vermietet, schnelles Internet anbietet. Das Bürgschaftsgeschäft verkaufte sie im Oktober 2026.",
@@ -42,10 +42,39 @@
     "richtig": 1,
     "text": "Die Werbetafeln brachten 8,6 Mio. $ operativen Gewinn. Breitband und Versicherung lagen im Minus."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Werbekunden mieten Plakatflächen, Haushalte in ländlichen Orten zahlen für Internet." },
+      { "icon": "mega", "titel": "Wofür", "text": "Werbeflächen an Straßen (rund 3.900 Tafeln) und schnelles Internet, zunehmend per Glasfaser." },
+      { "icon": "pct", "titel": "Wie das Geld fließt", "text": "Mietverträge für Werbefläche (45,9 Mio. $ 2025), laufende Internet-Gebühren (41,2 Mio. $)." }
+    ],
+    "beleg": [0]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Die Plakatsparte hat eine Bruttomarge von 67,4 %, doch drei Konzerne besitzen laut Bericht die Mehrheit der Tafeln, und im Internetgeschäft verliert Boston Omaha Geld.",
+    "vergleich": [
+      { "name": "Lamar Advertising", "text": "Im Bericht als eines von drei Unternehmen genannt, denen die Mehrheit der US-Plakatwände gehört." },
+      { "name": "Outfront Media", "text": "Im Bericht als eines von drei Unternehmen genannt, denen die Mehrheit der US-Plakatwände gehört." },
+      { "name": "Clear Channel Outdoor", "text": "Im Bericht als eines von drei Unternehmen genannt, denen die Mehrheit der US-Plakatwände gehört." }
+    ],
+    "worauf": [
+      { "icon": "bolt", "titel": "Glasfaser-Ausbau", "text": "Die Internet-Sparte schrieb 2025 einen operativen Verlust von 5,5 Mio. $ bei 41,2 Mio. $ Umsatz." },
+      { "icon": "mega", "titel": "Plakatgeschäft", "text": "Bruttomarge 2025: 67,4 % nach 65,7 % im Jahr davor, bei 45,9 Mio. $ Umsatz." },
+      { "icon": "gem", "titel": "Beteiligungen", "text": "Der Konzern schrieb im 3. Quartal 2026 operativ 1,0 Mio. $ Verlust; Beteiligungen schwanken im Wert." }
+    ],
+    "beleg": [0, 4]
+  },
+  "zuletzt": [
+    { "datum": "2026-10-23", "art": "verkauf", "text": "Boston Omaha schließt den Verkauf des Bürgschaftsgeschäfts GIG an CopperPoint für 84,3 Mio. $ in bar ab.", "beleg": [3] },
+    { "datum": "2026-11-13", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 22,2 Mio. $ (plus 1,1 %), operativer Verlust 1,0 Mio. $ nach 0,7 Mio. $ im Vorjahr.", "beleg": [4] }
+  ],
   "belege": [
     { "titel": "Boston Omaha: Jahresbericht 2025 (Form 10-K, Sparten und Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1494582/000143774926010341/bomn20251231_10k.htm", "abgerufen": "2026-12-06" },
     { "titel": "Boston Omaha: Ergebnisse für das Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.businesswire.com/news/home/20260330088373/en/boston-omaha-corporation-announces-full-year-2025-financial-results/", "abgerufen": "2026-12-06" },
     { "titel": "Boston Omaha: Brief an die Aktionäre 2025", "url": "https://s29.q4cdn.com/675306481/files/doc_financials/2025/ar/2025-BOC-Annual-Letter.pdf", "abgerufen": "2026-12-06" },
-    { "titel": "Boston Omaha: Form 8-K vom 26.10.2026 (Verkauf des Bürgschaftsgeschäfts an CopperPoint)", "url": "https://www.sec.gov/Archives/edgar/data/1494582/000143774926033464/bomn20261025_8k.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Boston Omaha: Form 8-K vom 26.10.2026 (Verkauf des Bürgschaftsgeschäfts an CopperPoint)", "url": "https://www.sec.gov/Archives/edgar/data/1494582/000143774926033464/bomn20261025_8k.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Boston Omaha: Quartalsbericht 30.09.2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/1494582/000143774926036870/bomn20260930_10q.htm", "abgerufen": "2026-12-17" }
   ]
 }
