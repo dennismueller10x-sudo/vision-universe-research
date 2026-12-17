@@ -49,7 +49,6 @@
   "neverMove": [
     {"prefix": "quant/data/market/intraday/", "why": "Intraday-Schnellweg tauscht diese Dateien im Minutentakt im Basis-Paket (scripts/ci/intraday-fastpath.mjs); ein Umzug braeuchte einen eigenen Weg"},
     {"prefix": "supertrader/data/sf-candidates/", "why": "der Konto-Worker liest den Index ueber die feste Adresse (workers/vu-account/src/st-notices.mjs)"},
-    {"prefix": "company-intelligence/", "why": "eigene Auslieferung aus R2 mit eigenem Zeiger (scripts/company_intelligence/download-public.mjs)"},
     {"prefix": "discover/logos/", "why": "Bilder (img), kein fetch: der Umleiter greift dort nicht"}
   ]
 }

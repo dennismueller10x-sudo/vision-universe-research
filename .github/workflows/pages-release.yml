@@ -6,10 +6,6 @@ on:
       - 'quant/**'
       - 'scripts/vu2/**'
       - 'scripts/access-gate/**'
-      - 'company-intelligence/api/**'
-      - 'company-intelligence/ui/**'
-      - 'company-intelligence/config/rollout.js'
-      - 'scripts/company_intelligence/**'
       - '.github/workflows/pages-release.yml'
       # Tests, Doku und QA-Skripte aendern den Bau nicht (22.11.2026): kein PR-Lauf (je ein Voll-Bau) nur dafuer.
       - '!**/*.md'
@@ -156,14 +152,6 @@ on:
 
   workflow_dispatch:
     inputs:
-      company_intelligence_acceptance:
-        description: 'Explicit full 46-stock production acceptance; routine automation keeps short smoke'
-        type: boolean
-        default: false
-      company_intelligence_off:
-        description: 'Emergency Company Intelligence gate off in Discover and Quant; no R2 consumer read'
-        type: boolean
-        default: false
       notfall:
         description: 'Voll-Release auch im Boersenfenster (Mo-Fr 13:30-21:30 UTC); sonst warten Nicht-Intraday-Aenderungen bis 21:30 UTC (Sammelrelease)'
         type: boolean
@@ -209,8 +197,6 @@ jobs:
     outputs:
       source_sha: ${{ steps.delivery_contract.outputs.source_sha }}
       data_origin_pointer: ${{ steps.data_origin.outputs.pointer }}
-      ci_enabled: ${{ steps.ci_stage.outputs.enabled }}
-      ci_full_acceptance: ${{ steps.consumer_review.outputs.required }}
       indexnow: ${{ steps.indexnow.outputs.liste }}
     runs-on: ubuntu-latest
     # 11.11.2026: Browser aus dem Playwright-Image (= npm playwright@ im Production smoke) statt per apt-get; der apt-/DNS-Hang
@@ -240,23 +226,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Bind full consumer review to explicit acceptance or a production UI change
-        id: consumer_review
-        env:
-          REQUESTED: ${{ inputs.company_intelligence_acceptance }}
-          PUSH_BASE: ${{ github.event.before }}
-        run: |
-          required=false
-          if [ "$REQUESTED" = true ]; then
-            required=true
-          elif [ "$GITHUB_EVENT_NAME" = push ]; then
-            # Exact previous production ref, not a moving comparison to main.
-            [[ "$PUSH_BASE" =~ ^[a-f0-9]{40}$ ]] || exit 1
-            git fetch --no-tags --depth=1 origin "$PUSH_BASE"
-            changed=$(git diff --name-only "$PUSH_BASE" HEAD -- company-intelligence/ui company-intelligence/api company-intelligence/config/rollout.js)
-            if [ -n "$changed" ]; then required=true; fi
-          fi
-          echo "required=$required" >> "$GITHUB_OUTPUT"
       - name: Install pinned release compiler
         run: npm install --prefix /tmp/vu2-release esbuild@0.25.10
       # Watchlist-Ereignisse: die zuletzt ausgelieferte Uebersicht ist der Vergleichsstand (nur lesend, ohne Schluessel).
@@ -290,59 +259,6 @@ jobs:
           fi
           node scripts/ci/overlay-data-branch.mjs --data "$D" --site "$SITE_ROOT" --out "$RUNNER_TEMP/data-branch-delivery.json"
           { echo '### Datenzweig'; echo '```'; cat "$RUNNER_TEMP/data-branch-delivery.json"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-      - name: Controlled Company Intelligence consumer projection
-        if: vars.COMPANY_INTELLIGENCE_PUBLIC_PILOT_ENABLED == 'true'
-        env:
-          CONSUMER_NAMESPACE: ${{ vars.COMPANY_INTELLIGENCE_CONSUMER_NAMESPACE }}
-          VU_HISTORY_S3_ENDPOINT: ${{ secrets.VU_HISTORY_S3_ENDPOINT }}
-          VU_HISTORY_S3_BUCKET: ${{ secrets.VU_HISTORY_S3_BUCKET }}
-          VU_HISTORY_S3_REGION: ${{ secrets.VU_HISTORY_S3_REGION }}
-          VU_HISTORY_S3_ACCESS_KEY_ID: ${{ secrets.VU_HISTORY_S3_ACCESS_KEY_ID }}
-          VU_HISTORY_S3_SECRET_ACCESS_KEY: ${{ secrets.VU_HISTORY_S3_SECRET_ACCESS_KEY }}
-        run: |
-          # A failed consumer projection leaves the tracked disabled index intact.
-          node scripts/company_intelligence/download-public.mjs --namespace "$CONSUMER_NAMESPACE" --out "$RUNNER_TEMP/site/company-intelligence/data" || echo 'Company Intelligence consumer data unavailable; feature remains disabled in this release.'
-      - name: Identify immutable consumer cache from authoritative R2 GOOD
-        id: ci_cache
-        env:
-          COMPANY_INTELLIGENCE_OFF: ${{ inputs.company_intelligence_off }}
-          VU_HISTORY_S3_ENDPOINT: ${{ secrets.VU_HISTORY_S3_ENDPOINT }}
-          VU_HISTORY_S3_BUCKET: ${{ secrets.VU_HISTORY_S3_BUCKET }}
-          VU_HISTORY_S3_REGION: ${{ secrets.VU_HISTORY_S3_REGION }}
-          VU_HISTORY_S3_ACCESS_KEY_ID: ${{ secrets.VU_HISTORY_S3_ACCESS_KEY_ID }}
-          VU_HISTORY_S3_SECRET_ACCESS_KEY: ${{ secrets.VU_HISTORY_S3_SECRET_ACCESS_KEY }}
-        run: node scripts/company_intelligence/consumer-cache-key.mjs
-      - uses: actions/cache/restore@v4
-        id: ci_cache_restore
-        if: steps.ci_cache.outputs.key != ''
-        with:
-          path: ${{ runner.temp }}/ci-public-cache
-          key: ${{ steps.ci_cache.outputs.key }}
-      - name: Pin approved Company Intelligence production generation (fail closed)
-        id: ci_stage
-        env:
-          CI_PUBLIC_CACHE_DIR: ${{ runner.temp }}/ci-public-cache
-          COMPANY_INTELLIGENCE_OFF: ${{ inputs.company_intelligence_off }}
-          VU_HISTORY_S3_ENDPOINT: ${{ secrets.VU_HISTORY_S3_ENDPOINT }}
-          VU_HISTORY_S3_BUCKET: ${{ secrets.VU_HISTORY_S3_BUCKET }}
-          VU_HISTORY_S3_REGION: ${{ secrets.VU_HISTORY_S3_REGION }}
-          VU_HISTORY_S3_ACCESS_KEY_ID: ${{ secrets.VU_HISTORY_S3_ACCESS_KEY_ID }}
-          VU_HISTORY_S3_SECRET_ACCESS_KEY: ${{ secrets.VU_HISTORY_S3_SECRET_ACCESS_KEY }}
-        run: |
-          args=(stage --release "$RUNNER_TEMP/site")
-          if [ "$COMPANY_INTELLIGENCE_OFF" = true ]; then args+=(--off); fi
-          node scripts/company_intelligence/production-release.mjs "${args[@]}" > "$RUNNER_TEMP/ci-stage.json"
-          node --input-type=module <<'NODE'
-          import {readFileSync,appendFileSync} from 'node:fs';
-          const result=JSON.parse(readFileSync(process.env.RUNNER_TEMP+'/ci-stage.json'));
-          appendFileSync(process.env.GITHUB_OUTPUT,`enabled=${result.status==='PASS'}\n`);
-          console.log(JSON.stringify(result));
-          NODE
-      - uses: actions/cache/save@v4
-        if: steps.ci_stage.outputs.enabled == 'true' && steps.ci_cache.outputs.key != '' && steps.ci_cache_restore.outputs.cache-hit != 'true'
-        with:
-          path: ${{ runner.temp }}/ci-public-cache
-          key: ${{ steps.ci_cache.outputs.key }}
       - name: Compact the reviewed browser bundle
         run: /tmp/vu2-release/node_modules/.bin/esbuild "$RUNNER_TEMP/site/quant/release-bundle.js" --minify-whitespace --charset=utf8 --legal-comments=inline --tree-shaking=false --allow-overwrite --outfile="$RUNNER_TEMP/site/quant/release-bundle.js"
       # Alle uebrigen JS-/CSS-Dateien des Releases verkleinern (nur Leerraum und
@@ -361,7 +277,7 @@ jobs:
       - name: Stamp code identity per product
         run: node scripts/vu2/release-id.mjs "$RUNNER_TEMP/site"
       # Generationenmanifest (ADR-008): Code-SHA, Datenzweig-SHA und Nutzdatenhash der AUSZULIEFERNDEN Dateien (nach Overlay und
-      # Company-Intelligence-Staging). Schreibt nur /core/release-manifest.json; kein Gate, aendert keine Fehlerlogik.
+      # Zugangssperre-Vorstufe). Schreibt nur /core/release-manifest.json; kein Gate, aendert keine Fehlerlogik.
       - name: Seal release generation manifest
         # Nie blockierend (Steuerung 10.11.): ein Fehler hier ist nur eine Warnung; im Paket bleibt dann das BUILT-Manifest aus build-release.mjs.
         # Muss vor dem Hochladen laufen, sonst waere das Manifest nicht in der Auslieferung.
@@ -542,7 +458,7 @@ jobs:
           rm -rf "$D"
           exit "$rc"
       # Groessengrenze (Owner 29.11.2026, scripts/vu2/delivery-allowlist.json#sizeLimit): misst das fertige Paket (nach Datenzweig,
-      # Company Intelligence und Zugangssperre), schreibt /release-package.json und bricht ueber der Obergrenze ab (fail closed):
+      # Zugangssperre), schreibt /release-package.json und bricht ueber der Obergrenze ab (fail closed):
       # nichts wird hochgeladen. Ueber warnBytes und ueber dem Richtwert von GitHub Pages (1 GB) nur eine Warnung.
       # Nimmt die Baeume nur mit enabled UND strip aus dem Paket, und nur nachweislich Hochgeladenes (data-origin.mjs#strip).
       - name: Datenbaeume aus dem Paket nehmen (data-origin strip)
@@ -588,11 +504,11 @@ jobs:
   # Gleiche Concurrency-Gruppe wie der Voll-Release; ein wartender Lauf nimmt immer den Kopf von main, geht also keinen Stand verloren.
   # INTRADAY-VORRANG (19.11.2026): Mo-Fr 13:30-21:30 UTC (Ende seit 24.11.2026 21:30: ein Sammelrelease statt sieben Voll-Releases nach 21:00) (seit 23.11.2026 ab 13:30, vorher 14:00; ein Voll-Release dauert bis 26 Min) startet kein Voll-Release wegen Nicht-Intraday-Dateien (AUFSCHUB), auch nicht durch einen push auf main (23.11.2026: #2333/#2346/#2347 hielten die Gruppe 16-26 Min, die Takte fielen aus); der Schnellweg
   # liefert dann nur die Intraday-Dateien (--fenster=auto), der Rest geht ab 21:30 UTC in einem Voll-Release raus (Wecker-Takt 21:30). Ausnahmen bleiben Voll:
-  # Veroeffentlicher aktiv (Company Intelligence), kein Basis-Paket, notfall=true, Acceptance, Company-Intelligence-OFF.
+  # kein Basis-Paket, notfall=true (Company Intelligence ist seit 17.12.2026 abgeschaltet, ihre Veroeffentlicher entfallen).
   intraday-schnell:
     if: >-
       github.event_name != 'pull_request' &&
-      !(github.event_name == 'workflow_dispatch' && (inputs.company_intelligence_acceptance || inputs.company_intelligence_off || inputs.notfall)) &&
+      !(github.event_name == 'workflow_dispatch' && inputs.notfall) &&
       (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     timeout-minutes: 12
@@ -642,59 +558,9 @@ jobs:
           test -f "$B/site/release-delivery.json"
           node -e 'process.stdout.write(require(process.argv[1]).sourceCommit)' "$B/site/release-delivery.json" > "$B/base.sha"
           echo "base=$(cat "$B/base.sha")" >> "$GITHUB_OUTPUT"
-      # Company-Intelligence-Veroeffentlichungen liegen NICHT in main (Generation im Cache/R2, vom Voll-Bau gepinnt): ein Diff sieht sie nicht
-      # (12.11.2026: profile-source veroeffentlichte, der Schnellweg lieferte nur Intraday, PROFILE_SOURCE_GENERATION_NOT_SERVED).
-      # Lief seit dem Basis-Paket einer dieser Veroeffentlicher oder laeuft er noch, oder ist die Abfrage unsicher: Voll-Release.
-      - name: Veroeffentlicher seit dem Basis-Paket? (dann Voll-Release)
-        id: pub
-        if: steps.basis.outcome == 'success'
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
-          REPO: ${{ github.repository }}
-          BASE_AT: ${{ steps.basis.outputs.at }}
-        run: |
-          set -euo pipefail
-          test -n "$BASE_AT"
-          # 30.11.2026: Boersenfenster (Mo-Fr 13:30-21:30 UTC, wie imFenster() im Schnellweg-Klassifizierer) fuer profile-source und dessen Marker
-          FENSTER=$(node -e 'import("./scripts/ci/intraday-fastpath.mjs").then(m=>process.stdout.write(m.imFenster()?"ja":"nein"))')
-          [ "$FENSTER" = ja ] || [ "$FENSTER" = nein ]
-          echo "Boersenfenster: $FENSTER"
-          hits=0
-          for wf in company-intelligence-profile-source company-intelligence-profile-catalogue company-intelligence-refreeze-auto company-intelligence-refresh company-intelligence-universe-release pages-release-marker; do
-            # Der Dauerlauf company-intelligence-refresh (alle 4 h, ~75 min inkl. Live-Pruefung) zaehlt nur noch, wenn er NACH dem
-            # Basis-Paket MIT Fehler endete: seine Veroeffentlichung meldet der Pages-Release-Marker (unten, gleiche Regel), sein
-            # Erfolg ist live geprueft. Vorher machte jeder Takt waehrend des Laufs einen Voll-Release (Befund 19.11.: 16:15-17:45
-            # und 20:20-21:10 UTC, Voll-Releases 17-30 min, Auslieferung bis 20 min hinter dem Repository).
-            if [ "$wf" = company-intelligence-refresh ]; then
-              filter="[.workflow_runs[] | select(.status == \"completed\" and .conclusion != \"success\" and .updated_at > \"$BASE_AT\")] | length"
-            elif [ "$wf" = company-intelligence-profile-source ]; then
-              # 27.11.2026 (Befund Intraday-Waechter 17:00-18:15 UTC): der taegliche profile-source-Lauf (16:47 UTC, 72 min) machte
-              # waehrend seiner Laufzeit jeden Takt zum Voll-Release (15-20 min statt ~4), die Auslieferung lag 15-25 min hinter dem
-              # Repository. Er veroeffentlicht erst am Ende und meldet keinen Marker: zaehlt deshalb nur, wenn er FERTIG ist und nach
-              # dem Basis-Paket endete (egal wie): dann folgt genau ein Voll-Release, der die Generation ausliefert.
-              filter="[.workflow_runs[] | select(.status == \"completed\" and .updated_at > \"$BASE_AT\")] | length"
-            elif [ "$wf" = pages-release-marker ]; then
-              # 30.11.2026: der Marker von profile-source ("Pages-Release-Marker (profile-source)") loest im Fenster keinen Voll-Release aus;
-              # er steht als andere Datei im Diff und wartet auf das Sammelrelease 21:30 (scripts/ci/profile-source-zaehlt.mjs).
-              filter="[.workflow_runs[] | select((\"$FENSTER\" != \"ja\" or ((.display_title // \"\") | test(\"profile-source\") | not)) and (.status != \"completed\" or .updated_at > \"$BASE_AT\"))] | length"
-            else
-              filter="[.workflow_runs[] | select(.status != \"completed\" or .updated_at > \"$BASE_AT\")] | length"
-            fi
-            if [ "$wf" = company-intelligence-profile-source ]; then
-              # Im Fenster zaehlt nur ein erfolgreicher Lauf ohne eigenen Marker (Fehlschlag: nichts auszuliefern, fail-closed).
-              gh api "repos/$REPO/actions/workflows/$wf.yml/runs?per_page=10" > "$RUNNER_TEMP/ps-runs.json"
-              gh api "repos/$REPO/actions/workflows/pages-release-marker.yml/runs?per_page=10" > "$RUNNER_TEMP/ps-marker.json"
-              n=$(node scripts/ci/profile-source-zaehlt.mjs --runs="$RUNNER_TEMP/ps-runs.json" --marker="$RUNNER_TEMP/ps-marker.json" --base="$BASE_AT" --fenster="$FENSTER")
-            else
-              n=$(gh api "repos/$REPO/actions/workflows/$wf.yml/runs?per_page=10" --jq "$filter")
-            fi
-            echo "$wf: $n"; hits=$((hits + n))
-          done
-          if [ "$hits" -eq 0 ]; then echo "frei=true" >> "$GITHUB_OUTPUT"; else echo "::notice::Veroeffentlicher seit dem Basis-Paket aktiv ($hits Laeufe): Voll-Release."; fi
       - name: Weiche (nur Intraday seit dem Basis-Release?)
         id: weiche
-        if: steps.basis.outcome == 'success' && steps.pub.outputs.frei == 'true'
+        if: steps.basis.outcome == 'success'
         continue-on-error: true
         env:
           BASE: ${{ steps.basis.outputs.base }}
@@ -708,7 +574,7 @@ jobs:
       # (scripts/ci/intraday-fastpath.mjs#datenzweigLive). Geaenderte Dateien liefern auch im Aufschub aus. Fehler: nichts uebernommen.
       - name: Im Blick aus dem Datenzweig ueber das Paket legen
         id: live
-        if: steps.basis.outcome == 'success' && steps.pub.outputs.frei == 'true' && steps.weiche.outcome == 'success' && (steps.weiche.outputs.mode == 'FAST' || steps.weiche.outputs.mode == 'AUFSCHUB')
+        if: steps.basis.outcome == 'success' && steps.weiche.outcome == 'success' && (steps.weiche.outputs.mode == 'FAST' || steps.weiche.outputs.mode == 'AUFSCHUB')
         continue-on-error: true
         run: |
           set -euo pipefail
@@ -734,7 +600,7 @@ jobs:
           echo "::notice::Boersenfenster (Mo-Fr 13:30-21:30 UTC): kein Voll-Release (keine Aenderung oder nur Nicht-Intraday-Aenderungen offen, die bis 21:30 UTC warten; Notfall per workflow_dispatch mit notfall=true)."
       - name: Voll-Release noetig
         if: steps.bereit.outputs.fertig != 'true' && steps.weiche.outputs.mode != 'AUFSCHUB'
-        run: echo "::notice::Schnellweg nicht moeglich (Basis ${{ steps.basis.outcome }}, Veroeffentlicher-Pruefung ${{ steps.pub.outputs.frei }}, Weiche ${{ steps.weiche.outcome }}/${{ steps.weiche.outputs.mode }}, Smoke ${{ steps.bereit.outcome }}); Voll-Release folgt."
+        run: echo "::notice::Schnellweg nicht moeglich (Basis ${{ steps.basis.outcome }}, Weiche ${{ steps.weiche.outcome }}/${{ steps.weiche.outputs.mode }}, Smoke ${{ steps.bereit.outcome }}); Voll-Release folgt."
       - uses: actions/configure-pages@v5
         if: steps.bereit.outputs.fertig == 'true'
       - uses: actions/upload-pages-artifact@v3
@@ -855,7 +721,6 @@ jobs:
         uses: actions/deploy-pages@v4
         # Kein `env: GITHUB_SHA` hier: der Runner reicht es nicht an deploy-pages durch (Lauf 42763174678, 10.11.2026: env zeigte
         # <sha>-<run>-<attempt>, pages_build_version blieb der Commit). Neue Build-Version = neuer Commit, siehe
-        # scripts/company_intelligence/pages-release-marker.mjs (Refresh und Universe-Release vor dem eigenen Dispatch).
   # Nach dem erfolgreichen Deployment: diese Ablage ist live (data-origin.mjs#confirm), der naechste Release schreibt in die andere.
   # Nur wenn publish einen Zeiger geschrieben hat (Schalter an); mit enabled: false uebersprungen.
   data-origin-confirm:
@@ -889,208 +754,3 @@ jobs:
           P="$RUNNER_TEMP/zeiger"; mkdir -p "$P/core"
           printf '%s' "$POINTER" > "$P/core/data-origin-pointer.json"
           node scripts/vu2/data-origin.mjs confirm --site="$P" --s3
-
-  company-intelligence-live:
-    if: >-
-      !cancelled() && needs.package.result == 'success' && needs.deploy.result == 'success' && github.event_name != 'pull_request'
-    needs: [package, deploy]
-    permissions:
-      contents: read
-      actions: write
-    runs-on: ubuntu-24.04
-    timeout-minutes: 35
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ needs.package.outputs.source_sha }}
-      - name: Controlled activation only
-        id: approved
-        env:
-          EMERGENCY_OFF: ${{ inputs.company_intelligence_off }}
-          PACKAGED_CI_ENABLED: ${{ needs.package.outputs.ci_enabled }}
-          FULL_ACCEPTANCE: ${{ needs.package.outputs.ci_full_acceptance }}
-          VU_HISTORY_S3_ENDPOINT: ${{ secrets.VU_HISTORY_S3_ENDPOINT }}
-          VU_HISTORY_S3_BUCKET: ${{ secrets.VU_HISTORY_S3_BUCKET }}
-          VU_HISTORY_S3_REGION: ${{ secrets.VU_HISTORY_S3_REGION }}
-          VU_HISTORY_S3_ACCESS_KEY_ID: ${{ secrets.VU_HISTORY_S3_ACCESS_KEY_ID }}
-          VU_HISTORY_S3_SECRET_ACCESS_KEY: ${{ secrets.VU_HISTORY_S3_SECRET_ACCESS_KEY }}
-        run: |
-          # Beginn fuer das Zeitbudget der begrenzten Wiederholung (retry-live-qa.mjs); Job-Timeout 35 min.
-          echo "started_at=$(date +%s)" >> "$GITHUB_OUTPUT"
-          if [ -f company-intelligence/config/production-approval.json ]; then
-            node --input-type=module <<'NODE'
-          import {approval} from './scripts/company_intelligence/production-approval.mjs';
-          import {createS3DriverFromEnv} from './scripts/market/storage/s3-driver.mjs';
-          import {prefixFor} from './scripts/company_intelligence/public-delivery.mjs';
-          import {appendFileSync} from 'node:fs';
-          import {deploymentMode} from './scripts/company_intelligence/deployment-mode.mjs';
-          appendFileSync(process.env.GITHUB_OUTPUT,'prepared=true\n');
-          const packagedEnabled=process.env.PACKAGED_CI_ENABLED==='true';
-          let gate=null;
-          if(packagedEnabled){
-            const driver=createS3DriverFromEnv();
-            const bytes=await driver.get(prefixFor(approval.namespace)+'gate.json');
-            gate=bytes?JSON.parse(bytes):null;
-            // GOOD-Generation (nicht die Gate-Generation approval.consumerGeneration) fuer den CAS des Handler-Rollbacks.
-            try{
-              const {activeGood}=await import('./scripts/company_intelligence/refresh-storage.mjs');
-              const good=await activeGood(driver);
-              if(good?.generation)appendFileSync(process.env.GITHUB_OUTPUT,`good_generation=${good.generation}\n`);
-            }catch{}
-          }
-          const mode=deploymentMode({packagedEnabled,emergencyOff:process.env.EMERGENCY_OFF==='true',fullAcceptance:process.env.FULL_ACCEPTANCE==='true',gate});
-          appendFileSync(process.env.GITHUB_OUTPUT,`enabled=${mode!=='OFF'}\nmode=${mode}\n`);
-          NODE
-          fi
-      - uses: actions/setup-node@v4
-        if: steps.approved.outputs.prepared == 'true'
-        with:
-          node-version: '22'
-      - name: Browser dependencies
-        id: deps
-        # Fehler hier sind meist Netz/Paketspiegel: nicht sofort Rollback, sondern erst klassifizieren und begrenzt wiederholen.
-        continue-on-error: true
-        if: steps.approved.outputs.prepared == 'true'
-        run: bash scripts/company_intelligence/live-browser-setup.sh
-      - name: Prove actual production gate-off behavior before activation or after rollback
-        id: gate_off
-        continue-on-error: true
-        if: steps.approved.outputs.prepared == 'true' && steps.approved.outputs.enabled != 'true' && steps.deps.outcome == 'success'
-        env:
-          NODE_PATH: /tmp/ci-live/node_modules
-          RESEARCH_ACCESS_PASSWORD: ${{ secrets.RESEARCH_ACCESS_PASSWORD }}
-          EXPECTED_PRODUCTION_SHA: ${{ needs.package.outputs.source_sha }}
-        run: node scripts/company_intelligence/production-off-qa.mjs
-      - name: Actual production hash, access, stock and mobile acceptance
-        id: live
-        continue-on-error: true
-        if: steps.approved.outputs.enabled == 'true' && steps.deps.outcome == 'success'
-        env:
-          NODE_PATH: /tmp/ci-live/node_modules
-          RESEARCH_ACCESS_PASSWORD: ${{ secrets.RESEARCH_ACCESS_PASSWORD }}
-          EXPECTED_PRODUCTION_SHA: ${{ needs.package.outputs.source_sha }}
-          FULL_ACCEPTANCE: ${{ needs.package.outputs.ci_full_acceptance }}
-        run: bash scripts/company_intelligence/live-qa-suite.sh
-      - name: Classify failure (read-only; changes no state)
-        id: classify
-        if: always() && steps.approved.outcome == 'success' && steps.approved.outputs.prepared == 'true' && (steps.deps.outcome == 'failure' || steps.gate_off.outcome == 'failure' || steps.live.outcome == 'failure')
-        env:
-          DEPS_OUTCOME: ${{ steps.deps.outcome }}
-          OFF_OUTCOME: ${{ steps.gate_off.outcome }}
-          LIVE_OUTCOME: ${{ steps.live.outcome }}
-          ENABLED: ${{ steps.approved.outputs.enabled }}
-          EXPECTED_PRODUCTION_SHA: ${{ needs.package.outputs.source_sha }}
-        run: node scripts/company_intelligence/classify-live-failure.mjs
-      - name: Bounded re-verification after transient failure (read-only; changes no state)
-        id: retry
-        if: always() && (steps.classify.outputs.class == 'TRANSIENT_PROPAGATION' || steps.classify.outputs.class == 'TRANSIENT_INFRA' || steps.classify.outputs.class == 'TRANSIENT_BROWSER_HTTP')
-        env:
-          NODE_PATH: /tmp/ci-live/node_modules
-          RESEARCH_ACCESS_PASSWORD: ${{ secrets.RESEARCH_ACCESS_PASSWORD }}
-          EXPECTED_PRODUCTION_SHA: ${{ needs.package.outputs.source_sha }}
-          FULL_ACCEPTANCE: ${{ needs.package.outputs.ci_full_acceptance }}
-          CLASS: ${{ steps.classify.outputs.class }}
-          QA: ${{ steps.classify.outputs.qa }}
-          STARTED_AT: ${{ steps.approved.outputs.started_at }}
-        run: node scripts/company_intelligence/retry-live-qa.mjs
-      - name: Record actual verified publication separately from private refresh
-        if: steps.live.outcome == 'success' || (steps.retry.outputs.result == 'PASS' && steps.approved.outputs.enabled == 'true')
-        env:
-          VU_HISTORY_S3_ENDPOINT: ${{ secrets.VU_HISTORY_S3_ENDPOINT }}
-          VU_HISTORY_S3_BUCKET: ${{ secrets.VU_HISTORY_S3_BUCKET }}
-          VU_HISTORY_S3_REGION: ${{ secrets.VU_HISTORY_S3_REGION }}
-          VU_HISTORY_S3_ACCESS_KEY_ID: ${{ secrets.VU_HISTORY_S3_ACCESS_KEY_ID }}
-          VU_HISTORY_S3_SECRET_ACCESS_KEY: ${{ secrets.VU_HISTORY_S3_SECRET_ACCESS_KEY }}
-        run: |
-          if curl -fsS https://research.visionuniverse.de/company-intelligence-refresh.json >/dev/null; then
-            # Exit 3 = BOOKKEEPING (observe-production.mjs): Produktion belegt (Generation == GOOD), nur observed.json liess sich
-            # nicht schreiben/zuruecklesen. Das darf den Fail-closed-Handler unten nicht ausloesen (kein Rollback, kein disable):
-            # sichtbar markieren, der naechste Refresh heilt. Jeder andere Exit-Code bleibt Exit-Code des Schritts.
-            rc=0
-            node scripts/company_intelligence/refresh-run.mjs observe --same-generation-only || rc=$?
-            if [ "$rc" -eq 3 ]; then
-              echo "::warning::Production verified, but recording the observation failed (BOOKKEEPING). Gate stays open, no rollback; the next refresh heals it."
-              echo "Company Intelligence: production verified, observed.json could not be recorded (BOOKKEEPING, observe exit 3). No rollback; the next refresh run heals it." >> "$GITHUB_STEP_SUMMARY"
-              rc=0
-            fi
-            exit "$rc"
-          fi
-      - name: Fail-closed persistent consumer gate and emergency Pages rollback
-        # Erst NACH Klassifikation und begrenzter Wiederholung (Schritte classify/retry, beide ohne Zustandsaenderung).
-        # Rollback nur, wenn der Verbraucher aktiv war (enabled == 'true') oder der Modus unbekannt ist (approved gescheitert).
-        # Im OFF-Modus gibt es nichts zurueckzunehmen: dort nur der naechste Schritt (Gate zu) und der Abschlussschritt unten.
-        if: >-
-          always() && steps.approved.outputs.prepared == 'true' && inputs.company_intelligence_off != true &&
-          (steps.approved.outcome == 'failure' ||
-          (steps.approved.outputs.enabled == 'true' &&
-          (failure() ||
-          ((steps.deps.outcome == 'failure' || steps.live.outcome == 'failure') && steps.retry.outputs.result != 'PASS'))))
-        env:
-          APPROVED_OUTCOME: ${{ steps.approved.outcome }}
-          APPROVED_ENABLED: ${{ steps.approved.outputs.enabled }}
-          GOOD_GENERATION: ${{ steps.approved.outputs.good_generation }}
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          VU_HISTORY_S3_ENDPOINT: ${{ secrets.VU_HISTORY_S3_ENDPOINT }}
-          VU_HISTORY_S3_BUCKET: ${{ secrets.VU_HISTORY_S3_BUCKET }}
-          VU_HISTORY_S3_REGION: ${{ secrets.VU_HISTORY_S3_REGION }}
-          VU_HISTORY_S3_ACCESS_KEY_ID: ${{ secrets.VU_HISTORY_S3_ACCESS_KEY_ID }}
-          VU_HISTORY_S3_SECRET_ACCESS_KEY: ${{ secrets.VU_HISTORY_S3_SECRET_ACCESS_KEY }}
-        run: |
-          gate_failure=0
-          # Rollback nur, wenn dieser Job die Generation selbst veroeffentlicht hat UND das Gate nachweislich noch AVAILABLE ist
-          # (pages-rollback-decision.mjs). Nach PRODUCTION_GATE_CHANGED_AFTER_PACKAGE oder bei bereits geschlossenem Gate nur disable
-          # + OFF-Dispatch: ein zweiter Rollback zerstoerte am 15.10.2026 den Legacy-GOOD-Zeiger.
-          if node scripts/company_intelligence/pages-rollback-decision.mjs; then
-            # Rollback nur gegen die GOOD-Generation, die dieser Job veroeffentlicht hat (CAS in refresh-run, PR #726; vorher ignoriert).
-            args=()
-            if [ -n "$GOOD_GENERATION" ]; then args+=(--expect-generation "$GOOD_GENERATION"); else echo "::warning::GOOD generation unknown; rollback without compare-and-swap."; fi
-            node scripts/company_intelligence/refresh-run.mjs rollback "${args[@]}" || gate_failure=$?
-          else
-            echo "::notice::Gate not AVAILABLE or generation not published by this job; disable only, no rollback."
-          fi
-          node scripts/company_intelligence/production-release.mjs disable || gate_failure=$?
-          # Emergency delivery must still close both products if R2 is unreachable.
-          gh workflow run pages-release.yml --ref main -f company_intelligence_off=true
-          exit "$gate_failure"
-      # OFF-Modus (ci_enabled=false) entsteht auch, wenn Konsumentendaten nicht ladbar sind, waehrend das persistente R2-Gate noch
-      # AVAILABLE sein kann. Scheitert dann der Beweis des harten Aus (gate_off: index.state DISABLED, keine Konsumenten-Requests)
-      # endgueltig, wird das Gate geschlossen: NUR production-release disable (idempotent). Kein refresh-run rollback (es gibt
-      # nichts zurueckzunehmen) und kein OFF-Dispatch (der Build ist bereits OFF). Der Job bleibt rot (Abschlussschritt).
-      - name: Fail-closed gate close in OFF mode (disable only; no rollback, no dispatch)
-        if: >-
-          always() && steps.approved.outputs.prepared == 'true' && steps.approved.outcome == 'success' &&
-          steps.approved.outputs.enabled != 'true' && inputs.company_intelligence_off != true &&
-          (failure() ||
-          ((steps.deps.outcome == 'failure' || steps.gate_off.outcome == 'failure') && steps.retry.outputs.result != 'PASS'))
-        env:
-          VU_HISTORY_S3_ENDPOINT: ${{ secrets.VU_HISTORY_S3_ENDPOINT }}
-          VU_HISTORY_S3_BUCKET: ${{ secrets.VU_HISTORY_S3_BUCKET }}
-          VU_HISTORY_S3_REGION: ${{ secrets.VU_HISTORY_S3_REGION }}
-          VU_HISTORY_S3_ACCESS_KEY_ID: ${{ secrets.VU_HISTORY_S3_ACCESS_KEY_ID }}
-          VU_HISTORY_S3_SECRET_ACCESS_KEY: ${{ secrets.VU_HISTORY_S3_SECRET_ACCESS_KEY }}
-        run: node scripts/company_intelligence/production-release.mjs disable
-      - uses: actions/upload-artifact@v4
-        if: always() && steps.approved.outputs.prepared == 'true'
-        with:
-          name: company-intelligence-live-${{ github.run_id }}
-          path: |
-            ${{ runner.temp }}/live-fast/
-            ${{ runner.temp }}/live-cohort/
-            ${{ runner.temp }}/live-dark/
-            ${{ runner.temp }}/live-v2/
-            ${{ runner.temp }}/live-off/
-            ${{ runner.temp }}/live-failure/
-            ${{ runner.temp }}/retry-*/
-          retention-days: 14
-      # continue-on-error verdeckt den Fehlschlag der Pruefschritte; ohne bestandene Wiederholung muss der Job rot bleiben
-      # (auch im OFF-Modus, wo bewusst kein Rollback laeuft).
-      - name: Conclude live verification
-        if: always() && steps.approved.outcome == 'success' && steps.approved.outputs.prepared == 'true' && (steps.deps.outcome == 'failure' || steps.gate_off.outcome == 'failure' || steps.live.outcome == 'failure') && steps.retry.outputs.result != 'PASS'
-        env:
-          FAILURE_CLASS: ${{ steps.classify.outputs.class }}
-          FAILURE_REASON: ${{ steps.classify.outputs.reason }}
-          RETRY_RESULT: ${{ steps.retry.outputs.result }}
-          ENABLED: ${{ steps.approved.outputs.enabled }}
-        run: |
-          echo "::error title=Company Intelligence live verification failed::class=${FAILURE_CLASS:-UNKNOWN} reason=${FAILURE_REASON:-UNKNOWN} retry=${RETRY_RESULT:-none} consumer_enabled=${ENABLED:-unknown}"
-          exit 1

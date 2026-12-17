@@ -163,44 +163,6 @@
     }
   }
 
-  /* Refresh-SLO der Company Intelligence: Zahlen aus dem Datenzweig (core/registry/domains.json, companyIntelligenceRefresh). Nur Anzeige. */
-  function pct(x) { return Number.isFinite(x) ? (Math.round(x * 1000) / 10).toLocaleString("de-DE") + " %" : "–"; }
-  async function refreshSlo() {
-    var stand = document.getElementById("cir-stand"), table = document.getElementById("cir-history");
-    try {
-      var r = await load("/company-intelligence/data/refresh-slo.json");
-      if (!r || r.schema !== 1 || !Array.isArray(r.history) || !Number.isFinite(Date.parse(r.asOf))) throw new Error("Bericht ungültig");
-      var b = r.blockedByOperator;
-      var names = { refreshSLO: "Rückstand/Frische", buildSLO: "Aufbau", publicationSLO: "Veröffentlichung", freezeSLO: "Rollback-Freeze", runtimeSLO: "Laufzeit", blockedByOperatorSLO: "vom Betreiber blockiert" };
-      var why = Array.isArray(r.statusDrivers) && r.statusDrivers.length ? " wegen " + r.statusDrivers.map(function (k) {
-        return (names[k] || k) + (k === "freezeSLO" && r.rollbackFreeze ? " (" + r.rollbackFreeze.state + (Number.isFinite(r.rollbackFreeze.hoursToExpiry) ? ", noch " + r.rollbackFreeze.hoursToExpiry.toLocaleString("de-DE") + " h" : "") + ")" : "");
-      }).join(", ") : "";
-      stand.textContent = "Stand: " + r.asOf.slice(0, 16).replace("T", " ") + " UTC · Zustand " + (r.status || "–") + why + " · " +
-        (r.backlogBasis === "AVAILABLE_SOURCES_EXCL_BLOCKED_BY_OPERATOR" && Number.isFinite(r.dueOverSevenDaysAvailable) && Number.isFinite(r.eligibleSourcesAvailable)
-          ? "abrufbarer Rückstand: " + r.dueOverSevenDaysAvailable.toLocaleString("de-DE") + " von " + r.eligibleSourcesAvailable.toLocaleString("de-DE") + " abrufbaren Quellen mehr als 7 Tage überfällig (" + pct(r.backlogRatio) + "; gesund bis 10 %, Warnung bis 25 %); dazu " + (Number.isFinite(r.dueOverSevenDaysBlocked) ? r.dueOverSevenDaysBlocked.toLocaleString("de-DE") : "–") + " überfällige Quellen, die der Betreiber sperrt (gesamt roh " + (Number.isFinite(r.dueOverSevenDays) ? r.dueOverSevenDays.toLocaleString("de-DE") : "–") + " von " + (Number.isFinite(r.eligibleSources) ? r.eligibleSources.toLocaleString("de-DE") : "–") + ", " + pct(r.backlogRatioRaw) + ")"
-          : Number.isFinite(r.dueOverSevenDays) && Number.isFinite(r.eligibleSources)
-          ? r.dueOverSevenDays.toLocaleString("de-DE") + " von " + r.eligibleSources.toLocaleString("de-DE") + " Quellen mehr als 7 Tage überfällig (" + pct(r.backlogRatio) + "; gesund bis 10 %, Warnung bis 25 %)" : "Rückstand nicht gemessen") +
-        (r.robotsRun ? " · Robots-Sperren im letzten Lauf: " + r.robotsRun.failed.toLocaleString("de-DE") + " von " + r.robotsRun.checked.toLocaleString("de-DE") + " geprüften Quellen (" + pct(r.robotsRun.share) + "; Anteil der geprüften Quellen dieses Laufs, nicht der aktiven Quellen)" : "") +
-        (r.robotsRolling3 ? " · gleitend über " + r.robotsRolling3.runs + " Läufe: " + pct(r.robotsRolling3.share) + (r.robotsRolling3.slo === "WARNING" ? " (Alarm über 25 %)" : r.robotsRolling3.slo ? " (unter der Alarmgrenze von 25 %)" : " (Alarm erst ab 3 Läufen)") : "") +
-        (b ? " · vom Betreiber blockiert (Tageswert aus dem Quellen-Audit" + (r.blockedByOperatorAsOf ? ", Stand " + String(r.blockedByOperatorAsOf).slice(0, 16).replace("T", " ") + " UTC" : "") + "): " + b.sources.toLocaleString("de-DE") + " (" + pct(b.share) + " der aktiven Quellen)" + (Number.isFinite(b.longRestSources) ? ", davon " + b.longRestSources.toLocaleString("de-DE") + " in 28-Tage-Ruhe (ab dem 6. Fehlschlag in Folge; zählen weiter als blockiert und ohne aktuelle Quelle)" : "")
-          : r.blockedByOperatorState === "NOT_MEASURED" ? " · vom Betreiber blockiert: nicht erhoben (der tägliche Audit im Takt 03 UTC liegt noch nicht oder nicht gültig vor)" : "") +
-        (r.deliveryDeferred && String(r.deliveryDeferred.basis || "").indexOf("TAKT_") === 0 ? " · Auslieferung des laufenden Takts noch nicht abgeschlossen (spätestens bis " + String(r.deliveryDeferred.deadline || "").slice(0, 16).replace("T", " ") + " UTC, danach wieder kritisch)" : "") +
-        (r.deliveryDeferred && String(r.deliveryDeferred.basis || "").indexOf("TAKT_") !== 0 ? " · Auslieferung aufgeschoben bis zum Sammelrelease (Marker " + String(r.deliveryDeferred.markerAt || "").slice(0, 16).replace("T", " ") + " UTC; spätestens bis " + String(r.deliveryDeferred.deadline || "").slice(0, 16).replace("T", " ") + " UTC, danach wieder kritisch)" : "") +
-        (Number.isFinite(r.pythonRuntimeSeconds) ? " · Laufzeit " + Math.round(r.pythonRuntimeSeconds) + " s" : "");
-      var body = table.querySelector("tbody"); body.textContent = "";
-      r.history.slice(-12).reverse().forEach(function (e) {
-        body.appendChild(el("tr", {}, [el("td", { text: String(e.asOf || "").slice(0, 16).replace("T", " ") }), el("td", { text: e.status || "–" }),
-          el("td", { text: Number.isFinite(e.dueOverSevenDays) ? e.dueOverSevenDays.toLocaleString("de-DE") + " (" + pct(e.backlogRatio) + (Number.isFinite(e.backlogRatioRaw) && e.backlogRatioRaw !== e.backlogRatio ? ", roh " + pct(e.backlogRatioRaw) : "") + ")" : "–" }),
-          el("td", { text: Number.isFinite(e.blockedByOperatorSources) ? e.blockedByOperatorSources.toLocaleString("de-DE") + " (" + pct(e.blockedByOperatorShare) + ")" : "–" }),
-          el("td", { text: Number.isFinite(e.robotsFailed) && Number.isFinite(e.robotsChecked) ? e.robotsFailed.toLocaleString("de-DE") + " von " + e.robotsChecked.toLocaleString("de-DE") + " (" + pct(e.robotsShare) + ")" : "–" })]));
-      });
-      table.hidden = !body.children.length;
-    } catch (e) {
-      table.hidden = true;
-      stand.textContent = "Refresh-Bericht nicht verfügbar (erscheint nach dem ersten Lauf des Health-Workflows).";
-    }
-  }
-
   async function diagnose(ticker) {
     var out = document.getElementById("diag-out");
     out.textContent = "Prüfe " + ticker + " …";
@@ -248,7 +210,6 @@
     return;
   }
   qualityReady = quality();
-  refreshSlo();
   health();
   fromHash();
 })();

@@ -329,9 +329,10 @@
      Owner 11.–13.12.2026: eigener Bereich unter /aktie/#/<T>/analyse, erreichbar über die Kachel „Aktienanalyse“ in
      „Analyse aus N Modulen“. Entwurf 2 („ein Lexikon für Aktien“): oben groß das Reel, darunter ein Satz, drei Zahlen,
      Steckbrief; dann Kapitel mit Nummer, einer Aussage als Überschrift und genau einer Grafik: Geschäft (Sparten),
-     Geldfluss, Stärken und Risiken, Was gerade passiert, Berichte und Quellen. Kein Wort doppelt. Die Company
-     Intelligence (Meldungen, Termine, Berichte) lebt nur noch hier (aktie/unternehmen.js). */
-  var U = root.VUUnternehmen, CI = root.VUCompanyIntelligence, CIR = root.VUCompanyIntelligenceRollout;
+     Geldfluss, Stärken und Risiken, Berichte und Quellen. Kein Wort doppelt. Owner 17.12.2026: Company Intelligence ist
+     abgeschaltet; „Was gerade passiert“ entfällt, „Berichte und Quellen“ zeigt nur noch die SEC-Berichte aus den Daten der
+     Seite (aktie/unternehmen.js). */
+  var U = root.VUUnternehmen;
   function analyseReady() { return !!(state && state.src && state.src.detail); }
   function analyseTile() {
     var st = state, parts = (reelOf(st) ? ["Reel"] : []).concat(st.flow ? ["Geldfluss"] : []);
@@ -345,28 +346,6 @@
     return '<a class="k-tile k-tap ak-an-tile" href="#/' + encodeURIComponent(st.ticker) + '/analyse" style="padding:13px;min-height:158px;display:flex;flex-direction:column;text-decoration:none;color:inherit">' +
       '<div class="k-fl k-g8"><div class="k-hud" style="width:30px;height:30px;border-radius:9px">' + (R ? R.svg("play", 17) : D.icon("fundamental", 17)) + '</div><b class="k-sm">Aktienanalyse</b></div>' +
       '<div class="k-f1 k-fl" style="justify-content:center;padding:6px 0">' + g + "</div>" + tonePill(parts.join(" · "), "plain") + "</a>";
-  }
-  /* Aktien nur aus dem Stamm (kein Discover-Detail): die Aktienanalyse zeigt dann allein die Company-Intelligence-Kapitel,
-     sofern die Auslieferung sie freigibt; der Name kommt aus dem geprüften Profil. */
-  function masterView(ticker, name) { return { ticker: ticker, name: name || ticker, short: name || ticker, what: "", news: [], similar: [] }; }
-  /* Unternehmensdaten (Company Intelligence) nur in der Aktienanalyse laden; Freigabe je Aktie und Teil aus der
-     Auslieferung (company-intelligence/config/rollout.js), Prüfung der Lieferung in company-intelligence/api/contract.js. */
-  function loadCompany(st) {
-    if (st.ciAsked) return;
-    st.ciAsked = true;
-    if (!U || !CI || !CIR || !CIR.enabled(st.ticker, {})) return;
-    var ex = CIR.eligibility ? CIR.eligibility[st.ticker] : null;
-    st.ci = { state: "LOADING" };
-    /* Höchstens 10 s (wie zuvor die Discover-Anzeige): danach „nicht verfügbar“ statt endlos laden. Ein Wechsel der Aktie bricht
-       die Anfrage nicht ab; eine späte Antwort ändert die neue Seite nicht (state !== st). */
-    var ctl = typeof AbortController === "function" ? new AbortController() : null, deadline = ctl ? root.setTimeout(function () { ctl.abort(); }, 10000) : 0;
-    function done(ci) { if (deadline) root.clearTimeout(deadline); deadline = 0; if (state !== st) return; st.ci = ci; if (st.mode === "analyse") fillAnalyse(); }
-    CI.load(st.ticker, { enabled: true, base: CIR.base, expectedGeneration: CIR.stage === 1 ? CIR.expectedGeneration : undefined, signal: ctl ? ctl.signal : undefined }).then(function (p) {
-      if (!p || p.state !== "AVAILABLE" || (ex && p.companyId !== ex.companyId)) return done({ state: "UNAVAILABLE", reason: p && p.reason });
-      st.company = U.build(p, { modules: ex ? ex.modules : null });
-      if (st.masterOnly && st.company.name) st.view = masterView(st.ticker, st.company.name);
-      done({ state: "AVAILABLE", companyId: p.companyId, generatedAt: p.generatedAt });
-    }, function () { done({ state: "UNAVAILABLE" }); });
   }
   function anMark(s) { return esc(s).replace(/\*([^*]{2,60})\*/g, "<mark>$1</mark>"); }
   /* Held: das Reel. Titel ist die Schätzfrage des Reels (die Frage in Grün), sonst der Hook. */
@@ -397,18 +376,11 @@
   }
   function anRow(label, html) { return html ? '<div class="ak-an-row"><dt>' + esc(label) + "</dt><dd>" + html + "</dd></div>" : ""; }
   function anBox(st, v) {
-    var d = st.src.detail || {}, co = st.company, idx = (d.indexMemberships || []).map(function (x) { return x.shortLabel || x.indexName; }).filter(Boolean);
+    var d = st.src.detail || {}, idx = (d.indexMemberships || []).map(function (x) { return x.shortLabel || x.indexName; }).filter(Boolean);
     var themes = (d.themes || []).filter(function (t) { return t && t.title && t.rowId; }).map(function (t) { return '<a class="ak-an-theme k-tap" href="/discover/#/c/US_REAL/' + encodeURIComponent(t.rowId) + '">' + esc(titleCase(t.title)) + "</a>"; }).join("");
     var rows = anRow("Branche", esc([v.sector, v.industry].filter(Boolean).join(" · "))) + anRow("Börse", esc(d.exchange || "")) + anRow("Indizes", esc(idx.join(" · "))) +
-      anRow("Themen", themes ? '<span class="ak-an-themes">' + themes + "</span>" : "") +
-      anRow("Website", co && co.profile && co.profile.website ? '<a class="ak-an-link" href="' + esc(co.profile.website) + '" target="_blank" rel="noopener noreferrer">' + esc(co.profile.website.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")) + " ↗</a>" : "");
+      anRow("Themen", themes ? '<span class="ak-an-themes">' + themes + "</span>" : "");
     return rows ? '<dl class="ak-an-box k-px">' + rows + "</dl>" : "";
-  }
-  /* Zahlen aus der Lieferung nur, wo die SEC-Kennzahlen oben fehlen (sonst stünde dasselbe zweimal). */
-  function anFigures(co, st) {
-    if (!co || !co.figures.length || anFacts(st.src.detail)) return "";
-    return '<div class="ak-an-figs"><div class="ak-an-lab k-px"><span>Zuletzt berichtet' + (co.figuresPeriod ? " · " + esc(co.figuresPeriod) : "") + (co.figuresStale ? " · nicht mehr aktuell" : "") + '</span></div><div class="ak-an-facts k-px"><div>' +
-      co.figures.slice(0, 3).map(function (x) { return '<p class="ci-kpi"><b>' + esc(x.value) + "</b><span>" + esc(x.label) + "</span></p>"; }).join("") + "</div></div></div>";
   }
   function anSec(id, no, label, h2, body) {
     return '<section id="' + id + '" class="ak-an-s k-px"><div class="ak-an-no">' + no + " · " + esc(label) + "</div>" + (h2 ? '<h2 class="ak-an-h2">' + h2 + "</h2>" : "") + body + "</section>";
@@ -439,57 +411,34 @@
     if (!s.length && !r.length) return "";
     return anSec("ak-an-sr", "03", "Stärken und Risiken", "Was " + esc(v.short) + " stark macht – <mark>und was bremst.</mark>", '<div class="ak-an-list">' + anList(s.slice(0, 4), "p", "+") + anList(r.slice(0, 4), "m", "−") + "</div>");
   }
-  function anNews(co) {
-    if (!co || (!co.next && !co.news.length && !co.changes.length)) return "";
-    var D2 = U.day, body = "";
-    if (co.next) body += '<div class="ak-an-next ci-event"><span>Als Nächstes' + (co.next.estimated ? ' <em class="ci-pill">Geschätzt</em>' : "") + "</span><b>" + esc(co.next.kind) + (co.next.period ? " " + esc(co.next.period) : "") + "</b><small>" + esc(co.next.date) + (co.next.estimated ? " · nach dem bisherigen Rhythmus geschätzt" : "") + "</small></div>";
-    body += co.news.slice(0, 4).map(function (n) {
-      return '<a class="ak-an-news ci-story k-tap" data-intelligence-type="' + esc(n.eventType || "NEWS") + '" href="' + esc(n.url) + '" target="_blank" rel="noopener noreferrer"><span class="ak-an-meta">' + esc(D2(n.date)) + " · " + esc(n.type) + (n.source ? " · " + esc(n.source) : "") + '</span><b lang="' + esc(n.lang) + '">' + esc(n.title) + " ↗</b></a>";
-    }).join("");
-    if (co.changes.length) body += '<div class="ak-an-chg"><div class="ak-an-lab"><span>Was sich verändert hat' + (co.period ? " · " + esc(co.period) : "") + "</span></div>" + co.changes.map(function (c) {
-      return '<div class="ak-an-cr ci-change"><span>' + esc(c.label) + "</span><span>" + esc(c.from) + " → <b>" + esc(c.to) + '</b></span><span class="' + (c.up ? "u" : "d") + '">' + esc(c.word) + "</span></div>";
-    }).join("") + "</div>";
-    return anSec("ak-an-news", "04", "Aktuell", "Was gerade <mark>passiert.</mark>", body);
-  }
+  /* Berichte und Quellen (Owner 17.12.2026, ohne Company Intelligence): letzter Jahres- und Quartalsbericht aus den
+     Geldfluss-Zeilen (Accession, Datum, Formular), alle Meldungen bei der SEC, dazu die Quellen des Reels. */
   function anDocs(st) {
-    var co = st.company, d = st.src.detail || {}, c = st.reelContent, rows = [];
-    if (co) {
-      co.docs.forEach(function (x) { rows.push([x.badge, x.title, x.date ? U.day(x.date) : "", x.url]); });
-      co.calls.forEach(function (x) { rows.push(["Call", x.title, x.date ? U.day(x.date) : "", x.url]); });
-    }
-    /* Aktien nur aus dem Stamm (masterOnly) haben keine Discover-Fundamentaldaten: die CIK steht dann in der geprüften
-       Firmenkennung der Lieferung (iss_cik_<CIK>). So hat das Kapitel auch ohne Meldungen und Unterlagen eine Quelle. */
-    var cik = d.fundamentals && d.fundamentals.cik;
-    if (!cik && st.ci && st.ci.state === "AVAILABLE") cik = (/^iss_cik_(\d{1,10})$/.exec(String(st.ci.companyId || "")) || [])[1];
+    var d = st.src.detail || {}, c = st.reelContent, rows = [];
+    if (U) U.reports(st.flow).forEach(function (r) { rows.push([r.form, r.kind === "annual" ? "Letzter Jahresbericht" : "Letzter Quartalsbericht", U.day(r.filed), r.url]); });
+    var cik = (d.fundamentals && d.fundamentals.cik) || (st.flow && st.flow.cik);
     var edgar = U && cik && U.edgarUrl(cik);
-    if (edgar) rows.push(["SEC", "Alle Berichte bei der SEC", "EDGAR", edgar]);
+    if (edgar) rows.push(["SEC", "Alle Meldungen bei der SEC", "EDGAR", edgar]);
     var bel = (c && c.belege || []).filter(function (b) { return b && b.url && /^https:\/\//.test(b.url); });
     if (!rows.length && !bel.length) return "";
-    var body = rows.map(function (r) { return '<a class="ak-an-doc ci-doc k-tap" href="' + esc(r[3]) + '" target="_blank" rel="noopener noreferrer"><em>' + esc(r[0]) + "</em><b>" + esc(r[1]) + "</b><span>" + esc(r[2]) + " ↗</span></a>"; }).join("") +
+    var body = rows.map(function (r) { return '<a class="ak-an-doc k-tap" href="' + esc(r[3]) + '" target="_blank" rel="noopener noreferrer"><em>' + esc(r[0]) + "</em><b>" + esc(r[1]) + "</b><span>" + esc(r[2]) + " ↗</span></a>"; }).join("") +
       (bel.length ? '<details class="ak-an-bel"><summary>Quellen des Reels · ' + bel.length + "</summary>" + bel.map(function (b) { return '<a href="' + esc(b.url) + '" target="_blank" rel="noopener noreferrer">' + esc(b.titel || b.url) + " ↗</a>"; }).join("") + "</details>" : "");
-    return anSec("ak-an-docs", "05", "Quellen", "Berichte und <mark>Quellen.</mark>", body);
+    return anSec("ak-an-docs", "04", "Quellen", "Berichte und <mark>Quellen.</mark>", body);
   }
   function analyseHtml(v) {
-    var st = state, c = st.reelContent, t = encodeURIComponent(v.ticker), co = st.company;
+    var st = state, c = st.reelContent, t = encodeURIComponent(v.ticker);
     var lead = (c && c.satz) || v.what || "", hero = anHero(st, v);
-    var more = co && co.profile && co.profile.text ? '<details class="ak-an-more k-px"><summary>Mehr zum Unternehmen</summary><p class="ci-profile" lang="de">' + esc(co.profile.text) + "</p></details>" : "";
     var geld = st.flow ? '<section id="ak-an-geld" class="ak-an-s"><div class="ak-an-no k-px">02 · Geldfluss</div><div id="ak-gf-slot" hidden></div></section>' : "";
-    var secs = [anSparten(st, v), geld, anFall(c, v), anNews(co), anDocs(st)], ci = st.ci;
-    var NAV = [["ak-an-gesch", "Geschäft"], ["ak-an-geld", "Geld"], ["ak-an-sr", "Stärken"], ["ak-an-news", "Aktuell"], ["ak-an-docs", "Quellen"]];
+    var secs = [anSparten(st, v), geld, anFall(c, v), anDocs(st)];
+    var NAV = [["ak-an-gesch", "Geschäft"], ["ak-an-geld", "Geld"], ["ak-an-sr", "Stärken"], ["ak-an-docs", "Quellen"]];
     var nav = NAV.filter(function (x, i) { return secs[i]; }).map(function (x) { return '<a class="k-tap" href="#' + x[0] + '" data-ak-an-go="' + x[0] + '">' + x[1] + "</a>"; }).join("");
     return '<div class="ak-an">' +
-      '<div class="k-px ak-an-top"><a class="ak-an-back k-tap" href="' + (st.masterOnly ? '/discover/#/suche">‹ Suche' : '#/' + t + '">‹ ' + esc(v.short)) + '</a><span class="ak-an-tk">' + esc(v.ticker) + "</span></div>" +
+      '<div class="k-px ak-an-top"><a class="ak-an-back k-tap" href="#/' + t + '">‹ ' + esc(v.short) + '</a><span class="ak-an-tk">' + esc(v.ticker) + "</span></div>" +
       (hero ? '<div class="ak-an-hw"><h1 class="ak-sr">Aktienanalyse ' + esc(v.name) + "</h1>" + hero + "</div>" : '<h1 class="ak-an-h k-px">' + esc(v.name) + "</h1>") +
-      (lead ? '<p class="ak-an-lead k-px">' + esc(lead) + "</p>" : "") + more + anFacts(st.src.detail) + anBox(st, v) +
+      (lead ? '<p class="ak-an-lead k-px">' + esc(lead) + "</p>" : "") + anFacts(st.src.detail) + anBox(st, v) +
       (nav ? '<nav class="ak-an-nav" aria-label="Kapitel der Aktienanalyse"><div>' + nav + "</div></nav>" : "") +
-      secs.slice(0, 3).join("") +
-      /* Marke für die Live-Prüfung der Auslieferung (scripts/company_intelligence/*-qa.mjs): nur wenn die Auslieferung die
-         Unternehmensdaten für diese Aktie freigibt; Zustand, Firma und Datenstand wie bisher am Kapitel. */
-      (ci ? '<div class="ci-company-intelligence" data-experience="aktie" data-state="' + esc(ci.state) + '"' + (ci.companyId ? ' data-company-id="' + esc(ci.companyId) + '" data-generated-at="' + esc(ci.generatedAt) + '"' : "") + ' aria-busy="' + (ci.state === "LOADING") + '">' +
-        (ci.state === "UNAVAILABLE" ? '<p class="ak-an-ft k-px">Unternehmensmeldungen sind derzeit nicht verfügbar. Bitte später erneut versuchen.</p>' : "") +
-        /* Freigegeben, aber ohne Meldungen, Unterlagen und SEC-Kennung: das Kapitel bleibt sichtbar statt leer (0 px). */
-        anFigures(co, st) + (ci.state === "AVAILABLE" && !secs[3] && !secs[4] ? '<p class="ak-an-ft k-px ci-empty">Aus den letzten 90 Tagen liegen zu diesem Unternehmen keine neuen Unternehmensmeldungen vor.</p>' : "") + secs[3] + secs[4] + "</div>" : secs[3] + secs[4]) +
-      '<p class="ak-an-ft k-px">' + (st.masterOnly ? "Angaben" : "Zahlen") + ' aus den Berichten des Unternehmens an die SEC' + (co && co.generatedAt ? ", Meldungen Stand " + esc(U.day(co.generatedAt)) : "") + ". Keine Empfehlung.</p></div>";
+      secs.join("") +
+      '<p class="ak-an-ft k-px">Zahlen aus den Berichten des Unternehmens an die SEC. Keine Empfehlung.</p></div>';
   }
   function fillAnalyse() {
     var st = state, v = st.view, y = root.scrollY;
@@ -498,7 +447,6 @@
     doc.title = "Aktienanalyse " + v.name + " (" + v.ticker + ") — Vision Universe®";
     flowSection();
     if (y) root.scrollTo(0, y);
-    loadCompany(st);
   }
 
   /* ---------------------------------------------------------------- Seite */
@@ -655,7 +603,6 @@
       if (state !== st) return;
       if (!src.detail && !src.watch) {
         st.pending = null;
-        if (U && CI && CIR && CIR.enabled(ticker, {})) { st.masterOnly = true; st.mode = "analyse"; st.src = { detail: null }; st.view = masterView(ticker); fillAnalyse(); return; }
         clearContext(ticker); blank("Keine Daten zu " + ticker, "Für dieses Kürzel liegt keine Aktie vor."); return;
       }
       st.src = src; st.view = S.model.summarize(src);
@@ -681,7 +628,7 @@
       doc.documentElement.setAttribute("data-state", "PAGE");
       /* Dieselbe Aktie (z. B. nach dem Schließen des Fensters oder #/<T> → #/<T>/<modul>): nicht neu laden, nur das Fenster. */
       if (state && state.ticker === r.ticker && state.view) {
-        var mode = r.mod === "analyse" || state.masterOnly ? "analyse" : "page";
+        var mode = r.mod === "analyse" ? "analyse" : "page";
         if (mode !== state.mode) { state.mode = mode; root.scrollTo(0, 0); fill(); }
         if (r.mod && r.mod !== "analyse") { state.pending = r.mod; openPending(); }
         return;
