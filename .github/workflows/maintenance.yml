@@ -29,6 +29,7 @@ on:
           - tiingo-24x5
           - cloudflare-r2-rechte
           - cloudflare-worker-kontingent
+          - cloudflare-r2-bucket-anlegen
       gate: {description: 'tiingo-scale: Welches Gate (CANARY, GATE_100, GATE_500, GATE_2000, FULL_UNIVERSE)', type: string, default: GATE_100}
       realtime: {description: 'tiingo-scale: Strom- und Live-Kerzen-Nachweis mitlaufen lassen', type: boolean, default: false}
       realtimeSeconds: {description: 'tiingo-scale: Messdauer je Stromlauf in Sekunden', type: string, default: '90'}
@@ -69,6 +70,7 @@ jobs:
       cloudflare_audit: ${{ steps.wahl.outputs.cloudflare_audit }}
       cloudflare_r2_rechte: ${{ steps.wahl.outputs.cloudflare_r2_rechte }}
       cloudflare_worker_kontingent: ${{ steps.wahl.outputs.cloudflare_worker_kontingent }}
+      cloudflare_r2_bucket_anlegen: ${{ steps.wahl.outputs.cloudflare_r2_bucket_anlegen }}
       tiingo_scale: ${{ steps.wahl.outputs.tiingo_scale }}
       tiingo_abruf: ${{ steps.wahl.outputs.tiingo_abruf }}
       tiingo_24x5: ${{ steps.wahl.outputs.tiingo_24x5 }}
@@ -105,7 +107,7 @@ jobs:
           export PUSH_FILES PUSH_FILES_UNKNOWN
           python3 - <<'PY'
           import fnmatch, json, os, re
-          SPEC = json.loads(r"""{"cloudflare-audit": {"crons": [], "dispatch": true, "required": []}, "cloudflare-r2-rechte": {"crons": [], "dispatch": true, "required": []}, "cloudflare-worker-kontingent": {"crons": [], "dispatch": true, "required": []}, "r2-audit": {"crons": [], "dispatch": true, "required": []}, "tiingo-abruf": {"crons": [], "dispatch": true, "required": ["ticker"]}, "tiingo-24x5": {"crons": [], "dispatch": true, "required": []}, "tiingo-scale": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"], "paths": ["scripts/market/build-market-universe.mjs", "scripts/market/select-gate-universe.mjs", "scripts/market/run-scale-gate.mjs", "scripts/market/build-market-factors.mjs", "scripts/market/build-health-report.mjs", "scripts/market/verify-tiingo-commercial.mjs", "scripts/market/verify-live-candle.mjs", "scripts/market/verify-dynamic-subscribe.mjs", "scripts/market/verify-vu-live-e2e.mjs", "worker/src/vu-live.mjs", "scripts/technical/run-technical-scale.mjs", "quant/config/tiingo-scale.json", "quant/config/gate-100-seed.json", "quant/engines/instrument-classification.js", "quant/engines/market-factors.js", ".github/workflows/maintenance.yml"]}, "required": []}}""")
+          SPEC = json.loads(r"""{"cloudflare-audit": {"crons": [], "dispatch": true, "required": []}, "cloudflare-r2-rechte": {"crons": [], "dispatch": true, "required": []}, "cloudflare-worker-kontingent": {"crons": [], "dispatch": true, "required": []}, "cloudflare-r2-bucket-anlegen": {"crons": [], "dispatch": true, "required": []}, "r2-audit": {"crons": [], "dispatch": true, "required": []}, "tiingo-abruf": {"crons": [], "dispatch": true, "required": ["ticker"]}, "tiingo-24x5": {"crons": [], "dispatch": true, "required": []}, "tiingo-scale": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"], "paths": ["scripts/market/build-market-universe.mjs", "scripts/market/select-gate-universe.mjs", "scripts/market/run-scale-gate.mjs", "scripts/market/build-market-factors.mjs", "scripts/market/build-health-report.mjs", "scripts/market/verify-tiingo-commercial.mjs", "scripts/market/verify-live-candle.mjs", "scripts/market/verify-dynamic-subscribe.mjs", "scripts/market/verify-vu-live-e2e.mjs", "worker/src/vu-live.mjs", "scripts/technical/run-technical-scale.mjs", "quant/config/tiingo-scale.json", "quant/config/gate-100-seed.json", "quant/engines/instrument-classification.js", "quant/engines/market-factors.js", ".github/workflows/maintenance.yml"]}, "required": []}}""")
           ev, ref = os.environ.get("EVENT", ""), os.environ.get("REF", "")
           def glob_re(p):
               # GitHub-Filtermuster: ** beliebig, * ohne '/', ? ein Zeichen, [..] Klasse; Praefix '!' = Ausschluss
@@ -297,6 +299,29 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           VU_HISTORY_S3_ENDPOINT: ${{ secrets.VU_HISTORY_S3_ENDPOINT }}
         run: node scripts/core/cloudflare-worker-kontingent.mjs
+
+  # --- cloudflare-r2-bucket-anlegen: nur Branch claude/cf-diagnose. Owner-Freigabe 17.12.2026: Bucket vu-daten (genau ein POST).
+  cloudflare-r2-bucket-anlegen:
+    needs: [auswahl]
+    if: >-
+      needs.auswahl.outputs.cloudflare_r2_bucket_anlegen == 'true' && github.ref == 'refs/heads/claude/cf-diagnose'
+    permissions: {contents: read}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          persist-credentials: false
+          sparse-checkout: scripts/core
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Bucket vu-daten anlegen
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          VU_HISTORY_S3_ENDPOINT: ${{ secrets.VU_HISTORY_S3_ENDPOINT }}
+        run: node scripts/core/cloudflare-r2-bucket.mjs
 
   # --- tiingo-scale: vormals tiingo-scale.yml, Job capability
   tiingo-scale-capability:
