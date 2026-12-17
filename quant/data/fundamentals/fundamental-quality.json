@@ -2,31 +2,31 @@
   "note": "Drei Ebenen, drei Nenner. Sie duerfen NICHT addiert werden - die erste zaehlt aufgeloeste Werte, die zweite rohe XBRL-Fakten, die dritte Titel.",
   "values": {
     "denominator": {
-      "RESOLVED_VALUES": 1902874,
+      "RESOLVED_VALUES": 1903093,
       "ISSUERS_WITH_VALUES": 5350
     },
     "byState": {
-      "VALID": 1732139,
-      "WARNING": 170735
+      "VALID": 1732290,
+      "WARNING": 170803
     },
     "note": "Zustand je aufgeloestem Wert. VALID entspricht der internen Stufe HIGH, WARNING der Stufe MEDIUM."
   },
   "findings": {
     "denominator": {
-      "RAW_XBRL_FACTS_WITH_FINDING": 50443346
+      "RAW_XBRL_FACTS_WITH_FINDING": 50445985
     },
     "byState": {
-      "AMBIGUOUS": 1262557,
-      "RESTATED": 304154,
-      "NON_COMPARABLE": 71159,
-      "MISSING": 48787524,
+      "AMBIGUOUS": 1262647,
+      "RESTATED": 304205,
+      "NON_COMPARABLE": 71162,
+      "MISSING": 48790019,
       "WARNING": 17952
     },
     "byCode": {
-      "UNKNOWN_CONCEPT": 48787524,
-      "CONCEPT_DISAGREEMENT": 1251791,
-      "RESTATEMENT_CONFLICT": 304154,
-      "UNEXPECTED_DURATION": 54969,
+      "UNKNOWN_CONCEPT": 48790019,
+      "CONCEPT_DISAGREEMENT": 1251881,
+      "RESTATEMENT_CONFLICT": 304205,
+      "UNEXPECTED_DURATION": 54972,
       "PERIOD_MISMATCH": 14929,
       "FISCAL_PERIOD_CONFLICT": 12498,
       "FUTURE_DATA_LEAK": 7513,
@@ -56,8 +56,8 @@
   "metricsByMissingRate": [
     {
       "metric": "total_debt",
-      "MISSING_COUNT": 2485,
-      "MISSING_RATE": 46.4486
+      "MISSING_COUNT": 2483,
+      "MISSING_RATE": 46.4112
     },
     {
       "metric": "revenue",
@@ -102,8 +102,8 @@
   ],
   "highestMissingRate": {
     "metric": "total_debt",
-    "MISSING_COUNT": 2485,
-    "MISSING_RATE": 46.4486
+    "MISSING_COUNT": 2483,
+    "MISSING_RATE": 46.4112
   },
   "versions": {
     "normalization_schema": "1.0.0",
@@ -116,5 +116,5 @@
       "mapping_version": "1.12.0"
     }
   },
-  "generatedAtUtc": "2026-12-17T06:23:08+00:00"
+  "generatedAtUtc": "2026-12-17T06:29:15+00:00"
 }
