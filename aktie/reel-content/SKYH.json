@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "SKYH",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Ein Vermieter, dessen Mieter *Privatjets* sind.",
   "satz": "Sky Harbour baut und vermietet Hangar-Anlagen für Geschäfts- und Privatflugzeuge an US-Flughäfen und verkauft dort auch Treibstoff.",
@@ -33,10 +33,33 @@
     "richtig": 1,
     "text": "Sky Harbour vermietet Hangars für Geschäftsflugzeuge, etwa in Houston, Miami, Nashville, Phoenix, Dallas und Denver."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Eigner von Geschäftsflugzeugen, Charterfirmen und Behörden; 85 Mietverträge, keiner über 10 %."},
+      {"icon": "home", "titel": "Wofür", "text": "Hangars auf gepachtetem Flughafengelände, dazu Treibstoff für die Flugzeuge der Mieter."},
+      {"icon": "wallet", "titel": "Wie das Geld fließt", "text": "Miete über Jahre mit jährlicher Erhöhung (Laufzeit im Schnitt 5,6 Jahre); Treibstoff je Lieferung."}
+    ],
+    "beleg": [4]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Hangars für große Jets sind knapp, an manchen Flughäfen warten Interessenten laut Bericht Jahre; die Anlagen SGR und BNA sind zu 100 und 99 % belegt.",
+    "vergleich": [
+      {"name": "FBOs an denselben Flughäfen", "text": "Laut Bericht teils mit mehr Mitteln und niedrigeren Kosten; ihre Gemeinschaftshangars passen schlecht für große Jets."}
+    ],
+    "beleg": [4, 5]
+  },
+  "zuletzt": [
+    {"datum": "2026-11-10", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 10,6 Mio. $ nach 7,3 Mio. $ im Vorjahresquartal; Nettoverlust 2,8 Mio. $.", "beleg": [2, 5]},
+    {"datum": "2026-08-12", "art": "sonstiges", "text": "Sky Harbour platziert 4 Mio. Aktien zu 10 $ je Aktie und nimmt 40 Mio. $ brutto ein.", "beleg": [3]}
+  ],
   "belege": [
     { "titel": "Sky Harbour: Rekordergebnisse für Q4 und 2025 (Pressemitteilung, Barchart)", "url": "https://www.barchart.com/story/news/851983/sky-harbour-announces-record-q4-and-2025-results-meets-2025-site-acquisition-target-and-operating-cash-flow-breakeven-guidance-provides-business-and-financial-update", "abgerufen": "2026-12-06" },
     { "titel": "The Motley Fool: Sky Harbour (SKYH) Q4 2025 Earnings Transcript", "url": "https://www.fool.com/earnings/call-transcripts/2026/03/19/sky-harbour-skyh-q4-2025-earnings-transcript/", "abgerufen": "2026-12-06" },
     { "titel": "Sky Harbour: Ergebnisse drittes Quartal 2026 (SEC, Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1823587/000143774926036161/ex_1042483.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Sky Harbour: Aktienplatzierung über 40 Mio. $ (SEC, Form 8-K vom 12. August 2026)", "url": "https://www.sec.gov/Archives/edgar/data/1823587/000143774926027321/ysac20260812c_8k.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Sky Harbour: Aktienplatzierung über 40 Mio. $ (SEC, Form 8-K vom 12. August 2026)", "url": "https://www.sec.gov/Archives/edgar/data/1823587/000143774926027321/ysac20260812c_8k.htm", "abgerufen": "2026-12-09" },
+    {"titel": "Sky Harbour: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1823587/000143774926009045/ysac20251231_10k.htm", "abgerufen": "2026-12-17"},
+    {"titel": "Sky Harbour: Quartalsbericht Form 10-Q zum 30.09.2026", "url": "https://www.sec.gov/Archives/edgar/data/1823587/000143774926036142/ysac20260930_10q.htm", "abgerufen": "2026-12-17"}
   ]
 }

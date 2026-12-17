@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "ATTO",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Ein Mittel gegen *Juckreiz*, das nur alle drei Monate gespritzt werden soll.",
   "satz": "Ein Biotech-Unternehmen, 2023 gegründet und seit August 2026 an der Börse, das Antikörper-Wirkstoffe gegen Entzündungskrankheiten entwickelt.",
@@ -27,8 +27,31 @@
     "richtig": 0,
     "text": "ATTO-1310 blockiert den Botenstoff IL-31 und wird bei chronischem Juckreiz und juckender Neurodermitis getestet."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "wallet", "titel": "Wer zahlt", "text": "Bisher Anleger: Der Börsengang im August 2026 brachte netto 305,3 Mio. $; kein Produktumsatz."},
+      {"icon": "flask", "titel": "Wofür", "text": "Antikörper gegen Juckreiz und Entzündung; ATTO-1310 in Phase 1, zwei weitere vor den ersten Studien."},
+      {"icon": "cal", "titel": "Wie das Geld fließt", "text": "Einnahmen später aus Absatz oder Partnern; bis dahin 61,6 Mio. $ Verlust in neun Monaten 2026."}
+    ],
+    "beleg": [1, 0]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Attovia hat noch kein zugelassenes Mittel und keinen Produktumsatz; in den ersten neun Monaten 2026 stand ein Verlust von 61,6 Mio. $.",
+    "worauf": [
+      {"icon": "flask", "titel": "Studienphase", "text": "ATTO-1310 ist in Phase 1; zwei Phase-2-Studien sollen im ersten Halbjahr 2027 starten."},
+      {"icon": "shield", "titel": "Zulassung", "text": "Kein Mittel zugelassen; ein Antikörper gegen denselben Signalweg (IL-31) ist seit 2024 in den USA zugelassen."},
+      {"icon": "wallet", "titel": "Wie lange das Geld reicht", "text": "395,9 Mio. $ Ende September 2026; laut Firma reicht das nach aktuellem Plan bis 2030."}
+    ],
+    "beleg": [1, 0, 2]
+  },
+  "zuletzt": [
+    {"datum": "2026-11-09", "art": "ergebnis", "text": "Drittes Quartal 2026 und Daten der Phase-1-Studie zu ATTO-1310; zwei Phase-2-Studien sollen im ersten Halbjahr 2027 starten.", "beleg": [2]}
+  ],
   "belege": [
     { "titel": "Attovia Therapeutics: Wertpapierprospekt zum Börsengang (Form 424B4, August 2026)", "url": "https://www.sec.gov/Archives/edgar/data/2058707/000119312526334997/d40469d424b4.htm", "abgerufen": "2026-12-07" },
-    { "titel": "Attovia Therapeutics: Quartalsbericht drittes Quartal 2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/2058707/000119312526453622/atto-20260930.htm", "abgerufen": "2026-12-07" }
+    { "titel": "Attovia Therapeutics: Quartalsbericht drittes Quartal 2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/2058707/000119312526453622/atto-20260930.htm", "abgerufen": "2026-12-07" },
+    {"titel": "Attovia Therapeutics: Form 8-K vom 09.11.2026 (Ergebnisse drittes Quartal, Daten ATTO-1310, Phase-2-Pläne)", "url": "https://www.sec.gov/Archives/edgar/data/2058707/000119312526453592/atto-20261109.htm", "abgerufen": "2026-12-17"}
   ]
 }
