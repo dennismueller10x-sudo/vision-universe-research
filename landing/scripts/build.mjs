@@ -6,7 +6,7 @@ import {createHash} from 'node:crypto';
 import {mitStrukturiertenDaten, llmsTxt} from './seo.mjs';
 import {ratgeberSeiten} from './ratgeber.mjs';
 import {reportSeiten} from './report-mag7.mjs';
-import {ueberUnsSeite} from './ueber-uns.mjs';
+import {ueberUnsSeite, vergleichHtml, uspHtml} from './ueber-uns.mjs';
 import {WEITERE, RECHT, teilenTags} from './teilen.mjs';
 
 // Umleitungen der alten Shopify-Adressen (Cloudflare Pages _redirects, Reihenfolge zählt: erste Regel gewinnt).
@@ -151,6 +151,8 @@ export async function build({output = resolve(root,'dist'), config = {}, product
   const ratgeber=ratgeberSeiten();
   // Über uns (scripts/ueber-uns.mjs, Owner 12.12.2026): gleicher Rahmen wie der Ratgeber, daher mit dessen Seiten gebaut.
   ratgeber.seiten.push(ueberUnsSeite(ratgeber.ctx));
+  // Über-uns-Bausteine auf der Startseite (scripts/ueber-uns.mjs, Owner 17.12.2026): Alleinstellung und Vergleich.
+  html=html.replace('<!--UU:usp-->',uspHtml('./')).replace('<!--UU:vergleich-->',vergleichHtml('./'));
   html=html.replace(/<!--RATGEBER:balken-->[\s\S]*?<!--\/RATGEBER:balken-->/,'<!--RATGEBER:balken-->'+ratgeber.balken+'<!--/RATGEBER:balken-->');
   html=mitStrukturiertenDaten('index.html',html);
   await writeFile(resolve(output,'index.html'),html);

@@ -55,6 +55,7 @@ on:
           - supertrader
           - technical
           - vorsorge
+          - worker-kontingent
       site:
         description: 'Basis-URL der veroeffentlichten Seite'
         type: string
@@ -102,6 +103,9 @@ permissions:
 env:
   # Ereignis wie vor der Umstellung: ein Takt des Weckers heisst schedule.
   VU_EVENT: ${{ inputs.zeitplan && 'schedule' || github.event_name }}
+  # Nach einem Pages-Deployment liefert die Seite kurz 503: jeder curl-Aufruf wiederholt dann EINMAL nach 2 Minuten
+  # (scripts/ci/monitor-curlrc/.curlrc; nur 5xx/408/429, Zeitlimit, Verbindungsfehler). Relativ zum Arbeitsverzeichnis (Checkout).
+  CURL_HOME: scripts/ci/monitor-curlrc
 
 jobs:
   auswahl:
@@ -121,6 +125,7 @@ jobs:
       discover_realtime: ${{ steps.wahl.outputs.discover_realtime }}
       europe_discover: ${{ steps.wahl.outputs.europe_discover }}
       ladezeit: ${{ steps.wahl.outputs.ladezeit }}
+      worker_kontingent: ${{ steps.wahl.outputs.worker_kontingent }}
       marktdaten_commit: ${{ steps.wahl.outputs.marktdaten_commit }}
       realtime: ${{ steps.wahl.outputs.realtime }}
       sec_frische: ${{ steps.wahl.outputs.sec_frische }}
@@ -168,7 +173,7 @@ jobs:
           marke() { [[ "${MSG:-}" == *"$1"* ]]; }
           claude() { [[ "$REF" == refs/heads/claude/* ]]; }
           setze() { echo "$1=$2" >> "$GITHUB_OUTPUT"; echo "$1=$2"; }
-          for k in cloudflare cloudflare_wecker currency discover discover_realtime europe_discover ladezeit marktdaten_commit realtime sec_frische sec_veroeffentlichung supertrader technical vorsorge; do
+          for k in cloudflare cloudflare_wecker currency discover discover_realtime europe_discover ladezeit marktdaten_commit realtime sec_frische sec_veroeffentlichung supertrader technical vorsorge worker_kontingent; do
             v=false
             case "$EVENT" in
               workflow_dispatch) [ "$PRUEFUNG" = "${k//_/-}" ] && v=true ;;
@@ -182,6 +187,7 @@ jobs:
                 case "$k" in
                   supertrader) [ "$SCHEDULE" = '43 13 * * 1-5' ] && v=true ;;
                   ladezeit) [ "$SCHEDULE" = '17 4 * * *' ] && v=true ;;
+                  worker_kontingent) [ "$SCHEDULE" = '23 6 * * *' ] && v=true ;;
                   marktdaten_commit) { [ "$SCHEDULE" = '35 0 * * 2-6' ] || [ "$SCHEDULE" = '30 1 * * 2-6' ]; } && v=true ;;
                   sec_frische) [ "$SCHEDULE" = '40 14 * * *' ] && v=true ;;
                   sec_veroeffentlichung) [ "$SCHEDULE" = '50 19 * * *' ] && v=true ;;
@@ -541,7 +547,7 @@ jobs:
           done
           # Die EZB-Reihe selbst muss abrufbar sein, sonst faellt jede
           # Umrechnung still auf den nativen Wert zurueck.
-          code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$SITE/quant/data/market/fx/ecb/EURUSD.json")
+          code=$(curl -s -o /tmp/monitor-curl.out -w '%{http_code}' --max-time 30 "$SITE/quant/data/market/fx/ecb/EURUSD.json")
           echo "EURUSD.json: HTTP $code"
           [ "$code" = "200" ] || { echo "ABBRUCH: EZB-Reihe nicht ausgeliefert"; fehlt=1; }
           exit $fehlt
@@ -1417,7 +1423,7 @@ jobs:
                    /supertrader/strategies/greenblatt-value/ /supertrader/strategies/momentum-breakout/ /supertrader/strategies/weinstein-stages/ \
                    /supertrader/strategies/darvas-boxes/ /supertrader/strategies/minervini-vcp/ /supertrader/strategies/vu-trendfolge-52w/ /supertrader/strategies/donchian-turtle/ \
                    /supertrader/assets/supertrader.js /supertrader/assets/st-chart.js /supertrader/assets/supertrader.css; do
-            code=$(curl -s -o /dev/null -w '%{http_code}' "$SITE$p")
+            code=$(curl -s -o /tmp/monitor-curl.out -w '%{http_code}' "$SITE$p")
             echo "$code $p"; test "$code" = 200
           done
           for f in registry signals backtests coverage market sources portfolio trend52; do
@@ -1443,13 +1449,13 @@ jobs:
           # Entwicklungs-/Marketing-Maske, kein Zugriffsschutz: Originaldateien unter
           # /__research/content/ sind direkt abrufbar, bis eine serverseitige Sperre
           # (PR #328) existiert. Der Smoke weist den tatsaechlichen Zustand aus.
-          if curl -sf "$SITE/__research/config.json" -o /dev/null; then
-            dc=$(curl -s -o /dev/null -w '%{http_code}' "$SITE/__research/content/supertrader/index.html")
+          if curl -sf "$SITE/__research/config.json" -o /tmp/monitor-curl.out; then
+            dc=$(curl -s -o /tmp/monitor-curl.out -w '%{http_code}' "$SITE/__research/content/supertrader/index.html")
             echo "Zugangsmaske aktiv; Direktzugriff /__research/content/supertrader/: HTTP $dc (dokumentiert offen, nur serverseitig lösbar)"
             curl -s "$SITE/supertrader/" | grep -q 'noindex' && echo "Maske mit noindex ausgeliefert" || { echo "Maske ohne noindex"; exit 1; }
           fi
-          curl -sf "$SITE/discover/" -o /dev/null && echo "Discovery erreichbar"
-          curl -sf "$SITE/vu2/" -o /dev/null && echo "Quant 2.0 erreichbar"
+          curl -sf "$SITE/discover/" -o /tmp/monitor-curl.out && echo "Discovery erreichbar"
+          curl -sf "$SITE/vu2/" -o /tmp/monitor-curl.out && echo "Quant 2.0 erreichbar"
       - name: Browser QA gegen Produktion
         env:
           RESEARCH_ACCESS_PASSWORD: ${{ secrets.RESEARCH_ACCESS_PASSWORD }}
@@ -1470,7 +1476,7 @@ jobs:
             *) echo "sf-candidates/summary.json: HTTP $sf_code"; exit 1 ;;
           esac
           gate=""
-          if curl -sf "$SITE/__research/config.json" -o /dev/null; then gate="--access-login"; echo "Research-Zugangsmaske aktiv - Login ueber das Formular"; fi
+          if curl -sf "$SITE/__research/config.json" -o /tmp/monitor-curl.out; then gate="--access-login"; echo "Research-Zugangsmaske aktiv - Login ueber das Formular"; fi
           node scripts/supertrader/browser-qa.mjs --base="$SITE" --site=/tmp/site --out=/tmp/supertrader-prod-evidence --playwright=/tmp/st-qa/node_modules/playwright $gate
       - name: Preserve screenshots
         if: always()
@@ -1482,6 +1488,84 @@ jobs:
           retention-days: 14
 
   # --- technical: vormals technical-live-qa.yml (Technical Live-QA)
+  technical:
+    needs: auswahl
+    if: needs.auswahl.outputs.technical == 'true'
+    concurrency:
+      group: technical-live-qa-${{ github.ref_name }}
+      cancel-in-progress: true
+    env:
+      IN_SITE: ${{ inputs.site || 'https://research.visionuniverse.de' }}
+    runs-on: ubuntu-latest
+    # 11.11.2026: Browser aus dem Playwright-Image (Version = npm playwright@ unten) statt apt-get/playwright install (apt-DNS-Haenger).
+    container:
+      image: mcr.microsoft.com/playwright:v1.63.0-noble
+      options: --ipc=host
+    defaults:
+      run:
+        shell: bash
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts/technical/world/live-qa.mjs
+            scripts/technical/world/academy-browser-qa.mjs
+            scripts/technical/world/academy-audit-contract.cjs
+            technical/academy/content.json
+            scripts/quality/browser-navigation.mjs
+            scripts/access-gate
+      - name: Workspace fuer git freigeben (Container laeuft als root)
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Playwright (Chromium)
+        run: |
+          npm install --prefix /tmp/pw --no-save --no-audit --no-fund playwright@1.63.0 axe-core@4.10.3
+      - name: Live-QA (390 px, CPU x4, 150 ms, 1,6 Mbit/s)
+        env:
+          PLAYWRIGHT_PATH: /tmp/pw/node_modules/playwright
+          RESEARCH_ACCESS_PASSWORD: ${{ secrets.RESEARCH_ACCESS_PASSWORD }}
+        run: node scripts/technical/world/live-qa.mjs "$IN_SITE" technical-live-qa
+      # A queued pre-Academy Pages release must not test a feature it did not publish.
+      # Inspect the triggering production ref as data; execute only the trusted checkout.
+      - name: Academy im veroeffentlichten Produktionsstand vorhanden
+        id: academy_release
+        if: >-
+          (github.event_name == 'workflow_dispatch' && !inputs.zeitplan) ||
+          (github.event_name == 'workflow_run' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.event != 'pull_request')
+        env:
+          IN_RELEASE_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+        run: |
+          set -euo pipefail
+          [[ "$IN_RELEASE_SHA" =~ ^[a-f0-9]{40}$ ]] || exit 1
+          git fetch --filter=blob:none --no-tags --depth=1 origin "$IN_RELEASE_SHA"
+          path=$(git ls-tree -r --name-only "$IN_RELEASE_SHA" -- technical/academy/content.json)
+          enabled=false
+          if [ -n "$path" ]; then
+            test -f technical/academy/content.json
+            enabled=true
+          fi
+          echo "enabled=$enabled" >> "$GITHUB_OUTPUT"
+      - name: Strategie-Akademie live (32 Lektionen, 18 vollstaendige Nutzerwege)
+        if: steps.academy_release.outputs.enabled == 'true'
+        env:
+          NODE_PATH: /tmp/pw/node_modules
+          PLAYWRIGHT_PATH: /tmp/pw/node_modules/playwright
+          RESEARCH_ACCESS_PASSWORD: ${{ secrets.RESEARCH_ACCESS_PASSWORD }}
+        run: node scripts/technical/world/academy-browser-qa.mjs --site "$IN_SITE" --out technical-live-qa/academy
+      - name: Bericht in die Zusammenfassung
+        if: always()
+        run: test -f technical-live-qa/report.md && cat technical-live-qa/report.md >> "$GITHUB_STEP_SUMMARY" || true
+      - name: Bericht und Screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: technical-live-qa
+          path: technical-live-qa
+          retention-days: 14
+
   # --- ladezeit: neu 23.11.2026 (Owner-Auftrag: Ladezeit regelmaessig live messen)
   # Misst LCP, CLS, Requests und Wire der veroeffentlichten Seiten auf dem Handy-Profil (1,6 Mbit/s, 150 ms, CPU 4x und 2x,
   # kalter Cache) mit scripts/mobile/measure.mjs: App (research.visionuniverse.de, hinter der Zugangsmaske) und www.visionuniverse.de.
@@ -1579,6 +1663,43 @@ jobs:
           ALARM_TITLE: 'Marktdaten-Refresh hat nicht veroeffentlicht (Kurse und Faktoren der letzten Sitzung fehlen auf main)'
           RESULT_PRUEFUNG: ${{ steps.pruefung.outputs.ergebnis }}
           ALARM_DETAIL_FILE: ${{ runner.temp }}/marktdaten-commit.txt
+        run: node scripts/ci/pipeline-alarm.mjs
+
+  # --- worker-kontingent: neu 17.12.2026 (Steuerung). Alle Worker des Cloudflare-Kontos teilen sich das Tageskontingent (Free: 100.000
+  # Aufrufe/UTC-Tag; vu-live pollt je offenem Tab alle 30 s). Taeglich 06:23 UTC, nur lesen (GraphQL-Analytics): ein Tag der letzten 14
+  # ueber 70 % oeffnet das Issue [worker-kontingent] (pipeline-alarm), der naechste gruene Lauf schliesst es. Meldet zugleich, ob Stufe 2
+  # des R2-Piloten nach Kontingent erlaubt waere (Spitze unter 50 %, RUNBOOK §14). Konto-ID nur aus dem Endpunkt-Host, maskiert.
+  worker-kontingent:
+    needs: auswahl
+    if: needs.auswahl.outputs.worker_kontingent == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts/ci
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Worker-Aufrufe der letzten 14 Tage gegen das Kontingent
+        id: pruefung
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          VU_HISTORY_S3_ENDPOINT: ${{ secrets.VU_HISTORY_S3_ENDPOINT }}
+        run: node scripts/ci/worker-kontingent.mjs --out="$RUNNER_TEMP/worker-kontingent.txt"
+      - name: Alarm oeffnen, ergaenzen oder schliessen
+        if: steps.pruefung.outputs.ergebnis != ''
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          ALARM_SOURCE: worker-kontingent
+          ALARM_TITLE: 'Cloudflare-Worker nahe am Tageskontingent (ueber 70 % von 100.000 Aufrufen)'
+          RESULT_PRUEFUNG: ${{ steps.pruefung.outputs.ergebnis }}
+          ALARM_DETAIL_FILE: ${{ runner.temp }}/worker-kontingent.txt
         run: node scripts/ci/pipeline-alarm.mjs
 
   # --- vorsorge: vormals vorsorge-live-smoke.yml (Vorsorge Live-Rauchtest)
