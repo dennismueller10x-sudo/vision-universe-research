@@ -14,7 +14,7 @@
 //
 // Aufrufe (alle ohne Netz pruefbar ueber --objects=<Verzeichnis>, Dateisystem-Treiber):
 //   node scripts/vu2/data-origin.mjs plan    --site=<Paket> [--out=<Bericht>]
-//   node scripts/vu2/data-origin.mjs publish --site=<Paket> (--objects=<Verzeichnis> | --s3) --state=<Datei> [--live-pointer=<Datei>] [--dry-run] [--out=<Bericht>]
+//   node scripts/vu2/data-origin.mjs publish --site=<Paket> (--objects=<Verzeichnis> | --worker | --s3) --state=<Datei> [--live-pointer=<Datei>] [--dry-run] [--out=<Bericht>]
 //   node scripts/vu2/data-origin.mjs strip   --site=<Paket> --state=<Datei> [--out=<Bericht>]
 //   node scripts/vu2/data-origin.mjs confirm --site=<Paket> (--objects=<Verzeichnis> | --s3)
 //   --registry=<Datei> liest eine andere Registry (Probelauf mit eingeschaltetem Schalter, ohne die eingecheckte zu aendern).
@@ -24,6 +24,7 @@ import {dirname, join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createFsDriver} from '../market/storage/fs-driver.mjs';
 import {createS3Driver} from '../market/storage/s3-driver.mjs';
+import {createWorkerDriver, uploadKey} from './data-origin-worker-driver.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 export const REGISTRY_PATH = 'core/registry/data-origin.json';
@@ -147,7 +148,12 @@ export async function publish({site, driver, registry = REGISTRY, dryRun = false
     uploadedBytes: upload.reduce((n, f) => n + f.bytes, 0), unchanged: files.length - upload.length,
     orphaned: Object.keys(had).filter((p) => !current.has(p)).length, verified: 0, htmlInjected: 0, preloadsRewritten: 0};
   if (dryRun) return report;
-  await pool(upload, concurrency, async (f) => {
+  if (typeof driver.putMany === 'function') {
+    /* Worker-Treiber (daten.visionuniverse.de): gebuendelt hochladen; die Groesse meldet R2 selbst zurueck (kein HEAD je Datei,
+       jede Anfrage waere ein Worker-Aufruf). */
+    const stored = await driver.putMany(upload.map((f) => ({key: prefix + f.path, bytes: readFileSync(join(site, f.path)), contentType: contentType(f.path), cacheControl: registry.cacheControl})));
+    for (const f of upload) if (stored[prefix + f.path] !== f.bytes) throw Error('DATA_ORIGIN_VERIFY_FAILED:' + f.path);
+  } else await pool(upload, concurrency, async (f) => {
     await driver.put(prefix + f.path, readFileSync(join(site, f.path)), {contentType: contentType(f.path), cacheControl: registry.cacheControl});
     const head = await driver.head(prefix + f.path);
     if (!head || head.size !== f.bytes) throw Error('DATA_ORIGIN_VERIFY_FAILED:' + f.path);
@@ -246,6 +252,15 @@ export async function confirm({site, driver, registry = REGISTRY}) {
   return {status: 'CONFIRMED', slot: pointer.slot, generation: pointer.generation};
 }
 
+/** Worker-Treiber (workers/vu-daten, Owner-Freigabe 17.12.2026): Adresse aus VU_DATA_ORIGIN_WORKER_URL, Schluessel aus
+    VU_DATA_ORIGIN_UPLOAD_KEY oder abgeleitet aus CLOUDFLARE_API_TOKEN (HMAC, wie das Worker-Secret UPLOAD_KEY). Kein neues Secret. */
+export function workerDriverFromEnv(env = process.env) {
+  const base = String(env.VU_DATA_ORIGIN_WORKER_URL || '').trim();
+  const key = String(env.VU_DATA_ORIGIN_UPLOAD_KEY || '').trim() || (env.CLOUDFLARE_API_TOKEN ? uploadKey(env.CLOUDFLARE_API_TOKEN) : '');
+  if (!base || !key) throw Error('DATA_ORIGIN_WORKER_NOT_CONFIGURED');
+  return createWorkerDriver({base, key});
+}
+
 /** S3-kompatibler Treiber aus der Umgebung. Eigener Bucket: die dauerhafte Ablage (VU_HISTORY_S3_*) bleibt privat. */
 export function driverFromEnv(env = process.env) {
   if (!S3_ENV.every((name) => String(env[name] || '').trim())) throw Error('DATA_ORIGIN_S3_NOT_CONFIGURED');
@@ -258,7 +273,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const site = arg('site'), out = arg('out'), statePath = arg('state');
   if (!site || !existsSync(site)) throw Error('SITE_REQUIRED');
   const registry = arg('registry') ? JSON.parse(readFileSync(arg('registry'), 'utf8')) : REGISTRY;
-  const driver = () => (arg('objects') ? createFsDriver(resolve(arg('objects'))) : flag('s3') ? driverFromEnv() : (() => { throw Error('DRIVER_REQUIRED: --objects=<Verzeichnis> oder --s3'); })());
+  const driver = () => (arg('objects') ? createFsDriver(resolve(arg('objects'))) : flag('worker') ? workerDriverFromEnv() : flag('s3') ? driverFromEnv() : (() => { throw Error('DRIVER_REQUIRED: --objects=<Verzeichnis>, --worker oder --s3'); })());
   let sourceCommit = null;
   try { sourceCommit = JSON.parse(readFileSync(join(site, 'release-delivery.json'), 'utf8')).sourceCommit || null; } catch { /* Paket ohne Bauprotokoll */ }
   let report;
