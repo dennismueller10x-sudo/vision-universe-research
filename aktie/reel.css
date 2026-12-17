@@ -215,10 +215,12 @@ html.vr-lock{overflow:hidden}
 .ak-rx-hook mark{background:#c8f531;color:#000;border-radius:7px;padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .ak-rx-meta{display:block;color:#b9b9b3;font-size:13px;font-weight:600}
 .ak-rx-row{display:flex;align-items:center;gap:12px;width:100%;margin-top:auto;padding-top:8px}
-.ak-rx-play{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:#c8f531;color:#000;flex:none;animation:ak-rx-pulse 2.4s ease-out infinite}
+.ak-rx-play{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:#c8f531;color:#000;flex:none;position:relative;isolation:isolate}
+/* Puls nur über transform/opacity eines Pseudo-Elements: läuft auf dem Compositor. Vorher box-shadow-Animation = 60 Style-/Paint-Durchläufe je Sekunde im Hauptthread, auch außerhalb des Bildes (Discover im Leerlauf 439 ms/s bei CPU 4x, 17.12.2026). */
+.ak-rx-play::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:50%;background:rgb(200 245 49/.55);opacity:0;animation:ak-rx-pulse 2.4s ease-out infinite}
 .ak-rx-cta{font-weight:900;font-size:17px;letter-spacing:-.01em}
 .ak-rx-badge{margin-left:auto;border-radius:999px;padding:5px 10px;background:#26262b;color:#f4f4f1;font-size:11.5px;font-weight:800;white-space:nowrap}
-@keyframes ak-rx-pulse{0%{box-shadow:0 0 0 0 rgb(200 245 49/.55)}70%{box-shadow:0 0 0 14px rgb(200 245 49/0)}100%{box-shadow:0 0 0 0 rgb(200 245 49/0)}}
+@keyframes ak-rx-pulse{0%{transform:scale(1);opacity:1}70%{transform:scale(1.519);opacity:0}100%{transform:scale(1.519);opacity:0}}
 @media (min-width:640px){.ak-rx-hook{font-size:28px}.ak-rx-tiles{transform:scale(1.15);transform-origin:top right}}
-@media(prefers-reduced-motion:reduce){.ak-rx-play{animation:none}}
+@media(prefers-reduced-motion:reduce){.ak-rx-play::before{animation:none}}
 html[data-theme=light] .vsk .ak-rx{background:radial-gradient(120% 90% at 100% 0%,rgb(200 245 49/.4),rgb(200 245 49/0) 60%),#0f0f12}
