@@ -302,6 +302,16 @@
    }
   },
   {
+   "id": "monitor-worker-kontingent",
+   "workflow": "monitor.yml",
+   "cron": "23 6 * * *",
+   "timer": "waker",
+   "inputs": {
+    "pruefung": "worker-kontingent"
+   },
+   "note": "Worker-Kontingent des Cloudflare-Kontos (17.12.2026): taeglich nach dem UTC-Tageswechsel, Alarm ab 70 % von 100.000 Aufrufen je Tag (scripts/ci/worker-kontingent.mjs)."
+  },
+  {
    "id": "monitor-ladezeit",
    "workflow": "monitor.yml",
    "cron": "17 4 * * *",
