@@ -579,6 +579,15 @@ export async function buildUniverse({ root = process.cwd(), log = () => {} } = {
   };
 }
 
+/** Spaltenauszug: dasselbe Artefakt (gleiches Schema, gleiche Zeilen und Reihenfolge) nur mit den genannten Spalten. */
+export function universeSubset(data, columns, name) {
+  const keep = data.columns.filter((c) => columns.includes(c));
+  if (!keep.includes('s')) throw new Error('UNIVERSE_SUBSET_WITHOUT_S');
+  const cols = {};
+  for (const c of keep) cols[c] = data.cols[c];
+  return { ...data, subset: name, columns: keep, cols };
+}
+
 /** Das Artefakt ohne Spalten - Inhalt der Kopfdatei universe-<id>.meta.json. */
 export function universeMeta(data) {
   const { cols, ...meta } = data;
@@ -597,8 +606,12 @@ export async function writeUniverse({ root = process.cwd(), out, log = console.l
   // wenigen KB. Die Oberflaeche laedt das ganze Universum trotzdem sofort.
   const meta = Buffer.from(JSON.stringify(universeMeta(data)));
   await writeFile(join(target, 'universe-' + UNIVERSE + '.meta.json'), meta);
-  log(`geschrieben: ${join(target, 'universe-' + UNIVERSE + '.json')} (${(bytes.length / 1048576).toFixed(2)} MiB) + .meta.json (${(meta.length / 1024).toFixed(1)} KiB)`);
-  return { count: data.count, bytes: bytes.length, metaBytes: meta.length, asOf: data.asOf };
+  // Spaltenauszug fuer /fundamental/ (Ladezeit 17.12.2026): dasselbe Artefakt mit den Spalten, die Fundamental liest
+  // (fundamental/engine/catalog.js#UNIVERSE_COLUMNS), ~0,5 statt ~1,4 MB uebers Netz.
+  const slim = Buffer.from(JSON.stringify(universeSubset(data, Catalog.UNIVERSE_COLUMNS, 'fundamental')));
+  await writeFile(join(target, 'universe-' + UNIVERSE + '.fundamental.json'), slim);
+  log(`geschrieben: ${join(target, 'universe-' + UNIVERSE + '.json')} (${(bytes.length / 1048576).toFixed(2)} MiB) + .meta.json (${(meta.length / 1024).toFixed(1)} KiB) + .fundamental.json (${(slim.length / 1048576).toFixed(2)} MiB)`);
+  return { count: data.count, bytes: bytes.length, metaBytes: meta.length, fundamentalBytes: slim.length, asOf: data.asOf };
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
