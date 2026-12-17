@@ -1,10 +1,10 @@
 {
- "generatedAt": "2026-12-13T06:01:30.632Z",
+ "generatedAt": "2026-12-16T07:14:36.993Z",
  "engine": "coverage-metrics-1.0.0",
  "gate": "FULL_UNIVERSE",
  "provider": "tiingo",
  "market": "US",
- "today": "2026-12-13",
+ "today": "2026-12-16",
  "phase": "POST_BACKFILL_CLEANUP_NO_PRICE_REQUESTS",
  "tiingoPriceRequests": 0,
  "storageSource": {
@@ -15,19 +15,19 @@
  },
  "eligibilitySource": {
   "file": "quant/data/market/security-master/eligibility.json",
-  "generatedAt": "2026-12-12T06:21:22.526Z",
+  "generatedAt": "2026-12-16T06:22:30.590Z",
   "version": "us-security-master-1.3.0"
  },
  "eligibilityCounts": {
   "universeMembers": 7835,
-  "ELIGIBLE": 5055,
+  "ELIGIBLE": 5045,
   "SEPARATE_CLASS": 683,
-  "EXCLUDED": 2061,
-  "REVIEW": 36,
-  "productUniverse": 5774
+  "EXCLUDED": 2070,
+  "REVIEW": 37,
+  "productUniverse": 5765
  },
  "measuredProduct": {
-  "count": 5774,
+  "count": 5765,
   "securityIds": [
    "ref_A",
    "ref_AA",
@@ -261,7 +261,6 @@
    "ref_ALC",
    "ref_ALCO",
    "ref_ALCYF",
-   "ref_ALDF",
    "ref_ALDX",
    "ref_ALEC",
    "ref_ALF",
@@ -493,7 +492,6 @@
    "ref_ASTI",
    "ref_ASTL",
    "ref_ASTS",
-   "ref_ASUP",
    "ref_ASUR",
    "ref_ASX",
    "ref_ASYS",
@@ -963,7 +961,6 @@
    "ref_BYRN",
    "ref_BYSI",
    "ref_BZ",
-   "ref_BZAI",
    "ref_BZFD",
    "ref_BZUN",
    "ref_C",
@@ -1302,7 +1299,6 @@
    "ref_CON",
    "ref_COO",
    "ref_COOK",
-   "ref_COOT",
    "ref_COP",
    "ref_COR",
    "ref_CORT",
@@ -1617,7 +1613,6 @@
    "ref_DRI",
    "ref_DRIO",
    "ref_DRK",
-   "ref_DRMA",
    "ref_DRS",
    "ref_DRTS",
    "ref_DRUG",
@@ -1915,7 +1910,6 @@
    "ref_FBIZ",
    "ref_FBK",
    "ref_FBLA",
-   "ref_FBLG",
    "ref_FBNC",
    "ref_FBP",
    "ref_FBRT",
@@ -3349,7 +3343,6 @@
    "ref_MLAB",
    "ref_MLCI",
    "ref_MLCO",
-   "ref_MLEC",
    "ref_MLGO",
    "ref_MLI",
    "ref_MLKN",
@@ -4378,7 +4371,6 @@
    "ref_REED",
    "ref_REF",
    "ref_REFI",
-   "ref_REFR",
    "ref_REG",
    "ref_REGCO",
    "ref_REGCP",
@@ -5761,7 +5753,6 @@
    "ref_YXT",
    "ref_YYAI",
    "ref_Z",
-   "ref_ZBAO",
    "ref_ZBH",
    "ref_ZBRA",
    "ref_ZD",
@@ -5828,8 +5819,8 @@
   "STORAGE_COVERAGE_PERCENT": 99.97
  },
  "CHART_AVAILABILITY": {
-  "denominator": 5774,
-  "renderable": 5773,
+  "denominator": 5765,
+  "renderable": 5764,
   "notRenderable": 1,
   "notRenderableSymbols": [
    "FFTT"
@@ -5837,9 +5828,9 @@
   "CHART_AVAILABILITY_PERCENT": 99.98
  },
  "TECHNICAL_HISTORY_ELIGIBILITY": {
-  "denominator": 5774,
-  "eligible": 5345,
-  "tooShort": 429,
+  "denominator": 5765,
+  "eligible": 5338,
+  "tooShort": 427,
   "tooShortSymbols": [
    "AACI",
    "AACO",
@@ -5879,7 +5870,6 @@
    "ARCI",
    "ARCL",
    "ARXS",
-   "ASUP",
    "ATCX",
    "ATLQ",
    "ATTO",
@@ -6250,7 +6240,6 @@
    "WLCO",
    "WLII",
    "WPAC",
-   "WSBCO",
    "WSE",
    "XCBE",
    "XE",
@@ -6271,32 +6260,32 @@
    "ZKPU",
    "ZTG"
   ],
-  "TECHNICAL_HISTORY_ELIGIBILITY_PERCENT": 92.57
+  "TECHNICAL_HISTORY_ELIGIBILITY_PERCENT": 92.59
  },
  "LONG_HISTORY": {
   "universeSize": 7835,
-  "ELIGIBLE_FOR_LONG_HISTORY_CHECK": 5439,
-  "PASS": 5419,
-  "FAIL": 20,
-  "LONG_HISTORY_COVERAGE_PERCENT": 99.63,
+  "ELIGIBLE_FOR_LONG_HISTORY_CHECK": 5436,
+  "PASS": 5415,
+  "FAIL": 21,
+  "LONG_HISTORY_COVERAGE_PERCENT": 99.61,
   "notEligibleByReason": {
-   "NOT_IN_PRODUCT_UNIVERSE": 2061,
-   "LISTING_TOO_YOUNG": 335
+   "NOT_IN_PRODUCT_UNIVERSE": 2070,
+   "LISTING_TOO_YOUNG": 329
   },
   "failSymbols": [
    {
     "ticker": "DINE",
-    "bars": 154,
+    "bars": 156,
     "startDate": "2001-01-02"
    },
    {
     "ticker": "MINE",
-    "bars": 222,
+    "bars": 224,
     "startDate": "2010-03-03"
    },
    {
     "ticker": "LQ",
-    "bars": 154,
+    "bars": 156,
     "startDate": "2014-04-09"
    },
    {
@@ -6306,95 +6295,100 @@
    },
    {
     "ticker": "OXLCM",
-    "bars": 209,
+    "bars": 211,
     "startDate": "2017-06-08"
    },
    {
     "ticker": "MDA",
-    "bars": 194,
+    "bars": 196,
     "startDate": "2017-10-05"
    },
    {
     "ticker": "ATCX",
-    "bars": 233,
+    "bars": 235,
     "startDate": "2019-01-23"
    },
    {
     "ticker": "EDVA",
-    "bars": 79,
+    "bars": 81,
     "startDate": "2019-02-05"
    },
    {
     "ticker": "AUC",
-    "bars": 145,
+    "bars": 147,
     "startDate": "2019-05-03"
    },
    {
     "ticker": "GPAC",
-    "bars": 138,
+    "bars": 140,
     "startDate": "2021-03-05"
    },
    {
     "ticker": "RAIN",
-    "bars": 138,
+    "bars": 140,
     "startDate": "2021-04-23"
    },
    {
     "ticker": "CNL",
-    "bars": 87,
+    "bars": 89,
     "startDate": "2021-07-15"
    },
    {
     "ticker": "AACI",
-    "bars": 180,
+    "bars": 182,
     "startDate": "2021-11-10"
    },
    {
     "ticker": "BPAC",
-    "bars": 236,
+    "bars": 238,
     "startDate": "2022-01-25"
    },
    {
     "ticker": "SMTK",
-    "bars": 138,
+    "bars": 140,
     "startDate": "2022-02-03"
    },
    {
     "ticker": "GRML",
-    "bars": 146,
+    "bars": 148,
     "startDate": "2022-04-29"
    },
    {
     "ticker": "LNC-P-D",
-    "bars": 138,
+    "bars": 140,
     "startDate": "2022-11-17"
    },
    {
     "ticker": "AHMA",
-    "bars": 182,
+    "bars": 184,
     "startDate": "2025-10-21"
    },
    {
+    "ticker": "FJET",
+    "bars": 249,
+    "startDate": "2025-12-18"
+   },
+   {
     "ticker": "VSNT",
-    "bars": 239,
+    "bars": 241,
     "startDate": "2025-12-15"
    },
    {
     "ticker": "AXNX",
-    "bars": 43,
+    "bars": 45,
     "startDate": "2018-10-31"
    }
   ],
   "threshold": 0.9,
   "thresholdSource": "tiingo-scale.json:pass.minHistoryCoverageRate",
   "ok": true,
-  "failSymbolsTotal": 20
+  "failSymbolsTotal": 21
  },
  "legacy": {
   "metric": "historyCoverageRate ueber das gesamte Universum",
   "denominator": 7835,
-  "pass": 6620,
-  "percent": 84.49,
+  "pass": 6624,
+  "percent": 84.54,
   "note": "Diese Zahl mischt Ablagedeckung, Chartfaehigkeit und Listingalter. Sie wird nur noch zum Vergleich gefuehrt."
  },
  "redistribution": {

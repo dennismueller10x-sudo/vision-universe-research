@@ -1,86 +1,88 @@
 {
   "schemaVersion": "freshness-health-1.0.0",
   "contractVersion": "freshness-contract-1.0.0",
-  "checkedAt": "2026-12-15T23:32:53.354Z",
+  "checkedAt": "2026-12-16T23:33:08.714Z",
   "target": "repository",
   "market": {
     "state": "AFTER_HOURS",
-    "localDate": "2026-12-15",
-    "localTime": "18:32:53",
-    "lastCompletedSession": "2026-12-15",
-    "currentSession": "2026-12-15",
-    "expectedIntradaySession": "2026-12-15"
+    "localDate": "2026-12-16",
+    "localTime": "18:33:08",
+    "lastCompletedSession": "2026-12-16",
+    "currentSession": "2026-12-16",
+    "expectedIntradaySession": "2026-12-16"
   },
   "intraday": {
-    "indexGeneratedAt": "2026-12-15T21:01:20.997Z",
+    "indexGeneratedAt": "2026-12-16T21:16:07.161Z",
     "indexSchema": "intraday-index-1.1.0",
     "displaySession": {
-      "sessionDate": "2026-12-15",
+      "sessionDate": "2026-12-16",
       "kind": "current",
-      "isRunning": true,
-      "isComplete": false
+      "isRunning": false,
+      "isComplete": true
     },
     "dataSession": {
-      "sessionDate": "2026-12-15",
-      "asOf": "2026-12-15T20:55:00.000Z",
-      "asOfLocal": "15:55",
+      "sessionDate": "2026-12-16",
+      "asOf": "2026-12-16T21:10:00.000Z",
+      "asOfLocal": "16:10",
       "regularComplete": false,
-      "snapshots": 1814,
-      "fetchedAfterClose": false,
-      "afterCloseSnapshots": 0,
-      "finalSlotSnapshots": 0,
+      "snapshots": 1807,
+      "fetchedAfterClose": true,
+      "afterCloseSnapshots": 1200,
+      "finalSlotSnapshots": 1180,
       "universe": false
     },
-    "dataState": "STALE",
-    "dataReason": "closeMissing",
-    "dataLabel": "Heute · Stand 15:55 · nicht aktuell",
-    "entries": 1836,
+    "dataState": "LAST_SESSION",
+    "dataReason": "sessionCompleteNoLateTrades",
+    "dataLabel": "Heute · Schluss · letzter Kurs 16:10",
+    "entries": 1844,
     "byState": {
       "LIVE": 0,
-      "LAST_SESSION": 0,
-      "STALE": 1836,
+      "LAST_SESSION": 1200,
+      "STALE": 644,
       "UNAVAILABLE": 0
     },
     "byReason": {
-      "closeMissing": 1814,
-      "lastSessionMissing": 22
+      "closeMissing": 607,
+      "lastCompletedSession": 1180,
+      "sessionCompleteNoLateTrades": 20,
+      "lastSessionMissing": 37
     },
     "staleSample": [
       "A",
-      "AAL",
-      "AAMI",
       "AAON",
-      "AAP",
-      "AAPL",
       "AAUC",
-      "ABBV",
-      "ABG",
       "ABLV",
-      "ABNB",
-      "ABSI",
       "ABT",
-      "ABTC",
-      "ABX",
       "ACCO",
-      "ACEL",
-      "ACGL",
       "ACHC",
-      "ACHR",
-      "ACLS",
       "ACM",
-      "ACMR",
-      "ACN",
-      "ACNB"
+      "ACNB",
+      "ADBE",
+      "ADI",
+      "ADP",
+      "ADUS",
+      "AEM",
+      "AEP",
+      "AFL",
+      "AGCO",
+      "AHCO",
+      "AII",
+      "AIR",
+      "AIRI",
+      "AIRT",
+      "AJG",
+      "AKA",
+      "ALEC"
     ],
     "universeSessions": [
-      "2026-12-14"
+      "2026-12-15"
     ],
     "universeCoversLastSession": false,
-    "state": "STALE"
+    "state": "OK"
   },
   "daily": {
-    "universeAsOf": "2026-12-15",
-    "generatedAt": "2026-12-15T23:32:49.426Z",
+    "universeAsOf": "2026-12-16",
+    "generatedAt": "2026-12-16T23:33:02.797Z",
     "state": "LAST_SESSION",
     "basis": "series",
     "summaryState": "LAST_SESSION",
@@ -88,7 +90,7 @@
     "label": "Schluss Heute",
     "seriesState": "LAST_SESSION",
     "summaryContradictsSeries": false,
-    "expectedSession": "2026-12-15",
+    "expectedSession": "2026-12-16",
     "sample": {
       "sample": 40,
       "byState": {
@@ -101,12 +103,10 @@
         "lastCompletedSession": 40
       },
       "staleSample": [],
-      "seriesIndexCount": 5761
+      "seriesIndexCount": 5757
     }
   },
-  "overall": "STALE",
-  "findings": [
-    "Intraday STALE: Datenstand 2026-12-15, erwartet 2026-12-15 (closeMissing)"
-  ],
+  "overall": "OK",
+  "findings": [],
   "note": "Health-Check des Freshness-Vertrags (quant/engines/realtime/freshness.js). Keine Kurse - nur Zustaende, Zaehlungen, Gruende."
 }

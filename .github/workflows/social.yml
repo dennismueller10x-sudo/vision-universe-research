@@ -93,13 +93,26 @@ on:
         - bauen
         - freigeben
         default: bauen
-      story_quelle:
-        description: 'story: karussell = die Marktbriefing-Folien als Story (Standard, Owner 16.12.2026), seite = Briefing-Kopf und News von der Live-Seite'
+      story_inhalt:
+        description: 'story: alle = Briefing + neue News (morgens), news = nur neue News (mittags/abends), briefing = nur Briefing'
         type: choice
         options:
-        - karussell
+        - alle
+        - briefing
+        - news
+        default: alle
+      story_news:
+        description: 'story: Hoechstens so viele noch nicht gepostete News (Standard 4, hoechstens 9)'
+        type: string
+        required: false
+        default: '4'
+      story_quelle:
+        description: 'story: seite = Briefing-Kopf und News von der Live-Seite (Standard), karussell = die Marktbriefing-Folien als Story (Owner 16.12.2026, Marktbriefing-Tageslauf)'
+        type: choice
+        options:
         - seite
-        default: karussell
+        - karussell
+        default: seite
       story_abdruck:
         description: 'story: Bei freigeben der contentHash aus prepare.json (die Fassung, die der Owner gesehen hat)'
         type: string
@@ -1749,11 +1762,15 @@ jobs:
         if: inputs.story_aktion != 'freigeben'
         env:
           PLAYWRIGHT_MODULE: /tmp/story-deps/node_modules/playwright/index.mjs
+          STORY_INHALT: ${{ inputs.story_inhalt }}
+          # Nur lesend: welche Artikel schon in einer Story liefen (/social/story/posted).
+          VU_SOCIAL_ADMIN_KEY: ${{ secrets.VU_SOCIAL_ADMIN_KEY }}
+          STORY_NEWS: ${{ inputs.story_news }}
           PLAYWRIGHT_PREFIX: /tmp/story-deps
           STORY_QUELLE: ${{ inputs.story_quelle }}
         run: |
           set -euo pipefail
-          if [ "${STORY_QUELLE:-karussell}" = "seite" ]; then
+          if [ "${STORY_QUELLE:-seite}" = "seite" ]; then
             node products/social/producer/ig-story.mjs build --out "$RUNNER_TEMP/story"
             exit 0
           fi

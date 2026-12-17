@@ -200,8 +200,15 @@ jobs:
         run: echo "::notice::Kein Release - der Buendellauf '$TITEL' enthielt keinen Teil mit Seitendaten (Marke [seite] fehlt)."
 
   package:
+    # actions: read nur fuer die Groessenmessung des hochgeladenen Artefakts (scripts/ci/pages-artifact-size.mjs); sonst wie oben.
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+      actions: read
     outputs:
       source_sha: ${{ steps.delivery_contract.outputs.source_sha }}
+      data_origin_pointer: ${{ steps.data_origin.outputs.pointer }}
       ci_enabled: ${{ steps.ci_stage.outputs.enabled }}
       ci_full_acceptance: ${{ steps.consumer_review.outputs.required }}
       indexnow: ${{ steps.indexnow.outputs.liste }}
@@ -470,6 +477,28 @@ jobs:
           ! grep -F 'location.replace' "$SITE_ROOT/quant/index.html"
           grep -F 'location.replace("/quant/"+location.search+location.hash)' "$SITE_ROOT/vu2/index.html"
           cmp "$SITE_ROOT/vu2/index.html" "$SITE_ROOT/Quant/index.html"
+      # HERKUNFT GROSSER DATENBAEUME (core/registry/data-origin.json; Pilot technical-signals-v1, Steuerung 16.12.2026; RUNBOOK §14).
+      # Schalter aus (enabled: false): publish endet mit DISABLED, strip mit SKIPPED, confirm wird uebersprungen; kein Secret wird
+      # gelesen, keine Datei im Paket aendert sich. Schalter an: geaenderte Dateien (sha256) in die Ablage, die NICHT live ist; welche
+      # live ist, sagt der Zeiger der ausgelieferten Seite. Vor der Zugangssperre, damit die Seitenkopien den Umleiter tragen.
+      # Nie im Pull Request: ein PR-Stand kommt nicht in den oeffentlichen Speicher.
+      - name: Datenbaeume in den Objektspeicher (data-origin publish)
+        id: data_origin
+        if: github.event_name != 'pull_request'
+        env:
+          SITE_ROOT: ${{ runner.temp }}/site
+          VU_DATA_ORIGIN_S3_ENDPOINT: ${{ secrets.VU_DATA_ORIGIN_S3_ENDPOINT }}
+          VU_DATA_ORIGIN_S3_BUCKET: ${{ secrets.VU_DATA_ORIGIN_S3_BUCKET }}
+          VU_DATA_ORIGIN_S3_ACCESS_KEY_ID: ${{ secrets.VU_DATA_ORIGIN_S3_ACCESS_KEY_ID }}
+          VU_DATA_ORIGIN_S3_SECRET_ACCESS_KEY: ${{ secrets.VU_DATA_ORIGIN_S3_SECRET_ACCESS_KEY }}
+        run: |
+          set -euo pipefail
+          L="$RUNNER_TEMP/data-origin-live.json"
+          curl -fsS --max-time 20 "https://research.visionuniverse.de/core/data-origin-pointer.json" -o "$L" || rm -f "$L"
+          node scripts/vu2/data-origin.mjs publish --site="$SITE_ROOT" --s3 --state="$RUNNER_TEMP/data-origin-state.json" --live-pointer="$L" --out="$RUNNER_TEMP/data-origin-publish.json"
+          if [ -f "$SITE_ROOT/core/data-origin-pointer.json" ]; then
+            echo "pointer=$(node -e 'process.stdout.write(JSON.stringify(require(process.argv[1])))' "$SITE_ROOT/core/data-origin-pointer.json")" >> "$GITHUB_OUTPUT"
+          fi
       - name: Add central client-side Research access gate to every HTML route
         env:
           RESEARCH_ACCESS_PASSWORD: ${{ secrets.RESEARCH_ACCESS_PASSWORD }}
@@ -515,6 +544,12 @@ jobs:
       # Groessengrenze (Owner 29.11.2026, scripts/vu2/delivery-allowlist.json#sizeLimit): misst das fertige Paket (nach Datenzweig,
       # Company Intelligence und Zugangssperre), schreibt /release-package.json und bricht ueber der Obergrenze ab (fail closed):
       # nichts wird hochgeladen. Ueber warnBytes und ueber dem Richtwert von GitHub Pages (1 GB) nur eine Warnung.
+      # Nimmt die Baeume nur mit enabled UND strip aus dem Paket, und nur nachweislich Hochgeladenes (data-origin.mjs#strip).
+      - name: Datenbaeume aus dem Paket nehmen (data-origin strip)
+        if: github.event_name != 'pull_request'
+        env:
+          SITE_ROOT: ${{ runner.temp }}/site
+        run: node scripts/vu2/data-origin.mjs strip --site="$SITE_ROOT" --state="$RUNNER_TEMP/data-origin-state.json"
       - name: Measure final public package without listing private paths
         env:
           SITE_ROOT: ${{ runner.temp }}/site
@@ -536,8 +571,16 @@ jobs:
           fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
+        id: hochladen
         with:
           path: ${{ runner.temp }}/site
+      # Groesse des hochgeladenen Artefakts (16.12.2026): Warnung ab 950 MB komprimiert, Richtwert GitHub Pages 1 GB.
+      - name: Groesse des Pages-Artefakts
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          ARTEFAKT: ${{ steps.hochladen.outputs.artifact_id }}
+        run: node scripts/ci/pages-artifact-size.mjs --artifact-id="$ARTEFAKT"
 
   # SCHNELLWEG FUER INTRADAY (Steuerung 11.11.2026): hat sich seit dem letzten Voll-Release nichts ausser Intraday-Dateien
   # geaendert, bekommt das ausgelieferte Paket nur die neuen Dateien (kein Bau, kein Browser-Smoke, ~3 Minuten statt ~20).
@@ -679,9 +722,17 @@ jobs:
       - uses: actions/configure-pages@v5
         if: steps.bereit.outputs.fertig == 'true'
       - uses: actions/upload-pages-artifact@v3
+        id: hochladen
         if: steps.bereit.outputs.fertig == 'true'
         with:
           path: ${{ runner.temp }}/basis/site
+      - name: Groesse des Pages-Artefakts
+        if: steps.bereit.outputs.fertig == 'true'
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          ARTEFAKT: ${{ steps.hochladen.outputs.artifact_id }}
+        run: node scripts/ci/pages-artifact-size.mjs --artifact-id="$ARTEFAKT"
 
   deploy-schnell:
     needs: intraday-schnell
@@ -789,6 +840,40 @@ jobs:
         # Kein `env: GITHUB_SHA` hier: der Runner reicht es nicht an deploy-pages durch (Lauf 42763174678, 10.11.2026: env zeigte
         # <sha>-<run>-<attempt>, pages_build_version blieb der Commit). Neue Build-Version = neuer Commit, siehe
         # scripts/company_intelligence/pages-release-marker.mjs (Refresh und Universe-Release vor dem eigenen Dispatch).
+  # Nach dem erfolgreichen Deployment: diese Ablage ist live (data-origin.mjs#confirm), der naechste Release schreibt in die andere.
+  # Nur wenn publish einen Zeiger geschrieben hat (Schalter an); mit enabled: false uebersprungen.
+  data-origin-confirm:
+    if: >-
+      !cancelled() && needs.deploy.result == 'success' && needs.package.outputs.data_origin_pointer != ''
+    needs: [package, deploy]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.package.outputs.source_sha }}
+          sparse-checkout: |
+            core
+            scripts/vu2
+            scripts/market/storage
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Ablage als live merken
+        env:
+          POINTER: ${{ needs.package.outputs.data_origin_pointer }}
+          VU_DATA_ORIGIN_S3_ENDPOINT: ${{ secrets.VU_DATA_ORIGIN_S3_ENDPOINT }}
+          VU_DATA_ORIGIN_S3_BUCKET: ${{ secrets.VU_DATA_ORIGIN_S3_BUCKET }}
+          VU_DATA_ORIGIN_S3_ACCESS_KEY_ID: ${{ secrets.VU_DATA_ORIGIN_S3_ACCESS_KEY_ID }}
+          VU_DATA_ORIGIN_S3_SECRET_ACCESS_KEY: ${{ secrets.VU_DATA_ORIGIN_S3_SECRET_ACCESS_KEY }}
+        run: |
+          set -euo pipefail
+          P="$RUNNER_TEMP/zeiger"; mkdir -p "$P/core"
+          printf '%s' "$POINTER" > "$P/core/data-origin-pointer.json"
+          node scripts/vu2/data-origin.mjs confirm --site="$P" --s3
+
   company-intelligence-live:
     if: >-
       !cancelled() && needs.package.result == 'success' && needs.deploy.result == 'success' && github.event_name != 'pull_request'
