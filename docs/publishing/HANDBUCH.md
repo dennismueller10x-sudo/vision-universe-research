@@ -526,6 +526,9 @@ externen Inhalten und einem Aufbau, der sich nach dem Tag richtet. Der Lauf verb
 - **Aufbau je Tag:** `lead: true` stellt eine Angabe direkt hinter den Überblick (Makro-Tag: Chart vorn; Bank-Tag: Zitat vorn;
   großer Kurstag: Auslöser vorn). `editorial` setzt Schlagzeile und Unterzeile. Ziel: 3–5 externe Angaben, mindestens
   zwei verschiedene Formate, kein Format zwei Tage hintereinander vorn.
+- **Maßstab (Owner 17.12.2026):** absoluter Mehrwert für den Leser. Nach drei Minuten Marktbriefing weiß er mehr als
+  nach einer Stunde Börsen-TV oder YouTube-Marktvideo: was passiert ist, warum, was es bedeutet und worauf er heute achten
+  sollte. Jede Karte beantwortet eine Frage, die er sich stellt; Einordnung und Zusammenhang statt Zahlenliste.
 - **Jeden Tag neu denken (Owner 17.12.2026):** keine festen Muster. Vor jeder Ausgabe die letzten Ausgaben ansehen und
   entscheiden, was heute Neues sagt; eigene Karten, die nur wiederholen (z. B. die KGV-Karte mit Nvidia vorn), nimmt
   `karten: {aus: ["valuation", …]}` in der Radar-Datei für diesen Tag heraus (Karten-ids wie in `latest.json`, der Überblick
