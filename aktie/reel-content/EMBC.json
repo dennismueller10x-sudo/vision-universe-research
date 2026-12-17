@@ -1,9 +1,9 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "EMBC",
-  "stand": "2026-12-09",
-  "datenstand": "2026-06-30",
-  "hook": "Fast drei Viertel des Umsatzes kommen von winzigen *Pen-Nadeln*.",
+  "stand": "2026-12-17",
+  "datenstand": "2026-09-30",
+  "hook": "Zwei Drittel des Umsatzes kommen von winzigen *Pen-Nadeln*.",
   "satz": "Ein Diabetes-Spezialist, abgespalten von Becton Dickinson, der Nadeln für Insulin-Pens, Spritzen und Sicherheitsprodukte für die Insulingabe herstellt.",
   "karte": "Insulin-Nadeln und Spritzen",
   "bausteine": [
@@ -20,46 +20,91 @@
       "name": "Sicherheit"
     }
   ],
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "users",
+        "titel": "Wer zahlt",
+        "text": "Großhändler, Apotheken und Kliniken; die drei größten Großhändler: rund 38 % der Bruttoerlöse."
+      },
+      {
+        "icon": "health",
+        "titel": "Wofür",
+        "text": "Einweg-Nadeln und Spritzen für Insulin, seit Owen Mumford auch Autoinjektoren für Pharmafirmen."
+      },
+      {
+        "icon": "truck",
+        "titel": "Wie das Geld fließt",
+        "text": "Einmaliger Verkauf bei Lieferung; Rabatte und Rückvergütungen an Einkaufsgemeinschaften gehen ab."
+      }
+    ],
+    "beleg": [
+      6
+    ]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Einwegnadeln, die auf gängige Insulin-Pens passen: Laut Firma nutzen über 30 Mio. Menschen in über 100 Ländern ihre Produkte. Bruttomarge 2026: 58,7 % (2025: 62,6 %).",
+    "vergleich": [
+      {
+        "name": "Novo Nordisk",
+        "text": "Im Jahresbericht 2026 unter den Wettbewerbern genannt."
+      },
+      {
+        "name": "Terumo",
+        "text": "Im Jahresbericht 2026 unter den Wettbewerbern genannt."
+      },
+      {
+        "name": "Ypsomed",
+        "text": "Im Jahresbericht 2026 unter den Wettbewerbern genannt."
+      }
+    ],
+    "beleg": [
+      6,
+      4
+    ]
+  },
   "geldquellen": {
-    "gj": 2025,
+    "gj": 2026,
     "items": [
       {
         "name": "Pen-Nadeln",
         "icon": "health",
-        "anteil": 73,
-        "text": "Nadeln zum Aufschrauben auf Insulin-Pens: 784,1 Mio. $ im Geschäftsjahr bis September 2025."
+        "anteil": 67,
+        "text": "Nadeln zum Aufschrauben auf Insulin-Pens: 711,0 Mio. $ im Geschäftsjahr bis September 2026."
       },
       {
         "name": "Spritzen",
         "icon": "drop",
-        "anteil": 12,
-        "text": "Insulinspritzen: 124,6 Mio. $."
+        "anteil": 13,
+        "text": "Insulinspritzen: 131,8 Mio. $."
       },
       {
         "name": "Sicherheitsprodukte",
         "icon": "shield",
-        "anteil": 13,
-        "text": "Nadeln und Spritzen mit Schutz vor Stichverletzungen: 137,8 Mio. $."
+        "anteil": 14,
+        "text": "Nadeln und Spritzen mit Schutz vor Stichverletzungen: 143,7 Mio. $."
       },
       {
         "name": "Auftragsfertigung",
         "icon": "factory",
-        "anteil": 2,
-        "text": "Fertigung für andere Firmen: 19,9 Mio. $."
+        "anteil": 1,
+        "text": "Fertigung für andere Firmen: 15,4 Mio. $."
       },
       {
         "name": "Sonstiges",
         "icon": "dots",
-        "anteil": 1,
-        "text": "Übrige Produkte: 14,0 Mio. $."
+        "anteil": 5,
+        "text": "Owen Mumford, Tupfer und Zubehör: 51,5 Mio. $."
       }
     ]
   },
   "schaetzfrage": {
     "frage": "Wie viel Prozent des Umsatzes erzielt Embecta in den USA?",
-    "antwort": 54,
+    "antwort": 47,
     "einheit": "%",
-    "text": "579,1 von 1.080,4 Mio. $ kamen im Geschäftsjahr 2025 aus den USA, 501,3 Mio. $ aus dem Ausland."
+    "text": "495,4 von 1.053,4 Mio. $ kamen im Geschäftsjahr 2026 aus den USA, 558,0 Mio. $ aus dem Ausland."
   },
   "staerken": [
     {
@@ -71,8 +116,8 @@
     {
       "icon": "globe",
       "titel": "Weltweit vertreten",
-      "kurz": "46 % des Umsatzes im Ausland.",
-      "text": "501,3 Mio. $ von 1.080,4 Mio. $ Umsatz kamen im Geschäftsjahr 2025 von außerhalb der USA."
+      "kurz": "53 % des Umsatzes im Ausland.",
+      "text": "558,0 Mio. $ von 1.053,4 Mio. $ Umsatz kamen im Geschäftsjahr 2026 von außerhalb der USA."
     },
     {
       "icon": "dollar",
@@ -97,8 +142,8 @@
     {
       "icon": "dots",
       "titel": "Ein Produkt dominiert",
-      "kurz": "73 % aus Pen-Nadeln.",
-      "text": "Fast drei Viertel des Umsatzes hängen an einer Produktgruppe. Ändert sich die Insulingabe, trifft das Embecta stark."
+      "kurz": "67 % aus Pen-Nadeln.",
+      "text": "Rund zwei Drittel des Umsatzes hängen an einer Produktgruppe. Ändert sich die Insulingabe, trifft das Embecta stark."
     }
   ],
   "quiz": {
@@ -111,6 +156,16 @@
     "richtig": 1,
     "text": "Embecta entstand durch die Abspaltung des Diabetes-Geschäfts von Becton, Dickinson and Company (BD)."
   },
+  "zuletzt": [
+    {
+      "datum": "2026-11-24",
+      "art": "ergebnis",
+      "text": "Geschäftsjahr 2026: Umsatz minus 2,5 % auf 1.053,4 Mio. $, in den USA minus 14,5 %; Gewinn 127,1 Mio. $.",
+      "beleg": [
+        4
+      ]
+    }
+  ],
   "belege": [
     {
       "titel": "Embecta: Ergebnisse viertes Quartal und Geschäftsjahr 2025 (Form 8-K, SEC)",
@@ -135,12 +190,17 @@
     {
       "titel": "Embecta: Ergebnisse Geschäftsjahr 2026 (Form 8-K, Anlage 99.1, 24.11.2026)",
       "url": "https://www.sec.gov/Archives/edgar/data/1872789/000187278926000037/q42026ex-991.htm",
-      "abgerufen": "2026-12-09"
+      "abgerufen": "2026-12-17"
     },
     {
       "titel": "Embecta: Form 8-K zum Abschluss der Übernahme von Owen Mumford (15.05.2026)",
       "url": "https://www.sec.gov/Archives/edgar/data/1872789/000094787126000546/ss6329586_8k.htm",
       "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Embecta: Jahresbericht Form 10-K für das Geschäftsjahr bis 30.09.2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/1872789/000187278926000041/embc-20260930.htm",
+      "abgerufen": "2026-12-17"
     }
   ]
 }
