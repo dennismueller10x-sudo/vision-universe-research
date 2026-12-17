@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "LINC",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Eine Schule, in der vier von fünf Neuen ein *Handwerk* lernen.",
   "satz": "Ein privater Schulbetreiber, der an mehr als 20 Standorten in den USA Elektriker, Schweißer, Kfz-Mechaniker und Pflegekräfte ausbildet.",
@@ -33,9 +33,46 @@
     "richtig": 1,
     "text": "Handwerk wie Elektrik, Klima und Schweißen stellt 52 % der Schüler, Kfz 26 %, Gesundheit und IT 22 %."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Schüler; rund 85 % der Einnahmen kamen 2025 aus Bundes-Studienhilfen (Title IV)."},
+      {"icon": "gear", "titel": "Wofür", "text": "Ausbildungen von 27 bis 104 Wochen in Handwerk, Kfz, Gesundheit und IT."},
+      {"icon": "wallet", "titel": "Wie das Geld fließt", "text": "Schulgeld wird anteilig über die Programmdauer verbucht; neue Schüler starten jeden Monat."}
+    ],
+    "beleg": [1]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Neue Programme sind laut Bericht binnen 6 bis 12 Monaten möglich und kein Anbieter hat großen Marktanteil; operative Marge 2025: 5,8 %.",
+    "worauf": [
+      {
+        "icon": "bank",
+        "titel": "Bundesgeld (Title IV)",
+        "text": "Rund 85 % der Einnahmen 2025 stammen aus Title IV; Kürzungen träfen den Umsatz direkt."
+      },
+      {
+        "icon": "users",
+        "titel": "Neue Schüler",
+        "text": "Der Umsatz hängt an Schülerstarts, jeden Monat; im dritten Quartal 2026 waren es 7.362."
+      },
+      {
+        "icon": "scale",
+        "titel": "Wettbewerb um Schüler",
+        "text": "Jede Schule hat im Schnitt mindestens drei direkte Wettbewerber; Preissenkung kann nötig werden."
+      }
+    ],
+    "beleg": [1, 2]
+  },
+  "zuletzt": [
+    {"datum": "2026-07-07", "art": "sonstiges", "text": "Lincoln erwirbt das Gebäude seines Campus Melrose Park (Illinois) für 18,8 Mio. $, davon 15,0 Mio. $ per Darlehen.", "beleg": [4]},
+    {"datum": "2026-11-09", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 159,2 Mio. $ (plus 12,6 %), Nettogewinn 4,7 Mio. $ nach 3,8 Mio. $ im Vorjahr.", "beleg": [2]}
+  ],
   "belege": [
     { "titel": "Lincoln Educational Services: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, SEC)", "url": "https://sec.gov/Archives/edgar/data/1286613/000114036126006394/ef20066307_ex99-1.htm", "abgerufen": "2026-12-06" },
     { "titel": "Lincoln Educational Services: Jahresbericht 10-K 2025", "url": "https://www.sec.gov/Archives/edgar/data/1286613/000114036126007380/ef20060592_10k.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Lincoln Educational Services: Ergebnisse drittes Quartal 2026 (Pressemitteilung, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1286613/000114036126042792/ef20085242_ex99-1.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Lincoln Educational Services: Ergebnisse drittes Quartal 2026 (Pressemitteilung, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1286613/000114036126042792/ef20085242_ex99-1.htm", "abgerufen": "2026-12-09" },
+    {"titel": "Lincoln Educational Services: Quartalsbericht Form 10-Q zum 30.09.2026", "url": "https://www.sec.gov/Archives/edgar/data/1286613/000114036126042810/ef20080572_10q.htm", "abgerufen": "2026-12-17"},
+    {"titel": "Lincoln Educational Services: Form 8-K vom 10.07.2026 (Erwerb Campus Melrose Park, Darlehen)", "url": "https://www.sec.gov/Archives/edgar/data/1286613/000114036126028230/ef20077785_8k.htm", "abgerufen": "2026-12-17"}
   ]
 }
