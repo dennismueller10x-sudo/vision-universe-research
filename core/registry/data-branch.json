@@ -26,14 +26,6 @@
       "paths": ["status/data-quality.json"]
     },
     {
-      "id": "companyIntelligenceRefresh",
-      "phase": "BRANCH_ONLY",
-      "pendingFirstRun": true,
-      "workflow": "company-intelligence-health.yml",
-      "paths": ["company-intelligence/data/refresh-slo.json"],
-      "note": "Neu (11/2026), nur im Datenzweig: Zahlen und Verlauf des Refresh-SLO (Rueckstand, blockiert vom Betreiber, Laufzeit). Der Health-Workflow (alle 4 h) schreibt sie, nie nach main. Bis zum ersten Lauf darf die Datei fehlen."
-    },
-    {
       "id": "analystRatings",
       "phase": "BRANCH_ONLY",
       "workflow": "content.yml",
@@ -165,7 +157,7 @@
       "corporateActions": {"status": "EXEMPT", "grund": "Markt-Kette bleibt als Konsistenzeinheit auf main (Steuerung 09.11.2026, Plan §3): die Reproduzierbarkeits-Gates (ci.yml/discover baut discover/data aus den Quant-Eingaengen neu), der UF-Vertrag und Company Intelligence lesen von main"},
       "discover": {"status": "EXEMPT", "grund": "Markt-Kette bleibt als Konsistenzeinheit auf main (Steuerung 09.11.2026, Plan §3): die Reproduzierbarkeits-Gates (ci.yml/discover baut discover/data aus den Quant-Eingaengen neu), der UF-Vertrag und Company Intelligence lesen von main"},
       "eodPrices": {"status": "EXEMPT", "grund": "Markt-Kette bleibt als Konsistenzeinheit auf main (Steuerung 09.11.2026, Plan §3): die Reproduzierbarkeits-Gates (ci.yml/discover baut discover/data aus den Quant-Eingaengen neu), der UF-Vertrag und Company Intelligence lesen von main"},
-      "fundamentals": {"status": "EXEMPT", "grund": "Eingang von Company Intelligence: company-intelligence-refresh und -profile-source lesen quant/data/sec (canonical, inspector) aus main; derselbe Lauf (sec-fundamentals-daily) schreibt quant/data/fundamentals, quant/data/sec und quant/data/universe in einem Commit. Ohne Eingriff in die CI-Workflows kein Umzug (Strang O fasst CI nicht an, Steuerung 09.11.2026)"},
+      "fundamentals": {"status": "EXEMPT", "grund": "Frueher Eingang von Company Intelligence (abgeschaltet 17.12.2026); derselbe Lauf (sec-fundamentals-daily) schreibt quant/data/fundamentals, quant/data/sec und quant/data/universe in einem Commit. Ohne Eingriff in die CI-Workflows kein Umzug (Strang O fasst CI nicht an, Steuerung 09.11.2026)"},
       "intraday": {"status": "EXEMPT", "grund": "Markt-Kette bleibt als Konsistenzeinheit auf main (Steuerung 09.11.2026, Plan §3): die Reproduzierbarkeits-Gates (ci.yml/discover baut discover/data aus den Quant-Eingaengen neu), der UF-Vertrag und Company Intelligence lesen von main"},
       "longSeries": {"status": "EXEMPT", "grund": "Markt-Kette bleibt als Konsistenzeinheit auf main (Steuerung 09.11.2026, Plan §3): die Reproduzierbarkeits-Gates (ci.yml/discover baut discover/data aus den Quant-Eingaengen neu), der UF-Vertrag und Company Intelligence lesen von main"},
       "quant": {"status": "EXEMPT", "grund": "Markt-Kette bleibt als Konsistenzeinheit auf main (Steuerung 09.11.2026, Plan §3): die Reproduzierbarkeits-Gates (ci.yml/discover baut discover/data aus den Quant-Eingaengen neu), der UF-Vertrag und Company Intelligence lesen von main"},
@@ -176,7 +168,6 @@
       "technical": {"status": "EXEMPT", "grund": "Markt-Kette bleibt als Konsistenzeinheit auf main (Steuerung 09.11.2026, Plan §3): die Reproduzierbarkeits-Gates (ci.yml/discover baut discover/data aus den Quant-Eingaengen neu), der UF-Vertrag und Company Intelligence lesen von main"},
       "technicalIntelligenceV3": {"status": "EXEMPT", "grund": "Markt-Kette bleibt als Konsistenzeinheit auf main (Steuerung 09.11.2026, Plan §3): die Reproduzierbarkeits-Gates (ci.yml/discover baut discover/data aus den Quant-Eingaengen neu), der UF-Vertrag und Company Intelligence lesen von main"},
       "usSecurityMaster": {"status": "EXEMPT", "grund": "Markt-Kette bleibt als Konsistenzeinheit auf main (Steuerung 09.11.2026, Plan §3): die Reproduzierbarkeits-Gates (ci.yml/discover baut discover/data aus den Quant-Eingaengen neu), der UF-Vertrag und Company Intelligence lesen von main"},
-      "companyIntelligence": {"status": "EXEMPT", "grund": "Company Intelligence liegt in R2 und wird vom Release aus R2 projiziert; Strang O fasst CI nicht an (Auftrag 08.11.2026)"},
       "globalDiscoverUniverse": {"status": "EXEMPT", "grund": "Nebenprodukt des Discover-Baus; folgt der Datenart discover"},
       "supertrader-paper-2027-log": {"status": "EXEMPT", "grund": "Papier-Handelsprotokoll (append-only); die Git-Historie in main ist sein Pruefpfad"},
       "technicalWorld": {"status": "EXEMPT", "grund": "Konsistenzeinheit mit Quant (Steuerung 10.11.2026, Rueckroll von #1703): der Screener-Datensatz technical/data wird in quant/tests (technical-ap8 L1-L3, auch in company-intelligence.yml) gegen die Materialisierung quant/data/product/technical-signals-v1 auf main geprueft; aus dem Zweig allein frierte die main-Kopie ein und L1-L3 wurden rot"},

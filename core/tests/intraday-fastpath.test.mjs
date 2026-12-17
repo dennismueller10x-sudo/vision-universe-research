@@ -45,40 +45,28 @@ test('FP-3 overlay legt die Dateien byte-gleich ueber das Paket, smoke findet Ab
   assert.equal(JSON.parse(readFileSync(join(site, 'intraday-fastpath.json'), 'utf8')).kind, 'INTRADAY_FASTPATH');
 });
 
-test('FP-4 Skip-Erben verhindert: jeder Job hinter package (deploy, indexnow, company-intelligence-live) hat eine Statusfunktion im if', async () => {
+test('FP-4 Skip-Erben verhindert: jeder Job hinter package (deploy, indexnow, data-origin-confirm) hat eine Statusfunktion im if', async () => {
   /* 12.11.2026: package haengt an intraday-schnell (bei push uebersprungen); ohne !cancelled()/always() erbt jeder Folgejob das Skip,
      der Voll-Release baut dann, liefert aber nicht aus. */
   const {readFileSync} = await import('node:fs');
   const wf = readFileSync(new URL('../../.github/workflows/pages-release.yml', import.meta.url), 'utf8');
   const job = (name) => { const a = wf.indexOf('\n  ' + name + ':\n'); assert.ok(a > 0, name + ' fehlt'); const rest = wf.slice(a + 1); const m = rest.slice(2).search(/\n  [a-z][a-z0-9-]*:\n/); return m < 0 ? rest : rest.slice(0, m + 2); };
   assert.match(job('package'), /needs: intraday-schnell/);
-  for (const name of ['package', 'deploy', 'indexnow', 'company-intelligence-live']) {
+  for (const name of ['package', 'deploy', 'indexnow', 'data-origin-confirm']) {
     const j = job(name), ifPart = j.slice(j.indexOf('if:'), j.indexOf('needs:') > j.indexOf('if:') ? j.indexOf('needs:') : j.indexOf('steps:'));
     assert.match(ifPart, /!cancelled\(\)|always\(\)/, name + ': if ohne Statusfunktion erbt das Skip von intraday-schnell');
   }
   assert.match(job('deploy'), /needs\.package\.result == 'success'/);
 });
 
-test('FP-5 Schnellweg nur ohne laufende Company-Intelligence-Veroeffentlicher (Weiche haengt an der Pruefung)', async () => {
-  const {readFileSync} = await import('node:fs');
-  const wf = readFileSync(new URL('../../.github/workflows/pages-release.yml', import.meta.url), 'utf8');
-  const a = wf.indexOf('\n  intraday-schnell:\n'), b = wf.indexOf('\n  deploy-schnell:\n');
-  const job = wf.slice(a, b);
-  for (const w of ['company-intelligence-profile-source', 'company-intelligence-refresh', 'company-intelligence-universe-release', 'pages-release-marker']) assert.ok(job.includes(w), w);
-  assert.match(job, /id: weiche\n\s+if: [^\n]*steps\.pub\.outputs\.frei == 'true'/);
-  assert.match(job, /id: bereit\n\s+if: steps\.weiche\.outputs\.mode == 'FAST'/);
-});
-
-test('FP-5b Dauerlauf company-intelligence-refresh sperrt den Schnellweg nicht, solange er laeuft (Befund 19.11.)', async () => {
+test('FP-5 Company Intelligence abgeschaltet (Owner 17.12.2026): keine Veroeffentlicher-Pruefung mehr, die Weiche haengt nur am Basis-Paket', async () => {
   const {readFileSync} = await import('node:fs');
   const wf = readFileSync(new URL('../../.github/workflows/pages-release.yml', import.meta.url), 'utf8');
   const job = wf.slice(wf.indexOf('\n  intraday-schnell:\n'), wf.indexOf('\n  deploy-schnell:\n'));
-  assert.match(job, /if \[ "\$wf" = company-intelligence-refresh \]/);
-  assert.match(job, /\.status == \\"completed\\" and \.conclusion != \\"success\\" and \.updated_at > /, 'refresh zaehlt nur fehlgeschlagen und nach dem Basis-Paket');
-  assert.match(job, /elif \[ "\$wf" = company-intelligence-profile-source \]/, 'profile-source: laeuft-noch zaehlt nicht (27.11.2026)');
-  assert.match(job, /\.status == \\"completed\\" and \.updated_at > /, 'profile-source zaehlt, wenn fertig und nach dem Basis-Paket');
-  assert.match(job, /else\n\s+filter="\[\.workflow_runs\[\] \| select\(\.status != \\"completed\\" or /, 'alle uebrigen Veroeffentlicher bleiben bei laeuft-noch');
-  assert.ok(job.includes('pages-release-marker'), 'Marker meldet die Veroeffentlichung des refresh');
+  assert.doesNotMatch(wf, /company-intelligence|company_intelligence|pages-release-marker/, 'kein Verweis auf Company Intelligence in pages-release.yml');
+  assert.doesNotMatch(job, /steps\.pub\./);
+  assert.match(job, /id: weiche\n\s+if: steps\.basis\.outcome == 'success'\n/);
+  assert.match(job, /id: bereit\n\s+if: steps\.weiche\.outputs\.mode == 'FAST'/);
 });
 
 test('FP-5c Basis-Paket holen: Zeitlimit, zweiter Versuch je Netzaufruf, Datei je Versuch neu (Laeufe 44598115694, 44759980300)', async () => {

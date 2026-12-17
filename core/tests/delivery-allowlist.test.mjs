@@ -44,7 +44,7 @@ test('DA-2: Module, Seiten und Pflichtdateien werden ausgeliefert', () => {
   for (const p of ['404.html', 'offline.html', 'robots.txt', 'manifest.webmanifest', 'sw.js', 'sw-kill.json', 'CNAME', '.nojekyll', 'index.html', ...key,
     'assets/legal-notices.json', 'assets/site-navigation.js', 'core/identity.js', 'core/registry/modules.json', 'core/registry/domains.json',
     'infos/index.html', 'insights/index.html', 'insights/sitemap.xml', 'insights/feed.xml', 'magazin/index.html', 'reports/xpeng/index.html',
-    'quant/index.html', 'quant/app/app.js', 'discover/index.html', 'company-intelligence/config/rollout.js']) {
+    'quant/index.html', 'quant/app/app.js', 'discover/index.html']) {
     assert.ok(TRACKED_SET.has(p), 'erwartete Datei fehlt im Repository: ' + p);
     assert.equal(permitted(p), true, p);
   }
@@ -61,7 +61,9 @@ test('DA-3: interne Verzeichnisse und Projektdateien werden nicht ausgeliefert',
     'README.md', 'AGENTS.md', 'CLAUDE.md', 'VISION_UNIVERSE_QUANT_AI_PROJECT_MASTER.md', 'package.json', 'vercel.json', '.env.example', '.gitignore',
     'landing/package.json', 'landing/README.md', 'landing/legal-drafts/agb-app-abos.md', 'landing/legal-drafts/review/a.html', 'landing/server/newsletter.mjs', 'landing/scripts/a.py', 'landing/deployment/status.json', 'landing/review/redesign/index.html',
     'quant/ARCHITECTURE.md', 'quant/engines/research-portfolio.cjs', 'quant/frozen/security-master/a.json',
-    'neu-und-unbekannt/index.html', 'unbekannt.json']) assert.equal(permitted(p), false, p);
+    'neu-und-unbekannt/index.html', 'unbekannt.json',
+    // Company Intelligence abgeschaltet (Owner 17.12.2026): nicht mehr ausgeliefert
+    'company-intelligence/config/rollout.js', 'company-intelligence/api/contract.js', 'company-intelligence/data/index.json']) assert.equal(permitted(p), false, p);
   // Jede interne Regel greift am echten Repository (eine Regel ohne Treffer ist veraltet und wird entfernt).
   for (const rule of ALLOWLIST.internal) {
     const hit = TRACKED.find((p) => new RegExp(rule.pattern).test(p) && allowedDirectories().has(p.split('/')[0]));

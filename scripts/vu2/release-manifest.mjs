@@ -2,7 +2,7 @@
 //
 // Es benennt, mit welchem Code und welchen Daten ein Release gebaut wurde:
 //   code.sha, dataBranch.sha, je Datenart (core/registry/domains.json + Datenzweig-Pfade) Pfad + Inhaltshash,
-//   Erzeuger-Version, Security-Master- und Company-Intelligence-Generation und ein Gesamthash der Nutzdaten.
+//   Erzeuger-Version, Security-Master-Generation und ein Gesamthash der Nutzdaten (Company Intelligence seit 17.12.2026 abgeschaltet).
 //
 // NUTZDATENHASH: Er laeuft ueber (Datenart, Pfad, Inhaltshash) und NICHT ueber variable Metadaten. Je JSON-Datei
 // werden vor dem Hashen die Schluessel aus VOLATILE_KEYS (Spitzenebene) und die Zeitstempelfelder des Vertrags
@@ -86,15 +86,11 @@ export function buildManifest({root,site,stage='BUILT',dataBranchSha:given=null,
  const entries=hashDataTypes({root,site});
  const elig=entries.find(e=>e.id==='securityMaster'&&e.state==='PRESENT');
  const eligJson=elig?readJson(resolve(site,elig.path)):null;
- const approval=readJson(resolve(root,'company-intelligence/config/production-approval.json'))||{};
- const ciIndex=readJson(resolve(site,'company-intelligence/data/index.json'));
  return {
   schema:SCHEMA,stage,builtAt,
   code:{sha:codeSha(root)},
   dataBranch:{name:readJson(resolve(root,'core/registry/data-branch.json'))?.branch||null,sha:dataBranchSha(root,given)},
   securityMasterGeneration:elig?{version:eligJson?.version||null,classificationRuleVersion:eligJson?.classificationRuleVersion||null,payloadSha256:elig.payloadSha256}:null,
-  companyIntelligenceGeneration:{approvedGeneration:approval.consumerGeneration||null,acceptedGeneration:approval.acceptedGeneration||null,
-   deliveredState:ciIndex?.state||null,deliveredGeneration:ciIndex?.generation||ciIndex?.consumerGeneration||null},
   volatile:{note:'Nicht im payloadHash: variable Metadaten (Zeitstempel). Je Datei stehen bytesSha256 (roh) und payloadSha256 (ohne diese Felder).',keys:VOLATILE_KEYS,contractTimestampPaths:'domains.json -> timestamp'},
   payloadHash:totalPayloadHash(entries),
   dataTypes:entries

@@ -72,8 +72,8 @@ test("PC-4 · Kein Pfad-Gate blockiert mehr: die ersetzten Gates sind Bericht od
   assert.doesNotMatch(guard, /process\.exit\(1\)/, "Gate A meldet nur noch");
   const disc = workflowPart(ROOT, "ci.yml", "discover"); /* seit CI Stufe 2 Teil discover in ci.yml, vormals discover-ci.yml */
   assert.doesNotMatch(disc, /- name: Discover veraendert keine bestehende Engine/);
-  const ci = readFileSync(join(WF, "company-intelligence.yml"), "utf8");
-  assert.doesNotMatch(ci, /- name: Reject changes to protected production paths/);
+  /* Company Intelligence ist abgeschaltet (Owner 17.12.2026): ihr Workflow samt Pfadverbot ist geloescht. */
+  assert.ok(!existsSync(join(WF, "company-intelligence.yml")));
 });
 
 /* PC-5 (Steuerung 09.11.2026): #1649 aenderte assets/site-navigation.js, Quant CI lief nicht, und
