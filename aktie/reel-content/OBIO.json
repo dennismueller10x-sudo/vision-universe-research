@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "OBIO",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Ein *Software-Update* für Herzschrittmacher soll Bluthochdruck senken.",
   "satz": "Orchestra BioMed entwickelt mit Partnern wie Medtronic und Terumo neue Behandlungen für Herz und Gefäße.",
@@ -18,7 +18,7 @@
     "text": "15,4 + 10,0 + 7,4 = 32,8 von 33,5 Mio. $ Umsatz 2025 stammten aus Vereinbarungen mit Terumo."
   },
   "staerken": [
-    { "icon": "users", "titel": "Starke Partner", "kurz": "Medtronic und Terumo an Bord.", "text": "Medtronic arbeitet an Entwicklung und Vermarktung der AVIM-Therapie mit. Terumo investierte 20 Mio. $ in Vorzugsaktien." },
+    { "icon": "users", "titel": "Starker Partner", "kurz": "Medtronic stützt die AVIM-Therapie.", "text": "Medtronic, laut Orchestra einer der größten Medizintechnik-Konzerne, arbeitet an Entwicklung und Vermarktung der AVIM-Therapie mit. Der Terumo-Vertrag endete im Oktober 2025." },
     { "icon": "heart", "titel": "Großer Bedarf", "kurz": "Millionen mit hohem Blutdruck.", "text": "Laut Orchestra haben in den USA rund 7,7 Mio. Menschen trotz Medikamenten einen nicht eingestellten Bluthochdruck." },
     { "icon": "wallet", "titel": "Frisches Geld für die Studien", "kurz": "86,3 Mio. $ aus neuen Aktien.", "text": "Im November 2026 nahm Orchestra mit neuen Aktien brutto rund 86,3 Mio. $ ein. Ende September 2026 lagen 27,8 Mio. $ an Zahlungsmitteln vor." }
   ],
@@ -33,10 +33,33 @@
     "richtig": 0,
     "text": "AVIM ist ein Programm-Update für Herzschrittmacher bei Patienten mit nicht eingestelltem Bluthochdruck."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Künftig Medtronic je AVIM-Gerät; heute nur kleiner Umsatz mit dem FreeHold-Operationsinstrument."},
+      {"icon": "heart", "titel": "Wofür", "text": "AVIM, ein Programm für Herzschrittmacher gegen Bluthochdruck, und ein Ballon für verengte Arterien."},
+      {"icon": "wallet", "titel": "Wie das Geld fließt", "text": "Vorgesehen: 500 bis 1.600 $ je AVIM-Gerät. Bis dahin: neue Aktien, Darlehen und Einmalzahlungen."}
+    ],
+    "beleg": [4]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Beide Hauptprodukte (AVIM, Virtue SAB) sind noch nicht zugelassen, sie stehen in Zulassungsstudien; 2025: 33,5 Mio. $ Umsatz, meist einmalig, 52,7 Mio. $ Verlust.",
+    "worauf": [
+      {"icon": "flask", "titel": "BACKBEAT-Studie (AVIM)", "text": "349 Patienten aufgenommen; erste Daten sollen im Mai 2027 vorgestellt werden, falls die Ziele erreicht sind."},
+      {"icon": "health", "titel": "Virtue-Studie", "text": "740 Patienten geplant, Aufnahme bis Ende 2027; Vergleich mit dem Ballon AGENT von Boston Scientific."},
+      {"icon": "wallet", "titel": "Geld für die Studien", "text": "101,9 Mio. $ Mittel Ende September 2026; laut Firma reicht das Geld bis 2028."}
+    ],
+    "beleg": [4, 0, 1]
+  },
+  "zuletzt": [
+    {"datum": "2026-11-09", "art": "sonstiges", "text": "Orchestra platziert 17,25 Mio. neue Aktien zu 5,00 $ und nimmt brutto rund 86,3 Mio. $ für die Studien ein.", "beleg": [2]}
+  ],
   "belege": [
     { "titel": "Orchestra BioMed: Ergebnisse Gesamtjahr 2025 und Update viertes Quartal (Mitteilung, Stock Titan)", "url": "https://www.stocktitan.net/news/OBIO/orchestra-bio-med-reports-full-year-2025-financial-results-and-zwliwu54gfa0.html", "abgerufen": "2026-12-06" },
     { "titel": "Orchestra BioMed Reports Full Year 2025 Financial Results (Barchart)", "url": "https://www.barchart.com/story/news/710375/orchestra-biomed-reports-full-year-2025-financial-results-and-provides-fourth-quarter-business-update", "abgerufen": "2026-12-06" },
     { "titel": "Orchestra BioMed: Form 8-K zur Aktienausgabe (Item 1.01), 9. November 2026", "url": "https://www.sec.gov/Archives/edgar/data/1814114/000110465926124502/tm2628924d5_8k.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Orchestra BioMed: Form 8-K zur BACKBEAT-Aufnahme (Item 8.01), 1. Oktober 2026", "url": "https://www.sec.gov/Archives/edgar/data/1814114/000110465926112586/tm2626728d1_8k.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Orchestra BioMed: Form 8-K zur BACKBEAT-Aufnahme (Item 8.01), 1. Oktober 2026", "url": "https://www.sec.gov/Archives/edgar/data/1814114/000110465926112586/tm2626728d1_8k.htm", "abgerufen": "2026-12-09" },
+    {"titel": "Orchestra BioMed: Quartalsbericht Form 10-Q zum 30.09.2026 (Studien, Geldreserve, Medtronic-Vertrag)", "url": "https://www.sec.gov/Archives/edgar/data/1814114/000110465926125148/obio-20260930x10q.htm", "abgerufen": "2026-12-17"}
   ]
 }

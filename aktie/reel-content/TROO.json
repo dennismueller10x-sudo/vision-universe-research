@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "TROO",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2025-12-31",
   "hook": "Der Geldverleiher, der das meiste mit *Versicherungsberatung* umsetzt.",
   "satz": "Hongkonger Firmengruppe mit Kreditvergabe, Gewerbe-Immobilien und Versicherungsberatung. Seit Oktober 2026 plant sie Geschäft mit Digitalwerten.",
@@ -29,7 +29,7 @@
   },
   "staerken": [
     { "icon": "chart", "titel": "Stark gewachsener Umsatz", "kurz": "Von 10,1 auf 17,1 Mio. $.", "text": "Durch den Kauf von Riches Holdings 2024 kam die Versicherungsberatung dazu. Der Umsatz stieg 2025 auf 17,1 Mio. $." },
-    { "icon": "key", "titel": "Lizenz zum Geldverleih", "kurz": "Kleinste Sparte mit Gewinn.", "text": "Der Geldverleih arbeitet mit einer Lizenz nach Hongkonger Recht und war 2025 die Sparte mit dem höchsten operativen Gewinn." },
+    { "icon": "key", "titel": "Lizenz zum Geldverleih", "kurz": "Höchster Spartengewinn 2025.", "text": "Der Geldverleih arbeitet mit einer Lizenz nach Hongkonger Recht und war 2025 mit 0,83 Mio. $ die Sparte mit dem höchsten operativen Gewinn." },
     { "icon": "users", "titel": "Neuer Kurs: Digitalwerte", "kurz": "Verträge mit EFFORCE und Young Platform.", "text": "Im Oktober 2026 schloss Troops einen bedingten Kaufvertrag mit der EFFORCE Group und ein Term Sheet mit Young Platform für Börsentechnik. Sergio Carloni wurde COO." }
   ],
   "risiken": [
@@ -43,12 +43,36 @@
     "richtig": 2,
     "text": "Die Versicherungsberatung brachte 12,86 von 17,1 Mio. $ Umsatz, also rund drei Viertel."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Vor allem zwei Großkunden (40 % und 29 % des Umsatzes 2025), dazu Kreditnehmer und Mieter." },
+      { "icon": "shield", "titel": "Wofür", "text": "Beratung und Schulung für Versicherungsberater, Kredite mit Lizenz, Büros zur Miete." },
+      { "icon": "coin", "titel": "Wie das Geld fließt", "text": "Beratungsgebühren (12,86 von 17,1 Mio. $), dazu Zinsen auf Kredite und Mieten." }
+    ],
+    "beleg": [4, 0]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Im Geldverleih herrscht laut Bericht intensiver Wettbewerb, der zu niedrigeren Zinsen zwingen kann; 2025 stand bei 17,1 Mio. $ Umsatz ein Verlust von 27,9 Mio. $.",
+    "worauf": [
+      { "icon": "users", "titel": "Zwei Großkunden", "text": "40 % und 29 % des Umsatzes 2025; die Beratung sank im 1. Halbjahr 2026 um 89 %." },
+      { "icon": "scale", "titel": "Fortführung", "text": "1. Halbjahr 2026: 1,87 Mio. $ Umsatz; die Firma nennt erhebliche Zweifel an der Fortführung." },
+      { "icon": "rocket", "titel": "Neuer Kurs Digitalwerte", "text": "Der Zusammenschluss mit EFFORCE ist bedingt; der Start der geplanten Plattform hängt davon ab." }
+    ],
+    "beleg": [4, 0, 1]
+  },
+  "zuletzt": [
+    { "datum": "2026-10-12", "art": "uebernahme", "text": "Troops vereinbart mit der EFFORCE Group einen bedingten Kaufvertrag zum geplanten Zusammenschluss (Digitalwerte).", "beleg": [1] },
+    { "datum": "2026-12-15", "art": "sonstiges", "text": "Vertrag mit Aither Group über Umweltzertifikate für eine geplante Plattform; der Start hängt am EFFORCE-Zusammenschluss.", "beleg": [6] }
+  ],
   "belege": [
     { "titel": "Troops, Inc.: Ungeprüfte Zwischenergebnisse 2026 (Pressemitteilung, Anlage 99.1 zur 6-K vom 16.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1412095/000110465926128397/tm2624759d1_ex99-1.htm", "abgerufen": "2026-12-09" },
     { "titel": "Troops, Inc.: Bedingter Kaufvertrag mit EFFORCE Group (Pressemitteilung, 12.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1412095/000110465926115363/tm2627499d1_ex99-1.htm", "abgerufen": "2026-12-09" },
     { "titel": "Troops, Inc.: Term Sheet mit Young Platform (Pressemitteilung, 30.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1412095/000110465926120476/tm2628621d1_ex99-1.htm", "abgerufen": "2026-12-09" },
     { "titel": "Troops, Inc.: Neuer COO und neuer Direktor (Form 6-K, 15.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1412095/000110465926116025/tm2627654d1_6k.htm", "abgerufen": "2026-12-09" },
     { "titel": "Troops, Inc.: Jahresbericht Form 20-F für 2025 (SEC, Sparten, Kunden, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1412095/000110465926052000/troo-20251231x20f.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Stock Titan: Troops, Inc. reicht Jahresbericht 20-F ein", "url": "https://www.stocktitan.net/sec-filings/TROO/20-f-troops-inc-cayman-islands-files-annual-report-foreign-issuer-34b74c51f9ce.html", "abgerufen": "2026-12-06" }
+    { "titel": "Stock Titan: Troops, Inc. reicht Jahresbericht 20-F ein", "url": "https://www.stocktitan.net/sec-filings/TROO/20-f-troops-inc-cayman-islands-files-annual-report-foreign-issuer-34b74c51f9ce.html", "abgerufen": "2026-12-06" },
+    { "titel": "Troops, Inc.: Liefer- und Marktvertrag mit Aither Group (Pressemitteilung, Anlage 99.1 zur 6-K vom 15.12.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1412095/000110465926137181/tm2631963d1_ex99-1.htm", "abgerufen": "2026-12-17" }
   ]
 }

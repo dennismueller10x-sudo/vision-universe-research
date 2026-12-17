@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "ENTX",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Eine Firma, die Spritzen gegen Knochenschwund durch eine *Tablette* ersetzen will.",
   "satz": "Ein Biotech-Unternehmen aus Jerusalem, das Eiweiß-Wirkstoffe, die bisher gespritzt werden, als Tablette entwickelt.",
@@ -27,10 +27,35 @@
     "richtig": 1,
     "text": "EB613 soll als erste Tablette bei Osteoporose den Aufbau neuer Knochensubstanz anregen."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Noch kein Umsatz; Geld kommt von Anlegern (Privatplatzierung Juli 2026, rund 275 Mio. $)."},
+      {"icon": "flask", "titel": "Wofür", "text": "Tablette EB613 gegen Osteoporose mit dem Wirkstoff der Spritze Forteo (Teriparatid)."},
+      {"icon": "loop", "titel": "Wie das Geld fließt", "text": "Studien kosten Geld; EB613 soll mit Partnern auf den Markt, zwei Programme teilt Entera mit OPKO."}
+    ],
+    "beleg": [0, 4]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Entera hat kein zugelassenes Produkt und keinen Umsatz; EB613 steht vor Phase 3, und Patente auf einen nicht zugelassenen Wirkstoff schützen noch keinen Markt.",
+    "worauf": [
+      {"icon": "flask", "titel": "Phase-3-Studie mit EB613", "text": "Geplant sind rund 900 Frauen; Hauptziel ist die Knochendichte der Hüfte nach 12 Monaten."},
+      {"icon": "shield", "titel": "Zulassung durch die FDA", "text": "Die FDA akzeptierte im Juni 2026 den Studienplan; ein zugelassenes Produkt gibt es noch nicht."},
+      {"icon": "wallet", "titel": "Geld bis in das Jahr 2030", "text": "272,4 Mio. $ Mittel Ende September 2026; laut Firma reicht das für den Plan bis 2030."}
+    ],
+    "beleg": [0, 4]
+  },
+  "zuletzt": [
+    {"datum": "2026-07-28", "art": "sonstiges", "text": "Entera schließt eine Privatplatzierung über rund 275,0 Mio. $ zu 2,04 $ je Aktie ab, unter anderem mit Fonds von BVF Partners.", "beleg": [5]},
+    {"datum": "2026-11-06", "art": "ergebnis", "text": "Entera meldet für neun Monate 2026 keinen Umsatz, 26,4 Mio. $ Verlust und 272,4 Mio. $ Mittel.", "beleg": [4]}
+  ],
   "belege": [
     { "titel": "Entera Bio: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1638097/000117891326001797/zk2634461.htm", "abgerufen": "2026-12-06" },
     { "titel": "SEC: Finanzdaten aus den Berichten von Entera Bio (XBRL, bis Quartalsbericht 30.09.2026)", "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001638097.json", "abgerufen": "2026-12-09" },
     { "titel": "Entera Bio: Privatplatzierung über 275 Mio. $ (Pressemitteilung, 27.07.2026)", "url": "https://investors.enterabio.com/node/9336", "abgerufen": "2026-12-09" },
-    { "titel": "Entera Bio: Ergebnisse drittes Quartal 2026 (Pressemitteilung, 06.11.2026)", "url": "https://www.biopharmawatch.com/news/ENTX/entera-announces-q3-2026-financial-results", "abgerufen": "2026-12-09" }
+    { "titel": "Entera Bio: Ergebnisse drittes Quartal 2026 (Pressemitteilung, 06.11.2026)", "url": "https://www.biopharmawatch.com/news/ENTX/entera-announces-q3-2026-financial-results", "abgerufen": "2026-12-09" },
+    { "titel": "Entera Bio: Quartalsbericht Form 10-Q zum 30.09.2026 (Phase 3, Geldbestand)", "url": "https://www.sec.gov/Archives/edgar/data/1638097/000117891326005057/zk2636291.htm", "abgerufen": "2026-12-17" },
+    { "titel": "Entera Bio: Form 8-K vom 28.07.2026 (Privatplatzierung, Item 1.01)", "url": "https://www.sec.gov/Archives/edgar/data/1638097/000117891326003617/zk2635734.htm", "abgerufen": "2026-12-17" }
   ]
 }

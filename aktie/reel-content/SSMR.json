@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "SSMR",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Eine Silbermine an der Börse, die gerade *kein* Silber fördert.",
   "satz": "Besitzer der stillgelegten Sunshine-Silbermine in Idaho samt Raffinerie, der die Förderung Ende 2028 wieder aufnehmen will.",
@@ -27,8 +27,33 @@
     "richtig": 1,
     "text": "Die Mine liegt im Silver Valley in Idaho, nahe der Stadt Kellogg."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Noch kein Kunde, kein Umsatz. Geld kam aus dem Börsengang im Juni 2026: rund 310,5 Mio. $ brutto." },
+      { "icon": "gem", "titel": "Wofür", "text": "Später Silber-Konzentrat aus der Sunshine-Mine, dazu Kupfer, Blei und Antimon als Nebenmetalle." },
+      { "icon": "coin", "titel": "Wie das Geld fließt", "text": "Verkauf zum Metallpreis nach dem Neustart (Plan: Ende 2028). Laut Prospekt ohne Abnahmeverträge." }
+    ],
+    "beleg": [0, 2]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Silber ist ein Rohstoff mit Tagespreis, und die Mine fördert noch nichts: 2026 bis September 50,9 Mio. $ Verlust bei null Umsatz.",
+    "worauf": [
+      { "icon": "search", "titel": "Machbarkeitsstudie", "text": "Fertig im 2. Quartal 2027; danach folgt die Entscheidung über den Neustart, Produktion laut Plan Ende 2028." },
+      { "icon": "coin", "titel": "Silberpreis", "text": "Einnahmen später fast nur aus Silber zum Tagespreis; laut Prospekt ohne Preisabsicherung und Abnahmeverträge." },
+      { "icon": "wallet", "titel": "Geld", "text": "261,4 Mio. $ Kasse Ende September 2026; laut Bericht genug für mindestens zwölf Monate." }
+    ],
+    "beleg": [0, 2]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-12", "art": "ergebnis", "text": "Quartalsbericht: 261,4 Mio. $ Kasse Ende September 2026, 50,9 Mio. $ Verlust in neun Monaten, weiter kein Umsatz.", "beleg": [0] },
+    { "datum": "2026-11-05", "art": "sonstiges", "text": "Bohrprogramm mit 50.000 Metern abgeschlossen; die Ergebnisse fließen in neue Ressourcenschätzung und Machbarkeitsstudie.", "beleg": [3] }
+  ],
   "belege": [
     { "titel": "Sunshine Silver Mining & Refining: Quartalsbericht 3. Quartal 2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/2091017/000162828026073381/ssmr-20260930.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Renaissance Capital: Sunshine Silver Mining and Refining beantragt Börsengang", "url": "https://www.renaissancecapital.com/IPO-Center/News/118960/development-stage-mining-company-sunshine-silver-mining-and-refining-files", "abgerufen": "2026-12-06" }
+    { "titel": "Renaissance Capital: Sunshine Silver Mining and Refining beantragt Börsengang", "url": "https://www.renaissancecapital.com/IPO-Center/News/118960/development-stage-mining-company-sunshine-silver-mining-and-refining-files", "abgerufen": "2026-12-06" },
+    { "titel": "Sunshine Silver Mining & Refining: Börsenprospekt (Form 424B4, Geschäft, Wettbewerb, Ressourcen)", "url": "https://www.sec.gov/Archives/edgar/data/2091017/000114036126024037/ny20061035x7_424b4.htm", "abgerufen": "2026-12-17" },
+    { "titel": "Sunshine Silver Mining & Refining: Bohrprogramm abgeschlossen (Form 8-K, 05.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/2091017/000162828026070509/ssmr-20261105.htm", "abgerufen": "2026-12-17" }
   ]
 }

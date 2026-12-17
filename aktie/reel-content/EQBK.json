@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "EQBK",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Die Bank aus Kansas, die durch Zukäufe bis nach *Iowa* wuchs.",
   "satz": "Regionalbank aus Wichita (Kansas), die Firmen, Landwirten und Privatkunden in sechs Bundesstaaten Kredite und Konten anbietet.",
@@ -33,12 +33,36 @@
     "richtig": 0,
     "text": "Der Anleiheverkauf kostete 53,2 Mio. $. Kreditausfälle lagen nur bei 2,5 Mio. $."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Firmen, Landwirte und Privatkunden zahlen Zinsen auf Kredite und Gebühren für Konten."},
+      {"icon": "bank", "titel": "Wofür", "text": "Kredite, Konten, Zahlungsverkehr für Firmen, Vermögensverwaltung, Ernteversicherungen."},
+      {"icon": "wallet", "titel": "Wie das Geld fließt", "text": "Kreditzinsen abzüglich der Zinsen auf Einlagen, dazu Gebühren; Einlagen finanzieren die Kredite."}
+    ],
+    "beleg": [6, 7]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Die Bank finanziert sich aus Einlagen ihrer Region: Ende September 2026 waren 1,15 von 6,17 Mrd. $ unverzinst; viele Rivalen haben mehr Mittel.",
+    "beleg": [6, 7]
+  },
+  "zuletzt": [
+    {"datum": "2026-09-03", "art": "uebernahme", "text": "Equity Bancshares vereinbart den Kauf von Lincoln Bancorp aus Iowa, bezahlt zu 77,5 % in Aktien und zu 22,5 % in bar.", "beleg": [9]},
+    {"datum": "2026-10-14", "art": "ergebnis", "text": "Im dritten Quartal 2026 lag der Gewinn bei 26,8 Mio. $, die Nettozinsmarge bei 4,20 %.", "beleg": [10]},
+    {"datum": "2026-12-01", "art": "uebernahme", "text": "Equity Bancshares schließt den Kauf von Lincoln Bancorp ab; die Aktionäre erhalten rund 1,15 Mio. neue Aktien und 51,9 Mio. $ bar.", "beleg": [8]}
+  ],
   "belege": [
     { "titel": "Equity Bancshares: Ergebnisse viertes Quartal 2025 (Mitteilung mit Jahreszahlen, PDF)", "url": "https://s203.q4cdn.com/843919082/files/doc_financials/2025/q4/eqbkex99_1_FINAL.pdf", "abgerufen": "2026-12-06" },
     { "titel": "Business Wire: Equity Bancshares Fourth Quarter Results Highlighted by Earnings and Net Interest Margin Expansion", "url": "https://www.businesswire.com/news/home/20260121352116/en/Equity-Bancshares-Inc.-Fourth-Quarter-Results-Highlighted-by-Earnings-and-Net-Interest-Margin-Expansion", "abgerufen": "2026-12-06" },
     { "titel": "Equity Bancshares: Abschluss der Fusion mit Lincoln Bancorp (Pressemitteilung, 01.12.2026)", "url": "https://finviz.com/news/428339/equity-bancshares-inc-completes-merger-with-lincoln-bancorp", "abgerufen": "2026-12-09" },
     { "titel": "Equity Bancshares: Ergebnis drittes Quartal 2026 (Bericht zur Mitteilung)", "url": "https://www.quiverquant.com/news/Equity+Bancshares+Posts+%2426.8+Million+Third-Quarter+Net+Income", "abgerufen": "2026-12-09" },
     { "titel": "Equity Bancshares (EQBK) Q3 2026 Earnings Call: Record Loan Production and Lincoln Merger", "url": "https://www.mitrade.com/insights/news/live-news/article-0-2167368-20261016", "abgerufen": "2026-12-09" },
-    { "titel": "SEC: XBRL-Finanzdaten Equity Bancshares (u. a. Form 10-Q zum 30.09.2026)", "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001227500.json", "abgerufen": "2026-12-09" }
+    { "titel": "SEC: XBRL-Finanzdaten Equity Bancshares (u. a. Form 10-Q zum 30.09.2026)", "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001227500.json", "abgerufen": "2026-12-09" },
+    {"titel": "Equity Bancshares: Jahresbericht 2025 (Form 10-K, Item 1 Business)", "url": "https://www.sec.gov/Archives/edgar/data/1227500/000119312626096665/eqbk-20251231.htm", "abgerufen": "2026-12-17"},
+    {"titel": "Equity Bancshares: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1227500/000119312626451860/eqbk-20260930.htm", "abgerufen": "2026-12-17"},
+    {"titel": "Equity Bancshares: Form 8-K vom 01.12.2026 (Abschluss Lincoln, Item 2.01)", "url": "https://www.sec.gov/Archives/edgar/data/1227500/000119312626482888/d180805d8k.htm", "abgerufen": "2026-12-17"},
+    {"titel": "Equity Bancshares: Form 8-K vom 03.09.2026 (Fusionsvertrag Lincoln, Item 1.01)", "url": "https://www.sec.gov/Archives/edgar/data/1227500/000119312626381051/d152469d8k.htm", "abgerufen": "2026-12-17"},
+    {"titel": "Equity Bancshares: Ergebnis drittes Quartal 2026 (Form 8-K, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1227500/000119312626421701/eqbk-ex99_1.htm", "abgerufen": "2026-12-17"}
   ]
 }

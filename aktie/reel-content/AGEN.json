@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "AGEN",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Fast der ganze Umsatz stammt aus *Impfstoffen*, die GSK verkauft.",
   "satz": "US-Biotechfirma, die Antikörper gegen Krebs entwickelt; im Mittelpunkt steht die Kombination Botensilimab plus Balstilimab gegen Darmkrebs.",
@@ -41,9 +41,33 @@
     "richtig": 0,
     "text": "QS-21 ist ein Hilfsstoff, der die Wirkung von Impfstoffen verstärkt, etwa in GSKs Gürtelrose-Impfstoff Shingrix."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Kliniken in Zugangsprogrammen (2025: 4,2 Mio. $) und Geldgeber (Juli 2026: rund 85 Mio. $)." },
+      { "icon": "flask", "titel": "Wofür", "text": "Für nicht zugelassene Krebs-Antikörper (BOT/BAL); geplant ist eine Phase-3-Studie bei Darmkrebs." },
+      { "icon": "coin", "titel": "Wie das Geld fließt", "text": "Von 99,7 Mio. $ Umsatz (9 Monate 2026) waren 82,7 Mio. $ GSK-Gebühren ohne Geldzufluss." }
+    ],
+    "beleg": [1, 0]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "BOT/BAL ist nirgends zugelassen, Konzerne mit mehr Mitteln konkurrieren: kein Schutz, der Umsatz sichert (17,0 Mio. $ in 9 Monaten 2026).",
+    "worauf": [
+      { "icon": "flask", "titel": "Studie ROBBIN", "text": "850 Patienten geplant; erster Patient im 1. Quartal 2027, Zwischendaten im 2. Halbjahr 2027." },
+      { "icon": "wallet", "titel": "Wie lange das Geld reicht", "text": "Kasse 66,9 Mio. $ (30.09.2026), laut Bericht bis 3. Quartal 2027; Zweifel an der Fortführung." },
+      { "icon": "scale", "titel": "Zulassung", "text": "Ohne Zulassung bleibt Produktumsatz auf Zugangsprogramme begrenzt: 17,0 Mio. $ in 9 Monaten 2026." }
+    ],
+    "beleg": [1, 0]
+  },
+  "zuletzt": [
+    { "datum": "2026-07-13", "art": "sonstiges", "text": "Agenus kündigt die Phase-3-Studie ROBBIN an und nimmt per Kapitalerhöhung rund 85 Mio. $ ein.", "beleg": [3] },
+    { "datum": "2026-11-05", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 31,5 Mio. $, davon 25,4 Mio. $ GSK-Gebühren ohne Geldzufluss.", "beleg": [1] }
+  ],
   "belege": [
     { "titel": "SEC: Agenus Inc., Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1098972/000119312526108632/agen-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "SEC: Agenus Inc., Quartalsbericht bis 30.09.2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/1098972/000119312526449984/agen-20260930.htm", "abgerufen": "2026-12-09" },
-    { "titel": "SEC EDGAR: Agenus Inc., Jahresberichte (Übersicht)", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=AGEN&type=10-K", "abgerufen": "2026-12-06" }
+    { "titel": "SEC EDGAR: Agenus Inc., Jahresberichte (Übersicht)", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=AGEN&type=10-K", "abgerufen": "2026-12-06" },
+    { "titel": "Agenus: Form 8-K vom 13.07.2026 (Kapitalerhöhung, Studie ROBBIN)", "url": "https://www.sec.gov/Archives/edgar/data/1098972/000119312526301414/d111026d8k.htm", "abgerufen": "2026-12-17" }
   ]
 }

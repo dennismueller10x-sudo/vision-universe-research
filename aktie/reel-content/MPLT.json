@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "MPLT",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Eine Firma ohne Umsatz, die Schizophrenie neu *angehen* will.",
   "satz": "MapLight Therapeutics aus Kalifornien entwickelt Medikamente gegen Erkrankungen des Gehirns, allen voran Schizophrenie und Psychosen bei Alzheimer.",
@@ -14,7 +14,7 @@
   "staerken": [
     { "icon": "wallet", "titel": "Geld aus dem Börsengang", "kurz": "463,4 Mio. $ Mittel Ende September 2026.", "text": "MapLight ging im Oktober 2025 zu 17 $ je Aktie an die Nasdaq und holte im August 2026 150 Mio. $ per Privatplatzierung. Ende September 2026 lagen 463,4 Mio. $ in Kasse und Anlagen." },
     { "icon": "brain", "titel": "Zwei Krankheiten im Blick", "kurz": "Schizophrenie und Alzheimer-Psychose.", "text": "Der Hauptkandidat ML-007C-MA erreichte in der Studie ZEPHYR bei Schizophrenie im Juli 2026 den primären Endpunkt. Es folgen ZEPHYR-2 (Phase 3) und VISTA bei Alzheimer-Psychose." },
-    { "icon": "flask", "titel": "Breitere Pipeline", "kurz": "Auch Autismus und Parkinson.", "text": "Neben dem Hauptkandidaten forscht MapLight an Mitteln gegen Autismus, Parkinson sowie Hyperaktivität und Impulsivität." }
+    { "icon": "flask", "titel": "Breitere Pipeline", "kurz": "Mehrere Programme neben dem Hauptkandidaten.", "text": "Neben ML-007C-MA forscht MapLight an Autismus, Parkinson und Hyperaktivität. Die Autismus-Studie IRIS verfehlte im Juni 2026 ihren primären Endpunkt." }
   ],
   "risiken": [
     { "icon": "flask", "titel": "Studien können scheitern", "kurz": "Noch keine Zulassung.", "text": "Die Ergebnisse von ZEPHYR-2 und VISTA werden erst 2027 oder 2028 erwartet. Zeigen sie keine Wirkung, fehlt der Kern des Geschäfts." },
@@ -27,11 +27,44 @@
     "richtig": 0,
     "text": "MapLight ging im Oktober 2025 an die Nasdaq, unter dem Kürzel MPLT."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "wallet", "titel": "Wer zahlt", "text": "Noch kein Kunde: Geld von Aktionären trägt die Kosten (463,4 Mio. $ Ende September 2026)." },
+      { "icon": "flask", "titel": "Wofür", "text": "Für Studien mit Hirnmedikamenten, vor allem ML-007C-MA gegen Schizophrenie und Alzheimer-Psychose." },
+      { "icon": "dollar", "titel": "Wie das Geld fließt", "text": "Es fließt in die Forschung (151,3 Mio. $ in neun Monaten 2026). Erlöse gibt es erst nach Zulassung." }
+    ],
+    "beleg": [5, 0]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Ohne zugelassenes Medikament und ohne Umsatz hat MapLight keinen Schutz vor Rivalen: Cobenfy von Bristol-Myers Squibb, gleiches Wirkprinzip, ist schon zugelassen.",
+    "vergleich": [
+      { "name": "Bristol-Myers Squibb", "text": "Hat mit Cobenfy ein zugelassenes Mittel gegen Schizophrenie mit M1/M4-Wirkprinzip (laut MapLight)." },
+      { "name": "AbbVie", "text": "Entwickelt laut MapLight-Quartalsbericht den Wirkstoff Emraclidine." },
+      { "name": "Neurocrine Biosciences", "text": "Entwickelt laut MapLight-Quartalsbericht mehrere Wirkstoffe, darunter Direclidine." }
+    ],
+    "worauf": [
+      { "icon": "flask", "titel": "Studienphase", "text": "ML-007C-MA erreichte in Phase 2 (ZEPHYR, Juli 2026) das Ziel. Vor der nächsten Studie kommt das FDA-Gespräch." },
+      { "icon": "cal", "titel": "Nächster Termin", "text": "Die Phase-2-Studie VISTA bei Alzheimer-Psychose soll Ergebnisse im zweiten Halbjahr 2027 liefern." },
+      { "icon": "wallet", "titel": "Wie lange das Geld reicht", "text": "Die 463,4 Mio. $ reichen laut Quartalsbericht bis 2028; danach braucht MapLight frisches Geld." }
+    ],
+    "beleg": [5, 6, 4]
+  },
+  "zuletzt": [
+    { "datum": "2026-08-13", "art": "sonstiges", "text": "MapLight vereinbart eine Privatplatzierung von Aktien über rund 150 Mio. $ zu 11,38 $ je Aktie.", "beleg": [8] },
+    { "datum": "2026-07-27", "art": "sonstiges", "text": "Phase-2-Studie ZEPHYR zu ML-007C-MA bei Schizophrenie erreicht den primären Endpunkt; eine weitere zulassungsrelevante Studie ist geplant.", "beleg": [6] },
+    { "datum": "2026-06-22", "art": "sonstiges", "text": "Phase-2-Studie IRIS zu ML-004 bei Autismus verfehlt den primären Endpunkt.", "beleg": [7] }
+  ],
   "belege": [
     { "titel": "MapLight: Ergebnisse drittes Quartal 2026 (8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1770069/000119312526462061/mplt-ex99_1.htm", "abgerufen": "2026-12-09" },
     { "titel": "MapLight: Verkaufsprogramm für Aktien bis 100 Mio. $ (8-K, 16.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1770069/000119312526462385/d491937d8k.htm", "abgerufen": "2026-12-09" },
     { "titel": "BioPharma Dive: MapLight IPO, CNS, Schizophrenie und Alzheimer-Psychose", "url": "https://www.biopharmadive.com/news/maplight-ipo-cns-schizophrenia-alzheimers-psychosis/760734/", "abgerufen": "2026-12-06" },
     { "titel": "Fierce Biotech: MapLight goes public via $250M IPO to fund Cobenfy competitor", "url": "https://www.fiercebiotech.com/biotech/maplight-goes-public-250m-ipo-fund-cobenfy-competitor", "abgerufen": "2026-12-06" },
-    { "titel": "Renaissance Capital: MapLight Therapeutics prices IPO at $17", "url": "https://www.renaissancecapital.com/IPO-Center/News/114491/cns-disorder-biotech-maplight-therapeutics-prices-ipo-at-17-as-expected", "abgerufen": "2026-12-06" }
+    { "titel": "Renaissance Capital: MapLight Therapeutics prices IPO at $17", "url": "https://www.renaissancecapital.com/IPO-Center/News/114491/cns-disorder-biotech-maplight-therapeutics-prices-ipo-at-17-as-expected", "abgerufen": "2026-12-06" },
+    { "titel": "MapLight: Quartalsbericht Form 10-Q zum 30.09.2026", "url": "https://www.sec.gov/Archives/edgar/data/1770069/000119312526462097/mplt-20260930.htm", "abgerufen": "2026-12-17" },
+    { "titel": "MapLight: Studienergebnis ZEPHYR (8-K, Pressemitteilung 27.07.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1770069/000119312526316820/d139086dex992.htm", "abgerufen": "2026-12-17" },
+    { "titel": "MapLight: Studienergebnis IRIS (8-K, Pressemitteilung 22.06.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1770069/000119312526276691/d31456dex992.htm", "abgerufen": "2026-12-17" },
+    { "titel": "MapLight: Form 8-K vom 13.08.2026 (Privatplatzierung)", "url": "https://www.sec.gov/Archives/edgar/data/1770069/000119312526349490/d48818d8k.htm", "abgerufen": "2026-12-17" }
   ]
 }

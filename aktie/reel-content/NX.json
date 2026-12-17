@@ -1,44 +1,167 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "NX",
-  "stand": "2026-12-09",
-  "datenstand": "2026-07-31",
+  "stand": "2026-12-17",
+  "datenstand": "2026-10-31",
   "hook": "Der Zulieferer, der *in Fenstern* steckt: Profile, Dichtungen, Beschläge.",
   "satz": "Quanex liefert Bauteile für Fenster und Türen an deren Hersteller: Beschläge, Kunststoffprofile, Dichtungen, Abstandhalter und Holzteile.",
   "karte": "Zulieferer für Fenster und Türen",
   "bausteine": [
-    { "icon": "key", "name": "Beschläge" },
-    { "icon": "home", "name": "Profile" },
-    { "icon": "gear", "name": "Sonderteile" }
+    {
+      "icon": "key",
+      "name": "Beschläge"
+    },
+    {
+      "icon": "home",
+      "name": "Profile"
+    },
+    {
+      "icon": "gear",
+      "name": "Sonderteile"
+    }
   ],
-  "segmente": {
-    "gj": 2025,
-    "einheit": "Mio. $",
-    "items": [
-      { "name": "Hardware Solutions", "icon": "key", "umsatz": 841.7, "gewinn": -144.6, "text": "Beschläge und Fliegengitter für Fenster und Türen. 841,7 Mio. $ Umsatz, operativ minus 144,6 Mio. $ nach Abschreibung." },
-      { "name": "Extruded Solutions", "icon": "home", "umsatz": 646.6, "gewinn": 38.6, "text": "Fensterprofile, Dichtungen und Abstandhalter. 646,6 Mio. $ Umsatz, 38,6 Mio. $ operativer Gewinn." },
-      { "name": "Custom Solutions", "icon": "gear", "umsatz": 388.2, "gewinn": -64.0, "text": "Holzteile, Zugangs- und Mischlösungen. 388,2 Mio. $ Umsatz, operativ minus 64,0 Mio. $ nach Abschreibung." }
-    ]
-  },
   "staerken": [
-    { "icon": "up", "titel": "Größer durch Zukauf", "kurz": "Umsatz plus 43,8 %.", "text": "Durch die Übernahme vom August 2024 stieg der Umsatz im Geschäftsjahr 2025 auf 1,84 Mrd. $. Quanex deckt jetzt mehr Bauteile eines Fensters ab." },
-    { "icon": "chart", "titel": "Operativ Geld verdient", "kurz": "Bereinigtes EBITDA 242,9 Mio. $.", "text": "Ohne Sondereffekte wie die Abschreibung erzielte Quanex 2025 ein bereinigtes EBITDA von 242,9 Mio. $." },
-    { "icon": "box", "titel": "Breites Sortiment", "kurz": "Viele Teile aus einer Hand.", "text": "Beschläge, Profile, Dichtungen und Abstandhalter kommen von einem Lieferanten. Das erleichtert Fensterbauern den Einkauf." }
+    {
+      "icon": "up",
+      "titel": "Größer durch Zukauf",
+      "kurz": "Umsatz 2026: 1,89 Mrd. $.",
+      "text": "Seit der Übernahme von Tyman im August 2024 liefert Quanex mehr Bauteile eines Fensters. Im Geschäftsjahr 2026 (bis Oktober) stieg der Umsatz um 2,6 % auf 1,89 Mrd. $."
+    },
+    {
+      "icon": "chart",
+      "titel": "Wieder im Gewinn",
+      "kurz": "Nettogewinn 49,4 Mio. $.",
+      "text": "Im Geschäftsjahr 2026 verdiente Quanex unter dem Strich 49,4 Mio. $, nach einem Verlust von 250,8 Mio. $ im Jahr davor. Das bereinigte EBITDA lag bei 216,3 Mio. $."
+    },
+    {
+      "icon": "box",
+      "titel": "Breites Sortiment",
+      "kurz": "Viele Teile aus einer Hand.",
+      "text": "Beschläge, Profile, Dichtungen, Abstandhalter und Holzteile kommen von einem Lieferanten; der Vertrieb bietet Fensterherstellern die ganze Palette an."
+    }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Hohe Abschreibung", "kurz": "Nettoverlust 250,8 Mio. $.", "text": "Quanex schrieb 2025 Firmenwert über 302,3 Mio. $ ab. Unter dem Strich stand deshalb ein Verlust von 250,8 Mio. $." },
-    { "icon": "home", "titel": "Abhängig vom Bau", "kurz": "Weniger Bauten, weniger Teile.", "text": "Im dritten Quartal (bis 31. Juli 2026) stieg der Umsatz nur um 1,3 % auf 501,8 Mio. $, bei Hardware sank er um 2,7 %. Die Nachfrage folgt Neubau und Renovierung." },
-    { "icon": "globe", "titel": "Zölle und Währungen", "kurz": "Kosten und Kurse schwanken.", "text": "Ein Teil des Umsatzplus bei Hardware kam aus Wechselkursen und weitergegebenen Zöllen. Beides kann sich auch gegen Quanex drehen." }
+    {
+      "icon": "bank",
+      "titel": "Hohe Schulden",
+      "kurz": "Schulden 644,3 Mio. $.",
+      "text": "Ende Oktober 2026 hatte Quanex Schulden von 644,3 Mio. $, das 2,6-Fache des bereinigten EBITDA nach Abzug der Kasse. 2026 zahlte Quanex 49 Mio. $ zurück."
+    },
+    {
+      "icon": "home",
+      "titel": "Abhängig vom Bau",
+      "kurz": "Weniger Bauten, weniger Teile.",
+      "text": "Im Geschäftsjahr 2026 stieg der Umsatz um 2,6 %, vor allem durch höhere Preise und Wechselkurse; die Absatzmenge sank. Die Nachfrage folgt Neubau und Renovierung."
+    },
+    {
+      "icon": "globe",
+      "titel": "Kosten und Währungen",
+      "kurz": "Energie, Fracht und Kurse schwanken.",
+      "text": "Energie- und Frachtkosten stiegen weiter und drückten im vierten Quartal die Marge. Bei Extruded Solutions kamen 2026 allein 8,1 Mio. $ Umsatz aus Wechselkursen."
+    }
   ],
   "quiz": {
-    "frage": "Warum machte Quanex 2025 unter dem Strich Verlust?",
-    "optionen": ["Brand in einem Werk", "Firmenwert-Abschreibung", "Hohe Strafzahlung"],
+    "frage": "Welche Sparte verdiente 2026 operativ am meisten?",
+    "optionen": [
+      "Hardware Solutions",
+      "Extruded Solutions",
+      "Custom Solutions"
+    ],
     "richtig": 1,
-    "text": "Eine nicht zahlungswirksame Abschreibung auf Firmenwert über 302,3 Mio. $ führte zum Verlust."
+    "text": "Extruded Solutions kam auf 93,9 Mio. $ operativen Gewinn, mehr als Hardware (16,4) und Custom (16,5) zusammen."
   },
   "belege": [
-    { "titel": "Quanex Building Products: Viertes Quartal und Gesamtjahr 2025 (Mitteilung, SEC Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1423221/000117184325007891/exh_991.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Quanex Building Products Announces Fourth Quarter and Full Year 2025 Results (Investor Relations)", "url": "https://quanex.gcs-web.com/node/23626", "abgerufen": "2026-12-06" },
-    { "titel": "Quanex Building Products: Drittes Quartal 2026 (Mitteilung, SEC Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1423221/000117184326005882/exh_991.htm", "abgerufen": "2026-12-09" }
+    {
+      "titel": "Quanex Building Products: Viertes Quartal und Gesamtjahr 2025 (Mitteilung, SEC Form 8-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1423221/000117184325007891/exh_991.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Quanex Building Products Announces Fourth Quarter and Full Year 2025 Results (Investor Relations)",
+      "url": "https://quanex.gcs-web.com/node/23626",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Quanex Building Products: Drittes Quartal 2026 (Mitteilung, SEC Form 8-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1423221/000117184326005882/exh_991.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Quanex Building Products: Viertes Quartal und Gesamtjahr 2026 (Mitteilung, SEC Form 8-K, Anlage 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1423221/000117184326007993/exh_991.htm",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "titel": "Quanex Building Products: Jahresbericht Geschäftsjahr 2026 (Form 10-K, Item 1 Business, Wettbewerb, Kunden)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1423221/000142322126000118/nx-20261031.htm",
+      "abgerufen": "2026-12-17"
+    }
+  ],
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "factory",
+        "titel": "Wer zahlt",
+        "text": "Hersteller von Fenstern und Türen, Systemhäuser und Händler; ein Kunde allein: rund 231,6 Mio. $."
+      },
+      {
+        "icon": "box",
+        "titel": "Wofür",
+        "text": "Bauteile: Beschläge, Fliegengitter, Kunststoffprofile, Dichtungen, Abstandhalter und Holzteile."
+      },
+      {
+        "icon": "truck",
+        "titel": "Wie das Geld fließt",
+        "text": "Verkauf je Lieferung; Preise ändern sich auch über Zuschläge und Rohstoff-Indizes."
+      }
+    ],
+    "beleg": [
+      4,
+      3
+    ]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Laut Bericht entscheiden vor allem Preis, Qualität und Lieferung; Quanex deckt nur einen kleinen Teil des US-Bedarfs. Die Bruttomarge lag 2026 bei 26,6 %.",
+    "worauf": [
+      {
+        "icon": "home",
+        "titel": "Neubau und Renovierung",
+        "text": "2026 sank die Absatzmenge; das Umsatzplus von 2,6 % kam vor allem aus Preisen und Wechselkursen."
+      },
+      {
+        "icon": "bolt",
+        "titel": "Rohstoffe, Energie, Fracht",
+        "text": "Energie und Fracht wurden 2026 teurer; Rohstoffpreise geben Preisklauseln an die meisten Kunden weiter."
+      },
+      {
+        "icon": "bank",
+        "titel": "Schuldenabbau",
+        "text": "Ende Oktober 2026 standen 644,3 Mio. $ Schulden in der Bilanz; 2026 zahlte Quanex 49 Mio. $ zurück."
+      }
+    ],
+    "beleg": [
+      4,
+      3
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-12-10",
+      "art": "ergebnis",
+      "text": "Geschäftsjahr 2026 (bis Oktober): Umsatz 1,89 Mrd. $ nach 1,84 Mrd. $, Gewinn 49,4 Mio. $ nach 250,8 Mio. $ Verlust.",
+      "beleg": [
+        3
+      ]
+    },
+    {
+      "datum": "2026-09-03",
+      "art": "ergebnis",
+      "text": "Drittes Quartal (bis Juli 2026): Umsatz 501,8 Mio. $ nach 495,3 Mio. $ im Vorjahresquartal.",
+      "beleg": [
+        2
+      ]
+    }
   ]
 }

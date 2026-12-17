@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "QTTB",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "53,7 Mio. $ Umsatz, aber *kein Dollar* davon kam als Geld aufs Konto.",
   "satz": "Ein Biotech-Unternehmen aus Massachusetts, das mit dem Antikörper Bempikibart eine Behandlung gegen kreisrunden Haarausfall entwickelt.",
@@ -33,8 +33,37 @@
     "richtig": 0,
     "text": "Bempikibart soll bei schwerer Alopecia areata helfen, einer Autoimmunkrankheit, bei der Haare in runden Stellen ausfallen."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "wallet", "titel": "Wer zahlt", "text": "Geldgeber, keine Kunden: Eine Aktienausgabe im Juli 2026 brachte netto 187,5 Mio. $." },
+      { "icon": "flask", "titel": "Wofür", "text": "Für Studien mit Bempikibart gegen kreisrunden Haarausfall; Phase-3-Studien sind geplant." },
+      { "icon": "down", "titel": "Wie das Geld fließt", "text": "Kein Produktumsatz: Q32 verlor in den ersten neun Monaten 2026 netto 25,5 Mio. $." }
+    ],
+    "beleg": [2, 4, 0]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Q32 hat noch kein zugelassenes Mittel. Bempikibart wird noch in Studien geprüft, und gegen die Krankheit gibt es schon zugelassene JAK-Hemmer.",
+    "worauf": [
+      { "icon": "flask", "titel": "Studienphase", "text": "Das Zulassungsprogramm soll in der ersten Hälfte 2027 starten, nach Gesprächen mit der Behörde." },
+      { "icon": "wallet", "titel": "Geld", "text": "289,6 Mio. $ (30.09.2026) reichen laut Firma bis zu den Hauptergebnissen der Phase 3." },
+      { "icon": "users", "titel": "Wettbewerb", "text": "Laut Jahresbericht haben viele Konkurrenten mehr Mittel und Erfahrung mit zugelassenen Mitteln." }
+    ],
+    "begruendung": "Die Nettomarge 2025 (55 %) war eine reine Buchung aus der Amgen-Vereinbarung ohne Geldfluss; 2026 verliert Q32 Geld, und die Zulassung steht aus.",
+    "beleg": [2, 0, 1]
+  },
+  "zuletzt": [
+    { "datum": "2026-09-14", "art": "chefwechsel", "text": "Q32 holt José Trevejo als Chief Medical Officer und Ellie Hershberger als Chief Development Officer.", "beleg": [5] },
+    { "datum": "2026-07-14", "art": "sonstiges", "text": "Q32 gibt Aktien und Optionsscheine aus (Preis 18,25 $ je Aktie); netto 187,5 Mio. $ flossen im Juli zu.", "beleg": [4, 2] },
+    { "datum": "2026-07-13", "art": "sonstiges", "text": "Studie SIGNAL-AA, Teil B: Nach 36 Wochen sank der Haarausfall-Wert (SALT) bei 33 Patienten im Mittel um 35,3 %.", "beleg": [3] }
+  ],
   "belege": [
     { "titel": "Q32 Bio: Jahresbericht 2025 (Form 10-K, Bempikibart, Amgen-Vereinbarung, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1661998/000119312526099339/qttb-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Q32 Bio: Ergebnisse drittes Quartal 2026 und Studienupdate (Pressemitteilung, Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1661998/000119312526446183/qttb-ex99_1.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Q32 Bio: Ergebnisse drittes Quartal 2026 und Studienupdate (Pressemitteilung, Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1661998/000119312526446183/qttb-ex99_1.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Q32 Bio: Quartalsbericht Form 10-Q zum 30.09.2026", "url": "https://www.sec.gov/Archives/edgar/data/1661998/000119312526446206/qttb-20260930.htm", "abgerufen": "2026-12-17" },
+    { "titel": "Q32 Bio: Studienergebnisse SIGNAL-AA Teil B (Form 8-K, 13.07.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1661998/000119312526301464/d142528d8k.htm", "abgerufen": "2026-12-17" },
+    { "titel": "Q32 Bio: Aktienausgabe (Form 8-K, Item 1.01, 15.07.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1661998/000119312526304964/d150730d8k.htm", "abgerufen": "2026-12-17" },
+    { "titel": "Q32 Bio: Neue Chief Medical Officer und Chief Development Officer (Form 8-K, 14.09.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1661998/000119312526389836/d158730d8k.htm", "abgerufen": "2026-12-17" }
   ]
 }

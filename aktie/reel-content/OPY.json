@@ -1,34 +1,91 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "OPY",
-  "stand": "2026-12-10",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Ein Wertpapierhaus, dessen Wurzeln bis ins Jahr *1881* zurückreichen.",
   "satz": "Ein New Yorker Wertpapierhaus mit Vermögensberatung für wohlhabende Kunden und Investmentbanking für mittelgroße Unternehmen.",
   "karte": "Vermögensberater und Investmentbank",
   "bausteine": [
-    { "icon": "users", "name": "Beratung" },
-    { "icon": "bank", "name": "Investmentbank" },
-    { "icon": "chart", "name": "Handel" }
+    {
+      "icon": "users",
+      "name": "Beratung"
+    },
+    {
+      "icon": "bank",
+      "name": "Investmentbank"
+    },
+    {
+      "icon": "chart",
+      "name": "Handel"
+    }
   ],
   "segmente": {
     "gj": 2025,
     "einheit": "Mio. $",
     "items": [
-      { "name": "Wealth Management", "icon": "users", "umsatz": 1035.4, "gewinn": 292.1, "text": "Berater betreuen Privatkunden und Familien. 1.035,4 Mio. $ Umsatz, 292,1 Mio. $ Gewinn vor Steuern." },
-      { "name": "Capital Markets", "icon": "bank", "umsatz": 591.3, "gewinn": 56.2, "text": "Börsengänge, Firmenübernahmen, Handel und Research. 591,3 Mio. $ Umsatz, 56,2 Mio. $ Gewinn vor Steuern." },
-      { "name": "Konzern/Sonstiges", "icon": "dots", "umsatz": 11.4, "gewinn": -137.0, "text": "Zentrale Kosten, die keiner Sparte zugeordnet werden. 11,4 Mio. $ Umsatz, 137,0 Mio. $ Verlust vor Steuern." }
+      {
+        "name": "Wealth Management",
+        "icon": "users",
+        "umsatz": 1035.4,
+        "gewinn": 292.1,
+        "text": "Berater betreuen Privatkunden und Familien. 1.035,4 Mio. $ Umsatz, 292,1 Mio. $ Gewinn vor Steuern."
+      },
+      {
+        "name": "Capital Markets",
+        "icon": "bank",
+        "umsatz": 591.3,
+        "gewinn": 56.2,
+        "text": "Börsengänge, Firmenübernahmen, Handel und Research. 591,3 Mio. $ Umsatz, 56,2 Mio. $ Gewinn vor Steuern."
+      },
+      {
+        "name": "Konzern/Sonstiges",
+        "icon": "dots",
+        "umsatz": 11.4,
+        "gewinn": -137.0,
+        "text": "Zentrale Kosten, die keiner Sparte zugeordnet werden. 11,4 Mio. $ Umsatz, 137,0 Mio. $ Verlust vor Steuern."
+      }
     ]
   },
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Beratungsgebühren", "icon": "wallet", "anteil": 34, "text": "Kunden zahlen laufende Gebühren für die Verwaltung ihres Vermögens." },
-      { "name": "Provisionen", "icon": "chart", "anteil": 26, "text": "Gebühren für Kauf- und Verkaufsaufträge von Privat- und Großkunden." },
-      { "name": "Investmentbanking", "icon": "bank", "anteil": 16, "text": "Honorare für Börsengänge, Anleihen und Beratung bei Firmenkäufen." },
-      { "name": "Zinsen", "icon": "pct", "anteil": 9, "text": "Zinsen etwa aus Wertpapierkrediten an Kunden." },
-      { "name": "Einlagen-Sweep", "icon": "coin", "anteil": 7, "text": "Vergütung von Partnerbanken für geparktes Kundengeld." },
-      { "name": "Sonstiges", "icon": "dots", "anteil": 7, "text": "Eigenhandel, Fonds- und Versicherungsvertrieb und Übriges." }
+      {
+        "name": "Beratungsgebühren",
+        "icon": "wallet",
+        "anteil": 34,
+        "text": "Kunden zahlen laufende Gebühren für die Verwaltung ihres Vermögens."
+      },
+      {
+        "name": "Provisionen",
+        "icon": "chart",
+        "anteil": 26,
+        "text": "Gebühren für Kauf- und Verkaufsaufträge von Privat- und Großkunden."
+      },
+      {
+        "name": "Investmentbanking",
+        "icon": "bank",
+        "anteil": 16,
+        "text": "Honorare für Börsengänge, Anleihen und Beratung bei Firmenkäufen."
+      },
+      {
+        "name": "Zinsen",
+        "icon": "pct",
+        "anteil": 9,
+        "text": "Zinsen etwa aus Wertpapierkrediten an Kunden."
+      },
+      {
+        "name": "Einlagen-Sweep",
+        "icon": "coin",
+        "anteil": 7,
+        "text": "Vergütung von Partnerbanken für geparktes Kundengeld."
+      },
+      {
+        "name": "Sonstiges",
+        "icon": "dots",
+        "anteil": 7,
+        "text": "Eigenhandel, Fonds- und Versicherungsvertrieb und Übriges."
+      }
     ]
   },
   "schaetzfrage": {
@@ -38,24 +95,146 @@
     "text": "924 von 2.947 Beschäftigten waren Ende 2025 Finanzberater, verteilt auf 88 Niederlassungen in den USA."
   },
   "staerken": [
-    { "icon": "users", "titel": "Großes Beraternetz", "kurz": "924 Berater in 88 Büros.", "text": "Die Berater betreuen wohlhabende Privatkunden, Familien und Unternehmer in den ganzen USA und bringen die Vermögen ins Haus." },
-    { "icon": "loop", "titel": "Laufende Gebühren", "kurz": "Ein Drittel kommt aus Beratung.", "text": "555,4 Mio. $ Beratungsgebühren fielen 2025 an. Sie hängen vom verwalteten Vermögen ab und kommen Jahr für Jahr wieder." },
-    { "icon": "up", "titel": "Investmentbank im Aufwind", "kurz": "Sparte wuchs 2025 um 32 %.", "text": "Capital Markets steigerte den Umsatz 2025 um 32,1 % auf 591,3 Mio. $, getragen von mehr Emissionen und Firmenübernahmen." }
+    {
+      "icon": "users",
+      "titel": "Großes Beraternetz",
+      "kurz": "924 Berater in 88 Büros.",
+      "text": "Die Berater betreuen wohlhabende Privatkunden, Familien und Unternehmer in den ganzen USA und bringen die Vermögen ins Haus."
+    },
+    {
+      "icon": "loop",
+      "titel": "Laufende Gebühren",
+      "kurz": "Ein Drittel kommt aus Beratung.",
+      "text": "555,4 Mio. $ Beratungsgebühren fielen 2025 an. Sie hängen vom verwalteten Vermögen ab und kommen Jahr für Jahr wieder."
+    },
+    {
+      "icon": "up",
+      "titel": "Investmentbank im Aufwind",
+      "kurz": "Sparte wuchs 2025 um 32 %.",
+      "text": "Capital Markets steigerte den Umsatz 2025 um 32,1 % auf 591,3 Mio. $, getragen von mehr Emissionen und Firmenübernahmen."
+    }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Abhängig von den Börsen", "kurz": "Schwache Märkte, weniger Umsatz.", "text": "Fallen die Kurse, sinken Vermögen, Gebühren und Aufträge. Im dritten Quartal 2026 sank der Umsatz von Capital Markets um 29,7 % auf 114,0 Mio. $." },
-    { "icon": "pct", "titel": "Zinsen und Einlagen", "kurz": "Sweep-Erträge sind gesunken.", "text": "2025 brachte das geparkte Kundengeld wegen geringerer Bestände weniger ein. Sinkende Zinsen drücken diese Einnahmen zusätzlich." },
-    { "icon": "scale", "titel": "Strenge Regeln", "kurz": "Aufsicht und Kundenklagen.", "text": "Als Broker unterliegt Oppenheimer der SEC und weiteren Aufsehern. Neue Regeln, Bußgelder oder Schiedsverfahren mit Kunden können Geld kosten." }
+    {
+      "icon": "down",
+      "titel": "Abhängig von den Börsen",
+      "kurz": "Schwache Märkte, weniger Umsatz.",
+      "text": "Fallen die Kurse, sinken Vermögen, Gebühren und Aufträge. Im dritten Quartal 2026 sank der Umsatz von Capital Markets um 29,7 % auf 114,0 Mio. $."
+    },
+    {
+      "icon": "pct",
+      "titel": "Zinsen und Einlagen",
+      "kurz": "Sweep-Erträge sind gesunken.",
+      "text": "2025 brachte das geparkte Kundengeld wegen geringerer Bestände weniger ein. Sinkende Zinsen drücken diese Einnahmen zusätzlich."
+    },
+    {
+      "icon": "scale",
+      "titel": "Strenge Regeln",
+      "kurz": "Aufsicht und Kundenklagen.",
+      "text": "Als Broker unterliegt Oppenheimer der SEC und weiteren Aufsehern. Neue Regeln, Bußgelder oder Schiedsverfahren mit Kunden können Geld kosten."
+    }
   ],
   "quiz": {
     "frage": "Welche Sparte bringt Oppenheimer den meisten Umsatz?",
-    "optionen": ["Capital Markets", "Wealth Management", "Konzern/Sonstiges"],
+    "optionen": [
+      "Capital Markets",
+      "Wealth Management",
+      "Konzern/Sonstiges"
+    ],
     "richtig": 1,
     "text": "Wealth Management brachte 2025 rund 63 % des Umsatzes und den größten Teil des Gewinns."
   },
   "belege": [
-    { "titel": "Oppenheimer Holdings: Jahresbericht 2025 (Form 10-K, Sparten und Umsatzaufteilung)", "url": "https://www.sec.gov/Archives/edgar/data/791963/000162828026012313/opy-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Oppenheimer Holdings: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/791963/000162828026004298/ex991-20258xkq4pressrelease.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Oppenheimer Holdings: Ergebnisse drittes Quartal 2026 (SEC Form 8-K, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/791963/000162828026068451/ex991-20268xkq3pressrelease.htm", "abgerufen": "2026-12-10" }
+    {
+      "titel": "Oppenheimer Holdings: Jahresbericht 2025 (Form 10-K, Sparten und Umsatzaufteilung)",
+      "url": "https://www.sec.gov/Archives/edgar/data/791963/000162828026012313/opy-20251231.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Oppenheimer Holdings: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)",
+      "url": "https://www.sec.gov/Archives/edgar/data/791963/000162828026004298/ex991-20258xkq4pressrelease.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Oppenheimer Holdings: Ergebnisse drittes Quartal 2026 (SEC Form 8-K, Exhibit 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/791963/000162828026068451/ex991-20268xkq3pressrelease.htm",
+      "abgerufen": "2026-12-10"
+    },
+    {
+      "titel": "Oppenheimer Holdings: Mietvertrag New York (Form 8-K, Item 1.01, 09.11.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/791963/000162828026071942/opy-20261105.htm",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "titel": "Oppenheimer Holdings: Quartalsbericht bis 30.09.2026 (Form 10-Q)",
+      "url": "https://www.sec.gov/Archives/edgar/data/791963/000162828026068450/opy-20260930.htm",
+      "abgerufen": "2026-12-17"
+    }
+  ],
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "users",
+        "titel": "Wer zahlt",
+        "text": "Wohlhabende Privatkunden und Familien; dazu mittelgroße Firmen als Kunden der Investmentbank."
+      },
+      {
+        "icon": "chart",
+        "titel": "Wofür",
+        "text": "Vermögensberatung, Wertpapieraufträge, Börsengänge, Anleihen und Beratung bei Firmenübernahmen."
+      },
+      {
+        "icon": "wallet",
+        "titel": "Wie das Geld fließt",
+        "text": "Laufende Gebühr aufs Vermögen (55,2 Mrd. $ in Gebührenmodellen), Provision je Auftrag, Honorar."
+      }
+    ],
+    "beleg": [
+      0
+    ]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Der Bericht nennt Qualität der Mitarbeiter und Preise als Wettbewerbsfaktoren; viele Rivalen sind größer. Vermögen in Gebührenmodellen: 55,2 Mrd. $ (Ende 2025).",
+    "worauf": [
+      {
+        "icon": "users",
+        "titel": "Berater und Banker",
+        "text": "Laut 10-K hängt der Wettbewerb an guten Mitarbeitern: 924 Berater in 88 Büros betreuen die Kunden."
+      },
+      {
+        "icon": "chart",
+        "titel": "Börsenlage",
+        "text": "Gebühren folgen den Vermögen; Umsatz Capital Markets im 3. Quartal 2026: 114,0 Mio. $, minus 29,7 %."
+      },
+      {
+        "icon": "scale",
+        "titel": "Größere Konkurrenz",
+        "text": "Viele Wettbewerber haben laut 10-K deutlich mehr Mittel und ein breiteres Angebot."
+      }
+    ],
+    "beleg": [
+      0,
+      2
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-10-30",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Umsatz 382,0 Mio. $ nach 424,4 Mio. $ im Vorjahresquartal; Nettogewinn 5,5 Mio. $ (Vorjahr 21,7).",
+      "beleg": [
+        2
+      ]
+    },
+    {
+      "datum": "2026-11-05",
+      "art": "sonstiges",
+      "text": "Mietvertrag über rund 221.000 Quadratfuß am 32 Old Slip, New York, für die künftigen Hauptbüros; Laufzeit rund 15,5 Jahre.",
+      "beleg": [
+        3
+      ]
+    }
   ]
 }

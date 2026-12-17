@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "NWPX",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Die Firma hinter den *Rohren*, durch die ganze Städte trinken.",
   "satz": "NWPX Infrastructure, früher Northwest Pipe, baut große Stahlrohre für Trinkwasserleitungen sowie Betonteile für Regen- und Abwasserkanäle.",
@@ -26,7 +26,7 @@
     "text": "350,9 von 526,0 Mio. $ Umsatz kamen 2025 aus der Sparte Water Transmission Systems."
   },
   "staerken": [
-    { "icon": "star", "titel": "Größter Anbieter", "kurz": "Nr. 1 bei Wasser-Fernleitungen.", "text": "Laut Jahresbericht ist NWPX der größte Hersteller technisch geplanter Wasser-Fernleitungen in Nordamerika." },
+    { "icon": "star", "titel": "Größter Hersteller", "kurz": "Größe, aber kein Preisvorteil.", "text": "Laut Jahresbericht ist NWPX der größte Hersteller technisch geplanter Wasser-Fernleitungen in Nordamerika. Den Zuschlag erhält meist das günstigste Gebot." },
     { "icon": "clock", "titel": "Volle Auftragsbücher", "kurz": "435 Mio. $ inklusive bestätigter Aufträge.", "text": "Ende September 2026 lag der Auftragsbestand der Wasserleitungen (WTS) inklusive bestätigter Aufträge bei 435 Mio. $, ein Jahr zuvor bei 301 Mio. $." },
     { "icon": "factory", "titel": "Viele Werke", "kurz": "13 Werke, zwei Zukäufe 2026.", "text": "Kurze Wege sind bei schweren Rohren wichtig. Laut Jahresbericht 13 Werke; 2026 kamen Boughton in Colorado und am 2. September Serpentix (Förderanlagen) dazu." }
   ],
@@ -41,9 +41,34 @@
     "richtig": 1,
     "text": "Die Rohre dienen vor allem Trinkwassersystemen, dazu Wasserkraft und Abwasser."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Bauunternehmen für Wasserbehörden und Kommunen; kein WTS-Kunde brachte 2025 über 10 % des Umsatzes."},
+      {"icon": "drop", "titel": "Wofür", "text": "Große Stahlrohre für Trinkwasser nach Maß, dazu Betonrohre und Schächte für Regen- und Abwasser."},
+      {"icon": "wallet", "titel": "Wie das Geld fließt", "text": "Stahlrohre über die Bauzeit nach Kostenstand verbucht, Betonteile bei Versand."}
+    ],
+    "beleg": [0]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Wasserrohr-Projekte gehen meist an den günstigsten Bieter, einen festen Schutz nennt der Bericht nicht; die Bruttomarge lag 2025 bei 19,7 %.",
+    "worauf": [
+      {"icon": "bank", "titel": "Haushalte von Wasserbehörden", "text": "Aufträge hängen an Budgets von Kommunen und Behörden; Projekte können sich verschieben."},
+      {"icon": "factory", "titel": "Stahlpreis", "text": "Stahl ist der Hauptrohstoff der Wasserrohre; der Bericht nennt Preise als stark schwankend."},
+      {"icon": "cal", "titel": "Auftragsbestand", "text": "Bestand Ende September 2026: WTS 264, Precast 8 Mio. $; 47 % davon fallen 2027 an."}
+    ],
+    "begruendung": "Der Bericht: Wasserrohr-Projekte sind meist öffentlich ausgeschrieben, den Zuschlag erhält das günstigste Gebot; Preiswettbewerb ist hart; Nettomarge 2025 nur 6,7 %.",
+    "beleg": [0, 3]
+  },
+  "zuletzt": [
+    {"datum": "2026-09-02", "art": "uebernahme", "text": "NWPX übernimmt Serpentix Conveyor (Förderanlagen für Kläranlagen) für rund 51,5 Mio. $.", "beleg": [3]},
+    {"datum": "2026-10-28", "art": "ergebnis", "text": "Drittes Quartal 2026: Rekordumsatz 179,4 Mio. $ nach 151,1 Mio. $, Nettogewinn 18,2 Mio. $.", "beleg": [2]}
+  ],
   "belege": [
     { "titel": "NWPX Infrastructure: Jahresbericht 2025 (Form 10-K, Sparten, Auftragsbestand)", "url": "https://www.sec.gov/Archives/edgar/data/1001385/000143774926005861/nwpx20251231_10k.htm", "abgerufen": "2026-12-06" },
     { "titel": "SEC EDGAR: Einreichung Form 10-K 2025 von NWPX Infrastructure", "url": "https://www.sec.gov/Archives/edgar/data/1001385/000143774926005861/0001437749-26-005861-index.htm", "abgerufen": "2026-12-06" },
-    { "titel": "NWPX Infrastructure: Ergebnisse drittes Quartal 2026 (SEC 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1001385/000143774926033798/ex_996700.htm", "abgerufen": "2026-12-09" }
+    { "titel": "NWPX Infrastructure: Ergebnisse drittes Quartal 2026 (SEC 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1001385/000143774926033798/ex_996700.htm", "abgerufen": "2026-12-09" },
+    {"titel": "NWPX Infrastructure: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1001385/000143774926033927/nwpx20260930_10q.htm", "abgerufen": "2026-12-17"}
   ]
 }

@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "CAPL",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Beliefert rund 1.600 Tankstellen – ohne einen eigenen *Angestellten*.",
   "satz": "Beliefert Tankstellen in 34 US-Bundesstaaten mit Markensprit von Exxon, BP oder Shell, vermietet Standorte und betreibt eigene Shops.",
@@ -50,10 +50,37 @@
     "richtig": 1,
     "text": "Der Einzelhandel brachte 2025 97,5 Mio. $, der Großhandel 73,5 Mio. $ operativen Gewinn."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Tankstellen-Betreiber, die Sprit bestellen, und Autofahrer an den eigenen Tankstellen."},
+      {"icon": "drop", "titel": "Wofür", "text": "Markensprit (Exxon, BP, Shell u. a.), Shop-Waren und vermietete Tankstellen-Grundstücke."},
+      {"icon": "loop", "titel": "Wie das Geld fließt", "text": "Je Gallone bei Lieferung (Zahlung meist binnen 10 Tagen); Verträge 3 bis 20 Jahre; dazu Miete."}
+    ],
+    "beleg": [1, 4]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Preis, Zuverlässigkeit und Service entscheiden laut Bericht im Sprit-Großhandel; CrossAmerica verdiente 2025 bei 3,66 Mrd. $ Umsatz nur 41,8 Mio. $.",
+    "worauf": [
+      {"icon": "drop", "titel": "Menge und Aufschlag je Gallone", "text": "Die Menge sank im Quartal bis Sept. 2026 um 9 %; für gut die Hälfte der Gallonen gilt ein fester Aufschlag."},
+      {"icon": "clock", "titel": "Laufzeit der Verträge", "text": "Lieferverträge mit unabhängigen Händlern liefen Ende 2025 im Schnitt noch 5,8 Jahre, Mietverträge 2,3 Jahre."},
+      {"icon": "bank", "titel": "Kredit", "text": "Kreditlinie 674,5 Mio. $ gezogen (Sept. 2026); Laufzeit seit Juli 2026 bis 2031, Verschuldungsgrenze 5,0."}
+    ],
+    "beleg": [1, 4, 5]
+  },
+  "zuletzt": [
+    {"datum": "2026-07-15", "art": "sonstiges", "text": "CrossAmerica verlängert den Kreditvertrag: Laufzeit bis Juli 2031 statt März 2028; Verschuldungsgrenze bis September 2027 höchstens 5,0.", "beleg": [5]},
+    {"datum": "2026-07-20", "art": "chefwechsel", "text": "Jonathan Benfield wird fest zum Finanzchef ernannt; seit März 2026 war er kommissarisch im Amt.", "beleg": [6]},
+    {"datum": "2026-11-04", "art": "ergebnis", "text": "Drittes Quartal 2026: Nettogewinn 8,8 Mio. $ (Vorjahr 13,6 Mio. $) bei 9 % weniger verkauften Gallonen.", "beleg": [3, 4]}
+  ],
   "belege": [
     { "titel": "CrossAmerica Partners: Ergebnisse viertes Quartal und Gesamtjahr 2025 (SEC, Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1538849/000119312526071725/capl-ex99_1.htm", "abgerufen": "2026-12-06" },
     { "titel": "CrossAmerica Partners: Jahresbericht 2025 (SEC, Form 10-K, Segmente, Standorte, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1538849/000119312526071870/capl-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "NACS: CrossAmerica Partners Reports Improved Retail Segment Sales", "url": "https://www.convenience.org/stay-current/news/2026/february/26/1-crossamerica-partners-reports_finance", "abgerufen": "2026-12-06" },
-    { "titel": "CrossAmerica Partners: Ergebnisse drittes Quartal 2026 (SEC, Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1538849/000119312526447495/capl-ex99_1.htm", "abgerufen": "2026-12-09" }
+    { "titel": "CrossAmerica Partners: Ergebnisse drittes Quartal 2026 (SEC, Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1538849/000119312526447495/capl-ex99_1.htm", "abgerufen": "2026-12-09" },
+    {"titel": "CrossAmerica Partners: Quartalsbericht bis 30.09.2026 (SEC, Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/1538849/000119312526447490/capl-20260930.htm", "abgerufen": "2026-12-17"},
+    {"titel": "CrossAmerica Partners: Form 8-K vom 15.07.2026 (Änderung des Kreditvertrags, Item 1.01)", "url": "https://www.sec.gov/Archives/edgar/data/1538849/000119312526306100/capl-20260715.htm", "abgerufen": "2026-12-17"},
+    {"titel": "CrossAmerica Partners: Form 8-K vom 21.07.2026 (Finanzchef ernannt, Item 5.02)", "url": "https://www.sec.gov/Archives/edgar/data/1538849/000119312526310448/capl-20260720.htm", "abgerufen": "2026-12-17"}
   ]
 }

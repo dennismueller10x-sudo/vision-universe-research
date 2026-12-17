@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "APMD",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Eine *Tablette* gegen Atemaussetzer im Schlaf, statt einer Maske.",
   "satz": "Ein Biotech-Unternehmen, das eine Tablette gegen obstruktive Schlafapnoe entwickelt und auf die Zulassung in den USA wartet.",
@@ -27,10 +27,36 @@
     "richtig": 1,
     "text": "AD109 ist als eine Tablette am Abend vor dem Schlafen gedacht. Sie kombiniert Aroxybutynin und Atomoxetin."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "wallet", "titel": "Wer zahlt", "text": "Noch kein Produktumsatz; das Geld kam aus dem Börsengang im August 2026 (netto rund 198,9 Mio. $)."},
+      {"icon": "flask", "titel": "Wofür", "text": "Oxnimbi (AD109), eine Tablette gegen Schlafapnoe; die FDA prüft den Antrag, Zieltermin 28.02.2027."},
+      {"icon": "health", "titel": "Wie das Geld fließt", "text": "Erst nach Zulassung: Absatz in den USA; Start mit Dienstleister EVERSANA (Vertrag 17.11.2026)."}
+    ],
+    "beleg": [0, 4, 6]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Noch ist nichts zugelassen: Die FDA entscheidet bis 28.02.2027; bisher gilt die Atemmaske (PAP) als Standard, ihre Hersteller sind ResMed und Philips.",
+    "worauf": [
+      {"icon": "shield", "titel": "FDA-Entscheidung", "text": "Antrag im Juli 2026 angenommen, Zieltermin 28.02.2027; zwei Phase-3-Studien sind abgeschlossen."},
+      {"icon": "wallet", "titel": "Geld bis 2028", "text": "351,8 Mio. $ Barmittel Ende September 2026; laut Firma reichen sie bis ins 2. Quartal 2028."},
+      {"icon": "users", "titel": "Standard und Wettbewerber", "text": "Atemmaske, Inspire-Implantat und Zepbound von Lilly (zugelassen seit Dezember 2024) sind die Alternativen."}
+    ],
+    "beleg": [4, 0, 5]
+  },
+  "zuletzt": [
+    {"datum": "2026-11-17", "art": "sonstiges", "text": "Apnimed schließt einen Dienstleistungsvertrag mit EVERSANA für den möglichen US-Start von AD109; Laufzeit fünf Jahre.", "beleg": [6]},
+    {"datum": "2026-11-16", "art": "ergebnis", "text": "Drittes Quartal 2026: Verlust 29,5 Mio. $ nach 10,9 Mio. $; 351,8 Mio. $ Barmittel, FDA-Termin 28.02.2027.", "beleg": [0]}
+  ],
   "belege": [
     { "titel": "Apnimed: Ergebnisse drittes Quartal 2026 (SEC 8-K, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/0001745648/000119312526462171/apmd-ex99_1.htm", "abgerufen": "2026-12-07" },
     { "titel": "Apnimed: Form 8-K vom 13. November 2026 (Item 4.02, Korrektur des Quartalsberichts)", "url": "https://www.sec.gov/Archives/edgar/data/1745648/000119312526460864/apmd-20261113.htm", "abgerufen": "2026-12-09" },
     { "titel": "BioSpace: Apnimed meldet Ergebnisse drittes Quartal 2026", "url": "https://biospace.com/press-releases/apnimed-reports-third-quarter-2026-financial-results-and-provides-corporate-update", "abgerufen": "2026-12-07" },
-    { "titel": "RTTNews: Apnimed erwartet FDA-Entscheidung zu AD109 im Februar 2027", "url": "https://www.rttnews.com/3689452/apnimed-swings-to-q2-profit-eyes-february-2027-fda-decision-on-ad109-in-obstructive-sleep-apnea.aspx", "abgerufen": "2026-12-07" }
+    { "titel": "RTTNews: Apnimed erwartet FDA-Entscheidung zu AD109 im Februar 2027", "url": "https://www.rttnews.com/3689452/apnimed-swings-to-q2-profit-eyes-february-2027-fda-decision-on-ad109-in-obstructive-sleep-apnea.aspx", "abgerufen": "2026-12-07" },
+    { "titel": "Apnimed: Börsenprospekt vom 31.07.2026 (Form 424B4, Geschäft, Wettbewerb, Patente)", "url": "https://www.sec.gov/Archives/edgar/data/1745648/000119312526328422/apmd_424b4.htm", "abgerufen": "2026-12-17" },
+    { "titel": "Apnimed: Quartalsbericht zum 30.09.2026 (Form 10-Q, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1745648/000119312526462185/apmd-20260930.htm", "abgerufen": "2026-12-17" },
+    { "titel": "Apnimed: Form 8-K vom 23.11.2026 (Dienstleistungsvertrag EVERSANA, Item 1.01)", "url": "https://www.sec.gov/Archives/edgar/data/1745648/000119312526472366/apmd-20261117.htm", "abgerufen": "2026-12-17" }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "HNRG",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "hook": "Ein Kohleförderer, der sich sein eigenes *Kraftwerk* gekauft hat.",
   "satz": "Betreibt das Kohlekraftwerk Merom mit rund einem Gigawatt Leistung, verkauft dessen Strom und fördert die Kohle dafür selbst.",
   "karte": "Strom und Kohle aus Indiana",
@@ -98,6 +98,95 @@
     "richtig": 1,
     "text": "Merom hat rund 1 Gigawatt, also etwa 1.000 Megawatt Leistung."
   },
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "users",
+        "titel": "Wer zahlt",
+        "text": "Versorger, Stromhändler am MISO-Markt und Kraftwerke, die Kohle abnehmen."
+      },
+      {
+        "icon": "bolt",
+        "titel": "Wofür",
+        "text": "Strom aus dem Kraftwerk Merom, Bereitschaft zur Lieferung und Kohle aus Indiana."
+      },
+      {
+        "icon": "coin",
+        "titel": "Wie das Geld fließt",
+        "text": "Je Megawattstunde und Tonne, dazu Entgelt für Bereitschaft: 18,7 Mio. $ im 3. Quartal 2026."
+      }
+    ],
+    "beleg": [
+      0,
+      6
+    ]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Kohle wird nach Preis, Qualität und Verlässlichkeit gewählt, und ein Teil des Stroms geht zum Marktpreis in den MISO-Markt. Das Quartal brachte 4,5 Mio. $ Verlust.",
+    "vergleich": [
+      {
+        "name": "Peabody Energy",
+        "text": "Laut Jahresbericht großer Kohleproduzent, mit dem Hallador um Lieferungen konkurriert."
+      },
+      {
+        "name": "Alliance Resource Partners",
+        "text": "Laut Jahresbericht großer Kohleproduzent, mit dem Hallador um Lieferungen konkurriert."
+      }
+    ],
+    "worauf": [
+      {
+        "icon": "bolt",
+        "titel": "Strompreise",
+        "text": "Ein Teil des Stroms wird am Tagesmarkt abgesetzt. Die Preise schwanken laut Bericht stark."
+      },
+      {
+        "icon": "cal",
+        "titel": "Neue Lieferverträge",
+        "text": "Duke Energy Indiana (2029 bis 2035) und NIPSCO für Leistung (2028 bis 2040) sind vereinbart."
+      },
+      {
+        "icon": "dollar",
+        "titel": "Bau des Gaskraftwerks",
+        "text": "Turtle Creek (460 MW) ist beschlossen. Allein die Turbinen kosten 350 Mio. $."
+      }
+    ],
+    "beleg": [
+      6,
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-12-08",
+      "art": "sonstiges",
+      "text": "Der Vorstand beschließt den Bau des Gaskraftwerks Turtle Creek mit 460 Megawatt.",
+      "beleg": [
+        1
+      ]
+    },
+    {
+      "datum": "2026-12-04",
+      "art": "sonstiges",
+      "text": "Hallador legt ein Programm über bis zu 75 Mio. $ auf: Aktien können nach und nach über Banken an der Börse ausgegeben werden.",
+      "beleg": [
+        7
+      ]
+    },
+    {
+      "datum": "2026-11-09",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Umsatz 130,3 Mio. $, Nettoverlust 4,5 Mio. $.",
+      "beleg": [
+        0
+      ]
+    }
+  ],
   "belege": [
     {
       "titel": "Hallador Energy: Quartalsbericht Form 10-Q bis 30.09.2026 (SEC-Einreichung)",
@@ -128,6 +217,16 @@
       "titel": "Hallador Energy: Ergebnisse viertes Quartal und Gesamtjahr 2025 (SEC, Form 8-K, Anlage 99.1)",
       "url": "https://www.sec.gov/Archives/edgar/data/788965/000110465926027176/hnrg-20260312xex99d1.htm",
       "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Hallador Energy: Jahresbericht 2025 (Form 10-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/788965/000110465926027174/hnrg-20251231x10k.htm",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "titel": "Hallador Energy: Form 8-K vom 04.12.2026 (Aktienprogramm über bis zu 75 Mio. $)",
+      "url": "https://www.sec.gov/Archives/edgar/data/788965/000162828026077511/hnrg-20261204.htm",
+      "abgerufen": "2026-12-17"
     }
   ],
   "datenstand": "2026-09-30"

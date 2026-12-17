@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "SOPH",
-  "stand": "2026-12-10",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Eine Schweizer KI-Software liest *Erbgut*-Daten für fast 1.000 Kunden.",
   "satz": "Eine Firma aus Rolle (Schweiz), deren Cloud-Plattform Kliniken und Laboren hilft, Gen-Analysen auszuwerten. Bezahlt wird meist je Analyse.",
@@ -44,10 +44,51 @@
     "richtig": 1,
     "text": "SOPHiA verdient vor allem je Analyse. 2025 kamen 74,9 von 77,3 Mio. $ Umsatz aus der Plattform."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "health", "titel": "Wer zahlt", "text": "Kliniken, Labore und Pharmafirmen, die Gen-Daten auswerten." },
+      { "icon": "cloud", "titel": "Wofür", "text": "Cloud-Plattform SOPHiA DDM zur Analyse von Erbgut-Daten, dazu die Software Alamut." },
+      { "icon": "loop", "titel": "Wie das Geld fließt", "text": "Je ausgewerteter Analyse; Alamut-Lizenzen laufen über die Vertragsdauer." }
+    ],
+    "beleg": [0]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Kunden bleiben der Plattform treu: 2025 lag die Abwanderung bei 0,1 %, und bestehende Kunden brachten 115 % des Vorjahres-Umsatzes.",
+    "vergleich": [
+      { "name": "Tempus Labs", "text": "Im Bericht als Hauptwettbewerber genannt, mit eigener Analyse-Lösung." },
+      { "name": "Roche", "text": "Im Bericht als Hauptwettbewerber genannt, zugleich möglicher Kunde." },
+      { "name": "Illumina", "text": "Im Bericht unter den Anbietern von Analyse-Software für Genom-Daten genannt." }
+    ],
+    "beleg": [0]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-11-03",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Umsatz plus 25 % auf 24,3 Mio. $, Nettoverlust 20,3 Mio. $, Bruttomarge 65,7 %.",
+      "beleg": [3]
+    },
+    {
+      "datum": "2026-07-01",
+      "art": "chefwechsel",
+      "text": "Laut Meldung vom 12.01.2026 folgt Präsident Ross Muken zum 01.07.2026 als CEO auf Mitgründer Jurgi Camblong.",
+      "beleg": [4]
+    },
+    {
+      "datum": "2026-06-22",
+      "art": "sonstiges",
+      "text": "Die Firma gab 12.104.900 neue Aktien an ein Bankenkonsortium um TD Securities aus (Vertrag vom 16.06.2026).",
+      "beleg": [5]
+    }
+  ],
   "belege": [
     { "titel": "SOPHiA GENETICS: Jahresbericht 2025 (Form 20-F, Umsatz nach Regionen und Risikofaktoren)", "url": "https://www.sec.gov/Archives/edgar/data/1840706/000184070626000006/soph-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "SOPHiA GENETICS: Ergebnisse Geschäftsjahr 2025 (Form 6-K vom 03.03.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1840706/000184070626000005/fy25sophiageneticssa6-k.htm", "abgerufen": "2026-12-06" },
     { "titel": "SOPHiA GENETICS: Ergebnisse drittes Quartal 2026 (Form 6-K, Anlage 99.3)", "url": "https://www.sec.gov/Archives/edgar/data/1840706/000184070626000350/sophiageneticssaex993q32026.htm", "abgerufen": "2026-12-09" },
-    { "titel": "SOPHiA GENETICS: Ergebnisse drittes Quartal 2026 (Form 6-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1840706/000184070626000350/sophiageneticssaex991q32026.htm", "abgerufen": "2026-12-10" }
+    { "titel": "SOPHiA GENETICS: Ergebnisse drittes Quartal 2026 (Form 6-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1840706/000184070626000350/sophiageneticssaex991q32026.htm", "abgerufen": "2026-12-10" },
+    { "titel": "SOPHiA GENETICS: Form 6-K vom 12.01.2026 (Chefwechsel zum 01.07.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1840706/000095010326000354/dp239845_6k.htm", "abgerufen": "2026-12-17" },
+    { "titel": "SOPHiA GENETICS: Form 6-K vom 22.06.2026 (Ausgabe neuer Aktien)", "url": "https://www.sec.gov/Archives/edgar/data/1840706/000119312526276865/d25509d6k.htm", "abgerufen": "2026-12-17" }
   ]
 }

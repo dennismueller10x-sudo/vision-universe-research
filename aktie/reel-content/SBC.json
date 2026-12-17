@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "SBC",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "An der US-Börse, aber das Geschäft sind *Schönheitskliniken* in Japan.",
   "satz": "Ein Dienstleister, der Schönheitskliniken in Japan als Franchisegeber mit Marke, Einkauf, Verwaltung und Geräten versorgt.",
@@ -43,10 +43,35 @@
     "richtig": 0,
     "text": "SBC versorgt Schönheitskliniken in Japan mit Marke, Einkauf, Verwaltung und Geräten, betreibt sie aber nicht selbst."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Klinikbetreiber in Japan, meist nahestehende Firmen; drei davon bringen 68 % des Umsatzes."},
+      {"icon": "box", "titel": "Wofür", "text": "Marke, Einkauf von Werbung und Material, Verwaltung, Geräte und Lizenzen für Know-how."},
+      {"icon": "wallet", "titel": "Wie das Geld fließt", "text": "Monatsgebühr je Klinik, Entgelt auf Treuepunkte, Einkauf weiterverrechnet, Geräte gegen Miete."}
+    ],
+    "beleg": [2, 3]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Die Verwaltung der Kliniken läuft laut Bericht fast nur über nahestehende Betreiber, daher gibt es kaum Konkurrenz; Ende 2025 waren es 237 Franchise-Kliniken.",
+    "vergleich": [
+      {"name": "Lokale Klinikketten", "text": "Laut Bericht konkurrieren die Kliniken mit lokalen und japanischen Ketten; Preis, Lage und Service zählen."}
+    ],
+    "beleg": [2]
+  },
+  "zuletzt": [
+    {"datum": "2026-07-10", "art": "boerse", "text": "Nasdaq teilt SBC mit, dass Vorgaben zu unabhängigen Direktoren nicht erfüllt sind; eine Frist zur Behebung läuft.", "beleg": [5]},
+    {"datum": "2026-11-13", "art": "ergebnis", "text": "SBC meldet für das dritte Quartal 2026 einen Umsatz von 58,6 Mio. $ nach 43,4 Mio. $ im Vorjahresquartal.", "beleg": [4]},
+    {"datum": "2026-12-16", "art": "sonstiges", "text": "SBC beruft zwei unabhängige Direktoren ab 1. Januar 2027; damit soll die Nasdaq-Vorgabe wieder erfüllt sein.", "beleg": [6]}
+  ],
   "belege": [
     { "titel": "SBC Medical Reports Third Quarter 2026 Financial Results (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1930313/000119312526459242/sbc-ex99_1.htm", "abgerufen": "2026-12-09" },
     { "titel": "SBC Medical: Form 8-K zu Cybervorfällen in Japan (Item 8.01)", "url": "https://www.sec.gov/Archives/edgar/data/1930313/000149315226053135/form8-k.htm", "abgerufen": "2026-12-09" },
     { "titel": "SBC Medical Group Holdings: Form 10-K für 2025 (Erlösarten, Kunden, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1930313/000119312526127557/sbc-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "SBC Medical Announces Fourth Quarter and Full Year 2025 Financial Results", "url": "https://www.sec.gov/Archives/edgar/data/1930313/000149315226013078/ex99-1.htm", "abgerufen": "2026-12-06" }
+    { "titel": "SBC Medical Announces Fourth Quarter and Full Year 2025 Financial Results", "url": "https://www.sec.gov/Archives/edgar/data/1930313/000149315226013078/ex99-1.htm", "abgerufen": "2026-12-06" },
+    { "titel": "SBC Medical Group: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1930313/000119312526459250/sbc-20260930.htm", "abgerufen": "2026-12-17" },
+    { "titel": "SBC Medical: Form 8-K vom 14.07.2026 (Nasdaq-Mitteilung, Item 3.01)", "url": "https://www.sec.gov/Archives/edgar/data/1930313/000149315226033195/form8-k.htm", "abgerufen": "2026-12-17" },
+    { "titel": "SBC Medical: Form 8-K vom 17.12.2026 (neue Direktoren, Item 5.02)", "url": "https://www.sec.gov/Archives/edgar/data/1930313/000149315226057103/form8-k.htm", "abgerufen": "2026-12-17" }
   ]
 }

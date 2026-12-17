@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "ARVN",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Wirkstoffe, die kranke Eiweiße *abbauen* statt sie nur zu blockieren.",
   "satz": "US-Biotech-Firma, die PROTAC-Wirkstoffe entwickelt: Moleküle, die schädliche Eiweiße in Zellen gezielt zum Abbau schicken.",
@@ -20,7 +20,7 @@
   "staerken": [
     { "icon": "star", "titel": "Erstes Mittel zugelassen", "kurz": "VEPPANU gegen Brustkrebs.", "text": "Vepdegestrant ist in den USA als VEPPANU zugelassen, für bestimmte Patientinnen mit fortgeschrittenem Brustkrebs und ESR1-Mutation." },
     { "icon": "wallet", "titel": "Finanzpolster", "kurz": "558,9 Mio. $ Ende September 2026.", "text": "Laut Firma reichen Barmittel und Wertpapiere, um den Betrieb bis in die zweite Hälfte 2028 zu bezahlen." },
-    { "icon": "brain", "titel": "Breite Pipeline", "kurz": "Parkinson, Krebs, Muskelschwund.", "text": "In klinischen Studien sind unter anderem ARV-102 gegen Parkinson, ARV-806 gegen KRAS-Krebs und ARV-027 gegen eine seltene Muskelkrankheit." }
+    { "icon": "brain", "titel": "Mehrere Wirkstoffe in Studien", "kurz": "Parkinson, Krebs, Muskelschwund.", "text": "In klinischen Studien sind unter anderem ARV-102 gegen Parkinson, ARV-806 gegen KRAS-Krebs und ARV-027 gegen eine seltene Muskelkrankheit." }
   ],
   "risiken": [
     { "icon": "users", "titel": "Abhängig von Partnern", "kurz": "Rigel vermarktet VEPPANU.", "text": "Arvinas und Pfizer haben VEPPANU an Rigel lizenziert. Einnahmen kommen über Meilensteine und Umsatzbeteiligungen, nicht aus eigenen Verkäufen." },
@@ -33,8 +33,33 @@
     "richtig": 1,
     "text": "Rigel hat seit Juni 2026 die weltweiten Rechte. Rigel zahlte vorab 70 Mio. $ an Arvinas und Pfizer zusammen."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Pharma-Partner (Rigel, Pfizer, Novartis) zahlen für Wirkstoff-Rechte. Eigene Verkäufe: keine." },
+      { "icon": "flask", "titel": "Wofür", "text": "Für Lizenzen auf VEPPANU (Rigel) und ARV-766 (Novartis) und Forschung an Abbau-Molekülen." },
+      { "icon": "cal", "titel": "Wie das Geld fließt", "text": "Vorab 70 Mio. $ von Rigel, dazu bis 320 Mio. $ Meilensteine und Umsatzlizenz, geteilt mit Pfizer." }
+    ],
+    "beleg": [1]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Arvinas hat kein eigenes Mittel am Markt: VEPPANU vermarktet Rigel, die eigenen Wirkstoffe sind noch in Phase 1.",
+    "worauf": [
+      { "icon": "flask", "titel": "Studienphase", "text": "Die eigenen Wirkstoffe sind in Phase 1; Daten zu ARV-806 plant Arvinas für das 4. Quartal 2026." },
+      { "icon": "card", "titel": "VEPPANU über Rigel", "text": "Rigel vermarktet VEPPANU seit 13.08.2026; im 3. Quartal 2026 flossen 0,5 Mio. $ Umsatzbeteiligung." },
+      { "icon": "wallet", "titel": "Geld bis 2028", "text": "558,9 Mio. $ Ende September 2026 reichen laut Firma bis in die zweite Hälfte 2028." }
+    ],
+    "beleg": [1]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-03", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 0,5 Mio. $ (Vorjahr 41,9 Mio. $), Verlust 53,9 Mio. $.", "beleg": [3, 1] },
+    { "datum": "2026-06-22", "art": "chefwechsel", "text": "Medizinchef Noah Berkowitz verlässt Arvinas zum 03.07.2026; die Suche nach einem Nachfolger hat begonnen.", "beleg": [2] }
+  ],
   "belege": [
     { "titel": "SEC: Arvinas, Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1655759/000162828026011226/arvn-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "SEC: Arvinas, Quartalsbericht zum 30.09.2026 (Form 10-Q, Zulassung und Rigel-Vertrag)", "url": "https://www.sec.gov/Archives/edgar/data/1655759/000162828026069464/arvn-20260930.htm", "abgerufen": "2026-12-06" }
+    { "titel": "SEC: Arvinas, Quartalsbericht zum 30.09.2026 (Form 10-Q, Zulassung und Rigel-Vertrag)", "url": "https://www.sec.gov/Archives/edgar/data/1655759/000162828026069464/arvn-20260930.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Arvinas: Form 8-K vom 22.06.2026 (Abgang des Medizinchefs)", "url": "https://www.sec.gov/Archives/edgar/data/1655759/000162828026044627/arvn-20260622.htm", "abgerufen": "2026-12-17" },
+    { "titel": "Arvinas: Form 8-K vom 03.11.2026 (Ergebnisse drittes Quartal 2026)", "url": "https://www.sec.gov/Archives/edgar/data/1655759/000162828026069101/arvn-20261103.htm", "abgerufen": "2026-12-17" }
   ]
 }

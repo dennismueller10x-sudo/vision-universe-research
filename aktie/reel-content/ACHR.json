@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "ACHR",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Ein Flugtaxi-Hersteller fast ohne *Umsatz*, aber mit 1,35 Mrd. $ Kasse.",
   "satz": "Ein Entwickler elektrischer Flugtaxis, die senkrecht starten und landen und kurze Strecken über verstopfte Städte fliegen sollen.",
@@ -10,6 +10,30 @@
     { "icon": "plane", "name": "Flugtaxi" },
     { "icon": "bolt", "name": "E-Antrieb" },
     { "icon": "shield", "name": "Verteidigung" }
+  ],
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Heute Kunden am Flughafen Hawthorne; Fluggäste im Flugtaxi gibt es noch nicht." },
+      { "icon": "plane", "titel": "Wofür", "text": "Flugtaxi Midnight; seit Dezember 2026 auch Drohnen (Insitu) und Flugsteuerung (SkyGrid)." },
+      { "icon": "dollar", "titel": "Wie das Geld fließt", "text": "Kaum Umsatz: 11,7 Mio. $ in neun Monaten 2026 aus Flughafendiensten und Miete; Kasse schrumpft." }
+    ],
+    "beleg": [5, 2]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Midnight hat noch keine Musterzulassung der FAA, also keinen Vorsprung am Markt: 5,1 Mio. $ Umsatz im dritten Quartal 2026 bei 289,2 Mio. $ operativem Verlust.",
+    "worauf": [
+      { "icon": "scale", "titel": "Zulassung der FAA", "text": "Wichtige Schritte der Musterzulassung stehen noch aus; Verzögerungen schieben den Start der Flüge nach hinten." },
+      { "icon": "wallet", "titel": "Geld reicht", "text": "1.353,6 Mio. $ Ende September 2026, laut Bericht für mindestens 12 Monate; im Quartal flossen 164,6 Mio. $ ab." },
+      { "icon": "users", "titel": "Zusammenlegung", "text": "Nach der Übernahme fällt etwa 20 % der Stellen weg; Kosten 20 bis 30 Mio. $, Abschluss im ersten Quartal 2027." }
+    ],
+    "beleg": [5, 2]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-09", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 5,1 Mio. $, operativer Verlust 289,2 Mio. $; Kasse 1.353,6 Mio. $.", "beleg": [2] },
+    { "datum": "2026-12-01", "art": "uebernahme", "text": "Kauf von Wisk, SkyGrid und Insitu von Boeing abgeschlossen; Boeing erhielt 155.306.835 Archer-Aktien.", "beleg": [3] },
+    { "datum": "2026-12-03", "art": "sonstiges", "text": "Stellenabbau angekündigt: etwa 20 % der Stellen des zusammengelegten Unternehmens, Kosten 20 bis 30 Mio. $.", "beleg": [4] }
   ],
   "staerken": [
     { "icon": "wallet", "titel": "Große Kasse", "kurz": "1,35 Mrd. $ Bargeld und Anlagen.", "text": "Ende September 2026 hatte Archer 1.353,6 Mio. $ an Bargeld, Bargeldanlagen und kurzfristigen Anlagen." },
@@ -32,6 +56,7 @@
     { "titel": "Archer Announces Fourth Quarter and Full Year 2025 Results (Investor Relations)", "url": "https://investors.archer.com/news/news-details/2026/Archer-Announces-Fourth-Quarter-and-Full-Year-2025-Results-US-and-UAE-Air-Taxi-Pilot-Programs-On-Track-for-2026", "abgerufen": "2026-12-06" },
     { "titel": "Archer: Ergebnisse drittes Quartal 2026 (Pressemitteilung, SEC 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1824502/000182450226000087/archerq326earningspressr.htm", "abgerufen": "2026-12-09" },
     { "titel": "Archer: Abschluss Kauf Wisk, SkyGrid, Insitu; neue Finanzchefin (Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1824502/000110465926133615/tm2630902d1_8k.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Archer: Umbau der Belegschaft (Form 8-K, Item 2.05)", "url": "https://www.sec.gov/Archives/edgar/data/1824502/000182450226000092/achr-20261203.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Archer: Umbau der Belegschaft (Form 8-K, Item 2.05)", "url": "https://www.sec.gov/Archives/edgar/data/1824502/000182450226000092/achr-20261203.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Archer Aviation: Jahresbericht 2025 (Form 10-K, Item 1 Business, Competition, Regulation)", "url": "https://www.sec.gov/Archives/edgar/data/1824502/000182450226000019/achr-20251231.htm", "abgerufen": "2026-12-17" }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "USCB",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Eine Bank aus Miami, die auch *Jachten* finanziert.",
   "satz": "USCB Financial ist die Holding der U.S. Century Bank, die mit 10 Filialen in Südflorida Firmen, Privatkunden und Banken in Lateinamerika betreut.",
@@ -20,7 +20,7 @@
   "staerken": [
     { "icon": "up", "titel": "Wachsendes Zinsgeschäft", "kurz": "Zinsüberschuss im Quartal plus 14 %.", "text": "Der Zinsüberschuss stieg 2025 von 69,9 auf 83,6 Mio. $. Im dritten Quartal 2026 waren es 24,3 Mio. $ (plus 14,2 %). Ende September 2026: Kredite 2,3 Mrd. $, Einlagen 2,4 Mrd. $." },
     { "icon": "star", "titel": "Nischen mit Fachwissen", "kurz": "Jachten, Eigentümergemeinschaften.", "text": "Neben dem Filialgeschäft finanziert USCB große Jachten und bietet Eigentümergemeinschaften (HOA) Zahlungs- und Kontodienste an." },
-    { "icon": "pin", "titel": "Starker Heimatmarkt", "kurz": "Miami als Tor nach Lateinamerika.", "text": "Die Filialen liegen in Miami-Dade und Broward. Laut Bericht macht die Lage als Tor nach Lateinamerika die Region für Firmen attraktiv." }
+    { "icon": "pin", "titel": "Heimatmarkt Südflorida", "kurz": "Miami als Tor nach Lateinamerika.", "text": "Die Filialen liegen in Miami-Dade und Broward. Laut Bericht macht die Lage als Tor nach Lateinamerika die Region für Firmen attraktiv." }
   ],
   "risiken": [
     { "icon": "building", "titel": "Viel Gewerbeimmobilien", "kurz": "57 % der Kredite.", "text": "Mehr als die Hälfte der Kredite hängt an Gewerbeimmobilien. Fallen deren Werte, steigen die Ausfallrisiken für die Bank." },
@@ -33,9 +33,29 @@
     "richtig": 0,
     "text": "10 Filialen in Südflorida und 205 Vollzeitstellen. Die Bilanzsumme lag trotzdem bei 2,8 Mrd. $."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Firmen, Hausverwaltungen und Kanzleien in Südflorida sowie Banken aus Lateinamerika." },
+      { "icon": "bank", "titel": "Wofür", "text": "Für Kredite (auch SBA und Jachten), Konten sowie Zahlungsdienste für Hausverwaltungen." },
+      { "icon": "pct", "titel": "Wie das Geld fließt", "text": "Zinsüberschuss 83,6 Mio. $ 2025, Gebühren und Sonstiges nur 6,6 Mio. $." }
+    ],
+    "beleg": [1, 3]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Hausverwaltungen und Jachtkäufer brauchen Spezialdienste. Laut Bericht bieten sie nur wenige Banken dieser Größe; Marktanteil nennt er nicht.",
+    "beleg": [1]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-25", "art": "sonstiges", "text": "USCB gibt Wertpapiere über 22,4 Mio. $ ab; im 4. Quartal 2026 entsteht dadurch ein Verlust von rund 4,9 Mio. $ vor Steuern.", "beleg": [4] },
+    { "datum": "2026-10-22", "art": "ergebnis", "text": "Drittes Quartal 2026: Gewinn 9,5 Mio. $ (0,51 $ je Aktie), höchster Quartalsgewinn seit dem Börsengang 2021.", "beleg": [0] }
+  ],
   "belege": [
     { "titel": "USCB Financial Holdings: Ergebnisse drittes Quartal 2026 (8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1901637/000156276226000122/exhibit991.htm", "abgerufen": "2026-12-09" },
     { "titel": "USCB Financial Holdings: Jahresbericht Form 10-K 2025 (Geschäft, Kredite, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1901637/000156276226000027/uscb-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "USCB Financial Holdings: Ergebnisse viertes Quartal 2025 (Pressemitteilung, 22.01.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1901637/000156276226000006/exhibit991.htm", "abgerufen": "2026-12-06" }
+    { "titel": "USCB Financial Holdings: Ergebnisse viertes Quartal 2025 (Pressemitteilung, 22.01.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1901637/000156276226000006/exhibit991.htm", "abgerufen": "2026-12-06" },
+    { "titel": "USCB Financial Holdings: Quartalsbericht Form 10-Q zum 30.09.2026", "url": "https://www.sec.gov/Archives/edgar/data/1901637/000156276226000129/uscb-20260930.htm", "abgerufen": "2026-12-17" },
+    { "titel": "USCB Financial Holdings: Umschichtung des Wertpapierbestands (8-K, Anlage 99.1, 25.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1901637/000092708926000198/ex_1051057.htm", "abgerufen": "2026-12-17" }
   ]
 }

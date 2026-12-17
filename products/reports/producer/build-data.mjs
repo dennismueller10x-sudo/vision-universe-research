@@ -39,6 +39,11 @@ export function buildReportData({ root, uni, consumerDir }) {
   const rep = reportCalendar({ root, dir: consumerDir, tickers: cols.s, asOf: uni.asOf });
   cols.divYield = keep.map((i, k) => { const d = rep.div[cols.s[k]]; return d > 0 && c.mcap[i] > 0 ? r4(d / c.mcap[i]) : null; });
   cols.repAgo = cols.s.map((t) => rep.ago[t] ?? null);
+  // Logo vorhanden (1) oder nicht (0) laut discover/logos/index.json: ohne Logo zeigt der Report das Kürzel statt einer
+  // Fehlanfrage (404) je Zeile (17.12.2026). Ohne Index bleibt die Spalte leer und der Report fragt wie bisher an.
+  let logos = null;
+  try { logos = JSON.parse(readFileSync(join(root, 'discover/logos/index.json'), 'utf8')).files || null; } catch { logos = null; }
+  if (logos) cols.lg = cols.s.map((t) => (logos[t] ? 1 : 0));
 
   // Kursverlauf je Aktie (ein Jahr) als Form ohne Kursniveau: 32 Punkte, je 0 bis 61 zwischen Tief und Hoch, ein Zeichen je Punkt.
   const { securityIdForTicker } = createRequire(import.meta.url)(join(root, 'core/identity.js'));

@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "ECVT",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Diese Firma *recycelt* Schwefelsäure für Raffinerien.",
   "satz": "Nordamerikas größter Aufbereiter von Schwefelsäure: holt verbrauchte Säure bei Raffinerien ab, reinigt sie und liefert sie zurück.",
@@ -48,5 +48,28 @@
     { "titel": "Ecovyst: Ergebnisse drittes Quartal 2026 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1708035/000170803526000106/ex991-ecvt3q26earningsrele.htm", "abgerufen": "2026-12-09" },
     { "titel": "Ecovyst: Übernahme INEOS Calabrian abgeschlossen (Form 8-K, 30.06.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1708035/000119312526290479/d833981d8k.htm", "abgerufen": "2026-12-09" },
     { "titel": "Ecovyst: Wechsel an der Spitze (Form 8-K, 18.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1708035/000119312526466131/d46136d8k.htm", "abgerufen": "2026-12-09" }
+  ],
+  "geschaeft": {
+    "schritte": [
+      { "icon": "factory", "titel": "Wer zahlt", "text": "Raffinerien für die Aufbereitung ihrer Altsäure; Bergbau und Industrie für frische Säure." },
+      { "icon": "loop", "titel": "Wofür", "text": "Verbrauchte Schwefelsäure wird aufbereitet und zurückgeliefert; dazu frische Säure, Schwefeldioxid." },
+      { "icon": "cal", "titel": "Wie das Geld fließt", "text": "Meist mehrjährige Lieferverträge; höhere Rohstoffkosten werden laut 10-K an Kunden weitergegeben." }
+    ],
+    "beleg": [0]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["kosten", "wechselkosten"],
+    "satz": "Raffinerien binden sich meist 5 bis 10 Jahre an einen Aufbereiter, weil ein Anlagenausfall teuer wäre; Ecovyst schätzt Platz 1 oder 2 für über 95 % des Umsatzes.",
+    "vergleich": [
+      { "name": "Chemtrade", "text": "Vom 10-K als Wettbewerber im nordamerikanischen Raffinerie-Geschäft genannt; Preis und Zuverlässigkeit zählen." },
+      { "name": "Nexpera", "text": "Früher das Schwefelsäure-Geschäft von Veolia; vom 10-K als Wettbewerber im Raffinerie-Geschäft genannt." }
+    ],
+    "beleg": [0]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-18", "art": "chefwechsel", "text": "Chef Kurt J. Bitting schied am 17.11.2026 aus; Verwaltungsrat David A. Bradley führt Ecovyst als Interimschef.", "beleg": [5] },
+    { "datum": "2026-11-05", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 308,6 Mio. $ nach 204,9 Mio. $ im Vorjahresquartal; Nettogewinn 18,4 Mio. $ nach 0,2 Mio. $.", "beleg": [3] },
+    { "datum": "2026-06-30", "art": "uebernahme", "text": "Ecovyst schließt die Übernahme des Schwefeldioxid-Geschäfts Calabrian von INEOS ab; Preis 190,0 Mio. $ vor Anpassungen.", "beleg": [4] }
   ]
 }

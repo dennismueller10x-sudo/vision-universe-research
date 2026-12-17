@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "OLN",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Der Chemiekonzern, der auch *Winchester*-Munition herstellt.",
   "satz": "Großer Hersteller von Chlor, Natronlauge und Epoxidharzen, dem auch die Munitionsmarke Winchester gehört. Mit Huntsman ist eine Fusion beschlossen.",
@@ -27,7 +27,7 @@
     "text": "1,72 von 6,78 Mrd. $ Umsatz kamen 2025 aus der Munition."
   },
   "staerken": [
-    { "icon": "globe", "titel": "Größte Chlor-Alkali-Kapazität", "kurz": "In Nordamerika und weltweit.", "text": "Laut Jahresbericht hat Olin die größte Kapazität für Chlor und Natronlauge in Nordamerika und weltweit." },
+    { "icon": "globe", "titel": "Größte Chlor-Alkali-Kapazität", "kurz": "In Nordamerika und weltweit.", "text": "Laut Jahresbericht hat Olin 2025 die größte Chlor-Alkali-Kapazität in Nordamerika und weltweit. Der Preis bleibt laut Bericht ein Hauptkriterium bei der Wahl des Lieferanten." },
     { "icon": "shield", "titel": "Munition fürs Militär", "kurz": "Betreibt Lake City.", "text": "Winchester führt seit Oktober 2020 die Lake City Army Ammunition Plant in Missouri, eine staatliche Munitionsfabrik der US-Armee." },
     { "icon": "chart", "titel": "Drei Standbeine", "kurz": "Chemie und Munition.", "text": "Chemie und Munition hängen an verschiedenen Kunden. 2025 brachten Chlor-Alkali und Winchester zusammen 248,8 Mio. $ Spartengewinn." }
   ],
@@ -42,6 +42,30 @@
     "richtig": 1,
     "text": "Epoxid: minus 103,5 Mio. $ vor Steuern bei 1,37 Mrd. $ Umsatz."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Industrie für Chemie (kein Kunde über 10 % 2025); Händler, Behörden und Militär für Munition." },
+      { "icon": "factory", "titel": "Wofür", "text": "Chlor, Natronlauge und Epoxidharze, dazu Munition der Marke Winchester." },
+      { "icon": "dollar", "titel": "Wie das Geld fließt", "text": "Verkauf von Waren, gebucht bei Übergabe an den Kunden; Preise schwanken mit Angebot und Nachfrage." }
+    ],
+    "beleg": [0]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Chlor und Natronlauge sind Massenware mit weit verbreiteter Technik, bei der laut Bericht vor allem der Preis zählt. Die Epoxid-Sparte verlor 2025 103,5 Mio. $.",
+    "worauf": [
+      { "icon": "drop", "titel": "Preis für Chlor und Natronlauge", "text": "Die Sparte verdiente 2025 181,1 Mio. $; das hängt an Angebot, Nachfrage und Importen." },
+      { "icon": "flask", "titel": "Billigimporte bei Epoxid", "text": "Billige Importe aus Asien drücken die Preise; die Sparte verlor 2025 103,5 Mio. $." },
+      { "icon": "shield", "titel": "Munition und Lake City", "text": "Winchester verdiente 2025 67,7 Mio. $; die Armee-Fabrik Lake City läuft sieben Jahre plus drei verlängert." }
+    ],
+    "beleg": [0]
+  },
+  "zuletzt": [
+    { "datum": "2026-08-25", "art": "uebernahme", "text": "Die Olin-Aktionäre stimmen der Fusion mit Huntsman zu; der Abschluss wird im ersten Quartal 2027 erwartet.", "beleg": [3, 4] },
+    { "datum": "2026-10-29", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 1,75 Mrd. $ (Vorjahr 1,71 Mrd. $), Nettogewinn 14,4 Mio. $ nach 42,8 Mio. $.", "beleg": [2] },
+    { "datum": "2026-11-11", "art": "chefwechsel", "text": "Huntsman-Finanzchef Philip Lister wird mit Vollzug der Fusion Finanzchef von OlinHuntsman.", "beleg": [4] }
+  ],
   "belege": [
     { "titel": "Olin: Jahresbericht 2025 (Form 10-K, Sparten)", "url": "https://www.sec.gov/Archives/edgar/data/74303/000007430326000027/oln-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "Olin Announces Fourth Quarter 2025 Results (Pressemitteilung)", "url": "https://finviz.com/news/292543/olin-announces-fourth-quarter-2025-results", "abgerufen": "2026-12-06" },

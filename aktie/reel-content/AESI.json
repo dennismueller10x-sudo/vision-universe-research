@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "AESI",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Ein 42 Meilen langes *Förderband* bringt Sand zu Ölbohrungen.",
   "satz": "Atlas fördert in Texas feinen Sand für das Fracking, liefert ihn per Lkw und Förderband zu den Bohrstellen und vermietet seit 2025 auch Gasgeneratoren für Strom.",
@@ -49,9 +49,39 @@
     "richtig": 1,
     "text": "Der Sand hält beim Fracking die Risse im Gestein offen, damit Öl und Gas zur Bohrung fließen."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Öl- und Gasfirmen im Perm-Becken; die zehn größten Kunden bringen 82,4 % des Umsatzes."},
+      {"icon": "truck", "titel": "Wofür", "text": "Sand fürs Fracking, Transport per Lkw und Förderband zur Bohrstelle, dazu gemietete Gasgeneratoren."},
+      {"icon": "wallet", "titel": "Wie das Geld fließt", "text": "Sand wird bei Abholung verbucht, Transport nach Leistung, Generatoren per Miete."}
+    ],
+    "beleg": [0, 3]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Beim Frack-Sand zählen laut Bericht Lage und Transportkosten; Atlas liegt nah an den Bohrungen, schrieb im dritten Quartal 2026 aber 45,1 Mio. $ Verlust.",
+    "worauf": [
+      {"icon": "drop", "titel": "Bohrtätigkeit", "text": "Weniger Bohrungen heißen weniger Sandbedarf; Produktumsatz im dritten Quartal 2026: 97,9 nach 107,5 Mio. $."},
+      {"icon": "users", "titel": "Zehn große Kunden", "text": "Die zehn größten Kunden stehen für 82,4 % des Umsatzes 2025."},
+      {"icon": "bolt", "titel": "Strom-Ausbau auf Kredit", "text": "Kaufverträge über Ausrüstung für 340,5 und 273,0 Mio. $; Brückenkredit bis 424 Mio. $."}
+    ],
+    "vergleich": [
+      {"name": "Liberty, U.S. Silica, Alpine", "text": "Laut 10-K Wettbewerber im Proppant-Geschäft, neben kleinen Anbietern aus der Region."}
+    ],
+    "beleg": [0, 3]
+  },
+  "zuletzt": [
+    {"datum": "2026-09-18", "art": "sonstiges", "text": "Atlas bestellt Ausrüstung für ein Strom-Projekt: Zubehör für 340,5 Mio. $ und rund 328 MW Generatoren für 273,0 Mio. $.", "beleg": [4]},
+    {"datum": "2026-10-22", "art": "sonstiges", "text": "Brückenkredit über bis zu 424 Mio. $ von Goldman Sachs für zwei Strom-Projekte, Laufzeit 180 Tage.", "beleg": [5]},
+    {"datum": "2026-11-02", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 267,8 Mio. $, Nettoverlust 45,1 Mio. $.", "beleg": [2]}
+  ],
   "belege": [
     { "titel": "Atlas Energy Solutions: Jahresbericht 2025 (Form 10-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1984060/000119312526067145/aesi-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "Atlas Energy Solutions: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://ir.atlas.energy/news-events/press-releases/detail/65/atlas-energy-solutions-announces-fourth-quarter-and-year", "abgerufen": "2026-12-06" },
-    { "titel": "Atlas Energy Solutions: Ergebnisse drittes Quartal 2026 (8-K, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1984060/000119312526443818/aesi-ex99_1.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Atlas Energy Solutions: Ergebnisse drittes Quartal 2026 (8-K, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1984060/000119312526443818/aesi-ex99_1.htm", "abgerufen": "2026-12-09" },
+    {"titel": "Atlas Energy Solutions: Quartalsbericht zum 30.09.2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/1984060/000119312526445547/aesi-20260930.htm", "abgerufen": "2026-12-17"},
+    {"titel": "Atlas Energy Solutions: Form 8-K vom 18.09.2026 (Kaufverträge Strom-Ausrüstung, Item 1.01)", "url": "https://www.sec.gov/Archives/edgar/data/1984060/000119312526401172/aesi-20260918.htm", "abgerufen": "2026-12-17"},
+    {"titel": "Atlas Energy Solutions: Form 8-K vom 22.10.2026 (Brückenkredit, Item 1.01)", "url": "https://www.sec.gov/Archives/edgar/data/1984060/000110465926117979/tm2628081d1_8k.htm", "abgerufen": "2026-12-17"}
   ]
 }

@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "SAM",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-26",
   "hook": "Die Bierbrauerei, die auch alkoholischen *Eistee* abfüllt.",
   "satz": "Eine US-Brauerei aus Boston mit Marken wie Samuel Adams, Twisted Tea, Truly, Angry Orchard, Dogfish Head und Sun Cruiser.",
@@ -33,11 +33,36 @@
     "richtig": 1,
     "text": "Corona gehört nicht dazu. Twisted Tea und Dogfish Head sind Marken von Boston Beer."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "truck", "titel": "Wer zahlt", "text": "Über 300 Großhändler in den USA beliefern Läden und Gastronomie; der größte macht 3 % vom Umsatz." },
+      { "icon": "drop", "titel": "Wofür", "text": "Alkoholische Getränke unter eigenen Marken; 86 % der Menge 2025 außerhalb des klassischen Biers." },
+      { "icon": "cart", "titel": "Wie das Geld fließt", "text": "Verkauf an Großhändler, abzüglich Nachlässen und Alkoholsteuer; 2025 netto 1.965 Mio. $." }
+    ],
+    "beleg": [5]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["marke"],
+    "satz": "Zwei Marken führen ihre Kategorie: Twisted Tea ist seit 2022 die meistverkaufte Marke bei Malzgetränken mit Geschmack; bei Beyond beer hält Boston Beer 20 % (Platz zwei).",
+    "vergleich": [
+      { "name": "AB InBev", "text": "Laut Jahresbericht einer der beiden größten US-Brauer und ebenfalls bei Beyond beer aktiv." },
+      { "name": "Molson Coors", "text": "Laut Jahresbericht einer der beiden größten US-Brauer und ebenfalls bei Beyond beer aktiv." }
+    ],
+    "beleg": [5]
+  },
+  "zuletzt": [
+    { "datum": "2026-08-20", "art": "chefwechsel", "text": "Finanzchef Diego Reynoso verlässt die Firma; Matthew Murphy führt die Finanzen ab 15.09.2026 kommissarisch.", "beleg": [6] },
+    { "datum": "2026-10-22", "art": "ergebnis", "text": "Drittes Quartal 2026: Nettoumsatz 520,1 Mio. $ (minus 3,2 %), Bruttomarge 51,7 %, keine Schulden.", "beleg": [0] },
+    { "datum": "2026-11-19", "art": "chefwechsel", "text": "Philip Hodges wird ab 23.11.2026 Vorstandschef; Gründer Jim Koch bleibt Executive Chairman.", "beleg": [1] }
+  ],
   "belege": [
     { "titel": "Boston Beer: Ergebnisse drittes Quartal 2026 (SEC 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/949870/000119312526428973/sam-ex99_1.htm", "abgerufen": "2026-12-09" },
     { "titel": "Boston Beer: Wechsel an der Spitze (SEC 8-K, Item 5.02, 19.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/949870/000119312526468550/sam-20261116.htm", "abgerufen": "2026-12-09" },
     { "titel": "Boston Beer: Ergebnisse viertes Quartal und Gesamtjahr 2025 (SEC 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/949870/000119312526067142/sam-ex99.htm", "abgerufen": "2026-12-06" },
     { "titel": "Yahoo Finance: The Boston Beer Company, Inc. Q4 2025 Earnings Call Summary", "url": "https://finance.yahoo.com/news/boston-beer-company-inc-q4-133000188.html", "abgerufen": "2026-12-06" },
-    { "titel": "Boston Beer Reports Fourth Quarter Financial Results (Finviz)", "url": "https://finviz.com/news/320914/boston-beer-reports-fourth-quarter-financial-results", "abgerufen": "2026-12-06" }
+    { "titel": "Boston Beer Reports Fourth Quarter Financial Results (Finviz)", "url": "https://finviz.com/news/320914/boston-beer-reports-fourth-quarter-financial-results", "abgerufen": "2026-12-06" },
+    { "titel": "Boston Beer: Jahresbericht 2025 (Form 10-K, Item 1 Business, Wettbewerb, Großhändler)", "url": "https://www.sec.gov/Archives/edgar/data/949870/000119312526067467/sam-20251227.htm", "abgerufen": "2026-12-17" },
+    { "titel": "Boston Beer: Rücktritt des Finanzchefs (SEC 8-K, Item 5.02, 20.08.2026)", "url": "https://www.sec.gov/Archives/edgar/data/949870/000119312526359163/sam-20260817.htm", "abgerufen": "2026-12-17" }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "CHMG",
-  "stand": "2026-12-10",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Eine Bank, die schon *1833* ihre ersten Kunden hatte.",
   "satz": "Eine regionale Bank aus Elmira im Staat New York, die Kredite vergibt, Einlagen verwaltet und Vermögen für Kunden betreut.",
@@ -12,7 +12,7 @@
     { "icon": "gem", "name": "Vermögen" }
   ],
   "staerken": [
-    { "icon": "clock", "titel": "Fast 200 Jahre Geschichte", "kurz": "Gegründet 1833 in Elmira.", "text": "Chemung Canal Trust Company gilt als älteste lokal geführte Gemeinschaftsbank im Staat New York und ist seit 1. Oktober 2026 eine nationale Bank. Viele Kunden kennen sie seit Generationen." },
+    { "icon": "clock", "titel": "Fast 200 Jahre Geschichte", "kurz": "Gegründet 1833 in Elmira.", "text": "Die Bank gilt als älteste lokal geführte Gemeinschaftsbank im Staat New York, seit 1. Oktober 2026 national. Im Heimatkreis Chemung hält sie 64,6 % der Einlagen." },
     { "icon": "gem", "titel": "Vermögensverwaltung", "kurz": "2,3 Mrd. $ betreutes Kundenvermögen.", "text": "Die Wealth-Management-Sparte betreute Ende September 2026 Vermögen von 2,280 Mrd. $ und brachte in neun Monaten 2026 9,5 Mio. $ Gebühren, rund 8 % mehr. Einkommen unabhängig vom Zins." },
     { "icon": "up", "titel": "Wachsendes Zinsgeschäft", "kurz": "Zinsüberschuss plus 16,8 %.", "text": "In neun Monaten 2026 stieg der Zinsüberschuss auf 73,9 Mio. $ nach 63,3 Mio. $. Kredite: 2,401 Mrd. $ Ende September, Nettogewinn 30,7 Mio. $." }
   ],
@@ -27,9 +27,29 @@
     "richtig": 0,
     "text": "1833. Sie gilt als älteste lokal geführte Gemeinschaftsbank im Staat New York."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Kreditnehmer zahlen Zinsen, Kontoinhaber und Vermögenskunden Gebühren, Einleger geben Geld." },
+      { "icon": "bank", "titel": "Wofür", "text": "Konten, Kredite an Firmen und Privatleute, Vermögensverwaltung; 30 Filialen in NY und PA." },
+      { "icon": "pct", "titel": "Wie das Geld fließt", "text": "Vor allem Zinsüberschuss (73,9 Mio. $ in neun Monaten 2026), dazu Gebühren der Vermögenssparte." }
+    ],
+    "beleg": [3, 4]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["marke"],
+    "satz": "Im Heimatkreis Chemung hält die Bank 64,6 % aller Einlagen (FDIC, Juni 2025); im übrigen Altgebiet sind es 13,2 %. Außerhalb davon ist sie klein.",
+    "beleg": [3]
+  },
+  "zuletzt": [
+    { "datum": "2026-10-22", "art": "ergebnis", "text": "Drittes Quartal 2026: Zinsüberschuss plus 13,2 % auf 25,7 Mio. $, Zinsmarge 3,74 % (Vorjahr 3,45 %).", "beleg": [2] },
+    { "datum": "2026-10-01", "art": "sonstiges", "text": "Die Bank wandelt sich von einer Trust Company nach New Yorker Recht in eine nationale Bank unter Aufsicht der OCC.", "beleg": [1] }
+  ],
   "belege": [
     { "titel": "Chemung Financial: Ergebnisse viertes Quartal und Gesamtjahr 2025 (8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/763563/000117184326000415/exh_991.htm", "abgerufen": "2026-12-06" },
     { "titel": "Chemung Financial: Umwandlung der Bank in eine nationale Bank (8-K vom 1. Oktober 2026)", "url": "https://www.sec.gov/Archives/edgar/data/763563/000117184326006331/f8k_100126.htm", "abgerufen": "2026-12-10" },
-    { "titel": "Chemung Financial: Ergebnisse drittes Quartal 2026 (8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/763563/000117184326006779/exh_991.htm", "abgerufen": "2026-12-10" }
+    { "titel": "Chemung Financial: Ergebnisse drittes Quartal 2026 (8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/763563/000117184326006779/exh_991.htm", "abgerufen": "2026-12-10" },
+    { "titel": "Chemung Financial: Jahresbericht 2025 (Form 10-K, Wettbewerb, Einlagen-Marktanteil laut FDIC)", "url": "https://www.sec.gov/Archives/edgar/data/763563/000162828026017546/chmg-20251231.htm", "abgerufen": "2026-12-17" },
+    { "titel": "Chemung Financial: Quartalsbericht Form 10-Q zum 30.09.2026", "url": "https://www.sec.gov/Archives/edgar/data/763563/000162828026070818/chmg-20260930.htm", "abgerufen": "2026-12-17" }
   ]
 }

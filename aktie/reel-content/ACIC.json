@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "ACIC",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Ein Versicherer, der gut die *Hälfte* seiner Prämien weiterreicht.",
   "satz": "Ein Sachversicherer, der in Florida Wohnanlagen gegen Sturm, Feuer und Wasser versichert: Eigentümergemeinschaften, Mietshäuser und Seniorenheime.",
@@ -28,7 +28,7 @@
   "staerken": [
     { "icon": "pct", "titel": "Hohe Profitabilität 2026", "kurz": "Schaden-Kosten-Quote 68,5 %.", "text": "Von 100 $ Nettoprämie gingen in den ersten neun Monaten 2026 rund 69 $ für Schäden und Kosten weg (2025: 60,6 %). Unter 100 % bedeutet Gewinn aus dem Versicherungsgeschäft." },
     { "icon": "shield", "titel": "Mehr Sturmschutz 2026", "kurz": "Zusätzliche Rückversicherung gekauft.", "text": "Für 2026 kaufte die Firma zusätzlichen Katastrophenschutz bei Rückversicherern. Das hob die Abgabequote im dritten Quartal 2026 auf 52,8 %." },
-    { "icon": "pin", "titel": "Nische mit wenig Konkurrenz", "kurz": "Große Anbieter ziehen sich zurück.", "text": "In sturmgefährdeten Gebieten haben große landesweite Versicherer ihr Geschäft verkleinert. ACIC zielt genau auf diese Lücke." }
+    { "icon": "pin", "titel": "Nische in Florida", "kurz": "Von großen Anbietern wenig bedient.", "text": "Laut Jahresbericht bietet ACIC Policen in Gebieten mit hoher Nachfrage an, die landesweite Versicherer wenig bedienen." }
   ],
   "risiken": [
     { "icon": "drop", "titel": "Hurrikane in Florida", "kurz": "Alles Geschäft in einem Staat.", "text": "Die Erlöse stammen aus Policen in Florida. Ein schwerer Sturm oder eine Häufung von Stürmen kann den Schutz der Rückversicherung übersteigen." },
@@ -41,10 +41,31 @@
     "richtig": 0,
     "text": "United Insurance Holdings. Die frühere Privatkunden-Tochter UPC kam 2023 unter staatliche Zwangsverwaltung."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "building", "titel": "Wer zahlt", "text": "Eigentümergemeinschaften, Vermieter und Seniorenheime in Florida, die ihre Gebäude versichern." },
+      { "icon": "shield", "titel": "Wofür", "text": "Gebäudeschutz gegen Sturm, Feuer, Hagel und Wasser; Vertrieb über AmRisc und andere Großhändler." },
+      { "icon": "loop", "titel": "Wie das Geld fließt", "text": "Prämien der Policen; 53 % der Bruttoprämien 2025 gab ACIC an Rückversicherer ab." }
+    ],
+    "beleg": [0, 1]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Wohnanlagen in Florida, die große Anbieter laut Bericht wenig bedienen: AmRisc, exklusiver Vertriebspartner, bringt 100 % der Erlöse mit Eigentümergemeinschaften.",
+    "beleg": [0]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-30", "art": "sonstiges", "text": "Der Verwaltungsrat beschließt eine Sonderdividende von 0,75 $ je Aktie, zahlbar am 11. Januar 2027.", "beleg": [5] },
+    { "datum": "2026-10-29", "art": "ergebnis", "text": "Drittes Quartal 2026: Nettogewinn 19,4 Mio. $ nach 32,5 Mio. $ im Vorjahresquartal.", "beleg": [2] },
+    { "datum": "2026-10-02", "art": "chefwechsel", "text": "Operativ- und Informationschef Christopher Griffith tritt zum 1. Oktober 2026 zurück.", "beleg": [4] }
+  ],
   "belege": [
     { "titel": "American Coastal Insurance: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1401521/000140152126000015/acic-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "American Coastal Insurance: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1401521/000140152126000008/acic-ex99_1.htm", "abgerufen": "2026-12-06" },
     { "titel": "American Coastal Insurance: Ergebnisse drittes Quartal 2026 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1401521/000140152126000042/acic-ex99_1.htm", "abgerufen": "2026-12-09" },
-    { "titel": "American Coastal Insurance: Quartalsbericht 30.09.2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/1401521/000140152126000045/acic-20260930.htm", "abgerufen": "2026-12-09" }
+    { "titel": "American Coastal Insurance: Quartalsbericht 30.09.2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/1401521/000140152126000045/acic-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "American Coastal Insurance: Form 8-K vom 02.10.2026 (Rücktritt Operativ- und Informationschef)", "url": "https://www.sec.gov/Archives/edgar/data/1401521/000140152126000039/acic-20261001.htm", "abgerufen": "2026-12-17" },
+    { "titel": "American Coastal Insurance: Form 8-K vom 30.11.2026 (Sonderdividende)", "url": "https://www.sec.gov/Archives/edgar/data/1401521/000140152126000047/acic-20261130.htm", "abgerufen": "2026-12-17" }
   ]
 }

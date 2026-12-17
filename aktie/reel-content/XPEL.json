@@ -1,24 +1,58 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "XPEL",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Begann als *Software*-Firma für Schnittmuster von Autoteilen.",
   "satz": "Ein Anbieter von Schutzfolien für Autolack und Fenster, der passgenaue Zuschnitte per Software liefert und die Folien auch selbst montiert.",
   "karte": "Schutzfolien für Autos",
   "bausteine": [
-    { "icon": "car", "name": "Lackfolie" },
-    { "icon": "home", "name": "Fensterfolie" },
-    { "icon": "code", "name": "Schnittdaten" }
+    {
+      "icon": "car",
+      "name": "Lackfolie"
+    },
+    {
+      "icon": "home",
+      "name": "Fensterfolie"
+    },
+    {
+      "icon": "code",
+      "name": "Schnittdaten"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Lackschutzfolie", "icon": "car", "anteil": 52, "text": "Durchsichtige Folie, die den Autolack vor Steinschlag und Kratzern schützt. 249,4 Mio. $." },
-      { "name": "Fensterfolie", "icon": "home", "anteil": 20, "text": "Tönungs- und Schutzfolien für Autoscheiben und Gebäudefenster. 94,5 Mio. $." },
-      { "name": "Montage", "icon": "gear", "anteil": 18, "text": "XPEL bringt Folien auch selbst an, etwa in eigenen Montagezentren. 87,0 Mio. $." },
-      { "name": "Software & Schnitt", "icon": "code", "anteil": 5, "text": "Zugang zur Schnittmuster-Datenbank und Guthaben für Zuschnitte. 25,3 Mio. $." },
-      { "name": "Sonstiges", "icon": "dots", "anteil": 4, "text": "Weitere Produkte und Dienstleistungen. 19,9 Mio. $." }
+      {
+        "name": "Lackschutzfolie",
+        "icon": "car",
+        "anteil": 52,
+        "text": "Durchsichtige Folie, die den Autolack vor Steinschlag und Kratzern schützt. 249,4 Mio. $."
+      },
+      {
+        "name": "Fensterfolie",
+        "icon": "home",
+        "anteil": 20,
+        "text": "Tönungs- und Schutzfolien für Autoscheiben und Gebäudefenster. 94,5 Mio. $."
+      },
+      {
+        "name": "Montage",
+        "icon": "gear",
+        "anteil": 18,
+        "text": "XPEL bringt Folien auch selbst an, etwa in eigenen Montagezentren. 87,0 Mio. $."
+      },
+      {
+        "name": "Software & Schnitt",
+        "icon": "code",
+        "anteil": 5,
+        "text": "Zugang zur Schnittmuster-Datenbank und Guthaben für Zuschnitte. 25,3 Mio. $."
+      },
+      {
+        "name": "Sonstiges",
+        "icon": "dots",
+        "anteil": 4,
+        "text": "Weitere Produkte und Dienstleistungen. 19,9 Mio. $."
+      }
     ]
   },
   "schaetzfrage": {
@@ -28,24 +62,125 @@
     "text": "265,8 von 476,2 Mio. $ Umsatz gingen 2025 in die USA, 8,4 % nach China."
   },
   "staerken": [
-    { "icon": "code", "titel": "Eigene Schnittmuster-Software", "kurz": "Über 90.000 Fahrzeugvorlagen.", "text": "Die Plattform DAP enthält Schnittmuster für über 90.000 Fahrzeuganwendungen. Händler schneiden damit die Folie passgenau zu." },
-    { "icon": "up", "titel": "Wachstum", "kurz": "Umsatz plus 13 % im Jahr 2025.", "text": "Der Umsatz stieg 2025 von 420,4 auf 476,2 Mio. $, am stärksten wuchs Fensterfolie mit plus 21,7 %." },
-    { "icon": "users", "titel": "Viele Kunden", "kurz": "Größter Kunde nur 3,4 % Umsatz.", "text": "2023 brachte der größte Kunde noch 10,5 % des Umsatzes, 2025 nur noch 3,4 %." }
+    {
+      "icon": "code",
+      "titel": "Eigene Schnittmuster-Software",
+      "kurz": "Über 90.000 Fahrzeugvorlagen.",
+      "text": "Die Plattform DAP enthält Schnittmuster für über 90.000 Fahrzeuganwendungen. Händler schneiden damit die Folie passgenau zu."
+    },
+    {
+      "icon": "up",
+      "titel": "Wachstum",
+      "kurz": "Umsatz plus 13 % im Jahr 2025.",
+      "text": "Der Umsatz stieg 2025 von 420,4 auf 476,2 Mio. $, am stärksten wuchs Fensterfolie mit plus 21,7 %."
+    },
+    {
+      "icon": "users",
+      "titel": "Viele Kunden",
+      "kurz": "Größter Kunde nur 3,4 % Umsatz.",
+      "text": "2023 brachte der größte Kunde noch 10,5 % des Umsatzes, 2025 nur noch 3,4 %."
+    }
   ],
   "risiken": [
-    { "icon": "factory", "titel": "Fremde Hersteller", "kurz": "Folien kommen von Lieferanten.", "text": "XPEL lässt seine Folien von Vertragsherstellern fertigen. Fällt ein Lieferant aus, kann die Ware knapp und teurer werden." },
-    { "icon": "car", "titel": "Abhängig vom Autokauf", "kurz": "Folien vor allem für Autos.", "text": "Der Großteil des Umsatzes hängt am Autogeschäft. Sinkt die Nachfrage nach Autos, etwa wegen hoher Zinsen oder Zölle, trifft das auch XPEL." },
-    { "icon": "globe", "titel": "Auslandsgeschäft", "kurz": "Rund 44 % außerhalb der USA.", "text": "Ein großer Teil geht nach Kanada, Europa und Asien. Wechselkurse, Zölle und Handelsregeln wirken direkt aufs Geschäft." }
+    {
+      "icon": "factory",
+      "titel": "Fremde Hersteller",
+      "kurz": "Folien kommen von Lieferanten.",
+      "text": "XPEL lässt seine Folien von Vertragsherstellern fertigen. Fällt ein Lieferant aus, kann die Ware knapp und teurer werden."
+    },
+    {
+      "icon": "car",
+      "titel": "Abhängig vom Autokauf",
+      "kurz": "Folien vor allem für Autos.",
+      "text": "Der Großteil des Umsatzes hängt am Autogeschäft. Sinkt die Nachfrage nach Autos, etwa wegen hoher Zinsen oder Zölle, trifft das auch XPEL."
+    },
+    {
+      "icon": "globe",
+      "titel": "Auslandsgeschäft",
+      "kurz": "Rund 44 % außerhalb der USA.",
+      "text": "Ein großer Teil geht nach Kanada, Europa und Asien. Wechselkurse, Zölle und Handelsregeln wirken direkt aufs Geschäft."
+    }
   ],
   "quiz": {
     "frage": "Welches Produkt bringt XPEL den meisten Umsatz?",
-    "optionen": ["Fensterfolie", "Lackschutzfolie", "Software"],
+    "optionen": [
+      "Fensterfolie",
+      "Lackschutzfolie",
+      "Software"
+    ],
     "richtig": 1,
     "text": "Lackschutzfolie brachte 2025 249,4 Mio. $, gut die Hälfte des Umsatzes."
   },
   "belege": [
-    { "titel": "XPEL: Jahresbericht Form 10-K für 2025 (Umsatz nach Produkten und Regionen, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1767258/000176725826000014/xpel-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "XPEL: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1767258/000176725826000007/xpelye2025earnings.htm", "abgerufen": "2026-12-06" },
-    { "titel":"XPEL: Form 8-K zu den Zahlen des dritten Quartals 2026 (04.11.2026)", "url":"https://www.sec.gov/Archives/edgar/data/1767258/000176725826000096/xpel-20261104.htm", "abgerufen":"2026-12-09" }
+    {
+      "titel": "XPEL: Jahresbericht Form 10-K für 2025 (Umsatz nach Produkten und Regionen, Risiken)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1767258/000176725826000014/xpel-20251231.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "XPEL: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1767258/000176725826000007/xpelye2025earnings.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "XPEL: Form 8-K zu den Zahlen des dritten Quartals 2026 (04.11.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1767258/000176725826000096/xpel-20261104.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "XPEL: Pressemitteilung drittes Quartal 2026 (Form 8-K, Exhibit 99.1, 04.11.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1767258/000176725826000096/xpelq32026earningsrelease.htm",
+      "abgerufen": "2026-12-17"
+    }
+  ],
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "car",
+        "titel": "Wer zahlt",
+        "text": "Freie Montagebetriebe, Autohäuser und Händler im Ausland; der größte Kunde brachte 2025 nur 3,4 %."
+      },
+      {
+        "icon": "box",
+        "titel": "Wofür",
+        "text": "Lack- und Fensterfolie, dazu Zugang zur Schnittmuster-Software DAP und Schulung."
+      },
+      {
+        "icon": "loop",
+        "titel": "Wie das Geld fließt",
+        "text": "Folie wird je Bestellung geliefert; für die Software fällt laut 10-K eine monatliche Gebühr an."
+      }
+    ],
+    "beleg": [
+      0
+    ]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Montagebetriebe erhalten Folie, Zuschnitt-Software und Schulung aus einer Hand; das hebt XPEL laut 10-K ab. Bruttomarge 2023: 41,0 %, 2025: 42,2 %.",
+    "vergleich": [
+      {
+        "name": "Eastman Chemical",
+        "text": "Nennt der 10-K als Hauptwettbewerber bei Lackschutzfolie (Marken LLumar, Suntek)."
+      },
+      {
+        "name": "Anbieter aus Korea und China",
+        "text": "Laut 10-K zahlreiche weitere Anbieter von Schutzfolie aus Korea und China."
+      }
+    ],
+    "beleg": [
+      0
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-11-04",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Umsatz 137,8 Mio. $ (Vorjahr 125,4 Mio. $), Bruttomarge 44,6 %.",
+      "beleg": [
+        3
+      ]
+    }
   ]
 }

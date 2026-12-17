@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "CTO",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Ein Vermieter von Einkaufszentren, der nebenbei eine *andere* Börsenfirma führt.",
   "satz": "CTO Realty Growth besitzt Einkaufs- und Mischnutzungszentren vor allem im Südosten und Südwesten der USA, vergibt Immobilienkredite und verwaltet die Firma Alpine Income.",
@@ -42,9 +42,37 @@
     "richtig": 0,
     "text": "CTO führt Alpine Income Property Trust (PINE) und hält Ende 2025 rund 15,4 % daran."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Mieter in 22 Zentren; kein Mieter brachte 2025 oder 2026 mehr als 10 % des Umsatzes."},
+      {"icon": "building", "titel": "Wofür", "text": "6,6 Mio. Quadratfuß Mietfläche in acht Staaten, dazu Kredite und Verwaltung von Alpine Income."},
+      {"icon": "wallet", "titel": "Wie das Geld fließt", "text": "9 Monate 2026: 112,2 Mio. $ Mieten, 15,4 Mio. $ Kreditzinsen, 4,3 Mio. $ Verwaltungsgebühr."}
+    ],
+    "beleg": [3, 0]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Beim Zukauf von Immobilien ist laut Bericht der Preis das wichtigste Mittel im Wettbewerb; Nettomarge 2025: 6,7 %.",
+    "vergleich": [
+      {"name": "REITs, Privatinvestoren", "text": "Laut 10-K konkurrieren REITs, Fonds und Privatanleger; manche sind laut Bericht besser etabliert."}
+    ],
+    "worauf": [
+      {"icon": "pct", "titel": "Zinskosten", "text": "Kredite 723,0 Mio. $ bei 4,7 % Zins; Zinsaufwand 2025: 26,9 Mio. $."},
+      {"icon": "building", "titel": "Zukäufe", "text": "2026 drei Zentren für 203,1 Mio. $ gekauft, finanziert über Aktien und Kredite."},
+      {"icon": "scale", "titel": "Vermietung", "text": "Ende September 2026: 92,4 % des Portfolios vermietet; Zona Rosa war beim Kauf zu 67 % vermietet."}
+    ],
+    "beleg": [0, 2, 3]
+  },
+  "zuletzt": [
+    {"datum": "2026-09-29", "art": "sonstiges", "text": "Neuer Kreditvertrag: 400 Mio. $ Kreditlinie bis 2030 und vier Termindarlehen zu je 150 Mio. $.", "beleg": [4]},
+    {"datum": "2026-10-27", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 46,9 Mio. $ nach 37,8 Mio. $ im Vorjahresquartal.", "beleg": [2, 3]}
+  ],
   "belege": [
     { "titel": "CTO Realty Growth: Jahresbericht 2025 (Form 10-K, Segmentangaben)", "url": "https://www.sec.gov/Archives/edgar/data/23795/000110465926017560/cto-20251231x10k.htm", "abgerufen": "2026-12-06" },
     { "titel": "CTO Realty Growth: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/23795/000110465926017542/cto-20260219xex99d1.htm", "abgerufen": "2026-12-06" },
-    { "titel": "CTO Realty Growth: Ergebnisse drittes Quartal 2026 (Pressemitteilung, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/23795/000110465926119170/cto-ex99d1.htm", "abgerufen": "2026-12-09" }
+    { "titel": "CTO Realty Growth: Ergebnisse drittes Quartal 2026 (Pressemitteilung, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/23795/000110465926119170/cto-ex99d1.htm", "abgerufen": "2026-12-09" },
+    {"titel": "CTO Realty Growth: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/23795/000110465926119165/cto-20260930x10q.htm", "abgerufen": "2026-12-17"},
+    {"titel": "CTO Realty Growth: Form 8-K vom 30.09.2026 (neuer Kreditvertrag, Item 1.01)", "url": "https://www.sec.gov/Archives/edgar/data/23795/000110465926112341/cto-20260929x8k.htm", "abgerufen": "2026-12-17"}
   ]
 }

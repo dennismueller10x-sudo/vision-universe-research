@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "USAS",
-  "stand": "2026-12-10",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Eine Silbermine, die laut Firma auch Amerikas größte *Antimon*-Mine ist.",
   "satz": "Ein Bergbauunternehmen, das in Mexiko und im US-Bundesstaat Idaho Silber, Zink, Blei, Kupfer und Antimon fördert.",
@@ -33,9 +33,34 @@
     "richtig": 1,
     "text": "Galena liegt im Silver Valley in Idaho. Die zweite Förderregion, Cosalá, liegt in Mexiko."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "factory", "titel": "Wer zahlt", "text": "Wenige Abnehmer von Erzkonzentrat, etwa Schmelzen und Metallhändler."},
+      {"icon": "gem", "titel": "Wofür", "text": "Silber-Kupfer- und Blei-Zink-Konzentrate aus Galena (Idaho) und Cosalá (Mexiko), dazu Antimon."},
+      {"icon": "wallet", "titel": "Wie das Geld fließt", "text": "Vorläufige Zahlung je Lieferung; der Preis folgt dem Metallpreis am Markt."}
+    ],
+    "beleg": [3]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Silber, Zink und Blei sind Rohstoffe mit Marktpreis, den die Firma nicht bestimmt; der Wettbewerb gilt laut Bericht als intensiv, 2025 stand ein Verlust von 87,4 Mio. $.",
+    "worauf": [
+      {"icon": "dollar", "titel": "Silber- und Metallpreise", "text": "2025 erzielte die Firma im Schnitt 39,13 $ je Unze Silber; Zink, Blei und Kupfer wirken mit."},
+      {"icon": "pct", "titel": "Kosten je Unze", "text": "Gesamtkosten (AISC) bis September 2026: 39,16 $ je Unze Silber; Jahresziel 30 bis 35 $."},
+      {"icon": "bank", "titel": "Geld für den Ausbau", "text": "Ende September 2026: 63,3 Mio. $ Bargeld, weitere 50 Mio. $ aus dem Kreditrahmen an Bedingungen."}
+    ],
+    "beleg": [0, 2, 3]
+  },
+  "zuletzt": [
+    {"datum": "2026-06-25", "art": "sonstiges", "text": "Americas schließt Phase 2 der Schacht-Erneuerung in Galena ab; die Förderkapazität des Schachts steigt laut Firma um 100 %.", "beleg": [4]},
+    {"datum": "2026-11-13", "art": "ergebnis", "text": "Americas meldet das dritte Quartal 2026: Umsatz 51,4 Mio. $, 68 % mehr als im Vorjahr, Rekord bei Silber.", "beleg": [2]}
+  ],
   "belege": [
     { "titel": "Americas Gold and Silver: Ergebnisse Gesamtjahr 2025 und Ausblick 2026 (Pressemitteilung)", "url": "https://investingnews.com/americas-gold-and-silver-announces-strong-full-year-2025-results-and-2026-guidance-with-30-annual-production-growth/", "abgerufen": "2026-12-06" },
     { "titel": "Americas Gold and Silver: Produktion 2025, Galena, Crescent und Antimon (SEC 6-K, Januar 2026)", "url": "https://www.sec.gov/Archives/edgar/data/1286973/000106299326000352/exhibit99-1.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Americas Gold and Silver: Ergebnisse drittes Quartal 2026 (SEC 6-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1286973/000106299326005951/exhibit99-1.htm", "abgerufen": "2026-12-10" }
+    { "titel": "Americas Gold and Silver: Ergebnisse drittes Quartal 2026 (SEC 6-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1286973/000106299326005951/exhibit99-1.htm", "abgerufen": "2026-12-10" },
+    {"titel": "Americas Gold and Silver: Annual Information Form 2025 (Form 40-F, Anlage 99.1, Wettbewerb, Abnehmer)", "url": "https://www.sec.gov/Archives/edgar/data/1286973/000106299326001679/exhibit99-1.htm", "abgerufen": "2026-12-17"},
+    {"titel": "Americas Gold and Silver: Schacht-Erneuerung Galena abgeschlossen (SEC 6-K, Juli 2026)", "url": "https://www.sec.gov/Archives/edgar/data/1286973/000106299326003657/exhibit99-1.htm", "abgerufen": "2026-12-17"}
   ]
 }

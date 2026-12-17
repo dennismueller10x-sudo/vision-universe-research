@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "NRDS",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Ein Geld-Ratgeber, den die *Anbieter* bezahlen.",
   "satz": "Ein Vergleichsportal für Kreditkarten, Kredite und Versicherungen, das Geld verdient, wenn Leser über die Seite bei einem Anbieter abschließen.",
@@ -29,7 +29,7 @@
   },
   "staerken": [
     { "icon": "up", "titel": "Breit aufgestellt", "kurz": "Fünf Produktbereiche statt einem.", "text": "2025 wuchs der Umsatz um 22 % auf 836,6 Mio. $. Versicherungen, Kredite und neue Bereiche legten zu, während Kreditkarten schrumpften." },
-    { "icon": "star", "titel": "Bekannte Marke", "kurz": "Vertrauen ist das Kapital.", "text": "Laut Jahresbericht setzt NerdWallet im Wettbewerb auf Tiefe der Ratgeber, Vertrauen der Nutzer, die eigene Marke und Besucher aus der Suche." },
+    { "icon": "star", "titel": "Eigene Marke", "kurz": "Laut Bericht der Wettbewerbsvorteil.", "text": "Laut Jahresbericht sieht NerdWallet seine Stärke in Tiefe der Ratgeber, Vertrauen der Nutzer, eigener Marke und Besuchern aus der Suche." },
     { "icon": "dollar", "titel": "Mit Gewinn", "kurz": "48,7 Mio. $ Nettogewinn 2025.", "text": "2025 blieb ein Nettogewinn von 48,7 Mio. $ und ein operativer Gewinn von 65,2 Mio. $. Im dritten Quartal 2026 kamen 239,6 Mio. $ Umsatz und 14,9 Mio. $ Gewinn." }
   ],
   "risiken": [
@@ -43,9 +43,30 @@
     "richtig": 1,
     "text": "Versicherungen brachten 280,8 Mio. $, gut ein Drittel des Umsatzes."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "bank", "titel": "Wer zahlt", "text": "Banken, Kreditgeber und Versicherer zahlen, wenn ein Leser über die Seite einen Abschluss macht." },
+      { "icon": "search", "titel": "Wofür", "text": "Ratgeber, Rechner und Vergleiche zu Karten, Krediten, Konten und Versicherungen." },
+      { "icon": "dollar", "titel": "Wie das Geld fließt", "text": "Gebühr je Vorgang, etwa je Klick, Kontakt oder bewilligter Karte. 2025: 836,6 Mio. $ Umsatz." }
+    ],
+    "beleg": [0]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Auch Bankrate, Credit Karma und LendingTree vergleichen Finanzprodukte. NerdWallet gab 2025 rund 70 % des Umsatzes für Marketing aus, die operative Marge lag bei 8 %.",
+    "worauf": [
+      { "icon": "search", "titel": "Besucher aus der Suche", "text": "Ändert Google seine Regeln oder die KI-Suche, kann der Verkehr sinken. Das nennt der Bericht als Risiko." },
+      { "icon": "mega", "titel": "Hohe Marketingkosten", "text": "Marketing kostete 2025 584,7 Mio. $ von 836,6 Mio. $ Umsatz; im 3. Quartal 2026 waren es 173,2 von 239,6 Mio. $." },
+      { "icon": "bank", "titel": "Zahlende Partner", "text": "Banken und Versicherer zahlen nur je Vorgang. Kürzen sie ihre Budgets, sinkt der Umsatz." }
+    ],
+    "beleg": [0, 3]
+  },
+  "zuletzt": [{ "datum": "2026-11-05", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 239,6 Mio. $ (plus 11 %), Nettogewinn 14,9 Mio. $ nach 26,3 Mio. $ im Vorjahr.", "beleg": [2] }],
   "belege": [
     { "titel": "NerdWallet: Jahresbericht 2025 (Form 10-K, Umsatz nach Produktbereichen, Risikofaktoren)", "url": "https://www.sec.gov/Archives/edgar/data/1625278/000162527826000014/nrds-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "NerdWallet: Ergebnisse viertes Quartal und Gesamtjahr 2025", "url": "https://investors.nerdwallet.com/news-releases/news-release-details/nerdwallet-reports-fourth-quarter-and-full-year-2025-results", "abgerufen": "2026-12-06" },
-    { "titel": "NerdWallet: Ergebnisse drittes Quartal 2026 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1625278/000162527826000069/earningsreleaseq3fy26.htm", "abgerufen": "2026-12-09" }
+    { "titel": "NerdWallet: Ergebnisse drittes Quartal 2026 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1625278/000162527826000069/earningsreleaseq3fy26.htm", "abgerufen": "2026-12-09" },
+    { "titel": "NerdWallet: Quartalsbericht Form 10-Q zum 30.09.2026 (Kosten, Marketing)", "url": "https://www.sec.gov/Archives/edgar/data/1625278/000162527826000068/nrds-20260930.htm", "abgerufen": "2026-12-17" }
   ]
 }
