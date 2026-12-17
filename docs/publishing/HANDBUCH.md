@@ -169,6 +169,8 @@ Alles frei lesbar und für Google und KI-Suchen gebaut (statisches HTML, `NewsAr
    Aufmacher 16:9 (1600 × 900), im Text `"bild"` je Abschnitt, Porträts mit `"stil": "portrait"`.
 5. Bauen: `node products/insights/build.mjs`; Prüfung: `node --test "products/insights/tests/*.test.mjs"` (aktuell gebaut,
    Pflichtfelder, Bildnachweise, Quellen, Wortwahl, JSON-LD, Magazin-Dateien, Übersicht/Feed/Sitemap vollständig).
+   Der Bau legt je JPEG-Bild Verkleinerungen auf 320 und 800 px unter `insights/img/v/` an (ImageMagick `convert`, IN-30);
+   sie gehören in denselben Commit. Die Übersicht lädt so auf dem Handy rund 0,9 statt 5,2 MB.
 6. Owner sieht es sich live an; Korrekturen kommen als eigener kleiner PR. Kein KI-Hinweis am Text (Owner 10.11.2026):
    der Owner liest jeden Artikel und trägt die redaktionelle Verantwortung; KI-Bilder behalten „KI-Bild“.
 

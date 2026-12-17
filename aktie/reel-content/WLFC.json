@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "WLFC",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Hier mieten Fluggesellschaften ihre *Triebwerke*.",
   "satz": "Willis Lease vermietet Flugzeugtriebwerke und Flugzeuge an Airlines, kümmert sich um ihre Wartung und verkauft Ersatzteile.",
@@ -28,7 +28,7 @@
     "text": "Die durchschnittliche Auslastung lag 2025 bei 84,9 %, nach 82,9 % im Jahr davor."
   },
   "staerken": [
-    { "icon": "plane", "titel": "Große Flotte", "kurz": "341 Triebwerke, 31 Flugzeuge.", "text": "Ende September 2026 umfasste das Portfolio 341 Triebwerke, 31 Flugzeuge und ein Schiff. Im August 2026 kaufte Willis ein Portfolio mit 12 Flugzeugen und 13 Ersatztriebwerken." },
+    { "icon": "plane", "titel": "Breites Portfolio", "kurz": "341 Triebwerke, 31 Flugzeuge.", "text": "Ende September 2026 umfasste das Portfolio 341 Triebwerke, 31 Flugzeuge und ein Schiff. Im August 2026 kaufte Willis ein Portfolio mit 12 Flugzeugen und 13 Ersatztriebwerken." },
     { "icon": "loop", "titel": "Mehrere Erlösquellen", "kurz": "Miete, Wartung, Teile.", "text": "Neben der Miete verdient Willis an Wartungsrücklagen, Ersatzteilen und Wartungsdiensten rund um dieselben Triebwerke." },
     { "icon": "up", "titel": "Wachsender Umsatz", "kurz": "Plus 28 % im Jahr 2025.", "text": "Der Umsatz stieg 2025 um 28,3 % auf 730,2 Mio. $. In den ersten neun Monaten 2026 lag er bei 634,7 Mio. $ nach 536,6 Mio. $ im Vorjahr." }
   ],
@@ -43,10 +43,47 @@
     "richtig": 1,
     "text": "Mieten brachten 291,6 Mio. $, das sind 40 % des Umsatzes."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "plane", "titel": "Wer zahlt", "text": "Airlines und Wartungsbetriebe mieten; ein Kunde stand 2025 für 13 % der Mieteinnahmen."},
+      {"icon": "gear", "titel": "Wofür", "text": "Ersatztriebwerke und Flugzeuge, dazu Wartung und Ersatzteile über die Tochter Willis Aero."},
+      {"icon": "wallet", "titel": "Wie das Geld fließt", "text": "Monatliche Miete, Wartungsrücklagen nach Nutzung und Gewinne, wenn Triebwerke weitergegeben werden."}
+    ],
+    "beleg": [3]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Kunden nutzen laut Bericht oft mehrere Vermieter, größere Rivalen wie AerCap haben mehr Mittel; Nettomarge 2025: 15,6 %.",
+    "worauf": [
+      {
+        "icon": "plane",
+        "titel": "Auslastung der Flotte",
+        "text": "Miete fließt nur für vermietete Triebwerke; Auslastung 2025: 84,9 % nach 82,9 % im Jahr davor."
+      },
+      {
+        "icon": "bank",
+        "titel": "Schulden und Zinsen",
+        "text": "Ende 2025 liefen 2,7 Mrd. $ Kredite, davon 732,7 Mio. $ mit variablem Zins."
+      },
+      {
+        "icon": "users",
+        "titel": "Zahlungsfähige Airlines",
+        "text": "Gerät ein Mieter in Not, kann die Miete ausfallen und das Triebwerk muss neu vermietet werden."
+      }
+    ],
+    "beleg": [0, 3]
+  },
+  "zuletzt": [
+    {"datum": "2026-08-24", "art": "uebernahme", "text": "Willis schließt die Übernahme des WNG-Portfolios ab; Grundpreis 379,3 Mio. $ vor Anpassungen.", "beleg": [2]},
+    {"datum": "2026-11-03", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 246,3 Mio. $ (plus 34 %), Nettogewinn 11,7 Mio. $ nach 24,3 Mio. $ im Vorjahr.", "beleg": [1]},
+    {"datum": "2026-12-04", "art": "sonstiges", "text": "Willis bestellt 30 LEAP-1A- und 30 LEAP-1B-Ersatztriebwerke bei CFM; insgesamt sind 130 LEAP-Triebwerke zugesagt.", "beleg": [4]}
+  ],
   "belege": [
     { "titel": "Willis Lease Finance: Rekordergebnisse 2025 (Pressemitteilung, Erlösarten und Flotte)", "url": "https://www.stocktitan.net/news/WLFC/willis-lease-finance-corporation-reports-record-2025-financial-vh5xp468ww8t.html", "abgerufen": "2026-12-06" },
     { "titel": "Willis Lease Finance: Quartalsbericht zum 30. September 2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/1018164/000101816426000094/wlfc-20260930.htm", "abgerufen": "2026-12-09" },
     { "titel": "Willis Lease Finance: Abschluss der Übernahme des WNG-Portfolios (8-K vom 25.08.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1018164/000101816426000072/wlfc-20260824.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Willis Lease Finance: Jahresbericht Form 10-K 2025", "url": "https://www.wlfc.global/hubfs/PDFs/SEC%20Filings/FORM%2010-K/WLFC-2025.12.31-10K.pdf?hsLang=en", "abgerufen": "2026-12-06" }
+    { "titel": "Willis Lease Finance: Jahresbericht Form 10-K 2025", "url": "https://www.wlfc.global/hubfs/PDFs/SEC%20Filings/FORM%2010-K/WLFC-2025.12.31-10K.pdf?hsLang=en", "abgerufen": "2026-12-06" },
+    {"titel": "Willis Lease Finance: Form 8-K vom 09.12.2026 (Bestellung LEAP-Ersatztriebwerke, Item 1.01)", "url": "https://www.sec.gov/Archives/edgar/data/1018164/000101816426000096/wlfc-20261204.htm", "abgerufen": "2026-12-17"}
   ]
 }
