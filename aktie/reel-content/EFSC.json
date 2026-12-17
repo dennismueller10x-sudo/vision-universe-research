@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "EFSC",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Eine Bank aus Missouri, die Prämien für *Lebensversicherungen* finanziert.",
   "satz": "Eine Geschäftsbank aus Clayton (Missouri) mit Standorten in sieben US-Bundesstaaten, die vor allem Firmen, Unternehmer und vermögende Kunden betreut.",
@@ -42,9 +42,29 @@
     "richtig": 1,
     "text": "Arizona, Kalifornien, Florida, Kansas, Missouri, Nevada und New Mexico – dazu Kredit- und Einlagenbüros in weiteren Staaten."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Firmen, Unternehmer und vermögende Kunden, vor allem in sieben US-Bundesstaaten." },
+      { "icon": "bank", "titel": "Wofür", "text": "Firmenkredite, Spezialkredite (SBA, Lebensversicherungs-Prämien), Konten und Zahlungsverkehr." },
+      { "icon": "pct", "titel": "Wie das Geld fließt", "text": "Kreditzinsen minus Einlagenzinsen: 2025 rund 85 % der Erträge; dazu Gebühren." }
+    ],
+    "beleg": [0, 3]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Hausverwaltungen, Eigentümergemeinschaften und Kanzleien führen laufende Konten bei der Bank, das macht Einlagen günstig: 33 % waren Ende September 2026 unverzinst.",
+    "beleg": [0, 3]
+  },
+  "zuletzt": [
+    { "datum": "2026-10-21", "art": "ergebnis", "text": "Drittes Quartal 2026: Nettogewinn 42,4 Mio. $, je Aktie 1,14 $ (Vorjahresquartal 1,19 $).", "beleg": [2] },
+    { "datum": "2026-06-17", "art": "sonstiges", "text": "Nachrangige Anleihe über 175 Mio. $ mit 6,25 % Zins bis 2036 ausgegeben.", "beleg": [4] }
+  ],
   "belege": [
     { "titel": "Enterprise Financial Services: Jahresbericht 2025 (Form 10-K, Erträge, Kredite, Einlagen)", "url": "https://www.sec.gov/Archives/edgar/data/1025835/000102583526000058/efsc-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "Enterprise Financial Services: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, SEC 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1025835/000102583526000023/ex991financialstatementsan.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Enterprise Financial Services: Ergebnisse drittes Quartal 2026 (Pressemitteilung, SEC 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1025835/000102583526000185/ex991financialstatementsan.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Enterprise Financial Services: Ergebnisse drittes Quartal 2026 (Pressemitteilung, SEC 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1025835/000102583526000185/ex991financialstatementsan.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Enterprise Financial Services: Quartalsbericht bis 30.09.2026 (Form 10-Q, Dokument, Einlagen)", "url": "https://www.sec.gov/Archives/edgar/data/1025835/000102583526000190/efsc-20260930.htm", "abgerufen": "2026-12-17" },
+    { "titel": "Enterprise Financial Services: Nachrangige Anleihe über 175 Mio. $ (Form 8-K, 17.06.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1025835/000110465926075113/tm2618148d1_8k.htm", "abgerufen": "2026-12-17" }
   ]
 }

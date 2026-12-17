@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "RARE",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Zwei neue Zulassungen, 20 % weniger Stellen, neuer *Interims-Chef*.",
   "satz": "Biotech aus Kalifornien mit Medikamenten gegen seltene Erbkrankheiten. Seit dem 5. Dezember 2026 leitet Howard Horn die Firma interimistisch.",
@@ -42,11 +42,36 @@
     "richtig": 1,
     "text": "Crysvita brachte 2025 481 von 673 Mio. $ Umsatz, also gut sieben von zehn Dollar."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Partner Kyowa Kirin (45 % vom Umsatz 2025), dazu Großhändler und Apotheken-Verteiler." },
+      { "icon": "health", "titel": "Wofür", "text": "Medikamente gegen seltene Erbkrankheiten: Crysvita, Dojolvi, Evkeeza und Mepsevii." },
+      { "icon": "loop", "titel": "Wie das Geld fließt", "text": "Je Lieferung; bei Crysvita in USA und Kanada teilen sich Ultragenyx und Kyowa Kirin den Gewinn." }
+    ],
+    "beleg": [0, 3]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Für Crysvita (XLH, TIO) kennt Ultragenyx laut 10-K kein Konkurrenzmittel in Entwicklung. Crysvita brachte 2025 481 Mio. $, 71 % vom Umsatz.",
+    "vergleich": [
+      { "name": "Arrowhead Pharmaceuticals", "text": "Entwickelt mit Zodasiran ein Mittel gegen HoFH, also im Feld von Evkeeza (laut 10-K)." },
+      { "name": "Eli Lilly (Dicerna)", "text": "Entwickelt mit Solbinsiran ein Mittel gegen HoFH, also im Feld von Evkeeza (laut 10-K)." }
+    ],
+    "beleg": [0]
+  },
+  "zuletzt": [
+    { "datum": "2026-10-30", "art": "verkauf", "text": "Gutschein für beschleunigte Prüfung (nach GENGLYCOS-Zulassung) für 210 Mio. $ verkauft; 20 % gehen an die US-Gesundheitsbehörde NIH.", "beleg": [5] },
+    { "datum": "2026-11-20", "art": "verkauf", "text": "Zweiter Prüfgutschein (nach FAYUVI-Zulassung) für 203 Mio. $ verkauft; 16 Mio. $ gehen an einen Lizenzgeber.", "beleg": [6] },
+    { "datum": "2026-12-04", "art": "chefwechsel", "text": "Chef Emil Kakkis trat zurück; Finanzchef Howard Horn führt die Firma seit 5. Dezember interimistisch.", "beleg": [4] }
+  ],
   "belege": [
     { "titel": "Ultragenyx: Jahresbericht 2025 (Form 10-K, Erlöse nach Produkt, Partner, Studien)", "url": "https://www.sec.gov/Archives/edgar/data/1515673/000119312526057329/rare-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "Ultragenyx: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://biospace.com/press-releases/ultragenyx-reports-fourth-quarter-and-full-year-2025-financial-results-and-corporate-update", "abgerufen": "2026-12-06" },
     { "titel": "Ultragenyx: Ergebnisse drittes Quartal 2026 (Anlage 99.1 zur Form 8-K vom 3. November 2026, Produkte, Restrukturierung)", "url": "https://www.sec.gov/Archives/edgar/data/1515673/000119312526445342/rare-ex99_1.htm", "abgerufen": "2026-12-09" },
     { "titel": "Ultragenyx: Quartalsbericht zum 30. September 2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/1515673/000119312526445718/rare-20260930.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Ultragenyx: Wechsel an der Spitze (Form 8-K, Item 5.02, 4. Dezember 2026)", "url": "https://www.sec.gov/Archives/edgar/data/1515673/000119312526488949/rare-20261204.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Ultragenyx: Wechsel an der Spitze (Form 8-K, Item 5.02, 4. Dezember 2026)", "url": "https://www.sec.gov/Archives/edgar/data/1515673/000119312526488949/rare-20261204.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Ultragenyx: Verkauf des Prüfgutscheins für 210 Mio. $ (Form 8-K, Item 2.01, 30. Oktober 2026)", "url": "https://www.sec.gov/Archives/edgar/data/1515673/000119312526445342/rare-20261030.htm", "abgerufen": "2026-12-17" },
+    { "titel": "Ultragenyx: Verkauf des zweiten Prüfgutscheins für 203 Mio. $ (Form 8-K, Item 2.01, 20. November 2026)", "url": "https://www.sec.gov/Archives/edgar/data/1515673/000119312526472306/rare-20261120.htm", "abgerufen": "2026-12-17" }
   ]
 }
