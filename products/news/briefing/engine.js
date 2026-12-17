@@ -335,12 +335,7 @@
       source: "Liquide US-Aktien (≥ 20 Mio. USD Umsatz, ≥ 5 USD) · Tagesschluss" };
   }
 
-  /* Rotation (Owner 17.12.2026): Die KGV-Karte erscheint nicht in drei Ausgaben hintereinander.
-     War sie in den beiden letzten Ausgaben dabei, setzt sie aus und macht Platz für andere Themen. */
-  var VALUATION_PAUSE = 2;
   function cardValuation(inp, session) {
-    var recent = (inp.recentCards || []).slice(0, VALUATION_PAUSE);
-    if (recent.length && recent.some(function (ids) { return (ids || []).indexOf("valuation") >= 0; })) return null;
     var rows = [];
     MEGACAPS.forEach(function (t) {
       var s = inp.stocks[t], f = inp.sec[t];
@@ -515,6 +510,14 @@
       third.kept[3] || null,
       cardPicture(inp)
     ].filter(Boolean);
+    /* Redaktion statt fester Regel (Owner 17.12.2026: jeden Tag neu denken): radar.karten.aus nennt die
+       eigenen Karten, die an diesem Tag nichts Neues sagen (z. B. "valuation"). Der Überblick bleibt immer. */
+    var aus = (inp.radar && inp.radar.karten && Array.isArray(inp.radar.karten.aus)) ? inp.radar.karten.aus : [];
+    var redaktion = [];
+    if (aus.length) cards = cards.filter(function (c) {
+      if (c.id === "overview" || aus.indexOf(c.id) < 0) return true;
+      redaktion.push({ id: c.id, title: c.title, reason: "Redaktion: heute nicht im Heft" }); return false;
+    });
     third.kept.slice(4).forEach(function (c) { cards.splice(cards.length - 1, 0, c); });
     // Aufbau je Tag: Karten mit lead stehen direkt hinter dem Überblick (Makro-Tag, Bank-Tag ...).
     var leads = cards.filter(function (c) { return c.lead; });
@@ -522,7 +525,7 @@
     var agenda = cardAgenda(inp.radar, session);
     if (agenda.card) cards.push(agenda.card);
     out.cards = cards;
-    out.dropped = third.dropped.concat(agenda.dropped);
+    out.dropped = third.dropped.concat(agenda.dropped, redaktion);
     out.topics = { shown: topics.cards.map(function (c) { return c.topic; }), considered: topics.considered };
     out.counts = { MARKET: 0, OWN: 0, THIRD: 0, AGENDA: 0 };
     cards.forEach(function (c) { out.counts[c.type]++; });

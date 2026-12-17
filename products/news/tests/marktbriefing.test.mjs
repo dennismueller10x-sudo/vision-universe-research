@@ -86,12 +86,13 @@ test('MB-1 frische Sitzung: Karten aller Arten, Einordnung und Bewertung als eig
   assert.ok(b.counts.MARKET + b.counts.OWN === b.cards.length);
 });
 
-test('MB-1b Rotation: KGV-Karte setzt aus, wenn sie in den zwei letzten Ausgaben lief', () => {
-  const ids = (rc) => Engine.buildBriefing(inputs({ recentCards: rc })).cards.map((c) => c.id);
-  assert.ok(!ids([['overview', 'valuation'], ['overview']]).includes('valuation'));
-  assert.ok(!ids([['overview'], ['valuation']]).includes('valuation'));
-  assert.ok(ids([['overview'], ['breadth'], ['valuation']]).includes('valuation'));
-  assert.ok(ids([]).includes('valuation'));
+test('MB-1b Redaktion: radar.karten.aus nimmt eigene Karten für einen Tag heraus, der Überblick bleibt', () => {
+  const b = Engine.buildBriefing(inputs({ radar: { items: [], karten: { aus: ['valuation', 'overview'] } } }));
+  const ids = b.cards.map((c) => c.id);
+  assert.ok(!ids.includes('valuation'));
+  assert.ok(ids.includes('overview'));
+  assert.ok(b.dropped.some((d) => d.id === 'valuation' && /Redaktion/.test(d.reason)));
+  assert.ok(Engine.buildBriefing(inputs()).cards.some((c) => c.id === 'valuation'));
 });
 
 test('MB-2 Frische: hängt eine Pflicht-Eingabe hinterher, entsteht kein Briefing', () => {
