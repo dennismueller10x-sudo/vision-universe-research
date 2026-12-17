@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "EGY",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Eine Ölfirma aus *Houston*, die ihr Öl fast nur in Afrika fördert.",
   "satz": "VAALCO fördert Rohöl vor der Küste von Gabun, in der Wüste Ägyptens und vor der Elfenbeinküste und verkauft es zum Weltmarktpreis.",
@@ -43,9 +43,34 @@
     "richtig": 1,
     "text": "In Houston, Texas. Von 281 Vollzeitkräften arbeiteten Ende 2025 aber 159 in Gabun."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "truck", "titel": "Wer zahlt", "text": "Ölabnehmer: In Gabun und Ägypten ging 2025 das gesamte Öl an je einen Abnehmer." },
+      { "icon": "drop", "titel": "Wofür", "text": "Rohöl aus Gabun, Ägypten und der Elfenbeinküste, übergeben bei der Verladung auf Tanker." },
+      { "icon": "dollar", "titel": "Wie das Geld fließt", "text": "Je Verladung zum Marktpreis: 2025 im Schnitt 56,11 $ je Fass Öläquivalent, 359,3 Mio. $ Umsatz." }
+    ],
+    "beleg": [0,  2]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Rohöl ist austauschbar: Vaalco verkauft zum Marktpreis und kann ihn nicht lenken. 2025 fiel der Erlös je Fass Öläquivalent von 65,64 auf 56,11 $.",
+    "worauf": [
+      { "icon": "down", "titel": "Ölpreis", "text": "Der Umsatz fiel 2025 von 479,0 auf 359,3 Mio. $, vor allem wegen des niedrigeren Preises und weniger Fördermenge." },
+      { "icon": "gear", "titel": "Förderkosten", "text": "Die Förderkosten lagen 2025 bei 158,2 Mio. $, etwa 44 % des Umsatzes von 359,3 Mio. $." },
+      { "icon": "search", "titel": "Neue Bohrungen", "text": "Im 3. Quartal 2026 stieg die Förderung um 21 % zum Vorquartal; das Baobab-Feld läuft seit Juni wieder." }
+    ],
+    "beleg": [0,  2,  3]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-05", "art": "ergebnis", "text": "Drittes Quartal 2026: Förderung 21 % über dem Vorquartal, Nettoverlust 39,8 Mio. $, vor allem durch Verluste aus Preisabsicherungen.", "beleg": [3] },
+    { "datum": "2026-10-07", "art": "sonstiges", "text": "Das Bohrprogramm vor Gabun ist abgeschlossen; die letzte Bohrung liefert rund 2.000 Fass Öl am Tag (brutto).", "beleg": [4] }
+  ],
   "belege": [
     { "titel": "VAALCO Energy: Jahresbericht 2025 (Form 10-K, Note 19 Segmentinformation)", "url": "https://www.sec.gov/Archives/edgar/data/894627/000089462726000013/egy-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "VAALCO Energy: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/894627/000089462726000009/ex-991q42025earningsrelease.htm", "abgerufen": "2026-12-06" },
-    { "titel": "VAALCO Energy: Quartalsbericht bis 30.09.2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/894627/000089462726000061/egy-20260930.htm", "abgerufen": "2026-12-09" }
+    { "titel": "VAALCO Energy: Quartalsbericht bis 30.09.2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/894627/000089462726000061/egy-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "VAALCO Energy: Ergebnisse drittes Quartal 2026 (Pressemitteilung, Exhibit 99.1, 05.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/894627/000089462726000058/ex-991q32026earningsrelease.htm", "abgerufen": "2026-12-17" },
+    { "titel": "VAALCO Energy: Operative Mitteilung zum Bohrprogramm (Exhibit 99.1, 07.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/894627/000089462726000054/exhibit991vaalcoprovidespo.htm", "abgerufen": "2026-12-17" }
   ]
 }
