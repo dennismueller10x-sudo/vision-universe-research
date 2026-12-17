@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "CVLG",
-  "stand": "2026-12-10",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Die Spedition, die auch Fracht *ohne eigenen Lkw* bewegt.",
   "satz": "Ein US-Logistiker mit Lkw-Flotte, Lagerhallen und Frachtvermittlung, der Waren eilig oder auf festen Routen für Firmen fährt.",
@@ -29,7 +29,7 @@
   },
   "staerken": [
     { "icon": "dots", "titel": "Vier Standbeine", "kurz": "Fahren, vermitteln, lagern.", "text": "Express, feste Flotten, Vermittlung und Lager verteilen das Geschäft auf mehrere Arten von Logistik." },
-    { "icon": "lock", "titel": "Feste Kundenflotten", "kurz": "Planbare Aufträge.", "text": "Hier fahren Lkw und Fahrer fest für einzelne Kunden. Die Sparte setzte im Quartal bis September 2026 115,1 Mio. $ um, nach 105,0 Mio. $ im Vorjahresquartal." },
+    { "icon": "lock", "titel": "Feste Kundenflotten", "kurz": "Meist mit Vertrag.", "text": "Hier fahren Lkw und Fahrer fest für einzelne Kunden. Die Sparte setzte im Quartal bis September 2026 115,1 Mio. $ um, nach 105,0 Mio. $ im Vorjahresquartal." },
     { "icon": "up", "titel": "Zukauf in der Vermittlung", "kurz": "Star Logistics Solutions.", "text": "Die Vermittlung (u. a. Star Logistics Solutions) setzte im Quartal bis September 2026 121,6 Mio. $ um, nach 72,2 Mio. $ im Vorjahresquartal." }
   ],
   "risiken": [
@@ -43,10 +43,36 @@
     "richtig": 1,
     "text": "Die festen Kundenflotten brachten 403,2 Mio. $, knapp vor den Express-Transporten mit 373,3 Mio. $."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Speditionen, Paketdienste, Händler, Hersteller; die zehn größten Kunden: 44 % des Umsatzes."},
+      {"icon": "truck", "titel": "Wofür", "text": "Fracht fahren mit eigenen Lkw, Fracht an fremde Spediteure vermitteln und Lagerarbeit."},
+      {"icon": "wallet", "titel": "Wie das Geld fließt", "text": "Je Fahrt und Meile; feste Flotten laufen über Verträge, rund 80 % der Flotte unter Langzeitvertrag."}
+    ],
+    "beleg": [5, 2]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Laut Bericht entscheiden im Frachtgeschäft Service und Preis; Tausende Spediteure, keiner beherrscht den Markt. 2025: 2,9 Mio. $ operativer Gewinn bei 1,16 Mrd. $ Umsatz.",
+    "worauf": [
+      {"titel": "Frachtpreise und Auslastung", "text": "Kunden holen Angebote mehrerer Spediteure ein; sinkende Raten drücken den Gewinn.", "icon": "chart"},
+      {"titel": "Fahrer und Kosten", "text": "Fahrer sind knapp; Löhne, Ausrüstung und Technik werden laut Firma teurer.", "icon": "users"},
+      {"titel": "Langzeitverträge", "text": "Rund 80 % der Flotte fuhren Ende Q3 2026 unter Langzeitverträgen mit Kunden.", "icon": "lock"}
+    ],
+    "beleg": [5, 2]
+  },
+  "zuletzt": [
+    {"datum": "2026-06-23", "art": "sonstiges", "text": "Covenant erhöht die Kreditlinie auf bis zu 130 Mio. $ und verlängert sie bis Juni 2031.", "beleg": [4]},
+    {"datum": "2026-10-29", "art": "ergebnis", "text": "Covenant meldet für das dritte Quartal 2026 0,40 $ Gewinn je Aktie und rund 80 % der Flotte unter Langzeitverträgen.", "beleg": [2]}
+  ],
   "belege": [
     { "titel": "Covenant Logistics Group: Ergebnisse viertes Quartal 2025 (Pressemitteilung, Anlage 99.1 zum 8-K)", "url": "https://www.boardroomalpha.com/sec/cvlg-8-k-2026-01-29-0001008886-26-000017/exhibit991.htm", "abgerufen": "2026-12-06" },
     { "titel": "Covenant Logistics Group Announces Fourth Quarter 2025 Financial and Operating Results (Barchart)", "url": "https://www.barchart.com/story/news/37307181/covenant-logistics-group-announces-fourth-quarter-2025-financial-and-operating-results", "abgerufen": "2026-12-06" },
     { "titel": "Covenant Logistics Group: Ergebnisse drittes Quartal 2026 (Pressemitteilung, SEC Anlage 99.1 zum 8-K vom 29.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/928658/000100888626000226/exhibit991.htm", "abgerufen": "2026-12-10" },
-    { "titel": "Covenant Logistics Group: 8-K vom 23.11.2026 (Bonusprogramm 2027, Dividende 0,07 $; kein Chefwechsel)", "url": "https://www.sec.gov/Archives/edgar/data/928658/000100888626000252/form8k.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Covenant Logistics Group: 8-K vom 23.11.2026 (Bonusprogramm 2027, Dividende 0,07 $; kein Chefwechsel)", "url": "https://www.sec.gov/Archives/edgar/data/928658/000100888626000252/form8k.htm", "abgerufen": "2026-12-09" },
+    {"titel": "Covenant Logistics Group: 8-K vom 23.06.2026 (Kreditvertrag, Item 1.01)", "url": "https://www.sec.gov/Archives/edgar/data/928658/000100888626000179/form8k.htm", "abgerufen": "2026-12-17"},
+    {"titel": "Covenant Logistics Group: Jahresbericht 2025 (Form 10-K, Wettbewerb, Kunden)", "url": "https://www.sec.gov/Archives/edgar/data/928658/000143774926006086/cvti20251231_10k.htm", "abgerufen": "2026-12-17"},
+    {"titel": "Covenant Logistics Group: Quartalsbericht Form 10-Q zum 30.09.2026", "url": "https://www.sec.gov/Archives/edgar/data/928658/000143774926035431/cvti20260930_10q.htm", "abgerufen": "2026-12-17"}
   ]
 }
