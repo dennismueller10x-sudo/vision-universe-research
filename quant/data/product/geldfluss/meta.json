@@ -1,49 +1,41 @@
 {
  "schemaVersion": "geldfluss-1.0.0",
  "method": "geldfluss-m1",
- "generatedAt": "2026-12-16T05:02:17Z",
+ "generatedAt": "2026-12-17T05:01:55Z",
  "source": "SEC EDGAR XBRL (10-K, 20-F, 40-F, 10-Q): Rechenstruktur, Werte und Bezeichnungen der Berichte",
  "shardBy": "core/identity.js#shardKey",
  "rows": "rows/<shardKey>.json",
  "counts": {
-  "universe": 5290,
-  "withCik": 5278,
-  "withFlow": 3683,
+  "universe": 5285,
+  "withCik": 5272,
+  "withFlow": 3677,
   "skipped": 1595,
-  "unchanged": 5033,
-  "rebuilt": 245,
+  "unchanged": 5038,
+  "rebuilt": 234,
   "errors": 0,
   "deferred": 0,
-  "requests": 5488,
+  "requests": 5388,
   "labelsWithoutGerman": 612
  },
  "validation": {
   "mode": "SEC-Frames",
-  "referenceValues": 83596,
+  "referenceValues": 83611,
   "tolerance": 0.02,
-  "removed": 2,
+  "removed": 1,
   "mismatches": {
-   "FEIM": {
-    "end": "2024-04-30",
+   "BRTX": {
+    "end": "2025-12-31",
     "art": "Ergebnis",
-    "wert": 5594000,
+    "wert": -14241975,
     "sec": [
-     5594
-    ]
-   },
-   "PMCB": {
-    "end": "2025-04-30",
-    "art": "Umsatz",
-    "wert": 41512561,
-    "sec": [
-     0
+     -14550632
     ]
    }
   }
  },
  "skippedReasons": {
-  "keine Jahreswerte nach US-GAAP (z. B. IFRS-Bericht)": 547,
-  "Abgleich mit der SEC: Ergebnis weicht ab": 308,
+  "keine Jahreswerte nach US-GAAP (z. B. IFRS-Bericht)": 546,
+  "Abgleich mit der SEC: Ergebnis weicht ab": 309,
   "Abgleich mit der SEC: Umsatz weicht ab": 253,
   "kein Jahresbericht (10-K, 20-F, 40-F)": 227,
   "keine Jahreswerte (kein 10-K nach US-GAAP)": 115,
@@ -1663,6 +1655,14 @@
    "grund": "kein Jahresbericht (10-K, 20-F, 40-F)",
    "basis": {}
   },
+  "BRTX": {
+   "grund": "Abgleich mit der SEC: Ergebnis weicht ab",
+   "basis": {
+    "K0": "0001493152-26-012925",
+    "K2": "0001493152-24-012056",
+    "Q": "0001493152-26-023126"
+   }
+  },
   "BRUN": {
    "grund": "kein Jahresbericht (10-K, 20-F, 40-F)",
    "basis": {}
@@ -2422,13 +2422,6 @@
     "K0": "0001679788-26-000015",
     "K2": "0001679788-24-000022",
     "Q": "0001679788-26-000122"
-   }
-  },
-  "COOT": {
-   "grund": "keine Jahreswerte nach US-GAAP (z. B. IFRS-Bericht)",
-   "basis": {
-    "K0": "0001213900-26-115169",
-    "K2": "0001493152-24-048520"
    }
   },
   "COTY": {
@@ -4191,8 +4184,8 @@
   "GIB": {
    "grund": "keine Jahreswerte nach US-GAAP (z. B. IFRS-Bericht)",
    "basis": {
-    "K0": "0001193125-25-322911",
-    "K2": "0001193125-23-296799"
+    "K0": "0001193125-26-499530",
+    "K2": "0001193125-24-281374"
    }
   },
   "GIL": {
