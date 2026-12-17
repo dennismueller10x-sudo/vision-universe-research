@@ -30,13 +30,18 @@ Aufruf:
   --universe-file  {Kürzel: CIK} statt des Aktienkreises (Tests)
 Ausgabe:
   <out>/meta.json               Stand, Zähler, ausgelassene Aktien mit Grund, Bezeichnungen ohne Deutsch
-  <out>/rows/<shardKey>.json    {asOf, rows: {Kürzel: Geldfluss}}  (Scherben je core/identity.js#shardKey)
+  <out>/rows/<shardKey>.json    {asOf, rows: {Kürzel: Geldfluss}, latestFilings: {Kürzel: Berichte}}
+                                (Scherben je core/identity.js#shardKey)
+latestFilings (Steuerung 17.12.2026): je Aktie des Kreises mit CIK der letzte Jahresbericht (10-K, 20-F, 40-F) und
+der letzte 10-Q mit Accession und Einreichungsdatum, aus der Einreichungsliste, die der Lauf ohnehin abruft (kein
+weiterer Abruf). Unabhängig vom Geldfluss und vom Abgleich: auch für ausgelassene Aktien. Die Zeilen unter rows
+bleiben davon unberührt. Ein 6-K zählt nicht als Quartalsbericht.
 """
 import argparse, datetime, gzip, html, itertools, json, os, re, sys, threading, time, urllib.error, urllib.request
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 
-SCHEMA = "geldfluss-1.0.0"
+SCHEMA = "geldfluss-1.1.0"  # 1.1.0: latestFilings je Scherbe (17.12.2026), rows unverändert
 METHOD = "geldfluss-m1"
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 LABELS_DE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "geldfluss-labels-de.json")
@@ -147,6 +152,24 @@ def pick_filings(sub):
     if len(ks) > 2: pick["K2"] = ks[2]
     if qs and ks and qs[0][2] > ks[0][2]: pick["Q"] = qs[0]
     return pick
+
+
+def latest_filings(cik, sub):
+    """Letzter Jahresbericht (10-K, 20-F, 40-F) und letzter 10-Q aus der Einreichungsliste (neueste zuerst)."""
+    r = sub["filings"]["recent"]; out = {}
+    for f, a, fd in zip(r["form"], r["accessionNumber"], r["filingDate"]):
+        k = "annual" if f in ANNUAL else "quarter" if f == "10-Q" else None
+        if k and k not in out: out[k] = {"form": f, "accn": a, "filed": fd}
+    return dict(cik=cik, **out) if out else None
+
+
+def latest_from_raw(raw):
+    """Offline (Tests, Entwicklung): dieselbe Angabe aus den gelesenen Berichten K0 und Q."""
+    fs = (raw or {}).get("filings") or {}; out = {}
+    for tag, k in (("K0", "annual"), ("Q", "quarter")):
+        v = fs.get(tag)
+        if v and v.get("accn") and v.get("filed"): out[k] = {"form": v.get("form"), "accn": v["accn"], "filed": v["filed"]}
+    return dict(cik=raw.get("cik"), **out) if out else None
 
 
 def fetch_raw(sec, ticker, cik, sub, pick):
@@ -583,17 +606,19 @@ def check_row(row, ref):
 
 
 def read_previous(out):
-    prev = {}; meta = {}
+    prev = {}; meta = {}; latest = {}
     try: meta = json.load(open(os.path.join(out, "meta.json")))
     except Exception: pass
-    if meta.get("method") != METHOD: return {}, {}
+    if meta.get("method") != METHOD: return {}, {}, {}
     d = os.path.join(out, "rows")
     if os.path.isdir(d):
         for fn in os.listdir(d):
             if fn.endswith(".json"):
-                try: prev.update(json.load(open(os.path.join(d, fn))).get("rows", {}))
+                try:
+                    s = json.load(open(os.path.join(d, fn)))
+                    prev.update(s.get("rows", {})); latest.update(s.get("latestFilings", {}))
                 except Exception: pass
-    return prev, meta.get("skipped", {})
+    return prev, meta.get("skipped", {}), latest
 
 
 def basis_of(pick): return {tag: v[0] for tag, v in sorted(pick.items())}
@@ -615,9 +640,9 @@ def main(argv=None):
     only = {x.strip().upper() for x in a.tickers.split(",") if x.strip()}
     uni, n_symbols = load_universe(a.root, only, a.universe_file)
     de = json.load(open(LABELS_DE))
-    prev, prev_skip = read_previous(a.out)
+    prev, prev_skip, prev_latest = read_previous(a.out)
     sec = None if a.offline else Sec(shared_user_agent(a.root))
-    rows = {}; skipped = {}; counts = defaultdict(int); lock = threading.Lock()
+    rows = {}; skipped = {}; latest = {}; counts = defaultdict(int); lock = threading.Lock()
 
     def cached(t):
         if not a.raw_cache: return None
@@ -625,16 +650,23 @@ def main(argv=None):
         return json.load(open(p)) if os.path.exists(p) else None
 
     def one(item):
+        lf = [prev_latest.get(item[0])]  # Rueckfall: Stand des vorigen Laufs (Zeitbudget, Fehler)
+        res = one_inner(item, lf)
+        return res + (lf[0],)
+
+    def one_inner(item, lf):
         t, cik = item
         try:
             if a.offline:
                 raw = cached(t)
                 if not raw: return t, None, "keine Berichtsdaten (offline)", None, "offline"
+                lf[0] = latest_from_raw(raw)
                 pick = {k: (v["accn"], v.get("report"), v.get("filed"), v.get("form")) for k, v in raw["filings"].items()}
             else:
                 if time.time() - t0 > a.budget_minutes * 60:
                     return t, relabel(prev.get(t), de), (prev_skip.get(t) or {}).get("grund"), (prev.get(t) or prev_skip.get(t) or {}).get("basis"), "zeit"
                 sub = json.loads(sec.get("https://data.sec.gov/submissions/CIK%s.json" % cik))
+                lf[0] = latest_filings(cik, sub)
                 pick = pick_filings(sub)
                 if "K0" not in pick: return t, None, "kein Jahresbericht (10-K, 20-F, 40-F)", basis_of(pick), "neu"
                 b = basis_of(pick)
@@ -656,9 +688,10 @@ def main(argv=None):
     items = sorted(uni.items())
     done = 0
     with ThreadPoolExecutor(max(1, a.workers)) as ex:
-        for t, row, grund, b, how in ex.map(one, items):
+        for t, row, grund, b, how, lf in ex.map(one, items):
             with lock:
                 counts[how] += 1; done += 1
+                if lf: latest[t] = lf
                 if row: rows[t] = row
                 elif grund: skipped[t] = {"grund": grund, "basis": b}
                 if done % 250 == 0: print("%d/%d  mit Geldfluss %d  (%.0f min, %d Anfragen)" % (done, len(items), len(rows), (time.time() - t0) / 60, sec.count if sec else 0), flush=True)
@@ -681,12 +714,16 @@ def main(argv=None):
     os.makedirs(os.path.join(a.out, "rows"), exist_ok=True)
     shards = defaultdict(dict)
     for t, r in rows.items(): shards[shard_key(t)][t] = r
+    latest_shards = defaultdict(dict)
+    for t, v in latest.items(): latest_shards[shard_key(t)][t] = v
     as_of = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     for fn in os.listdir(os.path.join(a.out, "rows")):
-        if fn.endswith(".json") and fn[:-5] not in shards: os.remove(os.path.join(a.out, "rows", fn))
-    for k, d in shards.items():
+        if fn.endswith(".json") and fn[:-5] not in shards and fn[:-5] not in latest_shards: os.remove(os.path.join(a.out, "rows", fn))
+    for k in sorted(set(shards) | set(latest_shards)):
+        doc = {"asOf": as_of, "rows": dict(sorted(shards.get(k, {}).items()))}
+        if latest_shards.get(k): doc["latestFilings"] = dict(sorted(latest_shards[k].items()))
         with open(os.path.join(a.out, "rows", k + ".json"), "w") as fh:
-            json.dump({"asOf": as_of, "rows": dict(sorted(d.items()))}, fh, ensure_ascii=False, separators=(",", ":"))
+            json.dump(doc, fh, ensure_ascii=False, separators=(",", ":"))
     reasons = defaultdict(int)
     for s in skipped.values(): reasons[s["grund"]] += 1
     meta = {
@@ -695,7 +732,9 @@ def main(argv=None):
         "shardBy": "core/identity.js#shardKey", "rows": "rows/<shardKey>.json",
         "counts": {"universe": n_symbols, "withCik": len(uni), "withFlow": len(rows), "skipped": len(skipped),
                    "unchanged": counts["gleich"], "rebuilt": counts["neu"], "errors": counts["fehler"], "deferred": counts["zeit"],
-                   "requests": sec.count if sec else 0, "labelsWithoutGerman": len(missing)},
+                   "requests": sec.count if sec else 0, "labelsWithoutGerman": len(missing),
+                   "latestFilings": len(latest), "latestFilingsAnnual": sum(1 for v in latest.values() if v.get("annual")),
+                   "latestFilingsQuarter": sum(1 for v in latest.values() if v.get("quarter"))},
         "validation": validation,
         "skippedReasons": dict(sorted(reasons.items(), key=lambda x: -x[1])),
         "skipped": dict(sorted(skipped.items())),
