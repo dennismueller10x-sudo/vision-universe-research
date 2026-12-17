@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "ASM",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Eine Silbermine, die nach Gewicht viel mehr *Kupfer* als Silber liefert.",
   "satz": "Ein kanadisches Bergbauunternehmen, das in Mexiko die Avino-Mine betreibt und dort Silber, Gold und Kupfer als Konzentrat fördert.",
@@ -33,10 +33,36 @@
     "richtig": 1,
     "text": "Die Mine liegt im Bundesstaat Durango in Mexiko. Die Firma ist in Kanada gegründet, 294 der Beschäftigten arbeiten in Mexiko."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "factory", "titel": "Wer zahlt", "text": "Metallhändler und Hütten nehmen das Konzentrat ab; über 75 % des Umsatzes von einem Kunden."},
+      {"icon": "gem", "titel": "Wofür", "text": "Kupferkonzentrat mit Silber und Gold aus der Avino-Mine in Durango, Mexiko."},
+      {"icon": "coin", "titel": "Wie das Geld fließt", "text": "Vorläufige Zahlung je Lieferung, Endabrechnung nach dem Metallpreis zum Abrechnungstag."}
+    ],
+    "beleg": [0, 4, 6]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Avino liefert Konzentrat zum Marktpreis von Silber, Gold und Kupfer und kann ihn nicht beeinflussen; im 3. Quartal 2026 lagen die Gesamtkosten bei 34,71 $ je Unze.",
+    "worauf": [
+      {"icon": "coin", "titel": "Silberpreis", "text": "Erzielter Preis 63,33 $ je Unze im 3. Quartal 2026, ein Jahr davor 38,21 $."},
+      {"icon": "factory", "titel": "Kosten je Unze", "text": "Gesamtkosten (AISC) je Silber-Äquivalent-Unze: 34,71 $ im 3. Quartal 2026 nach 24,06 $."},
+      {"icon": "users", "titel": "Ein Hauptkunde", "text": "2025 und 2024 kamen über 75 % des Umsatzes von einem Kunden; Ersatzkäufer gibt es laut Bericht."}
+    ],
+    "begruendung": "Der Gewinn 2025 (26,6 Mio. $ bei 92,2 Mio. $ Umsatz) folgte dem Silberpreis (44,70 $ statt 29,21 $ je Unze), nicht einem Vorsprung vor anderen Minen.",
+    "beleg": [0, 4, 5]
+  },
+  "zuletzt": [
+    {"datum": "2026-11-04", "art": "ergebnis", "text": "Avino meldet für das dritte Quartal 2026 33,4 Mio. $ Umsatz (plus 59 %) und 6,1 Mio. $ Gewinn.", "beleg": [4]}
+  ],
   "belege": [
     { "titel": "Avino Silver & Gold Mines: Annual Information Form 2025 (Anlage 99.1 zum Form 40-F)", "url": "https://www.sec.gov/Archives/edgar/data/316888/000147793226001629/avino_ex991.htm", "abgerufen": "2026-12-09" },
     { "titel": "Avino Silver & Gold Mines: Form 40-F für 2025", "url": "https://www.sec.gov/Archives/edgar/data/316888/000147793226001629/avino_40f.htm", "abgerufen": "2026-12-09" },
     { "titel": "Avino Reports Q3 2026 Financial Results (Pressemitteilung)", "url": "https://www.webdisclosure.com/press-release/avino-reports-q3-2026-financial-results-G8qBlV7u9IY", "abgerufen": "2026-12-09" },
-    { "titel": "Avino Announces Q3 2026 Production Results (Resource World)", "url": "https://resourceworld.com/avino-announces-q3-2026-production-results/", "abgerufen": "2026-12-09" }
+    { "titel": "Avino Announces Q3 2026 Production Results (Resource World)", "url": "https://resourceworld.com/avino-announces-q3-2026-production-results/", "abgerufen": "2026-12-09" },
+    {"titel": "Avino: Pressemitteilung Ergebnisse drittes Quartal 2026 (Form 6-K, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/316888/000147793226006673/avino_ex991.htm", "abgerufen": "2026-12-17"},
+    {"titel": "SEC: Finanzdaten von Avino (XBRL, Gewinn und Umsatz 2025)", "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000316888.json", "abgerufen": "2026-12-17"},
+    {"titel": "Avino: Zwischenabschluss zum 30.09.2026 (Form 6-K, Exhibit 99.1, Anhang)", "url": "https://www.sec.gov/Archives/edgar/data/316888/000147793226006672/avino_ex991.htm", "abgerufen": "2026-12-17"}
   ]
 }

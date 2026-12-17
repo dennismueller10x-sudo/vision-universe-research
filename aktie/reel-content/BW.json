@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "BW",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Ein 160 Jahre alter Kesselbauer plant Kraftwerke für *Rechenzentren*.",
   "satz": "Ein Hersteller von Dampfkesseln und Kraftwerkstechnik, der vor allem Ersatzteile und Wartung für bestehende Anlagen liefert.",
@@ -26,7 +26,7 @@
     "text": "418,0 von 587,7 Mio. $ Umsatz kamen aus den USA, dahinter Kanada mit 90,6 Mio. $."
   },
   "staerken": [
-    { "icon": "loop", "titel": "Große installierte Basis", "kurz": "Viele Kessel brauchen Teile.", "text": "Weltweit laufen viele Anlagen von B&W. Sie brauchen über Jahrzehnte Ersatzteile und Wartung, das größte Standbein der Firma." },
+    { "icon": "loop", "titel": "Viele Anlagen im Betrieb", "kurz": "Kessel brauchen Teile und Wartung.", "text": "Weltweit laufen viele Anlagen von B&W. Sie brauchen über Jahrzehnte Ersatzteile und Wartung, das größte Standbein der Firma. Auch andere Anbieter liefern solche Teile." },
     { "icon": "clock", "titel": "Lange Erfahrung", "kurz": "Fast 160 Jahre Kesselbau.", "text": "B&W baut seit fast 160 Jahren Anlagen zur Dampferzeugung, die mit Kohle, Gas, Müll oder Biomasse befeuert werden." },
     { "icon": "chip", "titel": "Großauftrag für KI-Strom", "kurz": "Vier Gaskraftwerke geplant.", "text": "Im Februar 2026 vereinbarte B&W, vier Gaskraftwerke mit je 300 Megawatt für einen von Applied Digital gestützten Stromerzeuger zu planen und zu bauen." }
   ],
@@ -41,9 +41,31 @@
     "richtig": 1,
     "text": "Ersatzteile brachten 2025 rund 41 % vom Umsatz von 587,7 Mio. $."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon":"users","titel":"Wer zahlt","text":"Stromerzeuger, Industriebetriebe wie Raffinerien und Chemie sowie Betreiber von Rechenzentren."},
+      {"icon":"gear","titel":"Wofür","text":"Dampfkessel, Abgasreinigung, Ersatzteile, Wartung und Umbauten, auch für Anlagen anderer Hersteller."},
+      {"icon":"wallet","titel":"Wie das Geld fließt","text":"Teile und Service bei Lieferung; Großprojekte über die Bauzeit nach Kostenfortschritt."}
+    ],
+    "beleg": [0, 3]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Der Bericht nennt die Märkte hart umkämpft und preisempfindlich, Aufträge gehen meist per Ausschreibung; die Bruttomarge lag 2025 bei 24,5 %.",
+    "worauf": [
+      {"icon":"scale","titel":"Preis bei Ausschreibungen","text":"Aufträge werden meist im Bieterverfahren vergeben; der Preis steht unter den Kriterien an erster Stelle."},
+      {"icon":"factory","titel":"Kosten bei Festpreisen","text":"Bei Festpreisverträgen trägt B&W höhere Kosten für Stahl, Arbeit und Zölle selbst."}
+    ],
+    "beleg": [0]
+  },
+  "zuletzt": [
+    {"datum":"2026-11-09","art":"ergebnis","text":"Drittes Quartal 2026: 290,8 Mio. $ Umsatz nach 139,2 Mio. $; Nettogewinn 93,9 Mio. $, bereinigt um Bewertungseffekte 4,8 Mio. $.","beleg":[2]}
+  ],
   "belege": [
     { "titel": "Babcock & Wilcox Enterprises: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1630805/000163080526000018/bw-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "Babcock & Wilcox: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1630805/000110465926023138/tm267910d1_ex99-1.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Babcock & Wilcox: Ergebnisse drittes Quartal 2026 (Mitteilung, Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1630805/000163080526000080/e-2026q3earningsrelease.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Babcock & Wilcox: Ergebnisse drittes Quartal 2026 (Mitteilung, Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1630805/000163080526000080/e-2026q3earningsrelease.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Babcock & Wilcox Enterprises: Quartalsbericht zum 30.09.2026 (SEC, Form 10-Q, Auftragsbestand, Anleihen)", "url": "https://www.sec.gov/Archives/edgar/data/1630805/000163080526000082/bw-20260930.htm", "abgerufen": "2026-12-17" }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "BLNK",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Säulenverkauf im 3. Quartal um *51 %* gefallen, Service nur um 7 %.",
   "satz": "Blink Energy (bis Oktober 2026 Blink Charging) verkauft Ladesäulen für E-Autos, betreibt eigene Stationen und verbindet alles per Blink-Netzwerk.",
@@ -44,10 +44,35 @@
     "richtig": 0,
     "text": "Der Verkauf von Ladesäulen brachte 45 % des Umsatzes, das Laden selbst 31 %."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "building", "titel": "Wer zahlt", "text": "Standort-Partner wie Parkhäuser, Händler und Städte sowie E-Auto-Fahrer an den Säulen."},
+      {"icon": "bolt", "titel": "Wofür", "text": "Ladesäulen zum Kauf oder im Betrieb durch Blink, dazu Software und Netzwerk."},
+      {"icon": "dollar", "titel": "Wie das Geld fließt", "text": "Einmal beim Säulenverkauf, je Ladevorgang als Gebühr und jährlich als Netzgebühr."}
+    ],
+    "beleg": [0, 1]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Laut Jahresbericht ist der Markt für Ladesäulen hart umkämpft, einfache Lader gibt es günstig, und Blink schreibt Verluste: 24,3 Mio. $ in neun Monaten 2026.",
+    "worauf": [
+      {"icon": "cart", "titel": "Säulenverkauf bricht ein", "text": "Der Verkauf von Ladesäulen fiel im 3. Quartal 2026 um 51 % auf 6,4 Mio. $."},
+      {"icon": "users", "titel": "Viele Wettbewerber", "text": "Der Bericht nennt ChargePoint, EVgo, Electrify America und Tesla; einfache Lader gibt es günstig."},
+      {"icon": "wallet", "titel": "Knappe Mittel", "text": "Ende September 2026 hatte Blink 30,5 Mio. $ flüssige Mittel; Gewinn gab es bisher nicht."}
+    ],
+    "beleg": [0, 1]
+  },
+  "zuletzt": [
+    {"datum": "2026-07-28", "art": "boerse", "text": "Nasdaq gewährt Blink bis 25.01.2027 mehr Zeit, den Mindestkurs von 1 $ je Aktie wieder zu erreichen.", "beleg": [4]},
+    {"datum": "2026-11-02", "art": "sonstiges", "text": "Blink Charging benennt sich in Blink Energy Co. um.", "beleg": [2]},
+    {"datum": "2026-11-05", "art": "ergebnis", "text": "Blink meldet für das dritte Quartal 2026 18,4 Mio. $ Umsatz und 6,7 Mio. $ Nettoverlust.", "beleg": [1]}
+  ],
   "belege": [
     { "titel": "Blink Charging: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1429764/000149315226014238/form10-k.htm", "abgerufen": "2026-12-07" },
     { "titel": "Blink Energy: Quartalsbericht bis 30.9.2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/1429764/000143774926035322/blnk20260930_10q.htm", "abgerufen": "2026-12-09" },
     { "titel": "Blink: Umbenennung in Blink Energy Co. (Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1429764/000149315226049643/form8-k.htm", "abgerufen": "2026-12-09" },
-    { "titel": "SEC EDGAR: Pflichtmeldungen von Blink Charging", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001429764&type=10-K", "abgerufen": "2026-12-07" }
+    { "titel": "SEC EDGAR: Pflichtmeldungen von Blink Charging", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001429764&type=10-K", "abgerufen": "2026-12-07" },
+    {"titel": "Blink Charging: Form 8-K vom 28.07.2026 (Nasdaq-Mindestkurs, Item 3.01)", "url": "https://www.sec.gov/Archives/edgar/data/1429764/000149315226034964/form8-k.htm", "abgerufen": "2026-12-17"}
   ]
 }

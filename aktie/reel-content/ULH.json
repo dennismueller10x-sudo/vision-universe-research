@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "ULH",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-10-03",
   "hook": "Ein Spediteur, der das meiste Geld *nicht* auf der Straße verdient.",
   "satz": "Ein US-Logistikkonzern, der für Industriekunden Lager- und Werksdienste nach festen Verträgen übernimmt und daneben Container und Lkw-Fracht fährt.",
@@ -42,10 +42,38 @@
     "richtig": 1,
     "text": "Intermodal verlor 2025 operativ 162,1 Mio. $, die beiden anderen Sparten lagen im Plus."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Industriekunden, vor allem Autohersteller (rund 45 %); General Motors allein rund 25 % (2025)."},
+      {"icon": "truck", "titel": "Wofür", "text": "Lager- und Werksdienste am Kundenstandort, Container zwischen Hafen und Kunde, Lkw-Fracht."},
+      {"icon": "wallet", "titel": "Wie das Geld fließt", "text": "Vertragslogistik meist über Verträge ab einem Jahr; Konzernumsatz 1,14 Mrd. $ in neun Monaten 2026."}
+    ],
+    "beleg": [4, 5]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Transport ist ein zersplitterter Markt: Der Bericht nennt Preis und Zuverlässigkeit als Maßstab; 2025 stand bei 1,56 Mrd. $ Umsatz ein Verlust von 99,9 Mio. $.",
+    "worauf": [
+      {"icon": "users", "titel": "Großkunde General Motors", "text": "Autokunden stehen für rund 45 % des Umsatzes 2025, General Motors für rund 25 %, die zehn größten für 59 %."},
+      {"icon": "box", "titel": "Container-Sparte", "text": "Intermodal: 2025 operativer Verlust von 162,1 Mio. $; im 3. Quartal 2026 plus 2,7 Mio. $."},
+      {"icon": "bank", "titel": "Schulden", "text": "Langfristige Schulden von 582,8 Mio. $ Anfang Oktober 2026; Kreditlinie auf 350 Mio. $ gesenkt, läuft bis 2029."}
+    ],
+    "begruendung": "Der Bericht nennt einen zersplitterten Markt mit Wettbewerb über Preis und Zuverlässigkeit; der Konzern schrieb 2025 einen Verlust von 99,9 Mio. $.",
+    "beleg": [4, 0, 2, 3]
+  },
+  "zuletzt": [
+    {"datum": "2026-06-24", "art": "verkauf", "text": "Universal verkauft eine Anlage in Kearny (NJ); der Käufer zahlt 38,0 Mio. $ und überträgt eine Gesellschaft mit Anlage in Newark.", "beleg": [6]},
+    {"datum": "2026-09-29", "art": "sonstiges", "text": "Universal verlängert den Kreditvertrag bis 2029 und senkt die Kreditlinie von 500 auf 350 Mio. $.", "beleg": [3]},
+    {"datum": "2026-10-29", "art": "ergebnis", "text": "Universal meldet für das dritte Quartal 2026 einen Gewinn von 18,1 Mio. $ nach einem Verlust von 117,9 Mio. $ im Vorjahresquartal.", "beleg": [2, 5]}
+  ],
   "belege": [
     { "titel": "Universal Logistics Holdings: Ergebnisse viertes Quartal 2025 (Pressemitteilung, SEC 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1308208/000119312526106206/ulh-ex99_1.htm", "abgerufen": "2026-12-06" },
     { "titel": "FreightWaves: Universal Logistics Q4 profit plunges as intermodal losses deepen", "url": "https://www.freightwaves.com/news/universal-logistics-q4-profit-plunges-as-intermodal-losses-deepen", "abgerufen": "2026-12-06" },
     { "titel": "Universal Logistics Holdings: Ergebnisse drittes Quartal 2026 (Pressemitteilung, SEC 8-K Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1308208/000119312526437842/ulh-ex99_1.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Universal Logistics Holdings: Meldung 8-K vom 01.10.2026 (Kreditvertrag, Vierte Änderung)", "url": "https://www.sec.gov/Archives/edgar/data/1308208/000119312526410681/ulh-20260929.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Universal Logistics Holdings: Meldung 8-K vom 01.10.2026 (Kreditvertrag, Vierte Änderung)", "url": "https://www.sec.gov/Archives/edgar/data/1308208/000119312526410681/ulh-20260929.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Universal Logistics Holdings: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1308208/000119312526108365/ulh-20251231.htm", "abgerufen": "2026-12-17" },
+    { "titel": "Universal Logistics Holdings: Quartalsbericht Form 10-Q zum 03.10.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1308208/000119312526458298/ulh-20261003.htm", "abgerufen": "2026-12-17" },
+    { "titel": "Universal Logistics Holdings: Form 8-K vom 24.06.2026 (Verkauf Anlage Kearny, Item 1.01)", "url": "https://www.sec.gov/Archives/edgar/data/1308208/000119312526285573/ulh-20260624.htm", "abgerufen": "2026-12-17" }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "BNED",
-  "stand": "2026-12-10",
+  "stand": "2026-12-17",
   "datenstand": "2026-10-31",
   "hook": "Betreibt *647* Uni-Buchläden – im Auftrag der Hochschulen.",
   "satz": "Betreibt für Hochschulen in den USA deren Campus-Buchläden und Online-Shops und liefert Studierenden Lehrbücher, oft schon zum Semesterstart.",
@@ -42,10 +42,36 @@
     "richtig": 1,
     "text": "647 Campus-Läden vor Ort und 469 virtuelle Shops, zusammen 1.116."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon":"users","titel":"Wer zahlt","text":"Studierende zahlen Bücher und Miete selbst; bei First Day rechnet die Hochschule als Gebühr ab."},
+      {"icon":"store","titel":"Wofür","text":"Offizieller Campus-Buchladen und Online-Shop: Lehrbücher, digitale Kurse, Uni-Kleidung, Café-Waren."},
+      {"icon":"loop","titel":"Wie das Geld fließt","text":"Verkauf bei Übergabe, Miete über das Semester; die Hochschule erhält einen Anteil vom Umsatz."}
+    ],
+    "beleg": [0, 4]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Die Hochschule macht BNED zum offiziellen Buchladen mit Exklusivrecht; 77 % der Laden-Verträge wurden 2022 bis 2026 verlängert, doch sie sind kündbar.",
+    "vergleich": [
+      {"name":"Follett","text":"Laut BNED-Bericht der größte Wettbewerber um ausgelagerte Hochschul-Buchläden."},
+      {"name":"Amazon, Chegg, Verlage","text":"Liefern Lehrmaterial direkt an Studierende am Laden vorbei; diese achten laut Bericht stark auf den Preis."}
+    ],
+    "beleg": [0]
+  },
+  "zuletzt": [
+    {"datum":"2026-12-08","art":"ergebnis","text":"Zweites Quartal 2027: 664,0 Mio. $ Umsatz (plus 3,0 %), 30,6 Mio. $ Gewinn; keine Revolver-Kredite offen, Dividende auf 0,10 $ erhöht.","beleg":[3]},
+    {"datum":"2026-12-07","art":"boerse","text":"Die NYSE meldet einen Verstoß: Der Prüfungsausschuss hat nur zwei statt drei Mitglieder, ein Mitglied soll hinzukommen.","beleg":[5]},
+    {"datum":"2026-10-22","art":"chefwechsel","text":"Verwaltungsrätin Kate Eberle Walker kündigt ihren Rücktritt zum 1. Dezember an; sie leitet künftig die US-Hochschulsparte von Pearson.","beleg":[6]}
+  ],
   "belege": [
     { "titel": "Barnes & Noble Education: Jahresbericht Geschäftsjahr 2026 (Form 10-K, Umsatzaufteilung und Risikofaktoren)", "url": "https://www.sec.gov/Archives/edgar/data/1634117/000163411726000070/bned-20260502.htm", "abgerufen": "2026-12-06" },
     { "titel": "Barnes & Noble Education: Mitteilung zum Geschäftsjahresergebnis (Form 8-K vom 09.07.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1634117/000163411726000068/bned-20260709.htm", "abgerufen": "2026-12-06" },
     { "titel": "Barnes & Noble Education: Ergebnisse erstes Quartal Geschäftsjahr 2027 (Pressemitteilung, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1634117/000163411726000090/exhibit991-fy27ytdq1earnin.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Barnes & Noble Education: Ergebnisse zweites Quartal Geschäftsjahr 2027 (Exhibit 99.1, 08.12.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1634117/000163411726000124/exhibit991-fy27ytdq2earnin.htm", "abgerufen": "2026-12-10" }
+    { "titel": "Barnes & Noble Education: Ergebnisse zweites Quartal Geschäftsjahr 2027 (Exhibit 99.1, 08.12.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1634117/000163411726000124/exhibit991-fy27ytdq2earnin.htm", "abgerufen": "2026-12-10" },
+    { "titel": "Barnes & Noble Education: Quartalsbericht zum 31.10.2026 (SEC, Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/1634117/000163411726000126/bned-20261031.htm", "abgerufen": "2026-12-17" },
+    { "titel": "Barnes & Noble Education: NYSE-Hinweis zum Prüfungsausschuss (SEC, Form 8-K, Item 3.01, 10.12.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1634117/000163411726000129/bned-20261206.htm", "abgerufen": "2026-12-17" },
+    { "titel": "Barnes & Noble Education: Rücktritt einer Verwaltungsrätin (SEC, Form 8-K, Item 5.02, 23.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1634117/000163411726000118/bned-20261022.htm", "abgerufen": "2026-12-17" }
   ]
 }
