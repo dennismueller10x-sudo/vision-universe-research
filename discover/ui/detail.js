@@ -409,7 +409,7 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
     var schluss = tage.length ? tage[tage.length - 1] : null, waehrung = "USD";   /* Überblick C04: Dollar wie an der Börse */
     var tagPct = tage.length >= 2 && tage[tage.length - 2][1] > 0 ? (tage[tage.length - 1][1] / tage[tage.length - 2][1] - 1) * 100 : null;
     var preisB = el("b", { class: "num", text: schluss ? alsAngezeigt(schluss[1], waehrung) : "" });
-    var pctS = el("span", { class: "num " + C().toneClass(tagPct), text: isNum(tagPct) ? prozentGross(tagPct) : "" });
+    var pctS = el("span", { class: "num " + C().toneClass(tagPct), text: isNum(tagPct) ? prozentTag(tagPct) : "" });
     var kopf = el("div", { class: "dx-chart-hero dx-chart-hero--c04 dx-chart-hero--g", "data-range": "1D" }, [
       /* Im 1T keine Zeile (Variante G) und kein Leerraum dafür: die Box steht direkt unter dem Kurs wie in Quant. Der Sprung
          beim Wechsel 1T/1W folgt einem Klick und zählt nicht zum CLS (hadRecentInput, Steuerung 13.12.2026). */
@@ -426,7 +426,7 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
       var k = heroKurs(state.detail, state);
       if (!k.hat || !isNum(k.preis)) return;
       preisB.textContent = alsAngezeigt(k.preis, waehrung);
-      if (isNum(k.change)) { pctS.textContent = prozentGross(k.change); pctS.className = "num " + C().toneClass(k.change); }
+      if (isNum(k.change)) { pctS.textContent = prozentTag(k.change); pctS.className = "num " + C().toneClass(k.change); }
     };
     state.chartKopfLive();
     if (chart && live && live.fresh && isNum(live.price)) chart.tick(live.price, Date.parse(live.at));
@@ -1442,6 +1442,12 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
 
   /* "+27,8 %" bis 100, darueber ohne Nachkommastellen und mit
      Tausenderpunkt: "+545.625 %" statt "+545625,00 %". */
+  /* Tagesbewegung im 1T-Kopf: immer zwei Stellen wie der gemeinsame Aktienkopf in Quant und Technical
+     (assets/stock-navigator.js, Variante G: dieselbe Zahl in jeder Welt). prozentGross kuerzte ab 10 % auf eine Stelle
+     („+10,7 %“ statt „+10,70 %“, Befund 17.12.2026 in scripts/quality/chart-worlds-qa.mjs). */
+  function prozentTag(v) {
+    return (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " %";
+  }
   function prozentGross(v) {
     var abs = Math.abs(v);
     var text = abs >= 100 ? Math.round(abs).toLocaleString("de-DE") : abs.toFixed(abs >= 10 ? 1 : 2).replace(".", ",");
