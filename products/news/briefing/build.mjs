@@ -60,10 +60,7 @@ export function loadInputs(dataRoot, { radarFile, now } = {}) {
   const arch = path.join(dataRoot, 'news/marktbriefing/data/archive');
   const recentTopics = fs.existsSync(arch) ? fs.readdirSync(arch).filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f) && (!session || f.slice(0, 10) < session)).sort().reverse().slice(0, 3)
     .map((f) => ((readJson(path.join(arch, f)) || {}).topics || {}).shown || []) : [];
-  // Feste Karten wie die KGV-Karte rotieren auch (Owner 17.12.2026: nicht jeden Tag dieselbe Karte).
-  const recentCards = fs.existsSync(arch) ? fs.readdirSync(arch).filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f) && (!session || f.slice(0, 10) < session)).sort().reverse().slice(0, 3)
-    .map((f) => ((readJson(path.join(arch, f)) || {}).cards || []).map((c) => c && c.id).filter(Boolean)) : [];
-  return { pulse, pulseHistory, series, intraday, stocks, sec, radar, editorial: radar && radar.editorial || null, now, tech, sp500, recentTopics, recentCards };
+  return { pulse, pulseHistory, series, intraday, stocks, sec, radar, editorial: radar && radar.editorial || null, now, tech, sp500, recentTopics };
 }
 
 export function writeBriefing(briefing, outRoot) {
