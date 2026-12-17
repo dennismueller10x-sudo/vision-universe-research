@@ -1,18 +1,18 @@
 {
   "schemaVersion": "freshness-health-1.0.0",
   "contractVersion": "freshness-contract-1.0.0",
-  "checkedAt": "2026-12-17T22:35:32.629Z",
+  "checkedAt": "2026-12-17T23:31:04.979Z",
   "target": "repository",
   "market": {
     "state": "AFTER_HOURS",
     "localDate": "2026-12-17",
-    "localTime": "17:35:32",
+    "localTime": "18:31:04",
     "lastCompletedSession": "2026-12-17",
     "currentSession": "2026-12-17",
     "expectedIntradaySession": "2026-12-17"
   },
   "intraday": {
-    "indexGeneratedAt": "2026-12-17T22:35:13.153Z",
+    "indexGeneratedAt": "2026-12-17T21:17:15.775Z",
     "indexSchema": "intraday-index-1.1.0",
     "displaySession": {
       "sessionDate": "2026-12-17",
@@ -22,67 +22,72 @@
     },
     "dataSession": {
       "sessionDate": "2026-12-17",
-      "asOf": "2026-12-17T21:55:00.000Z",
-      "asOfLocal": "16:55",
+      "asOf": "2026-12-17T21:10:00.000Z",
+      "asOfLocal": "16:10",
       "regularComplete": false,
-      "snapshots": 4861,
+      "snapshots": 1819,
       "fetchedAfterClose": true,
-      "afterCloseSnapshots": 4861,
-      "finalSlotSnapshots": 4387,
-      "universe": true
+      "afterCloseSnapshots": 1207,
+      "finalSlotSnapshots": 1161,
+      "universe": false
     },
     "dataState": "LAST_SESSION",
     "dataReason": "sessionCompleteNoLateTrades",
-    "dataLabel": "Heute · Schluss · letzter Kurs 16:55",
+    "dataLabel": "Heute · Schluss · letzter Kurs 16:10",
     "entries": 1839,
     "byState": {
       "LIVE": 0,
-      "LAST_SESSION": 1819,
-      "STALE": 20,
+      "LAST_SESSION": 1207,
+      "STALE": 632,
       "UNAVAILABLE": 0
     },
     "byReason": {
-      "lastCompletedSession": 1754,
-      "sessionCompleteNoLateTrades": 65,
+      "closeMissing": 612,
+      "lastCompletedSession": 1161,
+      "sessionCompleteNoLateTrades": 46,
       "lastSessionMissing": 20
     },
     "staleSample": [
-      "AWX",
-      "BCG",
-      "BIOX",
-      "BSBK",
-      "CPBI",
-      "CRWS",
-      "DGICB",
-      "FDSB",
-      "HUDI",
-      "HURC",
-      "IRDM",
-      "JZ",
-      "LBTYB",
-      "ORIO",
-      "PBHC",
-      "TISI",
-      "TOON",
-      "TURB",
-      "UFG",
-      "WXM"
+      "A",
+      "AAON",
+      "AAUC",
+      "ABLV",
+      "ABT",
+      "ACCO",
+      "ACHC",
+      "ACM",
+      "ACNB",
+      "ADBE",
+      "ADI",
+      "ADP",
+      "ADT",
+      "AEHR",
+      "AEO",
+      "AFG",
+      "AFRM",
+      "AGL",
+      "AHR",
+      "AIN",
+      "AIT",
+      "ALEC",
+      "ALH",
+      "ALL",
+      "ALNY"
     ],
     "universeSessions": [
-      "2026-12-16",
-      "2026-12-17"
+      "2026-12-16"
     ],
-    "universeCoversLastSession": true,
+    "universeCoversLastSession": false,
     "state": "OK"
   },
   "daily": {
-    "universeAsOf": "2026-12-16",
-    "generatedAt": "2026-12-17T07:16:34.921Z",
+    "universeAsOf": "2026-12-17",
+    "generatedAt": "2026-12-17T23:31:00.873Z",
     "state": "LAST_SESSION",
     "basis": "series",
     "summaryState": "LAST_SESSION",
-    "reason": "closePendingWithinGrace",
-    "label": "Schluss Mi., 16.12. · Donnerstag folgt",
+    "reason": "lastCompletedSession",
+    "label": "Schluss Heute",
     "seriesState": "LAST_SESSION",
     "summaryContradictsSeries": false,
     "expectedSession": "2026-12-17",
@@ -95,7 +100,7 @@
         "UNAVAILABLE": 0
       },
       "byReason": {
-        "closePendingWithinGrace": 40
+        "lastCompletedSession": 40
       },
       "staleSample": [],
       "seriesIndexCount": 5753
