@@ -773,7 +773,12 @@ jobs:
         run: |
           set -euo pipefail
           U=https://daten.visionuniverse.de
-          for i in $(seq 1 18); do curl -s -o /dev/null "$U/site/live.json" && break; sleep 10; done
+          # Erstes Ausrollen (17.12.2026, Lauf 50067787083): Custom Domain und Zertifikat brauchen Sekunden bis Minuten; der erste
+          # Abruf 13:49:56 bekam HTTP 500, wenige Minuten spaeter antwortete der Worker korrekt. Warten, bis keine 5xx/000 mehr kommt.
+          for i in $(seq 1 30); do
+            c=$(curl -s -o /dev/null -w '%{http_code}' "$U/site/live.json" || true)
+            case "$c" in 000|5??) echo "Domain noch nicht bereit ($c), warte"; sleep 10 ;; *) echo "Domain antwortet ($c)"; break ;; esac
+          done
           code=$(curl -s -o /tmp/vd.out -w '%{http_code}' -H 'Origin: https://research.visionuniverse.de' -D /tmp/vd.h "$U/site/slot-0/quant/data/product/technical-signals-v1/by-ticker/NICHTDA.json.gz")
           echo "GET unbekannte Datei: $code"; test "$code" = 404
           grep -qi '^access-control-allow-origin: https://research.visionuniverse.de' /tmp/vd.h
