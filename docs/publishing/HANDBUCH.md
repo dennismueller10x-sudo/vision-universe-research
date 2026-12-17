@@ -526,6 +526,10 @@ externen Inhalten und einem Aufbau, der sich nach dem Tag richtet. Der Lauf verb
 - **Aufbau je Tag:** `lead: true` stellt eine Angabe direkt hinter den Überblick (Makro-Tag: Chart vorn; Bank-Tag: Zitat vorn;
   großer Kurstag: Auslöser vorn). `editorial` setzt Schlagzeile und Unterzeile. Ziel: 3–5 externe Angaben, mindestens
   zwei verschiedene Formate, kein Format zwei Tage hintereinander vorn.
+- **Jeden Tag neu denken (Owner 17.12.2026):** keine festen Muster. Vor jeder Ausgabe die letzten Ausgaben ansehen und
+  entscheiden, was heute Neues sagt; eigene Karten, die nur wiederholen (z. B. die KGV-Karte mit Nvidia vorn), nimmt
+  `karten: {aus: ["valuation", …]}` in der Radar-Datei für diesen Tag heraus (Karten-ids wie in `latest.json`, der Überblick
+  bleibt). Themen, Unternehmen und Formate wechseln mit dem Markt, nicht nach Kalender.
 - **Ablauf:** Radar-Datei → PR → ci-gate grün → Squash-Merge → `content.yml` `teil=marktbriefing website=ja` → Seite prüfen →
   Instagram-Slides (`social.mjs`) und Kurzbericht an den Owner. Owner-Regeln: keine Empfehlung, keine Kursprognose, kein
   Kleingedrucktes auf Grafiken, X-Inhalte von Produkt-Neuigkeiten (z. B. FSD) gehören in News, nicht ins Marktbriefing.
