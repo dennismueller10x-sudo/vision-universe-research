@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 // die Anmeldung am Ende.
 export async function checkIphonePreview(page){
   const viewport=page.viewportSize();
-  assert.match(await page.locator('h1').innerText(),/Aktien und Finanzen/);
+  assert.match((await page.locator('h1').innerText()).replace(/\u00ad/g,''),/Schluss mit Börsenchinesisch/);
   const stores=page.locator('#start .fh-stores img');assert.equal(await stores.count(),2,'App Store und Google Play im Einstieg');
   const first=await stores.first().boundingBox();assert.ok(first&&first.y<viewport.height*1.2,'Store-Logos im ersten Bildschirm');
   assert.equal(await page.locator('#start a[href="#newsletter"]').count(),1,'Knopf zur Anmeldung im Einstieg');
