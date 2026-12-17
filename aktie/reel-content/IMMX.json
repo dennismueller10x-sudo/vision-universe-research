@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "IMMX",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "21 Angestellte und eine Zelltherapie gegen eine *seltene* Eiweißkrankheit.",
   "satz": "Ein Biotech-Unternehmen aus Los Angeles ohne Umsatz, das die CAR-T-Zelltherapie NXC-201 gegen die seltene Krankheit AL-Amyloidose entwickelt.",
@@ -14,7 +14,7 @@
   "staerken": [
     { "icon": "star", "titel": "Sonderstatus der FDA", "kurz": "RMAT- und Orphan-Status.", "text": "Die FDA gab NXC-201 2023 den Status für seltene Krankheiten und 2025 die RMAT-Einstufung für neue Zelltherapien." },
     { "icon": "users", "titel": "Studie voll belegt", "kurz": "89 % Komplettremission (40/45).", "text": "In der US-Studie NEXICART-2 mit allen 45 Patienten meldete die Firma im September 2026 bei 40 von 45 komplette Remission. Zulassungsantrag: Mitte 2027 geplant." },
-    { "icon": "health", "titel": "Ohne zugelassene CAR-T", "kurz": "Bisher keine solche Therapie.", "text": "Die Firma zielt auf Krankheiten, für die es noch keine zugelassene CAR-T-Therapie gibt, zuerst die AL-Amyloidose." }
+    { "icon": "health", "titel": "Offene Behandlungslücke", "kurz": "Kein zugelassenes Mittel (03/2026).", "text": "Laut Jahresbericht gab es im März 2026 kein von der FDA zugelassenes Medikament für rückfällige oder therapieresistente AL-Amyloidose." }
   ],
   "risiken": [
     { "icon": "flask", "titel": "Kein Produkt am Markt", "kurz": "Alles hängt an NXC-201.", "text": "Die Firma hat kein zugelassenes Mittel und keinen Umsatz. Scheitert NXC-201 in Studien oder bei der Zulassung, fehlt die Grundlage." },
@@ -27,9 +27,38 @@
     "richtig": 0,
     "text": "Ein fehlerhaftes Eiweiß namens Amyloid lagert sich in Geweben und Organen ab und kann sie schädigen."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "wallet", "titel": "Wer zahlt", "text": "Noch niemand, es gibt keinen Umsatz. Investoren zahlen: 11,4 Mio. neue Aktien zu 11 $ (09/2026)." },
+      { "icon": "flask", "titel": "Wofür", "text": "Für Studien mit NXC-201, einer CAR-T-Therapie aus körpereigenen Zellen gegen AL-Amyloidose." },
+      { "icon": "down", "titel": "Wie das Geld fließt", "text": "Geld fließt ab: 35,6 Mio. $ Verlust in neun Monaten 2026. Kasse laut Firma bis Mitte 2028." }
+    ],
+    "beleg": [4, 2, 3]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Immix hat noch kein zugelassenes Mittel und keinen Umsatz. Sonderstatus der FDA beschleunigt Verfahren, schützt aber nicht vor Wettbewerbern.",
+    "vergleich": [
+      { "name": "AbbVie", "text": "Im Jahresbericht als Entwickler von AL-Amyloidose-Therapien genannt." },
+      { "name": "Alexion/AstraZeneca", "text": "Über Caelum Biosciences im Jahresbericht genannt." },
+      { "name": "Janssen/Johnson & Johnson", "text": "Im Jahresbericht als Entwickler von AL-Amyloidose-Therapien genannt." }
+    ],
+    "worauf": [
+      { "icon": "flask", "titel": "Studie und Zulassungsantrag", "text": "Laut Firma sind letzte Studiendaten und der Zulassungsantrag (BLA) für Mitte 2027 geplant." },
+      { "icon": "wallet", "titel": "Geld bis Mitte 2028", "text": "340,9 Mio. $ Barmittel und Wertpapiere Ende September 2026; laut Firma reicht das bis Mitte 2028." },
+      { "icon": "scale", "titel": "Zulassung offen", "text": "Im März 2026 gab es laut Jahresbericht keine FDA-zugelassene Therapie, auch NXC-201 ist es nicht." }
+    ],
+    "beleg": [1, 3]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-12", "art": "ergebnis", "text": "Drittes Quartal 2026: Verlust 13,9 Mio. $, Barmittel 340,9 Mio. $; Zulassungsantrag laut Firma Mitte 2027 geplant.", "beleg": [3] }
+  ],
   "belege": [
     { "titel": "Immix Biopharma: Form 8-K zu NEXICART-2 (Item 7.01/8.01, 29.09.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1873835/000149315226044761/form8-k.htm", "abgerufen": "2026-12-09" },
     { "titel": "Immix Biopharma: Jahresbericht 10-K 2025 (NXC-201, FDA-Status, Mitarbeiter, Verlust)", "url": "https://www.sec.gov/Archives/edgar/data/1873835/000149315226012714/form10-k.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Immix Biopharma: Quartalsbericht 10-Q (Studie NEXICART-2 voll belegt)", "url": "https://www.sec.gov/Archives/edgar/data/1873835/000149315226051383/form10-q.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Immix Biopharma: Quartalsbericht 10-Q (Studie NEXICART-2 voll belegt)", "url": "https://www.sec.gov/Archives/edgar/data/1873835/000149315226051383/form10-q.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Immix Biopharma: Pressemitteilung drittes Quartal 2026 (8-K, Anlage 99.1, 12.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1873835/000149315226051402/ex99-1.htm", "abgerufen": "2026-12-17" },
+    { "titel": "Immix Biopharma: Form 8-K Item 8.01, Aktienplatzierung (29.09.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1873835/000149315226045143/form8-k.htm", "abgerufen": "2026-12-17" }
   ]
 }

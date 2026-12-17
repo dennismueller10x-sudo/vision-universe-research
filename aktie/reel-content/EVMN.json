@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "EVMN",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Eine tägliche *Tablette* soll Mastzellen bremsen, die Juckreiz auslösen.",
   "satz": "Junge US-Biotechfirma, die Mittel gegen chronische Entzündungen wie Nesselsucht, Neurodermitis und Colitis ulcerosa entwickelt; noch ohne zugelassenes Produkt.",
@@ -33,10 +33,36 @@
     "richtig": 1,
     "text": "Die 13,0 Mio. $ kamen ganz aus Lizenzzahlungen des japanischen Partners Maruho."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Bisher Anleger und ein Partner: Der Japaner Maruho zahlte für Rechte an EVO756 (2025: 13,0 Mio. $)." },
+      { "icon": "flask", "titel": "Wofür", "text": "Entwicklung von Mitteln gegen chronische Entzündungen: EVO756 (Tablette), EVO301 (Spritze), EVO570." },
+      { "icon": "wallet", "titel": "Wie das Geld fließt", "text": "Kein zugelassenes Mittel, kein Produktumsatz; 262,3 Mio. $ Reserve decken laut Firma bis 2029." }
+    ],
+    "beleg": [0, 2, 3]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Evommune hat kein zugelassenes Mittel; im September 2026 verfehlte EVO756 in Neurodermitis die Ziele, und die Entwicklung dort endete.",
+    "worauf": [
+      { "icon": "flask", "titel": "Studien", "text": "EVO756 in Migräne (Phase-2b-Daten 2027) und EVO301 in Neurodermitis (Phase 2b ab Mitte 2027) stehen noch aus." },
+      { "icon": "shield", "titel": "Zulassung", "text": "Ohne Zulassung gibt es keinen Absatz; gegen Nesselsucht gibt es laut Bericht schon Mittel großer Konzerne." },
+      { "icon": "wallet", "titel": "Geld", "text": "Laut Firma reicht die Reserve von 262,3 Mio. $ bis in die zweite Hälfte 2029; bis dahin sind Verluste zu tragen." }
+    ],
+    "beleg": [0, 2, 4]
+  },
+  "zuletzt": [
+    { "datum": "2026-12-10", "art": "chefwechsel", "text": "Medizinchef Eugene Bauer tritt zurück und bleibt Berater; James Mark Jackson übernimmt den Posten.", "beleg": [5] },
+    { "datum": "2026-11-04", "art": "sonstiges", "text": "Lizenz von Hinova für EVO570, einen Wirkstoff gegen T- und B-Zell-Krankheiten: 20 Mio. $ im Voraus plus Optionsscheine.", "beleg": [3] },
+    { "datum": "2026-09-08", "art": "sonstiges", "text": "EVO756 verfehlt in der Phase-2b-Studie bei Neurodermitis (121 Erwachsene) die Ziele; die Entwicklung dort endet.", "beleg": [4] }
+  ],
   "belege": [
     { "titel": "SEC: Evommune, Inc., Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/2044725/000119312526093932/evmn-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "SEC EDGAR: Evommune, Inc., Jahresberichte (Übersicht)", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=EVMN&type=10-K", "abgerufen": "2026-12-06" },
     { "titel": "Evommune: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/2044725/000119312526458329/evmn-ex99_1.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Evommune: Lizenz von Hinova und Privatplatzierung (Form 8-K, SEC, 04.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/2044725/000119312526447608/evmn-20261104.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Evommune: Lizenz von Hinova und Privatplatzierung (Form 8-K, SEC, 04.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/2044725/000119312526447608/evmn-20261104.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Evommune: Ergebnisse der Phase-2b-Studie EVO756 bei Neurodermitis (Form 8-K, SEC, 08.09.2026)", "url": "https://www.sec.gov/Archives/edgar/data/2044725/000119312526385430/evmn-20260908.htm", "abgerufen": "2026-12-17" },
+    { "titel": "Evommune: Wechsel des Medizinchefs (Form 8-K, SEC, 10.12.2026)", "url": "https://www.sec.gov/Archives/edgar/data/2044725/000119312526493176/evmn-20261210.htm", "abgerufen": "2026-12-17" }
   ]
 }

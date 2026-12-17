@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "PRGS",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-08-31",
   "hook": "Hinter MOVEit, OpenEdge und ShareFile steckt dieselbe *Firma*.",
   "satz": "Ein Softwarehaus für Unternehmens-IT, das vor allem durch Zukäufe wächst, zuletzt Domo (2026). Seit Dezember 2026 ist Loren Jarrett Chefin.",
@@ -42,12 +42,33 @@
     "richtig": 1,
     "text": "MOVEit verschickt und verwaltet sensible Dateien zwischen Firmen und schützt sie unterwegs und im Speicher."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Firmen-IT und Softwarepartner (ISVs, OEMs); kein Kunde brachte 2025 mehr als 10 % vom Umsatz." },
+      { "icon": "code", "titel": "Wofür", "text": "Software zum Bauen von Anwendungen, für Dateiaustausch, Datenplattformen und Netzwerke." },
+      { "icon": "loop", "titel": "Wie das Geld fließt", "text": "2025: Wartung 42 %, Cloud-Abo 29 %, Lizenzen 24 %, Beratung 4 % vom Umsatz." }
+    ],
+    "beleg": [4, 6]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["wechselkosten"],
+    "satz": "Partner bauen Anwendungen auf OpenEdge oder betten Progress-Software ein; die Netto-Bindungsrate lag laut Bericht stets bei 99 bis 100 %, ARR 873 Mio. $.",
+    "beleg": [4, 6]
+  },
+  "zuletzt": [
+    { "datum": "2026-09-22", "art": "uebernahme", "text": "KI- und Datenplattform von Domo für rund 400 Mio. $ übernommen, bezahlt aus dem Kreditrahmen.", "beleg": [7, 6] },
+    { "datum": "2026-11-25", "art": "chefwechsel", "text": "Loren Jarrett wird zum 1. Dezember 2026 Chefin; Yogesh Gupta tritt in den Ruhestand.", "beleg": [8] }
+  ],
   "belege": [
     { "titel": "Pulse 2.0: Progress Software Reports Q3 Revenue Of $246 Million And ARR Reaches $873 Million", "url": "https://pulse2.com/progress-software-reports-q3-revenue-of-246-million-and-arr-reaches-873-million/", "abgerufen": "2026-12-09" },
     { "titel": "Mitrade: Progress Software Q3 FY2026 Earnings Call (Netto-Bindungsrate 99 %)", "url": "https://www.mitrade.com/insights/news/live-news/article-0-2129387-20261001", "abgerufen": "2026-12-09" },
     { "titel": "Progress Software Completes Acquisition of Domo's AI and Data Platform Business (22.09.2026)", "url": "https://finviz.com/news/394447/progress-software-completes-acquisition-of-domos-ai-and-data-platform-business", "abgerufen": "2026-12-09" },
     { "titel": "Progress Software Announces CEO Succession", "url": "https://finviz.com/news/428085/progress-software-announces-ceo-succession", "abgerufen": "2026-12-09" },
     { "titel": "Progress Software: Jahresbericht Geschäftsjahr 2025 (Form 10-K, Erlösarten, ARR, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/876167/000087616726000008/prgs-20251130.htm", "abgerufen": "2026-12-09" },
-    { "titel": "SEC: Meldungsliste Progress Software (10-Q)", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000876167&type=10-Q", "abgerufen": "2026-12-09" }
+    { "titel": "SEC: Meldungsliste Progress Software (10-Q)", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000876167&type=10-Q", "abgerufen": "2026-12-09" },
+    { "titel": "Progress Software: Form 10-Q für das Quartal bis 31.08.2026 (ARR, Bindungsrate, Domo)", "url": "https://www.sec.gov/Archives/edgar/data/876167/000087616726000111/prgs-20260831.htm", "abgerufen": "2026-12-17" },
+    { "titel": "Progress Software: Form 8-K vom 22.09.2026 (Item 2.01, Abschluss des Domo-Kaufs)", "url": "https://www.sec.gov/Archives/edgar/data/876167/000155278126000497/e26389_prgs-8k.htm", "abgerufen": "2026-12-17" },
+    { "titel": "Progress Software: Form 8-K vom 25.11.2026 (Item 5.02, neue Chefin)", "url": "https://www.sec.gov/Archives/edgar/data/876167/000155278126000571/e26461_prgs-8k.htm", "abgerufen": "2026-12-17" }
   ]
 }

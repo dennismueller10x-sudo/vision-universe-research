@@ -31,7 +31,7 @@
   var state = null;
 
   function isNum(v) { return typeof v === "number" && isFinite(v); }
-  var SHEET_IDS = ["fundamental", "quant", "technical", "supertrader", "hedgefonds", "elliott", "discover"];
+  var SHEET_IDS = ["fundamental", "quant", "technical", "supertrader", "hedgefonds", "elliott", "discover", "short"];
   /** Adresse #/<T> oder #/<T>/<modul> → {ticker, mod}; ein unbekanntes Modul zählt nicht (die Aktie öffnet ohne Fenster). */
   function routeOfHash() {
     /* Eine Schreibweise (Owner 29.11.2026): #/brk.b, #/BRK.B und #/BRK%20B meinen BRK-B (VUCore.StockAddress.normalizeTicker). */
@@ -85,8 +85,11 @@
   }
 
   /* ------------------------------------------------------------- Kacheln */
+  /* Leerverkäufe: kein Produkt, darum kein Symbol im Sprite; Kurve nach unten mit Pfeil, gleiche Strichstärke. */
+  var SHORT_ICON = '<path d="M3 6.5l6 6 4-4 7.5 7.5"/><path d="M20.5 10.5v5.5H15"/>';
+  function icon(id, s) { return id === "short" ? '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + SHORT_ICON + "</svg>" : D.icon(id, s); }
   function mtile(id, name, pill, graphic) {
-    return '<button type="button" class="k-tile k-tap" data-ak-sheet="' + id + '" aria-haspopup="dialog" style="padding:13px;min-height:158px;display:flex;flex-direction:column"><div class="k-fl k-g8"><div class="k-hud" style="width:30px;height:30px;border-radius:9px">' + D.icon(id, 17) + '</div><b class="k-sm">' + name + '</b></div><div class="k-f1 k-fl" style="justify-content:center;padding:6px 0">' + graphic + "</div>" + pill + "</button>";
+    return '<button type="button" class="k-tile k-tap" data-ak-sheet="' + id + '" aria-haspopup="dialog" style="padding:13px;min-height:158px;display:flex;flex-direction:column"><div class="k-fl k-g8"><div class="k-hud" style="width:30px;height:30px;border-radius:9px">' + icon(id, 17) + '</div><b class="k-sm">' + name + '</b></div><div class="k-f1 k-fl" style="justify-content:center;padding:6px 0">' + graphic + "</div>" + pill + "</button>";
   }
   function seg2(m, h) {
     var n = m.buyers + m.sellers, a = n ? Math.round(m.buyers / n * 100) : 50;
@@ -103,12 +106,13 @@
     if (m.hedgefonds) t.push(mtile("hedgefonds", "Hedgefonds", tonePill(m.hedgefonds.word || num(m.hedgefonds.funds, 0) + " Fonds", m.hedgefonds.word ? m.hedgefonds.tone : "none"),
       m.hedgefonds.buyers != null && m.hedgefonds.sellers != null ? '<div style="width:100%">' + seg2(m.hedgefonds) + '<div class="k-fl k-sb k-xs k-b7 k-mt8"><span class="k-lc">' + num(m.hedgefonds.buyers, 0) + " auf</span><span>" + num(m.hedgefonds.sellers, 0) + " ab</span></div></div>"
         : '<div class="k-num" style="font-size:34px">' + num(m.hedgefonds.funds, 0) + "</div>"));
+    if (v.shortData) t.push(shortTile(v.shortData));
     if (m.elliott) t.push(mtile("elliott", "Elliott", tonePill(m.elliott.word, m.elliott.countable ? "mid" : "none"),
       m.elliott.countable ? '<div style="text-align:center"><div class="k-num k-lc" style="font-size:40px">' + esc(m.elliott.wave || "✓") + '</div><div class="k-xs k-mut k-b7 k-mt4">' + esc(m.elliott.pattern) + "</div></div>"
         : '<svg width="120" height="54" aria-hidden="true"><path class="ak-ew-none" d="M4 44 28 20 44 32 70 8 86 24 116 14" fill="none" stroke-width="2.2" stroke-dasharray="4 5" stroke-linejoin="round"/></svg>'));
     return t.join("");
   }
-  function moduleCount(v) { return Object.keys(v.modules).length + (analyseReady() ? 1 : 0); }
+  function moduleCount(v) { return Object.keys(v.modules).length + (analyseReady() ? 1 : 0) + (v.shortData ? 1 : 0); }
   function moduleNote(v) {
     var tones = ["fundamental", "technical", "hedgefonds"].map(function (k) { return v.modules[k] && v.modules[k].word ? v.modules[k].tone : null; });
     var s = tones.filter(function (x) { return x === "strong"; }).length, w = tones.filter(function (x) { return x === "weak"; }).length;
@@ -121,40 +125,45 @@
   var XICON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   function xbtn() { return '<button type="button" class="k-rnd k-x k-tap" data-ak-close aria-label="Schließen">' + XICON + "</button>"; }
   function mhead(v, id, name, word, tone) {
-    return '<div class="k-fl k-g10"><div class="k-hud">' + D.icon(id, 22) + '</div><div style="flex:none"><div class="k-xs k-mut k-b7">' + esc(v.short) + ' in</div><h2 style="font-size:24px;white-space:nowrap">' + name + "</h2></div>" +
+    return '<div class="k-fl k-g10"><div class="k-hud">' + icon(id, 22) + '</div><div style="flex:none"><div class="k-xs k-mut k-b7">' + esc(v.short) + ' in</div><h2 style="font-size:24px;white-space:nowrap">' + name + "</h2></div>" +
       (word ? tonePill(word, tone, ";align-self:center;flex:0 1 auto;margin-left:auto;min-width:0;white-space:normal;height:auto;min-height:26px;padding-block:4px;line-height:1.15") : "") + xbtn() + "</div>";
   }
   function mfoot(href, name) { return '<a class="k-btn k-mt16 k-tap" style="width:100%" href="' + esc(href) + '">Im Modul ' + name + " öffnen</a>"; }
   function dateDe(iso) { return iso ? F.dateShort(iso) + String(iso).slice(0, 4) : ""; }
   function mio(x) { return x >= 1e9 ? num(x / 1e9, 2) + " Mrd." : x >= 1e6 ? num(x / 1e6, 1) + " Mio." : num(x, 0); }
-  /* Leerverkäufe: Zeilen des Abschnitts und des Fensters (dieselben Aussagen, im Fenster mit Erklärung). */
-  function shortRows(sd, explain) {
-    var r = [];
-    if (sd.shares != null) r.push(["Leer verkaufte Aktien", mio(sd.shares) + (sd.change != null ? " · " + F.pct(sd.change, 1) + " zum Stichtag davor" : ""),
-      "Offene Short-Position zum Stichtag " + dateDe(sd.siDate) + " (FINRA, zweimal im Monat)."]);
-    if (sd.daysToCover != null) r.push(["Days to Cover", num(sd.daysToCover, 1) + (sd.daysToCover === 1 ? " Tag" : " Tage"),
-      "So viele Handelstage bräuchte es, die offene Short-Position mit dem durchschnittlichen Tagesumsatz zurückzukaufen (FINRA, mindestens 1)."]);
-    if (sd.volume) r.push(["Short-Anteil am Umsatz", num(sd.volume.ratio, 0) + " %" + (sd.volume.avg20 != null && sd.volume.days > 1 ? " · Ø " + sd.volume.days + " Tage " + num(sd.volume.avg20, 0) + " %" : ""),
-      "Anteil der als Leerverkauf gemeldeten Umsätze an den FINRA-Meldestellen am " + dateDe(sd.volume.date) + ". Enthält Geschäfte von Market Makern; 40–50 % sind üblich und für sich keine Aussage."]);
-    if (sd.threshold) r.push(["Reg-SHO-Liste", sd.threshold.on ? "Ja, seit " + sd.threshold.days + (sd.threshold.days === 1 ? " Handelstag" : " Handelstagen") : "Nein",
-      "Liste der Börse für Aktien mit anhaltenden Lieferausfällen bei Leerverkäufen (Stand " + dateDe(sd.threshold.date) + ")."]);
-    return r.map(function (x) { return '<div class="k-row" style="align-items:flex-start;flex-direction:column;gap:2px"><div class="k-fl k-g8" style="width:100%"><b class="k-sm k-f1">' + x[0] + '</b><span class="k-sm k-b7" style="text-align:right">' + esc(x[1]) + "</span></div>" + (explain ? '<p class="k-xs k-mut">' + esc(x[2]) + "</p>" : "") + "</div>"; }).join("");
+  /* Leerverkäufe (Owner 17.12.2026): Kachel im Modul-Raster und ein knappes Fenster mit großen Bildern statt Text.
+     Die Skala zeigt die Stufen der Short-Quote (products/aktie/producer/short-data.mjs#LEVELS: 5, 10, 20 %). */
+  var SQ_STEPS = [[0, 5, "Gering"], [5, 10, "Erhöht"], [10, 20, "Hoch"], [20, 1 / 0, "Sehr hoch"]];
+  function quoteScale(pct, labels) {
+    var at = SQ_STEPS.findIndex(function (x) { return pct < x[1]; });
+    return '<div class="k-fl" style="gap:4px;width:100%" role="img" aria-label="Stufe ' + esc(SQ_STEPS[at][2]) + '">' + SQ_STEPS.map(function (x, i) {
+      return '<div class="k-f1"><div style="height:' + (labels ? 12 : 8) + 'px;border-radius:9px;background:var(' + (i === at ? "--k-lime" : i < at ? "--k-line" : "--k-track") + ')"></div>' +
+        (labels ? '<div class="k-xs k-b7 k-mt4' + (i === at ? "" : " k-mut") + '" style="text-align:center">' + x[2] + "</div>" : "") + "</div>";
+    }).join("") + "</div>";
   }
-  /* Short-Druck: ein Wert 0–99 (Rang), mit Balken; im Fenster mit den vier Bausteinen. */
-  var SP_PARTS = [["q", "Short-Quote"], ["d", "Days to Cover"], ["g", "Veränderung zum Stichtag davor"], ["v", "Short-Anteil am Umsatz (Ø 20 Tage)"]];
-  function pressureHtml(sd, explain) {
+  function shortTile(sd) {
     var p = sd.pressure;
-    if (!p) return "";
-    return '<div class="k-mt12" id="ak-short-pressure"><div class="k-fl k-g8" style="align-items:center"><b class="k-sm k-f1">Short-Druck</b><span class="k-num" style="font-size:22px">' + p.score + '</span><span class="k-xs k-mut k-b7">von 100</span>' + tonePill(p.word, "mid", ";align-self:center") + '</div><div class="k-bar l k-mt4" style="height:8px"><i style="width:' + Math.max(2, p.score) + '%"></i></div>' +
-      (explain ? '<p class="k-xs k-mut k-mt4">Höher als rund ' + p.score + ' % der US-Aktien mit Short-Daten. Bausteine als Rang 0–100:</p>' + SP_PARTS.filter(function (x) { return isNum(p.parts[x[0]]); }).map(function (x) {
-        var v = Math.round(p.parts[x[0]] * 100);
-        return '<div class="k-fl k-g8 k-mt4 k-sm"><span class="k-f1">' + x[1] + '</span><span class="k-b7" style="width:32px;text-align:right">' + v + '</span><div class="k-bar" style="height:6px;width:90px;align-self:center"><i style="width:' + Math.max(2, v) + '%"></i></div></div>';
-      }).join("") : "") + "</div>";
+    return mtile("short", "Leerverkäufe", sd.pct != null && sd.level ? tonePill(sd.level.word, "mid") : p ? tonePill("Druck " + p.word, "mid") : tonePill("Ohne Quote", "none"),
+      sd.pct != null ? '<div style="width:100%"><div class="k-num" style="font-size:34px">' + num(sd.pct, 1) + ' %</div><div class="k-mt8">' + quoteScale(sd.pct, false) + "</div></div>"
+        : '<div style="text-align:center"><div class="k-num" style="font-size:34px">' + (sd.daysToCover != null ? num(sd.daysToCover, 1) : "–") + '</div><div class="k-xs k-mut k-b7 k-mt4">Days to Cover</div></div>');
   }
-  function shortHead(sd) {
-    return sd.pct != null
-      ? '<div class="k-fl k-g10 k-mt4" style="align-items:center;flex-wrap:wrap"><span class="k-num" style="font-size:38px">' + num(sd.pct, 1) + " %</span>" + (sd.level ? tonePill(sd.level.word, "mid") : "") + '</div><div class="k-xs k-mut k-b7">der ausstehenden Aktien · Stichtag ' + esc(dateDe(sd.siDate)) + "</div>"
-      : '<p class="k-sm k-sec k-mt4">Short-Quote nicht berechnet: ' + (sd.quoteReason === "SPLIT_AFTER_SHARE_COUNT" ? "Nach dem Stichtag der gemeldeten Aktienzahl gab es einen Split." : "Keine geprüfte Zahl ausstehender Aktien.") + "</p>";
+  function stat(label, value, sub) {
+    return '<div class="k-card" style="border-radius:16px;padding:12px 10px;text-align:center"><div class="k-num" style="font-size:24px">' + esc(value) + '</div><div class="k-xs k-b7 k-mt4">' + label + "</div>" + (sub ? '<div class="k-xs k-mut">' + esc(sub) + "</div>" : "") + "</div>";
+  }
+  function shortSheet(v) {
+    var sd = v.shortData, p = sd.pressure, stats = [];
+    if (sd.daysToCover != null) stats.push(stat("Days to Cover", num(sd.daysToCover, 1), sd.daysToCover === 1 ? "Tag" : "Tage"));
+    if (sd.change != null) stats.push(stat("Veränderung", F.pct(sd.change, 0), "zum Stichtag davor"));
+    if (sd.volume) stats.push(stat("Umsatzanteil", num(sd.volume.avg20 != null && sd.volume.days > 1 ? sd.volume.avg20 : sd.volume.ratio, 0) + " %", "üblich 40–50 %"));
+    return mhead(v, "short", "Leerverkäufe", sd.pct != null && sd.level ? sd.level.word : "", "mid") +
+      (sd.pct != null
+        ? '<div class="k-num k-mt12" style="font-size:52px">' + num(sd.pct, 1) + ' %</div><p class="k-sm k-mut k-b7">der Aktien sind leer verkauft</p><div class="k-mt12">' + quoteScale(sd.pct, true) + "</div>"
+        : '<p class="k-md k-sec k-mt12">Keine Short-Quote: ' + (sd.quoteReason === "SPLIT_AFTER_SHARE_COUNT" ? "Split nach der gemeldeten Aktienzahl." : "keine geprüfte Aktienzahl.") + "</p>") +
+      (p ? '<div class="k-card k-mt16" style="border-radius:18px"><div class="k-fl k-g8" style="align-items:center"><b class="k-sm k-f1">Short-Druck</b>' + tonePill(p.word, "mid", ";align-self:center") + '</div><div class="k-fl k-g10 k-mt4" style="align-items:center"><span class="k-num" style="font-size:40px">' + p.score + '</span><div class="k-f1"><div class="k-bar l" style="height:10px"><i style="width:' + Math.max(2, p.score) + '%"></i></div><div class="k-xs k-mut k-mt4">höher als bei ' + p.score + " % der US-Aktien</div></div></div></div>" : "") +
+      (stats.length ? '<div class="k-mt12" style="display:grid;grid-template-columns:repeat(' + stats.length + ',1fr);gap:8px">' + stats.join("") + "</div>" : "") +
+      (sd.history.length > 1 ? '<div class="k-eb k-mt16">Leer verkaufte Aktien</div><div class="k-mt8 ak-bars">' + D.bars(sd.history.map(function (x) { return x[1]; }), 358, 100) + '</div><div class="k-fl k-sb k-xs k-mut k-b7 k-mt4"><span>' + esc(F.dateShort(sd.history[0][0])) + "</span><span>" + (sd.shares != null ? esc(mio(sd.shares)) + " · " : "") + esc(F.dateShort(sd.history[sd.history.length - 1][0])) + "</span></div>" : "") +
+      (sd.threshold && sd.threshold.on ? '<div class="k-mt12">' + tonePill("Auf der Reg-SHO-Liste seit " + sd.threshold.days + (sd.threshold.days === 1 ? " Tag" : " Tagen"), "weak") + "</div>" : "") +
+      '<p class="k-xs k-mut k-mt16">Stichtag ' + esc(dateDe(sd.siDate)) + " · FINRA, zweimal im Monat. Angaben Dritter, keine Empfehlung.</p>";
   }
   /* Stufen im Verlauf (core/data/factor-moves-v1): seit wann jede Stufe gilt, und die bestätigten Wechsel. */
   function movesHtml(mv) {
@@ -240,14 +249,7 @@
           return '<div class="k-fl k-g10 k-mt8"><span class="k-num k-lc" style="font-size:28px;width:56px">' + r.rank + '.</span><div class="k-f1" style="min-width:0"><b class="k-sm">' + esc(titleCase(r.title)) + '</b><div class="k-bar l k-mt4" style="height:6px"><i style="width:' + Math.max(3, Math.round((1 - (r.rank - 1) / r.of) * 100)) + '%"></i></div></div><span class="k-xs k-mut">von ' + num(r.of, 0) + "</span></div>";
         }).join("") + '<p class="k-xs k-mut k-mt12">Platz nach der Regel der Reihe. Die Wörter oben sind Discovers Story. Keine Empfehlung.</p>' : '<p class="k-sm k-sec k-mt12">Anlass, Kurs und Unternehmen im Überblick.</p>') + mfoot(m.href, "Discover");
     },
-    short: function (v) {
-      var sd = v.shortData;
-      return '<div class="k-fl k-g10"><h2 class="k-f1" style="font-size:24px">Leerverkäufe</h2>' + xbtn() + "</div>" + shortHead(sd) + pressureHtml(sd, true) +
-        (sd.history.length > 1 ? '<div class="k-mt12 ak-bars">' + D.bars(sd.history.map(function (p) { return p[1]; }), 358, 90) + '</div><div class="k-fl k-sb k-xs k-mut k-b7 k-mt4"><span>' + esc(F.dateShort(sd.history[0][0])) + "</span><span>" + esc(F.dateShort(sd.history[sd.history.length - 1][0])) + "</span></div>" : "") +
-        '<div class="k-mt8">' + shortRows(sd, true) + "</div>" +
-        '<p class="k-xs k-mut k-mt12">Short-Quote: offene Short-Position geteilt durch die ausstehenden Aktien' + (sd.sharesBase ? " (" + mio(sd.sharesBase.sh) + " laut Bericht zum " + esc(dateDe(sd.sharesBase.end)) + ")" : "") +
-        ". Einordnung der Höhe: unter 5 % gering, ab 5 % erhöht, ab 10 % hoch, ab 20 % sehr hoch." + (sd.pressure ? " Short-Druck: gewichtete Bausteine (Quote 40 %, Days to Cover 30 %, Veränderung 20 %, Umsatzanteil 10 %), als Rang unter allen US-Aktien mit Quote und Days to Cover; ab 75 hoch, ab 90 sehr hoch. Er ist kein Quant-Faktor und fließt in keinen Gesamtwert ein." : "") + " Angaben Dritter (FINRA, Nasdaq, NYSE). Beschreibung, keine Empfehlung.</p>";
-    },
+    short: function (v) { return shortSheet(v); },
     hinweise: function (v) {
       var rows = [["Kurse", v.asOf.kurs ? "Schluss " + F.dateShort(v.asOf.kurs) + v.asOf.kurs.slice(0, 4) : null], ["Geschäftszahlen", v.asOf.zahlen ? "Pflichtmeldungen bis " + F.dateShort(v.asOf.zahlen) : null],
         ["Eigenschaften (Quant)", v.asOf.quant ? F.dateShort(v.asOf.quant) + v.asOf.quant.slice(0, 4) : null], ["Leerverkäufe (FINRA)", v.asOf.short ? "Stichtag " + F.dateShort(v.asOf.short) + v.asOf.short.slice(0, 4) : null], ["Methoden", v.asOf.supertrader ? F.dateShort(v.asOf.supertrader) + v.asOf.supertrader.slice(0, 4) : null], ["Investoren", v.asOf.fonds ? "Depots zum " + F.dateShort(v.asOf.fonds) + v.asOf.fonds.slice(0, 4) : null]];
@@ -471,12 +473,6 @@
       return '<div data-ak-pane="' + tr.id + '"' + (i ? " hidden" : "") + '><div class="k-fl k-g10 k-mt12" style="align-items:flex-end"><span class="k-num" style="font-size:38px">' + esc(F.compact(tr.value, "USD")) + "</span>" + chg(tr.growthPct) + '</div><div class="k-mt12 ak-bars">' + D.bars(p.map(function (x) { return x.v; }), 374, 130) + '</div><div class="k-fl k-sb k-xs k-mut k-b7 k-mt4"><span>' + p[0].fy + "</span>" + (p.length > 3 ? "<span>" + mid.fy + "</span><span>" + mid2.fy + "</span>" : "") + "<span>" + tr.fy + "</span></div></div>";
     }).join("") + "</div></div>";
   }
-  function shortHtml(v) {
-    var sd = v.shortData;
-    if (!sd) return "";
-    return sh("Leerverkäufe", "Erklärung", 'data-ak-sheet="short"') + '<div class="k-px"><button type="button" class="k-tile k-tap" data-ak-sheet="short" aria-haspopup="dialog" style="width:100%;text-align:left;display:block" id="ak-short"><div class="k-eb">Short-Quote</div>' + shortHead(sd) + pressureHtml(sd, false) +
-      (sd.history.length > 1 ? '<div class="k-mt8 ak-bars">' + D.bars(sd.history.map(function (p) { return p[1]; }), 374, 70) + "</div>" : "") + '<div class="k-mt8">' + shortRows(sd, false) + '</div><p class="k-xs k-mut k-mt8">Angaben Dritter (FINRA, Börsen). Keine Empfehlung.</p></button></div>';
-  }
   function poster(c) {
     var up = isNum(c.return12M) ? c.return12M >= 0 : true;
     return '<a class="k-tile k-tap" style="width:128px;padding:12px" href="/aktie/#/' + encodeURIComponent(c.ticker) + '" data-vu-stock="' + esc(c.ticker) + '" data-vu-stock-name="' + esc(c.name) + '">' + D.logo(c.ticker) + '<div class="k-b8 k-mt8" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(c.name) + '</div><div class="k-mt8" style="height:38px" data-ak-spark="' + esc(c.ticker) + '" data-up="' + up + '">' + D.line(c.path, 104, 38, { dot: false, sw: 2, fill: up }) + '</div><div class="k-mt8">' + chg(c.return12M) + "</div></a>";
@@ -497,7 +493,7 @@
       storyHtml(v) +
       (n ? sh("Analyse aus " + n + " Modulen", "") .replace("</h2>", "</h2>" + (note ? "<span>" + esc(note) + "</span>" : "")) + '<div class="k-px" id="ak-mods" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">' + modulesHtml(v) + "</div>" : "") +
       (d ? '<div class="k-px k-mt8"><button type="button" class="k-tile k-tap k-fl k-g10" data-ak-sheet="discover" aria-haspopup="dialog" style="padding:12px 14px;text-align:left"><div class="k-hud" style="width:30px;height:30px;border-radius:9px">' + D.icon("discover", 17) + '</div><div class="k-f1"><b class="k-sm">Discover</b><div class="k-xs k-mut" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + (d.best ? "Platz " + d.best.rank + " · " + esc(titleCase(d.best.title)) : "Anlass, Kurs und Unternehmen im Überblick") + "</div></div>" + (d.rows ? '<span class="k-pill">' + d.rows + (d.rows === 1 ? " Reihe" : " Reihen") + "</span>" : "") + "</button></div>" : "") +
-      businessHtml(v) + shortHtml(v) +
+      businessHtml(v) +
       (v.news.length ? '<div class="k-sh"><h2>Aus den News</h2><a class="k-tap" href="/insights/"><span>Alle ›</span></a></div><div class="k-rail">' + v.news.map(function (a) {
         return '<a class="k-cover k-tap" href="' + esc(a.href) + '" style="width:270px;height:170px">' + (a.image ? '<img data-src="' + esc(a.image) + '" alt="" decoding="async">' : "") + '<div class="sc"></div><div class="ct2">' + (a.tag ? '<span class="k-pill sm">' + esc(a.tag) + "</span>" : "") + '<div class="k-b8 k-mt4" style="line-height:1.1">' + esc(a.title) + "</div></div></a>";
       }).join("") + "</div>" : "") +

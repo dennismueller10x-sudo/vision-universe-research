@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "RIGL",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Mehr als die Hälfte des Umsatzes kommt aus einer einzigen *Tablette*.",
   "satz": "Rigel verkauft vier zugelassene Medikamente gegen Blut- und Krebserkrankungen in den USA und erhält Geld von Partnern, die sie im Ausland vertreiben.",
@@ -42,10 +42,33 @@
     "richtig": 1,
     "text": "TAVALISSE, GAVRETO, REZLIDHIA und seit dem 13. August 2026 VEPPANU. Die ersten drei brachten 2025 zusammen rund 232 Mio. $."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Großhändler und Fachapotheken; McKesson stand im 3. Quartal 2026 für 44 % des Umsatzes."},
+      {"icon": "flask", "titel": "Wofür", "text": "Vier zugelassene Medikamente: TAVALISSE (ITP), REZLIDHIA (AML), GAVRETO (Lunge), VEPPANU (Brust)."},
+      {"icon": "wallet", "titel": "Wie das Geld fließt", "text": "Verbucht bei Lieferung an die Großhändler; dazu Lizenzgebühren und Meilensteine von Partnern."}
+    ],
+    "beleg": [0, 3]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "TAVALISSE ist der einzige zugelassene orale SYK-Hemmer bei chronischer ITP, aber nur in diesem engen Feld: 158,8 Mio. $ Umsatz 2025, Generika ab 2032.",
+    "vergleich": [
+      {"name": "Promacta, Nplate, Doptelet", "text": "Anderer Ansatz: Sie regen die Bildung von Blutplättchen über TPO-Rezeptoren an."},
+      {"name": "Annora (Generikum)", "text": "Darf laut Vergleich ab dem 2. Quartal 2032 ein Generikum anbieten, unter Umständen früher."}
+    ],
+    "beleg": [0, 3]
+  },
+  "zuletzt": [
+    {"datum": "2026-11-05", "art": "ergebnis", "text": "Rigel meldet das 3. Quartal 2026: 80,9 Mio. $ Umsatz, davon 6,6 Mio. $ vom neuen Medikament VEPPANU.", "beleg": [2]},
+    {"datum": "2026-07-01", "art": "chefwechsel", "text": "Alison Hannah wird Chief Medical Officer; Lisa Rojkjaer ist seit dem 25.06.2026 nicht mehr im Amt.", "beleg": [4]}
+  ],
   "belege": [
     { "titel": "Rigel Pharmaceuticals: Jahresbericht 2025 (Form 10-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1034842/000103484226000015/rigl-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "Rigel: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://d1io3yog0oux5.cloudfront.net/_5f5977e0adbaa86b765cbe335500aafb/rigel/news/2026-03-03_Rigel_Provides_Fourth_Quarter_and_Full_Year_2025_433.pdf", "abgerufen": "2026-12-06" },
     { "titel": "Rigel: Ergebnisse drittes Quartal 2026 (Pressemitteilung, SEC 8-K Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1034842/000103484226000062/rigl-20261105xex991q32026r.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Rigel Pharmaceuticals: Quartalsbericht 30.09.2026 (Form 10-Q, VEPPANU, Lilly-Vertrag beendet)", "url": "https://www.sec.gov/Archives/edgar/data/1034842/000103484226000061/rigl-20260930.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Rigel Pharmaceuticals: Quartalsbericht 30.09.2026 (Form 10-Q, VEPPANU, Lilly-Vertrag beendet)", "url": "https://www.sec.gov/Archives/edgar/data/1034842/000103484226000061/rigl-20260930.htm", "abgerufen": "2026-12-09" },
+    {"titel": "Rigel: Form 8-K vom 01.07.2026 (neue Chief Medical Officer, Item 5.02)", "url": "https://www.sec.gov/Archives/edgar/data/1034842/000103484226000045/rigl-20260625.htm", "abgerufen": "2026-12-17"}
   ]
 }

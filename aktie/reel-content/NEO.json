@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "NEO",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Ein Labor, das *Krebs* im Erbgut sucht, ohne je einen Patienten zu sehen.",
   "satz": "NeoGenomics untersucht Gewebe- und Blutproben auf Krebs und liefert die Befunde an Onkologen, Kliniken und Pharmafirmen.",
@@ -33,11 +33,37 @@
     "richtig": 1,
     "text": "Die Befunde gehen an Onkologen, Pathologen, Kliniken und Forschungszentren, außerdem an Pharmafirmen."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Kliniken, Pathologen, Pharmafirmen: 71 % des Umsatzes 2025 per Direktabrechnung, 29 % über Kassen." },
+      { "icon": "flask", "titel": "Wofür", "text": "Gewebe- und Blutproben auf Krebs: Gentests und Zellprüfung; dazu Studienlabor für Pharmafirmen." },
+      { "icon": "card", "titel": "Wie das Geld fließt", "text": "Abrechnung je Test; kein Kunde machte 2023 bis 2025 mehr als 10 % des Umsatzes aus." }
+    ],
+    "beleg": [5]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Der Bericht nennt Quest und Labcorp mit mehr Mitteln; der Preis ist oft das wichtigste Auswahlkriterium. Bruttomarge 2025: 43,2 %, Nettoverlust 108,0 Mio. $.",
+    "worauf": [
+      { "icon": "dollar", "titel": "Preisdruck", "text": "Laut Bericht entscheidet der Preis oft über das Labor; die Bruttomarge sank 2025 von 43,9 auf 43,2 %." },
+      { "icon": "card", "titel": "Vergütung", "text": "2025 kamen 16 % des Umsatzes von Privatversicherern und 13 % von Medicare und Staat; Sätze können sinken." },
+      { "icon": "chip", "titel": "Neue Tests", "text": "Wachstum hängt an Gentests wie NGS und RaDaR; der Nettoverlust lag 2025 bei 108,0 Mio. $." }
+    ],
+    "beleg": [5, 3]
+  },
+  "zuletzt": [
+    { "datum": "2026-06-22", "art": "sonstiges", "text": "Wandelanleihe über 316,3 Mio. $ mit 0,75 % Zins bis 2032 ausgegeben.", "beleg": [6] },
+    { "datum": "2026-09-30", "art": "chefwechsel", "text": "Warren Stone wird ab 4. Januar 2027 Chef; Tony Zook wechselt in die Rolle des Executive Chairman.", "beleg": [4] },
+    { "datum": "2026-10-28", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 209,3 Mio. $, plus 11 %; Nettoverlust 7,5 Mio. $.", "beleg": [3] }
+  ],
   "belege": [
     { "titel": "NeoGenomics: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.biospace.com/press-releases/neogenomics-reports-fourth-quarter-and-full-year-2025-results", "abgerufen": "2026-12-06" },
     { "titel": "NeoGenomics: Ergebnisse viertes Quartal und Gesamtjahr 2025 (PDF, Investor Relations)", "url": "https://ir.neogenomics.com/_assets/_13903c2caac52d86d7a5ffafba2559b4/neogenomics/news/2026-02-17_NeoGenomics_Reports_Fourth_Quarter_and_Full_Year_320.pdf", "abgerufen": "2026-12-06" },
     { "titel": "NeoGenomics (NEO) Q4 2025 Earnings Call Transcript", "url": "https://www.aol.com/articles/neogenomics-neo-q4-2025-earnings-151705695.html", "abgerufen": "2026-12-06" },
     { "titel": "NeoGenomics: Ergebnisse drittes Quartal 2026 und Nachfolge an der Spitze (SEC 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1077183/000107718326000078/a99-109302026earningsrelea.htm", "abgerufen": "2026-12-09" },
-    { "titel": "NeoGenomics: Wechsel an der Spitze zum 4. Januar 2027 (SEC 8-K vom 05.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1077183/000107718326000069/neo-20261005.htm", "abgerufen": "2026-12-09" }
+    { "titel": "NeoGenomics: Wechsel an der Spitze zum 4. Januar 2027 (SEC 8-K vom 05.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1077183/000107718326000069/neo-20261005.htm", "abgerufen": "2026-12-09" },
+    { "titel": "NeoGenomics: Jahresbericht 2025 (Form 10-K, Item 1 Business, Competition, Payer Mix)", "url": "https://www.sec.gov/Archives/edgar/data/1077183/000107718326000010/neo-20251231.htm", "abgerufen": "2026-12-17" },
+    { "titel": "NeoGenomics: Wandelanleihe 0,75 % bis 2032 (SEC 8-K, Item 1.01, 22.06.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1077183/000107718326000037/neo-20260616.htm", "abgerufen": "2026-12-17" }
   ]
 }

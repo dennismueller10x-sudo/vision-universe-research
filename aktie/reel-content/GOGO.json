@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "GOGO",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "WLAN über den Wolken – für *Privatjets* und Militärflieger.",
   "satz": "Gogo bringt Breitband-Internet in Geschäftsflugzeuge und Militärmaschinen, über ein eigenes Funknetz am Boden und über Satelliten.",
@@ -27,7 +27,7 @@
     "text": "Rund 30 % von etwa 27.000 Geschäftsflugzeugen in Nordamerika. Im Rest der Welt sind es nur rund 7 %."
   },
   "staerken": [
-    { "icon": "antenna", "titel": "Eigenes Bodennetz", "kurz": "Führend bei ATG in Nordamerika.", "text": "Gogo betreibt ein Funknetz am Boden, das Flugzeuge von unten versorgt. Ende 2025 waren 6.402 Flugzeuge darüber online." },
+    { "icon": "antenna", "titel": "Eigenes Bodennetz", "kurz": "Eigenes Funknetz in Nordamerika.", "text": "Gogo betreibt ein Funknetz am Boden (ATG), das Flugzeuge von unten versorgt. Ende 2025 waren 6.402 Flugzeuge darüber online." },
     { "icon": "globe", "titel": "Mehrere Umlaufbahnen", "kurz": "Boden, GEO- und LEO-Satelliten.", "text": "Gogo kombiniert Bodennetz und Satelliten in verschiedenen Höhen. 2025 startete der LEO-Dienst Galileo für Geschäftsflugzeuge." },
     { "icon": "shield", "titel": "Militär als Kunde", "kurz": "116,5 Mio. $ Dienste-Umsatz.", "text": "Seit dem Kauf von Satcom Direct Ende 2024 bedient Gogo auch Militär und Behörden. Der Dienste-Umsatz dort stieg von 5,7 auf 116,5 Mio. $." }
   ],
@@ -42,9 +42,33 @@
     "richtig": 0,
     "text": "Seit dem 3. Dezember 2024 gehört Satcom Direct zu Gogo. Der Dienste-Umsatz stieg 2025 um 113 %."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Etwa 8.050 Eigner und Betreiber von Geschäftsflugzeugen, dazu Militär und Behörden." },
+      { "icon": "antenna", "titel": "Wofür", "text": "Internet an Bord über Bodennetz und Satelliten, dazu die Antennen und Bordtechnik." },
+      { "icon": "cal", "titel": "Wie das Geld fließt", "text": "Laufende Dienste-Gebühren (85 % des Umsatzes 2025, Verträge oft 1 bis 3 Jahre), dazu Geräte (15 %)." }
+    ],
+    "beleg": [0]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["lizenz"],
+    "satz": "Gogos Bodennetz läuft über eigene FCC-Lizenzen für Funkspektrum. Es schrumpft aber: 6.402 Flugzeuge Ende 2025 nach 7.205 Ende 2023.",
+    "vergleich": [
+      { "name": "SpaceX", "text": "Im Jahresbericht als Wettbewerber unter den Anbietern von Satelliten-Internet genannt." },
+      { "name": "Viasat", "text": "Im Jahresbericht als Wettbewerber unter den Anbietern von Satelliten-Internet genannt." },
+      { "name": "Honeywell Aerospace", "text": "Im Jahresbericht als Wettbewerber bei Ausrüstung und Diensten für Flugzeuge genannt." }
+    ],
+    "beleg": [0, 3]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-06", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 213,2 Mio. $ nach 223,6 Mio. $ im Vorjahresquartal, Verlust 3,2 Mio. $.", "beleg": [3] },
+    { "datum": "2026-11-06", "art": "sonstiges", "text": "Gogo verlängert Kredite über 544,4 Mio. $ bis Oktober 2030 (dritte Änderung des Kreditvertrags).", "beleg": [2] }
+  ],
   "belege": [
     { "titel": "Gogo Inc.: Jahresbericht 2025 (Form 10-K, Umsatz nach Art und Markt)", "url": "https://www.sec.gov/Archives/edgar/data/1537054/000119312526082487/gogo-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "Gogo: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1537054/000119312526082484/gogo-ex99_1.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Gogo: Form 8-K vom 06.11.2026 (dritte Änderung des Kreditvertrags, Laufzeitverlängerung)", "url": "https://www.sec.gov/Archives/edgar/data/1537054/000119312526451967/gogo-20261106.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Gogo: Form 8-K vom 06.11.2026 (dritte Änderung des Kreditvertrags, Laufzeitverlängerung)", "url": "https://www.sec.gov/Archives/edgar/data/1537054/000119312526451967/gogo-20261106.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Gogo: Quartalsbericht Form 10-Q zum 30.09.2026", "url": "https://www.sec.gov/Archives/edgar/data/1537054/000119312526451817/gogo-20260930.htm", "abgerufen": "2026-12-17" }
   ]
 }

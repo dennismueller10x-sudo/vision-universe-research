@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "PRME",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "hook": "Diese Firma will Gendefekte wie Tippfehler *umschreiben*.",
   "satz": "Ein Biotech-Unternehmen, das mit der Gen-Schere „Prime Editing“ Erbkrankheiten wie Morbus Wilson an der Ursache beheben will.",
   "karte": "Gen-Editierung in der Entwicklung",
@@ -32,10 +32,36 @@
     "richtig": 1,
     "text": "Die Programme gegen Morbus Wilson und Alpha-1-Antitrypsin-Mangel korrigieren Gene in Leberzellen."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Partner wie Bristol Myers Squibb und Anleger; Patienten zahlen nicht, da noch nichts zugelassen ist."},
+      {"icon": "flask", "titel": "Wofür", "text": "Prime-Editing-Medikamente gegen Morbus Wilson, Alpha-1-Mangel (AATD) und die Immunschwäche CGD."},
+      {"icon": "wallet", "titel": "Wie das Geld fließt", "text": "Partnerzahlungen (2025: 4,6 Mio. $ Umsatz) und Aktienausgaben; 2025 Verlust: 201,1 Mio. $."}
+    ],
+    "beleg": [5, 3]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Noch kein zugelassenes Produkt: Prime Medicine lebt von Studien, Partnern und Anlegern. 2025 standen 4,6 Mio. $ Umsatz einem Verlust von 201,1 Mio. $ gegenüber.",
+    "worauf": [
+      {"icon": "health", "titel": "Studie Morbus Wilson", "text": "Erster Patient mit PM577a im Oktober 2026 behandelt; erste Daten der Phase 1/2 erwartet die Firma 2027."},
+      {"icon": "shield", "titel": "Antrag für PM359 (CGD)", "text": "Den Zulassungsantrag bei der FDA plant die Firma für das erste Halbjahr 2027."},
+      {"icon": "dollar", "titel": "Geld", "text": "61,2 Mio. $ Ende September 2026, dazu Kapitalerhöhung im November; laut Bericht reicht das bis 2027."}
+    ],
+    "beleg": [3, 5, 4]
+  },
+  "zuletzt": [
+    {"datum": "2026-11-10", "art": "sonstiges", "text": "Prime Medicine gibt 35,7 Mio. neue Aktien zu 3,50 $ aus; der Nettoerlös soll rund 134,7 Mio. $ betragen.", "beleg": [4]},
+    {"datum": "2026-11-12", "art": "ergebnis", "text": "Drittes Quartal 2026: Nettoverlust 39,0 Mio. $ nach 50,6 Mio. $ im Vorjahresquartal.", "beleg": [3, 0]}
+  ],
   "belege": [
     { "titel": "Prime Medicine: Ergebnisse drittes Quartal 2026 und Geschäftsentwicklung (Pressemitteilung, 12.11.2026)", "url": "https://biospace.com/press-releases/prime-medicine-reports-third-quarter-2026-financial-results-and-provides-business-updates", "abgerufen": "2026-12-09" },
     { "titel": "Prime Medicine: Ergebnisse Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1894562/000162828026013565/fy20258-kex991xpressrelease.htm", "abgerufen": "2026-12-06" },
-    { "titel": "SEC: Meldungen von Prime Medicine (10-K 2025, 10-Q bis September 2026)", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001894562&type=10-Q", "abgerufen": "2026-12-09" }
+    { "titel": "SEC: Meldungen von Prime Medicine (10-K 2025, 10-Q bis September 2026)", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001894562&type=10-Q", "abgerufen": "2026-12-09" },
+    {"titel": "Prime Medicine: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1894562/000162828026073392/prme-20260930.htm", "abgerufen": "2026-12-17"},
+    {"titel": "Prime Medicine: Form 8-K vom 10.11.2026 (Item 1.01, Aktienausgabe)", "url": "https://www.sec.gov/Archives/edgar/data/1894562/000162828026073131/prme-20261110.htm", "abgerufen": "2026-12-17"},
+    {"titel": "Prime Medicine: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1894562/000162828026013569/prme-20251231.htm", "abgerufen": "2026-12-17"}
   ],
   "datenstand": "2026-09-30"
 }

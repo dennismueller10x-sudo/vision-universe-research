@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "HG",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Ein Versicherer, der einen Teil seines Geldes von einem *Hedgefonds* anlegen lässt.",
   "satz": "Eine Versicherungs- und Rückversicherungsgruppe aus Bermuda, die Risiken von Unternehmen und anderen Versicherern übernimmt.",
@@ -33,11 +33,37 @@
     "richtig": 1,
     "text": "Hamilton ist eine Gruppe aus Bermuda; die Sparte Bermuda schrieb 2025 rund 1,4 Mrd. $ Bruttoprämien."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Unternehmen und andere Versicherer, meist über Makler; Marsh McLennan allein 25 % der Prämien 2025." },
+      { "icon": "shield", "titel": "Wofür", "text": "Schutz gegen Schäden und Spezialrisiken, auch als Rückversicherung; 2025 Prämien 2,9 Mrd. $." },
+      { "icon": "dollar", "titel": "Wie das Geld fließt", "text": "Prämie vorab; als Ertrag gleichmäßig über die Deckungszeit erfasst, Schäden werden später gezahlt." }
+    ],
+    "beleg": [5, 1]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "begruendung": "Der Versicherungsgewinn 2025 betrug 148,8 Mio. $, der Nettogewinn von 577 Mio. $ kam überwiegend aus Kapitalanlagen; 2021 und 2022 lag die Quote über 100 %.",
+    "satz": "Versicherer konkurrieren über Preis, Deckung und Makler-Beziehungen; Hamilton nennt keinen dauerhaften Schutz. Schaden-Kosten-Quote 2022: 102,8 %, 2025: 92,9 %.",
+    "worauf": [
+      { "icon": "bolt", "titel": "Schadenjahre", "text": "Katastrophenschäden und Nachreservierungen: 103,8 Mio. $ in den neun Monaten bis 30.09.2026." },
+      { "icon": "chart", "titel": "Preise im Markt", "text": "Kombinierte Quote im dritten Quartal 2026 bei 97,3 %, ein Jahr zuvor bei 87,8 %." },
+      { "icon": "wallet", "titel": "Erträge aus dem Fonds", "text": "Der Fonds von Two Sigma brachte 353,2 Mio. $ in neun Monaten 2026, der Wert schwankt." }
+    ],
+    "beleg": [5, 1]
+  },
+  "zuletzt": [
+    { "datum": "2026-10-29", "art": "ergebnis", "text": "Drittes Quartal 2026: kombinierte Quote 97,3 % (Vorjahr 87,8 %); Prämien in neun Monaten plus 14,9 %.", "beleg": [0] },
+    { "datum": "2026-10-26", "art": "sonstiges", "text": "Kreditlinie für Lloyd's-Syndikat 4000 neu gefasst: Akkreditiv über 330 Mio. $ bis Ende 2030.", "beleg": [6] }
+  ],
   "belege": [
     { "titel": "Hamilton: Ergebnisse drittes Quartal 2026 (Pressemitteilung, Business Wire, 29.10.2026)", "url": "https://www.financialcontent.com/article/bizwire-2026-10-29-hamilton-reports-2026-third-quarter-results", "abgerufen": "2026-12-09" },
     { "titel": "Hamilton Insurance Group: Quartalsbericht bis 30.09.2026 (Form 10-Q, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1593275/000159327526000128/", "abgerufen": "2026-12-09" },
     { "titel": "Hamilton: 577 Mio. $ Nettogewinn, 24 % mehr Buchwert je Aktie, Sonderdividende (Business Wire)", "url": "https://www.businesswire.com/news/home/20260219003729/en/hamilton-reports-577-million-of-net-income-24-growth-in-book-value-per-share-and-declares-special-dividend/", "abgerufen": "2026-12-06" },
     { "titel": "Reinsurance News: Hamilton steigert Prämien um 21 %, Nettogewinn 577 Mio. $ im Jahr 2025", "url": "https://www.reinsurancene.ws/hamilton-grows-top-line-21-as-net-income-rises-to-577m-in-2025/", "abgerufen": "2026-12-06" },
-    { "titel": "Hamilton: Pressemitteilung viertes Quartal 2025 (PDF)", "url": "https://s203.q4cdn.com/992304269/files/doc_financials/2025/q4/HG-99-1-Press-Release-Q4-25.pdf", "abgerufen": "2026-12-06" }
+    { "titel": "Hamilton: Pressemitteilung viertes Quartal 2025 (PDF)", "url": "https://s203.q4cdn.com/992304269/files/doc_financials/2025/q4/HG-99-1-Press-Release-Q4-25.pdf", "abgerufen": "2026-12-06" },
+    { "titel": "Hamilton Insurance Group: Jahresbericht 2025 (Form 10-K, Item 1 Business, Competition, Makler)", "url": "https://www.sec.gov/Archives/edgar/data/1593275/000159327526000021/hg-20251231.htm", "abgerufen": "2026-12-17" },
+    { "titel": "Hamilton Insurance Group: Meldung zur Kreditlinie für Lloyd's (Form 8-K, 26.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1593275/000159327526000111/hg-20261026.htm", "abgerufen": "2026-12-17" }
   ]
 }

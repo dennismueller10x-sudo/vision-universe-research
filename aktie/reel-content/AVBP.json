@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "AVBP",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Die Hauptstudie verfehlte ihr Ziel. Nun zählt *ALPACCA*.",
   "satz": "ArriVent entwickelt Krebsmedikamente, vor allem die Tablette Firmonertinib gegen bestimmte Formen von Lungenkrebs, und hat noch kein Produkt am Markt.",
@@ -33,10 +33,38 @@
     "richtig": 1,
     "text": "FURVENT schloss 398 Patienten ein und vergleicht Firmonertinib mit einer Chemotherapie."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "health", "titel": "Wer zahlt", "text": "Kein Produkt am Markt; Geld kommt von Anlegern und Lizenzpartnern wie Allist."},
+      {"icon": "flask", "titel": "Wofür", "text": "Tablette Firmonertinib gegen EGFR-Lungenkrebs, dazu Antikörper-Wirkstoffe gegen Krebs."},
+      {"icon": "key", "titel": "Wie das Geld fließt", "text": "Aus Kapitalerhöhungen und Lizenzzahlungen: 5,0 Mio. $ Erlös im dritten Quartal 2026."}
+    ],
+    "beleg": [5, 6]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "ArriVent hat noch kein Produkt am Markt; die Phase-3-Studie FURVENT verfehlte im Oktober 2026 ihr Hauptziel (11,0 gegen 9,5 Monate ohne Fortschreiten).",
+    "worauf": [
+      {"icon": "flask", "titel": "Studie ALPACCA", "text": "Phase-3-Studie bei EGFR-PACC-Lungenkrebs läuft; die Aufnahme der Patienten liegt laut Firma im Plan."},
+      {"icon": "clock", "titel": "Nächster Termin", "text": "Nach FURVENT will die Firma im ersten Quartal 2027 ein Update zu Firmonertinib geben."},
+      {"icon": "wallet", "titel": "Geld bis Mitte 2028", "text": "393,2 Mio. $ Ende September 2026 reichen laut Firma bis Mitte 2028."}
+    ],
+    "beleg": [0, 5]
+  },
+  "zuletzt": [
+    {"datum": "2026-08-11", "art": "sonstiges", "text": "ArriVent lizenziert den Wirkstoff ARR-002 für Großchina an Allist; bis zu 80,6 Mio. $ Zahlungen möglich.", "beleg": [6]},
+    {"datum": "2026-11-06", "art": "chefwechsel", "text": "Forschungschef Stuart Lutzker geht zum 1. Dezember 2026 in den Ruhestand; Priti Patel übernimmt die Forschung.", "beleg": [7]},
+    {"datum": "2026-11-09", "art": "ergebnis", "text": "ArriVent meldet das dritte Quartal 2026: 40,3 Mio. $ Nettoverlust, Geld laut Firma bis Mitte 2028.", "beleg": [0, 5]}
+  ],
   "belege": [
     { "titel": "ArriVent BioPharma: Ergebnisse drittes Quartal 2026 und FURVENT (Form 8-K, Anlage 99.1, 09.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1868279/000110465926124484/tm2629343d1_ex99-1.htm", "abgerufen": "2026-12-09" },
     { "titel": "ArriVent BioPharma: Update zur Phase-3-Studie FURVENT (Form 8-K, 06.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1868279/000110465926113898/tm2627092d1_8k.htm", "abgerufen": "2026-12-09" },
     { "titel": "ArriVent BioPharma Reports Full Year 2025 Financial Results (Pressemitteilung, BioSpace)", "url": "https://www.biospace.com/press-releases/arrivent-biopharma-reports-full-year-2025-financial-results", "abgerufen": "2026-12-06" },
-    { "titel": "ArriVent BioPharma Reports Full Year 2025 Financial Results (Finviz)", "url": "https://finviz.com/news/331449/arrivent-biopharma-reports-full-year-2025-financial-results", "abgerufen": "2026-12-06" }
+    { "titel": "ArriVent BioPharma Reports Full Year 2025 Financial Results (Finviz)", "url": "https://finviz.com/news/331449/arrivent-biopharma-reports-full-year-2025-financial-results", "abgerufen": "2026-12-06" },
+    {"titel": "ArriVent BioPharma: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1868279/000110465926024127/avbp-20251231x10k.htm", "abgerufen": "2026-12-17"},
+    {"titel": "ArriVent BioPharma: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1868279/000110465926124513/avbp-20260930x10q.htm", "abgerufen": "2026-12-17"},
+    {"titel": "ArriVent BioPharma: Form 8-K vom 12.08.2026 (Lizenzvertrag mit Allist, Item 1.01)", "url": "https://www.sec.gov/Archives/edgar/data/1868279/000110465926094869/tm2622880d1_8k.htm", "abgerufen": "2026-12-17"},
+    {"titel": "ArriVent BioPharma: Form 8-K vom 09.11.2026 (Ergebnisse, Chefwechsel Forschung, Items 2.02 und 5.02)", "url": "https://www.sec.gov/Archives/edgar/data/1868279/000110465926124484/tm2629343d1_8k.htm", "abgerufen": "2026-12-17"}
   ]
 }

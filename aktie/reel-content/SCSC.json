@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "SCSC",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Der Großhändler *hinter* Kassen, Scannern und Firmentelefonen.",
   "satz": "ScanSource kauft Technik bei Herstellern ein und liefert sie an Fachhändler und Systemhäuser, die sie bei Firmenkunden einbauen.",
@@ -28,7 +28,7 @@
   "staerken": [
     { "icon": "loop", "titel": "Wachsende Abo-Erlöse", "kurz": "Wiederkehrend: plus 10,6 %.", "text": "Wiederkehrende Umsätze stiegen im Geschäftsjahr 2026 auf 161,2 Mio. $. Sie hängen weniger an einzelnen Hardware-Bestellungen." },
     { "icon": "up", "titel": "Mehr Gewinn 2026", "kurz": "Operativ 98,6 Mio. $.", "text": "Der operative Gewinn stieg von 85,2 auf 98,6 Mio. $, der Reingewinn lag bei 78,9 Mio. $." },
-    { "icon": "users", "titel": "Mittler zwischen zwei Welten", "kurz": "Hersteller und Händler brauchen ihn.", "text": "Hersteller erreichen über ScanSource viele kleine Fachhändler, Händler bekommen Ware, Finanzierung und Beratung aus einer Hand." }
+    { "icon": "users", "titel": "Mittler zwischen zwei Welten", "kurz": "Verbindet Hersteller und Händler.", "text": "Hersteller erreichen über ScanSource rund 25.000 Fachhändler; Händler bekommen Ware von rund 500 Herstellern, Finanzierung und Beratung aus einer Hand." }
   ],
   "risiken": [
     { "icon": "pct", "titel": "Dünne Marge", "kurz": "Rund 13,6 % Bruttomarge.", "text": "Als Großhändler behält ScanSource nur einen kleinen Teil vom Umsatz als Rohertrag. Preisdruck schlägt schnell auf den Gewinn durch. Im Quartal bis September 2026 sank die Marge auf 12,2 %." },
@@ -41,10 +41,36 @@
     "richtig": 1,
     "text": "ScanSource verkauft an Fachhändler und Systemhäuser, die die Technik bei Unternehmen einrichten."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Rund 25.000 Fachhändler und Systemhäuser, die die Technik an Firmenkunden weitergeben."},
+      {"icon": "box", "titel": "Wofür", "text": "Kassen, Scanner, Netzwerk, Telefonie und Sicherheitstechnik von rund 500 Herstellern."},
+      {"icon": "wallet", "titel": "Wie das Geld fließt", "text": "Warenverkauf mit schmaler Spanne (Bruttomarge 13,6 %); dazu Abo- und Cloud-Dienste."}
+    ],
+    "beleg": [4, 5]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "ScanSource liefert Technik anderer Hersteller; laut Jahresbericht herrscht scharfer Preiswettbewerb, die Bruttomarge lag 2026 bei 13,6 %.",
+    "worauf": [
+      {"icon": "dollar", "titel": "Preisdruck", "text": "Preiswettbewerb hält die Spannen laut Bericht schmal: Bruttomarge 13,6 % im Geschäftsjahr 2026."},
+      {"icon": "box", "titel": "Wenige Hersteller", "text": "Cisco und Zebra stellten je über 10 % des Umsatzes; Verträge sind meist mit 30 bis 120 Tagen Frist kündbar."},
+      {"icon": "chart", "titel": "Hardware-Bestellungen", "text": "Wiederkehrende Umsätze machten 2026 nur 161,2 von 3.226,1 Mio. $ Umsatz aus."}
+    ],
+    "beleg": [4, 5]
+  },
+  "zuletzt": [
+    {"datum": "2026-08-20", "art": "ergebnis", "text": "ScanSource meldet für das Geschäftsjahr 2026 einen Umsatz von 3,23 Mrd. $ und einen operativen Gewinn von 98,6 Mio. $.", "beleg": [0]},
+    {"datum": "2026-09-01", "art": "uebernahme", "text": "ScanSource schließt den Kauf des IT-Dienstleisters MicroAge ab, für 220,5 Mio. $ in bar aus der Kreditlinie.", "beleg": [3]},
+    {"datum": "2026-11-05", "art": "ergebnis", "text": "Im Quartal bis September 2026 stieg der Umsatz auf 962,3 Mio. $ (Vorjahr 739,7); die Bruttomarge lag bei 12,2 %.", "beleg": [2, 5]}
+  ],
   "belege": [
     { "titel": "ScanSource: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (SEC, Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/0000918965/000091896526000043/scscexhibit9916302026.htm", "abgerufen": "2026-12-06" },
     { "titel": "ScanSource Delivers Strong Fourth Quarter and Full-Year Results (Pressemitteilung)", "url": "https://scansource.com/about/press-releases/2026/scansource-delivers-strong-fourth-quarter-and-full-year-results", "abgerufen": "2026-12-06" },
     { "titel": "ScanSource: Ergebnisse erstes Quartal Geschäftsjahr 2027 (SEC, Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/918965/000091896526000052/scscexhibit9919302026.htm", "abgerufen": "2026-12-09" },
-    { "titel": "ScanSource: Abschluss der MicroAge-Übernahme (SEC, Form 8-K vom 2. September 2026)", "url": "https://www.sec.gov/Archives/edgar/data/918965/000119312526379371/d83281d8k.htm", "abgerufen": "2026-12-09" }
+    { "titel": "ScanSource: Abschluss der MicroAge-Übernahme (SEC, Form 8-K vom 2. September 2026)", "url": "https://www.sec.gov/Archives/edgar/data/918965/000119312526379371/d83281d8k.htm", "abgerufen": "2026-12-09" },
+    {"titel": "ScanSource: Jahresbericht Geschäftsjahr 2026 (Form 10-K, Item 1 Business)", "url": "https://www.sec.gov/Archives/edgar/data/918965/000091896526000044/scsc-20260630.htm", "abgerufen": "2026-12-17"},
+    {"titel": "ScanSource: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/918965/000091896526000053/scsc-20260930.htm", "abgerufen": "2026-12-17"}
   ]
 }

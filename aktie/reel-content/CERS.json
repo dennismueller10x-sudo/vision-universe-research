@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "CERS",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Die Firma, die *Blutspenden* von Erregern befreit, bevor sie im Patienten landen.",
   "satz": "Ein Medizintechnik-Hersteller aus Kalifornien, dessen INTERCEPT-System Viren und Bakterien in Blutplättchen und Plasma unschädlich macht.",
@@ -42,11 +42,36 @@
     "richtig": 1,
     "text": "Nordamerika brachte 2025 mit 135,9 Mio. $ rund zwei Drittel des Produktumsatzes."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "health", "titel": "Wer zahlt", "text": "Blutbanken und Kliniken in Nordamerika und Europa; dazu US-Behörden für Forschungsaufträge." },
+      { "icon": "drop", "titel": "Wofür", "text": "Einmal-Kits und Lampen, die Erreger in Blutplättchen und Plasma unschädlich machen." },
+      { "icon": "loop", "titel": "Wie das Geld fließt", "text": "Je Spende ein neues Kit: 206,1 Mio. $ Produktumsatz 2025, dazu 27,7 Mio. $ Staatsaufträge." }
+    ],
+    "beleg": [5, 0]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["lizenz"],
+    "satz": "In den USA ist INTERCEPT laut Cerus für Blutplättchen das einzige zugelassene Verfahren; der Produktumsatz stieg von 156,4 (2023) auf 206,1 Mio. $ (2025).",
+    "vergleich": [
+      { "name": "Octapharma (Octaplas)", "text": "Aus gepooltem Spenderplasma mit Lösungsmittel behandelt; in den USA für bestimmte Anwendungen zugelassen." },
+      { "name": "Terumo BCT", "text": "Hat ein eigenes Verfahren für Plättchen, Plasma und Vollblut; in Japan kann es beim Roten Kreuz gefragt sein." }
+    ],
+    "beleg": [5, 0]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-02", "art": "ergebnis", "text": "Drittes Quartal 2026: Produktumsatz 57,7 Mio. $ (Vorjahr 52,7), Nettoverlust 0,6 Mio. $ (Vorjahr 0,02 Mio. $).", "beleg": [2] },
+    { "datum": "2026-07-01", "art": "chefwechsel", "text": "Vivek Jayaraman, bisher Chief Operating Officer, wird Chef von Cerus; Vorgänger Obi Greenman wechselt als Executive Chairman in den Verwaltungsrat.", "beleg": [4, 6] },
+    { "datum": "2026-06-05", "art": "sonstiges", "text": "Cerus schließt mit MidCap Financial ein neues Darlehenspaket über bis zu 110 Mio. $ ab, das die bisherigen Kredite ablöst.", "beleg": [3] }
+  ],
   "belege": [
     { "titel": "Cerus Corporation Announces Full Year and Fourth Quarter 2025 Financial Results (Investor Relations)", "url": "https://ir.cerus.com/press-releases/press-releases-details/2026/Cerus-Corporation-Announces-Full-Year-and-Fourth-Quarter-2025-Financial-Results/default.aspx", "abgerufen": "2026-12-06" },
     { "titel": "BioSpace: Cerus Corporation Announces Full Year and Fourth Quarter 2025 Financial Results", "url": "https://www.biospace.com/press-releases/cerus-corporation-announces-full-year-and-fourth-quarter-2025-financial-results", "abgerufen": "2026-12-06" },
     { "titel": "Cerus: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1020214/000119312526443694/cers-20260930.htm", "abgerufen": "2026-12-09" },
     { "titel": "Cerus Corporation Closes New Debt Facility of Up to $110 Million (Business Wire, 08.06.2026)", "url": "https://www.businesswire.com/news/home/20260608628365/en/cerus-corporation-closes-new-debt-facility-of-up-to-110-million/", "abgerufen": "2026-12-09" },
-    { "titel": "Cerus Appoints Vivek Jayaraman as President and Chief Executive Officer (Business Wire, 16.03.2026)", "url": "https://www.businesswire.com/news/home/20260316126576/en/", "abgerufen": "2026-12-09" }
+    { "titel": "Cerus Appoints Vivek Jayaraman as President and Chief Executive Officer (Business Wire, 16.03.2026)", "url": "https://www.businesswire.com/news/home/20260316126576/en/", "abgerufen": "2026-12-09" },
+    { "titel": "Cerus Corporation: Jahresbericht 2025 (Form 10-K, Wettbewerb, Kunden, Patente)", "url": "https://www.sec.gov/Archives/edgar/data/1020214/000119312526085678/cers-20251231.htm", "abgerufen": "2026-12-17" },
+    { "titel": "Cerus Corporation: Form 8-K vom 10.07.2026 (Wechsel an der Unternehmensspitze zum 01.07.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1020214/000102021426000015/cers-20260706.htm", "abgerufen": "2026-12-17" }
   ]
 }

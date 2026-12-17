@@ -1,8 +1,8 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "KMTS",
-  "stand": "2026-12-09",
-  "datenstand": "2026-07-31",
+  "stand": "2026-12-17",
+  "datenstand": "2026-10-31",
   "hook": "Ein Defibrillator, den man wie *Kleidung* trägt.",
   "satz": "Ein Medizintechnik-Unternehmen, das mit dem ASSURE-System einen tragbaren Defibrillator für Herzpatienten mit erhöhtem Risiko anbietet.",
   "karte": "Tragbarer Herzschutz",
@@ -12,18 +12,18 @@
     { "icon": "shield", "name": "Erstattung" }
   ],
   "schaetzfrage": {
-    "frage": "Um wie viel Prozent wuchs der Umsatz im Quartal bis Ende Juli 2026?",
-    "antwort": 60,
+    "frage": "Um wie viel Prozent wuchs der Umsatz im Quartal bis Ende Oktober 2026?",
+    "antwort": 50,
     "einheit": "%",
-    "text": "Der Umsatz stieg um 60 % auf 31,0 Mio. $ nach 19,4 Mio. $ im Vorjahresquartal. Im Geschäftsjahr bis April 2026 waren es 95,1 Mio. $."
+    "text": "Der Umsatz stieg um 50 % auf 33,8 Mio. $ nach 22,6 Mio. $ im Vorjahresquartal. Im Geschäftsjahr bis April 2026 waren es 95,1 Mio. $."
   },
   "staerken": [
-    { "icon": "up", "titel": "Schnelles Wachstum", "kurz": "Umsatz plus 60 % auf 31,0 Mio. $.", "text": "Laut Unternehmen gewinnt Kestra Marktanteile, und der Markt für tragbare Defibrillatoren wächst. Im Quartal bis Ende Juli 2026 stieg der Umsatz um 60 %." },
-    { "icon": "pct", "titel": "Bessere Bruttomarge", "kurz": "56,5 % statt 45,7 % im Vorjahr.", "text": "Im Quartal bis Ende Juli 2026 lag die Bruttomarge bei 56,5 % nach 45,7 % im Vorjahresquartal." },
-    { "icon": "wallet", "titel": "Polster in der Kasse", "kurz": "244,7 Mio. $ Ende Juli 2026.", "text": "Barmittel und Anlagen von 244,7 Mio. $ finanzieren den weiteren Ausbau des Vertriebs." }
+    { "icon": "up", "titel": "Schnelles Wachstum", "kurz": "Umsatz plus 50 % auf 33,8 Mio. $.", "text": "Laut Unternehmen gewinnt Kestra Marktanteile, und der Markt für tragbare Defibrillatoren wächst. Im Quartal bis Ende Oktober 2026 stieg der Umsatz um 50 %." },
+    { "icon": "pct", "titel": "Bessere Bruttomarge", "kurz": "58,2 % statt 50,6 % im Vorjahr.", "text": "Im Quartal bis Ende Oktober 2026 lag die Bruttomarge bei 58,2 % nach 50,6 % im Vorjahresquartal." },
+    { "icon": "wallet", "titel": "Polster in der Kasse", "kurz": "225 Mio. $ Ende Oktober 2026.", "text": "Barmittel und Anlagen lagen Ende Oktober 2026 bei 225 Mio. $. Mit zugesagten, noch nicht abgerufenen Krediten nennt Kestra rund 300 Mio. $ an Liquidität." }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Hohe Verluste", "kurz": "Operativ minus 37,7 Mio. $.", "text": "Im Quartal bis Ende Juli 2026 lag der Nettoverlust bei 44,1 Mio. $ nach 25,8 Mio. $ im Vorjahresquartal. Das Unternehmen braucht weiteres Wachstum, um profitabel zu werden." },
+    { "icon": "down", "titel": "Hohe Verluste", "kurz": "Operativ minus 36,0 Mio. $.", "text": "Im Quartal bis Ende Oktober 2026 lag der Nettoverlust bei 36,0 Mio. $ nach 32,8 Mio. $ im Vorjahresquartal. Das Unternehmen braucht weiteres Wachstum, um profitabel zu werden." },
     { "icon": "health", "titel": "Abhängig von Krankenkassen", "kurz": "Erstattung entscheidet über Umsatz.", "text": "Geld kommt erst, wenn Versicherer die Miete des Geräts bezahlen. Ändern sie ihre Regeln oder Tarife, trifft das den Umsatz direkt." },
     { "icon": "users", "titel": "Etablierte Wettbewerber", "kurz": "Der Markt ist schon besetzt.", "text": "Kestra muss Ärzte davon überzeugen, ASSURE statt bereits eingeführter tragbarer Defibrillatoren anderer Anbieter zu verschreiben." }
   ],
@@ -33,9 +33,33 @@
     "richtig": 1,
     "text": "Das Geschäftsjahr 2026 lief bis zum 30. April 2026."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Fast nur Krankenversicherer: Medicare, Medicaid und private Kassen; Zuzahlungen tragen Patienten." },
+      { "icon": "heart", "titel": "Wofür", "text": "Miete des tragbaren Defibrillators ASSURE samt Digitalplattform für gefährdete Herzpatienten." },
+      { "icon": "cal", "titel": "Wie das Geld fließt", "text": "Monatsmiete je Patient; Medicare zahlt rund 3.589 $ je Monat in den ersten drei Monaten." }
+    ],
+    "beleg": [3]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["lizenz"],
+    "satz": "Tragbare Defibrillatoren brauchen in den USA die strenge FDA-Zulassung (PMA, bei Kestra seit 2021). Kestra ist bei Kassen mit über 290 Mio. Versicherten unter Vertrag.",
+    "vergleich": [
+      { "name": "ZOLL (LifeVest)", "text": "Lange der einzige Anbieter tragbarer Defibrillatoren; ZOLL gehört zu Asahi Kasei (laut Kestra-Jahresbericht)." }
+    ],
+    "beleg": [3]
+  },
+  "zuletzt": [
+    { "datum": "2026-12-14", "art": "ergebnis", "text": "Quartal bis Ende Oktober 2026: Umsatz 33,8 Mio. $ (plus 50 %), Nettoverlust 36,0 Mio. $; Jahresziel auf 143 Mio. $ Umsatz erhöht.", "beleg": [4] },
+    { "datum": "2026-07-10", "art": "sonstiges", "text": "Neuer Kreditvertrag über bis zu 200 Mio. $ mit fünf Jahren Laufzeit; 75 Mio. $ flossen sofort, der alte Kredit wurde abgelöst.", "beleg": [5] }
+  ],
   "belege": [
     { "titel": "SEC: Kestra Medical Technologies, Form 8-K, Anlage 99.1 (erstes Quartal Geschäftsjahr 2027)", "url": "https://www.sec.gov/Archives/edgar/data/1877184/000119312526390535/ck0001877184-ex99_1.htm", "abgerufen": "2026-12-09" },
     { "titel": "Kestra Medical Technologies: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Pressemitteilung)", "url": "https://investors.kestramedical.com/news-releases/news-release-details/kestra-medical-technologies-reports-fourth-quarter-and-fiscal-0", "abgerufen": "2026-12-06" },
-    { "titel": "SEC: Kestra Medical Technologies, Form 8-K, Anlage 99.1 (Geschäftsjahr 2026)", "url": "https://www.sec.gov/Archives/edgar/data/0001877184/000119312526303169/ck0001877184-ex99_1.htm", "abgerufen": "2026-12-06" }
+    { "titel": "SEC: Kestra Medical Technologies, Form 8-K, Anlage 99.1 (Geschäftsjahr 2026)", "url": "https://www.sec.gov/Archives/edgar/data/0001877184/000119312526303169/ck0001877184-ex99_1.htm", "abgerufen": "2026-12-06" },
+    { "titel": "SEC: Kestra Medical Technologies, Jahresbericht Geschäftsjahr 2026 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1877184/000119312526303397/ck0001877184-20260430.htm", "abgerufen": "2026-12-17" },
+    { "titel": "SEC: Kestra Medical Technologies, Form 8-K, Anlage 99.1 (zweites Quartal Geschäftsjahr 2027)", "url": "https://www.sec.gov/Archives/edgar/data/1877184/000119312526495917/ck0001877184-ex99_1.htm", "abgerufen": "2026-12-17" },
+    { "titel": "SEC: Kestra Medical Technologies, Form 8-K vom 10.07.2026 (Kreditvertrag)", "url": "https://www.sec.gov/Archives/edgar/data/1877184/000119312526303169/ck0001877184-20260710.htm", "abgerufen": "2026-12-17" }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "GBLI",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Ein Versicherer, der auch *leerstehende* Häuser absichert.",
   "satz": "Holding mit US-Sachversicherern für Spezialrisiken: Gewerbe, leere Häuser, Sammlerstücke. Seit November 2026 führt Jessica Buss die Gruppe.",
@@ -20,7 +20,7 @@
   "staerken": [
     { "icon": "star", "titel": "Gute Bonitätsnote", "kurz": "AM Best: „A“ (Excellent).", "text": "Die US-Versicherungsgesellschaften der Gruppe tragen bei der Ratingagentur AM Best die Note „A“ (Excellent). AM Best bestätigte sie im August 2026." },
     { "icon": "bank", "titel": "Stetige Kapitalerträge", "kurz": "14,5 Mio. $ im 3. Quartal 2026.", "text": "Die Anlagen von rund 1,4 Mrd. $ liegen vor allem in Anleihen mit kurzer Duration und Durchschnittsnote AA-." },
-    { "icon": "chart", "titel": "Besseres Kerngeschäft", "kurz": "Schaden-Kosten-Quote 94,9 %.", "text": "Im dritten Quartal 2026 lag die Quote bei 94,9 %, bei ungewöhnlich wenigen schweren Sachschäden. Unter 100 % heißt: Gewinn aus dem Versichern." }
+    { "icon": "chart", "titel": "Besseres Kerngeschäft", "kurz": "Quote 94,9 % nach 98,7 %.", "text": "In den ersten neun Monaten 2026 lag die Schaden-Kosten-Quote bei 94,9 % nach 98,7 % im Vorjahr. Unter 100 % heißt: Gewinn aus dem Versichern." }
   ],
   "risiken": [
     { "icon": "bolt", "titel": "Naturkatastrophen", "kurz": "Gute Quartale sind nicht sicher.", "text": "Das dritte Quartal 2026 hatte ungewöhnlich wenige schwere Sachschäden. Ein einzelnes Großereignis wie Waldbrände in Kalifornien kann den Gewinn schnell drücken." },
@@ -33,10 +33,29 @@
     "richtig": 0,
     "text": "Jessica Buss trat Anfang November 2026 als Chefin an. Joseph Brown schied zum 2. November 2026 als Chef aus."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Kleine Firmen, Eigentümer leerer Häuser und Sammler zahlen Prämien, meist über Agenten." },
+      { "icon": "shield", "titel": "Wofür", "text": "Sach- und Haftpflichtschutz im Spezialmarkt E&S, etwa für leere Häuser und Sammlerstücke." },
+      { "icon": "wallet", "titel": "Wie das Geld fließt", "text": "Prämien kommen im Voraus. Daraus gehen Schäden und Provisionen; der Rest wird in Anleihen angelegt." }
+    ],
+    "beleg": [1, 4]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Die Gruppe bietet Policen für Spezialrisiken wie leere Häuser an; ihre Großhandelsagenten arbeiten im Schnitt seit 15 Jahren mit ihr, keiner stellt über 10 % der Prämien.",
+    "beleg": [1]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-04", "art": "ergebnis", "text": "Drittes Quartal 2026: Gewinn 8,9 Mio. $, Schaden-Kosten-Quote 94,9 % nach 90,6 % im Vorjahresquartal.", "beleg": [2, 4] },
+    { "datum": "2026-11-02", "art": "chefwechsel", "text": "Chef Joseph Brown scheidet aus, Jessica Buss übernimmt den Chefposten.", "beleg": [3] }
+  ],
   "belege": [
     { "titel": "Global Indemnity Group: Ergebnisse Gesamtjahr 2025 (Pressemitteilung, PDF)", "url": "https://s29.q4cdn.com/562928520/files/doc_financials/2025/q4/GBLI_4Q25-Earnings-Release-Final.pdf", "abgerufen": "2026-12-06" },
     { "titel": "Global Indemnity Group: Geschäftsbericht 2025 (Form 10-K, PDF)", "url": "https://s29.q4cdn.com/562928520/files/doc_financials/2025/ar/GBLI-Annual-Report-10-K_Final.pdf", "abgerufen": "2026-12-06" },
     { "titel": "Global Indemnity Group: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1494904/000119312526446266/gbli-ex99_1.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Global Indemnity Group: Chefwechsel (Form 8-K, 13.11.2026, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1494904/000119312526460855/d412373d8k.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Global Indemnity Group: Chefwechsel (Form 8-K, 13.11.2026, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1494904/000119312526460855/d412373d8k.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Global Indemnity Group: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1494904/000119312526450130/gbli-20260930.htm", "abgerufen": "2026-12-17" }
   ]
 }

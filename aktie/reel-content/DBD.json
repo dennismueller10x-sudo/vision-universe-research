@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "DBD",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Geldautomat und Supermarktkasse kommen oft aus derselben *Firma*.",
   "satz": "Diebold Nixdorf baut Geldautomaten für Banken und Kassensysteme für Händler und verdient den Großteil mit Wartung und Service.",
@@ -36,7 +36,7 @@
   },
   "staerken": [
     { "icon": "loop", "titel": "Laufende Service-Einnahmen", "kurz": "Mehr als die Hälfte ist Service.", "text": "Aufgestellte Geräte müssen über Jahre gewartet werden. Das bringt regelmäßige Einnahmen, auch wenn Kunden weniger neue Geräte bestellen." },
-    { "icon": "globe", "titel": "Großer Gerätebestand", "kurz": "Banken und Händler weltweit.", "text": "Diebold Nixdorf beliefert Banken und Handelsketten in vielen Ländern. Ein Wechsel des Anbieters ist für Kunden aufwendig." },
+    { "icon": "globe", "titel": "Große Kunden", "kurz": "Banken und Händler weltweit.", "text": "Laut Jahresbericht nutzen fast zwei Drittel der 100 größten Finanzinstitute der Welt die Lösungen, im Handel 21 der 25 größten Händler Europas." },
     { "icon": "pct", "titel": "Etwas höhere Marge bei Banken", "kurz": "26 % Bruttomarge im Banking.", "text": "Im Bankgeschäft blieben 2025 26,1 % des Umsatzes als Bruttogewinn, im Handelsgeschäft 22,8 %." }
   ],
   "risiken": [
@@ -50,9 +50,32 @@
     "richtig": 1,
     "text": "Banking brachte 2025 2,80 von 3,81 Mrd. $ Umsatz, also rund 73 %."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "bank", "titel": "Wer zahlt", "text": "Banken und Handelsketten; 21 der 25 größten Händler Europas sind Kunden."},
+      {"icon": "gear", "titel": "Wofür", "text": "Geldautomaten und Kassen samt Software, dazu Wartung und Betrieb der Geräte."},
+      {"icon": "loop", "titel": "Wie das Geld fließt", "text": "Gerät einmal bezahlt; Service meist per Jahresvertrag, im Voraus abgerechnet."}
+    ],
+    "beleg": [3]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Jedes aufgestellte Gerät braucht Wartung: Service brachte 2025 2,17 von 3,81 Mrd. $ Umsatz; fast zwei Drittel der 100 größten Finanzhäuser nutzen Diebold.",
+    "vergleich": [
+      {"name": "NCR Atleos", "text": "Im Jahresbericht als Wettbewerber bei Geldautomaten genannt."},
+      {"name": "Hyosung TNS", "text": "Im Jahresbericht als Wettbewerber bei Geldautomaten genannt."},
+      {"name": "NCR Voyix", "text": "Im Jahresbericht als Wettbewerber bei Kassensystemen genannt."}
+    ],
+    "beleg": [3]
+  },
+  "zuletzt": [
+    {"datum": "2026-10-28", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 994,3 Mio. $, plus 5,2 %; Nettogewinn 7,1 Mio. $.", "beleg": [2]}
+  ],
   "belege": [
     { "titel": "Diebold Nixdorf: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/28823/000002882326000006/ex-991q42025erlive.htm", "abgerufen": "2026-12-06" },
     { "titel": "Diebold Nixdorf: Q4 2025 Earnings News Release (PDF)", "url": "https://s27.q4cdn.com/808990265/files/doc_financials/2025/q4/Diebold-Nixdorf-Q4-2025-Earnings-News-Release-Final.pdf", "abgerufen": "2026-12-06" },
-    { "titel": "Diebold Nixdorf: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/0000028823/000002882326000038/ex-991q32026erlive.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Diebold Nixdorf: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/0000028823/000002882326000038/ex-991q32026erlive.htm", "abgerufen": "2026-12-09" },
+    {"titel": "Diebold Nixdorf: Jahresbericht 2025 (Form 10-K, Item 1 Business, Competition, Revenue Recognition)", "url": "https://www.sec.gov/Archives/edgar/data/28823/000002882326000008/dbd-20251231.htm", "abgerufen": "2026-12-17"}
   ]
 }

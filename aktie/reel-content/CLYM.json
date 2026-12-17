@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "CLYM",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "hook": "Eine Biotech-Firma ohne Umsatz, die zwei *zugekaufte* Antikörper erprobt.",
   "satz": "Ein Biotech-Unternehmen, das Antikörper gegen Autoimmunkrankheiten wie Nierenentzündungen und Lupus in klinischen Studien testet.",
   "karte": "Biotech gegen Autoimmunkrankheiten",
@@ -75,6 +75,29 @@
     "richtig": 1,
     "text": "Beide Wirkstoffe wurden über Kauf- und Lizenzverträge erworben, CLYM116 etwa von der chinesischen Firma Mabworks."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "wallet", "titel": "Wer zahlt", "text": "Kein Umsatz bisher; Geld kommt über neue Aktien: April 2026 netto 103,4 Mio. $, Oktober 10,1 Mio. $."},
+      {"icon": "flask", "titel": "Wofür", "text": "Antikörper: Budoprutug (Ziel CD19) bei pMN, ITP und Lupus in Studien; CLYM116 (APRIL) in Phase 1."},
+      {"icon": "key", "titel": "Wie das Geld fließt", "text": "Erlöse erst nach Zulassung; dann Meilensteine und Umsatzanteil an die Lizenzgeber Mabworks, CRH."}
+    ],
+    "beleg": [3, 0, 2]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Noch ist nichts zugelassen: Budoprutug läuft in Phase 2 und 1b, CLYM116 in Phase 1; Umsatz gibt es erst nach einer Zulassung.",
+    "worauf": [
+      {"icon": "health", "titel": "Studiendaten", "text": "PrisMN, 200-mg-Gruppe: 5 von 13 Patienten (38 %) nach 12 Wochen in immunologischer Remission."},
+      {"icon": "wallet", "titel": "Geld bis 2028", "text": "227,6 Mio. $ Reserve am 30.09.2026 reichen laut Firma bis in die zweite Hälfte 2028."},
+      {"icon": "key", "titel": "Lizenzkosten", "text": "Mabworks: bis 30,0 Mio. $ für erste Meilensteine; CRH-Vertrag am 14.12.2026 neu gefasst."}
+    ],
+    "beleg": [3, 0, 1, 4]
+  },
+  "zuletzt": [
+    {"datum": "2026-12-14", "art": "sonstiges", "text": "Climb Bio fasst den CRH-Lizenzvertrag neu: mögliche Meilensteinzahlungen sinken von 106,8 auf 53,6 Mio. Pfund.", "beleg": [4]},
+    {"datum": "2026-11-05", "art": "ergebnis", "text": "Drittes Quartal 2026: Verlust 14,6 Mio. $ nach 12,9 Mio. $; Reserve 227,6 Mio. $, laut Firma bis zweite Hälfte 2028.", "beleg": [0]}
+  ],
   "belege": [
     {
       "titel": "Climb Bio: Quartalsbericht bis 30.09.2026 (Form 10-Q)",
@@ -95,6 +118,11 @@
       "titel": "Climb Bio: Jahresbericht 2025 (Form 10-K)",
       "url": "https://www.sec.gov/Archives/edgar/data/1768446/000119312526092546/clym-20251231.htm",
       "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Climb Bio: Form 8-K vom 14.12.2026 (neu gefasster CRH-Lizenzvertrag, Item 1.01)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1768446/000119312526500304/clym-20261214.htm",
+      "abgerufen": "2026-12-17"
     }
   ],
   "datenstand": "2026-09-30"

@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "NGVT",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Kohle aus *Sägespänen*, die im Autotank Benzindämpfe schluckt.",
   "satz": "Ein Spezialchemie-Hersteller aus South Carolina: Aktivkohle für Autotanks und Filter, Asphalt-Zusätze und Kunststoffe; Fahrbahnmarkierungen verkaufte es im April 2026.",
@@ -51,9 +51,33 @@
     "richtig": 1,
     "text": "Hauptrohstoff sind Sägespäne aus Hartholz, die mit Phosphorsäure aktiviert werden."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "car", "titel": "Wer zahlt", "text": "Rund 65 Hersteller von Autoteilen; die zehn größten bringen etwa 90 % des Umsatzes mit Autokohle."},
+      {"icon": "flask", "titel": "Wofür", "text": "Aktivkohle aus Hartholz-Sägespänen fängt Benzindämpfe im Tank; dazu Asphalt-Zusätze und Kunststoffe."},
+      {"icon": "loop", "titel": "Wie das Geld fließt", "text": "Lieferung je Bestellung an Zulieferer, die die Kohle in Kanister einbauen."}
+    ],
+    "beleg": [0]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Autobauer brauchen Kohle, die über die Fahrzeuglebensdauer die Abgasgrenzen hält; Segment-EBITDA-Marge 2023 bis 2025 zwischen 51,7 und 54,7 %.",
+    "vergleich": [
+      {"name": "Norit", "text": "Im Jahresbericht als Wettbewerber bei Aktivkohle genannt."},
+      {"name": "Kuraray", "text": "Im Jahresbericht als Wettbewerber bei Aktivkohle genannt."}
+    ],
+    "beleg": [0]
+  },
+  "zuletzt": [
+    {"datum": "2026-12-16", "art": "verkauf", "text": "Vertrag über den Verkauf der Kunststoff-Sparte APT: 170 Mio. $ in bar, rund 160 Mio. $ nach Anpassungen.", "beleg": [4]},
+    {"datum": "2026-11-04", "art": "ergebnis", "text": "3. Quartal 2026: Umsatz 305,1 Mio. $, Nettogewinn 49,3 Mio. $ nach 43,5 Mio. $ im Vorjahresquartal.", "beleg": [2, 3]}
+  ],
   "belege": [
     { "titel": "Ingevity: Jahresbericht 2025 (Form 10-K, Sparten, Kunden, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1653477/000165347726000014/ngvt-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "Ingevity reports full year and fourth quarter 2025 financial results (Pressemitteilung, SEC 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1653477/000165347726000010/ex99112312025.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Ingevity reports third quarter 2026 financial results (Pressemitteilung, SEC 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1653477/000165347726000061/ex99109302026.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Ingevity reports third quarter 2026 financial results (Pressemitteilung, SEC 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1653477/000165347726000061/ex99109302026.htm", "abgerufen": "2026-12-09" },
+    {"titel": "Ingevity: Quartalsbericht bis 30.09.2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/1653477/000165347726000064/ngvt-20260930.htm", "abgerufen": "2026-12-17"},
+    {"titel": "Ingevity: Form 8-K zum Verkauf der Sparte Advanced Polymer Technologies (Items 1.01, 2.06, 16.12.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1653477/000114036126048221/ef20087803_8k.htm", "abgerufen": "2026-12-17"}
   ]
 }

@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "AEHR",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-25",
   "hook": "Diese Maschinen setzen Chips unter *Stress*, bevor sie in Rechenzentren landen.",
   "satz": "Ein US-Maschinenbauer, dessen Anlagen Halbleiter unter Hitze und Spannung testen, damit schwache Chips vor dem Einbau auffallen.",
@@ -27,9 +27,32 @@
     "richtig": 0,
     "text": "Beim sogenannten Burn-in laufen Chips unter Hitze und Spannung, damit frühe Ausfälle schon beim Hersteller auffallen."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Chiphersteller und Auftragsfertiger; fünf Kunden brachten 2026 rund 70 % des Umsatzes." },
+      { "icon": "chip", "titel": "Wofür", "text": "Anlagen für Dauertests unter Hitze, dazu Kontaktplatten (WaferPaks) und Service." },
+      { "icon": "gear", "titel": "Wie das Geld fließt", "text": "Anlagen und Teile bei Lieferung, Service anteilig über meist höchstens ein Jahr." }
+    ],
+    "beleg": [3]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Der Bericht nennt harten Wettbewerb und Preisdruck bei einfacheren Anlagen; die Bruttomarge sank von 49,1 % (Geschäftsjahr 2024) auf 35,3 % (2026).",
+    "worauf": [
+      { "icon": "users", "titel": "Wenige Großkunden", "text": "Die fünf größten Kunden brachten im Geschäftsjahr 2026 rund 70 % des Umsatzes (2025: 77 %, 2024: 93 %)." },
+      { "icon": "clock", "titel": "Aufträge und Lieferzeiten", "text": "Auftragsbestand am 25.09.2026: 100,9 Mio. $ (29.05.2026: 80,6 Mio. $). Verschiebt ein Kunde, schwankt der Umsatz." },
+      { "icon": "pct", "titel": "Marge je Mischung", "text": "Die Bruttomarge hing von Menge und Produktmix ab: 35,3 % im Geschäftsjahr 2026, 47,5 % im Quartal bis 25.09.2026." }
+    ],
+    "beleg": [3, 2]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-02", "art": "ergebnis", "text": "Quartal bis 25.09.2026: Umsatz 33,0 Mio. $, Aufträge 46,7 Mio. $, Auftragsbestand 100,9 Mio. $.", "beleg": [2] }
+  ],
   "belege": [
     { "titel": "Aehr Test Systems: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (SEC Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/0001040470/000165495426006655/aehr_ex991.htm", "abgerufen": "2026-12-06" },
     { "titel": "Semiconductor Today: Aehr Test Systems, Ergebnisse Geschäftsjahr 2026", "url": "https://semiconductor-today.com/news_items/2026/jul/aehr-280726.shtml", "abgerufen": "2026-12-06" },
-    { "titel": "Aehr Test Systems: Ergebnisse erstes Quartal Geschäftsjahr 2027 (SEC Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1040470/000165495426009385/aehr_ex991.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Aehr Test Systems: Ergebnisse erstes Quartal Geschäftsjahr 2027 (SEC Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1040470/000165495426009385/aehr_ex991.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Aehr Test Systems: Jahresbericht Geschäftsjahr 2026 (Form 10-K, Item 1 Business, Customers, Competition)", "url": "https://www.sec.gov/Archives/edgar/data/1040470/000165495426006919/aehr_10k.htm", "abgerufen": "2026-12-17" }
   ]
 }

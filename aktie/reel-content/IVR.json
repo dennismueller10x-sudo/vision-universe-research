@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "IVR",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Hält 8,0 Mrd. $ Hypothekenpapiere – meist mit *geliehenem* Geld.",
   "satz": "Ein von Invesco verwalteter Immobilien-Trust (REIT), der US-Hypothekenpapiere mit Staatsbürgschaft kauft und sie überwiegend auf Kredit finanziert.",
@@ -33,9 +33,34 @@
     "richtig": 1,
     "text": "Die Firma wird extern von Invesco Advisers geführt und zahlte dafür 2025 rund 11,3 Mio. $ Verwaltungsgebühr."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "home", "titel": "Wer zahlt", "text": "Hausbesitzer zahlen Zinsen auf Hypotheken, die Fannie Mae, Freddie Mac oder Ginnie Mae bündeln."},
+      {"icon": "bank", "titel": "Wofür", "text": "IVR kauft solche Papiere, zu 83 % 30-jährige mit festem Zins, und leiht sich Geld per Repo."},
+      {"icon": "wallet", "titel": "Wie das Geld fließt", "text": "Zinsertrag minus Zinskosten; 1,5 % des Eigenkapitals im Jahr gehen als Gebühr an Invesco."}
+    ],
+    "beleg": [0, 3]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "IVR bietet um dieselben Hypothekenpapiere wie andere REITs, Banken und Fonds, viele größer; die Spanne zum Kreditzins setzt der Markt, nicht IVR.",
+    "worauf": [
+      {"icon": "pct", "titel": "Zinsspanne", "text": "Zinsertrag 99,0 Mio. $, nach Zinskosten 33,9 Mio. $ im 3. Quartal 2026 (Vorjahr 17,6 Mio. $)."},
+      {"icon": "down", "titel": "Preise der Papiere", "text": "Verlust auf Anlagen 402,1 Mio. $ im 3. Quartal 2026; Buchwert 6,74 $ je Aktie."},
+      {"icon": "scale", "titel": "Kredit und Nachschuss", "text": "Repo-Kredit 7,6-mal Eigenkapital; fallen die Papiere im Wert, können Banken Nachschuss verlangen."}
+    ],
+    "begruendung": "Das Ergebnis schwankt mit Zinsen und Papierpreisen: 2023 Verlust 15,9 Mio. $, 2025 Gewinn 101,3 Mio. $, in neun Monaten 2026 Verlust 90,1 Mio. $ (Stammaktionäre).",
+    "beleg": [0, 3, 4]
+  },
+  "zuletzt": [
+    {"datum": "2026-10-29", "art": "ergebnis", "text": "Invesco Mortgage Capital meldet für das dritte Quartal 2026 einen Verlust von 98,8 Mio. $; Buchwert 6,74 $ je Aktie.", "beleg": [2]}
+  ],
   "belege": [
     { "titel": "Invesco Mortgage Capital: Jahresbericht 10-K 2025 (Portfolio, Hebel, Ergebnis)", "url": "https://www.sec.gov/Archives/edgar/data/1437071/000143707126000015/ivr-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "SEC EDGAR: Firmenseite Invesco Mortgage Capital mit Pflichtmitteilungen", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=IVR&type=10-K", "abgerufen": "2026-12-06" },
-    { "titel": "Invesco Mortgage Capital: Ergebnisse drittes Quartal 2026 (Pressemitteilung, SEC-Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1437071/000143707126000080/ivrq32026-8kxex991.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Invesco Mortgage Capital: Ergebnisse drittes Quartal 2026 (Pressemitteilung, SEC-Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1437071/000143707126000080/ivrq32026-8kxex991.htm", "abgerufen": "2026-12-09" },
+    {"titel": "Invesco Mortgage Capital: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1437071/000143707126000086/ivr-20260930.htm", "abgerufen": "2026-12-17"},
+    {"titel": "SEC: Finanzdaten von Invesco Mortgage Capital (XBRL, Ergebnis 2023 bis 2025)", "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001437071.json", "abgerufen": "2026-12-17"}
   ]
 }

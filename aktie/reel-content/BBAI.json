@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "BBAI",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Die KI-Firma, deren wichtigste Kunden *Uniform* tragen.",
   "satz": "Entwickelt KI-Software zur Entscheidungshilfe, vor allem für US-Verteidigung und Geheimdienste, dazu für Flughäfen, Grenzen und Handel.",
@@ -27,7 +27,7 @@
   },
   "staerken": [
     { "icon": "wallet", "titel": "Viel Geld in der Kasse", "kurz": "Rund 399 Mio. $ Ende September 2026.", "text": "2025 flossen über Aktienverkäufe und Optionsscheine rund 693 Mio. $ zu. Ende September 2026 lagen 77,1 Mio. $ Barmittel und 321,9 Mio. $ Wertpapiere bereit." },
-    { "icon": "lock", "titel": "Zugang zu Behörden", "kurz": "Viele Mitarbeiter mit Freigabe.", "text": "Die meisten Beschäftigten haben eine Sicherheitsfreigabe und arbeiten oft direkt beim Kunden. Das schafft enge Beziehungen zu den Kunden." },
+    { "icon": "lock", "titel": "Zugang zu Behörden", "kurz": "Viele Mitarbeiter mit Freigabe.", "text": "Die meisten Beschäftigten haben eine Sicherheitsfreigabe und arbeiten oft direkt beim Kunden." },
     { "icon": "cloud", "titel": "Ask Sage zugekauft", "kurz": "KI-Plattform mit Behörden-Zulassung.", "text": "Ende 2025 kaufte BigBear.ai die KI-Plattform Ask Sage, den größten Zukauf der Firmengeschichte. Sie ist nach FedRAMP für US-Behörden zugelassen." }
   ],
   "risiken": [
@@ -41,11 +41,37 @@
     "richtig": 0,
     "text": "Ask Sage, eine KI-Plattform für Behörden, war der größte Zukauf in der Geschichte von BigBear.ai."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Meist US-Behörden; Kunden mit je über 10 % Anteil brachten 2025 zusammen 51 % des Umsatzes."},
+      {"icon": "gear", "titel": "Wofür", "text": "KI-Software und Beratung für Verteidigung, Grenzschutz und Handel; dazu Ask Sage seit Ende 2025."},
+      {"icon": "wallet", "titel": "Wie das Geld fließt", "text": "2025 meist nach Stunden (61 %) oder zum Festpreis (25 %); Auftragsbestand 330,1 Mio. $ Ende 09/2026."}
+    ],
+    "beleg": [1, 2]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Der Bericht nennt Systemhäuser und Eigenentwicklungen der Kunden als Wettbewerb, kein einzelnes Patent trägt das Geschäft; Bruttomarge 2025 nur 22 %.",
+    "vergleich": [
+      {"name": "Systemhäuser, Eigenbau", "text": "Laut 10-K bauen Kunden Lösungen oft selbst oder mit Systemhäusern, bevor sie BigBear.ai holen."}
+    ],
+    "worauf": [
+      {"icon": "lock", "titel": "Kündbare Staatsaufträge", "text": "Verträge sind laut Bericht kündbar; Auftragsbestand 330,1 Mio. $, davon 76,5 Mio. $ finanziert."},
+      {"icon": "users", "titel": "Wenige Großkunden", "text": "Kunden mit je über 10 % Anteil stehen für 51 % des Umsatzes 2025."},
+      {"icon": "down", "titel": "Verluste", "text": "Operativer Verlust 2025: 213,9 Mio. $; das Geld kam vor allem aus Aktienverkäufen."}
+    ],
+    "beleg": [1, 2]
+  },
+  "zuletzt": [
+    {"datum": "2026-10-27", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 43,6 Mio. $ nach 33,1 Mio. $; Auftragsbestand Ende September 330,1 Mio. $.", "beleg": [5, 2]}
+  ],
   "belege": [
     { "titel": "BigBear.ai: Ergebnisse viertes Quartal 2025 und Ausblick 2026 (Mitteilung, PDF)", "url": "https://d1io3yog0oux5.cloudfront.net/_bc8d9dc69be8e9d73294bf3d1a705bdb/bigbear/news/2026-03-02_BigBear_ai_Announces_Fourth_Quarter_2025_Results_138.pdf", "abgerufen": "2026-12-06" },
     { "titel": "BigBear.ai: Jahresbericht 2025 (Form 10-K, Vertragsarten und Kunden)", "url": "https://www.sec.gov/Archives/edgar/data/1836981/000183698126000018/bbai-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "BigBear.ai: Quartalsbericht zum 30. September 2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/1836981/000183698126000092/bbai-20260930.htm", "abgerufen": "2026-12-09" },
     { "titel": "BigBear.ai: Mitteilung zum Verfall der Optionsscheine, 8-K vom 25.11.2026 (Stammaktie bleibt an der NYSE)", "url": "https://www.sec.gov/Archives/edgar/data/1836981/000183698126000096/bbai-20261125.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Business Wire: BigBear.ai Announces Fourth Quarter 2025 Results", "url": "https://www.businesswire.com/news/home/20260302219351/en", "abgerufen": "2026-12-06" }
+    { "titel": "Business Wire: BigBear.ai Announces Fourth Quarter 2025 Results", "url": "https://www.businesswire.com/news/home/20260302219351/en", "abgerufen": "2026-12-06" },
+    {"titel": "BigBear.ai: Form 8-K vom 27.10.2026 (Ergebnisse drittes Quartal, Item 2.02)", "url": "https://www.sec.gov/Archives/edgar/data/1836981/000183698126000080/bbai-20261027.htm", "abgerufen": "2026-12-17"}
   ]
 }

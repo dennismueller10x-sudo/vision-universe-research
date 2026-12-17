@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "TBBK",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Eine Bank ohne eine einzige *Filiale*, die Karten für Fintech-Firmen ausgibt.",
   "satz": "Eine US-Bank, die für Fintech-Firmen Debit-, Kredit- und Prepaidkarten ausgibt und die Einlagen daraus als Kredite verleiht.",
@@ -33,9 +33,32 @@
     "richtig": 0,
     "text": "Keine. Die Bank arbeitet digital und über Partner, mit 733 Vollzeitkräften Ende 2025."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Fintech-Partner zahlen Gebühren, Kreditnehmer Zinsen; bei Kartenzahlungen fällt Interchange an." },
+      { "icon": "card", "titel": "Wofür", "text": "Die Bank gibt Konten und Karten im Namen der Partner aus und wickelt deren Zahlungen ab." },
+      { "icon": "loop", "titel": "Wie das Geld fließt", "text": "Gebühren je Vorgang und monatlich: 141,1 Mio. $ im Jahr 2025. Einlagen finanzieren die Kredite." }
+    ],
+    "beleg": [0]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Fintech-Firmen brauchen eine Bank, die Karten ausgeben darf; Regelkosten sind laut Bericht eine Hürde. 91 % der Einlagen kamen Ende 2025 aus dem Fintech-Geschäft.",
+    "vergleich": [
+      { "name": "Pathward Financial", "text": "Im Jahresbericht als Wettbewerber für Prepaid- und Debitkarten-Konten genannt (Banking-as-a-Service)." },
+      { "name": "Coastal Community", "text": "Im Jahresbericht als Wettbewerber für Prepaid- und Debitkarten-Konten genannt (Banking-as-a-Service)." }
+    ],
+    "beleg": [0]
+  },
+  "zuletzt": [
+    { "datum": "2026-09-01", "art": "sonstiges", "text": "Umbau: 64 Stellen (rund 9 % der Belegschaft) fallen weg, Kleinunternehmer-Kredite enden bis Ende 2026.", "beleg": [2] },
+    { "datum": "2026-10-29", "art": "ergebnis", "text": "Drittes Quartal 2026: Nettogewinn 62,8 Mio. $; Fintech-Gebühren 41,8 Mio. $ nach 35,1 Mio. $ im Vorjahresquartal.", "beleg": [3] }
+  ],
   "belege": [
     { "titel": "The Bancorp: Jahresbericht 2025 (SEC Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1295401/000129540126000002/tbbk-20251231x10k.htm", "abgerufen": "2026-12-06" },
     { "titel": "The Bancorp: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, SEC Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1295401/000203985226000004/ex99-1.htm", "abgerufen": "2026-12-06" },
-    { "titel": "The Bancorp: Form 8-K Umstrukturierung, 4. September 2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1295401/000203985226000121/tbbk8k.htm", "abgerufen": "2026-12-09" }
+    { "titel": "The Bancorp: Form 8-K Umstrukturierung, 4. September 2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1295401/000203985226000121/tbbk8k.htm", "abgerufen": "2026-12-09" },
+    { "titel": "The Bancorp: Ergebnisse drittes Quartal 2026 (Pressemitteilung, SEC Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1295401/000162828026068227/a20261029-exx991.htm", "abgerufen": "2026-12-17" }
   ]
 }

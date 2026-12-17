@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "WYFI",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Eine KI-Cloud, die 87 % ihres Umsatzes in *Island* erzielt.",
   "satz": "WhiteFiber vermietet Rechenleistung auf Nvidia-Grafikchips für KI und betreibt eigene Rechenzentren in Kanada und den USA.",
@@ -41,10 +41,41 @@
     "richtig": 0,
     "text": "Bit Digital hielt Ende 2025 rund 70,5 % der Stimmrechte. WhiteFiber ging im August 2025 an die Börse."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "KI-Firmen, die Rechenleistung mieten, und Mieter von Platz im Rechenzentrum: derzeit fünf Kunden." },
+      { "icon": "chip", "titel": "Wofür", "text": "Nvidia-GPU-Server samt Betrieb (Cloud) und Fläche, Strom und Kühlung für fremde Server (Colocation)." },
+      { "icon": "loop", "titel": "Wie das Geld fließt", "text": "Mietverträge von Monaten bis Jahren: im 3. Quartal 2026 Cloud 18,1, Colocation 5,6 Mio. $." }
+    ],
+    "beleg": [0, 2]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Der Bericht nennt große Wettbewerber im GPU-Verleih und warnt, sie könnten Marktanteil und Preisspielraum drücken. Ein Alleinstellungsmerkmal beschreibt er nicht.",
+    "vergleich": [
+      { "name": "CoreWeave", "text": "Laut Bericht Hauptwettbewerber im Cloud-Geschäft." },
+      { "name": "Nebius", "text": "Laut Bericht Hauptwettbewerber im Cloud-Geschäft." },
+      { "name": "Equinix", "text": "Laut Bericht Wettbewerber bei Rechenzentren und Colocation." }
+    ],
+    "worauf": [
+      { "icon": "users", "titel": "Wenige Kunden", "text": "Der größte Kunde brachte in den ersten neun Monaten 2026 rund 50 % des Cloud-Umsatzes." },
+      { "icon": "building", "titel": "Nscale in NC-1", "text": "Am Standort NC-1 ist Nscale der einzige Mieter unter Vertrag; erwarteter Vertragsumsatz rund 865 Mio. $ über 10 Jahre." },
+      { "icon": "bank", "titel": "Finanzierung", "text": "Im Aug. 2026 gab WhiteFiber Wandelanleihen über 310 Mio. $ aus; im Nov. kam ein Kreditrahmen über 300 Mio. $ dazu." }
+    ],
+    "beleg": [0, 2, 4, 5]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-09", "art": "sonstiges", "text": "Kreditvertrag über 300 Mio. $ für das Rechenzentrum NC-1; die erste Auszahlung hängt von der Abnahme der ersten 40 MW ab.", "beleg": [4] },
+    { "datum": "2026-10-28", "art": "uebernahme", "text": "WhiteFiber schließt den Kauf von Gebäuden und Land in Yadkin County (North Carolina) für 60,0 Mio. $ bar ab.", "beleg": [3] },
+    { "datum": "2026-08-21", "art": "sonstiges", "text": "Ausgabe von Wandelanleihen über 310 Mio. $ mit 5,00 % Zins, fällig September 2032.", "beleg": [5] }
+  ],
   "belege": [
     { "titel": "WhiteFiber: Jahresbericht 2025 (Form 10-K, Sparten, Kunden und Regionen)", "url": "https://www.sec.gov/Archives/edgar/data/2042022/000121390026034341/ea0278305-10k_white.htm", "abgerufen": "2026-12-06" },
     { "titel": "WhiteFiber: Mitteilung zum Dienstleistungsvertrag mit Nscale (Form 8-K, Dezember 2025)", "url": "https://www.sec.gov/Archives/edgar/data/2042022/000121390025123321/ea0269918-8k_white.htm", "abgerufen": "2026-12-06" },
     { "titel": "WhiteFiber: Quartalsbericht Form 10-Q zum 30.09.2026 (Verlust, Anleihen, Bit Digital, NC-1)", "url": "https://www.sec.gov/Archives/edgar/data/2042022/000121390026117728/ea0310427-10q_whitefiber.htm", "abgerufen": "2026-12-09" },
-    { "titel": "WhiteFiber: Form 8-K zum Kauf der Anlagen in Yadkin County (03.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/2042022/000121390026115575/ea0310639-8k_whitefiber.htm", "abgerufen": "2026-12-09" }
+    { "titel": "WhiteFiber: Form 8-K zum Kauf der Anlagen in Yadkin County (03.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/2042022/000121390026115575/ea0310639-8k_whitefiber.htm", "abgerufen": "2026-12-09" },
+    { "titel": "WhiteFiber: Form 8-K vom 09.11.2026 (Kreditvertrag über 300 Mio. $ für NC-1)", "url": "https://www.sec.gov/Archives/edgar/data/2042022/000121390026117723/ea0311622-8k_whitefiber.htm", "abgerufen": "2026-12-17" },
+    { "titel": "WhiteFiber: Form 8-K vom 21.08.2026 (Wandelanleihen über 310 Mio. $)", "url": "https://www.sec.gov/Archives/edgar/data/2042022/000121390026092599/ea0302925-8k_white.htm", "abgerufen": "2026-12-17" }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "ECPG",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Ein Geschäft aus Rechnungen, die *andere* aufgegeben haben.",
   "satz": "Encore kauft Banken ausgefallene Verbraucherkredite ab, vor allem Kreditkartenschulden, und treibt das Geld über Jahre in den USA und Europa ein.",
@@ -42,9 +42,44 @@
     "richtig": 1,
     "text": "Weltweit kaufte Encore 2025 Forderungen für 1,41 Mrd. $, davon 1,17 Mrd. $ in den USA."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Verbraucher zahlen ihre Schulden zurück; Banken und Versorger haben die Forderungen abgegeben." },
+      { "icon": "coin", "titel": "Wofür", "text": "Encore zahlt vorab einen Preis für Forderungspakete, in den USA meist über Lieferverträge." },
+      { "icon": "loop", "titel": "Wie das Geld fließt", "text": "Schuldner zahlen über Jahre; Encore verbucht die erwarteten Einnahmen über die Laufzeit." }
+    ],
+    "beleg": [4]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Banken geben Forderungspakete an den Bieter ab, der Wettbewerb läuft laut Bericht vor allem über den Preis: Nettogewinn 2023 minus 206,5 Mio. $, 2025 plus 256,8 Mio. $.",
+    "worauf": [
+      { "icon": "coin", "titel": "Preis der Pakete", "text": "Pakete gehen per Auktion oder Direktgeschäft; 2025 erwarb Encore Forderungen für 1,41 Mrd. $." },
+      { "icon": "up", "titel": "Einziehungen", "text": "Der Ertrag hängt an der Eintreibung: Im 3. Quartal 2026 flossen 754 Mio. $ ein, plus 14 %." },
+      { "icon": "bank", "titel": "Finanzierung", "text": "Verschuldungskennzahl Ende 2025: 2,4-fach (Vorjahr 2,6); Zinsen und Marktlage bestimmen die Kosten." }
+    ],
+    "beleg": [4, 2]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-11-04",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Umsatz 544,5 Mio. $ (plus 18 %), Nettogewinn 124,0 Mio. $ nach 74,7 Mio. $ im Vorjahr.",
+      "beleg": [2]
+    },
+    {
+      "datum": "2026-07-22",
+      "art": "sonstiges",
+      "text": "Encore ruft alle 4,00-%-Wandelanleihen bis 2029 zur Rückzahlung zum 24. September 2026 auf.",
+      "beleg": [3]
+    }
+  ],
   "belege": [
     { "titel": "Encore Capital Group: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Form 8-K, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1084961/000108496126000007/ex991ecpgq42025earningspre.htm", "abgerufen": "2026-12-06" },
     { "titel": "Encore Capital Group: Pressemitteilung zum Gesamtjahr 2025 (Investor Relations)", "url": "https://encorecapital.gcs-web.com/news-releases/news-release-details/encore-capital-group-announces-fourth-quarter-and-full-year-2025", "abgerufen": "2026-12-06" },
-    { "titel": "Encore Capital Group: Ergebnisse drittes Quartal 2026 (Form 8-K, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1084961/000108496126000069/exhibit991ecpgq32026earnin.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Encore Capital Group: Ergebnisse drittes Quartal 2026 (Form 8-K, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1084961/000108496126000069/exhibit991ecpgq32026earnin.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Encore Capital Group: Aufruf der Wandelanleihen 2029 (Form 8-K, Items 7.01 und 8.01, 22.07.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1084961/000108496126000052/ecpg-20260722.htm", "abgerufen": "2026-12-17" },
+    { "titel": "Encore Capital Group: Jahresbericht 2025 (Form 10-K, Item 1 Business, Wettbewerb, Ertragserfassung)", "url": "https://www.sec.gov/Archives/edgar/data/1084961/000108496126000009/ecpg-20251231.htm", "abgerufen": "2026-12-17" }
   ]
 }

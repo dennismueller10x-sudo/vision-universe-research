@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "EGBN",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Die Bank legte 2025 mehr für *Kreditausfälle* zurück, als sie an Zinsen verdiente.",
   "satz": "Eine Geschäftsbank aus Bethesda bei Washington, D.C., die vor allem Kredite für Gewerbeimmobilien und Bauprojekte vergibt.",
@@ -33,12 +33,36 @@
     "richtig": 1,
     "text": "Zwölf Filialen: sechs in Maryland, drei in Washington, D.C., und drei in Nord-Virginia."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Kreditnehmer: Firmen, Investoren und Bauherren im Raum Washington, D.C."},
+      {"icon": "building", "titel": "Wofür", "text": "Kredite, zu rund 80 % für Gewerbeimmobilien (Ende 2025), dazu Konten und Zahlungsdienste."},
+      {"icon": "pct", "titel": "Wie das Geld fließt", "text": "Zinsüberschuss: 188,3 Mio. $ in neun Monaten 2026; Gebühren und Sonstiges 33,0 Mio. $."}
+    ],
+    "beleg": [0, 2]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Um Einlagen konkurriert EagleBank laut Bericht vor allem mit Großbanken, die mehr Mittel haben; 2025 brachte einen Nettoverlust von 138,1 Mio. $.",
+    "worauf": [
+      {"icon": "building", "titel": "Gewerbeimmobilien", "text": "Rund 80 % der Kredite sind Gewerbeimmobilien; Problemkredite 166,0 Mio. $ am 30.09.2026."},
+      {"icon": "wallet", "titel": "Einlagenbasis", "text": "Einlagen sanken von 9,13 auf 8,03 Mrd. $; vermittelte Einlagen nur noch 11 % statt 36 %."},
+      {"icon": "scale", "titel": "Kreditverluste", "text": "Rückstellungen für Kreditausfälle prägten 2025; Nettogewinn 45,9 Mio. $ in neun Monaten 2026."}
+    ],
+    "beleg": [0, 2]
+  },
+  "zuletzt": [
+    {"datum": "2026-10-21", "art": "ergebnis", "text": "Eagle Bancorp meldet für das 3. Quartal 2026 einen Gewinn von 24,2 Mio. $ nach 67,5 Mio. $ Verlust im Vorjahresquartal.", "beleg": [2]},
+    {"datum": "2026-07-06", "art": "chefwechsel", "text": "Stephen R. Curley übernimmt die Leitung von Eagle Bancorp und EagleBank und zieht in den Verwaltungsrat ein.", "beleg": [6]}
+  ],
   "belege": [
     { "titel": "Eagle Bancorp: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1050441/000105044126000021/egbn-20251231.htm", "abgerufen": "2026-12-09" },
     { "titel": "Eagle Bancorp: Ergebnisse viertes Quartal 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1050441/000105044126000006/erq4-2025xearningsreleas.htm", "abgerufen": "2026-12-09" },
     { "titel": "Eagle Bancorp: Quartalsbericht bis 30.09.2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/1050441/000105044126000113/egbn-20260930.htm", "abgerufen": "2026-12-09" },
     { "titel": "Eagle Bancorp: Ergebnisse drittes Quartal 2026 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1050441/000105044126000110/finalegbnerq3-2026xearni.htm", "abgerufen": "2026-12-09" },
     { "titel": "Eagle Bancorp: Vereinbarung mit dem US-Justizministerium (Form 8-K, 30.06.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1050441/000105044126000081/gnw-20260630.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Eagle Bancorp: Neuer Vorstandschef Stephen R. Curley (Form 8-K, 07.05.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1050441/000105044126000073/gnw-20260507.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Eagle Bancorp: Neuer Vorstandschef Stephen R. Curley (Form 8-K, 07.05.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1050441/000105044126000073/gnw-20260507.htm", "abgerufen": "2026-12-09" },
+    {"titel": "Eagle Bancorp: Form 8-K vom 06.07.2026 (Curley im Verwaltungsrat, Item 5.02)", "url": "https://www.sec.gov/Archives/edgar/data/1050441/000105044126000083/gnw-20260629.htm", "abgerufen": "2026-12-17"}
   ]
 }

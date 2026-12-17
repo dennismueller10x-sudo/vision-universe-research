@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "PHR",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-10-31",
   "hook": "Das Tablet im Wartezimmer ist auch ein *Werbekanal* für Pharmafirmen.",
   "satz": "Ein US-Softwareanbieter für Arztpraxen: Patienten melden sich digital an und zahlen, Pharmafirmen erreichen sie mit Gesundheitsinformationen.",
@@ -28,7 +28,7 @@
   "staerken": [
     { "icon": "up", "titel": "Stetiges Wachstum", "kurz": "Plus 14 % im Geschäftsjahr.", "text": "Der Umsatz stieg im Geschäftsjahr bis Januar 2026 um 14 % auf 480,6 Mio. $." },
     { "icon": "dots", "titel": "Drei Standbeine", "kurz": "Praxen, Patienten und Pharma zahlen.", "text": "Phreesia verdient an Software-Abos, an Zahlungen von Patienten und an Pharmafirmen. Das verteilt den Umsatz auf mehrere Quellen." },
-    { "icon": "loop", "titel": "Fest im Praxisalltag", "kurz": "Anmeldung läuft über das System.", "text": "Wenn eine Praxis Anmeldung und Bezahlung über Phreesia abwickelt, ist ein Wechsel mit Aufwand für Personal und Patienten verbunden." }
+    { "icon": "loop", "titel": "Breite im Praxisalltag", "kurz": "Rund 180 Mio. Besuche im Jahr.", "text": "Im Geschäftsjahr 2026 lief etwa jeder sechste ambulante Arztbesuch in den USA über die Plattform von Phreesia, rund 180 Millionen Besuche." }
   ],
   "risiken": [
     { "icon": "mega", "titel": "Schwankende Pharma-Budgets", "kurz": "Netzwerk-Umsatz schwer planbar.", "text": "Die Umsatzprognose für 2027 sank, weil Pharmakunden für das zweite Halbjahr weniger zusagten. Im Quartal bis 31.10.2026 sank der Abo-Umsatz auf 52,3 Mio. $ (Vorjahr 55,5)." },
@@ -41,9 +41,30 @@
     "richtig": 1,
     "text": "Pharmafirmen zahlen, um Patienten über Phreesia mit Gesundheitsinformationen zu erreichen. Das waren 29 % des Umsatzes."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Arztpraxen, Kliniken und Pharmafirmen; kein Kunde stand für mehr als 10 % des Umsatzes."},
+      {"icon": "health", "titel": "Wofür", "text": "Digitale Anmeldung, Zahlung und Kontakt zu Patienten; rund 180 Mio. Besuche im Geschäftsjahr 2026."},
+      {"icon": "wallet", "titel": "Wie das Geld fließt", "text": "Abo je Praxis, Gebühren auf Zahlungen und Raten, Jahresverträge mit Pharmafirmen für Mitteilungen."}
+    ],
+    "beleg": [0, 3]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Praxen erledigen Anmeldung, Zahlung und Patientenkontakt über eine Plattform; 2026 liefen rund 180 Mio. Besuche darüber, etwa jeder sechste ambulante Besuch in den USA.",
+    "vergleich": [
+      {"name": "EHR- und Praxissysteme", "text": "Die Systeme, an die Phreesia angebunden ist, bieten teils Anmeldung und Zahlung selbst an."}
+    ],
+    "beleg": [0, 3]
+  },
+  "zuletzt": [
+    {"datum": "2026-12-02", "art": "ergebnis", "text": "Phreesia meldet für das 3. Quartal 2026/27 einen Umsatz von 129,1 Mio. $ (plus 7 %) und 4,5 Mio. $ Gewinn.", "beleg": [2]}
+  ],
   "belege": [
     { "titel": "Phreesia: Jahresbericht Form 10-K für das Geschäftsjahr bis 31.01.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1412408/000141240826000079/phr-20260131.htm", "abgerufen": "2026-12-06" },
     { "titel": "Phreesia: Ergebnis-Mitteilung viertes Quartal Geschäftsjahr 2026 (SEC 8-K, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1412408/000141240826000074/phr-ex991q4fy26.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Phreesia: Ergebnis-Mitteilung drittes Quartal Geschäftsjahr 2027 (SEC 8-K, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1412408/000141240826000269/phr-ex991q3fy27.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Phreesia: Ergebnis-Mitteilung drittes Quartal Geschäftsjahr 2027 (SEC 8-K, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1412408/000141240826000269/phr-ex991q3fy27.htm", "abgerufen": "2026-12-09" },
+    {"titel": "Phreesia: Quartalsbericht Form 10-Q zum 31.10.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1412408/000141240826000276/phr-20261031.htm", "abgerufen": "2026-12-17"}
   ]
 }

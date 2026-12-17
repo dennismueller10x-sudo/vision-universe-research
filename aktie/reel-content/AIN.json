@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "AIN",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Ein Weber für Papiermaschinen, der heute auch *Flugzeugteile* webt.",
   "satz": "Ein US-Industriekonzern, der Spezialbänder für Papiermaschinen herstellt und gewebte Verbundteile für Flugzeuge und Rüstung fertigt.",
@@ -26,7 +26,7 @@
     "text": "Rund 15 %, vor allem für Fan-Schaufeln und Gehäuse des LEAP-Triebwerks. In der Luftfahrtsparte waren es etwa 37 %."
   },
   "staerken": [
-    { "icon": "star", "titel": "Weltmarktführer Papierbänder", "kurz": "Rund 130 Jahre Erfahrung.", "text": "Laut Jahresbericht ist Albany der weltweit führende Hersteller von Bändern für Papiermaschinen. Die Bänder nutzen sich ab und werden regelmäßig ersetzt." },
+    { "icon": "star", "titel": "Spezialist für Papierbänder", "kurz": "Rund 130 Jahre Erfahrung.", "text": "Laut Jahresbericht sieht sich Albany als weltweit führenden Hersteller solcher Bänder; einen Marktanteil nennt er nicht. Die Bänder nutzen sich ab und werden regelmäßig ersetzt." },
     { "icon": "plane", "titel": "Exklusiv beim LEAP-Triebwerk", "kurz": "Fan-Schaufeln für A320neo und 737 MAX.", "text": "Über die Tochter Albany Safran Composites liefert Albany als einziger Anbieter gewebte Fan-Schaufeln und Gehäuse für das LEAP-Triebwerk." },
     { "icon": "gear", "titel": "Gewebte Verbundteile", "kurz": "3D-Weben aus dem Papiergeschäft.", "text": "Das Wissen aus dem Weben von Papierbändern nutzt Albany, um leichte und feste Verbundteile für Flugzeuge, Hubschrauber und Raketen zu fertigen." }
   ],
@@ -41,11 +41,32 @@
     "richtig": 1,
     "text": "Die Papiermaschinen-Bänder brachten 2025 rund 708 Mio. $, also etwa 60 % des Umsatzes."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "factory", "titel": "Wer zahlt", "text": "Papierfabriken (kein Kunde über 10 % der Sparte), Flugzeugbauer; Safran 15 % des Umsatzes 2025." },
+      { "icon": "loop", "titel": "Wofür", "text": "Je Maschine maßgefertigte Bänder, die verschleißen und ersetzt werden; dazu Flugzeug-Verbundteile." },
+      { "icon": "dollar", "titel": "Wie das Geld fließt", "text": "Bänder: Verkauf bei Lieferung. Flugzeugteile: nach Baufortschritt, LEAP: Kosten plus Aufschlag." }
+    ],
+    "beleg": [2]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Papierbänder verschleißen und sind je Maschine maßgefertigt; die operative Marge der Sparte sank von 28,1 % (2023) über 24,5 % auf 22,1 % (2025).",
+    "begruendung": "Der Bericht nennt Preis und Technik als wichtigste Unterscheidung und dauernden Preisdruck. Beim LEAP-Triebwerk ist Albany laut Bericht exklusiver Lieferant der Fan-Schaufeln und Gehäuse.",
+    "beleg": [2, 0]
+  },
+  "zuletzt": [
+    { "datum": "2026-12-15", "art": "sonstiges", "text": "Das Unternehmen heißt seit 15.12.2026 Albany Innovative Materials, Inc. (zuvor Albany International Corp.).", "beleg": [5] },
+    { "datum": "2026-10-28", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 349,5 Mio. $ (Vorjahr 261,4); operativer Gewinn 59,4 Mio. $ nach Verlust von 116,5 Mio. $.", "beleg": [0] },
+    { "datum": "2026-09-01", "art": "sonstiges", "text": "Prüfung des Werks in Salt Lake City beendet, das Werk bleibt; ein Teil der CH-53K-Verlustrückstellung entfällt.", "beleg": [4] }
+  ],
   "belege": [
     { "titel": "Albany International: Ergebnisse drittes Quartal 2026 (Form 8-K, Item 2.02)", "url": "https://www.sec.gov/Archives/edgar/data/819793/000162828026067946/ain-20261028.htm", "abgerufen": "2026-12-09" },
     { "titel": "Albany International: Wechsel beim Finanzchef (Form 8-K, Item 5.02)", "url": "https://www.sec.gov/Archives/edgar/data/819793/000162828026059478/ain-20260831.htm", "abgerufen": "2026-12-09" },
     { "titel": "Albany International: Jahresbericht 2025 (SEC Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/819793/000162828026012906/ain-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "Albany International: Ergebnisse viertes Quartal und Gesamtjahr 2025 (SEC Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/819793/000162828026010871/0001628280-26-010871-index.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Albany International: Abschluss der Prüfung des Werks in Salt Lake City (Pressemitteilung, 01.09.2026)", "url": "https://www.sec.gov/Archives/edgar/data/819793/000162828026059864/ain-20260901xex991.htm", "abgerufen": "2026-12-06" }
+    { "titel": "Albany International: Abschluss der Prüfung des Werks in Salt Lake City (Pressemitteilung, 01.09.2026)", "url": "https://www.sec.gov/Archives/edgar/data/819793/000162828026059864/ain-20260901xex991.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Albany International: Namensänderung in Albany Innovative Materials (Form 8-K, Item 5.03, 14.12.2026)", "url": "https://www.sec.gov/Archives/edgar/data/819793/000162828026078733/ain-20261214.htm", "abgerufen": "2026-12-17" }
   ]
 }

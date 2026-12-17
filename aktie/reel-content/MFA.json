@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "MFA",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Eine Immobilienfirma, die vor allem *Hypotheken* statt Häuser besitzt.",
   "satz": "MFA Financial aus New York kauft Wohnungsbaukredite und Hypothekenpapiere, finanziert sie mit Schulden und vergibt über Lima One Kredite an Immobilieninvestoren.",
@@ -41,9 +41,34 @@
     "richtig": 1,
     "text": "81 % der Zinseinnahmen 2025 kamen aus Wohnungsbaukrediten, 16 % aus Hypothekenpapieren."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Hausbesitzer und Immobilieninvestoren zahlen Zinsen auf Kredite, die MFA hält oder vergibt."},
+      {"icon": "home", "titel": "Wofür", "text": "MFA hält Wohnkredite und Hypothekenpapiere; die Tochter Lima One vergibt Investorenkredite."},
+      {"icon": "loop", "titel": "Wie das Geld fließt", "text": "Zinsertrag 593,6 Mio. $ minus Zinsaufwand 413,4 Mio. $ in neun Monaten 2026."}
+    ],
+    "beleg": [1, 3]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Der Bericht nennt Banken, Fonds und andere Hypotheken-Firmen als Wettbewerber um dieselben Kredite; im 3. Quartal 2026 lag das Ergebnis bei minus 111,7 Mio. $.",
+    "worauf": [
+      {"icon": "pct", "titel": "Zinsabstand", "text": "Zinsüberschuss in neun Monaten 2026: 180,2 Mio. $, also Zinsertrag 593,6 minus Zinsaufwand 413,4 Mio. $."},
+      {"icon": "home", "titel": "Wert der Kredite", "text": "Der Buchwert je Stammaktie fiel im 3. Quartal 2026 von 12,71 auf 11,12 $."},
+      {"icon": "bank", "titel": "Finanzierung", "text": "Finanzierungsverträge von 5,5 Mrd. $ bei 13,5 Mrd. $ Bilanzsumme am 30.09.2026."}
+    ],
+    "beleg": [1, 3, 4]
+  },
+  "zuletzt": [
+    {"datum": "2026-10-08", "art": "chefwechsel", "text": "Craig Knutson geht Ende Juni 2027 als Chef in den Ruhestand; Bryan Wulfsohn wird ab 1. Juli 2027 Chef.", "beleg": [2]},
+    {"datum": "2026-11-04", "art": "ergebnis", "text": "MFA meldet für das 3. Quartal 2026 einen Verlust von 111,7 Mio. $; der Buchwert je Stammaktie sank auf 11,12 $.", "beleg": [4, 3]}
+  ],
   "belege": [
     { "titel": "MFA Financial: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1055160/000110465926016803/tm266466d1_ex99-1.htm", "abgerufen": "2026-12-06" },
     { "titel": "MFA Financial: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1055160/000105516026000004/mfa-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "MFA Financial: Form 8-K vom 8.10.2026 (Chefwechsel)", "url": "https://www.sec.gov/Archives/edgar/data/1055160/000110465926114714/tm2627083d1_8k.htm", "abgerufen": "2026-12-09" }
+    { "titel": "MFA Financial: Form 8-K vom 8.10.2026 (Chefwechsel)", "url": "https://www.sec.gov/Archives/edgar/data/1055160/000110465926114714/tm2627083d1_8k.htm", "abgerufen": "2026-12-09" },
+    { "titel": "MFA Financial: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1055160/000105516026000023/mfa-20260930.htm", "abgerufen": "2026-12-17" },
+    { "titel": "MFA Financial: Form 8-K vom 04.11.2026 (Ergebnisse drittes Quartal, Item 2.02)", "url": "https://www.sec.gov/Archives/edgar/data/1055160/000105516026000021/mfa-20261104.htm", "abgerufen": "2026-12-17" }
   ]
 }

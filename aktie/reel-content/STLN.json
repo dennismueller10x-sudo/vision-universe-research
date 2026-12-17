@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "STLN",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Eine Krebspraxen-Gruppe, die mit ihrer *Apotheke* mehr umsetzt als mit Behandlungen.",
   "satz": "Starling Oncology, bis 2026 The Oncology Institute, betreibt Krebspraxen in fünf US-Bundesstaaten, dazu Apotheken und klinische Studien.",
@@ -42,9 +42,35 @@
     "richtig": 1,
     "text": "Die Fachapotheke brachte 269,2 Mio. $ und damit 54 % des Umsatzes von 502,7 Mio. $."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Versicherer, vor allem Medicare-Advantage-Pläne, zahlen Pauschalen je Versichertem oder je Leistung." },
+      { "icon": "health", "titel": "Wofür", "text": "Krebsbehandlung in Praxen, dazu eine Apotheke für Krebsmedikamente zum Einnehmen und Studien." },
+      { "icon": "pct", "titel": "Wie das Geld fließt", "text": "Pauschale je Versichertem und Monat, Einzelabrechnung, Medikamente: Apotheke 54 % des Umsatzes 2025." }
+    ],
+    "beleg": [0]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["netzwerk"],
+    "satz": "Versicherer übergeben der Gruppe die Krebsversorgung ihrer Versicherten gegen Pauschale: rund 2,0 Mio. Menschen Ende 2025. Nettoverlust im 3. Quartal 2026: 15,7 Mio. $.",
+    "vergleich": [
+      { "name": "Klassische Onkologie-Praxen", "text": "American Oncology Network, U.S. Oncology Network, OneOncology: laut 10-K überwiegend nach Einzelleistung vergütet." },
+      { "name": "Evolent Health u. a.", "text": "Auch Thyme Care und OncoHealth: prüfen laut Starling Behandlungsanträge, ohne Ärzte direkt zu steuern." }
+    ],
+    "beleg": [0]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-05", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 169,8 Mio. $ (+24,3 %), Nettoverlust 15,7 Mio. $, Apotheken-Umsatz 109 Mio. $ (+44 %).", "beleg": [2] },
+    { "datum": "2026-08-21", "art": "sonstiges", "text": "Neue Kreditlinie über bis zu 25 Mio. $ (Laufzeit bis 2029), 4,75 Mio. $ gezogen; im Juli ein Darlehen über 75 Mio. $ bis 2031.", "beleg": [4, 3] },
+    { "datum": "2026-08-03", "art": "sonstiges", "text": "The Oncology Institute heißt jetzt Starling Oncology; die Aktie läuft seit 3. August 2026 unter dem Kürzel STLN.", "beleg": [5] }
+  ],
   "belege": [
     { "titel": "The Oncology Institute (heute Starling Oncology): Jahresbericht Form 10-K für 2025 (SEC, Segmente)", "url": "https://www.sec.gov/Archives/edgar/data/1799191/000179919126000007/toi-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "The Oncology Institute Rebrands as Starling Oncology (Pressemitteilung, 03.08.2026)", "url": "https://www.globenewswire.com/news-release/2026/08/03/3337442/0/en/The-Oncology-Institute-Rebrands-as-Starling-Oncology.html", "abgerufen": "2026-12-06" },
-    { "titel": "Starling Oncology: Ergebnisse drittes Quartal 2026 (Pressemitteilung, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1799191/000107997326001430/ex99x1.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Starling Oncology: Ergebnisse drittes Quartal 2026 (Pressemitteilung, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1799191/000107997326001430/ex99x1.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Starling Oncology: Darlehen über 75 Mio. $ (Form 8-K, 07.07.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1799191/000107997326000934/toi_8k.htm", "abgerufen": "2026-12-17" },
+    { "titel": "Starling Oncology: Kreditlinie über bis zu 25 Mio. $ (Form 8-K, 21.08.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1799191/000107997326001169/stln_8k.htm", "abgerufen": "2026-12-17" },
+    { "titel": "Starling Oncology: Namens- und Kürzeländerung (Form 8-K, 03.08.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1799191/000107997326000997/toi_8k.htm", "abgerufen": "2026-12-17" }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "PGC",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Eine Bank, die die Hälfte ihres Gewinns mit *Vermögensverwaltung* macht.",
   "satz": "Eine Privatbank aus New Jersey, die Kredite an Firmen und Immobilienbesitzer vergibt und das Vermögen wohlhabender Familien verwaltet.",
@@ -26,7 +26,7 @@
     "text": "27,1 von 52,3 Mio. $ Gewinn vor Steuern kamen 2025 aus der Vermögensverwaltung."
   },
   "staerken": [
-    { "icon": "wallet", "titel": "Treue Einlagen", "kurz": "94 % sind Kerneinlagen.", "text": "Die Einlagen stiegen 2025 um 8 % auf 6,6 Mrd. $. 94 % davon sind Giro-, Spar- und Tagesgeldkonten, die als stabile Geldquelle gelten." },
+    { "icon": "wallet", "titel": "Kerneinlagen", "kurz": "94 % sind Kerneinlagen.", "text": "Die Einlagen stiegen 2025 um 8 % auf 6,6 Mrd. $. 94 % davon zählt die Bank zu den Kerneinlagen (Giro-, Spar- und Geldmarktkonten)." },
     { "icon": "gem", "titel": "Gebühren statt nur Zinsen", "kurz": "Vermögensverwaltung als zweites Bein.", "text": "Die Gebühren der Vermögensverwaltung stiegen 2025 auf 63,2 Mio. $. Sie hängen am verwalteten Vermögen, nicht am Zinsniveau." },
     { "icon": "pin", "titel": "Wachstum in New York", "kurz": "Neue Teams im Großraum New York.", "text": "Seit 2024 hat die Bank erfahrene Private-Banking-Teams im Großraum New York aufgebaut. Die Kredite wuchsen 2025 auf 6,3 Mrd. $ und bis Ende September 2026 auf 7,1 Mrd. $." }
   ],
@@ -41,9 +41,32 @@
     "richtig": 1,
     "text": "Ende 2025 waren es 13,1 Mrd. $, 10 % mehr als ein Jahr zuvor. Ende September 2026 waren es 13,6 Mrd. $."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Firmen, Immobilienbesitzer, vermögende Familien: Kreditzinsen und Gebühren der Vermögensverwaltung."},
+      {"icon": "bank", "titel": "Wofür", "text": "Kredite von 7,08 Mrd. $ (Sept. 2026), Konten und die Betreuung von 13,6 Mrd. $ Kundenvermögen."},
+      {"icon": "wallet", "titel": "Wie das Geld fließt", "text": "Zinsüberschuss 2025: 200,9 Mio. $. Vermögensverwaltung: Gebühren nach Vermögenswert, 63,2 Mio. $."}
+    ],
+    "beleg": [0, 3]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Laut Bericht konkurriert die Bank in einem dicht besetzten Markt mit größeren Instituten um Einlagen und Kredite; nur 21,1 % der Einlagen sind unverzinst.",
+    "worauf": [
+      {"icon": "pct", "titel": "Zinsüberschuss", "text": "Der Zinsüberschuss stieg 2025 von 149,0 auf 200,9 Mio. $; er hängt an Marktzinsen und Wettbewerb."},
+      {"icon": "wallet", "titel": "Einlagen", "text": "Von 7,36 Mrd. $ Einlagen sind 21,1 % unverzinst; 2,15 Mrd. $ laufen über Verbundprogramme."},
+      {"icon": "chart", "titel": "Marktwert der Vermögen", "text": "Die Gebühren hängen am Wert der betreuten 13,6 Mrd. $; Marktschwankungen wirken direkt."}
+    ],
+    "beleg": [0, 3]
+  },
+  "zuletzt": [
+    {"datum": "2026-10-27", "art": "ergebnis", "text": "Peapack-Gladstone meldet für das dritte Quartal 2026 einen Gewinn von 18,9 Mio. $ nach 9,6 Mio. $ im Vorjahresquartal.", "beleg": [2]}
+  ],
   "belege": [
     { "titel": "Peapack-Gladstone Financial: Jahresbericht 2025 (Form 10-K, Note 19 Segmente)", "url": "https://www.sec.gov/Archives/edgar/data/1050743/000119312526101763/pgc-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "Peapack-Gladstone Financial: Ergebnis viertes Quartal 2025 (Pressemitteilung, Exhibit 99.1)", "url": "https://www.boardroomalpha.com/sec/pgc-8-k-2026-01-29-0001193125-26-029537/pgc-ex99_1.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Peapack-Gladstone Financial: Ergebnis drittes Quartal 2026 (Pressemitteilung, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1050743/000119312526434327/pgc-ex99_1.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Peapack-Gladstone Financial: Ergebnis drittes Quartal 2026 (Pressemitteilung, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1050743/000119312526434327/pgc-ex99_1.htm", "abgerufen": "2026-12-09" },
+    {"titel": "Peapack-Gladstone Financial: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1050743/000119312526451100/pgc-20260930.htm", "abgerufen": "2026-12-17"}
   ]
 }

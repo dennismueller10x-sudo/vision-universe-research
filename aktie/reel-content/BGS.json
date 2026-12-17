@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "BGS",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-10-03",
   "hook": "Crisco, Green Giant, Cream of Wheat: alles *eine* Firma.",
   "satz": "Ein US-Lebensmittelkonzern, der Supermarktmarken zukauft: Backzutaten, Fertiggerichte, Gewürze, Gemüse. Chef seit August 2026: Robert Mills.",
@@ -28,8 +28,8 @@
     "text": "Nichts: Die Sparte lag im Geschäftsjahr bis Anfang Januar 2026 bei minus 0,3 Mio. $ bereinigtem EBITDA, bei 358,6 Mio. $ Umsatz."
   },
   "staerken": [
-    { "icon": "star", "titel": "Bekannte Marken", "kurz": "Crisco, Ortega, Green Giant, Dash.", "text": "B&G führt Dutzende Marken, die in US-Supermärkten im Regal stehen, etwa Crisco, Cream of Wheat und Spice Islands." },
-    { "icon": "chart", "titel": "Breit verteilt", "kurz": "Vier Sparten, viele Marken.", "text": "Der Umsatz von 1.828,7 Mio. $ verteilt sich 2025 auf vier Sparten. Keine einzelne Marke trägt das ganze Geschäft." },
+    { "icon": "star", "titel": "Bekannte Marken", "kurz": "Crisco, Ortega, Green Giant, Dash.", "text": "B&G führt laut Firma mehr als 45 Marken, darunter Crisco, Cream of Wheat und Spice Islands." },
+    { "icon": "chart", "titel": "Breit verteilt", "kurz": "Vier Sparten, viele Marken.", "text": "Der Umsatz von 1.828,7 Mio. $ verteilt sich 2025 auf vier Sparten; die größte, Specialty, trägt 630,0 Mio. $ (34 %)." },
     { "icon": "loop", "titel": "Umbau des Bestands", "kurz": "Marken verkauft und zugekauft.", "text": "B&G verkaufte 2025/26 Don Pepino, Le Sueur, Green Giant USA Tiefkühl, B&M und Joan of Arc und übernahm im März 2026 College Inn und Kitchen Basics." }
   ],
   "risiken": [
@@ -43,12 +43,39 @@
     "richtig": 1,
     "text": "Das Backfett Crisco gehört zur Sparte Specialty von B&G Foods."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "store", "titel": "Wer zahlt", "text": "Supermärkte und Händler: Walmart stand 2025 für 31,0 % des Umsatzes, die zehn größten für 63,6 %." },
+      { "icon": "food", "titel": "Wofür", "text": "Markenlebensmittel: Backzutaten, Fertiggerichte, Gewürze, Gemüse. Marken werden zugekauft." },
+      { "icon": "cart", "titel": "Wie das Geld fließt", "text": "Preis an den Handel, abzüglich Rabatten und Aktionen: 1.828,7 Mio. $ Umsatz im Geschäftsjahr 2025." }
+    ],
+    "beleg": [6, 3]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Im Regal zählen laut Jahresbericht Qualität, Preis und Werbung, auch gegen Eigenmarken des Handels. Ein Schutz, der Kunden hält, ist nicht belegt.",
+    "worauf": [
+      { "icon": "scale", "titel": "Preisdruck", "text": "Laut Jahresbericht entsteht zeitweise Margendruck durch die Preise der Wettbewerber; der Umsatz fiel 2025 um 5,4 %." },
+      { "icon": "store", "titel": "Abhängig vom Handel", "text": "Walmart machte 2025 rund 31,0 % des Umsatzes aus, die zehn größten Abnehmer zusammen 63,6 %." },
+      { "icon": "bank", "titel": "Schulden und Umbau", "text": "2.035,4 Mio. $ langfristige Schulden (Okt. 2026); Marken werden abgegeben, der Erlös soll Schulden tilgen." }
+    ],
+    "beleg": [6, 7, 8]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-10", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 459,8 Mio. $ (plus 4,7 %), Nettoverlust 32,5 Mio. $.", "beleg": [3] },
+    { "datum": "2026-10-13", "art": "verkauf", "text": "B&G gibt die Marken B&M (Baked Beans) und Joan of Arc (Dosenbohnen) an McCall Farms ab; der Erlös soll Schulden tilgen.", "beleg": [8] },
+    { "datum": "2026-10-05", "art": "sonstiges", "text": "Die geplante Abgabe von Green Giant Kanada an Nortera Foods wird beendet, weil die kanadische Genehmigung fehlte.", "beleg": [5] }
+  ],
   "belege": [
     { "titel": "B&G Foods: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1278027/000110465926022831/bgs-20260303xex99d1.htm", "abgerufen": "2026-12-06" },
     { "titel": "B&G Foods Q4 Earnings Meet Estimates, Sales Decrease 2.2% Y/Y", "url": "https://www.nasdaq.com/articles/bg-foods-q4-earnings-meet-estimates-sales-decrease-22-y-y", "abgerufen": "2026-12-06" },
     { "titel": "B&G Foods (BGS) Q4 2025 Earnings Call Transcript", "url": "https://www.fool.com/earnings/call-transcripts/2026/03/03/bg-foods-bgs-q4-2025-earnings-call-transcript/", "abgerufen": "2026-12-06" },
     { "titel": "B&G Foods: Ergebnisse drittes Quartal 2026 (Pressemitteilung, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1278027/000110465926125151/bgs-ex99d1.htm", "abgerufen": "2026-12-09" },
     { "titel": "B&G Foods: Wechsel des Chefs (Form 8-K, Item 5.02, August 2026)", "url": "https://www.sec.gov/Archives/edgar/data/1278027/000110465926094128/tm2622795d1_8k.htm", "abgerufen": "2026-12-09" },
-    { "titel": "B&G Foods: Abbruch Verkauf Green Giant Kanada (Form 8-K, Oktober 2026)", "url": "https://www.sec.gov/Archives/edgar/data/1278027/000110465926113896/tm2626946d1_8k.htm", "abgerufen": "2026-12-09" }
+    { "titel": "B&G Foods: Abbruch Verkauf Green Giant Kanada (Form 8-K, Oktober 2026)", "url": "https://www.sec.gov/Archives/edgar/data/1278027/000110465926113896/tm2626946d1_8k.htm", "abgerufen": "2026-12-09" },
+    { "titel": "B&G Foods: Jahresbericht 2025 (Form 10-K, Wettbewerb, Kunden)", "url": "https://www.sec.gov/Archives/edgar/data/1278027/000110465926022961/bgs-20260103x10k.htm", "abgerufen": "2026-12-17" },
+    { "titel": "B&G Foods: Quartalsbericht Form 10-Q zum 03.10.2026", "url": "https://www.sec.gov/Archives/edgar/data/1278027/000110465926125162/bgs-20261003x10q.htm", "abgerufen": "2026-12-17" },
+    { "titel": "B&G Foods: Abgabe der Marken B&M und Joan of Arc (Pressemitteilung, Form 8-K vom 13.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1278027/000110465926115490/tm2627480d1_ex99-1.htm", "abgerufen": "2026-12-17" }
   ]
 }

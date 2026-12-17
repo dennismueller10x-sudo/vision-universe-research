@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "DCTH",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Eine Chemotherapie, die fast nur die *Leber* erreicht.",
   "satz": "Delcath verkauft ein System, das hochdosierte Chemotherapie gezielt durch die Leber leitet, zugelassen gegen Lebermetastasen des Aderhautmelanoms.",
@@ -33,10 +33,32 @@
     "richtig": 1,
     "text": "28 aktive Zentren in den USA behandeln mit HEPZATO KIT."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "health", "titel": "Wer zahlt", "text": "Kliniken und Behandlungszentren bestellen direkt bei Delcath; 33 aktive Zentren Ende September 2026."},
+      {"icon": "flask", "titel": "Wofür", "text": "HEPZATO KIT (Melphalan plus Filtersystem) gegen Lebermetastasen; in Europa CHEMOSAT."},
+      {"icon": "wallet", "titel": "Wie das Geld fließt", "text": "Erlös je Set, bei Kommissionsware erst nach der Behandlung; Zahlung meist in 30 bis 60 Tagen."}
+    ],
+    "beleg": [1, 4, 3]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["lizenz"],
+    "satz": "Für Aderhautmelanom-Patienten ohne das Merkmal HLA-A*02:01 (55 %) ist HEPZATO laut Delcath das einzige zugelassene Mittel; Orphan-Schutz sieben Jahre.",
+    "vergleich": [
+      {"name": "Immunocore (KIMMTRAK)", "text": "Seit Januar 2022 zugelassen, aber nur für Patienten mit HLA-A*02:01, laut Delcath etwa 45 %."},
+      {"name": "IDEAYA (darovasertib)", "text": "Wirkstoff in Studien, laut Bericht noch nicht zugelassen gegen Aderhautmelanom."}
+    ],
+    "beleg": [1]
+  },
+  "zuletzt": [
+    {"datum": "2026-11-09", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 35,1 Mio. $ nach 20,6 Mio. $, Gewinn 7,0 Mio. $ nach 0,8 Mio. $.", "beleg": [3, 4]}
+  ],
   "belege": [
     { "titel": "Delcath Systems: Ergebnisse viertes Quartal und Gesamtjahr 2025 (SEC, Anlage 99.1 zum 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/872912/000162828026012004/dcth-q425erex991.htm", "abgerufen": "2026-12-06" },
     { "titel": "Delcath Systems: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/872912/000162828026012019/dcth-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "Business Wire: Delcath Systems Reports Fourth Quarter and Full Year 2025 Results", "url": "https://www.businesswire.com/news/home/20260226305802/en/Delcath-Systems-Reports-Fourth-Quarter-and-Full-Year-2025-Results", "abgerufen": "2026-12-06" },
-    { "titel": "Delcath Systems: Ergebnisse drittes Quartal 2026 (SEC, Anlage 99.1 zum 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/872912/000162828026071894/dcth-q32026erex991.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Delcath Systems: Ergebnisse drittes Quartal 2026 (SEC, Anlage 99.1 zum 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/872912/000162828026071894/dcth-q32026erex991.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Delcath Systems: Quartalsbericht zum 30.09.2026 (Form 10-Q, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/872912/000162828026071915/dcth-20260930.htm", "abgerufen": "2026-12-17" }
   ]
 }

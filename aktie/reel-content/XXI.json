@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "XXI",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Der Chef sagt selbst: „Eine Bilanz ist kein *Geschäft*.“",
   "satz": "Twenty One Capital hält über 43.000 Bitcoin und sucht nach Geschäften rund um Bitcoin, etwa Mining, Kredite und Energie.",
@@ -33,10 +33,36 @@
     "richtig": 1,
     "text": "1,093 Mrd. $ kamen aus dem gestiegenen Wert der Bitcoin. Operativ stand ein Verlust von 4,8 Mio. $."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Anleger: 365 Mio. $ aus Aktien, 486,5 Mio. $ aus Wandelanleihen. Kunden gibt es bisher nicht." },
+      { "icon": "coin", "titel": "Wofür", "text": "Bitcoin halten: 43.514 Stück, 3,64 Mrd. $ wert (30.09.2026). Eigene Geschäfte erst geplant." },
+      { "icon": "chart", "titel": "Wie das Geld fließt", "text": "Kein Umsatz; das Ergebnis folgt dem Bitcoin-Preis (3. Quartal 2026: Gewinn 1,09 Mrd. $)." }
+    ],
+    "beleg": [4, 5]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Kein eigenes Geschäft, das Kunden bindet: 3,64 von 3,75 Mrd. $ Bilanzsumme sind Bitcoin, das Ergebnis folgt deren Preis.",
+    "worauf": [
+      {"icon": "coin", "titel": "Bitcoin-Preis", "text": "3,64 Mrd. $ der Bilanzsumme von 3,75 Mrd. $ sind Bitcoin (30.09.2026)."},
+      {"icon": "bank", "titel": "Schulden", "text": "Wandelanleihen über 486,5 Mio. $, mit Bitcoin besichert."},
+      {"icon": "gear", "titel": "Eigene Geschäfte", "text": "Laut Quartalsbericht geplant, bisher ohne Umsatz."}
+    ],
+    "beleg": [4, 5]
+  },
+  "zuletzt": [
+    { "datum": "2026-07-20", "art": "chefwechsel", "text": "Jack Mallers ist als CEO zurückgetreten; Raphael Zagury leitet die Firma seit dem 20.07.2026.", "beleg": [6] },
+    { "datum": "2026-11-13", "art": "ergebnis", "text": "3. Quartal 2026: Gewinn 1,09 Mrd. $, fast ganz aus dem Bitcoin-Wert; operativer Verlust 4,8 Mio. $.", "beleg": [5] }
+  ],
   "belege": [
     { "titel": "The Block: Twenty One Capital meldet 1,09 Mrd. $ Gewinn im 3. Quartal 2026", "url": "https://theblock.co/news/business/2026-11-13-tether-backed-twenty-one-capital-reports-1-09-billion-q3-net-income-on-bitcoin-gains-439711", "abgerufen": "2026-12-07" },
     { "titel": "The Block: Twenty One Capital mit 414 Mio. $ Verlust im 2. Quartal 2026", "url": "https://theblock.co/news/business/2026-08-11-twenty-one-capital-414-million-q2-loss-new-ceo-plots-path-bitcoin-treasury-411432", "abgerufen": "2026-12-07" },
     { "titel": "Twenty One Capital: Brief an die Aktionäre von CEO Rapha Zagury", "url": "https://finviz.com/news/422518/twenty-one-capital-issues-shareholder-letter-from-ceo-rapha-zagury", "abgerufen": "2026-12-07" },
-    { "titel": "Twenty One Capital: Aktionärsbrief und Ergebnisse 3. Quartal 2026 (SEC Form 8-K, Anlage)", "url": "https://www.sec.gov/Archives/edgar/data/2070457/000162828026073571/twentyone-q3earningsshareh.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Twenty One Capital: Aktionärsbrief und Ergebnisse 3. Quartal 2026 (SEC Form 8-K, Anlage)", "url": "https://www.sec.gov/Archives/edgar/data/2070457/000162828026073571/twentyone-q3earningsshareh.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Twenty One Capital: Jahresbericht 2025 (Form 10-K, Item 1 Business, Competition)", "url": "https://www.sec.gov/Archives/edgar/data/2070457/000121390026037460/ea0280065-10k_twenty.htm", "abgerufen": "2026-12-17" },
+    { "titel": "Twenty One Capital: Quartalsbericht zum 30.09.2026 (Form 10-Q, Bitcoin-Bestand, Ergebnis)", "url": "https://www.sec.gov/Archives/edgar/data/2070457/000162828026073570/xxi-20260930.htm", "abgerufen": "2026-12-17" },
+    { "titel": "Twenty One Capital: Wechsel an der Konzernspitze (Form 8-K, 21.07.2026)", "url": "https://www.sec.gov/Archives/edgar/data/2070457/000121390026079805/ea0298629-8k_twenty.htm", "abgerufen": "2026-12-17" }
   ]
 }
