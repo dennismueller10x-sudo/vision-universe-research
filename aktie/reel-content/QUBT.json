@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "QUBT",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Bis September 2026 brachten Zinsen *doppelt* so viel ein wie der Umsatz.",
   "satz": "Quantum Computing Inc. baut Quantenrechner und Chips, die mit Licht arbeiten, fertigt in Arizona Spezialchips und kaufte 2026 drei Firmen.",
@@ -36,6 +36,31 @@
   "belege": [
     { "titel": "Quantum Computing Inc.: Jahresbericht 2025 (Form 10-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1758009/000121390026022417/ea0278445-10k_quantum.htm", "abgerufen": "2026-12-06" },
     { "titel": "Quantum Computing Inc.: Quartalsbericht drittes Quartal 2026 (Form 10-Q, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1758009/000162828026072119/qubt-20260930.htm", "abgerufen": "2026-12-09" },
-    { "titel": "SEC EDGAR: Berichte von Quantum Computing Inc.", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001758009&type=10-K", "abgerufen": "2026-12-06" }
+    { "titel": "SEC EDGAR: Berichte von Quantum Computing Inc.", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001758009&type=10-K", "abgerufen": "2026-12-06" },
+    { "titel": "Quantum Computing Inc.: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1, 09.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1758009/000162828026072163/q3-26earningspressreleasex.htm", "abgerufen": "2026-12-17" },
+    { "titel": "Quantum Computing Inc.: Übernahme von NHanced Semiconductors (Form 8-K, Items 1.01 und 2.01, 23.06.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1758009/000121390026070872/ea0295466-8k_quantum.htm", "abgerufen": "2026-12-17" }
+  ],
+  "geschaeft": {
+    "schritte": [
+      { "icon": "factory", "titel": "Wer zahlt", "text": "Firmen und staatliche Stellen, vor allem in Luftfahrt, Rüstung, Industrie und Photonik." },
+      { "icon": "chip", "titel": "Wofür", "text": "Quantenrechner mit Licht, Sensoren, Laser und Detektoren sowie Chip-Fertigung und -Verpackung." },
+      { "icon": "dollar", "titel": "Wie das Geld fließt", "text": "Absatz von Geräten, Bauteilen und Fertigungsleistung: 18,7 Mio. $ Umsatz in neun Monaten 2026." }
+    ],
+    "beleg": [1, 3]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Die Firma ist laut 10-Q noch im Aufbau: Von 18,7 Mio. $ Umsatz in neun Monaten 2026 kamen 17,4 Mio. $ aus drei zugekauften Firmen.",
+    "worauf": [
+      { "icon": "factory", "titel": "Umsatz aus Zukäufen", "text": "LSI, NuCrypt und NHanced brachten 17,4 von 18,7 Mio. $ Umsatz in den ersten neun Monaten 2026." },
+      { "icon": "wallet", "titel": "Geld aus Aktienausgaben", "text": "Barmittel von 174,3 Mio. $ und rund 1,1 Mrd. $ Anlagen am 30.09.2026; operativer Verlust 72,1 Mio. $." },
+      { "icon": "users", "titel": "Viele Wettbewerber", "text": "Laut 10-K über 700 Firmen in der Quantentechnik, darunter IBM, Google, IonQ und Rigetti." }
+    ],
+    "beleg": [1, 0, 3]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-09", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 9,5 Mio. $ nach 384 Tsd. $ im Vorjahresquartal.", "beleg": [3] },
+    { "datum": "2026-06-22", "art": "uebernahme", "text": "NHanced Semiconductors (Chip-Verpackung) übernommen: 68,1 Mio. $ in bar, davon 20,0 Mio. $ im Rückhalt, dazu Aktien für 5,0 Mio. $.", "beleg": [4] }
   ]
 }
