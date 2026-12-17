@@ -61,10 +61,13 @@ test('MC-3 echter Fehler bleibt rot: 404 sofort ohne Wiederholung, dauerhaftes 5
   } finally { s.close(); }
 });
 
-test('MC-4 Grund fuer -o <Datei>: mit -o /dev/null bricht die Wiederholung mit Exit 23 ab', async () => {
+/* MC-4: Grund fuer -o <Datei>. curl 8.5 (Ubuntu 24.04, Playwright-Container der Monitor-Jobs) kann /dev/null beim Wiederholen nicht
+   kuerzen und endet mit Exit 23; neuere curl (ubuntu-26.04-Runner) wiederholen sauber. Der Test haelt beide Faelle fest: entweder
+   Exit 23 oder 200 nach genau einer Wiederholung; mit -o <Datei> (MC-2) ist es in jeder Version 200. */
+test('MC-4 Grund fuer -o <Datei>: -o /dev/null haengt beim Wiederholen von der curl-Version ab (Exit 23 oder 200)', async () => {
   const s = await server((q, r, n) => { r.writeHead(n === 1 ? 503 : 200); r.end('x'); });
   try {
     const r = await curl(['-s', '-o', '/dev/null', '-w', '%{http_code}', s.base + '/c/']);
-    assert.equal(r.status, 23, 'curl ' + r.status + ' ' + r.stdout);
+    assert.ok(r.status === 23 || (r.status === 0 && r.stdout === '200'), 'curl ' + r.status + ' ' + r.stdout);
   } finally { s.close(); }
 });
