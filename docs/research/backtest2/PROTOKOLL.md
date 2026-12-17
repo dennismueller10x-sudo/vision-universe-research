@@ -843,6 +843,17 @@ Regeln (Code: `scripts/research/backtest2/quant-stufen.mjs` 1.1.0, Lauf `merkmal
 - Nicht verwendbar: Aussagen, der Score schlage den Markt oder finde die besten Aktien; die 34,6 % des konzentrierten Depots (§4w, §4x).
 - Belastbarer wird die Aussage mit dem Vorwärtstest ab 12/2026 (§4e, §4x) und der Vorwärtsmessung des Faktor-Monitors.
 
+## 4ab. Stufe 17: Gesamtwert der App in Stufen, breites Universum (17.12.2026, vor dem ersten Lauf festgelegt)
+
+**Forschung, nicht zertifiziert.** Anlass (Owner 17.12.2026): Die Rangliste in der App soll zeigen, was ein hoher Wert früher brachte. Die App veröffentlicht den **Gesamtwert (Durchschnitt)** (`vu-profile-mean-1.0.0`), nicht den gewichteten Score (`compositeAllowed=false`), und die Rangliste zeigt alle bewerteten Aktien, nicht nur die 1.000 größten. Stufe 16 (§4z) maß den gewichteten Score auf den 1.000 größten; ihre Zahlen gehören deshalb nicht über diese Liste.
+
+Festlegung vor dem Lauf:
+
+- **PM:** gleich gewichteter Durchschnitt der sechs Blöcke (Bausteine wie in §4y), ab vier belegten Blöcken, als Perzentil im Universum des Monats. Näherung des App-Werts ohne Branchenvorlagen.
+- **Zwei Universen:** die 1.000 größten wie bisher (PM als weitere Zeile) und **breit** = die 3.600 größten nach Handelsumsatz-Rang, Mindestkurs 5 $ wie bisher. Im breiten Universum nur PM und Q25.
+- Fenster, Stufen (Fünftel), Gleichgewichtung, monatliche Neubildung, Kosten der obersten Stufe, SPY Total Return und Bootstrap wie §4y.
+- **Was in die App darf:** Nur die Zahlen der Zeile, die zur Liste passt (PM, breites Universum), mit Zeitraum, „vor Kosten“ und SPY. Ist die Reihenfolge der Stufen nicht geordnet oder liegt die oberste Stufe nicht über der untersten, wird kein Schaubild gezeigt.
+
 ## 5. Ausführung und Veröffentlichung
 
 - Umsetzung: `scripts/research/backtest2/` (Markt, Signale, Depotführung, Suche, Lauf mit Workern). Workflow `research.yml`, Teil
