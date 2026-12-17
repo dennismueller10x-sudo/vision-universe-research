@@ -470,3 +470,63 @@ html[data-theme=light] .qd .qv-stock,html[data-theme=light] body.qd .qv-stock{--
  .qd .qv-stock .qk-story-w{font-size:24px}
 }
 .qd .qv-stock .qx-section.qx-limits.qv-limits{margin-top:20px;padding-top:8px}
+
+/* Quant-Rangliste (#/aktien/rangliste, quant/app/page-ranking.js): Bausteine der Aktienseite, eigene Teile mit kr-. */
+.qd .kr{max-width:1120px;margin:0 auto}
+.qd .kr,.qd .kr~*{overflow-anchor:none}
+.qd .kr .kr-h1{margin:10px 0 0;font-size:clamp(38px,9vw,60px);line-height:1;font-weight:900;letter-spacing:-.04em}
+.qd .kr .kr-lead{margin:8px 0 0;font-size:15px;font-weight:700;line-height:1.35;color:var(--vu-mute,#6e6e6e)}
+.qd .kr .qk-rail{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin-right:-16px;padding-right:16px;scroll-snap-type:x proximity}
+.qd .kr .qk-rail::-webkit-scrollbar{display:none}
+.qd .kr .kr-card{flex:none;width:232px;max-width:78vw;display:flex;flex-direction:column;gap:12px;background:var(--qk-tile);border-radius:22px;padding:14px;color:var(--vu-ink,#000);text-decoration:none;scroll-snap-align:start}
+.qd .kr .kr-card.is-lime{background:var(--qk-lime);color:#101318}
+.qd .kr .kr-card.is-lime .vu-ltag,.qd .kr .kr-card.is-lime small{color:#101318}
+.qd .kr .kr-card-h{display:flex;justify-content:space-between;align-items:center}
+.qd .kr .kr-card-s{font-size:44px;font-weight:900;letter-spacing:-.05em;line-height:.9}
+.qd .kr .kr-card-id{display:flex;gap:10px;align-items:center;min-width:0}
+.qd .kr .kr-card-id>span:last-child{min-width:0}
+.qd .kr .kr-card-id b{display:block;font-size:22px;font-weight:900;letter-spacing:-.03em;line-height:1.05}
+.qd .kr .kr-card-id small{display:block;font-size:12px;font-weight:700;color:var(--vu-mute,#6e6e6e);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qd .kr .kr-card-p{font-size:12.5px;font-weight:800;line-height:1.4}
+.qd .kr .kr-top,.qd .kr .kr-proof,.qd .kr .kr-all{margin:0;padding:0}
+.qd .kr .kr-sh-q{align-items:center}
+.qd .kr .kr-sh-q .vu-q{flex:none}
+.qd .kr .kr-chart{padding:16px 14px 12px}
+.qd .kr .kr-big{margin:0;font-size:clamp(26px,7.6vw,34px);font-weight:900;letter-spacing:-.04em;line-height:1.04}
+.qd .kr .kr-big em{font-style:normal;color:var(--qk-lime-t)}
+.qd .kr .kr-sub{margin:4px 0 18px;font-size:12.5px;font-weight:700;color:var(--vu-mute,#6e6e6e)}
+.qd .kr .kr-cols{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;align-items:end;height:236px}
+.qd .kr .kr-col{min-width:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.qd .kr .kr-col>b{margin-bottom:5px;font-size:14px;font-weight:900;letter-spacing:-.02em;white-space:nowrap}
+.qd .kr .kr-col>i{position:relative;z-index:1;display:block;width:100%;border-radius:12px 12px 4px 4px;background:var(--qk-dk);font-style:normal;text-align:center}
+.qd .kr .kr-col>i>b{display:block;padding-top:9px;font-size:14px;font-weight:900;letter-spacing:-.02em;white-space:nowrap}
+.qd .kr .kr-col.is-hi>i{background:var(--qk-lime)}
+.qd .kr .kr-col.is-hi>b{font-size:19px;color:var(--qk-lime-t)}
+.qd .kr .kr-spx{position:absolute;z-index:2;left:0;right:0;border-top:2px dashed var(--vu-ink,#000);opacity:.75;pointer-events:none}
+.qd .kr .kr-spx span{position:absolute;right:0;bottom:6px;font-size:11px;font-weight:900;white-space:nowrap;background:var(--vu-ink,#000);color:var(--vu-inv,#fff);border-radius:99px;padding:2px 8px}
+.qd .kr .kr-x{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:8px;text-align:center;font-size:11px;font-weight:800;color:var(--vu-mute,#6e6e6e)}
+.qd .kr .kr-xl{margin:6px 0 0;text-align:center;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--vu-mute,#6e6e6e)}
+.qd .kr .kr-note{margin:10px 0 0;font-size:11.5px;font-weight:700;color:var(--vu-mute,#6e6e6e);text-align:center}
+.qd .kr .kr-about{margin-top:10px}
+.qd .kr .kr-find{display:flex;align-items:center;gap:10px;height:48px;margin:0 0 10px;padding:0 16px;border-radius:99px;background:var(--qk-tile);color:var(--vu-mute,#6e6e6e)}
+.qd .kr .kr-find-i{flex:1;min-width:0;height:46px;border:0;outline:0;background:transparent;color:var(--vu-ink,#000);font:700 16px/1 var(--vu-font,inherit)}
+.qd .kr .kr-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 10px 0;padding-right:16px}
+.qd .kr .kr-chips::-webkit-scrollbar{display:none}
+.qd .kr .kr-chip{flex:none;min-height:40px;border:0;border-radius:99px;padding:9px 15px;background:var(--qk-tile);color:var(--vu-ink,#000);font:800 13.5px/1 var(--vu-font,inherit);cursor:pointer}
+.qd .kr .kr-chip[aria-pressed=true]{background:var(--vu-ink,#000);color:var(--vu-inv,#fff)}
+.qd .kr .kr-sort{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:12.5px;font-weight:700;color:var(--vu-mute,#6e6e6e)}
+.qd .kr .kr-sort-s{min-height:40px;max-width:60vw}
+.qd .qv-stock.kr .qk-chap.kr-row>summary{grid-template-columns:30px 42px minmax(0,1fr) 46px;gap:10px;min-height:60px}
+.qd .kr .kr-row .vu-logo-tile{width:42px;height:42px}
+.qd .kr .kr-n{text-align:center;font-size:12.5px;font-weight:900;color:var(--vu-mute,#6e6e6e)}
+.qd .kr .kr-row .qk-chap-t span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qd .kr .kr-s{display:grid;place-items:center;height:34px;border-radius:12px;background:var(--qk-dk);color:var(--vu-ink,#000);font-size:15px;font-weight:900}
+.qd .kr .kr-s.is-hi{background:var(--qk-lime);color:#101318}
+.qd .kr .kr-open{padding:2px 0 14px}
+.qd .kr .kr-open .qk-pbars{width:100%}
+.qd .qv-stock.kr a.kr-go{display:flex;align-items:center;justify-content:center;min-height:46px;margin-top:14px;border-radius:99px;background:var(--qk-lime);color:#101318;font-size:14.5px;font-weight:900;text-decoration:none}
+.qd .kr .kr-end{margin:0;padding:16px 0 6px;text-align:center;font-size:12.5px;font-weight:800;color:var(--vu-mute,#6e6e6e)}
+.qd .kr .qx-actions{justify-content:center}
+.qd .kr .kr-legal{margin-top:16px}
+.qd .kr .kr-method{margin-top:12px}
+@media(min-width:900px){.qd .kr .kr-top .qk-rail{margin-right:0;padding-right:0}.qd .kr .kr-card{flex:1 1 0;width:auto;max-width:none}.qd .kr .kr-cols{height:270px}.qd .kr .kr-chips{flex-wrap:wrap;margin-right:0;padding-right:0}}
