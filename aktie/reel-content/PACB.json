@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "PACB",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Liest Erbgut in *langen* Stücken statt in kurzen Schnipseln.",
   "satz": "US-Hersteller von Geräten und Verbrauchsmaterial, mit denen Labore Erbgut in langen, sehr genauen Abschnitten auslesen.",
@@ -41,11 +41,36 @@
     "richtig": 1,
     "text": "Verbrauchsmaterial brachte 81,9 von 160,0 Mio. $, also rund 51 %."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Forschungsinstitute, Genomzentren, Testlabore, Kliniken und Pharmafirmen, die Erbgut untersuchen."},
+      {"icon": "flask", "titel": "Wofür", "text": "Sequenzierer (Revio, Vega) sowie Chips und Reagenzien, die lange, genaue DNA-Abschnitte lesen."},
+      {"icon": "loop", "titel": "Wie das Geld fließt", "text": "Gerät einmalig, Verbrauchsmaterial bei jedem Lauf (51 % von 2025), Wartung über die Vertragszeit."}
+    ],
+    "beleg": [0, 2]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "PacBios Chips sind eigens für die eigenen Geräte gebaut, 450 US-Patente stützen das. Doch 2025 blieben nur 29 % des Umsatzes als Bruttogewinn.",
+    "vergleich": [
+      {"name": "Oxford Nanopore", "text": "Im Jahresbericht 2025 als Wettbewerber im Sequenzierungsmarkt genannt."},
+      {"name": "Illumina", "text": "Im Jahresbericht 2025 als Wettbewerber genannt; erwarb im Januar 2026 PacBios Technik für kurze Lesungen."}
+    ],
+    "begruendung": "Der Bericht warnt vor Preisdruck durch Wettbewerber; Bruttogewinn 2025: 45,8 von 160,0 Mio. $ Umsatz (2024: 37,3 von 154,0), operativer Verlust 553,9 Mio. $. Patente: 450 US-Patente, Laufzeiten 2026 bis 2042.",
+    "beleg": [0, 1]
+  },
+  "zuletzt": [
+    {"datum": "2026-11-04", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 40,6 Mio. $ (Vorjahr 38,4), Verbrauchsmaterial 20,8 Mio. $ (21,3), Geräte 13,2 Mio. $ (11,3).", "beleg": [2]},
+    {"datum": "2026-11-03", "art": "chefwechsel", "text": "Finanzchef Jim Gibson tritt zurück; Konzernchef Mark Van Oene führt die Finanzen vorläufig, die Suche nach einem Nachfolger läuft.", "beleg": [3]},
+    {"datum": "2026-07-30", "art": "sonstiges", "text": "Umbauplan: rund 40 Stellen (etwa 8 % der Belegschaft) entfallen, die Kosten sollen bis Ende 2027 um 30 bis 40 Mio. $ im Jahr sinken.", "beleg": [5]}
+  ],
   "belege": [
     { "titel": "SEC: Pacific Biosciences, Jahresbericht 2025 (Form 10-K, Umsatz nach Art und Region)", "url": "https://www.sec.gov/Archives/edgar/data/1299130/000129913026000034/pacb-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "SEC: Pacific Biosciences, Quartalsbericht zum 30.09.2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/1299130/000129913026000138/pacb-20260930.htm", "abgerufen": "2026-12-06" },
     { "titel": "Pacific Biosciences: Ergebnisse drittes Quartal 2026 (8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1299130/000129913026000133/earnings8-kxex991xq3x26.htm", "abgerufen": "2026-12-09" },
     { "titel": "Pacific Biosciences: Wechsel im Finanzvorstand (8-K Item 5.02, 04.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1299130/000129913026000133/pacb-20261103.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Pacific Biosciences: Aktienprogramm bis 100 Mio. $ (8-K, 10.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1299130/000110465926125166/tm2629325d1_8k.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Pacific Biosciences: Aktienprogramm bis 100 Mio. $ (8-K, 10.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1299130/000110465926125166/tm2629325d1_8k.htm", "abgerufen": "2026-12-09" },
+    {"titel": "Pacific Biosciences: Umbauplan mit Stellenabbau (8-K Item 2.05, 30.07.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1299130/000129913026000117/pacb-20260730.htm", "abgerufen": "2026-12-17"}
   ]
 }

@@ -1,10 +1,10 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "IPI",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Der *einzige* Kali-Hersteller der USA.",
-  "satz": "Fördert Kali und den Spezialdünger Trio in New Mexico und Utah und verkauft nebenbei Wasser und Sole an Ölbohrfirmen.",
+  "satz": "Fördert Kali und den Spezialdünger Trio in New Mexico und Utah; das Wasser- und Ölfeldgeschäft gab sie im April 2026 ab.",
   "karte": "Dünger-Bergbau mit Wasserrechten",
   "bausteine": [
     { "icon": "leaf", "name": "Kali" },
@@ -40,7 +40,7 @@
   "staerken": [
     { "icon": "pin", "titel": "Nah an den Kunden", "kurz": "Kürzere Wege als die Konkurrenz.", "text": "Als einziger US-Produzent liefert Intrepid mit Frachtvorteil in die Mitte und den Westen der USA, während Wettbewerber aus Kanada und Übersee weiter transportieren." },
     { "icon": "bolt", "titel": "Sonne statt Maschinen", "kurz": "Kali-Gewinnung per Verdunstung.", "text": "Alle Kali-Minen arbeiten mit Solar-Verdunstung. Das braucht laut Bericht weniger Personal, Energie und Geräte als klassischer Untertagebau." },
-    { "icon": "drop", "titel": "Wasserrechte", "kurz": "Wertvoll im trockenen New Mexico.", "text": "Die Firma hält Wasserrechte in New Mexico und verkauft Wasser an die Ölindustrie im Permian-Becken. In Utah wird zudem Lithium aus Sole geprüft." }
+    { "icon": "wallet", "titel": "Polster in der Kasse", "kurz": "161,4 Mio. $ netto Ende September 2026.", "text": "Intrepid South mit Wasserrechten und Ölfeld-Geschäft ging am 1. April 2026 für 68,9 Mio. $ ab. Kasse und kurzfristige Anlagen lagen Ende September netto bei 161,4 Mio. $." }
   ],
   "risiken": [
     { "icon": "globe", "titel": "Kali aus Belarus zurück", "kurz": "US-Sanktionen im Dez. 2025 aufgehoben.", "text": "Belarus lieferte früher rund 7 % des US-Bedarfs. Mehr Importe können auf die US-Kalipreise drücken; die Folgen sind laut Firma noch unklar." },
@@ -55,6 +55,62 @@
   },
   "belege": [
     { "titel": "Intrepid Potash: Jahresbericht 2025 (Form 10-K, Sparten und Umsatz nach Produkten)", "url": "https://www.sec.gov/Archives/edgar/data/1421461/000142146126000008/ipi-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Intrepid Potash: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1421461/000142146126000005/ex991q42025.htm", "abgerufen": "2026-12-06" }
+    { "titel": "Intrepid Potash: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1421461/000142146126000005/ex991q42025.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Intrepid Potash: Quartalsbericht bis 30.09.2026 (Form 10-Q, Verkauf von Intrepid South, Preise je Tonne)", "url": "https://www.sec.gov/Archives/edgar/data/1421461/000142146126000028/ipi-20260930.htm", "abgerufen": "2026-12-17" },
+    { "titel": "Intrepid Potash: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99, 03.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1421461/000142146126000026/ex991q32026pressrelease.htm", "abgerufen": "2026-12-17" }
+  ],
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "users",
+        "titel": "Wer zahlt",
+        "text": "Händler, Genossenschaften und Landhandel für Landwirte, dazu Tierfutter- und Industriekunden."
+      },
+      {
+        "icon": "leaf",
+        "titel": "Wofür",
+        "text": "Kali und der Spezialdünger Trio, gewonnen per Sonnenverdunstung und in einer Untertagemine."
+      },
+      {
+        "icon": "truck",
+        "titel": "Wie das Geld fließt",
+        "text": "Je Tonne bei Lieferung, meist kurzfristig: im 3. Quartal 2026 im Schnitt 394 $ (Kali), 408 $ (Trio)."
+      }
+    ],
+    "beleg": [
+      0,
+      2
+    ]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [
+      "kosten"
+    ],
+    "satz": "Als einziger US-Kaliproduzent liefert Intrepid kürzer als die Konkurrenz aus Kanada. Es ist ein Rohstoffmarkt: Lieferpreis und pünktliche Lieferung entscheiden.",
+    "vergleich": [
+      {
+        "name": "Kanadische Kali-Hersteller",
+        "text": "Größer; zahlen laut Jahresbericht mehr Steuern und Abgaben und liefern weiter bis zu den Kunden."
+      },
+      {
+        "name": "Zweiter Langbeinit-Anbieter",
+        "text": "Laut Jahresbericht der einzige andere Anbieter des Rohstoffs von Trio."
+      }
+    ],
+    "beleg": [
+      0,
+      2
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-11-03",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Umsatz 51,0 Mio. $, Gewinn aus fortgeführtem Geschäft 1,7 Mio. $, Trio-Bruttomarge plus 33 %.",
+      "beleg": [
+        3
+      ]
+    }
   ]
 }

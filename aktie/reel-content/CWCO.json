@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "CWCO",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Diese Firma macht auf den Cayman Islands *Meerwasser* trinkbar.",
   "satz": "Consolidated Water entsalzt Meerwasser für die Cayman Islands und die Bahamas, baut und betreibt Wasseranlagen in den USA und fertigt Technik dafür.",
@@ -28,12 +28,12 @@
     "text": "Rund 22 % des Konzernumsatzes 2025 stammten von der staatlichen Wasserbehörde der Bahamas (WSC)."
   },
   "staerken": [
-    { "icon": "lock", "titel": "Exklusive Lizenz", "kurz": "Alleinversorger in Teilen Caymans.", "text": "Cayman Water darf seit 1990 als einziger Anbieter Seven Mile Beach und West Bay, zwei der drei bevölkerungsreichsten Gebiete Grand Caymans, mit Wasser versorgen." },
+    { "icon": "lock", "titel": "Exklusive Lizenz", "kurz": "Alleinversorger in Teilen Caymans.", "text": "Cayman Water darf als einziger Anbieter Seven Mile Beach und West Bay, zwei der drei bevölkerungsreichsten Gebiete Grand Caymans, mit Wasser versorgen. Neue Lizenz seit 8/2026, 25 Jahre." },
     { "icon": "cal", "titel": "Lange Lieferverträge", "kurz": "Mindestmengen bis 2032/2033.", "text": "Die Verträge mit dem Versorger der Bahamas für die Anlagen Blue Hills und Windsor laufen bis 2032 und 2033 und schreiben Mindestabnahmen vor." },
     { "icon": "factory", "titel": "Neuer Bauauftrag in Kalifornien", "kurz": "Festpreis von rund 39,8 Mio. $.", "text": "Die US-Tochter PERC baut für die Stadt Pismo Beach eine Anlage zur Wasseraufbereitung. Fertigstellung ist bis September 2028 vorgesehen." }
   ],
   "risiken": [
-    { "icon": "scale", "titel": "Lizenz wird neu verhandelt", "kurz": "Regulierer will neue Bedingungen.", "text": "Die Aufsicht OfReg will die Bedingungen der Endkunden-Lizenz so ändern, dass der Gewinn daraus deutlich sinken oder wegfallen könnte; die Verhandlungen laufen." },
+    { "icon": "scale", "titel": "Preise legt die Aufsicht fest", "kurz": "Neue Lizenz seit August 2026.", "text": "Seit 01.08.2026 gilt eine neue 25-Jahres-Lizenz von OfReg: Sie legt die Wasserpreise fest, Anpassungen gibt es nur jährlich nach Formel und mit Prüfung durch OfReg." },
     { "icon": "clock", "titel": "Späte Zahlungen", "kurz": "Bahamas zahlen oft verspätet.", "text": "Ende 2025 schuldete die Wasserbehörde der Bahamas 20,7 Mio. $, davon rund 71 % überfällig." },
     { "icon": "users", "titel": "Auftrag endet", "kurz": "Großer Betriebsvertrag lief aus.", "text": "Ein wichtiger Kunde der US-Tochter PERC verlängerte seinen Betriebsvertrag über März 2026 hinaus nicht." }
   ],
@@ -43,10 +43,35 @@
     "richtig": 1,
     "text": "Dienstleistungen brachten 46,3 Mio. $ (35 %). Den meisten Gewinn lieferte aber das Endkunden-Wasser auf Cayman."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Haushalte und Firmen auf Grand Cayman, Wasserbehörden auf Cayman und den Bahamas, US-Städte." },
+      { "icon": "drop", "titel": "Wofür", "text": "Trinkwasser aus Meerwasser, dazu Bau, Betrieb und Ausrüstung von Wasseranlagen." },
+      { "icon": "cal", "titel": "Wie das Geld fließt", "text": "Monatlich nach Zählerstand, bei Großabnehmern nach Mindestmengen, bei Bauprojekten je Auftrag." }
+    ],
+    "beleg": [0, 3]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["lizenz"],
+    "satz": "In Seven Mile Beach und West Bay darf nur Cayman Water Leitungswasser liefern, 25 Jahre ab 08/2026. Das brachte 2025 15,3 Mio. $ operativen Gewinn.",
+    "vergleich": [
+      { "name": "Veolia", "text": "Bietet laut Bericht um Großverträge der Wasserbehörden auf Cayman, den Bahamas und den Jungferninseln." },
+      { "name": "IDE Technologies", "text": "Bewarb sich laut Bericht um Verträge mit der Cayman-Wasserbehörde und der Regierung der Bahamas." }
+    ],
+    "beleg": [0, 4, 1]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-09", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 30,9 Mio. $ (Vorjahr 35,1 Mio. $), Gewinn 2,4 Mio. $ aus fortgeführtem Geschäft (Vorjahr 5,6 Mio. $).", "beleg": [5] },
+    { "datum": "2026-10-08", "art": "sonstiges", "text": "Die US-Tochter PERC übernimmt für Pismo Beach (Kalifornien) den Bau einer Anlage zur Wasseraufbereitung, Festpreis rund 39,8 Mio. $.", "beleg": [2] },
+    { "datum": "2026-06-18", "art": "sonstiges", "text": "Die Aufsicht OfReg erteilt Cayman Water eine neue Lizenz: 25 Jahre ab 1. August 2026, mit festgelegten Tarifen.", "beleg": [4] }
+  ],
   "belege": [
     { "titel": "Consolidated Water: Jahresbericht 2025 (Form 10-K, Sparten und Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/928340/000110465926028587/cwco-20251231x10k.htm", "abgerufen": "2026-12-06" },
     { "titel": "Consolidated Water: Ergebnis Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/928340/000110465926029130/cwco-20260316xex99d1.htm", "abgerufen": "2026-12-06" },
     { "titel": "Consolidated Water: Form 8-K vom 15.10.2026 (Bauauftrag Central Coast Blue, Pismo Beach)", "url": "https://www.sec.gov/Archives/edgar/data/928340/000110465926116231/cwco-20261008x8k.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Consolidated Water: Quartalsbericht bis 30.09.2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/928340/000110465926124560/cwco-20260930x10q.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Consolidated Water: Quartalsbericht bis 30.09.2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/928340/000110465926124560/cwco-20260930x10q.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Consolidated Water: Form 8-K vom 24.06.2026 (neue Lizenz für Cayman Water, Item 1.01)", "url": "https://www.sec.gov/Archives/edgar/data/928340/000110465926077347/cwco-20260618x8k.htm", "abgerufen": "2026-12-17" },
+    { "titel": "Consolidated Water: Ergebnisse drittes Quartal 2026 (Pressemitteilung, Exhibit 99.1, 09.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/928340/000110465926124594/cwco-ex99d1.htm", "abgerufen": "2026-12-17" }
   ]
 }

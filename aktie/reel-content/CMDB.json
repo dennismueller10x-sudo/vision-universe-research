@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "CMDB",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "hook": "Eine Reederei, die mehr Schiffe *mietet* als besitzt.",
   "satz": "Eine Reederei aus Monaco mit Massengutfrachtern für Schüttgut wie Erz und Getreide; 2025 vom Containerschiff-Konzern Costamare abgespalten.",
   "karte": "Massengut-Reederei aus Monaco",
@@ -32,10 +32,35 @@
     "richtig": 1,
     "text": "45 % der Kundschaft lud in Australien und Neuseeland, nur 2 % in Europa."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "globe", "titel": "Wer zahlt", "text": "Agrar-, Bergbau- und Rohstofffirmen sowie Reedereien; 45 % laden in Australien/Neuseeland." },
+      { "icon": "box", "titel": "Wofür", "text": "Transport von Schüttgut wie Erz und Getreide: 29 eigene Frachter, dazu 32 angemietete (10.11.2026)." },
+      { "icon": "cal", "titel": "Wie das Geld fließt", "text": "Tagesmiete oder Fracht je Tonne; 12 der Charter folgen einem Marktindex, die übrigen sind fest." }
+    ],
+    "beleg": [2, 3]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Laut Jahresbericht läuft der Wettbewerb über Rate, Kundenbeziehung und Schiffsdaten; fast 3.000 Eignergruppen besitzen im Schnitt rund fünf Schiffe.",
+    "worauf": [
+      { "icon": "chart", "titel": "Frachtraten", "text": "12 eigene Schiffe fahren auf indexgebundenen Chartern, 5 auf kurzen Reisen (Stand 10.11.2026)." },
+      { "icon": "key", "titel": "Gemietete Schiffe", "text": "2025 gingen 325,5 von 597,2 Mio. $ Umsatz als Charter-Miete an die Eigner angemieteter Schiffe." },
+      { "icon": "bank", "titel": "Schulden", "text": "Zugesagte Kredite über 133 Mio. $ sollen alle Schulden ablösen; Laufzeiten dann bis 2031/32 (noch nicht final)." }
+    ],
+    "beleg": [2, 3]
+  },
+  "zuletzt": [
+    { "datum": "2026-08-03", "art": "verkauf", "text": "Die Übergabe des alten Handelsbuchs an Cargill ist abgeschlossen; die Plattform CBI setzt auf Kamsarmax-Schiffe.", "beleg": [4] },
+    { "datum": "2026-11-12", "art": "ergebnis", "text": "Drittes Quartal 2026: Gewinn 16,6 Mio. $; Zusagen für neue Kredite über 133 Mio. $ sollen alle bisherigen ablösen.", "beleg": [3] }
+  ],
   "belege": [
     { "titel": "Costamare Bulkers: Ergebnisse drittes Quartal und neun Monate bis 30.09.2026 (Pressemitteilung)", "url": "https://finviz.com/news/421391/costamare-bulkers-holdings-limited-reports-results-for-the-third-quarter-and-nine-month-period-ended-september-30-2026", "abgerufen": "2026-12-09" },
     { "titel": "Baird Maritime: Costamare Bulkers net income more than doubles in Q3", "url": "https://www.bairdmaritime.com/shipping/dry-cargo/bulkers/costamare-bulkers-quarterly-profit-doubles", "abgerufen": "2026-12-09" },
-    { "titel": "Costamare Bulkers: Jahresbericht 2025 (Form 20-F, Flotte, Ergebnis und Risikofaktoren)", "url": "https://www.sec.gov/Archives/edgar/data/2033535/000114036126011994/ef20066084_20f.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Costamare Bulkers: Jahresbericht 2025 (Form 20-F, Flotte, Ergebnis und Risikofaktoren)", "url": "https://www.sec.gov/Archives/edgar/data/2033535/000114036126011994/ef20066084_20f.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Costamare Bulkers: Ergebnisse drittes Quartal und neun Monate 2026 (Form 6-K, Anlage 99.1, 12.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/2033535/000117184326007345/exh_991.htm", "abgerufen": "2026-12-17" },
+    { "titel": "Costamare Bulkers: Ergebnisse zweites Quartal 2026 (Form 6-K, Anlage 99.1, 03.08.2026)", "url": "https://www.sec.gov/Archives/edgar/data/2033535/000117184326005131/exh_991.htm", "abgerufen": "2026-12-17" }
   ],
   "datenstand": "2026-09-30"
 }
