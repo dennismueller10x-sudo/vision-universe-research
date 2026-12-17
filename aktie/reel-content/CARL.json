@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "CARL",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Wirbelsäulen-Implantate, die für *jeden Patienten* einzeln gedruckt werden.",
   "satz": "Ein Medizintechnik-Unternehmen, das Wirbelsäulen-Operationen am Computer plant und dazu passgenaue Titan-Implantate für jeden Patienten liefert.",
@@ -33,9 +33,31 @@
     "richtig": 1,
     "text": "Die Implantate sind aus medizinischem Titan, haben eine Gitterstruktur und werden im 3D-Druck gefertigt."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "health", "titel": "Wer zahlt", "text": "Kliniken bestellen; Versicherer zahlen, 2025 etwa 57 % über Medicare und Medicare Advantage."},
+      {"icon": "box", "titel": "Wofür", "text": "Ein am Computer geplanter OP-Plan samt 3D-gedrucktem Titan-Implantat für genau diesen Patienten."},
+      {"icon": "wallet", "titel": "Wie das Geld fließt", "text": "Umsatz entsteht je Operation, in der ein Implantat verwendet wird, zum vereinbarten Festpreis."}
+    ],
+    "beleg": [0]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Jedes Implantat wird nach dem Scan des Patienten einzeln geplant und gedruckt; 45 erteilte Patente decken Implantat und Planung ab. Verlust 2025: 29,6 Mio. $.",
+    "vergleich": [
+      {"name": "Medtronic, J&J, Globus", "text": "Laut 10-K Standardimplantate großer Firmen, mit mehr Marktanteil und Mitteln als Carlsmed."}
+    ],
+    "beleg": [0]
+  },
+  "zuletzt": [
+    {"datum": "2026-09-24", "art": "chefwechsel", "text": "Richard Heppenstall wird ab 28.09.2026 Finanzchef; Leo Greenstein schied am 25.09.2026 aus.", "beleg": [3]},
+    {"datum": "2026-11-10", "art": "ergebnis", "text": "Umsatz im dritten Quartal 2026: 21,6 Mio. $, plus 65 %; die Firma hebt ihre Jahresprognose an.", "beleg": [2]}
+  ],
   "belege": [
     { "titel": "Carlsmed: Form 10-K für 2025 (Geschäft, Chirurgen, Erstattung, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1794546/000119312526071551/carl-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "Carlsmed Reports Fourth Quarter and Full Year 2025 Financial Results", "url": "https://www.biospace.com/press-releases/carlsmed-reports-fourth-quarter-and-full-year-2025-financial-results", "abgerufen": "2026-12-06" },
-    { "titel": "Carlsmed: Ergebnisse drittes Quartal 2026 (8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1794546/000179454626000025/carl-ex99_1.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Carlsmed: Ergebnisse drittes Quartal 2026 (8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1794546/000179454626000025/carl-ex99_1.htm", "abgerufen": "2026-12-09" },
+    {"titel": "Carlsmed: Form 8-K zum Finanzchef-Wechsel (Item 5.02, September 2026)", "url": "https://www.sec.gov/Archives/edgar/data/1794546/000179454626000020/carl-20260924.htm", "abgerufen": "2026-12-17"}
   ]
 }

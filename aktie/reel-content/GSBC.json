@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "GSBC",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Eine Sparkasse von 1923, die heute vor allem *Gewerbeimmobilien* finanziert.",
   "satz": "Great Southern ist eine Regionalbank aus Springfield, Missouri, mit 88 Filialen in sechs Bundesstaaten und Kreditbüros in sieben Großstädten.",
@@ -27,7 +27,7 @@
     "text": "1,97 von 4,48 Mrd. $ Einlagen kamen Ende 2025 aus dem Raum Springfield: rund 44 %."
   },
   "staerken": [
-    { "icon": "users", "titel": "Breite Kundenbasis", "kurz": "Rund 192.900 Kunden.", "text": "Die Bank betreut rund 192.900 Kunden in Missouri, Iowa, Kansas, Minnesota, Arkansas und Nebraska über 88 Filialen." },
+    { "icon": "users", "titel": "Kunden in sechs Staaten", "kurz": "Rund 192.900 Kunden.", "text": "Die Bank betreut rund 192.900 Kunden in Missouri, Iowa, Kansas, Minnesota, Arkansas und Nebraska über 88 Filialen." },
     { "icon": "globe", "titel": "Kreditbüros in Großstädten", "kurz": "Von Phoenix bis Atlanta.", "text": "Büros in Atlanta, Charlotte, Chicago, Dallas, Denver, Omaha und Phoenix bringen einen großen Teil der gewerblichen Kredite ein." },
     { "icon": "wallet", "titel": "Gewinn im Quartal", "kurz": "14,0 Mio. $ im dritten Quartal 2026.", "text": "Der Nettogewinn lag im dritten Quartal 2026 bei 14,0 Mio. $, der Zinsüberschuss bei 50,3 Mio. $. Im Gesamtjahr 2025 waren es 71,0 Mio. $ Gewinn." }
   ],
@@ -42,10 +42,31 @@
     "richtig": 1,
     "text": "88 Filialen in sechs Staaten, dazu Kreditbüros in sieben Großstädten."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Privatkunden und Firmen in sechs Bundesstaaten; Kredite auch über Büros in Großstädten."},
+      {"icon": "bank", "titel": "Wofür", "text": "Girokonten, Einlagen und Kredite; 78,3 % der Kredite sind Gewerbe-, Bau- und Mehrfamilienkredite."},
+      {"icon": "wallet", "titel": "Wie das Geld fließt", "text": "Vor allem Zinsen; Gebühren und andere Erträge brachten 2025 29,1 Mio. $ dazu."}
+    ],
+    "beleg": [0, 4]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "In Springfield, Missouri, ihrer Heimatstadt, hält die Bank 13,4 % der Einlagen (Rang 1); im Bundesstaat sind es nur 1,3 % (Rang 10).",
+    "vergleich": [
+      {"name": "UMB, U.S. Bank, BofA", "text": "Laut 10-K die drei größten Banken in Missouri, zusammen 30,2 % der Einlagen (Juni 2025)."}
+    ],
+    "beleg": [0]
+  },
+  "zuletzt": [
+    {"datum": "2026-10-22", "art": "ergebnis", "text": "Great Southern meldet 14,0 Mio. $ Gewinn im dritten Quartal 2026 nach 17,8 Mio. $ im Vorjahresquartal.", "beleg": [2]}
+  ],
   "belege": [
     { "titel": "Great Southern Bancorp: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/854560/000110465926024659/gsbc-20251231x10k.htm", "abgerufen": "2026-12-06" },
     { "titel": "Great Southern Bancorp: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/854560/000117184326000379/exh_991.htm", "abgerufen": "2026-12-06" },
     { "titel": "Great Southern Bancorp: Ergebnisse drittes Quartal 2026 (Pressemitteilung, SEC 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/854560/000117184326006766/exh_991.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Great Southern Bancorp: Tod des Verwaltungsratsvorsitzenden (SEC 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/854560/000117184326007917/f8k_120426.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Great Southern Bancorp: Tod des Verwaltungsratsvorsitzenden (SEC 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/854560/000117184326007917/f8k_120426.htm", "abgerufen": "2026-12-09" },
+    {"titel": "Great Southern Bancorp: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/854560/000110465926123818/gsbc-20260930x10q.htm", "abgerufen": "2026-12-17"}
   ]
 }
