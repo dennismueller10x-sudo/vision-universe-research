@@ -1,0 +1,123 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "FNB",
+  "stand": "2026-12-13",
+  "datenstand": "2026-09-30",
+  "hook": "Eine Regionalbank aus Pittsburgh mit über *50 Milliarden* Dollar Bilanz.",
+  "satz": "Eine US-Regionalbank mit mehr als 355 Filialen in sieben Bundesstaaten und Washington D.C., die Kredite vergibt und Einlagen verwaltet.",
+  "karte": "Regionalbank im Osten der USA",
+  "bausteine": [
+    { "icon": "bank", "name": "Kredite" },
+    { "icon": "wallet", "name": "Einlagen" },
+    { "icon": "chart", "name": "Vermögen" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsüberschuss", "icon": "pct", "anteil": 79, "text": "Zinsen aus Krediten minus Zinsen für Einlagen: 1.395,8 Mio. $." },
+      { "name": "Kontogebühren", "icon": "card", "anteil": 5, "text": "Gebühren für Konten und Zahlungsverkehr: 92,5 Mio. $." },
+      { "name": "Vermögensverwaltung", "icon": "chart", "anteil": 5, "text": "Treuhand-Dienste und Wertpapier-Provisionen: 83,5 Mio. $." },
+      { "name": "Weitere Erträge", "icon": "dots", "anteil": 11, "text": "Unter anderem Hypotheken, Kapitalmarkt- und Versicherungsgeschäft." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Erträge 2025 kamen aus dem Zinsgeschäft?",
+    "antwort": 79,
+    "einheit": "%",
+    "text": "1.395,8 von 1.765,0 Mio. $ Erträgen waren Zinsüberschuss. Gebühren brachten 369,3 Mio. $."
+  },
+  "staerken": [
+    { "icon": "building", "titel": "Breites Filialnetz", "kurz": "Mehr als 355 Filialen.", "text": "Die Bank ist in Pennsylvania, Ohio, Maryland, West Virginia, North und South Carolina, Virginia und Washington D.C. vertreten." },
+    { "icon": "wallet", "titel": "Große Einlagenbasis", "kurz": "39,6 Mrd. $ Einlagen.", "text": "Ende September 2026 lagen 39,6 Mrd. $ Kundeneinlagen bei der Bank. Damit finanziert sie Kredite über 36,5 Mrd. $." },
+    { "icon": "loop", "titel": "Gebühren als zweites Bein", "kurz": "369 Mio. $ Gebührenerträge.", "text": "Kontogebühren, Vermögensverwaltung und Hypotheken brachten 2025 einen Rekord bei den zinsunabhängigen Erträgen." }
+  ],
+  "risiken": [
+    { "icon": "pct", "titel": "Zinsabhängigkeit", "kurz": "Fast 80 % aus dem Zinsgeschäft.", "text": "Sinkende Zinsen oder teurere Einlagen drücken den Zinsüberschuss, die mit Abstand größte Ertragsquelle." },
+    { "icon": "down", "titel": "Kreditausfälle", "kurz": "Rezession trifft Kreditnehmer.", "text": "Im dritten Quartal 2026 schrieb die Bank 11,0 Mio. $ an Krediten ab. Geraten Firmen oder Haushalte in der Region in Schwierigkeiten, kann dieser Betrag schnell steigen." },
+    { "icon": "users", "titel": "Starker Wettbewerb", "kurz": "Großbanken und Direktbanken.", "text": "Um Einlagen und gute Kreditkunden konkurriert FNB mit landesweiten Großbanken und Online-Banken." }
+  ],
+  "quiz": {
+    "frage": "Wie viele Bundesstaaten bedient F.N.B. mit Filialen?",
+    "optionen": ["Zwei", "Sieben", "Zwanzig"],
+    "richtig": 1,
+    "text": "Sieben Bundesstaaten plus die Hauptstadt Washington D.C., mit mehr als 355 Filialen."
+  },
+  "belege": [
+    { "titel": "F.N.B. Corporation: Ergebnisse drittes Quartal 2026 (Pressemitteilung, Form 8-K Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/37808/000003780826000027/fnbex991earningsreleaseq32.htm", "abgerufen": "2026-12-09" },
+    { "titel": "F.N.B. Corporation: Quartalsbericht Form 10-Q zum 30.09.2026", "url": "https://www.sec.gov/Archives/edgar/data/37808/000003780826000029/fnb-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "F.N.B. Corporation: Höhere Dividende und Rückkaufprogramm über 250 Mio. $ (Form 8-K, 14.04.2026)", "url": "https://www.sec.gov/Archives/edgar/data/37808/000155278126000246/e26201_fnb-8k.htm", "abgerufen": "2026-12-09" },
+    { "titel": "F.N.B. Corporation Reports Fourth Quarter and Full Year 2025 Earnings (Pressemitteilung)", "url": "https://finviz.com/news/281588/fnb-corporation-reports-fourth-quarter-and-full-year-2025-earnings", "abgerufen": "2026-12-09" },
+    { "titel": "F.N.B. Corporation: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/37808/000003780826000007/fnb-20251231.htm", "abgerufen": "2026-12-13" },
+    { "titel": "F.N.B. Corporation: Neue Verwaltungsrätin (Form 8-K, 11.12.2026)", "url": "https://www.sec.gov/Archives/edgar/data/37808/000003780826000032/fnb-20261209.htm", "abgerufen": "2026-12-13" }
+  ],
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "users",
+        "titel": "Wer zahlt",
+        "text": "Privatkunden, Firmen, Kommunen und kleine Betriebe; laut Bericht kein einzelner Großkunde."
+      },
+      {
+        "icon": "bank",
+        "titel": "Wofür",
+        "text": "Konten und Einlagen (39,6 Mrd. $), Kredite (36,5 Mrd. $) und Vermögensverwaltung in 357 Filialen."
+      },
+      {
+        "icon": "pct",
+        "titel": "Wie das Geld fließt",
+        "text": "Zinsen auf Kredite abzüglich Einlagenzinsen: 79 % der Erträge 2025; dazu Kontogebühren."
+      }
+    ],
+    "beleg": [
+      0,
+      1,
+      3,
+      4
+    ]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Banken, Kreditgenossenschaften und Fintechs konkurrieren um Einlagen und Kredite über Service, Preis und Zinsen; FNB verdient 79 % der Erträge aus dem Zinsüberschuss.",
+    "worauf": [
+      {
+        "icon": "pct",
+        "titel": "Zinsmarge",
+        "text": "Zinsmarge 3,29 % im dritten Quartal 2026, vier Basispunkte über dem Vorjahr; Zinsüberschuss 376,5 Mio. $."
+      },
+      {
+        "icon": "down",
+        "titel": "Kreditausfälle",
+        "text": "Nettoabschreibungen 11,0 Mio. $ im dritten Quartal 2026, aufs Jahr gerechnet 0,12 % der Kredite."
+      },
+      {
+        "icon": "wallet",
+        "titel": "Einlagen",
+        "text": "Einlagen 39,6 Mrd. $ am 30.09.2026, aufs Jahr gerechnet +8,9 % zum Vorquartal; sie finanzieren die Kredite."
+      }
+    ],
+    "begruendung": "Der Jahresbericht nennt keine Wettbewerber und keinen Marktanteil; Wettbewerb läuft über Service, Preis und Zinsen. Grenzfall zu nische (Filialnetz).",
+    "beleg": [
+      0,
+      4
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-10-20",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Nettogewinn 152,9 Mio. $, Zinsüberschuss 376,5 Mio. $ (+4,8 % zum Vorjahr).",
+      "beleg": [
+        0
+      ]
+    },
+    {
+      "datum": "2026-12-09",
+      "art": "chefwechsel",
+      "text": "F.N.B. beruft Mari Oishi, Gründerin und Chefin der Technologiefirma Atolis, in den Verwaltungsrat.",
+      "beleg": [
+        5
+      ]
+    }
+  ]
+}

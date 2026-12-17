@@ -1,0 +1,75 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "HP",
+  "stand": "2026-12-13",
+  "datenstand": "2026-09-30",
+  "hook": "Bohrt nicht nach eigenem Öl, sondern vermietet die *Bohranlagen*.",
+  "satz": "Ein seit 1920 bestehender US-Bohrdienstleister, der Bohranlagen samt Mannschaft an Öl- und Gasfirmen vermietet.",
+  "karte": "Bohranlagen zur Miete",
+  "bausteine": [
+    { "icon": "factory", "name": "US-Bohrungen" },
+    { "icon": "globe", "name": "Ausland" },
+    { "icon": "drop", "name": "Offshore" }
+  ],
+  "segmente": {
+    "gj": 2026,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Nordamerika", "icon": "factory", "umsatz": 2241.2, "gewinn": 438.5, "text": "Landbohranlagen in den USA, im Schnitt 143 im Einsatz. 2.241 Mio. $ Umsatz, 438 Mio. $ Sparten-Ergebnis." },
+      { "name": "International", "icon": "globe", "umsatz": 991.0, "gewinn": -857.8, "text": "Anlagen etwa in Saudi-Arabien, Oman und Argentinien. Abschreibungen führten zu 858 Mio. $ Verlust." },
+      { "name": "Offshore", "icon": "drop", "umsatz": 720.7, "gewinn": 64.0, "text": "Bohranlagen auf Förderplattformen im Meer, dazu Betrieb fremder Anlagen. 721 Mio. $ Umsatz, 64 Mio. $ Ergebnis." },
+      { "name": "Sonstiges", "icon": "dots", "umsatz": 130.7, "gewinn": -10.4, "text": "Weitere Geschäfte außerhalb der drei Bohrsparten. 131 Mio. $ Umsatz, 10 Mio. $ Verlust." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der 202 US-Landbohranlagen waren Ende September 2026 im Einsatz?",
+    "antwort": 75,
+    "einheit": "%",
+    "text": "151 von 202 Anlagen arbeiteten zum Ende des Geschäftsjahres 2026, also rund 75 %."
+  },
+  "staerken": [
+    { "icon": "factory", "titel": "Große US-Flotte", "kurz": "202 Landbohranlagen in den USA.", "text": "Mit 202 Anlagen in den USA, davon 151 Ende September 2026 im Einsatz, ist Nordamerika die größte und ertragreichste Sparte." },
+    { "icon": "globe", "titel": "Drei Standbeine", "kurz": "USA, Ausland und auf See.", "text": "Neben den USA arbeitet H&P mit 95 Anlagen international und betreibt vier eigene Plattform-Anlagen sowie 29 Verträge für fremde Anlagen auf See." },
+    { "icon": "clock", "titel": "Über 100 Jahre im Geschäft", "kurz": "Gegründet 1920.", "text": "Helmerich & Payne bohrt seit 1920 im Auftrag von Öl- und Gasfirmen und hat viele Ölpreis-Zyklen erlebt." }
+  ],
+  "risiken": [
+    { "icon": "drop", "titel": "Abhängig vom Ölpreis", "kurz": "Kunden bohren weniger, wenn er fällt.", "text": "Die Nachfrage nach Bohranlagen hängt an den Investitionen der Öl- und Gasfirmen. Sinken diese, stehen Anlagen still." },
+    { "icon": "pin", "titel": "Rückschlag in Saudi-Arabien", "kurz": "Anlagen dort wurden ausgesetzt.", "text": "Nach ausgesetzten Bohranlagen in Saudi-Arabien schrieb H&P im vierten Quartal 529 Mio. $ auf ältere Anlagen im Nahen Osten ab." },
+    { "icon": "down", "titel": "Verlust im Geschäftsjahr", "kurz": "569 Mio. $ Minus 2026.", "text": "Vor allem Abschreibungen von zusammen 740 Mio. $ führten im Geschäftsjahr 2026 zu einem Nettoverlust von 569 Mio. $." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte machte im Geschäftsjahr 2026 Verlust?",
+    "optionen": ["Nordamerika", "International", "Offshore"],
+    "richtig": 1,
+    "text": "International: 858 Mio. $ Verlust, vor allem durch Abschreibungen. Nordamerika verdiente 438 Mio. $."
+  },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Öl- und Gasfirmen; der größte Kunde stand 2026 für 12,5 % des Umsatzes (509,7 Mio. $)."},
+      {"icon": "factory", "titel": "Wofür", "text": "Bohranlage samt Mannschaft für Bohrungen an Land und auf Plattformen im Meer."},
+      {"icon": "cal", "titel": "Wie das Geld fließt", "text": "Tagessatz je Einsatztag, feste Verträge ab sechs Monaten; Auftragsbestand 8,8 Mrd. $."}
+    ],
+    "beleg": [3, 0]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Laut 10-K gibt es in vielen Märkten mehr freie Anlagen als Nachfrage; die operative Marge fiel von 19,9 % (2023) auf 0,1 % (2025) und −10,8 % (2026).",
+    "worauf": [
+      {"icon": "drop", "titel": "Bohrbudgets der Kunden", "text": "Gebohrt wird nur, wenn Öl- und Gasfirmen investieren; bei Überangebot an Anlagen steht der Preis unter Druck."},
+      {"icon": "cal", "titel": "Auftragsbestand", "text": "8,8 Mrd. $ zum 30. September 2026; rund 22 % davon sollen im Geschäftsjahr 2027 Umsatz werden."},
+      {"icon": "pin", "titel": "Saudi-Arabien", "text": "Seit Juli 2024 ausgesetzte Verträge; 2026 folgten Abschreibungen von 529 Mio. $ im vierten Quartal."}
+    ],
+    "begruendung": "H&P schätzt seinen Anteil an US-Landbohrungen auf 24,2 % (Super-Spec-Anlagen: 31,3 %), doch Nachfrage und Preise schwanken stark; dauerhafte Margen belegt das nicht.",
+    "beleg": [3, 0]
+  },
+  "zuletzt": [
+    {"datum": "2026-11-18", "art": "ergebnis", "text": "Geschäftsjahr 2026: Umsatz 4.076 Mio. $, Nettoverlust 569 Mio. $ nach 740 Mio. $ Abschreibungen.", "beleg": [0]}
+  ],
+  "belege": [
+    { "titel": "Helmerich & Payne: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Form 8-K, Sparten und Flotte)", "url": "https://www.sec.gov/Archives/edgar/data/0000046765/000004676526000058/q4fy26earningsrelease.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Helmerich & Payne: Jahresbericht Geschäftsjahr 2026 (Form 10-K, Umsatz, Abschreibungen, Nettoverlust)", "url": "https://www.sec.gov/Archives/edgar/data/46765/000004676526000064/", "abgerufen": "2026-12-09" },
+    { "titel": "Helmerich & Payne: Mitteilung zum Geschäftsjahr 2026 (Finviz)", "url": "https://finviz.com/news/424897/helmerich-payne-inc-announces-fiscal-fourth-quarter-and-fiscal-2026-results", "abgerufen": "2026-12-06" },
+    {"titel": "Helmerich & Payne: Jahresbericht Geschäftsjahr 2026 (Form 10-K, Kunden, Wettbewerb, Verträge, Marktanteil)", "url": "https://www.sec.gov/Archives/edgar/data/46765/000004676526000064/hp-20260930.htm", "abgerufen": "2026-12-13"}
+  ]
+}

@@ -111,8 +111,9 @@ async function main() {
     const liste = JSON.parse(fs.readFileSync(path.join(root, 'insights/artikel.json'), 'utf8')).artikel;
     let wwwUrls = [];
     try { const r = await fetch(WWW + '/sitemap.xml'); if (r.ok) wwwUrls = [...(await r.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]).filter((u) => u.startsWith(WWW + '/')); } catch { /* ohne www-Prüfung */ }
-    const urls = ['/insights/', ...[...liste].sort((a, b) => b.datum.localeCompare(a.datum)).map((a) => a.href)].slice(0, MAX_PRUEFUNGEN)
-      .concat(wwwUrls.slice(0, MAX_PRUEFUNGEN));
+    // Original der News ist www.visionuniverse.de/news/<slug>/ (Owner 12.12.2026): geprüft wird diese Fassung.
+    const urls = [WWW + '/news/', ...[...liste].sort((a, b) => b.datum.localeCompare(a.datum)).map((a) => `${WWW}/news/${a.slug}/`)].slice(0, MAX_PRUEFUNGEN)
+      .concat(wwwUrls.filter((u) => !u.includes('/news/')).slice(0, MAX_PRUEFUNGEN));
     bericht.indexierung = [];
     for (const u of urls) {
       try {

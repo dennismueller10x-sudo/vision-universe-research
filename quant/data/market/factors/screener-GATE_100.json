@@ -1,44 +1,72 @@
 {
-  "generatedAt": "2026-09-24T07:29:22.517Z",
+  "generatedAt": "2026-12-14T15:06:45.488Z",
   "gate": "GATE_100",
   "universeSource": {
     "file": ".market-cache/tiingo/universe/universe.json",
-    "generatedAt": "2026-09-09T16:07:59.170Z",
-    "rows": 108573
+    "generatedAt": "2026-12-14T15:05:36.977Z",
+    "rows": 109639
   },
   "universeFile": null,
   "provider": "tiingo",
   "engine": "market-factors-1.0.0",
   "benchmark": {
     "id": "SPY",
-    "status": "SOURCE_MISSING",
-    "note": "Keine Benchmarkreihe in der Arbeitsablage. Relative Staerke bleibt fuer alle Titel leer."
+    "bars": 8526,
+    "last": "2026-12-11",
+    "returnBasis": "SPLIT_ADJUSTED_PRICE",
+    "priceSource": "RECONSTRUCTED_FROM_SPLIT_FACTOR",
+    "adjustmentStatus": "adjusted",
+    "adjustmentClaim": null,
+    "maxLagSessions": 1,
+    "newestSecurityDate": "2026-12-11",
+    "lagBehindNewestSessions": 0,
+    "securitiesWithoutRelativeStrength": 0,
+    "state": "CURRENT"
   },
   "run": {
-    "source": "local",
-    "runId": null,
-    "commit": null,
-    "runtimeMs": 4,
-    "msPerSymbol": null
+    "source": "github-actions",
+    "runId": "49316269571",
+    "commit": "c6aa7b470f0d178b33c1298042c0dc6bf931cf35",
+    "runtimeMs": 3621,
+    "msPerSymbol": 36
   },
   "redistribution": {
     "priceLevels": "WITHHELD",
     "note": "Absolute Kursniveaus (SMA-Werte, 52-Wochen-Hoch/Tief, letzter Kurs) sind Anbieterkurse und bleiben in der Arbeitsablage. Ausgeliefert werden Zustaende, Abstaende und Renditen."
   },
   "universeSize": 100,
-  "evaluable": 0,
-  "notEvaluable": 100,
+  "evaluable": 100,
+  "notEvaluable": 0,
   "note": "Jede Frage traegt drei Zahlen: Treffer, Nichttreffer und nicht entscheidbar. Die dritte ist die wichtigste - ohne sie liest sich eine Luecke wie ein Befund.",
   "questions": [
     {
       "id": "aboveSMA20",
       "label": "Alle Aktien ueber SMA20",
       "kind": "boolean",
-      "matched": 0,
-      "notMatched": 0,
+      "matched": 18,
+      "notMatched": 82,
       "notEvaluable": 0,
-      "evaluatedOf": 0,
-      "tickers": [],
+      "evaluatedOf": 100,
+      "tickers": [
+        "AVGO",
+        "CSCO",
+        "IBM",
+        "ACN",
+        "MU",
+        "ABBV",
+        "AMGN",
+        "MCD",
+        "BKNG",
+        "GM",
+        "PG",
+        "HON",
+        "GE",
+        "LMT",
+        "RTX",
+        "AMT",
+        "CCI",
+        "WELL"
+      ],
       "tickersTruncated": false,
       "notEvaluableSample": [],
       "notEvaluableNote": null
@@ -47,11 +75,45 @@
       "id": "aboveSMA50",
       "label": "Alle Aktien ueber SMA50",
       "kind": "boolean",
-      "matched": 0,
-      "notMatched": 0,
+      "matched": 33,
+      "notMatched": 67,
       "notEvaluable": 0,
-      "evaluatedOf": 0,
-      "tickers": [],
+      "evaluatedOf": 100,
+      "tickers": [
+        "AVGO",
+        "CSCO",
+        "IBM",
+        "ACN",
+        "AON",
+        "ABBV",
+        "LLY",
+        "AMGN",
+        "GILD",
+        "HD",
+        "MCD",
+        "LOW",
+        "GM",
+        "PG",
+        "KO",
+        "WMT",
+        "COST",
+        "MO",
+        "CL",
+        "HON",
+        "GE",
+        "MMM",
+        "LMT",
+        "RTX",
+        "UPS",
+        "DUK",
+        "SO",
+        "AMT",
+        "CCI",
+        "SPG",
+        "PSA",
+        "O",
+        "WELL"
+      ],
       "tickersTruncated": false,
       "notEvaluableSample": [],
       "notEvaluableNote": null
@@ -60,11 +122,44 @@
       "id": "aboveSMA100",
       "label": "Alle Aktien ueber SMA100",
       "kind": "boolean",
-      "matched": 0,
-      "notMatched": 0,
+      "matched": 32,
+      "notMatched": 68,
       "notEvaluable": 0,
-      "evaluatedOf": 0,
-      "tickers": [],
+      "evaluatedOf": 100,
+      "tickers": [
+        "AAPL",
+        "CSCO",
+        "IBM",
+        "ACN",
+        "CB",
+        "ABBV",
+        "LLY",
+        "TMO",
+        "AMGN",
+        "GILD",
+        "HD",
+        "MCD",
+        "LOW",
+        "PG",
+        "KO",
+        "WMT",
+        "COST",
+        "MO",
+        "CL",
+        "HON",
+        "GE",
+        "MMM",
+        "LMT",
+        "RTX",
+        "UPS",
+        "DUK",
+        "SO",
+        "AMT",
+        "CCI",
+        "SPG",
+        "PSA",
+        "WELL"
+      ],
       "tickersTruncated": false,
       "notEvaluableSample": [],
       "notEvaluableNote": null
@@ -73,11 +168,58 @@
       "id": "aboveSMA200",
       "label": "Alle Aktien ueber SMA200",
       "kind": "boolean",
-      "matched": 0,
-      "notMatched": 0,
+      "matched": 46,
+      "notMatched": 54,
       "notEvaluable": 0,
-      "evaluatedOf": 0,
-      "tickers": [],
+      "evaluatedOf": 100,
+      "tickers": [
+        "AAPL",
+        "CSCO",
+        "TXN",
+        "IBM",
+        "ACN",
+        "BLK",
+        "CB",
+        "JNJ",
+        "PFE",
+        "MRK",
+        "ABBV",
+        "LLY",
+        "TMO",
+        "ABT",
+        "AMGN",
+        "GILD",
+        "MDT",
+        "AMZN",
+        "HD",
+        "MCD",
+        "LOW",
+        "SBUX",
+        "GM",
+        "PG",
+        "KO",
+        "WMT",
+        "COST",
+        "MO",
+        "CL",
+        "UNP",
+        "GE",
+        "MMM",
+        "LMT",
+        "RTX",
+        "DE",
+        "UPS",
+        "EMR",
+        "COP",
+        "PSX",
+        "VLO",
+        "DUK",
+        "AMT",
+        "CCI",
+        "SPG",
+        "PSA",
+        "WELL"
+      ],
       "tickersTruncated": false,
       "notEvaluableSample": [],
       "notEvaluableNote": null
@@ -86,11 +228,26 @@
       "id": "aboveSMA20And50And200",
       "label": "Ueber SMA20 und SMA50 und SMA200",
       "kind": "boolean",
-      "matched": 0,
-      "notMatched": 0,
+      "matched": 14,
+      "notMatched": 86,
       "notEvaluable": 0,
-      "evaluatedOf": 0,
-      "tickers": [],
+      "evaluatedOf": 100,
+      "tickers": [
+        "CSCO",
+        "IBM",
+        "ACN",
+        "ABBV",
+        "AMGN",
+        "MCD",
+        "GM",
+        "PG",
+        "GE",
+        "LMT",
+        "RTX",
+        "AMT",
+        "CCI",
+        "WELL"
+      ],
       "tickersTruncated": false,
       "notEvaluableSample": [],
       "notEvaluableNote": null
@@ -99,11 +256,25 @@
       "id": "aboveAllSMA",
       "label": "Ueber allen vier Durchschnitten",
       "kind": "boolean",
-      "matched": 0,
-      "notMatched": 0,
+      "matched": 13,
+      "notMatched": 87,
       "notEvaluable": 0,
-      "evaluatedOf": 0,
-      "tickers": [],
+      "evaluatedOf": 100,
+      "tickers": [
+        "CSCO",
+        "IBM",
+        "ACN",
+        "ABBV",
+        "AMGN",
+        "MCD",
+        "PG",
+        "GE",
+        "LMT",
+        "RTX",
+        "AMT",
+        "CCI",
+        "WELL"
+      ],
       "tickersTruncated": false,
       "notEvaluableSample": [],
       "notEvaluableNote": null
@@ -113,9 +284,9 @@
       "label": "Neue 52-Wochen-Hochs",
       "kind": "boolean",
       "matched": 0,
-      "notMatched": 0,
+      "notMatched": 100,
       "notEvaluable": 0,
-      "evaluatedOf": 0,
+      "evaluatedOf": 100,
       "tickers": [],
       "tickersTruncated": false,
       "notEvaluableSample": [],
@@ -125,11 +296,18 @@
       "id": "within5PctOf52wHigh",
       "label": "Innerhalb 5 % vom 52-Wochen-Hoch",
       "kind": "boolean",
-      "matched": 0,
-      "notMatched": 0,
+      "matched": 6,
+      "notMatched": 94,
       "notEvaluable": 0,
-      "evaluatedOf": 0,
-      "tickers": [],
+      "evaluatedOf": 100,
+      "tickers": [
+        "ABBV",
+        "AMGN",
+        "PG",
+        "SPG",
+        "PSA",
+        "WELL"
+      ],
       "tickersTruncated": false,
       "notEvaluableSample": [],
       "notEvaluableNote": null
@@ -138,11 +316,14 @@
       "id": "volumeBreakout",
       "label": "Volumen-Ausbruch (Tagesvolumen >= 2x 20-Tage-Mittel)",
       "kind": "boolean",
-      "matched": 0,
-      "notMatched": 0,
+      "matched": 2,
+      "notMatched": 98,
       "notEvaluable": 0,
-      "evaluatedOf": 0,
-      "tickers": [],
+      "evaluatedOf": 100,
+      "tickers": [
+        "NOW",
+        "PSX"
+      ],
       "tickersTruncated": false,
       "notEvaluableSample": [],
       "notEvaluableNote": null
@@ -162,6 +343,14 @@
         "policy": "Quarantine is applied to every full-universe row before sorting and top-K; raw factor rows remain unchanged."
       },
       "evaluatedOf": 0,
+      "population": {
+        "rule": "ranking-population-1.0.0",
+        "rankable": [
+          "EQUITY_COMMON",
+          "ADR"
+        ],
+        "notRanked": 100
+      },
       "top": [],
       "notEvaluableSample": []
     },
@@ -180,6 +369,14 @@
         "policy": "Quarantine is applied to every full-universe row before sorting and top-K; raw factor rows remain unchanged."
       },
       "evaluatedOf": 0,
+      "population": {
+        "rule": "ranking-population-1.0.0",
+        "rankable": [
+          "EQUITY_COMMON",
+          "ADR"
+        ],
+        "notRanked": 100
+      },
       "top": [],
       "notEvaluableSample": []
     },
@@ -198,6 +395,14 @@
         "policy": "Quarantine is applied to every full-universe row before sorting and top-K; raw factor rows remain unchanged."
       },
       "evaluatedOf": 0,
+      "population": {
+        "rule": "ranking-population-1.0.0",
+        "rankable": [
+          "EQUITY_COMMON",
+          "ADR"
+        ],
+        "notRanked": 100
+      },
       "top": [],
       "notEvaluableSample": []
     },
@@ -216,6 +421,14 @@
         "policy": "Quarantine is applied to every full-universe row before sorting and top-K; raw factor rows remain unchanged."
       },
       "evaluatedOf": 0,
+      "population": {
+        "rule": "ranking-population-1.0.0",
+        "rankable": [
+          "EQUITY_COMMON",
+          "ADR"
+        ],
+        "notRanked": 100
+      },
       "top": [],
       "notEvaluableSample": []
     },
@@ -234,6 +447,14 @@
         "policy": "Quarantine is applied to every full-universe row before sorting and top-K; raw factor rows remain unchanged."
       },
       "evaluatedOf": 0,
+      "population": {
+        "rule": "ranking-population-1.0.0",
+        "rankable": [
+          "EQUITY_COMMON",
+          "ADR"
+        ],
+        "notRanked": 100
+      },
       "top": [],
       "notEvaluableSample": []
     },
@@ -252,6 +473,14 @@
         "policy": "Quarantine is applied to every full-universe row before sorting and top-K; raw factor rows remain unchanged."
       },
       "evaluatedOf": 0,
+      "population": {
+        "rule": "ranking-population-1.0.0",
+        "rankable": [
+          "EQUITY_COMMON",
+          "ADR"
+        ],
+        "notRanked": 100
+      },
       "top": [],
       "notEvaluableSample": []
     },
@@ -270,6 +499,14 @@
         "policy": "Quarantine is applied to every full-universe row before sorting and top-K; raw factor rows remain unchanged."
       },
       "evaluatedOf": 0,
+      "population": {
+        "rule": "ranking-population-1.0.0",
+        "rankable": [
+          "EQUITY_COMMON",
+          "ADR"
+        ],
+        "notRanked": 100
+      },
       "top": [],
       "notEvaluableSample": []
     },
@@ -288,6 +525,14 @@
         "policy": "Quarantine is applied to every full-universe row before sorting and top-K; raw factor rows remain unchanged."
       },
       "evaluatedOf": 0,
+      "population": {
+        "rule": "ranking-population-1.0.0",
+        "rankable": [
+          "EQUITY_COMMON",
+          "ADR"
+        ],
+        "notRanked": 100
+      },
       "top": [],
       "notEvaluableSample": []
     },
@@ -306,6 +551,14 @@
         "policy": "Quarantine is applied to every full-universe row before sorting and top-K; raw factor rows remain unchanged."
       },
       "evaluatedOf": 0,
+      "population": {
+        "rule": "ranking-population-1.0.0",
+        "rankable": [
+          "EQUITY_COMMON",
+          "ADR"
+        ],
+        "notRanked": 100
+      },
       "top": [],
       "notEvaluableSample": []
     }

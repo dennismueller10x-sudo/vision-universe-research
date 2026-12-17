@@ -1,0 +1,75 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "IHS",
+  "stand": "2026-12-13",
+  "datenstand": "2026-09-30",
+  "hook": "Der Vermieter von Mobilfunkmasten, den sein *größter Kunde* übernehmen will.",
+  "satz": "IHS Towers vermietet Platz auf rund 28.600 Funkmasten in Afrika an Netzbetreiber, vor allem in Nigeria. Die Masten in Lateinamerika sind seit August 2026 verkauft.",
+  "karte": "Funkmast-Vermieter in Afrika",
+  "bausteine": [
+    { "icon": "antenna", "name": "Funkmasten" },
+    { "icon": "bolt", "name": "Strom vor Ort" },
+    { "icon": "key", "name": "Mietverträge" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Nigeria", "icon": "antenna", "umsatz": 1068.8, "gewinn": 689.0, "text": "Größter Markt mit den meisten Masten. 1.068,8 Mio. $ Umsatz, 689,0 Mio. $ bereinigtes Sparten-EBITDA." },
+      { "name": "Übriges Afrika (SSA)", "icon": "globe", "umsatz": 513.2, "gewinn": 298.7, "text": "Unter anderem Kamerun, Côte d’Ivoire, Sambia und Südafrika. 513,2 Mio. $ Umsatz, 298,7 Mio. $ bereinigtes EBITDA." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz 2025 kamen von Gesellschaften des Netzbetreibers MTN?",
+    "antwort": 70,
+    "einheit": "%",
+    "text": "MTN-Gesellschaften in fünf Ländern brachten zusammen 70 % des Umsatzes, allein MTN Nigeria 53 %."
+  },
+  "staerken": [
+    { "icon": "lock", "titel": "Lange Mietverträge", "kurz": "Mit MTN bis 2032 bis 2034.", "text": "Die Rahmenverträge mit MTN laufen in Nigeria bis Dezember 2032, in Kamerun, Côte d’Ivoire, Sambia und Südafrika bis 2033 oder 2034." },
+    { "icon": "users", "titel": "Mehrere Mieter je Mast", "kurz": "Im Schnitt 1,50 Mieter.", "text": "Auf 28.599 Masten hatte IHS Ende September 2026 42.941 Mieter. Jeder zusätzliche Mieter bringt Umsatz fast ohne neue Kosten." },
+    { "icon": "chart", "titel": "Hohe Marge", "kurz": "Rund 62 % EBITDA-Marge in Afrika.", "text": "Von 1.582 Mio. $ Umsatz blieben in den beiden Sparten 987,7 Mio. $ bereinigtes EBITDA, weil Masten über Jahre vermietet werden." }
+  ],
+  "risiken": [
+    { "icon": "coin", "titel": "Schwache Naira", "kurz": "Währung drückt die Dollar-Zahlen.", "text": "Ein Großteil des Umsatzes fällt in nigerianischer Naira an. Wertet sie ab, sinken Umsatz und Ergebnis in Dollar; Verträge gleichen das nur teilweise aus." },
+    { "icon": "users", "titel": "Ein Kunde dominiert", "kurz": "MTN bringt 70 % vom Umsatz.", "text": "Fällt MTN als Kunde aus oder verhandelt neue Preise, trifft das IHS stark. MTN ist zugleich Aktionär und will IHS übernehmen." },
+    { "icon": "scale", "titel": "Laufende Übernahme", "kurz": "MTN bietet 8,50 $ je Aktie.", "text": "Seit Februar 2026 gibt es einen Fusionsvertrag mit MTN, 8,50 $ je Aktie in bar. Die Aktionäre stimmten im August 2026 zu. Die Frist für den Abschluss läuft bis zum 17. Dezember 2026." }
+  ],
+  "quiz": {
+    "frage": "In welchem Land erzielt IHS den größten Teil seines Umsatzes?",
+    "optionen": ["Südafrika", "Nigeria", "Brasilien"],
+    "richtig": 1,
+    "text": "Nigeria brachte 2025 1.068,8 von 1.582 Mio. $ Umsatz, also rund 68 %."
+  },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "phone", "titel": "Wer zahlt", "text": "Mobilfunk-Netzbetreiber, vor allem MTN: Die drei größten Kunden je Land bringen 99 % vom Umsatz." },
+      { "icon": "antenna", "titel": "Wofür", "text": "Platz auf rund 28.600 Funkmasten in Afrika; mehrere Netzbetreiber teilen sich einen Mast." },
+      { "icon": "cal", "titel": "Wie das Geld fließt", "text": "Miete je Mieter aus Rahmenverträgen von meist 5 bis 10 Jahren; Preisanpassungen sind vereinbart." }
+    ],
+    "beleg": [0, 2]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["wechselkosten"],
+    "satz": "Netzbetreiber mieten Mastplätze über Rahmenverträge von meist 5 bis 10 Jahren; bereinigte EBITDA-Marge 2025 in Afrika rund 62 %, 1,50 Mieter je Mast (09/2026).",
+    "vergleich": [
+      { "name": "ATC Nigeria", "text": "Nennt der Bericht: MTN Nigeria wählte im September 2023 ATC Nigeria für Ersatz an rund 2.500 Standorten." }
+    ],
+    "begruendung": "MTN-Gesellschaften bringen 70 % vom Umsatz und können Standorte verlegen. Die Verträge laufen meist nur 5 bis 10 Jahre; ein Marktanteil ist nicht belegt.",
+    "beleg": [0, 2]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-16", "art": "uebernahme", "text": "IHS und MTN verlängern die Frist für die Fusion bis zum 17. Dezember 2026; die Aktionäre hatten am 4. August 2026 zugestimmt.", "beleg": [4] },
+    { "datum": "2026-11-10", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 490,5 Mio. $, bereinigtes EBITDA 282,7 Mio. $, Verlust 8,2 Mio. $.", "beleg": [2] },
+    { "datum": "2026-08-06", "art": "verkauf", "text": "IHS schließt den Verkauf der Funkmasten in Lateinamerika an Macquarie Asset Management ab.", "beleg": [5] }
+  ],
+  "belege": [
+    { "titel": "IHS Holding: Jahresbericht Form 20-F 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1876183/000110465926028162/tmb-20251231x20f.htm", "abgerufen": "2026-12-06" },
+    { "titel": "IHS Holding: Ergebnisse zweites Quartal 2026, Stand der MTN-Übernahme (SEC, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1876183/000110465926093688/ihs-20260811xex99d1.htm", "abgerufen": "2026-12-06" },
+    { "titel": "IHS Holding: Ergebnisse drittes Quartal 2026 (Form 6-K, Exhibit 99.1, 10.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1876183/000110465926124760/ihs-ex99d1.htm", "abgerufen": "2026-12-09" },
+    { "titel": "IHS Holding: Zwischenbericht bis 30.09.2026 (Form 6-K, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1876183/000110465926124762/ihs-20260930xex99d1.htm", "abgerufen": "2026-12-09" },
+    { "titel": "IHS Holding: Form 6-K, Verlängerung der Frist für die Fusion mit MTN (16.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1876183/000110465926127552/tm2629304d2_6k.htm", "abgerufen": "2026-12-09" },
+    { "titel": "IHS Holding: Abschluss des Verkaufs der Lateinamerika-Masten (Form 6-K, 07.08.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1876183/000110465926092252/tm2622292d1_6k.htm", "abgerufen": "2026-12-13" }
+  ]
+}

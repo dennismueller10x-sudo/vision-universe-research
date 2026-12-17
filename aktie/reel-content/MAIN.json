@@ -1,0 +1,73 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "MAIN",
+  "stand": "2026-12-13",
+  "datenstand": "2026-09-30",
+  "hook": "Ein Geldgeber für Mittelständler, der *jeden Monat* Dividende zahlt.",
+  "satz": "Eine US-Beteiligungsgesellschaft (BDC), die kleineren und mittleren Firmen Kredite gibt, oft Anteile dazu nimmt, und die Erträge ausschüttet.",
+  "karte": "Kreditgeber für Mittelständler",
+  "bausteine": [
+    { "icon": "bank", "name": "Kredite" },
+    { "icon": "building", "name": "Beteiligungen" },
+    { "icon": "coin", "name": "Ausschüttung" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsen", "icon": "pct", "anteil": 71, "text": "Zinsen auf Kredite an Portfoliofirmen: 404,9 Mio. $ im Jahr 2025." },
+      { "name": "Dividenden", "icon": "coin", "anteil": 25, "text": "Ausschüttungen der Firmen, an denen Main Street beteiligt ist: 141,0 Mio. $." },
+      { "name": "Gebühren", "icon": "dollar", "anteil": 4, "text": "Gebühren für Abschluss, Beratung und vorzeitige Rückzahlung: 20,4 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Welchen Anteil hält Main Street im Schnitt an seinen kleinen Portfoliofirmen?",
+    "antwort": 37,
+    "einheit": "%",
+    "text": "Bei den Firmen aus dem unteren Mittelstand hielt Main Street Ende 2025 im Schnitt 37 % der Anteile, voll verwässert."
+  },
+  "staerken": [
+    { "icon": "pct", "titel": "Niedrige Kosten", "kurz": "Betriebskosten 1,3 % der Bilanz.", "text": "Main Street wird intern verwaltet, ohne externen Manager, der Gebühren kassiert. Die Betriebskosten lagen 2025 bei 1,3 % des Vermögens, im dritten Quartal 2026 aufs Jahr gerechnet bei 1,2 %." },
+    { "icon": "building", "titel": "Kredit plus Beteiligung", "kurz": "An allen LMM-Firmen beteiligt.", "text": "Bei kleineren Firmen gibt Main Street Kredit und kauft Anteile. Diese Anteile waren Ende 2025 199 % ihrer Anschaffungskosten wert." },
+    { "icon": "lock", "titel": "Erstrangige Sicherheiten", "kurz": "Über 99 % der Kredite erstrangig.", "text": "Fast alle Kredite an kleinere Firmen und Privatkredite sind mit einem erstrangigen Pfandrecht besichert. Das hilft bei Ausfällen." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Kreditausfälle", "kurz": "Kleine Firmen sind krisenanfällig.", "text": "Ende September 2026 waren Anlagen im Wert von 0,9 % des Portfolios (3,5 % der Kosten) notleidend, Ende 2025 1,0 %. In einer Rezession kann dieser Anteil steigen." },
+    { "icon": "pct", "titel": "Abhängig von Zinsen", "kurz": "Zinsen bringen 71 % der Erträge.", "text": "Sinken die Leitzinsen, fallen die Erträge aus variablen Krediten. Eigene Schulden werden teurer: Neue Anleihen über 500 Mio. $ kosten seit Oktober 2026 6,55 %, die im Juli getilgten 3,00 %." },
+    { "icon": "scale", "titel": "Schwer bewertbare Anlagen", "kurz": "Kein Börsenkurs für die Firmen.", "text": "Die Beteiligungen sind nicht börsennotiert. Ihr Wert wird geschätzt und kann sich bei einer Krise oder einem Verkauf deutlich ändern." }
+  ],
+  "quiz": {
+    "frage": "Woher kommt der größte Teil der Erträge von Main Street?",
+    "optionen": ["Dividenden", "Zinsen", "Gebühren"],
+    "richtig": 1,
+    "text": "2025 kamen 404,9 von 566,4 Mio. $ Erträgen aus Zinsen, also rund 71 %."
+  },
+  "belege": [
+    { "titel": "Main Street Capital: Jahresbericht Form 10-K 2025 (Erträge nach Art, Portfolio, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1396440/000139644026000016/main-20251231.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Main Street Capital: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, 26.02.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1396440/000139644026000012/main-q42025xearningsreleas.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Main Street Capital: Ergebnisse drittes Quartal 2026 (Pressemitteilung, 05.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1396440/000139644026000156/main-q32026xearningsreleas.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Main Street Capital: Quartalsbericht Form 10-Q zum 30.09.2026", "url": "https://www.sec.gov/Archives/edgar/data/1396440/000139644026000159/main-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Main Street Capital: Ausgabe von 500 Mio. $ Anleihen mit 6,55 %, Form 8-K vom 30.10.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1396440/000139644026000140/main-20261028.htm", "abgerufen": "2026-12-13" }
+  ],
+  "geschaeft": {
+    "schritte": [
+      { "icon": "building", "titel": "Wer zahlt", "text": "Mittelständler mit 10 bis 150 Mio. $ Jahresumsatz, die Kredit und Geldgeber für Anteile suchen." },
+      { "icon": "bank", "titel": "Wofür", "text": "Gesicherte Kredite, oft mit Anteil an der Firma; dazu Verwaltung fremder Gelder gegen Gebühr." },
+      { "icon": "cal", "titel": "Wie das Geld fließt", "text": "Zinsen 71 %, Dividenden der Firmen 25 %, Gebühren 4 % (2025); Auszahlung monatlich." }
+    ],
+    "beleg": [0]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["kosten"],
+    "satz": "Ohne externen Verwalter entfallen dessen Gebühren: Betriebskosten ohne Zinsen 1,3 % des Vermögens (2025); reguläre Dividende je Aktie 2023: 2,745 $, 2025: 3,03 $.",
+    "vergleich": [
+      { "name": "Banken und Kreditfonds", "text": "Nennt der Bericht als Wettbewerber um Kredite; viele sind größer und haben mehr Mittel." }
+    ],
+    "begruendung": "Der Bericht nennt keine Marktanteile und sagt, andere Geldgeber böten ähnliche oder niedrigere Zinsen; Main Street wirbt über Fokus und Tempo. Daher nur Nische.",
+    "beleg": [0]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-05", "art": "ergebnis", "text": "Drittes Quartal 2026: Anlageerträge 142,5 Mio. $, Nettoertrag je Aktie 0,89 $.", "beleg": [2] },
+    { "datum": "2026-10-30", "art": "sonstiges", "text": "Main Street gibt 500 Mio. $ Anleihen mit 6,55 % Zins und Laufzeit bis Januar 2030 aus.", "beleg": [4] }
+  ]
+}

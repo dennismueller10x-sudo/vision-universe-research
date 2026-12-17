@@ -2,13 +2,24 @@
    Sonstige Assets mit ?v=: stale-while-revalidate. Daten: bei offenem US-Markt (Mo-Fr 04:00-20:00 New York, Feiertage
    konservativ als offen) nie aus dem Cache und nie gespeichert; sonst frisch bis 2 min, bis 30 min veraltet nur mit
    Hintergrund-Abgleich, danach Netz. Navigationen immer Netz, dann Offline-Seite. Konto, Login, Zahlung, Gate, API,
-   Anfragen mit Anmeldung, Drittanbieter und fehlerhafte Antworten nie. Notausschalter: /sw-kill.json {"kill":true}. */
+   Anfragen mit Anmeldung, Drittanbieter und fehlerhafte Antworten nie. Notausschalter: /sw-kill.json {"kill":true}.
+   Kurzlebige 502/503/504 vom Rand (meist Minuten nach einer Pages-Auslieferung, Befund 07.12.2026): jede GET-Anfrage der eigenen
+   Herkunft wird dann genau einmal nach 1,5 s neu versucht, Navigationen ebenso; eine fehlerhafte Antwort wird nie gespeichert.
+   Ausgenommen bleiben EXCLUDE, Anfragen mit Anmeldung, andere Parameter als v (Live ?t=, signierte URLs) und no-store. */
 'use strict';
 var PREFIX = 'vu-shell-', CACHE = PREFIX + 'e5-v2', DATA = CACHE + '-data';
 var PRECACHE = ['/offline.html', '/assets/icons/icon-192.png'];
 var FRESH_MS = 120000, STALE_MS = 1800000, ASSET_LIMIT = 160, DATA_LIMIT = 32, KILL_EVERY_MS = 600000;
 var EXCLUDE = /^\/(konto|mein-dashboard|willkommen|v1|api|auth|login|logout|checkout|stripe|zahlung|admin|company-intelligence|worker|workers|supabase|server)(\/|$)|(^|\/)(login|checkout|auth|protected|gate|passwort|password)([\/.\-_]|$)|sw-kill\.json$/i;
-var killed = false, killCheckedAt = 0;
+var killed = false, killCheckedAt = 0, RETRY_MS = 1500;
+function transient(status) { return status === 502 || status === 503 || status === 504; }
+/* Einmal neu versuchen bei 502/503/504; scheitert der zweite Versuch am Netz, bleibt die erste Antwort. */
+function fetchRetry(req, init) {
+  return fetch(req, init).then(function (r) {
+    if (!transient(r.status)) return r;
+    return new Promise(function (resolve) { setTimeout(resolve, RETRY_MS); }).then(function () { return fetch(req, init); }).catch(function () { return r; });
+  });
+}
 /* Boerse offen (Vor-/Nachmarkt eingeschlossen): Mo-Fr 04:00-20:00 America/New_York. Feiertage zaehlen als offen: kostet nur Cache. */
 function marketOpen(ms) {
   try {
@@ -55,23 +66,26 @@ self.addEventListener('fetch', function (event) {
   if (killed || req.method !== 'GET' || url.origin !== self.location.origin) return;
   if (req.mode === 'navigate') {
     event.waitUntil(checkKill(false));
-    event.respondWith(fetch(req).catch(function () { return caches.match('/offline.html').then(function (r) { return r || Response.error(); }); }));
+    event.respondWith(fetchRetry(req).catch(function () { return caches.match('/offline.html').then(function (r) { return r || Response.error(); }); }));
     return;
   }
   // Version query strings remain distinct. Never persist signed/token URLs.
   if (EXCLUDE.test(url.pathname) || req.credentials === 'include' || (req.headers && req.headers.has && req.headers.has('authorization'))) return;
+  // Andere Parameter als v (Live-Endpunkte mit ?t=, signierte URLs) und no-store bleiben unberuehrt am Netz.
   if (Array.from(url.searchParams.keys()).some(function (k) { return k !== 'v'; })) return;
+  if (req.cache === 'no-store') return;
+  // Uebrige nicht gecachte Anfragen der eigenen Herkunft (z. B. /__research/content/, /core/): nur der Neuversuch, nie gespeichert.
+  var pass = function () { event.respondWith(fetchRetry(req)); };
   var publicData = /^\/(quant|discover|supertrader|technical|fundamental|screener)\/data\//.test(url.pathname) && /\.json(?:\.gz)?$/.test(url.pathname);
   var asset = /^\/(assets|discover|quant|technical|fundamental|supertrader|analysten)\//.test(url.pathname) && /\.(?:css|js|woff2|png|webp|jpg|svg)$/.test(url.pathname);
-  if (!publicData && !asset) return;
+  if (!publicData && !asset) return pass();
   // Never mix independently updated unversioned code from two deployments.
-  if (asset && /\.(?:js|css)$/.test(url.pathname) && !url.searchParams.get('v')) return;
-  if (req.cache === 'no-store') return;
+  if (asset && /\.(?:js|css)$/.test(url.pathname) && !url.searchParams.get('v')) return pass();
   // The fetch promise is attached synchronously to waitUntil (including cache
   // hits), so revalidation survives the response and a closing browser tab.
   var open = publicData && marketOpen(Date.now());
   // Offener Markt: Daten nie aus dem Cache, nie speichern. Immer am Browser-Cache vorbei zum Netz (GitHub Pages: max-age 600).
-  if (open) { event.respondWith(fetch(req, {cache: req.cache === 'reload' ? 'reload' : 'no-cache'})); return; }
+  if (open) { event.respondWith(fetchRetry(req, {cache: req.cache === 'reload' ? 'reload' : 'no-cache'})); return; }
   var hashed = asset && /^[0-9a-f]{16,}$/.test(url.searchParams.get('v') || '');
   var task = caches.open(publicData ? DATA : CACHE).then(function (cache) {
     return cache.match(req).then(function (hit) {
@@ -85,7 +99,7 @@ self.addEventListener('fetch', function (event) {
       // notice; existing tabs retain their explicitly dated displayed values.
       if (publicData && self.navigator.onLine === false) return {response: Promise.reject(new Error('offline')), done: Promise.resolve()};
       if (fresh && !force) return {response: Promise.resolve(hit), done: Promise.resolve()};
-      var network = fetch(req, publicData ? {cache: req.cache === 'reload' ? 'reload' : 'no-cache'} : undefined);
+      var network = fetchRetry(req, publicData ? {cache: req.cache === 'reload' ? 'reload' : 'no-cache'} : undefined);
       var done = network.then(function (r) { return save(cache, req, r, publicData ? DATA_LIMIT : ASSET_LIMIT, publicData); }).catch(function () {});
       // Daten: veraltet (2-30 min, Markt zu) sofort zeigen, im Hintergrund abgleichen. Assets mit ?v=: wie bisher.
       return {response: (stale || (!publicData && hit)) && !force ? Promise.resolve(hit) : network, done: done};

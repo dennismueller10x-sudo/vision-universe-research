@@ -230,7 +230,7 @@ test('Workflow: ADR-005 (Eingaben nur ueber env), Rechte, Timeout und Passwortsc
  assert.equal(deploy.env.RESEARCH_ACCESS_PASSWORD, '${{ secrets.RESEARCH_ACCESS_PASSWORD }}');
  assert.equal(deploy.env.NODE_PATH, '/tmp/ci-refresh/node_modules');
  assert.deepEqual(wf.permissions, {contents: 'read', actions: 'write'});
- assert.equal(wf.jobs.refresh['timeout-minutes'], 130); // 60 -> 100 -> 130 (24.11.2026): Pipeline gemessen 41-49 min plus publicMaxSeconds 1400, Wartefrist >= 49 min (refresh-dispatch-wait.test.mjs rechnet nach)
+ assert.equal(wf.jobs.refresh['timeout-minutes'], 140); // 60 -> 100 -> 130 (24.11.2026) -> 140 (14.12.2026, Live-QA-Budget 15 -> 25 min): Pipeline gemessen 41-49 min plus publicMaxSeconds 1400, Wartefrist >= 49 min (refresh-dispatch-wait.test.mjs rechnet nach)
  const upload = steps.find(s => String(s.uses).startsWith('actions/upload-artifact') && /health/.test(String(s.with?.name)));
  assert.match(upload.with.path, /live-qa\.json\.verify\.json/);
  assert.match(upload.with.path, /live-qa\.json\n/);
@@ -238,7 +238,10 @@ test('Workflow: ADR-005 (Eingaben nur ueber env), Rechte, Timeout und Passwortsc
 
 test('Obergrenzen sind fest und die Reserve fuer den Rollback ist Teil des Vertrags', () => {
  assert.ok(Object.isFrozen(LIMITS) && Object.isFrozen(LIMITS.backoffMs));
- assert.ok(LIMITS.maxRetries <= 2 && LIMITS.totalCapMs <= 15 * 60000);
+ // 15 -> 25 min (14.12.2026): eine volle Wiederholung nach langsamem Hosting muss passen; das einzelne QA-Limit bleibt 10 min.
+ assert.ok(LIMITS.maxRetries <= 2 && LIMITS.totalCapMs <= 25 * 60000);
+ assert.equal(LIMITS.qaTimeoutMs, 690000); // 600 -> 690 s (15.12.2026): nutzbar nach der Berichtsreserve nie unter den frueheren 600 s
+ assert.ok(LIMITS.totalCapMs >= 2 * LIMITS.qaTimeoutMs + LIMITS.backoffMs[0] + 60000, 'eine volle Wiederholung passt ins Gesamtbudget');
  assert.equal(LIMITS.jobTimeoutMs, wf.jobs.refresh['timeout-minutes'] * 60000);
  assert.ok(LIMITS.reserveMs >= 10 * 60000);
 });

@@ -1017,3 +1017,71 @@ main,.story,.steps,.step{overflow-x:clip}
 /* Acht Menüpunkte (mit Marktbriefing) in einer Zeile: weniger Innenabstand; der Hinweis „Bald im Store“ steht im Knopf „Benachrichtigen“ und auf der Startseite. */
 @media(min-width:960px){.nav .links a{padding:9px 10px}.nav .appchip{display:none !important}}
 @media(min-width:960px) and (max-width:1279px){.nav .links{margin-left:4px}.nav .links a{padding:8px 8px;font-size:14px}.nav .links a[href$="#fragen"]{display:none}}
+/* Reels Amazon und Tesla (Startseite, Produktseite Reels): echte Szenen aus dem Reel-Player laufen in der Vorschau ohne Skript durch;
+   ein Tipp öffnet das Reel im Vollbild (.rv, site.js). */
+.mr{padding-top:110px;padding-bottom:20px}
+.mr-lead{margin-top:18px;max-width:52ch;font-size:clamp(17px,1.5vw,20px);font-weight:600;color:#444}
+.mr-row{display:flex;flex-wrap:wrap;justify-content:center;gap:28px 56px;margin-top:44px}
+.mr-item{display:flex;flex-direction:column;align-items:center;gap:16px;margin:0;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mr-item .aphone{display:block;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.mr-item:hover .aphone{transform:translateY(-6px)}
+.mr-item:focus-visible{outline:none}
+.mr-item:focus-visible .aphone{box-shadow:0 0 0 4px #fff,0 0 0 7px #000}
+.mr-phone{--pw:min(300px,78vw)}
+.mr-phone::after{display:none}
+.mr-scr{position:relative;display:block;flex:1;overflow:hidden;background:#000}
+.mr-scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;opacity:0;animation:mrcycle 28s linear infinite}
+.mr-scr img:nth-child(1){animation-delay:-28s}.mr-scr img:nth-child(2){animation-delay:-24.5s}.mr-scr img:nth-child(3){animation-delay:-21s}.mr-scr img:nth-child(4){animation-delay:-17.5s}
+.mr-scr img:nth-child(5){animation-delay:-14s}.mr-scr img:nth-child(6){animation-delay:-10.5s}.mr-scr img:nth-child(7){animation-delay:-7s}.mr-scr img:nth-child(8){animation-delay:-3.5s}
+@keyframes mrcycle{0%{opacity:1}12.5%{opacity:1}14%{opacity:0}98.5%{opacity:0}100%{opacity:1}}
+.mr-item:hover .mr-scr img{animation-play-state:paused}
+.mr-play{display:inline-flex;align-items:center;gap:8px;margin-top:6px;padding:10px 20px 10px 14px;border-radius:99px;background:#000;color:#fff;font-size:15.5px;font-weight:900;white-space:nowrap;transition:transform .3s var(--ease),background .3s}
+.mr-play svg{width:18px;height:18px;color:var(--lime)}
+.mr-item:hover .mr-play{transform:scale(1.05)}
+.mr-cap{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+.mr-cap b{font-size:22px;font-weight:900;letter-spacing:-.03em}
+.mr-cap>span:not(.mr-play){font-size:14px;font-weight:650;color:#555}
+.mr-cta{display:flex;justify-content:center;margin-top:36px}
+@media(prefers-reduced-motion:reduce){.mr-scr img{animation:none}.mr-scr img:first-child{opacity:1}}
+/* Teilen im Reel (Knopf und Hinweis im Player aus web/reel/reel.css) */
+.vr .vr-share svg{width:20px;height:20px}
+.rv-toast{position:absolute;left:50%;top:110px;z-index:5;margin:0;padding:9px 16px;border-radius:99px;background:#fff;color:#000;font-size:14px;font-weight:900;white-space:nowrap;opacity:0;transform:translate(-50%,-6px);transition:opacity .25s,transform .25s;pointer-events:none}
+.rv-toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:400px){.vr .vr-head .vr-rnd{width:40px;height:40px}}
+/* Vergleich KI-Chat / Profi-Tools / Vision Universe (Startseite und Über uns, Owner 17.12.2026) */
+.uu-vgl{padding-top:90px}
+.uu-vgl-s{max-width:720px;margin-top:18px;font-size:clamp(16px,1.4vw,19px);line-height:1.5;opacity:.8}
+.uu-tab{margin-top:30px;border-radius:28px;overflow:hidden;background:#f2f2f0}
+.uu-tr{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;align-items:center;border-top:1px solid #e2e2de}
+.uu-tr>*{padding:18px 20px;font-size:14.5px;line-height:1.4}
+.uu-tr>b{font-weight:800;font-size:15.5px}
+.uu-tr>span{opacity:.75}
+.uu-th{border-top:0}.uu-th>span{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;opacity:.6}
+.uu-tr>.uu-wir{background:#000;color:#fff;opacity:1;height:100%;display:flex;align-items:center}
+.uu-th>.uu-wir{color:var(--lime);opacity:1}
+.uu-wir i{font-style:normal;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--lime);color:#000;font-weight:900}
+@media (max-width:760px){.uu-tr{grid-template-columns:1fr 1fr 1fr}.uu-tr>b{grid-column:1/-1;padding-bottom:4px;background:#fff}.uu-th>span:first-child{display:none}.uu-tr>*{padding:12px 12px;font-size:13px}}
+.uu-engine{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:12px;align-items:stretch;margin-top:18px}
+.uu-engine>div{display:flex;flex-direction:column;gap:6px;padding:22px;border-radius:22px;background:#f2f2f0}
+.uu-engine>.uu-engine-k{background:#000;color:#fff}
+.uu-engine small{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--lime);color:#000;font-weight:900;font-size:13px}
+.uu-engine b{font-size:19px;font-weight:900;letter-spacing:-.02em}
+.uu-engine span{font-size:14px;line-height:1.45;opacity:.75}
+.uu-engine>i{align-self:center;font-style:normal;font-size:24px;font-weight:900}
+@media (max-width:760px){.uu-engine{grid-template-columns:1fr}.uu-engine>i{transform:rotate(90deg);justify-self:center}}
+/* Alleinstellungsmerkmale (Startseite und Über uns, Owner 17.12.2026) */
+.uu-usp{padding-top:90px}
+.uu-usp-g{display:grid;gap:16px;margin-top:30px}
+@media (min-width:760px){.uu-usp-g{grid-template-columns:1fr 1fr}}
+@media (min-width:1100px){.uu-usp-g{grid-template-columns:repeat(3,1fr)}}
+.uu-usp-c{position:relative;display:flex;justify-content:space-between;gap:14px;min-height:300px;padding:26px 0 0 26px;border-radius:28px;background:#f2f2f0;color:#000;overflow:hidden;transition:transform .3s}
+.uu-usp-c:hover{transform:translateY(-4px)}
+.uu-usp-c.dk{background:#000;color:#fff}
+.uu-usp-c.lime{background:var(--lime)}
+.uu-usp-t{display:flex;flex-direction:column;gap:10px;padding-bottom:26px;flex:1 1 58%}
+.uu-usp-t b{font-size:clamp(22px,2vw,28px);font-weight:900;letter-spacing:-.03em;line-height:1.05}
+.uu-usp-t span{font-size:14.5px;line-height:1.45;opacity:.8}
+.uu-usp-t i{margin-top:auto;font-style:normal;font-weight:800;font-size:14px;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px;text-decoration-color:var(--lime)}
+.uu-usp-c.lime .uu-usp-t i{text-decoration-color:#000}
+.uu-usp-ph{flex:0 0 36%;align-self:flex-end;margin-bottom:-60px;border-radius:20px 20px 0 0;overflow:hidden;box-shadow:0 0 0 4px #000;transform:rotate(-4deg) translateX(6px)}
+.uu-usp-ph img{display:block;width:100%;height:auto}

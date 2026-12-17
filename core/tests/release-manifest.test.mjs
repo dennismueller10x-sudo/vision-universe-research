@@ -53,7 +53,7 @@ test("RM-1 · Schema: Code-SHA, Datenzweig-SHA, je Datenart Pfad + Hash, Generat
   assert.deepEqual(m.volatile.keys, VOLATILE_KEYS); assert.match(m.volatile.note, /Nicht im payloadHash/);
   const n = only(m, "news") || m.dataTypes.find((e) => e.path === NEWS);
   assert.equal(n.state, "PRESENT"); assert.match(n.payloadSha256, /^[0-9a-f]{64}$/);
-  assert.ok("companyIntelligenceGeneration" in m && "securityMasterGeneration" in m);
+  assert.ok(!("companyIntelligenceGeneration" in m) && "securityMasterGeneration" in m, "Company Intelligence abgeschaltet (17.12.2026)");
   assert.ok(m.dataTypes.length >= DOMAINS.domains.filter((d) => d.artifact).length, "jede Datenart mit Artefakt steht im Manifest");
 }));
 

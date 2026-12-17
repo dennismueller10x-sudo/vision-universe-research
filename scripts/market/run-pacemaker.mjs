@@ -196,6 +196,26 @@ async function releaseAnstossen(zyklus, lage) {
   }
 }
 
+/* Nachfolger anstossen (16.12.2026): am blockEnde waehrend offener Boerse stoesst der Block den naechsten selbst an,
+   statt auf den naechsten Wecker-Takt (bis 5 min) zu warten. Der neue Lauf wartet in der Concurrency-Gruppe
+   (cancel-in-progress: false) und startet, sobald dieser endet. Begruendung: Pacemaker.nachfolgerNoetig. */
+async function nachfolgerAnstossen(grund) {
+  try {
+    const token = process.env.GITHUB_TOKEN, repo = process.env.GITHUB_REPOSITORY;
+    if (!PUSH || BRANCH !== "main" || !token || !repo) return;
+    const lage = TradingSession.resolve(new Date(jetzt()), { calendar: CALENDAR });
+    if (!Pacemaker.nachfolgerNoetig({ grund, marketState: lage.marketState })) return;
+    const d = await fetch("https://api.github.com/repos/" + repo + "/actions/workflows/intraday-pacemaker.yml/dispatches", {
+      method: "POST",
+      headers: { authorization: "Bearer " + token, accept: "application/vnd.github+json", "content-type": "application/json" },
+      body: JSON.stringify({ ref: BRANCH })
+    });
+    console.log("  Nachfolger angestossen (" + grund + ", " + lage.marketState + "): HTTP " + d.status);
+  } catch (e) {
+    console.log("  Nachfolger nicht angestossen: " + String(e && e.message || e).slice(0, 120));
+  }
+}
+
 /* ------------------------------------------------------------------ Lauf */
 
 const blockStart = jetzt();
@@ -348,6 +368,7 @@ while (nummer < MAX_CYCLES) {
 
 /* ------------------------------------------------- nicht zeitkritisch */
 console.log("\nBlockende (" + grund + "). Nachgelagerte Arbeit:");
+await nachfolgerAnstossen(grund);
 if (zyklen.some((z) => z.changed)) {
   lauf(process.execPath, ["scripts/market/build-capability-matrix.mjs"]);
   lauf(process.execPath, ["scripts/vu2/build-product-capabilities.mjs"]);

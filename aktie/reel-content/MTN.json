@@ -1,0 +1,87 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "MTN",
+  "stand": "2026-12-13",
+  "datenstand": "2026-10-31",
+  "hook": "Ein Skikonzern, der seine Saisonkarten schon *im Sommer* verkauft.",
+  "satz": "Vail Resorts betreibt Skigebiete wie Vail, Whistler Blackcomb und Park City und verkauft mit dem Epic Pass Saisonkarten für alle zusammen.",
+  "karte": "Skigebiete mit Jahreskarte",
+  "bausteine": [
+    { "icon": "card", "name": "Epic Pass" },
+    { "icon": "pin", "name": "Skigebiete" },
+    { "icon": "home", "name": "Hotels" }
+  ],
+  "segmente": {
+    "gj": 2026,
+    "einheit": "Mrd. $",
+    "items": [
+      { "name": "Berge (Mountain)", "icon": "pin", "umsatz": 2.503, "gewinn": 0.729, "text": "Lifte, Skischule, Gastronomie und Verleih. 2,50 Mrd. $ Umsatz, 0,73 Mrd. $ EBITDA laut Bericht." },
+      { "name": "Hotels (Lodging)", "icon": "home", "umsatz": 0.329, "gewinn": 0.016, "text": "Hotels und Ferienwohnungen an den Skigebieten. 0,33 Mrd. $ Umsatz, 0,02 Mrd. $ EBITDA laut Bericht." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2026,
+    "items": [
+      { "name": "Liftkarten und Pässe", "icon": "card", "anteil": 51, "text": "Saisonkarten wie der Epic Pass und Tageskarten an der Kasse." },
+      { "name": "Hotels", "icon": "home", "anteil": 12, "text": "Übernachtungen in eigenen Hotels und Ferienwohnungen." },
+      { "name": "Skischule", "icon": "users", "anteil": 10, "text": "Kurse und Privatstunden in den Skigebieten." },
+      { "name": "Läden und Verleih", "icon": "store", "anteil": 10, "text": "Sportgeschäfte und Verleih von Ski und Snowboards." },
+      { "name": "Gastronomie", "icon": "food", "anteil": 8, "text": "Restaurants und Hütten auf und an den Pisten." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 9, "text": "Weitere Einnahmen der Skigebiete, dazu ein kleines Immobiliengeschäft." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Hotels bringen 12 % vom Umsatz. Wie viel Prozent vom EBITDA der Resorts?",
+    "antwort": 2,
+    "einheit": "%",
+    "text": "16,3 von 745,7 Mio. $ EBITDA der Resorts kamen im Geschäftsjahr 2026 aus den Hotels. Den Rest verdienen die Berge."
+  },
+  "staerken": [
+    { "icon": "card", "titel": "Geld vor dem Winter", "kurz": "Pässe werden vorab verkauft.", "text": "Der Epic Pass wird lange vor der Saison verkauft. 2026 stieg der Umsatz mit Pässen um 3,9 %, obwohl der gesamte Liftumsatz um 3,5 % sank." },
+    { "icon": "globe", "titel": "Viele Berge, ein Pass", "kurz": "USA, Kanada, Schweiz, Australien.", "text": "Zu Vail gehören bekannte Gebiete wie Vail, Breckenridge, Whistler Blackcomb und Stowe sowie Skigebiete in der Schweiz und in Australien." },
+    { "icon": "dollar", "titel": "Höhere Preise je Besuch", "kurz": "Plus 11,5 % je Skitag.", "text": "Der durchschnittliche Erlös je Skitag stieg im Geschäftsjahr 2026 um 11,5 % auf 94,85 $." }
+  ],
+  "risiken": [
+    { "icon": "drop", "titel": "Wetter und Schnee", "kurz": "Weniger Schnee, weniger Gäste.", "text": "Die Zahl der Skitage fiel im Geschäftsjahr 2026 um 13,4 % auf rund 15,3 Mio. Der Umsatz der Berge sank um 4,8 %." },
+    { "icon": "down", "titel": "Weniger verkaufte Pässe", "kurz": "Minus 12 % für 2026/27.", "text": "Bis zum 07.12.2026 wurden rund 12 % weniger Pässe für die Saison 2026/27 verkauft als ein Jahr zuvor, der Erlös lag rund 5 % tiefer." },
+    { "icon": "bank", "titel": "Schulden und hohe Fixkosten", "kurz": "Netto 3,9-fach EBITDA.", "text": "Lifte und Personal kosten auch bei wenig Besuch: Das EBITDA der Berge fiel 2026 um 11,2 %. Am 31.10.2026 lagen die Nettoschulden bei 2,82 Mrd. $, dem 3,9-Fachen des EBITDA." }
+  ],
+  "quiz": {
+    "frage": "Was bringt Vail Resorts den meisten Umsatz?",
+    "optionen": ["Hotels", "Liftkarten und Pässe", "Skischule"],
+    "richtig": 1,
+    "text": "Liftkarten und Pässe brachten 2026 1,45 Mrd. $, rund 51 % vom Umsatz."
+  },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Skifahrer und Snowboarder; Pässe brachten 2026 rund 70 % des Liftumsatzes." },
+      { "icon": "pin", "titel": "Wofür", "text": "Zutritt zu 42 Skigebieten, dazu Skischule, Verleih, Essen und Hotels." },
+      { "icon": "card", "titel": "Wie das Geld fließt", "text": "Saisonkarten vorab bezahlt, über die Saison verteilt gebucht; dazu Tageskarten." }
+    ],
+    "beleg": [1, 0]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["netzwerk"],
+    "satz": "Wer den Epic Pass hat, fährt alle Vail-Gebiete ohne Tageskarte; laut Bericht bindet er Gäste: 2026 brachten Pässe 70 % des Liftumsatzes, 73 % der Besuche.",
+    "vergleich": [
+      { "name": "Ikon Pass", "text": "Nennt der Bericht als konkurrierenden Pass für mehrere Skigebiete." },
+      { "name": "Indy Pass", "text": "Nennt der Bericht als konkurrierenden Pass für mehrere Skigebiete." }
+    ],
+    "begruendung": "Vorsprung nur im Skimarkt. Operative Marge 2019 bis 2026 zwischen 11 % und 24 %; verkaufte Pässe für 2026/27 bis 07.12.2026 rund 12 % unter Vorjahr.",
+    "beleg": [1, 0, 3, 5]
+  },
+  "zuletzt": [
+    { "datum": "2026-12-09", "art": "ergebnis", "text": "Erstes Quartal 2027: Pass-Absatz für 2026/27 bis 07.12. rund 12 % weniger Einheiten, Erlös rund 5 % tiefer als im Vorjahr.", "beleg": [3] },
+    { "datum": "2026-09-28", "art": "ergebnis", "text": "Geschäftsjahr 2026: Liftumsatz 1,45 Mrd. $ (minus 3,5 %), Skitage minus 13,4 %; Passumsatz plus 3,9 %.", "beleg": [0] },
+    { "datum": "2026-07-29", "art": "sonstiges", "text": "William Hornbuckle, Chef von MGM Resorts, kommt ab 03.08.2026 in den Verwaltungsrat, der damit auf zehn Mitglieder wächst.", "beleg": [4] }
+  ],
+  "belege": [
+    { "titel": "Vail Resorts: Ergebnisse viertes Quartal und Geschäftsjahr 2026, Ausblick 2027 (Exhibit 99.1 zum 8-K vom 28.09.2026)", "url": "https://www.sec.gov/Archives/edgar/data/812011/000081201126000048/a20260731pressrelease.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Vail Resorts: Jahresbericht Form 10-K für das Geschäftsjahr 2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/0000812011/000081201126000049/mtn-20260731.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Vail Resorts: 8-K vom 19.10.2026 (Änderung des Kreditvertrags)", "url": "https://www.sec.gov/Archives/edgar/data/812011/000081201126000147/mtn-20261016.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Vail Resorts: Ergebnisse erstes Quartal Geschäftsjahr 2027 bis 31.10.2026 (Exhibit 99.1 zum 8-K vom 09.12.2026)", "url": "https://www.sec.gov/Archives/edgar/data/812011/000081201126000180/a20261031pressrelease.htm", "abgerufen": "2026-12-10" },
+    { "titel": "Vail Resorts: Form 8-K, William Hornbuckle im Verwaltungsrat (29.07.2026)", "url": "https://www.sec.gov/Archives/edgar/data/0000812011/000081201126000032/mtn-20260729.htm", "abgerufen": "2026-12-13" },
+    { "titel": "SEC XBRL-Jahresdaten Vail Resorts (Umsatz, operatives Ergebnis 2019 bis 2026)", "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000812011.json", "abgerufen": "2026-12-13" }
+  ]
+}

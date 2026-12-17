@@ -74,7 +74,8 @@
       if (!t.rowId || !meta) return null;
       var u = (meta.rows || []).find(function (r) { return r.universeId === universeId; });
       var row = u && (u.rows || []).find(function (r) { return r.rowId === t.rowId; });
-      return row && row.returned > 0 ? row.returned : null;
+      /* Alle Aktien im Kern des Themas (Regel), nicht nur die ausgelieferten Karten. */
+      return row && row.returned > 0 ? (row.matched > row.returned ? row.matched : row.returned) : null;
     }
   };
 })(window);

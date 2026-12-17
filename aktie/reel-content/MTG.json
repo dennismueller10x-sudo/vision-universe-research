@@ -1,0 +1,63 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "MTG",
+  "stand": "2026-12-13",
+  "datenstand": "2026-09-30",
+  "hook": "Diese Versicherung zahlt, wenn *fremde* Hauskäufer ihren Kredit nicht bedienen.",
+  "satz": "Ein US-Hypothekenversicherer: Er schützt Banken vor Ausfällen bei Baukrediten von Käufern mit wenig Eigenkapital.",
+  "karte": "Versicherer für Hauskredite",
+  "bausteine": [
+    { "icon": "home", "name": "Hauskredite" },
+    { "icon": "shield", "name": "Versicherung" },
+    { "icon": "bank", "name": "Kapitalanlage" }
+  ],
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz 2025 waren Versicherungsprämien?",
+    "antwort": 80,
+    "einheit": "%",
+    "text": "965,8 von 1.213,6 Mio. $ Umsatz waren verdiente Prämien. Fast der ganze Rest waren Erträge aus Kapitalanlagen (246,3 Mio. $)."
+  },
+  "staerken": [
+    { "icon": "home", "titel": "Großer Versicherungsbestand", "kurz": "Über 303 Mrd. $ versichert.", "text": "Ende 2025 versicherte MGIC Kredite über 303,1 Mrd. $, verteilt auf rund 1,1 Mio. Darlehen. Ende September 2026 waren es 307,3 Mrd. $." },
+    { "icon": "loop", "titel": "Wiederkehrende Prämien", "kurz": "Kunden zahlen meist monatlich.", "text": "Prämien fließen über die Laufzeit der Kredite. 2025 blieben 84,8 % der versicherten Kredite ein Jahr später im Bestand." },
+    { "icon": "pct", "titel": "Hoher Gewinnanteil", "kurz": "738 Mio. $ Gewinn 2025.", "text": "Bei 1.213,6 Mio. $ Umsatz blieben 2025 rund 738 Mio. $ Nettogewinn, weil wenige Schäden anfielen. In den ersten neun Monaten 2026 waren es 522,4 Mio. $ nach 569,0 Mio. $." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Immobilienkrise", "kurz": "Ausfälle steigen in Rezessionen.", "text": "Verlieren viele Hausbesitzer ihren Job oder fallen die Hauspreise, steigen die Zahlungsausfälle und damit die Schäden stark." },
+    { "icon": "building", "titel": "Abhängig von Fannie und Freddie", "kurz": "Deren Regeln bestimmen das Geschäft.", "text": "Die staatsnahen Hypothekenaufkäufer Fannie Mae und Freddie Mac legen fest, welche Versicherer und welches Kapital sie akzeptieren." },
+    { "icon": "users", "titel": "Wenige, starke Wettbewerber", "kurz": "Preiskampf um Neugeschäft.", "text": "Mehrere Hypothekenversicherer bieten ein sehr ähnliches Produkt an. Banken wählen oft nach Preis." }
+  ],
+  "quiz": {
+    "frage": "Wie viele Kredite waren Ende 2025 bei MGIC in Zahlungsverzug?",
+    "optionen": ["Rund 2.700", "Rund 27.000", "Rund 270.000"],
+    "richtig": 1,
+    "text": "27.072 von 1.112.727 versicherten Krediten waren im Verzug, also rund 2,4 %."
+  },
+  "belege": [
+    { "titel": "MGIC Investment: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, SEC 8-K vom 02.02.2026)", "url": "https://www.sec.gov/Archives/edgar/data/876437/000087643726000006/a123125exhibit99q42025er.htm", "abgerufen": "2026-12-09" },
+    { "titel": "MGIC Investment: Ergebnisse drittes Quartal 2026 (Pressemitteilung, SEC 8-K vom 04.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/876437/000087643726000032/a093026exhibit99q32026er.htm", "abgerufen": "2026-12-09" },
+    { "titel": "MGIC Investment: Quartalsbericht Form 10-Q bis 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/876437/000087643726000033/mtg-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "MGIC Investment: Jahresbericht Form 10-K 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/876437/000087643726000010/mtg-20251231.htm", "abgerufen": "2026-12-09" }
+  ],
+  "geschaeft": {
+    "schritte": [
+      { "icon": "home", "titel": "Wer zahlt", "text": "Meist zahlen die Hauskäufer die Prämie; Kunden von MGIC sind Banken und andere Kreditgeber." },
+      { "icon": "shield", "titel": "Wofür", "text": "Die Police deckt Verluste des Kreditgebers, wenn ein Kredit mit wenig Eigenkapital ausfällt." },
+      { "icon": "loop", "titel": "Wie das Geld fließt", "text": "Monatliche Prämie bei rund 97 % der Neuabschlüsse 2025; der Rest einmalig oder jährlich." }
+    ],
+    "beleg": [3, 0]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["lizenz"],
+    "satz": "Nur sechs private Hypothekenversicherer sind aktiv; MGIC ist in allen 50 Staaten lizenziert, von Fannie und Freddie zugelassen und hatte 2025 19,4 % der Neuabschlüsse.",
+    "vergleich": [
+      { "name": "FHA, VA und USDA", "text": "Staatliche Programme hatten 2025 rund 62,0 % der Kredite mit wenig Eigenkapital (2024: 58,9 %)." }
+    ],
+    "begruendung": "Der Bericht nennt keine privaten Wettbewerber mit Zahlen; Banken wählen nach Prämie, Vorgaben und Finanzkraft. Belegt sind nur der kleine Anbieterkreis, die Zulassung und der Anteil.",
+    "beleg": [3, 1]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-04", "art": "ergebnis", "text": "Drittes Quartal 2026: 175,0 Mio. $ Gewinn bei 299,1 Mio. $ Umsatz; versicherter Bestand 307,3 Mrd. $.", "beleg": [1] }
+  ]
+}

@@ -181,6 +181,8 @@ export async function run({ root = ROOT, out = SD.OUT_DIR, asOf = isoOf(new Date
       shares: { name: "Aktienbasis der Discover-Aktiendatei (SEC, split-bestätigt)", path: "discover/data/stocks/US_REAL/<T>.json#fundamentals.valuation.marketCap" }
     },
     levels: SD.LEVELS,
+    pressure: { label: "Short-Druck 0–100: Rang unter den US-Aktien mit Short-Quote und Days to Cover. Beschreibung, keine Empfehlung, kein Quant-Faktor.",
+      weights: SD.PRESSURE_WEIGHTS, bands: SD.PRESSURE_BANDS, parts: { q: "Short-Quote", d: "Days to Cover", g: "Veränderung zum Stichtag davor", v: "Short-Anteil am Umsatz, Ø 20 Tage" } },
     shardBy: "core/identity.js#shardKey",
     counts: { ...counts, shards: Object.keys(shards).length }
   };

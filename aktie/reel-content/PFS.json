@@ -1,0 +1,88 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "PFS",
+  "stand": "2026-12-13",
+  "datenstand": "2026-09-30",
+  "hook": "Eine Regionalbank, die nebenbei *Versicherungen* vermittelt.",
+  "satz": "Provident ist eine Regionalbank aus New Jersey mit knapp 26 Mrd. $ Bilanzsumme, die vor allem Firmen und Immobilieninvestoren Kredite gibt.",
+  "karte": "Regionalbank aus New Jersey",
+  "bausteine": [
+    { "icon": "bank", "name": "Kredite" },
+    { "icon": "wallet", "name": "Einlagen" },
+    { "icon": "shield", "name": "Versicherung" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsüberschuss", "icon": "pct", "anteil": 87, "text": "Zinsen aus Krediten minus Zinsen auf Einlagen: 760,6 Mio. $ im Jahr 2025." },
+      { "name": "Gebühren", "icon": "card", "anteil": 5, "text": "Konto-, Karten- und Kreditgebühren: 42,8 Mio. $." },
+      { "name": "Vermögensverwaltung", "icon": "chart", "anteil": 3, "text": "Anlageberatung und Verwaltung von Kundenvermögen: 29,3 Mio. $." },
+      { "name": "Versicherungsmakler", "icon": "shield", "anteil": 2, "text": "Provisionen der Versicherungsagentur Provident Protection Plus: 18,3 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 2, "text": "Weitere Erträge, etwa aus Beteiligungen und Verkäufen." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Kredite sind Firmen- und Gewerbekredite?",
+    "antwort": 88,
+    "einheit": "%",
+    "text": "Ende September 2026 waren 87,5 % des Kreditbuchs gewerbliche Kredite, darunter Gewerbe- und Mehrfamilienimmobilien."
+  },
+  "staerken": [
+    { "icon": "up", "titel": "Fusion verdaut", "kurz": "Gewinn 2025: 291,2 Mio. $.", "text": "Nach der Übernahme von Lakeland Bancorp stieg der Gewinn 2025 von 115,5 auf 291,2 Mio. $. In den ersten neun Monaten 2026 waren es 226,7 Mio. $." },
+    { "icon": "wallet", "titel": "Breite Einlagenbasis", "kurz": "19,8 Mrd. $ Kundeneinlagen.", "text": "Ende September 2026 standen 19,81 Mrd. $ Einlagen 20,17 Mrd. $ Krediten gegenüber. Die Kredite sind fast vollständig durch Einlagen finanziert." },
+    { "icon": "loop", "titel": "Treue Versicherungskunden", "kurz": "Über 90 % bleiben.", "text": "Die Versicherungsagentur hält laut Bank über 90 % ihrer Kunden und liefert Erträge, die nicht vom Zinsniveau abhängen." }
+  ],
+  "risiken": [
+    { "icon": "building", "titel": "Gewerbeimmobilien", "kurz": "Großer Teil der Kredite.", "text": "Gewerbliche Hypotheken machten Ende September 2026 rund 7,6 Mrd. $ aus. Fallen Immobilienwerte, können Kreditausfälle steigen." },
+    { "icon": "pct", "titel": "Abhängig von Zinsen", "kurz": "87 % der Erträge 2025 waren Zinsen.", "text": "Fast alle Erträge kommen aus dem Zinsüberschuss. Im August 2026 ersetzte die Bank eine nachrangige Anleihe zu 2,875 % durch 175 Mio. $ neue zu 6,50 % mit Laufzeit bis 2036." },
+    { "icon": "pin", "titel": "Regionale Bindung", "kurz": "Vor allem NJ, PA und NY.", "text": "Die Bank arbeitet in New Jersey, Pennsylvania und New York. Eine Schwäche dieser Regionen trifft das ganze Kreditbuch." }
+  ],
+  "quiz": {
+    "frage": "Woher kommt der größte Teil der Erträge von Provident?",
+    "optionen": ["Zinsen aus Krediten", "Versicherungen", "Vermögensverwaltung"],
+    "richtig": 0,
+    "text": "Der Zinsüberschuss brachte 2025 rund 87 % der Erträge, Versicherungen nur gut 2 %."
+  },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "building", "titel": "Wer zahlt", "text": "Firmen und Immobilieninvestoren zahlen Zinsen; 87,5 % des Kreditbuchs sind gewerblich." },
+      { "icon": "bank", "titel": "Wofür", "text": "Kredite, Konten und Karten, dazu Versicherungen und Vermögensverwaltung über 141 Filialen." },
+      { "icon": "pct", "titel": "Wie das Geld fließt", "text": "Zinsüberschuss 2025: 760,6 Mio. $ (87 % der Erträge), dazu Gebühren von 42,8 Mio. $." }
+    ],
+    "beleg": [4, 0, 1]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Kredite und Konten bieten viele Banken; Provident hält laut Bericht 4,70 % der Einlagen in New Jersey (Stand Juni 2025), bei 141 Filialen.",
+    "worauf": [
+      { "icon": "pct", "titel": "Zinsmarge", "text": "Im dritten Quartal 2026 lag die Zinsmarge bei 3,50 % (Vorjahr 3,43 %); Einlagen kosteten 2,02 %." },
+      { "icon": "building", "titel": "Gewerbekredite", "text": "87,5 % der Kredite sind gewerblich; Verluste in diesem Kreditbuch trägt die Bank selbst." },
+      { "icon": "users", "titel": "Größere Mitbewerber", "text": "Laut Jahresbericht haben einzelne Banken im Gebiet deutlich mehr Mittel als Provident." }
+    ],
+    "begruendung": "Kernkonten machen 82,9 % der Einlagen aus, doch ein Preisvorteil gegenüber anderen Banken ist nicht belegt; der Bericht nennt Wettbewerber mit mehr Mitteln.",
+    "beleg": [4, 1]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-10-29",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Gewinn 69,2 Mio. $, Zinsmarge 3,50 %, Einlagen 19,81 Mrd. $.",
+      "beleg": [1]
+    },
+    {
+      "datum": "2026-06-23",
+      "art": "chefwechsel",
+      "text": "Adriano Duarte wird ab 1. Juli 2026 Finanzchef (CFO) und bleibt Chief Accounting Officer.",
+      "beleg": [5]
+    }
+  ],
+  "belege": [
+    { "titel": "Provident Bank: Pressemitteilung zum Gesamtjahr 2025", "url": "https://www.provident.bank/press-releases/provident-financial-services-inc-announces-fourth-quarter-and-full-year-earnings-for-2025", "abgerufen": "2026-12-06" },
+    { "titel": "Provident: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1178970/000162828026068115/a093026earningsrelease.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Provident: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1178970/000162828026071762/pfs-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Provident: Ausgabe nachrangiger Anleihen über 175 Mio. $ (Form 8-K, 24.08.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1178970/000155278126000462/e26361_pfs-8k.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Provident: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1178970/000162828026012814/pfs-20251231.htm", "abgerufen": "2026-12-13" },
+    { "titel": "Provident: neuer Finanzchef Adriano Duarte (Form 8-K, 23.06.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1178970/000162828026044966/pfs-20260618.htm", "abgerufen": "2026-12-13" }
+  ]
+}

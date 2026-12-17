@@ -71,6 +71,16 @@
     { id: 'tax_rate', label: 'Steuerquote', cat: 'profit', kind: 'ratio', q: true, deps: ['income_tax_expense', 'pretax_income'], calc: function (g) { var p = g('pretax_income'); return p > 0 ? div(g('income_tax_expense'), p) : null; }, formula: 'Ertragsteuern ÷ Ergebnis vor Steuern (nur bei positivem Ergebnis)', desc: 'Anteil des Vorsteuerergebnisses, der als Steuer anfällt.' },
     { id: 'rd_ratio', label: 'F&E-Quote', cat: 'profit', kind: 'ratio', deps: ['research_and_development', 'revenue'], calc: function (g) { return margin(g('research_and_development'), g('revenue')); }, formula: 'Forschung & Entwicklung ÷ Umsatz', desc: 'Forschungsaufwand im Verhältnis zum Umsatz.' },
     { id: 'sbc_ratio', label: 'Aktienvergütung zum Umsatz', cat: 'profit', kind: 'ratio', deps: ['stock_based_compensation', 'revenue'], calc: function (g) { return margin(g('stock_based_compensation'), g('revenue')); }, formula: 'Aktienbasierte Vergütung ÷ Umsatz', desc: 'Wie viel des Umsatzes als Aktienvergütung ausgegeben wird.' },
+    { id: 'asset_turnover', label: 'Kapitalumschlag', cat: 'profit', kind: 'multiple', notFin: true, deps: ['revenue', 'total_assets'], calc: function (g) { var a = g('total_assets'); return a > 0 ? div(g('revenue'), a) : null; }, formula: 'Umsatz ÷ Bilanzsumme', desc: 'Wie viel Umsatz jeder Dollar Vermögen im Jahr erzeugt.' },
+    { id: 'piotroski_f', label: 'Piotroski F-Score', cat: 'profit', kind: 'multiple', unit: 'von 9', notFin: true, deps: ['net_income', 'total_assets', 'operating_cash_flow', 'long_term_debt', 'current_assets', 'current_liabilities', 'diluted_weighted_average_shares', 'gross_profit', 'revenue'], calc: piotroski, formula: 'Neun Prüfpunkte je 1 Punkt: Gewinn > 0, operativer Cashflow > 0, Gesamtkapitalrendite gestiegen, Cashflow > Gewinn, langfristige Schulden zur Bilanzsumme gesunken, Liquiditätsgrad gestiegen, keine neuen Aktien, Bruttomarge gestiegen, Kapitalumschlag gestiegen', desc: 'Zählt neun Prüfpunkte zu Ertrag, Verschuldung und Effizienz gegenüber dem Vorjahr (Formel nach Piotroski, 2000). Eine Rechengröße, keine Einstufung.' },
+    // Branchenkennzahlen (nur Banken, Versicherer, REITs; Registry industry_metrics). Ersetzen dort EV/EBITDA und Margen.
+    { id: 'net_interest_income', label: 'Zinsüberschuss', cat: 'guv', kind: 'money', only: 'BANK', base: 'net_interest_income', flow: true, desc: 'Zinserträge abzüglich Zinsaufwand – der Kern des Bankgeschäfts.' },
+    { id: 'efficiency_ratio', label: 'Kosten-Ertrags-Quote', cat: 'profit', kind: 'ratio', only: 'BANK', deps: ['noninterest_expense', 'net_interest_income', 'noninterest_income'], calc: function (g) { var e = g('noninterest_income'), n = g('net_interest_income'); return isNum(e) && n > 0 ? div(g('noninterest_expense'), n + e) : null; }, formula: 'Verwaltungsaufwand ÷ (Zinsüberschuss + Provisions- und sonstige Erträge)', desc: 'Verwaltungskosten je Dollar Ertrag einer Bank.' },
+    { id: 'provision_ratio', label: 'Risikovorsorge zu Krediten', cat: 'profit', kind: 'ratio', only: 'BANK', deps: ['provision_for_credit_losses', 'loans_and_leases_net'], calc: function (g) { var l = g('loans_and_leases_net'); return l > 0 ? div(g('provision_for_credit_losses'), l) : null; }, formula: 'Risikovorsorge für Kreditausfälle ÷ Kredite (netto)', desc: 'Wie viel die Bank im Jahr für erwartete Kreditausfälle zurücklegt.' },
+    { id: 'premiums_earned', label: 'Verdiente Prämien', cat: 'guv', kind: 'money', only: 'INSURER', base: 'premiums_earned', flow: true, desc: 'Versicherungsbeiträge, die auf das Geschäftsjahr entfallen.' },
+    { id: 'loss_ratio', label: 'Schadenquote', cat: 'profit', kind: 'ratio', only: 'INSURER', deps: ['benefits_and_claims_incurred', 'premiums_earned'], calc: function (g) { var p = g('premiums_earned'); return p > 0 ? div(g('benefits_and_claims_incurred'), p) : null; }, formula: 'Versicherungsleistungen und Schäden ÷ verdiente Prämien', desc: 'Anteil der Prämien, der für Schäden und Leistungen gebraucht wird.' },
+    { id: 'ffo_estimate', label: 'FFO, geschätzt', cat: 'cashflow', kind: 'money', only: 'REIT', estimated: true, deps: ['net_income', 'depreciation_and_amortization'], calc: function (g) { var n = g('net_income'), d = g('depreciation_and_amortization'); return isNum(n) && isNum(d) ? n + d : null; }, formula: 'Nettogewinn + Abschreibungen (Näherung: ohne Verkaufsgewinne und Wertminderungen; FFO ist kein SEC-Pflichtwert)', desc: 'Geschätzter Mittelzufluss aus dem Immobilienbestand – die übliche Ertragsgröße bei REITs.' },
+    { id: 'ffo_per_share', label: 'FFO je Aktie, geschätzt', cat: 'cashflow', kind: 'perShare', only: 'REIT', estimated: true, perShareSeries: true, deps: ['net_income', 'depreciation_and_amortization', 'diluted_weighted_average_shares'], calc: function (g) { var n = g('net_income'), d = g('depreciation_and_amortization'), s = g('diluted_weighted_average_shares'); return isNum(n) && isNum(d) && s > 0 ? (n + d) / s : null; }, formula: '(Nettogewinn + Abschreibungen) ÷ verwässerte Aktienanzahl (Näherung)', desc: 'Geschätzter FFO je Aktie; Grundlage des Kurs-FFO-Verhältnisses.' },
     // Cashflow
     { id: 'operating_cash_flow', label: 'Operativer Cashflow', cat: 'cashflow', kind: 'money', base: 'operating_cash_flow', flow: true, q: true, desc: 'Geldzufluss aus dem laufenden Geschäft.' },
     { id: 'capital_expenditures', label: 'Investitionen (Capex)', cat: 'cashflow', kind: 'money', base: 'capital_expenditures', flow: true, q: true, desc: 'Ausgaben für Sachanlagen und Ausrüstung.' },
@@ -89,6 +99,18 @@
     { id: 'debt_to_equity', label: 'Verschuldungsgrad', cat: 'bilanz', kind: 'multiple', u: 'debtToEquity', uBasis: 'FY', deps: ['total_debt', 'stockholders_equity'], calc: function (g) { var e = g('stockholders_equity'); return e > 0 ? div(g('total_debt'), e) : null; }, formula: 'Finanzschulden ÷ Eigenkapital (nur bei positivem Eigenkapital)', desc: 'Schulden im Verhältnis zum Eigenkapital.' },
     { id: 'net_debt_ebitda', label: 'Nettoverschuldung / EBITDA', cat: 'bilanz', kind: 'multiple', u: 'netDebtEbitda', uBasis: 'FY', deps: ['total_debt', 'cash_and_equivalents', 'ebitda'], calc: function (g) { var e = g('ebitda'), d = g('total_debt'), c = g('cash_and_equivalents'); return e > 0 && isNum(d) && isNum(c) ? (d - c) / e : null; }, formula: '(Finanzschulden − Kasse) ÷ EBITDA (nur bei positivem EBITDA)', desc: 'In wie vielen Jahren das EBITDA die Nettoschulden decken würde.' },
     { id: 'book_value_per_share', label: 'Buchwert je Aktie', cat: 'bilanz', kind: 'perShare', perShareSeries: true, deps: ['stockholders_equity', 'shares_outstanding'], calc: function (g) { var s = g('shares_outstanding'); return s > 0 ? div(g('stockholders_equity'), s) : null; }, formula: 'Eigenkapital ÷ ausstehende Aktien', desc: 'Eigenkapital je Aktie.' },
+    { id: 'current_assets', label: 'Umlaufvermögen', cat: 'bilanz', kind: 'money', base: 'current_assets', notFin: true, desc: 'Vermögen, das innerhalb eines Jahres zu Geld wird: Kasse, Forderungen, Vorräte.' },
+    { id: 'current_liabilities', label: 'Kurzfristige Verbindlichkeiten', cat: 'bilanz', kind: 'money', base: 'current_liabilities', notFin: true, desc: 'Schulden, die innerhalb eines Jahres fällig werden.' },
+    { id: 'working_capital', label: 'Working Capital', cat: 'bilanz', kind: 'money', absChange: true, notFin: true, deps: ['current_assets', 'current_liabilities'], calc: function (g) { var a = g('current_assets'), l = g('current_liabilities'); return isNum(a) && isNum(l) ? a - l : null; }, formula: 'Umlaufvermögen − kurzfristige Verbindlichkeiten', desc: 'Kurzfristiges Polster; negativ heißt, kurzfristige Schulden übersteigen das kurzfristige Vermögen.' },
+    { id: 'current_ratio', label: 'Liquiditätsgrad (Current Ratio)', cat: 'bilanz', kind: 'multiple', notFin: true, deps: ['current_assets', 'current_liabilities'], calc: function (g) { var l = g('current_liabilities'); return l > 0 ? div(g('current_assets'), l) : null; }, formula: 'Umlaufvermögen ÷ kurzfristige Verbindlichkeiten', desc: 'Umlaufvermögen je Dollar kurzfristiger Schulden; unter 1 übersteigen die kurzfristigen Schulden das kurzfristige Vermögen.' },
+    { id: 'quick_ratio', label: 'Liquiditätsgrad ohne Vorräte (Quick Ratio)', cat: 'bilanz', kind: 'multiple', notFin: true, deps: ['current_assets', 'inventory', 'current_liabilities'], calc: function (g) { var l = g('current_liabilities'), a = g('current_assets'), i = g('inventory'); return l > 0 && isNum(a) && isNum(i) ? (a - i) / l : null; }, formula: '(Umlaufvermögen − Vorräte) ÷ kurzfristige Verbindlichkeiten', desc: 'Wie der Liquiditätsgrad, aber ohne Vorräte, die erst verkauft werden müssen.' },
+    { id: 'interest_coverage', label: 'Zinsdeckung', cat: 'bilanz', kind: 'multiple', notFin: true, deps: ['operating_income', 'interest_expense'], calc: function (g) { var i = g('interest_expense'); return i > 0 ? div(g('operating_income'), i) : null; }, formula: 'Operatives Ergebnis ÷ Zinsaufwand', desc: 'Wie oft das operative Ergebnis den Zinsaufwand des Jahres deckt.' },
+    { id: 'days_inventory', label: 'Lagerdauer', cat: 'bilanz', kind: 'multiple', unit: 'Tage', notFin: true, deps: ['inventory', 'cost_of_revenue'], calc: function (g) { var c = g('cost_of_revenue'), i = g('inventory'); return c > 0 && isNum(i) && i >= 0 ? i / c * 365 : null; }, formula: 'Vorräte ÷ Herstellungskosten × 365', desc: 'Wie viele Tage die Ware im Durchschnitt im Lager liegt.' },
+    { id: 'days_receivables', label: 'Forderungslaufzeit', cat: 'bilanz', kind: 'multiple', unit: 'Tage', notFin: true, deps: ['receivables', 'revenue'], calc: function (g) { var r = g('revenue'), f = g('receivables'); return r > 0 && isNum(f) && f >= 0 ? f / r * 365 : null; }, formula: 'Forderungen ÷ Umsatz × 365', desc: 'Wie viele Tage Kunden im Durchschnitt bis zur Zahlung brauchen.' },
+    { id: 'goodwill', label: 'Goodwill', cat: 'bilanz', kind: 'money', base: 'goodwill', desc: 'Aufpreis aus Übernahmen über den Buchwert des Gekauften.' },
+    { id: 'goodwill_ratio', label: 'Goodwill und immaterielle Werte zur Bilanzsumme', cat: 'bilanz', kind: 'ratio', deps: ['goodwill', 'intangible_assets', 'total_assets'], calc: function (g) { var a = g('total_assets'), w = g('goodwill'), i = g('intangible_assets'); return a > 0 && isNum(w) ? (w + (isNum(i) ? i : 0)) / a : null; }, formula: '(Goodwill + immaterielle Werte, soweit gemeldet) ÷ Bilanzsumme', desc: 'Anteil des Vermögens aus Übernahmen und nicht greifbaren Werten.' },
+    { id: 'altman_z', label: 'Altman Z-Score', cat: 'bilanz', kind: 'multiple', unit: 'Punkte', notFin: true, deps: ['current_assets', 'current_liabilities', 'retained_earnings', 'operating_income', 'stockholders_equity', 'total_liabilities', 'total_assets'], calc: altmanZ, formula: "Z'' = 6,56 × Working Capital/Bilanzsumme + 3,26 × Gewinnrücklagen/Bilanzsumme + 6,72 × operatives Ergebnis/Bilanzsumme + 1,05 × Eigenkapital/Verbindlichkeiten (Altman 1995, Buchwerte; Verbindlichkeiten ohne Meldung = Bilanzsumme − Eigenkapital)", desc: 'Kennzahl zur Bilanzstärke aus vier Bilanzverhältnissen (Formel nach Altman, 1995). Altman ordnet Werte unter 1,1 dem Bereich erhöhter Ausfallgefahr zu, über 2,6 dem Bereich geringer. Eine Rechengröße, keine Einstufung.' },
+    { id: 'loan_deposit_ratio', label: 'Kredite zu Einlagen', cat: 'bilanz', kind: 'ratio', only: 'BANK', deps: ['loans_and_leases_net', 'deposits'], calc: function (g) { var d = g('deposits'); return d > 0 ? div(g('loans_and_leases_net'), d) : null; }, formula: 'Kredite (netto) ÷ Kundeneinlagen', desc: 'Wie viel der Kundeneinlagen als Kredit vergeben ist; über 100 % finanziert die Bank Kredite auch anders als über Einlagen.' },
     // Aktie & Dividende
     { id: 'shares_outstanding', label: 'Ausstehende Aktien', cat: 'aktie', kind: 'shares', base: 'shares_outstanding', q: true, shareSeries: true, desc: 'Zahl der ausgegebenen Aktien zum Stichtag.' },
     { id: 'diluted_weighted_average_shares', label: 'Aktienanzahl (verwässert)', cat: 'aktie', kind: 'shares', base: 'diluted_weighted_average_shares', shareSeries: true, desc: 'Durchschnittliche Aktienanzahl einschließlich Optionen.' },
@@ -97,6 +119,10 @@
     { id: 'dividends_per_share', label: 'Dividende je Aktie (gezahlt)', cat: 'aktie', kind: 'perShare', perShareSeries: true, deps: ['dividends_paid', 'diluted_weighted_average_shares'], calc: function (g) { var s = g('diluted_weighted_average_shares'), d = g('dividends_paid'); return s > 0 && d > 0 ? d / s : null; }, formula: 'Gezahlte Dividenden ÷ verwässerte Aktienanzahl (Durchschnitt) – berechnet, nicht die beschlossene Dividende', desc: 'Ausgezahlte Dividenden je Aktie.' },
     { id: 'payout_ratio', label: 'Ausschüttungsquote', cat: 'aktie', kind: 'ratio', deps: ['dividends_paid', 'net_income'], calc: function (g) { var n = g('net_income'), d = g('dividends_paid'); return n > 0 && d > 0 ? d / n : null; }, formula: 'Gezahlte Dividenden ÷ Nettogewinn (nur bei Gewinn)', desc: 'Anteil des Gewinns, der als Dividende ausgezahlt wird.' },
     { id: 'dividend_yield', label: 'Dividendenrendite', cat: 'aktie', kind: 'ratio', snap: 'dividendYield', hist: true, desc: 'Dividende der letzten zwölf Monate im Verhältnis zum Kurs. Im Verlauf: gezahlte Dividenden des Geschäftsjahres ÷ Börsenwert nach dem Jahresbericht.' },
+    { id: 'dividend_growth', label: 'Dividendenwachstum', cat: 'aktie', kind: 'growth', perShareGrowth: true, deps: ['dividends_paid', 'diluted_weighted_average_shares'], calc: function (g, gp) { var a = dps(g), b = gp ? dps(gp) : null; return a > 0 && b > 0 ? a / b - 1 : null; }, formula: 'Dividende je Aktie zum Vorjahr – beschlossene Dividende je Aktie, sonst gezahlte Dividenden ÷ verwässerte Aktienanzahl', desc: 'Veränderung der Dividende je Aktie zum Vorjahr; über 3, 5 und 10 Jahre als Rate pro Jahr.' },
+    { id: 'dividend_streak', label: 'Jahre mit steigender Dividende', cat: 'aktie', kind: 'multiple', unit: 'Jahre', streak: true, deps: ['dividends_paid', 'diluted_weighted_average_shares'], formula: 'Geschäftsjahre in Folge, in denen die Dividende je Aktie gestiegen ist (bis zum jeweiligen Jahr, nur gemeldete Jahre)', desc: 'Wie viele Jahre in Folge die Dividende erhöht wurde. Gezählt werden nur Jahre mit SEC-Daten (meist ab 2009); eine längere Serie davor ist nicht enthalten.' },
+    { id: 'share_repurchases', label: 'Aktienrückkäufe', cat: 'aktie', kind: 'money', base: 'share_repurchases', flow: true, desc: 'Geld, das im Geschäftsjahr für den Rückkauf eigener Aktien ausgegeben wurde.' },
+    { id: 'shareholder_payout', label: 'Ausschüttung an Aktionäre zum Free Cashflow', cat: 'aktie', kind: 'ratio', notFin: true, deps: ['dividends_paid', 'share_repurchases', 'free_cash_flow'], calc: function (g) { var f = g('free_cash_flow'), d = g('dividends_paid'), r = g('share_repurchases'); return f > 0 && (isNum(d) || isNum(r)) ? ((isNum(d) ? d : 0) + (isNum(r) ? r : 0)) / f : null; }, formula: '(Gezahlte Dividenden + Aktienrückkäufe, soweit gemeldet) ÷ Free Cashflow', desc: 'Wie viel des frei verfügbaren Geldes an die Aktionäre zurückfließt; über 100 % fließt mehr zurück, als im Jahr frei verfügbar war.' },
     // Bewertung: aktueller Wert zum Schlusskurs; Verlauf zum Geschaeftsjahresende, wo die Pruefung es traegt (historicalValuation)
     { id: 'market_cap', label: 'Marktkapitalisierung', cat: 'bewertung', kind: 'money', snap: 'mcap', u: 'mcap', hist: true, desc: 'Kurs × ausstehende Aktien.' },
     { id: 'enterprise_value', label: 'Unternehmenswert (EV)', cat: 'bewertung', kind: 'money', snap: 'ev', u: 'ev', hist: true, desc: 'Marktkapitalisierung plus Finanzschulden minus Kasse.' },
@@ -122,6 +148,41 @@
     var growth = r / r0 - 1;
     return growth <= 3 ? growth + m : null;
   }
+  /* Dividende je Aktie eines Zeitraums: beschlossen (gemeldet), sonst gezahlt ÷ verwaesserte Aktienanzahl. */
+  function dps(g) {
+    var dd = g('dividends_declared_per_share'); if (dd > 0) return dd;
+    var s = g('diluted_weighted_average_shares'), d = g('dividends_paid'); return s > 0 && d > 0 ? d / s : null;
+  }
+  /* Piotroski (2000): neun Pruefpunkte aus diesem und dem Vorjahr; ohne alle Eingaben keine Zahl. */
+  function piotroski(g, gp) {
+    if (!gp) return null;
+    var ta = g('total_assets'), ta0 = gp('total_assets'), ni = g('net_income'), ni0 = gp('net_income'), cfo = g('operating_cash_flow');
+    var ltd = g('long_term_debt'), ltd0 = gp('long_term_debt'), ca = g('current_assets'), cl = g('current_liabilities'), ca0 = gp('current_assets'), cl0 = gp('current_liabilities');
+    var sh = g('diluted_weighted_average_shares'), sh0 = gp('diluted_weighted_average_shares'), gpf = g('gross_profit'), gpf0 = gp('gross_profit'), rv = g('revenue'), rv0 = gp('revenue');
+    var xs = [ta, ta0, ni, ni0, cfo, ca, cl, ca0, cl0, sh, sh0, gpf, gpf0, rv, rv0];
+    if (!xs.every(isNum) || !(ta > 0 && ta0 > 0 && cl > 0 && cl0 > 0 && rv > 0 && rv0 > 0)) return null;
+    var lev = isNum(ltd) ? ltd / ta : 0, lev0 = isNum(ltd0) ? ltd0 / ta0 : 0;
+    var pts = [ni > 0, cfo > 0, ni / ta > ni0 / ta0, cfo > ni, lev <= lev0, ca / cl > ca0 / cl0, sh <= sh0 * 1.005, gpf / rv > gpf0 / rv0, rv / ta > rv0 / ta0];
+    return pts.filter(Boolean).length;
+  }
+  /* Altman Z'' (1995) fuer Nicht-Produzenten und Produzenten gleichermassen, nur Buchwerte. */
+  function altmanZ(g) {
+    var ta = g('total_assets'), ca = g('current_assets'), cl = g('current_liabilities'), re = g('retained_earnings'), ebit = g('operating_income'), eq = g('stockholders_equity'), tl = g('total_liabilities');
+    if (!isNum(tl) && isNum(ta) && isNum(eq)) tl = ta - eq;
+    if (!(ta > 0) || !(tl > 0) || ![ca, cl, re, ebit, eq].every(isNum)) return null;
+    return 6.56 * (ca - cl) / ta + 3.26 * re / ta + 6.72 * ebit / ta + 1.05 * eq / tl;
+  }
+  /* Branche aus dem SEC-SIC (wie quant/config/sec-metric-registry.json industries). */
+  var IND_SIC = { BANK: [[6020, 6036], [6099, 6099], [6111, 6111], [6141, 6141], [6153, 6153], [6159, 6163]], INSURER: [[6311, 6399], [6411, 6411]], REIT: [[6798, 6798]] };
+  function industryOf(b) {
+    var c = b && /^\d{4}$/.test(b.sic4 || '') ? Number(b.sic4) : null; if (c === null) return null;
+    for (var k in IND_SIC) if (IND_SIC[k].some(function (r) { return c >= r[0] && c <= r[1]; })) return k;
+    return null;
+  }
+  /* Gilt die Kennzahl fuer dieses Unternehmen? Branchenkennzahlen nur in ihrer Branche; Bilanzkennzahlen des
+   * Industriegeschaefts sind bei Banken und Versicherern nicht definiert (Grund FIN_NA statt leer). */
+  function applies(def, b) { return !def.only || industryOf(b) === def.only; }
+  function finNa(def, b) { var i = industryOf(b); return !!def.notFin && (i === 'BANK' || i === 'INSURER'); }
   function margin(x, rev) { if (!(rev > 0) || !isNum(x)) return null; var m = x / rev; return Math.abs(m) <= 1.5 ? m : null; }
   function roic(g) {
     var op = g('operating_income'), eq = g('stockholders_equity'), debt = g('total_debt'), cash = g('cash_and_equivalents');
@@ -252,6 +313,8 @@
     if (b && def.snap && def.hist && period === 'annual' && b.valuation && b.valuation.series[def.id]) return b.valuation.series[def.id];
     if (!b || def.snap) return [];
     if (period === 'quarterly' && !def.q) return [];
+    if (!applies(def, b) || finNa(def, b)) return [];
+    if (def.streak) return streakSeries(b, def);
     var keys = axis(b, period), prevKey = function (k) { return period === 'quarterly' ? k - 4 : k - 1; };
     var rows = keys.map(function (k) {
       var info = keyInfo(b, period, k), r = null;
@@ -270,7 +333,8 @@
         } else if (now && pr) r = { v: null, reason: 'NOT_POSITIVE' };
       } else if (def.calc) {
         var g = getter(b, period, k), v = def.calc(g, getter(b, period, prevKey(k)));
-        if (isNum(v)) { var src = baseRow(b, def.deps[0], period, k); r = { v: v, end: src ? src.end : info.end, filed: src ? src.filed : null, accn: src ? src.accn : null }; }
+        if (isNum(v) && def.perShareGrowth && period === 'annual' && splitBetween(b, k - 1, k)) r = { v: null, reason: 'SPLIT' };
+        else if (isNum(v)) { var src = baseRow(b, def.deps[0], period, k); r = { v: v, end: src ? src.end : info.end, filed: src ? src.filed : null, accn: src ? src.accn : null }; }
       }
       return Object.assign(info, r && isNum(r.v) ? r : { v: null, gap: true, reason: r && r.reason || null });
     });
@@ -281,6 +345,32 @@
     return first < 0 ? [] : rows.slice(first, last + 1);
   }
   function have(rows) { return rows.filter(function (r) { return isNum(r.v); }); }
+  /* Jahre in Folge mit steigender Dividende je Aktie, je Geschaeftsjahr. Die Dividende je Aktie steht wie gemeldet (nicht
+   * rueckwirkend bereinigt); ueber einen Split hinweg wird das Vorjahr durch das Split-Verhaeltnis geteilt, gerundet auf das
+   * naechste uebliche Verhaeltnis (2:1, 3:1, 4:1 ...), wenn es hoechstens 10 % davon abweicht – sonst endet die Zaehlung. */
+  var SPLIT_RATIOS = [1.5, 2, 2.5, 3, 4, 5, 6, 7, 8, 10, 15, 20];
+  function splitRatio(b, a, z) {
+    var f = 1, ok = true;
+    b.splits.forEach(function (s) { if (s.from >= a && s.to <= z) { var r = SPLIT_RATIOS.filter(function (x) { return Math.abs(s.factor / x - 1) <= 0.1; })[0]; if (r) f *= r; else ok = false; } });
+    return ok ? f : null;
+  }
+  function streakSeries(b, def) {
+    var val = {}; b.years.forEach(function (y) { var v = dps(getter(b, 'annual', y)); if (v > 0) val[y] = v; });
+    var rows = b.years.map(function (y) {
+      var info = keyInfo(b, 'annual', y);
+      if (!(val[y] > 0)) return Object.assign(info, { v: null, gap: true, reason: null });
+      var n = 0, z = y;
+      while (val[z - 1] > 0) {
+        var f = splitRatio(b, z - 1, z);
+        if (!f || !(val[z] > val[z - 1] / f * 1.001)) break;
+        n++; z--;
+      }
+      return Object.assign(info, { v: n });
+    });
+    var first = -1, last = -1;
+    rows.forEach(function (r, i) { if (isNum(r.v)) { if (first < 0) first = i; last = i; } });
+    return first < 0 ? [] : rows.slice(first, last + 1);
+  }
 
   /* Letzte zwoelf Monate aus eigenstaendigen Quartalen: Summe von vier direkt aufeinanderfolgenden Quartalen. */
   function rolling(b, metric) {
@@ -302,6 +392,7 @@
   function current(b, def, ctx) {
     ctx = ctx || {};
     if (def.snap) { var sv = snapValue(def, ctx); return sv; }
+    if (finNa(def, b)) return { v: null, basis: 'FY', label: null, end: null, prev: null, prevLabel: null, fy: null, change: null, reason: 'FIN_NA' };
     var rows = seriesOf(b, def, 'annual'), h = have(rows), last = h[h.length - 1] || null, prev = null;
     if (last) { var pr = rows.filter(function (r) { return r.key === last.key - 1; })[0]; prev = pr && isNum(pr.v) ? pr : null; }
     var out = { v: last ? last.v : null, basis: 'FY', label: last ? 'GJ ' + last.fy : null, end: last ? last.end : null, prev: prev ? prev.v : null, prevLabel: prev ? 'GJ ' + prev.fy : null, fy: last ? last.fy : null };
@@ -597,7 +688,9 @@
   /* Branchenmedian je Geschaeftsjahr (Release, products/fundamental/producer/build-history.mjs#industryMedians). */
   var INDUSTRY_METRICS = ['revenue_growth', 'net_income_growth', 'gross_margin', 'operating_margin', 'ebitda_margin', 'net_margin', 'fcf_margin',
     'roe', 'roa', 'roic', 'tax_rate', 'rd_ratio', 'capex_ratio', 'equity_ratio', 'debt_to_equity', 'net_debt_ebitda', 'payout_ratio',
-    'pe', 'ps', 'pb', 'ev_sales', 'ev_ebitda', 'fcf_yield', 'dividend_yield'];
+    'pe', 'ps', 'pb', 'ev_sales', 'ev_ebitda', 'fcf_yield', 'dividend_yield',
+    // 06.12.2026: Liquiditaet, Zinsdeckung, Qualitaet und Dividende im Branchenvergleich
+    'current_ratio', 'interest_coverage', 'asset_turnover', 'goodwill_ratio', 'altman_z', 'piotroski_f', 'dividend_growth', 'shareholder_payout'];
   var INDUSTRY_SCHEMA = 'vu-fundamental-industry-1.0.0';
   function industryPath(key) { return /^(sic4-\d{4}|sic-\d{2}|sec-[a-z]{2,16})$/.test(key || '') ? HISTORY_BASE + 'industry/' + key + '.json' : null; }
   var PEERS_PATH = HISTORY_BASE + 'peers.json', PEERS_SCHEMA = 'vu-fundamental-peers-1.0.0', PEER_MIN = 5;
@@ -621,7 +714,7 @@
 
   /** Katalog fuer ein Unternehmen: jede Kennzahl mit aktuellem Wert, Reihe (fuer Mini-Diagramm) und Verfuegbarkeit. */
   function catalogFor(b, ctx) {
-    return M.map(function (def) {
+    return M.filter(function (def) { return applies(def, b); }).map(function (def) {
       var cur = b || def.snap ? current(b, def, ctx) : { v: null };
       var rows = b ? seriesOf(b, def, 'annual') : [];
       var qrows = b && def.q ? seriesOf(b, def, 'quarterly') : [];
@@ -631,7 +724,8 @@
 
   /** Zaehlung fuer die Kopfzeile: definiert im Katalog, mit Wert fuer dieses Unternehmen, mit Verlauf. */
   function catalogCounts(list) {
-    return { defined: M.length, available: list.filter(function (x) { return x.available; }).length,
+    // Definiert = fuer dieses Unternehmen definiert (Branchenkennzahlen nur in ihrer Branche).
+    return { defined: list.length, available: list.filter(function (x) { return x.available; }).length,
       withHistory: list.filter(function (x) { return have(x.rows).length > 1; }).length, missing: list.filter(function (x) { return !x.available; }).length };
   }
 
@@ -789,13 +883,14 @@
     if (a >= 1e3) return s + num(a / 1e3, 1) + ' Tsd.' + c;
     return s + num(a, 0) + c;
   }
-  var TIMES = { cash_conversion: 1, debt_to_equity: 1, net_debt_ebitda: 1 };
+  var TIMES = { cash_conversion: 1, debt_to_equity: 1, net_debt_ebitda: 1, current_ratio: 1, quick_ratio: 1, interest_coverage: 1, asset_turnover: 1 };
   function fmt(def, v, cur) {
     if (!isNum(v)) return '–';
     switch (def.kind) {
       case 'ratio': return (v < 0 ? '−' : '') + num(Math.abs(v) * 100, Math.abs(v) >= 10 ? 0 : Math.abs(v) < 0.01 ? 2 : 1) + ' %';
       case 'growth': return (v > 0 ? '+' : v < 0 ? '−' : '±') + num(Math.abs(v) * 100, Math.abs(v) >= 10 ? 0 : 1) + ' %';
-      case 'multiple': return (v < 0 ? '−' : '') + num(Math.abs(v), Math.abs(v) >= 100 ? 0 : Math.abs(v) < 10 && TIMES[def.id] ? 2 : 1) + (TIMES[def.id] ? '×' : '');
+      case 'multiple': return def.unit ? (v < 0 ? '−' : '') + num(Math.abs(v), def.unit === 'Punkte' ? 2 : 0) + ' ' + def.unit
+        : (v < 0 ? '−' : '') + num(Math.abs(v), Math.abs(v) >= 100 ? 0 : Math.abs(v) < 10 && TIMES[def.id] ? 2 : 1) + (TIMES[def.id] ? '×' : '');
       case 'perShare': return (v < 0 ? '−' : '') + num(Math.abs(v), 2) + ' ' + (SYM[cur || 'USD'] || cur);
       case 'shares': var a = Math.abs(v); return a >= 1e9 ? num(v / 1e9, 2) + ' Mrd.' : a >= 1e6 ? num(v / 1e6, 1) + ' Mio.' : num(v, 0);
       default: return money(v, cur);
@@ -844,7 +939,7 @@
     INDUSTRY_METRICS: INDUSTRY_METRICS, INDUSTRY_SCHEMA: INDUSTRY_SCHEMA, industryPath: industryPath, industrySeries: industrySeries,
     PEERS_PATH: PEERS_PATH, PEERS_SCHEMA: PEERS_SCHEMA, PEER_MIN: PEER_MIN, peerIndex: peerIndex, defaultGroup: defaultGroup, closeAfter: closeAfter, HIST_VAL: HIST_VAL, SHARE_TOLERANCE: SHARE_TOLERANCE, catalogCounts: catalogCounts, QUARTER_SUM: QUARTER_SUM, QUARTER_TOL: QUARTER_TOL, PE_TOLERANCE: PE_TOLERANCE, fromDiscover: fromDiscover, seriesOf: seriesOf, current: current, cagr: cagr, catalogFor: catalogFor, rolling: rolling, snapshot: snapshot, splitJumps: splitJumps, SPINOFF_FACTORS: SPINOFF_FACTORS, SPINOFF_EVIDENCE_VERSION: SPINOFF_EVIDENCE_VERSION, splitBasis: splitBasis,
     universe: universe, peerGroup: peerGroup, position: position, median: median, ranking: ranking, industries: industries, analysts: analysts,
-    money: money, fmt: fmt, changeText: changeText, reason: reason, fiscalYearEnd: fiscalYearEnd, historyPath: historyPath, seriesPath: seriesPath, longSeriesPath: longSeriesPath, isNum: isNum };
+    money: money, fmt: fmt, changeText: changeText, reason: reason, industryOf: industryOf, applies: applies, fiscalYearEnd: fiscalYearEnd, historyPath: historyPath, seriesPath: seriesPath, longSeriesPath: longSeriesPath, isNum: isNum };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   global.VUFundamental = global.VUFundamental || {};
   global.VUFundamental.Catalog = api;

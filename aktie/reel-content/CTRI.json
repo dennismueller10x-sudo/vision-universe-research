@@ -1,0 +1,52 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "CTRI",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-27",
+  "hook": "Die Firma, die für Versorger *Gasleitungen* und Stromnetze unter der Straße erneuert.",
+  "satz": "Baut, wartet und ersetzt Leitungen für Strom- und Gasversorger in den USA und Kanada, repariert Netze nach Stürmen. Finanzchef ist seit August 2026 Kelly Youngblood.",
+  "karte": "Netzbauer für Versorger",
+  "bausteine": [
+    { "icon": "drop", "name": "Gasnetze" },
+    { "icon": "bolt", "name": "Stromnetze" },
+    { "icon": "gear", "name": "Wartung" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "US-Gasnetze", "icon": "drop", "umsatz": 1328.1, "text": "Bau und Austausch von Gasleitungen für US-Versorger. 1.328 Mio. $ Umsatz, 71,2 Mio. $ Bruttogewinn." },
+      { "name": "Kanada", "icon": "globe", "umsatz": 246.9, "text": "Arbeiten an Versorgungsnetzen in Kanada. 246,9 Mio. $ Umsatz, 45,8 Mio. $ Bruttogewinn." },
+      { "name": "Strom (Gewerkschaft)", "icon": "bolt", "umsatz": 808.3, "text": "Stromnetz-Arbeiten mit gewerkschaftlich organisierten Teams. 808,3 Mio. $ Umsatz, 71,0 Mio. $ Bruttogewinn." },
+      { "name": "Strom (ohne Gewerk.)", "icon": "bolt", "umsatz": 599.4, "text": "Stromnetz-Arbeiten mit nicht organisierten Teams. 599,4 Mio. $ Umsatz, 58,5 Mio. $ Bruttogewinn." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Umsatzes 2025 kamen aus Gasnetz-Arbeiten in den USA?",
+    "antwort": 45,
+    "einheit": "%",
+    "text": "1.328 von 2.983 Mio. $ Umsatz, also rund 45 %, stammten 2025 aus der Sparte US-Gasnetze."
+  },
+  "staerken": [
+    { "icon": "clock", "titel": "Volle Auftragsbücher", "kurz": "Rund 6,2 Mrd. $ Auftragsbestand.", "text": "Ende September 2026 lag der Auftragsbestand bei etwa 6,2 Mrd. $. Das ist deutlich mehr als der Umsatz eines ganzen Jahres." },
+    { "icon": "loop", "titel": "Laufende Wartung", "kurz": "Netze müssen ständig erneuert werden.", "text": "Alte Gas- und Stromleitungen müssen regelmäßig ersetzt werden. Ein großer Teil der Arbeit ist wiederkehrend und nicht von Stürmen abhängig." },
+    { "icon": "up", "titel": "Rekordquartal", "kurz": "Umsatz im 3. Quartal plus 40 %.", "text": "Im dritten Quartal 2026 (bis 27.09.) stieg der Umsatz um 40 % auf einen Rekordwert von rund 1,2 Mrd. $ (1.192 Mio. $). Der Nettogewinn lag bei 26,9 Mio. $." }
+  ],
+  "risiken": [
+    { "icon": "pct", "titel": "Dünne Marge", "kurz": "Bruttogewinn rund 8 % vom Umsatz.", "text": "Vom Umsatz 2025 blieben nur 246,6 Mio. $ Bruttogewinn, also gut 8 %. Kostenüberschreitungen bei Aufträgen schlagen schnell durch." },
+    { "icon": "users", "titel": "Abhängig von Versorgern", "kurz": "Kunden sind Strom- und Gasversorger.", "text": "Die Aufträge kommen von Strom- und Gasversorgern. Kürzen diese ihre Investitionen in die Netze, fehlt Arbeit." },
+    { "icon": "bolt", "titel": "Schwankende Sturmarbeit", "kurz": "Einsätze nach Stürmen sind unplanbar.", "text": "Nach Stürmen gibt es zusätzliche Reparaturaufträge, 2025 rund 40 Mio. $. Wie viele es in einem Jahr sind, hängt vom Wetter ab." }
+  ],
+  "quiz": {
+    "frage": "Für wen arbeitet Centuri hauptsächlich?",
+    "optionen": ["Autohersteller", "Strom- und Gasversorger", "Supermärkte"],
+    "richtig": 1,
+    "text": "Centuri baut und wartet Leitungsnetze für Strom- und Gasversorger in den USA und Kanada."
+  },
+  "belege": [
+    { "titel": "Centuri: Ergebnisse viertes Quartal und Geschäftsjahr 2025 (SEC Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1981599/000198159926000017/centuriholdingsincex-991xq.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Centuri meldet Rekordumsatz von 3 Mrd. $ für 2025 (Pressemitteilung)", "url": "https://www.barchart.com/story/news/413061/centuri-reports-fourth-quarter-and-fiscal-year-2025-results-achieves-record-annual-revenue-of-3-billion", "abgerufen": "2026-12-06" },
+    { "titel": "Centuri: Ergebnisse drittes Quartal 2026 (SEC Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1981599/000198159926000135/centuriholdingsincex-991xq.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Centuri: Form 8-K vom 12.08.2026, Item 5.02 (neuer Finanzchef)", "url": "https://www.sec.gov/Archives/edgar/data/1981599/000198159926000108/ctri-20260812.htm", "abgerufen": "2026-12-09" }
+  ]
+}

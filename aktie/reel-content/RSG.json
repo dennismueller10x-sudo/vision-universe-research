@@ -1,0 +1,125 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "RSG",
+  "stand": "2026-12-13",
+  "datenstand": "2026-09-30",
+  "hook": "Hier ist Müll ein *Milliardengeschäft*.",
+  "satz": "Ein US-Entsorger, der Müll bei Haushalten und Firmen abholt, auf eigenen Deponien lagert und Sonderabfälle der Industrie behandelt.",
+  "karte": "Müllabfuhr und Deponien der USA",
+  "bausteine": [
+    { "icon": "truck", "name": "Müllabfuhr" },
+    { "icon": "pin", "name": "Deponien" },
+    { "icon": "leaf", "name": "Recycling" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Abholung: Gewerbe", "icon": "store", "anteil": 31, "text": "Kleine Container bei Läden, Büros und Restaurants, meist mit festem Vertrag. 5,06 Mrd. $." },
+      { "name": "Abholung: Großcontainer", "icon": "factory", "anteil": 19, "text": "Große Mulden für Baustellen und Industrie. 3,10 Mrd. $." },
+      { "name": "Abholung: Haushalte", "icon": "home", "anteil": 18, "text": "Mülltonnen vor der Haustür, oft im Auftrag von Städten. 3,01 Mrd. $." },
+      { "name": "Deponien", "icon": "pin", "anteil": 12, "text": "Gebühren von Dritten, die Müll auf den eigenen Deponien abladen. 1,92 Mrd. $." },
+      { "name": "Sonderabfälle", "icon": "flask", "anteil": 11, "text": "Behandlung gefährlicher Abfälle aus Industrie und Energie. 1,77 Mrd. $." },
+      { "name": "Umladestationen", "icon": "truck", "anteil": 5, "text": "Müll wird gesammelt und auf große Lastwagen umgeladen. 0,85 Mrd. $." },
+      { "name": "Recycling & Sonstiges", "icon": "leaf", "anteil": 5, "text": "Sortieren und Weiterverwerten von Wertstoffen und kleinere Geschäfte." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel vom Umsatz kommt allein aus dem Abholen von Müll?",
+    "antwort": 68,
+    "einheit": "%",
+    "text": "11,2 von 16,6 Mrd. $ Umsatz kamen 2025 aus der Abholung, also 67,7 %."
+  },
+  "staerken": [
+    { "icon": "pin", "titel": "Eigene Deponien", "kurz": "207 aktive Deponien.", "text": "Für Bau und Betrieb einer Deponie sind laut Bericht Genehmigungen nötig. 2025 landeten 67 % des eingesammelten Mülls auf eigenen oder selbst betriebenen Deponien." },
+    { "icon": "loop", "titel": "Müll fällt immer an", "kurz": "Auch in schwachen Jahren.", "text": "Haushalte und Läden brauchen die Abfuhr jede Woche, meist mit laufendem Vertrag. Die Abholung brachte 2025 rund 68 % vom Umsatz." },
+    { "icon": "up", "titel": "Preise steigen mit", "kurz": "Kernpreis im 3. Quartal 2026: +5,3 %.", "text": "Im Quartal bis 30.09.2026 erhöhten Preissteigerungen den Umsatz um 5,3 %, im vierten Quartal 2025 um 5,8 %. Die bereinigte EBITDA-Marge lag zuletzt bei 31,8 %." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Weniger Müll vom Bau", "kurz": "Mengen leicht gesunken.", "text": "Geringere Mengen drückten den Umsatz im vierten Quartal 2025 um 1,0 % und im Quartal bis 30.09.2026 um 0,6 %. Wird weniger gebaut oder produziert, bleiben Mulden leer." },
+    { "icon": "flask", "titel": "Schwankende Sonderabfall-Sparte", "kurz": "2025 gesunken, 2026 wieder gestiegen.", "text": "Das Geschäft mit Sonderabfällen hängt an Industrie und Einmal-Aufträgen. 2025 sank der Umsatz von 1,84 auf 1,77 Mrd. $, im Quartal bis 30.09.2026 stieg er auf 529 Mio. $ (Vorjahr 433)." },
+    { "icon": "scale", "titel": "Umweltauflagen", "kurz": "Deponien bleiben lange teuer.", "text": "Deponien müssen nach der Schließung jahrzehntelang überwacht werden. Für das Superfund-Gelände West Lake in Missouri schätzt die EPA 392 Mio. $ Kosten; Republic bestreitet die Haftung." }
+  ],
+  "quiz": {
+    "frage": "Welche Kunden bringen bei der Abholung den meisten Umsatz?",
+    "optionen": ["Haushalte", "Gewerbe (kleine Container)", "Baustellen und Industrie"],
+    "richtig": 1,
+    "text": "Kleine Container fürs Gewerbe brachten 2025 mit 5,06 Mrd. $ rund 31 % vom Umsatz."
+  },
+  "belege": [
+    { "titel": "Republic Services: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Form 8-K, Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/0001060391/000106039126000093/exhibit991q42025.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Republic Services, Inc. Reports Fourth Quarter and Full-Year 2025 Results; Provides 2026 Full-Year Financial Guidance", "url": "https://investor.republicservices.com/node/29876", "abgerufen": "2026-12-06" },
+    { "titel": "Republic Services: Ergebnisse drittes Quartal 2026 (Form 8-K Exhibit 99.1, 29.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1060391/000106039126000326/exhibit991q32026.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Republic Services: Quartalsbericht bis 30.09.2026 (Form 10-Q, Zukäufe, Umweltverfahren)", "url": "https://www.sec.gov/Archives/edgar/data/1060391/000106039126000327/rsg-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Republic Services: Anleihen über 1,2 Mrd. $ (Form 8-K, 24.06.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1060391/000119312526279862/d168156d8k.htm", "abgerufen": "2026-12-09" },
+    {
+      "titel": "Republic Services: Jahresbericht (Form 10-K) 2025",
+      "url": "https://www.sec.gov/Archives/edgar/data/1060391/000106039126000094/rsg-20251231.htm",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "titel": "Waste Management: Jahresbericht (Form 10-K) 2025 (Deponien, Wettbewerb)",
+      "url": "https://www.sec.gov/Archives/edgar/data/823768/000110465926012049/wm-20251231x10k.htm",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "titel": "Waste Connections: Jahresbericht (Form 10-K) 2025 (Wettbewerb)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1318220/000110465926013700/wcn-20251231x10k.htm",
+      "abgerufen": "2026-12-13"
+    }
+  ],
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "users",
+        "titel": "Wer zahlt",
+        "text": "Städte und Haushalte, Gewerbe, Bau und Industrie; Verträge laufen meist 1 bis 5 Jahre."
+      },
+      {
+        "icon": "truck",
+        "titel": "Wofür",
+        "text": "Müll abholen, umladen, auf Deponien lagern; dazu Recycling und Sonderabfälle der Industrie."
+      },
+      {
+        "icon": "wallet",
+        "titel": "Wie das Geld fließt",
+        "text": "Gebühr je Dienst und Vertrag: Abholung 68 % des Umsatzes, Deponiegebühren Dritter 12 %."
+      }
+    ],
+    "beleg": [
+      5
+    ]
+  },
+  "burggraben": {
+    "fall": "klar",
+    "arten": [
+      "kosten",
+      "lizenz"
+    ],
+    "satz": "Eigene Deponien sichern Platz für den Müll und sparen Gebühren: 67 % des eingesammelten Mülls landeten 2025 auf eigenen oder betriebenen Deponien.",
+    "vergleich": [
+      {
+        "name": "Waste Management",
+        "text": "Größter Wettbewerber mit eigenen Deponien: laut Jahresbericht 257 Standorte, das größte Netz in den USA und Kanada."
+      },
+      {
+        "name": "Waste Connections",
+        "text": "Nennt Republic als Wettbewerber; erbringt viel Abholung über exklusive Franchise- und Städteverträge."
+      }
+    ],
+    "beleg": [
+      5,
+      6,
+      7
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-10-29",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Umsatz 4,56 Mrd. $ nach 4,21 Mrd. $, Gewinn je Aktie 1,93 $ nach 1,76 $.",
+      "beleg": [
+        2
+      ]
+    }
+  ]
+}

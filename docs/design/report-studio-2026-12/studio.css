@@ -1,0 +1,92 @@
+/* Report Studio – Konzept 12/2026. Oben die App (dunkel, wie App-Konzept 2), unten das PDF (A4, wie das Heft-System mag.css). */
+@font-face{font-family:Inter;src:url(fonts/inter-latin.woff2) format("woff2");font-weight:100 900;font-display:block}
+*{box-sizing:border-box}
+html,body{margin:0;background:#0a0a0b;color:#f4f5f1;font:500 15px/1.35 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+a{color:inherit;text-decoration:none}
+h1{font-size:38px;line-height:.98;font-weight:900;letter-spacing:-.045em;margin:8px 0 10px}
+h2{font-size:20px;line-height:1.1;font-weight:800;letter-spacing:-.025em;margin:0 0 12px}
+p{margin:0}
+
+/* ---------- App ---------- */
+#app{max-width:1180px;margin:0 auto;padding-bottom:60px}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:12px 16px;background:#0a0a0b}
+.top .ic{width:32px;height:32px;border-radius:10px;background:#0e1013;border:1px solid rgba(255,255,255,.14);display:grid;place-items:center;color:#c8f531}
+.top b{font-size:18px;font-weight:800;letter-spacing:-.02em}
+.sp{flex:1}.stand{font-size:12.5px;color:#a1a7af}
+.rnd{width:36px;height:36px;border-radius:99px;background:#151516;display:grid;place-items:center;flex:none}
+.atlas{height:36px;padding:0 14px;border-radius:99px;background:#c8f531;color:#101318;font-weight:800;font-size:13.5px}
+.wrap{padding:14px 16px 0}
+.eb{font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#a1a7af}
+.eb.l{color:#c8f531}.eb i{font-style:normal;color:#c8f531;margin-left:6px}
+.lead{color:#a1a7af;font-size:15.5px;line-height:1.38;max-width:560px}
+.hero{padding-top:22px;padding-bottom:10px}
+.btn{height:52px;padding:0 22px;border-radius:999px;background:#c8f531;color:#101318;font-weight:800;font-size:16px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.ol{background:none;border:1px solid rgba(255,255,255,.28);color:#fff}
+.hero .btn{margin-top:18px}
+section.wrap{padding-top:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.rc{background:#151516;border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:6px;min-height:138px}
+.rc:hover{background:#1c1c1e}
+.rc-t{font-size:17px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.rc-s{color:#a1a7af;font-size:13px;line-height:1.35;flex:1}
+.rc-f{display:flex;align-items:center;gap:6px;margin-top:6px}
+.arr{margin-left:auto;color:#c8f531;font-weight:800;font-size:13px}
+.del{width:24px;height:24px;border-radius:99px;background:#232325;text-align:center;font-size:11px;color:#a1a7af}
+.pill{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;background:#c8f531;color:#101318;font-size:12px;font-weight:800;white-space:nowrap}
+.pill.dk{background:#232325;color:#f4f5f1}.pill.ol{background:none;border:1px solid rgba(255,255,255,.28);color:#f4f5f1}
+.legal{color:#7d838b;font-size:12px;line-height:1.45;padding-top:26px;max-width:720px}
+.seg{display:none;background:#151516;border-radius:99px;padding:4px;font-weight:700;font-size:13.5px;margin:2px 16px 0}
+.seg span{flex:1;text-align:center;padding:8px 0;border-radius:99px;color:#a1a7af;cursor:pointer}.seg .on{background:#fff;color:#000}
+.title{width:100%;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.16);font-size:26px;font-weight:900;letter-spacing:-.035em;padding:4px 0 8px;outline:0}
+.title:focus{border-color:#c8f531}
+.count{display:flex;align-items:baseline;gap:8px;margin:12px 0 2px}
+.count b{font-size:44px;font-weight:900;letter-spacing:-.045em;line-height:1;color:#c8f531}.count span{color:#a1a7af;font-size:13px}
+.step{background:#151516;border-radius:22px;padding:14px;margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{height:38px;padding:0 14px;border-radius:999px;background:#232325;font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.chip.sm{height:32px;font-size:13px;padding:0 12px}
+.chip.on{background:#fff;color:#000}.chip.l{background:#c8f531;color:#101318}
+.chip b{width:17px;height:17px;border-radius:99px;background:#101318;color:#c8f531;font-size:10.5px;display:grid;place-items:center}
+.gl{font-size:12px;color:#a1a7af;font-weight:700;margin-top:12px}
+.sel{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:13px;color:#a1a7af}
+select,.sel input,.cond input{height:38px;border-radius:12px;background:#232325;border:1px solid transparent;padding:0 10px;font-weight:700;font-size:14px;color:#f4f5f1;min-width:0;outline:0}
+select:focus,.sel input:focus,.cond input:focus{border-color:#c8f531}
+.sel select,.sel input{flex:1}
+.cond{display:flex;align-items:center;gap:6px;margin-top:10px}
+.cond select:first-child{flex:1}.cond input{width:84px;text-align:right}
+.cond em{font-style:normal;color:#a1a7af;font-size:12.5px;min-width:38px}
+.cond button{width:30px;height:30px;border-radius:99px;background:#232325;text-align:center;font-size:11px;color:#a1a7af;flex:none}
+.add{margin-top:12px;color:#c8f531;font-weight:800;font-size:14px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.acts .btn{flex:1;white-space:nowrap}
+#build .legal{padding-top:14px}
+#hits .eb{line-height:1.5;margin-bottom:6px}
+.row{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.09)}
+.row .rk{width:22px;color:#7d838b;font-size:12.5px;font-weight:700;text-align:right;flex:none}
+.av{width:40px;height:40px;border-radius:12px;background:#fff;color:#000;display:grid;place-items:center;font-weight:900;font-size:10.5px;flex:none;letter-spacing:-.02em}
+.f1{flex:1;min-width:0}.f1 b{display:block;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.f1 small{display:block;color:#a1a7af;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.val{text-align:right;font-weight:900;font-size:17px;letter-spacing:-.03em;flex:none}
+.val small{display:block;font-size:10.5px;font-weight:700;color:#a1a7af;letter-spacing:0}
+.val.up{color:#c8f531}.val.dn{color:#ff5a4f}
+.empty{color:#a1a7af;padding:30px 0}
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#fff;color:#000;font-weight:800;font-size:13.5px;padding:10px 16px;border-radius:99px;opacity:0;transition:.2s;pointer-events:none;z-index:20}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* Bibliothek zeigt kein PDF; im Report stehen Baukasten und PDF nebeneinander (breit) oder als Reiter (schmal) */
+body.lib #pdf{display:none}
+#pdf{background:#1a1a1c;padding:12px}
+@media (min-width:1000px){
+  body.rep{display:grid;grid-template-columns:minmax(380px,460px) 1fr;height:100vh;overflow:hidden}
+  body.rep #app{margin:0;overflow:auto;padding-bottom:40px}
+  body.rep #pdf{overflow:auto;padding:20px 12px}
+  body.rep .top .atlas{display:none}
+}
+@media (max-width:999px){
+  .title{font-size:21px}
+  body.rep .seg{display:flex}
+  body.rep #build,body.rep #hits,body.rep #pdf{display:none}
+  body.p-build #build,body.p-hits #hits,body.p-pdf #pdf{display:block}
+  .acts .btn.ol{flex:1 1 40%}
+}

@@ -1,0 +1,78 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "UCB",
+  "stand": "2026-12-13",
+  "datenstand": "2026-09-30",
+  "hook": "Eine Bank, die elfmal für die *zufriedensten* Kunden im Südosten ausgezeichnet wurde.",
+  "satz": "Eine Regionalbank aus Greenville, South Carolina, mit rund 200 Filialen in sechs Südost-Staaten: Kredite, Einlagen, Hypotheken und Vermögensverwaltung.",
+  "karte": "Regionalbank im US-Südosten",
+  "bausteine": [
+    { "icon": "bank", "name": "Kredite" },
+    { "icon": "wallet", "name": "Einlagen" },
+    { "icon": "home", "name": "Hypotheken" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsüberschuss", "icon": "pct", "anteil": 86, "text": "909,1 Mio. $: Zinsen aus Krediten minus Zinsen, die die Bank für Einlagen zahlt." },
+      { "name": "Kontogebühren", "icon": "card", "anteil": 4, "text": "41,7 Mio. $ aus Service- und Kontogebühren." },
+      { "name": "Hypothekengeschäft", "icon": "home", "anteil": 2, "text": "25,1 Mio. $ aus Vergabe und Verkauf von Baufinanzierungen." },
+      { "name": "Vermögensverwaltung", "icon": "gem", "anteil": 2, "text": "18,9 Mio. $ Gebühren für die Betreuung von Kundenvermögen." },
+      { "name": "Übrige Erträge", "icon": "dots", "anteil": 6, "text": "68,4 Mio. $, u. a. aus Kreditverkäufen und Kreditgebühren." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel % der Einlagen bei United Community bringen den Kunden keine Zinsen?",
+    "antwort": 26,
+    "einheit": "%",
+    "text": "Ende 2025 waren 6,25 von 23,80 Mrd. $ Einlagen unverzinst, etwa auf Girokonten."
+  },
+  "staerken": [
+    { "icon": "heart", "titel": "Zufriedene Kunden", "kurz": "Elfmal J.D.-Power-Preis.", "text": "United Community gewann elfmal den Preis von J.D. Power für die höchste Kundenzufriedenheit unter Privatkundenbanken im Südosten der USA." },
+    { "icon": "eye", "titel": "Wenige Kreditausfälle", "kurz": "0,09 % im dritten Quartal 2026.", "text": "Im dritten Quartal 2026 fielen netto nur 4,0 Mio. $ Kredite aus, aufs Jahr gerechnet 0,09 % der Kredite nach 0,16 % ein Jahr zuvor." },
+    { "icon": "shield", "titel": "Dickes Kapitalpolster", "kurz": "Kernkapitalquote 13,0 %.", "text": "Die harte Kernkapitalquote (CET1) lag am 30.09.2026 vorläufig bei 13,0 %. Das Kapital puffert Verluste ab." }
+  ],
+  "risiken": [
+    { "icon": "pct", "titel": "Zinsen", "kurz": "86 % der Erträge aus Zinsen.", "text": "Der Großteil der Erträge stammt aus dem Zinsgeschäft. Ändern sich die Zinsen ungünstig, schrumpft die Spanne." },
+    { "icon": "down", "titel": "Teurer Umbau", "kurz": "Quartalsverlust von 139,7 Mio. $.", "text": "2026 verkaufte die Bank den Leasingfinanzierer Navitas und kaufte die Peach State Bank. Der Umbau der Wertpapiere kostete 366,1 Mio. $, das dritte Quartal endete im Minus." },
+    { "icon": "pin", "titel": "Eine Region", "kurz": "Sechs Staaten im Südosten.", "text": "Filialen gibt es nur in Alabama, Florida, Georgia, North und South Carolina sowie Tennessee. Regionale Krisen oder Stürme treffen die Bank direkt." }
+  ],
+  "quiz": {
+    "frage": "Wie viele Filialen betrieb United Community Ende 2025?",
+    "optionen": ["99", "199", "399"],
+    "richtig": 1,
+    "text": "Ende 2025 hatte die Bank 199 Filialen in sechs Staaten und 28,0 Mrd. $ Bilanzsumme."
+  },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Privatleute, kleine und mittlere Firmen und gemeinnützige Organisationen im Südosten der USA." },
+      { "icon": "bank", "titel": "Wofür", "text": "Girokonten und Einlagen, Kredite, Hypotheken und Vermögensverwaltung in knapp 200 Filialen." },
+      { "icon": "pct", "titel": "Wie das Geld fließt", "text": "Vor allem die Zinsspanne zwischen Kredit- und Einlagenzinsen (86 % der Erträge), dazu Gebühren." }
+    ],
+    "beleg": [0, 5]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["marke"],
+    "satz": "Die Bank setzt auf Service wie bei einer Ortsbank (laut Firma meistprämiert im Südosten bei J.D. Power), ist aber klein: Rang 7 in Georgia mit 3,3 % der Einlagen.",
+    "vergleich": [
+      { "name": "Truist", "text": "Größte Bank in Georgia: 19,5 % der Einlagen, United Community 3,3 % (FDIC, 30.06.2025)." },
+      { "name": "Bank of America", "text": "Zweitgrößte in Georgia mit 15,2 % der Einlagen; in South Carolina die größte mit 15,0 %." }
+    ],
+    "beleg": [2, 5, 6]
+  },
+  "zuletzt": [
+    { "datum": "2026-10-20", "art": "ergebnis", "text": "Drittes Quartal 2026: Verlust von 139,7 Mio. $ durch den Umbau der Wertpapiere; operativ 93,7 Mio. $ Gewinn.", "beleg": [2] },
+    { "datum": "2026-08-19", "art": "chefwechsel", "text": "Tom Speir (zuvor Regions) wird ab 8. September 2026 Finanzchef und folgt auf Jefferson Harralson.", "beleg": [7] }
+  ],
+  "belege": [
+    { "titel": "United Community Banks: Ergebnisse viertes Quartal 2025 (Pressemitteilung, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/857855/000110465926003548/tm263094d1_ex99-1.htm", "abgerufen": "2026-12-06" },
+    { "titel": "United Community Banks, Inc. Reports Fourth Quarter Earnings (Investor Relations)", "url": "https://ir.ucbi.com/node/23061", "abgerufen": "2026-12-06" },
+    { "titel": "United Community Banks: Ergebnisse drittes Quartal 2026 (Pressemitteilung, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/857855/000110465926117113/tm2627820d1_ex99-1.htm", "abgerufen": "2026-12-09" },
+    { "titel": "United Community Banks: Verkauf von Navitas abgeschlossen (Form 8-K, 01.09.2026)", "url": "https://www.sec.gov/Archives/edgar/data/857855/000085785526000084/ucbi-20260901.htm", "abgerufen": "2026-12-09" },
+    { "titel": "United Community Banks: Übernahme von Peach State Bancshares abgeschlossen (Form 8-K, 03.08.2026)", "url": "https://www.sec.gov/Archives/edgar/data/857855/000085785526000069/ucbi-20260803.htm", "abgerufen": "2026-12-09" },
+    { "titel": "United Community Banks: Jahresbericht 2025 (Form 10-K, Item 1 Business)", "url": "https://www.sec.gov/Archives/edgar/data/857855/000085785526000008/ucbi-20251231.htm", "abgerufen": "2026-12-13" },
+    { "titel": "FDIC: Summary of Deposits 2025 (Stand 30.06.2025), Georgia", "url": "https://api.fdic.gov/banks/sod?filters=STALPBR%3AGA%20AND%20YEAR%3A2025", "abgerufen": "2026-12-13" },
+    { "titel": "United Community Banks: neuer Finanzchef (Form 8-K, 19.08.2026)", "url": "https://www.sec.gov/Archives/edgar/data/857855/000085785526000081/ucbi-20260819.htm", "abgerufen": "2026-12-13" }
+  ]
+}

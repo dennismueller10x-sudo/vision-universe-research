@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-06T16:40:39.513Z",
+  "generatedAt": "2026-12-17T06:44:08.568Z",
   "provider": "mock",
   "creativeProvider": [],
   "health": {
-    "generatedAt": "2026-12-06T16:40:39.513Z",
+    "generatedAt": "2026-12-17T06:44:08.568Z",
     "overall": "UNAVAILABLE",
     "counts": {
       "PASS": 6,
@@ -58,9 +58,9 @@
         "state": "WARNING",
         "dataSource": "social/data/signals.json",
         "lastSuccessAt": "2026-09-19T15:46:36.650Z",
-        "failureMode": "Letzter Erfolg vor 1873 h (Frist 48 h).",
+        "failureMode": "Letzter Erfolg vor 2127 h (Frist 48 h).",
         "nextAction": "Pruefen, warum der Lauf ueberfaellig ist.",
-        "detail": "Letzter Erfolg vor 1873 h (Frist 48 h)."
+        "detail": "Letzter Erfolg vor 2127 h (Frist 48 h)."
       },
       {
         "component": "signals.market",
@@ -147,7 +147,7 @@
         "label": "Warteschlange",
         "state": "PASS",
         "dataSource": null,
-        "lastSuccessAt": "2026-12-06T16:40:39.513Z",
+        "lastSuccessAt": "2026-12-17T06:44:08.568Z",
         "failureMode": null,
         "nextAction": null,
         "detail": "Letzter Erfolg vor 0 h."
@@ -177,7 +177,7 @@
         "label": "Kill Switch",
         "state": "PASS",
         "dataSource": "social/config/kill-switch.json",
-        "lastSuccessAt": "2026-12-06T16:40:39.513Z",
+        "lastSuccessAt": "2026-12-17T06:44:08.568Z",
         "failureMode": null,
         "nextAction": null,
         "detail": "Letzter Erfolg vor 0 h."
@@ -421,7 +421,7 @@
   "slate": {
     "ok": false,
     "grund": "PLATTE_VERALTET",
-    "erklaerung": "Die Platte ist 1758 Stunden alt; zulaessig sind 36. Ihre Kursbelege waeren heute falsch datiert.",
+    "erklaerung": "Die Platte ist 2012 Stunden alt; zulaessig sind 36. Ihre Kursbelege waeren heute falsch datiert.",
     "generatedAt": null,
     "themen": 0
   },
@@ -431,38 +431,30 @@
   "published": [],
   "auditEntries": 0,
   "learning": {
-    "measuredPosts": 25,
-    "maturePosts": 25,
-    "awaitingMaturity": 0,
+    "measuredPosts": 57,
+    "maturePosts": 45,
+    "awaitingMaturity": 12,
     "baselineSufficient": false,
-    "baselineReason": "REEL: 10 Beitraege als Vergleichsbasis. | CAROUSEL: 12 Beitraege als Vergleichsbasis. | IMAGE: Nur 3 Beitraege; ab 5 entsteht eine belastbare Basis.",
+    "baselineReason": "REEL: 30 Beitraege als Vergleichsbasis. | CAROUSEL: 12 Beitraege als Vergleichsbasis. | IMAGE: Nur 3 Beitraege; ab 5 entsteht eine belastbare Basis.",
     "evidenceRegime": "BOOTSTRAP",
     "evidenceRecord": {
       "evidenceRegime": "BOOTSTRAP",
-      "assessedAt": "2026-12-06T16:40:39.513Z",
-      "sampleSize": 25,
+      "assessedAt": "2026-12-17T06:44:08.568Z",
+      "sampleSize": 45,
       "cohorts": [
         {
           "cohort": "REEL",
-          "regime": "BOOTSTRAP",
-          "sampleSize": 10,
+          "regime": "GROWING",
+          "sampleSize": 30,
           "activeDimensions": [
             "reach",
             "engagement",
-            "retention"
+            "retention",
+            "shares",
+            "saves"
           ],
-          "activeWeightShare": 0.34,
+          "activeWeightShare": 0.68,
           "excluded": [
-            {
-              "dimension": "shares",
-              "state": "DEGENERATE",
-              "reason": "Alle 10 Werte sind 0. Eine Groesse, die nicht unterscheidet, kann keinen Beitrag von einem anderen trennen — als 0-Leistung gelesen wuerde sie jeden abwerten."
-            },
-            {
-              "dimension": "saves",
-              "state": "DEGENERATE",
-              "reason": "Alle 10 Werte sind 0. Eine Groesse, die nicht unterscheidet, kann keinen Beitrag von einem anderen trennen — als 0-Leistung gelesen wuerde sie jeden abwerten."
-            },
             {
               "dimension": "followerConversion",
               "state": "NOT_APPLICABLE",
@@ -485,8 +477,8 @@
             }
           ],
           "baselineSufficient": true,
-          "methodologyVersion": "1.0.0+bootstrap.reel",
-          "reason": "Von der kanonischen Gewichtung sind 34 % belegt, bei 10 Beitraegen. Fuer BOOTSTRAP genuegt das; fuer die naechste Stufe fehlen Gewichtung 34 % von 45 % und Stichprobe 10 von 20 (Ziel: GROWING)."
+          "methodologyVersion": "1.0.0+growing.reel",
+          "reason": "Von der kanonischen Gewichtung sind 68 % belegt, bei 30 Beitraegen. Fuer GROWING genuegt das; fuer die naechste Stufe fehlen Gewichtung 68 % von 85 % und Stichprobe 30 von 50 (Ziel: MATURE)."
         },
         {
           "cohort": "CAROUSEL",
@@ -599,9 +591,9 @@
     },
     "regimeChanged": false,
     "regimeReason": "Unveraendert: BOOTSTRAP.",
-    "crossRegimeExcluded": 0,
-    "scoreablePosts": 22,
-    "dataPoints": 22,
+    "crossRegimeExcluded": 10,
+    "scoreablePosts": 12,
+    "dataPoints": 12,
     "evidenceState": "BEWERTBAR",
     "observations": [
       {
@@ -609,14 +601,7 @@
         "value": "CAROUSEL",
         "sampleSize": 12,
         "sufficient": false,
-        "note": "Das 95-%-Intervall [-0.018, 0.025] enthaelt die Null. Der beobachtete Unterschied von 0.003 ist mit Zufall vereinbar."
-      },
-      {
-        "dimension": "mediaFormat",
-        "value": "REEL",
-        "sampleSize": 10,
-        "sufficient": false,
-        "note": "Das 95-%-Intervall [-0.025, 0.018] enthaelt die Null. Der beobachtete Unterschied von -0.003 ist mit Zufall vereinbar."
+        "note": "Die Streuung laesst sich nicht bestimmen."
       }
     ],
     "strategyBefore": "strategy_initial",
@@ -630,7 +615,7 @@
         "sampleSize": 2
       },
       "9": {
-        "mean": 45.5,
+        "mean": 27.5,
         "sampleSize": 2
       },
       "10": {
@@ -642,19 +627,19 @@
         "sampleSize": 3
       },
       "12": {
-        "mean": 50,
+        "mean": 28.333333333333332,
         "sampleSize": 3
       },
       "13": {
-        "mean": 51.5,
+        "mean": 34.25,
         "sampleSize": 4
       },
       "14": {
-        "mean": 49.5,
+        "mean": 17,
         "sampleSize": 4
       },
       "15": {
-        "mean": 51.5,
+        "mean": 35.5,
         "sampleSize": 2
       },
       "17": {

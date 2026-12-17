@@ -346,11 +346,17 @@
       relatedThemes(page, ctx, theme); return;
     }
     if (D.memory) D.memory.recordCollection(row.rowId || theme.rowId);
+    /* Zugehörigkeit nach Regel (discover/engines/theme-membership.js): die Reihe liefert die ersten Karten nach Stärke,
+       gezählt werden alle im Kern; den erweiterten Kreis und die vollständige Liste zeigt der Screener. */
+    var tm = row.themeMembers || null, total = Math.max(n, (row.coverage && row.coverage.matched) || 0);
     var up12 = cards.filter(function (c) { return metric(c, 'return12M') > 0; }).length, has12 = cards.filter(function (c) { return metric(c, 'return12M') != null; }).length;
     var upToday = cards.filter(function (c) { return val(c.changePercent) > 0; }).length, hasToday = cards.filter(function (c) { return isNum(val(c.changePercent)); }).length;
-    page.insertAdjacentHTML('beforeend', '<div class="vu-grid dv3-tiles" style="--vu-cols:3">' + U().tile('Aktien', String(n), 'im Thema') +
+    page.insertAdjacentHTML('beforeend', '<div class="vu-grid dv3-tiles" style="--vu-cols:3">' + U().tile('Aktien', String(total), total > n ? 'im Kern des Themas' : 'im Thema') +
       shareTile('12 Monate', up12, has12) + shareTile('Heute', upToday, hasToday) + '</div>' +
-      U().help('„' + up12 + ' / ' + has12 + ' im Plus“: ' + up12 + ' der ' + has12 + ' Firmen stehen heute höher als vor einem Jahr.') +
+      U().help('„' + up12 + ' / ' + has12 + ' im Plus“: ' + up12 + ' der ' + has12 + (total > n ? ' gezeigten' : '') + ' Firmen stehen heute höher als vor einem Jahr.') +
+      (theme.rowId && (total > n || (tm && tm.erweitert)) ? '<p class="vu-mu dv3-themescope">' + (total > n ? 'Gezeigt sind die ' + n + ' stärksten von ' + total + ' Aktien im Kern des Themas. ' : '') +
+        (tm && tm.erweitert ? 'Weitere ' + tm.erweitert + ' nennen das Thema in ihrer Geschäftsbeschreibung (erweiterter Kreis). ' : '') +
+        '<a href="/screener/?f=' + encodeURIComponent((tm && tm.erweitert ? 'themeWide' : 'theme') + ':in:' + theme.rowId.replace(/^thema-/, '')) + '">Alle im Screener</a></p>' : '') +
       '<div class="vu-sect"><h2>Die Firmen</h2><button type="button" class="vu-chip dv3-sortbtn">' + U().glyph('filter', 16) + '<span>Stärke</span></button></div><div class="dv3-list dv3-firms"></div>');
     var list = page.querySelector('.dv3-firms'), state = { sort: 'staerke', plus: false, profit: false, watch: false, all: false };
     var more = h('button', 'vu-btn vu-btn--line vu-btn--block dv3-more'); more.type = 'button';

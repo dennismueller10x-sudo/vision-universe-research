@@ -1,0 +1,90 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "WTRG",
+  "stand": "2026-12-13",
+  "datenstand": "2026-09-30",
+  "hook": "Ein *Wasserversorger*, der fast die Hälfte seines Umsatzes mit Erdgas macht.",
+  "satz": "Ein regulierter US-Versorger, der rund 5,5 Millionen Menschen in neun Bundesstaaten mit Wasser, Abwasserentsorgung und Erdgas beliefert.",
+  "karte": "Wasser und Gas mit festen Tarifen",
+  "bausteine": [
+    { "icon": "drop", "name": "Wasser" },
+    { "icon": "bolt", "name": "Erdgas" },
+    { "icon": "scale", "name": "Tarife" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Wasser und Abwasser", "icon": "drop", "anteil": 54, "text": "Trinkwasser und Abwasser zu behördlich genehmigten Tarifen: 1.326,6 Mio. $ Umsatz." },
+      { "name": "Erdgas", "icon": "bolt", "anteil": 45, "text": "Gasnetze und Gaslieferung an Haushalte und Betriebe: 1.117,9 Mio. $ Umsatz." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 1, "text": "Kleinere Geschäfte außerhalb der beiden regulierten Sparten, rund 30 Mio. $." }
+    ]
+  },
+  "staerken": [
+    { "icon": "lock", "titel": "Gebietsmonopol", "kurz": "Ein Netz je Gebiet.", "text": "Wasser- und Gasleitungen gibt es je Gebiet nur einmal. Kunden können den Anbieter nicht wechseln; dafür legt eine Behörde die Preise fest." },
+    { "icon": "gear", "titel": "Investitionen fließen in Tarife", "kurz": "2026 rund 1,7 Mrd. $ geplant.", "text": "2025 flossen über 1,4 Mrd. $ in Wasser- und Gasnetze, für 2026 sind 1,7 Mrd. $ geplant. Genehmigte Investitionen darf ein regulierter Versorger über die Tarife wieder verdienen." },
+    { "icon": "drop", "titel": "Wasser braucht jeder", "kurz": "Nachfrage kaum konjunkturabhängig.", "text": "Wasser und Heizung werden auch in schwachen Wirtschaftsjahren gebraucht. In den ersten neun Monaten 2026 stieg der Umsatz um 7,1 % auf 1.900,9 Mio. $." }
+  ],
+  "risiken": [
+    { "icon": "scale", "titel": "Behörden entscheiden mit", "kurz": "Tarife brauchen eine Genehmigung.", "text": "Jede Preiserhöhung muss bei der Aufsicht des Bundesstaates beantragt werden. Fällt sie kleiner aus oder kommt sie später, fehlen Einnahmen." },
+    { "icon": "bank", "titel": "Teure Netze, hohe Schulden", "kurz": "Zinsen wirken direkt aufs Ergebnis.", "text": "Netze werden großteils mit Krediten bezahlt: Ende September 2026 standen rund 8,0 Mrd. $ langfristige Schulden in der Bilanz. Steigende Zinsen machen Investitionen teurer." },
+    { "icon": "users", "titel": "Fusion noch nicht vollzogen", "kurz": "Zusammenschluss mit American Water.", "text": "Aktionäre sowie Kentucky, Ohio, Virginia und Illinois stimmten zu. Pennsylvania, North Carolina, Texas und New Jersey müssen noch genehmigen. Abschluss geplant im ersten Quartal 2027." }
+  ],
+  "quiz": {
+    "frage": "Wer legt fest, was das Wasser beim Kunden kostet?",
+    "optionen": ["Der Konzern allein", "Eine Aufsichtsbehörde", "Die Börse"],
+    "richtig": 1,
+    "text": "Tarife regulierter Versorger müssen von der Aufsicht des jeweiligen Bundesstaates genehmigt werden."
+  },
+  "belege": [
+    { "titel": "Essential Utilities Reports Financial Results for Full Year 2025 (SEC, Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/78128/000155278126000071/e26072_ex99-1.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Essential Utilities Reports Financial Results for Full Year 2025 (Business Wire, 25.02.2026)", "url": "https://www.businesswire.com/news/home/20260225125492/en/Essential-Utilities-Reports-Financial-Results-for-Full-Year-2025", "abgerufen": "2026-12-06" },
+    { "titel": "Essential Utilities: Quartalsbericht Q3 2026 (SEC, Form 10-Q, Periode bis 30.09.2026)", "url": "https://www.sec.gov/Archives/edgar/data/78128/000007812826000080/wtrg-20260930x10q.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Essential Utilities: Ergebnisse drittes Quartal 2026 (SEC, Form 8-K, Anlage 99.1, 03.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/78128/000155278126000537/e26437_ex99-1.htm", "abgerufen": "2026-12-09" },
+    { "titel": "American Water und Essential Utilities: Genehmigung in Illinois (SEC, Form 425, 06.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/78128/000141063626000164/a425filing-illinoiscommerc.htm", "abgerufen": "2026-12-09" },
+    {"titel": "Essential Utilities: Jahresbericht 2025 (Form 10-K, Item 1 Business)", "url": "https://www.sec.gov/Archives/edgar/data/78128/000007812826000050/wtrg-20251231x10k.htm", "abgerufen": "2026-12-13"}
+  ],
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "home",
+        "titel": "Wer zahlt",
+        "text": "Rund 1,88 Mio. Versorgungskunden; Haushalte bringen etwa 58 % vom Umsatz 2025."
+      },
+      {
+        "icon": "drop",
+        "titel": "Wofür",
+        "text": "Trinkwasser und Abwasser (54 % vom Umsatz) sowie Erdgas (45 %) über eigene Leitungsnetze."
+      },
+      {
+        "icon": "scale",
+        "titel": "Wie das Geld fließt",
+        "text": "Rechnung zu Tarifen, die die Aufsicht je Bundesstaat genehmigt; Gaskosten werden weitergereicht."
+      }
+    ],
+    "beleg": [
+      5,
+      1
+    ]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [
+      "lizenz"
+    ],
+    "satz": "Wer ans Leitungsnetz angeschlossen ist, kann den Versorger nicht wechseln; die Aufsicht lässt meist nur einen zu. Die operative Marge lag 2023 bis 2025 bei 34 bis 37 %.",
+    "beleg": [
+      5,
+      1
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-11-04",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Umsatz 508,3 Mio. $ nach 477,0 Mio. $ im Vorjahresquartal.",
+      "beleg": [
+        3
+      ]
+    }
+  ]
+}

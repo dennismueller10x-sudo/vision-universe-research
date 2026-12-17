@@ -1,0 +1,107 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "HESM",
+  "stand": "2026-12-13",
+  "datenstand": "2026-09-30",
+  "hook": "Fast der ganze Umsatz kommt von *einem* Kunden.",
+  "satz": "Betreibt Leitungen, Gasaufbereitung und Verladestationen in North Dakota und verdient an Gebühren je durchgeleitetem Barrel und Kubikmeter.",
+  "karte": "Pipelines für Öl, Gas und Wasser",
+  "bausteine": [
+    { "icon": "loop", "name": "Sammeln" },
+    { "icon": "gear", "name": "Aufbereiten" },
+    { "icon": "truck", "name": "Verladen" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Sammelleitungen", "icon": "loop", "umsatz": 870.6, "gewinn": 643.4, "text": "Leitungen für Gas, Öl und Abwasser von den Bohrstellen. 870,6 Mio. $ Umsatz, 643,4 Mio. $ bereinigtes EBITDA." },
+      { "name": "Aufbereitung", "icon": "gear", "umsatz": 620.0, "gewinn": 509.6, "text": "Gasaufbereitung und Speicher. 620,0 Mio. $ Umsatz, 509,6 Mio. $ bereinigtes EBITDA." },
+      { "name": "Verladung und Export", "icon": "truck", "umsatz": 130.7, "gewinn": 94.4, "text": "Öl-Terminals zur Verladung. 130,7 Mio. $ Umsatz, 94,4 Mio. $ bereinigtes EBITDA." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Vertragserlöse 2025 stammten von Chevron und verbundenen Firmen?",
+    "antwort": 97,
+    "einheit": "%",
+    "text": "1.573,6 von 1.617,2 Mio. $ Vertragserlösen kamen von verbundenen Unternehmen, nur 43,6 Mio. $ von Dritten."
+  },
+  "staerken": [
+    { "icon": "lock", "titel": "Lange Verträge", "kurz": "Laufzeit bis 2045 vereinbart.", "text": "Laut Vereinbarung vom Oktober 2026 sollen die Verträge mit Chevron bis 2045 laufen. Bis 2033 sichert eine Mindestzusage 80 % der erwarteten Bakken-Erlöse mit Chevron." },
+    { "icon": "pct", "titel": "Hohe Marge", "kurz": "Über drei Viertel als EBITDA.", "text": "Von 1.621,3 Mio. $ Umsatz blieben 2025 in den Sparten 1.247,4 Mio. $ bereinigtes EBITDA." },
+    { "icon": "building", "titel": "Großer Ankerkunde", "kurz": "Chevron ist Hauptkunde.", "text": "Hess gehört inzwischen zu Chevron. Chevron ist damit Hauptkunde und bisher über Hess an Hess Midstream beteiligt." }
+  ],
+  "risiken": [
+    { "icon": "users", "titel": "Ein Hauptkunde", "kurz": "97 % von verbundenen Firmen.", "text": "Fördert oder liefert Chevron in der Region weniger, fehlen Mengen über die Mindestzusagen hinaus." },
+    { "icon": "loop", "titel": "Umbau mit Chevron", "kurz": "Abschluss bis Ende 2026 geplant.", "text": "Hess Midstream soll Chevrons Leitungen im DJ-Becken übernehmen, Chevron gibt dafür seine Anteile ab und erhält 200 Mio. $. Die Bakken-Gebühren von Chevron sinken 2027 bis 2033." },
+    { "icon": "cal", "titel": "Wetter in North Dakota", "kurz": "Winter senkt die Mengen.", "text": "Starker Winter drückte im vierten Quartal 2025 die Mengen: 4 % weniger Öl-Verladung und 5 % weniger Wasser als ein Jahr zuvor." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte bringt den meisten Umsatz?",
+    "optionen": ["Sammelleitungen", "Aufbereitung", "Verladung und Export"],
+    "richtig": 0,
+    "text": "Die Sammelleitungen brachten 2025 870,6 von 1.621,3 Mio. $ Umsatz, über die Hälfte."
+  },
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "building",
+        "titel": "Wer zahlt",
+        "text": "Chevron: 97 % der Erlöse 2025 kamen aus Verträgen mit Chevron, dazu wenige Dritte."
+      },
+      {
+        "icon": "loop",
+        "titel": "Wofür",
+        "text": "Sammeln und Aufbereiten von Gas, Öl und Abwasser in North Dakota, dazu Verladung."
+      },
+      {
+        "icon": "dollar",
+        "titel": "Wie das Geld fließt",
+        "text": "Gebühr je Barrel oder Mcf; Mindestmenge 80 % der Chevron-Planung, gesichert bis 2033."
+      }
+    ],
+    "beleg": [
+      5,
+      2
+    ]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [
+      "wechselkosten"
+    ],
+    "satz": "Chevron hat fast seine ganze Bakken-Förderung an Hess Midstream gebunden, mit Mindestmenge bis 2033; 2025 blieben 62 % des Umsatzes als Betriebsergebnis.",
+    "beleg": [
+      5,
+      6
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-10-06",
+      "art": "uebernahme",
+      "text": "Hess Midstream vereinbart mit Chevron den Kauf von Anlagen im DJ-Becken (200 Mio. $ bar); Bakken-Verträge sollen bis 2045 laufen.",
+      "beleg": [
+        6,
+        0
+      ]
+    }
+  ],
+  "belege": [
+    { "titel": "Hess Midstream: Vereinbarung mit Chevron über DJ-Becken und Anteile (Pressemitteilung, 06.10.2026)", "url": "https://finviz.com/news/399608/hess-midstream-lp-announces-transformative-transaction-leading-to-new-independent-multi-basin-midstream-company", "abgerufen": "2026-12-09" },
+    { "titel": "Hess Midstream: Quartalsbericht Form 10-Q bis 30.09.2026 (SEC, Zahlen aus XBRL)", "url": "https://www.sec.gov/Archives/edgar/data/1789832/000119312526449879/", "abgerufen": "2026-12-09" },
+    { "titel": "Hess Midstream: Jahresbericht 10-K 2025, Sparten-Daten (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1789832/000119312526071592/R67.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Hess Midstream: Jahresbericht 10-K 2025, Erlöse von verbundenen Unternehmen und Dritten (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1789832/000119312526071592/R45.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Hess Midstream (HESM) Q4 2025 Earnings Transcript", "url": "https://www.aol.com/articles/hess-midstream-hesm-q4-2025-155812255.html", "abgerufen": "2026-12-06" },
+    {
+      "titel": "Hess Midstream: Jahresbericht 2025 (Form 10-K, Item 1: Verträge, Mindestmengen, Anlagen)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1789832/000119312526071592/hesm-20251231.htm",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "titel": "Hess Midstream: Vereinbarung mit Chevron (Form 8-K, 08.10.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1789832/000119312526418053/d401552d8k.htm",
+      "abgerufen": "2026-12-13"
+    }
+  ]
+}

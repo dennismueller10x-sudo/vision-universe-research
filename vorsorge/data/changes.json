@@ -1,6 +1,6 @@
 {
  "version": "vorsorge-monitor-1.0.0",
- "asOf": "2026-12-04",
+ "asOf": "2026-12-15",
  "events": [
   {
    "type": "COST_CHANGE",
@@ -74,28 +74,13 @@
    "category": "PRODUCT_CHANGE"
   },
   {
-   "type": "REMOVED",
-   "symbol": "IIQSF",
-   "text": "IIQSF ist nicht mehr im Verzeichnis des Anbieters.",
-   "asOf": "2026-12-04",
-   "category": "PRODUCT_CHANGE",
-   "relevance": "LOW"
-  },
-  {
-   "type": "REMOVED",
-   "symbol": "SBTU",
-   "text": "SBTU ist nicht mehr im Verzeichnis des Anbieters.",
-   "asOf": "2026-12-04",
-   "category": "PRODUCT_CHANGE",
-   "relevance": "LOW"
-  },
-  {
-   "type": "NEW_LISTING",
-   "symbol": "WTEMF",
-   "text": "WTEMF ist neu im ETF-Verzeichnis.",
-   "asOf": "2026-12-04",
-   "category": "PRODUCT_CHANGE",
-   "relevance": "LOW"
+   "type": "DATA_REVIEW",
+   "symbol": null,
+   "count": 6,
+   "relevance": "LOW",
+   "asOf": "2026-12-15",
+   "text": "6 Listings haben die Datenprüfung bestanden und sind jetzt vollständig analysierbar (z. B. CATG, CRCO, FLXI, GIGL, NEMD).",
+   "category": "DATA_UPDATE"
   }
  ],
  "unmonitored": [
@@ -125,24 +110,57 @@
  },
  "rawEvents": [
   {
-   "type": "NEW_LISTING",
-   "symbol": "WTEMF",
-   "text": "WTEMF ist neu im ETF-Verzeichnis.",
-   "asOf": "2026-12-04",
+   "type": "STATUS_CHANGE",
+   "symbol": "CATG",
+   "from": "REVIEW",
+   "to": "ACTIVE",
+   "text": "Status von CATG: REVIEW → ACTIVE.",
+   "asOf": "2026-12-15",
    "category": "PRODUCT_CHANGE"
   },
   {
-   "type": "REMOVED",
-   "symbol": "SBTU",
-   "text": "SBTU ist nicht mehr im Verzeichnis des Anbieters.",
-   "asOf": "2026-12-04",
+   "type": "STATUS_CHANGE",
+   "symbol": "CRCO",
+   "from": "REVIEW",
+   "to": "ACTIVE",
+   "text": "Status von CRCO: REVIEW → ACTIVE.",
+   "asOf": "2026-12-15",
    "category": "PRODUCT_CHANGE"
   },
   {
-   "type": "REMOVED",
-   "symbol": "IIQSF",
-   "text": "IIQSF ist nicht mehr im Verzeichnis des Anbieters.",
-   "asOf": "2026-12-04",
+   "type": "STATUS_CHANGE",
+   "symbol": "FLXI",
+   "from": "REVIEW",
+   "to": "ACTIVE",
+   "text": "Status von FLXI: REVIEW → ACTIVE.",
+   "asOf": "2026-12-15",
+   "category": "PRODUCT_CHANGE"
+  },
+  {
+   "type": "STATUS_CHANGE",
+   "symbol": "GIGL",
+   "from": "REVIEW",
+   "to": "ACTIVE",
+   "text": "Status von GIGL: REVIEW → ACTIVE.",
+   "asOf": "2026-12-15",
+   "category": "PRODUCT_CHANGE"
+  },
+  {
+   "type": "STATUS_CHANGE",
+   "symbol": "NEMD",
+   "from": "REVIEW",
+   "to": "ACTIVE",
+   "text": "Status von NEMD: REVIEW → ACTIVE.",
+   "asOf": "2026-12-15",
+   "category": "PRODUCT_CHANGE"
+  },
+  {
+   "type": "STATUS_CHANGE",
+   "symbol": "NGHT",
+   "from": "REVIEW",
+   "to": "ACTIVE",
+   "text": "Status von NGHT: REVIEW → ACTIVE.",
+   "asOf": "2026-12-15",
    "category": "PRODUCT_CHANGE"
   }
  ],

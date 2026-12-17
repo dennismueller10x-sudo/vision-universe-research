@@ -1,0 +1,88 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "SUNC",
+  "stand": "2026-12-13",
+  "datenstand": "2026-09-30",
+  "hook": "Über 15 Mrd. Gallonen Sprit im Jahr – und seit 2025 eine eigene *Raffinerie*.",
+  "satz": "Hält Anteile am Treibstoff-Verteiler Sunoco LP und weist dessen Geschäft aus: Sprit, Pipelines, Tanklager, Raffinerie. Im Oktober 2026 kam Offen Petroleum dazu.",
+  "karte": "Treibstoff-Verteiler mit Pipelines",
+  "bausteine": [
+    { "icon": "drop", "name": "Treibstoff" },
+    { "icon": "loop", "name": "Pipelines" },
+    { "icon": "factory", "name": "Tanklager" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Treibstoff-Verteilung", "icon": "drop", "umsatz": 23862, "gewinn": 990, "text": "Sprit für rund 11.000 Tankstellen, Händler und Firmenkunden in Amerika und Europa. 990 Mio. $ bereinigtes EBITDA." },
+      { "name": "Pipelines", "icon": "loop", "umsatz": 729, "gewinn": 718, "text": "Rund 14.000 Meilen Leitungen für Kraftstoffe, Rohöl und Ammoniak. 718 Mio. $ bereinigtes EBITDA." },
+      { "name": "Tanklager", "icon": "factory", "umsatz": 433, "gewinn": 299, "text": "83 Tanklager, die vor allem für den eigenen Konzern arbeiten. Außenumsatz 433 Mio. $, 299 Mio. $ bereinigtes EBITDA." },
+      { "name": "Raffinerie", "icon": "gear", "umsatz": 177, "gewinn": 40, "text": "Raffinerie Burnaby in Kanada, seit Ende Oktober 2025 im Konzern. 40 Mio. $ bereinigtes EBITDA." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Die Treibstoff-Verteilung bringt 95 % des Umsatzes. Wie viel Prozent vom Sparten-EBITDA?",
+    "antwort": 48,
+    "einheit": "%",
+    "text": "990 von 2.047 Mio. $ bereinigtem Sparten-EBITDA kamen 2025 aus der Verteilung. Pipelines verdienen je Dollar Umsatz viel mehr."
+  },
+  "staerken": [
+    { "icon": "pin", "titel": "Breites Liefernetz", "kurz": "Über 15 Mrd. Gallonen im Jahr.", "text": "Sunoco liefert über 15 Mrd. Gallonen im Jahr an rund 11.000 Standorte, Händler und Firmenkunden, unter Marken wie Sunoco, Ultramar und Pioneer." },
+    { "icon": "loop", "titel": "Eigene Infrastruktur", "kurz": "Pipelines und Tanklager.", "text": "Leitungen und Tanklager bringen Gebühren für Transport und Lagerplatz, 2025 über 1 Mrd. $ bereinigtes EBITDA. Im Januar 2026 kamen 16 Tanklager von TanQuid in Deutschland und Polen dazu." },
+    { "icon": "users", "titel": "Großer Partner", "kurz": "Energy Transfer steht dahinter.", "text": "Der Pipeline-Konzern Energy Transfer besitzt den Komplementär von Sunoco und kontrolliert die Verwaltung von SunocoCorp." }
+  ],
+  "risiken": [
+    { "icon": "bank", "titel": "Hohe Schulden", "kurz": "Rund 13,2 Mrd. $ bei Sunoco.", "text": "Ende September 2026 hatte Sunoco rund 13,2 Mrd. $ langfristige Schulden, etwa das 3,5-Fache des bereinigten EBITDA laut Kreditvertrag. 2025 lag der Netto-Zinsaufwand bei 541 Mio. $." },
+    { "icon": "gear", "titel": "Viele Zukäufe", "kurz": "Parkland, TanQuid, Offen.", "text": "Nach Parkland (26 Länder, eine Raffinerie) kaufte Sunoco im Oktober 2026 Offen Petroleum für rund 600 Mio. $. Die Integration ist laut Bericht komplex, teuer und zeitaufwendig." },
+    { "icon": "key", "titel": "Wenig Mitsprache", "kurz": "Energy Transfer kontrolliert.", "text": "SunocoCorp wird von einer Gesellschaft geführt, die Energy Transfer gehört. Seit Juli 2026 gilt texanisches Recht, seit Oktober 2026 notiert SUNC an der Texas Stock Exchange." }
+  ],
+  "quiz": {
+    "frage": "Wie viel Treibstoff verteilt Sunoco pro Jahr?",
+    "optionen": ["über 1,5 Mrd. Gallonen", "über 15 Mrd. Gallonen", "über 150 Mrd. Gallonen"],
+    "richtig": 1,
+    "text": "Sunoco verteilt jährlich über 15 Mrd. Gallonen an rund 11.000 Standorte, Händler und Firmenkunden."
+  },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "drop", "titel": "Wer zahlt", "text": "Tankstellen, Händler und Firmenkunden; Markenverträge mit Mindestmengen laufen meist 3 bis 5 Jahre." },
+      { "icon": "loop", "titel": "Wofür", "text": "Sprit liefern, per Pipeline befördern, in Tanklagern lagern, in Burnaby raffinieren." },
+      { "icon": "coin", "titel": "Wie das Geld fließt", "text": "Marge je Gallone (16,8 Cent im 3. Quartal 2026), dazu Tarife für Pipelines und Gebühren fürs Lagern." }
+    ],
+    "beleg": [0, 2]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Der Treibstoffhandel ist laut Bericht hart umkämpft und zersplittert mit schmalen Margen; er brachte 2025 rund 92 % des Umsatzes, aber nur 42 % des Gewinns.",
+    "begruendung": "Der Bericht nennt den Markt hart umkämpft und zersplittert und nennt keine Wettbewerber namentlich. Die operative Marge lag 2025 bei 3,7 % vom Umsatz. Pipelines und Tanklager belegen keinen Vorsprung.",
+    "worauf": [
+      { "icon": "drop", "titel": "Marge je Gallone", "text": "16,8 Cent je Gallone im dritten Quartal 2026 bei rund 4,2 Mrd. Gallonen; Preise und Mengen bestimmen das Ergebnis." },
+      { "icon": "loop", "titel": "Tarife der Leitungen", "text": "Pipeline-Gebühren sind per Tarif oder Vertrag festgelegt; Bundesaufsicht passt sie meist jährlich an." },
+      { "icon": "bank", "titel": "Schulden und Zukäufe", "text": "Rund 13,2 Mrd. $ langfristige Schulden Ende September 2026; Parkland, TanQuid und Offen verändern das Geschäft." }
+    ],
+    "beleg": [0, 2]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-11-03",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Sunoco LP meldet Nettogewinn 499 Mio. $ nach 137 Mio. $ und bereinigtes EBITDA von 1,049 Mrd. $.",
+      "beleg": [2]
+    },
+    {
+      "datum": "2026-09-03",
+      "art": "boerse",
+      "text": "SunocoCorp beschließt den Wechsel von der NYSE an die Texas Stock Exchange; Handel dort ab 5. Oktober 2026, Kürzel bleibt SUNC.",
+      "beleg": [3]
+    }
+  ],
+  "belege": [
+    { "titel": "SunocoCorp LLC: Jahresbericht 2025 (Form 10-K, Sparten, Schulden, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/2089661/000208966126000016/sunc-20251231.htm", "abgerufen": "2026-12-09" },
+    { "titel": "SunocoCorp LLC: Quartalsbericht drittes Quartal 2026 (Form 10-Q, Zukäufe Offen, TanQuid, Delta)", "url": "https://www.sec.gov/Archives/edgar/data/2089661/000208966126000080/sunc-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Sunoco LP und SunocoCorp: Ergebnisse drittes Quartal 2026 (SEC 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/2089661/000208966126000075/ex991sunocoandsunococorper.htm", "abgerufen": "2026-12-09" },
+    { "titel": "SunocoCorp LLC: Wechsel von der NYSE an die Texas Stock Exchange (Form 8-K, 03.09.2026)", "url": "https://www.sec.gov/Archives/edgar/data/2089661/000208966126000063/sunc-20260903.htm", "abgerufen": "2026-12-09" },
+    { "titel": "SunocoCorp LLC: Sitzverlegung nach Texas (Form 8-K12B, 06.07.2026)", "url": "https://www.sec.gov/Archives/edgar/data/2089661/000119312526295537/d110358d8k12b.htm", "abgerufen": "2026-12-09" },
+    { "titel": "SEC EDGAR: SunocoCorp LLC, Jahresberichte (Form 10-K)", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002089661&type=10-K", "abgerufen": "2026-12-06" }
+  ]
+}

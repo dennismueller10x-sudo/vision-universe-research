@@ -1,0 +1,648 @@
+{
+ "note": "Termine von Hand recherchiert (Owner 23.11.2026); Prüfregeln in engine.js#cardAgenda. Uhrzeiten deutscher Zeit.",
+ "agenda": [
+  {
+   "kind": "notenbank",
+   "label": "Fed-Zinsentscheid mit Projektionen",
+   "time": "20:00 Uhr",
+   "source": "Federal Reserve",
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+   "date": "2026-12-09"
+  }
+ ],
+ "editorial": {
+  "title": "Zweiter Rückschlag in Folge, der Dollar zieht an",
+  "sub": "Der S&P 500 fiel nach dem Freitag auch am Montag um mehr als 1 %. Der Dollar steigt seit sechs Wochen, am Mittwoch entscheidet die Fed über die Zinsen."
+ },
+ "items": [
+  {
+   "kicker": "Wall Street",
+   "lead": true,
+   "title": "Zwei Verlusttage über 1 % rund ums Wochenende",
+   "sub": "Der S&P 500 verlor am Freitag 1,5 % und am Montag 1,0 %. Laut Bespoke ist das die erste Folge von zwei Tagen mit mehr als 1 % Minus vor und nach einem Wochenende seit dem 30.12.2024. Seit dem Hoch am 6. Oktober liegt der Index 7,6 % zurück.",
+   "stats": [
+    {
+     "label": "Freitag",
+     "value": -1.5,
+     "unit": "%",
+     "sub": "S&P 500"
+    },
+    {
+     "label": "Montag",
+     "value": -1.0,
+     "unit": "%",
+     "sub": "S&P 500"
+    },
+    {
+     "label": "seit dem Hoch",
+     "value": -7.6,
+     "unit": "%",
+     "sub": "Hoch 06.10.2026"
+    }
+   ],
+   "publisher": "FRED",
+   "source": "FRED (S&P 500), Anlass: X · @bespokeinvest",
+   "published": "2026-12-07",
+   "url": "https://x.com/bespokeinvest/status/2130045746724450392"
+  },
+  {
+   "kicker": "Chartvergleich",
+   "title": "Dollar hoch, Aktien runter",
+   "sub": "Seit Anfang September stieg der breite Dollar-Index der Fed um 5,0 %, der S&P 500 fiel um 5,4 %. Laut The Kobeissi Letter legte der Dollar-Index sechs Wochen in Folge zu, die längste Serie seit November 2024.",
+   "compare": {
+    "label": "S&P 500 und Dollar (breiter Index) seit 1. September",
+    "rebase": true,
+    "series": [
+     {
+      "label": "S&P 500",
+      "points": [
+       [
+        "2026-09-01",
+        7631.47
+       ],
+       [
+        "2026-09-02",
+        7666.6
+       ],
+       [
+        "2026-09-03",
+        7747.71
+       ],
+       [
+        "2026-09-04",
+        7718.6
+       ],
+       [
+        "2026-09-08",
+        7673.52
+       ],
+       [
+        "2026-09-09",
+        7636.36
+       ],
+       [
+        "2026-09-10",
+        7591.7
+       ],
+       [
+        "2026-09-11",
+        7656.98
+       ],
+       [
+        "2026-09-14",
+        7619.98
+       ],
+       [
+        "2026-09-15",
+        7585.73
+       ],
+       [
+        "2026-09-16",
+        7551.81
+       ],
+       [
+        "2026-09-17",
+        7637.76
+       ],
+       [
+        "2026-09-18",
+        7650.5
+       ],
+       [
+        "2026-09-21",
+        7764.7
+       ],
+       [
+        "2026-09-22",
+        7764.64
+       ],
+       [
+        "2026-09-23",
+        7706.03
+       ],
+       [
+        "2026-09-24",
+        7704.13
+       ],
+       [
+        "2026-09-25",
+        7743.41
+       ],
+       [
+        "2026-09-28",
+        7683.69
+       ],
+       [
+        "2026-09-29",
+        7670.84
+       ],
+       [
+        "2026-09-30",
+        7651.54
+       ],
+       [
+        "2026-10-01",
+        7666.45
+       ],
+       [
+        "2026-10-02",
+        7722.72
+       ],
+       [
+        "2026-10-05",
+        7773.95
+       ],
+       [
+        "2026-10-06",
+        7818.93
+       ],
+       [
+        "2026-10-07",
+        7801.77
+       ],
+       [
+        "2026-10-08",
+        7765.36
+       ],
+       [
+        "2026-10-09",
+        7811.54
+       ],
+       [
+        "2026-10-12",
+        7807.24
+       ],
+       [
+        "2026-10-13",
+        7805.45
+       ],
+       [
+        "2026-10-14",
+        7718.94
+       ],
+       [
+        "2026-10-15",
+        7744.06
+       ],
+       [
+        "2026-10-16",
+        7659.44
+       ],
+       [
+        "2026-10-19",
+        7690.73
+       ],
+       [
+        "2026-10-20",
+        7712.57
+       ],
+       [
+        "2026-10-21",
+        7757.17
+       ],
+       [
+        "2026-10-22",
+        7663.43
+       ],
+       [
+        "2026-10-23",
+        7623.68
+       ],
+       [
+        "2026-10-26",
+        7676.77
+       ],
+       [
+        "2026-10-27",
+        7722.6
+       ],
+       [
+        "2026-10-28",
+        7743.98
+       ],
+       [
+        "2026-10-29",
+        7720.39
+       ],
+       [
+        "2026-10-30",
+        7580.07
+       ],
+       [
+        "2026-11-02",
+        7541.4
+       ],
+       [
+        "2026-11-03",
+        7568.92
+       ],
+       [
+        "2026-11-04",
+        7688.62
+       ],
+       [
+        "2026-11-05",
+        7353.73
+       ],
+       [
+        "2026-11-06",
+        7376.86
+       ],
+       [
+        "2026-11-09",
+        7549.94
+       ],
+       [
+        "2026-11-10",
+        7520.93
+       ],
+       [
+        "2026-11-11",
+        7619.38
+       ],
+       [
+        "2026-11-12",
+        7592.4
+       ],
+       [
+        "2026-11-13",
+        7561.67
+       ],
+       [
+        "2026-11-16",
+        7416.59
+       ],
+       [
+        "2026-11-17",
+        7340.53
+       ],
+       [
+        "2026-11-18",
+        7323.63
+       ],
+       [
+        "2026-11-19",
+        7175.83
+       ],
+       [
+        "2026-11-20",
+        6910.39
+       ],
+       [
+        "2026-11-23",
+        7237.17
+       ],
+       [
+        "2026-11-24",
+        7201.09
+       ],
+       [
+        "2026-11-25",
+        7182.78
+       ],
+       [
+        "2026-11-27",
+        7297.49
+       ],
+       [
+        "2026-11-30",
+        7344.73
+       ],
+       [
+        "2026-12-01",
+        7404.2
+       ],
+       [
+        "2026-12-02",
+        7401.26
+       ],
+       [
+        "2026-12-03",
+        7405.98
+       ],
+       [
+        "2026-12-04",
+        7297.07
+       ],
+       [
+        "2026-12-07",
+        7222.54
+       ]
+      ]
+     },
+     {
+      "label": "Dollar",
+      "points": [
+       [
+        "2026-09-01",
+        118.6568
+       ],
+       [
+        "2026-09-02",
+        118.5296
+       ],
+       [
+        "2026-09-03",
+        118.127
+       ],
+       [
+        "2026-09-04",
+        118.0732
+       ],
+       [
+        "2026-09-08",
+        117.9127
+       ],
+       [
+        "2026-09-09",
+        117.8834
+       ],
+       [
+        "2026-09-10",
+        118.0787
+       ],
+       [
+        "2026-09-11",
+        118.2126
+       ],
+       [
+        "2026-09-14",
+        118.6923
+       ],
+       [
+        "2026-09-15",
+        118.8822
+       ],
+       [
+        "2026-09-16",
+        118.9206
+       ],
+       [
+        "2026-09-17",
+        119.3489
+       ],
+       [
+        "2026-09-18",
+        119.5133
+       ],
+       [
+        "2026-09-21",
+        119.4014
+       ],
+       [
+        "2026-09-22",
+        119.5933
+       ],
+       [
+        "2026-09-23",
+        120.1169
+       ],
+       [
+        "2026-09-24",
+        120.5521
+       ],
+       [
+        "2026-09-25",
+        120.33
+       ],
+       [
+        "2026-09-28",
+        120.6958
+       ],
+       [
+        "2026-09-29",
+        121.0296
+       ],
+       [
+        "2026-09-30",
+        120.9693
+       ],
+       [
+        "2026-10-01",
+        121.7882
+       ],
+       [
+        "2026-10-02",
+        121.3848
+       ],
+       [
+        "2026-10-05",
+        121.2708
+       ],
+       [
+        "2026-10-06",
+        120.8976
+       ],
+       [
+        "2026-10-07",
+        121.2558
+       ],
+       [
+        "2026-10-08",
+        121.4469
+       ],
+       [
+        "2026-10-09",
+        121.6023
+       ],
+       [
+        "2026-10-13",
+        121.4433
+       ],
+       [
+        "2026-10-14",
+        122.0037
+       ],
+       [
+        "2026-10-15",
+        121.5693
+       ],
+       [
+        "2026-10-16",
+        121.4048
+       ],
+       [
+        "2026-10-19",
+        121.3248
+       ],
+       [
+        "2026-10-20",
+        121.116
+       ],
+       [
+        "2026-10-21",
+        121.3422
+       ],
+       [
+        "2026-10-22",
+        121.3531
+       ],
+       [
+        "2026-10-23",
+        121.3202
+       ],
+       [
+        "2026-10-26",
+        121.6042
+       ],
+       [
+        "2026-10-27",
+        121.6622
+       ],
+       [
+        "2026-10-28",
+        121.8491
+       ],
+       [
+        "2026-10-29",
+        121.7361
+       ],
+       [
+        "2026-10-30",
+        121.6656
+       ],
+       [
+        "2026-11-02",
+        121.3702
+       ],
+       [
+        "2026-11-03",
+        121.8084
+       ],
+       [
+        "2026-11-04",
+        121.3983
+       ],
+       [
+        "2026-11-05",
+        121.5061
+       ],
+       [
+        "2026-11-06",
+        121.8803
+       ],
+       [
+        "2026-11-09",
+        121.6623
+       ],
+       [
+        "2026-11-10",
+        122.1143
+       ],
+       [
+        "2026-11-12",
+        122.5433
+       ],
+       [
+        "2026-11-13",
+        122.6503
+       ],
+       [
+        "2026-11-16",
+        122.8617
+       ],
+       [
+        "2026-11-17",
+        122.6097
+       ],
+       [
+        "2026-11-18",
+        123.1376
+       ],
+       [
+        "2026-11-19",
+        123.5253
+       ],
+       [
+        "2026-11-20",
+        123.5978
+       ],
+       [
+        "2026-11-23",
+        124.0404
+       ],
+       [
+        "2026-11-24",
+        123.9998
+       ],
+       [
+        "2026-11-25",
+        124.1034
+       ],
+       [
+        "2026-11-27",
+        123.9881
+       ],
+       [
+        "2026-11-30",
+        124.3334
+       ],
+       [
+        "2026-12-01",
+        124.3031
+       ],
+       [
+        "2026-12-02",
+        124.4114
+       ],
+       [
+        "2026-12-03",
+        124.6154
+       ],
+       [
+        "2026-12-04",
+        124.5892
+       ]
+      ]
+     }
+    ]
+   },
+   "publisher": "FRED",
+   "source": "FRED (S&P 500, Dollar-Index der Fed), Anlass: X · @KobeissiLetter",
+   "published": "2026-12-07",
+   "url": "https://x.com/KobeissiLetter/status/2130050935577510116"
+  },
+  {
+   "kicker": "Stimme",
+   "title": "„Die Fed, die er will, und die Fed, die er hat“",
+   "sub": "Nick Timiraos, Fed-Reporter des Wall Street Journal, vor der Zinssitzung am Mittwoch.",
+   "quote": "Sechs Monate im Amt steckt Kevin Warsh zwischen der Fed, die er will, und der Fed, die er hat. Am Mittwoch stimmen die Notenbanker nicht nur über eine Erhöhung ab, sondern auch darüber, was sie zum weiteren Weg sagen.",
+   "speaker": "Nick Timiraos, Wall Street Journal (übersetzt)",
+   "publisher": "Wall Street Journal",
+   "source": "Wall Street Journal, via X · @NickTimiraos",
+   "published": "2026-12-07",
+   "url": "https://x.com/NickTimiraos/status/2129899670260383861"
+  },
+  {
+   "kicker": "Marktbreite",
+   "title": "Der Durchschnitt schlägt den Index",
+   "sub": "Bis Freitag lag der gleichgewichtete S&P 500 seit Jahresbeginn 14,5 % im Plus, mehr als doppelt so viel wie der klassische S&P 500 mit 6,6 %. Liz Ann Sonders von Schwab erwartet, dass sich die Führung am Markt auch 2027 weiter verschiebt.",
+   "bars": {
+    "unit": "%",
+    "rows": [
+     {
+      "label": "S&P 500 gleichgewichtet",
+      "value": 14.5
+     },
+     {
+      "label": "S&P 500",
+      "value": 6.6
+     }
+    ]
+   },
+   "publisher": "X",
+   "source": "X · @LizAnnSonders (Schwab), S&P 500 geprüft mit FRED",
+   "published": "2026-12-07",
+   "url": "https://x.com/LizAnnSonders/status/2129946990213792250"
+  },
+  {
+   "kicker": "Inflation",
+   "title": "Goldman erwartet ruhigere Kerninflation",
+   "sub": "Goldman Sachs rechnet für November mit einem Anstieg der US-Kerninflation (ohne Energie und Lebensmittel) um 0,16 % zum Vormonat. Die Inflationserwartungen der Verbraucher für ein Jahr sanken laut New York Fed von 3,91 % auf 3,49 %.",
+   "publisher": "X",
+   "source": "X · @MikeZaccardi (Goldman Sachs), New York Fed via X · @LizAnnSonders",
+   "published": "2026-12-07",
+   "url": "https://x.com/MikeZaccardi/status/2130099098606776515"
+  }
+ ]
+}

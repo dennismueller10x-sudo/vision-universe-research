@@ -1,0 +1,52 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "HTH",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
+  "hook": "Eine Bank aus Texas, deren größte Sparte ein *Wertpapierhaus* ist.",
+  "satz": "Eine Finanzholding aus Dallas mit der PlainsCapital Bank in Texas, dem Baufinanzierer PrimeLending und dem Wertpapierhaus Hilltop Securities.",
+  "karte": "Bank, Baukredit und Börsenhandel",
+  "bausteine": [
+    { "icon": "bank", "name": "Bank" },
+    { "icon": "home", "name": "Baukredite" },
+    { "icon": "chart", "name": "Wertpapiere" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Bank", "icon": "bank", "umsatz": 428.1, "gewinn": 193.2, "text": "PlainsCapital Bank: Kredite und Konten für Firmen und Privatkunden in Texas. 193,2 Mio. $ Gewinn vor Steuern." },
+      { "name": "Wertpapierhaus", "icon": "chart", "umsatz": 501.0, "gewinn": 67.6, "text": "Hilltop Securities: Handel, Beratung, Investmentbanking und Abwicklung. 501,0 Mio. $ Nettoerträge, 67,6 Mio. $ Gewinn." },
+      { "name": "Baufinanzierung", "icon": "home", "umsatz": 302.9, "gewinn": -17.5, "text": "PrimeLending vergibt Hauskredite in den ganzen USA. 2025 noch 17,5 Mio. $ Verlust vor Steuern." },
+      { "name": "Holding und Sonstiges", "icon": "dots", "umsatz": 50.9, "gewinn": -22.2, "text": "Konzernzentrale und übrige Aktivitäten. 22,2 Mio. $ Verlust vor Steuern." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Die Bank bringt ein Drittel der Erträge. Welcher Anteil vom Gewinn vor Steuern kommt von ihr?",
+    "antwort": 87,
+    "einheit": "%",
+    "text": "193,2 von 221,1 Mio. $ Gewinn vor Steuern kamen 2025 aus der PlainsCapital Bank, also rund 87 %."
+  },
+  "staerken": [
+    { "icon": "scale", "titel": "Mehrere Standbeine", "kurz": "Bank, Hauskredite, Wertpapiere.", "text": "Zinsgeschäft, Hypotheken und Wertpapierhandel laufen in verschiedenen Phasen gut. Das gleicht Schwankungen einzelner Sparten aus." },
+    { "icon": "bank", "titel": "Bank trägt den Gewinn", "kurz": "142,4 Mio. $ vor Steuern.", "text": "In den neun Monaten bis 30.09.2026 brachte die PlainsCapital Bank 142,4 Mio. $ Gewinn vor Steuern, mehr als der ganze Konzern mit 135,7 Mio. $." },
+    { "icon": "pin", "titel": "Breite Präsenz", "kurz": "306 Standorte in 47 Staaten.", "text": "Ende 2025 hatte Hilltop rund 3.570 Beschäftigte und 306 Standorte in 47 US-Bundesstaaten." }
+  ],
+  "risiken": [
+    { "icon": "home", "titel": "Schwacher Häusermarkt", "kurz": "Baufinanzierung macht Verlust.", "text": "Hohe Hypothekenzinsen bremsen Hauskäufe. PrimeLending schrieb in den neun Monaten bis 30.09.2026 einen Verlust vor Steuern von 15,2 Mio. $, davon 10,8 Mio. $ im dritten Quartal." },
+    { "icon": "pct", "titel": "Abhängig von Zinsen", "kurz": "Zinsen bestimmen den Bankertrag.", "text": "Der Zinsüberschuss der Bank hängt davon ab, wie sich Kredit- und Einlagenzinsen entwickeln. Zinsänderungen verschieben den Gewinn." },
+    { "icon": "chart", "titel": "Schwankender Gewinn", "kurz": "Weniger Gewinn als im Vorjahr.", "text": "Für die Aktionäre blieben in den neun Monaten bis 30.09.2026 99,3 Mio. $, nach 124,0 Mio. $ ein Jahr davor. Handel und Hypotheken schwanken mit Märkten und Zinsen." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte von Hilltop bringt die höchsten Nettoerträge?",
+    "optionen": ["Bank", "Wertpapierhaus", "Baufinanzierung"],
+    "richtig": 1,
+    "text": "Das Wertpapierhaus brachte 2025 501,0 Mio. $ Nettoerträge, die Bank 428,1 Mio. $. Den meisten Gewinn lieferte aber die Bank."
+  },
+  "belege": [
+    { "titel": "Hilltop Holdings: Ergebnisse drittes Quartal 2026 (Pressemitteilung, Business Wire, 22.10.2026)", "url": "https://finviz.com/news/406969/hilltop-holdings-inc-announces-financial-results-for-third-quarter-2026", "abgerufen": "2026-12-09" },
+    { "titel": "Hilltop Holdings: Quartalsbericht bis 30.09.2026 (Form 10-Q, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1265131/000110465926118492/", "abgerufen": "2026-12-09" },
+    { "titel": "Hilltop Holdings: Ergebnisse viertes Quartal und Gesamtjahr 2025 (SEC, Form 8-K, Anlage 99.1, Spartentabelle)", "url": "https://www.sec.gov/Archives/edgar/data/1265131/000110465926008003/hth-20260129xex99d1.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Hilltop Holdings: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Business Wire)", "url": "https://www.businesswire.com/news/home/20260129440856/en/Hilltop-Holdings-Inc.-Announces-Financial-Results-for-Fourth-Quarter-and-Full-Year-2025", "abgerufen": "2026-12-06" }
+  ]
+}

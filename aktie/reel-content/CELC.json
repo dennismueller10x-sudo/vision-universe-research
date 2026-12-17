@@ -1,0 +1,62 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "CELC",
+  "stand": "2026-12-13",
+  "datenstand": "2026-09-30",
+  "hook": "Eine Firma, deren Zukunft an *einem* Brustkrebsmittel hängt.",
+  "satz": "Biotech-Firma, deren Brustkrebs-Medikament Gedatolisib im Juli 2026 in den USA als Revtorpyk zugelassen wurde und seit Ende September 2026 ausgeliefert wird.",
+  "karte": "Biotech mit erstem Medikament",
+  "bausteine": [
+    { "icon": "flask", "name": "Forschung" },
+    { "icon": "health", "name": "Revtorpyk" },
+    { "icon": "rocket", "name": "Marktstart" }
+  ],
+  "staerken": [
+    { "icon": "star", "titel": "Zulassung erreicht", "kurz": "FDA-Zulassung am 14. Juli 2026.", "text": "Die US-Arzneimittelbehörde FDA ließ Gedatolisib als Revtorpyk zu, zusammen mit Fulvestrant und mit oder ohne Palbociclib." },
+    { "icon": "brain", "titel": "Neuer Wirkansatz", "kurz": "Hemmt PI3K und mTOR zugleich.", "text": "Revtorpyk ist laut Zulassung das erste zugelassene Mittel, das alle Klasse-I-PI3K-Formen und die beiden mTOR-Komplexe hemmt." },
+    { "icon": "wallet", "titel": "Geldpolster", "kurz": "642,7 Mio. $ Ende September 2026.", "text": "So viel hatte Celcuity an Barmitteln und kurzfristigen Anlagen. Im Juni 2026 nahm die Firma 575 Mio. $ über Wandelanleihen mit Laufzeit bis 2032 auf." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Hohe Verluste", "kurz": "205,0 Mio. $ Verlust in neun Monaten.", "text": "So hoch war der Verlust in den ersten neun Monaten 2026, nach 126,1 Mio. $ ein Jahr zuvor. Bis Ende September 2026 gab es noch keinen Produktumsatz." },
+    { "icon": "health", "titel": "Ein einziges Produkt", "kurz": "Alles hängt an Revtorpyk.", "text": "Die Zulassung gilt nur für Patientinnen ohne PIK3CA-Mutation nach einer Hormontherapie. Der Erfolg hängt an diesem einen Mittel." },
+    { "icon": "users", "titel": "Starker Wettbewerb", "kurz": "Viele Mittel gegen Brustkrebs.", "text": "Bei hormonempfindlichem Brustkrebs gibt es mehrere Therapien großer Pharmakonzerne. Ärzte müssen das neue Mittel erst in ihre Behandlung aufnehmen." }
+  ],
+  "quiz": {
+    "frage": "Unter welchem Namen kommt Gedatolisib in den USA auf den Markt?",
+    "optionen": ["Revtorpyk", "Nexplanon", "Hadlima"],
+    "richtig": 0,
+    "text": "Die FDA ließ Gedatolisib im Juli 2026 unter dem Markennamen Revtorpyk zu."
+  },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "health", "titel": "Wer zahlt", "text": "Patientinnen mit Brustkrebs; Medicare, Medicaid und private Versicherer erstatten die Kosten."},
+      {"icon": "flask", "titel": "Wofür", "text": "Revtorpyk mit Fulvestrant, ohne PIK3CA-Mutation, nach einer Hormontherapie."},
+      {"icon": "box", "titel": "Wie das Geld fließt", "text": "Verkauf je Packung über Vertriebspartner; an Pfizer gehen gestaffelte Lizenzgebühren."}
+    ],
+    "beleg": [6, 0]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Revtorpyk ist seit 14. Juli 2026 zugelassen und seit 30. September 2026 lieferbar; im dritten Quartal 2026 gab es noch keinen Produktumsatz.",
+    "worauf": [
+      {"icon": "rocket", "titel": "Markteinführung", "text": "Erste Lieferungen am 30. September 2026; wie viele Ärzte das Mittel einsetzen, zeigt sich erst."},
+      {"icon": "wallet", "titel": "Geldreserve", "text": "642,7 Mio. $ am 30. September 2026; laut Firma reicht das Geld für den Betrieb bis 2029."},
+      {"icon": "key", "titel": "Patentlaufzeit", "text": "Das Wirkstoff-Patent läuft laut 10-K im Dezember 2029 aus, das Formulierungs-Patent 2041."}
+    ],
+    "beleg": [6, 3, 4]
+  },
+  "zuletzt": [
+    {"datum": "2026-07-14", "art": "zulassung", "text": "Die FDA lässt Gedatolisib als Revtorpyk mit Fulvestrant zu, bei Brustkrebs ohne PIK3CA-Mutation.", "beleg": [0]},
+    {"datum": "2026-11-05", "art": "ergebnis", "text": "Drittes Quartal 2026: Nettoverlust 73,3 Mio. $; Lieferungen seit 30. September, noch kein Produktumsatz.", "beleg": [3, 4]}
+  ],
+  "belege": [
+    { "titel": "FDA: FDA approves gedatolisib with fulvestrant with or without palbociclib", "url": "https://www.fda.gov/drugs/resources-information-approved-drugs/fda-approves-gedatolisib-fulvestrant-or-without-palbociclib-hr-positive-her2-negative-locally", "abgerufen": "2026-12-06" },
+    { "titel": "Nasdaq/RTTNews: Celcuity posts wider FY25 loss, highlights progress toward potential gedatolisib launch", "url": "https://www.nasdaq.com/articles/celcuity-posts-wider-fy25-loss-highlights-progress-toward-potential-gedatolisib-launch", "abgerufen": "2026-12-06" },
+    { "titel": "Fierce Pharma: With FDA approval for its breast cancer hopeful, Celcuity", "url": "https://www.fiercepharma.com/pharma/fda-approval-its-breast-cancer-blockbuster-hopeful-celcuity-could-belong-hands-big-pharma", "abgerufen": "2026-12-06" },
+    { "titel": "Celcuity: Quartalsbericht drittes Quartal 2026 (SEC Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/1603454/000119312526450161/celc-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Celcuity: Ergebnisse drittes Quartal 2026 (Pressemitteilung)", "url": "https://www.biospace.com/press-releases/celcuity-inc-reports-third-quarter-2026-financial-results-and-provides-corporate-update", "abgerufen": "2026-12-09" },
+    { "titel": "Celcuity: Wandelanleihen über 575 Mio. $ (SEC Form 8-K, 08.06.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1603454/000149315226027717/form8-k.htm", "abgerufen": "2026-12-09" },
+    {"titel": "Celcuity: Jahresbericht 2025 (Form 10-K, Wettbewerber, Patente, Pfizer-Lizenz, Vertrieb)", "url": "https://www.sec.gov/Archives/edgar/data/1603454/000149315226012801/form10-k.htm", "abgerufen": "2026-12-13"}
+  ]
+}

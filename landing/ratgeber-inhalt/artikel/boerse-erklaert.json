@@ -3,23 +3,26 @@
  "welt": "einstieg",
  "titel": "Die Börse einfach erklärt",
  "kurztitel": "Börse",
- "seitentitel": "Die Börse einfach erklärt: wie sie funktioniert · Vision Universe Ratgeber",
+ "seitentitel": "Börse einfach erklärt: Bedeutung, Börsenhandel, Zeiten",
  "h1": "Die Börse einfach erklärt: <mark>ein Marktplatz</mark>",
- "untertitel": "Was an der Börse passiert, wer dort handelt, wann sie geöffnet hat und wie aus Angebot und Nachfrage ein Preis wird. Mit Schema zum Ausprobieren.",
+ "untertitel": "Was die Börse ist, wie der Börsenhandel abläuft, wer dort handelt, wann sie geöffnet hat und wie aus Angebot und Nachfrage ein Preis wird. Mit Schema zum Ausprobieren.",
  "teaser": "Ein Marktplatz für Firmenanteile: wer dort handelt, wann sie offen hat und wie der Preis entsteht.",
- "beschreibung": "Die Börse einfach erklärt: wie Käufer und Verkäufer zusammenkommen, wie Preise entstehen, welche Börsen es gibt und wann gehandelt wird. Mit Schema zum Ausprobieren.",
+ "beschreibung": "Die Börse einfach erklärt: was sie bedeutet, wie der Börsenhandel funktioniert, wie Preise entstehen, welche Börsen es gibt und wann gehandelt wird.",
  "suchbegriffe": [
   "Börse einfach erklärt",
   "wie funktioniert die Börse",
   "Börse für Anfänger",
-  "Handelszeiten Börse"
+  "Handelszeiten Börse",
+  "Börsenhandel",
+  "Börse Bedeutung",
+  "was ist die Börse"
  ],
  "kurz": "Die <strong>Börse</strong> ist ein Marktplatz, auf dem Aktien, Anleihen und Fonds gehandelt werden. Käufer und Verkäufer geben Aufträge ab, die Börse bringt sie zusammen. Der <strong>Kurs</strong> ist der Preis, zu dem zuletzt gehandelt wurde: Wollen mehr kaufen als verkaufen, steigt er. Der wichtigste deutsche Handelsplatz ist <strong>Xetra</strong> (werktags 9 bis 17:30 Uhr), die großen US-Börsen New York Stock Exchange und Nasdaq handeln von 15:30 bis 22 Uhr deutscher Zeit.",
  "abschnitte": [
   {
    "id": "marktplatz",
    "h2": "Ein Marktplatz für Firmenanteile",
-   "html": "<p>Wie auf einem Wochenmarkt treffen sich an der Börse Menschen, die etwas kaufen, und Menschen, die etwas verkaufen. Nur dass hier Anteile an Firmen den Besitzer wechseln, sekündlich und elektronisch.</p>",
+   "html": "<p>Die <strong>Börse</strong> ist ein geregelter Marktplatz, auf dem Aktien, Anleihen, Fonds und andere Wertpapiere nach festen Regeln gekauft und verkauft werden. Sie bringt Käufer und Verkäufer zusammen und sorgt dafür, dass ein für alle sichtbarer Preis entsteht.</p><p>Wie auf einem Wochenmarkt treffen sich an der Börse Menschen, die etwas kaufen, und Menschen, die etwas verkaufen. Nur dass hier Anteile an Firmen den Besitzer wechseln, sekündlich und elektronisch.</p>",
    "grafiken": [
     {
      "typ": "icons",
@@ -44,6 +47,35 @@
    ]
   },
   {
+   "id": "boersenhandel",
+   "h2": "Wie der Börsenhandel abläuft",
+   "html": "<p>Heute läuft der Börsenhandel fast ganz elektronisch. Privatanleger handeln nicht direkt an der Börse, sondern über ihre Bank oder ihren Broker, bei dem das <a href=\"../depot/\">Depot</a> liegt:</p>",
+   "grafiken": [
+    {
+     "typ": "schrittkarten",
+     "items": [
+      {
+       "titel": "Order aufgeben",
+       "text": "In der App deines Brokers: welche Aktie, wie viele Stück, zu welchem Preis höchstens."
+      },
+      {
+       "titel": "Weiterleiten",
+       "text": "Der Broker gibt den Auftrag an den gewählten Handelsplatz, etwa Xetra."
+      },
+      {
+       "titel": "Zusammenführen",
+       "text": "Die Börse sucht einen passenden Verkäufer. Passen die Preise, kommt das Geschäft zustande."
+      },
+      {
+       "titel": "Abrechnen",
+       "text": "Die Aktien werden in dein Depot gebucht, das Geld vom Verrechnungskonto abgezogen."
+      }
+     ]
+    }
+   ],
+   "nach": "<p>Wie der erste eigene Kauf Schritt für Schritt geht, zeigt <a href=\"../aktien-kaufen-anfaenger/\">Aktien kaufen für Anfänger</a>.</p>"
+  },
+  {
    "id": "preis",
    "h2": "Wie der Preis entsteht",
    "html": "<p>Jeder Auftrag nennt eine Menge und meist einen Preis. Die Börse sammelt alle Aufträge im <strong>Orderbuch</strong> und findet den Preis, zu dem die meisten Aktien gehandelt werden können. Probier aus, was passiert, wenn sich das Verhältnis ändert:</p>",
@@ -51,7 +83,8 @@
     {
      "typ": "orderbuch"
     }
-   ]
+   ],
+   "nach": "<p>Mehr dazu, was Kurse steigen und fallen lässt, steht im Ratgeber <a href=\"../aktienkurs/\">Wie entsteht der Aktienkurs?</a></p>"
   },
   {
    "id": "boersen",
@@ -120,6 +153,14 @@
  },
  "faq": [
   {
+   "f": "Was bedeutet Börse?",
+   "a": "Eine Börse ist ein geregelter Marktplatz für Wertpapiere wie Aktien, Anleihen und Fonds. Der Name geht der Überlieferung nach auf die Kaufmannsfamilie van der Beurse in Brügge zurück, vor deren Haus sich Händler trafen."
+  },
+  {
+   "f": "Was ist Börsenhandel?",
+   "a": "Börsenhandel ist der Kauf und Verkauf von Wertpapieren an einer Börse. Anleger geben ihre Aufträge über Bank oder Broker ab, die Börse führt passende Kauf- und Verkaufsaufträge zusammen und daraus entsteht der Kurs."
+  },
+  {
    "f": "Wann hat die Börse geöffnet?",
    "a": "Xetra handelt werktags von 9:00 bis 17:30 Uhr. Die großen US-Börsen handeln von 9:30 bis 16:00 Uhr New Yorker Zeit, das ist meist 15:30 bis 22:00 Uhr in Deutschland. Außerbörsliche Handelsplätze haben oft längere Zeiten."
   },
@@ -145,5 +186,5 @@
   "depot",
   "aktien-kaufen-anfaenger"
  ],
- "stand": "2026-11-23"
+ "stand": "2026-12-11"
 }

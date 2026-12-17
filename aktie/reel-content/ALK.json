@@ -1,0 +1,88 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "ALK",
+  "stand": "2026-12-13",
+  "datenstand": "2026-09-30",
+  "hook": "Zwei Airlines, für die Luftaufsicht jetzt *eine*: Alaska und Hawaiian.",
+  "satz": "Die Dachgesellschaft von Alaska Airlines, Hawaiian Airlines und Horizon Air, mit Drehkreuzen an der US-Westküste und auf Hawaii.",
+  "karte": "Fluggruppe der US-Westküste",
+  "bausteine": [
+    { "icon": "plane", "name": "Flüge" },
+    { "icon": "star", "name": "Bonusprogramm" },
+    { "icon": "box", "name": "Fracht" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Alaska Airlines", "icon": "plane", "umsatz": 9090, "gewinn": 526, "text": "Die Hauptmarke mit Boeing-Jets. 9.090 Mio. $ Umsatz, 526 Mio. $ bereinigter Gewinn vor Steuern." },
+      { "name": "Hawaiian Airlines", "icon": "globe", "umsatz": 3283, "gewinn": -189, "text": "Flüge nach und auf Hawaii. 3.283 Mio. $ Umsatz, 189 Mio. $ bereinigter Verlust vor Steuern." },
+      { "name": "Regional (Horizon)", "icon": "pin", "umsatz": 1853, "gewinn": -1, "text": "Kurzstrecken mit kleineren Jets. 1.853 Mio. $ Umsatz, etwa ausgeglichen (−1 Mio. $ bereinigt vor Steuern)." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Tickets", "icon": "plane", "anteil": 90, "text": "12.835 Mio. $ aus Flugscheinen der Passagiere." },
+      { "name": "Bonusprogramm", "icon": "card", "anteil": 6, "text": "855 Mio. $, vor allem aus Partnerschaften mit Kreditkarten-Banken, die Meilen vergeben." },
+      { "name": "Fracht und Sonstiges", "icon": "box", "anteil": 4, "text": "549 Mio. $ aus Fracht, Post und weiteren Diensten." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Von 100 $ Umsatz: Wie viele Dollar blieben 2025 als bereinigter Gewinn vor Steuern?",
+    "antwort": 3,
+    "einheit": "$",
+    "text": "Die bereinigte Vorsteuer-Marge lag 2025 bei 2,8 %, also 2,80 $ je 100 $ Umsatz."
+  },
+  "staerken": [
+    { "icon": "star", "titel": "Starkes Bonusprogramm", "kurz": "Atmos Rewards wächst zweistellig.", "text": "Die Zahlungen an das Bonusprogramm, vor allem von Kreditkarten-Banken, stiegen im dritten Quartal 2026 um 21 % auf 721 Mio. $." },
+    { "icon": "globe", "titel": "Neue Fernziele", "kurz": "Seit 2026 auch nach Europa.", "text": "Seit dem zweiten Quartal 2026 fliegt die Gruppe nach Europa. Ab Frühjahr 2027 sollen ab Seattle Athen, Paris, Osaka und Papeete dazukommen." },
+    { "icon": "plane", "titel": "Große Flugzeugbestellung", "kurz": "105 Boeing 737-10 und 5 Boeing 787.", "text": "Ende 2025 bestellte die Gruppe 105 Boeing 737-10 und 5 Boeing 787. Bis 2030 sollen es 475 Flugzeuge sein, Ende September 2026 waren es 424." }
+  ],
+  "risiken": [
+    { "icon": "pct", "titel": "Dünne Marge", "kurz": "2,8 % bereinigte Vorsteuer-Marge.", "text": "2025 blieben vor Steuern nur 2,8 % vom Umsatz (bereinigt). Steigen Kerosinpreise oder Löhne, ist der Puffer schnell aufgebraucht." },
+    { "icon": "drop", "titel": "Kerosinpreis", "kurz": "Treibstoff 55 % teurer.", "text": "In den neun Monaten bis 30.09.2026 kostete Treibstoff 3.315 Mio. $, 55 % mehr als ein Jahr zuvor. Die Gruppe schrieb in dieser Zeit 416 Mio. $ Nettoverlust." },
+    { "icon": "gear", "titel": "Hawaiian-Integration", "kurz": "Hawaiian schreibt noch Verlust.", "text": "Die übernommene Hawaiian Airlines verlor 2025 bereinigt vor Steuern 189 Mio. $. Die Zusammenführung von Systemen und Belegschaften kostet weiter Geld." }
+  ],
+  "quiz": {
+    "frage": "Welche Marke der Gruppe brachte 2025 den meisten Umsatz?",
+    "optionen": ["Hawaiian Airlines", "Horizon Air", "Alaska Airlines"],
+    "richtig": 2,
+    "text": "Alaska Airlines brachte 9,09 Mrd. $ der 14,24 Mrd. $ Konzernumsatz, also rund 64 %."
+  },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Fluggäste: 90 % des Umsatzes 2025 sind Ticketerlöse; dazu Banken für das Bonusprogramm (6 %)." },
+      { "icon": "plane", "titel": "Wofür", "text": "Flüge der Marken Alaska, Hawaiian und Horizon ab Seattle, Portland, Honolulu und mehr." },
+      { "icon": "card", "titel": "Wie das Geld fließt", "text": "Ticketpreis je Flug; Banken zahlen für Punkte der Atmos-Karten: 721 Mio. $ im 3. Quartal 2026." }
+    ],
+    "beleg": [5, 3]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Fluggäste vergleichen laut Bericht Preise und Strecken; auf 78 % der Seattle-Kapazität fliegt auch Delta, im 3. Quartal 2026 Verlust von 147 Mio. $.",
+    "worauf": [
+      { "icon": "drop", "titel": "Treibstoffpreis", "text": "21 % der Betriebskosten 2025; im 3. Quartal 2026 kostete die Gallone 3,94 $ nach 2,51 $." },
+      { "icon": "users", "titel": "Preisdruck", "text": "Laut Bericht drücken Billigflieger die Preise; auf 78 % der Seattle-Kapazität fliegt auch Delta." },
+      { "icon": "wallet", "titel": "Bonusprogramm", "text": "Rund 16 % des Umsatzes 2025; Zahlungen der Banken wuchsen im 3. Quartal 2026 um 21 %." }
+    ],
+    "begruendung": "Das Bonusprogramm bringt rund 16 % des Umsatzes, aber keine Preismacht: Der Bericht nennt Preisdruck durch Billigflieger, die operative Marge lag 2025 bei nur etwa 2 %.",
+    "beleg": [5, 3]
+  },
+  "zuletzt": [
+    { "datum": "2026-06-17", "art": "chefwechsel", "text": "Finanzchef Shane Tackett wird zum 29. Juni zusätzlich Präsident von Alaska Airlines.", "beleg": [6] },
+    { "datum": "2026-10-20", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 4.308 Mio. $ (+14 %), Nettoverlust 147 Mio. $ nach 73 Mio. $ Gewinn im Vorjahr.", "beleg": [3] },
+    { "datum": "2026-12-10", "art": "chefwechsel", "text": "Rechtschef Kyle Levine geht zum 1. Februar 2027 in den Ruhestand; Cameron Cloar-Zavaleta folgt.", "beleg": [7] }
+  ],
+  "belege": [
+    { "titel": "Alaska Air Group: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://news.alaskaair.com/company/alaska-air-group-reports-fourth-quarter-and-full-year-2025-results/", "abgerufen": "2026-12-06" },
+    { "titel": "Alaska Air Group: Ergebnisbericht 2025 als PDF (Sparten-Tabellen)", "url": "https://news.alaskaair.com/wp-content/uploads/2026/01/Alaska-Air-Group-reports-fourth-quarter-and-full-year-2025-results.pdf", "abgerufen": "2026-12-06" },
+    { "titel": "SEC: Alaska Air Group Form 10-K 2025", "url": "https://www.sec.gov/Archives/edgar/data/766421/0000766421-26-000010-index.html", "abgerufen": "2026-12-06" },
+    { "titel": "Alaska Air Group: Ergebnisse drittes Quartal 2026 (Pressemitteilung, SEC 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/766421/000076642126000046/ex99110202026earningsrelea.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Alaska Air Group: Quartalsbericht 10-Q zum 30.09.2026", "url": "https://www.sec.gov/Archives/edgar/data/766421/000076642126000049/alk-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Alaska Air Group: Jahresbericht 2025 (Form 10-K, Wettbewerb, Bonusprogramm, Kosten)", "url": "https://www.sec.gov/Archives/edgar/data/766421/000076642126000010/alk-20251231.htm", "abgerufen": "2026-12-13" },
+    { "titel": "Alaska Air Group: Wechsel im Vorstand der Fluggesellschaft (SEC 8-K, 17.06.2026)", "url": "https://www.sec.gov/Archives/edgar/data/766421/000076642126000032/alk-20260617.htm", "abgerufen": "2026-12-13" },
+    { "titel": "Alaska Air Group: Wechsel beim Rechtschef (SEC 8-K, 10.12.2026)", "url": "https://www.sec.gov/Archives/edgar/data/766421/000076642126000052/alk-20261210.htm", "abgerufen": "2026-12-13" }
+  ]
+}

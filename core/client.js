@@ -48,6 +48,8 @@
     discoverIndex: function (u) { return "/discover/data/stock-index/" + u + ".json"; },
     dailySeries: function (id) { return "/quant/data/market/discover-series/" + id + ".json"; },
     weeklySeries: function (id) { return "/quant/data/market/discover-series-long/" + id + ".json"; },
+    /* Neu an der Boerse: Tagesschluesse ab dem ersten Handelstag, solange discover-series (ab 30 Schlusskursen) fehlt. */
+    shortSeries: function (id) { return "/quant/data/market/discover-series-kurz/" + id + ".json"; },
     stockPage: function (u, t) { return "/discover/data/stocks/" + u + "/" + t + ".json"; },
     capabilities: function () { return "/quant/data/product/capabilities-v1.json"; },
     intradayIndex: function () { return "/quant/data/market/intraday/index.json"; },
@@ -106,6 +108,10 @@
       var weekly = o && (o.range === "MAX" || o.range === "5Y" || o.grain === "weekly");
       var src = weekly ? PATHS.weeklySeries(id.securityId) : PATHS.dailySeries(id.securityId);
       var s = await tryLoad(src);
+      if (!s.ok && !weekly) {
+        var kurz = await tryLoad(PATHS.shortSeries(id.securityId));
+        if (kurz.ok && kurz.data && kurz.data.short === true) { src = PATHS.shortSeries(id.securityId); s = kurz; }
+      }
       if (!s.ok) return unavailable("SOURCE_MISSING", src);
       var pts = s.data.points || [];
       if (!pts.length) return unavailable("EMPTY_SERIES", src);

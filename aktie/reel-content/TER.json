@@ -1,0 +1,86 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "TER",
+  "stand": "2026-12-13",
+  "datenstand": "2026-09-27",
+  "hook": "Kein Chip ohne Test: Teradyne baut die *Prüfmaschinen* dafür.",
+  "satz": "Teradyne baut Maschinen, die Computerchips und Elektronik vor der Auslieferung testen, und dazu Roboter für Fabriken und Lager.",
+  "karte": "Testmaschinen für Chips",
+  "bausteine": [
+    { "icon": "chip", "name": "Chip-Tests" },
+    { "icon": "search", "name": "Produkttests" },
+    { "icon": "gear", "name": "Roboter" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Halbleiter-Test", "icon": "chip", "umsatz": 2523.7, "text": "Testsysteme für Prozessoren, Speicher und andere Chips. 2.523,7 Mio. $ Umsatz, 19 % mehr als im Vorjahr." },
+      { "name": "Produkt-Test", "icon": "search", "umsatz": 358.0, "text": "Tests für Leiterplatten, Funktechnik sowie Luftfahrt und Verteidigung. 358,0 Mio. $ Umsatz, plus 8 %." },
+      { "name": "Robotik", "icon": "gear", "umsatz": 308.3, "text": "Roboterarme und fahrende Roboter für Fabriken und Lager. 308,3 Mio. $ Umsatz." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Taiwan", "icon": "pin", "anteil": 36, "text": "Hier sitzen große Chipfertiger und Testhäuser. Mehr als ein Drittel des Umsatzes." },
+      { "name": "China", "icon": "pin", "anteil": 14, "text": "Lieferungen an Kunden mit Standort in China." },
+      { "name": "Korea", "icon": "pin", "anteil": 14, "text": "Lieferungen an Kunden mit Standort in Korea." },
+      { "name": "USA", "icon": "pin", "anteil": 11, "text": "Der Heimatmarkt bringt nur gut ein Zehntel des Umsatzes." },
+      { "name": "Europa", "icon": "globe", "anteil": 7, "text": "Lieferungen an Kunden mit Standort in Europa." },
+      { "name": "Übrige Länder", "icon": "globe", "anteil": 17, "text": "Unter anderem Malaysia, Singapur, die Philippinen, Thailand und Japan." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz kamen 2025 von den fünf größten Direktkunden?",
+    "antwort": 44,
+    "einheit": "%",
+    "text": "Die fünf größten Direktkunden standen 2025 für 44 % des Konzernumsatzes von 3,19 Mrd. $."
+  },
+  "staerken": [
+    { "icon": "chip", "titel": "Starkes Kerngeschäft", "kurz": "Vier von fünf Dollar aus Chip-Tests.", "text": "Halbleiter-Test brachte 2025 rund 2,52 Mrd. $ und damit etwa 79 % des Umsatzes. Die Sparte wuchs um 19 %." },
+    { "icon": "brain", "titel": "Nachfrage durch KI", "kurz": "Umsatz in neun Monaten fast verdoppelt.", "text": "In den neun Monaten bis 27.09.2026 stieg der Umsatz auf 3.917,4 Mio. $ nach 2.106,7 Mio. $ im Vorjahreszeitraum. Tests für Speicherchips brachten 715,6 Mio. $ nach 298,4 Mio. $." },
+    { "icon": "shield", "titel": "Zweites Feld Produkt-Test", "kurz": "Ausgebaut durch Zukauf.", "text": "Im April 2026 gründete Teradyne mit MultiLane das Gemeinschaftsunternehmen MLTP und hält 75 %. Produkt-Test brachte in den neun Monaten bis 27.09.2026 325,8 Mio. $ Umsatz." }
+  ],
+  "risiken": [
+    { "icon": "users", "titel": "Wenige große Kunden", "kurz": "Fünf Kunden, 44 % des Umsatzes.", "text": "Fünf Direktkunden standen 2025 für 44 % des Umsatzes. Dazu bestimmen zwei Chipentwickler mit, welche Testsysteme für je über 10 % des Umsatzes bestellt werden." },
+    { "icon": "pin", "titel": "Schwerpunkt Ostasien", "kurz": "Taiwan, China, Korea: 64 %.", "text": "Fast zwei Drittel des Umsatzes kommen aus Taiwan, China und Korea. Handelsstreit oder Exportregeln treffen das Geschäft deshalb direkt." },
+    { "icon": "clock", "titel": "Zyklische Chipbranche", "kurz": "Bestellungen kommen in Wellen.", "text": "Chipfertiger bestellen Testsysteme, wenn sie neue Kapazität aufbauen. In schwachen Jahren der Branche geht der Bedarf deutlich zurück." }
+  ],
+  "quiz": {
+    "frage": "Aus welchem Land kommt der größte Umsatzanteil?",
+    "optionen": ["Taiwan", "USA", "China"],
+    "richtig": 0,
+    "text": "Taiwan steht für 36 % des Umsatzes, China für 14 %, die USA für 11 %."
+  },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "building", "titel": "Wer zahlt", "text": "Chiphersteller und Chipentwickler; 89 % des Umsatzes außerhalb der USA, fünf Kunden 44 %."},
+      {"icon": "chip", "titel": "Wofür", "text": "Testsysteme für Chips und Elektronik, dazu Roboterarme und fahrende Roboter."},
+      {"icon": "loop", "titel": "Wie das Geld fließt", "text": "Systeme und Service (16,6 % des Umsatzes 2025); Bestellungen kommen in Wellen."}
+    ],
+    "beleg": [0]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Wer Chips testen lässt, hat kaum Auswahl: Teradyne und Advantest hielten 2024 über 90 % des Testgerätemarkts; Bruttomarge 2018 bis 2025 stets 57 bis 60 %.",
+    "vergleich": [
+      {"name": "Advantest", "text": "Der zweite große Anbieter von Chip-Testsystemen; beide zusammen über 90 % des Marktes 2024 (Counterpoint)."},
+      {"name": "Cohu", "text": "Im Jahresbericht als Wettbewerber im Chip-Test genannt."}
+    ],
+    "beleg": [0, 4]
+  },
+  "zuletzt": [
+    {"datum": "2026-10-27", "art": "ergebnis", "text": "Drittes Quartal 2026: 1,31 Mrd. $ Umsatz, 342 Mio. $ Nettogewinn bei 59,1 % Bruttomarge.", "beleg": [3]},
+    {"datum": "2026-08-07", "art": "sonstiges", "text": "Neue Kreditlinie über 1,0 Mrd. $ mit fünf Jahren Laufzeit vereinbart; bisher nichts gezogen.", "beleg": [5]}
+  ],
+  "belege": [
+    { "titel": "Teradyne: Form 10-K für das Geschäftsjahr 2025 (Sparten, Länder, Großkunden)", "url": "https://www.sec.gov/Archives/edgar/data/97210/000119312526059002/ter-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Teradyne: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://investors.teradyne.com/news-events/press-releases/detail/433", "abgerufen": "2026-12-06" },
+    { "titel": "Teradyne: Form 10-Q für das dritte Quartal 2026 (Sparten, Zukauf MLTP)", "url": "https://www.sec.gov/Archives/edgar/data/97210/000119312526441091/ter-20260927.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Teradyne: Ergebnisse drittes Quartal 2026 (Pressemitteilung, 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/97210/000119312526434981/ter-ex99_1.htm", "abgerufen": "2026-12-09" },
+    {"titel": "Counterpoint Research: Semiconductor Test Equipment Makers’ 2024 Performance (25.02.2025)", "url": "https://counterpointresearch.com/en/reports/semiconductor-test-equipment-makers-2024-performance", "abgerufen": "2026-12-13"},
+    {"titel": "Teradyne: Kreditvertrag über 1,0 Mrd. $ (Form 8-K, 10.08.2026)", "url": "https://www.sec.gov/Archives/edgar/data/97210/000119312526342367/ter-20260807.htm", "abgerufen": "2026-12-13"}
+  ]
+}

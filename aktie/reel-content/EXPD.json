@@ -1,0 +1,76 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "EXPD",
+  "stand": "2026-12-13",
+  "datenstand": "2026-09-30",
+  "hook": "Milliarden mit Fracht, aber kein eigenes *Schiff* und kein Flugzeug.",
+  "satz": "Expeditors organisiert für Unternehmen weltweit Luft- und Seefracht und erledigt die Zollabwicklung, ohne selbst Schiffe oder Flugzeuge zu besitzen.",
+  "karte": "Frachtorganisator ohne Flotte",
+  "bausteine": [
+    { "icon": "plane", "name": "Luftfracht" },
+    { "icon": "box", "name": "Seefracht" },
+    { "icon": "shield", "name": "Zoll" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zoll und Sonstiges", "icon": "shield", "anteil": 39, "text": "Zollabwicklung, Lager und weitere Dienste rund um die Lieferkette. 4,27 Mrd. $ Umsatz." },
+      { "name": "Luftfracht", "icon": "plane", "anteil": 36, "text": "Expeditors bucht Laderaum bei Fluggesellschaften und bündelt Sendungen. 3,98 Mrd. $ Umsatz." },
+      { "name": "Seefracht", "icon": "box", "anteil": 25, "text": "Container auf Schiffen fremder Reedereien samt Organisation. 2,81 Mrd. $ Umsatz." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Expeditors sitzt in Seattle. Wie viel vom Umsatz kommt aus den USA?",
+    "antwort": 32,
+    "einheit": "%",
+    "text": "3,58 von 11,07 Mrd. $ Umsatz entfielen 2025 auf die USA, rund 32 %. Der Rest kam aus dem Ausland."
+  },
+  "staerken": [
+    { "icon": "key", "titel": "Wenig eigenes Kapital gebunden", "kurz": "Laderaum wird eingekauft.", "text": "Expeditors mietet Platz bei Reedereien und Fluggesellschaften. Teure Schiffe und Flugzeuge müssen andere finanzieren und auslasten." },
+    { "icon": "globe", "titel": "Weltweites Netz", "kurz": "172 Bezirksbüros auf allen Kontinenten.", "text": "Das Unternehmen nennt 172 Bezirksbüros und viele Zweigstellen mit rund 20.000 Beschäftigten. Kunden bekommen so Abholung, Transport und Zoll aus einer Hand." },
+    { "icon": "shield", "titel": "Zoll als Fachgebiet", "kurz": "Größter Umsatzblock 2025.", "text": "Zollabwicklung und sonstige Dienste brachten 2025 mit 4,27 Mrd. $ mehr Umsatz als Luft- oder Seefracht. Im dritten Quartal 2026 wuchs der Zoll erneut zweistellig." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Schwankende Frachtraten", "kurz": "Umsatz folgt den Preisen für Laderaum.", "text": "Ende 2025 lag der Umsatz je Seecontainer 41 % unter dem Vorjahr. Im dritten Quartal 2026 stieg der Konzernumsatz dagegen um 42 % auf 4,11 Mrd. $, bei 13 % mehr Luftfracht." },
+    { "icon": "globe", "titel": "Abhängig vom Welthandel", "kurz": "Zölle und Krisen ändern Warenströme.", "text": "Weniger Handel bedeutet weniger Sendungen. Im vierten Quartal 2025 sank die Zahl der Seecontainer um 6 %, das operative Ergebnis um 17 %." },
+    { "icon": "users", "titel": "Steigende Kosten", "kurz": "Mehr Personal und Technik.", "text": "Das Unternehmen stellte 2025 vor allem für die Zollabwicklung Personal ein und investierte in Technik. Die Ausgaben lagen laut Management höher als gewünscht." }
+  ],
+  "quiz": {
+    "frage": "Was brachte Expeditors 2025 den meisten Umsatz?",
+    "optionen": ["Seefracht", "Luftfracht", "Zoll und Sonstiges"],
+    "richtig": 2,
+    "text": "Zollabwicklung und sonstige Dienste: 4,27 Mrd. $, vor Luftfracht mit 3,98 Mrd. $."
+  },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Unternehmen, die Waren verschicken; kein Kunde macht fünf Prozent oder mehr des Umsatzes aus." },
+      { "icon": "plane", "titel": "Wofür", "text": "Expeditors kauft Platz bei Airlines und Reedereien, bündelt Sendungen und erledigt den Zoll." },
+      { "icon": "wallet", "titel": "Wie das Geld fließt", "text": "Verdient wird an der Spanne zwischen Einkaufs- und Verkaufspreis und an Gebühren je Zollanmeldung." }
+    ],
+    "beleg": [5]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Laut Jahresbericht ist die Branche sehr hart umkämpft, entscheidend sind Preis und Servicequalität; die operative Marge lag 2020 bis 2025 bei 9,5 bis 11,6 %.",
+    "worauf": [
+      { "icon": "dollar", "titel": "Frachtpreise", "text": "Erlöse und Spanne hängen von Fracht- und Einkaufspreisen bei Airlines und Reedereien ab." },
+      { "icon": "globe", "titel": "Welthandel", "text": "Exporte aus China und Hongkong brachten 2025 19 % des Umsatzes (2024: 22 %)." },
+      { "icon": "users", "titel": "Viele Kunden", "text": "Kein Kunde macht fünf Prozent des Umsatzes aus; es gibt keinen großen Abnehmer als Anker." }
+    ],
+    "begruendung": "Der Bericht nennt Preis und Service als Wettbewerbsfaktoren, manche Wettbewerber haben mehr Mittel; die Nettomarge blieb 2020 bis 2025 bei 7 bis 9 %.",
+    "beleg": [5]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-03", "art": "ergebnis", "text": "Expeditors meldet für das dritte Quartal 2026 einen Umsatz von 4,11 Mrd. $ nach 2,89 Mrd. $ und einen Nettogewinn von 345 Mio. $.", "beleg": [6] }
+  ],
+  "belege": [
+    { "titel": "Expeditors Reports Fourth Quarter 2025 EPS of $1.49 (Pressemitteilung, 24.02.2026)", "url": "https://investor.expeditors.com/press-releases/2026/02-24-2026-133044873", "abgerufen": "2026-12-06" },
+    { "titel": "Expeditors: Form 8-K, Anlage 99.1 mit Umsatz nach Diensten und Regionen 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/746515/000119312526066101/expd-ex99_1.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Expeditors numbers reflect difficult ocean freight market in 4Q (FreightWaves)", "url": "https://www.freightwaves.com/news/expeditors-numbers-reflect-difficult-ocean-freight-market-in-4q", "abgerufen": "2026-12-06" },
+    { "titel": "Expeditors: Ergebnis drittes Quartal 2026 (Auszug der Mitteilung vom 03.11.2026, Earnings Whispers)", "url": "https://www.earningswhispers.com/article/EXPD/2611034046", "abgerufen": "2026-12-09" },
+    { "titel": "SEC: XBRL-Finanzdaten Expeditors (Form 10-Q zum 30.09.2026)", "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000746515.json", "abgerufen": "2026-12-09" },
+    { "titel": "Expeditors: Jahresbericht 2025 (Form 10-K, Geschäft, Kunden, Wettbewerb)", "url": "https://www.sec.gov/Archives/edgar/data/746515/000119312526071569/expd-20251231.htm", "abgerufen": "2026-12-13" },
+    { "titel": "Expeditors: Quartalsbericht bis 30.09.2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/746515/000119312526446859/expd-20260930.htm", "abgerufen": "2026-12-13" }
+  ]
+}

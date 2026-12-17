@@ -1,0 +1,82 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "NHI",
+  "stand": "2026-12-13",
+  "datenstand": "2026-09-30",
+  "hook": "Ein Vermieter, dessen Mieter *Pflegeheime* und Seniorenresidenzen sind.",
+  "satz": "Ein Immobilienfonds (REIT) aus Tennessee, der Seniorenwohnheime und Pflegeheime besitzt, an Betreiber vermietet oder selbst betreiben lässt.",
+  "karte": "Vermieter für Seniorenheime",
+  "bausteine": [
+    { "icon": "home", "name": "Immobilien" },
+    { "icon": "key", "name": "Mietverträge" },
+    { "icon": "health", "name": "Pflege" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Vermietung, Kredite", "icon": "key", "umsatz": 295.6, "gewinn": 284.6, "text": "Ende 2025 über 170 Häuser in 32 Staaten an Betreiber vermietet, dazu Hypotheken. 295,6 Mio. $ Umsatz, 284,6 Mio. $ NOI." },
+      { "name": "SHOP (Eigenbetrieb)", "icon": "home", "umsatz": 80.1, "gewinn": 19.1, "text": "Ende 2025 26 Seniorenwohnheime, die Verwalter auf Rechnung von NHI führen. 80,1 Mio. $ Umsatz, 19,1 Mio. $ NOI." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Senior Living", "icon": "users", "anteil": 15, "text": "Größter Mieter, ein Betreiber von Seniorenwohnanlagen. 14,7 % vom Umsatz." },
+      { "name": "Bickford", "icon": "users", "anteil": 12, "text": "Betreiber von Häusern für betreutes Wohnen. 11,5 % vom Umsatz." },
+      { "name": "NHC", "icon": "health", "anteil": 11, "text": "Pflegeheimbetreiber National HealthCare, 10,7 % vom Umsatz 2025. Im Juli 2026 kaufte NHC 35 Häuser für 560 Mio. $." },
+      { "name": "Weitere Mieter, Kredite", "icon": "key", "anteil": 42, "text": "Mieten und Zinsen von 28 weiteren Betreibern sowie Nebenkosten-Umlagen." },
+      { "name": "Bewohner im Eigenbetrieb", "icon": "home", "anteil": 21, "text": "Gebühren der Bewohner in den selbst betriebenen Häusern (SHOP)." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz brachten 2025 die drei größten Mieter zusammen?",
+    "antwort": 37,
+    "einheit": "%",
+    "text": "Senior Living, Bickford und NHC brachten 2025 zusammen rund 36,9 % des Umsatzes."
+  },
+  "staerken": [
+    { "icon": "cal", "titel": "Feste Mietsteigerungen", "kurz": "Jährliche Erhöhung im Vertrag.", "text": "Die Mietverträge sehen meist jährliche Erhöhungen vor, fest oder an die Inflation (CPI) gekoppelt." },
+    { "icon": "scale", "titel": "Nettomieten", "kurz": "Betreiber zahlen die Nebenkosten.", "text": "Bei den meisten Verträgen (Triple-Net) tragen die Betreiber Steuern, Versicherung und Instandhaltung selbst." },
+    { "icon": "up", "titel": "Wachsender Eigenbetrieb", "kurz": "42 Häuser Ende September 2026.", "text": "Ende 2025 liefen 26 Häuser im Eigenbetrieb (SHOP), Ende September 2026 waren es 42 mit 4.001 Wohnungen. In den ersten neun Monaten 2026 kaufte NHI für 229,9 Mio. $ zu." }
+  ],
+  "risiken": [
+    { "icon": "users", "titel": "Wenige große Mieter", "kurz": "Größter Mieter: 12,2 % vom Umsatz.", "text": "Senior Living brachte in den ersten neun Monaten 2026 12,2 % des Umsatzes. Bei Bickford bucht NHI Mieten seit 2022 erst bei Zahlungseingang." },
+    { "icon": "health", "titel": "Abhängig von Pflegekassen", "kurz": "Medicare und Medicaid zahlen viel.", "text": "Pflegeheim-Betreiber leben zu großen Teilen von staatlichen Erstattungen. Kürzungen schwächen ihre Fähigkeit, Miete zu zahlen." },
+    { "icon": "pct", "titel": "Zinsen und Schulden", "kurz": "1,04 Mrd. $ Schulden Ende Sept. 2026.", "text": "Ende September 2026 standen 1,04 Mrd. $ Schulden in der Bilanz, 100 Mio. $ werden 2027 fällig. Höhere Zinsen verteuern Zukäufe und Anschlusskredite." }
+  ],
+  "quiz": {
+    "frage": "Was verkaufte NHI im Juli 2026 an den Mieter NHC?",
+    "optionen": ["35 Häuser", "Die eigene Firma", "Nur Kredite"],
+    "richtig": 0,
+    "text": "32 Pflegeheime und drei Seniorenwohnanlagen für 560 Mio. $. Der Verkaufsgewinn hob den Gewinn im dritten Quartal 2026 auf 563,5 Mio. $."
+  },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "31 Betreiber von Pflege- und Seniorenheimen als Mieter; im Eigenbetrieb zahlen die Bewohner." },
+      { "icon": "home", "titel": "Wofür", "text": "Miete für 176 Häuser in 32 Staaten, dazu 26 Seniorenwohnheime, die Verwalter für NHI führen." },
+      { "icon": "cal", "titel": "Wie das Geld fließt", "text": "Nettomiete über 10 bis 15 Jahre, meist mit jährlicher Steigerung: 72 % der Erlöse 2025." }
+    ],
+    "beleg": [0]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Mietverträge über 10 bis 15 Jahre mit Verlängerungsoption sichern 72 % der Erlöse, doch NHI konkurriert um Objekte mit anderen REITs und Banken.",
+    "begruendung": "Der Bericht nennt als Wettbewerber andere REITs, Beteiligungsfonds, Banken und Versicherer, ohne Namen oder Marktanteil. Die Verträge binden Mieter, schützen aber nicht vor Mieterausfall.",
+    "beleg": [0]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-09", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 113,5 Mio. $ nach 89,8 Mio. $, dazu 541,6 Mio. $ Gewinn aus dem Verkauf an NHC.", "beleg": [1] },
+    { "datum": "2026-07-27", "art": "chefwechsel", "text": "Christian Maingot, zuvor Chef von Longview Senior Housing, wird Chief Operating Officer von NHI.", "beleg": [5] },
+    { "datum": "2026-07-01", "art": "verkauf", "text": "NHI schließt den Verkauf von 35 Häusern an den Mieter NHC für 560 Mio. $ ab; der Hauptmietvertrag endet bis auf vier Häuser.", "beleg": [4] }
+  ],
+  "belege": [
+    { "titel": "National Health Investors: Jahresbericht 2025 (Form 10-K, Segmente, Mieterkonzentration)", "url": "https://www.sec.gov/Archives/edgar/data/877860/000087786026000053/nhi-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "National Health Investors: Quartalsbericht drittes Quartal 2026 (Form 10-Q, NHC-Verkauf, Zukäufe, Schulden)", "url": "https://www.sec.gov/Archives/edgar/data/877860/000087786026000221/nhi-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "National Health Investors: Vertrag über den Verkauf von 35 Häusern an NHC (Form 8-K, 20.04.2026)", "url": "https://www.sec.gov/Archives/edgar/data/877860/000087786026000106/nhi-20260420.htm", "abgerufen": "2026-12-09" },
+    { "titel": "SEC: Unterlagen von National Health Investors (Verzeichnis der Pflichtberichte)", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=NHI&type=10-K", "abgerufen": "2026-12-06" },
+    { "titel": "National Health Investors: Verkauf der 35 Häuser an NHC abgeschlossen, Mietvertrag beendet (Form 8-K, 01.07.2026, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/877860/000087786026000169/nhi-20260701.htm", "abgerufen": "2026-12-13" },
+    { "titel": "National Health Investors: Christian Maingot wird Chief Operating Officer (Form 8-K, Item 5.02, 27.07.2026, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/877860/000087786026000177/nhi-20260722.htm", "abgerufen": "2026-12-13" }
+  ]
+}

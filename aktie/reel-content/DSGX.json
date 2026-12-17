@@ -1,0 +1,120 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "DSGX",
+  "stand": "2026-12-13",
+  "datenstand": "2026-10-31",
+  "hook": "Ein Logistik-Netz, das aus *Daten* statt aus Lastwagen besteht.",
+  "satz": "Softwarefirma aus Kanada, die Händler, Spediteure und Reedereien über ein gemeinsames Datennetz verbindet und bei Zollmeldungen hilft.",
+  "karte": "Software für Lieferketten und Zoll",
+  "bausteine": [
+    { "icon": "globe", "name": "Datennetz" },
+    { "icon": "truck", "name": "Transport" },
+    { "icon": "shield", "name": "Zoll" }
+  ],
+  "geldquellen": {
+    "gj": 2026,
+    "items": [
+      { "name": "USA", "icon": "pin", "anteil": 68, "text": "496,4 Mio. $ Umsatz. Der mit Abstand größte Markt, obwohl die Firma in Kanada sitzt." },
+      { "name": "Europa, Nahost, Afrika", "icon": "globe", "anteil": 23, "text": "169,6 Mio. $ Umsatz mit Kunden in Europa, dem Nahen Osten und Afrika." },
+      { "name": "Kanada", "icon": "home", "anteil": 6, "text": "42,5 Mio. $ Umsatz im Heimatmarkt." },
+      { "name": "Asien-Pazifik", "icon": "plane", "anteil": 3, "text": "20,5 Mio. $ Umsatz in Asien und dem Pazifikraum." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel % vom Umsatz kommen aus laufenden Gebühren für Abos, Transaktionen und Wartung?",
+    "antwort": 93,
+    "einheit": "%",
+    "text": "677,2 von 729,0 Mio. $ waren im Geschäftsjahr bis Januar 2026 Service-Umsätze. Lizenzverkäufe brachten nur 2,5 Mio. $."
+  },
+  "staerken": [
+    { "icon": "loop", "titel": "Laufende Gebühren", "kurz": "93 % des Umsatzes wiederkehrend.", "text": "Kunden zahlen für Abos, Transaktionen und Wartung immer wieder, statt einmal für eine Lizenz zu zahlen. Das macht den Umsatz gut planbar." },
+    { "icon": "pct", "titel": "Hohe Marge", "kurz": "210 Mio. $ operativer Gewinn.", "text": "729,0 Mio. $ Umsatz, 210,0 Mio. $ operativer Gewinn im Geschäftsjahr bis Januar 2026. In den neun Monaten bis 31.10.2026: 193,9 Mio. $ operativer Gewinn nach 151,0 Mio. $." },
+    { "icon": "box", "titel": "Viele kleine Zukäufe", "kurz": "Fünf Übernahmen in neun Monaten.", "text": "Von Februar bis Oktober 2026 kaufte Descartes OrderMine, Idelic, Drivin, TAI und Extensiv; Mittelabfluss 277,9 Mio. $. Der Umsatz stieg in den neun Monaten auf 613,1 Mio. $." }
+  ],
+  "risiken": [
+    { "icon": "scale", "titel": "Zölle und Handelspolitik", "kurz": "Neue Regeln ändern Warenströme.", "text": "Die USA haben Zölle erhöht und die Zollfreiheit für kleine Sendungen abgeschafft. Weniger Handel kann weniger Transaktionen im Netz bedeuten." },
+    { "icon": "pin", "titel": "Abhängigkeit von den USA", "kurz": "Gut zwei Drittel aus einem Land.", "text": "68 % des Umsatzes kommen aus den USA. Eine schwache US-Wirtschaft oder weniger Importe treffen das Geschäft stark." },
+    { "icon": "gear", "titel": "Integration von Zukäufen", "kurz": "Wachstum hängt an Übernahmen.", "text": "Ein Teil des Wachstums stammt aus Zukäufen. Die Kasse sank bis 31.10.2026 auf 262,6 Mio. $ nach 356,5 Mio. $ Ende Januar. Gelingt die Eingliederung nicht, wächst der Umsatz langsamer." }
+  ],
+  "quiz": {
+    "frage": "Aus welcher Region kommt der meiste Umsatz von Descartes?",
+    "optionen": ["Kanada", "USA", "Europa, Nahost, Afrika"],
+    "richtig": 1,
+    "text": "68 % des Umsatzes kamen im Geschäftsjahr 2026 aus den USA, nur 6 % aus Kanada."
+  },
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "truck",
+        "titel": "Wer zahlt",
+        "text": "Spediteure, Reedereien, Zollagenten und Händler; die USA stehen für 68 % des Umsatzes."
+      },
+      {
+        "icon": "globe",
+        "titel": "Wofür",
+        "text": "Software und ein Datennetz in über 160 Ländern: verbindet Handelspartner, wickelt Zollmeldungen ab."
+      },
+      {
+        "icon": "loop",
+        "titel": "Wie das Geld fließt",
+        "text": "Abo- oder Gebühr je Vorgang plus Wartung: 93 % des Umsatzes; Lizenzverkäufe nur 0,3 %."
+      }
+    ],
+    "beleg": [
+      4
+    ]
+  },
+  "burggraben": {
+    "fall": "klar",
+    "arten": [
+      "netzwerk"
+    ],
+    "satz": "Wer dem Netz beitritt, findet viele Handelspartner schon dort; Descartes rechnet in einem typischen Jahr nur mit 5 bis 7 % Verlust beim wiederkehrenden Umsatz.",
+    "begruendung": "Die operative Marge stieg von 15,1 % (Geschäftsjahr 2019) auf 28,8 % (2026), die Bruttomarge von 72,7 auf 77,1 %. 93 % des Umsatzes sind laufende Service-Umsätze.",
+    "vergleich": [
+      {
+        "name": "Manhattan Associates",
+        "text": "Nennt der Bericht bei Anwendungssoftware für Planung und Ausführung in Lieferketten."
+      },
+      {
+        "name": "WiseTech",
+        "text": "Nennt der Bericht bei Frachtbuchung, Zollabwicklung und Verwaltung für Spediteure."
+      },
+      {
+        "name": "Project 44",
+        "text": "Nennt der Bericht bei Nachrichten- und Sichtbarkeitsnetzen, wie FourKites."
+      }
+    ],
+    "beleg": [
+      2,
+      4,
+      5
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-12-09",
+      "art": "boerse",
+      "text": "Die Börse Toronto genehmigt einen Aktienrückkauf von bis zu 8.529.825 Aktien ab 11. Dezember 2026.",
+      "beleg": [
+        3
+      ]
+    },
+    {
+      "datum": "2026-12-04",
+      "art": "ergebnis",
+      "text": "Drittes Quartal Geschäftsjahr 2027: Umsatz 218,3 Mio. $ nach 187,7 Mio. $, operativer Gewinn 65,9 Mio. $.",
+      "beleg": [
+        2
+      ]
+    }
+  ],
+  "belege": [
+    { "titel": "Descartes: Form 40-F zum Geschäftsjahr bis 31.01.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1050140/000110465926026450/dsgx-20260131x40f.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Descartes: Lagebericht (MD&A) zum Geschäftsjahr 2026, Anlage zum Form 40-F (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1050140/000110465926026450/dsgx-20260131xex99d2.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Descartes: Quartalsbericht drittes Quartal Geschäftsjahr 2027 (bis 31.10.2026), Form 6-K (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1050140/000092963826004568/exhibit99-1.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Descartes: Börse Toronto genehmigt Aktienrückkauf (09.12.2026), Form 6-K (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1050140/000092963826004588/exhibit99-1.htm", "abgerufen": "2026-12-09" },
+    {"titel": "Descartes: Annual Information Form zum Geschäftsjahr bis 31.01.2026 (Anlage 99.1 zum Form 40-F, Geschäft, Wettbewerb)", "url": "https://www.sec.gov/Archives/edgar/data/1050140/000110465926026450/dsgx-20260131xex99d1.htm", "abgerufen": "2026-12-13"},
+    {"titel": "SEC XBRL-Kennzahlen Descartes (Umsatz, Bruttoergebnis und operatives Ergebnis 2013 bis 2026)", "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001050140.json", "abgerufen": "2026-12-13"}
+  ]
+}

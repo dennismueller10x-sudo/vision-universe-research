@@ -1,0 +1,103 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "NI",
+  "stand": "2026-12-13",
+  "datenstand": "2026-09-30",
+  "hook": "Ein Gasversorger baut Kraftwerke für *Amazon*.",
+  "satz": "Ein regulierter Versorger aus Indiana mit rund 3,8 Millionen Kunden in sechs US-Bundesstaaten, die meisten davon Erdgaskunden.",
+  "karte": "Gas und Strom im Mittleren Westen",
+  "bausteine": [
+    { "icon": "drop", "name": "Erdgasnetze" },
+    { "icon": "bolt", "name": "Strom" },
+    { "icon": "building", "name": "Rechenzentren" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Columbia (Gas)", "icon": "drop", "umsatz": 3330, "gewinn": 895.1, "text": "Die Columbia-Gasversorger in mehreren Bundesstaaten. 3.330 Mio. $ Umsatz, 895 Mio. $ operativer Gewinn." },
+      { "name": "NIPSCO (Gas und Strom)", "icon": "bolt", "umsatz": 3307.3, "gewinn": 938.1, "text": "Gas und Strom im Norden Indianas, mit eigenen Kraftwerken. 3.307 Mio. $ Umsatz, 938 Mio. $ operativer Gewinn." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der rund 3,8 Millionen Kunden von NiSource sind Erdgaskunden?",
+    "antwort": 87,
+    "einheit": "%",
+    "text": "Rund 3,3 Millionen Kunden beziehen Erdgas, rund 0,5 Millionen Strom. Das sind etwa 87 % Gaskunden."
+  },
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "users",
+        "titel": "Wer zahlt",
+        "text": "Rund 3,8 Mio. Kunden in sechs Bundesstaaten, Haushalte, Gewerbe und Industrie."
+      },
+      {
+        "icon": "drop",
+        "titel": "Wofür",
+        "text": "Erdgas und Strom über eigene Netze, in Nordindiana mit eigener Stromerzeugung."
+      },
+      {
+        "icon": "pct",
+        "titel": "Wie das Geld fließt",
+        "text": "Fast alle Erlöse aus Tarifen, die die Aufsicht genehmigt (Rendite 2025: 9,75 bis 10,00 %)."
+      }
+    ],
+    "beleg": [
+      0
+    ]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Die Aufsicht setzt die Tarife fest (2025 genehmigte Renditen: 9,75 bis 10,00 %); Gas dürfen Kunden bei Dritten bestellen, 34,9 % der Columbia-Privatkunden tun es.",
+    "beleg": [
+      0
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-10-16",
+      "art": "sonstiges",
+      "text": "NiSource-Tochter GenCo schließt Batteriespeicher-Vertrag über 600 MW und 2.400 MWh, rund 2,2 Mrd. $ über etwa 20,5 Jahre.",
+      "beleg": [
+        8
+      ]
+    },
+    {
+      "datum": "2026-10-28",
+      "art": "ergebnis",
+      "text": "NiSource meldet das dritte Quartal 2026 und nennt 40 Mrd. $ Investitionen für 2027 bis 2033.",
+      "beleg": [
+        4
+      ]
+    }
+  ],
+  "staerken": [
+    { "icon": "lock", "titel": "Voll reguliertes Geschäft", "kurz": "Tarife genehmigt die Aufsicht.", "text": "Fast der gesamte Gewinn stammt laut Jahresbericht aus regulierten Versorgern. Die Aufsicht genehmigte 2025 Renditen von 9,75 bis 10,00 %." },
+    { "icon": "building", "titel": "Rechenzentren als Kunden", "kurz": "Verträge mit Amazon, Microsoft, Alphabet.", "text": "Für Amazon sollen zwei Gaskraftwerksblöcke mit je 1.300 Megawatt und 400 Megawatt Batteriespeicher entstehen. Ende September 2026 hatte NIPSCO auch Verträge mit Microsoft und Alphabet." },
+    { "icon": "gear", "titel": "Großer Investitionsplan", "kurz": "40 Mrd. $ von 2027 bis 2033.", "text": "Im Oktober 2026 nannte NiSource 40 Mrd. $ Investitionen für 2027 bis 2033, davon 8 Mrd. $ für Rechenzentren. Von Januar bis September 2026 flossen 3,1 Mrd. $ in Anlagen." }
+  ],
+  "risiken": [
+    { "icon": "users", "titel": "Abhängig von einem Großkunden", "kurz": "Amazon darf die Menge halbieren.", "text": "Amazon kann die zugesagte Leistung bis Ende März 2029 einmalig auf 1.200 Megawatt halbieren oder den Vertrag kündigen. Dann fielen die erwarteten Erträge niedriger aus." },
+    { "icon": "factory", "titel": "Kohleausstieg mit Hürden", "kurz": "Notverfügung hält Kraftwerk am Netz.", "text": "NiSource will die Kohlekraftwerke ersetzen. Im Dezember 2025 ordnete der US-Energieminister an, dass das Kohlekraftwerk R.M. Schahfer vorerst weiterlaufen muss." },
+    { "icon": "pct", "titel": "Hoher Kapitalbedarf", "kurz": "16,4 Mrd. $ langfristige Schulden.", "text": "Ende September 2026 standen 16,4 Mrd. $ langfristige Schulden in der Bilanz. 2026 gab NiSource Anleihen über 2,6 Mrd. $ aus. Verzögerungen oder höhere Baukosten treffen das Ergebnis." }
+  ],
+  "quiz": {
+    "frage": "Für welchen Konzern baut NiSource neue Kraftwerke?",
+    "optionen": ["Amazon", "Tesla", "Walmart"],
+    "richtig": 0,
+    "text": "Die Tochter NIPSCO versorgt Rechenzentren von Amazon Data Services und baut dafür Gaskraftwerke und Speicher."
+  },
+  "belege": [
+    { "titel": "NiSource: Form 10-K für das Geschäftsjahr 2025 (Sparten, Kunden, Amazon-Vertrag, Blackstone)", "url": "https://www.sec.gov/Archives/edgar/data/1111711/000111171126000027/nix-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "NiSource Announces Full-Year 2025 Results (11.02.2026)", "url": "https://www.nisource.com/news/article/nisource-announces-full-year-2025-results", "abgerufen": "2026-12-06" },
+    { "titel": "NiSource: Ergänzende Finanzinformationen viertes Quartal 2025", "url": "https://s1.q4cdn.com/829981032/files/doc_earnings/2025/q4/supplemental-info/NiSource-4Q2025-Supplemental-Financial-Information-FINAL.pdf", "abgerufen": "2026-12-06" },
+    { "titel": "NiSource: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1111711/000111171126000100/nix-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "NiSource: Ergebnisse drittes Quartal 2026 und Investitionsplan bis 2033 (Form 8-K, Anlage 99.1, 28.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1111711/000111171126000099/ni-ex991_20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "NiSource: Anleihe 5,400 % fällig 2032 über 600 Mio. $ (Form 8-K, 09.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1111711/000119312526453603/d166935d8k.htm", "abgerufen": "2026-12-09" },
+    { "titel": "NiSource: nachrangige Anleihe 6,250 % fällig 2057 über 750 Mio. $ (Form 8-K, 18.08.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1111711/000119312526355564/d108198d8k.htm", "abgerufen": "2026-12-09" },
+    { "titel": "NiSource: Anleihen 2031 und 2036 über 1,25 Mrd. $ (Form 8-K, 18.05.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1111711/000119312526228913/d119463d8k.htm", "abgerufen": "2026-12-09" },
+    { "titel":"NiSource: Batteriespeicher-Liefervertrag über rund 2,2 Mrd. $ (Form 8-K, 16.10.2026)", "url":"https://www.sec.gov/Archives/edgar/data/1111711/000119312526423375/d114059d8k.htm", "abgerufen":"2026-12-13" }
+  ]
+}

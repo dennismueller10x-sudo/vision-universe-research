@@ -1,0 +1,79 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "STT",
+  "stand": "2026-12-13",
+  "hook": "Diese Bank verwahrt 59 Billionen Dollar, die ihr *nicht* gehören.",
+  "satz": "Eine Verwahrbank, die für Fonds, Pensionskassen und Staaten Wertpapiere aufbewahrt, abrechnet und selbst Indexfonds verwaltet.",
+  "karte": "Verwahrbank für Großanleger",
+  "bausteine": [
+    { "icon": "lock", "name": "Verwahrung" },
+    { "icon": "chart", "name": "Indexfonds" },
+    { "icon": "dollar", "name": "Devisenhandel" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Verwahrgebühren", "icon": "lock", "anteil": 38, "text": "Gebühren für Aufbewahrung, Abrechnung und Buchhaltung von Wertpapieren großer Anleger." },
+      { "name": "Zinsüberschuss", "icon": "pct", "anteil": 21, "text": "Zinsen auf Kundeneinlagen und den eigenen Anlagebestand: 3,0 Mrd. $ im Jahr 2025." },
+      { "name": "Verwaltungsgebühren", "icon": "chart", "anteil": 17, "text": "Gebühren für verwaltetes Vermögen, vor allem Indexfonds und ETFs der Marke SPDR." },
+      { "name": "Devisenhandel", "icon": "dollar", "anteil": 12, "text": "Währungstausch und Handel für Kunden, die weltweit Wertpapiere halten." },
+      { "name": "Software", "icon": "code", "anteil": 6, "text": "Software und Datenverarbeitung für Vermögensverwalter." },
+      { "name": "Wertpapierleihe", "icon": "loop", "anteil": 4, "text": "Verliehene Wertpapiere und Finanzierung für Kunden gegen Gebühr." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 2, "text": "Übrige Gebühren, zusammen 236 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Erträge von State Street sind Gebühren statt Zinsen?",
+    "antwort": 79,
+    "einheit": "%",
+    "text": "11,0 von 13,9 Mrd. $ Erträgen waren 2025 Gebühren. Bei den meisten Banken überwiegen die Zinsen."
+  },
+  "staerken": [
+    { "icon": "lock", "titel": "Riesige Größe", "kurz": "59,2 Billionen $ in Verwahrung.", "text": "Ende September 2026 verwahrte oder verwaltete State Street 59,2 Billionen $, 15 % mehr als ein Jahr zuvor. Vereinbart ist der Kauf einer Verwahrfirma in Lateinamerika (Santander CACEIS)." },
+    { "icon": "cal", "titel": "Neue Aufträge in der Pipeline", "kurz": "2,98 Billionen $ noch einzurichten.", "text": "Im dritten Quartal 2026 kamen neue Servicegebühren von 68 Mio. $ hinzu. Zugesagt, aber noch nicht eingerichtet sind Aufträge mit 332 Mio. $ Gebühren und 2,98 Billionen $ Vermögen." },
+    { "icon": "chart", "titel": "Eigener Vermögensverwalter", "kurz": "6,3 Billionen $ verwaltet.", "text": "State Street verwaltete Ende September 2026 selbst 6,3 Billionen $, vor allem in Indexfonds und ETFs der Marke SPDR, 16 % mehr als ein Jahr zuvor." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Abhängig von den Börsen", "kurz": "Fallende Kurse, weniger Gebühren.", "text": "Viele Gebühren bemessen sich am Wert der verwahrten und verwalteten Wertpapiere. Sinken die Kurse, sinken die Einnahmen, ohne dass die Kosten mitfallen." },
+    { "icon": "users", "titel": "Preisdruck", "kurz": "Wenige große Anbieter konkurrieren.", "text": "Verwahrung und Indexfonds sind Massengeschäft mit wenigen großen Anbietern. Kunden verhandeln hart, und bei ETFs sinken die Gebühren seit Jahren." },
+    { "icon": "gear", "titel": "Betriebsrisiken", "kurz": "Fehler in der Abwicklung sind teuer.", "text": "State Street arbeitet mit rund 52.000 Beschäftigten in mehr als 100 Märkten. Technikpannen, Cyberangriffe oder Abwicklungsfehler können teuer werden." }
+  ],
+  "quiz": {
+    "frage": "Was ist die größte Erlösquelle von State Street?",
+    "optionen": ["Zinsüberschuss", "Verwahrgebühren", "Devisenhandel"],
+    "richtig": 1,
+    "text": "38 % der Erträge kamen 2025 aus Verwahrgebühren, 21 % aus dem Zinsüberschuss."
+  },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Vermögensverwalter und -eigner, Versicherer, Zentralbanken und andere öffentliche Stellen." },
+      { "icon": "lock", "titel": "Wofür", "text": "Aufbewahrung, Abrechnung und Buchhaltung von Wertpapieren: 59,2 Billionen $ Ende September 2026." },
+      { "icon": "wallet", "titel": "Wie das Geld fließt", "text": "Servicegebühren (1.492 Mio. $ im 3. Quartal 2026), Verwaltungsgebühren, Devisen, Zinsüberschuss." }
+    ],
+    "beleg": [5, 0]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Verwahrung in dieser Größe teilen wenige Großbanken: Ende Juni 2026 betreute State Street 58 Billionen $, BNY 62,6 und JPMorgan 44,9 Billionen $.",
+    "vergleich": [
+      { "name": "BNY", "text": "Ende Juni 2026 62,6 Billionen $ in Verwahrung und Verwaltung, laut PostTrade 360 mehr als State Street." },
+      { "name": "JPMorgan", "text": "Ende Juni 2026 44,9 Billionen $ in Verwahrung, die Wertpapierdienste erlösten im 2. Quartal 1,7 Mrd. $." }
+    ],
+    "beleg": [4, 5]
+  },
+  "zuletzt": [
+    { "datum": "2026-10-14", "art": "ergebnis", "text": "State Street meldet für das dritte Quartal 2026 einen Umsatz von 4.004 Mio. $ und ein Rekordvermögen von 59,2 Billionen $.", "beleg": [0] },
+    { "datum": "2026-08-06", "art": "sonstiges", "text": "State Street gibt Vorzugsaktien der Serie L aus: 500.000 Anteile zu je 1.000 $, rund 496 Mio. $ netto.", "beleg": [6] }
+  ],
+  "belege": [
+    { "titel": "State Street: Ergebnisse drittes Quartal 2026 (Pressemitteilung, Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/93751/000009375126000592/a3q26earningspressrelease.htm", "abgerufen": "2026-12-09" },
+    { "titel": "State Street: Quartalsbericht Form 10-Q zum 30.09.2026", "url": "https://www.sec.gov/Archives/edgar/data/93751/000009375126000600/stt-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "State Street: 4Q25 und FY2025 Earnings Fact Sheet (Investor Relations, PDF)", "url": "https://s203.q4cdn.com/888565246/files/doc_financials/2025/q4/STT-4Q25-Earnings-Fact-Sheet.pdf", "abgerufen": "2026-12-06" },
+    { "titel": "Yahoo Finance: State Street reports 5% decline in Q4 2025 profit", "url": "https://finance.yahoo.com/news/state-street-reports-5-decline-121120175.html", "abgerufen": "2026-12-06" },
+    { "titel": "PostTrade 360: BNY, Citi, JP Morgan und State Street mit zweistelligem Plus beim verwahrten Vermögen (19.07.2026)", "url": "https://posttrade360.com/news/custody/bny-citi-jp-morgan-and-state-street-post-double-digit-auc-gains-as-fee-income-accelerates-in-q2/", "abgerufen": "2026-12-13" },
+    { "titel": "State Street: Jahresbericht 2025 (Form 10-K, Item 1 Business, Competition)", "url": "https://www.sec.gov/Archives/edgar/data/93751/000009375126000124/stt-20251231.htm", "abgerufen": "2026-12-13" },
+    { "titel": "State Street: Vorzugsaktien Serie L (Form 8-K, Items 3.03, 5.03, 8.01, 07.08.2026)", "url": "https://www.sec.gov/Archives/edgar/data/93751/000119312526340238/d160462d8k.htm", "abgerufen": "2026-12-13" }
+  ],
+  "datenstand": "2026-09-30"
+}

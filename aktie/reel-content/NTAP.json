@@ -1,0 +1,86 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "NTAP",
+  "stand": "2026-12-13",
+  "datenstand": "2026-10-30",
+  "hook": "Zwei Zwischenhändler bringen zusammen *43* % vom Umsatz.",
+  "satz": "NetApp liefert Datenspeicher und die passende Software für Rechenzentren von Firmen und Behörden und bietet beides auch in der Cloud an.",
+  "karte": "Datenspeicher für Unternehmen",
+  "bausteine": [
+    { "icon": "box", "name": "Speicher" },
+    { "icon": "gear", "name": "Support" },
+    { "icon": "cloud", "name": "Cloud-Dienste" }
+  ],
+  "segmente": {
+    "gj": 2026,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Hybrid Cloud", "icon": "box", "umsatz": 6237, "gewinn": 4363, "text": "Speichersysteme, Support und Beratung für eigene Rechenzentren. 6.237 Mio. $ Umsatz, 4.363 Mio. $ Bruttogewinn der Sparte." },
+      { "name": "Public Cloud", "icon": "cloud", "umsatz": 688, "gewinn": 575, "text": "Speicherdienste, die Kunden direkt bei den großen Cloud-Anbietern buchen. 688 Mio. $ Umsatz, 575 Mio. $ Bruttogewinn der Sparte." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2026,
+    "items": [
+      { "name": "Produkte", "icon": "box", "anteil": 46, "text": "Fertig eingerichtete Speichersysteme samt Software. 3.194 Mio. $." },
+      { "name": "Support", "icon": "gear", "anteil": 38, "text": "Laufende Wartungs- und Supportverträge für die Systeme. 2.636 Mio. $." },
+      { "name": "Public Cloud", "icon": "cloud", "anteil": 10, "text": "Speicherdienste in den großen Clouds, nach Verbrauch oder im Abo. 688 Mio. $." },
+      { "name": "Beratung und Sonstiges", "icon": "users", "anteil": 6, "text": "Einrichtung, Beratung und weitere Dienstleistungen. 407 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Hybrid-Cloud-Umsatz stammen aus reinen Flash-Systemen?",
+    "antwort": 67,
+    "einheit": "%",
+    "text": "Im Geschäftsjahr 2026 waren es 67 %, nach 64 % im Vorjahr und 58 % im Geschäftsjahr 2024."
+  },
+  "staerken": [
+    { "icon": "loop", "titel": "Laufende Support-Erlöse", "kurz": "2.636 Mio. $ aus Supportverträgen.", "text": "Support brachte im Geschäftsjahr 2026 rund 38 % des Umsatzes. Diese Verträge laufen weiter, auch wenn gerade wenig neue Systeme bestellt werden." },
+    { "icon": "bolt", "titel": "Umstieg auf Flash", "kurz": "Q2 GJ 2027: 1,48 Mrd. $ mit Flash.", "text": "Schnelle Flash-Systeme brachten im Geschäftsjahr 2026 67 % des Hybrid-Cloud-Umsatzes. Im Quartal bis 30.10.2026 stieg ihr Umsatz um 45 % auf 1,48 Mrd. $." },
+    { "icon": "globe", "titel": "Weltweit verteilt", "kurz": "Amerika 51 %, EMEA 34 %, Asien 15 %.", "text": "Der Umsatz von 6.925 Mio. $ verteilt sich seit drei Jahren fast unverändert auf Amerika, Europa mit Nahost und Afrika sowie Asien-Pazifik." }
+  ],
+  "risiken": [
+    { "icon": "users", "titel": "Zwei große Zwischenhändler", "kurz": "22 % und 21 % des Umsatzes.", "text": "Zwei Distributoren standen im Geschäftsjahr 2026 zusammen für 43 % des Umsatzes. Probleme bei einem von ihnen würden den Vertrieb spürbar treffen." },
+    { "icon": "bank", "titel": "US-Behörden als Kunde", "kurz": "Rund 10 % des Umsatzes.", "text": "Der öffentliche Sektor der USA brachte 10 % des Umsatzes. Laut Bericht machen Haushaltsstreit und Stellenabbau in Behörden die Nachfrage unsicher." },
+    { "icon": "chip", "titel": "Teurere Bauteile", "kurz": "Bruttomarge 66 % statt 72 %.", "text": "Im Quartal bis 30.10.2026 sank die Bruttomarge auf 66 % nach 72 % ein Jahr zuvor, vor allem wegen teurerer Speicherchips. Gefertigt wird zudem meist außerhalb der USA." }
+  ],
+  "quiz": {
+    "frage": "Welche Erlösart ist bei NetApp die größte?",
+    "optionen": ["Produkte", "Support", "Public Cloud"],
+    "richtig": 0,
+    "text": "Produkte brachten 3.194 Mio. $ oder 46 % des Umsatzes, Support 2.636 Mio. $."
+  },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Firmen und Behörden, meist über Händler; zwei Großkunden stehen für 43 % des Umsatzes."},
+      {"icon": "chip", "titel": "Wofür", "text": "Datenspeicher, Speichersoftware und Cloud-Dienste bei AWS, Azure und Google Cloud."},
+      {"icon": "wallet", "titel": "Wie das Geld fließt", "text": "Systeme 3,2 Mrd. $, Services 3,7 Mrd. $ im Geschäftsjahr 2026; dazu Abos wie Keystone."}
+    ],
+    "beleg": [6, 1]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "NetApp-Speicher läuft im eigenen Rechenzentrum und als eigener Dienst bei Amazon, Microsoft und Google; Rang 3 bei externen Speichern mit 9,6 % (IDC, 2. Quartal 2026).",
+    "vergleich": [
+      {"name": "Dell Technologies", "text": "Rang 1 bei externen Speichersystemen mit 23,8 % Anteil im 2. Quartal 2026 (IDC)."},
+      {"name": "Huawei", "text": "Rang 2 mit 11,3 % Anteil im 2. Quartal 2026 (IDC)."},
+      {"name": "Hewlett Packard Enterprise", "text": "Rang 5 mit 6,8 % Anteil im 2. Quartal 2026 (IDC)."}
+    ],
+    "beleg": [6, 7]
+  },
+  "zuletzt": [
+    {"datum": "2026-12-01", "art": "ergebnis", "text": "NetApp meldet für das zweite Quartal 2027 einen Rekordumsatz von 2,30 Mrd. $ (plus 35 %); die Bruttomarge liegt bei rund 66 %.", "beleg": [8]}
+  ],
+  "belege": [
+    { "titel": "NetApp: Geschäftsbericht mit Form 10-K für das Geschäftsjahr 2026 (Sparten, Regionen, Großkunden)", "url": "https://s21.q4cdn.com/371534297/files/doc_financials/2026/ar/NTAP-Annual-Report.pdf", "abgerufen": "2026-12-09" },
+    { "titel": "NetApp: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Pressemitteilung, Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/0001002047/000119312526245196/ntap-ex99_1.htm", "abgerufen": "2026-12-09" },
+    { "titel": "NetApp: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Investor Relations)", "url": "https://investors.netapp.com/news/news-details/2026/NetApp-Reports-Fourth-Quarter-and-Fiscal-Year-2026-Results/default.aspx", "abgerufen": "2026-12-09" },
+    { "titel": "NetApp: Quartalsbericht bis 30.10.2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/1002047/000119312526483827/ntap-20261030.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Blocks & Files: NetApp, zweites Quartal Geschäftsjahr 2027 (02.12.2026)", "url": "https://www.blocksandfiles.com/flash/2026/12/02/rising-ai-tide-lifting-netapps-flash-and-hybrid-boats/5313963", "abgerufen": "2026-12-09" },
+    { "titel": "RTTNews: NetApp Q2 Profit Rises, Raises FY27 Outlook", "url": "https://www.rttnews.com/3719612/netapp-q2-profit-rises-raises-fy27-outlook.aspx", "abgerufen": "2026-12-09" },
+    {"titel": "NetApp: Jahresbericht Form 10-K zum 24.04.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1002047/000119312526259683/ntap-20260424.htm", "abgerufen": "2026-12-13"},
+    {"titel": "IDC: Markt für externe Speichersysteme, 2. Quartal 2026 (10.09.2026)", "url": "https://www.idc.com/resource-center/press-releases/2q2026-ess-tracker/", "abgerufen": "2026-12-13"},
+    {"titel": "NetApp: Ergebnisse zweites Quartal Geschäftsjahr 2027 (Anlage 99.1, SEC, 01.12.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1002047/000119312526483686/ntap-ex99_1.htm", "abgerufen": "2026-12-13"}
+  ]
+}

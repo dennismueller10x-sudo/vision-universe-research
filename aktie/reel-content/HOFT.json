@@ -1,0 +1,51 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "HOFT",
+  "stand": "2026-12-09",
+  "datenstand": "2026-08-02",
+  "hook": "Möbelfirma, die nach Verlusten wieder *Gewinn* schreibt.",
+  "satz": "Hooker Furnishings entwirft und verkauft Möbel an Möbelhändler in den USA, darunter Möbel der Marke Hooker und Polstermöbel.",
+  "karte": "Möbelhersteller aus den USA",
+  "bausteine": [
+    { "icon": "home", "name": "Marke Hooker" },
+    { "icon": "factory", "name": "Polstermöbel" },
+    { "icon": "store", "name": "Händlernetz" }
+  ],
+  "segmente": {
+    "gj": 2026,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Hooker Branded", "icon": "home", "umsatz": 147.0, "gewinn": 1.9, "text": "Möbel unter dem Namen Hooker. 147,0 Mio. $ Umsatz, 1,9 Mio. $ operativer Gewinn." },
+      { "name": "Domestic Upholstery", "icon": "factory", "umsatz": 111.2, "gewinn": -16.9, "text": "Polstermöbel. 111,2 Mio. $ Umsatz, 16,9 Mio. $ operativer Verlust, vor allem durch Abschreibungen." },
+      { "name": "Übrige", "icon": "dots", "umsatz": 20.0, "gewinn": -1.5, "text": "Kleinere Geschäfte außerhalb der beiden Hauptsparten. 20,0 Mio. $ Umsatz, 1,5 Mio. $ Verlust." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz kamen im Geschäftsjahr 2026 aus Polstermöbeln?",
+    "antwort": 40,
+    "einheit": "%",
+    "text": "111,2 von 278,1 Mio. $ Umsatz, also 40 %, kamen aus der Sparte Domestic Upholstery."
+  },
+  "staerken": [
+    { "icon": "pct", "titel": "Bessere Marge", "kurz": "Bruttomarge 31,8 % im Quartal.", "text": "Im zweiten Quartal bis 2. August 2026 lag die Bruttomarge bei 31,8 % nach 24,9 % im Vorjahresquartal. Der Nettogewinn betrug 1,7 Mio. $ nach 3,3 Mio. $ Verlust." },
+    { "icon": "home", "titel": "Marke Hooker mit Gewinn", "kurz": "Größte Sparte im Plus.", "text": "Hooker Branded brachte 53 % des Umsatzes und 1,9 Mio. $ operativen Gewinn, nach einem Verlust im Vorjahr." },
+    { "icon": "box", "titel": "Eigenes Lager in Asien", "kurz": "Neues Fulfillment-Lager eröffnet.", "text": "Im Geschäftsjahr eröffnete Hooker ein Lager in Asien, von dem aus Ware an Kunden versandt wird." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Umsatz schrumpft", "kurz": "Minus 8,7 % im Quartal.", "text": "Der Umsatz fiel im zweiten Quartal bis 2. August 2026 von 69,2 auf 63,3 Mio. $. Im Geschäftsjahr 2026 waren es 278,1 nach 317,4 Mio. $." },
+    { "icon": "scale", "titel": "Unsichere Zölle", "kurz": "Zollregeln können sich ändern.", "text": "Nach einem Urteil des obersten US-Gerichts zu Zöllen erhielt die Firma im Quartal 7,9 Mio. $ Erstattungen und erwartet keine wesentlichen weiteren. Neue Zölle bleiben möglich." },
+    { "icon": "factory", "titel": "Polstersparte schwach", "kurz": "Im Halbjahr nur 0,1 Mio. $ Gewinn.", "text": "Domestic Upholstery verlor im Geschäftsjahr 2026 16,9 Mio. $, davon 15,0 Mio. $ durch Abschreibungen. Im ersten Halbjahr 2027 blieb nur 0,1 Mio. $ Gewinn." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte brachte im Geschäftsjahr 2026 den meisten Umsatz?",
+    "optionen": ["Polstermöbel", "Marke Hooker", "Übrige"],
+    "richtig": 1,
+    "text": "Hooker Branded brachte 147,0 Mio. $, also 53 % des Umsatzes."
+  },
+  "belege": [
+    { "titel": "Hooker Furnishings: Ergebnisse Geschäftsjahr 2026 (Form 8-K, Anlage 99.1, Sparten)", "url": "https://www.sec.gov/Archives/edgar/data/1077688/000117184326002494/exh_991.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Hooker Furnishings: Pressemitteilung zum vierten Quartal und Gesamtjahr 2026", "url": "https://investors.hookerfurnishings.com/node/16026", "abgerufen": "2026-12-06" },
+    { "titel": "Home News Now: Hooker reports Q4, full-year earnings for FY 2026", "url": "https://homenewsnow.com/blog/2026/04/16/hooker-reports-q4-full-year-earnings-for-fy-2026/", "abgerufen": "2026-12-06" },
+    { "titel": "Hooker Furnishings: Ergebnisse zweites Quartal Geschäftsjahr 2027 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1077688/000117184326005988/exh_991.htm", "abgerufen": "2026-12-09" }
+  ]
+}

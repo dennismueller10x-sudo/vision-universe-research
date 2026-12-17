@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "ATLC",
+  "stand": "2026-12-10",
+  "datenstand": "2026-09-30",
+  "hook": "Kredit für Kunden, die bei vielen Banken *kein* Ja bekommen.",
+  "satz": "Ein Finanzdienstleister, der über Partnerbanken Kreditkarten und Ratenkredite für Kunden mit schwächerer Bonität anbietet und die Forderungen hält.",
+  "karte": "Kreditkarten für Normalverdiener",
+  "bausteine": [
+    { "icon": "card", "name": "Kreditkarten" },
+    { "icon": "store", "name": "Händlerkredite" },
+    { "icon": "car", "name": "Autofinanz." }
+  ],
+  "geldquellen": {
+    "gj": 2026,
+    "items": [
+      { "name": "Zinsen auf Kredite", "icon": "pct", "anteil": 74, "text": "Kundenkredite samt Mahngebühren, erste neun Monate 2026: 1.619,4 Mio. $." },
+      { "name": "Gebühren", "icon": "card", "anteil": 19, "text": "Jahresgebühren, Händlergebühren und weitere Kartengebühren, erste neun Monate 2026: 420,3 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 7, "text": "Übrige Erlöse, erste neun Monate 2026: 139,8 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Um wie viel Prozent stieg der Umsatz im 3. Quartal 2026 gegenüber dem Vorjahresquartal?",
+    "antwort": 60,
+    "einheit": "%",
+    "text": "Rund 60 %: von 484,7 auf 775,8 Mio. $. Der Überschuss stieg auf 93,0 Mio. $."
+  },
+  "staerken": [
+    { "icon": "users", "titel": "Viele Kunden", "kurz": "Über 5,9 Mio. Konten.", "text": "Die Zahl der betreuten Konten stieg 2025 um 59,9 %, davon 1,3 Mio. aus der Übernahme von Mercury Financial." },
+    { "icon": "store", "titel": "Partner im Handel", "kurz": "Kredit an der Ladenkasse.", "text": "Über Händler, Gesundheitsanbieter und Autohäuser erreicht Atlanticus Kunden genau dort, wo sie etwas finanzieren möchten." },
+    { "icon": "brain", "titel": "Daten und Erfahrung", "kurz": "Über 30 Jahre im Kreditgeschäft.", "text": "Das Unternehmen nutzt eigene Technik und Datenanalyse, um Kreditrisiken bei Kunden mit schwächerer Bonität einzuschätzen." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Kreditausfälle", "kurz": "Kunden mit knappem Budget.", "text": "Wenn die Wirtschaft schwächelt, zahlen Kunden mit schwächerer Bonität eher nicht zurück. Höhere Ausfälle drücken den Gewinn." },
+    { "icon": "bank", "titel": "Hohe Zinskosten", "kurz": "Zinsaufwand Q3 2026: 118,0 Mio. $.", "text": "Atlanticus finanziert die Kredite mit Schulden. Der Zinsaufwand stieg im 3. Quartal 2026 auf 118,0 Mio. $, nach 75,0 Mio. $ im Vorjahresquartal." },
+    { "icon": "scale", "titel": "Strenge Regulierung", "kurz": "Verbraucherkredite unter Aufsicht.", "text": "Regeln zu Gebühren, Zinsen und Partnerbanken können sich ändern. Das Unternehmen nennt das selbst als Risiko." }
+  ],
+  "quiz": {
+    "frage": "Woher stammt der größte Teil des Umsatzes?",
+    "optionen": ["Kontoführungsgebühren", "Zinsen auf Kredite", "Aktienhandel"],
+    "richtig": 1,
+    "text": "Rund 74 % des Umsatzes der ersten neun Monate 2026 kamen aus Kundenkrediten samt Mahngebühren."
+  },
+  "belege": [
+    { "titel": "Atlanticus Reports Fourth Quarter 2025 Financial Results (Pressemitteilung, PDF)", "url": "https://s205.q4cdn.com/818704762/files/doc_news/Atlanticus-Reports-Fourth-Quarter-2025-Financial-Results-2026.pdf", "abgerufen": "2026-12-06" },
+    { "titel": "Atlanticus: Ergebnisse viertes Quartal 2025 (Investor Relations)", "url": "https://investors.atlanticus.com/news/news-details/2026/Atlanticus-Reports-Fourth-Quarter-2025-Financial-Results/default.aspx", "abgerufen": "2026-12-06" },
+    { "titel": "Atlanticus: Quartalsbericht zum 30. September 2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/1464343/000143774926035281/atlc20260930_10q.htm", "abgerufen": "2026-12-09" }
+  ]
+}

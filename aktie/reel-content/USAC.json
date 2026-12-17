@@ -1,0 +1,127 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "USAC",
+  "stand": "2026-12-13",
+  "datenstand": "2026-09-30",
+  "hook": "Sie verkauft kein Gas, sondern den *Druck*, der es durch die Leitung schiebt.",
+  "satz": "Vermietet Gaskompressoren samt Betrieb an Öl- und Gasfirmen in den USA und erhält dafür feste Gebühren nach Vertrag.",
+  "karte": "Kompressoren zur Miete",
+  "bausteine": [
+    { "icon": "factory", "name": "Kompressoren" },
+    { "icon": "gear", "name": "Wartung" },
+    { "icon": "cal", "name": "Festverträge" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Kompressionsdienste", "icon": "factory", "anteil": 91, "text": "Feste Gebühren für Kompressoren samt Betrieb: 912,0 Mio. $ im Jahr 2025." },
+      { "name": "Energy Transfer", "icon": "users", "anteil": 7, "text": "Dienste für Firmen des Großaktionärs Energy Transfer: 65,0 Mio. $." },
+      { "name": "Teile und Service", "icon": "gear", "anteil": 2, "text": "Verkauf von Ersatzteilen und Reparaturen: 21,1 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz bringen die zehn größten Kunden?",
+    "antwort": 46,
+    "einheit": "%",
+    "text": "2025 kamen rund 46 % des Umsatzes von den zehn größten der etwa 260 Kunden."
+  },
+  "staerken": [
+    { "icon": "pct", "titel": "Hohe Auslastung", "kurz": "92,3 % der Leistung im Einsatz.", "text": "Ende September 2026 waren 92,3 % der Kompressor-Leistung ausgelastet, Ende 2025 waren es 94,7 %. Die Maschinen stehen also kaum ungenutzt herum." },
+    { "icon": "cal", "titel": "Feste Gebühren", "kurz": "Gaspreis wirkt nur indirekt.", "text": "Kunden zahlen feste Gebühren nach Vertrag, mit Laufzeiten von sechs Monaten bis fünf Jahren. Der Umsatz hängt nicht direkt am Gaspreis." },
+    { "icon": "up", "titel": "Größere Flotte", "kurz": "Rund 5,0 Mio. PS nach Zukauf.", "text": "Mit dem Kauf von J-W Power im Januar 2026 kamen rund 1,0 Mio. PS hinzu. Im dritten Quartal 2026 stieg der Umsatz auf 357,2 Mio. $, nach 250,3 Mio. $ ein Jahr zuvor." }
+  ],
+  "risiken": [
+    { "icon": "bank", "titel": "Hohe Schulden", "kurz": "3,0 Mrd. $ Verbindlichkeiten.", "text": "Ende September 2026 hatte USA Compression 3,0 Mrd. $ Schulden aus Kreditlinie und Anleihen. Im September 2026 kam eine Anleihe über 600 Mio. $ mit 6,75 % Zins bis 2035 dazu." },
+    { "icon": "drop", "titel": "Abhängig von Öl und Gas", "kurz": "Weniger Förderung, weniger Bedarf.", "text": "Sinkt die Förderung von Erdgas oder Öl, brauchen Kunden weniger Kompressoren. Das kann Auslastung und Preise drücken." },
+    { "icon": "users", "titel": "Mögliche Interessenkonflikte", "kurz": "Energy Transfer hat das Sagen.", "text": "Energy Transfer besitzt den Komplementär und rund 32 % der Anteile (Stand Februar 2026). Der Jahresbericht nennt mögliche Interessenkonflikte mit dem Großaktionär." }
+  ],
+  "quiz": {
+    "frage": "Wie alt sind die Kompressoren von USA Compression im Schnitt?",
+    "optionen": ["3 Jahre", "13 Jahre", "30 Jahre"],
+    "richtig": 1,
+    "text": "Ende 2025 lag das Durchschnittsalter bei etwa 13 Jahren. Gut gewartet halten die Maschinen oft Jahrzehnte."
+  },
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "users",
+        "titel": "Wer zahlt",
+        "text": "Rund 260 Energiefirmen; die zehn größten stehen für 46 % des Umsatzes 2025."
+      },
+      {
+        "icon": "factory",
+        "titel": "Wofür",
+        "text": "Gaskompressoren samt Betrieb und Wartung, damit Erdgas durch Leitungen fließt."
+      },
+      {
+        "icon": "cal",
+        "titel": "Wie das Geld fließt",
+        "text": "Feste Monatsgebühr, meist im Voraus; Verträge laufen anfangs sechs Monate bis fünf Jahre."
+      }
+    ],
+    "beleg": [
+      0
+    ]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Der Bericht nennt Preis, Maschinenverfügbarkeit und Service als Wettbewerbsfaktoren; operative Marge 2025 30,7 %, nach Zinsen und Abschreibungen bleiben 11,2 % Netto.",
+    "begruendung": "Die operative Marge stieg seit 2021 von 22,3 auf 30,7 %, doch der Bericht nennt Preiswettbewerb und viele kleinere Konkurrenten. Nach Zinsen bleiben 11 %; ein Marktanteil ist nicht belegt.",
+    "worauf": [
+      {
+        "icon": "pct",
+        "titel": "Auslastung",
+        "text": "Durchschnittlich 92,1 % der Leistung im dritten Quartal 2026; sinkt sie, sinken die Einnahmen."
+      },
+      {
+        "icon": "users",
+        "titel": "Wenige Großkunden",
+        "text": "Die zehn größten Kunden stehen für 46 % des Umsatzes 2025, nach 39 % im Jahr 2023."
+      },
+      {
+        "icon": "cal",
+        "titel": "Feste Gebühren",
+        "text": "Nach der ersten Laufzeit läuft der Dienst oft monatlich weiter; Preisanpassungen sind jährlich üblich."
+      }
+    ],
+    "beleg": [
+      0,
+      3
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-11-03",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Umsatz 357,2 Mio. $ nach 250,3 Mio. $, Gewinn 47,3 Mio. $, bereinigtes EBITDA 197,3 Mio. $.",
+      "beleg": [
+        3
+      ]
+    },
+    {
+      "datum": "2026-09-24",
+      "art": "sonstiges",
+      "text": "Anleihe über 600 Mio. $ mit 6,75 % Zins und Fälligkeit 2035 ausgegeben.",
+      "beleg": [
+        4
+      ]
+    },
+    {
+      "datum": "2026-09-03",
+      "art": "boerse",
+      "text": "Die Anteile wechseln von der NYSE an die Texas Stock Exchange, Handel dort ab 5. Oktober 2026; das Kürzel USAC bleibt.",
+      "beleg": [
+        5
+      ]
+    }
+  ],
+  "belege": [
+    { "titel": "USA Compression Partners: Jahresbericht 2025 (Form 10-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1522727/000152272726000015/usac-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "USA Compression Partners: Ergebnisse viertes Quartal 2025 (Pressemitteilung, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1522727/000152272726000010/usacq42025ex991.htm", "abgerufen": "2026-12-06" },
+    { "titel": "USA Compression Partners: Quartalsbericht drittes Quartal 2026 (Form 10-Q, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1522727/000152272726000110/usac-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "USA Compression Partners: Ergebnisse drittes Quartal 2026 (Pressemitteilung, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1522727/000152272726000106/usacq32026ex991.htm", "abgerufen": "2026-12-09" },
+    { "titel": "USA Compression Partners: Anleihe über 600 Mio. $ mit Fälligkeit 2035 (Form 8-K, 24.09.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1522727/000119312526401095/d33779d8k.htm", "abgerufen": "2026-12-09" },
+    {"titel": "USA Compression Partners: Wechsel der Börsennotierung (Form 8-K, Item 3.01, 03.09.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1522727/000152272726000071/usac-20260903.htm", "abgerufen": "2026-12-13"}
+  ]
+}

@@ -9,6 +9,7 @@ name: Social (Buendel social)
 #   hashtag-probe                vormals social-hashtag-capability.yml
 #   kandidat                     vormals social-publish-candidate.yml
 #   reel                         vormals social-reel.yml
+#   story                        Instagram-Story aus Marktbriefing und News: baut die Bilder, legt die Karte im Approval Center an (veroeffentlicht nichts); story_aktion=freigeben sendet die gezeigte Fassung (Abdruck + FREIGEBEN)
 #   web-fortsetzen               vormals social-resume-verified-web.yml
 #   smoke-publish                vormals social-smoke-publish.yml
 #   lieferung                    vormals social-work-delivery.yml
@@ -29,6 +30,7 @@ on:
           - hashtag-probe
           - kandidat
           - reel
+          - story
           - web-fortsetzen
           - smoke-publish
       action:
@@ -70,7 +72,7 @@ on:
         - freigeben
         - ablehnen
       candidateId:
-        description: 'kandidat: Kennung des Kandidaten (bei freigeben/ablehnen)'
+        description: 'kandidat/story: Kennung des Kandidaten (bei freigeben/ablehnen)'
         type: string
         required: false
         default: ''
@@ -80,7 +82,39 @@ on:
         required: false
         default: ''
       bestaetigung:
-        description: 'kandidat: Zum Freigeben exakt FREIGEBEN eintippen'
+        description: 'kandidat/story: Zum Freigeben exakt FREIGEBEN eintippen'
+        type: string
+        required: false
+        default: ''
+      story_aktion:
+        description: 'story: bauen = Bilder bauen und Karte anlegen, freigeben = die gezeigte Story senden'
+        type: choice
+        options:
+        - bauen
+        - freigeben
+        default: bauen
+      story_inhalt:
+        description: 'story: alle = Briefing + neue News (morgens), news = nur neue News (mittags/abends), briefing = nur Briefing'
+        type: choice
+        options:
+        - alle
+        - briefing
+        - news
+        default: alle
+      story_news:
+        description: 'story: Hoechstens so viele noch nicht gepostete News (Standard 4, hoechstens 9)'
+        type: string
+        required: false
+        default: '4'
+      story_quelle:
+        description: 'story: seite = Briefing-Kopf und News von der Live-Seite (Standard), karussell = die Marktbriefing-Folien als Story (Owner 16.12.2026, Marktbriefing-Tageslauf)'
+        type: choice
+        options:
+        - seite
+        - karussell
+        default: seite
+      story_abdruck:
+        description: 'story: Bei freigeben der contentHash aus prepare.json (die Fassung, die der Owner gesehen hat)'
         type: string
         required: false
         default: ''
@@ -137,6 +171,7 @@ jobs:
       hashtag_probe: ${{ steps.wahl.outputs.hashtag_probe }}
       kandidat: ${{ steps.wahl.outputs.kandidat }}
       reel: ${{ steps.wahl.outputs.reel }}
+      story: ${{ steps.wahl.outputs.story }}
       web_fortsetzen: ${{ steps.wahl.outputs.web_fortsetzen }}
       smoke_publish: ${{ steps.wahl.outputs.smoke_publish }}
       lieferung: ${{ steps.wahl.outputs.lieferung }}
@@ -173,7 +208,7 @@ jobs:
           export PUSH_FILES PUSH_FILES_UNKNOWN
           python3 - <<'PY'
           import fnmatch, json, os, re
-          SPEC = json.loads(r"""{"cloudflare": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"], "paths": [".github/workflows/social.yml", "products/social/producer/preflight-worker.mjs", "products/social/producer/provision-cloudflare.mjs", "products/social/producer/verify-worker.mjs", "workers/vision-universe-social/**"]}, "required": ["action"]}, "extern-beobachten": {"crons": [], "dispatch": true, "required": []}, "extern-recherche": {"crons": [], "dispatch": true, "required": []}, "hashtag-probe": {"crons": [], "dispatch": true, "required": []}, "kandidat": {"crons": [], "dispatch": true, "required": ["aktion"]}, "lieferung": {"crons": [], "dispatch": false, "push": {"branches": ["authoring/request/**"], "paths": ["authoring/requests/**/authoring-result.json"]}, "required": []}, "reel": {"crons": [], "dispatch": true, "required": ["content_id"]}, "smoke-publish": {"crons": [], "dispatch": true, "required": ["smoke_publish_bestaetigung"]}, "web-fortsetzen": {"crons": [], "dispatch": true, "required": []}}""")
+          SPEC = json.loads(r"""{"cloudflare": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"], "paths": [".github/workflows/social.yml", "products/social/producer/preflight-worker.mjs", "products/social/producer/provision-cloudflare.mjs", "products/social/producer/verify-worker.mjs", "workers/vision-universe-social/**"]}, "required": ["action"]}, "extern-beobachten": {"crons": [], "dispatch": true, "required": []}, "extern-recherche": {"crons": [], "dispatch": true, "required": []}, "hashtag-probe": {"crons": [], "dispatch": true, "required": []}, "kandidat": {"crons": [], "dispatch": true, "required": ["aktion"]}, "lieferung": {"crons": [], "dispatch": false, "push": {"branches": ["authoring/request/**"], "paths": ["authoring/requests/**/authoring-result.json"]}, "required": []}, "reel": {"crons": [], "dispatch": true, "required": ["content_id"]}, "story": {"crons": [], "dispatch": true, "required": []}, "smoke-publish": {"crons": [], "dispatch": true, "required": ["smoke_publish_bestaetigung"]}, "web-fortsetzen": {"crons": [], "dispatch": true, "required": []}}""")
           ev, ref = os.environ.get("EVENT", ""), os.environ.get("REF", "")
           def glob_re(p):
               # GitHub-Filtermuster: ** beliebig, * ohne '/', ? ein Zeichen, [..] Klasse; Praefix '!' = Ausschluss
@@ -1684,6 +1719,96 @@ jobs:
           else
             node products/social/producer/ig-reel.mjs status --content-id "$CONTENT_ID"
           fi
+
+  # --- story: Instagram-Story aus Marktbriefing und News (www.visionuniverse.de)
+  # Baut 1080x1920-Bilder aus der Live-Seite und legt EINE Karte im Approval Center an.
+  # Veroeffentlicht nichts: gepostet wird nur nach Freigabe des Owners (/approval).
+  story:
+    needs: [auswahl]
+    if: >-
+      needs.auswahl.outputs.story == 'true'
+    permissions:
+      contents: read
+    concurrency:
+      group: social-story-${{ github.ref_name }}
+      cancel-in-progress: false
+    env:
+      VU_SOCIAL_WORKER_URL: https://social.visionuniverse.de
+    runs-on: ubuntu-latest
+    # Browser aus dem Playwright-Image (wie ci.yml): auf dem Runner (Ubuntu 26.04) installiert
+    # Playwright 1.57 kein Chromium (Lauf 48993316932). Version = npm playwright@ unten.
+    container:
+      image: mcr.microsoft.com/playwright:v1.57.0-noble
+      options: --ipc=host
+    defaults:
+      run:
+        shell: bash
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - name: Workspace fuer git freigeben (Container laeuft als root)
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Playwright (Paket passend zum Image, ausserhalb des Repos)
+        if: inputs.story_aktion != 'freigeben'
+        run: |
+          set -euo pipefail
+          npm install --prefix /tmp/story-deps --no-audit --no-fund playwright@1.57.0
+      - name: Story-Bilder bauen
+        if: inputs.story_aktion != 'freigeben'
+        env:
+          PLAYWRIGHT_MODULE: /tmp/story-deps/node_modules/playwright/index.mjs
+          STORY_INHALT: ${{ inputs.story_inhalt }}
+          # Nur lesend: welche Artikel schon in einer Story liefen (/social/story/posted).
+          VU_SOCIAL_ADMIN_KEY: ${{ secrets.VU_SOCIAL_ADMIN_KEY }}
+          STORY_NEWS: ${{ inputs.story_news }}
+          PLAYWRIGHT_PREFIX: /tmp/story-deps
+          STORY_QUELLE: ${{ inputs.story_quelle }}
+        run: |
+          set -euo pipefail
+          if [ "${STORY_QUELLE:-seite}" = "seite" ]; then
+            node products/social/producer/ig-story.mjs build --out "$RUNNER_TEMP/story"
+            exit 0
+          fi
+          # Juengste veroeffentlichte Ausgabe (landing auf main) und ihr Briefing aus data/live.
+          sitzung="$(ls landing/marktbriefing | grep -E '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' | sort | tail -1)"
+          test -n "$sitzung"
+          git fetch --no-tags --depth 1 origin data/live
+          git show "FETCH_HEAD:news/marktbriefing/data/archive/${sitzung}.json" > "$RUNNER_TEMP/briefing.json"
+          node products/social/producer/ig-story.mjs build --quelle karussell --briefing "$RUNNER_TEMP/briefing.json" \
+            --ausgabe "landing/marktbriefing/${sitzung}" --out "$RUNNER_TEMP/story"
+      - name: Karte im Approval Center anlegen
+        if: inputs.story_aktion != 'freigeben'
+        env:
+          VU_SOCIAL_ADMIN_KEY: ${{ secrets.VU_SOCIAL_ADMIN_KEY }}
+        run: |
+          set -euo pipefail
+          node products/social/producer/ig-story.mjs prepare --out "$RUNNER_TEMP/story"
+      # Freigabe aus dem Claude-Chat: der Owner hat die Bilder gesehen. Der Worker prueft
+      # Abdruck und Bilder wie beim Knopf im Approval Center.
+      - name: Gezeigte Story senden
+        if: inputs.story_aktion == 'freigeben'
+        env:
+          VU_SOCIAL_ADMIN_KEY: ${{ secrets.VU_SOCIAL_ADMIN_KEY }}
+          STORY_KANDIDAT: ${{ inputs.candidateId }}
+          STORY_ABDRUCK: ${{ inputs.story_abdruck }}
+          STORY_BESTAETIGUNG: ${{ inputs.bestaetigung }}
+        run: |
+          set -euo pipefail
+          node products/social/producer/ig-story.mjs approve --out "$RUNNER_TEMP/story"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: story
+          path: |
+            ${{ runner.temp }}/story/*.jpg
+            ${{ runner.temp }}/story/*.json
+          retention-days: 14
+          if-no-files-found: ignore
 
   # --- web-fortsetzen: vormals social-resume-verified-web.yml
   web-fortsetzen:

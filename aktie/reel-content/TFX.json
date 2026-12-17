@@ -1,0 +1,66 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "TFX",
+  "stand": "2026-12-13",
+  "datenstand": "2026-09-30",
+  "hook": "Ein Medizintechnik-Konzern, der ganze *Sparten* abgibt.",
+  "satz": "Teleflex stellt Medizinprodukte für Kliniken her, vor allem Katheter für Gefäßzugänge, Eingriffe am Herzen und Produkte für Operationen.",
+  "karte": "Medizintechnik für Kliniken",
+  "bausteine": [
+    { "icon": "health", "name": "Gefäßzugänge" },
+    { "icon": "heart", "name": "Eingriffe" },
+    { "icon": "gear", "name": "Chirurgie" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Gefäßprodukte", "icon": "health", "anteil": 46, "text": "917,7 Mio. $ mit Kathetern und Zugängen zu Venen und Arterien." },
+      { "name": "Interventionell", "icon": "heart", "anteil": 33, "text": "647,8 Mio. $ mit Produkten für minimal-invasive Eingriffe, etwa an Herz und Gefäßen." },
+      { "name": "Chirurgie", "icon": "gear", "anteil": 21, "text": "418,2 Mio. $ mit Instrumenten und Verbrauchsmaterial für Operationen." }
+    ]
+  },
+  "staerken": [
+    { "icon": "health", "titel": "Klinik-Verbrauchsmaterial", "kurz": "Wird bei jedem Eingriff gebraucht.", "text": "Katheter und chirurgisches Material werden laufend verbraucht und nachbestellt. Das sorgt für eine regelmäßige Nachfrage aus Krankenhäusern." },
+    { "icon": "up", "titel": "Wachstum durch Zukauf", "kurz": "Plus 16 % im fortgeführten Geschäft.", "text": "Mit dem Zukauf der Gefäßsparte von Biotronik stieg der bereinigte Umsatz des fortgeführten Geschäfts 2025 um 16,3 % auf 1,98 Mrd. $." },
+    { "icon": "wallet", "titel": "Geld aus dem OEM-Verkauf", "kurz": "1,5 Mrd. $ am 03.08.2026.", "text": "Teleflex verkaufte das OEM-Geschäft für 1,5 Mrd. $, nach Steuern rund 1,25 Mrd. $. Damit zahlte es einen Kredit über 700 Mio. $ zurück und kaufte eigene Aktien." }
+  ],
+  "risiken": [
+    { "icon": "scale", "titel": "Verkauf noch offen", "kurz": "Behörden prüfen den zweiten Verkauf.", "text": "Der Verkauf von Akutversorgung und Urologie an Intersurgical wartet laut Mitteilung vom 05.11.2026 noch auf Behörden. Der Abschluss kann sich bis 2027 ziehen." },
+    { "icon": "gear", "titel": "Großer Umbau", "kurz": "Neuer Chef seit Juni 2026.", "text": "Jason Weidman führt Teleflex seit dem 08.06.2026, nach einem Interimschef ab Januar. Dazu kommen die Eingliederung der Biotronik-Gefäßsparte und ein Kostenprogramm." },
+    { "icon": "down", "titel": "Langsames Wachstum", "kurz": "Plus 0,2 % im dritten Quartal.", "text": "Im dritten Quartal 2026 lag der Umsatz des fortgeführten Geschäfts bei 567,8 Mio. $, kaum mehr als im Vorjahr. Ohne Zukauf- und Währungseffekte waren es plus 3,0 %." }
+  ],
+  "quiz": {
+    "frage": "Welcher Bereich bringt Teleflex den meisten Umsatz?",
+    "optionen": ["Chirurgie", "Interventionell", "Gefäßprodukte"],
+    "richtig": 2,
+    "text": "Gefäßprodukte brachten 2025 917,7 Mio. $, das sind 46 % des fortgeführten Umsatzes."
+  },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "health", "titel": "Wer zahlt", "text": "Krankenhäuser und Kliniken, direkt oder über Händler; Zahlung meist 30 Tage nach Rechnung." },
+      { "icon": "box", "titel": "Wofür", "text": "Einmalprodukte: Katheter für Gefäße und Herz, Zubehör für Eingriffe, Material für Operationen." },
+      { "icon": "cal", "titel": "Wie das Geld fließt", "text": "Preis je Lieferung, beim Versand verbucht; Q3 2026: Gefäß 244, Eingriffe 210, Chirurgie 114 Mio. $." }
+    ],
+    "beleg": [0, 3, 6]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Einmalprodukte wie Katheter werden bei jedem Eingriff verbraucht und neu bestellt; der Bericht nennt klinischen Nutzen als Maßstab, die Bruttomarge lag 2025 bei 56 %.",
+    "beleg": [6, 7]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-05", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 567,8 Mio. $ im fortgeführten Geschäft, bereinigter Gewinn je Aktie 2,63 $ nach 1,89 $.", "beleg": [0] },
+    { "datum": "2026-08-03", "art": "verkauf", "text": "Teleflex schließt den Verkauf des OEM-Geschäfts an Montagu und Kohlberg für 1,5 Mrd. $ in bar ab.", "beleg": [1] }
+  ],
+  "belege": [
+    { "titel": "Teleflex Reports Third Quarter Financial Results and Full Year 2026 Outlook (SEC, Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/96943/000009694326000107/ex991to11-5x2026req32026ea.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Teleflex Completes Strategic Divestiture of OEM Business for $1.5 Billion (SEC, Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/96943/000009694326000084/exhibit991to8-3x2026reoemd.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Teleflex Appoints Jason Weidman as President and CEO (SEC, Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/96943/000009694326000042/ex991to4-30x2026receoannou.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Teleflex: Quartalsbericht Form 10-Q zum 30.09.2026", "url": "https://www.sec.gov/Archives/edgar/data/96943/000009694326000109/tfx-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Teleflex: Ergebnisse 2025 und Ausblick 2026 (Pressemitteilung)", "url": "https://investors.teleflex.com/news/news-details/2026/Teleflex-Reports-2025-Financial-Results-and-Full-Year-2026-Outlook/default.aspx", "abgerufen": "2026-12-06" },
+    { "titel": "Business Wire: Teleflex Reports 2025 Financial Results and Full Year 2026 Outlook", "url": "https://businesswire.com/news/home/20260226570435/en/Teleflex-Reports-2025-Financial-Results-and-Full-Year-2026-Outlook", "abgerufen": "2026-12-06" },
+    { "titel": "Teleflex: Jahresbericht Form 10-K für 2025 (Item 1 Business: Wettbewerb, Kunden, Patente)", "url": "https://www.sec.gov/Archives/edgar/data/96943/000009694326000019/tfx-20251231.htm", "abgerufen": "2026-12-13" },
+    { "titel": "SEC: Finanzdaten von Teleflex (XBRL companyfacts, Umsatz und Bruttogewinn 2025)", "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000096943.json", "abgerufen": "2026-12-13" }
+  ]
+}

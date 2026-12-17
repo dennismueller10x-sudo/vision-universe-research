@@ -1,0 +1,115 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "DRS",
+  "stand": "2026-12-13",
+  "datenstand": "2026-09-30",
+  "hook": "Ein US-Rüstungszulieferer, der mehrheitlich nach *Italien* gehört.",
+  "satz": "Leonardo DRS baut Sensoren, robuste Rechner, Bordstrom und Antriebe fürs US-Militär. Seit 30.11.2026 gehört auch der Softwareanbieter Raft dazu.",
+  "karte": "Sensoren und Technik fürs Militär",
+  "bausteine": [
+    { "icon": "eye", "name": "Sensoren" },
+    { "icon": "chip", "name": "Rechner" },
+    { "icon": "bolt", "name": "Antriebe" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Sensing & Computing", "icon": "eye", "umsatz": 2355, "gewinn": 240, "text": "Sensoren, Infrarot-Optik, Aufklärung und robuste Rechner. 2.355 Mio. $ Umsatz, 240 Mio. $ operativer Gewinn." },
+      { "name": "Mission Systems", "icon": "bolt", "umsatz": 1307, "gewinn": 115, "text": "Ganze Systeme wie elektrische Schiffsantriebe und Drohnenabwehr. 1.307 Mio. $ Umsatz, 115 Mio. $ operativer Gewinn." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "US-Marine", "icon": "shield", "anteil": 36, "text": "Aufträge der US Navy, direkt oder über große Hauptauftragnehmer." },
+      { "name": "US-Heer", "icon": "shield", "anteil": 36, "text": "Aufträge der US Army, etwa Sensoren für Fahrzeuge und Soldaten." },
+      { "name": "US-Luftwaffe", "icon": "plane", "anteil": 3, "text": "Aufträge der US Air Force." },
+      { "name": "Andere US-Behörden", "icon": "bank", "anteil": 5, "text": "Weitere Stellen der US-Regierung." },
+      { "name": "Ausland und zivil", "icon": "globe", "anteil": 20, "text": "Vor allem ausländische Regierungen, dazu zivile Kunden in den USA und weltweit." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Umsatzes stammen direkt oder indirekt vom US-Staat?",
+    "antwort": 80,
+    "einheit": "%",
+    "text": "2025 kamen 80 % des Umsatzes aus Aufträgen der US-Regierung, je 36 % allein von Marine und Heer."
+  },
+  "staerken": [
+    { "icon": "box", "titel": "Großer Auftragsbestand", "kurz": "Rund 9,4 Mrd. $ am 30.09.2026.", "text": "Am 30.09.2026 lagen Aufträge über 9.381 Mio. $ vor. In den ersten neun Monaten 2026 gingen Aufträge über 3.609 Mio. $ ein, bei 2.825 Mio. $ Umsatz." },
+    { "icon": "lock", "titel": "Sicherheitsfreigaben", "kurz": "Zugang zu geheimen Programmen.", "text": "DRS darf an geheimen Programmen des US-Militärs arbeiten. Dafür verlangt die US-Behörde DCSA laut Jahresbericht eine Sicherheitsfreigabe der Firma." },
+    { "icon": "bolt", "titel": "Antriebe für Schiffe", "kurz": "Spezialwissen bei Bordstrom.", "text": "DRS liefert elektrische Antriebe und Stromtechnik für Marineschiffe. Die Sparte wuchs 2025 laut Unternehmen um 15 %." }
+  ],
+  "risiken": [
+    { "icon": "bank", "titel": "Abhängig vom US-Haushalt", "kurz": "80 % des Umsatzes vom Staat.", "text": "Kürzungen, Verzögerungen oder ein Stillstand der US-Regierung können Aufträge bremsen. Der Verteidigungshaushalt 2027 war Ende Oktober 2026 noch nicht beschlossen." },
+    { "icon": "globe", "titel": "Ausländischer Eigentümer", "kurz": "Leonardo hält rund 71 % der Stimmen.", "text": "Wegen der italienischen Mutter gelten besondere Auflagen des US-Verteidigungsministeriums. Verstöße könnten Freigaben gefährden." },
+    { "icon": "pct", "titel": "Festpreise und Zukauf", "kurz": "Mehrkosten trägt oft DRS.", "text": "Der Großteil des Umsatzes läuft über Festpreisverträge; steigende Kosten schmälern die Marge. Dazu kommt die Eingliederung von Raft, gekauft für 450 Mio. $ in bar." }
+  ],
+  "quiz": {
+    "frage": "Wem gehört die Mehrheit der Stimmrechte an Leonardo DRS?",
+    "optionen": ["Der US-Regierung", "Leonardo aus Italien", "Einem Pensionsfonds"],
+    "richtig": 1,
+    "text": "Leonardo hält über eine US-Holding rund 71 % der Stimmen. Am Mutterkonzern ist der italienische Staat beteiligt."
+  },
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "bank",
+        "titel": "Wer zahlt",
+        "text": "Die US-Regierung: 80 % des Umsatzes 2025, Marine und Heer je 36 %; der Rest Ausland und zivil."
+      },
+      {
+        "icon": "eye",
+        "titel": "Wofür",
+        "text": "Sensoren, Funkaufklärung, Radar und Rechner; Stromtechnik und Antriebe für Marineschiffe."
+      },
+      {
+        "icon": "cal",
+        "titel": "Wie das Geld fließt",
+        "text": "Meist Festpreis (88 % des Umsatzes 2025); Umsatz nach Baufortschritt, über die Laufzeit verteilt."
+      }
+    ],
+    "beleg": [
+      0,
+      2
+    ]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [
+      "wechselkosten"
+    ],
+    "satz": "DRS ist bei vielen Programmen seit Jahren Alleinlieferant oder einer von zwei Lieferanten; Ende September 2026 lagen Aufträge über 9.381 Mio. $ vor.",
+    "beleg": [
+      0,
+      2
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-11-30",
+      "art": "uebernahme",
+      "text": "Leonardo DRS schließt die Übernahme des Softwareanbieters Raft ab; der Kaufpreis lag laut Vertrag vom Juli bei 450 Mio. $.",
+      "beleg": [
+        5,
+        4
+      ]
+    },
+    {
+      "datum": "2026-10-29",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Umsatz 1.066 Mio. $ nach 960 Mio. $, neue Aufträge 1.639 Mio. $, finanzierter Auftragsbestand 5.640 Mio. $.",
+      "beleg": [
+        3
+      ]
+    }
+  ],
+  "belege": [
+    { "titel": "Leonardo DRS: Jahresbericht 2025 (Form 10-K, Sparten, Kunden, Auftragsbestand, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1833756/000183375626000013/drs-20251231.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Leonardo DRS: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.leonardodrs.com/news/press-releases/leonardo-drs-announces-financial-results-for-fourth-quarter-and-full-year-2025/", "abgerufen": "2026-12-09" },
+    { "titel": "Leonardo DRS: Quartalsbericht Form 10-Q zum 30.09.2026 (Auftragsbestand, Raft, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1833756/000183375626000044/drs-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Leonardo DRS: Ergebnisse drittes Quartal 2026 (Form 8-K, Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1833756/000183375626000042/q32026earningspressrelease.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Leonardo DRS: Vereinbarung zum Kauf von Raft für 450 Mio. $ (Form 8-K, 28.07.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1833756/000183375626000034/exhibit991-raftacquisition.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Leonardo DRS: Abschluss der Raft-Übernahme (Form 8-K, 30.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1833756/000183375626000046/drs-20261130.htm", "abgerufen": "2026-12-09" }
+  ]
+}

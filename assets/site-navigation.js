@@ -52,7 +52,7 @@
     /* Portfolios (Owner 06.11.2026): alle Musterdepots gesammelt; breite Kachel unter dem 3 x 3-Raster. */
     {id:'discover', label:'Discover', href:'/discover/#/', icon:'discover', claim:'Aktien entdecken', entries:[['Übersicht','/discover/#/','⌂'],['Themen','/discover/#/welten','◎'],['Strategien','/discover/#/strategien','◬'],['Swipen','/discover/#/einzeln/US_REAL','◇'],['Suchen','/discover/#/suche','⌕'],['Märkte','/discover/#/maerkte','≋'],['Watchlist','/discover/#/watchlist','♡'],['Alle Reihen','/discover/#/reihen','▦']]},
     {id:'quant', label:'Quant', href:'/quant/', icon:'quant', claim:'Faktoren je Aktie', entries:[['Übersicht','/quant/','⌂'],['Quant Screener','/quant/#/screener','⧩'],['Anlagestile','/quant/#/stile','◬'],['Meldungen','/quant/#/meldungen','◉'],['Aktien','/quant/#/aktien','⌁'],['Forschung','/quant/#/forschung','◇'],['Methodik','/quant/#/methodik','▤'],['Technische Lagen','/quant/#/chartlagen','⌁'],['Fundamentaldaten','/quant/#/aktie/NVDA/zahlen','▧']]},
-    {id:'technical', label:'Technical', href:'/technical/#/', icon:'technical', claim:'Charts und Muster', entries:[['Übersicht','/technical/#/','⌂'],['Screener','/technical/#/screener','⧩'],['Chart Studio','/technical/#/chart','⌁'],['Vorlagen','/technical/#/screener?reiter=vorlagen','◇'],['Gespeichert','/technical/#/screener/gespeichert','▤'],['Muster','/technical/#/muster','▤'],['Lernen','/technical/#/lernen','✧']]},
+    {id:'technical', label:'Technical', href:'/technical/#/', icon:'technical', claim:'Charts und Muster', entries:[['Übersicht','/technical/#/','⌂'],['Screener','/technical/#/screener','⧩'],['Ideen','/technical/ideen/','✦'],['Chart Studio','/technical/#/chart','⌁'],['Vorlagen','/technical/#/screener?reiter=vorlagen','◇'],['Gespeichert','/technical/#/screener/gespeichert','▤'],['Muster','/technical/#/muster','▤'],['Lernen','/technical/#/lernen','✧']]},
     {id:'fundamental', label:'Fundamental', href:'/fundamental/#/', icon:'fundamental', claim:'Zahlen aus Geschäftsberichten', entries:[['Übersicht','/fundamental/#/','⌂'],['Ranglisten','/fundamental/#/ranglisten','◇'],['Branchen','/fundamental/#/branchen','◇'],['Suchen','/fundamental/#/suche','⌕'],['Methodik','/fundamental/#/methodik','▤']]},
     {id:'supertrader', label:'Supertrader', href:'/supertrader/', icon:'supertrader', claim:'Methoden der Profis', entries:[['Übersicht','/supertrader/','⌂'],['Methoden','/supertrader/strategies/','⚑'],['Treffer','/supertrader/treffer/','◬'],['Forschung','/supertrader/forschung/','▧'],['Quellen','/supertrader/sources/','▤']]},
     {id:'hedgefonds', label:'Hedgefonds', href:'/hedgefonds/', icon:'hedgefonds', claim:'Was Investoren halten', entries:[['Übersicht','/hedgefonds/','⌂'],['Investoren','/hedgefonds/#/investoren','♙'],['Datenbank','/hedgefonds/#/datenbank','▧'],['Aktien','/hedgefonds/#/aktien','⌁'],['Gruppen-Käufe','/hedgefonds/#/gruppen-kaeufe','◬']]},
@@ -61,6 +61,8 @@
     {id:'vorsorge', label:'Vorsorge', href:'/vorsorge/#/', icon:'vorsorge', claim:'Sparplan und Rente', entries:[['Vorsorge Home','/vorsorge/#/','☂'],['Planer','/vorsorge/#/plan','◬'],['ETFs','/vorsorge/#/etfs','◫'],['Portfolio','/vorsorge/#/portfolio','◎'],['Vergleichen','/vorsorge/#/vergleichen','⧩'],['Förderung','/vorsorge/#/foerderung','✧'],['Veränderungen','/vorsorge/#/monitor','≋'],['Wissen','/vorsorge/#/wissen','▤']]},
     {id:'portfolios', label:'Portfolios', href:'/portfolios/', icon:'portfolios', claim:'Alle Musterdepots: Supertrader, Quant, KI', entries:[['Übersicht','/portfolios/','⌂'],['Supertrader','/portfolios/#/supertrader','⚑'],['Quant','/portfolios/#/quant','⧩'],['KI-Depots','/portfolios/#/ki','✧']]},
     {id:'insights', label:'Insights', href:'/insights/', icon:'insights', claim:'Marktbriefing, Tagesthemen, Magazin und Reports', entries:[['Artikel','/insights/','▤'],['Marktbriefing','/insights/marktbriefing/','◆'],['Aktienmagazin','/insights/magazin/','▣'],['Reports','/insights/reports/','▥']]},
+    {id:'reports', label:'Reports', href:'/reports/', icon:'reports', claim:'Eigene Listen als PDF', entries:[['Übersicht','/reports/','⌂'],['Report bauen','/reports/#/b/eyJ3byI6ImFsbCIsIkwiOnt9LCJidyI6bnVsbCwibiI6MjUsInQiOiIifQ','⧩']]},
+    {id:'reels', label:'Reels', href:'/reels/', icon:'reels', claim:'Firmen in zwei Minuten verstehen', entries:[['Übersicht','/reels/','⌂'],['Musterbeispiele','/reels/#beispiele','▶'],['Reel suchen','/reels/#suche','⌕'],['So findest du sie','/reels/#finden','▤']]},
     {id:'more', label:'Weitere Produkte', href:null, icon:'layers', claim:'', entries:[['Analysten','/analysten/','◇'],['News','/news/','▤'],['Academy','/academy/','✧']]}
   ];
   /* Mein Bereich im Menue (Mockup N3). */
@@ -130,6 +132,9 @@
         if (loc.pathname.startsWith('/vorsorge/etf/')) return 'etfs';
         return {'': 'vorsorge', home: 'vorsorge', plan: 'plan', luecke: 'plan', etfs: 'etfs', etf: 'etfs', watchlist: 'etfs', europa: 'etfs', portfolio: 'portfolio', xray: 'portfolio', szenarien: 'portfolio'}[hashPart(loc, 0)] || null;
       }},
+    {id: 'reports', label: 'Reports', match: p => p === '/reports/' || p === '/reports/index.html',
+      items: [['reports','Reports','/reports/','reports'],['bauen','Bauen','/reports/#/b/eyJ3byI6ImFsbCIsIkwiOnt9LCJidyI6bnVsbCwibiI6MjUsInQiOiIifQ','plus'],['themen','Themen','/reports/#/themen','worlds'],['meine','Meine','/reports/#/meine','saved']],
+      active: loc => { const k = hashPart(loc, 0); return !k ? 'reports' : {b: 'bauen', themen: 'themen', meine: 'meine'}[k] || null; }},
     {id: 'screener', label: 'Screener', match: p => p.startsWith('/screener/'), late: p => p !== '/screener/',
       items: [['screener','Screener','/screener/','screener'],['filter','Filter','/screener/?view=build','plus'],['treffer','Treffer','/screener/?view=results','hits'],['gespeichert','Gespeichert','/screener/?view=saved','saved']],
       active: loc => {
@@ -190,6 +195,8 @@
   "hedgefonds": "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"6\" r=\"2.4\"/><circle class=\"dim\" opacity=\".45\" cx=\"5\" cy=\"8\" r=\"1.8\"/><circle class=\"dim\" opacity=\".45\" cx=\"19\" cy=\"8\" r=\"1.8\"/><path d=\"M8 19v-5a4 4 0 0 1 8 0v5\"/><path class=\"dim\" opacity=\".45\" d=\"M2 19v-4a3 3 0 0 1 5-2.2M22 19v-4a3 3 0 0 0-5-2.2M3 22h18\"/><path d=\"M12 13v6\"/><circle class=\"fill\" fill=\"currentColor\" stroke=\"none\" cx=\"12\" cy=\"22\" r=\"1\"/></g>",
   "portfolios": "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 3.5a8.5 8.5 0 1 0 9.5 9.5H11z\"/><path class=\"fill\" fill=\"currentColor\" stroke=\"none\" opacity=\".28\" d=\"M14 2.5a8 8 0 0 1 7.5 7.5H14z\"/><path d=\"M14 2.5a8 8 0 0 1 7.5 7.5H14z\"/><path class=\"dim\" opacity=\".45\" d=\"M5.5 13h3M5.5 16h5\"/></g>",
   "insights": "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3.5\" y=\"4\" width=\"13\" height=\"16\" rx=\"2.2\"/><path d=\"M16.5 8h3a1 1 0 0 1 1 1v9a2 2 0 0 1-4 0\"/><path class=\"fill\" fill=\"currentColor\" stroke=\"none\" opacity=\".28\" d=\"M6.5 7.5h7v4h-7z\"/><path d=\"M6.5 7.5h7v4h-7z\"/><path class=\"dim\" opacity=\".45\" d=\"M6.5 14.5h7M6.5 17h4.5\"/></g>",
+  "reports": "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 3.5h7l4.5 4.5v10.3a2.2 2.2 0 0 1-2.2 2.2H7a2.2 2.2 0 0 1-2.2-2.2V5.7A2.2 2.2 0 0 1 7 3.5z\"/><path class=\"dim\" opacity=\".45\" d=\"M14 3.5V8h4.5\"/><path class=\"fill\" fill=\"currentColor\" stroke=\"none\" opacity=\".28\" d=\"M8 16.5h2.2v-3H8zM11 16.5h2.2v-5.5H11zM14 16.5h2.2v-4H14z\"/><path d=\"M8.2 16.5v-3M11.7 16.5V11M15.2 16.5v-4\"/></g>",
+  "reels": "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"6\" y=\"2.8\" width=\"12\" height=\"18.4\" rx=\"2.6\"/><path class=\"dim\" opacity=\".45\" d=\"M8.5 5.6h3M14 5.6h1.5\"/><path class=\"fill\" fill=\"currentColor\" stroke=\"none\" opacity=\".28\" d=\"M10.5 9.3l4.6 2.7-4.6 2.7z\"/><path d=\"M10.5 9.3l4.6 2.7-4.6 2.7z\"/><path class=\"dim\" opacity=\".45\" d=\"M8.5 18h7\"/></g>",
   "chartbild": "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5.5 8v2M5.5 16v3M12 4v3M12 14v3M18.5 2.5v2M18.5 10v3\"/><rect x=\"4\" y=\"10\" width=\"3\" height=\"6\" rx=\".5\"/><rect x=\"10.5\" y=\"7\" width=\"3\" height=\"7\" rx=\".5\"/><rect x=\"17\" y=\"4.5\" width=\"3\" height=\"5.5\" rx=\".5\"/><path class=\"dim\" opacity=\".45\" d=\"M2 20c5-1.5 9-5 20-11\"/></g>",
   "layers": "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m12 2.5 9.5 5-9.5 5-9.5-5z\"/><path class=\"dim\" opacity=\".45\" d=\"m2.5 12 9.5 5 9.5-5\"/><path d=\"m2.5 16.5 9.5 5 9.5-5\"/></g>"
 };
@@ -283,7 +290,8 @@
      (App-Konzept 2). Es liegt ueber dem Inhalt (z-index 900), aber unter
      Produkt-Overlays (Suche, Sheets, Dialoge) und unter dem globalen Menue.
      Abstand fuer den Inhalt: --vu-dock-space (site-navigation.css), damit
-     nichts Letztes dauerhaft verdeckt ist. */
+     nichts Letztes dauerhaft verdeckt ist. Die Leiste ist deckend (12.12.2026):
+     bei 92 % schien Text darunter (Kartennamen, Kurse) unruhig durch. */
   const dockStyles = (t) => `
         :host{position:fixed;left:0;right:0;bottom:0;z-index:900;display:flex;justify-content:center;padding:0 10px calc(10px + env(safe-area-inset-bottom));pointer-events:none;font:500 15px Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
         *{box-sizing:border-box}
@@ -404,7 +412,7 @@
      Ihre Kachel traegt „Vision Universe“ als kleine Dachzeile ueber „KI“ (Owner 16.11.2026: „Vision Universe dann klein
      schreiben, damit das KI sofort ersichtlich ist“). Ein Produkt ohne Gruppe landet in der letzten, damit keines fehlt. */
   const ATLAS = {id: 'atlas', label: 'KI', kicker: 'Vision Universe', badge: 'Beta', href: '/ask/', icon: 'layers', claim: 'Frag in deinen Worten'};
-  const MENU_GROUPS = [['Entdecken', ['discover', 'insights']], ['Analysieren', ['quant', 'fundamental', 'technical', 'hedgefonds', 'elliott']], ['Nach Regeln', ['supertrader', 'portfolios']], ['Finden und vorsorgen', ['screener', 'vorsorge', 'atlas']]];
+  const MENU_GROUPS = [['Entdecken', ['discover', 'insights', 'reels']], ['Analysieren', ['quant', 'fundamental', 'technical', 'hedgefonds', 'elliott']], ['Nach Regeln', ['supertrader', 'portfolios']], ['Finden und vorsorgen', ['screener', 'reports', 'vorsorge', 'atlas']]];
   const menuGroups = () => {
     const all = groups.filter(g => g.href).concat([ATLAS]), used = new Set(MENU_GROUPS.flatMap(([, ids]) => ids));
     const out = MENU_GROUPS.map(([title, ids]) => ({title, tiles: ids.map(id => all.find(g => g.id === id)).filter(Boolean)}));
@@ -501,11 +509,11 @@
   const THEMES = {
     light: {bg: 'rgba(255,255,255,.86)', border: '#e9e9e9', ink: '#000', inv: '#fff', card: '#f1f1f1', glass: 'rgba(238,238,238,.82)', mute: '#5d636b', ring: '#c8f531', me: 'rgba(238,238,238,.82)', meInk: '#000', on: '#000', onInk: '#fff', outline: '#101318',
       /* Hell vollstaendig hell (Owner 16.11.2026): Dock, Menue „Dein Universe“ und Modul-Symbol hell; dunkel = Prototyp, unveraendert */
-      page: '#fff', accent: '#101318', dockBg: 'rgba(255,255,255,.92)', dockLine: 'rgba(0,0,0,.1)', dockInk: '#000', dockMute: '#5d636b', dockOn: '#000',
+      page: '#fff', accent: '#101318', dockBg: '#fff', dockLine: 'rgba(0,0,0,.1)', dockInk: '#000', dockMute: '#5d636b', dockOn: '#000',
       panel: '#fff', panelInk: '#000', panelMute: '#5d636b', field: '#f1f1f1', fieldHover: '#e9e9e9', grabBar: '#c9c9cc', hair: 'rgba(0,0,0,.1)', closeInk: '#000', fieldInk: '#000',
       icoBg: '#c8f531', icoLine: 'rgba(0,0,0,.08)', icoLineHead: 'rgba(0,0,0,.08)', icoInk: '#101318', current: '0 0 0 1.5px #000', accentLine: 'rgba(16,19,24,.5)', pressed: '#000', pressedInk: '#fff'},
     dark: {bg: 'rgba(0,0,0,.82)', border: '#262626', ink: '#f4f5f1', inv: '#000', card: '#151516', glass: 'rgba(20,20,22,.7)', mute: '#a1a7af', ring: '#c8f531', me: 'rgba(20,20,22,.7)', meInk: '#f4f5f1', on: '#fff', onInk: '#000', outline: '#c8f531',
-      page: '#000', accent: '#c8f531', dockBg: 'rgba(12,12,13,.92)', dockLine: 'rgba(255,255,255,.14)', dockInk: '#fff', dockMute: '#a1a7af', dockOn: '#c8f531',
+      page: '#000', accent: '#c8f531', dockBg: '#0c0c0d', dockLine: 'rgba(255,255,255,.14)', dockInk: '#fff', dockMute: '#a1a7af', dockOn: '#c8f531',
       panel: '#151516', panelInk: '#f4f5f1', panelMute: '#a1a7af', field: '#202022', fieldHover: '#262628', grabBar: '#3a3a3d', hair: 'rgba(255,255,255,.09)', closeInk: '#fff', fieldInk: '#fff',
       icoBg: '#0e1013', icoLine: 'rgba(200,245,49,.25)', icoLineHead: 'rgba(200,245,49,.35)', icoInk: '#c8f531', current: '0 0 0 1px rgba(200,245,49,.5),0 0 28px rgba(200,245,49,.18)', accentLine: 'rgba(200,245,49,.5)', pressed: '#fff', pressedInk: '#000'}
   };

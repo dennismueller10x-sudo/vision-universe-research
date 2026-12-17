@@ -26,7 +26,7 @@
       "workflow": "security-master-eligibility.yml",
       "schedule": "nach dem Security-Master-Lauf (mittwochs), mit Gate (scripts/core/eligibility-gate.mjs); manuell per workflow_dispatch",
       "freshness": { "kind": "hours", "warnAfter": 336, "staleAfter": 840 },
-      "consumers": ["market-data-refresh (Abrufumfang)", "build-market-factors", "build-discover-data", "build-capability-matrix", "screener", "supertrader (indirekt ueber Discover)", "company-intelligence universe-regression (belegter Zuwachs, eligibility-admissions.json)"],
+      "consumers": ["market-data-refresh (Abrufumfang)", "build-market-factors", "build-discover-data", "build-capability-matrix", "screener", "supertrader (indirekt ueber Discover)"],
       "knownGaps": ["Identitaet ist tickerbasiert (ADR-001)."]
     },
     {
@@ -60,7 +60,7 @@
       "workflow": "sec-fundamentals-daily.yml, universe-master.yml",
       "schedule": "taeglich 06:15 UTC (mit SEC daily)",
       "freshness": { "kind": "hours", "warnAfter": 48, "staleAfter": 168 },
-      "consumers": ["quant/api/product-services.js", "instrument-directory.js (Suche)", "company_intelligence", "build-discover-data"]
+      "consumers": ["quant/api/product-services.js", "instrument-directory.js (Suche)", "build-discover-data"]
     },
     {
       "id": "cikMap",
@@ -75,7 +75,7 @@
       "workflow": "universe-master.yml (Job sync)",
       "schedule": "woechentlich Mi 11:23 UTC ueber den Wecker (core/registry/schedule.json universe-master-sync), nach security-master-weekly",
       "freshness": { "kind": "hours", "warnAfter": 192, "staleAfter": 240 },
-      "consumers": ["scripts/universe/build-company-master.mjs", "company_intelligence"]
+      "consumers": ["scripts/universe/build-company-master.mjs"]
     },
     {
       "id": "eodPrices",
@@ -136,7 +136,7 @@
       "artifact": "/quant/data/market/fx/ecb-coverage.json",
       "timestamp": ["latest"],
       "records": "daysParsed",
-      "role": "EZB-Referenzkurse je Tag fuer die EUR-Anzeige (quant/engines/fx). Stand = letzter Beobachtungstag der EZB.",
+      "role": "EZB-Referenzkurse je Tag fuer die EUR-Anzeige (quant/engines/fx). Stand = letzter Beobachtungstag der EZB. Je Paar zusaetzlich <pair>.recent.json (letzte 731 Kalendertage, scripts/market/lib/fx-recent.mjs; index.json nennt sie unter pairs[].recent) fuer den Start der Discover-Startseite; die ganze Reihe laedt quant/engines/fx/bootstrap.js danach nach.",
       "producer": "scripts/market/build-fx-history-ecb.mjs --publish",
       "workflow": "pipeline-daily.yml (Teil ezb), currency-fx-verify.yml",
       "schedule": "werktags 15:47 UTC",
@@ -153,7 +153,7 @@
       "artifact": "/quant/data/market/intraday/index.json",
       "timestamp": ["generatedAt"],
       "records": "entryCount",
-      "role": "Tagesverlauf (Tiingo IEX, 5 Minuten) fuer den Discover-Umfang waehrend der Sitzung, Universum nach Schluss. previousClose aus discover-series.",
+      "role": "Tagesverlauf (Tiingo IEX, 5 Minuten) fuer den Discover-Umfang waehrend der Sitzung, Universum nach Schluss. previousClose aus discover-series. Daneben das Startverzeichnis index-start.json (Schema intraday-index-start-1.0.0, nur Discover-Umfang, ohne available und abgeleitete Felder; scripts/market/lib/intraday-start-index.mjs) fuer die Discover-Startseite.",
       "producer": "scripts/market/ingest-intraday.mjs (run-pacemaker.mjs)",
       "workflow": "intraday-pacemaker.yml, intraday-snapshots.yml, pipeline-intraday.yml",
       "schedule": "Mo-Fr stuendlich 13-20 UTC (Takt 5 min), 21:35 UTC Universum",
@@ -517,45 +517,6 @@
       "consumers": ["/analysten/"]
     },
     {
-      "id": "companyIntelligence",
-      "label": "Company Intelligence",
-      "layer": "CONTENT",
-      "group": "Content",
-      "critical": false,
-      "artifact": "/company-intelligence/data/index.json",
-      "timestamp": [],
-      "records": "companies",
-      "disabledWhen": { "path": "state", "equals": "DISABLED" },
-      "expectLive": true,
-      "role": "Pressemitteilungen, Earnings, Praesentationen je Emittent (issuerId).",
-      "producer": "scripts/company_intelligence/cli.py",
-      "workflow": "company-intelligence.yml",
-      "schedule": "Takte aus core/registry/schedule.json (Werktage 00:17, 03:10, 05:05, 07:00, 09:35, 12:10, 20:40; am Wochenende alle 3 h; Refresh-Kette company-intelligence-refresh.yml)",
-      "freshness": { "kind": "none" },
-      "consumers": ["/company-intelligence/ (Vorschau)"]
-    },
-    {
-      "id": "companyIntelligenceRefresh",
-      "label": "Company Intelligence Refresh-SLO",
-      "layer": "CONTENT",
-      "group": "Content",
-      "critical": false,
-      "artifact": "/company-intelligence/data/refresh-slo.json",
-      "timestamp": ["asOf"],
-      "records": "history",
-      "minRecords": 1,
-      "role": "Urteil des Refresh-SLO (Rueckstandsquote dueOverSevenDays, Anteil der vom Betreiber blockierten Quellen, Python-Laufzeit, Lane-Stempel) als Zahlen mit Verlauf (60 Berichte). Keine Quellen-, Host- oder Inhaltszeilen; Rueckstand: WARNING ab 10 %, CRITICAL ab 25 %. Robots-Sperren: Anteil der je Lauf geprueften Quellen (nicht der aktiven), gleitend ueber 3 Laeufe, WARNING ueber 25 %; der Anteil der aktiven Quellen (blockedByOperator) kommt nur aus dem Quellen-Audit und steht nur in Laeufen mit Audit.",
-      "producer": "scripts/company_intelligence/refresh-slo-aggregate.mjs (aus backlog-slo.mjs)",
-      "workflow": "company-intelligence-health.yml",
-      "schedule": "alle 4 Stunden (core/registry/schedule.json, company-intelligence-health), nur im Datenzweig data/live",
-      "freshness": { "kind": "hours", "warnAfter": 12, "staleAfter": 36 },
-      "consumers": ["/status/ (Company Intelligence Refresh)"],
-      "activation": {
-        "state": "ACTIVATING",
-        "decision": "Steuerung 28.11.2026: Schreibweg B (Datenzweig, keine zusaetzlichen Commits auf main); erster Lauf des Health-Workflows nach dem Merge, danach Feld entfernen."
-      }
-    },
-    {
       "id": "europeDiscoverDisplay",
       "label": "Europe Discover display",
       "layer": "CORE",
@@ -749,6 +710,39 @@
         "Bezug sind die ausstehenden Aktien, nicht der Free Float (der liegt in keiner Quelle dieses Repositorys vor).",
         "Reg-SHO-Stand nur fuer Aktien an Boersen, deren Liste gelesen wird; Cboe-Listungen haben keinen Stand.",
         "FINRA schreibt Aktienklassen zusammen (BRK-B als BRKB); ist das zusammengeschriebene Kuerzel selbst eine Aktie des Kreises, bleibt der Short Interest leer."
+      ]
+    },
+    {
+      "id": "geldfluss",
+      "label": "Geldfluss je Aktie (woher das Geld kommt, wohin es geht)",
+      "layer": "PRODUCT",
+      "group": "Products",
+      "critical": false,
+      "artifact": "/quant/data/product/geldfluss/meta.json",
+      "timestamp": [
+        "generatedAt"
+      ],
+      "records": "counts.withFlow",
+      "role": "Je Aktie des Discover-Aktienkreises mit 10-K nach US-GAAP: die Gewinnrechnung der SEC-Berichte (XBRL, Rechenstruktur) umgeordnet in zwei gleich hohe Saeulen, Woher (Umsatz nach Bereichen, Zinsen, Sonstiges) und Wohin (Kosten, Steuern, Gewinn), fuer die letzten 5-6 Geschaeftsjahre und die letzten zwoelf Monate (10-Q). Kategorien stehen mit dem letzten Geschaeftsjahr fest; nicht aufgehende Zeitraeume fallen weg. Deutsche Bezeichnungen aus products/aktie/producer/geldfluss-labels-de.json. Kein Score, keine Wertung. Scherben je core/identity.js#shardKey unter rows/; inkrementell (nur Aktien mit neuem Bericht werden neu gelesen). Seit Schema 1.1.0 (Steuerung 17.12.2026) traegt jede Scherbe zusaetzlich latestFilings: je Aktie mit CIK der letzte Jahresbericht (10-K, 20-F, 40-F) und der letzte 10-Q mit Accession und Einreichungsdatum aus der ohnehin abgerufenen Einreichungsliste, auch fuer ausgelassene Aktien; die Zeilen bleiben unveraendert. Die Aktienanalyse zeigt daraus „Berichte und Quellen“ (Rueckfall: src der Zeitraeume).",
+      "producer": "products/aktie/producer/build-geldfluss.py --out=quant/data/product/geldfluss",
+      "workflow": "pipeline-daily.yml (Teil geldfluss)",
+      "schedule": "Di-Sa 04:47 UTC (Teil geldfluss); nur im Datenzweig data/live",
+      "freshness": {
+        "kind": "hours",
+        "warnAfter": 72,
+        "staleAfter": 192
+      },
+      "activation": {
+        "state": "ACTIVATING",
+        "decision": "Owner-Auftrag 09.12.2026 (Geldfluss fuer alle Aktien auf der Aktienseite). Bis zum ersten Lauf auf main fehlt das Artefakt; danach Feld entfernen."
+      },
+      "consumers": [
+        "Aktienseite /aktie/ (Abschnitt Woher das Geld kommt, aktie/geldfluss.js)"
+      ],
+      "knownGaps": [
+        "Nur Unternehmen mit 10-K nach US-GAAP: auslaendische Emittenten (20-F, 40-F, IFRS) haben keinen Geldfluss.",
+        "Berichte, deren Einnahmenseite nur als Zwischensumme vorliegt (z. B. nur Gewinn vor Steuern), werden ausgelassen; Grund je Aktie in meta.json#skipped.",
+        "Neue Bezeichnungen ohne deutsche Uebersetzung erscheinen englisch, bis sie in geldfluss-labels-de.json stehen (meta.json#labelsWithoutGerman)."
       ]
     },
     {

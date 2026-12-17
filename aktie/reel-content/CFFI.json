@@ -1,0 +1,51 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "CFFI",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
+  "hook": "Die Dorfbank aus Virginia, die nebenbei *Gebrauchtwagen* finanziert.",
+  "satz": "Eine Regionalbank aus Virginia mit über 30 Filialen, dazu ein Baufinanzierer und eine Firma für Autokredite.",
+  "karte": "Regionalbank mit Autokrediten",
+  "bausteine": [
+    { "icon": "bank", "name": "Filialbank" },
+    { "icon": "home", "name": "Baukredite" },
+    { "icon": "car", "name": "Autokredite" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Bank (C&F Bank)", "icon": "bank", "umsatz": 99.2, "gewinn": 27.2, "text": "Einlagen, Kredite und Vermögensberatung in Virginia. 99,2 Mio. $ Nettoertrag, 27,2 Mio. $ Nettogewinn." },
+      { "name": "Hypotheken", "icon": "home", "umsatz": 15.8, "gewinn": 2.3, "text": "Vermittelt Baukredite und verkauft sie an Investoren weiter. 15,8 Mio. $ Nettoertrag, 2,3 Mio. $ Gewinn." },
+      { "name": "Autokredite", "icon": "car", "umsatz": 26.9, "gewinn": 1.2, "text": "Kauft Kreditverträge von Autohändlern, auch für Kunden mit schwacher Bonität. 26,9 Mio. $ Nettoertrag." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Um wie viel Prozent wuchs 2025 das Volumen neu vergebener Baukredite?",
+    "antwort": 29,
+    "einheit": "%",
+    "text": "Um 28,9 %: Die Hypothekensparte vergab 152,5 Mio. $ mehr neue Kredite als 2024."
+  },
+  "staerken": [
+    { "icon": "loop", "titel": "Drei Standbeine", "kurz": "Bank, Baukredite und Autokredite.", "text": "Läuft eine Sparte schwächer, können die anderen ausgleichen. In den ersten neun Monaten 2026 stieg der Konzerngewinn um 16,8 % auf 23,7 Mio. $." },
+    { "icon": "up", "titel": "Wachsende Kernbank", "kurz": "Kredite plus 9,6 % in einem Jahr.", "text": "Die Bank-Sparte vergab bis Ende September 2026 binnen eines Jahres 148,1 Mio. $ mehr Kredite. Sie verdiente in neun Monaten 24,2 Mio. $, den größten Teil des Konzerngewinns." },
+    { "icon": "pct", "titel": "Hohe Zinsen bei Autokrediten", "kurz": "Rund 10,6 % Durchschnittsrendite.", "text": "Die Autokredite brachten 2025 im Schnitt 10,59 % Zins, deutlich mehr als die übrigen Kredite der Bank mit 5,56 %." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Ausfälle bei Autokrediten", "kurz": "Kunden mit schwacher Bonität.", "text": "Die Autokredit-Sparte schrieb in den ersten neun Monaten 2026 auf das Jahr gerechnet 2,61 % ihrer Kredite ab und verdiente nur 0,76 Mio. $." },
+    { "icon": "home", "titel": "Abhängig vom Häusermarkt", "kurz": "Zinsen bestimmen das Hypothekengeschäft.", "text": "Steigende Zinsen oder wenige Hausverkäufe senken die Zahl neuer Baukredite und damit die Erträge aus deren Weiterverkauf." },
+    { "icon": "pin", "titel": "Regional gebunden", "kurz": "Die Bank sitzt vor allem in Virginia.", "text": "Ein wirtschaftlicher Abschwung in der Region trifft Einlagen und Kreditqualität der Bank-Sparte direkt." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte von C&F brachte 2025 den meisten Gewinn?",
+    "optionen": ["Autokredite", "Die Filialbank", "Hypotheken"],
+    "richtig": 1,
+    "text": "Die Bank-Sparte verdiente 27,2 Mio. $, die Autokredite nur 1,2 Mio. $."
+  },
+  "belege": [
+    { "titel": "C&F Financial: Jahresbericht Form 10-K 2025, Note 20 Business Segments (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/913341/000091334126000010/cffi-20251231x10k.htm", "abgerufen": "2026-12-06" },
+    { "titel": "C&F Financial: Ergebnis für das Jahr 2025 (Pressemitteilung, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/913341/000091334126000005/cffi-20260127xex99d1.htm", "abgerufen": "2026-12-06" },
+    { "titel": "C&F Financial: Ergebnisse drittes Quartal 2026 (SEC Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/913341/000091334126000047/cffi-ex99d1.htm", "abgerufen": "2026-12-09" },
+    { "titel": "C&F Financial: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/913341/000091334126000052/cffi-20260930x10q.htm", "abgerufen": "2026-12-09" }
+  ]
+}

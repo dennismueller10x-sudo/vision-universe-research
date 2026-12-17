@@ -1,0 +1,121 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "BWA",
+  "stand": "2026-12-13",
+  "datenstand": "2026-09-30",
+  "hook": "Ein Autozulieferer, der jetzt auch Strom für *Rechenzentren* liefern will.",
+  "satz": "BorgWarner liefert Turbolader, Getriebe- und Antriebsteile sowie Elektromotoren, Leistungselektronik und Batteriesysteme an Autohersteller.",
+  "karte": "Zulieferer für Motor und E-Antrieb",
+  "bausteine": [
+    { "icon": "gear", "name": "Turbos" },
+    { "icon": "car", "name": "Antrieb" },
+    { "icon": "bolt", "name": "E-Mobilität" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Turbos & Thermik", "icon": "gear", "umsatz": 5772, "gewinn": 879, "text": "Turbolader und Wärmemanagement. 5.772 Mio. $ Umsatz, 879 Mio. $ bereinigtes Sparten-Ergebnis." },
+      { "name": "Antrieb & Morse", "icon": "car", "umsatz": 5654, "gewinn": 1041, "text": "Steuerketten, Kupplungen und Getriebeteile. 5.654 Mio. $ Umsatz, 1.041 Mio. $ bereinigtes Sparten-Ergebnis." },
+      { "name": "PowerDrive", "icon": "bolt", "umsatz": 2347, "gewinn": -83, "text": "Elektromotoren und Leistungselektronik. 2.347 Mio. $ Umsatz, 83 Mio. $ Verlust im Sparten-Ergebnis." },
+      { "name": "Batterie & Laden", "icon": "drop", "umsatz": 590, "gewinn": -39, "text": "Batteriesysteme und Ladetechnik. 590 Mio. $ Umsatz, 39 Mio. $ Verlust im Sparten-Ergebnis." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz kamen 2025 aus den Sparten Turbos und Antrieb zusammen?",
+    "antwort": 80,
+    "einheit": "%",
+    "text": "5.772 plus 5.654 Mio. $ ergeben 11.426 von 14.316 Mio. $ Umsatz, also rund 80 %."
+  },
+  "staerken": [
+    { "icon": "chart", "titel": "Gewinnstarke Kernsparten", "kurz": "Antrieb mit 18,4 % Marge.", "text": "Die Sparte Antrieb & Morse erzielte 2025 eine bereinigte Marge von 18,4 %, Turbos & Thermik 15,2 %." },
+    { "icon": "building", "titel": "Neues Feld Rechenzentren", "kurz": "Turbinen-Generatoren ab 2027.", "text": "BorgWarner will 2027 in Hendersonville (North Carolina) Turbinen-Generatoren für Rechenzentren bauen, zunächst mit 2 Gigawatt Kapazität. Bisher ist das ein Plan." },
+    { "icon": "bank", "titel": "Weniger Schulden", "kurz": "864 Mio. $ Schulden getilgt.", "text": "In den ersten neun Monaten 2026 zahlte BorgWarner 864 Mio. $ Schulden zurück. Das Unternehmen beliefert große Autohersteller in Amerika, Europa und Asien." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Verluste im E-Geschäft", "kurz": "Zwei Sparten weiter im Minus.", "text": "PowerDrive und Batterie schrieben 2025 Verluste und 624 Mio. $ Wertminderungen. Im dritten Quartal 2026 blieben beide leicht im Minus, der Batterie-Umsatz brach ein." },
+    { "icon": "users", "titel": "Wenige große Kunden", "kurz": "Umsatz im 3. Quartal 2026 minus 3 %.", "text": "Ein großer Teil des Umsatzes hängt an wenigen Autoherstellern. Im dritten Quartal 2026 sank der Umsatz auf 3.487 Mio. $, dazu kommt ein freiwilliges Abfindungsprogramm." },
+    { "icon": "car", "titel": "Wandel des Antriebs", "kurz": "Verbrennerteile verlieren langfristig.", "text": "Turbolader und Getriebeteile hängen am Verbrennungsmotor. Wie schnell Elektroautos wachsen, bleibt unsicher." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte hatte 2025 das höchste Sparten-Ergebnis?",
+    "optionen": ["Turbos & Thermik", "Antrieb & Morse", "PowerDrive"],
+    "richtig": 1,
+    "text": "Antrieb & Morse kam auf 1.041 Mio. $, Turbos & Thermik auf 879 Mio. $. PowerDrive machte Verlust."
+  },
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "car",
+        "titel": "Wer zahlt",
+        "text": "Autohersteller: Volkswagen 13 % und Ford 12 % des Umsatzes 2025; die zehn größten 71 %."
+      },
+      {
+        "icon": "gear",
+        "titel": "Wofür",
+        "text": "Turbolader, Getriebe- und Antriebsteile, Elektromotoren, Leistungselektronik, Batteriesysteme."
+      },
+      {
+        "icon": "cal",
+        "titel": "Wie das Geld fließt",
+        "text": "Je gelieferte Teile, jährlich neu verhandelt oder in Lieferverträgen; ohne Mindestabnahme."
+      }
+    ],
+    "beleg": [
+      0
+    ]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Autohersteller bestellen laut Bericht jährlich neu und müssen keine Mindestmenge abnehmen; die zehn größten Abnehmer brachten 2025 71 % des Umsatzes.",
+    "worauf": [
+      {
+        "icon": "car",
+        "titel": "Wenige große Abnehmer",
+        "text": "Volkswagen 13 %, Ford 12 %, zehn größte 71 % des Umsatzes 2025; Abrufe können jedes Jahr sinken."
+      },
+      {
+        "icon": "pct",
+        "titel": "Preisdruck bei Teilen",
+        "text": "Wettbewerb über Technik, Qualität, Preis und Lieferung; Bruttomarge 2023 bis 2025 nur 18,1 bis 18,8 %."
+      },
+      {
+        "icon": "bolt",
+        "titel": "Umstieg auf Elektro",
+        "text": "Neun Monate 2026: PowerDrive plus 13,6 %, Batteriesparte minus 36,5 %."
+      }
+    ],
+    "begruendung": "Der Bericht nennt acht Wettbewerber (u. a. Bosch, Denso, Garrett); die Bruttomarge lag 2023 bis 2025 stets nur bei 18 bis 19 %, ein Schutz vor Preisdruck ist daraus nicht ablesbar.",
+    "beleg": [
+      0,
+      3
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-10-29",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Umsatz 3,49 Mrd. $ nach 3,59 Mrd. $; Prognose für den bereinigten Gewinn je Aktie auf 5,20 bis 5,35 $ angehoben.",
+      "beleg": [
+        2
+      ]
+    },
+    {
+      "datum": "2026-11-10",
+      "art": "chefwechsel",
+      "text": "Rechtschefin Tonit Calaway geht zum 1. März 2027 in den Ruhestand und berät danach bis März 2028.",
+      "beleg": [
+        5
+      ]
+    }
+  ],
+  "belege": [
+    { "titel": "BorgWarner: Jahresbericht 2025 (Form 10-K, Sparteninformationen)", "url": "https://www.sec.gov/Archives/edgar/data/908255/000090825526000011/bwa-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "BorgWarner: Ergebnisse 2025 und Ausblick 2026, Einstieg in den Markt für Rechenzentren (Pressemitteilung)", "url": "https://www.borgwarner.com/newsroom/press-releases/2026/02/11/borgwarner-reports-2025-results-and-provides-2026-guidance--returned-approximately--630-million-to-shareholders-in-2025--strategically-enters-data-center-market-with-turbine-generator-system-award", "abgerufen": "2026-12-06" },
+    { "titel": "BorgWarner: Ergebnisse drittes Quartal 2026 (SEC 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/908255/000090825526000060/a20260930ex991pressrelease.htm", "abgerufen": "2026-12-09" },
+    { "titel": "BorgWarner: Quartalsbericht (Form 10-Q) zum 30. September 2026", "url": "https://www.sec.gov/Archives/edgar/data/908255/000090825526000062/bwa-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "BorgWarner: Form 8-K zu Turbinen-Generatoren (Produktion ab 2027, 2 GW)", "url": "https://www.sec.gov/Archives/edgar/data/908255/000110465926105519/tm2624838d1_8k.htm", "abgerufen": "2026-12-09" },
+    { "titel": "BorgWarner: Form 8-K, Tonit Calaway geht zum 1. März 2027 in den Ruhestand (10.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/908255/000090825526000076/bwa-20261110.htm", "abgerufen": "2026-12-13" }
+  ]
+}

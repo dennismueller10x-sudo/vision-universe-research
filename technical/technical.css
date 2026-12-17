@@ -1333,6 +1333,10 @@ div.tc-signal{grid-template-columns:44px minmax(0,1fr) auto}
 .tk-ak .tk-krow .tc-row-text{flex:1;min-width:0;display:flex;flex-direction:column}
 /* Pillen der anderen Module vor der Fußzeile; Fußzeile mittig wie im Entwurf */
 .tk-ak .vu-sothers{margin-top:26px}
+/* Ladezeit (10.12.2026, Monitor CLS 0,156): Die Pillen „Diese Aktie in anderen Modulen“ haengt der Aktienkopf zuerst ans Ende von <main>;
+   die Einsteigeransicht setzt sie nach dem Laden vor die Fusszeile (others.place). Solange der Chart laedt, stuenden sie sichtbar unter dem
+   Platzhalter und verschwaenden dann (Layout-Verschiebung 0,065). Bis dahin bleiben sie aus dem Layout; danach stehen sie gleich am Ziel. */
+.tk-ak > .tc-studio[aria-busy="true"] ~ .vu-sothers{display:none}
 .tk-ak .tc-foot{text-align:center;margin:28px 0 0;color:var(--tk-mut);font-size:12.5px;line-height:1.45}
 /* Am Schreibtisch eine ruhige Spalte wie im Entwurf (statt des Studio-Rasters mit zwei Spalten). */
 .tc.tk-ak{max-width:760px}
@@ -1420,3 +1424,16 @@ svg .tc-layers{pointer-events:none}
   .tk .tk-rail[aria-label="Heute neu im Chart"] .tk-nc-sp{height:auto;min-height:64px}
   .tk .tk-rail[aria-label="Heute neu im Chart"] .tk-nc-sp svg{width:100%;height:auto}
 }
+
+/* Karte „Ideen-Engine“ auf der Aktienseite (viewChart) */
+.tc-ideen{margin:16px 0;padding:16px;border:1.5px solid color-mix(in srgb,var(--vu-accent,#7c7cff) 60%,transparent);border-radius:18px}
+.tc-ideen[hidden]{display:none}
+.tc-ideen-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.tc-ideen-head b{font-size:16px}
+.tc-ideen-tag{font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:color-mix(in srgb,currentColor 10%,transparent)}
+.tc-ideen-tag.is-idee{background:color-mix(in srgb,#22c55e 18%,transparent);color:#22c55e}
+.tc-ideen-note{margin:6px 0 10px;opacity:.75;font-size:13px}
+.tc-ideen-rows{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0 0 12px;font-size:13.5px}
+.tc-ideen-rows dt{opacity:.7}.tc-ideen-rows dd{margin:0;font-weight:600}
+.tc-ideen-go{display:flex;justify-content:center;width:100%;text-decoration:none}
+.tc-ideen-foot{margin:10px 0 0;font-size:12px;opacity:.6}

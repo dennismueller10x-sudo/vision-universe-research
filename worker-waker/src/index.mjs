@@ -111,6 +111,12 @@ function notiere(ereignis, felder) {
  * Trigger-Sturm mit Wartezimmer. Der Auftrag verlangt Deduplication
  * (§17), und die gehoert an die Stelle, die das Wecken ausloest.
  */
+const GEIST_MS = 6 * 3600 * 1000;
+function geist(lauf) {
+  const t = Date.parse(lauf.created_at || "");
+  return lauf.status === "queued" && Number.isFinite(t) && Date.now() - t > GEIST_MS;
+}
+
 async function laeuftSchon(env, kopf, workflow, zustaende, ohnePullRequest) {
   const wf = workflow || WORKFLOW;
   for (const zustand of (zustaende || ["in_progress"])) {
@@ -124,7 +130,11 @@ async function laeuftSchon(env, kopf, workflow, zustaende, ohnePullRequest) {
     if (!r.ok) return { bekannt: false, grund: "http" + r.status };
     const d = await r.json();
     if (ohnePullRequest && Array.isArray(d.workflow_runs)) {
-      if (d.workflow_runs.some((l) => l && l.event !== "pull_request")) return { bekannt: true, laeuft: true, zustand };
+      /* Geister-Lauf (10.12.2026, Befund Waechter 09.12. 19:15-21:15 UTC): Lauf 47900089937 steht seit 07.12. 19:20 UTC auf queued, bekam
+         nie einen Job und laesst sich nicht abbrechen. Er zaehlte hier als "wartet schon", der Wecker stiess seitdem keine Auslieferung
+         mehr an (04.12.: 46 Anstoesse im Fenster, 08.12.: 1, 09.12.: 3); pages-release lief nur noch mit Im Blick alle 30 min.
+         Ein echter Lauf startet nach Minuten: wer seit mehr als 6 h nur queued ist, haelt keinen Steckplatz (wie scripts/ci/pages-frei.sh). */
+      if (d.workflow_runs.some((l) => l && l.event !== "pull_request" && !geist(l))) return { bekannt: true, laeuft: true, zustand };
       /* Die Liste war voll und enthielt nur PR-Laeufe: es koennte dahinter einer stehen, dann lieber nicht anstossen. */
       if (d.workflow_runs.length >= 50) return { bekannt: true, laeuft: true, zustand };
       continue;

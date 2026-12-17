@@ -576,12 +576,12 @@
     },
     {
       "cik": "0001482541",
-      "name": "CEA Industries Inc.",
-      "sic": "0700",
-      "rawFacts": 12948,
-      "mappedFacts": 4405,
-      "unmappedFacts": 8541,
-      "calendarYears": 18,
+      "name": "BNB Standard Corp",
+      "sic": "6199",
+      "rawFacts": 13366,
+      "mappedFacts": 4550,
+      "unmappedFacts": 8895,
+      "calendarYears": 16,
       "industry": null,
       "industryMetrics": {},
       "fiscalYearEnd": "0430",
@@ -591,29 +591,29 @@
         "BNCWZ"
       ],
       "status": "INGESTED",
-      "annualPeriods": 17,
-      "quarterlyPeriods": 70,
+      "annualPeriods": 16,
+      "quarterlyPeriods": 72,
       "firstPeriodEnd": "2010-08-31",
-      "lastPeriodEnd": "2026-07-31",
+      "lastPeriodEnd": "2026-10-31",
       "historyYears": 15.42,
       "metrics": {
         "capital_expenditures": {
           "annualPeriods": 8,
-          "quarterlyPeriods": 26,
+          "quarterlyPeriods": 27,
           "firstAvailablePeriod": "2015-12-31",
           "lastAvailablePeriod": "2022-12-31",
           "historyYears": 7.0
         },
         "eps_diluted": {
           "annualPeriods": 3,
-          "quarterlyPeriods": 17,
+          "quarterlyPeriods": 18,
           "firstAvailablePeriod": "2022-12-31",
           "lastAvailablePeriod": "2024-12-31",
           "historyYears": 2.0
         },
         "free_cash_flow": {
           "annualPeriods": 8,
-          "quarterlyPeriods": 26,
+          "quarterlyPeriods": 27,
           "firstAvailablePeriod": "2015-12-31",
           "lastAvailablePeriod": "2022-12-31",
           "historyYears": 7.0,
@@ -625,60 +625,60 @@
           ]
         },
         "long_term_debt": {
-          "annualPeriods": 2,
-          "quarterlyPeriods": 5,
+          "annualPeriods": 3,
+          "quarterlyPeriods": 16,
           "firstAvailablePeriod": "2014-12-31",
           "lastAvailablePeriod": "2026-04-30",
           "historyYears": 11.33
         },
         "net_income": {
           "annualPeriods": 15,
-          "quarterlyPeriods": 62,
+          "quarterlyPeriods": 63,
           "firstAvailablePeriod": "2010-11-30",
           "lastAvailablePeriod": "2024-12-31",
           "historyYears": 14.08
         },
         "operating_cash_flow": {
           "annualPeriods": 15,
-          "quarterlyPeriods": 59,
+          "quarterlyPeriods": 60,
           "firstAvailablePeriod": "2010-11-30",
           "lastAvailablePeriod": "2024-12-31",
           "historyYears": 14.08
         },
         "revenue": {
           "annualPeriods": 14,
-          "quarterlyPeriods": 58,
+          "quarterlyPeriods": 59,
           "firstAvailablePeriod": "2011-11-30",
           "lastAvailablePeriod": "2024-12-31",
           "historyYears": 13.08
         },
         "short_term_debt": {
-          "annualPeriods": 2,
-          "quarterlyPeriods": 6,
+          "annualPeriods": 4,
+          "quarterlyPeriods": 15,
           "firstAvailablePeriod": "2014-12-31",
-          "lastAvailablePeriod": "2015-12-31",
-          "historyYears": 1.0
+          "lastAvailablePeriod": "2026-04-30",
+          "historyYears": 11.33
         },
         "stockholders_equity": {
           "annualPeriods": 16,
-          "quarterlyPeriods": 58,
+          "quarterlyPeriods": 59,
           "firstAvailablePeriod": "2010-11-30",
           "lastAvailablePeriod": "2026-04-30",
           "historyYears": 15.42
         },
         "total_assets": {
-          "annualPeriods": 17,
+          "annualPeriods": 16,
           "quarterlyPeriods": 60,
           "firstAvailablePeriod": "2010-11-30",
           "lastAvailablePeriod": "2026-04-30",
           "historyYears": 15.42
         },
         "total_debt": {
-          "annualPeriods": 1,
-          "quarterlyPeriods": 2,
+          "annualPeriods": 3,
+          "quarterlyPeriods": 9,
           "firstAvailablePeriod": "2014-12-31",
-          "lastAvailablePeriod": "2014-12-31",
-          "historyYears": 0.0,
+          "lastAvailablePeriod": "2026-04-30",
+          "historyYears": 11.33,
           "derivedFrom": [
             [
               "total_debt"
@@ -691,51 +691,52 @@
         }
       },
       "quality": {
-        "HIGH": 422,
-        "MEDIUM": 21
+        "HIGH": 441,
+        "MEDIUM": 30
       },
       "pit": {
         "state": "PIT_READY",
-        "datableValues": 443,
-        "resolvedValues": 443
+        "datableValues": 471,
+        "resolvedValues": 471
       },
       "qualitySummary": {
-        "rules_version": "1.0.0",
-        "total": 9070,
+        "rules_version": "1.1.0",
+        "total": 9486,
         "by_severity": {
-          "INFO": 8541,
+          "INFO": 8895,
           "ERROR": 2,
-          "WARNING": 527
+          "WARNING": 589
         },
         "by_code": {
-          "CONCEPT_DISAGREEMENT": 156,
+          "CONCEPT_DISAGREEMENT": 174,
           "FISCAL_PERIOD_CONFLICT": 3,
           "FUTURE_DATA_LEAK": 2,
           "NEGATIVE_WHERE_IMPOSSIBLE": 2,
           "PERIOD_MISMATCH": 1,
-          "RESTATEMENT_CONFLICT": 125,
-          "UNEXPECTED_DURATION": 240,
-          "UNKNOWN_CONCEPT": 8541
+          "RESTATEMENT_CONFLICT": 138,
+          "UNEXPECTED_DURATION": 271,
+          "UNKNOWN_CONCEPT": 8895
         }
       },
       "latestFiling": {
-        "accession": "0001482541-26-000051",
-        "filing_date": "2026-09-11",
+        "accession": "0001482541-26-000094",
+        "filing_date": "2026-12-15",
         "form": "10-Q",
-        "periodic_filings": 73
+        "periodic_filings": 74,
+        "acceptance_datetime": "2026-12-15T21:06:00.000Z"
       },
       "versions": {
         "normalization_schema": "1.0.0",
-        "normalization_logic": "1.9.0",
-        "formula": "1.2.0",
+        "normalization_logic": "1.20.0",
+        "formula": "1.6.0",
         "provider_adapter": "sec-edgar-1.0.0",
-        "quality_rules": "1.0.0",
+        "quality_rules": "1.1.0",
         "metric_registry": {
           "schema_version": 1,
-          "mapping_version": "1.5.0"
+          "mapping_version": "1.12.0"
         }
       },
-      "sourceDigest": "57aae5552ae981ca2cb109bc97ed4b33064594f2e3f738adab5fcca41a6c6006",
+      "sourceDigest": "4dd8d84e3345316b677d10f97b18bd63030ef92959e4e0da5eb783b73d27cb23",
       "issuerId": "iss_cik_0001482541"
     },
     {

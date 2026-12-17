@@ -1465,6 +1465,15 @@ def cmd_concept_census(args):
     provider = SECProvider()
     by_cik, _ = load_product_universe_ciks(Path(args.names))
     wanted = set(by_cik)
+    # --sic 6020-6036: nur Emittenten dieser SIC-Spannen, SIC aus den
+    # Emittenten-Shards wie im Consumer. Daraus wird eine Branchenschicht
+    # belegt (test_industry_layer): das Vokabular der Banken, gemessen am
+    # Produktuniversum, nicht nur seine 80 haeufigsten Konzepte.
+    sic_spannen = _sic_spannen(getattr(args, "sic", None))
+    if sic_spannen:
+        from quant.sec.consumer import load_issuer_sics
+        sics = load_issuer_sics(args.issuers)
+        wanted = {cik for cik in wanted if _sic_passt(sics.get(cik), sic_spannen)}
     if args.limit:
         wanted = set(sorted(wanted)[:args.limit])
 
@@ -1526,6 +1535,7 @@ def cmd_concept_census(args):
         },
         "metrics": metrics,
         "pattern": args.pattern,
+        "sic": getattr(args, "sic", None),
         "issuers": issuers_seen,
         "mapped": [{"concept": key, "servesMetrics": mapped[key], "issuers": issuers_with_mapped.get(key, 0)}
                    for key in sorted(mapped, key=lambda k: -issuers_with_mapped.get(k, 0))],
@@ -2007,6 +2017,9 @@ def build_parser():
     census.add_argument("--archive", help="local companyfacts.zip instead of fetching")
     census.add_argument("--limit", type=int)
     census.add_argument("--top", type=int, default=30)
+    census.add_argument("--sic", help="nur Emittenten dieser SIC-Spannen, z. B. 6020-6036")
+    census.add_argument("--issuers", default=str(DATA_DIR.parent / "fundamentals" / "issuers"),
+                        help="Emittenten-Shards mit dem SIC-Code je CIK (fuer --sic)")
     census.add_argument("--out", default=str(DATA_DIR / "concept-census.json"))
     census.set_defaults(func=cmd_concept_census)
 

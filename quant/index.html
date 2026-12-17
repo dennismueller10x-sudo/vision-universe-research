@@ -12,12 +12,20 @@
      geladen und nicht erst nach seiner Ausfuehrung; quant/ui/shell.js#loadJSON uebernimmt diesen Abruf (gleiche Anfrage,
      gleiche Wiederholungen bei einem Fehler). -->
 <script>(function(){try{
+ /* Ladezeit 06.12.2026: Alte Links #/aktie/<T>/chartbild und /technik gehen sofort nach /elliott/#/<T> (gleiche Regel wie quant/app/app.js#canonicalElliott, Test quant/tests/early-elliott-redirect.test.mjs).
+    Vorher lud /quant/ erst Stile, Buendel und Daten (~14 Anfragen), bevor das Buendel dieselbe Weiterleitung machte (Produktionscheck 76 Anfragen, Budget 75). */
+ var rm=/^#\/aktie\/([^\/?]+)\/(chartbild|technik)(?:[\/?]|$)/.exec(location.hash);
+ if(rm){var rt;try{rt=decodeURIComponent(rm[1]).toUpperCase()}catch(e){rt=""}
+  if(/^[A-Z0-9.-]{1,12}$/.test(rt)){var qi=location.hash.indexOf("?"),rq=new URLSearchParams(qi>=0?location.hash.slice(qi+1):"");if(rq.get("elliott")==="1")rq.set("ansicht","profi");rq.delete("elliott");var rs=rq.toString();location.replace("/elliott/#/"+encodeURIComponent(rt)+(rs?"?"+rs:""));return}}
  function early(p,priority){var map=window.__vuEarly=window.__vuEarly||{};if(map[p])return;var f=fetch(p,{cache:"no-cache",priority:priority||"low"});f.catch(function(){});map[p]=f;setTimeout(function(){if(map[p]===f)delete map[p]},30000)}
  early("/quant/methodology/product-language-v1.json");
  if((!location.hash||/^#\/?$/.test(location.hash))&&!/[?&]view=/.test(location.search)){early("/quant/data/product/market-regime-v1.json");
   /* Startseite: die Daten der Bloecke parallel zu den Skripten holen statt erst nach deren Start (zweite Welle). */
   ["/quant/data/product/radar-home-v1.json.gz","/quant/data/product/strategy-index-v1.json.gz","/quant/data/product/setup-observations-v1/screen-index.json.gz",
-   "/quant/data/product/factor-evidence-v1/screening.json.gz","/quant/data/product/universe-names-v1.json.gz","/quant/methodology/strategy-profiles-v1.json"].forEach(function(p){early(p)});}
+   "/quant/methodology/strategy-profiles-v1.json"].forEach(function(p){early(p)});
+  /* Ladezeit 11.12.2026: Faktor-Screening (92 KB) und Namensliste (68 KB) braucht erst das Buendel; im ersten Fenster teilten sie sich die Leitung mit den
+     Stilen, auf die das Lage-Kachel-LCP wartet (Monitor 4x 2440-2520 ms bei Schwelle 2500). Sie starten im Skript nach dem letzten Stylesheet, also wenn die Stile da sind. */
+  window.__vuEarlyFn=early;window.__vuEarlyAfterCss=["/quant/data/product/factor-evidence-v1/screening.json.gz","/quant/data/product/universe-names-v1.json.gz"];}
  if(/^#\/aktie\/[A-Z0-9.-]{1,12}(?:$|\?)/i.test(location.hash))[
   "/quant/config/development-preview.json","/quant/config/feature-gates.json",
   "/quant/data/sec/quant-factor-inputs.json","/quant/config/market-calendar.json"
@@ -35,9 +43,9 @@
 <link rel="stylesheet" href="/assets/site-navigation.css">
 <link rel="stylesheet" href="/quant/ui/technical-chart.css">
 <link rel="stylesheet" href="/quant/app/app.css">
-<link rel="stylesheet" href="/company-intelligence/ui/stock-section.css">
 <link rel="stylesheet" href="/assets/stock-navigator.css">
 <link rel="stylesheet" href="/assets/vu-ui.css">
+<script>(function(){var f=window.__vuEarlyFn,l=window.__vuEarlyAfterCss;if(f&&l)l.forEach(function(p){f(p)})})();</script>
 </head>
 <body class="dx qd qx">
 <a class="qx-skip" href="#qx-main">Zum Inhalt</a>
@@ -119,11 +127,12 @@
 <script src="/konto/saved-searches.js"></script>
 <script src="/quant/engines/regime-tile.js"></script>
 <script src="/quant/app/pages.js"></script>
-<script src="/company-intelligence/api/contract.js"></script>
-<script src="/company-intelligence/config/rollout.js"></script>
-<script src="/company-intelligence/ui/stock-section.js"></script>
 <script src="/core/stock-context.js"></script>
 <script src="/assets/stock-navigator.js"></script>
+<script src="/core/session-quote.js"></script>
+<!-- 1T „Variante G“ (Owner 12.12.2026): Regel und Zeichnung des 1-Tages-Charts, Box Vor-/Nachbörse im Kopf. -->
+<script src="/core/day-view.js"></script>
+<script src="/assets/vu-day-chart.js"></script>
 <script src="/quant/app/stock-boot.js"></script>
 <script src="/konto/config.js"></script>
 <script src="/assets/watchlist-button.js"></script>

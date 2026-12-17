@@ -1,0 +1,122 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "SDRL",
+  "stand": "2026-12-13",
+  "datenstand": "2026-09-30",
+  "hook": "Sie fördert kein Öl – sie *vermietet* die Bohrinsel dafür.",
+  "satz": "Seadrill betreibt Bohrschiffe und Bohrinseln für die Tiefsee und vermietet sie samt Mannschaft an Öl- und Gaskonzerne.",
+  "karte": "Tiefsee-Bohrdienstleister",
+  "bausteine": [
+    { "icon": "drop", "name": "Bohrschiffe" },
+    { "icon": "users", "name": "Mannschaft" },
+    { "icon": "cal", "name": "Langverträge" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Bohraufträge", "icon": "drop", "anteil": 76, "text": "Tagessätze von Öl- und Gaskonzernen für eigene Bohrinseln. 1.089 Mio. $." },
+      { "name": "Management für Dritte", "icon": "gear", "anteil": 18, "text": "Seadrill betreibt fremde Bohrschiffe, etwa für das Gemeinschaftsunternehmen Sonadrill. 254 Mio. $." },
+      { "name": "Erstattungen", "icon": "loop", "anteil": 4, "text": "Kunden zahlen bestimmte Kosten zurück, die Seadrill vorstreckt. 58 Mio. $." },
+      { "name": "Vermietung und Sonstiges", "icon": "dots", "anteil": 3, "text": "Vermietung von Bohrinseln ohne eigenen Betrieb und Sonstiges. 36 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der möglichen Zeit verdienten die Bohrinseln im dritten Quartal 2026 Geld?",
+    "antwort": 95,
+    "einheit": "%",
+    "text": "Die wirtschaftliche Auslastung lag im dritten Quartal 2026 bei 94,5 %, im zweiten Quartal bei 95,5 %."
+  },
+  "staerken": [
+    { "icon": "cal", "titel": "Auftragsbestand", "kurz": "Rund 3,3 Mrd. $ fest vereinbart.", "text": "Anfang November 2026 lagen Verträge über rund 3,3 Mrd. $ vor. Laut Chef Samir Ali (seit März 2026) sind über 85 % der Bohrschiff-Tage 2027 vergeben." },
+    { "icon": "bank", "titel": "Schulden umgebaut", "kurz": "Neue Anleihe bis 2034.", "text": "Im Juni 2026 löste Seadrill Anleihen mit 8,375 % Zins (fällig 2030) durch neue über 700 Mio. $ mit 6,75 % Zins bis 2034 ab und erhöhte die Kreditlinie auf 300 Mio. $." },
+    { "icon": "drop", "titel": "Spezialisiert auf Tiefsee", "kurz": "Anspruchsvolle Bohrungen.", "text": "Seadrill konzentriert sich auf Bohrungen in tiefem Wasser. Dafür braucht es teure Spezialschiffe und erfahrene Mannschaften." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Verluste", "kurz": "Auch 2026 bisher im Minus.", "text": "2025 blieb bei 1.437 Mio. $ Umsatz ein Nettoverlust von 77 Mio. $. In den ersten neun Monaten 2026 lag der Verlust bei 8 Mio. $, im dritten Quartal bei 30 Mio. $." },
+    { "icon": "drop", "titel": "Abhängig vom Ölmarkt", "kurz": "Kunden sparen bei tiefem Ölpreis.", "text": "Wenn Öl- und Gaskonzerne weniger bohren, stehen Bohrinseln ohne Vertrag still und verdienen nichts, kosten aber weiter Geld." },
+    { "icon": "scale", "titel": "Rechtsstreitigkeiten", "kurz": "Urteil zur Bohrinsel West Hercules.", "text": "Im Oktober 2026 verurteilte ein norwegisches Berufungsgericht Seadrill im Streit um die Rückgabe der Bohrinsel West Hercules zu rund 35 Mio. $ plus Zinsen und rund 20 Mio. $ Kosten." }
+  ],
+  "quiz": {
+    "frage": "Wer bezahlt Seadrill?",
+    "optionen": ["Autofahrer", "Öl- und Gaskonzerne", "Reedereien"],
+    "richtig": 1,
+    "text": "Öl- und Gaskonzerne mieten die Bohrinseln samt Mannschaft und zahlen dafür Tagessätze."
+  },
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "drop",
+        "titel": "Wer zahlt",
+        "text": "Ölkonzerne und das Gemeinschaftsunternehmen Sonadrill: Petrobras 36 %, Sonadrill 22 % (2025)."
+      },
+      {
+        "icon": "users",
+        "titel": "Wofür",
+        "text": "Bohrschiffe und Bohrinseln samt Mannschaft; 15 eigene Einheiten Ende 2025."
+      },
+      {
+        "icon": "cal",
+        "titel": "Wie das Geld fließt",
+        "text": "Tagessatz je Einheit, für eine Laufzeit oder je Bohrloch; Quartal 3/2026 im Schnitt 376.000 $."
+      }
+    ],
+    "beleg": [
+      6,
+      2
+    ]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Den Zuschlag bekommt laut Bericht, wer bei Preis, Verfügbarkeit und Ausstattung passt. 2025 blieb bei 1.437 Mio. $ Umsatz ein Verlust von 77 Mio. $.",
+    "worauf": [
+      {
+        "icon": "cal",
+        "titel": "Auftragsbestand",
+        "text": "Am 3. November 2026 lagen rund 3,3 Mrd. $ Aufträge vor, die Auslastung betrug 94,5 %."
+      },
+      {
+        "icon": "users",
+        "titel": "Wenige große Kunden",
+        "text": "2025 brachten Petrobras 36 % und Sonadrill 22 % des Umsatzes."
+      },
+      {
+        "icon": "gear",
+        "titel": "Zahl der Einheiten im Einsatz",
+        "text": "Ende 2025 waren von 15 Einheiten 10 im Einsatz und 3 stillgelegt."
+      }
+    ],
+    "begruendung": "Der Bericht nennt keine Wettbewerber und keine Marktanteile; Preis, Verfügbarkeit und Ausstattung entscheiden. Die Zahlen zeigen keine dauerhafte hohe Marge.",
+    "beleg": [
+      6,
+      2
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-11-03",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Umsatz 428 Mio. $, Verlust 30 Mio. $, Aufträge über rund 3,3 Mrd. $ am 3. November.",
+      "beleg": [
+        2
+      ]
+    },
+    {
+      "datum": "2026-06-30",
+      "art": "sonstiges",
+      "text": "Seadrill platziert neue Anleihen 2034 mit 6,75 % Zins und löst Anleihen 2030 mit 8,375 % ab.",
+      "beleg": [
+        4
+      ]
+    }
+  ],
+  "belege": [
+    { "titel": "Seadrill: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://ir.seadrill.com/news/news-details/2026/Seadrill-Announces-Fourth-Quarter-and-Full-Year-2025-Results/default.aspx", "abgerufen": "2026-12-06" },
+    { "titel": "Business Wire: Seadrill Announces Fourth Quarter and Full Year 2025 Results", "url": "https://www.businesswire.com/news/home/20260225741746/en/Seadrill-Announces-Fourth-Quarter-and-Full-Year-2025-Results", "abgerufen": "2026-12-06" },
+    { "titel": "Seadrill: Ergebnisse drittes Quartal 2026 (Form 8-K, Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1737706/000173770626000029/seadrillpressreleaseq32026.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Seadrill: Quartalsbericht zum 30.09.2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/1737706/000173770626000033/sdrl-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Seadrill: Neue Anleihe 2034 und Ablösung der Anleihe 2030 (Form 8-K, 30.06.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1737706/000119312526290671/d106615d8k.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Seadrill: Samir Ali wird Vorstandschef (Form 8-K, 12.03.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1737706/000119312526113974/d28707d8k.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Seadrill: Jahresbericht Form 10-K für 2025 (Item 1: Wettbewerb, Kunden, Verträge)", "url": "https://www.sec.gov/Archives/edgar/data/1737706/000173770626000010/sdrl-20251231.htm", "abgerufen": "2026-12-13" }
+  ]
+}

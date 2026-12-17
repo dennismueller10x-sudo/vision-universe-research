@@ -1,0 +1,53 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "SPCX",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
+  "hook": "Die Raketenfirma verdient ihr Geld mit *Internet*.",
+  "satz": "SpaceX baut wiederverwendbare Raketen, betreibt das Satelliten-Internet Starlink und führt seit 2026 das KI-Geschäft von xAI und den Code-Assistenten Cursor.",
+  "karte": "Raketen, Starlink und KI",
+  "bausteine": [
+    { "icon": "rocket", "name": "Raketen" },
+    { "icon": "antenna", "name": "Starlink" },
+    { "icon": "brain", "name": "KI" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mrd. $",
+    "items": [
+      { "name": "Starlink (Netz)", "icon": "antenna", "umsatz": 11.4, "gewinn": 4.4, "text": "Internet per Satellit für Haushalte, Schiffe, Flugzeuge und Behörden. 11,4 Mrd. $ Umsatz, 4,4 Mrd. $ operativer Gewinn." },
+      { "name": "Raumfahrt", "icon": "rocket", "umsatz": 4.1, "gewinn": -0.7, "text": "Raketenstarts für Kunden und die Entwicklung von Starship. 4,1 Mrd. $ Umsatz, rund 0,7 Mrd. $ operativer Verlust." },
+      { "name": "KI", "icon": "brain", "umsatz": 3.2, "gewinn": -6.4, "text": "Das KI-Geschäft von xAI, rückwirkend eingerechnet. 3,2 Mrd. $ Umsatz, 6,4 Mrd. $ operativer Verlust." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel vom Umsatz 2025 kam aus dem Satelliten-Internet Starlink?",
+    "antwort": 61,
+    "einheit": "%",
+    "text": "11,4 von 18,7 Mrd. $ Umsatz kamen 2025 aus der Sparte rund um Starlink."
+  },
+  "staerken": [
+    { "icon": "loop", "titel": "Wiederverwendbare Raketen", "kurz": "Die Rakete landet und fliegt erneut.", "text": "Weil die Raketenstufen zurückkehren und wieder starten, kann SpaceX sehr häufig fliegen und eigene Satelliten günstig ins All bringen." },
+    { "icon": "antenna", "titel": "Starlink trägt den Konzern", "kurz": "Q3 2026: 2,4 Mrd. $ Gewinn.", "text": "Die Sparte rund um Starlink erzielte 2025 rund 4,4 Mrd. $ operativen Gewinn, im dritten Quartal 2026 bei 5,2 Mrd. $ Umsatz 2,4 Mrd. $. Starlink hat 13,6 Mio. Privatkunden." },
+    { "icon": "up", "titel": "Wachsender Umsatz", "kurz": "Q3 2026: 14,6 Mrd. $ Umsatz.", "text": "Im dritten Quartal 2026 lag der Konzernumsatz bei 14,6 Mrd. $ nach 5,6 Mrd. $ im Vorjahresquartal. 2025 waren es 18,7 Mrd. $ nach 14,1 Mrd. $ im Jahr davor." }
+  ],
+  "risiken": [
+    { "icon": "bank", "titel": "Hohe Schulden", "kurz": "37,9 Mrd. $ Schulden Ende Sept. 2026.", "text": "Die Schulden stiegen von 21,7 Mrd. $ Ende 2025 auf 37,9 Mrd. $. Am 1. Dezember 2026 kam ein Leasingvertrag über GPU-Technik für bis zu 51,3 Mrd. $ dazu." },
+    { "icon": "brain", "titel": "Teures KI-Geschäft", "kurz": "16,4 Mrd. $ Investitionen im Quartal.", "text": "Die KI-Sparte verlor 2025 operativ 6,4 Mrd. $ bei 3,2 Mrd. $ Umsatz. Im dritten Quartal 2026 investierte sie 16,4 Mrd. $; der Konzern zusammen 19,6 Mrd. $." },
+    { "icon": "rocket", "titel": "Starship kostet", "kurz": "Entwicklung drückt die Raumfahrt.", "text": "Die Kosten für die neue Großrakete Starship ließen die Raumfahrtsparte 2025 ins Minus rutschen. Fehlstarts können Zeitpläne verschieben." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte von SpaceX schrieb 2025 operativ Gewinn?",
+    "optionen": ["Raumfahrt", "KI", "Starlink"],
+    "richtig": 2,
+    "text": "Nur die Sparte rund um Starlink verdiente Geld: 4,4 Mrd. $. Raumfahrt und KI lagen im Minus."
+  },
+  "belege": [
+    { "titel": "SpaceX: Ergebnisse drittes Quartal 2026 (Anlage 99.1 zum 8-K vom 20.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066482/spaceexplorationtechnologi.htm", "abgerufen": "2026-12-09" },
+    { "titel": "SpaceX: 8-K zum Leasingvertrag mit Apollo-Gesellschaft (01.12.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026077444/spcx-20261201.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Fortune: SpaceX finally files IPO prospectus, reveals revenue is up but losses are too (20.05.2026)", "url": "https://fortune.com/2026/05/20/spacex-finally-files-ipo-prospectus-reveals-revenue-is-up-but-losses-are-too/", "abgerufen": "2026-12-06" },
+    { "titel": "Yahoo Finance: SpaceX files IPO prospectus, offering a peek into its finances", "url": "https://finance.yahoo.com/markets/article/spacex-files-ipo-prospectus-offering-a-peek-into-its-finances-205406189.html", "abgerufen": "2026-12-06" },
+    { "titel": "Morningstar: 6 Charts on SpaceX's Pre-IPO Financials", "url": "https://www.morningstar.com/stocks/6-charts-spacexs-s-1-financials", "abgerufen": "2026-12-06" },
+    { "titel": "Tomasz Tunguz: Analyse des SpaceX-Börsenprospekts (Sparten 2025)", "url": "https://www.tomtunguz.com/spacex-s1-analysis/index.md", "abgerufen": "2026-12-06" }
+  ]
+}

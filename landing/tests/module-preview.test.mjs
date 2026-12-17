@@ -7,7 +7,7 @@ import {build,root,SITE_PAGES} from '../scripts/build.mjs';
 
 // Story-Website (Owner 17.11.2026). Bis dahin zeigte www eine zeitlose Vorschau ohne Finanzdaten; jetzt zeigt die
 // Seite Beispiele aus der App. Jede Zahl trägt dann ihren Datenstand, nichts lädt von fremden Adressen.
-const PRODUCTS=['discover','fundamental','technical','supertrader','vorsorge','screener','atlas','quant','hedgefonds','elliott','portfolios'];
+const PRODUCTS=['discover','fundamental','technical','supertrader','vorsorge','screener','atlas','quant','hedgefonds','elliott','portfolios','reports','reels'];
 
 test('Story-Website: alle Produkte, Originalsymbole, Datenstand, keine fremden Quellen oder Inline-Skripte',async()=>{
   const icons=JSON.parse(await readFile(resolve(root,'reference/product-icons-source.json'),'utf8'));
@@ -35,6 +35,10 @@ test('Story-Website: alle Produkte, Originalsymbole, Datenstand, keine fremden Q
     for(const m of html.matchAll(/(?:src|href|data-img|data-vid)="(\.{1,2}\/[^"?#]*\.(?:css|js|png|jpg|svg|mp4|woff2))(?:\?v=[0-9a-f]{16})?"/g))
       await readFile(resolve(output,path,'..',m[1]));
   }
+
+  // Direktlink-Seiten (Partner, Instagram) laden die research-Navigation ebenfalls nicht (404 auf www).
+  for(const path of ['partner/index.html','instagram/index.html','instagram/robotaxi/index.html','instagram/energie/index.html','instagram/zonen/index.html','instagram/robotaxi-nebenwerte/index.html','instagram/ki-unterstuetzung/index.html'])
+    assert.doesNotMatch(await readFile(resolve(output,path),'utf8'),/site-navigation|<vu-navigation>/,`${path}: keine research-Navigation (404 auf www)`);
 });
 
 // Landingpage /start/ (Owner 17.11.2026): kurz, ein Ziel. Das Formular ist Zeichen für Zeichen das der Startseite

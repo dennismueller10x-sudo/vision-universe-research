@@ -1,0 +1,73 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "CRC",
+  "stand": "2026-12-13",
+  "datenstand": "2026-09-30",
+  "hook": "Ein Ölförderer, der CO₂ wieder *unter die Erde* pumpt.",
+  "satz": "Fördert Öl und Gas in Kalifornien, verkauft Strom und speichert mit Carbon TerraVault seit Mai 2026 CO₂ im Boden.",
+  "karte": "Kalifornisches Öl plus CO₂-Speicher",
+  "bausteine": [
+    { "icon": "drop", "name": "Öl und Gas" },
+    { "icon": "bolt", "name": "Strom" },
+    { "icon": "leaf", "name": "CO₂-Speicher" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Öl, Gas und NGL", "icon": "drop", "anteil": 79, "text": "Verkauf der eigenen Förderung: 2.910 Mio. $. Rund 79 % der Förderung ist Öl." },
+      { "name": "Preissicherungen", "icon": "shield", "anteil": 7, "text": "Gewinn aus Geschäften zur Absicherung gegen Ölpreisschwankungen: 266 Mio. $." },
+      { "name": "Handel mit Rohstoffen", "icon": "truck", "anteil": 6, "text": "Weiterverkauf zugekaufter Rohstoffe: 238 Mio. $." },
+      { "name": "Strom", "icon": "bolt", "anteil": 6, "text": "Stromverkauf aus eigener Erzeugung: 233 Mio. $, davon blieben nach Kosten 195 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 1, "text": "Übrige Erlöse: 22 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Förderung von 2025 war Öl (Rest: Gas und Flüssiggas)?",
+    "antwort": 79,
+    "einheit": "%",
+    "text": "Von 138.000 Barrel Öläquivalent pro Tag waren 109.000 Barrel Öl, also rund 79 %."
+  },
+  "staerken": [
+    { "icon": "up", "titel": "Mehr Förderung", "kurz": "Plus 25 % gegenüber 2024.", "text": "Die Förderung stieg 2025 auf rund 138.000 Barrel Öläquivalent pro Tag, auch durch die Übernahme von Berry im Dezember 2025. Im dritten Quartal 2026 waren es 152.000 Barrel." },
+    { "icon": "wallet", "titel": "Viel freier Cashflow", "kurz": "543 Mio. $ im Jahr 2025.", "text": "Der höchste freie Cashflow seit 2021. 513 Mio. $ gingen über Rückkäufe und Dividenden an die Aktionäre." },
+    { "icon": "leaf", "titel": "CO₂-Speicher als zweites Bein", "kurz": "Erste Einpressung im Mai 2026.", "text": "Am Gaswerk Elk Hills läuft seit Mai 2026 Kaliforniens erstes Projekt zur CO₂-Speicherung. Im September 2026 kaufte CRC dazu den CO₂-Transporteur Crimson Midstream für 70 Mio. $." }
+  ],
+  "risiken": [
+    { "icon": "chart", "titel": "Ölpreis und Absicherung", "kurz": "Der Erlös hängt am Weltmarkt.", "text": "Fällt der Ölpreis, sinken Erlös und Cashflow. Steigt er, kosten die Preissicherungen: In den neun Monaten bis 30.09.2026 brachten sie 1.318 Mio. $ Verlust, netto 512 Mio. $ Verlust." },
+    { "icon": "scale", "titel": "Strenge Regeln in Kalifornien", "kurz": "Genehmigungen sind nötig.", "text": "Bohrungen und CO₂-Speicher brauchen Genehmigungen der Behörden. Verzögerungen bremsen Förderung und neue Projekte." },
+    { "icon": "flask", "titel": "Neues Geschäft kostet erst", "kurz": "86 Mio. $ Verlust mit CO₂-Speicher.", "text": "Die Sparte Carbon Management schrieb 2025 einen Verlust von 86 Mio. $, auch im dritten Quartal 2026 lag ihr bereinigtes EBITDAX bei minus 8 Mio. $. Ob sie sich trägt, ist noch offen." }
+  ],
+  "quiz": {
+    "frage": "Was verkauft CRC neben Öl und Gas noch?",
+    "optionen": ["Benzin an Tankstellen", "Strom", "Solarmodule"],
+    "richtig": 1,
+    "text": "Strom brachte 2025 233 Mio. $ Umsatz, nach Erzeugungskosten blieben 195 Mio. $."
+  },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "factory", "titel": "Wer zahlt", "text": "Fast das ganze Rohöl geht an Raffinerien in Kalifornien; dazu Gas- und Stromkunden." },
+      { "icon": "drop", "titel": "Wofür", "text": "Rohöl, Erdgas und Flüssiggas aus eigenen Feldern, Strom aus Elk Hills, CO₂-Speicherung." },
+      { "icon": "chart", "titel": "Wie das Geld fließt", "text": "Je Barrel zum Marktpreis (2025 im Schnitt 67,51 $ je Barrel Öl); Preissicherungen glätten ihn." }
+    ],
+    "beleg": [4, 0]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["lizenz"],
+    "satz": "Für CO₂-Speicher hat CRC Kaliforniens erste Class-VI-Genehmigungen (EPA, Dez. 2024); Öl folgt dem Preis: operative Marge 29 % (2023), 16 % (2025).",
+    "begruendung": "Der Vorsprung gilt nur für CO₂-Speicher in Kalifornien. Im Ölgeschäft ist CRC Preisnehmer; der Bericht nennt unabhängige Förderer und einen internationalen Ölkonzern.",
+    "beleg": [4, 0]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-02", "art": "ergebnis", "text": "Drittes Quartal 2026: 152.000 Barrel pro Tag, bereinigtes EBITDAX 341 Mio. $, Nettoverlust 315 Mio. $ durch Bewertung der Absicherungen.", "beleg": [2] },
+    { "datum": "2026-06-26", "art": "sonstiges", "text": "Neue Anleihe über 550 Mio. $ (7,25 %, fällig 2035) ersetzt Anleihen mit 8,25 % Zins, fällig 2029.", "beleg": [5] }
+  ],
+  "belege": [
+    { "titel": "California Resources: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, SEC 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1609253/000160925326000049/a2025q4erex991.htm", "abgerufen": "2026-12-06" },
+    { "titel": "California Resources Corporation Reports Fourth Quarter and Full-Year 2025 Results (Barchart)", "url": "https://www.barchart.com/story/news/507948/california-resources-corporation-reports-fourth-quarter-and-full-year-2025-financial-and-operating-results-announces-2026-guidance", "abgerufen": "2026-12-06" },
+    { "titel": "California Resources: Ergebnisse drittes Quartal 2026 (Pressemitteilung, SEC 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1609253/000160925326000143/a2026q3erex991.htm", "abgerufen": "2026-12-09" },
+    { "titel": "California Resources: Quartalsbericht 10-Q zum 30.09.2026", "url": "https://www.sec.gov/Archives/edgar/data/1609253/000160925326000147/crc-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "California Resources: Jahresbericht 2025 (Form 10-K, Item 1, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1609253/000160925326000051/crc-20251231.htm", "abgerufen": "2026-12-13" },
+    { "titel": "California Resources: Anleihe 7,25 % fällig 2035 (Form 8-K, 26.06.2026, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1609253/000160925326000120/crc-20260626.htm", "abgerufen": "2026-12-13" }
+  ]
+}

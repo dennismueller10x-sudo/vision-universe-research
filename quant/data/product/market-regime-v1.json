@@ -14,58 +14,58 @@
    "id": "above200",
    "label": "Anteil über der 200-Tage-Linie",
    "why": "Die breiteste und langsamste der sechs. Sie sagt, wie viele Titel überhaupt in einem langfristig aufwärts gerichteten Kursbild stehen.",
-   "share": 0.33070866141732286,
-   "hits": 1764,
-   "observed": 5334,
+   "share": 0.25272453964674935,
+   "hits": 1345,
+   "observed": 5322,
    "coverage": 1
   },
   {
    "id": "above50",
    "label": "Anteil über der 50-Tage-Linie",
    "why": "Dieselbe Frage auf kürzerer Sicht. Weicht sie stark von above200 ab, ist die Lage im Umbruch - was hier beschrieben, aber nicht bewertet wird.",
-   "share": 0.3755155605549306,
-   "hits": 2003,
-   "observed": 5334,
+   "share": 0.23393461104847801,
+   "hits": 1245,
+   "observed": 5322,
    "coverage": 1
   },
   {
    "id": "trendBullish",
    "label": "Anteil mit aufwärts gerichtetem Trend",
    "why": "Die Trendklassifikation der bestehenden technischen Engine, nicht neu gerechnet.",
-   "share": 0.1677915260592426,
-   "hits": 895,
-   "observed": 5334,
+   "share": 0.13115370161593387,
+   "hits": 698,
+   "observed": 5322,
    "coverage": 1
   },
   {
    "id": "trendBearish",
    "label": "Anteil mit abwärts gerichtetem Trend",
    "why": "Die Gegenseite, immer mitveröffentlicht.",
-   "share": 0.562992125984252,
-   "hits": 3003,
-   "observed": 5334,
+   "share": 0.6157459601653513,
+   "hits": 3277,
+   "observed": 5322,
    "coverage": 1
   },
   {
    "id": "near52wHigh",
    "label": "Anteil höchstens 10 % unter dem 52-Wochen-Hoch",
    "why": "Misst, ob die Stärke von vielen Titeln getragen wird oder von wenigen.",
-   "share": 0.17885264341957255,
-   "hits": 954,
-   "observed": 5334,
+   "share": 0.11029688087185269,
+   "hits": 587,
+   "observed": 5322,
    "coverage": 1
   },
   {
    "id": "volatilityHigh",
    "label": "Anteil in hohem Volatilitätsregime",
    "why": "Steht neben den Trendmaßen, weil eine breite Aufwärtslage bei hoher Volatilität etwas anderes ist als bei ruhiger.",
-   "share": 0.4415073115860517,
-   "hits": 2355,
-   "observed": 5334,
+   "share": 0.5212326193160466,
+   "hits": 2774,
+   "observed": 5322,
    "coverage": 1
   }
  ],
- "universe": 5334,
+ "universe": 5322,
  "evaluatedRules": [
   {
    "ruleId": "regime.broad-weakness",
@@ -78,8 +78,8 @@
  },
  "notAForecast": "Dies ist eine Zustandsbeschreibung der Gegenwart. Es ist kein Timing-Signal, keine Empfehlung, keine Prognose und keine Aussage darüber, ob ein Einstieg jetzt günstig ist. Wer daraus eine Handlung ableitet, tut das ohne Grundlage in dieser Methodik.",
  "schemaVersion": "market-regime-1.0.0",
- "generatedAt": "2026-12-05T16:29:14.000Z",
- "asOf": "2026-12-04",
+ "generatedAt": "2026-12-17T07:13:08.000Z",
+ "asOf": "2026-12-16",
  "scope": {
   "universe": "Die Titel der veröffentlichten technischen Materialisierung. Das ist NICHT der Gesamtmarkt und kein Index: es ist das gemessene Produktuniversum, und die Zahlen beziehen sich ausschließlich darauf.",
   "source": "quant/data/product/technical-signals-v1",
@@ -130,15 +130,15 @@
     "requires": "Belegtes Verhalten an den Schwellen, ohne Flattern"
    }
   ],
-  "observations": 48,
+  "observations": 56,
   "minimumRequired": 12
  },
  "publishedObservation": {
-  "asOf": "2026-12-04",
+  "asOf": "2026-12-16",
   "rewritten": false,
   "publishedRegime": "BROAD_WEAKNESS",
-  "publishedUniverse": 5337,
-  "measuredNowOver": 5334,
+  "publishedUniverse": 5326,
+  "measuredNowOver": 5322,
   "note": "Die veroeffentlichte Beobachtung dieses Stichtags bleibt unveraendert. Heute wuerde derselbe Tag ueber eine andere Grundgesamtheit gemessen - ein Anteil laesst sich nicht erweitern, und ein veroeffentlichter Vergangenheitswert wird nicht umgeschrieben."
  },
  "history": {
@@ -383,6 +383,46 @@
     "asOf": "2026-12-04",
     "share": 0.3305227655986509,
     "observed": 5337
+   },
+   {
+    "asOf": "2026-12-07",
+    "share": 0.3119610048743907,
+    "observed": 5334
+   },
+   {
+    "asOf": "2026-12-08",
+    "share": 0.30965323336457357,
+    "observed": 5335
+   },
+   {
+    "asOf": "2026-12-09",
+    "share": 0.312710911136108,
+    "observed": 5334
+   },
+   {
+    "asOf": "2026-12-10",
+    "share": 0.27867316341829085,
+    "observed": 5336
+   },
+   {
+    "asOf": "2026-12-11",
+    "share": 0.27746531683539555,
+    "observed": 5334
+   },
+   {
+    "asOf": "2026-12-14",
+    "share": 0.2661290322580645,
+    "observed": 5332
+   },
+   {
+    "asOf": "2026-12-15",
+    "share": 0.24929603904636757,
+    "observed": 5327
+   },
+   {
+    "asOf": "2026-12-16",
+    "share": 0.25291025159594444,
+    "observed": 5326
    }
   ]
  }

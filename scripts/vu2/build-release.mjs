@@ -1,7 +1,7 @@
 // Release packaging only. Canonical sources and R2 objects are never modified.
 import {readFile,writeFile,mkdir,copyFile,lstat} from 'node:fs/promises';
 import {resolve,dirname,sep,join} from 'node:path';
-import {existsSync} from 'node:fs';
+import {existsSync,readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
@@ -68,6 +68,7 @@ export function capabilityShards(capability){
    Aufbau des Scherbens - Kopffelder, `instruments` und `unavailable` auf
    diesen Titel beschnitten -, damit der Leser (materializedTechnical,
    technicalUnavailability) dieselben Pruefungen durchlaeuft. */
+export const LANDING_WWW='https://www.visionuniverse.de/';
 export const TECHNICAL_TICKER_DIR='quant/data/product/technical-signals-v1/by-ticker/';
 export const TECHNICAL_SHARD_PATH=/^quant\/data\/product\/technical-signals-v1\/[A-Z0-9._-]{2}\.json\.gz$/;
 export function technicalTickerDocs(shard){
@@ -129,7 +130,7 @@ export function goldenChartView(payload){
    Nachlade-Skript (Chartbild, Evidenz, Backtesting) und kein Gast (Elliott) braucht - quant/tests/release-packs.test.mjs.
    Nicht hier: assets/stock-navigator.js und quant/engines/technical/ti/explain.js (Chartbild), company-intelligence/**
    (die Auslieferung von Company Intelligence schreibt in das Buendel), Engines, die die Produkt-API beim Laden bindet. */
-export const QUANT_HEAD=Object.freeze(['core/identity.js','core/stock-context.js','assets/stock-navigator.js','quant/app/stock-boot.js']);
+export const QUANT_HEAD=Object.freeze(['core/identity.js','core/stock-context.js','assets/stock-navigator.js','core/session-quote.js','quant/app/stock-boot.js']);
 export const QUANT_PACKS=Object.freeze({
  stock:Object.freeze(['quant/engines/series-sampling.js','quant/api/live-relay-client.js','quant/engines/journey-shape.js',
   'discover/ui/live-hub.js','discover/ui/microchart.js','assets/vu-chart.js','quant/app/chart.js','quant/app/page-stock.js']),
@@ -203,7 +204,9 @@ export async function writeQuantCode({root,output,paths,stockPreload=true}){
   if(packed.stock&&stockPreload){
    // Preload the route's existing pack and CSS without executing dependencies
    // out of order. Use precisely the cache key loadScript/the release guard use.
-   const warm='<link rel="preload" as="style" href="/quant/app/stock.css" media="not all" data-vu-stock-style><script>(function(){if(!/^#\\/aktie\\/[A-Z0-9.-]{1,12}(?:$|\\?)/i.test(location.hash))return;var m=document.querySelector(\'meta[name="vu-release"]\'),id=m&&m.getAttribute("content"),product=m&&m.getAttribute("data-product");if(!/^[0-9a-f]{8,64}$/.test(id||"")||!/^[a-z0-9-]{1,32}$/.test(product||""))id=null;var v=id||'+JSON.stringify(bundleVersion)+';var css=document.querySelector("link[data-vu-stock-style]");if(css)css.media="all";[["script",'+JSON.stringify(packed.stock.src)+'+"?v="+v]].forEach(function(x){var l=document.createElement("link");l.rel="preload";l.as=x[0];l.fetchPriority=x[0]==="script"?"low":"high";l.href=x[1];document.head.appendChild(l)})})();</script>';
+   // Ladezeit 11.12.2026: Das Aktienpaket (~125 KB) startet erst, wenn stock.css geladen ist (spaetestens nach 1,5 s). Der Kurs im Kopf
+   // (LCP, quant/app/stock-boot.js) wartet auf stock.css; das Paket braucht erst das Buendel (~4,8 s). Vorher teilten sich beide die Leitung.
+   const warm='<link rel="preload" as="style" href="/quant/app/stock.css" media="not all" data-vu-stock-style><script>(function(){if(!/^#\\/aktie\\/[A-Z0-9.-]{1,12}(?:$|\\?)/i.test(location.hash))return;var m=document.querySelector(\'meta[name="vu-release"]\'),id=m&&m.getAttribute("content"),product=m&&m.getAttribute("data-product");if(!/^[0-9a-f]{8,64}$/.test(id||"")||!/^[a-z0-9-]{1,32}$/.test(product||""))id=null;var v=id||'+JSON.stringify(bundleVersion)+';var css=document.querySelector("link[data-vu-stock-style]"),done=false;function pack(){if(done)return;done=true;[["script",'+JSON.stringify(packed.stock.src)+'+"?v="+v]].forEach(function(x){var l=document.createElement("link");l.rel="preload";l.as=x[0];l.fetchPriority=x[0]==="script"?"low":"high";l.href=x[1];document.head.appendChild(l)})}if(css&&css.addEventListener){css.addEventListener("load",pack);css.addEventListener("error",pack);setTimeout(pack,1500);css.media="all"}else{if(css)css.media="all";pack()}})();</script>';
    bundled=bundled.replace('</head>',warm+'</head>');
   }
   if(headSrc){
@@ -245,10 +248,27 @@ export async function writeQuantCode({root,output,paths,stockPreload=true}){
  const quantBundle=await bundlePage('quant/index.html','quant/release-bundle.js',packTail,QUANT_PACKS,fxLead?{stock:fxLead}:{});
  return quantBundle;
 }
+/* Datenzweig-Dateien, die es in main noch nicht gibt (z. B. quant/data/market/fx/ecb/EURUSD.recent.json): scripts/ci/seed-data-branch.sh legt
+   sie in den Arbeitsbaum und traegt sie in .git/info/exclude ein (seed-hide.mjs, Block "# Datenzweig (seed-data-branch.sh)"). git ls-files
+   kennt sie nicht; ohne diese Liste fehlten sie in jedem Release-Bau der Produkt-CI, waehrend pages-release.yml sie nach dem Bau ueberlagert
+   (CI #2862, 12.12.2026: 404 auf EURUSD.recent.json, die index.json aus dem Datenzweig nennt). Nur Dateien, die da sind; danach gilt die
+   Auslieferungsliste wie fuer jede andere Datei. */
+export function seededPaths(root){
+ let ex;try{ex=resolve(root,execFileSync('git',['rev-parse','--git-path','info/exclude'],{cwd:root,encoding:'utf8'}).trim());}catch{return [];}
+ if(!existsSync(ex))return [];
+ const out=[];let inBlock=false;
+ for(const line of readFileSync(ex,'utf8').split('\n')){
+  if(line.trim()==='# Datenzweig (seed-data-branch.sh)'){inBlock=true;continue;}
+  if(!line.trim()||line.startsWith('#')){inBlock=false;continue;}
+  if(inBlock&&line.startsWith('/')){const p=line.slice(1);if(!p.includes('..')&&existsSync(resolve(root,p)))out.push(p);}
+ }
+ return out;
+}
 export async function buildRelease({root,output}){
  root=resolve(root);output=resolve(output);
  if(output===root||root.startsWith(output+sep)||output.startsWith(root+sep))throw Error('OUTPUT_MUST_BE_OUTSIDE_SOURCE');
- const paths=execFileSync('git',['ls-files','-z'],{cwd:root,encoding:'utf8',maxBuffer:16*1024*1024}).split('\0').filter(Boolean);
+ const tracked=execFileSync('git',['ls-files','-z'],{cwd:root,encoding:'utf8',maxBuffer:16*1024*1024}).split('\0').filter(Boolean);
+ const known=new Set(tracked),paths=tracked.concat(seededPaths(root).filter(p=>!known.has(p)));
  const emitted=[];await mkdir(output,{recursive:true});
  // Refuse reuse: stale files must not survive a release projection.
  const {readdir}=await import('node:fs/promises');if((await readdir(output)).length)throw Error('OUTPUT_NOT_EMPTY');
@@ -421,6 +441,12 @@ export async function buildRelease({root,output}){
  // Preserve the capitalized entry used in owner-facing launch links.
  await mkdir(resolve(output,'Quant'),{recursive:true});
  await writeFile(resolve(output,'Quant/index.html'),legacyEntry);
+ // landing/ ist www.visionuniverse.de (Cloudflare Pages aus landing/, 16.12.2026): research liefert davon nur die Medien unter
+ // landing/partner/media/ aus (delivery-allowlist.json); die Seite selbst wird ein Sprung auf www statt einer Kopie ohne Bilder.
+ if(paths.includes('landing/index.html')&&permitted('landing/index.html')){
+  await mkdir(resolve(output,'landing'),{recursive:true});
+  await writeFile(resolve(output,'landing/index.html'),'<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="canonical" href="'+LANDING_WWW+'"><meta http-equiv="refresh" content="0;url='+LANDING_WWW+'"><title>Vision Universe</title><script>location.replace("'+LANDING_WWW+'")</script></head><body><a href="'+LANDING_WWW+'">www.visionuniverse.de</a></body></html>');
+ }
  // Screener universe: a release projection of the Discover data shipped in
  // this very release, so the screener never lags the product it filters.
  // A failure must not block the whole site: the screener then shows its
@@ -432,10 +458,15 @@ export async function buildRelease({root,output}){
  try{const {writeEurope}=await import('../../products/screener/producer/build-europe.mjs');screener={...screener,europe:await writeEurope({root,out:resolve(output,'screener/data'),log:()=>{}})};}
  catch(e){screener={...screener,europe:{state:'UNAVAILABLE',reason:String(e&&e.message||e).slice(0,200)}};}
  // Keep inert Discover templates and budgeted view files, concatenate only their dependency runs.
+ // Reports (/reports/): Datenstand des Moduls aus genau diesem Universum, den Discover-Reihen und den Kursformen.
+ // Ein Fehler blockiert die Seite nicht; das Modul meldet dann, dass der Datenstand fehlt.
+ let reports;
+ try{const {writeReportData}=await import('../../products/reports/producer/build-data.mjs');reports=await writeReportData({root,universe:resolve(output,'screener/data/universe-US_REAL.json'),out:resolve(output,'reports/data'),log:()=>{}});}
+ catch(e){reports={state:'UNAVAILABLE',reason:String(e&&e.message||e).slice(0,200)};await mkdir(resolve(output,'reports/data'),{recursive:true});await writeFile(resolve(output,'reports/data/status.json'),JSON.stringify(reports));}
  if(paths.includes('discover/index.html')){const {bundleDiscover}=await import('../mobile/bundle-discover.mjs');await bundleDiscover({root,output});const {writeDiscoverHeroPreview}=await import('../ci/discover-hero-preview.mjs');await writeDiscoverHeroPreview({root,output});}
  const bytes=emitted.reduce((n,f)=>n+f.bytes,0);
  if(bytes>SEC_BUDGET||emitted.some(f=>f.bytes>2*1024*1024))throw Error('SEC_DELIVERY_BUDGET_EXCEEDED');
- const report={schemaVersion:1,sourceCommit:execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),storage:'EXISTING_R2_UNCHANGED',secBudget:SEC_BUDGET,secBytes:bytes,files:emitted,excluded:['quant/data/sec/consumer','quant/data/sec/canonical','quant/data/fundamentals'],screener,quantBundle,status:'PASS'};
+ const report={schemaVersion:1,sourceCommit:execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),storage:'EXISTING_R2_UNCHANGED',secBudget:SEC_BUDGET,secBytes:bytes,files:emitted,excluded:['quant/data/sec/consumer','quant/data/sec/canonical','quant/data/fundamentals'],screener,reports,quantBundle,status:'PASS'};
  // Groessengrenze (fail closed, scripts/vu2/delivery-allowlist.json#sizeLimit): ein Bau ueber der Obergrenze bricht ab, bevor er ein Protokoll schreibt.
  // Das fertige Paket (nach Datenzweig, Company Intelligence und Zugangssperre) misst pages-release.yml mit derselben Grenze noch einmal.
  const packageSize=measurePackage(output),sizeCheck=assessSize(packageSize);

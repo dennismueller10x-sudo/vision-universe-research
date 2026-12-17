@@ -18,7 +18,7 @@ const MO = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'Augus
 const esc = (s) => String(s ?? '').replace(/(\d) %/g, '$1 %').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const num = (x, d = 1) => Math.abs(x).toFixed(d).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 const sg = (x) => (x > 0 ? '+' : x < 0 ? '−' : '');
-const pct = (x, d = 1) => sg(x) + num(x, d) + ' %';
+const pct = (x, d = 1) => { const n = num(x, d); return (/[1-9]/.test(n) ? sg(x) : '') + n + ' %'; };
 const dmy = (iso) => iso.slice(8, 10) + '.' + iso.slice(5, 7) + '.' + iso.slice(0, 4);
 
 const CSS = (font) => `

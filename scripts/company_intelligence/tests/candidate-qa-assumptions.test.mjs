@@ -76,13 +76,13 @@ test('lower bound is a strict subset of what the shipped view model renders (no 
 
 test('MUTATION: a view model that discards valid estimates is invisible to a view-model oracle but caught by the lower bound',()=>{
  const require=createRequire(import.meta.url),api=require('../../../company-intelligence/api/contract.js');
- const text=readFileSync(new URL('../../../company-intelligence/ui/stock-section.js',import.meta.url),'utf8');
+ const text=readFileSync(new URL('../../../company-intelligence/api/view-model.js',import.meta.url),'utf8');
  const broken=text.replace('estimates:estimates.slice(0,1)','estimates:[]');
  assert.notEqual(broken,text);
- const sandbox={VUCompanyIntelligence:api};runInNewContext(broken,sandbox);
+ const sandbox={VUCompanyIntelligence:api};sandbox.globalThis=sandbox;runInNewContext(broken,sandbox);
  const p=payload([estimate()]);
  // The broken chapter renders no pill; an oracle built on the same broken view model expects none: circular pass.
- const brokenVm=sandbox.VUCompanyIntelligenceStock.viewModel(p,now).estimates.length>0;
+ const brokenVm=sandbox.VUCompanyIntelligenceViewModel.viewModel(p,now).estimates.length>0;
  const renderedPills=brokenVm?1:0;
  assert.equal(renderedPills>0,brokenVm,'circular check would pass');
  // The QA assertion in universe-browser-qa.mjs: fail when pills===0 and a valid estimate exists.

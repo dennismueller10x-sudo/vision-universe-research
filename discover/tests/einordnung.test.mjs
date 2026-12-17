@@ -198,7 +198,9 @@ test("die ausgelieferten Detailseiten erfinden keine Geschäftszahlen", () => {
          die Consumer-Bundles derselben SEC-Pipeline (Bulk companyfacts). */
       assert.ok(g.quelle === "SEC_CANONICAL" || g.quelle === "SEC_CONSUMER", datei + ": Zahlen ohne benannte Quelle");
       if (g.quelle === "SEC_CONSUMER") assert.ok(g.basis === "TTM" || g.basis === "FY", datei + ": Consumer-Zahlen ohne Basis");
-      assert.ok(typeof g.umsatzTTM === "number", datei + ": Status ohne Umsatz");
+      /* Ausnahme mit Grund (Audit 08.12.2026): unplausibler Umsatz (Finanzfirma mit Gewinn ueber Umsatz, negativer Umsatz). */
+      if (g.umsatzStatus === "IMPLAUSIBLE_REVENUE") assert.equal(g.umsatzTTM, null, datei + ": unplausibler Umsatz trotzdem gezeigt");
+      else assert.ok(typeof g.umsatzTTM === "number", datei + ": Status ohne Umsatz");
     } else {
       ohneZahlen++;
       assert.equal(g.umsatzTTM, null, datei + ": Wert trotz fehlender Quelle");

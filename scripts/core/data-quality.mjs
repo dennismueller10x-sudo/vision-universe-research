@@ -76,6 +76,8 @@ rules.push(DQ.seriesFreshness(daily, expected, lag, 2));
 const successions = (maybe("quant/config/ticker-successions.json") || {}).successions || [];
 rules.push(DQ.renamedWithoutSuccessor(daily, expected, lag, 2, Object.fromEntries(successions.map((x) => [x.from, true]))));
 rules.push(DQ.implausibleJumps(daily, 0.6));
+const pendingSuccession = (((maybe("quant/data/universe/cik-map.json") || {}).successionGuard || {}).pending || []);
+rules.push(DQ.pendingIdentityJumps(daily, Object.fromEntries(pendingSuccession.map((x) => [String(x.ticker).toUpperCase(), true])), 0.25, 60));
 const weekly = dir(LONG, /^ref_.*\.json$/).map((f) => maybe(LONG + "/" + f)).filter(Boolean);
 const weeklyById = new Map(weekly.map((w) => [w.securityId, w]));
 const pairs = [];
@@ -243,6 +245,8 @@ const secBundles = dir(SEC, /^CIK\d+\.json$/).map((f) => {
 rules.push(DQ.secFiscalYearLabels(secBundles));
 rules.push(DQ.secFuturePeriods(secBundles));
 rules.push(DQ.secRefusals(secBundles));
+rules.push(DQ.secRevenueIdentity(secBundles, 0.01));
+rules.push(DQ.secNegativeRevenue(secBundles));
 }
 
 let equity = null;

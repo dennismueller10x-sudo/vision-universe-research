@@ -1,0 +1,77 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "SIGI",
+  "stand": "2026-12-13",
+  "datenstand": "2026-09-30",
+  "hook": "Ein Versicherer, der an den Policen kaum verdient, aber an den *Zinsen*.",
+  "satz": "Selective versichert vor allem kleine und mittlere Firmen in den USA, dazu Privatkunden und schwer versicherbare Sonderrisiken.",
+  "karte": "Versicherer für den Mittelstand",
+  "bausteine": [
+    { "icon": "building", "name": "Firmenkunden" },
+    { "icon": "home", "name": "Privatkunden" },
+    { "icon": "chart", "name": "Kapitalanlage" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Gewerbeversicherung", "icon": "building", "anteil": 70, "text": "3.753,9 Mio. $ verdiente Prämien aus Versicherungen für Firmen." },
+      { "name": "Sonderrisiken (E&S)", "icon": "shield", "anteil": 11, "text": "606,1 Mio. $ Prämien für Risiken, die Standardversicherer meiden." },
+      { "name": "Kapitalerträge", "icon": "chart", "anteil": 10, "text": "531,2 Mio. $ Zinsen und Erträge aus angelegten Prämiengeldern." },
+      { "name": "Privatkunden", "icon": "home", "anteil": 8, "text": "408,2 Mio. $ Prämien für Haus- und Autoversicherungen von Privatleuten." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 1, "text": "Übrige Erträge sowie realisierte Kursgewinne, zusammen 37,6 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Von 100 $ Prämie: Wie viel gingen 2025 für Schäden und Kosten drauf?",
+    "antwort": 97,
+    "einheit": "%",
+    "text": "Die Schaden-Kosten-Quote lag 2025 bei 97,2 %. Die Versicherung selbst brachte 135,9 Mio. $, die Kapitalanlage 531,2 Mio. $."
+  },
+  "staerken": [
+    { "icon": "up", "titel": "Ergebnis klar verbessert", "kurz": "Quote 97,2 % nach 103,0 %.", "text": "2024 zahlte Selective mehr für Schäden und Kosten, als an Prämien hereinkam. 2025 lag die Quote bei 97,2 %, in den ersten neun Monaten 2026 bei 97,7 %." },
+    { "icon": "chart", "titel": "Wachsende Kapitalerträge", "kurz": "453,0 Mio. $ in neun Monaten 2026.", "text": "Prämien werden angelegt, bis Schäden bezahlt werden. 2025 brachte das 531,2 Mio. $, in den ersten neun Monaten 2026 waren es 453,0 Mio. $ vor Steuern, 17 % mehr als ein Jahr zuvor." },
+    { "icon": "shield", "titel": "Sonderrisiken profitabel", "kurz": "E&S-Quote 87,8 %.", "text": "Die Sparte für schwer versicherbare Risiken wuchs 2025 um 11 % bei den Prämien und arbeitete mit einer Quote von 87,8 % profitabel." }
+  ],
+  "risiken": [
+    { "icon": "bolt", "titel": "Unwetter und Katastrophen", "kurz": "169,2 Mio. $ Katastrophenschäden 2025.", "text": "Stürme, Hagel und Tornados verursachten 2025 Katastrophenschäden von 169,2 Mio. $. In den ersten neun Monaten 2026 kosteten Katastrophen 5,8 Prozentpunkte der Quote, nach 4,2 ein Jahr zuvor." },
+    { "icon": "scale", "titel": "Teure Haftpflichtschäden", "kurz": "Alte Fälle kosteten mehr als gedacht.", "text": "Selective musste 2024 und 2025 Rückstellungen für Haftpflichtschäden früherer Jahre erhöhen. In den ersten neun Monaten 2026 war das nicht nötig, hohe Urteilssummen treiben aber die Kosten." },
+    { "icon": "down", "titel": "Weniger neue Prämien", "kurz": "Gebuchte Prämien 4 % niedriger.", "text": "Im Wettbewerb um Firmenkunden trennt sich Selective von schwächeren Verträgen. In den ersten neun Monaten 2026 sanken die gebuchten Prämien um 4 % auf 3.569,0 Mio. $." }
+  ],
+  "quiz": {
+    "frage": "Woher kommt der größte Teil der Erträge von Selective?",
+    "optionen": ["Privatkunden", "Firmenkunden", "Kapitalanlage"],
+    "richtig": 1,
+    "text": "Gewerbeversicherungen brachten 2025 rund 70 % der Erträge, Privatkunden nur rund 8 %."
+  },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "building", "titel": "Wer zahlt", "text": "Firmen und Privatleute zahlen Prämien; verkauft wird über rund 1.680 unabhängige Vertriebspartner." },
+      { "icon": "shield", "titel": "Wofür", "text": "Schutz vor Schäden: Firmenpolicen (79 % der Prämien), Sonderrisiken (13 %), Haus und Auto (8 %)." },
+      { "icon": "cal", "titel": "Wie das Geld fließt", "text": "Prämie wird über die Laufzeit verbucht und bis zur Schadenzahlung angelegt; das bringt Zinsen." }
+    ],
+    "beleg": [4]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Selective nennt Deckung, Schadenbearbeitung, Service und Preis als Wettbewerbsmittel; die Quote aus Schäden und Kosten lag 2025 bei 97,2 %, 2024 bei 103,0 %.",
+    "begruendung": "Der Bericht nennt einen zersplitterten Markt mit vielen Versicherern und keinen belegten Marktvorsprung; die Nettomarge lag 2014 bis 2025 nur bei 4 bis 12 %.",
+    "worauf": [
+      { "icon": "scale", "titel": "Schäden gegen Prämien", "text": "Quote 2025: 97,2 %, 2024: 103,0 %; in neun Monaten 2026: 97,7 %. Unter 100 % bleibt ein Gewinn." },
+      { "icon": "shield", "titel": "Rating A+", "text": "Laut Bericht beeinflusst das AM-Best-Rating A+ das Geschäft am stärksten; Selective lag 2025 auf Rang 34." },
+      { "icon": "chart", "titel": "Zinsen auf Prämien", "text": "Kapitalerträge: 531,2 Mio. $ im Jahr 2025, rund 10 % der Erträge." }
+    ],
+    "beleg": [4, 5]
+  },
+  "zuletzt": [
+    { "datum": "2026-10-22", "art": "ergebnis", "text": "Drittes Quartal 2026: Gewinn je Aktie 2,11 $ nach 1,85 $, Schaden-Kosten-Quote 96,8 % nach 98,6 %; gebuchte Prämien 7 % niedriger.", "beleg": [2] }
+  ],
+  "belege": [
+    { "titel": "Selective: Finanzbeilage viertes Quartal 2025 (PDF)", "url": "https://www.selective.com/~/media/Files/S/Selective-V2/reports-presentations/earnings/q4-2025-financial-supplement.pdf", "abgerufen": "2026-12-09" },
+    { "titel": "Selective Reports Fourth Quarter and Year-End 2025 Results", "url": "https://www.selective.com/investors/news-and-filings/company-news/2026/01-29-2026-211532989", "abgerufen": "2026-12-09" },
+    { "titel": "Selective: Ergebnisse drittes Quartal 2026 (8-K, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/230557/000023055726000024/pressreleaseexh991q32026.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Selective: Quartalsbericht Form 10-Q zum 30.09.2026", "url": "https://www.sec.gov/Archives/edgar/data/230557/000023055726000027/sigi-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Selective: Jahresbericht 2025 (Form 10-K, Item 1: Wettbewerb, Vertrieb, Rating)", "url": "https://www.sec.gov/Archives/edgar/data/230557/000023055726000006/sigi-20251231.htm", "abgerufen": "2026-12-13" },
+    { "titel": "Selective: SEC-Jahreszahlen 2014 bis 2025 (XBRL, Nettomarge)", "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000230557.json", "abgerufen": "2026-12-13" }
+  ]
+}

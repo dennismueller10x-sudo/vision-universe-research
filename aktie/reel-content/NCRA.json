@@ -1,0 +1,50 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "NCRA",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
+  "hook": "Eine US-Aktie, die vor allem mit *Aalen* aus Taiwan handelt.",
+  "satz": "Nocera aus Neu-Taipeh handelt mit Aalen aus Taiwan, betreibt etwas Live-Shopping, berät beim Bau von Fischzuchtanlagen und handelt seit 2026 mit Speicherchips.",
+  "karte": "Aalhändler aus Taiwan",
+  "bausteine": [
+    { "icon": "food", "name": "Aalhandel" },
+    { "icon": "play", "name": "Live-Shopping" },
+    { "icon": "drop", "name": "Zuchtanlagen" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Fischhandel", "icon": "food", "umsatz": 10.87, "gewinn": -2.47, "text": "Handel mit Aalen aus Taiwan, vor allem für Japan und Taiwan. 10,87 Mio. $ Umsatz, 2,47 Mio. $ operativer Verlust." },
+      { "name": "E-Commerce", "icon": "play", "umsatz": 0.16, "gewinn": 0.07, "text": "Provisionen aus Live-Shopping-Verkäufen fremder Waren. 0,16 Mio. $ Umsatz, 0,07 Mio. $ operativer Gewinn." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz blieben 2025 nach den Wareneinsatzkosten als Bruttogewinn?",
+    "antwort": 1.5,
+    "einheit": "%",
+    "text": "Nur rund 1,5 %: 0,16 Mio. $ Bruttogewinn bei 11,03 Mio. $ Umsatz."
+  },
+  "staerken": [
+    { "icon": "food", "titel": "Eingespielter Aalhandel", "kurz": "686 Tonnen Aal im Jahr 2025.", "text": "Nocera ordert Aale bei Zuchten in Taiwan, prüft die Ware nach Kundenwunsch und organisiert die Lieferung. 2025 waren es 686 Tonnen." },
+    { "icon": "chip", "titel": "Neue Geschäftsfelder", "kurz": "Speicherprodukte und KI-Beteiligungen.", "text": "Seit 2026 handelt Nocera mit Speicherprodukten und hält 30 % an QMAX. Finanzchef ist seit 17.08.2026 Shun-Chih Chuang." },
+    { "icon": "drop", "titel": "Wissen über Fischzucht", "kurz": "Erfahrung mit Kreislaufanlagen.", "text": "Nocera hat früher Kreislaufanlagen für Fischzucht an Land gebaut und berät heute Kunden bei Bau und Einrichtung solcher Anlagen." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Verluste", "kurz": "4,0 Mio. $ Nettoverlust in neun Monaten.", "text": "Von Januar bis September 2026 lag der Nettoverlust bei 4,0 Mio. $ (Vorjahr 2,1). Ende September blieb 1,0 Mio. $ Bargeld; die Firma nennt erhebliche Zweifel am Fortbestand." },
+    { "icon": "chart", "titel": "Schwankende Aalpreise", "kurz": "Wert der Ware schwankt stark.", "text": "Der Wert von Aal schwankt stark. Damit schwanken auch Umsatz und Ergebnis deutlich von Jahr zu Jahr." },
+    { "icon": "globe", "titel": "Lage Taiwans", "kurz": "Spannungen mit der Volksrepublik.", "text": "Firmensitz und Geschäft liegen in Taiwan. Die Volksrepublik China erkennt Taiwan nicht an und hat mit militärischer Gewalt gedroht." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte brachte 2025 den meisten Umsatz?",
+    "optionen": ["Fischhandel", "E-Commerce", "Catering"],
+    "richtig": 0,
+    "text": "Der Fischhandel brachte 10,87 von 11,03 Mio. $ Umsatz. Das Catering wurde Ende 2025 abgegeben."
+  },
+  "belege": [
+    { "titel": "Nocera: Jahresbericht 2025, Änderung Nr. 2 (Form 10-K/A, Segmente, Ergebnis)", "url": "https://www.sec.gov/Archives/edgar/data/1756180/000168316826006788/nocera_i10ka2-123125.htm", "abgerufen": "2026-12-07" },
+    { "titel": "Nocera: Jahresbericht 2025 (Form 10-K, Geschäft und Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1756180/000168316826003002/nocera_i10k-123125.htm", "abgerufen": "2026-12-07" },
+    { "titel": "Nocera: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1756180/000168316826008867/nocera_i10q-093026.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Nocera: Form 8-K zum Finanzchef vom 17.08.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1756180/000168316826006601/nocera_8k.htm", "abgerufen": "2026-12-09" }
+  ]
+}

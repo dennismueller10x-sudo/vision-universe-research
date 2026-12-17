@@ -1036,22 +1036,33 @@
     list.forEach(function (x) { if (!n && x.s.name && x.s.name !== sym) n = x.s.name; });
     return n;
   }
-  /* Kurs fuer den Kopf: EIN Kurs mit Art und Zeitbezug. Intraday (IEX, verzoegert) nur, wenn er
-     juenger ist als der letzte Tagesschluss; sonst der Schlusskurs. Keine Zahl ohne Datengrundlage. */
+  /* Kurs fuer den Kopf: EIN Kurs mit Art und Zeitbezug. Solange der amtliche Schluss der juengsten Sitzung fehlt, der
+     letzte Kurs der Hauptsitzung, „vorläufig · Stand HH:MM Uhr MEZ“ gegen den Vortagesschluss (Owner-Lesart 11.12.2026,
+     eine Regel fuer alle Koepfe: core/session-quote.js; nie Vor-/Nachboerse). Sonst der Schlusskurs. Keine Zahl ohne Datengrundlage. */
   function headPrice(bars, snap, CS) {
     var n = bars ? bars.close.length : 0, last = n ? { d: bars.date[n - 1], c: bars.close[n - 1], p: n > 1 ? bars.close[n - 2] : null, pd: n > 1 ? bars.date[n - 2] : null } : null;
-    var pts = (snap && snap.points) || [];
-    // Anzeige in der gewaehlten Waehrung (Chartstandard). Veraenderung aus den angezeigten Werten wie in Discover:
-    // im Tagesverlauf ein Kurs fuer die Sitzung (Prozent wie an der Boerse), zum Vortag je Tag sein EZB-Kurs.
-    if (pts.length && (!last || snap.sessionDate > last.d)) {
-      var lp = pts[pts.length - 1], prev = isFinite(snap.previousClose) ? snap.previousClose : null;
-      var ds = CS ? CS.displaySnapshot(snap, 'USD') : { snap: snap, currency: 'USD' }, dp = ds.snap.points[ds.snap.points.length - 1];
-      return { value: dp[1], currency: ds.currency, changePct: prev ? (lp[1] / prev - 1) * 100 : null, changeLabel: 'heute', kind: snap.regularComplete ? 'intraday' : 'delayed', at: dateShort(snap.sessionDate) + ', ' + lp[0] + ' Uhr ET' };
-    }
     if (!last) return null;
+    var SQ = window.VUCore && VUCore.SessionQuote, q = SQ ? SQ.provisional({ value: last.c, date: last.d }, snap) : null;
+    if (q) {
+      // Anzeige in der gewaehlten Waehrung (Chartstandard): derselbe Punkt des Tagesverlaufs, mit dem Kurs seines Tages umgerechnet.
+      var ds = CS ? CS.displaySnapshot(snap, 'USD') : { snap: snap, currency: 'USD' }, dv = q.value;
+      (ds.snap.points || []).forEach(function (p) { if (p && String(p[0]).slice(0, 5) === q.nyTime && isFinite(p[1])) dv = p[1]; });
+      return { value: dv, currency: ds.currency, changePct: q.changePct, changeLabel: 'zum Vortag', kind: q.label, at: '' };
+    }
     var two = last.p ? [[last.pd, last.p], [last.d, last.c]] : [[last.d, last.c], [last.d, last.c]];
     var dc = CS ? CS.displaySeries(two, 'USD') : { points: two, currency: 'USD' }, dv = dc.points[dc.points.length - 1][1], dp0 = dc.points[0][1];
     return { value: dv, currency: dc.currency, changePct: last.p && dc.points.length === 2 && dp0 > 0 ? (dv / dp0 - 1) * 100 : null, changeLabel: 'zum Vortag', kind: 'close', at: dateShort(last.d) };
+  }
+  /* 1T „Variante G“ (Owner 12.12.2026): Phasen, Regel und Zeichnung des 1-Tages-Charts samt Box unter dem Kurs. */
+  var extendedLoad = null;
+  function loadExtended() {
+    if (!extendedLoad) extendedLoad = ['/quant/engines/realtime/market-hours.js', '/core/day-view.js', '/assets/vu-day-chart.js'].reduce(function (p, src) {
+      return p.then(function () {
+        if (src.indexOf('market-hours') >= 0 && window.VURealtime && window.VURealtime.MarketHours) return null;
+        return new Promise(function (done) { var t = document.createElement('script'); t.src = src; t.async = false; t.onload = t.onerror = function () { done(); }; document.head.appendChild(t); });
+      });
+    }, Promise.resolve());
+    return extendedLoad;
   }
   function intradaySnap(sym) {
     return fetch('/quant/data/market/intraday/index.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (idx) {
@@ -1102,7 +1113,7 @@
     var n = bars ? bars.close.length : 0;
     var all = []; for (var i = 0; i < n; i++) if (isFinite(bars.close[i])) all.push([bars.date[i], bars.close[i]]);
     if (all.length < 2) { host.replaceChildren(h('p', { class: 'vu-empty', text: 'Für diese Aktie liegen keine Tageskurse vor. Es wird kein Ersatzchart gezeichnet.' })); return null; }
-    var lastDay = all[all.length - 1][0], SS = window.VUQuant && VUQuant.SeriesSampling;
+    var lastDay = all[all.length - 1][0], SS = window.VUQuant && VUQuant.SeriesSampling, sym = snap && snap.symbol ? String(snap.symbol).toUpperCase() : (typeof SYM === 'string' ? SYM : null);
     // Lange Zeitraeume: Wochenreihe vor dem ersten Tagesschluss, wie Discover und Quant (series-sampling.js).
     var long = weekly && weekly.date && SS && SS.mergeWeeklyWithDaily ? SS.mergeWeeklyWithDaily(weekly.date.map(function (d, k) { return [d, weekly.close[k]]; }), all) : null;
     if (!long || long.length < 2 || long[0][0] >= all[0][0]) long = null;
@@ -1125,7 +1136,12 @@
       var ids = CS.order(CS.PRIMARY.concat(['3M', '6M']));
       ranges = ids.map(function (id) {
         if (id === '1T') {
+          /* 1T „Variante G“ (Owner 12.12.2026): der gemeinsame 1-Tages-Chart aus assets/vu-day-chart.js, wie in allen Welten. */
+          if (window.VUDayChart && window.VUDayChart.mount && sym) return { id: id, label: id, custom: function (el) { return window.VUDayChart.mount(el, { symbol: sym, currency: 'USD', official: { value: all[all.length - 1][1], date: String(lastDay).slice(0, 10) } }); } };
           if (!day) return { id: id, label: id, disabled: true, reason: dayReason };
+          /* Achse in deutscher Zeit (CS.berlinSession, je Datum; Snapshot bleibt New York), sonst wie bisher New York. */
+          var bs = CS.berlinSession ? CS.berlinSession({ sessionDate: snap.sessionDate, sessionOpenLocal: snap.sessionOpenLocal, sessionCloseLocal: snap.sessionCloseLocal, points: day.points }) : null;
+          if (bs && bs.points.length > 1) return { id: id, label: id, points: bs.points, base: isFinite(day.previousClose) ? day.previousClose : undefined, sessionEnd: bs.close.iso };
           return { id: id, label: id, points: day.points.map(function (p) { return [snap.sessionDate + 'T' + p[0], p[1]]; }), base: isFinite(day.previousClose) ? day.previousClose : undefined, sessionEnd: snap.sessionDate + 'T' + (snap.sessionCloseLocal || '16:00') };
         }
         var src = CS.covers(dAll.points, id) || !dLong ? dAll.points : dLong;
@@ -1134,9 +1150,10 @@
       });
     }
     var usable = function (id) { return ranges.some(function (r) { return r.id === id && !r.disabled; }); };
+    /* Der frühere Kasten Vor-/Nachbörse unter dem Chart entfällt (Variante G): die Box steht unter dem Kurs im Kopf. */
     var api = window.VUChart.mount(host, { currency: cur, initial: CS ? CS.startRange(usable) : '1J', ranges: ranges, label: 'Kursverlauf',
       onSelect: function (id) { if (CS) CS.rememberRange(id); },
-      onRange: function (id, g) { state.geo = g; drawLevels(host.querySelector('.vu-chart svg'), g, state.levels); } });
+      onRange: function (id, g) { state.geo = g; if (g) drawLevels(host.querySelector('.vu-chart svg'), g, state.levels); } });
     return { api: api, setLevels: function (lv) {
       state.levels = displayLevels(lv, CS, cur);
       // Marken bleiben in jedem Zeitraum im Bild, auch in 1T (VUChart zeichnet neu und ruft onRange).
@@ -1189,11 +1206,16 @@
     var prices = kit.catch(function () {}).then(function () {
       return chartStandard().then(function (CS) {
         var wp = chartRef && chartRef.weeklyPath || (window.VUCore && VUCore.Identity ? '/quant/data/market/discover-series-long/' + VUCore.Identity.securityIdForTicker(sym) + '.json' : null);
-        return Promise.all([window.STChart ? STChart.loadBars(shard(), sym).catch(function () { return null; }) : null, intradaySnap(sym),
-          wp && window.STChart ? STChart.loadWeekly(wp).catch(function () { return null; }) : null, CS]);
+        return Promise.all([window.STChart ? STChart.loadBars(shard(), sym).catch(function () { return null; }) : null, loadScript('/core/session-quote.js').catch(function () { return null; }).then(function () { return intradaySnap(sym); }),
+          wp && window.STChart ? STChart.loadWeekly(wp).catch(function () { return null; }) : null, CS, loadExtended()]);
       });
     });
-    prices.then(function (r) { var p = headPrice(r[0], r[1], r[3]); return headApi.then(function (hd) { if (hd && p) hd.setPrice(p); }); });
+    prices.then(function (r) { var p = headPrice(r[0], r[1], r[3]); return headApi.then(function (hd) {
+      if (hd && p) hd.setPrice(p);
+      /* Variante G: Box Vorbörse/Nachbörse unter dem Kurs, Kopf-Modus; Bezug ist der letzte Tagesschluss. */
+      var b = r[0], n = b && b.close ? b.close.length : 0;
+      if (hd && n && window.VUDayChart && window.VUDayChart.attachHead) window.VUDayChart.attachHead(hd, sym, { value: b.close[n - 1], date: String(b.date[n - 1]).slice(0, 10) }, null, { range: '1T' });
+    }); });
     // Visual First (VU3): mit Setups steht die Hausstrategie hinter dem Planblock - Ein-/Ausstieg bleibt im ersten Bildschirm.
     if (t52Node && !entries.length) main.appendChild(t52Node);
     var tabs = h('div', { class: 'st-chips lens', role: 'tablist', 'aria-label': 'Methoden für ' + sym });

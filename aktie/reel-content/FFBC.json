@@ -1,0 +1,80 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "FFBC",
+  "stand": "2026-12-13",
+  "datenstand": "2026-09-30",
+  "hook": "Eine Regionalbank aus Ohio, die nebenbei *Devisen* tauscht.",
+  "satz": "First Financial ist eine Regionalbank mit 134 Filialen in Ohio, Indiana, Kentucky und Illinois, dazu Leasing und Devisengeschäft.",
+  "karte": "Regionalbank aus dem Mittleren Westen",
+  "bausteine": [
+    { "icon": "bank", "name": "Kredite" },
+    { "icon": "car", "name": "Leasing" },
+    { "icon": "coin", "name": "Devisen" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsüberschuss", "icon": "bank", "anteil": 71, "text": "Zinsen aus Krediten minus Zinsen auf Einlagen. 642,0 Mio. $ im Jahr 2025." },
+      { "name": "Leasing", "icon": "car", "anteil": 9, "text": "Erträge aus dem Leasing von Ausrüstung an Firmen. 80,0 Mio. $." },
+      { "name": "Devisengeschäft", "icon": "globe", "anteil": 7, "text": "Währungstausch und Zahlungen ins Ausland für Firmenkunden. 65,7 Mio. $." },
+      { "name": "Vermögensverwaltung", "icon": "wallet", "anteil": 4, "text": "Gebühren für die Verwaltung von Kundenvermögen. 32,6 Mio. $." },
+      { "name": "Kontogebühren", "icon": "card", "anteil": 3, "text": "Gebühren für Girokonten und Zahlungsverkehr. 31,4 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 5, "text": "Kartengebühren, Derivate für Kunden und andere Erträge." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Erträge 2025 kamen aus dem Zinsüberschuss?",
+    "antwort": 71,
+    "einheit": "%",
+    "text": "642,0 Mio. $ Zinsüberschuss und 257,4 Mio. $ übrige Erträge: rund 71 % kamen aus Zinsen."
+  },
+  "staerken": [
+    { "icon": "bank", "titel": "Breite Einlagenbasis", "kurz": "17,7 Mrd. $ Einlagen.", "text": "Ende September 2026 hatte die Bank 17,70 Mrd. $ Kundeneinlagen bei 22,31 Mrd. $ Bilanzsumme. Einlagen sind eine günstige Geldquelle für Kredite." },
+    { "icon": "coin", "titel": "Ungewöhnliche Gebühren", "kurz": "Leasing und Devisen bringen viel.", "text": "Leasing und Devisengeschäft brachten 2025 zusammen 145,7 Mio. $, in den ersten neun Monaten 2026 114,2 Mio. $. Das macht die Bank weniger abhängig von Zinsen." },
+    { "icon": "up", "titel": "Zukäufe erweitern Netz", "kurz": "Westfield 2025, Finward geplant.", "text": "Ende 2025 kam die Westfield-Bank in Ohio hinzu. Im Juli 2026 vereinbarte First Financial zudem die Übernahme von Finward Bancorp (Peoples Bank) aus Indiana." }
+  ],
+  "risiken": [
+    { "icon": "pct", "titel": "Zinsabhängigkeit", "kurz": "Zinsmarge leicht gesunken.", "text": "Die Zinsmarge sank 2025 von 4,05 % auf 3,98 %. Fallende Zinsen können den Zinsüberschuss weiter drücken." },
+    { "icon": "shield", "titel": "Kreditausfälle", "kurz": "Kredite können platzen.", "text": "Die Bank hatte Ende September 2026 13,91 Mrd. $ Kredite und Leasing ausgegeben. Eine schwächere Wirtschaft in der Region erhöht das Ausfallrisiko." },
+    { "icon": "loop", "titel": "Integration der Zukäufe", "kurz": "Banken zusammenführen.", "text": "Westfield muss eingebunden werden, und die Finward-Übernahme stand Anfang Dezember 2026 noch aus; die Finward-Aktionäre stimmten am 2. November zu. Das kostet Zeit und Geld." }
+  ],
+  "quiz": {
+    "frage": "In wie vielen US-Bundesstaaten hat First Financial Filialen?",
+    "optionen": ["2 Staaten", "4 Staaten", "12 Staaten"],
+    "richtig": 1,
+    "text": "Die 134 Filialen liegen in Ohio, Indiana, Kentucky und Illinois."
+  },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Privat- und Firmenkunden in Ohio, Indiana, Kentucky und Illinois; Devisenkunden im ganzen Land." },
+      { "icon": "bank", "titel": "Wofür", "text": "Konten, Kredite, Leasing, Vermögensverwaltung und Zahlungen in fremder Währung." },
+      { "icon": "pct", "titel": "Wie das Geld fließt", "text": "Zinsüberschuss 642,0 Mio. $ im Jahr 2025, dazu Gebühren aus Leasing und Devisen." }
+    ],
+    "beleg": [4, 3]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Konten und Kredite sind austauschbar: Im Raum Cincinnati hält First Financial 3,7 % der Einlagen (Rang 4, FDIC, 30.06.2026); laut Bericht können Kunden Einlagen abziehen.",
+    "begruendung": "Der Bericht nennt keine Wettbewerber mit Namen und keine Marktanteile. Leasing und Devisen bringen Zusatzertrag, einen belegten Vorsprung vor anderen Banken gibt es nicht.",
+    "worauf": [
+      { "icon": "pct", "titel": "Zinsmarge", "text": "Zinsüberschuss 2025: 642,0 Mio. $; die Marge sank von 4,05 % auf 3,98 %." },
+      { "icon": "bank", "titel": "Einlagen als Geldquelle", "text": "Einlagen 17,70 Mrd. $ Ende September 2026, davon 3,83 Mrd. $ ohne Zinsen (22 %)." },
+      { "icon": "coin", "titel": "Leasing und Devisen", "text": "Neun Monate 2026: Leasing 67,3 und Devisen 46,9 Mio. $ Ertrag, zusammen 114,2 Mio. $." }
+    ],
+    "beleg": [4, 5, 0]
+  },
+  "zuletzt": [
+    { "datum": "2026-07-21", "art": "uebernahme", "text": "Fusionsvertrag mit Finward Bancorp (Indiana): 1,35 First-Financial-Aktien je Finward-Aktie, Abschluss im vierten Quartal 2026 erwartet.", "beleg": [1] },
+    { "datum": "2026-09-14", "art": "chefwechsel", "text": "James Anderson wird President und bleibt Finanzchef; Malcolm Myers wird Chief Operating Officer, Amanda Neeley Chief Banking Officer.", "beleg": [6] }
+  ],
+  "belege": [
+    { "titel": "First Financial Bancorp: Quartalsbericht drittes Quartal 2026 (SEC Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/708955/000070895526000212/ffbc-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "First Financial Bancorp: Fusionsvertrag mit Finward Bancorp (SEC Form 8-K, 21.07.2026)", "url": "https://www.sec.gov/Archives/edgar/data/708955/000110465926085424/tm2620858d1_8k.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Finward Bancorp: Zustimmung der Aktionäre zur Fusion (SEC Form 8-K, November 2026)", "url": "https://www.sec.gov/Archives/edgar/data/919864/000119312526445624/d139041d8k.htm", "abgerufen": "2026-12-09" },
+    { "titel": "First Financial Bancorp: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Form 8-K, Anlage 99.1, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/708955/000070895526000009/a8k4q25earningsreleaseex991.htm", "abgerufen": "2026-12-09" },
+    { "titel": "First Financial Bancorp: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/708955/000070895526000028/ffbc-20251231.htm", "abgerufen": "2026-12-13" },
+    { "titel": "FDIC: Summary of Deposits 2026, Raum Cincinnati (Einlagen je Bank, Stand 30.06.2026)", "url": "https://api.fdic.gov/banks/sod?filters=YEAR%3A2026%20AND%20MSABR%3A17140&fields=CERT,NAMEFULL,DEPSUMBR&limit=10000", "abgerufen": "2026-12-13" },
+    { "titel": "First Financial Bancorp: neue Führungsaufgaben (SEC Form 8-K, 14.09.2026)", "url": "https://www.sec.gov/Archives/edgar/data/708955/000070895526000155/ffbc-20260914.htm", "abgerufen": "2026-12-13" }
+  ]
+}

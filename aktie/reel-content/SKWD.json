@@ -1,0 +1,75 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "SKWD",
+  "stand": "2026-12-13",
+  "datenstand": "2026-09-30",
+  "hook": "Die größte Sparte dieses Versicherers sichert *Ernten* ab.",
+  "satz": "Skyward Specialty versichert Nischenrisiken, die andere meiden: Ernten, Baustellen, Bürgschaften. Seit Januar 2026 gehört Apollo am Londoner Markt Lloyd's dazu.",
+  "karte": "Spezialversicherer für Nischen",
+  "bausteine": [
+    { "icon": "shield", "name": "Versicherung" },
+    { "icon": "leaf", "name": "Agrar" },
+    { "icon": "bank", "name": "Kapitalanlage" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Verdiente Prämien", "icon": "shield", "anteil": 92, "text": "Versicherungsbeiträge nach Abzug der Rückversicherung: 1.304,5 Mio. $." },
+      { "name": "Kapitalerträge", "icon": "bank", "anteil": 6, "text": "Zinsen und Erträge auf das angelegte Geld der Kunden und Aktionäre: 83,6 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 2, "text": "Unter anderem Gewinne aus Anlagen und Gebühren." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Von 100 $ verdienter Prämie: Wie viel gingen 2025 für Schäden und Kosten drauf?",
+    "antwort": 89,
+    "einheit": "$",
+    "text": "Die Schaden-Kosten-Quote lag 2025 bei 89,3 %. Rund 11 $ je 100 $ blieben als Gewinn aus dem Versicherungsgeschäft."
+  },
+  "staerken": [
+    { "icon": "leaf", "titel": "Viele kleine Nischen", "kurz": "Neun Sparten plus Apollo.", "text": "Die größte Sparte, Global Agriculture, brachte in den ersten neun Monaten 2026 406,5 Mio. $ der 2,21 Mrd. $ Bruttoprämien. Die übrigen Sparten waren jeweils kleiner." },
+    { "icon": "up", "titel": "Wachstum mit Zukauf", "kurz": "Bruttoprämien 9 Monate: plus 11,4 %.", "text": "In den ersten neun Monaten 2026 stiegen die Bruttoprämien auf 2,21 Mrd. $, plus 11,4 % zum Vorjahr einschließlich Apollo. Apollo steuerte 293,9 Mio. $ bei." },
+    { "icon": "pct", "titel": "Profitables Zeichnen", "kurz": "Schaden-Kosten-Quote 89,6 %.", "text": "Eine Quote unter 100 % heißt: Prämien decken Schäden und Kosten. In den ersten neun Monaten 2026 lag die Eigenkapitalrendite aufs Jahr gerechnet bei 17,3 %." }
+  ],
+  "risiken": [
+    { "icon": "bolt", "titel": "Katastrophen", "kurz": "Stürme und Dürren treffen Policen.", "text": "Ein Teil des Geschäfts deckt Sachschäden und Ernten. Unwetter, Dürren oder große Brände können in einem Jahr hohe Schäden verursachen." },
+    { "icon": "clock", "titel": "Späte Schadenmeldungen", "kurz": "Reserven können zu knapp sein.", "text": "Bei Haftpflicht- und Bauversicherungen zeigen sich Schäden oft erst Jahre später. Reicht die Rückstellung nicht, sinkt der Gewinn nachträglich." },
+    { "icon": "gear", "titel": "Zukauf Apollo", "kurz": "Mehr Schulden, Integration offen.", "text": "Skyward übernahm zum 1. Januar 2026 Apollo, das zehn Lloyd's-Syndikate verwaltet. Die Kreditschulden stiegen bis Ende September 2026 auf 417,0 Mio. $, Ende 2025 waren es 100,4 Mio. $." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte von Skyward brachte 2025 die meisten Bruttoprämien?",
+    "optionen": ["Bürgschaften", "Agrar und Kredit", "Managerhaftpflicht"],
+    "richtig": 1,
+    "text": "Agrar- und Kredit(rück)versicherung: 346,2 Mio. $ Bruttoprämien, vor Spezialprogrammen mit 322,7 Mio. $."
+  },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Firmen, die Risiken absichern, meist über Makler, Agenten und Programmpartner." },
+      { "icon": "shield", "titel": "Wofür", "text": "Policen in neun Sparten, darunter Ernten, Bürgschaften, Bau, Unfall und Gesundheit." },
+      { "icon": "cal", "titel": "Wie das Geld fließt", "text": "Beiträge im Voraus, dazu Zinsen: 2025 verdiente Prämien 1.304,5, Kapitalerträge 83,6 Mio. $." }
+    ],
+    "beleg": [5, 0]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Die Policen verlangen laut Bericht Fachwissen beim Prüfen und Regulieren von Schäden; der Preis zählt trotzdem: Schaden-Kosten-Quote 2025 89,3 % (2024: 92,3 %).",
+    "vergleich": [
+      { "name": "Markel", "text": "Nennt der Bericht als Wettbewerber bei Spezialversicherungen." },
+      { "name": "W. R. Berkley", "text": "Nennt der Bericht als Wettbewerber bei Spezialversicherungen." }
+    ],
+    "begruendung": "Der Bericht nennt elf Wettbewerber und den Preis als einen Wettbewerbsfaktor. Der Schutz liegt im Fachwissen je Sparte, nicht in einer Marktführerschaft.",
+    "beleg": [5, 0]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-05", "art": "ergebnis", "text": "Drittes Quartal 2026: Bruttoprämien 803,5 Mio. $ (plus 9,0 %), Gewinn 49,8 Mio. $ nach 45,9 Mio. $, Schaden-Kosten-Quote 89,9 %.", "beleg": [3] },
+    { "datum": "2026-08-20", "art": "chefwechsel", "text": "Finanzchef Mark Haushill kündigt den Ruhestand zum 31.03.2027 an; Nachfolgerin wird Taryn McHarg, bisher Finanzchefin von Apollo.", "beleg": [4] }
+  ],
+  "belege": [
+    { "titel": "Skyward Specialty: Ergebnisse viertes Quartal 2025 (Pressemitteilung, SEC 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1519449/000151944926000005/earningsrelease-ex9914q2025.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Reinsurance News: Skyward Specialty reports $43.2m net income and improved COR for Q4'25", "url": "https://www.reinsurancene.ws/skyward-specialty-reports-43-2m-net-income-and-improved-cor-for-q425", "abgerufen": "2026-12-06" },
+    { "titel": "Skyward Specialty: Quartalsbericht drittes Quartal 2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/1519449/000151944926000063/skwd-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Skyward Specialty: Ergebnisse drittes Quartal 2026 (Pressemitteilung, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1519449/000151944926000059/earningsrelease-ex9913q2026.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Skyward Specialty: Wechsel im Finanzvorstand angekündigt (Form 8-K, 20.08.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1519449/000151944926000056/skwd-20260820.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Skyward Specialty: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1519449/000151944926000015/skwd-20251231.htm", "abgerufen": "2026-12-13" }
+  ]
+}

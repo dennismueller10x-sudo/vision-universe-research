@@ -18,7 +18,7 @@
    Kein Score und keine Wertung der Aktie: Die Stufe (gering … sehr hoch) ordnet nur die Höhe der Short-Quote ein.
    ========================================================================= */
 
-export const SCHEMA = "short-data-1.0.0";
+export const SCHEMA = "short-data-1.1.0";
 export const OUT_DIR = "quant/data/market/short";
 export const VOLUME_DAYS = 20;
 export const THRESHOLD_DAYS = 10;
@@ -165,7 +165,54 @@ export function buildRows({ universe, volume, threshold, si }) {
     }
     if (Object.keys(row).length) rows[t] = row;
   }
+  counts.withPressure = addPressure(rows);
   return { rows, counts };
+}
+
+/* Short-Druck (ab short-data-1.1.0): ein Wert 0–99, beschreibend, kein Quant-Faktor und nicht im Gesamtwert.
+   Bausteine je Aktie als Rang unter allen Aktien mit diesem Baustein (Mittelrang, 0–1):
+     q Short-Quote (Anteil der ausstehenden Aktien)  Gewicht 0,40
+     d Days to Cover                                  Gewicht 0,30
+     g Veränderung zum Stichtag davor                 Gewicht 0,20
+     v Short-Anteil am Umsatz, Ø 20 Tage              Gewicht 0,10
+   Pflicht sind q und d; fehlt g oder v, verteilen sich die Gewichte auf die vorhandenen. Der Wert ist der Rang der
+   gewichteten Summe unter allen Aktien mit Wert (×100, abgerundet, 0–99): 80 heißt höher als rund 80 % der US-Aktien mit Short-Daten. */
+export const PRESSURE_WEIGHTS = { q: 0.4, d: 0.3, g: 0.2, v: 0.1 };
+export const PRESSURE_BANDS = [
+  { id: "VERY_HIGH", min: 90, label: "Sehr hoch" },
+  { id: "HIGH", min: 75, label: "Hoch" },
+  { id: "MID", min: 45, label: "Mittel" },
+  { id: "LOW", min: 0, label: "Niedrig" }
+];
+export function pressureBand(score) { return finite(score) ? PRESSURE_BANDS.find((b) => score >= b.min) : null; }
+/** Mittelrang 0–1 je Wert: (Anzahl kleiner + halbe Anzahl gleich) / n. */
+export function midRanks(values) {
+  const sorted = [...values].sort((a, b) => a - b), n = sorted.length, out = new Map();
+  for (let i = 0; i < n;) { let j = i; while (j < n && sorted[j] === sorted[i]) j++; out.set(sorted[i], (i + (j - i) / 2) / n); i = j; }
+  return out;
+}
+export function addPressure(rows) {
+  const parts = {
+    q: (r) => r.si && finite(r.si.pct) ? r.si.pct : null,
+    d: (r) => r.si && finite(r.si.dtc) ? r.si.dtc : null,
+    g: (r) => r.si && finite(r.si.chg) ? r.si.chg : null,
+    v: (r) => r.vol && finite(r.vol.r20) ? r.vol.r20 : null
+  };
+  const ranks = {};
+  for (const [k, f] of Object.entries(parts)) ranks[k] = midRanks(Object.values(rows).map(f).filter((x) => x != null));
+  const raw = {};
+  for (const [t, r] of Object.entries(rows)) {
+    if (parts.q(r) == null || parts.d(r) == null) continue;
+    let sum = 0, w = 0; const c = {};
+    for (const [k, f] of Object.entries(parts)) { const x = f(r); if (x == null) continue; c[k] = round(ranks[k].get(x), 3); sum += c[k] * PRESSURE_WEIGHTS[k]; w += PRESSURE_WEIGHTS[k]; }
+    raw[t] = { x: sum / w, c };
+  }
+  const final = midRanks(Object.values(raw).map((x) => x.x));
+  for (const [t, x] of Object.entries(raw)) {
+    const s = Math.floor(final.get(x.x) * 100);
+    rows[t].sp = { s, b: pressureBand(s).id, c: x.c };
+  }
+  return Object.keys(raw).length;
 }
 
 /** Teilt die Zeilen nach shardKey (core/identity.js). */

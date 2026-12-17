@@ -108,7 +108,7 @@
     var p = raw && raw.price, at = raw && raw.asOf;
     if (!p || !isNum(p.value) || p.value <= 0 || p.reason || typeof at !== 'string' || !/^\d{4}-\d{2}-\d{2}/.test(at)) return null;
     var c = raw.changePercent, ch = c && isNum(c.value) && !c.reason ? c.value : null;
-    return { value: p.value, currency: 'USD', changePct: ch, changeLabel: ch == null ? null : 'zum Vortag', kind: 'close', at: M.dateDe(at.slice(0, 10)) };
+    return { value: p.value, currency: 'USD', changePct: ch, changeLabel: ch == null ? null : 'zum Vortag', kind: 'close', at: M.dateDe(at.slice(0, 10)), date: at.slice(0, 10) };
   }
 
   /* Lange Wochenreihe (Kurs + Split-Beleg) und daraus die gepruefte Bewertung nach jedem Jahresbericht (catalog.js#historicalValuation). */
@@ -165,7 +165,7 @@
     if (def.kind === 'shares') { var s = max >= 1e9 ? [1e9, 'Mrd. Aktien'] : [1e6, 'Mio. Aktien']; return { unit: s[1], f: function (v) { return d2(v / s[0], 2); } }; }
     if (def.kind === 'ratio' || def.kind === 'growth') return { unit: '%', f: function (v) { return (v < 0 ? '−' : def.kind === 'growth' && v > 0 ? '+' : '') + d2(Math.abs(v) * 100, Math.abs(v) >= 1 ? 0 : 1); } };
     if (def.kind === 'perShare') return { unit: sym + ' je Aktie', f: function (v) { return (v < 0 ? '−' : '') + d2(Math.abs(v), 2); } };
-    return { unit: '×', f: function (v) { return (v < 0 ? '−' : '') + d2(Math.abs(v), Math.abs(v) >= 100 ? 0 : 1); } };
+    return { unit: def.unit || '×', f: function (v) { return (v < 0 ? '−' : '') + d2(Math.abs(v), Math.abs(v) >= 100 || def.unit === 'Tage' || def.unit === 'Jahre' || def.unit === 'von 9' ? 0 : 1); } };
   }
 
   /* ------------------------------------------------------------ Balkendiagramm (HTML, scharf auf jedem Display)
@@ -1073,7 +1073,16 @@
     var host = el('div', { class: 'fu-shead' });
     var SN = global.VUStockNavigator, SCX = global.VUCore && global.VUCore.StockContext, ctx = null;
     try { ctx = SN && SCX ? SCX.fromUs(t, { name: co && co.name }) : null; } catch (e) { ctx = null; }
-    if (ctx) { SN.head(host, { ctx: ctx, current: 'fundamental', name: (co && co.name) || t, exchange: co && co.exchange, price: co && co.quote, back: { href: '#/', label: 'Fundamental' }, others: others || undefined }); return host; }
+    if (ctx) {
+      var hd = SN.head(host, { ctx: ctx, current: 'fundamental', name: (co && co.name) || t, exchange: co && co.exchange, price: co && co.quote, back: { href: '#/', label: 'Fundamental' }, others: others || undefined });
+      /* Vorläufiger Sitzungskurs, solange der amtliche Schluss der Sitzung fehlt (Owner-Lesart 11.12.2026, core/session-quote.js). */
+      var SQ = global.VUCore && global.VUCore.SessionQuote;
+      /* Variante G (Owner 12.12.2026): dazu die Box Vorbörse/Nachbörse unter dem Kurs (assets/vu-day-chart.js#attachHead). */
+      var DC = global.VUDayChart, q = co && co.quote;
+      if (DC && DC.attachHead && q) DC.attachHead(hd, t, typeof q.value === 'number' && /^\d{4}-\d{2}-\d{2}/.test(String(q.date || '')) ? { value: q.value, date: String(q.date).slice(0, 10) } : null, q, { range: '1T' });
+      else if (SQ && q) SQ.attach(hd, t, q);
+      return host;
+    }
     host.append(el('header', { class: 'fu-head' }, [backLink('#/', 'Fundamental'), el('h1', { class: 'fu-h1', text: (co && co.name) || t })]));
     return host;
   }
@@ -1825,9 +1834,9 @@
 
   /* ------------------------------------------------------------ 5 Finanzen */
   var STATEMENTS = {
-    guv: { label: 'GuV', title: 'Gewinn- und Verlustrechnung', chart: ['revenue', 'net_income'], rows: ['revenue', 'revenue_growth', 'gross_profit', 'gross_margin', 'research_and_development', 'operating_income', 'operating_margin', 'ebitda', 'depreciation_and_amortization', 'pretax_income', 'income_tax_expense', 'tax_rate', 'net_income', 'net_margin', 'eps_diluted', 'diluted_weighted_average_shares', 'stock_based_compensation'] },
-    bilanz: { label: 'Bilanz', title: 'Bilanz', chart: ['total_assets', 'stockholders_equity'], rows: ['total_assets', 'cash_and_equivalents', 'total_debt', 'long_term_debt', 'net_debt', 'stockholders_equity', 'equity_ratio', 'debt_to_equity', 'net_debt_ebitda', 'shares_outstanding', 'book_value_per_share'] },
-    cashflow: { label: 'Cashflow', title: 'Kapitalflussrechnung', chart: ['operating_cash_flow', 'free_cash_flow'], rows: ['operating_cash_flow', 'capital_expenditures', 'capex_ratio', 'free_cash_flow', 'fcf_margin', 'fcf_per_share', 'cash_conversion', 'dividends_paid', 'payout_ratio', 'stock_based_compensation'] }
+    guv: { label: 'GuV', title: 'Gewinn- und Verlustrechnung', chart: ['revenue', 'net_income'], rows: ['revenue', 'net_interest_income', 'premiums_earned', 'revenue_growth', 'gross_profit', 'gross_margin', 'research_and_development', 'operating_income', 'operating_margin', 'ebitda', 'depreciation_and_amortization', 'pretax_income', 'income_tax_expense', 'tax_rate', 'net_income', 'net_margin', 'eps_diluted', 'diluted_weighted_average_shares', 'stock_based_compensation'] },
+    bilanz: { label: 'Bilanz', title: 'Bilanz', chart: ['total_assets', 'stockholders_equity'], rows: ['total_assets', 'cash_and_equivalents', 'total_debt', 'long_term_debt', 'net_debt', 'stockholders_equity', 'equity_ratio', 'debt_to_equity', 'net_debt_ebitda', 'current_assets', 'current_liabilities', 'working_capital', 'current_ratio', 'quick_ratio', 'interest_coverage', 'days_inventory', 'days_receivables', 'goodwill', 'goodwill_ratio', 'loan_deposit_ratio', 'altman_z', 'shares_outstanding', 'book_value_per_share'] },
+    cashflow: { label: 'Cashflow', title: 'Kapitalflussrechnung', chart: ['operating_cash_flow', 'free_cash_flow'], rows: ['operating_cash_flow', 'capital_expenditures', 'capex_ratio', 'free_cash_flow', 'fcf_margin', 'fcf_per_share', 'cash_conversion', 'ffo_estimate', 'ffo_per_share', 'dividends_paid', 'payout_ratio', 'share_repurchases', 'shareholder_payout', 'stock_based_compensation'] }
   };
   function financeView(co, r) {
     var t = co.t, b = co.book, cu = cur(co), tab = STATEMENTS[r.tab] ? r.tab : 'guv', period = r.period === 'quarterly' ? 'quarterly' : 'annual', span = period === 'quarterly' ? '8' : '5';
@@ -1844,6 +1853,8 @@
       var st = STATEMENTS[tab], cols = period === 'quarterly' ? b.quarters.map(function (q) { return q.fy * 4 + q.q - 1; }) : b.years.slice();
       var defs = st.rows.map(function (id) { return C.BY_ID[id]; }).filter(function (d) { return period === 'annual' || d.q; });
       var series = {}; defs.forEach(function (d) { var m = {}; C.seriesOf(b, d, period).forEach(function (x) { m[x.key] = x; }); series[d.id] = m; });
+      var notes = [], noteOf = function (code) { var text = C.reason(code || null), i = notes.indexOf(text); if (i < 0) { notes.push(text); i = notes.length - 1; } return String.fromCharCode(97 + i); };
+      var gap = function (x) { return ['–', el('sup', { class: 'fu-gapnote', text: noteOf(x && x.reason) })]; };
       // nur Spalten, in denen mindestens eine Zeile einen Wert hat; neueste zuerst
       cols = cols.filter(function (k) { return defs.some(function (d) { return series[d.id][k] && isNum(series[d.id][k].v); }); }).reverse();
       var chartAll = cols.slice(0, period === 'quarterly' ? 8 : 12).reverse();
@@ -1861,10 +1872,13 @@
           el('tbody', {}, defs.map(function (d) {
             var sub = d.kind === 'ratio' || d.kind === 'growth' || d.kind === 'multiple';
             return el('tr', { class: sub ? 'is-sub' : '' }, [el('th', { scope: 'row' }, el('a', { href: href(t, 'kennzahl', '&k=' + d.id + (period === 'quarterly' ? '&p=q' : '')) }, short(d.label)))].concat(cols.slice().reverse().map(function (k, i, arr) {
-              var x = series[d.id][k];
-              return el('td', { class: 'r fu-num' + (i === arr.length - 1 ? ' is-cur' : '') + (x && isNum(x.v) ? '' : ' is-none'), text: x && isNum(x.v) ? (msc && d.kind === 'money' ? msc.f(x.v) : compactVal(d, x.v, cu)) : '–' });
+              var x = series[d.id][k], cls = 'r fu-num' + (i === arr.length - 1 ? ' is-cur' : '');
+              if (x && isNum(x.v)) return el('td', { class: cls, text: msc && d.kind === 'money' ? msc.f(x.v) : compactVal(d, x.v, cu) });
+              // Jede Luecke mit Grund als Fussnote, wie in der Bewertungstabelle (Owner 05.12.2026).
+              return el('td', { class: cls + ' is-none', title: C.reason(x && x.reason || null) }, gap(x));
             })));
           }))])),
+        notes.length ? el('ul', { class: 'fu-gapnotes' }, notes.map(function (t, i) { return el('li', {}, [el('sup', { class: 'fu-gapnote', text: String.fromCharCode(97 + i) }), ' ' + t]); })) : null,
         el('p', { class: 'fu-note', text: (period === 'quarterly' ? 'Eigenständige Quartale (aus Halbjahres- und Jahreswerten herausgerechnet, wo nötig). ' : '') + fyNote(b) + ' · Beträge in ' + (cu === 'USD' ? 'US-Dollar' : cu) + ' · Zeile antippen für Verlauf und Quelle.' }));
     }
     paint();
@@ -1881,7 +1895,7 @@
     ['finanzen', 'income', 'Finanzen', 'Gewinn und Verlust, Bilanz, Cashflow'],
     ['vergleich', 'company', 'Branchenvergleich', 'Wettbewerber, Branche, Sektor'],
     ['kennzahlen', 'growth', 'Alle Kennzahlen', 'Suchen, Verlauf, Branchenvergleich'],
-    ['dividende', 'dividend', 'Dividende', 'Rendite, Ausschüttungen, Ausschüttungsquote'],
+    ['dividende', 'dividend', 'Dividende', 'Rendite, Ausschüttungen, Wachstum, Jahre mit Erhöhung'],
     ['analysten', 'analysts', 'Analysten', 'Einstufungen, Angabe Dritter'],
     ['bewertung', 'valuation', 'Bewertung', 'KGV, KUV, KBV, EV/EBITDA, FCF-Rendite'],
     ['aktie', 'share', 'Aktie & Kapital', 'Aktienanzahl, Rückkäufe, Aktienvergütung'],
@@ -1901,8 +1915,8 @@
     var a = r.sub, t = co.t, back = a === 'aktie' || a === 'unternehmen' ? [href(t, 'mehr'), 'Weitere Bereiche'] : null;
     var title = AREAS[a], d = AREA_LIST.filter(function (x) { return x[0] === a; })[0];
     var head = compactHead(t, co, title, d ? d[3] : null, back);
-    if (a === 'dividende') return [head].concat(metricBlock(co, ctx, ['dividend_yield', 'dividends_paid', 'dividends_per_share', 'payout_ratio']), [chartFor(co, 'dividends_paid'), histChart(co, 'dividend_yield')]);
-    if (a === 'aktie') return [head].concat(metricBlock(co, ctx, ['shares_outstanding', 'diluted_weighted_average_shares', 'share_change', 'stock_based_compensation', 'eps_diluted', 'book_value_per_share']), [chartFor(co, 'diluted_weighted_average_shares'), splitNote(co)]);
+    if (a === 'dividende') return [head].concat(metricBlock(co, ctx, ['dividend_yield', 'dividends_paid', 'dividends_per_share', 'payout_ratio', 'dividend_growth', 'dividend_streak', 'shareholder_payout']), [chartFor(co, 'dividends_paid'), histChart(co, 'dividend_yield')]);
+    if (a === 'aktie') return [head].concat(metricBlock(co, ctx, ['shares_outstanding', 'diluted_weighted_average_shares', 'share_change', 'share_repurchases', 'stock_based_compensation', 'eps_diluted', 'book_value_per_share']), [chartFor(co, 'diluted_weighted_average_shares'), splitNote(co)]);
     if (a === 'bewertung') return [head, withUniverse(co, function () { return [el('div', { class: 'fu-kgrid' }, C.METRICS.filter(function (m) { return m.cat === 'bewertung'; }).map(function (m) { return kpiTile(co, m.id, ctx); }))].concat(isNum(ctx.snap.pe) && isNum(ctx.snap.peMedian) ? [gauge('KGV', ctx.snap.pe, ctx.snap.peMedian, 'Median aller US-Aktien')] : []); }),
       valuationTable(co),
       more('Wie wird bewertet?', [el('p', { text: 'Alle Kennzahlen zum Schlusskurs' + (ctx.snap.priceDate ? ' vom ' + M.dateDe(ctx.snap.priceDate) : '') + ' und den zuletzt gemeldeten Zahlen (letzte zwölf Monate, Bilanz zum letzten Geschäftsjahresende). Ist die Aktienbasis nicht plausibel, wird kein Börsenwert und damit keine Bewertung gezeigt.' })])];

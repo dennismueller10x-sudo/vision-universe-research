@@ -26,12 +26,12 @@ const WF = join(ROOT, ".github/workflows");
 const OWNER = "security-master-eligibility.yml";
 
 /* Stand 29.11.2026: Schritte, die abgeleitete UF-Pfade noch ohne Neubau schreiben (Zahl = Anzahl gleichnamiger
-   Schritte). Folge-PRs je Workflow; darf nur kleiner werden. */
+   Schritte). Folge-PRs je Workflow; darf nur kleiner werden. 11.12.2026: market-data-refresh und europe-discover-refresh
+   bauen nach dem Rebase die globale Suche neu (GLOBAL.json, home.json; Vertragstest GS); den Rest der Discover-Daten
+   schreibt market-data-refresh selbst als Erzeuger, Europa nur den eigenen Europa-Ordner. */
 const OFFEN = {
   "currency-fx-verify.yml#Berichte in den Zweig": 1,
-  "europe-discover-refresh.yml#Commit producer-owned display artifacts": 1,
   "intraday-snapshots.yml#Commit und Push": 1,
-  "market-data-refresh.yml#Commit und Push": 1,
   "multi-asset-data.yml#Bericht in den Zweig": 4,
   "pipeline-intraday.yml#Bericht in den Zweig": 1,
   "pipeline-weekly.yml#Commit und Push": 3,

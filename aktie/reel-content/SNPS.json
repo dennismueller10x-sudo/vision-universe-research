@@ -1,0 +1,122 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "SNPS",
+  "stand": "2026-12-13",
+  "datenstand": "2026-07-31",
+  "hook": "Chips werden am *Bildschirm* gebaut, lange vor der Fabrik.",
+  "satz": "Synopsys liefert Software und fertige Schaltungsbausteine, mit denen Halbleiterfirmen ihre Chips entwerfen und prüfen.",
+  "karte": "Software für den Chip-Entwurf",
+  "bausteine": [
+    { "icon": "code", "name": "Entwurf" },
+    { "icon": "chip", "name": "Chip-Bausteine" },
+    { "icon": "flask", "name": "Simulation" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mrd. $",
+    "items": [
+      { "name": "Design Automation", "icon": "code", "umsatz": 5.3, "gewinn": 2.21, "text": "Software und Prüf-Hardware für den Chip-Entwurf, seit 2025 mit Ansys. 5,30 Mrd. $ Umsatz, 2,21 Mrd. $ bereinigtes Ergebnis." },
+      { "name": "Design IP", "icon": "chip", "umsatz": 1.75, "gewinn": 0.42, "text": "Lizenzen für fertige Schaltungsteile, die Kunden in ihre Chips einbauen. 1,75 Mrd. $ Umsatz, 0,42 Mrd. $ bereinigtes Ergebnis." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Lizenzen auf Zeit", "icon": "loop", "anteil": 49, "text": "Kunden zahlen über die Laufzeit für die Nutzung der Software. 3,49 Mrd. $." },
+      { "name": "Einmal-Erlöse", "icon": "box", "anteil": 29, "text": "Produkte, deren Umsatz sofort gebucht wird, etwa Hardware und Bausteine. 2,01 Mrd. $." },
+      { "name": "Wartung und Service", "icon": "gear", "anteil": 22, "text": "Updates, Betreuung und Entwicklungsdienste. 1,55 Mrd. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel vom Umsatz bringt die größere Sparte Design Automation?",
+    "antwort": 75,
+    "einheit": "%",
+    "text": "5,30 von 7,05 Mrd. $ Umsatz kamen im Geschäftsjahr 2025 aus Design Automation, das sind rund 75 %."
+  },
+  "staerken": [
+    { "icon": "lock", "titel": "Lizenzen auf Zeit", "kurz": "Software meist 2 bis 3 Jahre.", "text": "Laut Jahresbericht läuft die Softwarelizenz typischerweise zwei bis drei Jahre. In dieser Zeit arbeiten Chip-Entwickler mit denselben Werkzeugen." },
+    { "icon": "cal", "titel": "Hoher Auftragsbestand", "kurz": "Rund 14 Mrd. $ Ende Oktober 2026.", "text": "Der Auftragsbestand lag zum Ende des Geschäftsjahres 2026 (31.10.2026) bei rund 14 Mrd. $, nach 11,4 Mrd. $ ein Jahr zuvor, und damit über einem Jahresumsatz von 9,77 Mrd. $." },
+    { "icon": "flask", "titel": "Ansys erweitert das Angebot", "kurz": "Vom Chip zum ganzen Gerät.", "text": "Mit der 2025 abgeschlossenen Übernahme von Ansys kam Simulationssoftware für ganze Systeme dazu. Im Geschäftsjahr 2026 (bis 31.10.2026) trug Ansys 3,03 von 9,77 Mrd. $ Umsatz bei." }
+  ],
+  "risiken": [
+    { "icon": "globe", "titel": "Exportregeln für China", "kurz": "Sie haben das IP-Geschäft gebremst.", "text": "US-Exportbeschränkungen gegenüber China bremsten 2025 das Geschäft mit Chip-Bausteinen. In den neun Monaten bis 31.07.2026 kamen 0,71 von 7,16 Mrd. $ Umsatz aus China." },
+    { "icon": "users", "titel": "Abhängig von Großkunden", "kurz": "Ein Auftragsfertiger fragte weniger nach.", "text": "Laut Jahresbericht 2025 belastete schwächere Nachfrage eines großen Auftragsfertigers die Sparte Design IP. Im Geschäftsjahr 2026 wuchs ihr Umsatz von 1,75 auf 1,86 Mrd. $." },
+    { "icon": "gear", "titel": "Große Übernahme zu verdauen", "kurz": "Ansys muss eingegliedert werden.", "text": "Im Geschäftsjahr 2026 lag der operative Gewinn (GAAP) bei 1,03 Mrd. $ auf 9,77 Mrd. $ Umsatz. Für den Umbau mit Stellenabbau rechnet Synopsys mit 425 bis 500 Mio. $ Kosten." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte bringt bei Synopsys den meisten Umsatz?",
+    "optionen": ["Design IP", "Design Automation", "Chip-Fertigung"],
+    "richtig": 1,
+    "text": "Design Automation brachte 5,30 von 7,05 Mrd. $ Umsatz. Synopsys fertigt selbst keine Chips."
+  },
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "users",
+        "titel": "Wer zahlt",
+        "text": "Chip- und Elektronikfirmen; wenige Großkunden stehen laut Bericht für einen großen Umsatzteil."
+      },
+      {
+        "icon": "code",
+        "titel": "Wofür",
+        "text": "Software und Prüf-Hardware für den Chip-Entwurf, fertige Schaltungsbausteine und Simulation (Ansys)."
+      },
+      {
+        "icon": "loop",
+        "titel": "Wie das Geld fließt",
+        "text": "Meist Lizenzen auf Zeit über etwa 2 bis 3 Jahre; Bausteine je Entwurf, teils mit Gebühr je Stück."
+      }
+    ],
+    "beleg": [
+      1,
+      2
+    ]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Chip-Software wird meist für 2 bis 3 Jahre lizenziert; Aufträge von rund 14 Mrd. $ (Okt. 2026) übersteigen den Jahresumsatz von 9,77 Mrd. $.",
+    "vergleich": [
+      {
+        "name": "Cadence",
+        "text": "Nennt Synopsys im Jahresbericht als Hauptwettbewerber; Umsatz 2025: 5,30 Mrd. $ nach 7,05 Mrd. $ bei Synopsys."
+      },
+      {
+        "name": "Siemens EDA",
+        "text": "Cadence führt Siemens EDA im Jahresbericht 2025 unter den Hauptwettbewerbern auf."
+      }
+    ],
+    "beleg": [
+      1,
+      2,
+      5
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-12-08",
+      "art": "ergebnis",
+      "text": "Geschäftsjahr 2026: Umsatz 9,77 Mrd. $ nach 7,05 Mrd. $; Auftragsbestand rund 14 Mrd. $.",
+      "beleg": [
+        2
+      ]
+    },
+    {
+      "datum": "2026-08-12",
+      "art": "chefwechsel",
+      "text": "Rechtschefin Janet Lee scheidet bis spätestens 31.12.2026 aus; bis Juni 2027 berät sie Synopsys.",
+      "beleg": [
+        6
+      ]
+    }
+  ],
+  "belege": [
+    { "titel": "Synopsys: Ergebnisse viertes Quartal und Geschäftsjahr 2025 (Pressemitteilung, Sparten)", "url": "https://news.synopsys.com/2025-12-10-Synopsys-Posts-Financial-Results-for-Fourth-Quarter-and-Fiscal-Year-2025", "abgerufen": "2026-12-06" },
+    { "titel": "Synopsys: Jahresbericht Geschäftsjahr 2025 (Form 10-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/883241/000088324125000028/snps-20251031.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Synopsys: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Form 8-K, 08.12.2026, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/883241/000119312526491035/d165275dex991.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Synopsys: Form 10-Q, Quartal bis 31.07.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/883241/000088324126000025/snps-20260731.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Synopsys: Form 8-K/A, Umbauplan 425 bis 500 Mio. $ (26.08.2026, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/883241/000119312526368858/d135796d8ka.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Cadence: Jahresbericht 2025 (Form 10-K, Abschnitt Competition)", "url": "https://s206.q4cdn.com/597110084/files/doc_downloads/2026/Mar/CDNS-FY-2025-Form-10-K.pdf", "abgerufen": "2026-12-13" },
+    { "titel": "Synopsys: Wechsel der Rechtsabteilung (Form 8-K, 12.08.2026, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/883241/000119312526345878/d148701d8k.htm", "abgerufen": "2026-12-13" }
+  ]
+}

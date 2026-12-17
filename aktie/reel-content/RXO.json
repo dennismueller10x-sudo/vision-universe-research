@@ -1,0 +1,77 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "RXO",
+  "stand": "2026-12-13",
+  "datenstand": "2026-09-30",
+  "hook": "Bewegt Fracht für Milliarden, *vermittelt* die Lkw aber nur.",
+  "satz": "US-Frachtvermittler: RXO bringt Ladungen mit unabhängigen Fuhrunternehmen zusammen und liefert schwere Waren bis ins Haus. C.H. Robinson will RXO übernehmen.",
+  "karte": "Vermittler für Lkw-Fracht",
+  "bausteine": [
+    { "icon": "truck", "name": "Lkw-Fracht" },
+    { "icon": "gear", "name": "Frachtplanung" },
+    { "icon": "home", "name": "Letzte Meile" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Truck Brokerage", "icon": "truck", "anteil": 71, "text": "Vermittlung von Lkw-Ladungen an unabhängige Fuhrunternehmen. 4,23 Mrd. $ Umsatz." },
+      { "name": "Letzte Meile", "icon": "home", "anteil": 20, "text": "Lieferung schwerer Waren wie Möbel und Geräte zum Endkunden. 1,20 Mrd. $ Umsatz." },
+      { "name": "Managed Transportation", "icon": "gear", "anteil": 9, "text": "RXO plant und steuert den gesamten Frachtverkehr für Versender. 549 Mio. $ Umsatz." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom RXO-Umsatz brachte 2025 der größte Kunde allein?",
+    "antwort": 11,
+    "einheit": "%",
+    "text": "Der größte Kunde brachte rund 653 Mio. $, das sind 11,4 % des Umsatzes. Die fünf größten zusammen rund 23 %."
+  },
+  "staerken": [
+    { "icon": "box", "titel": "Ohne eigene Lkw-Flotte", "kurz": "Wenig Kapital im Geschäft gebunden.", "text": "Im Brokergeschäft fahren unabhängige Fuhrunternehmen. RXO vermittelt nur und muss keine teure Flotte finanzieren." },
+    { "icon": "chart", "titel": "Größe nach Coyote-Kauf", "kurz": "Einer der großen US-Broker.", "text": "2024 kaufte RXO den Frachtvermittler Coyote von UPS für 1,04 Mrd. $ und zählt sich zu den größten Lkw-Brokern Nordamerikas." },
+    { "icon": "home", "titel": "Letzte Meile: Nr. 1 laut RXO", "kurz": "Schwere Waren bis ins Haus.", "text": "RXO nennt sich im 10-K den größten US-Anbieter für ausgelagerte Lieferungen schwerer Waren; einen Marktanteil nennt der Bericht nicht." }
+  ],
+  "risiken": [
+    { "icon": "scale", "titel": "Übernahme noch offen", "kurz": "Vertrag mit C.H. Robinson vom 04.10.2026.", "text": "C.H. Robinson will RXO gegen Geld und Aktien übernehmen. Aktionäre und Kartellamt müssen zustimmen, Abschluss geplant im 1. Halbjahr 2027. Unter Umständen schuldet RXO 175 Mio. $ Gebühr." },
+    { "icon": "down", "titel": "Verluste", "kurz": "2025 ein Minus von 100 Mio. $.", "text": "Bei 5,74 Mrd. $ Umsatz stand 2025 ein Nettoverlust von 100 Mio. $. In den ersten neun Monaten 2026 waren es 42 Mio. $ Verlust, erst im dritten Quartal 2026 ein kleiner Gewinn von 3 Mio. $." },
+    { "icon": "loop", "titel": "Zyklischer Frachtmarkt", "kurz": "Preise für Lkw schwanken stark.", "text": "Im dritten Quartal 2026 stieg der Umsatz je Ladung im Brokergeschäft um 48 %, vor allem durch höhere Frachtraten und Dieselpreise. Knappe Lkw-Kapazität verteuert aber auch den Einkauf." }
+  ],
+  "quiz": {
+    "frage": "Welcher Konzern verkaufte RXO 2024 den Frachtvermittler Coyote?",
+    "optionen": ["FedEx", "UPS", "DHL"],
+    "richtig": 1,
+    "text": "RXO kaufte Coyote im September 2024 von UPS für 1,04 Mrd. $."
+  },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Versender von Kleinfirmen bis Fortune 100; der größte Kunde brachte 2025 11,4 % des Umsatzes." },
+      { "icon": "truck", "titel": "Wofür", "text": "Lkw-Ladungen an unabhängige Fuhrunternehmen vergeben, dazu Frachtplanung und Schwerwaren-Lieferung." },
+      { "icon": "wallet", "titel": "Wie das Geld fließt", "text": "Preis je Sendung, per Vertrag oder kurzfristig; Erlös während der Fahrt, meist unter einer Woche." }
+    ],
+    "beleg": [1]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Nichts bindet: Verträge mit Fuhrunternehmen sind nicht exklusiv und laufen ein Jahr; 80 % des Umsatzes 2025 gingen als Transportkosten an sie.",
+    "begruendung": "Der 10-K nennt Service, Kapazität, Technik und Preis als Wettbewerbsfaktoren. Die Nettomarge lag 2020 bis 2025 zwischen −6,4 % und 3,2 %.",
+    "worauf": [
+      { "icon": "loop", "titel": "Spanne zwischen Ein- und Verkauf", "text": "Bruttomarge im 3. Quartal 2026: 14,6 % nach 16,5 % im Vorjahresquartal." },
+      { "icon": "users", "titel": "Wenige große Kunden", "text": "Der größte Kunde brachte 2025 11,4 % des Umsatzes, die fünf größten zusammen rund 23 %." },
+      { "icon": "building", "titel": "Übernahme durch C.H. Robinson", "text": "Vertrag vom 04.10.2026; Abschluss im 1. Halbjahr 2027 erwartet, bis dahin gilt der Vertrag." }
+    ],
+    "beleg": [1, 6, 3]
+  },
+  "zuletzt": [
+    { "datum": "2026-10-29", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 1,87 Mrd. $ nach 1,42 Mrd. $ im Vorjahr; Gewinn 3 Mio. $ nach 14 Mio. $ Verlust.", "beleg": [3] },
+    { "datum": "2026-10-04", "art": "uebernahme", "text": "C.H. Robinson will RXO gegen Geld und Aktien übernehmen; Abschluss im 1. Halbjahr 2027 erwartet.", "beleg": [4] }
+  ],
+  "belege": [
+    { "titel": "RXO: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, Umsatz nach Bereichen)", "url": "https://investors.rxo.com/news/news-details/2026/RXO-Announces-Fourth-Quarter-Results/default.aspx", "abgerufen": "2026-12-06" },
+    { "titel": "RXO: Jahresbericht 2025 (Form 10-K, Kunden, Coyote, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1929561/000192956126000013/rxo-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "RXO: Quartalsbericht drittes Quartal 2026 (Form 10-Q, Umsatzentwicklung, Risiken der Übernahme)", "url": "https://www.sec.gov/Archives/edgar/data/1929561/000192956126000049/rxo-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "RXO: Ergebnisse drittes Quartal 2026 (Pressemitteilung, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1929561/000192956126000046/rxo2026q3pressrelease.htm", "abgerufen": "2026-12-09" },
+    { "titel": "RXO: Form 8-K zum Übernahmevertrag mit C.H. Robinson (04.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1929561/000114036126038548/ef20083265_8k.htm", "abgerufen": "2026-12-09" },
+    { "titel": "TTNews: RXO-Ergebnisse viertes Quartal 2025", "url": "https://www.ttnews.com/articles/rxo-earnings-q4-2025", "abgerufen": "2026-12-06" },
+    { "titel": "SEC EDGAR: Geschäftszahlen von RXO aus 10-K und 10-Q (XBRL)", "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001929561.json", "abgerufen": "2026-12-13" }
+  ]
+}

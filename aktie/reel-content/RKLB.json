@@ -1,0 +1,77 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "RKLB",
+  "stand": "2026-12-13",
+  "datenstand": "2026-09-30",
+  "hook": "Die Raketenfirma, die das meiste Geld mit *Satelliten* macht.",
+  "satz": "Ein Raumfahrtunternehmen, das kleine Satelliten mit eigenen Raketen startet und dazu Satelliten und deren Bauteile selbst baut.",
+  "karte": "Raketenstarts und Satellitenbau",
+  "bausteine": [
+    { "icon": "rocket", "name": "Raketenstarts" },
+    { "icon": "antenna", "name": "Satelliten" },
+    { "icon": "chip", "name": "Bauteile" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Raumfahrtsysteme", "icon": "antenna", "umsatz": 402.8, "gewinn": 125.9, "text": "Satelliten und Bauteile wie Solarzellen und Funktechnik. 402,8 Mio. $ Umsatz, 125,9 Mio. $ Bruttogewinn." },
+      { "name": "Startdienste", "icon": "rocket", "umsatz": 199, "gewinn": 81.3, "text": "Raketenstarts mit der kleinen Electron-Rakete. 199,0 Mio. $ Umsatz, 81,3 Mio. $ Bruttogewinn." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz bringen bei Rocket Lab die Raketenstarts?",
+    "antwort": 33,
+    "einheit": "%",
+    "text": "Nur 199 von 602 Mio. $ Umsatz kamen 2025 aus Starts, rund 33 %. Der Rest kam aus Satelliten und Bauteilen."
+  },
+  "staerken": [
+    { "icon": "rocket", "titel": "Erprobte Kleinrakete", "kurz": "21 Missionen im Jahr 2025.", "text": "Rocket Lab flog 2025 nach eigenen Angaben 21 Missionen, alle erfolgreich. Nur wenige Firmen weltweit starten so regelmäßig in den Orbit." },
+    { "icon": "box", "titel": "Volle Auftragsbücher", "kurz": "3,57 Mrd. $ Auftragsbestand.", "text": "Ende September 2026 lagen Aufträge über 3,57 Mrd. $ vor, nach 1,85 Mrd. $ Ende 2025. Im dritten Quartal 2026 stieg der Umsatz auf 268 Mio. $ nach 155 Mio. $ ein Jahr zuvor." },
+    { "icon": "gear", "titel": "Alles aus einer Hand", "kurz": "Rakete, Satellit und Bauteile.", "text": "Rocket Lab baut Raketen, Satelliten und viele Bauteile selbst. 2026 kamen der Laserfunk-Spezialist Mynaric und Motiv Space Systems dazu." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Hohe Verluste", "kurz": "198 Mio. $ Verlust im Jahr 2025.", "text": "Bei 602 Mio. $ Umsatz stand 2025 ein Verlust von 198 Mio. $, von Januar bis September 2026 einer von 174 Mio. $. Neue Raketen kosten mehr, als das laufende Geschäft einbringt." },
+    { "icon": "clock", "titel": "Neue Rakete Neutron", "kurz": "Erststart auf 2027 verschoben.", "text": "Die größere Rakete Neutron ist noch nicht geflogen. Im Oktober 2026 verschob Rocket Lab den Erststart ins nächste Jahr; Verzögerungen kosten Geld." },
+    { "icon": "scale", "titel": "Große Übernahme offen", "kurz": "Iridium-Kauf braucht noch Zustimmungen.", "text": "Im Juni 2026 vereinbarte Rocket Lab die Übernahme von Iridium: 27 $ bar plus eigene Aktien je Iridium-Aktie. Dafür gab die Firma neue Aktien für 3,9 Mrd. $ aus. Behörden müssen zustimmen." }
+  ],
+  "quiz": {
+    "frage": "Womit macht Rocket Lab den meisten Umsatz?",
+    "optionen": ["Raketenstarts", "Satelliten und Bauteile", "Weltraumtourismus"],
+    "richtig": 1,
+    "text": "Rund zwei Drittel des Umsatzes kamen 2025 aus Satelliten und Bauteilen, ein Drittel aus Starts."
+  },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "building", "titel": "Wer zahlt", "text": "Behörden und Firmen: Der Staat brachte 42 % des Umsatzes in den ersten neun Monaten 2026."},
+      {"icon": "rocket", "titel": "Wofür", "text": "Starts kleiner Satelliten mit der Electron-Rakete, dazu Bau von Satelliten und Bauteilen."},
+      {"icon": "loop", "titel": "Wie das Geld fließt", "text": "58 % des Umsatzes über die Bauzeit gebucht, der Rest bei Start oder Lieferung (9 Monate 2026)."}
+    ],
+    "beleg": [3, 1]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Flugerfahrung zählt laut Jahresbericht im Wettbewerb: Electron flog bis Ende 2025 75 Missionen erfolgreich und war 2025 die zweithäufigste Orbitalrakete.",
+    "vergleich": [
+      {"name": "SpaceX", "text": "Im Jahresbericht als Wettbewerber bei Raketenstarts genannt."},
+      {"name": "Northrop Grumman", "text": "Im Jahresbericht als Wettbewerber bei Starts und im Satellitenbau genannt."}
+    ],
+    "beleg": [1, 3]
+  },
+  "zuletzt": [
+    {"datum": "2026-11-09", "art": "ergebnis", "text": "Drittes Quartal 2026: 268 Mio. $ Umsatz; Auftragsbestand 3,57 Mrd. $, davon rund 33 % binnen 12 Monaten umsatzwirksam.", "beleg": [8, 3]},
+    {"datum": "2026-06-28", "art": "uebernahme", "text": "Vertrag zur Übernahme von Iridium: 27 $ bar plus Rocket-Lab-Aktien je Iridium-Aktie; Behörden und Iridium-Aktionäre müssen zustimmen.", "beleg": [4]}
+  ],
+  "belege": [
+    { "titel": "Rocket Lab: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, SEC 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1819994/000181999426000012/rklb-02262026ex991.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Rocket Lab: Jahresbericht 2025 (Form 10-K, Spartenangaben)", "url": "https://www.sec.gov/Archives/edgar/data/1819994/000181999426000013/rklb-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Rocket Lab Announces Fourth Quarter and Full Year 2025 Financial Results", "url": "https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-announces-fourth-quarter-and-full-year-2025-financial", "abgerufen": "2026-12-06" },
+    { "titel": "Rocket Lab: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1819994/000181999426000074/rklb-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Rocket Lab: Fusionsvertrag mit Iridium Communications (Form 8-K, 29.06.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1819994/000175392626001085/g085783_8k.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Rocket Lab: Finanzierung der Iridium-Übernahme (Form 8-K, 15.09.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1819994/000175392626001769/g085951_8k.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Rocket Lab: Neutron-Erststart verschiebt sich ins nächste Jahr (Form 8-K, 14.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1819994/000181999426000067/rklb-20261014.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Rocket Lab: Abschluss der Übernahme von Mynaric (Form 8-K, 14.04.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1819994/000175392626000654/g085683_8k.htm", "abgerufen": "2026-12-09" },
+    {"titel": "Rocket Lab: Ergebnisse drittes Quartal 2026 (Form 8-K, 09.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1819994/000181999426000073/rklb-20261109.htm", "abgerufen": "2026-12-13"}
+  ]
+}

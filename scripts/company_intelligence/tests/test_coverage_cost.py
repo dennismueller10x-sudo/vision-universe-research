@@ -77,8 +77,9 @@ class CoverageCostTests(unittest.TestCase):
         # Seit 25.11.2026 (#2432, Entscheidung Steuerung): Wochenende Takt 3 h (8 Slots), Werktags sieben feste Slots
         # (00:17 03:10 05:05 07:00 09:35 12:10 20:40; keine Veroeffentlichung im Boersenfenster 13:30-21:30 UTC), Wache 30 min;
         # alle ueber den Wecker. Vorher (#2176, 21.11.2026): Wochenende 4 h, Werktags sechs Slots.
+        # Seit 14.12.2026 (Job refresh 140 min): spaeter Wochenend-Takt 20:40 statt 21:17, damit kein Lauf in 23-00 UTC reicht.
         self.assertEqual([(e['cron'],e['timer']) for e in refresh],
-            [('17 */3 * * 0,6','waker'),('17 0 * * 1-5','waker'),('10 3 * * 1-5','waker'),('5 5 * * 1-5','waker'),('0 7 * * 1-5','waker'),
+            [('17 0-18/3 * * 0,6','waker'),('40 20 * * 0,6','waker'),('17 0 * * 1-5','waker'),('10 3 * * 1-5','waker'),('5 5 * * 1-5','waker'),('0 7 * * 1-5','waker'),
              ('35 9 * * 1-5','waker'),('10 12 * * 1-5','waker'),('40 20 * * 1-5','waker')])
         watchdog=(root / '.github/workflows/company-intelligence-refresh-watchdog.yml').read_text()
         self.assertEqual(watchdog.count('cron:'),0)

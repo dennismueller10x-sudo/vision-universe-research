@@ -1,0 +1,68 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "IRTC",
+  "stand": "2026-12-13",
+  "datenstand": "2026-09-30",
+  "hook": "Ein *Pflaster*, das zwei Wochen lang jeden Herzschlag aufzeichnet.",
+  "satz": "Stellt das Herz-Pflaster Zio her, wertet die aufgezeichneten EKG-Daten mit Software und Fachleuten aus und rechnet die Untersuchung mit Krankenversicherern ab.",
+  "karte": "Herz-Pflaster mit Auswertung",
+  "bausteine": [
+    { "icon": "heart", "name": "Herz-Pflaster" },
+    { "icon": "brain", "name": "KI-Auswertung" },
+    { "icon": "health", "name": "Abrechnung" }
+  ],
+  "schaetzfrage": {
+    "frage": "Wie viel vom Umsatz bekam iRhythm 2025 von Medicare, der staatlichen US-Krankenversicherung für Ältere?",
+    "antwort": 24,
+    "einheit": "%",
+    "text": "Rund 24 % des Umsatzes kamen 2025 von Medicare. Insgesamt zahlen Versicherer und andere Kostenträger rund 83 %."
+  },
+  "staerken": [
+    { "icon": "clock", "titel": "Bis zu 14 Tage am Stück", "kurz": "Pflaster statt Kabel-Gerät.", "text": "Zio klebt auf der Brust und zeichnet das EKG bis zu 14 Tage durchgehend auf. Klassische Langzeit-EKGs laufen oft nur ein bis zwei Tage." },
+    { "icon": "brain", "titel": "Auswertung mit KI", "kurz": "Algorithmus plus Fachleute.", "text": "Eigene, von der FDA freigegebene Lern-Algorithmen erstellen erste Befunde, Fachkräfte prüfen jeden Bericht. Über zwölf Millionen Patientenberichte sind so entstanden." },
+    { "icon": "up", "titel": "Weiter Wachstum", "kurz": "Umsatz plus 14,9 % im dritten Quartal.", "text": "Im dritten Quartal 2026 stieg der Umsatz um 14,9 % auf 221,6 Mio. $, die Bruttomarge lag bei 74,2 %. Am 5. Oktober 2026 wurde Vital Connect mit einem weiteren Herzmonitor übernommen." }
+  ],
+  "risiken": [
+    { "icon": "bank", "titel": "Abhängig von Erstattung", "kurz": "Medicare setzt die Preise.", "text": "Die Vergütung durch Medicare ist streng geregelt und kann sich ändern. Sinkt die Erstattung je Untersuchung, sinkt der Umsatz direkt." },
+    { "icon": "lock", "titel": "Datendiebstahl", "kurz": "Angreifer stahlen im Juni 2026 Daten.", "text": "Im Juni 2026 erbeuteten Angreifer Daten aus extern betriebenen Geschäftsanwendungen, laut eigener Angabe auch Patientendaten. Sieben Sammelklagen wurden eingereicht." },
+    { "icon": "down", "titel": "Noch Verlust", "kurz": "44,2 Mio. $ Verlust in neun Monaten.", "text": "In den ersten neun Monaten 2026 stand ein Nettoverlust von 44,2 Mio. $. Das dritte Quartal trugen 49,8 Mio. $ Vergleichskosten, vor allem für den Patentstreit mit Baxter." }
+  ],
+  "quiz": {
+    "frage": "Wie lange kann das Zio-Pflaster das EKG aufzeichnen?",
+    "optionen": ["24 Stunden", "Bis zu 14 Tage", "Ein ganzes Jahr"],
+    "richtig": 1,
+    "text": "Bis zu 14 Tage am Stück. Danach wird das Pflaster eingeschickt und die Daten werden ausgewertet."
+  },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "health", "titel": "Wer zahlt", "text": "Krankenversicherer: 2025 kamen rund 83 % des Umsatzes von Kostenträgern, 24 % von Medicare." },
+      { "icon": "heart", "titel": "Wofür", "text": "Das Zio-Pflaster zeichnet bis zu 14 Tage das EKG auf; Software und Fachkräfte werten es aus." },
+      { "icon": "wallet", "titel": "Wie das Geld fließt", "text": "Je Leistung mit Abrechnungscode (CPT) bei Versicherern; die Erstattungssätze sind reguliert." }
+    ],
+    "beleg": [0, 2]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Zio stützt sich auf über zwölf Millionen Patientenberichte; 2025 lieferte iRhythm laut 10-K über 70 % der US-Langzeit-EKG-Dienste (LTCM).",
+    "vergleich": [
+      { "name": "BioTelemetry (Philips)", "text": "Bietet ebenfalls Fern-Herzüberwachung als Dienst; Teil von Royal Philips, einem Konzern." },
+      { "name": "Preventice (Boston Sci.)", "text": "Bietet ebenfalls Fern-Herzüberwachung als Dienst; Teil von Boston Scientific, einem Konzern." }
+    ],
+    "beleg": [0]
+  },
+  "zuletzt": [
+    { "datum": "2026-07-31", "art": "sonstiges", "text": "iRhythm und Baxter beenden ihre Patentstreitigkeiten per Vergleich: 50 Mio. $ von iRhythm, dazu gegenseitige Lizenzen.", "beleg": [5] },
+    { "datum": "2026-08-05", "art": "uebernahme", "text": "iRhythm vereinbart die Übernahme von Vital Connect für 287,5 Mio. $, davon 50 Mio. $ in Aktien.", "beleg": [6] },
+    { "datum": "2026-11-05", "art": "ergebnis", "text": "iRhythm meldet für das dritte Quartal 2026 einen Umsatz von 221,6 Mio. $, ein Plus von 14,9 %.", "beleg": [2] }
+  ],
+  "belege": [
+    { "titel": "iRhythm Holdings: Jahresbericht 2025 (Form 10-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1388658/000138865826000011/irtc-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "iRhythm Holdings: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://investors.irhythmtech.com/news/news-details/2026/iRhythm-Holdings-Announces-Fourth-Quarter-and-Full-Year-2025-Financial-Results/default.aspx", "abgerufen": "2026-12-06" },
+    { "titel": "iRhythm: Ergebnisse drittes Quartal 2026 (SEC Form 8-K, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1388658/000138865826000093/irtcq32026ex991pressrelease.htm", "abgerufen": "2026-12-09" },
+    { "titel": "iRhythm: Quartalsbericht drittes Quartal 2026 (SEC Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/1388658/000138865826000094/irtc-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "iRhythm: Cyber-Vorfall (SEC Form 8-K, 15.06.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1388658/000138865826000055/irtc-20260610.htm", "abgerufen": "2026-12-09" },
+    { "titel": "iRhythm: Vergleich mit Baxter (SEC Form 8-K, Item 1.01, 31.07.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1388658/000138865826000070/irtc-20260731.htm", "abgerufen": "2026-12-13" },
+    { "titel": "iRhythm: Fusionsvertrag Vital Connect (SEC Form 8-K, Item 1.01, 05.08.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1388658/000138865826000071/irtc-20260805.htm", "abgerufen": "2026-12-13" }
+  ]
+}

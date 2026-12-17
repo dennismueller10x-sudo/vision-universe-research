@@ -336,7 +336,8 @@ test('Katalog: keine Kehrwert-Dubletten, Zaehlung trennt definiert, verfuegbar u
   assert.ok(!ids.includes('earnings_yield') && !ids.includes('p_fcf'), 'Kehrwerte von KGV und FCF-Rendite');
   const b = bookOf('NVDA'), snap = C.snapshot(stock('NVDA'), null), list = C.catalogFor(b, { snap });
   const k = C.catalogCounts(list);
-  assert.equal(k.defined, C.METRICS.length);
+  assert.equal(k.defined, C.METRICS.filter((m) => C.applies(m, b)).length);
+  assert.ok(k.defined < C.METRICS.length, 'Bank-, Versicherer- und REIT-Kennzahlen zaehlen bei NVDA nicht mit');
   assert.equal(k.available + k.missing, k.defined);
   assert.ok(list.filter((x) => !x.available).every((x) => x.cur.v == null && !x.rows.some((r) => r.v != null)), 'fehlende Werte zaehlen nicht als verfuegbar');
 });

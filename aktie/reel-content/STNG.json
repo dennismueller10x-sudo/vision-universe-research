@@ -1,0 +1,69 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "STNG",
+  "stand": "2026-12-13",
+  "datenstand": "2026-09-30",
+  "hook": "Eine Tanker-Reederei mit mehr Bargeld als *Schulden*.",
+  "satz": "Eine Reederei mit 74 eigenen Produktentankern (Stand Oktober 2026), die Benzin, Diesel und Kerosin für Händler und Ölkonzerne über die Meere transportiert.",
+  "karte": "Reederei für Produktentanker",
+  "bausteine": [
+    { "icon": "drop", "name": "Treibstoffe" },
+    { "icon": "globe", "name": "Seewege" },
+    { "icon": "dollar", "name": "Tagesraten" }
+  ],
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der 74 Tanker sind große LR2-Schiffe?",
+    "antwort": 34,
+    "einheit": "%",
+    "text": "25 von 74 Schiffen sind LR2-Tanker, dazu kommen 35 MR- und 14 Handymax-Tanker (Stand 26.10.2026)."
+  },
+  "staerken": [
+    { "icon": "chart", "titel": "Schulden abgebaut", "kurz": "Mehr Bargeld als Schulden.", "text": "Ende September 2026 standen 2,04 Mrd. $ Barmitteln 655,0 Mio. $ Schulden gegenüber. In den neun Monaten bis 30.09.2026 tilgte Scorpio 628,4 Mio. $." },
+    { "icon": "box", "titel": "Große Flotte", "kurz": "74 Schiffe in drei Größen.", "text": "Mit 25 LR2-, 35 MR- und 14 Handymax-Tankern kann die Reederei Ladungen unterschiedlicher Größe auf vielen Routen anbieten. 2026 verkaufte sie mehrere ältere Schiffe." },
+    { "icon": "dollar", "titel": "Hohe Tageseinnahmen", "kurz": "LR2: 55.184 $ je Einsatztag.", "text": "Im dritten Quartal 2026 verdiente ein LR2-Tanker laut Mitteilung im Schnitt 55.184 $ je Einsatztag, die ganze Flotte 37.508 $." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Schwankende Frachtraten", "kurz": "Tagesraten ändern sich ständig.", "text": "Die Einnahmen hängen an den Raten für Tankertransporte. Fallen sie, sinken Umsatz und Gewinn schnell, weil Schiffe und Kredite trotzdem Geld kosten." },
+    { "icon": "globe", "titel": "Geopolitik", "kurz": "Konflikte verschieben Routen.", "text": "Kriege, Sanktionen gegen Ölexporteure oder gesperrte Seewege verändern, wie weit und wie viel Treibstoff verschifft wird." },
+    { "icon": "factory", "titel": "Neue Schiffe am Markt", "kurz": "Mehr Tanker können Raten drücken.", "text": "Werften bauen neue Tanker. Auch Scorpio hat 17 Schiffe bestellt, darunter 4 große Rohöltanker (VLCC) für 2028. Ein großes Angebot an Schiffen kann die Raten belasten." }
+  ],
+  "quiz": {
+    "frage": "Was transportieren die Tanker von Scorpio vor allem?",
+    "optionen": ["Raffinierte Treibstoffe", "Flüssiggas (LNG)", "Container"],
+    "richtig": 0,
+    "text": "Produktentanker fahren raffinierte Ölprodukte wie Benzin, Diesel und Kerosin."
+  },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "building", "titel": "Wer zahlt", "text": "Charterer, die Benzin, Diesel oder Kerosin verschiffen lassen." },
+      { "icon": "globe", "titel": "Wofür", "text": "Transport von Ölprodukten über die Meere auf Produktentankern." },
+      { "icon": "cal", "titel": "Wie das Geld fließt", "text": "Je Einsatztag: Spotraten über Pools, dazu 17 Schiffe mit Festmiete von einem Jahr und mehr." }
+    ],
+    "beleg": [1]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Für Frachtkunden zählen laut Bericht Preis, Lage, Größe, Alter und Zustand des Schiffs; der Gewinn schwankte von -234 Mio. $ (2021) bis 669 Mio. $ (2024).",
+    "begruendung": "Der Bericht nennt Preis und Schiffszustand als Wettbewerbsfaktoren. Die Gewinne folgen den Frachtraten: Verluste 2017 bis 2019 und 2021, hohe Gewinne 2022 bis 2025, kein fester Vorsprung.",
+    "worauf": [
+      { "icon": "chart", "titel": "Frachtraten", "text": "Tageseinnahme je Schiff im 3. Quartal: 26.231 $ (2025), 37.508 $ (2026)." },
+      { "icon": "globe", "titel": "Spotmarkt", "text": "Am 19.03.2026 liefen 72 von 90 eigenen Schiffen in Pools am Spotmarkt." },
+      { "icon": "scale", "titel": "Schwankender Gewinn", "text": "Gewinn 2021: -234 Mio. $, 2022: 637, 2024: 669, 2025: 344 Mio. $." }
+    ],
+    "beleg": [1, 2, 5]
+  },
+  "zuletzt": [
+    { "datum": "2026-10-28", "art": "ergebnis", "text": "Drittes Quartal 2026: 224,3 Mio. $ Gewinn, davon 152,6 Mio. $ aus Schiffsabgaben; Dividende 0,75 $ je Aktie.", "beleg": [2] },
+    { "datum": "2026-09-30", "art": "sonstiges", "text": "Scorpio vereinbart die Abgabe von drei Produktentankern und die Bestellung von vier Neubauten.", "beleg": [6] }
+  ],
+  "belege": [
+    { "titel": "Scorpio Tankers: Ergebnisse viertes Quartal 2025 (SEC Form 6-K, Anlage 99.1, mit Jahreszahlen)", "url": "https://www.sec.gov/Archives/edgar/data/1483934/000148393426000012/q42025earnings-exhibit991.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Scorpio Tankers: Jahresbericht 2025 (Form 20-F)", "url": "https://www.sec.gov/Archives/edgar/data/1483934/000148393426000021/stng-20251231.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Scorpio Tankers: Ergebnisse drittes Quartal 2026 (SEC Form 6-K, Anlage 99.1, 28.10.2026, Flotte, Verkäufe, Schulden)", "url": "https://www.sec.gov/Archives/edgar/data/1483934/000162828026067899/q32026earnings-exhibit991.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Scorpio Tankers: Mitteilung zum vierten Quartal 2025 und Dividendenerhöhung", "url": "https://www.barchart.com/story/news/178379/scorpio-tankers-inc-announces-financial-results-for-the-fourth-quarter-of-2025-and-an-increase-to-its-quarterly-dividend", "abgerufen": "2026-12-06" },
+    { "titel": "Scorpio Tankers (STNG): Telefonkonferenz zum vierten Quartal 2025", "url": "https://www.fool.com/earnings/call-transcripts/2026/02/12/scorpio-tankers-stng-q4-2025-earnings-transcript", "abgerufen": "2026-12-06" },
+    { "titel": "SEC: Scorpio Tankers, Jahresgewinne 2015 bis 2025 (XBRL-Schnittstelle)", "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001483934.json", "abgerufen": "2026-12-13" },
+    { "titel": "Scorpio Tankers: Form 6-K, Abgabe von drei Produktentankern und vier Neubauten (30.09.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1483934/000162828026063997/stng6k-09302026.htm", "abgerufen": "2026-12-13" }
+  ]
+}

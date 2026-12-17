@@ -10,6 +10,7 @@ import {assertConsumerResponses} from './browser-delivery-proof.mjs';
 import {verifyPropagation,evaluateRelease,PropagationError,CAUSE,DEFAULTS,referenceDataSha256} from './propagation-proof.mjs';
 import {attachDiagnostics,collectFailure,bounded,redactor} from './browser-diagnostics.mjs';
 import {openCompanyIntelligence} from './hydrated-consumer-review.mjs';
+import {consumerUrl} from './consumer-page.mjs';
 const require=createRequire(import.meta.url),{chromium}=require('playwright');
 const {fetchWithRetry}=require('../../company-intelligence/api/contract.js');
 const args=process.argv.slice(2),arg=(k,f)=>args.includes(k)?args[args.indexOf(k)+1]:f;
@@ -22,6 +23,20 @@ async function showChapter(page,attempts=3){
   await openCompanyIntelligence(page);
   try{await page.waitForSelector('.ci-company-intelligence h2',{state:'visible',timeout:15000});return;}
   catch(e){if(n>=attempts||e?.name!=='TimeoutError')throw e;}
+ }
+}
+/* Kapitel fertig dargestellt: Navigation genau einmal, Kapitel nicht mehr im Laden (aria-busy=false) und mit Links. Begrenzt
+   wiederholbar (3 Versuche je 15 s; vor jedem weiteren Versuch das Kapitel erneut sichtbar machen), nie ein Pruefpunkt: die
+   Pruefungen danach bleiben unveraendert: nach dem letzten Versuch faellt der Schritt ohne eigenen Fehler auf sie durch, ein
+   dauerhaft falscher Zustand scheitert also weiter mit demselben AssertionError (gleiche Klassifizierung REAL). Anlass: 09.12.2026, Pages-Lauf
+   48302748119 (achte Abschaltung). Discover hing das Kapitel nach showChapter neu ein (index.json zweimal geladen); das neue
+   Kapitel lud noch und lag im wieder geschlossenen <details>, als das 5-s-Fenster von eventually ablief -> 0 Links, REAL,
+   Rollback, Gate zu. Dieselbe Generation 4d0b98e1 hatte die Live-QA um 10:40 UTC bestanden. */
+async function chapterSettled(page,attempts=3){
+ for(let n=1;;n++){
+  try{await page.waitForFunction(()=>document.querySelectorAll('vu-navigation').length===1&&[...document.querySelectorAll('.ci-company-intelligence')].some(c=>c.getAttribute('aria-busy')==='false'&&c.querySelector('a')),null,{timeout:15000});return;}
+  catch(e){if(e?.name!=='TimeoutError')throw e;if(n>=attempts)return;}
+  try{await showChapter(page);}catch(e){if(e?.name!=='TimeoutError')throw e;return;}
  }
 }
 /* Darstellungs-Timing ist kein Pruefpunkt (Audit 21.11.2026, fuenfte Abschaltung). Begrenzt wiederholbar, nie unbegrenzt:
@@ -82,17 +97,20 @@ try{
   const r=await get('/company-intelligence/data/'+path);assert(r.ok,path+' '+r.status);const bytes=Buffer.from(await r.arrayBuffer());assert.equal(bytes.length,meta.bytes,path);assert.equal(createHash('sha256').update(bytes).digest('hex'),meta.sha256,path);
  }
  browser=await chromium.launch({headless:true,args:['--no-sandbox'],executablePath:process.env.CHROMIUM_PATH||undefined});
- const closed=await browser.newPage();await gotoWithRetry(closed,origin+'/discover/#/s/US_REAL/AAPL');await closed.waitForSelector('#research-access-gate',{timeout:45000});assert.equal(await closed.locator('.ci-company-intelligence').count(),0);await closed.close();
+ const closed=await browser.newPage();await gotoWithRetry(closed,consumerUrl(origin,'AAPL'));await closed.waitForSelector('#research-access-gate',{timeout:45000});assert.equal(await closed.locator('.ci-company-intelligence').count(),0);await closed.close();
  const state=accessStateFor(process.env.RESEARCH_ACCESS_PASSWORD);
  for(const ticker of (routine?['AAPL','XPEV']:['AAPL','NVDA','TSLA','MSFT','PLTR','GOOG','GOOGL','XPEV','BOH','SBSI','AMPY'])){
   const page=await browser.newPage({viewport:{width:390,height:860}}),errors=[],responses=[],diagnostics=attachDiagnostics(page,{origin});
   activePage=page;active={ticker,errors,responses,diagnostics};
   await page.addInitScript(({key,state})=>localStorage.setItem(key,JSON.stringify(state)),{key:STORAGE_KEY,state});
   page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.url().includes('/company-intelligence/data/'))responses.push({url:r.url(),status:r.status()});});
-  await gotoWithRetry(page,origin+'/discover/#/s/US_REAL/'+ticker,{waitUntil:'domcontentloaded'});await showChapter(page);
+  await gotoWithRetry(page,consumerUrl(origin,ticker),{waitUntil:'domcontentloaded'});await showChapter(page);
+  /* Aktienanalyse zeigt das Kapitel schon im Laden (aria-busy=true); gezaehlt und geprueft wird erst der fertige Stand
+     (14.12.2026: TSLA zaehlte 2 von 3 Datenpfaden, der dritte war noch unterwegs). Die Pruefungen selbst bleiben. */
+  await chapterSettled(page);
   const chapter=page.locator('.ci-company-intelligence');assert(!(await chapter.innerText()).includes('derzeit nicht verfügbar'),ticker);assert.deepEqual(errors,[]);await eventually(async()=>!(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)));assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
   assertConsumerResponses(responses,ticker);
-  await eventually(async()=>(await page.locator('vu-navigation').count())===1&&(await chapter.locator('a').count())>0);assert.equal(await page.locator('vu-navigation').count(),1);assert(await chapter.locator('a').count()>0);await scrollForScreenshot(chapter);const screenshot=await shoot(page,out+'/'+ticker+'-390.png');
+  await chapterSettled(page);assert.equal(await page.locator('vu-navigation').count(),1);assert(await chapter.locator('a').count()>0);await scrollForScreenshot(chapter);const screenshot=await shoot(page,out+'/'+ticker+'-390.png');
   cases.push({ticker,width:390,status:'PASS',screenshot,consumerRequests:responses});await page.close();
  }
  writeReport({status:'PASS',origin,sourceCommit:release.sourceCommit,generation:delivery.generation,verifiedAssetHashes:assetEntries.length,deliveryRetries,routine,protectedExistingAccessGate:true,noQueryOptIn:true,attempt,previousFailure,propagation:brief(propagation),cases});

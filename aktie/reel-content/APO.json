@@ -1,0 +1,72 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "APO",
+  "stand": "2026-12-13",
+  "datenstand": "2026-09-30",
+  "hook": "Ein Finanzinvestor, der vor allem von *Renten* lebt.",
+  "satz": "Ein Vermögensverwalter für Kredite und Firmenbeteiligungen, dem der Rentenversicherer Athene gehört und der dessen Kundengelder anlegt.",
+  "karte": "Vermögensverwalter mit Athene",
+  "bausteine": [
+    { "icon": "wallet", "name": "Fonds" },
+    { "icon": "shield", "name": "Renten" },
+    { "icon": "bank", "name": "Kredite" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Kapitalerträge Athene", "icon": "chart", "anteil": 60, "text": "Zinsen und Erträge aus den angelegten Geldern der Rentenkunden. 19,2 Mrd. $." },
+      { "name": "Übrige Athene-Erträge", "icon": "dots", "anteil": 13, "text": "Anlagegewinne und Erlöse aus mitgezählten Fondsgesellschaften. Rund 4,0 Mrd. $." },
+      { "name": "Prämien und Gebühren", "icon": "shield", "anteil": 12, "text": "Prämien und Produktgebühren der Kunden des Rentenversicherers. Rund 3,8 Mrd. $." },
+      { "name": "Verwaltungsgebühren", "icon": "dollar", "anteil": 7, "text": "Laufende Gebühren der Anleger auf das verwaltete Geld. 2,4 Mrd. $." },
+      { "name": "Transaktionsgebühren", "icon": "key", "anteil": 4, "text": "Gebühren für Beratung und das Einfädeln von Finanzierungen. 1,2 Mrd. $." },
+      { "name": "Erfolgsbeteiligung", "icon": "up", "anteil": 4, "text": "Anteil an Gewinnen der Fonds und Erträge aus eigenen Anlagen. Rund 1,4 Mrd. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Erlöse von Apollo kommen vom Rentenversicherer Athene?",
+    "antwort": 84,
+    "einheit": "%",
+    "text": "Rund 27,0 von 32,0 Mrd. $ Erlösen stammten 2025 aus dem Rentengeschäft von Athene."
+  },
+  "staerken": [
+    { "icon": "wallet", "titel": "Sehr viel verwaltetes Geld", "kurz": "Rund 1,07 Billionen $ am 30.09.2026.", "text": "Das verwaltete Vermögen wuchs 2025 um 25 % auf 938 Mrd. $ und lag am 30.09.2026 bei rund 1,07 Billionen $. Das Gebührenergebnis betrug 2025 rund 2,5 Mrd. $." },
+    { "icon": "shield", "titel": "Athene liefert Anlagegeld", "kurz": "Rentenkunden zahlen laufend ein.", "text": "Athene nahm 2025 brutto rund 83 Mrd. $ neue Gelder ein, in den neun Monaten bis 30.09.2026 weitere 60,6 Mrd. $. Apollo verdient an der Spanne zwischen Anlageertrag und Zusage." },
+    { "icon": "bank", "titel": "Eigene Kreditvergabe", "kurz": "309 Mrd. $ neue Finanzierungen 2025.", "text": "Apollo vergibt Kredite an Firmen und für Sachwerte selbst, statt sie nur am Markt zu erwerben. 2025 waren es nach eigenen Angaben 309 Mrd. $, im dritten Quartal 2026 allein 114 Mrd. $." }
+  ],
+  "risiken": [
+    { "icon": "pct", "titel": "Zinsen drücken Bewertungen", "kurz": "Verlust im dritten Quartal 2026.", "text": "Im Quartal bis 30.09.2026 verbuchte Apollo 1,06 Mrd. $ Verlust für die Stammaktionäre, vor allem durch Bewertungsverluste auf Anlagen von Athene nach gestiegenen Zinsen." },
+    { "icon": "down", "titel": "Kreditausfälle", "kurz": "Viel Geld steckt in privaten Krediten.", "text": "Ein großer Teil der Anlagen sind Kredite, die nicht an der Börse gehandelt werden. In einem Abschwung können mehr Schuldner ausfallen, und der Wert ist schwerer zu prüfen." },
+    { "icon": "scale", "titel": "Aufsicht und Steuern", "kurz": "Regeln können das Modell verteuern.", "text": "Versicherer brauchen Kapitalpuffer, strengere Vorgaben verteuern das Modell. In den neun Monaten bis 30.09.2026 kostete eine geänderte Steuerwahl auf Bermuda einmalig 1,7 Mrd. $." }
+  ],
+  "quiz": {
+    "frage": "Wie heißt der Rentenversicherer, der zu Apollo gehört?",
+    "optionen": ["Global Atlantic", "MetLife", "Athene"],
+    "richtig": 2,
+    "text": "Athene gehört zu Apollo und brachte 2025 den größten Teil der Erlöse."
+  },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Anleger in Fonds, Rentenkunden von Athene und Firmen, die Finanzierung suchen." },
+      { "icon": "bank", "titel": "Wofür", "text": "Apollo legt Geld in Krediten und Beteiligungen an; Athene sichert Renten." },
+      { "icon": "wallet", "titel": "Wie das Geld fließt", "text": "Gebühren auf verwaltetes Geld, Erfolgsanteile und Anlageerträge von Athene (60 % der Erlöse 2025)." }
+    ],
+    "beleg": [0, 2]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Über 70 % der gebührenpflichtigen Gelder sind laut Apollo dauerhaftes Kapital ohne feste Laufzeit; Gebührenergebnis 2025: 2,53 Mrd. $ nach 2,06 Mrd. $.",
+    "beleg": [0]
+  },
+  "zuletzt": [
+    { "datum": "2026-12-09", "art": "chefwechsel", "text": "Ab 1. Januar 2027 leitet John Zito die Apollo Asset Management; Scott Kleinman wird Vice Chair des Konzerns.", "beleg": [4] },
+    { "datum": "2026-11-03", "art": "ergebnis", "text": "Drittes Quartal 2026: Verlust von 1,1 Mrd. $ für Stammaktionäre; Gebührenergebnis rekordhoch bei 802 Mio. $.", "beleg": [2] }
+  ],
+  "belege": [
+    { "titel": "Apollo Global Management: Ergebnis-Mitteilung viertes Quartal und Gesamtjahr 2025 (Form 8-K)", "url": "https://ir.apollo.com/sec-filings/content/0001858681-26-000007/agmearningsrelease4q2025.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Apollo Reports Fourth Quarter and Full Year 2025 Results (Mitteilung)", "url": "https://ir.apollo.com/news-events/press-releases/detail/604/apollo-reports-fourth-quarter-and-full-year-2025-results", "abgerufen": "2026-12-06" },
+    { "titel": "Apollo: Ergebnis-Präsentation drittes Quartal 2026 (Form 8-K, Anlage 99.2, 03.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1858681/000185868126000063/agmearningsrelease3q2026.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Apollo: Nachrangige Anleihe über 600 Mio. $ mit Laufzeit bis 2056 (Form 8-K, 13.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1858681/000119312526460879/d143669d8k.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Apollo: Form 8-K zu Führungswechseln ab 01.01.2027 (08.12.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1858681/000185868126000074/apo-20261208.htm", "abgerufen": "2026-12-13" }
+  ]
+}

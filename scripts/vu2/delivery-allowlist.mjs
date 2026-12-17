@@ -15,8 +15,12 @@ const MODULES = read('../../core/registry/modules.json');
    nicht mehr im Paket: dann gilt die engere Grenze sizeLimitWhenStripped, und ein Rest eines Baums im Paket ist ein Fehler. */
 export const DATA_ORIGIN = read('../../core/registry/data-origin.json');
 export const dataOriginStripped = (registry = DATA_ORIGIN) => !!registry && registry.enabled === true && registry.strip === true;
+/* Pilot (16.12.2026): Solange Kandidaten offen sind (registry.candidates), liegt nur ein Teil der Baeume im Objektspeicher; die engere
+   Grenze des Gesamtumzugs (1 GB am entpackten Paket) gilt erst ohne Kandidaten. Bis dahin bleibt sizeLimit, und die Groesse des
+   komprimierten Pages-Artefakts misst scripts/ci/pages-artifact-size.mjs. */
+export const dataOriginComplete = (registry = DATA_ORIGIN) => !Array.isArray(registry && registry.candidates) || registry.candidates.length === 0;
 export function effectiveSizeLimit(registry = DATA_ORIGIN, limit = ALLOWLIST.sizeLimit) {
-  return dataOriginStripped(registry) ? {...limit, maxBytes: registry.sizeLimitWhenStripped.maxBytes, warnBytes: registry.sizeLimitWhenStripped.warnBytes} : limit;
+  return dataOriginStripped(registry) && dataOriginComplete(registry) ? {...limit, maxBytes: registry.sizeLimitWhenStripped.maxBytes, warnBytes: registry.sizeLimitWhenStripped.warnBytes} : limit;
 }
 function hasFile(dir) {
   if (!existsSync(dir)) return false;

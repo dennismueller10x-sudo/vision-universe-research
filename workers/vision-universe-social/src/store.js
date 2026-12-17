@@ -419,6 +419,32 @@ export async function readReelItems(env) {
   return out;
 }
 
+/* STORY-BILDER: die JPEG-Bytes liegen im Worker selbst, damit Meta sie ohne
+   Umweg ueber GitHub Pages abholen kann (keine Auslieferungsfenster). Der
+   Schluessel enthaelt ein Zufallstoken; die Adresse ist erst nach der
+   Vorbereitung bekannt. Lebensdauer wie die Karte. */
+const storyAssetKey = (token, n) => "story:asset:" + token + ":" + n;
+
+/* Abgelegt als Base64-Text: dieselbe Form in Workers KV und im Test-Double. */
+export async function putStoryAsset(env, token, n, bytes) {
+  if (!env.VU_SOCIAL_KV) throw new Error("KV-Bindung VU_SOCIAL_KV fehlt");
+  let bin = "";
+  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  await env.VU_SOCIAL_KV.put(storyAssetKey(token, n), btoa(bin), { expirationTtl: REEL_TTL_S });
+}
+
+export async function readStoryAsset(env, token, n) {
+  if (!env.VU_SOCIAL_KV) return null;
+  const raw = await env.VU_SOCIAL_KV.get(storyAssetKey(token, n));
+  if (!raw) return null;
+  try {
+    const bin = atob(String(raw));
+    const out = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i += 1) out[i] = bin.charCodeAt(i);
+    return out;
+  } catch (err) { return null; }
+}
+
 export { QUEUE_KEY };
 
 /* =========================================================================

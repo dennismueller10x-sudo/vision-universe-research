@@ -6,7 +6,8 @@
    Chart über die volle Breite · Zeiträume als Pillen · „In drei Sätzen“ ·
    „Analyse aus N Modulen“ (Kachel je Modul, Tipp öffnet ein Fenster mit dem
    Wichtigsten und dem Weg ins Modul) · „Das Geschäft“ · „Aus den News“ ·
-   „Mehr wie …“ · „Vergleichen“ · „Daten & Hinweise“.
+   „Mehr wie …“ · „Vergleichen“ · „Daten & Hinweise“. Unter dem Chart: der Einstieg
+   ins Unternehmens-Reel (aktie/reel.js, /aktie/#/<T>/reel).
 
    Nur Darstellung. Modell, Grafiken und Daten: assets/vu-stock-sheet.js
    (VUStockSheet.model/.draw/.data). Die Aktienseiten der Module bleiben
@@ -39,7 +40,7 @@
     var m = /^#\/([A-Za-z0-9][A-Za-z0-9. _-]{0,11})(?:\/([a-z]{1,16}))?\/?$/.exec(hash), A = root.VUCore && root.VUCore.StockAddress;
     var t = m ? (A && A.normalizeTicker ? A.normalizeTicker(m[1]) : m[1].toUpperCase()) : null;
     if (t && m[1] !== t && US_TICKER.test(t) && root.history && root.history.replaceState) root.history.replaceState(root.history.state, "", root.location.pathname + root.location.search + "#/" + t + (m[2] ? "/" + m[2] : ""));
-    return t && US_TICKER.test(t) ? { ticker: t, mod: m[2] && SHEET_IDS.indexOf(m[2]) >= 0 ? m[2] : null } : null;
+    return t && US_TICKER.test(t) ? { ticker: t, mod: m[2] && (SHEET_IDS.indexOf(m[2]) >= 0 || m[2] === "reel" || m[2] === "analyse") ? m[2] : null } : null;
   }
   function sh(title, more, attr) { return '<div class="k-sh"><h2>' + esc(title) + "</h2>" + (more ? "<button type=\"button\" class=\"k-tap\" " + (attr || "") + "><span>" + esc(more) + " ›</span></button>" : "") + "</div>"; }
   var MARK = { strong: "▲", weak: "▼", mid: "●" };
@@ -55,15 +56,32 @@
     if (!host || !st || !st.view || host.getAttribute("data-mounted") === st.ticker) return;
     host.setAttribute("data-mounted", st.ticker);
     if (st.chart) st.chart.dispose();
-    S.chart.mount(host, st.ticker, { label: st.view.name, onRange: function (r) {
-      if (state !== st) return;
-      var mv = doc.getElementById("ak-move"), since = doc.getElementById("ak-since"), note = doc.getElementById("ak-chart-note");
-      /* 1T: die amtliche Tagesveränderung zum Vortagesschluss (wie bisher), nicht der letzte 5-Minuten-Kurs. */
-      var pct = r.id === "1T" && st.view.price && isNum(st.view.price.changePct) ? st.view.price.changePct : r.pct;
-      if (mv && isNum(pct)) mv.innerHTML = D.move(pct, true);
-      if (since) since.textContent = r.label;
-      if (note && isNum(pct)) note.textContent = F.pct(pct, 1) + " · " + r.label;
-    } }).then(function (c) { if (state === st) st.chart = c; else if (c) c.dispose(); });
+    S.chart.mount(host, st.ticker, { label: st.view.name,
+      extendedReference: function () { var p = st.view && st.view.price; return p && isNum(p.value) && p.date ? { price: p.value, date: String(p.date).slice(0, 10) } : null; },
+      onRange: function (r) { if (state !== st) return; st.lastRange = r; paintHead(); } }).then(function (c) { if (state === st) st.chart = c; else if (c) c.dispose(); });
+  }
+
+  /* Kopf: Kurs, Pille und Bezugszeile. 1T: die Tagesveränderung zum Vortagesschluss - amtlich, oder solange der amtliche
+     Schluss der laufenden bzw. eben beendeten Hauptsitzung fehlt, der vorläufige Sitzungskurs (Owner-Lesart 11.12.2026,
+     core/session-quote.js: „vorläufig · Stand HH:MM Uhr MEZ“; nie Vor-/Nachbörse). Andere Zeiträume: Bewegung des Charts. */
+  function paintHead() {
+    var st = state, v = st && st.view, r = st && st.lastRange, q = st && (st.live || st.quote);
+    if (!v || !v.price) return;
+    var px = doc.getElementById("ak-price"), mv = doc.getElementById("ak-move"), since = doc.getElementById("ak-since"), note = doc.getElementById("ak-chart-note");
+    if (px) px.textContent = F.money(q ? q.value : v.price.value, v.price.currency);
+    var day = !r || r.id === "1T";
+    /* Zeigt der Kopf den vorläufigen Kurs, rechnet jede Spanne gegen genau diesen Kurs (core/session-quote.js#rangePct). */
+    var SQ = root.VUCore && root.VUCore.SessionQuote;
+    var pct = day ? (q ? q.changePct : isNum(v.price.changePct) ? v.price.changePct : r && r.pct) : q && SQ ? SQ.rangePct(r, q) : r.pct;
+    if (mv && isNum(pct)) mv.innerHTML = D.move(pct, true);
+    /* 1T: Uhrzeiten der Achse in deutscher Zeit (assets/vu-stock-sheet.js#loadIntraday) - die Zone steht dabei. */
+    var CS = root.VUCore && root.VUCore.ChartStandard, zone = r && r.id === "1T" && !q && CS && CS.berlinFromIso ? (CS.berlinFromIso(new Date().toISOString()) || {}).zone : null;
+    var label = r ? r.label : "1 Tag · zum Vortag";
+    /* Variante G (Owner 12.12.2026): im 1T keine Zeile unter dem Kurs, die Box „Vorbörse“/„Nachbörse“ steht direkt darunter. */
+    void zone;
+    if (since) { since.hidden = day; since.textContent = day ? "" : q ? label + " · Kurs " + q.label : label; }
+    if (st.dayHead) st.dayHead.setRange(day ? "1T" : r.id);
+    if (note && isNum(pct) && r) note.textContent = F.pct(pct, 1) + " · " + (day ? "zum Vortag" : r.label);
   }
 
   /* ------------------------------------------------------------- Kacheln */
@@ -76,6 +94,7 @@
   }
   function modulesHtml(v) {
     var m = v.modules, t = [];
+    if (analyseReady()) t.push(analyseTile());
     if (m.fundamental) t.push(mtile("fundamental", "Fundamental", tonePill(m.fundamental.word, m.fundamental.tone), D.bars(m.fundamental.series, 130, 62)));
     if (m.quant) t.push(mtile("quant", "Quant", tonePill(m.quant.word, "mid"), D.radar(S.model.PROFILE_KEYS.map(function (k) { return m.quant.profile[k]; }), 96)));
     if (m.technical) t.push(mtile("technical", "Technical", tonePill(m.technical.word, m.technical.tone),
@@ -89,7 +108,7 @@
         : '<svg width="120" height="54" aria-hidden="true"><path class="ak-ew-none" d="M4 44 28 20 44 32 70 8 86 24 116 14" fill="none" stroke-width="2.2" stroke-dasharray="4 5" stroke-linejoin="round"/></svg>'));
     return t.join("");
   }
-  function moduleCount(v) { return Object.keys(v.modules).length; }
+  function moduleCount(v) { return Object.keys(v.modules).length + (analyseReady() ? 1 : 0); }
   function moduleNote(v) {
     var tones = ["fundamental", "technical", "hedgefonds"].map(function (k) { return v.modules[k] && v.modules[k].word ? v.modules[k].tone : null; });
     var s = tones.filter(function (x) { return x === "strong"; }).length, w = tones.filter(function (x) { return x === "weak"; }).length;
@@ -120,6 +139,17 @@
     if (sd.threshold) r.push(["Reg-SHO-Liste", sd.threshold.on ? "Ja, seit " + sd.threshold.days + (sd.threshold.days === 1 ? " Handelstag" : " Handelstagen") : "Nein",
       "Liste der Börse für Aktien mit anhaltenden Lieferausfällen bei Leerverkäufen (Stand " + dateDe(sd.threshold.date) + ")."]);
     return r.map(function (x) { return '<div class="k-row" style="align-items:flex-start;flex-direction:column;gap:2px"><div class="k-fl k-g8" style="width:100%"><b class="k-sm k-f1">' + x[0] + '</b><span class="k-sm k-b7" style="text-align:right">' + esc(x[1]) + "</span></div>" + (explain ? '<p class="k-xs k-mut">' + esc(x[2]) + "</p>" : "") + "</div>"; }).join("");
+  }
+  /* Short-Druck: ein Wert 0–99 (Rang), mit Balken; im Fenster mit den vier Bausteinen. */
+  var SP_PARTS = [["q", "Short-Quote"], ["d", "Days to Cover"], ["g", "Veränderung zum Stichtag davor"], ["v", "Short-Anteil am Umsatz (Ø 20 Tage)"]];
+  function pressureHtml(sd, explain) {
+    var p = sd.pressure;
+    if (!p) return "";
+    return '<div class="k-mt12" id="ak-short-pressure"><div class="k-fl k-g8" style="align-items:center"><b class="k-sm k-f1">Short-Druck</b><span class="k-num" style="font-size:22px">' + p.score + '</span><span class="k-xs k-mut k-b7">von 100</span>' + tonePill(p.word, "mid", ";align-self:center") + '</div><div class="k-bar l k-mt4" style="height:8px"><i style="width:' + Math.max(2, p.score) + '%"></i></div>' +
+      (explain ? '<p class="k-xs k-mut k-mt4">Höher als rund ' + p.score + ' % der US-Aktien mit Short-Daten. Bausteine als Rang 0–100:</p>' + SP_PARTS.filter(function (x) { return isNum(p.parts[x[0]]); }).map(function (x) {
+        var v = Math.round(p.parts[x[0]] * 100);
+        return '<div class="k-fl k-g8 k-mt4 k-sm"><span class="k-f1">' + x[1] + '</span><span class="k-b7" style="width:32px;text-align:right">' + v + '</span><div class="k-bar" style="height:6px;width:90px;align-self:center"><i style="width:' + Math.max(2, v) + '%"></i></div></div>';
+      }).join("") : "") + "</div>";
   }
   function shortHead(sd) {
     return sd.pct != null
@@ -212,11 +242,11 @@
     },
     short: function (v) {
       var sd = v.shortData;
-      return '<div class="k-fl k-g10"><h2 class="k-f1" style="font-size:24px">Leerverkäufe</h2>' + xbtn() + "</div>" + shortHead(sd) +
+      return '<div class="k-fl k-g10"><h2 class="k-f1" style="font-size:24px">Leerverkäufe</h2>' + xbtn() + "</div>" + shortHead(sd) + pressureHtml(sd, true) +
         (sd.history.length > 1 ? '<div class="k-mt12 ak-bars">' + D.bars(sd.history.map(function (p) { return p[1]; }), 358, 90) + '</div><div class="k-fl k-sb k-xs k-mut k-b7 k-mt4"><span>' + esc(F.dateShort(sd.history[0][0])) + "</span><span>" + esc(F.dateShort(sd.history[sd.history.length - 1][0])) + "</span></div>" : "") +
         '<div class="k-mt8">' + shortRows(sd, true) + "</div>" +
         '<p class="k-xs k-mut k-mt12">Short-Quote: offene Short-Position geteilt durch die ausstehenden Aktien' + (sd.sharesBase ? " (" + mio(sd.sharesBase.sh) + " laut Bericht zum " + esc(dateDe(sd.sharesBase.end)) + ")" : "") +
-        ". Einordnung der Höhe: unter 5 % gering, ab 5 % erhöht, ab 10 % hoch, ab 20 % sehr hoch. Angaben Dritter (FINRA, Nasdaq, NYSE). Beschreibung, keine Empfehlung.</p>";
+        ". Einordnung der Höhe: unter 5 % gering, ab 5 % erhöht, ab 10 % hoch, ab 20 % sehr hoch." + (sd.pressure ? " Short-Druck: gewichtete Bausteine (Quote 40 %, Days to Cover 30 %, Veränderung 20 %, Umsatzanteil 10 %), als Rang unter allen US-Aktien mit Quote und Days to Cover; ab 75 hoch, ab 90 sehr hoch. Er ist kein Quant-Faktor und fließt in keinen Gesamtwert ein." : "") + " Angaben Dritter (FINRA, Nasdaq, NYSE). Beschreibung, keine Empfehlung.</p>";
     },
     hinweise: function (v) {
       var rows = [["Kurse", v.asOf.kurs ? "Schluss " + F.dateShort(v.asOf.kurs) + v.asOf.kurs.slice(0, 4) : null], ["Geschäftszahlen", v.asOf.zahlen ? "Pflichtmeldungen bis " + F.dateShort(v.asOf.zahlen) : null],
@@ -249,8 +279,174 @@
   function openPending() {
     var st = state, mod = st && st.pending;
     if (!mod || !st.view) return;
+    /* Das Reel (/aktie/#/<T>/reel) wartet nur auf seine Inhaltsdatei, nicht auf die Module. */
+    if (mod === "reel") { if (st.reelReady) { st.pending = null; if (!openReel()) clearContext(st.ticker); } return; }
     if (st.view.modules[mod]) { st.pending = null; openSheet(mod); }
     else if (st.settled) { st.pending = null; clearContext(st.ticker); }
+  }
+
+  /* ----------------------------------------------------------------- Reel
+     Das Unternehmens-Reel (aktie/reel.js, Owner 06.12.2026): Szenen aus der Aktiendatei, vertieft durch die recherchierte
+     Inhaltsdatei aktie/reel-content/<T>.json, wenn es sie gibt (Verzeichnis: reel-content/index.json). */
+  var R = root.VUReel;
+  function reelOf(st) { return R && st && st.src && st.src.detail ? R.compose(st.src.detail, st.reelContent || null) : null; }
+  function reelTeaser() {
+    var st = state, slot = doc.getElementById("ak-reel-slot"), reel = reelOf(st);
+    if (!slot) return;
+    if (!reel) { slot.innerHTML = ""; slot.hidden = true; return; }
+    var card = R.cardOf(reel.ticker), n = reel.scenes.length;
+    slot.hidden = false;
+    /* Große Reel-Karte (Owner 07.12.2026: „geht komplett unter“): Titelbild wie im Reel, Hook, Ablauf und Abspielknopf. */
+    var c = st.reelContent, q = c && c.geldquellen ? c.geldquellen.items.slice().sort(function (a, b) { return b.anteil - a.anteil; }) : [];
+    var icons = (q.length >= 3 ? q.slice(0, 3).map(function (x) { return x.icon; }) : ["chart", "dollar", "star"]);
+    var hook = c && c.hook ? esc(c.hook).replace(/\*([^*]{2,40})\*/g, "<mark>$1</mark>") : esc(reel.short) + " in " + (n >= 8 ? "2 Minuten" : "einer Minute") + " verstehen";
+    slot.innerHTML = '<button type="button" class="ak-rx k-tap" data-ak-reel aria-haspopup="dialog">' +
+      '<span class="ak-rx-tiles" aria-hidden="true">' + icons.map(function (ic, i) { return '<span class="ak-rx-t ak-rx-t' + i + '">' + R.svg(ic, 26) + "</span>"; }).join("") + "</span>" +
+      '<span class="ak-rx-kick"><span class="ak-rx-dot"></span>' + "Reel" + "</span>" +
+      '<span class="ak-rx-hook">' + hook + "</span>" +
+      '<span class="ak-rx-meta">' + esc(reel.short) + " in " + (n >= 8 ? "2 Minuten" : "einer Minute") + " · " + n + " Szenen · Quiz und Firmenkarte</span>" +
+      '<span class="ak-rx-row"><span class="ak-rx-play"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l11 7-11 7z"/></svg></span><span class="ak-rx-cta">Reel starten</span>' +
+      (card ? '<span class="ak-rx-badge">✓ Gesammelt · ' + card.p + " Punkte</span>" : "") + "</span></button>";
+  }
+  function openReel() {
+    var st = state, reel = reelOf(st);
+    if (!reel) return null;
+    if (root.history && root.history.replaceState) root.history.replaceState(root.history.state, "", root.location.pathname + root.location.search + "#/" + st.ticker + "/reel");
+    return R.open(reel, { onClose: function () { clearContext(st.ticker); if (state === st) reelTeaser(); } });
+  }
+  function loadReelContent(st) {
+    if (!R) { st.reelReady = true; return; }
+    S.data.getJSON("/aktie/reel-content/index.json").then(function (ix) {
+      return ix && ix.tickers && ix.tickers[st.ticker] ? S.data.getJSON("/aktie/reel-content/" + encodeURIComponent(st.ticker) + ".json") : null;
+    }).then(function (c) {
+      if (state !== st) return;
+      st.reelContent = c && !R.validateContent(c).length && c.ticker === st.ticker ? c : null;
+      st.reelReady = true; if (st.mode === "analyse") fillAnalyse(); else { reelTeaser(); refreshModules(); } openPending();
+    });
+  }
+
+  /* --------------------------------------------------------- Aktienanalyse
+     Owner 11.–13.12.2026: eigener Bereich unter /aktie/#/<T>/analyse, erreichbar über die Kachel „Aktienanalyse“ in
+     „Analyse aus N Modulen“. Entwurf 2 („ein Lexikon für Aktien“): oben groß das Reel, darunter ein Satz, drei Zahlen,
+     Steckbrief; dann Kapitel mit Nummer, einer Aussage als Überschrift und genau einer Grafik: Geschäft (Sparten),
+     Geldfluss, Stärken und Risiken, Berichte und Quellen. Kein Wort doppelt. Owner 17.12.2026: Company Intelligence ist
+     abgeschaltet; „Was gerade passiert“ entfällt, „Berichte und Quellen“ zeigt nur noch die SEC-Berichte aus den Daten der
+     Seite (aktie/unternehmen.js). */
+  var U = root.VUUnternehmen;
+  function analyseReady() { return !!(state && state.src && state.src.detail); }
+  function analyseTile() {
+    var st = state, parts = (reelOf(st) ? ["Reel"] : []).concat(st.flow ? ["Geldfluss"] : []);
+    if (parts.length < 2) parts.push("Steckbrief");
+    var g = '<svg class="ak-an-reelart" aria-hidden="true" width="120" height="76" viewBox="0 0 120 76">' +
+      '<rect class="ak-an-ra3" x="14" y="10" width="36" height="58" rx="8" transform="rotate(-10 32 39)"/>' +
+      '<rect class="ak-an-ra3" x="70" y="10" width="36" height="58" rx="8" transform="rotate(10 88 39)"/>' +
+      '<rect class="ak-an-ra1" x="38" y="2" width="44" height="72" rx="9"/>' +
+      '<circle class="ak-an-ra2" cx="60" cy="34" r="12"/><path class="ak-an-ra4" d="M56 28.5v11l9-5.5z"/>' +
+      '<rect class="ak-an-ra5" x="44" y="64" width="32" height="3" rx="1.5"/><rect class="ak-an-ra2" x="44" y="64" width="13" height="3" rx="1.5"/></svg>';
+    return '<a class="k-tile k-tap ak-an-tile" href="#/' + encodeURIComponent(st.ticker) + '/analyse" style="padding:13px;min-height:158px;display:flex;flex-direction:column;text-decoration:none;color:inherit">' +
+      '<div class="k-fl k-g8"><div class="k-hud" style="width:30px;height:30px;border-radius:9px">' + (R ? R.svg("play", 17) : D.icon("fundamental", 17)) + '</div><b class="k-sm">Aktienanalyse</b></div>' +
+      '<div class="k-f1 k-fl" style="justify-content:center;padding:6px 0">' + g + "</div>" + tonePill(parts.join(" · "), "plain") + "</a>";
+  }
+  function anMark(s) { return esc(s).replace(/\*([^*]{2,60})\*/g, "<mark>$1</mark>"); }
+  /* Held: das Reel. Titel ist die Schätzfrage des Reels (die Frage in Grün), sonst der Hook. */
+  function anHero(st, v) {
+    var reel = reelOf(st);
+    if (!reel) return "";
+    var c = st.reelContent || {}, n = reel.scenes.length, card = R.cardOf(reel.ticker);
+    var q = c.geldquellen && c.geldquellen.items ? c.geldquellen.items.slice().sort(function (a, b) { return b.anteil - a.anteil; }) : [];
+    var icons = q.length >= 3 ? q.slice(0, 3).map(function (x) { return x.icon; }) : c.bausteine && c.bausteine.length >= 3 ? c.bausteine.slice(0, 3).map(function (x) { return x.icon; }) : ["chart", "dollar", "star"];
+    var sf = c.schaetzfrage && c.schaetzfrage.frage ? String(c.schaetzfrage.frage) : "", title, plain;
+    if (sf) { var i = sf.slice(0, -1).search(/[.:]\s[^.:]*$/); plain = sf; title = i > 0 ? esc(sf.slice(0, i + 1)) + " <mark>" + esc(sf.slice(i + 2)) + "</mark>" : "<mark>" + esc(sf) + "</mark>"; }
+    else { plain = c.hook || v.short + " in " + (n >= 8 ? "2 Minuten" : "einer Minute"); title = c.hook ? anMark(c.hook) : esc(plain); }
+    var size = plain.length > 80 ? 25 : plain.length > 58 ? 28 : plain.length > 36 ? 32 : 37;
+    return '<button type="button" class="ak-an-hero2 k-tap" data-ak-reel aria-haspopup="dialog" aria-label="Reel starten: ' + esc(plain) + '">' +
+      '<span class="ak-an-seg" aria-hidden="true">' + new Array(Math.min(n, 16) + 1).join("<i></i>") + "</span>" +
+      '<span class="ak-an-kick">Reel</span>' +
+      '<span class="ak-an-ic" aria-hidden="true">' + icons.map(function (ic, k) { return '<span class="ak-an-i' + k + '">' + R.svg(ic, 28) + "</span>"; }).join("") + "</span>" +
+      '<span class="ak-an-ht" style="font-size:' + size + 'px">' + title + "</span>" +
+      '<span class="ak-an-play"><span class="ak-an-pb"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l11 7-11 7z"/></svg></span><span><b>' + (sf ? "Die Antwort steht im Reel" : "Reel starten") + "</b><small>" + (n >= 8 ? "2 Min" : "1 Min") + " · " + n + " Szenen · mit Quiz" + (card ? " · ✓ gesammelt" : "") + "</small></span></span></button>";
+  }
+  function anFacts(d) {
+    var z = d && d.geschaeftszahlen;
+    if (!z || z.status !== "CALCULATED" || !isNum(z.umsatzTTM)) return "";
+    var f = [[F.compact(z.umsatzTTM * 1e6, "USD"), "Umsatz, 12 Monate"]];
+    if (isNum(z.umsatzWachstum)) f.push([F.pct(z.umsatzWachstum * 100, 0), "Wachstum"]);
+    if (isNum(z.marge)) f.push([num(z.marge * 100, 0) + " %", "Nettomarge"]);
+    return '<div class="ak-an-facts k-px"><div>' + f.map(function (x) { return "<p><b>" + esc(x[0]).replace(/ (Mrd\.|Mio\.|Bio\.) /, " $1 ") + "</b><span>" + esc(x[1]) + "</span></p>"; }).join("") + "</div></div>";
+  }
+  function anRow(label, html) { return html ? '<div class="ak-an-row"><dt>' + esc(label) + "</dt><dd>" + html + "</dd></div>" : ""; }
+  function anBox(st, v) {
+    var d = st.src.detail || {}, idx = (d.indexMemberships || []).map(function (x) { return x.shortLabel || x.indexName; }).filter(Boolean);
+    var themes = (d.themes || []).filter(function (t) { return t && t.title && t.rowId; }).map(function (t) { return '<a class="ak-an-theme k-tap" href="/discover/#/c/US_REAL/' + encodeURIComponent(t.rowId) + '">' + esc(titleCase(t.title)) + "</a>"; }).join("");
+    var rows = anRow("Branche", esc([v.sector, v.industry].filter(Boolean).join(" · "))) + anRow("Börse", esc(d.exchange || "")) + anRow("Indizes", esc(idx.join(" · "))) +
+      anRow("Themen", themes ? '<span class="ak-an-themes">' + themes + "</span>" : "");
+    return rows ? '<dl class="ak-an-box k-px">' + rows + "</dl>" : "";
+  }
+  function anSec(id, no, label, h2, body) {
+    return '<section id="' + id + '" class="ak-an-s k-px"><div class="ak-an-no">' + no + " · " + esc(label) + "</div>" + (h2 ? '<h2 class="ak-an-h2">' + h2 + "</h2>" : "") + body + "</section>";
+  }
+  var AN_COL = ["#7cc4f4", "#a9b6ff", "#c8f531", "#f0abfc", "#fdba74", "#5eead4"];
+  function anSparten(st, v) {
+    var s = st.reelContent && st.reelContent.segmente, it = (s && s.items || []).filter(function (x) { return isNum(x.umsatz) && x.umsatz > 0; }).slice().sort(function (a, b) { return b.umsatz - a.umsatz; });
+    if (it.length < 2) return "";
+    if (it.length > 6) { var rest = it.slice(5), gs = rest.every(function (x) { return isNum(x.gewinn); }); it = it.slice(0, 5).concat([{ name: "Weitere", umsatz: rest.reduce(function (a, x) { return a + x.umsatz; }, 0), gewinn: gs ? rest.reduce(function (a, x) { return a + x.gewinn; }, 0) : null }]); }
+    var su = it.reduce(function (a, x) { return a + x.umsatz; }, 0), prof = it.every(function (x) { return isNum(x.gewinn) && x.gewinn >= 0; }), sg = prof ? it.reduce(function (a, x) { return a + x.gewinn; }, 0) : 0;
+    if (!(sg > 0)) prof = false;
+    var tu = it[0], tg = prof ? it.slice().sort(function (a, b) { return b.gewinn - a.gewinn; })[0] : null;
+    var h = tg && tg !== tu ? esc(tu.name) + " bringt den meisten Umsatz, <mark>" + esc(tg.name) + " den meisten Gewinn.</mark>" : tg ? esc(tu.name) + " bringt den meisten Umsatz <mark>und den meisten Gewinn.</mark>" : "Woher der Umsatz von " + esc(v.short) + " <mark>kommt.</mark>";
+    function bar(key, sum) {
+      return '<div class="ak-an-bar">' + it.map(function (x, i) { var p = x[key] / sum; return '<span style="flex:' + Math.max(p, 0.004).toFixed(4) + ";background:" + AN_COL[i % AN_COL.length] + '">' + (p >= 0.1 ? Math.round(p * 100) + " %" : "") + "</span>"; }).join("") + "</div>";
+    }
+    var unit = s.einheit || "";
+    var body = '<div class="ak-an-lab"><span>Umsatz ' + esc(s.gj || "") + "</span><span>" + esc(num(su, su >= 100 ? 0 : 1) + " " + unit) + "</span></div>" + bar("umsatz", su) +
+      (prof ? '<div class="ak-an-lab"><span>Gewinn der Sparten</span><span>' + esc(num(sg, sg >= 100 ? 0 : 1) + " " + unit) + "</span></div>" + bar("gewinn", sg) : "") +
+      '<div class="ak-an-leg">' + it.map(function (x, i) { return '<span><i style="background:' + AN_COL[i % AN_COL.length] + '"></i>' + esc(x.name) + "</span>"; }).join("") + "</div>";
+    return anSec("ak-an-gesch", "01", "Geschäft", h, body);
+  }
+  function anList(items, cls, sign) {
+    return items.map(function (x) { return '<div class="ak-an-it"><i class="' + cls + '" aria-hidden="true">' + sign + "</i><div><b>" + esc(x.titel) + "</b>" + (x.kurz ? "<span>" + esc(x.kurz) + "</span>" : "") + "</div></div>"; }).join("");
+  }
+  function anFall(c, v) {
+    var s = (c && c.staerken) || [], r = (c && c.risiken) || [];
+    if (!s.length && !r.length) return "";
+    return anSec("ak-an-sr", "03", "Stärken und Risiken", "Was " + esc(v.short) + " stark macht – <mark>und was bremst.</mark>", '<div class="ak-an-list">' + anList(s.slice(0, 4), "p", "+") + anList(r.slice(0, 4), "m", "−") + "</div>");
+  }
+  /* Berichte und Quellen (Owner 17.12.2026, ohne Company Intelligence): letzter Jahres- und Quartalsbericht aus den
+     Geldfluss-Zeilen (Accession, Datum, Formular), alle Meldungen bei der SEC, dazu die Quellen des Reels. */
+  function anDocs(st) {
+    var d = st.src.detail || {}, c = st.reelContent, rows = [];
+    if (U) U.reports(st.flow, st.filings).forEach(function (r) { rows.push([r.form, r.kind === "annual" ? "Letzter Jahresbericht" : "Letzter Quartalsbericht", U.day(r.filed), r.url]); });
+    var cik = (d.fundamentals && d.fundamentals.cik) || (st.flow && st.flow.cik) || (st.filings && st.filings.cik);
+    var edgar = U && cik && U.edgarUrl(cik);
+    if (edgar) rows.push(["SEC", "Alle Meldungen bei der SEC", "EDGAR", edgar]);
+    var bel = (c && c.belege || []).filter(function (b) { return b && b.url && /^https:\/\//.test(b.url); });
+    if (!rows.length && !bel.length) return "";
+    var body = rows.map(function (r) { return '<a class="ak-an-doc k-tap" href="' + esc(r[3]) + '" target="_blank" rel="noopener noreferrer"><em>' + esc(r[0]) + "</em><b>" + esc(r[1]) + "</b><span>" + esc(r[2]) + " ↗</span></a>"; }).join("") +
+      (bel.length ? '<details class="ak-an-bel"><summary>Quellen des Reels · ' + bel.length + "</summary>" + bel.map(function (b) { return '<a href="' + esc(b.url) + '" target="_blank" rel="noopener noreferrer">' + esc(b.titel || b.url) + " ↗</a>"; }).join("") + "</details>" : "");
+    return anSec("ak-an-docs", "04", "Quellen", "Berichte und <mark>Quellen.</mark>", body);
+  }
+  function analyseHtml(v) {
+    var st = state, c = st.reelContent, t = encodeURIComponent(v.ticker);
+    var lead = (c && c.satz) || v.what || "", hero = anHero(st, v);
+    var geld = st.flow ? '<section id="ak-an-geld" class="ak-an-s"><div class="ak-an-no k-px">02 · Geldfluss</div><div id="ak-gf-slot" hidden></div></section>' : "";
+    var secs = [anSparten(st, v), geld, anFall(c, v), anDocs(st)];
+    var NAV = [["ak-an-gesch", "Geschäft"], ["ak-an-geld", "Geld"], ["ak-an-sr", "Stärken"], ["ak-an-docs", "Quellen"]];
+    var nav = NAV.filter(function (x, i) { return secs[i]; }).map(function (x) { return '<a class="k-tap" href="#' + x[0] + '" data-ak-an-go="' + x[0] + '">' + x[1] + "</a>"; }).join("");
+    return '<div class="ak-an">' +
+      '<div class="k-px ak-an-top"><a class="ak-an-back k-tap" href="#/' + t + '">‹ ' + esc(v.short) + '</a><span class="ak-an-tk">' + esc(v.ticker) + "</span></div>" +
+      (hero ? '<div class="ak-an-hw"><h1 class="ak-sr">Aktienanalyse ' + esc(v.name) + "</h1>" + hero + "</div>" : '<h1 class="ak-an-h k-px">' + esc(v.name) + "</h1>") +
+      (lead ? '<p class="ak-an-lead k-px">' + esc(lead) + "</p>" : "") + anFacts(st.src.detail) + anBox(st, v) +
+      (nav ? '<nav class="ak-an-nav" aria-label="Kapitel der Aktienanalyse"><div>' + nav + "</div></nav>" : "") +
+      secs.join("") +
+      '<p class="ak-an-ft k-px">Zahlen aus den Berichten des Unternehmens an die SEC. Keine Empfehlung.</p></div>';
+  }
+  function fillAnalyse() {
+    var st = state, v = st.view, y = root.scrollY;
+    main.innerHTML = analyseHtml(v);
+    main.setAttribute("aria-busy", "false");
+    doc.title = "Aktienanalyse " + v.name + " (" + v.ticker + ") — Vision Universe®";
+    flowSection();
+    if (y) root.scrollTo(0, y);
   }
 
   /* ---------------------------------------------------------------- Seite */
@@ -278,7 +474,7 @@
   function shortHtml(v) {
     var sd = v.shortData;
     if (!sd) return "";
-    return sh("Leerverkäufe", "Erklärung", 'data-ak-sheet="short"') + '<div class="k-px"><button type="button" class="k-tile k-tap" data-ak-sheet="short" aria-haspopup="dialog" style="width:100%;text-align:left;display:block" id="ak-short"><div class="k-eb">Short-Quote</div>' + shortHead(sd) +
+    return sh("Leerverkäufe", "Erklärung", 'data-ak-sheet="short"') + '<div class="k-px"><button type="button" class="k-tile k-tap" data-ak-sheet="short" aria-haspopup="dialog" style="width:100%;text-align:left;display:block" id="ak-short"><div class="k-eb">Short-Quote</div>' + shortHead(sd) + pressureHtml(sd, false) +
       (sd.history.length > 1 ? '<div class="k-mt8 ak-bars">' + D.bars(sd.history.map(function (p) { return p[1]; }), 374, 70) + "</div>" : "") + '<div class="k-mt8">' + shortRows(sd, false) + '</div><p class="k-xs k-mut k-mt8">Angaben Dritter (FINRA, Börsen). Keine Empfehlung.</p></button></div>';
   }
   function poster(c) {
@@ -289,8 +485,8 @@
     var n = moduleCount(v), note = moduleNote(v), partner = S.ui.comparePartner(v), d = v.modules.discover;
     return '<header class="k-px k-fl k-g12" data-vu-stock="' + esc(v.ticker) + '" data-vu-stock-name="' + esc(v.name) + '">' + D.logo(v.ticker, "x") + '<div class="k-f1" style="min-width:0"><h1 style="margin:0;font-size:34px;line-height:1.02;overflow-wrap:anywhere">' + esc(v.short) + '</h1><div class="k-sm k-mut k-mt4">' + esc([v.what || v.rest, v.ticker].filter(Boolean).join(" · ")) + "</div>" + (v.sector || v.industry ? '<div class="k-sm k-mut k-mt4" id="ak-branche">' + esc([v.sector, v.industry].filter(Boolean).join(" · ")) + "</div>" : "") + "</div>" +
       '<button type="button" class="k-rnd k-tap k-heart" data-vsk-heart="' + esc(v.ticker) + '" aria-pressed="false" style="width:46px;height:46px">' + D.HEART + "</button></header>" +
-      (v.price ? '<div class="k-px k-fl k-g10 k-mt12" style="align-items:flex-end;flex-wrap:wrap"><span class="k-num" style="font-size:52px">' + esc(F.money(v.price.value, v.price.currency)) + '</span><div style="padding-bottom:4px" id="ak-move">' + D.move(v.price.changePct, true) + "</div></div>" +
-        '<div class="k-px k-xs k-b7 k-mut k-mt4" id="ak-since">1 Tag · zum Vortag</div>' : "") +
+      (v.price ? '<div class="k-px k-fl k-g10 k-mt12" style="align-items:flex-end;flex-wrap:wrap"><span class="k-num" style="font-size:52px" id="ak-price">' + esc(F.money(v.price.value, v.price.currency)) + '</span><div style="padding-bottom:4px" id="ak-move">' + D.move(v.price.changePct, true) + "</div></div>" +
+        '<div class="k-px k-xs k-b7 k-mut k-mt4" id="ak-since" hidden></div>' : "") +
       '<div id="ak-chart" class="k-px" style="margin-top:6px;position:relative;min-height:230px"></div><span id="ak-chart-note" class="ak-sr" aria-live="polite"></span>' +
       storyHtml(v) +
       (n ? sh("Analyse aus " + n + " Modulen", "") .replace("</h2>", "</h2>" + (note ? "<span>" + esc(note) + "</span>" : "")) + '<div class="k-px" id="ak-mods" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">' + modulesHtml(v) + "</div>" : "") +
@@ -317,12 +513,57 @@
   }
   function fill() {
     var st = state, v = st.view;
+    if (st.mode === "analyse") return fillAnalyse();
     main.innerHTML = pageHtml(v);
     lazyCovers(main);
     main.setAttribute("aria-busy", "false");
     doc.title = v.name + " (" + v.ticker + ") · Aktie — Vision Universe®";
     S.ui.bindHearts(main);
-    drawChart(); storyLine(); sparks();
+    paintHead(); drawChart(); storyLine(); sparks(); reelTeaser(); flowSection(); erweitert();
+  }
+  /* ------------------------------------------------------- Vorbörse / Nachbörse
+     Variante G (Owner 12.12.2026): genau eine Box direkt unter dem Kurs, „Vorbörse“ bzw. „Nachbörse“ mit Kurs und
+     Prozent (assets/vu-day-chart.js#headBox, Regel core/day-view.js); in der Hauptsitzung keine. Nur Anzeige (ADR-002):
+     Kurs groß, Pille und alle Module bleiben auf der Hauptsitzung. */
+  function erweitert() {
+    var st = state, row = doc.getElementById("ak-price");
+    if (!st || !st.view || !st.view.price || !row || st.dayHeadP) return;
+    if (st.dayHead) { if (st.dayHead.el.isConnected) return; st.dayHead.dispose(); st.dayHead = null; }
+    st.dayHeadP = S.chart.dayHead(row.parentNode, st.ticker, st.view.price).then(function (h) {
+      st.dayHeadP = null;
+      if (!h) return;
+      if (state !== st) { h.dispose(); return; }
+      st.dayHead = h; paintHead();
+      liveKopf(st);
+    });
+  }
+  /* Kopf tickt mit (Steuerung 14.12.2026): in der Hauptsitzung der Wert am Chartende (assets/vu-stock-sheet.js#dayLive). */
+  function liveKopf(st) {
+    if (st.liveStop || !S.chart.dayLive) return;
+    st.liveStop = S.chart.dayLive(st.ticker, st.view.price, function (x) {
+      if (state !== st) { if (st.liveStop) { st.liveStop(); st.liveStop = null; } return; }
+      st.live = x; paintHead();
+    });
+  }
+  /* ------------------------------------------------------------- Geldfluss
+     Woher das Geld kommt, wohin es geht (aktie/geldfluss.js, Owner 09.12.2026), aus den SEC-Berichten
+     (quant/data/product/geldfluss, Erzeuger products/aktie/producer/build-geldfluss.py). Ohne Zeile bleibt der Abschnitt weg. */
+  var G = root.VUGeldfluss, gfHandle = null;
+  function flowSection() {
+    var st = state, slot = doc.getElementById("ak-gf-slot");
+    if (gfHandle) { gfHandle.destroy(); gfHandle = null; }
+    if (!slot) return;
+    if (!G || !st || !st.flow) { slot.hidden = true; slot.innerHTML = ""; return; }
+    slot.hidden = false;
+    slot.innerHTML = '<div class="k-px"><div class="k-tile" style="padding:16px" id="ak-gf"></div></div>';
+    gfHandle = G.mount(doc.getElementById("ak-gf"), st.flow);
+  }
+  function loadFlow(st) {
+    var I = root.VUCore && root.VUCore.Identity;
+    if (!G || !I) return;
+    G.load(st.ticker, I.shardKey(st.ticker), S.data.getJSON).then(function (r) { if (state !== st || !r) return; st.flow = r; if (st.mode === "analyse") fillAnalyse(); else refreshModules(); });
+    /* Letzte Berichte (latestFilings, auch ohne Geldfluss-Zeile) für das Kapitel „Berichte und Quellen“ der Aktienanalyse. */
+    if (G.filings) G.filings(st.ticker, I.shardKey(st.ticker), S.data.getJSON).then(function (f) { if (state !== st || !f) return; st.filings = f; if (st.mode === "analyse") fillAnalyse(); });
   }
   /* „Mehr wie …“: die Kurslinie jeder Karte aus ihrer kanonischen Jahresreihe (bis sie da ist: der Verlauf der Discover-Karte). */
   function sparks() {
@@ -355,18 +596,26 @@
     });
   }
   function show(ticker, mod) {
-    var st = state = { ticker: ticker, range: "1J", daily: null, long: null, src: null, view: null, pending: mod || null, settled: false };
+    if (state && state.dayHead) state.dayHead.dispose();
+    if (state && state.liveStop) { state.liveStop(); state.liveStop = null; }
+    var st = state = { ticker: ticker, range: "1J", daily: null, long: null, src: null, view: null, mode: mod === "analyse" ? "analyse" : "page", pending: mod && mod !== "analyse" ? mod : null, settled: false };
     main.setAttribute("aria-busy", "true");
     root.scrollTo(0, 0);
     S.data.load(ticker).then(function (src) {
       if (state !== st) return;
-      if (!src.detail && !src.watch) { st.pending = null; clearContext(ticker); blank("Keine Daten zu " + ticker, "Für dieses Kürzel liegt keine Aktie vor."); return; }
+      if (!src.detail && !src.watch) {
+        st.pending = null;
+        clearContext(ticker); blank("Keine Daten zu " + ticker, "Für dieses Kürzel liegt keine Aktie vor."); return;
+      }
       st.src = src; st.view = S.model.summarize(src);
       fill();
+      if (S.data.sessionQuote) S.data.sessionQuote(ticker, st.view.price).then(function (q) { if (state !== st || !q) return; st.quote = q; paintHead(); });
+      loadReelContent(st);
+      loadFlow(st);
       var hedge = hedgeOf(ticker).then(function (h) { if (state !== st || !h) return; st.src.hedge = h; st.view = S.model.summarize(st.src); refreshModules(); });
       /* Das Technical-Fenster zeichnet die Kurslinie: im Modul-Kontext erst öffnen, wenn sie da ist. */
       var series = S.data.loadSeries(ticker).then(function (p) { if (state !== st) return; st.daily = p; drawChart(); storyLine(); refreshModules(); });
-      if (st.pending && st.pending !== "technical" && st.pending !== "hedgefonds") openPending();
+      if (st.pending && st.pending !== "technical" && st.pending !== "hedgefonds" && st.pending !== "reel") openPending();
       Promise.all([hedge, series]).then(function () { if (state !== st) return; st.settled = true; openPending(); }, function () { if (state === st) { st.settled = true; openPending(); } });
       S.data.getJSON("/insights/artikel.json").then(function (a) {
         if (state !== st || !a || !Array.isArray(a.artikel)) return;
@@ -380,15 +629,23 @@
     if (r) {
       doc.documentElement.setAttribute("data-state", "PAGE");
       /* Dieselbe Aktie (z. B. nach dem Schließen des Fensters oder #/<T> → #/<T>/<modul>): nicht neu laden, nur das Fenster. */
-      if (state && state.ticker === r.ticker && state.view) { if (r.mod) { state.pending = r.mod; openPending(); } return; }
+      if (state && state.ticker === r.ticker && state.view) {
+        var mode = r.mod === "analyse" ? "analyse" : "page";
+        if (mode !== state.mode) { state.mode = mode; root.scrollTo(0, 0); fill(); }
+        if (r.mod && r.mod !== "analyse") { state.pending = r.mod; openPending(); }
+        return;
+      }
       show(r.ticker, r.mod);
     }
     else if (root.location.hash.length > 2) blank("Welche Aktie willst du sehen?", "Diese Adresse nennt kein gültiges Kürzel. Suche die Aktie in Discover.");
   }
 
   main.addEventListener("click", function (e) {
-    var n = e.target.closest("[data-ak-sheet],[data-ak-track],[data-ak-compare]");
+    var go = e.target.closest("[data-ak-an-go]");
+    if (go) { e.preventDefault(); var to = doc.getElementById(go.getAttribute("data-ak-an-go")); if (to) to.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+    var n = e.target.closest("[data-ak-sheet],[data-ak-track],[data-ak-compare],[data-ak-reel]");
     if (!n || !state || !state.view) return;
+    if (n.hasAttribute("data-ak-reel")) return openReel();
     if (n.hasAttribute("data-ak-sheet")) return openSheet(n.getAttribute("data-ak-sheet"));
     if (n.hasAttribute("data-ak-track")) {
       var id = n.getAttribute("data-ak-track"), box = doc.getElementById("ak-biz");

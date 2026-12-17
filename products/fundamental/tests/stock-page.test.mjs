@@ -72,3 +72,10 @@ test('Säulen bleiben in der Karte: die globale 44-px-Mindestbreite für Knöpfe
   assert.match(CSS, /\.fu-bc\{[^}]*min-width:0!important/);
   assert.match(CSS, /\.fu-fin-c\{[^}]*min-width:0!important/);
 });
+
+test('jede Lücke in Bilanz, GuV und Cashflow trägt ihren Grund als Fußnote (Owner 05.12.2026, wie die Bewertungstabelle)', () => {
+  const stmt = APP.slice(APP.indexOf("'fu-table fu-stmt'") - 4000, APP.indexOf("'fu-table fu-stmt'") + 2500);
+  assert.match(stmt, /title: C\.reason\(x && x\.reason \|\| null\) \}, gap\(x\)/, 'Lücke ohne Grund im Tooltip und Fußnotenbuchstaben');
+  assert.match(stmt, /el\('ul', \{ class: 'fu-gapnotes' \}/, 'Fußnotenliste unter der Tabelle fehlt');
+  assert.doesNotMatch(stmt, /compactVal\(d, x\.v, cu\)\) : '–'/, 'nacktes „–“ ohne Grund');
+});

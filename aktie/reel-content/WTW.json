@@ -1,0 +1,82 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "WTW",
+  "stand": "2026-12-13",
+  "datenstand": "2026-09-30",
+  "hook": "Ein Versicherungsriese, der selbst *kein* Risiko versichert.",
+  "satz": "Ein Makler und Berater, der Unternehmen Versicherungen vermittelt und sie bei Betriebsrenten, Gesundheitsleistungen und Vergütung berät.",
+  "karte": "Versicherungsmakler und Berater",
+  "bausteine": [
+    { "icon": "shield", "name": "Makler" },
+    { "icon": "users", "name": "Beratung" },
+    { "icon": "gear", "name": "Verwaltung" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mrd. $",
+    "items": [
+      { "name": "Gesundheit & Vorsorge", "icon": "users", "umsatz": 5.3, "gewinn": 1.7, "text": "Beratung und Verwaltung rund um Betriebsrenten, Gesundheitsleistungen und Vergütung. 5,3 Mrd. $ Umsatz, 1,7 Mrd. $ operatives Ergebnis." },
+      { "name": "Risiko & Makler", "icon": "shield", "umsatz": 4.3, "gewinn": 1.1, "text": "Vermittlung von Firmenversicherungen sowie Risikoberatung und Software für Versicherer. 4,3 Mrd. $ Umsatz, 1,1 Mrd. $ Ergebnis." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Maklergeschäft", "icon": "shield", "anteil": 45, "text": "Provisionen und Honorare für vermittelte Versicherungen, 4,3 Mrd. $." },
+      { "name": "Beratung", "icon": "users", "anteil": 34, "text": "Honorare, etwa für Berechnungen zu Betriebsrenten und für Vergütungsfragen, 3,3 Mrd. $." },
+      { "name": "Ausgelagerte Verwaltung", "icon": "gear", "anteil": 12, "text": "WTW verwaltet für Firmen Betriebsrenten und Zusatzleistungen, 1,2 Mrd. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 10, "text": "Übrige Leistungen, Zinserträge und weiterberechnete Auslagen." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Umsatzes stammen aus dem Maklergeschäft?",
+    "antwort": 45,
+    "einheit": "%",
+    "text": "4,3 von 9,7 Mrd. $ Umsatz waren 2025 Provisionen und Honorare aus der Vermittlung."
+  },
+  "staerken": [
+    { "icon": "shield", "titel": "Kein eigenes Schadenrisiko", "kurz": "WTW vermittelt nur.", "text": "WTW ist laut Jahresbericht kein Versicherer und trägt keine versicherten Risiken auf eigene Rechnung. Ein Sturm trifft die Versicherer, nicht den Makler." },
+    { "icon": "globe", "titel": "Weltweites Netz", "kurz": "Rund 47.000 Beschäftigte.", "text": "Die Beschäftigten betreuen Kunden in mehr als 140 Ländern und Märkten. Internationale Konzerne bekommen so alles aus einer Hand." },
+    { "icon": "loop", "titel": "Wiederkehrendes Geschäft", "kurz": "Plus 8 % im dritten Quartal 2026.", "text": "Policen werden meist jährlich erneuert. Von Juli bis September 2026 stieg der Umsatz um 8 % auf 2,46 Mrd. $, ohne Zukäufe und Währungen um 4 %." }
+  ],
+  "risiken": [
+    { "icon": "pct", "titel": "Abhängig vom Prämienniveau", "kurz": "Sinkende Prämien, weniger Provision.", "text": "Provisionen richten sich meist nach der Prämie, die WTW nicht selbst festlegt. Fallen die Versicherungspreise, sinken auch die Provisionen." },
+    { "icon": "users", "titel": "Geschäft hängt an Köpfen", "kurz": "Teams können zur Konkurrenz gehen.", "text": "Kundenbeziehungen liegen bei einzelnen Maklern und Beratern. Wechseln sie zu einem Wettbewerber, können Kunden folgen." },
+    { "icon": "gear", "titel": "Zukäufe und Umbau", "kurz": "Newfront, Cushon, KI-Programm.", "text": "2026 kaufte WTW den Digital-Makler Newfront und die Vorsorgeplattform Cushon. Für das KI-Programm Propel rechnet WTW bis Ende 2028 mit rund 625 Mio. $ Ausgaben." }
+  ],
+  "quiz": {
+    "frage": "Was macht WTW nicht?",
+    "optionen": ["Versicherungen vermitteln", "Schäden selbst versichern", "Betriebsrenten berechnen"],
+    "richtig": 1,
+    "text": "WTW vermittelt und berät. Das versicherte Risiko tragen die Versicherer."
+  },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Firmen aller Größen; kein Kunde steht für mehr als 10 % des Umsatzes."},
+      {"icon": "shield", "titel": "Wofür", "text": "Versicherungen bei rund 2.500 Versicherern platzieren; dazu Beratung zu Renten und Gesundheit."},
+      {"icon": "wallet", "titel": "Wie das Geld fließt", "text": "Provisionen auf die Prämie oder feste Honorare; Provisionen folgen dem Preisniveau der Versicherer."}
+    ],
+    "beleg": [0]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["wechselkosten"],
+    "satz": "Betriebsrenten und Leistungen betreut WTW laut Bericht über Mehrjahresverträge mit hoher Kundentreue; zu den Kunden zählen 92 % der Fortune-Global-500-Firmen.",
+    "vergleich": [
+      {"name": "Mercer (Marsh McLennan)", "text": "Laut WTW-Bericht größter Wettbewerber in der Rentenberatung, Teil von Marsh McLennan."},
+      {"name": "Aon", "text": "Laut WTW-Bericht der zweite große Wettbewerber in der Rentenberatung; auch im Makler- und Beratungsgeschäft aktiv."}
+    ],
+    "beleg": [0]
+  },
+  "zuletzt": [
+    {"datum": "2026-10-29", "art": "ergebnis", "text": "WTW meldet für das dritte Quartal 2026 einen Umsatz von 2,46 Mrd. $ (plus 8 %) und eine bereinigte operative Marge von 21,9 %.", "beleg": [3]},
+    {"datum": "2026-11-03", "art": "chefwechsel", "text": "Steven Alcock übernimmt zum 1. April 2027 das Rechnungswesen von Joseph Kurpis, der in den Ruhestand geht.", "beleg": [4]}
+  ],
+  "belege": [
+    { "titel": "WTW: Jahresbericht 2025 (Form 10-K, Sparten und Umsatz nach Leistung)", "url": "https://www.sec.gov/Archives/edgar/data/1140536/000119312526069307/wtw-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Insurance Journal: WTW-Ergebnisse viertes Quartal und Gesamtjahr 2025", "url": "https://www.insurancejournal.com/news/international/2026/02/06/857241.htm", "abgerufen": "2026-12-06" },
+    { "titel": "WTW: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1140536/000119312526437327/wtw-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "WTW: Ergebnisse drittes Quartal 2026 (Pressemitteilung, Form 8-K, 29.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1140536/000117184326006942/exh_991.htm", "abgerufen": "2026-12-09" },
+    { "titel": "WTW: Nachfolge im Rechnungswesen (Form 8-K, 03.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1140536/000119312526445385/d227851d8k.htm", "abgerufen": "2026-12-09" }
+  ]
+}

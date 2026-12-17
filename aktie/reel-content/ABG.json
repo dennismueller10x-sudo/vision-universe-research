@@ -1,0 +1,119 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "ABG",
+  "stand": "2026-12-13",
+  "datenstand": "2026-09-30",
+  "hook": "Ein Autohändler, der am meisten in der *Werkstatt* verdient.",
+  "satz": "Einer der größten Autohändler der USA: Ende September 2026 197 Marken-Vertretungen an 155 Standorten, dazu Werkstätten, Kredite und Garantieverträge.",
+  "karte": "Autohandelskette",
+  "bausteine": [
+    { "icon": "car", "name": "Neuwagen" },
+    { "icon": "gear", "name": "Werkstatt" },
+    { "icon": "wallet", "name": "Finanzierung" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Autohäuser", "icon": "car", "umsatz": 17672.9, "gewinn": 858.6, "text": "Neu- und Gebrauchtwagen, Werkstatt, Finanzierung. 17.672,9 Mio. $ Umsatz, 858,6 Mio. $ Sparten-Ergebnis." },
+      { "name": "TCA", "icon": "shield", "umsatz": 326.1, "gewinn": 79.8, "text": "Eigener Anbieter von Garantie- und Wartungsverträgen. 326,1 Mio. $ Umsatz, 79,8 Mio. $ Sparten-Ergebnis." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Neuwagen", "icon": "car", "anteil": 53, "text": "Viel Umsatz, aber nur 20 % des Bruttogewinns." },
+      { "name": "Gebrauchtwagen", "icon": "car", "anteil": 25, "text": "Gebrauchte Autos direkt an Privatkunden." },
+      { "name": "Werkstatt & Teile", "icon": "gear", "anteil": 14, "text": "Wartung, Reparatur, Unfallinstandsetzung und Ersatzteile." },
+      { "name": "Kredite & Versicherungen", "icon": "wallet", "anteil": 4, "text": "Provisionen für Autokredite, Garantie- und Schutzverträge." },
+      { "name": "Gebraucht an Händler", "icon": "truck", "anteil": 4, "text": "Inzahlung genommene Autos, die an andere Händler gehen." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Werkstatt und Teile bringen 14 % vom Umsatz. Wie viel vom Bruttogewinn?",
+    "antwort": 48,
+    "einheit": "%",
+    "text": "1.472,5 von 3.071,7 Mio. $ Bruttogewinn kamen 2025 aus Service und Teilen."
+  },
+  "staerken": [
+    { "icon": "gear", "titel": "Werkstatt als Stütze", "kurz": "Rund die Hälfte des Bruttogewinns.", "text": "Wartung und Reparatur fallen auch bei schwachem Autoabsatz an. Im dritten Quartal 2026 kamen 50,7 % des Bruttogewinns aus Service und Teilen." },
+    { "icon": "star", "titel": "Viele Marken", "kurz": "34 Automarken im Angebot.", "text": "Asbury vertrat Ende September 2026 34 Marken in 14 Bundesstaaten, von Toyota und Ford bis Mercedes-Benz. Das verteilt das Risiko auf viele Hersteller." },
+    { "icon": "shield", "titel": "Eigener Garantieanbieter", "kurz": "TCA verdient an Schutzverträgen.", "text": "Die Tochter TCA bietet Garantieverlängerungen und Wartungsverträge an und erzielte 2025 ein Sparten-Ergebnis von 79,8 Mio. $." }
+  ],
+  "risiken": [
+    { "icon": "factory", "titel": "Abhängig von Herstellern", "kurz": "Händlerverträge binden Asbury.", "text": "Asbury ist an die Händlerverträge der Hersteller gebunden. Lieferengpässe, Rückrufe oder Zölle bei den Marken treffen direkt den Handel." },
+    { "icon": "pct", "titel": "Zinsen", "kurz": "Kredite verteuern Autos und Lager.", "text": "Hohe Zinsen verteuern Autokredite für Kunden. Asbury zahlte 2025 91,2 Mio. $ Zinsen für Lagerfahrzeuge und 187,5 Mio. $ weitere Zinsen." },
+    { "icon": "down", "titel": "Schwächeres Quartal", "kurz": "Umsatz minus 8 % im 3. Quartal.", "text": "Im dritten Quartal 2026 sank der Umsatz auf 4.413,6 Mio. $, der Neuwagenumsatz um 9 % und der Gewinn um 29 % auf 105,1 Mio. $. 2026 verkaufte Asbury zudem mehrere Autohäuser." }
+  ],
+  "quiz": {
+    "frage": "Womit macht Asbury den meisten Umsatz?",
+    "optionen": ["Neuwagen", "Gebrauchtwagen", "Werkstatt"],
+    "richtig": 0,
+    "text": "Neuwagen brachten 2025 52,8 % des Umsatzes, aber nur 20,2 % des Bruttogewinns."
+  },
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "users",
+        "titel": "Wer zahlt",
+        "text": "Privatkunden und Firmen; dazu andere Händler beim Großverkauf gebrauchter Autos."
+      },
+      {
+        "icon": "car",
+        "titel": "Wofür",
+        "text": "Neu- und Gebrauchtwagen, Werkstatt und Teile, Kredite und Garantieverträge."
+      },
+      {
+        "icon": "loop",
+        "titel": "Wie das Geld fließt",
+        "text": "Preis je Auto, Rechnung je Werkstattbesuch, Provision für Kredite und Verträge."
+      }
+    ],
+    "beleg": [
+      0,
+      3
+    ]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Der Wettbewerb läuft über Preis, Service, Standort und Auswahl; Konkurrenten bestellen Neuwagen laut Bericht zu denselben Bedingungen beim Hersteller.",
+    "worauf": [
+      {
+        "icon": "factory",
+        "titel": "Gleiche Ware",
+        "text": "Konkurrenten beziehen Neuwagen laut Jahresbericht vom Hersteller zu denselben Bedingungen wie Asbury."
+      },
+      {
+        "icon": "pct",
+        "titel": "Dünne Marge",
+        "text": "Betriebsergebnis 2025: 4,8 % vom Umsatz; 2022 waren es 8,2 %."
+      },
+      {
+        "icon": "gear",
+        "titel": "Werkstatt",
+        "text": "Service und Teile brachten 2025 14 % des Umsatzes, aber 48 % des Bruttogewinns."
+      }
+    ],
+    "beleg": [
+      0
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-10-27",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: 4.413,6 Mio. $ Umsatz und 105,1 Mio. $ Gewinn, 29 % weniger Gewinn als ein Jahr zuvor.",
+      "beleg": [
+        2
+      ]
+    }
+  ],
+  "belege": [
+    { "titel": "Asbury Automotive Group: Jahresbericht 2025 (Form 10-K, Umsatzmix und Segmentinformationen)", "url": "https://www.sec.gov/Archives/edgar/data/1144980/000114498026000051/abg-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "SEC EDGAR: Jahresberichte der Asbury Automotive Group", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=ABG&type=10-K", "abgerufen": "2026-12-06" },
+    { "titel": "Asbury: Ergebnis-Mitteilung drittes Quartal 2026 (Exhibit 99.1, 27.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1144980/000114498026000109/a2026q3ex991.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Asbury: Quartalsbericht bis 30.09.2026 (Form 10-Q, Standorte, Verkäufe von Autohäusern)", "url": "https://www.sec.gov/Archives/edgar/data/1144980/000114498026000112/abg-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Asbury: Daniel Clara wird Vorstandschef (Form 8-K/A, 06.05.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1144980/000114498026000083/abg-20251208.htm", "abgerufen": "2026-12-09" }
+  ]
+}

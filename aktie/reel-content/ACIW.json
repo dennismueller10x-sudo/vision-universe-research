@@ -1,0 +1,79 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "ACIW",
+  "stand": "2026-12-13",
+  "datenstand": "2026-09-30",
+  "hook": "Software, über die fast alle zehn *größten* Banken der Welt zahlen lassen.",
+  "satz": "Ein Softwarehaus für Zahlungsverkehr: Banken, Händler und Rechnungssteller wickeln damit Kartenzahlungen, Echtzeit-Überweisungen und Rechnungen ab.",
+  "karte": "Software für Zahlungsströme",
+  "bausteine": [
+    { "icon": "bank", "name": "Banken" },
+    { "icon": "store", "name": "Händler" },
+    { "icon": "card", "name": "Rechnungen" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Payment Software", "icon": "bank", "umsatz": 942.1, "gewinn": 543.7, "text": "Zahlungssoftware für Banken und Händler. 942,1 Mio. $ Umsatz, 543,7 Mio. $ bereinigtes Sparten-EBITDA." },
+      { "name": "Biller", "icon": "card", "umsatz": 817.7, "gewinn": 140.7, "text": "Online-Bezahlen von Rechnungen in den USA. 817,7 Mio. $ Umsatz, 140,7 Mio. $ bereinigtes Sparten-EBITDA." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "SaaS und PaaS", "icon": "cloud", "anteil": 58, "text": "Software, die ACI selbst betreibt und gegen laufende Gebühr bereitstellt." },
+      { "name": "Lizenzen", "icon": "key", "anteil": 26, "text": "Kunden erwerben das Recht, die Software in eigenen Rechenzentren zu nutzen." },
+      { "name": "Wartung", "icon": "gear", "anteil": 11, "text": "Laufende Pflege und Updates für lizenzierte Software." },
+      { "name": "Dienstleistungen", "icon": "users", "anteil": 5, "text": "Einführung und Anpassung der Software bei Kunden." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz der Sparte Biller gehen als Kartengebühren gleich weiter?",
+    "antwort": 68,
+    "einheit": "%",
+    "text": "554,6 von 817,7 Mio. $ Umsatz der Sparte Biller waren 2025 Kartengebühren und Zahlungen an Banken."
+  },
+  "staerken": [
+    { "icon": "globe", "titel": "Breite Kundenbasis", "kurz": "Kunden in rund 90 Ländern.", "text": "ACI zählt fast alle zehn größten Banken der Welt und über 80.000 Händler zu seinen Kunden. Kein Kunde brachte 2025 mehr als 10 % des Umsatzes." },
+    { "icon": "loop", "titel": "Viel wiederkehrender Umsatz", "kurz": "Gebühren laufen Jahr für Jahr.", "text": "In den neun Monaten bis 30.09.2026 waren 958,5 von 1.283,0 Mio. $ Umsatz wiederkehrend, also Betriebsgebühren und Wartung, die über Jahre laufen." },
+    { "icon": "lock", "titel": "Lange Verträge", "kurz": "Mindestens fünf Jahre Laufzeit.", "text": "Laut Jahresbericht laufen Verträge mindestens fünf Jahre (bei manchen SaaS-Verträgen drei); die Einführung leisten überwiegend ACIs eigene Fachleute." }
+  ],
+  "risiken": [
+    { "icon": "users", "titel": "Chef zurückgetreten", "kurz": "Übergangschef seit November 2026.", "text": "Chef Thomas Warsop trat am 18.11.2026 zurück. Seitdem führt Finanzchef Robert Leibrock das Unternehmen übergangsweise." },
+    { "icon": "down", "titel": "Schwankende Lizenzumsätze", "kurz": "Minus 12 % im dritten Quartal 2026.", "text": "Lizenzen werden in einem Schritt verbucht. Im dritten Quartal 2026 sank der Umsatz deshalb um 12 % auf 426,8 Mio. $, in Payment Software sogar um 24 %." },
+    { "icon": "pct", "titel": "Steigende Kartengebühren", "kurz": "Drückt die Marge im Biller-Geschäft.", "text": "Kartennetze können ihre Gebühren erhöhen. Laut Jahresbericht muss ACI einen Teil davon womöglich selbst tragen." }
+  ],
+  "quiz": {
+    "frage": "Welche Erlösart bringt ACI den meisten Umsatz?",
+    "optionen": ["Lizenzen", "SaaS und PaaS", "Wartung"],
+    "richtig": 1,
+    "text": "Selbst betriebene Software (SaaS und PaaS) brachte 2025 rund 1,01 Mrd. $, das sind 58 % des Umsatzes."
+  },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "bank", "titel": "Wer zahlt", "text": "Banken, Händler und Rechnungssteller in rund 90 Ländern; kein Kunde über 10 % des Umsatzes." },
+      { "icon": "card", "titel": "Wofür", "text": "Software für Kartenzahlungen, Echtzeit-Überweisungen und das Bezahlen von Rechnungen." },
+      { "icon": "loop", "titel": "Wie das Geld fließt", "text": "2025: laufende Gebühren (SaaS, PaaS) 58 %, Lizenzen 26 %, Wartung 11 %, Dienstleistungen 5 %." }
+    ],
+    "beleg": [0, 2]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["wechselkosten"],
+    "satz": "Verträge laufen mindestens fünf Jahre (SaaS drei): Vom 60-Monats-Auftragsbestand von 7,26 Mrd. $ sind 4,96 Mrd. $ geschätzte Verlängerungen.",
+    "begruendung": "Der Bericht nennt Wettbewerber wie FIS, Fiserv und Worldline, aber keine Unterschiede oder Marktanteile. Die Verlängerungen sind eine Schätzung nach früheren Erfahrungswerten.",
+    "beleg": [0, 2]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-18", "art": "chefwechsel", "text": "Chef Thomas Warsop tritt zurück; Finanzchef Robert Leibrock führt ACI übergangsweise als Interim-Chef.", "beleg": [3] },
+    { "datum": "2026-11-05", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 426,8 Mio. $ (minus 12 %), bereinigtes EBITDA 97,5 Mio. $; Prognose für 2026 beim EBITDA angehoben.", "beleg": [1] }
+  ],
+  "belege": [
+    { "titel": "ACI Worldwide: Jahresbericht 2025 (Form 10-K, Sparten, Erlösarten, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/935036/000093503626000011/aciw-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "ACI Worldwide: Ergebnisse drittes Quartal 2026 (Exhibit 99.1 zum 8-K vom 05.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/935036/000093503626000033/aciw-20261105_exx991.htm", "abgerufen": "2026-12-09" },
+    { "titel": "ACI Worldwide: Quartalsbericht 10-Q zum 30.09.2026", "url": "https://www.sec.gov/Archives/edgar/data/935036/000093503626000035/aciw-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "ACI Worldwide: 8-K vom 18.11.2026 (Rücktritt des Chefs, Übergangschef)", "url": "https://www.sec.gov/Archives/edgar/data/935036/000119312526466273/d197838d8k.htm", "abgerufen": "2026-12-09" },
+    { "titel": "ACI Worldwide: Ergebnisse Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.businesswire.com/news/home/20260226452626/en", "abgerufen": "2026-12-06" }
+  ]
+}

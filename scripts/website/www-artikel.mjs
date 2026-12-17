@@ -10,13 +10,13 @@
 // - Nichts von fremden Adressen: jedes Bild liegt als Kopie unter landing/web/img/news/ (wie der Aufmacher).
 // - Rahmen (Kopf, Menü, Fuß) kommt aus landing/news/index.html, damit Website und Artikel nie auseinanderlaufen.
 // - Der Text ist derselbe wie in der App; die Kurskästen zeigen denselben eingefrorenen Stand.
+// - Keine Links nach research.visionuniverse.de (Owner 13.12.2026: App noch in der Testphase). Alles bleibt sichtbar, nur ohne Ziel.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const WWW = "https://www.visionuniverse.de";
-const RESEARCH = "https://research.visionuniverse.de";
 const LEGAL = JSON.parse(fs.readFileSync(path.join(ROOT, "assets/legal-notices.json"), "utf8"));
 
 const R = "../../"; // Seite liegt unter /news/<slug>/
@@ -28,6 +28,9 @@ const MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "A
 const datumLang = (iso) => { const [y, m, d] = iso.split("-").map(Number); return `${d}. ${MONATE[m - 1]} ${y}`; };
 const dmy = (iso) => (/^\d{4}-\d{2}-\d{2}$/.test(iso || "") ? iso.split("-").reverse().join(".") : iso || "");
 const ext = (p) => path.extname(p).toLowerCase() || ".jpg";
+// Titel für Google (Owner 12.12.2026): höchstens 60 Zeichen, sonst schneidet Google ab. googleTitel aus der Artikeldatei;
+// die Marke kommt nur dazu, wenn sie noch passt. Die lange Überschrift bleibt h1 und og:title.
+export const wwwTitel = (a) => { const t = a.googleTitel || a.seoTitel || a.titel; return t.length <= 42 ? `${t} | Vision Universe` : t; };
 const text = (html) => String(html).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 const lesezeit = (a) => Math.max(2, Math.round(a.abschnitte.map((s) => text(s.html)).join(" ").split(" ").length / 200));
 const TREND = { BULLISH: "aufwärts", BEARISH: "abwärts", MIXED: "gemischt" };
@@ -73,7 +76,7 @@ function diagramm(g) {
   const label = `${g.titel}${g.einheit ? ` (${g.einheit})` : ""}: ` + g.werte.map(([k, v]) => `${k} ${z(v)}`).join(", ");
   if (g.art === "saeulen") {
     return `<figure class="na-dia na-dia--saeulen" role="img" aria-label="${esc(label)}">${kopf}<div class="na-dia-s">`
-      + g.werte.map(([k, v, hi]) => `<div class="na-dia-sp"><b>${z(v)}</b><i class="${hi ? "hi" : ""}" style="height:${Math.max(3, (Math.abs(v) / max) * 100).toFixed(1)}%"></i><span>${esc(k)}</span></div>`).join("")
+      + g.werte.map(([k, v, hi]) => `<div class="na-dia-sp"><em class="na-dia-spur"><i class="${hi ? "hi" : ""}" style="height:${Math.max(3, (Math.abs(v) / max) * 100).toFixed(1)}%"></i><b style="bottom:${Math.max(3, (Math.abs(v) / max) * 100).toFixed(1)}%">${z(v)}</b></em><span>${esc(k)}</span></div>`).join("")
       + `</div>${fuss}</figure>`;
   }
   return `<figure class="na-dia na-dia--balken" role="img" aria-label="${esc(label)}">${kopf}<div class="na-dia-z">`
@@ -117,7 +120,7 @@ ${linie(k.serie)}
 <div class="na-kacheln">${kacheln}</div>
 ${gesund ? `<div class="na-chips">${gesund}</div>` : ""}
 <p class="na-daten-f">Zahlen aus Vision Universe, eingefroren zum Stand dieses Artikels. Geschäftszahlen aus den Meldungen an die US-Börsenaufsicht.</p>
-<a class="na-cta" href="${RESEARCH}/aktie/#/${esc(t)}">${esc(k.name || t)} in Vision Universe ansehen <span aria-hidden="true">→</span></a>
+<span class="na-cta">${esc(k.name || t)} in Vision Universe ansehen</span>
 </aside>`;
 }
 
@@ -138,7 +141,7 @@ export function artikelSeite(a, { alle = [], shell, aufName = null }) {
     "@context": "https://schema.org", "@type": "NewsArticle", headline: a.seoTitel || a.titel, description: a.teaser,
     image: auf ? [`${WWW}/web/img/news/${auf}`] : undefined, datePublished: iso, dateModified: iso, articleSection: a.rubrik,
     isAccessibleForFree: true, inLanguage: "de-DE", mainEntityOfPage: url, keywords: (a.tags || []).join(", "),
-    author: { "@type": "Organization", name: "Redaktion Vision Universe", url: WWW + "/" },
+    author: { "@type": "Organization", "@id": WWW + "/ueber-uns/#redaktion", name: "Redaktion Vision Universe", url: WWW + "/ueber-uns/#redaktion" },
     publisher: { "@type": "Organization", name: "Vision Universe", logo: { "@type": "ImageObject", url: `${WWW}/assets/vision-universe-logo-web.png` } },
   };
   const koerper = a.abschnitte.map((s, i) => {
@@ -157,7 +160,7 @@ export function artikelSeite(a, { alle = [], shell, aufName = null }) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(a.seoTitel || a.titel)} · Vision Universe</title>
+<title>${esc(wwwTitel(a))}</title>
 <meta name="description" content="${esc(a.teaser)}">
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="${url}">
@@ -180,6 +183,7 @@ ${auf ? `<meta property="og:image" content="${WWW}/web/img/news/${auf}">\n<meta 
 <meta name="vu-ga" content="">
 <link rel="stylesheet" href="/assets/site-navigation.css">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>
+<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Vision Universe", item: WWW + "/" }, { "@type": "ListItem", position: 2, name: "News", item: WWW + "/news/" }, { "@type": "ListItem", position: 3, name: a.titel, item: url }] }).replace(/</g, "\\u003c")}</script>
 </head>
 `;
   const main = `<main id="inhalt" class="na">
@@ -189,7 +193,7 @@ ${auf ? `<meta property="og:image" content="${WWW}/web/img/news/${auf}">\n<meta 
   <p class="na-k">${esc(a.rubrik)} · <time datetime="${a.datum}">${datumLang(a.datum)}</time></p>
   <h1>${esc(a.titel)}</h1>
   <p class="na-lead">${esc(a.unterzeile)}</p>
-  <p class="na-by">Redaktion Vision Universe · Stand ${esc(a.stand)} · ${lesezeit(a)} Min. Lesezeit</p>
+  <p class="na-by"><a href="${R}ueber-uns/#redaktion">Redaktion Vision Universe</a> · Stand ${esc(a.stand)} · ${lesezeit(a)} Min. Lesezeit</p>
 </header>
 ${auf ? `<figure class="na-auf"><div class="w"><img src="${R}web/img/news/${auf}" alt="${esc(aufBild.alt)}" style="aspect-ratio:16/9;height:auto" fetchpriority="high"><figcaption>${aufBild.ki ? "KI-Bild" : "Bild: " + esc(aufBild.quelle)}</figcaption></div></figure>` : ""}
 <div class="w na-text">
@@ -199,7 +203,7 @@ ${a.termine?.length ? `<section class="na-termine"><h2>Termine</h2><ul>${a.termi
 <p class="na-klein">Zitate aus englischen Quellen sind übersetzt. Kurse, Kennzahlen und Fondsdaten im Kasten stammen aus Vision Universe (Stand siehe Kasten). ${esc(LEGAL.notices.thirdParty.text)} ${PRUEFVERMERK[a.pruefung || "redaktion"]}</p></section>
 <section class="na-app"><div class="na-app-i"><p class="na-app-k">Vision Universe</p><h2>Diese Aktie mit allen Zahlen</h2>
 <p>Kurs, Bewertung, Geschäftszahlen, Chart und was große Fonds tun: In Vision Universe steht zu jeder Aktie dieselbe Analyse, auf der dieser Artikel aufbaut.</p>
-<p class="na-app-b"><a class="btn" href="${RESEARCH}/insights/${a.slug}/"><span>Artikel in Vision Universe öffnen</span><span class="dot">→</span></a> <a class="na-app-l" href="${R}#newsletter">Zum Start der App benachrichtigen</a></p></div></section>
+<p class="na-app-b"><span class="btn"><span>Artikel in Vision Universe öffnen</span><span class="dot">→</span></span> <a class="na-app-l" href="${R}#newsletter">Zum Start der App benachrichtigen</a></p></div></section>
 </div>
 </article>
 ${weitere ? `<section class="na-weiter"><div class="w"><h2>Weitere News</h2><div class="na-w-g">${weitere}</div></div></section>` : ""}

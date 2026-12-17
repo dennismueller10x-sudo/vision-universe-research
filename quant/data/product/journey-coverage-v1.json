@@ -1,10 +1,10 @@
 {
  "schemaVersion": "journey-coverage-1.1.0",
- "generatedAt": "2026-12-05T16:43:53.000Z",
- "universe": 5786,
+ "generatedAt": "2026-12-17T07:32:54.000Z",
+ "universe": 5761,
  "sample": 500,
  "sampling": "jeder 11. Titel der alphabetisch sortierten Liste - deterministisch, damit zwei Laeufe vergleichbar sind",
- "evidenceAsOf": "2026-12-04",
+ "evidenceAsOf": "2026-12-16",
  "evidenceMethodologyVersion": "vu-factor-evidence-2.0.0",
  "stations": [
   {
@@ -20,103 +20,99 @@
   {
    "id": "chart",
    "label": "Kursverlauf",
-   "answered": 499,
+   "answered": 500,
    "findings": 0,
    "findingReasons": {},
-   "withheld": 1,
-   "share": 0.998,
-   "reasons": {
-    "SOURCE_MISSING": 1
-   }
+   "withheld": 0,
+   "share": 1,
+   "reasons": {}
   },
   {
    "id": "factorStrength",
    "label": "Wie stark ist die Aktie",
-   "answered": 495,
+   "answered": 491,
    "findings": 0,
    "findingReasons": {},
-   "withheld": 5,
-   "share": 0.99,
+   "withheld": 9,
+   "share": 0.982,
    "reasons": {
-    "NOT_COVERED_BY_FACTOR_EVIDENCE": 5
+    "NOT_COVERED_BY_FACTOR_EVIDENCE": 9
    }
   },
   {
    "id": "change",
    "label": "Was hat sich veraendert",
-   "answered": 495,
+   "answered": 491,
    "findings": 0,
    "findingReasons": {},
-   "withheld": 5,
-   "share": 0.99,
+   "withheld": 9,
+   "share": 0.982,
    "reasons": {
-    "NO_COMPARABLE_OBSERVATION": 5
+    "NO_COMPARABLE_OBSERVATION": 9
    }
   },
   {
    "id": "setup",
    "label": "Baut sich eine Situation auf",
-   "answered": 448,
+   "answered": 454,
    "findings": 0,
    "findingReasons": {},
-   "withheld": 52,
-   "share": 0.896,
+   "withheld": 46,
+   "share": 0.908,
    "reasons": {
-    "INSUFFICIENT_HISTORY": 49,
-    "TECHNICAL_WINDOW_OUTSIDE_CALENDAR": 2,
-    "SOURCE_MISSING": 1
+    "INSUFFICIENT_HISTORY": 43,
+    "TECHNICAL_WINDOW_OUTSIDE_CALENDAR": 3
    }
   },
   {
    "id": "setupChange",
    "label": "Was diesen Zustand aendern wuerde",
-   "answered": 448,
+   "answered": 454,
    "findings": 0,
    "findingReasons": {},
-   "withheld": 52,
-   "share": 0.896,
+   "withheld": 46,
+   "share": 0.908,
    "reasons": {
-    "INSUFFICIENT_HISTORY": 49,
-    "TECHNICAL_WINDOW_OUTSIDE_CALENDAR": 2,
-    "SOURCE_MISSING": 1
+    "INSUFFICIENT_HISTORY": 43,
+    "TECHNICAL_WINDOW_OUTSIDE_CALENDAR": 3
    }
   },
   {
    "id": "patterns",
    "label": "Chance und Risiko in aehnlichen Lagen",
-   "answered": 424,
-   "findings": 58,
+   "answered": 427,
+   "findings": 71,
    "findingReasons": {
-    "NO_PATTERN_HOLDS": 58
+    "NO_PATTERN_HOLDS": 71
    },
-   "withheld": 76,
-   "share": 0.848,
+   "withheld": 73,
+   "share": 0.854,
    "reasons": {
-    "NOT_COVERED_BY_PATTERN_MATCH": 76
+    "NOT_COVERED_BY_PATTERN_MATCH": 73
    }
   },
   {
    "id": "strategy",
    "label": "Welcher Anlagestil passt",
-   "answered": 415,
-   "findings": 121,
+   "answered": 397,
+   "findings": 120,
    "findingReasons": {
-    "NO_PROFILE_FITS_WELL": 121
+    "NO_PROFILE_FITS_WELL": 120
    },
-   "withheld": 85,
-   "share": 0.83,
+   "withheld": 103,
+   "share": 0.794,
    "reasons": {
-    "NO_EVIDENCE": 80,
-    "NOT_COVERED_BY_FACTOR_EVIDENCE": 5
+    "NO_EVIDENCE": 94,
+    "NOT_COVERED_BY_FACTOR_EVIDENCE": 9
    }
   },
   {
    "id": "assignmentChange",
    "label": "Hat sich die Zuordnung geaendert",
    "answered": 500,
-   "findings": 496,
+   "findings": 493,
    "findingReasons": {
-    "NO_ASSIGNMENT_CHANGE": 496
+    "NO_ASSIGNMENT_CHANGE": 493
    },
    "withheld": 0,
    "share": 1,
@@ -125,14 +121,14 @@
   {
    "id": "technical",
    "label": "Kursstruktur",
-   "answered": 448,
+   "answered": 454,
    "findings": 0,
    "findingReasons": {},
-   "withheld": 52,
-   "share": 0.896,
+   "withheld": 46,
+   "share": 0.908,
    "reasons": {
-    "INSUFFICIENT_HISTORY": 50,
-    "TECHNICAL_WINDOW_OUTSIDE_CALENDAR": 2
+    "INSUFFICIENT_HISTORY": 43,
+    "TECHNICAL_WINDOW_OUTSIDE_CALENDAR": 3
    }
   },
   {
@@ -148,38 +144,39 @@
  ],
  "answeredStationsPerTitle": {
   "4": 2,
-  "6": 36,
-  "7": 17,
-  "9": 4,
-  "10": 58,
-  "11": 383
+  "6": 32,
+  "7": 13,
+  "8": 6,
+  "9": 6,
+  "10": 76,
+  "11": 365
  },
  "shapes": {
   "full": 441,
   "reduced": 59,
   "minimal": 0,
-  "noticeBoxesBefore": 424,
-  "noticeBoxesAfter": 224,
+  "noticeBoxesBefore": 444,
+  "noticeBoxesAfter": 250,
   "worstPageNoticeBoxes": 3,
   "dataPoorPages": 59,
-  "dataPoorNoticeBoxesBefore": 326,
-  "dataPoorNoticeBoxesAfter": 126,
+  "dataPoorNoticeBoxesBefore": 312,
+  "dataPoorNoticeBoxesAfter": 118,
   "substantiveStationsPerTitle": {
-   "3": 1,
-   "4": 14,
-   "5": 24,
-   "7": 16,
-   "8": 4,
-   "9": 40,
-   "10": 18,
-   "11": 383
+   "3": 2,
+   "4": 10,
+   "5": 21,
+   "6": 2,
+   "7": 18,
+   "8": 6,
+   "9": 56,
+   "10": 20,
+   "11": 365
   },
   "causes": {
-   "NO_FIGURES": 85,
-   "SHORT_HISTORY": 74,
-   "NO_WEEKLY_SERIES": 21,
-   "RARELY_TRADED": 2,
-   "NO_SERIES": 2
+   "NO_FIGURES": 104,
+   "SHORT_HISTORY": 70,
+   "NO_WEEKLY_SERIES": 17,
+   "RARELY_TRADED": 3
   },
   "note": "FULL: hoechstens zwei Absagen, die volle Reise bleibt. REDUCED: verdichtete Auskunft, vorhandene Erkenntnisse zuerst, Absagen zu Ursachen gruppiert. MINIMAL: hoechstens eine gehaltvolle Station - eine eigene Aussage statt einer kurzen Reise."
  },

@@ -40,7 +40,7 @@
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   "use strict";
 
-  var VERSION = "chart-standard-1.8.0";
+  var VERSION = "chart-standard-1.9.0";
 
   /* Kanonische Kennungen und Fenster (Kalendertage). */
   var PRIMARY = ["1T", "1W", "1M", "6M", "1J", "3J", "5J", "MAX"]; /* Owner 18.11.2026: eine Leiste überall, 6M und 3J in der Hauptleiste */
@@ -218,6 +218,95 @@
     return none;
   }
 
+  /* ------------------------------------------------------------ Anzeigezeit Berlin */
+
+  /* Owner 10.12.2026: alle 1T-Ansichten zeigen Uhrzeiten in deutscher Zeit (Europe/Berlin, MEZ/MESZ). Das ist NUR Darstellung:
+     Handelstag, Sitzungen, Relay und Snapshots bleiben New York. Je Datum ueber Intl, nie ein fester Aufschlag (in den Wochen
+     mit unterschiedlichem US-/EU-Wechsel liegen nur 5 Stunden dazwischen, sonst 6). */
+  var ZONE_NY = "America/New_York", ZONE_BERLIN = "Europe/Berlin";
+  var fmtCache = {};
+  function zoneParts(ms, zone) {
+    var f = fmtCache[zone] || (fmtCache[zone] = new Intl.DateTimeFormat("en-US", { timeZone: zone, hourCycle: "h23",
+      year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" }));
+    var o = {};
+    f.formatToParts(new Date(ms)).forEach(function (p) { if (p.type !== "literal") o[p.type] = Number(p.value); });
+    return o;
+  }
+  /** Abstand der Zone zu UTC in Millisekunden zum Zeitpunkt ms. */
+  function zoneOffset(ms, zone) {
+    var p = zoneParts(ms, zone);
+    return Date.UTC(p.year, p.month - 1, p.day, p.hour % 24, p.minute, p.second) - Math.floor(ms / 1000) * 1000;
+  }
+  /** Wandzeit einer Zone (YYYY-MM-DD, HH:MM) -> Zeitpunkt in ms; zwei Durchgaenge fuer die Umstellungsstunde. */
+  function zonedToMs(day, time, zone) {
+    var d = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(day || "")), t = /^(\d{1,2}):(\d{2})/.exec(String(time || ""));
+    if (!d || !t) return NaN;
+    var naive = Date.UTC(+d[1], +d[2] - 1, +d[3], +t[1], +t[2]);
+    var o1 = zoneOffset(naive, zone), ms = naive - o1, o2 = zoneOffset(ms, zone);
+    return o2 === o1 ? ms : naive - o2;
+  }
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  /** Zeitpunkt (ms) -> Anzeige in Berlin: {date, time, iso, zone MEZ|MESZ, text "HH:MM Uhr MEZ", ms}. */
+  function berlinAt(ms) {
+    if (!isNum(ms)) return null;
+    var p = zoneParts(ms, ZONE_BERLIN), hrs = zoneOffset(ms, ZONE_BERLIN) / 36e5, date = p.year + "-" + pad2(p.month) + "-" + pad2(p.day);
+    var time = pad2(p.hour % 24) + ":" + pad2(p.minute), zone = hrs === 2 ? "MESZ" : "MEZ";
+    return { ms: ms, date: date, time: time, iso: date + "T" + time + ":00", zone: zone, text: time + " Uhr " + zone };
+  }
+  /** Eine New-Yorker Wandzeit (Handelstag + HH:MM) in Berlin. dayShift = Tage Abstand zum New-Yorker Datum (Nachthandel: 1). */
+  function berlinFromNy(day, time) {
+    var ms = zonedToMs(day, time, ZONE_NY);
+    var b = berlinAt(ms);
+    if (!b) return null;
+    b.dayShift = Math.round((Date.parse(b.date) - Date.parse(String(day).slice(0, 10))) / 864e5);
+    return b;
+  }
+  /** Ein Zeitpunkt (ISO mit Zone, z. B. Tiingo-Balken in UTC) in Berlin. */
+  function berlinFromIso(iso) { var ms = Date.parse(iso); return isFinite(ms) ? berlinAt(ms) : null; }
+
+  /**
+   * Der 1T-Snapshot einer Sitzung in Berliner Anzeigezeit: je Punkt Datum und Uhrzeit, Achsenenden aus Eroeffnung und Schluss
+   * der Sitzung umgerechnet (nicht +6 Stunden). Der Snapshot selbst bleibt unveraendert (New York).
+   * @returns {{points:Array<[string,number]>, open:object, close:object, zone:string, zoneNote:string}|null}
+   *   points: [[ISO ohne Zone in Berliner Wandzeit, Kurs]]; open/close: berlinFromNy der Sitzungsgrenzen.
+   */
+  function berlinSession(snap) {
+    if (!snap || !snap.sessionDate) return null;
+    var day = String(snap.sessionDate).slice(0, 10);
+    var open = berlinFromNy(day, hm(snap.sessionOpenLocal || "09:30")), close = berlinFromNy(day, hm(snap.sessionCloseLocal || snap.closeLocal || "16:00"));
+    if (!open || !close) return null;
+    var points = [];
+    (snap.points || []).forEach(function (p) {
+      if (!Array.isArray(p) || !isNum(p[1])) return;
+      var b = berlinFromNy(day, hm(p[0]));
+      if (b) points.push([b.iso, p[1]]);
+    });
+    return { points: points, open: open, close: close, zone: close.zone,
+      zoneNote: "Uhrzeiten deutsche Zeit (" + close.zone + "); Handelstag und Sitzung New York" };
+  }
+
+  /**
+   * Vor-, Nach- und Nachtboerse (Tiingo 24x5) als EIGENE Anzeige neben der regulaeren Sitzung - nie in Linie, Kopfkurs,
+   * Kennzahlen oder Modellen (ADR-002). Eingang: Antwort von GET /quote/bars (schemaVersion vu-extended-bars-1.0.0,
+   * points [[ISO UTC, Kurs, Phase]]). Reguelaere Phasen werden verworfen.
+   * @returns {null|{segments:Array<{phase:string,label:string,points:Array<[string,number]>}>, last:{price:number,phase:string,berlin:object,label:string}}}
+   */
+  var EXT_LABELS = { PRE_MARKET: "Vorbörse", AFTER_HOURS: "Nachbörse", OVERNIGHT: "Nachthandel" };
+  function extendedView(d) {
+    if (!d || d.usage !== "DISPLAY_ONLY" || !Array.isArray(d.points)) return null;
+    var segs = [], lastP = null;
+    d.points.forEach(function (p) {
+      if (!Array.isArray(p) || !isNum(p[1]) || !EXT_LABELS[p[2]]) return;
+      var b = berlinFromIso(p[0]);
+      if (!b) return;
+      var s = segs[segs.length - 1];
+      if (!s || s.phase !== p[2]) { s = { phase: p[2], label: EXT_LABELS[p[2]], points: [] }; segs.push(s); }
+      s.points.push([b.iso, p[1]]);
+      lastP = { price: p[1], phase: p[2], berlin: b, label: EXT_LABELS[p[2]] + " " + b.text };
+    });
+    return segs.length && lastP ? { segments: segs, last: lastP } : null;
+  }
+
   /* ------------------------------------------------------------ Waehrung */
 
   function isNum(v) { return typeof v === "number" && isFinite(v); }
@@ -356,7 +445,8 @@
   return {
     VERSION: VERSION, DEFAULT_DISPLAY: DEFAULT_DISPLAY, PRIMARY: PRIMARY, EXTRA: EXTRA, DEFAULT_RANGE: DEFAULT_RANGE, DAYS: DAYS, RANGE_KEY: RANGE_KEY,
     canonical: canonical, order: order, startRange: startRange, rememberedRange: rememberedRange, rememberRange: rememberRange,
-    intradayEntry: intradayEntry, intradayView: intradayView, covers: covers, slice: slice,
+    intradayEntry: intradayEntry, intradayView: intradayView,
+    berlinFromNy: berlinFromNy, berlinFromIso: berlinFromIso, berlinSession: berlinSession, extendedView: extendedView, covers: covers, slice: slice,
     displayCurrency: displayCurrency, displaySeries: displaySeries, displaySnapshot: displaySnapshot,
     displayLevel: displayLevel, displayHead: displayHead, currencyControl: currencyControl,
     currencyNote: currencyNote, ensureDisplay: ensureDisplay

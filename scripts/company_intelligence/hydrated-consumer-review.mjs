@@ -5,11 +5,10 @@ export async function waitForHydratedConsumer(page,{companyId,generatedAt,timeou
  await page.waitForLoadState('networkidle',{timeout});
  await page.waitForFunction(({companyId,generatedAt})=>{
   const chapter=document.querySelector('.ci-company-intelligence');
-  return document.querySelector('#v2-main')?.getAttribute('aria-busy')==='false'&&chapter?.dataset.state==='AVAILABLE'&&chapter.dataset.companyId===companyId&&chapter.dataset.generatedAt===generatedAt&&chapter.getAttribute('aria-busy')==='false';
+  return document.querySelector('#ak-main')?.getAttribute('aria-busy')==='false'&&chapter?.dataset.state==='AVAILABLE'&&chapter.dataset.companyId===companyId&&chapter.dataset.generatedAt===generatedAt&&chapter.getAttribute('aria-busy')==='false';
  },{companyId,generatedAt},{timeout});
- // Seit Discover D09 (04.11.2026) steht das Kapitel in der zugeklappten Profi-Ansicht
- // „Alle Kennzahlen“ (details.dv3-profi). Wie ein Nutzer wird sie geoeffnet, damit sichtbarer
- // Text (innerText, :visible) geprueft wird und nicht nur vorhandene Knoten.
+ // Verbraucherseite ist die Aktienanalyse (#ak-main, consumer-page.mjs). Liegt das Kapitel in einem
+ // zugeklappten Bereich, wird er wie von einem Nutzer geoeffnet, damit sichtbarer Text geprueft wird.
  await openEnclosingDetails(page);
 }
 // Fuer QAs, die nicht ueber waitForHydratedConsumer laufen: Kapitel abwarten (im DOM, auch

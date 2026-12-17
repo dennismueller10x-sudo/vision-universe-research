@@ -1,0 +1,112 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "NOC",
+  "stand": "2026-12-13",
+  "datenstand": "2026-09-30",
+  "hook": "Aufträge für mehr als *zwei* Jahre liegen schon bereit.",
+  "satz": "Ein US-Rüstungskonzern, der Tarnkappenbomber, Raketen, Radare und Satelliten vor allem für die US-Regierung baut.",
+  "karte": "Rüstung, Radar und Raumfahrt",
+  "bausteine": [
+    { "icon": "plane", "name": "Flugzeuge" },
+    { "icon": "antenna", "name": "Radar" },
+    { "icon": "rocket", "name": "Raumfahrt" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mrd. $",
+    "items": [
+      { "name": "Aeronautics Systems", "icon": "plane", "umsatz": 12.99, "gewinn": 0.81, "text": "Militärflugzeuge wie der Bomber B-21 und Drohnen. 12,99 Mrd. $ Umsatz, 0,81 Mrd. $ operativer Gewinn." },
+      { "name": "Mission Systems", "icon": "antenna", "umsatz": 12.51, "gewinn": 1.83, "text": "Radare, Sensoren und Elektronik für Flugzeuge und Schiffe. 12,51 Mrd. $ Umsatz, 1,83 Mrd. $ operativer Gewinn." },
+      { "name": "Space Systems", "icon": "rocket", "umsatz": 10.77, "gewinn": 1.18, "text": "Satelliten, Raketenantriebe und Raumfahrtsysteme. 10,77 Mrd. $ Umsatz, 1,18 Mrd. $ operativer Gewinn." },
+      { "name": "Defense Systems", "icon": "shield", "umsatz": 8.0, "gewinn": 0.87, "text": "Raketen, Munition, Abwehrsysteme und Wartung. 8,00 Mrd. $ Umsatz, 0,87 Mrd. $ operativer Gewinn." }
+    ]
+  },
+  "staerken": [
+    { "icon": "box", "titel": "Riesiger Auftragsbestand", "kurz": "109,6 Mrd. $ Ende September 2026.", "text": "Der Auftragsbestand stieg von 95,7 Mrd. $ Ende 2025 auf 109,6 Mrd. $ Ende September 2026. Das ist mehr als das Doppelte des Jahresumsatzes 2025 von 42,0 Mrd. $." },
+    { "icon": "lock", "titel": "Programme laufen Jahrzehnte", "kurz": "Wer baut, wartet auch.", "text": "Ein Bomber oder ein Raketensystem wird über viele Jahre gebaut, gewartet und modernisiert. Den Hersteller mittendrin zu wechseln ist kaum möglich." },
+    { "icon": "dots", "titel": "Vier Standbeine", "kurz": "Luft, Elektronik, Raumfahrt, Waffen.", "text": "Die vier Sparten sind ähnlich groß. Schrumpft eine, wie die Raumfahrt 2025 um 8 %, können andere das ausgleichen: Mission Systems wuchs um 10 %." }
+  ],
+  "risiken": [
+    { "icon": "bank", "titel": "Ein Hauptkunde", "kurz": "Der US-Haushalt entscheidet.", "text": "Der größte Teil des Geschäfts hängt an Aufträgen der US-Regierung. Kürzt oder verschiebt der Kongress Programme, trifft das den Umsatz direkt." },
+    { "icon": "pct", "titel": "Festpreis-Verträge", "kurz": "Mehrkosten trägt der Hersteller.", "text": "Bei Verträgen zum Festpreis zahlt Northrop Kostensteigerungen selbst. Zur Einordnung: 2025 sank der operative Gewinn der Sparten um 4 % auf 4,38 Mrd. $." },
+    { "icon": "scale", "titel": "Exporte brauchen Genehmigung", "kurz": "Politik bestimmt die Kundenliste.", "text": "Waffen dürfen nur mit staatlicher Erlaubnis ins Ausland geliefert werden. Politische Entscheidungen können Geschäfte verzögern oder verhindern." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte verdiente 2025 operativ am meisten?",
+    "optionen": ["Aeronautics Systems", "Space Systems", "Mission Systems"],
+    "richtig": 2,
+    "text": "Mission Systems: 1,83 Mrd. $ operativer Gewinn. Aeronautics hatte mehr Umsatz, aber nur 0,81 Mrd. $ Gewinn."
+  },
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "shield",
+        "titel": "Wer zahlt",
+        "text": "Die US-Regierung: 84 % des Umsatzes 2025; dazu Verkäufe an Verbündete im Ausland."
+      },
+      {
+        "icon": "plane",
+        "titel": "Wofür",
+        "text": "Bomber, Raketen, Radare und Satelliten, die über viele Jahre gebaut und gewartet werden."
+      },
+      {
+        "icon": "scale",
+        "titel": "Wie das Geld fließt",
+        "text": "Je Programm über Jahre: 2025 waren 50 % des Umsatzes Festpreis-Verträge, 50 % Kostenerstattung."
+      }
+    ],
+    "beleg": [
+      5
+    ]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Für Tarnkappenbomber und neue Interkontinentalraketen gibt es kaum Anbieter: Northrop gewann 2015 den Bomber gegen Boeing und Lockheed und war 2020 einziger Bieter.",
+    "vergleich": [
+      {
+        "name": "Boeing",
+        "text": "Bot 2015 mit Lockheed für den Bomber; zog sich 2019 aus dem Wettbewerb um die neue Interkontinentalrakete zurück."
+      },
+      {
+        "name": "Lockheed Martin",
+        "text": "Bot 2015 gemeinsam mit Boeing für den Bomber und unterlag; im Jahresbericht als Wettbewerber genannt."
+      }
+    ],
+    "beleg": [
+      5,
+      6,
+      7
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-11-30",
+      "art": "chefwechsel",
+      "text": "Benjamin Davies leitet ab 1. Januar 2027 die Sparte Aeronautics Systems; Vorgänger Thomas Jones geht im Februar in den Ruhestand.",
+      "beleg": [
+        9
+      ]
+    },
+    {
+      "datum": "2026-10-20",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Umsatz 11,1 Mrd. $, plus 7 %; Auftragsbestand 109,6 Mrd. $.",
+      "beleg": [
+        8
+      ]
+    }
+  ],
+  "belege": [
+    { "titel": "Northrop Grumman: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Form 8-K, Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1133421/000113342126000002/noc-12312025xearningsrelea.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Northrop Grumman Releases Fourth Quarter and Full-Year 2025 Financial Results", "url": "https://seekingalpha.com/pr/20376792", "abgerufen": "2026-12-06" },
+    { "titel": "Northrop Grumman (NOC) Q4 2025 Earnings Transcript", "url": "https://www.fool.com/earnings/call-transcripts/2026/01/27/northrop-grumman-noc-q4-2025-earnings-transcript/", "abgerufen": "2026-12-06" },
+    { "titel": "Northrop Grumman: Quartalsbericht drittes Quartal 2026 (Form 10-Q, SEC, Auftragsbestand)", "url": "https://www.sec.gov/Archives/edgar/data/1133421/000113342126000038/noc-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "StockStory: NOC Q3 – Auftragsbestand 109,6 Mrd. $ (Analyse der Quartalszahlen)", "url": "https://stockstory.org/us/stocks/nyse/noc/news/earnings-call/noc-q3-deep-dive-backlog-growth-and-new-technologies-drive-outlook", "abgerufen": "2026-12-09" },
+    {"titel": "Northrop Grumman: Jahresbericht 2025 (Form 10-K, Item 1: Kunden, Wettbewerb, Vertragsarten)", "url": "https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm", "abgerufen": "2026-12-13"},
+    {"titel": "Fortune: Northrop gewinnt den Bomber-Auftrag über 55 Mrd. $ gegen Boeing und Lockheed (27.10.2015)", "url": "https://fortune.com/2015/10/27/northrop-grumman-lands-55-billion-stealth-bomber-contract/", "abgerufen": "2026-12-13"},
+    {"titel": "Defense News: Northrop gewinnt den Rüstungsauftrag für neue Interkontinentalraketen (08.09.2020)", "url": "https://www.defensenews.com/space/2020/09/08/northrop-wins-the-air-forces-contest-for-next-gen-icbms/", "abgerufen": "2026-12-13"},
+    {"titel": "Northrop Grumman: Ergebnisse drittes Quartal 2026 (Pressemitteilung, Form 8-K Exhibit 99)", "url": "https://www.sec.gov/Archives/edgar/data/1133421/000113342126000037/noc-09302026xearningsrelea.htm", "abgerufen": "2026-12-13"},
+    {"titel": "Northrop Grumman: Wechsel an der Spitze der Sparte Aeronautics (Form 8-K, 30.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1133421/000162828026076247/noc-20261123.htm", "abgerufen": "2026-12-13"}
+  ]
+}

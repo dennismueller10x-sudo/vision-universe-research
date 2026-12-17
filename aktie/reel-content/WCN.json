@@ -1,0 +1,93 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "WCN",
+  "stand": "2026-12-13",
+  "datenstand": "2026-09-30",
+  "hook": "Müll abholen – oft als *einziger* Anbieter im Ort.",
+  "satz": "Ein Entsorger, der in den USA und Kanada Müll abholt, umlädt und auf eigenen Deponien lagert, oft in kleineren Städten und ländlichen Gebieten.",
+  "karte": "Müllabfuhr mit eigenen Deponien",
+  "bausteine": [
+    { "icon": "truck", "name": "Abholung" },
+    { "icon": "box", "name": "Deponien" },
+    { "icon": "drop", "name": "Ölfeld-Abfall" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Süden (USA)", "icon": "pin", "umsatz": 1907.8, "gewinn": 632.4, "text": "Größte Region. 1.908 Mio. $ Umsatz, 632 Mio. $ Sparten-EBITDA (Ergebnis vor Zinsen, Steuern, Abschreibungen)." },
+      { "name": "Westen (USA)", "icon": "pin", "umsatz": 1849.4, "gewinn": 513.2, "text": "Viele Gebiete mit Exklusiv-Verträgen an der Westküste. 1.849 Mio. $ Umsatz, 513 Mio. $ Sparten-EBITDA." },
+      { "name": "Osten (USA)", "icon": "pin", "umsatz": 1702.2, "gewinn": 451.8, "text": "1.702 Mio. $ Umsatz, 452 Mio. $ Sparten-EBITDA." },
+      { "name": "Mitte (USA)", "icon": "pin", "umsatz": 1589.9, "gewinn": 574.9, "text": "1.590 Mio. $ Umsatz, 575 Mio. $ Sparten-EBITDA." },
+      { "name": "Kanada und MidSouth", "icon": "globe", "umsatz": 2417.6, "gewinn": 904.3, "text": "Zwei Regionen zusammen: Kanada 1.325 Mio. $ Umsatz und 598 Mio. $ EBITDA, MidSouth 1.093 und 306 Mio. $." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Abholung Gewerbe", "icon": "store", "anteil": 27, "text": "Container bei Läden, Büros und Betrieben. Anteile gerechnet vor Abzug interner Verrechnung." },
+      { "name": "Abholung Haushalte", "icon": "home", "anteil": 22, "text": "Die Mülltonne vor der Haustür, oft per Vertrag mit der Gemeinde." },
+      { "name": "Deponien", "icon": "box", "anteil": 14, "text": "Gebühren je Tonne Abfall, die auf eigenen Deponien abgeladen wird." },
+      { "name": "Umladestationen", "icon": "loop", "anteil": 13, "text": "Hier wird Müll aus Sammelwagen auf große Lastzüge umgeladen." },
+      { "name": "Abrollcontainer", "icon": "building", "anteil": 13, "text": "Große Container für Industrie und Baustellen." },
+      { "name": "Ölfeld-Abfall (E&P)", "icon": "drop", "anteil": 6, "text": "Behandlung und Lagerung von Abfällen aus der Öl- und Gasförderung." },
+      { "name": "Recycling, Sonstiges", "icon": "leaf", "anteil": 4, "text": "Wertstoffe wie Papier und Karton sowie Container-Transport per Bahn." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel von 100 $ Umsatz bleiben in Kanada als Sparten-EBITDA?",
+    "antwort": 45,
+    "einheit": "$",
+    "text": "In Kanada lag die EBITDA-Marge 2025 bei 45,2 %, im ganzen Konzern bei 32,2 %."
+  },
+  "staerken": [
+    { "icon": "lock", "titel": "Exklusiv-Verträge", "kurz": "Oft der einzige Anbieter im Gebiet.", "text": "In vielen Gebieten hat Waste Connections über Gemeindeverträge oder Konzessionen das alleinige Recht, den Müll abzuholen." },
+    { "icon": "box", "titel": "Eigene Deponien", "kurz": "Abholen und Lagern aus einer Hand.", "text": "Ende 2025 betrieb das Unternehmen 77 Hausmüll-Deponien. Die genehmigte Kapazität reicht laut Bericht noch rund 31 Jahre." },
+    { "icon": "up", "titel": "Wachstum durch Zukäufe", "kurz": "19 Übernahmen im Jahr 2025.", "text": "2025 wurden 19 kleinere Entsorger mit rund 330 Mio. $ Jahresumsatz übernommen. Bis Oktober 2026 kamen Zukäufe mit rund 130 Mio. $ Jahresumsatz dazu." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Preise für Rohstoffe schwanken", "kurz": "Wertstoffe, Ölfeld-Abfall, Diesel.", "text": "Erlöse aus Altpapier, Deponiegas und Ölfeld-Abfall hängen an Marktpreisen. Im dritten Quartal 2026 erholten sie sich etwas, dafür stiegen zum Quartalsende die Dieselpreise stark." },
+    { "icon": "scale", "titel": "Umweltauflagen", "kurz": "Deponien sind streng reguliert.", "text": "Neue Vorschriften, etwa zu den Chemikalien PFAS oder zu Deponiegas, können Betrieb und Nachsorge von Deponien deutlich verteuern." },
+    { "icon": "bank", "titel": "Zukäufe und Rückkäufe auf Kredit", "kurz": "Neue Anleihen, hohe Rückkäufe.", "text": "2026 gab die Firma Anleihen über 600 Mio. $ und 700 Mio. kanadische Dollar aus und kaufte bis Ende September für 944 Mio. $ eigene Aktien zurück. Höhere Zinsen verteuern das." }
+  ],
+  "quiz": {
+    "frage": "Was bringt Waste Connections den meisten Umsatz?",
+    "optionen": ["Recycling", "Müll abholen", "Ölfeld-Abfall"],
+    "richtig": 1,
+    "text": "Die Abholung bei Gewerbe, Haushalten und Industrie bringt gut 60 % der Erlöse."
+  },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Gemeinden, Haushalte, Firmen, Ölfeld-Betriebe; Franchisen ab 7, Firmenverträge 1 bis 5 Jahre." },
+      { "icon": "truck", "titel": "Wofür", "text": "Müll abholen, umladen und auf eigenen Deponien lagern: 77 Hausmüll-Deponien Ende 2025." },
+      { "icon": "wallet", "titel": "Wie das Geld fließt", "text": "Haushalte zahlen monatlich oder vierteljährlich im Voraus; Umsatz zählt bei erbrachter Leistung." }
+    ],
+    "beleg": [7, 1]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["lizenz"],
+    "satz": "Wo Waste Connections per Franchise exklusiv den Müll abholt, hat es dort keinen Wettbewerber; Franchisen gelten mindestens 7 Jahre. EBITDA-Marge Jan.–Sep. 2026: 33,1 %.",
+    "vergleich": [
+      { "name": "Waste Management", "text": "Größer: 25,2 Mrd. $ Umsatz 2025 (Waste Connections 9,5 Mrd. $); bereinigte EBITDA-Marge 30,1 %." },
+      { "name": "Republic Services", "text": "16,6 Mrd. $ Umsatz 2025, bereinigte EBITDA-Marge 32,0 %; der Bericht nennt beide als börsennotierte Konkurrenten." }
+    ],
+    "beleg": [7, 8, 9, 3]
+  },
+  "zuletzt": [
+    { "datum": "2026-10-21", "art": "ergebnis", "text": "Waste Connections meldet für das dritte Quartal 2026 einen Umsatz von 2,64 Mrd. $ und eine bereinigte EBITDA-Marge von 34,0 %.", "beleg": [3] },
+    { "datum": "2026-08-04", "art": "sonstiges", "text": "Waste Connections gibt Anleihen über 700 Mio. kanadische Dollar mit Laufzeiten bis 2033 und 2036 aus.", "beleg": [5] }
+  ],
+  "belege": [
+    { "titel": "Waste Connections: Ergebnisse viertes Quartal 2025 und Ausblick 2026 (SEC, Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1318220/000110465926013370/wcn-20260211xex99d1.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Waste Connections: Jahresbericht 2025 (Form 10-K, Umsatz nach Leistung und Region)", "url": "https://s21.q4cdn.com/540990023/files/doc_earnings/2025/q4/filing/q4-filing.pdf", "abgerufen": "2026-12-06" },
+    { "titel": "Waste Connections: Mitteilung zum vierten Quartal 2025 (Business Wire)", "url": "https://www.businesswire.com/news/home/20260211869041/en/Waste-Connections-Reports-Fourth-Quarter-2025-Results-and-Provides-2026-Outlook", "abgerufen": "2026-12-06" },
+    { "titel": "Waste Connections: Ergebnisse drittes Quartal 2026 (SEC, Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1318220/000110465926117838/wcn-ex99d1.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Waste Connections: Quartalsbericht zum 30.09.2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/1318220/000110465926117943/wcn-20260930x10q.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Waste Connections: Anleihen über 700 Mio. kanadische Dollar (Form 8-K, 04.08.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1318220/000110465926090339/tm2622128d1_8k.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Waste Connections: Anleihe über 600 Mio. $ bis 2036 (Form 8-K, 16.03.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1318220/000110465926028475/tm268779d2_8k.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Waste Connections: Jahresbericht 2025 (Form 10-K, Item 1 Business: Competition, Customers, Landfills)", "url": "https://www.sec.gov/Archives/edgar/data/1318220/000110465926013700/wcn-20251231x10k.htm", "abgerufen": "2026-12-13" },
+    { "titel": "Republic Services: Ergebnisse 2025 (Mitteilung vom 17.02.2026)", "url": "https://finviz.com/news/313366/republic-services-inc-reports-fourth-quarter-and-full-year-2025-results-provides-2026-full-year-financial-guidance", "abgerufen": "2026-12-13" },
+    { "titel": "WM: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Form 8-K, Anlage 99.1, 28.01.2026)", "url": "https://fortune.com/company-assets/742/quartr/earnings-release-8-k-d2347-2026-01-28-10-03-10.pdf", "abgerufen": "2026-12-13" }
+  ]
+}

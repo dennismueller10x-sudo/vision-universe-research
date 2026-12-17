@@ -1,0 +1,119 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "RGEN",
+  "stand": "2026-12-13",
+  "datenstand": "2026-09-30",
+  "hook": "Verdient an *Filtern*, die in Pharmafabriken nach jeder Runde neu gebraucht werden.",
+  "satz": "Ein US-Zulieferer für die Herstellung von Biomedikamenten: Filter, Chromatografie-Säulen, Proteine, Messtechnik und seit Oktober 2026 auch Material für Zelltherapien.",
+  "karte": "Werkzeug für Biopharma",
+  "bausteine": [
+    { "icon": "drop", "name": "Filtration" },
+    { "icon": "flask", "name": "Chromatografie" },
+    { "icon": "eye", "name": "Messtechnik" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Pharmafirmen", "icon": "flask", "anteil": 57, "text": "Entwickler von Biomedikamenten, die selbst produzieren." },
+      { "name": "Auftragshersteller", "icon": "factory", "anteil": 28, "text": "CDMOs, die Biomedikamente im Auftrag anderer Firmen herstellen." },
+      { "name": "Gerätebauer und Sonstige", "icon": "gear", "anteil": 15, "text": "Hersteller und Integratoren, die Repligen-Teile in eigene Anlagen einbauen." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Umsatzes macht Repligen mit Verbrauchsmaterial wie Filtern und Säulen?",
+    "antwort": 73,
+    "einheit": "%",
+    "text": "Rund 73 % kamen 2025 aus Verbrauchsmaterial, 21 % aus Anlagen und 6 % aus Service."
+  },
+  "staerken": [
+    { "icon": "loop", "titel": "Wiederkehrender Bedarf", "kurz": "73 % Verbrauchsmaterial.", "text": "Filter und Einwegteile werden bei jeder Produktionsrunde neu gebraucht. Das sorgt für Nachkäufe, solange die Fabriken laufen." },
+    { "icon": "up", "titel": "Kräftiges Wachstum", "kurz": "Umsatz +13 % in neun Monaten.", "text": "In den ersten neun Monaten 2026 stieg der Umsatz um 13 % auf 607,7 Mio. $. Für 2026 erwartet Repligen 844 bis 852 Mio. $, nach 738 Mio. $ im Jahr 2025." },
+    { "icon": "globe", "titel": "Weltweite Kundschaft", "kurz": "Nordamerika, Europa, Asien.", "text": "2025 kamen 49 % des Umsatzes aus Nordamerika, 34 % aus Europa, Nahost und Afrika und 17 % aus dem Raum Asien-Pazifik." }
+  ],
+  "risiken": [
+    { "icon": "flask", "titel": "Abhängig von Pharma-Budgets", "kurz": "Weniger Projekte, weniger Bedarf.", "text": "Sparen Pharmafirmen bei Entwicklung oder Produktion, bestellen sie weniger Filter und Anlagen. Der Umsatz hängt an ihren Investitionen." },
+    { "icon": "box", "titel": "Große Übernahme", "kurz": "BioLife Solutions seit Oktober 2026.", "text": "Am 6. Oktober 2026 übernahm Repligen den Zelltherapie-Zulieferer BioLife Solutions für 11,25 $ in bar plus Repligen-Aktien je BioLife-Aktie. Die Eingliederung kostet Zeit und Geld." },
+    { "icon": "pct", "titel": "Belastungen im Ergebnis", "kurz": "Operativer Verlust im dritten Quartal 2026.", "text": "Im dritten Quartal 2026 gab es 29,5 Mio. $ operativen Verlust, vor allem wegen 41,2 Mio. $ Wertminderung. Im November 2026 gab Repligen eine Wandelanleihe über 1,0 Mrd. $ bis 2031 aus." }
+  ],
+  "quiz": {
+    "frage": "Welche Kundengruppe bringt Repligen den meisten Umsatz?",
+    "optionen": ["Auftragshersteller", "Pharmafirmen", "Gerätebauer"],
+    "richtig": 1,
+    "text": "Pharmafirmen brachten 2025 rund 57 % des Umsatzes, Auftragshersteller 28 %."
+  },
+  "belege": [
+    { "titel": "Repligen: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, PDF)", "url": "https://s205.q4cdn.com/906585988/files/doc_financials/2025/q4/RGEN-Q4-25-Press-Release-Final.pdf", "abgerufen": "2026-12-06" },
+    { "titel": "Repligen: Geschäftsbericht 2025 (Kunden, Regionen, Verbrauchsmaterial)", "url": "https://s205.q4cdn.com/906585988/files/doc_financials/2025/ar/Repligen-2025-Annual-Report.pdf", "abgerufen": "2026-12-06" },
+    { "titel": "Repligen: Quartalsbericht drittes Quartal 2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/730272/000162828026068562/rgen-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Repligen: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/730272/000162828026067405/rgen-20261027xexx991.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Repligen: Abschluss der Übernahme von BioLife Solutions (Form 8-K, 06.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/730272/000119312526415015/d240327d8k.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Repligen: Wandelanleihe 0,25 % bis 2031 über 1,0 Mrd. $ (Form 8-K, 06.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/730272/000162828026071650/rgen-20261106.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Repligen: Jahresbericht 2025 (SEC Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/730272/000119312526076528/rgen-20251231.htm", "abgerufen": "2026-12-13" }
+  ],
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "flask",
+        "titel": "Wer zahlt",
+        "text": "Hersteller von Biomedikamenten; in den Jahren 2023 bis 2025 war kein Kunde allein 10 % des Umsatzes."
+      },
+      {
+        "icon": "gear",
+        "titel": "Wofür",
+        "text": "Filter, Chromatografie-Säulen, Proteine und Messtechnik für die Herstellung von Biomedikamenten."
+      },
+      {
+        "icon": "loop",
+        "titel": "Wie das Geld fließt",
+        "text": "Der Großteil des Umsatzes sind Verbrauchs- und Einwegteile, je Produktionsrunde neu gebraucht."
+      }
+    ],
+    "beleg": [
+      6
+    ]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Verbrauchsteile für Biomedikamente werden je Produktionsrunde neu gebraucht; die Bruttomarge schwankt: 56,9 % (2022), 43,3 % (2024), 52,3 % (2025).",
+    "vergleich": [
+      {
+        "name": "Danaher (Cytiva)",
+        "text": "Laut Repligen-Jahresbericht ein großer, finanzstarker Wettbewerber in der Bioprozess-Technik."
+      },
+      {
+        "name": "Sartorius",
+        "text": "Laut Repligen-Jahresbericht ein großer, finanzstarker Wettbewerber in der Bioprozess-Technik."
+      }
+    ],
+    "beleg": [
+      6
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-11-06",
+      "art": "sonstiges",
+      "text": "Repligen gibt eine Wandelanleihe über 1,0 Mrd. $ mit 0,25 % Zins bis 2031 aus.",
+      "beleg": [
+        5
+      ]
+    },
+    {
+      "datum": "2026-10-27",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: operativer Verlust von 29,5 Mio. $, vor allem wegen 41,2 Mio. $ Wertminderung.",
+      "beleg": [
+        3
+      ]
+    },
+    {
+      "datum": "2026-10-06",
+      "art": "uebernahme",
+      "text": "Repligen schließt die Übernahme von BioLife Solutions ab: 11,25 $ in bar plus 0,1442 Repligen-Aktien je BioLife-Aktie.",
+      "beleg": [
+        4
+      ]
+    }
+  ]
+}

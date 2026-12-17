@@ -30,7 +30,7 @@
   function esc(s) { return String(s == null ? "" : s).replace(/(\d) %/g, "$1 %").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
   function num(x, d) { return Math.abs(x).toFixed(d == null ? 1 : d).replace(".", ",").replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
   function sg(x) { return x > 0 ? "+" : x < 0 ? "−" : ""; }
-  function pct(x, d) { return sg(x) + num(x, d) + " %"; }
+  function pct(x, d) { var n = num(x, d); return (/[1-9]/.test(n) ? sg(x) : "") + n + " %"; }
   function pill(x, d) { return '<span class="mb-pill ' + (x < 0 ? "dn" : x > 0 ? "up" : "nt") + '">' + (x < 0 ? "▼ " : x > 0 ? "▲ " : "") + num(x, d) + " %</span>"; }
   function dmy(iso) { return iso.slice(8, 10) + "." + iso.slice(5, 7) + "."; }
   function longDate(iso) { var d = new Date(iso + "T12:00:00Z"); return WD[d.getUTCDay()] + ", " + d.getUTCDate() + ". " + MO[d.getUTCMonth()] + " " + d.getUTCFullYear(); }

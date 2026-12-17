@@ -1,0 +1,50 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "PETS",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
+  "hook": "Mehr als vier von fünf Dollar kommen aus *Nachbestellungen*.",
+  "satz": "PetMeds ist eine Online-Tierapotheke aus Florida mit Medikamenten, Futter und Zubehör für Hunde, Katzen und Pferde. Seit 28.09.2026 leitet Jeffrey Willard die Firma.",
+  "karte": "Online-Tierapotheke",
+  "bausteine": [
+    { "icon": "health", "name": "Medikamente" },
+    { "icon": "loop", "name": "Abo-Lieferung" },
+    { "icon": "phone", "name": "Online-Shop" }
+  ],
+  "geldquellen": {
+    "gj": 2026,
+    "items": [
+      { "name": "Nachbestellungen", "icon": "loop", "anteil": 83, "text": "Bestehende Kunden bestellen erneut, oft über das Abo AutoShip." },
+      { "name": "Neue Bestellungen", "icon": "users", "anteil": 14, "text": "Kunden, die in den letzten zwölf Monaten nicht bestellt haben." },
+      { "name": "Mitgliedsbeiträge", "icon": "card", "anteil": 4, "text": "Gebühren für das Mitgliedsprogramm mit Vorteilen beim Einkauf." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Um wie viel Prozent sank der Umsatz im Quartal bis September 2026 gegenüber dem Vorjahr?",
+    "antwort": 19,
+    "einheit": "%",
+    "text": "Der Umsatz fiel von 44,4 auf 35,8 Mio. $, ein Minus von 19,4 %."
+  },
+  "staerken": [
+    { "icon": "clock", "titel": "Lange Erfahrung", "kurz": "Seit 1996 online.", "text": "PetMeds verkauft seit 30 Jahren Tiermedikamente online. Lizenzierte Apotheker betreuen die Rezepte, Zulassungen gelten in allen 50 Staaten." },
+    { "icon": "heart", "titel": "Viele Stammkunden", "kurz": "Nachbestellungen tragen den Umsatz.", "text": "82,6 % des Umsatzes im Geschäftsjahr bis März 2026 stammten aus Nachbestellungen bestehender Kunden." },
+    { "icon": "loop", "titel": "Abo-Modell", "kurz": "AutoShip liefert regelmäßig nach.", "text": "Mit AutoShip bekommen Kunden Medikamente automatisch nachgeliefert. Das sorgt für wiederkehrende Bestellungen." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Schrumpfender Umsatz", "kurz": "Minus 19 % im Quartal bis Sept. 2026.", "text": "Der Umsatz fiel von 44,4 auf 35,8 Mio. $. Der Nettoverlust im Quartal lag bei 6,4 Mio. $ (Vorjahr: 8,5 Mio. $)." },
+    { "icon": "wallet", "titel": "Weniger Bargeld", "kurz": "11,4 Mio. $ statt 36,1 Mio. $.", "text": "Ende September 2026 hatte PetMeds 11,4 Mio. $ Bargeld, ein Jahr zuvor waren es 36,1 Mio. $." },
+    { "icon": "eye", "titel": "Schwächen in der Kontrolle", "kurz": "Wesentliche Mängel seit 2024.", "text": "Für 2024, 2025 und 2026 meldet PetMeds wesentliche Schwächen in der internen Kontrolle der Finanzberichte; frühere Zahlen wurden korrigiert." }
+  ],
+  "quiz": {
+    "frage": "Woher kommt der größte Teil des Umsatzes?",
+    "optionen": ["Neukunden", "Nachbestellungen", "Mitgliedsbeiträge"],
+    "richtig": 1,
+    "text": "82,6 % stammen aus Nachbestellungen, 13,8 % aus neuen Bestellungen und 3,6 % aus Mitgliedsbeiträgen."
+  },
+  "belege": [
+    { "titel": "PetMed Express: Jahresbericht Form 10-K, Geschäftsjahr bis 31.03.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1040130/000104013026000019/pets-20260331.htm", "abgerufen": "2026-12-07" },
+    { "titel": "PetMed Express: Berichte bei der SEC (EDGAR)", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001040130&type=10-K", "abgerufen": "2026-12-07" },
+    { "titel": "PetMed Express: Ergebnisse Quartal bis 30.09.2026 (Pressemitteilung, Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1040130/000104013026000068/pets-q22027xex991.htm", "abgerufen": "2026-12-09" },
+    { "titel": "PetMed Express: Meldung 8-K vom 17.09.2026 (Jeffrey Willard wird Chef)", "url": "https://www.sec.gov/Archives/edgar/data/1040130/000104013026000045/pets-20260917.htm", "abgerufen": "2026-12-09" }
+  ]
+}

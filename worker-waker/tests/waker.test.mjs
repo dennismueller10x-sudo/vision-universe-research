@@ -548,6 +548,34 @@ test("WK-21b ein PR-Lauf haelt die Auslieferung nicht auf, ein anderer Lauf scho
     } finally { n.zurueck(); p.zurueck(); } }
 });
 
+test("WK-21c ein Geister-Lauf (seit ueber 6 h queued) haelt die Auslieferung nicht auf, ein frisch wartender schon (10.12.2026)", async () => {
+  /* Lauf 47900089937 stand seit 07.12. 19:20 UTC auf queued (nie ein Job, nicht abbrechbar); der Wecker stiess danach keine
+     Auslieferung mehr an, die Seite lag am 09.12. 19:15-21:15 UTC 30 min hinter dem Repository. */
+  const vor = (stunden) => new Date(Date.now() - stunden * 3600 * 1000).toISOString();
+  const mitWartenden = (laeufe) => appAntworten([
+    { enthaelt: "intraday-pacemaker.yml/runs", json: { total_count: 1 } },
+    { enthaelt: "pages-release.yml/runs?status=in_progress", json: { total_count: 0, workflow_runs: [] } },
+    { enthaelt: "pages-release.yml/runs?status=queued", json: { total_count: laeufe.length, workflow_runs: laeufe } },
+    { enthaelt: "pages-release.yml/dispatches", json: {} }
+  ]);
+  { const p = protokoll(); const n = netz(mitWartenden([{ event: "workflow_dispatch", status: "queued", created_at: vor(34) }]));
+    try {
+      const r = await wecke(umgebung());
+      assert.equal(r.auslieferung, "ausgeliefert", "Geister-Lauf: anstossen");
+      assert.ok(n.gerufen.some((g) => g.url.includes("pages-release.yml/dispatches")));
+    } finally { n.zurueck(); p.zurueck(); } }
+  for (const laeufe of [[{ event: "workflow_run", status: "queued", created_at: vor(0.1) }],
+                        [{ event: "workflow_dispatch", status: "queued", created_at: vor(34) }, { event: "push", status: "queued", created_at: vor(0.05) }],
+                        [{ event: "workflow_dispatch", status: "queued" }]]) {
+    const p = protokoll(); const n = netz(mitWartenden(laeufe));
+    try {
+      const r = await wecke(umgebung());
+      assert.equal(r.auslieferung, "auslieferungLaeuft", "frisch wartend oder ohne Zeitstempel: nicht anstossen");
+      assert.ok(!n.gerufen.some((g) => g.url.includes("pages-release.yml/dispatches")));
+    } finally { n.zurueck(); p.zurueck(); }
+  }
+});
+
 test("WK-22 ein gescheitertes Wecken haelt die Auslieferung nicht auf", async () => {
   /* Auch wenn der Takt nicht anspringt, kann ein frisch geschriebener
      Stand dastehen, der nur noch ausgeliefert werden muss. Die beiden

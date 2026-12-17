@@ -1,0 +1,76 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "BKU",
+  "stand": "2026-12-13",
+  "hook": "Eine Bank mit 35 Mrd. $ Bilanz, aber nur *55* Filialen.",
+  "satz": "Eine Geschäftsbank aus Miami Lakes, Florida, die vor allem Firmen, Immobilieninvestoren und Privatkunden in Florida und New York bedient.",
+  "karte": "Firmenkundenbank aus Florida",
+  "bausteine": [
+    { "icon": "building", "name": "Firmenkredite" },
+    { "icon": "home", "name": "Wohnkredite" },
+    { "icon": "wallet", "name": "Einlagen" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsüberschuss", "icon": "pct", "anteil": 90, "text": "987,6 Mio. $: Zinsen aus Krediten und Wertpapieren minus Zinsen für Einlagen und Schulden." },
+      { "name": "Kapitalmarktgeschäft", "icon": "chart", "anteil": 3, "text": "27,4 Mio. $ aus Dienstleistungen rund um den Kapitalmarkt für Firmenkunden." },
+      { "name": "Kontogebühren", "icon": "card", "anteil": 2, "text": "21,7 Mio. $ Gebühren für Konten und Zahlungsverkehr." },
+      { "name": "Leasing", "icon": "truck", "anteil": 2, "text": "17,7 Mio. $ aus der Vermietung von Ausrüstung an Firmen." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 4, "text": "38,8 Mio. $ übrige Erträge." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel % der Einlagen bei BankUnited bringen den Kunden keine Zinsen?",
+    "antwort": 32,
+    "einheit": "%",
+    "text": "Ende September 2026 waren 32,2 % der Einlagen unverzinste Girokonten, nach 30,1 % ein Jahr zuvor."
+  },
+  "staerken": [
+    { "icon": "up", "titel": "Stabiler Gewinn", "kurz": "204,7 Mio. $ in neun Monaten.", "text": "In den ersten neun Monaten 2026 verdiente BankUnited 204,7 Mio. $, das sind 2,80 $ je Aktie. Im Gesamtjahr 2025 waren es 268,4 Mio. $." },
+    { "icon": "wallet", "titel": "Günstigere Einlagen", "kurz": "Einlagekosten 1,99 %.", "text": "Die durchschnittlichen Kosten der Einlagen lagen im dritten Quartal 2026 bei 1,99 %. Unverzinste Einlagen erreichten Ende September 2026 9,11 Mrd. $." },
+    { "icon": "coin", "titel": "Aktienrückkauf", "kurz": "208,6 Mio. $ in neun Monaten.", "text": "In den ersten neun Monaten 2026 kaufte die Bank 4,46 Mio. eigene Aktien für 208,6 Mio. $ zurück. Im November 2026 erhöhte der Vorstand den Rahmen um 150 Mio. $." }
+  ],
+  "risiken": [
+    { "icon": "building", "titel": "Gewerbeimmobilien", "kurz": "Ein Viertel der Kredite.", "text": "Ende 2025 finanzierten 25,2 % der Kredite vermietete Gewerbeimmobilien, davon 1,4 Mrd. $ Büros. Fallende Immobilienwerte können zu Ausfällen führen." },
+    { "icon": "pct", "titel": "Schmale Zinsmarge", "kurz": "3,16 % Nettozinsmarge.", "text": "Die Zinsmarge stieg im dritten Quartal 2026 auf 3,16 %, bleibt aber schmal. Ändern sich die Zinsen ungünstig, schrumpft der wichtigste Ertrag." },
+    { "icon": "down", "titel": "Problemkredite", "kurz": "Plus 40 Mio. $ im dritten Quartal.", "text": "Die notleidenden Kredite stiegen im dritten Quartal 2026 um 40 Mio. $ auf 1,11 % aller Kredite. Eine schwächere Wirtschaft könnte mehr Abschreibungen verlangen." }
+  ],
+  "quiz": {
+    "frage": "Wo hat BankUnited ihren Hauptsitz?",
+    "optionen": ["New York", "Miami Lakes", "Dallas"],
+    "richtig": 1,
+    "text": "BankUnited sitzt in Miami Lakes, Florida, und hatte Ende 2025 55 Filialen in Florida, New York, Texas und Atlanta."
+  },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "building", "titel": "Wer zahlt", "text": "Firmen, Immobilieninvestoren und Privatkunden in Florida und im Raum New York als Kreditnehmer."},
+      {"icon": "bank", "titel": "Wofür", "text": "Kredite (Ende September 2026: 23,8 Mrd. $), Girokonten, Sparkonten und Zahlungsabwicklung."},
+      {"icon": "pct", "titel": "Wie das Geld fließt", "text": "Zinsen auf Kredite minus Zinsen auf Einlagen (Marge 3,16 %), dazu Gebühren."}
+    ],
+    "beleg": [0, 3]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Banken werben mit Zinsen, Gebühren und Service um dieselben Kunden: BankUnited erreichte im dritten Quartal 2026 eine Eigenkapitalrendite von 9,6 %.",
+    "worauf": [
+      {"icon": "scale", "titel": "Wettbewerb um Kunden", "text": "Zinsen, Gebühren, Service und digitale Angebote entscheiden laut Jahresbericht über Kunden."},
+      {"icon": "pct", "titel": "Zinsspanne", "text": "Nettozinsmarge 3,16 % im dritten Quartal 2026; der Gewinn hängt stark am Zinsertrag."},
+      {"icon": "wallet", "titel": "Günstige Einlagen", "text": "32,2 % der Einlagen sind unverzinste Girokonten; Ende September 2026 waren es 9,11 Mrd. $."}
+    ],
+    "begruendung": "Eigenkapitalrendite unter 10 % (9,6 %), und der Bericht nennt Wettbewerb über Zinsen und Gebühren statt eines eigenen Schutzes.",
+    "beleg": [0, 3]
+  },
+  "zuletzt": [
+    {"datum": "2026-10-21", "art": "ergebnis", "text": "Drittes Quartal 2026: Gewinn 72,2 Mio. $ (1,01 $ je Aktie), Einlagen 28,3 Mrd. $, Nettozinsmarge 3,16 %.", "beleg": [3]}
+  ],
+  "belege": [
+    { "titel": "BankUnited: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1504008/000150400826000011/bku-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "BankUnited: Ergebnisse viertes Quartal 2025 (Pressemitteilung, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1504008/000150400826000002/earningsdocex99120251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "BankUnited: Quartalsbericht drittes Quartal 2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/1504008/000150400826000091/bku-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "BankUnited: Ergebnisse drittes Quartal 2026 (Pressemitteilung, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1504008/000150400826000088/earningsdocex99120260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "BankUnited: Erhöhung des Aktienrückkaufs um 150 Mio. $ (Form 8-K, 19.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1504008/000150400826000094/bku-20261118.htm", "abgerufen": "2026-12-09" }
+  ],
+  "datenstand": "2026-09-30"
+}
