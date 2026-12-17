@@ -1,10 +1,10 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "ANL",
-  "stand": "2026-12-10",
+  "stand": "2026-12-17",
   "datenstand": "2026-06-30",
   "hook": "Krebsforscher ohne eigenes Medikament im Handel – bezahlt von *Lizenzen*.",
-  "satz": "Ein Biotech-Unternehmen mit Sitz auf den Kaimaninseln und Teams in den USA und China, das neue Krebsmedikamente in klinischen Studien testet.",
+  "satz": "Ein Biotech-Unternehmen mit Sitz in Singapur (bis Juli 2026 Kaimaninseln) und Teams in den USA und China, das neue Krebsmedikamente in klinischen Studien testet.",
   "karte": "Krebsforschung in USA und China",
   "bausteine": [
     { "icon": "flask", "name": "Wirkstoffe" },
@@ -19,7 +19,7 @@
   "risiken": [
     { "icon": "down", "titel": "Rückschlag Buparlisib", "kurz": "Phase-III-Studie verfehlte Ziel.", "text": "Die Studie BURAN mit Buparlisib verbesserte das Gesamtüberleben nicht. Die Entwicklung dieses Wirkstoffs wurde eingestellt." },
     { "icon": "pct", "titel": "Verluste und Geldbedarf", "kurz": "Halbjahr 2026: Verlust 5,3 Mio. $.", "text": "Der Verlust sank von 18,3 auf 5,3 Mio. $ (Halbjahr), 2025 waren es 35,5 Mio. $. Ohne Produkt hängt die Firma an Lizenzen und Kapital; neue Aktien können verwässern." },
-    { "icon": "globe", "titel": "China-Bezug", "kurz": "Kaimaninseln-Holding, Teams in China.", "text": "Devisenregeln und Behörden in China können Geldflüsse und Kapitalaufnahmen erschweren. Das nennt der Jahresbericht als Risiko." }
+    { "icon": "globe", "titel": "China-Bezug", "kurz": "Sitz in Singapur, Teams in China.", "text": "Devisenregeln und Behörden in China können Geldflüsse und Kapitalaufnahmen erschweren. Das nennt der Jahresbericht als Risiko." }
   ],
   "quiz": {
     "frage": "Was ist AN9025?",
@@ -31,6 +31,32 @@
     { "titel": "Adlai Nortye: Ergebnisse erstes Halbjahr 2026 (Form 6-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1944552/000121390026089447/ea0301517-6k_adlai.htm", "abgerufen": "2026-12-10" },
     { "titel": "Adlai Nortye: Jahresbericht 2025 (Form 20-F, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1944552/000121390026042520/ea0282593-20f_adlai.htm", "abgerufen": "2026-12-06" },
     { "titel": "Adlai Nortye: Erster Patient mit AN4035 dosiert (Form 6-K, Anlage 99.1, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1944552/000121390026097850/ea030480101ex99-1.htm", "abgerufen": "2026-12-10" },
-    { "titel": "Adlai Nortye (ANL) Q4 2025 earnings summary (Quartr)", "url": "https://quartr.com/events/adlai-nortye-ltd-anl-q4-2025_FGfb1s3q", "abgerufen": "2026-12-06" }
+    { "titel": "Adlai Nortye (ANL) Q4 2025 earnings summary (Quartr)", "url": "https://quartr.com/events/adlai-nortye-ltd-anl-q4-2025_FGfb1s3q", "abgerufen": "2026-12-06" },
+    { "titel": "Adlai Nortye: Klinische Kooperation mit Lilly und Merck KGaA für AN4035 (Form 6-K, Anlage 99.1, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1944552/000121390026109576/ea030870701ex99-1.htm", "abgerufen": "2026-12-17" },
+    { "titel": "Adlai Nortye: Umbenennung und Sitzverlegung nach Singapur (Form 6-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1944552/000121390026091426/ea0299686-6k_adlai.htm", "abgerufen": "2026-12-17" }
+  ],
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Lizenzpartner, nicht Patienten: Für AN9025 zahlt Jiangsu Aosaikang für China, Hongkong und Macau." },
+      { "icon": "flask", "titel": "Wofür", "text": "Für Rechte an Krebs-Wirkstoffen in Entwicklung. Kein Medikament ist zugelassen; AN9025 in Phase I." },
+      { "icon": "wallet", "titel": "Wie das Geld fließt", "text": "Vorab- und Meilensteinzahlungen, später Lizenzgebühren auf Partner-Absatz; bis zu rund 230 Mio. $." }
+    ],
+    "beleg": [1, 0]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Kein Medikament ist zugelassen; die Studien entscheiden, nicht ein Schutz vor Wettbewerbern. Im 1. Halbjahr 2026 kamen 13,1 Mio. $ Umsatz aus der China-Lizenz.",
+    "worauf": [
+      { "icon": "flask", "titel": "Studienphase", "text": "AN9025 und AN4035 sind in Phase I. Erste Daten: 1. Halbjahr 2027 (AN9025), 2. Halbjahr 2027 (AN4035)." },
+      { "icon": "wallet", "titel": "Geld", "text": "Ende Juni 2026 lagen 231,9 Mio. $ in der Kasse; im 1. Halbjahr flossen 15,4 Mio. $ aus dem laufenden Geschäft ab." },
+      { "icon": "key", "titel": "Lizenzpartner", "text": "Weitere Zahlungen aus der China-Lizenz hängen an Meilensteinen und am späteren Absatz des Partners." }
+    ],
+    "beleg": [1, 0]
+  },
+  "zuletzt": [
+    { "datum": "2026-07-29", "art": "sonstiges", "text": "Adlai Nortye wurde in Adlai Nortye Group Ltd. umbenannt und hat den Sitz von den Kaimaninseln nach Singapur verlegt.", "beleg": [5] },
+    { "datum": "2026-08-14", "art": "ergebnis", "text": "Erstes Halbjahr 2026: Umsatz 13,1 Mio. $ nach null im Vorjahreszeitraum; Verlust 5,3 Mio. $ nach 18,3 Mio. $.", "beleg": [0] },
+    { "datum": "2026-10-15", "art": "sonstiges", "text": "Lilly und Merck KGaA liefern Cetuximab ohne Kosten für die Phase-I-Studie von AN4035, auch in Kombination.", "beleg": [4] }
   ]
 }
