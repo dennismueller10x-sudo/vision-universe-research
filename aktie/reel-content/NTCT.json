@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "NTCT",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Durchleuchtet jedes *Datenpaket* in den Netzen großer Konzerne.",
   "satz": "Ein US-Softwareanbieter, der Netze von Unternehmen und Telefonfirmen überwacht und gegen Überlastungsangriffe (DDoS) schützt.",
@@ -33,11 +33,35 @@
     "richtig": 0,
     "text": "Die USA brachten 55 % des Umsatzes, das Ausland 45 %."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Unternehmen (58 %) und Netzbetreiber (42 % des Umsatzes, GJ 2026); kein Abnehmer über 10 %." },
+      { "icon": "eye", "titel": "Wofür", "text": "Software und Geräte, die Datenverkehr in Netzen auswerten und Angriffe auf Netze abwehren." },
+      { "icon": "loop", "titel": "Wie das Geld fließt", "text": "Gerät einmal bestellt, Wartung läuft weiter: Service 489,3 von 859,5 Mio. $ Umsatz im GJ 2026." }
+    ],
+    "beleg": [5]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Die Technik sitzt im Datenverkehr der Kunden und läuft über Wartungsverträge weiter; Bruttomarge 79,4 % im GJ 2026 (Vorjahre 78,3 % und 77,4 %).",
+    "vergleich": [
+      { "name": "Cisco", "text": "Im 10-K bei Netzbeobachtung für Unternehmen und Netzbetreiber als Wettbewerber genannt." },
+      { "name": "Datadog", "text": "Im 10-K im Geschäft mit Unternehmen als Wettbewerber genannt." },
+      { "name": "Cloudflare", "text": "Im 10-K beim Schutz vor Überlastungsangriffen (DDoS) als Wettbewerber genannt." }
+    ],
+    "beleg": [5]
+  },
+  "zuletzt": [
+    { "datum": "2026-10-22", "art": "chefwechsel", "text": "Der Chief Operating Officer ist am 22.10.2026 mit sofortiger Wirkung zurückgetreten.", "beleg": [4] },
+    { "datum": "2026-11-05", "art": "ergebnis", "text": "Quartal bis 30.09.2026: Umsatz 222,2 Mio. $ (plus 1,4 %); Produkte minus 5,1 %, Service plus 6,4 %.", "beleg": [2] }
+  ],
   "belege": [
     { "titel": "NETSCOUT: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/0001078075/000107807526000027/ntct-ex99_1.htm", "abgerufen": "2026-12-06" },
     { "titel": "NETSCOUT: Vorbereitete Ausführungen des Managements zum Geschäftsjahr 2026", "url": "https://s206.q4cdn.com/726993193/files/doc_financials/2026/q4/NTCT-Q4-FY26-Prepared-Remarks.pdf", "abgerufen": "2026-12-06" },
     { "titel": "NETSCOUT: Ergebnisse zweites Quartal Geschäftsjahr 2027 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1078075/000107807526000153/ntct-ex99_1.htm", "abgerufen": "2026-12-09" },
     { "titel": "NETSCOUT: Quartalsbericht zum 30.09.2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/1078075/000107807526000157/ntct-20260930.htm", "abgerufen": "2026-12-09" },
-    { "titel": "NETSCOUT: Rücktritt des Chief Operating Officer (Form 8-K, 22.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1078075/000119312526431953/d155842d8k.htm", "abgerufen": "2026-12-09" }
+    { "titel": "NETSCOUT: Rücktritt des Chief Operating Officer (Form 8-K, 22.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1078075/000119312526431953/d155842d8k.htm", "abgerufen": "2026-12-09" },
+    { "titel": "NETSCOUT: Jahresbericht Geschäftsjahr bis 31.03.2026 (Form 10-K, Item 1 Business, Competition, Customers)", "url": "https://www.sec.gov/Archives/edgar/data/1078075/000107807526000050/ntct-20260331.htm", "abgerufen": "2026-12-17" }
   ]
 }
