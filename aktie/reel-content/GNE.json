@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "GNE",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Ein Stromanbieter, der den Strom nur *weiterverkauft*.",
   "satz": "Ein US-Energieversorger, der Strom und Gas an Haushalte und kleine Firmen weiterverkauft und daneben Solarparks baut und Energieeinkauf berät.",
@@ -49,9 +49,32 @@
     "richtig": 1,
     "text": "Strom brachte 2025 rund 82 % des Umsatzes, Gas rund 13 %, Solar und Beratung rund 5 %."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Haushalte und kleine Firmen in Staaten, in denen sie ihren Stromanbieter frei wählen dürfen." },
+      { "icon": "bolt", "titel": "Wofür", "text": "Genie kauft Strom und Gas im Großhandel ein, das örtliche Netz liefert; Anlagen hat Genie kaum." },
+      { "icon": "dollar", "titel": "Wie das Geld fließt", "text": "Der Netzbetreiber rechnet ab und überweist abzüglich Gebühren; 86,6 % der Forderungen laufen so." }
+    ],
+    "beleg": [0, 3]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Strom und Gas sind überall gleich; laut Jahresbericht zählen Service und Preis. Die Zähler sanken bis September 2026 auf 351.000 (Vorjahr 402.000).",
+    "worauf": [
+      { "icon": "scale", "titel": "Marge im Großhandel", "text": "Gestiegene Einkaufskosten lassen sich nicht immer weitergeben; Bruttomarge im 3. Quartal 2026: 32,4 % (Vorjahr 21,7 %)." },
+      { "icon": "loop", "titel": "Kundenbestand", "text": "Die Zähler sanken auch wegen auslaufender Sammelverträge und hoher Kündigungen; der Bestand muss laufend ersetzt werden." },
+      { "icon": "shield", "titel": "Forderungen beim Netz", "text": "Netzbetreiber übernehmen viele Forderungen, das senkt Ausfälle; ein Kostenvorteil, kein Schutz vor Wettbewerb." }
+    ],
+    "beleg": [0, 3]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-05", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 127,2 Mio. $ (Vorjahr 138,3), Gewinn je Aktie 0,39 $ (Vorjahr 0,25 $).", "beleg": [2] }
+  ],
   "belege": [
     { "titel": "Genie Energy: Jahresbericht 2025 (Form 10-K, Segmentangaben)", "url": "https://www.sec.gov/Archives/edgar/data/1528356/000143774926014294/gne20251231_10k.htm", "abgerufen": "2026-12-06" },
     { "titel": "Genie Energy: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1528356/000143774926009088/ex_935212.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Genie Energy: Ergebnisse drittes Quartal 2026 (8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1528356/000143774926035086/ex_1009557.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Genie Energy: Ergebnisse drittes Quartal 2026 (8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1528356/000143774926035086/ex_1009557.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Genie Energy: Quartalsbericht Form 10-Q zum 30.09.2026", "url": "https://www.sec.gov/Archives/edgar/data/1528356/000143774926035197/gne20260930_10q.htm", "abgerufen": "2026-12-17" }
   ]
 }

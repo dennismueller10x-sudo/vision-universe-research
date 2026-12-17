@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "CCB",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Eine Kleinstadtbank, bei der *Fintech-Apps* ihre Konten führen lassen.",
   "satz": "Eine Bank aus Everett bei Seattle: 14 Filialen vor Ort und eine Sparte, die Fintech-Firmen Konten, Karten und Kredite für deren Kunden liefert.",
@@ -18,7 +18,7 @@
     "text": "Ende 2025 waren 35,4 % der Kredite Konsumkredite. Ein solcher Kredit lag im Schnitt bei nur rund 800 $."
   },
   "staerken": [
-    { "icon": "shield", "titel": "Partner tragen Ausfälle", "kurz": "98,8 % des Kreditrisikos abgesichert.", "text": "Die Fintech-Partner müssen Ende 2025 für 98,8 % des Kreditrisikos und für Betrugsschäden vollständig einstehen." },
+    {"icon": "shield", "titel": "Partner stehen vertraglich ein", "kurz": "98,8 % des Kreditrisikos zugesagt.", "text": "Fintech-Partner müssen laut 10-K Ende 2025 für 98,8 % des Kreditrisikos und für Betrugsschäden einstehen. Das gilt nur, soweit sie zahlen können (Fall im 2. Quartal 2026)."},
     { "icon": "wallet", "titel": "Wachsende Einlagen", "kurz": "4,14 Mrd. $ Ende 2025.", "text": "Die Einlagen stiegen 2025 von 3,59 auf 4,14 Mrd. $, vor allem durch Kunden der Fintech-Partner." },
     { "icon": "card", "titel": "Gebühren ohne Bilanzrisiko", "kurz": "551.000 verkaufte Kartenkonten.", "text": "Coastal verkauft Kreditkarten-Forderungen weiter, behält aber einen Teil der Gebühren. Ende 2025 waren es 550.977 solche Karten." }
   ],
@@ -33,10 +33,30 @@
     "richtig": 0,
     "text": "Die Sparte CCBX bündelt das „Banking as a Service“, die Ortsbank heißt intern „community bank“."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Kunden der Ortsbank im Raum Seattle und Fintech-Partner, deren Kunden Konten und Karten nutzen."},
+      {"icon": "bank", "titel": "Wofür", "text": "Ortsbank: Konten und Kredite. CCBX: Konten, Karten, Kredite als Dienst für Fintechs, mit Banklizenz."},
+      {"icon": "pct", "titel": "Wie das Geld fließt", "text": "2025: 310,1 Mio. $ Zinsüberschuss, dazu 225,2 Mio. $ aus Partnergeschäft (Gebühren, Ausgleich)."}
+    ],
+    "beleg": [1, 2]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["lizenz"],
+    "satz": "Fintechs brauchen eine Bank mit Lizenz: CCBX bietet sie an. Zinsmarge 2025: 7,14 % (Ortsbank 4,37 %); dazu 192,6 Mio. $ Vorsorge für Kreditverluste.",
+    "beleg": [1, 2]
+  },
+  "zuletzt": [
+    {"datum": "2026-10-29", "art": "ergebnis", "text": "Drittes Quartal 2026: Gewinn 13,8 Mio. $ (0,89 $ je Aktie), nach 42,1 Mio. $ Verlust im 2. Quartal.", "beleg": [2]},
+    {"datum": "2026-10-28", "art": "chefwechsel", "text": "CCBX-Präsident Brian Hamilton wechselt in eine Beraterrolle und bleibt im Verwaltungsrat.", "beleg": [3]},
+    {"datum": "2026-07-22", "art": "chefwechsel", "text": "Finanzchef Brandon Soto tritt zum 15. August 2026 zurück, um anderswo eine Bank zu leiten.", "beleg": [4]}
+  ],
   "belege": [
     { "titel": "Coastal Financial Corporation: Ergebnisse viertes Quartal 2025 (Pressemitteilung, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1437958/000143795826000004/erccb-20260129xexx991.htm", "abgerufen": "2026-12-06" },
     { "titel": "Coastal Financial Corporation: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1437958/000143795826000013/ck1437958-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "Coastal Financial Corporation: Ergebnisse drittes Quartal 2026 (Pressemitteilung, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1437958/000143795826000075/erccb-20261029xexx991.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Coastal Financial Corporation: Form 8-K zu Führungsänderungen (Item 5.02, 29.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1437958/000143795826000077/ck1437958-20261028.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Coastal Financial Corporation: Form 8-K zu Führungsänderungen (Item 5.02, 29.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1437958/000143795826000077/ck1437958-20261028.htm", "abgerufen": "2026-12-09" },
+    {"titel": "Coastal Financial Corporation: Form 8-K zum Finanzchef (Item 5.02, 22.07.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1437958/000143795826000045/ck1437958-20260722.htm", "abgerufen": "2026-12-17"}
   ]
 }

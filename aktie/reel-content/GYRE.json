@@ -1,9 +1,9 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "GYRE",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "hook": "Ein Biotech aus San Diego, das sein Geld in *China* verdient.",
-  "satz": "Gyre verkauft über eine chinesische Tochter Medikamente gegen Lungenfibrose und entwickelt Hydronidone gegen Leberfibrose.",
+  "satz": "Gyre verkauft über eine chinesische Tochter Medikamente gegen Lungenfibrose; Hydronidone gegen Leberfibrose ist dort seit Dezember 2026 zugelassen.",
   "karte": "Fibrose-Medikamente aus China",
   "bausteine": [
     {
@@ -63,9 +63,9 @@
     },
     {
       "icon": "flask",
-      "titel": "Neuer Wirkstoff",
-      "kurz": "Hydronidone gegen Leberfibrose.",
-      "text": "Chinas Arzneimittelbehörde nahm den Zulassungsantrag für Hydronidone (F351) im Mai 2026 an, mit Vorrangprüfung. Eine Entscheidung ist noch offen."
+      "titel": "Zulassung für Leberfibrose",
+      "kurz": "Leberfibrose-Mittel in China zugelassen.",
+      "text": "Chinas Arzneimittelbehörde genehmigte am 16.12.2026 CONPRAY (F351) gegen Leberfibrose bei Hepatitis B, nach Vorrangprüfung. Marktstart: erstes Halbjahr 2027."
     }
   ],
   "risiken": [
@@ -98,6 +98,79 @@
     "richtig": 0,
     "text": "ETUARY (Pirfenidon) behandelt die idiopathische Lungenfibrose, kurz IPF."
   },
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "truck",
+        "titel": "Wer zahlt",
+        "text": "Händler in China: Sie sind die direkten Kunden und beliefern Kliniken und Apotheken."
+      },
+      {
+        "icon": "health",
+        "titel": "Wofür",
+        "text": "Fibrose-Mittel ETUARY und Etorel sowie Contiva, dazu einige Generika."
+      },
+      {
+        "icon": "dollar",
+        "titel": "Wie das Geld fließt",
+        "text": "Verkauf an Händler je Lieferung; der Preis hängt auch von Erstattungsregeln der Kassen ab."
+      }
+    ],
+    "beleg": [
+      4,
+      1
+    ]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Im IPF-Markt Chinas sind laut Bericht mehrere Pirfenidon- und Nintedanib-Mittel zugelassen; neue Anbieter können den Preis von ETUARY drücken.",
+    "vergleich": [
+      {
+        "name": "OFEV (Nintedanib)",
+        "text": "Laut Bericht ein zugelassenes IPF-Mittel (76,9 Mio. $ China-Umsatz 2024), dem ETUARY Marktanteil verlor."
+      }
+    ],
+    "worauf": [
+      {
+        "icon": "pct",
+        "titel": "Anteil im IPF-Markt",
+        "text": "ETUARY verlor laut Bericht Marktanteil; Umsatz 2025: 106,1 Mio. $ nach 105,0 Mio. $."
+      },
+      {
+        "icon": "dollar",
+        "titel": "Hohe Vertriebskosten",
+        "text": "2025 kosteten Vertrieb und Marketing 65,2 von 116,6 Mio. $ Umsatz; Betriebsgewinn 11,5 nach 16,2 Mio. $."
+      },
+      {
+        "icon": "flask",
+        "titel": "Start von CONPRAY",
+        "text": "Zulassung in China für Leberfibrose am 16.12.2026; Marktstart für das erste Halbjahr 2027 erwartet."
+      }
+    ],
+    "beleg": [
+      4,
+      5
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-12-16",
+      "art": "zulassung",
+      "text": "Chinas Behörde NMPA genehmigt CONPRAY (F351) gegen Leberfibrose bei chronischer Hepatitis B; Marktstart im ersten Halbjahr 2027 erwartet.",
+      "beleg": [
+        5
+      ]
+    },
+    {
+      "datum": "2026-11-06",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Umsatz 32,9 Mio. $ nach 32,7 Mio. $; Betriebsverlust 1,5 Mio. $ nach Betriebsgewinn von 1,5 Mio. $.",
+      "beleg": [
+        1
+      ]
+    }
+  ],
   "belege": [
     {
       "titel": "Gyre Therapeutics: Ergebnisse drittes Quartal 2026 (Pressemitteilung)",
@@ -118,6 +191,16 @@
       "titel": "Gyre Therapeutics Reports Fourth Quarter and Full Year 2025 Financial Results (Barchart)",
       "url": "https://www.barchart.com/story/news/706829/gyre-therapeutics-reports-fourth-quarter-and-full-year-2025-financial-results-and-provides-business-update",
       "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Gyre Therapeutics: Jahresbericht 2025 (Form 10-K, Wettbewerb, Vertrieb)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1124105/000119312526106251/gyre-20251231.htm",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "titel": "Gyre Therapeutics: Zulassung von CONPRAY in China (Form 8-K, Anlage 99.1, 16.12.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1124105/000114036126048350/ef20087846_ex99-1.htm",
+      "abgerufen": "2026-12-17"
     }
   ],
   "datenstand": "2026-09-30"
