@@ -24,7 +24,7 @@
   };
 
   /* ---------- Logo und Kurslinie (echte Verläufe aus data.js, ohne Kursniveau) ---------- */
-  function logo(i, cls) { var t = C.s[i]; return '<span class="lo ' + (cls || '') + '">' + esc(t.slice(0, 4)) + ('<img src="/discover/logos/files/' + encodeURIComponent(t) + '.png" alt="" loading="lazy" onerror="this.remove()">') + '</span>'; }
+  function logo(i, cls) { var t = C.s[i]; return '<span class="lo ' + (cls || '') + '">' + esc(t.slice(0, 4)) + (C.lg && C.lg[i] === 0 ? '' : '<img src="/discover/logos/files/' + encodeURIComponent(t) + '.png" alt="" loading="lazy" onerror="this.remove()">') + '</span>'; }
   function stack(ids, cls, n) { return '<span class="stack ' + (cls || '') + '">' + ids.slice(0, n || 5).map(function (i) { return logo(i, 's'); }).join('') + '</span>'; }
   var gid = 0;
   function spark(i, w, h, o) {
@@ -119,7 +119,8 @@
   var runS = function (s) { return V.run(recipe(s)); };
   var count = function (s) { return runS(s).all.length; };
   var link = function (v, s) { return '#/' + v + '/' + V.enc(s); };
-  function buzz(ms) { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) { } }
+  /* Nur nach einer Geste: sonst meldet der Browser einen blockierten Aufruf in der Konsole (z. B. beim Seitenaufbau). */
+  function buzz(ms) { try { if (navigator.vibrate && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) navigator.vibrate(ms); } catch (e) { } }
   function toast(t) { var e = $('#toast'); e.textContent = t; e.className = 'on'; clearTimeout(toast.t); toast.t = setTimeout(function () { e.className = ''; }, 2200); }
   function median(a) { a = a.filter(function (x) { return x != null; }).sort(function (x, y) { return x - y; }); if (!a.length) return null; var m = a.length >> 1; return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2; }
 
