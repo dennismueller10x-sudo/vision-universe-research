@@ -120,3 +120,20 @@ test('Seiten mit signals-core zaehlen geschlossene Trades nur ueber closedCount'
   assert.equal(closedCount({ closed: [1, 2] }), 2, 'alter Datenstand ohne closedTotal');
   assert.equal(closedCount(undefined), 0);
 });
+
+/* Treffer (17.12.2026): die neue Ansicht (st-redesign.js#signals) liest nur open, partialChecks, counts und asOf; sie
+   laedt signals-core.json (126 KB statt 1,1 MB uebers Netz). Nur die bisherige Ansicht laedt die volle Datei nach. */
+test('Treffer: Kernausschnitt traegt alles, was die neue Ansicht liest; volle Datei nur fuer die bisherige Ansicht', () => {
+  const core = signalsCore(signals);
+  assert.deepEqual(core.partialChecks, signals.partialChecks);
+  assert.deepEqual(core.counts, signals.counts);
+  assert.equal(core.asOf, signals.asOf);
+  for (const id of Object.keys(signals.strategies)) assert.deepEqual(core.strategies[id].open, signals.strategies[id].open, id);
+  const red = readFileSync(join(ROOT, 'supertrader', 'assets', 'st-redesign.js'), 'utf8');
+  const start = red.indexOf('\n  function signals(D, X)'), end = red.indexOf('\n  function ', start + 10), body = red.slice(start, end);
+  assert.ok(start > 0 && body.length > 2000, 'Treffer-Ansicht gefunden');
+  assert.doesNotMatch(body, /\.(closed|invalidated|retired|scanner)\b|allOf\(|X\.legacy/, 'neue Treffer-Ansicht liest nur open');
+  const app = readFileSync(join(ROOT, 'supertrader', 'assets', 'supertrader.js'), 'utf8');
+  assert.match(app, /if \(k !== 'signals'\) return getJSON\(FILE\[k\]\);/);
+  assert.match(app, /page === 'signals' && D\.signals && D\.signals\.slice === 'core' \? getJSON\(FILE\.signals\)/);
+});

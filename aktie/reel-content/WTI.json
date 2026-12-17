@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "WTI",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Die Pflicht zum *Rückbau* der Anlagen ist größer als ein Jahresumsatz.",
   "satz": "Ein Öl- und Gasförderer, der Felder vor der US-Küste im Golf von Amerika betreibt und Öl, Gas und Flüssiggas verkauft.",
@@ -42,9 +42,36 @@
     "richtig": 1,
     "text": "W&T betreibt Felder vor der US-Küste im Golf von Amerika, in Bundes- und Staatsgewässern."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Dritte Abnehmer; 2025 zahlten BP Products 33 % und Shell Trading 17 % der Erlöse."},
+      {"icon": "drop", "titel": "Wofür", "text": "Rohöl, Erdgas und Flüssiggas aus Feldern im Golf von Amerika."},
+      {"icon": "dollar", "titel": "Wie das Geld fließt", "text": "Meist Verträge von höchstens einem Jahr, Preise folgen Monats- oder Tagesindizes."}
+    ],
+    "beleg": [3]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Öl und Gas sind austauschbare Ware, der Preis kommt vom Markt. Laut Bericht haben große Wettbewerber weit mehr Mittel als W&T.",
+    "worauf": [
+      {"icon": "drop", "titel": "Öl- und Gaspreis", "text": "Der Umsatz von 479,7 Mio. $ in neun Monaten 2026 hängt an den Marktpreisen für Öl und Gas."},
+      {"icon": "gear", "titel": "Förderkosten", "text": "Betriebskosten der Felder: 76,7 Mio. $ im dritten Quartal 2026."},
+      {"icon": "scale", "titel": "Rückbau und Schulden", "text": "Rückbaupflichten von 561,8 Mio. $ Ende 2025; Nettoschulden 160,7 Mio. $ Ende September 2026."}
+    ],
+    "beleg": [3, 4, 5]
+  },
+  "zuletzt": [
+    {"datum": "2026-10-29", "art": "ergebnis", "text": "Drittes Quartal 2026: 38,2 Tsd. Barrel Öläquivalent je Tag, Nettoverlust 13,6 Mio. $, bereinigtes EBITDA 51,1 Mio. $.", "beleg": [5]},
+    {"datum": "2026-10-01", "art": "sonstiges", "text": "W&T wandelt die Kreditlinie in einen Kredit auf Basis der Reserven um, bis zu 100 Mio. $, anfangs 50 Mio. $ zugesagt.", "beleg": [6]}
+  ],
   "belege": [
     { "titel": "W&T Offshore: Ergebnisse viertes Quartal und Gesamtjahr 2025, Reserven (SEC, Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1288403/000110465926028510/wti-20260316xex99d1.htm", "abgerufen": "2026-12-06" },
     { "titel": "W&T Offshore: Pressemitteilung zum Gesamtjahr 2025", "url": "https://www.wtoffshore.com/news-media/press-releases/detail/503/wt-offshore-announces-final-fourth-quarter-and-full-year", "abgerufen": "2026-12-06" },
-    { "titel": "W&T Offshore: Telefonkonferenz zum vierten Quartal 2025", "url": "https://www.fool.com/earnings/call-transcripts/2026/03/17/wt-offshore-wti-q4-2025-earnings-transcript/", "abgerufen": "2026-12-06" }
+    { "titel": "W&T Offshore: Telefonkonferenz zum vierten Quartal 2025", "url": "https://www.fool.com/earnings/call-transcripts/2026/03/17/wt-offshore-wti-q4-2025-earnings-transcript/", "abgerufen": "2026-12-06" },
+    {"titel": "W&T Offshore: Jahresbericht 2025 (Form 10-K, Item 1 Wettbewerb und Marketing)", "url": "https://www.sec.gov/Archives/edgar/data/1288403/000110465926028315/wti-20251231x10k.htm", "abgerufen": "2026-12-17"},
+    {"titel": "W&T Offshore: Quartalsbericht zum 30.09.2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/1288403/000110465926120259/wti-20260930x10q.htm", "abgerufen": "2026-12-17"},
+    {"titel": "W&T Offshore: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1, 29.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1288403/000110465926120241/wti-ex99d1.htm", "abgerufen": "2026-12-17"},
+    {"titel": "W&T Offshore: Änderung der Kreditvereinbarung (Form 8-K, Item 1.01, 07.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1288403/000110465926114390/tm2627061d1_8k.htm", "abgerufen": "2026-12-17"}
   ]
 }

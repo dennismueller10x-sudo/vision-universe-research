@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { build, loadArtikel, loadReports, loadMagazin, bildGroesse, istQuer } from '../build.mjs';
+import { build, loadArtikel, loadReports, loadMagazin, bildGroesse, istQuer, VARIANTEN, varianteName, variantenQuellen } from '../build.mjs';
 
 const read = (p) => fs.readFileSync(p, 'utf8');
 const artikel = loadArtikel();
@@ -246,4 +246,17 @@ test('IN-NOLINK · Keine Links in die App (Owner 13.12.2026: Testphase)', async 
     n += 1;
   }
   assert.ok(n > 20);
+});
+
+test('IN-30 · Ladezeit: jedes Aufmacherbild hat Verkleinerungen (320 px Liste, 800 px Handy), die Liste lädt nie das 1600-px-Original', () => {
+  for (const src of variantenQuellen(artikel)) for (const w of VARIANTEN) {
+    const v = varianteName(src, w), g = bildGroesse(v.slice(1));
+    assert.ok(g, `${v} fehlt (node products/insights/build.mjs)`);
+    assert.ok(g.w <= w, `${v}: ${g.w} px breit, erlaubt ${w}`);
+  }
+  const hub = build()['insights/index.html'];
+  const liste = [...hub.matchAll(/<span class="in-art-bild"><img src="([^"]+)"/g)].map((m) => m[1]);
+  assert.ok(liste.length > 10);
+  for (const src of liste) assert.match(src, /^\/insights\/img\/v\/.+-320\.jpg$/, `Listenbild ohne Verkleinerung: ${src}`);
+  assert.match(hub, /class="in-held-bild" src="[^"]+" srcset="\/insights\/img\/v\/[^"]+-800\.jpg 800w, /);
 });

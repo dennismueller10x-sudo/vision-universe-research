@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "FPI",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Ein börsennotierter *Grundbesitzer*, der Äcker an Landwirte verpachtet.",
   "satz": "Eine Immobiliengesellschaft aus Denver, die rund 70.000 Acre Ackerland in elf US-Bundesstaaten besitzt und an Farmer verpachtet (Stand 30.09.2026).",
@@ -46,9 +46,9 @@
   "staerken": [
     {
       "icon": "leaf",
-      "titel": "Knappes Gut",
-      "kurz": "Ackerland wird nicht mehr.",
-      "text": "Fruchtbares Land lässt sich nicht beliebig vermehren. Farmland Partners besaß am 30.09.2026 rund 70.000 Acre in elf Bundesstaaten."
+      "titel": "Eigenes Land",
+      "kurz": "Rund 70.000 Acre in elf Staaten.",
+      "text": "Farmland Partners besaß am 30.09.2026 rund 70.000 Acre Ackerland in elf Bundesstaaten und verpachtet es an Farmer."
     },
     {
       "icon": "loop",
@@ -93,6 +93,73 @@
     "richtig": 1,
     "text": "Am 30.09.2026 waren es rund 70.000 Acre Ackerland in elf Bundesstaaten."
   },
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "users",
+        "titel": "Wer zahlt",
+        "text": "Farmer, die das Land bewirtschaften; ein Pächter brachte 2025 33,4 % der Pachteinnahmen."
+      },
+      {
+        "icon": "leaf",
+        "titel": "Wofür",
+        "text": "Ackerland in elf Bundesstaaten; die Pächter tragen laut Bericht fast alle Betriebskosten."
+      },
+      {
+        "icon": "cal",
+        "titel": "Wie das Geld fließt",
+        "text": "Meist feste Pacht für ein bis drei Jahre; dazu Zinsen auf Farmkredite und Ernteerlöse."
+      }
+    ],
+    "beleg": [
+      0,
+      4
+    ]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Um Ackerland konkurrieren Farmer, Fonds und andere Farmland-Gesellschaften; einen Vorsprung nennt der Bericht nicht. 2025 sank der Umsatz um 10,4 %.",
+    "begruendung": "Der Bericht nennt keinen Wettbewerbsvorteil. Der Nettogewinn 2025 (32,2 Mio. $) enthält 34,9 Mio. $ Gewinn aus Flächenabgaben; der Umsatz sank von 58,2 auf 52,2 Mio. $.",
+    "worauf": [
+      {
+        "icon": "loop",
+        "titel": "Kurze Pachtverträge",
+        "text": "Die meisten Verträge laufen ein bis drei Jahre; danach gilt die dann übliche Pacht."
+      },
+      {
+        "icon": "users",
+        "titel": "Ein großer Pächter",
+        "text": "Ein Pächter brachte 2025 33,4 % der Pachteinnahmen, 2024 waren es 21,9 %."
+      },
+      {
+        "icon": "leaf",
+        "titel": "Lage der Farmer",
+        "text": "Höhere Gewinne der Farmer führten laut Bericht bei der Erneuerung 2023 zu höheren Pachten."
+      }
+    ],
+    "beleg": [
+      4
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-10-28",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Verlust 15,5 Mio. $ nach 12,0 Mio. $ Wertberichtigung auf Land in Kalifornien; Umsatz 9,8 Mio. $.",
+      "beleg": [
+        1
+      ]
+    },
+    {
+      "datum": "2026-12-03",
+      "art": "sonstiges",
+      "text": "Der Verwaltungsrat leitet am 02.12.2026 eine Prüfung strategischer Alternativen ein, bis hin zur Abgabe von Unternehmen oder Vermögen.",
+      "beleg": [
+        3
+      ]
+    }
+  ],
   "belege": [
     {
       "titel": "Farmland Partners Inc. Reports Full Year 2025 Results (Investor Relations)",
@@ -113,6 +180,11 @@
       "titel": "Farmland Partners: Prüfung strategischer Alternativen (Form 8-K, 03.12.2026)",
       "url": "https://www.sec.gov/Archives/edgar/data/1591670/000110465926134391/tm2631249d1_8k.htm",
       "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Farmland Partners: Jahresbericht 2025 (Form 10-K, Pachtverträge, Wettbewerb, Pächter)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1591670/000110465926017533/fpi-20251231x10k.htm",
+      "abgerufen": "2026-12-17"
     }
   ]
 }
