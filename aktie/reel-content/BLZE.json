@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "BLZE",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Über *1 Billion* Dateien liegen auf den Festplatten dieser kleinen Cloud.",
   "satz": "Backblaze vermietet günstigen Cloud-Speicher an Firmen und Entwickler und sichert die Computer von Privatleuten und Unternehmen im Netz.",
@@ -27,7 +27,7 @@
     "text": "79,9 von 145,8 Mio. $ kamen 2025 aus B2 Cloud Storage. B2 wuchs um 26 %, das Backup nur um 3 %."
   },
   "staerken": [
-    { "icon": "dollar", "titel": "Günstiger als die Großen", "kurz": "Eigene Technik auf Standard-Hardware.", "text": "Backblaze baut seinen Speicher mit eigener Software auf gewöhnlichen Festplatten und Servern auf und kann so deutlich niedrigere Preise als große Cloud-Konzerne anbieten." },
+    { "icon": "dollar", "titel": "Eigene Kostenbasis", "kurz": "Eigene Technik auf Standard-Hardware.", "text": "Backblaze baut seinen Speicher mit eigener Software auf gewöhnlichen Festplatten und Servern auf und gibt an, so deutlich niedrigere Kosten als große Cloud-Konzerne zu haben." },
     { "icon": "loop", "titel": "Fast nur wiederkehrender Umsatz", "kurz": "Rund 90 % der Kunden bleiben.", "text": "Fast der gesamte Umsatz wiederholt sich jeden Monat oder jedes Jahr. Die Kundenbindung lag 2025 bei B2 bei 89 %, beim Backup bei 91 %." },
     { "icon": "users", "titel": "Breite Kundschaft", "kurz": "Über 500.000 Kunden.", "text": "Über 500.000 Kunden in mehr als 175 Ländern nutzen Backblaze, von Privatleuten über Medienfirmen bis zu KI-Entwicklern." }
   ],
@@ -42,10 +42,34 @@
     "richtig": 1,
     "text": "Rund 400.000 Kunden nutzen das Backup, rund 120.000 den Cloud-Speicher B2 (Stand Ende 2025)."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Über 500.000 Kunden in mehr als 175 Ländern: Privatleute, Firmen, Entwickler und KI-Firmen."},
+      {"icon": "cloud", "titel": "Wofür", "text": "Cloud-Speicher für Daten (B2) und automatische Sicherung von Computern (Computer Backup)."},
+      {"icon": "loop", "titel": "Wie das Geld fließt", "text": "Abo oder Bezahlung nach genutzter Menge; fast der gesamte Umsatz wiederholt sich laufend."}
+    ],
+    "beleg": [0]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Backblaze tritt laut Jahresbericht vor allem über niedrigere Kosten gegen große Cloud-Konzerne an und besitzt keine Patente; 2025 lag der Verlust bei 25,6 Mio. $.",
+    "worauf": [
+      {"icon": "dollar", "titel": "Preis als Hauptargument", "text": "Laut Jahresbericht tritt Backblaze vor allem über niedrigere Kosten gegen große Cloud-Anbieter an."},
+      {"icon": "lock", "titel": "Keine Patente", "text": "Backblaze besitzt laut Jahresbericht 2025 keine Patente; drei Anmeldungen sind offen."},
+      {"icon": "users", "titel": "Abhängiger von einem Großkunden", "text": "Der Vertrag mit CoreWeave (rund 335 Mio. $ Wert) macht die Zahlen laut 10-Q von einem Abnehmer abhängiger."}
+    ],
+    "beleg": [0, 3]
+  },
+  "zuletzt": [
+    {"datum": "2026-06-23", "art": "sonstiges", "text": "Backblaze schließt mit CoreWeave einen Speichervertrag über rund 335 Mio. $ mit Laufzeiten von fünf und sieben Jahren.", "beleg": [4]},
+    {"datum": "2026-08-24", "art": "sonstiges", "text": "Backblaze gibt Wandelanleihen über 201,25 Mio. $ aus, fällig 2031.", "beleg": [2]}
+  ],
   "belege": [
     { "titel": "Backblaze: Jahresbericht 2025 (Form 10-K, Umsatz nach Produkt und Region, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1462056/000162828026016395/blze-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "Backblaze: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1462056/000162828026010594/ex991blze20251231earningsp.htm", "abgerufen": "2026-12-06" },
     { "titel": "Backblaze: Wandelanleihe 2031 und Kreditvertrag (SEC 8-K, 24.08.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1462056/000114036126034200/ef20080933_8k.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Backblaze: Quartalsbericht bis 30.09.2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/1462056/000162828026068869/blze-20260930.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Backblaze: Quartalsbericht bis 30.09.2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/1462056/000162828026068869/blze-20260930.htm", "abgerufen": "2026-12-09" },
+    {"titel": "Backblaze: Speichervertrag mit CoreWeave (Form 8-K, Item 1.01, 23.06.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1462056/000162828026044804/blze-20260616.htm", "abgerufen": "2026-12-17"}
   ]
 }

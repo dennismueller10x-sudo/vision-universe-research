@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "GENB",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Eine Firma, die Wirkstoffe von einer *KI* entwerfen lässt.",
   "satz": "Biotech-Firma aus Somerville (Massachusetts), die mit generativer KI Eiweiß-Wirkstoffe entwirft; der weiteste ist in Phase 3 gegen Asthma.",
@@ -27,10 +27,34 @@
     "richtig": 0,
     "text": "Die Studien SOLAIRIA-1 und -2 testen GB-0895 bei schwerem Asthma, eine Phase 1b läuft bei COPD."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Bisher Partner wie Amgen und Novartis; eigene Medikamente werden noch nicht verkauft."},
+      {"icon": "brain", "titel": "Wofür", "text": "Eine KI entwirft Eiweiß-Wirkstoffe; der eigene GB-0895 geht gegen schweres Asthma."},
+      {"icon": "dollar", "titel": "Wie das Geld fließt", "text": "Vorauszahlungen und Meilensteine der Partner, Zealand zahlte im Oktober 2026 30 Mio. $."}
+    ],
+    "beleg": [0, 4]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Noch ohne zugelassenes Medikament: GB-0895 ist in Phase 3, Einnahmen kommen nur von Partnern (4,2 Mio. $ Umsatz im 3. Quartal 2026), der Verlust war 87,7 Mio. $.",
+    "worauf": [
+      {"icon": "flask", "titel": "Phase-3-Studien", "text": "Zwei Phase-3-Studien mit GB-0895 gegen schweres Asthma laufen; Ergebnisse stehen aus."},
+      {"icon": "wallet", "titel": "Geld reicht begrenzt", "text": "404,2 Mio. $ Bargeld und Wertpapiere Ende 9/2026; laut Firma reicht das bis in die erste Hälfte 2028."},
+      {"icon": "users", "titel": "Konkurrenz im Asthma-Markt", "text": "Zugelassen sind schon Biologika wie Dupixent und Fasenra; weitere TSLP-Mittel sind in Studien."}
+    ],
+    "beleg": [0, 4]
+  },
+  "zuletzt": [
+    {"datum": "2026-11-12", "art": "ergebnis", "text": "3. Quartal 2026: 4,2 Mio. $ Umsatz aus Partnerschaften, Verlust 87,7 Mio. $, 404,2 Mio. $ Mittel.", "beleg": [0]},
+    {"datum": "2026-10-08", "art": "sonstiges", "text": "Vertrag mit Zealand Pharma über Eiweiß-Wirkstoffe gegen Fettleibigkeit; 30 Mio. $ im Voraus gezahlt.", "beleg": [0]}
+  ],
   "belege": [
     { "titel": "Generate Biomedicines: Quartalsbericht drittes Quartal 2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/2100782/000119312526456890/ck0002100782-20260930.htm", "abgerufen": "2026-12-09" },
     { "titel": "Generate Biomedicines: Ergebnisse zweites Quartal 2026 (BioSpace, Pressemitteilung)", "url": "https://www.biospace.com/press-releases/generate-biomedicines-inc-reports-second-quarter-2026-financial-results-and-provides-business-update", "abgerufen": "2026-12-06" },
     { "titel": "Barchart: Generate Biomedicines, Inc. Announces Pricing of Initial Public Offering", "url": "https://www.barchart.com/story/news/457749/generate-biomedicines-inc-announces-pricing-of-initial-public-offering", "abgerufen": "2026-12-06" },
-    { "titel": "Renaissance Capital: Generate Biomedicines prices IPO at $16 midpoint", "url": "https://www.renaissancecapital.com/IPO-Center/News/117307/asthma-focused-ai-biotech-generate-biomedicines-prices-ipo-at-16-midpoint", "abgerufen": "2026-12-06" }
+    { "titel": "Renaissance Capital: Generate Biomedicines prices IPO at $16 midpoint", "url": "https://www.renaissancecapital.com/IPO-Center/News/117307/asthma-focused-ai-biotech-generate-biomedicines-prices-ipo-at-16-midpoint", "abgerufen": "2026-12-06" },
+    {"titel": "Generate Biomedicines: Börsenprospekt Form 424B4 (Business, Competition, 27.02.2026)", "url": "https://www.sec.gov/Archives/edgar/data/2100782/000119312526083190/generate_bio_424b4.htm", "abgerufen": "2026-12-17"}
   ]
 }

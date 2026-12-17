@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "AVBC",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Eine Kleinstadtbank, deren Einlagen vor allem durch *Zahlungsverkehr* wachsen.",
   "satz": "Die Holding der Avidia Bank aus Hudson (Massachusetts): Kredite an Firmen und Haushalte, finanziert mit Einlagen, seit Juli 2025 an der Börse.",
@@ -33,10 +33,35 @@
     "richtig": 1,
     "text": "Eine einmalige Spende von 10,0 Mio. $ zur Gründung der Avidia Bank Charitable Foundation."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Haushalte, Firmen und Wohnanlagen-Eigentümer in Massachusetts zahlen Zinsen und Gebühren." },
+      { "icon": "bank", "titel": "Wofür", "text": "Hypotheken, Firmenkredite und Konten, dazu bundesweit Zahlungsabwicklung und Gesundheitskonten." },
+      { "icon": "pct", "titel": "Wie das Geld fließt", "text": "Meist als Zinsspanne: 86,5 Mio. $ Zinsüberschuss, 17,0 Mio. $ übrige Erträge (2025)." }
+    ],
+    "beleg": [1, 0]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Avidia ist eine kleine Bank unter vielen: bei den Einlagen Platz 12 in Middlesex (2,17 %) und Platz 10 in Worcester (2,70 %).",
+    "worauf": [
+      { "icon": "pct", "titel": "Zinsspanne", "text": "Die Zinsmarge lag im 3. Quartal 2026 bei 3,86 %, davon 0,11 Punkte aus einer Einmalgebühr." },
+      { "icon": "wallet", "titel": "Einlagen", "text": "Ende 2025: 11,7 % der Einlagen aus Gesundheitskonten, 16,6 % aus der Zahlungsabwicklung." },
+      { "icon": "building", "titel": "Kreditqualität", "text": "Ende 2025: 43,4 % Firmenkredite und 23,3 % Gewerbeimmobilien. Ausfälle würden das Ergebnis belasten." }
+    ],
+    "beleg": [1, 2, 4]
+  },
+  "zuletzt": [
+    { "datum": "2026-12-02", "art": "sonstiges", "text": "Neuer Aktienrückkauf bis 30 Mio. $ genehmigt, Laufzeit bis 30.11.2027. Das frühere Programm war am 3.11. abgeschlossen.", "beleg": [3, 5] },
+    { "datum": "2026-10-22", "art": "ergebnis", "text": "Drittes Quartal 2026: Gewinn 8,6 Mio. $ (0,47 $ je Aktie) nach 7,2 Mio. $ im zweiten Quartal.", "beleg": [4] }
+  ],
   "belege": [
     { "titel": "Avidia Bancorp: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, PDF)", "url": "https://s206.q4cdn.com/309951894/files/doc_financials/2025/q4/Q42025-Earnings-Release-Final.pdf", "abgerufen": "2026-12-06" },
     { "titel": "Avidia Bancorp: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/2058758/000119312526129221/avbc-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "Avidia Bancorp: Quartalsbericht drittes Quartal 2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/2058758/000119312526458706/avbc-20260930.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Avidia Bancorp: Aktienrückkaufprogramm (Form 8-K vom 02.12.2026)", "url": "https://www.sec.gov/Archives/edgar/data/2058758/000119312526485456/avbc-20261202.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Avidia Bancorp: Aktienrückkaufprogramm (Form 8-K vom 02.12.2026)", "url": "https://www.sec.gov/Archives/edgar/data/2058758/000119312526485456/avbc-20261202.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Avidia Bancorp: Ergebnisse drittes Quartal 2026 (Form 8-K, Exhibit 99.1, 22.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/2058758/000119312526430532/avbc-ex99_1.htm", "abgerufen": "2026-12-17" },
+    { "titel": "Avidia Bancorp: Aktienrückkauf abgeschlossen (Form 8-K vom 03.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/2058758/000119312526445587/avbc-20261103.htm", "abgerufen": "2026-12-17" }
   ]
 }

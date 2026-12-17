@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "BV",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Der Gärtner für Firmengelände, der im Winter zum *Schneeräumer* wird.",
   "satz": "Ein US-Dienstleister, der Grünanlagen von Büroparks, Kliniken und Wohnanlagen pflegt, neu anlegt und im Winter vom Schnee befreit.",
@@ -49,9 +49,34 @@
     "richtig": 1,
     "text": "Die Landschaftspflege brachte 2026 rund 63 % des Umsatzes, die Neuanlagen 26 %."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Firmengelände, Wohnanlagen, Kommunen, Kliniken; Neubau meist über Bauunternehmen."},
+      {"icon": "gear", "titel": "Wofür", "text": "Pflege von Rasen, Pflanzen und Bäumen, Schneeräumung sowie Neuanlage von Grünflächen."},
+      {"icon": "cal", "titel": "Wie das Geld fließt", "text": "Pflegeverträge über 1 bis 3 Jahre, monatlich abgerechnet; Neuanlagen als Einzelprojekt."}
+    ],
+    "beleg": [3]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Größter Anbieter, aber nur 1,6 % Marktanteil in einem zersplitterten Markt; Pflegeverträge sind mit 30 bis 90 Tagen kündbar, Nettogewinn 2026: 1,0 Mio. $.",
+    "worauf": [
+      {"icon": "loop", "titel": "Pflegeverträge", "text": "Pflege und Schneeräumung brachten 2.004,6 Mio. $ Umsatz; Kunden können kurzfristig kündigen."},
+      {"icon": "building", "titel": "Neubau-Aufträge", "text": "Neuanlagen brachten 714,9 Mio. $ (Geschäftsjahr 2026); sie hängen am Baugeschehen."},
+      {"icon": "drop", "titel": "Schneefall", "text": "Schneeräumung brachte 293,0 Mio. $; der Umsatz folgt dem Schneefall der Saison."}
+    ],
+    "beleg": [3]
+  },
+  "zuletzt": [
+    {"datum": "2026-11-10", "art": "ergebnis", "text": "Geschäftsjahr 2026: Umsatz 2.712,6 Mio. $ nach 2.672,8 Mio. $, Nettogewinn 1,0 Mio. $.", "beleg": [0, 3]},
+    {"datum": "2026-12-09", "art": "sonstiges", "text": "KKR platziert 21,5 Mio. BV-Aktien zu 9,10 $; BrightView erwirbt 10 Mio. davon zu 9,03 $ zurück, ohne eigenen Erlös.", "beleg": [4]}
+  ],
   "belege": [
     { "titel": "BrightView: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/0001734713/000119312526455484/bv-ex99_1.htm", "abgerufen": "2026-12-09" },
     { "titel": "Panabee: BrightView FY26 Revenue Rises to $2.7 Billion", "url": "https://www.panabee.com/news/brightview-earnings-q4-2026", "abgerufen": "2026-12-09" },
-    { "titel": "BrightView: Form 8-K vom 04.12.2026 (Aktienrückkauf auf 175 Mio. $ erhöht)", "url": "https://www.sec.gov/Archives/edgar/data/1734713/000110465926134564/tm2631229d2_8k.htm", "abgerufen": "2026-12-09" }
+    { "titel": "BrightView: Form 8-K vom 04.12.2026 (Aktienrückkauf auf 175 Mio. $ erhöht)", "url": "https://www.sec.gov/Archives/edgar/data/1734713/000110465926134564/tm2631229d2_8k.htm", "abgerufen": "2026-12-09" },
+    { "titel": "BrightView: Jahresbericht Geschäftsjahr 2026 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1734713/000119312626455474/bv-20260930.htm", "abgerufen": "2026-12-17" },
+    { "titel": "BrightView: Form 8-K vom 09.12.2026 (Platzierung durch KKR, Rückerwerb von 10 Mio. Aktien, Item 1.01)", "url": "https://www.sec.gov/Archives/edgar/data/1734713/000110465926135952/tm2631460d1_8k.htm", "abgerufen": "2026-12-17" }
   ]
 }

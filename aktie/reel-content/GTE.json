@@ -1,9 +1,9 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "GTE",
-  "stand": "2026-12-09",
-  "hook": "Eine Ölfirma aus Kanada, die ihr Hauptgeschäft in *Kolumbien* verkauft.",
-  "satz": "Ein Öl- und Gasförderer aus Calgary mit Feldern in Kolumbien, Ecuador und Kanada. Kolumbien und Ecuador sollen Ende 2026 an Maurel & Prom gehen.",
+  "stand": "2026-12-17",
+  "hook": "Eine Ölfirma aus Kanada, die ihr Hauptgeschäft in *Kolumbien* abgegeben hat.",
+  "satz": "Ein Öl- und Gasförderer aus Calgary mit Feldern in Kanada. Kolumbien und Ecuador gingen am 16.12.2026 an Maurel & Prom.",
   "karte": "Ölförderer in Südamerika und Kanada",
   "bausteine": [
     {
@@ -58,9 +58,9 @@
     },
     {
       "icon": "dollar",
-      "titel": "Verkauf bringt Bargeld",
-      "kurz": "Rund 315 Mio. $ netto in bar erwartet.",
-      "text": "Für Kolumbien und Ecuador zahlt Maurel & Prom rund 1,33 Mrd. $ einschließlich übernommener Schulden. Ein Teil des Geldes ist für Aktienrückkäufe vorgesehen."
+      "titel": "Verkauf abgeschlossen",
+      "kurz": "Am 16.12.2026 abgeschlossen.",
+      "text": "Für Kolumbien und Ecuador zahlte Maurel & Prom rund 1,33 Mrd. $ einschließlich übernommener Schulden, einer Vorauszahlung und einer Schuldverschreibung."
     },
     {
       "icon": "loop",
@@ -78,9 +78,9 @@
     },
     {
       "icon": "clock",
-      "titel": "Verkauf noch offen",
-      "kurz": "Abschluss geplant um den 31.12.2026.",
-      "text": "Die Aktionäre stimmten am 09.10.2026 zu. Als Bedingung blieben Genehmigungen in Kolumbien und Ecuador. Danach bleiben nur Kanada und Aserbaidschan, ein deutlich kleineres Geschäft."
+      "titel": "Kleineres Geschäft",
+      "kurz": "Abgabe am 16.12.2026 abgeschlossen.",
+      "text": "Seit dem Abschluss am 16.12.2026 bleiben nur Kanada und Aserbaidschan, ein deutlich kleineres Geschäft als zuvor."
     },
     {
       "icon": "down",
@@ -99,6 +99,73 @@
     "richtig": 2,
     "text": "Nur in Kanada verkauft Gran Tierra neben Öl auch Erdgas und Flüssiggas. Kolumbien und Ecuador liefern Öl."
   },
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "truck",
+        "titel": "Wer zahlt",
+        "text": "Ölhändler und Aufkäufer; in Kanada vor allem Vermarkter und Sammler."
+      },
+      {
+        "icon": "drop",
+        "titel": "Wofür",
+        "text": "Rohöl, in Kanada auch Erdgas und Flüssiggas, 2025 im Schnitt 45.709 Barrel Öläquivalent am Tag."
+      },
+      {
+        "icon": "dollar",
+        "titel": "Wie das Geld fließt",
+        "text": "Verkauf nach Marktpreisen, abzüglich Förderabgaben; 2025: 596,7 Mio. $ Erlös."
+      }
+    ],
+    "beleg": [
+      4,
+      5
+    ]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Rohöl ist austauschbar: Erlöse folgen dem Marktpreis. 2025 fiel der Brent-Preis um 15 %, der Erlös sank um 4 % auf 596,7 Mio. $.",
+    "worauf": [
+      {
+        "icon": "drop",
+        "titel": "Ölpreis",
+        "text": "Der Brent-Preis fiel 2025 um 15 %; der Erlös sank trotz höherer Menge um 4 %."
+      },
+      {
+        "icon": "factory",
+        "titel": "Kosten je Barrel",
+        "text": "Betriebskosten 2025: 18,09 $ je Barrel Öläquivalent, 2,06 $ weniger als 2024."
+      },
+      {
+        "icon": "globe",
+        "titel": "Nur noch Kanada",
+        "text": "Am 16.12.2026 ging der Verkauf Kolumbiens und Ecuadors durch; es bleiben Kanada und Aserbaidschan."
+      }
+    ],
+    "beleg": [
+      4,
+      5
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-12-16",
+      "art": "verkauf",
+      "text": "Verkauf von Kolumbien und Ecuador an Maurel & Prom abgeschlossen; Gesamtpreis rund 1,33 Mrd. $ inklusive übernommener Schulden.",
+      "beleg": [
+        5
+      ]
+    },
+    {
+      "datum": "2026-12-16",
+      "art": "chefwechsel",
+      "text": "Finanzchef Ryan Ellson wird Präsident und Betriebschef, Pedro Zutara neuer Finanzchef; Betriebschef Sebastien Morin geht.",
+      "beleg": [
+        6
+      ]
+    }
+  ],
   "belege": [
     {
       "titel": "Gran Tierra: Aktionäre stimmen Verkauf von Kolumbien und Ecuador zu (Pressemitteilung, 09.10.2026)",
@@ -119,7 +186,10 @@
       "titel": "Gran Tierra Energy: 2025 Fourth Quarter & Year-End Results (BOE Report)",
       "url": "https://boereport.com/2026/03/03/gran-tierra-energy-inc-announces-2025-fourth-quarter-year-end-results/",
       "abgerufen": "2026-12-06"
-    }
+    },
+    { "titel": "Gran Tierra Energy: Form 10-K 2025, Item 1 Business, Marketing, Competition (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1273441/000127344126000010/gte-20251231.htm", "abgerufen": "2026-12-17" },
+    { "titel": "Gran Tierra Energy: 8-K Item 2.01, Verkauf von Kolumbien und Ecuador abgeschlossen, 16.12.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1273441/000119312526499775/d189479d8k.htm", "abgerufen": "2026-12-17" },
+    { "titel": "Gran Tierra Energy: 8-K Item 5.02, Führungswechsel, 16.12.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1273441/000119312526499979/d175333d8k.htm", "abgerufen": "2026-12-17" }
   ],
   "datenstand": "2026-09-30"
 }

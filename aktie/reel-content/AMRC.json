@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "AMRC",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Zwei von drei Umsatz-Dollars kommen aus *öffentlichen* Kassen.",
   "satz": "Ameresco plant und baut Energiesparprojekte, Solar- und Biogasanlagen, vor allem für Behörden, und betreibt eigene Anlagen.",
@@ -29,7 +29,7 @@
   "staerken": [
     { "icon": "cal", "titel": "Großer Auftragsbestand", "kurz": "2,6 Mrd. $ unterschriebene Projekte.", "text": "Ende September 2026 lagen unterschriebene Verträge über 2,593 Mrd. $ vor, dazu vergebene Projekte über weitere 4,561 Mrd. $." },
     { "icon": "bolt", "titel": "Eigene Anlagen", "kurz": "Laufende Einnahmen über Jahre.", "text": "Neben dem Bau besitzt Ameresco eigene Solar- und Biogasanlagen. Der Umsatz daraus wuchs im dritten Quartal 2026 um 21 % auf 75,4 Mio. $ und schwankt weniger als bei Bauaufträgen." },
-    { "icon": "shield", "titel": "Erfahrung mit Behörden", "kurz": "Spezialist für Spar-Verträge.", "text": "Bei Energiespar-Verträgen zahlt der Kunde aus den eingesparten Energiekosten. Diese Verträge mit Behörden sind kompliziert, wer sie beherrscht, hat einen Vorsprung." }
+    { "icon": "shield", "titel": "Erfahrung mit Behörden", "kurz": "Spezialist für Spar-Verträge.", "text": "Bei Energiespar-Verträgen zahlt der Kunde aus den eingesparten Energiekosten. Laut Jahresbericht bietet Ameresco das unabhängig von Geräteherstellern an." }
   ],
   "risiken": [
     { "icon": "bank", "titel": "Abhängig von Behörden", "kurz": "Budgets und Gesetze entscheiden.", "text": "Behörden können Verträge kündigen, und Aufträge hängen von Haushaltsmitteln ab. Zwei Drittel des Umsatzes kommen aus dem öffentlichen Sektor." },
@@ -47,6 +47,31 @@
     { "titel": "SEC EDGAR: Pflichtmeldungen von Ameresco", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001488139&type=10-K", "abgerufen": "2026-12-06" },
     { "titel": "Ameresco: Ergebnisse drittes Quartal 2026 (Pressemitteilung, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1488139/000162828026072159/amrc_20260930x8-kxexx991.htm", "abgerufen": "2026-12-09" },
     { "titel": "Ameresco: Rücktritt des Finanzchefs und Übergangsregelung (Form 8-K, September 2026)", "url": "https://www.sec.gov/Archives/edgar/data/1488139/000162828026061392/amrc-20260908.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Ameresco: Kreditvertrag Europa über 125 Mio. $ (Form 8-K, November 2026)", "url": "https://www.sec.gov/Archives/edgar/data/1488139/000162828026073525/amrc-20261110.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Ameresco: Kreditvertrag Europa über 125 Mio. $ (Form 8-K, November 2026)", "url": "https://www.sec.gov/Archives/edgar/data/1488139/000162828026073525/amrc-20261110.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Ameresco: Jahresbericht 2025 (Form 10-K, Item 1 Business, Kunden, Wettbewerb; Gewinn- und Verlustrechnung)", "url": "https://www.sec.gov/Archives/edgar/data/1488139/000162828026013574/amrc_20251231x10-k.htm", "abgerufen": "2026-12-17" }
+  ],
+  "geschaeft": {
+    "schritte": [
+      { "icon": "building", "titel": "Wer zahlt", "text": "Vor allem Behörden, Universitäten, Versorger: 61 % des Umsatzes 2025 kamen vom Staat." },
+      { "icon": "bolt", "titel": "Wofür", "text": "Planung und Bau von Energiespar-, Solar- und Speicherprojekten, dazu eigene Anlagen und Wartung." },
+      { "icon": "wallet", "titel": "Wie das Geld fließt", "text": "Bauprojekte nach Baufortschritt abgerechnet; eigene Anlagen und Wartung bringen laufende Einnahmen." }
+    ],
+    "beleg": [5]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Ameresco sagt Behörden eine vereinbarte Energieeinsparung zu und baut sie. 61 % des Umsatzes 2025 kamen aus der öffentlichen Hand; Projektbestand 7,2 Mrd. $.",
+    "vergleich": [
+      { "name": "Honeywell", "text": "Nennt der Jahresbericht als Wettbewerber bei Energiesparprojekten." },
+      { "name": "Johnson Controls", "text": "Nennt der Jahresbericht als Wettbewerber bei Energiesparprojekten und bei Wartung." },
+      { "name": "Montauk Renewables", "text": "Nennt der Jahresbericht als Wettbewerber bei Biogas aus Deponien (RNG)." }
+    ],
+    "beleg": [5, 2]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-10", "art": "sonstiges", "text": "Eine Europa-Tochter schloss einen Kreditvertrag über 125 Mio. $ für Solar-, Speicher- und Effizienzprojekte; Laufzeit bis 2031.", "beleg": [4] },
+    { "datum": "2026-11-09", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 580,3 Mio. $ nach 526,0 Mio. $ im Vorjahresquartal.", "beleg": [2] },
+    { "datum": "2026-09-08", "art": "chefwechsel", "text": "Finanzchef Mark Chiplock trat zum 25. September 2026 zurück; Julie Bradshaw führt die Finanzen übergangsweise.", "beleg": [3] }
   ]
 }

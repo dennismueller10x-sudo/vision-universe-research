@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "FCEL",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-07-31",
   "hook": "Strom aus Gas, ganz *ohne* Flamme.",
   "satz": "Baut Brennstoffzellen-Kraftwerke, die aus Erdgas oder Biogas chemisch Strom und Wärme machen, und verkauft oft selbst den Strom daraus.",
@@ -42,10 +42,39 @@
     "richtig": 2,
     "text": "Nichts: Die Brennstoffzelle wandelt Erdgas oder Biogas chemisch in Strom um, ohne Flamme."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Industrie, Kommunen, Behörden und Rechenzentren; per Kauf oder Stromvertrag (meist 10 bis 20 Jahre)."},
+      {"icon": "factory", "titel": "Wofür", "text": "Brennstoffzellen-Kraftwerke für Erdgas oder Biogas; Bau, Betrieb und Wartung aus einer Hand."},
+      {"icon": "bolt", "titel": "Wie das Geld fließt", "text": "Verkauf bei Lieferung, Strom monatlich laut Vertrag, Wartung über die Laufzeit."}
+    ],
+    "beleg": [4]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Brennstoffzellen-Strom konkurriert mit Netz, Wind, Solar und Gasmotoren; FuelCell schrieb 2025 einen Bruttoverlust von 26,4 Mio. $ bei 158,2 Mio. $ Umsatz.",
+    "worauf": [
+      {"icon": "coin", "titel": "Kosten je Anlage", "text": "Im Quartal bis Juli 2026 lagen die Kosten über dem Vertragspreis für Fit Energy; Bruttoverlust 24,5 Mio. $."},
+      {"icon": "box", "titel": "Von Zusage zu Auftrag", "text": "Fester Auftragsbestand 1,30 Mrd. $ (Juli 2026); weitere Fit-Phasen sind nur reserviert, nicht fest bestellt."},
+      {"icon": "clock", "titel": "Stromverträge", "text": "915,7 Mio. $ des festen Bestands sind Stromverträge; Umsatz setzt fertig gebaute Anlagen voraus."}
+    ],
+    "beleg": [4, 5]
+  },
+  "zuletzt": [
+    {"datum": "2026-07-07", "art": "sonstiges", "text": "FuelCell Energy gibt über Banken 10,7 Mio. neue Aktien zu 21,00 $ aus; eine Option auf 1,6 Mio. weitere kommt hinzu.", "beleg": [6]},
+    {"datum": "2026-10-07", "art": "chefwechsel", "text": "Finanzchef Michael Bishop tritt am 6. Oktober 2026 ab und berät den Chef bis April 2027; Matthew Latino übernimmt.", "beleg": [7]},
+    {"datum": "2026-12-17", "art": "ergebnis", "text": "Geschäftsjahr bis Oktober 2026: Umsatz 151,8 Mio. $, Bruttoverlust 69,6 Mio. $; Bargeld samt gebundener Mittel 719,1 Mio. $.", "beleg": [8]}
+  ],
   "belege": [
     { "titel": "FuelCell Energy: Ergebnisse viertes Quartal und Geschäftsjahr 2025 (SEC, Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/886128/000110465925122295/fcel-20251218xex99d1.htm", "abgerufen": "2026-12-06" },
     { "titel": "FuelCell Energy Ends FY2025 with Revenue Growth and a Focus on Data Center Opportunities", "url": "https://investor.fce.com/press-releases/press-release-details/2025/FuelCell-Energy-Ends-FY2025-with-Revenue-Growth-and-a-Focus-on-Data-Center-Opportunities/default.aspx", "abgerufen": "2026-12-06" },
     { "titel": "FuelCell Energy: Ergebnisse drittes Quartal Geschäftsjahr 2026 (Pressemitteilung, 02.09.2026)", "url": "https://finviz.com/news/387919/fuelcell-energy-reports-third-fiscal-quarter-2026-results-executes-first-data-center-power-agreement-increases-annualized-production-rate-focuses-on-capacity-expansion", "abgerufen": "2026-12-09" },
-    { "titel": "SEC: XBRL-Finanzdaten FuelCell Energy (u. a. Form 10-Q zum 31.07.2026)", "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000886128.json", "abgerufen": "2026-12-09" }
+    { "titel": "SEC: XBRL-Finanzdaten FuelCell Energy (u. a. Form 10-Q zum 31.07.2026)", "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000886128.json", "abgerufen": "2026-12-09" },
+    {"titel": "FuelCell Energy: Jahresbericht Geschäftsjahr 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/886128/000110465925122302/fcel-20251031x10k.htm", "abgerufen": "2026-12-17"},
+    {"titel": "FuelCell Energy: Quartalsbericht bis 31.07.2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/886128/000110465926104501/fcel-20260731x10q.htm", "abgerufen": "2026-12-17"},
+    {"titel": "FuelCell Energy: Form 8-K vom 09.07.2026 (Aktienausgabe, Item 1.01)", "url": "https://www.sec.gov/Archives/edgar/data/886128/000110465926082100/tm2620028d1_8k.htm", "abgerufen": "2026-12-17"},
+    {"titel": "FuelCell Energy: Form 8-K vom 07.10.2026 (Wechsel des Finanzchefs, Item 5.02)", "url": "https://www.sec.gov/Archives/edgar/data/886128/000110465926114207/tm2627140d2_8k.htm", "abgerufen": "2026-12-17"},
+    {"titel": "FuelCell Energy: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Form 8-K, Anlage 99.1, 17.12.2026)", "url": "https://www.sec.gov/Archives/edgar/data/886128/000110465926138076/fcel-ex99d1.htm", "abgerufen": "2026-12-17"}
   ]
 }

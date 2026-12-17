@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "UCTT",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-25",
   "hook": "Baut die Innereien der Maschinen, die *Chips* herstellen.",
   "satz": "Ein US-Zulieferer, der Baugruppen für Anlagen der Chipfertigung herstellt und deren Teile hochrein reinigt, beschichtet und prüft.",
@@ -52,9 +52,34 @@
     "richtig": 1,
     "text": "Services kamen auf 27,7 % Bruttomarge, Produkte auf 14,0 %."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Chipausrüster wie Lam Research und Applied Materials sowie Chipfabriken."},
+      {"icon": "gear", "titel": "Wofür", "text": "Gas-Baugruppen und Teile für Chip-Anlagen; Reinigung, Beschichtung und Prüfung von Anlagenteilen."},
+      {"icon": "cart", "titel": "Wie das Geld fließt", "text": "Bestellung je Auftrag, meist ohne Abnahmepflicht; Service je erbrachter Leistung."}
+    ],
+    "beleg": [0]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Die Chipausrüster besitzen meist die Entwürfe und können Aufträge an andere Zulieferer geben; Preis und Termin zählen. Produkte erreichten 2025 nur 14,0 % Bruttomarge.",
+    "worauf": [
+      {"icon": "users", "titel": "Zwei Großkunden", "text": "Applied Materials und Lam Research brachten 2025 zusammen 58,7 % des Umsatzes; Bestellpflicht besteht meist nicht."},
+      {"icon": "chip", "titel": "Investitionen der Chipbranche", "text": "Produktumsatz 2025 minus 2,9 %; Gesamtumsatz im 3. Quartal 2026 plus 49 % auf 759,0 Mio. $."},
+      {"icon": "coin", "titel": "Preisdruck", "text": "Der Bericht erwartet schärferen Preiswettbewerb; Bruttomarge der Produkte 2023 bis 2025 stets 14 bis 15 %."}
+    ],
+    "beleg": [0, 3]
+  },
+  "zuletzt": [
+    {"datum": "2026-10-27", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 759,0 Mio. $ (Vorjahr 510,0), operativer Gewinn 53,7 Mio. $ (Vorjahr 10,6).", "beleg": [3]},
+    {"datum": "2026-08-14", "art": "boerse", "text": "Aktienprogramm über bis zu 400 Mio. $ vereinbart: UCT kann dafür neue Aktien über Banken ausgeben.", "beleg": [4]}
+  ],
   "belege": [
     { "titel": "Ultra Clean Holdings: Jahresbericht 2025 (Form 10-K, Sparten, Regionen, Kunden, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1275014/000162828026010744/uctt-20251226.htm", "abgerufen": "2026-12-06" },
     { "titel": "Ultra Clean Holdings: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1275014/000162828026010607/q42025pressrelease.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Ultra Clean Holdings: Ergebnisse drittes Quartal 2026 (Pressemitteilung, Anlage 99.1 zur 8-K vom 27.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1275014/000162828026067578/q32026pressrelease.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Ultra Clean Holdings: Ergebnisse drittes Quartal 2026 (Pressemitteilung, Anlage 99.1 zur 8-K vom 27.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1275014/000162828026067578/q32026pressrelease.htm", "abgerufen": "2026-12-09" },
+    {"titel": "Ultra Clean Holdings: Quartalsbericht bis 25.09.2026 (Form 10-Q, Umsatz, Marge)", "url": "https://www.sec.gov/Archives/edgar/data/1275014/000162882826067880/uctt-20260925.htm", "abgerufen": "2026-12-17"},
+    {"titel": "Ultra Clean Holdings: Form 8-K vom 14.08.2026 (Item 1.01, Aktienprogramm bis 400 Mio. $)", "url": "https://www.sec.gov/Archives/edgar/data/1275014/000095010326012379/dp251729_8k.htm", "abgerufen": "2026-12-17"}
   ]
 }

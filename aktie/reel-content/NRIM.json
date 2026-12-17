@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "NRIM",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Verwahrt fast jeden *fünften* Bank-Dollar in Alaska.",
   "satz": "Eine Bank aus Anchorage mit 20 Filialen in Alaska, die außerdem Baufinanzierungen vermittelt und Firmen Geld gegen offene Rechnungen vorstreckt.",
@@ -27,7 +27,7 @@
     "text": "Mitte 2025 hielt Northrim laut Einlagenstatistik der FDIC 17,5 % der Bankeinlagen in Alaska, in Nome sogar 64 %."
   },
   "staerken": [
-    { "icon": "pin", "titel": "Feste Größe in Alaska", "kurz": "Zweitgrößter Marktanteil bei Einlagen.", "text": "Mit 17,5 % der Einlagen liegt Northrim hinter Wells Fargo und First National Bank Alaska. In Alaska gibt es nur sieben Geschäftsbanken." },
+    { "icon": "pin", "titel": "Feste Größe in Alaska", "kurz": "Drittgrößter Anteil bei Einlagen.", "text": "Mit 17,5 % der Einlagen liegt Northrim hinter Wells Fargo (42,2 %) und First National Bank Alaska (22,4 %). In Alaska gibt es nur sieben Geschäftsbanken." },
     { "icon": "dots", "titel": "Drei Standbeine", "kurz": "Bank, Hypotheken, Spezialfinanzierung.", "text": "Neben dem Filialgeschäft verdient Northrim mit Baufinanzierungen und seit der Übernahme von Sallyport 2024 mit dem Ankauf von Firmenrechnungen." },
     { "icon": "up", "titel": "Gewinn stark gestiegen", "kurz": "64,6 Mio. $ nach 37,0 Mio. $.", "text": "Der Jahresgewinn stieg 2025 um 75 % auf 64,6 Mio. $, vor allem durch höhere Zinserträge der Filialbank." }
   ],
@@ -42,10 +42,34 @@
     "richtig": 0,
     "text": "In Alaska arbeiten nur sieben Geschäftsbanken. Northrim betreibt dort 20 Filialen."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Kunden in Alaska mit Krediten und Konten, dazu Firmen, die offene Rechnungen vorfinanzieren lassen." },
+      { "icon": "bank", "titel": "Wofür", "text": "Konten und Kredite über 20 Filialen, Baufinanzierungen und Geld gegen offene Firmenrechnungen." },
+      { "icon": "pct", "titel": "Wie das Geld fließt", "text": "Vor allem Zinsen (Zinsmarge 4,69 % 2025), dazu Gebühren; Baukredite reicht die Bank weiter." }
+    ],
+    "beleg": [0, 4]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Nur sieben Geschäftsbanken gibt es in Alaska, Kredite entscheidet Northrim vor Ort: 17,5 % der Einlagen, in Nome 64 %. Wells Fargo hält 42,2 %.",
+    "vergleich": [
+      { "name": "Wells Fargo Bank Alaska", "text": "Größter Anbieter: 37 Filialen und 42,2 % der Einlagen in Alaska (Juni 2025)." },
+      { "name": "First National Bank Alaska", "text": "27 Filialen und 22,4 % der Einlagen, damit vor Northrim (17,5 %)." }
+    ],
+    "beleg": [0]
+  },
+  "zuletzt": [
+    { "datum": "2026-10-15", "art": "ergebnis", "text": "Drittes Quartal 2026: Zinsmarge 4,96 %, aber 8,8 Mio. $ Wertminderung auf eine einzelne Kundenbeziehung der Spezialfinanzierung.", "beleg": [2, 5] },
+    { "datum": "2026-07-22", "art": "uebernahme", "text": "Northrim vereinbart die Übernahme von PBCO Financial gegen Aktien; Abschluss rund um den 1. Januar 2027 erwartet.", "beleg": [4, 5] }
+  ],
   "belege": [
     { "titel": "Northrim BanCorp: Jahresbericht Form 10-K 2025 (Segmente, Marktanteile, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1163370/000116337026000007/nrim-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "Northrim BanCorp: Form 8-K zum Ergebnis viertes Quartal und Jahr 2025 (23.01.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1163370/000116337026000004/nrim-20260123.htm", "abgerufen": "2026-12-06" },
     { "titel": "Northrim BanCorp: Form 8-K vom 15.10.2026 (Wertminderung, Ergebnis drittes Quartal)", "url": "https://www.sec.gov/Archives/edgar/data/1163370/000116337026000032/nrim-20261015.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Northrim BanCorp: Fusionsunterlagen Form S-4/A zur Übernahme von PBCO Financial (15.09.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1163370/000114036126036638/ny20080288x2_s4a.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Northrim BanCorp: Fusionsunterlagen Form S-4/A zur Übernahme von PBCO Financial (15.09.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1163370/000114036126036638/ny20080288x2_s4a.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Northrim BanCorp: Form 8-K vom 22.07.2026 (Fusionsvertrag mit PBCO Financial)", "url": "https://www.sec.gov/Archives/edgar/data/1163370/000116337026000027/nrim-20260722.htm", "abgerufen": "2026-12-17" },
+    { "titel": "Northrim BanCorp: Quartalsbericht Form 10-Q zum 30.09.2026", "url": "https://www.sec.gov/Archives/edgar/data/1163370/000116337026000036/nrim-20260930.htm", "abgerufen": "2026-12-17" }
   ]
 }

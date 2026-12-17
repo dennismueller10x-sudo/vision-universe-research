@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "SMBC",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Gegründet als Spar- und Darlehenskasse im Jahr *1887*.",
   "satz": "Eine Regionalbank aus Poplar Bluff in Missouri, die mit gut 60 Filialen Kredite an Familien, Betriebe und Landwirte vergibt.",
@@ -18,7 +18,7 @@
     "text": "Ende Juni 2026 waren es 1,9 Mrd. $ Gewerbeimmobilienkredite, 43,0 % der Nettokredite."
   },
   "staerken": [
-    { "icon": "pin", "titel": "Tiefe regionale Wurzeln", "kurz": "Über 130 Jahre in Missouri.", "text": "Gegründet 1887, neben dem Hauptsitz 63 Vollfilialen. Im November 2026 wechselte die Finanzleitung: Matthew Funke folgt dem zurückgetretenen Finanzchef." },
+    { "icon": "pin", "titel": "Filialnetz seit 1887", "kurz": "Missouri, Arkansas, Illinois, Kansas.", "text": "Gegründet 1887, neben dem Hauptsitz 63 Vollfilialen in vier Staaten. Im November 2026 wechselte die Finanzleitung: Matthew Funke folgt dem zurückgetretenen Finanzchef." },
     { "icon": "up", "titel": "Wachsender Zinsüberschuss", "kurz": "172,8 Mio. $ im Geschäftsjahr 2026.", "text": "Der Zinsüberschuss stieg im Geschäftsjahr bis Juni 2026 von 154,6 auf 172,8 Mio. $, der Gewinn von 58,6 auf 71,8 Mio. $. Im Quartal bis September 2026 waren es 19,1 Mio. $." },
     { "icon": "users", "titel": "Zukäufe in der Region", "kurz": "Kleinere Banken werden eingegliedert.", "text": "2023 übernahm die Bank Citizens Bancshares mit rund 986 Mio. $ Bilanzsumme und erweiterte so ihr Filialnetz." }
   ],
@@ -33,10 +33,36 @@
     "richtig": 1,
     "text": "Im Geschäftsjahr 2026 betrugen die Zinserträge 289,0 Mio. $, alle übrigen Erträge nur 27,8 Mio. $."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Familien, Betriebe und Landwirte zahlen Zinsen für Kredite und legen Geld bei der Bank an."},
+      {"icon": "home", "titel": "Wofür", "text": "Kredite für Gewerbeimmobilien, Wohnbau, Firmen und Landwirtschaft sowie Konten und Sparprodukte."},
+      {"icon": "pct", "titel": "Wie das Geld fließt", "text": "Kreditzinsen minus Einlagenzinsen; 2026 waren 289,0 von 316,8 Mio. $ Erträge Zinsen."}
+    ],
+    "beleg": [2]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Der Bericht nennt Banken, Kreditgenossenschaften und Bezahl-Apps als Wettbewerber; Einlagenanteil in Missouri laut FDIC 1,38 %, unverzinste Einlagen 12,7 %.",
+    "worauf": [
+      {"icon": "pct", "titel": "Zinsspanne", "text": "Die Bank lebt vom Abstand zwischen Kredit- und Einlagenzinsen; Zinsüberschuss 172,8 Mio. $ im Geschäftsjahr 2026."},
+      {"icon": "building", "titel": "Gewerbeimmobilien", "text": "Nicht selbst genutzte Gewerbeimmobilien machen 38,8 % aller Kredite aus (Juni 2026)."},
+      {"icon": "bank", "titel": "Mix der Einlagen", "text": "Termineinlagen 1,74 Mrd. $ von 4,41 Mrd. $; davon 280,0 Mio. $ vermittelte Einlagen (Juni 2026)."}
+    ],
+    "begruendung": "Der Gewinn ist hoch, doch der Bericht belegt keinen Schutz: starker Wettbewerb um Einlagen, 1,38 % Einlagenanteil in Missouri, nur 12,7 % unverzinste Einlagen.",
+    "beleg": [2, 4]
+  },
+  "zuletzt": [
+    {"datum": "2026-07-22", "art": "ergebnis", "text": "Geschäftsjahr bis Juni 2026: Gewinn 71,8 Mio. $, 22,6 % mehr als im Vorjahr; viertes Quartal 20,3 Mio. $.", "beleg": [3]},
+    {"datum": "2026-10-21", "art": "ergebnis", "text": "Erstes Quartal des Geschäftsjahres 2027: Gewinn 19,1 Mio. $, 22,0 % mehr als im Vorjahresquartal.", "beleg": [0]},
+    {"datum": "2026-10-26", "art": "chefwechsel", "text": "Finanzchef Stefan Chkautovich kündigt zum 7. November 2026; Matthew Funke übernimmt die Finanzleitung.", "beleg": [1]}
+  ],
   "belege": [
     { "titel": "Southern Missouri Bancorp: Form 8-K zum Ergebnis des ersten Quartals 2027 (Oktober 2026, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/916907/000110465926117871/smbc-ex99d1.htm", "abgerufen": "2026-12-09" },
     { "titel": "Southern Missouri Bancorp: Form 8-K zum Rücktritt des Finanzchefs (Oktober 2026)", "url": "https://www.sec.gov/Archives/edgar/data/916907/000110465926120262/smbc-20261026x8k.htm", "abgerufen": "2026-12-09" },
     { "titel": "Southern Missouri Bancorp: Jahresbericht Form 10-K zum Geschäftsjahr bis 30.06.2026", "url": "https://www.sec.gov/Archives/edgar/data/916907/000110465926107119/smbc-20260630x10k.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Southern Missouri Bancorp: Form 8-K zum Ergebnis des vierten Quartals (Juli 2026)", "url": "https://www.sec.gov/Archives/edgar/data/916907/000110465926085879/smbc-20260721xex99d1.htm", "abgerufen": "2026-12-06" }
+    { "titel": "Southern Missouri Bancorp: Form 8-K zum Ergebnis des vierten Quartals (Juli 2026)", "url": "https://www.sec.gov/Archives/edgar/data/916907/000110465926085879/smbc-20260721xex99d1.htm", "abgerufen": "2026-12-06" },
+    {"titel": "Southern Missouri Bancorp: Quartalsbericht bis 30.09.2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/916907/000110465926123927/smbc-20260930x10q.htm", "abgerufen": "2026-12-17"}
   ]
 }

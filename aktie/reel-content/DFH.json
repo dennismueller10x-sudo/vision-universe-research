@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "DFH",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Ein Hausbauer, der Grundstücke lieber *reserviert* als kauft.",
   "satz": "Ein US-Hausbauer, der Einfamilienhäuser im Südosten, am Mittelatlantik und im Mittleren Westen baut und Käufern Kredit und Grundbuchservice anbietet.",
@@ -35,10 +35,36 @@
     "richtig": 1,
     "text": "Es waren 8.608 Häuser, ein Rekord. Im Jahr davor waren es 8.583."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Privatkäufer, vor allem Erstkäufer und Umsteiger, dazu Investoren mit Mietwohnungsverträgen."},
+      {"icon": "home", "titel": "Wofür", "text": "Einfamilienhäuser; die meisten Käufer wählen fertige Häuser. Bauzeit 125 bis 160 Tage."},
+      {"icon": "wallet", "titel": "Wie das Geld fließt", "text": "Einmal je Haus bei der Übergabe; dazu kleinere Einnahmen aus Hypothek und Grundbuchservice."}
+    ],
+    "beleg": [4]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Der Bericht nennt niedrige Eintrittshürden und größere Wettbewerber; im dritten Quartal 2026 fiel die Bruttomarge im Hausbau auf 14,9 % nach 17,5 %.",
+    "worauf": [
+      {"icon": "pct", "titel": "Hypothekenzinsen", "text": "Fast alle Käufer finanzieren per Kredit; höhere Zinsen belasteten laut Firma den Sommer 2026."},
+      {"icon": "pin", "titel": "Bauland per Option", "text": "Ende 2025 hielt die Firma 63.121 Bauplätze über Optionen, Anzahlungen: 545 Mio. $."},
+      {"icon": "chart", "titel": "Preis und Marge", "text": "Das Nettoergebnis 2025 lag bei 217,2 Mio. $ auf 4.322,8 Mio. $ Umsatz, rund 5 %."}
+    ],
+    "beleg": [4, 0]
+  },
+  "zuletzt": [
+    {"datum": "2026-09-14", "art": "sonstiges", "text": "Dream Finders gibt neue Vorzugsaktien über 225 Mio. $ aus und löst damit die älteren Vorzugsaktien ab.", "beleg": [5]},
+    {"datum": "2026-10-20", "art": "uebernahme", "text": "Dream Finders schließt die Übernahme von Beazer Homes ab und kommt nach Kalifornien, Nevada, Indiana und Delaware.", "beleg": [0, 1]},
+    {"datum": "2026-10-29", "art": "ergebnis", "text": "Rekord von 1.967 Übergaben im dritten Quartal 2026; Bruttomarge im Hausbau 14,9 % nach 17,5 %.", "beleg": [0]}
+  ],
   "belege": [
     { "titel": "Dream Finders Homes: Ergebnisse drittes Quartal 2026 (Anlage 99.1 zur 8-K vom 29.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1825088/000162828026068063/dfh-q32026xer.htm", "abgerufen": "2026-12-09" },
     { "titel": "Dream Finders Homes: 8-K Item 2.01 vom 20.10.2026 (Übernahme von Beazer Homes)", "url": "https://www.sec.gov/Archives/edgar/data/1825088/000162828026066548/dream-20261020.htm", "abgerufen": "2026-12-09" },
     { "titel": "Dream Finders Homes: Ergebnisse viertes Quartal und Gesamtjahr 2025 (SEC, Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1825088/000162828026010399/dfh-q42025xer.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Dream Finders Announces Fourth Quarter and Full Year 2025 Results (Business Wire)", "url": "https://www.businesswire.com/news/home/20260223924995/en/Dream-Finders-Announces-Fourth-Quarter-and-Full-Year-2025-Results", "abgerufen": "2026-12-06" }
+    { "titel": "Dream Finders Announces Fourth Quarter and Full Year 2025 Results (Business Wire)", "url": "https://www.businesswire.com/news/home/20260223924995/en/Dream-Finders-Announces-Fourth-Quarter-and-Full-Year-2025-Results", "abgerufen": "2026-12-06" },
+    {"titel": "Dream Finders Homes: Jahresbericht 2025 (Form 10-K, Geschäft, Wettbewerb, Erlöserfassung)", "url": "https://www.sec.gov/Archives/edgar/data/1825088/000162828026010837/dfh-20251231.htm", "abgerufen": "2026-12-17"},
+    {"titel": "Dream Finders Homes: Form 8-K vom 14.09.2026 (Vorzugsaktien, Item 1.01)", "url": "https://www.sec.gov/Archives/edgar/data/1825088/000162828026061981/dream-20260914.htm", "abgerufen": "2026-12-17"}
   ]
 }

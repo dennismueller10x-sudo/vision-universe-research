@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "ZVRA",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Ein FDA-*Gutschein* brachte mehr ein als alle Medikamente zusammen.",
   "satz": "Ein US-Pharmaunternehmen für seltene Krankheiten, dessen wichtigstes Mittel MIPLYFFA die Erbkrankheit Niemann-Pick Typ C behandelt.",
@@ -42,9 +42,31 @@
     "richtig": 0,
     "text": "Der Verkauf des FDA-Prüfgutscheins brachte 148,3 Mio. $ Gewinn, MIPLYFFA 87,4 Mio. $ Umsatz."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "pin", "titel": "Wer zahlt", "text": "Eine einzige Spezialapotheke bestellt die Mittel und gibt sie an Patienten weiter."},
+      {"icon": "health", "titel": "Wofür", "text": "MIPLYFFA gegen Niemann-Pick Typ C, dazu OLPRUVA bei Harnstoffzyklus-Störungen."},
+      {"icon": "wallet", "titel": "Wie das Geld fließt", "text": "Je Lieferung an die Apotheke, abzüglich Rabatten; dazu Lizenzerlöse aus AZSTARYS."}
+    ],
+    "beleg": [3, 4]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "MIPLYFFA ist eines von zwei Mitteln gegen Niemann-Pick Typ C; Orphan-Schutz bis 2031, doch nur 300 bis 350 Betroffene sind in den USA diagnostiziert.",
+    "vergleich": [
+      {"name": "AQNEURSA (IntraBio)", "text": "Zweites zugelassenes Mittel gegen NPC, mit anderem Studienziel und Sicherheitsprofil."}
+    ],
+    "beleg": [3]
+  },
+  "zuletzt": [
+    {"datum": "2026-11-03", "art": "ergebnis", "text": "Zevra meldet das dritte Quartal 2026: 37,8 Mio. $ Umsatz nach 26,1 Mio. $ im Vorjahresquartal.", "beleg": [1, 4]}
+  ],
   "belege": [
     { "titel": "Zevra: Ergebnisse viertes Quartal und Gesamtjahr 2025 (8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1434647/000143464726000009/zvra-20260309xex991earnings.htm", "abgerufen": "2026-12-06" },
     { "titel": "Zevra: Ergebnisse drittes Quartal 2026 (8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1434647/000143464726000085/zvra-20261103xex991earnings.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Nasdaq: Zevra turns profitable in 2025 on strong uptake of MIPLYFFA", "url": "https://www.nasdaq.com/articles/zevra-turns-profitable-2025-strong-uptake-miplyffa-niemann-pick-disease-type-c", "abgerufen": "2026-12-06" }
+    { "titel": "Nasdaq: Zevra turns profitable in 2025 on strong uptake of MIPLYFFA", "url": "https://www.nasdaq.com/articles/zevra-turns-profitable-2025-strong-uptake-miplyffa-niemann-pick-disease-type-c", "abgerufen": "2026-12-06" },
+    {"titel": "Zevra: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1434647/000143464726000011/zvra-20251231.htm", "abgerufen": "2026-12-17"},
+    {"titel": "Zevra: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1434647/000143464726000087/zvra-20260930.htm", "abgerufen": "2026-12-17"}
   ]
 }

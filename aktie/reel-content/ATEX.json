@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "ATEX",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "hook": "Eine Firma, die mit *Funkfrequenzen* für Stromnetze handelt.",
   "datenstand": "2026-09-30",
   "satz": "Anterix besitzt das größte Paket an 900-MHz-Funkfrequenzen in den USA und verkauft oder vermietet es an Stromversorger für eigene Funknetze.",
@@ -12,7 +12,7 @@
     {"icon": "key", "name": "Lizenzen"}
   ],
   "staerken": [
-    {"icon": "antenna", "titel": "Größter 900-MHz-Besitzer", "kurz": "Abdeckung fast der ganzen USA.", "text": "Anterix ist laut Jahresbericht der größte Inhaber von 900-MHz-Lizenzen in den USA und hält Lizenzen für über 59 % der MHz-Bevölkerung dieses Bandes."},
+    {"icon": "antenna", "titel": "Größter 900-MHz-Besitzer", "kurz": "Über 59 % der MHz-Bevölkerung.", "text": "Anterix ist laut Jahresbericht der größte Inhaber von 900-MHz-Lizenzen in den USA und hält Lizenzen für über 59 % der MHz-Bevölkerung dieses Bandes."},
     {"icon": "bolt", "titel": "Große Versorger als Kunden", "kurz": "Ameren, Xcel, Evergy, SDG&E und mehr.", "text": "Verträge mit Versorgern laufen oft 20 bis 30 Jahre. Ende September 2026 standen 159,0 Mio. $ langfristig abgegrenzter Umsatz und 107,5 Mio. $ Bargeld ohne Schulden in der Bilanz."},
     {"icon": "up", "titel": "Mehr Spektrum nutzbar", "kurz": "FCC erweitert den Breitbandteil.", "text": "Im Februar 2026 hat die US-Behörde FCC beschlossen, den Breitbandteil des 900-MHz-Bandes von 6 auf 10 MHz zu vergrößern."}
   ],
@@ -27,10 +27,32 @@
     "richtig": 1,
     "text": "Bei 6,5 Mio. $ Umsatz brachten Tausch und Verkauf von Lizenzen zusammen rund 140 Mio. $ Buchgewinn."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "bolt", "titel": "Wer zahlt", "text": "Stromversorger wie Ameren, Evergy, Xcel, TECO und Oncor, die ein eigenes Funknetz bauen."},
+      {"icon": "antenna", "titel": "Wofür", "text": "Nutzungsrecht oder Eigentum an 900-MHz-Breitbandlizenzen je Landkreis, dazu Dienste wie TowerX."},
+      {"icon": "cal", "titel": "Wie das Geld fließt", "text": "Miete über 20 bis 30 Jahre, Vorauszahlung anteilig gebucht; bei Verkauf Gewinn bei Lieferung."}
+    ],
+    "beleg": [0]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["lizenz"],
+    "satz": "Ein 900-MHz-Funknetz braucht FCC-Lizenzen, die es je Landkreis nur bei Mehrheitsbesitz der Kanäle gibt: Anterix hält Lizenzen für über 59 % der MHz-Bevölkerung.",
+    "vergleich": [
+      {"name": "Verizon, AT&T, T-Mobile", "text": "Im Jahresbericht als Wettbewerber genannt; sie bieten Versorgern öffentliche Mobilfunknetze an."},
+      {"name": "FirstNet", "text": "Im Jahresbericht als weitere Konkurrenz um Versorger und kritische Infrastruktur genannt."}
+    ],
+    "beleg": [0]
+  },
+  "zuletzt": [
+    {"datum": "2026-11-10", "art": "ergebnis", "text": "Quartal bis 30.09.2026: Spektrumumsatz 2,0 Mio. $, Nettoverlust 5,0 Mio. $ nach 53,5 Mio. $ Gewinn im Vorjahresquartal.", "beleg": [1, 4]}
+  ],
   "belege": [
     {"titel": "Anterix: Jahresbericht Form 10-K für das Geschäftsjahr bis 31.03.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1304492/000130449226000027/atex-20260331.htm", "abgerufen": "2026-12-06"},
     {"titel": "Anterix: Ergebnisse zweites Quartal Geschäftsjahr 2027 (8-K, 10.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1304492/000130449226000056/atex-20261110.htm", "abgerufen": "2026-12-09"},
     {"titel": "Anterix Inc. Reports Second Quarter Fiscal Year 2027 Results (Mitteilung, Finviz)", "url": "https://finviz.com/news/420507/anterix-inc-reports-second-quarter-fiscal-year-2027-results", "abgerufen": "2026-12-09"},
-    {"titel": "SEC EDGAR: Anterix, Übersicht der Jahresberichte", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=ATEX&type=10-K", "abgerufen": "2026-12-06"}
+    {"titel": "SEC EDGAR: Anterix, Übersicht der Jahresberichte", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=ATEX&type=10-K", "abgerufen": "2026-12-06"},
+    {"titel": "Anterix: Quartalsbericht bis 30.09.2026 (Form 10-Q, Spektrumumsatz, Ergebnis)", "url": "https://www.sec.gov/Archives/edgar/data/1304492/000130449226000057/atex-20260930.htm", "abgerufen": "2026-12-17"}
   ]
 }

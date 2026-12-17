@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "LUCK",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-27",
   "hook": "Der Bowlingkonzern, der auch *Wasserparks* betreibt.",
   "satz": "Lucky Strike betreibt 366 Freizeitorte in Nordamerika: Bowlingbahnen, Wasser- und Familienparks. Chef Shannon bot im November 2026 eine Übernahme an.",
@@ -41,10 +41,35 @@
     "richtig": 1,
     "text": "Bowling brachte im Geschäftsjahr 2026 45 % des Umsatzes, Essen und Getränke 35 %."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Laufkundschaft, Ligen, Firmenfeiern und Geburtstagsgruppen sowie Inhaber von Saisonkarten." },
+      { "icon": "game", "titel": "Wofür", "text": "Bowlingbahnen, Essen und Getränke, Spielautomaten, Wasser- und Familienparks." },
+      { "icon": "cart", "titel": "Wie das Geld fließt", "text": "Bezahlt wird beim Besuch: Bowling 45 %, Essen und Getränke 35 %, Spiele und Sonstiges 20 %." }
+    ],
+    "beleg": [0, 3]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Der Bericht nennt Marken als Vorteil, doch viele Ketten konkurrieren. Umsatz an bestehenden Standorten 2026: 1.115,0 Mio. $ nach 1.117,2 Mio. $.",
+    "worauf": [
+      { "icon": "users", "titel": "Besucher halten", "text": "Im 1. Quartal 2027 sank der Umsatz an bestehenden Standorten um 2,6 %, vor allem im Walk-in-Bowling." },
+      { "icon": "bank", "titel": "Schulden abbauen", "text": "Zinsaufwand 205,3 Mio. $ im Geschäftsjahr 2026; die Dividende ist ausgesetzt, Geld soll in die Tilgung." },
+      { "icon": "cal", "titel": "Saison und Wetter", "text": "Bowling verdient am meisten im 3. Quartal, Wasserparks im 4. und 1. Quartal des Geschäftsjahres." }
+    ],
+    "beleg": [0, 3, 4]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-17", "art": "uebernahme", "text": "Chef Thomas Shannon legt ein unverbindliches Angebot über 4,35 $ je Aktie vor, um die übrigen Aktien zu übernehmen; ein Sonderausschuss prüft.", "beleg": [2, 5] },
+    { "datum": "2026-11-05", "art": "ergebnis", "text": "1. Quartal 2027: Umsatz 302,6 Mio. $ (plus 3,5 %), Nettoverlust 25,7 Mio. $; die Quartalsdividende ist ausgesetzt.", "beleg": [4] }
+  ],
   "belege": [
     { "titel": "Lucky Strike Entertainment: Jahresbericht Geschäftsjahr 2026 (Form 10-K, Erlösarten, Standorte, Schulden)", "url": "https://www.sec.gov/Archives/edgar/data/1840572/000162828026059179/bowl-20260628.htm", "abgerufen": "2026-12-06" },
     { "titel": "SEC EDGAR: Jahresberichte von Lucky Strike Entertainment", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=LUCK&type=10-K", "abgerufen": "2026-12-06" },
     { "titel": "Lucky Strike Entertainment: Meldung zum Übernahmeangebot (Form 8-K, 17.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1840572/000162828026074518/bowl-20261117.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Lucky Strike Entertainment: Quartalsbericht Geschäftsjahr 2027 Q1 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/1840572/000162828026070587/bowl-20260927.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Lucky Strike Entertainment: Quartalsbericht Geschäftsjahr 2027 Q1 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/1840572/000162828026070587/bowl-20260927.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Lucky Strike Entertainment: Ergebnisse erstes Quartal Geschäftsjahr 2027 (Form 8-K, Exhibit 99.1, 05.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1840572/000162828026070583/pressreleaseq1fy-27.htm", "abgerufen": "2026-12-17" },
+    { "titel": "Thomas F. Shannon: Angebotsschreiben vom 16.11.2026 (Schedule 13D/A, Exhibit 99.9)", "url": "https://www.sec.gov/Archives/edgar/data/1840572/000110465926128837/tm2629992d1_ex99-9.htm", "abgerufen": "2026-12-17" }
   ]
 }

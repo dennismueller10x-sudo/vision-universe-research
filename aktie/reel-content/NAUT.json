@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "NAUT",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Ein Gerät, das *alle* Proteine einer Probe vermessen soll.",
   "satz": "Nautilus aus Seattle entwickelt eine Plattform, die das Proteom, also die Gesamtheit der Proteine in einer biologischen Probe, messen und beschreiben soll.",
@@ -33,9 +33,40 @@
     "richtig": 0,
     "text": "Nautilus Voyager wurde auf der Konferenz US HUPO gezeigt; die Geräte sollen Mitte 2027 verfügbar sein."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Forschungskunden im Programm für frühe Nutzer, bisher vor allem Aktionäre und ein Stiftungszuschuss."},
+      {"icon": "flask", "titel": "Wofür", "text": "Proteinmessung mit Gerät, Verbrauchsmaterial und Software; bisher als Dienstleistung mit Messdaten."},
+      {"icon": "dollar", "titel": "Wie das Geld fließt", "text": "Rechnung bei Lieferung der Daten. Umsatz im 3. Quartal 2026: 0,2 Mio. $, fast nur Zuschuss."}
+    ],
+    "beleg": [3, 4]
+  },
+  "burggraben": {
+      "fall": "keiner",
+      "arten": [],
+      "satz": "Noch kein Gerät auf dem Markt. Laut Jahresbericht haben große Wettbewerber mehr Mittel, größere Vertriebe und etablierte Kundenbeziehungen.",
+      "vergleich": [
+        {"name": "Thermo Fisher (mit Olink)", "text": "Im Jahresbericht als Hauptwettbewerber in der Proteomanalyse genannt."},
+        {"name": "Illumina", "text": "Im Jahresbericht genannt, über das frühere SomaLogic-Geschäft von Standard Biotools."},
+        {"name": "Bruker", "text": "Im Jahresbericht als Hauptwettbewerber in der Proteomanalyse genannt."}
+      ],
+      "worauf": [
+        {"icon": "clock", "titel": "Start der Geräte", "text": "Die Voyager-Geräte sollen Mitte 2027 verfügbar sein. Bis dahin bleibt der Umsatz klein."},
+        {"icon": "wallet", "titel": "Geld", "text": "114,3 Mio. $ Ende September 2026. Laut Quartalsbericht reicht das für mindestens zwölf Monate."},
+        {"icon": "search", "titel": "Frühe Nutzer", "text": "Seit Januar 2026 liefert das Programm erste Messdaten an Kunden. Umsatz im 3. Quartal: 0,2 Mio. $."}
+      ],
+      "beleg": [2, 3, 4]
+  },
+  "zuletzt": [
+    {"datum": "2026-10-27", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 0,2 Mio. $, meist Zuschuss. Barmittel und Anlagen: 114,3 Mio. $.", "beleg": [2]},
+    {"datum": "2026-09-11", "art": "sonstiges", "text": "Neues Programm zur Ausgabe von Aktien über bis zu 125 Mio. $ mit TD Cowen. Das alte Programm blieb ungenutzt und endete.", "beleg": [5]}
+  ],
   "belege": [
     { "titel": "Nautilus Biotechnology: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1808805/000180880526000004/exhibit991-q4258xkearnings.htm", "abgerufen": "2026-12-06" },
     { "titel": "Nautilus Biotechnology: Pressemitteilung zum Geschäftsjahr 2025 (Investor Relations, PDF)", "url": "https://investors.nautilus.bio/node/8981/pdf", "abgerufen": "2026-12-06" },
-    { "titel": "Nautilus Biotechnology: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/0001808805/000180880526000049/exhibit991-q3268xkearnings.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Nautilus Biotechnology: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/0001808805/000180880526000049/exhibit991-q3268xkearnings.htm", "abgerufen": "2026-12-09" },
+    {"titel": "Nautilus Biotechnology: Jahresbericht 2025 (Form 10-K, Business, Competition, Early Access)", "url": "https://www.sec.gov/Archives/edgar/data/1808805/000180880526000011/naut-20251231.htm", "abgerufen": "2026-12-17"},
+    {"titel": "Nautilus Biotechnology: Quartalsbericht zum 30.09.2026 (Form 10-Q, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1808805/000180880526000052/naut-20260930.htm", "abgerufen": "2026-12-17"},
+    {"titel": "Nautilus Biotechnology: Form 8-K Item 1.01/1.02, Aktienprogramm, 11.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1808805/000180880526000041/naut-20260911.htm", "abgerufen": "2026-12-17"}
   ]
 }

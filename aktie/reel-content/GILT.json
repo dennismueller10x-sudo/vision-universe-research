@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "GILT",
-  "stand": "2026-12-10",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Die Antennen, mit denen *Flugzeuge* online gehen, kommen auch von hier.",
   "satz": "Gilat aus Israel baut Bodentechnik für Satelliten-Internet: Antennen, Modems und Verstärker für Flugzeuge, Militär und abgelegene Regionen.",
@@ -42,9 +42,33 @@
     "richtig": 2,
     "text": "Commercial brachte 2025 rund 62 % des Umsatzes, Defense 22 % und Peru 16 %."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Satellitenbetreiber, Streitkräfte und Behörden; drei Großkunden brachten 2025 58 % des Umsatzes."},
+      {"icon": "antenna", "titel": "Wofür", "text": "Terminals, Modems, Verstärker und Antennen für Satelliten-Internet, dazu Netzbetrieb."},
+      {"icon": "dollar", "titel": "Wie das Geld fließt", "text": "Geräte und Netze als Projekt, dazu laufende Dienste. In Peru baut und betreibt Gilat Netze."}
+    ],
+    "beleg": [1]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["wechselkosten"],
+    "satz": "Ist die Bodentechnik an den Satelliten gekoppelt, lässt sich ihr Anbieter laut Jahresbericht schwer verdrängen. Bruttomarge 2026 (9 Monate): 33,1 %.",
+    "vergleich": [
+      {"name": "Hughes (HNS, EchoStar)", "text": "Hauptwettbewerber bei Satelliten-Netzen laut Jahresbericht; hat eigene Hochdurchsatz-Satelliten gestartet."},
+      {"name": "Viasat", "text": "Ebenfalls als Hauptwettbewerber bei Satelliten-Netzen genannt."},
+      {"name": "Intellian", "text": "Im Jahresbericht bei Antennen für Fahrzeuge, Schiffe und Flugzeuge als Wettbewerber genannt."}
+    ],
+    "beleg": [1, 0]
+  },
+  "zuletzt": [
+    {"datum": "2026-11-10", "art": "ergebnis", "text": "3. Quartal 2026: Umsatz 116,2 Mio. $ (Vorjahr 117,7), operativer Gewinn 7,9 Mio. $.", "beleg": [0]},
+    {"datum": "2026-09-07", "art": "sonstiges", "text": "Gilat schließt die Ausgabe von Wandelanleihen über 100 Mio. $ ab.", "beleg": [3]}
+  ],
   "belege": [
     { "titel": "Gilat Satellite Networks: Ergebnisse drittes Quartal 2026 und Prognose (Form 6-K vom 10.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/897322/000117891326005109/zk2636365.htm", "abgerufen": "2026-12-10" },
     { "titel": "Gilat Satellite Networks: Jahresbericht 2025 (Form 20-F, Sparten, Großkunden, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/897322/000117891326000929/zk2634518.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Gilat Satellite Networks: Einreichungen zum Jahresbericht 2025 bei der SEC", "url": "https://www.sec.gov/Archives/edgar/data/897322/000117891326000929/0001178913-26-000929-index.htm", "abgerufen": "2026-12-06" }
+    { "titel": "Gilat Satellite Networks: Einreichungen zum Jahresbericht 2025 bei der SEC", "url": "https://www.sec.gov/Archives/edgar/data/897322/000117891326000929/0001178913-26-000929-index.htm", "abgerufen": "2026-12-06" },
+    {"titel": "Gilat Satellite Networks: Abschluss der Wandelanleihe über 100 Mio. $ (Form 6-K vom 08.09.2026)", "url": "https://www.sec.gov/Archives/edgar/data/897322/000117891326004427/zk2636044.htm", "abgerufen": "2026-12-17"}
   ]
 }

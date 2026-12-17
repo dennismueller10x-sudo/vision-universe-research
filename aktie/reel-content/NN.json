@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "NN",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Eine Firma, deren wichtigster Besitz *Funkfrequenzen* sind.",
   "satz": "Ein US-Unternehmen, das mit eigenen Funkfrequenzen eine Ortung aufbauen will, die auch dann funktioniert, wenn GPS ausfällt.",
@@ -27,10 +27,34 @@
     "richtig": 0,
     "text": "Nur 4,6 Mio. $. Der Wert des Unternehmens hängt vor allem an seinen Frequenzlizenzen."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Netzbetreiber, Behörden und Firmen; 2025 standen zwei Kunden für 70 % und 17 % des Umsatzes." },
+      { "icon": "pin", "titel": "Wofür", "text": "Pinnacle: Höhenangabe für Notrufe (E911), geliefert per Schnittstelle oder Software im Gerät." },
+      { "icon": "loop", "titel": "Wie das Geld fließt", "text": "Verträge über Tests, Dienste, Geräte und Lizenzen; AT&T vertreibt an FirstNet-Kunden bis Okt. 2028." }
+    ],
+    "beleg": [4]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["lizenz"],
+    "satz": "Funkfrequenzen sind begrenzt: NextNav hält FCC-Lizenzen für 8 MHz am Stück im 900-MHz-Band (über 90 % der US-Bevölkerung), setzte 2025 aber nur 4,6 Mio. $ um.",
+    "vergleich": [
+      { "name": "eLORAN", "text": "Funknavigation, bisher vor allem für Schiffe und Flugzeuge; laut Jahresbericht als GPS-Reserve gedacht." },
+      { "name": "LEO-Satellitensysteme", "text": "Liefern vor allem Zeitsignale; laut Jahresbericht schwächer als Bodensignale und ähnlich störbar wie GPS." },
+      { "name": "Broadcast Positioning System", "text": "Ortung über Fernsehsender (ATSC 3.0); laut Jahresbericht noch im Pilotstadium." }
+    ],
+    "beleg": [4]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-10", "art": "ergebnis", "text": "Quartal bis 30.09.2026: Umsatz 1,6 Mio. $, operativer Verlust 19,6 Mio. $; 264,1 Mio. $ liquide Mittel, keine Schulden.", "beleg": [3] }
+  ],
   "belege": [
     { "titel": "NextNav: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://ir.nextnav.com/news/news-details/2026/NextNav-Inc--Reports-Fourth-Quarter-and-Full-Year-2025-Results-and-Operational-Highlights/default.aspx", "abgerufen": "2026-12-06" },
     { "titel": "NextNav: Ergebnisse 2025 (Business Wire)", "url": "https://www.businesswire.com/news/home/20260317607453/en/NextNav-Inc.-Reports-Fourth-Quarter-and-Full-Year-2025-Results-and-Operational-Highlights", "abgerufen": "2026-12-06" },
     { "titel": "NextNav: Lizenzen im unteren 900-MHz-Band (Business Wire, 25.09.2025)", "url": "https://www.businesswire.com/news/home/20250925880846/en", "abgerufen": "2026-12-06" },
-    { "titel": "NextNav: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1865631/000155485526002330/ex991_1.htm", "abgerufen": "2026-12-09" }
+    { "titel": "NextNav: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1865631/000155485526002330/ex991_1.htm", "abgerufen": "2026-12-09" },
+    { "titel": "NextNav: Jahresbericht 2025 (Form 10-K, Item 1 Business, Competition, Intellectual Property)", "url": "https://www.sec.gov/Archives/edgar/data/1865631/000155485526000328/nn-20251231.htm", "abgerufen": "2026-12-17" },
+    { "titel": "NextNav: Quartalsbericht bis 30.09.2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/1865631/000155485526002348/nn-20260930.htm", "abgerufen": "2026-12-17" }
   ]
 }

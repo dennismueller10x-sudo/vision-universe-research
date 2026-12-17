@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "ALX",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Ein Vermieter, der mehr als die Hälfte seiner Mieten von *Bloomberg* bekommt.",
   "satz": "Eine kleine Immobilienfirma mit vier Immobilien in New York, darunter ein ganzer Block in Manhattan, verwaltet vom Großvermieter Vornado.",
@@ -32,6 +32,20 @@
     "optionen": ["Eigene Mitarbeiter", "Vornado Realty Trust", "Bloomberg"],
     "richtig": 1,
     "text": "Die Firma hat kein eigenes Management. Vornado verwaltet, vermietet und entwickelt die Gebäude gegen Gebühr."
+  },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "building", "titel": "Wer zahlt", "text": "Mieter in New York: Bloomberg (61 % der Mieterlöse 2025), dazu Handelsketten wie Costco und Kohl's." },
+      { "icon": "store", "titel": "Wofür", "text": "Büro- und Ladenflächen in vier Immobilien in New York City." },
+      { "icon": "cal", "titel": "Wie das Geld fließt", "text": "Miete nach Mietvertrag; Vornado verwaltet und vermietet gegen Gebühren." }
+    ],
+    "beleg": [0, 2]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Bloomberg hat die Bürofläche am 731 Lexington Avenue bis Februar 2040 gemietet; das sichert Mieten, hängt aber an einem Mieter: 61 % der Mieterlöse 2025.",
+    "beleg": [0]
   },
   "belege": [
     { "titel": "Alexander's, Inc.: Jahresbericht 2025 (Form 10-K, Gebäude, Mieter Bloomberg, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/3499/000000349926000005/alx-20251231.htm", "abgerufen": "2026-12-06" },

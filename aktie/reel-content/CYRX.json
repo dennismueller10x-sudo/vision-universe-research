@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "CYRX",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Der Kurierdienst für *lebende* Medikamente aus Zellen.",
   "satz": "Ein US-Dienstleister, der Zell- und Gentherapien tiefgekühlt lagert, verpackt und transportiert und die nötigen Kühlgeräte baut.",
@@ -41,11 +41,37 @@
     "richtig": 0,
     "text": "Die Dienstleistungen brachten 2025 rund 55 % des Umsatzes von 176,2 Mio. $."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "flask", "titel": "Wer zahlt", "text": "Biotech- und Pharmafirmen, Forschungsfirmen, Kliniken. Ein Kunde brachte 2025 10,2 % des Umsatzes." },
+      { "icon": "truck", "titel": "Wofür", "text": "Tiefgekühlter Transport und Lagerung von Zell- und Gentherapien sowie Kühlgeräte." },
+      { "icon": "wallet", "titel": "Wie das Geld fließt", "text": "Dienstleistungen brachten 2025 96,5 Mio. $, der Verkauf von Geräten 79,7 Mio. $." }
+    ],
+    "beleg": [6, 0]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["wechselkosten"],
+    "satz": "Eine Therapie in Studien wechselt ungern die Kühlkette; laut Jahresbericht braucht das lange Prüfungen. Ende 2025 betreute Cryoport 760 Studien, davon 86 in Phase 3.",
+    "vergleich": [
+      { "name": "World Courier (Cencora)", "text": "Laut 10-K Spezialkurier für Pharma, der mit Cryoport um Transporte konkurriert." },
+      { "name": "UPS Healthcare", "text": "Laut 10-K ebenfalls Spezialkurier; Cryoport nennt solche Kurierfirmen auch Partner." },
+      { "name": "Azenta Life Sciences", "text": "Laut 10-K Anbieter von Kryosystemen und Wettbewerber im Gerätegeschäft." }
+    ],
+    "beleg": [6]
+  },
+  "zuletzt": [
+    { "datum": "2026-12-07", "art": "chefwechsel", "text": "Finanzchef Robert Stefanovich geht zum 31. März 2027 in den Ruhestand; Karl Schmidt folgt ihm als Finanzchef.", "beleg": [4] },
+    { "datum": "2026-12-03", "art": "sonstiges", "text": "Cryoport zahlte am 1. Dezember 2026 Wandelanleihen über rund 186,2 Mio. $ aus eigenen Mitteln zurück.", "beleg": [3] },
+    { "datum": "2026-11-05", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 50,2 Mio. $, plus 14 % zum Vorjahresquartal (44,2 Mio. $).", "beleg": [5] }
+  ],
   "belege": [
     { "titel": "Cryoport: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://ir.cryoportinc.com/news-events/press-releases/detail/406/cryoport-reports-fourth-quarter-and-full-year-2025-financial-results", "abgerufen": "2026-12-06" },
     { "titel": "Cryoport (CYRX) Q4 2025 Earnings Call Transcript", "url": "https://www.fool.com/earnings/call-transcripts/2026/03/03/cryoport-cyrx-q4-2025-earnings-call-transcript", "abgerufen": "2026-12-06" },
     { "titel": "Cryoport: Quartalsbericht zum 30.9.2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/1124524/000110465926123439/cyrx-20260930x10q.htm", "abgerufen": "2026-12-09" },
     { "titel": "Cryoport: 8-K Anleihen zurückgezahlt (Item 8.01)", "url": "https://www.sec.gov/Archives/edgar/data/1124524/000110465926134378/tm2631246d1_8k.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Cryoport: 8-K Finanzchef-Wechsel (Item 5.02)", "url": "https://www.sec.gov/Archives/edgar/data/1124524/000110465926135035/tm2631352d1_8k.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Cryoport: 8-K Finanzchef-Wechsel (Item 5.02)", "url": "https://www.sec.gov/Archives/edgar/data/1124524/000110465926135035/tm2631352d1_8k.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Cryoport: Ergebnisse drittes Quartal 2026 (Form 8-K, Exhibit 99.1, 05.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1124524/000110465926123381/tm2629096d1_ex99-1.htm", "abgerufen": "2026-12-17" },
+    { "titel": "Cryoport: Jahresbericht 2025 (Form 10-K, Business, Competition, Customers)", "url": "https://www.sec.gov/Archives/edgar/data/1124524/000110465926024180/cyrx-20251231x10k.htm", "abgerufen": "2026-12-17" }
   ]
 }

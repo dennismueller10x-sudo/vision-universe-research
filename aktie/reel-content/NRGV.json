@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "NRGV",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Bekannt durch *Schwerkraft*-Speicher, heute vor allem Batteriespeicher.",
   "satz": "Ein US-Unternehmen, das große Stromspeicher für Netzbetreiber baut und zunehmend eigene Speicheranlagen betreibt.",
@@ -41,9 +41,36 @@
     "richtig": 1,
     "text": "61 % des Umsatzes kamen 2025 von Kunden in Australien, 36 % aus den USA."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "building", "titel": "Wer zahlt", "text": "Netzbetreiber, Erzeuger, Großverbraucher bestellen Speicher; bei eigenen Anlagen zahlen Abnehmer."},
+      {"icon": "bolt", "titel": "Wofür", "text": "Bau von Batteriespeichern samt Steuersoftware; eigene Anlagen über die Tochter Asset Vault."},
+      {"icon": "cal", "titel": "Wie das Geld fließt", "text": "Bau nach Fortschritt, Geräte bei Lieferung; Software, Betrieb, eigene Anlagen über die Laufzeit."}
+    ],
+    "beleg": [0]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Speicher sind hart umkämpft: Preise für Batteriepakete fielen 2025 laut 10-K deutlich. Energy Vault schrieb 2025 einen Nettoverlust von 103,6 Mio. $.",
+    "worauf": [
+      {"icon": "down", "titel": "Preisdruck bei Batterien", "text": "Laut 10-K drücken sinkende Batteriepreise und Hersteller mit eigener Fertigung die Preise der Branche."},
+      {"icon": "users", "titel": "Wenige Großprojekte", "text": "2025 brachten zwei Kunden 88 % des Umsatzes; verzögert sich ein Projekt, fehlt das Geld sofort."},
+      {"icon": "bank", "titel": "Geld für eigene Anlagen", "text": "Eigene Speicher laufen über Kredite und Vorzugskapital, etwa 137,5 Mio. $ Darlehen im August 2026."}
+    ],
+    "beleg": [0, 3]
+  },
+  "zuletzt": [
+    {"datum": "2026-11-16", "art": "sonstiges", "text": "Finanzierung für das Speicherprojekt Sosa (150 MW, 300 MWh, Texas): Überbrückungskredit über 78,0 Mio. $.", "beleg": [4]},
+    {"datum": "2026-11-10", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 13,1 Mio. $, Nettoverlust 28,2 Mio. $.", "beleg": [2]},
+    {"datum": "2026-07-14", "art": "chefwechsel", "text": "Nitin Dahiya wird ab 27. Juli 2026 Finanzchef (CFO).", "beleg": [5]}
+  ],
   "belege": [
     { "titel": "Energy Vault Holdings: Jahresbericht 2025 (Form 10-K, Umsatz nach Regionen, Kunden, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1828536/000182853626000022/nrgv-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "Energy Vault Reports Q4 and Full Year 2025 Financial Results (Mitteilung, Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1828536/000182853626000019/ex991_evpressreleasex2025q4.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Energy Vault: Ergebnisse drittes Quartal 2026 (Mitteilung, Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1828536/000182853626000116/ex991_evpressreleasex2026q.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Energy Vault: Ergebnisse drittes Quartal 2026 (Mitteilung, Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1828536/000182853626000116/ex991_evpressreleasex2026q.htm", "abgerufen": "2026-12-09" },
+    {"titel": "Energy Vault: Form 8-K zum Darlehen für Stromerzeugungsanlagen (Item 1.01, 20.08.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1828536/000182853626000106/nrgv-20260814.htm", "abgerufen": "2026-12-17"},
+    {"titel": "Energy Vault: Form 8-K zur Projektfinanzierung Sosa (Item 1.01, 20.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1828536/000182853626000123/nrgv-20261116.htm", "abgerufen": "2026-12-17"},
+    {"titel": "Energy Vault: Form 8-K zum Finanzchef (Item 5.02, 17.07.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1828536/000182853626000090/nrgv-20260713.htm", "abgerufen": "2026-12-17"}
   ]
 }

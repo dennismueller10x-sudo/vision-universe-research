@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "VGZ",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Eine Goldfirma ohne *Umsatz*, die eine stillgelegte Mine wiederbeleben will.",
   "satz": "Vista Gold entwickelt das Goldprojekt Mt Todd im Northern Territory in Australien, eine Mine, die im Jahr 2000 geschlossen wurde.",
@@ -33,10 +33,34 @@
     "richtig": 0,
     "text": "Nur 13 Vollzeit- und eine Teilzeitkraft. Für Fachfragen arbeitet Vista Gold mit externen Beratern."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Noch kein Abnehmer: Das Geld stammt von Geldgebern, die Aktien bestellen." },
+      { "icon": "gem", "titel": "Wofür", "text": "Für Studien und Genehmigungen, um die Gold-Mine Mt Todd in Australien neu zu bauen." },
+      { "icon": "cal", "titel": "Wie das Geld fließt", "text": "Erst nach dem Bau (425 Mio. $) gäbe es Umsatz aus Gold. Bis dahin zehrt Vista von der Kasse." }
+    ],
+    "beleg": [0, 3]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Vista Gold hat keine laufende Mine und keinen Umsatz: Der Wert hängt am Bau von Mt Todd. Gold ginge zum Marktpreis weg, einen eigenen Preisvorteil gibt es nicht.",
+    "worauf": [
+      { "icon": "coin", "titel": "Goldpreis", "text": "Die Studie rechnet mit 2.500 $ je Unze; Gold wird zum Marktpreis verkauft." },
+      { "icon": "building", "titel": "Bau und Geld", "text": "Die Mine kostet 425 Mio. $ Startkapital; eine Bauentscheidung steht laut Bericht noch aus." },
+      { "icon": "dollar", "titel": "Übernahme durch Artemis", "text": "Aktionäre stimmen am 19.01.2027 ab; ohne Abschluss plant Vista allein weiter." }
+    ],
+    "beleg": [0, 2, 3, 4]
+  },
+  "zuletzt": [
+    { "datum": "2026-12-01", "art": "sonstiges", "text": "Ein Gericht in British Columbia lässt die Aktionärsversammlung zur Übernahme zu; sie ist für den 19.01.2027 angesetzt.", "beleg": [4] },
+    { "datum": "2026-09-20", "art": "uebernahme", "text": "Vista Gold vereinbart mit Artemis Gold die Übernahme: 0,0966 Artemis-Aktie je Vista-Aktie.", "beleg": [2] }
+  ],
   "belege": [
     { "titel": "Vista Gold: Jahresbericht Form 10-K für 2025 (SEC, Mt-Todd-Machbarkeitsstudie)", "url": "https://www.sec.gov/Archives/edgar/data/783324/000078332426000009/vgz-20251231x10k.htm", "abgerufen": "2026-12-06" },
     { "titel": "SEC EDGAR: Pflichtmitteilungen von Vista Gold", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=VGZ&type=10-K", "abgerufen": "2026-12-06" },
     { "titel": "Vista Gold: Vereinbarung mit Artemis Gold über Aktientausch (Form 8-K, 20.09.2026)", "url": "https://www.sec.gov/Archives/edgar/data/783324/000110465926109364/tm2625813d1_8k.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Vista Gold: Quartalsbericht 3. Quartal 2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/783324/000110465926125642/vgz-20260930x10q.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Vista Gold: Quartalsbericht 3. Quartal 2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/783324/000110465926125642/vgz-20260930x10q.htm", "abgerufen": "2026-12-09" },
+    {"titel": "Vista Gold: Form 8-K vom 01.12.2026 (Gerichtsbeschluss und Aktionärsversammlung, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/783324/000110465926133398/tm2631022d1_ex99-1.htm", "abgerufen": "2026-12-17"}
   ]
 }

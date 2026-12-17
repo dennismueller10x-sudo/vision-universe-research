@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "DAN",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Autozulieferer: *Offroad* verkauft, Fusion mit Eatons Fahrzeug-Sparten beschlossen.",
   "satz": "Dana baut Antriebe, Achsen und Kühltechnik für Autos, Pick-ups und Lkw. Die Aktionäre stimmten im Dezember 2026 der Fusion mit Eatons Fahrzeugsparten zu.",
@@ -41,10 +41,36 @@
     "richtig": 1,
     "text": "Dana verkaufte das Offroad-Geschäft (Off-Highway); der Verkauf wurde am 1. Januar 2026 abgeschlossen."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Autohersteller; 2025 stand Ford für 32 %, Stellantis für 13 % des Umsatzes." },
+      { "icon": "gear", "titel": "Wofür", "text": "Achsen, Antriebswellen, Dichtungen sowie Kühl- und E-Antriebstechnik für Pkw, Pick-ups und Lkw." },
+      { "icon": "cal", "titel": "Wie das Geld fließt", "text": "Je Abruf oder Bestellung des Herstellers; mehrjährige Programme sichern laut 10-K keine Stückzahl." }
+    ],
+    "beleg": [4, 2]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Dana konkurriert laut 10-K mit vielen Zulieferern und Werken der Hersteller selbst. Ford allein steht für 32 % des Umsatzes 2025; bereinigte EBITDA-Marge: 8,1 %.",
+    "worauf": [
+      { "icon": "users", "titel": "Zwei große Kunden", "text": "Ford stand 2025 für 32 % des Umsatzes (2.395 Mio. $), Stellantis für 13 % (989 Mio. $)." },
+      { "icon": "cal", "titel": "Kein Abnahmeversprechen", "text": "Laut 10-K gilt der einzelne Abruf als Vertrag; mehrjährige Programme enthalten keine Mengenzusage." },
+      { "icon": "building", "titel": "Fusion mit Eaton", "text": "Fusion mit Eatons Fahrzeugsparte beschlossen; im Dezember 2026 gab Dana dafür Anleihen über 1,7 Mrd. $ aus." }
+    ],
+    "beleg": [4, 3, 5]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-05", "art": "ergebnis", "text": "3. Quartal 2026: Umsatz 2.038 Mio. $ (Vorjahresquartal 1.917 Mio. $), Nettogewinn 19 Mio. $.", "beleg": [2] },
+    { "datum": "2026-12-07", "art": "uebernahme", "text": "Aktionäre stimmen der Fusion mit Eatons Fahrzeugsparte zu: 84,4 Mio. Stimmen dafür, 0,3 Mio. dagegen.", "beleg": [3] },
+    { "datum": "2026-12-15", "art": "sonstiges", "text": "Zwei Anleihen über je 850 Mio. $ ausgegeben (7,125 % bis 2031, 7,5 % bis 2035) für Umschuldung und die Fusion.", "beleg": [5] }
+  ],
   "belege": [
     { "titel": "Dana: Ergebnisse 2025 und Ausblick 2026 (Pressemitteilung mit Sparten)", "url": "https://www.dana.com/newsroom/press-releases/dana-incorporated-reports-strong-2025-financial-results-reaffirms-2026-targets-featuring-new-business-growth-increased-margins/", "abgerufen": "2026-12-06" },
     { "titel": "Dana: vorläufige Ergebnisse 2025, Verkauf des Off-Highway-Geschäfts", "url": "https://www.dana.com/newsroom/press-releases/dana-incorporated-announces-strong-preliminary-2025-financial-results-and-provides-2026-outlook-featuring-new-business-growth-and-increased-margins/", "abgerufen": "2026-12-06" },
     { "titel": "Dana: Quartalsbericht Form 10-Q zum 30. September 2026 (Offroad-Verkauf, Eaton-Fusion)", "url": "https://www.sec.gov/Archives/edgar/data/26780/000143774926035309/dan20260930_10q.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Dana: Form 8-K zur Abstimmung der Aktionäre am 7. Dezember 2026", "url": "https://www.sec.gov/Archives/edgar/data/26780/000119312526489709/d174425d8k.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Dana: Form 8-K zur Abstimmung der Aktionäre am 7. Dezember 2026", "url": "https://www.sec.gov/Archives/edgar/data/26780/000119312526489709/d174425d8k.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Dana: Jahresbericht 2025 (Form 10-K, Item 1 Business, Competition, Kunden, Umsatzerfassung)", "url": "https://www.sec.gov/Archives/edgar/data/26780/000143774926006076/dan20251231_10k.htm", "abgerufen": "2026-12-17" },
+    { "titel": "Dana: Ausgabe von Anleihen über 1,7 Mrd. $ (Form 8-K, Item 1.01, 15. Dezember 2026)", "url": "https://www.sec.gov/Archives/edgar/data/26780/000119312526497628/d190302d8k.htm", "abgerufen": "2026-12-17" }
   ]
 }

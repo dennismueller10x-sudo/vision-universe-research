@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "VCYT",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Ein Labor, das an Gewebeproben liest, ob ein Krebs *gefährlich* ist.",
   "satz": "Ein US-Diagnostikunternehmen, das in eigenen Laboren Gentests auf Krebs auswertet, vor allem bei Prostata- und Schilddrüsenkrebs.",
@@ -41,11 +41,35 @@
     "richtig": 1,
     "text": "Afirma hilft bei unklaren Schilddrüsenknoten. 2025 brachte er 172,9 Mio. $ Umsatz."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Versicherer: Medicare 34 %, Medicare Advantage 18 %, private Kassen 47 % des Testumsatzes 2025." },
+      { "icon": "flask", "titel": "Wofür", "text": "Gentests an Gewebeproben: Decipher (Prostata, 102.000 Tests 2025), Afirma (Schilddrüse, 67.700)." },
+      { "icon": "loop", "titel": "Wie das Geld fließt", "text": "Je Test, einmal pro Probe: 493,2 von 517,1 Mio. $ Umsatz 2025 kamen aus Tests." }
+    ],
+    "beleg": [5]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Ärzte bestellen, was in Leitlinien steht und Kassen zahlen: Decipher ist der einzige Genexpressionstest in der NCCN-Liste 2026; Bruttomarge 70,1 %.",
+    "vergleich": [
+      { "name": "Myriad Genetics", "text": "Im 10-K bei Prostata-Gentests zur Prognose als Wettbewerber genannt." },
+      { "name": "MDxHealth", "text": "Im 10-K bei Prostata-Gentests zur Prognose als Wettbewerber genannt." },
+      { "name": "ThyroSeq (Sonic Healthcare)", "text": "Im 10-K beim Schilddrüsentest Afirma als Wettbewerber genannt." }
+    ],
+    "beleg": [5]
+  },
+  "zuletzt": [
+    { "datum": "2026-09-14", "art": "uebernahme", "text": "Veracyte hat Convergent Genomics (Blasenkrebs, UroAmp) für 150 Mio. $ bar übernommen, bis zu 30 Mio. $ mehr bei Meilensteinen.", "beleg": [4] },
+    { "datum": "2026-11-04", "art": "ergebnis", "text": "3. Quartal 2026: Umsatz 151,8 Mio. $, plus 15 %; Nettogewinn 31,5 Mio. $.", "beleg": [3] }
+  ],
   "belege": [
     { "titel": "Veracyte: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://investor.veracyte.com/node/17281", "abgerufen": "2026-12-06" },
     { "titel": "Business Wire: Veracyte Announces Fourth Quarter and Full Year 2025 Financial Results", "url": "https://www.businesswire.com/news/home/20260225137453/en", "abgerufen": "2026-12-06" },
     { "titel": "Zacks: Veracyte Q4 Earnings Beat Estimates, Revenues Grow Y/Y", "url": "https://www.zacks.com/stock/news/2876043/veracyte-q4-earnings-beat-estimates-revenues-grow-yy-stock-rises", "abgerufen": "2026-12-06" },
     { "titel": "Veracyte: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1384101/000138410126000053/vcyt-11x04x20268xkearnings.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Veracyte: Übernahme von Convergent Genomics abgeschlossen (Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1384101/000138410126000049/vcyt-20260910.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Veracyte: Übernahme von Convergent Genomics abgeschlossen (Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1384101/000138410126000049/vcyt-20260910.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Veracyte: Jahresbericht 2025 (Form 10-K, Item 1 Business, Competition, Reimbursement)", "url": "https://www.sec.gov/Archives/edgar/data/1384101/000138410126000010/vcyt-20251231.htm", "abgerufen": "2026-12-17" }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "CNNE",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Eine Beteiligungsfirma, die einen *Fußballklub* mitbesitzt.",
   "satz": "Eine Holding, die ihre Beteiligungen auf Sport umbaut: Sie hält rund 44 % am Besitzer des Fußballklubs AFC Bournemouth, dazu die Restaurantkette Ninety Nine.",
@@ -33,9 +33,34 @@
     "richtig": 1,
     "text": "Der Verkauf der Dun-&-Bradstreet-Beteiligung wurde am 26. August 2025 abgeschlossen."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Gäste der Kette Ninety Nine; dazu Erlöse aus abgegebenen Beteiligungen."},
+      {"icon": "building", "titel": "Wofür", "text": "Essen im Restaurant; Anteile an Alight, am Fußball-Besitzer BKFC und an JANA."},
+      {"icon": "wallet", "titel": "Wie das Geld fließt", "text": "Restaurantumsatz 203,3 Mio. $ in 9 Monaten 2026; Alight, BKFC, JANA nur als Ergebnisanteil."}
+    ],
+    "beleg": [3, 0]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Ninety Nine konkurriert laut 10-K mit Ketten und Einzelrestaurants; O'Charley's schloss im September 2026 alle 45 Standorte.",
+    "worauf": [
+      {"icon": "star", "titel": "Fußball-Beteiligung", "text": "Anteil am Besitzer von AFC Bournemouth; Verlustanteil im 3. Quartal 2026: 17,6 Mio. $."},
+      {"icon": "store", "titel": "Restaurants", "text": "Ninety Nine: 203,3 Mio. $ Umsatz in neun Monaten 2026 nach 210,4 Mio. $; Firmenwert abgeschrieben."},
+      {"icon": "dollar", "titel": "Anteile abgeben", "text": "Watkins-Anteil für 90,0 Mio. $ abgegeben; Barmittel 111,7 Mio. $ Ende September 2026."}
+    ],
+    "beleg": [3, 0]
+  },
+  "zuletzt": [
+    {"datum": "2026-07-15", "art": "verkauf", "text": "Cannae schließt den Verkauf seines Anteils am Brasada Ranch an eine Firma von Bill Foley ab; Gewinn 8,7 Mio. $.", "beleg": [4, 0]},
+    {"datum": "2026-11-09", "art": "ergebnis", "text": "Cannae meldet das dritte Quartal 2026: Nettoverlust 24,6 Mio. $, Barmittel 111,7 Mio. $.", "beleg": [0]}
+  ],
   "belege": [
     { "titel": "Cannae Holdings: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1704720/000170472026000184/cnne-20260930.htm", "abgerufen": "2026-12-09" },
     { "titel": "Cannae Holdings: Aktionärsbrief drittes Quartal 2026 (8-K, Exhibit 99.2, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1704720/000170472026000180/exhibit992-2026q3cannaesha.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Cannae Holdings: Aktionärsbrief viertes Quartal 2025 (8-K, Exhibit 99.2)", "url": "https://www.boardroomalpha.com/sec/cnne-8-k-2026-02-23-0001704720-26-000025/exhibit992-20254qcannaesha.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Cannae Holdings: Aktionärsbrief viertes Quartal 2025 (8-K, Exhibit 99.2)", "url": "https://www.boardroomalpha.com/sec/cnne-8-k-2026-02-23-0001704720-26-000025/exhibit992-20254qcannaesha.htm", "abgerufen": "2026-12-09" },
+    {"titel": "Cannae Holdings: Jahresbericht 2025 (SEC, Form 10-K, Item 1 Business)", "url": "https://www.sec.gov/Archives/edgar/data/1704720/000170472026000045/cnne-20251231.htm", "abgerufen": "2026-12-17"},
+    {"titel": "Cannae Holdings: Form 8-K vom 16.07.2026 (Brasada Ranch)", "url": "https://www.sec.gov/Archives/edgar/data/1704720/000170472026000140/cnne-20260715.htm", "abgerufen": "2026-12-17"}
   ]
 }

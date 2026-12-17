@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "IRLA",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Ein altes Transplantations-Mittel, neu gedacht zum *Einatmen*.",
   "satz": "US-Biotech-Firma, früher Quince Therapeutics, die Rapamycin als Inhalation gegen seltene Lungenkrankheiten entwickelt. Noch ohne zugelassenes Mittel.",
@@ -27,11 +27,36 @@
     "richtig": 2,
     "text": "LAM-001 ist ein Rapamycin zum Inhalieren, einmal am Tag, damit es gezielt in der Lunge wirkt."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "wallet", "titel": "Wer zahlt", "text": "Noch kein Abnehmer: Geld kam im Mai 2026 von Anlegern, 115,0 Mio. $ aus Vorzugsaktien."},
+      {"icon": "flask", "titel": "Wofür", "text": "LAM-001, Rapamycin als Trockenpulver zum Einatmen, in Studien bei BOS, PH-ILD und SAPH."},
+      {"icon": "clock", "titel": "Wie das Geld fließt", "text": "Erlöse erst nach einer Zulassung; bis dahin Aktien; Barmittel Ende September 2026: 105,2 Mio. $."}
+    ],
+    "beleg": [0]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Noch kein zugelassenes Mittel: LAM-001 ist in Phase-2-Studien, erste Daten bei BOS gibt es Anfang 2027; laut 10-Q braucht die Firma weiteres Kapital.",
+    "worauf": [
+      {"icon": "flask", "titel": "Studienphase", "text": "BOS (Phase 2): Daten im ersten Quartal 2027; PH-ILD (Phase 2b, 75 Patienten): im ersten Quartal 2028."},
+      {"icon": "wallet", "titel": "Geld", "text": "105,2 Mio. $ Ende September 2026; laut 10-Q mindestens zwölf Monate gedeckt, weiteres Kapital nötig."},
+      {"icon": "factory", "titel": "Ein Zulieferer", "text": "Gerät und Rapamycin kommen laut 10-Q vom einzigen Lieferanten Plastiape; die Zulassung steht aus."}
+    ],
+    "beleg": [0]
+  },
+  "zuletzt": [
+    {"datum": "2026-08-31", "art": "boerse", "text": "Nasdaq meldet: Das Eigenkapital von minus 35,3 Mio. $ liegt unter dem Mindestwert von 10 Mio. $.", "beleg": [5]},
+    {"datum": "2026-09-08", "art": "verkauf", "text": "Die Firma verkauft ihre eDSP-Werte und die italienische Tochter an Ayma für 450.000 $ in bar.", "beleg": [2]},
+    {"datum": "2026-10-08", "art": "chefwechsel", "text": "Brigette Roberts löst Dirk Thye als Chefin ab; seit 9. Oktober 2026 heißt die Firma IRulya.", "beleg": [1]}
+  ],
   "belege": [
     { "titel": "IRulya Therapeutics: Quartalsbericht 3. Quartal 2026 (Form 10-Q, Barmittel, Verlust)", "url": "https://www.sec.gov/Archives/edgar/data/1662774/000119312526460562/irla-20260930.htm", "abgerufen": "2026-12-09" },
     { "titel": "IRulya Therapeutics: Form 8-K, Führungswechsel und Namensänderung (Oktober 2026)", "url": "https://www.sec.gov/Archives/edgar/data/1662774/000119312526418538/d172110d8k.htm", "abgerufen": "2026-12-09" },
     { "titel": "Quince Therapeutics: Form 8-K, Verkauf der eDSP-Werte an Ayma (September 2026)", "url": "https://www.sec.gov/Archives/edgar/data/1662774/000119312526390652/qncx-20260908.htm", "abgerufen": "2026-12-09" },
     { "titel": "IRulya Therapeutics: Unternehmens-Update und Ergebnisse drittes Quartal 2026", "url": "https://finviz.com/news/422531/irulya-therapeutics-provides-corporate-update-and-reports-third-quarter-2026-financial-results", "abgerufen": "2026-12-07" },
-    { "titel": "Fierce Pharma: Quince startet neu als IRulya und setzt ganz auf Lungenkrankheiten", "url": "https://www.fiercepharma.com/pharma/quince-relaunches-irulya-going-all-lung-disease-after-hail-mary-merger", "abgerufen": "2026-12-07" }
+    { "titel": "Fierce Pharma: Quince startet neu als IRulya und setzt ganz auf Lungenkrankheiten", "url": "https://www.fiercepharma.com/pharma/quince-relaunches-irulya-going-all-lung-disease-after-hail-mary-merger", "abgerufen": "2026-12-07" },
+    {"titel": "Quince Therapeutics: Form 8-K zur Nasdaq-Mitteilung (Item 3.01, September 2026)", "url": "https://www.sec.gov/Archives/edgar/data/1662774/000119312526382838/d105528d8k.htm", "abgerufen": "2026-12-17"}
   ]
 }

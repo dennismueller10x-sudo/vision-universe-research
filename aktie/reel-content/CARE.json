@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "CARE",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Eine Regionalbank verkaufte ihren *größten* Problemkredit auf einen Schlag.",
   "satz": "Carter Bank ist eine Regionalbank aus Martinsville in Virginia mit 63 Filialen in Virginia und North Carolina und rund 4,7 Mrd. $ Bilanzsumme (Ende September 2026).",
@@ -18,7 +18,7 @@
     "text": "Ende 2025 gingen 87,7 % der notleidenden Kredite auf eine Gruppe zurück. Im ersten Quartal 2026 verkaufte die Bank das Engagement."
   },
   "staerken": [
-    { "icon": "wallet", "titel": "Breite Einlagenbasis", "kurz": "4,1 Mrd. $ Kundeneinlagen.", "text": "Ende September 2026 lagen 4,12 Mrd. $ Einlagen bei der Bank. Damit finanziert sie Kredite von 3,77 Mrd. $ weitgehend aus eigenen Kundengeldern." },
+    { "icon": "wallet", "titel": "Einlagen als Geldquelle", "kurz": "4,1 Mrd. $ Kundeneinlagen.", "text": "Ende September 2026 lagen 4,12 Mrd. $ Einlagen bei der Bank. Damit finanziert sie Kredite von 3,77 Mrd. $ weitgehend aus eigenen Kundengeldern." },
     { "icon": "pin", "titel": "Regional verwurzelt", "kurz": "63 Filialen in zwei Bundesstaaten.", "text": "Die Bank ist mit 63 Filialen in Virginia und North Carolina vertreten und bietet Firmen- und Privatkunden Kredite, Konten und Baufinanzierung." },
     { "icon": "up", "titel": "Gewinn gestiegen", "kurz": "31,4 Mio. $ nach 24,5 Mio. $.", "text": "Der Jahresgewinn stieg 2025 auf 31,4 Mio. $ nach 24,5 Mio. $ im Vorjahr. Im dritten Quartal 2026 lag der Gewinn bei 7,8 Mio. $, die Zinsmarge bei 3,51 %." }
   ],
@@ -33,9 +33,33 @@
     "richtig": 1,
     "text": "130,8 Mio. $ Zinsüberschuss standen 2025 nur 22,4 Mio. $ sonstigen Erträgen gegenüber."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Privat- und Firmenkunden in Virginia und North Carolina zahlen Zinsen und Gebühren."},
+      {"icon": "bank", "titel": "Wofür", "text": "Kredite für Gewerbe, Immobilien und Private, Konten, Hypotheken; Einlagen finanzieren die Kredite."},
+      {"icon": "pct", "titel": "Wie das Geld fließt", "text": "Meist Zinsüberschuss: 130,8 Mio. $ im Jahr 2025, dazu 22,4 Mio. $ Gebühren und Sonstiges."}
+    ],
+    "beleg": [1]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Um Einlagen konkurrieren Banken laut 10-K über Zinsen und Filialen; bei Carter waren Ende 2025 nur 14,7 % der Einlagen zinslos, 45,2 % waren CDs.",
+    "worauf": [
+      {"icon": "pct", "titel": "Zinsmarge", "text": "Der Zinsüberschuss lag 2025 bei 130,8 Mio. $; die Marge erreichte im 3. Quartal 2026 3,51 %."},
+      {"icon": "wallet", "titel": "Mix der Einlagen", "text": "Ende September 2026 waren 15,7 % der Einlagen zinslos und 43,3 % CDs mit festem Zins."},
+      {"icon": "scale", "titel": "Kreditqualität", "text": "Notleidende Kredite fielen mit dem Verkauf des größten Engagements von 6,29 % auf 0,74 %."}
+    ],
+    "begruendung": "Die hohe Marge 2026 stammt aus Einmalgewinnen (Abgabe des Problemkredits 65,0 Mio. $, Abgabe der Versicherungsbeteiligung 35,9 Mio. $); laufend verdient die Bank am Zins.",
+    "beleg": [1, 3]
+  },
+  "zuletzt": [
+    {"datum": "2026-10-29", "art": "ergebnis", "text": "Carter Bankshares meldet für das dritte Quartal 2026 einen Gewinn von 7,8 Mio. $ und eine Zinsmarge von 3,51 %.", "beleg": [2]}
+  ],
   "belege": [
     { "titel": "Carter Bankshares: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, SEC-Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1829576/000182957626000007/care-4q25_ex991xer.htm", "abgerufen": "2026-12-06" },
     { "titel": "Carter Bankshares: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1829576/000182957626000018/care-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Carter Bankshares: Ergebnisse drittes Quartal 2026 (Pressemitteilung, SEC-Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1829576/000182957626000089/care-3q26_ex991xer.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Carter Bankshares: Ergebnisse drittes Quartal 2026 (Pressemitteilung, SEC-Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1829576/000182957626000089/care-3q26_ex991xer.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Carter Bankshares: Quartalsbericht Form 10-Q zum 30.09.2026 (Einlagenmix, Kreditqualität)", "url": "https://www.sec.gov/Archives/edgar/data/1829576/000182957626000097/care-20260930.htm", "abgerufen": "2026-12-17" }
   ]
 }

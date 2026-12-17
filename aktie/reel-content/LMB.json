@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "LMB",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Sieben von zehn Aufträgen kommen *ohne* Baufirma dazwischen.",
   "satz": "Ein US-Gebäudetechniker, der Heizung, Klima, Strom und Sanitär in Kliniken, Fabriken und Rechenzentren plant, baut und wartet.",
@@ -41,10 +41,39 @@
     "richtig": 1,
     "text": "Limbach kümmert sich um Heizung, Klima, Strom, Sanitär und Steuerung in Gebäuden wie Kliniken und Rechenzentren."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Gebäudeeigentümer und Generalunternehmer; kein Kunde stellt über 10 % des Umsatzes."},
+      {"icon": "gear", "titel": "Wofür", "text": "Heizung, Klima, Strom, Sanitär und Steuerung planen, einbauen und warten; auch Mietgeräte."},
+      {"icon": "wallet", "titel": "Wie das Geld fließt", "text": "Meist Festpreis-Projekte unter zwei Jahren, dazu Wartung (oft ein Jahr) und Abrechnung nach Aufwand."}
+    ],
+    "beleg": [4]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Viele regionale und große Anbieter bauen ähnliche Gebäudetechnik ein; laut Bericht zählen Preis, Ruf und freie Fachkräfte. Bruttomarge 2025: 26,2 %.",
+    "worauf": [
+      {"icon": "cal", "titel": "Auftragsbestand", "text": "Ende September 2026: 313,4 Mio. $ im Direktgeschäft, 366,1 Mio. $ über Generalunternehmer."},
+      {"icon": "building", "titel": "Direktgeschäft", "text": "Aufträge direkt von Gebäudeeigentümern machten 2025 75,1 % des Umsatzes aus."},
+      {"icon": "users", "titel": "Fachkräfte", "text": "Der Bericht nennt verfügbare Fachkräfte als Wettbewerbsfaktor und Knappheit als Risiko für Projekte."}
+    ],
+    "begruendung": "Der Bericht nennt einen zersplitterten Markt mit Wettbewerb über Preis und Ruf; die Bruttomarge lag 2025 bei 26,2 %, die Nettomarge bei 6,0 %.",
+    "beleg": [4, 5]
+  },
+  "zuletzt": [
+    {"datum": "2026-12-09", "art": "chefwechsel", "text": "Der Verkaufschef (EVP Sales) Jay Sharp geht nach 36 Jahren zum 31.12.2026 in den Ruhestand und bleibt Berater.", "beleg": [6]},
+    {"datum": "2026-11-03", "art": "ergebnis", "text": "Limbach meldet für das 3. Quartal 2026 einen Umsatz von 230,5 Mio. $ nach 184,6 Mio. $ im Vorjahresquartal.", "beleg": [0]},
+    {"datum": "2026-09-09", "art": "sonstiges", "text": "Neuer Kreditvertrag mit PNC über bis zu 300 Mio. $, Laufzeit bis 2031; er ersetzt die bisherige Kreditlinie.", "beleg": [7]}
+  ],
   "belege": [
     { "titel": "Limbach Holdings: Ergebnis 3. Quartal 2026 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1606163/000162828026069582/a20260930ex991pr.htm", "abgerufen": "2026-12-09" },
     { "titel": "Limbach Holdings: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung mit Sparten-Tabelle)", "url": "https://www.stocktitan.net/news/LMB/limbach-holdings-inc-reports-fourth-quarter-and-full-year-2025-ef66jho24myv.html", "abgerufen": "2026-12-06" },
     { "titel": "Limbach Holdings: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Business Wire)", "url": "https://www.businesswire.com/news/home/20260302217525/en/limbach-holdings-inc.-reports-fourth-quarter-and-full-year-2025-results/", "abgerufen": "2026-12-06" },
-    { "titel": "Limbach: Geschäftsbericht 2025", "url": "https://www.limbachinc.com/wp-content/uploads/2026/04/LMB-2025-Annual-Report.pdf", "abgerufen": "2026-12-06" }
+    { "titel": "Limbach: Geschäftsbericht 2025", "url": "https://www.limbachinc.com/wp-content/uploads/2026/04/LMB-2025-Annual-Report.pdf", "abgerufen": "2026-12-06" },
+    {"titel": "Limbach Holdings: Jahresbericht 2025 (Form 10-K, Item 1 Business)", "url": "https://www.sec.gov/Archives/edgar/data/1606163/000162828026013285/lmb-20251231.htm", "abgerufen": "2026-12-17"},
+    {"titel": "Limbach Holdings: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1606163/000162828026069590/lmb-20260930.htm", "abgerufen": "2026-12-17"},
+    {"titel": "Limbach Holdings: Form 8-K vom 09.12.2026 (Ruhestand EVP Sales, Item 5.02)", "url": "https://www.sec.gov/Archives/edgar/data/1606163/000162828026078399/lmb-20261209.htm", "abgerufen": "2026-12-17"},
+    {"titel": "Limbach Holdings: Form 8-K vom 09.09.2026 (Kreditvertrag mit PNC, Item 1.01)", "url": "https://www.sec.gov/Archives/edgar/data/1606163/000162828026061042/lmb-20260909.htm", "abgerufen": "2026-12-17"}
   ]
 }

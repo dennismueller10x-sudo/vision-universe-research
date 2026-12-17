@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "TE",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Gestartet als Batterie-Firma aus Norwegen, heute *Solarmodule* aus Texas.",
   "satz": "T1 Energy, früher FREYR Battery, baut in Texas Solarmodule und errichtet dort eine Fabrik für Solarzellen. Finanzchef Evan Calio ist seit 11/2026 auch Präsident.",
@@ -33,10 +33,37 @@
     "richtig": 1,
     "text": "Das Unternehmen hieß FREYR Battery und setzte auf Batterien. Seit Februar 2025 heißt es T1 Energy."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Abnehmer von Solarmodulen in den USA; ein einziger Kunde stand 2025 für 78 % des Umsatzes." },
+      { "icon": "factory", "titel": "Wofür", "text": "Solarmodule aus der Fabrik in Wilmer, Texas; eine Fabrik für Solarzellen ist im Bau." },
+      { "icon": "dollar", "titel": "Wie das Geld fließt", "text": "Preis je Watt, die Hälfte als Vorauszahlung vor jedem Quartal; Erlös bei Lieferung der Module." }
+    ],
+    "beleg": [0, 6]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "T1 steht im Preiswettbewerb: Laut Jahresbericht drückt Überkapazität bei Solarmodulen die Preise, die Bruttomarge war 2025 nur 7,4 % (55,6 von 755,3 Mio. $).",
+    "worauf": [
+      { "icon": "users", "titel": "Ein Kunde", "text": "Ein Kunde stand für rund 99 % der Umsätze der ersten neun Monate 2026 und für 91 % der offenen Forderungen." },
+      { "icon": "pct", "titel": "Dünne Marge", "text": "Bruttogewinn 16,7 Mio. $ bei 196,6 Mio. $ Umsatz im 3. Quartal 2026; operativer Verlust 54,5 Mio. $." },
+      { "icon": "chip", "titel": "Zellfabrik G2_Austin", "text": "Die Restfinanzierung der ersten Ausbaustufe ist laut Quartalsbericht noch offen." }
+    ],
+    "beleg": [0, 6]
+  },
+  "zuletzt": [
+    { "datum": "2026-07-28", "art": "uebernahme", "text": "T1 erwirbt von Evervolt das bisher lizenzierte geistige Eigentum für 133 Mio. $, zahlbar in vier Raten bis Oktober 2026; die Lizenzen enden.", "beleg": [4] },
+    { "datum": "2026-07-31", "art": "sonstiges", "text": "T1 gibt Wandelanleihen über 120 Mio. $ (4,75 %, fällig 2031) aus, für die Zellfabrik G2_Austin und allgemeine Zwecke.", "beleg": [5] },
+    { "datum": "2026-11-12", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 196,6 Mio. $, Bruttogewinn 16,7 Mio. $, operativer Verlust 54,5 Mio. $.", "beleg": [6] }
+  ],
   "belege": [
     { "titel": "T1 Energy: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1992243/000199224326000007/t1-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "T1 Energy: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://ir.t1energy.com/news-releases/news-release-details/t1-energy-reports-fourth-quarter-and-full-year-2025-results", "abgerufen": "2026-12-06" },
     { "titel": "PV Tech: T1 Energy produzierte 2025 rund 2,8 GW Solarmodule", "url": "https://www.pv-tech.org/t1-energy-produced-2-8gw-solar-modules-in-2025-forecasts-up-to-4-2gw-in-2026/", "abgerufen": "2026-12-06" },
-    {"titel":"T1 Energy: Form 8-K vom 18.11.2026 (Item 5.02, Calio wird Präsident und bleibt Finanzchef)","url":"https://www.sec.gov/Archives/edgar/data/1992243/000121390026121846/ea0312516-8k_t1energy.htm","abgerufen":"2026-12-09"}
+    {"titel":"T1 Energy: Form 8-K vom 18.11.2026 (Item 5.02, Calio wird Präsident und bleibt Finanzchef)","url":"https://www.sec.gov/Archives/edgar/data/1992243/000121390026121846/ea0312516-8k_t1energy.htm","abgerufen":"2026-12-09"},
+    { "titel": "T1 Energy: Form 8-K vom 28.07.2026 (Item 1.01, Erwerb der Evervolt-Schutzrechte für 133 Mio. $)", "url": "https://www.sec.gov/Archives/edgar/data/1992243/000121390026081970/ea0299400-8k_t1energy.htm", "abgerufen": "2026-12-17" },
+    { "titel": "T1 Energy: Form 8-K vom 31.07.2026 (Item 1.01, Wandelanleihen 4,75 % fällig 2031)", "url": "https://www.sec.gov/Archives/edgar/data/1992243/000121390026084067/ea0299867-8k_t1energy.htm", "abgerufen": "2026-12-17" },
+    { "titel": "T1 Energy: Quartalsbericht Form 10-Q zum 30.09.2026", "url": "https://www.sec.gov/Archives/edgar/data/1992243/000199224326000032/t1-20260930.htm", "abgerufen": "2026-12-17" }
   ]
 }

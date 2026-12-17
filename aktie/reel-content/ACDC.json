@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "ACDC",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Ein Fracking-Dienstleister, der seinen *Sand* selbst abbaut.",
   "satz": "ProFrac bricht für Öl- und Gasfirmen Gesteinsschichten mit Wasser, Sand und Chemie auf und stellt Sand, Pumpen und Chemikalien selbst her.",
@@ -42,9 +42,36 @@
     "richtig": 1,
     "text": "Die Fracking-Einsätze brachten 2025 rund 87 % des Konzernumsatzes von 1.941,8 Mio. $."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Öl- und Gasfirmen in den USA; die zehn größten brachten 2025 45 % des Umsatzes, keine über 10 %."},
+      {"icon": "drop", "titel": "Wofür", "text": "Fracking-Einsätze mit 22 aktiven Flotten, dazu eigener Sand, Chemie und Pumpenbau."},
+      {"icon": "wallet", "titel": "Wie das Geld fließt", "text": "Je Einsatz: Der Kunde zeichnet den Einsatzschein, danach wird der Umsatz gebucht."}
+    ],
+    "beleg": [0]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "worauf": [
+      {"icon": "pct", "titel": "Preis bei Ausschreibungen", "text": "Laut 10-K ist der Preis oft der Hauptgrund für den Zuschlag; die Eintrittshürden sind gering."},
+      {"icon": "users", "titel": "Wenige große Kunden", "text": "Die zehn größten Kunden brachten 2025 45 % des Umsatzes (2024: 37 %)."},
+      {"icon": "bank", "titel": "Verlust und Schulden", "text": "Nettoverlust von 74,0 Mio. $ im 3. Quartal 2026 bei 511,1 Mio. $ Umsatz."}
+    ],
+    "satz": "ProFrac stellt Sand und Pumpen selbst her, doch laut 10-K entscheiden oft Preis und Ausschreibung; 2025 lag das Betriebsergebnis bei minus 225,8 Mio. $.",
+    "beleg": [0, 5]
+  },
+  "zuletzt": [
+    {"datum": "2026-08-07", "art": "chefwechsel", "text": "Matthew Wilks, bisher Executive Chairman, wird zusätzlich Chef; Johnathan Wilks tritt als CEO zurück und bleibt im Verwaltungsrat.", "beleg": [3]},
+    {"datum": "2026-09-11", "art": "sonstiges", "text": "ProFrac streckt den Alpine-Kredit: Fälligkeit von Januar 2029 auf Februar 2030, Tilgung bis März 2028 auf 0 je Quartal.", "beleg": [4]},
+    {"datum": "2026-11-05", "art": "ergebnis", "text": "ProFrac meldet für das dritte Quartal 2026 einen Nettoverlust von 74,0 Mio. $ bei 511,1 Mio. $ Umsatz.", "beleg": [2, 5]}
+  ],
   "belege": [
     { "titel": "ProFrac Holding: Jahresbericht 2025 (Form 10-K, Sparten und Umsatz nach Kunden)", "url": "https://www.sec.gov/Archives/edgar/data/1881487/000119312526106120/acdc-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "ProFrac Holding: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1881487/000110465926026624/tm268606d1_ex99-1.htm", "abgerufen": "2026-12-06" },
-    { "titel": "ProFrac Holding: Ergebnisse drittes Quartal 2026 (Pressemitteilung, Schulden, Verlust)", "url": "https://www.sec.gov/Archives/edgar/data/1881487/000110465926122947/tm2629083d1_ex99-1.htm", "abgerufen": "2026-12-09" }
+    { "titel": "ProFrac Holding: Ergebnisse drittes Quartal 2026 (Pressemitteilung, Schulden, Verlust)", "url": "https://www.sec.gov/Archives/edgar/data/1881487/000110465926122947/tm2629083d1_ex99-1.htm", "abgerufen": "2026-12-09" },
+    {"titel": "ProFrac Holding: Form 8-K vom 06.08.2026 (Chefwechsel, Item 5.02)", "url": "https://www.sec.gov/Archives/edgar/data/1881487/000110465926091463/tm2622356d1_8k.htm", "abgerufen": "2026-12-17"},
+    {"titel": "ProFrac Holding: Form 8-K vom 16.09.2026 (Änderung Alpine-Kredit, Item 1.01)", "url": "https://www.sec.gov/Archives/edgar/data/1881487/000110465926108302/tm2625564d1_8k.htm", "abgerufen": "2026-12-17"},
+    {"titel": "ProFrac Holding: Quartalsbericht zum 30.09.2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/1881487/000119312526449768/acdc-20260930.htm", "abgerufen": "2026-12-17"}
   ]
 }

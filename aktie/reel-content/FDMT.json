@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "FDMT",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Eine einzige Spritze ins Auge statt Spritzen alle paar *Wochen*.",
   "satz": "Biotech-Firma, die Gentherapien entwickelt. Die wichtigste, 4D-150, soll feuchte Makuladegeneration mit einer einzigen Spritze dauerhaft behandeln.",
@@ -33,11 +33,36 @@
     "richtig": 1,
     "text": "Von 85,2 Mio. $ Umsatz stammten 85,0 Mio. $ aus der Vorabzahlung von Otsuka. Verkaufte Medikamente gibt es noch nicht."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "wallet", "titel": "Wer zahlt", "text": "Noch kein Produktumsatz: Geld kommt von Investoren, Kreditgebern und dem Partner Otsuka."},
+      {"icon": "flask", "titel": "Wofür", "text": "Gentherapie 4D-150 gegen feuchte Makuladegeneration, getestet in zwei Phase-3-Studien."},
+      {"icon": "key", "titel": "Wie das Geld fließt", "text": "Lizenzzahlungen von Otsuka (85 Mio. $ vorab); 2026 bisher 11,0 Mio. $ Umsatz aus Verträgen."}
+    ],
+    "beleg": [0, 5]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "4D-150 hat noch keine Zulassung; in zwei Phase-3-Studien mit je über 500 Patienten muss es erst gegen das Standardmittel Aflibercept bestehen.",
+    "worauf": [
+      {"icon": "flask", "titel": "Phase-3-Daten", "text": "Hauptdaten von 4FRONT-1 erwartet 4DMT im 2. Quartal 2027, von 4FRONT-2 in der 2. Hälfte 2027."},
+      {"icon": "wallet", "titel": "Geld bis 2028", "text": "375,0 Mio. $ Barmittel und Wertpapiere Ende September 2026; Reichweite laut 4DMT bis in die 2. Hälfte 2028."},
+      {"icon": "users", "titel": "Direkte Wettbewerber", "text": "Laut Bericht: AbbVie und REGENXBIO (ABBV-RGX-314) sowie Adverum, jetzt Lilly (Ixo-Vec)."}
+    ],
+    "beleg": [0, 5, 3]
+  },
+  "zuletzt": [
+    {"datum": "2026-06-24", "art": "sonstiges", "text": "4DMT schließt einen Kreditrahmen mit Hercules über bis zu 200 Mio. $; 20 Mio. $ sofort abgerufen, Laufzeit bis Juni 2031.", "beleg": [6]},
+    {"datum": "2026-11-12", "art": "ergebnis", "text": "Drittes Quartal 2026: Nettoverlust 78,1 Mio. $; Phase-3-Studie 4FRONT-2 mit 531 Patienten voll besetzt.", "beleg": [3, 5]}
+  ],
   "belege": [
     { "titel": "4D Molecular Therapeutics: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1650648/000119312526114075/fdmt-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "4D Molecular Therapeutics: Ergebnisse Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1650648/000119312526113949/fdmt-ex99_1.htm", "abgerufen": "2026-12-06" },
     { "titel": "SEC: Finanzdaten aus den Berichten von 4DMT (XBRL, bis Quartalsbericht 30.09.2026)", "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001650648.json", "abgerufen": "2026-12-09" },
     { "titel": "4DMT: Ergebnisse drittes Quartal 2026 (Pressemitteilung, 12.11.2026)", "url": "https://biospace.com/press-releases/4dmt-reports-third-quarter-2026-financial-results-operational-highlights-and-expected-upcoming-milestones", "abgerufen": "2026-12-09" },
-    { "titel": "4DMT: Kreditrahmen bis 200 Mio. $ von Hercules Capital (Pressemitteilung, 29.06.2026)", "url": "https://www.chartmill.com/news/external/59255/globenews-2026-6-29-4dmt-secures-strategic-credit-facility-for-up-to-200-million-from-hercules-capital", "abgerufen": "2026-12-09" }
+    { "titel": "4DMT: Kreditrahmen bis 200 Mio. $ von Hercules Capital (Pressemitteilung, 29.06.2026)", "url": "https://www.chartmill.com/news/external/59255/globenews-2026-6-29-4dmt-secures-strategic-credit-facility-for-up-to-200-million-from-hercules-capital", "abgerufen": "2026-12-09" },
+    {"titel": "4D Molecular Therapeutics: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1650648/000119312526458477/fdmt-20260930.htm", "abgerufen": "2026-12-17"},
+    {"titel": "4D Molecular Therapeutics: Form 8-K vom 29.06.2026 (Kreditrahmen Hercules, Item 1.01)", "url": "https://www.sec.gov/Archives/edgar/data/1650648/000119312526286880/d146057d8k.htm", "abgerufen": "2026-12-17"}
   ]
 }

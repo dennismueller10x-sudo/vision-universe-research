@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "PFIS",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Eine Regionalbank, deren Gewinn sich in einem Jahr fast *versiebenfacht* hat.",
   "satz": "Eine Regionalbank aus Pennsylvania mit 40 Filialen, die Einlagen von Privatleuten, Firmen und Gemeinden sammelt und Kredite vergibt.",
@@ -33,9 +33,34 @@
     "richtig": 0,
     "text": "Peoples übernahm 2024 die FNCB. Die Kosten dafür drückten den Gewinn 2024 auf 8,5 Mio. $."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "building", "titel": "Wer zahlt", "text": "Firmen und Privatleute zahlen Zinsen; 56,9 % der Kredite sind Gewerbe-Immobilien (Ende 2025)."},
+      {"icon": "bank", "titel": "Woher das Geld", "text": "Einlagen 4,7 Mrd. $: 39,5 % Privat, 35,2 % Firmen, 19,8 % Gemeinden (Sept. 2026)."},
+      {"icon": "wallet", "titel": "Wie das Geld fließt", "text": "2025: 166,0 Mio. $ Zinsüberschuss, dazu 21,7 Mio. $ aus Gebühren und anderen Quellen."}
+    ],
+    "beleg": [3, 4, 0]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Die Bank wirbt mit Nähe und schneller Entscheidung vor Ort, konkurriert laut Bericht aber auch über Preis mit größeren Banken; 20,8 % der Einlagen sind unverzinst.",
+    "worauf": [
+      {"icon": "pct", "titel": "Zinsspanne", "text": "Zinsüberschuss im 3. Quartal 2026: 47,3 Mio. $ nach 41,2 Mio. $; Einlagen kosten im Schnitt 1,72 %."},
+      {"icon": "bank", "titel": "Einlagen", "text": "20,8 % unverzinst, 34,8 % nicht versichert, 5,4 % vermittelt (Broker); Ende September 2026."},
+      {"icon": "building", "titel": "Gewerbe-Immobilien", "text": "56,9 % der Kredite Ende 2025; der Bericht nennt die Konzentration als Verlustrisiko."}
+    ],
+    "begruendung": "Der Bericht nennt Preis, Produkt, Service und Lage als Wettbewerbsmittel und keinen Marktanteil; der Gewinn schwankte stark (2024: 8,5 Mio. $, 2025: 59,2 Mio. $).",
+    "beleg": [3, 4]
+  },
+  "zuletzt": [
+    {"datum": "2026-10-30", "art": "ergebnis", "text": "Peoples meldet für das dritte Quartal 2026 19,1 Mio. $ Gewinn und 47,3 Mio. $ Zinsüberschuss.", "beleg": [2]}
+  ],
   "belege": [
     { "titel": "Peoples Financial Services: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, PDF)", "url": "https://s203.q4cdn.com/756832046/files/doc_news/PEOPLES-FINANCIAL-SERVICES-CORP--Reports-Unaudited-Fourth-Quarter-and-Full-Year-2025-Earnings-2026.pdf", "abgerufen": "2026-12-06" },
     { "titel": "Peoples Financial Services: Ergebnisse 2025 (Barchart)", "url": "https://www.barchart.com/story/news/37332358/peoples-financial-services-corp-reports-unaudited-fourth-quarter-and-full-year-2025-earnings", "abgerufen": "2026-12-06" },
-    { "titel": "Peoples Financial Services: Ergebnisse drittes Quartal 2026 (Pressemitteilung, SEC 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1056943/000110465926120674/pfis-ex99d1.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Peoples Financial Services: Ergebnisse drittes Quartal 2026 (Pressemitteilung, SEC 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1056943/000110465926120674/pfis-ex99d1.htm", "abgerufen": "2026-12-09" },
+    {"titel": "Peoples Financial Services: Jahresbericht 2025 (Form 10-K, Item 1 Business)", "url": "https://www.sec.gov/Archives/edgar/data/1056943/000110465926028106/pfis-20251231x10k.htm", "abgerufen": "2026-12-17"},
+    {"titel": "Peoples Financial Services: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1056943/000110465926123852/pfis-20260930x10q.htm", "abgerufen": "2026-12-17"}
   ]
 }

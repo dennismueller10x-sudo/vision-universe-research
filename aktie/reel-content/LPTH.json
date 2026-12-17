@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "LPTH",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Eine Optikfirma, die eigenes Glas schmilzt, um *Germanium* zu ersetzen.",
   "satz": "Ein Optikhersteller aus Orlando, der Linsen, Linsensysteme und Wärmebildkameras baut, vor allem für Rüstung, Sicherheit und Industrie.",
@@ -42,10 +42,34 @@
     "richtig": 1,
     "text": "Germanium ist das übliche Material für Wärmebildlinsen. China dominiert das Angebot und beschränkt die Ausfuhr."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "shield", "titel": "Wer zahlt", "text": "Rüstungs-, Sicherheits- und Industriefirmen; die drei größten Kunden stehen für rund 37 %." },
+      { "icon": "eye", "titel": "Wofür", "text": "Linsen, eigenes Spezialglas, Linsensysteme und Wärmebildkameras, oft nach Kundenwunsch entwickelt." },
+      { "icon": "box", "titel": "Wie das Geld fließt", "text": "Erlös bei Lieferung, dazu bezahlte Entwicklungen; Auftragsbestand 132,9 Mio. $ (Sept. 2026)." }
+    ],
+    "beleg": [0, 4]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["wechselkosten"],
+    "satz": "Ist ein Infrarot-Glas für ein Gerät freigegeben, bleibt es laut Bericht meist bis Programmende. Die Bruttomarge ist mit 36 % (GJ 2026; davor 27 %) noch niedrig.",
+    "vergleich": [
+      { "name": "Teledyne FLIR", "text": "Laut Bericht Anbieter von Standardprodukten und zugleich Kunde, der Baugruppen selbst entwickelt." },
+      { "name": "Ophir (MKS Instruments)", "text": "Bietet laut Bericht Katalogprodukte; wer sie wählt, nimmt Abstriche bei Größe, Gewicht oder Reichweite hin." }
+    ],
+    "beleg": [0, 4]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-10", "art": "ergebnis", "text": "Erstes Quartal 2027 (bis Sept. 2026): Umsatz 20,8 Mio. $ (+38 %), Nettoverlust 1,7 Mio. $, Auftragsbestand 132,9 Mio. $.", "beleg": [4] },
+    { "datum": "2026-10-30", "art": "verkauf", "text": "LightPath schließt den Verkauf der Tochter in Zhenjiang (China) für 4,5 Mio. $ ab, zahlbar über fünf Jahre.", "beleg": [3, 5] }
+  ],
   "belege": [
     { "titel": "LightPath Technologies: Jahresbericht Form 10-K für das Geschäftsjahr bis 30.06.2026 (Produktgruppen, Kunden, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/889971/000143774926030106/lpth20260630_10k.htm", "abgerufen": "2026-12-06" },
     { "titel": "LightPath Technologies Reports Fiscal 2026 Fourth Quarter and Full Year Financial Results (Pressemitteilung, 10.09.2026)", "url": "https://www.sec.gov/Archives/edgar/data/889971/000143774926030074/ex_922995.htm", "abgerufen": "2026-12-06" },
     { "titel": "LightPath Technologies: Quartalsbericht Form 10-Q bis 30.09.2026", "url": "https://www.sec.gov/Archives/edgar/data/889971/000143774926036178/lpth20260922_10q.htm", "abgerufen": "2026-12-09" },
-    { "titel": "LightPath Technologies: 8-K vom 5.11.2026 (Verkauf der Tochter in Zhenjiang)", "url": "https://www.sec.gov/Archives/edgar/data/889971/000143774926035272/lpth20261104_8k.htm", "abgerufen": "2026-12-09" }
+    { "titel": "LightPath Technologies: 8-K vom 5.11.2026 (Verkauf der Tochter in Zhenjiang)", "url": "https://www.sec.gov/Archives/edgar/data/889971/000143774926035272/lpth20261104_8k.htm", "abgerufen": "2026-12-09" },
+    { "titel": "LightPath Technologies: Ergebnisse erstes Quartal Geschäftsjahr 2027 (Form 8-K, Anlage 99.1, 10.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/889971/000143774926036165/ex_1018621.htm", "abgerufen": "2026-12-17" },
+    { "titel": "LightPath Technologies: Form 8-K vom 23.07.2026 (Vertrag über den Verkauf der Tochter in Zhenjiang)", "url": "https://www.sec.gov/Archives/edgar/data/889971/000143774926024234/lpth20260722_8k.htm", "abgerufen": "2026-12-17" }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "LIFE",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Sie verkauft Lebensversicherungen, trägt das Risiko aber *nicht* selbst.",
   "satz": "Ethos verkauft Lebensversicherungen über eine eigene Online-Plattform und über unabhängige Vermittler; das Risiko tragen Partner-Versicherer.",
@@ -33,10 +33,34 @@
     "richtig": 1,
     "text": "Ethos vermittelt und betreibt die Plattform. Die Policen stammen von Partner-Versicherern, Ende 2025 waren es sechs."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "shield", "titel": "Wer zahlt", "text": "Partner-Versicherer zahlen Ethos eine Provision; Kunden zahlen ihre Prämien an die Versicherer."},
+      {"icon": "cart", "titel": "Wofür", "text": "Online-Plattform für Lebensversicherung mit digitaler Prüfung; das Risiko tragen die Versicherer."},
+      {"icon": "wallet", "titel": "Wie das Geld fließt", "text": "Provision je Police, großteils im ersten Jahr; bei Kündigung kann sie teils zurückgefordert werden."}
+    ],
+    "beleg": [4, 5]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Laut Bericht ist der Markt hart umkämpft, und Versicherer können Verträge kündigen; drei von ihnen brachten 2025 rund 88 % des Umsatzes.",
+    "worauf": [
+      {"icon": "shield", "titel": "Wenige Versicherer", "text": "Ameritas, Banner Life und TruStage standen 2025 für rund 88 % des Umsatzes (2024: 98 %)."},
+      {"icon": "clock", "titel": "Laufzeit der Policen", "text": "Der Umsatz hängt davon ab, wie lange Policen laufen; Schätzungen dazu schwanken."},
+      {"icon": "pct", "titel": "Sinkende Marge", "text": "Die Beitragsmarge fiel im 3. Quartal 2026 auf 28 % nach 39 % im Vorjahresquartal."}
+    ],
+    "beleg": [4, 5]
+  },
+  "zuletzt": [
+    {"datum": "2026-11-02", "art": "ergebnis", "text": "Ethos meldet für das 3. Quartal 2026 einen Umsatz von 235,2 Mio. $ (plus 151 %) und 4,7 Mio. $ Gewinn.", "beleg": [3]}
+  ],
   "belege": [
     { "titel": "Ethos: Ergebnisse viertes Quartal und Geschäftsjahr 2025 (Investor Relations)", "url": "https://investors.ethos.com/news-releases/news-release-details/ethos-reports-fourth-quarter-and-fiscal-year-2025-financial", "abgerufen": "2026-12-06" },
     { "titel": "Ethos Technologies: Form 8-K zu den Ergebnissen 2025 (Stock Titan)", "url": "https://www.stocktitan.net/sec-filings/LIFE/8-k-ethos-technologies-inc-reports-material-event-772019a8cd7a.html", "abgerufen": "2026-12-06" },
     { "titel": "Ethos reports 65% Q4 growth (Coverager)", "url": "https://coverager.com/ethos-reports-65-q4-growth/", "abgerufen": "2026-12-06" },
-    { "titel": "Ethos Technologies: Form 8-K zu den Ergebnissen des dritten Quartals 2026 (Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1788451/000119312526443655/life-ex99_1.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Ethos Technologies: Form 8-K zu den Ergebnissen des dritten Quartals 2026 (Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1788451/000119312526443655/life-ex99_1.htm", "abgerufen": "2026-12-09" },
+    {"titel": "Ethos Technologies: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1788451/000119312526108887/life-20251231.htm", "abgerufen": "2026-12-17"},
+    {"titel": "Ethos Technologies: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1788451/000119312526447279/life-20260930.htm", "abgerufen": "2026-12-17"}
   ]
 }

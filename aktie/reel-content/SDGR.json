@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "SDGR",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Eine Software-Firma, die nebenbei eigene *Medikamente* sucht.",
   "satz": "Schrödinger verkauft Software, die Moleküle am Computer berechnet, und nutzt sie selbst, um mit Partnern neue Wirkstoffe zu entwickeln.",
@@ -41,9 +41,33 @@
     "richtig": 1,
     "text": "199,5 von 255,9 Mio. $ Umsatz kamen aus Software, 56,4 Mio. $ aus der Wirkstoffsuche."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Pharma-, Biotech- und Materialfirmen; alle 20 größten Pharmakonzerne lizenzieren die Software." },
+      { "icon": "code", "titel": "Wofür", "text": "Software, die Moleküle am Rechner berechnet, dazu gemeinsame Wirkstoff-Programme mit Partnern." },
+      { "icon": "loop", "titel": "Wie das Geld fließt", "text": "Lizenz meist für ein Jahr; gehostet über die Laufzeit gebucht; Programme zahlen nach Meilensteinen." }
+    ],
+    "beleg": [3, 2]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Eine physikbasierte Plattform nachzubauen kostet laut Bericht viel Kapital und Zeit; 96 % des Vertragswerts der Firmenkunden blieben 2024 und 2025 erhalten.",
+    "vergleich": [
+      { "name": "BIOVIA (Dassault Systèmes)", "text": "Im Jahresbericht als Wettbewerber bei Simulations- und Molekülsoftware genannt." },
+      { "name": "Chemical Computing Group", "text": "Im Jahresbericht als Wettbewerber bei Simulations- und Molekülsoftware genannt." }
+    ],
+    "beleg": [3]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-04", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 64,5 Mio. $, plus 19 %; Nettoverlust 37,7 Mio. $; Software-Bruttomarge 75 %.", "beleg": [2] },
+    { "datum": "2026-06-29", "art": "sonstiges", "text": "Eli Lilly schloss den Kauf von Ajax Therapeutics ab, mitgegründet von Schrödinger; Schrödinger erhielt rund 57 Mio. $ bar.", "beleg": [4] }
+  ],
   "belege": [
     { "titel": "Schrödinger: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Mitteilung mit Tabellen)", "url": "https://s203.q4cdn.com/609444515/files/doc_financials/2025/q4/SDGR-2025-12-31-EX-99-1-with-Tables-1.pdf", "abgerufen": "2026-12-06" },
     { "titel": "Business Wire: Schrödinger Reports Fourth Quarter and Full Year 2025 Financial Results", "url": "https://businesswire.com/news/home/20260225969788/en/Schrdinger-Reports-Fourth-Quarter-and-Full-Year-2025-Financial-Results", "abgerufen": "2026-12-06" },
-    { "titel": "Schrödinger: Ergebnisse drittes Quartal 2026 (Form 8-K, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1490978/000149097826000075/sdgr-20260930x8kxexx991.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Schrödinger: Ergebnisse drittes Quartal 2026 (Form 8-K, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1490978/000149097826000075/sdgr-20260930x8kxexx991.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Schrödinger: Jahresbericht 2025 (Form 10-K, Item 1 Business, Wettbewerb, Kundenbindung, Erlöse)", "url": "https://www.sec.gov/Archives/edgar/data/1490978/000149097826000010/sdgr-20251231.htm", "abgerufen": "2026-12-17" },
+    { "titel": "Schrödinger: 8-K vom 29.06.2026 (Ajax Therapeutics, Zahlung von Eli Lilly)", "url": "https://www.sec.gov/Archives/edgar/data/1490978/000149097826000059/sdgr-20260629.htm", "abgerufen": "2026-12-17" }
   ]
 }
