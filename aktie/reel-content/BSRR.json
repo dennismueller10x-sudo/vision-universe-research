@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "BSRR",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "15 % der Kredite gehen an *Hypothekenfirmen*, nicht an Hauskäufer.",
   "satz": "Sierra Bancorp ist die Mutter der Bank of the Sierra, einer Regionalbank mit 34 Filialen in Kalifornien, vor allem im landwirtschaftlich geprägten Central Valley.",
@@ -33,10 +33,34 @@
     "richtig": 1,
     "text": "Alle 34 Filialen liegen in Kalifornien. Die Bank hat keine Filialen in anderen Bundesstaaten."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Privatleute, Firmen und Landwirte in Kalifornien, vor allem im Central Valley." },
+      { "icon": "bank", "titel": "Wofür", "text": "Konten und Kredite, vor allem für Gewerbeimmobilien (55 %) und Hypothekenfirmen (20 %, Ende 2025)." },
+      { "icon": "pct", "titel": "Wie das Geld fließt", "text": "Zinsüberschuss 124,7 Mio. $ (80 % der Erträge 2025), dazu Gebühren und andere Erträge 30,6 Mio. $." }
+    ],
+    "beleg": [0,  3]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Im Heimatkreis Tulare County hält die Bank 21,6 % aller Einlagen und die meisten Filialen (13); in ihren 27 Filialstädten sind es 5,4 %, Platz 5.",
+    "vergleich": [
+      { "name": "Wells Fargo", "text": "Größter Einlagenanteil in den 27 Filialstädten der Bank: 18,9 % (FDIC, 30.06.2025)." },
+      { "name": "Bank of America", "text": "Zweiter Platz mit 16,4 % der Einlagen in diesen Städten (FDIC, 30.06.2025)." },
+      { "name": "JPMorgan Chase", "text": "Dritter Platz mit 16,2 % der Einlagen in diesen Städten (FDIC, 30.06.2025)." }
+    ],
+    "beleg": [0]
+  },
+  "zuletzt": [
+    { "datum": "2026-12-11", "art": "chefwechsel", "text": "Der Chef für das Bankgeschäft (Chief Banking Officer), Michael Olague, geht zum 11. Januar 2027 in den Ruhestand.", "beleg": [4] },
+    { "datum": "2026-10-26", "art": "ergebnis", "text": "Drittes Quartal 2026: Rekordgewinn 15,3 Mio. $ (Vorjahr 9,7 Mio. $), Zinsmarge 3,91 %.", "beleg": [2] }
+  ],
   "belege": [
     { "titel": "Sierra Bancorp: Jahresbericht 2025 (Form 10-K, Kreditbestand, Marktanteile, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1130144/000110465926021479/bsrr-20251231x10k.htm", "abgerufen": "2026-12-06" },
     { "titel": "SEC EDGAR: Jahresberichte von Sierra Bancorp", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=BSRR&type=10-K", "abgerufen": "2026-12-06" },
     { "titel": "Sierra Bancorp: Ergebnisse drittes Quartal 2026 (Pressemitteilung, 26.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1130144/000143774926033465/ex_1016422.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Sierra Bancorp: Quartalsbericht Form 10-Q für das Quartal bis 30.09.2026", "url": "https://www.sec.gov/Archives/edgar/data/1130144/000143774926034062/bsrr20260930_10q.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Sierra Bancorp: Quartalsbericht Form 10-Q für das Quartal bis 30.09.2026", "url": "https://www.sec.gov/Archives/edgar/data/1130144/000143774926034062/bsrr20260930_10q.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Sierra Bancorp: Form 8-K vom 14.12.2026 (Ruhestand des Chief Banking Officer)", "url": "https://www.sec.gov/Archives/edgar/data/1130144/000143774926039758/bsrr20261214_8k.htm", "abgerufen": "2026-12-17" }
   ]
 }

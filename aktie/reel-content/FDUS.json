@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "FDUS",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Eine Börsenfirma, die rund 100 *Mittelständlern* Geld leiht.",
   "satz": "Eine US-Beteiligungsgesellschaft (BDC), die kleineren Mittelstandsfirmen Kredite gibt und sich teils an ihnen beteiligt.",
@@ -43,11 +43,40 @@
     "richtig": 1,
     "text": "Laufende Zinsen brachten 2025 126,4 von 155,9 Mio. $ Erträgen, rund 81 %."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Mittelständler mit 10 bis 150 Mio. $ Umsatz zahlen Zinsen und Gebühren; 99 aktive Beteiligungen."},
+      {"icon": "bank", "titel": "Wofür", "text": "Kredite, meist erstrangig, oft mit Eigenkapital-Anteil; typisch 5 bis 35 Mio. $ je Firma."},
+      {"icon": "wallet", "titel": "Wie das Geld fließt", "text": "Zinsen und Gebühren: 136,9 Mio. $ Erträge in 9 Monaten 2026; Kredite im Schnitt mit 12,6 % Rendite."}
+    ],
+    "beleg": [0, 6]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Kredite an Mittelständler sind austauschbar: Der Bericht nennt größere Wettbewerber mit mehr Mitteln; Erträge hängen an Zins und Kreditqualität.",
+    "vergleich": [
+      {"name": "Fonds, BDCs, Banken", "text": "Laut 10-K konkurrieren Fonds, andere BDCs und Banken; viele sind größer und haben mehr Mittel."}
+    ],
+    "worauf": [
+      {"icon": "chart", "titel": "Zinsniveau", "text": "909,8 Mio. $ der Kredite sind an den Marktzins gekoppelt; die Erträge folgen ihm."},
+      {"icon": "scale", "titel": "Kreditqualität", "text": "Realisierte Verluste von 10,9 Mio. $ im dritten Quartal 2026, vor allem aus einem Problemkredit."},
+      {"icon": "bank", "titel": "Geldquellen", "text": "Ende September 2026: 281,8 Mio. $ SBA-Anleihen; Zugang hängt an der SBA-Lizenz."}
+    ],
+    "begruendung": "Der Bericht nennt größere Wettbewerber mit mehr Mitteln und keinen Produktschutz; Erträge folgen Zins, Kreditqualität und Geldquellen.",
+    "beleg": [0, 6]
+  },
+  "zuletzt": [
+    {"datum": "2026-10-20", "art": "sonstiges", "text": "Fidus tauscht 120 Mio. $ Anleihen (6,625 %, fällig 2029) gegen registrierte Anleihen gleicher Höhe.", "beleg": [5]},
+    {"datum": "2026-11-05", "art": "ergebnis", "text": "Drittes Quartal 2026: Erträge 45,9 Mio. $ nach 37,3 Mio. $ im Vorjahresquartal.", "beleg": [6, 2]}
+  ],
   "belege": [
     { "titel": "Fidus Investment: Jahresbericht 2025 (Form 10-K, Erträge und Portfolio)", "url": "https://www.sec.gov/Archives/edgar/data/1513363/000119312526076572/fdus-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "Fidus Investment: Ergebnis viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1513363/000119312526076554/fdus-ex99_1.htm", "abgerufen": "2026-12-06" },
     { "titel": "Fidus Investment: Ergebnisse drittes Quartal 2026 (Pressemitteilung, 05.11.2026)", "url": "https://finviz.com/news/417675/fidus-investment-corporation-announces-third-quarter-2026-financial-results", "abgerufen": "2026-12-09" },
     { "titel": "SEC: XBRL-Finanzdaten Fidus Investment (u. a. Form 10-Q zum 30.09.2026)", "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001513363.json", "abgerufen": "2026-12-09" },
-    { "titel": "Fidus beats on NII rebound and lifts its payout (Bericht zum 3. Quartal 2026)", "url": "https://finviz.com/news/418469/fidus-beats-on-nii-rebound-and-lifts-its-payout-but-a-flat-portfolio-puts-the-burden-on-q4-deployment", "abgerufen": "2026-12-09" }
+    { "titel": "Fidus beats on NII rebound and lifts its payout (Bericht zum 3. Quartal 2026)", "url": "https://finviz.com/news/418469/fidus-beats-on-nii-rebound-and-lifts-its-payout-but-a-flat-portfolio-puts-the-burden-on-q4-deployment", "abgerufen": "2026-12-09" },
+    {"titel": "Fidus Investment: Form 8-K vom 26.10.2026 (Anleihen-Umtausch, Items 1.01 und 2.03)", "url": "https://www.sec.gov/Archives/edgar/data/1513363/000119312526432003/d132361d8k.htm", "abgerufen": "2026-12-17"},
+    {"titel": "Fidus Investment: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1513363/000119312526449784/fdus-20260930.htm", "abgerufen": "2026-12-17"}
   ]
 }

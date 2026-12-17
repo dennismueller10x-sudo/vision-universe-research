@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "SVM",
-  "stand": "2026-12-10",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Eine kanadische Firma, die ihr Silber in *China* fördert.",
   "satz": "Ein kanadisches Bergbauunternehmen, das in China Silber, Blei, Zink und Gold fördert und in Ecuador eine Kupfer-Gold-Mine baut.",
@@ -51,11 +51,30 @@
     "richtig": 1,
     "text": "Blei machte 13 % des Umsatzes aus, Gold 7 % und Zink 5 % im Geschäftsjahr bis März 2026."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "factory", "titel": "Wer zahlt", "text": "Schmelzen und Metallhändler in China nehmen das Erzkonzentrat ab; es sind wenige Abnehmer."},
+      {"icon": "gem", "titel": "Wofür", "text": "Konzentrate mit Silber, Blei, Zink und Gold aus eigenen Minen in Henan und Guangdong."},
+      {"icon": "chart", "titel": "Wie das Geld fließt", "text": "Preis nach Shanghaier Börsenkurs und Metallgehalt, monatlich verhandelt, ohne feste Menge."}
+    ],
+    "beleg": [5]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["kosten"],
+    "satz": "Hochgradiges Erz und nahe Schmelzen halten die Kosten niedrig: 14,25 $ je Unze Silber (all-in, nach Nebenmetallen) im Geschäftsjahr 2026, der Silberpreis lag bei 46,44 $.",
+    "beleg": [5, 1]
+  },
+  "zuletzt": [
+    {"datum": "2026-11-05", "art": "ergebnis", "text": "2. Quartal 2026/27: Umsatz 72,1 Mio. $, minus 13 %; Silber im Schnitt 61,83 $ je Unze, 82 % mehr.", "beleg": [4]},
+    {"datum": "2026-11-03", "art": "sonstiges", "text": "El Domo (Ecuador): Baubudget 298,2 Mio. $, Produktionsstart für den 1. November 2027 geplant.", "beleg": [3]}
+  ],
   "belege": [
     { "titel": "Silvercorp Metals: Jahresbericht Geschäftsjahr 2026 (Form 40-F)", "url": "https://www.sec.gov/Archives/edgar/data/1340677/000110465926079021/svm-20260331x40f.htm", "abgerufen": "2026-12-06" },
     { "titel": "Silvercorp Metals: Lagebericht Geschäftsjahr bis 31.03.2026 (MD&A, Umsatz nach Metall und Mine)", "url": "https://www.sec.gov/Archives/edgar/data/1340677/000110465926079021/svm-20260331xex99d2.htm", "abgerufen": "2026-12-06" },
     { "titel": "Silvercorp Metals: Konzernabschluss Geschäftsjahr bis 31.03.2026", "url": "https://www.sec.gov/Archives/edgar/data/1340677/000110465926079021/svm-20260331xex99d3.htm", "abgerufen": "2026-12-06" },
     { "titel": "Silvercorp Metals: Projektstand El Domo vom 03.11.2026 (6-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1340677/000127956926001024/ex991.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Silvercorp Metals: Ergebnisse 2. Quartal Geschäftsjahr 2027, bis 30.09.2026 (6-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1340677/000127956926001051/ex991.htm", "abgerufen": "2026-12-10" }
+    { "titel": "Silvercorp Metals: Ergebnisse 2. Quartal Geschäftsjahr 2027, bis 30.09.2026 (6-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1340677/000127956926001051/ex991.htm", "abgerufen": "2026-12-10" },
+    {"titel": "Silvercorp Metals: Annual Information Form bis 31.03.2026 (40-F, Anlage 99.1: Wettbewerb, Kunden)", "url": "https://www.sec.gov/Archives/edgar/data/1340677/000110465926079021/svm-20260331xex99d1.htm", "abgerufen": "2026-12-17"}
   ]
 }

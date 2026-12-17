@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "NB",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Ein Bergwerk in Nebraska, das noch *kein Gramm* verkauft hat.",
   "satz": "NioCorp plant bei Elk Creek in Nebraska eine Mine für Niob, Scandium, Titan und Seltene Erden; gebaut ist sie noch nicht.",
@@ -27,10 +27,35 @@
     "richtig": 1,
     "text": "Niob macht Stahl fester und leichter, etwa für Brücken, Pipelines und Autos."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "factory", "titel": "Wer zahlt", "text": "Künftig Händler und Abnehmer: Traxys und ThyssenKrupp haben je die Hälfte des Niobs vereinbart." },
+      { "icon": "gem", "titel": "Wofür", "text": "Für Ferroniob, Scandium, Titan und Seltene Erden aus Elk Creek, sobald die Mine steht." },
+      { "icon": "coin", "titel": "Wie das Geld fließt", "text": "Preis laut Marktnotierung minus Abschlag. Bisher kein Umsatz: Aktionäre zahlen den Aufbau." }
+    ],
+    "beleg": [4, 0, 1]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "NioCorp fördert noch nichts und hat bisher keinen Umsatz. Ob die Mine gebaut wird, hängt an der Finanzierung der rund 1,85 Mrd. $ Baukosten.",
+    "worauf": [
+      { "icon": "bank", "titel": "Finanzierung", "text": "Der Bau braucht 1.849 Mio. $. Ohne EXIM-Zusage bis Ende 2027 kann Traxys den Vertrag kündigen." },
+      { "icon": "coin", "titel": "Rohstoffpreis", "text": "Ferroniob wird nach einer monatlichen Marktnotierung bezahlt, abzüglich eines Abschlags." },
+      { "icon": "globe", "titel": "China", "text": "Laut Jahresbericht kontrolliert China den Großteil der Scandium- und Seltenerd-Förderung." }
+    ],
+    "beleg": [0, 4, 2]
+  },
+  "zuletzt": [
+    { "datum": "2026-12-01", "art": "chefwechsel", "text": "Christian James wird neuer Betriebsleiter (COO); der bisherige COO Scott Honan wird Technik- und Nachhaltigkeitschef.", "beleg": [5] },
+    { "datum": "2026-10-13", "art": "sonstiges", "text": "Neuer Abnahmevertrag mit Traxys: die Hälfte des Ferroniobs mit Abnahmepflicht, dazu Scandium, Titan und Seltene Erden.", "beleg": [4] }
+  ],
   "belege": [
     { "titel": "NioCorp: Jahresbericht Geschäftsjahr bis 30.06.2026 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1512228/000119312526402806/nb-20260630.htm", "abgerufen": "2026-12-06" },
     { "titel": "NioCorp: Quartalsbericht bis 30.09.2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/1512228/000119312526449936/nb-20260930.htm", "abgerufen": "2026-12-09" },
     { "titel": "The Northern Miner: NioCorp’s Elk Creek niobium project valued at $3.4B", "url": "https://www.northernminer.com/news/niocorps-elk-creek-niobium-project-valued-at-3-4b/1003893909/", "abgerufen": "2026-12-06" },
-    { "titel": "NioCorp: Das Elk-Creek-Projekt", "url": "https://niocorp.com/elk-creek-project/", "abgerufen": "2026-12-06" }
+    { "titel": "NioCorp: Das Elk-Creek-Projekt", "url": "https://niocorp.com/elk-creek-project/", "abgerufen": "2026-12-06" },
+    { "titel": "NioCorp: Abnahmevertrag mit Traxys (Form 8-K, Item 1.01, 13.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1512228/000153949726002703/n2574_x324-8k.htm", "abgerufen": "2026-12-17" },
+    { "titel": "NioCorp: Neuer Chief Operating Officer (Form 8-K, Item 5.02, 01.12.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1512228/000153949726003139/n2574_x332-8k.htm", "abgerufen": "2026-12-17" }
   ]
 }

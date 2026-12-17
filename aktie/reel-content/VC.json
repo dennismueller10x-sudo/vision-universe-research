@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "VC",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Der Tacho in vielen Autos kommt von *Visteon*, nicht vom Autobauer.",
   "satz": "Visteon baut die Elektronik im Cockpit von Autos: digitale Tachos, Bildschirme, Infotainment-Rechner und Batteriesteuerungen für Elektroautos.",
@@ -33,11 +33,37 @@
     "richtig": 0,
     "text": "Visteon berichtet nur eine Sparte: Elektronik. Finanzchef Rouquet ging Ende November 2026, Colleen Myers folgte kommissarisch."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "car", "titel": "Wer zahlt", "text": "Autohersteller: 2025 Ford 26 %, General Motors 12 %, Volkswagen 10 % vom Umsatz." },
+      { "icon": "chip", "titel": "Wofür", "text": "Cockpit-Elektronik wie Displays und Rechner, je für ein bestimmtes Fahrzeugmodell entwickelt." },
+      { "icon": "loop", "titel": "Wie das Geld fließt", "text": "Pro geliefertem Teil, ohne Mindestmenge; Zahlung meist 30 bis 90 Tage nach Lieferung." }
+    ],
+    "beleg": [0]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Die meisten Autohersteller können Verträge ohne Grund beenden und Preise drücken; der Rohertrag lag im Q3 2026 bei 47 Mio. $ (Vorjahr 131 Mio. $).",
+    "worauf": [
+      { "icon": "car", "titel": "Autoproduktion der Kunden", "text": "Visteon liefert nach Abruf, Mindestmengen gibt es nicht. Ford, GM, VW: 48 % vom Umsatz 2025." },
+      { "icon": "scale", "titel": "Preise und Verträge", "text": "Die meisten Hersteller können Verträge ohne Grund beenden und Preise nachverhandeln." },
+      { "icon": "gear", "titel": "Kosten und Garantie", "text": "Im Q3 2026 fiel der Rohertrag auf 47 Mio. $, darin 77 Mio. $ Garantiekosten." }
+    ],
+    "beleg": [0, 5, 3]
+  },
+  "zuletzt": [
+    { "datum": "2026-10-22", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 970 Mio. $, Nettogewinn 5 Mio. $, darin 77 Mio. $ Garantiekosten.", "beleg": [3] },
+    { "datum": "2026-10-23", "art": "chefwechsel", "text": "Colleen Myers wird kommissarische Finanzchefin; der Verwaltungsrat sucht einen festen Nachfolger.", "beleg": [4] },
+    { "datum": "2026-07-23", "art": "sonstiges", "text": "Beschleunigter Aktienrückkauf über 200 Mio. $ mit Bank of America vereinbart.", "beleg": [6] }
+  ],
   "belege": [
     { "titel": "Visteon: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1111335/000111133526000006/vc-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "Visteon: Delivers Record Gross Margin and Adjusted EBITDA in 2025 (Pressemitteilung)", "url": "https://www.visteon.com/investors/investor-news/news-details/2026/Visteon-Delivers-Record-Gross-Margin-and-Adjusted-EBITDA-in-2025/default.aspx", "abgerufen": "2026-12-06" },
     { "titel": "Just Auto: Visteon posts record gross margin and operating profit in 2025", "url": "https://www.just-auto.com/news/visteon-posts-record-gross-margin-and-operating-profit-in-2025/", "abgerufen": "2026-12-06" },
     { "titel": "Visteon: Ergebnisse drittes Quartal 2026 (Pressemitteilung, SEC 8-K Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1111335/000111133526000054/visteonq32026pr.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Visteon: Meldung zum Wechsel des Finanzchefs (SEC 8-K, Item 5.02)", "url": "https://www.sec.gov/Archives/edgar/data/1111335/000111133526000056/vc-20261023.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Visteon: Meldung zum Wechsel des Finanzchefs (SEC 8-K, Item 5.02)", "url": "https://www.sec.gov/Archives/edgar/data/1111335/000111133526000056/vc-20261023.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Visteon: Quartalsbericht bis 30.09.2026 (Form 10-Q, Rohertrag, Garantie)", "url": "https://www.sec.gov/Archives/edgar/data/1111335/000111133526000055/vc-20260930.htm", "abgerufen": "2026-12-17" },
+    { "titel": "Visteon: Aktienrückkauf über 200 Mio. $ (SEC 8-K, Item 1.01, 23.07.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1111335/000111133526000045/vc-20260723.htm", "abgerufen": "2026-12-17" }
   ]
 }

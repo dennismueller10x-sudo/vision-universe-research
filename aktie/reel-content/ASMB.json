@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "ASMB",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Der gesamte Umsatz kommt von *einem* Partner: Gilead.",
   "satz": "Assembly Bio entwickelt Tabletten gegen Herpes- und Hepatitis-Viren; zugelassen ist noch keiner der Wirkstoffe.",
@@ -33,9 +33,32 @@
     "richtig": 0,
     "text": "Gilead lizenzierte das Herpes-Programm (ABI-5366, ABI-1179) und zahlte netto 35 Mio. $ Optionsgebühr."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Bisher zahlt vor allem Partner Gilead: Forschungsgelder und Gebühren für Lizenzen auf Wirkstoffe." },
+      { "icon": "flask", "titel": "Wofür", "text": "Forschung an Tabletten gegen Herpes, Hepatitis D und Leberleiden; kein Mittel ist zugelassen." },
+      { "icon": "dollar", "titel": "Wie das Geld fließt", "text": "Gilead zahlte in neun Monaten 2026 24,5 Mio. $, dem stehen 33,2 Mio. $ Nettoverlust gegenüber." }
+    ],
+    "beleg": [0, 2]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Noch ist kein Mittel zugelassen, Umsatz kommt nur aus der Gilead-Partnerschaft (72,3 Mio. $ 2025). Patente auf Wirkstoffe in Studien schützen noch kein Geschäft.",
+    "worauf": [
+      { "icon": "flask", "titel": "Studienphase", "text": "ABI-6250 (Hepatitis D) ist seit Oktober 2026 in Phase 2; Studie bei Leberleiden soll im 1. Quartal 2027 starten." },
+      { "icon": "users", "titel": "Partner Gilead", "text": "Gilead führt die Herpes-Wirkstoffe, Phase 2 von GS-1179 soll bis Ende 2026 beginnen. Assembly trägt 40 % der US-Kosten." },
+      { "icon": "wallet", "titel": "Geld bis 2029", "text": "314,3 Mio. $ Barmittel (30.9.2026) plus 75 Mio. $ von Gilead reichen laut Firma für den Betrieb bis 2029." }
+    ],
+    "beleg": [0, 2, 3]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-12", "art": "ergebnis", "text": "Drittes Quartal 2026: Phase-2-Studie von ABI-6250 gestartet, 75 Mio. $ Gebühr von Gilead erhalten, Barmittel 314,3 Mio. $.", "beleg": [2] }
+  ],
   "belege": [
     { "titel": "Assembly Biosciences: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1426800/000119312526115992/asmb-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "Assembly Biosciences: Ergebnisse 2025 und aktuelle Meilensteine (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1426800/000119312526115980/asmb-ex99_1.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Assembly Biosciences: Ergebnisse drittes Quartal 2026 (8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1426800/000119312526458314/asmb-ex99_1.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Assembly Biosciences: Ergebnisse drittes Quartal 2026 (8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1426800/000119312526458314/asmb-ex99_1.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Assembly Biosciences: Quartalsbericht Form 10-Q zum 30.09.2026", "url": "https://www.sec.gov/Archives/edgar/data/1426800/000119312526458441/asmb-20260930.htm", "abgerufen": "2026-12-17" }
   ]
 }

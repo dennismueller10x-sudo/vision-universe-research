@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "XTND",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Ein Drohnenhersteller, zu dem auch eine *Baufirma* gehört.",
   "satz": "Hersteller von Drohnen und Robotern für Militär und Sicherheit mit eigenem Steuerprogramm XOS, seit September 2026 mit der Baufirma JFB vereint.",
@@ -33,9 +33,37 @@
     "richtig": 0,
     "text": "XOS steuert STRIKER und SCORPIO von einer Bodenstation aus. Auch Lockheed Martin Skunk Works baut XOS in eigene Systeme ein."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Vor allem die Regierungen der USA und Israels; die Baufirma für Gewerbe- und Wohnungsbauherren."},
+      {"icon": "chip", "titel": "Wofür", "text": "Drohnen und Roboter mit Steuersoftware XOS; dazu Bauprojekte der Tochter JFB."},
+      {"icon": "wallet", "titel": "Wie das Geld fließt", "text": "Meist Projektverträge, Umsatz nach Baufortschritt; Drohnenverkauf bei Lieferung."}
+    ],
+    "beleg": [3, 4]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Der Bericht nennt Rüstungskonzerne mit mehr Mitteln als Wettbewerber und 3 erteilte Patente; neun Monate 2026 brachten 64,0 Mio. $ Verlust.",
+    "worauf": [
+      {"icon": "shield", "titel": "Staatliche Aufträge", "text": "Fast der ganze Umsatz 2025 kam aus den USA und Israel; Exportregeln gelten für Verkäufe."},
+      {"icon": "dollar", "titel": "Geldbedarf", "text": "Neun Monate 2026: Verlust 64,0 Mio. $; Barmittel Ende September 66,7 Mio. $."},
+      {"icon": "factory", "titel": "Aufträge liefern", "text": "Robotik-Aufträge über 100,7 Mio. $ am 16.11.2026 müssen erst geliefert werden."}
+    ],
+    "beleg": [3, 4, 2]
+  },
+  "zuletzt": [
+    {"datum": "2026-09-03", "art": "uebernahme", "text": "Xtend und JFB Construction schließen sich unter Xtend AI Robotics zusammen; Xtend-Aktionäre halten 87,4 % der Stimmen.", "beleg": [5]},
+    {"datum": "2026-10-22", "art": "chefwechsel", "text": "Operativchef Amir Ofri scheidet zum 31.10.2026 aus dem Amt.", "beleg": [6]},
+    {"datum": "2026-11-16", "art": "ergebnis", "text": "Umsatz im dritten Quartal 2026: 14,9 Mio. $ bei 44,6 Mio. $ Verlust; Robotik-Auftragsbestand 100,7 Mio. $.", "beleg": [2]}
+  ],
   "belege": [
     { "titel": "XTEND: Ergebnisse drittes Quartal 2026 (Pressemitteilung)", "url": "https://finviz.com/news/422960/xtend-reports-third-quarter-2026-results", "abgerufen": "2026-12-07" },
     { "titel": "XTEND Reports Third Quarter 2026 Results (Business Wire über Morningstar)", "url": "https://www.morningstar.com/news/business-wire/20261116287347/xtend-reports-third-quarter-2026-results", "abgerufen": "2026-12-07" },
-    { "titel": "XTEND: Pressemitteilung drittes Quartal 2026 (Anlage 99.1 zum 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/2111860/000119312526462059/d465900dex991.htm", "abgerufen": "2026-12-09" }
+    { "titel": "XTEND: Pressemitteilung drittes Quartal 2026 (Anlage 99.1 zum 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/2111860/000119312526462059/d465900dex991.htm", "abgerufen": "2026-12-09" },
+    {"titel": "Xtend AI Robotics: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/2111860/000119312526461978/xtnd-20260930.htm", "abgerufen": "2026-12-17"},
+    {"titel": "Xtend AI Robotics: Fusionsunterlagen Form S-4/A, Abschnitt Geschäft von Xtend (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/2111860/000119312526330400/d121457ds4a.htm", "abgerufen": "2026-12-17"},
+    {"titel": "Xtend AI Robotics: Form 8-K12B vom 03.09.2026 (Abschluss der Fusion, Item 2.01)", "url": "https://www.sec.gov/Archives/edgar/data/2111860/000119312526381857/d230933d8k12b.htm", "abgerufen": "2026-12-17"},
+    {"titel": "Xtend AI Robotics: Form 8-K vom 26.10.2026 (Abgang Operativchef, Item 5.02)", "url": "https://www.sec.gov/Archives/edgar/data/2111860/000119312526431933/d184978d8k.htm", "abgerufen": "2026-12-17"}
   ]
 }

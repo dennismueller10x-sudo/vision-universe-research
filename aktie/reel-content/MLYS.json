@@ -1,15 +1,24 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "MLYS",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Ein Wirkstoff, der ein einziges *Hormon* gegen Bluthochdruck bremsen soll.",
   "satz": "Ein Biotech-Unternehmen, das mit Lorundrostat eine Tablette gegen schwer einstellbaren Bluthochdruck entwickelt und noch nichts verkauft.",
   "karte": "Neue Tablette gegen Bluthochdruck",
   "bausteine": [
-    { "icon": "heart", "name": "Bluthochdruck" },
-    { "icon": "flask", "name": "Wirkstoff" },
-    { "icon": "key", "name": "Zulassung" }
+    {
+      "icon": "heart",
+      "name": "Bluthochdruck"
+    },
+    {
+      "icon": "flask",
+      "name": "Wirkstoff"
+    },
+    {
+      "icon": "key",
+      "name": "Zulassung"
+    }
   ],
   "schaetzfrage": {
     "frage": "Bei wie viel Prozent der Bluthochdruck-Kranken treibt gestörtes Aldosteron den Druck?",
@@ -18,28 +27,153 @@
     "text": "Laut Mineralys ist bei etwa 30 % der Betroffenen ein gestörter Aldosteron-Haushalt die Ursache."
   },
   "staerken": [
-    { "icon": "health", "titel": "Mehrere Studien positiv", "kurz": "Zulassungsantrag auf fünf Studien.", "text": "Der Antrag bei der US-Behörde FDA stützt sich auf fünf positive Studien. Ergebnisse erschienen in JAMA und im New England Journal of Medicine." },
-    { "icon": "users", "titel": "Großer Bedarf", "kurz": "Viele erreichen ihr Ziel nicht.", "text": "Laut Unternehmen erreicht weniger als die Hälfte der Bluthochdruck-Kranken mit heutigen Mitteln ihren Zielwert." },
-    { "icon": "wallet", "titel": "Viel Geld in der Kasse", "kurz": "624,7 Mio. $ Ende September 2026.", "text": "Ende September 2026 hatte Mineralys 624,7 Mio. $ an flüssigen Mitteln und Anlagen und baut Vertrieb und Medizin-Team für den Marktstart aus." }
+    {
+      "icon": "health",
+      "titel": "Mehrere Studien positiv",
+      "kurz": "Zulassungsantrag auf fünf Studien.",
+      "text": "Der Antrag bei der US-Behörde FDA stützt sich auf fünf positive Studien. Ergebnisse erschienen in JAMA und im New England Journal of Medicine."
+    },
+    {
+      "icon": "users",
+      "titel": "Großer Bedarf",
+      "kurz": "Viele erreichen ihr Ziel nicht.",
+      "text": "Laut Unternehmen erreicht weniger als die Hälfte der Bluthochdruck-Kranken mit heutigen Mitteln ihren Zielwert."
+    },
+    {
+      "icon": "wallet",
+      "titel": "Viel Geld in der Kasse",
+      "kurz": "624,7 Mio. $ Ende September 2026.",
+      "text": "Ende September 2026 hatte Mineralys 624,7 Mio. $ an flüssigen Mitteln und Anlagen und baut Vertrieb und Medizin-Team für den Marktstart aus."
+    }
   ],
   "risiken": [
-    { "icon": "cal", "titel": "Offene Zulassung", "kurz": "FDA-Termin am 22.12.2026.", "text": "Die FDA will bis zum 22. Dezember 2026 über Lorundrostat entscheiden. Bis dahin hat die Firma kein zugelassenes Produkt." },
-    { "icon": "flask", "titel": "Rückschlag Schlafapnoe", "kurz": "Studie verfehlte ihr Hauptziel.", "text": "In der Studie Explore-OSA zur Schlafapnoe zeigte Lorundrostat beim Hauptziel keinen bedeutsamen Unterschied zu einem Scheinmedikament." },
-    { "icon": "down", "titel": "Hohe Verluste", "kurz": "57,3 Mio. $ Minus im 3. Quartal 2026.", "text": "Ohne Umsatz schrieb Mineralys im Quartal bis 30. September 2026 einen Verlust von 57,3 Mio. $. Ein Marktstart kostet zusätzlich Geld für Vertrieb." }
+    {
+      "icon": "cal",
+      "titel": "Offene Zulassung",
+      "kurz": "FDA-Termin am 22.12.2026.",
+      "text": "Die FDA will bis zum 22. Dezember 2026 über Lorundrostat entscheiden. Bis dahin hat die Firma kein zugelassenes Produkt."
+    },
+    {
+      "icon": "flask",
+      "titel": "Rückschlag Schlafapnoe",
+      "kurz": "Studie verfehlte ihr Hauptziel.",
+      "text": "In der Studie Explore-OSA zur Schlafapnoe zeigte Lorundrostat beim Hauptziel keinen bedeutsamen Unterschied zu einem Scheinmedikament."
+    },
+    {
+      "icon": "down",
+      "titel": "Hohe Verluste",
+      "kurz": "57,3 Mio. $ Minus im 3. Quartal 2026.",
+      "text": "Ohne Umsatz schrieb Mineralys im Quartal bis 30. September 2026 einen Verlust von 57,3 Mio. $. Ein Marktstart kostet zusätzlich Geld für Vertrieb."
+    }
   ],
   "quiz": {
     "frage": "Was hemmt Lorundrostat im Körper?",
-    "optionen": ["Die Bildung von Aldosteron", "Die Bildung von Insulin", "Die Bildung von Cortisol"],
+    "optionen": [
+      "Die Bildung von Aldosteron",
+      "Die Bildung von Insulin",
+      "Die Bildung von Cortisol"
+    ],
     "richtig": 0,
     "text": "Lorundrostat hemmt das Enzym, das Aldosteron bildet, und senkte das Hormon in Studien um 40 bis 70 %."
   },
   "belege": [
-    { "titel": "Mineralys Therapeutics: Ergebnisse viertes Quartal 2025 und Unternehmens-Update (Pressemitteilung)", "url": "https://ir.mineralystx.com/news-events/press-releases/detail/94/mineralys-therapeutics-reports-fourth-quarter-2025", "abgerufen": "2026-12-06" },
-    { "titel": "Mineralys (MLYS) Q4 2025 Earnings Call Transcript (The Motley Fool)", "url": "https://www.fool.com/earnings/call-transcripts/2026/03/12/mineralys-mlys-q4-2025-earnings-call-transcript", "abgerufen": "2026-12-06" },
+    {
+      "titel": "Mineralys Therapeutics: Ergebnisse viertes Quartal 2025 und Unternehmens-Update (Pressemitteilung)",
+      "url": "https://ir.mineralystx.com/news-events/press-releases/detail/94/mineralys-therapeutics-reports-fourth-quarter-2025",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Mineralys (MLYS) Q4 2025 Earnings Call Transcript (The Motley Fool)",
+      "url": "https://www.fool.com/earnings/call-transcripts/2026/03/12/mineralys-mlys-q4-2025-earnings-call-transcript",
+      "abgerufen": "2026-12-06"
+    },
     {
       "titel": "Mineralys Therapeutics: Ergebnisse drittes Quartal 2026 (8-K Anlage 99.1, SEC)",
       "url": "https://www.sec.gov/Archives/edgar/data/1933414/000193341426000142/mlys2026q38kex991.htm",
       "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Mineralys Therapeutics: Quartalsbericht bis 30.09.2026 (Form 10-Q)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1933414/000193341426000144/mlys-20260930.htm",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "titel": "Mineralys Therapeutics: Aufhebung des Lizenzvertrags mit Tanabe (Form 8-K Items 1.01, 1.02, 27.10.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1933414/000193341426000136/mlys-20261027.htm",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "titel": "Mineralys Therapeutics: Jahresbericht 2025 (Form 10-K, Item 1 Business, Competition, Patente)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1933414/000193341426000056/mlys-20251231.htm",
+      "abgerufen": "2026-12-17"
+    }
+  ],
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "users",
+        "titel": "Wer zahlt",
+        "text": "Noch keine Kunden. Geldgeber haben seit der Gründung rund 1,4 Mrd. $ eingebracht."
+      },
+      {
+        "icon": "flask",
+        "titel": "Wofür",
+        "text": "Lorundrostat, eine Tablette gegen Bluthochdruck; Zulassungsantrag bei der FDA seit Dezember 2025."
+      },
+      {
+        "icon": "wallet",
+        "titel": "Wie das Geld fließt",
+        "text": "Bisher nur Ausgaben: 115,1 Mio. $ im laufenden Geschäft in 9 Monaten. Einnahmen erst nach Zulassung."
+      }
+    ],
+    "beleg": [
+      3,
+      5
+    ]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Ohne zugelassenes Produkt gibt es noch keine Kunden, die bleiben könnten: Umsatz null, in 9 Monaten 2026 ein Verlust von 337,7 Mio. $.",
+    "worauf": [
+      {
+        "icon": "cal",
+        "titel": "FDA-Entscheidung",
+        "text": "Zieltermin der FDA für die Entscheidung über Lorundrostat ist der 22. Dezember 2026."
+      },
+      {
+        "icon": "wallet",
+        "titel": "Geld",
+        "text": "624,7 Mio. $ an Barmitteln und Anlagen Ende September 2026; Ausgaben weiter ohne Umsatz."
+      },
+      {
+        "icon": "coin",
+        "titel": "Zahlungen an Tanabe",
+        "text": "Bis zu 255 Mio. $ Meilensteine ab dem ersten Absatz und bei Absatzzielen (10-Q)."
+      }
+    ],
+    "beleg": [
+      3,
+      4,
+      5
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-10-27",
+      "art": "sonstiges",
+      "text": "Mineralys und Tanabe hoben den Lizenzvertrag auf; die Rechte an Lorundrostat gehen an Mineralys. Meilensteinzahlungen bleiben bestehen.",
+      "beleg": [
+        4
+      ]
+    },
+    {
+      "datum": "2026-11-04",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: kein Umsatz; Nettoverlust 57,3 Mio. $ nach 36,9 Mio. $ im Vorjahresquartal.",
+      "beleg": [
+        2
+      ]
     }
   ]
 }

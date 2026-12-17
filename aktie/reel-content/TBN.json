@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "TBN",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Holt Erdgas aus dem *Outback* von Nordaustralien.",
   "satz": "Tamboran erschließt Erdgas im Beetaloo-Becken im Northern Territory Australiens und verkauft seit September 2026 erstes Gas.",
@@ -27,10 +27,35 @@
     "richtig": 0,
     "text": "Die Regierung des Northern Territory nimmt 40 TJ pro Tag ab, zunächst bis Ende 2034."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "building", "titel": "Wer zahlt", "text": "Die Regierung des Northern Territory nimmt das Gas aus dem Pilotprojekt ab: 40 TJ pro Tag."},
+      {"icon": "drop", "titel": "Wofür", "text": "Erdgas aus Bohrungen im Beetaloo-Becken, über eine 23 Meilen lange Leitung ins Amadeus-Netz."},
+      {"icon": "wallet", "titel": "Wie das Geld fließt", "text": "Take-or-pay-Vertrag zu festem, an die Inflation gekoppeltem Preis; Gasverkauf seit September 2026."}
+    ],
+    "beleg": [0, 3]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Erst seit September 2026 fließt Gas, bisher an die Regierung des Northern Territory; laut Bericht noch kein wesentlicher Umsatz und Zweifel an der Fortführung.",
+    "worauf": [
+      {"icon": "drop", "titel": "Anlauf der Förderung", "text": "Das Gas soll auf 40 TJ pro Tag steigen; das hängt an Bohrungen, Bohrloch-Leistung und der Anlage."},
+      {"icon": "wallet", "titel": "Geld und Fortführung", "text": "Laut 10-Q erhebliche Zweifel an der Fortführung; 72,5 Mio. $ Kredit für die Anlage gezogen."},
+      {"icon": "building", "titel": "Ein Kunde, ein Preis", "text": "Die 40 TJ pro Tag gehen zu festem, inflationsgekoppeltem Preis an die Regierung des Territory."}
+    ],
+    "beleg": [0, 3]
+  },
+  "zuletzt": [
+    {"datum": "2026-10-19", "art": "chefwechsel", "text": "Chef Todd Abbott wird zusätzlich Managing Director und Mitglied des Verwaltungsrats.", "beleg": [4]},
+    {"datum": "2026-11-12", "art": "ergebnis", "text": "Quartal bis 30.09.2026: erste Gasverkäufe im September, Konzernverlust 12,5 Mio. $.", "beleg": [5]}
+  ],
   "belege": [
     { "titel": "Tamboran Resources: Jahresbericht Form 10-K zum 30.06.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1997652/000162828026063492/trc-20260630.htm", "abgerufen": "2026-12-06" },
     { "titel": "Tamboran Successfully Completes Largest Beetaloo Basin Stimulation Program (Business Wire)", "url": "https://www.morningstar.com/news/business-wire/20260720409317/tamboran-successfully-completes-largest-beetaloo-basin-stimulation-program", "abgerufen": "2026-12-06" },
     { "titel": "Tamboran Resources achieves first gas sales and robust cash position (Motley Fool Australia)", "url": "https://www.fool.com.au/2026/08/31/tamboran-resources-achieves-first-gas-sales-and-robust-cash-position/", "abgerufen": "2026-12-06" }
     ,{"titel":"Tamboran Resources: Quartalsbericht zum 30.09.2026 (Form 10-Q)","url":"https://www.sec.gov/Archives/edgar/data/1997652/000162828026073504/trc-20260930.htm","abgerufen":"2026-12-09"},
-    {"titel":"Tamboran Resources: Form 8-K zu Todd Abbott (Item 5.02)","url":"https://www.sec.gov/Archives/edgar/data/1997652/000162828026066193/trc-20261019.htm","abgerufen":"2026-12-09"}]
+    {"titel":"Tamboran Resources: Form 8-K zu Todd Abbott (Item 5.02)","url":"https://www.sec.gov/Archives/edgar/data/1997652/000162828026066193/trc-20261019.htm","abgerufen":"2026-12-09"},
+    {"titel": "Tamboran Resources: Form 8-K zu den Ergebnissen bis 30.09.2026 (Item 2.02)", "url": "https://www.sec.gov/Archives/edgar/data/1997652/000162828026073500/trc-20261112.htm", "abgerufen": "2026-12-17"}
+  ]
 }

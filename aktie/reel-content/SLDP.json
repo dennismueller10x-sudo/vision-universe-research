@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "SLDP",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Baut keine Batterien, sondern das *Pulver*, das sie fest statt flüssig macht.",
   "satz": "Solid Power aus Colorado entwickelt ein festes Elektrolyt-Material für Feststoffbatterien und arbeitet dafür mit BMW, Samsung SDI und SK On.",
@@ -18,7 +18,7 @@
     "text": "15,8 von 21,7 Mio. $. Den Rest brachten Staatsaufträge und Fördergeld, vor allem vom US-Energieministerium."
   },
   "staerken": [
-    { "icon": "users", "titel": "Große Partner", "kurz": "BMW, Samsung SDI und SK On.", "text": "BMW arbeitet seit 2016 mit Solid Power. 2025 stellte BMW einen i7-Testwagen mit Zellen auf Basis dieser Technik vor." },
+    { "icon": "users", "titel": "Große Partner", "kurz": "BMW, Samsung SDI und SK On.", "text": "BMW arbeitet seit 2016 mit Solid Power. 2025 stellte BMW einen i7-Testwagen mit Zellen auf Basis dieser Technik vor. Die gemeinsame Testphase mit Samsung SDI und BMW lief am 30.09.2026 aus." },
     { "icon": "wallet", "titel": "Viel Geld in der Kasse", "kurz": "235,3 Mio. $ Ende Sept. 2026.", "text": "Ende September 2026 hatte Solid Power 235,3 Mio. $ an Bargeld und Wertpapieren." },
     { "icon": "bank", "titel": "Staatliche Förderung", "kurz": "Bis zu 50 Mio. $ vom Energieministerium.", "text": "Das US-Energieministerium fördert eine Pilotanlage für die laufende Herstellung des Elektrolyts mit bis zu 50 Mio. $." }
   ],
@@ -33,9 +33,33 @@
     "richtig": 1,
     "text": "Ein Elektrolyt auf Sulfid-Basis. Es ersetzt die Flüssigkeit in herkömmlichen Lithium-Ionen-Zellen."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Batteriehersteller und Autobauer wie SK On, Samsung SDI und BMW, dazu US-Behörden." },
+      { "icon": "flask", "titel": "Wofür", "text": "Für Entwicklungsarbeit, Lizenzen und Lieferungen von festem Elektrolyt zum Testen." },
+      { "icon": "cal", "titel": "Wie das Geld fließt", "text": "Nach Projektfortschritt und Meilensteinen, bei Lieferungen mit Übergabe des Materials." }
+    ],
+    "beleg": [0, 2]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Solid Power liefert Elektrolyt bisher zum Testen, nicht in Serie: Einnahmen und Förderung sanken von 18,1 Mio. $ (9 Monate 2025) auf 4,0 Mio. $ (9 Monate 2026).",
+    "worauf": [
+      { "icon": "car", "titel": "Serie bei Partnern", "text": "Ob Autobauer Feststoffbatterien in Serie bauen, hängt von Tests der Partner ab." },
+      { "icon": "flask", "titel": "Eigene Fertigung", "text": "Die Pilotanlage soll die laufende Herstellung des Elektrolyts zeigen; Förderung bis 50 Mio. $." },
+      { "icon": "wallet", "titel": "Kasse", "text": "235,3 Mio. $ Ende Sept. 2026; der Bericht sieht den Bedarf für mindestens 12 Monate gedeckt." }
+    ],
+    "beleg": [0, 2]
+  },
+  "zuletzt": [
+    { "datum": "2026-12-11", "art": "chefwechsel", "text": "Solid Power besetzt drei Führungsposten neu, darunter einen Chief Product Officer, auf dem Weg zum Lieferanten von Elektrolyt.", "beleg": [3] },
+    { "datum": "2026-11-03", "art": "ergebnis", "text": "Drittes Quartal 2026: Einnahmen und Förderung 1,2 Mio. $ (Vorjahr 4,6 Mio. $), Verlust 24,4 Mio. $.", "beleg": [2] }
+  ],
   "belege": [
     { "titel": "Solid Power: Jahresbericht 2025 (Form 10-K, Einnahmen, Partner, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1844862/000110465926019435/sldp-20251231x10k.htm", "abgerufen": "2026-12-06" },
     { "titel": "Solid Power: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Form 8-K, 24.02.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1844862/000110465926019117/tm266994d1_8k.htm", "abgerufen": "2026-12-06" },
-    {"titel":"Solid Power: Quartalsbericht Q3 2026 (Form 10-Q, Liquidität und Verlust)","url":"https://www.sec.gov/Archives/edgar/data/1844862/000110465926122310/sldp-20260930x10q.htm","abgerufen":"2026-12-09"}
+    {"titel":"Solid Power: Quartalsbericht Q3 2026 (Form 10-Q, Liquidität und Verlust)","url":"https://www.sec.gov/Archives/edgar/data/1844862/000110465926122310/sldp-20260930x10q.htm","abgerufen":"2026-12-09"},
+    {"titel": "Solid Power: Form 8-K vom 11.12.2026 (Item 5.02, drei Führungspositionen)", "url": "https://www.sec.gov/Archives/edgar/data/1844862/000110465926136584/tm2631761d1_8k.htm", "abgerufen": "2026-12-17"}
   ]
 }

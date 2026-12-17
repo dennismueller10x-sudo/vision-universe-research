@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "WAFD",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Seit dem Börsengang 1982 schreibt diese Bank *jedes* Jahr Gewinn.",
   "satz": "WaFd ist eine Regionalbank aus Seattle mit 210 Filialen in neun westlichen US-Staaten, die vor allem Immobilien- und Firmenkredite vergibt.",
@@ -42,10 +42,36 @@
     "richtig": 1,
     "text": "Nach dem Zusammenschluss soll die Holding EverBank Financial Corp heißen, die Bank EverBank."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Kreditnehmer (Privatleute, Firmen, Immobilienbesitzer) und Einleger mit 21,3 Mrd. $ Kundengeldern."},
+      {"icon": "bank", "titel": "Wofür", "text": "Immobilien- und Firmenkredite sowie Konten; die Kundengelder finanzieren die Kredite."},
+      {"icon": "loop", "titel": "Wie das Geld fließt", "text": "Zinsen auf Kredite minus Zinsen auf Einlagen: Zinsüberschuss 712,4 Mio. $ im Geschäftsjahr 2026."}
+    ],
+    "beleg": [0]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "begruendung": "Kredite und Konten sind austauschbar; der Nettogewinn 2026 lag bei 255,9 Mio. $ auf 1.418,2 Mio. $ Gesamterträge (18 %), die Zinsspanne bei 2,79 %.",
+    "satz": "Kredite und Konten bieten viele Banken, Kreditgenossenschaften und Fintechs an; nur 12,5 % der Einlagen sind zinslose Girokonten, die Zinsspanne lag 2026 bei 2,79 %.",
+    "worauf": [
+      {"icon": "pct", "titel": "Zinsspanne", "text": "Zinsspanne 2,79 % im Geschäftsjahr 2026 nach 2,58 % im Vorjahr; Zinssätze bestimmen das Ergebnis."},
+      {"icon": "home", "titel": "Immobilienkredite", "text": "Das Kreditbuch von 19,0 Mrd. $ (Ende Sept. 2026) besteht vor allem aus Immobilien- und Firmenkrediten."},
+      {"icon": "users", "titel": "Fusion mit EverBank", "text": "Am 6.09.2026 vereinbart; die Firma soll danach EverBank heißen."}
+    ],
+    "beleg": [0, 4]
+  },
+  "zuletzt": [
+    {"datum": "2026-09-06", "art": "uebernahme", "text": "Fusionsvertrag mit EverBank unterzeichnet: Deren Aktionäre sollen rund 59 %, die von WaFd rund 41 % halten.", "beleg": [4]},
+    {"datum": "2026-10-15", "art": "ergebnis", "text": "Geschäftsjahr bis 30.09.2026: Nettogewinn 255,9 Mio. $ nach 226,1 Mio. $ im Vorjahr.", "beleg": [5, 0]}
+  ],
   "belege": [
     { "titel": "WaFd, Inc.: Form 10-K Geschäftsjahr 2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/936528/000093652826000079/wfsl-20260930.htm", "abgerufen": "2026-12-06" },
     { "titel": "WaFd, Inc.: Form 10-K 2026, Gewinn- und Verlustrechnung (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/936528/000093652826000079/R5.htm", "abgerufen": "2026-12-06" },
     { "titel": "WaFd, Inc.: Form 10-K 2026, Kreditbestand (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/936528/000093652826000079/R62.htm", "abgerufen": "2026-12-06" },
-    { "titel": "WaFd, Inc.: Form 8-K zur Fusion mit EverBank, Aktionärsversammlung (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/936528/000114036126047052/wafd-20261204.htm", "abgerufen": "2026-12-09" }
+    { "titel": "WaFd, Inc.: Form 8-K zur Fusion mit EverBank, Aktionärsversammlung (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/936528/000114036126047052/wafd-20261204.htm", "abgerufen": "2026-12-09" },
+    {"titel": "WaFd: Form 8-K zum Fusionsvertrag mit EverBank (Item 1.01, eingereicht 08.09.2026)", "url": "https://www.sec.gov/Archives/edgar/data/936528/000114036126035826/ef20081702_8k.htm", "abgerufen": "2026-12-17"},
+    {"titel": "WaFd: Form 8-K zu den Ergebnissen des Geschäftsjahrs 2026 (Item 2.02, 16.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/936528/000093652826000069/wfsl-20261015.htm", "abgerufen": "2026-12-17"}
   ]
 }

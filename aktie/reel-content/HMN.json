@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "HMN",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Eine Versicherung, die fast nur für *Lehrer* da ist.",
   "satz": "Ein US-Versicherer, 1945 von Lehrern gegründet, der Lehrkräften Auto- und Hausversicherungen, Lebensversicherungen und Altersvorsorge anbietet.",
@@ -26,7 +26,7 @@
     "text": "Diese Sparte lieferte 2025 rund 25 % des positiven Kerngewinns, obwohl sie nur 15 % der Prämien und Einlagen ausmacht."
   },
   "staerken": [
-    { "icon": "users", "titel": "Klare Zielgruppe", "kurz": "Lehrkräfte als treue Kunden.", "text": "Horace Mann konzentriert sich auf Lehrkräfte und ist nach eigenen Angaben in fast der Hälfte aller US-Schulstandorte präsent." },
+    { "icon": "users", "titel": "Klare Zielgruppe", "kurz": "Lehrkräfte als treue Kunden.", "text": "Horace Mann konzentriert sich auf Lehrkräfte und ist nach eigenen Angaben in mehr als der Hälfte der US-Schulbezirke geschäftlich verbunden." },
     { "icon": "scale", "titel": "Drei Standbeine", "kurz": "Gewinn aus mehreren Sparten.", "text": "2025 kam der Kerngewinn zu 49 % aus Auto und Haus, zu 26 % aus Leben und Vorsorge und zu 25 % aus Zusatzversicherungen. Im dritten Quartal 2026 erreichte er 85,1 Mio. $." },
     { "icon": "loop", "titel": "Hohe Kundentreue", "kurz": "84 % bleiben bei der Autoversicherung.", "text": "Ende 2025 verlängerten rund 84 % der Kunden ihre Autoversicherung und rund 88 % ihre Hausversicherung." }
   ],
@@ -41,11 +41,38 @@
     "richtig": 0,
     "text": "Lehrer gründeten das Unternehmen 1945, um Lehrkräften Autoversicherungen anzubieten."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Beschäftigte öffentlicher Schulen (K-12) und ihre Familien, auch über Schulbezirke als Arbeitgeber." },
+      { "icon": "shield", "titel": "Wofür", "text": "Auto- und Hausversicherung, Lebensversicherung, Altersvorsorge (403b) und Zusatzversicherungen." },
+      { "icon": "loop", "titel": "Wie das Geld fließt", "text": "Laufende Prämien und Einzahlungen in Rentenverträge, teils per Gehaltsabzug." }
+    ],
+    "beleg": [5, 6]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Horace Mann erreicht Lehrkräfte über ihre Schulen, mit mehr als der Hälfte der US-Schulbezirke bestehen Beziehungen; 2025 blieben 83,7 % der Autokunden.",
+    "vergleich": [
+      { "name": "State Farm", "text": "Im Jahresbericht als nationaler Wettbewerber bei Auto und Haus genannt." },
+      { "name": "TIAA", "text": "Im Jahresbericht als Wettbewerber bei der Altersvorsorge von Lehrkräften genannt." }
+    ],
+    "beleg": [5]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-03", "art": "ergebnis", "text": "Drittes Quartal 2026: Kerngewinn 85,1 Mio. $, Nettogewinn 58,5 Mio. $.", "beleg": [6] },
+    { "datum": "2026-10-01", "art": "uebernahme", "text": "Kauf von Employee Services LLC (ESI) für rund 115 Mio. $ in bar abgeschlossen.", "beleg": [7] },
+    { "datum": "2026-07-21", "art": "uebernahme", "text": "Vertrag über den Kauf von Reserve National Insurance (rund 125 Mio. $); Abschluss laut 10-Q im ersten Quartal 2027 erwartet.", "beleg": [8, 6] }
+  ],
   "belege": [
     { "titel": "Horace Mann: Ergebnisse drittes Quartal 2026 (Pressemitteilung, Business Wire, 03.11.2026)", "url": "https://www.financialcontent.com/article/bizwire-2026-11-3-horace-mann-reports-third-quarter-2026-results", "abgerufen": "2026-12-09" },
     { "titel": "Horace Mann Educators: Quartalsbericht bis 30.09.2026 (Form 10-Q, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/850141/000085014126000041/", "abgerufen": "2026-12-09" },
     { "titel": "Horace Mann: Präsentation zum vierten Quartal 2025 (Spartenanteile, Kundentreue)", "url": "https://s25.q4cdn.com/396928235/files/doc_financials/2025/q4/Q4-2025-Earnings-Presentation.pdf", "abgerufen": "2026-12-06" },
     { "titel": "Horace Mann: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Form 8-K, Anlage 99.2)", "url": "https://www.boardroomalpha.com/sec/hmn-8-k-2026-02-03-0000850141-26-000003/q42025ex992-earningsreleas.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Horace Mann: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Business Wire)", "url": "https://www.businesswire.com/news/home/20260203434254/en/Horace-Mann-reports-fourth-quarter-and-full-year-2025-results", "abgerufen": "2026-12-06" }
+    { "titel": "Horace Mann: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Business Wire)", "url": "https://www.businesswire.com/news/home/20260203434254/en/Horace-Mann-reports-fourth-quarter-and-full-year-2025-results", "abgerufen": "2026-12-06" },
+    { "titel": "Horace Mann: Jahresbericht 2025 (Form 10-K, Item 1 Business, Wettbewerb, Kundentreue)", "url": "https://www.sec.gov/Archives/edgar/data/850141/000085014126000007/hmn-20251231.htm", "abgerufen": "2026-12-17" },
+    { "titel": "Horace Mann: Quartalsbericht bis 30.09.2026 (Form 10-Q, Dokument, Segmente, Zukäufe)", "url": "https://www.sec.gov/Archives/edgar/data/850141/000085014126000041/hmn-20260930.htm", "abgerufen": "2026-12-17" },
+    { "titel": "Horace Mann: Kauf von Employee Services LLC abgeschlossen (Form 8-K, 01.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/850141/000085014126000036/hmn-20261001.htm", "abgerufen": "2026-12-17" },
+    { "titel": "Horace Mann: Vertrag über Reserve National Insurance (Form 8-K, 21.07.2026)", "url": "https://www.sec.gov/Archives/edgar/data/850141/000085014126000028/hmn-20260721.htm", "abgerufen": "2026-12-17" }
   ]
 }

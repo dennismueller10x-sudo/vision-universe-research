@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "TITN",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-10-31",
   "hook": "Ein US-Traktorhändler mit zehn Filialen in der *Ukraine*.",
   "satz": "Titan Machinery verkauft, repariert und vermietet Land- und Baumaschinen, vor allem der Marken von CNH, in 144 Filialen in den USA, Europa und Australien.",
@@ -52,9 +52,49 @@
     "richtig": 1,
     "text": "Europa kam auf 15,2 Mio. $ Gewinn vor Steuern. Die anderen drei Sparten schrieben Verluste."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "leaf", "titel": "Wer zahlt", "text": "Landwirte und Baufirmen in den USA, Europa und Australien." },
+      { "icon": "truck", "titel": "Wofür", "text": "Neue und gebrauchte Maschinen, vor allem von CNH, dazu Teile, Reparatur und Miete." },
+      { "icon": "dollar", "titel": "Wie das Geld fließt", "text": "Maschinen und Teile bei Lieferung; Miete über die Mietdauer. Maschinen sind 73 % des Umsatzes." }
+    ],
+    "beleg": [1, 0]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Laut Jahresbericht zählen Preis, Service und Nähe der Filiale; auch Händler von Deere, Caterpillar oder Kubota konkurrieren. Maschinen bringen nur 7,3 % Bruttomarge.",
+    "vergleich": [
+      { "name": "RDO Equipment", "text": "Im Bericht als Wettbewerber im regionalen Maßstab genannt." },
+      { "name": "Butler Machinery", "text": "Im Bericht als Wettbewerber im regionalen Maßstab genannt." },
+      { "name": "Ziegler", "text": "Im Bericht als Wettbewerber im regionalen Maßstab genannt." }
+    ],
+    "worauf": [
+      { "icon": "leaf", "titel": "Einkommen der Landwirte", "text": "Im 3. Quartal bis 31.10.2026 sank der Umsatz um 15,3 % auf 545,7 Mio. $, vor allem bei Maschinen." },
+      { "icon": "factory", "titel": "Ein Hersteller", "text": "CNH lieferte im Geschäftsjahr 2026 rund 74 % der neuen Maschinen für die Landwirtschaft in den USA." },
+      { "icon": "gear", "titel": "Teile und Service", "text": "Service erreichte 61,5 % Bruttomarge, Teile 30,9 %, Maschinen 7,3 %. Die Mischung bestimmt den Gewinn." }
+    ],
+    "beleg": [1, 0]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-11-24",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026/27: Umsatz minus 15,3 % auf 545,7 Mio. $, Bruttomarge 19,7 % (Vorjahr 17,2 %), Gewinn 1,2 Mio. $.",
+      "beleg": [3]
+    },
+    {
+      "datum": "2026-08-27",
+      "art": "ergebnis",
+      "text": "Zweites Quartal 2026/27: Umsatz 496,4 Mio. $ nach 546,4 Mio. $ im Vorjahr, Nettoverlust 9,2 Mio. $.",
+      "beleg": [4]
+    }
+  ],
   "belege": [
     { "titel": "Titan Machinery: Quartalsbericht Form 10-Q für das Quartal bis 31.10.2026 (SEC EDGAR)", "url": "https://www.sec.gov/Archives/edgar/data/1409171/000162828026077137/titn-20261031.htm", "abgerufen": "2026-12-09" },
     { "titel": "Titan Machinery: Jahresbericht Geschäftsjahr 2026 (Form 10-K, Sparten, Erlösarten, Filialen)", "url": "https://www.sec.gov/Archives/edgar/data/1409171/000162828026022376/titn-20260131.htm", "abgerufen": "2026-12-06" },
-    { "titel": "SEC EDGAR: Jahresberichte von Titan Machinery", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=TITN&type=10-K", "abgerufen": "2026-12-06" }
+    { "titel": "SEC EDGAR: Jahresberichte von Titan Machinery", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=TITN&type=10-K", "abgerufen": "2026-12-06" },
+    { "titel": "Titan Machinery: Ergebnisse drittes Quartal 2026/27 (Anlage 99.1 zum Form 8-K, 24.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1409171/000162828026075606/afy27q3ex991earningsrelease.htm", "abgerufen": "2026-12-17" },
+    { "titel": "Titan Machinery: Ergebnisse zweites Quartal 2026/27 (Anlage 99.1 zum Form 8-K, 27.08.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1409171/000162828026059170/afy27q2ex991earningsrelease.htm", "abgerufen": "2026-12-17" }
   ]
 }

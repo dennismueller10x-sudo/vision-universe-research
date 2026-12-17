@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "MBIN",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Eine Bank aus Indiana, die 66 Mrd. $ Kredite im Jahr *zwischenfinanziert*.",
   "satz": "Merchants Bancorp ist eine Bankgruppe aus Indiana, die vor allem Kredite für Mietwohnungen, Pflegeheime und Hypothekenfirmen vergibt.",
@@ -42,9 +42,28 @@
     "richtig": 0,
     "text": "Banking verdiente 122,0 Mio. $, das Zwischenkredit-Geschäft 96,9 Mio. $. Die Mehrfamilien-Sparte verdiente am wenigsten."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "building", "titel": "Wer zahlt", "text": "Eigentümer von Mietwohnungen und Pflegeheimen, Hypothekenfirmen und Bankkunden." },
+      { "icon": "bank", "titel": "Wofür", "text": "Kredite für Mietwohnungen und Pflegeheime, Zwischenkredite für Hypothekenfirmen, Bankkredite." },
+      { "icon": "loop", "titel": "Wie das Geld fließt", "text": "Zinsen, Gebühren beim Weiterverkauf der Kredite (nach rund 30 Tagen), laufende Verwaltungsgebühren." }
+    ],
+    "beleg": [0, 3]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["lizenz"],
+    "satz": "Merchants hat Lizenzen von FHA, Fannie Mae und Freddie Mac und verwaltet verkaufte Kredite weiter: 21,3 Mrd. $ für Dritte Ende 2025 (21,4 Mrd. $ im September 2026).",
+    "beleg": [0, 3]
+  },
+  "zuletzt": [
+    { "datum": "2026-10-28", "art": "ergebnis", "text": "Drittes Quartal 2026: Nettogewinn 105,2 Mio. $, plus 92 % zum Vorjahresquartal (54,7 Mio. $).", "beleg": [4] }
+  ],
   "belege": [
     { "titel": "Merchants Bancorp: Jahresbericht Form 10-K 2025, Note 23 Segmentinformationen (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1629019/000110465926021549/mbin-20251231x10k.htm", "abgerufen": "2026-12-09" },
     { "titel": "Merchants Bancorp: Meldung Form 8-K vom 19.11.2026, Kauf der restlichen VIUM-Anteile (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1629019/000110465926130133/tm2630237d1_8k.htm", "abgerufen": "2026-12-09" },
-    { "titel": "SEC EDGAR: Merchants Bancorp, Übersicht der Jahresberichte", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=MBIN&type=10-K", "abgerufen": "2026-12-06" }
+    { "titel": "SEC EDGAR: Merchants Bancorp, Übersicht der Jahresberichte", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=MBIN&type=10-K", "abgerufen": "2026-12-06" },
+    { "titel": "Merchants Bancorp: Quartalsbericht bis 30.09.2026 (Form 10-Q, Verwaltungsportfolio)", "url": "https://www.sec.gov/Archives/edgar/data/1629019/000110465926123854/mbin-20260930x10q.htm", "abgerufen": "2026-12-17" },
+    { "titel": "Merchants Bancorp: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1, 28.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1629019/000110465926119617/mbin-ex99d1.htm", "abgerufen": "2026-12-17" }
   ]
 }

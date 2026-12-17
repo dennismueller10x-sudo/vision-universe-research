@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "NVCT",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Eine Firma ohne Umsatz, die fast alles auf *eine* Krebs-Tablette setzt.",
   "satz": "Nuvectis Pharma entwickelt Krebsmedikamente, vor allem die Tablette NXP900, und hat noch kein Produkt auf dem Markt.",
@@ -33,9 +33,36 @@
     "richtig": 0,
     "text": "Nuvectis hat noch kein zugelassenes Produkt und finanziert sich über Kapital von Anlegern."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "wallet", "titel": "Wer zahlt", "text": "Noch kein Umsatz: Das Geld kommt aus Aktienausgaben, im Juni 2026 netto etwa 93 Mio. $ erwartet."},
+      {"icon": "flask", "titel": "Wofür", "text": "Studien und Lizenzen: 20 Mio. $ Vorauszahlung an Haisco für NXP100 und NXP200, dazu NXP900."},
+      {"icon": "dollar", "titel": "Wie das Geld fließt", "text": "Erst eine Zulassung brächte Einnahmen; Haisco bekäme Lizenzgebühren auf den Absatz."}
+    ],
+    "beleg": [3, 5, 4]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Nuvectis hat noch kein Medikament auf dem Markt: Ciprocopan ist nur in China zugelassen, NXP900 und NXP200 sind in der Entwicklung.",
+    "worauf": [
+      {"icon": "health", "titel": "Zulassung in den USA", "text": "Ciprocopan ist laut Firma nur in China zugelassen; die Gespräche mit der FDA laufen noch."},
+      {"icon": "flask", "titel": "Studien", "text": "NXP900 ist in Phase 1b; für NXP100 und NXP200 plant die Firma US-Studienanträge bis Jahresende."},
+      {"icon": "wallet", "titel": "Geld", "text": "140,7 Mio. $ Barmittel Ende September 2026; laut Firma reicht das bis in die zweite Hälfte 2029."}
+    ],
+    "beleg": [3, 5]
+  },
+  "zuletzt": [
+    {"datum": "2026-06-22", "art": "sonstiges", "text": "Nuvectis lizenziert von Haisco die Mittel NXP100 und NXP200 (außer China und Teilen Asiens) gegen 20 Mio. $ Vorauszahlung.", "beleg": [3]},
+    {"datum": "2026-06-29", "art": "sonstiges", "text": "Nuvectis gibt 5 Mio. Aktien zu 20 $ aus; laut Firma fließen netto etwa 93 Mio. $ zu.", "beleg": [4]},
+    {"datum": "2026-11-04", "art": "ergebnis", "text": "Zum dritten Quartal 2026: Ciprocopan seit Juli in China zugelassen, Gespräche mit der FDA laufen, Barmittel rund 140 Mio. $.", "beleg": [2]}
+  ],
   "belege": [
     { "titel": "Nuvectis Pharma: Ergebnisse 2025 und Geschäftsentwicklung (Pressemitteilung, BioSpace)", "url": "https://www.biospace.com/press-releases/nuvectis-pharma-inc-reports-2025-financial-results-and-business-highlights", "abgerufen": "2026-12-06" },
     { "titel": "Nuvectis Pharma: 8-K mit Pressemitteilung zu den Ergebnissen 2025 (Anlage 99.1)", "url": "https://www.boardroomalpha.com/sec/nvct-8-k-2026-02-11-0001104659-26-013049/tm265090d1_ex99-1.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Nuvectis Pharma: 8-K mit Pressemitteilung zum dritten Quartal 2026 (Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1875558/000110465926122360/tm2628939d1_ex99-1.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Nuvectis Pharma: 8-K mit Pressemitteilung zum dritten Quartal 2026 (Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1875558/000110465926122360/tm2628939d1_ex99-1.htm", "abgerufen": "2026-12-09" },
+    {"titel": "Nuvectis Pharma: 8-K vom 23.06.2026 (Item 1.01, Lizenzvertrag mit Haisco)", "url": "https://www.sec.gov/Archives/edgar/data/1875558/000110465926076624/tm2618439d1_8k.htm", "abgerufen": "2026-12-17"},
+    {"titel": "Nuvectis Pharma: 8-K vom 30.06.2026 (Item 1.01, Aktienausgabe)", "url": "https://www.sec.gov/Archives/edgar/data/1875558/000110465926079360/tm2619346d1_8k.htm", "abgerufen": "2026-12-17"},
+    {"titel": "Nuvectis Pharma: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1875558/000110465926122387/tmb-20260930x10q.htm", "abgerufen": "2026-12-17"}
   ]
 }

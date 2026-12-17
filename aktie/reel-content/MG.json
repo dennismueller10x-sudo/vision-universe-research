@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "MG",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Prüfer, die Rohre und Tanks *durchleuchten*, ohne sie aufzuschneiden.",
   "satz": "Mistras prüft Raffinerien, Pipelines, Flugzeugteile und Kraftwerke mit zerstörungsfreien Verfahren und verwaltet die Prüfdaten in eigener Software.",
@@ -54,10 +54,32 @@
     "richtig": 1,
     "text": "Mistras prüft Anlagen, ohne sie zu zerstören, etwa mit Ultraschall, und wertet die Daten aus."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Betreiber von Raffinerien, Pipelines und Kraftwerken; Öl und Gas: 55 % des Umsatzes 2025."},
+      {"icon": "gear", "titel": "Wofür", "text": "Anlagen prüfen, ohne sie zu zerstören; dazu Laborprüfung und die Prüfdaten-Software PCMS."},
+      {"icon": "wallet", "titel": "Wie das Geld fließt", "text": "Nach Zeit und Material abgerechnet, meist kurze Aufträge; Wartung vor allem im Frühjahr, Herbst."}
+    ],
+    "beleg": [3, 4]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Mistras führt die Prüfdaten vieler Kunden in der Software PCMS, laut 10-K nutzen sie etwa 50 % der US-Raffinerien; die Bruttomarge 2025 betrug 28,2 %.",
+    "vergleich": [
+      {"name": "TIC Solutions, SGS, Applus", "text": "Laut 10-K Wettbewerber bei zerstörungsfreier Prüfung; wenige bieten laut Mistras das volle Spektrum."},
+      {"name": "UltraPIPE, Meridium", "text": "Laut 10-K Wettbewerber bei Prüfdaten-Software; Mistras bietet Software und Prüfdienst aus einer Hand."}
+    ],
+    "beleg": [3, 4]
+  },
+  "zuletzt": [
+    {"datum": "2026-09-17", "art": "uebernahme", "text": "Mistras vereinbart die Übernahme durch Fonds von H.I.G. Capital: 20,35 $ je Aktie in bar.", "beleg": [0]}
+  ],
   "belege": [
     { "titel": "Mistras Group: Fusionsvereinbarung mit Athena Purchaser (H.I.G. Capital), Form 8-K vom 18.09.2026", "url": "https://www.sec.gov/Archives/edgar/data/1436126/000114036126037107/ef20082419_8k.htm", "abgerufen": "2026-12-09" },
     { "titel": "Mistras Group: Ergebnis der Aktionärsabstimmung zur Fusion, Form 8-K vom 24.11.2026", "url": "https://www.sec.gov/Archives/edgar/data/1436126/000114036126045518/ef20086431_8k.htm", "abgerufen": "2026-12-09" },
     { "titel": "Mistras Group: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1436126/000162828026014662/a123120258kexhibit991.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Mistras Group: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1436126/000162828026016765/mg-20251231.htm","abgerufen": "2026-12-06" }
+    { "titel": "Mistras Group: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1436126/000162828026016765/mg-20251231.htm","abgerufen": "2026-12-06" },
+    {"titel": "Mistras Group: Quartalsbericht zum 30. September 2026 (SEC, Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/1436126/000162828026068961/mg-20260930.htm", "abgerufen": "2026-12-17"}
   ]
 }

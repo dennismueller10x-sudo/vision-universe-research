@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "NNE",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Plant Mini-Atomreaktoren, verdient das erste Geld aber mit *Transporten*.",
   "satz": "Ein junges Unternehmen aus New York, das kleine Atomreaktoren entwickelt, Brennstoff beschaffen will und abgebrannte Brennelemente transportiert.",
@@ -33,8 +33,34 @@
     "richtig": 1,
     "text": "Geplant ist der erste Reaktor auf dem Gelände der University of Illinois in Urbana-Champaign. Er soll auch Strom ins Uni-Netz liefern."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Heute Auftraggeber der Tochter STS für Atom-Transporte, später Abnehmer von Reaktoren." },
+      { "icon": "truck", "titel": "Wofür", "text": "Transport von Kernmaterial (STS); geplant sind Mikroreaktoren und ab 2027 ein Brennstoff-Geschäft." },
+      { "icon": "dollar", "titel": "Wie das Geld fließt", "text": "STS rechnet pauschal oder nach Aufwand ab: 1,2 Mio. $ seit Mai 2026. Reaktoren: kein Umsatz." }
+    ],
+    "beleg": [0, 1]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Der Reaktor ist noch nicht genehmigt, der Umsatz von 1,2 Mio. $ stammt aus Transporten; der Bericht nennt sieben Konkurrenten im Mikroreaktor-Markt.",
+    "worauf": [
+      { "icon": "clock", "titel": "Genehmigung der NRC", "text": "Bauantrag für Illinois im Mai 2026 angenommen; Baubeginn ab zweiter Jahreshälfte 2027, Betrieb um 2030 erwartet." },
+      { "icon": "wallet", "titel": "Geld und Verluste", "text": "Ende Sept. 2026 rund 563 Mio. $ an Bargeld und kurzfristigen Anlagen; Nettoverlust im Geschäftsjahr 39,2 Mio. $." },
+      { "icon": "truck", "titel": "Transporte als Umsatz", "text": "STS brachte seit Mai 2026 1,2 Mio. $ Umsatz; Reaktoren und Brennstoff haben noch keinen." }
+    ],
+    "beleg": [0, 1]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-30", "art": "ergebnis", "text": "Geschäftsjahr bis September 2026: Umsatz 1,2 Mio. $ (nur STS), Nettoverlust 39,2 Mio. $, rund 563 Mio. $ liquide Mittel.", "beleg": [1] },
+    { "datum": "2026-09-28", "art": "uebernahme", "text": "Vertrag über US-Brennstoffanlagen samt NRC-Lizenz von Radnostix: 9,5 Mio. $ bar, 4 Mio. $ in Aktien; Abschluss noch offen.", "beleg": [2] },
+    { "datum": "2026-06-22", "art": "chefwechsel", "text": "Technikchef Florent Heidet scheidet aus; Chef James Walker leitet die Reaktorentwicklung vorerst selbst.", "beleg": [3] }
+  ],
   "belege": [
     { "titel": "Nano Nuclear Energy: Jahresbericht Form 10-K für das Geschäftsjahr bis 30.09.2026 (Geschäft, Zeitplan, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1923891/000149315226054644/form10-k.htm", "abgerufen": "2026-12-06" },
-    { "titel": "NANO Nuclear Reports FY 2026 Financial Results and Provides Business Update (Pressemitteilung, 30.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1923891/000149315226054842/ex99-1.htm", "abgerufen": "2026-12-06" }
+    { "titel": "NANO Nuclear Reports FY 2026 Financial Results and Provides Business Update (Pressemitteilung, 30.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1923891/000149315226054842/ex99-1.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Nano Nuclear Energy: Form 8-K vom 02.10.2026 (Vertrag mit Radnostix über US-Brennstoffanlagen)", "url": "https://www.sec.gov/Archives/edgar/data/1923891/000149315226045534/form8-k.htm", "abgerufen": "2026-12-17" },
+    { "titel": "Nano Nuclear Energy: Form 8-K vom 25.06.2026 (Item 5.02, Ausscheiden des Technikchefs)", "url": "https://www.sec.gov/Archives/edgar/data/1923891/000149315226030000/form8-k.htm", "abgerufen": "2026-12-17" }
   ]
 }

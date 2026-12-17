@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "THM",
-  "stand": "2026-12-10", "datenstand": "2026-09-30",
+  "stand": "2026-12-17", "datenstand": "2026-09-30",
   "hook": "Ein riesiges Goldprojekt in Alaska – und noch *kein* Dollar Umsatz.",
   "satz": "Eine Explorationsfirma, der das Goldprojekt Livengood nördlich von Fairbanks in Alaska gehört und die es bis zur Baureife entwickeln will.",
   "karte": "Goldprojekt ohne Mine",
@@ -12,7 +12,7 @@
   ],
   "staerken": [
     { "icon": "key", "titel": "Projekt gehört ganz der Firma", "kurz": "100 % an Livengood.", "text": "International Tower Hill Mines besitzt das Livengood-Projekt rund 84 km nordwestlich von Fairbanks vollständig." },
-    { "icon": "gem", "titel": "Große Lagerstätte", "kurz": "Millionen Unzen in Studien.", "text": "Eine Studie von 2021 beschreibt rund 6,4 Mio. Unzen Gold über die Lebensdauer der geplanten Mine." },
+    { "icon": "gem", "titel": "Große Lagerstätte", "kurz": "Millionen Unzen in Studien.", "text": "Der technische Bericht (2023 bei der SEC eingereicht) beschreibt rund 6,4 Mio. Unzen Gold über 21 Jahre der geplanten Mine." },
     { "icon": "flask", "titel": "Antimon als Thema", "kurz": "Zweites Metall wird untersucht.", "text": "Metallurgische Tests prüfen, ob sich neben Gold auch Antimon gewinnen lässt. Die erste Phase lieferte 2025 ermutigende Ergebnisse." }
   ],
   "risiken": [
@@ -26,9 +26,33 @@
     "richtig": 1,
     "text": "Auch bis Ende September 2026 gab es keinen Umsatz. Im 3. Quartal 2026 stand ein Verlust von 4,2 Mio. $ zu Buche, bezahlt aus Kapitalerhöhungen."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Aktionäre, nicht Kunden: Von Januar bis September 2026 kamen 118,7 Mio. $ aus neuen Aktien."},
+      {"icon": "gem", "titel": "Wofür", "text": "Das Goldprojekt Livengood in Alaska bis zur Baureife bringen: Studie, Bohrungen, Genehmigungen."},
+      {"icon": "dollar", "titel": "Wie das Geld fließt", "text": "Kein Umsatz. Der Betrieb verbrauchte in neun Monaten 5,1 Mio. $ Barmittel."}
+    ],
+    "beleg": [0, 3]
+  },
+  "burggraben": {
+      "fall": "keiner",
+      "arten": [],
+      "satz": "Noch keine Mine, kein Umsatz. Laut Jahresbericht konkurriert die Firma mit Bergbauunternehmen um Geld und Fachleute, viele mit mehr Mitteln.",
+      "worauf": [
+        {"icon": "gem", "titel": "Goldpreis und Kosten", "text": "Baukosten 1,93 Mrd. $, Kosten 1.171 $ je Unze; Barwert 400 Mio. $ gilt bei 1.800 $ Goldpreis (Bericht 2023)."},
+        {"icon": "search", "titel": "Studie und Genehmigungen", "text": "Machbarkeitsstudie Phase 1 vergeben, Bohrungen laufen. Danach Umweltprüfung und Genehmigungen."},
+        {"icon": "wallet", "titel": "Geld aus neuen Aktien", "text": "Ende Sep. 2026: 56,2 Mio. $ Barmittel, 50,0 Mio. $ Anlagen. Für den Bau braucht es weitere Finanzierung."}
+      ],
+      "beleg": [0, 3]
+  },
+  "zuletzt": [
+    {"datum": "2026-07-27", "art": "chefwechsel", "text": "David Wiens wird ab 17.08.2026 Chef und folgt auf Karl Hanneman, der Berater bleibt. Shane Parrow wird President und COO.", "beleg": [4]}
+  ],
   "belege": [
     { "titel": "SEC: International Tower Hill Mines, Form 10-Q zum 30.09.2026 (Verlust, Barmittel, kein Umsatz)", "url": "https://www.sec.gov/Archives/edgar/data/1134115/000110465926125330/thm-20260930x10q.htm", "abgerufen": "2026-12-10" },
     { "titel": "Mining Intelligence and News: Livengood Project (Lage, Eigentum, Studien, Antimon)", "url": "https://miningdataonline.com/property/1837/Livengood-Project.aspx", "abgerufen": "2026-12-06" },
-    { "titel": "Quartz: International Tower Hill Mines – Bericht zum Jahresabschluss", "url": "https://qz.com/international-tower-hill-mines-ltd-canada-thm-repo-1851769519", "abgerufen": "2026-12-06" }
+    { "titel": "Quartz: International Tower Hill Mines – Bericht zum Jahresabschluss", "url": "https://qz.com/international-tower-hill-mines-ltd-canada-thm-repo-1851769519", "abgerufen": "2026-12-06" },
+    {"titel": "International Tower Hill Mines: Jahresbericht 2025 (Form 10-K, Item 1, Wettbewerb, technischer Bericht)", "url": "https://www.sec.gov/Archives/edgar/data/1134115/000110465926026416/thm-20251231x10k.htm", "abgerufen": "2026-12-17"},
+    {"titel": "International Tower Hill Mines: Form 8-K Item 5.02, neuer Chef, 27.07.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1134115/000110465926089254/tm2621754d1_8k.htm", "abgerufen": "2026-12-17"}
   ]
 }

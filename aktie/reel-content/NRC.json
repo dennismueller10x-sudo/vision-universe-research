@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "NRC",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Die Firma, die Patienten fragt, wie es ihnen im *Krankenhaus* ging.",
   "satz": "NRC Health misst seit über 40 Jahren, wie Patienten ihre Behandlung erleben, und verkauft Kliniken diese Auswertungen im Abo.",
@@ -33,10 +33,35 @@
     "richtig": 1,
     "text": "NRC Health verkauft Auswertungen zum Patientenerleben über wiederkehrende Verträge."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "health", "titel": "Wer zahlt", "text": "Krankenhäuser und andere Gesundheitsorganisationen; die zehn größten bringen 20 % des Umsatzes."},
+      {"icon": "chart", "titel": "Wofür", "text": "Befragungen und Auswertungen, wie Patienten und Mitarbeiter ihre Klinik erleben."},
+      {"icon": "loop", "titel": "Wie das Geld fließt", "text": "Feste Abo-Gebühr je Vertrag, jährlich erneuerbar; der Umsatz kommt über die Laufzeit."}
+    ],
+    "beleg": [4]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Kliniken erneuern ihre Abo-Verträge; wiederkehrender Vertragswert 154,1 Mio. $ im September 2026, doch laut Bericht gibt es kaum Eintrittsbarrieren.",
+    "vergleich": [
+      {"name": "Press Ganey, Qualtrics", "text": "Laut NRC-Bericht beide mit deutlich höherem Jahresumsatz als NRC."}
+    ],
+    "beleg": [4, 5]
+  },
+  "zuletzt": [
+    {"datum": "2026-08-07", "art": "chefwechsel", "text": "Finanzchef Shane Harrison kündigt zum 28. August 2026; die Suche nach einem Nachfolger beginnt.", "beleg": [6]},
+    {"datum": "2026-10-27", "art": "ergebnis", "text": "NRC Health meldet das dritte Quartal 2026: 38,4 Mio. $ Umsatz und 4,7 Mio. $ Nettogewinn.", "beleg": [2]},
+    {"datum": "2026-11-19", "art": "chefwechsel", "text": "Ron Farnsworth wird um den 30. November 2026 neuer Finanzchef von NRC Health.", "beleg": [3]}
+  ],
   "belege": [
     { "titel": "NRC Health: Ergebnisse viertes Quartal 2025 (Pressemitteilung, SEC-Anlage zum 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/70487/000143774926002726/ex_915251.htm", "abgerufen": "2026-12-06" },
     { "titel": "NRC Health Announces Fourth Quarter 2025 Results (Business Wire)", "url": "https://businesswire.com/news/home/20260203161940/en/NRC-Health-Announces-Fourth-Quarter-2025-Results", "abgerufen": "2026-12-06" },
     { "titel": "NRC Health: Ergebnisse drittes Quartal 2026 (Pressemitteilung, SEC-Anlage zum 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/70487/000143774926033639/ex_1031593.htm", "abgerufen": "2026-12-09" },
-    { "titel": "NRC Health: Form 8-K Item 5.02, Finanzchef (19.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/70487/000143774926038112/nrc20261123_8k.htm", "abgerufen": "2026-12-09" }
+    { "titel": "NRC Health: Form 8-K Item 5.02, Finanzchef (19.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/70487/000143774926038112/nrc20261123_8k.htm", "abgerufen": "2026-12-09" },
+    {"titel": "NRC Health: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/70487/000143774926007002/nrc20251231_10k.htm", "abgerufen": "2026-12-17"},
+    {"titel": "NRC Health: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/70487/000143774926034887/nrc20260930_10q.htm", "abgerufen": "2026-12-17"},
+    {"titel": "NRC Health: Form 8-K vom 11.08.2026 (Rücktritt Finanzchef, Item 5.02)", "url": "https://www.sec.gov/Archives/edgar/data/70487/000143774926027031/nrc20260811_8k.htm", "abgerufen": "2026-12-17"}
   ]
 }

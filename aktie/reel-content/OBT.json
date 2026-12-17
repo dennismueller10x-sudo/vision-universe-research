@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "OBT",
-  "stand": "2026-12-10",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Eine Bank, die als *Tresorfirma* von 1892 begann.",
   "satz": "Eine Regionalbank aus dem Hudson Valley bei New York, die Firmenkredite vergibt und daneben Vermögen und Treuhandkonten verwaltet.",
@@ -27,7 +27,7 @@
   },
   "staerken": [
     { "icon": "clock", "titel": "Seit 1892 in der Region", "kurz": "Lange Kundenbeziehungen.", "text": "Die Bank öffnete 1892 als Orange County Trust and Safe Deposit Company. Heute hat sie 16 Filialen in Orange, Westchester, Rockland und der Bronx." },
-    { "icon": "wallet", "titel": "Zweites Standbein", "kurz": "Gebühren aus 1,6 Mrd. $ Vermögen.", "text": "Treuhandabteilung und die Tochter Orange Investment Advisors verwalten Ende September 2026 rund 1,6 Mrd. $ (Ende 2025: 1,9 Mrd. $). Diese Gebühren hängen nicht vom Zinsniveau ab." },
+    { "icon": "wallet", "titel": "Zweites Standbein", "kurz": "Gebühren aus 1,6 Mrd. $ Vermögen.", "text": "Treuhandabteilung und die Tochter Orange Investment Advisors verwalten Ende September 2026 rund 1,6 Mrd. $ (Ende 2025: 1,9 Mrd. $). Sie richten sich meist nach dem Wert des Vermögens." },
     { "icon": "users", "titel": "Fokus auf Firmenkunden", "kurz": "Mittelstand, Anwälte, Gemeinden.", "text": "Die Bank richtet sich an kleine und mittlere Firmen, Freiberufler und Gemeinden. Im dritten Quartal 2026 verdiente sie 12,5 Mio. $ oder 0,93 $ je Aktie." }
   ],
   "risiken": [
@@ -41,9 +41,32 @@
     "richtig": 1,
     "text": "Das Bankgeschäft brachte 2025 rund 113 Mio. $, die Vermögensverwaltung rund 14 Mio. $."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Kleine und mittlere Firmen, Freiberufler, Gemeinden und Privatleute im Hudson Valley." },
+      { "icon": "bank", "titel": "Wofür", "text": "Konten, Kredite vor allem auf Immobilien, dazu Treuhand und Vermögensverwaltung." },
+      { "icon": "pct", "titel": "Wie das Geld fließt", "text": "Vor allem Zinsen (104,1 von 113,1 Mio. $ im Bankgeschäft 2025), dazu Gebühren." }
+    ],
+    "beleg": [0, 1]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Im Landkreis Orange County (New York) hält die Bank 10,0 % der Einlagen, Platz 3. Ein Drittel der Einlagen, 32,8 %, bringt den Kunden keine Zinsen.",
+    "vergleich": [
+      { "name": "JPMorgan Chase", "text": "Größter Anbieter im Landkreis: 22,4 % der Einlagen, 13 Filialen (Juni 2025)." },
+      { "name": "TD Bank", "text": "14,7 % der Einlagen im Landkreis mit 6 Filialen, damit vor Orange Bank (Juni 2025)." }
+    ],
+    "beleg": [4, 3]
+  },
+  "zuletzt": [
+    { "datum": "2026-10-28", "art": "ergebnis", "text": "Drittes Quartal 2026: Rekordgewinn von 12,5 Mio. $ (0,93 $ je Aktie), Zinsmarge 4,45 %.", "beleg": [2] }
+  ],
   "belege": [
     { "titel": "Orange County Bancorp: Jahresbericht 2025 (Form 10-K, Segmentangaben)", "url": "https://www.sec.gov/Archives/edgar/data/1754226/000110465926028308/obt-20251231x10k.htm", "abgerufen": "2026-12-06" },
     { "titel": "Orange County Bancorp: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1754226/000094337426000054/ex99-1.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Orange County Bancorp: Ergebnisse drittes Quartal 2026 (8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1754226/000094337426000458/ex99-1_8k102826.htm", "abgerufen": "2026-12-10" }
+    { "titel": "Orange County Bancorp: Ergebnisse drittes Quartal 2026 (8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1754226/000094337426000458/ex99-1_8k102826.htm", "abgerufen": "2026-12-10" },
+    { "titel": "Orange County Bancorp: Quartalsbericht Form 10-Q zum 30.09.2026", "url": "https://www.sec.gov/Archives/edgar/data/1754226/000110465926124437/obt-20260930x10q.htm", "abgerufen": "2026-12-17" },
+    { "titel": "FDIC: Summary of Deposits 2025, Einlagen je Bank im Orange County, New York (Stand 30.06.2025)", "url": "https://api.fdic.gov/banks/sod?filters=STNAMEBR%3A%22New%20York%22%20AND%20CNTYNAMB%3A%22Orange%22%20AND%20YEAR%3A2025&fields=NAMEFULL,DEPSUMBR&limit=1000", "abgerufen": "2026-12-17" }
   ]
 }

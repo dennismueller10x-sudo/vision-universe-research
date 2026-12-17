@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "PEPG",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Kein Umsatz, aber ein Wirkstoff gegen eine Krankheit *ohne* zugelassene Therapie.",
   "satz": "Ein Biotech-Unternehmen aus Boston, das mit einer eigenen Transporttechnik ein Mittel gegen die erbliche Muskelkrankheit DM1 entwickelt.",
@@ -33,9 +33,37 @@
     "richtig": 1,
     "text": "PepGen nennt rund 40.000 Betroffene in den USA, 75.000 in Europa und 15.000 in Japan, etwa einer von 8.000 Menschen."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "wallet", "titel": "Wer zahlt", "text": "Noch kein Abnehmer: PepGen hat kein Produkt und keinen Umsatz, Anleger finanzieren die Firma." },
+      { "icon": "flask", "titel": "Wofür", "text": "Forschung und Studien zu PGN-EDODM1 gegen DM1: 40,0 Mio. $ Forschungsaufwand in neun Monaten 2026." },
+      { "icon": "up", "titel": "Wie das Geld fließt", "text": "Über Aktienausgaben, zuletzt im Nov. 2026: 25 Mio. Aktien zu 5,00 $. Einnahmen erst nach Zulassung." }
+    ],
+    "beleg": [3, 2, 1]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "PepGen hat noch kein zugelassenes Mittel: Die Technik EDO ist erst in Phase-2-Studien, und andere Firmen entwickeln Mittel gegen DM1 weiter fortgeschritten.",
+    "vergleich": [
+      { "name": "Avidity Biosciences", "text": "Del-desiran (Antikörper mit siRNA) ist laut Jahresbericht schon in Phase 3." },
+      { "name": "Dyne Therapeutics", "text": "Z-basivarsen (Antikörper mit Antisense-Wirkstoff) ist laut Jahresbericht in Phase 1/2." }
+    ],
+    "worauf": [
+      { "icon": "health", "titel": "Studienphase", "text": "FREEDOM2 (Phase 2) läuft mit teilweisem US-Stopp der FDA; Gespräch zum Ende der Phase 2 für 2. Halbjahr 2027 geplant." },
+      { "icon": "shield", "titel": "Zulassung", "text": "Es gibt bisher kein zugelassenes Mittel gegen die Ursache von DM1. PepGen peilt eine beschleunigte Zulassung an." },
+      { "icon": "wallet", "titel": "Geld", "text": "Ende September 2026 lagen 104,8 Mio. $ vor; laut Firma reicht das Geld bis 2028, dazu kam die Aktienausgabe." }
+    ],
+    "beleg": [0, 1, 3]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-12", "art": "sonstiges", "text": "PepGen gibt 25 Mio. neue Aktien zu 5,00 $ aus; die Konsortialbanken können weitere 3,75 Mio. Aktien beziehen.", "beleg": [2] },
+    { "datum": "2026-11-10", "art": "ergebnis", "text": "Quartalsbericht: Die Dosis 10 mg/kg in FREEDOM2 zeigte laut Firma eine mittlere Korrektur der RNA-Verarbeitung von 46,5 %.", "beleg": [1] }
+  ],
   "belege": [
     { "titel": "PepGen: Jahresbericht 2025 (Form 10-K, Wirkstoff, Studien, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1835597/000119312526091536/pepg-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "PepGen: Ergebnisse drittes Quartal 2026 und FREEDOM2-Daten (Pressemitteilung, 10.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1835597/000119312526454469/pepg-ex99_1.htm", "abgerufen": "2026-12-09" },
-    { "titel": "PepGen: Aktienausgabe November 2026 (Form 8-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1835597/000119312526458597/d80190d8k.htm", "abgerufen": "2026-12-09" }
+    { "titel": "PepGen: Aktienausgabe November 2026 (Form 8-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1835597/000119312526458597/d80190d8k.htm", "abgerufen": "2026-12-09" },
+    { "titel": "PepGen: Quartalsbericht Form 10-Q zum 30.09.2026", "url": "https://www.sec.gov/Archives/edgar/data/1835597/000119312526454407/pepg-20260930.htm", "abgerufen": "2026-12-17" }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "NTGR",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-27",
   "hook": "Die Router-Marke verdient ihr Geld fast nur noch mit *Firmen*.",
   "satz": "Ein Hersteller von WLAN-Routern, Netzwerk-Switches und Mobilfunk-Hotspots für Haushalte und kleine bis mittlere Firmen.",
@@ -27,7 +27,7 @@
   },
   "staerken": [
     { "icon": "up", "titel": "Wachsendes Firmengeschäft", "kurz": "Enterprise plus 18,8 %.", "text": "Der Umsatz mit Firmenkunden stieg 2025 um 18,8 % auf 342,0 Mio. $, das Sparten-Ergebnis um 74 % auf 76,7 Mio. $." },
-    { "icon": "star", "titel": "Bekannte Marke", "kurz": "Im Handel breit vertreten.", "text": "Netgear-Geräte stehen bei großen Händlern wie Best Buy und Amazon, im eigenen Onlineshop und bei Internetanbietern." },
+    { "icon": "store", "titel": "Breiter Vertrieb", "kurz": "Viele Wege zum Kunden.", "text": "Netgear-Geräte stehen bei großen Händlern wie Best Buy und Amazon, im eigenen Onlineshop und bei Internetanbietern." },
     { "icon": "loop", "titel": "Abo-Dienste", "kurz": "Sicherheit und Kinderschutz.", "text": "Neben Geräten verkauft Netgear Abos, etwa für Virenschutz, Kinderschutz und Fernverwaltung von Netzwerken." }
   ],
   "risiken": [
@@ -41,9 +41,32 @@
     "richtig": 1,
     "text": "Amerika brachte 2025 rund 68 % vom Umsatz von 699,6 Mio. $."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "store", "titel": "Wer zahlt", "text": "Großhändler, Händler, Internetanbieter und Firmenpartner bestellen die Geräte."},
+      {"icon": "gear", "titel": "Wofür", "text": "WLAN-Router, Mesh-Systeme, Switches und Hotspots; dazu Abos für Sicherheit und Support."},
+      {"icon": "wallet", "titel": "Wie das Geld fließt", "text": "Je Gerät beim Verkauf; Rückgaben, Rabatte und Preisschutz mindern den Umsatz."}
+    ],
+    "beleg": [0]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Der Bericht nennt den Markt „intensiv umkämpft“, mit TP-Link, ASUS und Eero im Heimgeschäft; Heimgeräte brachten in neun Monaten 2026 nur 27,9 % Bruttomarge.",
+    "worauf": [
+      {"icon": "chart", "titel": "Heimgeschäft unter Druck", "text": "Consumer-Umsatz in neun Monaten 2026: 231,3 Mio. $, minus 12,6 % zum Vorjahr."},
+      {"icon": "building", "titel": "Firmenkunden tragen", "text": "Enterprise: 53,3 % Bruttomarge in neun Monaten 2026, Consumer nur 27,9 %."},
+      {"icon": "chip", "titel": "Speicherpreise", "text": "Teurere Speicherchips könnten die Marge im zweiten Halbjahr 2026 belasten, vor allem im Consumer-Geschäft."}
+    ],
+    "beleg": [0, 3]
+  },
+  "zuletzt": [
+    {"datum": "2026-11-04", "art": "ergebnis", "text": "Netgear meldet das dritte Quartal 2026: 167,3 Mio. $ Umsatz, Consumer minus 18,2 %.", "beleg": [2, 3]}
+  ],
   "belege": [
     { "titel": "Netgear: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1122904/000119312526051346/ntgr-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "Netgear: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1122904/000119312526037642/ntgr-ex99_1.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Netgear: Ergebnisse drittes Quartal 2026 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1122904/000119312526447309/ntgr-ex99_1.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Netgear: Ergebnisse drittes Quartal 2026 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1122904/000119312526447309/ntgr-ex99_1.htm", "abgerufen": "2026-12-09" },
+    {"titel": "Netgear: Quartalsbericht Form 10-Q zum 27.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1122904/000119312526447382/ntgr-20260927.htm", "abgerufen": "2026-12-17"}
   ]
 }

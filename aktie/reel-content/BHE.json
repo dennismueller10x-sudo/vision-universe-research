@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "BHE",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Baut Teile für *Chipmaschinen*, stellt aber selbst keine Chips her.",
   "satz": "Ein Auftragsfertiger, der für andere Firmen Elektronik und Präzisionsteile entwickelt und baut – von Chipanlagen bis zu Medizingeräten.",
@@ -38,7 +38,7 @@
   },
   "staerken": [
     { "icon": "dots", "titel": "Fünf Kundenbranchen", "kurz": "Kein Markt über 30 % des Umsatzes.", "text": "Chipanlagen, Industrie, Luftfahrt und Verteidigung, Medizin sowie Rechenzentren. Schwächt eine Branche ab, tragen die anderen weiter. Chipanlagen: 30 % im 3. Quartal 2026." },
-    { "icon": "shield", "titel": "Schwer zu erlangende Zulassungen", "kurz": "Medizin- und Luftfahrtnormen.", "text": "Die Werke haben Zertifizierungen wie ISO 13485 für Medizin, AS9100 für Luftfahrt und ITAR für Rüstungsgüter. Ohne sie kommt man an viele Aufträge nicht heran." },
+    { "icon": "shield", "titel": "Zulassungen für Spezialbereiche", "kurz": "Medizin- und Luftfahrtnormen.", "text": "Die Werke haben Zertifizierungen wie ISO 13485 für Medizin, AS9100 für Luftfahrt und ITAR für Rüstungsgüter. Manche Zertifikate hat laut Bericht nur ein Teil der Werke." },
     { "icon": "globe", "titel": "Werke in sieben Ländern", "kurz": "Fertigung nah am Kunden.", "text": "Standorte in den USA, Mexiko, China, Malaysia, Thailand, den Niederlanden und Rumänien. Kunden können Produktion zwischen Regionen verlagern." }
   ],
   "risiken": [
@@ -52,10 +52,33 @@
     "richtig": 0,
     "text": "Applied Materials, ein Hersteller von Chipanlagen, brachte 2025 14 % des Umsatzes."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Hersteller von Chip-, Medizin-, Luftfahrt- und Industriegeräten; die zehn größten: 51 % (2025)." },
+      { "icon": "gear", "titel": "Wofür", "text": "Entwurf, Bau und Prüfung ihrer Produkte, dazu Einkauf der Teile, Lieferung und Service danach." },
+      { "icon": "loop", "titel": "Wie das Geld fließt", "text": "Rechnung bei Lieferung oder nach Baufortschritt; die meisten Kunden binden sich nur ein Quartal." }
+    ],
+    "beleg": [0, 4]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Die Leistung bieten laut Bericht viele Firmen an, auch die Kunden selbst, und freie Kapazitäten drücken die Preise: 2025 blieben 2,9 % des Umsatzes als operativer Gewinn.",
+    "worauf": [
+      { "icon": "users", "titel": "Wenige Großkunden", "text": "Die zehn größten Kunden brachten 2025 51 % des Umsatzes, Applied Materials allein 14 %." },
+      { "icon": "pct", "titel": "Dünne Marge", "text": "Bruttomarge 10,4 % im 3. Quartal 2026; operativ blieben 3,8 % vom Umsatz." },
+      { "icon": "chip", "titel": "Chipanlagen-Nachfrage", "text": "Dieser Bereich bestellte im 3. Quartal 2026 für 240,7 Mio. $, plus 30 %; Aufträge laufen nur kurz." }
+    ],
+    "beleg": [0, 4]
+  },
+  "zuletzt": [
+    { "datum": "2026-10-28", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 810,9 Mio. $, plus 19 %; operativer Gewinn 30,7 Mio. $, plus 30 %.", "beleg": [3, 4] }
+  ],
   "belege": [
     { "titel": "Benchmark Electronics: Jahresbericht 2025 (Form 10-K, Sparten, Branchen, Kunden)", "url": "https://www.sec.gov/Archives/edgar/data/863436/000119312526064849/bhe-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "Benchmark: Ergebnisse viertes Quartal und Geschäftsjahr 2025 (Pressemitteilung, SEC 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/863436/000119312526035656/bhe-ex99_1.htm", "abgerufen": "2026-12-06" },
     { "titel": "Benchmark Reports Fourth Quarter and Fiscal Year 2025 Results (Investor Relations)", "url": "https://ir.bench.com/news/news-details/2026/Benchmark-Reports-Fourth-Quarter-and-Fiscal-Year-2025-Results/default.aspx", "abgerufen": "2026-12-06" },
-    { "titel": "Benchmark: Ergebnisse drittes Quartal 2026 (Pressemitteilung, SEC 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/863436/000119312526436278/bhe-ex99_1.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Benchmark: Ergebnisse drittes Quartal 2026 (Pressemitteilung, SEC 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/863436/000119312526436278/bhe-ex99_1.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Benchmark Electronics: Quartalsbericht bis 30.09.2026 (Form 10-Q, Umsatz nach Branchen, Marge)", "url": "https://www.sec.gov/Archives/edgar/data/863436/000119312526436286/bhe-20260930.htm", "abgerufen": "2026-12-17" }
   ]
 }

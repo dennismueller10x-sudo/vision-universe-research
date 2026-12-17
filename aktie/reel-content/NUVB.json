@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "NUVB",
-  "stand": "2026-12-10",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Mehr Geld von *Partnern* als aus dem eigenen Medikament.",
   "satz": "Biotech-Firma mit dem Lungenkrebs-Medikament IBTROZI, seit Juni 2025 in den USA zugelassen, und weiteren Krebsmitteln in Studien.",
@@ -33,9 +33,35 @@
     "richtig": 0,
     "text": "IBTROZI behandelt fortgeschrittenen ROS1-positiven nicht-kleinzelligen Lungenkrebs."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "US-Verteiler und Spezialapotheken; dazu Partner mit Lizenzgeld (2025: 38,2 Mio. $)." },
+      { "icon": "health", "titel": "Wofür", "text": "IBTROZI, eine Tablette gegen ROS1-positiven Lungenkrebs; Lizenzen für Japan, China und Europa." },
+      { "icon": "cal", "titel": "Wie das Geld fließt", "text": "Produkt je Lieferung an den Verteiler; Partner zahlen Vorab- und Meilensteingelder, unregelmäßig." }
+    ],
+    "beleg": [3, 4]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["lizenz"],
+    "satz": "ROS1-Lungenkrebs ist ein enger Markt mit drei zugelassenen Wettbewerbern. Die IBTROZI-Patente laufen laut 10-K zwischen 2033 und 2042 aus.",
+    "vergleich": [
+      { "name": "Pfizer (Xalkori)", "text": "Im Jahresbericht als zugelassener Wettbewerber von Taletrectinib (IBTROZI) genannt." },
+      { "name": "Roche (Rozlytrek)", "text": "Im Jahresbericht als zugelassener Wettbewerber von Taletrectinib (IBTROZI) genannt." },
+      { "name": "BMS (Augtyro)", "text": "Im Jahresbericht als zugelassener Wettbewerber von Taletrectinib (IBTROZI) genannt." }
+    ],
+    "beleg": [3, 4]
+  },
+  "zuletzt": [
+    { "datum": "2026-06-30", "art": "sonstiges", "text": "Wandelanleihe über 250 Mio. $ (0,75 % bis 2032) ausgegeben; mit der Mehrzuteilung im Juli insgesamt 287,5 Mio. $.", "beleg": [5] },
+    { "datum": "2026-11-04", "art": "ergebnis", "text": "3. Quartal 2026: Umsatz 45,0 Mio. $, davon 27,5 Mio. $ Produktumsatz; Verlust 41,9 Mio. $.", "beleg": [4] }
+  ],
   "belege": [
     { "titel": "Nuvation Bio: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1811063/000119312526085474/d15383dex991.htm", "abgerufen": "2026-12-06" },
     { "titel": "Nuvation Bio Posts Narrower FY25 Loss, Highlights IBTROZI Launch (Nasdaq)", "url": "https://www.nasdaq.com/articles/nuvation-bio-posts-narrower-fy25-loss-highlights-ibtrozi-launch-and-pipeline-progress", "abgerufen": "2026-12-06" },
-    { "titel": "Nuvation Bio: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/0001811063/000119312526447321/d371447dex991.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Nuvation Bio: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/0001811063/000119312526447321/d371447dex991.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Nuvation Bio: Jahresbericht 2025 (Form 10-K, Item 1 Business, Competition, Patente, Umsatzerfassung)", "url": "https://www.sec.gov/Archives/edgar/data/1811063/000119312526085584/nuvb-20251231.htm", "abgerufen": "2026-12-17" },
+    { "titel": "Nuvation Bio: Quartalsbericht zum 30. September 2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/1811063/000119312526447238/nuvb-20260930.htm", "abgerufen": "2026-12-17" },
+    { "titel": "Nuvation Bio: Wandelanleihe über 250 Mio. $ (Form 8-K, Item 1.01, 30. Juni 2026)", "url": "https://www.sec.gov/Archives/edgar/data/1811063/000119312526290823/d81296d8k.htm", "abgerufen": "2026-12-17" }
   ]
 }

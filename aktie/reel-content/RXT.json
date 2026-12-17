@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "RXT",
-  "stand": "2026-12-10",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Zwei Drittel Umsatz, aber nur ein *Fünftel* des Sparten-Gewinns.",
   "satz": "Ein IT-Dienstleister aus San Antonio, der für Unternehmen Cloud-Umgebungen plant, baut und betreibt, in eigenen Rechenzentren und bei großen Cloud-Anbietern.",
@@ -41,11 +41,37 @@
     "richtig": 1,
     "text": "Public Cloud brachte 2025 rund 1,70 Mrd. $ von 2,69 Mrd. $ Umsatz, den meisten Gewinn aber Private Cloud."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Über 75.000 Kunden in 120 Ländern; kein Kunde brachte 2025 6 % oder mehr vom Umsatz."},
+      {"icon": "cloud", "titel": "Wofür", "text": "Planung, Aufbau und Betrieb von Cloud-Umgebungen bei AWS, Azure, Google und in eigenen Zentren."},
+      {"icon": "loop", "titel": "Wie das Geld fließt", "text": "Laufende Gebühr für täglich erbrachte Dienste; Private-Cloud-Verträge laufen oft 12 bis 36 Monate."}
+    ],
+    "beleg": [5]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Rackspace betreibt Server für Kunden mit Auflagen: Private-Cloud-Verträge laufen oft 12 bis 36 Monate, die Sparten-Marge lag 2025 bei 25,5 % (Public Cloud 4,0 %).",
+    "vergleich": [
+      {"name": "Accenture", "text": "Globaler Systemintegrator mit Beratung und Outsourcing in einem arbeitsintensiven Modell."},
+      {"name": "Kyndryl", "text": "Globaler Systemintegrator; im Bericht wie Accenture als Wettbewerber genannt."},
+      {"name": "DXC Technology", "text": "Globaler Systemintegrator; im Bericht als Wettbewerber für Großkunden genannt."}
+    ],
+    "beleg": [5, 0]
+  },
+  "zuletzt": [
+    {"datum": "2026-11-09", "art": "sonstiges", "text": "Rackspace gibt 24,0 Mio. neue Aktien in einer Privatplatzierung aus und erhält rund 66 Mio. $ (u. a. von Voss Capital).", "beleg": [6]},
+    {"datum": "2026-11-09", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 609,1 Mio. $ nach 671,2 Mio. $ im Vorjahresquartal, Nettoverlust 53,5 Mio. $.", "beleg": [3]},
+    {"datum": "2026-08-21", "art": "chefwechsel", "text": "Der Chef der Sparte Public Cloud verlässt Rackspace um den 14. September 2026.", "beleg": [4]}
+  ],
   "belege": [
     { "titel": "Rackspace Technology Reports Fourth Quarter and Full Year 2025 Results (Exhibit 99.1 zum Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1810019/000181001926000005/rxt991_q42025.htm", "abgerufen": "2026-12-06" },
     { "titel": "Rackspace Technology: Pressemitteilung zum Geschäftsjahr 2025 (Investor Relations)", "url": "https://ir.rackspace.com/news-releases/news-release-details/rackspace-technology-reports-fourth-quarter-and-full-year-2025", "abgerufen": "2026-12-06" },
     { "titel": "GlobeNewswire: Rackspace Technology Reports Fourth Quarter and Full Year 2025 Results", "url": "https://www.globenewswire.com/news-release/2026/02/26/3245518/0/en/Rackspace-Technology-Reports-Fourth-Quarter-and-Full-Year-2025-Results.html", "abgerufen": "2026-12-06" },
     { "titel": "Rackspace: Ergebnisse drittes Quartal 2026 (Anlage 99.1 zum Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1810019/000181001926000113/rxt991_q32026.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Rackspace: Form 8-K vom 21.08.2026 (Item 5.02, Weggang President Public Cloud)", "url": "https://www.sec.gov/Archives/edgar/data/1810019/000181001926000095/rxt-20260821.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Rackspace: Form 8-K vom 21.08.2026 (Item 5.02, Weggang President Public Cloud)", "url": "https://www.sec.gov/Archives/edgar/data/1810019/000181001926000095/rxt-20260821.htm", "abgerufen": "2026-12-09" },
+    {"titel": "Rackspace Technology: Jahresbericht 2025 (Form 10-K, Wettbewerb, Kunden, Vertragslaufzeiten)", "url": "https://www.sec.gov/Archives/edgar/data/1810019/000181001926000015/rxt-20251231.htm", "abgerufen": "2026-12-17"},
+    {"titel": "Rackspace Technology: Form 8-K vom 10.11.2026 (Item 3.02, Privatplatzierung von Aktien)", "url": "https://www.sec.gov/Archives/edgar/data/1810019/000181001926000117/rxt-20261106.htm", "abgerufen": "2026-12-17"}
   ]
 }

@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "AFRI",
-  "stand": "2026-12-10",
+  "stand": "2026-12-17",
   "datenstand": "2025-12-31",
   "hook": "Eine Getreidemühle aus Marokko, die jetzt in die *Rüstung* will.",
   "satz": "Forafric mahlte in Marokko Weizen zu Mehl, Grieß, Couscous und Nudeln (Marken MayMouna, Tria), verkaufte die Mehrheit und will in Rüstung und Energie wachsen.",
@@ -28,9 +28,9 @@
     "text": "150,1 von 176,5 Mio. $ Umsatz stammten 2025 aus Weichweizen-Produkten, vor allem Mehl."
   },
   "staerken": [
-    { "icon": "factory", "titel": "Große Mahlkapazität", "kurz": "3.700 Tonnen Weizen am Tag.", "text": "Laut Jahresbericht 2025 konnten neun Mühlen in Marokko zusammen 3.700 Tonnen am Tag verarbeiten. Laut Bericht zählt Forafric damit zu den führenden Müllern des Landes." },
-    { "icon": "star", "titel": "Bekannte Marken", "kurz": "MayMouna und Tria.", "text": "Die beiden Hauptmarken sind in Marokko für Mehl, Couscous und Nudeln bekannt. MayMouna ist bei Haushalten am beliebtesten, Tria bei Industriekunden." },
-    { "icon": "food", "titel": "Grundnahrungsmittel", "kurz": "Brot und Couscous braucht man.", "text": "Mehl, Grieß und Couscous sind Grundnahrungsmittel. Die Nachfrage danach schwankt weniger als bei vielen anderen Waren." }
+    { "icon": "factory", "titel": "Mühlen in Westafrika", "kurz": "Mali und Burkina Faso.", "text": "Forafric hält je 51 % an Mühlen in Mali und Burkina Faso (zusammen 500 Tonnen am Tag). Laut Jahresbericht wuchs die Nachfrage in Subsahara-Afrika und Angola schnell." },
+    { "icon": "star", "titel": "Marken und Restanteil", "kurz": "MayMouna, Tria, 28 % an Maroc.", "text": "MayMouna ist laut Jahresbericht die beliebteste Marke des Konzerns bei Haushalten, Tria bei Industriekunden. Am Marokko-Geschäft hält Forafric weiter 28 %." },
+    { "icon": "food", "titel": "Grundnahrungsmittel", "kurz": "Brot und Couscous braucht man.", "text": "Mehl, Grieß und Couscous sind Grundnahrungsmittel. Laut Jahresbericht war die Nachfrage in Marokko auch in unsicheren Zeiten stabil." }
   ],
   "risiken": [
     { "icon": "shield", "titel": "Zweifel am Fortbestand", "kurz": "Prüfer sehen erhebliche Zweifel.", "text": "Der Jahresabschluss 2025 enthält einen Hinweis auf erhebliche Zweifel an der Fortführung. Forafric verkaufte Teile des Geschäfts, so Forafric Portugal für 1,4 Mio. $ (Vollzug 2026)." },
@@ -43,11 +43,37 @@
     "richtig": 0,
     "text": "MayMouna und Tria. Ambre und Brio gehören auch zu Forafric, sind aber weitere Marken neben den beiden Hauptmarken."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Händler und Industrie bestellen Mehl und Nudeln; 32,5 % des Umsatzes 2025 außerhalb Marokkos." },
+      { "icon": "leaf", "titel": "Wofür", "text": "Weizen wird zu Mehl, Grieß, Couscous und Nudeln. Der Rohstoff macht bis zu 90 % der Kosten aus." },
+      { "icon": "coin", "titel": "Wie das Geld fließt", "text": "Bezahlt wird je Lieferung. Von 176,5 Mio. $ Umsatz 2025 blieben 18,4 Mio. $ Bruttogewinn, rund 10 %." }
+    ],
+    "beleg": [0]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Mehl und Grieß sind austauschbare Grundnahrungsmittel, der Markt ist laut Bericht stark preisabhängig: 2025 blieben 10 % vom Umsatz als Bruttogewinn.",
+    "worauf": [
+      { "icon": "leaf", "titel": "Weizenpreis", "text": "Laut Bericht entscheidet der Rohstoff über den Gewinn: bis zu 90 % der Kosten." },
+      { "icon": "shield", "titel": "Geld für den Betrieb", "text": "Die Prüfer sehen erhebliche Zweifel an der Fortführung; der Umsatz fiel 2025 um 36 %." },
+      { "icon": "globe", "titel": "Umbau", "text": "Die Mehrheit an Forafric Maroc ging an Cap Holding; 28 % bleiben bei Forafric, dazu Westafrika und Epidor." }
+    ],
+    "beleg": [0, 5]
+  },
+  "zuletzt": [
+    { "datum": "2026-10-07", "art": "uebernahme", "text": "Absichtserklärung zur Übernahme von AL NASR (Rüstung, gleicher Eigentümer); Abschluss im 4. Quartal 2026 angestrebt, Vertrag offen.", "beleg": [2] },
+    { "datum": "2026-08-05", "art": "verkauf", "text": "Cap Holding übernimmt 68 % an Forafric Maroc; laut Pro-forma-Zahlen hält Forafric danach noch 28 %.", "beleg": [4, 5] },
+    { "datum": "2026-07-16", "art": "verkauf", "text": "Forafric vereinbart den Verkauf von Forafric Portugal für 1,4 Mio. $; Vollzug bis spätestens 3. November 2026 geplant.", "beleg": [6] }
+  ],
   "belege": [
     { "titel": "Forafric Global PLC: Jahresbericht Form 20-F 2025 (Sparten, Marken, Mühlen, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1903870/000149315226023781/form20-f.htm", "abgerufen": "2026-12-06" },
     { "titel": "Forafric Global PLC (AFRI): Umsatzentwicklung (Stock Analysis)", "url": "https://stockanalysis.com/stocks/afri/revenue/", "abgerufen": "2026-12-06" },
     { "titel": "Forafric Global: Absichtserklärung zum Kauf von AL NASR (Form 6-K, 07.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1903870/000149315226046143/ex99-1.htm", "abgerufen": "2026-12-09" },
     { "titel": "Forafric Global: Verteidigung, Verkauf Forafric Portugal (Form 6-K, 02.12.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1903870/000149315226055010/ex99-1.htm", "abgerufen": "2026-12-10" },
-    { "titel": "Forafric Global: Abschluss Verkauf Mehrheit Forafric Maroc (Form 6-K, 05.08.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1903870/000149315226036191/ex99-1.htm", "abgerufen": "2026-12-10" }
+    { "titel": "Forafric Global: Abschluss Verkauf Mehrheit Forafric Maroc (Form 6-K, 05.08.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1903870/000149315226036191/ex99-1.htm", "abgerufen": "2026-12-10" },
+    { "titel": "Forafric Global: Pro-forma-Zahlen nach Abgabe von Forafric Maroc (Form 6-K, Anlage 99.1, 14.12.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1903870/000149315226056675/ex99-1.htm", "abgerufen": "2026-12-17" },
+    { "titel": "Forafric Global: Vereinbarung zum Verkauf von Forafric Portugal (Form 6-K, 16.07.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1903870/000149315226033535/form6-k.htm", "abgerufen": "2026-12-17" }
   ]
 }

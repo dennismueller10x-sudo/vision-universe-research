@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "CLB",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Ein Labor, das für Ölkonzerne *Gestein* aus der Tiefe vermisst.",
   "satz": "Core Lab untersucht Gesteins- und Ölproben für Ölkonzerne und liefert Technik, mit der Bohrlöcher für die Förderung geöffnet werden.",
@@ -36,7 +36,7 @@
   },
   "staerken": [
     { "icon": "globe", "titel": "Weltweites Labornetz", "kurz": "Über 70 Standorte, 50 Länder.", "text": "Fünf große Technikzentren, etwa in Aberdeen, Abu Dhabi und Houston, stützen mehr als 50 regionale Speziallabore." },
-    { "icon": "key", "titel": "Patente und Fachwissen", "kurz": "Eigene Verfahren seit 1936.", "text": "Core Lab hält Patente und Betriebsgeheimnisse für Messverfahren und Perforationstechnik und baut viele Laborgeräte selbst." },
+    { "icon": "key", "titel": "Eigene Verfahren", "kurz": "Patente, Geheimnisse, Eigenbau.", "text": "Core Lab schützt Verfahren durch Patente und Betriebsgeheimnisse, nennt aber keines als entscheidend. Neue Technik entsteht meist auf Wunsch der Ölkonzerne." },
     { "icon": "drop", "titel": "Breites Probengeschäft", "kurz": "Fluide machen zwei Drittel aus.", "text": "Rund zwei Drittel des Umsatzes der Sparte Reservoir Description kommen aus Analysen von Öl, Gas, Wasser und Treibstoffen." }
   ],
   "risiken": [
@@ -50,10 +50,34 @@
     "richtig": 0,
     "text": "Reservoir Description: 347,7 von 526,5 Mio. $ Umsatz 2025, also rund 66 %."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Ölkonzerne und Förderfirmen weltweit; kein Kunde macht mehr als 10 % des Umsatzes aus." },
+      { "icon": "flask", "titel": "Wofür", "text": "Labortests an Gestein und Öl, dazu selbst gebaute Perforationstechnik und Bohrloch-Diagnose." },
+      { "icon": "dollar", "titel": "Wie das Geld fließt", "text": "Dienste sind 76 % des Umsatzes 2025, Gerätesystem-Absatz 24 %; Zahlung bei Ergebnis oder Lieferung." }
+    ],
+    "beleg": [0]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Core Lab nennt Preis neben Technik und Qualität als Wettbewerbsfaktor; die operative Marge lag 2023 bis 2025 bei 10,7 %, 11,2 % und 10,7 %.",
+    "worauf": [
+      { "icon": "down", "titel": "Bohraktivität der Ölfirmen", "text": "Die Aufträge hängen an den Ausgaben der Ölkonzerne, die mit dem Ölpreis schwanken." },
+      { "icon": "pct", "titel": "Marge unter Druck", "text": "Der operative Gewinn fiel in 9 Monaten 2026 auf 23,1 Mio. $ (Vorjahr 40,6 Mio. $) bei 378,5 Mio. $ Umsatz." },
+      { "icon": "bank", "titel": "Schulden", "text": "Ende September 2026 standen 112,4 Mio. $ langfristige Schulden in der Bilanz." }
+    ],
+    "beleg": [0, 3]
+  },
+  "zuletzt": [
+    { "datum": "2026-10-28", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 132,1 Mio. $ (Vorjahr 134,5), operativer Gewinn 12,1 Mio. $ (Vorjahr 20,9).", "beleg": [3, 4] },
+    { "datum": "2026-08-25", "art": "sonstiges", "text": "Direktor Kwaku Temeng erklärt seinen Rücktritt zum 1. Oktober 2026 und nennt Meinungsverschiedenheiten über Strategie und Führung.", "beleg": [2] }
+  ],
   "belege": [
     { "titel": "Core Laboratories: Jahresbericht 2025 (Form 10-K, Sparten und Umsatz nach Regionen)", "url": "https://www.sec.gov/Archives/edgar/data/1958086/000119312526118177/clb-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "Core Lab: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1958086/000119312526037789/clb-ex99_1.htm", "abgerufen": "2026-12-06" },
     { "titel": "Core Lab: Form 8-K vom 25.08.2026 (Rücktritt eines Direktors)", "url": "https://www.sec.gov/Archives/edgar/data/1958086/000119312526365271/clb-20260819.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Core Lab: Quartalsbericht bis 30.09.2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/1958086/000119312526438204/clb-20260930.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Core Lab: Quartalsbericht bis 30.09.2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/1958086/000119312526438204/clb-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Core Lab: Form 8-K vom 28.10.2026 (Ergebnisse drittes Quartal 2026, Dividende)", "url": "https://www.sec.gov/Archives/edgar/data/1958086/000119312526436200/clb-20261028.htm", "abgerufen": "2026-12-17" }
   ]
 }

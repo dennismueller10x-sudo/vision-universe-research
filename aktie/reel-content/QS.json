@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "QS",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Eine Batteriefirma, die bisher noch *keinen* Dollar Umsatz gemacht hat.",
   "satz": "QuantumScape entwickelt Festkörper-Batterien mit Lithium-Metall für Elektroautos und will die Technik an Hersteller wie PowerCo von Volkswagen lizenzieren.",
@@ -14,7 +14,7 @@
   "staerken": [
     { "icon": "car", "titel": "Volkswagen als Partner", "kurz": "Seit 2012 eng verbunden.", "text": "Volkswagen hat nach Angaben von QuantumScape in den vergangenen Jahren hohe Beträge investiert. Die VW-Batterietochter PowerCo soll die Zellen in großer Menge bauen." },
     { "icon": "key", "titel": "Lizenz statt eigener Fabriken", "kurz": "Partner tragen die Fabrikkosten.", "text": "PowerCo will Zellen auf Basis der QS-Technik in Werken mit bis zu 40 GWh Jahreskapazität fertigen und eine Lizenzgebühr vorab von 130 Mio. $ zahlen." },
-    { "icon": "lock", "titel": "Patente", "kurz": "Schutz bis in die 2040er.", "text": "Ein großes Patentpaket schützt vor allem den festen Keramik-Separator. Wichtige Patente laufen laut Jahresbericht zwischen 2034 und 2043 aus." }
+    { "icon": "lock", "titel": "Patentpaket", "kurz": "Mehr als 180 US-Patente und Anträge.", "text": "Ende 2025: mehr als 180 US-Patente und -Anträge, mehr als 220 im Ausland. Wichtige Patente laufen 2034 bis 2043 aus; ob sie eine Serienfertigung schützen, ist offen." }
   ],
   "risiken": [
     { "icon": "down", "titel": "Hohe Verluste", "kurz": "435,1 Mio. $ Minus im Jahr 2025.", "text": "Im dritten Quartal 2026 lag der Nettoverlust bei 84,5 Mio. $. Seit der Gründung 2010 summieren sich die Verluste auf rund 3,8 Mrd. $. Verluste sind bis zur Serienfertigung zu erwarten." },
@@ -27,9 +27,34 @@
     "richtig": 1,
     "text": "Die Zellen werden ohne Anode gebaut. Beim ersten Laden bildet sich eine dünne Schicht aus Lithium-Metall."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "car", "titel": "Wer zahlt", "text": "Autohersteller; bisher zahlt die VW-Tochter PowerCo, bis zu 75,4 Mio. $ für Entwicklungsziele." },
+      { "icon": "key", "titel": "Wofür", "text": "Lizenz auf die QSE-5-Zelle: PowerCo soll zunächst bis 40, höchstens 85 GWh im Jahr fertigen dürfen." },
+      { "icon": "loop", "titel": "Wie das Geld fließt", "text": "Erst Zahlungen je Meilenstein, dann 130 Mio. $ Lizenzgebühr vorab, später laufende Lizenzgebühren." }
+    ],
+    "beleg": [0, 4]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Noch kein verkauftes Produkt, nur Muster: Umsatz bis 30.09.2026 null; große Zellhersteller entwickeln laut Jahresbericht oft ebenfalls Festkörperzellen.",
+    "worauf": [
+      { "icon": "flask", "titel": "Serienreife", "text": "Die Pilotlinie in San Jose läuft seit Februar 2026 an; Serienfertigung ist laut Jahresbericht nicht bewiesen." },
+      { "icon": "key", "titel": "PowerCo-Lizenz", "text": "Der Lizenzvertrag mit 130 Mio. $ Vorabgebühr ist noch nicht unterschrieben und hängt an Meilensteinen." },
+      { "icon": "wallet", "titel": "Geld", "text": "819,8 Mio. $ Liquidität Ende September 2026; laut Quartalsbericht reicht das für mindestens zwölf Monate." }
+    ],
+    "beleg": [0, 3]
+  },
+  "zuletzt": [
+    { "datum": "2026-07-16", "art": "sonstiges", "text": "PowerCo-Vertrag geändert: Zahlungen nur noch bei erreichten Meilensteinen, insgesamt höchstens 75,4 Mio. $ (inklusive bereits gezahlter Beträge).", "beleg": [4] },
+    { "datum": "2026-10-21", "art": "ergebnis", "text": "Quartal bis 30.09.2026: Nettoverlust 84,5 Mio. $, Liquidität 819,8 Mio. $; weiterhin kein Umsatz.", "beleg": [2] }
+  ],
   "belege": [
     { "titel": "QuantumScape: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1811414/000119312526071556/qs-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "Motley Fool: QuantumScape (QS) Q4 2025 Earnings Call Transcript", "url": "https://www.fool.com/earnings/call-transcripts/2026/02/11/quantumscape-qs-q4-2025-earnings-call-transcript/", "abgerufen": "2026-12-06" },
-    { "titel": "QuantumScape: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1811414/000119312526427862/qs-ex99_1.htm", "abgerufen": "2026-12-09" }
+    { "titel": "QuantumScape: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1811414/000119312526427862/qs-ex99_1.htm", "abgerufen": "2026-12-09" },
+    { "titel": "QuantumScape: Quartalsbericht bis 30.09.2026 (Form 10-Q, Liquidität, Umsatz, PowerCo)", "url": "https://www.sec.gov/Archives/edgar/data/1811414/000119312526430428/qs-20260930.htm", "abgerufen": "2026-12-17" },
+    { "titel": "QuantumScape: Änderung der PowerCo-Vereinbarung (Form 8-K, Item 1.01, 16.07.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1811414/000119312526312381/qs-20260716.htm", "abgerufen": "2026-12-17" }
   ]
 }

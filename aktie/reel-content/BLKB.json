@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "BLKB",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Die Software, mit der Vereine und Stiftungen ihre *Spenden* sammeln.",
   "satz": "Ein US-Softwarehaus, das Programme für Spendenorganisationen, Stiftungen, Schulen und Kirchen anbietet: Spenderverwaltung, Buchhaltung und Zahlungen.",
@@ -20,7 +20,7 @@
   "staerken": [
     { "icon": "loop", "titel": "Fast nur wiederkehrend", "kurz": "98 % wiederkehrender Umsatz.", "text": "Kunden zahlen laufend für Abos und Zahlungsabwicklung. Das macht den Umsatz gut planbar." },
     { "icon": "pct", "titel": "Solide Marge", "kurz": "20,5 % operative Marge.", "text": "Im Quartal bis 30. September 2026 blieb ein operativer Gewinn von 60,0 Mio. $, das sind 20,5 % vom Umsatz von 292,6 Mio. $. Der Nettogewinn lag bei 46,1 Mio. $." },
-    { "icon": "lock", "titel": "Hohe Wechselkosten", "kurz": "Spenderdaten ziehen ungern um.", "text": "Wer jahrelang Spender, Zahlungen und Buchhaltung in einem System führt, wechselt nur mit viel Aufwand zu einem anderen Anbieter." }
+    { "icon": "lock", "titel": "Lange Verträge", "kurz": "Meist drei Jahre Laufzeit.", "text": "Die meisten Software-Kunden haben Dreijahresverträge mit festen jährlichen Preisanhebungen; über 20 % der Erneuerer binden sich vier Jahre oder länger." }
   ],
   "risiken": [
     { "icon": "key", "titel": "Datensicherheit", "kurz": "Hackerangriff im Jahr 2020.", "text": "2020 stahlen Angreifer Spenderdaten. Die SEC verhängte 2023 eine Strafe von 3 Mio. $, weil Blackbaud das Ausmaß zunächst irreführend dargestellt hatte." },
@@ -33,11 +33,35 @@
     "richtig": 1,
     "text": "Blackbaud arbeitet für Spendenorganisationen, Stiftungen, Schulen und Kirchen."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Spendenorganisationen, Stiftungen, Schulen und Firmen mit Sozialprojekten." },
+      { "icon": "cloud", "titel": "Wofür", "text": "Cloud-Software für Spender, Buchhaltung und Programme, dazu Zahlungsabwicklung." },
+      { "icon": "loop", "titel": "Wie das Geld fließt", "text": "Meist Dreijahres-Abo (rund 64 % vom Umsatz), dazu Zahlungsgebühren (rund 34 %)." }
+    ],
+    "beleg": [5]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Spenderdaten, Zahlungen und Buchhaltung hängen zusammen, Verträge laufen meist drei Jahre: 2025 blieben rund 92 % des Vertragsumsatzes erhalten.",
+    "vergleich": [
+      { "name": "Microsoft", "text": "Im Jahresbericht als allgemeiner Software-Anbieter genannt, der in Teilen des Geschäfts konkurriert." },
+      { "name": "Salesforce.com", "text": "Im Jahresbericht als allgemeiner Software-Anbieter genannt, der in Teilen des Geschäfts konkurriert." },
+      { "name": "GoFundMe", "text": "Im Jahresbericht als Spendenplattform für Privatpersonen genannt, die dort konkurriert, wo Spender direkt sammeln." }
+    ],
+    "beleg": [5]
+  },
+  "zuletzt": [
+    { "datum": "2026-12-01", "art": "sonstiges", "text": "8 Mio. Aktien von Clearlake für 414,16 Mio. $ zurückgekauft (51,77 $ je Aktie), bezahlt über die Kreditlinie.", "beleg": [4] },
+    { "datum": "2026-10-28", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 292,6 Mio. $, plus 4,1 %; Nettogewinn 46,1 Mio. $.", "beleg": [3] }
+  ],
   "belege": [
     { "titel": "Blackbaud: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.blackbaud.com/newsroom/article/blackbaud-announces-2025-fourth-quarter-and-full-year-results", "abgerufen": "2026-12-06" },
     { "titel": "SEC: Blackbaud zahlt 3 Mio. $ wegen irreführender Angaben zum Ransomware-Angriff (Pressemitteilung 2023-48)", "url": "https://www.sec.gov/news/press-release/2023-48", "abgerufen": "2026-12-06" },
     { "titel": "Nasdaq: Blackbaud's Q4 Earnings Surpass Estimates, Revenues Down Y/Y", "url": "https://www.nasdaq.com/articles/blackbauds-q4-earnings-surpass-estimates-revenues-down-y-y", "abgerufen": "2026-12-06" },
     { "titel": "SEC: Blackbaud Ergebnisse drittes Quartal 2026 (Anlage 99.1 zum 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1280058/000128005826000029/blkbq32026exhibit991.htm", "abgerufen": "2026-12-09" },
-    { "titel": "SEC: Blackbaud 8-K vom 1. Dezember 2026 (Aktienrückkauf von Clearlake, Kredit)", "url": "https://www.sec.gov/Archives/edgar/data/1280058/000128005826000035/blkb-20261201.htm", "abgerufen": "2026-12-09" }
+    { "titel": "SEC: Blackbaud 8-K vom 1. Dezember 2026 (Aktienrückkauf von Clearlake, Kredit)", "url": "https://www.sec.gov/Archives/edgar/data/1280058/000128005826000035/blkb-20261201.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Blackbaud: Jahresbericht 2025 (Form 10-K, Item 1 Business, Competition, Gross Dollar Retention)", "url": "https://www.sec.gov/Archives/edgar/data/1280058/000128005826000006/blkb-20251231.htm", "abgerufen": "2026-12-17" }
   ]
 }

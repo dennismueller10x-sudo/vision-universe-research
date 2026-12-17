@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "NUAI",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Aus einer Heliumfirma soll ein *Rechenzentrum*-Bauer werden.",
   "satz": "Früher Helium und Erdgas in New Mexico, heute plant die Firma in Westtexas einen Rechenzentrums-Campus mit eigener Stromversorgung.",
@@ -33,9 +33,36 @@
     "richtig": 0,
     "text": "Bis August 2025 hieß die Firma New Era Helium. Mit dem neuen Namen kam der Schwenk zu Rechenzentren."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Künftig KI-Konzerne als Mieter; bisher gibt es nur eine unverbindliche Absichtserklärung."},
+      {"icon": "chip", "titel": "Wofür", "text": "Rechenzentrums-Gelände mit Land, Strom und Glasfaser in Texas, geplant für über 1 Gigawatt."},
+      {"icon": "wallet", "titel": "Wie das Geld fließt", "text": "Geplant ist langfristige Miete; bisher nur kleine Gaseinnahmen: 0,15 Mio. $ im 3. Quartal 2026."}
+    ],
+    "beleg": [0, 2, 3]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Ein Campus ohne unterschriebenen Mieter schützt noch nichts: Umsatz im 3. Quartal 2026 nur 0,15 Mio. $, Nettoverlust seit Jahresbeginn 47,9 Mio. $.",
+    "worauf": [
+      {"icon": "users", "titel": "Mietvertrag", "text": "Am 12.11.2026 lag nur eine unverbindliche Absichtserklärung vor; der Vertrag für Phase 1 ist in Verhandlung."},
+      {"icon": "bolt", "titel": "Strom ab 2027", "text": "Liefervertrag mit Luminant über bis zu 207 MW für 20 Jahre; Strom laut Firma ab dem 3. Quartal 2027."},
+      {"icon": "wallet", "titel": "Geld für den Bau", "text": "Im Oktober 2026 kamen rund 64 Mio. $ aus einer Aktienplatzierung; für den Strom stehen 116 Mio. $ Sicherheit."}
+    ],
+    "beleg": [3, 2, 4]
+  },
+  "zuletzt": [
+    {"datum": "2026-09-18", "art": "sonstiges", "text": "Stromliefervertrag mit Luminant über 200 bis 207 MW für 20 Jahre; Bedingungen bis Ende 2027.", "beleg": [4]},
+    {"datum": "2026-10-28", "art": "sonstiges", "text": "Aktienplatzierung über rund 64 Mio. $ zu 2,75 $ je Aktie; mit dem Erlös werden Darlehen zurückgezahlt.", "beleg": [5]},
+    {"datum": "2026-11-12", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 0,15 Mio. $, Nettoverlust 16,6 Mio. $ nach 5,8 Mio. $ im Vorjahresquartal.", "beleg": [2, 3]}
+  ],
   "belege": [
     { "titel": "New Era Energy & Digital: Jahresbericht 2025 (Form 10-K, PDF)", "url": "https://s25.q4cdn.com/652716748/files/doc_financials/2025/q4/NUAI-New-Era-Energy-Digital-Inc-Annual-report-pursuant-to-Section-13-or-15-d-10-K-2026-03-12-pdf_.pdf", "abgerufen": "2026-12-06" },
     { "titel": "Business Wire: New Era Energy & Digital Files Form 10-K for Fiscal Year 2025", "url": "https://www.businesswire.com/news/home/20260311995007/en/New-Era-Energy-Digital-Files-Form-10-K-for-Fiscal-Year-2025", "abgerufen": "2026-12-06" },
-    { "titel": "New Era Energy & Digital: Ergebnis-Mitteilung drittes Quartal 2026 (8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/2028336/000121390026118324/ea031194701ex99-1.htm", "abgerufen": "2026-12-09" }
+    { "titel": "New Era Energy & Digital: Ergebnis-Mitteilung drittes Quartal 2026 (8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/2028336/000121390026118324/ea031194701ex99-1.htm", "abgerufen": "2026-12-09" },
+    { "titel": "New Era Energy & Digital: Quartalsbericht bis 30.09.2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/2028336/000119312526456806/nuai-20260930.htm", "abgerufen": "2026-12-17" },
+    { "titel": "New Era Energy & Digital: Stromliefervertrag mit Luminant (Form 8-K, Item 1.01, 21.09.2026)", "url": "https://www.sec.gov/Archives/edgar/data/2028336/000121390026101642/ea0305716-8k_newera.htm", "abgerufen": "2026-12-17" },
+    { "titel": "New Era Energy & Digital: Aktienplatzierung rund 64 Mio. $ (Form 8-K, Item 1.01, 29.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/2028336/000121390026113530/ea0310066-8k_newera.htm", "abgerufen": "2026-12-17" }
   ]
 }

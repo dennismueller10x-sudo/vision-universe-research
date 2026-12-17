@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "IEP",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Ein Mischkonzern, der vor allem eine *Ölraffinerie* ist.",
   "satz": "Beteiligungsgesellschaft von Carl Icahn: Raffinerien und Dünger, Autowerkstätten, Immobilien, Wursthüllen, Heimtextilien und Pharma.",
@@ -44,10 +44,38 @@
     "richtig": 0,
     "text": "Viskase produziert Hüllen aus Zellulose und Kunststoff für Wurst und andere Fleischwaren."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Händler, Bahnen, Landwirte und Mieter; Energie stand 2025 für 83 % der Nettoumsätze." },
+      { "icon": "factory", "titel": "Wofür", "text": "Benzin, Diesel, Dünger, Wursthüllen, Heimtextilien, Pharma und Mietflächen; dazu Eigengeld in Fonds." },
+      { "icon": "loop", "titel": "Wie das Geld fließt", "text": "Energie bucht den Umsatz bei Lieferung zum Marktpreis; Mieten laufen; Fonds folgen ihren Anlagen." }
+    ],
+    "beleg": [4]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Ein Mischkonzern ohne gemeinsames Produkt; Benzin, Diesel und Dünger sind laut Bericht Rohstoffe mit Marktpreis. 2025: 299 Mio. $ Nettoverlust bei 9,7 Mrd. $ Umsatz.",
+    "worauf": [
+      { "icon": "drop", "titel": "Preise für Öl und Dünger", "text": "Das Ergebnis folgt den Marktpreisen; im 3. Quartal 2026 kosteten Absicherungen der Fonds 522 Mio. $." },
+      { "icon": "factory", "titel": "Zwei Raffinerien neu", "text": "CVR Energy zahlte am 15.12.2026 rund 4,8 Mrd. $ für zwei Raffinerien, finanziert mit Anleihen, Krediten, Aktien." },
+      { "icon": "bank", "titel": "Schulden der Holding", "text": "4.415 Mio. $ Holding-Schulden gegen 921 Mio. $ Bargeld (30.09.2026); Ausschüttung 0,50 $ je Anteil." }
+    ],
+    "beleg": [4, 5]
+  },
+  "zuletzt": [
+    { "datum": "2026-12-15", "art": "uebernahme", "text": "CVR Energy schließt den Kauf der Raffinerien St. Paul Park und Mandan von Marathon ab; rund 4,84 Mrd. $ in bar.", "beleg": [6] },
+    { "datum": "2026-08-20", "art": "verkauf", "text": "Verkauf der Werkstattkette Pep Boys an Mavis Tire abgeschlossen: rund 700 Mio. $ Preis, 645 Mio. $ netto, 215 Mio. $ Gewinn vor Steuern.", "beleg": [5, 7] },
+    { "datum": "2026-11-03", "art": "ergebnis", "text": "Quartal bis 30.09.2026: Nettoverlust 225 Mio. $ bei 3,2 Mrd. $ Umsatz; Ausschüttung 0,50 $ je Anteil erklärt.", "beleg": [3] }
+  ],
   "belege": [
     { "titel": "Icahn Enterprises: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://finviz.com/news/321544/icahn-enterprises-lp-nasdaq-iep-today-announced-its-fourth-quarter-and-full-year-2025-financial-results", "abgerufen": "2026-12-06" },
     { "titel": "Icahn Enterprises L.P.: Jahresbericht 2025 (Form 10-K, Spartenübersicht)", "url": "https://fortune.com/company-assets/823/quartr/annual-report-10-k-d81ec-2026-02-26-11-02-05.pdf", "abgerufen": "2026-12-06" },
     { "titel": "Icahn Enterprises L.P. Today Announced Its Fourth Quarter and Full Year 2025 Financial Results", "url": "https://www.nasdaq.com/press-release/icahn-enterprises-lp-nasdaq-iep-today-announced-its-fourth-quarter-and-full-year-2025", "abgerufen": "2026-12-06" },
-    { "titel": "Icahn Enterprises: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/813762/000110465926121660/tm2628850d1_ex99-1.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Icahn Enterprises: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/813762/000110465926121660/tm2628850d1_ex99-1.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Icahn Enterprises: Jahresbericht 2025 (Form 10-K, Item 1 Business, Energy, Umsatzerfassung)", "url": "https://www.sec.gov/Archives/edgar/data/813762/000110465926019821/tmb-20251231x10k.htm", "abgerufen": "2026-12-17" },
+    { "titel": "Icahn Enterprises: Quartalsbericht bis 30.09.2026 (Form 10-Q, Pep Boys, CVR-Kauf)", "url": "https://www.sec.gov/Archives/edgar/data/813762/000110465926122308/tmb-20260930x10q.htm", "abgerufen": "2026-12-17" },
+    { "titel": "Icahn Enterprises: Abschluss des CVR-Kaufs zweier Raffinerien (Form 8-K, Item 2.01, 15.12.2026)", "url": "https://www.sec.gov/Archives/edgar/data/813762/000110465926137429/tm2629898d3_8k.htm", "abgerufen": "2026-12-17" },
+    { "titel": "Icahn Enterprises: Abschluss des Verkaufs von Pep Boys (Form 8-K, 20.08.2026)", "url": "https://www.sec.gov/Archives/edgar/data/813762/000110465926099264/tm2623713d1_8k.htm", "abgerufen": "2026-12-17" }
   ]
 }

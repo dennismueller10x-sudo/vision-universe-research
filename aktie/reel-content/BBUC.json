@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "BBUC",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Eine Aktie, hinter der Dutzende *Firmen* aus vielen Branchen stehen.",
   "satz": "Brookfield Business kauft Unternehmen in Industrie und Dienstleistung, führt sie über Jahre und verkauft manche wieder.",
@@ -33,9 +33,34 @@
     "richtig": 1,
     "text": "Der Konzern kauft Unternehmen in Industrie und Dienstleistung, verbessert sie und verkauft manche später wieder."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Kunden der Beteiligungen, vor allem in den USA, Europa, Brasilien, Australien und Kanada." },
+      { "icon": "factory", "titel": "Wofür", "text": "Dienste, Infrastruktur, Industrie: 2025 Umsatz 27,5 Mrd. $, davon Industrie 14,9 Mrd. $." },
+      { "icon": "loop", "titel": "Wie das Geld fließt", "text": "Gewinne und Ausschüttungen der Beteiligungen, dazu Verkaufserlöse; Ziel laut Bericht: Wertzuwachs." }
+    ],
+    "beleg": [3]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Der Bericht führt 25 Beteiligungen in ganz verschiedenen Märkten auf, einen gemeinsamen Schutz nennt er nicht; bei Zukäufen konkurrieren größere Fonds.",
+    "worauf": [
+      { "icon": "loop", "titel": "Zukäufe und Verkäufe", "text": "Verkäufe und Ausschüttungen brachten 2026 bis November rund 1,4 Mrd. $; Zukäufe laufen gegen größere Fonds." },
+      { "icon": "chart", "titel": "Ergebnis der Beteiligungen", "text": "Bereinigtes EBITDA 2025: 2.409 Mio. $ nach 2.565 Mio. $; Nettogewinn der Aktionäre in neun Monaten 2026: 95 Mio. $." },
+      { "icon": "bank", "titel": "Abhängig von Brookfield", "text": "Zukäufe hängen laut Bericht davon ab, dass Brookfield passende Gelegenheiten findet und Kapital bereitstellt." }
+    ],
+    "beleg": [3, 2]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-05", "art": "verkauf", "text": "Verkauf der Baufirma Multiplex abgeschlossen: rund 500 Mio. $ in bar, laut Mitteilung nach Quartalsende.", "beleg": [2] },
+    { "datum": "2026-11-05", "art": "uebernahme", "text": "Anteil von 15 % an Reliance Worldwide vereinbart (rund 225 Mio. $); World Freight und Gregg Distributors abgeschlossen.", "beleg": [2] },
+    { "datum": "2026-11-05", "art": "ergebnis", "text": "Drittes Quartal 2026: Nettogewinn der Aktionäre 18 Mio. $, bereinigtes EBITDA 594 Mio. $ nach 575 Mio. $.", "beleg": [2] }
+  ],
   "belege": [
     { "titel": "Brookfield Business Partners: Ergebnisse Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.financialcontent.com/article/gnwcq-2026-1-30-brookfield-business-partners-reports-2025-year-end-results", "abgerufen": "2026-12-06" },
     { "titel": "Finviz: Brookfield Business Partners Reports 2025 Year End Results", "url": "https://finviz.com/news/293134/brookfield-business-partners-reports-2025-year-end-results", "abgerufen": "2026-12-06" },
-    { "titel": "Brookfield Business Corporation: Ergebnisse drittes Quartal 2026 (Form 6-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1654795/000117184326007144/exh_991.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Brookfield Business Corporation: Ergebnisse drittes Quartal 2026 (Form 6-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1654795/000117184326007144/exh_991.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Brookfield Business Corporation: Jahresbericht 2025 (Form 20-F, Item 4 Business Overview, Risk Factors)", "url": "https://www.sec.gov/Archives/edgar/data/1654795/000162828026022148/bbu-20251231.htm", "abgerufen": "2026-12-17" }
   ]
 }

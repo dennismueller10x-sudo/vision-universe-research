@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "NPCE",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Ein Implantat im Kopf, das Hirnströme liest und bei Anfällen *gegensteuert*.",
   "satz": "Ein Medizintechnik-Unternehmen, dessen Implantat bei Epilepsie die Hirnströme überwacht und Anfällen mit feinen Stromstößen entgegenwirkt.",
@@ -33,9 +33,32 @@
     "richtig": 1,
     "text": "Das seit 2018 verkaufte Modell hält im Schnitt fast elf Jahre. Danach wird es in einem neuen Eingriff ersetzt."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "health", "titel": "Wer zahlt", "text": "Epilepsiezentren bestellen das Implantat; Versicherer erstatten Eingriff und Nachsorge." },
+      { "icon": "brain", "titel": "Wofür", "text": "Ein Implantat im Kopf zeichnet Hirnströme auf und reagiert bei Anfallsbeginn mit Stromstößen." },
+      { "icon": "loop", "titel": "Wie das Geld fließt", "text": "Erlös je Gerät und Service; nach fast 11 Jahren ist die Batterie leer und ein Ersatzgerät fällig." }
+    ],
+    "beleg": [0]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["lizenz"],
+    "satz": "Laut NeuroPace zeichnen die Konkurrenzgeräte keine Hirnströme auf und stimulieren nach festem Plan; das RNS reagiert auf Anfälle. Bruttomarge: 77 % (2025), 74 % (2024).",
+    "vergleich": [
+      { "name": "LivaNova (VNS)", "text": "Reizt laut NeuroPace den Vagusnerv nach festem Zeitplan, ohne Hirnströme aufzuzeichnen." },
+      { "name": "Medtronic (DBS)", "text": "Reizt laut NeuroPace eine feste Stelle tief im Gehirn nach festem Zeitplan." }
+    ],
+    "beleg": [0]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-12", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 23,1 Mio. $ (RNS-System +1,4 %), Verlust 3,3 Mio. $; Jahresprognose angepasst auf 91 bis 92 Mio. $.", "beleg": [2] },
+    { "datum": "2026-07-28", "art": "zulassung", "text": "Die US-Behörde FDA nennt den Zulassungsantrag für generalisierte Epilepsie in jetziger Form nicht genehmigungsfähig und fordert mehr Studiendaten.", "beleg": [3] }
+  ],
   "belege": [
     { "titel": "NeuroPace: Jahresbericht 2025 (Form 10-K, Geschäft, Umsatz, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1528287/000152828726000011/npce-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "NeuroPace: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1528287/000152828726000008/exhibit991_q42025earningsr.htm", "abgerufen": "2026-12-06" },
-    { "titel": "NeuroPace: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1528287/000152828726000037/exhibit991_q32026earningsr.htm", "abgerufen": "2026-12-09" }
+    { "titel": "NeuroPace: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1528287/000152828726000037/exhibit991_q32026earningsr.htm", "abgerufen": "2026-12-09" },
+    { "titel": "NeuroPace: Mitteilung zum FDA-Bescheid über den Antrag für generalisierte Epilepsie (Form 8-K, 28.07.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1528287/000119312526321083/d138221d8k.htm", "abgerufen": "2026-12-17" }
   ]
 }

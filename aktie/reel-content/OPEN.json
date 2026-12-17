@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "OPEN",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Eine Tech-Firma, die *Häuser* kauft und wieder verkauft.",
   "satz": "Opendoor kauft in den USA Eigenheime direkt von ihren Besitzern über ein Online-Angebot und verkauft sie danach weiter.",
@@ -33,11 +33,38 @@
     "richtig": 1,
     "text": "Es waren 4.865 Häuser, nach 1.169 im Vorjahresquartal. Verkauft wurden 2.728."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Eigentümer, die ihr Haus abgeben (Servicegebühr), und Käufer des fertigen Hauses."},
+      {"icon": "home", "titel": "Wofür", "text": "Opendoor kauft das Haus, bessert es aus und gibt es weiter ab; dazu Titel- und Treuhanddienste."},
+      {"icon": "wallet", "titel": "Wie das Geld fließt", "text": "Umsatz bei Eigentumsübergang; Ankäufe laufen über Kreditlinien, besichert durch die Häuser."}
+    ],
+    "beleg": [5, 6]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Trotz Online-Angebot laufen laut Jahresbericht rund 99 % der Transaktionen offline; 2025 blieben 350 Mio. $ Bruttogewinn bei 4,37 Mrd. $ Umsatz.",
+    "worauf": [
+      {"icon": "home", "titel": "Hauspreise", "text": "Der Bestand an Häusern stieg von 925 Mio. $ Ende 2025 auf 2,57 Mrd. $ Ende September 2026."},
+      {"icon": "bank", "titel": "Finanzierung", "text": "Ankäufe laufen über besicherte Kreditlinien; im August 2026 kamen 650 Mio. $ Wandelanleihen bis 2030 dazu."},
+      {"icon": "scale", "titel": "Marge je Haus", "text": "Im dritten Quartal 2026 blieben 38 Mio. $ Bruttogewinn bei 1,02 Mrd. $ Umsatz."}
+    ],
+    "beleg": [5, 6]
+  },
+  "zuletzt": [
+    {"datum": "2026-08-19", "art": "sonstiges", "text": "Opendoor gibt Wandelanleihen über 650 Mio. $ aus (0 % Zins, fällig August 2030).", "beleg": [7]},
+    {"datum": "2026-10-21", "art": "chefwechsel", "text": "Firmenchef Kaz Nejatian wird zusätzlich Präsident; Lucas Matheson gibt das Amt ab.", "beleg": [1]},
+    {"datum": "2026-11-05", "art": "ergebnis", "text": "Im dritten Quartal 2026 lag der Umsatz bei 1,02 Mrd. $, der Nettoverlust bei 218 Mio. $.", "beleg": [0]}
+  ],
   "belege": [
     { "titel": "Opendoor: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1801169/000180116926000027/q32026formxex991earningsre.htm", "abgerufen": "2026-12-09" },
     { "titel": "Opendoor: Form 8-K Item 5.02, Präsident (21.10.2026, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1801169/000114036126040415/ef20084206_8k.htm", "abgerufen": "2026-12-09" },
     { "titel": "HousingWire: Opendoor 2025 – Umsatz, Verlust, gekaufte und verkaufte Häuser", "url": "https://www.housingwire.com/articles/opendoor-2025-loss-profit/", "abgerufen": "2026-12-06" },
     { "titel": "RISMedia: Opendoor positive on achieving goals despite mixed earnings report", "url": "https://www.rismedia.com/2026/02/20/opendoor-positive-on-achieving-goals-despite-mixed-earnings-report/", "abgerufen": "2026-12-06" },
-    { "titel": "Opendoor Investor Relations: Q4 2025 Open House", "url": "https://investor.opendoor.com/news-releases/news-release-details/q4-2025-open-house-opendoor-20-does-what-it-said-it-would-do", "abgerufen": "2026-12-06" }
+    { "titel": "Opendoor Investor Relations: Q4 2025 Open House", "url": "https://investor.opendoor.com/news-releases/news-release-details/q4-2025-open-house-opendoor-20-does-what-it-said-it-would-do", "abgerufen": "2026-12-06" },
+    {"titel": "Opendoor: Jahresbericht 2025 (Form 10-K, Item 1 Business)", "url": "https://www.sec.gov/Archives/edgar/data/1801169/000180116926000010/open-20251231.htm", "abgerufen": "2026-12-17"},
+    {"titel": "Opendoor: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1801169/000180116926000028/open-20260930.htm", "abgerufen": "2026-12-17"},
+    {"titel": "Opendoor: Form 8-K vom 19.08.2026 (Wandelanleihen, Item 1.01)", "url": "https://www.sec.gov/Archives/edgar/data/1801169/000114036126033739/ef20080596_8k.htm", "abgerufen": "2026-12-17"}
   ]
 }
