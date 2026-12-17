@@ -163,9 +163,9 @@
       "cik": "0001505497",
       "name": "BioRestorative Therapies, Inc.",
       "sic": "8090",
-      "rawFacts": 13525,
-      "mappedFacts": 4797,
-      "unmappedFacts": 8960,
+      "rawFacts": 13796,
+      "mappedFacts": 5139,
+      "unmappedFacts": 9116,
       "calendarYears": 17,
       "industry": null,
       "industryMetrics": {},
@@ -208,8 +208,8 @@
           ]
         },
         "long_term_debt": {
-          "annualPeriods": 2,
-          "quarterlyPeriods": 6,
+          "annualPeriods": 11,
+          "quarterlyPeriods": 36,
           "firstAvailablePeriod": "2010-12-31",
           "lastAvailablePeriod": "2021-12-31",
           "historyYears": 11.0
@@ -236,11 +236,11 @@
           "historyYears": 14.0
         },
         "short_term_debt": {
-          "annualPeriods": 0,
-          "quarterlyPeriods": 0,
-          "firstAvailablePeriod": null,
-          "lastAvailablePeriod": null,
-          "historyYears": 0.0
+          "annualPeriods": 11,
+          "quarterlyPeriods": 41,
+          "firstAvailablePeriod": "2010-12-31",
+          "lastAvailablePeriod": "2021-12-31",
+          "historyYears": 11.0
         },
         "stockholders_equity": {
           "annualPeriods": 18,
@@ -257,11 +257,11 @@
           "historyYears": 15.0
         },
         "total_debt": {
-          "annualPeriods": 0,
-          "quarterlyPeriods": 0,
-          "firstAvailablePeriod": null,
-          "lastAvailablePeriod": null,
-          "historyYears": 0.0,
+          "annualPeriods": 10,
+          "quarterlyPeriods": 35,
+          "firstAvailablePeriod": "2010-12-31",
+          "lastAvailablePeriod": "2021-12-31",
+          "historyYears": 11.0,
           "derivedFrom": [
             [
               "total_debt"
@@ -274,46 +274,48 @@
         }
       },
       "quality": {
-        "HIGH": 482
+        "HIGH": 570,
+        "MEDIUM": 3
       },
       "pit": {
         "state": "PIT_READY",
-        "datableValues": 482,
-        "resolvedValues": 482
+        "datableValues": 573,
+        "resolvedValues": 573
       },
       "qualitySummary": {
-        "rules_version": "1.0.0",
-        "total": 9495,
+        "rules_version": "1.1.0",
+        "total": 9620,
         "by_severity": {
-          "INFO": 8960,
-          "WARNING": 535
+          "INFO": 9116,
+          "WARNING": 504
         },
         "by_code": {
-          "CONCEPT_DISAGREEMENT": 170,
+          "CONCEPT_DISAGREEMENT": 123,
           "PERIOD_MISMATCH": 2,
-          "RESTATEMENT_CONFLICT": 149,
+          "RESTATEMENT_CONFLICT": 165,
           "UNEXPECTED_DURATION": 214,
-          "UNKNOWN_CONCEPT": 8960
+          "UNKNOWN_CONCEPT": 9116
         }
       },
       "latestFiling": {
-        "accession": "0001493152-26-023126",
-        "filing_date": "2026-05-14",
-        "form": "10-Q",
-        "periodic_filings": 65
+        "accession": "0001213900-26-130193",
+        "filing_date": "2026-12-16",
+        "form": "10-K/A",
+        "periodic_filings": 66,
+        "acceptance_datetime": "2026-12-16T22:26:30.000Z"
       },
       "versions": {
         "normalization_schema": "1.0.0",
-        "normalization_logic": "1.9.0",
-        "formula": "1.2.0",
+        "normalization_logic": "1.20.0",
+        "formula": "1.6.0",
         "provider_adapter": "sec-edgar-1.0.0",
-        "quality_rules": "1.0.0",
+        "quality_rules": "1.1.0",
         "metric_registry": {
           "schema_version": 1,
-          "mapping_version": "1.5.0"
+          "mapping_version": "1.12.0"
         }
       },
-      "sourceDigest": "95a10c79dc8fd2c988dd10d876d2967fadda1431e694253e09eb0655c55e84b0",
+      "sourceDigest": "edcf56a217c4e40c936a42a5b4ff34bf66672799a937ead71ae8e8637b55699e",
       "issuerId": "iss_cik_0001505497"
     },
     {

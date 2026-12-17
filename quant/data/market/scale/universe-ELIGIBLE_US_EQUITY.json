@@ -1,18 +1,18 @@
 {
- "generatedAt": "2026-12-16T06:22:30.590Z",
+ "generatedAt": "2026-12-17T06:22:34.597Z",
  "gate": "ELIGIBLE_US_EQUITY",
  "derivedFrom": "quant/data/market/scale/universe-FULL_UNIVERSE.json",
  "derivedFromSha256": "cb1203a26108baddb3923f3afd313b795bc64648628fccc027dfdac58c891451",
  "version": "us-security-master-1.3.0",
- "today": "2026-12-16",
+ "today": "2026-12-17",
  "method": "PRODUCT_ELIGIBILITY_LAYER",
  "provider": "tiingo",
- "actualSize": 5765,
+ "actualSize": 5761,
  "counts": {
-  "ELIGIBLE": 5045,
+  "ELIGIBLE": 5042,
   "SEPARATE_CLASS": 683,
-  "REVIEW": 37,
-  "EXCLUDED_NOT_LISTED_HERE": 2070
+  "REVIEW": 36,
+  "EXCLUDED_NOT_LISTED_HERE": 2074
  },
  "note": "Abgeleitet, nicht gepflegt. Die Mitgliedschaft steht in universe-FULL_UNIVERSE.json und bleibt dort vollstaendig. Verdachtsfaelle (REVIEW) sind enthalten und markiert.",
  "securities": [
@@ -41395,26 +41395,6 @@
    "startDate": "2007-12-27",
    "selection": "ruleBased",
    "productEligibility": "ELIGIBLE"
-  },
-  {
-   "securityId": "ref_NWE",
-   "ticker": "NWE",
-   "company": null,
-   "exchange": "NASDAQ",
-   "country": "US",
-   "currency": "USD",
-   "assetType": "Stock",
-   "instrumentType": "COMMON_STOCK",
-   "active": true,
-   "providerSymbol": "NWE",
-   "provider": "tiingo",
-   "sector": null,
-   "sectorStatus": "SOURCE_MISSING",
-   "industry": null,
-   "industryStatus": "SOURCE_MISSING",
-   "startDate": "2007-12-28",
-   "selection": "ruleBased",
-   "productEligibility": "REVIEW"
   },
   {
    "securityId": "ref_DAN",
@@ -87414,7 +87394,7 @@
    "industryStatus": "SOURCE_MISSING",
    "startDate": "2021-08-27",
    "selection": "ruleBased",
-   "productEligibility": "ELIGIBLE"
+   "productEligibility": "REVIEW"
   },
   {
    "securityId": "ref_SPRC",
@@ -97837,26 +97817,6 @@
    "productEligibility": "REVIEW"
   },
   {
-   "securityId": "ref_AZI",
-   "ticker": "AZI",
-   "company": null,
-   "exchange": "NASDAQ",
-   "country": "US",
-   "currency": "USD",
-   "assetType": "Stock",
-   "instrumentType": "COMMON_STOCK",
-   "active": true,
-   "providerSymbol": "AZI",
-   "provider": "tiingo",
-   "sector": null,
-   "sectorStatus": "SOURCE_MISSING",
-   "industry": null,
-   "industryStatus": "SOURCE_MISSING",
-   "startDate": "2024-08-28",
-   "selection": "appendedFrom:US_SECURITY_MASTER",
-   "productEligibility": "ELIGIBLE"
-  },
-  {
    "securityId": "ref_BBNX",
    "ticker": "BBNX",
    "company": null,
@@ -104297,26 +104257,6 @@
    "productEligibility": "SEPARATE_CLASS"
   },
   {
-   "securityId": "ref_JBDI",
-   "ticker": "JBDI",
-   "company": null,
-   "exchange": "NASDAQ",
-   "country": "US",
-   "currency": "USD",
-   "assetType": "Stock",
-   "instrumentType": "COMMON_STOCK",
-   "active": true,
-   "providerSymbol": "JBDI",
-   "provider": "tiingo",
-   "sector": null,
-   "sectorStatus": "SOURCE_MISSING",
-   "industry": null,
-   "industryStatus": "SOURCE_MISSING",
-   "startDate": "2024-08-27",
-   "selection": "appendedFrom:US_SECURITY_MASTER",
-   "productEligibility": "REVIEW"
-  },
-  {
    "securityId": "ref_JBS",
    "ticker": "JBS",
    "company": null,
@@ -109493,26 +109433,6 @@
    "industry": null,
    "industryStatus": "SOURCE_MISSING",
    "startDate": "2026-02-24",
-   "selection": "appendedFrom:US_SECURITY_MASTER",
-   "productEligibility": "ELIGIBLE"
-  },
-  {
-   "securityId": "ref_QNME",
-   "ticker": "QNME",
-   "company": null,
-   "exchange": "NASDAQ",
-   "country": "US",
-   "currency": "USD",
-   "assetType": "Stock",
-   "instrumentType": "COMMON_STOCK",
-   "active": true,
-   "providerSymbol": "QNME",
-   "provider": "tiingo",
-   "sector": null,
-   "sectorStatus": "SOURCE_MISSING",
-   "industry": null,
-   "industryStatus": "SOURCE_MISSING",
-   "startDate": "2024-06-28",
    "selection": "appendedFrom:US_SECURITY_MASTER",
    "productEligibility": "ELIGIBLE"
   },

@@ -335,7 +335,12 @@
       source: "Liquide US-Aktien (≥ 20 Mio. USD Umsatz, ≥ 5 USD) · Tagesschluss" };
   }
 
+  /* Rotation (Owner 17.12.2026): Die KGV-Karte erscheint nicht in drei Ausgaben hintereinander.
+     War sie in den beiden letzten Ausgaben dabei, setzt sie aus und macht Platz für andere Themen. */
+  var VALUATION_PAUSE = 2;
   function cardValuation(inp, session) {
+    var recent = (inp.recentCards || []).slice(0, VALUATION_PAUSE);
+    if (recent.length && recent.some(function (ids) { return (ids || []).indexOf("valuation") >= 0; })) return null;
     var rows = [];
     MEGACAPS.forEach(function (t) {
       var s = inp.stocks[t], f = inp.sec[t];
