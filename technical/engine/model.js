@@ -584,7 +584,27 @@
    * Index aus dem Screener-Datensatz: eine Rechnung fuer Erzeuger (build-screener.mjs) und Rueckfall im Browser.
    * presets = Trefferzahl je Vorlage; focusUnion = Titel in mindestens einer Fokus-Vorlage (je hoechstens 500, wie die Anzeige).
    */
-  function homeIndex(artifact) {
+  /* „Heute neu im Chart“ (Startseite): bis zu sechs Titel mit einer neuen Formation der letzten fuenf Tage. Gemeinsam fuer den
+     Erzeuger (index-v1.json, Feld fresh) und die Seite (Rueckfall ohne fresh): die Startseite laedt dafuer nicht mehr den vollen
+     Screener-Datensatz (~1 MB uebers Netz, 17.12.2026). Nur gehandelte Werte ab 10 $ ohne Tagessprung ueber 15 %;
+     juengstes Ereignis zuerst, bestaetigte Ausbrueche mit Richtung vor Erkennungen, dann hoeheres relatives Volumen. */
+  var FRESH_SKIP = { SUPPORT_TRENDLINE: 1, RESISTANCE_TRENDLINE: 1, ASCENDING_CHANNEL: 1, DESCENDING_CHANNEL: 1, GAP_UP: 1, GAP_DOWN: 1 };
+  function freshList(ds, asOf, spark, max) {
+    var C = ds.cols, cut = asOf ? new Date(Date.parse(asOf) - 5 * 864e5).toISOString().slice(0, 10) : "", pick = [], sp = {};
+    if (spark && Array.isArray(spark.s)) spark.s.forEach(function (t, i) { sp[t] = spark.spark[i]; });
+    for (var i = 0; i < ds.size; i++) {
+      if (!C.fresh[i] || C.frozenSince[i] || !C.formations[i]) continue;
+      var f = C.formations[i].filter(function (x) { return !FRESH_SKIP[x[0]] && (x[3] || x[2]) >= cut; })[0];
+      if (f && C.hasVolume[i] && C.close[i] >= 10 && !(Math.abs(C.chg1d[i]) > 0.15) && !C.suspectJumpAt[i]) pick.push({ i: i, f: f, at: f[3] || f[2], dir: f[1] === "CONFIRMED" && f[4] ? 1 : 0, vol: isNum(C.relVol[i]) ? C.relVol[i] : 0 });
+    }
+    pick.sort(function (a, b) { return a.at < b.at ? 1 : a.at > b.at ? -1 : b.dir - a.dir || b.vol - a.vol; });
+    return pick.slice(0, max || 6).map(function (p) {
+      var row = ds.row(p.i), o = { s: row.s, n: row.n, chg1d: isNum(row.chg1d) ? row.chg1d : null, f: p.f };
+      if (sp[row.s]) o.sp = sp[row.s];
+      return o;
+    });
+  }
+  function homeIndex(artifact, spark) {
     var ds = Q.createDataset(artifact), presets = {}, union = {};
     Q.PRESETS.forEach(function (p) {
       var r = Q.evaluate(ds, Object.assign({}, p.query, { limit: 500 }));
@@ -592,12 +612,12 @@
       if (FOCUS.indexOf(p.id) >= 0) r.indices.forEach(function (i) { union[i] = 1; });
     });
     return { schemaVersion: INDEX_SCHEMA, asOf: artifact.asOf, count: artifact.count, s: artifact.cols.s.slice(), n: artifact.cols.n.slice(),
-      presets: presets, focusUnion: Object.keys(union).length, templates: TPL ? TPL.counts(ds) : {} };
+      presets: presets, focusUnion: Object.keys(union).length, templates: TPL ? TPL.counts(ds) : {}, fresh: freshList(ds, artifact.asOf, spark) };
   }
 
   var api = {
     SCREENER_PATH: SCREENER_PATH, META_PATH: META_PATH, SPARK_PATH: SPARK_PATH, EVIDENCE_PATH: EVIDENCE_PATH, evidenceText: evidenceText,
-    SIGNAL_EVIDENCE_PATH: SIGNAL_EVIDENCE_PATH, READING_TEXT: READING_TEXT, READING_SHORT: READING_SHORT, signalEvidenceText: signalEvidenceText, signalEvidenceSummary: signalEvidenceSummary, INDEX_PATH: INDEX_PATH, INDEX_SCHEMA: INDEX_SCHEMA, FOCUS: FOCUS, RANKS: RANKS, homeIndex: homeIndex, LONG_DIR: LONG_DIR, STORE_KEY: STORE_KEY, LAST_KEY: LAST_KEY,
+    SIGNAL_EVIDENCE_PATH: SIGNAL_EVIDENCE_PATH, READING_TEXT: READING_TEXT, READING_SHORT: READING_SHORT, signalEvidenceText: signalEvidenceText, signalEvidenceSummary: signalEvidenceSummary, INDEX_PATH: INDEX_PATH, INDEX_SCHEMA: INDEX_SCHEMA, FOCUS: FOCUS, RANKS: RANKS, homeIndex: homeIndex, freshList: freshList, LONG_DIR: LONG_DIR, STORE_KEY: STORE_KEY, LAST_KEY: LAST_KEY,
     PATTERN_PILLS: PATTERN_PILLS, STATE_BADGE: STATE_BADGE, TREND_PILLS: TREND_PILLS, trendLabel: trendLabel,
     parseRoute: parseRoute, chartHref: chartHref, technicalShard: technicalShard, technicalPaths: technicalPaths,
     defaultState: defaultState, stateFromParams: stateFromParams, paramsFromState: paramsFromState, queryFromState: queryFromState,

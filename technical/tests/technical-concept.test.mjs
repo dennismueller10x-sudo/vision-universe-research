@@ -122,7 +122,7 @@ test("Entscheidung 10: Markt heute aus der gemeinsamen Quelle (market-pulse.json
 
 test("Kleinform im Konzept-Stil: Mini-Charts nutzen VUChart.sparkline (neongrüne Fläche, Endpunkt), keine schwarze Einzellinie", () => {
   assert.doesNotMatch(app, /Chart\.sparkline\(/, "kein technical/ui/chart.js#sparkline in der Oberfläche");
-  assert.match(app, /VC\.sparkline\(sparkMap\[row\.s\], \{ width: 220, height: 80 \}\)/, "Karte „Heute neu im Chart“ (Prototyp: Verlauf 220 × 80 über die ganze Kartenbreite)");
+  assert.match(app, /VC\.sparkline\(spark, \{ width: 220, height: 80 \}\)/, "Karte „Heute neu im Chart“ (Prototyp: Verlauf 220 × 80 über die ganze Kartenbreite)");
 });
 
 test("Markt heute als Ampel in Neonfarben (Owner 10.11.2026): Zustand aus dem Urteil, drei Lichter in der Zustandsfarbe; seit dem Prototyp #technical im Fenster der Kopfkachel", () => {

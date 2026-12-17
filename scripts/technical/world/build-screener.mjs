@@ -220,7 +220,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const { artifact, meta, spark } = build({ limit, tickers });
   meta.runtimeSec = Math.round((Date.now() - started) / 1000);
   /* Datenvertrag (docs/technical/DATA_CONTRACT.md): bei einem Verstoss wird nichts geschrieben, der letzte gueltige Stand bleibt. */
-  const index = Model.homeIndex(artifact), verdict = Contract.check(artifact, meta, index, spark);
+  const index = Model.homeIndex(artifact, spark), verdict = Contract.check(artifact, meta, index, spark);
   if (!verdict.ok) {
     console.error("Datenvertrag verletzt (" + Contract.CONTRACT_VERSION + "): " + JSON.stringify(verdict.counts));
     verdict.errors.slice(0, 20).forEach((e) => console.error("  " + JSON.stringify(e)));
