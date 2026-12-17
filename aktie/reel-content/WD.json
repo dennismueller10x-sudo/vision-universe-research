@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "WD",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Vermittelt Kredite für Mietshäuser und kassiert dann *jahrelang* Gebühren.",
   "satz": "Ein Finanzierer für Wohnanlagen und Gewerbeimmobilien, der Kredite vermittelt und betreut und als Makler beim Immobilienhandel hilft.",
@@ -36,9 +36,33 @@
     "richtig": 2,
     "text": "Der Kapitalmarkt brachte 647,0 Mio. $, mehr als die Hälfte vom Umsatz (1.234,3 Mio. $)."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Eigentümer und Entwickler von Mietshäusern; 2025 kamen 19 % des Volumens von neuen Kunden."},
+      {"icon": "building", "titel": "Wofür", "text": "Kredite über Fannie Mae, Freddie Mac und HUD, Vermittlung an Versicherer, Immobilienverkäufe."},
+      {"icon": "loop", "titel": "Wie das Geld fließt", "text": "Gebühr beim Abschluss, danach Betreuungsgebühr, solange der Kredit läuft."}
+    ],
+    "beleg": [3, 2]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["lizenz"],
+    "satz": "Nur 25 Kreditgeber sind für Fannie Maes DUS-Programm zugelassen; Walker & Dunlop betreut 144,0 Mrd. $ Kredite (Rang 6 laut MBA, Ende 2025).",
+    "vergleich": [
+      {"name": "Wells Fargo", "text": "Im Jahresbericht als Wettbewerber genannt; Bankentöchter können bei Kunden mit Konto im Vorteil sein."},
+      {"name": "CBRE", "text": "Im Jahresbericht als Wettbewerber im Immobiliengeschäft genannt."}
+    ],
+    "beleg": [3]
+  },
+  "zuletzt": [
+    {"datum": "2026-11-05", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 298,4 Mio. $, minus 12 %; Nettoverlust 37,3 Mio. $.", "beleg": [2]},
+    {"datum": "2026-09-30", "art": "chefwechsel", "text": "Operativchef Stephen Theobald kündigt den Ruhestand zum 31.03.2027 an; seine Aufgaben werden verteilt.", "beleg": [4]}
+  ],
   "belege": [
     { "titel": "Walker & Dunlop: Ergebnisse viertes Quartal 2025 (Form 8-K, Anlage 99.1, mit Sparten)", "url": "https://www.sec.gov/Archives/edgar/data/1497770/000110465926019956/wd-20260226xex99d1.htm", "abgerufen": "2026-12-06" },
     { "titel": "Walker & Dunlop Reports Fourth Quarter 2025 Financial Results (Business Wire)", "url": "https://www.businesswire.com/news/home/20260226132891/en/Walker-Dunlop-Reports-Fourth-Quarter-2025-Financial-Results", "abgerufen": "2026-12-06" },
-    { "titel": "Walker & Dunlop: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/0001497770/000110465926122928/wd-ex99d1.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Walker & Dunlop: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/0001497770/000110465926122928/wd-ex99d1.htm", "abgerufen": "2026-12-09" },
+    {"titel": "Walker & Dunlop: Jahresbericht 2025 (Form 10-K, Item 1 Business, Competition)", "url": "https://www.sec.gov/Archives/edgar/data/1497770/000110465926020249/wd-20251231x10k.htm", "abgerufen": "2026-12-17"},
+    {"titel": "Walker & Dunlop: Form 8-K vom 06.10.2026, Ruhestand des Operativchefs (Item 5.02)", "url": "https://www.sec.gov/Archives/edgar/data/1497770/000110465926114073/tm2627044d1_8k.htm", "abgerufen": "2026-12-17"}
   ]
 }

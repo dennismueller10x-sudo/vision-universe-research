@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "UPST",
-  "stand": "2026-12-10",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Bei den meisten Krediten entscheidet hier *kein* Mensch mehr mit.",
   "satz": "Ein US-Finanztechnikunternehmen, das Kreditanträge mit KI-Modellen bewertet und die Kredite an Banken, Kreditgenossenschaften und Investoren vermittelt.",
@@ -17,6 +17,39 @@
     "einheit": "%",
     "text": "364,0 Mio. $ von 370,5 Mio. $ Umsatz waren Gebühren, rund 98 %. Der Rest stammt aus anderen Erlösen."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Kreditgeber wie Banken und Kreditgenossenschaften sowie Investoren zahlen Gebühren." },
+      { "icon": "brain", "titel": "Wofür", "text": "Eine KI bewertet Kreditanträge, vermittelt die Kredite und betreut sie danach." },
+      { "icon": "card", "titel": "Wie das Geld fließt", "text": "Gebühr je vermitteltem Kredit, dazu Gebühren fürs Betreuen; 2025: 950 Mio. $." }
+    ],
+    "beleg": [3]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Die Banken sind nicht exklusiv gebunden: Die drei größten Partner brachten 2025 61 % der Gebühren, und Upstart schrieb 2023 und 2024 Verluste.",
+    "worauf": [
+      { "icon": "bank", "titel": "Drei große Partner", "text": "Sie vergaben 2025 83 % der Kredite; die Verträge sind nicht exklusiv." },
+      { "icon": "coin", "titel": "Geld der Investoren", "text": "2025 kauften Investoren 64 % der Kredite; über 50 % der Mittel sind fest zugesagt." },
+      { "icon": "building", "titel": "Eigene Bank", "text": "Upstart Bank ist geplant; der Start hängt von Genehmigungen der Aufsicht ab." }
+    ],
+    "beleg": [3, 4]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-10-16",
+      "art": "sonstiges",
+      "text": "Kreditlinie bis 200 Mio. $ bei MUFG, um die geplante Upstart Bank mit Startkapital auszustatten.",
+      "beleg": [4]
+    },
+    {
+      "datum": "2026-11-03",
+      "art": "chefwechsel",
+      "text": "Die Leiterin der Buchhaltung geht zum 30.11.2026; Finanzchefin Blankmeyer übernimmt vorläufig.",
+      "beleg": [5]
+    }
+  ],
   "staerken": [
     { "icon": "gear", "titel": "Weitgehend automatisch", "kurz": "Rund 90 % ohne menschliche Prüfung.", "text": "Laut Upstart liefen im 3. Quartal 2026 rund 90 % der Kredite vollautomatisch, vom Antrag bis zur Zusage. Das spart Zeit und Personal." },
     { "icon": "up", "titel": "Stark gewachsen", "kurz": "Rekord: 574.089 Kredite im Quartal.", "text": "Im 3. Quartal 2026 vermittelte Upstart 574.089 Kredite, 34 % mehr als im Vorjahresquartal. Das Volumen lag bei rund 4,1 Mrd. $." },
@@ -36,6 +69,9 @@
   "belege": [
     { "titel": "Business Wire: Upstart Announces Fourth Quarter and Full Year 2025 Results", "url": "https://www.businesswire.com/news/home/20260210627474/en/Upstart-Announces-Fourth-Quarter-and-Full-Year-2025-Results", "abgerufen": "2026-12-06" },
     { "titel": "Upstart Investor Relations: Ergebnisse viertes Quartal und Gesamtjahr 2025", "url": "https://ir.upstart.com/news-releases/news-release-details/upstart-announces-fourth-quarter-and-full-year-2025-results", "abgerufen": "2026-12-06" },
-    { "titel": "Upstart: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1647639/000164763926000083/upst991prq32026.htm", "abgerufen": "2026-12-10" }
+    { "titel": "Upstart: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1647639/000164763926000083/upst991prq32026.htm", "abgerufen": "2026-12-10" },
+    { "titel": "SEC: Upstart, Jahresbericht 10-K für 2025", "url": "https://www.sec.gov/Archives/edgar/data/1647639/000164763926000027/upst-20251231.htm", "abgerufen": "2026-12-17" },
+    { "titel": "SEC: Upstart, 8-K vom 20.10.2026 (Item 1.01, Kreditlinie)", "url": "https://www.sec.gov/Archives/edgar/data/1647639/000164763926000071/upst-20261016.htm", "abgerufen": "2026-12-17" },
+    { "titel": "SEC: Upstart, 8-K vom 09.11.2026 (Item 5.02, Buchhaltungschefin)", "url": "https://www.sec.gov/Archives/edgar/data/1647639/000164763926000086/upst-20261103.htm", "abgerufen": "2026-12-17" }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "AVLN",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Bekannte Lungenmittel, nur zum *Einatmen* statt zum Schlucken.",
   "satz": "Biotech-Firma aus Boston, die bewährte Mittel gegen Lungenfibrose als Inhalation entwickelt, damit sie direkt in der Lunge wirken.",
@@ -27,9 +27,33 @@
     "richtig": 1,
     "text": "Avalyn entwickelt inhalierbare Formen von Pirfenidon und Nintedanib, damit sie direkt in der Lunge wirken."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "wallet", "titel": "Wer zahlt", "text": "Noch niemand: kein Umsatz; Geld kam aus Aktien, Wandelanleihen und einem Kredit." },
+      { "icon": "flask", "titel": "Wofür", "text": "Eingeatmete Formen von Pirfenidon (AP01) und Nintedanib (AP02) gegen Lungenfibrose." },
+      { "icon": "clock", "titel": "Wie das Geld fließt", "text": "Ohne Zulassung kein Umsatz; bis dahin Studienkosten: 29,7 Mio. $ Verlust im 3. Quartal 2026." }
+    ],
+    "beleg": [3,  4]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Avalyn hat kein zugelassenes Mittel und keinen Umsatz; die Studien MIST und AURA sollen 2027 Ergebnisse liefern, das Geld reicht laut Firma bis 2029.",
+    "worauf": [
+      { "icon": "cal", "titel": "Studiendaten 2027", "text": "MIST (Phase 2b, 398 Patienten): 2. Halbjahr 2027. AURA (Phase 2, 160 geplant): Ende 2027." },
+      { "icon": "wallet", "titel": "Geld bis 2029", "text": "386,6 Mio. $ Ende September 2026; laut Firma reicht das bis 2029." },
+      { "icon": "health", "titel": "Neben dem Standard", "text": "Es gibt drei zugelassene Mittel (Pirfenidon, Nintedanib, Nerandomilast); Avalyn muss sich daneben bewähren." }
+    ],
+    "beleg": [3,  4]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-12", "art": "ergebnis", "text": "Drittes Quartal 2026: Verlust 29,7 Mio. $ nach 23,6 Mio. $ im Vorjahr; Barmittel und Wertpapiere 386,6 Mio. $.", "beleg": [2] }
+  ],
   "belege": [
     { "titel": "Avalyn: Ergebnisse drittes Quartal 2026 (Pressemitteilung)", "url": "https://biospace.com/press-releases/avalyn-reports-third-quarter-2026-financial-results-and-recent-business-highlights", "abgerufen": "2026-12-07" },
     { "titel": "Avalyn: Quartalsbericht Q3 2026 (Mitteilung über Finviz)", "url": "https://finviz.com/news/421644/avalyn-reports-third-quarter-2026-financial-results-and-recent-business-highlights", "abgerufen": "2026-12-07" },
-    { "titel": "Avalyn: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1540171/000119312526457053/ck0001540171-ex99_1.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Avalyn: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1540171/000119312526457053/ck0001540171-ex99_1.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Avalyn: Quartalsbericht zum 30. September 2026 (Form 10-Q, Studien, Geldreichweite)", "url": "https://www.sec.gov/Archives/edgar/data/1540171/000119312526457071/ck0001540171-20260930.htm", "abgerufen": "2026-12-17" },
+    { "titel": "Avalyn: Börsenprospekt Form 424B4 vom 30.04.2026 (Business, zugelassene Mittel)", "url": "https://www.sec.gov/Archives/edgar/data/1540171/000119312526197686/424b4.htm", "abgerufen": "2026-12-17" }
   ]
 }
