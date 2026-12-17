@@ -559,6 +559,8 @@ function teilBild(pfad) {
 
 // Auch für den Aktienreport im Web (scripts/report-mag7.mjs): `aktiv` markiert den Menüpunkt, `kopf` hängt Stil/Skript an.
 export function seite({pfad, titel, beschreibung, ld, body, bild, newsHtml, aktiv = 'ratgeber', kopf = ''}) {
+  // Tabellen auf dem Handy seitlich wischbar (Owner 17.12.2026): jede rg-tab in einen Rahmen mit Scrollen.
+  body = body.replace(/<table class="rg-tab"([^>]*)>([\s\S]*?)<\/table>/g, '<div class="rg-tab-w" tabindex="0" role="region" aria-label="Tabelle, seitlich wischbar"><table class="rg-tab"$1>$2</table></div>');
   const tiefe = pfad.split('/').length - 1, pre = '../'.repeat(tiefe), url = `${SITE}/${pfad.replace('index.html', '')}`;
   const c = chrome(newsHtml, tiefe, aktiv);
   const og = bild || teilBild(pfad) || `${SITE}/assets/share/news.jpg`;
