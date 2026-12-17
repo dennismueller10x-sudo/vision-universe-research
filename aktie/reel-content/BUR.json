@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "BUR",
-  "stand": "2026-12-10",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Diese Firma bezahlt fremde *Gerichtsprozesse* – und verdient am Urteil mit.",
   "satz": "Ein Finanzierer für Rechtsstreitigkeiten: Burford zahlt Kosten von Klagen und erhält bei Erfolg einen Teil der erstrittenen Summe.",
@@ -12,7 +12,7 @@
     { "icon": "bank", "name": "Vermögen" }
   ],
   "staerken": [
-    { "icon": "star", "titel": "Großer Spezialist", "kurz": "Finanzierer rund ums Recht.", "text": "Burford beschreibt sich als führenden globalen Finanzierer und Vermögensverwalter mit Fokus auf Recht." },
+    { "icon": "star", "titel": "Großer Spezialist", "kurz": "Finanzierer rund ums Recht.", "text": "Burford nennt sich im Jahresbericht den größten reinen Geldgeber für Rechtsstreitigkeiten, gemessen am Portfolio von 7,5 Mrd. $. Marktanteile nennt der Bericht nicht." },
     { "icon": "dollar", "titel": "Viele Rückflüsse", "kurz": "Drittes Quartal 2026 stärker.", "text": "Im dritten Quartal 2026 lag der Konzernumsatz laut Mitteilung bei 135 Mio. $, nach 69 Fällen mit Rückflüssen 2025. Burford baute zudem 100 Mio. $ Schulden ab." },
     { "icon": "users", "titel": "Auch fremdes Geld", "kurz": "Vermögensverwaltung für Anleger.", "text": "Burford verwaltet auch Fonds für andere Anleger." }
   ],
@@ -27,11 +27,30 @@
     "richtig": 1,
     "text": "Burford zahlt Kosten von Rechtsstreitigkeiten und bekommt bei Erfolg einen Teil des Ergebnisses."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Große Unternehmen und Anwaltskanzleien; Burford steigt selten unter 5 Mio. $ je Fall ein."},
+      {"icon": "scale", "titel": "Wofür", "text": "Burford zahlt Anwaltskosten großer Streitfälle oder gibt vorab Geld auf den erhofften Erlös."},
+      {"icon": "wallet", "titel": "Wie das Geld fließt", "text": "Geld kommt, wenn ein Fall endet (Vergleich, Urteil); dazu Gebühren für verwaltete Fonds."}
+    ],
+    "beleg": [1]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Burford finanziert nur große Streitfälle, selten unter 5 Mio. $, und nennt sich größten reinen Geldgeber dafür (Portfolio 7,5 Mrd. $); Rivalen nennen kaum Zahlen.",
+    "beleg": [1]
+  },
+  "zuletzt": [
+    {"datum": "2026-09-17", "art": "sonstiges", "text": "Burford gibt Anleihen über 300 Mio. $ zu 8,000 % bis 2029 aus und will damit die 6,250-%-Anleihe von 2028 zurückzahlen.", "beleg": [5]},
+    {"datum": "2026-11-04", "art": "ergebnis", "text": "Drittes Quartal 2026: Nettogewinn 34,3 Mio. $; auf neun Monate ein Verlust von 1,59 Mrd. $ wegen der Aufhebung des YPF-Urteils.", "beleg": [2, 3]}
+  ],
   "belege": [
     { "titel": "Burford Capital: Präsentation Gesamtjahr 2025 (8-K, Exhibit 99.2)", "url": "https://www.sec.gov/Archives/edgar/data/1714174/000171417426000006/bur-20260226xex992.htm", "abgerufen": "2026-12-06" },
     { "titel": "Burford Capital: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1714174/000171417426000007/bur-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "Burford Capital: Ergebnismitteilung drittes Quartal 2026 (8-K, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1714174/000171417426000111/bur-20261104xex991.htm", "abgerufen": "2026-12-09" },
     { "titel": "Burford Capital: Quartalsbericht 30.09.2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/1714174/000171417426000112/bur-20260930.htm", "abgerufen": "2026-12-10" },
-    { "titel": "Burford Capital: Mitteilung zur Berufungsentscheidung YPF (8-K, 27.03.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1714174/000171417426000040/bur-20260327xex991.htm", "abgerufen": "2026-12-10" }
+    { "titel": "Burford Capital: Mitteilung zur Berufungsentscheidung YPF (8-K, 27.03.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1714174/000171417426000040/bur-20260327xex991.htm", "abgerufen": "2026-12-10" },
+    {"titel": "Burford Capital: Form 8-K vom 17.09.2026 (Anleihe über 300 Mio. $, Item 1.01)", "url": "https://www.sec.gov/Archives/edgar/data/1714174/000171417426000101/bur-20260917.htm", "abgerufen": "2026-12-17"}
   ]
 }

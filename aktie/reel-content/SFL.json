@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "SFL",
-  "stand": "2026-12-10",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Vermietet Tanker, Autofrachter und sogar *Bohrinseln*.",
   "satz": "Eine Schiffsfinanzierungs- und Reedereigesellschaft, die Schiffe und Bohrinseln kauft und sie über lange Verträge an Betreiber vermietet.",
@@ -33,11 +33,53 @@
     "richtig": 1,
     "text": "Ende 2025 waren 30 der 57 Schiffe und Anlagen Containerschiffe, dazu kommen 14 große Tanker und sieben Autofrachter."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Über 10 Kunden, darunter Maersk, MSC, Hapag-Lloyd, ConocoPhillips und Volkswagen." },
+      { "icon": "box", "titel": "Wofür", "text": "Schiffe und Bohrinseln, die SFL besitzt und für Reedereien und Ölfirmen bereitstellt." },
+      { "icon": "cal", "titel": "Wie das Geld fließt", "text": "Feste Charterraten über Jahre: 5,0 Mrd. $ Bestand, im Schnitt 7,1 Jahre; teils Gewinnbeteiligung." }
+    ],
+    "beleg": [5, 1]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Charter-Märkte sind laut 20-F hart umkämpft (Preis, Alter, Zustand); Schutz bieten nur laufende Verträge: 5,0 Mrd. $ Bestand, im Schnitt 7,1 Jahre.",
+    "worauf": [
+      { "icon": "loop", "titel": "Anschlussverträge", "text": "Endet ein Vertrag, gelten Marktraten, oder das Schiff wird verkauft; im Oktober 2026 sieben Tanker an Trafigura." },
+      { "icon": "shield", "titel": "Kundenbonität", "text": "58 % des festen Bestands (Ende September 2026) stammen von Kunden mit Investment-Grade-Rating." },
+      { "icon": "coin", "titel": "Neue Schiffe", "text": "Wachstum braucht Kapital: Im Oktober 2026 kamen Neubauten für rund 365 Mio. $ dazu (Container, Ammoniak)." }
+    ],
+    "beleg": [5, 1]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-10-07",
+      "art": "verkauf",
+      "text": "SFL gibt vier LR2- und drei Suezmax-Tanker an Trafigura ab; Nettoerlös rund 275 Mio. $, erwarteter Buchgewinn rund 175 Mio. $.",
+      "beleg": [6]
+    },
+    {
+      "datum": "2026-10-28",
+      "art": "uebernahme",
+      "text": "SFL bestellt zwei Containerschiffe und einen Ammoniak-Tanker für rund 365 Mio. $, jeweils mit langen Chartern.",
+      "beleg": [7]
+    },
+    {
+      "datum": "2026-11-04",
+      "art": "ergebnis",
+      "text": "3. Quartal 2026: Umsatz rund 202 Mio. $, Nettogewinn 37 Mio. $ (0,26 $ je Aktie).",
+      "beleg": [1]
+    }
+  ],
   "belege": [
     { "titel": "SFL – Q4 2025 Earnings Release (SEC Form 6-K)", "url": "https://www.sec.gov/Archives/edgar/data/1289877/000128987726000002/sfl-q42025earningsrelease.htm", "abgerufen": "2026-12-09" },
     { "titel": "SFL – Q3 2026 Earnings Release (SEC Form 6-K)", "url": "https://www.sec.gov/Archives/edgar/data/1289877/000128987726000042/sfl-earningsreleaseq32026.htm", "abgerufen": "2026-12-10" },
     { "titel": "SFL – Fourth Quarter 2025 Results (GlobeNewswire)", "url": "https://www.globenewswire.com/news-release/2026/02/11/3236053/0/en/SFL-Fourth-Quarter-2025-Results.html", "abgerufen": "2026-12-06" },
     { "titel": "SFL – Fourth Quarter 2025 Results (Nasdaq)", "url": "https://www.nasdaq.com/press-release/sfl-fourth-quarter-2025-results-2026-02-11", "abgerufen": "2026-12-06" },
-    { "titel": "SFL (SFL) Q4 2025 Earnings Call Transcript", "url": "https://www.aol.com/articles/sfl-sfl-q4-2025-earnings-161153277.html", "abgerufen": "2026-12-06" }
+    { "titel": "SFL (SFL) Q4 2025 Earnings Call Transcript", "url": "https://www.aol.com/articles/sfl-sfl-q4-2025-earnings-161153277.html", "abgerufen": "2026-12-06" },
+    { "titel": "SFL: Jahresbericht 2025 (Form 20-F, Item 4 Business, Customers, Competition)", "url": "https://www.sec.gov/Archives/edgar/data/1289877/000128987726000008/sfl-20251231.htm", "abgerufen": "2026-12-17" },
+    { "titel": "SFL: Verkauf von vier LR2- und drei Suezmax-Tankern an Trafigura (Form 6-K, 07.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1289877/000128987726000034/sfl-saleoffourlr2andthrees.htm", "abgerufen": "2026-12-17" },
+    { "titel": "SFL: Neubauten und Langzeit-Charter, zwei Containerschiffe und ein Ammoniak-Tanker (Form 6-K, 28.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1289877/000128987726000039/sflnewbuildagreementsandlo.htm", "abgerufen": "2026-12-17" }
   ]
 }

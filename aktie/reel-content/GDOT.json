@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "GDOT",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Eine Bank, die meist *unsichtbar* in fremden Apps arbeitet.",
   "satz": "Ein US-Finanztechnik-Konzern mit eigener Bank: Prepaid-Karten, das Digitalkonto GO2bank und Bankdienste, die Partnerfirmen in ihre Apps einbauen.",
@@ -38,7 +38,7 @@
   },
   "staerken": [
     { "icon": "up", "titel": "Kräftiges Wachstum", "kurz": "Umsatz +21 % im Jahr 2025.", "text": "Der Umsatz stieg auf 2,08 Mrd. $, getragen vom Partnergeschäft. Auch im dritten Quartal 2026 wuchs er um 21 %." },
-    { "icon": "bank", "titel": "Eigene Bank im Haus", "kurz": "Lizenz statt Mietbank.", "text": "Green Dot ist eine registrierte Bank-Holding. Partner bekommen Konten und Karten aus einer Hand, ohne eigene Banklizenz." },
+    { "icon": "bank", "titel": "Eigene Bank im Haus", "kurz": "Eigene Bank als Herausgeber.", "text": "Green Dot ist eine registrierte Bank-Holding und gibt die Konten und Karten über die eigene Bank aus. Zu den größten Partnern zählen laut Jahresbericht Apple, Intuit, Dayforce und Amazon." },
     { "icon": "users", "titel": "Viele aktive Konten", "kurz": "3,42 Mio. Ende 2025.", "text": "Über Privat- und Partnergeschäft nutzten Ende 2025 rund 3,42 Mio. Menschen aktiv ein Konto oder eine Karte von Green Dot." }
   ],
   "risiken": [
@@ -56,10 +56,33 @@
     "richtig": 0,
     "text": "CommerceOne soll die Bank übernehmen, Smith Ventures das Fintech-Geschäft. Die Aktionäre stimmten im Juni 2026 zu."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Partnerfirmen wie Apple oder Intuit, Privatkunden, Arbeitgeber und Steuerdienste."},
+      {"icon": "card", "titel": "Wofür", "text": "Konten, Prepaid-Karten, Bargeld-Einzahlung und Auszahlung von Löhnen oder Steuererstattungen."},
+      {"icon": "dollar", "titel": "Wie das Geld fließt", "text": "Gebühren je Vorgang und Karte, Entgelte der Partner und Zinsen auf Einlagen bei der eigenen Bank."}
+    ],
+    "beleg": [4, 2]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Green Dot muss laut Jahresbericht mit kostenlosen Konten von Chime mithalten, und ein einziger Partner stand 2025 für rund 63 % des Umsatzes.",
+    "worauf": [
+      {"icon": "users", "titel": "Ein Partner trägt das Geschäft", "text": "Ein Banking-Partner brachte 2025 rund 63 % des Umsatzes, im 3. Quartal 2026 sogar 74 %."},
+      {"icon": "card", "titel": "Gratis-Konten der Konkurrenz", "text": "Laut Bericht bieten Anbieter wie Chime kostenlose Konten und gewinnen Marktanteil."},
+      {"icon": "scale", "titel": "Aufspaltung geplant", "text": "Das Zahlungsgeschäft soll für 690 Mio. $ an Smith Ventures gehen, die Bank an CommerceOne."}
+    ],
+    "beleg": [4, 2]
+  },
+  "zuletzt": [
+    {"datum": "2026-11-09", "art": "ergebnis", "text": "Green Dot meldet für das dritte Quartal 2026 601,1 Mio. $ Umsatz (plus 21 %) und 7,4 Mio. $ Verlust.", "beleg": [1]}
+  ],
   "belege": [
     { "titel": "Green Dot: Ergebnisse viertes Quartal 2025 (Anlage 99.01 zum Formular 8-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1386278/000138627826000011/a12312025-exb9901earningsr.htm", "abgerufen": "2026-12-09" },
     { "titel": "Green Dot: Ergebnisse drittes Quartal 2026, Stand der Übernahme (Anlage 99.01 zum Formular 8-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1386278/000138627826000052/a09302026-exb9901earningsr.htm", "abgerufen": "2026-12-09" },
     { "titel": "Green Dot: Quartalsbericht drittes Quartal 2026 (Form 10-Q, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1386278/000138627826000054/gdot-20260930.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Green Dot und CommerceOne: Aktionäre billigen Übernahme (Anlage 99.1 zum Formular 8-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1386278/000114036126026125/ef20076604_ex99-1.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Green Dot und CommerceOne: Aktionäre billigen Übernahme (Anlage 99.1 zum Formular 8-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1386278/000114036126026125/ef20076604_ex99-1.htm", "abgerufen": "2026-12-09" },
+    {"titel": "Green Dot: Jahresbericht 2025 (Form 10-K, Abschnitte Business und Competition)", "url": "https://www.sec.gov/Archives/edgar/data/1386278/000138627826000015/gdot-20251231.htm", "abgerufen": "2026-12-17"}
   ]
 }

@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "RGR",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-26",
   "hook": "Ein Waffenhersteller, der keine Waffe *selbst* an Endkunden verkauft.",
   "satz": "Sturm, Ruger & Co. baut Gewehre, Pistolen und Revolver in den USA und verkauft sie über lizenzierte Großhändler an Waffenhändler.",
@@ -42,10 +42,36 @@
     "richtig": 2,
     "text": "Gewehre brachten 2025 rund 62 % des Umsatzes, Pistolen 26 %."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "truck", "titel": "Wer zahlt", "text": "Drei Großhändler nahmen 2025 zusammen 67 % der Waffen ab und beliefern die Händler."},
+      {"icon": "factory", "titel": "Wofür", "text": "Gewehre, Pistolen, Revolver und Flinten unter den Marken Ruger, Marlin und Glenfield."},
+      {"icon": "wallet", "titel": "Wie das Geld fließt", "text": "Ein Verkaufspreis je Waffe über Großhändler; Gussteile für Dritte unter 1 % vom Umsatz."}
+    ],
+    "beleg": [0]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Kunden vergleichen Waffen nach Neuheit, Qualität, Verfügbarkeit, Marke und Preis; einen festen Schutz nennt der Bericht nicht, die Bruttomarge lag 2025 bei 14,9 %.",
+    "worauf": [
+      {"icon": "truck", "titel": "Wenige Großhändler", "text": "Lipsey's, Sports South und Davidson's nahmen 2025 zusammen 67 % der Waffen ab."},
+      {"icon": "star", "titel": "Neue Modelle", "text": "Neuheiten der letzten zwei Jahre brachten in den ersten neun Monaten 2026 99,5 Mio. $, 24 % der Waffenumsätze."},
+      {"icon": "pct", "titel": "Menge und Verkaufspreis", "text": "Die Bruttomarge stieg von 14,9 % im Jahr 2025 auf 20,7 % im dritten Quartal 2026."}
+    ],
+    "beleg": [0, 4]
+  },
+  "zuletzt": [
+    {"datum": "2026-09-16", "art": "sonstiges", "text": "Ruger beendet seinen Aktionärsrechteplan schon am 16.09.2026 statt am 13.10.2026.", "beleg": [5]},
+    {"datum": "2026-11-04", "art": "ergebnis", "text": "Ruger meldet das dritte Quartal 2026: Umsatz 147,6 Mio. $ (plus 16,5 %), Bruttomarge 20,7 %.", "beleg": [4, 6]}
+  ],
   "belege": [
     { "titel": "Sturm, Ruger & Co.: Jahresbericht 2025 (Form 10-K, Umsatz nach Waffenart, Großkunden)", "url": "https://www.sec.gov/Archives/edgar/data/95029/000117494726000243/rgr-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "SEC EDGAR: Einreichung Form 10-K 2025 von Sturm, Ruger & Co.", "url": "https://www.sec.gov/Archives/edgar/data/95029/000117494726000243/0001174947-26-000243-index.htm", "abgerufen": "2026-12-06" }
     ,{"titel":"Beretta Holding: Teilangebot für Sturm, Ruger-Aktien, 44,80 $ je Aktie (Schedule TO-T, SEC)","url":"https://www.sec.gov/Archives/edgar/data/95029/000119380526001242/e665781_sctot-srci.htm","abgerufen":"2026-12-09"},
     {"titel":"Sturm, Ruger: Stellungnahme des Verwaltungsrats, neutral zum Angebot (Schedule 14D-9, SEC)","url":"https://www.sec.gov/Archives/edgar/data/95029/000207709626000271/ea0306719-01.htm","abgerufen":"2026-12-09"},
-    {"titel":"Sturm, Ruger: Quartalsbericht zum 26.09.2026 (Form 10-Q)","url":"https://www.sec.gov/Archives/edgar/data/95029/000207709626000304/ea0310317-10q_sturm.htm","abgerufen":"2026-12-09"}]
+    {"titel":"Sturm, Ruger: Quartalsbericht zum 26.09.2026 (Form 10-Q)","url":"https://www.sec.gov/Archives/edgar/data/95029/000207709626000304/ea0310317-10q_sturm.htm","abgerufen":"2026-12-09"},
+    {"titel": "Sturm, Ruger: Form 8-K vom 16.09.2026 (Rechteplan beendet, Items 1.01, 1.02, 3.03)", "url": "https://www.sec.gov/Archives/edgar/data/95029/000117494726000877/form8k-36350_rgr.htm", "abgerufen": "2026-12-17"},
+    {"titel": "Sturm, Ruger: Form 8-K vom 04.11.2026 (Ergebnis drittes Quartal, Item 2.02)", "url": "https://www.sec.gov/Archives/edgar/data/95029/000207709626000305/ea0310899-8k_sturm.htm", "abgerufen": "2026-12-17"}
+  ]
 }

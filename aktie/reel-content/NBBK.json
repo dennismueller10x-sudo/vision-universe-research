@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "NBBK",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Eine Bank, die seit *1892* im selben Vorort von Boston sitzt.",
   "satz": "Die Holding der Needham Bank: eine Gemeinschaftsbank aus dem Großraum Boston, die vor allem Immobilien- und Firmenkredite vergibt.",
@@ -33,11 +33,36 @@
     "richtig": 0,
     "text": "NB Bancorp kaufte Provident Bancorp mit der BankProv und kam so nach New Hampshire."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Privatleute, Firmen und Non-Profits im Raum Boston als Kreditnehmer und Einleger."},
+      {"icon": "building", "titel": "Wofür", "text": "Kredite für Gewerbe- und Mehrfamilienhäuser (40,7 %), Wohnen, Firmen und Bau; dazu Konten."},
+      {"icon": "wallet", "titel": "Wie das Geld fließt", "text": "Zinsüberschuss 71,4 Mio. $ im 3. Quartal 2026, dazu 5,1 Mio. $ Gebühren und sonstige Erträge."}
+    ],
+    "beleg": [0, 3]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Der Bericht nennt im Raum Boston viele Großbanken, Regional- und Gemeinschaftsbanken; ein Vorsprung ist nicht belegt. 10,6 % der Einlagen kommen über Vermittler.",
+    "worauf": [
+      {"icon": "pct", "titel": "Einlagenkosten", "text": "Vermittelte Einlagen: 692,6 Mio. $ von 6,52 Mrd. $ Einlagen (Sept. 2026); Zinskosten bestimmen die Marge."},
+      {"icon": "building", "titel": "Gewerbeimmobilien", "text": "Ende 2025 steckten 2,44 Mrd. $ der Kredite (40,7 %) in Gewerbe- und Mehrfamilienhäusern."},
+      {"icon": "chart", "titel": "Zinsmarge", "text": "Nettozinsmarge im 3. Quartal 2026: 3,97 % nach 4,00 % im Vorquartal."}
+    ],
+    "begruendung": "Der Bericht beschreibt einen dichten Markt ohne belegten Vorsprung; die Nettomarge lag im 3. Quartal 2026 bei 19 %, Zinsmarge und Einlagenkosten bestimmen das Ergebnis.",
+    "beleg": [0, 3]
+  },
+  "zuletzt": [
+    {"datum": "2026-10-15", "art": "ergebnis", "text": "Drittes Quartal 2026: Gewinn 23,1 Mio. $ nach 21,1 Mio. $ im Vorquartal; Einlagen 6,52 Mrd. $.", "beleg": [3]},
+    {"datum": "2026-11-06", "art": "sonstiges", "text": "NB Bancorp gibt Nachranganleihen über 100 Mio. $ aus (7,50 %, bis 2036), um Eigenkapital zu stützen.", "beleg": [5]}
+  ],
   "belege": [
     { "titel": "NB Bancorp: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1979330/000110465926022367/nbbk-20251231x10k.htm", "abgerufen": "2026-12-06" },
     { "titel": "NB Bancorp: Ergebnisse viertes Quartal 2025 (Pressemitteilung, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1979330/000110465926005790/nbbk-20260122xex99d1.htm", "abgerufen": "2026-12-06" },
     { "titel": "Needham Bank: Geschäftsbericht 2025", "url": "https://www.needhambank.com/about/news/2025-annual-report", "abgerufen": "2026-12-06" },
     { "titel": "NB Bancorp: Ergebnisse drittes Quartal 2026 (Pressemitteilung, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1979330/000110465926116250/nbbk-ex99d1.htm", "abgerufen": "2026-12-09" },
-    { "titel": "NB Bancorp: Quartalsbericht zum 30.09.2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/1979330/000110465926122645/nbbk-20260930x10q.htm", "abgerufen": "2026-12-09" }
+    { "titel": "NB Bancorp: Quartalsbericht zum 30.09.2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/1979330/000110465926122645/nbbk-20260930x10q.htm", "abgerufen": "2026-12-09" },
+    { "titel": "NB Bancorp: Form 8-K vom 06.11.2026 (Nachrangige Anleihen über 100 Mio. $, Item 1.01)", "url": "https://www.sec.gov/Archives/edgar/data/1979330/000110465926123880/nbbk-20261106x8k.htm", "abgerufen": "2026-12-17" }
   ]
 }

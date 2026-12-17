@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "ABX",
-  "stand": "2026-12-10",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Diese Firma kauft fremde *Lebensversicherungen* und kassiert später die Auszahlung.",
   "satz": "Abacus kauft älteren Menschen ihre Lebensversicherungen ab, verkauft sie an Investoren weiter oder hält sie selbst und verwaltet Fonds dafür.",
@@ -42,11 +42,31 @@
     "richtig": 1,
     "text": "Life Solutions, also Kauf, Handel und Halten von Policen, brachte 2025 rund 85 % des Umsatzes."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Investoren, die Policen von Abacus übernehmen, Fondsanleger und Kunden der Policenverwaltung."},
+      {"icon": "shield", "titel": "Wofür", "text": "Policen älterer Versicherter, Zielgruppe etwa ab 75 Jahren; sie erhalten sofort Bargeld."},
+      {"icon": "wallet", "titel": "Wie das Geld fließt", "text": "Gebühr auf den Nennwert, Spanne beim Weiterverkauf, Auszahlung bei selbst gehaltenen Policen."}
+    ],
+    "beleg": [0]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Über 30.000 Finanzberater bringen Abacus die Policen ihrer Kunden; laut 10-K lag der Marktanteil 2023 bei rund 26 %. 2024 gab es noch Verlust, 2025 Gewinn.",
+    "beleg": [0, 1]
+  },
+  "zuletzt": [
+    {"datum": "2026-06-29", "art": "sonstiges", "text": "Kreditvertrag erweitert: 75 Mio. $ zusätzliche Darlehen, insgesamt 225 Mio. $, fällig Dezember 2030.", "beleg": [5]},
+    {"datum": "2026-11-05", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 76,9 Mio. $ laut Pressemitteilung; der Quartalsbericht (10-Q) steht noch aus.", "beleg": [4, 3]},
+    {"datum": "2026-11-25", "art": "boerse", "text": "NYSE meldet Regelverstoß wegen des fehlenden Quartalsberichts, Frist bis 14.05.2027; die Aktie bleibt notiert.", "beleg": [2]}
+  ],
   "belege": [
     { "titel": "Abacus Global Management: Jahresbericht 2025 (Form 10-K, Sparten, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1814287/000162828026017775/abl-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "Abacus Global Management: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1814287/000162828026017274/ex_991xabx-earningsrelease.htm", "abgerufen": "2026-12-06" },
     { "titel": "Abacus Global Management: Meldung 8-K vom 25.11.2026 (NYSE-Hinweis, Anfragen von SEC und Staatsanwaltschaft)", "url": "https://www.sec.gov/Archives/edgar/data/1814287/000162828026076124/abl-20261125.htm", "abgerufen": "2026-12-09" },
     { "titel": "Abacus Global Management: Verspätungsmitteilung NT 10-Q vom 17.11.2026", "url": "https://www.sec.gov/Archives/edgar/data/1814287/000162828026074362/form12b-2510xqxabacusgloba.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Abacus Global Management: Ergebnisse drittes Quartal 2026 (Pressemitteilung, Exhibit 99.1 zum 8-K vom 05.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1814287/000162828026071097/ex_991xabx-earningsrelease.htm", "abgerufen": "2026-12-10" }
+    { "titel": "Abacus Global Management: Ergebnisse drittes Quartal 2026 (Pressemitteilung, Exhibit 99.1 zum 8-K vom 05.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1814287/000162828026071097/ex_991xabx-earningsrelease.htm", "abgerufen": "2026-12-10" },
+    {"titel": "Abacus Global Management: Meldung 8-K vom 29.06.2026 (Item 1.01, Kreditvertrag um 75 Mio. $ erweitert)", "url": "https://www.sec.gov/Archives/edgar/data/1814287/000162828026046875/abl-20260629.htm", "abgerufen": "2026-12-17"}
   ]
 }

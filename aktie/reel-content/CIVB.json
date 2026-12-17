@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "CIVB",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Eine Ohio-Bank von 1884, die Firmen im ganzen Land *Geräte* verleast.",
   "satz": "Eine Regionalbank aus Sandusky, Ohio, mit 44 Standorten in Ohio, Indiana und Kentucky, dazu Geräte-Leasing für Firmen in den ganzen USA.",
@@ -44,10 +44,35 @@
     "richtig": 0,
     "text": "Die Civista Bank wurde 1884 gegründet und sitzt bis heute in Sandusky am Eriesee."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Privatkunden und Firmen in Ohio, Indiana und Kentucky; Leasing-Kunden in den ganzen USA." },
+      { "icon": "bank", "titel": "Wofür", "text": "Konten, Kredite, Hypotheken, Vermögensverwaltung und Geräte-Leasing für Firmen." },
+      { "icon": "pct", "titel": "Wie das Geld fließt", "text": "Vor allem Zinsen aus Krediten abzüglich Einlagenzinsen (80 % der Erträge), dazu Gebühren." }
+    ],
+    "beleg": [1, 0]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["kosten"],
+    "satz": "Civista holt Einlagen in den Gemeinden ihrer Filialen, ein Fünftel davon zinslos. Zinsspanne im 3. Quartal 2026: 3,93 %, Branche 3,39 % (FDIC).",
+    "vergleich": [
+      { "name": "Banken 1 bis 10 Mrd. $", "text": "Ähnlich große Banken erreichten laut FDIC im 3. Quartal 2026 eine Zinsspanne von 4,03 %, mehr als Civista." }
+    ],
+    "beleg": [1, 2, 5]
+  },
+  "zuletzt": [
+    { "datum": "2026-12-14", "art": "uebernahme", "text": "Civista vereinbart, die Farmers Financial Corporation aus Milton, Kentucky, für 33,75 Mio. $ in bar zu übernehmen.", "beleg": [4] },
+    { "datum": "2026-10-22", "art": "ergebnis", "text": "Drittes Quartal 2026: Gewinn 16,0 Mio. $ (Vorjahr 12,8), Zinsspanne 3,93 % (Vorjahr 3,58 %).", "beleg": [2] },
+    { "datum": "2026-08-31", "art": "chefwechsel", "text": "Chuck Parcher übernimmt das Amt des Präsidenten und Chefs von Civista Bancshares und Civista Bank.", "beleg": [3] }
+  ],
   "belege": [
     { "titel": "Civista Bancshares: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/944745/000119312526028227/civb-ex99_1.htm", "abgerufen": "2026-12-06" },
     { "titel": "Civista Bancshares: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/944745/000119312526096836/civb-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "Civista Bancshares: Ergebnisse drittes Quartal 2026 (8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/944745/000119312526428313/civb-ex99_1.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Civista Bancshares: Chef-Wechsel (8-K, 31.08.2026)", "url": "https://www.sec.gov/Archives/edgar/data/944745/000119312526375432/civb-20260831.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Civista Bancshares: Chef-Wechsel (8-K, 31.08.2026)", "url": "https://www.sec.gov/Archives/edgar/data/944745/000119312526375432/civb-20260831.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Civista Bancshares: Fusionsvereinbarung mit Farmers Financial Corporation (Form 8-K, 14.12.2026)", "url": "https://www.sec.gov/Archives/edgar/data/944745/000119312526495910/civb-20261214.htm", "abgerufen": "2026-12-17" },
+    { "titel": "FDIC: Quarterly Banking Profile drittes Quartal 2026 (Zinsmarge der US-Banken nach Größe)", "url": "https://www.fdic.gov/news/speeches/2026/fdic-quarterly-banking-profile-third-quarter-2026", "abgerufen": "2026-12-17" },
+    { "titel": "Civista Bancshares: Quartalsbericht Form 10-Q zum 30.09.2026", "url": "https://www.sec.gov/Archives/edgar/data/944745/000119312526449770/civb-20260930.htm", "abgerufen": "2026-12-17" }
   ]
 }

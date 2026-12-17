@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "FBIZ",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Eine Bank, die sich gezielt auf *Firmen* und Unternehmer konzentriert.",
   "satz": "Eine Geschäftsbank aus Madison (Wisconsin) für kleine und mittlere Firmen, Unternehmer und vermögende Kunden, mit eigener Vermögensverwaltung.",
@@ -41,10 +41,32 @@
     "richtig": 1,
     "text": "Rund 81 % der Erträge 2025 waren Zinsüberschuss aus Firmenkrediten, der Rest Gebühren."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Kleine und mittlere Firmen, Unternehmer und vermögende Kunden zahlen Zinsen und Gebühren."},
+      {"icon": "bank", "titel": "Wofür", "text": "Firmenkredite, Zahlungsverkehr, Forderungs- und Gerätefinanzierung, Vermögensverwaltung."},
+      {"icon": "pct", "titel": "Wie das Geld fließt", "text": "Zinsüberschuss 136,7 Mio. $ (81 % der Erträge 2025); Gebühren der Vermögensverwaltung 14,7 Mio. $."}
+    ],
+    "beleg": [0]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "FBIZ wirbt Firmenkonten über Berater im Zahlungsverkehr statt über Filialen; 74,7 % der Bankmittel waren Ende 2025 Kerneinlagen, 25,3 % Großkundengelder.",
+    "vergleich": [
+      {"name": "Regionale und große Banken", "text": "Laut Bericht oft mit mehr Liquidität, höheren Kreditgrenzen und mehr Kapital als FBIZ."}
+    ],
+    "beleg": [0]
+  },
+  "zuletzt": [
+    {"datum": "2026-10-29", "art": "ergebnis", "text": "First Business meldet für das dritte Quartal 2026 einen Gewinn von 16,4 Mio. $ nach 14,2 Mio. $ im Vorjahresquartal.", "beleg": [5, 4]}
+  ],
   "belege": [
     { "titel": "First Business Financial Services: Jahresbericht 2025 (Form 10-K, Erträge, Kredite, Vermögensverwaltung)", "url": "https://www.sec.gov/Archives/edgar/data/1521951/000119312526071523/fbiz-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "First Business Bank Announces Fourth Quarter 2025 Financial Results and 17% Cash Dividend Increase", "url": "https://ir.firstbusiness.bank/news-presentations/news-details/2026/First-Business-Bank-Announces-Fourth-Quarter-2025-Financial-Results-and-17-Cash-Dividend-Increase/default.aspx", "abgerufen": "2026-12-06" },
     { "titel": "SEC: Finanzdaten aus den Berichten von First Business (XBRL, bis Quartalsbericht 30.09.2026)", "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001521951.json", "abgerufen": "2026-12-09" },
-    { "titel": "First Business Bank Reports Record Third Quarter Earnings (Pressemitteilung, 29.10.2026)", "url": "https://finviz.com/news/412096/first-business-bank-reports-record-third-quarter-earnings", "abgerufen": "2026-12-09" }
+    { "titel": "First Business Bank Reports Record Third Quarter Earnings (Pressemitteilung, 29.10.2026)", "url": "https://finviz.com/news/412096/first-business-bank-reports-record-third-quarter-earnings", "abgerufen": "2026-12-09" },
+    {"titel": "First Business Financial Services: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1521951/000119312526441632/fbiz-20260930.htm", "abgerufen": "2026-12-17"},
+    {"titel": "First Business Financial Services: Form 8-K vom 29.10.2026 (Ergebnisse drittes Quartal 2026, Item 2.02)", "url": "https://www.sec.gov/Archives/edgar/data/1521951/000119312526437781/fbiz-20261029.htm", "abgerufen": "2026-12-17"}
   ]
 }

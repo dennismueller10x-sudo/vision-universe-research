@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "CZNC",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Drei Viertel der Erträge stammen aus dem *Zinsunterschied*.",
   "satz": "Regionalbank aus Wellsboro in Pennsylvania mit 34 Filialen (Ende September 2026), die Kredite vergibt, Einlagen verwaltet und Vermögen betreut.",
@@ -42,9 +42,27 @@
     "richtig": 1,
     "text": "35 Filialen, dazu ein Kreditbüro in Elmira im Bundesstaat New York."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Firmen und Privatleute im Norden und in der Mitte Pennsylvanias zahlen Zinsen und Gebühren."},
+      {"icon": "bank", "titel": "Wofür", "text": "Kredite (rund drei Viertel an Firmen), Hypotheken, Konten sowie Treuhand und Vorsorge."},
+      {"icon": "pct", "titel": "Wie das Geld fließt", "text": "Zinsen auf Kredite minus Zinsen auf Einlagen: 75 % der Erträge 2025, dazu Gebühren."}
+    ],
+    "beleg": [0, 3]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Die Bank sitzt dort, wo ihre Kunden wohnen: 28 von 35 Filialen stehen im Norden und in der Mitte Pennsylvanias, und 20,6 % der Einlagen sind zinslos (30.9.2026).",
+    "beleg": [0, 3]
+  },
+  "zuletzt": [
+    {"datum": "2026-10-22", "art": "ergebnis", "text": "Drittes Quartal 2026: Rekordgewinn von 16,3 Mio. $ (0,92 $ je Aktie), Zinsmarge 4,13 %; die Dividende steigt auf 0,30 $.", "beleg": [1, 3]}
+  ],
   "belege": [
     { "titel": "Citizens & Northern: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/810958/000110465926024613/cznc-20251231x10k.htm", "abgerufen": "2026-12-06" },
     { "titel": "Citizens & Northern: Ergebnisse drittes Quartal 2026 (Anlage zum Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/810958/000110465926118158/cznc-ex99.htm", "abgerufen": "2026-12-09" },
-    { "titel": "SEC EDGAR: Citizens & Northern, Einreichungen", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=810958&type=10-K", "abgerufen": "2026-12-06" }
+    { "titel": "SEC EDGAR: Citizens & Northern, Einreichungen", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=810958&type=10-K", "abgerufen": "2026-12-06" },
+    {"titel": "Citizens & Northern: Quartalsbericht Form 10-Q zum 30.09.2026 (Einlagen, Kredite, Zinsmarge)", "url": "https://www.sec.gov/Archives/edgar/data/810958/000110465926123684/cznc-20260930x10q.htm", "abgerufen": "2026-12-17"}
   ]
 }

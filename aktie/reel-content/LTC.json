@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "LTC",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Ein Vermieter von *Pflegeheimen*, der jeden Monat Dividende zahlt.",
   "satz": "Ein Immobilienfonds (REIT), der in den USA Pflegeheime und Seniorenresidenzen besitzt, an Betreiber vermietet oder mit Darlehen finanziert.",
@@ -51,9 +51,37 @@
     "richtig": 0,
     "text": "LTC zahlt monatlich, Anfang 2026 je 0,19 $ je Aktie und Monat."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Betreiber von Pflege- und Seniorenheimen als Mieter oder Kreditnehmer; bei SHOP die Bewohner." },
+      { "icon": "home", "titel": "Wofür", "text": "Häuser in 22 Bundesstaaten, die LTC besitzt und vermietet oder mit Darlehen finanziert." },
+      { "icon": "key", "titel": "Wie das Geld fließt", "text": "Miete mit jährlicher Erhöhung (Laufzeit 2 bis 10 Jahre), Darlehenszinsen, bei SHOP Bewohnergebühren." }
+    ],
+    "beleg": [0, 2]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Es gibt keinen Schutz vor Wettbewerb, LTC hängt an seinen Betreibern: Drei von ihnen lieferten 2025 zusammen 25,3 % der Mieten und Zinsen.",
+    "worauf": [
+      { "icon": "home", "titel": "Zahlungsfähige Betreiber", "text": "Genesis ging 2025 in Insolvenz; ein Mieterausfall trifft bei Master-Leasing mehrere Häuser zugleich." },
+      { "icon": "gear", "titel": "Umbau auf SHOP", "text": "Bis September 2026 kamen 17 SHOP-Häuser für 737,3 Mio. $ dazu; SHOP macht 49,0 % der Investitionen aus." },
+      { "icon": "bank", "titel": "Kapitalkosten", "text": "Viele Wettbewerber sind größer und haben laut Jahresbericht niedrigere Kapitalkosten." }
+    ],
+    "begruendung": "Die hohe Marge folgt aus der Bauweise der Verträge: Mieter zahlen Steuern, Versicherung und Instandhaltung. Ein Schutz vor Wettbewerb ist das nicht.",
+    "beleg": [0, 2]
+  },
+  "zuletzt": [
+    { "datum": "2026-06-26", "art": "sonstiges", "text": "Der Kreditrahmen wurde von 800 Mio. $ auf 1,1 Mrd. $ erhöht; die Revolvergrenze stieg von 600 auf 900 Mio. $.", "beleg": [3] },
+    { "datum": "2026-08-06", "art": "sonstiges", "text": "Neues Aktienprogramm: LTC darf eigene Aktien im Wert von bis zu 500 Mio. $ ausgeben.", "beleg": [4] },
+    { "datum": "2026-11-03", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 115,2 Mio. $ nach 69,3 Mio. $ im Vorjahr, vor allem durch neue SHOP-Häuser.", "beleg": [5] }
+  ],
   "belege": [
     { "titel": "LTC Properties: Jahresbericht 2025 (Form 10-K, Sparten, Erlöse, Betreiber)", "url": "https://www.sec.gov/Archives/edgar/data/887905/000110465926019178/ltc-20251231x10k.htm", "abgerufen": "2026-12-06" },
     { "titel": "LTC Reports 2025 Fourth Quarter Results (Pressemitteilung, SEC 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/887905/000110465926019132/ltc-20260224xex99d1.htm", "abgerufen": "2026-12-06" },
-    { "titel": "LTC Properties: Quartalsbericht Form 10-Q zum 30.09.2026 (SHOP-Erlöse und -Kosten neun Monate 2026)", "url": "https://www.sec.gov/Archives/edgar/data/887905/000110465926122146/ltc-20260930x10q.htm", "abgerufen": "2026-12-09" }
+    { "titel": "LTC Properties: Quartalsbericht Form 10-Q zum 30.09.2026 (SHOP-Erlöse und -Kosten neun Monate 2026)", "url": "https://www.sec.gov/Archives/edgar/data/887905/000110465926122146/ltc-20260930x10q.htm", "abgerufen": "2026-12-09" },
+    { "titel": "LTC Properties: Kreditrahmen erhöht (Form 8-K, Item 1.01, 26.06.2026)", "url": "https://www.sec.gov/Archives/edgar/data/887905/000110465926079383/tm2619372d1_8k.htm", "abgerufen": "2026-12-17" },
+    { "titel": "LTC Properties: Aktienprogramm bis 500 Mio. $ (Form 8-K, Item 1.01, 06.08.2026)", "url": "https://www.sec.gov/Archives/edgar/data/887905/000110465926092134/tm2622154d2_8k.htm", "abgerufen": "2026-12-17" },
+    { "titel": "LTC Properties: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1, 03.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/887905/000110465926122029/ltc-ex99d1.htm", "abgerufen": "2026-12-17" }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "CVEO",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Ein Hotelkonzern, dessen Gäste in *Bergwerken* arbeiten.",
   "satz": "Civeo betreibt Wohndörfer mit Kantine, Zimmern und Reinigung für Arbeiter in abgelegenen Minen und Ölsandgebieten in Australien und Kanada.",
@@ -37,7 +37,7 @@
   "staerken": [
     { "icon": "home", "titel": "Viele eigene Zimmer", "kurz": "26 Dörfer und Lodges.", "text": "Civeo besitzt 26 Dörfer und Lodges mit rund 26.500 Zimmern und betreibt weitere rund 19.500 Zimmer an 24 Standorten der Kunden." },
     { "icon": "pin", "titel": "Lage an großen Minen", "kurz": "Viele Zimmer im Bowen Basin.", "text": "8.856 der 10.318 eigenen Zimmer in Australien liegen im Bowen Basin in Queensland, einem großen Abbaugebiet für Kokskohle." },
-    { "icon": "cal", "titel": "Lange Verträge", "kurz": "626 Mio. $ vertraglich offen.", "text": "Ende 2025 standen aus Verträgen mit mehr als einem Jahr Laufzeit noch rund 626 Mio. $ Umsatz aus, die in den folgenden Jahren anfallen sollen." }
+    { "icon": "cal", "titel": "Vertraglich gebucht", "kurz": "626 Mio. $ vertraglich offen.", "text": "Ende 2025 standen aus Verträgen mit mehr als einem Jahr Laufzeit noch rund 626 Mio. $ Umsatz aus, die in den folgenden Jahren anfallen sollen." }
   ],
   "risiken": [
     { "icon": "chart", "titel": "Abhängig von Rohstoffen", "kurz": "Kunden sparen bei tiefen Preisen.", "text": "Die Kunden fördern Kohle, Eisenerz und Öl. Fallen deren Preise, bauen sie weniger und brauchen weniger Betten." },
@@ -50,9 +50,35 @@
     "richtig": 1,
     "text": "Kanada lag bei minus 21,7 Mio. $, Australien verdiente operativ 52,0 Mio. $."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "factory", "titel": "Wer zahlt", "text": "Bergbau- und Ölsandfirmen (Fortescue, Suncor: je über 10 % des Umsatzes) zahlen pro Nacht." },
+      { "icon": "home", "titel": "Wofür", "text": "Zimmer, Essen und Reinigung in abgelegenen Dörfern, auch in Anlagen, die den Kunden gehören." },
+      { "icon": "cal", "titel": "Wie das Geld fließt", "text": "Tagessatz je belegtem Zimmer, teils mit Mindestbelegung. Eigene Anlagen: 57 % des Umsatzes." }
+    ],
+    "beleg": [1, 0]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Wer weit weg von Städten Kohle fördert, braucht Betten vor Ort: Civeo hat 8.856 Zimmer im Bowen Basin und ist laut Jahresbericht dort Australiens größter Anbieter.",
+    "vergleich": [
+      { "name": "Black Diamond, ATCO", "text": "Vermieten Wohneinheiten, meist kürzer und mit weniger Zimmern; teils mit Betrieb der Anlage." },
+      { "name": "Aramark, Sodexo, Compass", "text": "Liefern Essen und Service in Anlagen Dritter, besitzen aber keine Unterkünfte." }
+    ],
+    "beleg": [1]
+  },
+  "zuletzt": [
+    { "datum": "2026-12-02", "art": "sonstiges", "text": "Kreditlinie in Australien um 52,5 Mio. $ auf 122,5 Mio. $ erhöht; alle Kreditlinien zusammen 337,5 Mio. $.", "beleg": [5] },
+    { "datum": "2026-10-29", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 193,1 Mio. $ (plus 13 %), Gewinn 5,2 Mio. $; Kanada plus 38 %.", "beleg": [0] },
+    { "datum": "2026-07-07", "art": "sonstiges", "text": "Wandelanleihe über 100 Mio. $ (4,5 %, fällig 2031) ausgegeben; 22,3 Mio. $ gingen in eigene Aktien, der Rest in Kredittilgung.", "beleg": [4] }
+  ],
   "belege": [
     { "titel": "Civeo: Ergebnis drittes Quartal 2026 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1590584/000159058426000089/cveo-09302026xrelease.htm", "abgerufen": "2026-12-09" },
     { "titel": "Civeo: Jahresbericht 2025 (Form 10-K, Sparten und Umsatzaufteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1590584/000159058426000021/cveo-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Civeo: Ergebnis viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1590584/000159058426000017/cveo-12312025xrelease.htm", "abgerufen": "2026-12-06" }
+    { "titel": "Civeo: Ergebnis viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1590584/000159058426000017/cveo-12312025xrelease.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Civeo: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1590584/000159058426000094/cveo-20260930.htm", "abgerufen": "2026-12-17" },
+    { "titel": "Civeo: Form 8-K vom 07.07.2026 (Wandelanleihe 2031)", "url": "https://www.sec.gov/Archives/edgar/data/1590584/000119312526297738/d153591d8k.htm", "abgerufen": "2026-12-17" },
+    { "titel": "Civeo: Form 8-K vom 02.12.2026 (Änderung der Kreditvereinbarung)", "url": "https://www.sec.gov/Archives/edgar/data/1590584/000159058426000104/cveo-20261125.htm", "abgerufen": "2026-12-17" }
   ]
 }

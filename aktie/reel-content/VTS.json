@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "VTS",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Eine Ölfirma, die ihre Bohrungen fast nie *selbst* betreibt.",
   "satz": "Vitesse Energy beteiligt sich an Öl- und Gasbohrungen großer US-Förderer, bekommt dafür einen Anteil an der Förderung und schüttet Geld an Aktionäre aus.",
@@ -27,6 +27,29 @@
     { "icon": "lock", "titel": "Wenig eigene Kontrolle", "kurz": "Andere entscheiden über Bohrungen.", "text": "Wann und wie gebohrt wird, bestimmen die Betreiber. Vitesse kann Projekte meist nur mitmachen oder ablehnen, aber nicht selbst steuern." },
     { "icon": "bank", "titel": "Schulden aus Krediten", "kurz": "190,5 Mio. $ auf der Kreditlinie.", "text": "Ende September 2026 standen 190,5 Mio. $ auf der Kreditlinie, Ende 2025 waren es 124,5 Mio. $. Bei schwachen Ölpreisen bleibt weniger Geld für Ausschüttungen und neue Bohrungen." }
   ],
+  "geschaeft": {
+    "schritte": [
+      { "icon": "truck", "titel": "Wer zahlt", "text": "Abnehmer von Öl und Gas; die Betreiber der Bohrungen vermarkten Vitesses Anteil an der Förderung." },
+      { "icon": "drop", "titel": "Wofür", "text": "Für Öl und Erdgas aus Bohrungen, an denen Vitesse als Minderheitspartner beteiligt ist." },
+      { "icon": "loop", "titel": "Wie das Geld fließt", "text": "Monatlich je geförderter Menge zum Marktpreis, 89 % des Umsatzes 2025 kamen aus Öl." }
+    ],
+    "beleg": [3, 0]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Öl und Gas sind austauschbare Rohstoffe; der Bericht nennt harten Wettbewerb um Zukäufe, und Vitesse bestimmt weder Bohrungen noch Preise.",
+    "worauf": [
+      { "icon": "drop", "titel": "Ölpreis", "text": "Öl brachte 2025 244,4 von 274,0 Mio. $ Umsatz; der erzielte Preis lag bei 62,95 $ je Barrel mit Absicherung." },
+      { "icon": "users", "titel": "Entscheidung der Betreiber", "text": "Andere Förderer entscheiden, wann und wo gebohrt wird; Vitesse zahlt seinen Anteil." },
+      { "icon": "bank", "titel": "Kredit und Ausschüttung", "text": "Ende September 2026 standen 190,5 Mio. $ auf der Kreditlinie; je Quartal wurden 0,4375 $ je Aktie erklärt." }
+    ],
+    "beleg": [3, 0, 1]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-02", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 83,0 Mio. $ nach 67,4 Mio. $; Nettoverlust 36,4 Mio. $ wegen 58,6 Mio. $ Verlust aus Preisabsicherungen.", "beleg": [4] },
+    { "datum": "2026-09-15", "art": "uebernahme", "text": "Vitesse schloss den Zukauf nicht selbst betriebener Öl- und Gasfelder im Denver-Julesburg-Becken ab, 25,9 Mio. $ in bar.", "beleg": [0] }
+  ],
   "quiz": {
     "frage": "Wie viel Umsatz brachte Erdgas 2025 ungefähr?",
     "optionen": ["3 Mio. $", "30 Mio. $", "300 Mio. $"],
@@ -36,6 +59,8 @@
   "belege": [
     { "titel": "Vitesse Energy: Quartalsbericht 3. Quartal 2026 (Form 10-Q, Zukäufe, Kreditlinie)", "url": "https://www.sec.gov/Archives/edgar/data/1944558/000194455826000056/vitesse-20260930.htm", "abgerufen": "2026-12-09" },
     { "titel": "Vitesse Energy: Ergebnisse viertes Quartal und Gesamtjahr 2025, Zukauf und Ausblick 2026 (Pressemitteilung)", "url": "https://www.businesswire.com/news/home/20260302126591/en/Vitesse-Energy-Announces-Signing-of-Accretive-Acquisition-Fourth-Quarter-and-Full-Year-2025-Results-and-Issues-2026-Production-and-Capital-Expenditures-Guidance", "abgerufen": "2026-12-06" },
-    { "titel": "Stock Titan: Vitesse Energy, Zahlen 2025 und Zukauf in Wyoming", "url": "https://www.stocktitan.net/news/VTS/vitesse-energy-announces-signing-of-accretive-acquisition-fourth-tz713b4t611y.html", "abgerufen": "2026-12-06" }
+    { "titel": "Stock Titan: Vitesse Energy, Zahlen 2025 und Zukauf in Wyoming", "url": "https://www.stocktitan.net/news/VTS/vitesse-energy-announces-signing-of-accretive-acquisition-fourth-tz713b4t611y.html", "abgerufen": "2026-12-06" },
+    { "titel": "Vitesse Energy: Jahresbericht 2025 (Form 10-K, Geschäft, Wettbewerb, Erlöserfassung)", "url": "https://www.sec.gov/Archives/edgar/data/1944558/000194455826000009/vitesse-20251231.htm", "abgerufen": "2026-12-17" },
+    { "titel": "Vitesse Energy: Meldung vom 02.11.2026 (Form 8-K, Item 2.02, Ergebnisse drittes Quartal 2026)", "url": "https://www.sec.gov/Archives/edgar/data/1944558/000194455826000055/vitesse-20261102.htm", "abgerufen": "2026-12-17" }
   ]
 }

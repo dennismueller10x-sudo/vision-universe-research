@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "ANAB",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Verdient an einem *Krebsmittel*, das ein anderer Konzern verkauft.",
   "satz": "Eine Biotech-Firma, die nach der Abspaltung ihrer Forschung vor allem Lizenzgebühren auf Medikamente von GSK und Vanda einnimmt.",
@@ -43,7 +43,7 @@
       "icon": "health",
       "titel": "Zweites Medikament",
       "kurz": "Vanda-Lizenz auf Imsidolimab.",
-      "text": "Vanda hat die Lizenz an Imsidolimab (Quimilza) gegen eine seltene Hautkrankheit. Die Entscheidung der US-Zulassungsbehörde war für den 12.12.2026 angesetzt."
+      "text": "Vanda hat die Lizenz an Quimilza gegen eine seltene Hautkrankheit. Laut Vanda verlangte die FDA am 11.12.2026 Nachbesserungen bei der Herstellung; zugelassen ist es noch nicht."
     }
   ],
   "risiken": [
@@ -76,6 +76,75 @@
     "richtig": 0,
     "text": "Jemperli ist ein Krebsmittel von GSK. Anaptys erhielt dafür 2025 96,0 Mio. $ laufende Lizenzgebühren."
   },
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "users",
+        "titel": "Wer zahlt",
+        "text": "GSK zahlt Gebühren auf Jemperli, Vanda auf das Mittel Quimilza."
+      },
+      {
+        "icon": "flask",
+        "titel": "Wofür",
+        "text": "Anaptys hat die Antikörper erfunden und lizenziert; GSK und Vanda entwickeln und vertreiben sie."
+      },
+      {
+        "icon": "coin",
+        "titel": "Wie das Geld fließt",
+        "text": "8 bis 25 % vom Jemperli-Umsatz je nach Stufe, 10 % bei Quimilza; dazu Meilensteinzahlungen."
+      }
+    ],
+    "beleg": [
+      3,
+      1
+    ]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Anaptys verkauft selbst nichts: Die Einnahmen hängen an Mitteln, die GSK und Vanda vertreiben. Jemperli setzte bis September 2026 1,0 Mrd. $ um.",
+    "worauf": [
+      {
+        "icon": "chart",
+        "titel": "Jemperli-Umsatz bei GSK",
+        "text": "1,0 Mrd. $ in den neun Monaten bis 30.09.2026, plus 29 %. Anaptys erhält 8 bis 25 % je Umsatzstufe."
+      },
+      {
+        "icon": "health",
+        "titel": "Quimilza ohne Zulassung",
+        "text": "Laut Vanda verlangte die FDA am 11.12.2026 Nachbesserungen bei der Herstellung; ein neuer Termin ist offen."
+      },
+      {
+        "icon": "bank",
+        "titel": "Gebühren gehen erst an Sagard",
+        "text": "Rund 270 Mio. $ stehen noch offen; die Firma erwartet die Tilgung in der zweiten Hälfte 2027."
+      }
+    ],
+    "beleg": [
+      3,
+      1,
+      4
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-11-12",
+      "art": "ergebnis",
+      "text": "Quartal Juli bis September 2026: GSK setzte mit Jemperli 365 Mio. $ um (plus 20 %); Anaptys verbuchte 29,6 Mio. $ Jemperli-Gebühren.",
+      "beleg": [
+        0,
+        1
+      ]
+    },
+    {
+      "datum": "2026-12-14",
+      "art": "sonstiges",
+      "text": "Laut Vanda verlangte die FDA am 11.12.2026 Nachbesserungen bei der Herstellung von Quimilza; keine Mängel bei Wirkung oder Sicherheit.",
+      "beleg": [
+        4
+      ]
+    }
+  ],
   "belege": [
     {
       "titel": "AnaptysBio: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)",
@@ -96,6 +165,11 @@
       "titel": "AnaptysBio: Übergangsbericht Form 10-KT zum 30.06.2026 (SEC)",
       "url": "https://www.sec.gov/Archives/edgar/data/0001370053/000119312526396696/anab-20260630.htm",
       "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "AnaptysBio: Form 8-K vom 14.12.2026 (FDA-Bescheid zu Quimilza laut Vanda)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1370053/000119312526495615/anab-20261214.htm",
+      "abgerufen": "2026-12-17"
     }
   ]
 }

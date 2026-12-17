@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "CC",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Das meiste Geld kommt nicht aus *Farbe*, sondern aus Kältemitteln.",
   "satz": "Chemours stellt Titandioxid für weiße Farben, Kältemittel für Klimaanlagen und Kunststoffe wie Teflon her.",
@@ -28,7 +28,7 @@
   },
   "staerken": [
     { "icon": "up", "titel": "Wachsende Kältemittel", "kurz": "Rekordumsatz bei TSS.", "text": "Neue Kältemittel der Marke Opteon ersetzen ältere, klimaschädlichere Stoffe. Der Sparten-Umsatz stieg 2025 von 1.830 auf 2.066 Mio. $." },
-    { "icon": "star", "titel": "Bekannte Marken", "kurz": "Teflon und Opteon.", "text": "Chemours besitzt Markennamen, die Industriekunden seit Jahrzehnten kennen. Das hilft beim Verkauf an Hersteller weltweit." },
+    { "icon": "star", "titel": "Bekannte Marken", "kurz": "Teflon und Opteon.", "text": "Freon-Kältemittel gibt es seit 1930, Opteon seit 2012. Mit diesen Marken beliefert Chemours Hersteller weltweit." },
     { "icon": "factory", "titel": "Großer Hersteller", "kurz": "5,8 Mrd. $ Umsatz 2025.", "text": "Chemours zählt zu den großen Anbietern von Titandioxid und Fluorchemie und beliefert Hersteller von Farben, Kunststoffen und Klimatechnik." }
   ],
   "risiken": [
@@ -42,11 +42,36 @@
     "richtig": 1,
     "text": "Titandioxid brachte 2025 2.429 Mio. $ Umsatz, den größten Anteil. Den meisten Gewinn brachten aber die Kältemittel."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "factory", "titel": "Wer zahlt", "text": "Hersteller von Farben, Kunststoffen und Klimatechnik; rund 500 Kunden bei Titandioxid."},
+      {"icon": "flask", "titel": "Wofür", "text": "Titandioxid (Ti-Pure), Kältemittel (Opteon, Freon) und Fluorkunststoffe wie Teflon."},
+      {"icon": "loop", "titel": "Wie das Geld fließt", "text": "Verkauf nach Menge; große Titandioxid-Kunden haben mittel- bis langfristige Verträge."}
+    ],
+    "beleg": [2]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Das patentierte Kältemittel Opteon erfüllt neue Klimavorgaben: Die Sparte brachte 2025 670 von 931 Mio. $ Sparten-EBITDA, Titandioxid nur 145 Mio. $.",
+    "vergleich": [
+      {"name": "Arkema", "text": "Im Jahresbericht als wichtiger Wettbewerber bei Kältemitteln genannt."},
+      {"name": "Daikin Industries", "text": "Im Jahresbericht als wichtiger Wettbewerber bei Kältemitteln genannt."},
+      {"name": "Solstice Advanced Materials", "text": "Im Jahresbericht als wichtiger Wettbewerber bei Kältemitteln genannt."}
+    ],
+    "beleg": [2, 1]
+  },
+  "zuletzt": [
+    {"datum": "2026-11-18", "art": "chefwechsel", "text": "Rechtschefin Kristine Wellman geht in den Ruhestand; Amy Rocklin folgt am 04.01.2027.", "beleg": [5]},
+    {"datum": "2026-11-02", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 1,5 Mrd. $, plus 3 %; Nettogewinn 196 Mio. $, darin 150 Mio. $ Versicherungszahlung.", "beleg": [4]},
+    {"datum": "2026-09-09", "art": "sonstiges", "text": "Vergleich mit North Carolina zu PFAS: 455 Mio. $ über 15 Jahre, Chemours trägt 50 %, den Rest DuPont und Corteva.", "beleg": [3]}
+  ],
   "belege": [
     { "titel": "Chemours: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://investors.chemours.com/news-releases/news-release-details/chemours-company-reports-fourth-quarter-and-full-year-2025", "abgerufen": "2026-12-06" },
     { "titel": "Chemours: Ergebnisse 2025 mit Sparten-Tabellen (Abdruck, Finviz)", "url": "https://finviz.com/news/316531/the-chemours-company-reports-fourth-quarter-and-full-year-2025-results", "abgerufen": "2026-12-06" },
     { "titel": "Chemours: Form 10-K für 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1627223/000119312526065201/cc-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "Chemours: Form 8-K vom 10.09.2026, Vergleich mit North Carolina (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1627223/000162722326000029/cc-20260910.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Chemours: Ergebnisse drittes Quartal 2026 (Anlage 99.1 zur 8-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1627223/000162722326000032/cc-ex99_1.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Chemours: Ergebnisse drittes Quartal 2026 (Anlage 99.1 zur 8-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1627223/000162722326000032/cc-ex99_1.htm", "abgerufen": "2026-12-09" },
+    {"titel": "Chemours: Form 8-K vom 18.11.2026, Wechsel der Rechtsabteilung (Item 5.02)", "url": "https://www.sec.gov/Archives/edgar/data/1627223/000110465926129788/tm2630195d1_8k.htm", "abgerufen": "2026-12-17"}
   ]
 }

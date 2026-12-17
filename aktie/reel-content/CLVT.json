@@ -1,31 +1,70 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "CLVT",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Verdient daran, dass Forscher wissen wollen, wer *zitiert* wird.",
   "satz": "Ein Datenhaus, das Hochschulen und Patentabteilungen Datenbanken und Software im Abo anbietet. Die Pharma-Sparte wurde im Oktober 2026 verkauft.",
   "karte": "Datenbanken für Forschung und Patente",
   "bausteine": [
-    { "icon": "search", "name": "Forschung" },
-    { "icon": "key", "name": "Patente" },
-    { "icon": "loop", "name": "Abos" }
+    {
+      "icon": "search",
+      "name": "Forschung"
+    },
+    {
+      "icon": "key",
+      "name": "Patente"
+    },
+    {
+      "icon": "loop",
+      "name": "Abos"
+    }
   ],
   "segmente": {
     "gj": 2025,
     "einheit": "Mio. $",
     "items": [
-      { "name": "Forschung & Behörden", "icon": "search", "umsatz": 1266.0, "text": "Fachdatenbanken wie Web of Science und Software für Bibliotheken und Hochschulen. 1.266 Mio. $ Umsatz." },
-      { "name": "Patente & Marken", "icon": "key", "umsatz": 799.4, "text": "Patentdaten, Recherchen und Verwaltung von Schutzrechten für Firmen und Kanzleien. 799,4 Mio. $ Umsatz." },
-      { "name": "Pharma & Gesundheit", "icon": "health", "umsatz": 389.8, "text": "Daten und Analysen für Arzneimittel. Am 6. Oktober 2026 verkauft. 389,8 Mio. $ Umsatz 2025." }
+      {
+        "name": "Forschung & Behörden",
+        "icon": "search",
+        "umsatz": 1266.0,
+        "text": "Fachdatenbanken wie Web of Science und Software für Bibliotheken und Hochschulen. 1.266 Mio. $ Umsatz."
+      },
+      {
+        "name": "Patente & Marken",
+        "icon": "key",
+        "umsatz": 799.4,
+        "text": "Patentdaten, Recherchen und Verwaltung von Schutzrechten für Firmen und Kanzleien. 799,4 Mio. $ Umsatz."
+      },
+      {
+        "name": "Pharma & Gesundheit",
+        "icon": "health",
+        "umsatz": 389.8,
+        "text": "Daten und Analysen für Arzneimittel. Am 6. Oktober 2026 verkauft. 389,8 Mio. $ Umsatz 2025."
+      }
     ]
   },
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Abonnements", "icon": "loop", "anteil": 65, "text": "Kunden zahlen jedes Jahr für den Zugang zu Datenbanken und Software." },
-      { "name": "Wiederkehrende Gebühren", "icon": "cal", "anteil": 18, "text": "Regelmäßige, aber nicht feste Zahlungen, etwa für die Pflege von Patenten." },
-      { "name": "Einzelaufträge", "icon": "card", "anteil": 17, "text": "Einmalige Käufe und Dienstleistungen, die von der Nachfrage im Jahr abhängen." }
+      {
+        "name": "Abonnements",
+        "icon": "loop",
+        "anteil": 65,
+        "text": "Kunden zahlen jedes Jahr für den Zugang zu Datenbanken und Software."
+      },
+      {
+        "name": "Wiederkehrende Gebühren",
+        "icon": "cal",
+        "anteil": 18,
+        "text": "Regelmäßige, aber nicht feste Zahlungen, etwa für die Pflege von Patenten."
+      },
+      {
+        "name": "Einzelaufträge",
+        "icon": "card",
+        "anteil": 17,
+        "text": "Einmalige Käufe und Dienstleistungen, die von der Nachfrage im Jahr abhängen."
+      }
     ]
   },
   "schaetzfrage": {
@@ -35,25 +74,150 @@
     "text": "1.605,5 von 2.455,2 Mio. $ Umsatz kamen 2025 aus Abonnements, also rund 65 %."
   },
   "staerken": [
-    { "icon": "loop", "titel": "Viel Abo-Umsatz", "kurz": "Zwei Drittel kommen aus Abos.", "text": "Rund 65 % des Umsatzes 2025 stammten aus Abonnements. Diese Erlöse wiederholen sich Jahr für Jahr, solange die Kunden verlängern." },
-    { "icon": "star", "titel": "Bekannte Datenbanken", "kurz": "Web of Science ist ein Standard.", "text": "Hochschulen und Forschungseinrichtungen nutzen die Zitations-Datenbank Web of Science, um Veröffentlichungen zu finden und zu bewerten." },
-    { "icon": "dollar", "titel": "Hoher Geldfluss", "kurz": "166 Mio. $ Geldfluss im 3. Quartal 2026.", "text": "Der operative Geldfluss lag im dritten Quartal 2026 bei 165,6 Mio. $. Aus dem Verkauf der Pharma-Sparte flossen netto 488,4 Mio. $ zu." }
+    {
+      "icon": "loop",
+      "titel": "Viel Abo-Umsatz",
+      "kurz": "Zwei Drittel kommen aus Abos.",
+      "text": "Rund 65 % des Umsatzes 2025 stammten aus Abonnements. Diese Erlöse wiederholen sich Jahr für Jahr, solange die Kunden verlängern."
+    },
+    {
+      "icon": "star",
+      "titel": "Bekannte Datenbanken",
+      "kurz": "Web of Science für die Forschung.",
+      "text": "Hochschulen und Forschungseinrichtungen nutzen die Zitations-Datenbank Web of Science, um Veröffentlichungen zu finden und zu bewerten."
+    },
+    {
+      "icon": "dollar",
+      "titel": "Hoher Geldfluss",
+      "kurz": "166 Mio. $ Geldfluss im 3. Quartal 2026.",
+      "text": "Der operative Geldfluss lag im dritten Quartal 2026 bei 165,6 Mio. $. Aus dem Verkauf der Pharma-Sparte flossen netto 488,4 Mio. $ zu."
+    }
   ],
   "risiken": [
-    { "icon": "bank", "titel": "Hohe Schulden", "kurz": "4,18 Mrd. $ Schulden Ende Sept. 2026.", "text": "Ende September 2026 hatte Clarivate 4.176,1 Mio. $ Schulden, Ende 2025 waren es 4.469,9 Mio. $. Zinsen und Tilgung binden einen Teil des Geldflusses." },
-    { "icon": "down", "titel": "Umsatz schrumpft", "kurz": "2025 um 1,2 % aus eigener Kraft.", "text": "Ohne Zu- und Verkäufe sank der Umsatz 2025 um 1,2 %. Geringere Volumen im Patentgeschäft drückten die Einzelaufträge." },
-    { "icon": "loop", "titel": "Umbau des Konzerns", "kurz": "Pharma-Sparte im Oktober 2026 verkauft.", "text": "Am 6. Oktober 2026 verkaufte Clarivate die Sparte Life Sciences & Healthcare an ein Unternehmen von Altaris: 500 Mio. $ bar plus 75 Mio. $ Schuldschein. Der Konzern wird kleiner." }
+    {
+      "icon": "bank",
+      "titel": "Hohe Schulden",
+      "kurz": "4,18 Mrd. $ Schulden Ende Sept. 2026.",
+      "text": "Ende September 2026 hatte Clarivate 4.176,1 Mio. $ Schulden, Ende 2025 waren es 4.469,9 Mio. $. Zinsen und Tilgung binden einen Teil des Geldflusses."
+    },
+    {
+      "icon": "down",
+      "titel": "Umsatz schrumpft",
+      "kurz": "2025 um 1,2 % aus eigener Kraft.",
+      "text": "Ohne Zu- und Verkäufe sank der Umsatz 2025 um 1,2 %. Geringere Volumen im Patentgeschäft drückten die Einzelaufträge."
+    },
+    {
+      "icon": "loop",
+      "titel": "Umbau des Konzerns",
+      "kurz": "Pharma-Sparte im Oktober 2026 verkauft.",
+      "text": "Am 6. Oktober 2026 verkaufte Clarivate die Sparte Life Sciences & Healthcare an ein Unternehmen von Altaris: 500 Mio. $ bar plus 75 Mio. $ Schuldschein. Der Konzern wird kleiner."
+    }
   ],
   "quiz": {
     "frage": "Welche Sparte brachte 2025 den meisten Umsatz?",
-    "optionen": ["Patente & Marken", "Forschung & Behörden", "Pharma & Gesundheit"],
+    "optionen": [
+      "Patente & Marken",
+      "Forschung & Behörden",
+      "Pharma & Gesundheit"
+    ],
     "richtig": 1,
     "text": "Forschung & Behörden brachte 1.266 Mio. $, mehr als die Hälfte des Umsatzes."
   },
   "belege": [
-    { "titel": "Clarivate: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, Sparten und Erlösarten)", "url": "https://clarivate.com/news/clarivate-reports-fourth-quarter-and-full-year-2025-results/", "abgerufen": "2026-12-06" },
-    { "titel": "Clarivate Reports Fourth Quarter and Full Year 2025 Results (Barchart)", "url": "https://www.barchart.com/story/news/382390/clarivate-reports-fourth-quarter-and-full-year-2025-results", "abgerufen": "2026-12-06" },
-    { "titel": "Clarivate: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1764046/000176404626000125/ex991q32026earningsrelease.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Clarivate: Form 8-K zum Verkauf von Life Sciences & Healthcare (6.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1764046/000176404626000117/clvt-20261006.htm", "abgerufen": "2026-12-09" }
+    {
+      "titel": "Clarivate: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, Sparten und Erlösarten)",
+      "url": "https://clarivate.com/news/clarivate-reports-fourth-quarter-and-full-year-2025-results/",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Clarivate Reports Fourth Quarter and Full Year 2025 Results (Barchart)",
+      "url": "https://www.barchart.com/story/news/382390/clarivate-reports-fourth-quarter-and-full-year-2025-results",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Clarivate: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1764046/000176404626000125/ex991q32026earningsrelease.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Clarivate: Form 8-K zum Verkauf von Life Sciences & Healthcare (6.10.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1764046/000176404626000117/clvt-20261006.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Clarivate: Jahresbericht 2025 (Form 10-K, Business, Kundenzahl, Verlängerungsquote)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1764046/000176404626000019/clvt-20251231.htm",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "titel": "Clarivate: Quartalsbericht zum 30.09.2026 (Form 10-Q, Verlängerungsquote)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1764046/000176404626000126/clvt-20260930.htm",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "titel": "Clarivate: Form 8-K zum Wechsel des Finanzchefs (24.07.2026, Item 5.02)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1764046/000176404626000095/clvt-20260724.htm",
+      "abgerufen": "2026-12-17"
+    }
+  ],
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "users",
+        "titel": "Wer zahlt",
+        "text": "Über 45.000 Kunden: Hochschulen, Bibliotheken, Firmen, Kanzleien und Behörden."
+      },
+      {
+        "icon": "search",
+        "titel": "Wofür",
+        "text": "Datenbanken wie Web of Science und Derwent, dazu Software für Forschung und Schutzrechte."
+      },
+      {
+        "icon": "loop",
+        "titel": "Wie das Geld fließt",
+        "text": "Meist Jahres-Abos und wiederkehrende Verträge (2025: 83 % des Umsatzes), dazu Einzelaufträge."
+      }
+    ],
+    "beleg": [
+      4,
+      0
+    ]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [
+      "wechselkosten"
+    ],
+    "satz": "Wer Web of Science oder Derwent in Forschung und Patentprüfung nutzt, verlängert das Abo meist: Verlängerungsquote 92,5 % (2025), 91,9 % (2024).",
+    "beleg": [
+      4,
+      5
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-07-24",
+      "art": "chefwechsel",
+      "text": "Finanzchef Jonathan Collins trat zum 7. August zurück; Michael Easton übernahm das Amt am 8. August 2026.",
+      "beleg": [
+        6
+      ]
+    },
+    {
+      "datum": "2026-10-06",
+      "art": "verkauf",
+      "text": "Sparte Life Sciences & Healthcare abgegeben: 500 Mio. $ bar, 75 Mio. $ Schuldschein, weitere 25 Mio. $ spätestens bis Januar 2028.",
+      "beleg": [
+        3
+      ]
+    },
+    {
+      "datum": "2026-11-03",
+      "art": "ergebnis",
+      "text": "3. Quartal 2026: Umsatz 567,9 Mio. $ nach 623,1 Mio. $; ohne die abgegebene Sparte 481,6 nach 530,3 Mio. $.",
+      "beleg": [
+        2
+      ]
+    }
   ]
 }

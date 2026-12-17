@@ -146,3 +146,9 @@ test('RP-6 · Stand heute, Dividende, Sektor, Was auffällt, Ausgaben, Profile',
   assert.match(core_, /keine Bewertung/, 'Profil ist beschreibend');
   assert.ok(app.includes('V.loadProfiles('), 'PDF wartet auf die Profile');
 });
+
+test('RP-Logo · Spalte lg aus discover/logos/index.json: ohne Logo keine Bildanfrage (kein 404 je Zeile)', () => {
+  const files = JSON.parse(readFileSync(join(root, 'discover/logos/index.json'), 'utf8')).files;
+  assert.deepEqual(data.cols.lg, data.cols.s.map((t) => (files[t] ? 1 : 0)));
+  for (const f of ['reports/app.js', 'reports/core.js']) assert.match(readFileSync(join(root, f), 'utf8'), /C\.lg && C\.lg\[i\] === 0 \? '' : '<img src="\/discover\/logos\/files\//, f);
+});

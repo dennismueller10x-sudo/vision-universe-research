@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "DSGN",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "*Null* Dollar Umsatz, aber rund 209 Mio. $ in der Kasse für die Forschung.",
   "satz": "Ein US-Biotechunternehmen, das Wirkstoffe gegen Erbkrankheiten wie Friedreich-Ataxie entwickelt und noch kein Medikament verkauft.",
@@ -27,6 +27,28 @@
     "richtig": 0,
     "text": "Design verkauft noch kein Medikament und hatte 2025 keinen Umsatz. Die Forschung wird aus Kapital bezahlt."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon":"wallet","titel":"Wer zahlt","text":"Noch kein Abnehmer: Die Forschung zahlen Anleger über Aktienausgaben, Kasse 208,6 Mio. $."},
+      {"icon":"flask","titel":"Wofür","text":"Kleine Moleküle gegen Erbkrankheiten: Friedreich-Ataxie, Myotone Dystrophie, Hornhaut, Huntington."},
+      {"icon":"cal","titel":"Wie das Geld fließt","text":"Umsatz erst nach einer Zulassung. 2026 bis September: 37,1 Mio. $ netto aus Aktienausgaben."}
+    ],
+    "beleg": [1, 2]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Noch kein Wirkstoff ist zugelassen, und bei Friedreich-Ataxie ist seit 2023 ein Mittel von Biogen auf dem Markt; Design hatte 2025 keinen Umsatz.",
+    "worauf": [
+      {"icon":"flask","titel":"Studienphase und Termine","text":"DT-216P2 läuft in Phase 1/2: Update zum Zulassungsplan im 4. Quartal 2026, 12-Wochen-Daten im 1. Quartal 2027."},
+      {"icon":"wallet","titel":"Geld und Laufzeit","text":"Die 208,6 Mio. $ reichen laut Bericht für mehr als 12 Monate, aber nicht bis zu einer Zulassung."},
+      {"icon":"search","titel":"Konkurrenz bei Friedreich-Ataxie","text":"Omaveloxolone ist seit Februar 2023 zugelassen; weitere Firmen testen eigene Mittel."}
+    ],
+    "beleg": [0,1,2]
+  },
+  "zuletzt": [
+    {"datum":"2026-11-04","art":"ergebnis","text":"Drittes Quartal 2026: Nettoverlust 20,3 Mio. $, Kasse 208,6 Mio. $. Update zum Zulassungsplan für DT-216P2 im 4. Quartal erwartet.","beleg":[2]}
+  ],
   "belege": [
     { "titel": "Design Therapeutics: Jahresbericht 2025 (Form 10-K, Programme, Kasse, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1807120/000119312526098491/dsgn-20251231.htm", "abgerufen": "2026-12-09" },
     { "titel": "Design Therapeutics: Quartalsbericht bis 30.09.2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/1807120/000119312526447258/dsgn-20260930.htm", "abgerufen": "2026-12-09" },

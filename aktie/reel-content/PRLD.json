@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "PRLD",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "hook": "Eine Krebsforscherin, die noch *kein* Medikament verkauft.",
   "satz": "Ein Biotech-Unternehmen aus Delaware, das zielgenaue Wirkstoffe gegen Krebs und Bluterkrankungen entwickelt, alle noch vor der Zulassung.",
   "karte": "Krebsforschung im Frühstadium",
@@ -32,11 +32,43 @@
     "richtig": 1,
     "text": "Es waren 12,1 Mio. $ nach 7,0 Mio. $ im Vorjahr. Eigene Produkte verkauft Prelude noch nicht."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Bisher der Pharmakonzern Incyte (Optionsvertrag) und neue Aktionäre; Patienten zahlen noch nichts." },
+      { "icon": "flask", "titel": "Wofür", "text": "Krebswirkstoffe gegen JAK2V617F (Blutkrebs) und KAT6A (Brustkrebs), noch in Phase 1." },
+      { "icon": "dollar", "titel": "Wie das Geld fließt", "text": "Kein Produktumsatz: Optionszahlungen von Incyte und Aktienausgaben bezahlen die Forschung." }
+    ],
+    "beleg": [4, 5]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Prelude hat noch kein zugelassenes Medikament. Beide Hauptprogramme stehen in Phase 1, und zu jedem nennt der Jahresbericht mehrere Wettbewerber.",
+    "vergleich": [
+      { "name": "Incyte", "text": "Laut Jahresbericht ebenfalls in diesem Bereich aktiv, hält zugleich eine Option auf das Programm." },
+      { "name": "Pfizer", "text": "Laut Jahresbericht im KAT6A-Bereich aktiv, dem Ziel des Brustkrebs-Programms." },
+      { "name": "Cogent Biosciences", "text": "Laut Jahresbericht im JAK2V617F-Bereich aktiv." }
+    ],
+    "worauf": [
+      { "icon": "flask", "titel": "Studienphase", "text": "Beide Wirkstoffe sind in Phase 1; erste Daten zu PRT13722 erwartet die Firma ab Mitte 2027." },
+      { "icon": "key", "titel": "Option von Incyte", "text": "Incyte zahlte 35 Mio. $ vorab und kann das JAK2-Programm erwerben; die Option läuft bis etwa Februar 2027." },
+      { "icon": "wallet", "titel": "Geld", "text": "142,7 Mio. $ Ende September 2026; laut Firma bis ins 2. Quartal 2028, der 10-Q nennt 12 Monate." }
+    ],
+    "beleg": [4, 5, 7]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-16", "art": "ergebnis", "text": "Drittes Quartal 2026: Studie mit PRT13722 nimmt Patienten auf; Geld laut Firma bis ins 2. Quartal 2028.", "beleg": [7] },
+    { "datum": "2026-09-10", "art": "sonstiges", "text": "Die US-Behörde FDA erlaubt die Phase-1-Studie mit PRT13722, einem Wirkstoff gegen HR+-Brustkrebs.", "beleg": [6] }
+  ],
   "belege": [
     { "titel": "Prelude Therapeutics: Ergebnisse Gesamtjahr 2025 und Ausblick 2026 (Pressemitteilung)", "url": "https://www.biospace.com/press-releases/prelude-therapeutics-reports-full-year-2025-financial-results-and-provides-program-outlook-for-2026", "abgerufen": "2026-12-06" },
     { "titel": "Prelude Therapeutics Investor Relations: Full Year 2025 Financial Results", "url": "https://investors.preludetx.com/news-releases/news-release-details/prelude-therapeutics-reports-full-year-2025-financial-results", "abgerufen": "2026-12-06" },
     { "titel": "Prelude Therapeutics Reports Third Quarter 2026 Financial Results and Provides Corporate Update (16.11.2026)", "url": "https://finviz.com/news/422993/prelude-therapeutics-reports-third-quarter-2026-financial-results-and-provides-corporate-update", "abgerufen": "2026-12-09" },
-    { "titel": "SEC EDGAR: Quartalsberichte von Prelude Therapeutics (Form 10-Q)", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001678660&type=10-Q", "abgerufen": "2026-12-09" }
+    { "titel": "SEC EDGAR: Quartalsberichte von Prelude Therapeutics (Form 10-Q)", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001678660&type=10-Q", "abgerufen": "2026-12-09" },
+    { "titel": "Prelude Therapeutics: Jahresbericht 2025 (Form 10-K, Business und Competition)", "url": "https://www.sec.gov/Archives/edgar/data/1678660/000119312526099428/prld-20251231.htm", "abgerufen": "2026-12-17" },
+    { "titel": "Prelude Therapeutics: Quartalsbericht Form 10-Q zum 30.09.2026", "url": "https://www.sec.gov/Archives/edgar/data/1678660/000119312526462062/prld-20260930.htm", "abgerufen": "2026-12-17" },
+    { "titel": "Prelude Therapeutics: FDA-Freigabe für PRT13722 (Form 8-K, Anlage 99.1, 10.09.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1678660/000119312526387232/prld-ex99_1.htm", "abgerufen": "2026-12-17" },
+    { "titel": "Prelude Therapeutics: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1, 16.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1678660/000119312526462029/prld-ex99_1.htm", "abgerufen": "2026-12-17" }
   ],
   "datenstand": "2026-09-30"
 }

@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "AVBH",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Eine Bank mit 2,6 Mrd. $ Bilanz und nur *einer* Filiale.",
   "satz": "Eine Geschäftsbank aus San José im Silicon Valley, die Firmen, Tech-Start-ups und Bauprojekten Kredite gibt und deren Geld verwahrt.",
@@ -33,10 +33,31 @@
     "richtig": 0,
     "text": "Nur eine Filiale in San José, dazu zwei Kreditbüros in San Francisco und Redwood City."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "rocket", "titel": "Wer zahlt", "text": "Firmen, Start-ups und Bauprojekte, vor allem in der Bay Area, dazu Kunden in 39 Staaten." },
+      { "icon": "bank", "titel": "Wofür", "text": "Kredite für Firmen, Wagniskapital-Finanzierung und Bau; dazu Konten und Zahlungsverkehr." },
+      { "icon": "pct", "titel": "Wie das Geld fließt", "text": "Fast alles Zinsüberschuss: 87,3 Mio. $ 2025, Gebühren und Sonstiges nur rund 6 Mio. $." }
+    ],
+    "beleg": [0]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["wechselkosten"],
+    "satz": "Start-ups halten ihr Geld oft dort, wo sie Kredit haben: 75 % der 852 Mio. $ Einlagen der Sparte Venture Lending hängen an einer Kreditbeziehung (Ende 2025).",
+    "beleg": [0]
+  },
+  "zuletzt": [
+    { "datum": "2026-10-26", "art": "ergebnis", "text": "Drittes Quartal 2026: Gewinn 10,2 Mio. $ nach Verlust im Vorjahresquartal; Zinsmarge 4,07 % (Vorjahr 3,90 %).", "beleg": [2, 4] },
+    { "datum": "2026-08-26", "art": "sonstiges", "text": "Avidbank gibt nachrangige Anleihen über 30 Mio. $ (7,00 %, fällig 2036) aus; sie sollen 22 Mio. $ ältere Anleihen ablösen.", "beleg": [3] },
+    { "datum": "2026-08-03", "art": "chefwechsel", "text": "Jonathan Dale wird Präsident von Holding und Bank. Mark Mordell bleibt Vorsitzender und Vorstandschef.", "beleg": [5] }
+  ],
   "belege": [
     { "titel": "Avidbank Holdings: Jahresbericht 2025 (Form 10-K, Sparten, Einlagen, Risikofaktoren)", "url": "https://www.sec.gov/Archives/edgar/data/1443575/000143774926008852/avbh20251231_10k.htm", "abgerufen": "2026-12-06" },
     { "titel": "Avidbank Holdings: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1443575/000143774926002408/ex_894187.htm", "abgerufen": "2026-12-06" },
     { "titel": "Avidbank Holdings: Quartalsbericht 3. Quartal 2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/1443575/000143774926036589/avbh20260930_10q.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Avidbank Holdings: Nachrangige Anleihen über 30 Mio. $ (Form 8-K, 26.08.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1443575/000143774926029104/avbh20260429_8k.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Avidbank Holdings: Nachrangige Anleihen über 30 Mio. $ (Form 8-K, 26.08.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1443575/000143774926029104/avbh20260429_8k.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Avidbank Holdings: Form 8-K vom 26.10.2026 (Ergebnisse drittes Quartal 2026)", "url": "https://www.sec.gov/Archives/edgar/data/1443575/000143774926033518/avbh20260813_8k.htm", "abgerufen": "2026-12-17" },
+    { "titel": "Avidbank Holdings: Form 8-K vom 03.08.2026 (neuer Präsident)", "url": "https://www.sec.gov/Archives/edgar/data/1443575/000143774926025315/avbh20260714_8k.htm", "abgerufen": "2026-12-17" }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "ASIX",
-  "stand": "2026-12-10", "datenstand": "2026-09-30",
+  "stand": "2026-12-17", "datenstand": "2026-09-30",
   "hook": "Der Nylon-Hersteller, dessen größtes Geschäft *Dünger* ist.",
   "satz": "Ein US-Chemiekonzern mit fünf Werken, der Nylon, dessen Vorprodukt Caprolactam, Pflanzendünger und Chemie-Zwischenprodukte herstellt.",
   "karte": "Chemie von Nylon bis Dünger",
@@ -41,10 +41,40 @@
     "richtig": 1,
     "text": "Pflanzennährstoffe mit 563,7 Mio. $, das sind 37 % des Umsatzes."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Rund 375 Abnehmer, vor allem in den USA. Die 10 größten brachten 2025 etwa 40 % des Umsatzes." },
+      { "icon": "flask", "titel": "Wofür", "text": "Nylon 6, Caprolactam, Ammoniumsulfat-Dünger und Chemie-Zwischenprodukte aus fünf US-Werken." },
+      { "icon": "dollar", "titel": "Wie das Geld fließt", "text": "Verkauf je Bestellung oder Rahmenvertrag, Preise gekoppelt an Marktindizes und Rohstoffe." }
+    ],
+    "beleg": [4]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Nylon, Dünger und Zwischenprodukte sind Massengüter mit marktgekoppelten Preisen. Die Bruttomarge lag 2025 bei 10,8 %, 2024 bei 10,1 %.",
+    "vergleich": [
+      { "name": "BASF", "text": "Nylon-Hersteller, laut Jahresbericht ein Wettbewerber." },
+      { "name": "Nutrien", "text": "Ammoniumsulfat-Hersteller, laut Jahresbericht ein Wettbewerber." },
+      { "name": "Eastman Chemical", "text": "Wichtigster US-Wettbewerber bei Alkylaminen, laut Jahresbericht." }
+    ],
+    "worauf": [
+      { "icon": "dollar", "titel": "Marktpreise", "text": "Die Preise folgen Marktindizes. Fallen sie schneller als die Kosten, schrumpft die Marge." },
+      { "icon": "bolt", "titel": "Rohstoffkosten", "text": "Erdgas, Schwefel und Phenol sind große Kostenblöcke. 2025 lag die Bruttomarge bei 10,8 %." },
+      { "icon": "factory", "titel": "Auslastung", "text": "Caprolactam und Dünger entstehen im Werk Hopewell im Verbund. Ein Stillstand trifft beide." }
+    ],
+    "beleg": [4, 3]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-04", "art": "ergebnis", "text": "Drittes Quartal 2026: 430,8 Mio. $ Umsatz und 7,6 Mio. $ Verlust.", "beleg": [0] },
+    { "datum": "2026-08-14", "art": "sonstiges", "text": "Neue Kredite bis 2031: 275 Mio. $ Kreditlinie und 150 Mio. $ Darlehen ersetzen die alte Kreditlinie.", "beleg": [5] }
+  ],
   "belege": [
     { "titel": "AdvanSix: Ergebnis-Mitteilung drittes Quartal 2026 (SEC, Anlage 99.1, 04.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1673985/000167398526000056/exhibit99q32026prearningsn.htm", "abgerufen": "2026-12-10" },
     { "titel": "AdvanSix: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Mitteilung)", "url": "https://www.advansix.com/?p=69727", "abgerufen": "2026-12-06" },
     { "titel": "AdvanSix: Ergebnis-Mitteilung 4Q25 (PDF, Investor Relations)", "url": "https://investors.advansix.com/~/media/Files/A/AdvanSix-IR/press-release/asix-4q25-earnings-release.pdf", "abgerufen": "2026-12-06" },
-    { "titel": "AdvanSix meldet Ergebnisse 2025 (Barchart)", "url": "https://www.barchart.com/story/news/324765/advansix-announces-fourth-quarter-and-full-year-2025-financial-results", "abgerufen": "2026-12-06" }
+    { "titel": "AdvanSix meldet Ergebnisse 2025 (Barchart)", "url": "https://www.barchart.com/story/news/324765/advansix-announces-fourth-quarter-and-full-year-2025-financial-results", "abgerufen": "2026-12-06" },
+    { "titel": "AdvanSix: Jahresbericht 2025 (Form 10-K, Business, Competition, Customers)", "url": "https://www.sec.gov/Archives/edgar/data/1673985/000167398526000008/asix-20251231.htm", "abgerufen": "2026-12-17" },
+    { "titel": "AdvanSix: Form 8-K vom 17.08.2026 (neue Kreditverträge, Item 1.01)", "url": "https://www.sec.gov/Archives/edgar/data/1673985/000095015726000916/form8-k.htm", "abgerufen": "2026-12-17" }
   ]
 }

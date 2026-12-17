@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "TMC",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Diese Firma will Metalle vom *Meeresboden* des Pazifiks holen.",
   "satz": "TMC will Metallknollen aus der Tiefsee zwischen Hawaii und Mexiko fördern und zu Batteriemetallen verarbeiten. Umsatz gibt es noch keinen.",
@@ -17,7 +17,7 @@
     { "icon": "users", "titel": "Starke Partner", "kurz": "Korea Zinc investierte 85,1 Mio. $.", "text": "Korea Zinc beteiligte sich 2025 über eine Privatplatzierung mit 85,1 Mio. $. Mit Allseas besteht eine Geschäftsvereinbarung." }
   ],
   "risiken": [
-    { "icon": "scale", "titel": "Keine Fördergenehmigung", "kurz": "Zertifizierung steht noch aus.", "text": "Der Antrag USA-A war Ende September 2026 noch nicht zertifiziert. USA-B zertifizierte NOAA am 26. Mai 2026. Ohne Genehmigung gibt es keine Förderung und keinen Umsatz." },
+    { "icon": "scale", "titel": "Keine Fördergenehmigung", "kurz": "Genehmigung steht noch aus.", "text": "Der Antrag USA-A war Ende September 2026 noch nicht zertifiziert. USA-B zertifizierte NOAA am 26. Mai 2026. Ohne Genehmigung gibt es keine Förderung und keinen Umsatz." },
     { "icon": "down", "titel": "Hohe Verluste", "kurz": "109,1 Mio. $ Verlust in neun Monaten.", "text": "In den ersten neun Monaten 2026 machte TMC 109,1 Mio. $ Verlust, ohne Umsatz. Ende September 2026 waren rund 79,3 Mio. $ Bargeld da, das Geschäft braucht laufend frisches Kapital." },
     { "icon": "leaf", "titel": "Umstrittener Tiefseebergbau", "kurz": "Umweltfolgen werden geprüft.", "text": "Förderung am Meeresboden ist umstritten. Neben der US-Prüfung nennt TMC auch einen Vertrag mit der Internationalen Meeresbodenbehörde ISA als offenes Risiko." }
   ],
@@ -27,10 +27,36 @@
     "richtig": 2,
     "text": "Der Antrag von 2026 umfasst rund 65.000 km², statt rund 25.000 km² im ersten Antrag von 2025."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Noch niemand, kein Umsatz. Glencore hat Anspruch auf die Hälfte von Kupfer und Nickel aus NORI."},
+      {"icon": "gem", "titel": "Wofür", "text": "Metallknollen vom Pazifik-Meeresboden, geplant als Nickel-, Kupfer-, Kobalt- und Manganprodukte."},
+      {"icon": "dollar", "titel": "Wie das Geld fließt", "text": "Geplant: Verkauf zu Börsenpreisen (LME); bis dahin Geld von Anlegern und aus einer Kreditlinie."}
+    ],
+    "beleg": [3, 4]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Ohne Genehmigung gibt es keine Förderung und keinen Umsatz: In den ersten neun Monaten 2026 stand ein Verlust von 109,1 Mio. $ ohne Erlöse.",
+    "worauf": [
+      {"icon": "scale", "titel": "Entscheid der US-Behörde", "text": "NOAA zertifizierte USA-A am 15.12.2026; danach folgen Umweltprüfung und die Entscheidung über Lizenz und Permit."},
+      {"icon": "wallet", "titel": "Geld", "text": "Bargeld Ende September 2026: 79,3 Mio. $; laut Bericht reicht es mit der Kreditlinie für zwölf Monate."},
+      {"icon": "gear", "titel": "Technik im Aufbau", "text": "Allseas baut sein Pilotsystem zum ersten kommerziellen Förder- und Sammelsystem um (Stand Jahresbericht 2025)."}
+    ],
+    "beleg": [3, 4, 5]
+  },
+  "zuletzt": [
+    {"datum": "2026-11-12", "art": "ergebnis", "text": "TMC meldet für das dritte Quartal 2026 einen Verlust von 28,4 Mio. $ ohne Umsatz; Bargeld 79,3 Mio. $.", "beleg": [3, 6]},
+    {"datum": "2026-12-15", "art": "sonstiges", "text": "NOAA zertifiziert den Antrag USA-A auf Erkundungslizenz und Förderpermit. Eine Genehmigung ist das noch nicht.", "beleg": [5]}
+  ],
   "belege": [
     { "titel": "NOAA advances review of first-ever deep seabed mining commercial recovery application", "url": "https://www.noaa.gov/news-release/noaa-advances-review-of-first-ever-deep-seabed-mining-commercial-recovery-application", "abgerufen": "2026-12-06" },
     { "titel": "TMC Announces Fourth Quarter and Full Year 2025 Results (Stock Titan)", "url": "https://www.stocktitan.net/news/TMC/tmc-announces-fourth-quarter-and-full-year-2025-2reyui5146v5.html", "abgerufen": "2026-12-06" },
     { "titel": "TMC pushes US seafloor mining hub amid widening losses (Mining.com)", "url": "https://www.mining.com/tmc-pushes-us-seafloor-mining-hub-amid-widening-losses/", "abgerufen": "2026-12-06" },
-    { "titel": "TMC: Quartalsbericht zum 30.9.2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/1798562/000162828026073463/tmc-20260930.htm", "abgerufen": "2026-12-09" }
+    { "titel": "TMC: Quartalsbericht zum 30.9.2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/1798562/000162828026073463/tmc-20260930.htm", "abgerufen": "2026-12-09" },
+    {"titel": "TMC: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1798562/000110465926037863/tmc-20251231x10k.htm", "abgerufen": "2026-12-17"},
+    {"titel": "TMC: NOAA zertifiziert Antrag USA-A (Form 8-K, 16.12.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1798562/000162828026079393/tmc-20261215.htm", "abgerufen": "2026-12-17"},
+    {"titel": "TMC: Ergebnisse drittes Quartal 2026 (Form 8-K, 12.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1798562/000110465926126230/tm2629328d2_8k.htm", "abgerufen": "2026-12-17"}
   ]
 }

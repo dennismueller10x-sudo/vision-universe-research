@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "VISN",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Das frühere CommScope: Kabel- und WLAN-Sparte verkauft, nur *Aurora* bleibt.",
   "satz": "Vistance, früher CommScope, liefert Technik für Kabelnetzbetreiber und WLAN-Netze für Firmen, Hotels, Schulen und Behörden.",
@@ -41,11 +41,35 @@
     "richtig": 1,
     "text": "Aurora brachte 63,8 % des Umsatzes. CCS wurde verkauft und ging Anfang 2026 an Amphenol."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Kabel- und Telefonnetzbetreiber; Comcast allein stand im 3. Quartal 2026 für 61 % der Nettoumsätze."},
+      {"icon": "antenna", "titel": "Wofür", "text": "Technik für Kabelnetze: Verstärker, Kopfstellen (CMTS) und Videotechnik, teils stark angepasst."},
+      {"icon": "wallet", "titel": "Wie das Geld fließt", "text": "Überwiegend Gerätelieferungen; dazu Entwicklungs- und Installationsaufträge und Pakete mit Software."}
+    ],
+    "beleg": [0, 5]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Aurora liefert angepasste Technik an die meisten Kabel- und Satellitenbetreiber weltweit, doch ein Kunde trägt den Umsatz: Comcast stand im 3. Quartal 2026 für 61 %.",
+    "vergleich": [
+      {"name": "Harmonic, Vecima, ATX", "text": "Laut Jahresbericht Mitbewerber von Aurora bei Kabelnetz-Technik; auch Technetix und Teleste genannt."}
+    ],
+    "beleg": [0, 5]
+  },
+  "zuletzt": [
+    {"datum": "2026-07-01", "art": "verkauf", "text": "Vistance schließt den Verkauf der Sparte RUCKUS an Belden ab, für 1,846 Mrd. $ in bar.", "beleg": [6]},
+    {"datum": "2026-11-05", "art": "ergebnis", "text": "Im dritten Quartal 2026 lag der Umsatz bei 319,7 Mio. $, der operative Gewinn bei 22,9 Mio. $.", "beleg": [3]},
+    {"datum": "2026-11-09", "art": "chefwechsel", "text": "Chef Chuck Treadway tritt zum 1. Februar 2027 ab; die Suche nach einem Nachfolger läuft.", "beleg": [4]}
+  ],
   "belege": [
     { "titel": "Vistance Networks: Jahresbericht 2025 (Form 10-K, Sparten, Großkunden, CCS-Verkauf)", "url": "https://www.sec.gov/Archives/edgar/data/1517228/000119312526072523/visn-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "Vistance Networks: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1517228/000119312526073295/visn-ex99_1.htm", "abgerufen": "2026-12-06" },
     { "titel": "Vistance Networks Reports Fourth Quarter and Full Year 2025 Results (Business Wire)", "url": "https://www.businesswire.com/news/home/20260226156464/en/Vistance-Networks-Reports-Fourth-Quarter-and-Full-Year-2025-Results", "abgerufen": "2026-12-06" },
     { "titel": "Vistance Networks: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1517228/000119312526448564/visn-ex99_1.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Vistance Networks: Chefwechsel (Form 8-K, Item 5.02, 09.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1517228/000119312526452515/visn-20261104.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Vistance Networks: Chefwechsel (Form 8-K, Item 5.02, 09.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1517228/000119312526452515/visn-20261104.htm", "abgerufen": "2026-12-09" },
+    {"titel": "Vistance Networks: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1517228/000119312526448579/visn-20260930.htm", "abgerufen": "2026-12-17"},
+    {"titel": "Vistance Networks: Form 8-K vom 01.07.2026 (Verkauf RUCKUS an Belden, Item 2.01)", "url": "https://www.sec.gov/Archives/edgar/data/1517228/000119312526291679/visn-20260701.htm", "abgerufen": "2026-12-17"}
   ]
 }

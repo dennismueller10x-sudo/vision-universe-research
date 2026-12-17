@@ -1,0 +1,22 @@
+{
+  "job_id": "insights-2026-12-17-moderna-v2",
+  "purpose": "Insights 17.12.2026 Abendlauf (Owner-Auftrag 15.12.2026): Moderna und Merck melden Zwischendaten einer Phase-2-Studie mit dem individualisierten mRNA-Krebsimpfstoff zusammen mit Keytruda bei Blasenkrebs. KI-Bilder eigens für den Artikel nach Skill insights-tageslauf Stufe 3 (dauerhafte Owner-Freigabe 10.11.2026, Owner 07.12.2026: nie App-Bild als Aufmacher), keine Darstellung realer Personen, keine Logos, Limit 0,30 USD. Zweiter Versuch mit neutraleren Bildbeschreibungen, nachdem der erste Lauf mit HTTP 403 abgelehnt wurde.",
+  "images": [
+    {
+      "id": "mrna-reinraum",
+      "model": "qwen-image-3",
+      "aspect_ratio": "16:9",
+      "resolution": "2k",
+      "negative_prompt": "text, letters, numbers, logo, watermark, brand name, emblem, flag, face, recognizable person, cartoon, fantasy, neon, gloomy, person, hands, label text",
+      "prompt": "Wide editorial photograph of a modern pharmaceutical cleanroom: small batches of clear glass vials on a stainless steel filling line inside a glass isolator, compact mixing equipment and stainless steel tanks, bright white and soft blue lighting. Calm, factual, premium finance magazine look, the scene fills the frame edge to edge, high detail, photorealistic, no text, no logos, no people."
+    },
+    {
+      "id": "sequenzierlabor",
+      "model": "qwen-image-3",
+      "aspect_ratio": "16:9",
+      "resolution": "2k",
+      "negative_prompt": "text, letters, numbers, logo, watermark, brand name, emblem, flag, face, recognizable person, cartoon, fantasy, neon, gloomy, person, hands, label text, readable screen",
+      "prompt": "Wide editorial photograph of an empty modern genomics laboratory: rows of benchtop DNA sequencing instruments, sample racks with small tubes, pipettes, a monitor showing an abstract colorful pattern without readable characters, clean daylight. Calm, factual, premium finance magazine look, the scene fills the frame edge to edge, high detail, photorealistic, no text, no logos, no people."
+    }
+  ]
+}

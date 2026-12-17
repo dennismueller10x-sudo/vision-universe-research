@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "OCFC",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Eine Bank, die 2025 aufgehört hat, selbst *Hauskredite* zu vergeben.",
   "satz": "Eine Regionalbank aus New Jersey, die vor allem Firmen- und Immobilienkredite vergibt und 2026 die New Yorker Flushing Financial übernommen hat.",
@@ -33,11 +33,36 @@
     "richtig": 0,
     "text": "Abschluss am 1. Juni 2026: Je Flushing-Aktie gab es 0,85 OceanFirst-Aktien."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Firmen und Haushalte, die Kredite aufnehmen: 16,49 Mrd. $ ausgeliehen (Ende September 2026)." },
+      { "icon": "building", "titel": "Wofür", "text": "Kredite, vor allem für Gewerbeimmobilien (56,6 % aller Kredite), dazu Firmenkredite und Hauskredite." },
+      { "icon": "loop", "titel": "Wie das Geld fließt", "text": "Zinsen auf Kredite minus Zinsen für Einlagen; Zinsspanne im 3. Quartal 2026: 3,18 %." }
+    ],
+    "beleg": [0, 4]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Sparer folgen dem Zins: Ende September 2026 waren nur 15,9 % der Einlagen unverzinst, 24,1 % Termineinlagen.",
+    "worauf": [
+      { "icon": "pct", "titel": "Zinsspanne", "text": "3,18 % im 3. Quartal 2026 nach 2,91 % im Vorjahresquartal; Einlagen kosteten 2,17 %." },
+      { "icon": "building", "titel": "Gewerbeimmobilien", "text": "56,6 % der Kredite sind Anlageimmobilien, Mehrfamilien- und Baukredite (30.9.2026)." },
+      { "icon": "bank", "titel": "Einlagen halten", "text": "Einlagen von 10,96 auf 18,08 Mrd. $ mit Flushing; 1,05 Mrd. $ sind vermittelte Einlagen." }
+    ],
+    "begruendung": "Der Bericht nennt größere Wettbewerber, die höhere Zinsen bieten können; ein belegter Marktanteil oder Vorsprung fehlt.",
+    "beleg": [0, 4]
+  },
+  "zuletzt": [
+    { "datum": "2026-06-29", "art": "verkauf", "text": "Nach der Flushing-Übernahme 1,31 Mrd. $ Mehrfamilienkredite zu 92,25 % verkauft; Erlös 1,20 Mrd. $.", "beleg": [5, 4] },
+    { "datum": "2026-10-27", "art": "ergebnis", "text": "3. Quartal 2026: 16,5 Mio. $ für Stammaktionäre (0,17 $ je Aktie), im Vorjahresquartal 17,3 Mio. $.", "beleg": [3] }
+  ],
   "belege": [
     { "titel": "OceanFirst Financial: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1004702/000100470226000015/ocfc-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "OceanFirst Financial: Abschluss der Übernahme von Flushing Financial (Form 8-K, 01.06.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1004702/000119312526251758/d145829d8k.htm", "abgerufen": "2026-12-06" },
     { "titel": "OceanFirst Financial: Ergebnisse viertes Quartal 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1004702/000100470226000005/ex991-earningsreleasedecem.htm", "abgerufen": "2026-12-06" },
     { "titel": "OceanFirst Financial: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1004702/000100470226000122/ex991-earningsreleasesepte.htm", "abgerufen": "2026-12-10" },
-    { "titel": "OceanFirst Financial: Form 10-Q für das Quartal bis 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1004702/000100470226000125/ocfc-20260930.htm", "abgerufen": "2026-12-09" }
+    { "titel": "OceanFirst Financial: Form 10-Q für das Quartal bis 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1004702/000100470226000125/ocfc-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "OceanFirst Financial: Form 8-K vom 29.06.2026 (Item 8.01, Verkauf von Mehrfamilienkrediten)", "url": "https://www.sec.gov/Archives/edgar/data/1004702/000100470226000111/ocfc-20260629.htm", "abgerufen": "2026-12-17" }
   ]
 }

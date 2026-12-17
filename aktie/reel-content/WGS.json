@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "WGS",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Ein Labor, das das ganze *Erbgut* eines Babys in 48 Stunden liest.",
   "satz": "US-Gentestlabor, das mit Exom- und Genomsequenzierung die Ursache seltener Erbkrankheiten sucht, vor allem bei Kindern.",
@@ -42,9 +42,50 @@
     "richtig": 1,
     "text": "Es waren 97.271 Testergebnisse, 30,5 % mehr als 2024."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "health", "titel": "Wer zahlt", "text": "Meist Krankenversicherer: 85 % der Testerlöse 2026 (9 Monate); dazu Kliniken und Selbstzahler." },
+      { "icon": "flask", "titel": "Wofür", "text": "Exom- oder Genomtest, den Ärzte für Kinder mit Verdacht auf Erbkrankheit bestellen." },
+      { "icon": "loop", "titel": "Wie das Geld fließt", "text": "Je Test; den Erlös schätzt GeneDx nach den erwarteten Zahlungen und passt ihn später an." }
+    ],
+    "beleg": [3, 4]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Je mehr Fälle ein Labor kennt, desto sicherer ordnet es Genvarianten ein: GeneDx nennt über 2,5 Mio. Tests im Datenbestand, davon über 1 Mio. Exome und Genome.",
+    "vergleich": [
+      { "name": "Baylor Genetics", "text": "Im Jahresbericht als Hauptwettbewerber genannt." },
+      { "name": "Tempus (über Ambry Genetics)", "text": "Im Jahresbericht als Hauptwettbewerber genannt." }
+    ],
+    "beleg": [3]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-11-09",
+      "art": "ergebnis",
+      "text": "3. Quartal 2026: Umsatz 123,1 Mio. $ nach 116,7 Mio. $ im Vorjahresquartal; Nettoverlust 12,3 Mio. $.",
+      "beleg": [4]
+    },
+    {
+      "datum": "2026-11-18",
+      "art": "chefwechsel",
+      "text": "Chefin Katherine Stueland tritt ab, Everett Cunningham folgt spätestens am 15.12.2026.",
+      "beleg": [2]
+    },
+    {
+      "datum": "2026-12-10",
+      "art": "chefwechsel",
+      "text": "Technologiechef Bryan Dechairo verlässt GeneDx zum 23.01.2027.",
+      "beleg": [5]
+    }
+  ],
   "belege": [
     { "titel": "GeneDx: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://seekingalpha.com/pr/20408490", "abgerufen": "2026-12-06" },
     { "titel": "GeneDx Reports Fourth Quarter and Full Year 2025 Financial Results (Business Wire)", "url": "https://www.businesswire.com/news/home/20260223454462/en/GeneDx-Reports-Fourth-Quarter-and-Full-Year-2025-Financial-Results-and-Reaffirms-Guidance-for-Full-Year-2026", "abgerufen": "2026-12-06" },
-    { "titel": "GeneDx: Form 8-K Chefwechsel, 18. November 2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1818331/000110465926129358/tm2630089d1_8k.htm", "abgerufen": "2026-12-09" }
+    { "titel": "GeneDx: Form 8-K Chefwechsel, 18. November 2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1818331/000110465926129358/tm2630089d1_8k.htm", "abgerufen": "2026-12-09" },
+    { "titel": "GeneDx: Jahresbericht 2025 (Form 10-K, Item 1 Business, Competition, Customers, IP)", "url": "https://www.sec.gov/Archives/edgar/data/1818331/000181833126000015/wgs-20251231.htm", "abgerufen": "2026-12-17" },
+    { "titel": "GeneDx: Quartalsbericht bis 30.09.2026 (Form 10-Q, Umsatz nach Zahlern, Quartal)", "url": "https://www.sec.gov/Archives/edgar/data/1818331/000162828026072203/wgs-20260930.htm", "abgerufen": "2026-12-17" },
+    { "titel": "GeneDx: Form 8-K Abgang des Technologiechefs (Item 5.02, 10.12.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1818331/000162828026078396/wgs-20261209.htm", "abgerufen": "2026-12-17" }
   ]
 }

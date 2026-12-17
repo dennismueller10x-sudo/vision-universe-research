@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "GPRE",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Aus einem Maiskorn werden hier *Sprit*, Tierfutter und Öl.",
   "satz": "Ein Ethanol-Hersteller aus Nebraska, der in eigenen Bioraffinerien Mais zu Kraftstoff-Alkohol, Futtermitteln und Maisöl verarbeitet.",
@@ -50,11 +50,35 @@
     "richtig": 0,
     "text": "Erneuerbares Maisöl brachte 2025 152,9 Mio. $ und wird zu Biodiesel und erneuerbarem Diesel verarbeitet."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "truck", "titel": "Wer zahlt", "text": "Energiekonzerne, Tankstellen, Händler, Export (über Eco-Energy); Maisöl an Biodiesel-Werke."},
+      {"icon": "factory", "titel": "Wofür", "text": "Ethanol aus Mais, dazu Eiweißfutter und Maisöl; acht Werke laufen, 730 Mio. Gallonen im Jahr."},
+      {"icon": "wallet", "titel": "Wie das Geld fließt", "text": "Fester oder indexierter Preis; 2025 kamen 1,49 Mrd. $ von 2,09 Mrd. $ Umsatz aus Ethanol."}
+    ],
+    "beleg": [0, 5]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Ethanol ist ein Rohstoff mit Marktpreis, und viele Werke laufen auch bei schlechten Preisen weiter: Green Plains schrieb 2025 einen Verlust von 121,3 Mio. $.",
+    "worauf": [
+      {"icon": "drop", "titel": "Ethanolpreis", "text": "Laut Bericht ändern 10 % Ethanolpreis den Gewinn um rund 81,7 Mio. $ (Jahresmenge bei voller Auslastung)."},
+      {"icon": "leaf", "titel": "Maispreis", "text": "10 % Maispreis bewegen den Gewinn um rund 80,6 Mio. $; die Werke brauchen etwa 246 Mio. Bushel Mais im Jahr."},
+      {"icon": "coin", "titel": "Steuergutschrift 45Z", "text": "2025 brachte sie 54,2 Mio. $ Steuervorteil; für 2026 sind 250 bis 325 Mio. $ Gutschriften zum Verkauf vereinbart."}
+    ],
+    "beleg": [0, 3, 5]
+  },
+  "zuletzt": [
+    {"datum": "2026-10-29", "art": "sonstiges", "text": "Green Plains vereinbart den Verkauf von 45Z-Steuergutschriften aus 2026: mindestens 250, höchstens 325 Mio. $.", "beleg": [3]},
+    {"datum": "2026-11-05", "art": "ergebnis", "text": "Green Plains meldet für das dritte Quartal 2026 einen Betriebsgewinn von 92,6 Mio. $ nach 60,4 Mio. $ ein Jahr zuvor.", "beleg": [2, 5]}
+  ],
   "belege": [
     { "titel": "Green Plains: Jahresbericht 2025 (Form 10-K, Sparten, Umsatz nach Produkten, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1309402/000130940226000019/gpre-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "Green Plains: Meldung zu den Ergebnissen 2025 (Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1309402/000130940226000016/gpre-20260205.htm", "abgerufen": "2026-12-06" },
     { "titel": "Green Plains: Ergebnisse drittes Quartal 2026 (Mitteilung, SEC Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1309402/000162828026071049/gpreq32026earningsrelease.htm", "abgerufen": "2026-12-09" },
     { "titel": "Green Plains: Verkauf von 45Z-Steuergutschriften (SEC Form 8-K, Item 1.01)", "url": "https://www.sec.gov/Archives/edgar/data/1309402/000162828026068462/gpre-20261029.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Green Plains: Verkaufsplan Fluid Quip (SEC Form 8-K, Item 8.01)", "url": "https://www.sec.gov/Archives/edgar/data/1309402/000162828026076129/gpre-20261106.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Green Plains: Verkaufsplan Fluid Quip (SEC Form 8-K, Item 8.01)", "url": "https://www.sec.gov/Archives/edgar/data/1309402/000162828026076129/gpre-20261106.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Green Plains: Quartalsbericht zum 30. September 2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/1309402/000162828026071356/gpre-20260930.htm", "abgerufen": "2026-12-17" }
   ]
 }

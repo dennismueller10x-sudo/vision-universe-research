@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "CERT",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Medikamente testen, bevor ein Patient sie schluckt: im *Computer*.",
   "satz": "Simulationssoftware und Beratung, mit der Pharmafirmen berechnen, wie ein Wirkstoff im Körper wirkt. Die Sparte für Fachtexte wurde im Mai 2026 verkauft.",
@@ -33,11 +33,52 @@
     "richtig": 1,
     "text": "Zu den Kunden zählen auch Hochschulen und Zulassungsbehörden in rund 70 Ländern."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "flask", "titel": "Wer zahlt", "text": "Pharma- und Biotechfirmen, Hochschulen, Behörden; die zehn größten Kunden: 24 % des Umsatzes." },
+      { "icon": "code", "titel": "Wofür", "text": "Simulationssoftware (Simcyp, Phoenix), Beratung, die Wirkung und Dosis von Wirkstoffen berechnen." },
+      { "icon": "loop", "titel": "Wie das Geld fließt", "text": "Software als Lizenz oder Abo über 1 bis 3 Jahre (44 % vom Umsatz 2025); Beratung je Projekt (56 %)." }
+    ],
+    "beleg": [1]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "20 Zulassungsbehörden nutzen die Software selbst; die Software-Kunden zahlten 2025 samt Zusatzaufträgen 105,3 % des Vorjahres (2024: 108,8 %, 2023: 108,4 %).",
+    "vergleich": [
+      { "name": "Simulations Plus", "text": "Im Jahresbericht als Wettbewerber bei Biosimulations-Software genannt." },
+      { "name": "Dassault Systèmes", "text": "Im Jahresbericht als Wettbewerber bei Biosimulations-Software genannt." },
+      { "name": "MathWorks", "text": "Im Jahresbericht als Wettbewerber bei Biosimulations-Software genannt." }
+    ],
+    "beleg": [1]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-06-17",
+      "art": "chefwechsel",
+      "text": "Finanzchef John Gallagher gibt sein Amt am 14.07.2026 ab; Faiz Mohammed führt die Finanzen seit 15.07.2026 kommissarisch.",
+      "beleg": [5]
+    },
+    {
+      "datum": "2026-08-04",
+      "art": "chefwechsel",
+      "text": "Präsident und Vertriebschef Leif Pedersen ist seit 01.08.2026 nicht mehr im Amt und berät noch bis Jahresende.",
+      "beleg": [6]
+    },
+    {
+      "datum": "2026-11-05",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Software-Umsatz 48,8 Mio. $, plus 11 %; Dienstleistungen 46,1 Mio. $, minus 2 %.",
+      "beleg": [2]
+    }
+  ],
   "belege": [
     { "titel": "Certara: Ergebnisse viertes Quartal 2025 und Ausblick 2026 (Pressemitteilung)", "url": "https://www.certara.com/pressrelease/certara-reports-fourth-quarter-2025-financial-results-provides-full-year-2026-guidance/", "abgerufen": "2026-12-06" },
     { "titel": "Certara, Inc.: Jahresbericht Form 10-K für 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1827090/000182709026000011/cert-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "Certara: Ergebnisse drittes Quartal 2026 (SEC Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1827090/000182709026000034/q32026earningsreleaseex99.htm", "abgerufen": "2026-12-09" },
     { "titel": "Certara: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1827090/000182709026000035/cert-20260930.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Certara: Verkauf des Medical-Writing-Geschäfts an Veristat (SEC Form 8-K, 22.04.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1827090/000110465926046358/tm2612400d1_8k.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Certara: Verkauf des Medical-Writing-Geschäfts an Veristat (SEC Form 8-K, 22.04.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1827090/000110465926046358/tm2612400d1_8k.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Certara: Rücktritt des Finanzchefs, kommissarische Nachfolge (Form 8-K, 17.06.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1827090/000110465926075172/tm2618172d1_8k.htm", "abgerufen": "2026-12-17" },
+    { "titel": "Certara: Abgang des Präsidenten und Vertriebschefs (Form 8-K, 04.08.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1827090/000110465926090050/tm2621862d1_8k.htm", "abgerufen": "2026-12-17" }
   ]
 }
