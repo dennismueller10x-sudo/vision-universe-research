@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "JBGS",
-  "stand": "2026-12-10",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Der Vermieter rund um Amazons zweite Zentrale und das *Pentagon*.",
   "satz": "Ein Immobilienkonzern (REIT), der Wohnungen und Büros rund um Washington besitzt, vor allem im Viertel National Landing in Virginia.",
@@ -42,10 +42,34 @@
     "richtig": 1,
     "text": "Amazon nutzt dort zwei Bürotürme mit 2,1 Mio. Quadratfuß. JBG Smith verwaltet sie und vermietet die Läden im Erdgeschoss."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Büromieter, vor allem Bundesbehörden (GSA: 23,6 % der Jahresmiete), und Mieter von Wohnungen."},
+      {"icon": "building", "titel": "Wofür", "text": "Büros und Wohnungen, fast 80 % davon in National Landing bei Washington; dazu Verwaltung für Dritte."},
+      {"icon": "cal", "titel": "Wie das Geld fließt", "text": "Miete aus Mietverträgen; dazu Gebühren für Verwaltung und Entwicklung fremder Objekte."}
+    ],
+    "beleg": [2]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Mieter wählen nach Miete, Lage und Zustand der Fläche; Büros waren Ende September 2026 zu 78,5 % vermietet, 2025 stand ein Nettoverlust von 139,1 Mio. $.",
+    "worauf": [
+      {"icon": "building", "titel": "Auslastung der Büros", "text": "78,5 % der Bürofläche waren Ende September 2026 vermietet, 77,5 % Ende 2025."},
+      {"icon": "users", "titel": "Bundesbehörden als Mieter", "text": "Die GSA stand 2025 für 23,6 % der Jahresmiete, Amazon für 6,8 %."},
+      {"icon": "pin", "titel": "Standort National Landing", "text": "Fast 80 % des Bestands liegen in einem Viertel bei Washington."}
+    ],
+    "beleg": [2, 1]
+  },
+  "zuletzt": [
+    {"datum": "2026-08-27", "art": "sonstiges", "text": "JBG SMITH schließt einen neuen Kreditvertrag: 690 Mio. $ Kreditlinie bis August 2030, ersetzt die Linie von 750 Mio. $.", "beleg": [4]},
+    {"datum": "2026-11-06", "art": "ergebnis", "text": "JBG SMITH meldet das dritte Quartal 2026: Büros zu 78,5 %, vergleichbare Wohnungen zu 94,4 % vermietet.", "beleg": [0]}
+  ],
   "belege": [
     { "titel": "JBG SMITH: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1, 06.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1689796/000110465926123565/jbgs-ex99d1.htm", "abgerufen": "2026-12-10" },
     { "titel": "JBG SMITH: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1689796/000110465926123567/jbgs-20260930x10q.htm", "abgerufen": "2026-12-10" },
     { "titel": "JBG SMITH Properties: Jahresbericht 2025 (Form 10-K, Sparten, Portfolio, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1689796/000110465926016450/jbgs-20251231x10k.htm", "abgerufen": "2026-12-06" },
-    { "titel": "JBG SMITH: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1689796/000110465926016432/jbgs-20260217xex99d1.htm", "abgerufen": "2026-12-06" }
+    { "titel": "JBG SMITH: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1689796/000110465926016432/jbgs-20260217xex99d1.htm", "abgerufen": "2026-12-06" },
+    {"titel": "JBG SMITH: Form 8-K vom 28.08.2026 (neue Kreditlinie, Item 1.01)", "url": "https://www.sec.gov/Archives/edgar/data/1689796/000110465926102540/tm2624164d1_8k.htm", "abgerufen": "2026-12-17"}
   ]
 }

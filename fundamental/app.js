@@ -80,7 +80,8 @@
   }
 
   /* ------------------------------------------------------------ Daten */
-  function loadUniverse() { return once('universe', function () { return fetchJson(C.UNIVERSE_PATH).then(function (u) { var U = C.universe(u); if (!U) throw new Error('INVALID_UNIVERSE'); return U; }); }); }
+  /* Spaltenauszug zuerst (C.UNIVERSE_SLIM_PATH, nur die Fundamentalspalten); fehlt er, das volle Screener-Universum. */
+  function loadUniverse() { return once('universe', function () { var parse = function (u) { var U = C.universe(u); if (!U) throw new Error('INVALID_UNIVERSE'); return U; }; return fetchJson(C.UNIVERSE_SLIM_PATH).then(parse).catch(function () { return fetchJson(C.UNIVERSE_PATH).then(parse); }); }); }
   function loadAnalysts() { return once('analysts', function () { return fetchJson(C.ANALYST_PATH); }); }
   function loadConsensus(t) { var k = ID ? ID.shardKey(t) : null; return k ? once('consensus:' + k, function () { return fetchJson(C.CONSENSUS_SHARD_PATH + k + '.json'); }) : Promise.reject(new Error('NO_IDENTITY')); }
   function loadRow(path) { return state.rows[path] || (state.rows[path] = fetchJson(path).catch(function (e) { delete state.rows[path]; throw e; })); }
