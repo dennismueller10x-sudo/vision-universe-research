@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "ARDX",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Ein einziger Wirkstoff, *zwei* Medikamente mit eigenem Namen.",
   "satz": "Ardelyx entwickelt Medikamente für Darm und Niere und vertreibt in den USA zwei Mittel, die beide auf dem Wirkstoff Tenapanor beruhen.",
@@ -42,11 +42,33 @@
     "richtig": 1,
     "text": "IBSRELA brachte 274,2 Mio. $, rund zwei Drittel des Umsatzes. Linzess gehört einem Wettbewerber."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "truck", "titel": "Wer zahlt", "text": "Vertriebsfirmen wie BioRidge, Cardinal Health, McKesson, Cencora; dazu Lizenzpartner im Ausland."},
+      {"icon": "health", "titel": "Wofür", "text": "Zwei Medikamente mit Tenapanor: IBSRELA gegen Reizdarm, XPHOZAH gegen zu hohes Phosphat."},
+      {"icon": "wallet", "titel": "Wie das Geld fließt", "text": "Umsatz bei Lieferung, abzüglich Rabatten und Gebühren; dazu Meilensteine und Lizenzgebühren."}
+    ],
+    "beleg": [0]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["lizenz"],
+    "satz": "Das Stoffpatent auf Tenapanor läuft nach Verlängerung bis August 2033; IBSRELA wuchs 2025 um 73 %, doch die Firma blieb mit 61,6 Mio. $ im Verlust.",
+    "vergleich": [
+      {"name": "Linzess und Trulance", "text": "Etablierte Mittel bei Reizdarm mit Verstopfung; beide sind Secretagogen, Tenapanor wirkt anders."},
+      {"name": "Phosphatbinder", "text": "Gängige Therapie bei zu hohem Phosphat; fast alle Marken sind als Generika erhältlich."}
+    ],
+    "beleg": [0, 5]
+  },
+  "zuletzt": [
+    {"datum": "2026-11-03", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 127,7 Mio. $ (plus 16 %), Nettoverlust 0,7 Mio. $ nach 1,0 Mio. $ im Vorjahr.", "beleg": [2, 5]}
+  ],
   "belege": [
     { "titel": "Ardelyx: Jahresbericht 2025 (Form 10-K, Umsatz nach Produkt)", "url": "https://www.sec.gov/Archives/edgar/data/1437402/000143740226000013/ardx-20251231.htm", "abgerufen": "2026-12-09" },
     { "titel": "Ardelyx: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1437402/000143740226000012/ardx-20251231xexhibit991.htm", "abgerufen": "2026-12-09" },
     { "titel": "Ardelyx: Ergebnisse drittes Quartal 2026 (Pressemitteilung, Finviz)", "url": "https://finviz.com/news/414655/ardelyx-reports-third-quarter-2026-financial-results-and-provides-business-update", "abgerufen": "2026-12-09" },
     { "titel": "Ardelyx: Umbau und Stellenabbau (8-K, Exhibit 99.1, 03.12.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1437402/000143740226000065/pressrelease120326.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Ardelyx cuts 20% of staff in $60M reorg (Fierce Pharma)", "url": "https://www.fiercepharma.com/pharma/ardelyx-cuts-20-staff-60m-reorg-it-doubles-down-ibsrela", "abgerufen": "2026-12-09" }
+    { "titel": "Ardelyx cuts 20% of staff in $60M reorg (Fierce Pharma)", "url": "https://www.fiercepharma.com/pharma/ardelyx-cuts-20-staff-60m-reorg-it-doubles-down-ibsrela", "abgerufen": "2026-12-09" },
+    {"titel": "Ardelyx: Quartalsbericht Form 10-Q zum 30.09.2026", "url": "https://www.sec.gov/Archives/edgar/data/1437402/000143740226000059/ardx-20260930.htm", "abgerufen": "2026-12-17"}
   ]
 }
