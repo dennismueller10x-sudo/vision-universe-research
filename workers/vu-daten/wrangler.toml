@@ -1,0 +1,28 @@
+# =============================================================================
+# VISION UNIVERSE — workers/vu-daten/wrangler.toml
+#
+# Datendomain daten.visionuniverse.de fuer den R2-Piloten (core/registry/data-origin.json, RUNBOOK §14).
+# Owner-Freigabe 17.12.2026: Speicher "vu-daten" und Dienst "vu-daten" unter daten.visionuniverse.de, NUR fuer die
+# Chart-Signale (quant/data/product/technical-signals-v1/), im kostenlosen Rahmen.
+#
+#   Kein Durable Object, kein KV, kein D1, kein usage_model  -> Workers Free
+#   R2: nur der eigene Bucket vu-daten (nie vision-universe-history)
+#   Lesen: GET/HEAD mit CORS nur fuer https://research.visionuniverse.de
+#   Schreiben: POST /_batch mit UPLOAD_KEY (Worker-Secret, abgeleitet aus CLOUDFLARE_API_TOKEN, deploy.yml Teil daten-worker)
+# =============================================================================
+
+name = "vu-daten"
+main = "src/index.mjs"
+compatibility_date = "2026-12-01"
+workers_dev = false
+routes = [{ pattern = "daten.visionuniverse.de", custom_domain = true }]
+
+[observability]
+enabled = true
+
+[[r2_buckets]]
+binding = "DATEN"
+bucket_name = "vu-daten"
+
+[vars]
+ALLOWED_ORIGIN = "https://research.visionuniverse.de"
