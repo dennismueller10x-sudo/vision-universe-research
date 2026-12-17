@@ -1,0 +1,74 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "DAC",
+  "stand": "2026-12-13",
+  "hook": "Eine Reederei, die ihre Schiffe nur *vermietet* und selbst keine Fracht fährt.",
+  "satz": "Ein griechischer Schiffseigner, der Containerschiffe für Jahre an große Linienreedereien verchartert und zusätzlich Massengutfrachter betreibt.",
+  "karte": "Vermieter von Containerschiffen",
+  "bausteine": [
+    { "icon": "box", "name": "Container" },
+    { "icon": "cal", "name": "Charter" },
+    { "icon": "factory", "name": "Massengut" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Containerschiffe", "icon": "box", "umsatz": 955.4, "gewinn": 460.9, "text": "Rund 75 Containerschiffe auf langen Charterverträgen. 955,4 Mio. $ Umsatz, 460,9 Mio. $ Nettogewinn." },
+      { "name": "Massengutfrachter", "icon": "factory", "umsatz": 87.0, "gewinn": 3.4, "text": "Capesize-Schiffe für Erz und Kohle. 87,0 Mio. $ Umsatz, 3,4 Mio. $ Nettogewinn. Ein Teil-Börsengang ist vorerst zurückgestellt." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Umsatzes kommen von Containerschiffen?",
+    "antwort": 92,
+    "einheit": "%",
+    "text": "955,4 von 1.042,5 Mio. $ Umsatz kamen 2025 aus der Vercharterung von Containerschiffen."
+  },
+  "staerken": [
+    { "icon": "cal", "titel": "Lange Verträge", "kurz": "4,63 Mrd. $ vertraglich gesichert.", "text": "Ende September 2026 waren 4.633,0 Mio. $ Charterumsatz aus mehrjährigen Verträgen vereinbart, davon 1.013,5 Mio. $ für das Jahr 2027." },
+    { "icon": "wallet", "titel": "Viel Bargeld", "kurz": "1,06 Mrd. $ Barmittel.", "text": "Ende September 2026 standen 1.383,9 Mio. $ Schulden 1.056,0 Mio. $ Barmittel gegenüber. Im Oktober 2026 zahlte Danaos zusätzlich eine Sonderdividende von 5,00 $ je Aktie." },
+    { "icon": "chart", "titel": "Volle Auslastung", "kurz": "98,4 % bei Containerschiffen.", "text": "Die Containerflotte war in den ersten neun Monaten 2026 zu 98,4 % ausgelastet, im dritten Quartal 2026 zu 99,6 %." }
+  ],
+  "risiken": [
+    { "icon": "loop", "titel": "Schwankende Charterraten", "kurz": "Neue Verträge zu Marktpreisen.", "text": "Laufen Verträge aus, wird zu den dann geltenden Raten neu verchartert. Der Krieg um den Iran und die weitgehend gesperrte Straße von Hormus machen den Welthandel 2026 zusätzlich unsicher." },
+    { "icon": "users", "titel": "Wenige große Kunden", "kurz": "Abhängig von Linienreedereien.", "text": "Die Schiffe sind an eine überschaubare Zahl großer Linienreedereien verchartert. Gerät ein Kunde in Not, fehlen Mieteinnahmen." },
+    { "icon": "dollar", "titel": "Große Neubau-Bestellungen", "kurz": "28 Containerschiffe bestellt.", "text": "Ende September 2026 waren 28 Containerschiffe und 4 Massengutfrachter für zusammen 2.419,7 Mio. $ bestellt, Ablieferung 2027 bis 2029. Das bindet viel Kapital." }
+  ],
+  "quiz": {
+    "frage": "Wie verdient Danaos mit seinen Containerschiffen Geld?",
+    "optionen": ["Verkauf von Frachtraum", "Vermietung der Schiffe", "Bau von Schiffen"],
+    "richtig": 1,
+    "text": "Danaos verchartert seine Schiffe an Linienreedereien, die damit selbst Fracht befördern."
+  },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "building", "titel": "Wer zahlt", "text": "13 Linienreedereien; sechs Kunden brachten 2025 66 % des Umsatzes, CMA CGM allein 21 %."},
+      {"icon": "box", "titel": "Wofür", "text": "Miete für 75 Containerschiffe (477.491 TEU) und für 11 Massengutfrachter."},
+      {"icon": "cal", "titel": "Wie das Geld fließt", "text": "Feste Tagesraten über mehrere Jahre; 4.633 Mio. $ sind bis 30.9.2026 vertraglich gesichert."}
+    ],
+    "beleg": [5, 3]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Reedereien mieten die Schiffe für Jahre: Die Charter laufen im Schnitt noch 4,3 Jahre, 4.633 Mio. $ Umsatz sind gesichert. Danaos zählt zu den größten Vermietern.",
+    "vergleich": [
+      {"name": "Deutsche KG-Eigner", "text": "Können laut Bericht wegen Steuervorteilen ihrer privaten Anleger niedrigere Charterraten bieten."}
+    ],
+    "begruendung": "Nische, kein breiter Schutz: Der Bericht nennt starken Wettbewerb um neue Charter; nach Vertragsende gilt der dann übliche Marktpreis.",
+    "beleg": [5, 3]
+  },
+  "zuletzt": [
+    {"datum": "2026-11-24", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 284,3 Mio. $, Nettogewinn 176,2 Mio. $.", "beleg": [3]},
+    {"datum": "2026-10-09", "art": "boerse", "text": "Danaos prüft die Börsennotierung eines Teils der Massengut-Sparte in Norwegen und stellt den Plan am 24.11.2026 vorerst zurück.", "beleg": [4, 3]}
+  ],
+  "belege": [
+    { "titel": "Danaos: Ergebnisse viertes Quartal und Gesamtjahr 2025 (PR Newswire)", "url": "https://www.prnewswire.com/news-releases/danaos-corporation-reports-results-for-the-fourth-quarter-and-year-ended-december-31-2025-302682861.html", "abgerufen": "2026-12-06" },
+    { "titel": "Danaos Investor Relations: Pressemitteilung Gesamtjahr 2025", "url": "https://www.danaos.com/investors/press-releases/press-release-details/2026/Danaos-Corporation-Reports-Results-for-the-Fourth-Quarter-and-Year-Ended-December-31-2025/default.aspx", "abgerufen": "2026-12-06" },
+    { "titel": "gCaptain: Danaos mit 4,3 Mrd. $ Auftragsbestand", "url": "https://gcaptain.com/danaos-charts-ambitious-course-with-4-3-billion-backlog-and-lng-expansion/", "abgerufen": "2026-12-06" },
+    { "titel": "Danaos: Bericht drittes Quartal und erste neun Monate 2026 (SEC Form 6-K, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1369241/000110465926131377/tm2629921d1_ex99-1.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Danaos: Prüfung eines Börsengangs der Massengut-Sparte in Norwegen (6-K, 09.10.2026; vorerst zurückgestellt)", "url": "https://www.sec.gov/Archives/edgar/data/1369241/000110465926115061/tm2627368d1_6k.htm", "abgerufen": "2026-12-09" },
+    {"titel": "Danaos: Jahresbericht 2025 (Form 20-F, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1369241/000110465926021574/dac-20251231x20f.htm", "abgerufen": "2026-12-13"}
+  ],
+  "datenstand": "2026-09-30"
+}

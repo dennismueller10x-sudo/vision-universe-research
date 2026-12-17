@@ -44,7 +44,7 @@ test('DA-2: Module, Seiten und Pflichtdateien werden ausgeliefert', () => {
   for (const p of ['404.html', 'offline.html', 'robots.txt', 'manifest.webmanifest', 'sw.js', 'sw-kill.json', 'CNAME', '.nojekyll', 'index.html', ...key,
     'assets/legal-notices.json', 'assets/site-navigation.js', 'core/identity.js', 'core/registry/modules.json', 'core/registry/domains.json',
     'infos/index.html', 'insights/index.html', 'insights/sitemap.xml', 'insights/feed.xml', 'magazin/index.html', 'reports/xpeng/index.html',
-    'quant/index.html', 'quant/app/app.js', 'discover/index.html', 'company-intelligence/config/rollout.js']) {
+    'quant/index.html', 'quant/app/app.js', 'discover/index.html']) {
     assert.ok(TRACKED_SET.has(p), 'erwartete Datei fehlt im Repository: ' + p);
     assert.equal(permitted(p), true, p);
   }
@@ -61,7 +61,9 @@ test('DA-3: interne Verzeichnisse und Projektdateien werden nicht ausgeliefert',
     'README.md', 'AGENTS.md', 'CLAUDE.md', 'VISION_UNIVERSE_QUANT_AI_PROJECT_MASTER.md', 'package.json', 'vercel.json', '.env.example', '.gitignore',
     'landing/package.json', 'landing/README.md', 'landing/legal-drafts/agb-app-abos.md', 'landing/legal-drafts/review/a.html', 'landing/server/newsletter.mjs', 'landing/scripts/a.py', 'landing/deployment/status.json', 'landing/review/redesign/index.html',
     'quant/ARCHITECTURE.md', 'quant/engines/research-portfolio.cjs', 'quant/frozen/security-master/a.json',
-    'neu-und-unbekannt/index.html', 'unbekannt.json']) assert.equal(permitted(p), false, p);
+    'neu-und-unbekannt/index.html', 'unbekannt.json',
+    // Company Intelligence abgeschaltet (Owner 17.12.2026): nicht mehr ausgeliefert
+    'company-intelligence/config/rollout.js', 'company-intelligence/api/contract.js', 'company-intelligence/data/index.json']) assert.equal(permitted(p), false, p);
   // Jede interne Regel greift am echten Repository (eine Regel ohne Treffer ist veraltet und wird entfernt).
   for (const rule of ALLOWLIST.internal) {
     const hit = TRACKED.find((p) => new RegExp(rule.pattern).test(p) && allowedDirectories().has(p.split('/')[0]));
@@ -82,7 +84,9 @@ test('DA-4: was eine ausgelieferte Seite oder ein ausgeliefertes Skript mit fest
   const broken = [];
   const local = /(?:["'`(=]|url\()\s*(\/[A-Za-z0-9_][A-Za-z0-9_./-]*\.[A-Za-z0-9]{2,11})(?=["'`)?#\s])/g;
   const relative = /\b(?:src|href)\s*=\s*["']([A-Za-z0-9_.][A-Za-z0-9_./-]*\.[A-Za-z0-9]{2,11})(?=["'?#])/g;
-  for (const file of DELIVERED.filter((p) => /\.(html?|js|css)$/.test(p))) {
+  // landing/index.html ersetzt der Bau durch eine Weiterleitung nach www (build-release.mjs, LANDING_WWW); die Quelle laedt www-Dateien.
+  const rewritten = new Set(['landing/index.html']);
+  for (const file of DELIVERED.filter((p) => /\.(html?|js|css)$/.test(p) && !rewritten.has(p))) {
     const text = read(file);
     for (const [, target] of text.matchAll(local)) {
       const p = target.slice(1);
@@ -139,4 +143,22 @@ test('DA-5: Groessengrenze - der Bau und die Auslieferung brechen ueber der Ober
   assert.ok(measure > workflow.indexOf("import {protectRelease} from './scripts/access-gate/build.mjs'"), 'Messung nach der Zugangssperre');
   assert.ok(measure < workflow.indexOf('actions/upload-pages-artifact@v3'), 'Messung vor dem Hochladen');
   assert.ok(existsSync(join(ROOT, 'scripts/access-gate/build.mjs')), 'Zugangssperre bleibt');
+});
+
+test('DA-PA: landing/ geht ueber Cloudflare (www) aus, nach research nur landing/partner/media/; das Pages-Artefakt wird nach dem Hochladen gemessen', async () => {
+  for (const p of ['landing/web/site.css', 'landing/web/img/news/a.jpg', 'landing/marktbriefing/2026-12-15/index.html', 'landing/assets/share/a.jpg', 'landing/partner/index.html'])
+    assert.equal(permitted(p), false, p);
+  for (const p of ['landing/partner/media/quant.mp4', 'landing/partner/media/quant.jpg', 'landing/index.html']) assert.equal(permitted(p), true, p);
+  const bau = read('scripts/vu2/build-release.mjs');
+  assert.match(bau, /writeFile\(resolve\(output,'landing\/index\.html'\)/, 'landing/index.html wird im Bau zur Weiterleitung nach www');
+  const {beurteile} = await import('../../scripts/ci/pages-artifact-size.mjs');
+  const lim = ALLOWLIST.sizeLimit;
+  assert.ok(lim.pagesArtifactWarnBytes < lim.pagesGuidelineBytes && lim.pagesArtifactWarnBytes === 950000000);
+  assert.equal(beurteile(1088196892).status, 'OVER');
+  assert.equal(beurteile(960000000).status, 'WARN');
+  assert.equal(beurteile(940000000).status, 'PASS');
+  assert.equal(beurteile(NaN).status, 'UNKNOWN');
+  const wf = read('.github/workflows/pages-release.yml');
+  assert.equal((wf.match(/pages-artifact-size\.mjs --artifact-id="\$ARTEFAKT"/g) || []).length, 2, 'Voll-Release und Schnellweg messen');
+  assert.equal((wf.match(/ARTEFAKT: \$\{\{ steps\.hochladen\.outputs\.artifact_id \}\}/g) || []).length, 2);
 });

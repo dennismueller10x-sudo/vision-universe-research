@@ -217,7 +217,114 @@
     return false;
   }
 
+  /* ---------------------------------------------------------------------
+     HANDELSPHASE RUND UM DIE UHR (Owner-Auftrag 08.12.2026, 24x5)
+
+     sessionAt() bleibt die Wahrheit fuer alles, was rechnet: Schluss-
+     kurse, Tagesreihen, Modelle und Frische sehen nur PRE/REGULAR/AFTER/
+     CLOSED. Diese Funktion beantwortet eine reine ANZEIGEFRAGE: in
+     welcher Phase steht der Handel gerade, und gibt es ueberhaupt Kurse?
+
+       PRE_MARKET   04:00-09:30 ET   "Vorbörslich"
+       REGULAR      09:30-16:00 ET   "Hauptsitzung"
+       AFTER_HOURS  16:00-20:00 ET   "Nachbörslich"
+       OVERNIGHT    20:00-04:00 ET   "Nachthandel" (gehoert zum NAECHSTEN
+                                     Handelstag: So 20:00 -> Mo, Fr 20:00
+                                     endet die Woche)
+       CLOSED       Wochenende, Feiertag, Nacht vor einem Feiertag
+
+     Gemessen (Tiingo 24x5, maintenance Teil tiingo-24x5, 08.12.2026):
+     1-Min-Kerzen liegen lueckenlos von So 20:00 ET bis 04:00 ET und
+     von 04:00 bis 20:00 ET vor - auch zwischen 20 und 21 Uhr ET. Die
+     Nasdaq-Pause 20-21 Uhr ist im konsolidierten Feed nicht sichtbar;
+     wer sie braucht, setzt sessions.OVERNIGHT.start auf "21:00" (dann
+     heisst die Stunde PAUSE). Ein verkuerzter Handelstag beendet die
+     Nachboerse um 17:00 ET.
+     --------------------------------------------------------------------- */
+  var EXTENDED_PHASES = ["PRE_MARKET", "REGULAR", "AFTER_HOURS", "OVERNIGHT", "PAUSE", "CLOSED"];
+  var EXTENDED_LABELS = {
+    PRE_MARKET: "Vorbörslich", REGULAR: "Hauptsitzung", AFTER_HOURS: "Nachbörslich",
+    OVERNIGHT: "Nachthandel", PAUSE: "Handelspause", CLOSED: "Geschlossen"
+  };
+  var OVERNIGHT_DEFAULT = { start: "20:00", end: "04:00" };
+  var PAUSE_START_DEFAULT = "20:00";
+
+  function isoAddDays(isoDate, n) {
+    var t = Date.UTC(+isoDate.slice(0, 4), +isoDate.slice(5, 7) - 1, +isoDate.slice(8, 10)) + n * 86400000;
+    return new Date(t).toISOString().slice(0, 10);
+  }
+  function isoWeekday(isoDate) {
+    return new Date(Date.UTC(+isoDate.slice(0, 4), +isoDate.slice(5, 7) - 1, +isoDate.slice(8, 10))).getUTCDay();
+  }
+
+  /**
+   * Anzeigephase zu einem Zeitpunkt (nie Eingang in Modelle, ADR-002).
+   * @returns {object} {phase, label, sessionDate, isTrading, closedReason,
+   *   localDate, localTime, timezone, exchange, calendarCoverage}
+   *   sessionDate: der Handelstag, zu dem die Phase gehoert (Nacht ->
+   *   naechster Handelstag), sonst null.
+   */
+  function extendedPhaseAt(when, opts) {
+    opts = opts || {};
+    var calendar = opts.calendar || BUILTIN;
+    var exchangeId = opts.exchange || DEFAULT_EXCHANGE;
+    var ex = (calendar.exchanges && calendar.exchanges[exchangeId]) || BUILTIN.exchanges[DEFAULT_EXCHANGE];
+    var tz = ex.timezone || "America/New_York";
+    var lp = localParts(when, tz);
+    var base = { exchange: exchangeId, timezone: tz, localDate: lp ? lp.date : null,
+                 localTime: lp ? lp.clock : null, calendarId: calendar.calendarId || null };
+    function out(phase, sessionDate, closedReason) {
+      return assign(base, { phase: phase, label: EXTENDED_LABELS[phase], sessionDate: sessionDate || null,
+                            isTrading: phase !== "CLOSED" && phase !== "PAUSE", closedReason: closedReason || null,
+                            calendarCoverage: sessionDate ? withinCoverage(coverageOf(calendar, ex), sessionDate)
+                                                          : (lp ? withinCoverage(coverageOf(calendar, ex), lp.date) : false) });
+    }
+    if (!lp) return out("CLOSED", null, "invalidTimestamp");
+
+    var weekdays = ex.weekdays || [1, 2, 3, 4, 5];
+    var holidays = ex.holidays || [];
+    var earlyCloses = ex.earlyCloses || {};
+    function tradingDay(d) { return weekdays.indexOf(isoWeekday(d)) !== -1 && holidays.indexOf(d) === -1; }
+    var sessions = ex.sessions || BUILTIN.exchanges.XNYS.sessions;
+    var night = sessions.OVERNIGHT || OVERNIGHT_DEFAULT;
+    var nightStart = minutesOf(night.start), nightEnd = minutesOf(night.end);
+    var pauseStart = minutesOf(sessions.OVERNIGHT && sessions.OVERNIGHT.pauseStart || PAUSE_START_DEFAULT);
+    var m = lp.minutesOfDay;
+
+    /* Abend-Teil der Nacht: gehoert zum naechsten Kalendertag, wenn der ein Handelstag ist. */
+    if (m >= pauseStart || m >= nightStart) {
+      var morgen = isoAddDays(lp.date, 1);
+      if (!tradingDay(morgen)) {
+        return out("CLOSED", null, weekdays.indexOf(isoWeekday(morgen)) === -1 ? "weekend" : "holiday");
+      }
+      if (m >= nightStart) return out("OVERNIGHT", morgen, null);
+      /* zwischen Ende der Nachboerse und Beginn der Nacht */
+      return out("PAUSE", morgen, "dailyPause");
+    }
+    if (!tradingDay(lp.date)) {
+      return out("CLOSED", null, weekdays.indexOf(lp.weekday) === -1 ? "weekend" : "holiday");
+    }
+    if (m < nightEnd) return out("OVERNIGHT", lp.date, null);
+
+    var regularStart = minutesOf(sessions.REGULAR.start);
+    var early = earlyCloses[lp.date] || null;
+    var regularEnd = early ? minutesOf(early) : minutesOf(sessions.REGULAR.end);
+    var preStart = sessions.PRE ? minutesOf(sessions.PRE.start) : regularStart;
+    var afterEnd = sessions.AFTER ? minutesOf(sessions.AFTER.end) : regularEnd;
+    if (early) afterEnd = Math.min(afterEnd, regularEnd + 240);
+    if (m >= regularStart && m < regularEnd) return out("REGULAR", lp.date, null);
+    if (m >= preStart && m < regularStart) return out("PRE_MARKET", lp.date, null);
+    if (m >= regularEnd && m < afterEnd) return out("AFTER_HOURS", lp.date, null);
+    /* Verkuerzter Tag: nach der Nachboerse bis zur Nacht Pause - oder geschlossen, wenn morgen kein Handel ist. */
+    var naechster = isoAddDays(lp.date, 1);
+    if (!tradingDay(naechster)) return out("CLOSED", null, weekdays.indexOf(isoWeekday(naechster)) === -1 ? "weekend" : "holiday");
+    return out("PAUSE", naechster, "dailyPause");
+  }
+
   var api = {
+    EXTENDED_PHASES: EXTENDED_PHASES,
+    EXTENDED_LABELS: EXTENDED_LABELS,
+    extendedPhaseAt: extendedPhaseAt,
     PHASES: PHASES,
     DEFAULT_EXCHANGE: DEFAULT_EXCHANGE,
     BUILTIN_CALENDAR: BUILTIN,

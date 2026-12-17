@@ -98,6 +98,8 @@
   function stockLink(ctx, sym, row) { var x = K().stockHref(ctx, sym); return row && x.charAt(0) === '#' ? x + '?reihe=' + encodeURIComponent(row) : x; }
   /** Poster (Standard-Format jeder Schiene): Logo, Merken, Name, Kuerzel, Mini-Chart 1 Jahr, eine Pille.
       o.proto (Startseite, Prototyp „poster“): Logo, Name, Kurslinie, Pille – ohne Merken und Kürzel. */
+  /** Zeitraum der Pille als lesbare Angabe unter der Zahl: „12 Mon.“ → „in 12 Monaten“. */
+  function pillSpan(l) { return /^\d+ Mon\.$/.test(l) ? 'in ' + l.replace('Mon.', 'Monaten') : l; }
   function poster(c, ctx, o) {
     o = o || {};
     var p = PILLS[o.pill] || PILLS.r12, nm = shortName(c);
@@ -107,11 +109,14 @@
     if (o.proto) {
       var r12 = c.metrics && c.metrics.return12M;
       if (isNum(r12) && r12 < 0) box.classList.add('dp-down');
+      /* Überblick in Sätzen (Owner 06.12.2026): die Karte trägt einen Satz aus dem Klartext der Karte und wird dafür breiter. */
+      var satz = c.plain ? [c.plain.story, c.plain.zusatz].filter(Boolean).join(' · ') : '';
+      if (satz) box.classList.add('dp-poster--s');
       /* Die Pille trägt im Prototyp keine Beschriftung; der Zeitraum steht im Namen des Links. Nur „vom Hoch“ bleibt sichtbar, sonst läse man es als Kursänderung. */
       box.innerHTML = (o.badge ? '<span class="dr-badge">' + esc(o.badge) + '</span>' : '') +
         '<a class="dr-poster__a" href="' + href + '"' + stockAttrs(c) + '>' + U().logo(c.symbol) +
-        '<b class="dr-poster__n">' + esc(nm) + '</b><span class="dr-poster__ch"></span>' +
-        '<span class="dr-poster__v">' + p[0](c) + (o.pill === 'fromHigh' ? '<small>' + esc(p[1]) + '</small>' : '') + '</span>' + (o.extra || '') + '</a>';
+        '<b class="dr-poster__n">' + esc(nm) + '</b>' + (satz ? '<span class="dr-poster__s">' + esc(satz) + '</span>' : '') + '<span class="dr-poster__ch"></span>' +
+        '<span class="dr-poster__v">' + p[0](c) + (o.pill === 'fromHigh' || satz ? '<small>' + esc(o.pill === 'fromHigh' ? p[1] : pillSpan(p[1])) + '</small>' : '') + '</span>' + (o.extra || '') + '</a>';
       box.querySelector('.dr-poster__ch').appendChild(K().spark(c, { width: 104, height: 38 }));
       nameWithVisible(box.querySelector('.dr-poster__a'), c.symbol + ' (Pille: ' + p[1] + ')');
       return box;
@@ -242,7 +247,11 @@
       '<span class="dr-ms__scale dp-mk__scale" aria-hidden="true"></span><span class="dp-mk__ends"><span></span><span></span></span><span class="vu-visually-hidden">, Märkte ansehen</span></a>' +
       '<div class="dp-tile dp-idx" aria-label="Große US-Indizes heute">' + [['QQQ', 'Nasdaq'], ['SPY', 'S&P 500'], ['DIA', 'Dow Jones']].map(function (x) { return '<span class="dr-ms__i" data-s="' + x[0] + '"><span>' + esc(x[1]) + '</span>' + U().chg(null) + '</span>'; }).join('') + '</div>';
     var a = sec.querySelector('.dp-mk'), lvl = a.querySelector('.dr-ms__lvl');
-    K().load('/quant/data/market/intelligence/market-pulse.json').then(function (p) {
+    /* Ladezeit (10.12.2026): Die Sektion steht weit unter den Postern. Ihre Daten (Marktbarometer, multi-asset/snapshot.json ~34 KB,
+       Konfiguration) laufen erst, wenn die Seite zur Ruhe gekommen ist (Lazy.settled: geladen, Leerlauf, vu-home-drawn), wie der
+       Marktbarometer-Teaser in home-market.js. Vorher teilten sie die 1,6-Mbit/s-Leitung mit den Startbuendeln und verzoegerten die Poster. */
+    var later = function (fn) { return (D.Lazy && D.Lazy.settled ? D.Lazy.settled() : Promise.resolve()).then(fn); };
+    later(function () { return K().load('/quant/data/market/intelligence/market-pulse.json'); }).then(function (p) {
       var env = p && p.environment; if (!a.isConnected) return;
       if (!env || !isNum(env.level)) { lvl.querySelector('b').textContent = 'Keine Einordnung'; return; }
       var scale = env.scale || [], steps = scale.length || 5;
@@ -260,7 +269,7 @@
         var hist = a.querySelector('.dp-mk__hist'); hist.querySelector('b').textContent = Math.round(x.positiveShare); hist.hidden = false;
       }).catch(function () {});
     }).catch(function () { if (a.isConnected) lvl.querySelector('b').textContent = 'Nicht verfügbar'; });
-    Promise.all([K().load('/quant/data/market/multi-asset/snapshot.json'), K().load('/quant/config/multi-asset.json').catch(function () { return null; })]).then(function (r) {
+    later(function () { return Promise.all([K().load('/quant/data/market/multi-asset/snapshot.json'), K().load('/quant/config/multi-asset.json').catch(function () { return null; })]); }).then(function (r) {
       if (!sec.isConnected) return;
       var MA = global.VUMultiAssetContract;
       ['QQQ', 'SPY', 'DIA'].forEach(function (symbol) {
@@ -501,6 +510,25 @@
      Reihen der Startseite (Reihen.homePlan, ihre Reihenfolge), dann „Wie steht die Börse?“, „Alle N Reihen“ mit Genres und Suche, Ende.
      Karten des Prototyps ohne Daten (vom Owner zurückgestellt) entfallen; der Rest rückt nach. */
   var PROTO_ROWS = ['new-52-week-highs', 'langfristige-compounder'];
+  /* Reel des Tages (Owner 07.12.2026: Reels stärker zeigen): eine große Firma je Tag aus den recherchierten Reels
+     (/aktie/reel-content/<T>.json), Abspielen auf der Aktienseite. Lädt erst, wenn der Abschnitt ins Bild kommt. */
+  var REEL_DAY = ['AMZN', 'TSLA', 'NVDA', 'AAPL', 'MSFT', 'GOOGL', 'META', 'NFLX', 'COST', 'KO', 'NKE', 'DIS', 'V', 'MCD'];
+  function reelOfDay(now) { var d = now || new Date(); return REEL_DAY[Math.floor(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) / 864e5) % REEL_DAY.length]; }
+  function reelSection() {
+    var t = reelOfDay(), sec = h('section', 'dr-sec dr-reel'); sec.setAttribute('aria-label', 'Reel des Tages');
+    sec.innerHTML = '<a class="dr-reel__card" href="/aktie/#/' + t + '/reel"><span class="dr-reel__kick"><i></i>Reel des Tages</span><b class="dr-reel__hook" data-reel-hook>' + t + ' in 2 Minuten verstehen</b>' +
+      '<span class="dr-reel__sub" data-reel-sub>Geschäft, Geldquellen, Stärken und Kehrseite</span><span class="dr-reel__go"><span class="dr-reel__play" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l11 7-11 7z"/></svg></span>Reel starten</span></a>' +
+      '<a class="dr-reel__all" href="/reels/">Alle Reels ansehen<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></a>';
+    function fill() {
+      fetch('/aktie/reel-content/' + t + '.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (c) {
+        if (!c || !c.hook) return;
+        sec.querySelector('[data-reel-hook]').innerHTML = esc(c.hook).replace(/\*([^*]{2,40})\*/g, '<mark>$1</mark>');
+        sec.querySelector('[data-reel-sub]').textContent = c.satz || '';
+      }).catch(function () {});
+    }
+    if (global.IntersectionObserver) { var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { io.disconnect(); fill(); } }, { rootMargin: '400px' }); io.observe(sec); } else fill();
+    return sec;
+  }
   function home(page, ctx) {
     var tag = page.querySelector('.dv3-asof');
     if (tag && ctx.asOf) { tag.textContent = 'Discover · ' + K().closeLabel(ctx.asOf); tag.dataset.base = tag.textContent; }
@@ -543,6 +571,7 @@
       var topBox = top0 && top0.parentNode !== page ? top0.parentNode : null;
       var topSlot = top0 || h('div', 'dr-slot'); top0 = null; topSlot.removeAttribute('data-static-top'); body.appendChild(topSlot);
       if (topBox) topBox.remove(); /* der leere statische Rahmen (dp-home) hat seinen Platz an body abgegeben */
+      body.appendChild(reelSection());
       if (has('themes')) { var th = themesSection(ctx, false); if (th) body.appendChild(th); }
       var first = true;
       PROTO_ROWS.forEach(function (id) {
@@ -837,5 +866,5 @@
     root.appendChild(page);
   }
 
-  D.ReihenUI = { rowPage: rowPage, rowSwipe: rowSwipe, allRows: allRows, preview: preview, membership: membership, home: home, poster: poster, railHead: railHead, rail: rail, shortName: shortName, rowHref: rowHref, loadRow: loadRow, billboardCards: billboardCards, whenNear: whenNear, icon: icon, hudIcon: hudIcon, PILLS: PILLS };
+  D.ReihenUI = { reelOfDay: reelOfDay, rowPage: rowPage, rowSwipe: rowSwipe, allRows: allRows, preview: preview, membership: membership, home: home, poster: poster, railHead: railHead, rail: rail, shortName: shortName, rowHref: rowHref, loadRow: loadRow, billboardCards: billboardCards, whenNear: whenNear, icon: icon, hudIcon: hudIcon, PILLS: PILLS };
 })(window);

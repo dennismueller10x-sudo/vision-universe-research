@@ -26,6 +26,15 @@
       "harteWerte": 1
     },
     {
+      "file": "discover/tests/theme-membership-data.test.mjs",
+      "kategorie": "schema-vertrag",
+      "liest": [
+        "discover/data"
+      ],
+      "grund": "06.12.2026: prueft am ausgelieferten Stand, dass Aktien die Themenstufe (kern/erweitert) tragen und Themenreihen alle Mitglieder zaehlen; die Regel selbst laeuft auf Fixtures in theme-membership.test.mjs.",
+      "harteWerte": 0
+    },
+    {
       "file": "products/aktie/tests/factor-moves.test.mjs",
       "kategorie": "schema-vertrag",
       "liest": [
@@ -37,8 +46,8 @@
     {
       "file": "products/aktie/tests/short-data.test.mjs",
       "kategorie": "scan-fehlalarm",
-      "grund": "05.12.2026: SD-7 baut ein Wegwerf-Repository unter tmpdir (discover/data/stock-index darin) und nennt den Pfad nur dort; aus dem echten Repository wird nichts unter */data gelesen, das Netz ist nachgebildet. Die festen Kuerzel und Daten sind die der nachgebildeten Quellen, keine Live-Werte.",
-      "harteWerte": 31
+      "grund": "05.12.2026: SD-7 baut ein Wegwerf-Repository unter tmpdir (discover/data/stock-index darin) und nennt den Pfad nur dort; aus dem echten Repository wird nichts unter */data gelesen, das Netz ist nachgebildet. Die festen Kuerzel und Daten sind die der nachgebildeten Quellen, keine Live-Werte. 06.12.2026: SD-8 (Short-Druck) rechnet auf erfundenen Zeilen A–F, ebenfalls keine Live-Werte.",
+      "harteWerte": 33
     },
     {
       "file": "core/tests/eligibility-gate.test.mjs",

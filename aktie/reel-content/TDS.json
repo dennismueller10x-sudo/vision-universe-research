@@ -1,0 +1,144 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "TDS",
+  "stand": "2026-12-13",
+  "datenstand": "2026-09-30",
+  "hook": "Ein Telefonkonzern ohne eigenes Handynetz, dafür mit 4.455 *Funktürmen*.",
+  "satz": "TDS bietet über TDS Telecom Internet, TV und Telefon in Teilen der USA an und vermietet über Array Platz auf Funktürmen.",
+  "karte": "Glasfaser und Funktürme",
+  "bausteine": [
+    { "icon": "home", "name": "Glasfaser" },
+    { "icon": "antenna", "name": "Funktürme" },
+    { "icon": "building", "name": "Firmenkunden" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "TDS Telecom", "icon": "home", "umsatz": 1038.4, "gewinn": 19.7, "text": "Internet, TV und Telefon über Glasfaser, Kupfer und Kabel. 19,7 Mio. $ operativer Gewinn." },
+      { "name": "Array (Funktürme)", "icon": "antenna", "umsatz": 163.0, "gewinn": -92.5, "text": "Vermietet Platz auf Funktürmen an Mobilfunkanbieter. 92,5 Mio. $ operativer Verlust." },
+      { "name": "Holding & Sonstiges", "icon": "dots", "umsatz": 26.9, "gewinn": -24.5, "text": "Konzernzentrale, Verrechnungen und kleinere Geschäfte. 24,5 Mio. $ operativer Verlust." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Stammgebiete", "icon": "phone", "anteil": 27, "text": "Anschlüsse für Haushalte in den angestammten Telefongebieten: 332,3 Mio. $." },
+      { "name": "Kabelnetze", "icon": "film", "anteil": 20, "text": "Internet und TV über eigene Kabelnetze für Haushalte: 245,1 Mio. $." },
+      { "name": "Großhandel", "icon": "loop", "anteil": 14, "text": "Andere Netzbetreiber zahlen für Leitungen und Zugang: 170,5 Mio. $." },
+      { "name": "Funktürme (Array)", "icon": "antenna", "anteil": 13, "text": "Mieten von Mobilfunkanbietern für Platz auf Türmen: 163,0 Mio. $." },
+      { "name": "Neue Glasfasergebiete", "icon": "up", "anteil": 12, "text": "Glasfaser für Haushalte in neu erschlossenen Orten: 152,5 Mio. $, plus 34 %." },
+      { "name": "Firmenkunden", "icon": "building", "anteil": 11, "text": "Internet und Telefon für Unternehmen: 137,3 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 2, "text": "Geräteverkauf, Holding und weitere kleinere Erträge." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Um wie viel Prozent wuchs der Umsatz in den neuen Glasfasergebieten 2025?",
+    "antwort": 34,
+    "einheit": "%",
+    "text": "Von 114,1 auf 152,5 Mio. $. In den alten Stammgebieten sank der Umsatz dagegen um 6 %."
+  },
+  "staerken": [
+    { "icon": "home", "titel": "Glasfaser-Ausbau", "kurz": "1,06 Mio. Glasfaser-Adressen.", "text": "Ende 2025 konnte TDS Telecom 1,06 Mio. Adressen mit Glasfaser versorgen. Langfristiges Ziel sind 2,1 Mio. Adressen." },
+    { "icon": "antenna", "titel": "Fester Turm-Mieter", "kurz": "Vertrag mit T-Mobile.", "text": "T-Mobile hat sich vertraglich auf mindestens 2.015 Standorte auf Array-Türmen festgelegt. Die Mieteinnahmen stiegen 2025 um 51 %." },
+    { "icon": "dollar", "titel": "Geld aus Frequenzen", "kurz": "2,19 Mrd. $ aus Verkäufen bis September.", "text": "Array verkaufte 2026 Frequenzen an AT&T und Verizon. Im Dezember 2026 vereinbarte Array einen weiteren Verkauf an Verizon für 1,5 Mrd. $, frühestens im April 2027 abschließbar." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Alte Netze schrumpfen", "kurz": "TDS Telecom minus 3 % im dritten Quartal.", "text": "In Kabelnetzen und alten Stammgebieten sinkt der Umsatz. Im dritten Quartal 2026 fiel der Umsatz von TDS Telecom um 3 % auf 247,3 Mio. $." },
+    { "icon": "factory", "titel": "Hohe Investitionen", "kurz": "Rund 750 Mio. $ geplant für 2026.", "text": "Der Glasfaserausbau kostet viel. Im November 2026 hob TDS Telecom den Plan für 2026 auf rund 750 Mio. $ an, nach 406 Mio. $ im Jahr 2025." },
+    { "icon": "pct", "titel": "Verluste bei Array", "kurz": "92,5 Mio. $ operativer Verlust.", "text": "Die Turmsparte schrieb 2025 einen operativen Verlust, unter anderem durch eine Abschreibung von 47,7 Mio. $ auf Funklizenzen." }
+  ],
+  "quiz": {
+    "frage": "An wen gab TDS im August 2025 sein Mobilfunkgeschäft ab?",
+    "optionen": ["Verizon", "AT&T", "T-Mobile"],
+    "richtig": 2,
+    "text": "Das Mobilfunkgeschäft ging am 1. August 2025 an T-Mobile. Seitdem ist Array vor allem ein Vermieter von Funktürmen."
+  },
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "users",
+        "titel": "Wer zahlt",
+        "text": "Haushalte und Firmen mit 1,1 Mio. Anschlüssen in 30 Staaten; Mobilfunkkonzerne als Turmmieter."
+      },
+      {
+        "icon": "antenna",
+        "titel": "Wofür",
+        "text": "Internet (Glasfaser bis 8 Gbit/s), TV und Telefon; Platz für Antennen auf 4.455 Türmen."
+      },
+      {
+        "icon": "loop",
+        "titel": "Wie das Geld fließt",
+        "text": "Gebühren der Kunden und Turmmieten; Mietumsatz der Türme im 3. Quartal 2026: 52,5 Mio. $."
+      }
+    ],
+    "beleg": [
+      6,
+      3
+    ]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [
+      "wechselkosten"
+    ],
+    "satz": "T-Mobile hat sich für mindestens 15 Jahre auf 2.015 Standorte der Array-Türme festgelegt; Mietumsatz im 3. Quartal 2026: 52,5 Mio. $ (+14 %).",
+    "vergleich": [
+      {
+        "name": "American Tower",
+        "text": "Nennt der Bericht als großen Wettbewerber im Turmgeschäft; Array ist laut Bericht der fünftgrößte US-Turmbetreiber."
+      },
+      {
+        "name": "Crown Castle",
+        "text": "Nennt der Bericht ebenfalls als großen Wettbewerber im Turmgeschäft."
+      },
+      {
+        "name": "SBA Communications",
+        "text": "Nennt der Bericht ebenfalls als großen Wettbewerber im Turmgeschäft."
+      }
+    ],
+    "beleg": [
+      6,
+      3
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-12-04",
+      "art": "verkauf",
+      "text": "Array vereinbart den Verkauf der Lower-C-Band-Frequenzen an Verizon für 1,5 Mrd. $; Abschluss frühestens am 1. April 2027.",
+      "beleg": [
+        5
+      ]
+    },
+    {
+      "datum": "2026-11-06",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Betriebsverlust 30,0 Mio. $ nach 68,0 Mio. $; Barmittel 1,64 Mrd. $.",
+      "beleg": [
+        3
+      ]
+    },
+    {
+      "datum": "2026-06-01",
+      "art": "verkauf",
+      "text": "Array schließt den Frequenzverkauf an Verizon ab und erhält 1,0 Mrd. $ in bar.",
+      "beleg": [
+        4
+      ]
+    }
+  ],
+  "belege": [
+    { "titel": "TDS reports fourth quarter and full year 2025 results (8-K, Exhibit 99.1, PDF)", "url": "https://s24.q4cdn.com/467862975/files/doc_financials/2025/q4/TDS-Q4-2025-8-K-Ex-99-1-Final.pdf", "abgerufen": "2026-12-06" },
+    { "titel": "TDS reports fourth quarter and full year 2025 results (Finviz)", "url": "https://finviz.com/news/317010/tds-reports-fourth-quarter-and-full-year-2025-results", "abgerufen": "2026-12-06" },
+    { "titel": "TDS: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1051512/000105151226000078/tds-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "TDS: Ergebnisse drittes Quartal 2026 (Form 8-K, Exhibit 99.1, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1051512/000105151226000077/tdsq320268kex991.htm", "abgerufen": "2026-12-09" },
+    { "titel": "TDS: Verkauf von Frequenzen an Verizon abgeschlossen (Form 8-K, 01.06.2026, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1051512/000105151226000055/tds-20260601.htm", "abgerufen": "2026-12-09" },
+    { "titel": "TDS: Vertrag über C-Band-Frequenzen mit Verizon (Form 8-K, 04.12.2026, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1051512/000105151226000080/tds-20261204.htm", "abgerufen": "2026-12-09" },
+    {
+      "titel": "TDS: Form 10-K für 2025 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1051512/000105151226000011/tds-20251231.htm",
+      "abgerufen": "2026-12-13"
+    }
+  ]
+}

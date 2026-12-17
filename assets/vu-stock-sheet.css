@@ -102,3 +102,6 @@
 @media(prefers-reduced-motion:reduce){.vsk .k-tile,.vsk .k-tap,.vsk-toast{transition:none}}
 /* Klickentwurf 17.11.2026: Schließen-Knopf der Fenster (34 px sichtbar, Tippfläche 44 px über transparenten Rand). */
 .vsk .k-x{width:34px;height:34px;box-sizing:content-box;border:5px solid transparent;margin:-5px;background:var(--k-track);background-clip:padding-box;color:var(--k-hi);cursor:pointer;padding:0}
+/* Verlauf außerhalb der Hauptsitzung unter dem 1T-Chart: gemeinsamer Teil aus core/extended-quote.js#mountPart
+   (Grundstil dort); hier nur die Farben der Aktienseite. */
+.vsk-ext{--vu-ext-rand:var(--k-ol,rgba(255,255,255,.28));--vu-ext-up:var(--k-lc,#c8f531);color:var(--k-ink,#f4f5f1)}

@@ -3,23 +3,26 @@
  "welt": "etf-sparplan",
  "titel": "Thesaurierend oder ausschüttend?",
  "kurztitel": "Thesaurierend oder ausschüttend",
- "seitentitel": "Thesaurierend oder ausschüttend? ETF-Unterschied erklärt · Vision Universe Ratgeber",
- "h1": "Thesaurierend oder ausschüttend? <mark>Was mit den Dividenden passiert</mark>",
+ "seitentitel": "Ausschüttend oder thesaurierend? Acc vs. Dist erklärt",
+ "h1": "Ausschüttend oder thesaurierend? <mark>Was mit den Dividenden passiert</mark>",
  "untertitel": "Der Unterschied zwischen beiden ETF-Arten, was das über die Jahre ausmacht und wie es mit der Steuer aussieht. Mit Rechner.",
  "teaser": "Dividenden aufs Konto oder automatisch wieder angelegt: was das über die Jahre ausmacht.",
- "beschreibung": "Thesaurierend oder ausschüttend: Was der Unterschied bei ETFs ist, was er über die Jahre ausmacht und wie Vorabpauschale und Teilfreistellung funktionieren. Mit Rechner.",
+ "beschreibung": "Ausschüttend oder thesaurierend: was Acc und Dist bei ETFs bedeuten, was der Unterschied über 20 Jahre ausmacht und wie Vorabpauschale und Steuer wirken.",
  "suchbegriffe": [
+  "ausschüttend oder thesaurierend",
   "thesaurierend oder ausschüttend",
   "thesaurierend",
+  "akkumulierend",
   "ausschüttender ETF",
+  "Acc vs Dist ETF",
   "Vorabpauschale"
  ],
- "kurz": "Ein <strong>ausschüttender</strong> ETF zahlt die Dividenden der enthaltenen Firmen regelmäßig auf dein Konto. Ein <strong>thesaurierender</strong> ETF legt sie automatisch wieder an, der Wert im Depot wächst schneller. Rechenbeispiel mit 10.000 €, 4 % Kursplus und 2 % Ausschüttung im Jahr: Nach 20 Jahren steht der thesaurierende ETF bei rund <strong>32.000 €</strong>, der ausschüttende bei rund 21.900 € plus 6.000 € ausgezahlter Dividenden. Steuerlich gilt für thesaurierende ETFs jährlich die <strong>Vorabpauschale</strong>.",
+ "kurz": "Ein <strong>ausschüttender</strong> ETF (Kürzel <strong>Dist</strong>) zahlt die Dividenden der enthaltenen Firmen regelmäßig auf dein Konto. Ein <strong>thesaurierender</strong> ETF (Kürzel <strong>Acc</strong>, auch akkumulierend) legt sie automatisch wieder an, der Wert im Depot wächst schneller. Rechenbeispiel mit 10.000 €, 4 % Kursplus und 2 % Ausschüttung im Jahr: Nach 20 Jahren steht der thesaurierende ETF bei rund <strong>32.000 €</strong>, der ausschüttende bei rund 21.900 € plus 6.000 € ausgezahlter Dividenden. Steuerlich gilt für thesaurierende ETFs jährlich die <strong>Vorabpauschale</strong>.",
  "abschnitte": [
   {
    "id": "unterschied",
    "h2": "Der Unterschied",
-   "html": "",
+   "html": "<p>Beide Arten kaufen dieselben Aktien, etwa bei einem <a href=\"../etf/\">ETF</a> auf denselben Index. Der Unterschied liegt nur darin, was mit den <a href=\"../dividende/\">Dividenden</a> passiert:</p>",
    "grafiken": [
     {
      "typ": "vergleich",
@@ -42,6 +45,11 @@
      }
     }
    ]
+  },
+  {
+   "id": "kuerzel",
+   "h2": "Acc, Dist und andere Kürzel im ETF-Namen",
+   "html": "<p>Ob ein ETF ausschüttet oder wieder anlegt, steht meist schon im Namen:</p><table class=\"rg-tab\"><tr><th>Kürzel</th><th>Steht für</th><th>Bedeutung</th></tr><tr><td>Acc</td><td>Accumulating</td><td>thesaurierend (akkumulierend)</td></tr><tr><td>Dist</td><td>Distributing</td><td>ausschüttend</td></tr><tr><td>C</td><td>Capitalisation</td><td>thesaurierend</td></tr><tr><td>D</td><td>Distribution</td><td>ausschüttend</td></tr><tr><td>Thes. / Aussch.</td><td>deutsche Abkürzungen</td><td>thesaurierend / ausschüttend</td></tr></table><p>Oft gibt es denselben ETF in beiden Varianten, mit eigener ISIN. Im Datenblatt (Factsheet) steht unter „Ertragsverwendung“, welche Variante es ist.</p>"
   },
   {
    "id": "rechner",
@@ -108,6 +116,10 @@
  },
  "faq": [
   {
+   "f": "Ausschüttend oder thesaurierend: Was ist besser?",
+   "a": "Allgemein besser ist keine Variante. Thesaurierende ETFs legen Dividenden automatisch wieder an, das ist bequem beim langfristigen Sparen, etwa im <a href=\"../etf-sparplan/\">ETF-Sparplan</a>. Ausschüttende ETFs bringen regelmäßig Geld aufs Konto, was zum Beispiel im Ruhestand gewünscht sein kann."
+  },
+  {
    "f": "Was bedeutet thesaurierend?",
    "a": "Der ETF behält die Dividenden der enthaltenen Firmen und legt sie automatisch wieder an, statt sie auszuzahlen."
   },
@@ -118,6 +130,22 @@
   {
    "f": "Kann ich später von thesaurierend auf ausschüttend wechseln?",
    "a": "Nur durch Verkauf und Neukauf, was Steuern auslösen kann. Viele entscheiden deshalb einmal am Anfang."
+  },
+  {
+   "f": "Was bedeuten Acc und Dist bei ETFs?",
+   "a": "Acc steht für Accumulating, also thesaurierend: Die Dividenden werden wieder angelegt. Dist steht für Distributing, also ausschüttend: Die Dividenden werden ausgezahlt."
+  },
+  {
+   "f": "Was heißt akkumulierend?",
+   "a": "Akkumulierend ist ein anderes Wort für thesaurierend. Der ETF sammelt die Erträge und legt sie im Fonds wieder an."
+  },
+  {
+   "f": "Gibt es bei thesaurierenden ETFs eine Ausschüttung?",
+   "a": "Nein, es wird nichts ausgezahlt. Trotzdem kann jedes Jahr Steuer auf die Vorabpauschale anfallen, soweit der Sparer-Pauschbetrag nicht reicht. Die Bank zieht sie Anfang des folgenden Jahres vom Verrechnungskonto ein."
+  },
+  {
+   "f": "Wie oft schüttet ein ausschüttender ETF aus?",
+   "a": "Das legt jeder ETF selbst fest: monatlich, vierteljährlich, halbjährlich oder jährlich. Die Termine stehen im Datenblatt des ETFs."
   }
  ],
  "quellen": [
@@ -134,7 +162,7 @@
  "weiter": [
   "etf",
   "etf-sparplan",
-  "dividende"
+  "altersvorsorge-etf"
  ],
- "stand": "2026-11-23"
+ "stand": "2026-12-11"
 }

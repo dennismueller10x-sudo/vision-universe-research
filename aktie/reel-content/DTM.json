@@ -1,0 +1,67 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "DTM",
+  "stand": "2026-12-13",
+  "datenstand": "2026-09-30",
+  "hook": "Fast die Hälfte des Umsatzes kommt von einem *einzigen* Kunden.",
+  "satz": "Ein Betreiber von Erdgas-Pipelines, Speichern und Sammelnetzen, der Gas von Förderfeldern zu Versorgern und Industrie transportiert.",
+  "karte": "Erdgas-Leitungen und Speicher",
+  "bausteine": [
+    { "icon": "loop", "name": "Pipelines" },
+    { "icon": "box", "name": "Speicher" },
+    { "icon": "bolt", "name": "Gas sammeln" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Pipelines", "icon": "loop", "umsatz": 687, "gewinn": 370, "text": "Fernleitungen und Speicher, meist mit festen Verträgen. 687 Mio. $ Umsatz, 370 Mio. $ Nettogewinn." },
+      { "name": "Gas sammeln", "icon": "bolt", "umsatz": 556, "gewinn": 71, "text": "Sammelnetze und Aufbereitung direkt an den Bohrfeldern. 556 Mio. $ Umsatz, 71 Mio. $ Nettogewinn." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Die Pipeline-Sparte bringt 55 % vom Umsatz. Wie viel Prozent vom Nettogewinn?",
+    "antwort": 84,
+    "einheit": "%",
+    "text": "370 von 441 Mio. $ Nettogewinn kamen 2025 aus der Pipeline-Sparte."
+  },
+  "staerken": [
+    { "icon": "key", "titel": "Feste Verträge", "kurz": "Rund 92 % fest vereinbarte Erlöse.", "text": "Rund 92 % der Pipeline-Erlöse stammten 2025 aus festen Transportverträgen. Kunden zahlen für reservierte Kapazität, ob sie sie nutzen oder nicht." },
+    { "icon": "up", "titel": "Zukauf trägt", "kurz": "Umsatz neun Monate 2026: plus 10 %.", "text": "Die Leitungen Guardian, Midwestern und Viking kamen 2024 von ONEOK. In den ersten neun Monaten 2026 stieg der Umsatz von 926 auf 1.015 Mio. $, im Sammelgeschäft um 18 %." },
+    { "icon": "building", "titel": "Neue Projekte", "kurz": "2,4 Mrd. $ zugesagte Ausbauprojekte.", "text": "Ende Oktober 2026 nannte DT Midstream 2,4 Mrd. $ zugesagte Ausbauprojekte, etwa 20 % mehr Kapazität auf der Midwestern-Leitung und eine Anbindung an ein Kraftwerk in Indiana." }
+  ],
+  "risiken": [
+    { "icon": "users", "titel": "Ein Großkunde", "kurz": "Expand Energy bringt 45 % des Umsatzes.", "text": "Fördert Expand Energy weniger Gas oder zahlt nicht, trifft das fast die Hälfte der Erlöse. Das nennt der Jahresbericht selbst als Risiko." },
+    { "icon": "scale", "titel": "Regulierung", "kurz": "Behörde FERC prüft die Tarife.", "text": "Die Tarife der zwischenstaatlichen Leitungen überwacht die US-Energiebehörde FERC, die Sicherheit die Behörde PHMSA. Neue Regeln können Kosten erhöhen." },
+    { "icon": "coin", "titel": "Gaspreis und Förderung", "kurz": "Weniger Bohrungen, weniger Gas.", "text": "Das Sammelgeschäft hängt an der Fördermenge seiner Kunden. Sinkt der Gaspreis stark, bohren Förderer weniger. Der Bericht zum 30.09.2026 nennt die Förderung von Expand Energy als Risiko." }
+  ],
+  "quiz": {
+    "frage": "Von welchem Konzern wurde DT Midstream 2021 abgespalten?",
+    "optionen": ["DTE Energy", "ExxonMobil", "Duke Energy"],
+    "richtig": 0,
+    "text": "DT Midstream wurde am 1. Juli 2021 vom Versorger DTE Energy abgespalten."
+  },
+  "belege": [
+    { "titel": "DT Midstream: Jahresbericht Form 10-K 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1842022/000184202226000003/dtm-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "DT Midstream: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1842022/000184202226000013/dtm-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "DT Midstream: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1842022/000114036126041104/ef20084510_ex99-1.htm", "abgerufen": "2026-12-09" },
+    { "titel": "DT Midstream: Rekordergebnisse 2025 (Pressemitteilung)", "url": "https://www.nasdaq.com/press-release/dt-midstream-reports-record-2025-results-raises-dividend-and-increases-project", "abgerufen": "2026-12-06" }
+  ],
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Gasförderer, Versorger und Kraftwerke; allein Expand Energy zahlt 45 % des Umsatzes." },
+      { "icon": "loop", "titel": "Wofür", "text": "Gas durch Fernleitungen und Speicher befördern; an Bohrfeldern sammeln und aufbereiten." },
+      { "icon": "key", "titel": "Wie das Geld fließt", "text": "Feste Gebühr für reservierte Kapazität (92 % der Pipeline-Erlöse); beim Sammeln 57 % fest." }
+    ],
+    "beleg": [0]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["lizenz"],
+    "satz": "Neue Gasleitungen im Nordosten sind laut Bericht schwer zu genehmigen; DTM vermietet vorhandene Kapazität fest: 92 % der Pipeline-Erlöse 2025 kamen aus festen Verträgen.",
+    "beleg": [0]
+  },
+  "zuletzt": [
+    { "datum": "2026-10-29", "art": "ergebnis", "text": "Drittes Quartal 2026: Nettogewinn 118 Mio. $; Prognose für das bereinigte EBITDA auf 1.185 bis 1.225 Mio. $ angehoben.", "beleg": [2] }
+  ]
+}

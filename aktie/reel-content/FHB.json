@@ -1,0 +1,180 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "FHB",
+  "stand": "2026-12-13",
+  "hook": "Eine Bank, deren Kunden fast alle auf *Inseln* leben.",
+  "satz": "Eine Regionalbank aus Hawaii, die Einlagen sammelt, Kredite an Familien und Firmen vergibt und an Karten- und Vermögensdiensten verdient.",
+  "karte": "Hausbank von Hawaii",
+  "bausteine": [
+    {
+      "icon": "bank",
+      "name": "Einlagen"
+    },
+    {
+      "icon": "home",
+      "name": "Kredite"
+    },
+    {
+      "icon": "card",
+      "name": "Karten"
+    }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      {
+        "name": "Zinsüberschuss",
+        "icon": "pct",
+        "anteil": 75,
+        "text": "Zinsen aus Krediten und Anleihen minus Zinsen für Einlagen: 663,7 Mio. $."
+      },
+      {
+        "name": "Karten-Gebühren",
+        "icon": "card",
+        "anteil": 7,
+        "text": "Gebühren aus Kredit- und Debitkarten: 61,8 Mio. $."
+      },
+      {
+        "name": "Andere Gebühren",
+        "icon": "dollar",
+        "anteil": 6,
+        "text": "Sonstige Dienstleistungsgebühren: 53,2 Mio. $."
+      },
+      {
+        "name": "Vermögensverwaltung",
+        "icon": "chart",
+        "anteil": 4,
+        "text": "Treuhand- und Anlagedienste für Kunden: 36,9 Mio. $."
+      },
+      {
+        "name": "Kontogebühren",
+        "icon": "wallet",
+        "anteil": 4,
+        "text": "Gebühren rund ums Einlagenkonto: 31,6 Mio. $."
+      },
+      {
+        "name": "Sonstiges",
+        "icon": "dots",
+        "anteil": 4,
+        "text": "Vor allem Erträge aus bankeigenen Lebensversicherungen und übrige Posten."
+      }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Erträge von First Hawaiian sind Zinsüberschuss?",
+    "antwort": 75,
+    "einheit": "%",
+    "text": "663,7 von 880,8 Mio. $ Erträgen kamen 2025 aus dem Zinsgeschäft, der Rest aus Gebühren."
+  },
+  "staerken": [
+    {
+      "icon": "pin",
+      "titel": "Fest verankert auf Hawaii",
+      "kurz": "49 Filialen in einem kleinen Markt.",
+      "text": "Die Bank ist mit einem dichten Filialnetz in einem abgeschlossenen Inselmarkt vertreten. Neue Wettbewerber müssen dort erst Kunden gewinnen."
+    },
+    {
+      "icon": "wallet",
+      "titel": "Viele Einlagen",
+      "kurz": "20,2 Mrd. $ Einlagen, 14,5 Mrd. $ Kredite.",
+      "text": "Ende September 2026 lagen deutlich mehr Einlagen in der Bank, als sie an Krediten vergeben hatte. Das gibt ihr eine breite Grundlage zur Finanzierung."
+    },
+    {
+      "icon": "card",
+      "titel": "Gebühren als zweites Standbein",
+      "kurz": "217 Mio. $ Erträge ohne Zinsen.",
+      "text": "Karten, Vermögensverwaltung und Kontogebühren brachten 2025 rund ein Viertel der Erträge und hängen weniger am Zinsniveau."
+    }
+  ],
+  "risiken": [
+    {
+      "icon": "building",
+      "titel": "Großer Zukauf in Kalifornien",
+      "kurz": "TriCo soll bis Ende 2026 dazukommen.",
+      "text": "Im Juli 2026 vereinbarte First Hawaiian die Übernahme der kalifornischen TriCo Bancshares gegen eigene Aktien. Der Abschluss soll bis Ende 2026 folgen und braucht noch die Bankaufsicht."
+    },
+    {
+      "icon": "pin",
+      "titel": "Abhängig von einer Region",
+      "kurz": "Hawaiis Wirtschaft entscheidet.",
+      "text": "Fast das ganze Geschäft hängt an Hawaii und den Pazifikinseln. Ein Einbruch im Tourismus oder eine Naturkatastrophe trifft die Kunden gleichzeitig."
+    },
+    {
+      "icon": "home",
+      "titel": "Kreditausfälle",
+      "kurz": "Mehr Vorsorge im dritten Quartal 2026.",
+      "text": "Im dritten Quartal 2026 legte die Bank 20,3 Mio. $ für mögliche Kreditausfälle zurück, nach 5,6 Mio. $ im Vorquartal. Problemkredite stiegen auf 0,32 % der Kredite."
+    }
+  ],
+  "quiz": {
+    "frage": "Womit verdient First Hawaiian das meiste Geld?",
+    "optionen": [
+      "Kartengebühren",
+      "Zinsgeschäft",
+      "Vermögensverwaltung"
+    ],
+    "richtig": 1,
+    "text": "Der Zinsüberschuss brachte 2025 rund 75 % der Erträge, Kartengebühren nur rund 7 %."
+  },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Privatleute und Firmen auf Hawaii, Guam und Saipan, dazu Karteninhaber." },
+      { "icon": "bank", "titel": "Wofür", "text": "Konten, Kredite, Kredit- und Debitkarten sowie Treuhand- und Anlagedienste." },
+      { "icon": "pct", "titel": "Wie das Geld fließt", "text": "Zinsen auf Kredite abzüglich Einlagenzinsen: 75 % der Erträge 2025, der Rest Gebühren." }
+    ],
+    "beleg": [3, 1]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Auf Hawaii teilen sich wenige Banken den Markt: Die vier größten halten rund 92 % der Einlagen, First Hawaiian allein 32,1 % (Juni 2025).",
+    "vergleich": [
+      { "name": "Bank of Hawaii", "text": "Von First Hawaiian in der Investorenpräsentation als Vergleichsbank auf Hawaii genannt." },
+      { "name": "Central Pacific Bank", "text": "Von First Hawaiian in der Investorenpräsentation als Vergleichsbank auf Hawaii genannt." }
+    ],
+    "begruendung": "Der Vorsprung gilt nur für Hawaii, andere Banken sind vor Ort ebenfalls stark. Die Firma nennt in ihrer Präsentation keine Rangfolge der Einlagen.",
+    "beleg": [4]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-07-13",
+      "art": "uebernahme",
+      "text": "First Hawaiian vereinbart die Übernahme von TriCo Bancshares gegen eigene Aktien; Abschluss bis Ende 2026 geplant.",
+      "beleg": [1]
+    },
+    {
+      "datum": "2026-10-23",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: 20,3 Mio. $ Rücklage für mögliche Kreditausfälle, nach 5,6 Mio. $ im zweiten Quartal.",
+      "beleg": [0]
+    }
+  ],
+  "belege": [
+    {
+      "titel": "First Hawaiian: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/36377/000110465926118299/fhb-ex99d1.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "First Hawaiian und TriCo Bancshares: Fusionsvereinbarung (Pressemitteilung, 13.07.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/36377/000110465926082853/tm2620283d1_ex99-1.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "First Hawaiian: Aktionäre billigen Aktienausgabe für die Fusion (Form 8-K, 30.10.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/36377/000110465926120694/tm2628521d1_8k.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "First Hawaiian: Ergebnisse viertes Quartal 2025 (Form 8-K, Anlage 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/36377/000110465926008314/fhb-20260130xex99d1.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "First Hawaiian: Investorenpräsentation Februar 2026 (Form 8-K, Anlage 99.1; Einlagenanteil laut FDIC-Daten Juni 2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/36377/000110465926011502/tm265451d1_ex99-1.htm",
+      "abgerufen": "2026-12-13"
+    }
+  ],
+  "datenstand": "2026-09-30"
+}

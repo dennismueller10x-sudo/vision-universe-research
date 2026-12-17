@@ -17,6 +17,4 @@ test('EG-2 die Abnahme misst den Randabstand, nicht das padding des kastenlosen 
  const qa=readFileSync(new URL('../discover-beta-qa.mjs',import.meta.url),'utf8');
  assert.doesNotMatch(qa,/paddingLeft/);
  assert.match(qa,/edgeGutterOk\(gutter\)/);
- const css=readFileSync(new URL('../../../company-intelligence/ui/stock-section.css',import.meta.url),'utf8');
- assert.match(css,/\.dx-chapter\.ci-company-intelligence\{padding:0;border:0/); // bewusst kastenlos (VU3)
 });

@@ -1,0 +1,69 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "ZWS",
+  "stand": "2026-12-13",
+  "datenstand": "2026-09-30",
+  "hook": "Von der Sensor-Spülung bis zum *Trinkbrunnen* in der Schule.",
+  "satz": "Zurn Elkay stellt Ventile, Abflüsse, Spülungen, Armaturen und Trinkwasserspender für Schulen, Kliniken, Büros und andere große Gebäude her.",
+  "karte": "Wassertechnik für große Gebäude",
+  "bausteine": [
+    { "icon": "drop", "name": "Ventile" },
+    { "icon": "building", "name": "Abfluss, WC" },
+    { "icon": "heart", "name": "Trinkwasser" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Öffentliche Gebäude", "icon": "building", "anteil": 49, "text": "Schulen, Krankenhäuser und Behördenbauten. 830,0 Mio. $ Umsatz 2025." },
+      { "name": "Gewerbebauten", "icon": "store", "anteil": 28, "text": "Läden, Büros, Hotels, Restaurants, Lager und Arenen. 477,3 Mio. $." },
+      { "name": "Übrige Kunden", "icon": "dots", "anteil": 23, "text": "Unter anderem kommunale Wasserwerke und Wohnungsbau. 388,6 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel % vom Umsatz bringt der größte einzelne Kunde?",
+    "antwort": 18,
+    "einheit": "%",
+    "text": "Der größte Kunde stand 2025 für 18 % des Umsatzes von 1.695,9 Mio. $. Kein anderer kam über 10 %."
+  },
+  "staerken": [
+    { "icon": "star", "titel": "Bekannte Marken", "kurz": "Zurn, Elkay, Wilkins, neu Intellihot.", "text": "Die Marken sind bei Planern und Installateuren bekannt. Am 21.07.2026 kam Intellihot dazu, ein Hersteller von Durchlauf-Warmwasserbereitern, für 107,3 Mio. $." },
+    { "icon": "scale", "titel": "In Baupläne eingeschrieben", "kurz": "Architekten legen Produkte vorab fest.", "text": "Planer und Bauherren legen die Produkte fest; wer zufrieden ist, nutzt sie laut Jahresbericht meist auch in späteren Projekten. Viele Produkte brauchen Prüfzeichen wie NSF oder UL." },
+    { "icon": "wallet", "titel": "Hoher Geldzufluss", "kurz": "317 Mio. $ freier Cashflow 2025.", "text": "2025 brachte Rekordwerte bei Umsatz (1,696 Mrd. $) und freiem Cashflow (317 Mio. $). In den ersten neun Monaten 2026 stieg der Umsatz um 10,1 % auf 1.419,1 Mio. $." }
+  ],
+  "risiken": [
+    { "icon": "building", "titel": "Abhängig vom Bau", "kurz": "Weniger Neubau, weniger Aufträge.", "text": "Die Nachfrage hängt vor allem am Bau und an der Modernisierung von öffentlichen und gewerblichen Gebäuden. Ein Rückgang dort trifft den Umsatz direkt." },
+    { "icon": "users", "titel": "Ein großer Abnehmer", "kurz": "18 % vom Umsatz bei einem Kunden.", "text": "Ein einzelner Kunde steht für 18 % des Umsatzes. Verliert Zurn Elkay ihn oder muss Preise senken, fällt das stark ins Gewicht." },
+    { "icon": "factory", "titel": "Rohstoffe und Zölle", "kurz": "Zollrückerstattung nur einmalig.", "text": "Steigende Rohstoffkosten und Zölle lassen sich nicht immer weitergeben. 2026 senkten erstattete Zölle von 49,1 Mio. $ (erste neun Monate) die Kosten einmalig; weitere sind ungewiss." }
+  ],
+  "quiz": {
+    "frage": "Wo landet der größte Teil der Produkte?",
+    "optionen": ["Einfamilienhäuser", "Öffentliche Gebäude", "Fabriken im Ausland"],
+    "richtig": 1,
+    "text": "49 % des Umsatzes kommen aus Schulen, Kliniken und Behördenbauten. 91 % gehen an Kunden in den USA."
+  },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Großhändler und Vertreter zahlen; der größte Abnehmer stand 2025 für 18 % vom Umsatz." },
+      { "icon": "building", "titel": "Wofür", "text": "Ventile, Abflüsse, Spülungen, Armaturen und Trinkwasserspender für Schulen, Kliniken, Büros." },
+      { "icon": "wallet", "titel": "Wie das Geld fließt", "text": "Je Lieferung ein Preis; Vertrieb über rund 1.000 freie Vertreter und Großhändler." }
+    ],
+    "beleg": [1]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["wechselkosten"],
+    "satz": "Planer schreiben Zurn- und Elkay-Produkte in Bauprojekte ein und bleiben laut Bericht oft dabei; rund 240 US-Patente. Betriebsgewinn 2025: 278,9 Mio. $ (16,4 %).",
+    "begruendung": "Der Bericht nennt keine Wettbewerber und keinen Marktanteil, nur dass kein einzelner Wettbewerber alle Produktlinien abdeckt. Darum nische statt klar.",
+    "beleg": [1, 0]
+  },
+  "zuletzt": [
+    { "datum": "2026-10-27", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 495,1 Mio. $ nach 455,4 Mio. $, Betriebsgewinn 108,2 Mio. $ nach 77,5 Mio. $.", "beleg": [2] },
+    { "datum": "2026-07-21", "art": "uebernahme", "text": "Zurn Elkay schließt den Kauf von Intellihot, Hersteller von Durchlauf-Warmwasserbereitern, für 107,3 Mio. $ ab.", "beleg": [2, 3] }
+  ],
+  "belege": [
+    { "titel": "Zurn Elkay: Ergebnisse viertes Quartal und Gesamtjahr 2025 (SEC, Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1439288/000162828026005012/ex991earningsrelease123125.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Zurn Elkay: Jahresbericht 2025 (Form 10-K, Umsatz nach Kundentyp und Region)", "url": "https://www.sec.gov/Archives/edgar/data/1439288/000162828026006372/zws-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Zurn Elkay: Quartalsbericht drittes Quartal 2026 (Form 10-Q, Intellihot, Zollrückerstattung)", "url": "https://www.sec.gov/Archives/edgar/data/1439288/000162828026067577/zws-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Zurn Elkay: Vereinbarung zur Übernahme von Intellihot (SEC, Form 8-K, 20.07.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1439288/000162828026048756/zws-20260720.htm", "abgerufen": "2026-12-09" }
+  ]
+}

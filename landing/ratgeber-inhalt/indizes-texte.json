@@ -1,10 +1,11 @@
 {
  "welt": {
   "id": "indizes",
-  "name": "Indizes",
-  "satz": "Was steckt drin?",
-  "beschreibung": "Welche Aktien in MSCI World, S&P 500, DAX und anderen großen Indizes stecken: Liste, Gewichtung, Länder und Branchen.",
-  "icon": "<path d=\"M11 3.6a8.5 8.5 0 1 0 9.4 9.4H11z\"/><path d=\"M14 2.6a8.5 8.5 0 0 1 7.4 7.4H14z\"/>"
+  "name": "Börsenindizes",
+  "satz": "Was in den Aktienindizes steckt",
+  "beschreibung": "Börsenindizes weltweit im Überblick: welche Aktien in DAX, MSCI World, S&P 500, Nasdaq 100 und sechs weiteren Aktienindizes stecken, mit Liste.",
+  "icon": "<path d=\"M11 3.6a8.5 8.5 0 1 0 9.4 9.4H11z\"/><path d=\"M14 2.6a8.5 8.5 0 0 1 7.4 7.4H14z\"/>",
+  "seitentitel": "Börsenindizes weltweit: Aktienindizes im Überblick"
  },
  "indizes": [
   {
@@ -13,7 +14,7 @@
    "bild": "vorsorge",
    "laender": true,
    "satz": "bildet große und mittelgroße Firmen aus 23 Industrieländern ab",
-   "intro": "<p>Der MSCI World ist der bekannteste Aktienindex der Welt für Privatanleger. Er wird vom US-Indexanbieter MSCI berechnet und enthält große und mittelgroße Firmen aus 23 Industrieländern. Schwellenländer wie China oder Indien gehören nicht dazu.</p>",
+   "intro": "<p>Im MSCI World stecken rund 1.300 große und mittelgroße Aktien aus 23 Industrieländern, gewichtet nach ihrem <a href=\"../marktkapitalisierung/\">Börsenwert</a>. Gut 70 % des Gewichts entfallen auf Firmen aus den USA, die größten Positionen sind große US-Technologiekonzerne. Der Index wird vom US-Indexanbieter MSCI berechnet und ist der bekannteste Aktienindex der Welt für Privatanleger. Schwellenländer wie China oder Indien gehören nicht dazu, sie stecken im <a href=\"../msci-acwi-aktien/\">MSCI ACWI</a> und im <a href=\"../msci-emerging-markets-aktien/\">MSCI Emerging Markets</a>. Wie ein MSCI-World-ETF funktioniert, erklärt der Artikel <a href=\"../msci-world/\">MSCI World einfach erklärt</a>.</p>",
    "regeln": [
     "Rund 1.300 Firmen aus 23 Industrieländern",
     "Gewichtet nach dem Börsenwert der frei handelbaren Aktien",
@@ -24,12 +25,34 @@
     "MSCI World Aktien",
     "MSCI World Liste",
     "welche Aktien sind im MSCI World",
-    "MSCI World Zusammensetzung"
+    "MSCI World Zusammensetzung",
+    "Anteil Nvidia MSCI World",
+    "Aktien MSCI World"
    ],
    "weiter": [
     "msci-world",
     "etf",
     "altersvorsorge-etf"
+   ],
+   "seitentitel": "MSCI World Aktien: Liste, Top 10, Anteil Nvidia",
+   "beschreibung": "MSCI World Aktien: welche rund 1.300 Firmen drin sind, Top 10, Anteil von Nvidia und USA, Länder und Branchen als durchsuchbare Liste mit Gewichtung.",
+   "anteil": [
+    [
+     "Nvidia",
+     "NVIDIA"
+    ],
+    [
+     "Apple"
+    ],
+    [
+     "Microsoft"
+    ]
+   ],
+   "faq": [
+    {
+     "f": "Sind China und Indien im MSCI World enthalten?",
+     "a": "Nein. Der MSCI World enthält nur Industrieländer. China, Indien, Taiwan oder Brasilien zählen als Schwellenländer und stecken im <a href=\"../msci-emerging-markets-aktien/\">MSCI Emerging Markets</a>. Beide zusammen deckt der <a href=\"../msci-acwi-aktien/\">MSCI ACWI</a> ab."
+    }
    ]
   },
   {
@@ -38,7 +61,7 @@
    "bild": "vorsorge",
    "laender": false,
    "satz": "enthält rund 500 der größten börsennotierten Firmen der USA",
-   "intro": "<p>Der S&amp;P 500 ist der wichtigste Aktienindex der USA. Er wird von S&amp;P Dow Jones Indices berechnet und umfasst rund 500 große US-Firmen aus allen Branchen. Über die Aufnahme entscheidet ein Komitee nach festen Regeln, etwa zu Größe, Handelbarkeit und Gewinn.</p>",
+   "intro": "<p>Im S&amp;P 500 stecken rund 500 der größten börsennotierten Firmen der USA aus allen Branchen, gewichtet nach ihrem <a href=\"../marktkapitalisierung/\">Börsenwert</a>. Er ist der wichtigste Aktienindex der USA und wird von S&amp;P Dow Jones Indices berechnet. Über die Aufnahme entscheidet ein Komitee nach festen Regeln, etwa zu Größe, Handelbarkeit und Gewinn. Wer statt nur der USA die ganze Welt abdecken möchte, findet im <a href=\"../msci-world-aktien/\">MSCI World</a> rund 1.300 Firmen aus 23 Ländern; die Technologie-Schwergewichte stecken auch im <a href=\"../nasdaq-100-aktien/\">Nasdaq 100</a>.</p>",
    "regeln": [
     "Rund 500 große Firmen mit Sitz in den USA",
     "Gewichtet nach dem Börsenwert der frei handelbaren Aktien",
@@ -49,12 +72,36 @@
     "S&P 500 Aktien",
     "S&P 500 Liste",
     "welche Aktien sind im S&P 500",
-    "S&P 500 Zusammensetzung"
+    "S&P 500 Zusammensetzung",
+    "500 Aktien",
+    "S&P 500 Unternehmen"
    ],
    "weiter": [
     "msci-world-aktien",
     "nasdaq-100-aktien",
     "etf"
+   ],
+   "seitentitel": "S&P 500 Aktien: welche 500 Firmen drin sind, Top 10",
+   "beschreibung": "Welche 500 Aktien sind im S&P 500? Die größten US-Firmen mit Gewichtung, Top 10, Branchen und durchsuchbarer Liste, dazu die Regeln für die Aufnahme.",
+   "anteil": [
+    [
+     "Nvidia",
+     "NVIDIA"
+    ]
+   ],
+   "faq": [
+    {
+     "f": "Warum hat der S&P 500 mehr als 500 Aktien?",
+     "a": "Der Index enthält rund 500 Firmen, aber einige davon sind mit zwei Aktiengattungen vertreten, zum Beispiel Alphabet mit A- und C-Aktien. Deshalb zählt die Liste etwas mehr als 500 Positionen."
+    },
+    {
+     "f": "Wer entscheidet, welche Aktien in den S&P 500 kommen?",
+     "a": "Ein Komitee von S&P Dow Jones Indices. Es wählt nach festen Regeln: Sitz in den USA, ausreichende Größe und Handelbarkeit und ein Gewinn, zusammengerechnet über die letzten vier Quartale. Die reine Größe allein reicht also nicht."
+    },
+    {
+     "f": "Was ist der Unterschied zwischen S&P 500 und MSCI World?",
+     "a": "Der S&P 500 enthält nur US-Firmen. Der <a href=\"../msci-world-aktien/\">MSCI World</a> enthält Firmen aus 23 Industrieländern, darunter auch die USA, die dort gut 70 % des Gewichts ausmachen. Die größten Positionen sind in beiden Indizes oft dieselben US-Konzerne."
+    }
    ]
   },
   {
@@ -63,7 +110,7 @@
    "bild": "vorsorge",
    "laender": false,
    "satz": "umfasst die 100 größten Firmen an der US-Technologiebörse Nasdaq, ohne Banken und Versicherer",
-   "intro": "<p>Der Nasdaq 100 enthält die 100 größten Firmen, die an der Nasdaq gehandelt werden, der Börse in New York mit den meisten Technologiewerten. Banken und andere Finanzfirmen sind ausgeschlossen. Deshalb ist der Anteil von Technologie hier besonders hoch.</p>",
+   "intro": "<p>Im Nasdaq 100 stecken die 100 größten Firmen, die an der Nasdaq gehandelt werden, ohne Banken und andere Finanzfirmen. Die Nasdaq ist die Börse in New York mit den meisten Technologiewerten, deshalb ist der Anteil von Technologie hier besonders hoch, auch viele <a href=\"../ki-aktien/\">KI-Aktien</a> gehören dazu. Gewichtet wird nach <a href=\"../marktkapitalisierung/\">Börsenwert</a>, mit Obergrenzen für die größten Werte. Breiter über alle Branchen der USA aufgestellt ist der <a href=\"../sp-500-aktien/\">S&amp;P 500</a>.</p>",
    "regeln": [
     "Die 100 größten Nicht-Finanzfirmen an der Nasdaq",
     "Gewichtet nach Börsenwert, mit Obergrenzen für die größten Werte",
@@ -74,12 +121,35 @@
     "Nasdaq 100 Aktien",
     "Nasdaq 100 Liste",
     "welche Aktien sind im Nasdaq 100",
-    "Nasdaq 100 Zusammensetzung"
+    "Nasdaq 100 Zusammensetzung",
+    "Aktien Nasdaq 100"
    ],
    "weiter": [
     "sp-500-aktien",
     "ki-aktien",
     "etf"
+   ],
+   "seitentitel": "Nasdaq 100 Aktien: Zusammensetzung, Liste, Top 10",
+   "beschreibung": "Nasdaq 100 Aktien: welche 100 Firmen drin sind und wie der Index zusammengesetzt ist. Top 10, Branchen und Gewichtung als durchsuchbare Liste.",
+   "anteil": [
+    [
+     "Nvidia",
+     "NVIDIA"
+    ]
+   ],
+   "faq": [
+    {
+     "f": "Warum hat der Nasdaq 100 mehr als 100 Aktien?",
+     "a": "Der Index enthält 100 Firmen, einige davon aber mit zwei Aktiengattungen, etwa Alphabet mit A- und C-Aktien. Deshalb hat die Liste etwas mehr als 100 Positionen."
+    },
+    {
+     "f": "Wann wird der Nasdaq 100 neu zusammengesetzt?",
+     "a": "Die Auswahl der Firmen wird einmal im Jahr im Dezember überprüft. Firmen, die nicht mehr zu den größten gehören, fallen heraus, neue rücken nach. Zwischendurch werden die Gewichte angepasst, damit einzelne Werte die Obergrenzen nicht überschreiten."
+    },
+    {
+     "f": "Was ist der Unterschied zwischen Nasdaq 100 und S&P 500?",
+     "a": "Der Nasdaq 100 enthält nur Firmen, die an der Nasdaq notiert sind, ohne Finanzfirmen, und kann auch Firmen von außerhalb der USA enthalten. Der <a href=\"../sp-500-aktien/\">S&P 500</a> umfasst rund 500 US-Firmen aus allen Branchen und Börsen. Viele große Technologiekonzerne stecken in beiden."
+    }
    ]
   },
   {
@@ -88,7 +158,7 @@
    "bild": "vorsorge",
    "laender": true,
    "satz": "enthält große und mittelgroße Firmen aus Industrie- und Schwellenländern",
-   "intro": "<p>Der MSCI ACWI („All Country World Index“) erweitert den MSCI World um die Schwellenländer. Neben den USA, Europa und Japan sind damit auch Firmen aus China, Taiwan, Indien oder Brasilien enthalten. Er gilt als einer der breitesten Weltindizes.</p>",
+   "intro": "<p>Im MSCI ACWI („All Country World Index“) stecken große und mittelgroße Firmen aus 23 Industrie- und 24 Schwellenländern. Er erweitert den <a href=\"../msci-world-aktien/\">MSCI World</a> um die Schwellenländer: Neben den USA, Europa und Japan sind damit auch Firmen aus China, Taiwan, Indien oder Brasilien enthalten. Er gilt als einer der breitesten Weltindizes. Die Schwellenländer allein bildet der <a href=\"../msci-emerging-markets-aktien/\">MSCI Emerging Markets</a> ab.</p>",
    "regeln": [
     "Firmen aus 23 Industrie- und 24 Schwellenländern",
     "Gewichtet nach dem Börsenwert der frei handelbaren Aktien",
@@ -99,12 +169,21 @@
     "MSCI ACWI Aktien",
     "MSCI ACWI Zusammensetzung",
     "MSCI All Country World Liste",
-    "MSCI ACWI Länder"
+    "MSCI ACWI Länder",
+    "MSCI ACWI oder MSCI World"
    ],
    "weiter": [
     "msci-world-aktien",
     "msci-emerging-markets-aktien",
     "msci-world"
+   ],
+   "seitentitel": "MSCI ACWI Aktien: Liste, Top 10, Länder, Gewichtung",
+   "beschreibung": "MSCI ACWI Aktien: welche Firmen aus Industrie- und Schwellenländern drin sind, mit Top 10, Länderanteilen, Branchen und durchsuchbarer Liste.",
+   "faq": [
+    {
+     "f": "Was ist der Unterschied zwischen MSCI ACWI und MSCI World?",
+     "a": "Der <a href=\"../msci-world-aktien/\">MSCI World</a> enthält nur Industrieländer. Der MSCI ACWI nimmt zusätzlich die Schwellenländer auf, etwa China, Taiwan und Indien, die rund ein Zehntel des Gewichts ausmachen. Ein MSCI-ACWI-ETF entspricht damit grob einer Mischung aus MSCI World und MSCI Emerging Markets."
+    }
    ]
   },
   {
@@ -113,7 +192,7 @@
    "bild": "vorsorge",
    "laender": true,
    "satz": "bildet große und mittelgroße Firmen aus 24 Schwellenländern ab",
-   "intro": "<p>Der MSCI Emerging Markets enthält Firmen aus Schwellenländern, also aufstrebenden Volkswirtschaften wie Taiwan, Südkorea, China, Indien oder Brasilien. Viele Anleger ergänzen damit einen MSCI-World-ETF, weil dort diese Länder fehlen.</p>",
+   "intro": "<p>Im MSCI Emerging Markets stecken große und mittelgroße Firmen aus 24 Schwellenländern, also aufstrebenden Volkswirtschaften wie Taiwan, Südkorea, China, Indien oder Brasilien. Viele Anleger ergänzen damit einen <a href=\"../msci-world-aktien/\">MSCI-World-ETF</a>, weil dort diese Länder fehlen. Einzeln lassen sich die großen Länder über den <a href=\"../msci-china-aktien/\">MSCI China</a> und den <a href=\"../msci-india-aktien/\">MSCI India</a> ansehen.</p>",
    "regeln": [
     "Große und mittelgroße Firmen aus 24 Schwellenländern",
     "Gewichtet nach dem Börsenwert der frei handelbaren Aktien",
@@ -124,12 +203,21 @@
     "MSCI Emerging Markets Aktien",
     "MSCI EM Zusammensetzung",
     "Emerging Markets ETF Länder",
-    "MSCI Emerging Markets Liste"
+    "MSCI Emerging Markets Liste",
+    "Schwellenländer Aktien"
    ],
    "weiter": [
     "msci-acwi-aktien",
     "msci-china-aktien",
     "msci-india-aktien"
+   ],
+   "seitentitel": "MSCI Emerging Markets Aktien: Liste, Länder, Top 10",
+   "beschreibung": "MSCI Emerging Markets Aktien: welche Firmen aus 24 Schwellenländern drin sind, mit Top 10, Länderanteilen von Taiwan bis Indien und durchsuchbarer Liste.",
+   "faq": [
+    {
+     "f": "Welche Länder sind im MSCI Emerging Markets?",
+     "a": "24 Schwellenländer aus Asien, Lateinamerika, Osteuropa, dem Nahen Osten und Afrika. Das größte Gewicht haben asiatische Länder wie Taiwan, Südkorea, China und Indien. Die genaue Verteilung zeigt die Grafik „Aus welchen Ländern die Firmen kommen“ auf dieser Seite."
+    }
    ]
   },
   {
@@ -138,7 +226,7 @@
    "bild": "vorsorge",
    "laender": false,
    "satz": "enthält die 40 größten Firmen an der Frankfurter Börse",
-   "intro": "<p>Der DAX ist der bekannteste deutsche Aktienindex. Er wird von der Deutschen Börse berechnet und enthält seit September 2021 die 40 größten Firmen, die in Frankfurt gehandelt werden, vorher waren es 30. Der DAX ist ein Performance-Index: Dividenden werden rechnerisch wieder angelegt.</p>",
+   "intro": "<p>Im DAX sind genau 40 Unternehmen: die größten Firmen, deren Aktien im Prime Standard der Frankfurter Börse gehandelt werden. Bis September 2021 waren es 30. Der DAX wird von der Deutschen Börse berechnet und ist der bekannteste deutsche Aktienindex. Wie viel Gewicht ein Unternehmen hat, hängt vom <a href=\"../marktkapitalisierung/\">Börsenwert</a> seiner frei handelbaren Aktien ab. Der DAX ist ein Performance-Index: <a href=\"../dividende/\">Dividenden</a> werden rechnerisch wieder angelegt. Die <a href=\"#liste\">Liste aller DAX-Aktien</a> steht weiter unten.</p>",
    "regeln": [
     "Die 40 größten Firmen im Prime Standard der Frankfurter Börse",
     "Gewichtet nach dem Börsenwert der frei handelbaren Aktien",
@@ -149,12 +237,37 @@
     "DAX Aktien",
     "DAX Liste",
     "welche Aktien sind im DAX",
-    "DAX 40 Zusammensetzung"
+    "DAX 40 Zusammensetzung",
+    "DAX Unternehmen",
+    "Anzahl DAX Unternehmen",
+    "alle DAX Aktien",
+    "DAX Aktien Liste",
+    "DAX Zusammensetzung"
    ],
    "weiter": [
     "euro-stoxx-50-aktien",
-    "was-ist-eine-aktie",
+    "marktkapitalisierung",
     "etf"
+   ],
+   "seitentitel": "DAX-Unternehmen: Liste aller 40 Aktien, Gewichtung",
+   "beschreibung": "Im DAX sind genau 40 Unternehmen. Liste aller DAX-Aktien mit Gewichtung, Top 10 und Suchfeld, dazu die Regeln, nach denen der DAX zusammengesetzt ist.",
+   "faq": [
+    {
+     "f": "Wie viele Aktien sind im DAX?",
+     "a": "Im DAX sind genau 40 Unternehmen, seit der Erweiterung im September 2021; vorher waren es 30. Die Zahl ist fest: Fällt eine Firma heraus, rückt eine andere nach."
+    },
+    {
+     "f": "Wo finde ich eine Liste aller DAX-Unternehmen?",
+     "a": "Auf dieser Seite im Abschnitt „Liste“: Dort stehen alle DAX-Aktien mit ihrem Gewicht, sortiert nach dem Börsenwert der frei handelbaren Aktien. Über das Suchfeld findest du ein bestimmtes Unternehmen."
+    },
+    {
+     "f": "Wie ist der DAX zusammengesetzt?",
+     "a": "Der DAX enthält die 40 größten Unternehmen im Prime Standard der Frankfurter Börse. Maßgeblich für Aufnahme und Gewicht ist der Börsenwert der frei handelbaren Aktien: Je größer er ist, desto mehr Gewicht hat die Firma im Index. Die Deutsche Börse überprüft die Zusammensetzung regelmäßig."
+    },
+    {
+     "f": "Was passiert mit den Dividenden der DAX-Unternehmen?",
+     "a": "Der DAX ist ein Performance-Index: Die <a href=\"../dividende/\">Dividenden</a> der 40 Unternehmen werden im Indexstand rechnerisch wieder angelegt. Daneben berechnet die Deutsche Börse einen Kursindex, der Dividenden nicht enthält."
+    }
    ]
   },
   {
@@ -163,7 +276,7 @@
    "bild": "vorsorge",
    "laender": true,
    "satz": "enthält 50 große Firmen aus den Ländern der Eurozone",
-   "intro": "<p>Der Euro Stoxx 50 enthält 50 große Firmen aus den Ländern, die den Euro als Währung haben. Er wird von STOXX berechnet, einer Tochter der Deutschen Börse. Firmen aus Großbritannien oder der Schweiz sind nicht dabei, weil diese Länder nicht zur Eurozone gehören.</p>",
+   "intro": "<p>Im Euro Stoxx 50 stecken 50 große Firmen aus den Ländern, die den Euro als Währung haben. Er wird von STOXX berechnet, einer Tochter der Deutschen Börse. Firmen aus Großbritannien oder der Schweiz sind nicht dabei, weil diese Länder nicht zur Eurozone gehören. Viele große deutsche Werte stecken auch im <a href=\"../dax-aktien/\">DAX</a>.</p>",
    "regeln": [
     "50 große Firmen aus Ländern der Eurozone",
     "Gewichtet nach Börsenwert, mit einer Obergrenze je Firma",
@@ -180,6 +293,14 @@
     "dax-aktien",
     "msci-world-aktien",
     "etf"
+   ],
+   "seitentitel": "Euro Stoxx 50 Aktien: alle 50 Firmen, Liste, Länder",
+   "beschreibung": "Euro Stoxx 50 Aktien: welche 50 Firmen aus der Eurozone drin sind, mit Top 10, Länderanteilen, Gewichtung und durchsuchbarer Liste aller Werte.",
+   "faq": [
+    {
+     "f": "Was ist der Unterschied zwischen Euro Stoxx 50 und DAX?",
+     "a": "Der <a href=\"../dax-aktien/\">DAX</a> enthält 40 Unternehmen aus Deutschland, der Euro Stoxx 50 enthält 50 Firmen aus mehreren Ländern der Eurozone, vor allem aus Frankreich und Deutschland. Einige große deutsche Firmen stecken in beiden Indizes."
+    }
    ]
   },
   {
@@ -188,7 +309,7 @@
    "bild": "vorsorge",
    "laender": false,
    "satz": "bildet rund 2.000 kleinere börsennotierte Firmen aus den USA ab",
-   "intro": "<p>Der Russell 2000 ist der bekannteste Index für kleinere US-Firmen, sogenannte Small Caps. Er wird von FTSE Russell berechnet und enthält rund 2.000 Firmen, die nach den 1.000 größten US-Firmen folgen. Jede einzelne Firma hat nur ein kleines Gewicht.</p>",
+   "intro": "<p>Im Russell 2000 stecken rund 2.000 kleinere US-Firmen, sogenannte Small Caps. Es sind die Firmen, die nach den 1.000 größten US-Firmen folgen; der Index wird von FTSE Russell berechnet. Jede einzelne Firma hat nur ein kleines Gewicht. Die großen US-Konzerne stecken dagegen im <a href=\"../sp-500-aktien/\">S&amp;P 500</a>. Kleinere Firmen schwanken oft stärker, mehr dazu unter <a href=\"../risiken/\">Risiken von Aktien</a>.</p>",
    "regeln": [
     "Rund 2.000 kleinere US-Firmen",
     "Gewichtet nach Börsenwert",
@@ -205,6 +326,14 @@
     "sp-500-aktien",
     "risiken",
     "etf"
+   ],
+   "seitentitel": "Russell 2000 Aktien: Small Caps USA, Liste, Top 10",
+   "beschreibung": "Russell 2000 Aktien: welche rund 2.000 kleineren US-Firmen (Small Caps) drin sind, mit Top 10, Branchen, Gewichtung und durchsuchbarer Liste.",
+   "faq": [
+    {
+     "f": "Was sind Small Caps?",
+     "a": "Small Caps sind Firmen mit einem vergleichsweise kleinen <a href=\"../marktkapitalisierung/\">Börsenwert</a>. Im Russell 2000 sind das die US-Firmen, die nach den 1.000 größten folgen. Ihre Kurse schwanken oft stärker als die großer Konzerne."
+    }
    ]
   },
   {
@@ -213,7 +342,7 @@
    "bild": "vorsorge",
    "laender": false,
    "satz": "bildet große und mittelgroße Firmen aus Indien ab",
-   "intro": "<p>Der MSCI India enthält große und mittelgroße Firmen aus Indien, dem bevölkerungsreichsten Land der Welt. Banken, IT-Dienstleister und Konzerne wie Reliance Industries haben hier ein großes Gewicht.</p>",
+   "intro": "<p>Im MSCI India stecken große und mittelgroße Firmen aus Indien, dem bevölkerungsreichsten Land der Welt. Banken, IT-Dienstleister und Konzerne wie Reliance Industries haben hier ein großes Gewicht. Als Teil der Schwellenländer gehört Indien auch zum <a href=\"../msci-emerging-markets-aktien/\">MSCI Emerging Markets</a>.</p>",
    "regeln": [
     "Große und mittelgroße Firmen aus Indien",
     "Gewichtet nach dem Börsenwert der frei handelbaren Aktien",
@@ -230,6 +359,14 @@
     "msci-emerging-markets-aktien",
     "msci-china-aktien",
     "risiken"
+   ],
+   "seitentitel": "MSCI India Aktien: Liste, Top 10, Gewichtung",
+   "beschreibung": "MSCI India Aktien: welche großen und mittelgroßen indischen Firmen drin sind, mit Top 10, Gewichtung und durchsuchbarer Liste, dazu die Regeln.",
+   "faq": [
+    {
+     "f": "Warum ist Indien nicht im MSCI World?",
+     "a": "Der MSCI World enthält nur Industrieländer. Indien zählt bei MSCI als Schwellenland und steckt deshalb im <a href=\"../msci-emerging-markets-aktien/\">MSCI Emerging Markets</a> und im <a href=\"../msci-acwi-aktien/\">MSCI ACWI</a>."
+    }
    ]
   },
   {
@@ -238,7 +375,7 @@
    "bild": "vorsorge",
    "laender": true,
    "satz": "bildet große und mittelgroße chinesische Firmen ab, die in China, Hongkong oder den USA gehandelt werden",
-   "intro": "<p>Der MSCI China enthält große und mittelgroße chinesische Firmen. Viele davon sind in Hongkong gehandelt, manche auch in den USA oder auf dem chinesischen Festland. Etliche bekannte Konzerne wie Tencent oder Alibaba sind rechtlich auf den Kaimaninseln registriert, deshalb erscheint dieses Land in der Länderaufteilung.</p>",
+   "intro": "<p>Im MSCI China stecken große und mittelgroße chinesische Firmen, die in Hongkong, in den USA oder auf dem chinesischen Festland gehandelt werden. Die Liste auf dieser Seite zeigt die größten chinesischen Aktien nach ihrem Gewicht im Index. Etliche bekannte Konzerne wie Tencent oder Alibaba sind rechtlich auf den Kaimaninseln registriert, deshalb erscheint dieses Land in der Länderaufteilung. China gehört außerdem zum <a href=\"../msci-emerging-markets-aktien/\">MSCI Emerging Markets</a>.</p>",
    "regeln": [
     "Große und mittelgroße chinesische Firmen",
     "Aktien aus Hongkong, den USA und vom Festland",
@@ -249,12 +386,31 @@
     "MSCI China Aktien",
     "MSCI China Zusammensetzung",
     "China ETF Aktien",
-    "MSCI China Liste"
+    "MSCI China Liste",
+    "chinesische Aktien",
+    "größte chinesische Aktien",
+    "China Aktien"
    ],
    "weiter": [
     "msci-emerging-markets-aktien",
-    "msci-india-aktien",
+    "aktienanalyse",
     "risiken"
+   ],
+   "seitentitel": "Chinesische Aktien: die größten Firmen im MSCI China",
+   "beschreibung": "Chinesische Aktien im Überblick: die größten Firmen im MSCI China mit Gewichtung, Top 10 und Liste, dazu A- und H-Aktien und die Kaimaninseln erklärt.",
+   "faq": [
+    {
+     "f": "Was sind die besten chinesischen Aktien?",
+     "a": "Eine allgemeingültige Rangliste der „besten“ Aktien gibt es nicht, denn das hängt von Ziel, Zeitraum und Risiko ab. Messen lässt sich die Größe: Die Top 10 auf dieser Seite zeigt die chinesischen Firmen mit dem größten Gewicht im MSCI China. Wie man eine einzelne Firma prüft, steht in der <a href=\"../aktienanalyse/\">Aktienanalyse in 5 Schritten</a>."
+    },
+    {
+     "f": "Was ist der Unterschied zwischen A-Aktien und H-Aktien?",
+     "a": "A-Aktien werden an den Festlandbörsen in Shanghai und Shenzhen in Yuan gehandelt. H-Aktien sind Aktien chinesischer Firmen, die an der Börse in Hongkong in Hongkong-Dollar gehandelt werden. Der MSCI China enthält beide Arten und dazu Aktien, die in den USA notiert sind."
+    },
+    {
+     "f": "Welche Risiken haben chinesische Aktien?",
+     "a": "Ein Einzelland-Index schwankt stärker als ein Weltindex, weil alles an der Wirtschaft und Politik eines Landes hängt. Bei China kommen staatliche Eingriffe in einzelne Branchen hinzu und Firmenkonstrukte über die Kaimaninseln. Mehr dazu unter <a href=\"../risiken/\">Risiken von Aktien</a>."
+    }
    ]
   }
  ]

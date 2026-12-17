@@ -1,0 +1,72 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "OTTR",
+  "stand": "2026-12-13",
+  "datenstand": "2026-09-30",
+  "hook": "Ein Stromversorger, der 2025 mehr Gewinn mit *Plastikrohren* machte als mit Strom.",
+  "satz": "Versorgt ländliche Gebiete in Minnesota und den Dakotas mit Strom und besitzt daneben Metallbetriebe und zwei Werke für PVC-Wasserrohre.",
+  "karte": "Stromversorger mit Rohrwerken",
+  "bausteine": [
+    { "icon": "bolt", "name": "Strom" },
+    { "icon": "factory", "name": "Metallteile" },
+    { "icon": "drop", "name": "PVC-Rohre" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Strom", "icon": "bolt", "umsatz": 566.8, "gewinn": 97.6, "text": "Otter Tail Power, regulierter Versorger. 566,8 Mio. $ Umsatz, 97,6 Mio. $ Reingewinn." },
+      { "name": "Fertigung", "icon": "factory", "umsatz": 314.5, "gewinn": 11.5, "text": "Metall- und Kunststoffteile für Industriekunden. 314,5 Mio. $ Umsatz, 11,5 Mio. $ Reingewinn." },
+      { "name": "Kunststoffrohre", "icon": "drop", "umsatz": 422.8, "gewinn": 170.4, "text": "PVC-Rohre für Wasser und Abwasser aus Werken in North Dakota und Arizona. 422,8 Mio. $ Umsatz, 170,4 Mio. $ Reingewinn." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Die Rohrsparte bringt rund ein Drittel des Umsatzes. Wie viel vom Gewinn der drei Sparten?",
+    "antwort": 61,
+    "einheit": "%",
+    "text": "170,4 von 279,5 Mio. $ Sparten-Reingewinn kamen 2025 aus den PVC-Rohren, nur 97,6 Mio. $ aus Strom."
+  },
+  "staerken": [
+    { "icon": "shield", "titel": "Reguliertes Stromgeschäft", "kurz": "Rund 134.000 Kunden auf dem Land.", "text": "Otter Tail Power versorgt rund 134.000 Kunden auf rund 70.000 Quadratmeilen in Minnesota und den Dakotas. Seit April 2026 ist Tim Rogelstad Konzernpräsident, Tyler Nelson Finanzchef." },
+    { "icon": "loop", "titel": "Zwei Standbeine", "kurz": "Fabriken finanzieren das Stromnetz mit.", "text": "Das Geld aus Fertigung und Rohren steckt Otter Tail in den Ausbau des Stromgeschäfts. In den ersten neun Monaten 2026 investierte der Konzern 451,6 Mio. $, vor allem in Solarparks und Netze." },
+    { "icon": "drop", "titel": "Rohre für die Wasserversorgung", "kurz": "Gebraucht für Trink- und Abwasser.", "text": "Die PVC-Rohre gehen vor allem in die kommunale Wasserversorgung im Westen der USA und in Kanada, ein Bedarf, der nicht verschwindet." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Fallende Rohrpreise", "kurz": "Rohrgewinn im 3. Quartal 2026 minus 33 %.", "text": "Im dritten Quartal 2026 fielen die Preise der Rohrsparte um 9 % und die Mengen um 5 %, während PVC-Harz 10 % teurer wurde. Der Spartengewinn sank auf 29,0 Mio. $." },
+    { "icon": "scale", "titel": "Kartellklagen um PVC-Rohre", "kurz": "Vergleiche über 103,5 Mio. $.", "text": "2026 schloss Otter Tail ohne Schuldeingeständnis drei Vergleiche mit Sammelklägern, die Gerichte müssen noch zustimmen. Der Rohrgewinn der ersten neun Monate fiel auf 31,8 Mio. $." },
+    { "icon": "bank", "titel": "Abhängig von Behörden", "kurz": "Tarife brauchen Genehmigung.", "text": "Was der Stromversorger verlangen darf, entscheiden die Aufsichtsbehörden der Bundesstaaten. Auch Klimaschutzregeln können das Stromgeschäft verteuern." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte brachte Otter Tail 2025 den meisten Umsatz?",
+    "optionen": ["Strom", "Fertigung", "Kunststoffrohre"],
+    "richtig": 0,
+    "text": "Strom brachte 566,8 Mio. $ Umsatz, den meisten Gewinn aber lieferten die Rohre."
+  },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Haushalte und Firmen im Stromnetz, Händler für Rohre, Industriekunden für Teile." },
+      { "icon": "bolt", "titel": "Wofür", "text": "Strom für rund 134.000 Kunden, PVC-Wasserrohre sowie Metall- und Kunststoffteile." },
+      { "icon": "scale", "titel": "Wie das Geld fließt", "text": "Strom nach Tarifen, die Behörden festlegen; Rohre und Teile über Händler und Direktkunden." }
+    ],
+    "beleg": [0, 2]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["lizenz"],
+    "satz": "Otter Tail Power ist laut 10-K ein regulierter Monopolversorger; bei Rohren konkurrieren wenige Hersteller über Preis. Betriebsmarge 2025 26,5 %.",
+    "begruendung": "Der Rohrgewinn trägt die Marge: Der Bericht nennt Preis, Service und Verfügbarkeit als Wettbewerbsfaktoren, zwei Händler stehen für 47 % der Sparte. Die Firma erwartet bis 2027 eine Normalisierung.",
+    "beleg": [0, 1]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-02", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 320,5 Mio. $ nach 325,6 Mio. $, Nettogewinn 59,5 Mio. $ nach 78,3 Mio. $.", "beleg": [1] },
+    { "datum": "2026-06-17", "art": "sonstiges", "text": "Vergleich über 30 Mio. $ mit der Endkunden-Klasse im PVC-Rohr-Verfahren, ohne Schuldeingeständnis; das Gericht muss zustimmen.", "beleg": [4] }
+  ],
+  "belege": [
+    { "titel": "Otter Tail: Jahresbericht 2025 (Form 10-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1466593/000146659326000008/ottr-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Otter Tail: Ergebnisse drittes Quartal 2026 (Form 8-K, Exhibit 99.1, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1466593/000146659326000078/a2026q3earningsreleaseex991.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Otter Tail: Quartalsbericht zum 30.09.2026 (Form 10-Q, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1466593/000146659326000081/ottr-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Otter Tail: Vergleiche in der PVC-Kartellklage (Form 8-K, 28.05.2026, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1466593/000146659326000057/ottr-20260528.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Otter Tail: Vergleich mit Endkunden-Klasse (Form 8-K, 17.06.2026, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1466593/000146659326000063/ottr-20260617.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Otter Tail: Neuer Präsident und Finanzchef (Form 8-K, 13.04.2026, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1466593/000146659326000037/ottr-20260413.htm", "abgerufen": "2026-12-09" }
+  ]
+}

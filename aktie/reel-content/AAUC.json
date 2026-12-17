@@ -1,0 +1,79 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "AAUC",
+  "stand": "2026-12-13",
+  "hook": "Ein Goldförderer, dessen größte Mine in *Mali* liegt.",
+  "satz": "Allied Gold fördert Gold in drei Tagebauminen in Mali und der Elfenbeinküste; in Äthiopien floss im November 2026 das erste Gold der neuen Mine Kurmuk.",
+  "karte": "Goldminen in Westafrika",
+  "bausteine": [
+    { "icon": "gem", "name": "Gold" },
+    { "icon": "pin", "name": "Minen" },
+    { "icon": "factory", "name": "Ausbau" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Sadiola (Mali)", "icon": "gem", "umsatz": 734.2, "gewinn": 245.1, "text": "Größte Mine, 80 % Anteil. 193.880 Unzen. 734,2 Mio. $ Umsatz, 245,1 Mio. $ Bruttogewinn." },
+      { "name": "Bonikro (Elfenbeink.)", "icon": "pin", "umsatz": 319.4, "gewinn": 145.4, "text": "Tagebau in der Elfenbeinküste. 100.678 Unzen. 319,4 Mio. $ Umsatz, 145,4 Mio. $ Bruttogewinn." },
+      { "name": "Agbaou (Elfenbeink.)", "icon": "pin", "umsatz": 278.2, "gewinn": 116.0, "text": "Nachbarmine von Bonikro. 84.523 Unzen. 278,2 Mio. $ Umsatz, 116,0 Mio. $ Bruttogewinn." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent mehr Umsatz machte Allied Gold 2025 als 2024?",
+    "antwort": 82,
+    "einheit": "%",
+    "text": "Der Umsatz stieg von 730,4 auf 1.331,8 Mio. $, vor allem durch mehr verkauftes Gold zu höheren Preisen."
+  },
+  "staerken": [
+    { "icon": "up", "titel": "Mehr Umsatz", "kurz": "1.118,5 Mio. $ in neun Monaten.", "text": "In den ersten neun Monaten 2026 stieg der Umsatz auf 1.118,5 Mio. $ (Vorjahr 904,0 Mio. $). 2025 verkaufte Allied 418.168 Unzen zu im Schnitt 3.242 $." },
+    { "icon": "factory", "titel": "Neue Mine Kurmuk", "kurz": "Erstes Gold im November 2026.", "text": "In Kurmuk (Äthiopien) wurde am 9. November 2026 erstmals Gold gegossen. Für 2027 nennt Allied 240.000 bis 270.000 Unzen aus der Mine." },
+    { "icon": "gear", "titel": "Ausbau in Sadiola", "kurz": "Neue Mahlanlage fertig.", "text": "In Sadiola wurde Ende 2025 die erste Ausbaustufe der Mahlanlage fertig. Sie soll auch härteres Gestein verarbeiten." }
+  ],
+  "risiken": [
+    { "icon": "globe", "titel": "Länderrisiko", "kurz": "Minen in Mali, Westafrika, Äthiopien.", "text": "Die Minen liegen in Mali, der Elfenbeinküste und Äthiopien. Politische Umbrüche oder neue Abgaben können den Betrieb treffen; Mali hält 20 % an Sadiola." },
+    { "icon": "coin", "titel": "Goldpreis und Kosten", "kurz": "Umsatz hängt am Gold.", "text": "Der Umsatz folgt fast vollständig dem Goldpreis. Die Kosten je Unze (AISC) lagen in den ersten neun Monaten 2026 bei 2.277 $, in Sadiola im dritten Quartal bei 2.876 $." },
+    { "icon": "scale", "titel": "Hohe Steuerzahlungen", "kurz": "Kaum operativer Mittelzufluss.", "text": "In den ersten neun Monaten 2026 flossen nur 2,2 Mio. $ aus dem Geschäft zu (Vorjahr 325,9 Mio. $), vor allem wegen 180,3 Mio. $ gezahlter Ertragsteuern." }
+  ],
+  "quiz": {
+    "frage": "Wie viel Gold förderte Allied Gold 2025?",
+    "optionen": ["rund 38.000 Unzen", "rund 379.000 Unzen", "rund 3,8 Mio. Unzen"],
+    "richtig": 1,
+    "text": "Es waren 379.081 Unzen, davon mehr als die Hälfte aus Sadiola in Mali."
+  },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "dollar", "titel": "Wer zahlt", "text": "Gold-Handelspartner zahlen den Marktpreis: 2025 im Schnitt 3.242 $ je Unze (Markt: 3.432 $)."},
+      {"icon": "gem", "titel": "Wofür", "text": "Gold aus Tagebauminen in Mali und der Elfenbeinküste; 2025 förderte Allied 379.081 Unzen."},
+      {"icon": "loop", "titel": "Wie das Geld fließt", "text": "Je Lieferung zum Tagespreis, ein Teil über Verträge mit festen Lieferungen. 2025: 1.331,8 Mio. $."}
+    ],
+    "beleg": [1, 0]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Gold ist überall gleich: Allied nimmt den Marktpreis, 2025 im Schnitt 3.242 $ je Unze bei 2.013 $ Herstellkosten je Unze. Die Marge folgt dem Goldpreis.",
+    "worauf": [
+      {"icon": "coin", "titel": "Goldpreis", "text": "Der Erlös je Unze folgt dem Markt; 100 $ mehr Goldpreis heben die Kosten je Unze um etwa 15 $."},
+      {"icon": "factory", "titel": "Kosten je Unze", "text": "Gesamtkosten (AISC) in neun Monaten 2026: 2.277 $ je Unze, Vorjahr 2.037 $."},
+      {"icon": "pin", "titel": "Neue Mine Kurmuk", "text": "Erstes Gold am 9.11.2026; 2027 sollen 615.000 bis 670.000 Unzen im Konzern kommen."}
+    ],
+    "begruendung": "Bruttomarge 2024: 30,2 %, 2025: 38,0 %; der Anstieg kam vom höheren Goldpreis, nicht von einem Vorsprung gegenüber anderen Minen.",
+    "beleg": [1, 3, 4]
+  },
+  "zuletzt": [
+    {"datum": "2026-11-09", "art": "sonstiges", "text": "In der Mine Kurmuk in Äthiopien wird erstmals Gold gegossen; 2027 sollen dort 240.000 bis 270.000 Unzen kommen.", "beleg": [4]},
+    {"datum": "2026-11-04", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 358,1 Mio. $, Barmittel 379,1 Mio. $ Ende September.", "beleg": [3]},
+    {"datum": "2026-08-10", "art": "sonstiges", "text": "Die geplante Übernahme durch Zijin Gold entfällt; Zijin zeichnet stattdessen 12,8 Mio. Aktien für etwa 295 Mio. $ (9,2 %).", "beleg": [6, 5]}
+  ],
+  "belege": [
+    { "titel": "Allied Gold: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, 31.03.2026)", "url": "https://s203.q4cdn.com/846800919/files/doc_news/Allied-Gold-Reports-Record-Q4-Production-Advances-Growth-Strategy-and-Completes-Key-Step-Toward-Transaction-with-Zijin-Gold-2026.pdf", "abgerufen": "2026-12-06" },
+    { "titel": "Allied Gold: Lagebericht 2025 (Form 40-F, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1993344/000162828026022512/alliedgoldmda2025ye.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Mining Weekly: Allied Gold und Zijin schließen Beteiligung ab (11.08.2026)", "url": "https://www.miningweekly.com/article/allied-gold-zijin-finalise-strategic-investment-2026-08-11", "abgerufen": "2026-12-06" },
+    { "titel": "Allied Gold: Lagebericht drittes Quartal 2026 (Form 6-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1993344/000162828026070295/alliedgoldmda2026q3.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Allied Gold: erstes Gold in Kurmuk (Pressemitteilung, 09.11.2026, Form 6-K)", "url": "https://www.sec.gov/Archives/edgar/data/1993344/000117184326007279/exh_991.htm", "abgerufen": "2026-12-09" },
+    {"titel": "Allied Gold: Zijin Gold beteiligt sich per Kapitalerhöhung, Übernahmevereinbarung beendet (Form 6-K, 29.07.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1993344/000117184326004980/exh_991.htm", "abgerufen": "2026-12-13"},
+    {"titel": "Allied Gold: Kapitalerhöhung mit Zijin Gold abgeschlossen (Form 6-K, 10.08.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1993344/000117184326005388/exh_991.htm", "abgerufen": "2026-12-13"}
+  ],
+  "datenstand": "2026-09-30"
+}

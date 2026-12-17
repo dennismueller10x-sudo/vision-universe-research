@@ -1,18 +1,18 @@
 {
   "schema": "vu-realtime-eur-proof-1.0.0",
-  "generatedAtUtc": "2026-12-04T18:01:33.049Z",
-  "finishedAtUtc": "2026-12-04T18:02:03.294Z",
+  "generatedAtUtc": "2026-12-16T18:01:49.265Z",
+  "finishedAtUtc": "2026-12-16T18:02:19.696Z",
   "verdict": "PASS",
   "verdictMeaning": "Realtime-EUR am offenen Markt nachgewiesen: Tick bewegt sich, EUR folgt, Schalter wirkt, ein FX-Stand fuer alle Ticks.",
   "session": {
     "open": true,
     "localTime": "13:01",
-    "weekday": "Fri",
+    "weekday": "Wed",
     "source": "America/New_York"
   },
   "fxStore": {
     "dailyPairs": 0,
-    "intradayStates": 2
+    "intradayStates": 3
   },
   "gapSeconds": 30,
   "tickers": [
@@ -25,7 +25,7 @@
       "id": "RT-0",
       "title": "US-Sitzung offen",
       "state": "PASS",
-      "detail": "Ortszeit New York 13:01 (Fri).",
+      "detail": "Ortszeit New York 13:01 (Wed).",
       "rows": null
     },
     {
@@ -92,49 +92,49 @@
       "rows": [
         {
           "ticker": "AAPL",
-          "usdErst": 346.79,
-          "usdZweit": 346.795,
+          "usdErst": 326.62,
+          "usdZweit": 326.55,
           "usdBewegt": true,
-          "eurErst": 320.2981,
-          "eurZweit": 320.3028,
+          "eurErst": 306.2254,
+          "eurZweit": 306.1598,
           "eurBewegt": true,
-          "usdAnzeige": 346.795,
-          "eurAnzeige": 320.3028,
+          "usdAnzeige": 326.55,
+          "eurAnzeige": 306.1598,
           "fxFrequenz": "INTRADAY",
           "fxFrische": "CURRENT",
-          "fxAsOf": "2026-12-04T18:01:32.405000+00:00",
+          "fxAsOf": "2026-12-16T18:01:47.314000+00:00",
           "realtimeAnspruch": true,
           "ausfall": "OK"
         },
         {
           "ticker": "NVDA",
-          "usdErst": 138.22,
-          "usdZweit": 138.23,
+          "usdErst": 119.99,
+          "usdZweit": 119.93,
           "usdBewegt": true,
-          "eurErst": 127.6611,
-          "eurZweit": 127.6704,
+          "eurErst": 112.4977,
+          "eurZweit": 112.4414,
           "eurBewegt": true,
-          "usdAnzeige": 138.23,
-          "eurAnzeige": 127.6704,
+          "usdAnzeige": 119.93,
+          "eurAnzeige": 112.4414,
           "fxFrequenz": "INTRADAY",
           "fxFrische": "CURRENT",
-          "fxAsOf": "2026-12-04T18:01:32.405000+00:00",
+          "fxAsOf": "2026-12-16T18:01:47.314000+00:00",
           "realtimeAnspruch": true,
           "ausfall": "OK"
         },
         {
           "ticker": "MSFT",
-          "usdErst": 450.2,
-          "usdZweit": 450.14,
+          "usdErst": 424.33,
+          "usdZweit": 424.21,
           "usdBewegt": true,
-          "eurErst": 415.8085,
-          "eurZweit": 415.7531,
+          "eurErst": 397.8342,
+          "eurZweit": 397.7217,
           "eurBewegt": true,
-          "usdAnzeige": 450.14,
-          "eurAnzeige": 415.7531,
+          "usdAnzeige": 424.21,
+          "eurAnzeige": 397.7217,
           "fxFrequenz": "INTRADAY",
           "fxFrische": "CURRENT",
-          "fxAsOf": "2026-12-04T18:01:32.405000+00:00",
+          "fxAsOf": "2026-12-16T18:01:47.314000+00:00",
           "realtimeAnspruch": true,
           "ausfall": "OK"
         }

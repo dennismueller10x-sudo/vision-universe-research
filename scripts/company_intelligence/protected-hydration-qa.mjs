@@ -13,8 +13,8 @@ const directory=await mkdtemp(join(tmpdir(),'ci-protected-hydration-'));
 const companyId='fixture-issuer',generatedAt='2026-10-08T14:36:50Z',password='local-synthetic-hydration-test';
 let browser,server;
 try{
- await writeFile(join(directory,'index.html'),'<!doctype html><html><body><main id="v2-main" aria-busy="false"></main><script src="/app.js"></script></body></html>');
- await writeFile(join(directory,'app.js'),`const root=document.querySelector('#v2-main');
+ await writeFile(join(directory,'index.html'),'<!doctype html><html><body><main id="ak-main" aria-busy="false"></main><script src="/app.js"></script></body></html>');
+ await writeFile(join(directory,'app.js'),`const root=document.querySelector('#ak-main');
  const render=()=>{root.setAttribute('aria-busy','false');root.innerHTML='<section class="ci-company-intelligence" aria-busy="false" data-state="AVAILABLE" data-company-id="${companyId}" data-generated-at="${generatedAt}"><h2>Auf einen Blick</h2></section>';};
  render();fetch('/fx-ready.json').then(()=>{window.fixtureFxEmitted=true;document.dispatchEvent(new CustomEvent('vu-fx-ready'));root.setAttribute('aria-busy','true');root.innerHTML='<section class="ci-company-intelligence" aria-busy="true">Laden</section>';return fetch('/consumer.json');}).then(render);`);
  await protectRelease({output:directory,password});

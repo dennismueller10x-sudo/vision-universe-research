@@ -1,0 +1,114 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "FCX",
+  "stand": "2026-12-13",
+  "datenstand": "2026-09-30",
+  "hook": "Ein Kupferkonzern, der fast sein ganzes *Gold* aus einem Revier holt.",
+  "satz": "Ein Bergbaukonzern, der in den USA, Südamerika und Indonesien Kupfer fördert und dabei Gold und Molybdän mitgewinnt.",
+  "karte": "Kupferförderer mit Goldmine",
+  "bausteine": [
+    { "icon": "bolt", "name": "Kupfer" },
+    { "icon": "gem", "name": "Gold" },
+    { "icon": "factory", "name": "Verarbeitung" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Kupfer", "icon": "bolt", "anteil": 75, "text": "Kathoden, Konzentrat und Draht. Kupfer steckt in Stromkabeln, Motoren und Elektronik." },
+      { "name": "Gold", "icon": "gem", "anteil": 15, "text": "Fällt fast vollständig im Grasberg-Revier in Indonesien zusammen mit dem Kupfer an." },
+      { "name": "Molybdän", "icon": "gear", "anteil": 8, "text": "Ein Metall, das Stahl härter und hitzefester macht. Kommt vor allem aus den USA." },
+      { "name": "Silber und Sonstiges", "icon": "dots", "anteil": 2, "text": "Silber und weitere Nebenprodukte aus den Minen." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel der Goldförderung von Freeport kam 2025 aus Indonesien?",
+    "antwort": 98,
+    "einheit": "%",
+    "text": "98 % der Goldförderung und 30 % der Kupferförderung kamen 2025 aus Indonesien."
+  },
+  "staerken": [
+    { "icon": "pin", "titel": "Minen auf drei Kontinenten", "kurz": "USA, Südamerika, Indonesien.", "text": "2025 kamen 39 % der Kupferförderung aus den USA, 31 % aus Südamerika und 30 % aus Indonesien. Das verteilt das Risiko einzelner Standorte." },
+    { "icon": "factory", "titel": "Führender US-Kupferlieferant", "kurz": "Mine, Hütte und Drahtwerk.", "text": "Freeport stellt nach eigenen Angaben rund 70 % des raffinierten US-Kupfers her. Im November 2026 gab das Board 4,5 Mrd. $ für den Ausbau der Mine Bagdad in Arizona frei." },
+    { "icon": "gem", "titel": "Gold als Nebenprodukt", "kurz": "15 % der Erlöse im Jahr 2025.", "text": "Im Grasberg-Revier fällt beim Kupferabbau Gold an. Es brachte 2025 rund 15 % der Erlöse und senkt rechnerisch die Kosten je Pfund Kupfer." }
+  ],
+  "risiken": [
+    { "icon": "shield", "titel": "Unglück im Grasberg-Revier", "kurz": "Schlammeinbruch im September 2025.", "text": "Beim Schlammeinbruch am 8. September 2025 starben sieben Beschäftigte. Im Quartal bis 30.09.2026 lief die Aufbereitung mit 67 % der Kapazität; 80 % erwartet Freeport Mitte 2027." },
+    { "icon": "chart", "titel": "Abhängig vom Kupferpreis", "kurz": "Der Erlös schwankt mit der Börse.", "text": "Drei Viertel der Erlöse kommen aus Kupfer. Fällt der Weltmarktpreis, sinkt der Gewinn schnell, weil die Kosten der Minen kaum mitfallen." },
+    { "icon": "scale", "titel": "Auflagen der Staaten", "kurz": "Lizenzen, Abgaben, Exportregeln.", "text": "Laut einer Absichtserklärung vom Februar 2026 sollen die Rechte in Indonesien über 2041 hinaus laufen; dann gehen weitere 12 % der Grasberg-Firma ohne Entgelt an den Staat." }
+  ],
+  "quiz": {
+    "frage": "Welches Metall bringt Freeport am meisten Geld?",
+    "optionen": ["Gold", "Kupfer", "Molybdän"],
+    "richtig": 1,
+    "text": "Kupfer brachte 2025 rund 75 % der Erlöse, Gold rund 15 %."
+  },
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "users",
+        "titel": "Wer zahlt",
+        "text": "Abnehmer von Kupfer, Gold und Molybdän weltweit; den Preis bilden die Metallbörsen."
+      },
+      {
+        "icon": "bolt",
+        "titel": "Wofür",
+        "text": "Kupfer aus Minen in den USA, Südamerika und Indonesien; Gold und Molybdän fallen mit an."
+      },
+      {
+        "icon": "chart",
+        "titel": "Wie das Geld fließt",
+        "text": "Je Lieferung zum Börsenpreis: 6,54 $ je Pfund Kupfer im 3. Quartal 2026, Stückkosten 2,07 $."
+      }
+    ],
+    "beleg": [
+      1,
+      2
+    ]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Kupfer ist ein Börsengut: Freeport erhält den Preis der Metallbörsen (3. Quartal 2026: 6,54 $ je Pfund, bei Stückkosten von 2,07 $).",
+    "begruendung": "Laut Jahresbericht bestimmen die großen Metallbörsen den Kupferpreis. Das Ergebnis folgt Preis und Kosten: Stückkosten 2,07 $ je Pfund im 3. Quartal 2026 nach 1,40 $ im Vorjahr.",
+    "worauf": [
+      {
+        "icon": "chart",
+        "titel": "Kupferpreis",
+        "text": "Erzielter Preis 6,54 $ je Pfund im 3. Quartal 2026, 6,25 $ in neun Monaten; die Börsen legen ihn fest."
+      },
+      {
+        "icon": "coin",
+        "titel": "Stückkosten",
+        "text": "Netto-Barkosten 2,07 $ je Pfund im 3. Quartal 2026; geplant sind 1,90 $ im Schnitt für das Jahr."
+      },
+      {
+        "icon": "gear",
+        "titel": "Menge und Investitionen",
+        "text": "Für 2026 sind rund 3,0 Mrd. Pfund Kupferabsatz und 4,4 Mrd. $ Investitionen geplant."
+      }
+    ],
+    "beleg": [
+      1,
+      2
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-10-27",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Umsatz 7,55 Mrd. $, operativer Gewinn 2,35 Mrd. $; 832 Mio. Pfund Kupfer gefördert.",
+      "beleg": [
+        2
+      ]
+    }
+  ],
+  "belege": [
+    { "titel": "Freeport-McMoRan: Jahresbericht Form 10-K für 2025 (Produkterlöse, Förderung nach Regionen, Risiken)", "url": "https://s22.q4cdn.com/529358580/files/doc_financials/10-K/10_k2025.pdf", "abgerufen": "2026-12-06" },
+    { "titel": "Freeport-McMoRan: Jahresbericht 2025 (Form 10-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/831259/000083125926000012/fcx-20251231.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Freeport: Ergebnisse drittes Quartal 2026 (Form 8-K Exhibit 99.1, 27.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/831259/000083125926000045/a3q2026exhibit991.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Freeport: Absichtserklärung mit Indonesien zur Verlängerung der Rechte in Grasberg (Form 8-K, 18.02.2026)", "url": "https://www.sec.gov/Archives/edgar/data/831259/000083125926000014/fcxnewrelease21826.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Freeport: Ausbau der Mine Bagdad für 4,5 Mrd. $ (Form 8-K, 04.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/831259/000083125926000048/fcx-20261104.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Freeport: Quartalsbericht bis 30.09.2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/831259/000083125926000051/fcx-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Freeport: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Mitteilung)", "url": "https://www.businesswire.com/news/home/20260121517105/en/Freeport-Fourth-Quarter-and-Year-Ended-2025-Financial-and-Operating-Results-Release-Available-on-Its-Website", "abgerufen": "2026-12-06" }
+  ]
+}

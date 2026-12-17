@@ -208,3 +208,20 @@ test("MQ-18 Lease im dry-run: nur lesen, nie schreiben", async () => {
   const r = await nimmLease({ api: w.api, lauf: "A", dauerMs: 300_000, jetzt: () => JETZT, warte: async () => {}, dryRun: true });
   assert.equal(r.ok, true); assert.equal(w.s.issue, null);
 });
+
+test("MQ-19 Nachziehen nur für den vordersten PR (Not-Aus #2716): hinterer PR wartet, vorderer wird nachgezogen; fällt der vordere raus, rückt der nächste nach", async () => {
+  const text = "Branch von main aktualisieren und Gate neu abwarten: main hat ...";
+  // Vorderer PR 1 (Label vor 30 min) wartet auf sein Gate, hinterer PR 2 bräuchte Nachziehen: kein update-branch für 2.
+  const a = await lauf({ prs: { 1: pr(1), 2: pr(2) }, gates: { sha2: gruen("sha2") }, label: { 1: 30, 2: 5 }, commits: [] }, { pf: pf(1, text) });
+  assert.ok(!a.w.schreibend().some((x) => x.pfad.endsWith("/update-branch")), "hinterer PR wird nicht nachgezogen");
+  assert.ok(a.log.some((l) => /#2 warten: .*vorderste PR #1/.test(l)), a.log.join("\n"));
+  // Beide grün und beide brauchen Nachziehen: genau ein update-branch, und zwar für PR 1.
+  const b = await lauf({ prs: { 1: pr(1), 2: pr(2) }, gates: { sha1: gruen("sha1"), sha2: gruen("sha2") }, label: { 1: 30, 2: 5 }, commits: [] }, { pf: pf(1, text) });
+  assert.deepEqual(b.w.schreibend().filter((x) => x.pfad.endsWith("/update-branch")).map((x) => x.pfad.match(/pulls\/(\d+)/)[1]), ["1"]);
+  // Vorderer PR rot (fällt raus): der nächste ist der vorderste und wird nachgezogen.
+  const c = await lauf({ prs: { 1: pr(1), 2: pr(2) }, gates: { sha1: { head_sha: "sha1", status: "completed", conclusion: "failure" }, sha2: gruen("sha2") }, label: { 1: 30, 2: 5 }, commits: [] }, { pf: pf(1, text) });
+  assert.deepEqual(c.w.schreibend().filter((x) => x.pfad.endsWith("/update-branch")).map((x) => x.pfad.match(/pulls\/(\d+)/)[1]), ["2"]);
+  // Hinterer PR ohne Nachziehbedarf darf weiter mergen, während der vordere wartet.
+  const d = await lauf({ prs: { 1: pr(1), 2: pr(2) }, gates: { sha2: gruen("sha2") }, label: { 1: 30, 2: 5 }, commits: [] });
+  assert.equal(d.gemergt, 2);
+});

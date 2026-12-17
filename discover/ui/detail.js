@@ -91,7 +91,7 @@
   /* Das Live-Abonnement der Aktienseite - eines je Seite, gekuendigt,
      sobald die naechste Seite gezeichnet wird. */
   var detailAbo = null;
-  var detailResize = null; var intelligenceDispose = null;
+  var detailResize = null;
 
   /* V4 §13: die lange Wochenreihe (5J, Max) aus der Historienablage, wenn
      der Build sie am Titel nennt. Fehlt sie, bleiben 5J und Max ehrlich
@@ -165,7 +165,7 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
   /* =================================================================== */
   function render(root, detail, options) {
     options = options || {};
-    var state = createState(detail); if (intelligenceDispose) { intelligenceDispose(); intelligenceDispose = null; }
+    var state = createState(detail);
     S.clear(root);
     if (detailAbo) { detailAbo(); detailAbo = null; }
     if (detailResize) { global.removeEventListener("resize", detailResize); detailResize = null; }
@@ -194,6 +194,7 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
       document.createTextNode("← Discover")
     ]));
     root.appendChild(hero(detail, state));
+    tagKopfBox(detail, state);
 
     var kurz = !!detail.kurzhistorie; /* Neu an der Börse: Kopf, Chart (ab 2 Schlusskursen) und Etikett, keine Kapitel */
 
@@ -229,7 +230,7 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
        Chancen und Risiken, weiter entdecken - und erst dann die Analyse. */
     var DF = D.DetailFundamentals || {};
     var kapitel = function (node) { if (node) root.appendChild(node); };
-    var ciMount = function (host) { if (global.VUCompanyIntelligenceStock && detail.region !== "EUROPE") intelligenceDispose = global.VUCompanyIntelligenceStock.mount(host, detail.symbol); };
+    /* Unternehmensmeldungen (Company Intelligence) stehen seit 13.12.2026 nur noch in der Aktienanalyse /aktie/#/<T>/analyse. */
     /* Redesign 2027 (Folie D09): unter Kopf und Chart der Überblick nach dem Mockup (discover/ui/overview.js).
        Die bisherigen Kapitel (Belege, Fundamental Journey, Bewertung im Detail, Analyse, weitere Nachbarn) bleiben
        vollständig erreichbar – gebündelt in der Profi-Ansicht „Alle Kennzahlen“ (PRO). Nichts fällt weg. */
@@ -244,11 +245,8 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
         .concat(detail.region === "EUROPE" ? [] : [belege(detail), panels(detail), technicalIntelligence(detail)])
         .concat([DF.nextDiscovery && DF.nextDiscovery(detail, options)])
         .forEach(function (node) { if (node) profi.appendChild(node); });
-      /* Unternehmensmeldungen (Company Intelligence) ebenfalls in der Profi-Ansicht; ein leerer Block entfällt oben (D09). */
-      ciMount(profi);
       kapitel(profi);
     } else {
-    ciMount(root);
     kapitel(why(detail));
     kapitel(ueberblick(detail));
     kapitel(unternehmen(detail));
@@ -338,10 +336,21 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
     return (Date.parse(heute) - Date.parse(tag)) / 86400000 <= 4 ? vor : null;
   }
 
+  /* Ohne laufenden Strom (Owner-Lesart 11.12.2026, core/session-quote.js): solange der amtliche Schluss der juengsten
+     Sitzung fehlt, der letzte Kurs der Hauptsitzung aus dem Snapshot, „vorläufig · Stand HH:MM Uhr MEZ“, gegen den
+     veroeffentlichten Vortagesschluss. Nie Vor-/Nachboerse; nur Anzeige. */
+  function vorlaeufig(detail, snap) {
+    var SQ = global.VUCore && global.VUCore.SessionQuote, preis = C().valueOf(detail.price);
+    if (!SQ || !snap || detail.region === "EUROPE" || !isNum(preis) || typeof detail.asOf !== "string") return { hat: false };
+    var q = SQ.provisional({ value: preis, date: detail.asOf.slice(0, 10) }, snap);
+    return q ? { hat: true, preis: q.value, change: q.changePct, label: " zum Vortag · " + q.label } : { hat: false };
+  }
+
   function heroKurs(detail, state) {
     var live = state && state.intraday && state.intraday.live;
     var snap = vortagAusReihe(state && state.intraday && state.intraday.snapshot, state && state.dailyPoints);
-    if (!live || !live.fresh || !isNum(live.price)) return { hat: false };
+    /* Ohne Strom der vorläufige Kurs der Hauptsitzung (vorlaeufig), wie in Quant und Technical (Variante G, 12.12.2026). */
+    if (!live || !live.fresh || !isNum(live.price)) { var v = vorlaeufig(detail, state && state.intraday && state.intraday.snapshot); return v.hat ? { hat: true, preis: v.preis, change: v.change, label: "", vorlaeufig: true } : { hat: false }; }
     var basis = snap && isNum(snap.previousClose) ? snap.previousClose : null;
     /* Kein Snapshot der laufenden Sitzung (13.11.2026): dessen Vortagesschluss waere der falsche Bezug - es gilt der letzte
        veroeffentlichte Tagesschluss vor heute aus der Tagesreihe. */
@@ -358,6 +367,71 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
     };
   }
 
+  /* 1T „Variante G“ (Owner 12.12.2026): genau eine Box „Vorbörse“/„Nachbörse“ direkt unter dem Kurs (assets/vu-day-chart.js,
+     Regel core/day-view.js), Kopf-Modus sitzung/ruhe. Nur US-Titel, nur Anzeige (ADR-002). */
+  function tagKopfBox(detail, state) {
+    var DC = global.VUDayChart, knoten = state && state.heroPreisKnoten;
+    if (state && state.tagBox) { state.tagBox.dispose(); state.tagBox = null; }
+    /* Im Überblick (Kopf C04) steht der Kurs im Chart-Kopf; die Box kommt dort hin (chartKopfBox). */
+    if (D.Overview && D.Reihen) return;
+    if (!DC || !DC.headBox || !knoten || detail.region === "EUROPE" || detail.dataMode !== "real") return;
+    var preis = C().valueOf(detail.price);
+    state.tagBox = DC.headBox({ symbol: detail.symbol, after: knoten, head: knoten, currency: "USD",
+      official: isNum(preis) && typeof detail.asOf === "string" ? { value: preis, date: detail.asOf.slice(0, 10) } : null });
+  }
+
+  /* Box Vorbörse/Nachbörse direkt unter dem Kurs des Chart-Kopfs C04 (Überblick), in jedem Zeitraum; Bezug ist der letzte Tagesschluss. */
+  function chartKopfBox(state, kopf) {
+    /* Reihenfolge im Kopf (Owner-Foto 13.12.2026): Kurs, die eine graue Zeile, Box, Chart - die Box steht nach der Zeile. */
+    var DC = global.VUDayChart, preis = kopf && (kopf.querySelector(".dx-chart-hero-meta") || kopf.querySelector(".dx-chart-hero-preis"));
+    if (state.kopfBox) { state.kopfBox.dispose(); state.kopfBox = null; }
+    if (!DC || !DC.headBox || !preis || !state.detail || state.detail.region === "EUROPE" || state.detail.dataMode !== "real") return;
+    var tage = (state.dailyPoints || []).filter(function (q) { return q && isNum(q[1]); }), t = tage[tage.length - 1];
+    state.kopfBox = DC.headBox({ symbol: state.detail.symbol, after: preis, head: kopf, currency: "USD",
+      official: t ? { value: t[1], date: String(t[0]).slice(0, 10) } : null });
+  }
+
+  /* 1T „Variante G“: der gemeinsame 1-Tages-Chart (Achse 07:30–23:00 Uhr deutsche Zeit, live nachgeführt). Der Kopf darüber
+     zeigt denselben Kurs wie Quant und Technical (heroKurs: Live-Kurs, sonst vorläufiger Sitzungskurs, sonst Schluss),
+     die Prozentzahl zum Vortag ohne Beschriftung; keine Zeile darunter, kein Kasten Vor-/Nachbörse unter dem Chart. */
+  function tagG(state, chartBox, paneHost, controls) {
+    var DC = global.VUDayChart, live = state.intraday && state.intraday.live;
+    if (state.tagG && state.tagG.chart && state.tagG.chart.el.isConnected && chartBox.contains(state.tagG.chart.el)) {
+      if (live && live.fresh && isNum(live.price)) state.tagG.chart.tick(live.price, Date.parse(live.at));
+      if (state.chartKopfLive) state.chartKopfLive();
+      return;
+    }
+    if (state.tagG && state.tagG.chart) state.tagG.chart.dispose();
+    S.clear(chartBox); S.clear(paneHost); S.clear(controls);
+    if (state.erweitertTeil) { state.erweitertTeil.dispose(); state.erweitertTeil = null; }
+    if (state.erweitertStop) { state.erweitertStop(); state.erweitertStop = null; }
+    var tage = (state.dailyPoints || []).filter(function (q) { return q && isNum(q[1]); });
+    var schluss = tage.length ? tage[tage.length - 1] : null, waehrung = "USD";   /* Überblick C04: Dollar wie an der Börse */
+    var tagPct = tage.length >= 2 && tage[tage.length - 2][1] > 0 ? (tage[tage.length - 1][1] / tage[tage.length - 2][1] - 1) * 100 : null;
+    var preisB = el("b", { class: "num", text: schluss ? alsAngezeigt(schluss[1], waehrung) : "" });
+    var pctS = el("span", { class: "num " + C().toneClass(tagPct), text: isNum(tagPct) ? prozentGross(tagPct) : "" });
+    var kopf = el("div", { class: "dx-chart-hero dx-chart-hero--c04 dx-chart-hero--g", "data-range": "1D" }, [
+      /* Im 1T keine Zeile (Variante G) und kein Leerraum dafür: die Box steht direkt unter dem Kurs wie in Quant. Der Sprung
+         beim Wechsel 1T/1W folgt einem Klick und zählt nicht zum CLS (hadRecentInput, Steuerung 13.12.2026). */
+      el("div", { class: "dx-chart-hero-preis" }, [preisB, pctS, el("span", { class: "dx-chart-hero-wort" })])]);
+    chartBox.appendChild(kopf);
+    chartKopfBox(state, kopf);
+    var rahmen = el("div", { class: "dx-intraday dx-intraday--g" });
+    chartBox.appendChild(rahmen);
+    var chart = DC.mount(rahmen, { symbol: state.detail.symbol, currency: "USD",
+      official: schluss ? { value: schluss[1], date: String(schluss[0]).slice(0, 10) } : null,
+      loadSnapshot: function (day) { var s = state.intraday && state.intraday.snapshot; return s && s.sessionDate === day ? s : null; } });
+    state.tagG = { chart: chart };
+    state.chartKopfLive = function () {
+      var k = heroKurs(state.detail, state);
+      if (!k.hat || !isNum(k.preis)) return;
+      preisB.textContent = alsAngezeigt(k.preis, waehrung);
+      if (isNum(k.change)) { pctS.textContent = prozentGross(k.change); pctS.className = "num " + C().toneClass(k.change); }
+    };
+    state.chartKopfLive();
+    if (chart && live && live.fresh && isNum(live.price)) chart.tick(live.price, Date.parse(live.at));
+  }
+
   /* Der Kopf wird beim ersten Zeichnen gebaut, der Strom kommt erst
      danach. Statt den ganzen Kopf neu zu bauen - was bei jedem Tick
      einen Sprung im Layout ergaebe - werden die beiden Zahlen darin
@@ -371,7 +445,7 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
     var span = knoten.querySelector("span.num, span");
     if (b) b.textContent = C().money(k.preis);
     if (span && isNum(k.change)) {
-      span.textContent = C().pctPoints(k.change) + " heute";
+      span.textContent = C().pctPoints(k.change);   /* Variante G: Prozent zum Vortag ohne Beschriftung */
       span.className = C().toneClass(k.change);
     }
   }
@@ -415,7 +489,7 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
           el("span", { class: C().toneClass(change),
                        /* Schluss gegen Vortagesschluss - am Wochenende ist das nicht "heute".
                           Mit laufendem Kurs ist es das sehr wohl, und dann steht es auch da. */
-                       text: isNum(change) ? C().pctPoints(change) + (heute ? " heute" : " zum Vortag") : "" })
+                       text: isNum(change) ? C().pctPoints(change) + (heute ? "" : "") : "" })   /* Variante G: zum Vortag, ohne Beschriftung */
         ]))
       : (text.zahl
           ? el("div", { class: "dx-price" }, [
@@ -712,7 +786,7 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
     var kh = detail.kurzhistorie, stand = kh.stand || {};
     var quelle = stand.art === "TAGESSCHLUSS"
       ? (stand.sessionDate ? "Kurs: Schlusskurs vom " + stand.sessionDate + ". " : "")
-      : (stand.sessionDate ? "Kurs: letzter Punkt der Sitzung vom " + stand.sessionDate + (stand.lokal ? ", " + stand.lokal + " Uhr (Ortszeit New York)" : "") + ". " : "");
+      : (stand.sessionDate ? "Kurs: letzter Punkt der Sitzung vom " + stand.sessionDate + (stand.lokal ? ", " + (function (b) { return b ? b.time + " Uhr " + b.zone : stand.lokal + " Uhr (Ortszeit New York)"; })(global.VUCore && global.VUCore.ChartStandard && global.VUCore.ChartStandard.berlinFromNy ? global.VUCore.ChartStandard.berlinFromNy(stand.sessionDate, stand.lokal) : null) : "") + ". " : "");
     return el("section", { class: "dx-chapter dx-chapter--kurzhistorie dx-fade", "data-kurzhistorie": "1" }, [
       el("p", { class: "dx-kicker", text: "Neu an der Börse" }),
       el("h2", { text: kh.label || "Zu kurze Historie" }),
@@ -1287,7 +1361,7 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
       if (!k.hat || !isNum(k.preis)) return;
       kopfPreis.textContent = alsAngezeigt(k.preis, waehrung);
       var SS = global.VURealtime && global.VURealtime.SourceState, p = state.intraday;
-      if (!kopfMeta || !SS || !p || !p.snapshot) return;
+      if (!kopfMeta || !SS || !p || !p.snapshot || k.vorlaeufig) return;
       var quelle = SS.bestimme({ resolution: D.LiveHub && D.LiveHub.resolution ? D.LiveHub.resolution() : null, snapshot: p.snapshot, live: p.live, now: new Date() });
       var alt = kopfMeta.querySelector("[data-kopf-live]");
       var neu = C().liveLabel({ label: quelle.label, tone: quelle.tone, state: quelle.state, timezoneNote: "Uhrzeiten in New Yorker Zeit" }, p.snapshot);
@@ -1296,6 +1370,8 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
       if (alt) kopfMeta.replaceChild(neu, alt); else kopfMeta.insertBefore(neu, kopfMeta.firstChild);
     } : null;
     if (state.chartKopfLive) state.chartKopfLive();
+    if (state.erweitertStop) { state.erweitertStop(); state.erweitertStop = null; }   /* Variante G: Vor-/Nachbörse nur in der Box unter dem Kurs */
+    if (dollarKopf) chartKopfBox(state, kopf);
     /* V4.1 §5: der Chart ist die Hauptflaeche. Die viewBox ist pixelgenau
        (Breite des Kastens, Hoehe als Anteil des Bildschirms), damit die
        Schrift nicht mitskaliert und die Linie auf dem Telefon so hoch ist
@@ -1421,6 +1497,7 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
   function ueberblickUS(state) { return !!(state && state.detail && state.detail.region !== "EUROPE" && D.Overview && D.Reihen); }
 
   function zeichneIntraday(state, chartBox, paneHost, controls) {
+    if (ueberblickUS(state) && global.VUDayChart && global.VUDayChart.mount) { tagG(state, chartBox, paneHost, controls); return; }
     state.chartKopfLive = null;   /* der 1T-Kopf fuehrt sich selbst nach */
     var MC = D.MicroChart;
     var p = state.intraday;
@@ -1468,9 +1545,12 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
       resolution: D.LiveHub && D.LiveHub.resolution ? D.LiveHub.resolution() : null,
       snapshot: p.snapshot, live: p.live, now: new Date()
     }) : null;
+    /* Owner 10.12.2026: Uhrzeiten der Anzeige in deutscher Zeit (MEZ/MESZ) über VUCore.ChartStandard; Snapshot, __punkte,
+       Live-Hub und Relay bleiben New York - umgerechnet wird nur, was der Nutzer liest. */
+    var uhr = MC && MC.anzeigeUhr ? MC.anzeigeUhr(snap) : { zeit: function (hm) { return hm; }, zone: "New Yorker Zeit", berlin: false };
     var etikett = quelle
       ? { label: quelle.label, tone: quelle.tone, state: quelle.state,
-          timezoneNote: "Uhrzeiten in New Yorker Zeit" }
+          timezoneNote: uhr.berlin ? "Uhrzeiten in " + uhr.zone : "Uhrzeiten in New Yorker Zeit" }
       : p.label;
     var quellenText = quelle && quelle.sourceText ? quelle.sourceText : "5-Minuten-Kurse";
     if (snap.fromStream) quellenText = "Live-Kurse im Minutentakt (Kursreferenz aus einem Teilmarkt)";
@@ -1509,9 +1589,13 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
        Punkte gehoeren zu einem Tag, es gilt also ein Kurs; er kommt
        trotzdem aus dem Vertrag und nicht aus einer Rechnung hier. */
     var tag = String(snap.sessionDate || "").slice(0, 10), iso = function (hm) { return tag + "T" + String(hm).slice(0, 5) + ":00"; };
-    var svgNode = (dollarKopf && tag && gemeinsamerChart((snap.points || []).filter(function (q) { return q && isNum(q[1]); }).map(function (q) { return [iso(q[0]), q[1]]; }),
+    var CSt = global.VUCore && global.VUCore.ChartStandard, berlin = uhr.berlin && CSt && CSt.berlinSession ? CSt.berlinSession(snap) : null;
+    var nyPunkte = (snap.points || []).filter(function (q) { return q && isNum(q[1]); });
+    var chartPunkte = berlin && berlin.points.length === nyPunkte.length ? berlin.points : nyPunkte.map(function (q) { return [iso(q[0]), q[1]]; });
+    var chartEnde = berlin && chartPunkte === berlin.points ? berlin.close.iso : ((snap.sessionCloseLocal || snap.closeLocal) ? iso(snap.sessionCloseLocal || snap.closeLocal) : undefined);
+    var svgNode = (dollarKopf && tag && gemeinsamerChart(chartPunkte,
         { width: mass.w, height: mass.h, base: isNum(snap.previousClose) ? snap.previousClose : undefined, previousClose: snap.previousClose, intraday: true,
-          sessionEnd: (snap.sessionCloseLocal || snap.closeLocal) ? iso(snap.sessionCloseLocal || snap.closeLocal) : undefined, label: state.detail.symbol + " heute", range: "1D" }))
+          sessionEnd: chartEnde, label: state.detail.symbol + " heute", range: "1D" }))
       || MC.renderIntraday(snap, { width: mass.w, height: mass.h,
                                             axis: true, symbol: state.detail.symbol,
                                             label: p.label && p.label.label });
@@ -1519,11 +1603,17 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
       /* Erster Live-Kurs des Tages (13.11.2026): Kopf, Kurs und Tagesveraenderung stehen schon; die Linie braucht zwei Punkte. */
       if (snap.fromStream) {
         chartBox.appendChild(C().emptyState("Der Verlauf beginnt gleich",
-          "Der erste Live-Kurs des Tages ist da (" + snap.fromStreamSince + " New York); die Linie erscheint mit dem nächsten Kurs."));
+          "Der erste Live-Kurs des Tages ist da (" + (uhr.berlin ? uhr.zeit(snap.fromStreamSince) + " Uhr" : snap.fromStreamSince + " New York") + "); die Linie erscheint mit dem nächsten Kurs."));
         return;
       }
       chartBox.appendChild(C().emptyState("Kein Tagesverlauf", "Der Snapshot dieses Titels ist unvollständig."));
       return;
+    }
+    /* Die Achse zeigt Berliner Zeit; __punkte und __basis tragen weiter die New-Yorker Zeit des Snapshots
+       (Live-Fortschreibung, Relay, QA). Die Beruehrung rechnet beim Anzeigen um. */
+    if (berlin && chartPunkte === berlin.points && Array.isArray(svgNode.__punkte) && svgNode.__punkte.length === nyPunkte.length) {
+      svgNode.__punkte.forEach(function (q, i) { q.time = String(nyPunkte[i][0]).slice(0, 5); });
+      if (svgNode.__basis) svgNode.__basis.time = String(nyPunkte[0][0]).slice(0, 5);
     }
     svgNode.classList.add("dx-intraday-chart");
     var rahmen = el("div", { class: "dx-intraday",
@@ -1536,12 +1626,14 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
                              "data-direction": svgNode.getAttribute("data-direction") });
     rahmen.appendChild(svgNode);
     chartBox.appendChild(rahmen);
+    /* Der frühere Kasten Vor-/Nachbörse unter dem Tagesverlauf entfällt (Variante G, 12.12.2026): die Box steht unter dem Kurs. */
+    if (state.erweitertTeil) { state.erweitertTeil.dispose(); state.erweitertTeil = null; }
     beruehrung(svgNode, kopf, {
       /* Die Punkte dieses Charts sind bereits umgerechnet (siehe
          inAnzeigewaehrungSnapshot) - hier wird nur noch formatiert. */
       preis: function (pt) { return alsAngezeigt(pt.close, waehrung); },
       delta: function (pt) { return isNum(basis) && basis > 0 ? (pt.close / basis - 1) * 100 : null; },
-      wann: function (pt) { return pt.time + " New York"; },
+      wann: function (pt) { return uhr.berlin ? uhr.zeit(pt.time) + " Uhr" : pt.time + " New York"; },
       wort: snap.regularComplete ? "am " + C().dateShort(snap.sessionDate) : "heute"
     });
     /* Die Fussnote folgt dem Zustand, nicht mehr einer Kette von Flags. */
@@ -1553,9 +1645,9 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
     };
     /* Verlauf aus dem Live-Strom (13.11.2026): bis der Tagesverlauf des Datenlaufs da ist, beginnt die Linie mit dem ersten Tick. */
     var ausStrom = snap.fromStream
-      ? " · Verlauf ab " + snap.fromStreamSince + " aus dem Live-Strom; der frühere Tagesverlauf folgt mit dem nächsten Datenlauf"
+      ? " · Verlauf ab " + uhr.zeit(snap.fromStreamSince) + " aus dem Live-Strom; der frühere Tagesverlauf folgt mit dem nächsten Datenlauf"
       : "";
-    var text = " · " + quellenText + ausStrom + " · Uhrzeiten New York" +
+    var text = " · " + quellenText + ausStrom + (uhr.berlin ? " · Uhrzeiten " + uhr.zone.replace(/^deutscher Zeit/, "deutsche Zeit") : " · Uhrzeiten New York") +
       (isNum(snap.previousClose) ? " · Startlinie: Vortagesschluss" : " · Startlinie: erster Kurs des Tages") +
       (quelle && quelle.state === "STALE"
         ? staleSatzAusZustand(quelle)
@@ -2160,7 +2252,6 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
     options = options || {};
     var inst = result.instrument;
     var caps = result.capabilities || {};
-    if (intelligenceDispose) { intelligenceDispose(); intelligenceDispose = null; }
     S.clear(root);
     root.removeAttribute("data-world");
 
@@ -2185,10 +2276,6 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
           "führt keine Namen; angezeigt wird deshalb das Kürzel." })
     ]);
     root.appendChild(kopf);
-    // The same approved issuer experience also belongs on the existing Master
-    // detail path. Price-series availability is independent of SEC/IR content.
-    if (global.VUCompanyIntelligenceStock) intelligenceDispose = global.VUCompanyIntelligenceStock.mount(root, inst.symbol);
-    var intelligenceModules = global.VUCompanyIntelligenceRollout?.eligibility?.[inst.symbol]?.modules || {};
 
     /* Stammdaten. Jede Zeile ist eine Angabe aus dem Master, keine
        abgeleitete Aussage. */
@@ -2224,7 +2311,7 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
        "Discover führt für diesen Titel keine Kursreihe."],
       ["Kursstand", caps.HAS_PRICE_SNAPSHOT,
        "Discover führt für diesen Titel keinen Kursstand. Liegt ein Schlusskurs vor, zeigt ihn die Aktienübersicht."],
-      ["Geschäftszahlen", caps.HAS_FUNDAMENTALS || intelligenceModules.financials,
+      ["Geschäftszahlen", caps.HAS_FUNDAMENTALS,
        inst.cik
          ? "Für diesen Titel liegen noch keine aufbereiteten Geschäftszahlen vor."
          : "Für diesen Titel gibt es keine Pflichtmeldungen bei der US-Börsenaufsicht, aus denen Geschäftszahlen stammen könnten."],

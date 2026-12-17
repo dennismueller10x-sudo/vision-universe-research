@@ -1,0 +1,61 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "AMZN",
+  "stand": "2026-12-06",
+  "hook": "Der Laden, der eigentlich ein *Rechenzentrum* ist.",
+  "satz": "Ein riesiger Online-Marktplatz mit eigener Logistik, der nebenbei das Rechenzentrum für das halbe Internet vermietet.",
+  "karte": "Händler mit Cloud-Gewinnmaschine",
+  "bausteine": [
+    { "icon": "cart", "name": "Handel" },
+    { "icon": "truck", "name": "Logistik" },
+    { "icon": "cloud", "name": "Cloud" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mrd. $",
+    "items": [
+      { "name": "Nordamerika", "icon": "cart", "umsatz": 426.3, "gewinn": 29.6, "text": "Handel, Marktplatz, Prime und Werbung in Nordamerika. 426,3 Mrd. $ Umsatz, 29,6 Mrd. $ operativer Gewinn." },
+      { "name": "International", "icon": "globe", "umsatz": 161.9, "gewinn": 4.7, "text": "Dasselbe Handelsgeschäft im Rest der Welt. 161,9 Mrd. $ Umsatz, 4,7 Mrd. $ operativer Gewinn." },
+      { "name": "AWS (Cloud)", "icon": "cloud", "umsatz": 128.7, "gewinn": 45.6, "text": "Server, Speicher und KI-Dienste zur Miete. 128,7 Mrd. $ Umsatz, 45,6 Mrd. $ operativer Gewinn." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Eigene Online-Shops", "icon": "cart", "anteil": 38, "text": "Amazon kauft Ware ein und verkauft sie selbst. Viel Umsatz, kleine Marge." },
+      { "name": "Händler-Services", "icon": "store", "anteil": 24, "text": "Fremde Händler zahlen Provision, Lager- und Versandgebühren für den Marktplatz." },
+      { "name": "AWS (Cloud)", "icon": "cloud", "anteil": 18, "text": "Unternehmen mieten Server, Speicher und KI-Dienste nach Verbrauch." },
+      { "name": "Werbung", "icon": "mega", "anteil": 10, "text": "Marken zahlen, damit ihre Produkte in der Suche oben stehen." },
+      { "name": "Abos", "icon": "play", "anteil": 7, "text": "Vor allem Prime: Liefervorteil, Video und Musik gegen feste Gebühr." },
+      { "name": "Läden", "icon": "basket", "anteil": 3, "text": "Stationärer Handel, vor allem die Supermarktkette Whole Foods." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 1, "text": "Unter anderem Versanddienste für Dritte." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Die Cloud-Sparte AWS bringt 18 % vom Umsatz. Wie viel vom operativen Gewinn?",
+    "antwort": 57,
+    "einheit": "%",
+    "text": "45,6 von 80,0 Mrd. $ operativem Gewinn kamen 2025 aus AWS."
+  },
+  "staerken": [
+    { "icon": "truck", "titel": "Eigenes Logistiknetz", "kurz": "Lieferung oft am nächsten Tag.", "text": "Lager, Flugzeuge und Lieferflotten wurden über Jahrzehnte aufgebaut. Das nachzubauen ist für Wettbewerber sehr teuer." },
+    { "icon": "loop", "titel": "Prime bindet Kunden", "kurz": "Wer zahlt, bestellt öfter.", "text": "Der Versand ist mit der Mitgliedsgebühr schon bezahlt, also landet die nächste Bestellung oft wieder bei Amazon." },
+    { "icon": "lock", "titel": "Wechselkosten in der Cloud", "kurz": "Wer drin ist, bleibt meist.", "text": "Ein Umzug der eigenen IT zu einem anderen Anbieter kostet Zeit und Geld und birgt Ausfallrisiko." }
+  ],
+  "risiken": [
+    { "icon": "scale", "titel": "Kartellverfahren", "kurz": "Behörden prüfen die Marktmacht.", "text": "Die US-Wettbewerbsbehörde FTC hat Amazon 2023 wegen seiner Stellung im Onlinehandel verklagt. Auflagen können das Geschäftsmodell verändern." },
+    { "icon": "users", "titel": "Wettbewerb in der Cloud", "kurz": "Microsoft und Google ziehen mit.", "text": "AWS muss sehr hohe Summen in Rechenzentren und KI-Chips investieren, um seine Stellung zu halten." },
+    { "icon": "pct", "titel": "Dünne Marge im Handel", "kurz": "Wenig Puffer bei steigenden Kosten.", "text": "Im Handel bleiben nur wenige Dollar je 100 $ Umsatz. Höhere Löhne oder Versandkosten schlagen schnell durch." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte bringt den meisten Umsatz?",
+    "optionen": ["AWS (Cloud)", "Nordamerika", "International"],
+    "richtig": 1,
+    "text": "Nordamerika bringt 59 % des Umsatzes. AWS bringt den meisten Gewinn."
+  },
+  "belege": [
+    { "titel": "Amazon.com: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, Sparten und Umsatzgruppen)", "url": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Fourth-Quarter-Results/default.aspx", "abgerufen": "2026-12-06" },
+    { "titel": "Amazon: Bericht zum vierten Quartal 2025", "url": "https://www.aboutamazon.com/news/company-news/amazon-earnings-q4-2025-report", "abgerufen": "2026-12-06" },
+    { "titel": "FTC: Klage gegen Amazon (26.09.2023)", "url": "https://www.ftc.gov/news-events/news/press-releases/2023/09/ftc-sues-amazon-illegally-maintaining-monopoly-power", "abgerufen": "2026-12-06" }
+  ]
+}

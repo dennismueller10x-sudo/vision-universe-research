@@ -1,0 +1,91 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "TDW",
+  "stand": "2026-12-13",
+  "datenstand": "2026-09-30",
+  "hook": "Ohne diese *Schiffe* stehen Bohrinseln auf dem Meer still.",
+  "satz": "Betreibt eine große Flotte von Versorgungsschiffen, die Öl- und Gasplattformen auf See mit Material, Treibstoff und Personal beliefern.",
+  "karte": "Versorgungsschiffe für Offshore",
+  "bausteine": [
+    { "icon": "drop", "name": "Offshore-Öl" },
+    { "icon": "box", "name": "Versorgung" },
+    { "icon": "globe", "name": "Weltweit" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Westafrika", "icon": "globe", "umsatz": 362.8, "gewinn": 138.7, "text": "Größte Region. 362,8 Mio. $ Schiffsumsatz, 138,7 Mio. $ operativer Gewinn der Schiffe." },
+      { "name": "Europa/Mittelmeer", "icon": "pin", "umsatz": 343.6, "gewinn": 57.7, "text": "Unter anderem Nordsee. 343,6 Mio. $ Schiffsumsatz, 57,7 Mio. $ operativer Gewinn der Schiffe." },
+      { "name": "Amerika", "icon": "drop", "umsatz": 270.2, "gewinn": 65.3, "text": "Golf von Mexiko und Südamerika. 270,2 Mio. $ Umsatz, 65,3 Mio. $ operativer Gewinn der Schiffe." },
+      { "name": "Asien-Pazifik", "icon": "globe", "umsatz": 189.7, "gewinn": 53.2, "text": "189,7 Mio. $ Schiffsumsatz, 53,2 Mio. $ operativer Gewinn der Schiffe." },
+      { "name": "Naher Osten", "icon": "pin", "umsatz": 172.6, "gewinn": 23.9, "text": "172,6 Mio. $ Schiffsumsatz, 23,9 Mio. $ operativer Gewinn der Schiffe." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Schiffsumsätze kamen 2025 aus Westafrika?",
+    "antwort": 27,
+    "einheit": "%",
+    "text": "362,8 von 1.338,9 Mio. $ Schiffsumsatz kamen 2025 aus Westafrika, rund 27 %. Keine Region war größer."
+  },
+  "staerken": [
+    { "icon": "star", "titel": "Große Flotte", "kurz": "226 eigene Schiffe Ende September 2026.", "text": "Ende August 2026 übernahm Tidewater für 500 Mio. $ die brasilianische Wilson Sons Ultratug mit 22 Versorgungsschiffen. Die Flotte wuchs auf 226 eigene Schiffe." },
+    { "icon": "dollar", "titel": "Höhere Tagesraten", "kurz": "23.775 $ pro Tag im dritten Quartal.", "text": "Die durchschnittliche Tagesmiete je Schiff stieg im dritten Quartal 2026 auf 23.775 $, nach 22.573 $ im Schnitt 2025. Neue Schiffe werden kaum bestellt." },
+    { "icon": "globe", "titel": "Breit verteilt", "kurz": "Fünf Regionen weltweit.", "text": "Keine Region brachte 2025 mehr als 27 % des Schiffsumsatzes. Eine schwache Region kann so teilweise durch andere ausgeglichen werden." }
+  ],
+  "risiken": [
+    { "icon": "drop", "titel": "Abhängig von Öl und Gas", "kurz": "Weniger Bohrungen, weniger Aufträge.", "text": "Die Nachfrage hängt davon ab, wie viel Energiekonzerne auf See investieren. Laut Management hat sie 2025 leicht nachgelassen." },
+    { "icon": "down", "titel": "Schwäche in Amerika", "kurz": "Gewinn der Region stark gesunken.", "text": "Im dritten Quartal 2026 sank der Schiffsumsatz in Amerika auf 72,0 Mio. $ nach 76,9 Mio. $. Der operative Gewinn der Schiffe dort fiel von 24,7 auf 4,8 Mio. $." },
+    { "icon": "shield", "titel": "Konflikt im Nahen Osten", "kurz": "Rund 19,8 Mio. $ Zusatzkosten 2026.", "text": "Der Konflikt im Nahen Osten verursacht laut Tidewater 2026 rund 19,8 Mio. $ Kosten, davon etwa 8,7 Mio. $ an Kunden weiterberechenbar." }
+  ],
+  "quiz": {
+    "frage": "Was liefern die Schiffe von Tidewater vor allem?",
+    "optionen": ["Container", "Versorgung für Plattformen", "Kreuzfahrten"],
+    "richtig": 1,
+    "text": "Tidewater versorgt Öl- und Gasplattformen auf See mit Material, Treibstoff und Personal."
+  },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "building", "titel": "Wer zahlt", "text": "Öl- und Gaskonzerne; die fünf größten Kunden brachten 2025 rund 29,8 % des Umsatzes." },
+      { "icon": "globe", "titel": "Wofür", "text": "Versorgungsschiffe bringen Material, Treibstoff und Crews zu Plattformen; 208 Schiffe Ende 2025." },
+      { "icon": "cal", "titel": "Wie das Geld fließt", "text": "Feste Tagesmiete je Schiff, Verträge von einigen Monaten bis zu mehreren Jahren." }
+    ],
+    "beleg": [6]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Tidewater fährt in über 30 Ländern, wo Heimatregeln wie der US-Jones-Act Fremde fernhalten; die operative Marge stieg von 4,1 % (2022) auf 20,9 % (2025).",
+    "beleg": [6]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-08-31",
+      "art": "uebernahme",
+      "text": "Tidewater schließt den Kauf von Wilson Sons Ultratug mit 22 Versorgungsschiffen für 500 Mio. $ ab.",
+      "beleg": [5]
+    },
+    {
+      "datum": "2026-11-09",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Umsatz 360,4 Mio. $ nach 341,1 Mio. $, Betriebsgewinn 50,3 nach 62,7 Mio. $.",
+      "beleg": [4]
+    },
+    {
+      "datum": "2026-12-10",
+      "art": "chefwechsel",
+      "text": "Quintin Kneen geht Ende 2026 in den Ruhestand; Christopher Weber wird ab 1. Januar 2027 Vorstandschef.",
+      "beleg": [7]
+    }
+  ],
+  "belege": [
+    { "titel": "Tidewater: Ergebnisse für die drei und zwölf Monate bis 31.12.2025 (8-K, Exhibit 99.1)", "url": "https://sec.gov/Archives/edgar/data/98222/000143774926006392/ex_886589.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Tidewater (TDW) Q4 2025 Earnings Call Transcript", "url": "https://www.fool.com/earnings/call-transcripts/2026/03/03/tidewater-tdw-q4-2025-earnings-call-transcript/", "abgerufen": "2026-12-06" },
+    { "titel": "Tidewater: Ergebnisse Gesamtjahr 2025 (Pressemitteilung, PDF)", "url": "https://s25.q4cdn.com/923634175/files/doc_news/Tidewater-Reports-Results-for-the-Three-and-Twelve-Months-Ended-December-31-2025-2026.pdf", "abgerufen": "2026-12-06" },
+    { "titel": "Tidewater: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/98222/000143774926035927/tdw20260930_10q.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Tidewater: Ergebnisse drittes Quartal 2026 (Form 8-K, Exhibit 99.1, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/98222/000143774926035930/ex_999694.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Tidewater: Übernahme von Wilson Sons Ultratug abgeschlossen (Form 8-K, 31.08.2026, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/98222/000110465926103962/tm2624097d1_8k.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Tidewater: Jahresbericht 2025 (Form 10-K, Item 1 Business)", "url": "https://www.sec.gov/Archives/edgar/data/98222/000143774926006391/tdw20251231_10k.htm", "abgerufen": "2026-12-13" },
+    { "titel": "Tidewater: Wechsel an der Spitze (Form 8-K, 10.12.2026)", "url": "https://www.sec.gov/Archives/edgar/data/98222/000110465926136260/tm2631606d1_8k.htm", "abgerufen": "2026-12-13" }
+  ]
+}

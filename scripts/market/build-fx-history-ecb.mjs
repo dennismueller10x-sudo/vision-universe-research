@@ -37,6 +37,7 @@
 import { writeFileSync, mkdirSync, readFileSync, existsSync, readdirSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { recentSeries, RECENT_DAYS } from "./lib/fx-recent.mjs";
 import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
@@ -167,8 +168,14 @@ async function main() {
     const text = JSON.stringify(kopf, null, 2).replace(/\n\}$/, "") +
       ",\n  \"points\": " + JSON.stringify(s.points) + "\n}\n";
     writeFileSync(join(OUT_DIR, `${s.base}${s.quote}.json`), text);
+    /* Kurze Reihe fuer den Seitenstart (Ladezeit 11.12.2026): die Discover-Startseite rechnet hoechstens ein Jahr zurueck, laedt die
+       Reihe aber im selben Fenster wie ihre Startbuendel (EURUSD ~34 KB uebertragen, ganze Historie seit 1999). Die letzten
+       RECENT_DAYS Kalendertage reichen dafuer; die ganze Reihe laedt quant/engines/fx/bootstrap.js danach im Leerlauf nach. */
+    const kurz = recentSeries(kopf, s.points, `${s.base}${s.quote}.json`);
+    writeFileSync(join(OUT_DIR, `${s.base}${s.quote}.recent.json`), JSON.stringify(kurz.kopf, null, 2).replace(/\n\}$/, "") +
+      ",\n  \"points\": " + JSON.stringify(kurz.points) + "\n}\n");
     written.push({ pair: `${s.base}/${s.quote}`, observations: stats.observations,
-                   first: stats.first, last: stats.last });
+                   first: stats.first, last: stats.last, recentFirst: kurz.kopf.first, recentObservations: kurz.kopf.observations });
   }
 
   /* Ein Verzeichnis, damit der Browser nicht raten muss.
@@ -192,7 +199,8 @@ async function main() {
     pairs: written.map((w) => {
       const [base, quote] = w.pair.split("/");
       return { base, quote, file: `${base}${quote}.json`,
-               first: w.first, last: w.last, observations: w.observations };
+               first: w.first, last: w.last, observations: w.observations,
+               recent: { file: `${base}${quote}.recent.json`, days: RECENT_DAYS, first: w.recentFirst, observations: w.recentObservations } };
     })
   }, null, 2) + "\n");
 

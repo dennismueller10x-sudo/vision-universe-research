@@ -10,7 +10,7 @@ function warmed(ticker,securityId){
  const calls=[],map={};
  const w={__vuEarly:map,location:{href:'x',hash:'#/aktie/'+ticker}};
  const m=boot.match(/\(function warm\(\)\{[\s\S]*?\n  \}\)\(\);/);assert.ok(m,'warm()-Block gefunden');
- vm.runInNewContext('var ticker=T,key=K,parsed={ctx:{securityId:S}};'+m[0].replace(/\bw\b/g,'W'),{T:ticker,K:(ticker.replace(/[^A-Z0-9]/g,'')+'_').slice(0,2),S:securityId,W:w,fetch:(p,o)=>{calls.push({p,o});return Promise.resolve({})},setTimeout:()=>0});
+ vm.runInNewContext('var warmLater,ticker=T,key=K,parsed={ctx:{securityId:S}};'+m[0].replace(/\bw\b/g,'W')+';warmLater();',{T:ticker,K:(ticker.replace(/[^A-Z0-9]/g,'')+'_').slice(0,2),S:securityId,W:w,fetch:(p,o)=>{calls.push({p,o});return Promise.resolve({})},setTimeout:()=>0});
  return calls;
 }
 test('Alle vorgeladenen Pfade stehen so in product-services.js und werden mit loadJSON bzw. loadCompressedJSON abgerufen',()=>{
@@ -18,7 +18,7 @@ test('Alle vorgeladenen Pfade stehen so in product-services.js und werden mit lo
  assert.equal(c.length,10);
  for(const {o} of c)assert.equal(JSON.stringify(o),'{"cache":"no-cache","priority":"low"}','wie shell.js: cache no-cache, keine eigenen Anmeldedaten');
  const paths=c.map(x=>x.p);
- assert.equal(JSON.stringify(paths),JSON.stringify(['/quant/data/universe/instruments/NV.json','/quant/data/universe/capability-shards/NV.json','/quant/data/market/factors/product-shards/NV.json','/quant/data/product/universe-list-shards/NV.json','/discover/data/stocks/US_REAL/NVDA.json','/quant/data/product/technical-signals-v1/by-ticker/NVDA.json.gz','/quant/data/product/pattern-match-v1/NV.json.gz','/quant/data/product/factor-evidence-v1/NV.json.gz','/quant/data/product/setup-observations-v1/NV.json.gz','/quant/data/product/radar-ticker-v1/NV.json.gz']));
+ assert.equal(JSON.stringify(paths),JSON.stringify(['/quant/data/universe/instruments/NV.json','/quant/data/universe/capability-shards/NV.json','/quant/data/market/factors/product-shards/NV.json','/quant/data/product/universe-list-shards/NV.json','/quant/data/product/setup-observations-v1/NV.json.gz','/quant/data/product/radar-ticker-v1/NV.json.gz','/discover/data/stocks/US_REAL/NVDA.json','/quant/data/product/technical-signals-v1/by-ticker/NVDA.json.gz','/quant/data/product/pattern-match-v1/NV.json.gz','/quant/data/product/factor-evidence-v1/NV.json.gz']));
  /* Gegenstellen: derselbe Pfadbau steht im Code, der sie abruft. */
  for(const frag of ["'/quant/data/universe/capability-shards/'+key","'/quant/data/market/factors/product-shards/'+Master.shardKey(ticker)","'/quant/data/product/universe-list-shards/'+key","'/discover/data/stocks/US_REAL/'+ticker","'/quant/data/product/technical-signals-v1/by-ticker/'+ticker+'.json.gz'","'/quant/data/product/pattern-match-v1/'+key+'.json.gz'","'/quant/data/product/factor-evidence-v1/'+key+'.json.gz'","'/quant/data/product/setup-observations-v1/'+key+'.json.gz'","'/quant/data/product/radar-ticker-v1/'+key+'.json.gz'"])
   assert.ok(services.includes(frag),'product-services.js ruft ab: '+frag);
@@ -39,4 +39,11 @@ test('Schardenschlüssel bei Satzzeichen: gleiche Regel wie technicalShard',()=>
  assert.ok(d.includes('/quant/data/product/pattern-match-v1/A..json.gz'),'technicalShard behaelt Punkt (A.), shardKey nicht (AB)');
  assert.ok(d.includes('/quant/data/universe/instruments/AB.json'));
  assert.match(services,/function technicalShard\(ticker\)\{return \(ticker\+'_'\)\.slice\(0,2\)\.replace\(\/\[\^A-Z0-9\._-\]\/g,'_'\);\}/);
+});
+test('Ladezeit 11.12.2026: die vier grossen Abrufe starten erst nach Kopfdaten und stock.css, die kleinen sofort',()=>{
+ const m=boot.match(/\(function warm\(\)\{[\s\S]*?\n  \}\)\(\);/);const calls=[];
+ vm.runInNewContext('var warmLater,ticker="NVDA",key="NV";'+m[0].replace(/\bw\b/g,'W'),{W:{__vuEarly:{}},fetch:p=>{calls.push(p);return Promise.resolve({});},setTimeout(){}});
+ assert.equal(calls.length,6);
+ assert.ok(!calls.some(p=>/technical-signals|pattern-match|factor-evidence|discover\/data\/stocks/.test(p)),'nicht in der ersten Welle');
+ assert.ok(boot.includes('Promise.all([data.catch(function(){}),api.styleReady]).then(function(){warmLater();});'),'zweite Welle nach Kopfdaten und Stilen');
 });

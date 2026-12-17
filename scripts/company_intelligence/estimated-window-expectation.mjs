@@ -16,10 +16,10 @@ import {readFileSync} from 'node:fs';
 import {createRequire} from 'node:module';
 import {runInNewContext} from 'node:vm';
 const require=createRequire(import.meta.url),api=require('../../company-intelligence/api/contract.js');
-const sandbox={VUCompanyIntelligence:api};
-runInNewContext(readFileSync(new URL('../../company-intelligence/ui/stock-section.js',import.meta.url),'utf8'),sandbox);
+const sandbox={VUCompanyIntelligence:api};sandbox.globalThis=sandbox;
+runInNewContext(readFileSync(new URL('../../company-intelligence/api/view-model.js',import.meta.url),'utf8'),sandbox);
 export function expectsEstimatedWindow(payload,now=Date.now()){
- return sandbox.VUCompanyIntelligenceStock.viewModel(payload,now).estimates.length>0;
+ return sandbox.VUCompanyIntelligenceViewModel.viewModel(payload,now).estimates.length>0;
 }
 const INACTIVE=['CANCELLED','CANCELED','WITHDRAWN','POSTPONED'];
 export function mustShowEstimatedWindow(payload,now=Date.now()){

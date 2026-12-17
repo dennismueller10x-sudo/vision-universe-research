@@ -261,3 +261,21 @@ test("PM-RN Release-Anstoss (17.11.2026): nur bei offener Boerse, wenn die Seite
   assert.equal(Pacemaker.releaseNoetig(Object.assign({}, l, { letzterAnstossMs: JETZT - 10 * MIN })), false, "Pause laeuft");
   assert.equal(Pacemaker.releaseNoetig(Object.assign({}, l, { letzterAnstossMs: JETZT - 26 * MIN })), true, "Pause vorbei, Seite weiter alt");
 });
+
+/* Uebergabe zwischen zwei Bloecken (Befund Waechter 14.12.2026 19:00 UTC: 15,6 min ohne Takt-Commit). */
+test("Nachfolger: nur bei blockEnde waehrend offener Boerse; der Lauf stoesst ihn vor der Nacharbeit an", () => {
+  assert.equal(Pacemaker.nachfolgerNoetig({ grund: "blockEnde", marketState: "OPEN" }), true);
+  for (const [grund, marketState] of [["blockEnde", "CLOSED"], ["blockEnde", "AFTER"], ["sitzungGeschlossen", "OPEN"],
+                                      ["zuVieleFehlerInFolge", "OPEN"], ["maxCycles", "OPEN"], ["eroeffnungNachBlockEnde", "PRE"]]) {
+    assert.equal(Pacemaker.nachfolgerNoetig({ grund, marketState }), false, grund + "/" + marketState);
+  }
+  assert.equal(Pacemaker.nachfolgerNoetig(), false);
+  const lauf = readFileSync(join(root, "scripts", "market", "run-pacemaker.mjs"), "utf8");
+  const ende = lauf.indexOf("Nachgelagerte Arbeit:");
+  assert.ok(ende > 0 && lauf.indexOf("await nachfolgerAnstossen(grund);", ende) > ende, "Anstoss direkt am Blockende");
+  assert.ok(lauf.indexOf("await nachfolgerAnstossen(grund);", ende) < lauf.indexOf("build-capability-matrix.mjs", ende), "vor der Nacharbeit");
+  assert.match(lauf, /intraday-pacemaker\.yml\/dispatches/);
+  const wf = readFileSync(join(root, ".github", "workflows", "intraday-pacemaker.yml"), "utf8");
+  assert.match(wf, /actions: write/, "der Anstoss braucht actions: write");
+  assert.match(wf, /cancel-in-progress: false/, "der Nachfolger wartet, statt den laufenden Block abzubrechen");
+});

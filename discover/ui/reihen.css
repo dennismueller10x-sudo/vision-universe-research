@@ -359,6 +359,11 @@ html body #v2-main .dp-home .dp-tabs .dp-tab.on{background:var(--vu-ink);color:v
 .dp-home .dp-moves .dp-sh h2{white-space:nowrap}
 .dp-home .dp-sh .dp-asof{margin-left:auto;font-size:11px;font-weight:700;color:var(--vu-mute);white-space:nowrap}
 .dp-home .dp-sh p{margin:4px 0 0;font-size:12.5px}
+/* Ladezeit 06.12.2026: Der Absatz im Kopf der Top-10-Reihe (LCP-Element) bleibt versteckt, bis Inter geladen ist, hoechstens 0,6 s nach DOMContentLoaded (Kopfskript in
+   index.html setzt html.dx-fw und nimmt es wieder weg; ohne JS oder bei Fehlern wird es nie gesetzt oder entfernt). Grund: Steht der Text in der schmaleren Ersatzschrift, folgt
+   nach dem Tausch ein groesserer LCP-Kandidat (3,7-4,7 s statt 1,6 s). Die Animation ist der zweite Notanker; prefers-reduced-motion (app.css) schaltet sie ab, das Skript nicht. */
+.dx-fw .dp-home .dr-sec--top10 .dp-sh p{visibility:hidden;animation:dx-fw-off 0s linear 3s forwards}
+@keyframes dx-fw-off{to{visibility:visible}}
 .dp-home .dr-rail{gap:10px;margin:-8px 0 0;padding:8px 14px 0;scroll-padding:0 14px}
 .dp-home .dr-skel{width:128px;height:170px;border-radius:22px}
 
@@ -375,6 +380,16 @@ html body #v2-main .dp-home .dp-tabs .dp-tab.on{background:var(--vu-ink);color:v
 .dp-poster .dr-poster__v{display:flex;margin-top:8px}
 .dp-poster .dr-poster__v{flex-wrap:wrap;gap:4px}
 .dp-poster .dr-poster__v small{flex-basis:100%;font-size:11px}
+/* Überblick in Sätzen (Owner 06.12.2026): breite Karte mit einem Satz; Logo und Name oben, Satz, darunter Zahl mit Zeitraum und Verlauf. */
+.dp-poster.dp-poster--s{width:268px}
+.dp-poster--s .dr-poster__a{display:grid;grid-template-columns:44px 1fr auto;grid-template-areas:"logo name name" "satz satz satz" "zahl zahl chart";align-items:center;column-gap:10px;row-gap:10px;height:100%;padding:14px;box-sizing:border-box}
+.dp-poster--s .vu-logo-tile{grid-area:logo}
+.dp-poster--s .dr-poster__n{grid-area:name;margin-top:0;font-size:16px;line-height:1.2;text-align:left;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.dp-poster--s .dr-poster__s{grid-area:satz;align-self:start;min-height:3.9em;font-size:14px;font-weight:600;line-height:1.3;color:var(--vu-ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.dp-poster--s .dr-poster__v{grid-area:zahl;flex-direction:column;align-items:flex-start;gap:3px;margin-top:0}
+.dp-poster--s .dr-poster__v small{flex-basis:auto;font-weight:700;color:var(--vu-mute);white-space:nowrap}
+.dp-poster--s .dr-poster__ch{grid-area:chart;justify-self:end;width:104px;margin:0}
+@media (min-width:900px){.dp-poster.dp-poster--s{width:300px}}
 .dp-seen{display:block;margin-top:8px;font-size:11px;font-weight:700;color:var(--vu-mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* Top 10 heute (Prototyp „top10“): Ziffer 104 px als Umriss, Poster davor */
@@ -382,6 +397,7 @@ html body #v2-main .dp-home .dp-tabs .dp-tab.on{background:var(--vu-ink);color:v
 .dp-home .dr-t10__n{margin-right:-10px;padding:0 0 0 4px;font-size:104px;font-weight:900;letter-spacing:-.045em;line-height:.82;color:var(--vu-inv);-webkit-text-stroke:2.5px var(--vu-ink)}
 :root[data-theme=dark] .dp-home .dr-t10__n{color:#000;-webkit-text-stroke-color:#c8f531}
 .dp-home .dr-t10 .dr-poster{width:128px}
+.dp-home .dr-t10 .dr-poster.dp-poster--s{width:248px}
 
 /* Themen (Prototyp „tposter“): 150 × 204, Symbol 74, Name, Balken, „x von y im Plus“ */
 .dp-theme{flex:none;width:150px;height:204px;display:flex;flex-direction:column;justify-content:space-between;scroll-snap-align:start}
@@ -521,3 +537,22 @@ html body.dv2 .v2-home:has(>.dp-home){padding-bottom:0}
   .dv3 .dv3-tlist,.dv3 .dv3-list{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
   .dv3 .dv3-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px;align-items:start}
 }
+
+/* Reel des Tages (Owner 07.12.2026): große dunkle Karte wie das Reel-Titelbild, Limette als Akzent. */
+.dr-reel{margin-top:28px}
+.dr-reel__card{display:flex;flex-direction:column;gap:10px;padding:22px 20px 18px;border-radius:28px;text-decoration:none;color:#f4f4f1;
+  background:radial-gradient(120% 90% at 100% 0%,rgb(200 245 49/.34),rgb(200 245 49/0) 60%),#0f0f12;box-shadow:inset 0 0 0 1.5px rgb(200 245 49/.55)}
+.dr-reel__card:hover,.dr-reel__card:focus-visible{box-shadow:inset 0 0 0 2px #c8f531;outline:none}
+.dr-reel__kick{display:flex;align-items:center;gap:7px;color:#c8f531;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.dr-reel__kick i{width:8px;height:8px;border-radius:99px;background:#c8f531;box-shadow:0 0 0 4px rgb(200 245 49/.22)}
+.dr-reel__hook{font-size:26px;line-height:1.12;font-weight:900;letter-spacing:-.025em;min-height:2.24em}
+.dr-reel__hook mark{background:#c8f531;color:#000;border-radius:7px;padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.dr-reel__sub{color:#b9b9b3;font-size:14px;line-height:1.4;min-height:2.8em}
+.dr-reel__go{display:flex;align-items:center;gap:12px;margin-top:4px;font-weight:900;font-size:17px}
+.dr-reel__play{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#c8f531;color:#000;position:relative;isolation:isolate}
+/* Puls nur über transform/opacity eines Pseudo-Elements: läuft auf dem Compositor. Vorher box-shadow-Animation = 60 Style-/Paint-Durchläufe je Sekunde im Hauptthread, auch außerhalb des Bildes (Discover im Leerlauf 439 ms/s bei CPU 4x, 17.12.2026). */
+.dr-reel__play::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:50%;background:rgb(200 245 49/.55);opacity:0;animation:dr-reel-pulse 2.4s ease-out infinite}
+.dr-reel__all{display:inline-flex;align-items:center;gap:4px;margin-top:10px;font-weight:800;font-size:14px;color:inherit;text-decoration:none}
+@keyframes dr-reel-pulse{0%{transform:scale(1);opacity:1}70%{transform:scale(1.538);opacity:0}100%{transform:scale(1.538);opacity:0}}
+@media(min-width:768px){.dr-reel__hook{font-size:32px}}
+@media(prefers-reduced-motion:reduce){.dr-reel__play::before{animation:none}}

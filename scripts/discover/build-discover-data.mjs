@@ -36,7 +36,8 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 import { ohneKarte } from "./not-delivered.mjs";
-import { MAJOR_GROUPS, SECTORS, sectorFromSic } from "../../products/screener/producer/sic.mjs";
+import { loadThemeMembership } from "./theme-membership-input.mjs";
+import { MAJOR_GROUPS, SECTORS, sectorForIssuer } from "../../products/screener/producer/sic.mjs";
 
 const require = createRequire(import.meta.url);
 const here = dirname(fileURLToPath(import.meta.url));
@@ -104,26 +105,35 @@ const THEMES = readJSON(join(root, "discover", "config", "themes.json"));
    ist das die vollstaendige, ranglose Zugehoerigkeit: die Grundlage fuer
    einen spaeteren Filter/Screener nach Themenwelt, der jeden Titel
    findet und nicht nur die Spitze einer Reihe. */
+/* Zugehoerigkeit nach Regel (Owner 06.12.2026, discover/engines/theme-membership.js): zwei Stufen. "kern" = Liste,
+   Branchencode oder tragender Bezug in der Geschaeftsbeschreibung; "erweitert" = deutlicher Bezug. Ein Feld je Aktie
+   (stock.themes mit tier), das Discover, Screener und alle weiteren Bereiche lesen. */
+const THEME_MEMBERSHIP = loadThemeMembership(root);
 const THEME_INDEX = (function () {
-  const map = new Map();
-  for (const t of THEMES.themes || []) {
-    for (const symbol of t.tickers || []) {
-      if (!map.has(symbol)) map.set(symbol, []);
-      map.get(symbol).push({ id: t.id, rowId: "thema-" + t.id, title: t.title, world: t.world || null });
-    }
+  const map = new Map(), byId = new Map((THEMES.themes || []).map((t) => [t.id, t]));
+  for (const symbol of Object.keys(THEME_MEMBERSHIP.byTicker)) {
+    /* Kern vor erweitert, sonst Reihenfolge der Themenliste. */
+    const ms = THEME_MEMBERSHIP.byTicker[symbol];
+    map.set(symbol, ms.filter((m) => m.tier === "kern").concat(ms.filter((m) => m.tier !== "kern")).map((m) => {
+      const t = byId.get(m.id);
+      return { id: t.id, rowId: "thema-" + t.id, title: t.title, world: t.world || null, tier: m.tier };
+    }));
   }
   return map;
 })();
 
 /* Die Reihen: die der Methodik plus eine je Themenwelt. Themenreihen
    entstehen aus derselben Maschine wie alle anderen (buildRow) - mit
-   einer Aufnahmeregel, die "steht in der Themenliste" heisst, und einer
-   Sortierung nach Kennzahl. Was auf der Karte steht, ist gerechnet. */
+   einer Aufnahmeregel, die "gehoert zum Kern des Themas" heisst, und einer
+   Sortierung nach Kennzahl. Was auf der Karte steht, ist gerechnet. Die Reihe
+   liefert die ersten THEME_ROW_LIMIT Karten; coverage.matched und
+   themeMembers zaehlen alle, die vollstaendige Liste zeigt der Screener. */
+const THEME_ROW_LIMIT = 50;
 function themeRows() {
   return (THEMES.themes || []).map((t) => ({
     id: "thema-" + t.id, title: t.title, subtitle: t.lead, theme: t.id, editorial: true,
-    sort: "leadershipScore", direction: "desc", limit: 30, require: ["leadershipScore"],
-    filter: "thema", tickers: t.tickers, world: t.world || "sectors", microRange: "6M",
+    sort: "leadershipScore", direction: "desc", limit: THEME_ROW_LIMIT, require: ["leadershipScore"],
+    filter: "thema", tickers: THEME_MEMBERSHIP.byTheme[t.id].kern, erweitert: THEME_MEMBERSHIP.byTheme[t.id].erweitert, world: t.world || "sectors", microRange: "6M",
     minMembers: isNum(THEMES.minMembers) ? THEMES.minMembers : 5
   }));
 }
@@ -441,6 +451,15 @@ function pickFactorsFile() {
 /* SEC-SIC je Ticker (quant/data/product/sic-peer-taxonomy-v1.json, Erzeuger
    scripts/quant/build-sic-peer-taxonomy.mjs). Fehlt die Datei, bleibt die
    Branche leer - geraten wird nichts. */
+/* Finanzfirmen nach SIC (Banken, Kreditinstitute, Wertpapierhandel, Versicherungen, Holdings; ohne Immobilien und
+   REIT 6798): dort ist ein Gewinn ueber dem SEC-Umsatz ein Zeichen fuer ein unvollstaendiges Umsatzkonzept. */
+let sicIndexCache = null;
+function istFinanzfirma(ticker) {
+  if (!sicIndexCache) sicIndexCache = loadSicIndex();
+  const c = Number(sicIndexCache.get(ticker));
+  return Number.isInteger(c) && ((c >= 6000 && c <= 6499) || (c >= 6700 && c <= 6797));
+}
+
 function loadSicIndex() {
   const map = new Map();
   const pfad = join(root, "quant", "data", "product", "sic-peer-taxonomy-v1.json");
@@ -462,8 +481,8 @@ const SECTOR_LABEL_DE = {
 };
 
 /** Sektor und Branche zur Anzeige: {sectorLabel, industry, classificationSource}. */
-function classificationFor(sector, sic4) {
-  const sicSector = sic4 ? sectorFromSic(sic4) : null;
+function classificationFor(sector, sic4, ticker) {
+  const sicSector = sic4 || ticker ? sectorForIssuer(sic4, ticker) : null;
   const gruppe = sic4 ? sic4.slice(0, 2) : null;
   const industry = gruppe && gruppe !== "99" ? (MAJOR_GROUPS[gruppe] || null) : null;
   const kuratiert = sector ? (SECTOR_LABEL_DE[sector] || sector) : null;
@@ -594,7 +613,7 @@ function buildRealUniverse(nameMap, goldenBars, compactSeries) {
          Screener, products/screener/producer/sic.mjs). `sector`/`sectorStatus`
          bleiben unberuehrt - Ranglisten und "Im Blick" rechnen weiter nur mit
          der kuratierten Zuordnung. */
-      ...classificationFor(sec.sector || ref.sector || (named && named.sector) || null, sicByTicker.get(sec.ticker)),
+      ...classificationFor(sec.sector || ref.sector || (named && named.sector) || null, sicByTicker.get(sec.ticker), sec.ticker),
       /* Absolute Kursniveaus realer Titel bleiben nach der
          Redistributionsregel des Bestandssystems zurueck. Die Card zeigt
          deshalb keinen Preis - und sagt warum, statt eine Null. */
@@ -741,7 +760,7 @@ function attachFundamentals(stock, model) {
   m.f_marginExpansion3y = v(sig.marginExpansion3y);
   const latest = Fundamentals.latest(model, fopts);
   m.f_roe = latest.derived && isNum(latest.derived.roe) ? latest.derived.roe : null;
-  const g = Unternehmen.ausConsumerBundle(model, { preis: Contract.valueOf(stock.price), preisStatus: Contract.statusOf(stock.price) });
+  const g = Unternehmen.ausConsumerBundle(model, { preis: Contract.valueOf(stock.price), preisStatus: Contract.statusOf(stock.price), veraltet: stale, finanz: istFinanzfirma(stock.symbol) });
   m.f_revenueGrowthTTM = isNum(g.umsatzWachstum) ? g.umsatzWachstum : null;
   /* Bewertung: Kurs x Aktien gegen Umsatz/FCF, Kurs gegen Gewinn je Aktie.
      Basis (TTM oder FY) steht dran; nichts wird gemischt. */
@@ -833,9 +852,31 @@ function splitBestaetigt(model, gemeldet, splits) {
   if (Math.abs(q.v / erwartet - 1) > 0.15) return null;
   return Object.assign({}, q, { splitFaktor: faktor, splitTag: letzter });
 }
-function currentShares(model) {
+/* Schutz gegen Teilzahlen (Audit 09.12.2026): Bei mehreren Aktienklassen nennt das 10-Q-Deckblatt oft nur die
+   boersennotierte Klasse (Mobileye: 252 Mio. Klasse A von 813 Mio.). Liegt die Quartalszahl unter 60 % der juengsten
+   verwaesserten Jahreszahl (umgerechnet um eindeutige Splits dazwischen), zaehlt sie nicht. Kapitalerhoehungen nach
+   oben bleiben erlaubt. */
+const SHARE_PARTIAL_FLOOR = 0.6;
+function quartalsAktien(model, splits) {
+  const rows = model.quarterly && model.quarterly.shares_outstanding;
+  const q = rows && rows.length ? rows[rows.length - 1] : null;
+  if (!q || !isNum(q.v) || q.v <= 0 || !q.end) return null;
+  const dil = model.annual.diluted_weighted_average_shares;
+  const ref = dil && dil.length ? dil[dil.length - 1] : null;
+  if (ref && isNum(ref.v) && ref.v > 0 && ref.end) {
+    const faktor = (Array.isArray(splits) ? splits : [])
+      .filter(([tag, f]) => String(tag) > String(ref.end) && String(tag) <= String(q.end) && glatterSplit(f))
+      .reduce((x, [, f]) => x * f, 1);
+    if (q.v < SHARE_PARTIAL_FLOOR * ref.v * faktor) return null;
+  }
+  return q;
+}
+function currentShares(model, splits) {
   const pick = (rows) => (rows && rows.length ? rows[rows.length - 1] : null);
-  const cands = [pick(model.annual.shares_outstanding), pick(model.annual.diluted_weighted_average_shares)]
+  /* Audit 09.12.2026: auch die ausstehende Aktienzahl aus dem juengsten Quartalsbericht (Deckblatt 10-Q) zaehlt; bei
+     gleichem Stichtag gewinnt sie (Reihenfolge, stabile Sortierung). Vorher nur die Jahreszahl: 36 von 56 geprueften
+     Titeln hatten einen veralteten Boersenwert (HBAN nach der Veritex-Uebernahme 1,57 statt 2,02 Mrd. Aktien). */
+  const cands = [quartalsAktien(model, splits), pick(model.annual.shares_outstanding), pick(model.annual.diluted_weighted_average_shares)]
     .filter((r) => r && isNum(r.v) && r.v > 0 && r.end);
   if (!cands.length) return null;
   cands.sort((a, b) => String(b.end).localeCompare(String(a.end)));
@@ -849,7 +890,7 @@ function currentShares(model) {
 function shareBasis(model, preis, avgDollarVolume, splits) {
   const currency = model.units && (model.units.revenue || model.units.net_income || model.units.stockholders_equity || model.units.total_assets) || null;
   if (currency && currency !== "USD") return { ok: false, reason: "NON_USD_REPORTING", currency };
-  const gemeldet = currentShares(model);
+  const gemeldet = currentShares(model, splits);
   if (!gemeldet) return { ok: false, reason: "NO_CURRENT_SHARE_COUNT" };
   const aktien = splitBestaetigt(model, gemeldet, splits) || gemeldet;
   const mcap = preis * aktien.v;
@@ -1295,6 +1336,12 @@ function rowMembers(universe, rowId) {
   }
   return MEMBER_CACHE.get(key);
 }
+function themeMemberCounts(universe, config) {
+  const kern = new Set(config.tickers || []), erw = new Set(config.erweitert || []);
+  let k = 0, e = 0;
+  for (const s of universe.stocks) { if (kern.has(s.symbol)) k++; else if (erw.has(s.symbol)) e++; }
+  return { kern: k, erweitert: e, rule: THEME_MEMBERSHIP.version };
+}
 function buildRow(universe, config) {
   const sets = (config.memberOf || []).map((id) => rowMembers(universe, id));
   const memberCount = (sym) => sets.reduce((n, set) => n + (set.has(sym) ? 1 : 0), 0);
@@ -1399,6 +1446,8 @@ function buildRow(universe, config) {
     microRange: config.microRange || "6M",
     rule: config.rule || null,
     theme: config.theme || null,
+    /* Themenreihen: alle Aktien des Universums je Stufe (nicht nur die mit Karte). */
+    ...(config.filter === "thema" ? { themeMembers: themeMemberCounts(universe, config) } : {}),
     editorial: config.editorial === true,
     coverage: {
       universeSize: universe.stocks.length,
@@ -1878,7 +1927,8 @@ function geschaeftszahlen(stock, secFakten, fundamentalsByTicker) {
   const model = fundamentalsByTicker && fundamentalsByTicker.get(stock.symbol);
   if (model) {
     return Unternehmen.ausConsumerBundle(model, {
-      preis: Contract.valueOf(stock.price), preisStatus: Contract.statusOf(stock.price)
+      preis: Contract.valueOf(stock.price), preisStatus: Contract.statusOf(stock.price), veraltet: Fundamentals.staleness(model),
+      finanz: istFinanzfirma(stock.symbol)
     });
   }
   const fakten = secFakten.get(stock.symbol);
@@ -2254,7 +2304,7 @@ for (const universe of universes) {
     rowsById.set(config.id, Object.assign({}, row, { config }));
     rows.push({ rowId: row.rowId, title: row.title, subtitle: row.subtitle,
                 returned: row.coverage.returned, matched: row.coverage.matched,
-                theme: config.theme || null,
+                theme: config.theme || null, ...(row.themeMembers ? { themeMembers: row.themeMembers } : {}),
                 /* Karten, die mit dem letzten Handelstag neu in der Reihe stehen (Regel 3 der Startseite). */
                 neu: row.cards.filter((c) => c.firstSeen && c.firstSeen === universe.asOf).length });
   }
@@ -2310,6 +2360,10 @@ for (const universe of universes) {
   const chunkMaxBytes = (METHODOLOGY.home && METHODOLOGY.home.chunkMaxBytes) || 300 * 1024;
   const stuecke = [];
   let rest = home.surfaces.slice();
+  /* Ladezeit 11.12.2026: Die Eingangsflaeche (hero) steht allein im ersten Stueck. Die Startseite wartet fuer das Poster nur auf sie
+     (discover/ui/reihen.js#home, heroP); vorher lud sie dafuer das ganze erste Stueck (live 34 KB uebertragen, 285 KB dekodiert, davon
+     22 KB hero) im geteilten Startfenster. Die uebrigen Stuecke folgen nach chunkSizes wie bisher (Strategien-Seite liest alle). */
+  if (rest.length > 1 && rest[0].type === "hero") stuecke.push([rest.shift()]);
   for (let i = 0; rest.length; i++) {
     const n = i < chunkSizes.length ? chunkSizes[i] : rest.length;
     const teil = [];
@@ -2375,8 +2429,14 @@ for (const universe of universes) {
      holt der Intraday-Ingest (scripts/market/ingest-intraday.mjs
      --scope=discover) waehrend der Sitzung Snapshots. Der Rest des
      Universums bekommt seinen Tagesverlauf nach Handelsschluss. */
+  /* Neu an der Boerse: die schlanke Seite steht im Index (unten), damit die Aktienseite sie statt der Master-Ansicht oeffnet. */
+  const kurzSeiten = universe.kind === "real" ? kurzhistorieSeiten(universe) : [];
+  KURZ_SEITEN.set(universe.universeId, kurzSeiten);
   if (universe.kind === "real") {
     const live = new Set();
+    /* Neuemissionen (Owner 15.12.2026, ANT) stehen auf keiner Flaeche (kein Score, keine Reihe), sind aber gefragt:
+       sie bekommen den Tagesverlauf waehrend der Sitzung wie die Titel der Discover-Flaechen. */
+    kurzSeiten.forEach((k) => live.add(k.stock.symbol));
     for (const [, row] of rowsById) (row.cards || []).forEach((c) => live.add(c.symbol));
     sectorPayload.forEach((sp) => sp.cards.forEach((c) => live.add(c.symbol)));
     featured.forEach((f) => live.add(f.symbol));
@@ -2384,7 +2444,7 @@ for (const universe of universes) {
     write(`live-scope/${universe.universeId}.json`, {
       universeId: universe.universeId, generatedAt: universe.generatedAt, asOf: universe.asOf,
       count: live.size, symbols: [...live].sort(),
-      note: "Titel auf Discover-Flaechen. Umfang des Intraday-Ingests waehrend der Sitzung; " +
+      note: "Titel auf Discover-Flaechen und Neuemissionen (Kurzhistorie). Umfang des Intraday-Ingests waehrend der Sitzung; " +
             "gelesen von scripts/market/ingest-intraday.mjs --scope=discover."
     });
     console.log(`     ${universe.universeId.padEnd(9)} Live-Umfang: ${live.size} Titel`);
@@ -2413,9 +2473,6 @@ for (const universe of universes) {
   /* Suchindex: klein genug fuer einen einzigen Abruf. */
   /* Welche Kuerzel eine Aktienseite tragen - der Vertrag mit dem Company
      Master (scripts/universe/build-sec-universe.mjs liest ihn, main). */
-  /* Neu an der Boerse: die schlanke Seite steht im Index, damit die Aktienseite sie statt der Master-Ansicht oeffnet. */
-  const kurzSeiten = universe.kind === "real" ? kurzhistorieSeiten(universe) : [];
-  KURZ_SEITEN.set(universe.universeId, kurzSeiten);
   write(`stock-index/${universe.universeId}.json`, {
     universeId: universe.universeId,
     /* count = Laenge von symbols (Vertrag fuer prune-dead-refs: count == symbols.length); cardCount = Titel mit voller Karte
@@ -2588,6 +2645,9 @@ function realtimeMeta() {
     basis: intraday.basis || null, checkedAt: intraday.checkedAt || null,
     intraday: verfuegbar ? {
       index: "/quant/data/market/intraday/index.json",
+      /* Startverzeichnis (Ladezeit 10.12.2026, scripts/market/lib/intraday-start-index.mjs): nur genannt, wenn der Intraday-Lauf es
+         schon geschrieben hat; discover/ui/live-hub.js faellt sonst und bei jedem Fehler auf index.json zurueck. */
+      ...(existsSync(join(root, "quant", "data", "market", "intraday", "index-start.json")) ? { startIndex: "/quant/data/market/intraday/index-start.json" } : {}),
       pathPattern: "/quant/data/market/intraday/<sessionDate>/<securityId>.json",
       interval: cfg.interval || "5min", refreshMinutes: cfg.refreshMinutes || 10,
       extendedHours: cfg.extendedHours !== false, provider: "tiingo", venue: "IEX",
@@ -2624,8 +2684,10 @@ const meta = {
   home: homeIndex,
   editorial: {
     recognition: { entries: Object.keys(RECOGNITION).length, source: "discover/config/company-recognition.json" },
-    themes: (THEMES.themes || []).map((t) => ({ id: t.id, title: t.title, members: t.tickers.length })),
-    note: "Bekanntheit und Themen sind redaktionelle Zuordnungen. Sie entscheiden nie, ob ein Titel " +
+    themes: (THEMES.themes || []).map((t) => ({ id: t.id, title: t.title, members: t.tickers.length,
+      kern: THEME_MEMBERSHIP.byTheme[t.id].kern.length, erweitert: THEME_MEMBERSHIP.byTheme[t.id].erweitert.length })),
+    themeRule: { version: THEME_MEMBERSHIP.version, rules: "discover/config/theme-rules.json" },
+    note: "Bekanntheit ist eine redaktionelle Zuordnung, Themen folgen der Regel in themeRule (Liste, Branchencode, Geschäftsbeschreibung). Sie entscheiden nie, ob ein Titel " +
           "in einer Reihe steht - nur, wie weit vorn er innerhalb der qualifizierten Titel gezeigt wird."
   },
   generatedAt: new Date().toISOString(),

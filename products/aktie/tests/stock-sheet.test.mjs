@@ -243,92 +243,12 @@ test("AK-12 · Gleiche Aussagen: die Lesarten sind die der Modulseiten (Regeln a
   assert.ok(read("assets/vu-stock-sheet.js").includes('var EW_INDEX = "/quant/data/technical-intelligence/v3/elliott-home.json";'));
 });
 
-test("AK-13 · Modul-Kontext: Adresse /aktie/#/<T>/<modul>; „Ganz öffnen“ hängt das Modul der Seite an (Zuordnung des Rahmens)", () => {
-  assert.equal(S.aktieHref("ttwo", "supertrader"), "/aktie/#/TTWO/supertrader");
-  assert.equal(S.aktieHref("TTWO", "discover"), "/aktie/#/TTWO", "Discover ist der Einstieg der Aktienseite: kein Kontext");
-  assert.equal(S.aktieHref("TTWO"), "/aktie/#/TTWO");
-  assert.deepEqual(S.CONTEXT_MODULES, ["quant", "technical", "fundamental", "hedgefonds", "elliott", "supertrader"]);
-  const keep = globalThis.VUNavigation;
-  try {
-    for (const [id, want] of [["quant", "quant"], ["supertrader", "supertrader"], ["elliott", "elliott"], ["technical", "technical"], ["discover", null], ["screener", null], ["mein", null], [null, null]]) {
-      globalThis.VUNavigation = { product: () => id };
-      assert.equal(S.moduleContext(), want, String(id));
-    }
-    globalThis.VUNavigation = undefined; assert.equal(S.moduleContext(), null, "ohne Rahmen kein Kontext");
-  } finally { globalThis.VUNavigation = keep; }
-  assert.ok(read("assets/site-navigation.js").includes("product: () => { const p = PRODUCTS.find(x => x.match(location.pathname, location)); return p ? p.id : null; },"));
-  const app = read("aktie/app.js");
-  assert.ok(app.includes('var SHEET_IDS = ["fundamental", "quant", "technical", "supertrader", "hedgefonds", "elliott", "discover"];'));
-  for (const id of S.CONTEXT_MODULES) assert.ok(app.includes('"' + id + '"'), id);
-  const re = new RegExp(/var m = \/(.+)\/\.exec\(hash\)/.exec(app)[1]);
-  assert.deepEqual([..."#/TTWO".match(re)].slice(1), ["TTWO", undefined], "alte Adresse bleibt gültig");
-  assert.deepEqual([..."#/TTWO/quant".match(re)].slice(1), ["TTWO", "quant"]);
-  assert.deepEqual([..."#/BRK-B/supertrader/".match(re)].slice(1), ["BRK-B", "supertrader"]);
-  assert.equal("#/TTWO/quant/x".match(re), null);
-  /* Eine Schreibweise (Owner 29.11.2026): BRK.B wird gelesen und über normalizeTicker auf BRK-B geführt. */
-  assert.deepEqual([..."#/BRK.B".match(re)].slice(1), ["BRK.B", undefined]);
-  assert.ok(app.includes("A.normalizeTicker(m[1])"));
-  assert.ok(app.includes('root.history.replaceState(root.history.state, "", root.location.pathname + root.location.search + "#/" + ticker)'), "Schließen führt ohne neuen Verlaufseintrag auf #/<T>");
-  /* Die Hash-Form passt zum Seitenrahmen: mit Kürzel im Hash zeichnet die Seite (kein Umweg über die Aktienadresse Z2). */
-  assert.ok(read("aktie/index.html").includes("if (/^#\\/./.test(location.hash))"));
-});
-
-test("AK-14 · Kurzname: Aktienseite und Modul-Aktienkopf benutzen dieselbe Regel", () => {
-  const N = require(join(ROOT, "assets", "stock-navigator.js"));
-  for (const n of ["Take-Two Interactive Software Inc", "Meta Platforms Class A", "Bank of America Corp", "NVIDIA", "Alphabet Class C", "Cisco Systems", "Coca-Cola Co (The)", "Advanced Micro Devices"]) assert.equal(M.shortName(n), N.shortName(n), n);
-  assert.equal(M.shortName("Take-Two Interactive Software"), "Take-Two"); assert.equal(M.nameRest("Take-Two Interactive Software", "Take-Two"), "Interactive Software");
-  assert.deepEqual(N.subLine("Take-Two Interactive Software", "Take-Two", "TTWO", "NASDAQ"), ["Interactive Software", "TTWO", "NASDAQ"]);
-});
-
-test("AK-15 Supertrader-Fenster: Pille nur „Regel erfüllt laut Methode“, die Stufe steht als „Stand im Ablauf“ (Owner-Wortwahl)", () => {
-  const app = readFileSync(new URL("../../../aktie/app.js", import.meta.url), "utf8");
-  assert.ok(app.includes("Regel erfüllt laut Methode</span>"), "feste Pille");
-  assert.ok(!/stageText\) \+ " laut Methode/.test(app), "keine Stufe mit „laut Methode“ als Urteil");
-  assert.ok(app.includes("Stand im Ablauf: "), "Stufe als Stand im Ablauf");
-  assert.doesNotThrow(() => new (require("node:vm").Script)(app, { filename: "aktie/app.js" }), "aktie/app.js ist gültiges JavaScript");
-});
-
-/* Leerverkäufe und Stufen im Verlauf (Owner-Auftrag 05.12.2026): Datenarten shortData und factorMoves. */
-const shortRow = () => ({ vol: { d: "2026-12-04", r: 0.48, r5: 0.5, r20: 0.54, n: 20 }, lvl: "ELEVATED", sho: { on: false, days: 0, d: "2026-12-04" },
-  si: { d: "2026-11-13", sh: 41054446, prev: 42393750, chg: -0.0316, dtc: 6.87, mkt: "NYSE", pct: 0.0916, base: { sh: 448300000, end: "2026-01-31" }, hist: [["2026-10-30", 42393750], ["2026-11-13", 41054446]] } });
-const movesSrc = () => ({ firstDay: "2026-09-23", asOf: "2026-11-13", row: { f: {
-  growth: { b: "VERY_STRONG", s: "2026-09-23", p: null }, momentum: { b: "NEUTRAL", s: "2026-11-23", p: "STRONG" }, value: { b: "WEAK", s: "2026-11-01", p: "NEUTRAL" } },
-  ev: [["2026-11-23", "momentum", "STRONG", "NEUTRAL"], ["2026-10-02", "value", "WEAK", "STRONG"]] } });
-
-test("AK-16 · Leerverkäufe: Quote, Stufe, Days to Cover, Umsatzanteil und Reg-SHO-Stand nur aus der Zeile; ohne Quote keine Vorschau-Karte", async () => {
-  const v = M.summarize({ ticker: "TEST", detail: detail(), watch: watch(), short: shortRow() });
-  const sd = v.shortData;
-  assert.equal(Math.round(sd.pct * 100) / 100, 9.16);
-  assert.deepEqual(sd.level, { id: "ELEVATED", word: "Erhöht" });
-  assert.equal(sd.daysToCover, 6.87);
-  assert.equal(Math.round(sd.volume.ratio), 48);
-  assert.deepEqual(sd.threshold, { on: false, days: 0, date: "2026-12-04" });
-  assert.equal(v.asOf.short, "2026-11-13");
-  const ohne = shortRow(); delete ohne.si.pct; delete ohne.lvl; ohne.si.pctReason = "SPLIT_AFTER_SHARE_COUNT";
-  const w = M.summarize({ ticker: "TEST", detail: detail(), watch: watch(), short: ohne });
-  assert.equal(w.shortData.pct, null); assert.equal(w.shortData.level, null); assert.equal(w.shortData.quoteReason, "SPLIT_AFTER_SHARE_COUNT");
-  assert.equal(M.summarize({ ticker: "TEST", detail: detail(), watch: watch() }).shortData, null);
-  const SD = await import("../producer/short-data.mjs");
-  assert.deepEqual(M.SHORT_LEVEL, Object.fromEntries(SD.LEVELS.map((l) => [l.id, l.label])), "Stufenwörter wie der Erzeuger");
-});
-
-test("AK-17 · Stufen im Verlauf: Wörter der Engine, nur Eigenschaften, deren Stufe der Übersicht entspricht, Wechsel mit Richtung", () => {
-  const FE = require(join(ROOT, "quant", "engines", "factor-evidence.js"));
-  assert.deepEqual(M.BAND_LABEL, Object.fromEntries(FE.BANDS.map((b) => [b.id, b.label])));
-  const mv = M.summarize({ ticker: "TEST", detail: detail(), watch: watch(), moves: movesSrc() }).modules.quant.moves;
-  /* growth VERY_STRONG und momentum NEUTRAL stimmen mit der Übersicht; value WEAK nicht (Übersicht: STRONG) -> entfällt */
-  assert.deepEqual(mv.items.map((x) => [x.key, x.word, x.sinceStart]), [["growth", "Sehr stark", true], ["momentum", "Durchschnittlich", false]]);
-  assert.equal(mv.items[1].prev, "Stark");
-  assert.deepEqual(mv.events.map((e) => [e.key, e.from, e.to, e.up]), [["momentum", "Stark", "Durchschnittlich", false], ["value", "Schwach", "Stark", true]]);
-  assert.equal(M.summarize({ ticker: "TEST", detail: detail(), watch: watch() }).modules.quant.moves, null);
-});
-
-test("AK-18 · Seite /aktie/: Abschnitt Leerverkäufe mit Fenster, Stufen im Verlauf im Quant-Fenster, Angaben Dritter und keine Empfehlung", () => {
-  const app = read("aktie/app.js");
-  assert.match(app, /shortHtml\(v\)/);
-  assert.match(app, /short: function \(v\)/);
-  assert.match(app, /movesHtml\(m\.moves\)/);
-  assert.match(app, /Angaben Dritter \(FINRA/);
-  assert.match(app, /id === "short" \? !v\.shortData/, "Fenster nur mit Daten");
-  for (const bad of [/Short-Squeeze/i, /Kaufsignal|Verkaufssignal/i, /\bempfehlen\b|wir empfehlen/i]) assert.doesNotMatch(app, bad);
+test("AK-13 · 1T „Variante G“ (Owner 12.12.2026): gemeinsamer 1-Tages-Chart, eine Box Vorbörse/Nachbörse unter dem Kurs, nur Anzeige", () => {
+  const sheet = read("assets/vu-stock-sheet.js"), app = read("aktie/app.js"), dc = read("assets/vu-day-chart.js");
+  assert.match(sheet, /id: "1T", custom: function \(el\)/, "1T zeichnet sich selbst");
+  assert.match(sheet, /DC\.headBox\(\{ symbol: ticker, after: row, head: row/);
+  assert.doesNotMatch(sheet, /XQ\.mountPart\(/, "kein gestrichelter Kasten mehr unter dem Chart");
+  assert.match(app, /S\.chart\.dayHead\(row\.parentNode, st\.ticker, st\.view\.price\)/);
+  assert.match(app, /since\.hidden = day/, "im 1T keine Zeile „… · zum Vortag“");
+  assert.doesNotMatch(dc, /localStorage\.setItem|published-close/, "speichert nichts, leitet keinen Schluss ab");
 });

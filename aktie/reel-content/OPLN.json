@@ -1,0 +1,85 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "OPLN",
+  "stand": "2026-12-13",
+  "datenstand": "2026-09-30",
+  "hook": "Der Online-Automarkt verdient das meiste Geld mit *Krediten*.",
+  "satz": "Digitaler Großhandelsmarkt für Gebrauchtwagen in Nordamerika und Europa, dazu Kredite für Autohändler über die Tochter AFC.",
+  "karte": "Gebrauchtwagen-Börse für Händler",
+  "bausteine": [
+    { "icon": "car", "name": "Auktionen" },
+    { "icon": "code", "name": "Software" },
+    { "icon": "bank", "name": "Händlerkredit" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Marktplatz", "icon": "car", "umsatz": 1500.8, "gewinn": 47.7, "text": "Online-Auktionen, Software und Dienste rund um Gebrauchtwagen. 1.500,8 Mio. $ Umsatz, 47,7 Mio. $ operativer Gewinn." },
+      { "name": "Finanzierung (AFC)", "icon": "bank", "umsatz": 433.7, "gewinn": 148.9, "text": "Kurzfristige Kredite, mit denen Händler ihren Wagenbestand bezahlen. 433,7 Mio. $ Umsatz, 148,9 Mio. $ operativer Gewinn." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Auktionsgebühren", "icon": "car", "anteil": 43, "text": "Käufer und Verkäufer zahlen Gebühren je verkauftem Fahrzeug, 2025 im Schnitt 357 $." },
+      { "name": "Händlerkredite", "icon": "bank", "anteil": 22, "text": "Zinsen und Gebühren aus den Lagerkrediten der Tochter AFC." },
+      { "name": "Eigene Fahrzeuge", "icon": "box", "anteil": 21, "text": "Wagen, die OPENLANE selbst erwirbt und wieder abgibt: rund 2 % der Stückzahl, aber voller Preis als Umsatz." },
+      { "name": "Software und Dienste", "icon": "code", "anteil": 13, "text": "Software für Händler und Hersteller sowie Dienste wie das Einziehen von Fahrzeugen." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Die Kreditsparte AFC bringt 22 % vom Umsatz. Wie viel Prozent vom operativen Gewinn?",
+    "antwort": 76,
+    "einheit": "%",
+    "text": "148,9 von 196,6 Mio. $ operativem Gewinn kamen 2025 aus der Finanzierung, also rund 76 %."
+  },
+  "staerken": [
+    { "icon": "loop", "titel": "Markt und Kredit aus einer Hand", "kurz": "Kredit für die Wagen vom Marktplatz.", "text": "2025 stammten rund 88 % der von AFC finanzierten Fahrzeuge aus dem Großhandel, über OPENLANE oder andere Plattformen. Händler erwerben und finanzieren so beim selben Anbieter." },
+    { "icon": "chart", "titel": "Großes Volumen", "kurz": "1,47 Mio. Fahrzeuge im Jahr 2025.", "text": "2025 wechselten 1.472.000 Fahrzeuge für 28,8 Mrd. $ den Besitzer. Im dritten Quartal 2026 lag der Warenwert bei rund 10,0 Mrd. $, 38 % mehr als ein Jahr zuvor." },
+    { "icon": "users", "titel": "Breite Kreditbasis", "kurz": "Rund 11.600 aktive Händler.", "text": "AFC hatte Ende 2025 etwa 11.600 aktive Händler. Kein einzelner Händler stand für mehr als 2,5 % des Kreditbestands." }
+  ],
+  "risiken": [
+    { "icon": "bank", "titel": "Kreditausfälle", "kurz": "Händler können nicht zahlen.", "text": "Fallen Händler aus, etwa in einer schwachen Wirtschaft oder bei fallenden Gebrauchtwagenpreisen, trägt AFC die Verluste. 2025 lag die Risikovorsorge bei 37,3 Mio. $." },
+    { "icon": "users", "titel": "Starker Wettbewerb", "kurz": "ACV, physische Auktionen, Banken.", "text": "Der Marktplatz konkurriert mit ACV Auctions und klassischen Auktionshäusern, AFC mit NextGear Capital, Banken und anderen Kreditgebern." },
+    { "icon": "pct", "titel": "Zinsen und Finanzierung", "kurz": "AFC refinanziert sich am Markt.", "text": "AFC verkauft Forderungen in Verbriefungen weiter, die Programme wurden im September 2026 bis Januar 2030 verlängert. Unruhe an diesem Markt kann die Zinsmarge schmälern." }
+  ],
+  "quiz": {
+    "frage": "Unter welchem Börsenkürzel war die Firma bis Dezember 2025 gelistet?",
+    "optionen": ["CARS", "KAR", "ACVA"],
+    "richtig": 1,
+    "text": "Im Dezember 2025 wechselte das Kürzel an der NYSE von KAR zu OPLN, passend zur Marke OPENLANE."
+  },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Autohändler, Hersteller und Vermieter als Käufer und Verkäufer; Händler leihen sich Geld bei AFC." },
+      { "icon": "car", "titel": "Wofür", "text": "Online-Auktionen für Gebrauchtwagen, Software und kurzfristige Lagerkredite." },
+      { "icon": "wallet", "titel": "Wie das Geld fließt", "text": "Gebühr je verkauftem Fahrzeug (2025 im Schnitt 357 $), dazu Zinsen aus Krediten." }
+    ],
+    "beleg": [0, 1]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["netzwerk"],
+    "satz": "Die meisten Leasingrückläufer Nordamerikas werden laut Bericht zuerst und exklusiv auf OPENLANE angeboten; 2025 wechselten dort 1.472.000 Fahrzeuge den Besitzer.",
+    "vergleich": [
+      { "name": "Manheim", "text": "Physische Auktionen; laut Bericht der stärkste Wettbewerber in den USA." },
+      { "name": "ACV Auctions", "text": "Rein digitaler Marktplatz für Händler; vom Bericht als Wettbewerber genannt." },
+      { "name": "NextGear Capital", "text": "Händlerkredite; nennt der Bericht als Wettbewerber der Tochter AFC." }
+    ],
+    "begruendung": "Der Vorsprung gilt bei Leasingrückläufern. Bei rund 15 Mio. Fahrzeugen im US- und Kanada-Großhandel ist die Firma nur einer von mehreren Anbietern; die Betriebsmarge lag 2025 bei 10,2 %.",
+    "beleg": [0, 5]
+  },
+  "zuletzt": [
+    { "datum": "2026-09-25", "art": "sonstiges", "text": "Die Verbriefungsprogramme der Kredittochter AFC wurden bis Januar 2030 verlängert.", "beleg": [4] },
+    { "datum": "2026-11-04", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 561,2 Mio. $ nach 498,4 Mio. $, Warenwert rund 10,0 Mrd. $ (plus 38 %).", "beleg": [3] }
+  ],
+  "belege": [
+    { "titel": "OPENLANE: Jahresbericht 2025 (Form 10-K, Segmente, Erlöse, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1395942/000139594226000006/opln-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "OPENLANE: Ergebnis-Mitteilung viertes Quartal und Gesamtjahr 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1395942/000139594226000005/exhibit991-q42025earningsr.htm", "abgerufen": "2026-12-06" },
+    { "titel": "OPENLANE: Quartalsbericht drittes Quartal 2026 (Form 10-Q, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1395942/000139594226000037/opln-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "OPENLANE: Ergebnisse drittes Quartal 2026 (Pressemitteilung, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1395942/000139594226000036/exhibit991-q32026earningsr.htm", "abgerufen": "2026-12-09" },
+    { "titel": "OPENLANE: Verlängerung der Verbriefungsprogramme (Form 8-K, 28.09.2026, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1395942/000139594226000033/opln-20260925.htm", "abgerufen": "2026-12-09" },
+    { "titel": "SEC: OPENLANE, Kennzahlen über die XBRL-Schnittstelle (Betriebsergebnis, Umsatz 2025)", "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001395942.json", "abgerufen": "2026-12-13" }
+  ]
+}

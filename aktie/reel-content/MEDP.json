@@ -1,0 +1,72 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "MEDP",
+  "stand": "2026-12-13",
+  "datenstand": "2026-09-30",
+  "hook": "Wer kein eigenes Labor hat, lässt hier seine *Studien* machen.",
+  "satz": "Medpace plant und führt klinische Studien im Auftrag von Pharma- und Biotechfirmen durch, vom ersten Test am Menschen bis zur Zulassung.",
+  "karte": "Auftragsforscher für Biotech",
+  "bausteine": [
+    { "icon": "flask", "name": "Studien" },
+    { "icon": "search", "name": "Labore" },
+    { "icon": "users", "name": "Fachärzte" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Kleine Biopharma-Firmen", "icon": "flask", "anteil": 82, "text": "Junge Firmen ohne eigene Studienabteilung geben die ganze Studie in Auftrag." },
+      { "name": "Mittelgroße Firmen", "icon": "building", "anteil": 13, "text": "Mittelgroße Biopharma-Unternehmen mit einzelnen ausgelagerten Studien." },
+      { "name": "Übrige Kunden", "icon": "dots", "anteil": 5, "text": "Der Rest, darunter große Pharmakonzerne. Rechnerisch aus den beiden anderen Angaben." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz kommen von kleinen Biopharma-Firmen?",
+    "antwort": 82,
+    "einheit": "%",
+    "text": "82 % laut Jahresbericht 2025. Weitere 13 % kamen von mittelgroßen Biopharma-Firmen."
+  },
+  "staerken": [
+    { "icon": "up", "titel": "Kräftiges Wachstum", "kurz": "Plus 16,9 % in neun Monaten 2026.", "text": "In den ersten neun Monaten 2026 stieg der Umsatz um 16,9 % auf 2.130 Mio. $, nach plus 20,0 % im Jahr 2025. Im dritten Quartal waren es plus 8,5 %." },
+    { "icon": "box", "titel": "Volles Auftragsbuch", "kurz": "Rund 3,2 Mrd. $ Auftragsbestand.", "text": "Ende September 2026 lagen Aufträge über 3.167 Mio. $ vor. Rund 2,0 Mrd. $ davon sollen binnen zwölf Monaten Umsatz werden. Neue Aufträge im dritten Quartal: 873 Mio. $." },
+    { "icon": "users", "titel": "Viele Kunden, keiner dominiert", "kurz": "Kein Kunde über 10 % vom Umsatz.", "text": "2025 brachte kein einzelner Kunde 10 % oder mehr vom Umsatz. Die zehn größten Kunden kamen zusammen auf rund 35 %." }
+  ],
+  "risiken": [
+    { "icon": "dollar", "titel": "Kunden brauchen frisches Geld", "kurz": "Biotech lebt von Investoren.", "text": "82 % vom Umsatz kommen von kleinen Biopharma-Firmen. Bekommen sie weniger Geld von Investoren, starten sie weniger Studien." },
+    { "icon": "down", "titel": "Stornierte Aufträge", "kurz": "Studien können abgebrochen werden.", "text": "Die meisten Kunden können Verträge mit 30 Tagen Frist kündigen. Im vierten Quartal 2025 lagen die Stornierungen laut Unternehmen so hoch wie seit über einem Jahr nicht." },
+    { "icon": "key", "titel": "Viel Macht beim Gründer", "kurz": "Chef, Präsident und Großaktionär.", "text": "August Troendle kontrolliert laut Jahresbericht rund 19,0 % der Aktien. Seit dem Ruhestand von Präsident Jesse Geiger Ende Mai 2026 ist er neben Chef auch wieder Präsident." }
+  ],
+  "quiz": {
+    "frage": "Was macht Medpace für seine Kunden?",
+    "optionen": ["Medikamente herstellen", "Klinische Studien führen", "Apotheken beliefern"],
+    "richtig": 1,
+    "text": "Medpace führt klinische Studien im Auftrag durch. Die Medikamente gehören den Kunden."
+  },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Biopharma-Firmen: 82 % vom Umsatz 2025 kamen von kleinen, 13 % von mittelgroßen." },
+      { "icon": "flask", "titel": "Wofür", "text": "Planung und Durchführung klinischer Studien (Phase I–IV), rund 6.200 Beschäftigte in 46 Ländern." },
+      { "icon": "wallet", "titel": "Wie das Geld fließt", "text": "Meist Festpreis je Studie; Auftragsbestand Ende September 2026: 3,17 Mrd. $." }
+    ],
+    "beleg": [0, 2]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Kleine Biotechfirmen ohne eigene Studienabteilung geben die ganze Studie ab: 82 % vom Umsatz 2025. Doch die meisten Verträge sind mit 30 Tagen Frist kündbar.",
+    "vergleich": [
+      { "name": "IQVIA", "text": "Nennt der Jahresbericht als großen Wettbewerber unter den Auftragsforschern für klinische Studien." },
+      { "name": "ICON", "text": "Ebenfalls im Jahresbericht genannter Wettbewerber; die Branche gilt dort als zersplittert." }
+    ],
+    "beleg": [0]
+  },
+  "zuletzt": [
+    { "datum": "2026-10-21", "art": "ergebnis", "text": "Medpace meldet das dritte Quartal 2026 mit 8,5 % mehr Umsatz; der Vorstand bewilligt ein neues Rückkaufprogramm bis 1,0 Mrd. $.", "beleg": [4, 2] }
+  ],
+  "belege": [
+    { "titel": "Medpace Holdings: Jahresbericht Form 10-K für 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1668397/000166839726000006/medp-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Medpace Holdings, Inc. Reports Fourth Quarter and Full Year 2025 Results (Business Wire)", "url": "https://www.businesswire.com/news/home/20260209247649/en/Medpace-Holdings-Inc.-Reports-Fourth-Quarter-and-Full-Year-2025-Results", "abgerufen": "2026-12-06" },
+    { "titel": "Medpace Holdings: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1668397/000166839726000036/medp-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Medpace Holdings: Form 8-K vom 21.04.2026, Rücktritt des Präsidenten (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1668397/000166839726000017/medp-20260421.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Medpace Holdings: Form 8-K vom 21.10.2026, Ergebnisse drittes Quartal und neues Rückkaufprogramm (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1668397/000166839726000034/medp-20261020.htm", "abgerufen": "2026-12-09" }
+  ]
+}

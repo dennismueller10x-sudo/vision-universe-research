@@ -1,0 +1,87 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "SEB",
+  "stand": "2026-12-13",
+  "datenstand": "2026-10-03",
+  "hook": "Ein Schweinefleisch-Konzern, der mit *Getreide* mehr umsetzt als mit Fleisch.",
+  "satz": "Ein Mischkonzern aus Schweinezucht, Getreidehandel mit Mühlen in Afrika und Südamerika, Containerschiffen, Biodiesel und Kraftwerksschiffen.",
+  "karte": "Agrar-, Schiffs- und Energie-Mix",
+  "bausteine": [
+    { "icon": "food", "name": "Schweine" },
+    { "icon": "globe", "name": "Getreidehandel" },
+    { "icon": "box", "name": "Frachtschiffe" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Getreidehandel, Mühlen", "icon": "globe", "umsatz": 5173, "gewinn": 143, "text": "Handel mit Getreide und Ölsaaten, Standorte in 26 Ländern, vor allem Afrika und Südamerika. 143 Mio. $ operativer Gewinn." },
+      { "name": "Schweinefleisch", "icon": "food", "umsatz": 2018, "gewinn": 67, "text": "Eigene Schweinezucht und ein Schlachtbetrieb in Oklahoma. Rund 25 % gehen ins Ausland. 67 Mio. $ operativer Gewinn." },
+      { "name": "Frachtschiffe", "icon": "box", "umsatz": 1605, "gewinn": 165, "text": "Containerverkehr zwischen den USA und 27 Ländern in Karibik und Lateinamerika. 165 Mio. $ operativer Gewinn." },
+      { "name": "Biokraftstoffe", "icon": "drop", "umsatz": 605, "gewinn": -127, "text": "Biodiesel und erneuerbarer Diesel aus Tierfetten und Pflanzenölen. 127 Mio. $ operativer Verlust." },
+      { "name": "Sonstiges", "icon": "bolt", "umsatz": 345, "gewinn": -9, "text": "Zwei Kraftwerksschiffe in der Dominikanischen Republik, Zucker in Argentinien und Zentrale. Zusammen 9 Mio. $ Verlust." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Karibik, Lateinamerika", "icon": "globe", "anteil": 45, "text": "4,4 Mrd. $ Umsatz nach Lieferort, vor allem Fracht, Getreide und Strom." },
+      { "name": "Afrika", "icon": "globe", "anteil": 26, "text": "2,5 Mrd. $ Umsatz, vor allem Getreide, Mehl und Futter aus eigenen Mühlen." },
+      { "name": "USA", "icon": "pin", "anteil": 22, "text": "2,1 Mrd. $ Umsatz, vor allem Schweinefleisch und Biokraftstoffe." },
+      { "name": "Kanada und Mexiko", "icon": "pin", "anteil": 4, "text": "341 Mio. $ Umsatz in den Nachbarländern." },
+      { "name": "Rest der Welt", "icon": "dots", "anteil": 3, "text": "Asien, Europa und Sonstige, zusammen 328 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Seaboard ist ein US-Konzern. Wie viel Prozent des Umsatzes entstehen in den USA?",
+    "antwort": 22,
+    "einheit": "%",
+    "text": "Nur 2,1 von 9,7 Mrd. $ Umsatz wurden 2025 in den USA geliefert, 22 %. Der größte Teil geht nach Lateinamerika und Afrika."
+  },
+  "staerken": [
+    { "icon": "loop", "titel": "Alles aus einer Hand", "kurz": "Vom Ferkel bis zum Schlachtbetrieb.", "text": "Die Schweinesparte züchtet, mästet und schlachtet selbst. Die Getreidesparte kauft, verschifft und vermahlt die Ware mit eigenen Schiffen und Mühlen." },
+    { "icon": "scale", "titel": "Breite Aufstellung", "kurz": "Sechs Sparten, viele Märkte.", "text": "Fleisch, Getreide, Fracht, Kraftstoffe und Strom laufen unabhängig voneinander. Bis Anfang Oktober 2026 machte Schweinefleisch 56 Mio. $ operativen Verlust, Biokraftstoffe 105 Mio. $ Gewinn." },
+    { "icon": "star", "titel": "Beteiligung an Butterball", "kurz": "52,5 % am Truthahn-Hersteller.", "text": "Seaboard hält 52,5 % an Butterball, einem US-Hersteller von Truthahn. Die Beteiligung wird nur anteilig im Ergebnis erfasst." }
+  ],
+  "risiken": [
+    { "icon": "chart", "titel": "Schwankende Rohstoffpreise", "kurz": "Futter, Getreide und Fette.", "text": "Mais und Sojaschrot sind der größte Kostenblock der Schweinezucht. Die Sparte schwankt stark. Im dritten Quartal 2026 machte sie 80 Mio. $ Verlust, ein Jahr zuvor 58 Mio. $ Gewinn." },
+    { "icon": "health", "titel": "Tierkrankheiten", "kurz": "Seuchen treffen Herde und Export.", "text": "Krankheiten können Schweine und Truthähne treffen, die Produktion senken und Ausfuhren stoppen. 2025 sank der Absatz auch wegen Krankheiten." },
+    { "icon": "globe", "titel": "Länderrisiken", "kurz": "Viel Geschäft in Schwellenländern.", "text": "Mühlen in Afrika und Südamerika und Strom in der Dominikanischen Republik hängen an Währungen, Politik und Zahlungen staatlicher Abnehmer." }
+  ],
+  "quiz": {
+    "frage": "An welcher bekannten Truthahn-Marke hält Seaboard 52,5 %?",
+    "optionen": ["Butterball", "Jennie-O", "Perdue"],
+    "richtig": 0,
+    "text": "Seaboard hält 52,5 % an Butterball und erfasst die Beteiligung als eigene Sparte „Turkey“."
+  },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "globe", "titel": "Wer zahlt", "text": "Käufer in den USA und im Ausland, Strom an staatliche Verteiler; kein Kunde mit 10 % vom Umsatz." },
+      { "icon": "food", "titel": "Wofür", "text": "Schweinefleisch, Getreide, Mehl, Containerfracht, Biodiesel und Strom, dazu Anteil an Butterball." },
+      { "icon": "loop", "titel": "Wie das Geld fließt", "text": "Verkauf je Lieferung und Fracht je Sendung; Preise folgen Rohstoffmärkten und Frachtraten." }
+    ],
+    "beleg": [0]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Fleisch, Fracht und Biokraftstoffe konkurrieren laut Bericht über den Preis; die operative Marge lag 2019 bis 2025 zwischen minus 0,9 und 5,8 %.",
+    "worauf": [
+      { "icon": "chart", "titel": "Rohstoff- und Fleischpreise", "text": "Schweine-, Getreide- und Biodiesel-Preise bestimmen das Ergebnis; Schweinesparte im 3. Quartal 2026: 80 Mio. $ Verlust." },
+      { "icon": "scale", "titel": "Wettbewerb über den Preis", "text": "Biokraftstoffe konkurrieren vor allem über den Preis, Fracht über Preis, Fahrplan und Service." },
+      { "icon": "bank", "titel": "Staat und Politik", "text": "Strom geht meist an staatliche Verteiler; Biokraftstoffe hängen an Steuergutschriften und Quoten." }
+    ],
+    "begruendung": "Der Bericht nennt Preis als Hauptfaktor bei Biokraftstoffen und Fracht. Seaboard Foods lag 2025 laut S&P Global auf Platz drei der US-Schweinezucht.",
+    "beleg": [0, 1]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-03", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 2.771 Mio. $ nach 2.540 Mio. $, Nettogewinn 28 Mio. $ nach 109 Mio. $.", "beleg": [3] }
+  ],
+  "belege": [
+    { "titel": "Seaboard Corporation: Jahresbericht 2025 (Form 10-K, Sparten und Umsatz nach Regionen)", "url": "https://www.sec.gov/Archives/edgar/data/88121/000008812126000012/seb-20251231x10k.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Seaboard Corporation: Quartalsbericht drittes Quartal 2026 (Form 10-Q, bis 03.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/88121/000008812126000067/seb-20261003x10q.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Seaboard Corporation: Sparten-Zahlen drittes Quartal 2026 (Form 10-Q, Segment Information)", "url": "https://www.sec.gov/Archives/edgar/data/88121/000008812126000067/R15.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Seaboard Corporation: Ergebnis-Mitteilung drittes Quartal 2026 (Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/88121/000008812126000065/seb-ex99d1.htm", "abgerufen": "2026-12-09" },
+    { "titel": "SEC EDGAR: Seaboard Corporation, Jahresberichte (Form 10-K)", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000088121&type=10-K", "abgerufen": "2026-12-06" }
+  ]
+}

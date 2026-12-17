@@ -1,0 +1,98 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "GLNG",
+  "stand": "2026-12-13",
+  "datenstand": "2026-09-30",
+  "hook": "Eine Gasfabrik, die auf dem *Meer* schwimmt.",
+  "satz": "Golar LNG betreibt schwimmende Anlagen, die Erdgas direkt auf See zu Flüssiggas (LNG) kühlen, und vermietet sie mit Verträgen über 20 Jahre.",
+  "karte": "Schwimmende Flüssiggas-Fabriken",
+  "bausteine": [
+    { "icon": "drop", "name": "Erdgas" },
+    { "icon": "factory", "name": "FLNG-Anlagen" },
+    { "icon": "cal", "name": "Langverträge" }
+  ],
+  "schaetzfrage": {
+    "frage": "Welchen Anteil an der Anlage Gimi vor Westafrika hält Golar?",
+    "antwort": 70,
+    "einheit": "%",
+    "text": "Golar hält 70 % an Gimi. Die Anlage startete im Juni 2025 ihren 20-Jahres-Vertrag mit BP und verschiffte bis zum dritten Quartal 2026 50 Ladungen."
+  },
+  "staerken": [
+    { "icon": "cal", "titel": "Lange Verträge", "kurz": "Laufzeiten von 20 Jahren.", "text": "Gimi arbeitet 20 Jahre für BP. Hilli und die neue Anlage Esperanza sollen je 20 Jahre für SESA in Argentinien arbeiten. Das macht die Einnahmen gut planbar." },
+    { "icon": "gear", "titel": "Erprobte Technik", "kurz": "Hilli lief 100 % der Zeit.", "text": "Die Anlage Hilli beendete im Juli 2026 ihren achtjährigen Vertrag in Kamerun mit 100 % wirtschaftlicher Verfügbarkeit." },
+    { "icon": "factory", "titel": "Klarer Fokus", "kurz": "Nur noch schwimmende Gasfabriken.", "text": "Nach rund 50 Jahren hat Golar die klassische Flüssiggas-Schifffahrt verlassen und konzentriert sich ganz auf schwimmende Verflüssigung." }
+  ],
+  "risiken": [
+    { "icon": "dots", "titel": "Wenige Anlagen", "kurz": "Nur Gimi produziert derzeit.", "text": "Ende September 2026 lief nur Gimi. Hilli wird umgebaut, Esperanza soll Ende 2027 fertig sein, die vierte Anlage (Lieferung 2029) hat noch keinen Kunden." },
+    { "icon": "clock", "titel": "Umbaupause bei Hilli", "kurz": "Neuer Einsatz erst ab 2027.", "text": "Hillis Vertrag in Kamerun endete am 27.07.2026. Im dritten Quartal 2026 sank der Umsatz um 32 % auf 83,7 Mio. $. Hilli soll in der zweiten Hälfte 2027 in Argentinien starten." },
+    { "icon": "drop", "titel": "Gaspreise wirken mit", "kurz": "Teil der Gebühr hängt am Preis.", "text": "Ein Teil der Vergütung ist an Öl- oder Gaspreise gekoppelt. Fallen diese, sinken auch die Zusatzeinnahmen." }
+  ],
+  "quiz": {
+    "frage": "Für welchen Konzern verflüssigt Gimi Gas vor Mauretanien und Senegal?",
+    "optionen": ["BP", "Shell", "ExxonMobil"],
+    "richtig": 0,
+    "text": "Gimi arbeitet seit Juni 2025 im Rahmen eines 20-Jahres-Vertrags für BP."
+  },
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "globe",
+        "titel": "Wer zahlt",
+        "text": "Konzerne und Staaten mit Gasvorkommen: BP bei Gimi, SESA in Argentinien bei Hilli und Esperanza."
+      },
+      {
+        "icon": "factory",
+        "titel": "Wofür",
+        "text": "Umgebaute Schiffe kühlen Erdgas auf See zu Flüssiggas; Golar besitzt und betreibt sie."
+      },
+      {
+        "icon": "cal",
+        "titel": "Wie das Geld fließt",
+        "text": "Feste Gebühr über bis zu 20 Jahre; bei Hilli und Esperanza kommt ein preisabhängiger Teil dazu."
+      }
+    ],
+    "beleg": [
+      0
+    ]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Laut Firma ist Golar der einzige bewährte Anbieter schwimmender Gasfabriken; Verträge laufen bis zu 20 Jahre, erwartetes EBITDA daraus rund 17 Mrd. $.",
+    "begruendung": "Der Bericht nennt keine Wettbewerber, erwartet aber später weitere Anbieter. Die Erträge schwanken stark: Betriebsmarge 2023 5,3 %, 2025 25,3 %.",
+    "beleg": [
+      0
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-11-18",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Umsatz 83,7 Mio. $ nach 122,5 Mio. $, weil Hilli zwischen zwei Verträgen steht.",
+      "beleg": [
+        1
+      ]
+    },
+    {
+      "datum": "2026-09-24",
+      "art": "sonstiges",
+      "text": "Golar gibt eine Anleihe über 500 Mio. $ mit 7,5 % Zins aus, fällig im Dezember 2031.",
+      "beleg": [
+        2
+      ]
+    },
+    {
+      "datum": "2026-08-12",
+      "art": "sonstiges",
+      "text": "Golar beschließt den Bau der vierten Anlage mit 2,45 Mrd. $ Budget, Lieferung 2029.",
+      "beleg": [
+        1
+      ]
+    }
+  ],
+  "belege": [
+    { "titel": "Golar LNG: Jahresbericht 2025 (Form 20-F)", "url": "https://www.sec.gov/Archives/edgar/data/1207179/000162828026021198/glng-20251231.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Golar LNG: Ergebnisse drittes Quartal 2026 (Pressemitteilung, SEC 6-K Exhibit 99.1, 18.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1207179/000117184326007544/exh_991.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Golar LNG: Anleihe über 500 Mio. $ mit 7,5 % bis 2031 (SEC 6-K Exhibit 99.1, 24.09.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1207179/000117184326006222/exh_991.htm", "abgerufen": "2026-12-09" }
+  ]
+}

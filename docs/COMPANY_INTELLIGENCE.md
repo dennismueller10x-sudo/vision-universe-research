@@ -1,3 +1,7 @@
+> **Abgeschaltet seit 17.12.2026 (Owner-Entscheidung):** Company Intelligence liefert nur Linklisten in der Aktienanalyse und ist deshalb komplett stillgelegt: Workflows und Zeitpläne entfernt, `/company-intelligence/` wird nicht mehr ausgeliefert, die Aktienanalyse zeigt nur noch die SEC-Berichte aus vorhandenen Daten. Code und Konfiguration bleiben liegen, R2-Ledger, `VU_HISTORY_S3` und Datenzweige unangetastet. Alles Folgende ist historisch.
+
+> **Anzeige seit 13.12.2026 (Owner-Entscheidung):** Unternehmensprofil, Meldungen, Termine und Berichte stehen nur noch in der Aktienanalyse `/aktie/#/<T>/analyse` (`aktie/unternehmen.js`, `aktie/app.js`); Discover und Quant zeigen sie nicht mehr, `company-intelligence/ui/stock-section.*` ist entfernt. Das Datenbild für die Vollprüfung jeder Generation liegt in `company-intelligence/api/view-model.js`. Live- und Kandidaten-Prüfungen öffnen die Aktienanalyse (`scripts/company_intelligence/consumer-page.mjs`); die Aktienanalyse lädt höchstens 10 s und zeigt danach „nicht verfügbar“. Ältere Abschnitte unten, die Discover- oder Quant-Kapitel beschreiben, sind Verlauf.
+
 > Aktueller Nachweis vom 7. Oktober: [Accepted-State Recovery](COMPANY_INTELLIGENCE_ACCEPTED_STATE_RECOVERY.md). Der akzeptierte Originalbestand ist inzwischen privat in R2 gesichert und auf unabhängigem Runner exakt wiederhergestellt. Frühere fehlende-Bestandsmeldungen unten sind historische Befunde. Kein Merge und keine öffentliche Aktivierung.
 
 # Aktuelle sichere Übergabe und Discover-Beta — 6. Oktober 2026

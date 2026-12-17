@@ -152,7 +152,8 @@
       if (same.length) out.push({ id: 'sector', kind: 'sector', label: 'Sektor ' + stock.sector, rule: 'gleicher Sektor · nächste nach Wachstum, Marge, Bewertung und Kursverhalten', peers: same });
     }
     (stock && stock.themes || []).forEach(function (t) {
-      if (t && /^thema-[a-z0-9-]+$/.test(t.rowId || '')) out.push({ id: t.rowId, kind: 'theme', label: titleCase(t.title), rule: 'gleiches Discover-Thema · ähnlichste Umsatzgröße', row: ROWS_BASE + t.rowId + '.json' });
+      /* Nur Kern-Themen: die Discover-Zeile enthält den Kern, nicht den erweiterten Kreis. */
+      if (t && t.tier !== 'erweitert' && /^thema-[a-z0-9-]+$/.test(t.rowId || '')) out.push({ id: t.rowId, kind: 'theme', label: titleCase(t.title), rule: 'gleiches Discover-Thema · ähnlichste Umsatzgröße', row: ROWS_BASE + t.rowId + '.json' });
     });
     return out;
   }

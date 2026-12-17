@@ -1,0 +1,68 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "IMVT",
+  "stand": "2026-12-13",
+  "datenstand": "2026-09-30",
+  "hook": "Noch kein Umsatz, aber 722 Mio. $ für die Forschung in der *Kasse*.",
+  "satz": "Ein Biotech-Unternehmen, das den Antikörper IMVT-1402 gegen Autoimmunkrankheiten wie Morbus Basedow, Rheuma und Myasthenie entwickelt.",
+  "karte": "Biotech gegen Autoimmunleiden",
+  "bausteine": [
+    { "icon": "flask", "name": "Antikörper" },
+    { "icon": "shield", "name": "Immunsystem" },
+    { "icon": "health", "name": "Studien" }
+  ],
+  "schaetzfrage": {
+    "frage": "Bei wie viel Prozent der Rheuma-Patienten wirkte IMVT-1402 nach 16 Wochen (ACR20)?",
+    "antwort": 73,
+    "einheit": "%",
+    "text": "72,7 % der 165 auswertbaren Patienten mit schwer behandelbarer Rheuma erreichten das Ziel ACR20 (offene Studie)."
+  },
+  "staerken": [
+    { "icon": "wallet", "titel": "Viel Geld in der Kasse", "kurz": "722,3 Mio. $ Ende September 2026.", "text": "Laut Unternehmen reicht das Geld nach jetzigem Plan bis zu einem möglichen Marktstart von IMVT-1402 bei Morbus Basedow." },
+    { "icon": "loop", "titel": "Ein Wirkstoff, viele Krankheiten", "kurz": "Fünf Krankheitsfelder.", "text": "IMVT-1402 wird bei Rheuma, Morbus Basedow, Myasthenie, CIDP und Sjögren-Syndrom geprüft. Bei Basedow sind zwei Studien voll besetzt." },
+    { "icon": "chart", "titel": "Gute Rheuma-Daten", "kurz": "Ziel mit 600 mg erreicht.", "text": "In der Rheuma-Studie erreichten nach 28 Wochen 92,5 % mit 600 mg das Ziel ACR20, mit Placebo 75,6 %. Die Dosis von 300 mg war nicht besser als Placebo." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Hohe Verluste", "kurz": "250,5 Mio. $ Minus im Halbjahr.", "text": "Im Geschäftsjahr bis März 2026 lag der Nettoverlust bei 505,6 Mio. $, im Halbjahr bis September 2026 bei 250,5 Mio. $, vor allem durch Forschungskosten." },
+    { "icon": "flask", "titel": "Studien können scheitern", "kurz": "Zwei Rückschläge 2026.", "text": "Im April 2026 wurde der ältere Wirkstoff Batoclimab nach verfehlten Studienzielen gestoppt. Im September 2026 verfehlte IMVT-1402 bei Hautlupus sein Ziel, auch dort ist Schluss." },
+    { "icon": "clock", "titel": "Noch kein Produkt", "kurz": "Wichtige Daten erst ab Mitte 2027.", "text": "Die Basedow-Studien sollen Mitte und Ende 2027 Ergebnisse liefern, Myasthenie 2027, CIDP 2028. Die Phase-3-Studien bei Rheuma sollen erst 2027 beginnen." }
+  ],
+  "quiz": {
+    "frage": "In wie vielen Krankheitsfeldern prüft Immunovant IMVT-1402?",
+    "optionen": ["Zwei", "Fünf", "Zehn"],
+    "richtig": 1,
+    "text": "Fünf: Rheuma, Morbus Basedow, Myasthenie, CIDP und Sjögren-Syndrom. Hautlupus wurde 2026 aufgegeben."
+  },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "wallet", "titel": "Wer zahlt", "text": "Noch kein Umsatz: Die Forschung läuft von Geld aus Aktienausgaben; Barmittel 722,3 Mio. $." },
+      { "icon": "flask", "titel": "Wofür", "text": "IMVT-1402, ein Antikörper gegen Autoimmunleiden; Studien bei Basedow, Myasthenie, CIDP und Rheuma." },
+      { "icon": "scale", "titel": "Wie das Geld fließt", "text": "Einnahmen erst nach Zulassung; HanAll bekäme dann Lizenzgebühren von etwa 5 bis 15 % des Absatzes." }
+    ],
+    "beleg": [3, 5]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "IMVT-1402 ist in keinem Land zugelassen: Der Antikörper steckt in Studien, die ersten Basedow-Ergebnisse kommen Mitte 2027, Umsatz gibt es bisher keinen.",
+    "worauf": [
+      { "icon": "flask", "titel": "Studientermine", "text": "Basedow: Ergebnisse Mitte und Ende 2027; Myasthenie 2027, CIDP 2028." },
+      { "icon": "wallet", "titel": "Geldreserve", "text": "722,3 Mio. $ am 30.09.2026; laut Firma reicht das bis zum möglichen Marktstart bei Basedow." },
+      { "icon": "chart", "titel": "Dosis bei Rheuma", "text": "Nur 600 mg erreichte das Ziel (92,5 % gegen 75,6 % Placebo); Phase 3 soll 2027 starten." }
+    ],
+    "beleg": [2, 3, 4, 5]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-09", "art": "ergebnis", "text": "Quartalszahlen: 722,3 Mio. $ Barmittel; bei Rheuma erreichte IMVT-1402 mit 600 mg das Ziel, bei Hautlupus wurde die Entwicklung beendet.", "beleg": [2, 3] },
+    { "datum": "2026-12-04", "art": "chefwechsel", "text": "Technikchef Jay Stout ist am 4. Dezember 2026 in den Ruhestand gegangen.", "beleg": [6] }
+  ],
+  "belege": [
+    { "titel": "Immunovant: Ergebnisse viertes Quartal und Geschäftsjahr bis 31. März 2026 (Pressemitteilung)", "url": "https://www.biospace.com/press-releases/immunovant-provides-corporate-updates-and-reports-financial-results-for-the-fourth-quarter-and-fiscal-year-ended-march-31-2026", "abgerufen": "2026-12-06" },
+    { "titel": "RTTNews: Immunovant Posts Wider FY26 Loss, Advances IMVT-1402 Pipeline", "url": "https://www.rttnews.com/3653982/immunovant-posts-wider-fy26-loss-advances-imvt-1402-pipeline-stock-up.aspx", "abgerufen": "2026-12-06" },
+    { "titel": "Immunovant: Ergebnisse zweites Quartal Geschäftsjahr 2027 (SEC 8-K, Exhibit 99.1, Rheuma-Daten)", "url": "https://www.sec.gov/Archives/edgar/data/1764013/000176401326000121/exhibit9912026119.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Immunovant: Quartalsbericht bis 30.09.2026 (Form 10-Q, Hautlupus eingestellt)", "url": "https://www.sec.gov/Archives/edgar/data/1764013/000176401326000122/imvt-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Immunovant: Pipeline-Update IMVT-1402 (8-K vom 09.12.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1764013/000176401326000138/imvt-20261209.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Immunovant: Jahresbericht Form 10-K bis 31.03.2026 (Item 1: Wettbewerb, Roivant, keine zugelassenen Produkte)", "url": "https://www.sec.gov/Archives/edgar/data/1764013/000176401326000064/imvt-20260331.htm", "abgerufen": "2026-12-13" },
+    { "titel": "Immunovant: Form 8-K vom 11.12.2026 (Item 5.02, Ruhestand des Technikchefs)", "url": "https://www.sec.gov/Archives/edgar/data/1764013/000176401326000140/imvt-20261208.htm", "abgerufen": "2026-12-13" }
+  ]
+}

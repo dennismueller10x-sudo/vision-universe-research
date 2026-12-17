@@ -1,0 +1,80 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "ACHC",
+  "stand": "2026-12-13",
+  "datenstand": "2026-09-30",
+  "hook": "280 Einrichtungen, fast alle nur für die *Psyche*.",
+  "satz": "Großer US-Betreiber von Psychiatrie-Kliniken, Suchtbehandlung und Opioid-Ambulanzen, mit über 12.500 Betten in 40 Bundesstaaten.",
+  "karte": "Kliniken für die Psyche",
+  "bausteine": [
+    { "icon": "health", "name": "Psychiatrie" },
+    { "icon": "heart", "name": "Suchthilfe" },
+    { "icon": "home", "name": "Wohngruppen" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Medicaid", "icon": "bank", "anteil": 58, "text": "Staatliches Gesundheitsprogramm für Geringverdiener: 1.912,2 Mio. $ im Jahr 2025." },
+      { "name": "Private Versicherer", "icon": "shield", "anteil": 25, "text": "Krankenversicherer und Arbeitgeberpläne: 813,8 Mio. $." },
+      { "name": "Medicare", "icon": "health", "anteil": 14, "text": "Staatliche Versicherung vor allem für Ältere: 473,5 Mio. $." },
+      { "name": "Selbstzahler", "icon": "wallet", "anteil": 2, "text": "Patienten und Familien zahlen selbst: 64,8 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 1, "text": "Übrige Zahler: 48,5 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Kliniken (ohne Opioid-Ambulanzen) sind Akut-Psychiatrien?",
+    "antwort": 60,
+    "einheit": "%",
+    "text": "Rund 60 % sind Akut-Psychiatrien, 31 % Suchtkliniken und 9 % Wohneinrichtungen (Ende 2025)."
+  },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "bank", "titel": "Wer zahlt", "text": "2025 zahlten Medicaid 58 %, private Versicherer 25 %, Medicare 14 %; Patienten selbst nur 2 %."},
+      {"icon": "health", "titel": "Wofür", "text": "Behandlung in Psychiatrie- und Suchtkliniken, Wohneinrichtungen und Opioid-Ambulanzen."},
+      {"icon": "cal", "titel": "Wie das Geld fließt", "text": "Abrechnung nach Tarifen, vermindert um Vertragsabschläge der Zahler und Nachlässe für Unversicherte."}
+    ],
+    "beleg": [0]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Der Jahresbericht nennt den Markt „hoch umkämpft“ und „stark zersplittert“ ohne Marktanteil; Medicaid und Versicherer setzen die Tarife, Medicaid zahlte 2025 58 %.",
+    "vergleich": [
+      {"name": "Universal Health Services", "text": "Nennt der Jahresbericht als Wettbewerber bei psychiatrischen Kliniken."},
+      {"name": "Private-Equity-Firmen", "text": "Laut Jahresbericht Mitbieter, wenn Kliniken zum Verkauf stehen."}
+    ],
+    "worauf": [
+      {"icon": "bank", "titel": "Medicaid-Sätze", "text": "Medicaid brachte 2025 57,7 % des Umsatzes; Änderungen von Staat oder US-Gesetz treffen Acadia direkt."},
+      {"icon": "users", "titel": "Auslastung", "text": "Im dritten Quartal 2026 stiegen die Patiententage nur um 0,8 %, der Umsatz um 5,1 % auf 895,3 Mio. $."},
+      {"icon": "scale", "titel": "Ermittlungen und Kosten", "text": "Behördliche Ermittlungen kosteten im dritten Quartal 2026 18,3 Mio. $."}
+    ],
+    "begruendung": "Kein belegter Schutz: Der Bericht nennt keinen Marktanteil und keinen Vorsprung. Lizenz- und Bedarfsprüfungen der Staaten (CON) gelten für alle Betreiber.",
+    "beleg": [0, 3]
+  },
+  "zuletzt": [
+    {"datum": "2026-11-04", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 895,3 Mio. $ (plus 5,1 %); Prognose für das bereinigte EBITDA 2026 auf 615 bis 625 Mio. $ angehoben.", "beleg": [3]}
+  ],
+  "staerken": [
+    { "icon": "building", "titel": "Großes Netz", "kurz": "280 Einrichtungen in 40 Staaten.", "text": "Laut Mitteilung zum dritten Quartal 2026 betreibt Acadia 280 Einrichtungen in 40 Bundesstaaten und Puerto Rico, darunter viele Opioid-Ambulanzen." },
+    { "icon": "up", "titel": "Mehr Betten", "kurz": "220 neue Betten im dritten Quartal 2026.", "text": "Im dritten Quartal 2026 kamen 220 Betten hinzu, davon 144 in einer neuen Klinik bei Jacksonville in Florida. Der Umsatz stieg im Quartal um 5,1 % auf 895,3 Mio. $." },
+    { "icon": "users", "titel": "Wachsender Bedarf", "kurz": "Psyche und Sucht rücken in den Fokus.", "text": "Laut Jahresbericht wächst das Bewusstsein für psychische Erkrankungen und Sucht, und Gesetze haben den Zugang zu Behandlung erweitert." }
+  ],
+  "risiken": [
+    { "icon": "scale", "titel": "Behördliche Ermittlungen", "kurz": "Justizministerium prüft Abrechnung.", "text": "Seit 2024 ermittelt das US-Justizministerium zu Aufnahmen, Verweildauer und Abrechnung. Allein im dritten Quartal 2026 kosteten behördliche Ermittlungen 18,3 Mio. $." },
+    { "icon": "bank", "titel": "Abhängig von Medicaid", "kurz": "58 % vom Umsatz 2025.", "text": "Kürzt der Staat Medicaid oder ändert die Sätze, trifft das Acadia direkt. Das US-Gesetz OBBBA von Juli 2025 ändert die Finanzierung von Medicaid und führt Arbeitspflichten ein." },
+    { "icon": "down", "titel": "Hohes Geschworenenurteil", "kurz": "105 Mio. $ gegen eine Tochter.", "text": "Im Mai 2026 verurteilte eine Jury in San Diego eine Acadia-Tochter wegen einer Kündigung zu 105 Mio. $ Schadenersatz. Die Tochter will das Urteil anfechten, der Ausgang ist offen." }
+  ],
+  "quiz": {
+    "frage": "Wer zahlt Acadia den größten Teil des Umsatzes?",
+    "optionen": ["Private Versicherer", "Medicaid", "Selbstzahler"],
+    "richtig": 1,
+    "text": "Medicaid zahlte 2025 rund 1,9 Mrd. $, das sind 58 % vom Umsatz."
+  },
+  "belege": [
+    { "titel": "Acadia Healthcare: Jahresbericht 2025 (Form 10-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1520697/000119312526078266/achc-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Acadia Healthcare: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1520697/000143774926005431/ex_924499.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Acadia Healthcare: Quartalsbericht drittes Quartal 2026 (Form 10-Q, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1520697/000119312526447412/achc-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Acadia Healthcare: Ergebnisse drittes Quartal 2026 (Pressemitteilung, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1520697/000143774926034941/ex_1038216.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Acadia Healthcare: Geschworenenurteil gegen Fashion Valley CTC (Form 8-K, 18.05.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1520697/000119312526229138/d120719d8k.htm", "abgerufen": "2026-12-09" }
+  ]
+}

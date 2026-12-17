@@ -1,0 +1,52 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "PSQH",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
+  "hook": "Erst ein Online-Marktplatz, jetzt ein *Zahlungsdienst*.",
+  "satz": "PSQ Holdings bietet Händlern Kartenzahlung, Ratenkauf über Credova und eine Spendenplattform für gemeinnützige Gruppen und Wahlkämpfe.",
+  "karte": "Zahlungen und Ratenkauf",
+  "bausteine": [
+    { "icon": "card", "name": "Zahlungen" },
+    { "icon": "cal", "name": "Ratenkauf" },
+    { "icon": "heart", "name": "Spenden" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zahlungsabwicklung", "icon": "card", "anteil": 31, "text": "Gebühren für Karten- und Lastschriftzahlungen über PSQ Payments, dazu die Spendenplattform PSQ Impact." },
+      { "name": "Verkaufte Kreditverträge", "icon": "loop", "anteil": 25, "text": "Credova verkauft Raten- und Mietverträge an Geldgeber weiter und erhält dafür einen Erlös." },
+      { "name": "Mietkauf-Ware", "icon": "box", "anteil": 18, "text": "Mietzahlungen für Waren, die Kunden über Credova leasen. Neu seit 2025." },
+      { "name": "Zinsen auf Kredite", "icon": "pct", "anteil": 14, "text": "Zinsen auf Ratenkredite, die Credova selbst in den Büchern hält." },
+      { "name": "Händler-Rabatte", "icon": "store", "anteil": 13, "text": "Händlerrabatte und Abschlussgebühren, wenn Kunden über Credova finanzieren." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Zahlungsvolumens bei PSQ Payments kamen 2025 von den drei größten Händlern?",
+    "antwort": 83,
+    "einheit": "%",
+    "text": "Rund 83 % von 308,8 Mio. $ Volumen, der größte Händler allein stand für 43 %."
+  },
+  "staerken": [
+    { "icon": "up", "titel": "Umsatz verdoppelt", "kurz": "22,6 Mio. $ in neun Monaten 2026.", "text": "In den neun Monaten bis September 2026 stieg der Umsatz auf 22,6 Mio. $ nach 10,9 Mio. $ ein Jahr zuvor. Das Zahlungsvolumen im dritten Quartal wuchs um 121 %." },
+    { "icon": "loop", "titel": "Alles aus einer Hand", "kurz": "Kasse und Ratenkauf zusammen.", "text": "Händler bekommen Kartenzahlung und Finanzierung für ihre Kunden aus einer Hand, mit mehreren Partnerbanken im Hintergrund." },
+    { "icon": "pct", "titel": "Kosten halbiert", "kurz": "Betriebskosten minus 50 % im 3. Quartal.", "text": "Im dritten Quartal 2026 sanken die Betriebskosten um 50 %, mit 35 Beschäftigten. Der operative Verlust fiel auf 3,3 Mio. $. Ende 2025 wurde der Marktplatz eingestellt." }
+  ],
+  "risiken": [
+    { "icon": "wallet", "titel": "Knappe Kasse", "kurz": "3,8 Mio. $ Bargeld Ende September 2026.", "text": "In den neun Monaten bis September 2026 lag der Nettoverlust bei 16,2 Mio. $. Ende September blieben 3,8 Mio. $ Bargeld, dazu laufen Schulden, die bedient werden müssen." },
+    { "icon": "shield", "titel": "Abhängig vom Waffenhandel", "kurz": "Credova finanziert Outdoor-Käufe.", "text": "Credova ist auf Outdoor und Sportschießen ausgerichtet. 2025 sank das Kreditvolumen um 18 %, auch wegen schwacher Waffenverkäufe." },
+    { "icon": "scale", "titel": "Nicht mehr an der NYSE", "kurz": "Handel seit November 2026 außerbörslich.", "text": "Die NYSE setzte den Handel am 9.11.2026 aus, weil der Börsenwert unter 15 Mio. $ lag. Die Aktie soll außerbörslich (OTCQB) gehandelt werden, oft mit weniger Umsatz." }
+  ],
+  "quiz": {
+    "frage": "Welche Marke hat PSQ Holdings im November 2026 verkauft?",
+    "optionen": ["Credova", "EveryLife", "PSQ Payments"],
+    "richtig": 1,
+    "text": "Der Verkauf von EveryLife wurde am 5.11.2026 abgeschlossen. Seitdem ist PSQ nur noch ein Zahlungs- und Finanzdienstleister."
+  },
+  "belege": [
+    { "titel": "PSQ Holdings: Jahresbericht Form 10-K 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1847064/000184706426000005/psqh-20251231.htm", "abgerufen": "2026-12-07" },
+    { "titel": "PSQ Holdings: Brief an die Aktionäre vom 19.11.2026 (Q3-Zahlen, EveryLife, NYSE)", "url": "https://s203.q4cdn.com/702081897/files/doc_news/Letter-to-Shareholders-from-Dusty-Wunderlich-Chairman--CEO-of-PSQ-Holdings-Inc--47cb8fba1-2026.pdf", "abgerufen": "2026-12-09" },
+    { "titel": "NYSE: Delisting-Verfahren gegen PSQ Holdings (09.11.2026)", "url": "https://s2.q4cdn.com/154085107/files/doc_news/NYSE-to-Commence-Delisting-Proceedings-Against-PSQ-Holdings-Inc--PSQH-2026.pdf", "abgerufen": "2026-12-09" },
+    { "titel": "SEC: Meldungsliste PSQ Holdings (10-Q)", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1847064&type=10-Q", "abgerufen": "2026-12-09" }
+  ]
+}

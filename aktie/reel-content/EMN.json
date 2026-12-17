@@ -1,0 +1,86 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "EMN",
+  "stand": "2026-12-13",
+  "datenstand": "2026-09-30",
+  "hook": "Der Chemiekonzern, der alten Plastikmüll in *neuen Kunststoff* zerlegt.",
+  "satz": "Ein Spezialchemie-Konzern aus Tennessee, der Kunststoffe, Folien, Zusatzstoffe und Fasern für Autos, Bau und Konsumgüter herstellt.",
+  "karte": "Spezialchemie aus Kingsport",
+  "bausteine": [
+    { "icon": "flask", "name": "Kunststoffe" },
+    { "icon": "drop", "name": "Zusatzstoffe" },
+    { "icon": "leaf", "name": "Recycling" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Advanced Materials", "icon": "gem", "umsatz": 2880, "gewinn": 319, "text": "Spezialkunststoffe und Folien, etwa für Autoscheiben. 2.880 Mio. $ Umsatz, 319 Mio. $ EBIT." },
+      { "name": "Additive & Funktion", "icon": "drop", "umsatz": 2880, "gewinn": 512, "text": "Zusatzstoffe für Lacke, Reifen und Pflanzenschutz. 2.880 Mio. $ Umsatz, 512 Mio. $ EBIT." },
+      { "name": "Chemie-Vorprodukte", "icon": "factory", "umsatz": 1925, "gewinn": -60, "text": "Grundchemikalien für andere Hersteller. 1.925 Mio. $ Umsatz, 60 Mio. $ Verlust (EBIT)." },
+      { "name": "Fasern", "icon": "box", "umsatz": 1050, "gewinn": 283, "text": "Vor allem Acetat für Zigarettenfilter und Textilien. 1.050 Mio. $ Umsatz, 283 Mio. $ EBIT." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "USA und Kanada", "icon": "pin", "anteil": 44, "text": "Kunden in Nordamerika: 3.818 Mio. $." },
+      { "name": "Europa, Nahost, Afrika", "icon": "globe", "anteil": 26, "text": "Kunden in Europa, Nahost und Afrika: 2.304 Mio. $." },
+      { "name": "Asien-Pazifik", "icon": "globe", "anteil": 24, "text": "Kunden in Asien und im Pazifikraum: 2.137 Mio. $." },
+      { "name": "Lateinamerika", "icon": "globe", "anteil": 6, "text": "Kunden in Mittel- und Südamerika: 493 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Zusatzstoffe bringen 33 % vom Umsatz. Wie viel Prozent vom Sparten-Gewinn?",
+    "antwort": 49,
+    "einheit": "%",
+    "text": "512 von 1.054 Mio. $ Sparten-EBIT kamen 2025 aus Additives & Functional Products."
+  },
+  "staerken": [
+    { "icon": "leaf", "titel": "Chemisches Recycling", "kurz": "Anlage in Kingsport läuft.", "text": "Die Methanolyse-Anlage zerlegt Kunststoffabfall in Grundstoffe. Im Oktober 2026 galt eine Förderzusage des Bundes über 375 Mio. $ für ein zweites Projekt in Texas wieder." },
+    { "icon": "globe", "titel": "Breite Kundschaft", "kurz": "Kunden in über 100 Ländern.", "text": "Mehr als die Hälfte des Umsatzes entsteht außerhalb von USA und Kanada. Kein einzelner Markt trägt allein." },
+    { "icon": "wallet", "titel": "Stetige Dividende", "kurz": "16. Erhöhung in Folge.", "text": "2025 erhöhte Eastman die Dividende das 16. Jahr in Folge und zahlte rund 500 Mio. $ an die Aktionäre aus." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Fasern schwächeln", "kurz": "Neun Monate 2026: minus 11 %.", "text": "Nach minus 20 % im Jahr 2025 sank der Faser-Umsatz in den ersten neun Monaten 2026 um weitere 11 %, das Sparten-EBIT um 44 %. Grund sind niedrigere Vertragspreise für Acetat." },
+    { "icon": "globe", "titel": "Konflikt im Nahen Osten", "kurz": "Teurere Rohstoffe und Zinsen.", "text": "Laut Eastman verteuerte der Konflikt 2026 Rohstoffe, Transport und Zinsen. Das Unternehmen hob deshalb die Preise an und muss weitere Erhöhungen durchsetzen." },
+    { "icon": "bank", "titel": "Mehr Schulden", "kurz": "5.218 Mio. $ Ende September 2026.", "text": "Die Finanzschulden stiegen von 4.787 Mio. $ Ende 2025 auf 5.218 Mio. $ Ende September 2026. Im November 2026 kam eine Anleihe über 300 Mio. $ hinzu." }
+  ],
+  "quiz": {
+    "frage": "Wo erzielt Eastman den größten Umsatzanteil?",
+    "optionen": ["Asien-Pazifik", "USA und Kanada", "Europa"],
+    "richtig": 1,
+    "text": "USA und Kanada brachten 2025 3.818 Mio. $, also 44 % des Umsatzes."
+  },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "factory", "titel": "Wer zahlt", "text": "Hersteller von Autos, Bau, Konsumgütern; die 100 größten Kunden: rund 60 % des Umsatzes." },
+      { "icon": "flask", "titel": "Wofür", "text": "Spezialstoffe: Scheibenfolien, Kunststoffe, Zusatzstoffe für Lacke und Pflege, Acetatfasern." },
+      { "icon": "wallet", "titel": "Wie das Geld fließt", "text": "Verkauf der Stoffe an Hersteller, direkt oder über Händler; keiner erreichte 2025 10 % des Umsatzes." }
+    ],
+    "beleg": [5]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["kosten"],
+    "satz": "Acetat-Tow (Zigarettenfilter) entsteht in Kingsport vom Rohstoff bis zur Faser an einem Ort; Fasern 2025: 285 Mio. $ EBIT bei 1.050 Mio. $ Umsatz (2024: 454 bei 1.318).",
+    "vergleich": [
+      { "name": "Celanese", "text": "Nennt der Bericht als Wettbewerber bei Acetat-Tow." },
+      { "name": "Cerdia", "text": "Nennt der Bericht als Wettbewerber bei Acetat-Tow." },
+      { "name": "Daicel", "text": "Nennt der Bericht als Wettbewerber bei Acetat-Tow." }
+    ],
+    "beleg": [5, 0]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-12", "art": "sonstiges", "text": "Eastman gibt Anleihen über 300 Mio. $ mit Fälligkeit 2030 und 5,5 % Zins aus.", "beleg": [4] },
+    { "datum": "2026-10-29", "art": "ergebnis", "text": "Eastman meldet für das dritte Quartal 2026 einen Umsatz von 2.385 Mio. $ (Vorjahr 2.202) und einen Gewinn je Aktie von 2,19 $ (Vorjahr 0,60).", "beleg": [3] }
+  ],
+  "belege": [
+    { "titel": "Eastman: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung mit Tabellen)", "url": "https://s29.q4cdn.com/397220757/files/doc_financials/2025/q4/Eastman-4Q-and-FY25-News-Release.pdf", "abgerufen": "2026-12-06" },
+    { "titel": "Eastman Announces Fourth Quarter and Full Year 2025 Financial Results (Business Wire)", "url": "https://www.businesswire.com/news/home/20260129238244/en/Eastman-Announces-Fourth-Quarter-and-Full-Year-2025-Financial-Results", "abgerufen": "2026-12-06" },
+    { "titel": "Eastman: Quartalsbericht drittes Quartal 2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/915389/000091538926000172/emn-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Eastman: Ergebnisse drittes Quartal 2026 (SEC 8-K, Anlage 99.01)", "url": "https://www.sec.gov/Archives/edgar/data/915389/000091538926000167/ex99_0120260930cctables.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Eastman: Anleihe über 300 Mio. $, fällig 2030 (SEC 8-K, 12.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/915389/000119312526458417/emn-20261112.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Eastman: Jahresbericht 2025 (Form 10-K, Item 1 Business, Competition, Customers)", "url": "https://www.sec.gov/Archives/edgar/data/915389/000091538926000013/emn-20251231.htm", "abgerufen": "2026-12-13" }
+  ]
+}

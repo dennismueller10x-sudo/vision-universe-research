@@ -91,13 +91,19 @@
     var s3 = step("eod", "Tageskurse (discover-series)");
     steps.push(s3);
     var series = await tryLoad(load, P.dailySeries(id));
-    var last = null;
+    var last = null, kurz = false;
+    /* Neu an der Boerse: unter 30 Schlusskursen traegt die Kurzreihe (discover-series-kurz) die Tageskurse. */
+    if (!series.ok && P.shortSeries) {
+      var ks = await tryLoad(load, P.shortSeries(id));
+      if (ks.ok && ks.data && ks.data.short === true) { series = ks; kurz = true; }
+    }
     if (!series.ok) fail(s3, "FAILED", "Keine veroeffentlichte Tagesreihe " + id + ".", "Kurse fehlen", "eod");
     else {
       var pts = series.data.points || [];
       last = pts.length ? pts[pts.length - 1] : null;
       var l = expected && series.data.to ? lag(series.data.to, expected) : null;
-      s3.detail = "Stand " + series.data.to + (last ? ", Schluss " + last[1] : "") + (l !== null ? " · " + l + " Sitzung(en) zurueck" : "");
+      s3.detail = "Stand " + series.data.to + (last ? ", Schluss " + last[1] : "") + (l !== null ? " · " + l + " Sitzung(en) zurueck" : "") +
+        (kurz ? " · Neuemission: Kurzreihe " + pts.length + " Schlusskurse seit " + series.data.from : "");
       if (!last || !(last[1] > 0)) fail(s3, "FAILED", "Reihe ohne gueltigen letzten Kurs.", "Kursreihe defekt", "eod");
       else if (l !== null && l >= 2) fail(s3, "STALE", s3.detail, "Kurse veraltet (" + l + " Sitzungen)", "eod");
       else if (l === 1) fail(s3, "WARN", s3.detail, "Letzte Sitzung fehlt", "eod");
@@ -107,7 +113,8 @@
     var s4 = step("long", "Lange Reihe (5J/Max)");
     steps.push(s4);
     var longS = await tryLoad(load, P.weeklySeries(id));
-    if (!longS.ok) fail(s4, "WARN", "Keine Wochenreihe " + id + ".", "5J/Max-Chart leer", "long");
+    if (!longS.ok && kurz) s4.status = "SKIPPED", s4.detail = "Neuemission: 5J/Max zeigt die Kurzreihe.";
+    else if (!longS.ok) fail(s4, "WARN", "Keine Wochenreihe " + id + ".", "5J/Max-Chart leer", "long");
     else s4.detail = "Stand " + longS.data.to + " · " + (longS.data.barCount || (longS.data.points || []).length) + " Wochen";
 
     /* 5 Aktienseite */

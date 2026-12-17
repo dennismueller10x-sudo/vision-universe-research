@@ -1,0 +1,197 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "LSTR",
+  "stand": "2026-12-13",
+  "datenstand": "2026-09-26",
+  "hook": "Eine Spedition, der die meisten *Lastwagen* gar nicht gehören.",
+  "satz": "Ein US-Transportvermittler, der über ein Netz aus selbstständigen Agenten und Fahrern Waren per Lkw, Bahn, Schiff und Flugzeug bewegt.",
+  "karte": "Fracht-Netzwerk ohne eigene Flotte",
+  "bausteine": [
+    {
+      "icon": "users",
+      "name": "Agenten"
+    },
+    {
+      "icon": "truck",
+      "name": "Fahrer"
+    },
+    {
+      "icon": "globe",
+      "name": "Bahn & Übersee"
+    }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      {
+        "name": "Selbstständige Fahrer",
+        "icon": "truck",
+        "anteil": 38,
+        "text": "Fahrer mit eigenem Lkw (BCO), die für Landstar fahren: 1,80 Mrd. $ Umsatz."
+      },
+      {
+        "name": "Fremde Lkw-Firmen",
+        "icon": "users",
+        "anteil": 53,
+        "text": "Landstar vermittelt Ladungen an andere Transportfirmen und behält eine Marge: 2,53 Mrd. $."
+      },
+      {
+        "name": "Schiff und Flugzeug",
+        "icon": "plane",
+        "anteil": 5,
+        "text": "Fracht über See und per Luft, organisiert über Partner: 241 Mio. $ Umsatz."
+      },
+      {
+        "name": "Bahn",
+        "icon": "factory",
+        "anteil": 2,
+        "text": "Container, die einen Teil der Strecke per Güterzug fahren: 87 Mio. $ Umsatz."
+      },
+      {
+        "name": "Sonstiges",
+        "icon": "dots",
+        "anteil": 2,
+        "text": "Übrige Erlöse außerhalb des Transports: 79 Mio. $ Umsatz."
+      }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel vom Umsatz bleibt Landstar als operativer Gewinn? (in %)",
+    "antwort": 3,
+    "einheit": "%",
+    "text": "Etwa 3 %: 152 Mio. $ operativer Gewinn bei 4,74 Mrd. $ Umsatz im Geschäftsjahr 2025. Der Großteil geht an Fahrer und Frachtfirmen."
+  },
+  "staerken": [
+    {
+      "icon": "box",
+      "titel": "Wenig eigenes Kapital gebunden",
+      "kurz": "Lkw gehören meist den Fahrern.",
+      "text": "Die 8.709 Zugmaschinen der Vertragsfahrer (Ende des dritten Quartals 2026) gehören den Fahrern selbst. Landstar muss deshalb kaum in eine eigene Flotte investieren."
+    },
+    {
+      "icon": "users",
+      "titel": "Unternehmer im Netz",
+      "kurz": "Agenten bringen die Kunden.",
+      "text": "Selbstständige Agenten gewinnen die Aufträge und werden am Umsatz beteiligt. So wächst das Netz, ohne dass Landstar Vertriebsbüros selbst betreibt."
+    },
+    {
+      "icon": "chart",
+      "titel": "Große Mengen",
+      "kurz": "Rund 2 Mio. Ladungen im Jahr.",
+      "text": "2025 wurden 2.004.890 Ladungen bewegt. Die Menge macht Landstar für Verlader und Frachtfirmen zu einem wichtigen Partner."
+    }
+  ],
+  "risiken": [
+    {
+      "icon": "scale",
+      "titel": "Haftung als Vermittler",
+      "kurz": "Unfälle fremder Lkw können teuer werden.",
+      "text": "Gut die Hälfte des Umsatzes kommt aus Fahrten fremder Lkw-Firmen. Nach einem neuen Gerichtsurteil können Vermittler leichter für die schlechte Auswahl eines Frachtführers verklagt werden."
+    },
+    {
+      "icon": "shield",
+      "titel": "Unfall- und Schadenskosten",
+      "kurz": "Einzelfälle schlagen durch.",
+      "text": "In den ersten neun Monaten 2026 stiegen die Kosten für Versicherung und Schäden auf 130,2 Mio. $ nach 103,3 Mio. $. Ältere Schadensfälle drückten den Gewinn um 37,3 Mio. $."
+    },
+    {
+      "icon": "globe",
+      "titel": "Schwankende Übersee-Fracht",
+      "kurz": "Seefracht brach ein.",
+      "text": "Bahn, Luft und See brachten im dritten Quartal 2026 nur 83,1 Mio. $ nach 95,9 Mio. $ im Vorjahresquartal, vor allem wegen weniger See- und Luftfracht (55,3 nach 72,3 Mio. $)."
+    }
+  ],
+  "quiz": {
+    "frage": "Wer bringt bei Landstar die meisten Aufträge herein?",
+    "optionen": [
+      "Eigene Vertriebsbüros",
+      "Selbstständige Agenten",
+      "Eine Online-Börse"
+    ],
+    "richtig": 1,
+    "text": "Selbstständige Agenten gewinnen die Kunden und werden am Umsatz beteiligt. Die Fahrt übernehmen Vertragsfahrer oder fremde Firmen."
+  },
+  "belege": [
+    {
+      "titel": "Landstar System: Ergebnisse viertes Quartal und Geschäftsjahr 2025 (SEC, Anlage 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/853816/000119312526027265/d85231dex991.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Landstar System Reports Fourth Quarter Results (Investor Relations)",
+      "url": "https://investor.landstar.com/node/17581",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Landstar System: Jahresbericht 2025 (Form 10-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/853816/000119312526064756/d66072d10k.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Landstar System: Ergebnisse drittes Quartal 2026 (SEC, Anlage 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/853816/000119312526434270/d176512dex991.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Landstar System: Quartalsbericht drittes Quartal 2026 (Form 10-Q)",
+      "url": "https://www.sec.gov/Archives/edgar/data/853816/000119312526435898/d153250d10q.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Landstar System: Form 8-K vom 06.07.2026 (neuer Kreditvertrag vom 30.06.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/853816/000119312526296288/d110858d8k.htm",
+      "abgerufen": "2026-12-13"
+    }
+  ],
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "truck",
+        "titel": "Wer zahlt",
+        "text": "Verlader zahlen je Sendung; die 100 größten Kunden stehen für rund 46 % vom Umsatz."
+      },
+      {
+        "icon": "users",
+        "titel": "Wofür",
+        "text": "Agenten holen die Aufträge; selbstständige Fahrer und fremde Lkw-Firmen fahren sie."
+      },
+      {
+        "icon": "loop",
+        "titel": "Wie das Geld fließt",
+        "text": "Rechnung je Sendung; Vertragsfahrer erhalten 62 bis 77 % davon, Agenten eine Provision."
+      }
+    ],
+    "beleg": [
+      2,
+      0
+    ]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Agenten betreuen die Kunden und bleiben meist bei Landstar: Von den Agenten mit über 1 Mio. $ Umsatz gehen jährlich in der Regel weniger als 3 % verloren.",
+    "begruendung": "Der Bericht nennt Service, Effizienz, Sicherheit und Frachtraten als Wettbewerbsfaktoren; die operative Marge fiel von 6,5 % (2023) auf 3,2 % (2025). Belegt ist nur die Agentenbindung.",
+    "beleg": [
+      2,
+      0
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-10-27",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: 1.511,8 Mio. $ Umsatz, 25,4 % mehr; operatives Ergebnis 65,5 Mio. $ nach 26,3 Mio. $.",
+      "beleg": [
+        3
+      ]
+    },
+    {
+      "datum": "2026-06-30",
+      "art": "sonstiges",
+      "text": "Neuer Kreditvertrag: Rahmen über 300 Mio. $ bis 2031, bei Abschluss ohne Inanspruchnahme.",
+      "beleg": [
+        5
+      ]
+    }
+  ]
+}

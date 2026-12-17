@@ -38,10 +38,10 @@ export function approvedNonEquityPrune(cid,before,after,master){
 }
 // Zwei erklaerte Abgangsarten, beide nur aus dem Master gelesen (nie editiert): bestaetigt kein Eigenkapital
 // (CONFIRMED_NON_EQUITY:<Klasse>) oder bestaetigt beendete Notierung (Teil B3, eligibility-cleanup-2026-11-21:
-// CONFIRMED_LISTING_ENDED:MASTER_INACTIVE|ACQUISITION|SUCCEEDED). Ein Abgang eines Teils der Notierungen eines weiter
+// CONFIRMED_LISTING_ENDED:MASTER_INACTIVE|ACQUISITION|SUCCEEDED; TICKER_REUSED seit 06.12.2026: SEC-Delisting, Kuerzel traegt ein anderes Papier). Ein Abgang eines Teils der Notierungen eines weiter
 // zugelassenen Emittenten ist damit erklaert; Neuzugaenge, Ticker-/Emittentenwechsel und ID-Aenderungen bleiben gesperrt.
 const nonEquityExclusion=m=>['DEBT','ETN','RIGHT','WARRANT'].includes(m.securityClass)&&m.productEligibilityReason==='CONFIRMED_NON_EQUITY:'+m.securityClass;
-const endedListingExclusion=m=>/^CONFIRMED_LISTING_ENDED:(MASTER_INACTIVE|ACQUISITION|SUCCEEDED)$/.test(String(m.productEligibilityReason));
+const endedListingExclusion=m=>/^CONFIRMED_LISTING_ENDED:(MASTER_INACTIVE|ACQUISITION|SUCCEEDED|TICKER_REUSED)$/.test(String(m.productEligibilityReason));
 // Dritte erklaerte Abgangsart (Owner 29.11.2026): ruhende Notierung, in der Eignung belegt durch die Tagesreihe
 // (scripts/market/apply-dormant-listings.mjs: toter Titel FROZEN_CLOSE, Pfennigwert PENNY_PRICE). Dieselben Grenzen wie oben.
 const dormantListingExclusion=m=>/^DORMANT_LISTING:(FROZEN_CLOSE|PENNY_PRICE)$/.test(String(m.productEligibilityReason));

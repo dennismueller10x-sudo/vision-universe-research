@@ -125,7 +125,6 @@ export function sync(reg, inv) {
     ids.add(id);
     const e = { id, workflow: r.workflow, cron: r.cron, timer: "github" };
     if (r.comment) e.note = r.comment;
-    if (/^company-intelligence/.test(r.workflow)) e.ausnahme = "Company Intelligence: von Strang O ausdruecklich nicht angefasst (Auftrag 08.11.2026)";
     entries.push(e);
   }
   return { ...reg, entries };

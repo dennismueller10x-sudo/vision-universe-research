@@ -1,0 +1,81 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "AMC",
+  "stand": "2026-12-13",
+  "datenstand": "2026-09-30",
+  "hook": "Jeder dritte Umsatz-Dollar kommt vom *Snacktresen*, nicht vom Ticket.",
+  "satz": "Die größte Kinokette der Welt mit 855 Kinos und 9.640 Leinwänden in den USA und Europa, die an Tickets, Snacks und Werbung verdient.",
+  "karte": "Kinokette in USA und Europa",
+  "bausteine": [
+    { "icon": "film", "name": "Kinosäle" },
+    { "icon": "food", "name": "Snackbar" },
+    { "icon": "star", "name": "Treueprogramm" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "USA", "icon": "film", "umsatz": 3706.1, "gewinn": 346.0, "text": "533 Kinos in 41 Bundesstaaten. 3.706,1 Mio. $ Umsatz, 346,0 Mio. $ bereinigtes EBITDA (Sparten-Ergebnis)." },
+      { "name": "International", "icon": "globe", "umsatz": 1142.8, "gewinn": 41.5, "text": "322 Kinos in Europa, vor allem Odeon und Nordic. 1.142,8 Mio. $ Umsatz, 41,5 Mio. $ bereinigtes EBITDA." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Eintrittskarten", "icon": "film", "anteil": 55, "text": "2.652,8 Mio. $ aus Tickets. Einen großen Teil davon bekommen die Filmverleiher." },
+      { "name": "Essen und Getränke", "icon": "food", "anteil": 34, "text": "1.671,3 Mio. $ aus Popcorn, Getränken und Bars. Pro Besucher 7,62 $." },
+      { "name": "Weitere Kinoerlöse", "icon": "mega", "anteil": 11, "text": "524,8 Mio. $, etwa Werbung vor dem Film, Ticketgebühren und Geschenkkarten." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Snack-Umsatz kostet AMC der Einkauf der Ware?",
+    "antwort": 20,
+    "einheit": "%",
+    "text": "Nur 19,6 %: 327,0 Mio. $ Warenkosten bei 1.671,3 Mio. $ Snack-Umsatz im Jahr 2025."
+  },
+  "staerken": [
+    { "icon": "pin", "titel": "Beste Standorte", "kurz": "Marktführer in New York und L.A.", "text": "8 der 10 umsatzstärksten Kinos der USA gehörten 2025 zu AMC. In New York, Los Angeles und Chicago hält AMC zusammen 45 % Marktanteil." },
+    { "icon": "star", "titel": "Premium-Säle", "kurz": "IMAX, Dolby und Liegesitze.", "text": "Rund 52 % der US-Leinwände haben elektrische Liegesitze. Dazu kommen IMAX- und Dolby-Säle, für die Besucher mehr zahlen." },
+    { "icon": "food", "titel": "Snacks mit hoher Marge", "kurz": "Popcorn kostet wenig im Einkauf.", "text": "Die Warenkosten liegen bei rund einem Fünftel des Snack-Umsatzes. Jeder Besucher gab 2025 im Schnitt 7,62 $ für Essen und Getränke aus." }
+  ],
+  "risiken": [
+    { "icon": "bank", "titel": "Hohe Schulden", "kurz": "3,75 Mrd. $ Ende September 2026.", "text": "So hoch waren die Finanzschulden Ende September 2026. Im Oktober 2026 nahm AMC 3,97 Mrd. $ neue Schulden mit Laufzeit bis 2031 und 2033 auf, um ältere abzulösen." },
+    { "icon": "pct", "titel": "Viele neue Aktien", "kurz": "Von 512,9 auf 892,6 Mio. Aktien.", "text": "Um Schulden abzubauen, gab AMC neue Aktien aus. Die Zahl der Class-A-Aktien stieg von Ende 2025 bis Ende September 2026 um rund drei Viertel." },
+    { "icon": "users", "titel": "Abhängig von Studios", "kurz": "Wenige Verleiher liefern die Filme.", "text": "Sieben Filmverleiher standen 2025 für rund 83 % der US-Ticketerlöse. Weniger oder schwächere Filme treffen AMC direkt." }
+  ],
+  "quiz": {
+    "frage": "Wie viele Kinos betrieb AMC Ende 2025?",
+    "optionen": ["312", "855", "1.420"],
+    "richtig": 1,
+    "text": "855 Kinos mit 9.640 Leinwänden in 11 Ländern, davon 533 in den USA."
+  },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Kinobesucher; Stubs-Mitglieder stellten 2025 rund 51 % der Besuche in den USA." },
+      { "icon": "film", "titel": "Wofür", "text": "Eintritt für Filme, dazu Essen und Getränke sowie Werbung vor dem Film." },
+      { "icon": "cal", "titel": "Wie das Geld fließt", "text": "Je Besuch: Tickets 55 %, Essen 34 %, Sonstiges 11 %; ein Kassenanteil geht an den Verleiher." }
+    ],
+    "beleg": [0, 1]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "In den drei großen Märkten New York, Los Angeles und Chicago hält AMC 45 % der Kasse, doch die operative Marge lag 2025 bei minus 0,4 %.",
+    "vergleich": [
+      { "name": "Regal", "text": "Laut Bericht einer der drei größten US-Betreiber; die drei zusammen erzielten 2025 rund 54 % der Kasse." },
+      { "name": "Cinemark", "text": "Laut Bericht einer der drei größten US-Betreiber; die drei zusammen erzielten 2025 rund 54 % der Kasse." }
+    ],
+    "begruendung": "AMC ist laut Bericht in 18 der 25 größten US-Märkte die Nummer 1 oder 2. Der Vorsprung ist örtlich begrenzt: Der Nettoverlust betrug 2025 13,0 % des Umsatzes.",
+    "beleg": [0]
+  },
+  "zuletzt": [
+    { "datum": "2026-10-05", "art": "sonstiges", "text": "AMC nimmt 3,97 Mrd. $ neue Schulden mit Laufzeit bis 2031 und 2033 auf und löst ältere Kredite und Anleihen ab.", "beleg": [3] },
+    { "datum": "2026-11-04", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 1.711,1 Mio. $ nach 1.300,2 Mio. $ im Vorjahresquartal.", "beleg": [2] }
+  ],
+  "belege": [
+    { "titel": "AMC Entertainment: Jahresbericht 2025 (Form 10-K, Sparten und Umsatzarten)", "url": "https://www.sec.gov/Archives/edgar/data/1411579/000141157926000016/amc-20251231x10k.htm", "abgerufen": "2026-12-06" },
+    { "titel": "AMC Entertainment: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://investor.amctheatres.com/news-events/press-releases/detail/414/amc-entertainment-holdings-inc-reports-fourth-quarter-and-full-year-2025-results", "abgerufen": "2026-12-06" },
+    { "titel": "AMC Entertainment: Quartalsbericht drittes Quartal 2026 (Form 10-Q, Schulden, Aktienzahl)", "url": "https://www.sec.gov/Archives/edgar/data/1411579/000141157926000075/amc-20260930x10q.htm", "abgerufen": "2026-12-09" },
+    { "titel": "AMC Entertainment: Refinanzierung vom 05.10.2026 (Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1411579/000110465926113853/tm2627016d1_8k.htm", "abgerufen": "2026-12-09" }
+  ]
+}

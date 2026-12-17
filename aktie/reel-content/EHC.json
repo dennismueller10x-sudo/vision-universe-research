@@ -1,0 +1,110 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "EHC",
+  "stand": "2026-12-13",
+  "datenstand": "2026-09-30",
+  "hook": "Vier von fünf Dollar zahlt am Ende die staatliche *Medicare*-Versicherung.",
+  "satz": "Der Betreiber von 177 Reha-Kliniken in den USA, in denen Patienten nach Schlaganfall, Operation oder Unfall wieder fit werden.",
+  "karte": "Reha-Kliniken in 39 US-Staaten",
+  "bausteine": [
+    { "icon": "health", "name": "Reha-Kliniken" },
+    { "icon": "users", "name": "Therapeuten" },
+    { "icon": "shield", "name": "Medicare" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Medicare", "icon": "shield", "anteil": 65, "text": "Die staatliche Krankenversicherung für Ältere zahlt 65,4 % der Erlöse." },
+      { "name": "Medicare Advantage", "icon": "card", "anteil": 16, "text": "Private Versicherer, die Medicare-Leistungen im Auftrag des Staates abwickeln: 16,4 %." },
+      { "name": "Private Kassen", "icon": "wallet", "anteil": 11, "text": "Verträge mit privaten Krankenversicherern (Managed Care): 10,7 %." },
+      { "name": "Medicaid", "icon": "heart", "anteil": 3, "text": "Das staatliche Programm für Menschen mit geringem Einkommen: 3,1 %." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 4, "text": "Unfallversicherungen, Selbstzahler, andere Zahler und sonstige Erträge." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Erlöse kommen aus Medicare und Medicare Advantage zusammen?",
+    "antwort": 82,
+    "einheit": "%",
+    "text": "65,4 % Medicare plus 16,4 % Medicare Advantage: rund 82 % der Erlöse von 5,9 Mrd. $ im Jahr 2025."
+  },
+  "staerken": [
+    { "icon": "building", "titel": "Größtes Netz an Reha-Kliniken", "kurz": "177 Häuser Ende September 2026.", "text": "Ende 2025 betrieb der Konzern 173 Kliniken mit 11.465 Betten, Ende September 2026 waren es 177 in 39 Bundesstaaten und Puerto Rico. 2025 wurden dort 263.299 Patienten entlassen." },
+    { "icon": "users", "titel": "Partner sind Krankenhäuser", "kurz": "Über ein Drittel als Gemeinschaftsfirma.", "text": "Mehr als ein Drittel der Kliniken läuft als Gemeinschaftsunternehmen mit Akutkrankenhäusern. Die schicken ihre Patienten nach der Behandlung zur Reha." },
+    { "icon": "up", "titel": "Neue Kliniken jedes Jahr", "kurz": "2026 bis September: vier neue Häuser.", "text": "In den ersten neun Monaten 2026 eröffneten vier neue Kliniken mit 189 Betten, dazu 85 Betten in bestehenden Häusern. Der Umsatz stieg in diesem Zeitraum um 9 % auf 4,79 Mrd. $." }
+  ],
+  "risiken": [
+    { "icon": "scale", "titel": "Ein Zahler bestimmt den Preis", "kurz": "Medicare legt die Vergütung fest.", "text": "Rund zwei Drittel der Erlöse zahlt Medicare. Ändert die Behörde Vergütungssätze oder Aufnahmeregeln, trifft das den Konzern unmittelbar." },
+    { "icon": "users", "titel": "Pflegekräfte sind knapp", "kurz": "Löhne sind der größte Kostenblock.", "text": "Reha braucht viele Pflegekräfte und Therapeuten. Im dritten Quartal 2026 kosteten Gehälter und Sozialleistungen 840,7 Mio. $, gut 7 % mehr als ein Jahr zuvor." },
+    { "icon": "drop", "titel": "Ausfall durch Unwetter", "kurz": "Eine Klinik in Florida ist geschlossen.", "text": "Nach Starkregen Anfang November 2026 wurde die Klinik Sea Pines in Florida (90 Betten) überflutet und auf unbestimmte Zeit geschlossen. Umsatz Januar bis September 2026: rund 44 Mio. $." }
+  ],
+  "quiz": {
+    "frage": "Wer bezahlt den größten Teil der Behandlungen?",
+    "optionen": ["Die Patienten selbst", "Medicare", "Arbeitgeber"],
+    "richtig": 1,
+    "text": "Medicare trug 2025 rund 65 % der Erlöse. Patienten selbst zahlten nur 0,3 %."
+  },
+  "belege": [
+    { "titel": "Encompass Health reports results for fourth quarter 2025 (Pressemitteilung)", "url": "https://www.encompasshealth.com/press-releases/encompass-health-reports-results-for-fourth-quarter-2025", "abgerufen": "2026-12-06" },
+    { "titel": "Encompass Health Corp: Form 10-K für das Geschäftsjahr 2025 (Zahler-Mix, Kliniken, Betten)", "url": "https://www.sec.gov/Archives/edgar/data/785161/000078516126000081/ehc-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Encompass Health Corp: Form 10-Q für das dritte Quartal 2026 (Kliniken, Zahler-Mix, Anleihen)", "url": "https://www.sec.gov/Archives/edgar/data/785161/000078516126000239/ehc-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Encompass Health: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/785161/000078516126000236/ehcearningsrelease93026.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Encompass Health: Überflutung der Klinik Sea Pines (Form 8-K vom 06.11.2026, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/785161/000078516126000242/november2026pressrelease.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Select Medical: Jahresbericht 2025 (Form 10-K, Item 1: 38 Reha-Kliniken in 15 Staaten)", "url": "https://www.sec.gov/Archives/edgar/data/1320414/000132041426000007/sem-20251231.htm", "abgerufen": "2026-12-13" }
+  ],
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "bank",
+        "titel": "Wer zahlt",
+        "text": "Medicare (65 % der Erlöse 2025) und Medicare Advantage (16 %); dazu Privatversicherer (11 %)."
+      },
+      {
+        "icon": "health",
+        "titel": "Wofür",
+        "text": "Stationäre Reha nach dem Krankenhaus: 92 % der Patienten kommen aus Akutkrankenhäusern."
+      },
+      {
+        "icon": "wallet",
+        "titel": "Wie das Geld fließt",
+        "text": "Feste Pauschale je entlassenem Patienten nach Medicare-Regeln; ab Oktober 2025 rund 2,9 % mehr."
+      }
+    ],
+    "beleg": [
+      1,
+      2
+    ]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "In Staaten mit Bedarfsprüfung braucht eine neue Reha-Klinik eine Genehmigung (36 % der Betten); Encompass führte Ende 2025 173 Kliniken, Select Medical 38.",
+    "vergleich": [
+      {
+        "name": "Select Medical",
+        "text": "Betreibt 38 Reha-Kliniken in 15 Staaten (Ende 2025); Reha ist dort rund 24 % des Umsatzes von 5,45 Mrd. $."
+      }
+    ],
+    "beleg": [
+      1,
+      5
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-11-06",
+      "art": "sonstiges",
+      "text": "Die Klinik Sea Pines in Florida (90 Betten) wird nach einer Überflutung auf unbestimmte Zeit geschlossen.",
+      "beleg": [
+        4
+      ]
+    },
+    {
+      "datum": "2026-10-28",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Umsatz 1.609,5 Mio. $ nach 1.477,5 Mio. $ im Vorjahresquartal; Entlassungen plus 5,7 %.",
+      "beleg": [
+        3
+      ]
+    }
+  ]
+}

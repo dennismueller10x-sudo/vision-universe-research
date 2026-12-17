@@ -1,0 +1,112 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "XERS",
+  "stand": "2026-12-13",
+  "datenstand": "2026-09-30",
+  "hook": "Ein Mittel gegen eine *seltene* Hormonkrankheit bringt mehr als die Hälfte des Umsatzes.",
+  "satz": "Xeris verkauft drei Medikamente: Recorlev gegen das Cushing-Syndrom, den Notfall-Glukagon-Pen Gvoke und Keveyis gegen periodische Lähmungen.",
+  "karte": "Pharma für seltene Krankheiten",
+  "bausteine": [
+    { "icon": "health", "name": "Cushing-Mittel" },
+    { "icon": "drop", "name": "Glukagon-Pen" },
+    { "icon": "flask", "name": "Forschung" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Recorlev", "icon": "health", "anteil": 48, "text": "Senkt zu hohes Cortisol beim Cushing-Syndrom. 139,3 Mio. $, mehr als doppelt so viel wie 2024." },
+      { "name": "Gvoke", "icon": "drop", "anteil": 32, "text": "Fertiger Glukagon-Pen gegen schwere Unterzuckerung. 94,1 Mio. $." },
+      { "name": "Keveyis", "icon": "heart", "anteil": 16, "text": "Mittel gegen primäre periodische Lähmungen. 47,6 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 4, "text": "Lizenzen, Meilensteinzahlungen von Partnern und weitere Produkte. 10,8 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Um wie viel Prozent wuchs der Umsatz von Xeris im Jahr 2025?",
+    "antwort": 44,
+    "einheit": "%",
+    "text": "Um 43,7 %, von 203,1 auf 291,8 Mio. $. Treiber war vor allem Recorlev."
+  },
+  "staerken": [
+    { "icon": "up", "titel": "Starkes Wachstum", "kurz": "Recorlev-Umsatz plus 90 %.", "text": "Recorlev brachte 2025 139,3 Mio. $ nach 64,3 Mio. $ im Vorjahr. In den ersten neun Monaten 2026 waren es 178,1 Mio. $, 90 % mehr als ein Jahr zuvor." },
+    { "icon": "dollar", "titel": "Operativ im Plus", "kurz": "30,0 Mio. $ in neun Monaten.", "text": "In den ersten neun Monaten 2026 verdiente Xeris operativ 30,0 Mio. $. Netto blieb wegen einer einmaligen Belastung von rund 30,8 Mio. $ aus einem Anleihetausch ein Verlust von 17,6 Mio. $." },
+    { "icon": "flask", "titel": "Eigene Technik", "kurz": "XeriSol für flüssige Wirkstoffe.", "text": "Mit der Technik XeriSol entwickelt Xeris XP-8121, eine Spritze gegen Schilddrüsenunterfunktion für einmal pro Woche. Die Phase-3-Studie soll bis Ende 2026 starten." }
+  ],
+  "risiken": [
+    { "icon": "users", "titel": "Nachahmer bei Keveyis", "kurz": "Generika sind schon am Markt.", "text": "Seit Ende 2022 gibt es Generika zu Keveyis, im November 2025 kam eine weitere Zulassung dazu. Im Oktober 2026 klagte Xeris gegen Torrent und Rising; der Ausgang ist offen." },
+    { "icon": "scale", "titel": "Wettbewerb bei Gvoke", "kurz": "Baqsimi und Zegalogue konkurrieren.", "text": "Gegen schwere Unterzuckerung gibt es auch ein Nasenspray und einen weiteren Fertig-Pen anderer Hersteller sowie günstige Glukagon-Sets." },
+    { "icon": "lock", "titel": "Abhängig von Recorlev", "kurz": "Fast zwei Drittel vom Umsatz.", "text": "Recorlev brachte in den ersten neun Monaten 2026 rund 63 % des Umsatzes. Probleme mit diesem einen Mittel würden das Unternehmen stark treffen." }
+  ],
+  "quiz": {
+    "frage": "Welches Mittel brachte 2025 den meisten Umsatz?",
+    "optionen": ["Gvoke", "Recorlev", "Keveyis"],
+    "richtig": 1,
+    "text": "Recorlev gegen das Cushing-Syndrom brachte 139,3 Mio. $, Gvoke 94,1 Mio. $ und Keveyis 47,6 Mio. $."
+  },
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "box",
+        "titel": "Wer zahlt",
+        "text": "Großhändler und Spezialapotheken; vier Kunden brachten 98 % des Bruttoumsatzes (neun Monate 2026)."
+      },
+      {
+        "icon": "health",
+        "titel": "Wofür",
+        "text": "Recorlev gegen das Cushing-Syndrom, Gvoke gegen Unterzuckerung, Keveyis gegen periodische Lähmungen."
+      },
+      {
+        "icon": "dollar",
+        "titel": "Wie das Geld fließt",
+        "text": "Verkauf je Packung auf Rezept, Kostenträger erstatten; Produktumsatz 2025: 281,0 Mio. $."
+      }
+    ],
+    "beleg": [
+      1,
+      3
+    ]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [
+      "lizenz"
+    ],
+    "satz": "Recorlev ist per Patent bis 2040 und mit Orphan-Schutz bis 30.12.2028 abgesichert, doch Nachahmer rücken an. Operative Marge erst 2025 positiv: 8,5 %.",
+    "vergleich": [
+      {
+        "name": "Corcept",
+        "text": "Nennt der Bericht mit Korlym als Wettbewerber bei Recorlev gegen das Cushing-Syndrom."
+      },
+      {
+        "name": "Recordati",
+        "text": "Nennt der Bericht mit Signifor und Isturisa als Wettbewerber beim Cushing-Syndrom."
+      },
+      {
+        "name": "Amphastar",
+        "text": "Nennt der Bericht mit dem Nasenspray Baqsimi als Wettbewerber bei Gvoke."
+      }
+    ],
+    "begruendung": "Mehrere Generika-Hersteller (Torrent, Sandoz u. a.) beantragten Zulassungen für Recorlev; Xeris klagte, ein Prozess ist vorläufig für November 2028 angesetzt. Keveyis hat schon Generika.",
+    "beleg": [
+      1,
+      3
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-11-05",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Umsatz 107,2 Mio. $ nach 74,4 Mio. $, Nettogewinn 11,3 Mio. $ nach 0,6 Mio. $.",
+      "beleg": [
+        2
+      ]
+    }
+  ],
+  "belege": [
+    { "titel": "Xeris Biopharma: Ergebnisse viertes Quartal und Gesamtjahr 2025 (SEC 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1867096/000186709626000012/exh991q42025earningsrelease.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Xeris Biopharma: Jahresbericht 2025 (SEC Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1867096/000186709626000016/xers-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Xeris Biopharma: Ergebnisse drittes Quartal 2026 (SEC 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1867096/000186709626000114/exh991q32026earningsrelease.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Xeris Biopharma: Quartalsbericht drittes Quartal 2026 (SEC Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/1867096/000186709626000117/xers-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Xeris Biopharma: Patentklagen zu Keveyis (SEC 8-K, 14.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1867096/000186709626000091/xers-20261013.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Xeris Biopharma: Wandelanleihe 2028 vollständig getilgt (SEC 8-K, 17.07.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1867096/000186709626000055/xers-20260715.htm", "abgerufen": "2026-12-09" }
+  ]
+}

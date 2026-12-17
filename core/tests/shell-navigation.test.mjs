@@ -29,6 +29,7 @@ test('the former dock places of every product start with the product name, never
     ['fundamental', ['Fundamental','Ranglisten','Branchen','Methodik']],
     ['technical', ['Technical','Screener','Chart','Muster']],
     ['vorsorge', ['Vorsorge','Planer','ETFs','Portfolio']],
+    ['reports', ['Reports','Bauen','Themen','Meine']], /* Owner 06.12.2026: Reports als Modul */
     ['screener', ['Screener','Filter','Treffer','Gespeichert']],
     ['supertrader', ['Supertrader','Methoden','Treffer','Forschung']],
     ['hedgefonds', ['Hedgefonds','Investoren','Aktien','Gruppen-Käufe']],
@@ -108,7 +109,7 @@ test('product tabs: former dock places first, then the remaining entries of the 
   const labels = id => Array.from(tabEntries(PRODUCTS.find(p => p.id === id)), e => e.label);
   assert.deepEqual(labels('discover'), ['Discover','Swipen','Themen','Strategien','Suchen','Märkte','Watchlist','Alle Reihen']);
   assert.deepEqual(labels('quant'), ['Quant','Screener','Anlagestile','Aktien','Meldungen','Forschung','Methodik','Technische Lagen','Fundamentaldaten']);
-  assert.deepEqual(labels('technical'), ['Technical','Screener','Chart','Muster','Vorlagen','Gespeichert','Lernen']);
+  assert.deepEqual(labels('technical'), ['Technical','Screener','Chart','Muster','Ideen','Vorlagen','Gespeichert','Lernen']);
   assert.deepEqual(labels('fundamental'), ['Fundamental','Ranglisten','Branchen','Methodik','Suchen']);
   assert.deepEqual(labels('supertrader'), ['Supertrader','Methoden','Treffer','Forschung','Quellen']);
   assert.deepEqual(labels('hedgefonds'), ['Hedgefonds','Investoren','Aktien','Gruppen-Käufe','Datenbank']);
@@ -211,7 +212,7 @@ test('dock targets are existing routes of their products', () => {
   const files = { '/elliott/': 'elliott/index.html', '/discover/': 'discover/index.html', '/quant/': 'quant/index.html', '/vorsorge/': 'vorsorge/index.html', '/screener/': 'screener/index.html',
     '/supertrader/': 'supertrader/index.html', '/supertrader/strategies/': 'supertrader/strategies/index.html', '/supertrader/treffer/': 'supertrader/treffer/index.html',
     '/supertrader/forschung/': 'supertrader/forschung/index.html', '/hedgefonds/': 'hedgefonds/index.html', '/fundamental/': 'fundamental/index.html', '/technical/': 'technical/index.html',
-    '/willkommen/': 'willkommen/index.html', '/mein-dashboard/': 'mein-dashboard/index.html', '/konto/': 'konto/index.html', '/portfolios/': 'portfolios/index.html' };
+    '/willkommen/': 'willkommen/index.html', '/mein-dashboard/': 'mein-dashboard/index.html', '/konto/': 'konto/index.html', '/portfolios/': 'portfolios/index.html', '/reports/': 'reports/index.html' };
   for (const p of PRODUCTS) for (const [, , href] of p.items) {
     const path = new URL(href, 'https://x').pathname;
     assert.ok(files[path], `${href}: unbekannte Seite`);
@@ -280,13 +281,13 @@ test('the dock respects safe areas, keeps touch targets and sits below overlays 
   assert.match(dockDark, /env\(safe-area-inset-bottom\)/);
   assert.match(dockDark, /nav\{[^}]*display:flex;align-items:center;[^}]*height:68px/, 'vier gleich breite Plaetze um den Knopf in der Mitte');
   assert.match(dockDark, /a\{flex:1 1 0;/);
-  assert.match(dockDark, /nav\{[^}]*border-radius:28px;background:rgba\(12,12,13,\.92\);[^}]*backdrop-filter:blur\(16px\);border:1px solid rgba\(255,255,255,\.14\)/, 'Leiste wie im Prototyp (shell.js .dock)');
+  assert.match(dockDark, /nav\{[^}]*border-radius:28px;background:#0c0c0d;[^}]*border:1px solid rgba\(255,255,255,\.14\)/, 'Leiste deckend (Owner 12.12.2026: Inhalt darunter schien durch)');
   assert.match(dockDark, /a\[aria-current=page\],a\[aria-current=page\]:hover\{color:#c8f531\}/, 'aktiver Platz in Lime (App-Konzept 2)');
   // Universe-Knopf: rund, 62px, lime, ueber der Leiste
   assert.match(dockDark, /\.uni\{flex:none;width:62px;height:62px;margin:-22px 6px 0;[^}]*border-radius:99px;background:#c8f531;color:#101318;box-shadow:0 0 0 6px #000,0 8px 30px rgba\(200,245,49,\.35\)\}/);
   assert.match(dockDark, /a\{flex:1 1 0;gap:3px;min-width:0;height:56px;[^}]*color:#a1a7af;font-size:10\.5px;font-weight:700/);
   assert.match(dockDark, /z-index:900/);
-  assert.match(dockLight, /nav\{[^}]*border-radius:28px;background:rgba\(255,255,255,\.92\);[^}]*border:1px solid rgba\(0,0,0,\.1\);color:#000\}/, 'Hell: helle Leiste');
+  assert.match(dockLight, /nav\{[^}]*border-radius:28px;background:#fff;[^}]*border:1px solid rgba\(0,0,0,\.1\);color:#000\}/, 'Hell: helle, deckende Leiste');
   assert.match(dockLight, /a\[aria-current=page\],a\[aria-current=page\]:hover\{color:#000\}/, 'Hell: aktiver Platz schwarz (Owner 22.11.2026: kein Dunkelgrün, nur Schwarz oder Neongrün)');
   assert.match(dockLight, /box-shadow:0 0 0 6px #fff,0 8px 30px/, 'Hell: Ring um den Universe-Knopf in Seitenweiss');
   assert.match(dockLight, /color:#5d636b;font-size:10\.5px/);
@@ -405,8 +406,8 @@ test('the shell header loads the slim web logo, not the 129 KB master (stock pag
 
 
 test('compact menu preserves every old destination in nine products, Portfolios and one additional group', () => {
-  // Reihenfolge des 3 x 3-Rasters im Menue (Mockup N3), darunter die breiten Kacheln Portfolios (Owner 06.11.2026) und Insights (Owner 09.11.2026: Artikel, Aktienmagazin, Reports; altes Magazin und XPeng-Muster nicht mehr im Menü)
-  assert.deepEqual(Array.from(groups,g=>g.id), ['discover','quant','technical','fundamental','supertrader','hedgefonds','elliott','screener','vorsorge','portfolios','insights','more']);
+  // Reihenfolge des 3 x 3-Rasters im Menue (Mockup N3), darunter die breiten Kacheln Portfolios (Owner 06.11.2026) und Insights (Owner 09.11.2026: Artikel, Aktienmagazin, Reports; altes Magazin und XPeng-Muster nicht mehr im Menü; Reports (Owner 06.12.2026: eigene Listen als PDF, /reports/); Reels (Owner 07.12.2026: Firmen in zwei Minuten, /reels/))
+  assert.deepEqual(Array.from(groups,g=>g.id), ['discover','quant','technical','fundamental','supertrader','hedgefonds','elliott','screener','vorsorge','portfolios','insights','reports','reels','more']);
   for(const g of groups.filter(g=>g.id!=='more')) assert.ok(g.claim, g.id+': Kurzbeschreibung fuer die Kachel');
   const destinations = new Set(groups.flatMap(g=>[g.href,...g.entries.map(e=>e[1])]).filter(Boolean));
   const previous = ['/discover/#/','/discover/#/welten','/discover/#/strategien','/discover/#/einzeln/US_REAL','/discover/#/suche','/discover/#/maerkte','/discover/#/watchlist','/vorsorge/#/','/vorsorge/#/plan','/vorsorge/#/etfs','/vorsorge/#/portfolio','/vorsorge/#/vergleichen','/vorsorge/#/foerderung','/vorsorge/#/monitor','/vorsorge/#/wissen','/screener/','/quant/','/supertrader/','/analysten/','/hedgefonds/','/news/','/insights/magazin/','/academy/',];
@@ -573,7 +574,7 @@ test('Technical has its own dock, its own menu group and the exact sprite geomet
   assert.equal(tg.href, '/technical/#/');
   assert.equal(tg.icon, 'technical');
   /* App-Konzept 2: „Vorlagen“ und „Lernen“ sind Eintraege der Gruppe und damit Reiter; die frueheren fuenf Ziele bleiben. */
-  assert.deepEqual(Array.from(tg.entries, e => e[1]), ['/technical/#/', '/technical/#/screener', '/technical/#/chart', '/technical/#/screener?reiter=vorlagen', '/technical/#/screener/gespeichert', '/technical/#/muster', '/technical/#/lernen']);
+  assert.deepEqual(Array.from(tg.entries, e => e[1]), ['/technical/#/', '/technical/#/screener', '/technical/ideen/', '/technical/#/chart', '/technical/#/screener?reiter=vorlagen', '/technical/#/screener/gespeichert', '/technical/#/muster', '/technical/#/lernen']);
   for (const [, href] of tg.entries) assert.notEqual(require(join(root, 'technical/engine/model.js')).parseRoute(new URL(href, 'https://x').hash).view, 'notfound', href);
   assert.ok(!groups.find(g => g.id === 'more').entries.some(([, href]) => href.startsWith('/technical/')));
   const state = url => menuState(loc(url));
@@ -718,8 +719,8 @@ test('Welten-Wechsler: Name und Symbol je Ort; Home, Ich, Konto und News heissen
 
 test('Menue „Dein Universe“ nach Prototyp: vier Gruppen, zwei Kacheln nebeneinander, Vision Universe KI als Kachel, kein Produkt fehlt', () => {
   const g = JSON.parse(JSON.stringify(menuGroups().map(x => [x.title, x.tiles.map(t => t.id)])));
-  assert.deepEqual(g, [['Entdecken', ['discover', 'insights']], ['Analysieren', ['quant', 'fundamental', 'technical', 'hedgefonds', 'elliott']],
-    ['Nach Regeln', ['supertrader', 'portfolios']], ['Finden und vorsorgen', ['screener', 'vorsorge', 'atlas']]]);
+  assert.deepEqual(g, [['Entdecken', ['discover', 'insights', 'reels']], ['Analysieren', ['quant', 'fundamental', 'technical', 'hedgefonds', 'elliott']],
+    ['Nach Regeln', ['supertrader', 'portfolios']], ['Finden und vorsorgen', ['screener', 'reports', 'vorsorge', 'atlas']]]);
   const ids = g.flatMap(x => x[1]);
   for (const group of groups.filter(x => x.href)) assert.ok(ids.includes(group.id), group.id + ' steht im Menue');
   const atlas = menuGroups()[3].tiles.find(t => t.id === 'atlas');

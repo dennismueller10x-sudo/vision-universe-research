@@ -86,6 +86,15 @@ test('MB-1 frische Sitzung: Karten aller Arten, Einordnung und Bewertung als eig
   assert.ok(b.counts.MARKET + b.counts.OWN === b.cards.length);
 });
 
+test('MB-1b Redaktion: radar.karten.aus nimmt eigene Karten für einen Tag heraus, der Überblick bleibt', () => {
+  const b = Engine.buildBriefing(inputs({ radar: { items: [], karten: { aus: ['valuation', 'overview'] } } }));
+  const ids = b.cards.map((c) => c.id);
+  assert.ok(!ids.includes('valuation'));
+  assert.ok(ids.includes('overview'));
+  assert.ok(b.dropped.some((d) => d.id === 'valuation' && /Redaktion/.test(d.reason)));
+  assert.ok(Engine.buildBriefing(inputs()).cards.some((c) => c.id === 'valuation'));
+});
+
 test('MB-2 Frische: hängt eine Pflicht-Eingabe hinterher, entsteht kein Briefing', () => {
   const inp = inputs(); inp.series.SPY.points.pop();
   const b = Engine.buildBriefing(inp);
@@ -111,6 +120,15 @@ test('MB-3 Themen Dritter: nur Handelstag, nur Quellenliste, höchstens zwei je 
   assert.match(reasons, /keine Quell-URL/);
   const b = Engine.buildBriefing(inputs({ radar: { items: [it()] } }));
   assert.equal(b.counts.THIRD, 1);
+});
+
+test('MB-4b Wortwahl auch bei Themen Dritter: Karte mit „Signal“ im Titel oder Zitat wird verworfen (Startseiten-Teaser)', () => {
+  const it = (o) => Object.assign({ title: 'Fed hebt an', source: 'X · @a', publisher: 'X', published: SESSION, url: 'https://x.com/a/1' }, o);
+  const r = Engine.thirdCards({ items: [it({ title: '„Ein unmissverständliches Signal“' }), it({ source: 'X · @b', quote: 'ein klares Signal für die Fed' }),
+    it({ source: 'X · @c', sub: 'keine Anlageempfehlung' }), it({ source: 'X · @d', title: 'Chartsignale im Blick' })] }, SESSION);
+  assert.deepEqual(r.kept.map((k) => k.source.split(' · ')[0]), ['X', 'X']);
+  assert.deepEqual(r.kept.map((k) => k.title), ['Fed hebt an', 'Chartsignale im Blick']);
+  assert.deepEqual(r.dropped.map((d) => d.reason), ['Wortwahl (docs/legal/WORTWAHL.md), title: Signal', 'Wortwahl (docs/legal/WORTWAHL.md), quote: Signal']);
 });
 
 test('MB-4 Wortwahl: keine Gewinner/Verlierer, keine Empfehlung, kein Signal, kein Datenanbieter (docs/legal/WORTWAHL.md)', () => {
@@ -457,4 +475,13 @@ test('Instagram-Folie: negative Kennzahlen behalten ihr Minuszeichen', () => {
   const html = Social.slides(b).join('');
   assert.match(html, /−3,1 %/);
   assert.match(html, /−0,9 %/);
+});
+
+test("MB-0 Vorzeichen folgt dem gerundeten Wert: kein „−0,0 %“", async () => {
+  const { createRequire } = await import("node:module");
+  const E = createRequire(import.meta.url)("../briefing/engine.js");
+  assert.equal(E.fmtPct(-0.04), "0,0 %");
+  assert.equal(E.fmtPct(0.04), "0,0 %");
+  assert.equal(E.fmtPct(-0.06), "−0,1 %");
+  assert.equal(E.fmtPct(1.25, 2), "+1,25 %");
 });

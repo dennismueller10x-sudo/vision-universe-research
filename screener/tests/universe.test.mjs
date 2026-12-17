@@ -4,7 +4,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { gunzipSync } from 'node:zlib';
 import { indicators, COLUMNS, technicalIntelligenceColumns, TI_MAX_AGE_DAYS, technicalWorldColumns, TW_MAX_AGE_DAYS } from '../../products/screener/producer/build-universe.mjs';
-import { sectorFromSic } from '../../products/screener/producer/sic.mjs';
+import { sectorFromSic, sectorForIssuer } from '../../products/screener/producer/sic.mjs';
 const require = createRequire(import.meta.url);
 const Fields = require('../engine/fields.js');
 const Query = require('../engine/query.js');
@@ -146,4 +146,11 @@ test("ST-1 · Supertrader-Methoden (Z5): Spalten aus dem veroeffentlichten Kandi
     assert.equal(st.meta.label, 'Research, keine Empfehlung');
   }
   assert.throws(() => supertraderColumns({ schema: 'falsch' }, screenerColumns), /SF_SCREENER_EXPORT_SCHEMA/);
+});
+
+test('Zahlungsdienstleister zeigen Finanzen, nicht Industrie (Audit 08.12.2026)', () => {
+  assert.equal(sectorFromSic('7389'), 'industry', 'reine SIC-Abbildung bleibt (Vergleichsgruppen der Fundamentalanalyse)');
+  for (const t of ['MA', 'V', 'PYPL', 'GPN']) assert.equal(sectorForIssuer('7389', t), 'fin', t);
+  assert.equal(sectorForIssuer('7389', 'PAYX'), 'industry', 'Lohnabrechnung ist kein Zahlungsverkehr');
+  assert.equal(sectorForIssuer('3674', 'NVDA'), 'tech');
 });

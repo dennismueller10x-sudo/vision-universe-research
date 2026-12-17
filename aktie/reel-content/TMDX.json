@@ -1,0 +1,119 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "TMDX",
+  "stand": "2026-12-13",
+  "datenstand": "2026-09-30",
+  "hook": "Ein Medizintechniker mit eigener *Flugzeugflotte* für Spenderorgane.",
+  "satz": "TransMedics hält Spenderorgane in einer Maschine warm und durchblutet und bringt sie mit eigenen Flugzeugen und Teams zur Klinik.",
+  "karte": "Organtransport als Komplettdienst",
+  "bausteine": [
+    { "icon": "heart", "name": "Organ-Box OCS" },
+    { "icon": "users", "name": "Entnahmeteams" },
+    { "icon": "plane", "name": "Flugdienst" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Leber", "icon": "health", "anteil": 76, "text": "Transplantationen mit dem Leber-System, fast alle in den USA. 460,5 Mio. $ Umsatz." },
+      { "name": "Herz", "icon": "heart", "anteil": 21, "text": "Spenderherzen, die im Gerät weiterschlagen. 126,0 Mio. $ Umsatz, davon 14,2 Mio. $ außerhalb der USA." },
+      { "name": "Lunge", "icon": "drop", "anteil": 2, "text": "Das älteste, aber kleinste Organ-System. 14,9 Mio. $ Umsatz." },
+      { "name": "Sonstige Dienste", "icon": "dots", "anteil": 1, "text": "Dienstleistungen ohne Bezug zu einer OCS-Transplantation, 4,1 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "TransMedics hat Systeme für Lunge, Herz und Leber. Wie viel Prozent vom Umsatz bringt die Leber?",
+    "antwort": 76,
+    "einheit": "%",
+    "text": "460,5 von 605,5 Mio. $ Umsatz kamen 2025 aus Leber-Transplantationen."
+  },
+  "staerken": [
+    { "icon": "heart", "titel": "Organe bleiben warm", "kurz": "Statt auf Eis zu liegen.", "text": "Das OCS versorgt das Organ während des Transports mit Blut und Nährstoffen. Kühlboxen von Wettbewerbern wie Paragonix setzen dagegen auf Kälte." },
+    { "icon": "plane", "titel": "Alles aus einer Hand", "kurz": "Gerät, Team und Flug.", "text": "Im National OCS Program übernimmt TransMedics Entnahme, Gerät und Transport. Ende 2025 hatte es 22 eigene Flugzeuge, seit einer Beteiligung im Juli 2026 auch den Charterdienst PAD Aviation." },
+    { "icon": "up", "titel": "Schnelles Wachstum", "kurz": "Umsatz plus 37 % in 2025.", "text": "Der Umsatz stieg 2025 um 37 % auf 605,5 Mio. $. Im dritten Quartal 2026 wuchs er um 41 % auf 203,0 Mio. $, ohne PAD Aviation um 35 %." }
+  ],
+  "risiken": [
+    { "icon": "box", "titel": "Ein Produkt, ein Organ", "kurz": "Die Leber trägt drei Viertel.", "text": "Fast der ganze Umsatz hängt am OCS und vor allem an Leber-Transplantationen in den USA. Ein Rückschlag dort träfe das ganze Geschäft." },
+    { "icon": "shield", "titel": "Strenge Zulassung", "kurz": "FDA und Behörden im Ausland.", "text": "Medizinprodukte brauchen Zulassungen. Neue Systeme, etwa für Nieren, müssen erst Studien bestehen; Auflagen können Verkauf und Werbung einschränken." },
+    { "icon": "search", "titel": "Leerverkäufer und Klage", "kurz": "Vorwürfe vom Januar 2025.", "text": "Nach einem Leerverkäufer-Bericht ließ TransMedics seine Praktiken prüfen; eine Sammelklage von Aktionären läuft. Seit 21.09.2026 ist Fernando Araujo neuer Finanzchef." }
+  ],
+  "quiz": {
+    "frage": "Wie viele eigene Flugzeuge hatte TransMedics Ende 2025?",
+    "optionen": ["2 Flugzeuge", "22 Flugzeuge", "220 Flugzeuge"],
+    "richtig": 1,
+    "text": "22 Flugzeuge fliegen Spenderorgane und Ärzteteams durch die USA, gewartet in Dallas."
+  },
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "heart",
+        "titel": "Wer zahlt",
+        "text": "Transplantationszentren; in den USA zahlt die Erstattung der Organbeschaffung, Medicare nach Kosten."
+      },
+      {
+        "icon": "plane",
+        "titel": "Wofür",
+        "text": "Einweg-Sets für das OCS-Gerät plus Entnahme, Durchblutung und Flug der Organe als Komplettdienst."
+      },
+      {
+        "icon": "cart",
+        "titel": "Wie das Geld fließt",
+        "text": "Je Transplantation ein neues Set, dazu Dienste: 2025 Umsatz 605,5 Mio. $, nur 3 % außerhalb der USA."
+      }
+    ],
+    "beleg": [
+      0
+    ]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [
+      "lizenz"
+    ],
+    "satz": "OCS ist laut Bericht die einzige zugelassene tragbare Warm-Perfusion-Plattform für mehrere Organe, und jede Transplantation braucht ein neues Einweg-Set.",
+    "vergleich": [
+      {
+        "name": "OrganOx",
+        "text": "Warm-Perfusion für die Leber; laut Bericht seit Oktober 2025 Teil von Terumo."
+      },
+      {
+        "name": "XVIVO Perfusion",
+        "text": "Warm-Perfusion für die Lunge; im Bericht als Wettbewerber genannt."
+      },
+      {
+        "name": "Paragonix",
+        "text": "Kühl-Lagerung statt Durchblutung; laut Bericht seit September 2024 Teil von Getinge."
+      }
+    ],
+    "begruendung": "Lunge, Herz und Leber sind per PMA zugelassen; rund 451 Patente und Anmeldungen laufen 2026 bis 2043 aus. Gewinn erst seit 2024 (operative Marge 2025: 17,9 %).",
+    "beleg": [
+      0,
+      3
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-09-10",
+      "art": "chefwechsel",
+      "text": "Fernando Araujo wird zum 21. September 2026 Finanzchef und folgt auf Gerardo Hernandez.",
+      "beleg": [
+        5
+      ]
+    },
+    {
+      "datum": "2026-11-05",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Umsatz 203,0 Mio. $ (plus 41 %), Prognose für 2026 auf 764 bis 774 Mio. $ angehoben.",
+      "beleg": [
+        4
+      ]
+    }
+  ],
+  "belege": [
+    { "titel": "TransMedics: Jahresbericht 2025 (Form 10-K, Umsatz nach Organ und Land, Flugzeuge)", "url": "https://www.sec.gov/Archives/edgar/data/1756262/000119312526067032/tmdx-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "TransMedics: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://investors.transmedics.com/news-releases/news-release-details/transmedics-reports-fourth-quarter-and-full-year-2025-financial", "abgerufen": "2026-12-06" },
+    { "titel": "TransMedics Reports Fourth Quarter and Full Year 2025 Financial Results (Seeking Alpha)", "url": "https://seekingalpha.com/pr/20412057", "abgerufen": "2026-12-06" },
+    { "titel": "TransMedics: Quartalsbericht drittes Quartal 2026 (Form 10-Q, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1756262/000119312526449827/tmdx-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "TransMedics: Ergebnisse drittes Quartal 2026 (Pressemitteilung, Exhibit 99.1, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1756262/000119312526449729/tmdx-ex99_1.htm", "abgerufen": "2026-12-09" },
+    { "titel": "TransMedics: Wechsel des Finanzchefs (Form 8-K, 10.09.2026, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1756262/000119312526387960/d116447d8k.htm", "abgerufen": "2026-12-09" }
+  ]
+}

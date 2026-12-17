@@ -45,40 +45,28 @@ test('FP-3 overlay legt die Dateien byte-gleich ueber das Paket, smoke findet Ab
   assert.equal(JSON.parse(readFileSync(join(site, 'intraday-fastpath.json'), 'utf8')).kind, 'INTRADAY_FASTPATH');
 });
 
-test('FP-4 Skip-Erben verhindert: jeder Job hinter package (deploy, indexnow, company-intelligence-live) hat eine Statusfunktion im if', async () => {
+test('FP-4 Skip-Erben verhindert: jeder Job hinter package (deploy, indexnow, data-origin-confirm) hat eine Statusfunktion im if', async () => {
   /* 12.11.2026: package haengt an intraday-schnell (bei push uebersprungen); ohne !cancelled()/always() erbt jeder Folgejob das Skip,
      der Voll-Release baut dann, liefert aber nicht aus. */
   const {readFileSync} = await import('node:fs');
   const wf = readFileSync(new URL('../../.github/workflows/pages-release.yml', import.meta.url), 'utf8');
   const job = (name) => { const a = wf.indexOf('\n  ' + name + ':\n'); assert.ok(a > 0, name + ' fehlt'); const rest = wf.slice(a + 1); const m = rest.slice(2).search(/\n  [a-z][a-z0-9-]*:\n/); return m < 0 ? rest : rest.slice(0, m + 2); };
   assert.match(job('package'), /needs: intraday-schnell/);
-  for (const name of ['package', 'deploy', 'indexnow', 'company-intelligence-live']) {
+  for (const name of ['package', 'deploy', 'indexnow', 'data-origin-confirm']) {
     const j = job(name), ifPart = j.slice(j.indexOf('if:'), j.indexOf('needs:') > j.indexOf('if:') ? j.indexOf('needs:') : j.indexOf('steps:'));
     assert.match(ifPart, /!cancelled\(\)|always\(\)/, name + ': if ohne Statusfunktion erbt das Skip von intraday-schnell');
   }
   assert.match(job('deploy'), /needs\.package\.result == 'success'/);
 });
 
-test('FP-5 Schnellweg nur ohne laufende Company-Intelligence-Veroeffentlicher (Weiche haengt an der Pruefung)', async () => {
-  const {readFileSync} = await import('node:fs');
-  const wf = readFileSync(new URL('../../.github/workflows/pages-release.yml', import.meta.url), 'utf8');
-  const a = wf.indexOf('\n  intraday-schnell:\n'), b = wf.indexOf('\n  deploy-schnell:\n');
-  const job = wf.slice(a, b);
-  for (const w of ['company-intelligence-profile-source', 'company-intelligence-refresh', 'company-intelligence-universe-release', 'pages-release-marker']) assert.ok(job.includes(w), w);
-  assert.match(job, /id: weiche\n\s+if: [^\n]*steps\.pub\.outputs\.frei == 'true'/);
-  assert.match(job, /id: bereit\n\s+if: steps\.weiche\.outputs\.mode == 'FAST'/);
-});
-
-test('FP-5b Dauerlauf company-intelligence-refresh sperrt den Schnellweg nicht, solange er laeuft (Befund 19.11.)', async () => {
+test('FP-5 Company Intelligence abgeschaltet (Owner 17.12.2026): keine Veroeffentlicher-Pruefung mehr, die Weiche haengt nur am Basis-Paket', async () => {
   const {readFileSync} = await import('node:fs');
   const wf = readFileSync(new URL('../../.github/workflows/pages-release.yml', import.meta.url), 'utf8');
   const job = wf.slice(wf.indexOf('\n  intraday-schnell:\n'), wf.indexOf('\n  deploy-schnell:\n'));
-  assert.match(job, /if \[ "\$wf" = company-intelligence-refresh \]/);
-  assert.match(job, /\.status == \\"completed\\" and \.conclusion != \\"success\\" and \.updated_at > /, 'refresh zaehlt nur fehlgeschlagen und nach dem Basis-Paket');
-  assert.match(job, /elif \[ "\$wf" = company-intelligence-profile-source \]/, 'profile-source: laeuft-noch zaehlt nicht (27.11.2026)');
-  assert.match(job, /\.status == \\"completed\\" and \.updated_at > /, 'profile-source zaehlt, wenn fertig und nach dem Basis-Paket');
-  assert.match(job, /else\n\s+filter="\[\.workflow_runs\[\] \| select\(\.status != \\"completed\\" or /, 'alle uebrigen Veroeffentlicher bleiben bei laeuft-noch');
-  assert.ok(job.includes('pages-release-marker'), 'Marker meldet die Veroeffentlichung des refresh');
+  assert.doesNotMatch(wf, /company-intelligence|company_intelligence|pages-release-marker/, 'kein Verweis auf Company Intelligence in pages-release.yml');
+  assert.doesNotMatch(job, /steps\.pub\./);
+  assert.match(job, /id: weiche\n\s+if: steps\.basis\.outcome == 'success'\n/);
+  assert.match(job, /id: bereit\n\s+if: steps\.weiche\.outputs\.mode == 'FAST'/);
 });
 
 test('FP-5c Basis-Paket holen: Zeitlimit, zweiter Versuch je Netzaufruf, Datei je Versuch neu (Laeufe 44598115694, 44759980300)', async () => {
@@ -218,7 +206,8 @@ test('FP-7b Im Fenster liefert der Schnellweg nur Intraday, Nicht-Intraday-Datei
 test('FP-7c Workflow: AUFSCHUB hebt den Voll-Release auf, notfall und Veroeffentlicher bleiben Voll', () => {
   const wf = readFileSync(new URL('../../.github/workflows/pages-release.yml', import.meta.url), 'utf8');
   const job = wf.slice(wf.indexOf('  intraday-schnell:'), wf.indexOf('  deploy-schnell:'));
-  assert.match(job, /aufschub: \$\{\{ steps\.weiche\.outputs\.mode == 'AUFSCHUB' \}\}/);
+  // Seit 17.12.2026: ein Aufschub, der Im Blick aus dem Datenzweig schnell ausliefert, ist kein Aufschub mehr (FP-12b).
+  assert.match(job, /aufschub: \$\{\{ steps\.weiche\.outputs\.mode == 'AUFSCHUB' && steps\.bereit\.outputs\.fertig != 'true' \}\}/);
   assert.match(job, /klassifiziere --base="\$BASE" --head=HEAD --fenster=auto/);
   assert.match(job, /inputs\.notfall/, 'notfall ueberspringt den Schnellweg und damit den Aufschub');
   const pkg = wf.slice(wf.indexOf('  package:'), wf.indexOf('    steps:', wf.indexOf('  package:')));
@@ -274,4 +263,52 @@ test('FP-10 Sammelrelease: Der Wecker-Takt trifft Mo-Fr 21:30 UTC (und 21:35-21:
   assert.equal(cronTrifft(INTRADAY_CRON, Date.parse('2026-11-28T21:30:00Z')), false, 'Samstag');
   assert.equal(imFenster(new Date('2026-11-24T21:29:59Z')), true);
   assert.equal(imFenster(new Date('2026-11-24T21:30:00Z')), false);
+});
+
+/* FP-12 (17.12.2026, Freshness-Monitor 16.12. 17:45/19:45 rot): Im Blick (discover/live/*) liegt nur im Datenzweig data/live. Der Schnellweg
+   sah die Slots nie; erst das Sammelrelease 21:30 lieferte sie aus. Jetzt legt er sie aus dem Zweig ueber das Basis-Paket. */
+test('FP-12 Im Blick aus dem Datenzweig: neuer Stand wird uebernommen, aelterer nicht, gleicher nicht, ungueltiger nicht', async () => {
+  const {datenzweigLive, LIVE_BRANCH_IDS} = await import('../../scripts/ci/intraday-fastpath.mjs');
+  const reg = JSON.parse(readFileSync('core/registry/data-branch.json', 'utf8'));
+  const d = reg.domains.find((x) => x.id === 'discoverImBlickLive');
+  assert.deepEqual(LIVE_BRANCH_IDS, ['discoverImBlickLive']);
+  assert.equal(d.phase, 'BRANCH_ONLY');
+  const [IB, MON] = d.paths;
+  const data = mkdtempSync(join(tmpdir(), 'fp-zweig-')), site = mkdtempSync(join(tmpdir(), 'fp-site-'));
+  const put = (root, p, obj) => { mkdirSync(join(root, dirname(p)), {recursive: true}); writeFileSync(join(root, p), typeof obj === 'string' ? obj : JSON.stringify(obj)); };
+  const im = (ts, n = 2) => ({generatedAt: ts, stocks: Array.from({length: n}, (_, i) => ({t: 'T' + i}))});
+  put(site, IB, im('2026-12-16T01:03:51Z')); put(site, MON, {published: {slot: '2026-12-15@C'}});
+  // Ohne Zweig: nichts.
+  let r = await datenzweigLive(data, site);
+  assert.equal(r.geaendert, 0); assert.equal(r.datenarten[0].status, 'ZWEIG_FEHLT');
+  // Neuer Slot im Zweig: beide Dateien uebernommen.
+  put(data, IB, im('2026-12-16T16:06:31Z')); put(data, MON, {published: {slot: '2026-12-16@I1'}});
+  r = await datenzweigLive(data, site);
+  assert.equal(r.geaendert, 2); assert.equal(r.datenarten[0].status, 'UEBERNOMMEN');
+  assert.equal(JSON.parse(readFileSync(join(site, MON), 'utf8')).published.slot, '2026-12-16@I1');
+  // Gleicher Stand: nichts.
+  r = await datenzweigLive(data, site);
+  assert.equal(r.geaendert, 0); assert.equal(r.datenarten[0].status, 'UNVERAENDERT');
+  // Aelterer Zweig (z. B. Paket schon vom Sammelrelease neuer): nichts, kein Rueckschritt.
+  put(data, IB, im('2026-12-16T10:00:00Z')); put(data, MON, {published: {slot: 'alt'}});
+  r = await datenzweigLive(data, site);
+  assert.equal(r.geaendert, 0); assert.equal(r.datenarten[0].status, 'ZWEIG_AELTER');
+  assert.equal(JSON.parse(readFileSync(join(site, MON), 'utf8')).published.slot, '2026-12-16@I1');
+  // Ungueltiges JSON im Zweig: nichts.
+  put(data, IB, '{kaputt');
+  r = await datenzweigLive(data, site);
+  assert.equal(r.geaendert, 0); assert.equal(r.datenarten[0].status, 'ZWEIG_UNGUELTIG');
+});
+
+test('FP-12b Workflow: Im Blick nach der Weiche, liefert auch im Aufschub aus, Fehler aendert nichts an der Auslieferung', () => {
+  const wf = readFileSync('.github/workflows/pages-release.yml', 'utf8');
+  const job = wf.slice(wf.indexOf('\n  intraday-schnell:'), wf.indexOf('\n  deploy-schnell:'));
+  const at = (s) => { const i = job.indexOf(s); assert.ok(i > 0, s); return i; };
+  assert.ok(at('id: weiche') < at('id: live') && at('id: live') < at('id: bereit'), 'Reihenfolge Weiche -> Im Blick -> bereit');
+  const live = job.slice(at('id: live'), at('id: bereit'));
+  assert.match(live, /continue-on-error: true/);
+  assert.match(live, /git fetch --quiet --no-tags --depth=1 origin refs\/heads\/data\/live/);
+  assert.match(live, /intraday-fastpath\.mjs datenzweig-live --data="\$D" --site="\$RUNNER_TEMP\/basis\/site"/);
+  assert.match(job, /id: bereit\n\s+if: steps\.weiche\.outputs\.mode == 'FAST' \|\| \(steps\.weiche\.outputs\.mode == 'AUFSCHUB' && steps\.live\.outcome == 'success' && steps\.live\.outputs\.geaendert != '0'/);
+  assert.match(job, /aufschub: \$\{\{ steps\.weiche\.outputs\.mode == 'AUFSCHUB' && steps\.bereit\.outputs\.fertig != 'true' \}\}/);
 });

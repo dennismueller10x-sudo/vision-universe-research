@@ -1,0 +1,118 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "KKR",
+  "stand": "2026-12-13",
+  "datenstand": "2026-09-30",
+  "hook": "Der Firmenaufkäufer, der heute vor allem *Versicherer* ist.",
+  "satz": "Ein Finanzinvestor, der für Pensionskassen und Vermögende Geld in Firmen, Kredite und Infrastruktur steckt und den Versicherer Global Atlantic besitzt.",
+  "karte": "Finanzinvestor mit Versicherer",
+  "bausteine": [
+    { "icon": "wallet", "name": "Fonds" },
+    { "icon": "shield", "name": "Versicherung" },
+    { "icon": "building", "name": "Beteiligungen" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Kapitalanlage Versich.", "icon": "chart", "anteil": 34, "text": "Erträge aus den angelegten Kundengeldern des Versicherers, nach Abzug von Anlageverlusten." },
+      { "name": "Gebühren", "icon": "dollar", "anteil": 21, "text": "Anleger zahlen laufende Gebühren auf das verwaltete Geld, dazu kommen Gebühren für Transaktionen." },
+      { "name": "Gewinnbeteiligung", "icon": "up", "anteil": 19, "text": "Anteil an den Gewinnen der Fonds und Erträge aus eigenem Geld, das KKR mit anlegt." },
+      { "name": "Versicherungsprämien", "icon": "shield", "anteil": 17, "text": "Prämien, die Kunden und Partner an den Versicherer Global Atlantic zahlen." },
+      { "name": "Policengebühren", "icon": "card", "anteil": 7, "text": "Laufende Gebühren aus Lebens- und Rentenversicherungen." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 1, "text": "Übrige Erträge des Versicherungsgeschäfts." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Erlöse von KKR kommen aus dem Versicherungsgeschäft?",
+    "antwort": 60,
+    "einheit": "%",
+    "text": "11,6 von 19,5 Mrd. $ Erlösen stammten 2025 vom Versicherer, 7,8 Mrd. $ aus Vermögensverwaltung und Beteiligungen."
+  },
+  "staerken": [
+    { "icon": "wallet", "titel": "Sehr viel verwaltetes Geld", "kurz": "744 Mrd. $ Ende 2025.", "text": "Das verwaltete Vermögen stieg 2025 um 17 % auf 744 Mrd. $. Auf einen großen Teil davon fließen laufende Gebühren, unabhängig davon, wann eine Beteiligung wieder abgegeben wird." },
+    { "icon": "lock", "titel": "Geld ist lange gebunden", "kurz": "Anleger können nicht einfach raus.", "text": "Kapital in Beteiligungsfonds ist meist für viele Jahre zugesagt. 2025 sammelte KKR 129 Mrd. $ neu ein. Im Februar 2026 kündigte KKR den Kauf des Sport-Investors Arctos an." },
+    { "icon": "shield", "titel": "Versicherer als Dauerquelle", "kurz": "Global Atlantic liefert Anlagegeld.", "text": "Die Prämien der Versicherungskunden müssen angelegt werden. KKR verwaltet dieses Geld selbst und verdient so an Anlage und Gebühren. Das Versicherungsergebnis lag 2025 bei 1,1 Mrd. $." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Schwankende Gewinnbeteiligung", "kurz": "Hängt an Börse und Firmenwerten.", "text": "Die Gewinnbeteiligung fällt nur an, wenn Beteiligungen im Wert steigen. Der KKR zustehende Gewinn lag in den ersten neun Monaten 2026 bei 2,27 Mrd. $ nach 1,22 Mrd. $." },
+    { "icon": "pct", "titel": "Zins- und Anlagerisiko", "kurz": "Der Versicherer trägt Verpflichtungen.", "text": "Global Atlantic hat Kunden langfristige Zahlungen zugesagt. 2025 standen im Versicherungsgeschäft Anlageverluste von rund 1,0 Mrd. $ in den Büchern." },
+    { "icon": "users", "titel": "Abhängig von neuen Zusagen", "kurz": "Anleger müssen wiederkommen.", "text": "Das Geschäft wächst nur, wenn Großanleger immer wieder Geld für neue Fonds zusagen. Bei schwachen Ergebnissen oder knappen Kassen der Anleger wird das schwieriger." }
+  ],
+  "quiz": {
+    "frage": "Wie heißt der Versicherer, der zu KKR gehört?",
+    "optionen": ["Athene", "Global Atlantic", "Allstate"],
+    "richtig": 1,
+    "text": "Global Atlantic gehört zu KKR. Athene gehört zum Wettbewerber Apollo."
+  },
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "users",
+        "titel": "Wer zahlt",
+        "text": "Pensionskassen und Großanleger zahlen Gebühren; Kunden von Global Atlantic zahlen Prämien."
+      },
+      {
+        "icon": "chart",
+        "titel": "Wofür",
+        "text": "KKR verwaltet Fonds für Firmenbeteiligungen, Kredite und Infrastruktur und legt Prämien an."
+      },
+      {
+        "icon": "wallet",
+        "titel": "Wie das Geld fließt",
+        "text": "Laufende Gebühr aufs Fondsvermögen (3. Quartal 2026: 1,20 Mrd. $), Gewinnanteil, Anlageertrag."
+      }
+    ],
+    "beleg": [
+      1,
+      0,
+      5
+    ]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Anleger binden Geld für Jahre: 344 von 804 Mrd. $ verwaltetem Vermögen sind dauerhaftes Kapital; nach Blackstone, Apollo und Brookfield ist KKR die Nr. 4.",
+    "vergleich": [
+      {
+        "name": "Blackstone",
+        "text": "Nr. 1 mit rund 1.368 Mrd. $ verwaltetem Vermögen am 30.09.2026 (KKR: 804 Mrd. $)."
+      },
+      {
+        "name": "Apollo",
+        "text": "Nr. 2 mit rund 1.070 Mrd. $ verwaltetem Vermögen am 30.09.2026."
+      }
+    ],
+    "beleg": [
+      5,
+      6
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-11-09",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Verwaltetes Vermögen 804 Mrd. $, plus 11 %; bereinigter Gewinn 1,78 $ je Aktie.",
+      "beleg": [
+        5
+      ]
+    },
+    {
+      "datum": "2026-07-30",
+      "art": "sonstiges",
+      "text": "KKR schließt eine Kreditlinie über 3,0 Mrd. $ mit Laufzeit bis 30. Juli 2031 ab.",
+      "beleg": [
+        7
+      ]
+    }
+  ],
+  "belege": [
+    { "titel": "KKR & Co. Inc. Reports Fourth Quarter 2025 Results (Mitteilung, Business Wire)", "url": "https://www.businesswire.com/news/home/20260205483801/en/", "abgerufen": "2026-12-06" },
+    { "titel": "KKR: Earnings Release viertes Quartal 2025 (PDF mit Erlösposten und Kennzahlen)", "url": "https://mms.businesswire.com/media/20260205483801/en/2712583/1/KKR_Q425_Earnings_Release.pdf?download=1", "abgerufen": "2026-12-06" },
+    { "titel": "KKR: Form 10-K für 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1404912/000140491226000007/kkr-20251231.htm", "abgerufen": "2026-12-09" },
+    { "titel": "KKR: Form 10-Q drittes Quartal 2026 (SEC, Zahlen über XBRL)", "url": "https://www.sec.gov/Archives/edgar/data/1404912/000140491226000034/kkr-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "KKR: Form 8-K zur Übernahme von Arctos (05.02.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1404912/000114036126003765/ef20064765_8k.htm", "abgerufen": "2026-12-09" },
+    {"titel": "KKR: Ergebnisse drittes Quartal 2026 (Pressemitteilung, Form 8-K Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1404912/000140491226000030/q326earningsrelease_vf.htm", "abgerufen": "2026-12-13"},
+    {"titel": "RankiaPro: Größte Alternativ-Vermögensverwalter, Stand 30.09.2026", "url": "https://rankiapro.com/en/insights/largest-alternative-asset-managers/", "abgerufen": "2026-12-13"},
+    {"titel": "KKR: Neue Kreditlinie über 3,0 Mrd. $ (Form 8-K, 30.07.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1404912/000114036126030498/ef20079131_8k.htm", "abgerufen": "2026-12-13"}
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "CASS",
+  "stand": "2026-12-12",
+  "datenstand": "2026-09-30",
+  "hook": "191 Mio. $ Umsatz, aber knapp 60 Mrd. $ *Rechnungen* bezahlt.",
+  "satz": "Cass prüft und bezahlt für große US-Firmen Fracht-, Strom- und Abfallrechnungen und verdient an Gebühren und an Zinsen auf das Geld im Umlauf.",
+  "karte": "Rechnungsdienst mit eigener Bank",
+  "bausteine": [
+    { "icon": "truck", "name": "Frachtrechnung" },
+    { "icon": "bolt", "name": "Energiekosten" },
+    { "icon": "bank", "name": "Eigene Bank" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Informationsdienste", "icon": "chart", "umsatz": 154.5, "gewinn": 21.4, "text": "Prüfung und Zahlung von Rechnungen. 154,5 Mio. $ Nettoerlös, 21,4 Mio. $ Gewinn vor Steuern." },
+      { "name": "Bankgeschäft", "icon": "bank", "umsatz": 37.8, "gewinn": 18.9, "text": "Cass Commercial Bank für Firmen, Restaurant-Franchises und Kirchen. 37,8 Mio. $ Nettoerlös, 18,9 Mio. $ vor Steuern." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsüberschuss", "icon": "pct", "anteil": 43, "text": "Zinsen auf Kundengeld, Wertpapiere und Kredite, abzüglich Zinskosten: 81,2 Mio. $." },
+      { "name": "Bearbeitungsgebühren", "icon": "box", "anteil": 35, "text": "Gebühren je geprüfter und bezahlter Rechnung: 66,1 Mio. $." },
+      { "name": "Zahlungsgebühren", "icon": "card", "anteil": 21, "text": "Gebühren je Zahlungsvorgang, zum Beispiel wenn Cass Rechnungen vorab bezahlt: 40,4 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 2, "text": "Bankgebühren und übrige Erträge, gemindert um Verluste aus Wertpapierverkäufen." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Nettoerlös verdient Cass mit Zinsen statt mit Gebühren?",
+    "antwort": 43,
+    "einheit": "%",
+    "text": "81,2 von 190,8 Mio. $ Nettoerlös waren 2025 Zinsüberschuss. Das Geld der Kunden liegt kurz bei Cass, bevor es ausgezahlt wird."
+  },
+  "staerken": [
+    { "icon": "star", "titel": "Groß in einer Nische", "kurz": "Einer der größten Frachtrechnungszahler.", "text": "Gemessen an bezahlten Frachtrechnungen zählt Cass laut Jahresbericht zu den größten Anbietern in den USA. 2025 liefen 36,4 Mrd. $ Frachtrechnungen durch." },
+    { "icon": "bolt", "titel": "Wachsende Energiesumme", "kurz": "Plus 14,7 % bei Energierechnungen.", "text": "Die bezahlte Summe für Strom-, Gas- und andere Standortrechnungen stieg 2025 um 14,7 % auf 23,3 Mrd. $, auch wegen höherer Energiepreise." },
+    { "icon": "bank", "titel": "Eigene Bank im Haus", "kurz": "Zahlungen ohne fremde Bank.", "text": "Die eigene Cass Commercial Bank wickelt die Zahlungen ab und legt das Geld an. Chef: Martin Resch; Dwight Erdbruegger berät nach seinem Ruhestand bis 31.12.2026." }
+  ],
+  "risiken": [
+    { "icon": "pct", "titel": "Abhängig vom Zinsniveau", "kurz": "Sinkende Zinsen drücken den Ertrag.", "text": "Fast die Hälfte des Nettoerlöses sind Zinsen. Im 3. Quartal 2026: 22,9 Mio. $ (plus 8,9 %). Fallen die Marktzinsen, sinkt laut Jahresbericht der Zinsüberschuss." },
+    { "icon": "truck", "titel": "Frachtflaute", "kurz": "3,6 % weniger Frachtrechnungen.", "text": "2025 sank die Zahl der Frachtrechnungen um 3,6 %. Cass nennt die anhaltende Frachtrezession und die Folgen der Zölle als Gründe." },
+    { "icon": "wallet", "titel": "Vorauszahlungen an Lieferanten", "kurz": "Zahlt teils, bevor Kunden zahlen.", "text": "Cass bezahlt manche Rechnungen, bevor das Geld des Kunden eingegangen ist. Zahlt ein Kunde nicht, entsteht ein Verlust, wie 2024 mit 7,8 Mio. $ Abschreibung." }
+  ],
+  "quiz": {
+    "frage": "Welche Kunden betreut die Bank von Cass neben Firmen besonders?",
+    "optionen": ["Kirchengemeinden", "Fußballvereine", "Krankenhäuser"],
+    "richtig": 0,
+    "text": "Die Bank richtet sich an Firmen in St. Louis, Restaurant-Franchises und kirchliche Gemeinden in den USA."
+  },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Große Industrie-, Vertriebs- und Handelsfirmen; kein einzelner Kunde trägt das Geschäft." },
+      { "icon": "card", "titel": "Wofür", "text": "Cass prüft und bezahlt Fracht-, Strom- und Gasrechnungen im Auftrag der Kunden." },
+      { "icon": "wallet", "titel": "Wie das Geld fließt", "text": "Gebühr je Rechnung, dazu Zinsen auf Gelder, die zwischen Kunde und Lieferant liegen." }
+    ],
+    "beleg": [0]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Cass nennt sich einen der größten Anbieter für Frachtrechnungen in den USA (2025: 36,4 Mrd. $); Wettbewerber sind wenige große und viele kleine Prüffirmen.",
+    "beleg": [0]
+  },
+  "zuletzt": [
+    { "datum": "2026-10-07", "art": "chefwechsel", "text": "Dwight Erdbruegger geht in den Ruhestand und berät Cass noch bis zum 31.12.2026 als freier Mitarbeiter.", "beleg": [4] },
+    { "datum": "2026-10-22", "art": "ergebnis", "text": "Cass meldet für das dritte Quartal 2026 einen Zinsüberschuss von 22,9 Mio. $, plus 8,9 %.", "beleg": [2] }
+  ],
+  "belege": [
+    { "titel": "Cass Information Systems: Jahresbericht 2025 (Form 10-K, Sparten, Volumen und Erträge)", "url": "https://www.sec.gov/Archives/edgar/data/708781/000070878126000010/cass-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Cass Information Systems: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/708781/000070878126000002/cass-20251231xexx991.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Cass Information Systems: Ergebnisse drittes Quartal 2026 (Pressemitteilung, Form 8-K, 22.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/708781/000070878126000036/cass-20260930xexx991.htm", "abgerufen": "2026-12-10" },
+    { "titel": "Cass Information Systems: Quartalsbericht per 30.09.2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/708781/000070878126000038/cass-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Cass Information Systems: 8-K vom 08.10.2026 (Ruhestand von Dwight Erdbruegger)", "url": "https://www.sec.gov/Archives/edgar/data/708781/000070878126000033/cass-20261007.htm", "abgerufen": "2026-12-09" }
+  ]
+}

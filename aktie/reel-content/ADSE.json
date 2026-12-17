@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "ADSE",
+  "stand": "2026-12-09",
+  "datenstand": "2025-12-31",
+  "hook": "Schnellladesäulen mit *Batterie* – für Orte mit schwachem Stromnetz.",
+  "satz": "Firma aus Nürtingen, die Schnellladesäulen mit eingebauter Batterie für Elektroautos baut und wartet.",
+  "karte": "Schnelllader mit eigenem Speicher",
+  "bausteine": [
+    { "icon": "bolt", "name": "Laden" },
+    { "icon": "box", "name": "Speicher" },
+    { "icon": "gear", "name": "Service" }
+  ],
+  "geldquellen": {
+    "gj": 2024,
+    "items": [
+      { "name": "Ladesysteme", "icon": "bolt", "anteil": 93, "text": "ChargeBox, ChargePost und ChargeTrailer: 102,5 Mio. € von 110,0 Mio. € Umsatz." },
+      { "name": "Service", "icon": "gear", "anteil": 5, "text": "Wartung und Betrieb der Anlagen. 5,6 Mio. €, fast dreimal so viel wie 2023." },
+      { "name": "Gewerbe und Sonstiges", "icon": "factory", "anteil": 2, "text": "Speicher für Gewerbe und Industrie und Sonstiges, zusammen 1,9 Mio. €." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Um wie viel Prozent sank der Umsatz von ADS-TEC 2025 gegenüber 2024?",
+    "antwort": 71,
+    "einheit": "%",
+    "text": "Von 110,0 auf 31,6 Mio. €: minus 71 %. Laut Jahresbericht wurde ein wichtiger Ladekunde zahlungsunfähig."
+  },
+  "staerken": [
+    { "icon": "bolt", "titel": "Laden trotz schwachem Netz", "kurz": "Die Batterie puffert den Strom.", "text": "Der Speicher lädt langsam aus dem Netz und gibt die Energie schnell ans Auto ab. So geht Schnellladen auch an Orten ohne starken Netzanschluss." },
+    { "icon": "loop", "titel": "Wachsender Service", "kurz": "Service-Umsatz 2025: 10,3 Mio. €.", "text": "Der Service-Umsatz stieg 2025 von 5,6 auf 10,3 Mio. €. Jede verkaufte Anlage braucht Wartung, das bringt laufende Einnahmen." },
+    { "icon": "box", "titel": "Großes Speicherprojekt", "kurz": "1 GW / 4 GWh in Süddeutschland.", "text": "Laut Halbjahresmitteilung vom 30.09.2026 hat das Projekt SKM eine Netzanschlusszusage, die Finanzierung läuft. Der Auftragsbestand lag Ende Juni 2026 bei 20,3 Mio. €." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Umsatz eingebrochen", "kurz": "2025: minus 71 %, Verlust 55,2 Mio. €.", "text": "2025 fiel der Umsatz auf 31,6 Mio. €, der Bruttogewinn wurde zum Bruttoverlust von 16,3 Mio. €. Im ersten Halbjahr 2026 lag der Umsatz bei 7,4 Mio. € (Vorjahr 14,6)." },
+    { "icon": "users", "titel": "Wenige große Kunden", "kurz": "Einzelne Kunden haben viel Gewicht.", "text": "Der Kundenkreis ist laut Jahresbericht konzentriert. Einzelne Kunden machen einen großen Teil des Umsatzes aus und verhandeln entsprechend." },
+    { "icon": "wallet", "titel": "Knappe Kasse", "kurz": "7,0 Mio. € Ende 2025.", "text": "Ende 2025 hatte ADS-TEC 7,0 Mio. € Barmittel. 2026 holte die Firma über Darlehen und Aktien neues Geld; der aufgelaufene Fehlbetrag lag bei 344,3 Mio. €." }
+  ],
+  "quiz": {
+    "frage": "Wie heißt die mobile Ladestation von ADS-TEC mit zehn Ladepunkten?",
+    "optionen": ["ChargeTrailer", "ChargeBox", "ChargePost"],
+    "richtig": 0,
+    "text": "Der ChargeTrailer ist ein mobiler Schnellladepark auf Rädern mit 10 Gleichstrom-Anschlüssen."
+  },
+  "belege": [
+    { "titel": "ADS-TEC Energy: Jahresbericht 2025 (Form 20-F, SEC, 15.05.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1879248/000121390026057891/ea0290629-20f_adstec.htm", "abgerufen": "2026-12-09" },
+    { "titel": "ADS-TEC Energy: Ergebnisse erstes Halbjahr 2026 (Form 6-K, Anlage 99.1, 30.09.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1879248/000121390026105342/ea030719601ex99-1.htm", "abgerufen": "2026-12-09" }
+  ]
+}

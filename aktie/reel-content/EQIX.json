@@ -1,0 +1,127 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "EQIX",
+  "stand": "2026-12-13",
+  "datenstand": "2026-09-30",
+  "hook": "Hier treffen sich die Kabel des *Internets* in einem Raum.",
+  "satz": "Equinix vermietet weltweit Platz, Strom und Kühlung in Rechenzentren und verbindet dort die Netze seiner Kunden direkt miteinander.",
+  "karte": "Vermieter von Rechenzentren",
+  "bausteine": [
+    { "icon": "building", "name": "Stellfläche" },
+    { "icon": "bolt", "name": "Strom" },
+    { "icon": "antenna", "name": "Vernetzung" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mrd. $",
+    "items": [
+      { "name": "Amerika", "icon": "pin", "umsatz": 4.111, "text": "Rechenzentren in Nord- und Südamerika. 4,11 Mrd. $ Umsatz im Jahr 2025, die größte Region." },
+      { "name": "Europa, Nahost, Afrika", "icon": "globe", "umsatz": 3.13, "text": "Standorte von London und Frankfurt bis in den Nahen Osten und nach Afrika. 3,13 Mrd. $ Umsatz." },
+      { "name": "Asien-Pazifik", "icon": "plane", "umsatz": 1.976, "text": "Standorte unter anderem in Singapur, Japan und Australien. 1,98 Mrd. $ Umsatz." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Stellfläche und Strom", "icon": "building", "anteil": 70, "text": "Kunden mieten Schränke, Käfige und Strom für ihre eigenen Server (Colocation)." },
+      { "name": "Vernetzung", "icon": "antenna", "anteil": 18, "text": "Monatliche Gebühr für direkte Leitungen zwischen Kunden im selben Haus." },
+      { "name": "Betreute Infrastruktur", "icon": "gear", "anteil": 5, "text": "Equinix betreibt Technik im Auftrag der Kunden." },
+      { "name": "Sonstige Daueraufträge", "icon": "dots", "anteil": 2, "text": "Weitere laufende Erlöse, die jeden Monat wiederkehren." },
+      { "name": "Einmalige Erlöse", "icon": "coin", "anteil": 5, "text": "Zum Beispiel Einrichtung und Aufbau beim Einzug eines Kunden." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz kehren bei Equinix jeden Monat als Dauerauftrag wieder?",
+    "antwort": 95,
+    "einheit": "%",
+    "text": "8,74 von 9,22 Mrd. $ Umsatz waren 2025 wiederkehrende Erlöse, also rund 95 %."
+  },
+  "staerken": [
+    { "icon": "antenna", "titel": "Viele Netze unter einem Dach", "kurz": "Über 500.000 Direktverbindungen.", "text": "Equinix meldete Ende 2025 mehr als 500.000 Verbindungen zwischen Kunden. Je mehr Firmen schon da sind, desto nützlicher ist der Standort für die nächste." },
+    { "icon": "loop", "titel": "Laufende Einnahmen", "kurz": "Rund 95 % kommen jeden Monat wieder.", "text": "Die Kunden zahlen monatlich für Fläche, Strom und Leitungen. Das macht den Umsatz gut planbar. Im Quartal bis 30.09.2026 wuchs er um 11 % auf 2,57 Mrd. $." },
+    { "icon": "globe", "titel": "Weltweites Netz", "kurz": "280 Rechenzentren in 77 Märkten.", "text": "Laut Geschäftsbericht 2025 betreibt Equinix 280 Rechenzentren in 77 Märkten. Ein Kunde kann mit einem Vertragspartner auf mehreren Kontinenten stehen." }
+  ],
+  "risiken": [
+    { "icon": "bolt", "titel": "Strom ist der Engpass", "kurz": "Ohne Netzanschluss kein Ausbau.", "text": "Rechenzentren brauchen sehr viel Strom. Fehlen Anschlüsse oder steigen die Preise, verzögert sich der Ausbau oder er wird teurer." },
+    { "icon": "bank", "titel": "Hoher Kapitalbedarf", "kurz": "Neue Häuser kosten Milliarden.", "text": "Für 2026 plant Equinix 5 bis 6 Mrd. $ Investitionen. Bezahlt wird viel mit Schulden: 2026 kamen Anleihen in Dollar, Euro und Kanada-Dollar, am 30.09.2026 waren es 25,2 Mrd. $." },
+    { "icon": "users", "titel": "Starke Wettbewerber", "kurz": "Auch Cloud-Konzerne bauen selbst.", "text": "Andere Betreiber wie Digital Realty und die großen Cloud-Anbieter errichten eigene Rechenzentren und werben um dieselben Kunden." }
+  ],
+  "quiz": {
+    "frage": "Womit verdient Equinix den größten Teil seines Umsatzes?",
+    "optionen": ["Stellfläche und Strom", "Vernetzung", "Einmalige Erlöse"],
+    "richtig": 0,
+    "text": "Rund 70 % des Umsatzes kommen aus der Miete für Stellfläche und Strom, etwa 18 % aus Vernetzung."
+  },
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "users",
+        "titel": "Wer zahlt",
+        "text": "Über 10.500 Kunden, darunter mehr als 2.000 Netzbetreiber; keiner brachte 2025 10 % des Umsatzes."
+      },
+      {
+        "icon": "building",
+        "titel": "Wofür",
+        "text": "Fläche, Strom und Kühlung in Rechenzentren plus direkte Leitungen zu anderen Kunden."
+      },
+      {
+        "icon": "loop",
+        "titel": "Wie das Geld fließt",
+        "text": "Feste Vertragslaufzeit, monatlich nach Fläche und Strom oder Anschlüssen; rund 95 % wiederkehrend."
+      }
+    ],
+    "beleg": [
+      1,
+      3
+    ]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [
+      "netzwerk"
+    ],
+    "satz": "Wer bei Equinix steht, hängt direkt an anderen Netzen und Clouds (laut Equinix ein Netzwerkeffekt): über 500.000 Verbindungen; seit 3 Jahren über 90 % wiederkehrend.",
+    "beleg": [
+      1,
+      3
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-10-28",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Umsatz 2,57 Mrd. $ nach 2,32 Mrd. $ im Vorjahresquartal, davon rund 95 % wiederkehrend.",
+      "beleg": [
+        3
+      ]
+    },
+    {
+      "datum": "2026-07-27",
+      "art": "sonstiges",
+      "text": "Equinix schließt einen neuen Kreditrahmen über 5,5 Mrd. $ bis Juli 2031 ab und löst den alten von 2022 ab.",
+      "beleg": [
+        9
+      ]
+    },
+    {
+      "datum": "2026-07-14",
+      "art": "chefwechsel",
+      "text": "Chief Business Officer Jon Lin verlässt Equinix zum 18. Juli 2026; seine Aufgaben übernimmt das Führungsteam.",
+      "beleg": [
+        8
+      ]
+    }
+  ],
+  "belege": [
+    { "titel": "Equinix: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, Umsatz nach Art und Region)", "url": "https://investor.equinix.com/news-events/press-releases/detail/1096/", "abgerufen": "2026-12-06" },
+    { "titel": "Equinix: Jahresbericht Form 10-K für 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1101239/000110123926000032/eqix-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Equinix: Mitteilung vom 11.02.2026 im Newsroom", "url": "https://newsroom.equinix.com/2026-02-11-Equinix-Provides-Robust-2026-Outlook-Driven-by-Strong-Fourth-Quarter-Results-and-Accelerating-Business-Momentum", "abgerufen": "2026-12-06" },
+    { "titel": "Equinix: Ergebnisse drittes Quartal 2026 (Pressemitteilung, Form 8-K Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1101239/000110123926000178/a991eqix-q326xpr.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Equinix: Quartalsbericht bis 30.09.2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/1101239/000110123926000180/eqix-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Equinix: Euro-Anleihen über 2,5 Mrd. € (Form 8-K, 09.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1101239/000110465926124509/tm2628000d9_8k.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Equinix: Anleihen über 3,0 Mrd. $ (Form 8-K, 06.08.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1101239/000110465926092009/tm2622384d1_8k.htm", "abgerufen": "2026-12-09" },
+    { "titel": "TechTarget: 5 top colocation providers to watch in 2025 (Marktanteile laut Structure Research, Daten 2023)", "url": "https://www.techtarget.com/it-infrastructure/feature/5-top-colocation-providers-to-watch-in-2025", "abgerufen": "2026-12-13" },
+    { "titel": "Equinix: Form 8-K, Chief Business Officer scheidet aus (14.07.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1101239/000110123926000131/eqix-20260708.htm", "abgerufen": "2026-12-13" },
+    { "titel": "Equinix: Form 8-K, neuer Kreditrahmen über 5,5 Mrd. $ (29.07.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1101239/000110123926000148/eqix-20260727.htm", "abgerufen": "2026-12-13" }
+  ]
+}

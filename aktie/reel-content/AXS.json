@@ -1,0 +1,203 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "AXS",
+  "stand": "2026-12-13",
+  "datenstand": "2026-09-30",
+  "hook": "Ein Versicherer, der auch *andere Versicherer* versichert.",
+  "satz": "AXIS Capital aus Bermuda versichert Spezialrisiken von Firmen und übernimmt als Rückversicherer Risiken anderer Versicherer.",
+  "karte": "Spezialversicherer aus Bermuda",
+  "bausteine": [
+    {
+      "icon": "shield",
+      "name": "Spezialpolicen"
+    },
+    {
+      "icon": "scale",
+      "name": "Rückversich."
+    },
+    {
+      "icon": "bank",
+      "name": "Kapitalanlage"
+    }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      {
+        "name": "Versicherung",
+        "icon": "shield",
+        "anteil": 65,
+        "text": "Verdiente Beiträge aus Spezialversicherungen für Firmen: 4.291 Mio. $."
+      },
+      {
+        "name": "Rückversicherung",
+        "icon": "scale",
+        "anteil": 22,
+        "text": "Verdiente Beiträge anderer Versicherer, die Teile ihrer Risiken abgeben: 1.423 Mio. $."
+      },
+      {
+        "name": "Kapitalerträge",
+        "icon": "bank",
+        "anteil": 12,
+        "text": "Zinsen und Erträge aus dem angelegten Beitragsgeld: 767 Mio. $."
+      }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Versicherungsgewinn 2025 kam aus dem Erstversicherungsgeschäft?",
+    "antwort": 82,
+    "einheit": "%",
+    "text": "597 von 725 Mio. $ versicherungstechnischem Gewinn kamen 2025 aus der Versicherung, 128 Mio. $ aus der Rückversicherung."
+  },
+  "staerken": [
+    {
+      "icon": "pct",
+      "titel": "Gewinn aus dem Kerngeschäft",
+      "kurz": "Schaden-Kosten-Quote 89,8 %.",
+      "text": "Von 100 $ verdienter Beiträge gingen 2025 nur 89,80 $ für Schäden und Kosten weg. Der versicherungstechnische Gewinn stieg um 27 % auf 725 Mio. $."
+    },
+    {
+      "icon": "up",
+      "titel": "Wachsende Beiträge",
+      "kurz": "Plus 9 % in neun Monaten 2026.",
+      "text": "Die gebuchten Bruttobeiträge stiegen 2025 um 7 % auf 9,6 Mrd. $. In den ersten neun Monaten 2026 legten sie um 9 % auf 8,1 Mrd. $ zu."
+    },
+    {
+      "icon": "bank",
+      "titel": "Zweite Ertragsquelle",
+      "kurz": "767 Mio. $ aus Kapitalanlagen.",
+      "text": "Beiträge fließen vor den Schäden. Das Geld wird bis dahin angelegt und brachte 2025 Kapitalerträge von 767 Mio. $."
+    }
+  ],
+  "risiken": [
+    {
+      "icon": "drop",
+      "titel": "Naturkatastrophen",
+      "kurz": "203 Mio. $ Unwetterschäden bis Sept. 2026.",
+      "text": "Stürme und andere Unwetter kosteten AXIS 2025 netto 159 Mio. $, in den ersten neun Monaten 2026 netto 203 Mio. $. Ein schweres Katastrophenjahr kann den Gewinn stark drücken."
+    },
+    {
+      "icon": "scale",
+      "titel": "Neue Steuer in Bermuda",
+      "kurz": "15 % Unternehmenssteuer seit 2025.",
+      "text": "Seit Januar 2025 erhebt Bermuda 15 % Steuer auf Unternehmensgewinne. Deshalb sank der Nettogewinn 2025 trotz höherem operativem Ergebnis um 7 %."
+    },
+    {
+      "icon": "pct",
+      "titel": "Schrumpfende Margen",
+      "kurz": "Gewinn im 3. Quartal 2026 gesunken.",
+      "text": "Im dritten Quartal 2026 sank der Gewinn für Stammaktionäre auf 202 Mio. $, das Versicherungsergebnis lag bei 134 Mio. $. Schäden fallen zudem oft höher aus als geschätzt."
+    }
+  ],
+  "quiz": {
+    "frage": "Was macht ein Rückversicherer?",
+    "optionen": [
+      "Versichert Autos",
+      "Versichert Versicherer",
+      "Verwaltet Renten"
+    ],
+    "richtig": 1,
+    "text": "Rückversicherer übernehmen Teile der Risiken anderer Versicherer. Bei AXIS brachte das 2025 1.423 Mio. $ Beiträge."
+  },
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "building",
+        "titel": "Wer zahlt",
+        "text": "Firmen und Versicherer, meist über Makler; Marsh und Aon brachten je 9 % der Erstversicherung."
+      },
+      {
+        "icon": "shield",
+        "titel": "Wofür",
+        "text": "Spezialrisiken wie Haftung, Eigentum, Cyber, Schifffahrt; dazu Rückversicherung für Versicherer."
+      },
+      {
+        "icon": "wallet",
+        "titel": "Wie das Geld fließt",
+        "text": "Beiträge kommen vor den Schäden und werden angelegt: 767 Mio. $ Kapitalerträge 2025."
+      }
+    ],
+    "beleg": [
+      4,
+      2
+    ]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Versicherer konkurrieren laut Bericht über Preis, Service und Kapazität; AXIS kam 2025 auf eine Schaden-Kosten-Quote von 89,8 %, 2024 auf 92,3 %.",
+    "begruendung": "Der Bericht nennt Preis, Service, Kapazität und Vertrieb als Wettbewerbsfaktoren ohne Rangfolge; die Nettomarge schwankte 2014 bis 2025 zwischen minus 8 % und plus 19 %, ohne dauerhaften Vorsprung.",
+    "worauf": [
+      {
+        "icon": "pct",
+        "titel": "Schaden-Kosten-Quote",
+        "text": "89,8 % im Jahr 2025 nach 92,3 % 2024; schon wenige Punkte mehr verringern den Gewinn spürbar."
+      },
+      {
+        "icon": "down",
+        "titel": "Großschäden",
+        "text": "Im 3. Quartal 2026 stieg die Quote im Erstversicherungsgeschäft auf 92 %; Katastrophen und Wetter kosteten 75 Mio. $."
+      },
+      {
+        "icon": "users",
+        "titel": "Makler",
+        "text": "Marsh brachte 2025 ein Viertel der Rückversicherungsbeiträge, Aon 24 %, Gallagher 23 %."
+      }
+    ],
+    "beleg": [
+      4,
+      2,
+      1
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-12-07",
+      "art": "chefwechsel",
+      "text": "Christina Gray-Trefry wird ab 1. Januar 2027 Rechtschefin; Conrad Brooks bleibt bis 30. Juni 2027 Berater.",
+      "beleg": [
+        5
+      ]
+    },
+    {
+      "datum": "2026-10-28",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Nettogewinn 202 Mio. $, gebuchte Beiträge plus 11 % auf 2,4 Mrd. $.",
+      "beleg": [
+        1
+      ]
+    }
+  ],
+  "belege": [
+    {
+      "titel": "SEC: Finanzdaten von AXIS Capital (XBRL, Quartalsbericht zum 30.09.2026)",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001214816.json",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Reinsurance News: AXIS Capital, Ergebnis drittes Quartal 2026",
+      "url": "https://www.reinsurancene.ws/axis-capital-posts-134m-underwriting-result-as-premiums-rise-11-in-q326/",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "AXIS Capital: Ergebnisse viertes Quartal und Gesamtjahr 2025 (SEC, Pressemitteilung)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1214816/000121481626000067/q42025pressrelease.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Insurance Business: Neue Steuer in Bermuda belastet AXIS Capital",
+      "url": "https://www.insurancebusinessmag.com/us/news/breaking-news/bermudas-new-tax-regime-weighs-on-axis-capital-despite-stellar-operating-year-563744.aspx",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "AXIS Capital: Jahresbericht Form 10-K für 2025 (Wettbewerb, Makler, Sparten, Aufsicht)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1214816/000121481626000097/axs-20251231.htm",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "titel": "AXIS Capital: Form 8-K/A, Wechsel in der Rechtsabteilung (07.12.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1214816/000121481626000222/axs-20260324.htm",
+      "abgerufen": "2026-12-13"
+    }
+  ]
+}

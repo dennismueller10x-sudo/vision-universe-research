@@ -127,6 +127,32 @@ test("DQ-SEC-1/2/3 · fy-Label weit neben dem Periodenende, Zukunftsperiode, gez
   assert.equal(DQ.summarize([counted]).overall, "PASS", "eine INFO-Messung aendert das Gesamturteil nicht");
 });
 
+test("DQ-SEC-4/5 · Umsatz schliesst die GuV nicht, negativer Umsatz (Audit 08.12.2026)", () => {
+  /* TAP-Muster: Umsatz vor Verbrauchsteuer neben Bruttogewinn + Herstellkosten; JAKK-Muster: negatives Q4. */
+  const tap = { cik: "0000000011", tickers: ["TAP"], annual: { revenue: [[2024, "FY", "2024-12-31", 13800, "2025-02-01", "a", 0]], gross_profit: [[2024, "FY", "2024-12-31", 4400, "2025-02-01", "a", 0]], cost_of_revenue: [[2024, "FY", "2024-12-31", 7300, "2025-02-01", "a", 0]] }, quarterly: {} };
+  const ok = { cik: "0000000012", tickers: ["OK"], annual: { revenue: [[2023, "FY", "2023-12-31", 50, "x", "b", 0], [2024, "FY", "2024-12-31", 100, "x", "c", 0]], gross_profit: [[2024, "FY", "2024-12-31", 40, "x", "c", 0]], cost_of_revenue: [[2024, "FY", "2024-12-31", 60.5, "x", "c", 0]] }, quarterly: {} };
+  const jakk = { cik: "0000000013", tickers: ["JAKK"], annual: {}, quarterly: { revenue: [[2025, "Q3", "2025-09-30", 211, "x", "d", 0], [2025, "Q4", "2025-12-31", -330, "x", "e", 0]] } };
+  const id = DQ.secRevenueIdentity([tap, ok, jakk], 0.01);
+  assert.equal(id.severity, "WARN");
+  assert.equal(id.failed, 1, "nur TAP; 0,5 % Rundung bleibt unter der Grenze, JAKK hat keine Bruttogewinnzeile");
+  assert.match(id.samples[0], /^TAP .*GJ 2024 Umsatz 13800 gegen Bruttogewinn \+ Herstellkosten 11700$/);
+  const neg = DQ.secNegativeRevenue([tap, ok, jakk]);
+  assert.equal(neg.severity, "WARN");
+  assert.equal(neg.failed, 1);
+  assert.match(neg.samples[0], /^JAKK .*quarterly 2025 Q4 Umsatz -330$/);
+});
+
+test("DQ-PX-9 · Kurssprung bei offener Nachfolgepruefung (SUPN 03.11.2026)", () => {
+  const supn = Object.assign(s("ref_SUPN", [["2026-10-30", 36.28], ["2026-11-02", 36.28], ["2026-11-03", 24.38], ["2026-11-04", 24.9]]), { ticker: "SUPN" });
+  const ruhig = Object.assign(s("ref_RU", [["2026-11-02", 10], ["2026-11-03", 11]]), { ticker: "RU" });
+  const ohne = Object.assign(s("ref_OH", [["2026-11-02", 10], ["2026-11-03", 5]]), { ticker: "OH" });
+  const r = DQ.pendingIdentityJumps([supn, ruhig, ohne], { SUPN: true, RU: true }, 0.25, 60);
+  assert.equal(r.severity, "WARN");
+  assert.equal(r.checked, 2, "nur Titel mit offener Nachfolgepruefung");
+  assert.equal(r.failed, 1, "OH springt, steht aber nicht in pending; RU bleibt unter 25 %");
+  assert.match(r.samples[0], /^ref_SUPN: -32\.8 % am 2026-11-03 bei offener Nachfolgepruefung/);
+});
+
 test("DQ-TW-5 · Wochen-/Monatsfelder: leer ist ein Fehler erst, wenn die Materialisierung sie liefert", () => {
   const cols = { s: ["A", "B"], "rsi14@1W": [50, null], "roc21@1W": [null, null], "roc21@1M": [null, null], "adx@1M": [null, null], rsi14: [1, 2] };
   const need = { roc21: "technical-mtf-1.1.0" };

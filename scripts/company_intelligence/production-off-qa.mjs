@@ -8,6 +8,7 @@ import assert from 'node:assert/strict';
 import {accessStateFor,STORAGE_KEY} from '../access-gate/build.mjs';
 import {verifyPropagation,PropagationError,CAUSE,referenceDataSha256} from './propagation-proof.mjs';
 import {attachDiagnostics,collectFailure,redactor} from './browser-diagnostics.mjs';
+import {consumerUrl} from './consumer-page.mjs';
 const require=createRequire(import.meta.url),{chromium}=require('playwright');
 const out=(process.env.RUNNER_TEMP||tmpdir())+'/live-off',origin='https://research.visionuniverse.de';mkdirSync(out,{recursive:true});
 /* Erwarteter Commit: der Job checkt den gebauten Commit aus (needs.package.outputs.source_sha). Nur im Pages-Release-Lauf
@@ -31,12 +32,13 @@ if(propagation.status!=='PROPAGATED'){
    ungeschuetzte Einzelzeile assert.equal(index.state,'DISABLED') ausserhalb von try/catch ist dort aufgegangen. */
 const browser=await chromium.launch({headless:true,args:['--no-sandbox']}),state=accessStateFor(process.env.RESEARCH_ACCESS_PASSWORD),cases=[];
 let activePage=null,active=null;
-try{for(const product of ['discover','quant'])for(const width of [390,430,768,1440]){
+/* Verbraucherseite ist die Aktienanalyse (consumer-page.mjs); zwei Aktien je vier Breiten = 8 Faelle wie bisher. */
+try{for(const product of ['AAPL','NVDA'])for(const width of [390,430,768,1440]){
  const page=await browser.newPage({viewport:{width,height:860}}),requests=[],errors=[],diagnostics=attachDiagnostics(page,{origin});
  activePage=page;active={product,width,requests,errors,diagnostics};
  await page.addInitScript(({key,state})=>localStorage.setItem(key,JSON.stringify(state)),{key:STORAGE_KEY,state});
  page.on('request',r=>{if(r.url().includes('/company-intelligence/data/'))requests.push(r.url());});page.on('pageerror',e=>errors.push(e.message));
- await page.goto(origin+(product==='discover'?'/discover/#/s/US_REAL/AAPL':'/quant/#/aktie/AAPL'));
+ await page.goto(consumerUrl(origin,product));
  // The existing access gate restores application scripts asynchronously.
  // Wait for the real hard-off runtime instead of assuming a 1.5-second load.
  await page.waitForFunction(()=>globalThis.VUCompanyIntelligenceRollout?.stage===0&&globalThis.VUCompanyIntelligenceRollout?.productionOff===true);

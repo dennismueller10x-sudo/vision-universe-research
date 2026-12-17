@@ -18,7 +18,7 @@ Text sagt das („Schlusskurs vom Freitag“). Kein Abbruch, nur weil die Börse
 
 **Story statt Tagesmeldung:** Die Artikel werden Stunden später gelesen, und der Kurs kann bis dahin drehen. Deshalb nie
 nur „Aktie X stieg um Y Prozent“: Der Kursausschlag ist der Anlass, das Thema ist die Geschichte dahinter (Geschäft,
-Branche, Zahlen, was als Nächstes ansteht). Titel und Teaser so, dass sie auch nach einer Gegenbewegung stimmen. Im Text
+Branche, Zahlen, was als Nächstes ansteht). Titel und Teaser so, dass sie auch nach einer Gegenbewegung stimmen. Dazu ein **`googleTitel`** (höchstens 60 Zeichen, Test IN-4): Firma bzw. Aktie und Anlass vorn, etwa „Micron-Aktie: Rückkauf über 35 Mrd. Dollar nach CHIPS Act“. Das ist der Titel in der Google-Suche; die lange Überschrift bleibt `titel`/`seoTitel`. Original jedes Artikels ist www.visionuniverse.de/news/<slug>/, research ist nur der Platzhalter der App (Owner 12.12.2026). Im Text
 den Stand nennen („Schlusskurs vom …“) und die nächsten Termine. Grundlage und Regeln:
 `docs/publishing/HANDBUCH.md` Abschnitt 6 und 8, `docs/legal/WORTWAHL.md`. Vorlage für Aufbau und Ton: die Artikel in
 `products/insights/artikel/` (Nvidia, Take-Two).
@@ -50,6 +50,10 @@ den Stand nennen („Schlusskurs vom …“) und die nächsten Termine. Grundlag
    mit `"daten": "<TICKER>"`. Ton: sachlich, konkret, kein Hype, keine Empfehlung, kein Kursziel (auch keine Kursziele
    Dritter), keine Aufforderung. Wörtliche Zitate nur mit Sprecher und Medium, englische als „(übersetzt)“.
    Privatpersonen, gegen die nur Vorwürfe bestehen, nicht namentlich nennen.
+   Fondsdaten (`daten.aktien.<T>.fonds`): `anzahl` sind die Fonds, die die Aktie **halten**; `verkaeufer` zählt auch
+   Komplettverkäufer, die nicht mehr halten. Daher nie „Unter den N Fonds gab es K Käufer und V Verkäufer“, sondern
+   „Von den großen Fonds … haben K aufgestockt oder sind neu eingestiegen, V haben reduziert oder sind ausgestiegen; N halten die Aktie.“
+   Kursangaben Dritter („laut …“) gegen die Quelle prüfen, nicht aus der Erinnerung; „erstmals“, „größter seit …“ nur mit Beleg.
 4b. **Diagramme (Owner 18.11.2026).** Wo der Text Zahlen nennt, kommt mindestens ein Diagramm dazu, in der Regel eins
    bis zwei je Artikel: `abschnitte[].diagramm` (Objekt oder Liste) mit `titel`, `art` (`saeulen` für Zeitreihen wie
    Quartalsumsätze, `balken` für Vergleiche wie Sparten oder Börsenwerte), `einheit`, `werte` (`[["Q3 26", 16.9, true], …]`,
@@ -72,8 +76,12 @@ den Stand nennen („Schlusskurs vom …“) und die nächsten Termine. Grundlag
       Workflow „Brand Media · Higgsfield Bilder“ auf `main` mit `generate`, Budget 0,30 und
       `APPROVE-HIGGSFIELD-IMAGE-JOB` starten. Nach dem Lauf liegen die Bilder auf dem Zweig `media/higgsfield-images`
       unter `<job_id>/` (`git fetch origin media/higgsfield-images` und `git show FETCH_HEAD:<job_id>/<datei>`). Jedes erzeugte Bild ansehen; passt es nicht, nicht
-      verwenden. Reicht die Zeit des Laufs nicht, gilt Stufe 4.
-   4. Notlösung: `"bild": {"typ": "app", …}` (Aufmacher aus den App-Screens), im Bericht sagen.
+      verwenden, sondern mit anderem Motiv neu bestellen.
+   **Nie App-Screens als Aufmacher (Owner 07.12.2026).** `"bild": {"typ": "app"}` ist abgeschafft (Test IN-20): Ein Bild
+   aus unserer App ist kein Titelbild. Sperrt die Firma den Abruf ihrer Bilder (Bot-Sperre, 403), gleich Stufe 3 bestellen,
+   nicht erst am Ende des Laufs. Die Bildbestellung dauert mit PR und Workflow etwa 30 Minuten; lieber erscheint der
+   Artikel etwas später als mit einem schlechten Aufmacher. Präsentationsfolien mit Text sind kein Aufmacher, höchstens
+   ein Bild im Text.
    Keine Agenturfotos, keine Bilder von Medien, keine Personenfotos außer offiziellen Vorstandsporträts. Bildmarken
    (Logos) nur auf offiziellem Material. Keine Partner-Logos-Kacheln („AMD × Oracle“) als Aufmacher: lieber Produkt,
    Standort oder Rechenzentrum. Zuschnitt 16:9 auf 1600 × 900 nach `insights/img/<slug>-<motiv>.jpg`, freigestellte
@@ -95,6 +103,15 @@ den Stand nennen („Schlusskurs vom …“) und die nächsten Termine. Grundlag
    (`scripts/website/www-news.mjs` → `www-artikel.mjs`): dieselbe Geschichte, lesbar ohne App und ohne Konto. Nichts
    extra zu tun, aber die Seite gehört in denselben Commit (`landing/` nicht vergessen) und wird nach dem Merge unter
    `https://www.visionuniverse.de/news/<slug>/` mitgeprüft.
+6b. **Faktenprüfung vor dem Veröffentlichen (Pflicht, Audit 08.12.2026).** Im Audit waren 26 Aussagen in 20 Artikeln
+   falsch, ungenau oder nicht belegbar: Zahlen einer anderen Quelle zugeschrieben („laut CNN“ ohne CNN-Beleg), Zitate, die
+   es nicht gibt, gerundete Zwischenstände als Schlusskurse, „Vereinbarungen“, wo die Quelle „Partnerumfeld“ sagt. Darum
+   vor Schritt 7 jede Zahl, jedes Zitat und jede Rangaussage einzeln gegen die Quelle stellen, die der Text nennt, mit
+   abgerufener Seite (nicht aus der Suchvorschau oder Erinnerung). Unabhängig ein Subagent (frischer Kontext, nur Artikel
+   und Quellenliste): je Aussage Fundstelle wörtlich oder „nicht belegt“. Nicht belegt heißt umformulieren, eine
+   abrufbare Quelle nennen und in `quellen` aufnehmen oder streichen. Eine nicht abrufbare Seite (Paywall, 403, 451) ist
+   kein Beleg. Zwischenstände im Handel heißen „im Tagesverlauf“ oder „vorbörslich“, nie wie ein Schluss. Wörtliche
+   Zitate nur, wenn der Wortlaut in einer abgerufenen Quelle steht.
 7. **Bauen und prüfen.** `node products/insights/build.mjs`, dann
    `node --test "products/insights/tests/*.test.mjs" "core/tests/*.test.mjs"`. Jede Quellenadresse einmal abrufen; tote
    Adressen ersetzen. Die Artikelseite im Browser ansehen (Desktop und 390 px): keine leeren Bilder, kein Überlauf.
@@ -106,7 +123,7 @@ den Stand nennen („Schlusskurs vom …“) und die nächsten Termine. Grundlag
    iPhone-Profil mit frischem Browserkontext prüfen, nicht nur per `curl`.
 8. **Veröffentlichen.** Commit, Push, PR „Insights <Datum> <Früh|Mittag>: <Titel>“. Bei grüner CI (das Vercel-Limit
    „rate limited“ zählt nicht) mit Squash mergen. Konflikte mit `main` durch Einspielen von `main` lösen, nie Force-Push.
-   Danach prüfen, dass der Artikel unter research.visionuniverse.de antwortet (die Auslieferung kann wegen der
+   Danach prüfen, dass der Artikel unter www.visionuniverse.de/news/<slug>/ antwortet (das Original; IndexNow meldet ihn um 07:23 bzw. 13:23 UTC) und unter research.visionuniverse.de (die Auslieferung kann wegen der
    Datenläufe bis zu einer Stunde dauern; `/insights/` ist öffentlich, ohne Passwortmaske).
 9. **Melden.** Zum Schluss zwei Zeilen: welcher Artikel live ist (Adresse) oder warum nichts erschien. Meldet der
    Search-Console-Bericht einen älteren Artikel als nicht indexiert (`urteil` nicht `PASS`), das in einem Satz dazuschreiben.

@@ -1,0 +1,122 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "MAR",
+  "stand": "2026-12-13",
+  "datenstand": "2026-09-30",
+  "hook": "Der Hotelriese, dem fast keines seiner Hotels *gehört*.",
+  "satz": "Marriott vergibt seine Hotelmarken an Eigentümer, betreibt Häuser in deren Auftrag und kassiert dafür Gebühren.",
+  "karte": "Hotelmarken gegen Gebühr",
+  "bausteine": [
+    { "icon": "star", "name": "Marken" },
+    { "icon": "key", "name": "Franchise" },
+    { "icon": "users", "name": "Bonvoy" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Erstattete Kosten", "icon": "loop", "anteil": 73, "text": "Hoteleigentümer erstatten Marriott Löhne und andere Kosten. Das läuft durch die Bücher und bringt kaum Gewinn." },
+      { "name": "Franchise-Gebühren", "icon": "key", "anteil": 13, "text": "Eigentümer führen ihr Hotel selbst unter einer Marriott-Marke und zahlen dafür Gebühren." },
+      { "name": "Eigene Hotels u. a.", "icon": "building", "anteil": 6, "text": "Einnahmen aus den wenigen eigenen und gepachteten Häusern und weitere Erlöse." },
+      { "name": "Grundgebühr Betrieb", "icon": "gear", "anteil": 5, "text": "Marriott führt das Hotel im Auftrag des Eigentümers und erhält dafür eine Grundgebühr." },
+      { "name": "Erfolgsgebühr", "icon": "up", "anteil": 3, "text": "Zusätzliche Gebühr, wenn ein von Marriott geführtes Hotel gut verdient." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz sind nur erstattete Kosten der Hoteleigentümer?",
+    "antwort": 73,
+    "einheit": "%",
+    "text": "19,2 von 26,2 Mrd. $ Umsatz waren 2025 erstattete Kosten. Die Gebühren selbst lagen bei 5,4 Mrd. $."
+  },
+  "staerken": [
+    { "icon": "key", "titel": "Wenig eigenes Kapital nötig", "kurz": "Die Gebäude zahlen andere.", "text": "Von 9.805 Häusern Ende 2025 waren nur 51 eigene oder gepachtete. Bau und Unterhalt tragen die Eigentümer, Marriott erhält Gebühren." },
+    { "icon": "users", "titel": "Großes Treueprogramm", "kurz": "Rund 309 Millionen Mitglieder.", "text": "Marriott Bonvoy hatte Ende September 2026 rund 309 Millionen Mitglieder. Sie buchen oft direkt bei Marriott, das macht die Marken für Eigentümer attraktiv." },
+    { "icon": "building", "titel": "Viele Hotels in Planung", "kurz": "Über 634.000 Zimmer in der Pipeline.", "text": "Ende September 2026 waren 4.209 weitere Häuser mit über 634.000 Zimmern vertraglich geplant oder im Bau. Jedes eröffnete Haus bringt neue Gebühren." }
+  ],
+  "risiken": [
+    { "icon": "plane", "titel": "Abhängig von der Reiselust", "kurz": "In Krisen bleiben Zimmer leer.", "text": "Die Gebühren hängen an Zimmerpreisen und Auslastung. In einer Rezession oder Pandemie sinken beide, und damit die Einnahmen." },
+    { "icon": "bank", "titel": "Schulden und Rückkäufe", "kurz": "16,8 Mrd. $ Schulden Ende September.", "text": "Bis 28.10.2026 kaufte Marriott 2026 eigene Aktien für 3,4 Mrd. $ zurück und gab Anleihen über 2,7 Mrd. $ aus. Ende September 2026 lagen die Schulden bei 16,8 Mrd. $." },
+    { "icon": "lock", "titel": "Gästedaten als Angriffsziel", "kurz": "Hunderte Millionen Kundenkonten.", "text": "Marriott speichert Daten sehr vieler Gäste. Ein Datenleck kann Bußgelder, Klagen und Vertrauensverlust nach sich ziehen." }
+  ],
+  "quiz": {
+    "frage": "Wie viele seiner 9.805 Häuser besitzt oder pachtet Marriott?",
+    "optionen": ["51", "rund 2.000", "rund 7.600"],
+    "richtig": 0,
+    "text": "Nur 51. Rund 7.600 laufen über Franchise und Lizenz, rund 2.000 führt Marriott im Auftrag."
+  },
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "building",
+        "titel": "Wer zahlt",
+        "text": "Hotelbesitzer, die Marriotts Marken nutzen, und Kartenaussteller. Unter 1 % der Häuser ist eigen."
+      },
+      {
+        "icon": "key",
+        "titel": "Wofür",
+        "text": "Marke, Buchungssystem, Treueprogramm Bonvoy und auf Wunsch der Betrieb des Hauses."
+      },
+      {
+        "icon": "pct",
+        "titel": "Wie das Geld fließt",
+        "text": "Laufende Gebühr: bei Franchise meist 4 bis 7 % der Zimmererlöse, beim Betrieb Umsatzanteil."
+      }
+    ],
+    "beleg": [
+      6
+    ]
+  },
+  "burggraben": {
+    "fall": "klar",
+    "arten": [
+      "netzwerk",
+      "wechselkosten"
+    ],
+    "satz": "Besitzer zahlen für Marriotts Marken, weil Bonvoy-Mitglieder weltweit 68 % der Zimmernächte buchen; Verträge laufen 10 bis 30 Jahre. Marriott hält 17 % der US-Zimmer.",
+    "vergleich": [
+      {
+        "name": "Hilton",
+        "text": "Kette mit 1,35 Mio. Zimmern und 243 Mio. Mitgliedern im Treueprogramm (Ende 2025); Marriott: 1,78 Mio. Zimmer."
+      },
+      {
+        "name": "Wyndham",
+        "text": "Franchisegeber mit 869.000 Zimmern und 122 Mio. Rewards-Mitgliedern; nimmt rund 5 % der Zimmererlöse als Lizenzgebühr."
+      }
+    ],
+    "beleg": [
+      6,
+      7,
+      8,
+      2
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-11-02",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Umsatz 7,0 Mrd. $ nach 6,5 Mrd. $ im Vorjahresquartal; 309 Mio. Bonvoy-Mitglieder.",
+      "beleg": [
+        2
+      ]
+    },
+    {
+      "datum": "2026-09-23",
+      "art": "sonstiges",
+      "text": "Neuer Kreditvertrag: Rahmen steigt von 4,5 auf 5,0 Mrd. $, Laufzeit bis 23.09.2031.",
+      "beleg": [
+        9
+      ]
+    }
+  ],
+  "belege": [
+    { "titel": "Marriott International: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Form 8-K, Anlage 99)", "url": "https://www.sec.gov/Archives/edgar/data/1048286/000104828626000005/mar-2025q4xex99earningsrel.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Marriott International Reports Fourth Quarter and Full Year 2025 Results (Investor Relations)", "url": "https://marriott.gcs-web.com/news-releases/news-release-details/marriott-international-reports-fourth-quarter-and-full-year-2025", "abgerufen": "2026-12-06" },
+    { "titel": "Marriott International: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99, 02.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1048286/000104828626000040/mar-2026q3xex99earningsrel.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Marriott International: Quartalsbericht bis 30.09.2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/1048286/000104828626000043/mar-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Marriott International: Anleihen über 1,25 Mrd. $ (Form 8-K, 13.08.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1048286/000119312526349395/d162127d8k.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Marriott International: Anleihen über 1,45 Mrd. $ (Form 8-K, 20.02.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1048286/000119312526061350/d109911d8k.htm", "abgerufen": "2026-12-09" },
+    {"titel": "Marriott International: Jahresbericht 2025 (Form 10-K, Item 1: Gebühren, Wettbewerb, Bonvoy)", "url": "https://www.sec.gov/Archives/edgar/data/1048286/000104828626000007/mar-20251231.htm", "abgerufen": "2026-12-13"},
+    {"titel": "Hilton Worldwide: Jahresbericht 2025 (Form 10-K, Zimmer und Hilton Honors)", "url": "https://www.sec.gov/Archives/edgar/data/1585689/000158568926000007/hlt-20251231.htm", "abgerufen": "2026-12-13"},
+    {"titel": "Wyndham Hotels & Resorts: Jahresbericht 2025 (Form 10-K, Zimmer, Gebühren, Rewards)", "url": "https://www.sec.gov/Archives/edgar/data/1722684/000172268426000007/wh-20251231.htm", "abgerufen": "2026-12-13"},
+    {"titel": "Marriott International: Form 8-K, Kreditvertrag über 5 Mrd. $ bis 2031 (23.09.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1048286/000119312526401051/d145370d8k.htm", "abgerufen": "2026-12-13"}
+  ]
+}

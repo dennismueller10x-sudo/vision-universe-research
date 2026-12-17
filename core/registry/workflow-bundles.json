@@ -206,42 +206,6 @@
    "bundle": "deploy",
    "ausnahme": "Rollt den Cloudflare-Wecker aus, der alle getakteten Buendel startet (Strang O); bewusst getrennt vom Takt selbst."
   },
-  "company-intelligence-health.yml": {
-   "bundle": "monitor",
-   "ausnahme": "Company Intelligence: auf Anweisung der Steuerung unangetastet."
-  },
-  "company-intelligence-profile-source.yml": {
-   "bundle": "research",
-   "ausnahme": "Company Intelligence: auf Anweisung der Steuerung unangetastet."
-  },
-  "company-intelligence-refreeze-auto.yml": {
-   "bundle": "research",
-   "ausnahme": "Company Intelligence: auf Anweisung der Steuerung unangetastet (Auto-Re-Freeze der 46er-Projektion)."
-  },
-  "company-intelligence-refreeze-recover.yml": {
-   "bundle": "research",
-   "ausnahme": "Company Intelligence: Notfall-Pfad nur von Hand (confirm=recover-expired), Steuerung 23.11.2026; kein Zeitplan."
-  },
-  "company-intelligence-refresh-watchdog.yml": {
-   "bundle": "monitor",
-   "ausnahme": "Company Intelligence: auf Anweisung der Steuerung unangetastet."
-  },
-  "company-intelligence-refresh.yml": {
-   "bundle": "pipeline-daily",
-   "ausnahme": "Company Intelligence: auf Anweisung der Steuerung unangetastet."
-  },
-  "company-intelligence-universe-release.yml": {
-   "bundle": "research",
-   "ausnahme": "Company Intelligence: auf Anweisung der Steuerung unangetastet."
-  },
-  "pages-release-marker.yml": {
-   "bundle": "deploy",
-   "ausnahme": "Einziger schreibender Schritt vor dem Pages-Dispatch von Refresh und Universe-Release (Marker-Commit, 10.11.2026); getrennt, damit diese lesend bleiben."
-  },
-  "company-intelligence.yml": {
-   "bundle": "ci",
-   "ausnahme": "Company Intelligence: Workflows bleiben auf Anweisung der Steuerung unangetastet (eigene Regressionsklassifikation, Freeze und Rollback)."
-  },
   "ci-gate.yml": {
    "bundle": "ci",
    "ausnahme": "Sammel-Check fuer Merge bei Gruen (ereignisgesteuert: pull_request-Start-Job plus workflow_run je Abschluss, kein wartender Job): laeuft ohne Pfadfilter auf jedem PR und kann deshalb nicht Teil der pfadgefilterten Pruef-Matrix sein."
@@ -381,10 +345,6 @@
   "universe-master.yml": {
    "bundle": "pipeline-weekly",
    "ausnahme": "pull_request mit Pfadfiltern; der Generator buendelt keine pull_request-Ausloeser."
-  },
-  "company-intelligence-profile-catalogue.yml": {
-   "bundle": "research",
-   "ausnahme": "Company Intelligence: Erzeuger-Lauf (nur Dispatch) fuer company-profiles.json, auf Anweisung der Steuerung 12.11.2026."
   }
  },
  "retired": {
@@ -398,6 +358,18 @@
    "tiingo-verify.yml",
    "update-dashboard.yml",
    "update-fundamentals.yml"
+  ],
+  "2026-12-17": [
+   "company-intelligence-health.yml",
+   "company-intelligence-profile-catalogue.yml",
+   "company-intelligence-profile-source.yml",
+   "company-intelligence-refreeze-auto.yml",
+   "company-intelligence-refreeze-recover.yml",
+   "company-intelligence-refresh-watchdog.yml",
+   "company-intelligence-refresh.yml",
+   "company-intelligence-universe-release.yml",
+   "company-intelligence.yml",
+   "pages-release-marker.yml"
   ]
  }
 }

@@ -50,7 +50,10 @@
        ein Verhaeltnis daraus waere eine Zahl ohne Bedeutung. */
     NON_USD_REPORTING: "NON_USD_REPORTING",
     /* Neu an der Boerse: nur Quartale, kein Geschaeftsjahr, keine zwoelf Monate */
-    QUARTER_ONLY: "QUARTER_ONLY"
+    QUARTER_ONLY: "QUARTER_ONLY",
+    /* Juengstes Geschaeftsjahr aelter als zwei Jahre (Fundamentals.staleness): keine Auskunft ueber heute.
+       Audit 08.12.2026: MS zeigte FY2014 als Zahlen mit KGV zum heutigen Kurs, WFC FY2019 (308 Titel). */
+    STALE_FUNDAMENTALS: "STALE_FUNDAMENTALS"
   };
 
   function isNum(v) { return typeof v === "number" && Number.isFinite(v); }
@@ -283,6 +286,10 @@
       basis = "FY";
       umsatz = r.v; gewinn = n.v;
       zeitraum = { von: null, bis: r.end, fy: latestFy };
+      if (opt.veraltet && opt.veraltet.stale) {
+        return leer(STATUS.STALE_FUNDAMENTALS, "Die jüngsten Jahreszahlen stammen aus dem Geschäftsjahr " + latestFy +
+          " (Ende " + r.end + "). Vision Universe zeigt sie nicht als aktuelle Geschäftszahlen.");
+      }
       var rv = jahr("revenue", latestFy - 1), nv = jahr("net_income", latestFy - 1);
       umsatzVor = rv ? rv.v : null; gewinnVor = nv ? nv.v : null;
     }
@@ -338,6 +345,18 @@
       asOf: model.asOf || null,
       message: null
     };
+    /* Gewinn ueber Umsatz (Audit 08.12.2026, 107 Titel). Bei Finanzfirmen (opt.finanz: SIC 6000-6499, 6700-6797)
+       liefert das SEC-Konzept "Revenues" oft nur einen Teil der Ertraege (BKU: 25 Mio. Umsatz bei 274 Mio. Gewinn,
+       Marge 1 107 %): Umsatz, Umsatzwachstum und Marge tragen keine Auskunft. Sonst ist meist ein Einmalertrag der
+       Grund (BYND Umschuldung, AD Verkauf an T-Mobile): der Umsatz stimmt, nur eine Marge ueber 100 % sagt nichts
+       ueber das Geschaeft. Ein negativer Umsatz ist immer unplausibel. Gewinn und KGV bleiben. */
+    if (umsatz < 0 || (umsatz > 0 && gewinn > umsatz && opt.finanz)) {
+      ergebnis.umsatzTTM = null; ergebnis.umsatzWachstum = null; ergebnis.marge = null;
+      ergebnis.umsatzStatus = "IMPLAUSIBLE_REVENUE";
+    } else if (umsatz > 0 && gewinn > umsatz) {
+      ergebnis.marge = null;
+      ergebnis.margeStatus = "PROFIT_ABOVE_REVENUE";
+    }
     /* Nur wo sie den Grund traegt: Titel mit US-Berichten bleiben Byte fuer
        Byte, wie sie waren. */
     if (fremd && waehrung && waehrung !== "USD") ergebnis.berichtswaehrung = waehrung;

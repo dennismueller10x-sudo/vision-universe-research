@@ -1,0 +1,51 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "GSL",
+  "stand": "2026-12-10",
+  "datenstand": "2026-09-30",
+  "hook": "Eine Reederei ohne eigene Fracht: Sie *vermietet* ihre Containerschiffe.",
+  "satz": "Global Ship Lease besitzt Containerschiffe (Ende September 2026: 71, dazu 17 Neubauten) und vermietet sie über mehrjährige Verträge an große Linienreedereien wie Maersk.",
+  "karte": "Vermieter von Containerschiffen",
+  "bausteine": [
+    { "icon": "globe", "name": "Schiffe" },
+    { "icon": "key", "name": "Mietverträge" },
+    { "icon": "users", "name": "Reedereien" }
+  ],
+  "geldquellen": {
+    "gj": 2026,
+    "items": [
+      { "name": "Maersk", "icon": "globe", "anteil": 29, "text": "Größter Kunde, aus Dänemark: 174,9 Mio. $ Einnahmen in den ersten neun Monaten 2026." },
+      { "name": "Hapag-Lloyd", "icon": "box", "anteil": 19, "text": "Deutsche Reederei: 111,8 Mio. $." },
+      { "name": "CMA CGM", "icon": "box", "anteil": 20, "text": "Französische Reederei: 117,4 Mio. $." },
+      { "name": "MSC", "icon": "box", "anteil": 15, "text": "Reederei aus der Schweiz: 89,4 Mio. $." },
+      { "name": "ZIM", "icon": "box", "anteil": 6, "text": "Israelische Reederei: 38,5 Mio. $." },
+      { "name": "Übrige Reedereien", "icon": "dots", "anteil": 11, "text": "Alle anderen Kunden zusammen: rund 11 % der Einnahmen." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel % der Schiffskapazität für 2027 waren Ende September 2026 schon fest vermietet?",
+    "antwort": 98,
+    "einheit": "%",
+    "text": "Laut Quartalsmitteilung waren 100 % für 2026, 98 % für 2027 und 74 % für 2028 vertraglich gedeckt."
+  },
+  "staerken": [
+    { "icon": "lock", "titel": "Lange Verträge", "kurz": "3,4 Mrd. $ fest vereinbart.", "text": "Ende September 2026 waren Mieteinnahmen von 3,4 Mrd. $ vertraglich gesichert, im Schnitt für noch 3,5 Jahre." },
+    { "icon": "users", "titel": "Große Kunden", "kurz": "Maersk, Hapag-Lloyd, CMA CGM, MSC.", "text": "Die Schiffe sind an große Linienreedereien vermietet. Maersk allein brachte in den ersten neun Monaten 2026 rund 29 % der Einnahmen." },
+    { "icon": "up", "titel": "Hoher Gewinn", "kurz": "287,0 Mio. $ Gewinn in neun Monaten.", "text": "Bei 598,1 Mio. $ Umsatz verdiente GSL in den ersten neun Monaten 2026 287,0 Mio. $ Nettogewinn, davon 279,9 Mio. $ für die Stammaktionäre." }
+  ],
+  "risiken": [
+    { "icon": "clock", "titel": "Alte Flotte", "kurz": "Im Schnitt 18,7 Jahre alt.", "text": "Ältere Schiffe brauchen mehr Wartung und verlieren mit Umweltregeln an Wert. GSL verkauft alte Schiffe und kauft jüngere. Im Oktober 2026 übte GSL Optionen für zwei weitere Neubauten aus." },
+    { "icon": "users", "titel": "Wenige Kunden", "kurz": "Drei Reedereien: rund 68 % der Einnahmen.", "text": "Maersk, Hapag-Lloyd und CMA CGM brachten in den ersten neun Monaten 2026 zusammen rund 68 %. Verlängert ein großer Kunde nicht, fehlen viele Einnahmen auf einmal." },
+    { "icon": "bank", "titel": "Schulden", "kurz": "637,8 Mio. $ Ende September 2026.", "text": "Schiffe werden zum Teil mit Krediten bezahlt. Sinken die Charterraten bei neuen Verträgen, wird die Rückzahlung schwerer." }
+  ],
+  "quiz": {
+    "frage": "Welche Reederei war 2026 bisher der größte Kunde von Global Ship Lease?",
+    "optionen": ["Maersk", "MSC", "Hapag-Lloyd"],
+    "richtig": 0,
+    "text": "Maersk brachte in den ersten neun Monaten 2026 174,9 Mio. $, das sind 29 % der Einnahmen."
+  },
+  "belege": [
+    { "titel": "Global Ship Lease: Ergebnisse drittes Quartal 2026 (Form 6-K, Anlage 99.1, 09.11.2026, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1430725/000114036126043055/ef20085197_ex99-1.htm", "abgerufen": "2026-12-10" },
+    { "titel": "Global Ship Lease: Meldung Form 6-K vom 07.10.2026, Optionen für zwei Neubauten (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1430725/000114036126038917/ef20083463_6k.htm", "abgerufen": "2026-12-09" }
+  ]
+}

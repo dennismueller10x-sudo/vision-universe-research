@@ -70,6 +70,20 @@
     });
     if (!head.el) { host.remove(); return null; }
     if (back) back.remove();
+    /* Logo nachreichen: ist die Logo-Liste beim Zeichnen des Kopfs noch nicht da, traegt der Hero noch kein Bild und der Kopf
+       nur den Buchstaben. Dann das quadratische Logo setzen, sobald die Liste da ist (vorher blieb dauerhaft „N“ stehen). */
+    var Logos = global.VUDiscover && global.VUDiscover.Logos, slot = head.el.querySelector(".vu-shead-logo");
+    if (!(img && img.getAttribute("src")) && Logos && Logos.src && slot) {
+      Logos.src(detail.region === "EUROPE" ? (detail.logoKey || "") : detail.symbol).then(function (src) {
+        if (!src || !slot.isConnected || slot.querySelector("img")) return;
+        var im = global.document.createElement("img");
+        im.alt = ""; im.width = 76; im.height = 76; im.decoding = "async";
+        im.addEventListener("error", function () { im.remove(); });
+        im.addEventListener("load", function () { if (im.naturalWidth > im.naturalHeight * 1.6) slot.setAttribute("data-wide", ""); });
+        im.src = src;
+        slot.appendChild(im);
+      });
+    }
     /* Redesign 2027 (D09): Index-Etiketten unter dem Namen entfallen; die Indizes stehen mit Gewicht im
        Abschnitt „In welchen Indizes?“ (discover/ui/overview.js). Ohne Überblick bleiben sie als Zeile. */
     var badges = hero.querySelector(".dx-index-badges"), idRow = head.el.querySelector(".vu-shead-id");

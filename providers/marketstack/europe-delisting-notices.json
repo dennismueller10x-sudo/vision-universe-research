@@ -1,0 +1,37 @@
+{
+  "schema": "vu-europe-delisting-notices-1",
+  "purpose": "Offizielle Abgangsmeldungen (Delisting) fuer das Europa-Universum. Eingang des Erzeugers scripts/marketstack/europe-discover-refresh.mjs (europeDelistings): eine Aktie gilt als abgegangen, wenn eine Meldung hier steht UND (Wirksamkeitsdatum erreicht ODER der Anbieter seit mindestens minSessionsWithoutClose Sitzungen des exakten Handelsplatzes keinen Schluss geliefert hat). Das Ergebnis schreibt der Lauf in manifest.refresh.delisted; die Aktie bleibt mit Identitaet im 449er-Universum, wird nicht mehr abgefragt und als BLOCKED/DELISTED ohne Kurs gezeigt.",
+  "policy": {"minSessionsWithoutClose": 5},
+  "notices": [
+    {
+      "securityId": "ref_A1OS_DE_XETR",
+      "isin": "DE0005110001",
+      "providerSymbol": "A1OS.DE",
+      "mic": "XETR",
+      "kind": "DELISTING_OFFER",
+      "acquirer": "VINCI Energies Deutschland Enterprise Solutions AcquiCo SE",
+      "announcedAt": "2026-10-15",
+      "effectiveDate": null,
+      "sources": [
+        {"publisher": "All for One Group SE (EQS, Deutsche Boerse)", "url": "https://live.deutsche-boerse.com/news/EQS-News-All-for-One-VINCI-Energies-takeover-offer-completed----Delisting-agreement-concluded-and-VINCI-Energies-delisting-acquisition-offer-announced-e49bea09-fc3e-4e73-8b1c-e6f6a72a78d7"},
+        {"publisher": "All for One Group SE (Investor Relations)", "url": "https://www.all-for-one.com/en/company/investors/share/public-takeover-offer/"}
+      ],
+      "checkedAt": "2026-12-09"
+    },
+    {
+      "securityId": "ref_PSAN_DE_XETR",
+      "isin": "DE000A0Z1JH9",
+      "providerSymbol": "PSAN.DE",
+      "mic": "XETR",
+      "kind": "DELISTING_OFFER",
+      "acquirer": "Zest Bidco (Warburg Pincus)",
+      "announcedAt": "2026-09-08",
+      "effectiveDate": null,
+      "sources": [
+        {"publisher": "PSI Software SE (Pressemitteilung)", "url": "https://www.psi.de/en/company/newsroom/press-releases/psi-enters-into-a-delisting-agreement-with-warburg-pincus-warburg-pincus-announces-public-delisting-acquisition-offer-for-psi-software-se"},
+        {"publisher": "PSI Software SE (Investor Relations)", "url": "https://www.psi.de/en/company/investor-relations/takeover-offer-warburg-pincus"}
+      ],
+      "checkedAt": "2026-12-09"
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "WAB",
+  "stand": "2026-12-13",
+  "datenstand": "2026-09-30",
+  "hook": "Diese Firma hat Aufträge für mehr als *zwei* Jahre Umsatz im Buch.",
+  "satz": "Wabtec baut Güterlokomotiven, Bremsen und Bahntechnik und verdient einen großen Teil mit Wartung und Ersatzteilen.",
+  "karte": "Lokomotiven und Bahntechnik",
+  "bausteine": [
+    { "icon": "factory", "name": "Lokomotiven" },
+    { "icon": "gear", "name": "Bauteile" },
+    { "icon": "loop", "name": "Wartung" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Freight (Güterbahn)", "icon": "truck", "umsatz": 8036, "gewinn": 1567, "text": "Lokomotiven, Bauteile, Digitaltechnik und Service für Güterbahnen. 8.036 Mio. $ Umsatz, 1.567 Mio. $ operativer Gewinn." },
+      { "name": "Transit (Personen)", "icon": "users", "umsatz": 3131, "gewinn": 422, "text": "Bremsen, Türen und Kupplungen für Züge, U-Bahnen und Busse. 3.131 Mio. $ Umsatz, 422 Mio. $ operativer Gewinn." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Service Güterbahn", "icon": "loop", "anteil": 27, "text": "Wartung, Modernisierung und Ersatzteile für Lokomotiven. 3.055 Mio. $ Umsatz." },
+      { "name": "Lokomotiven", "icon": "factory", "anteil": 21, "text": "Neue Lokomotiven und Antriebe für Güterbahnen und Bergbau. 2.365 Mio. $ Umsatz." },
+      { "name": "Ersatzteile Transit", "icon": "gear", "anteil": 16, "text": "Ersatzteile und Service für Personenzüge im Betrieb. 1.738 Mio. $ Umsatz." },
+      { "name": "Bauteile Güterwagen", "icon": "box", "anteil": 14, "text": "Bremsen und andere Bauteile für Güterwagen und Loks. 1.586 Mio. $ Umsatz." },
+      { "name": "Erstausrüstung Transit", "icon": "users", "anteil": 12, "text": "Technik für neu gebaute Personenzüge. 1.393 Mio. $ Umsatz." },
+      { "name": "Digitaltechnik", "icon": "chip", "anteil": 9, "text": "Elektronik, Signal- und Prüftechnik für den Bahnbetrieb. 1.030 Mio. $ Umsatz." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Freight bringt 72 % vom Umsatz. Wie viel vom Gewinn der beiden Sparten?",
+    "antwort": 79,
+    "einheit": "%",
+    "text": "1.567 von 1.989 Mio. $ operativem Gewinn der beiden Sparten kamen 2025 aus dem Güterbahn-Geschäft."
+  },
+  "staerken": [
+    { "icon": "box", "titel": "Hoher Auftragsbestand", "kurz": "31,4 Mrd. $ Ende September 2026.", "text": "Ende September 2026 lag der Auftragsbestand bei 31,4 Mrd. $, 22,9 % mehr als ein Jahr zuvor. Rund 9,0 Mrd. $ davon sollen binnen zwölf Monaten Umsatz werden." },
+    { "icon": "loop", "titel": "Geld mit Wartung", "kurz": "Service ist der größte Posten.", "text": "Lokomotiven fahren jahrzehntelang und müssen gewartet und modernisiert werden. Der Service für Güterbahnen brachte 2025 mit 3,1 Mrd. $ mehr Umsatz als neue Lokomotiven." },
+    { "icon": "pct", "titel": "Solide Margen", "kurz": "23,0 % Marge bei Güterbahnen im 3. Quartal.", "text": "2025 kam die Güterbahn-Sparte auf 19,5 % operative Marge, Transit auf 13,5 %. Im dritten Quartal 2026 waren es 23,0 % und 16,4 %." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Abhängig von Bahn-Investitionen", "kurz": "Bahnen bestellen in Zyklen.", "text": "Güterbahnen bestellen neue Lokomotiven nur, wenn Frachtmengen und Budgets es erlauben. In schwachen Jahren werden Bestellungen verschoben." },
+    { "icon": "users", "titel": "Wenige große Kunden", "kurz": "Der Bahnmarkt ist konzentriert.", "text": "In Nordamerika gibt es nur wenige große Güterbahnen. Verschiebt eine von ihnen Aufträge, ist das im Geschäft deutlich zu spüren." },
+    { "icon": "gear", "titel": "Übernahmen und Schulden", "kurz": "Mehrere Zukäufe in kurzer Zeit.", "text": "Wabtec hat 2025 Inspection Technologies und Frauscher, im Februar 2026 Dellner Couplers übernommen. Ende September 2026 lagen die Schulden bei 6,4 Mrd. $." }
+  ],
+  "quiz": {
+    "frage": "Welcher Posten bringt Wabtec den meisten Umsatz?",
+    "optionen": ["Neue Lokomotiven", "Service für Güterbahnen", "Digitaltechnik"],
+    "richtig": 1,
+    "text": "Service für Güterbahnen brachte 2025 rund 3,1 Mrd. $, neue Lokomotiven 2,4 Mrd. $."
+  },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Güterbahnen, Nahverkehrsbetreiber und Leasingfirmen; die fünf größten Kunden: 30 % vom Umsatz." },
+      { "icon": "truck", "titel": "Wofür", "text": "Lokomotiven, Bremsen und Bahntechnik, dazu Wartung, Ersatzteile und Modernisierung." },
+      { "icon": "loop", "titel": "Wie das Geld fließt", "text": "Neue Loks nach Auftrag, dazu laufend Service: 58 % der Güterbahn-Erlöse 2025 aus dem Aftermarket." }
+    ],
+    "beleg": [6]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Lokomotiven fahren Jahrzehnte und brauchen Teile und Wartung: Wabtec hat nahezu 24.600 Loks im Bestand, 58 % des Güterbahn-Umsatzes 2025 kamen aus dem Aftermarket.",
+    "vergleich": [
+      { "name": "Progress Rail (Caterpillar)", "text": "Laut Wabtec-Jahresbericht der wichtigste Wettbewerber bei Lokomotiven." },
+      { "name": "Knorr-Bremse, Amsted Rail", "text": "Laut Jahresbericht wichtigste Wettbewerber in Nordamerika (New York Air Brake gehört zu Knorr)." }
+    ],
+    "beleg": [6]
+  },
+  "zuletzt": [
+    { "datum": "2026-10-21", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 3,12 Mrd. $, plus 8,1 %; Auftragsbestand 31,4 Mrd. $, plus 22,9 %.", "beleg": [4] }
+  ],
+  "belege": [
+    { "titel": "Wabtec Delivers Strong Fourth Quarter 2025 Results; Announces 2026 Full-Year Guidance (Mitteilung mit Tabellen)", "url": "https://seekingalpha.com/pr/20395364", "abgerufen": "2026-12-06" },
+    { "titel": "Wabtec: Financial Release viertes Quartal 2025 (Investor Relations)", "url": "https://ir.wabteccorp.com/news-releases/news-release-details/wabtec-delivers-strong-fourth-quarter-2025-results-announces", "abgerufen": "2026-12-06" },
+    { "titel": "Business Wire: Wabtec Delivers Strong Fourth Quarter 2025 Results", "url": "https://www.businesswire.com/news/home/20260211879056/en/Wabtec-Delivers-Strong-Fourth-Quarter-2025-Results-Announces-2026-Full-Year-Guidance", "abgerufen": "2026-12-06" },
+    { "titel": "Wabtec: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/943452/000162828026066629/wab-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Wabtec: Ergebnisse drittes Quartal 2026 (Pressemitteilung, SEC 8-K, 21.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/943452/000094345226000017/a3q26pressreleaseword.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Wabtec: Anleihe über 500 Mio. $ mit Laufzeit bis 2037 (Form 8-K, 04.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/943452/000114036126041966/ef20084907_8k.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Wabtec: Jahresbericht 2025 (Form 10-K, Item 1 Business, Competition, Customers, Patente)", "url": "https://www.sec.gov/Archives/edgar/data/943452/000162828026008067/wab-20251231.htm", "abgerufen": "2026-12-13" }
+  ]
+}

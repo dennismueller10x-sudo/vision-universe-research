@@ -1,0 +1,104 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "MKL",
+  "stand": "2026-12-13",
+  "datenstand": "2026-09-30",
+  "hook": "Ein Versicherer, dem auch *Pflanzenzüchter* und Fabriken gehören.",
+  "satz": "Markel versichert ungewöhnliche Risiken und steckt das verdiente Geld in Aktien und in eigene Firmen aus Industrie und Dienstleistung.",
+  "karte": "Spezialversicherer mit Firmen",
+  "bausteine": [
+    { "icon": "shield", "name": "Versicherung" },
+    { "icon": "factory", "name": "Eigene Firmen" },
+    { "icon": "chart", "name": "Geldanlage" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mrd. $",
+    "items": [
+      { "name": "Markel Insurance", "icon": "shield", "umsatz": 9.35, "gewinn": 1.38, "text": "Spezialversicherungen für Risiken, die Standardversicherer oft nicht nehmen. 9,35 Mrd. $ Erlöse, 1,38 Mrd. $ bereinigtes Ergebnis." },
+      { "name": "Industrial", "icon": "factory", "umsatz": 3.93, "gewinn": 0.34, "text": "Eigene Firmen für Industrieprodukte und Industriedienste. 3,93 Mrd. $ Erlöse, 0,34 Mrd. $ bereinigtes Ergebnis." },
+      { "name": "Consumer and Other", "icon": "leaf", "umsatz": 1.38, "gewinn": 0.17, "text": "Weitere eigene Firmen, etwa Zierpflanzen und Bildungsdienste. 1,38 Mrd. $ Erlöse, 0,17 Mrd. $ bereinigtes Ergebnis." },
+      { "name": "Financial", "icon": "bank", "umsatz": 0.74, "gewinn": 0.33, "text": "Verwaltung von Versicherungs-Anlagen und Dienste für andere Versicherer. 0,74 Mrd. $ Erlöse, 0,33 Mrd. $ Ergebnis." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Von 100 $ Prämie: Wie viel gingen 2025 für Schäden und Kosten wieder raus?",
+    "antwort": 95,
+    "einheit": "$",
+    "text": "Die Schaden-Kosten-Quote von Markel Insurance lag 2025 bei 94,6 %. Rund 5 $ je 100 $ Prämie blieben übrig."
+  },
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "users",
+        "titel": "Wer zahlt",
+        "text": "Firmen mit schwer versicherbaren Risiken; 71 % der Prämien kamen 2025 über Großhandelsmakler."
+      },
+      {
+        "icon": "shield",
+        "titel": "Wofür",
+        "text": "Spezialversicherung (10,6 Mrd. $ Prämien), dazu eigene Firmen mit 3,9 Mrd. $ Erlösen (Industrial)."
+      },
+      {
+        "icon": "loop",
+        "titel": "Wie das Geld fließt",
+        "text": "Prämien und Erträge aus Geldanlagen (Aktien: 70 % des Eigenkapitals), dazu Erlöse eigener Firmen."
+      }
+    ],
+    "beleg": [
+      6,
+      0
+    ]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Markel versichert Risiken, die Standardversicherer meiden; im Spezialmarkt zählt laut 10-K weniger der Preis; in 18 der letzten 20 Jahre blieb Versicherungsgewinn.",
+    "beleg": [
+      6
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-10-27",
+      "art": "sonstiges",
+      "text": "Zusatzdeckung für abgewickelte Rückversicherung (Reserven 4,8 Mrd. $) bei Cavello Bay, einer Enstar-Tochter; Aufsicht muss zustimmen.",
+      "beleg": [
+        3
+      ]
+    },
+    {
+      "datum": "2026-09-08",
+      "art": "chefwechsel",
+      "text": "Thomas Gayner wird neben dem Chefposten Vorsitzender des Verwaltungsrats und folgt auf Steven Markel.",
+      "beleg": [
+        4
+      ]
+    }
+  ],
+  "staerken": [
+    { "icon": "shield", "titel": "Versichern mit Gewinn", "kurz": "Quote unter 100 % heißt Gewinn.", "text": "Die Schaden-Kosten-Quote lag 2025 bei 94,6 % nach 95,5 % im Vorjahr. Das Versicherungsgeschäft selbst verdient also Geld, noch vor den Kapitalerträgen." },
+    { "icon": "factory", "titel": "Mehrere Standbeine", "kurz": "Nicht nur Versicherung.", "text": "Rund 6 Mrd. $ der 15,5 Mrd. $ Erlöse kamen 2025 aus eigenen Firmen und Finanzdiensten. Seit September 2026 ist Chef Thomas Gayner auch Vorsitzender des Verwaltungsrats." },
+    { "icon": "loop", "titel": "Rückkauf eigener Aktien", "kurz": "685 Mio. $ bis September 2026.", "text": "Markel kaufte 2025 eigene Aktien für 429,5 Mio. $ zurück, von Januar bis September 2026 für 685 Mio. $. Seit November 2026 stehen dafür rund 3,1 Mrd. $ bereit." }
+  ],
+  "risiken": [
+    { "icon": "bolt", "titel": "Katastrophen und Großschäden", "kurz": "151 Mio. $ bis September 2026.", "text": "Stürme, Brände und Konflikte treffen einen Versicherer direkt. Von Januar bis September 2026 verbuchte Markel 151 Mio. $ Katastrophenschäden, alle aus dem Konflikt im Nahen Osten." },
+    { "icon": "chart", "titel": "Ergebnis schwankt mit der Börse", "kurz": "Aktienbestand bewegt den Gewinn.", "text": "Im dritten Quartal 2026 standen 281 Mio. $ Anlageverluste nach 433 Mio. $ Gewinnen ein Jahr zuvor. Das operative Ergebnis fiel dadurch auf 383 Mio. $ nach 1,01 Mrd. $." },
+    { "icon": "scale", "titel": "Altlasten der Rückversicherung", "kurz": "4,8 Mrd. $ Reserven im Abwicklungsbestand.", "text": "Die Rückversicherung wird seit 2025 abgewickelt. Für 4,8 Mrd. $ Reserven vereinbarte Markel im Oktober 2026 eine Deckung bei einer Enstar-Tochter, vorbehaltlich der Zustimmung der Aufsicht." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte bringt bei Markel den meisten Umsatz?",
+    "optionen": ["Industrial", "Financial", "Markel Insurance"],
+    "richtig": 2,
+    "text": "Markel Insurance brachte 2025 rund 9,35 von 15,5 Mrd. $ Erlösen, also etwa 60 %."
+  },
+  "belege": [
+    { "titel": "Markel Group: Ergebnisse 2025 (Pressemitteilung mit Sparten, PDF)", "url": "https://s202.q4cdn.com/749045284/files/doc_news/Markel-Group-reports-2025-financial-results-2026.pdf", "abgerufen": "2026-12-06" },
+    { "titel": "Markel Group reports 2025 financial results (PR Newswire)", "url": "https://tools.prnewswire.com/en-us/live/20823/release/20260204EN78574", "abgerufen": "2026-12-06" },
+    { "titel": "Markel Group: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1096343/000109634326000080/mkl-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Markel Group: Deckung für Rückversicherungs-Altbestand mit Cavello Bay (Form 8-K, 28.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1096343/000109634326000082/mkl-20261027.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Markel Group: Neue Führungsstruktur (Form 8-K, 08.09.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1096343/000109634326000074/mkl-20260903.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Markel Group: Erhöhung des Aktienrückkaufs (Form 8-K, 18.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1096343/000109634326000088/mkl-20261118.htm", "abgerufen": "2026-12-09" },
+    {"titel": "Markel Group: Jahresbericht Form 10-K für 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1096343/000109634326000020/mkl-20251231.htm", "abgerufen": "2026-12-13"}
+  ]
+}

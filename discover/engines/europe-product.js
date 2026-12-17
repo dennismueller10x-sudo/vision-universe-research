@@ -15,7 +15,8 @@
   const REASONS={PROVIDER_DATA_UNAVAILABLE:'Grund: Die Datenquelle liefert für diese Aktie derzeit keine Kurse.',
     PRICE_DISCONTINUITY_UNRESOLVED:'Grund: Ungeklärter Kurssprung. Kurse erscheinen erst nach geprüfter Klärung.',
     PRICES_NOT_CURRENT:'Grund: Der letzte geprüfte Schlusskurs ist nicht mehr aktuell.',
-    ADMISSION_CHECK_FAILED:'Grund: Die Kursdaten haben eine Qualitätsprüfung nicht bestanden.'};
+    ADMISSION_CHECK_FAILED:'Grund: Die Kursdaten haben eine Qualitätsprüfung nicht bestanden.',
+    DELISTED:'Grund: Die Aktie wird nach einem Delisting nicht mehr an der Börse gehandelt.'};
   const copy=value=>JSON.parse(JSON.stringify(value));
   const unavailable=reason=>({state:'UNAVAILABLE',reason,source:'VU_CANONICAL_EUROPE',asOf:null,data:null,publicationAllowed:false});
   const href=id=>'#/s/EUROPE/'+encodeURIComponent(id);

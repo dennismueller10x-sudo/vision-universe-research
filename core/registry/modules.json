@@ -40,11 +40,13 @@
     "supertrader",
     "fundamentalsConsumer",
     "shortData",
-    "factorMoves"
+    "factorMoves",
+    "geldfluss"
    ],
    "producers": [
     "products/aktie/producer/build-short-data.mjs",
-    "products/aktie/producer/build-factor-moves.mjs"
+    "products/aktie/producer/build-factor-moves.mjs",
+    "products/aktie/producer/build-geldfluss.py"
    ],
    "tests": [
     "products/aktie/tests/*.test.mjs"
@@ -106,28 +108,6 @@
    "data": [],
    "reads": [],
    "tests": []
-  },
-  {
-   "schema": "vu-module-2",
-   "id": "company-intelligence",
-   "label": "Company Intelligence",
-   "status": "BETA",
-   "route": "/company-intelligence/",
-   "access": "intern",
-   "navigation": null,
-   "data": [
-    "companyIntelligence",
-    "companyIntelligenceRefresh"
-   ],
-   "reads": [
-    "companyMaster"
-   ],
-   "producers": [
-    "scripts/company_intelligence/cli.py"
-   ],
-   "tests": [
-    "scripts/company_intelligence/tests/*.test.mjs"
-   ]
   },
   {
    "schema": "vu-module-2",
@@ -656,15 +636,88 @@
   },
   {
    "schema": "vu-module-2",
+   "id": "reels",
+   "label": "Reels",
+   "status": "BETA",
+   "route": "/reels/",
+   "access": "free",
+   "navigation": {
+    "group": "products",
+    "order": 13,
+    "label": "Reels",
+    "href": "/reels/",
+    "icon": "reels",
+    "claim": "Firmen in zwei Minuten verstehen",
+    "entries": [
+     [
+      "Übersicht",
+      "/reels/",
+      "⌂"
+     ],
+     [
+      "Musterbeispiele",
+      "/reels/#beispiele",
+      "▶"
+     ],
+     [
+      "Reel suchen",
+      "/reels/#suche",
+      "⌕"
+     ],
+     [
+      "So findest du sie",
+      "/reels/#finden",
+      "▤"
+     ]
+    ]
+   },
+   "data": [],
+   "reads": [],
+   "tests": [
+    "products/reels/tests/*.test.mjs"
+   ]
+  },
+  {
+   "schema": "vu-module-2",
    "id": "reports",
    "label": "Reports",
    "status": "LIVE",
-   "route": "/reports/xpeng/",
+   "route": "/reports/",
    "access": "free",
-   "navigation": null,
+   "navigation": {
+    "group": "products",
+    "order": 12,
+    "label": "Reports",
+    "href": "/reports/",
+    "icon": "reports",
+    "claim": "Eigene Listen als PDF",
+    "entries": [
+     [
+      "Übersicht",
+      "/reports/",
+      "⌂"
+     ],
+     [
+      "Report bauen",
+      "/reports/#/b/eyJ3byI6ImFsbCIsIkwiOnt9LCJidyI6bnVsbCwibiI6MjUsInQiOiIifQ",
+      "⧩"
+     ]
+    ]
+   },
    "data": [],
-   "reads": [],
-   "tests": []
+   "reads": [
+    "discover",
+    "eodPrices",
+    "fundamentalsConsumer",
+    "indexMembership",
+    "companyNames"
+   ],
+   "producers": [
+    "products/reports/producer/build-data.mjs"
+   ],
+   "tests": [
+    "products/reports/tests/*.test.mjs"
+   ]
   },
   {
    "schema": "vu-module-2",
@@ -877,6 +930,11 @@
       "Screener",
       "/technical/#/screener",
       "⧩"
+     ],
+     [
+      "Ideen",
+      "/technical/ideen/",
+      "✦"
      ],
      [
       "Chart Studio",

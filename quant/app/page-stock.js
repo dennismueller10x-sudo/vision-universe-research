@@ -1131,6 +1131,10 @@
     } catch (e) { headApi = null; /* Kuerzel ausserhalb des Kontexts: Kopf ohne Navigator */ }
     if (headApi && headApi.el) {
       disposers.push(headApi.dispose);
+      /* 1T „Variante G“ (Owner 12.12.2026): vorläufiger Sitzungskurs wie in allen Welten (core/session-quote.js), Box
+         Vorbörse/Nachbörse unter dem Kurs, im 1T keine Zeile darunter (assets/vu-day-chart.js#attachHead). Nur Anzeige. */
+      if (global.VUDayChart && closePrice && s.price) global.VUDayChart.attachHead(headApi, ticker,
+        { value: s.price.value, date: String(s.price.asOf || (last && last[0]) || "").slice(0, 10) }, closePrice);
       var meta = headApi.el.querySelector(".vu-shead-meta");
       /* Klickentwurf 17.11.2026: Zeile unter dem Namen wie im gemeinsamen Kopf (Rest des Namens · Kürzel · Börse, VUStockNavigator.subLine);
          das Kürzel bleibt <b> (Anker der Release-Prüfung), Branche und Papierart folgen. Quant führt keine Börse. */
@@ -1485,17 +1489,7 @@
         cbSpy.observe(cbHost);
       }
     }
-    /* Unternehmensmeldungen (Company Intelligence) - eigene Komponente, vor den Unternehmenszahlen. */
-    /* VU3-Finalisierung: Unternehmensprofil, Meldungen und Geschaeftszahlen (Company Intelligence) sind Discovers
-       Kapitel; in Quant stehen sie vollstaendig, aber zugeklappt. Ohne Freigabe (mount haengt nichts an) entfaellt
-       auch der Aufklapper. */
-    var ciMore = null;
-    if (global.VUCompanyIntelligenceStock) {
-      var ciHost = el("div", { class: "qv-ci-host" });
-      ciMore = el("details", { class: "vu-more qv-ci-more" }, [el("summary", { text: "Unternehmen, Meldungen und Geschäftszahlen" }), el("div", { class: "vu-more-body qv-ci-body" }, [ciHost])]);
-      disposers.push(global.VUCompanyIntelligenceStock.mount(ciHost, ticker));
-      if (!ciHost.firstChild) ciMore = null;
-    }
+    /* Unternehmen und Meldungen (Company Intelligence) stehen seit 13.12.2026 in der Aktienanalyse (/aktie/#/<T>/analyse). */
     var chapHost = chapterize(grid, vm, ticker, displayName, s);
     /* Der Kursverlauf bleibt auf der Seite (eine Preiswahrheit, ADR-002) – unter den Kapiteln, wie Discover ihn in der Übersicht trägt. */
     var chartSec = el("section", { class: "qk-chart", id: "kurs-verlauf", "aria-label": "Kursverlauf" }, [el("h2", { class: "qk-h2", text: "Kursverlauf" }), chart.node]);
@@ -1542,7 +1536,7 @@
       /* Nach den sechs Ansichten EIN kurzer Abschluss: was fehlt (nur wo etwas fehlt), Unternehmen & Meldungen und
          Daten & Methodik - beides zugeklappt. */
       gapNodes.length ? el("div", { class: "qv-gaps", dataset: { journeyShape: shape.shape || "" } }, [el("h2", { class: "qv-gaps-h", text: "Was fehlt – und warum" }), el("ul", { class: "dx-kann" }, gapNodes)]) : null,
-      ciMore, dm], "grenzen"));
+      dm], "grenzen"));
     /* Urheber und Lizenz des Logos stehen in "Daten & Methodik". Das Verzeichnis
        dahinter ist 1,7 MB gross - es wird erst geladen, wenn der Bereich geoeffnet wird. */
     var L = global.VUDiscover && global.VUDiscover.Logos;

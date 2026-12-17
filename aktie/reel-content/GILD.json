@@ -1,0 +1,89 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "GILD",
+  "stand": "2026-12-13",
+  "datenstand": "2026-09-30",
+  "hook": "Eine einzige *Tablette* am Tag bringt fast die Hälfte des Umsatzes.",
+  "satz": "Ein Pharmaunternehmen aus Kalifornien, das vor allem Medikamente gegen HIV herstellt, dazu Mittel gegen Leberkrankheiten und Krebs.",
+  "karte": "Spezialist für HIV-Medikamente",
+  "bausteine": [
+    { "icon": "shield", "name": "HIV-Mittel" },
+    { "icon": "drop", "name": "Lebermittel" },
+    { "icon": "health", "name": "Krebsmittel" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "HIV", "icon": "shield", "anteil": 70, "text": "Tabletten und Spritzen zur Behandlung und Vorbeugung von HIV. 20,8 Mrd. $, davon Biktarvy 14,3 Mrd. $." },
+      { "name": "Krebsmedikamente", "icon": "health", "anteil": 11, "text": "Zelltherapien gegen Blutkrebs (1,8 Mrd. $) und Trodelvy gegen Brustkrebs (1,4 Mrd. $)." },
+      { "name": "Leberkrankheiten", "icon": "drop", "anteil": 11, "text": "Mittel gegen Hepatitis B, C und D sowie Livdelzi gegen eine seltene Leberkrankheit. 3,2 Mrd. $." },
+      { "name": "Veklury", "icon": "down", "anteil": 3, "text": "Covid-Medikament für Klinikpatienten. 0,9 Mrd. $, rund die Hälfte des Vorjahres." },
+      { "name": "Sonstige Produkte", "icon": "dots", "anteil": 3, "text": "Weitere Medikamente, zusammen 0,8 Mrd. $." },
+      { "name": "Lizenzen", "icon": "key", "anteil": 2, "text": "Lizenzgebühren und Vertragserlöse von Partnern. 0,5 Mrd. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel vom gesamten Umsatz bringt die HIV-Tablette Biktarvy allein?",
+    "antwort": 49,
+    "einheit": "%",
+    "text": "14,3 von 29,4 Mrd. $ Umsatz kamen 2025 aus Biktarvy."
+  },
+  "staerken": [
+    { "icon": "lock", "titel": "Patentschutz bei Biktarvy", "kurz": "Kein US-Generikum vor 2036 erwartet.", "text": "Biktarvy brachte 2025 14,3 Mrd. $ (+7 %), rund die Hälfte des Umsatzes. Laut Jahresbericht ist in den USA vor dem 1. April 2036 kein Generikum zu erwarten." },
+    { "icon": "up", "titel": "Vorbeugung wächst", "kurz": "Descovy legte um 31 % zu.", "text": "Descovy, auch zum Schutz vor Ansteckung genommen, kam 2025 auf 2,8 Mrd. $. Dazu kam Yeztugo, eine Spritze alle sechs Monate: 305 Mio. $ im Quartal bis 30.09.2026." },
+    { "icon": "dollar", "titel": "Hohe Ertragskraft", "kurz": "Rund ein Drittel bleibt operativ.", "text": "Von 29,4 Mrd. $ Umsatz blieben 2025 rund 10,0 Mrd. $ als operativer Gewinn." }
+  ],
+  "risiken": [
+    { "icon": "pct", "titel": "Abhängigkeit von HIV", "kurz": "70 % des Umsatzes aus einem Gebiet.", "text": "Neue Konkurrenzmittel, Patentabläufe oder niedrigere Erstattungen bei HIV würden den Großteil des Geschäfts treffen." },
+    { "icon": "bank", "titel": "Staatliche Programme zahlen mit", "kurz": "Kürzungen träfen den Absatz.", "text": "Viele HIV-Medikamente werden in den USA über staatliche Programme bezahlt. Für Biktarvy gilt in Medicare ab 01.01.2028 ein staatlich festgelegter Höchstpreis." },
+    { "icon": "flask", "titel": "Teure Zukäufe", "kurz": "Operativer Verlust in neun Monaten.", "text": "Für Arcellx zahlte Gilead im April 2026 rund 7,1 Mrd. $. Wegen Kosten für zugekaufte Forschung lag der operative Verlust in den neun Monaten bis 30.09.2026 bei 4,3 Mrd. $." }
+  ],
+  "quiz": {
+    "frage": "Womit macht Gilead den meisten Umsatz?",
+    "optionen": ["Krebsmittel", "HIV-Mittel", "Covid-Mittel"],
+    "richtig": 1,
+    "text": "HIV-Mittel bringen rund 70 % des Umsatzes, Krebsmedikamente rund 11 %."
+  },
+  "belege": [
+    { "titel": "Gilead Sciences: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.gilead.com/news/news-details/2026/gilead-sciences-announces-fourth-quarter-and-full-year-2025-financial-results", "abgerufen": "2026-12-06" },
+    { "titel": "Gilead Sciences: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/882095/000088209526000037/exhibit991earningspressrel.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Gilead Sciences: Form 8-K vom 28.04.2026, Übernahme von Arcellx abgeschlossen", "url": "https://www.sec.gov/Archives/edgar/data/882095/000110465926049874/tm2612748d1_8k.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Gilead Sciences: Jahresbericht 2025 (Form 10-K, Item 1: Kunden, Patente, Generika)", "url": "https://www.sec.gov/Archives/edgar/data/882095/000088209526000006/gild-20251231.htm", "abgerufen": "2026-12-13" },
+    { "titel": "Pharmaceutical Technology: GSK-Ergebnisse 2025, HIV-Geschäft £7,7 Mrd. (04.02.2026)", "url": "https://www.pharmaceutical-technology.com/news/gsk-fy2025-financial-results-hiv-oncology/", "abgerufen": "2026-12-13" },
+    { "titel": "Gilead Sciences: FDA lässt Bixlenvo zu (Pressemitteilung vom 27.08.2026)", "url": "https://gilead.com/news/news-details/2026/u-s--fda-approves-gileads-bixlenvo-a-new-once-daily-single-tablet-option-for-virologically-suppressed-adults-with-hiv-including-those-on-complex-regimens", "abgerufen": "2026-12-13" }
+  ],
+  "geschaeft": {
+    "schritte": [
+      { "icon": "store", "titel": "Wer zahlt", "text": "Drei Großhändler (Cardinal, Cencora, McKesson) stehen für rund 90 % der US-Bruttoverkäufe." },
+      { "icon": "health", "titel": "Wofür", "text": "Medikamente gegen HIV, Leberkrankheiten und Krebs." },
+      { "icon": "wallet", "titel": "Wie das Geld fließt", "text": "Je Lieferung an den Großhandel; Biktarvy allein brachte 2025 14,3 Mrd. $ von 29,4 Mrd. $." }
+    ],
+    "beleg": [3, 0]
+  },
+  "burggraben": {
+    "fall": "klar",
+    "arten": [
+      "lizenz"
+    ],
+    "satz": "Biktarvy (2025: 14,3 Mrd. $, fast halber Umsatz) ist patentgeschützt: Laut Jahresbericht ist in den USA vor dem 1. April 2036 kein Generikum zu erwarten.",
+    "vergleich": [
+      { "name": "GSK (ViiV Healthcare)", "text": "HIV-Geschäft 2025: £7,7 Mrd. (Dovato £2,7 Mrd.); Gilead erzielte 20,8 Mrd. $ mit HIV-Mitteln." },
+      { "name": "Lupin, Cipla, Laurus", "text": "Generikahersteller; laut Vergleich vom Oktober 2025 kein US-Marktzutritt für Biktarvy-Kopien vor 2036." }
+    ],
+    "beleg": [3, 0, 4]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-10-29",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Umsatz 8,3 Mrd. $ (+7 %); Gilead hebt die Prognose für den Produktumsatz auf 31,0 bis 31,3 Mrd. $.",
+      "beleg": [1]
+    },
+    {
+      "datum": "2026-08-27",
+      "art": "zulassung",
+      "text": "Die US-Behörde FDA lässt Bixlenvo zu, eine Einzeltablette aus Bictegravir und Lenacapavir für HIV-Patienten.",
+      "beleg": [5]
+    }
+  ]
+}

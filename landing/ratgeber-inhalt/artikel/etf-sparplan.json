@@ -3,14 +3,17 @@
  "welt": "etf-sparplan",
  "titel": "ETF-Sparplan einfach erklärt",
  "kurztitel": "ETF-Sparplan",
- "seitentitel": "ETF-Sparplan einfach erklärt: Rechner, Beispiele, Kosten · Vision Universe",
+ "seitentitel": "ETF-Sparplan berechnen: Rechner und Beispielrechnung",
  "h1": "ETF-Sparplan einfach erklärt: <mark>Jeden Monat ein Stück</mark>",
  "untertitel": "Wie ein Sparplan funktioniert, was der Durchschnittskosteneffekt ist und was Zeit und Kosten ausmachen. Mit Sparplan-Rechner.",
  "teaser": "Wie ein Sparplan über die Jahre wächst, zum Ausprobieren mit Rate, Laufzeit und Rendite.",
- "beschreibung": "ETF-Sparplan einfach erklärt: Wie er funktioniert, was der Durchschnittskosteneffekt bedeutet und was Laufzeit und Kosten bewirken. Mit Sparplan-Rechner zum Ausprobieren.",
+ "beschreibung": "ETF-Sparplan berechnen: Beispielrechnung mit 100 € im Monat über 10, 20 und 30 Jahre, Rechner zum Ausprobieren, Durchschnittskosteneffekt und Kosten.",
  "suchbegriffe": [
   "ETF Sparplan",
   "ETF Sparplan Rechner",
+  "ETF Sparplan berechnen",
+  "Berechnung ETF Sparplan",
+  "Beispielrechnung ETF Sparplan",
   "Sparplan einfach erklärt",
   "Cost-Average-Effekt"
  ],
@@ -52,6 +55,17 @@
    "nach": "<p>Auffällig ist die Form: Am Anfang wächst vor allem der schwarze Teil, die Einzahlungen. Mit den Jahren wird der grüne Teil, der Wertzuwachs, immer größer. Das ist der Zinseszins. Echte Märkte steigen dabei nicht gleichmäßig, sondern mit Rückschlägen.</p>"
   },
   {
+   "id": "beispielrechnung",
+   "h2": "Beispielrechnung: 100 € im Monat",
+   "html": "<p>So viel würde aus 100 € im Monat bei drei angenommenen Renditen. Ohne Kosten und Steuern, keine Prognose:</p><table class=\"rg-tab\"><tr><th>Laufzeit</th><th>Eingezahlt</th><th>0 % im Jahr</th><th>3 % im Jahr</th><th>5 % im Jahr</th></tr><tr><td>10 Jahre</td><td>12.000 €</td><td>12.000 €</td><td>rund 14.000 €</td><td>rund 15.500 €</td></tr><tr><td>20 Jahre</td><td>24.000 €</td><td>24.000 €</td><td>rund 32.800 €</td><td>rund 40.700 €</td></tr><tr><td>30 Jahre</td><td>36.000 €</td><td>36.000 €</td><td>rund 58.000 €</td><td>rund 81.900 €</td></tr></table><p><strong>So wird gerechnet:</strong> Aus 5 % im Jahr wird ein Monatszins von rund 0,41 %. Jeden Monat kommt die Rate dazu, danach wächst der ganze Betrag um diesen Monatszins. Nach zwölf Monaten mit je 100 € stehen so rund 1.232 € im Depot. Laufende Kosten senken die Rendite: Mit 0,2 % Kosten im Jahr, also 4,8 % statt 5 %, wären es nach 30 Jahren rund 79.000 € statt 81.900 €.</p>",
+   "grafiken": [
+    {
+     "typ": "merke",
+     "text": "Die Tabelle rechnet mit gleichmäßigen Renditen. Echte Kurse schwanken; das Ergebnis hängt auch davon ab, wo der Markt am Ende der Laufzeit steht."
+    }
+   ]
+  },
+  {
    "id": "durchschnitt",
    "h2": "Der Durchschnittskosteneffekt",
    "html": "<p>Ein Beispiel mit 100 € im Monat und einem schwankenden Kurs:</p><table class=\"rg-tab\"><tr><th>Monat</th><th>Kurs</th><th>Gekaufte Anteile</th></tr><tr><td>1</td><td>10 €</td><td>10</td></tr><tr><td>2</td><td>5 €</td><td>20</td></tr><tr><td>3</td><td>10 €</td><td>10</td></tr></table><p>Für 300 € gab es 40 Anteile, also im Schnitt <strong>7,50 €</strong> je Anteil, obwohl der Durchschnittskurs bei 8,33 € lag. Der Effekt hilft bei schwankenden Kursen, ersetzt aber keine steigenden Märkte.</p>"
@@ -59,7 +73,7 @@
   {
    "id": "kosten",
    "h2": "Kosten im Blick",
-   "html": "",
+   "html": "<p>Wie stark Kosten über Jahrzehnte wirken, zeigt der Rechner im Ratgeber <a href=\"../altersvorsorge-etf/\">Altersvorsorge mit ETFs</a>.</p>",
    "grafiken": [
     {
      "typ": "icons",
@@ -83,7 +97,7 @@
     },
     {
      "typ": "merke",
-     "text": "Ein Sparplan ist nicht beliebig: Ein ETF auf einen breiten Weltindex verhält sich ganz anders als einer auf eine einzelne Branche oder ein einzelnes Land."
+     "text": "Ein Sparplan ist nicht beliebig: Ein ETF auf einen breiten Weltindex wie den MSCI World verhält sich ganz anders als einer auf eine einzelne Branche oder ein einzelnes Land."
     }
    ]
   }
@@ -95,6 +109,10 @@
   "text": "Vorsorge vergleicht ETFs nach Kosten, Größe und Inhalt und rechnet Sparpläne mit verschiedenen Annahmen durch."
  },
  "faq": [
+  {
+   "f": "Wie berechnet man einen ETF-Sparplan?",
+   "a": "Man braucht Sparrate, Laufzeit und eine angenommene Rendite. Jeden Monat kommt die Rate dazu, dann wächst der Betrag um den Monatszins. Beispiel: 100 € im Monat über 20 Jahre bei angenommenen 5 % ergeben rund 40.700 €, eingezahlt sind 24.000 €. Der Rechner oben macht das für eigene Werte."
+  },
   {
    "f": "Ab wie viel Euro lohnt sich ein ETF-Sparplan?",
    "a": "Viele Broker bieten Sparpläne ab wenigen Euro an. Entscheidend ist, dass die Kosten je Ausführung im Verhältnis zur Sparrate klein sind."
@@ -109,7 +127,7 @@
   },
   {
    "f": "Was ist der Unterschied zwischen thesaurierend und ausschüttend?",
-   "a": "Ein ausschüttender ETF zahlt Dividenden aufs Konto. Ein thesaurierender ETF legt sie automatisch wieder an."
+   "a": "Ein ausschüttender ETF zahlt Dividenden aufs Konto. Ein thesaurierender ETF legt sie automatisch wieder an. Mehr dazu im Ratgeber <a href=\"../thesaurierend/\">Ausschüttend oder thesaurierend</a>."
   },
   {
    "f": "Wie richte ich einen ETF-Sparplan ein?",
@@ -125,9 +143,9 @@
   }
  ],
  "weiter": [
-  "aktie-oder-etf",
-  "wie-viel-geld",
-  "altersvorsorgedepot"
+  "thesaurierend",
+  "altersvorsorge-etf",
+  "wie-viel-geld"
  ],
- "stand": "2026-12-06"
+ "stand": "2026-12-11"
 }

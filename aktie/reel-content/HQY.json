@@ -1,0 +1,201 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "HQY",
+  "stand": "2026-12-13",
+  "datenstand": "2026-10-31",
+  "hook": "Fast die Hälfte des Umsatzes sind *Zinsen* auf das Geld fremder Konten.",
+  "satz": "Ein US-Verwalter von Gesundheitssparkonten (HSAs), auf die Arbeitnehmer steuerfrei Geld für Arztkosten zurücklegen.",
+  "karte": "Verwalter von Gesundheitskonten",
+  "bausteine": [
+    {
+      "icon": "wallet",
+      "name": "Sparkonten"
+    },
+    {
+      "icon": "pct",
+      "name": "Zinserträge"
+    },
+    {
+      "icon": "card",
+      "name": "Bezahlkarte"
+    }
+  ],
+  "geldquellen": {
+    "gj": 2026,
+    "items": [
+      {
+        "name": "Verwahrung (Zinsen)",
+        "icon": "pct",
+        "anteil": 48,
+        "text": "Erträge auf das Bargeld in den Konten. 636,8 Mio. $, 17 % mehr als im Vorjahr."
+      },
+      {
+        "name": "Kontogebühren",
+        "icon": "users",
+        "anteil": 37,
+        "text": "Arbeitgeber und Kontoinhaber zahlen für Verwaltung und Service. 485,0 Mio. $."
+      },
+      {
+        "name": "Kartengebühren",
+        "icon": "card",
+        "anteil": 15,
+        "text": "Gebühren bei jeder Zahlung mit der Gesundheitskarte. 191,6 Mio. $."
+      }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viele der 17,8 Mio. Konten bei HealthEquity sind Gesundheitssparkonten (HSAs)?",
+    "antwort": 59,
+    "einheit": "%",
+    "text": "Rund 10,6 von 17,8 Millionen Konten sind HSAs. Darin lagen Ende Januar 2026 zusammen 36,5 Mrd. $."
+  },
+  "staerken": [
+    {
+      "icon": "users",
+      "titel": "Viele Konten",
+      "kurz": "17,9 Mio. Konten insgesamt.",
+      "text": "HealthEquity verwaltete Ende Oktober 2026 rund 17,9 Millionen Konten, davon 10,9 Millionen Gesundheitssparkonten (HSAs), 8 % mehr als ein Jahr zuvor."
+    },
+    {
+      "icon": "lock",
+      "titel": "Kunden bleiben lange",
+      "kurz": "Das Konto läuft über den Arbeitgeber.",
+      "text": "Die Konten werden meist über den Arbeitgeber eröffnet und über Jahre bespart. Ende Oktober 2026 lagen darin 38,3 Mrd. $, 11 % mehr als ein Jahr zuvor."
+    },
+    {
+      "icon": "pct",
+      "titel": "Hohe Marge",
+      "kurz": "Rund 74 % Bruttomarge.",
+      "text": "In den neun Monaten bis 31.10.2026 blieben nach den direkten Kosten 778,9 Mio. $ Bruttogewinn bei 1.055,5 Mio. $ Umsatz."
+    }
+  ],
+  "risiken": [
+    {
+      "icon": "down",
+      "titel": "Abhängig vom Zinsniveau",
+      "kurz": "Fallende Zinsen senken den Ertrag.",
+      "text": "Im dritten Quartal bis 31.10.2026 kamen 178,0 von 350,2 Mio. $ Umsatz aus Zinsen auf Kontoguthaben, rund die Hälfte. Sinken die Marktzinsen, schrumpft dieser Teil."
+    },
+    {
+      "icon": "scale",
+      "titel": "Gesetze und Steuerregeln",
+      "kurz": "HSAs beruhen auf US-Steuerrecht.",
+      "text": "Die Konten gibt es nur wegen Steuervorteilen im US-Recht. Änderungen der Regeln würden das Geschäft direkt verändern."
+    },
+    {
+      "icon": "shield",
+      "titel": "Sensible Daten",
+      "kurz": "Gesundheits- und Bankdaten.",
+      "text": "HealthEquity verwaltet Geld und Gesundheitsdaten von Millionen Menschen. Ein Datenleck könnte Strafen und Kundenverlust bringen."
+    }
+  ],
+  "quiz": {
+    "frage": "Womit verdient HealthEquity am meisten?",
+    "optionen": [
+      "Kontogebühren",
+      "Zinsen auf Guthaben",
+      "Kartengebühren"
+    ],
+    "richtig": 1,
+    "text": "Verwahrerträge brachten im Geschäftsjahr 636,8 Mio. $, also 48 % des Umsatzes."
+  },
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "building",
+        "titel": "Wer zahlt",
+        "text": "Arbeitgeber, Partner und Kontoinhaber zahlen Gebühren; Partnerbanken zahlen Zinsen auf das Guthaben."
+      },
+      {
+        "icon": "wallet",
+        "titel": "Wofür",
+        "text": "Gesundheitssparkonto (HSA) mit Karte und Abrechnung; Ende Oktober 2026 waren es 10,9 Mio. Konten."
+      },
+      {
+        "icon": "loop",
+        "titel": "Wie das Geld fließt",
+        "text": "Gebühren je Konto, Zinsen auf Guthaben (rund 48 %) und Händlergebühr je Kartenzahlung (15 %)."
+      }
+    ],
+    "beleg": [
+      3,
+      0
+    ]
+  },
+  "burggraben": {
+    "fall": "klar",
+    "arten": [
+      "wechselkosten"
+    ],
+    "satz": "Ein Gesundheitskonto behält man über Jahre, ein Wechsel kostet Aufwand und evtl. Schließgebühren; HealthEquity hielt 2025 laut Devenir 20 % der HSA-Guthaben, 2010 4 %.",
+    "vergleich": [
+      {
+        "name": "Fidelity Investments",
+        "text": "Großes Wertpapierhaus für Privatanleger; laut Bericht mit mehr Mitteln für Entwicklung und Vertrieb als HealthEquity."
+      },
+      {
+        "name": "Optum (UnitedHealth)",
+        "text": "Gesundheitskonzern mit eigenem HSA-Angebot; laut Bericht direkter Wettbewerber mit mehr Mitteln."
+      },
+      {
+        "name": "Webster Bank",
+        "text": "Bank mit HSA-Geschäft; laut Bericht ein direkter Wettbewerber mit mehr Mitteln; zugleich HSA-Verwahrer."
+      }
+    ],
+    "beleg": [
+      3,
+      0
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-12-01",
+      "art": "ergebnis",
+      "text": "Drittes Quartal bis 31.10.2026: Umsatz 350,2 Mio. $; 10,9 Mio. HSAs mit 38,3 Mrd. $ Guthaben und Anlagen.",
+      "beleg": [
+        0,
+        1
+      ]
+    },
+    {
+      "datum": "2026-10-05",
+      "art": "chefwechsel",
+      "text": "Dem Chief Commercial Officer Michael Fiore wurde zum 5. Oktober 2026 gekündigt; seine Aufgaben werden auf das übrige Management verteilt.",
+      "beleg": [
+        5
+      ]
+    }
+  ],
+  "belege": [
+    {
+      "titel": "HealthEquity: Quartalsbericht Form 10-Q bis 31.10.2026 (SEC, Filing-Index)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1428336/000142833626000049/",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "HealthEquity Reports Third Quarter Ended October 31, 2026 Financial Results (Pressemitteilung, 01.12.2026)",
+      "url": "https://finviz.com/news/428775/healthequity-reports-third-quarter-ended-october-31-2026-financial-results",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "HealthEquity: Ergebnisse viertes Quartal und Geschäftsjahr bis 31.01.2026 (Form 8-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1428336/000142833626000009/hqyq4fy26earningsrelease.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "HealthEquity: Jahresbericht 10-K Geschäftsjahr 2026 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1428336/000142833626000010/hqy-20260131.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "HealthEquity Q4 FY26 earnings (Newsroom)",
+      "url": "https://healthequity.com/newsroom/q4-fy26-earnings",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "HealthEquity: Abgang des Chief Commercial Officer (Form 8-K, Item 5.02, 09.10.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1428336/000110465926115084/tm2627329d1_8k.htm",
+      "abgerufen": "2026-12-13"
+    }
+  ]
+}

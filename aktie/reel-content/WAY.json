@@ -1,0 +1,72 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "WAY",
+  "stand": "2026-12-13",
+  "datenstand": "2026-09-30",
+  "hook": "*7,5 Milliarden* Abrechnungsvorgänge im US-Gesundheitswesen liefen 2025 über Waystar.",
+  "satz": "Waystar liefert Cloud-Software, mit der Kliniken und Arztpraxen ihre Rechnungen an Versicherer und Patienten schneller und korrekt bezahlt bekommen.",
+  "karte": "Abrechnungssoftware für Kliniken",
+  "bausteine": [
+    { "icon": "cloud", "name": "Cloud-Software" },
+    { "icon": "health", "name": "Kliniken" },
+    { "icon": "brain", "name": "KI-Prüfung" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Abos", "icon": "loop", "anteil": 51, "text": "Feste, wiederkehrende Gebühren für die Software: 558,4 Mio. $ im Jahr 2025." },
+      { "name": "Gebühr je Vorgang", "icon": "chart", "anteil": 49, "text": "Bezahlung nach Menge, etwa je bearbeiteter Abrechnung oder Zahlung: 534,8 Mio. $." },
+      { "name": "Einrichtung", "icon": "gear", "anteil": 1, "text": "Einrichtung und Anbindung neuer Kunden: 6,1 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Welcher Anteil der 20 besten US-Kliniken laut U.S. News nutzt Waystar?",
+    "antwort": 80,
+    "einheit": "%",
+    "text": "16 der 20 Kliniken der „Best Hospitals“-Liste von U.S. News zählen laut Jahresbericht zu den Kunden."
+  },
+  "staerken": [
+    { "icon": "lock", "titel": "Hohe Wechselkosten", "kurz": "Ein Umstieg kostet Zeit und Geld.", "text": "Die Software steckt tief in den Abläufen. Die Netto-Umsatzbindung lag 2025 bei 112 %: Bestandskunden zahlten im Schnitt mehr als im Vorjahr." },
+    { "icon": "users", "titel": "Breite Kundenbasis", "kurz": "Über 30.000 Kunden.", "text": "Von der Arztpraxis bis zum großen Klinikverbund nutzen über 30.000 Kunden mit mehr als einer Million Behandelnden die Plattform." },
+    { "icon": "up", "titel": "Wachsender Umsatz", "kurz": "2025 rund 16,5 % mehr.", "text": "Der Umsatz stieg 2025 auf 1,10 Mrd. $. Im dritten Quartal 2026 lag er bei 325,6 Mio. $, 21 % mehr als ein Jahr zuvor." }
+  ],
+  "risiken": [
+    { "icon": "bank", "titel": "Hohe Schulden", "kurz": "Rund 1,5 Mrd. $ Kredite.", "text": "Ende September 2026 hatte Waystar rund 1,47 Mrd. $ Schulden. Zinsen und Kreditauflagen binden einen Teil des Geldes." },
+    { "icon": "users", "titel": "Starker Wettbewerb", "kurz": "Viele Anbieter im Markt.", "text": "Der Jahresbericht nennt den Wettbewerb um Kunden als zentrales Risiko. Kunden zu verlieren würde Abo- und Mengenumsätze treffen." },
+    { "icon": "shield", "titel": "Cyberangriffe", "kurz": "Sensible Gesundheitsdaten.", "text": "Die Plattform verarbeitet Patienten- und Zahlungsdaten. 2026 hatte Waystar selbst einen Cybersicherheitsvorfall; er kostete in den ersten neun Monaten 2026 rund 3,0 Mio. $." }
+  ],
+  "quiz": {
+    "frage": "Wie verdient Waystar sein Geld hauptsächlich?",
+    "optionen": ["Werbung", "Abos und Gebühren je Vorgang", "Hardware-Geräte"],
+    "richtig": 1,
+    "text": "Abos brachten 2025 rund 51 % und Gebühren je Vorgang rund 49 % vom Umsatz."
+  },
+  "belege": [
+    { "titel": "Waystar Holding: Jahresbericht Form 10-K für das Geschäftsjahr 2025", "url": "https://www.sec.gov/Archives/edgar/data/1990354/000199035426000011/way-20251231.htm", "abgerufen": "2026-12-09" },
+    { "titel": "SEC EDGAR: Einreichung Form 10-K von Waystar vom 17.02.2026", "url": "https://www.sec.gov/Archives/edgar/data/1990354/000199035426000011/0001990354-26-000011-index.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Waystar: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1990354/000199035426000040/way110226-8xkex991.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Waystar: Quartalsbericht Form 10-Q zum 30.09.2026", "url": "https://www.sec.gov/Archives/edgar/data/1990354/000199035426000041/way-20260930.htm", "abgerufen": "2026-12-09" }
+  ],
+  "geschaeft": {
+    "schritte": [
+      { "icon": "health", "titel": "Wer zahlt", "text": "Über 30.000 Kunden, von Arztpraxen bis Klinikverbünden; die zehn größten zahlen 10,8 %." },
+      { "icon": "cloud", "titel": "Wofür", "text": "Cloud-Software, die Abrechnungen mit Versicherern und Zahlungen von Patienten abwickelt." },
+      { "icon": "loop", "titel": "Wie das Geld fließt", "text": "Abo plus Gebühr nach Menge; Verträge meist 2 bis 3 Jahre, danach jährlich verlängert." }
+    ],
+    "beleg": [0]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["wechselkosten"],
+    "satz": "Die Software ist mit über 500 Partnersystemen verbunden, ein Wechsel kostet Zeit; Bestandskunden zahlten 2025 im Schnitt 112 % des Vorjahrs.",
+    "vergleich": [
+      { "name": "EHR- und PM-Systemanbieter", "text": "Hersteller von Arztsoftware, mit denen Waystar verbunden ist; sie könnten laut Bericht eigene Lösungen ausbauen." },
+      { "name": "Einzellösungs-Anbieter", "text": "Anbieter einzelner Teilaufgaben der Abrechnung, laut Bericht bis hin zu kleinen Nischenfirmen." }
+    ],
+    "begruendung": "Der Bericht nennt Wettbewerber nur als Gruppen, ohne Marktanteil; Waystar nennt selbst eine Erfolgsquote von 85 % bei Anbieterwechseln (2023 bis 2025).",
+    "beleg": [0]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-02", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 325,6 Mio. $ nach 268,7 Mio. $; bereinigtes EBITDA 139,3 Mio. $, 42,8 % vom Umsatz.", "beleg": [2] }
+  ]
+}

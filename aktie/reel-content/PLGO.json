@@ -1,0 +1,185 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "PLGO",
+  "stand": "2026-12-13",
+  "datenstand": "2026-09-30",
+  "hook": "Ein Versicherer, der seine Risiken *über Partner* auswählen lässt.",
+  "satz": "Ein Spezialversicherer und Rückversicherer (früher Fidelis Insurance), der Großrisiken wie Gebäude, Schiffe und politische Risiken absichert.",
+  "karte": "Spezialversicherer",
+  "bausteine": [
+    {
+      "icon": "shield",
+      "name": "Versicherung"
+    },
+    {
+      "icon": "loop",
+      "name": "Rückdeckung"
+    },
+    {
+      "icon": "users",
+      "name": "Partner"
+    }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      {
+        "name": "Sachversicherung",
+        "icon": "home",
+        "anteil": 28,
+        "text": "Schutz von Gebäuden und Anlagen gegen Schäden. Anteil an 4,7 Mrd. $ Bruttoprämien."
+      },
+      {
+        "name": "Sach-Rückversicherung",
+        "icon": "shield",
+        "anteil": 19,
+        "text": "Pelagos übernimmt Gebäuderisiken anderer Versicherer, vor allem bei Wohngebäuden."
+      },
+      {
+        "name": "Schifffahrt",
+        "icon": "globe",
+        "anteil": 15,
+        "text": "Versicherungen rund um Schiffe und Seefracht."
+      },
+      {
+        "name": "Kredit-Portfolios",
+        "icon": "bank",
+        "anteil": 11,
+        "text": "Absicherung von Kredit- und Finanzportfolios, etwa zur Entlastung des Eigenkapitals."
+      },
+      {
+        "name": "Politische Risiken",
+        "icon": "pin",
+        "anteil": 10,
+        "text": "Schutz vor politischen Risiken, Gewalt und Terror."
+      },
+      {
+        "name": "Sonstiges",
+        "icon": "dots",
+        "anteil": 17,
+        "text": "Energie, Cyber, Luftfahrt, übrige Versicherung und Retrozession."
+      }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Welcher Anteil der Bruttoprämien kam 2025 aus der Erstversicherung?",
+    "antwort": 80,
+    "einheit": "%",
+    "text": "3.756 Mio. $ der 4,7 Mrd. $ Bruttoprämien entfielen 2025 auf Versicherung, 961 Mio. $ auf Rückversicherung."
+  },
+  "staerken": [
+    {
+      "icon": "users",
+      "titel": "Partnermodell",
+      "kurz": "Partner zeichnen, Pelagos steuert.",
+      "text": "Pelagos lässt Risiken über Underwriting-Partner zeichnen und gibt selbst Strategie und Kapital vor. The Fidelis Partnership ist seit 2023 eigenständig."
+    },
+    {
+      "icon": "star",
+      "titel": "Gute Bonitätsnoten",
+      "kurz": "A bei AM Best, A- bei S&P.",
+      "text": "Ratingagenturen bewerten die Finanzkraft mit A (AM Best), A- (S&P) und A3 (Moody's). Für Kunden eines Versicherers zählt das."
+    },
+    {
+      "icon": "coin",
+      "titel": "Geld an Aktionäre",
+      "kurz": "400,5 Mio. $ in neun Monaten.",
+      "text": "In den neun Monaten bis September 2026 gab Pelagos 400,5 Mio. $ an Aktionäre zurück, davon 362,5 Mio. $ über Aktienrückkäufe und 38,0 Mio. $ als Dividende."
+    }
+  ],
+  "risiken": [
+    {
+      "icon": "bolt",
+      "titel": "Katastrophen und Kriege",
+      "kurz": "Großschäden im dritten Quartal 2026.",
+      "text": "Im dritten Quartal 2026 kosteten Katastrophen und Großschäden 115,9 Mio. $, doppelt so viel wie ein Jahr zuvor, vor allem Seeschäden aus den Konflikten im Schwarzen Meer und Nahost."
+    },
+    {
+      "icon": "users",
+      "titel": "Abhängig von Partnern",
+      "kurz": "Partner wählen die Risiken aus.",
+      "text": "Das Geschäft hängt daran, dass die Underwriting-Partner passende Risiken zu passenden Preisen finden. Fehler dort treffen Pelagos direkt."
+    },
+    {
+      "icon": "pct",
+      "titel": "Knappe Versicherungsmarge",
+      "kurz": "Schaden-Kosten-Quote 92,4 %.",
+      "text": "In den neun Monaten bis September 2026 gingen von 100 $ Prämie rund 92,40 $ für Schäden und Kosten weg, nach 99,50 $ ein Jahr zuvor."
+    }
+  ],
+  "quiz": {
+    "frage": "Wie hieß Pelagos Insurance Capital früher?",
+    "optionen": [
+      "Fidelis Insurance",
+      "Everest Re",
+      "Lancashire"
+    ],
+    "richtig": 0,
+    "text": "Im Mai 2026 wurde aus der Fidelis Insurance Group der neue Name Pelagos Insurance Capital."
+  },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Firmen und andere Versicherer, vermittelt über Makler; wenige Makler bringen viel Geschäft." },
+      { "icon": "shield", "titel": "Wofür", "text": "Deckung für Gebäude, Schiffe und politische Risiken; Rückversicherung für andere Versicherer." },
+      { "icon": "cal", "titel": "Wie das Geld fließt", "text": "Prämien je Vertrag, abzüglich Schäden und Kosten; 2025 Bruttoprämien von 4,7 Mrd. $." }
+    ],
+    "beleg": [2, 5]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Kunden vergleichen Preise und Bedingungen; neues Kapital kann laut Bericht die Preise drücken. Schaden-Kosten-Quote im dritten Quartal 2026: 91,5 %.",
+    "worauf": [
+      { "icon": "users", "titel": "Partner TFP", "text": "The Fidelis Partnership zeichnet die Risiken; nach einer Herabstufung kann sie den Rahmenvertrag kündigen." },
+      { "icon": "pct", "titel": "Schaden-Kosten-Quote", "text": "Im dritten Quartal 2026 lag sie bei 91,5 %, ein Jahr zuvor bei 79,0 %." },
+      { "icon": "bolt", "titel": "Preisdruck", "text": "Neues Kapital von Fonds und anderen kann laut Jahresbericht die Preise der Versicherungen senken." }
+    ],
+    "begruendung": "Der Bericht nennt keine Wettbewerber. Das Ergebnis schwankt mit Großschäden: Nettogewinn 2024 113,3 Mio. $, 2025 225,5 Mio. $.",
+    "beleg": [5, 6]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-11-11",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Bruttoprämien 839,8 Mio. $, Nettogewinn 61,7 Mio. $, Schaden-Kosten-Quote 91,5 %.",
+      "beleg": [6]
+    }
+  ],
+  "belege": [
+    {
+      "titel": "Pelagos Insurance Capital: Ergebnisse drittes Quartal 2026 (Pressemitteilung)",
+      "url": "https://s202.q4cdn.com/796556884/files/doc_news/Pelagos-Insurance-Capital-Reports-Third-Quarter-2026-Results-2026.pdf",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "SEC: Meldungen der Pelagos Insurance Capital Ltd",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001636639&type=6-K",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Pelagos Insurance Capital: Factsheet 2025 (Bruttoprämien nach Sparten)",
+      "url": "https://s202.q4cdn.com/796556884/files/doc_downloads/2026/05/Pelagos_Factsheet_2025.pdf",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Reinsurance News: Bessere Zeichnungsergebnisse 2025 vor Umbenennung von Fidelis in Pelagos",
+      "url": "https://www.reinsurancene.ws/improved-underwriting-results-in-2025-set-stage-for-fidelis-pelagos-rebrand/",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Business Wire: Pelagos Insurance Capital, vormals Fidelis, gibt offizielle Umbenennung bekannt",
+      "url": "https://www.businesswire.com/news/home/20260511563792/en/Pelagos-Insurance-Capital-Formerly-Fidelis-Insurance-Group-Announces-Official-Rebrand",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Pelagos Insurance Capital: Jahresbericht 2025 (Form 20-F)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1636639/000162828026015356/fihl-20251231.htm",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "titel": "Pelagos Insurance Capital: Ergebnisse drittes Quartal 2026 (Form 6-K, Anlage 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1636639/000162828026073047/ex-991earningspressrelease.htm",
+      "abgerufen": "2026-12-13"
+    }
+  ]
+}

@@ -345,7 +345,7 @@ jobs:
   # Klicks/Impressionen/Suchbegriffe der letzten 28 Tage. Intern: nur in den Datenzweig (seo/search-console/, nicht
   # ausgeliefert, core/registry/data-branch.json internal); der Insights-Tageslauf liest den Bericht vor der Themenwahl.
   search-console:
-    if: ((inputs.zeitplan != '') && inputs.zeitplan == '23 2 * * *') || ((github.event_name == 'workflow_dispatch' && !inputs.zeitplan) && (inputs.teil == 'alle' || inputs.teil == 'search-console'))
+    if: ((inputs.zeitplan != '') && inputs.zeitplan == '23 2,7,13 * * *') || ((github.event_name == 'workflow_dispatch' && !inputs.zeitplan) && (inputs.teil == 'alle' || inputs.teil == 'search-console'))
     runs-on: ubuntu-latest
     timeout-minutes: 15
     concurrency:

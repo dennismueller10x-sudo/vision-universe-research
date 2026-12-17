@@ -1,13 +1,13 @@
 {
   "versions": {
     "normalization_schema": "1.0.0",
-    "normalization_logic": "1.19.0",
-    "formula": "1.5.2",
+    "normalization_logic": "1.20.0",
+    "formula": "1.6.0",
     "provider_adapter": "sec-edgar-1.0.0",
     "quality_rules": "1.1.0",
     "metric_registry": {
       "schema_version": 1,
-      "mapping_version": "1.9.0"
+      "mapping_version": "1.12.0"
     }
   },
   "note": "Vor jeder Providerentscheidung: was fehlt, warum, und ob die SEC es grundsaetzlich liefern kann (\u00a720).",
@@ -16,10 +16,10 @@
       "cause": "CIK_UNRESOLVED",
       "count": 1344,
       "byEligibility": {
-        "EXCLUDED": 1013,
+        "EXCLUDED": 1015,
         "SEPARATE_CLASS": 295,
         "REVIEW": 25,
-        "ELIGIBLE": 11
+        "ELIGIBLE": 9
       },
       "secCanSupply": "TEILWEISE",
       "detail": "Die SEC fuehrt jeden US-Einreicher. Was hier fehlt, ist der Abruf ihrer beiden Verzeichnisse - nicht die Daten."
@@ -50,5 +50,5 @@
     }
   ],
   "providerDecision": "OFFEN. Keine Empfehlung, solange die Zahlen oben null sind: eine Providerentscheidung auf ungemessenen Luecken waere eine Ausgabe auf Verdacht (\u00a720, \u00a732).",
-  "generatedAtUtc": "2026-12-06T06:25:10+00:00"
+  "generatedAtUtc": "2026-12-17T06:29:14+00:00"
 }

@@ -8,6 +8,7 @@ import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
+import { loadThemeMembership } from "../../scripts/discover/theme-membership-input.mjs";
 
 const require = createRequire(import.meta.url);
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -18,6 +19,7 @@ const vorhanden = existsSync(join(DATA, "meta.json"));
 const meta = vorhanden ? readJSON(join(DATA, "meta.json")) : null;
 const Relevance = require("../engines/relevance.js");
 const RECOGNITION = readJSON(join(root, "discover", "config", "company-recognition.json")).companies;
+const THEME_RULES = readJSON(join(root, "discover", "config", "theme-rules.json"));
 const PREVIEW = (await import("../../scripts/market/preview-scope.mjs")).resolveScope(root).tickers;
 
 function homeSurfaces(universeId) {
@@ -101,8 +103,11 @@ test("Regeln der neuen Reihen halten: bekannte Namen, Comeback, Ueberraschungen,
     assert.ok(c.metrics.leadershipPercentile >= 85, c.symbol);
   }
   const themes = readJSON(join(root, "discover", "config", "themes.json")).themes;
+  /* Zugehörigkeit nach Regel (Owner 06.12.2026): die Reihe zeigt den Kern, die redaktionelle Liste bleibt Teil davon. */
+  const zugehoerigkeit = loadThemeMembership(root);
   for (const t of themes) {
-    const liste = new Set(t.tickers);
+    const liste = new Set(zugehoerigkeit.byTheme[t.id].kern);
+    for (const s of t.tickers) assert.ok(liste.has(s) || (THEME_RULES.themes[t.id].ausschluss || []).includes(s), s + " steht in der Liste, fehlt aber im Kern von " + t.id);
     for (const c of rows("thema-" + t.id)) assert.ok(liste.has(c.symbol), c.symbol + " nicht im Thema " + t.id);
   }
 });
@@ -393,4 +398,21 @@ test("App-Konzept 2: Grafiken zeigen nur gelieferte Werte (Anteil im Plus, Treff
   assert.match(v3, /U\(\)\.next\(\{ title: 'Aktien swipen'/);
   /* Der Prototyp zeigt Tagesrunde, Serie, Entdecker-Pass, Quiz und Stufen mit Beispielwerten; dafür gibt es keine Daten. */
   for (const f of ["v3.js", "reihen.js", "overview.js"]) assert.doesNotMatch(readFileSync(join(root, "discover", "ui", f), "utf8"), /Tagesrunde|Entdecker-Pass|Quiz|Abzeichen/, f);
+});
+
+/* Ladezeit 11.12.2026: Das Poster der Startseite wartet nur auf die Eingangsflaeche (reihen.js#home liest chunks[0] und nimmt daraus
+   die hero-Flaeche; index.html laedt chunks[0] vorab). Der Erzeuger legt sie deshalb allein ins erste Stueck; die Daten dazu
+   entstehen im naechsten Discover-Lauf. Sobald sie da sind, prueft der zweite Teil sie. */
+test("Erstes Stueck der Startseite: nur die Eingangsflaeche (Erzeuger und Verbraucher)", () => {
+  const erzeuger = readFileSync(join(root, "scripts", "discover", "build-discover-data.mjs"), "utf8");
+  assert.match(erzeuger, /if \(rest\.length > 1 && rest\[0\]\.type === "hero"\) stuecke\.push\(\[rest\.shift\(\)\]\);/);
+  const reihen = readFileSync(join(root, "discover", "ui", "reihen.js"), "utf8");
+  assert.match(reihen, /K\(\)\.load\(entry\.chunks\[0\]\)\.then\(function \(c\) \{ return \(c\.surfaces \|\| \[\]\)\.filter\(function \(s\) \{ return s\.type === 'hero'; \}\)\[0\]/);
+  const html = readFileSync(join(root, "discover", "index.html"), "utf8");
+  assert.match(html, /h\.chunks&&h\.chunks\[0\]\)go\(h\.chunks\[0\],N\)/);
+  if (!vorhanden) return;
+  for (const h of meta.home) {
+    const erstes = readJSON(join(DATA, h.chunks[0].replace("/discover/data/", "")));
+    if (erstes.surfaces.length === 1) assert.equal(erstes.surfaces[0].type, "hero", h.universeId);
+  }
 });

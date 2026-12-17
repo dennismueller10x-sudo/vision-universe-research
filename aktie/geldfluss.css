@@ -1,0 +1,47 @@
+/* Geldfluss der Aktienseite (aktie/geldfluss.js): zwei gleich hohe Säulen, Woher und Wohin. Hell und dunkel.
+   Farben der Blöcke setzt das Skript je Farbschema; hier Text, Linien, Flächen. */
+.gf{--gf-ink:var(--vu-ink,#0a0a0a);--gf-mute:var(--vu-mute,#5c5c5c);--gf-line:#c9ccd1;--gf-card:#f4f4f5;--gf-on:#e9ebee;--gf-up:#4d7c0f;--gf-dn:#dc2626;--gf-acc:#c8f531;color:var(--gf-ink)}
+:root[data-theme=dark] .gf{--gf-ink:#fff;--gf-mute:#9a9a9a;--gf-line:#4a4a4a;--gf-card:#141414;--gf-on:#1f1f1f;--gf-up:#c8f531;--gf-dn:#ff6b6b}
+.gf-h{font-size:20px;line-height:1.25;font-weight:700;letter-spacing:-.01em;margin:0}
+.gf-h b.up{color:var(--gf-ink);background:var(--gf-acc);color:#101318;padding:0 6px;border-radius:6px}
+.gf-h b.dn{color:var(--gf-dn)}
+.gf-ctl{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:14px}
+.gf-chips{display:flex;gap:6px}
+.gf-chips button{min-height:36px;padding:0 14px;border-radius:99px;border:1px solid var(--gf-line);background:none;color:var(--gf-ink);font:700 13px/1 Inter,-apple-system,sans-serif;cursor:pointer}
+.gf-chips button[aria-pressed=true]{background:var(--gf-ink);color:var(--vu-bg,#fff);border-color:var(--gf-ink)}
+:root[data-theme=dark] .gf-chips button[aria-pressed=true]{color:#000}
+.gf-range{display:flex;flex-direction:column;gap:4px;flex:1 1 180px;min-width:0}
+.gf-range input{width:100%;accent-color:var(--gf-acc);min-height:28px;margin:0}
+.gf-kick{font-size:12px;font-weight:700;color:var(--gf-mute);letter-spacing:.02em}
+.gf-v{margin-top:16px}
+.gf-suh{display:grid;grid-template-columns:1fr 1fr;font-size:11.5px;font-weight:800;color:var(--gf-mute);margin-bottom:10px;text-transform:uppercase;letter-spacing:.05em}
+.gf-suh span:last-child{text-align:right}
+.gf-su{position:relative}
+.gf-sul{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.gf-sul path{stroke:var(--gf-line);fill:none;stroke-width:1}
+.gf-blk{position:absolute;border:0;padding:0;border-radius:10px;cursor:pointer;transition:top .6s cubic-bezier(.2,.8,.2,1),height .6s cubic-bezier(.2,.8,.2,1),opacity .35s,background-color .4s;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -14px 22px rgba(0,0,0,.12)}
+.gf-blk.glow{box-shadow:0 0 24px rgba(163,212,15,.45),inset 0 1px 0 rgba(255,255,255,.7)}
+:root[data-theme=dark] .gf-blk.glow{box-shadow:0 0 30px rgba(200,245,49,.5),inset 0 1px 0 rgba(255,255,255,.7)}
+.gf-blk.hatch{background-image:repeating-linear-gradient(45deg,rgba(0,0,0,.35) 0 5px,transparent 5px 10px)}
+.gf-lab{position:absolute;transform:translateY(-50%);border:0;background:none;padding:2px 0;text-align:left;color:var(--gf-ink);cursor:pointer;transition:top .6s cubic-bezier(.2,.8,.2,1),opacity .35s;line-height:1.2;font-family:inherit}
+.gf-lab.l{text-align:right}
+.gf-lab span{display:block;font-size:12px;color:var(--gf-mute);font-weight:500;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+.gf-lab b{display:block;font-size:14px;white-space:nowrap;margin-top:1px}
+.gf-lab small{font-weight:600;color:var(--gf-mute);font-size:11.5px}
+.gf .dim{opacity:.28}
+.gf-tb .gf-tr{display:grid;grid-template-columns:12px minmax(0,1fr) auto 3.2em 3.6em;gap:10px;align-items:center;width:100%;border:0;background:none;color:var(--gf-ink);text-align:left;padding:9px 4px;border-radius:10px;font:14px/1.25 Inter,-apple-system,sans-serif;min-height:44px;cursor:pointer}
+.gf-tb .gf-tr.on{background:var(--gf-on)}
+.gf-tb .gf-tr i{width:12px;height:12px;border-radius:4px}
+.gf-tb .gf-tr b{white-space:nowrap}
+.gf-tb .gf-tr small{color:var(--gf-mute);text-align:right;white-space:nowrap}
+.gf-tb .gf-tr em{font-style:normal;font-weight:700;text-align:right;white-space:nowrap;font-size:13px}
+.gf em.up,.gf span.up{color:var(--gf-up)}
+.gf em.dn,.gf span.dn{color:var(--gf-dn)}
+.gf-i{margin-top:14px;background:var(--gf-card);border-radius:16px;padding:14px 16px}
+.gf-i:empty{display:none}
+.gf-ih{font-weight:800;font-size:16px}
+.gf-p{margin:6px 0 0;font-size:14px;line-height:1.4}
+.gf-note{font-size:12px;color:var(--gf-mute);line-height:1.4;margin:10px 0 0}
+.gf-src{font-size:12px;color:var(--gf-mute);margin-top:8px;line-height:1.4}
+.gf-src a{color:inherit;font-weight:700}
+@media(prefers-reduced-motion:reduce){.gf-blk,.gf-lab{transition:none}}

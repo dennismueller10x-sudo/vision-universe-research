@@ -1,0 +1,74 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "SHC",
+  "stand": "2026-12-13",
+  "datenstand": "2026-09-30",
+  "hook": "Bevor Spritzen und Katheter ins Krankenhaus kommen, werden sie hier *keimfrei*.",
+  "satz": "Sotera Health sterilisiert Medizinprodukte für Hersteller, liefert Kobalt-60 für die Bestrahlung und prüft Produkte im Labor. Chef ist seit Mai 2026 Alton Shader.",
+  "karte": "Sterilisation für die Medizin",
+  "bausteine": [
+    { "icon": "shield", "name": "Sterilisation" },
+    { "icon": "bolt", "name": "Kobalt-60" },
+    { "icon": "flask", "name": "Labortests" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Sterigenics", "icon": "shield", "umsatz": 756, "gewinn": 413, "text": "Sterilisation mit Ethylenoxid, Gammastrahlen und Elektronen. 756 Mio. $ Umsatz, 413 Mio. $ Sparten-Ergebnis." },
+      { "name": "Nelson Labs", "icon": "flask", "umsatz": 220, "gewinn": 73, "text": "Labortests und Beratung zur Sicherheit von Medizinprodukten. 220 Mio. $ Umsatz, 73 Mio. $ Sparten-Ergebnis." },
+      { "name": "Nordion", "icon": "bolt", "umsatz": 188, "gewinn": 108, "text": "Liefert Kobalt-60, die Strahlenquelle für Gamma-Sterilisation. 188 Mio. $ Umsatz, 108 Mio. $ Sparten-Ergebnis." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent ihres Umsatzes behält die Kobalt-Sparte Nordion als Sparten-Ergebnis?",
+    "antwort": 57,
+    "einheit": "%",
+    "text": "108 von 188 Mio. $ Umsatz blieben 2025 bei Nordion als Sparten-Ergebnis, also rund 57 %."
+  },
+  "staerken": [
+    { "icon": "up", "titel": "Lange Wachstumsserie", "kurz": "20 Jahre Umsatzplus in Folge.", "text": "2025 stieg der Umsatz um 5,7 % auf 1,164 Mrd. $, laut Unternehmen das 20. Jahr in Folge. In den ersten neun Monaten 2026 wuchs er um 7,7 % auf 926 Mio. $." },
+    { "icon": "health", "titel": "Unverzichtbarer Schritt", "kurz": "Ohne Sterilisation kein Verkauf.", "text": "Viele Medizinprodukte dürfen erst nach einer Sterilisation ausgeliefert werden. Sotera übernimmt diesen Schritt für Hersteller." },
+    { "icon": "pct", "titel": "Hohe Margen", "kurz": "Bereinigtes EBITDA 594 Mio. $.", "text": "2025 blieben 594 Mio. $ bereinigtes EBITDA bei 1,164 Mrd. $ Umsatz, das ist mehr als die Hälfte des Umsatzes." }
+  ],
+  "risiken": [
+    { "icon": "scale", "titel": "Klagen wegen Ethylenoxid", "kurz": "Erste Prozesse in Kalifornien 2027.", "text": "Anwohner klagen wegen Ethylenoxid-Emissionen, etwa 550 Fälle in Georgia und 170 in Kalifornien, dort Prozessbeginn ab Januar 2027. 2025 kosteten Vergleiche in Illinois 64,9 Mio. $." },
+    { "icon": "bank", "titel": "Hohe Schulden", "kurz": "Rund 2,24 Mrd. $ Schulden.", "text": "Ende September 2026 lagen die Schulden bei 2,24 Mrd. $. Die Nettoverschuldung entsprach dem 2,9-Fachen des bereinigten EBITDA, nach dem 3,2-Fachen Ende 2025." },
+    { "icon": "clock", "titel": "Schwankende Kobalt-Lieferungen", "kurz": "Abhängig vom Ernte-Zeitpunkt.", "text": "Kobalt-60 entsteht in Kernreaktoren und wird zu bestimmten Zeiten entnommen. Im vierten Quartal 2025 fiel der Nordion-Umsatz deshalb um 12,3 %, im dritten Quartal 2026 um 12,4 %." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte bringt den meisten Umsatz?",
+    "optionen": ["Nordion", "Nelson Labs", "Sterigenics"],
+    "richtig": 2,
+    "text": "Sterigenics brachte 2025 756 Mio. $, rund 65 % des Umsatzes."
+  },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Hersteller von Medizinprodukten; kein Kunde bringt mehr als 10 % des Umsatzes." },
+      { "icon": "shield", "titel": "Wofür", "text": "Sterilisation mit Gas, Gammastrahlen und Elektronen, dazu Kobalt-60 und Labortests." },
+      { "icon": "loop", "titel": "Wie das Geld fließt", "text": "Mehrjahresverträge: Über 90 % des Sterigenics-Umsatzes 2025 stammten daraus." }
+    ],
+    "beleg": [4]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["wechselkosten"],
+    "satz": "Hersteller validieren ihr Sterilisationsverfahren einmal und bleiben dann bei den Vorgaben: Über 90 % des Sterigenics-Umsatzes sind Mehrjahresverträge, Marge 55 %.",
+    "vergleich": [
+      { "name": "STERIS (AST)", "text": "Nennt der Bericht als weltweiten Wettbewerber in der Auftragssterilisation, dazu kleinere regionale Anbieter." }
+    ],
+    "begruendung": "Vorsprung im Markt für Auftragssterilisation. Sparten-Ergebnis Sterigenics 2025 413 von 756 Mio. $; operative Marge 2019 bis 2024 zwischen 24 und 28 %.",
+    "beleg": [4, 0, 5]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-03", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 324,9 Mio. $, plus 4,4 %; bereinigtes EBITDA 170,7 Mio. $; Nordion-Umsatz minus 12,4 %.", "beleg": [1] }
+  ],
+  "belege": [
+    { "titel": "Sotera Health: Ergebnisse 2025 (SEC, Form 8-K, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1822479/000182247926000012/february242026-ex991.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Sotera Health: Ergebnisse drittes Quartal 2026 (SEC, Form 8-K, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1822479/000182247926000055/november32026-ex991.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Sotera Health: Quartalsbericht drittes Quartal 2026 (SEC, Form 10-Q; Ethylenoxid-Klagen)", "url": "https://www.sec.gov/Archives/edgar/data/1822479/000182247926000058/shc-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Sotera Health: Form 8-K zum Chefwechsel (01.05.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1822479/000182247926000028/shc-20260430.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Sotera Health: Jahresbericht 2025 (SEC, Form 10-K; Wettbewerb, Kunden, Verträge)", "url": "https://www.sec.gov/Archives/edgar/data/1822479/000182247926000015/shc-20251231.htm", "abgerufen": "2026-12-13" },
+    { "titel": "SEC XBRL-Jahresdaten Sotera Health (Umsatz, operatives Ergebnis 2019 bis 2024)", "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001822479.json", "abgerufen": "2026-12-13" }
+  ]
+}

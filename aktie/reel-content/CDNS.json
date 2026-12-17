@@ -1,0 +1,103 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "CDNS",
+  "stand": "2026-12-13",
+  "datenstand": "2026-09-30",
+  "hook": "Ohne diese Software entsteht kaum ein moderner *Chip*.",
+  "satz": "Cadence liefert die Software, mit der Chip-Hersteller ihre Halbleiter entwerfen und testen, bevor sie in die Fabrik gehen.",
+  "karte": "Werkzeugkasten der Chip-Entwickler",
+  "bausteine": [
+    { "icon": "code", "name": "Entwurf" },
+    { "icon": "chip", "name": "Chip-Bausteine" },
+    { "icon": "flask", "name": "Simulation" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Chip-Entwurfssoftware", "icon": "code", "anteil": 70, "text": "Das Kerngeschäft (Core EDA): Programme, mit denen Ingenieure Chips entwerfen und prüfen." },
+      { "name": "System-Simulation", "icon": "flask", "anteil": 16, "text": "Software, die ganze Geräte berechnet, etwa Wärme, Strömung und Leiterplatten." },
+      { "name": "Fertige Chip-Bausteine", "icon": "chip", "anteil": 14, "text": "Lizenzen für vorgefertigte Schaltungsteile (IP), die Kunden in ihre Chips einbauen." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel vom Umsatz macht Cadence in China?",
+    "antwort": 13,
+    "einheit": "%",
+    "text": "13 % des Umsatzes von 5,30 Mrd. $ kamen 2025 aus China. Amerika brachte 47 %."
+  },
+  "staerken": [
+    { "icon": "lock", "titel": "Mehrjährige Verträge", "kurz": "Lizenzen laufen meist 2 bis 3 Jahre.", "text": "Laut Jahresbericht laufen die Software-Lizenzen meist zwei bis drei Jahre. Kein Kunde stand 2025, 2024 oder 2023 für 10 % oder mehr des Umsatzes." },
+    { "icon": "loop", "titel": "Wiederkehrende Erlöse", "kurz": "Rund 80 % kehren regelmäßig wieder.", "text": "Laut Jahresbericht waren 2025 rund 80 % des Umsatzes wiederkehrend, vor allem aus mehrjährigen Software-Verträgen." },
+    { "icon": "brain", "titel": "KI braucht neue Chips", "kurz": "Auftragsbestand 8,2 Mrd. $.", "text": "In den ersten neun Monaten 2026 stieg der Umsatz auf 4,69 Mrd. $, nach 3,86 Mrd. $ ein Jahr zuvor. Ende September 2026 lagen Aufträge über 8,2 Mrd. $ vor." }
+  ],
+  "risiken": [
+    { "icon": "globe", "titel": "Exportregeln für China", "kurz": "13 % des Umsatzes kommen von dort.", "text": "Die USA beschränken zeitweise die Lieferung von Chip-Software nach China. Solche Regeln können einen Teil des Geschäfts kurzfristig stoppen." },
+    { "icon": "users", "titel": "Wenige große Kunden", "kurz": "Die Chip-Branche ist konzentriert.", "text": "Die Kunden sind vor allem Halbleiter- und Elektronikkonzerne. Kürzen sie ihre Entwicklungsbudgets, spürt Cadence das direkt." },
+    { "icon": "scale", "titel": "Starker Rivale Synopsys", "kurz": "Zwei Anbieter teilen sich viel Markt.", "text": "Synopsys bietet vergleichbare Werkzeuge an und hat Ansys übernommen. Cadence hat im Februar 2026 für rund 3,0 Mrd. $ das Konstruktions- und Engineering-Geschäft von Hexagon übernommen." }
+  ],
+  "quiz": {
+    "frage": "Was liefert Cadence an die Chip-Branche?",
+    "optionen": ["Fertige Prozessoren", "Software für den Entwurf", "Fabrikmaschinen"],
+    "richtig": 1,
+    "text": "70 % des Umsatzes kommen aus der Entwurfssoftware. Cadence stellt selbst keine Chips her."
+  },
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "users",
+        "titel": "Wer zahlt",
+        "text": "Chip- und Elektronikhersteller; kein Kunde stand 2025 oder 2024 für 10 % oder mehr des Umsatzes."
+      },
+      {
+        "icon": "code",
+        "titel": "Wofür",
+        "text": "Software zum Entwerfen und Prüfen von Chips, dazu Simulation und fertige Schaltungsbausteine (IP)."
+      },
+      {
+        "icon": "loop",
+        "titel": "Wie das Geld fließt",
+        "text": "Meist Lizenzen auf Zeit über 2 bis 3 Jahre, bezahlt über die Laufzeit; 80 % wiederkehrend (2025)."
+      }
+    ],
+    "beleg": [
+      1
+    ]
+  },
+  "burggraben": {
+    "fall": "klar",
+    "arten": [
+      "wechselkosten"
+    ],
+    "satz": "Cadence lizenziert Chip-Software meist für 2 bis 3 Jahre: 80 % des Umsatzes 2025 wiederkehrend, Betriebsmarge 2023 bis 2025 stets 28 bis 31 %.",
+    "vergleich": [
+      {
+        "name": "Synopsys",
+        "text": "Von Cadence als Hauptwettbewerber genannt; übernahm Ansys und bietet so auch Simulation ganzer Geräte."
+      },
+      {
+        "name": "Siemens EDA",
+        "text": "Von Cadence als weiterer Hauptwettbewerber genannt, neben kleineren Anbietern wie Keysight und Zuken."
+      }
+    ],
+    "beleg": [
+      1
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-10-26",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Umsatz 1,63 Mrd. $ nach 1,34 Mrd. $; Auftragsbestand 8,2 Mrd. $.",
+      "beleg": [
+        2
+      ]
+    }
+  ],
+  "belege": [
+    { "titel": "Cadence: Ergebnisse viertes Quartal und Geschäftsjahr 2025 (Pressemitteilung, Umsatzmix)", "url": "https://investor.cadence.com/news/news-details/2026/Cadence-Reports-Fourth-Quarter-and-Fiscal-Year-2025-Financial-Results/default.aspx", "abgerufen": "2026-12-06" },
+    { "titel": "Cadence: Jahresbericht 2025 (Form 10-K, PDF)", "url": "https://s206.q4cdn.com/597110084/files/doc_downloads/2026/Mar/CDNS-FY-2025-Form-10-K.pdf", "abgerufen": "2026-12-06" },
+    { "titel": "Cadence: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.01, 26.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/813672/000081367226000116/cdns10262026ex9901.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Cadence: Quartalsbericht drittes Quartal 2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/813672/000081367226000121/cdns-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Cadence: Abschluss des Kaufs vom Hexagon-Geschäft, Aktien als Teil des Preises (Form 8-K, 23.02.2026)", "url": "https://www.sec.gov/Archives/edgar/data/813672/000081367226000019/cdns-20260223.htm", "abgerufen": "2026-12-09" }
+  ]
+}

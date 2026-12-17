@@ -17,6 +17,9 @@
  *       (Assertion = Daten-/Zugriffs-/Sicherheitsfehler).
  *     Universe-Pfad: universe-browser-qa schreibt bei Browserfehlern einen Bericht mit status FAIL OHNE `error`; das ist hier immer REAL
  *     (nur ein Bericht mit error.name === 'TimeoutError' kann transient sein).
+ *     Zeitbudget (qa-budget.mjs, 14.12.2026): jeder QA-Lauf kennt seine Frist (VU_QA_DEADLINE_AT = Start + Limit - 60 s) und endet vorher
+ *     selbst mit Bericht (error.name QaBudgetExhausted). Transient nur MIT belegtem Hosting-Fehler im selben Lauf (429/5xx/Netzfehler beim
+ *     Lesen, 5xx im Browserfall); ohne Beleg REAL (QA_BUDGET_EXHAUSTED). Ein Abbruch am harten Limit ohne Bericht bleibt REAL wie bisher.
  *  4. REAL -> sofortiges Ende mit Exit 1 (der Workflow rollt zurueck). TRANSIENT -> begrenzte Pause, Beweis MIT Warten (hoechstens
  *     proofWaitMs), dann hoechstens `maxRetries` weitere QA-Laeufe. Obergrenzen sind fest (LIMITS), nicht konfigurierbar, und
  *     gelten zusammen als Gesamtbudget (totalCapMs): vorher wird keine Wiederholung gestartet, die nicht mehr hineinpasst.
@@ -30,16 +33,22 @@ import {spawn as nodeSpawn} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
 import {verifyPropagation,retryDecision,CAUSE} from './propagation-proof.mjs';
 import {classifyReport,CLASSES} from './classify-live-failure.mjs';
+import {QA_DEADLINE_ENV,QA_BUDGET_ERROR,deadlineFor,hostingEvidence,budgetWarning} from './qa-budget.mjs';
 
 export const ORIGIN = 'https://research.visionuniverse.de';
 export const LIMITS = Object.freeze({
- maxRetries: 2,                      // zusaetzlich zum ersten Lauf: hoechstens 3 QA-Laeufe
+ maxRetries: 2,                      // zusaetzlich zum ersten Lauf: hoechstens 3 QA-Laeufe (das Gesamtbudget erlaubt praktisch 2)
  backoffMs: Object.freeze([30000, 60000]), // Pause vor der 1. bzw. 2. Wiederholung
  proofWaitMs: 240000,                // Obergrenze des wartenden Propagationsbeweises je Wiederholung
- qaTimeoutMs: 600000,                // Zeitlimit je QA-Lauf
+ qaTimeoutMs: 690000,                // Zeitlimit je QA-Lauf. 600 -> 690 s (15.12.2026): seit #2924 endet die QA 45 s vor dem Limit selbst
+                                     // (qa-budget.mjs); nutzbar bleiben 645 s, also nie weniger als die frueheren 600 s. Refresh 49427620145
+                                     // (15.12. 01:31) brach einen gesunden Lauf (110/113 Faelle, kein Hosting-Fehler) nach 514 s ab, Rollback.
  minQaMs: 180000,                    // darunter lohnt keine Wiederholung
- totalCapMs: 900000,                 // Gesamtbudget ab Skriptstart (erster Lauf, Beweise, Pausen, Wiederholungen)
- jobTimeoutMs: 7800000,              // timeout-minutes des Jobs refresh (130 min; Begruendung im Workflow und in refresh-dispatch-wait.mjs)
+ totalCapMs: 1500000,                // Gesamtbudget ab Skriptstart (erster Lauf, Beweise, Pausen, Wiederholungen). 15 -> 25 min (14.12.2026):
+                                     // ein QA-Lauf braucht gemessen 6,5-9,3 min, eine Wiederholung nach langsamem Hosting passte in 15 min nie
+                                     // (13.12.2026: Abbruch am Limit, Rollback). 25 min = 10 + 0,5 Pause + Beweis + 10 + Reserve.
+ jobTimeoutMs: 8400000,              // timeout-minutes des Jobs refresh (140 min = bisher 130 + 10 fuer das groessere Live-QA-Budget; Begruendung
+                                     // im Workflow und in refresh-dispatch-wait.mjs; garantiertes Warten auf Pages bleibt 49 min)
  reserveMs: 600000                   // Reserve fuer Rollback, OFF-Dispatch und Upload. Ueberschreitet der Schritt das Job-Timeout, wird er
                                      // `cancelled` statt `failure`: dann liefe der Rollback NICHT (fail-open). Darum harte Frist vom Jobstart.
 });
@@ -56,6 +65,11 @@ export function decide({baseline, reproof, qaReport}) {
     nach drei Leseversuchen je Asset; 16.11.2026 13:57Z: 503, dann ECONNRESET): keine Regression, wiederholen im Rahmen der festen LIMITS.
     Vor der Gegenprobe, weil auch sie am selben Netzfehler scheitern kann; die wartende Gegenprobe vor der Wiederholung bleibt Pflicht. */
  if (qaReport && typeof qaReport === 'object' && qaReport.error?.name === 'TransientNetworkError') return {class: CLASSES.PROPAGATION, reason: 'TRANSIENT_NETWORK_ERROR'};
+ /* Die QA hat ihre Frist erreicht und selbst berichtet (qa-budget.mjs). Wiederholen nur bei belegtem Hosting-Fehler in diesem Lauf (langsames
+    Hosting, 13.12.2026); ein Lauf, der ohne Hosting-Fehler nicht fertig wird, ist REAL (fail-closed, Zeitueberschreitung wird nicht gelockert). */
+ if (qaReport && typeof qaReport === 'object' && qaReport.error?.name === QA_BUDGET_ERROR) {
+  return hostingEvidence(qaReport.hosting) ? {class: CLASSES.PROPAGATION, reason: 'QA_BUDGET_SLOW_HOSTING'} : real('QA_BUDGET_EXHAUSTED');
+ }
  if (!reproof || typeof reproof !== 'object') return real('PROOF_UNAVAILABLE'); // im Zweifel REAL
  /* Mischstand delivery.json <-> refresh.json direkt nach der Auslieferung (CDN-Rand): Ausbreitungsfall, begrenzt wiederholen (LIMITS).
     Bleibt er nach den Wiederholungen bestehen, endet verifyLive mit RETRIES_EXHAUSTED (fail-closed wie bisher). */
@@ -119,13 +133,14 @@ function killGroup(child) {
  * GANZE Gruppe beendet und abgewartet, damit kein Enkelprozess (universe-browser-qa) spaeter die --out-Datei des naechsten Laufs ueberschreibt.
  * command: nur fuer Tests (Standard: node refresh-qa.mjs --live --out <out>).
  */
-export function realQa({out, env = process.env, spawn = nodeSpawn, command = null}) {
+export function realQa({out, env = process.env, spawn = nodeSpawn, command = null, now = () => Date.now()}) {
  return ({timeoutMs}) => new Promise(resolve => {
+  const childEnv = {...env, [QA_DEADLINE_ENV]: String(deadlineFor(now(), timeoutMs))}; // eigene Frist der QA: Bericht vor dem Abbruch
   rmSync(out, {force: true}); // kein Bericht eines frueheren Laufs
   const [cmd, args] = command || ['node', ['scripts/company_intelligence/refresh-qa.mjs', '--live', '--out', out]];
   let settled = false, timer = null, child;
   const finish = ok => { if (settled) return; settled = true; clearTimeout(timer); resolve({ok, report: ok ? null : readJson(out)}); };
-  try { child = spawn(cmd, args, {env, stdio: 'inherit', detached: true}); } catch { return finish(false); }
+  try { child = spawn(cmd, args, {env: childEnv, stdio: 'inherit', detached: true}); } catch { return finish(false); }
   timer = setTimeout(() => { killGroup(child); child.once?.('close', () => finish(false)); setTimeout(() => finish(false), 5000).unref?.(); }, timeoutMs);
   child.on('error', () => finish(false));
   child.on('close', (code, signal) => finish(code === 0 && !signal));
@@ -146,10 +161,14 @@ export async function main(argv = process.argv.slice(2), env = process.env) {
  const jobStartMs = Number.isFinite(started) && started > 0 && started * 1000 <= Date.now() ? started * 1000 : null;
  const deadlineMs = jobStartMs ? jobStartMs + LIMITS.jobTimeoutMs - LIMITS.reserveMs : Date.now() + 300000;
  const outcome = await verifyLive({qa: realQa({out, env}), prove, sleep, deadlineMs});
+ /* Fruehwarnung: bestandener Lauf ueber 85 % seiner nutzbaren Zeit (qa-budget.mjs). Aendert das Ergebnis nicht. */
+ const nearBudget = outcome.result === 'PASS' ? budgetWarning(readJson(out)) : null;
+ if (nearBudget) outcome.budgetWarning = nearBudget;
  try { writeFileSync(out + '.verify.json', JSON.stringify(outcome, null, 2) + '\n'); } catch { /* Beleg optional */ }
  const line = `Refresh-Live-Verifikation: ${outcome.result} (${safe(outcome.reason)}), Laeufe: ${outcome.attempts.filter(a => !a.phase).length}`;
  console.log(line);
  if (env.GITHUB_STEP_SUMMARY) { try { appendFileSync(env.GITHUB_STEP_SUMMARY, line + '\n'); } catch { /* optional */ } }
+ if (nearBudget) { console.log('::warning title=Live-QA nahe an der Frist::' + safe(nearBudget)); if (env.GITHUB_STEP_SUMMARY) { try { appendFileSync(env.GITHUB_STEP_SUMMARY, nearBudget + '\n'); } catch { /* optional */ } } }
  if (outcome.result === 'PASS' && outcome.reason !== 'PASSED') console.log('::warning title=Refresh-Live-QA erst bei Wiederholung bestanden::' + safe(line) + ' - transiente Auslieferung, kein Rollback.');
  return outcome;
 }

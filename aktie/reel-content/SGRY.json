@@ -1,0 +1,95 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "SGRY",
+  "stand": "2026-12-13",
+  "datenstand": "2026-09-30",
+  "hook": "Ein Klinik-Netz, das Ärzte zu *Mitbesitzern* seiner OP-Zentren macht.",
+  "satz": "Betreibt in den USA ambulante Operationszentren und kleine Fachkliniken, meist gemeinsam mit den Ärzten, die dort operieren.",
+  "karte": "Ambulante OP-Zentren",
+  "bausteine": [
+    { "icon": "health", "name": "OP-Zentren" },
+    { "icon": "building", "name": "Fachkliniken" },
+    { "icon": "users", "name": "Ärzte-Partner" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Private Versicherungen", "icon": "shield", "anteil": 51, "text": "Private Krankenversicherer zahlen 52,3 % der Patientenerlöse." },
+      { "name": "Staat", "icon": "bank", "anteil": 42, "text": "Medicare, Medicaid und andere staatliche Kassen zahlen 42,8 % der Patientenerlöse." },
+      { "name": "Selbstzahler", "icon": "wallet", "anteil": 3, "text": "Patienten, die ihre Behandlung selbst bezahlen: 2,7 % der Patientenerlöse." },
+      { "name": "Sonstige Zahler", "icon": "dots", "anteil": 2, "text": "Weitere Kostenträger: 2,2 % der Patientenerlöse." },
+      { "name": "Management-Gebühren", "icon": "gear", "anteil": 2, "text": "82,4 Mio. $ für die Führung von Zentren, an denen die Firma nicht mehrheitlich beteiligt ist." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Patientenerlöse zahlen staatliche Kassen wie Medicare?",
+    "antwort": 43,
+    "einheit": "%",
+    "text": "2025 kamen 42,8 % der Patientenerlöse von staatlichen Kostenträgern, 52,3 % von privaten Versicherern."
+  },
+  "staerken": [
+    { "icon": "pin", "titel": "Großes Netz", "kurz": "Über 200 Standorte in 30 Staaten.", "text": "Ende September 2026 betrieb Surgery Partners 173 OP-Einrichtungen. Im September 2026 verkaufte die Firma zwei Kliniken in Idaho für rund 796,6 Mio. $ an Intermountain Health." },
+    { "icon": "users", "titel": "Ärzte als Partner", "kurz": "Mitbesitz für Chirurgen.", "text": "Die Zentren gehören meist Gemeinschaftsfirmen mit Ärzten, Ärztegruppen und Kliniksystemen, die so am Ergebnis der Einrichtung beteiligt sind." },
+    { "icon": "up", "titel": "Mehr Umsatz je Standort", "kurz": "Plus 6,0 % im dritten Quartal 2026.", "text": "In bestehenden Einrichtungen stieg der Umsatz im dritten Quartal 2026 um 6,0 %. Der Gesamtumsatz lag wegen Verkäufen mit 815,3 Mio. $ leicht unter dem Vorjahr." }
+  ],
+  "risiken": [
+    { "icon": "bank", "titel": "Hohe Schulden", "kurz": "Rund 3,1 Mrd. $ Schulden.", "text": "Ende September 2026 hatte die Firma rund 3,06 Mrd. $ Schulden. In den ersten neun Monaten 2026 stand ein Verlust von 72,0 Mio. $ für die Aktionäre." },
+    { "icon": "scale", "titel": "Staatliche Erstattung", "kurz": "Fast 43 % vom Staat.", "text": "Ändern Medicare oder Medicaid ihre Sätze oder Regeln, können die Einnahmen je Eingriff sinken. Darauf hat die Firma keinen Einfluss." },
+    { "icon": "key", "titel": "Offene Übernahme", "kurz": "25 $ je Aktie in bar vereinbart.", "text": "Im Oktober 2026 vereinbarte Surgery Partners eine Übernahme mit HealthSpan Partners und Bon Secours Mercy Health, im November auf 25 $ je Aktie erhöht. Abschluss offen." }
+  ],
+  "quiz": {
+    "frage": "Wie viele OP-Einrichtungen betrieb Surgery Partners Ende 2025?",
+    "optionen": ["17 Einrichtungen", "176 Einrichtungen", "1.760 Einrichtungen"],
+    "richtig": 1,
+    "text": "Ende 2025 waren es 176 Einrichtungen: 157 ambulante OP-Zentren und 19 als Krankenhaus zugelassene Fachkliniken."
+  },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "shield", "titel": "Wer zahlt", "text": "Private Versicherer (52,3 %), der Staat (42,8 %); Selbstzahler nur 2,7 % der Patientenerlöse 2025." },
+      { "icon": "health", "titel": "Wofür", "text": "Eine Gebühr für OP-Raum, Aufwachraum, Geräte und Pflege; Ärzte rechnen ihr Honorar getrennt ab." },
+      { "icon": "cal", "titel": "Wie das Geld fließt", "text": "Je Eingriff über Verträge mit Versicherern; 176 Einrichtungen, meist mit Ärzten als Mitbesitzern." }
+    ],
+    "beleg": [0]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Ärzte sind Mitbesitzer, müssen die Zentren laut Bericht aber nicht nutzen; die operative Marge lag 2019 bis 2025 bei 9,8 bis 13,6 %.",
+    "begruendung": "Der Bericht nennt keinen Schutz, aber große Wettbewerber: HCA, AMSURG, Tenet und Optum. Die meisten Ärzte sind nicht verpflichtet, die Zentren zu nutzen. Eine dauerhaft hohe Marge belegt das nicht.",
+    "worauf": [
+      { "icon": "users", "titel": "Ärzte entscheiden", "text": "Die meisten Ärzte sind keine Angestellten und müssen die Zentren nicht nutzen; Ort, Qualität und Termine zählen." },
+      { "icon": "scale", "titel": "Zahler setzen Preise", "text": "2025 kamen 52,3 % der Patientenerlöse von privaten Versicherern, 42,8 % vom Staat." },
+      { "icon": "store", "titel": "Große Wettbewerber", "text": "HCA, AMSURG, Tenet und Optum sowie Krankenhäuser vor Ort; Ende 2025 hatte die Firma 176 Einrichtungen." }
+    ],
+    "beleg": [0]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-11-09",
+      "art": "uebernahme",
+      "text": "Übernahme durch Bon Secours Mercy Health und HealthSpan Partners: Der Preis steigt auf 25 $ je Aktie in bar. Abschluss offen.",
+      "beleg": [5]
+    },
+    {
+      "datum": "2026-11-09",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Umsatz 815,3 Mio. $ nach 821,5 Mio. $, Verlust für die Aktionäre 21,1 Mio. $ nach 22,7 Mio. $.",
+      "beleg": [3]
+    },
+    {
+      "datum": "2026-09-14",
+      "art": "verkauf",
+      "text": "Verkauf der Kliniken Mountain View und Idaho Falls an Intermountain Health abgeschlossen: rund 796,6 Mio. $.",
+      "beleg": [6]
+    }
+  ],
+  "belege": [
+    { "titel": "Surgery Partners: Jahresbericht 2025 (Form 10-K, Erlöse nach Zahlern, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1638833/000163883326000008/sgry-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "SEC EDGAR: Surgery Partners, Jahresberichte (Form 10-K)", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001638833&type=10-K", "abgerufen": "2026-12-06" },
+    { "titel": "Surgery Partners: Quartalsbericht drittes Quartal 2026 (Form 10-Q, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1638833/000163883326000090/sgry-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Surgery Partners: Ergebnisse drittes Quartal 2026 (Pressemitteilung, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1638833/000163883326000089/exhibit991q32026earningsre.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Surgery Partners: Fusionsvertrag (Form 8-K, 26.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1638833/000110465926118643/tm2628254d1_8k.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Surgery Partners: Änderung des Fusionsvertrags, 25 $ je Aktie (Form 8-K, 09.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1638833/000110465926124236/tm2629312d1_8k.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Surgery Partners: Verkauf zweier Kliniken an Intermountain Health (Form 8-K, 17.09.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1638833/000163883326000085/sgry-20260914.htm", "abgerufen": "2026-12-09" }
+  ]
+}

@@ -237,6 +237,8 @@ body.dv2 .dv2-stock .dx-chart-hero--c04 .dx-chart-hero-preis>b{font-size:clamp(4
 body.dv2 .dv2-stock .dx-chart-hero--c04 .dx-chart-hero-preis>span.num{white-space:nowrap;height:34px;display:inline-flex;align-items:center;margin-bottom:5px;padding:0 13px;font-size:16px}
 body.dv2 .dv2-stock .dx-chart-hero--c04 .dx-chart-hero-meta{display:flex;flex-direction:row;font-weight:700;color:var(--vu-mute);flex-wrap:wrap;align-items:baseline;column-gap:6px;margin:0;text-align:left;font-size:11.5px;line-height:1.3}
 body.dv2 .dv2-stock .dx-chart-hero--c04 .dx-chart-hero-vt::before{content:"· "}
+/* Variante G (Owner-Foto 13.12.2026): im Chart-Kopf C04 ist „Schluss … · 1 Woche · seit …“ EINE kleine graue Zeile, nicht zwei Schriften. */
+body.dv2 .dv2-stock .dx-chart-hero--c04 .dx-chart-hero-meta .dx-chart-hero-zr{display:inline;margin:0;font:inherit;color:inherit}
 .dx-chart-hero-zr{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0;font-size:14px;font-weight:800;line-height:1.2}
 .dx-chart-hero-zr>span{color:var(--vu-mute)}
 :root[data-theme=dark] .dx-chart-hero-zr.up>b{color:var(--vu-lime)}

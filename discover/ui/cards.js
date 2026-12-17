@@ -392,8 +392,22 @@
   }
 
   /** "Heute · Stand 15:42" - die Beschriftung des Tagesverlaufs. */
+  /* Owner 10.12.2026: Uhrzeiten der Anzeige in deutscher Zeit. Die Etiketten der Quelle ("Heute · Stand 13:20") rechnen
+     in New York (quant/engines/realtime, unverändert); hier wird jede HH:MM des Etiketts für die Sitzung des Snapshots
+     nach Berlin umgerechnet (VUCore.ChartStandard.berlinFromNy, je Datum). Ohne Chartstandard bleibt New York. */
+  function etikettZeit(text, snap) {
+    var CS = global.VUCore && global.VUCore.ChartStandard, day = snap && snap.sessionDate ? String(snap.sessionDate).slice(0, 10) : null;
+    if (!CS || !CS.berlinFromNy || !day || !text) return { text: text, zone: null };
+    var zone = null;
+    var neu = String(text).replace(/\b([01]\d|2[0-3]):([0-5]\d)\b/g, function (m) { var b = CS.berlinFromNy(day, m); if (!b) return m; zone = b.zone; return b.time; });
+    if (!zone) { var p = CS.berlinFromNy(day, "16:00"); zone = p && p.zone; }
+    return { text: neu, zone: zone };
+  }
+
   function liveLabel(label, snap) {
-    var text = (label && label.label) || "";
+    var umg = etikettZeit((label && label.label) || "", snap);
+    var text = umg.text;
+    if (umg.zone && label && label.timezoneNote && /New York/.test(label.timezoneNote)) label = Object.assign({}, label, { timezoneNote: "Uhrzeiten in deutscher Zeit (" + umg.zone + ")" });
     var tone = (label && label.tone) || (snap && snap.regularComplete ? "complete" : "live");
     return el("span", { class: "dx-live-label dx-live-label--" + tone, "data-freshness": (label && label.state) || "",
                         title: (label && label.timezoneNote ? label.timezoneNote + " · " : "") +

@@ -1,0 +1,129 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "ECHO",
+  "stand": "2026-12-13",
+  "datenstand": "2026-09-30",
+  "hook": "Der Traum vom vierten US-Mobilfunknetz endete mit dem Verkauf der *Funkfrequenzen*.",
+  "satz": "Ein US-Konzern für Satellitenfernsehen (DISH, Sling), Mobilfunk (Boost Mobile) und Internet per Satellit (Hughes).",
+  "karte": "Satelliten-TV, Mobilfunk, Internet",
+  "bausteine": [
+    { "icon": "antenna", "name": "Bezahl-TV" },
+    { "icon": "phone", "name": "Mobilfunk" },
+    { "icon": "globe", "name": "Sat-Internet" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mrd. $",
+    "items": [
+      { "name": "Bezahlfernsehen", "icon": "antenna", "umsatz": 9.7, "gewinn": 2.69, "text": "DISH per Satellit und Sling per Internet, zusammen 7,0 Mio. Kunden. 9,70 Mrd. $ Umsatz, 2,69 Mrd. $ OIBDA." },
+      { "name": "Mobilfunk", "icon": "phone", "umsatz": 3.8, "gewinn": -0.38, "text": "Boost Mobile mit 7,51 Mio. Kunden. 3,80 Mrd. $ Umsatz, OIBDA minus 0,38 Mrd. $." },
+      { "name": "Breitband & Satellit", "icon": "globe", "umsatz": 1.46, "gewinn": -1.2, "text": "Hughes-Internet per Satellit. 1,46 Mrd. $ Umsatz, OIBDA minus 1,20 Mrd. $ nach 1,53 Mrd. $ Abschreibungen." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz kamen 2025 aus dem Bezahlfernsehen?",
+    "antwort": 65,
+    "einheit": "%",
+    "text": "9,70 von 15,00 Mrd. $ Umsatz kamen 2025 aus DISH und Sling, also rund 65 %."
+  },
+  "staerken": [
+    { "icon": "dollar", "titel": "Bezahl-TV verdient Geld", "kurz": "Die alte Sparte trägt den Konzern.", "text": "Das Bezahlfernsehen kam 2025 auf 2,69 Mrd. $ OIBDA (Betriebsergebnis vor Abschreibungen). Es ist die einzige der drei Sparten mit klar positivem Ergebnis." },
+    { "icon": "coin", "titel": "Milliarden aus Frequenzen", "kurz": "Verkauf an AT&T abgeschlossen.", "text": "Am 28.07.2026 ging der Frequenzverkauf an AT&T durch: 20,25 Mrd. $ an EchoStar, dazu 2,4 Mrd. $ in eine Treuhand. Der 2025 vereinbarte Verkauf an SpaceX stand Ende September noch aus." },
+    { "icon": "phone", "titel": "Mobilfunk ohne eigenes Funknetz", "kurz": "Boost nutzt Masten von AT&T.", "text": "Boost Mobile behält das eigene Kernnetz, funkt aber künftig über die Masten von AT&T. Der teure Ausbau eigener Funkmasten entfällt." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Schrumpfendes Kerngeschäft", "kurz": "Immer weniger TV-Kunden.", "text": "Der Umsatz im Bezahlfernsehen sank 2025 von 10,69 auf 9,70 Mrd. $. Haushalte wechseln vom Satellitenpaket zu Streamingdiensten." },
+    { "icon": "scale", "titel": "Töchter im Gläubigerschutz", "kurz": "DISH DBS und Hughes in Chapter 11.", "text": "DISH DBS ging Ende Juni 2026 in ein Chapter-11-Verfahren und verließ es am 01.10.2026. Die Satellitentochter Hughes beantragte am 02.08.2026 Gläubigerschutz nach Chapter 11." },
+    { "icon": "users", "titel": "Starke Wettbewerber", "kurz": "Kleiner Anbieter neben drei Riesen.", "text": "Im Mobilfunk steht Boost gegen AT&T, Verizon und T-Mobile, beim Satelliten-Internet gegen Starlink. Das Mobilfunkgeschäft schrieb 2025 ein negatives OIBDA." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte von EchoStar schrieb 2025 ein positives Ergebnis?",
+    "optionen": ["Mobilfunk", "Bezahlfernsehen", "Breitband & Satellit"],
+    "richtig": 1,
+    "text": "Nur das Bezahlfernsehen (DISH, Sling) kam mit 2,69 Mrd. $ auf ein positives OIBDA."
+  },
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "users",
+        "titel": "Wer zahlt",
+        "text": "Haushalte für TV, Mobilfunk und Satelliten-Internet; Firmen mit langen Verträgen bei Hughes."
+      },
+      {
+        "icon": "antenna",
+        "titel": "Wofür",
+        "text": "TV über Satellit (DISH) und Internet (Sling), Mobilfunk (Boost), Satelliten-Internet (Hughes)."
+      },
+      {
+        "icon": "loop",
+        "titel": "Wie das Geld fließt",
+        "text": "Monatliche Gebühren; Mobilfunk ohne Jahresvertrag, TV-Geräte meist geleast."
+      }
+    ],
+    "beleg": [
+      0,
+      5
+    ]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Boost steht gegen Verizon, AT&T und T-Mobile, das Fernsehen gegen Streamingdienste; 2025 schrieb EchoStar bei 15,0 Mrd. $ Umsatz einen Nettoverlust.",
+    "worauf": [
+      {
+        "icon": "users",
+        "titel": "Kundenzahl",
+        "text": "Ende 2025: 7,0 Mio. TV-Kunden, 7,51 Mio. im Mobilfunk, 739.000 im Breitband."
+      },
+      {
+        "icon": "antenna",
+        "titel": "Funknetz von AT&T",
+        "text": "AT&T liefert das Netz bis 31.12.2031; die Frequenzen gingen im Juli 2026 für 20,25 Mrd. $ an AT&T."
+      },
+      {
+        "icon": "scale",
+        "titel": "Schulden",
+        "text": "DISH DBS verließ Chapter 11 am 01.10.2026 und senkte Schulden um rund 4,35 Mrd. $; Hughes ist im Verfahren."
+      }
+    ],
+    "beleg": [
+      0,
+      2,
+      4
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-07-28",
+      "art": "verkauf",
+      "text": "Frequenzverkauf an AT&T abgeschlossen: 20,25 Mrd. $ an EchoStar, 2,4 Mrd. $ in eine Treuhand.",
+      "beleg": [
+        2
+      ]
+    },
+    {
+      "datum": "2026-08-02",
+      "art": "sonstiges",
+      "text": "Die Satellitentochter Hughes beantragt Gläubigerschutz nach Chapter 11.",
+      "beleg": [
+        3
+      ]
+    },
+    {
+      "datum": "2026-10-01",
+      "art": "sonstiges",
+      "text": "DISH DBS verlässt Chapter 11; die Schulden sinken um rund 4,35 Mrd. $.",
+      "beleg": [
+        4
+      ]
+    }
+  ],
+  "belege": [
+    { "titel": "EchoStar: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1415404/000110465926021817/tmb-20251231x10k.htm", "abgerufen": "2026-12-09" },
+    { "titel": "EchoStar: Ergebnisse für das vierte Quartal und das Jahr 2025 (Pressemitteilung, Sparten)", "url": "https://finviz.com/news/326589/echostar-announces-financial-results-for-the-three-and-twelve-months-ended-december-31-2025", "abgerufen": "2026-12-09" },
+    { "titel": "EchoStar: Abschluss des Frequenzverkaufs an AT&T (SEC 8-K, 28.07.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1415404/000141540426000035/sats-20260728x8k.htm", "abgerufen": "2026-12-09" },
+    { "titel": "EchoStar: Chapter-11-Antrag von Hughes Satellite Systems (SEC 8-K, 03.08.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1415404/000141540426000038/sats-20260728x8k.htm", "abgerufen": "2026-12-09" },
+    { "titel": "EchoStar: DISH DBS verlässt Chapter 11 (SEC 8-K, 01.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1415404/000141540426000048/sats-20261001x8k.htm", "abgerufen": "2026-12-09" },
+    { "titel": "EchoStar: Quartalsbericht bis 30.09.2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/1415404/000110465926121675/sats-20260930x10q.htm", "abgerufen": "2026-12-09" }
+  ]
+}

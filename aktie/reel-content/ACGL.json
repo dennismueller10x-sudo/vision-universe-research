@@ -1,0 +1,105 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "ACGL",
+  "stand": "2026-12-13",
+  "datenstand": "2026-09-30",
+  "hook": "Der Versicherer, der andere *Versicherer* versichert.",
+  "satz": "Ein Spezialversicherer mit Sitz auf Bermuda, der Firmen, andere Versicherer und Hypothekenbanken gegen Schäden absichert.",
+  "karte": "Spezial- und Rückversicherer",
+  "bausteine": [
+    { "icon": "shield", "name": "Versicherung" },
+    { "icon": "loop", "name": "Rückversich." },
+    { "icon": "home", "name": "Hypotheken" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Rückversicherung", "icon": "loop", "anteil": 41, "text": "Übernimmt Risiken anderer Versicherer. 8,1 Mrd. $ verdiente Prämien, 1,56 Mrd. $ Versicherungsergebnis." },
+      { "name": "Versicherung", "icon": "shield", "anteil": 39, "text": "Spezialpolicen für Unternehmen. 7,8 Mrd. $ verdiente Prämien, 0,38 Mrd. $ Versicherungsergebnis." },
+      { "name": "Kapitalerträge", "icon": "bank", "anteil": 8, "text": "Zinsen und Dividenden auf die angelegten Prämiengelder, 1,6 Mrd. $." },
+      { "name": "Hypothekenversicherung", "icon": "home", "anteil": 6, "text": "Schützt Kreditgeber, wenn Hauskäufer ausfallen. 1,2 Mrd. $ Prämien, 1,0 Mrd. $ Versicherungsergebnis." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 6, "text": "Realisierte Anlagegewinne, Ergebnis aus Beteiligungen und übrige Erträge." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Hypothekensparte: Wie viel von 100 $ Prämie gingen für Schäden und Kosten hinaus?",
+    "antwort": 15,
+    "einheit": "$",
+    "text": "Die Schaden-Kosten-Quote der Hypothekensparte lag 2025 bei 14,6 %. Der Rest blieb als Versicherungsergebnis."
+  },
+  "staerken": [
+    { "icon": "scale", "titel": "Drei Standbeine", "kurz": "Seit Juni 2026 unter einem Präsidenten.", "text": "Versicherung, Rückversicherung und Hypotheken folgen verschiedenen Zyklen. Seit Juni 2026 führt ein Präsident alle drei Sparten; Arch kann Kapital dorthin lenken, wo die Preise gut sind." },
+    { "icon": "home", "titel": "Ertragreiche Hypothekensparte", "kurz": "Kleine Sparte, großes Ergebnis.", "text": "Aus 1,2 Mrd. $ Prämien wurden 2025 rund 1,0 Mrd. $ Versicherungsergebnis, bei einer Schaden-Kosten-Quote von nur 14,6 %. Im dritten Quartal 2026 lag die Quote bei 25,5 %." },
+    { "icon": "pct", "titel": "Rückversicherung mit Gewinn", "kurz": "Schaden-Kosten-Quote 80,8 %.", "text": "In der Rückversicherung gingen 2025 nur 80,8 % der Prämien für Schäden und Kosten hinaus. Das ergab 1,56 Mrd. $ Versicherungsergebnis." }
+  ],
+  "risiken": [
+    { "icon": "bolt", "titel": "Naturkatastrophen", "kurz": "Ein Hurrikan kann Milliarden kosten.", "text": "Als Rückversicherer trägt Arch große Schäden anderer Versicherer mit. Ein schweres Sturm- oder Erdbebenjahr kann das Ergebnis stark drücken." },
+    { "icon": "home", "titel": "Häusermarkt und Arbeitslosigkeit", "kurz": "Mehr Ausfälle in einer Krise.", "text": "Steigt die Arbeitslosigkeit oder fallen die Hauspreise deutlich, können mehr Kreditnehmer ausfallen. Dann schrumpft das Ergebnis der Hypothekensparte." },
+    { "icon": "down", "titel": "Preiszyklus", "kurz": "Rückversicherung schrumpft 2026.", "text": "Nach guten Jahren drängt mehr Kapital in den Markt und die Preise sinken. Im dritten Quartal 2026 fielen die Netto-Prämien der Rückversicherung auf 1,58 Mrd. $ nach 1,74 Mrd. $." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte hatte 2025 das größte Versicherungsergebnis?",
+    "optionen": ["Versicherung", "Hypotheken", "Rückversicherung"],
+    "richtig": 2,
+    "text": "Die Rückversicherung kam auf 1,56 Mrd. $, die Hypothekensparte auf 1,0 Mrd. $, die Versicherung auf 0,38 Mrd. $."
+  },
+  "belege": [
+    { "titel": "Arch Capital Group: Jahresbericht 2025 (Form 10-K, Sparten und Erlöse)", "url": "https://www.sec.gov/Archives/edgar/data/947484/000094748426000017/acgl-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Arch Capital Group: Ergebnisse viertes Quartal 2025 (Mitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/947484/000094748426000010/ex-991release123125.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Arch Capital Group: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/947484/000094748426000152/acgl-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Arch Capital Group: Ein Präsident für alle Sparten, Abgang David Gansberg (Form 8-K, 03.06.2026)", "url": "https://www.sec.gov/Archives/edgar/data/947484/000094748426000094/acgl-20260603.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Arch Capital Group: Neue Anleihen über 2,0 Mrd. $ fällig 2036 und 2056 (Form 8-K, 09.06.2026)", "url": "https://www.sec.gov/Archives/edgar/data/947484/000094748426000111/acgl-20260609.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Arch Capital Group: Aktienrückkauf um 3,0 Mrd. $ erweitert (Form 8-K, 05.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/947484/000094748426000159/acgl-20261105.htm", "abgerufen": "2026-12-09" },
+    {"titel":"Arch Capital: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1, 27.10.2026)","url":"https://www.sec.gov/Archives/edgar/data/947484/000094748426000128/ex-991release93026.htm","abgerufen":"2026-12-13"}
+  ],
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "users",
+        "titel": "Wer zahlt",
+        "text": "Firmen, andere Versicherer und Kreditgeber, meist über unabhängige Makler."
+      },
+      {
+        "icon": "shield",
+        "titel": "Wofür",
+        "text": "Schutz gegen Schäden, Rückversicherung und Absicherung von Hypothekenkrediten."
+      },
+      {
+        "icon": "cal",
+        "titel": "Wie das Geld fließt",
+        "text": "Prämien kommen im Voraus, Schäden werden später gezahlt; die Differenz ist das Ergebnis."
+      }
+    ],
+    "beleg": [
+      0,
+      1
+    ]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Wer sich absichert, achtet auf Zahlungsfähigkeit: Arch nennt Finanzstärke als Hauptgrund, warum Kunden sie wählen. Reingewinn 2021–2025 stets 15 bis 33 % der Erträge.",
+    "beleg": [
+      0,
+      1
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-10-27",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: 1.025 Mio. $ Gewinn für Stammaktionäre nach 1.340 Mio. $ im Vorjahresquartal.",
+      "beleg": [
+        6
+      ]
+    },
+    {
+      "datum": "2026-06-09",
+      "art": "sonstiges",
+      "text": "Arch gab Anleihen über 2 Mrd. $ aus: 600 Mio. $ bis 2036 und 1,4 Mrd. $ bis 2056.",
+      "beleg": [
+        4
+      ]
+    }
+  ]
+}

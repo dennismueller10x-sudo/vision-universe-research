@@ -408,6 +408,18 @@
     });
     return { label: c.label || null, unit: c.rebase ? "" : (c.unit || ""), rebase: !!c.rebase, digits: c.digits == null ? 1 : c.digits, series: series };
   }
+  /* Wortwahl (docs/legal/WORTWAHL.md): sichtbare Texte einer Karte Dritter tragen dieselben Wörter nicht, die die
+     Startseite prüft (landing/tests/module-preview.test.mjs); auch nicht im Zitat. Titel und Zitat werden zum Bild-Alt
+     des Startseiten-Teasers (www.js#teaser). Übersetzte Zitate wählen ein beschreibendes Wort (10.12.2026). */
+  var WORTWAHL = /Empfehlung|Kaufsignal|Kursziel|\bSignal/;
+  function wortwahl(it) {
+    var hit = null;
+    ["kicker", "title", "sub", "quote", "speaker"].forEach(function (k) {
+      var m = !hit && typeof it[k] === "string" && it[k].replace(/keine (?:Anlage)?[Ee]mpfehlung/g, "").match(WORTWAHL);
+      if (m) hit = k + ": " + m[0];
+    });
+    return hit;
+  }
   function thirdCards(radar, session, now) {
     // Bei X zählt das Konto (source), nicht die Plattform: zwei Karten je Konto.
     var kept = [], dropped = [], per = {}, key = function (it) { return it.publisher === "X" ? it.source : it.publisher; };
@@ -418,6 +430,7 @@
       else if (it.published !== session && !(daysBetween(session, it.published) === 1 && now && now.slice(0, 10) === it.published)) why = "nicht vom Handelstag (" + it.published + ")";
       else if ((per[key(it)] || 0) >= MAX_PER_SOURCE) why = "mehr als " + MAX_PER_SOURCE + " Karten von " + key(it);
       else if (!it.url || !/^https:\/\//.test(it.url)) why = "keine Quell-URL";
+      else if (wortwahl(it)) why = "Wortwahl (docs/legal/WORTWAHL.md), " + wortwahl(it);
       if (why) { dropped.push({ index: i, title: it && it.title, reason: why }); return; }
       per[key(it)] = (per[key(it)] || 0) + 1;
       kept.push({ id: "third-" + (kept.length + 1), type: "THIRD", kicker: it.kicker || "Thema des Tages", title: it.title, sub: it.sub || null,
@@ -458,7 +471,8 @@
   function thousands(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
   function fmtPct(x, d) {
     var v = Math.abs(x).toFixed(d == null ? 1 : d).replace(".", ",");
-    return (x > 0 ? "+" : x < 0 ? "−" : "") + v + " %";
+    /* Vorzeichen nach dem gerundeten Wert: −0,04 % ist „0,0 %“, nicht „−0,0 %“. */
+    return (/[1-9]/.test(v) ? (x > 0 ? "+" : x < 0 ? "−" : "") : "") + v + " %";
   }
 
   /* buildBriefing(inputs) -> Briefing
@@ -496,6 +510,14 @@
       third.kept[3] || null,
       cardPicture(inp)
     ].filter(Boolean);
+    /* Redaktion statt fester Regel (Owner 17.12.2026: jeden Tag neu denken): radar.karten.aus nennt die
+       eigenen Karten, die an diesem Tag nichts Neues sagen (z. B. "valuation"). Der Überblick bleibt immer. */
+    var aus = (inp.radar && inp.radar.karten && Array.isArray(inp.radar.karten.aus)) ? inp.radar.karten.aus : [];
+    var redaktion = [];
+    if (aus.length) cards = cards.filter(function (c) {
+      if (c.id === "overview" || aus.indexOf(c.id) < 0) return true;
+      redaktion.push({ id: c.id, title: c.title, reason: "Redaktion: heute nicht im Heft" }); return false;
+    });
     third.kept.slice(4).forEach(function (c) { cards.splice(cards.length - 1, 0, c); });
     // Aufbau je Tag: Karten mit lead stehen direkt hinter dem Überblick (Makro-Tag, Bank-Tag ...).
     var leads = cards.filter(function (c) { return c.lead; });
@@ -503,7 +525,7 @@
     var agenda = cardAgenda(inp.radar, session);
     if (agenda.card) cards.push(agenda.card);
     out.cards = cards;
-    out.dropped = third.dropped.concat(agenda.dropped);
+    out.dropped = third.dropped.concat(agenda.dropped, redaktion);
     out.topics = { shown: topics.cards.map(function (c) { return c.topic; }), considered: topics.considered };
     out.counts = { MARKET: 0, OWN: 0, THIRD: 0, AGENDA: 0 };
     cards.forEach(function (c) { out.counts[c.type]++; });

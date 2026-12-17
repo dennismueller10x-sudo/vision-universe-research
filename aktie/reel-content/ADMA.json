@@ -1,0 +1,82 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "ADMA",
+  "stand": "2026-12-13",
+  "datenstand": "2026-09-30",
+  "hook": "Aus gespendetem *Blutplasma* werden hier Medikamente gegen Infektionen.",
+  "satz": "ADMA Biologics sammelt Blutplasma und stellt daraus in Florida Antikörper-Präparate für Menschen mit geschwächtem Immunsystem her.",
+  "karte": "Hersteller von Plasma-Arzneien",
+  "bausteine": [
+    { "icon": "drop", "name": "Plasma" },
+    { "icon": "factory", "name": "Herstellung" },
+    { "icon": "health", "name": "Arzneien" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "BioManufacturing", "icon": "factory", "umsatz": 493.0, "gewinn": 230.6, "text": "Herstellung und Verkauf der Präparate. 493,0 Mio. $ Umsatz, 230,6 Mio. $ Ergebnis vor Steuern." },
+      { "name": "Plasma-Sammelstellen", "icon": "drop", "umsatz": 17.0, "gewinn": -5.4, "text": "Eigene Zentren, in denen Spender Plasma abgeben. 17,0 Mio. $ Umsatz, 5,4 Mio. $ Verlust vor Steuern." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "ASCENIV", "icon": "heart", "anteil": 71, "text": "Antikörper-Infusion für Menschen mit angeborener Immunschwäche. 362,5 Mio. $." },
+      { "name": "BIVIGAM", "icon": "health", "anteil": 24, "text": "Zweites Immunglobulin-Präparat gegen Immunschwäche. 122,0 Mio. $." },
+      { "name": "Plasmaverkauf", "icon": "drop", "anteil": 3, "text": "Verkauf von gesammeltem Plasma an andere Firmen. 17,0 Mio. $." },
+      { "name": "Zwischenprodukte u. a.", "icon": "dots", "anteil": 2, "text": "Nebenprodukte der Herstellung und das Präparat Nabi-HB. 8,6 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Umsatzes kamen 2025 von nur zwei Kunden?",
+    "antwort": 73,
+    "einheit": "%",
+    "text": "Nur zwei Kunden brachten 2025 rund 73 % des Konzernumsatzes."
+  },
+  "staerken": [
+    { "icon": "up", "titel": "ASCENIV wächst stark", "kurz": "2025: von 239,6 auf 362,5 Mio. $.", "text": "Der Umsatz mit dem wichtigsten Präparat stieg 2025 um rund die Hälfte. In den ersten neun Monaten 2026 wuchs er weiter, von 255,1 auf 325,1 Mio. $." },
+    { "icon": "flask", "titel": "Mehr Ausbeute je Liter", "kurz": "FDA genehmigte neues Verfahren.", "text": "Seit April 2025 darf ADMA ein Verfahren nutzen, das aus derselben Plasmamenge mehr Immunglobulin für ASCENIV und BIVIGAM gewinnt." },
+    { "icon": "factory", "titel": "Eigenes Werk", "kurz": "Bis zu 600.000 Liter im Jahr.", "text": "Die Fraktionierungsanlage in Boca Raton ist von der FDA zugelassen. Herstellung und Prüfung liegen in eigener Hand." }
+  ],
+  "risiken": [
+    { "icon": "users", "titel": "Wenige Großkunden", "kurz": "Zwei Kunden, 73 % des Umsatzes 2025.", "text": "In den ersten neun Monaten 2026 brachten drei Kunden rund 81 % des Umsatzes. Ändert einer seine Bestellungen, schlägt das direkt auf den Umsatz durch." },
+    { "icon": "drop", "titel": "Abhängig von Plasma", "kurz": "Rohstoff kann knapp werden.", "text": "Plasma ist empfindlich und muss von FDA-zugelassenen Zentren stammen. Fehlt Plasma oder wird es verunreinigt, stockt die Herstellung." },
+    { "icon": "scale", "titel": "Klagen von Aktionären", "kurz": "Sammelklage seit Juli 2026.", "text": "Seit Juli 2026 läuft in New Jersey eine Sammelklage von Aktionären nach Wertpapierrecht, dazu Klagen gegen Führungskräfte. ADMA hält die Vorwürfe für unbegründet." }
+  ],
+  "quiz": {
+    "frage": "Welches Präparat brachte 2025 den größten Teil des Umsatzes?",
+    "optionen": ["BIVIGAM", "Nabi-HB", "ASCENIV"],
+    "richtig": 2,
+    "text": "ASCENIV brachte 362,5 von 510,2 Mio. $, also rund 71 %."
+  },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "store", "titel": "Wer zahlt", "text": "Zwei Vertriebsfirmen (BioCare, CuraScript) brachten 2025 rund 73 % des Umsatzes." },
+      { "icon": "drop", "titel": "Wofür", "text": "Aus Plasma gewonnene Antikörper-Präparate gegen Immunschwäche, hergestellt in Florida." },
+      { "icon": "dollar", "titel": "Wie das Geld fließt", "text": "Verkauf je Präparat: 2025 ASCENIV 362,5 und BIVIGAM 122,0 von 510,2 Mio. $ Umsatz." }
+    ],
+    "beleg": [0, 1]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["lizenz"],
+    "satz": "Nur vier Firmen stellen in den USA Präparate aus Plasma her, ADMA ist eine davon; die Bruttomarge stieg von 34 % (2023) auf 57 % (2025).",
+    "vergleich": [
+      { "name": "CSL Behring", "text": "Nennt der Bericht als Wettbewerber; ebenfalls einer der vier US-Hersteller von Plasma-Präparaten." },
+      { "name": "Grifols", "text": "Nennt der Bericht als Wettbewerber; ebenfalls einer der vier US-Hersteller von Plasma-Präparaten." },
+      { "name": "Takeda", "text": "Nennt der Bericht als Wettbewerber; ebenfalls einer der vier US-Hersteller von Plasma-Präparaten." }
+    ],
+    "begruendung": "Die hohe Marge besteht erst seit 2023 (2022: 23 %). Zwei Kunden brachten 2025 rund 73 % des Umsatzes; Alternativen ohne Plasma konkurrieren in Teilen.",
+    "beleg": [0, 1]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-04", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 141,1 Mio. $ nach 134,2 Mio. $, Gewinn 49,9 Mio. $; Ziel für 2026: mindestens 530 Mio. $ Umsatz.", "beleg": [3] }
+  ],
+  "belege": [
+    { "titel": "ADMA Biologics: Jahresbericht 2025 (Form 10-K, Sparten und Umsatz nach Produkt)", "url": "https://www.sec.gov/Archives/edgar/data/1368514/000114036126006815/ef20059416_10-k.htm", "abgerufen": "2026-12-06" },
+    { "titel": "ADMA Biologics: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1368514/000114036126006781/ef20066393_ex99-1.htm", "abgerufen": "2026-12-06" },
+    { "titel": "ADMA Biologics: Quartalsbericht drittes Quartal 2026 (Form 10-Q, Umsatz nach Produkt, Kunden, Klagen)", "url": "https://www.sec.gov/Archives/edgar/data/1368514/000114036126041977/ef20080522_10q.htm", "abgerufen": "2026-12-09" },
+    { "titel": "ADMA Biologics: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1, 04.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1368514/000114036126041959/ef20084542_ex99-1.htm", "abgerufen": "2026-12-13" }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "PAYX",
+  "stand": "2026-12-13",
+  "datenstand": "2026-08-31",
+  "hook": "Diese Firma verdient *Zinsen* mit dem Lohn anderer Leute.",
+  "satz": "Paychex erledigt für kleine und mittlere Firmen die Lohnabrechnung, Personalverwaltung und Versicherungen rund um die Mitarbeiter.",
+  "karte": "Lohnabrechnung für Firmen",
+  "bausteine": [
+    { "icon": "wallet", "name": "Lohnabrechnung" },
+    { "icon": "users", "name": "Personal" },
+    { "icon": "shield", "name": "Versicherung" }
+  ],
+  "geldquellen": {
+    "gj": 2026,
+    "items": [
+      { "name": "Lohn und Personal", "icon": "wallet", "anteil": 75, "text": "Lohnabrechnung, Personal-Software und Zeiterfassung gegen laufende Gebühr. 4.867,9 Mio. $." },
+      { "name": "Arbeitgeber-Service", "icon": "shield", "anteil": 22, "text": "Paychex wird Mit-Arbeitgeber und bündelt Personalarbeit und Versicherungen. 1.433,2 Mio. $." },
+      { "name": "Zinsen auf Kundengeld", "icon": "pct", "anteil": 3, "text": "Löhne und Steuern liegen kurz bei Paychex und bringen in der Zeit Zinsen. 210,9 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Von 100 $ Umsatz: Wie viel bleibt bei Paychex als operativer Gewinn?",
+    "antwort": 39,
+    "einheit": "$",
+    "text": "Im Geschäftsjahr 2026 blieben 2.510,5 Mio. $ operativer Gewinn bei 6.512,0 Mio. $ Umsatz, also rund 39 $ je 100 $."
+  },
+  "staerken": [
+    { "icon": "loop", "titel": "Einnahmen jeden Monat", "kurz": "Löhne werden immer gezahlt.", "text": "Solange ein Kunde Mitarbeiter hat, fällt die Abrechnung an. Paychex nennt rund 840.000 Kunden, die laufend Gebühren zahlen." },
+    { "icon": "box", "titel": "Mehr als Lohnabrechnung", "kurz": "Über 60 % des Umsatzes aus anderen Lösungen.", "text": "Laut Jahresbericht kamen im Geschäftsjahr 2026 über 60 % des Umsatzes aus Lösungen jenseits der Lohnabrechnung, etwa Altersvorsorge für über 130.000 Kunden." },
+    { "icon": "pct", "titel": "Hohe Marge", "kurz": "Seit 2015 zwischen 36 und 41 %.", "text": "Von 100 $ Umsatz blieben im Geschäftsjahr 2026 rund 39 $ als operativer Gewinn, im ersten Quartal 2027 (bis Ende August 2026) rund 38 $. Seit 2015 lag die Marge stets zwischen 36 und 41 %." }
+  ],
+  "risiken": [
+    { "icon": "users", "titel": "Hängt am Arbeitsmarkt", "kurz": "Weniger Jobs, weniger Abrechnungen.", "text": "Die Kunden sind vor allem kleine und mittlere Firmen. Stellen sie weniger ein oder geben auf, sinkt die Zahl der abgerechneten Mitarbeiter." },
+    { "icon": "down", "titel": "Zinsen können fallen", "kurz": "Dann bringt Kundengeld weniger.", "text": "Die Zinsen auf Kundengelder brachten im Geschäftsjahr 2026 210,9 Mio. $, im ersten Quartal 2027 49,8 Mio. $. Sinkt das Zinsniveau, schrumpft dieser Posten, ohne dass Kosten wegfallen." },
+    { "icon": "gear", "titel": "Großer Zukauf Paycor", "kurz": "Zwei Systeme zusammenführen.", "text": "Paychex hat im April 2025 den Anbieter Paycor übernommen. Kosten rund um den Zukauf belasteten das Geschäftsjahr 2026 mit 304,2 Mio. $, das erste Quartal 2027 noch mit 65,5 Mio. $." }
+  ],
+  "quiz": {
+    "frage": "Womit verdient Paychex neben Gebühren Geld?",
+    "optionen": ["Mit Zinsen auf Kundengeld", "Mit Werbung", "Mit Bürovermietung"],
+    "richtig": 0,
+    "text": "Löhne und Steuern der Kunden liegen kurz bei Paychex. Das brachte 210,9 Mio. $ Zinsen."
+  },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Rund 840.000 Firmenkunden in den USA und Teilen Europas; etwa 800.000 davon lassen Löhne abrechnen." },
+      { "icon": "wallet", "titel": "Wofür", "text": "Lohnabrechnung, Personal-Software, Altersvorsorge und Personaldienste (2,6 Mio. Beschäftigte)." },
+      { "icon": "loop", "titel": "Wie das Geld fließt", "text": "Laufende Gebühren, kündbar mit 30 Tagen Frist; dazu Zinsen auf Kundengeld (211 Mio. $ 2026)." }
+    ],
+    "beleg": [4, 2]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Von 100 Lohn-Kunden zu Jahresbeginn blieben 2026 laut Paychex 82 bis 83; die operative Marge lag seit 2015 in jedem Jahr zwischen 36 und 41 %.",
+    "vergleich": [
+      { "name": "Automatic Data Processing", "text": "Von Paychex als direkter Wettbewerber genannt; nennt über 1,1 Mio. Kunden, Paychex rund 840.000." },
+      { "name": "Paylocity", "text": "Software für Lohn und Personal; nennt in seinem Jahresbericht Paychex und ADP als Wettbewerber." }
+    ],
+    "beleg": [4, 5, 6]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-06-24",
+      "art": "ergebnis",
+      "text": "Geschäftsjahr 2026: Umsatz 6.512,0 Mio. $ (plus 17 %), operative Marge 38,6 %.",
+      "beleg": [2]
+    },
+    {
+      "datum": "2026-09-23",
+      "art": "ergebnis",
+      "text": "Erstes Quartal 2027: Umsatz 1.630,5 Mio. $ nach 1.540,0 Mio. $, operative Marge 38,0 % nach 35,2 %.",
+      "beleg": [1]
+    }
+  ],
+  "belege": [
+    { "titel": "Paychex Reports First Quarter Fiscal 2027 Results (Pressemitteilung vom 23.09.2026)", "url": "https://finviz.com/news/394689/paychex-reports-first-quarter-fiscal-2027-results", "abgerufen": "2026-12-09" },
+    { "titel": "Paychex: Quartalsbericht Form 10-Q zum 31.08.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/723531/000072353126000006/payx-20260831.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Paychex Reports Fourth Quarter and Full-Year 2026 Results (Pressemitteilung)", "url": "https://investor.paychex.com/news-events/press-releases/detail/838", "abgerufen": "2026-12-06" },
+    { "titel": "Paychex: Ergebnisse Geschäftsjahr 2026 (SEC-Einreichung zur Pressemitteilung)", "url": "https://investor.paychex.com/sec-filings/all-sec-filings/content/0001193125-26-280314/0001193125-26-280314.pdf", "abgerufen": "2026-12-06" },
+    { "titel": "Paychex: Jahresbericht Geschäftsjahr 2026 (Form 10-K, Item 1 Business, Competition, Customers)", "url": "https://www.sec.gov/Archives/edgar/data/723531/000119312526307785/payx-20260531.htm", "abgerufen": "2026-12-13" },
+    { "titel": "Automatic Data Processing: Jahresbericht 2026 (Form 10-K, Item 1, Competition, Kundenzahl)", "url": "https://www.sec.gov/Archives/edgar/data/8670/000000867026000030/adp-20260630.htm", "abgerufen": "2026-12-13" },
+    { "titel": "Paylocity: Jahresbericht Geschäftsjahr 2026 (Form 10-K, Item 1, Competition)", "url": "https://www.sec.gov/Archives/edgar/data/1591698/000159169826000069/pcty-20260630.htm", "abgerufen": "2026-12-13" }
+  ]
+}

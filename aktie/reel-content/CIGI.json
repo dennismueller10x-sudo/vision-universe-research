@@ -1,0 +1,86 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "CIGI",
+  "stand": "2026-12-13",
+  "datenstand": "2026-09-30",
+  "hook": "Ein Immobilienmakler, der fast ein Drittel mit *Ingenieuren* umsetzt.",
+  "satz": "Ein kanadischer Dienstleister rund um Gewerbeimmobilien: Vermietung, Verkauf, Verwaltung, dazu Ingenieurbüros und eine Fondsgesellschaft.",
+  "karte": "Makler, Ingenieure, Fonds",
+  "bausteine": [
+    { "icon": "building", "name": "Immobilien" },
+    { "icon": "gear", "name": "Ingenieure" },
+    { "icon": "bank", "name": "Fonds" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Gewerbeimmobilien", "icon": "building", "umsatz": 3290.6, "gewinn": 366.9, "text": "Vermietung, Verkauf und Verwaltung von Gewerbeimmobilien. 3,29 Mrd. $ Umsatz, 366,9 Mio. $ bereinigtes EBITDA." },
+      { "name": "Engineering", "icon": "gear", "umsatz": 1734.9, "gewinn": 164.7, "text": "Planung und Projektleitung für Bauten, Verkehr, Umwelt und Wasser. 1,73 Mrd. $ Umsatz, 164,7 Mio. $ bereinigtes EBITDA." },
+      { "name": "Investment Management", "icon": "bank", "umsatz": 532.3, "gewinn": 214.8, "text": "Fonds für Immobilien, Infrastruktur und Kredite. 532,3 Mio. $ Umsatz, 214,8 Mio. $ bereinigtes EBITDA." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Engineering", "icon": "gear", "anteil": 31, "text": "Ingenieurplanung, Design und Projektleitung." },
+      { "name": "Vermietung", "icon": "key", "anteil": 21, "text": "Provisionen für die Vermittlung von Büro-, Industrie- und Ladenflächen." },
+      { "name": "Kapitalmarkt", "icon": "dollar", "anteil": 16, "text": "Provisionen für Immobilienverkäufe und vermittelte Finanzierungen." },
+      { "name": "Verwaltung", "icon": "building", "anteil": 10, "text": "Laufende Verwaltung von Gebäuden für Eigentümer." },
+      { "name": "Bewertung und Beratung", "icon": "scale", "anteil": 10, "text": "Gutachten über den Wert von Immobilien und Beratung." },
+      { "name": "Fondsgebühren", "icon": "bank", "anteil": 10, "text": "Verwaltungs- und Erfolgsgebühren der Fondssparte." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 3, "text": "Weitere Erlöse der Immobiliensparte." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Die Fondssparte bringt 10 % vom Umsatz. Wie viel Prozent vom Sparten-EBITDA?",
+    "antwort": 29,
+    "einheit": "%",
+    "text": "214,8 von 746,4 Mio. $ bereinigtem Sparten-EBITDA kamen 2025 aus dem Investment Management."
+  },
+  "staerken": [
+    { "icon": "globe", "titel": "Weltweit vertreten", "kurz": "Eigene Büros in 33 Ländern.", "text": "Colliers arbeitet in 33 Ländern selbst, mit Partnern und Franchisenehmern in 70 Ländern." },
+    { "icon": "gear", "titel": "Engineering wächst", "kurz": "Plus 33 % im dritten Quartal 2026.", "text": "Im Mai 2026 übernahm Colliers Ayesa Engineering aus Spanien mit rund 3.300 Fachleuten. Im dritten Quartal 2026 stieg der Umsatz der Sparte um 33 % auf 497,6 Mio. $." },
+    { "icon": "bank", "titel": "Große Fondssparte", "kurz": "110,5 Mrd. $ verwaltetes Vermögen.", "text": "Die Fondssparte Harrison Street verwaltete am 30.09.2026 Vermögen von 110,5 Mrd. $. Fondsgebühren laufen stetiger als Maklerprovisionen." }
+  ],
+  "risiken": [
+    { "icon": "loop", "titel": "Abhängig vom Immobilienzyklus", "kurz": "Ausblick 2026 gesenkt.", "text": "Provisionen hängen an der Zahl der Immobiliengeschäfte. Im November 2026 senkte Colliers sein Wachstumsziel für 2026 von „Mitte zehn“ auf „niedrig zehn“ Prozent, wegen Zinsen und Weltlage." },
+    { "icon": "cart", "titel": "Viele Zukäufe, mehr Schulden", "kurz": "837 Mio. $ für zehn Firmen 2026.", "text": "In den neun Monaten bis 30.09.2026 kaufte Colliers zehn Firmen für 837 Mio. $, davon Ayesa für 690 Mio. $. Die Nettoschulden stiegen auf das 2,7-Fache des EBITDA, nach 2,0 Ende 2025." },
+    { "icon": "pct", "titel": "Gewinn unter Druck", "kurz": "0,14 $ je Aktie im dritten Quartal.", "text": "Im dritten Quartal 2026 sank der Gewinn je Aktie von 0,82 auf 0,14 $, vor allem wegen Kosten für Zukäufe, Zahlungen an Minderheitsgesellschafter und mehr Steuern." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte von Colliers wuchs 2025 am stärksten?",
+    "optionen": ["Gewerbeimmobilien", "Engineering", "Investment Management"],
+    "richtig": 1,
+    "text": "Engineering wuchs um 40 % auf 1,73 Mrd. $, vor allem durch Zukäufe."
+  },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "building", "titel": "Wer zahlt", "text": "Eigentümer, Mieter, Firmen und über 1.200 Fondsanleger; dazu Auftraggeber für Ingenieurprojekte."},
+      {"icon": "home", "titel": "Wofür", "text": "Immobilien vermitteln und verwalten, Bauprojekte planen und Fonds für Anleger managen."},
+      {"icon": "cal", "titel": "Wie das Geld fließt", "text": "Provision je Geschäft; Gebühren je Vertrag oder Fonds; Ingenieurprojekte zu Festpreis."}
+    ],
+    "beleg": [2, 1]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Verwaltungs-, Fonds- und Ingenieurverträge laufen weiter, auch wenn weniger Immobilien den Besitzer wechseln: über 70 % des Ergebnisses 2025 sind wiederkehrend.",
+    "begruendung": "Der Bericht nennt keine Wettbewerber, aber niedrige Eintrittskosten. Belegt: wiederkehrender Teil: 86 % des Fondsvermögens (108,2 Mrd. $) liegen langfristig. Operative Marge 2019 bis 2025: 5,9 bis 8,1 %, 2021 -3,2 %.",
+    "beleg": [2, 6]
+  },
+  "zuletzt": [
+    {"datum": "2026-12-08", "art": "sonstiges", "text": "Colliers beschließt eine Halbjahresdividende von 0,15 $ je Aktie, zahlbar am 14.01.2027.", "beleg": [7]},
+    {"datum": "2026-11-04", "art": "ergebnis", "text": "Drittes Quartal 2026: Gewinn je Aktie 0,14 $ nach 0,82 $; Umsatz der Engineering-Sparte plus 33 % auf 497,6 Mio. $.", "beleg": [3]}
+  ],
+  "belege": [
+    { "titel": "Colliers: Lagebericht 2025 (MD&A, Exhibit zum Form 40-F)", "url": "https://www.sec.gov/Archives/edgar/data/913353/000117184326000984/ex_922494.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Colliers: Konzernabschluss 2025 (Umsatz nach Leistungsart und Sparte, Anhang 26)", "url": "https://www.sec.gov/Archives/edgar/data/913353/000117184326000984/ex_920918.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Colliers: Annual Information Form 2025", "url": "https://www.sec.gov/Archives/edgar/data/913353/000117184326000984/ex_922493.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Colliers: Ergebnisse drittes Quartal 2026 (Exhibit 99.1 zum 6-K vom 04.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/913353/000117184326007096/exh_991.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Colliers: Zwischenbericht und Lagebericht zum 30.09.2026 (6-K vom 10.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/913353/000117184326007335/exh_991.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Colliers: Übernahme von Ayesa Engineering abgeschlossen (6-K vom 27.05.2026)", "url": "https://www.sec.gov/Archives/edgar/data/913353/000117184326003709/exh_991.htm", "abgerufen": "2026-12-09" },
+    {"titel": "SEC: Colliers, Kennzahlen über die XBRL-Schnittstelle (Margen 2019 bis 2025)", "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000913353.json", "abgerufen": "2026-12-13"},
+    {"titel": "Colliers: Pressemitteilung zur Halbjahresdividende (Exhibit 99.1 zum 6-K vom 08.12.2026)", "url": "https://www.sec.gov/Archives/edgar/data/913353/000117184326007958/exh_991.htm", "abgerufen": "2026-12-13"}
+  ]
+}

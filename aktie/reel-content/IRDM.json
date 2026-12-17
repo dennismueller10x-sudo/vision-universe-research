@@ -1,0 +1,84 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "IRDM",
+  "stand": "2026-12-13",
+  "datenstand": "2026-09-30",
+  "hook": "Die meisten Kunden dieses Telefonnetzes sind *Maschinen*.",
+  "satz": "Iridium betreibt ein Satellitennetz, über das Telefone, Ortungsgeräte und Sensoren überall auf der Erde funken. Rocket Lab will Iridium übernehmen.",
+  "karte": "Satellitenfunk für die ganze Erde",
+  "bausteine": [
+    { "icon": "antenna", "name": "Satelliten" },
+    { "icon": "chip", "name": "IoT-Funk" },
+    { "icon": "shield", "name": "US-Regierung" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Sprache und Daten", "icon": "phone", "anteil": 27, "text": "Satellitentelefone und Datenfunk für Schiffe, Expeditionen und Notfälle." },
+      { "name": "IoT-Daten", "icon": "chip", "anteil": 21, "text": "Kleine Funkmodule melden Position und Messwerte, etwa von Containern oder Booten." },
+      { "name": "Engineering für Staat", "icon": "gear", "anteil": 18, "text": "Technik- und Betriebsleistungen für die US-Regierung." },
+      { "name": "US-Regierung (Funk)", "icon": "shield", "anteil": 12, "text": "Funkzeit für Behörden über einen Festpreis-Vertrag mit der US Space Force." },
+      { "name": "Geräte", "icon": "box", "anteil": 9, "text": "Verkauf von Telefonen, Modulen und Terminals an Partner." },
+      { "name": "Nutzlasten und Sonstiges", "icon": "rocket", "anteil": 7, "text": "Fremde Messgeräte fliegen auf den Satelliten mit, dazu weitere Datendienste." },
+      { "name": "Breitband", "icon": "globe", "anteil": 6, "text": "Schnellere Internetverbindungen, vor allem für Schiffe." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der abgerechneten Iridium-Anschlüsse sind kommerzielle IoT-Geräte?",
+    "antwort": 79,
+    "einheit": "%",
+    "text": "Ende 2025 waren es 1,998 Mio. von 2,537 Mio. abgerechneten Anschlüssen, also rund 79 %."
+  },
+  "staerken": [
+    { "icon": "globe", "titel": "Netz für die ganze Erde", "kurz": "Funkt auch, wo kein Mast steht.", "text": "Das Satellitennetz deckt Ozeane, Polargebiete und Wüsten ab. Seit Juli 2026 gehört auch Aireon ganz zu Iridium, das darüber Flugzeuge weltweit ortet." },
+    { "icon": "loop", "titel": "Wiederkehrende Gebühren", "kurz": "73 % vom Umsatz sind Dienste.", "text": "634,0 von 871,7 Mio. $ Umsatz kamen 2025 aus laufenden Servicegebühren, nicht aus einmaligen Geräteverkäufen." },
+    { "icon": "shield", "titel": "Staat als Großkunde", "kurz": "Fester Vertrag mit der Space Force.", "text": "Der 2019 geschlossene Festpreis-Vertrag mit der US Space Force bringt 110,5 Mio. $ im Jahr. Im September 2026 wurde er bis März 2027 verlängert." }
+  ],
+  "risiken": [
+    { "icon": "scale", "titel": "Übernahme noch offen", "kurz": "Vertrag mit Rocket Lab vom 28.06.2026.", "text": "Rocket Lab will Iridium für Bargeld und Aktien übernehmen. Die Aktionäre stimmten am 24.09.2026 zu, Behörden müssen noch zustimmen. Abschluss geplant bis Mitte 2027." },
+    { "icon": "rocket", "titel": "Neue Satellitennetze", "kurz": "Breitband schrumpft.", "text": "Große neue Satellitennetze bieten ebenfalls Verbindungen auf See und im Gelände an. Der Breitband-Umsatz fiel 2025 um 10 % und in den ersten neun Monaten 2026 um 7 %." },
+    { "icon": "bank", "titel": "Abhängig vom US-Staat", "kurz": "Rund 30 % vom Umsatz.", "text": "Funk und Engineering für den Staat machten 2025 rund 30 % des Umsatzes aus. Der Space-Force-Vertrag läuft bis März 2027, eine Verlängerung ist offen." }
+  ],
+  "quiz": {
+    "frage": "Womit verdient Iridium am meisten Geld?",
+    "optionen": ["Geräteverkauf", "Sprache und Daten", "Breitband"],
+    "richtig": 1,
+    "text": "Sprache und Daten brachten 2025 232,2 Mio. $, Geräte 81,1 Mio. $ und Breitband 50,7 Mio. $."
+  },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Vertriebspartner (rund 120 Dienstanbieter, 310 Wiederverkäufer); US-Regierung 29 % des Umsatzes." },
+      { "icon": "antenna", "titel": "Wofür", "text": "Sprach- und Datenfunk für Telefone und IoT-Geräte über 66 Satelliten, auch ohne Funkmast." },
+      { "icon": "loop", "titel": "Wie das Geld fließt", "text": "Laufende Servicegebühren je Anschluss (73 % des Umsatzes 2025), dazu Geräte und Staatsverträge." }
+    ],
+    "beleg": [7, 4]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["lizenz"],
+    "satz": "Funkfrequenzen im L-Band sind seit den 1990ern vergeben; laut Jahresbericht ist Iridium (66 Satelliten) der einzige Anbieter mit echter Weltabdeckung.",
+    "vergleich": [
+      { "name": "Globalstar", "text": "Regionales Netz laut Bericht, ohne Verbindung zwischen Satelliten; braucht Bodenstationen vor Ort." },
+      { "name": "ORBCOMM", "text": "Ebenfalls regionaler Betreiber laut Jahresbericht, ohne Verbindung zwischen Satelliten." },
+      { "name": "Starlink (SpaceX)", "text": "Neuer Wettbewerber mit Direktfunk zu Handys; der globale Dienst ist laut Bericht erst geplant." }
+    ],
+    "begruendung": "Spektrum: bis zu 8,725 MHz im L-Band. Marge 6 % (2020), 11 % (2022), 27 % (2025); im 3. Quartal 2026 fiel der operative Gewinn auf 31,6 Mio. $ (Vorjahr 70,1), auch wegen Aireon-Kosten.",
+    "beleg": [7, 4, 0]
+  },
+  "zuletzt": [
+    { "datum": "2026-10-20", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 245,7 Mio. $ nach 226,9 Mio. $, 2,696 Mio. abgerechnete Anschlüsse, plus 6 %.", "beleg": [0] },
+    { "datum": "2026-07-02", "art": "uebernahme", "text": "Iridium hat die restlichen 60,5 % an Aireon (Flugzeugortung) übernommen, rund 366,7 Mio. $.", "beleg": [8] },
+    { "datum": "2026-06-28", "art": "uebernahme", "text": "Vertrag: Rocket Lab Corporation will Iridium übernehmen; Abschluss bis Mitte 2027 geplant.", "beleg": [2, 0] }
+  ],
+  "belege": [
+    { "titel": "Iridium: Ergebnisse drittes Quartal 2026 (SEC, Form 8-K, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1418819/000141881926000053/pressreleaseq32026.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Iridium: Quartalsbericht drittes Quartal 2026 (SEC, Form 10-Q; Space-Force-Vertrag, Aireon)", "url": "https://www.sec.gov/Archives/edgar/data/1418819/000141881926000052/irdm-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Iridium: Form 8-K zum Übernahmevertrag mit Rocket Lab (28.06.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1418819/000110465926078482/tm2619278d1_8k.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Iridium: Form 8-K zur Zustimmung der Aktionäre (24.09.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1418819/000095010326014464/dp253851_8k.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Iridium Announces 2025 Results; Issues 2026 Outlook (Pressemitteilung)", "url": "https://investor.iridium.com/2026-02-12-Iridium-Announces-2025-Results-Issues-2026-Outlook", "abgerufen": "2026-12-06" },
+    { "titel": "Barchart: Iridium Announces 2025 Results, Issues 2026 Outlook", "url": "https://www.barchart.com/story/news/178700/iridium-announces-2025-results-issues-2026-outlook", "abgerufen": "2026-12-06" },
+    { "titel": "Iridium (IRDM) Q4 2025 Earnings Call Transcript", "url": "https://www.aol.com/articles/iridium-irdm-q4-2025-earnings-164036333.html", "abgerufen": "2026-12-06" },
+    { "titel": "Iridium: Jahresbericht 2025 (SEC, Form 10-K; Wettbewerber, Spektrum, Kunden)", "url": "https://www.sec.gov/Archives/edgar/data/1418819/000141881926000009/irdm-20251231.htm", "abgerufen": "2026-12-13" },
+    { "titel": "Iridium: Form 8-K zum Abschluss der Aireon-Übernahme (02.07.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1418819/000110465926081335/tm2619278d14_8k.htm", "abgerufen": "2026-12-13" }
+  ]
+}

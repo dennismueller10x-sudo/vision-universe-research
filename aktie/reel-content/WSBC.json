@@ -1,0 +1,114 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "WSBC",
+  "stand": "2026-12-13",
+  "datenstand": "2026-09-30",
+  "hook": "Eine Regionalbank aus *Wheeling*, die mit einer Übernahme um 73 Filialen wuchs.",
+  "satz": "Wesbanco ist eine Regionalbank aus West Virginia mit rund 250 Filialen in sieben US-Bundesstaaten, dazu Vermögensverwaltung, Versicherung und Wertpapierhandel.",
+  "karte": "Regionalbank im Ohio-Tal",
+  "bausteine": [
+    { "icon": "wallet", "name": "Einlagen" },
+    { "icon": "bank", "name": "Kredite" },
+    { "icon": "key", "name": "Treuhand" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsüberschuss", "icon": "pct", "anteil": 83, "text": "Zinsen aus Krediten und Wertpapieren minus Zinsen für Einlagen. 814,3 Mio. $." },
+      { "name": "Kontogebühren", "icon": "card", "anteil": 4, "text": "Gebühren für Giro- und Geschäftskonten. 41,4 Mio. $." },
+      { "name": "Treuhand", "icon": "key", "anteil": 4, "text": "Verwaltung von Vermögen und Stiftungen für Kunden. 37,1 Mio. $." },
+      { "name": "Digitales Banking", "icon": "phone", "anteil": 3, "text": "Einnahmen aus Kartenzahlungen und Onlinebanking. 26,5 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 6, "text": "Unter anderem Lebensversicherungen der Bank, Wertpapierhandel, Zinstausch und Hypothekengeschäft." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent seiner Erträge verdient Wesbanco mit Zinsen statt mit Gebühren?",
+    "antwort": 83,
+    "einheit": "%",
+    "text": "814,3 Mio. $ Zinsüberschuss standen 2025 nur 166,8 Mio. $ Gebühren und sonstigen Erträgen gegenüber."
+  },
+  "staerken": [
+    { "icon": "building", "titel": "Mehr Größe durch Premier", "kurz": "73 Filialen in Ohio und Michigan.", "text": "Im März 2025 schloss Wesbanco die Übernahme der Premier Financial Corp. ab. Ende September 2026 lag die Bilanzsumme bei 28,5 Mrd. $, die Einlagen bei 21,6 Mrd. $." },
+    { "icon": "loop", "titel": "Geld für Aktionäre", "kurz": "Rückkäufe und höhere Dividende.", "text": "Im Mai 2026 genehmigte der Verwaltungsrat den Rückkauf von bis zu 4 Mio. weiteren Aktien. Im November 2026 stieg die Quartalsdividende von 0,38 auf 0,39 $." },
+    { "icon": "key", "titel": "Vermögensverwaltung", "kurz": "Treuhand-Gebühren als zweites Standbein.", "text": "Die Treuhand-Sparte verwaltet Vermögen und eigene WesMark-Fonds. In den ersten neun Monaten 2026 brachten ihre Gebühren 29,9 Mio. $." }
+  ],
+  "risiken": [
+    { "icon": "pct", "titel": "Abhängig von Zinsen", "kurz": "Zinsüberschuss ist die Hauptquelle.", "text": "Ändern sich Leitzinsen oder Zinskurve, ändert sich der Abstand zwischen Kredit- und Einlagenzinsen und damit der größte Ertragsposten." },
+    { "icon": "gear", "titel": "Integration der Übernahme", "kurz": "Kosten und Kontrollschwäche.", "text": "2025 fielen 56,8 Mio. $ Fusionskosten an, im dritten Quartal 2026 nur 0,7 Mio. $. Im Jahresbericht 2025 meldete die Bank eine Kontrollschwäche bei der Bewertung der Übernahme." },
+    { "icon": "users", "titel": "Starke Konkurrenz", "kurz": "Großbanken, Direktbanken, Fintechs.", "text": "In größeren Städten trifft Wesbanco auf Banken mit mehr Kapital und Kunden. Das kann Zinsen für Einlagen nach oben und für Kredite nach unten drücken." }
+  ],
+  "quiz": {
+    "frage": "In welcher Stadt hat Wesbanco seinen Sitz?",
+    "optionen": ["Wheeling", "Pittsburgh", "Chicago"],
+    "richtig": 0,
+    "text": "Wesbanco sitzt seit seiner Gründung als Holding 1968 in Wheeling, West Virginia."
+  },
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "users",
+        "titel": "Wer zahlt",
+        "text": "Privat- und Firmenkunden rund um 251 Filialen: Kreditnehmer, Sparer, Vermögenskunden."
+      },
+      {
+        "icon": "bank",
+        "titel": "Wofür",
+        "text": "Konten, Kredite, Hypotheken, dazu Vermögensverwaltung mit eigenen WesMark-Fonds."
+      },
+      {
+        "icon": "pct",
+        "titel": "Wie das Geld fließt",
+        "text": "Zinsüberschuss: 83 % der Erträge 2025 (814,3 Mio. $); der Rest sind Gebühren."
+      }
+    ],
+    "beleg": [
+      0,
+      5
+    ]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Laut Bericht ist der Wettbewerb in den meisten Märkten intensiv, viele Rivalen haben mehr Mittel; ein Vorsprung ist nicht belegt (Eigenkapitalrendite 2025: 5,4 %).",
+    "begruendung": "Der Bericht nennt intensiven Wettbewerb und größere Rivalen, aber keinen Marktanteil. Die Eigenkapitalrendite lag 2025 bei 5,41 %, ein dauerhafter Vorsprung ist nicht belegt.",
+    "worauf": [
+      {
+        "icon": "pct",
+        "titel": "Zinsmarge",
+        "text": "Zinsüberschuss ist der größte Ertragsposten; die Zinsmarge stieg von 2,96 % (2024) auf 3,53 % (2025)."
+      },
+      {
+        "icon": "users",
+        "titel": "Größere Rivalen",
+        "text": "In großen Städten trifft die Bank laut Bericht auf alteingesessene, größere Banken mit mehr Kunden."
+      },
+      {
+        "icon": "wallet",
+        "titel": "Einlagen",
+        "text": "Ende 2025 waren rund 25 % der Einlagen zinslos (5,4 von 21,7 Mrd. $); der Rest kostet Zinsen."
+      }
+    ],
+    "beleg": [
+      5,
+      0
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-10-21",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Nettogewinn 89,5 Mio. $, Zinsüberschuss 226,9 Mio. $ (plus 4,7 %), Zinsmarge 3,60 %.",
+      "beleg": [
+        1
+      ]
+    }
+  ],
+  "belege": [
+    { "titel": "Wesbanco: Jahresbericht 2025 (Form 10-K, Erträge, Filialen, Premier-Übernahme)", "url": "https://www.sec.gov/Archives/edgar/data/203596/000119312526085463/wsbc-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Wesbanco: Ergebnisse drittes Quartal 2026 (Pressemitteilung, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/203596/000119312526427870/wsbc-ex99_1.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Wesbanco: Quartalsbericht drittes Quartal 2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/203596/000119312526437801/wsbc-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Wesbanco: neues Aktienrückkaufprogramm über 4,0 Mio. Aktien (Form 8-K, 20.05.2026)", "url": "https://www.sec.gov/Archives/edgar/data/203596/000119312526232649/wsbc-20260520.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Wesbanco: Rückzug des Chief Risk Officer Michael L. Perkins (Form 8-K, 03.06.2026)", "url": "https://www.sec.gov/Archives/edgar/data/203596/000119312526257536/wsbc-20260603.htm", "abgerufen": "2026-12-09" },
+    {"titel": "Wesbanco: Geschäftsbericht 2025 mit Form 10-K (Wettbewerb, Zinsmarge, Einlagen)", "url": "https://www.wesbanco.com/wp-content/uploads/2026/03/2025-Annual-Report-ADA-Compliant.pdf", "abgerufen": "2026-12-13"}
+  ]
+}

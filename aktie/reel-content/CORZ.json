@@ -1,0 +1,93 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "CORZ",
+  "stand": "2026-12-13",
+  "hook": "Der Bitcoin-Schürfer, der seine Hallen an die *KI* vermietet.",
+  "satz": "Betreibt große Rechenzentren in den USA und vermietet dort Platz und Strom für KI-Rechner; das frühere Kerngeschäft Bitcoin-Schürfen schrumpft.",
+  "karte": "Rechenzentren für Bitcoin und KI",
+  "bausteine": [
+    { "icon": "building", "name": "Rechenzentren" },
+    { "icon": "coin", "name": "Bitcoin" },
+    { "icon": "brain", "name": "KI-Miete" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Colocation (KI)", "icon": "brain", "umsatz": 65.4, "gewinn": 19.7, "text": "Platz, Strom und Kühlung für KI-Rechner von Kunden. 65,4 Mio. $ Umsatz, 19,7 Mio. $ Bruttogewinn." },
+      { "name": "Eigenes Schürfen", "icon": "coin", "umsatz": 229.2, "gewinn": 10.3, "text": "Eigene Rechner schürfen Bitcoin. 229,2 Mio. $ Umsatz, aber nur 10,3 Mio. $ Bruttogewinn." },
+      { "name": "Schürfen für Kunden", "icon": "gear", "umsatz": 24.4, "gewinn": 7.8, "text": "Betrieb fremder Schürf-Rechner gegen Gebühr. 24,4 Mio. $ Umsatz, 7,8 Mio. $ Bruttogewinn." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz der KI-Colocation kamen 2025 von einem einzigen Kunden?",
+    "antwort": 100,
+    "einheit": "%",
+    "text": "100 %: Laut Jahresbericht 2025 stammt der gesamte Colocation-Umsatz von CoreWeave."
+  },
+  "staerken": [
+    { "icon": "bolt", "titel": "Viel gesicherter Strom", "kurz": "920 MW für Kunden nutzbar.", "text": "Ende 2025 hatte Core Scientific zehn Rechenzentren in sieben US-Bundesstaaten mit 920 MW vermietbarer Leistung, brutto 1,4 GW." },
+    { "icon": "cal", "titel": "Lange Mietverträge", "kurz": "Rund 590 MW an CoreWeave vermietet.", "text": "Mit CoreWeave bestehen langfristige Verträge über rund 590 MW. Feste Zahlungen je Leistung machen den Umsatz planbarer als Bitcoin-Schürfen." },
+    { "icon": "chart", "titel": "KI-Sparte wächst", "kurz": "215,4 Mio. $ im dritten Quartal 2026.", "text": "Der Colocation-Umsatz stieg von 15,0 Mio. $ im dritten Quartal 2025 auf 215,4 Mio. $ im dritten Quartal 2026. Am 30.09.2026 wurden 485 MW abgerechnet." }
+  ],
+  "risiken": [
+    { "icon": "users", "titel": "Ein Großkunde", "kurz": "2025 kam die KI-Miete nur von CoreWeave.", "text": "Laut Jahresbericht 2025 hing die Colocation vollständig an CoreWeave. Fällt dieser Kunde aus oder zahlt nicht, trifft das den Kern der neuen Strategie." },
+    { "icon": "bank", "titel": "Viel neue Schulden", "kurz": "4,30 Mrd. $ langfristige Schulden.", "text": "Für den Ausbau stiegen die langfristigen Schulden von 1,06 Mrd. $ Ende 2025 auf 4,30 Mrd. $ am 30.09.2026. Die Kasse sank im dritten Quartal 2026 auf 803,9 Mio. $." },
+    { "icon": "eye", "titel": "Schwankende Gewinne", "kurz": "Buchgewinne aus Optionsscheinen.", "text": "Der Gewinn von 1,18 Mrd. $ im dritten Quartal 2026 stammt vor allem aus der Neubewertung von Optionsscheinen. Im Jahresbericht 2025 wurden frühere Abschlüsse korrigiert." }
+  ],
+  "quiz": {
+    "frage": "Was geschah 2025 mit der geplanten Übernahme durch CoreWeave?",
+    "optionen": ["Sie wurde abgeschlossen", "Aktionäre lehnten sie ab", "Kartellamt verbot sie"],
+    "richtig": 1,
+    "text": "Die Aktionäre lehnten die Fusion am 30.10.2025 ab, der Vertrag wurde beendet. CoreWeave bleibt Kunde."
+  },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "building", "titel": "Wer zahlt", "text": "CoreWeave zahlt 100 % der Colocation-Umsätze; dazu kommen Bitcoin aus eigenem Schürfen." },
+      { "icon": "bolt", "titel": "Wofür", "text": "Strom und Platz in zehn Rechenzentren für KI-Rechner; 1,4 GW Anschlussleistung." },
+      { "icon": "cal", "titel": "Wie das Geld fließt", "text": "Feste Zahlung je Leistung plus Verbrauch; Verträge oft zehn Jahre oder länger." }
+    ],
+    "beleg": [0]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Laut Jahresbericht konkurrieren Rechenzentren über Preis und Standort; Core Scientific schrieb 2025 bei 319,0 Mio. $ Umsatz eine operative Marge von minus 77 %.",
+    "worauf": [
+      { "icon": "building", "titel": "Ein Großkunde", "text": "CoreWeave stand 2025 für 100 % des Colocation-Umsatzes; rund 590 MW sind an ihn vermietet." },
+      { "icon": "bolt", "titel": "Strom und Ausbau", "text": "Strom gilt laut Bericht als Engpass; große Anlagen brauchen 18 bis 24 Monate bis zum Anschluss." },
+      { "icon": "coin", "titel": "Bitcoin-Preis", "text": "Eigenes Schürfen brachte 2025 den Großteil des Umsatzes; Erträge folgen dem Bitcoin-Kurs." }
+    ],
+    "beleg": [0, 4]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-08-25",
+      "art": "sonstiges",
+      "text": "Neuer Kreditvertrag mit JPMorgan: Revolver bis 100 Mio. $ und Bürgschaftsrahmen bis 500 Mio. $, Laufzeit drei Jahre.",
+      "beleg": [5]
+    },
+    {
+      "datum": "2026-11-05",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Umsatz 232,9 Mio. $ nach 81,1 Mio. $, davon Colocation 215,4 Mio. $ nach 15,0 Mio. $.",
+      "beleg": [4]
+    },
+    {
+      "datum": "2026-11-23",
+      "art": "sonstiges",
+      "text": "Brückenkredit über 1,125 Mrd. $ mit Morgan Stanley für den Ausbau von Rechenzentren; 925 Mio. $ gezogen, 364 Tage Laufzeit.",
+      "beleg": [6]
+    }
+  ],
+  "belege": [
+    { "titel": "Core Scientific: Jahresbericht 2025 (Form 10-K, Segmente, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1839341/000162828026013305/core-20251231.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Core Scientific: Ergebnis-Mitteilung viertes Quartal und Gesamtjahr 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1839341/000162828026013214/q42025corescientificinc-ea.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Core Scientific: Ergebnisse drittes Quartal 2026 (Pressemitteilung, Investing News)", "url": "https://investingnews.com/core-scientific-announces-third-quarter-2026-results/", "abgerufen": "2026-12-09" },
+    { "titel": "SEC: Finanzdaten von Core Scientific aus den Berichten (XBRL, u. a. 10-Q zum 30.09.2026)", "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001839341.json", "abgerufen": "2026-12-09" },
+    { "titel": "Core Scientific: Ergebnisse drittes Quartal 2026 (Pressemitteilung, Anlage 99.1, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1839341/000183934126000028/q32026corescientificinc-ea.htm", "abgerufen": "2026-12-13" },
+    { "titel": "Core Scientific: Kreditvertrag mit JPMorgan (Form 8-K, 27.08.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1839341/000183934126000021/core-20260825.htm", "abgerufen": "2026-12-13" },
+    { "titel": "Core Scientific: Brückenkredit mit Morgan Stanley (Form 8-K, 30.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1839341/000183934126000033/core-20261123.htm", "abgerufen": "2026-12-13" }
+  ],
+  "datenstand": "2026-09-30"
+}

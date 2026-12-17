@@ -1,0 +1,53 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "EXOD",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
+  "hook": "Eine Krypto-Geldbörse, die vor allem am *Tauschen* verdient.",
+  "satz": "Exodus bietet eine Krypto-Wallet, in der Nutzer ihre Coins selbst verwahren, und verdient Gebühren, wenn sie darin Coins tauschen oder mit Dollar erwerben.",
+  "karte": "Krypto-Wallet mit Tausch-Gebühren",
+  "bausteine": [
+    { "icon": "wallet", "name": "Wallet" },
+    { "icon": "loop", "name": "Coin-Tausch" },
+    { "icon": "code", "name": "XO Swap (B2B)" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Tausch durch Nutzer", "icon": "loop", "anteil": 76, "text": "Nutzer tauschen in der Wallet Coins über angebundene Börsen, Exodus erhält einen Anteil." },
+      { "name": "Tausch über Partner", "icon": "users", "anteil": 15, "text": "Andere Apps nutzen den Tauschdienst XO Swap von Exodus und zahlen dafür mit." },
+      { "name": "Kauf mit Euro/Dollar", "icon": "card", "anteil": 4, "text": "Nutzer erwerben Krypto mit normalem Geld, Exodus erhält eine Vermittlungsgebühr." },
+      { "name": "Staking", "icon": "lock", "anteil": 4, "text": "Nutzer stellen Coins für Netzwerke bereit und erhalten Belohnungen, Exodus behält einen Teil." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 1, "text": "Beratung und weitere kleine Erlöse." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Umsatzes 2025 kamen aus dem Tausch von Coins?",
+    "antwort": 91,
+    "einheit": "%",
+    "text": "110,7 von 121,6 Mio. $ Umsatz stammten 2025 aus der Tausch-Vermittlung, also 91 %."
+  },
+  "staerken": [
+    { "icon": "key", "titel": "Selbstverwahrung", "kurz": "Nutzer halten ihre Schlüssel selbst.", "text": "Exodus verwahrt das Krypto-Geld der Kunden nicht selbst. Die Nutzer behalten die Kontrolle über ihre Coins und Schlüssel." },
+    { "icon": "users", "titel": "Zukauf im Zahlungsgeschäft", "kurz": "Monavate und Baanx seit Mai 2026.", "text": "Seit 1.5.2026 gehören Monavate und Baanx dazu (Kartenausgabe, Zahlungen). Exodus will die Kosten bis 2027 um rund 30 Mio. $ im Jahr senken." },
+    { "icon": "coin", "titel": "Eigene Krypto-Bestände", "kurz": "Digitale Werte von 25,3 Mio. $.", "text": "Ende September 2026 standen digitale Vermögenswerte von 25,3 Mio. $ in der Bilanz. Ihr Wert schwankt mit den Kryptokursen." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Abhängig vom Kryptomarkt", "kurz": "Fallende Kurse, weniger Tausch.", "text": "Im vierten Quartal 2025 sank der Umsatz um 34 % gegenüber dem Vorjahresquartal, als die Kryptokurse fielen." },
+    { "icon": "users", "titel": "Weniger aktive Nutzer", "kurz": "1,4 Mio. monatlich Ende Sept. 2026.", "text": "Ende September 2026 nutzten 1,4 Mio. Menschen die Wallet monatlich, nach 1,5 Mio. Ende 2025 und 2,3 Mio. Ende 2024." },
+    { "icon": "pct", "titel": "Hohe Verluste", "kurz": "59,0 Mio. $ Minus in neun Monaten.", "text": "Von Januar bis September 2026 lag der Nettoverlust bei 59,0 Mio. $ bei 81,5 Mio. $ Umsatz (Vorjahr 92,2 Mio. $). 2025 waren es 11,4 Mio. $ Verlust." }
+  ],
+  "quiz": {
+    "frage": "Womit verdient Exodus das meiste Geld?",
+    "optionen": ["Kontoführungsgebühren", "Tausch von Coins", "Werbung in der App"],
+    "richtig": 1,
+    "text": "Gut 91 % des Umsatzes 2025 kamen aus Gebühren für den Tausch von Coins."
+  },
+  "belege": [
+    { "titel": "Exodus Movement: Jahresbericht 2025 (Form 10-K, Umsatz nach Erlösarten)", "url": "https://www.sec.gov/Archives/edgar/data/1821534/000182153426000009/exod-20251231.htm", "abgerufen": "2026-12-07" },
+    { "titel": "Exodus: Ergebnisse viertes Quartal 2025 mit Rekord-Jahresumsatz (Mitteilung)", "url": "https://www.stocktitan.net/news/EXOD/exodus-reports-fourth-quarter-2025-results-with-record-full-year-m89919tlt9hv.html", "abgerufen": "2026-12-07" },
+    { "titel": "The Block: Exodus meldet 11 Mio. $ Nettoverlust 2025 trotz Rekordumsatz", "url": "https://www.theblock.co/post/393356/exodus-2025-net-loss", "abgerufen": "2026-12-07" },
+    { "titel": "Exodus Movement: Quartalsbericht 10-Q zum 30.9.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1821534/000162828026072336/exod-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Exodus: Ergebnisse drittes Quartal 2026 (SEC, 8-K Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1821534/000162828026072297/q32026-991xearningsrelease.htm", "abgerufen": "2026-12-09" }
+  ]
+}

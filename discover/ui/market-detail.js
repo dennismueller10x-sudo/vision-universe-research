@@ -290,12 +290,13 @@
         von = pts[0][0]; bis = pts[pts.length - 1][0];
         var perf = performanceText(c, pts, z);
         if (perf) kopfzeile.appendChild(el("p", { class: "dx-md-perf " + (perf.neutral ? "is-neutral" : perf.wert > 0 ? "is-up" : perf.wert < 0 ? "is-down" : "is-flat"), text: perf.text }));
-        var zone = c.tracker ? "America/New_York" : "Europe/Berlin";
+        /* Owner 10.12.2026: Uhrzeiten der Anzeige in deutscher Zeit, auch für US-Tracker (Sitzung und Datum bleiben New York). */
+        var zone = "Europe/Berlin";
         var tagVon = nyOderLokal(von, zone), tagBis = nyOderLokal(bis, zone);
         kopfzeile.appendChild(el("p", { class: "dx-md-spanne", text: aktiv === "1D"
           ? (tagVon === tagBis ? datumText(tagVon) + ", " + uhrzeit(von, zone) + "–" + uhrzeit(bis, zone)
                                : datumText(tagVon) + ", " + uhrzeit(von, zone) + " – " + datumText(tagBis) + ", " + uhrzeit(bis, zone)) +
-            " Uhr" + (c.tracker ? " New Yorker Zeit" : "")
+            " Uhr" + (c.tracker ? " deutscher Zeit" : "")
           : datumText(von) + " bis " + datumText(bis) + (teil ? " · kürzerer Zeitraum verfügbar" : "") }));
         var mobil = global.matchMedia && global.matchMedia("(max-width: 760px)").matches;
         var svg = MC.renderRange(pts, { width: mobil ? 390 : 1040, height: mobil ? 260 : 380, symbol: c.instrument.symbol,
@@ -366,7 +367,7 @@
       ? "Tageswerte und 5-Minuten-Kurse (Abruf alle 3 Stunden)" + (c.capabilities.realtimeCapability ? ", live während der regulären US-Sitzung" : "")
       : (FREQUENZ[c.data.frequency] || c.data.frequency));
     z("Handel", c.market.sessionProfile === "CRYPTO_24_7" ? "Rund um die Uhr, auch am Wochenende" :
-      c.market.sessionProfile === "US_EQUITY_ETF" ? "US-Börsensitzung 09:30–16:00 New York" :
+      c.market.sessionProfile === "US_EQUITY_ETF" ? "US-Börsensitzung 15:30–22:00 deutscher Zeit (09:30–16:00 New York)" :
       c.market.sessionProfile === "METALS_OTC_24_5" ? "Außerbörslich, werktags rund um die Uhr" :
       c.market.sessionProfile === "POLICY_EVENT" ? "Beschluss der Notenbank – kein Handel" :
       c.market.sessionProfile === "REFERENCE_DAILY" ? "Veröffentlichter Tageswert – kein laufender Handel" : null);

@@ -52,7 +52,10 @@ test('IN-3 · Wortwahl (docs/legal/WORTWAHL.md): keine Empfehlungs- oder Verspre
 test('IN-4 · Artikelseite: Kanonische Adresse, NewsArticle-JSON-LD, KI-Bild-Hinweis, Pflichthinweis, Quellenliste', () => {
   for (const a of artikel) {
     const html = read(`insights/${a.slug}/index.html`);
-    assert.match(html, new RegExp(`<link rel="canonical" href="https://research.visionuniverse.de/insights/${a.slug}/">`));
+    // Original ist www.visionuniverse.de/news/ (Owner 12.12.2026), research ist der Platzhalter der App.
+    assert.match(html, new RegExp(`<link rel="canonical" href="https://www.visionuniverse.de/news/${a.slug}/">`));
+    assert.ok(a.googleTitel && a.googleTitel.length <= 60, `${a.slug}: googleTitel fehlt oder ist länger als 60 Zeichen`);
+    assert.ok(html.includes(`<title>${a.googleTitel.replace(/&/g, '&amp;')}</title>`), `${a.slug}: Seitentitel ist nicht googleTitel`);
     const ld = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);
     assert.equal(ld['@type'], 'NewsArticle'); assert.equal(ld.datePublished.slice(0, 10), a.datum);
     assert.match(html, a.bild.typ === 'app' ? /<figcaption>Vision-Universe-App<\/figcaption>/ : a.bild.ki ? /<figcaption>KI-Bild<\/figcaption>/ : new RegExp(`<figcaption>Bild: ${a.bild.quelle}</figcaption>`));
@@ -65,9 +68,11 @@ test('IN-4 · Artikelseite: Kanonische Adresse, NewsArticle-JSON-LD, KI-Bild-Hin
   }
 });
 
-test('IN-5 · Übersicht, Reports, Feed und Sitemap nennen jeden Artikel und jeden Report', () => {
+test('IN-5 · Übersicht und Feed nennen jeden Artikel, die Sitemap jeden Report und keinen Artikel', () => {
   const hub = read('insights/index.html'), rep = read('insights/reports/index.html'), feed = read('insights/feed.xml'), map = read('insights/sitemap.xml');
-  for (const a of artikel) for (const t of [hub, feed, map]) assert.ok(t.includes(`/insights/${a.slug}/`), a.slug);
+  for (const a of artikel) for (const t of [hub, feed]) assert.ok(t.includes(`/insights/${a.slug}/`), a.slug);
+  // Artikel stehen nur in der www-Sitemap: ihre kanonische Adresse ist www.visionuniverse.de/news/<slug>/ (Owner 12.12.2026).
+  for (const a of artikel) assert.ok(!map.includes(`/insights/${a.slug}/`), `${a.slug}: gehört nicht in die research-Sitemap`);
   for (const r of loadReports()) { assert.ok(rep.includes(`href="${r.href}"`)); assert.ok(fs.existsSync('.' + r.href + 'index.html'), r.href); }
   assert.ok(map.includes('/insights/reports/'));
 });
@@ -111,11 +116,13 @@ test('IN-8 · News-Start nach Prototyp „App-Konzept 2“ (#news): Titelbild, R
   assert.ok(hub.includes(`<h1><a class="in-dehn" href="/insights/${artikel[0].slug}/">`), 'neuester Artikel im Titelbild');
   const heute = hub.slice(hub.indexOf('id="heute"'), hub.indexOf('id="magazin"'));
   assert.equal((heute.match(/class="in-art"/g) || []).length, Math.min(3, artikel.length - 1), 'drei Artikelzeilen unter „Heute“');
-  // Jede Zeile: Bild, Rubrik, Titel-Link, jede Aktie als Vorschau-Ziel mit Platz für die Tagesbewegung, Datum
+  // Jede Zeile: Bild, Rubrik, Titel-Link, jede Aktie mit Platz für die Tagesbewegung, Datum.
+  // Owner 13.12.2026: kein Link in die App (Testphase) - die Aktie ist Logo ohne Ziel.
   for (const a of artikel.slice(1)) {
     const z = hub.match(new RegExp(`<div class="in-art" data-in-tk="${a.ticker.join(' ')}">[\\s\\S]*?href="/insights/${a.slug}/"[\\s\\S]*?</time></div></div></div>`))?.[0] || '';
     assert.ok(z.includes('<img ') && z.includes(`<time class="in-zeit" datetime="${a.datum}">`), `${a.slug}: Zeile mit Bild und Datum`);
-    for (const t of a.ticker) assert.ok(z.includes(`href="/aktie/#/${t}" data-vu-stock="${t}" data-vu-stock-name="`) && z.includes(`data-in-chg="${t}"`), `${a.slug}: Aktie ${t}`);
+    for (const t of a.ticker) assert.ok(z.includes(`<span class="in-tkl" role="img" aria-label="`) && z.includes(`data-in-chg="${t}"`), `${a.slug}: Aktie ${t}`);
+    assert.ok(!z.includes('href="/aktie/'), `${a.slug}: kein Link in die App`);
   }
   // Aktienmagazin: Kachel mit Titelseite, Nummer, Seitenzahl, Lesefortschritt (news.js) und Knopf; „Alle Ausgaben“
   if (heft) {
@@ -132,12 +139,13 @@ test('IN-8 · News-Start nach Prototyp „App-Konzept 2“ (#news): Titelbild, R
   const heftSeite = pages[`insights/magazin/nr-${heft.nr}/index.html`];
   assert.match(stage(heftSeite, 'nacht'), /<h1>/);
   for (const [s] of heft.inhalt) assert.ok(heftSeite.includes(`<a class="in-seite" href="#s${String(s).padStart(2, '0')}">`) && heftSeite.includes(`<img id="s${String(s).padStart(2, '0')}"`));
-  // Artikel: Titelbild im Rahmen des Prototyps mit der einzigen h1, Aktien als Vorschau-Ziele
+  // Artikel: Titelbild im Rahmen des Prototyps mit der einzigen h1, Aktien ohne Ziel
   for (const a of artikel) {
     const html = pages[`insights/${a.slug}/index.html`];
     assert.equal((html.match(/<h1[ >]/g) || []).length, 1, `${a.slug}: genau eine h1`);
     assert.ok(html.includes('<div class="in-held in-held--artikel">') && html.includes(`<h1>${a.titel.replace(/&/g, '&amp;').replace(/"/g, '&quot;')}</h1>`), `${a.slug}: Titelbild`);
-    for (const t of a.ticker) assert.ok(html.includes(`data-vu-stock="${t}"`), `${a.slug}: ${t} als Vorschau-Ziel`);
+    /* Owner 13.12.2026: keine Aktien-Vorschau aus dem Artikel, solange die App in der Testphase ist. */
+    for (const t of a.ticker) assert.ok(html.includes(`data-in-chg="${t}"`) && !html.includes(`data-vu-stock="${t}"`), `${a.slug}: ${t} ohne Vorschau-Ziel`);
   }
   // Farben: Schwarz, Weiß, Graustufen, Neongrün, das Nachtschwarz der Bausteine und das Rot der Tagesbewegung (Owner 15.11.2026)
   for (const hex of read('insights/insights.css').match(/#[0-9a-f]{3,8}\b/gi) || []) {
@@ -169,6 +177,8 @@ test('IN-20 · Aufmacher ab 23.11.2026: 16:9, mindestens 1600 px breit, Themen u
   // wirken dort abgeschnitten oder unscharf. Ältere Artikel bleiben, wie sie sind.
   for (const a of artikel.filter((x) => x.datum >= '2026-11-23')) {
     assert.ok(Array.isArray(a.themen) && a.themen.length, `${a.slug}: "themen" fehlt (Themenwelten aus Discover, z. B. „Künstliche Intelligenz“)`);
+    // Nie App-Screens als Aufmacher (Owner 07.12.2026): ältere Artikel mit App-Aufmacher bleiben, neue nicht.
+    assert.ok(a.bild.typ !== 'app' || a.datum < '2026-12-07', `${a.slug}: App-Screens sind kein Aufmacher, Pressebild oder KI-Bild verwenden`);
     if (a.bild.typ === 'app' || !/\.jpe?g$/i.test(a.bild.src)) continue;
     const s = bildGroesse('.' + a.bild.src);
     assert.ok(s, `${a.slug}: Bildgröße nicht lesbar`);
@@ -199,4 +209,41 @@ test('IN-21 · jeder Artikel ist auch ohne App lesbar: eigene Seite unter www.vi
   const index = read('landing/news/index.html');
   assert.doesNotMatch(index, /href="https:\/\/research\.visionuniverse\.de\/insights\//, 'landing/news/index.html verlinkt noch in die App');
   for (const a of artikel.slice(0, 5)) assert.ok(index.includes(`href="/news/${a.slug}/"`) || index.includes(`href="../news/${a.slug}/"`), `landing/news/index.html verlinkt ${a.slug} nicht`);
+});
+
+test('IN-30 · Säulendiagramme: Höhe je Wert sichtbar (Owner 07.12.2026, alle Säulen gleich hoch war ein Fehler)', () => {
+  // Säule und Wert stehen in einer eigenen Spur, die die Resthöhe nimmt; stünde die Säule mit Prozenthöhe direkt neben
+  // Wert und Beschriftung, staucht Flexbox alle hohen Säulen auf dieselbe Höhe.
+  const app = read('insights/insights.css');
+  assert.match(app, /\.in-dia-spur\{flex:1 1 0;min-height:0;[^}]*position:relative/);
+  assert.match(app, /\.in-dia-saeule i\{position:absolute;bottom:0/);
+  const www = read('landing/web/news-artikel.css');
+  assert.match(www, /\.na-dia-spur\{flex:1 1 0;min-height:0;[^}]*position:relative/);
+  assert.match(www, /\.na-dia-sp i\{position:absolute;bottom:0/);
+  for (const a of loadArtikel().filter((x) => x.abschnitte.some((s) => s.diagramm))) {
+    const html = read(`insights/${a.slug}/index.html`);
+    if (html.includes('in-dia-saeule')) assert.match(html, /<div class="in-dia-saeule"><em class="in-dia-spur"><i /, `${a.slug}: Säule nicht in der Spur`);
+    const w = `landing/news/${a.slug}/index.html`;
+    if (fs.existsSync(w) && read(w).includes('na-dia-sp')) assert.match(read(w), /<div class="na-dia-sp"><em class="na-dia-spur"><i /, `${w}: Säule nicht in der Spur`);
+  }
+});
+
+test('IN-NOLINK · Keine Links in die App (Owner 13.12.2026: Testphase)', async () => {
+  const { readdirSync, readFileSync, existsSync } = await import('node:fs');
+  const wurzel = new URL('../../../', import.meta.url);
+  const research = new URL('insights/', wurzel), www = new URL('landing/news/', wurzel);
+  let n = 0;
+  for (const d of readdirSync(research, { withFileTypes: true })) {
+    const f = new URL(d.name + '/index.html', research);
+    if (!d.isDirectory() || !existsSync(f)) continue;
+    const html = readFileSync(f, 'utf8'); n += 1;
+    assert.ok(!/href="\/aktie\//.test(html) && !/class="in-phone" href=/.test(html), `insights/${d.name}: Link in die App`);
+  }
+  for (const d of readdirSync(www, { withFileTypes: true })) {
+    const f = new URL(d.name + '/index.html', www);
+    if (!d.isDirectory() || !existsSync(f)) continue;
+    assert.ok(!readFileSync(f, 'utf8').includes('href="https://research.visionuniverse.de'), `landing/news/${d.name}: Link nach research`);
+    n += 1;
+  }
+  assert.ok(n > 20);
 });

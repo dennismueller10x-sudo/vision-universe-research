@@ -1,0 +1,84 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "CW",
+  "stand": "2026-12-13",
+  "datenstand": "2026-09-30",
+  "hook": "Der Name stammt von den *Flugpionieren*. Heute zählen U-Boote.",
+  "satz": "Curtiss-Wright baut Pumpen, Ventile, Elektronik und Steuerungen für Kriegsschiffe, Flugzeuge, Panzer und Kernkraftwerke.",
+  "karte": "Technik für Marine und Kernkraft",
+  "bausteine": [
+    { "icon": "shield", "name": "Rüstung" },
+    { "icon": "bolt", "name": "Kernkraft" },
+    { "icon": "plane", "name": "Luftfahrt" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Marine und Energie", "icon": "bolt", "umsatz": 1503.0, "gewinn": 231.3, "text": "Pumpen, Ventile und Antriebe für U-Boote, Flugzeugträger und Kernkraftwerke. 1.503 Mio. $ Umsatz, 231 Mio. $ operativer Gewinn." },
+      { "name": "Rüstungselektronik", "icon": "chip", "umsatz": 1018.6, "gewinn": 278.0, "text": "Robuste Rechner, Sensoren und Turmantriebe für Flugzeuge und Fahrzeuge. 1.019 Mio. $ Umsatz, 278 Mio. $ operativer Gewinn." },
+      { "name": "Luftfahrt, Industrie", "icon": "plane", "umsatz": 976.8, "gewinn": 166.2, "text": "Stellantriebe, Sensoren und Oberflächenbehandlung für Flugzeuge und Maschinen. 977 Mio. $ Umsatz, 166 Mio. $ operativer Gewinn." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Marine (Rüstung)", "icon": "shield", "anteil": 27, "text": "Technik für U-Boote und Flugzeugträger der US-Marine. 942 Mio. $ Umsatz." },
+      { "name": "Militärluftfahrt", "icon": "plane", "anteil": 19, "text": "Elektronik und Bauteile für Kampfflugzeuge und Hubschrauber. 673 Mio. $ Umsatz." },
+      { "name": "Energie und Prozesse", "icon": "bolt", "anteil": 18, "text": "Vor allem Ausrüstung für Kernkraftwerke, dazu Ventile für die Prozessindustrie. 635 Mio. $." },
+      { "name": "Zivile Luftfahrt", "icon": "plane", "anteil": 12, "text": "Bauteile und Dienste für Verkehrsflugzeuge. 430 Mio. $ Umsatz." },
+      { "name": "Allgemeine Industrie", "icon": "gear", "anteil": 12, "text": "Steuerungen und Bauteile für Fahrzeuge und Maschinen. 412 Mio. $ Umsatz." },
+      { "name": "Heer (Rüstung)", "icon": "shield", "anteil": 12, "text": "Elektronik und Antriebe für Panzer und andere Fahrzeuge. 407 Mio. $ Umsatz." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz kommen aus Rüstung und Luftfahrt zusammen?",
+    "antwort": 70,
+    "einheit": "%",
+    "text": "2.451 von 3.498 Mio. $ Umsatz entfielen 2025 auf Rüstung und Luftfahrt, das sind 70 %."
+  },
+  "staerken": [
+    { "icon": "cal", "titel": "Volle Auftragsbücher", "kurz": "4,6 Mrd. $ Auftragsbestand.", "text": "Ende September 2026 lag der Auftragsbestand bei 4,6 Mrd. $, 12 % mehr als Ende 2025. Im dritten Quartal 2026 kamen Neuaufträge über 1,1 Mrd. $ herein, 15 % mehr als ein Jahr zuvor." },
+    { "icon": "lock", "titel": "Fest verbaut in Marineprogrammen", "kurz": "Seit den 1950ern Marinelieferant.", "text": "Curtiss-Wright nennt sich bevorzugter Lieferant von Ventilen und Pumpen für die Atomantriebe von U-Booten der US-Marine und liefert der Marine seit 1952." },
+    { "icon": "pct", "titel": "Hohe operative Marge", "kurz": "18 $ von 100 $ Umsatz bleiben.", "text": "2025 blieben bei 3,5 Mrd. $ Umsatz 634 Mio. $ operativer Gewinn, eine Marge von 18,1 %. Die Rüstungselektronik kam auf rund 27 %." }
+  ],
+  "risiken": [
+    { "icon": "bank", "titel": "Abhängig vom US-Haushalt", "kurz": "Der Staat ist der wichtigste Kunde.", "text": "Mehr als die Hälfte des Umsatzes hängt an Rüstungsprogrammen. Kürzungen, Verzögerungen im Haushalt oder gestrichene Programme treffen das Geschäft direkt." },
+    { "icon": "users", "titel": "Neue Führung", "kurz": "Chef und Finanzchef wechseln.", "text": "Ab 1. Januar 2027 führt Kevin Rayment als CEO, Lynn Bamford wird Executive Chair. Finanzchef Christopher Farkas geht Ende 2026 in den Ruhestand, ein Nachfolger wird gesucht." },
+    { "icon": "truck", "titel": "Lieferketten und Fachkräfte", "kurz": "Spezialteile, wenige Lieferanten.", "text": "Viele Bauteile kommen von wenigen zugelassenen Lieferanten. Engpässe bei Material oder Fachpersonal können Auslieferungen verzögern." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte verdient operativ am meisten?",
+    "optionen": ["Marine und Energie", "Rüstungselektronik", "Luftfahrt, Industrie"],
+    "richtig": 1,
+    "text": "Die Rüstungselektronik brachte 278 Mio. $ operativen Gewinn, obwohl Marine und Energie mehr Umsatz macht."
+  },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "bank", "titel": "Wer zahlt", "text": "Die US-Regierung und ihre Hauptauftragnehmer (47 % des Umsatzes 2025), dazu Luftfahrt und Energie." },
+      { "icon": "gear", "titel": "Wofür", "text": "Pumpen, Ventile, Elektronik und Steuerungen für Kriegsschiffe, Flugzeuge, Panzer und Kraftwerke." },
+      { "icon": "cal", "titel": "Wie das Geld fließt", "text": "Aufträge über 2 bis 5 Jahre; rund 51 % des Umsatzes 2025 verbucht Curtiss-Wright über die Laufzeit." }
+    ],
+    "beleg": [6]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Ventile und Pumpen für Atomantriebe der US-Marine liefert Curtiss-Wright laut eigener Angabe seit den 1950ern; das Marinegeschäft brachte 2025 941,7 Mio. $ Umsatz.",
+    "beleg": [6, 7]
+  },
+  "zuletzt": [
+    { "datum": "2026-10-05", "art": "chefwechsel", "text": "Finanzchef Farkas geht zum Jahresende in den Ruhestand; Gary Ogilby führt die Finanzen ab 6. Oktober kommissarisch.", "beleg": [4] },
+    { "datum": "2026-09-21", "art": "chefwechsel", "text": "Kevin Rayment wird am 1. Januar 2027 Konzernchef; Lynn Bamford wird Executive Chair.", "beleg": [3] }
+  ],
+  "belege": [
+    { "titel": "Curtiss-Wright: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, Sparten und Endmärkte)", "url": "https://www.sec.gov/Archives/edgar/data/26324/000162828026007480/ex991_cwxq425xearningsxpre.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Curtiss-Wright: Quartalsbericht drittes Quartal 2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/26324/000162828026070951/cw-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Curtiss-Wright: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/26324/000162828026070580/ex991_cwxq326xearnings.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Curtiss-Wright: Kevin Rayment wird CEO ab 01.01.2027 (Form 8-K, 21.09.2026)", "url": "https://www.sec.gov/Archives/edgar/data/26324/000162828026062997/cw-20260921.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Curtiss-Wright: Ruhestand des Finanzchefs (Form 8-K, 05.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/26324/000162828026065252/cw-20261005.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Curtiss-Wright Reports Fourth Quarter and Full Year 2025 Financial Results (Business Wire)", "url": "https://www.businesswire.com/news/home/20260211009664/en/Curtiss-Wright-Reports-Fourth-Quarter-and-Full-Year-2025-Financial-Results-Full-Year-2026-Outlook-Reflects-Higher-Sales-Operating-Margin-Expansion-Double-Digit-EPS-Growth-and-Strong-Free-Cash-Flow", "abgerufen": "2026-12-06" },
+    { "titel": "Curtiss-Wright: Jahresbericht 2025 (Form 10-K, Item 1 Business)", "url": "https://www.sec.gov/Archives/edgar/data/26324/000162828026007587/cw-20251231.htm", "abgerufen": "2026-12-13" },
+    { "titel": "Curtiss-Wright: Naval Defense (Firmenseite)", "url": "https://curtisswright.com/markets/defense/naval-defense", "abgerufen": "2026-12-13" }
+  ]
+}

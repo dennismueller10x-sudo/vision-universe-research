@@ -1,0 +1,114 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "KNX",
+  "stand": "2026-12-13",
+  "hook": "Die größte Lkw-Flotte Nordamerikas für *Komplettladungen*.",
+  "satz": "Eine US-Spedition, die mit eigenen Lkw ganze Ladungen, Stückgut, Containerverkehr mit der Bahn und vermittelte Frachten anbietet.",
+  "karte": "Lkw-Spedition",
+  "bausteine": [
+    { "icon": "truck", "name": "Komplettladung" },
+    { "icon": "box", "name": "Stückgut" },
+    { "icon": "globe", "name": "Vermittlung" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Truckload", "icon": "truck", "umsatz": 4865.0, "gewinn": 147.2, "text": "Ganze Lkw-Ladungen, auch gekühlt und als fester Fahrdienst. 4.865,0 Mio. $ Umsatz, 147,2 Mio. $ operativer Gewinn." },
+      { "name": "Stückgut (LTL)", "icon": "box", "umsatz": 1478.5, "gewinn": 39.0, "text": "Kleinere Sendungen mehrerer Kunden auf einem Lkw. 1.478,5 Mio. $ Umsatz, 39,0 Mio. $ operativer Gewinn." },
+      { "name": "Logistik", "icon": "globe", "umsatz": 570.3, "gewinn": 23.1, "text": "Vermittlung von Frachten an fremde Fuhrunternehmen. 570,3 Mio. $ Umsatz, 23,1 Mio. $ operativer Gewinn." },
+      { "name": "Intermodal", "icon": "loop", "umsatz": 364.9, "gewinn": -7.6, "text": "Container auf Bahn und Lkw kombiniert. 364,9 Mio. $ Umsatz, 7,6 Mio. $ operativer Verlust." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz blieben 2025 als operativer Gewinn?",
+    "antwort": 3,
+    "einheit": "%",
+    "text": "216,1 Mio. $ operativer Gewinn bei 7.469,7 Mio. $ Umsatz: knapp 3 %."
+  },
+  "staerken": [
+    { "icon": "truck", "titel": "Größte Komplettladungs-Flotte", "kurz": "Über 20.000 Zugmaschinen im Truckload.", "text": "Knight-Swift betreibt nach eigener Angabe die größte Flotte für Komplettladungen in Nordamerika: rund 14.500 Zugmaschinen im Fernverkehr und fast 5.900 im festen Fahrdienst." },
+    { "icon": "up", "titel": "Gewinn zieht 2026 an", "kurz": "Operativer Gewinn mehr als verdreifacht.", "text": "Im 3. Quartal 2026 stieg der Umsatz um 14,2 % auf 2.200,9 Mio. $. Der operative Gewinn lag bei 178,7 Mio. $ nach 50,3 Mio. $ ein Jahr zuvor, vor allem durch höhere Frachtraten im Truckload." },
+    { "icon": "dots", "titel": "Mehrere Standbeine", "kurz": "Lkw, Stückgut, Bahn, Vermittlung.", "text": "Vier Sparten bedienen unterschiedliche Kundenwünsche. Kunden können vieles aus einer Hand buchen." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Schwankender Frachtmarkt", "kurz": "Frachtraten folgen der Wirtschaft.", "text": "2025 sank der Truckload-Umsatz auf 4.865,0 Mio. $. Die Erholung im 3. Quartal 2026 kam vor allem über höhere Preise. Dreht der Lkw-Markt wieder, fallen auch die Raten." },
+    { "icon": "pct", "titel": "Dünne Marge", "kurz": "Wenig Puffer bei Kostenanstieg.", "text": "Vom Umsatz blieben 2025 nur knapp 3 % als operativer Gewinn, im 3. Quartal 2026 rund 8 %. Höhere Löhne, Diesel- oder Versicherungskosten schlagen schnell durch." },
+    { "icon": "bank", "titel": "Schulden", "kurz": "Rund 2,1 Mrd. $ Nettoschulden.", "text": "Ende September 2026 lagen die Nettoschulden bei 2,1 Mrd. $. Im Mai 2026 kamen Wandelanleihen über 1,5 Mrd. $ mit 1 % Zins und Fälligkeit 2031 dazu; damit wurden Kredite getilgt." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte hat 2025 operativ Verlust gemacht?",
+    "optionen": ["Truckload", "Intermodal", "Stückgut (LTL)"],
+    "richtig": 1,
+    "text": "Intermodal (Bahn und Lkw) hatte 7,6 Mio. $ operativen Verlust bei 364,9 Mio. $ Umsatz."
+  },
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "users",
+        "titel": "Wer zahlt",
+        "text": "Versender von Waren; der größte Kunde brachte 2025 13,1 % des Umsatzes, die zehn größten 34,8 %."
+      },
+      {
+        "icon": "truck",
+        "titel": "Wofür",
+        "text": "Lkw-Transport ganzer Ladungen, dazu Stückgut, Container mit Bahn und vermittelte Fracht."
+      },
+      {
+        "icon": "wallet",
+        "titel": "Wie das Geld fließt",
+        "text": "Bezahlt wird nach Streckenlänge; ein Dieselzuschlag gibt Kostenanstiege großteils weiter."
+      }
+    ],
+    "beleg": [
+      5
+    ]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Frachtkunden können Ladungen bei vielen Fuhrbetrieben bestellen: Service, Kapazität und Preis zählen; die operative Marge fiel von 16,1 % (2021) auf 2,9 % (2025).",
+    "worauf": [
+      {
+        "icon": "chart",
+        "titel": "Frachtraten",
+        "text": "Der Gewinn folgt den Preisen: Im 3. Quartal 2026 stieg der operative Gewinn auf 178,7 Mio. $ nach 50,3 Mio. $."
+      },
+      {
+        "icon": "scale",
+        "titel": "Preisdruck",
+        "text": "Bei schwacher Nachfrage zählt der Preis mehr; Wettbewerber senken laut Bericht Raten, um Ladungen zu gewinnen."
+      },
+      {
+        "icon": "users",
+        "titel": "Große Kunden",
+        "text": "Die zehn größten Kunden stehen für 34,8 % des Umsatzes 2025, der größte allein für 13,1 %."
+      }
+    ],
+    "beleg": [
+      5,
+      6,
+      0
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-10-21",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Umsatz 2.200,9 Mio. $, plus 14,2 %; operativer Gewinn 178,7 Mio. $ nach 50,3 Mio. $.",
+      "beleg": [
+        0
+      ]
+    }
+  ],
+  "belege": [
+    { "titel": "Knight-Swift: Ergebnisse drittes Quartal 2026 (Pressemitteilung, 21.10.2026)", "url": "https://s24.q4cdn.com/286931391/files/doc_earnings/2026/q3/earnings-result/Third-Quarter-2026-Earnings.pdf", "abgerufen": "2026-12-09" },
+    { "titel": "Knight-Swift: Quartalsbericht 10-Q zum 30.09.2026", "url": "https://www.sec.gov/Archives/edgar/data/1492691/000149269126000069/knx-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Knight-Swift: Platzierung der Wandelanleihen 2031 (Business Wire, 05.05.2026)", "url": "https://www.businesswire.com/news/home/20260505943966/en", "abgerufen": "2026-12-09" },
+    { "titel": "Knight-Swift: Ergebnisse viertes Quartal 2025 (Pressemitteilung mit Jahreszahlen je Sparte)", "url": "https://s24.q4cdn.com/286931391/files/doc_earnings/2025/q4/earnings-result/Fourth-Quarter-2025-Earnings.pdf", "abgerufen": "2026-12-06" },
+    { "titel": "Knight-Swift: Telefonkonferenz zum vierten Quartal 2025 (21.01.2026)", "url": "https://s24.q4cdn.com/286931391/files/doc_events/2026/Jan/21/Knight-Swift-Transportation-4th-Quarter-2025-Earnings-Call-January-21-2026.pdf", "abgerufen": "2026-12-06" },
+    { "titel": "Knight-Swift: Jahresbericht 2025 (Form 10-K, Item 1 Business, Competition, Customers)", "url": "https://www.sec.gov/Archives/edgar/data/1492691/000149269126000016/knx-20251231.htm", "abgerufen": "2026-12-13" },
+    { "titel": "SEC: Jahreskennzahlen aus XBRL (companyfacts)", "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001492691.json", "abgerufen": "2026-12-13" }
+  ],
+  "datenstand": "2026-09-30"
+}

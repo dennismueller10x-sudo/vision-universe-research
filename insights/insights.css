@@ -416,11 +416,13 @@ html[data-vu-bleed] .in-body{padding-top:0!important}
 .in-dia-kopf span{font-size:12px;color:var(--vu-mute);white-space:nowrap}
 .in-dia-fuss{margin:10px 0 0;font-size:11.5px;color:var(--vu-mute);line-height:1.35}
 .in-dia-saeulen{display:flex;align-items:flex-end;gap:8px;height:190px}
-.in-dia-saeule{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px}
-.in-dia-saeule i{display:block;width:100%;max-width:56px;border-radius:8px 8px 3px 3px;background:var(--vu-ink)}
+.in-dia-saeule{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;padding-top:20px}
+/* Säulenhöhe: die Spur nimmt die Resthöhe, die Säule steht darin mit ihrem Anteil (sonst staucht Flexbox alle hohen Säulen auf gleiche Höhe, 07.12.2026) */
+.in-dia-spur{flex:1 1 0;min-height:0;width:100%;position:relative;display:block;font-style:normal}
+.in-dia-saeule i{position:absolute;bottom:0;left:50%;transform:translateX(-50%);display:block;width:100%;max-width:56px;border-radius:8px 8px 3px 3px;background:var(--vu-ink)}
 .in-dia-saeule i.hi,.in-dia-zeile i.hi{background:var(--vu-lime)}
-.in-dia-saeule b{font-size:12.5px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
-.in-dia-saeule span{font-size:11.5px;color:var(--vu-mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.in-dia-saeule b{position:absolute;left:50%;transform:translate(-50%,-4px);font-size:12.5px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
+.in-dia-saeule span{font-size:11.5px;color:var(--vu-mute);text-align:center;line-height:1.15;max-width:100%;overflow-wrap:anywhere}
 .in-dia-zeilen{display:grid;gap:8px}
 .in-dia-zeile{display:grid;grid-template-columns:minmax(0,38%) 1fr auto;align-items:center;gap:10px}
 .in-dia-zeile span{font-size:13px;font-weight:700;line-height:1.2;overflow-wrap:anywhere}

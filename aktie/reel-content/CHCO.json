@@ -1,0 +1,52 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "CHCO",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
+  "hook": "Von 100 $ Bilanzsumme bleiben fast *2 $* Gewinn im Jahr.",
+  "satz": "Regionalbank aus Charleston, West Virginia, mit 95 Filialen in West Virginia, Kentucky, Virginia und Ohio.",
+  "karte": "Regionalbank aus West Virginia",
+  "bausteine": [
+    { "icon": "bank", "name": "Kredite" },
+    { "icon": "wallet", "name": "Einlagen" },
+    { "icon": "card", "name": "Karten" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsüberschuss", "icon": "bank", "anteil": 75, "text": "Zinsen aus Krediten und Anlagen minus Zinsen für Einlagen: 236,4 Mio. $." },
+      { "name": "Kontogebühren", "icon": "wallet", "anteil": 10, "text": "Gebühren für Konten und Zahlungsverkehr: 30,0 Mio. $." },
+      { "name": "Bankkarten", "icon": "card", "anteil": 9, "text": "Erträge aus dem Kartengeschäft: 28,7 Mio. $." },
+      { "name": "Vermögensverwaltung", "icon": "chart", "anteil": 4, "text": "Gebühren aus Vermögens- und Anlageverwaltung: 12,3 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 2, "text": "Übrige Erträge, unter anderem aus bankeigenen Lebensversicherungen." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent ihrer Erträge gab die Bank 2025 für den laufenden Betrieb aus?",
+    "antwort": 48,
+    "einheit": "%",
+    "text": "Die Aufwandsquote lag 2025 bei 48,2 %. Gut die Hälfte der Erträge blieb vor Kreditvorsorge und Steuern."
+  },
+  "staerken": [
+    { "icon": "pct", "titel": "Hohe Rentabilität", "kurz": "1,98 % auf die Bilanzsumme.", "text": "In den ersten neun Monaten 2026 erzielte die Bank 1,98 % Rendite auf das Gesamtkapital und 20,3 % auf das materielle Eigenkapital. Der Gewinn lag bei 99,6 Mio. $." },
+    { "icon": "gear", "titel": "Schlanke Kosten", "kurz": "Aufwandsquote 48,0 %.", "text": "Für 1 $ Ertrag gab die Bank im dritten Quartal 2026 rund 48 Cent an Betriebskosten aus. Im Gesamtjahr 2025 lag die Quote bei 48,2 %." },
+    { "icon": "wallet", "titel": "Breite Einlagenbasis", "kurz": "5,36 Mrd. $ Kundeneinlagen.", "text": "Ende September 2026 lagen die Einlagen mit 5,36 Mrd. $ deutlich über den Krediten von 4,55 Mrd. $." }
+  ],
+  "risiken": [
+    { "icon": "pin", "titel": "Regionale Abhängigkeit", "kurz": "Nur vier Bundesstaaten.", "text": "Das Geschäft konzentriert sich auf West Virginia, Kentucky, Virginia und Ohio. Läuft die Wirtschaft dort schlecht, leiden Kredite und Einlagen." },
+    { "icon": "pct", "titel": "Abhängig von Zinsen", "kurz": "Drei Viertel der Erträge sind Zinsen.", "text": "Rund 75 % der Erträge 2025 waren Zinsüberschuss. Ändern sich die Zinsen, verschiebt sich die Zinsmarge von 4,04 % im dritten Quartal 2026." },
+    { "icon": "card", "titel": "Kreditausfälle", "kurz": "Kunden können ausfallen.", "text": "Mit 4,55 Mrd. $ an Krediten Ende September 2026 trägt die Bank das Risiko, dass Kunden in einer schwachen Wirtschaft nicht zurückzahlen." }
+  ],
+  "quiz": {
+    "frage": "In wie vielen US-Bundesstaaten hat City National Filialen?",
+    "optionen": ["Zwei", "Vier", "Sieben"],
+    "richtig": 1,
+    "text": "95 Filialen in West Virginia, Kentucky, Virginia und Ohio (Stand drittes Quartal 2026)."
+  },
+  "belege": [
+    { "titel": "City Holding Company: Ergebnisse drittes Quartal 2026 (Pressemitteilung, Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/726854/000072685426000190/chco09-30x2026exhibit991.htm", "abgerufen": "2026-12-09" },
+    { "titel": "City Holding Company: Quartalsbericht drittes Quartal 2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/726854/000072685426000194/chco-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "City Holding Company: Rekordergebnis 2025 (Pressemitteilung, 21.01.2026)", "url": "https://www.financialcontent.com/article/bizwire-2026-1-21-city-holding-company-announces-record-annual-earnings", "abgerufen": "2026-12-06" },
+    { "titel": "City Holding Company Announces Record Annual Earnings (Business Wire)", "url": "https://www.businesswire.com/news/home/20260121941582/en/City-Holding-Company-Announces-Record-Annual-Earnings", "abgerufen": "2026-12-06" }
+  ]
+}

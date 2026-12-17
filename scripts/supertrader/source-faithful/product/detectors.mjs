@@ -241,7 +241,11 @@ function detectKkBreakout(sec, ctx) {
   const momentumMet = fin(m?.bestPercentile) && m.bestPercentile >= KK_MOMENTUM_INTERPRETATION.threshold;
   const el = momentumMet ? KK_BREAKOUT_ADAPTER.eligibility({ setup, bars, i, cfg: KK_REFERENCE_CONFIG }) : null;
   const MA = (id) => maOf(KK_MODEL_ASSUMPTIONS, id);
-  const plan = el?.order ? {
+  // Plan-Referenz ist der Schluss am Stichtag, der Stop das Tagestief: schliesst der Titel auf dem Tief, liegt der Stop nicht
+  // unter dem Einstieg (Vertrag PLAN_STOP_NOT_BELOW_ENTRY). Dann kein Plan, sondern der Sperrgrund wie in der Variante
+  // BREAKOUT_DAY_CLOSE (KK-012, nie ein engerer Ersatzstop); Fall MOD 2026-12-09 (Schluss = Tief = 251).
+  const stopBelowRef = !el?.order || (fin(el.order.stop) && bars[i].close > el.order.stop);
+  const plan = el?.order && stopBelowRef ? {
     lifecycleKey: 'KK_BREAKOUT', variantId: 'REF',
     entry: { type: 'ON_OPEN_NEXT_SESSION (reference = as-of close)', trigger: bars[i].close }, stop: el.order.stop,
     sizing: { method: 'RISK_0.005 (MA-KK-RISK-FRACTION)', riskFraction: KK_REFERENCE_CONFIG.sizing.riskFraction },
@@ -257,7 +261,7 @@ function detectKkBreakout(sec, ctx) {
     levels: { breakoutLevel: r4(setup.level) },
     features: { momentum: m ? { p1m: r4(m.p1m), p3m: r4(m.p3m), p6m: r4(m.p6m), best: r4(m.bestPercentile), r1m: r4(m.r1m), r3m: r4(m.r3m), r6m: r4(m.r6m) } : null, momentumInterpretation: KK_MOMENTUM_INTERPRETATION.id, setupProxy: KK_REFERENCE_CONFIG.setupProxy, priorMove: r4(setup.priorMove), higherLows: ev.higherLows, ma10Rising: setup.ma10Rising, ma20Rising: setup.ma20Rising, adr20: r4(setup.adr20) },
     pivot: { level: r4(setup.level), kind: 'CONSOLIDATION_10_LEVEL (MA-KK-SETUP-PROXY)', distance: r4(pct(bars[i].close, setup.level)) },
-    plan, planBlockers: plan ? [] : momentumMet ? (el?.blockers ?? []).map((b) => b.code) : ['KK_MOMENTUM_BELOW_P98_INTERPRETATION'],
+    plan, planBlockers: plan ? [] : momentumMet ? [...(el?.blockers ?? []).map((b) => b.code), ...(stopBelowRef ? [] : ['STOP_NOT_BELOW_ENTRY'])] : ['KK_MOMENTUM_BELOW_P98_INTERPRETATION'],
   };
 }
 

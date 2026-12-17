@@ -1,0 +1,22 @@
+{
+  "job_id": "insights-2026-12-10-micron",
+  "purpose": "Insights 10.12.2026 Frühlauf: Micron, Ende der Rückkaufsperre aus den CHIPS-Act-Förderverträgen, Rückkaufrahmen 35 Mrd. $, Speicherchips für KI. Der Bildserver assets.micron.com lehnt automatische Abrufe ab (Request Rejected); daher KI-Bilder eigens für den Artikel nach Skill insights-tageslauf Stufe 3 (dauerhafte Owner-Freigabe 10.11.2026, Owner 07.12.2026: nie App-Bild als Aufmacher), Limit 0,30 USD.",
+  "images": [
+    {
+      "id": "speicherchips-reinraum",
+      "model": "qwen-image-3",
+      "aspect_ratio": "16:9",
+      "resolution": "2k",
+      "negative_prompt": "text, letters, numbers, logo, watermark, brand name, emblem, flag, face, recognizable person, cartoon, fantasy, hologram, gloomy",
+      "prompt": "Wide editorial photograph inside a semiconductor memory chip cleanroom with warm amber safety lighting: in the foreground a robotic arm holds a shimmering silicon wafer patterned with hundreds of memory dies, beside it a tray of stacked high-bandwidth memory chip packages; in the background rows of large white wafer processing tools and overhead wafer transport rails, a technician in a full white cleanroom suit far away and seen from behind. Precise, calm, premium finance magazine look, the scene fills the frame edge to edge, high detail, photorealistic, no text, no logos."
+    },
+    {
+      "id": "chipfabrik-baustelle",
+      "model": "qwen-image-3",
+      "aspect_ratio": "16:9",
+      "resolution": "2k",
+      "negative_prompt": "text, letters, numbers, logo, watermark, brand name, emblem, flag, face, recognizable person, cartoon, fantasy, gloomy, night",
+      "prompt": "Wide editorial aerial photograph of a huge semiconductor factory under construction in a dry high-desert valley with mountains on the horizon on a clear morning: massive steel frame cleanroom buildings, several tall construction cranes, concrete foundations, rows of trucks and building materials, a finished modern white fab building beside the site. Calm, factual, premium finance magazine look, soft sunlight, the scene fills the frame edge to edge, high detail, photorealistic, no text, no logos."
+    }
+  ]
+}

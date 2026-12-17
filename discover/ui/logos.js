@@ -167,7 +167,15 @@
     return p;
   }
 
+  /** Pfad des quadratischen Logos (oder null), sobald die Liste da ist - fuer Koepfe, die vor der Liste gezeichnet werden. */
+  function src(symbol) {
+    return new Promise(function (ok) {
+      var los = function () { ok(symbol && files && files[symbol] ? BASE + files[symbol] : null); };
+      if (files) los(); else warten.push(los);
+    });
+  }
+
   var D = (global.VUDiscover = global.VUDiscover || {});
-  D.Logos = { mark: mark, credit: credit, creditLine: creditLine, initial: initial };
+  D.Logos = { mark: mark, credit: credit, creditLine: creditLine, initial: initial, src: src };
   if (global.document) laden();
 })(typeof window !== "undefined" ? window : globalThis);
