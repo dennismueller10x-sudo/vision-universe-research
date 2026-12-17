@@ -14,6 +14,7 @@
 
    Unterbefehle:
      klassifiziere --base=<sha> [--head=HEAD] [--list=<datei>] [--fenster=ja|nein|auto]   gibt FAST, FULL oder AUFSCHUB aus (+ Grund), schreibt name-status
+     datenzweig-live --data=<zweig-dir> --site=<paket>   legt Im Blick (LIVE_BRANCH_IDS) aus data/live ueber das Paket, Ausgabe geaendert=<n>
      overlay --repo=<dir> --site=<dir> [--list=<datei>]           Intraday- und Datendateien ueber das Paket legen
      smoke --repo=<dir> --site=<dir> [--list=<datei>]             Pruefsumme, Schema, JSON, ein Seitenaufruf
    ========================================================================= */
@@ -122,6 +123,44 @@ export function klassifiziere(changed, {fenster = false} = {}) {
 }
 
 const sha256 = (buf) => createHash('sha256').update(buf).digest('hex');
+
+/* DATENZWEIG IM SCHNELLWEG (17.12.2026, Befund Freshness-Monitor 16.12. 17:45/19:45 UTC): "Im Blick" (discover/live/*) liegt nur im
+   Datenzweig data/live (core/registry/data-branch.json, discoverImBlickLive, BRANCH_ONLY). Der Schnellweg verglich nur main und sah
+   die Slots I1 (16:06) und I2 (18:06) nie; erst das Sammelrelease 21:30 legte den Zweig ueber das Paket. Die Seite zeigte die ganze
+   Sitzung den Nachtlauf-Stand. Jetzt legt der Schnellweg die Dateien dieser Datenarten aus dem Zweig ueber das Basis-Paket, wenn sie
+   sich unterscheiden und der Vertrag (domains.json: Zeitstempel, Datensaetze) nicht aelter ist als im Paket. */
+export const LIVE_BRANCH_IDS = ['discoverImBlickLive'];
+export async function datenzweigLive(data, site, {ids = LIVE_BRANCH_IDS} = {}) {
+  const reg = JSON.parse(readFileSync(new URL('../../core/registry/data-branch.json', import.meta.url), 'utf8'));
+  const domains = JSON.parse(readFileSync(new URL('../../core/registry/domains.json', import.meta.url), 'utf8'));
+  const {contractFor, inspect} = await import('./overlay-data-branch.mjs');
+  const out = [];
+  for (const id of ids) {
+    const d = (reg.domains || []).find((x) => x.id === id);
+    if (!d || (d.prefixes || []).length) { out.push({id, status: 'NICHT_UNTERSTUETZT'}); continue; }
+    const paths = d.paths || [];
+    const vertrag = paths.find((p) => contractFor(domains, p)) || null;
+    const neu = {};
+    for (const p of paths) { const f = resolve(data, p); if (existsSync(f)) neu[p] = await readFile(f); }
+    if (vertrag === null || !neu[vertrag]) { out.push({id, status: 'ZWEIG_FEHLT'}); continue; }
+    const c = contractFor(domains, vertrag), z = inspect(neu[vertrag], c);
+    if (!z.ok) { out.push({id, status: 'ZWEIG_UNGUELTIG', reason: z.reason}); continue; }
+    const altPfad = resolve(site, vertrag), alt = existsSync(altPfad) ? inspect(await readFile(altPfad), c) : null;
+    if (alt && alt.ok && alt.ts && z.ts && z.ts < alt.ts) { out.push({id, status: 'ZWEIG_AELTER', zweig: z.ts, paket: alt.ts}); continue; }
+    const kopiert = [];
+    for (const p of paths) {
+      if (!neu[p]) continue;
+      try { JSON.parse(neu[p].toString('utf8')); } catch { continue; }
+      const ziel = resolve(site, p);
+      if (existsSync(ziel) && sha256(await readFile(ziel)) === sha256(neu[p])) continue;
+      await mkdir(resolve(ziel, '..'), {recursive: true});
+      await writeFile(ziel, neu[p]);
+      kopiert.push(p);
+    }
+    out.push({id, status: kopiert.length ? 'UEBERNOMMEN' : 'UNVERAENDERT', kopiert, stand: z.ts});
+  }
+  return {geaendert: out.reduce((n, x) => n + ((x.kopiert || []).length), 0), datenarten: out};
+}
 async function walk(dir, base = dir, out = []) {
   for (const e of await readdir(dir, {withFileTypes: true})) {
     const p = join(dir, e.name);
@@ -219,6 +258,10 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       if (arg('list')) await writeFile(arg('list'), status);
       console.log(k.mode + ' ' + k.reason);
       if (process.env.GITHUB_OUTPUT) await writeFile(process.env.GITHUB_OUTPUT, 'mode=' + k.mode + '\n', {flag: 'a'});
+    } else if (cmd === 'datenzweig-live') {
+      const r = await datenzweigLive(arg('data'), arg('site'));
+      console.log(JSON.stringify(r));
+      if (process.env.GITHUB_OUTPUT) await writeFile(process.env.GITHUB_OUTPUT, 'geaendert=' + r.geaendert + '\n', {flag: 'a'});
     } else if (cmd === 'overlay') {
       console.log(JSON.stringify(await overlay(arg('repo', '.'), arg('site'), arg('list') ? leseListe(readFileSync(arg('list'), 'utf8')) : [])));
     } else if (cmd === 'smoke') {
