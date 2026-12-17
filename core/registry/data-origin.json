@@ -1,10 +1,10 @@
 {
   "schema": "vu-data-origin-1",
   "purpose": "EINE Stelle, an der je Datenbaum entschieden wird, von welcher Basis-URL der Browser ihn laedt (Owner 30.11.2026: Auslieferung unter 1 GB durch Umzug grosser Datenbaeume auf einen Objektspeicher). Die Daten bleiben im Repository und bei ihren Erzeugern; umgezogen wird nur die AUSLIEFERUNG. Werkzeug: scripts/vu2/data-origin.mjs, Browser: core/data-origin.js, Vertragstest DX: core/tests/data-origin.test.mjs, Betrieb: docs/operations/RUNBOOK.md §14.",
-  "enabled": false,
+  "enabled": true,
   "strip": false,
   "mode": "cross-origin",
-  "base": "",
+  "base": "https://daten.visionuniverse.de",
   "keyPrefix": "site/",
   "slots": 2,
   "cacheControl": "public, max-age=600",
@@ -12,7 +12,7 @@
     "enabled": "false = alles wie heute: kein Hochladen, kein Zeiger, keine Aenderung an einer Seite, die Baeume liegen im Pages-Paket. true = der Release laedt die Baeume in den Objektspeicher, prueft sie und schreibt den Zeiger core/data-origin.json ins Paket.",
     "strip": "nur mit enabled, und nur bei Paid-Plan oder Spitzentag aller Worker-Aufrufe (14 Tage) unter 50 % des Free-Kontingents (Monitor worker-kontingent, RUNBOOK §14, Steuerung 17.12.2026). false = Probebetrieb: die Baeume liegen ZUSAETZLICH weiter im Pages-Paket, der Browser faellt bei einem Fehler des Objektspeichers auf den heutigen Pfad zurueck. true = die Baeume werden nach der Pruefung aus dem Paket genommen; erst dann sinkt die Paketgroesse, und die Groessengrenze sizeLimitWhenStripped gilt.",
     "mode": "cross-origin = eigene Datendomain (base = https://<domain>); der Bau setzt in jede Seite den Umleiter core/data-origin.js. same-origin = dieselbe Herkunft (research.visionuniverse.de liegt hinter Cloudflare, eine Regel oder ein Worker bedient die Pfade der Baeume aus dem Objektspeicher); base bleibt leer, keine Seite aendert sich.",
-    "base": "nur cross-origin: https-Herkunft ohne Pfad und ohne Schraegstrich am Ende. Pilot: https://daten.visionuniverse.de (Worker workers/vu-daten, Bucket vu-daten, Owner-Freigabe 17.12.2026); leer, solange enabled false ist.",
+    "base": "nur cross-origin: https-Herkunft ohne Pfad und ohne Schraegstrich am Ende. Pilot: https://daten.visionuniverse.de (Worker workers/vu-daten, Bucket vu-daten, Owner-Freigabe 17.12.2026); Stufe 1 seit 17.12.2026 (Steuerung): enabled true, strip false, Pages-Rueckfall bleibt.",
     "slots": "zwei unveraenderlich benannte Ablagen (site/slot-0, site/slot-1). Ein Release schreibt in die Ablage, die NICHT live ist, prueft sie und veroeffentlicht erst dann den Zeiger mit dem Pages-Paket; offene Tabs lesen bis zum uebernaechsten Release die alte Ablage weiter.",
     "cacheControl": "wie GitHub Pages heute (max-age=600): gleiche Frische wie bisher."
   },
