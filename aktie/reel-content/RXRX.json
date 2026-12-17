@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "RXRX",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Ein Labor, das über *2 Millionen* Experimente pro Woche schafft.",
   "satz": "Ein US-Biotechunternehmen, das mit Laborrobotern, eigenen Daten und KI nach neuen Medikamenten sucht, vor allem gegen Krebs und seltene Krankheiten.",
@@ -33,10 +33,36 @@
     "richtig": 1,
     "text": "74,3 von 74,7 Mio. $ kamen aus Forschungsvereinbarungen mit Partnern, der Rest aus Fördergeldern."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Pharmapartner wie Roche und Sanofi: Vorauszahlung, dann Zahlungen bei Meilensteinen." },
+      { "icon": "brain", "titel": "Wofür", "text": "Labordaten und KI-Modelle, um Wirkstoffe zu finden, für Partner und eigene Programme." },
+      { "icon": "flask", "titel": "Wie das Geld fließt", "text": "Heute aus Partnerverträgen; Produktumsatz erst nach einer Zulassung, laut Bericht Jahre entfernt." }
+    ],
+    "beleg": [0, 2]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Kein Wirkstoff ist zugelassen, Patente schützen noch kein Produkt am Markt: Der Umsatz 2025 (74,7 Mio. $) kam fast nur aus Partnerverträgen.",
+    "worauf": [
+      { "icon": "flask", "titel": "Studienphase", "text": "REC-4881 (FAP) ist in Phase 1b/2, ein Gespräch mit der FDA zum Zulassungsweg läuft; REC-1245 in Phase 1/2." },
+      { "icon": "dollar", "titel": "Geld", "text": "561,5 Mio. $ Barmittel (30.09.2026); nach der Aktienausgabe im Oktober reicht es laut Firma bis 2029." },
+      { "icon": "users", "titel": "Partnerzahlungen", "text": "Sanofi zahlte bisher 144 Mio. $, Roche 150 Mio. $ im Voraus. Weiteres hängt an Meilensteinen." }
+    ],
+    "beleg": [0, 2, 4]
+  },
+  "zuletzt": [
+    { "datum": "2026-10-31", "art": "chefwechsel", "text": "Fred Hassan wird Vorsitzender des Verwaltungsrats; das Gremium wächst von 9 auf 10 Mitglieder.", "beleg": [3] },
+    { "datum": "2026-10-15", "art": "boerse", "text": "Aktienausgabe: 61,5 Mio. Aktien zu 3,25 $, brutto rund 200 Mio. $; Geld reicht laut Firma bis 2029.", "beleg": [4, 2] },
+    { "datum": "2026-09-15", "art": "sonstiges", "text": "Tempus zahlt 12 Mio. $ für eine Lizenz auf Recursions RNA-Modell; Recursions Jahresgebühren an Tempus sinken auf je 14 Mio. $.", "beleg": [5] }
+  ],
   "belege": [
     { "titel": "Recursion Pharmaceuticals: Jahresbericht 2025 (Form 10-K, Plattform, Pipeline, Partner, Finanzen)", "url": "https://www.sec.gov/Archives/edgar/data/1601830/000160183026000039/rxrx-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "Recursion Pharmaceuticals: Ergebnisse Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1601830/000160183026000038/exhibit991-10xk25.htm", "abgerufen": "2026-12-06" },
     { "titel": "Recursion Pharmaceuticals: Quartalsbericht zum 30. September 2026 (Form 10-Q, Zahlen, Partnerzahlungen, Aktienausgabe)", "url": "https://www.sec.gov/Archives/edgar/data/1601830/000160183026000145/rxrx-20260930.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Recursion Pharmaceuticals: Mitteilung vom 2. November 2026 (Form 8-K, Fred Hassan wird Vorsitzender des Verwaltungsrats)", "url": "https://www.sec.gov/Archives/edgar/data/1601830/000160183026000144/rxrx-20261031.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Recursion Pharmaceuticals: Mitteilung vom 2. November 2026 (Form 8-K, Fred Hassan wird Vorsitzender des Verwaltungsrats)", "url": "https://www.sec.gov/Archives/edgar/data/1601830/000160183026000144/rxrx-20261031.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Recursion Pharmaceuticals: Aktienausgabe und Barmittel (Form 8-K, 15.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1601830/000160183026000128/rxrx-20261015.htm", "abgerufen": "2026-12-17" },
+    { "titel": "Recursion Pharmaceuticals: Vereinbarungen mit Tempus AI (Form 8-K, 15.09.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1601830/000160183026000112/rxrx-20260915.htm", "abgerufen": "2026-12-17" }
   ]
 }

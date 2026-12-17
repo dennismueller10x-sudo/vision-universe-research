@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "AGIO",
-  "stand": "2026-12-09",
+  "stand": "2026-12-17",
   "datenstand": "2026-09-30",
   "hook": "Gibt im Quartal mehr für Forschung aus, als sie *umsetzt*.",
   "satz": "Biotech-Firma mit Medikamenten gegen seltene erbliche Blutkrankheiten: Pyruvatkinase-Mangel und Thalassämie.",
@@ -33,9 +33,32 @@
     "richtig": 0,
     "text": "AQVESME behandelt Blutarmut bei Erwachsenen mit Alpha- oder Beta-Thalassämie."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "health", "titel": "Wer zahlt", "text": "Krankenversicherer und Staat zahlen; Agios verkauft an wenige Spezialapotheken und Großhändler."},
+      {"icon": "drop", "titel": "Wofür", "text": "Tabletten mit Mitapivat gegen PK-Mangel (PYRUKYND) und Thalassämie (AQVESME)."},
+      {"icon": "loop", "titel": "Wie das Geld fließt", "text": "Je abgegebener Packung, nach Rabatten: 120,9 Mio. $ Produkterlös in den ersten neun Monaten 2026."}
+    ],
+    "beleg": [3, 4]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Mitapivat behandelt seltene Blutkrankheiten; die Patente laufen laut Bericht mindestens 2030 bis 2042. PYRUKYND-Umsatz 2023 bis 2025: 26,8, 36,5 und 54,0 Mio. $.",
+    "vergleich": [
+      {"name": "Merck und BMS", "text": "Im Jahresbericht genannt, mit Reblozyl als bereits zugelassener Therapie bei Blutarmut."},
+      {"name": "Novo Nordisk", "text": "Im Jahresbericht genannt: entwickelt mit Etavopivat einen weiteren PK-Aktivator."}
+    ],
+    "beleg": [3, 0]
+  },
+  "zuletzt": [
+    {"datum": "2026-11-05", "art": "ergebnis", "text": "3. Quartal 2026: Umsatz 55,4 Mio. $ (Vorjahr 12,9), Nettoverlust 65,0 Mio. $, Geld und Wertpapiere 907,0 Mio. $.", "beleg": [2, 4]}
+  ],
   "belege": [
     { "titel": "Agios: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.biospace.com/press-releases/agios-reports-fourth-quarter-and-full-year-2025-financial-results-and-provides-business-update", "abgerufen": "2026-12-06" },
     { "titel": "Agios: PYRUKYND-Umsatz 20,0 Mio. $ im 4. Quartal und 54,0 Mio. $ im Gesamtjahr (Barchart)", "url": "https://www.barchart.com/story/news/177931/agios-reports-fourth-quarter-and-full-year-2025-financial-results-and-provides-business-update", "abgerufen": "2026-12-06" },
-    { "titel": "Agios: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1439222/000143922226000129/agio-110526xfyxex991earnin.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Agios: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1439222/000143922226000129/agio-110526xfyxex991earnin.htm", "abgerufen": "2026-12-09" },
+    {"titel": "Agios: Jahresbericht 2025 (Form 10-K, Business, Competition, Patente)", "url": "https://www.sec.gov/Archives/edgar/data/1439222/000143922226000025/agio-20251231.htm", "abgerufen": "2026-12-17"},
+    {"titel": "Agios: Quartalsbericht bis 30.09.2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/1439222/000143922226000131/agio-20260930.htm", "abgerufen": "2026-12-17"}
   ]
 }
