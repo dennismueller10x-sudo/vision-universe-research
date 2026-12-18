@@ -67,20 +67,43 @@
   {
    "type": "COST_CHANGE",
    "symbol": null,
-   "count": 509,
+   "count": 508,
    "relevance": "LOW",
    "asOf": "2026-03-26",
-   "text": "509 weitere Listings mit geänderter Expense Ratio laut US-Prospekt (z. B. FXED, YOLO, BBP, SNAV, PJFV).",
+   "text": "508 weitere Listings mit geänderter Expense Ratio laut US-Prospekt (z. B. FXED, YOLO, BBP, SNAV, PJFV).",
    "category": "PRODUCT_CHANGE"
   },
   {
-   "type": "DATA_REVIEW",
-   "symbol": null,
-   "count": 6,
-   "relevance": "LOW",
+   "type": "REMOVED",
+   "symbol": "AFRU",
+   "text": "AFRU ist nicht mehr im Verzeichnis des Anbieters.",
    "asOf": "2026-12-15",
-   "text": "6 Listings haben die Datenprüfung bestanden und sind jetzt vollständig analysierbar (z. B. CATG, CRCO, FLXI, GIGL, NEMD).",
-   "category": "DATA_UPDATE"
+   "category": "PRODUCT_CHANGE",
+   "relevance": "LOW"
+  },
+  {
+   "type": "REMOVED",
+   "symbol": "STSM",
+   "text": "STSM ist nicht mehr im Verzeichnis des Anbieters.",
+   "asOf": "2026-12-15",
+   "category": "PRODUCT_CHANGE",
+   "relevance": "LOW"
+  },
+  {
+   "type": "REMOVED",
+   "symbol": "TEUP",
+   "text": "TEUP ist nicht mehr im Verzeichnis des Anbieters.",
+   "asOf": "2026-12-15",
+   "category": "PRODUCT_CHANGE",
+   "relevance": "LOW"
+  },
+  {
+   "type": "REMOVED",
+   "symbol": "ULTI",
+   "text": "ULTI ist nicht mehr im Verzeichnis des Anbieters.",
+   "asOf": "2026-12-15",
+   "category": "PRODUCT_CHANGE",
+   "relevance": "LOW"
   }
  ],
  "unmonitored": [
@@ -110,59 +133,33 @@
  },
  "rawEvents": [
   {
-   "type": "STATUS_CHANGE",
-   "symbol": "CATG",
-   "from": "REVIEW",
-   "to": "ACTIVE",
-   "text": "Status von CATG: REVIEW → ACTIVE.",
+   "type": "REMOVED",
+   "symbol": "AFRU",
+   "text": "AFRU ist nicht mehr im Verzeichnis des Anbieters.",
    "asOf": "2026-12-15",
    "category": "PRODUCT_CHANGE"
   },
   {
-   "type": "STATUS_CHANGE",
-   "symbol": "CRCO",
-   "from": "REVIEW",
-   "to": "ACTIVE",
-   "text": "Status von CRCO: REVIEW → ACTIVE.",
+   "type": "REMOVED",
+   "symbol": "STSM",
+   "text": "STSM ist nicht mehr im Verzeichnis des Anbieters.",
    "asOf": "2026-12-15",
    "category": "PRODUCT_CHANGE"
   },
   {
-   "type": "STATUS_CHANGE",
-   "symbol": "FLXI",
-   "from": "REVIEW",
-   "to": "ACTIVE",
-   "text": "Status von FLXI: REVIEW → ACTIVE.",
+   "type": "REMOVED",
+   "symbol": "TEUP",
+   "text": "TEUP ist nicht mehr im Verzeichnis des Anbieters.",
    "asOf": "2026-12-15",
    "category": "PRODUCT_CHANGE"
   },
   {
-   "type": "STATUS_CHANGE",
-   "symbol": "GIGL",
-   "from": "REVIEW",
-   "to": "ACTIVE",
-   "text": "Status von GIGL: REVIEW → ACTIVE.",
-   "asOf": "2026-12-15",
-   "category": "PRODUCT_CHANGE"
-  },
-  {
-   "type": "STATUS_CHANGE",
-   "symbol": "NEMD",
-   "from": "REVIEW",
-   "to": "ACTIVE",
-   "text": "Status von NEMD: REVIEW → ACTIVE.",
-   "asOf": "2026-12-15",
-   "category": "PRODUCT_CHANGE"
-  },
-  {
-   "type": "STATUS_CHANGE",
-   "symbol": "NGHT",
-   "from": "REVIEW",
-   "to": "ACTIVE",
-   "text": "Status von NGHT: REVIEW → ACTIVE.",
+   "type": "REMOVED",
+   "symbol": "ULTI",
+   "text": "ULTI ist nicht mehr im Verzeichnis des Anbieters.",
    "asOf": "2026-12-15",
    "category": "PRODUCT_CHANGE"
   }
  ],
- "costEvents": 514
+ "costEvents": 513
 }

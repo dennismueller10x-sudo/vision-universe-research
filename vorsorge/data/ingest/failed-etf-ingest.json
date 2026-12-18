@@ -1,9 +1,25 @@
 {
  "schemaVersion": "vu-vorsorge-failed-ingest-1.0.0",
- "count": 102,
+ "count": 107,
  "failed": [
   {
    "symbol": "158060",
+   "endpoint": "prices",
+   "status": 200,
+   "reason": "NO_PRICES",
+   "retryable": false,
+   "attempts": 1
+  },
+  {
+   "symbol": "158091",
+   "endpoint": "prices",
+   "status": 200,
+   "reason": "NO_PRICES",
+   "retryable": false,
+   "attempts": 1
+  },
+  {
+   "symbol": "158110",
    "endpoint": "prices",
    "status": 200,
    "reason": "NO_PRICES",
@@ -44,6 +60,14 @@
   },
   {
    "symbol": "561860",
+   "endpoint": "prices",
+   "status": 200,
+   "reason": "NO_PRICES",
+   "retryable": false,
+   "attempts": 1
+  },
+  {
+   "symbol": "562210",
    "endpoint": "prices",
    "status": 200,
    "reason": "NO_PRICES",
@@ -427,6 +451,14 @@
    "attempts": 1
   },
   {
+   "symbol": "ISESF",
+   "endpoint": "prices",
+   "status": 200,
+   "reason": "NO_PRICES_AFTER_GAP",
+   "retryable": false,
+   "attempts": 1
+  },
+  {
    "symbol": "ISVDF",
    "endpoint": "prices",
    "status": 200,
@@ -748,6 +780,14 @@
   },
   {
    "symbol": "VVPL",
+   "endpoint": "prices",
+   "status": 200,
+   "reason": "NO_PRICES",
+   "retryable": false,
+   "attempts": 1
+  },
+  {
+   "symbol": "WAGI",
    "endpoint": "prices",
    "status": 200,
    "reason": "NO_PRICES",
