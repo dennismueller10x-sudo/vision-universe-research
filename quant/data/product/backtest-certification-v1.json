@@ -1,6 +1,6 @@
 {
  "schemaVersion": "backtest-certification-1.0.0",
- "generatedAt": "2026-12-18T00:32:11.696Z",
+ "generatedAt": "2026-12-18T07:07:35.371Z",
  "asOf": "2026-12-18",
  "methodology": "backtest-certification-1.1.0",
  "kinds": [
@@ -334,7 +334,7 @@
        "label": "Unabhängigkeit der Fälle",
        "category": "QUALITY",
        "state": "PASS",
-       "value": "1848 Wochen, 142 Quartale, effektiv ≈ 21175 unabhängige Fälle",
+       "value": "1848 Wochen, 142 Quartale, effektiv ≈ 21174 unabhängige Fälle",
        "required": null,
        "reason": null
       },
@@ -401,7 +401,7 @@
       "uniquePeriods": 1848,
       "independentClusters": 142,
       "clusterUnit": "Quartal",
-      "effectiveN": 21175,
+      "effectiveN": 21174,
       "designEffect": 4.11
      },
      "returnType": "TOTAL_RETURN",
@@ -411,7 +411,7 @@
       "delta": -0.0138,
       "ci": [
        -0.02,
-       -0.0075
+       -0.0076
       ]
      }
     },
@@ -522,7 +522,7 @@
        "label": "Unabhängigkeit der Fälle",
        "category": "QUALITY",
        "state": "PASS",
-       "value": "1849 Wochen, 142 Quartale, effektiv ≈ 25687 unabhängige Fälle",
+       "value": "1849 Wochen, 142 Quartale, effektiv ≈ 25680 unabhängige Fälle",
        "required": null,
        "reason": null
       },
@@ -610,7 +610,7 @@
       "uniquePeriods": 1849,
       "independentClusters": 142,
       "clusterUnit": "Quartal",
-      "effectiveN": 25687,
+      "effectiveN": 25680,
       "designEffect": 3.38
      },
      "returnType": "TOTAL_RETURN",
@@ -619,7 +619,7 @@
       "base": 0.5708,
       "delta": -0.003,
       "ci": [
-       -0.0086,
+       -0.0087,
        0.0027
       ]
      }
@@ -731,7 +731,7 @@
        "label": "Unabhängigkeit der Fälle",
        "category": "QUALITY",
        "state": "PASS",
-       "value": "1848 Wochen, 142 Quartale, effektiv ≈ 28067 unabhängige Fälle",
+       "value": "1848 Wochen, 142 Quartale, effektiv ≈ 28080 unabhängige Fälle",
        "required": null,
        "reason": null
       },
@@ -805,8 +805,8 @@
       "uniquePeriods": 1848,
       "independentClusters": 142,
       "clusterUnit": "Quartal",
-      "effectiveN": 28067,
-      "designEffect": 3.01
+      "effectiveN": 28080,
+      "designEffect": 3
      },
      "returnType": "TOTAL_RETURN",
      "baseRate": {
@@ -814,7 +814,7 @@
       "base": 0.5695,
       "delta": -0.0118,
       "ci": [
-       -0.0172,
+       -0.0173,
        -0.0064
       ]
      }
@@ -926,7 +926,7 @@
        "label": "Unabhängigkeit der Fälle",
        "category": "QUALITY",
        "state": "PASS",
-       "value": "1847 Wochen, 142 Quartale, effektiv ≈ 27803 unabhängige Fälle",
+       "value": "1847 Wochen, 142 Quartale, effektiv ≈ 27817 unabhängige Fälle",
        "required": null,
        "reason": null
       },
@@ -1021,7 +1021,7 @@
       "uniquePeriods": 1847,
       "independentClusters": 142,
       "clusterUnit": "Quartal",
-      "effectiveN": 27803,
+      "effectiveN": 27817,
       "designEffect": 3.02
      },
      "returnType": "TOTAL_RETURN",
@@ -1142,7 +1142,7 @@
        "label": "Unabhängigkeit der Fälle",
        "category": "QUALITY",
        "state": "PASS",
-       "value": "1842 Wochen, 142 Quartale, effektiv ≈ 11762 unabhängige Fälle",
+       "value": "1842 Wochen, 142 Quartale, effektiv ≈ 11766 unabhängige Fälle",
        "required": null,
        "reason": null
       },
@@ -1230,7 +1230,7 @@
       "uniquePeriods": 1842,
       "independentClusters": 142,
       "clusterUnit": "Quartal",
-      "effectiveN": 11762,
+      "effectiveN": 11766,
       "designEffect": 4.7
      },
      "returnType": "TOTAL_RETURN",
@@ -1247,7 +1247,7 @@
    ],
    "source": {
     "asOf": "2026-12-18",
-    "generatedAt": "2026-12-18T00:30:02.530Z",
+    "generatedAt": "2026-12-18T07:05:41.013Z",
     "returnType": "TOTAL_RETURN",
     "studySchemaVersion": "signal-backtest-study-2.0.0",
     "studyEngineVersion": "signal-backtest-2.0.0",
@@ -1257,8 +1257,8 @@
     "benchmarkContract": "benchmark-contract-1.0.0",
     "totalReturnCoverage": {
      "unit": "SECURITY_PRICE_SERIES",
-     "titles": 5591,
-     "withTotalReturn": 5473,
+     "titles": 5590,
+     "withTotalReturn": 5472,
      "share": 0.979,
      "minimumShare": 0.95
     },
@@ -1548,7 +1548,7 @@
    },
    "replay": {
     "role": "PIT-Nachweis der Engine (rekonstruiert, keine Ergebnisquelle)",
-    "parity": "8809/8809",
+    "parity": "8811/8811",
     "mismatches": 0
    }
   },
