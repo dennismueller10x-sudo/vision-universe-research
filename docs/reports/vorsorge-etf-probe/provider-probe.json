@@ -1,0 +1,2729 @@
+{
+ "schema": "vu-vorsorge-etf-provider-probe-1",
+ "erstellt": "2026-12-18T06:56:49.370Z",
+ "forschung": "Forschung, nicht veroeffentlicht",
+ "hinweis": "Keine Kurse; je Anbieter nur Symbol, Zeitraum, Anzahl Handelstage und groesste Luecke.",
+ "zusammenfassung": {
+  "fehlt-bei-marketstack": {
+   "anzahl": 24,
+   "marketstackNachpruefung": 0,
+   "twelveData": 0,
+   "fmp": 0
+  },
+  "gegenprobe-gefunden": {
+   "anzahl": 6,
+   "marketstackNachpruefung": 6,
+   "twelveData": 0,
+   "fmp": 0
+  }
+ },
+ "anfragen": {
+  "marketstack": 168,
+  "twelveData": 93,
+  "fmp": 96
+ },
+ "etfEndpunkte": {
+  "SXR8": {
+   "fmpInfo": {
+    "fehler": "Limit Reach . Please upgrade your plan or visit our documentation for more details at https://site.financialmodelingprep.com/",
+    "http": 429
+   },
+   "fmpHoldings": {
+    "fehler": "Limit Reach . Please upgrade your plan or visit our documentation for more details at https://site.financialmodelingprep.com/",
+    "http": 429
+   },
+   "twelveDataComposition": {
+    "fehler": "/etfs/world/composition is available exclusively with ultra or enterprise plans. Consider upgrading your API Key now at https://twelvedata.com/pricing",
+    "http": 403
+   }
+  },
+  "SXRV": {
+   "fmpInfo": {
+    "fehler": "Limit Reach . Please upgrade your plan or visit our documentation for more details at https://site.financialmodelingprep.com/",
+    "http": 429
+   },
+   "fmpHoldings": {
+    "fehler": "Limit Reach . Please upgrade your plan or visit our documentation for more details at https://site.financialmodelingprep.com/",
+    "http": 429
+   },
+   "twelveDataComposition": {
+    "fehler": "/etfs/world/composition is available exclusively with ultra or enterprise plans. Consider upgrading your API Key now at https://twelvedata.com/pricing",
+    "http": 403
+   }
+  },
+  "VWCE": {
+   "fmpInfo": {
+    "fehler": "Limit Reach . Please upgrade your plan or visit our documentation for more details at https://site.financialmodelingprep.com/",
+    "http": 429
+   },
+   "fmpHoldings": {
+    "fehler": "Limit Reach . Please upgrade your plan or visit our documentation for more details at https://site.financialmodelingprep.com/",
+    "http": 429
+   },
+   "twelveDataComposition": {
+    "fehler": "/etfs/world/composition is available exclusively with ultra or enterprise plans. Consider upgrading your API Key now at https://twelvedata.com/pricing",
+    "http": 403
+   }
+  }
+ },
+ "jeIsin": [
+  {
+   "isin": "IE00097WZHZ9",
+   "kuerzel": "FTSS",
+   "rolle": "fehlt-bei-marketstack",
+   "gruppen": [
+    "trade-republic"
+   ],
+   "anbieter": "ISHARES",
+   "xetraErsterHandel": "2026-05-12",
+   "marketstack": {
+    "suche_isin": {
+     "treffer": 0,
+     "beispiele": []
+    },
+    "suche_kuerzel": {
+     "treffer": 2,
+     "beispiele": [
+      "FTSSF | OTCM | Electra Battery Materials Corp",
+      "FTSSF | IEX | FIRST COBALT CORP"
+     ]
+    },
+    "suche_name": {
+     "treffer": 0,
+     "beispiele": []
+    },
+    "ticker_DE": {
+     "fehler": "not_found_error",
+     "http": 404
+    },
+    "eodLatest_DE": {
+     "fehler": "no_valid_symbols_provided",
+     "http": 422
+    },
+    "eodLatest_XETRA": {
+     "fehler": "no_valid_symbols_provided",
+     "http": 422
+    },
+    "eodLatest_F": {
+     "fehler": "no_valid_symbols_provided",
+     "http": 422
+    }
+   },
+   "twelveData": {
+    "suche_isin": {
+     "treffer": 6,
+     "beispiele": [
+      "FTAW | XLON | LSE | GBP | ETF",
+      "FTSS | XETR | XETR | EUR | ETF",
+      "FTEW | XMIL | MTA | EUR | ETF",
+      "FTAE | XAMS | Euronext | EUR | ETF",
+      "FTAW | XSWX | SIX | CHF | ETF",
+      "FTSS | XHAM | XHAM | EUR | ETF"
+     ]
+    },
+    "suche_kuerzel": {
+     "treffer": 5,
+     "beispiele": [
+      "FTSS | XETR | XETR | EUR | ETF",
+      "FTSS | XDUS | XDUS | EUR | ETF",
+      "FTSS | XMUN | Munich | EUR | ETF",
+      "FTSS | XHAM | XHAM | EUR | ETF",
+      "FTSS | XHAN | XHAN | EUR | ETF"
+     ]
+    },
+    "historie": {
+     "symbol": "FTSS",
+     "fehler": "This symbol is available starting with the Grow or Venture plan. Consider upgrading now at https://twelvedata.com/pricing",
+     "http": 404
+    }
+   },
+   "fmp": {
+    "suche_isin": {
+     "fehler": "Restricted Endpoint: This endpoint is not available under your current subscription please visit our subscription page to upgrade your plan at https://financial",
+     "http": 402
+    },
+    "suche_kuerzel": {
+     "treffer": 0,
+     "beispiele": []
+    },
+    "historie": {
+     "symbol": "FTSS.DE",
+     "fehler": "Premium Query Parameter: 'Special Endpoint : This value set for 'symbol' is not available under your current subscription please visit our subscription page to ",
+     "http": 402
+    }
+   },
+   "ergebnis": {
+    "marketstack": false,
+    "twelveData": false,
+    "fmp": false
+   }
+  },
+  {
+   "isin": "IE000SNWS0L0",
+   "kuerzel": "IG3A",
+   "rolle": "fehlt-bei-marketstack",
+   "gruppen": [
+    "trade-republic"
+   ],
+   "anbieter": "ISHARES",
+   "xetraErsterHandel": "2025-10-29",
+   "marketstack": {
+    "suche_isin": {
+     "treffer": 0,
+     "beispiele": []
+    },
+    "suche_kuerzel": {
+     "treffer": 0,
+     "beispiele": []
+    },
+    "suche_name": {
+     "treffer": 0,
+     "beispiele": []
+    },
+    "ticker_DE": {
+     "fehler": "not_found_error",
+     "http": 404
+    },
+    "eodLatest_DE": {
+     "fehler": "no_valid_symbols_provided",
+     "http": 422
+    },
+    "eodLatest_XETRA": {
+     "fehler": "no_valid_symbols_provided",
+     "http": 422
+    },
+    "eodLatest_F": {
+     "fehler": "no_valid_symbols_provided",
+     "http": 422
+    }
+   },
+   "twelveData": {
+    "suche_isin": {
+     "treffer": 6,
+     "beispiele": [
+      "IG3A | XETR | XETR | EUR | ETF",
+      "SAAI | XAMS | Euronext | USD | ETF",
+      "IG3A | XMUN | Munich | EUR | ETF",
+      "IG3A | XDUS | XDUS | EUR | ETF",
+      "IG3A | XHAM | XHAM | EUR | ETF",
+      "IG3A | XHAN | XHAN | EUR | ETF"
+     ]
+    },
+    "suche_kuerzel": {
+     "treffer": 5,
+     "beispiele": [
+      "IG3A | XETR | XETR | EUR | ETF",
+      "IG3A | XMUN | Munich | EUR | ETF",
+      "IG3A | XDUS | XDUS | EUR | ETF",
+      "IG3A | XHAM | XHAM | EUR | ETF",
+      "IG3A | XHAN | XHAN | EUR | ETF"
+     ]
+    },
+    "historie": {
+     "symbol": "IG3A",
+     "fehler": "This symbol is available starting with the Grow or Venture plan. Consider upgrading now at https://twelvedata.com/pricing",
+     "http": 404
+    }
+   },
+   "fmp": {
+    "suche_isin": {
+     "fehler": "Restricted Endpoint: This endpoint is not available under your current subscription please visit our subscription page to upgrade your plan at https://financial",
+     "http": 402
+    },
+    "suche_kuerzel": {
+     "treffer": 0,
+     "beispiele": []
+    },
+    "historie": {
+     "symbol": "IG3A.DE",
+     "fehler": "Premium Query Parameter: 'Special Endpoint : This value set for 'symbol' is not available under your current subscription please visit our subscription page to ",
+     "http": 402
+    }
+   },
+   "ergebnis": {
+    "marketstack": false,
+    "twelveData": false,
+    "fmp": false
+   }
+  },
+  {
+   "isin": "IE000XSFZL82",
+   "kuerzel": "E600",
+   "rolle": "fehlt-bei-marketstack",
+   "gruppen": [
+    "trade-republic",
+    "scalable-capital"
+   ],
+   "anbieter": "ISHARES",
+   "xetraErsterHandel": "2026-08-07",
+   "marketstack": {
+    "suche_isin": {
+     "treffer": 0,
+     "beispiele": []
+    },
+    "suche_kuerzel": {
+     "treffer": 0,
+     "beispiele": []
+    },
+    "suche_name": {
+     "treffer": 0,
+     "beispiele": []
+    },
+    "ticker_DE": {
+     "fehler": "not_found_error",
+     "http": 404
+    },
+    "eodLatest_DE": {
+     "fehler": "no_valid_symbols_provided",
+     "http": 422
+    },
+    "eodLatest_XETRA": {
+     "fehler": "no_valid_symbols_provided",
+     "http": 422
+    },
+    "eodLatest_F": {
+     "fehler": "no_valid_symbols_provided",
+     "http": 422
+    }
+   },
+   "twelveData": {
+    "suche_isin": {
+     "treffer": 5,
+     "beispiele": [
+      "E600 | XETR | XETR | EUR | ETF",
+      "E600 | XMUN | Munich | EUR | ETF",
+      "E600 | XHAM | XHAM | EUR | ETF",
+      "E600 | XHAN | XHAN | EUR | ETF",
+      "E600 | XDUS | XDUS | EUR | ETF"
+     ]
+    },
+    "suche_kuerzel": {
+     "treffer": 8,
+     "beispiele": [
+      "E600 | XETR | XETR | EUR | ETF",
+      "E600 | XDUS | XDUS | EUR | ETF",
+      "E600 | XHAN | XHAN | EUR | ETF",
+      "E600 | XHAM | XHAM | EUR | ETF",
+      "E600 | XMUN | Munich | EUR | ETF",
+      "FLYP6 | XETR | XETR | EUR | ETF",
+      "FSTXH | XETR | XETR | EUR | ETF",
+      "STXH | XDUS | XDUS | EUR | ETF"
+     ]
+    },
+    "historie": {
+     "symbol": "E600",
+     "fehler": "This symbol is available starting with the Grow or Venture plan. Consider upgrading now at https://twelvedata.com/pricing",
+     "http": 404
+    }
+   },
+   "fmp": {
+    "suche_isin": {
+     "fehler": "Restricted Endpoint: This endpoint is not available under your current subscription please visit our subscription page to upgrade your plan at https://financial",
+     "http": 402
+    },
+    "suche_kuerzel": {
+     "treffer": 0,
+     "beispiele": []
+    },
+    "historie": {
+     "symbol": "E600.DE",
+     "fehler": "Premium Query Parameter: 'Special Endpoint : This value set for 'symbol' is not available under your current subscription please visit our subscription page to ",
+     "http": 402
+    }
+   },
+   "ergebnis": {
+    "marketstack": false,
+    "twelveData": false,
+    "fmp": false
+   }
+  },
+  {
+   "isin": "IE000L6ZMMC4",
+   "kuerzel": "ALLW",
+   "rolle": "fehlt-bei-marketstack",
+   "gruppen": [
+    "trade-republic",
+    "scalable-capital"
+   ],
+   "anbieter": "XTRACKERS",
+   "xetraErsterHandel": "2026-04-20",
+   "marketstack": {
+    "suche_isin": {
+     "treffer": 0,
+     "beispiele": []
+    },
+    "suche_kuerzel": {
+     "treffer": 9,
+     "beispiele": [
+      "002231.XSHE | XSHE | Allwin Telecommunication Company Ltd",
+      "ALLWF | PSGM | Allied Minds Plc",
+      "ALLWF | IEX | Allied Minds plc",
+      "002231 | IEX | Allwin Telecommunication Company Ltd",
+      "ALLW.INDX | INDX | SPDR BRIDGEWATER ALL WEATHER ETF ",
+      "300458.SZ | XSHE | Allwinner Technology Co.,Ltd.",
+      "002231.SZ | XSHE | Allwin Telecommunication Co., Ltd.",
+      "AWLRF | OTCQ | Allweiler Ag"
+     ]
+    },
+    "suche_name": {
+     "treffer": 0,
+     "beispiele": []
+    },
+    "ticker_DE": {
+     "fehler": "not_found_error",
+     "http": 404
+    },
+    "eodLatest_DE": {
+     "fehler": "no_valid_symbols_provided",
+     "http": 422
+    },
+    "eodLatest_XETRA": {
+     "fehler": "no_valid_symbols_provided",
+     "http": 422
+    },
+    "eodLatest_F": {
+     "fehler": "no_valid_symbols_provided",
+     "http": 422
+    }
+   },
+   "twelveData": {
+    "suche_isin": {
+     "treffer": 9,
+     "beispiele": [
+      "ALLW | XETR | XETR | EUR | ETF",
+      "ALLW | XMIL | MTA | EUR | ETF",
+      "ALLW | XLON | LSE | USD | ETF",
+      "ALLG | XLON | LSE | GBP | ETF",
+      "XALL | XSWX | SIX | CHF | ETF",
+      "ALLW | XMUN | Munich | EUR | ETF",
+      "ALLW | XHAN | XHAN | EUR | Common Stock",
+      "ALLW | XDUS | XDUS | EUR | ETF"
+     ]
+    },
+    "suche_kuerzel": {
+     "treffer": 30,
+     "beispiele": [
+      "ALLW | XNMS | NASDAQ | USD | ETF",
+      "ALLW | XETR | XETR | EUR | ETF",
+      "ALLW | XMIL | MTA | EUR | ETF",
+      "ALLW | XLON | LSE | USD | ETF",
+      "ALLW | XMUN | Munich | EUR | ETF",
+      "ALLW | IEXG | IEX | USD | ETF",
+      "ALLW | XHAN | XHAN | EUR | Common Stock",
+      "ALLW | XDUS | XDUS | EUR | ETF"
+     ]
+    },
+    "historie": {
+     "symbol": "ALLW",
+     "fehler": "This symbol is available starting with the Grow or Venture plan. Consider upgrading now at https://twelvedata.com/pricing",
+     "http": 404
+    }
+   },
+   "fmp": {
+    "suche_isin": {
+     "fehler": "Restricted Endpoint: This endpoint is not available under your current subscription please visit our subscription page to upgrade your plan at https://financial",
+     "http": 402
+    },
+    "suche_kuerzel": {
+     "treffer": 2,
+     "beispiele": [
+      "ALLW | NASDAQ | USD",
+      "ALLWF | OTC | USD"
+     ]
+    },
+    "historie": {
+     "symbol": "ALLW.DE",
+     "fehler": "Premium Query Parameter: 'Special Endpoint : This value set for 'symbol' is not available under your current subscription please visit our subscription page to ",
+     "http": 402
+    }
+   },
+   "ergebnis": {
+    "marketstack": false,
+    "twelveData": false,
+    "fmp": false
+   }
+  },
+  {
+   "isin": "IE000HY30YW6",
+   "kuerzel": "X50U",
+   "rolle": "fehlt-bei-marketstack",
+   "gruppen": [
+    "trade-republic",
+    "scalable-capital"
+   ],
+   "anbieter": "XTRACKERS",
+   "xetraErsterHandel": "2025-07-31",
+   "marketstack": {
+    "suche_isin": {
+     "treffer": 0,
+     "beispiele": []
+    },
+    "suche_kuerzel": {
+     "treffer": 0,
+     "beispiele": []
+    },
+    "suche_name": {
+     "treffer": 0,
+     "beispiele": []
+    },
+    "ticker_DE": {
+     "fehler": "not_found_error",
+     "http": 404
+    },
+    "eodLatest_DE": {
+     "fehler": "no_valid_symbols_provided",
+     "http": 422
+    },
+    "eodLatest_XETRA": {
+     "fehler": "no_valid_symbols_provided",
+     "http": 422
+    },
+    "eodLatest_F": {
+     "fehler": "no_valid_symbols_provided",
+     "http": 422
+    }
+   },
+   "twelveData": {
+    "suche_isin": {
+     "treffer": 6,
+     "beispiele": [
+      "X50U | XETR | XETR | USD | ETF",
+      "X500 | XSWX | SIX | CHF | ETF",
+      "X500 | XMIL | MTA | EUR | ETF",
+      "X500 | XDUS | XDUS | EUR | ETF",
+      "X500 | XMUN | Munich | EUR | ETF",
+      "X50UD | BCXE | CBOE | USD | ETF"
+     ]
+    },
+    "suche_kuerzel": {
+     "treffer": 2,
+     "beispiele": [
+      "X50U | XETR | XETR | USD | ETF",
+      "X50UD | BCXE | CBOE | USD | ETF"
+     ]
+    },
+    "historie": {
+     "symbol": "X50U",
+     "fehler": "This symbol is available starting with the Grow or Venture plan. Consider upgrading now at https://twelvedata.com/pricing",
+     "http": 404
+    }
+   },
+   "fmp": {
+    "suche_isin": {
+     "fehler": "Restricted Endpoint: This endpoint is not available under your current subscription please visit our subscription page to upgrade your plan at https://financial",
+     "http": 402
+    },
+    "suche_kuerzel": {
+     "treffer": 0,
+     "beispiele": []
+    },
+    "historie": {
+     "symbol": "X50U.DE",
+     "fehler": "Premium Query Parameter: 'Special Endpoint : This value set for 'symbol' is not available under your current subscription please visit our subscription page to ",
+     "http": 402
+    }
+   },
+   "ergebnis": {
+    "marketstack": false,
+    "twelveData": false,
+    "fmp": false
+   }
+  },
+  {
+   "isin": "IE00003M6Z62",
+   "kuerzel": "X600",
+   "rolle": "fehlt-bei-marketstack",
+   "gruppen": [
+    "trade-republic",
+    "scalable-capital"
+   ],
+   "anbieter": "XTRACKERS",
+   "xetraErsterHandel": "2026-09-07",
+   "marketstack": {
+    "suche_isin": {
+     "treffer": 0,
+     "beispiele": []
+    },
+    "suche_kuerzel": {
+     "treffer": 0,
+     "beispiele": []
+    },
+    "suche_name": {
+     "treffer": 0,
+     "beispiele": []
+    },
+    "ticker_DE": {
+     "fehler": "not_found_error",
+     "http": 404
+    },
+    "eodLatest_DE": {
+     "fehler": "no_valid_symbols_provided",
+     "http": 422
+    },
+    "eodLatest_XETRA": {
+     "fehler": "no_valid_symbols_provided",
+     "http": 422
+    },
+    "eodLatest_F": {
+     "fehler": "no_valid_symbols_provided",
+     "http": 422
+    }
+   },
+   "twelveData": {
+    "suche_isin": {
+     "treffer": 3,
+     "beispiele": [
+      "X600 | XETR | XETR | EUR | ETF",
+      "X600 | XMUN | Munich | EUR | ETF",
+      "X600 | XDUS | XDUS | EUR | ETF"
+     ]
+    },
+    "suche_kuerzel": {
+     "treffer": 3,
+     "beispiele": [
+      "X600 | XETR | XETR | EUR | ETF",
+      "X600 | XDUS | XDUS | EUR | ETF",
+      "X600 | XMUN | Munich | EUR | ETF"
+     ]
+    },
+    "historie": {
+     "symbol": "X600",
+     "fehler": "This symbol is available starting with the Grow or Venture plan. Consider upgrading now at https://twelvedata.com/pricing",
+     "http": 404
+    }
+   },
+   "fmp": {
+    "suche_isin": {
+     "fehler": "Restricted Endpoint: This endpoint is not available under your current subscription please visit our subscription page to upgrade your plan at https://financial",
+     "http": 402
+    },
+    "suche_kuerzel": {
+     "treffer": 0,
+     "beispiele": []
+    },
+    "historie": {
+     "symbol": "X600.DE",
+     "fehler": "Premium Query Parameter: 'Special Endpoint : This value set for 'symbol' is not available under your current subscription please visit our subscription page to ",
+     "http": 402
+    }
+   },
+   "ergebnis": {
+    "marketstack": false,
+    "twelveData": false,
+    "fmp": false
+   }
+  },
+  {
+   "isin": "IE000F354Q61",
+   "kuerzel": "XSWC",
+   "rolle": "fehlt-bei-marketstack",
+   "gruppen": [
+    "trade-republic"
+   ],
+   "anbieter": "ANDERE",
+   "xetraErsterHandel": "2025-09-01",
+   "marketstack": {
+    "suche_isin": {
+     "treffer": 0,
+     "beispiele": []
+    },
+    "suche_kuerzel": {
+     "treffer": 0,
+     "beispiele": []
+    },
+    "suche_name": {
+     "treffer": 0,
+     "beispiele": []
+    },
+    "ticker_DE": {
+     "fehler": "not_found_error",
+     "http": 404
+    },
+    "eodLatest_DE": {
+     "fehler": "no_valid_symbols_provided",
+     "http": 422
+    },
+    "eodLatest_XETRA": {
+     "fehler": "no_valid_symbols_provided",
+     "http": 422
+    },
+    "eodLatest_F": {
+     "fehler": "no_valid_symbols_provided",
+     "http": 422
+    }
+   },
+   "twelveData": {
+    "suche_isin": {
+     "treffer": 6,
+     "beispiele": [
+      "XSWC | XETR | XETR | EUR | ETF",
+      "XSWC | XMUN | Munich | EUR | ETF",
+      "XSWC | XMIL | MTA | EUR | ETF",
+      "XSWC | XLON | LSE | GBP | ETF",
+      "XSWC | XDUS | XDUS | EUR | ETF",
+      "XSWC | XHAN | XHAN | EUR | ETF"
+     ]
+    },
+    "suche_kuerzel": {
+     "treffer": 8,
+     "beispiele": [
+      "XSWC | XSTO | OMX | SEK | ETF",
+      "XSWC | XETR | XETR | EUR | ETF",
+      "XSWC | XMUN | Munich | EUR | ETF",
+      "XSWC | XMIL | MTA | EUR | ETF",
+      "XSWC | XLON | LSE | GBP | ETF",
+      "XSWC | XDUS | XDUS | EUR | ETF",
+      "XSWC | XHAM | XHAM | EUR | ETF",
+      "XSWC | XHAN | XHAN | EUR | ETF"
+     ]
+    },
+    "historie": {
+     "symbol": "XSWC",
+     "fehler": "This symbol is available starting with the Grow or Venture plan. Consider upgrading now at https://twelvedata.com/pricing",
+     "http": 404
+    }
+   },
+   "fmp": {
+    "suche_isin": {
+     "fehler": "Restricted Endpoint: This endpoint is not available under your current subscription please visit our subscription page to upgrade your plan at https://financial",
+     "http": 402
+    },
+    "suche_kuerzel": {
+     "treffer": 0,
+     "beispiele": []
+    },
+    "historie": {
+     "symbol": "XSWC.DE",
+     "fehler": "Premium Query Parameter: 'Special Endpoint : This value set for 'symbol' is not available under your current subscription please visit our subscription page to ",
+     "http": 402
+    }
+   },
+   "ergebnis": {
+    "marketstack": false,
+    "twelveData": false,
+    "fmp": false
+   }
+  },
+  {
+   "isin": "IE000VAHT5T0",
+   "kuerzel": "VGLA",
+   "rolle": "fehlt-bei-marketstack",
+   "gruppen": [
+    "trade-republic",
+    "scalable-capital"
+   ],
+   "anbieter": "ANDERE",
+   "xetraErsterHandel": "2026-08-20",
+   "marketstack": {
+    "suche_isin": {
+     "treffer": 0,
+     "beispiele": []
+    },
+    "suche_kuerzel": {
+     "treffer": 3,
+     "beispiele": [
+      "VGLAX | NMFQS | Voya Mutual Funds - Voya International High Divide",
+      "VGLAX | IEX | Voya Mutual Funds - Voya International High Divide",
+      "VGLAF | PSGM | Vanguard FTSE Global All-Cap UCITS ETF - USD Acc"
+     ]
+    },
+    "suche_name": {
+     "treffer": 0,
+     "beispiele": []
+    },
+    "ticker_DE": {
+     "fehler": "not_found_error",
+     "http": 404
+    },
+    "eodLatest_DE": {
+     "fehler": "no_valid_symbols_provided",
+     "http": 422
+    },
+    "eodLatest_XETRA": {
+     "fehler": "no_valid_symbols_provided",
+     "http": 422
+    },
+    "eodLatest_F": {
+     "fehler": "no_valid_symbols_provided",
+     "http": 422
+    }
+   },
+   "twelveData": {
+    "suche_isin": {
+     "treffer": 11,
+     "beispiele": [
+      "VALU | XLON | LSE | USD | ETF",
+      "VGLA | XETR | XETR | EUR | ETF",
+      "VGLA | XDUS | XDUS | EUR | ETF",
+      "VGLAF | PINX | OTC | USD | ETF",
+      "VALLA | BCXE | CBOE | EUR | ETF",
+      "VALLL | BCXE | CBOE | GBP | ETF",
+      "VALUL | BCXE | CBOE | USD | ETF",
+      "VGLA | XMUN | Munich | EUR | ETF"
+     ]
+    },
+    "suche_kuerzel": {
+     "treffer": 7,
+     "beispiele": [
+      "VGLA | XETR | XETR | EUR | ETF",
+      "VGLA | XDUS | XDUS | EUR | ETF",
+      "VGLA | XMUN | Munich | EUR | ETF",
+      "VGLA | XHAN | XHAN | EUR | ETF",
+      "VGLA | XHAM | XHAM | EUR | ETF",
+      "VGLAD | BCXE | CBOE | EUR | ETF",
+      "VGLAF | PINX | OTC | USD | ETF"
+     ]
+    },
+    "historie": {
+     "symbol": "VGLA",
+     "fehler": "This symbol is available starting with the Grow or Venture plan. Consider upgrading now at https://twelvedata.com/pricing",
+     "http": 404
+    }
+   },
+   "fmp": {
+    "suche_isin": {
+     "fehler": "Restricted Endpoint: This endpoint is not available under your current subscription please visit our subscription page to upgrade your plan at https://financial",
+     "http": 402
+    },
+    "suche_kuerzel": {
+     "treffer": 1,
+     "beispiele": [
+      "VGLA.DE | XETRA | EUR"
+     ]
+    },
+    "historie": {
+     "symbol": "VGLA.DE",
+     "fehler": "Premium Query Parameter: 'Special Endpoint : This value set for 'symbol' is not available under your current subscription please visit our subscription page to ",
+     "http": 402
+    }
+   },
+   "ergebnis": {
+    "marketstack": false,
+    "twelveData": false,
+    "fmp": false
+   }
+  },
+  {
+   "isin": "IE0009A5ADV9",
+   "kuerzel": "VXUS",
+   "rolle": "fehlt-bei-marketstack",
+   "gruppen": [
+    "trade-republic"
+   ],
+   "anbieter": "ANDERE",
+   "xetraErsterHandel": "2026-08-20",
+   "marketstack": {
+    "suche_isin": {
+     "treffer": 0,
+     "beispiele": []
+    },
+    "suche_kuerzel": {
+     "treffer": 3,
+     "beispiele": [
+      "VXUS | NASDAQ | VANGUARD TOTAL INTERNATIONAL STOCK INDEX FUND ETF ",
+      "VXUS | IEX | VANGUARD TOTAL INTERNATIONAL STOCK INDEX FUND ET",
+      "VXUS.MX | XMEX | Vanguard Total International Stock Index Fund ETF "
+     ]
+    },
+    "suche_name": {
+     "treffer": 0,
+     "beispiele": []
+    },
+    "ticker_DE": {
+     "fehler": "not_found_error",
+     "http": 404
+    },
+    "eodLatest_DE": {
+     "fehler": "no_valid_symbols_provided",
+     "http": 422
+    },
+    "eodLatest_XETRA": {
+     "fehler": "no_valid_symbols_provided",
+     "http": 422
+    },
+    "eodLatest_F": {
+     "fehler": "no_valid_symbols_provided",
+     "http": 422
+    }
+   },
+   "twelveData": {
+    "suche_isin": {
+     "treffer": 9,
+     "beispiele": [
+      "VGAWF | PINX | OTC | USD | ETF",
+      "VXUS | XLON | LSE | GBP | ETF",
+      "VXUS | XETR | XETR | EUR | ETF",
+      "VXUA | XLON | LSE | GBP | ETF",
+      "VXUS | XAMS | Euronext | EUR | ETF",
+      "VXUS | XDUS | XDUS | EUR | ETF",
+      "VXUS | XMUN | Munich | EUR | ETF",
+      "VXUS | XHAM | XHAM | EUR | ETF"
+     ]
+    },
+    "suche_kuerzel": {
+     "treffer": 12,
+     "beispiele": [
+      "VXUS | XNMS | NASDAQ | USD | ETF",
+      "VXUS | XMEX | BMV | MXN | ETF",
+      "VXUS | XLON | LSE | GBP | ETF",
+      "VXUS | XETR | XETR | EUR | ETF",
+      "VXUS | XAMS | Euronext | EUR | ETF",
+      "VXUS | XSWX | SIX | CHF | ETF",
+      "VXUS | IEXG | IEX | USD | ETF",
+      "VXUS | XMUN | Munich | EUR | ETF"
+     ]
+    },
+    "historie": {
+     "symbol": "VXUS",
+     "fehler": "This symbol is available starting with the Grow or Venture plan. Consider upgrading now at https://twelvedata.com/pricing",
+     "http": 404
+    }
+   },
+   "fmp": {
+    "suche_isin": {
+     "fehler": "Restricted Endpoint: This endpoint is not available under your current subscription please visit our subscription page to upgrade your plan at https://financial",
+     "http": 402
+    },
+    "suche_kuerzel": {
+     "treffer": 6,
+     "beispiele": [
+      "VXUS | NASDAQ | USD",
+      "VXUS.L | LSE | GBP",
+      "CVXUSD | CRYPTO | USD",
+      "EVXUSD | CRYPTO | USD",
+      "MVXUSD | CRYPTO | USD",
+      "PIVXUSD | CRYPTO | USD"
+     ]
+    },
+    "historie": {
+     "symbol": "VXUS.DE",
+     "fehler": "Premium Query Parameter: 'Special Endpoint : This value set for 'symbol' is not available under your current subscription please visit our subscription page to ",
+     "http": 402
+    }
+   },
+   "ergebnis": {
+    "marketstack": false,
+    "twelveData": false,
+    "fmp": false
+   }
+  },
+  {
+   "isin": "IE0007TPRF31",
+   "kuerzel": "VGSA",
+   "rolle": "fehlt-bei-marketstack",
+   "gruppen": [
+    "trade-republic"
+   ],
+   "anbieter": "ANDERE",
+   "xetraErsterHandel": "2026-08-20",
+   "marketstack": {
+    "suche_isin": {
+     "treffer": 0,
+     "beispiele": []
+    },
+    "suche_kuerzel": {
+     "treffer": 2,
+     "beispiele": [
+      "VGSAX | NMFQS | Virtus Duff &amp; Phelps Glb Rl Estt Secs A",
+      "VGSAX | IEX | Virtus Duff &amp; Phelps Glb Rl Estt Secs A"
+     ]
+    },
+    "suche_name": {
+     "treffer": 0,
+     "beispiele": []
+    },
+    "ticker_DE": {
+     "fehler": "not_found_error",
+     "http": 404
+    },
+    "eodLatest_DE": {
+     "fehler": "no_valid_symbols_provided",
+     "http": 422
+    },
+    "eodLatest_XETRA": {
+     "fehler": "no_valid_symbols_provided",
+     "http": 422
+    },
+    "eodLatest_F": {
+     "fehler": "no_valid_symbols_provided",
+     "http": 422
+    }
+   },
+   "twelveData": {
+    "suche_isin": {
+     "treffer": 8,
+     "beispiele": [
+      "VSML | XLON | LSE | GBP | ETF",
+      "VGSA | XETR | XETR | EUR | ETF",
+      "VSMU | XLON | LSE | USD | ETF",
+      "VSML | XAMS | Euronext | EUR | ETF",
+      "VGSA | XDUS | XDUS | EUR | ETF",
+      "VGSA | XMUN | Munich | EUR | ETF",
+      "VGSAD | BCXE | CBOE | EUR | ETF",
+      "VGSA | XHAM | XHAM | EUR | ETF"
+     ]
+    },
+    "suche_kuerzel": {
+     "treffer": 6,
+     "beispiele": [
+      "VGSA | XETR | XETR | EUR | ETF",
+      "VGSA | XMUN | Munich | EUR | ETF",
+      "VGSA | XHAM | XHAM | EUR | ETF",
+      "VGSA | XDUS | XDUS | EUR | ETF",
+      "VGSAD | BCXE | CBOE | EUR | ETF",
+      "VGSAX | XNMS | NASDAQ | USD | Mutual Fund"
+     ]
+    },
+    "historie": {
+     "symbol": "VGSA",
+     "fehler": "This symbol is available starting with the Grow or Venture plan. Consider upgrading now at https://twelvedata.com/pricing",
+     "http": 404
+    }
+   },
+   "fmp": {
+    "suche_isin": {
+     "fehler": "Restricted Endpoint: This endpoint is not available under your current subscription please visit our subscription page to upgrade your plan at https://financial",
+     "http": 402
+    },
+    "suche_kuerzel": {
+     "treffer": 1,
+     "beispiele": [
+      "VGSAX | NASDAQ | USD"
+     ]
+    },
+    "historie": {
+     "symbol": "VGSA.DE",
+     "fehler": "Premium Query Parameter: 'Special Endpoint : This value set for 'symbol' is not available under your current subscription please visit our subscription page to ",
+     "http": 402
+    }
+   },
+   "ergebnis": {
+    "marketstack": false,
+    "twelveData": false,
+    "fmp": false
+   }
+  },
+  {
+   "isin": "IE00BF11F565",
+   "kuerzel": "IUSG",
+   "rolle": "fehlt-bei-marketstack",
+   "gruppen": [
+    "trade-republic"
+   ],
+   "anbieter": "ISHARES",
+   "xetraErsterHandel": "2026-11-30",
+   "marketstack": {
+    "suche_isin": {
+     "treffer": 0,
+     "beispiele": []
+    },
+    "suche_kuerzel": {
+     "treffer": 7,
+     "beispiele": [
+      "IUSG | NASDAQ | iShares Core S&P U.S. Growth ETF",
+      "IUSG | IEX | ISHARES TRUST CORE S&P US GROWTH ETF",
+      "IUSG.SN | XSGO",
+      "IUSG.XA | CXA",
+      "IUSG.BE | XBER",
+      "IUSG.MU | XMUN",
+      "IUSG.AX | ASX | iShares U.S. Treasury Bond"
+     ]
+    },
+    "suche_name": {
+     "treffer": 0,
+     "beispiele": []
+    },
+    "ticker_DE": {
+     "fehler": "not_found_error",
+     "http": 404
+    },
+    "eodLatest_DE": {
+     "fehler": "no_valid_symbols_provided",
+     "http": 422
+    },
+    "eodLatest_XETRA": {
+     "fehler": "no_valid_symbols_provided",
+     "http": 422
+    },
+    "eodLatest_F": {
+     "fehler": "no_valid_symbols_provided",
+     "http": 422
+    }
+   },
+   "twelveData": {
+    "suche_isin": {
+     "treffer": 11,
+     "beispiele": [
+      "IEAA | XLON | LSE | EUR | ETF",
+      "IEAA | XMIL | MTA | EUR | ETF",
+      "ISCCF | PINX | OTC | USD | ETF",
+      "IUSG | XETR | XETR | EUR | ETF",
+      "IE00BF11F565 | XSTU | XSTU | EUR | ETF",
+      "IEAAM | BCXE | CBOE | EUR | ETF",
+      "IEAAL | BCXE | CBOE | EUR | ETF",
+      "IEAAZ | BCXE | CBOE | EUR | ETF"
+     ]
+    },
+    "suche_kuerzel": {
+     "treffer": 11,
+     "beispiele": [
+      "IUSG | XNMS | NASDAQ | USD | ETF",
+      "IUSG | XASX | ASX | AUD | ETF",
+      "IUSG | CXAC | CXA | AUD | ETF",
+      "IUSG | XETR | XETR | EUR | ETF",
+      "IUSG | IEXG | IEX | USD | ETF",
+      "IUSG | XSGO | BVS | USD | ETF",
+      "IUSG | XMUN | Munich | EUR | ETF",
+      "IUSG | XDUS | XDUS | EUR | ETF"
+     ]
+    },
+    "historie": {
+     "symbol": "IUSG",
+     "fehler": "This symbol is available starting with the Grow or Venture plan. Consider upgrading now at https://twelvedata.com/pricing",
+     "http": 404
+    }
+   },
+   "fmp": {
+    "suche_isin": {
+     "fehler": "Restricted Endpoint: This endpoint is not available under your current subscription please visit our subscription page to upgrade your plan at https://financial",
+     "http": 402
+    },
+    "suche_kuerzel": {
+     "treffer": 3,
+     "beispiele": [
+      "IUSG | NASDAQ | USD",
+      "IUSG.AX | ASX | AUD",
+      "SPIUSGKL.CO | CPH | DKK"
+     ]
+    },
+    "historie": {
+     "symbol": "IUSG.DE",
+     "fehler": "Premium Query Parameter: 'Special Endpoint : This value set for 'symbol' is not available under your current subscription please visit our subscription page to ",
+     "http": 402
+    }
+   },
+   "ergebnis": {
+    "marketstack": false,
+    "twelveData": false,
+    "fmp": false
+   }
+  },
+  {
+   "isin": "IE0008U15456",
+   "kuerzel": "O630",
+   "rolle": "fehlt-bei-marketstack",
+   "gruppen": [
+    "trade-republic"
+   ],
+   "anbieter": "ISHARES",
+   "xetraErsterHandel": "2026-11-30",
+   "marketstack": {
+    "suche_isin": {
+     "treffer": 0,
+     "beispiele": []
+    },
+    "suche_kuerzel": {
+     "treffer": 0,
+     "beispiele": []
+    },
+    "suche_name": {
+     "treffer": 0,
+     "beispiele": []
+    },
+    "ticker_DE": {
+     "fehler": "not_found_error",
+     "http": 404
+    },
+    "eodLatest_DE": {
+     "fehler": "no_valid_symbols_provided",
+     "http": 422
+    },
+    "eodLatest_XETRA": {
+     "fehler": "no_valid_symbols_provided",
+     "http": 422
+    },
+    "eodLatest_F": {
+     "fehler": "no_valid_symbols_provided",
+     "http": 422
+    }
+   },
+   "twelveData": {
+    "suche_isin": {
+     "treffer": 6,
+     "beispiele": [
+      "IEGS | XMIL | MTA | EUR | ETF",
+      "O630 | XETR | XETR | EUR | ETF",
+      "IE0008U15456 | XSTU | XSTU | EUR | Common Stock",
+      "IEGSM | BCXE | CBOE | EUR | ETF",
+      "O630 | XDUS | XDUS | EUR | ETF",
+      "O630 | XMUN | Munich | EUR | ETF"
+     ]
+    },
+    "suche_kuerzel": {
+     "treffer": 3,
+     "beispiele": [
+      "O630 | XETR | XETR | EUR | ETF",
+      "O630 | XDUS | XDUS | EUR | ETF",
+      "O630 | XMUN | Munich | EUR | ETF"
+     ]
+    },
+    "historie": {
+     "symbol": "O630",
+     "fehler": "This symbol is available starting with the Grow or Venture plan. Consider upgrading now at https://twelvedata.com/pricing",
+     "http": 404
+    }
+   },
+   "fmp": {
+    "suche_isin": {
+     "fehler": "Restricted Endpoint: This endpoint is not available under your current subscription please visit our subscription page to upgrade your plan at https://financial",
+     "http": 402
+    },
+    "suche_kuerzel": {
+     "treffer": 0,
+     "beispiele": []
+    },
+    "historie": {
+     "symbol": "O630.DE",
+     "fehler": "Premium Query Parameter: 'Special Endpoint : This value set for 'symbol' is not available under your current subscription please visit our subscription page to ",
+     "http": 402
+    }
+   },
+   "ergebnis": {
+    "marketstack": false,
+    "twelveData": false,
+    "fmp": false
+   }
+  },
+  {
+   "isin": "IE000B1A2798",
+   "kuerzel": "VGGF",
+   "rolle": "fehlt-bei-marketstack",
+   "gruppen": [
+    "trade-republic"
+   ],
+   "anbieter": "ANDERE",
+   "xetraErsterHandel": "2025-03-27",
+   "marketstack": {
+    "suche_isin": {
+     "treffer": 0,
+     "beispiele": []
+    },
+    "suche_kuerzel": {
+     "treffer": 0,
+     "beispiele": []
+    },
+    "suche_name": {
+     "treffer": 0,
+     "beispiele": []
+    },
+    "ticker_DE": {
+     "fehler": "not_found_error",
+     "http": 404
+    },
+    "eodLatest_DE": {
+     "fehler": "no_valid_symbols_provided",
+     "http": 422
+    },
+    "eodLatest_XETRA": {
+     "fehler": "no_valid_symbols_provided",
+     "http": 422
+    },
+    "eodLatest_F": {
+     "fehler": "no_valid_symbols_provided",
+     "http": 422
+    }
+   },
+   "twelveData": {
+    "suche_isin": {
+     "treffer": 7,
+     "beispiele": [
+      "VGGF | XETR | XETR | EUR | ETF",
+      "VGGF | XAMS | Euronext | EUR | ETF",
+      "VGGF | XMIL | MTA | EUR | ETF",
+      "VGGF | XMUN | Munich | EUR | ETF",
+      "VGGF | XDUS | XDUS | EUR | ETF",
+      "VGGF | XHAM | XHAM | EUR | ETF",
+      "VGGF | XHAN | XHAN | EUR | ETF"
+     ]
+    },
+    "suche_kuerzel": {
+     "treffer": 7,
+     "beispiele": [
+      "VGGF | XETR | XETR | EUR | ETF",
+      "VGGF | XAMS | Euronext | EUR | ETF",
+      "VGGF | XMIL | MTA | EUR | ETF",
+      "VGGF | XMUN | Munich | EUR | ETF",
+      "VGGF | XHAM | XHAM | EUR | ETF",
+      "VGGF | XHAN | XHAN | EUR | ETF",
+      "VGGF | XDUS | XDUS | EUR | ETF"
+     ]
+    },
+    "historie": {
+     "symbol": "VGGF",
+     "fehler": "This symbol is available starting with the Grow or Venture plan. Consider upgrading now at https://twelvedata.com/pricing",
+     "http": 404
+    }
+   },
+   "fmp": {
+    "suche_isin": {
+     "fehler": "Restricted Endpoint: This endpoint is not available under your current subscription please visit our subscription page to upgrade your plan at https://financial",
+     "http": 402
+    },
+    "suche_kuerzel": {
+     "treffer": 1,
+     "beispiele": [
+      "EVGGF | OTC | USD"
+     ]
+    },
+    "historie": {
+     "symbol": "VGGF.DE",
+     "fehler": "Premium Query Parameter: 'Special Endpoint : This value set for 'symbol' is not available under your current subscription please visit our subscription page to ",
+     "http": 402
+    }
+   },
+   "ergebnis": {
+    "marketstack": false,
+    "twelveData": false,
+    "fmp": false
+   }
+  },
+  {
+   "isin": "LU3444998531",
+   "kuerzel": "SCWD",
+   "rolle": "fehlt-bei-marketstack",
+   "gruppen": [
+    "scalable-capital"
+   ],
+   "anbieter": "ANDERE",
+   "xetraErsterHandel": "2026-10-29",
+   "marketstack": {
+    "suche_isin": {
+     "treffer": 0,
+     "beispiele": []
+    },
+    "suche_kuerzel": {
+     "treffer": 0,
+     "beispiele": []
+    },
+    "suche_name": {
+     "treffer": 0,
+     "beispiele": []
+    },
+    "ticker_DE": {
+     "fehler": "not_found_error",
+     "http": 404
+    },
+    "eodLatest_DE": {
+     "fehler": "no_valid_symbols_provided",
+     "http": 422
+    },
+    "eodLatest_XETRA": {
+     "fehler": "no_valid_symbols_provided",
+     "http": 422
+    },
+    "eodLatest_F": {
+     "fehler": "no_valid_symbols_provided",
+     "http": 422
+    }
+   },
+   "twelveData": {
+    "suche_isin": {
+     "treffer": 5,
+     "beispiele": [
+      "SCWD | XLON | LSE | GBP | ETF",
+      "SCDW | XLON | LSE | USD | ETF",
+      "SCWD | XETR | XETR | EUR | ETF",
+      "SCWD | XDUS | XDUS | EUR | ETF",
+      "SCWD | XMUN | Munich | EUR | ETF"
+     ]
+    },
+    "suche_kuerzel": {
+     "treffer": 4,
+     "beispiele": [
+      "SCWD | XLON | LSE | GBP | ETF",
+      "SCWD | XETR | XETR | EUR | ETF",
+      "SCWD | XMUN | Munich | EUR | ETF",
+      "SCWD | XDUS | XDUS | EUR | ETF"
+     ]
+    },
+    "historie": {
+     "symbol": "SCWD",
+     "fehler": "This symbol is available starting with the Grow or Venture plan. Consider upgrading now at https://twelvedata.com/pricing",
+     "http": 404
+    }
+   },
+   "fmp": {
+    "suche_isin": {
+     "fehler": "Restricted Endpoint: This endpoint is not available under your current subscription please visit our subscription page to upgrade your plan at https://financial",
+     "http": 402
+    },
+    "suche_kuerzel": {
+     "treffer": 0,
+     "beispiele": []
+    },
+    "historie": {
+     "symbol": "SCWD.DE",
+     "fehler": "Premium Query Parameter: 'Special Endpoint : This value set for 'symbol' is not available under your current subscription please visit our subscription page to ",
+     "http": 402
+    }
+   },
+   "ergebnis": {
+    "marketstack": false,
+    "twelveData": false,
+    "fmp": false
+   }
+  },
+  {
+   "isin": "IE000PDUVTF3",
+   "kuerzel": "XIUS",
+   "rolle": "fehlt-bei-marketstack",
+   "gruppen": [
+    "scalable-capital"
+   ],
+   "anbieter": "XTRACKERS",
+   "xetraErsterHandel": "2026-04-22",
+   "marketstack": {
+    "suche_isin": {
+     "treffer": 0,
+     "beispiele": []
+    },
+    "suche_kuerzel": {
+     "treffer": 0,
+     "beispiele": []
+    },
+    "suche_name": {
+     "treffer": 0,
+     "beispiele": []
+    },
+    "ticker_DE": {
+     "fehler": "not_found_error",
+     "http": 404
+    },
+    "eodLatest_DE": {
+     "fehler": "no_valid_symbols_provided",
+     "http": 422
+    },
+    "eodLatest_XETRA": {
+     "fehler": "no_valid_symbols_provided",
+     "http": 422
+    },
+    "eodLatest_F": {
+     "fehler": "no_valid_symbols_provided",
+     "http": 422
+    }
+   },
+   "twelveData": {
+    "suche_isin": {
+     "treffer": 8,
+     "beispiele": [
+      "XIUS | XMIL | MTA | EUR | ETF",
+      "XIUS | XLON | LSE | USD | ETF",
+      "XIUS | XETR | XETR | EUR | ETF",
+      "XIUS | XMUN | Munich | EUR | ETF",
+      "XIUS | XDUS | XDUS | EUR | ETF",
+      "XIUS | XSWX | SIX | CHF | ETF",
+      "XIUS | XHAM | XHAM | EUR | ETF",
+      "XIUS | XHAN | XHAN | EUR | ETF"
+     ]
+    },
+    "suche_kuerzel": {
+     "treffer": 8,
+     "beispiele": [
+      "XIUS | XMIL | MTA | EUR | ETF",
+      "XIUS | XLON | LSE | USD | ETF",
+      "XIUS | XETR | XETR | EUR | ETF",
+      "XIUS | XMUN | Munich | EUR | ETF",
+      "XIUS | XDUS | XDUS | EUR | ETF",
+      "XIUS | XSWX | SIX | CHF | ETF",
+      "XIUS | XHAM | XHAM | EUR | ETF",
+      "XIUS | XHAN | XHAN | EUR | ETF"
+     ]
+    },
+    "historie": {
+     "symbol": "XIUS",
+     "fehler": "This symbol is available starting with the Grow or Venture plan. Consider upgrading now at https://twelvedata.com/pricing",
+     "http": 404
+    }
+   },
+   "fmp": {
+    "suche_isin": {
+     "fehler": "Restricted Endpoint: This endpoint is not available under your current subscription please visit our subscription page to upgrade your plan at https://financial",
+     "http": 402
+    },
+    "suche_kuerzel": {
+     "treffer": 3,
+     "beispiele": [
+      "XIUSD | CRYPTO | USD",
+      "MAXIUSD | CRYPTO | USD",
+      "DACXIUSD | CRYPTO | USD"
+     ]
+    },
+    "historie": {
+     "symbol": "XIUS.DE",
+     "fehler": "Premium Query Parameter: 'Special Endpoint : This value set for 'symbol' is not available under your current subscription please visit our subscription page to ",
+     "http": 402
+    }
+   },
+   "ergebnis": {
+    "marketstack": false,
+    "twelveData": false,
+    "fmp": false
+   }
+  },
+  {
+   "isin": "IE000SOORXS0",
+   "kuerzel": "VCAA",
+   "rolle": "fehlt-bei-marketstack",
+   "gruppen": [
+    "scalable-capital"
+   ],
+   "anbieter": "ANDERE",
+   "xetraErsterHandel": "2025-12-11",
+   "marketstack": {
+    "suche_isin": {
+     "treffer": 0,
+     "beispiele": []
+    },
+    "suche_kuerzel": {
+     "treffer": 2,
+     "beispiele": [
+      "VCAAX | NMFQS | VALIC Company I Asset Allocation Fund",
+      "VCAAX | IEX | VALIC Company I Asset Allocation Fund"
+     ]
+    },
+    "suche_name": {
+     "treffer": 44,
+     "beispiele": [
+      "EOAN | IEX | E.ON",
+      "EOAA | IEX | E.ON SE O.N. ADR",
+      "EOAN/N | IEX | E.ON SE",
+      "EOAAX | NASDAQ",
+      "EOAIX | NASDAQ",
+      "EOAA.F | XFRA | E.ON SE",
+      "EOAN.F | XFRA | E.ON SE",
+      "EOAA.SG | XSTU"
+     ]
+    },
+    "ticker_DE": {
+     "fehler": "not_found_error",
+     "http": 404
+    },
+    "eodLatest_DE": {
+     "fehler": "no_valid_symbols_provided",
+     "http": 422
+    },
+    "eodLatest_XETRA": {
+     "fehler": "no_valid_symbols_provided",
+     "http": 422
+    },
+    "eodLatest_F": {
+     "fehler": "no_valid_symbols_provided",
+     "http": 422
+    }
+   },
+   "twelveData": {
+    "suche_isin": {
+     "treffer": 4,
+     "beispiele": [
+      "VCSHA | XMIL | MTA | EUR | ETF",
+      "VCAA | XETR | XETR | EUR | ETF",
+      "VCAA | XHAM | XHAM | EUR | ETF",
+      "VCAA | XHAN | XHAN | EUR | ETF"
+     ]
+    },
+    "suche_kuerzel": {
+     "treffer": 6,
+     "beispiele": [
+      "VCAA | XETR | XETR | EUR | ETF",
+      "VCAA | XDUS | XDUS | EUR | ETF",
+      "VCAA | XHAN | XHAN | EUR | ETF",
+      "VCAA | XMUN | Munich | EUR | ETF",
+      "VCAA | XHAM | XHAM | EUR | ETF",
+      "VCAAX | XNAS | NASDAQ | USD | Mutual Fund"
+     ]
+    },
+    "historie": {
+     "symbol": "VCAA",
+     "fehler": "This symbol is available starting with the Grow or Venture plan. Consider upgrading now at https://twelvedata.com/pricing",
+     "http": 404
+    }
+   },
+   "fmp": {
+    "suche_isin": {
+     "fehler": "Restricted Endpoint: This endpoint is not available under your current subscription please visit our subscription page to upgrade your plan at https://financial",
+     "http": 402
+    },
+    "suche_kuerzel": {
+     "treffer": 0,
+     "beispiele": []
+    },
+    "historie": {
+     "symbol": "VCAA.DE",
+     "fehler": "Premium Query Parameter: 'Special Endpoint : This value set for 'symbol' is not available under your current subscription please visit our subscription page to ",
+     "http": 402
+    }
+   },
+   "ergebnis": {
+    "marketstack": false,
+    "twelveData": false,
+    "fmp": false
+   }
+  },
+  {
+   "isin": "LU1135865084",
+   "kuerzel": "LYP5",
+   "rolle": "fehlt-bei-marketstack",
+   "gruppen": [
+    "vergleich"
+   ],
+   "anbieter": "ANDERE",
+   "xetraErsterHandel": "2026-02-17",
+   "marketstack": {
+    "suche_isin": {
+     "treffer": 0,
+     "beispiele": []
+    },
+    "suche_kuerzel": {
+     "treffer": 0,
+     "beispiele": []
+    },
+    "suche_name": {
+     "treffer": 0,
+     "beispiele": []
+    },
+    "ticker_DE": {
+     "fehler": "not_found_error",
+     "http": 404
+    },
+    "eodLatest_DE": {
+     "fehler": "no_valid_symbols_provided",
+     "http": 422
+    },
+    "eodLatest_XETRA": {
+     "fehler": "no_valid_symbols_provided",
+     "http": 422
+    },
+    "eodLatest_F": {
+     "fehler": "no_valid_symbols_provided",
+     "http": 422
+    }
+   },
+   "twelveData": {
+    "suche_isin": {
+     "treffer": 9,
+     "beispiele": [
+      "SP5C | XLON | LSE | USD | ETF",
+      "SP5C | XPAR | Euronext | EUR | ETF",
+      "SP5L | XLON | LSE | GBP | ETF",
+      "SP5C | XMIL | MTA | EUR | ETF",
+      "AN44 | XWBO | VSE | EUR | ETF",
+      "LYP5 | XMUN | Munich | EUR | ETF",
+      "LYP5 | XHAM | XHAM | EUR | ETF",
+      "LYP5 | XHAN | XHAN | EUR | ETF"
+     ]
+    },
+    "suche_kuerzel": {
+     "treffer": 5,
+     "beispiele": [
+      "LYP5 | XETR | XETR | EUR | ETF",
+      "LYP5 | XDUS | XDUS | EUR | ETF",
+      "LYP5 | XHAM | XHAM | EUR | ETF",
+      "LYP5 | XMUN | Munich | EUR | ETF",
+      "LYP5 | XHAN | XHAN | EUR | ETF"
+     ]
+    },
+    "historie": {
+     "symbol": "LYP5",
+     "fehler": "This symbol is available starting with the Grow or Venture plan. Consider upgrading now at https://twelvedata.com/pricing",
+     "http": 404
+    }
+   },
+   "fmp": {
+    "suche_isin": {
+     "fehler": "Restricted Endpoint: This endpoint is not available under your current subscription please visit our subscription page to upgrade your plan at https://financial",
+     "http": 402
+    },
+    "suche_kuerzel": {
+     "treffer": 0,
+     "beispiele": []
+    },
+    "historie": {
+     "symbol": "LYP5.DE",
+     "fehler": "Premium Query Parameter: 'Special Endpoint : This value set for 'symbol' is not available under your current subscription please visit our subscription page to ",
+     "http": 402
+    }
+   },
+   "ergebnis": {
+    "marketstack": false,
+    "twelveData": false,
+    "fmp": false
+   }
+  },
+  {
+   "isin": "IE00035K8IR6",
+   "kuerzel": "IVES",
+   "rolle": "fehlt-bei-marketstack",
+   "gruppen": [
+    "themen-stichprobe"
+   ],
+   "anbieter": "HANETF",
+   "xetraErsterHandel": "2026-11-10",
+   "marketstack": {
+    "suche_isin": {
+     "treffer": 0,
+     "beispiele": []
+    },
+    "suche_kuerzel": {
+     "treffer": 6,
+     "beispiele": [
+      "IVES | NYSE | DAN IVES WEDBUSH AI REVOLUTION ETF ",
+      "IVES | IEX | Amplify Bloomberg AI Value Chain ETF",
+      "0P0001QY6L.F | XFRA | Ivesta Rendement 2027 I",
+      "0P0001QY6K.F | XFRA | Ivesta Rendement 2027 D",
+      "LWD.DU | DUSD | iVestos AG",
+      "IVAI | NYSE | Ives Ultra AI Opportunities Inc"
+     ]
+    },
+    "suche_name": {
+     "treffer": 0,
+     "beispiele": []
+    },
+    "ticker_DE": {
+     "fehler": "not_found_error",
+     "http": 404
+    },
+    "eodLatest_DE": {
+     "fehler": "no_valid_symbols_provided",
+     "http": 422
+    },
+    "eodLatest_XETRA": {
+     "fehler": "no_valid_symbols_provided",
+     "http": 422
+    },
+    "eodLatest_F": {
+     "fehler": "no_valid_symbols_provided",
+     "http": 422
+    }
+   },
+   "twelveData": {
+    "suche_isin": {
+     "treffer": 8,
+     "beispiele": [
+      "IVES | XETR | XETR | EUR | ETF",
+      "IVES | XMIL | MTA | EUR | ETF",
+      "IVEP | XLON | LSE | GBp | ETF",
+      "IVES | XDUS | XDUS | EUR | ETF",
+      "IVES | XMUN | Munich | EUR | ETF",
+      "IVES | XLON | LSE | GBP | ETF",
+      "IVES | XHAN | XHAN | EUR | ETF",
+      "IVES | XHAM | XHAM | EUR | ETF"
+     ]
+    },
+    "suche_kuerzel": {
+     "treffer": 19,
+     "beispiele": [
+      "IVES | ARCX | NYSE | USD | ETF",
+      "IVES | XETR | XETR | EUR | ETF",
+      "IVES | XMIL | MTA | EUR | ETF",
+      "IVES | IEXG | IEX | USD | ETF",
+      "IVES | XDUS | XDUS | EUR | ETF",
+      "IVES | XMUN | Munich | EUR | ETF",
+      "IVES | XLON | LSE | GBP | ETF",
+      "IVES | XHAN | XHAN | EUR | ETF"
+     ]
+    },
+    "historie": {
+     "symbol": "IVES",
+     "fehler": "This symbol is available starting with the Grow or Venture plan. Consider upgrading now at https://twelvedata.com/pricing",
+     "http": 404
+    }
+   },
+   "fmp": {
+    "suche_isin": {
+     "fehler": "Restricted Endpoint: This endpoint is not available under your current subscription please visit our subscription page to upgrade your plan at https://financial",
+     "http": 402
+    },
+    "suche_kuerzel": {
+     "treffer": 3,
+     "beispiele": [
+      "IVES | AMEX | USD",
+      "FIVESTAR.NS | NSE | INR",
+      "FIVESTAR.BO | BSE | INR"
+     ]
+    },
+    "historie": {
+     "symbol": "IVES.DE",
+     "fehler": "Premium Query Parameter: 'Special Endpoint : This value set for 'symbol' is not available under your current subscription please visit our subscription page to ",
+     "http": 402
+    }
+   },
+   "ergebnis": {
+    "marketstack": false,
+    "twelveData": false,
+    "fmp": false
+   }
+  },
+  {
+   "isin": "IE0003XW12I8",
+   "kuerzel": "DRON",
+   "rolle": "fehlt-bei-marketstack",
+   "gruppen": [
+    "themen-stichprobe"
+   ],
+   "anbieter": "HANETF",
+   "xetraErsterHandel": "2026-03-06",
+   "marketstack": {
+    "suche_isin": {
+     "treffer": 0,
+     "beispiele": []
+    },
+    "suche_kuerzel": {
+     "treffer": 19,
+     "beispiele": [
+      "TAKOF | OTCM | Drone Delivery Canada Corp (Variable Voting)",
+      "DRNE | OTCB | Drone Aviation",
+      "DRNG | OTCB | Drone Guarder Inc",
+      "DRSHF | OTCM | DroneShield Ltd",
+      "DSUS | OTCM | Drone Services USA Inc",
+      "ASRCF | IEX | Drone Delivery Canada Corp",
+      "TAKOF | IEX | DRONE DELIVERY CDA CORP",
+      "ALDRV | IEX | DRONE VOLT"
+     ]
+    },
+    "suche_name": {
+     "treffer": 0,
+     "beispiele": []
+    },
+    "ticker_DE": {
+     "fehler": "not_found_error",
+     "http": 404
+    },
+    "eodLatest_DE": {
+     "fehler": "no_valid_symbols_provided",
+     "http": 422
+    },
+    "eodLatest_XETRA": {
+     "fehler": "no_valid_symbols_provided",
+     "http": 422
+    },
+    "eodLatest_F": {
+     "fehler": "no_valid_symbols_provided",
+     "http": 422
+    }
+   },
+   "twelveData": {
+    "suche_isin": {
+     "treffer": 9,
+     "beispiele": [
+      "DRN | XLON | LSE | GBp | ETF",
+      "DRON | XLON | LSE | GBP | ETF",
+      "DRON | XMIL | MTA | EUR | ETF",
+      "DRON | XMUN | Munich | EUR | Common Stock",
+      "DRON | XDUS | XDUS | EUR | ETF",
+      "DRON | XHAM | XHAM | EUR | ETF",
+      "DROND | BCXE | CBOE | EUR | ETF",
+      "DRON | XHAN | XHAN | EUR | ETF"
+     ]
+    },
+    "suche_kuerzel": {
+     "treffer": 30,
+     "beispiele": [
+      "DRON | XETR | XETR | EUR | ETF",
+      "DRON | XLON | LSE | GBP | ETF",
+      "DRON | XMIL | MTA | EUR | ETF",
+      "DRON | XMUN | Munich | EUR | Common Stock",
+      "DRON | XDUS | XDUS | EUR | ETF",
+      "DRON | XHAM | XHAM | EUR | ETF",
+      "DRON | XHAN | XHAN | EUR | ETF",
+      "DROND | BCXE | CBOE | EUR | ETF"
+     ]
+    },
+    "historie": {
+     "symbol": "DRON",
+     "fehler": "This symbol is available starting with the Grow or Venture plan. Consider upgrading now at https://twelvedata.com/pricing",
+     "http": 404
+    }
+   },
+   "fmp": {
+    "suche_isin": {
+     "fehler": "Restricted Endpoint: This endpoint is not available under your current subscription please visit our subscription page to upgrade your plan at https://financial",
+     "http": 402
+    },
+    "suche_kuerzel": {
+     "treffer": 5,
+     "beispiele": [
+      "DRON.L | LSE | USD",
+      "DRON.DE | XETRA | EUR",
+      "DRONE.NS | NSE | INR",
+      "DRONACHRYA.BO | BSE | INR",
+      "USDRON | FOREX | RON"
+     ]
+    },
+    "historie": {
+     "symbol": "DRON.DE",
+     "fehler": "Premium Query Parameter: 'Special Endpoint : This value set for 'symbol' is not available under your current subscription please visit our subscription page to ",
+     "http": 402
+    }
+   },
+   "ergebnis": {
+    "marketstack": false,
+    "twelveData": false,
+    "fmp": false
+   }
+  },
+  {
+   "isin": "IE00041H4WT9",
+   "kuerzel": "ASWG",
+   "rolle": "fehlt-bei-marketstack",
+   "gruppen": [
+    "themen-stichprobe"
+   ],
+   "anbieter": "HANETF",
+   "xetraErsterHandel": "2025-11-12",
+   "marketstack": {
+    "suche_isin": {
+     "treffer": 0,
+     "beispiele": []
+    },
+    "suche_kuerzel": {
+     "treffer": 0,
+     "beispiele": []
+    },
+    "suche_name": {
+     "treffer": 0,
+     "beispiele": []
+    },
+    "ticker_DE": {
+     "fehler": "not_found_error",
+     "http": 404
+    },
+    "eodLatest_DE": {
+     "fehler": "no_valid_symbols_provided",
+     "http": 422
+    },
+    "eodLatest_XETRA": {
+     "fehler": "no_valid_symbols_provided",
+     "http": 422
+    },
+    "eodLatest_F": {
+     "fehler": "no_valid_symbols_provided",
+     "http": 422
+    }
+   },
+   "twelveData": {
+    "suche_isin": {
+     "treffer": 7,
+     "beispiele": [
+      "NAT8 | XLON | LSE | GBp | ETF",
+      "NATE | XMIL | MTA | EUR | ETF",
+      "ASWG | XETR | XETR | EUR | ETF",
+      "NATE | XLON | LSE | USD | ETF",
+      "ASWG | XDUS | XDUS | EUR | ETF",
+      "ASWG | XHAM | XHAM | EUR | ETF",
+      "ASWG | XHAN | XHAN | EUR | ETF"
+     ]
+    },
+    "suche_kuerzel": {
+     "treffer": 5,
+     "beispiele": [
+      "ASWG | XETR | XETR | EUR | ETF",
+      "ASWG | XDUS | XDUS | EUR | ETF",
+      "ASWG | XMUN | Munich | EUR | ETF",
+      "ASWG | XHAM | XHAM | EUR | ETF",
+      "ASWG | XHAN | XHAN | EUR | ETF"
+     ]
+    },
+    "historie": {
+     "symbol": "ASWG",
+     "fehler": "This symbol is available starting with the Grow or Venture plan. Consider upgrading now at https://twelvedata.com/pricing",
+     "http": 404
+    }
+   },
+   "fmp": {
+    "suche_isin": {
+     "fehler": "Restricted Endpoint: This endpoint is not available under your current subscription please visit our subscription page to upgrade your plan at https://financial",
+     "http": 402
+    },
+    "suche_kuerzel": {
+     "treffer": 0,
+     "beispiele": []
+    },
+    "historie": {
+     "symbol": "ASWG.DE",
+     "fehler": "Premium Query Parameter: 'Special Endpoint : This value set for 'symbol' is not available under your current subscription please visit our subscription page to ",
+     "http": 402
+    }
+   },
+   "ergebnis": {
+    "marketstack": false,
+    "twelveData": false,
+    "fmp": false
+   }
+  },
+  {
+   "isin": "IE0004EOTCG6",
+   "kuerzel": "JOGX",
+   "rolle": "fehlt-bei-marketstack",
+   "gruppen": [
+    "themen-stichprobe"
+   ],
+   "anbieter": "HANETF",
+   "xetraErsterHandel": "2026-12-02",
+   "marketstack": {
+    "suche_isin": {
+     "treffer": 0,
+     "beispiele": []
+    },
+    "suche_kuerzel": {
+     "treffer": 0,
+     "beispiele": []
+    },
+    "suche_name": {
+     "treffer": 0,
+     "beispiele": []
+    },
+    "ticker_DE": {
+     "fehler": "not_found_error",
+     "http": 404
+    },
+    "eodLatest_DE": {
+     "fehler": "no_valid_symbols_provided",
+     "http": 422
+    },
+    "eodLatest_XETRA": {
+     "fehler": "no_valid_symbols_provided",
+     "http": 422
+    },
+    "eodLatest_F": {
+     "fehler": "no_valid_symbols_provided",
+     "http": 422
+    }
+   },
+   "twelveData": {
+    "suche_isin": {
+     "treffer": 7,
+     "beispiele": [
+      "J0GX | XLON | LSE | GBp | ETF",
+      "JOGX | XETR | XETR | EUR | ETF",
+      "JOGX | XLON | LSE | USD | ETF",
+      "IE0004EOTCG6 | XSTU | XSTU | EUR | Common Stock",
+      "JOGX | XDUS | XDUS | EUR | ETF",
+      "JOGX | XMUN | Munich | EUR | ETF",
+      "JOGX | XSWX | SIX | CHF | ETF"
+     ]
+    },
+    "suche_kuerzel": {
+     "treffer": 6,
+     "beispiele": [
+      "JOGX | XETR | XETR | EUR | ETF",
+      "JOGX | XLON | LSE | USD | ETF",
+      "JOGX | XDUS | XDUS | EUR | ETF",
+      "JOGX | XMUN | Munich | EUR | ETF",
+      "JOGX | XSWX | SIX | CHF | ETF",
+      "JOGX | XMIL | MTA | EUR | ETF"
+     ]
+    },
+    "historie": {
+     "symbol": "JOGX",
+     "fehler": "This symbol is available starting with the Grow or Venture plan. Consider upgrading now at https://twelvedata.com/pricing",
+     "http": 404
+    }
+   },
+   "fmp": {
+    "suche_isin": {
+     "fehler": "Restricted Endpoint: This endpoint is not available under your current subscription please visit our subscription page to upgrade your plan at https://financial",
+     "http": 402
+    },
+    "suche_kuerzel": {
+     "treffer": 0,
+     "beispiele": []
+    },
+    "historie": {
+     "symbol": "JOGX.DE",
+     "fehler": "Premium Query Parameter: 'Special Endpoint : This value set for 'symbol' is not available under your current subscription please visit our subscription page to ",
+     "http": 402
+    }
+   },
+   "ergebnis": {
+    "marketstack": false,
+    "twelveData": false,
+    "fmp": false
+   }
+  },
+  {
+   "isin": "IE0007WMHDE3",
+   "kuerzel": "8GRT",
+   "rolle": "fehlt-bei-marketstack",
+   "gruppen": [
+    "themen-stichprobe"
+   ],
+   "anbieter": "HANETF",
+   "xetraErsterHandel": "2023-07-25",
+   "marketstack": {
+    "suche_isin": {
+     "treffer": 1,
+     "beispiele": [
+      "IE0007WMHDE3.SG | XSTU"
+     ]
+    },
+    "suche_kuerzel": {
+     "treffer": 0,
+     "beispiele": []
+    },
+    "suche_name": {
+     "treffer": 0,
+     "beispiele": []
+    },
+    "ticker_DE": {
+     "fehler": "not_found_error",
+     "http": 404
+    },
+    "eodLatest_DE": {
+     "fehler": "no_valid_symbols_provided",
+     "http": 422
+    },
+    "eodLatest_XETRA": {
+     "fehler": "no_valid_symbols_provided",
+     "http": 422
+    },
+    "eodLatest_F": {
+     "fehler": "no_valid_symbols_provided",
+     "http": 422
+    }
+   },
+   "twelveData": {
+    "suche_isin": {
+     "treffer": 4,
+     "beispiele": [
+      "ASWA | XETR | XETR | EUR | ETF",
+      "8GRT | XHAN | XHAN | EUR | ETF",
+      "ASWA | XDUS | XDUS | EUR | ETF",
+      "ASWA | XMUN | Munich | EUR | ETF"
+     ]
+    },
+    "suche_kuerzel": {
+     "treffer": 5,
+     "beispiele": [
+      "8GRT | XETR | XETR | EUR | ETF",
+      "8GRT | XDUS | XDUS | EUR | ETF",
+      "8GRT | XMUN | Munich | EUR | ETF",
+      "8GRT | XHAN | XHAN | EUR | ETF",
+      "8GRT | XHAM | XHAM | EUR | ETF"
+     ]
+    },
+    "historie": {
+     "symbol": "ASWA",
+     "fehler": "This symbol is available starting with the Grow or Venture plan. Consider upgrading now at https://twelvedata.com/pricing",
+     "http": 404
+    }
+   },
+   "fmp": {
+    "suche_isin": {
+     "fehler": "Restricted Endpoint: This endpoint is not available under your current subscription please visit our subscription page to upgrade your plan at https://financial",
+     "http": 402
+    },
+    "suche_kuerzel": {
+     "treffer": 0,
+     "beispiele": []
+    },
+    "historie": {
+     "symbol": "8GRT.DE",
+     "fehler": "Premium Query Parameter: 'Special Endpoint : This value set for 'symbol' is not available under your current subscription please visit our subscription page to ",
+     "http": 402
+    }
+   },
+   "ergebnis": {
+    "marketstack": false,
+    "twelveData": false,
+    "fmp": false
+   }
+  },
+  {
+   "isin": "IE0008IQ0DI1",
+   "kuerzel": "NQQQ",
+   "rolle": "fehlt-bei-marketstack",
+   "gruppen": [
+    "themen-stichprobe"
+   ],
+   "anbieter": "HANETF",
+   "xetraErsterHandel": "2026-09-24",
+   "marketstack": {
+    "suche_isin": {
+     "treffer": 0,
+     "beispiele": []
+    },
+    "suche_kuerzel": {
+     "treffer": 1,
+     "beispiele": [
+      "NQQQX | NMFQS | NQQQX"
+     ]
+    },
+    "suche_name": {
+     "treffer": 0,
+     "beispiele": []
+    },
+    "ticker_DE": {
+     "fehler": "not_found_error",
+     "http": 404
+    },
+    "eodLatest_DE": {
+     "fehler": "no_valid_symbols_provided",
+     "http": 422
+    },
+    "eodLatest_XETRA": {
+     "fehler": "no_valid_symbols_provided",
+     "http": 422
+    },
+    "eodLatest_F": {
+     "fehler": "no_valid_symbols_provided",
+     "http": 422
+    }
+   },
+   "twelveData": {
+    "suche_isin": {
+     "treffer": 8,
+     "beispiele": [
+      "QQQP | XLON | LSE | GBp | ETF",
+      "NQQQ | XETR | XETR | EUR | ETF",
+      "QQQI | XMIL | MTA | EUR | ETF",
+      "QQQI | XLON | LSE | USD | ETF",
+      "NQQQ | XDUS | XDUS | EUR | ETF",
+      "NQQQ | XMUN | Munich | EUR | ETF",
+      "NQQQ | XHAN | XHAN | EUR | ETF",
+      "NQQQ | XHAM | XHAM | EUR | ETF"
+     ]
+    },
+    "suche_kuerzel": {
+     "treffer": 6,
+     "beispiele": [
+      "NQQQ | XETR | XETR | EUR | ETF",
+      "NQQQ | XDUS | XDUS | EUR | ETF",
+      "NQQQ | XMUN | Munich | EUR | ETF",
+      "NQQQ | XHAM | XHAM | EUR | ETF",
+      "NQQQ | XHAN | XHAN | EUR | ETF",
+      "NQQQX | XNAS | NASDAQ | USD | Mutual Fund"
+     ]
+    },
+    "historie": {
+     "symbol": "NQQQ",
+     "fehler": "This symbol is available starting with the Grow or Venture plan. Consider upgrading now at https://twelvedata.com/pricing",
+     "http": 404
+    }
+   },
+   "fmp": {
+    "suche_isin": {
+     "fehler": "Restricted Endpoint: This endpoint is not available under your current subscription please visit our subscription page to upgrade your plan at https://financial",
+     "http": 402
+    },
+    "suche_kuerzel": {
+     "treffer": 0,
+     "beispiele": []
+    },
+    "historie": {
+     "symbol": "NQQQ.DE",
+     "fehler": "Premium Query Parameter: 'Special Endpoint : This value set for 'symbol' is not available under your current subscription please visit our subscription page to ",
+     "http": 402
+    }
+   },
+   "ergebnis": {
+    "marketstack": false,
+    "twelveData": false,
+    "fmp": false
+   }
+  },
+  {
+   "isin": "IE0007Y8Y157",
+   "kuerzel": "QUTM",
+   "rolle": "fehlt-bei-marketstack",
+   "gruppen": [
+    "themen-stichprobe"
+   ],
+   "anbieter": "VANECK",
+   "xetraErsterHandel": "2025-05-26",
+   "marketstack": {
+    "suche_isin": {
+     "treffer": 0,
+     "beispiele": []
+    },
+    "suche_kuerzel": {
+     "treffer": 2,
+     "beispiele": [
+      "QUTMF | PSGM | VanEck UCITS ETFs plc VanEck Quantum Computing UCI",
+      "QUTMF | IEX"
+     ]
+    },
+    "suche_name": {
+     "treffer": 0,
+     "beispiele": []
+    },
+    "ticker_DE": {
+     "fehler": "not_found_error",
+     "http": 404
+    },
+    "eodLatest_DE": {
+     "fehler": "no_valid_symbols_provided",
+     "http": 422
+    },
+    "eodLatest_XETRA": {
+     "fehler": "no_valid_symbols_provided",
+     "http": 422
+    },
+    "eodLatest_F": {
+     "fehler": "no_valid_symbols_provided",
+     "http": 422
+    }
+   },
+   "twelveData": {
+    "suche_isin": {
+     "treffer": 13,
+     "beispiele": [
+      "QNTM | XLON | LSE | USD | ETF",
+      "QUTM | XETR | XETR | EUR | ETF",
+      "QNTM | XMIL | MTA | EUR | ETF",
+      "QNTG | XLON | LSE | GBP | ETF",
+      "QNTM | XSWX | SIX | CHF | ETF",
+      "QUTM | XDUS | XDUS | EUR | ETF",
+      "QNTGL | BCXE | CBOE | GBP | ETF",
+      "QNTML | BCXE | CBOE | USD | ETF"
+     ]
+    },
+    "suche_kuerzel": {
+     "treffer": 6,
+     "beispiele": [
+      "QUTM | XETR | XETR | EUR | ETF",
+      "QUTM | XDUS | XDUS | EUR | ETF",
+      "QUTM | XMUN | Munich | EUR | ETF",
+      "QUTM | XHAM | XHAM | EUR | ETF",
+      "QUTM | XHAN | XHAN | EUR | ETF",
+      "QUTMD | BCXE | CBOE | EUR | ETF"
+     ]
+    },
+    "historie": {
+     "symbol": "QUTM",
+     "fehler": "This symbol is available starting with the Grow or Venture plan. Consider upgrading now at https://twelvedata.com/pricing",
+     "http": 404
+    }
+   },
+   "fmp": {
+    "suche_isin": {
+     "fehler": "Restricted Endpoint: This endpoint is not available under your current subscription please visit our subscription page to upgrade your plan at https://financial",
+     "http": 402
+    },
+    "suche_kuerzel": {
+     "fehler": "Limit Reach . Please upgrade your plan or visit our documentation for more details at https://site.financialmodelingprep.com/",
+     "http": 429
+    },
+    "historie": {
+     "symbol": "QUTM.DE",
+     "fehler": "Limit Reach . Please upgrade your plan or visit our documentation for more details at https://site.financialmodelingprep.com/",
+     "http": 429
+    }
+   },
+   "ergebnis": {
+    "marketstack": false,
+    "twelveData": false,
+    "fmp": false
+   }
+  },
+  {
+   "isin": "IE00BMTX1Y45",
+   "kuerzel": "I500",
+   "rolle": "gegenprobe-gefunden",
+   "gruppen": [
+    "trade-republic",
+    "scalable-capital"
+   ],
+   "anbieter": "ISHARES",
+   "xetraErsterHandel": "2020-09-29",
+   "marketstack": {
+    "from": "2020-09-24",
+    "to": "2026-12-17",
+    "rows": 1542
+   },
+   "twelveData": {
+    "suche_isin": {
+     "treffer": 13,
+     "beispiele": [
+      "I500 | XLON | LSE | GBP | ETF",
+      "I500 | XETR | XETR | EUR | ETF",
+      "I500 | XAMS | Euronext | USD | ETF",
+      "I500 | XMIL | MTA | EUR | ETF",
+      "I50E | XAMS | Euronext | EUR | ETF",
+      "I500 | XFRA | FSX | EUR | ETF",
+      "I500 | XDUS | XDUS | EUR | ETF",
+      "I500 | XMUN | Munich | EUR | ETF"
+     ]
+    },
+    "suche_kuerzel": {
+     "treffer": 15,
+     "beispiele": [
+      "I500 | XLON | LSE | GBP | ETF",
+      "I500 | XETR | XETR | EUR | ETF",
+      "I500 | XAMS | Euronext | USD | ETF",
+      "I500 | XSWX | SIX | USD | ETF",
+      "I500 | XMIL | MTA | EUR | ETF",
+      "I500 | XFRA | FSX | EUR | ETF",
+      "I500 | XDUS | XDUS | EUR | ETF",
+      "I500 | XMUN | Munich | EUR | ETF"
+     ]
+    },
+    "historie": {
+     "symbol": "I500",
+     "fehler": "This symbol is available starting with the Grow or Venture plan. Consider upgrading now at https://twelvedata.com/pricing",
+     "http": 404
+    }
+   },
+   "fmp": {
+    "suche_isin": {
+     "fehler": "Limit Reach . Please upgrade your plan or visit our documentation for more details at https://site.financialmodelingprep.com/",
+     "http": 429
+    },
+    "suche_kuerzel": {
+     "fehler": "Limit Reach . Please upgrade your plan or visit our documentation for more details at https://site.financialmodelingprep.com/",
+     "http": 429
+    },
+    "historie": {
+     "symbol": "I500.DE",
+     "fehler": "Limit Reach . Please upgrade your plan or visit our documentation for more details at https://site.financialmodelingprep.com/",
+     "http": 429
+    }
+   },
+   "ergebnis": {
+    "marketstack": true,
+    "twelveData": false,
+    "fmp": false
+   }
+  },
+  {
+   "isin": "IE00BFMXXD54",
+   "kuerzel": "VUAA",
+   "rolle": "gegenprobe-gefunden",
+   "gruppen": [
+    "trade-republic",
+    "scalable-capital"
+   ],
+   "anbieter": "VANGUARD",
+   "xetraErsterHandel": "2020-02-04",
+   "marketstack": {
+    "from": "2020-02-04",
+    "to": "2026-12-17",
+    "rows": 1685
+   },
+   "twelveData": {
+    "suche_isin": {
+     "treffer": 11,
+     "beispiele": [
+      "VUAA | XLON | LSE | USD | ETF",
+      "VUAG | XLON | LSE | GBP | ETF",
+      "VUAA | XETR | XETR | EUR | ETF",
+      "VUAA | XMIL | MTA | EUR | ETF",
+      "VUAA | XDUS | XDUS | EUR | ETF",
+      "VUAA | XMUN | Munich | EUR | ETF",
+      "VUAA | XHAM | XHAM | EUR | ETF",
+      "VUAA | XHAN | XHAN | EUR | ETF"
+     ]
+    },
+    "suche_kuerzel": {
+     "treffer": 13,
+     "beispiele": [
+      "VUAA | XLON | LSE | USD | ETF",
+      "VUAA | XETR | XETR | EUR | ETF",
+      "VUAA | XMIL | MTA | EUR | ETF",
+      "VUAA | XDUS | XDUS | EUR | ETF",
+      "VUAA | XMUN | Munich | EUR | ETF",
+      "VUAA | XHAN | XHAN | EUR | ETF",
+      "VUAA | XHAM | XHAM | EUR | ETF",
+      "VUAAD | BCXE | CBOE | EUR | ETF"
+     ]
+    },
+    "historie": {
+     "symbol": "VUAA",
+     "fehler": "This symbol is available starting with the Grow or Venture plan. Consider upgrading now at https://twelvedata.com/pricing",
+     "http": 404
+    }
+   },
+   "fmp": {
+    "suche_isin": {
+     "fehler": "Limit Reach . Please upgrade your plan or visit our documentation for more details at https://site.financialmodelingprep.com/",
+     "http": 429
+    },
+    "suche_kuerzel": {
+     "fehler": "Limit Reach . Please upgrade your plan or visit our documentation for more details at https://site.financialmodelingprep.com/",
+     "http": 429
+    },
+    "historie": {
+     "symbol": "VUAA.DE",
+     "fehler": "Limit Reach . Please upgrade your plan or visit our documentation for more details at https://site.financialmodelingprep.com/",
+     "http": 429
+    }
+   },
+   "ergebnis": {
+    "marketstack": true,
+    "twelveData": false,
+    "fmp": false
+   }
+  },
+  {
+   "isin": "IE00B53SZB19",
+   "kuerzel": "SXRV",
+   "rolle": "gegenprobe-gefunden",
+   "gruppen": [
+    "vergleich"
+   ],
+   "anbieter": "ISHARES",
+   "xetraErsterHandel": "2010-03-10",
+   "marketstack": {
+    "from": "2010-05-07",
+    "to": "2026-12-17",
+    "rows": 4131
+   },
+   "twelveData": {
+    "suche_isin": {
+     "treffer": 17,
+     "beispiele": [
+      "CNX1 | XLON | LSE | GBp | ETF",
+      "IS.FF701 | XTAE | TASE | ILA | ETF",
+      "CNDX | XLON | LSE | USD | ETF",
+      "SXRV | XETR | XETR | EUR | ETF",
+      "CNDX | XAMS | Euronext | EUR | ETF",
+      "CSNDX | XMIL | MTA | EUR | ETF",
+      "SXRV | XFRA | FSX | EUR | ETF",
+      "ISVAF | PINX | OTC | USD | ETF"
+     ]
+    },
+    "suche_kuerzel": {
+     "treffer": 7,
+     "beispiele": [
+      "SXRV | XETR | XETR | EUR | ETF",
+      "SXRV | XFRA | FSX | EUR | ETF",
+      "SXRV | XDUS | XDUS | EUR | ETF",
+      "SXRV | XMUN | Munich | EUR | ETF",
+      "SXRV | XHAN | XHAN | EUR | ETF",
+      "SXRV | XHAM | XHAM | EUR | ETF",
+      "SXRVD | BCXE | CBOE | EUR | ETF"
+     ]
+    },
+    "historie": {
+     "symbol": "SXRV",
+     "fehler": "This symbol is available starting with the Grow or Venture plan. Consider upgrading now at https://twelvedata.com/pricing",
+     "http": 404
+    }
+   },
+   "fmp": {
+    "suche_isin": {
+     "fehler": "Limit Reach . Please upgrade your plan or visit our documentation for more details at https://site.financialmodelingprep.com/",
+     "http": 429
+    },
+    "suche_kuerzel": {
+     "fehler": "Limit Reach . Please upgrade your plan or visit our documentation for more details at https://site.financialmodelingprep.com/",
+     "http": 429
+    },
+    "historie": {
+     "symbol": "SXRV.DE",
+     "fehler": "Limit Reach . Please upgrade your plan or visit our documentation for more details at https://site.financialmodelingprep.com/",
+     "http": 429
+    }
+   },
+   "ergebnis": {
+    "marketstack": true,
+    "twelveData": false,
+    "fmp": false
+   }
+  },
+  {
+   "isin": "LU1681038243",
+   "kuerzel": "6AQQ",
+   "rolle": "gegenprobe-gefunden",
+   "gruppen": [
+    "vergleich"
+   ],
+   "anbieter": "AMUNDI",
+   "xetraErsterHandel": "2018-04-18",
+   "marketstack": {
+    "from": "2018-04-19",
+    "to": "2026-12-17",
+    "rows": 2170
+   },
+   "twelveData": {
+    "suche_isin": {
+     "treffer": 8,
+     "beispiele": [
+      "6AQQ | XETR | XETR | EUR | ETF",
+      "ANX | XMIL | MTA | EUR | ETF",
+      "ANX | XPAR | Euronext | EUR | ETF",
+      "6AQQ | XDUS | XDUS | EUR | ETF",
+      "6AQQ | XHAM | XHAM | EUR | ETF",
+      "6AQQ | XMUN | Munich | EUR | ETF",
+      "6AQQ | XHAN | XHAN | EUR | ETF",
+      "AM78 | XWBO | VSE | EUR | ETF"
+     ]
+    },
+    "suche_kuerzel": {
+     "treffer": 5,
+     "beispiele": [
+      "6AQQ | XETR | XETR | EUR | ETF",
+      "6AQQ | XDUS | XDUS | EUR | ETF",
+      "6AQQ | XMUN | Munich | EUR | ETF",
+      "6AQQ | XHAM | XHAM | EUR | ETF",
+      "6AQQ | XHAN | XHAN | EUR | ETF"
+     ]
+    },
+    "historie": {
+     "symbol": "6AQQ",
+     "fehler": "This symbol is available starting with the Grow or Venture plan. Consider upgrading now at https://twelvedata.com/pricing",
+     "http": 404
+    }
+   },
+   "fmp": {
+    "suche_isin": {
+     "fehler": "Limit Reach . Please upgrade your plan or visit our documentation for more details at https://site.financialmodelingprep.com/",
+     "http": 429
+    },
+    "suche_kuerzel": {
+     "fehler": "Limit Reach . Please upgrade your plan or visit our documentation for more details at https://site.financialmodelingprep.com/",
+     "http": 429
+    },
+    "historie": {
+     "symbol": "6AQQ.DE",
+     "fehler": "Limit Reach . Please upgrade your plan or visit our documentation for more details at https://site.financialmodelingprep.com/",
+     "http": 429
+    }
+   },
+   "ergebnis": {
+    "marketstack": true,
+    "twelveData": false,
+    "fmp": false
+   }
+  },
+  {
+   "isin": "IE0005YK6564",
+   "kuerzel": "U3O8",
+   "rolle": "gegenprobe-gefunden",
+   "gruppen": [
+    "themen-stichprobe"
+   ],
+   "anbieter": "HANETF",
+   "xetraErsterHandel": "2025-10-14",
+   "marketstack": {
+    "from": "2022-05-05",
+    "to": "2026-12-17",
+    "rows": 1149
+   },
+   "twelveData": {
+    "suche_isin": {
+     "treffer": 13,
+     "beispiele": [
+      "URNP | XLON | LSE | GBp | ETF",
+      "U3O8 | XETR | XETR | EUR | ETF",
+      "U3O8 | XMIL | MTA | EUR | ETF",
+      "URNM | XLON | LSE | USD | ETF",
+      "URNM | XSWX | SIX | CHF | ETF",
+      "U3O8 | XDUS | XDUS | EUR | ETF",
+      "U3O8 | XMUN | Munich | EUR | ETF",
+      "U3O8 | XHAM | XHAM | EUR | ETF"
+     ]
+    },
+    "suche_kuerzel": {
+     "treffer": 8,
+     "beispiele": [
+      "U3O8 | XETR | XETR | EUR | ETF",
+      "U3O8 | XMIL | MTA | EUR | ETF",
+      "U3O8 | XDUS | XDUS | EUR | ETF",
+      "U3O8 | XHAM | XHAM | EUR | ETF",
+      "U3O8 | XHAN | XHAN | EUR | ETF",
+      "U3O8 | XMUN | Munich | EUR | ETF",
+      "U3O8D | BCXE | CBOE | EUR | ETF",
+      "U3O8M | BCXE | CBOE | EUR | ETF"
+     ]
+    },
+    "historie": {
+     "symbol": "U3O8",
+     "fehler": "This symbol is available starting with the Grow or Venture plan. Consider upgrading now at https://twelvedata.com/pricing",
+     "http": 404
+    }
+   },
+   "fmp": {
+    "suche_isin": {
+     "fehler": "Limit Reach . Please upgrade your plan or visit our documentation for more details at https://site.financialmodelingprep.com/",
+     "http": 429
+    },
+    "suche_kuerzel": {
+     "fehler": "Limit Reach . Please upgrade your plan or visit our documentation for more details at https://site.financialmodelingprep.com/",
+     "http": 429
+    },
+    "historie": {
+     "symbol": "U3O8.DE",
+     "fehler": "Limit Reach . Please upgrade your plan or visit our documentation for more details at https://site.financialmodelingprep.com/",
+     "http": 429
+    }
+   },
+   "ergebnis": {
+    "marketstack": true,
+    "twelveData": false,
+    "fmp": false
+   }
+  },
+  {
+   "isin": "IE0006WPPA00",
+   "kuerzel": "ASWA",
+   "rolle": "gegenprobe-gefunden",
+   "gruppen": [
+    "themen-stichprobe"
+   ],
+   "anbieter": "HANETF",
+   "xetraErsterHandel": "2026-04-02",
+   "marketstack": {
+    "from": "2023-07-24",
+    "to": "2026-12-17",
+    "rows": 845
+   },
+   "twelveData": {
+    "suche_isin": {
+     "treffer": 4,
+     "beispiele": [
+      "NUKP | XLON | LSE | GBp | ETF",
+      "NUKZ | XMIL | MTA | EUR | ETF",
+      "NUKZ | XLON | LSE | USD | ETF",
+      "ASWA | XHAN | XHAN | EUR | ETF"
+     ]
+    },
+    "suche_kuerzel": {
+     "treffer": 6,
+     "beispiele": [
+      "ASWA | XETR | XETR | EUR | ETF",
+      "ASWA | XDUS | XDUS | EUR | ETF",
+      "ASWA | XMUN | Munich | EUR | ETF",
+      "ASWA | XHAM | XHAM | EUR | ETF",
+      "ASWA | XHAN | XHAN | EUR | ETF",
+      "7857 | XTAI | TWSE | TWD | Common Stock"
+     ]
+    },
+    "historie": {
+     "symbol": "ASWA",
+     "fehler": "This symbol is available starting with the Grow or Venture plan. Consider upgrading now at https://twelvedata.com/pricing",
+     "http": 404
+    }
+   },
+   "fmp": {
+    "suche_isin": {
+     "fehler": "Limit Reach . Please upgrade your plan or visit our documentation for more details at https://site.financialmodelingprep.com/",
+     "http": 429
+    },
+    "suche_kuerzel": {
+     "fehler": "Limit Reach . Please upgrade your plan or visit our documentation for more details at https://site.financialmodelingprep.com/",
+     "http": 429
+    },
+    "historie": {
+     "symbol": "ASWA.DE",
+     "fehler": "Limit Reach . Please upgrade your plan or visit our documentation for more details at https://site.financialmodelingprep.com/",
+     "http": 429
+    }
+   },
+   "ergebnis": {
+    "marketstack": true,
+    "twelveData": false,
+    "fmp": false
+   }
+  }
+ ]
+}
