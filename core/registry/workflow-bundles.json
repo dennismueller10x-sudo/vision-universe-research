@@ -226,6 +226,10 @@
    "bundle": "pipeline-intraday",
    "ausnahme": "Wecker-Ziel: der Cloudflare-Wecker startet ihn per Dateiname mit eigener Laufsperre."
   },
+  "vorsorge-etf-probe.yml": {
+   "bundle": "research",
+   "ausnahme": "Einmaliger Forschungslauf mit harter Marketstack-Credit-Grenze und privatem Speicher; laeuft nur auf Anfrage und gehoert in kein Datenlauf-Buendel."
+  },
   "europe-discover-refresh.yml": {
    "bundle": "pipeline-daily",
    "ausnahme": "Zwei parallele Jobs unter einer Workflow-Gruppe; als Job-Gruppen nicht gleichwertig."

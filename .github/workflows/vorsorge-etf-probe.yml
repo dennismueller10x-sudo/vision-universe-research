@@ -1,0 +1,61 @@
+# Vorsorge · Marketstack-ETF-Probe (Altersvorsorgedepot, Stufe 1).
+# Einmaliger Forschungslauf mit harter Credit-Grenze: Xetra-ETF-Universum gegen das
+# Marketstack-Verzeichnis, Historie fuer die Fokusliste (products/vorsorge/avd/erstattungslisten.json),
+# Test der ETF-Endpunkte. Erzeuger: scripts/vorsorge/marketstack-etf-probe.mjs.
+# Xetra-Liste und Kurse bleiben privat (Runner-Temp und privater Speicher VU_HISTORY_S3_*);
+# committet wird nur der Bericht ohne Kurse (docs/reports/vorsorge-etf-probe/report.json).
+# Ausloeser: manuell oder eine Aenderung an products/vorsorge/avd/probe-request.json
+# (jede Anfrage = ein Lauf). Kein Zeitplan.
+name: Vorsorge ETF-Probe (Marketstack)
+on:
+  workflow_dispatch:
+    inputs:
+      max_credits:
+        description: 'Credit-Grenze fuer diesen Lauf (1-3000)'
+        type: string
+        default: '1500'
+  push:
+    paths:
+      - products/vorsorge/avd/probe-request.json
+permissions:
+  contents: write
+concurrency:
+  group: vorsorge-etf-probe-${{ github.ref_name }}
+  cancel-in-progress: false
+jobs:
+  probe:
+    if: github.repository == 'dennismueller10x-sudo/vision-universe-research' && github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      MAX_CREDITS: ${{ inputs.max_credits || '1500' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Probe (Marketstack, privat)
+        env:
+          MARKETSTACK_API_KEY: ${{ secrets.MARKETSTACK_API_KEY }}
+          VU_HISTORY_S3_ENDPOINT: ${{ secrets.VU_HISTORY_S3_ENDPOINT }}
+          VU_HISTORY_S3_BUCKET: ${{ secrets.VU_HISTORY_S3_BUCKET }}
+          VU_HISTORY_S3_REGION: ${{ secrets.VU_HISTORY_S3_REGION }}
+          VU_HISTORY_S3_ACCESS_KEY_ID: ${{ secrets.VU_HISTORY_S3_ACCESS_KEY_ID }}
+          VU_HISTORY_S3_SECRET_ACCESS_KEY: ${{ secrets.VU_HISTORY_S3_SECRET_ACCESS_KEY }}
+        run: |
+          set -euo pipefail
+          umask 077
+          if [ -z "${MARKETSTACK_API_KEY:-}" ]; then echo "::error::MARKETSTACK_API_KEY secret is not configured"; exit 1; fi
+          node scripts/vorsorge/marketstack-etf-probe.mjs --private "$RUNNER_TEMP/vorsorge-etf-probe" --report docs/reports/vorsorge-etf-probe/report.json --max-credits "$MAX_CREDITS"
+          rm -rf "$RUNNER_TEMP/vorsorge-etf-probe"
+      - name: Bericht committen (ohne Kurse)
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/reports/vorsorge-etf-probe/report.json
+          if git diff --cached --quiet; then echo "Keine Aenderung"; exit 0; fi
+          git commit -m "Vorsorge: Marketstack-ETF-Probe (Lauf ${GITHUB_RUN_ID})"
+          scripts/ci/push-with-retry.sh "${GITHUB_REF_NAME}"
