@@ -139,6 +139,7 @@ const vgQuery = (http, query, variables) => http.req(VG_URL, { method: "POST", h
 const vanguard = {
   id: "vanguard",
   /** Neue Fonds fehlen in der Fondsliste der Website; die API loest ISINs direkt auf. */
+  async probe(http, isin) { return this.resolve(http, isin); },
   async resolve(http, isin) {
     const j = await vgQuery(http, `query($i:[String!]){funds(isins:$i){portId profile{fundFullName}}}`, { i: [isin] });
     const f = j?.data?.funds?.[0];
@@ -197,6 +198,11 @@ const vanguard = {
 const XT = "https://etf.deutsche-am.com/api/pdp/de-de/etf/";
 const xtrackers = {
   id: "xtrackers",
+  /** Gehoert die ISIN zu DWS/Xtrackers? Fremde ISINs liefern eine fast leere Antwort. */
+  async probe(http, isin) {
+    const t = await http.req(XT + isin + "/pdpMetaTagsTealium", { as: "text", retries: 0 });
+    return t.length > 5000;
+  },
   async index() { return new Map(); }, // Fondsliste liegt hinter der Zugangsabfrage; Zuordnung ueber den Xetra-Namen
   async fund(http, isin) {
     const meta = await http.req(XT + isin + "/pdpMetaTagsTealium").catch(() => null);
