@@ -1,6 +1,6 @@
 {
  "schemaVersion": "evidence-status-1.0.0",
- "generatedAt": "2026-12-17T07:31:39.313Z",
+ "generatedAt": "2026-12-18T00:32:33.911Z",
  "kinds": [
   {
    "id": "HISTORICAL_REPLAY",
@@ -35,7 +35,7 @@
     "outOfSample": "nicht anwendbar - beschreibt, prüft keine Regel"
    },
    "coverage": {
-    "universe": 5322,
+    "universe": 5327,
     "covered": 5036,
     "available": 4063,
     "sufficient": {
@@ -48,7 +48,7 @@
      "m6": 672
     },
     "reasons": {
-     "NOT_COVERED": 286,
+     "NOT_COVERED": 291,
      "NO_PRICE_CONDITION_TODAY": 902,
      "NO_COMPARABLE_CASE": 71
     }
@@ -130,7 +130,7 @@
      "id": "PIT_FUNDAMENTALS",
      "label": "Fundamentaldaten zeitpunktgenau",
      "required": "datierbar je Wert",
-     "measured": "4931 von 5761 Titeln",
+     "measured": "4933 von 5761 Titeln",
      "state": "PASS"
     },
     {
@@ -169,7 +169,7 @@
      "id": "PIT",
      "label": "Stände unverändert (contentHash)",
      "required": "bestanden",
-     "measured": "56 von 56 geprüft",
+     "measured": "57 von 57 geprüft",
      "state": "PASS"
     },
     {
@@ -183,14 +183,14 @@
      "id": "HISTORYDATES",
      "label": "veröffentlichte Stichtage",
      "required": "120",
-     "measured": "56",
+     "measured": "57",
      "state": "FAIL"
     },
     {
      "id": "HISTORYSPAN",
      "label": "Spanne der Historie",
      "required": "180 Tage",
-     "measured": "97 Tage",
+     "measured": "98 Tage",
      "state": "FAIL"
     },
     {
@@ -263,8 +263,8 @@
     {
      "id": "MOMENTUM_IMPROVED",
      "trust": "LIMITED",
-     "n": 87080,
-     "titles": 4857,
+     "n": 87077,
+     "titles": 4856,
      "displayAllowed": true,
      "failed": [
       "survivorship",
@@ -274,8 +274,8 @@
     {
      "id": "MOMENTUM_DETERIORATED",
      "trust": "LIMITED",
-     "n": 86888,
-     "titles": 4856,
+     "n": 86885,
+     "titles": 4855,
      "displayAllowed": true,
      "failed": [
       "oos",
@@ -287,8 +287,8 @@
     {
      "id": "TREND_UP",
      "trust": "LIMITED",
-     "n": 84379,
-     "titles": 4832,
+     "n": 84374,
+     "titles": 4831,
      "displayAllowed": true,
      "failed": [
       "survivorship",
@@ -298,8 +298,8 @@
     {
      "id": "TREND_DOWN",
      "trust": "LIMITED",
-     "n": 83905,
-     "titles": 4823,
+     "n": 83901,
+     "titles": 4822,
      "displayAllowed": true,
      "failed": [
       "oos",
@@ -337,7 +337,7 @@
    "setupRules": 9
   },
   "HISTORICAL_REPLAY_COVERAGE": {
-   "universe": 5322,
+   "universe": 5327,
    "covered": 5036,
    "available": 4063,
    "sufficient": {
@@ -350,7 +350,7 @@
     "m6": 672
    },
    "reasons": {
-    "NOT_COVERED": 286,
+    "NOT_COVERED": 291,
     "NO_PRICE_CONDITION_TODAY": 902,
     "NO_COMPARABLE_CASE": 71
    }

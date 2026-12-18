@@ -1,10 +1,10 @@
 {
  "schemaVersion": "journey-coverage-1.1.0",
- "generatedAt": "2026-12-17T07:32:54.000Z",
+ "generatedAt": "2026-12-18T00:33:23.000Z",
  "universe": 5761,
  "sample": 500,
  "sampling": "jeder 11. Titel der alphabetisch sortierten Liste - deterministisch, damit zwei Laeufe vergleichbar sind",
- "evidenceAsOf": "2026-12-16",
+ "evidenceAsOf": "2026-12-17",
  "evidenceMethodologyVersion": "vu-factor-evidence-2.0.0",
  "stations": [
   {
@@ -30,25 +30,25 @@
   {
    "id": "factorStrength",
    "label": "Wie stark ist die Aktie",
-   "answered": 491,
+   "answered": 492,
    "findings": 0,
    "findingReasons": {},
-   "withheld": 9,
-   "share": 0.982,
+   "withheld": 8,
+   "share": 0.984,
    "reasons": {
-    "NOT_COVERED_BY_FACTOR_EVIDENCE": 9
+    "NOT_COVERED_BY_FACTOR_EVIDENCE": 8
    }
   },
   {
    "id": "change",
    "label": "Was hat sich veraendert",
-   "answered": 491,
+   "answered": 492,
    "findings": 0,
    "findingReasons": {},
-   "withheld": 9,
-   "share": 0.982,
+   "withheld": 8,
+   "share": 0.984,
    "reasons": {
-    "NO_COMPARABLE_OBSERVATION": 9
+    "NO_COMPARABLE_OBSERVATION": 8
    }
   },
   {
@@ -95,24 +95,24 @@
    "id": "strategy",
    "label": "Welcher Anlagestil passt",
    "answered": 397,
-   "findings": 120,
+   "findings": 116,
    "findingReasons": {
-    "NO_PROFILE_FITS_WELL": 120
+    "NO_PROFILE_FITS_WELL": 116
    },
    "withheld": 103,
    "share": 0.794,
    "reasons": {
-    "NO_EVIDENCE": 94,
-    "NOT_COVERED_BY_FACTOR_EVIDENCE": 9
+    "NO_EVIDENCE": 95,
+    "NOT_COVERED_BY_FACTOR_EVIDENCE": 8
    }
   },
   {
    "id": "assignmentChange",
    "label": "Hat sich die Zuordnung geaendert",
    "answered": 500,
-   "findings": 493,
+   "findings": 496,
    "findingReasons": {
-    "NO_ASSIGNMENT_CHANGE": 493
+    "NO_ASSIGNMENT_CHANGE": 496
    },
    "withheld": 0,
    "share": 1,
@@ -143,8 +143,8 @@
   }
  ],
  "answeredStationsPerTitle": {
-  "4": 2,
-  "6": 32,
+  "4": 1,
+  "6": 33,
   "7": 13,
   "8": 6,
   "9": 6,
@@ -155,17 +155,17 @@
   "full": 441,
   "reduced": 59,
   "minimal": 0,
-  "noticeBoxesBefore": 444,
-  "noticeBoxesAfter": 250,
-  "worstPageNoticeBoxes": 3,
+  "noticeBoxesBefore": 441,
+  "noticeBoxesAfter": 251,
+  "worstPageNoticeBoxes": 4,
   "dataPoorPages": 59,
-  "dataPoorNoticeBoxesBefore": 312,
-  "dataPoorNoticeBoxesAfter": 118,
+  "dataPoorNoticeBoxesBefore": 309,
+  "dataPoorNoticeBoxesAfter": 119,
   "substantiveStationsPerTitle": {
-   "3": 2,
+   "3": 1,
    "4": 10,
    "5": 21,
-   "6": 2,
+   "6": 3,
    "7": 18,
    "8": 6,
    "9": 56,
@@ -174,7 +174,7 @@
   },
   "causes": {
    "NO_FIGURES": 104,
-   "SHORT_HISTORY": 70,
+   "SHORT_HISTORY": 71,
    "NO_WEEKLY_SERIES": 17,
    "RARELY_TRADED": 3
   },
