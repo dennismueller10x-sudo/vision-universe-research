@@ -1,43 +1,63 @@
 {
- "schemaVersion": "geldfluss-1.0.0",
+ "schemaVersion": "geldfluss-1.1.0",
  "method": "geldfluss-m1",
- "generatedAt": "2026-12-17T05:01:55Z",
+ "generatedAt": "2026-12-18T05:02:25Z",
  "source": "SEC EDGAR XBRL (10-K, 20-F, 40-F, 10-Q): Rechenstruktur, Werte und Bezeichnungen der Berichte",
  "shardBy": "core/identity.js#shardKey",
  "rows": "rows/<shardKey>.json",
  "counts": {
-  "universe": 5285,
-  "withCik": 5272,
-  "withFlow": 3677,
-  "skipped": 1595,
-  "unchanged": 5038,
-  "rebuilt": 234,
+  "universe": 5283,
+  "withCik": 5270,
+  "withFlow": 3672,
+  "skipped": 1598,
+  "unchanged": 5025,
+  "rebuilt": 245,
   "errors": 0,
   "deferred": 0,
-  "requests": 5388,
-  "labelsWithoutGerman": 612
+  "requests": 5455,
+  "labelsWithoutGerman": 617,
+  "latestFilings": 5204,
+  "latestFilingsAnnual": 5042,
+  "latestFilingsQuarter": 4205
  },
  "validation": {
   "mode": "SEC-Frames",
-  "referenceValues": 83611,
+  "referenceValues": 83657,
   "tolerance": 0.02,
-  "removed": 1,
+  "removed": 3,
   "mismatches": {
-   "BRTX": {
+   "ACN": {
+    "end": "2024-08-31",
+    "art": "Ergebnis",
+    "wert": 7264787000,
+    "sec": [
+     7419197000
+    ]
+   },
+   "GIS": {
+    "end": "2026-05-31",
+    "art": "Ergebnis",
+    "wert": -87600000,
+    "sec": [
+     -85300000,
+     -85000000
+    ]
+   },
+   "RIME": {
     "end": "2025-12-31",
     "art": "Ergebnis",
-    "wert": -14241975,
+    "wert": -15871000,
     "sec": [
-     -14550632
+     -16572000
     ]
    }
   }
  },
  "skippedReasons": {
   "keine Jahreswerte nach US-GAAP (z. B. IFRS-Bericht)": 546,
-  "Abgleich mit der SEC: Ergebnis weicht ab": 309,
+  "Abgleich mit der SEC: Ergebnis weicht ab": 311,
   "Abgleich mit der SEC: Umsatz weicht ab": 253,
-  "kein Jahresbericht (10-K, 20-F, 40-F)": 227,
+  "kein Jahresbericht (10-K, 20-F, 40-F)": 228,
   "keine Jahreswerte (kein 10-K nach US-GAAP)": 115,
   "keine Berechnungsstruktur im Bericht": 78,
   "Einnahmenseite nur als Zwischensumme berichtet": 52,
@@ -175,6 +195,14 @@
    "basis": {
     "K0": "0001104659-26-027342",
     "K2": "0001558370-24-003164"
+   }
+  },
+  "ACN": {
+   "grund": "Abgleich mit der SEC: Ergebnis weicht ab",
+   "basis": {
+    "K0": "0001467373-26-000049",
+    "K2": "0001467373-24-000278",
+    "Q": "0001467373-26-000057"
    }
   },
   "ACNB": {
@@ -841,8 +869,8 @@
   "ARQQ": {
    "grund": "keine Jahreswerte nach US-GAAP (z. B. IFRS-Bericht)",
    "basis": {
-    "K0": "0001104659-25-119500",
-    "K2": "0001558370-23-019267"
+    "K0": "0001104659-26-138101",
+    "K2": "0001558370-24-016028"
    }
   },
   "ARTC": {
@@ -4200,7 +4228,7 @@
    "basis": {
     "K0": "0001628280-26-046466",
     "K2": "0001193125-24-168943",
-    "Q": "0001628280-26-063201"
+    "Q": "0001628280-26-080045"
    }
   },
   "GIW": {
@@ -7220,8 +7248,8 @@
   "OGI": {
    "grund": "keine Jahreswerte nach US-GAAP (z. B. IFRS-Bericht)",
    "basis": {
-    "K0": "0001628280-25-057233",
-    "K2": "0001628280-23-041900"
+    "K0": "0001628280-26-079885",
+    "K2": "0001628280-24-051826"
    }
   },
   "OHAC": {
@@ -7981,6 +8009,10 @@
     "Q": "0001193125-26-460192"
    }
   },
+  "PS": {
+   "grund": "kein Jahresbericht (10-K, 20-F, 40-F)",
+   "basis": {}
+  },
   "PSEC": {
    "grund": "Abgleich mit der SEC: kein Jahr pruefbar",
    "basis": {
@@ -8403,6 +8435,14 @@
   "RFMZ": {
    "grund": "kein Jahresbericht (10-K, 20-F, 40-F)",
    "basis": {}
+  },
+  "RIME": {
+   "grund": "Abgleich mit der SEC: Ergebnis weicht ab",
+   "basis": {
+    "K0": "0001493152-26-014724",
+    "K2": "0001493152-23-024594",
+    "Q": "0001493152-26-052447"
+   }
   },
   "RIO": {
    "grund": "keine Jahreswerte nach US-GAAP (z. B. IFRS-Bericht)",
@@ -11166,6 +11206,7 @@
   "Depreciation and Amortization Excluding Cost of Goods and Services Sold",
   "Depreciation and amortization",
   "Depreciation, Depletion and Amortization, Nonproduction",
+  "Development Expenses",
   "Deviation and Other Commission",
   "Diagnostic Solutions",
   "Digital Solution Services Member",
@@ -11426,6 +11467,7 @@
   "POCContracts And Related Services Member",
   "Paa SAnd Saa SServices Member",
   "PaaS",
+  "Package Store Sales Member",
   "Package Tours Services",
   "Packaged Subscription License Software and Hardware for Solution",
   "Packaging Products Member",
@@ -11474,6 +11516,7 @@
   "Provision for expected credit losses",
   "ProvisionForDoubtfulLoanReceivables",
   "Public cloud services",
+  "Quality Control",
   "Radiology Services Member",
   "Realized Gain (Loss) And Mark To Market Adjustment On Derivatives",
   "Realized Investment Income (Loss) of Derivative Instruments",
@@ -11498,6 +11541,8 @@
   "Research and Development",
   "Research and Development Expense (Excluding Acquired in Process Cost)",
   "Research and Development Incentives Income",
+  "Restaurant Bar Sales Member",
+  "Restaurant Food Sales Member",
   "Restructuring, Acquisition, Integration And Other Expenses",
   "Retail Sales",
   "Retail Vehicle Sales",
