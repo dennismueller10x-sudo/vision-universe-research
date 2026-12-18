@@ -1,7 +1,7 @@
 {
  "schemaVersion": "journey-coverage-1.1.0",
- "generatedAt": "2026-12-18T00:33:23.000Z",
- "universe": 5761,
+ "generatedAt": "2026-12-18T07:08:42.000Z",
+ "universe": 5760,
  "sample": 500,
  "sampling": "jeder 11. Titel der alphabetisch sortierten Liste - deterministisch, damit zwei Laeufe vergleichbar sind",
  "evidenceAsOf": "2026-12-17",
@@ -30,25 +30,25 @@
   {
    "id": "factorStrength",
    "label": "Wie stark ist die Aktie",
-   "answered": 492,
+   "answered": 493,
    "findings": 0,
    "findingReasons": {},
-   "withheld": 8,
-   "share": 0.984,
+   "withheld": 7,
+   "share": 0.986,
    "reasons": {
-    "NOT_COVERED_BY_FACTOR_EVIDENCE": 8
+    "NOT_COVERED_BY_FACTOR_EVIDENCE": 7
    }
   },
   {
    "id": "change",
    "label": "Was hat sich veraendert",
-   "answered": 492,
+   "answered": 493,
    "findings": 0,
    "findingReasons": {},
-   "withheld": 8,
-   "share": 0.984,
+   "withheld": 7,
+   "share": 0.986,
    "reasons": {
-    "NO_COMPARABLE_OBSERVATION": 8
+    "NO_COMPARABLE_OBSERVATION": 7
    }
   },
   {
@@ -80,15 +80,15 @@
   {
    "id": "patterns",
    "label": "Chance und Risiko in aehnlichen Lagen",
-   "answered": 427,
+   "answered": 430,
    "findings": 71,
    "findingReasons": {
     "NO_PATTERN_HOLDS": 71
    },
-   "withheld": 73,
-   "share": 0.854,
+   "withheld": 70,
+   "share": 0.86,
    "reasons": {
-    "NOT_COVERED_BY_PATTERN_MATCH": 73
+    "NOT_COVERED_BY_PATTERN_MATCH": 70
    }
   },
   {
@@ -102,8 +102,8 @@
    "withheld": 103,
    "share": 0.794,
    "reasons": {
-    "NO_EVIDENCE": 95,
-    "NOT_COVERED_BY_FACTOR_EVIDENCE": 8
+    "NO_EVIDENCE": 96,
+    "NOT_COVERED_BY_FACTOR_EVIDENCE": 7
    }
   },
   {
@@ -145,37 +145,37 @@
  "answeredStationsPerTitle": {
   "4": 1,
   "6": 33,
-  "7": 13,
+  "7": 12,
   "8": 6,
   "9": 6,
-  "10": 76,
-  "11": 365
+  "10": 75,
+  "11": 367
  },
  "shapes": {
-  "full": 441,
-  "reduced": 59,
+  "full": 442,
+  "reduced": 58,
   "minimal": 0,
-  "noticeBoxesBefore": 441,
-  "noticeBoxesAfter": 251,
+  "noticeBoxesBefore": 437,
+  "noticeBoxesAfter": 249,
   "worstPageNoticeBoxes": 4,
-  "dataPoorPages": 59,
-  "dataPoorNoticeBoxesBefore": 309,
-  "dataPoorNoticeBoxesAfter": 119,
+  "dataPoorPages": 58,
+  "dataPoorNoticeBoxesBefore": 305,
+  "dataPoorNoticeBoxesAfter": 117,
   "substantiveStationsPerTitle": {
    "3": 1,
    "4": 10,
    "5": 21,
    "6": 3,
-   "7": 18,
+   "7": 17,
    "8": 6,
-   "9": 56,
-   "10": 20,
-   "11": 365
+   "9": 57,
+   "10": 18,
+   "11": 367
   },
   "causes": {
    "NO_FIGURES": 104,
-   "SHORT_HISTORY": 71,
-   "NO_WEEKLY_SERIES": 17,
+   "SHORT_HISTORY": 69,
+   "NO_WEEKLY_SERIES": 16,
    "RARELY_TRADED": 3
   },
   "note": "FULL: hoechstens zwei Absagen, die volle Reise bleibt. REDUCED: verdichtete Auskunft, vorhandene Erkenntnisse zuerst, Absagen zu Ursachen gruppiert. MINIMAL: hoechstens eine gehaltvolle Station - eine eigene Aussage statt einer kurzen Reise."
