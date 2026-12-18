@@ -1,0 +1,220 @@
+{
+ "schema": "vu-vorsorge-etf-collector-1",
+ "erstellt": "2026-12-18T09:20:50.337Z",
+ "forschung": "Forschung, nicht veroeffentlicht",
+ "umfang": "avd",
+ "ziele": 85,
+ "anfragen": 307,
+ "hinweis": "Nur Anzahlen; Fondswerte, Bestaende und Wertentwicklung liegen privat.",
+ "erfasst": 73,
+ "nichtErfasst": 12,
+ "fehlerJeGrund": {
+  "EMITTENT_NICHT_ANGEBUNDEN": 11,
+  "HANETF_NICHT_IM_VERZEICHNIS": 1
+ },
+ "jeEmittent": {
+  "ishares": {
+   "fonds": 17,
+   "mitBestaenden": 17,
+   "mitWertentwicklung": 15,
+   "avdGeeignet": 17,
+   "swap": 1,
+   "felder": {
+    "ter": 17,
+    "laufendeKosten": 17,
+    "transaktionskosten": 17,
+    "sri": 17,
+    "auflage": 17,
+    "replikation": 17,
+    "fondsvolumen": 17,
+    "kidUrl": 17
+   }
+  },
+  "xtrackers": {
+   "fonds": 22,
+   "mitBestaenden": 22,
+   "mitWertentwicklung": 22,
+   "avdGeeignet": 22,
+   "swap": 2,
+   "felder": {
+    "ter": 22,
+    "laufendeKosten": 22,
+    "transaktionskosten": 22,
+    "sri": 22,
+    "auflage": 22,
+    "replikation": 22,
+    "fondsvolumen": 22,
+    "kidUrl": 0
+   }
+  },
+  "vanguard": {
+   "fonds": 15,
+   "mitBestaenden": 15,
+   "mitWertentwicklung": 15,
+   "avdGeeignet": 15,
+   "swap": 0,
+   "felder": {
+    "ter": 15,
+    "laufendeKosten": 15,
+    "transaktionskosten": 0,
+    "sri": 15,
+    "auflage": 15,
+    "replikation": 15,
+    "fondsvolumen": 15,
+    "kidUrl": 15
+   }
+  },
+  "amundi": {
+   "fonds": 3,
+   "mitBestaenden": 3,
+   "mitWertentwicklung": 3,
+   "avdGeeignet": 3,
+   "swap": 3,
+   "felder": {
+    "ter": 3,
+    "laufendeKosten": 3,
+    "transaktionskosten": 3,
+    "sri": 3,
+    "auflage": 3,
+    "replikation": 3,
+    "fondsvolumen": 3,
+    "kidUrl": 3
+   }
+  },
+  "spdr": {
+   "fonds": 1,
+   "mitBestaenden": 1,
+   "mitWertentwicklung": 1,
+   "avdGeeignet": 1,
+   "swap": 0,
+   "felder": {
+    "ter": 1,
+    "laufendeKosten": 1,
+    "transaktionskosten": 1,
+    "sri": 1,
+    "auflage": 1,
+    "replikation": 0,
+    "fondsvolumen": 0,
+    "kidUrl": 1
+   }
+  },
+  "hanetf": {
+   "fonds": 7,
+   "mitBestaenden": 7,
+   "mitWertentwicklung": 5,
+   "avdGeeignet": 0,
+   "swap": 0,
+   "felder": {
+    "ter": 7,
+    "laufendeKosten": 0,
+    "transaktionskosten": 0,
+    "sri": 0,
+    "auflage": 0,
+    "replikation": 0,
+    "fondsvolumen": 0,
+    "kidUrl": 7
+   }
+  },
+  "vaneck": {
+   "fonds": 8,
+   "mitBestaenden": 8,
+   "mitWertentwicklung": 8,
+   "avdGeeignet": 3,
+   "swap": 0,
+   "felder": {
+    "ter": 8,
+    "laufendeKosten": 5,
+    "transaktionskosten": 0,
+    "sri": 5,
+    "auflage": 8,
+    "replikation": 0,
+    "fondsvolumen": 8,
+    "kidUrl": 8
+   }
+  }
+ },
+ "jeGruppe": {
+  "trade-republic": {
+   "erfasst": 45,
+   "mitBestaenden": 45,
+   "mitSri": 45
+  },
+  "scalable-capital": {
+   "erfasst": 14,
+   "mitBestaenden": 14,
+   "mitSri": 14
+  },
+  "vergleich": {
+   "erfasst": 7,
+   "mitBestaenden": 7,
+   "mitSri": 7
+  },
+  "themen-stichprobe": {
+   "erfasst": 15,
+   "mitBestaenden": 15,
+   "mitSri": 5
+  }
+ },
+ "nichtErfasstListe": [
+  {
+   "isin": "IE000F354Q61",
+   "emittent": "ANDERE",
+   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
+  },
+  {
+   "isin": "IE00BGV5VN51",
+   "emittent": "ANDERE",
+   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
+  },
+  {
+   "isin": "IE000VAHT5T0",
+   "emittent": "ANDERE",
+   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
+  },
+  {
+   "isin": "IE0009A5ADV9",
+   "emittent": "ANDERE",
+   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
+  },
+  {
+   "isin": "IE0007TPRF31",
+   "emittent": "ANDERE",
+   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
+  },
+  {
+   "isin": "IE000B1A2798",
+   "emittent": "ANDERE",
+   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
+  },
+  {
+   "isin": "LU2903252349",
+   "emittent": "ANDERE",
+   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
+  },
+  {
+   "isin": "LU3444998531",
+   "emittent": "ANDERE",
+   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
+  },
+  {
+   "isin": "IE000SOORXS0",
+   "emittent": "ANDERE",
+   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
+  },
+  {
+   "isin": "IE0032077012",
+   "emittent": "INVESCO",
+   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
+  },
+  {
+   "isin": "IE00B3YCGJ38",
+   "emittent": "INVESCO",
+   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
+  },
+  {
+   "isin": "IE0004EOTCG6",
+   "emittent": "hanetf",
+   "grund": "HANETF_NICHT_IM_VERZEICHNIS"
+  }
+ ]
+}
