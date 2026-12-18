@@ -20,6 +20,7 @@ const num = (v) => {
   if (v == null || v === "") return null;
   if (typeof v === "number") return Number.isFinite(v) ? v : null;
   const raw = String(v);
+  if (/^\s*-?\d+(\.\d+)?(e[-+]?\d+)?\s*$/i.test(raw)) return Number(raw);
   const m = raw.match(/-?\d[\d.,]*/);
   if (!m) return null;
   let s = m[0].replace(/[.,]+$/, "");
@@ -369,15 +370,248 @@ const hanetf = {
   },
 };
 
-export const ADAPTERS = { ishares, vanguard, xtrackers, amundi, spdr, vaneck, hanetf };
+/* -------------------------------------------------------------- J.P. Morgan */
+const JPM = "https://am.jpmorgan.com/FundsMarketingHandler/";
+const JPM_Q = "country=de&role=per&language=de&userLoggedIn=false";
+const jpmorgan = {
+  id: "jpmorgan",
+  async index(http) {
+    const list = await http.req(JPM + "autocomplete?" + JPM_Q);
+    const out = new Map();
+    for (const f of Array.isArray(list) ? list : []) if (/etf/i.test(f.fundType || "") && f.cusip) out.set(f.cusip, { id: f.cusip, name: f.shareclassName || f.name });
+    return out;
+  },
+  async fund(http, isin, meta) {
+    const pd = await http.req(JPM + `product-data?cusip=${isin}&${JPM_Q}`);
+    const fd = pd?.fundData || {}, sc = fd.shareClass || {};
+    const fakten = { name: meta?.name || sc.shareClassName || null, ter: num(sc.fees?.totalExpenseRatio), laufendeKosten: num(sc.fees?.ongoingCharge), auflage: isoDate(sc.shareClassInceptionDate),
+      replikation: fd.replicationMethodTypeName || null, ertragsverwendung: sc.distributingCode || null, fondsvolumen: num(fd.aum?.value), waehrung: sc.currencyCode || null };
+    const rows = fd.dailyHoldingsAll?.data || [];
+    const positionen = rows.map((h) => ({ name: h.securityDescription, isin: h.securityIsin || null, ticker: h.securityTicker || null, gewicht: num(h.marketValuePercent), land: h.country || null, sektor: h.sector || null, klasse: h.assetClass || null }));
+    const stand = isoDate(fd.dailyHoldingsAll?.asOfDate || rows[0]?.asOfDate);
+    let nav = null;
+    try {
+      const h = await http.req(JPM + `historicalData?cusip=${isin}&${JPM_Q}`);
+      const reihe = (h?.historicalNAVList || []).map((x) => [isoDate(x.date), num(x.navPrice)]);
+      if (reihe.length) nav = { art: "nav", reihe };
+    } catch { /* NAV optional */ }
+    return { fakten, holdings: { stand, positionen: pctRows(positionen) }, kidUrl: `https://wl.fundsquare.net/serv/down-doc/request?cdClient=jpmorgan&isin=${isin}&docTypeCode=KIDD&docLang=DE&docCountry=DE`, nav };
+  },
+};
+
+/* ------------------------------------------------------------ BNP Paribas */
+const BNP = "https://api.bnpparibas-am.com";
+const bnpGet = (http, path, as = "json") => http.req(BNP + path, { as, headers: { origin: "https://www.bnpparibas-am.com", referer: "https://www.bnpparibas-am.com/" } });
+const bnp = {
+  id: "bnp",
+  async index(http) {
+    const j = await bnpGet(http, "/push/sharesearchv2/PV_DE-FSE/GER");
+    const out = new Map();
+    for (const s of j?.shares || []) if (s.isin_code && /UCITS ETF/i.test(s.legal_name || "")) out.set(s.isin_code, { id: s.share_id, name: s.legal_name });
+    return out;
+  },
+  async fund(http, isin, meta) {
+    const f = await bnpGet(http, `/push/fundsheet/PV_DE-FSE/GER/DEU/${isin.toLowerCase()}`);
+    const ft = f?.fees?.fees_timed || {}, v = (k) => (ft[k] && typeof ft[k] === "object" ? ft[k].value : ft[k]);
+    const docs = f?.publications?.GER?.documents || [];
+    const doc = (t) => docs.find((d) => d.doc_type === t)?.url || null;
+    const fakten = { name: meta?.name || f?.legal_name || null, ter: num(v("real_ongoing_charges")), laufendeKosten: num(v("real_ongoing_charges")), transaktionskosten: num(v("transaction_costs")),
+      auflage: isoDate(f?.portfolio?.launch_date || f?.portfolio?.creation_date), ertragsverwendung: f?.footer?.dividend_policy === "C" ? "thesaurierend" : f?.footer?.dividend_policy === "D" ? "ausschüttend" : null,
+      fondsvolumen: num(f?.overview?.key_numbers?.aum?.value), waehrung: f?.fees?.compartment_currency || f?.portfolio?.base_currency_code || null };
+    let positionen = [], stand = null;
+    const inv = doc("DOC_ACCOUNTING_INVENTORY");
+    if (inv) {
+      const rows = xlsxRows(await http.req(inv, { as: "buffer" }));
+      const hi = rows.findIndex((r) => r.some((c) => /^Gewicht/i.test(c)) && r.some((c) => /^ISIN$/i.test(c)));
+      const H = rows[hi] || [], at = (re) => H.findIndex((c) => re.test(c));
+      const iN = at(/Name/i), iI = at(/^ISIN$/i), iW = at(/^Gewicht/i), iK = at(/Anlageklasse/i);
+      const rep = rows.slice(0, Math.max(hi, 0)).flat().find((c) => /Physisch|Synthetisch|Swap/i.test(c));
+      if (rep) fakten.replikation = rep;
+      const per = rows.find((r) => r.some((c) => /Daten per/i.test(c)));
+      const raw = per ? per[per.findIndex((c) => /Daten per/i.test(c)) + 1] : null;
+      stand = /^\d{5}$/.test(String(raw)) ? new Date(Date.UTC(1899, 11, 30) + Number(raw) * 864e5).toISOString().slice(0, 10) : isoDate(raw);
+      positionen = hi < 0 ? [] : scaleToPercent(rows.slice(hi + 1).filter((r) => r[iN]).map((r) => ({ name: r[iN], isin: r[iI] || null, ticker: null, gewicht: num(r[iW]), land: null, sektor: null, klasse: r[iK] || null })));
+    }
+    let nav = null;
+    try {
+      const cur = fakten.waehrung || "EUR";
+      const n = await bnpGet(http, `/push-raw/navs/fast?currency=${cur}&product_gids=${isin}&granularity=day`);
+      const reihe = (n?.[isin] || []).filter((x) => /NAV/.test(x.type || "NAV")).map((x) => [isoDate(x.date), num(x.value)]);
+      if (reihe.length) nav = { art: "nav", reihe, waehrung: cur };
+    } catch { /* NAV optional */ }
+    return { fakten, holdings: { stand, positionen: pctRows(positionen) }, kidUrl: doc("DOC_KID_PRIIPS"), nav };
+  },
+};
+
+/* ------------------------------------------------------------------- Deka */
+const DEKA = "https://www.deka-etf.de";
+const deka = {
+  id: "deka",
+  async index(http) {
+    const html = await http.req(DEKA + "/etfs", { as: "text" });
+    const out = new Map();
+    for (const m of html.matchAll(/href="\/etfs\/([^"/?#]+)"[\s\S]{0,1500}?\b(DE000[A-Z0-9]{6}\d|LU\d{10}|IE[A-Z0-9]{9}\d)\b/g)) if (!out.has(m[2])) out.set(m[2], { id: m[1] });
+    return out;
+  },
+  async fund(http, isin, meta) {
+    const slug = meta?.id && meta.id !== isin ? meta.id : null;
+    const page = await http.req(DEKA + "/etfs/" + (slug || isin), { as: "text" });
+    const text = page.replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ");
+    const after = (re, n = 80) => { const m = text.match(re); return m ? text.slice(m.index + m[0].length, m.index + m[0].length + n).trim() : null; };
+    const fakten = { name: (page.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1]?.replace(/<[^>]+>/g, "").trim() || null,
+      ter: num((text.match(/Betriebskosten\s+(\d+,\d+)\s?%/) || [])[1]), laufendeKosten: num((text.match(/Betriebskosten\s+(\d+,\d+)\s?%/) || [])[1]),
+      transaktionskosten: num((text.match(/Transaktionskosten\s+(\d+,\d+)\s?%/) || [])[1]), auflage: isoDate(after(/Zeitpunkt der Auflage/, 14)),
+      replikation: (text.match(/(Physische|Synthetische) Replikation/) || [])[0] || null, ertragsverwendung: after(/Ertragsverwendung/, 14)?.split(" ")[0] || null,
+      fondsvolumen: num(after(/Fondsvolumen \(EUR\)/, 24)), waehrung: after(/Fondswährung/, 4)?.slice(0, 3) || null };
+    const realSlug = slug || (page.match(/\/etfs\/([^"/?#]+)\/composition_data/) || [])[1];
+    let positionen = [], stand = null;
+    if (realSlug) {
+      const frag = await http.req(`${DEKA}/etfs/${realSlug}/composition_data`, { as: "text" });
+      stand = (frag.match(/composition_download\?date=(\d{4}-\d{2}-\d{2})/) || frag.match(/value="(\d{4}-\d{2}-\d{2})"/) || [])[1] || null;
+      if (stand) {
+        const rows = xlsxRows(await http.req(`${DEKA}/etfs/${realSlug}/composition_download?date=${stand}`, { as: "buffer" }));
+        const hi = rows.findIndex((r) => r.some((c) => /^Gewichtung/i.test(c)));
+        const H = rows[hi] || [], at = (re) => H.findIndex((c) => re.test(c));
+        const iN = at(/Holding Name|Name/i), iI = at(/^ISIN$/i), iW = at(/^Gewichtung/i), iL = at(/^Land$/i), iB = at(/Branche/i);
+        positionen = hi < 0 ? [] : scaleToPercent(rows.slice(hi + 1).filter((r) => r[iN]).map((r) => ({ name: r[iN], isin: r[iI] || null, ticker: null, gewicht: num(r[iW]), land: r[iL] || null, sektor: r[iB] || null, klasse: null })));
+      }
+    }
+    const kid = (page.match(/href="([^"]*\/documents\/bib_\d+_\d{8}_de\.pdf)"/) || [])[1];
+    return { fakten, holdings: { stand, positionen: pctRows(positionen) }, kidUrl: kid ? new URL(kid, DEKA).href : null, nav: null };
+  },
+};
+
+/* -------------------------------------------------------- Franklin Templeton */
+const FRK = "https://www.franklintempleton.de/api/pds/price-and-performance?op=";
+const FRK_V = { countrycode: "DE", languagecode: "de_DE" };
+const frkQ = (http, op, query, variables) => http.req(FRK + op, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ operationName: op, variables: { ...FRK_V, ...variables }, query }) });
+const franklin = {
+  id: "franklin",
+  async index(http) {
+    const j = await frkQ(http, "IntlIndentifiers", `query IntlIndentifiers($countrycode:String!,$languagecode:String!,$productType:String!){PPSS(countrycode:$countrycode,languagecode:$languagecode,productType:$productType){fundid fundname shareclass{identifiers{fundid shclcode isin ticker wkn}}}}`, { productType: "etf" });
+    const out = new Map();
+    for (const f of j?.data?.PPSS || []) for (const sc of f.shareclass || []) { const id = sc.identifiers || {}; if (id.isin) out.set(id.isin, { id: id.fundid, sc: id.shclcode, name: f.fundname }); }
+    return out;
+  },
+  async fund(http, isin, meta) {
+    const v = { fundid: String(meta.id), shareclasscode: meta.sc || "SINGLCLASS" };
+    const sum = (await frkQ(http, "FundOverviewSummary", `query FundOverviewSummary($fundid:String!,$shareclasscode:String!,$countrycode:String!,$languagecode:String!){Summary(fundid:$fundid,shareclasscode:$shareclasscode,countrycode:$countrycode,languagecode:$languagecode){elemnamestd elemvaluestd asofdate}}`, v))?.data?.Summary || [];
+    const e = (k) => sum.find((x) => x.elemnamestd === k)?.elemvaluestd ?? null;
+    const fakten = { name: meta.name, ter: num(e("EXPRATIOWITHWVR")), auflage: isoDate(e("FUND_INC_DT_LOCAL")), replikation: e("etf_replication_method") || null,
+      ertragsverwendung: e("SHARECLASS_DISTRIBUTION_CODE"), fondsvolumen: num(e("TOTAL_NET_ASSETS")), waehrung: e("FUNDBASECURRENCY") };
+    const h = (await frkQ(http, "Holdings", `query Holdings($fundid:String!,$countrycode:String!,$languagecode:String!){Portfolio(fundid:$fundid,countrycode:$countrycode,languagecode:$languagecode){portfolio{dailyholdings{asofdate secticker isinsecnbr secname pctofnetassets mktcurr assetclasscatg}}}}`, { fundid: v.fundid }))?.data?.Portfolio?.portfolio?.dailyholdings || [];
+    const positionen = h.map((x) => ({ name: x.secname, isin: /^[A-Z]{2}[A-Z0-9]{9}\d$/.test(x.isinsecnbr || "") ? x.isinsecnbr : null, ticker: x.secticker || null, gewicht: num(x.pctofnetassets), land: null, sektor: null, klasse: x.assetclasscatg || null }));
+    let nav = null;
+    try {
+      const pr = (await frkQ(http, "PricesHistory", `query PricesHistory($fundid:String!,$shareclasscode:String!,$countrycode:String!,$languagecode:String!){PricesHistory(fundid:$fundid,shareclasscode:$shareclasscode,countrycode:$countrycode,languagecode:$languagecode){prices{asofdatestd navstd currcode}}}`, v))?.data?.PricesHistory?.prices || [];
+      if (pr.length) nav = { art: "nav", reihe: pr.map((x) => [x.asofdatestd, num(x.navstd)]), waehrung: pr[0].currcode || null };
+    } catch { /* NAV optional */ }
+    let kidUrl = null;
+    try {
+      const lit = await http.req(`https://www.franklintempleton.de/api/literature/v1/documents?channel=de-de&cache=true&frkOneTISNumber=${v.fundid}&shareClass=${v.shareclasscode}&fundUmbrella=FTICAV&audience=investor`);
+      kidUrl = (lit?.document || []).find((d) => /Key Information Document/i.test(d.dctermsType || ""))?.downloadUrl || null;
+    } catch { /* KID optional */ }
+    return { fakten, holdings: { stand: isoDate(h[0]?.asofdate), positionen: pctRows(positionen) }, kidUrl, nav };
+  },
+};
+
+/* ------------------------------------------------------------------ Ossiam */
+const OSS = "https://api.ossiam.net";
+const ossiam = {
+  id: "ossiam",
+  async index(http) {
+    const j = await http.req(OSS + "/front.fund/findByIDAndLanguageAndCountry/germany/Retail%20client/EN");
+    const out = new Map();
+    for (const f of Array.isArray(j) ? j : []) for (const sc of f.shareClassList || []) if (sc.isin) out.set(sc.isin, { id: sc.id, name: f.legalName });
+    return out;
+  },
+  async fund(http, isin, meta) {
+    const sc = meta.id;
+    const d = await http.req(`${OSS}/front.shareClass/${sc}/germany/EN`);
+    const stat = await http.req(`${OSS}/front.shareClass/latestStatistics/${sc}`).catch(() => ({}));
+    const fakten = { name: d.legalName || meta.name, ter: pct100(num(d.ter)), sri: num(d.riskLevel), auflage: d.startDate ? parisDate(d.startDate) : null, replikation: d.isPhysical === true ? "Physisch" : d.isPhysical === false ? "Synthetisch (Swap)" : null,
+      ertragsverwendung: d.isDistributing ? "ausschüttend" : "thesaurierend", fondsvolumen: num(stat?.aumComposite ?? stat?.aum), waehrung: d.currency || null };
+    let positionen = [], stand = null;
+    try {
+      const dates = await http.req(`${OSS}/front.shareClass/latestCompositionDate/${sc}/${sc}/${Date.now()}`);
+      const ms = Array.isArray(dates) ? Math.max(...dates) : Number(dates);
+      if (Number.isFinite(ms)) {
+        stand = parisDate(ms);
+        const rows = xlsxRows(await http.req(`${OSS}/front.shareClass/componentsFile/${sc}/${sc}/${ms}`, { as: "buffer" }));
+        const hi = rows.findIndex((r) => r.some((c) => /^EntityName$/i.test(c)));
+        const H = rows[hi] || [], at = (re) => H.findIndex((c) => re.test(c));
+        const iN = at(/EntityName/i), iI = at(/ISINCode/i), iW = at(/weight_in_percentage\(non/i), iK = at(/AssetClassName/i);
+        positionen = hi < 0 ? [] : rows.slice(hi + 1).filter((r) => r[iN]).map((r) => ({ name: r[iN], isin: r[iI] || null, ticker: null, gewicht: num(r[iW]), land: null, sektor: null, klasse: r[iK] || null }));
+      }
+    } catch { /* Bestand optional */ }
+    let nav = null;
+    try {
+      const h = await http.req(`${OSS}/front.shareClass/performanceHistory/${sc}`);
+      if (Array.isArray(h) && h.length) nav = { art: "nav", reihe: h.map((x) => [parisDate(x.date), num(x.value)]) };
+    } catch { /* NAV optional */ }
+    let kidUrl = null;
+    try {
+      const files = await http.req(`${OSS}/front.file/${sc}/germany/Retail%20client/EN`);
+      const kid = (Array.isArray(files) ? files : []).find((f) => /KID/i.test(f.category || "") && /_Germany_DE/i.test(f.name || ""));
+      if (kid) kidUrl = `${OSS}/front.file/${encodeURIComponent(kid.name)}/EN`;
+    } catch { /* KID optional */ }
+    return { fakten, holdings: { stand, positionen: pctRows(positionen) }, kidUrl, nav };
+  },
+};
+/** Ossiam liefert Mitternacht Paris als Epoch-ms. */
+function parisDate(ms) { return new Date(Number(ms) + 3 * 3600e3).toISOString().slice(0, 10); }
+
+/* ---------------------------------------------------------------- Global X */
+const GX = "https://globalxetfs.eu";
+const rscObjects = (html, key) => {
+  const t = html.replace(/\\"/g, '"');
+  const out = [];
+  for (const m of t.matchAll(new RegExp(`\\{[^{}]*"${key}"[^{}]*\\}`, "g"))) { try { out.push(JSON.parse(m[0])); } catch { /* unvollstaendig */ } }
+  return out;
+};
+const globalx = {
+  id: "globalx",
+  async index(http) {
+    const html = await http.req(GX + "/explore", { as: "text" });
+    const out = new Map();
+    for (const o of rscObjects(html, "PRIMARY_ISIN")) if (o.PRIMARY_ISIN && !o.isCrypto) out.set(o.PRIMARY_ISIN, { id: String(o.PRIMARY_TICKER || "").toLowerCase(), name: o.ETF_NAME, ter: o.ONGOING_CHARGES, auflage: o.INCEPTION_DATE, volumen: o.NET_ASSETS });
+    return out;
+  },
+  async fund(http, isin, meta) {
+    const csv = await http.req(`${GX}/api/funds/${meta.id}/topholdingscsv`, { as: "text" });
+    const lines = csv.split(/\r?\n/).filter((l) => l.trim());
+    const split = (l) => { const o = []; let cur = "", q = false; for (const ch of l) { if (ch === '"') q = !q; else if (ch === "," && !q) { o.push(cur); cur = ""; } else cur += ch; } o.push(cur); return o.map((x) => x.trim()); };
+    const H = split(lines[0] || ""), at = (re) => H.findIndex((c) => re.test(c));
+    const iD = at(/AS_OF_DATE/), iN = at(/^NAME$/), iW = at(/NET_ASSETS/), iT = at(/TICKER/), iI = at(/^ISIN$/), iC = at(/COUNTRY/);
+    const rows = lines.slice(1).map(split).filter((r) => r.length >= H.length && r[iN] && num(r[iW]) != null);
+    const positionen = rows.map((r) => ({ name: r[iN], isin: r[iI] || null, ticker: r[iT] || null, gewicht: num(r[iW]), land: r[iC] || null, sektor: null, klasse: null }));
+    let kidUrl = null, replikation = null;
+    try {
+      const page = await http.req(`${GX}/funds/${meta.id}`, { as: "text" });
+      const t = page.replace(/\\"/g, '"');
+      const kid = [...t.matchAll(/"docType":"PRIIPs_KID[^"]*"[\s\S]{0,600}?"url":"([^"]+)"[\s\S]{0,400}?"countries":\[([^\]]*)\]/g)].find((m) => /"isoCode":"DE"/.test(m[2]));
+      kidUrl = kid ? kid[1] : null;
+      replikation = (page.replace(/<[^>]+>/g, " ").match(/Replication\s*-\s*([A-Za-z ]{3,30})/) || [])[1]?.trim() || null;
+    } catch { /* optional */ }
+    return { fakten: { name: meta.name, ter: num(meta.ter), auflage: isoDate(meta.auflage), fondsvolumen: num(meta.volumen), replikation, ertragsverwendung: /Dist/i.test(meta.name || "") ? "ausschüttend" : /Acc/i.test(meta.name || "") ? "thesaurierend" : null },
+      holdings: { stand: isoDate(rows[0]?.[iD]), positionen: pctRows(positionen) }, kidUrl, nav: null };
+  },
+};
+
+export const ADAPTERS = { ishares, vanguard, xtrackers, amundi, spdr, vaneck, hanetf, jpmorgan, bnp, deka, franklin, ossiam, globalx };
 /** Xetra-Namensregel (issuerOf) -> Adapter-Kennung. */
-export const BRAND_TO_ADAPTER = { ISHARES: "ishares", VANGUARD: "vanguard", XTRACKERS: "xtrackers", AMUNDI: "amundi", SPDR: "spdr", VANECK: "vaneck", HANETF: "hanetf" };
+export const BRAND_TO_ADAPTER = { ISHARES: "ishares", VANGUARD: "vanguard", XTRACKERS: "xtrackers", AMUNDI: "amundi", SPDR: "spdr", VANECK: "vaneck", HANETF: "hanetf", JPMORGAN: "jpmorgan", BNP: "bnp", DEKA: "deka", FRANKLIN: "franklin", "GLOBAL X": "globalx" };
 /** Zusatzregeln fuer Xetra-Kurznamen, die issuerOf nicht erkennt (z. B. neue Vanguard-Gesellschaften,
     Scalable-Fonds von Xtrackers). Reihenfolge: erste passende Regel. */
 export function adapterForName(name) {
   const n = String(name || "").toUpperCase();
   if (/^X[-(]/.test(n) || /^SC[ .].*\bXT\b/.test(n)) return "xtrackers";
   if (/^V(FP|A)[-.]/.test(n)) return "vanguard";
+  if (/^(MUL|MUF)[-. ]/.test(n)) return "amundi";
+  if (/^(ISIV|IS[23])[-. ]/.test(n)) return "ishares";
+  if (/^(ST|STST)[-. ]/.test(n)) return "spdr";
+  if (/^OSS/.test(n)) return "ossiam";
+  if (/^(FT|FTGF)[-. ]/.test(n) && !/FIRST/.test(n)) return "franklin";
   return null;
 }
 

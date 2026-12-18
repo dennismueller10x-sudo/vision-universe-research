@@ -46,6 +46,20 @@ export function cleanSeries(points) {
   return [...m.entries()].sort((a, b) => (a[0] < b[0] ? -1 : 1));
 }
 
+/** Aktiensplits in reinen NAV-Reihen ausgleichen: ein Tagessprung um mehr als Faktor 2,5
+    ist bei einem ETF kein Marktereignis; alle Werte davor werden auf das neue Niveau skaliert. */
+export function splitAdjust(series) {
+  const out = series.map((p) => [p[0], p[1]]);
+  let factor = 1;
+  for (let i = out.length - 1; i > 0; i--) {
+    out[i][1] *= factor;
+    const r = series[i][1] / series[i - 1][1];
+    if (r > 2.5 || r < 0.4) factor *= r;
+  }
+  if (out.length) out[0][1] *= factor;
+  return out;
+}
+
 /** Reihe in Fremdwaehrung -> Euro. fx: [[datum, Einheiten Fremdwaehrung je 1 EUR]] (EZB-Schreibweise). */
 export function toEur(series, fx) {
   if (!fx) return series;

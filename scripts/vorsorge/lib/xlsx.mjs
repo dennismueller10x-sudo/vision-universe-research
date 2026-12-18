@@ -48,11 +48,11 @@ export function xlsxRows(buf, sheetIndex = 0) {
   const ss = zip.read("xl/sharedStrings.xml");
   if (ss) {
     const xml = ss.toString("utf8");
-    const re = /<si>([\s\S]*?)<\/si>/g;
+    const re = /<(?:\w+:)?si>([\s\S]*?)<\/(?:\w+:)?si>/g;
     let m;
     while ((m = re.exec(xml))) {
       const texte = [];
-      const rt = /<t[^>]*>([\s\S]*?)<\/t>/g;
+      const rt = /<(?:\w+:)?t(?:\s[^>]*)?>([\s\S]*?)<\/(?:\w+:)?t>/g;
       let t;
       while ((t = rt.exec(m[1]))) texte.push(xmlText(t[1]));
       shared.push(texte.join(""));
@@ -62,11 +62,11 @@ export function xlsxRows(buf, sheetIndex = 0) {
   if (!sheetName) throw new Error("xlsx: kein Arbeitsblatt");
   const sheet = zip.read(sheetName).toString("utf8");
   const rows = [];
-  const rr = /<row[^>]*>([\s\S]*?)<\/row>/g;
+  const rr = /<(?:\w+:)?row\b[^>]*>([\s\S]*?)<\/(?:\w+:)?row>/g;
   let r;
   while ((r = rr.exec(sheet))) {
     const cells = [];
-    const rc = /<c r="([A-Z]+\d+)"([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g;
+    const rc = /<(?:\w+:)?c r="([A-Z]+\d+)"([^>]*?)(?:\/>|>([\s\S]*?)<\/(?:\w+:)?c>)/g;
     let c;
     while ((c = rc.exec(r[1]))) {
       const col = colNumber(c[1]);
@@ -74,9 +74,9 @@ export function xlsxRows(buf, sheetIndex = 0) {
       let wert = "";
       const tm = attrs.match(/t="([a-zA-Z]+)"/);
       const typ = tm ? tm[1] : null;
-      const vm = inner.match(/<v>([\s\S]*?)<\/v>/);
+      const vm = inner.match(/<(?:\w+:)?v>([\s\S]*?)<\/(?:\w+:)?v>/);
       if (typ === "s") wert = vm ? shared[parseInt(vm[1], 10)] || "" : "";
-      else if (typ === "inlineStr") { const im = inner.match(/<t[^>]*>([\s\S]*?)<\/t>/); wert = im ? xmlText(im[1]) : ""; }
+      else if (typ === "inlineStr") { const im = inner.match(/<(?:\w+:)?t(?:\s[^>]*)?>([\s\S]*?)<\/(?:\w+:)?t>/); wert = im ? xmlText(im[1]) : ""; }
       else wert = vm ? xmlText(vm[1]) : "";
       cells[col] = wert;
     }

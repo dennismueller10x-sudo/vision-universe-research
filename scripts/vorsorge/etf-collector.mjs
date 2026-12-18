@@ -22,7 +22,7 @@ import { fileURLToPath } from "node:url";
 import { gzipSync } from "node:zlib";
 import { loadXetra, focusSet, issuerOf } from "./marketstack-etf-probe.mjs";
 import { ADAPTERS, BRAND_TO_ADAPTER, adapterForName, makeHttp, kidFacts } from "./lib/issuers.mjs";
-import { performance, toEur, parseEcbHist } from "./lib/performance.mjs";
+import { performance, toEur, parseEcbHist, splitAdjust, cleanSeries } from "./lib/performance.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 export const COLLECTOR_LIMITS = { spacingMs: 700, maxFunds: 4000, topHoldings: 10, avdMaxSri: 5 };
@@ -53,7 +53,8 @@ export function perfFromNav(res, ecb, quelle) {
   if (!nav?.reihe?.length) return null;
   const cur = nav.waehrung || res.fakten?.waehrung || null;
   const fx = cur && cur !== "EUR" ? ecb?.get(cur) : null;
-  const reihe = fx ? toEur(nav.reihe, fx) : nav.reihe;
+  const base = nav.art === "nav" ? splitAdjust(cleanSeries(nav.reihe)) : nav.reihe;
+  const reihe = fx ? toEur(base, fx) : base;
   const ausschuettend = /dist|aussch|distributing/i.test(String(res.fakten?.ertragsverwendung || ""));
   return {
     quelle: "Emittent " + quelle, art: nav.art,
@@ -126,10 +127,14 @@ async function main() {
   // Unbekannte Namen: Emittenten fragen, die ISINs direkt aufloesen (Vanguard, Xtrackers).
   const probeOrder = ["xtrackers", "vanguard"].filter((x) => only.includes(x) && a["ohne-suche"] !== "true");
   const resolved = new Map();
+  const probed = Object.fromEntries(probeOrder.map((x) => [x, 0]));
+  console.log(`Ohne Zuordnung ueber Verzeichnis/Name: ${unknown.length}`);
   await Promise.all(probeOrder.map(async (id) => {
     for (const isin of unknown) {
       if (resolved.has(isin)) continue;
+      if (id === "vanguard" && !/^V/i.test(byIsin.get(isin)?.name || "")) continue; // Vanguard-Kurznamen beginnen mit V
       const hit = await ADAPTERS[id].probe?.(clients[id], isin).catch(() => null);
+      if (++probed[id] % 200 === 0) console.log(`  Suche ${id}: ${probed[id]} geprueft`);
       if (hit && !resolved.has(isin)) { resolved.set(isin, { id, meta: hit === true ? null : hit }); assigned.set(isin, id); }
     }
   }));

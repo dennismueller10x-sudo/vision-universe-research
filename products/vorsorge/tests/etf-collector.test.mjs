@@ -67,3 +67,9 @@ test("EC-6: NAV des Emittenten -> Euro-Wertentwicklung mit Hinweis bei Ausschuet
   assert.match(p.waehrung, /^EUR/);
   assert.equal(perfFromNav({ nav: null }, ecb, "x"), null);
 });
+
+test("EC-7: Split in einer NAV-Reihe wird ausgeglichen", async () => {
+  const { splitAdjust } = await import("../../../scripts/vorsorge/lib/performance.mjs");
+  const s = splitAdjust([["2026-01-01", 1000], ["2026-01-02", 1010], ["2026-01-05", 10.2], ["2026-01-06", 10.3]]);
+  assert.deepEqual(s.map((p) => Math.round(p[1] * 100) / 100), [10.1, 10.2, 10.2, 10.3]);
+});
