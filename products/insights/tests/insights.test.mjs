@@ -258,5 +258,5 @@ test('IN-30 · Ladezeit: jedes Aufmacherbild hat Verkleinerungen (320 px Liste, 
   const liste = [...hub.matchAll(/<span class="in-art-bild"><img src="([^"]+)"/g)].map((m) => m[1]);
   assert.ok(liste.length > 10);
   for (const src of liste) assert.match(src, /^\/insights\/img\/v\/.+-320\.jpg$/, `Listenbild ohne Verkleinerung: ${src}`);
-  assert.match(hub, /class="in-held-bild" src="[^"]+" srcset="\/insights\/img\/v\/[^"]+-800\.jpg 800w, /);
+  assert.match(hub, /class="in-held-bild" src="[^"]+" srcset="\/insights\/img\/v\/[^"]+-800\.jpg \d+w, /); // schmaler als 800 px, wenn ein detailreiches Foto sonst das Byte-Budget sprengt (verkleinere)
 });
