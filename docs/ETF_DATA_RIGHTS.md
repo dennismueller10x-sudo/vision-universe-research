@@ -64,3 +64,21 @@ nicht nur, ob ein Abruf technisch möglich ist, sondern ob **Anzeige (Redisplay)
    die geprüften Website-Bedingungen (u. a. Vanguards ausdrückliches Verbot automatisierten
    Zugriffs) bleiben als bekanntes Rechtsrisiko vermerkt. Abruf schonend (wenige Anfragen,
    Abstand, eigener User-Agent), KID-Dokumente weiter nur verlinkt, nicht als Kopie ausgeliefert.
+6. **ESMA FIRDS** (Finanzinstrumente-Referenzdaten, `registers.esma.europa.eu`, Datei FULINS_C): öffentlich
+   und frei. Quelle des ETF-Universums der ETF-Welt (`scripts/vorsorge/ucits-universe.mjs`): ISIN, Name,
+   CFI, Emittenten-LEI und die Handelsplätze (HAMN = LS Exchange/Trade Republic, MUND = gettex/Scalable,
+   XETA/XETU = Xetra, XGAT = Tradegate). Veröffentlicht werden nur Name, ISIN und „handelbar bei“;
+   Xetra-Referenzfelder (Kürzel, Erstnotiz) bleiben ausgeschlossen (Test UC-6).
+7. **LS Exchange Kursreihen** (`ls-tc.de`, öffentliche Chartdaten): Eigentümerentscheidung 18.12.2026 –
+   Nutzung ohne Anfrage, Risiko als gering eingestuft. Verwendet nur für ETFs ohne Emittenten-NAV,
+   gekennzeichnet als „Kurs, ohne Ausschüttungen“. Abruf schonend (400 ms Abstand, höchstens zwei
+   parallele Anfragen, einmal je Woche).
+8. **Öffentliche Wertentwicklung** (ETF-Welt, Website und App): Der Eigentümer will die ETF-Welt am
+   18.12.2026 öffentlich auf Website und App. Eine Wertentwicklung ist eine öffentliche Aussage zur
+   Performance; die ausdrückliche Freigabe dafür steht noch aus. Bis dahin läuft der Datenlauf nicht
+   im Zeitplan (Merge erst nach Freigabe). Anzeige immer mit Quelle (Emittent: NAV mit
+   Ausschüttungen; LS Exchange: Kurs ohne Ausschüttungen), Stand und dem Satz „Vergangene
+   Wertentwicklung ist kein verlässlicher Indikator“.
+9. **Quant-Durchschnitt je ETF**: gewichteter Mittelwert des Quant-Gesamtwerts nur über die Positionen
+   mit Wert; ausgewiesen erst ab 50 % Abdeckung des Fondsgewichts (Owner 18.12.2026), die Abdeckung
+   steht daneben. ETFs darunter bleiben gelistet, nur ohne Quant-Wert.

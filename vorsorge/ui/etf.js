@@ -135,7 +135,7 @@
   var PAGE = 25;
   VS.views.etfs = function (r) {
     /* ETF-Welt (18.12.2026): alle in Deutschland handelbaren ETFs; die bisherige US-Ansicht bleibt unter ?alt=1. */
-    if (VS.ETFW && (r.query || {}).alt !== "1") return VS.ETFW.route(r);
+    if (VS.ETFW && !VS.ETFW.missing && (r.query || {}).alt !== "1") return VS.ETFW.route(r);
     var q = r.query || {};
     var tab = q.tab || (Object.keys(q).filter(function (k) { return k !== "keepScroll"; }).length ? "alle" : "einfach");
     if (tab !== "alle") return simpleEtfs(tab);
@@ -370,7 +370,7 @@
 
   VS.views.etf = function (r) {
     var sym = decodeURIComponent(r.args[0] || "").toUpperCase();
-    if (VS.ETFW && VS.ETFW.isIsin(sym)) return VS.ETFW.etf(sym);
+    if (VS.ETFW && !VS.ETFW.missing && VS.ETFW.isIsin(sym)) return VS.ETFW.etf(sym);
     /* Konzept EHV: Die Seite gehört zum Index. #/etf/URTH → #/index/msci-world; der US-Fonds selbst bleibt unter ?fonds=1. */
     var ixr = indexOfFund(sym);
     if (ixr && r.query.fonds !== "1" && !r.query.tab && !r.query.play) { global.location.replace("#/index/" + ixr.id); return; }

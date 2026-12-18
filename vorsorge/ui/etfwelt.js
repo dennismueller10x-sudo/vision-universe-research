@@ -182,6 +182,8 @@
     return '<section class="ew-sec ew-browse">' + head("Stöbern") + '<p class="ew-eb">Anlageklasse</p>' + chips(kl) + '<p class="ew-eb">Region</p>' + chips(re) + '<p class="ew-eb">Strategie</p>' + chips(st) + '</section>';
   }
   function fail(e) {
+    /* Vor dem ersten Lauf des Erzeugers (Datenzweig, pendingFirstRun) fehlt die ETF-Welt: dann die bisherige Ansicht. */
+    if (e && /HTTP 404/.test(e.message || "") && !W.missing) { W.missing = true; if (VS.go) return VS.go(location.hash); }
     var el = document.querySelector(".ew"); if (el) el.innerHTML = U ? U.blank("Die ETF-Daten sind gerade nicht erreichbar. Bitte später erneut versuchen.") : "Nicht erreichbar";
     if (global.console) console.error(e);
   }

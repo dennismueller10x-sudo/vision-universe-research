@@ -23,7 +23,9 @@
    ["Wissen", "/vorsorge/#/wissen", "▤"]
   ]
  },
- "data": [],
+ "data": [
+  "vorsorgeEtfWelt"
+ ],
  "reads": [
   "fxReference"
  ],
@@ -31,6 +33,7 @@
   "products/vorsorge/producer/assert-vorsorge-data.mjs",
   "products/vorsorge/producer/build-etf-data.mjs",
   "products/vorsorge/producer/build-etf-intelligence.mjs",
+  "products/vorsorge/producer/build-ucits.mjs",
   "products/vorsorge/producer/fetch-legal-sources.sh",
   "products/vorsorge/producer/fetch-sec-sic.mjs",
   "products/vorsorge/producer/ingest-esma-firds.mjs",

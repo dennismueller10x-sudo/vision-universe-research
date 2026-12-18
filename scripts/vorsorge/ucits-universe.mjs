@@ -23,7 +23,6 @@ import { dirname } from "node:path";
 import { inflateRawSync } from "node:zlib";
 
 const args = Object.fromEntries(process.argv.slice(2).reduce((a, x, i, all) => (x.startsWith("--") ? [...a, [x.slice(2), all[i + 1]]] : a), []));
-if (!args.out) { console.error("--out fehlt"); process.exit(2); }
 
 const SOLR = "https://registers.esma.europa.eu/solr/esma_registers_firds_files/select";
 export const VENUES = {
@@ -100,6 +99,7 @@ async function latestFile() {
 }
 
 async function main() {
+  if (!args.out) { console.error("--out fehlt"); process.exit(2); }
   let xmls = [], stand;
   if (args.file) {
     const b = readFileSync(args.file);

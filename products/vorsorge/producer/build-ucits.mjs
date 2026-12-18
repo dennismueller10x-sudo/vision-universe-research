@@ -37,6 +37,8 @@ const r2 = (v) => (v == null || !Number.isFinite(v) ? null : Math.round(v * 100)
 export const SHARDS = 128;
 export const shardOf = (isin) => { let h = 0; for (const c of isin) h = (h * 31 + c.charCodeAt(0)) >>> 0; return String(h % SHARDS).padStart(3, "0"); };
 export const QUANT_MIN_COVER = 50;
+/** Quant-Durchschnitt nur, wenn mindestens 50 % des Fondsgewichts einen Quant-Wert haben (Owner 18.12.2026); der ETF bleibt sonst gelistet. */
+export const quantSichtbar = (qw, qc) => qw > 0 && qc >= QUANT_MIN_COVER;
 const MAXPOS = 600;
 
 export const ISSUERS = [
@@ -238,8 +240,8 @@ async function main() {
     const klPct = Object.fromEntries(Object.entries(klassen).map(([k, v]) => [k, (v / total) * 100]));
     return {
       h, n: pos.length, stand: best[isin]?.stand || null, rest: r2(Math.max(0, total - pos.slice(0, MAXPOS).reduce((s, p) => s + p.gewicht, 0))),
-      q: qw && qc >= QUANT_MIN_COVER ? r2(qs / qw) : null, qc, fc: r2((fw / total) * 100),
-      fx: qw && qc >= QUANT_MIN_COVER ? fx.map(([a, b]) => (b ? Math.round(a / b) : null)) : null,
+      q: quantSichtbar(qw, qc) ? r2(qs / qw) : null, qc, fc: r2((fw / total) * 100),
+      fx: quantSichtbar(qw, qc) ? fx.map(([a, b]) => (b ? Math.round(a / b) : null)) : null,
       mu: { kgv: hm("e"), evs: hm("s"), eve: hm("b"), kbv: hm("k"), fcf: ys.f[1] ? r2((ys.f[0] / ys.f[1]) * 100) : null, abd: r2((ys.e[1] / total) * 100) },
       top10: r2(pos.slice(0, 10).reduce((s, p) => s + p.gewicht, 0) / total * 100), la: top(land), se: top(sektor), kl: klPct,
     };
