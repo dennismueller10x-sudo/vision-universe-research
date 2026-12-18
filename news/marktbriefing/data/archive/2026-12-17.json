@@ -3,7 +3,7 @@
  "method": "market-briefing-1.0.0",
  "kind": "CLOSE",
  "session": "2026-12-17",
- "generatedAt": "2026-12-18T02:22:51.943Z",
+ "generatedAt": "2026-12-18T03:44:30.053Z",
  "fresh": {
   "ok": true,
   "session": "2026-12-17",
@@ -14,8 +14,8 @@
    "id": "overview",
    "type": "MARKET",
    "kicker": "Wall Street am Donnerstag",
-   "title": "Tech treibt die Wall Street kräftig an",
-   "sub": null,
+   "title": "Zweitbester Tag des Jahres",
+   "sub": "Der S&P 500 stieg am Donnerstag um 3,2 %, der Nasdaq 100 um 4,5 %, Nvidia um 11,8 %. Das geschah, obwohl die EZB die Zinsen erhöhte und die US-Renditen kräftig stiegen. Für Charttechniker sieht das nach einem Doppelboden aus. Der S&P 500 liegt aber immer noch 8 % unter seinem Rekord.",
    "stats": [
     {
      "label": "Nasdaq 100",
@@ -861,6 +861,46 @@
    "source": "Indizes über ETF-Proxies (QQQ, SPY) · Tagesverlauf in 5-Minuten-Schritten, verzögert"
   },
   {
+   "id": "third-1",
+   "type": "THIRD",
+   "kicker": "Rallye",
+   "title": "Der zweitbeste Tag des Jahres",
+   "sub": "Nur der 23. November war mit +4,7 % stärker. Große Gewinntage kommen meist in der Nähe großer Verlusttage, also in Phasen hoher Schwankung. Eine Wende ist mit einem Tag noch nicht bewiesen.",
+   "columns": null,
+   "bars": null,
+   "quote": null,
+   "stats": [
+    {
+     "label": "S&P 500 Donnerstag",
+     "value": 3.2,
+     "unit": "%",
+     "text": "+3,2 %",
+     "sub": "zweitbester Tag 2026"
+    },
+    {
+     "label": "Nasdaq 100",
+     "value": 4.5,
+     "unit": "%",
+     "text": "+4,5 %",
+     "sub": "stärkster Tag seit November"
+    },
+    {
+     "label": "S&P 500 unter Rekord",
+     "value": -8,
+     "unit": "%",
+     "text": "−8 %",
+     "sub": "Rekord 6. Oktober"
+    }
+   ],
+   "line": null,
+   "compare": null,
+   "speaker": null,
+   "lead": true,
+   "source": "X · @charliebilello, bestätigt über X · @LizAnnSonders und eigene Kursdaten · 17.12.2026",
+   "url": "https://x.com/LizAnnSonders/status/2133720032979128756",
+   "publisher": "X"
+  },
+  {
    "id": "indices",
    "type": "MARKET",
    "kicker": "Indizes",
@@ -1400,71 +1440,6 @@
    "source": "Tagesschlüsse · Hoch = höchster Schluss in 12 Monaten"
   },
   {
-   "id": "valuation",
-   "type": "OWN",
-   "kicker": "Bewertung",
-   "title": "NVDA: KGV seit dem Kurshoch um 42 % gesunken",
-   "sub": "Kurs geteilt durch den Gewinn je Aktie der letzten vier gemeldeten Quartale. Am jeweiligen 12-Monats-Hoch und am 17.12. (NVDA: Hoch vor 10 Wochen).",
-   "columns": {
-    "legend": [
-     "am Kurshoch",
-     "17.12.2026"
-    ],
-    "rows": [
-     {
-      "label": "NVDA",
-      "values": [
-       25.7,
-       14.8
-      ]
-     },
-     {
-      "label": "GOOGL",
-      "values": [
-       21,
-       14.6
-      ]
-     },
-     {
-      "label": "MSFT",
-      "values": [
-       29,
-       22.9
-      ]
-     },
-     {
-      "label": "AVGO",
-      "values": [
-       51.7,
-       41.8
-      ]
-     },
-     {
-      "label": "META",
-      "values": [
-       26.5,
-       24
-      ]
-     },
-     {
-      "label": "AMZN",
-      "values": [
-       23,
-       21
-      ]
-     },
-     {
-      "label": "AAPL",
-      "values": [
-       40,
-       36.6
-      ]
-     }
-    ]
-   },
-   "source": "SEC EDGAR (Gewinn je Aktie, verwässert) · eigene Rechnung"
-  },
-  {
    "id": "capex",
    "type": "OWN",
    "kicker": "KI-Investitionen",
@@ -1557,6 +1532,294 @@
     }
    ],
    "source": "SEC EDGAR · Geschäftsjahre (MSFT 06/, ORCL 05/) · eigene Rechnung · neue Meldung 15.12."
+  },
+  {
+   "id": "third-2",
+   "type": "THIRD",
+   "kicker": "Charttechnik",
+   "title": "Doppelboden nach zwölf Prozent Korrektur?",
+   "sub": "Am 20. November und am 15. Dezember drehte der S&P 500 fast auf derselben Höhe um 6.900 Punkte nach oben. Jim Bianco nennt das einen Doppelboden mit einer Kurslücke nach oben, historisch ein sehr bullishes Muster. Hält die Marke von 6.900, ist die Korrektur wohl ausgestanden. Fällt der Index darunter, gilt der Doppelboden als gescheitert.",
+   "columns": null,
+   "bars": null,
+   "quote": null,
+   "stats": null,
+   "line": {
+    "label": "S&P 500 seit Mitte September, Punkte (bis Mittwoch)",
+    "unit": "",
+    "digits": 0,
+    "points": [
+     [
+      "2026-09-15",
+      7585.73
+     ],
+     [
+      "2026-09-16",
+      7551.81
+     ],
+     [
+      "2026-09-17",
+      7637.76
+     ],
+     [
+      "2026-09-18",
+      7650.5
+     ],
+     [
+      "2026-09-21",
+      7764.7
+     ],
+     [
+      "2026-09-22",
+      7764.64
+     ],
+     [
+      "2026-09-23",
+      7706.03
+     ],
+     [
+      "2026-09-24",
+      7704.13
+     ],
+     [
+      "2026-09-25",
+      7743.41
+     ],
+     [
+      "2026-09-28",
+      7683.69
+     ],
+     [
+      "2026-09-29",
+      7670.84
+     ],
+     [
+      "2026-09-30",
+      7651.54
+     ],
+     [
+      "2026-10-01",
+      7666.45
+     ],
+     [
+      "2026-10-02",
+      7722.72
+     ],
+     [
+      "2026-10-05",
+      7773.95
+     ],
+     [
+      "2026-10-06",
+      7818.93
+     ],
+     [
+      "2026-10-07",
+      7801.77
+     ],
+     [
+      "2026-10-08",
+      7765.36
+     ],
+     [
+      "2026-10-09",
+      7811.54
+     ],
+     [
+      "2026-10-12",
+      7807.24
+     ],
+     [
+      "2026-10-13",
+      7805.45
+     ],
+     [
+      "2026-10-14",
+      7718.94
+     ],
+     [
+      "2026-10-15",
+      7744.06
+     ],
+     [
+      "2026-10-16",
+      7659.44
+     ],
+     [
+      "2026-10-19",
+      7690.73
+     ],
+     [
+      "2026-10-20",
+      7712.57
+     ],
+     [
+      "2026-10-21",
+      7757.17
+     ],
+     [
+      "2026-10-22",
+      7663.43
+     ],
+     [
+      "2026-10-23",
+      7623.68
+     ],
+     [
+      "2026-10-26",
+      7676.77
+     ],
+     [
+      "2026-10-27",
+      7722.6
+     ],
+     [
+      "2026-10-28",
+      7743.98
+     ],
+     [
+      "2026-10-29",
+      7720.39
+     ],
+     [
+      "2026-10-30",
+      7580.07
+     ],
+     [
+      "2026-11-02",
+      7541.4
+     ],
+     [
+      "2026-11-03",
+      7568.92
+     ],
+     [
+      "2026-11-04",
+      7688.62
+     ],
+     [
+      "2026-11-05",
+      7353.73
+     ],
+     [
+      "2026-11-06",
+      7376.86
+     ],
+     [
+      "2026-11-09",
+      7549.94
+     ],
+     [
+      "2026-11-10",
+      7520.93
+     ],
+     [
+      "2026-11-11",
+      7619.38
+     ],
+     [
+      "2026-11-12",
+      7592.4
+     ],
+     [
+      "2026-11-13",
+      7561.67
+     ],
+     [
+      "2026-11-16",
+      7416.59
+     ],
+     [
+      "2026-11-17",
+      7340.53
+     ],
+     [
+      "2026-11-18",
+      7323.63
+     ],
+     [
+      "2026-11-19",
+      7175.83
+     ],
+     [
+      "2026-11-20",
+      6910.39
+     ],
+     [
+      "2026-11-23",
+      7237.17
+     ],
+     [
+      "2026-11-24",
+      7201.09
+     ],
+     [
+      "2026-11-25",
+      7182.78
+     ],
+     [
+      "2026-11-27",
+      7297.49
+     ],
+     [
+      "2026-11-30",
+      7344.73
+     ],
+     [
+      "2026-12-01",
+      7404.2
+     ],
+     [
+      "2026-12-02",
+      7401.26
+     ],
+     [
+      "2026-12-03",
+      7405.98
+     ],
+     [
+      "2026-12-04",
+      7297.07
+     ],
+     [
+      "2026-12-07",
+      7222.54
+     ],
+     [
+      "2026-12-08",
+      7257.08
+     ],
+     [
+      "2026-12-09",
+      7258.07
+     ],
+     [
+      "2026-12-10",
+      7046.57
+     ],
+     [
+      "2026-12-11",
+      7066.17
+     ],
+     [
+      "2026-12-14",
+      6984.58
+     ],
+     [
+      "2026-12-15",
+      6893.46
+     ],
+     [
+      "2026-12-16",
+      6974.08
+     ]
+    ]
+   },
+   "compare": null,
+   "speaker": null,
+   "lead": false,
+   "source": "FRED (S&P), Anstoß über X · @biancoresearch · 17.12.2026",
+   "url": "https://x.com/biancoresearch/status/2133690865579376816",
+   "publisher": "FRED"
   },
   {
    "id": "breadth",
@@ -1814,6 +2077,40 @@
    "source": "Vision Universe Technical (S&P 500, Tagesschluss 17.12.)"
   },
   {
+   "id": "third-3",
+   "type": "THIRD",
+   "kicker": "Notenbanken",
+   "title": "Europa und Japan erhöhen die Zinsen",
+   "sub": "Die EZB erhöhte zum dritten Mal in diesem Jahr auf 2,75 % und begründet das mit dem Energiepreisschock. Die Bank of Japan ging auf 1,50 %, so hoch wie seit 1995 nicht. Die Fed hatte am 9. Dezember erhöht. Teures Geld fast überall bleibt der Gegenwind für die Rallye.",
+   "columns": null,
+   "bars": {
+    "unit": "%",
+    "rows": [
+     {
+      "label": "EZB (17.12.)",
+      "value": 2.75
+     },
+     {
+      "label": "Dänemark (17.12.)",
+      "value": 2.35
+     },
+     {
+      "label": "Bank of Japan (18.12.)",
+      "value": 1.5
+     }
+    ]
+   },
+   "quote": null,
+   "stats": null,
+   "line": null,
+   "compare": null,
+   "speaker": null,
+   "lead": false,
+   "source": "X · @charliebilello, bestätigt über X · @elerianm · 17.12.2026",
+   "url": "https://x.com/charliebilello/status/2133708704528933279",
+   "publisher": "X"
+  },
+  {
    "kicker": "Thema · Unter Druck",
    "title": "8 S&P-500-Aktien auf neuem 52-Wochen-Tief",
    "sub": "Aktien, die am Handelstag so tief schlossen wie seit einem Jahr nicht. Die Zahl daneben zeigt das Minus der letzten drei Monate.",
@@ -1925,7 +2222,7 @@
      {
       "label": "Bitcoin",
       "value": 1.79,
-      "sub": "Woche −6,0 %"
+      "sub": "Woche −5,9 %"
      }
     ]
    },
@@ -1986,6 +2283,42 @@
    "source": "Liquide US-Aktien (≥ 20 Mio. USD Umsatz, ≥ 5 USD) · Tagesschluss"
   },
   {
+   "id": "third-4",
+   "type": "THIRD",
+   "kicker": "Stimme",
+   "title": "„Die Mutter aller Aufholjagden“",
+   "sub": "MacroCharts sieht viele Fonds vor Jahresende zu vorsichtig aufgestellt. Steigt der Markt weiter, müssen sie nachkaufen, und das kann die Bewegung verstärken.",
+   "columns": null,
+   "bars": null,
+   "quote": "Eine Jahresendrallye würde jetzt die Mutter aller Aufholjagden auslösen. Fonds wären gezwungen, in letzter Minute einzusteigen.",
+   "stats": null,
+   "line": null,
+   "compare": null,
+   "speaker": "MacroCharts (übersetzt)",
+   "lead": false,
+   "source": "X · @MacroCharts · 17.12.2026",
+   "url": "https://x.com/MacroCharts/status/2133600187251581220",
+   "publisher": "X"
+  },
+  {
+   "id": "third-5",
+   "type": "THIRD",
+   "kicker": "Konjunktur",
+   "title": "Arbeitsmarkt stark, Wohnungsbau schwach",
+   "sub": "Die Erstanträge auf Arbeitslosenhilfe fielen auf 181.000 und damit tiefer als erwartet. Die Baubeginne sanken im November dagegen um 7,1 % auf 1,19 Millionen, ein Mehrjahrestief. Mohamed El-Erian spricht von einer K-förmigen Wirtschaft: Branchen, die von den Zinsen abhängen, leiden, der Rest läuft.",
+   "columns": null,
+   "bars": null,
+   "quote": null,
+   "stats": null,
+   "line": null,
+   "compare": null,
+   "speaker": null,
+   "lead": false,
+   "source": "X · @elerianm, bestätigt über FRED (Census, Arbeitsministerium) · 17.12.2026",
+   "url": "https://x.com/elerianm/status/2133588385977545050",
+   "publisher": "X"
+  },
+  {
    "id": "picture",
    "type": "OWN",
    "kicker": "Unser Marktbild",
@@ -2034,9 +2367,72 @@
    ],
    "note": "Das Marktbild beschreibt den beobachteten Zustand aus festen Regeln. Es ist keine Prognose und keine Anlageberatung.",
    "source": "Vision Universe Market Pulse · Tagesschluss"
+  },
+  {
+   "id": "agenda",
+   "type": "AGENDA",
+   "kicker": "Ausblick",
+   "title": "Die nächsten Tage",
+   "sub": null,
+   "agenda": {
+    "days": [
+     {
+      "date": "2026-12-18",
+      "weekday": "Freitag",
+      "items": [
+       {
+        "kind": "markt",
+        "kindLabel": "Börsenkalender",
+        "label": "Großer Verfall an der Terminbörse (Optionen und Futures)",
+        "time": null,
+        "sub": null,
+        "source": "Cboe",
+        "url": "https://www.cboe.com/about/hours/"
+       }
+      ]
+     },
+     {
+      "date": "2026-12-24",
+      "weekday": "Donnerstag",
+      "items": [
+       {
+        "kind": "markt",
+        "kindLabel": "Börsenkalender",
+        "label": "US-Börsen schließen früher (Heiligabend)",
+        "time": "19:00 Uhr",
+        "sub": null,
+        "source": "NYSE",
+        "url": "https://www.nyse.com/markets/hours-calendars"
+       }
+      ]
+     }
+    ],
+    "counts": {
+     "markt": 2
+    }
+   },
+   "source": "Termine laut Cboe, NYSE",
+   "sources": [
+    {
+     "label": "Großer Verfall an der Terminbörse (Optionen und Futures)",
+     "source": "Cboe",
+     "url": "https://www.cboe.com/about/hours/"
+    },
+    {
+     "label": "US-Börsen schließen früher (Heiligabend)",
+     "source": "NYSE",
+     "url": "https://www.nyse.com/markets/hours-calendars"
+    }
+   ]
   }
  ],
- "dropped": [],
+ "dropped": [
+  {
+   "id": "valuation",
+   "title": "NVDA: KGV seit dem Kurshoch um 42 % gesunken",
+   "reason": "Redaktion: heute nicht im Heft"
+  }
+ ],
  "notes": {
   "forecast": "Beschreibung des beobachteten Zustands, keine Prognose, keine Anlageberatung.",
   "indices": "Indizes über ETF-Proxies; echte Indexstände sind eine Datenlücke (CAPABILITY_GAP)."
@@ -2092,12 +2488,13 @@
  },
  "counts": {
   "MARKET": 5,
-  "OWN": 7,
-  "THIRD": 0,
-  "AGENDA": 0
+  "OWN": 6,
+  "THIRD": 5,
+  "AGENDA": 1
  },
  "summary": [
   "Am Donnerstag, 17. Dezember 2026 gewannen der Nasdaq 100 4,5 %, der S&P 500 3,3 % und der Dow Jones 2,3 %.",
+  "Der zweitbeste Tag des Jahres (X).",
   "Größte Bewegung unter den Schwergewichten: NVDA +11,8 %.",
   "20 % von 5.030 US-Aktien schlossen im Minus; 6 neuen 52-Wochen-Tiefs standen 5 Hochs gegenüber.",
   "Größter Tagesgewinn im Nasdaq 100 seit November 2026.",
