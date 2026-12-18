@@ -234,7 +234,11 @@ async function main() {
       // Lens (VU3): Kursverlauf ueber den gemeinsamen Kurschart (assets/vu-chart.js); das Chartbild der Methode liegt dort hinter einer Aufklappzeile.
       if (name === 'replay') { try { await page.waitForSelector('.st-chart svg path', { timeout: 20000 }); } catch { errors.push('Chart nicht gezeichnet'); } }
       if (name === 'home') { try { await page.waitForSelector('.st-r-chart svg path.vu-chart-line', { timeout: 20000 }); } catch { errors.push('Chart nicht gezeichnet'); } }
-      const m = await page.evaluate(() => ({
+      /* Firmennamen sind Eigennamen, keine Wortwahl der Oberfläche (z. B. „Federal Signal“, FSS): die Namen der verlinkten
+         Aktien werden vor den Wortwahl-Prüfungen aus dem sichtbaren Text genommen. Eigene Texte (Methoden, Hinweise) bleiben geprüft. */
+      const companyNames = await page.evaluate(() => [...new Set([...document.querySelectorAll('a[href*="/supertrader/stock/"] .st-k-nm > b')].map((b) => b.textContent.trim()).filter(Boolean))]);
+      const withoutNames = (t) => companyNames.reduce((x, n) => x.split(n).join(' '), String(t || ''));
+      const m = await page.evaluate((NAMES) => { const strip = (t) => NAMES.reduce((x, n) => x.split(n).join(' '), String(t || '')); return {
         overflow: document.documentElement.scrollWidth - window.innerWidth,
         failedLoad: /konnte nicht geladen werden/.test(document.body.innerText),
         // Gemeinsames Dock der Vision-Universe-Shell (#vu-dock, Shadow DOM): bei jeder Breite unten, Home · Discover · [Universe] · News · Ich; der Universe-Knopf oeffnet das globale Menue.
@@ -276,19 +280,19 @@ async function main() {
         sfPreviewAbove: (() => { const p = document.querySelector('#sf.sf-view .sf-preview'), t = document.querySelector('#sf.sf-view .sf-k-steps, #sf.sf-view .sf-r-tiles, #sf.sf-view .sf-kpis'); return !document.querySelector('#sf.sf-view') || !t || !!(p && /Research, keine Empfehlung/.test(p.textContent) && (p.compareDocumentPosition(t) & Node.DOCUMENT_POSITION_FOLLOWING)); })(),
         partialAsSignal: /CAN-SLIM-(?:Signal|Treffer)(?! )/.test(document.body.innerText.replace(/kein(?:em|en)? CAN-SLIM-(?:Signal|Treffer)/gi, '')),
         /* Konzept „Das Rezept eines Profis“, Folie SX08: diese Wörter stehen in keiner Supertrader-Oberfläche mehr */
-        recipeWording: (document.querySelector('main')?.innerText || '').match(/\bSignal\w*|Luft bis zum Stop|Einstiegschance\w*|schlägt den Markt|Kurz vor der Marke|Modell ist dabei|Modell steigt ein|Risiko je Kauf/)?.[0] ?? null,
+        recipeWording: strip(document.querySelector('main')?.innerText).match(/\bSignal\w*|Luft bis zum Stop|Einstiegschance\w*|schlägt den Markt|Kurz vor der Marke|Modell ist dabei|Modell steigt ein|Risiko je Kauf/)?.[0] ?? null,
         // quellentreue Research-Kandidaten: Stufe sichtbar, Plan nur im modellierten Ablauf, keine Signal-/Freigabesprache
         // kompakte Zeile .sf-r (ST02): Stufe als data-stage und sichtbares Urteil (.vu-verdict)
         sfCardsWithoutStage: [...document.querySelectorAll('.sf-card, .sf-row')].filter((c) => !c.querySelector('.sf-stage')).length
           + [...document.querySelectorAll('.sf-r')].filter((c) => !c.dataset.stage || !c.querySelector('.vu-verdict')).length,
         sfPlanOutsideModel: document.querySelectorAll('.sf-card:not([data-stage="MODELED_TRADE_PLAN"]) .sf-plan, .sf-r:not([data-stage="MODELED_TRADE_PLAN"]) .sf-plan').length,
-        sfWording: [...document.querySelectorAll('.sf-host')].map((x) => x.innerText.replace(/keine kauf- oder verkaufsempfehlung/ig, '')).join(' ').match(/\bsignal\w*|validiert\w*|jetzt kaufen|kaufsignal/i)?.[0] ?? null,
+        sfWording: [...document.querySelectorAll('.sf-host')].map((x) => strip(x.innerText).replace(/keine kauf- oder verkaufsempfehlung/ig, '')).join(' ').match(/\bsignal\w*|validiert\w*|jetzt kaufen|kaufsignal/i)?.[0] ?? null,
         sfEmptyState: !!document.querySelector('.sf-empty'),
         sfPresent: !!document.querySelector('.sf-host'),
         sfCandidates: document.querySelectorAll('.sf-card, .sf-row, .sf-r').length,
         // auch in zugeklappten Details (textContent): keine internen Regel- oder Datencodes
         sfCodes: ([...document.querySelectorAll('.sf-host')].map((x) => x.textContent).join(' ').match(/\b(?:DON|KK|DAR|MIN|WEI|WEIN|LC|PILOT|TUR|MOKA|RAS)-[A-Z0-9-]+\b|DATA_BLOCKED|[A-Z]{3,}_[A-Z_]{3,}/g) || []).slice(0, 3),
-      }));
+      }; }, companyNames);
       if (m.overflow > 1) errors.push(`horizontaler Ueberlauf ${m.overflow}px`);
       if (m.failedLoad) errors.push('Ladefehler-Zustand sichtbar');
       if (!m.bottomNav) errors.push('Dock fehlt oder steht nicht unten, oder die Reiter von Supertrader fehlen');
@@ -360,9 +364,9 @@ async function main() {
             if (!plan.labelled) errors.push('Fenster: modellierter Ablauf ohne Kennzeichnung oder Hinweissatz');
             const codes = (s.text.match(/\b(?:DON|KK|DAR|MIN|WEI|WEIN|LC|PILOT|TUR|MOKA|RAS)-[A-Z0-9-]+\b|DATA_BLOCKED|[A-Z]{3,}_[A-Z_]{3,}/g) || []).slice(0, 3);
             if (codes.length) errors.push('interne Codes im Fenster: ' + codes.join(', '));
-            if (/\bsignal\w*|validiert\w*|jetzt kaufen|kaufsignal/i.test(s.text.replace(/keine kauf- oder verkaufsempfehlung/ig, ''))) errors.push('Fenster der Kandidatenliste mit unzulaessiger Sprache');
+            if (/\bsignal\w*|validiert\w*|jetzt kaufen|kaufsignal/i.test(withoutNames(s.text).replace(/keine kauf- oder verkaufsempfehlung/ig, ''))) errors.push('Fenster der Kandidatenliste mit unzulaessiger Sprache');
           }
-          const word = (s.text.match(/\bSignal\w*|Luft bis zum Stop|Einstiegschance\w*|schlägt den Markt|Risiko je Kauf/) || [])[0];
+          const word = (withoutNames(s.text).match(/\bSignal\w*|Luft bis zum Stop|Einstiegschance\w*|schlägt den Markt|Risiko je Kauf/) || [])[0];
           if (word) errors.push('Wortwahl (Folie SX08) im Fenster: „' + word + '“');
           await page.keyboard.press('Escape');
           await page.waitForFunction(() => !document.querySelector('.vu-sheet-backdrop:not([hidden])') && !document.documentElement.classList.contains('vu-sheet-open'), null, { timeout: 5000 });
