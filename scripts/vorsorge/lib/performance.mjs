@@ -84,6 +84,9 @@ export function performance(points, { stichtag } = {}) {
     const target = minus(endDate, delta);
     const i = atOrBefore(s, target);
     if (i < 0 || target < s[0][0]) { zeitraeume[key] = null; continue; }
+    // Duenne Reihen (z. B. Monatswerte): Startpunkt muss nah am Zieldatum liegen, sonst kein Wert.
+    const spanDays = (Date.parse(endDate) - Date.parse(target)) / 864e5;
+    if ((Date.parse(target) - Date.parse(s[i][0])) / 864e5 > Math.max(5, spanDays * 0.1)) { zeitraeume[key] = null; continue; }
     const total = (endValue / s[i][1] - 1) * 100;
     const jahre = delta.jahre || 0;
     zeitraeume[key] = { von: s[i][0], prozent: round(total), ...(jahre >= 1 ? { proJahr: round((Math.pow(endValue / s[i][1], 1 / jahre) - 1) * 100) } : {}) };

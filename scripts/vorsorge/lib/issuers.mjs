@@ -607,9 +607,107 @@ const globalx = {
   },
 };
 
-export const ADAPTERS = { ishares, vanguard, xtrackers, amundi, spdr, vaneck, hanetf, jpmorgan, bnp, deka, franklin, ossiam, globalx };
+/* ------------------------------------------------------------------ Invesco */
+const INV = "https://dng-api.invesco.com/cache/v1/accounts/de_DE/shareclasses/";
+const excelDate = (v) => { const n = Number(v); return Number.isFinite(n) && n > 20000 && n < 80000 ? new Date(Math.round((n - 25569) * 864e5)).toISOString().slice(0, 10) : null; };
+const invesco = {
+  id: "invesco",
+  async index() { return new Map(); }, // Zuordnung ueber Name; die API loest jede ISIN direkt auf
+  async probe(http, isin) { try { const j = await http.req(`${INV}${isin}?idType=isin`, { headers: { accept: "application/json" }, retries: 0 }); return j?.aliases?.isin === isin ? { id: isin } : null; } catch { return null; } },
+  async fund(http, isin) {
+    const H = { headers: { accept: "application/json" } };
+    const d = await http.req(`${INV}${isin}?idType=isin`, H);
+    const ks = await http.req(`${INV}${isin}/keyStats?idType=isin`, H).catch(() => ({}));
+    const k = (n) => (ks.keyStats || []).find((x) => x.name === n)?.value ?? null;
+    const fakten = { name: d.shareClassFullName || null, ter: num(d.shareclassCharges?.fundManagementCharge), auflage: d.shareClassInceptionDate || null,
+      replikation: d.replicationMethod || null, ertragsverwendung: d.distributionFrequency || null, fondsvolumen: num(k("assetsUnderManagement")), waehrung: ks.currency || d.account?.currency || null };
+    let positionen = [], stand = null;
+    try {
+      const h = await http.req(`${INV}${isin}/holdings/fund?idType=isin`, H);
+      stand = h.effectiveDate || null;
+      positionen = (h.holdings || []).map((x) => ({ name: x.name, isin: x.isin || null, ticker: null, gewicht: num(x.weight), land: null, sektor: null, klasse: null }));
+    } catch { /* ohne Bestaende */ }
+    let nav = null;
+    try {
+      const rows = xlsxRows(await http.req(`${INV}${isin}/performance?idType=isin`, { as: "buffer" }));
+      const groups = rows[2] || [], H2 = rows[3] || [];
+      let col = groups.findIndex((c) => c && c.trim() === (d.shareClassFullName || "").trim());
+      if (col >= 0) {
+        const adj = H2[col + 1] === "Adjusted NAV" ? col + 1 : -1; // nur bei der Hauptklasse: wiederangelegte Ausschuettungen
+        const use = adj >= 0 ? adj : col;
+        const reihe = rows.slice(4).map((r) => [excelDate(r[0]), num(r[use])]).filter(([dt, v]) => dt && v != null);
+        if (reihe.length) nav = { art: adj >= 0 ? "gesamtrendite" : "nav", reihe, waehrung: d.shareClassCurrency || null };
+      }
+    } catch { /* ohne NAV */ }
+    return { fakten, holdings: { stand, positionen: pctRows(positionen) }, kidUrl: `https://www.invesco.com/content/dam/invesco/emea/de/product-documents/etf/share-class/kid/${isin}_kid_de.pdf`, nav };
+  },
+};
+
+/* ------------------------------------------------------------ Goldman Sachs */
+const GSAM = "https://am.gs.com/services/funds";
+const GS_REQ = { country: "de", language: "de", audience: "advisors" };
+const goldman = {
+  id: "goldman",
+  async index(http) {
+    const j = await http.req(GSAM, { method: "POST", headers: { "content-type": "application/json", accept: "application/json" }, body: JSON.stringify({ operationName: "getFundShareClasses",
+      variables: { fundRequest: { ...GS_REQ, limit: 500, offset: 0, sortBy: "FN", sortOrder: "ASC", filterParam: { searchText: "", funds: ["ETF"] } } },
+      query: "query getFundShareClasses($fundRequest:FundRequest){fundShareClasses(fundRequest:$fundRequest){funds{fundName pvNumber shareClassId ticker shareClassInceptionDate baseCurrency distributionFrequency}}}" }) });
+    const out = new Map();
+    for (const f of j?.data?.fundShareClasses?.funds || []) if (f.shareClassId) out.set(f.shareClassId, { id: f.pvNumber, name: f.fundName, auflage: f.shareClassInceptionDate, waehrung: f.baseCurrency, ertrag: f.distributionFrequency });
+    return out;
+  },
+  async fund(http, isin, meta) {
+    const q = "query getFundsDetail($fundDetailRequest:FundDetailRequest){fundsDetail(fundDetailRequest:$fundDetailRequest){fundName replicationMethod riskIndicator scBaseCurrency shareClassInceptionDate feesAndExpenses{label value} quickStats{label value currency suffix} allHoldings{asAtDate holdings{holding isin ticker portfolio}} performanceSeries{data{series{dataset{x y}}}}}}";
+    const j = await http.req(GSAM, { method: "POST", headers: { "content-type": "application/json", accept: "application/json" }, body: JSON.stringify({ operationName: "getFundsDetail", variables: { fundDetailRequest: { ...GS_REQ, pvNumber: meta.id, shareClassId: isin } }, query: q }) });
+    const d = j?.data?.fundsDetail;
+    if (!d) throw Error("GOLDMAN_KEINE_DATEN");
+    const fee = (l) => num((d.feesAndExpenses || []).find((x) => x.label === l)?.value);
+    const aum = (d.quickStats || []).find((x) => x.label === "totalFundAssetsDaily");
+    const vol = aum ? num(aum.value) * (aum.suffix === "MM" ? 1e6 : aum.suffix === "B" ? 1e9 : 1) : null;
+    const fakten = { name: d.fundName || meta.name, ter: fee("netExpensesRatio"), sri: num(d.riskIndicator), auflage: d.shareClassInceptionDate || meta.auflage, replikation: d.replicationMethod || null,
+      ertragsverwendung: meta.ertrag || null, fondsvolumen: vol, waehrung: aum?.currency || d.scBaseCurrency || null };
+    const positionen = (d.allHoldings?.holdings || []).map((x) => ({ name: x.holding, isin: x.isin || null, ticker: x.ticker || null, gewicht: num(x.portfolio), land: null, sektor: null, klasse: null }));
+    // Monatliche Wertentwicklungsreihe (Wachstum, Ausschuettungen wiederangelegt); kurze Zeitraeume entfallen bei Monatswerten.
+    const ds = d.performanceSeries?.data?.series?.[0]?.dataset || [];
+    const nav = ds.length ? { art: "gesamtrendite", reihe: ds.map((p) => [new Date(p.x).toISOString().slice(0, 10), num(p.y)]), waehrung: meta.waehrung || d.scBaseCurrency || null } : null;
+    return { fakten, holdings: { stand: d.allHoldings?.asAtDate || null, positionen: pctRows(positionen) }, kidUrl: null, nav };
+  },
+};
+
+/* ---------------------------------------------------------------------- UBS */
+// Produktseiten von UBS liegen hinter einer Anlegerabfrage. Oeffentlich sind die Pflichtdateien EMT (Kosten) und EPT (PRIIPs: SRI, KID-Link).
+const pipeCsv = (text) => { const L = text.split(/\r?\n/).filter(Boolean); const h = L[0].split("|"); return L.slice(1).map((l) => { const r = l.split("|"); return (k) => r[h.findIndex((c) => c.startsWith(k))]; }); };
+const ubs = {
+  id: "ubs",
+  async index(http) {
+    const emt = pipeCsv(await http.req("https://www.ubs.com/2/e/priip/EMT/EMT_UBSAME_v_4.2.csv", { as: "text" }));
+    const ept = pipeCsv(await http.req("https://www.ubs.com/2/e/priip/EPT/EPT_UBSAME_V2.1_de.csv", { as: "text" }));
+    const sri = new Map(ept.map((g) => [g("00030"), { sri: num(g("01090_SRI")) }]));
+    const out = new Map();
+    for (const g of emt) {
+      const isin = g("00010"), name = g("00030") || "";
+      if (!/ETF/i.test(name) || !isin) continue;
+      const f = (k) => { const v = num(g(k)); return v == null ? null : Math.round(v * 1e6) / 1e4; };
+      out.set(isin, { id: isin, name, waehrung: g("00040"), ertrag: g("00047") === "Y" ? "ausschüttend" : g("00047") === "N" ? "thesaurierend" : null,
+        laufend: f("07100"), verwaltung: f("07110"), trx: f("07130"), sri: sri.get(isin)?.sri ?? null });
+    }
+    return out;
+  },
+  async fund(http, isin, meta) {
+    return { fakten: { name: meta.name, ter: meta.laufend, laufendeKosten: meta.laufend, transaktionskosten: meta.trx, sri: meta.sri, waehrung: meta.waehrung, ertragsverwendung: meta.ertrag },
+      holdings: { stand: null, positionen: [] }, kidUrl: `https://api.publifund.com/publifund-document/hyperlink/kideu/${isin}/de_DE`, nav: null };
+  },
+};
+
+/* ------------------------------------------- Fidelity, WisdomTree (nur KID) */
+// Websites hinter Bot-Schutz; das gesetzlich oeffentliche Basisinformationsblatt liefert Kosten und SRI.
+const kidOnly = (id, url) => ({ id, async index() { return new Map(); }, async fund(http, isin) { return { fakten: {}, holdings: { stand: null, positionen: [] }, kidUrl: url(isin), nav: null }; } });
+const fidelity = kidOnly("fidelity", (i) => `https://www.fidelityinternational.com/FILPS/Documents/de/current/ret.de.xx.${i}.pdf`);
+const wisdomtree = kidOnly("wisdomtree", (i) => `https://dataspanapi.wisdomtree.com/pdr/documents/PRIIP_KID/UCITS/DE/DE-DE/${i}`);
+
+export const ADAPTERS = { ishares, vanguard, xtrackers, amundi, spdr, vaneck, hanetf, jpmorgan, bnp, deka, franklin, ossiam, globalx, invesco, goldman, ubs, fidelity, wisdomtree };
 /** Xetra-Namensregel (issuerOf) -> Adapter-Kennung. */
-export const BRAND_TO_ADAPTER = { ISHARES: "ishares", VANGUARD: "vanguard", XTRACKERS: "xtrackers", AMUNDI: "amundi", SPDR: "spdr", VANECK: "vaneck", HANETF: "hanetf", JPMORGAN: "jpmorgan", BNP: "bnp", DEKA: "deka", FRANKLIN: "franklin", "GLOBAL X": "globalx" };
+export const BRAND_TO_ADAPTER = { ISHARES: "ishares", VANGUARD: "vanguard", XTRACKERS: "xtrackers", AMUNDI: "amundi", SPDR: "spdr", VANECK: "vaneck", HANETF: "hanetf", JPMORGAN: "jpmorgan", BNP: "bnp", DEKA: "deka", FRANKLIN: "franklin", "GLOBAL X": "globalx", INVESCO: "invesco", UBS: "ubs", FIDELITY: "fidelity", WISDOMTREE: "wisdomtree" };
 /** Zusatzregeln fuer Xetra-Kurznamen, die issuerOf nicht erkennt (z. B. neue Vanguard-Gesellschaften,
     Scalable-Fonds von Xtrackers). Reihenfolge: erste passende Regel. */
 export function adapterForName(name) {
@@ -620,6 +718,9 @@ export function adapterForName(name) {
   if (/^(ISIV|IS[23])[-. ]/.test(n)) return "ishares";
   if (/^(ST|STST)[-. ]/.test(n)) return "spdr";
   if (/^OSS/.test(n)) return "ossiam";
+  if (/^(IM2|IMII|IM3|IM)[-. ]/.test(n)) return "invesco";
+  if (/^(GS|GSAENH)[-. ]/.test(n)) return "goldman";
+  if (/^(WT|WTI|WISDOMTR)[-. ]/.test(n)) return "wisdomtree";
   if (/^(FT|FTGF)[-. ]/.test(n) && !/FIRST/.test(n)) return "franklin";
   return null;
 }

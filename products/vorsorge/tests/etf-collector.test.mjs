@@ -12,11 +12,12 @@ test("EC-1: Wertentwicklung je Zeitraum, ohne Verlaengerung vor Reihenbeginn", (
   assert.equal(p.zeitraeume["1W"].von, "2026-12-11");
   assert.equal(p.zeitraeume["1J"].prozent, 20);
   assert.equal(p.zeitraeume["3J"].prozent, 50);
-  assert.equal(p.zeitraeume["5J"].prozent, 80);
-  assert.equal(p.zeitraeume["5J"].proJahr, 12.47);
+  // 5J: naechster Punkt liegt ein Jahr vor dem Zieldatum -> zu weit weg, kein Wert (duenne Reihe)
+  assert.equal(p.zeitraeume["5J"], null);
   assert.equal(p.zeitraeume["10J"], null);
   assert.equal(p.zeitraeume["30J"], null);
   assert.equal(p.zeitraeume.seitBeginn.prozent, 80);
+  assert.equal(p.zeitraeume.seitBeginn.proJahr, 10.29);
 });
 
 test("EC-2: Monatsende und Waehrungsumrechnung", () => {
