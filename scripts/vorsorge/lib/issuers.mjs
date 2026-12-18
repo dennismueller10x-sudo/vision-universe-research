@@ -321,9 +321,17 @@ const vaneck = {
       const reihe = (etf?.data || []).map((x) => { const [y, m, d, v] = String(x).split(","); return [`${y}-${String(Number(m) + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`, num(v)]; });
       if (reihe.length) nav = { art: "gesamtrendite", reihe, waehrung: "USD" };
     } catch { /* Reihe optional */ }
-    const kidName = String(meta.name || "").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    // Dateiname des KID ist nicht ueberall der Fondsname: Varianten pruefen, sonst kein (toter) Link.
+    const dash = (x) => x.replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    const base = String(meta.name || "");
+    const kandidaten = [...new Set([dash(base), dash(base.replace(/\b(S&P|J\.P\. Morgan|Morningstar)\s+/g, "")), dash(base.replace(/\s+and\s+/gi, " & "))])];
+    let kidUrl = null;
+    for (const k of kandidaten) {
+      const u = `https://www.vaneck.com/globalassets/home/ucits/documents/kids/KID_${k}_de-DE.pdf`;
+      try { await http.req(u, { method: "HEAD", as: "text", retries: 0 }); kidUrl = u; break; } catch { /* naechste Variante */ }
+    }
     return { fakten: { name: meta.name, ter: num(meta.ter), auflage: isoDate(meta.auflage), ertragsverwendung: meta.ertrag || null, fondsvolumen: num(meta.volumen) },
-      holdings: { stand: isoDate(d.AsOfDate), positionen: pctRows(positionen) }, kidUrl: `https://www.vaneck.com/globalassets/home/ucits/documents/kids/KID_${kidName}_de-DE.pdf`, nav };
+      holdings: { stand: isoDate(d.AsOfDate), positionen: pctRows(positionen) }, kidUrl, nav };
   },
 };
 
