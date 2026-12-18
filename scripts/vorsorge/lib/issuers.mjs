@@ -275,8 +275,9 @@ const spdr = {
     return out;
   },
   async fund(http, isin, meta) {
-    const buf = await http.req(`https://www.ssga.com/library-content/products/fund-data/etfs/emea/holdings-daily-emea-en-${meta.id}.xlsx`, { as: "buffer" });
-    const rows = xlsxRows(buf);
+    // Manche Fonds (z. B. Swap-ETFs) haben keine taegliche Bestandsliste: dann nur Kennzahlen und NAV.
+    let rows = [];
+    try { rows = xlsxRows(await http.req(`https://www.ssga.com/library-content/products/fund-data/etfs/emea/holdings-daily-emea-en-${meta.id}.xlsx`, { as: "buffer" })); } catch { /* ohne Bestaende */ }
     const asOf = rows.flat().find((c) => /Holdings As Of/i.test(c)) || "";
     const hi = rows.findIndex((r) => r.includes("ISIN") && r.some((c) => /Percent of Fund/i.test(c)));
     const H = rows[hi] || [], at = (re) => H.findIndex((c) => re.test(c));
@@ -530,7 +531,7 @@ const ossiam = {
   async index(http) {
     const j = await http.req(OSS + "/front.fund/findByIDAndLanguageAndCountry/germany/Retail%20client/EN");
     const out = new Map();
-    for (const f of Array.isArray(j) ? j : []) for (const sc of f.shareClassList || []) if (sc.isin) out.set(sc.isin, { id: sc.id, name: f.legalName });
+    for (const f of Array.isArray(j) ? j : []) for (const sc of f.shareClassList || []) if (sc.isin) out.set(sc.isin, { id: sc.id, name: f.legalName, fondsWaehrung: f.currency || null });
     return out;
   },
   async fund(http, isin, meta) {
@@ -538,7 +539,7 @@ const ossiam = {
     const d = await http.req(`${OSS}/front.shareClass/${sc}/germany/EN`);
     const stat = await http.req(`${OSS}/front.shareClass/latestStatistics/${sc}`).catch(() => ({}));
     const fakten = { name: d.legalName || meta.name, ter: pct100(num(d.ter)), sri: num(d.riskLevel), auflage: d.startDate ? parisDate(d.startDate) : null, replikation: d.isPhysical === true ? "Physisch" : d.isPhysical === false ? "Synthetisch (Swap)" : null,
-      ertragsverwendung: d.isDistributing ? "ausschüttend" : "thesaurierend", fondsvolumen: num(stat?.aumComposite ?? stat?.aum), waehrung: d.currency || null };
+      ertragsverwendung: d.isDistributing ? "ausschüttend" : "thesaurierend", fondsvolumen: num(stat?.aumComposite ?? stat?.aum), waehrung: meta.fondsWaehrung || d.currency || null }; // Volumen in Fondswaehrung
     let positionen = [], stand = null;
     try {
       const dates = await http.req(`${OSS}/front.shareClass/latestCompositionDate/${sc}/${sc}/${Date.now()}`);
@@ -626,7 +627,7 @@ export function adapterForName(name) {
 /** Text eines PRIIPs-KID (pdftotext) -> SRI und Kosten in Prozent. */
 export function parseKidText(text) {
   const t = String(text || "").replace(/\s+/g, " ");
-  const sri = t.match(/Risikoklasse\s+(\d)\b/) || t.match(/wobei dies eine[mr]?\s+(\d)\s+entspricht/) || t.match(/Klasse\s+(\d)\s+(?:von|auf einer Skala von)\s+7/);
+  const sri = t.match(/Risikoklasse\s+(\d)\b/) || t.match(/wobei dies eine[mr]?\s+(\d)\s+entspricht/) || t.match(/Klasse\s+(\d)\s+(?:von|auf einer Skala von)\s+7/) || t.match(/Skala von 1 bis 7 (?:mit|als|in)\s+(?:Risikoklasse\s+)?(\d)\b/);
   const pct = (re) => { const m = t.match(re); return m ? Number(m[1].replace(",", ".")) : null; };
   const trx = /Transaktionskosten\s+Wir berechnen keine/i.test(t) ? 0 : pct(/Transaktionskosten\s+(\d+[.,]\d+)\s?%/) ?? pct(/Transaktionskosten[^%]{0,220}?(\d+[.,]\d+)\s?% des Wert/);
   return {
