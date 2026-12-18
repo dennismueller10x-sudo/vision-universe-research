@@ -56,3 +56,11 @@ nicht nur, ob ein Abruf technisch möglich ist, sondern ob **Anzeige (Redisplay)
    automatisiert – nach den geprüften Website-Bedingungen nicht vorgesehen; Folgepunkt außerhalb
    von Vorsorge.
 4. **KID-Verlinkung**: nur Verweise, keine Kopien.
+5. **Emittentendaten (Holdings, Kennzahlen, KID)**: Eigentümerentscheidung 18.12.2026 – der Abruf
+   von Holdings, Fondskennzahlen (TER, Replikation, Ertragsverwendung, Fondsvolumen) und den Werten
+   aus dem Basisinformationsblatt (SRI, laufende Kosten, Transaktionskosten) direkt bei den
+   Emittenten (iShares, Vanguard, Xtrackers, Amundi, HANetf, VanEck und weitere) ist freigegeben.
+   Damit gilt die Zeile „17 ETF-Emittenten“ oben für den Abruf als vom Eigentümer übersteuert;
+   die geprüften Website-Bedingungen (u. a. Vanguards ausdrückliches Verbot automatisierten
+   Zugriffs) bleiben als bekanntes Rechtsrisiko vermerkt. Abruf schonend (wenige Anfragen,
+   Abstand, eigener User-Agent), KID-Dokumente weiter nur verlinkt, nicht als Kopie ausgeliefert.
