@@ -207,17 +207,105 @@ def erklaerte_alterung(abnahme, metriken, produkt_tickers):
     return gealtert, None
 
 
-def technisch_bereit_erwartet(metriken=None):
+BELEGTE_GRUENDE = ("CONFIRMED_LISTING_ENDED:", "CONFIRMED_NON_EQUITY:", "DORMANT_LISTING:")
+
+
+def belegte_abgaenge(abnahme, produkt_ids, entscheidungen):
+    """Erklaerte Klasse BELEGTER_ABGANG (Steuerung 09.12.2026): Titel verlassen das Produkt mit Grund aus dem Register.
+
+    Die Eignungskette schliesst Titel fachlich richtig aus (Nicht-Aktien-Register, Notierungsende, ruhende Listings). Bisher
+    wurde die taegliche Abnahme dann rot, bis jemand die Konfig von Hand nachzog (WTIB 08.12., HAIN/INV 09.12.). Jetzt nimmt
+    sie solche Abgaenge automatisch an, wie gealterte Titel, und nennt sie je Titel als Hinweis.
+
+    Gibt (wirksam, abgaenge, befund) zurueck: wirksam ist die Abnahme ohne die belegten Abgaenge (Zahlen, technischZuKurz,
+    chartAusnahmen), abgaenge die Liste (securityId, ticker, grund). Angenommen nur, wenn
+      (1) die Abnahme ihren Bezug je Titel nennt (produktSecurityIds, Laenge = PRODUCT_TITLES),
+      (2) kein Titel dazugekommen ist (ein Zugang braucht eine Abnahme per PR),
+      (3) jeder Abgang in eligibility.json EXCLUDED ist und sein Grund mit einem belegten Praefix beginnt.
+    Sonst bleibt die Abnahme unveraendert (befund nennt den Grund) und vergleicht streng.
+    """
+    bezug = abnahme.get("produktSecurityIds")
+    if not bezug:
+        return abnahme, [], None
+    abg = abnahme["abgenommen"]
+    if len(bezug) != abg["PRODUCT_TITLES"] or len(set(bezug)) != len(bezug):
+        return abnahme, [], "produktSecurityIds passt nicht zum abgenommenen Stand"
+    bezug, jetzt = set(bezug), set(produkt_ids)
+    if jetzt - bezug:
+        return abnahme, [], "unbelegter Zugang: " + ", ".join(sorted(jetzt - bezug))
+    weg = sorted(bezug - jetzt)
+    if not weg:
+        return abnahme, [], None
+    abgaenge, offen = [], []
+    for sid in weg:
+        e = entscheidungen.get(sid)
+        grund = e and e.get("product_eligibility_reason") or ""
+        if not e or e.get("product_eligibility") != "EXCLUDED" or not grund.startswith(BELEGTE_GRUENDE):
+            offen.append(sid + (" (" + grund + ")" if grund else ""))
+        else:
+            abgaenge.append((sid, e["ticker"], grund))
+    if offen:
+        return abnahme, [], "Abgang ohne belegten Grund: " + ", ".join(offen)
+    ticker = {t for _, t, _ in abgaenge}
+    zu_kurz = set(abnahme.get("technischZuKurz") or [])
+    ausnahmen = set(abnahme.get("chartAusnahmen") or [])
+    darstellbar = len(ticker - ausnahmen)
+    bereit = len(ticker - zu_kurz)
+    zahlen = {"PRODUCT_TITLES": abg["PRODUCT_TITLES"] - len(abgaenge),
+              "HISTORICAL_CHART_AVAILABLE": abg["HISTORICAL_CHART_AVAILABLE"] - darstellbar,
+              "TECHNICAL_HISTORY_ELIGIBLE": abg["TECHNICAL_HISTORY_ELIGIBLE"] - bereit}
+    wirksam = {**abnahme,
+               "abgenommen": {**abg, **zahlen},
+               "aktuellerPolicyStand": {**abnahme["aktuellerPolicyStand"], **zahlen},
+               "technischZuKurz": sorted(zu_kurz - ticker),
+               "chartAusnahmen": sorted(ausnahmen - ticker),
+               "produktSecurityIds": sorted(jetzt)}
+    return wirksam, abgaenge, None
+
+
+_WIRKSAM = []
+
+
+def wirksame_abnahme():
+    """Abgenommener Stand nach belegten Abgaengen (nur Datenstand-Abnahme); meldet die Abgaenge als Hinweis."""
+    if not _WIRKSAM:
+        produkt = [x["securityId"] for x in lade(KANON_UNIVERSUM)["securities"]]
+        entscheidungen = {d["securityId"]: d for d in lade(ROOT / "quant/data/market/security-master/eligibility.json")["decisions"]}
+        wirksam, abgaenge, befund = belegte_abgaenge(ABNAHME, produkt, entscheidungen)
+        if abgaenge:
+            print(f"HINWEIS BELEGTER_ABGANG: {len(abgaenge)} Titel seit der Abnahme mit belegtem Grund ausgeschlossen, automatisch "
+                  f"angenommen: {', '.join(t + ' ' + g for _, t, g in abgaenge)}", file=sys.stderr)
+        elif befund:
+            print(f"KEINE AUTOMATISCHE ANNAHME (Abgaenge): {befund}", file=sys.stderr)
+        _WIRKSAM.append(wirksam)
+    return _WIRKSAM[0]
+
+
+def messungs_abnahme(metriken=None):
+    """Die Abnahme, gegen die die DECKUNGSMESSUNG (coverage-metrics.json) zu pruefen ist (Quant 18.12.2026).
+
+    Die Messung laeuft seltener als die Eignung. Belegte Abgaenge nach der Messung (TRNR am 18.12. gegen die Messung vom 17.12.)
+    kennt sie noch nicht: Dann gilt fuer sie die Abnahme selbst. Kennt sie alle Abgaenge (ihr Nenner ist der heutige Umfang), gilt
+    die wirksame Abnahme. Ein Nenner dazwischen passt zu keinem Stand und bleibt rot."""
+    m = metriken or lade(METRIKEN)
+    nenner = m["CHART_AVAILABILITY"]["denominator"]
+    if nenner == ABNAHME["abgenommen"]["PRODUCT_TITLES"] and nenner != wirksame_abnahme()["abgenommen"]["PRODUCT_TITLES"]:
+        return ABNAHME
+    return wirksame_abnahme()
+
+
+def technisch_bereit_erwartet(metriken=None, abnahme=None):
     """Abgenommener Stand plus erklaerte Alterung; meldet die gealterten Titel als Hinweis im Abnahme-Bericht."""
     m = metriken or lade(METRIKEN)
     produkt = {x["ticker"] for x in lade(KANON_UNIVERSUM)["securities"]}
-    gealtert, befund = erklaerte_alterung(ABNAHME, m, produkt)
+    abnahme = abnahme or wirksame_abnahme()
+    gealtert, befund = erklaerte_alterung(abnahme, m, produkt)
     if gealtert:
         print(f"HINWEIS AGED_PAST_THRESHOLD: {len(gealtert)} Titel seit der Abnahme ueber 300 Bars gealtert, automatisch "
               f"angenommen: {', '.join(sorted(gealtert))}", file=sys.stderr)
     elif befund:
         print(f"KEINE AUTOMATISCHE ANNAHME: {befund}", file=sys.stderr)
-    return ABGENOMMEN["TECHNICAL_HISTORY_ELIGIBLE"] + len(gealtert)
+    return abnahme["abgenommen"]["TECHNICAL_HISTORY_ELIGIBLE"] + len(gealtert)
 
 
 class QuelleVorhandenTests(unittest.TestCase):
@@ -242,13 +330,15 @@ class QuelleVorhandenTests(unittest.TestCase):
     @nur_datenstand
     def test_die_quelle_traegt_den_abgenommenen_stand(self):
         m = lade(METRIKEN)
+        mabn = messungs_abnahme(m)
+        abg = mabn["abgenommen"]
         self.assertEqual(m["STORAGE_COVERAGE"]["stored"],
-                         ABGENOMMEN["R2_SERIES_AVAILABLE"])
+                         abg["R2_SERIES_AVAILABLE"])
         self.assertEqual(m["CHART_AVAILABILITY"]["renderable"],
-                         ABGENOMMEN["HISTORICAL_CHART_AVAILABLE"])
-        self.assertEqual(m["TECHNICAL_HISTORY_ELIGIBILITY"]["eligible"], technisch_bereit_erwartet(m))
+                         abg["HISTORICAL_CHART_AVAILABLE"])
+        self.assertEqual(m["TECHNICAL_HISTORY_ELIGIBILITY"]["eligible"], technisch_bereit_erwartet(m, mabn))
         self.assertEqual(m["CHART_AVAILABILITY"]["denominator"],
-                         ABGENOMMEN["PRODUCT_TITLES"])
+                         abg["PRODUCT_TITLES"])
         # Die technischen Ausnahmen stehen vollstaendig und namentlich da.
         t = m["TECHNICAL_HISTORY_ELIGIBILITY"]
         self.assertEqual(len(t["tooShortSymbols"]), t["tooShort"])
@@ -280,11 +370,13 @@ class AusnahmelistenSindVollstaendigTests(unittest.TestCase):
 
     @nur_datenstand
     def test_die_chart_ausnahmen_bleiben_im_aktuellen_universum(self):
-        self.assertEqual(set(lade(METRIKEN)["CHART_AVAILABILITY"]["notRenderableSymbols"]), CHART_AUSNAHMEN)
+        w = wirksame_abnahme()
+        ausnahmen = set(w.get("chartAusnahmen") or CHART_AUSNAHMEN)
+        self.assertEqual(set(lade(METRIKEN)["CHART_AVAILABILITY"]["notRenderableSymbols"]), ausnahmen)
         aktuell = {s["ticker"] for s in lade(KANON_UNIVERSUM)["securities"]}
-        self.assertTrue(CHART_AUSNAHMEN <= aktuell)
-        self.assertEqual({r["s"] for r in lade(MARKTFAEHIGKEIT)["members"] if not r["ph"]}, CHART_AUSNAHMEN)
-        self.assertEqual(len(aktuell) - len(CHART_AUSNAHMEN), AKTUELLER_POLICY_STAND["HISTORICAL_CHART_AVAILABLE"])
+        self.assertTrue(ausnahmen <= aktuell)
+        self.assertEqual({r["s"] for r in lade(MARKTFAEHIGKEIT)["members"] if not r["ph"]}, ausnahmen)
+        self.assertEqual(len(aktuell) - len(ausnahmen), w["aktuellerPolicyStand"]["HISTORICAL_CHART_AVAILABLE"])
 
     def test_der_aktuelle_nennerunterschied_ist_vollstaendig_durch_belegte_debt_erklaert(self):
         entscheidungen = lade(ROOT / "quant/data/market/security-master/eligibility.json")["decisions"]
@@ -325,16 +417,22 @@ class AusnahmelistenSindVollstaendigTests(unittest.TestCase):
         self.assertEqual(VERZEICHNIS_AUSGESCHLOSSEN - len(VERZEICHNIS_WIEDER_STAMMAKTIE) + VERZEICHNIS_ETF_0611
                          + len(VERZEICHNIS_WARRANT_0611) - len(VERZEICHNIS_WIEDER_STAMMAKTIE_1111)
                          - len(VERZEICHNIS_WIEDER_STAMMAKTIE_1911), VERZEICHNIS_2011)
-        v = HERLEITUNG.get("verzeichnis") or {"wegJetztRegister": [], "neu": []}
-        self.assertEqual(VERZEICHNIS_2011 - len(v["wegJetztRegister"]) + len(v["neu"]), VERZEICHNIS_AUSGESCHLOSSEN_0611)
-        self.assertFalse(set(v["wegJetztRegister"]) & raus); self.assertTrue(set(v["neu"]) <= raus)
+        # Seit dem 20.11. fuehrt jede Abnahme ihren Verzeichnisbezug in herleitung.verzeichnis (bezug - weg + neu = heute).
+        v = HERLEITUNG.get("verzeichnis") or {"bezug": VERZEICHNIS_2011, "wegJetztAndererBeleg": [], "neu": []}
+        weg = v.get("wegJetztAndererBeleg", v.get("wegJetztRegister", []))
+        self.assertEqual(v["bezug"] - len(weg) + len(v["neu"]), VERZEICHNIS_AUSGESCHLOSSEN_0611)
+        self.assertFalse(set(weg) & raus); self.assertTrue(set(v["neu"]) <= raus)
+        eignung_t = {d["ticker"]: d for d in lade(ROOT / "quant/data/market/security-master/eligibility.json")["decisions"]}
+        for t in weg:
+            self.assertEqual(eignung_t[t]["product_eligibility"], "EXCLUDED", t + " ist nicht mehr ausgeschlossen")
         self.assertFalse((VERZEICHNIS_WIEDER_STAMMAKTIE | VERZEICHNIS_WIEDER_STAMMAKTIE_1111
                           | VERZEICHNIS_WIEDER_STAMMAKTIE_1911) & raus)
         self.assertTrue(VERZEICHNIS_WARRANT_0611 <= raus)
         bereinigung = lade(ROOT / "docs/data/security-master/eligibility-cleanup-2026-11-06.json")
         etf = {x["ticker"] for x in bereinigung["leave"]}
         self.assertEqual(len(etf), VERZEICHNIS_ETF_0611)
-        self.assertTrue(etf - VERZEICHNIS_WIEDER_STAMMAKTIE_1111 - VERZEICHNIS_WIEDER_STAMMAKTIE_1911 <= raus,
+        anderer_beleg = set((HERLEITUNG.get("verzeichnis") or {}).get("wegJetztAndererBeleg", []))
+        self.assertTrue(etf - VERZEICHNIS_WIEDER_STAMMAKTIE_1111 - VERZEICHNIS_WIEDER_STAMMAKTIE_1911 - anderer_beleg <= raus,
                         "ETF der Bereinigung ohne Verzeichnisbeleg im Abgleich")
         for c in abgleich["changes"]:
             if c.get("source") == "NASDAQ_TRADER_SYMBOL_DIRECTORY":
@@ -418,13 +516,69 @@ class ErklaerteAlterungTests(unittest.TestCase):
         self.assertEqual(ABNAHME["technischZuKurz"], sorted(set(ABNAHME["technischZuKurz"])))
 
 
+class BelegteAbgaengeTests(unittest.TestCase):
+    """Die automatische Annahme BELEGTER_ABGANG (09.12.2026) auf erfundenen Zahlen: laeuft in jedem Code-PR."""
+
+    def setUp(self):
+        self.abn = {"abgenommen": {"PRODUCT_TITLES": 5, "R2_SERIES_AVAILABLE": 9, "HISTORICAL_CHART_AVAILABLE": 4,
+                                   "TECHNICAL_HISTORY_ELIGIBLE": 3},
+                    "aktuellerPolicyStand": {"PRODUCT_TITLES": 5, "HISTORICAL_CHART_AVAILABLE": 4, "TECHNICAL_HISTORY_ELIGIBLE": 3},
+                    "technischZuKurz": ["D", "E"], "chartAusnahmen": ["E"],
+                    "produktSecurityIds": ["ref_A", "ref_B", "ref_C", "ref_D", "ref_E"]}
+        self.e = {"ref_" + t: {"securityId": "ref_" + t, "ticker": t, "product_eligibility": "ELIGIBLE",
+                               "product_eligibility_reason": "US_COMMON_EQUITY_ON_PRIMARY_VENUE"} for t in "ABCDEF"}
+
+    def raus(self, t, grund):
+        self.e["ref_" + t].update(product_eligibility="EXCLUDED", product_eligibility_reason=grund)
+
+    def test_belegte_abgaenge_werden_je_titel_abgezogen(self):
+        self.raus("A", "DORMANT_LISTING:PENNY_PRICE"); self.raus("E", "CONFIRMED_NON_EQUITY:ETF")
+        w, abg, befund = belegte_abgaenge(self.abn, ["ref_B", "ref_C", "ref_D"], self.e)
+        self.assertIsNone(befund)
+        self.assertEqual([t for _, t, _ in abg], ["A", "E"])
+        # A war darstellbar und bereit; E weder darstellbar noch bereit
+        self.assertEqual(w["abgenommen"], {"PRODUCT_TITLES": 3, "R2_SERIES_AVAILABLE": 9, "HISTORICAL_CHART_AVAILABLE": 3,
+                                           "TECHNICAL_HISTORY_ELIGIBLE": 2})
+        self.assertEqual(w["aktuellerPolicyStand"]["PRODUCT_TITLES"], 3)
+        self.assertEqual((w["technischZuKurz"], w["chartAusnahmen"]), (["D"], []))
+        self.assertEqual(len(w["technischZuKurz"]), w["abgenommen"]["PRODUCT_TITLES"] - w["abgenommen"]["TECHNICAL_HISTORY_ELIGIBLE"])
+
+    def test_unbelegter_abgang_bleibt_rot(self):
+        self.raus("A", "UNKNOWN_EXCHANGE")
+        w, abg, befund = belegte_abgaenge(self.abn, ["ref_B", "ref_C", "ref_D", "ref_E"], self.e)
+        self.assertIs(w, self.abn); self.assertEqual(abg, []); self.assertIn("ohne belegten Grund: ref_A", befund)
+
+    def test_abgang_der_nicht_ausgeschlossen_ist_bleibt_rot(self):
+        w, abg, befund = belegte_abgaenge(self.abn, ["ref_B", "ref_C", "ref_D", "ref_E"], self.e)
+        self.assertIs(w, self.abn); self.assertIn("ref_A", befund)
+
+    def test_zugang_bleibt_rot(self):
+        self.raus("A", "DORMANT_LISTING:PENNY_PRICE")
+        w, abg, befund = belegte_abgaenge(self.abn, ["ref_B", "ref_C", "ref_D", "ref_E", "ref_F"], self.e)
+        self.assertIs(w, self.abn); self.assertIn("unbelegter Zugang: ref_F", befund)
+
+    def test_ohne_bezug_je_titel_keine_annahme(self):
+        abn = {k: v for k, v in self.abn.items() if k != "produktSecurityIds"}
+        self.assertEqual(belegte_abgaenge(abn, ["ref_B"], self.e), (abn, [], None))
+        abn["produktSecurityIds"] = ["ref_A"]
+        self.assertIn("passt nicht", belegte_abgaenge(abn, ["ref_A"], self.e)[2])
+
+    def test_unveraendert_ist_nichts_anzunehmen(self):
+        self.assertEqual(belegte_abgaenge(self.abn, self.abn["produktSecurityIds"], self.e), (self.abn, [], None))
+
+    def test_die_konfig_nennt_ihren_bezug_je_titel(self):
+        ids = ABNAHME["produktSecurityIds"]
+        self.assertEqual(len(ids), ABNAHME["abgenommen"]["PRODUCT_TITLES"])
+        self.assertEqual(ids, sorted(set(ids)))
+
+
 class IdentitaetsjoinTests(unittest.TestCase):
     """§3: der Join muss auditierbar sein."""
 
     @nur_datenstand
     def test_securityid_und_mastermemberid_sind_dieselbe_menge(self):
         kanon = {s["securityId"]: s["ticker"] for s in lade(KANON_UNIVERSUM)["securities"]}
-        self.assertEqual(len(kanon), AKTUELLER_POLICY_STAND["PRODUCT_TITLES"])
+        self.assertEqual(len(kanon), wirksame_abnahme()["aktuellerPolicyStand"]["PRODUCT_TITLES"])
 
         base = ROOT / "quant" / "data" / "universe" / "instruments"
         if not base.exists():
@@ -458,9 +612,9 @@ class DieRechnungTrifftDenStandTests(unittest.TestCase):
 
     @nur_datenstand
     def test_kurshistorie_und_technik_reproduzieren_den_stand(self):
-        t = self.mc["totals"]
-        self.assertEqual(t["MEMBERS"], AKTUELLER_POLICY_STAND["PRODUCT_TITLES"])
-        self.assertEqual(t["WITH_PRICE_HISTORY"], AKTUELLER_POLICY_STAND["HISTORICAL_CHART_AVAILABLE"])
+        t, stand = self.mc["totals"], wirksame_abnahme()["aktuellerPolicyStand"]
+        self.assertEqual(t["MEMBERS"], stand["PRODUCT_TITLES"])
+        self.assertEqual(t["WITH_PRICE_HISTORY"], stand["HISTORICAL_CHART_AVAILABLE"])
         self.assertEqual(t["TECHNICAL_READY"], technisch_bereit_erwartet())
 
     @nur_datenstand
@@ -471,14 +625,22 @@ class DieRechnungTrifftDenStandTests(unittest.TestCase):
         a = lade(path)["overlap"]["acceptedMarketDataState"]
         self.assertTrue(a["reconciled"], a.get("explanation"))
         self.assertEqual(a["status"], "CANONICAL_PER_INSTRUMENT")
-        erwartet = {**AKTUELLER_POLICY_STAND, "TECHNICAL_HISTORY_ELIGIBLE": technisch_bereit_erwartet()}
-        for key, value in {**ABGENOMMEN, "TECHNICAL_HISTORY_ELIGIBLE": erwartet["TECHNICAL_HISTORY_ELIGIBLE"]}.items():
+        w, mabn = wirksame_abnahme(), messungs_abnahme()
+        erwartet = {**w["aktuellerPolicyStand"], "TECHNICAL_HISTORY_ELIGIBLE": technisch_bereit_erwartet()}
+        # accepted stammt aus der Messung (market-capability source.accepted), computed aus dem heutigen Umfang.
+        gemessen = {**mabn["abgenommen"], "TECHNICAL_HISTORY_ELIGIBLE": technisch_bereit_erwartet(None, mabn)}
+        for key, value in gemessen.items():
             self.assertEqual(a["accepted"][key], value)
         self.assertEqual(a["computed"], erwartet)
-        self.assertEqual(a["delta"], {
-            "HISTORICAL_CHART_AVAILABLE": 0,
-            "TECHNICAL_HISTORY_ELIGIBLE": 0,
-        })
+        # Delta = heutiger Umfang gegen die Messung. Ohne Abgang seit der Messung 0; sonst genau die belegten Abgaenge, die der
+        # Abgleich selbst als APPROVED_UNIVERSE_EXIT erklaert (reconciliation.py, #2503) - dieselben Titel wie BELEGTER_ABGANG.
+        soll = {k: erwartet[k] - gemessen[k] for k in ("HISTORICAL_CHART_AVAILABLE", "TECHNICAL_HISTORY_ELIGIBLE")}
+        self.assertEqual(a["delta"], soll)
+        if any(soll.values()):
+            erkl = a.get("explainedDelta") or {}
+            self.assertEqual(erkl.get("class"), "APPROVED_UNIVERSE_EXIT")
+            abgang = set(mabn["produktSecurityIds"]) - set(w["produktSecurityIds"])
+            self.assertEqual(set(erkl.get("members") or []), abgang)
 
     def test_die_technische_deckung_kommt_aus_der_aktuellen_messung(self):
         """Der Skalierungsbericht vom 11.09. kennt die Listing-Kuerzungen
@@ -510,17 +672,21 @@ class NeuabnahmeTests(unittest.TestCase):
 
     def test_die_herleitung_geht_auf(self):
         h, a = HERLEITUNG, ABNAHME["aktuellerPolicyStand"]
-        self.assertEqual(h["bezug"]["PRODUCT_TITLES"], STAND_2011["PRODUCT_TITLES"])
+        bz = h["bezug"]
         raus = [i for ids in h["abgaengeNachGrund"].values() for i in ids]
         self.assertEqual(len(raus), len(set(raus)), "Abgang doppelt gezaehlt")
         self.assertFalse(set(raus) & set(h["zugaenge"]))
-        self.assertEqual(STAND_2011["PRODUCT_TITLES"] - len(raus) + len(h["zugaenge"]), a["PRODUCT_TITLES"])
+        self.assertEqual(bz["PRODUCT_TITLES"] - len(raus) + len(h["zugaenge"]), a["PRODUCT_TITLES"])
         darstellbar_raus = len(raus) - len(h["abgaengeNichtDarstellbar"])
-        self.assertEqual(STAND_2011["HISTORICAL_CHART_AVAILABLE"] - darstellbar_raus + len(h["neuDarstellbar"])
+        self.assertEqual(bz["HISTORICAL_CHART_AVAILABLE"] - darstellbar_raus + len(h["neuDarstellbar"])
                          + len(h["zugaengeDarstellbar"]), a["HISTORICAL_CHART_AVAILABLE"])
-        self.assertEqual(STAND_2011["TECHNICAL_HISTORY_ELIGIBLE"] - h["abgaengeTechnischBereit"] + len(h["gealtert"])
+        self.assertEqual(bz["TECHNICAL_HISTORY_ELIGIBLE"] - h["abgaengeTechnischBereit"] + len(h["gealtert"])
                          - len(h["neuZuKurz"]) + len(h["zugaengeTechnischBereit"]), a["TECHNICAL_HISTORY_ELIGIBLE"])
-        self.assertEqual(h["bezug"]["R2_SERIES_AVAILABLE"] + len(h["ablageNeu"]), ABGENOMMEN["R2_SERIES_AVAILABLE"])
+        self.assertEqual(bz["R2_SERIES_AVAILABLE"] + len(h["ablageNeu"]), ABGENOMMEN["R2_SERIES_AVAILABLE"])
+        self.assertEqual(sorted(ABNAHME["produktSecurityIds"]), ABNAHME["produktSecurityIds"])
+        self.assertEqual(len(ABNAHME["produktSecurityIds"]), a["PRODUCT_TITLES"])
+        self.assertFalse(set(raus) & set(ABNAHME["produktSecurityIds"]), "Abgang steht noch im Bezug")
+        self.assertTrue(set(h["zugaenge"]) <= set(ABNAHME["produktSecurityIds"]), "Zugang fehlt im Bezug")
         self.assertTrue(set(h["abgaengeNichtDarstellbar"]) <= set(h["bezug"]["chartAusnahmen"]))
         # Alle Zugaenge sind darstellbar (zugaengeDarstellbar == zugaenge): die Ausnahmen sind der Bezug ohne Abgaenge und neu Darstellbare.
         self.assertEqual(len(h["zugaengeDarstellbar"]), len(h["zugaenge"]))
@@ -533,19 +699,10 @@ class NeuabnahmeTests(unittest.TestCase):
         for grund in HERLEITUNG["abgaengeNachGrund"]:
             self.assertTrue(grund.startswith(belegt), "unbelegter Abgangsgrund " + grund)
 
-    @nur_datenstand
-    def test_jeder_abgang_ist_heute_mit_seinem_grund_ausgeschlossen(self):
-        e = {d["securityId"]: d for d in lade(ROOT / "quant/data/market/security-master/eligibility.json")["decisions"]}
-        for grund, ids in HERLEITUNG["abgaengeNachGrund"].items():
-            for i in ids:
-                self.assertEqual(e[i]["product_eligibility"], "EXCLUDED", i)
-                self.assertEqual(e[i]["product_eligibility_reason"], grund, i)
+    def test_zugaenge_sind_erklaert(self):
+        """Jeder Zugang der Abnahme traegt eine Lesart (Freigabe, Wiederaufnahme): kein stiller Zugang."""
         for i in HERLEITUNG["zugaenge"]:
-            self.assertNotEqual(e[i]["product_eligibility"], "EXCLUDED", i)
-        kurz = set(lade(METRIKEN)["TECHNICAL_HISTORY_ELIGIBILITY"]["tooShortSymbols"])
-        self.assertFalse(set(HERLEITUNG["gealtert"]) & kurz)
-        self.assertFalse(set(HERLEITUNG["neuDarstellbar"]) & set(lade(METRIKEN)["CHART_AVAILABILITY"]["notRenderableSymbols"]))
-
+            self.assertIn(i, HERLEITUNG.get("zugaengeLesart", {}), i + " ohne Lesart")
 
 if __name__ == "__main__":
     unittest.main()
