@@ -7,6 +7,9 @@
 # Stufe 2 (Feld "stufe": 2 in probe-request.json): Twelve Data und FMP fuer die bei
 # Marketstack fehlenden ETFs, Marketstack-Nachpruefung (scripts/vorsorge/etf-provider-probe.mjs),
 # Bericht docs/reports/vorsorge-etf-probe/provider-probe.json, ebenfalls ohne Kurse.
+# Stufe 3 (Feld "stufe": 3, optional "umfang": "avd" oder "all"): ETF-Sammler bei den Emittenten
+# (scripts/vorsorge/etf-collector.mjs): Kennzahlen, Basisinformationsblatt, Bestaende, NAV.
+# Daten privat (Runner-Temp und VU_HISTORY_S3_*), committet nur docs/reports/vorsorge-etf-probe/collector.json (Anzahlen).
 # Ausloeser: manuell oder eine Aenderung an products/vorsorge/avd/probe-request.json
 # (jede Anfrage = ein Lauf). Kein Zeitplan.
 name: Vorsorge ETF-Probe (Marketstack)
@@ -18,7 +21,7 @@ on:
         type: string
         default: '1500'
       stufe:
-        description: 'Stufe (1 = Marketstack-Probe, 2 = Anbieter-Probe); leer = aus probe-request.json'
+        description: 'Stufe (1 = Marketstack-Probe, 2 = Anbieter-Probe, 3 = ETF-Sammler); leer = aus probe-request.json'
         type: string
         default: ''
   push:
@@ -33,7 +36,7 @@ jobs:
   probe:
     if: github.repository == 'dennismueller10x-sudo/vision-universe-research' && github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 150
     env:
       MAX_CREDITS: ${{ inputs.max_credits || '1500' }}
       STUFE_INPUT: ${{ inputs.stufe || '' }}
@@ -50,8 +53,11 @@ jobs:
           set -euo pipefail
           s="${STUFE_INPUT:-}"
           if [ -z "$s" ]; then s=$(node -e 'process.stdout.write(String(JSON.parse(require("fs").readFileSync("products/vorsorge/avd/probe-request.json","utf8")).stufe||1))'); fi
-          case "$s" in 1|2) ;; *) echo "::error::Unbekannte Stufe $s"; exit 1;; esac
+          case "$s" in 1|2|3) ;; *) echo "::error::Unbekannte Stufe $s"; exit 1;; esac
           echo "stufe=$s" >> "$GITHUB_OUTPUT"
+          u=$(node -e 'process.stdout.write(String(JSON.parse(require("fs").readFileSync("products/vorsorge/avd/probe-request.json","utf8")).umfang||"avd"))')
+          case "$u" in avd|all) ;; *) echo "::error::Unbekannter Umfang $u"; exit 1;; esac
+          echo "umfang=$u" >> "$GITHUB_OUTPUT"
       - name: Probe (Marketstack, privat)
         if: steps.stufe.outputs.stufe == '1'
         env:
@@ -76,6 +82,21 @@ jobs:
         run: |
           set -euo pipefail
           node scripts/vorsorge/etf-provider-probe.mjs --report docs/reports/vorsorge-etf-probe/provider-probe.json
+      - name: ETF-Sammler (Emittenten, privat)
+        if: steps.stufe.outputs.stufe == '3'
+        env:
+          UMFANG: ${{ steps.stufe.outputs.umfang }}
+          VU_HISTORY_S3_ENDPOINT: ${{ secrets.VU_HISTORY_S3_ENDPOINT }}
+          VU_HISTORY_S3_BUCKET: ${{ secrets.VU_HISTORY_S3_BUCKET }}
+          VU_HISTORY_S3_REGION: ${{ secrets.VU_HISTORY_S3_REGION }}
+          VU_HISTORY_S3_ACCESS_KEY_ID: ${{ secrets.VU_HISTORY_S3_ACCESS_KEY_ID }}
+          VU_HISTORY_S3_SECRET_ACCESS_KEY: ${{ secrets.VU_HISTORY_S3_SECRET_ACCESS_KEY }}
+        run: |
+          set -euo pipefail
+          umask 077
+          command -v pdftotext >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils; }
+          node scripts/vorsorge/etf-collector.mjs --scope "$UMFANG" --private "$RUNNER_TEMP/vorsorge-etf-collector" --report docs/reports/vorsorge-etf-probe/collector.json
+          rm -rf "$RUNNER_TEMP/vorsorge-etf-collector"
       - name: Bericht committen (ohne Kurse)
         env:
           STUFE: ${{ steps.stufe.outputs.stufe }}
