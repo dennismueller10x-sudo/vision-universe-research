@@ -100,6 +100,8 @@ async function main() {
 
   const xetra = await loadXetra();
   const byIsin = new Map(xetra.rows.map((r) => [r.isin, r]));
+  // ETFs ausserhalb von Xetra (z. B. nur LS Exchange/Trade Republic): Namen aus dem ESMA-Universum.
+  if (a.universe) for (const r of JSON.parse(readFileSync(a.universe, "utf8")).rows) if (!byIsin.has(r.isin)) byIsin.set(r.isin, { isin: r.isin, name: r.name, waehrung: r.waehrung, nurAusserhalbXetra: true });
   const lists = JSON.parse(readFileSync(join(ROOT, "products/vorsorge/avd/erstattungslisten.json"), "utf8"));
   const focus = focusSet(lists, xetra.rows);
   let targets = scope === "all" ? xetra.rows.map((r) => r.isin) : [...focus.keys()];
