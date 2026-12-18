@@ -21,7 +21,9 @@ import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { gzipSync } from "node:zlib";
 import { loadXetra, focusSet, issuerOf } from "./marketstack-etf-probe.mjs";
-import { ADAPTERS, BRAND_TO_ADAPTER, adapterForName, makeHttp, kidFacts } from "./lib/issuers.mjs";
+import { ADAPTERS as BASE_ADAPTERS, BRAND_TO_ADAPTER, adapterForName, makeHttp, kidFacts } from "./lib/issuers.mjs";
+import { EXTRA_ADAPTERS } from "./lib/issuers-extra.mjs";
+const ADAPTERS = { ...BASE_ADAPTERS, ...EXTRA_ADAPTERS };
 import { performance, toEur, parseEcbHist, splitAdjust, cleanSeries } from "./lib/performance.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");

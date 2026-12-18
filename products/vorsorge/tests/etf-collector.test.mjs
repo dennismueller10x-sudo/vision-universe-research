@@ -37,6 +37,7 @@ test("EC-3: Basisinformationsblatt-Text -> Risikoklasse und Kosten", () => {
   assert.equal(b.sri, 4); assert.equal(b.laufendeKosten, 0.14);
   const c = parseKidText("Wir haben dieses Produkt auf einer Skala von 1 bis 7 mit 2 eingestuft. Verwaltungsgebühren und sonstige Verwaltungs- oder Betriebskosten 0.15% des Werts Ihrer Anlage pro Jahr. Transaktionskosten 0.13% des Werts");
   assert.equal(c.sri, 2); assert.equal(c.transaktionskosten, 0.13);
+  assert.equal(parseKidText("aufgrund der Art seiner Anlagen ... mit einer 4 bewertet. Damit").sri, 4);
 });
 
 test("EC-4: Zahlen und Daten der Emittenten", () => {

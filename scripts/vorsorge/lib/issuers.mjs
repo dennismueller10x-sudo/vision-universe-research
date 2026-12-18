@@ -707,7 +707,7 @@ const wisdomtree = kidOnly("wisdomtree", (i) => `https://dataspanapi.wisdomtree.
 
 export const ADAPTERS = { ishares, vanguard, xtrackers, amundi, spdr, vaneck, hanetf, jpmorgan, bnp, deka, franklin, ossiam, globalx, invesco, goldman, ubs, fidelity, wisdomtree };
 /** Xetra-Namensregel (issuerOf) -> Adapter-Kennung. */
-export const BRAND_TO_ADAPTER = { ISHARES: "ishares", VANGUARD: "vanguard", XTRACKERS: "xtrackers", AMUNDI: "amundi", SPDR: "spdr", VANECK: "vaneck", HANETF: "hanetf", JPMORGAN: "jpmorgan", BNP: "bnp", DEKA: "deka", FRANKLIN: "franklin", "GLOBAL X": "globalx", INVESCO: "invesco", UBS: "ubs", FIDELITY: "fidelity", WISDOMTREE: "wisdomtree" };
+export const BRAND_TO_ADAPTER = { ISHARES: "ishares", VANGUARD: "vanguard", XTRACKERS: "xtrackers", AMUNDI: "amundi", SPDR: "spdr", VANECK: "vaneck", HANETF: "hanetf", JPMORGAN: "jpmorgan", BNP: "bnp", DEKA: "deka", FRANKLIN: "franklin", "GLOBAL X": "globalx", INVESCO: "invesco", UBS: "ubs", FIDELITY: "fidelity", WISDOMTREE: "wisdomtree", HSBC: "hsbc" };
 /** Zusatzregeln fuer Xetra-Kurznamen, die issuerOf nicht erkennt (z. B. neue Vanguard-Gesellschaften,
     Scalable-Fonds von Xtrackers). Reihenfolge: erste passende Regel. */
 export function adapterForName(name) {
@@ -718,6 +718,8 @@ export function adapterForName(name) {
   if (/^(ISIV|IS[23])[-. ]/.test(n)) return "ishares";
   if (/^(ST|STST)[-. ]/.test(n)) return "spdr";
   if (/^OSS/.test(n)) return "ossiam";
+  if (/^(HSBC|HSBCE)/.test(n)) return "hsbc";
+  if (/^JH[-. ]/.test(n)) return "janus";
   if (/^(IM2|IMII|IM3|IM)[-. ]/.test(n)) return "invesco";
   if (/^(GS|GSAENH)[-. ]/.test(n)) return "goldman";
   if (/^(WT|WTI|WISDOMTR)[-. ]/.test(n)) return "wisdomtree";
@@ -728,7 +730,7 @@ export function adapterForName(name) {
 /** Text eines PRIIPs-KID (pdftotext) -> SRI und Kosten in Prozent. */
 export function parseKidText(text) {
   const t = String(text || "").replace(/\s+/g, " ");
-  const sri = t.match(/Risikoklasse\s+(\d)\b/) || t.match(/wobei dies eine[mr]?\s+(\d)\s+entspricht/) || t.match(/Klasse\s+(\d)\s+(?:von|auf einer Skala von)\s+7/) || t.match(/Skala von 1 bis 7 (?:mit|als|in)\s+(?:Risikoklasse\s+)?(\d)\b/);
+  const sri = t.match(/Risikoklasse\s+(\d)\b/) || t.match(/wobei dies eine[mr]?\s+(\d)\s+entspricht/) || t.match(/Klasse\s+(\d)\s+(?:von|auf einer Skala von)\s+7/) || t.match(/Skala von 1 bis 7 (?:mit|als|in)\s+(?:Risikoklasse\s+)?(\d)\b/) || t.match(/mit einer\s+(\d)\s+bewertet/);
   const pct = (re) => { const m = t.match(re); return m ? Number(m[1].replace(",", ".")) : null; };
   const trx = /Transaktionskosten\s+Wir berechnen keine/i.test(t) ? 0 : pct(/Transaktionskosten\s+(\d+[.,]\d+)\s?%/) ?? pct(/Transaktionskosten[^%]{0,220}?(\d+[.,]\d+)\s?% des Wert/);
   return {
