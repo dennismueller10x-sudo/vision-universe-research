@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "generated": true,
-  "generated_at_utc": "2026-12-17T06:27:49.350Z",
+  "generated_at_utc": "2026-12-18T06:27:28.623Z",
   "generator": "scripts/universe/build-sec-universe.mjs",
   "description": "SEC-Universum aus dem kanonischen Company Master. NICHT von Hand pflegen - Aenderungen gehoeren in den Master oder in die CIK-Zuordnung. quant/config/sec-universe.json bleibt der handgepflegte Validierungssatz und steht hier an erster Stelle; eine Regression an diesen fuenf Titeln faellt damit weiterhin zuerst auf. Das Feld `cik` ist wie dort ein Hinweis: die Pipeline loest den Ticker gegen die SEC-Ticker-Map auf. Fuer ein generiertes Universum gehoert `--skip-unresolved` dazu - ein Kuerzel, das die SEC nicht kennt, ist hier der Normalfall und kein Konfigurationsfehler.",
   "sources": {
@@ -27,7 +27,7 @@
     "candidates": 5477,
     "companies": 5478,
     "validationSet": 5,
-    "withDeliveredStockPage": 5188,
+    "withDeliveredStockPage": 5186,
     "excluded": {
       "noCik": 1200,
       "notUs": 0,
@@ -5855,17 +5855,6 @@
       "name": "A2z Cust2mate Solutions Corp.",
       "cik": "0001866030",
       "instrumentId": "vu_6f12c878bc6f65",
-      "exchange": "NASDAQ",
-      "active": true,
-      "cikSource": "sec:company_tickers_exchange",
-      "why": "Traegt heute eine Aktienseite.",
-      "role": "deliveredStockPage"
-    },
-    {
-      "ticker": "AZI",
-      "name": "Autozi Internet Technology (Global) Ltd.",
-      "cik": "0001959726",
-      "instrumentId": "vu_2e54646d1818a1",
       "exchange": "NASDAQ",
       "active": true,
       "cikSource": "sec:company_tickers_exchange",
@@ -39166,17 +39155,6 @@
       "role": "deliveredStockPage"
     },
     {
-      "ticker": "OMEX",
-      "name": "Odyssey Marine Exploration Inc",
-      "cik": "0000798528",
-      "instrumentId": "vu_dc728d6e6cf3b7",
-      "exchange": "NASDAQ",
-      "active": true,
-      "cikSource": "sec:company_tickers_exchange",
-      "why": "Traegt heute eine Aktienseite.",
-      "role": "deliveredStockPage"
-    },
-    {
       "ticker": "OMF",
       "name": "OneMain Holdings, Inc.",
       "cik": "0001584207",
@@ -42874,6 +42852,17 @@
       "role": "deliveredStockPage"
     },
     {
+      "ticker": "PS",
+      "name": "Pershing Square Inc.",
+      "cik": "0002026053",
+      "instrumentId": "vu_35cefe9d83f9b1",
+      "exchange": "NYSE",
+      "active": true,
+      "cikSource": "sec:company_tickers_exchange",
+      "why": "Traegt heute eine Aktienseite.",
+      "role": "deliveredStockPage"
+    },
+    {
       "ticker": "PSA",
       "name": "Public Storage",
       "cik": "0001393311",
@@ -43593,17 +43582,6 @@
       "cik": "0002106613",
       "instrumentId": "vu_abd5cf00bd9baf",
       "exchange": "AMEX",
-      "active": true,
-      "cikSource": "sec:company_tickers_exchange",
-      "why": "Traegt heute eine Aktienseite.",
-      "role": "deliveredStockPage"
-    },
-    {
-      "ticker": "QNME",
-      "name": "Quanome Technologies, Inc.",
-      "cik": "0001996192",
-      "instrumentId": "vu_ba23a662bd0ef9",
-      "exchange": "NASDAQ",
       "active": true,
       "cikSource": "sec:company_tickers_exchange",
       "why": "Traegt heute eine Aktienseite.",
@@ -59544,6 +59522,17 @@
       "role": "universe"
     },
     {
+      "ticker": "AZI",
+      "name": "Autozi Internet Technology (Global) Ltd.",
+      "cik": "0001959726",
+      "instrumentId": "vu_2e54646d1818a1",
+      "exchange": "NASDAQ",
+      "active": true,
+      "cikSource": "sec:company_tickers_exchange",
+      "why": "Aus dem Company Master; US-Emittent mit CIK.",
+      "role": "universe"
+    },
+    {
       "ticker": "BACCU",
       "name": "Blue Acquisition Corp/Cayman",
       "cik": "0002059654",
@@ -61494,6 +61483,17 @@
       "role": "universe"
     },
     {
+      "ticker": "OMEX",
+      "name": "Odyssey Marine Exploration Inc",
+      "cik": "0000798528",
+      "instrumentId": "vu_dc728d6e6cf3b7",
+      "exchange": "NASDAQ",
+      "active": true,
+      "cikSource": "sec:company_tickers_exchange",
+      "why": "Aus dem Company Master; US-Emittent mit CIK.",
+      "role": "universe"
+    },
+    {
       "ticker": "OMH",
       "name": "Ohmyswift Ltd",
       "cik": "0001944902",
@@ -61689,17 +61689,6 @@
       "role": "universe"
     },
     {
-      "ticker": "PS",
-      "name": "Pershing Square Inc.",
-      "cik": "0002026053",
-      "instrumentId": "vu_35cefe9d83f9b1",
-      "exchange": "NYSE",
-      "active": true,
-      "cikSource": "sec:company_tickers_exchange",
-      "why": "Aus dem Company Master; US-Emittent mit CIK.",
-      "role": "universe"
-    },
-    {
       "ticker": "PSKY",
       "name": "Paramount Skydance Class B",
       "cik": "0002041610",
@@ -61726,6 +61715,17 @@
       "name": "PTL Ltd",
       "cik": "0002016337",
       "instrumentId": "vu_c2f30aa8511763",
+      "exchange": "NASDAQ",
+      "active": true,
+      "cikSource": "sec:company_tickers_exchange",
+      "why": "Aus dem Company Master; US-Emittent mit CIK.",
+      "role": "universe"
+    },
+    {
+      "ticker": "QNME",
+      "name": "Quanome Technologies, Inc.",
+      "cik": "0001996192",
+      "instrumentId": "vu_ba23a662bd0ef9",
       "exchange": "NASDAQ",
       "active": true,
       "cikSource": "sec:company_tickers_exchange",
