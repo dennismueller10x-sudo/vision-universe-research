@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ETF-Portal Altersvorsorgedepot (intern)</title>
+<meta name="claude:search" content="Internes ETF-Portal für das Altersvorsorgedepot mit allen erfassten Xetra-ETFs: Kosten, Risikoklasse, Wertentwicklung, Bestände mit Quant-Faktoren und Geschäftszahlen. Man sucht und filtert ETFs, legt mehrere ETFs im Depot-Röntgen zusammen, vergleicht zwei ETFs und rechnet die Förderung durch. Schwarzes Design mit neongrünem Akzent, ähnlich einem ETF-Screener mit Portfolio-Analyse.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#000;--ink:#f5f5f5;--mute:#9b9b9b;--hair:#262626;--card:#111;--card2:#181818;--lime:#c8f531;--on:#101318;--red:#ff6b6b}
+:root[data-theme=light]{color-scheme:light;--bg:#fff;--ink:#0d0f12;--mute:#5d6168;--hair:#e6e6e6;--card:#f5f5f3;--card2:#ececea;--lime:#c8f531;--red:#d33}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--hair)}
+.bar{display:flex;align-items:center;gap:18px;height:64px}
+.logo{font-weight:900;letter-spacing:-.02em;font-size:19px;white-space:nowrap}
+.logo i{font-style:normal;color:var(--lime)}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav.tabs a{flex:none;text-decoration:none;padding:9px 14px;border-radius:999px;font-weight:600;font-size:15px;color:var(--mute)}
+nav.tabs a[aria-current=page]{background:var(--lime);color:var(--on)}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--card2);color:var(--mute)}
+.tag.l{background:var(--lime);color:var(--on)}
+.view{display:none;padding:28px 0 60px}.view.on{display:block}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.04;letter-spacing:-.03em;margin:10px 0 12px;font-weight:800}
+h2{font-size:clamp(24px,3vw,32px);letter-spacing:-.02em;margin:0 0 14px;line-height:1.1}
+h3{font-size:14px;font-weight:700;color:var(--mute);margin:0 0 12px}
+.lead{color:var(--mute);max-width:70ch;margin:0 0 22px;font-size:17px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:0 0 26px}
+.kpi{background:var(--card);border-radius:18px;padding:18px}
+.kpi b{display:block;font-size:30px;letter-spacing:-.02em;line-height:1.1}
+.kpi span{color:var(--mute);font-size:14px}
+.kpi.l{background:var(--lime);color:var(--on)}.kpi.l span{color:var(--on);opacity:.75}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.in,select.in{height:46px;border-radius:14px;border:1px solid var(--hair);background:var(--card);padding:0 14px;font-size:16px}
+.in:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.grow{flex:1 1 260px}
+.chip{height:40px;border-radius:999px;border:1px solid var(--hair);background:transparent;padding:0 14px;font-weight:600;font-size:14px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--lime);border-color:var(--lime);color:var(--on)}
+.btn{height:44px;border-radius:999px;border:0;background:var(--lime);color:var(--on);font-weight:700;padding:0 18px;cursor:pointer}
+.btn.g{background:var(--card2);color:var(--ink)}
+.count{color:var(--mute);font-size:14px;margin-left:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font-size:12px;color:var(--mute);font-weight:600;text-align:left;padding:10px;border-bottom:1px solid var(--hair);white-space:nowrap;cursor:pointer;user-select:none}
+th.on{color:var(--lime)}
+td{padding:12px 10px;border-bottom:1px solid var(--hair);vertical-align:top}
+td.r,th.r{text-align:right;white-space:nowrap}
+tbody tr{cursor:pointer}tbody tr:hover{background:var(--card)}
+.nm{font-weight:650;line-height:1.3}.sub{color:var(--mute);font-size:13px}
+.pos{color:var(--lime)}.neg{color:var(--red)}.na{color:var(--mute)}
+.tbl{background:var(--card);border-radius:18px;overflow:hidden}
+.scroll{overflow-x:auto}
+.q{display:inline-flex;align-items:center;justify-content:center;min-width:42px;height:26px;border-radius:8px;font-weight:800;font-size:13px;padding:0 6px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.panel{background:var(--card);border-radius:20px;padding:20px}
+.rows .r{display:grid;grid-template-columns:minmax(0,9em) 1fr auto;gap:10px;align-items:center;padding:5px 0;font-size:14px}
+.rows .r .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.trk{height:10px;background:var(--card2);border-radius:99px;position:relative;overflow:hidden}
+.trk i{position:absolute;top:0;bottom:0;border-radius:99px;background:var(--lime)}
+.trk i.neg{background:var(--red)}
+.facts{display:grid;grid-template-columns:1fr auto;gap:7px 14px;font-size:15px}
+.facts dt{color:var(--mute)}.facts dd{margin:0;text-align:right;font-weight:600}
+.hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;align-items:stretch;margin-bottom:16px}
+@media(max-width:860px){.hero{grid-template-columns:1fr}}
+.big{font-size:clamp(44px,7vw,76px);font-weight:900;letter-spacing:-.04em;line-height:1}
+.qpanel{background:var(--lime);color:var(--on);border-radius:20px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.qpanel h3{color:var(--on);opacity:.7}
+.qpanel .fx .trk{background:rgba(0,0,0,.15)}.qpanel .fx .trk i{background:var(--on)}
+.note{color:var(--mute);font-size:13px}
+.back{background:none;border:0;color:var(--mute);cursor:pointer;padding:0;font-weight:600}
+.pf{display:grid;gap:8px;margin-bottom:14px}
+.pfr{display:grid;grid-template-columns:minmax(0,1fr) 140px 44px;gap:8px;align-items:center;background:var(--card);border-radius:14px;padding:8px 8px 8px 14px}
+.pfr .in{height:40px;text-align:right}
+.x{width:40px;height:40px;border-radius:12px;border:0;background:var(--card2);cursor:pointer;font-size:18px}
+.sug{position:relative}
+.sug ul{position:absolute;z-index:5;left:0;right:0;top:50px;margin:0;padding:6px;list-style:none;background:var(--card2);border-radius:14px;max-height:320px;overflow:auto;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.sug li{padding:9px 10px;border-radius:10px;cursor:pointer;font-size:14px}.sug li:hover,.sug li.act{background:var(--card)}
+.dots{display:flex;gap:4px;flex-wrap:wrap}.dots span{font-size:11px;font-weight:700;padding:2px 7px;border-radius:99px;background:var(--card2)}
+.mx td,.mx th{text-align:center;cursor:default}
+footer{border-top:1px solid var(--hair);padding:26px 0 40px;color:var(--mute);font-size:13px}
+footer p{max-width:90ch}
+.load{padding:80px 0;color:var(--mute);text-align:center}
+@media(max-width:600px){table{font-size:13px}td,th{padding:9px 6px}.hide-s{display:none}.pfr{grid-template-columns:minmax(0,1fr) 110px 40px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap bar">
+  <div class="logo">Vision <i>ETF</i></div>
+  <nav class="tabs" aria-label="Bereiche">
+    <a href="#etfs" data-v="etfs">ETFs</a>
+    <a href="#roentgen" data-v="roentgen">Depot-Röntgen</a>
+    <a href="#vergleich" data-v="vergleich">Vergleich</a>
+    <a href="#rechner" data-v="rechner">AV-Depot-Rechner</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <p class="load" id="load">Daten werden geladen …</p>
+
+  <section class="view" id="v-etfs">
+    <span class="tag l">Intern</span> <span class="tag">Forschung, nicht veröffentlicht</span>
+    <h1>Jeder ETF für das Altersvorsorgedepot, bis zur letzten Aktie zerlegt</h1>
+    <p class="lead">Direkt bei den Anbietern geholt: Kosten und Risikoklasse aus dem Basisinformationsblatt, alle Positionen mit unseren Quant-Faktoren, Wertentwicklung in Euro aus der täglichen NAV-Reihe.</p>
+    <div class="kpis" id="kpis"></div>
+    <div class="ctl">
+      <input class="in grow" id="q" type="search" placeholder="ETF, ISIN, Kürzel – oder eine Aktie wie „Nvidia“" aria-label="Suche">
+      <select class="in" id="em" aria-label="Anbieter"></select>
+      <select class="in" id="per" aria-label="Zeitraum">
+        <option value="1T">1 Tag</option><option value="1W">1 Woche</option><option value="1M">1 Monat</option><option value="6M">6 Monate</option><option value="1J" selected>1 Jahr</option><option value="3J">3 Jahre</option><option value="5J">5 Jahre</option><option value="10J">10 Jahre</option>
+      </select>
+    </div>
+    <div class="ctl" id="chips">
+      <button class="chip" data-f="av" aria-pressed="false">AV-Depot-fähig</button>
+      <button class="chip" data-f="tr" aria-pressed="false">Bei Trade Republic</button>
+      <button class="chip" data-f="trE" aria-pressed="false">TR-Erstattung</button>
+      <button class="chip" data-f="scE" aria-pressed="false">Scalable-Bonus</button>
+      <button class="chip" data-f="acc" aria-pressed="false">Thesaurierend</button>
+      <button class="chip" data-f="noSwap" aria-pressed="false">Ohne Swap</button>
+      <button class="chip" data-f="quant" aria-pressed="false">Mit Quant-Ø</button>
+      <span class="count" id="cnt"></span>
+    </div>
+    <p class="note" id="firmHit" hidden></p>
+    <div class="tbl scroll"><table>
+      <thead><tr>
+        <th data-s="n">ETF</th><th data-s="e" class="hide-s">Anbieter</th><th data-s="t" class="r">TER</th><th data-s="s" class="r">Risiko</th>
+        <th data-s="v" class="r hide-s">Volumen</th><th data-s="per" class="r" id="perH">1 Jahr</th><th data-s="pa5" class="r hide-s">5 J. p. a.</th><th data-s="q" class="r">Quant-Ø</th><th data-s="hn" class="r hide-s">Positionen</th>
+      </tr></thead>
+      <tbody id="tb"></tbody>
+    </table></div>
+    <p style="text-align:center"><button class="btn g" id="more">Mehr anzeigen</button></p>
+  </section>
+
+  <section class="view" id="v-etf"></section>
+
+  <section class="view" id="v-roentgen">
+    <span class="tag l">Depot-Röntgen</span>
+    <h1>Was steckt wirklich in deinem Depot?</h1>
+    <p class="lead">ETFs mit Betrag eintragen. Die Positionen werden über alle ETFs zusammengerechnet: Wer Nasdaq-100 und S&amp;P 500 kombiniert, hält Nvidia, Apple und Microsoft doppelt – hier sieht man, wie stark.</p>
+    <div class="pf" id="pf"></div>
+    <div class="ctl sug"><input class="in grow" id="pfAdd" type="search" placeholder="ETF hinzufügen: Name, ISIN oder Kürzel" aria-label="ETF hinzufügen" autocomplete="off"><ul id="pfSug" hidden></ul></div>
+    <div id="rx"></div>
+  </section>
+
+  <section class="view" id="v-vergleich">
+    <span class="tag l">Vergleich</span>
+    <h1>Zwei ETFs, eine Antwort: wie viel ist doppelt?</h1>
+    <div class="grid2" style="margin-bottom:16px">
+      <div class="sug"><input class="in" style="width:100%" id="cA" type="search" placeholder="Erster ETF" autocomplete="off" aria-label="Erster ETF"><ul hidden></ul></div>
+      <div class="sug"><input class="in" style="width:100%" id="cB" type="search" placeholder="Zweiter ETF" autocomplete="off" aria-label="Zweiter ETF"><ul hidden></ul></div>
+    </div>
+    <div id="cx"></div>
+  </section>
+
+  <section class="view" id="v-rechner">
+    <span class="tag l">AV-Depot-Rechner</span>
+    <h1>Was die Förderung aus deinem Beitrag macht</h1>
+    <p class="lead">Nach dem Altersvorsorgereformgesetz (BGBl. 2026 I Nr. 156): Grundzulage 50 % auf die ersten 360 € und 25 % bis 1.800 € Eigenbeitrag, 300 € je Kind, einmalig 200 € unter 25 Jahren. Die Rendite ist deine Annahme, keine Prognose.</p>
+    <div class="grid3" style="margin-bottom:16px">
+      <label class="panel"><h3>Eigenbeitrag pro Monat (€)</h3><input class="in" style="width:100%" id="rB" type="number" min="0" step="10" value="150"></label>
+      <label class="panel"><h3>Kinder mit Kindergeld</h3><input class="in" style="width:100%" id="rK" type="number" min="0" max="10" value="0"></label>
+      <label class="panel"><h3>Alter heute</h3><input class="in" style="width:100%" id="rA" type="number" min="16" max="64" value="35"></label>
+      <label class="panel"><h3>Rentenbeginn mit</h3><input class="in" style="width:100%" id="rE" type="number" min="65" max="70" value="67"></label>
+      <label class="panel"><h3>Angenommene Rendite p. a. vor Kosten (%)</h3><input class="in" style="width:100%" id="rR" type="number" min="0" max="12" step="0.5" value="6"></label>
+      <div class="panel sug"><h3>ETF (für die Kosten)</h3><input class="in" style="width:100%" id="rF" type="search" placeholder="z. B. MSCI World" autocomplete="off" aria-label="ETF für die Kosten"><ul hidden></ul><p class="note" id="rFi"></p></div>
+    </div>
+    <div id="rx2"></div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <p><b>Daten:</b> Websites und Pflichtdateien der Anbieter (iShares, Xtrackers, Vanguard, Amundi, SPDR, VanEck, J.P. Morgan, BNP Paribas, Deka, Franklin Templeton, Ossiam, Global X, Invesco, Goldman Sachs, UBS, WisdomTree, Fidelity), Basisinformationsblätter, EZB-Referenzkurse. Handelbarkeit bei Trade Republic aus den Kursdateien der LS Exchange. Quant-Faktoren und Geschäftszahlen aus Vision Universe (US-Aktien).</p>
+  <p><b>Methode:</b> Wertentwicklung in Euro aus der NAV-Reihe des Anbieters; kein Wert, wenn der Fonds jünger ist als der Zeitraum. „Quant-Ø“ ist der nach Gewicht gemittelte Mittelwert unserer Faktor-Scores (Qualität, Wachstum, Momentum, Bewertung, Profitabilität, Revisionen, Risiko) über die abgedeckten Positionen; die Abdeckung steht dabei. Schwankung und größter Verlust aus den letzten drei Jahren der Tagesreihe. AV-Depot-fähig heißt: Basisinformationsblatt mit Risikoklasse höchstens 5 (§ 1 Abs. 1b AltZertG n. F.); welche ETFs ein Anbieter im AV-Depot anbietet, entscheidet er selbst.</p>
+  <p><b>Frühere Wertentwicklung ist kein verlässlicher Indikator für künftige Ergebnisse.</b> Keine Anlageberatung, keine Empfehlung.</p>
+</div></footer>
+
+<script>
+{
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const nf = (v, d = 2) => v == null || !isFinite(v) ? "–" : v.toLocaleString("de-DE", { minimumFractionDigits: d, maximumFractionDigits: d });
+const eur = (v) => v == null ? "–" : v.toLocaleString("de-DE", { maximumFractionDigits: 0 }) + " €";
+const pct = (v, d = 1) => v == null ? '<span class="na">–</span>' : `<span class="${v >= 0 ? "pos" : "neg"}">${v >= 0 ? "+" : "−"}${nf(Math.abs(v), d)} %</span>`;
+const vol = (v) => v == null ? "–" : v >= 1000 ? nf(v / 1000, 1) + " Mrd €" : nf(v, 0) + " Mio €";
+const qcol = (q) => q == null ? "var(--card2)" : q >= 70 ? "#c8f531" : q >= 55 ? "#9fd22a" : q >= 45 ? "#5f6b3a" : "#5a2a2a";
+const qbox = (q) => `<span class="q" style="background:${qcol(q)};color:${q != null && q >= 55 ? "#101318" : "inherit"}">${q == null ? "–" : Math.round(q)}</span>`;
+const EM = { ishares: "iShares", xtrackers: "Xtrackers", vanguard: "Vanguard", amundi: "Amundi", spdr: "SPDR", vaneck: "VanEck", hanetf: "HANetf", jpmorgan: "J.P. Morgan", bnp: "BNP Paribas", deka: "Deka", franklin: "Franklin Templeton", ossiam: "Ossiam", globalx: "Global X", invesco: "Invesco", goldman: "Goldman Sachs", ubs: "UBS", fidelity: "Fidelity", wisdomtree: "WisdomTree" };
+const FXL = { quality: "Qualität", growth: "Wachstum", momentum: "Momentum", value: "Bewertung", profitability: "Profitabilität", revisions: "Revisionen", risk: "Risiko" };
+const PL = { "1T": "1 Tag", "1W": "1 Woche", "1M": "1 Monat", "6M": "6 Monate", "1J": "1 Jahr", "3J": "3 Jahre", "5J": "5 Jahre", "10J": "10 Jahre" };
+const shardOf = (isin) => { let h = 0; for (const c of isin) h = (h * 31 + c.charCodeAt(0)) >>> 0; return String(h % 64).padStart(2, "0"); };
+const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+
+let E = [], byI = new Map(), F = [], FAK = [], meta = {};
+const shards = new Map();
+async function holdings(isin) {
+  const k = shardOf(isin);
+  if (!shards.has(k)) shards.set(k, fetch(`h/${k}.json`).then((r) => r.json()));
+  return (await shards.get(k))[isin] || { h: [], r: 0, n: 0 };
+}
+const loadAll = () => Promise.all(Array.from({ length: 64 }, (_, i) => { const k = String(i).padStart(2, "0"); if (!shards.has(k)) shards.set(k, fetch(`h/${k}.json`).then((r) => r.json())); return shards.get(k); }));
+
+/* ---------- Ansichten ---------- */
+const VIEWS = ["etfs", "roentgen", "vergleich", "rechner"];
+function route() {
+  const h = location.hash.slice(1) || "etfs";
+  const isEtf = /^etf-[A-Z0-9]{12}$/.test(h);
+  const v = isEtf ? "etf" : VIEWS.includes(h) ? h : "etfs";
+  $$(".view").forEach((s) => s.classList.toggle("on", s.id === "v-" + v));
+  $$("nav.tabs a").forEach((a) => a.dataset.v === (isEtf ? "etfs" : v) ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  if (isEtf) detail(h.slice(4));
+  if (v === "roentgen") renderPf();
+  if (v === "rechner") calc();
+  if (!isEtf) window.scrollTo(0, 0);
+}
+
+/* ---------- Liste ---------- */
+const st = { q: "", em: "", per: "1J", f: new Set(), sort: "v", dir: -1, limit: 120, firm: null };
+const sval = (r, s) => s === "per" ? r.p[st.per] : s === "pa5" ? r.pa["5J"] : r[s];
+async function findFirm(q) {
+  if (q.length < 3) return null;
+  const k = q.toLowerCase();
+  const hits = F.map((f, i) => [f, i]).filter(([f]) => String(f.n ?? "").toLowerCase().startsWith(k) || f.t?.toLowerCase() === k);
+  if (!hits.length) return null;
+  hits.sort((a, b) => (b[0].mc || 0) - (a[0].mc || 0));
+  const [firm, fi] = hits[0];
+  $("#firmHit").hidden = false; $("#firmHit").textContent = `Suche alle ETFs mit ${firm.n} …`;
+  const all = await loadAll();
+  const w = new Map();
+  for (const s of all) for (const [isin, d] of Object.entries(s)) { const x = d.h.find(([j]) => j === fi); if (x) w.set(isin, x[1] / 100); }
+  return { firm, fi, w };
+}
+function list() {
+  const q = st.q.trim().toLowerCase();
+  let rows = E.filter((r) => {
+    if (st.em && r.e !== st.em) return false;
+    if (st.f.has("av") && !r.av) return false;
+    if (st.f.has("tr") && !r.tr) return false;
+    if (st.f.has("trE") && !r.g.includes("trade-republic")) return false;
+    if (st.f.has("scE") && !r.g.includes("scalable-capital")) return false;
+    if (st.f.has("acc") && !/acc|thes|capital|reinv/i.test(r.ev || "")) return false;
+    if (st.f.has("noSwap") && r.sw) return false;
+    if (st.f.has("quant") && r.q == null) return false;
+    if (st.firm) return st.firm.w.has(r.i);
+    if (q && !(`${r.n} ${r.i} ${r.k || ""}`.toLowerCase().includes(q))) return false;
+    return true;
+  });
+  if (st.firm) rows.sort((a, b) => st.firm.w.get(b.i) - st.firm.w.get(a.i));
+  else rows.sort((a, b) => { const x = sval(a, st.sort), y = sval(b, st.sort); if (x == null) return 1; if (y == null) return -1; return (typeof x === "string" ? x.localeCompare(y) : x - y) * st.dir; });
+  $("#cnt").textContent = rows.length.toLocaleString("de-DE") + " ETFs";
+  $("#perH").textContent = PL[st.per];
+  $$("th[data-s]").forEach((th) => th.classList.toggle("on", th.dataset.s === st.sort && !st.firm));
+  $("#tb").innerHTML = rows.slice(0, st.limit).map((r) => `<tr data-i="${esc(r.i)}">
+    <td><div class="nm">${esc(r.n)}</div><div class="sub">${esc(r.i)}${r.k ? " · " + esc(r.k) : ""}${st.firm ? ` · <b class="pos">${nf(st.firm.w.get(r.i))} % ${esc(st.firm.firm.n)}</b>` : ""}</div></td>
+    <td class="hide-s">${esc(EM[r.e] || r.e)}</td><td class="r">${r.t == null ? "–" : nf(r.t) + " %"}</td>
+    <td class="r">${r.s ?? "–"}${r.av ? ' <span class="pos" title="AV-Depot-fähig">●</span>' : ""}</td><td class="r hide-s">${vol(r.v)}</td>
+    <td class="r">${pct(r.p[st.per])}</td><td class="r hide-s">${pct(r.pa["5J"])}</td><td class="r">${qbox(r.q)}</td><td class="r hide-s">${r.hn ? r.hn.toLocaleString("de-DE") : "–"}</td></tr>`).join("");
+  $("#more").hidden = rows.length <= st.limit;
+}
+
+/* ---------- Detail ---------- */
+function bars(items, max, fmt = (v) => nf(v, 1) + " %") {
+  return `<div class="rows">${items.map(([n, v]) => `<div class="r"><span class="n" title="${esc(n)}">${esc(n)}</span><div class="trk"><i class="${v < 0 ? "neg" : ""}" style="left:0;width:${Math.min(100, Math.abs(v) / max * 100)}%"></i></div><span>${fmt(v)}</span></div>`).join("")}</div>`;
+}
+function factorAvg(h) {
+  const sum = FAK.map(() => [0, 0]);
+  for (const [fi, w] of h) { const fx = F[fi].fx; if (!fx) continue; fx.forEach((v, j) => { if (v != null) { sum[j][0] += v * w; sum[j][1] += w; } }); }
+  return FAK.map((k, j) => [FXL[k], sum[j][1] ? sum[j][0] / sum[j][1] : null]);
+}
+function holdTable(h, total, eurValue) {
+  return `<div class="scroll"><table><thead><tr><th>Position</th><th class="r">Gewicht</th>${eurValue ? '<th class="r">Betrag</th>' : ""}<th class="r">Quant-Ø</th><th class="r hide-s">KGV</th><th class="r hide-s">Umsatz­wachstum</th><th class="r hide-s">Marge</th></tr></thead><tbody>${h.map(([fi, w, extra]) => { const f = F[fi]; return `<tr style="cursor:default">
+    <td><div class="nm">${f.h ? `<a href="https://research.visionuniverse.de${esc(f.h)}" target="_blank" rel="noopener">${esc(f.n)}</a>` : esc(f.n)}</div><div class="sub">${[f.t, f.s, f.l].filter(Boolean).map(esc).join(" · ")}${extra || ""}</div></td>
+    <td class="r">${nf(w)} %</td>${eurValue ? `<td class="r">${eur(eurValue * w / 100)}</td>` : ""}<td class="r">${qbox(f.q)}</td><td class="r hide-s">${f.kgv ? nf(f.kgv, 1) : "–"}</td><td class="r hide-s">${f.wg == null ? "–" : pct(f.wg, 0)}</td><td class="r hide-s">${f.mg == null ? "–" : nf(f.mg, 0) + " %"}</td></tr>`; }).join("")}</tbody></table></div>`;
+}
+async function detail(isin) {
+  const r = byI.get(isin), el = $("#v-etf");
+  if (!r) { el.innerHTML = '<p class="load">ETF nicht gefunden.</p>'; return; }
+  el.innerHTML = '<p class="load">Bestände werden geladen …</p>';
+  const d = await holdings(isin);
+  const h = d.h.map(([fi, w]) => [fi, w / 100]);
+  const fa = factorAvg(h);
+  const perf = Object.entries(PL).map(([k, l]) => [l, r.p[k]]).filter(([, v]) => v != null);
+  const maxP = Math.max(1, ...perf.map(([, v]) => Math.abs(v)));
+  el.innerHTML = `<button class="back" id="bk">← Alle ETFs</button>
+    <div style="margin:10px 0 6px" class="dots">${r.av ? '<span style="background:var(--lime);color:var(--on)">AV-Depot-fähig</span>' : r.s ? `<span>Risikoklasse ${r.s}: nicht AV-Depot-fähig</span>` : "<span>Risikoklasse unbekannt</span>"}${r.tr ? "<span>Bei Trade Republic handelbar</span>" : ""}${r.g.includes("trade-republic") ? "<span>TR-Kostenerstattung im AV-Depot</span>" : ""}${r.g.includes("scalable-capital") ? "<span>Scalable-Rentenbonus</span>" : ""}${r.sw ? "<span>Swap-ETF</span>" : ""}</div>
+    <h1 style="font-size:clamp(28px,4vw,44px)">${esc(r.n)}</h1>
+    <p class="lead">${esc(EM[r.e] || r.e)} · ${esc(r.i)}${r.k ? " · " + esc(r.k) : ""} · ${r.hn.toLocaleString("de-DE")} Positionen${d.st ? ", Stand " + new Date(d.st).toLocaleDateString("de-DE") : ""}</p>
+    <div class="hero">
+      <div class="panel"><h3>Wertentwicklung in Euro${r.st ? " · Stand " + new Date(r.st).toLocaleDateString("de-DE") : ""}</h3>
+        ${perf.length ? bars(perf, maxP, (v) => pct(v)) : '<p class="note">Keine NAV-Reihe vom Anbieter.</p>'}
+        <p class="note">${r.pa.sb != null ? `Seit ${new Date(r.sb).toLocaleDateString("de-DE")}: ${nf(r.pa.sb, 1)} % pro Jahr. ` : ""}${r.pi ? esc(r.pi) + ". " : ""}${r.ri ? `Schwankung ${nf(r.ri.vol, 1)} % p. a., größter Verlust ${nf(r.ri.mdd, 1)} % (letzte ${nf(r.ri.jahre, 0)} Jahre).` : ""}</p></div>
+      <div class="qpanel"><div><h3>Quant-Ø der Positionen</h3><div class="big">${r.q == null ? "–" : Math.round(r.q)}</div><p style="margin:6px 0 0;font-size:14px">${r.q == null ? "Keine US-Aktien mit Quant-Faktoren im Bestand." : `Abgedeckt: ${nf(r.qc, 0)} % des Fondsgewichts`}</p></div>
+        <div class="fx">${bars(fa.filter(([, v]) => v != null), 100, (v) => Math.round(v))}</div></div>
+    </div>
+    <div class="grid3" style="margin-bottom:16px">
+      <div class="panel"><h3>Kosten und Risiko</h3><dl class="facts">
+        <dt>TER</dt><dd>${r.t == null ? "–" : nf(r.t) + " %"}</dd><dt>Laufende Kosten (KID)</dt><dd>${r.lk == null ? "–" : nf(r.lk, 3) + " %"}</dd><dt>Transaktionskosten (KID)</dt><dd>${r.tk == null ? "–" : nf(r.tk, 3) + " %"}</dd>
+        <dt>Kosten bei 10.000 €</dt><dd>${r.lk ?? r.t != null ? eur(100 * ((r.lk ?? r.t) + (r.tk || 0))) + " / Jahr" : "–"}</dd><dt>Risikoklasse (SRI)</dt><dd>${r.s ? r.s + " von 7" : "–"}</dd>
+        <dt>Top 10 Gewicht</dt><dd>${r.top10 == null ? "–" : nf(r.top10, 1) + " %"}</dd></dl>
+        ${r.kid ? `<p><a href="${esc(r.kid)}" target="_blank" rel="noopener" class="pos">Basisinformationsblatt öffnen</a></p>` : ""}</div>
+      <div class="panel"><h3>Fonds</h3><dl class="facts">
+        <dt>Replikation</dt><dd>${esc(r.rp || "–")}</dd><dt>Ertragsverwendung</dt><dd>${esc(r.ev || "–")}</dd><dt>Fondsvolumen</dt><dd>${vol(r.v)}</dd>
+        <dt>Fondswährung</dt><dd>${esc(r.w || "–")}</dd><dt>Auflage</dt><dd>${r.au ? new Date(r.au).toLocaleDateString("de-DE") : "–"}</dd><dt>An Xetra seit</dt><dd>${esc(r.x || "–")}</dd></dl>
+        <p style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="toPf">Ins Depot-Röntgen</button><button class="btn g" id="toCmp">Vergleichen</button></p></div>
+      <div class="panel"><h3>Branchen</h3>${bars(r.se, Math.max(...r.se.map(([, v]) => v), 1))}<h3 style="margin-top:14px">Länder</h3>${bars(r.la, Math.max(...r.la.map(([, v]) => v), 1))}</div>
+    </div>
+    <div class="panel"><h3>Positionen${r.sw ? " · Swap-ETF: Ersatzkorb, nicht der Index" : ""}</h3>${h.length ? holdTable(h.slice(0, 100)) : '<p class="note">Der Anbieter liefert keine Bestände.</p>'}
+      ${h.length > 100 ? `<p class="note">Die 100 größten von ${r.hn.toLocaleString("de-DE")} Positionen.</p>` : ""}</div>`;
+  $("#bk").onclick = () => history.length > 1 ? history.back() : (location.hash = "etfs");
+  $("#toPf").onclick = () => { addPf(isin); location.hash = "roentgen"; };
+  $("#toCmp").onclick = () => { cmp.a = isin; store.set("cmp", cmp); location.hash = "vergleich"; renderCmp(); };
+  window.scrollTo(0, 0);
+}
+
+/* ---------- ETF-Suche (Vorschläge) ---------- */
+function suggest(input, onPick) {
+  const ul = input.parentElement.querySelector("ul");
+  let act = -1, hits = [];
+  const draw = () => { ul.hidden = !hits.length; ul.innerHTML = hits.map((r, i) => `<li data-i="${esc(r.i)}" class="${i === act ? "act" : ""}"><b>${esc(r.n)}</b><br><span class="sub">${esc(r.i)} · ${esc(EM[r.e] || r.e)}${r.t != null ? " · TER " + nf(r.t) + " %" : ""}</span></li>`).join(""); };
+  input.addEventListener("input", () => {
+    const q = input.value.trim().toLowerCase(); act = -1;
+    hits = q.length < 2 ? [] : E.filter((r) => `${r.n} ${r.i} ${r.k || ""}`.toLowerCase().includes(q)).sort((a, b) => (b.v || 0) - (a.v || 0)).slice(0, 8);
+    draw();
+  });
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown") { act = Math.min(hits.length - 1, act + 1); draw(); e.preventDefault(); }
+    if (e.key === "ArrowUp") { act = Math.max(0, act - 1); draw(); e.preventDefault(); }
+    if (e.key === "Enter" && hits[Math.max(0, act)]) { pick(hits[Math.max(0, act)].i); e.preventDefault(); }
+    if (e.key === "Escape") { hits = []; draw(); }
+  });
+  const pick = (i) => { hits = []; draw(); onPick(i); };
+  ul.addEventListener("mousedown", (e) => { const li = e.target.closest("li"); if (li) { e.preventDefault(); pick(li.dataset.i); } });
+  input.addEventListener("blur", () => setTimeout(() => { hits = []; draw(); }, 150));
+}
+
+/* ---------- Depot-Röntgen ---------- */
+let pf = store.get("pf", null);
+function addPf(isin) { pf = pf || []; if (!pf.some((p) => p.i === isin)) pf.push({ i: isin, b: 10000 }); store.set("pf", pf); }
+async function renderPf() {
+  if (!pf) { pf = []; const sp = E.find((r) => r.i === "IE00B5BMR087"), nd = E.find((r) => r.i === "IE00B53SZB19"); if (sp) pf.push({ i: sp.i, b: 10000 }); if (nd) pf.push({ i: nd.i, b: 10000 }); store.set("pf", pf); }
+  $("#pf").innerHTML = pf.map((p, j) => { const r = byI.get(p.i); return `<div class="pfr"><div><div class="nm">${esc(r?.n || p.i)}</div><div class="sub">${esc(p.i)}${r?.t != null ? " · TER " + nf(r.t) + " %" : ""}</div></div>
+    <input class="in" type="number" min="0" step="500" value="${p.b}" data-j="${j}" id="pfb-${esc(p.i)}" aria-label="Betrag in Euro"><button class="x" data-x="${j}" aria-label="Entfernen">×</button></div>`; }).join("") || '<p class="note">Noch keine ETFs. Unten einen hinzufügen.</p>';
+  const out = $("#rx");
+  if (!pf.length) { out.innerHTML = ""; return; }
+  out.innerHTML = '<p class="load">Rechne …</p>';
+  const total = pf.reduce((s, p) => s + (+p.b || 0), 0) || 1;
+  const parts = await Promise.all(pf.map(async (p) => ({ p, r: byI.get(p.i), d: await holdings(p.i), share: (+p.b || 0) / total })));
+  const agg = new Map(), src = new Map();
+  let rest = 0;
+  for (const { p, d, share } of parts) {
+    for (const [fi, w] of d.h) { const x = w / 100 * share; agg.set(fi, (agg.get(fi) || 0) + x); (src.get(fi) || src.set(fi, []).get(fi)).push([p.i, w / 100]); }
+    rest += (d.r / 100) * share;
+  }
+  const h = [...agg].sort((a, b) => b[1] - a[1]);
+  const ter = parts.reduce((s, x) => s + (x.r?.t ?? 0) * x.share, 0);
+  const lk = parts.reduce((s, x) => s + ((x.r?.lk ?? x.r?.t ?? 0) + (x.r?.tk ?? 0)) * x.share, 0);
+  let qw = 0, qs = 0; for (const [fi, w] of h) { if (F[fi].q != null) { qw += w; qs += F[fi].q * w; } }
+  const fa = factorAvg(h);
+  const doubled = h.filter(([fi]) => src.get(fi).length > 1);
+  const doubledW = doubled.reduce((s, [, w]) => s + w, 0);
+  const top10 = h.slice(0, 10).reduce((s, [, w]) => s + w, 0);
+  const sek = {}, land = {};
+  for (const [fi, w] of h) { const f = F[fi]; sek[f.s || "Ohne Angabe"] = (sek[f.s || "Ohne Angabe"] || 0) + w; land[f.l || "Ohne Angabe"] = (land[f.l || "Ohne Angabe"] || 0) + w; }
+  const top = (o) => Object.entries(o).sort((a, b) => b[1] - a[1]).slice(0, 8);
+  const sri = parts.reduce((s, x) => s + (x.r?.s ?? 0) * x.share, 0);
+  const allAv = parts.every((x) => x.r?.av);
+  // Überschneidung je Paar: Summe der kleineren Gewichte
+  const mats = parts.map((a) => parts.map((b) => { if (a === b) return null; const mb = new Map(b.d.h); let s = 0; for (const [fi, w] of a.d.h) if (mb.has(fi)) s += Math.min(w, mb.get(fi)) / 100; return s; }));
+  out.innerHTML = `<div class="kpis">
+      <div class="kpi l"><b>${qw ? Math.round(qs / qw) : "–"}</b><span>Quant-Ø des Depots (${nf(qw, 0)} % abgedeckt)</span></div>
+      <div class="kpi"><b>${nf(doubledW, 1)} %</b><span>Gewicht in Aktien, die in mehreren ETFs stecken</span></div>
+      <div class="kpi"><b>${nf(top10, 1)} %</b><span>Anteil der 10 größten Positionen</span></div>
+      <div class="kpi"><b>${eur(total * lk / 100)}</b><span>Kosten pro Jahr (Ø ${nf(lk, 2)} %, TER ${nf(ter, 2)} %)</span></div>
+      <div class="kpi"><b>${allAv ? "Ja" : "Nein"}</b><span>Alle ETFs AV-Depot-fähig (Ø Risikoklasse ${nf(sri, 1)})</span></div>
+    </div>
+    <div class="grid2" style="margin-bottom:16px">
+      <div class="panel"><h3>Größte Positionen im Gesamtdepot</h3>${bars(h.slice(0, 12).map(([fi, w]) => [F[fi].n, w]), h[0]?.[1] || 1)}</div>
+      <div class="panel"><h3>Faktor-Profil (gewichtet)</h3>${bars(fa.filter(([, v]) => v != null), 100, (v) => Math.round(v))}
+        <p class="note">Mittel unserer Faktor-Scores über die US-Positionen mit Quant-Daten.</p></div>
+      <div class="panel"><h3>Branchen</h3>${bars(top(sek), Math.max(...Object.values(sek), 1))}</div>
+      <div class="panel"><h3>Länder</h3>${bars(top(land), Math.max(...Object.values(land), 1))}</div>
+    </div>
+    ${parts.length > 1 ? `<div class="panel" style="margin-bottom:16px"><h3>Überschneidung zwischen den ETFs</h3><div class="scroll"><table class="mx"><thead><tr><th></th>${parts.map((x, j) => `<th title="${esc(x.r?.n)}">${j + 1}</th>`).join("")}</tr></thead><tbody>${parts.map((x, i) => `<tr><th style="text-align:left" title="${esc(x.r?.n)}">${i + 1}. ${esc((x.r?.n || "").slice(0, 34))}</th>${mats[i].map((v) => `<td>${v == null ? "–" : `<span class="${v > 30 ? "pos" : ""}">${nf(v, 0)} %</span>`}</td>`).join("")}</tr>`).join("")}</tbody></table></div><p class="note">Anteil des Zeilen-ETFs, der auch im Spalten-ETF steckt (Summe der jeweils kleineren Gewichte).</p></div>` : ""}
+    <div class="panel"><h3>Alle Positionen zusammengerechnet · ${h.length.toLocaleString("de-DE")} Werte</h3>
+      ${holdTable(h.slice(0, rxLimit).map(([fi, w]) => [fi, w, src.get(fi).length > 1 ? ` · <span class="pos">in ${src.get(fi).length} ETFs</span>` : ""]), 100, total)}
+      ${h.length > rxLimit ? '<p style="text-align:center"><button class="btn g" id="rxMore">Mehr Positionen</button></p>' : ""}
+      ${rest > 0.5 ? `<p class="note">${nf(rest, 1)} % des Depots liegen in kleineren Positionen, die hier nicht einzeln geführt sind.</p>` : ""}</div>`;
+}
+let rxLimit = 40;
+$("#rx").addEventListener("click", (e) => { if (e.target.id === "rxMore") { rxLimit += 100; renderPf(); } });
+$("#pf").addEventListener("change", (e) => { const j = e.target.dataset.j; if (j != null) { pf[j].b = Math.max(0, +e.target.value || 0); store.set("pf", pf); renderPf(); } });
+$("#pf").addEventListener("click", (e) => { const j = e.target.dataset.x; if (j != null) { pf.splice(+j, 1); store.set("pf", pf); renderPf(); } });
+
+/* ---------- Vergleich ---------- */
+const cmp = store.get("cmp", { a: "IE00B4L5Y983", b: "IE00B5BMR087" });
+async function renderCmp() {
+  const A = byI.get(cmp.a), B = byI.get(cmp.b), out = $("#cx");
+  $("#cA").value = A?.n || ""; $("#cB").value = B?.n || "";
+  if (!A || !B) { out.innerHTML = '<p class="note">Zwei ETFs auswählen.</p>'; return; }
+  const [da, db] = await Promise.all([holdings(A.i), holdings(B.i)]);
+  const mb = new Map(db.h), ma = new Map(da.h);
+  let ov = 0; const common = [];
+  for (const [fi, w] of da.h) if (mb.has(fi)) { ov += Math.min(w, mb.get(fi)) / 100; common.push([fi, w / 100, mb.get(fi) / 100]); }
+  common.sort((x, y) => Math.min(y[1], y[2]) - Math.min(x[1], x[2]));
+  const nA = da.h.filter(([fi]) => mb.has(fi)).length;
+  const row = (l, a, b) => `<tr style="cursor:default"><td class="sub">${l}</td><td class="r">${a}</td><td class="r">${b}</td></tr>`;
+  out.innerHTML = `<div class="grid2" style="margin-bottom:16px;align-items:start"><div class="qpanel" style="min-height:220px"><div><h3>Überschneidung nach Gewicht</h3><div class="big">${nf(ov, 0)} %</div>
+      <p style="margin:6px 0 0">${nA.toLocaleString("de-DE")} gemeinsame Positionen. ${ov > 60 ? "Die beiden ETFs decken weitgehend dasselbe ab." : ov > 25 ? "Deutliche Überschneidung." : "Die beiden ETFs ergänzen sich."}</p></div></div>
+    <div class="panel scroll"><table style="table-layout:fixed"><colgroup><col style="width:34%"><col><col></colgroup><thead><tr><th></th><th class="r" style="white-space:normal">${esc(A.n)}</th><th class="r" style="white-space:normal">${esc(B.n)}</th></tr></thead><tbody>
+      ${row("TER", A.t == null ? "–" : nf(A.t) + " %", B.t == null ? "–" : nf(B.t) + " %")}
+      ${row("Risikoklasse", A.s ?? "–", B.s ?? "–")}${row("Quant-Ø", qbox(A.q), qbox(B.q))}
+      ${["1J", "3J", "5J"].map((k) => row(PL[k], pct(A.p[k]), pct(B.p[k]))).join("")}
+      ${row("Schwankung (3 J.)", A.ri ? nf(A.ri.vol, 1) + " %" : "–", B.ri ? nf(B.ri.vol, 1) + " %" : "–")}${row("Größter Verlust", A.ri ? nf(A.ri.mdd, 1) + " %" : "–", B.ri ? nf(B.ri.mdd, 1) + " %" : "–")}
+      ${row("Positionen", A.hn.toLocaleString("de-DE"), B.hn.toLocaleString("de-DE"))}${row("Volumen", vol(A.v), vol(B.v))}
+    </tbody></table></div></div>
+    <div class="panel"><h3>Größte gemeinsame Positionen</h3><div class="scroll"><table><thead><tr><th>Position</th><th class="r">Gewicht A</th><th class="r">Gewicht B</th><th class="r">Quant-Ø</th></tr></thead><tbody>
+      ${common.slice(0, 30).map(([fi, a, b]) => `<tr style="cursor:default"><td class="nm">${esc(F[fi].n)}</td><td class="r">${nf(a)} %</td><td class="r">${nf(b)} %</td><td class="r">${qbox(F[fi].q)}</td></tr>`).join("") || '<tr><td colspan="4" class="note">Keine gemeinsamen Positionen.</td></tr>'}
+    </tbody></table></div></div>`;
+}
+
+/* ---------- Rechner ---------- */
+let rEtf = null;
+function zulage(beitrag, kinder, jung) {
+  if (beitrag < 120) return 0;
+  const b = Math.min(beitrag, 1800);
+  const grund = Math.min(b, 360) * 0.5 + Math.max(0, b - 360) * 0.25;
+  const kind = Math.min(b, 300 * kinder);
+  return grund + kind + (jung ? 200 : 0);
+}
+function calc() {
+  const mon = Math.max(0, +$("#rB").value || 0), kinder = Math.max(0, +$("#rK").value || 0), alter = +$("#rA").value || 35, ende = +$("#rE").value || 67, ren = (+$("#rR").value || 0) / 100;
+  const r = rEtf && byI.get(rEtf); const kost = ((r?.lk ?? r?.t ?? 0.2) + (r?.tk ?? 0)) / 100;
+  $("#rFi").textContent = r ? `${r.n}: ${nf(kost * 100, 2)} % Kosten pro Jahr${r.av ? "" : " · nicht AV-Depot-fähig"}` : "Ohne Auswahl: 0,20 % Kosten angenommen.";
+  const jahre = Math.max(1, ende - alter);
+  let wert = 0, eigen = 0, zul = 0, ohneZ = 0, kostenSumme = 0; const verlauf = [];
+  for (let j = 0; j < jahre; j++) {
+    const z = zulage(mon * 12, kinder, j === 0 && alter < 25);
+    eigen += mon * 12; zul += z;
+    wert = (wert + mon * 12 + z) * (1 + ren); const k = wert * kost; kostenSumme += k; wert -= k;
+    ohneZ = (ohneZ + mon * 12) * (1 + ren) * (1 - kost);
+    verlauf.push([alter + j + 1, wert]);
+  }
+  const zJahr = zulage(mon * 12, kinder, false);
+  const quote = mon * 12 ? zJahr / (mon * 12) * 100 : 0;
+  const max = Math.max(...verlauf.map(([, v]) => v), 1);
+  const step = Math.max(1, Math.ceil(verlauf.length / 12));
+  $("#rx2").innerHTML = `<div class="kpis">
+      <div class="kpi l"><b>${eur(wert)}</b><span>Depotwert mit ${ende} (Annahme ${nf(ren * 100, 1)} % p. a.)</span></div>
+      <div class="kpi"><b>${eur(zJahr)}</b><span>Zulage pro Jahr (${nf(quote, 0)} % auf den Eigenbeitrag)</span></div>
+      <div class="kpi"><b>${eur(zul)}</b><span>Zulagen über ${jahre} Jahre</span></div>
+      <div class="kpi"><b>${eur(eigen)}</b><span>Eigene Einzahlungen</span></div>
+      <div class="kpi"><b>${eur(wert - ohneZ)}</b><span>Mehr als ohne Förderung</span></div>
+      <div class="kpi"><b>${eur(kostenSumme)}</b><span>Fondskosten insgesamt</span></div>
+    </div>
+    <div class="panel"><h3>Depotwert nach Alter</h3>${bars(verlauf.filter((_, i) => i % step === step - 1 || i === verlauf.length - 1).map(([a, v]) => [a + " Jahre", v]), max, eur)}
+    <p class="note">${mon * 12 > 1800 ? "Gefördert werden höchstens 1.800 € Eigenbeitrag im Jahr; der Rest wächst ohne Zulage mit. " : ""}${mon * 12 < 120 && mon > 0 ? "Unter 120 € im Jahr gibt es keine Zulage. " : ""}Steuerlicher Sonderausgabenabzug, Steuer in der Auszahlung und Depotgebühren sind nicht eingerechnet. Rendite ist eine Annahme, keine Prognose.</p></div>`;
+}
+["rB", "rK", "rA", "rE", "rR"].forEach((id) => $("#" + id).addEventListener("input", calc));
+
+/* ---------- Start ---------- */
+fetch("etfs.json").then((r) => r.json()).then(async (d) => {
+  E = d.rows; byI = new Map(E.map((r) => [r.i, r])); meta = d;
+  $("#load").textContent = "Firmendaten werden geladen …";
+  const fd = await fetch("firmen.json").then((r) => r.json()); F = fd.firmen; FAK = fd.faktoren;
+  $("#load").remove();
+  const n = (f) => E.filter(f).length.toLocaleString("de-DE");
+  $("#kpis").innerHTML = `<div class="kpi l"><b>${E.length.toLocaleString("de-DE")}</b><span>ETFs erfasst (von ${d.xetra.toLocaleString("de-DE")} an Xetra)</span></div>
+    <div class="kpi"><b>${n((r) => r.av)}</b><span>AV-Depot-fähig (Risikoklasse ≤ 5)</span></div>
+    <div class="kpi"><b>${n((r) => r.tr)}</b><span>bei Trade Republic handelbar</span></div>
+    <div class="kpi"><b>${n((r) => r.hn)}</b><span>mit allen Positionen</span></div>
+    <div class="kpi"><b>${n((r) => r.q != null)}</b><span>mit Quant-Ø der Aktien</span></div>`;
+  const ems = [...new Set(E.map((r) => r.e))].sort((a, b) => (EM[a] || a).localeCompare(EM[b] || b));
+  $("#em").innerHTML = '<option value="">Alle Anbieter</option>' + ems.map((e) => `<option value="${esc(e)}">${esc(EM[e] || e)} (${n((r) => r.e === e)})</option>`).join("");
+  let t;
+  $("#q").addEventListener("input", (e) => { st.q = e.target.value; st.limit = 120; clearTimeout(t); t = setTimeout(async () => {
+    const plain = E.some((r) => `${r.n} ${r.i} ${r.k || ""}`.toLowerCase().includes(st.q.trim().toLowerCase()));
+    st.firm = !plain && st.q.trim().length >= 3 ? await findFirm(st.q.trim()) : null;
+    $("#firmHit").hidden = !st.firm; if (st.firm) $("#firmHit").innerHTML = `ETFs mit <b>${esc(st.firm.firm.n)}</b>, sortiert nach Gewicht.`;
+    list(); }, 250); });
+  $("#em").addEventListener("change", (e) => { st.em = e.target.value; st.limit = 120; list(); });
+  $("#per").addEventListener("change", (e) => { st.per = e.target.value; st.sort = "per"; st.dir = -1; list(); });
+  $$("#chips .chip").forEach((b) => b.addEventListener("click", () => { const f = b.dataset.f; st.f.has(f) ? st.f.delete(f) : st.f.add(f); b.setAttribute("aria-pressed", st.f.has(f)); st.limit = 120; list(); }));
+  $$("th[data-s]").forEach((th) => th.addEventListener("click", () => { const s = th.dataset.s; st.dir = st.sort === s ? -st.dir : (["n", "e", "t", "s"].includes(s) ? 1 : -1); st.sort = s; list(); }));
+  $("#more").addEventListener("click", () => { st.limit += 300; list(); });
+  $("#tb").addEventListener("click", (e) => { const tr = e.target.closest("tr[data-i]"); if (tr) location.hash = "etf-" + tr.dataset.i; });
+  suggest($("#pfAdd"), (i) => { addPf(i); $("#pfAdd").value = ""; renderPf(); });
+  suggest($("#cA"), (i) => { cmp.a = i; store.set("cmp", cmp); renderCmp(); });
+  suggest($("#cB"), (i) => { cmp.b = i; store.set("cmp", cmp); renderCmp(); });
+  suggest($("#rF"), (i) => { rEtf = i; $("#rF").value = byI.get(i)?.n || ""; calc(); });
+  rEtf = "IE00B4L5Y983"; $("#rF").value = byI.get(rEtf)?.n || "";
+  list(); renderCmp(); route();
+  addEventListener("hashchange", route);
+});
+}
+</script>
+</body>
+</html>
