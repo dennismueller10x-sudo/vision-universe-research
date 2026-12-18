@@ -21,7 +21,7 @@ import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { gzipSync } from "node:zlib";
 import { loadXetra, focusSet, issuerOf } from "./marketstack-etf-probe.mjs";
-import { ADAPTERS, BRAND_TO_ADAPTER, makeHttp, kidFacts } from "./lib/issuers.mjs";
+import { ADAPTERS, BRAND_TO_ADAPTER, adapterForName, makeHttp, kidFacts } from "./lib/issuers.mjs";
 import { performance, toEur, parseEcbHist } from "./lib/performance.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -112,7 +112,7 @@ async function main() {
   }
   const adapterFor = (isin) => {
     for (const id of only) if (indexes[id].has(isin)) return id;
-    const brand = BRAND_TO_ADAPTER[issuerOf(byIsin.get(isin)?.name)];
+    const brand = BRAND_TO_ADAPTER[issuerOf(byIsin.get(isin)?.name)] || adapterForName(byIsin.get(isin)?.name);
     return brand && only.includes(brand) ? brand : null;
   };
 
@@ -126,7 +126,9 @@ async function main() {
     const xr = byIsin.get(isin);
     if (!id) { failures.push({ isin, emittent: issuerOf(xr?.name), grund: "EMITTENT_NICHT_ANGEBUNDEN" }); continue; }
     try {
-      const res = await ADAPTERS[id].fund(http, isin, indexes[id].get(isin) || { id: isin });
+      let meta = indexes[id].get(isin);
+      if (!meta && ADAPTERS[id].resolve) meta = await ADAPTERS[id].resolve(http, isin).catch(() => null);
+      const res = await ADAPTERS[id].fund(http, isin, meta || { id: isin });
       let kid = null;
       if (res.kidUrl && (res.fakten?.sri == null || res.fakten?.laufendeKosten == null || a["kid-immer"] === "true")) {
         try { kid = await kidFacts(http, res.kidUrl); } catch (e) { kid = { fehler: e.message }; }

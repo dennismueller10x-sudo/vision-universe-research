@@ -138,6 +138,12 @@ const VG_URL = "https://www.de.vanguard/gpx/graphql";
 const vgQuery = (http, query, variables) => http.req(VG_URL, { method: "POST", headers: { "content-type": "application/json", "x-consumer-id": "de7", "apollographql-client-name": "gpx" }, body: JSON.stringify({ query, variables }) });
 const vanguard = {
   id: "vanguard",
+  /** Neue Fonds fehlen in der Fondsliste der Website; die API loest ISINs direkt auf. */
+  async resolve(http, isin) {
+    const j = await vgQuery(http, `query($i:[String!]){funds(isins:$i){portId profile{fundFullName}}}`, { i: [isin] });
+    const f = j?.data?.funds?.[0];
+    return f?.portId ? { id: f.portId, name: f.profile?.fundFullName || null } : null;
+  },
   async index(http) {
     const html = await http.req("https://www.de.vanguard/professionell/anlageprodukte/etf", { as: "text", retries: 0 }).catch(async () => {
       const r = await fetch("https://www.de.vanguard/professionell/anlageprodukte/etf", { headers: { "user-agent": UA } }); return r.text();
@@ -360,6 +366,14 @@ const hanetf = {
 export const ADAPTERS = { ishares, vanguard, xtrackers, amundi, spdr, vaneck, hanetf };
 /** Xetra-Namensregel (issuerOf) -> Adapter-Kennung. */
 export const BRAND_TO_ADAPTER = { ISHARES: "ishares", VANGUARD: "vanguard", XTRACKERS: "xtrackers", AMUNDI: "amundi", SPDR: "spdr", VANECK: "vaneck", HANETF: "hanetf" };
+/** Zusatzregeln fuer Xetra-Kurznamen, die issuerOf nicht erkennt (z. B. neue Vanguard-Gesellschaften,
+    Scalable-Fonds von Xtrackers). Reihenfolge: erste passende Regel. */
+export function adapterForName(name) {
+  const n = String(name || "").toUpperCase();
+  if (/^X[-(]/.test(n) || /^SC[ .].*\bXT\b/.test(n)) return "xtrackers";
+  if (/^V(FP|A)[-.]/.test(n)) return "vanguard";
+  return null;
+}
 
 /** Text eines PRIIPs-KID (pdftotext) -> SRI und Kosten in Prozent. */
 export function parseKidText(text) {
