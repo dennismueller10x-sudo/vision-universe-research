@@ -4,6 +4,9 @@
 # Test der ETF-Endpunkte. Erzeuger: scripts/vorsorge/marketstack-etf-probe.mjs.
 # Xetra-Liste und Kurse bleiben privat (Runner-Temp und privater Speicher VU_HISTORY_S3_*);
 # committet wird nur der Bericht ohne Kurse (docs/reports/vorsorge-etf-probe/report.json).
+# Stufe 2 (Feld "stufe": 2 in probe-request.json): Twelve Data und FMP fuer die bei
+# Marketstack fehlenden ETFs, Marketstack-Nachpruefung (scripts/vorsorge/etf-provider-probe.mjs),
+# Bericht docs/reports/vorsorge-etf-probe/provider-probe.json, ebenfalls ohne Kurse.
 # Ausloeser: manuell oder eine Aenderung an products/vorsorge/avd/probe-request.json
 # (jede Anfrage = ein Lauf). Kein Zeitplan.
 name: Vorsorge ETF-Probe (Marketstack)
@@ -14,6 +17,10 @@ on:
         description: 'Credit-Grenze fuer diesen Lauf (1-3000)'
         type: string
         default: '1500'
+      stufe:
+        description: 'Stufe (1 = Marketstack-Probe, 2 = Anbieter-Probe); leer = aus probe-request.json'
+        type: string
+        default: ''
   push:
     paths:
       - products/vorsorge/avd/probe-request.json
@@ -29,6 +36,7 @@ jobs:
     timeout-minutes: 45
     env:
       MAX_CREDITS: ${{ inputs.max_credits || '1500' }}
+      STUFE_INPUT: ${{ inputs.stufe || '' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -36,7 +44,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Stufe bestimmen
+        id: stufe
+        run: |
+          set -euo pipefail
+          s="${STUFE_INPUT:-}"
+          if [ -z "$s" ]; then s=$(node -e 'process.stdout.write(String(JSON.parse(require("fs").readFileSync("products/vorsorge/avd/probe-request.json","utf8")).stufe||1))'); fi
+          case "$s" in 1|2) ;; *) echo "::error::Unbekannte Stufe $s"; exit 1;; esac
+          echo "stufe=$s" >> "$GITHUB_OUTPUT"
       - name: Probe (Marketstack, privat)
+        if: steps.stufe.outputs.stufe == '1'
         env:
           MARKETSTACK_API_KEY: ${{ secrets.MARKETSTACK_API_KEY }}
           VU_HISTORY_S3_ENDPOINT: ${{ secrets.VU_HISTORY_S3_ENDPOINT }}
@@ -50,12 +67,23 @@ jobs:
           if [ -z "${MARKETSTACK_API_KEY:-}" ]; then echo "::error::MARKETSTACK_API_KEY secret is not configured"; exit 1; fi
           node scripts/vorsorge/marketstack-etf-probe.mjs --private "$RUNNER_TEMP/vorsorge-etf-probe" --report docs/reports/vorsorge-etf-probe/report.json --max-credits "$MAX_CREDITS"
           rm -rf "$RUNNER_TEMP/vorsorge-etf-probe"
+      - name: Anbieter-Probe (Twelve Data, FMP, Marketstack-Nachpruefung)
+        if: steps.stufe.outputs.stufe == '2'
+        env:
+          MARKETSTACK_API_KEY: ${{ secrets.MARKETSTACK_API_KEY }}
+          TWELVE_DATA_API_KEY: ${{ secrets.TWELVE_DATA_API_KEY }}
+          FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
+        run: |
+          set -euo pipefail
+          node scripts/vorsorge/etf-provider-probe.mjs --report docs/reports/vorsorge-etf-probe/provider-probe.json
       - name: Bericht committen (ohne Kurse)
+        env:
+          STUFE: ${{ steps.stufe.outputs.stufe }}
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/reports/vorsorge-etf-probe/report.json
+          git add docs/reports/vorsorge-etf-probe/
           if git diff --cached --quiet; then echo "Keine Aenderung"; exit 0; fi
-          git commit -m "Vorsorge: Marketstack-ETF-Probe (Lauf ${GITHUB_RUN_ID})"
+          git commit -m "Vorsorge: ETF-Probe Stufe ${STUFE} (Lauf ${GITHUB_RUN_ID})"
           scripts/ci/push-with-retry.sh "${GITHUB_REF_NAME}"

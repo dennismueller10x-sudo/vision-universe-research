@@ -110,7 +110,7 @@ async function fetchText(url) {
   if (!r.ok) throw Error("HTTP_" + r.status + ":" + url);
   return r.text();
 }
-async function loadXetra() {
+export async function loadXetra() {
   let url = XETRA_CSV_FALLBACK;
   try {
     const page = await fetchText(XETRA_PAGE);
