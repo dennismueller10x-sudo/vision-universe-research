@@ -7,4 +7,4 @@ Internes Portal für das Altersvorsorgedepot: ETF-Suche, Detailseite, Depot-Rön
 - `index.html` ist die Seite; sie lädt die gebauten Dateien relativ.
 
 Die gebauten Daten enthalten Wertentwicklung und Anbieterdaten und gehören nicht ins öffentliche Repo. Öffentliche Wertentwicklung braucht die Owner-Freigabe.
-Quant: Der Gesamt-Score ist gesperrt (`QUANT_V2_NOT_ACTIVE`); das Portal zeigt den Mittelwert der Faktor-Scores (`profileMean`) und die sieben Faktoren.
+Quant: Der Quant-Gesamtwert (`profileMean` aus `quant/data/product/factor-evidence-v1`) ist live und wird so auch auf der Quant-Seite gezeigt (Eigentümer 18.12.2026). Pro ETF: gewichteter Gesamtwert, Anteil mit Quant-Wert (`qc`) und mit Geschäftszahlen (`fc`), Bewertung (`mu`: KGV, EV/Umsatz, EV/EBITDA, KBV als gewichtete harmonische Mittel aus den Rendite-Kennzahlen des Value-Faktors, FCF-Rendite gewichtet). `nx` markiert ETFs, die nur außerbörslich (LS Exchange, Trade Republic) und nicht an Xetra gehandelt werden.

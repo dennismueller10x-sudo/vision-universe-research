@@ -90,7 +90,7 @@ footer p{max-width:90ch}
 </head>
 <body>
 <header class="top"><div class="wrap bar">
-  <div class="logo">Vision <i>ETF</i></div>
+  <div class="logo">Vision <i>Universe</i> <span style="font-weight:600;color:var(--mute)">· Vorsorge</span></div>
   <nav class="tabs" aria-label="Bereiche">
     <a href="#etfs" data-v="etfs">ETFs</a>
     <a href="#roentgen" data-v="roentgen">Depot-Röntgen</a>
@@ -121,14 +121,14 @@ footer p{max-width:90ch}
       <button class="chip" data-f="scE" aria-pressed="false">Scalable-Bonus</button>
       <button class="chip" data-f="acc" aria-pressed="false">Thesaurierend</button>
       <button class="chip" data-f="noSwap" aria-pressed="false">Ohne Swap</button>
-      <button class="chip" data-f="quant" aria-pressed="false">Mit Quant-Ø</button>
+      <button class="chip" data-f="quant" aria-pressed="false">Mit Quant-Wert</button>
       <span class="count" id="cnt"></span>
     </div>
     <p class="note" id="firmHit" hidden></p>
     <div class="tbl scroll"><table>
       <thead><tr>
         <th data-s="n">ETF</th><th data-s="e" class="hide-s">Anbieter</th><th data-s="t" class="r">TER</th><th data-s="s" class="r">Risiko</th>
-        <th data-s="v" class="r hide-s">Volumen</th><th data-s="per" class="r" id="perH">1 Jahr</th><th data-s="pa5" class="r hide-s">5 J. p. a.</th><th data-s="q" class="r">Quant-Ø</th><th data-s="hn" class="r hide-s">Positionen</th>
+        <th data-s="v" class="r hide-s">Volumen</th><th data-s="per" class="r" id="perH">1 Jahr</th><th data-s="pa5" class="r hide-s">5 J. p. a.</th><th data-s="q" class="r">Quant</th><th data-s="hn" class="r hide-s">Positionen</th>
       </tr></thead>
       <tbody id="tb"></tbody>
     </table></div>
@@ -174,7 +174,7 @@ footer p{max-width:90ch}
 
 <footer><div class="wrap">
   <p><b>Daten:</b> Websites und Pflichtdateien der Anbieter (iShares, Xtrackers, Vanguard, Amundi, SPDR, VanEck, J.P. Morgan, BNP Paribas, Deka, Franklin Templeton, Ossiam, Global X, Invesco, Goldman Sachs, UBS, WisdomTree, Fidelity), Basisinformationsblätter, EZB-Referenzkurse. Handelbarkeit bei Trade Republic aus den Kursdateien der LS Exchange. Quant-Faktoren und Geschäftszahlen aus Vision Universe (US-Aktien).</p>
-  <p><b>Methode:</b> Wertentwicklung in Euro aus der NAV-Reihe des Anbieters; kein Wert, wenn der Fonds jünger ist als der Zeitraum. „Quant-Ø“ ist der nach Gewicht gemittelte Mittelwert unserer Faktor-Scores (Qualität, Wachstum, Momentum, Bewertung, Profitabilität, Revisionen, Risiko) über die abgedeckten Positionen; die Abdeckung steht dabei. Schwankung und größter Verlust aus den letzten drei Jahren der Tagesreihe. AV-Depot-fähig heißt: Basisinformationsblatt mit Risikoklasse höchstens 5 (§ 1 Abs. 1b AltZertG n. F.); welche ETFs ein Anbieter im AV-Depot anbietet, entscheidet er selbst.</p>
+  <p><b>Methode:</b> Wertentwicklung in Euro aus der NAV-Reihe des Anbieters; kein Wert, wenn der Fonds jünger ist als der Zeitraum. Der Quant-Gesamtwert eines ETFs ist der nach Gewicht gemittelte Gesamtwert unserer Quant-Analyse (Durchschnitt aus Qualität, Wachstum, Momentum, Bewertung, Profitabilität, Revisionen, Risiko) über die Positionen, für die es ihn gibt; der gemessene Anteil steht immer dabei. Bewertungskennzahlen (KGV, EV/Umsatz, EV/EBITDA, KBV) sind gewichtete harmonische Mittel, FCF-Rendite ein gewichtetes Mittel. Schwankung und größter Verlust aus den letzten drei Jahren der Tagesreihe. AV-Depot-fähig heißt: Basisinformationsblatt mit Risikoklasse höchstens 5 (§ 1 Abs. 1b AltZertG n. F.); welche ETFs ein Anbieter im AV-Depot anbietet, entscheidet er selbst.</p>
   <p><b>Frühere Wertentwicklung ist kein verlässlicher Indikator für künftige Ergebnisse.</b> Keine Anlageberatung, keine Empfehlung.</p>
 </div></footer>
 
@@ -265,15 +265,25 @@ function list() {
 function bars(items, max, fmt = (v) => nf(v, 1) + " %") {
   return `<div class="rows">${items.map(([n, v]) => `<div class="r"><span class="n" title="${esc(n)}">${esc(n)}</span><div class="trk"><i class="${v < 0 ? "neg" : ""}" style="left:0;width:${Math.min(100, Math.abs(v) / max * 100)}%"></i></div><span>${fmt(v)}</span></div>`).join("")}</div>`;
 }
+function cover(qc, fc) {
+  const q = qc || 0, f = Math.max(fc || 0, q);
+  return `${bars([["Quant-Wert", q], ["Geschäftszahlen", f], ["Ohne Daten", Math.max(0, 100 - f)]], 100, (v) => nf(v, 0) + " %")}<p class="note">Quant-Werte und Geschäftszahlen gibt es heute für US-Aktien. Europäische, japanische oder chinesische Aktien sowie Anleihen zählen als „ohne Abdeckung“.</p>`;
+}
+function multiples(h) {
+  const ys = { e: [0, 0], s: [0, 0], b: [0, 0], k: [0, 0], f: [0, 0] };
+  for (const [fi, w] of h) { const y = F[fi].y; if (!y) continue; for (const k in ys) if (y[k] != null) { ys[k][0] += y[k] * w; ys[k][1] += w; } }
+  const hm = (k) => { const [a, b] = ys[k]; const v = b ? a / b : null; return v > 0 ? 1 / v : null; };
+  return { kgv: hm("e"), evs: hm("s"), eve: hm("b"), kbv: hm("k"), fcf: ys.f[1] ? ys.f[0] / ys.f[1] * 100 : null, abd: ys.e[1] };
+}
 function factorAvg(h) {
   const sum = FAK.map(() => [0, 0]);
   for (const [fi, w] of h) { const fx = F[fi].fx; if (!fx) continue; fx.forEach((v, j) => { if (v != null) { sum[j][0] += v * w; sum[j][1] += w; } }); }
   return FAK.map((k, j) => [FXL[k], sum[j][1] ? sum[j][0] / sum[j][1] : null]);
 }
 function holdTable(h, total, eurValue) {
-  return `<div class="scroll"><table><thead><tr><th>Position</th><th class="r">Gewicht</th>${eurValue ? '<th class="r">Betrag</th>' : ""}<th class="r">Quant-Ø</th><th class="r hide-s">KGV</th><th class="r hide-s">Umsatz­wachstum</th><th class="r hide-s">Marge</th></tr></thead><tbody>${h.map(([fi, w, extra]) => { const f = F[fi]; return `<tr style="cursor:default">
+  return `<div class="scroll"><table><thead><tr><th>Position</th><th class="r">Gewicht</th>${eurValue ? '<th class="r">Betrag</th>' : ""}<th class="r">Quant</th><th class="r hide-s">KGV</th><th class="r hide-s">EV/Umsatz</th><th class="r hide-s">Umsatz­wachstum</th><th class="r hide-s">Marge</th></tr></thead><tbody>${h.map(([fi, w, extra]) => { const f = F[fi]; return `<tr style="cursor:default">
     <td><div class="nm">${f.h ? `<a href="https://research.visionuniverse.de${esc(f.h)}" target="_blank" rel="noopener">${esc(f.n)}</a>` : esc(f.n)}</div><div class="sub">${[f.t, f.s, f.l].filter(Boolean).map(esc).join(" · ")}${extra || ""}</div></td>
-    <td class="r">${nf(w)} %</td>${eurValue ? `<td class="r">${eur(eurValue * w / 100)}</td>` : ""}<td class="r">${qbox(f.q)}</td><td class="r hide-s">${f.kgv ? nf(f.kgv, 1) : "–"}</td><td class="r hide-s">${f.wg == null ? "–" : pct(f.wg, 0)}</td><td class="r hide-s">${f.mg == null ? "–" : nf(f.mg, 0) + " %"}</td></tr>`; }).join("")}</tbody></table></div>`;
+    <td class="r">${nf(w)} %</td>${eurValue ? `<td class="r">${eur(eurValue * w / 100)}</td>` : ""}<td class="r">${qbox(f.q)}</td><td class="r hide-s">${f.kgv ? nf(f.kgv, 1) : "–"}</td><td class="r hide-s">${f.evs ? nf(f.evs, 1) : "–"}</td><td class="r hide-s">${f.wg == null ? "–" : pct(f.wg, 0)}</td><td class="r hide-s">${f.mg == null ? "–" : nf(f.mg, 0) + " %"}</td></tr>`; }).join("")}</tbody></table></div>`;
 }
 async function detail(isin) {
   const r = byI.get(isin), el = $("#v-etf");
@@ -285,14 +295,14 @@ async function detail(isin) {
   const perf = Object.entries(PL).map(([k, l]) => [l, r.p[k]]).filter(([, v]) => v != null);
   const maxP = Math.max(1, ...perf.map(([, v]) => Math.abs(v)));
   el.innerHTML = `<button class="back" id="bk">← Alle ETFs</button>
-    <div style="margin:10px 0 6px" class="dots">${r.av ? '<span style="background:var(--lime);color:var(--on)">AV-Depot-fähig</span>' : r.s ? `<span>Risikoklasse ${r.s}: nicht AV-Depot-fähig</span>` : "<span>Risikoklasse unbekannt</span>"}${r.tr ? "<span>Bei Trade Republic handelbar</span>" : ""}${r.g.includes("trade-republic") ? "<span>TR-Kostenerstattung im AV-Depot</span>" : ""}${r.g.includes("scalable-capital") ? "<span>Scalable-Rentenbonus</span>" : ""}${r.sw ? "<span>Swap-ETF</span>" : ""}</div>
+    <div style="margin:10px 0 6px" class="dots">${r.av ? '<span style="background:var(--lime);color:var(--on)">AV-Depot-fähig</span>' : r.s ? `<span>Risikoklasse ${r.s}: nicht AV-Depot-fähig</span>` : "<span>Risikoklasse unbekannt</span>"}${r.tr ? "<span>Bei Trade Republic handelbar</span>" : ""}${r.nx ? "<span>Nicht an Xetra, nur außerbörslich (z. B. Trade Republic)</span>" : ""}${r.g.includes("trade-republic") ? "<span>TR-Kostenerstattung im AV-Depot</span>" : ""}${r.g.includes("scalable-capital") ? "<span>Scalable-Rentenbonus</span>" : ""}${r.sw ? "<span>Swap-ETF</span>" : ""}</div>
     <h1 style="font-size:clamp(28px,4vw,44px)">${esc(r.n)}</h1>
     <p class="lead">${esc(EM[r.e] || r.e)} · ${esc(r.i)}${r.k ? " · " + esc(r.k) : ""} · ${r.hn.toLocaleString("de-DE")} Positionen${d.st ? ", Stand " + new Date(d.st).toLocaleDateString("de-DE") : ""}</p>
     <div class="hero">
       <div class="panel"><h3>Wertentwicklung in Euro${r.st ? " · Stand " + new Date(r.st).toLocaleDateString("de-DE") : ""}</h3>
         ${perf.length ? bars(perf, maxP, (v) => pct(v)) : '<p class="note">Keine NAV-Reihe vom Anbieter.</p>'}
         <p class="note">${r.pa.sb != null ? `Seit ${new Date(r.sb).toLocaleDateString("de-DE")}: ${nf(r.pa.sb, 1)} % pro Jahr. ` : ""}${r.pi ? esc(r.pi) + ". " : ""}${r.ri ? `Schwankung ${nf(r.ri.vol, 1)} % p. a., größter Verlust ${nf(r.ri.mdd, 1)} % (letzte ${nf(r.ri.jahre, 0)} Jahre).` : ""}</p></div>
-      <div class="qpanel"><div><h3>Quant-Ø der Positionen</h3><div class="big">${r.q == null ? "–" : Math.round(r.q)}</div><p style="margin:6px 0 0;font-size:14px">${r.q == null ? "Keine US-Aktien mit Quant-Faktoren im Bestand." : `Abgedeckt: ${nf(r.qc, 0)} % des Fondsgewichts`}</p></div>
+      <div class="qpanel"><div><h3>Quant-Gesamtwert der Positionen</h3><div class="big">${r.q == null ? "–" : Math.round(r.q)}</div><p style="margin:6px 0 0;font-size:14px">${r.q == null ? "Keine Aktien mit Quant-Wert im Bestand." : `Gewichteter Gesamtwert, gemessen an ${nf(r.qc, 0)} % des Fonds`}</p></div>
         <div class="fx">${bars(fa.filter(([, v]) => v != null), 100, (v) => Math.round(v))}</div></div>
     </div>
     <div class="grid3" style="margin-bottom:16px">
@@ -306,6 +316,10 @@ async function detail(isin) {
         <dt>Fondswährung</dt><dd>${esc(r.w || "–")}</dd><dt>Auflage</dt><dd>${r.au ? new Date(r.au).toLocaleDateString("de-DE") : "–"}</dd><dt>An Xetra seit</dt><dd>${esc(r.x || "–")}</dd></dl>
         <p style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="toPf">Ins Depot-Röntgen</button><button class="btn g" id="toCmp">Vergleichen</button></p></div>
       <div class="panel"><h3>Branchen</h3>${bars(r.se, Math.max(...r.se.map(([, v]) => v), 1))}<h3 style="margin-top:14px">Länder</h3>${bars(r.la, Math.max(...r.la.map(([, v]) => v), 1))}</div>
+    </div>
+    <div class="grid2" style="margin-bottom:16px">
+      <div class="panel"><h3>Bewertung der Aktien im ETF (gewichtet)</h3>${r.mu && r.mu.kgv ? `<dl class="facts"><dt>KGV</dt><dd>${nf(r.mu.kgv, 1)}</dd><dt>EV/Umsatz</dt><dd>${r.mu.evs ? nf(r.mu.evs, 1) : "–"}</dd><dt>EV/EBITDA</dt><dd>${r.mu.eve ? nf(r.mu.eve, 1) : "–"}</dd><dt>KBV</dt><dd>${r.mu.kbv ? nf(r.mu.kbv, 1) : "–"}</dd><dt>Free-Cashflow-Rendite</dt><dd>${r.mu.fcf == null ? "–" : nf(r.mu.fcf, 1) + " %"}</dd></dl><p class="note">Gemessen an ${nf(r.mu.abd, 0)} % des Fonds.</p>` : '<p class="note">Für diesen ETF liegen keine Bewertungsdaten der Positionen vor.</p>'}</div>
+      <div class="panel"><h3>Abdeckung durch Vision Universe</h3>${cover(r.qc, r.fc)}</div>
     </div>
     <div class="panel"><h3>Positionen${r.sw ? " · Swap-ETF: Ersatzkorb, nicht der Index" : ""}</h3>${h.length ? holdTable(h.slice(0, 100)) : '<p class="note">Der Anbieter liefert keine Bestände.</p>'}
       ${h.length > 100 ? `<p class="note">Die 100 größten von ${r.hn.toLocaleString("de-DE")} Positionen.</p>` : ""}</div>`;
@@ -359,6 +373,8 @@ async function renderPf() {
   const lk = parts.reduce((s, x) => s + ((x.r?.lk ?? x.r?.t ?? 0) + (x.r?.tk ?? 0)) * x.share, 0);
   let qw = 0, qs = 0; for (const [fi, w] of h) { if (F[fi].q != null) { qw += w; qs += F[fi].q * w; } }
   const fa = factorAvg(h);
+  const mu = multiples(h);
+  let fw = 0; for (const [fi, w] of h) { const f = F[fi]; if (f.y || f.kgv != null || f.wg != null) fw += w; }
   const doubled = h.filter(([fi]) => src.get(fi).length > 1);
   const doubledW = doubled.reduce((s, [, w]) => s + w, 0);
   const top10 = h.slice(0, 10).reduce((s, [, w]) => s + w, 0);
@@ -370,7 +386,7 @@ async function renderPf() {
   // Überschneidung je Paar: Summe der kleineren Gewichte
   const mats = parts.map((a) => parts.map((b) => { if (a === b) return null; const mb = new Map(b.d.h); let s = 0; for (const [fi, w] of a.d.h) if (mb.has(fi)) s += Math.min(w, mb.get(fi)) / 100; return s; }));
   out.innerHTML = `<div class="kpis">
-      <div class="kpi l"><b>${qw ? Math.round(qs / qw) : "–"}</b><span>Quant-Ø des Depots (${nf(qw, 0)} % abgedeckt)</span></div>
+      <div class="kpi l"><b>${qw ? Math.round(qs / qw) : "–"}</b><span>Quant-Gesamtwert des Depots (gemessen an ${nf(qw, 0)} %)</span></div>
       <div class="kpi"><b>${nf(doubledW, 1)} %</b><span>Gewicht in Aktien, die in mehreren ETFs stecken</span></div>
       <div class="kpi"><b>${nf(top10, 1)} %</b><span>Anteil der 10 größten Positionen</span></div>
       <div class="kpi"><b>${eur(total * lk / 100)}</b><span>Kosten pro Jahr (Ø ${nf(lk, 2)} %, TER ${nf(ter, 2)} %)</span></div>
@@ -380,6 +396,8 @@ async function renderPf() {
       <div class="panel"><h3>Größte Positionen im Gesamtdepot</h3>${bars(h.slice(0, 12).map(([fi, w]) => [F[fi].n, w]), h[0]?.[1] || 1)}</div>
       <div class="panel"><h3>Faktor-Profil (gewichtet)</h3>${bars(fa.filter(([, v]) => v != null), 100, (v) => Math.round(v))}
         <p class="note">Mittel unserer Faktor-Scores über die US-Positionen mit Quant-Daten.</p></div>
+      <div class="panel"><h3>Bewertung des Depots (gewichtet)</h3>${mu.kgv ? `<dl class="facts"><dt>KGV</dt><dd>${nf(mu.kgv, 1)}</dd><dt>EV/Umsatz</dt><dd>${mu.evs ? nf(mu.evs, 1) : "–"}</dd><dt>EV/EBITDA</dt><dd>${mu.eve ? nf(mu.eve, 1) : "–"}</dd><dt>KBV</dt><dd>${mu.kbv ? nf(mu.kbv, 1) : "–"}</dd><dt>Free-Cashflow-Rendite</dt><dd>${mu.fcf == null ? "–" : nf(mu.fcf, 1) + " %"}</dd></dl><p class="note">Gemessen an ${nf(mu.abd, 0)} % des Depots.</p>` : '<p class="note">Keine Bewertungsdaten.</p>'}</div>
+      <div class="panel"><h3>Abdeckung durch Vision Universe</h3>${cover(qw, fw)}</div>
       <div class="panel"><h3>Branchen</h3>${bars(top(sek), Math.max(...Object.values(sek), 1))}</div>
       <div class="panel"><h3>Länder</h3>${bars(top(land), Math.max(...Object.values(land), 1))}</div>
     </div>
@@ -411,12 +429,12 @@ async function renderCmp() {
       <p style="margin:6px 0 0">${nA.toLocaleString("de-DE")} gemeinsame Positionen. ${ov > 60 ? "Die beiden ETFs decken weitgehend dasselbe ab." : ov > 25 ? "Deutliche Überschneidung." : "Die beiden ETFs ergänzen sich."}</p></div></div>
     <div class="panel scroll"><table style="table-layout:fixed"><colgroup><col style="width:34%"><col><col></colgroup><thead><tr><th></th><th class="r" style="white-space:normal">${esc(A.n)}</th><th class="r" style="white-space:normal">${esc(B.n)}</th></tr></thead><tbody>
       ${row("TER", A.t == null ? "–" : nf(A.t) + " %", B.t == null ? "–" : nf(B.t) + " %")}
-      ${row("Risikoklasse", A.s ?? "–", B.s ?? "–")}${row("Quant-Ø", qbox(A.q), qbox(B.q))}
+      ${row("Risikoklasse", A.s ?? "–", B.s ?? "–")}${row("Quant-Gesamtwert", qbox(A.q), qbox(B.q))}${row("KGV (gewichtet)", A.mu?.kgv ? nf(A.mu.kgv, 1) : "–", B.mu?.kgv ? nf(B.mu.kgv, 1) : "–")}${row("EV/Umsatz", A.mu?.evs ? nf(A.mu.evs, 1) : "–", B.mu?.evs ? nf(B.mu.evs, 1) : "–")}
       ${["1J", "3J", "5J"].map((k) => row(PL[k], pct(A.p[k]), pct(B.p[k]))).join("")}
       ${row("Schwankung (3 J.)", A.ri ? nf(A.ri.vol, 1) + " %" : "–", B.ri ? nf(B.ri.vol, 1) + " %" : "–")}${row("Größter Verlust", A.ri ? nf(A.ri.mdd, 1) + " %" : "–", B.ri ? nf(B.ri.mdd, 1) + " %" : "–")}
       ${row("Positionen", A.hn.toLocaleString("de-DE"), B.hn.toLocaleString("de-DE"))}${row("Volumen", vol(A.v), vol(B.v))}
     </tbody></table></div></div>
-    <div class="panel"><h3>Größte gemeinsame Positionen</h3><div class="scroll"><table><thead><tr><th>Position</th><th class="r">Gewicht A</th><th class="r">Gewicht B</th><th class="r">Quant-Ø</th></tr></thead><tbody>
+    <div class="panel"><h3>Größte gemeinsame Positionen</h3><div class="scroll"><table><thead><tr><th>Position</th><th class="r">Gewicht A</th><th class="r">Gewicht B</th><th class="r">Quant</th></tr></thead><tbody>
       ${common.slice(0, 30).map(([fi, a, b]) => `<tr style="cursor:default"><td class="nm">${esc(F[fi].n)}</td><td class="r">${nf(a)} %</td><td class="r">${nf(b)} %</td><td class="r">${qbox(F[fi].q)}</td></tr>`).join("") || '<tr><td colspan="4" class="note">Keine gemeinsamen Positionen.</td></tr>'}
     </tbody></table></div></div>`;
 }
@@ -470,8 +488,9 @@ fetch("etfs.json").then((r) => r.json()).then(async (d) => {
   $("#kpis").innerHTML = `<div class="kpi l"><b>${E.length.toLocaleString("de-DE")}</b><span>ETFs erfasst (von ${d.xetra.toLocaleString("de-DE")} an Xetra)</span></div>
     <div class="kpi"><b>${n((r) => r.av)}</b><span>AV-Depot-fähig (Risikoklasse ≤ 5)</span></div>
     <div class="kpi"><b>${n((r) => r.tr)}</b><span>bei Trade Republic handelbar</span></div>
+    <div class="kpi"><b>${n((r) => r.nx)}</b><span>davon nur außerbörslich, nicht an Xetra</span></div>
     <div class="kpi"><b>${n((r) => r.hn)}</b><span>mit allen Positionen</span></div>
-    <div class="kpi"><b>${n((r) => r.q != null)}</b><span>mit Quant-Ø der Aktien</span></div>`;
+    <div class="kpi"><b>${n((r) => r.q != null)}</b><span>mit Quant-Gesamtwert der Aktien</span></div>`;
   const ems = [...new Set(E.map((r) => r.e))].sort((a, b) => (EM[a] || a).localeCompare(EM[b] || b));
   $("#em").innerHTML = '<option value="">Alle Anbieter</option>' + ems.map((e) => `<option value="${esc(e)}">${esc(EM[e] || e)} (${n((r) => r.e === e)})</option>`).join("");
   let t;

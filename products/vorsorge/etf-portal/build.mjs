@@ -61,6 +61,10 @@ function firm(p) {
       f.fx = FACT.map((x) => (rec.factors?.[x]?.score == null ? null : Math.round(rec.factors[x].score)));
       f.mc = rec.marketCap ? Math.round(rec.marketCap / 1e6) : null;
       const ey = comp(rec, "value", "earningsYield"); f.kgv = ey > 0 ? r2(1 / ey) : null;
+      // Bewertung: Renditen aus dem Quant-Wert-Faktor (Kennzahl je Unternehmenswert bzw. Marktwert)
+      f.y = { e: ey, s: comp(rec, "value", "salesYield"), b: comp(rec, "value", "ebitdaYield"), k: comp(rec, "value", "bookToMarket"), f: comp(rec, "value", "fcfYield") };
+      const inv = (v) => (v > 0 ? r2(1 / v) : null);
+      f.evs = inv(f.y.s); f.eve = inv(f.y.b); f.kbv = inv(f.y.k); f.fcf = f.y.f == null ? null : r2(f.y.f * 100);
       f.wg = r2((comp(rec, "growth", "revenueGrowthTtmYoy") ?? NaN) * 100);
       f.mg = r2((comp(rec, "profitability", "operatingMarginTtm") ?? NaN) * 100);
       f.asOf = rec.asOf;
@@ -105,6 +109,11 @@ const rows = fonds.map((f) => {
   (shards[sk] ||= {})[f.isin] = { h, r: rest, n: pos.length, st: best[f.isin]?.stand || null };
   // ETF-Quant: gewichteter Mittelwert der Faktor-Mittelwerte ueber abgedeckte Positionen
   let qw = 0, qs = 0; for (const [fi, w] of h) { const q = firmen[fi].q; if (q != null) { qw += w; qs += q * w; } }
+  let fw = 0; const ys = { e: [0, 0], s: [0, 0], b: [0, 0], k: [0, 0], f: [0, 0] };
+  for (const [fi, w] of h) { const F = firmen[fi]; if (F.kgv != null || F.wg != null || F.mg != null || F.y) fw += w;
+    if (F.y) for (const k of Object.keys(ys)) if (F.y[k] != null && isFinite(F.y[k])) { ys[k][0] += F.y[k] * w; ys[k][1] += w; } }
+  const hm = (k) => { const [a, b] = ys[k]; const y = b ? a / b : null; return y > 0 ? r2(1 / y) : null; };
+  const mult = { kgv: hm("e"), evs: hm("s"), eve: hm("b"), kbv: hm("k"), fcf: ys.f[1] ? r2(ys.f[0] / ys.f[1] * 100) : null, abd: total ? r2(ys.e[1] / 100 / total * 100) : null };
   const land = {}, sektor = {};
   // Laender/Branchen ueber alle Positionen (nicht nur die gespeicherten), Firmenstamm wo vorhanden
   pos.forEach((p, j) => { const F = j < h.length ? firmen[h[j][0]] : null; const w = p.gewicht * 100;
@@ -115,16 +124,17 @@ const rows = fonds.map((f) => {
   return {
     i: f.isin, k: f.kuerzel, n: f.name, e: f.emittent, g: f.gruppen || [], t: r2(f.ter), lk: r2(f.laufendeKosten), tk: r2(f.transaktionskosten),
     s: f.sri, av: f.avdGeeignet, sw: f.swap, rp: f.replikation, ev: f.ertragsverwendung, v: vol ? Math.round(vol / 1e6) : null, w: f.waehrung, au: f.auflage, x: f.xetraErsterHandel, kid: f.kidUrl,
-    tr: lsx.has(f.isin),
+    tr: lsx.has(f.isin) || !!f.nurTradeRepublic, nx: !!f.nurTradeRepublic,
     p: Object.fromEntries(K.map((k) => [k, z[k]?.prozent ?? null])), pa: { "3J": z["3J"]?.proJahr ?? null, "5J": z["5J"]?.proJahr ?? null, "10J": z["10J"]?.proJahr ?? null, sb: z.seitBeginn?.proJahr ?? null },
     sb: z.seitBeginn?.von || null, st: f.wertentwicklung?.stichtag || null, pi: f.wertentwicklung?.hinweis || null,
-    hn: pos.length, q: qw ? r2(qs / qw) : null, qc: total ? r2((qw / 100) / total * 100) : null, top10: r2(pos.slice(0, 10).reduce((s, p) => s + p.gewicht, 0)),
+    hn: pos.length, q: qw ? r2(qs / qw) : null, qc: total ? r2((qw / 100) / total * 100) : null, fc: total ? r2((fw / 100) / total * 100) : null, mu: mult, top10: r2(pos.slice(0, 10).reduce((s, p) => s + p.gewicht, 0)),
     la: topN(land), se: topN(sektor), ri: risiko(navs[f.isin]),
   };
 });
+for (const f of firmen) { if (f.y) { f.y = Object.fromEntries(Object.entries(f.y).map(([k, v]) => [k, v == null ? null : Math.round(v * 1e5) / 1e5])); } }
 mkdirSync(out + "/h", { recursive: true });
 for (const [k, v] of Object.entries(shards)) writeFileSync(`${out}/h/${k}.json`, JSON.stringify(v));
-writeFileSync(out + "/etfs.json", JSON.stringify({ stand: new Date().toISOString().slice(0, 10), xetra: 3160, rows }));
+writeFileSync(out + "/etfs.json", JSON.stringify({ stand: new Date().toISOString().slice(0, 10), xetra: 3160, nurTr: fonds.filter((f) => f.nurTradeRepublic).length, rows }));
 writeFileSync(out + "/firmen.json", JSON.stringify({ faktoren: FACT, firmen }));
 const mit = firmen.filter((f) => f.t).length, mitQ = firmen.filter((f) => f.q != null).length;
 console.log("ETFs", rows.length, "Firmen", firmen.length, "mit Ticker", mit, "mit Quant", mitQ, "Schards", Object.keys(shards).length, "TR", rows.filter((r) => r.tr).length, "ETF mit Quant", rows.filter((r) => r.q != null).length);
