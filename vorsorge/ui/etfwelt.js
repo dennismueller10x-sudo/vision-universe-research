@@ -415,7 +415,7 @@
         '<div class="ew-list">' + same.map(function (x) { return row(x, { right: function (y) { return '<b class="ew-num">' + ter(y.t) + '</b><small>TER</small>'; } }); }).join("") + '</div></section>';
     }
     var dm = DM_BASE.concat([["Stand", esc("Anbieterdaten " + (d.pstand || "–") + ", Bestände " + (A && A.hstand || "–") + ", Register ESMA " + (L.meta.esmaStand || "–"))]]);
-    if (d.hsrc) dm.push(["Bestände", esc("Von der Schwester-Anteilsklasse " + d.hsrc + " desselben Fonds übernommen.")]);
+    if (d.hsrc) dm.push(["Bestände", esc(d.hart === "index" ? "Der ETF bildet den Index per Swap nach; sein Trägerkorb sagt über den Index wenig. Gezeigt werden die Indexbestände des größten physischen ETF desselben Index (" + d.hsrc + ")." : "Von der Schwester-Anteilsklasse " + d.hsrc + " desselben Fonds übernommen.")]);
     VS.dm(dm, L.meta.generatedAt);
     document.title = shortName(r.n) + " · ETF — Vision Universe®";
   }

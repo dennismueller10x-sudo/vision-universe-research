@@ -27,6 +27,8 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 import { land as normLand, sektor as normSektor } from "./lib/ucits-norm.mjs";
+import { splitBereinigt } from "../../../scripts/vorsorge/lsx-prices.mjs";
+import { performance as perfOf } from "../../../scripts/vorsorge/lib/performance.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
 const require = createRequire(import.meta.url);
@@ -37,6 +39,8 @@ const r2 = (v) => (v == null || !Number.isFinite(v) ? null : Math.round(v * 100)
 export const SHARDS = 128;
 export const shardOf = (isin) => { let h = 0; for (const c of isin) h = (h * 31 + c.charCodeAt(0)) >>> 0; return String(h % SHARDS).padStart(3, "0"); };
 export const QUANT_MIN_COVER = 50;
+/** Synthetische Nachbildung (Swap): Anbieterangabe oder Name. */
+export const isSynth = (f, name) => !!(f?.swap === true || /synth|swap/i.test(f?.replikation || "") || /\bswap\b/i.test(name || ""));
 /** Quant-Durchschnitt nur, wenn mindestens 50 % des Fondsgewichts einen Quant-Wert haben (Owner 18.12.2026); der ETF bleibt sonst gelistet. */
 export const quantSichtbar = (qw, qc) => qw > 0 && qc >= QUANT_MIN_COVER;
 const MAXPOS = 600;
@@ -104,13 +108,17 @@ export function cleanName(n) {
 const KEEP = new Set(["ETF", "UCITS", "MSCI", "S&P", "USA", "EUR", "USD", "GBP", "CHF", "ESG", "SRI", "DAX", "MDAX", "SDAX", "TECDAX", "EM", "EMU", "ACWI", "IMI", "FTSE", "STOXX", "II", "III", "IV", "AG", "PLC", "ETC", "REIT", "ICE", "JPM", "BNP", "UBS", "HSBC", "SPDR", "PEA", "CTB", "PAB", "ESTR", "NASDAQ", "DJ", "CSI", "OMX", "ATX", "SMI", "SLI", "SPI", "AI", "US", "UK", "DE"]);
 function titleCase(n) {
   if (/[a-z]/.test(n)) return n;
-  return n.split(/(\s+)/).map((w) => (KEEP.has(w.replace(/[^A-Z&]/g, "")) || w.length <= 2 || /\d/.test(w) ? w : w.charAt(0) + w.slice(1).toLowerCase())).join("");
+  return n.split(/(\s+)/).map((w) => { const core = w.replace(/[^A-Z&]/g, ""); return KEEP.has(core) || core.length <= 2 || /\d/.test(w) ? w : w.replace(/[A-Z]+/, (x) => x.charAt(0) + x.slice(1).toLowerCase()).replace(/(?<=[a-z])[A-Z]+/g, (x) => x.toLowerCase()); }).join("");
 }
 /** Anbietername vor ESMA-Name; abgekuerzte Boersen-Kurznamen ("XTR.DAX 1C") durch den ESMA-Namen ersetzen. */
 export function pickName(collectorName, esmaName) {
-  const c = collectorName ? String(collectorName).trim() : "";
-  const abgekuerzt = !c || (/^[A-Z0-9 .()+\-&\/]+$/.test(c) && /\./.test(c));
-  if (!abgekuerzt) return c;
+  const c = collectorName ? String(collectorName).replace(/&amp;/g, "&").trim() : "";
+  const gross = !/[a-z]/.test(c);
+  const abgekuerzt = !c || (gross && (/\./.test(c) || /\b\w+\([A-Z]+\)-/.test(c) || (c.split(/\s+/).length <= 3 && /\d/.test(c))));
+  if (!abgekuerzt) return gross ? titleCase(cleanName(c)) : c;
+  /* "Xtrackers (IE) Plc - Xtrackers MSCI World" -> "Xtrackers MSCI World" */
+  const dash = esmaName ? /^(\S+)\b.*?\s-\s(\1\b.*)$/i.exec(String(esmaName)) : null;
+  if (dash) esmaName = dash[2];
   return esmaName ? titleCase(cleanName(esmaName).replace(/\s+(Reg\.?\s*Shs|Inhaber-Anteile).*$/i, "")) : c;
 }
 /** Kurzname fuer Karten: ohne "UCITS ETF", Anteilsklasse und Waehrungszusatz. */
@@ -258,13 +266,36 @@ async function main() {
   const known = new Set(universe.map((r) => r.isin));
   for (const [isin, f] of fonds) if (!known.has(isin)) universe.push({ isin, name: f.name, waehrung: f.waehrung, lsx: false, gettex: false, xetra: true, tradegate: false, nurAnbieter: true });
 
+  /* Swap-ETFs melden ihren Traegerkorb, nicht den Index: Bestaende vom groessten physischen ETF desselben Index. */
+  const ixPhys = new Map();
+  for (const u of universe) {
+    const f = fonds.get(u.isin);
+    if (!f || !best[u.isin]?.positionen?.length) continue;
+    const nm = pickName(f.name, u.nurAnbieter ? null : u.name);
+    if (isSynth(f, nm)) continue;
+    const ix = T.classify(nm, { index: f.index }).indexKey, vol = eur(f.fondsvolumen, f.waehrung) || 0;
+    if (ix && (!ixPhys.has(ix) || ixPhys.get(ix)[1] < vol)) ixPhys.set(ix, [u.isin, vol]);
+  }
+
   for (const u of universe) {
     const f = fonds.get(u.isin) || null;
-    const lx = lsx[u.isin] && lsx[u.isin].perf ? lsx[u.isin] : null;
+    let lx = lsx[u.isin] && lsx[u.isin].perf ? lsx[u.isin] : null;
+    // Aeltere Kursdateien ohne Split-Bereinigung: auf den Wochenwerten nachholen; Zeitraeume vor dem Split neu rechnen.
+    if (lx && !lx.splits && lx.reihe?.length > 1) {
+      const { s, splits } = splitBereinigt(lx.reihe);
+      if (splits.length) {
+        const neu = perfOf(s).zeitraeume, first = splits.map((x) => x[0]).sort()[0], z = { ...lx.perf.zeitraeume };
+        for (const k of Object.keys(z)) if (z[k] && z[k].von < first) z[k] = neu[k] ?? null;
+        lx = { ...lx, reihe: s, splits, perf: { ...lx.perf, zeitraeume: z } };
+      }
+    }
+    const nm0 = pickName(f?.name, u.nurAnbieter ? null : u.name);
+    const ixSwap = isSynth(f, nm0) ? ixPhys.get(T.classify(nm0, { index: f?.index }).indexKey)?.[0] : null;
     let sib = null;
-    if (!best[u.isin]?.positionen?.length) sib = (u.lei && byLei.get(u.lei)) || byName.get(nameKey(f?.name || u.name)) || null;
+    if (ixSwap && ixSwap !== u.isin) sib = ixSwap;
+    else if (!best[u.isin]?.positionen?.length) sib = (u.lei && byLei.get(u.lei)) || byName.get(nameKey(f?.name || u.name)) || null;
     if (sib === u.isin) sib = null;
-    const src = best[u.isin]?.positionen?.length ? u.isin : sib;
+    const src = sib && ixSwap === sib ? sib : best[u.isin]?.positionen?.length ? u.isin : sib;
     if (src && !analysed.has(src)) analysed.set(src, analyse(src));
     const A = src ? analysed.get(src) : null;
     const name = pickName(f?.name, u.nurAnbieter ? null : u.name);
@@ -295,7 +326,7 @@ async function main() {
     (detail[sk] ||= {})[u.isin] = {
       kid: f?.kidUrl || null, kidStand: f?.kidStand || null, idx: f?.index || null, halte: f?.haltedauerJahre ?? null,
       perf: zz, pstand: navOk ? f.wertentwicklung.stichtag : lx?.perf?.stichtag || null, phinweis: f?.wertentwicklung?.hinweis || null,
-      serie, ri, h: src === u.isin ? A?.h || null : null, hsrc: src && src !== u.isin ? src : null,
+      serie, ri, h: src === u.isin ? A?.h || null : null, hsrc: src && src !== u.isin ? src : null, hart: src && src !== u.isin ? (src === ixSwap ? "index" : "klasse") : null,
       hstand: A?.stand || null, rest: A?.rest ?? null, fx: A?.fx || null, mu: A?.mu || null, top10: A?.top10 ?? null, la: A?.la || null, se: A?.se || null, kl: A?.kl || null,
       lsxName: lx?.name || null, esma: u.nurAnbieter ? null : { name: u.name, cfi: u.cfi, lei: u.lei },
     };

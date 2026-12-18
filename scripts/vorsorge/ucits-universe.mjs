@@ -66,8 +66,16 @@ export function parseFirds(xml) {
       out.set(isin, e);
     }
     if (venue) e.mics.add(venue);
+    const nm = unesc(/<FullNm>([\s\S]*?)<\/FullNm>/.exec(r)?.[1] || "");
+    if (nm && nm !== e.name && namePunkte(nm) > namePunkte(e.name)) e.name = nm;
   }
   return out;
+}
+
+/** Jeder Handelsplatz meldet seinen eigenen Namen; lesbare Langnamen (Kleinbuchstaben, wenige Abkuerzungspunkte) gewinnen. */
+export function namePunkte(n) {
+  const s = String(n || "");
+  return (/[a-z]/.test(s) ? 40 : 0) - 6 * (s.match(/\./g) || []).length - 3 * (s.match(/\b[A-Z][a-z]{0,3}\./g) || []).length + Math.min(s.length, 60) / 3;
 }
 
 export function isEtf(e) {

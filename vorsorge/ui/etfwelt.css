@@ -184,6 +184,8 @@
 .ew-tags i{font-style:normal;font-size:10.5px;font-weight:800;padding:3px 7px;border-radius:99px;background:var(--ew-track);color:var(--ew-ink)}
 .ew-tags i.l{background:#c8f531;color:#101318}
 .ew-cmpc__k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}
+.ew-cmpc__k .vu-chg{font-size:11px;height:22px;padding:0 6px;max-width:100%;justify-self:start;letter-spacing:-.02em}
+.ew-cmpc__k .vu-chg svg,.ew-cmpc__k .vu-chg i{display:none}
 .ew-cmpc__k>span{display:flex;flex-direction:column;gap:3px;min-width:0}
 .ew-cmpc__k small{font-size:10.5px;font-weight:700;color:var(--ew-mute)}
 .ew-cmpc__k b{font-size:13.5px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -268,12 +270,13 @@
 .ew-table thead th{font-size:12.5px;font-weight:800;line-height:1.25;vertical-align:bottom}
 .ew-table thead a{text-decoration:none}
 .ew-x{display:inline-grid;place-items:center;width:32px;height:32px;margin-left:4px;border:0;border-radius:99px;background:var(--ew-track);color:var(--ew-ink);font-size:18px;cursor:pointer}
-.ew-depot{display:grid;gap:6px;margin-top:14px}
+.ew-depot{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin-top:14px}
+.ew-dl .ew-x,.ew-dl .ew-mono{flex:none}
 .ew-dl{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:18px;background:var(--ew-card)}
 .ew-dl>span:not(.ew-mono){flex:1;min-width:0;display:flex;flex-direction:column}
 .ew-dl b{font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ew-dl small{font-size:11.5px;color:var(--ew-mute)}
-.ew-dl input{flex:none;width:96px;height:44px;padding:0 10px;border:1.5px solid var(--ew-hair);border-radius:12px;background:none;color:var(--ew-ink);font:800 15px/1 var(--vu-font,Inter,sans-serif);text-align:right}
+.ew-dl input{flex:none;width:84px;min-width:0;height:44px;padding:0 10px;border:1.5px solid var(--ew-hair);border-radius:12px;background:none;color:var(--ew-ink);font:800 15px/1 var(--vu-font,Inter,sans-serif);text-align:right}
 
 /* Hell: Bühne bleibt hell, wie Discover */
 :root:not([data-theme=dark]) .ew-hero,:root:not([data-theme=dark]) .ew-dhero{background:radial-gradient(120% 70% at 70% 8%,#eef7d2,#fff 62%) #fff;color:#000;--vu-ink:#000;--vu-mute:#5d636b;--ew-mute:#5d636b;box-shadow:inset 0 0 0 1px #e9e9e9}

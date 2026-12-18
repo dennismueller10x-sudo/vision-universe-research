@@ -94,3 +94,13 @@ test("UC-6 · Erzeuger: ETF ohne Anbieterdaten bleibt gelistet (Basisstufe), Qua
     assert.doesNotMatch(raw, /xetraErsterHandel|mnemonic/i, "keine Xetra-Referenzdaten");
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
+
+test("UC-7 · Kursreihen: Splits werden herausgerechnet, echte Schwankungen nicht", async () => {
+  const { splitBereinigt } = await import("../../../scripts/vorsorge/lsx-prices.mjs");
+  const a = splitBereinigt([["2025-12-10", 1160], ["2025-12-11", 1170], ["2025-12-12", 11.8], ["2025-12-15", 12]]);
+  assert.deepEqual(a.splits, [["2025-12-12", "100:1"]]);
+  assert.equal(a.s[0][1], 11.6);
+  const b = splitBereinigt([["2020-03-10", 100], ["2020-03-11", 58]]);
+  assert.deepEqual(b.splits, [], "-42 % ist ein Kurssturz, kein Split");
+  assert.equal(pickName("Invesco S&amp;P 500 UCITS ETF", null), "Invesco S&P 500 UCITS ETF");
+});

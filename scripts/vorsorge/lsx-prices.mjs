@@ -31,6 +31,23 @@ export async function lsxHistory(http, id) {
   return data.filter((p) => p && p[1] > 0).map(([t, v]) => [new Date(t).toISOString().slice(0, 10), +v.toFixed(6)]);
 }
 
+/** Aktiensplits der Boersennotiz herausrechnen: ein Sprung auf ein ganzzahliges Verhaeltnis (uebliche Verhaeltnisse 2:1 bis 1000:1, +-12 %)
+ *  zwischen zwei Punkten ist ein Split, keine Wertentwicklung. Frueheren Werte werden mit dem Faktor skaliert. */
+const SPLITS = [2, 3, 4, 5, 6, 8, 10, 15, 20, 25, 30, 40, 50, 100, 200, 250, 500, 1000];
+export function splitBereinigt(series) {
+  const s = series.map((p) => [p[0], p[1]]), splits = [];
+  for (let i = s.length - 1; i > 0; i--) {
+    const r = s[i][1] / s[i - 1][1];
+    if (r > 0.55 && r < 1.8) continue;
+    const n = r < 1 ? 1 / r : r, k = SPLITS.reduce((b, x) => (Math.abs(n / x - 1) < Math.abs(n / b - 1) ? x : b), 2);
+    if (Math.abs(n / k - 1) > 0.12) continue;
+    const f = r < 1 ? 1 / k : k;
+    for (let j = 0; j < i; j++) s[j][1] = +(s[j][1] * f).toFixed(6);
+    splits.push([s[i][0], r < 1 ? k + ":1" : "1:" + k]);
+  }
+  return { s, splits };
+}
+
 /** Wochenwerte (letzter Wert je ISO-Woche) fuer Kurven in der App. */
 export function weekly(series) {
   const out = [];
@@ -59,8 +76,8 @@ async function main() {
       try {
         const l = await lsxLookup(http, isin);
         if (!l) { out[isin] = { fehlt: true }; continue; }
-        const s = await lsxHistory(http, l.id);
-        out[isin] = { id: l.id, name: l.name, wkn: l.wkn, kat: l.kategorie, perf: s.length > 1 ? perf(s) : null, reihe: weekly(s) };
+        const { s, splits } = splitBereinigt(await lsxHistory(http, l.id));
+        out[isin] = { id: l.id, name: l.name, wkn: l.wkn, kat: l.kategorie, perf: s.length > 1 ? perf(s) : null, reihe: weekly(s), splits: splits.length ? splits : undefined };
       } catch (e) { fehler++; out[isin] = { fehler: e.message }; }
       if (++n % 100 === 0) { writeFileSync(file, JSON.stringify(out)); console.log(n, "von", todo.length, "Fehler", fehler); }
     }
