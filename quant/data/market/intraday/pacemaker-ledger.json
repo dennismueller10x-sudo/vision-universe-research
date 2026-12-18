@@ -10,74 +10,8 @@
     "blockMaxMs": 20700000,
     "branch": "main"
   },
-  "updatedAt": "2026-12-18T16:02:43.981Z",
+  "updatedAt": "2026-12-18T16:08:49.957Z",
   "cycles": [
-    {
-      "cycle": 6,
-      "runId": "50058628475",
-      "triggerAt": "2026-12-17T16:03:05.675Z",
-      "marketStateAtTrigger": "OPEN",
-      "localTimeAtTrigger": "11:03:05",
-      "fetchStartAt": "2026-12-17T16:03:05.676Z",
-      "fetchEndAt": "2026-12-17T16:21:23.510Z",
-      "session": "2026-12-17",
-      "written": 1679,
-      "requests": 1907,
-      "notPublishable": 178,
-      "addAt": "2026-12-17T16:21:23.511Z",
-      "commitAt": "2026-12-17T16:21:23.841Z",
-      "pushAt": "2026-12-17T16:21:26.787Z",
-      "sha": "8ba5902177",
-      "changed": true,
-      "ok": true,
-      "reason": null,
-      "parts": [
-        {
-          "part": 1,
-          "of": 3,
-          "fetchStartAt": "2026-12-17T16:03:05.676Z",
-          "fetchEndAt": "2026-12-17T16:09:07.630Z",
-          "ok": true,
-          "written": 567,
-          "requests": 636,
-          "sha": "3c585037a8",
-          "pushAt": "2026-12-17T16:09:11.826Z",
-          "changed": true
-        },
-        {
-          "part": 2,
-          "of": 3,
-          "fetchStartAt": "2026-12-17T16:09:11.826Z",
-          "fetchEndAt": "2026-12-17T16:15:13.701Z",
-          "ok": true,
-          "written": 550,
-          "requests": 636,
-          "sha": "efbfb6209c",
-          "pushAt": "2026-12-17T16:15:21.687Z",
-          "changed": true
-        },
-        {
-          "part": 3,
-          "of": 3,
-          "fetchStartAt": "2026-12-17T16:15:21.687Z",
-          "fetchEndAt": "2026-12-17T16:21:23.510Z",
-          "ok": true,
-          "written": 562,
-          "requests": 635,
-          "sha": "8ba5902177",
-          "pushAt": "2026-12-17T16:21:26.787Z",
-          "changed": true
-        }
-      ],
-      "snapshotAt": "2026-12-17T16:21:23.500Z",
-      "pushed": true,
-      "watchdog": {
-        "verdict": "FAIL",
-        "codes": [
-          "auslieferungZuWeitHinterher"
-        ]
-      }
-    },
     {
       "cycle": 7,
       "runId": "50058628475",
@@ -1386,10 +1320,10 @@
       "written": 1670,
       "requests": 1910,
       "notPublishable": 185,
-      "addAt": "2026-12-18T15:56:37.704Z",
-      "commitAt": "2026-12-18T15:56:38.074Z",
-      "pushAt": "2026-12-18T15:56:41.782Z",
-      "sha": "ed7b12b5cb",
+      "addAt": "2026-12-18T16:02:43.981Z",
+      "commitAt": "2026-12-18T16:02:44.336Z",
+      "pushAt": "2026-12-18T16:02:47.427Z",
+      "sha": "0f48d3a100",
       "changed": true,
       "ok": true,
       "reason": null,
@@ -1425,11 +1359,52 @@
           "fetchEndAt": "2026-12-18T16:02:43.980Z",
           "ok": true,
           "written": 556,
-          "requests": 636
+          "requests": 636,
+          "sha": "0f48d3a100",
+          "pushAt": "2026-12-18T16:02:47.427Z",
+          "changed": true
         }
       ],
       "snapshotAt": "2026-12-18T16:02:43.969Z",
-      "pushed": true
+      "pushed": true,
+      "watchdog": {
+        "verdict": "WARNING",
+        "codes": [
+          "auslieferungVerspaetet"
+        ]
+      }
+    },
+    {
+      "cycle": 6,
+      "runId": "50300381976",
+      "triggerAt": "2026-12-18T16:02:47.885Z",
+      "marketStateAtTrigger": "OPEN",
+      "localTimeAtTrigger": "11:02:47",
+      "fetchStartAt": "2026-12-18T16:02:47.885Z",
+      "fetchEndAt": "2026-12-18T16:08:49.957Z",
+      "session": "2026-12-18",
+      "written": 558,
+      "requests": 637,
+      "notPublishable": 55,
+      "addAt": null,
+      "commitAt": null,
+      "pushAt": null,
+      "sha": null,
+      "changed": false,
+      "ok": true,
+      "reason": null,
+      "parts": [
+        {
+          "part": 1,
+          "of": 3,
+          "fetchStartAt": "2026-12-18T16:02:47.885Z",
+          "fetchEndAt": "2026-12-18T16:08:49.957Z",
+          "ok": true,
+          "written": 558,
+          "requests": 637
+        }
+      ],
+      "snapshotAt": "2026-12-18T16:08:49.946Z"
     }
   ]
 }
