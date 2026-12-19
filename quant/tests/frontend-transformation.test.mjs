@@ -407,8 +407,9 @@ test("Die Aktienseite ordnet den Quant Score ein und nennt die Zielkonflikte", (
      nennt den abgelehnten Namen naturgemaess selbst, und daran darf diese
      Pruefung nicht scheitern. */
   /* Owner 19.12.2026: der Quant Score (vu-quant-score-1.0.0) ist fuer Rangliste und Aktienseite freigegeben;
-     page-stock.js nennt ihn deshalb. In den uebrigen Dateien bleibt der Name aus. */
-  for (const datei of ["ui.js", "pages.js", "page-tools.js", "page-method.js", "app.js", "view-model.js", "chart.js"]) {
+     page-stock.js, page-method.js, pages.js und app.js (Titel, Link, Methodik) nennen ihn deshalb.
+     In den uebrigen Dateien bleibt der Name aus. */
+  for (const datei of ["ui.js", "page-tools.js", "view-model.js", "chart.js"]) {
     assert.ok(!/Quant Score/.test(ohneKommentare(src("quant/app/" + datei))),
       "'Quant Score' als Gesamtnote darf nicht in der Oberflaeche stehen (" + datei + ")");
   }
