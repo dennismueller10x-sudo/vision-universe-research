@@ -357,6 +357,10 @@
   "firecrawl-fiscal-test.yml": {
    "bundle": "maintenance",
    "ausnahme": "Von Hand gestarteter Anbieter-Test (Fiscal.ai ueber Firecrawl) mit Credit-Obergrenze; bleibt einzeln startbar und sichtbar."
+  },
+  "europe-fundamentals.yml": {
+   "bundle": "pipeline-weekly",
+   "ausnahme": "Erzeuger der Europa-Geschaeftszahlen (Fiscal.ai ueber Firecrawl) mit Credit-Obergrenze, Monatsdeckel und eigener Schalter-Variable; bleibt einzeln startbar, damit kein Buendel-Lauf Credits ausloest."
   }
  },
  "retired": {
