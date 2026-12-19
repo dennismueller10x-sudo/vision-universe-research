@@ -39,6 +39,7 @@ import { writeFileSync, mkdirSync, readFileSync, existsSync, readdirSync, unlink
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
+import { carryForward } from "./lib/multi-asset-carry-forward.mjs";
 
 const require = createRequire(import.meta.url);
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -353,7 +354,7 @@ function writeFile(file, text) { mkdirSync(dirname(file), { recursive: true }); 
 async function main() {
   const rawBySymbol = Object.fromEntries(RAW_CATALOG.instruments.map((i) => [i.symbol, i]));
   const instruments = Catalog.resolved().filter((i) => !ONLY.length || ONLY.includes(i.symbol));
-  const publicContracts = [], internalContracts = [], master = [];
+  const publicContracts = [], internalContracts = [], master = [], carried = [];
   console.log(`Multi-Asset-Ingest: ${instruments.length} Instrumente, ${PUBLISH ? "veroeffentlichen" : "Arbeitsstand"}`);
 
   for (const inst of instruments) {
@@ -366,8 +367,20 @@ async function main() {
         note(inst.symbol, `${series.points.length} Punkte ${series.points[0] ? series.points[0][0] : "-"}..${series.points.length ? series.points[series.points.length - 1][0] : "-"}` +
                           (findings.length ? `  BEFUNDE: ${findings.join(",")}` : ""));
       } catch (e) {
-        findings = [`fetchFailed: ${e.message}`];
-        note(inst.symbol, `Abruf fehlgeschlagen: ${e.message}`);
+        /* Ein einzelner Abrufausfall haelt nicht den ganzen Lauf an: die zuletzt
+           veroeffentlichte Reihe laeuft mit altem Stand weiter (lib/multi-asset-carry-forward.mjs). */
+        const cf = PUBLISH && !ONLY.length && src && src.publicDisplay && inst.status === "ACTIVE"
+          ? carryForward({ symbol: inst.symbol, error: e, previous: readJson(join(PUBLIC_DIR, "series", `${inst.symbol}.json`)), now: NOW })
+          : { ok: false, why: "nur im Veroeffentlichungslauf" };
+        if (cf.ok) {
+          series = Object.assign(cf.series, { noCopy: true, reusedFrom: `quant/data/market/multi-asset/series/${inst.symbol}.json`,
+                                              carriedForward: cf.carriedForward });
+          carried.push(Object.assign({ symbol: inst.symbol }, cf.carriedForward));
+          note(inst.symbol, `Abruf fehlgeschlagen: ${e.message} - weitergefuehrt mit Stand ${cf.carriedForward.lastObservation} (Abruf ${cf.carriedForward.previousFetchedAt})`);
+        } else {
+          findings = [`fetchFailed: ${e.message}`];
+          note(inst.symbol, `Abruf fehlgeschlagen: ${e.message} (keine Weiterfuehrung: ${cf.why})`);
+        }
       }
     }
     const usable = series && !findings.length;
@@ -397,6 +410,8 @@ async function main() {
       pub.quote.state = inst.status === "LICENSE_PENDING" ? "WITHHELD_LICENSE" : "SOURCE_MISSING";
       pub.quote.stateReason = findings.join("; ") || null;
     }
+    /* Weitergefuehrt: sichtbar im Vertrag, der Stand bleibt der alte (Frische bewertet ihn). */
+    if (usable && series.carriedForward) pub.data.carriedForward = series.carriedForward;
     publicContracts.push(pub);
     /* Intern: dieselbe Rechnung, aber mit Werten auch fuer LICENSE_PENDING -
        fuer den Nachweis im selben Lauf, nicht zur Auslieferung. */
@@ -416,7 +431,8 @@ async function main() {
       changeSemantics: inst.changeSemantics, conversion: inst.conversion, source: inst.source, status: inst.status,
       tier: inst.tier, knownProxiesNotUsed: inst.knownProxies || [], gap: inst.gap || null, measured: inst.measured || null,
       quantity: inst.quantity || null, tracker: inst.tracker || null,
-      segment: "MULTI_ASSET", findings: findings
+      segment: "MULTI_ASSET", findings: findings,
+      carriedForward: usable && series.carriedForward ? series.carriedForward : null
     });
 
     /* Reihen */
@@ -466,7 +482,7 @@ async function main() {
     schemaVersion: "vu-multi-asset-snapshot-1.0.0", contractVersion: Contract.CONTRACT_VERSION,
     generatedAt: new Date().toISOString(), asOfRun: NOW.toISOString(),
     note: "Product Contract des Multi-Asset-Segments. Freshness ist zum Bauzeitpunkt bewertet; Consumer bewerten sie mit VUMultiAssetContract.refresh() zur Anzeigezeit neu.",
-    summary, instruments: publicContracts
+    summary, carriedForward: carried, instruments: publicContracts
   };
   const masterDoc = {
     schemaVersion: "vu-multi-asset-master-1.0.0", catalogId: RAW_CATALOG.catalogId, generatedAt: snapshot.generatedAt,
