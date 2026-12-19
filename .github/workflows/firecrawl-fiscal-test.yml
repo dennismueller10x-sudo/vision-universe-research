@@ -9,6 +9,12 @@ on:
         description: "Credit-Obergrenze (1-1000)"
         required: true
         default: "150"
+      modus:
+        description: "stichprobe (Test 1, gemischte Maerkte) oder deutschland (Test 2, alle XETR-Titel)"
+        required: true
+        default: stichprobe
+        type: choice
+        options: [stichprobe, deutschland]
 
 permissions:
   contents: read
@@ -20,7 +26,7 @@ concurrency:
 jobs:
   stichprobe:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
         with:
@@ -34,10 +40,15 @@ jobs:
         env:
           FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
           BUDGET: ${{ inputs.budget }}
+          MODUS: ${{ inputs.modus }}
         run: |
           set -euo pipefail
           if [ -z "${FIRECRAWL_API_KEY:-}" ]; then echo "::error::FIRECRAWL_API_KEY secret is not configured"; exit 1; fi
-          node scripts/firecrawl/fiscal-sample-test.mjs --out="$RUNNER_TEMP/fiscal" --budget="$BUDGET"
+          case "$MODUS" in
+            deutschland) script=scripts/firecrawl/fiscal-germany-coverage.mjs ;;
+            *) script=scripts/firecrawl/fiscal-sample-test.mjs ;;
+          esac
+          node "$script" --out="$RUNNER_TEMP/fiscal" --budget="$BUDGET"
           cat "$RUNNER_TEMP/fiscal/summary.md" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()
