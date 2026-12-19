@@ -57,6 +57,7 @@ const TI = require(join(root, "discover", "engines", "technical-intelligence.js"
 const Klartext = require(join(root, "discover", "engines", "klartext.js"));
 const Unternehmen = require(join(root, "discover", "engines", "unternehmen.js"));
 const Fundamentals = require(join(root, "discover", "engines", "fundamentals.js"));
+const Projection = require(join(root, "discover", "engines", "fundamental-projection.js"));
 const Relevance = require(join(root, "discover", "engines", "relevance.js"));
 const DiscoveryEligibility = require(join(root, "discover", "engines", "discovery-eligibility.js"));
 const ImBlick = require(join(root, "discover", "engines", "im-blick.js"));
@@ -736,95 +737,39 @@ function attachFundamentals(stock, model) {
      auf Karten oder Sammlungen; die Aktienseite nennt den Stand und den
      Grund. Margen mit unpassendem Nenner (CCI: 1 337 % FCF-Marge) bleiben
      null - mit Grund (fundamentalOmitted). */
-  const fopts = { sector: stock.sector || null };
-  const stale = Fundamentals.staleness(model);
-  if (stale.stale) {
-    stock.fundamentalStale = stale;
-    stock.fundamentalOmitted = { all: { reason: stale.reason, detail: "Juengstes Geschaeftsjahr " + stale.fiscalYear + " (Ende " + stale.end + "), " + stale.ageYears + " Jahre alt" } };
+  const preis = Contract.valueOf(stock.price);
+  const vol = stock.rawValues && isNum(stock.rawValues.avgVolume20d) ? stock.rawValues.avgVolume20d : null;
+  const p = Projection.project(model, { sector: stock.sector || null, price: preis, priceStatus: Contract.statusOf(stock.price),
+    finanz: istFinanzfirma(stock.symbol), avgDollarVolume: isNum(vol) && isNum(preis) ? vol * preis : null, splits: splitsFuer(stock.securityId) });
+  if (p.stale) {
+    stock.fundamentalStale = p.stale;
+    stock.fundamentalOmitted = p.omitted;
     for (const key of Contract.METRICS) if (key.indexOf("f_") === 0) stock.metricStatus[key] = "STALE_FUNDAMENTALS";
     stock.signals.fundamentals = true;
     stock.hook = null;
     return;
   }
-  const sig = Fundamentals.signals(model, fopts);
-  stock.fundamentalOmitted = sig.omitted && Object.keys(sig.omitted).length ? sig.omitted : null;
+  const sig = p.sig;
+  stock.fundamentalOmitted = p.omitted;
   const m = stock.metrics;
-  const v = (x) => (x && isNum(x.value)) ? x.value : null;
-  const revRows = model.annual.revenue || [];
-  m.f_revenue = revRows.length ? revRows[revRows.length - 1].v : null;
-  m.f_revenueGrowth3y = v(sig.revenueGrowth3y);
-  m.f_revenueGrowth10y = v(sig.revenueGrowth10y);
-  m.f_netMargin = v(sig.netMargin);
-  m.f_fcfMargin = v(sig.fcfMargin);
-  m.f_earningsAcceleration = v(sig.earningsAcceleration);
-  m.f_marginExpansion3y = v(sig.marginExpansion3y);
-  const latest = Fundamentals.latest(model, fopts);
-  m.f_roe = latest.derived && isNum(latest.derived.roe) ? latest.derived.roe : null;
-  const g = Unternehmen.ausConsumerBundle(model, { preis: Contract.valueOf(stock.price), preisStatus: Contract.statusOf(stock.price), veraltet: stale, finanz: istFinanzfirma(stock.symbol) });
-  m.f_revenueGrowthTTM = isNum(g.umsatzWachstum) ? g.umsatzWachstum : null;
-  /* Bewertung: Kurs x Aktien gegen Umsatz/FCF, Kurs gegen Gewinn je Aktie.
-     Basis (TTM oder FY) steht dran; nichts wird gemischt. */
-  const preis = Contract.valueOf(stock.price);
-  const vol = stock.rawValues && isNum(stock.rawValues.avgVolume20d) ? stock.rawValues.avgVolume20d : null;
-  const bewertung = valuationOf(model, g, preis, isNum(vol) && isNum(preis) ? vol * preis : null, splitsFuer(stock.securityId));
-  m.f_pe = bewertung.pe ? bewertung.pe.value : null;
-  m.f_ps = bewertung.ps ? bewertung.ps.value : null;
-  m.f_fcfYield = bewertung.fcfYield ? bewertung.fcfYield.value : null;
-  stock.fundamentalValuation = bewertung;
-  stock.geschaeftszahlenKompakt = g;
+  Object.assign(m, p.metrics);
+  stock.fundamentalValuation = p.valuation;
+  stock.geschaeftszahlenKompakt = p.kompakt;
   stock.signals.fundamentals = true;
-  stock.signals.compounder = !!(sig.compounder && sig.compounder.value === true);
-  stock.signals.turnaround = !!(sig.turnaround && sig.turnaround.value === true);
-  stock.signals.netCash = !!(sig.netCash && sig.netCash.value === true);
+  stock.signals.compounder = p.signals.compounder;
+  stock.signals.turnaround = p.signals.turnaround;
+  stock.signals.netCash = p.signals.netCash;
   /* SEC-Kennzahlen kommen ungerundet; Texte und Schwellen rechnen auf dem ausgelieferten Wert (Contract.shippedNumber). */
   for (const key of Contract.METRICS) if (key.indexOf("f_") === 0) m[key] = Contract.shippedNumber(m[key]);
   for (const key of Contract.METRICS) if (key.indexOf("f_") === 0) stock.metricStatus[key] = isNum(m[key]) ? "CALCULATED" : "SOURCE_MISSING";
   stock.hook = fundamentalHook(model, sig);
 }
 
-/* AKTIENBASIS DER BEWERTUNG
-
-   Marktkapitalisierung, KUV und FCF-Rendite verbinden den US-Kurs mit einer
-   SEC-Aktienzahl, das KGV den Kurs mit einem Gewinn je Aktie. Beides ist nur
-   richtig, wenn Aktienzahl und Waehrung zu dem Papier passen, das an der
-   US-Boerse gehandelt wird. Gemessen am 29.09.2026 war das nicht immer so:
-
-     Chewy        100 Aktien (SEC-Reihe "ausstehend" endet vor dem Boersengang
-                  2019) -> 1 827 $ Marktkapitalisierung
-     Hinge Health ausstehende Aktien 0 -> keine Marktkapitalisierung, obwohl die
-                  verwaesserte Aktienzahl (54,6 Mio., 2025) vorliegt
-     TSMC         25,9 Mrd. Stammaktien in Taiwan x ADR-Kurs (1 ADR = 5 Aktien),
-                  Zahlen in TWD -> 11,7 Bio. $ und ein KGV aus TWD-Gewinnen
-     LATAM        ADR = 2 000 Aktien -> 30 Bio. $, KGV 21 175
-     Tempus AI    verwaesserte Aktienzahl in Tausend gemeldet -> 15 Mio. $
-
-   Deshalb: (1) die AKTUELLSTE belegte Aktienzahl, nicht blind die erste
-   Reihe; veraltete Reihen (mehr als 400 Tage vor dem letzten Geschaeftsjahr)
-   gelten nicht. (2) Zurueckhalten statt falsch zeigen, wenn die Aktienbasis
-   nicht zum Papier passt - mit Grund in marketCapReason:
-     NON_USD_REPORTING        Berichtswaehrung nicht USD
-     FOREIGN_FILER            keine Quartalszahlen (typisch 20-F) und US-Tages-
-                              umsatz unter 0,1 % der rechnerischen Kapitalisierung
-     IMPLAUSIBLE_SHARE_BASIS  Tagesumsatz unter 0,002 % oder ueber 100 % der
-                              Kapitalisierung, oder mehr als 7 Bio. $
-   Das ADR-Verhaeltnis selbst liegt in keiner Quelle dieses Repositorys vor;
-   es wird nicht geraten. */
-const SHARE_BASIS = { staleDays: 400, minTurnover: 2e-5, foreignMinTurnover: 1e-3, maxTurnover: 1, maxMarketCap: 7e12 };
-/* (3) Splits (Owner 24.11.2026, CrowdStrike): Die Jahreszahl stammt oft von VOR einem Split, der Kurs ist von danach
-   (CRWD: 250,6 Mio. Aktien zum 31.01.2026, Split 4:1 am 02.07.2026 -> Boersenwert 52 statt 209 Mrd. $). Deshalb zaehlt
-   auch die ausstehende Aktienzahl aus dem juengsten Quartalsbericht, und nur EINDEUTIGE Splits (glattes Verhaeltnis
-   wie 2:1, 25:1 oder 1:10) nach dem Stichtag der Aktienzahl werden eingerechnet. Faktoren des Anbieters fuer
-   Abspaltungen (HON 0,9535, FDX 1,241, CMCSA 1,067) aendern die Aktienzahl nicht und bleiben aussen vor. */
-export function glatterSplit(f) {
-  if (!isNum(f) || f <= 0 || f === 1) return false;
-  const r = f >= 1 ? f : 1 / f;
-  return r >= 1.99 && Math.abs(r - Math.round(r)) < 0.002;
-}
-export function splitsNach(splits, stichtag) {
-  let faktor = 1;
-  for (const [tag, f] of Array.isArray(splits) ? splits : []) if (String(tag) > String(stichtag) && glatterSplit(f)) faktor *= f;
-  return faktor;
-}
+/* Aktienbasis, Bewertung und Hook: discover/engines/fundamental-projection.js (seit 19.12.2026 dort, damit die
+   europaeischen Geschaeftszahlen dieselbe Logik nutzen). */
+export const glatterSplit = Projection.glatterSplit;
+export const splitsNach = Projection.splitsNach;
+const fundamentalHook = Projection.fundamentalHook;
 /* Splits je Titel aus der veroeffentlichten langen Reihe (corporateActions.splits, Anbieter-Splitfaktor, ADR-002). */
 const SPLITS_CACHE = new Map();
 function splitsFuer(securityId) {
@@ -836,140 +781,12 @@ function splitsFuer(securityId) {
   SPLITS_CACHE.set(securityId, splits);
   return splits;
 }
-/* Liegt nach dem Stichtag der Jahreszahl ein eindeutiger Split, gilt die ausstehende Aktienzahl aus einem Quartalsbericht
-   NACH dem Split - aber nur, wenn sie das Split-Verhaeltnis bestaetigt (+-15 %). Sonst bleibt alles wie bisher: Faktoren
-   ohne Folgebericht (EMBJ, Split im November) oder Aenderungen des ADR-Verhaeltnisses (AZN) werden nicht geraten.
-   Gemessen 24.11.2026 (Vorher/Nachher im PR): CRWD 52 -> 214 Mrd. $, APH 95 -> 191, BKNG 4,6 -> 108, CVNA 15 -> 76. */
-function splitBestaetigt(model, gemeldet, splits) {
-  const relevant = (Array.isArray(splits) ? splits : []).filter(([tag, f]) => String(tag) > String(gemeldet.end) && glatterSplit(f));
-  if (!relevant.length) return null;
-  const letzter = relevant.map(([tag]) => String(tag)).sort().pop();
-  const faktor = relevant.reduce((x, [, f]) => x * f, 1);
-  const quartale = (model.quarterly && model.quarterly.shares_outstanding) || [];
-  const q = quartale.filter((r) => r && isNum(r.v) && r.v > 0 && r.end && String(r.end) >= letzter).pop();
-  if (!q) return null;
-  const erwartet = gemeldet.v * faktor;
-  if (Math.abs(q.v / erwartet - 1) > 0.15) return null;
-  return Object.assign({}, q, { splitFaktor: faktor, splitTag: letzter });
-}
-/* Schutz gegen Teilzahlen (Audit 09.12.2026): Bei mehreren Aktienklassen nennt das 10-Q-Deckblatt oft nur die
-   boersennotierte Klasse (Mobileye: 252 Mio. Klasse A von 813 Mio.). Liegt die Quartalszahl unter 60 % der juengsten
-   verwaesserten Jahreszahl (umgerechnet um eindeutige Splits dazwischen), zaehlt sie nicht. Kapitalerhoehungen nach
-   oben bleiben erlaubt. */
-const SHARE_PARTIAL_FLOOR = 0.6;
-function quartalsAktien(model, splits) {
-  const rows = model.quarterly && model.quarterly.shares_outstanding;
-  const q = rows && rows.length ? rows[rows.length - 1] : null;
-  if (!q || !isNum(q.v) || q.v <= 0 || !q.end) return null;
-  const dil = model.annual.diluted_weighted_average_shares;
-  const ref = dil && dil.length ? dil[dil.length - 1] : null;
-  if (ref && isNum(ref.v) && ref.v > 0 && ref.end) {
-    const faktor = (Array.isArray(splits) ? splits : [])
-      .filter(([tag, f]) => String(tag) > String(ref.end) && String(tag) <= String(q.end) && glatterSplit(f))
-      .reduce((x, [, f]) => x * f, 1);
-    if (q.v < SHARE_PARTIAL_FLOOR * ref.v * faktor) return null;
-  }
-  return q;
-}
-function currentShares(model, splits) {
-  const pick = (rows) => (rows && rows.length ? rows[rows.length - 1] : null);
-  /* Audit 09.12.2026: auch die ausstehende Aktienzahl aus dem juengsten Quartalsbericht (Deckblatt 10-Q) zaehlt; bei
-     gleichem Stichtag gewinnt sie (Reihenfolge, stabile Sortierung). Vorher nur die Jahreszahl: 36 von 56 geprueften
-     Titeln hatten einen veralteten Boersenwert (HBAN nach der Veritex-Uebernahme 1,57 statt 2,02 Mrd. Aktien). */
-  const cands = [quartalsAktien(model, splits), pick(model.annual.shares_outstanding), pick(model.annual.diluted_weighted_average_shares)]
-    .filter((r) => r && isNum(r.v) && r.v > 0 && r.end);
-  if (!cands.length) return null;
-  cands.sort((a, b) => String(b.end).localeCompare(String(a.end)));
-  const best = cands[0];
-  const years = model.years || [];
-  const fyEnd = (model.annual.revenue && model.annual.revenue.length ? model.annual.revenue[model.annual.revenue.length - 1].end : null)
-             || (years.length ? String(years[years.length - 1]) + "-12-31" : null);
-  if (fyEnd && (Date.parse(fyEnd) - Date.parse(best.end)) / 864e5 > SHARE_BASIS.staleDays) return null;
-  return best;
-}
-function shareBasis(model, preis, avgDollarVolume, splits) {
-  const currency = model.units && (model.units.revenue || model.units.net_income || model.units.stockholders_equity || model.units.total_assets) || null;
-  if (currency && currency !== "USD") return { ok: false, reason: "NON_USD_REPORTING", currency };
-  const gemeldet = currentShares(model, splits);
-  if (!gemeldet) return { ok: false, reason: "NO_CURRENT_SHARE_COUNT" };
-  const aktien = splitBestaetigt(model, gemeldet, splits) || gemeldet;
-  const mcap = preis * aktien.v;
-  const turnover = isNum(avgDollarVolume) && mcap > 0 ? avgDollarVolume / mcap : null;
-  const foreign = !(model.coverage && model.coverage.ttmThrough);
-  if (foreign && (turnover === null || turnover < SHARE_BASIS.foreignMinTurnover)) return { ok: false, reason: "FOREIGN_FILER", aktien };
-  if (mcap > SHARE_BASIS.maxMarketCap || (turnover !== null && (turnover < SHARE_BASIS.minTurnover || turnover > SHARE_BASIS.maxTurnover)))
-    return { ok: false, reason: "IMPLAUSIBLE_SHARE_BASIS", aktien };
-  return { ok: true, aktien, currency: currency || "USD" };
-}
-
-function valuationOf(model, g, preis, avgDollarVolume, splits) {
-  const out = { available: false, basis: g.basis || null };
-  if (!isNum(preis) || preis <= 0) { out.reason = "NO_PRICE"; return out; }
-  const M = 1e6;
-  const basis = shareBasis(model, preis, avgDollarVolume, splits);
-  if (!basis.ok) {
-    out.marketCapReason = basis.reason;
-    out.peReason = basis.reason === "NO_CURRENT_SHARE_COUNT" ? g.kgvStatus : basis.reason;
-    if (basis.reason === "NO_CURRENT_SHARE_COUNT" && g.kgvStatus === "CALCULATED" && isNum(g.kgv)) { delete out.peReason; out.pe = { value: g.kgv, basis: g.basis, eps: g.gewinnJeAktie, period: g.zeitraum, calculation: "Kurs / Gewinn je Aktie (" + g.basis + ")" }; }
-    out.available = !!out.pe;
-    out.price = preis;
-    return out;
-  }
-  const aktien = basis.aktien;
-  out.marketCap = { value: preis * aktien.v, shares: aktien.v, sharesFy: aktien.fy, sharesEnd: aktien.end };
-  if (aktien.splitFaktor) { out.marketCap.splitFaktor = aktien.splitFaktor; out.marketCap.splitTag = aktien.splitTag; }
-  if (isNum(g.umsatzTTM) && g.umsatzTTM > 0) out.ps = { value: (preis * aktien.v) / (g.umsatzTTM * M), basis: g.basis, period: g.zeitraum, calculation: "Kurs x Aktien / Umsatz (" + g.basis + ")" };
-  const fcf = (model.ttm.free_cash_flow && isNum(model.ttm.free_cash_flow.v)) ? { v: model.ttm.free_cash_flow.v, basis: "TTM", through: model.ttm.free_cash_flow.through }
-            : (model.annual.free_cash_flow && model.annual.free_cash_flow.length) ? Object.assign({ basis: "FY" }, model.annual.free_cash_flow[model.annual.free_cash_flow.length - 1]) : null;
-  if (fcf) out.fcfYield = { value: fcf.v / (preis * aktien.v), basis: fcf.basis, through: fcf.through || null, fy: fcf.fy || null, calculation: "Free Cashflow (" + fcf.basis + ") / (Kurs x Aktien)" };
-  if (g.kgvStatus === "CALCULATED" && isNum(g.kgv)) out.pe = { value: g.kgv, basis: g.basis, eps: g.gewinnJeAktie, period: g.zeitraum, calculation: "Kurs / Gewinn je Aktie (" + g.basis + ")" };
-  else out.peReason = g.kgvStatus;
-  out.available = !!(out.pe || out.ps || out.fcfYield);
-  out.price = preis;
-  return out;
-}
-
-/* Der Einstieg in die Geschichte: EIN belegter Satz, EINE Zahl. */
-function fundamentalHook(model, sig) {
-  const story = Fundamentals.story(model);
-  const bevorzugt = ["revenue_doubled", "profit_faster", "turned_profitable", "margin_up", "shares_down", "revenue_up", "fcf_up"];
-  for (const id of bevorzugt) {
-    const s = (story.statements || []).find((x) => x.id === id);
-    if (s) return { id: s.id, text: s.text, metric: s.evidence.metric, from: s.evidence.periodStart.fy, to: s.evidence.periodEnd.fy,
-                    valueStart: s.evidence.valueStart, valueEnd: s.evidence.valueEnd, source: s.evidence.source, asOf: s.evidence.asOf };
-  }
-  if (sig.revenueGrowth3y && isNum(sig.revenueGrowth3y.value)) {
-    const g = sig.revenueGrowth3y;
-    return { id: "revenue_cagr_3y", text: "Umsatz " + (g.value >= 0 ? "+" : "") + Math.round(g.value * 100) + " % pro Jahr über drei Jahre",
-             metric: "revenue", from: g.evidence.periodStart.fy, to: g.evidence.periodEnd.fy, valueStart: g.evidence.valueStart, valueEnd: g.evidence.valueEnd,
-             source: g.evidence.source, asOf: g.evidence.asOf };
-  }
-  return null;
-}
-
 /* Bewertung im Vergleich: der Median des Universums als Massstab - eine
    Aussage wie "deutlich hoeher bewertet als der breite Markt" braucht
    genau diesen Vergleich, sonst ist sie eine Behauptung. */
 function applyValuationContext(universe) {
-  const pes = universe.stocks.map((s) => s.metrics.f_pe).filter((x) => isNum(x) && x > 0 && x < 500).sort((a, b) => a - b);
-  const pss = universe.stocks.map((s) => s.metrics.f_ps).filter((x) => isNum(x) && x > 0 && x < 500).sort((a, b) => a - b);
-  const median = (arr) => arr.length ? arr[Math.floor(arr.length / 2)] : null;
-  universe.valuationContext = { peMedian: median(pes), psMedian: median(pss), peCount: pes.length, psCount: pss.length,
-                                rule: "deutlich höher: KGV > 1,5 × Median; günstiger: KGV < 0,67 × Median; sonst im Bereich des Markts" };
-  for (const s of universe.stocks) {
-    if (!s.fundamentalValuation || !s.fundamentalValuation.available) continue;
-    const b = s.fundamentalValuation;
-    const pm = universe.valuationContext.peMedian;
-    if (b.pe && isNum(pm) && pm > 0) {
-      const x = b.pe.value / pm;
-      b.relative = { peVsMedian: x, peMedian: pm, universeCount: pes.length,
-                     label: b.pe.value <= 0 ? "Kein Gewinn" : x > 1.5 ? "Deutlich höher bewertet als der breite Markt"
-                          : x < 0.67 ? "Günstiger bewertet als der breite Markt" : "Im Bereich des breiten Markts",
-                     stufe: b.pe.value <= 0 ? "negativ" : x > 1.5 ? "hoch" : x < 0.67 ? "niedrig" : "mittel" };
-    } else if (b.peReason) {
-      b.relative = { label: null, stufe: null, reason: b.peReason };
-    }
-  }
+  universe.valuationContext = Projection.valuationContext(universe.stocks.map((s) => s.metrics.f_pe), universe.stocks.map((s) => s.metrics.f_ps));
+  for (const s of universe.stocks) Projection.applyRelative(s.fundamentalValuation, universe.valuationContext, "US");
   return universe;
 }
 
@@ -992,22 +809,8 @@ function fundamentalsDetail(universe, stock) {
     return { available: false, reason: "SOURCE_MISSING",
              message: "Für diesen Titel liegen keine Geschäftszahlen der SEC vor (kein CIK, keine XBRL-Fakten oder nicht im Companyfacts-Archiv)." };
   }
-  const compare = Fundamentals.compare(model);
-  const journey = Fundamentals.journey(model);
-  const story = Fundamentals.story(model);
-  const health = Fundamentals.health(model);
-  const latest = Fundamentals.latest(model);
-  const pvf = stock.priceRange ? Fundamentals.priceVsFundamentals(model, stock.priceRange.start, stock.priceRange.end) : { available: false };
-  return {
-    available: true, version: Fundamentals.VERSION, source: model.source, asOf: model.asOf, cik: model.cik,
-    capabilities: stock.fundamentalCapabilities,
-    fiscalYears: model.years, latestFiscalYear: model.years[model.years.length - 1] || null,
-    ttmThrough: (model.coverage && model.coverage.ttmThrough) || null,
-    units: model.units,
-    compare, journey, story, health, latest,
-    valuation: Object.assign({ context: universe.valuationContext || null }, stock.fundamentalValuation || { available: false }),
-    priceVsFundamentals: pvf
-  };
+  return Projection.detail(model, { capabilities: stock.fundamentalCapabilities, priceRange: stock.priceRange || null,
+                                    context: universe.valuationContext || null, valuation: stock.fundamentalValuation });
 }
 
 function capBucketOf(marketCapMillions) {

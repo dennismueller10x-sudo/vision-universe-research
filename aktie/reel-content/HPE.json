@@ -1,77 +1,198 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "HPE",
-  "stand": "2026-12-13",
-  "datenstand": "2026-07-31",
+  "stand": "2026-12-19",
+  "datenstand": "2026-10-31",
   "hook": "Die andere Hälfte von *Hewlett-Packard*: Server statt Drucker.",
   "satz": "Hewlett Packard Enterprise baut Server, Speicher und Netzwerktechnik für Rechenzentren von Unternehmen und Behörden.",
   "karte": "Server und Netze für Firmen",
   "bausteine": [
-    { "icon": "chip", "name": "Server" },
-    { "icon": "antenna", "name": "Netzwerke" },
-    { "icon": "cloud", "name": "Hybrid-Cloud" }
+    {
+      "icon": "chip",
+      "name": "Server"
+    },
+    {
+      "icon": "antenna",
+      "name": "Netzwerke"
+    },
+    {
+      "icon": "cloud",
+      "name": "Hybrid-Cloud"
+    }
   ],
   "segmente": {
-    "gj": 2025,
+    "gj": 2026,
     "einheit": "Mrd. $",
     "items": [
-      { "name": "Server", "icon": "chip", "umsatz": 17.75, "gewinn": 1.34, "text": "Rechner für Rechenzentren, auch für KI. 17,7 Mrd. $ Umsatz, 1,3 Mrd. $ Sparten-Ergebnis." },
-      { "name": "Netzwerke", "icon": "antenna", "umsatz": 6.85, "gewinn": 1.6, "text": "WLAN, Switches und Router, seit 2025 mit Juniper Networks. 6,9 Mrd. $ Umsatz, 1,6 Mrd. $ Ergebnis." },
-      { "name": "Hybrid-Cloud", "icon": "cloud", "umsatz": 5.75, "gewinn": 0.34, "text": "Speicher und Cloud-Technik für das eigene Rechenzentrum. 5,8 Mrd. $ Umsatz, 0,3 Mrd. $ Ergebnis." },
-      { "name": "Finanzdienste", "icon": "bank", "umsatz": 3.5, "gewinn": 0.36, "text": "Leasing und Finanzierung der Technik für Kunden. 3,5 Mrd. $ Umsatz, 0,4 Mrd. $ Ergebnis." },
-      { "name": "Sonstiges", "icon": "dots", "umsatz": 0.78, "gewinn": -0.03, "text": "Beteiligungen und kleinere Geschäfte. 0,8 Mrd. $ Umsatz, leichtes Minus." }
+      {
+        "name": "Cloud & KI",
+        "icon": "chip",
+        "umsatz": 34.34,
+        "gewinn": 5.21,
+        "text": "Server (auch für KI), Speicher und Finanzierung. 34,3 Mrd. $ Umsatz, davon Server 25,2 Mrd. $; 5,2 Mrd. $ Sparten-Ergebnis."
+      },
+      {
+        "name": "Netzwerke",
+        "icon": "antenna",
+        "umsatz": 11.35,
+        "gewinn": 2.53,
+        "text": "WLAN, Switches, Router und Sicherheit, seit 2025 mit Juniper Networks. 11,3 Mrd. $ Umsatz, 2,5 Mrd. $ Ergebnis."
+      },
+      {
+        "name": "Sonstiges",
+        "icon": "dots",
+        "umsatz": 1.05,
+        "gewinn": -0.12,
+        "text": "Beteiligungen sowie Telco- und Instant-On-Geschäft. 1,1 Mrd. $ Umsatz, 0,1 Mrd. $ Minus."
+      }
     ]
   },
   "schaetzfrage": {
-    "frage": "Netzwerke bringen rund 20 % vom Umsatz. Wie viel vom Sparten-Ergebnis?",
-    "antwort": 44,
+    "frage": "Netzwerke bringen rund ein Viertel vom Umsatz. Wie viel Prozent vom Sparten-Ergebnis?",
+    "antwort": 33,
     "einheit": "%",
-    "text": "1,6 von 3,6 Mrd. $ Sparten-Ergebnis kamen im Geschäftsjahr 2025 aus der Netzwerk-Sparte."
+    "text": "2,5 von 7,6 Mrd. $ Sparten-Ergebnis kamen im Geschäftsjahr 2026 aus der Netzwerk-Sparte."
   },
   "staerken": [
-    { "icon": "antenna", "titel": "Netzwerke als Gewinnbringer", "kurz": "Die Sparte mit dem größten Ergebnis.", "text": "Mit Juniper Networks ist das Netzwerk-Geschäft stark gewachsen: höchstes Sparten-Ergebnis im Geschäftsjahr 2025, im Geschäftsjahr bis 31.10.2026 dann 73,6 % mehr Umsatz (11,3 Mrd. $)." },
-    { "icon": "up", "titel": "Umsatz stark gewachsen", "kurz": "46,7 Mrd. $ im Geschäftsjahr 2026.", "text": "Der Konzernumsatz stieg im Geschäftsjahr 2025 von 30,1 auf 34,3 Mrd. $ und im Geschäftsjahr bis 31.10.2026 um 36,3 % auf 46,7 Mrd. $. Server allein brachten 2026 25,2 Mrd. $, 40,5 % mehr." },
-    { "icon": "bank", "titel": "Eigene Finanzierung", "kurz": "Kunden können Technik leasen.", "text": "Die Finanzsparte finanziert Kunden die Technik und bringt mit 3,5 Mrd. $ Umsatz regelmäßige Einnahmen neben dem Verkauf von Geräten." }
+    {
+      "icon": "antenna",
+      "titel": "Netzwerke als Gewinnbringer",
+      "kurz": "Höchste Marge aller Sparten.",
+      "text": "Mit Juniper Networks ist das Netzwerk-Geschäft stark gewachsen: im Geschäftsjahr bis 31.10.2026 73,6 % mehr Umsatz (11,3 Mrd. $) bei 22,3 % operativer Marge."
+    },
+    {
+      "icon": "up",
+      "titel": "Umsatz stark gewachsen",
+      "kurz": "46,7 Mrd. $ im Geschäftsjahr 2026.",
+      "text": "Der Konzernumsatz stieg im Geschäftsjahr bis 31.10.2026 um 36,3 % auf 46,7 Mrd. $. Server allein brachten 25,2 Mrd. $, 40,5 % mehr."
+    },
+    {
+      "icon": "bank",
+      "titel": "Eigene Finanzierung",
+      "kurz": "Kunden können Technik leasen.",
+      "text": "Die Finanzdienste, seit 2026 Teil von Cloud & KI, finanzieren Kunden die Technik. Sie brachten im Geschäftsjahr 2026 3,6 Mrd. $ Umsatz neben dem Verkauf von Geräten."
+    }
   ],
   "risiken": [
-    { "icon": "pct", "titel": "Dünne Marge bei Servern", "kurz": "Viel Umsatz, wenig Ergebnis.", "text": "Die Server-Sparte bringt gut die Hälfte des Umsatzes, aber nur rund 8 $ Ergebnis je 100 $ Umsatz. Teure KI-Rechner drücken zusätzlich auf die Marge." },
-    { "icon": "box", "titel": "Teure Bauteile, volles Lager", "kurz": "Lager fast verdoppelt.", "text": "HPE nennt Bauteilkosten, Knappheit und Handelspolitik als Risiken. Vorräte stiegen von 6,4 Mrd. $ (31.10.2025) auf 11,8 Mrd. $ (31.07.2026). Im März 2026 folgten Anleihen über 2,0 Mrd. $." },
-    { "icon": "users", "titel": "Starke Konkurrenz", "kurz": "Dell, Cisco und andere.", "text": "Bei Servern tritt HPE unter anderem gegen Dell an, bei Netzwerken gegen Cisco. Dazu beziehen große Cloud-Anbieter ihre Technik oft direkt von Auftragsfertigern." }
+    {
+      "icon": "pct",
+      "titel": "Abhängig von Servern",
+      "kurz": "Server: über die Hälfte vom Umsatz.",
+      "text": "Server brachten 2026 mit 25,2 Mrd. $ mehr als die Hälfte des Umsatzes; 2025 hatten sie nur 7,6 % Marge. Im vierten Quartal 2026 sank die Bruttomarge zum Vorquartal auf 38,0 %."
+    },
+    {
+      "icon": "box",
+      "titel": "Teure Bauteile, volles Lager",
+      "kurz": "Lager mehr als verdoppelt.",
+      "text": "HPE nennt Bauteilkosten, Knappheit und Handelspolitik als Risiken. Vorräte stiegen von 6,4 Mrd. $ (31.10.2025) auf 14,1 Mrd. $ (31.10.2026). Im März 2026 folgten Anleihen über 2,0 Mrd. $."
+    },
+    {
+      "icon": "users",
+      "titel": "Starke Konkurrenz",
+      "kurz": "Dell, Cisco und andere.",
+      "text": "Bei Servern tritt HPE unter anderem gegen Dell an, bei Netzwerken gegen Cisco. Dazu beziehen große Cloud-Anbieter ihre Technik oft direkt von Auftragsfertigern."
+    }
   ],
   "quiz": {
-    "frage": "Welche Sparte bringt bei HPE das größte Ergebnis?",
-    "optionen": ["Server", "Finanzdienste", "Netzwerke"],
-    "richtig": 2,
-    "text": "Netzwerke lieferten 1,6 Mrd. $ Ergebnis, Server trotz mehr Umsatz nur 1,3 Mrd. $."
+    "frage": "Welche Sparte hat bei HPE die höchste operative Marge?",
+    "optionen": [
+      "Cloud & KI",
+      "Netzwerke",
+      "Sonstiges"
+    ],
+    "richtig": 1,
+    "text": "Netzwerke kamen im Geschäftsjahr 2026 auf 22,3 % Marge, Cloud & KI mit den Servern auf 15,2 %."
   },
   "geschaeft": {
     "schritte": [
-      {"icon": "users", "titel": "Wer zahlt", "text": "Firmen, Behörden und Cloud-Betreiber, meist über Händler; ein Großhändler stand 2025 für rund 10 %."},
-      {"icon": "chip", "titel": "Wofür", "text": "Server, Speicher und Netzwerktechnik, dazu Finanzierung durch die eigene Finanzsparte."},
-      {"icon": "cloud", "titel": "Wie das Geld fließt", "text": "Geräte und Lizenzen einmalig, ein großer Teil als Abo oder nach Verbrauch (GreenLake)."}
+      {
+        "icon": "users",
+        "titel": "Wer zahlt",
+        "text": "Firmen, Behörden und Cloud-Betreiber, meist über Händler; ein Großhändler stand 2026 für rund 10 %."
+      },
+      {
+        "icon": "chip",
+        "titel": "Wofür",
+        "text": "Server, Speicher und Netzwerktechnik, dazu Finanzierung durch die eigene Finanzsparte."
+      },
+      {
+        "icon": "cloud",
+        "titel": "Wie das Geld fließt",
+        "text": "Geräte und Lizenzen einmalig, ein großer Teil als Abo oder nach Verbrauch (GreenLake)."
+      }
     ],
-    "beleg": [4]
+    "beleg": [
+      5
+    ]
   },
   "burggraben": {
     "fall": "keiner",
     "arten": [],
-    "satz": "HPE nennt im Jahresbericht auch den Preis als Wettbewerbsmittel; das Betriebsergebnis lag 2024 bei 7,3 % des Umsatzes, 2025 bei minus 1,3 %.",
+    "satz": "HPE nennt im Jahresbericht auch den Preis als Wettbewerbsmittel; das Betriebsergebnis lag 2025 bei minus 1,3 % des Umsatzes, 2026 bei 9,8 %.",
     "worauf": [
-      {"icon": "chart", "titel": "Server-Marge", "text": "Server brachten 2025 nur 7,6 % operative Marge, nach 11,2 % im Jahr 2024."},
-      {"icon": "users", "titel": "Viele Wettbewerber", "text": "Bei Servern nennt HPE Dell, Super Micro, Cisco und Lenovo als Wettbewerber."},
-      {"icon": "globe", "titel": "Netzwerk-Sparte", "text": "Networking 2026: 11,3 Mrd. $ Umsatz (+73,6 %, mit Juniper) bei 22,3 % operativer Marge."}
+      {
+        "icon": "chart",
+        "titel": "Server-Marge",
+        "text": "Server brachten 2025 nur 7,6 % operative Marge, nach 11,2 % im Jahr 2024."
+      },
+      {
+        "icon": "users",
+        "titel": "Viele Wettbewerber",
+        "text": "Bei Servern nennt HPE Dell, Super Micro, Cisco und Lenovo als Wettbewerber, dazu No-Name-Hersteller."
+      },
+      {
+        "icon": "globe",
+        "titel": "Netzwerk-Sparte",
+        "text": "Networking 2026: 11,3 Mrd. $ Umsatz (+73,6 %, mit Juniper) bei 22,3 % operativer Marge."
+      }
     ],
-    "begruendung": "Die Konzernmarge ist niedrig; die Netzwerk-Sparte (23,3 % Marge 2025) ist nur ein Teil und mit Juniper erst seit Juli 2025 dabei. Ein klarer Schutz ist nicht belegt.",
-    "beleg": [4, 0, 1]
+    "begruendung": "Die Konzernmarge ist niedrig; die Netzwerk-Sparte (22,3 % Marge 2026) ist nur ein Teil und mit Juniper erst seit Juli 2025 dabei. Ein klarer Schutz ist nicht belegt.",
+    "beleg": [
+      5,
+      0,
+      1
+    ]
   },
   "zuletzt": [
-    {"datum": "2026-11-23", "art": "ergebnis", "text": "Geschäftsjahr bis 31.10.2026: Umsatz 46,7 Mrd. $, 36,3 % mehr als im Vorjahr.", "beleg": [1]}
+    {
+      "datum": "2026-11-23",
+      "art": "ergebnis",
+      "text": "Geschäftsjahr bis 31.10.2026: Umsatz 46,7 Mrd. $, 36,3 % mehr; der Vorstand genehmigte weitere 5 Mrd. $ für Aktienrückkäufe.",
+      "beleg": [
+        1
+      ]
+    }
   ],
   "belege": [
-    { "titel": "Hewlett Packard Enterprise: Ergebnisse viertes Quartal und Geschäftsjahr 2025 (Form 8-K, Sparten)", "url": "https://www.sec.gov/Archives/edgar/data/1645590/000164559025000126/ex-991x1242025x8k.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Hewlett Packard Enterprise: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Form 8-K, Anlage 99.1, 23.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1645590/000164559026000097/ex-991x11232026x8k.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Hewlett Packard Enterprise: Quartalsbericht bis 31.07.2026 (Form 10-Q, neue Sparten, Vorräte)", "url": "https://www.sec.gov/Archives/edgar/data/1645590/000164559026000080/hpe-20260731.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Hewlett Packard Enterprise: Anleihen über 2,0 Mrd. $ (Form 8-K, 23.03.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1645590/000114036126010765/ef20068405_8k.htm", "abgerufen": "2026-12-09" },
-    {"titel": "Hewlett Packard Enterprise: Jahresbericht 2025 (Form 10-K, Item 1 Business, Competition, Customers)", "url": "https://www.sec.gov/Archives/edgar/data/1645590/000164559025000130/hpe-20251031.htm", "abgerufen": "2026-12-13"}
+    {
+      "titel": "Hewlett Packard Enterprise: Ergebnisse viertes Quartal und Geschäftsjahr 2025 (Form 8-K, Sparten)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1645590/000164559025000126/ex-991x1242025x8k.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Hewlett Packard Enterprise: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Form 8-K, Anlage 99.1, 23.11.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1645590/000164559026000097/ex-991x11232026x8k.htm",
+      "abgerufen": "2026-12-19"
+    },
+    {
+      "titel": "Hewlett Packard Enterprise: Quartalsbericht bis 31.07.2026 (Form 10-Q, neue Sparten, Vorräte)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1645590/000164559026000080/hpe-20260731.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Hewlett Packard Enterprise: Anleihen über 2,0 Mrd. $ (Form 8-K, 23.03.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1645590/000114036126010765/ef20068405_8k.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Hewlett Packard Enterprise: Jahresbericht 2025 (Form 10-K, Item 1 Business, Competition, Customers)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1645590/000164559025000130/hpe-20251031.htm",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "titel": "Hewlett Packard Enterprise: Jahresbericht Geschäftsjahr 2026 (Form 10-K, bis 31.10.2026; Competition, Customers)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1645590/000164559026000100/hpe-20261031.htm",
+      "abgerufen": "2026-12-19"
+    }
   ]
 }

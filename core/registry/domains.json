@@ -593,6 +593,33 @@
       ]
     },
     {
+      "id": "europeFundamentals",
+      "activation": {"state": "ACTIVATING", "decision": "Owner 19.12.2026: Fiscal.ai ueber Firecrawl Alexandria als Quelle fuer europaeische Geschaeftszahlen; erster Lauf DAX, danach Xetra-Katalog (bis ~1.500 Credits)."},
+      "label": "Europe fundamentals (Fiscal.ai)",
+      "layer": "CORE",
+      "group": "Securities",
+      "critical": false,
+      "artifact": "/discover/data/europe/fundamentals/index.json",
+      "timestamp": [
+        "generatedAt"
+      ],
+      "records": "count",
+      "role": "Anzeige-Projektion je europaeischem Titel (<securityId>.json: fundamentals fundamentals-1.2.0, hook, geschaeftszahlen, Kennzahlen f_*) aus den standardisierten Abschluessen von Fiscal.ai, gerechnet mit denselben Engines wie die US-Seiten; Bewertung gegen den Median der europaeischen Titel. Keine Rohdaten (core/rights/fiscal-display.json).",
+      "producer": "scripts/firecrawl/europe-fundamentals.mjs",
+      "workflow": "europe-fundamentals.yml",
+      "schedule": "woechentlich dienstags 05:23 UTC ueber den Wecker, nur mit Repo-Variable EUROPE_FUNDAMENTALS_SCHEDULE_ENABLED=true (inkrementell, Monatsdeckel 500 Credits); sonst manuell",
+      "freshness": { "kind": "hours", "warnAfter": 336, "staleAfter": 1080 },
+      "consumers": [
+        "Discover Europe (Aktienseite: Fundamentals, Hook, Geschaeftszahlen)"
+      ],
+      "knownGaps": [
+        "Bewertung (KGV, KUV, FCF-Rendite, Boersenwert) zum Kurs des Abruftags; zwischen zwei Abrufen nicht nachgefuehrt.",
+        "Nur Titel des Europa-Katalogs; companyKey = MIC_Ticker, abweichende Schluessel in scripts/firecrawl/fiscal-company-keys.json (nicht gefundene Titel: index.json notFound, neuer Versuch nach 90 Tagen).",
+        "Halbjahresberichter ohne TTM (Basis Geschaeftsjahr); Werte sind der juengste Stand (restated), nicht point-in-time.",
+        "Keine Quant-Eingabe."
+      ]
+    },
+    {
       "id": "globalDiscoverUniverse",
       "label": "Global Discover Universe",
       "layer": "CORE",
@@ -707,7 +734,7 @@
         "asOf"
       ],
       "records": "counts.withShortInterest",
-      "role": "Je Aktie der Aktienseite (Discover-Aktienkreis): offene Short-Position zum FINRA-Stichtag (zweimal im Monat) mit Veraenderung, Days to Cover und Verlauf; Short-Quote = Short-Position / ausstehende Aktien (Aktienbasis der Discover-Aktiendatei, gesperrt bei nicht eingerechnetem Split); Anteil des als Leerverkauf gemeldeten Umsatzes (FINRA Reg SHO Daily, letzter Tag, Durchschnitt 5 und 20 Tage); Stand auf der Reg-SHO-Threshold-Liste der Boerse (Nasdaq, NYSE, NYSE American, NYSE Arca). Angaben Dritter, oeffentliche Quellen ohne Schluessel. Kein Score und keine Wertung der Aktie: die Stufe ordnet nur die Hoehe der Short-Quote ein. Scherben je core/identity.js#shardKey unter rows/.",
+      "role": "Je Aktie der Aktienseite (Discover-Aktienkreis): offene Short-Position zum FINRA-Stichtag (zweimal im Monat) mit Veraenderung, Days to Cover und Verlauf; Short-Quote = Short-Position / ausstehende Aktien (Aktienbasis der Discover-Aktiendatei, gesperrt bei nicht eingerechnetem Split); Anteil des als Leerverkauf gemeldeten Umsatzes (FINRA Reg SHO Daily, letzter Tag, Durchschnitt 5 und 20 Tage); Stand auf der Reg-SHO-Threshold-Liste der Boerse (Nasdaq, NYSE, NYSE American, NYSE Arca). Angaben Dritter, oeffentliche Quellen ohne Schluessel. Keine Wertung der Aktie: die Stufe ordnet nur die Hoehe der Short-Quote ein; der Short-Druck (0-99, ab short-data-1.1.0) ist ein Rang unter den US-Aktien mit Short-Daten, kein Quant-Faktor. Scherben je core/identity.js#shardKey unter rows/.",
       "producer": "products/aktie/producer/build-short-data.mjs --out=quant/data/market/short",
       "workflow": "pipeline-daily.yml (Teil short)",
       "schedule": "Di-Sa 02:19 UTC (Teil short), nach der FINRA-Veroeffentlichung des Vortags; nur im Datenzweig data/live",
@@ -718,7 +745,7 @@
       },
       "activation": {
         "state": "ACTIVATING",
-        "decision": "Owner-Auftrag 05.12.2026 (Short-Quoten fuer alle Aktien). Bis zum ersten Lauf auf main fehlt das Artefakt; danach Feld entfernen."
+        "decision": "Owner-Auftrag 05.12.2026 (Short-Quoten fuer alle Aktien). Das Artefakt liegt nur im Datenzweig data/live (core/registry/data-branch.json), nicht auf main; darum bleibt dieser Zustand stehen. Laeuft taeglich Di-Sa seit 06.12.2026."
       },
       "consumers": [
         "Aktienseite /aktie/ (Abschnitt Leerverkaeufe) und Aktien-Vorschau (assets/vu-stock-sheet.js#shortOf)"
