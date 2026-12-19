@@ -115,7 +115,7 @@
     return r;
   }
   var SECTION = { home: "home", radar: "home", renamed: "home", backtest: "methodik", screener: "screener", strategien: "strategien", aktien: "aktien", rangliste: "aktien", wechsel: "home", aktie: "aktien", technik: "aktien", chartbild: "aktien", chart: "aktien", elliott: "elliott", chartlagen: "aktien", zahlen: "aktien", vergleich: "aktien", methodik: "methodik" };
-  var TITLE = { home: "Quant – Aktien verstehen", radar: "Meldungen", backtest: "Forschung", screener: "Quant Screener", strategien: "Anlagestile", aktien: "Aktien", rangliste: "Rangliste nach Gesamtwert", wechsel: "Stufenwechsel im Markt", aktie: "Aktienanalyse", technik: "Kursstruktur", chartbild: "Chartbild", chart: "Chartbild", elliott: "Elliott", chartlagen: "Technische Lagen", zahlen: "Unternehmenszahlen", vergleich: "Vergleich", methodik: "Methodik", notfound: "Nicht gefunden" };
+  var TITLE = { home: "Quant – Aktien verstehen", radar: "Meldungen", backtest: "Forschung", screener: "Quant Screener", strategien: "Anlagestile", aktien: "Aktien", rangliste: "Rangliste nach Quant Score", wechsel: "Stufenwechsel im Markt", aktie: "Aktienanalyse", technik: "Kursstruktur", chartbild: "Chartbild", chart: "Chartbild", elliott: "Elliott", chartlagen: "Technische Lagen", zahlen: "Unternehmenszahlen", vergleich: "Vergleich", methodik: "Methodik", notfound: "Nicht gefunden" };
 
   /* -------------------------------------------------------- Kontext */
   /* CHARTBILD (Technical Intelligence v3) LAEDT NUR, WO ES GEBRAUCHT WIRD.
