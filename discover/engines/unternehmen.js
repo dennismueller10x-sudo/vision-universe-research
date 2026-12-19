@@ -309,13 +309,15 @@
     /* Europa (19.12.2026): opt.preisWaehrung nennt die Waehrung des Kurses (Xetra: EUR). Dann gilt dieselbe Regel
        gegen diese Waehrung; ohne Angabe bleibt alles beim Dollar. */
     var preisWaehrung = opt.preisWaehrung || "USD";
+    /* Grund der Zurueckhaltung: beim Dollarkurs wie bisher NON_USD_REPORTING, sonst REPORTING_CURRENCY_MISMATCH. */
+    var fremdGrund = ({ USD: STATUS.NON_USD_REPORTING })[preisWaehrung] || "REPORTING_CURRENCY_MISMATCH";
     var waehrung = berichtswaehrung(model);
     var fremd = !nurDollar(model, preisWaehrung);
     var kgv = null, kgvStatus = STATUS.SOURCE_MISSING;
     if (!isNum(opt.preis)) {
       kgvStatus = opt.preisStatus === STATUS.WITHHELD_REDISTRIBUTION ? STATUS.WITHHELD_REDISTRIBUTION : STATUS.SOURCE_MISSING;
     } else if (fremd) {
-      kgvStatus = preisWaehrung === "USD" ? STATUS.NON_USD_REPORTING : "REPORTING_CURRENCY_MISMATCH";
+      kgvStatus = fremdGrund;
     } else if (!isNum(gewinnJeAktie) || gewinnJeAktie <= 0) {
       kgvStatus = STATUS.SOURCE_MISSING;
     } else { kgv = opt.preis / gewinnJeAktie; kgvStatus = STATUS.CALCULATED; }
@@ -324,7 +326,7 @@
     var divRow = jahr("dividends_paid", latestFy);
     var divRendite = null, divStatus = STATUS.SOURCE_MISSING;
     if (divRow && fremd) {
-      divStatus = preisWaehrung === "USD" ? STATUS.NON_USD_REPORTING : "REPORTING_CURRENCY_MISMATCH";
+      divStatus = fremdGrund;
     } else if (divRow && isNum(opt.preis) && isNum(aktien) && aktien > 0 && opt.preis > 0) {
       divRendite = Math.abs(divRow.v) / (opt.preis * aktien); divStatus = STATUS.CALCULATED;
     }
@@ -336,7 +338,7 @@
       zeitraum: zeitraum,
       umsatzTTM: round(umsatz / M, 2),
       gewinnTTM: round(gewinn / M, 2),
-      einheit: preisWaehrung === "USD" ? "usd_m" : preisWaehrung.toLowerCase() + "_m",
+      einheit: preisWaehrung.toLowerCase() + "_m",
       umsatzWachstum: round(wachstum(umsatz, umsatzVor), 4),
       gewinnWachstum: round(wachstum(gewinn, gewinnVor), 4),
       marge: round(umsatz > 0 ? gewinn / umsatz : null, 4),

@@ -121,7 +121,7 @@ function shareBasis(model, preis, avgDollarVolume, splits, opts) {
   const o = opts || {};
   const priceCurrency = o.priceCurrency || "USD";
   const currency = model.units && (model.units.revenue || model.units.net_income || model.units.stockholders_equity || model.units.total_assets) || null;
-  if (currency && currency !== priceCurrency) return { ok: false, reason: priceCurrency === "USD" ? "NON_USD_REPORTING" : "REPORTING_CURRENCY_MISMATCH", currency };
+  if (currency && currency !== priceCurrency) return { ok: false, reason: ({ USD: "NON_USD_REPORTING" })[priceCurrency] || "REPORTING_CURRENCY_MISMATCH", currency };
   const gemeldet = currentShares(model, splits);
   if (!gemeldet) return { ok: false, reason: "NO_CURRENT_SHARE_COUNT" };
   const aktien = splitBestaetigt(model, gemeldet, splits) || gemeldet;
