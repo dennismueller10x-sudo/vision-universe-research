@@ -115,6 +115,8 @@ on:
       # kam sein Commit erst mit dem naechsten fremden Release auf die Seite,
       # und die Release-QA wartete vergeblich.
       - "Europe Discover Close refresh"
+      # Lueckenfuellung derselben Veroeffentlichung (Fiscal.ai), pusht ebenfalls per GITHUB_TOKEN.
+      - "Europa-Kursluecken (Fiscal.ai)"
     types: [completed]
     branches: [main]
 
