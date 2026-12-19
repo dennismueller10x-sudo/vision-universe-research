@@ -1,0 +1,127 @@
+# Vorsorge · ETF-Welt: alle in Deutschland handelbaren ETFs (Trade Republic, Scalable, Xetra, Tradegate).
+# Ablauf (woechentlich, kein Anbieter mit Kosten):
+#   1. universum  ESMA FIRDS (FULINS_C, oeffentlich): ETF-Liste je Handelsplatz (HAMN = LS Exchange/Trade Republic,
+#                 MUND = gettex/Scalable, XETA/XETU = Xetra, XGAT = Tradegate). scripts/vorsorge/ucits-universe.mjs
+#   2a. emittenten Emittenten-Seiten und Basisinformationsblaetter (Kosten, SRI, Bestaende, NAV-Wertentwicklung).
+#                 scripts/vorsorge/etf-collector.mjs --scope all --universe
+#   2b. kurse     LS-Exchange-Kursreihen (EUR, Preisrendite) fuer ETFs ohne Emittenten-NAV. scripts/vorsorge/lsx-prices.mjs
+#   3. bau        products/vorsorge/producer/build-ucits.mjs -> vorsorge/data/ucits (nur Datenzweig data/live).
+# Rohdaten bleiben in Runner-Artefakten (1 Tag); Xetra-Referenzdaten werden nicht veroeffentlicht (docs/ETF_DATA_RIGHTS.md).
+# Zeitplan: core/registry/schedule.json (Cloudflare-Wecker, RUNBOOK §10).
+run-name: ${{ inputs.zeitplan && format('{0} · Takt {1}', github.workflow, inputs.zeitplan) || '' }}
+on:
+  workflow_dispatch:
+    inputs:
+      zeitplan:
+        description: 'Vom Cloudflare-Wecker gesetzt (Cron des Termins, core/registry/schedule.json); manuell leer lassen'
+        type: string
+        default: ''
+permissions:
+  contents: write
+concurrency:
+  group: vorsorge-etf-welt-${{ github.ref_name }}
+  cancel-in-progress: false
+jobs:
+  universum:
+    if: github.repository == 'dennismueller10x-sudo/vision-universe-research'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: ESMA FIRDS
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/u"
+          node scripts/vorsorge/ucits-universe.mjs --out "$RUNNER_TEMP/u/universe.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: etf-welt-universum
+          path: ${{ runner.temp }}/u/universe.json
+          retention-days: 1
+
+  emittenten:
+    needs: universum
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: etf-welt-universum
+          path: ${{ runner.temp }}/u
+      - name: Emittenten und Basisinformationsblaetter
+        run: |
+          set -euo pipefail
+          umask 077
+          command -v pdftotext >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils; }
+          node scripts/vorsorge/etf-collector.mjs --scope all --universe "$RUNNER_TEMP/u/universe.json" --private "$RUNNER_TEMP/c" --report "$RUNNER_TEMP/collector-report.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: etf-welt-emittenten
+          path: ${{ runner.temp }}/c
+          retention-days: 1
+
+  kurse:
+    needs: universum
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: etf-welt-universum
+          path: ${{ runner.temp }}/u
+      - name: LS-Exchange-Kursreihen
+        run: |
+          set -euo pipefail
+          node scripts/vorsorge/lsx-prices.mjs --universe "$RUNNER_TEMP/u/universe.json" --out "$RUNNER_TEMP/l" --spacing-ms 400 --workers 2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: etf-welt-kurse
+          path: ${{ runner.temp }}/l/kurse.json
+          retention-days: 1
+
+  bau:
+    needs: [universum, emittenten, kurse]
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Datenzweig einspielen (Quant, Discover)
+        run: scripts/ci/seed-data-branch.sh alle
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: etf-welt-*
+          path: ${{ runner.temp }}/in
+      - name: ETF-Welt bauen
+        run: |
+          set -euo pipefail
+          I="$RUNNER_TEMP/in"
+          node products/vorsorge/producer/build-ucits.mjs --universe "$I/etf-welt-universum/universe.json" --collector "$I/etf-welt-emittenten" --lsx "$I/etf-welt-kurse/kurse.json" --out vorsorge/data/ucits
+          node -e 'const l=require("./vorsorge/data/ucits/liste.json"); if (!(l.rows.length > 3000)) { console.error("zu wenige ETFs: " + l.rows.length); process.exit(1); }'
+      - name: In den Datenzweig schreiben
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          scripts/ci/push-data-branch.sh data/live vorsorge/data/ucits

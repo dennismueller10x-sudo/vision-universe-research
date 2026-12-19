@@ -1,0 +1,1360 @@
+{
+ "schema": "vu-vorsorge-etf-probe-1",
+ "erstellt": "2026-12-18T06:21:02.468Z",
+ "forschung": "Forschung, nicht veroeffentlicht",
+ "universum": {
+  "quelle": "Xetra-Instrumentenliste (privat gespeichert, nicht veroeffentlicht)",
+  "stand": "18.12.2026",
+  "instrumentTypen": {
+   "CS": 1745,
+   "ETF": 3275,
+   "ETN": 392,
+   "ETC": 209
+  },
+  "etf": 3275,
+  "etfAktiv": 3275,
+  "etfJeAnbieter": {
+   "ANDERE": 1235,
+   "DEKA": 56,
+   "AMUNDI": 271,
+   "ISHARES": 453,
+   "XTRACKERS": 346,
+   "VANGUARD": 43,
+   "BNP": 164,
+   "JPMORGAN": 133,
+   "INVESCO": 103,
+   "VANECK": 31,
+   "FIDELITY": 35,
+   "GLOBAL X": 31,
+   "SPDR": 86,
+   "HANETF": 37,
+   "HSBC": 49,
+   "UBS": 172,
+   "WISDOMTREE": 29,
+   "FRANKLIN": 1
+  },
+  "etfJeWaehrung": {
+   "EUR": 3059,
+   "USD": 190,
+   "JPY": 2,
+   "GBP": 13,
+   "SEK": 6,
+   "CHF": 4,
+   "AUD": 1
+  }
+ },
+ "fokus": {
+  "anzahl": 85,
+  "nichtAnXetra": []
+ },
+ "verzeichnis": {
+  "zeilen": 8959,
+  "vollstaendig": true,
+  "mitIsin": 0,
+  "assetTypen": {
+   "unbekannt": 8959
+  },
+  "etfGefunden": 2259,
+  "etfGefundenUeberIsin": 0,
+  "etfAbdeckung": 0.6898,
+  "abdeckungJeAnbieter": {
+   "ANDERE": {
+    "etf": 1235,
+    "gefunden": 656
+   },
+   "DEKA": {
+    "etf": 56,
+    "gefunden": 51
+   },
+   "AMUNDI": {
+    "etf": 271,
+    "gefunden": 232
+   },
+   "ISHARES": {
+    "etf": 453,
+    "gefunden": 389
+   },
+   "XTRACKERS": {
+    "etf": 346,
+    "gefunden": 293
+   },
+   "VANGUARD": {
+    "etf": 43,
+    "gefunden": 37
+   },
+   "BNP": {
+    "etf": 164,
+    "gefunden": 122
+   },
+   "JPMORGAN": {
+    "etf": 133,
+    "gefunden": 86
+   },
+   "INVESCO": {
+    "etf": 103,
+    "gefunden": 102
+   },
+   "VANECK": {
+    "etf": 31,
+    "gefunden": 26
+   },
+   "FIDELITY": {
+    "etf": 35,
+    "gefunden": 28
+   },
+   "GLOBAL X": {
+    "etf": 31,
+    "gefunden": 29
+   },
+   "SPDR": {
+    "etf": 86,
+    "gefunden": 68
+   },
+   "HANETF": {
+    "etf": 37,
+    "gefunden": 16
+   },
+   "HSBC": {
+    "etf": 49,
+    "gefunden": 38
+   },
+   "UBS": {
+    "etf": 172,
+    "gefunden": 135
+   },
+   "WISDOMTREE": {
+    "etf": 29,
+    "gefunden": 22
+   },
+   "FRANKLIN": {
+    "etf": 1,
+    "gefunden": 1
+   }
+  }
+ },
+ "historie": {
+  "angefragt": 85,
+  "mitDaten": 61,
+  "medianJahre": 7.9,
+  "aktuellBis": "2026-12-17",
+  "jeIsin": {
+   "IE00097WZHZ9": {
+    "gruppen": [
+     "trade-republic"
+    ],
+    "anbieter": "ISHARES",
+    "kuerzelImVerzeichnis": false,
+    "status": "providerError:no_valid_symbols_provided:HTTP422"
+   },
+   "IE00B4L5Y983": {
+    "gruppen": [
+     "trade-republic"
+    ],
+    "anbieter": "ISHARES",
+    "kuerzelImVerzeichnis": true,
+    "status": "OK",
+    "vollstaendig": true,
+    "rows": 4282,
+    "from": "2010-01-04",
+    "to": "2026-12-17",
+    "maxGapDays": 10,
+    "adjCloseVorhanden": true,
+    "xetraErsterHandel": "2014-08-11",
+    "historieAbXetraStartJahre": 16.9
+   },
+   "IE000SNWS0L0": {
+    "gruppen": [
+     "trade-republic"
+    ],
+    "anbieter": "ISHARES",
+    "kuerzelImVerzeichnis": false,
+    "status": "providerError:no_valid_symbols_provided:HTTP422"
+   },
+   "IE00BMTX1Y45": {
+    "gruppen": [
+     "trade-republic",
+     "scalable-capital"
+    ],
+    "anbieter": "ISHARES",
+    "kuerzelImVerzeichnis": true,
+    "status": "OK",
+    "vollstaendig": true,
+    "rows": 1542,
+    "from": "2020-09-24",
+    "to": "2026-12-17",
+    "maxGapDays": 28,
+    "adjCloseVorhanden": true,
+    "xetraErsterHandel": "2020-09-29",
+    "historieAbXetraStartJahre": 6.2
+   },
+   "IE000XSFZL82": {
+    "gruppen": [
+     "trade-republic",
+     "scalable-capital"
+    ],
+    "anbieter": "ISHARES",
+    "kuerzelImVerzeichnis": false,
+    "status": "providerError:no_valid_symbols_provided:HTTP422"
+   },
+   "DE0005933931": {
+    "gruppen": [
+     "trade-republic"
+    ],
+    "anbieter": "ISHARES",
+    "kuerzelImVerzeichnis": true,
+    "status": "OK",
+    "vollstaendig": true,
+    "rows": 4279,
+    "from": "2010-01-04",
+    "to": "2026-12-17",
+    "maxGapDays": 25,
+    "adjCloseVorhanden": true,
+    "xetraErsterHandel": "2008-02-25",
+    "historieAbXetraStartJahre": 16.9
+   },
+   "IE00BKM4GZ66": {
+    "gruppen": [
+     "trade-republic"
+    ],
+    "anbieter": "ISHARES",
+    "kuerzelImVerzeichnis": true,
+    "status": "OK",
+    "vollstaendig": true,
+    "rows": 3148,
+    "from": "2014-06-11",
+    "to": "2026-12-17",
+    "maxGapDays": 25,
+    "adjCloseVorhanden": true,
+    "xetraErsterHandel": "2014-06-04",
+    "historieAbXetraStartJahre": 12.5
+   },
+   "IE00B52MJY50": {
+    "gruppen": [
+     "trade-republic"
+    ],
+    "anbieter": "ISHARES",
+    "kuerzelImVerzeichnis": true,
+    "status": "OK",
+    "vollstaendig": true,
+    "rows": 4179,
+    "from": "2010-05-04",
+    "to": "2026-12-17",
+    "maxGapDays": 32,
+    "adjCloseVorhanden": true,
+    "xetraErsterHandel": "2010-03-10",
+    "historieAbXetraStartJahre": 16.6
+   },
+   "IE00B4L5YX21": {
+    "gruppen": [
+     "trade-republic"
+    ],
+    "anbieter": "ISHARES",
+    "kuerzelImVerzeichnis": true,
+    "status": "OK",
+    "vollstaendig": true,
+    "rows": 4278,
+    "from": "2010-01-04",
+    "to": "2026-12-17",
+    "maxGapDays": 24,
+    "adjCloseVorhanden": true,
+    "xetraErsterHandel": "2016-06-20",
+    "historieAbXetraStartJahre": 16.9
+   },
+   "IE000L6ZMMC4": {
+    "gruppen": [
+     "trade-republic",
+     "scalable-capital"
+    ],
+    "anbieter": "XTRACKERS",
+    "kuerzelImVerzeichnis": false,
+    "status": "providerError:no_valid_symbols_provided:HTTP422"
+   },
+   "IE00BGHQ0G80": {
+    "gruppen": [
+     "trade-republic"
+    ],
+    "anbieter": "XTRACKERS",
+    "kuerzelImVerzeichnis": true,
+    "status": "OK",
+    "vollstaendig": true,
+    "rows": 3025,
+    "from": "2014-11-10",
+    "to": "2026-12-17",
+    "maxGapDays": 28,
+    "adjCloseVorhanden": true,
+    "xetraErsterHandel": "2014-02-26",
+    "historieAbXetraStartJahre": 12.1
+   },
+   "IE00BJ0KDQ92": {
+    "gruppen": [
+     "trade-republic"
+    ],
+    "anbieter": "XTRACKERS",
+    "kuerzelImVerzeichnis": true,
+    "status": "OK",
+    "vollstaendig": true,
+    "rows": 3064,
+    "from": "2014-08-15",
+    "to": "2026-12-17",
+    "maxGapDays": 58,
+    "adjCloseVorhanden": true,
+    "xetraErsterHandel": "2014-08-14",
+    "historieAbXetraStartJahre": 12.3
+   },
+   "IE000HY30YW6": {
+    "gruppen": [
+     "trade-republic",
+     "scalable-capital"
+    ],
+    "anbieter": "XTRACKERS",
+    "kuerzelImVerzeichnis": false,
+    "status": "providerError:no_valid_symbols_provided:HTTP422"
+   },
+   "IE00BLNMYC90": {
+    "gruppen": [
+     "trade-republic"
+    ],
+    "anbieter": "XTRACKERS",
+    "kuerzelImVerzeichnis": true,
+    "status": "OK",
+    "vollstaendig": true,
+    "rows": 3099,
+    "from": "2014-08-15",
+    "to": "2026-12-17",
+    "maxGapDays": 18,
+    "adjCloseVorhanden": true,
+    "xetraErsterHandel": "2014-08-14",
+    "historieAbXetraStartJahre": 12.3
+   },
+   "IE00003M6Z62": {
+    "gruppen": [
+     "trade-republic",
+     "scalable-capital"
+    ],
+    "anbieter": "XTRACKERS",
+    "kuerzelImVerzeichnis": false,
+    "status": "providerError:no_valid_symbols_provided:HTTP422"
+   },
+   "LU0274211480": {
+    "gruppen": [
+     "trade-republic"
+    ],
+    "anbieter": "XTRACKERS",
+    "kuerzelImVerzeichnis": true,
+    "status": "OK",
+    "vollstaendig": true,
+    "rows": 4293,
+    "from": "2010-01-04",
+    "to": "2026-12-17",
+    "maxGapDays": 6,
+    "adjCloseVorhanden": true,
+    "xetraErsterHandel": "2008-02-25",
+    "historieAbXetraStartJahre": 16.9
+   },
+   "IE00BTJRMP35": {
+    "gruppen": [
+     "trade-republic"
+    ],
+    "anbieter": "XTRACKERS",
+    "kuerzelImVerzeichnis": true,
+    "status": "OK",
+    "vollstaendig": true,
+    "rows": 2382,
+    "from": "2017-06-21",
+    "to": "2026-12-17",
+    "maxGapDays": 25,
+    "adjCloseVorhanden": true,
+    "xetraErsterHandel": "2017-06-26",
+    "historieAbXetraStartJahre": 9.5
+   },
+   "LU0322252338": {
+    "gruppen": [
+     "trade-republic"
+    ],
+    "anbieter": "XTRACKERS",
+    "kuerzelImVerzeichnis": true,
+    "status": "OK",
+    "vollstaendig": true,
+    "rows": 4288,
+    "from": "2010-01-04",
+    "to": "2026-12-17",
+    "maxGapDays": 6,
+    "adjCloseVorhanden": true,
+    "xetraErsterHandel": "2009-02-09",
+    "historieAbXetraStartJahre": 16.9
+   },
+   "LU0274209740": {
+    "gruppen": [
+     "trade-republic"
+    ],
+    "anbieter": "XTRACKERS",
+    "kuerzelImVerzeichnis": true,
+    "status": "OK",
+    "vollstaendig": true,
+    "rows": 4227,
+    "from": "2010-01-04",
+    "to": "2026-12-17",
+    "maxGapDays": 60,
+    "adjCloseVorhanden": true,
+    "xetraErsterHandel": "2008-02-25",
+    "historieAbXetraStartJahre": 16.9
+   },
+   "IE000F354Q61": {
+    "gruppen": [
+     "trade-republic"
+    ],
+    "anbieter": "ANDERE",
+    "kuerzelImVerzeichnis": false,
+    "status": "providerError:no_valid_symbols_provided:HTTP422"
+   },
+   "IE00BL25JM42": {
+    "gruppen": [
+     "trade-republic"
+    ],
+    "anbieter": "XTRACKERS",
+    "kuerzelImVerzeichnis": true,
+    "status": "OK",
+    "vollstaendig": true,
+    "rows": 3060,
+    "from": "2014-09-11",
+    "to": "2026-12-17",
+    "maxGapDays": 42,
+    "adjCloseVorhanden": true,
+    "xetraErsterHandel": "2014-09-22",
+    "historieAbXetraStartJahre": 12.3
+   },
+   "IE00BL25JP72": {
+    "gruppen": [
+     "trade-republic"
+    ],
+    "anbieter": "XTRACKERS",
+    "kuerzelImVerzeichnis": true,
+    "status": "OK",
+    "vollstaendig": true,
+    "rows": 3089,
+    "from": "2014-09-05",
+    "to": "2026-12-17",
+    "maxGapDays": 18,
+    "adjCloseVorhanden": true,
+    "xetraErsterHandel": "2014-09-22",
+    "historieAbXetraStartJahre": 12.3
+   },
+   "IE00BGV5VN51": {
+    "gruppen": [
+     "trade-republic"
+    ],
+    "anbieter": "ANDERE",
+    "kuerzelImVerzeichnis": true,
+    "status": "OK",
+    "vollstaendig": true,
+    "rows": 1928,
+    "from": "2019-02-05",
+    "to": "2026-12-17",
+    "maxGapDays": 58,
+    "adjCloseVorhanden": true,
+    "xetraErsterHandel": "2019-02-05",
+    "historieAbXetraStartJahre": 7.9
+   },
+   "IE00BM67HT60": {
+    "gruppen": [
+     "trade-republic"
+    ],
+    "anbieter": "XTRACKERS",
+    "kuerzelImVerzeichnis": true,
+    "status": "OK",
+    "vollstaendig": true,
+    "rows": 2646,
+    "from": "2016-04-18",
+    "to": "2026-12-17",
+    "maxGapDays": 56,
+    "adjCloseVorhanden": true,
+    "xetraErsterHandel": "2016-03-22",
+    "historieAbXetraStartJahre": 10.7
+   },
+   "IE000VAHT5T0": {
+    "gruppen": [
+     "trade-republic",
+     "scalable-capital"
+    ],
+    "anbieter": "ANDERE",
+    "kuerzelImVerzeichnis": false,
+    "status": "providerError:no_valid_symbols_provided:HTTP422"
+   },
+   "IE00BNG8L278": {
+    "gruppen": [
+     "trade-republic"
+    ],
+    "anbieter": "ANDERE",
+    "kuerzelImVerzeichnis": true,
+    "status": "OK",
+    "vollstaendig": true,
+    "rows": 1409,
+    "from": "2021-03-25",
+    "to": "2026-12-17",
+    "maxGapDays": 29,
+    "adjCloseVorhanden": true,
+    "xetraErsterHandel": "2021-03-25",
+    "historieAbXetraStartJahre": 5.7
+   },
+   "IE00BK5BQT80": {
+    "gruppen": [
+     "trade-republic"
+    ],
+    "anbieter": "VANGUARD",
+    "kuerzelImVerzeichnis": true,
+    "status": "OK",
+    "vollstaendig": true,
+    "rows": 1849,
+    "from": "2019-07-29",
+    "to": "2026-12-17",
+    "maxGapDays": 24,
+    "adjCloseVorhanden": true,
+    "xetraErsterHandel": "2019-07-25",
+    "historieAbXetraStartJahre": 7.4
+   },
+   "IE0009A5ADV9": {
+    "gruppen": [
+     "trade-republic"
+    ],
+    "anbieter": "ANDERE",
+    "kuerzelImVerzeichnis": false,
+    "status": "providerError:no_valid_symbols_provided:HTTP422"
+   },
+   "IE00BFMXXD54": {
+    "gruppen": [
+     "trade-republic",
+     "scalable-capital"
+    ],
+    "anbieter": "VANGUARD",
+    "kuerzelImVerzeichnis": true,
+    "status": "OK",
+    "vollstaendig": true,
+    "rows": 1685,
+    "from": "2020-02-04",
+    "to": "2026-12-17",
+    "maxGapDays": 50,
+    "adjCloseVorhanden": true,
+    "xetraErsterHandel": "2020-02-04",
+    "historieAbXetraStartJahre": 6.9
+   },
+   "IE00BK5BQW10": {
+    "gruppen": [
+     "trade-republic"
+    ],
+    "anbieter": "VANGUARD",
+    "kuerzelImVerzeichnis": true,
+    "status": "OK",
+    "vollstaendig": true,
+    "rows": 1840,
+    "from": "2019-08-12",
+    "to": "2026-12-17",
+    "maxGapDays": 24,
+    "adjCloseVorhanden": true,
+    "xetraErsterHandel": "2019-07-25",
+    "historieAbXetraStartJahre": 7.3
+   },
+   "IE00BK5BQV03": {
+    "gruppen": [
+     "trade-republic"
+    ],
+    "anbieter": "VANGUARD",
+    "kuerzelImVerzeichnis": true,
+    "status": "OK",
+    "vollstaendig": true,
+    "rows": 1677,
+    "from": "2020-02-05",
+    "to": "2026-12-17",
+    "maxGapDays": 59,
+    "adjCloseVorhanden": true,
+    "xetraErsterHandel": "2020-02-04",
+    "historieAbXetraStartJahre": 6.9
+   },
+   "IE00BK5BQX27": {
+    "gruppen": [
+     "trade-republic"
+    ],
+    "anbieter": "VANGUARD",
+    "kuerzelImVerzeichnis": true,
+    "status": "OK",
+    "vollstaendig": true,
+    "rows": 1858,
+    "from": "2019-07-23",
+    "to": "2026-12-17",
+    "maxGapDays": 25,
+    "adjCloseVorhanden": true,
+    "xetraErsterHandel": "2019-07-25",
+    "historieAbXetraStartJahre": 7.4
+   },
+   "IE00BK5BQY34": {
+    "gruppen": [
+     "trade-republic"
+    ],
+    "anbieter": "VANGUARD",
+    "kuerzelImVerzeichnis": true,
+    "status": "OK",
+    "vollstaendig": true,
+    "rows": 1859,
+    "from": "2019-07-23",
+    "to": "2026-12-17",
+    "maxGapDays": 25,
+    "adjCloseVorhanden": true,
+    "xetraErsterHandel": "2019-07-25",
+    "historieAbXetraStartJahre": 7.4
+   },
+   "IE00BG143G97": {
+    "gruppen": [
+     "trade-republic"
+    ],
+    "anbieter": "VANGUARD",
+    "kuerzelImVerzeichnis": true,
+    "status": "OK",
+    "vollstaendig": true,
+    "rows": 2111,
+    "from": "2018-07-17",
+    "to": "2026-12-17",
+    "maxGapDays": 25,
+    "adjCloseVorhanden": true,
+    "xetraErsterHandel": "2018-07-19",
+    "historieAbXetraStartJahre": 8.4
+   },
+   "IE00BK5BR733": {
+    "gruppen": [
+     "trade-republic"
+    ],
+    "anbieter": "VANGUARD",
+    "kuerzelImVerzeichnis": true,
+    "status": "OK",
+    "vollstaendig": true,
+    "rows": 1809,
+    "from": "2019-09-24",
+    "to": "2026-12-17",
+    "maxGapDays": 25,
+    "adjCloseVorhanden": true,
+    "xetraErsterHandel": "2019-09-26",
+    "historieAbXetraStartJahre": 7.2
+   },
+   "IE00BK5BQZ41": {
+    "gruppen": [
+     "trade-republic"
+    ],
+    "anbieter": "VANGUARD",
+    "kuerzelImVerzeichnis": true,
+    "status": "OK",
+    "vollstaendig": true,
+    "rows": 1821,
+    "from": "2019-09-24",
+    "to": "2026-12-17",
+    "maxGapDays": 6,
+    "adjCloseVorhanden": true,
+    "xetraErsterHandel": "2019-09-26",
+    "historieAbXetraStartJahre": 7.2
+   },
+   "IE00BFMXYX26": {
+    "gruppen": [
+     "trade-republic"
+    ],
+    "anbieter": "VANGUARD",
+    "kuerzelImVerzeichnis": true,
+    "status": "OK",
+    "vollstaendig": true,
+    "rows": 1810,
+    "from": "2019-09-24",
+    "to": "2026-12-17",
+    "maxGapDays": 25,
+    "adjCloseVorhanden": true,
+    "xetraErsterHandel": "2019-09-26",
+    "historieAbXetraStartJahre": 7.2
+   },
+   "IE0007TPRF31": {
+    "gruppen": [
+     "trade-republic"
+    ],
+    "anbieter": "ANDERE",
+    "kuerzelImVerzeichnis": false,
+    "status": "providerError:no_valid_symbols_provided:HTTP422"
+   },
+   "IE00BK5BR626": {
+    "gruppen": [
+     "trade-republic"
+    ],
+    "anbieter": "ANDERE",
+    "kuerzelImVerzeichnis": true,
+    "status": "OK",
+    "vollstaendig": true,
+    "rows": 1647,
+    "from": "2020-06-03",
+    "to": "2026-12-17",
+    "maxGapDays": 6,
+    "adjCloseVorhanden": true,
+    "xetraErsterHandel": "2020-06-03",
+    "historieAbXetraStartJahre": 6.5
+   },
+   "IE00BDBRDM35": {
+    "gruppen": [
+     "trade-republic"
+    ],
+    "anbieter": "ISHARES",
+    "kuerzelImVerzeichnis": true,
+    "status": "OK",
+    "vollstaendig": true,
+    "rows": 2277,
+    "from": "2017-11-21",
+    "to": "2026-12-17",
+    "maxGapDays": 25,
+    "adjCloseVorhanden": true,
+    "xetraErsterHandel": "2017-12-14",
+    "historieAbXetraStartJahre": 9.1
+   },
+   "IE000APK27S2": {
+    "gruppen": [
+     "trade-republic"
+    ],
+    "anbieter": "ISHARES",
+    "kuerzelImVerzeichnis": true,
+    "status": "OK",
+    "vollstaendig": true,
+    "rows": 1328,
+    "from": "2021-08-27",
+    "to": "2026-12-17",
+    "maxGapDays": 19,
+    "adjCloseVorhanden": true,
+    "xetraErsterHandel": "2021-08-27",
+    "historieAbXetraStartJahre": 5.3
+   },
+   "IE00BF11F565": {
+    "gruppen": [
+     "trade-republic"
+    ],
+    "anbieter": "ISHARES",
+    "kuerzelImVerzeichnis": false,
+    "status": "providerError:no_valid_symbols_provided:HTTP422"
+   },
+   "IE0008U15456": {
+    "gruppen": [
+     "trade-republic"
+    ],
+    "anbieter": "ISHARES",
+    "kuerzelImVerzeichnis": false,
+    "status": "providerError:no_valid_symbols_provided:HTTP422"
+   },
+   "LU0378818131": {
+    "gruppen": [
+     "trade-republic"
+    ],
+    "anbieter": "XTRACKERS",
+    "kuerzelImVerzeichnis": true,
+    "status": "OK",
+    "vollstaendig": true,
+    "rows": 4261,
+    "from": "2010-01-04",
+    "to": "2026-12-17",
+    "maxGapDays": 30,
+    "adjCloseVorhanden": true,
+    "xetraErsterHandel": "2009-01-21",
+    "historieAbXetraStartJahre": 16.9
+   },
+   "LU0478205379": {
+    "gruppen": [
+     "trade-republic"
+    ],
+    "anbieter": "XTRACKERS",
+    "kuerzelImVerzeichnis": true,
+    "status": "OK",
+    "vollstaendig": true,
+    "rows": 4212,
+    "from": "2010-02-23",
+    "to": "2026-12-17",
+    "maxGapDays": 49,
+    "adjCloseVorhanden": true,
+    "xetraErsterHandel": "2010-03-01",
+    "historieAbXetraStartJahre": 16.8
+   },
+   "LU0942970798": {
+    "gruppen": [
+     "trade-republic"
+    ],
+    "anbieter": "XTRACKERS",
+    "kuerzelImVerzeichnis": true,
+    "status": "OK",
+    "vollstaendig": true,
+    "rows": 3164,
+    "from": "2014-04-03",
+    "to": "2026-12-17",
+    "maxGapDays": 37,
+    "adjCloseVorhanden": true,
+    "xetraErsterHandel": "2014-03-28",
+    "historieAbXetraStartJahre": 12.7
+   },
+   "LU0290355717": {
+    "gruppen": [
+     "trade-republic",
+     "scalable-capital"
+    ],
+    "anbieter": "XTRACKERS",
+    "kuerzelImVerzeichnis": true,
+    "status": "OK",
+    "vollstaendig": true,
+    "rows": 4294,
+    "from": "2010-01-04",
+    "to": "2026-12-17",
+    "maxGapDays": 6,
+    "adjCloseVorhanden": true,
+    "xetraErsterHandel": "2008-02-25",
+    "historieAbXetraStartJahre": 16.9
+   },
+   "IE00BG47KH54": {
+    "gruppen": [
+     "trade-republic"
+    ],
+    "anbieter": "ANDERE",
+    "kuerzelImVerzeichnis": true,
+    "status": "OK",
+    "vollstaendig": true,
+    "rows": 1884,
+    "from": "2019-06-18",
+    "to": "2026-12-17",
+    "maxGapDays": 24,
+    "adjCloseVorhanden": true,
+    "xetraErsterHandel": "2019-06-20",
+    "historieAbXetraStartJahre": 7.5
+   },
+   "IE000B1A2798": {
+    "gruppen": [
+     "trade-republic"
+    ],
+    "anbieter": "ANDERE",
+    "kuerzelImVerzeichnis": false,
+    "status": "providerError:no_valid_symbols_provided:HTTP422"
+   },
+   "IE00BGYWT403": {
+    "gruppen": [
+     "trade-republic",
+     "scalable-capital"
+    ],
+    "anbieter": "ANDERE",
+    "kuerzelImVerzeichnis": true,
+    "status": "OK",
+    "vollstaendig": true,
+    "rows": 1962,
+    "from": "2019-02-19",
+    "to": "2026-12-17",
+    "maxGapDays": 25,
+    "adjCloseVorhanden": true,
+    "xetraErsterHandel": "2019-02-21",
+    "historieAbXetraStartJahre": 7.8
+   },
+   "IE00BH04GL39": {
+    "gruppen": [
+     "trade-republic"
+    ],
+    "anbieter": "ANDERE",
+    "kuerzelImVerzeichnis": true,
+    "status": "OK",
+    "vollstaendig": true,
+    "rows": 1963,
+    "from": "2019-02-19",
+    "to": "2026-12-17",
+    "maxGapDays": 25,
+    "adjCloseVorhanden": true,
+    "xetraErsterHandel": "2019-02-21",
+    "historieAbXetraStartJahre": 7.8
+   },
+   "LU2903252349": {
+    "gruppen": [
+     "scalable-capital"
+    ],
+    "anbieter": "ANDERE",
+    "kuerzelImVerzeichnis": true,
+    "status": "OK",
+    "vollstaendig": true,
+    "rows": 458,
+    "from": "2025-01-22",
+    "to": "2026-12-17",
+    "maxGapDays": 7,
+    "adjCloseVorhanden": true,
+    "xetraErsterHandel": "2024-12-20",
+    "historieAbXetraStartJahre": 1.9
+   },
+   "LU3444998531": {
+    "gruppen": [
+     "scalable-capital"
+    ],
+    "anbieter": "ANDERE",
+    "kuerzelImVerzeichnis": false,
+    "status": "providerError:no_valid_symbols_provided:HTTP422"
+   },
+   "LU2641054122": {
+    "gruppen": [
+     "scalable-capital"
+    ],
+    "anbieter": "XTRACKERS",
+    "kuerzelImVerzeichnis": true,
+    "status": "OK",
+    "vollstaendig": true,
+    "rows": 646,
+    "from": "2024-06-03",
+    "to": "2026-12-17",
+    "maxGapDays": 6,
+    "adjCloseVorhanden": true,
+    "xetraErsterHandel": "2023-09-20",
+    "historieAbXetraStartJahre": 2.5
+   },
+   "IE000PDUVTF3": {
+    "gruppen": [
+     "scalable-capital"
+    ],
+    "anbieter": "XTRACKERS",
+    "kuerzelImVerzeichnis": false,
+    "status": "providerError:no_valid_symbols_provided:HTTP422"
+   },
+   "IE00BJ0KDR00": {
+    "gruppen": [
+     "scalable-capital"
+    ],
+    "anbieter": "XTRACKERS",
+    "kuerzelImVerzeichnis": true,
+    "status": "OK",
+    "vollstaendig": true,
+    "rows": 3112,
+    "from": "2014-05-30",
+    "to": "2026-12-17",
+    "maxGapDays": 47,
+    "adjCloseVorhanden": true,
+    "xetraErsterHandel": "2014-05-28",
+    "historieAbXetraStartJahre": 12.5
+   },
+   "IE000Z9SJA06": {
+    "gruppen": [
+     "scalable-capital"
+    ],
+    "anbieter": "XTRACKERS",
+    "kuerzelImVerzeichnis": true,
+    "status": "OK",
+    "vollstaendig": true,
+    "rows": 1092,
+    "from": "2022-06-13",
+    "to": "2026-12-17",
+    "maxGapDays": 60,
+    "adjCloseVorhanden": true,
+    "xetraErsterHandel": "2022-06-14",
+    "historieAbXetraStartJahre": 4.5
+   },
+   "IE000JLXYKJ8": {
+    "gruppen": [
+     "scalable-capital"
+    ],
+    "anbieter": "ANDERE",
+    "kuerzelImVerzeichnis": true,
+    "status": "OK",
+    "vollstaendig": true,
+    "rows": 500,
+    "from": "2024-11-29",
+    "to": "2026-12-17",
+    "maxGapDays": 6,
+    "adjCloseVorhanden": true,
+    "xetraErsterHandel": "2024-11-29",
+    "historieAbXetraStartJahre": 2
+   },
+   "IE00B52SFT06": {
+    "gruppen": [
+     "scalable-capital"
+    ],
+    "anbieter": "ISHARES",
+    "kuerzelImVerzeichnis": true,
+    "status": "OK",
+    "vollstaendig": true,
+    "rows": 4066,
+    "from": "2010-03-16",
+    "to": "2026-12-17",
+    "maxGapDays": 96,
+    "adjCloseVorhanden": true,
+    "xetraErsterHandel": "2010-03-10",
+    "historieAbXetraStartJahre": 16.8
+   },
+   "IE000SOORXS0": {
+    "gruppen": [
+     "scalable-capital"
+    ],
+    "anbieter": "ANDERE",
+    "kuerzelImVerzeichnis": false,
+    "status": "providerError:no_valid_symbols_provided:HTTP422"
+   },
+   "IE00B53SZB19": {
+    "gruppen": [
+     "vergleich"
+    ],
+    "anbieter": "ISHARES",
+    "kuerzelImVerzeichnis": true,
+    "status": "OK",
+    "vollstaendig": true,
+    "rows": 4131,
+    "from": "2010-05-07",
+    "to": "2026-12-17",
+    "maxGapDays": 25,
+    "adjCloseVorhanden": true,
+    "xetraErsterHandel": "2010-03-10",
+    "historieAbXetraStartJahre": 16.6
+   },
+   "LU1681038243": {
+    "gruppen": [
+     "vergleich"
+    ],
+    "anbieter": "AMUNDI",
+    "kuerzelImVerzeichnis": true,
+    "status": "OK",
+    "vollstaendig": true,
+    "rows": 2170,
+    "from": "2018-04-19",
+    "to": "2026-12-17",
+    "maxGapDays": 25,
+    "adjCloseVorhanden": true,
+    "xetraErsterHandel": "2018-04-18",
+    "historieAbXetraStartJahre": 8.7
+   },
+   "IE00BMFKG444": {
+    "gruppen": [
+     "vergleich"
+    ],
+    "anbieter": "XTRACKERS",
+    "kuerzelImVerzeichnis": true,
+    "status": "OK",
+    "vollstaendig": true,
+    "rows": 1439,
+    "from": "2021-01-27",
+    "to": "2026-12-17",
+    "maxGapDays": 58,
+    "adjCloseVorhanden": true,
+    "xetraErsterHandel": "2021-01-27",
+    "historieAbXetraStartJahre": 5.9
+   },
+   "IE00B5BMR087": {
+    "gruppen": [
+     "vergleich"
+    ],
+    "anbieter": "ISHARES",
+    "kuerzelImVerzeichnis": true,
+    "status": "OK",
+    "vollstaendig": true,
+    "rows": 4201,
+    "from": "2010-05-19",
+    "to": "2026-12-17",
+    "maxGapDays": 6,
+    "adjCloseVorhanden": true,
+    "xetraErsterHandel": "2010-05-26",
+    "historieAbXetraStartJahre": 16.6
+   },
+   "IE0032077012": {
+    "gruppen": [
+     "vergleich"
+    ],
+    "anbieter": "INVESCO",
+    "kuerzelImVerzeichnis": true,
+    "status": "OK",
+    "vollstaendig": true,
+    "rows": 4285,
+    "from": "2010-01-04",
+    "to": "2026-12-17",
+    "maxGapDays": 11,
+    "adjCloseVorhanden": true,
+    "xetraErsterHandel": "2013-08-02",
+    "historieAbXetraStartJahre": 16.9
+   },
+   "LU1829221024": {
+    "gruppen": [
+     "vergleich"
+    ],
+    "anbieter": "ANDERE",
+    "kuerzelImVerzeichnis": true,
+    "status": "OK",
+    "vollstaendig": true,
+    "rows": 1956,
+    "from": "2019-01-18",
+    "to": "2026-12-17",
+    "maxGapDays": 44,
+    "adjCloseVorhanden": true,
+    "xetraErsterHandel": "2019-01-18",
+    "historieAbXetraStartJahre": 7.9
+   },
+   "IE00B3YCGJ38": {
+    "gruppen": [
+     "vergleich"
+    ],
+    "anbieter": "INVESCO",
+    "kuerzelImVerzeichnis": true,
+    "status": "OK",
+    "vollstaendig": true,
+    "rows": 3481,
+    "from": "2012-10-25",
+    "to": "2026-12-17",
+    "maxGapDays": 57,
+    "adjCloseVorhanden": true,
+    "xetraErsterHandel": "2019-06-03",
+    "historieAbXetraStartJahre": 14.1
+   },
+   "LU1135865084": {
+    "gruppen": [
+     "vergleich"
+    ],
+    "anbieter": "ANDERE",
+    "kuerzelImVerzeichnis": false,
+    "status": "providerError:no_valid_symbols_provided:HTTP422"
+   },
+   "IE00B6YX5C33": {
+    "gruppen": [
+     "vergleich"
+    ],
+    "anbieter": "ANDERE",
+    "kuerzelImVerzeichnis": true,
+    "status": "OK",
+    "vollstaendig": true,
+    "rows": 3711,
+    "from": "2012-03-19",
+    "to": "2026-12-17",
+    "maxGapDays": 25,
+    "adjCloseVorhanden": true,
+    "xetraErsterHandel": "2012-03-20",
+    "historieAbXetraStartJahre": 14.7
+   },
+   "IE00035K8IR6": {
+    "gruppen": [
+     "themen-stichprobe"
+    ],
+    "anbieter": "HANETF",
+    "kuerzelImVerzeichnis": false,
+    "status": "providerError:no_valid_symbols_provided:HTTP422"
+   },
+   "IE0003XW12I8": {
+    "gruppen": [
+     "themen-stichprobe"
+    ],
+    "anbieter": "HANETF",
+    "kuerzelImVerzeichnis": false,
+    "status": "providerError:no_valid_symbols_provided:HTTP422"
+   },
+   "IE00041H4WT9": {
+    "gruppen": [
+     "themen-stichprobe"
+    ],
+    "anbieter": "HANETF",
+    "kuerzelImVerzeichnis": false,
+    "status": "providerError:no_valid_symbols_provided:HTTP422"
+   },
+   "IE0004EOTCG6": {
+    "gruppen": [
+     "themen-stichprobe"
+    ],
+    "anbieter": "HANETF",
+    "kuerzelImVerzeichnis": false,
+    "status": "providerError:no_valid_symbols_provided:HTTP422"
+   },
+   "IE0005YK6564": {
+    "gruppen": [
+     "themen-stichprobe"
+    ],
+    "anbieter": "HANETF",
+    "kuerzelImVerzeichnis": true,
+    "status": "OK",
+    "vollstaendig": true,
+    "rows": 1149,
+    "from": "2022-05-05",
+    "to": "2026-12-17",
+    "maxGapDays": 19,
+    "adjCloseVorhanden": true,
+    "xetraErsterHandel": "2025-10-14",
+    "historieAbXetraStartJahre": 4.6
+   },
+   "IE0006WPPA00": {
+    "gruppen": [
+     "themen-stichprobe"
+    ],
+    "anbieter": "HANETF",
+    "kuerzelImVerzeichnis": true,
+    "status": "OK",
+    "vollstaendig": true,
+    "rows": 845,
+    "from": "2023-07-24",
+    "to": "2026-12-17",
+    "maxGapDays": 6,
+    "adjCloseVorhanden": true,
+    "xetraErsterHandel": "2026-04-02",
+    "historieAbXetraStartJahre": 3.4
+   },
+   "IE0007WMHDE3": {
+    "gruppen": [
+     "themen-stichprobe"
+    ],
+    "anbieter": "HANETF",
+    "kuerzelImVerzeichnis": false,
+    "status": "providerError:no_valid_symbols_provided:HTTP422"
+   },
+   "IE0008IQ0DI1": {
+    "gruppen": [
+     "themen-stichprobe"
+    ],
+    "anbieter": "HANETF",
+    "kuerzelImVerzeichnis": false,
+    "status": "providerError:no_valid_symbols_provided:HTTP422"
+   },
+   "IE0000H445G8": {
+    "gruppen": [
+     "themen-stichprobe"
+    ],
+    "anbieter": "VANECK",
+    "kuerzelImVerzeichnis": true,
+    "status": "OK",
+    "vollstaendig": true,
+    "rows": 1295,
+    "from": "2021-09-29",
+    "to": "2026-12-17",
+    "maxGapDays": 25,
+    "adjCloseVorhanden": true,
+    "xetraErsterHandel": "2021-09-29",
+    "historieAbXetraStartJahre": 5.2
+   },
+   "IE0001J5A2T9": {
+    "gruppen": [
+     "themen-stichprobe"
+    ],
+    "anbieter": "VANECK",
+    "kuerzelImVerzeichnis": true,
+    "status": "OK",
+    "vollstaendig": true,
+    "rows": 994,
+    "from": "2022-10-24",
+    "to": "2026-12-17",
+    "maxGapDays": 44,
+    "adjCloseVorhanden": true,
+    "xetraErsterHandel": "2022-10-26",
+    "historieAbXetraStartJahre": 4.1
+   },
+   "IE0002PG6CA6": {
+    "gruppen": [
+     "themen-stichprobe"
+    ],
+    "anbieter": "VANECK",
+    "kuerzelImVerzeichnis": true,
+    "status": "OK",
+    "vollstaendig": true,
+    "rows": 1300,
+    "from": "2021-09-29",
+    "to": "2026-12-17",
+    "maxGapDays": 25,
+    "adjCloseVorhanden": true,
+    "xetraErsterHandel": "2021-09-29",
+    "historieAbXetraStartJahre": 5.2
+   },
+   "IE0005B8WVT6": {
+    "gruppen": [
+     "themen-stichprobe"
+    ],
+    "anbieter": "VANECK",
+    "kuerzelImVerzeichnis": true,
+    "status": "OK",
+    "vollstaendig": true,
+    "rows": 1111,
+    "from": "2022-06-27",
+    "to": "2026-12-17",
+    "maxGapDays": 25,
+    "adjCloseVorhanden": true,
+    "xetraErsterHandel": "2022-06-29",
+    "historieAbXetraStartJahre": 4.5
+   },
+   "IE0007Y8Y157": {
+    "gruppen": [
+     "themen-stichprobe"
+    ],
+    "anbieter": "VANECK",
+    "kuerzelImVerzeichnis": false,
+    "status": "providerError:no_valid_symbols_provided:HTTP422"
+   },
+   "IE000B9PQW54": {
+    "gruppen": [
+     "themen-stichprobe"
+    ],
+    "anbieter": "VANECK",
+    "kuerzelImVerzeichnis": true,
+    "status": "OK",
+    "vollstaendig": true,
+    "rows": 976,
+    "from": "2023-01-02",
+    "to": "2026-12-17",
+    "maxGapDays": 24,
+    "adjCloseVorhanden": true,
+    "xetraErsterHandel": "2022-09-07",
+    "historieAbXetraStartJahre": 4
+   },
+   "IE000J6CHW80": {
+    "gruppen": [
+     "themen-stichprobe"
+    ],
+    "anbieter": "VANECK",
+    "kuerzelImVerzeichnis": true,
+    "status": "OK",
+    "vollstaendig": true,
+    "rows": 827,
+    "from": "2023-09-06",
+    "to": "2026-12-17",
+    "maxGapDays": 6,
+    "adjCloseVorhanden": true,
+    "xetraErsterHandel": "2023-09-06",
+    "historieAbXetraStartJahre": 3.3
+   },
+   "IE000NXF88S1": {
+    "gruppen": [
+     "themen-stichprobe"
+    ],
+    "anbieter": "VANECK",
+    "kuerzelImVerzeichnis": true,
+    "status": "OK",
+    "vollstaendig": true,
+    "rows": 901,
+    "from": "2023-04-05",
+    "to": "2026-12-17",
+    "maxGapDays": 44,
+    "adjCloseVorhanden": true,
+    "xetraErsterHandel": "2023-04-05",
+    "historieAbXetraStartJahre": 3.7
+   }
+  }
+ },
+ "etfEndpunkte": {
+  "etflist": {
+   "fehler": "pageBudgetExceeded"
+  },
+  "holdings": {
+   "IE00B5BMR087": {
+    "ticker": "SXR8.DE",
+    "fehler": "dataUnavailable:data_not_available:HTTP200"
+   },
+   "IE00B53SZB19": {
+    "ticker": "SXRV.DE",
+    "fehler": "dataUnavailable:data_not_available:HTTP200"
+   },
+   "IE00BK5BQT80": {
+    "ticker": "VWCE.DE",
+    "fehler": "dataUnavailable:data_not_available:HTTP200"
+   }
+  }
+ },
+ "lauf": {
+  "anfragen": 219,
+  "reservierteCredits": 295,
+  "creditGrenze": 1500,
+  "actualBilledCredits": 295,
+  "quota": {
+   "limit": 100000,
+   "remaining": 91897,
+   "observedAt": "2026-12-18T06:22:48.735Z",
+   "responses": 219,
+   "responsesWithUsageHeader": 219,
+   "source": "MARKETSTACK_RESPONSE_HEADERS"
+  }
+ },
+ "privaterSpeicher": {
+  "praefix": "v1/vorsorge/etf-probe/2026-12-18/",
+  "dateien": [
+   "xetra-etf-universe.json.gz",
+   "series.json.gz"
+  ]
+ }
+}

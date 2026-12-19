@@ -1,0 +1,136 @@
+{
+ "schema": "vu-vorsorge-avd-erstattungslisten-1",
+ "zweck": "Welche ETFs Anbieter im Altersvorsorgedepot (ab 01.01.2027) ohne Produktkosten anbieten. Nur ISINs, Quelle und Belegstatus; keine Kurse, keine Fondsdaten.",
+ "stand": "2026-12-18",
+ "anbieter": [
+  {
+   "id": "trade-republic",
+   "name": "Trade Republic",
+   "modell": "Erstattung der Produktkosten (TER), monatlich, freiwillig, ohne vertragliche Zusage",
+   "beleg": "DRITTQUELLE_UNBESTAETIGT",
+   "belegText": "Trade Republic nennt in der Pressemitteilung vom 13.10.2026 nur 'mehrere Dutzend' ETFs von BlackRock, DWS und Vanguard ohne Fondsnamen. Die ISIN-Liste stammt von Drittseiten.",
+   "quellen": [
+    {
+     "url": "https://de.tradingview.com/news/eqs:162075fae600c:0/",
+     "art": "Pressemitteilung Trade Republic (EQS)",
+     "datum": "2026-10-13",
+     "nenntFonds": false
+    },
+    {
+     "url": "https://aktiengram.de/altersvorsorgedepot-trade-republic/",
+     "art": "Drittseite, Liste nach Boerse Online",
+     "datum": "2026-10-14",
+     "nenntFonds": true
+    },
+    {
+     "url": "https://zendepot.de/altersvorsorgedepot/trade-republic",
+     "art": "Drittseite, nennt Trade Republic als Quelle",
+     "datum": "2026-11-26",
+     "nenntFonds": true
+    }
+   ],
+   "isins": [
+    "IE00097WZHZ9",
+    "IE00B4L5Y983",
+    "IE000SNWS0L0",
+    "IE00BMTX1Y45",
+    "IE000XSFZL82",
+    "DE0005933931",
+    "IE00BKM4GZ66",
+    "IE00B52MJY50",
+    "IE00B4L5YX21",
+    "IE000L6ZMMC4",
+    "IE00BGHQ0G80",
+    "IE00BJ0KDQ92",
+    "IE000HY30YW6",
+    "IE00BLNMYC90",
+    "IE00003M6Z62",
+    "LU0274211480",
+    "IE00BTJRMP35",
+    "LU0322252338",
+    "LU0274209740",
+    "IE000F354Q61",
+    "IE00BL25JM42",
+    "IE00BL25JP72",
+    "IE00BGV5VN51",
+    "IE00BM67HT60",
+    "IE000VAHT5T0",
+    "IE00BNG8L278",
+    "IE00BK5BQT80",
+    "IE0009A5ADV9",
+    "IE00BFMXXD54",
+    "IE00BK5BQW10",
+    "IE00BK5BQV03",
+    "IE00BK5BQX27",
+    "IE00BK5BQY34",
+    "IE00BG143G97",
+    "IE00BK5BR733",
+    "IE00BK5BQZ41",
+    "IE00BFMXYX26",
+    "IE0007TPRF31",
+    "IE00BK5BR626",
+    "IE00BDBRDM35",
+    "IE000APK27S2",
+    "IE00BF11F565",
+    "IE0008U15456",
+    "LU0378818131",
+    "LU0478205379",
+    "LU0942970798",
+    "LU0290355717",
+    "IE00BG47KH54",
+    "IE000B1A2798",
+    "IE00BGYWT403",
+    "IE00BH04GL39"
+   ]
+  },
+  {
+   "id": "scalable-capital",
+   "name": "Scalable Capital",
+   "modell": "Rentenbonus: Erstattung der TER vierteljaehrlich, nur mit laufendem Sparplan auf genau diesen ETF, freiwillig",
+   "beleg": "ANBIETER_OFFIZIELL",
+   "belegText": "Offizielles PDF von Scalable Capital (undatiert, abgerufen 17.12.2026).",
+   "quellen": [
+    {
+     "url": "https://media.scalable.capital/rentenbonus-etfs.pdf",
+     "art": "Anbieter-PDF",
+     "datum": "2026-12-17",
+     "nenntFonds": true
+    }
+   ],
+   "isins": [
+    "LU2903252349",
+    "LU3444998531",
+    "IE000L6ZMMC4",
+    "LU2641054122",
+    "LU0290355717",
+    "IE000PDUVTF3",
+    "IE00BJ0KDR00",
+    "IE000HY30YW6",
+    "IE000Z9SJA06",
+    "IE00003M6Z62",
+    "IE000JLXYKJ8",
+    "IE00B52SFT06",
+    "IE000XSFZL82",
+    "IE00BMTX1Y45",
+    "IE000SOORXS0",
+    "IE00BGYWT403",
+    "IE000VAHT5T0",
+    "IE00BFMXXD54"
+   ]
+  }
+ ],
+ "zusatz": {
+  "zweck": "Weitere Fonds fuer den Vergleich (ohne Erstattung): Nasdaq-100-ETFs aus der Trade-Republic-App und grosse S&P-500-Fonds.",
+  "isins": [
+   "IE00B53SZB19",
+   "LU1681038243",
+   "IE00BMFKG444",
+   "IE00B5BMR087",
+   "IE0032077012",
+   "LU1829221024",
+   "IE00B3YCGJ38",
+   "LU1135865084",
+   "IE00B6YX5C33"
+  ]
+ }
+}

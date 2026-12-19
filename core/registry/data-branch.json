@@ -58,6 +58,15 @@
       "note": "Der Erzeuger rechnet vom bisherigen Stand weiter (Bestand, Protokoll); pipeline-weekly spielt den Zweig vor dem Lauf ein (seed-data-branch.sh alle). Erster Lauf 14.11.2026 (Dispatch 43576809093), seitdem liefert Pages den Datenzweig."
     },
     {
+      "id": "vorsorgeEtfWelt",
+      "phase": "BRANCH_ONLY",
+      "pendingFirstRun": true,
+      "workflow": "vorsorge-etf-welt.yml",
+      "paths": ["vorsorge/data/ucits/liste.json", "vorsorge/data/ucits/start.json", "vorsorge/data/ucits/gruppen.json", "vorsorge/data/ucits/firmen.json"],
+      "prefixes": ["vorsorge/data/ucits/d/"],
+      "note": "Neu (12/2026), nur im Datenzweig. Bis zum ersten Lauf fehlt die ETF-Welt; die Vorsorge-Seite faellt dann auf die bisherige ETF-Ansicht zurueck."
+    },
+    {
       "id": "backtestResearch",
       "phase": "BRANCH_ONLY",
       "pendingFirstRun": true,

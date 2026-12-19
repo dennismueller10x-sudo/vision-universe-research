@@ -372,6 +372,13 @@
    }
   },
   {
+   "id": "vorsorge-etf-welt",
+   "workflow": "vorsorge-etf-welt.yml",
+   "cron": "17 1 * * 6",
+   "timer": "waker",
+   "note": "ETF-Welt woechentlich (ESMA, Emittenten, LS-X-Kurse)"
+  },
+  {
    "id": "pipeline-intraday-realtime-eur",
    "workflow": "pipeline-intraday.yml",
    "cron": "0 15 * * 1-5",
