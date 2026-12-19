@@ -3,7 +3,7 @@
  "method": "market-briefing-1.0.0",
  "kind": "CLOSE",
  "session": "2026-12-18",
- "generatedAt": "2026-12-19T05:18:38.661Z",
+ "generatedAt": "2026-12-19T05:37:34.083Z",
  "fresh": {
   "ok": true,
   "session": "2026-12-18",
@@ -14,8 +14,8 @@
    "id": "overview",
    "type": "MARKET",
    "kicker": "Wall Street am Freitag",
-   "title": "Tech führt die Wall Street ins Plus",
-   "sub": null,
+   "title": "Micron fällt, der Markt steigt weiter",
+   "sub": "Micron meldete Rekordzahlen und verlor trotzdem rund 6 %. Der Ausblick lag nur knapp über den Erwartungen, und nach der Rallye davor reichte das nicht. Der Gesamtmarkt stieg dennoch den dritten Tag in Folge. Der S&P 500 legte in drei Sitzungen fast 6 % zu, so viel wie seit April 2025 nicht mehr.",
    "stats": [
     {
      "label": "Nasdaq 100",
@@ -3336,165 +3336,6 @@
    "source": "Tagesschlüsse · Hoch = höchster Schluss in 12 Monaten"
   },
   {
-   "id": "valuation",
-   "type": "OWN",
-   "kicker": "Bewertung",
-   "title": "NVDA: KGV seit dem Kurshoch um 41 % gesunken",
-   "sub": "Kurs geteilt durch den Gewinn je Aktie der letzten vier gemeldeten Quartale. Am jeweiligen 12-Monats-Hoch und am 18.12. (NVDA: Hoch vor 10 Wochen).",
-   "columns": {
-    "legend": [
-     "am Kurshoch",
-     "18.12.2026"
-    ],
-    "rows": [
-     {
-      "label": "NVDA",
-      "values": [
-       25.7,
-       15.2
-      ]
-     },
-     {
-      "label": "GOOGL",
-      "values": [
-       21,
-       14.7
-      ]
-     },
-     {
-      "label": "AVGO",
-      "values": [
-       51.7,
-       42
-      ]
-     },
-     {
-      "label": "MSFT",
-      "values": [
-       29,
-       23.6
-      ]
-     },
-     {
-      "label": "META",
-      "values": [
-       26.5,
-       24.3
-      ]
-     },
-     {
-      "label": "AMZN",
-      "values": [
-       23,
-       21.4
-      ]
-     },
-     {
-      "label": "AAPL",
-      "values": [
-       40,
-       37.7
-      ]
-     }
-    ]
-   },
-   "source": "SEC EDGAR (Gewinn je Aktie, verwässert) · eigene Rechnung"
-  },
-  {
-   "id": "capex",
-   "type": "OWN",
-   "kicker": "KI-Investitionen",
-   "title": "97 % des Cashflows fließen in Investitionen",
-   "sub": "Investitionen von Amazon, Alphabet, Microsoft, Meta und Oracle im Verhältnis zu ihrem operativen Cashflow. Mehr investiert als operativ eingenommen: AMZN, ORCL.",
-   "columns": {
-    "unit": "%",
-    "rows": [
-     {
-      "label": "'15",
-      "values": [
-       26
-      ]
-     },
-     {
-      "label": "'16",
-      "values": [
-       28
-      ]
-     },
-     {
-      "label": "'17",
-      "values": [
-       32
-      ]
-     },
-     {
-      "label": "'18",
-      "values": [
-       39
-      ]
-     },
-     {
-      "label": "'19",
-      "values": [
-       36
-      ]
-     },
-     {
-      "label": "'20",
-      "values": [
-       39
-      ]
-     },
-     {
-      "label": "'21",
-      "values": [
-       44
-      ]
-     },
-     {
-      "label": "'22",
-      "values": [
-       54
-      ]
-     },
-     {
-      "label": "'23",
-      "values": [
-       41
-      ]
-     },
-     {
-      "label": "'24",
-      "values": [
-       48
-      ]
-     },
-     {
-      "label": "'25",
-      "values": [
-       66
-      ]
-     },
-     {
-      "label": "12 M.",
-      "values": [
-       97
-      ],
-      "highlight": true
-     }
-    ]
-   },
-   "stats": [
-    {
-     "label": "Investitionen, letzte 12 Monate",
-     "value": 710,
-     "unit": " Mrd. $",
-     "plain": true
-    }
-   ],
-   "source": "SEC EDGAR · Geschäftsjahre (MSFT 06/, ORCL 05/) · eigene Rechnung · neue Meldung 15.12."
-  },
-  {
    "id": "breadth",
    "type": "OWN",
    "kicker": "Marktbreite",
@@ -3966,9 +3807,97 @@
    ],
    "note": "Das Marktbild beschreibt den beobachteten Zustand aus festen Regeln. Es ist keine Prognose und keine Anlageberatung.",
    "source": "Vision Universe Market Pulse · Tagesschluss"
+  },
+  {
+   "id": "agenda",
+   "type": "AGENDA",
+   "kicker": "Ausblick",
+   "title": "Die nächsten Tage",
+   "sub": null,
+   "agenda": {
+    "days": [
+     {
+      "date": "2026-12-24",
+      "weekday": "Donnerstag",
+      "items": [
+       {
+        "kind": "markt",
+        "kindLabel": "Börsenkalender",
+        "label": "US-Börsen schließen früher (Heiligabend)",
+        "time": "19:00 Uhr",
+        "sub": null,
+        "source": "NYSE",
+        "url": "https://www.nyse.com/markets/hours-calendars"
+       }
+      ]
+     },
+     {
+      "date": "2026-12-25",
+      "weekday": "Freitag",
+      "items": [
+       {
+        "kind": "markt",
+        "kindLabel": "Börsenkalender",
+        "label": "US-Börsen geschlossen (Weihnachten)",
+        "time": null,
+        "sub": null,
+        "source": "NYSE",
+        "url": "https://www.nyse.com/markets/hours-calendars"
+       }
+      ]
+     }
+    ],
+    "counts": {
+     "markt": 2
+    }
+   },
+   "source": "Termine laut NYSE",
+   "sources": [
+    {
+     "label": "US-Börsen schließen früher (Heiligabend)",
+     "source": "NYSE",
+     "url": "https://www.nyse.com/markets/hours-calendars"
+    },
+    {
+     "label": "US-Börsen geschlossen (Weihnachten)",
+     "source": "NYSE",
+     "url": "https://www.nyse.com/markets/hours-calendars"
+    }
+   ]
   }
  ],
- "dropped": [],
+ "dropped": [
+  {
+   "index": 0,
+   "title": "Rekord geliefert, trotzdem verkauft",
+   "reason": "Herausgeber nicht in der Quellenliste: Yahoo Finance"
+  },
+  {
+   "index": 1,
+   "title": "Drei Tage, fast sechs Prozent",
+   "reason": "Herausgeber nicht in der Quellenliste: The Company Chronicle"
+  },
+  {
+   "index": 2,
+   "title": "Großer Verfall treibt die Umsätze",
+   "reason": "Herausgeber nicht in der Quellenliste: Vision Universe"
+  },
+  {
+   "index": 3,
+   "title": "Carnival: Rekordbuchungen und mehr Dividende",
+   "reason": "Herausgeber nicht in der Quellenliste: Zacks"
+  },
+  {
+   "id": "valuation",
+   "title": "NVDA: KGV seit dem Kurshoch um 41 % gesunken",
+   "reason": "Redaktion: heute nicht im Heft"
+  },
+  {
+   "id": "capex",
+   "title": "97 % des Cashflows fließen in Investitionen",
+   "reason": "Redaktion: heute nicht im Heft"
+  }
+ ],
  "notes": {
   "forecast": "Beschreibung des beobachteten Zustands, keine Prognose, keine Anlageberatung.",
   "indices": "Indizes über ETF-Proxies; echte Indexstände sind eine Datenlücke (CAPABILITY_GAP)."
@@ -4025,9 +3954,9 @@
  },
  "counts": {
   "MARKET": 5,
-  "OWN": 7,
+  "OWN": 5,
   "THIRD": 0,
-  "AGENDA": 0
+  "AGENDA": 1
  },
  "summary": [
   "Am Freitag, 18. Dezember 2026 gewannen der Nasdaq 100 1,6 %, der S&P 500 1,1 % und der Dow Jones 1,0 %.",
