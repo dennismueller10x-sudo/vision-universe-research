@@ -19,15 +19,36 @@ export function rahmen(items) {
   return Buffer.concat(teile);
 }
 
-export function createWorkerDriver({base, key, fetchImpl = fetch, batchBytes = 4 * 1024 * 1024, batchFiles = 64, concurrency = 4}) {
+/* Wiederholung je Buendel (19.12.2026, drei Voll-Releases mit DATA_ORIGIN_WORKER_BATCH_500 beim Neuschreiben aller 5.764 Dateien):
+   5xx, 429 und Netz-/Zeitfehler sind voruebergehend; 4xx (Schluessel, Rahmen, Berechtigung) nicht. Ein Buendel ist idempotent
+   (gleiche Schluessel, gleiche Bytes), eine Wiederholung schreibt also nur noch einmal dasselbe. */
+export const RETRY_DELAYS_MS = [2000, 8000, 30000];
+const voruebergehend = (status) => status === 429 || status >= 500;
+const schlafen = (ms) => new Promise((r) => setTimeout(r, ms));
+
+export function createWorkerDriver({base, key, fetchImpl = fetch, batchBytes = 4 * 1024 * 1024, batchFiles = 64, concurrency = 4, retryDelays = RETRY_DELAYS_MS, sleep = schlafen, log = (m) => process.stderr.write(m + '\n')}) {
   if (!/^https:\/\/[a-z0-9.-]+$|^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(String(base))) throw Error('DATA_ORIGIN_WORKER_BASE_INVALID');
   if (!key) throw Error('DATA_ORIGIN_WORKER_KEY_MISSING');
   const url = (k) => base + '/' + k.split('/').map(encodeURIComponent).join('/');
-  async function sende(gruppe) {
-    const r = await fetchImpl(base + '/_batch', {method: 'POST', headers: {authorization: 'Bearer ' + key, 'content-type': 'application/octet-stream'}, body: rahmen(gruppe),
+  async function sendeEinmal(body) {
+    const r = await fetchImpl(base + '/_batch', {method: 'POST', headers: {authorization: 'Bearer ' + key, 'content-type': 'application/octet-stream'}, body,
       signal: AbortSignal.timeout(120000)});
-    if (!r.ok) throw Error('DATA_ORIGIN_WORKER_BATCH_' + r.status);
-    return (await r.json()).stored || {};
+    if (r.ok) return {ok: true, stored: (await r.json()).stored || {}};
+    let grund = ''; try { grund = (await r.text()).slice(0, 300); } catch { /* ohne Text */ }
+    return {ok: false, status: r.status, grund};
+  }
+  async function sende(gruppe) {
+    const body = rahmen(gruppe);
+    for (let versuch = 0; ; versuch++) {
+      let res;
+      try { res = await sendeEinmal(body); } catch (e) { res = {ok: false, status: 0, grund: String(e && e.message || e).slice(0, 300)}; }
+      if (res.ok) return res.stored;
+      const nochmal = (res.status === 0 || voruebergehend(res.status)) && versuch < retryDelays.length;
+      log('data-origin worker: Buendel (' + gruppe.length + ' Dateien, ab ' + gruppe[0].key + ') HTTP ' + res.status + (res.grund ? ' ' + res.grund : '') +
+        (nochmal ? '; Wiederholung ' + (versuch + 1) + '/' + retryDelays.length + ' in ' + retryDelays[versuch] / 1000 + ' s' : ''));
+      if (!nochmal) throw Error('DATA_ORIGIN_WORKER_BATCH_' + res.status);
+      await sleep(retryDelays[versuch]);
+    }
   }
   async function putMany(items) {
     const gruppen = []; let g = [], n = 0;

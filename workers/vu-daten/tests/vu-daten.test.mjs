@@ -101,8 +101,10 @@ test('VD-4 Treiber und Verdrahtung: Schluessel nur abgeleitet, Fehler laut, depl
   assert.equal(uploadKey('abc'), uploadKey('abc')); assert.notEqual(uploadKey('abc'), uploadKey('abd')); assert.match(uploadKey('x'), /^[0-9a-f]{64}$/);
   assert.throws(() => createWorkerDriver({base: 'http://daten.visionuniverse.de', key: 'k'}), /BASE_INVALID/);
   assert.throws(() => createWorkerDriver({base: B, key: ''}), /KEY_MISSING/);
-  const d = createWorkerDriver({base: B, key: 'k', fetchImpl: async () => new Response('x', {status: 500})});
+  let calls = 0;
+  const d = createWorkerDriver({base: B, key: 'k', fetchImpl: async () => { calls++; return new Response('x', {status: 500}); }, sleep: async () => {}, log: () => {}});
   await assert.rejects(d.putMany([{key: 'site/live.json', bytes: Buffer.from('{}')}]), /BATCH_500/);
+  assert.equal(calls, 4, 'ein Versuch und drei Wiederholungen, dann laut');
   const toml = readFileSync(new URL('../wrangler.toml', import.meta.url), 'utf8');
   assert.match(toml, /bucket_name = "vu-daten"/); assert.doesNotMatch(toml.replace(/^#.*$/gm, ""), /vision-universe-history/);
   assert.match(toml, /pattern = "daten\.visionuniverse\.de", custom_domain = true/); assert.doesNotMatch(toml.replace(/^#.*$/gm, ""), /usage_model/);
@@ -113,4 +115,36 @@ test('VD-4 Treiber und Verdrahtung: Schluessel nur abgeleitet, Fehler laut, depl
   const pr = readFileSync(new URL('../../../.github/workflows/pages-release.yml', import.meta.url), 'utf8');
   assert.match(pr, /data-origin\.mjs publish --site="\$SITE_ROOT" --worker/); assert.match(pr, /data-origin\.mjs confirm --site="\$P" --worker/);
   assert.doesNotMatch(pr, /VU_DATA_ORIGIN_S3_/);
+});
+
+test('VD-5 Hochladen robust (19.12.2026): R2-Fehler als 503 mit Grund, Wiederholung mit Backoff, ohne strip kein Release-Stopp', async () => {
+  // Worker: ein Fehler beim Schreiben ist ein 503 mit Schluessel und Grund, kein nacktes 500.
+  const env = umgebung(), f = ueber(env);
+  let n = 0; const put = env.DATEN.put.bind(env.DATEN);
+  env.DATEN.put = async (k, b, o) => { if (++n === 2) throw Error('We encountered an internal error. Please try again.'); return put(k, b, o); };
+  const key = (t) => 'site/slot-0/' + TS + 'by-ticker/' + t + '.json.gz';
+  const body = rahmen(['AAA', 'BBB', 'CCC'].map((t) => ({key: key(t), bytes: Buffer.from(t)})));
+  const r = await f(B + '/_batch', {method: 'POST', headers: {authorization: 'Bearer ' + uploadKey('t0ken')}, body});
+  assert.equal(r.status, 503); const j = await r.json();
+  assert.equal(j.error, 'R2_PUT_FAILED'); assert.equal(j.key, key('BBB')); assert.match(j.message, /internal error/); assert.deepEqual(Object.keys(j.stored), [key('AAA')]);
+  // Treiber gegen denselben Worker: die Wiederholung schreibt den ganzen Buendel noch einmal und kommt durch.
+  const pausen = [], meldungen = [];
+  const d = createWorkerDriver({base: B, key: uploadKey('t0ken'), fetchImpl: f, sleep: async (ms) => { pausen.push(ms); }, log: (m) => meldungen.push(m)});
+  n = 1; // der naechste put (zweiter Schluessel des ersten Versuchs) scheitert einmal
+  const stored = await d.putMany(['DDD', 'EEE'].map((t) => ({key: key(t), bytes: Buffer.from(t + t)})));
+  assert.deepEqual(stored, {[key('DDD')]: 6, [key('EEE')]: 6}); assert.deepEqual(pausen, [2000]);
+  assert.match(meldungen[0], /HTTP 503 .*R2_PUT_FAILED.*Wiederholung 1\/3 in 2 s/);
+  // Netzfehler sind voruebergehend, 4xx (Schluessel, Rahmen, Berechtigung) nicht.
+  let calls = 0;
+  const netz = createWorkerDriver({base: B, key: 'k', fetchImpl: async () => { if (++calls < 3) throw Error('fetch failed'); return Response.json({stored: {'site/live.json': 2}}); }, sleep: async () => {}, log: () => {}});
+  assert.deepEqual(await netz.putMany([{key: 'site/live.json', bytes: Buffer.from('{}')}]), {'site/live.json': 2}); assert.equal(calls, 3);
+  calls = 0;
+  const nein = createWorkerDriver({base: B, key: 'k', fetchImpl: async () => { calls++; return new Response('forbidden', {status: 403}); }, sleep: async () => {}, log: () => {}});
+  await assert.rejects(nein.putMany([{key: 'site/live.json', bytes: Buffer.from('{}')}]), /BATCH_403/); assert.equal(calls, 1);
+  // pages-release: ohne strip haelt ein gescheiterter Upload den Release nicht an, mit strip bleibt er rot; kein Zeiger nach Fehler.
+  const pr = readFileSync(new URL('../../../.github/workflows/pages-release.yml', import.meta.url), 'utf8');
+  const schritt = pr.slice(pr.indexOf('- name: Datenbaeume in den Objektspeicher (data-origin publish)'), pr.indexOf('- name: Add central client-side Research access gate'));
+  assert.match(schritt, /--out="\$RUNNER_TEMP\/data-origin-publish\.json" \|\| rc=\$\?/);
+  assert.match(schritt, /strip === true/); assert.match(schritt, /if \[ "\$strip" = true \]; then .*exit "\$rc"; fi/);
+  assert.match(schritt, /rm -f "\$SITE_ROOT\/core\/data-origin-pointer\.json"/);
 });

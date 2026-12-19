@@ -74,7 +74,11 @@ async function batch(req, env) {
   try { teile = zerlege(await req.arrayBuffer()); } catch (e) { return new Response(String(e.message || e), {status: 400}); }
   const stored = {};
   for (const t of teile) {
-    const obj = await env.DATEN.put(t.key, t.body, {httpMetadata: {contentType: t.contentType, cacheControl: t.cacheControl}});
+    /* Ein R2-Fehler beim Schreiben (19.12.2026: drei Laeufe mit nacktem 500) wird hier gefangen und als 503 mit Grund gemeldet:
+       der Treiber wiederholt den Buendel dann mit Backoff, und das Protokoll nennt Schluessel und Fehler statt eines leeren 500. */
+    let obj;
+    try { obj = await env.DATEN.put(t.key, t.body, {httpMetadata: {contentType: t.contentType, cacheControl: t.cacheControl}}); }
+    catch (e) { return Response.json({error: 'R2_PUT_FAILED', key: t.key, message: String(e && e.message || e).slice(0, 300), stored}, {status: 503}); }
     stored[t.key] = obj ? obj.size : null;
   }
   return Response.json({stored});
