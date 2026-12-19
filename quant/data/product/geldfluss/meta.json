@@ -1,66 +1,49 @@
 {
  "schemaVersion": "geldfluss-1.1.0",
  "method": "geldfluss-m1",
- "generatedAt": "2026-12-18T05:02:25Z",
+ "generatedAt": "2026-12-19T05:01:59Z",
  "source": "SEC EDGAR XBRL (10-K, 20-F, 40-F, 10-Q): Rechenstruktur, Werte und Bezeichnungen der Berichte",
  "shardBy": "core/identity.js#shardKey",
  "rows": "rows/<shardKey>.json",
  "counts": {
-  "universe": 5283,
-  "withCik": 5270,
-  "withFlow": 3672,
-  "skipped": 1598,
-  "unchanged": 5025,
-  "rebuilt": 245,
+  "universe": 5278,
+  "withCik": 5267,
+  "withFlow": 3670,
+  "skipped": 1597,
+  "unchanged": 5028,
+  "rebuilt": 239,
   "errors": 0,
   "deferred": 0,
-  "requests": 5455,
-  "labelsWithoutGerman": 617,
-  "latestFilings": 5204,
-  "latestFilingsAnnual": 5042,
-  "latestFilingsQuarter": 4205
+  "requests": 5422,
+  "labelsWithoutGerman": 623,
+  "latestFilings": 5201,
+  "latestFilingsAnnual": 5039,
+  "latestFilingsQuarter": 4202
  },
  "validation": {
   "mode": "SEC-Frames",
-  "referenceValues": 83657,
+  "referenceValues": 83671,
   "tolerance": 0.02,
-  "removed": 3,
+  "removed": 1,
   "mismatches": {
-   "ACN": {
-    "end": "2024-08-31",
-    "art": "Ergebnis",
-    "wert": 7264787000,
+   "OTLK": {
+    "end": "2025-09-30",
+    "art": "Umsatz",
+    "wert": 46070933,
     "sec": [
-     7419197000
-    ]
-   },
-   "GIS": {
-    "end": "2026-05-31",
-    "art": "Ergebnis",
-    "wert": -87600000,
-    "sec": [
-     -85300000,
-     -85000000
-    ]
-   },
-   "RIME": {
-    "end": "2025-12-31",
-    "art": "Ergebnis",
-    "wert": -15871000,
-    "sec": [
-     -16572000
+     1413535
     ]
    }
   }
  },
  "skippedReasons": {
   "keine Jahreswerte nach US-GAAP (z. B. IFRS-Bericht)": 546,
-  "Abgleich mit der SEC: Ergebnis weicht ab": 311,
-  "Abgleich mit der SEC: Umsatz weicht ab": 253,
+  "Abgleich mit der SEC: Ergebnis weicht ab": 310,
+  "Abgleich mit der SEC: Umsatz weicht ab": 254,
   "kein Jahresbericht (10-K, 20-F, 40-F)": 228,
   "keine Jahreswerte (kein 10-K nach US-GAAP)": 115,
   "keine Berechnungsstruktur im Bericht": 78,
-  "Einnahmenseite nur als Zwischensumme berichtet": 52,
+  "Einnahmenseite nur als Zwischensumme berichtet": 51,
   "Abgleich mit der SEC: kein Jahr pruefbar": 15
  },
  "skipped": {
@@ -5346,13 +5329,6 @@
     "K2": "0001193125-24-169594"
    }
   },
-  "IZM": {
-   "grund": "Einnahmenseite nur als Zwischensumme berichtet",
-   "basis": {
-    "K0": "0001213900-25-102243",
-    "K2": "0001213900-23-081728"
-   }
-  },
   "JAGU": {
    "grund": "keine Berechnungsstruktur im Bericht",
    "basis": {
@@ -7400,6 +7376,13 @@
    "basis": {
     "K0": "0001493152-26-013203",
     "Q": "0001493152-26-051731"
+   }
+  },
+  "OTLK": {
+   "grund": "Abgleich mit der SEC: Umsatz weicht ab",
+   "basis": {
+    "K0": "0001104659-26-139146",
+    "K2": "0001558370-24-016491"
    }
   },
   "OTLY": {
@@ -9897,9 +9880,8 @@
   "TOL": {
    "grund": "keine Berechnungsstruktur im Bericht",
    "basis": {
-    "K0": "0000794170-25-000112",
-    "K2": "0000794170-23-000066",
-    "Q": "0000794170-26-000102"
+    "K0": "0000794170-26-000130",
+    "K2": "0000794170-24-000051"
    }
   },
   "TOPS": {
@@ -9956,14 +9938,6 @@
     "K0": "0000099780-26-000014",
     "K2": "0000099780-24-000017",
     "Q": "0000099780-26-000136"
-   }
-  },
-  "TRNR": {
-   "grund": "Abgleich mit der SEC: Ergebnis weicht ab",
-   "basis": {
-    "K0": "0001193125-26-134836",
-    "K2": "0000950170-24-039531",
-    "Q": "0001193125-26-468800"
    }
   },
   "TRON": {
@@ -11206,6 +11180,7 @@
   "Depreciation and Amortization Excluding Cost of Goods and Services Sold",
   "Depreciation and amortization",
   "Depreciation, Depletion and Amortization, Nonproduction",
+  "Derivative gain, net",
   "Development Expenses",
   "Deviation and Other Commission",
   "Diagnostic Solutions",
@@ -11223,6 +11198,7 @@
   "ECommerce Revenue Member",
   "EXWORKMember",
   "Education Support Services Member",
+  "Electronic components",
   "Employee Salaries And Benefits Sales And Marketing Expenses",
   "EmployeeBenefitsExpenses",
   "Employment Services Member",
@@ -11299,6 +11275,7 @@
   "General Advisory Services Member",
   "General And Administrative Expense Included In Operating Expense",
   "General And Administrative Expenses Continuing Operations",
+  "General and administrative expenses - related party",
   "Genomics / NGS",
   "Goods Distribution",
   "Government Assistance, Nonoperating Expense, Decrease (Increase)",
@@ -11328,6 +11305,7 @@
   "Impairment of Deferred Acquisition Costs",
   "Impairment of Prepaid Expenses and Other Current Assets",
   "Impairment of cryptocurrency",
+  "Impairment of digital assets",
   "Impairment of investment under equity method",
   "Impairment on Advance and Other Assets",
   "Impairment to loan to third parties",
@@ -11358,6 +11336,7 @@
   "Interest and Other Income",
   "Interest and fees on loans",
   "Interest and fees on loans receivable",
+  "Interest expense - related party",
   "Interest income and other income/(loss)",
   "Interest on bank deposits and other",
   "Interest on borrowed funds",
@@ -11648,6 +11627,7 @@
   "Sulfur Service Products",
   "SunScout Products",
   "Supplier Led Manufacturing Development Expenses",
+  "SupplyChainServices",
   "Support Agreement Costs",
   "Swine Vaccines Member",
   "Systems And AICMember",
