@@ -216,13 +216,20 @@
   function stageRule() { return "höher als " + VM.BAND_MIN.STRONG + " % der bewerteten Aktien bei dieser Eigenschaft, schwach: unter " + VM.BAND_MIN.NEUTRAL + " %"; }
   /* Gesamtwert (vu-profile-mean-1.0.0) als eigene Karte mit Ring wie im Entwurf; der ehrliche Satz zur Rückwärtsprüfung steht darunter. */
   function profileMeanBlock(vm, perFactor) {
-    var U = global.VUUI, m = vm.profileMean;
-    if (!m) return "";
-    var score = Math.round(m.score), place = m.place && m.of;
-    return '<div class="qk-mean" data-profile-mean><div class="qk-mean-tile">' + U.ring(score, { size: 86, stroke: 10, label: "Gesamtwert", text: String(score) }) +
-      '<div class="qk-mean-t"><span class="vu-ltag">Gesamtwert (Durchschnitt)</span>' +
-      (place ? '<a class="qk-mean-place" href="#/aktien/rangliste"><b class="vu-num">Platz ' + m.place.toLocaleString("de-DE") + '</b><span>von ' + m.of.toLocaleString("de-DE") + "</span></a>" : '<b class="vu-num qk-mean-place">' + U.esc(String(score)) + "</b>") + "</div></div>" +
-      '<p class="qk-mean-note">Durchschnitt der Profilwerte' + (place ? ", Platz unter den " + m.of.toLocaleString("de-DE") + " Aktien mit genug gemessenen Eigenschaften für einen Durchschnitt" + (perFactor ? " (der Rang je Eigenschaft im Profil zählt dagegen jede Aktie mit diesem einen Wert, bis zu " + perFactor.toLocaleString("de-DE") + ")" : "") : "") + '. Rückwärts geprüft: Aktien mit hohem Gesamtwert lagen früher nicht besser als der Markt – er beschreibt das Profil, er sagt nichts über künftige Kurse.</p></div>';
+    var U = global.VUUI, m = vm.profileMean, w = vm.weighted;
+    if (!m && !w) return "";
+    /* Quant Score (vu-quant-score-1.0.0, Owner 19.12.2026) wie in der Rangliste; ohne Quant Score der Gesamtwert (Durchschnitt). */
+    var label = w ? "Quant Score" : "Gesamtwert (Durchschnitt)", x = w ? { score: w.value, place: w.place, of: w.of } : m;
+    var score = Math.round(x.score), place = x.place && x.of;
+    /* Erklärung nur im Hilfe-Knopf (Owner 19.12.2026: kein Fließtext unter der Kachel). */
+    var text = w
+      ? "Der Quant Score ist der gewichtete Durchschnitt der Profilwerte (0–100). Am stärksten zählen „Kurs lief gut“ und „Verdient gut“." + (place ? " Der Platz zählt die " + x.of.toLocaleString("de-DE") + " Aktien mit Quant Score, dieselbe Reihenfolge wie in der Rangliste." : "") + " Rückwärts geprüft: Aktien mit hohem Quant Score lagen früher nicht über dem S&P 500 – er beschreibt das Profil, er sagt nichts über künftige Kurse. Keine Anlageempfehlung."
+      : "Durchschnitt der Profilwerte" + (place ? ", Platz unter den " + m.of.toLocaleString("de-DE") + " Aktien mit genug gemessenen Eigenschaften für einen Durchschnitt" + (perFactor ? " (der Rang je Eigenschaft im Profil zählt dagegen jede Aktie mit diesem einen Wert, bis zu " + perFactor.toLocaleString("de-DE") + ")" : "") : "") + ". Für einen Quant Score fehlen dieser Aktie zu viele Bereiche. Rückwärts geprüft: Aktien mit hohem Gesamtwert lagen früher nicht besser als der Markt – er beschreibt das Profil, er sagt nichts über künftige Kurse.";
+    var help = U.q && U.bindHelp ? U.q(text, w ? "Was der Quant Score sagt" : "Was der Gesamtwert sagt") : "";
+    return '<div class="qk-mean" data-profile-mean><div class="qk-mean-tile">' + U.ring(score, { size: 86, stroke: 10, label: w ? "Quant Score" : "Gesamtwert", text: String(score) }) +
+      '<div class="qk-mean-t"><span class="vu-ltag">' + label + "</span>" +
+      (place ? '<a class="qk-mean-place" href="#/aktien/rangliste"><b class="vu-num">Platz ' + x.place.toLocaleString("de-DE") + '</b><span>von ' + x.of.toLocaleString("de-DE") + "</span></a>" : '<b class="vu-num qk-mean-place">' + U.esc(String(score)) + "</b>") + "</div>" +
+      (help ? '<span class="qk-mean-q">' + help + "</span>" : "") + "</div>" + (help ? "" : '<p class="qk-mean-note">' + U.esc(text) + "</p>") + "</div>";
   }
   /* Das Profil (Entwurf): Netz und Balken nebeneinander (Balken nach Wert absteigend), darunter die Stufen als Pillen und die Erklärung. */
   /* Profil-Hilfetext: als Hilfe-Knopf (Text steht nur im Knopf, bis er geöffnet wird); ohne Sheet-Unterstützung wie bisher sichtbar. */
@@ -363,7 +370,7 @@
       el("h3", { text: "Im Mittelfeld" })]), el("ul", {}, pc.middle.map(function (m) { return punkt({ factorId: m.factorId, title: m.title.replace(/: [^:]+$/, ""), score: m.score, text: String(m.label || "durchschnittlich").replace(/\s*\(\d+\)$/, "") + " – weder Stärke noch Schwäche" }, "middle"); }))]));
     if (pc.open.length) kids.push(el("details", { class: "dx-weitere qx-more" }, [el("summary", { text: "Noch nicht bewertbar (" + pc.open.length + ")" }),
       el("ul", { class: "dx-kann" }, pc.open.map(function (i) { return el("li", { class: "nein" }, [el("b", { text: i.title }), el("span", { text: " – " + i.text })]); }))]));
-    kids.push(foot("Eine gewichtete Gesamtnote gibt es bewusst nicht: Sie würde Zielkonflikte verbergen, etwa hohe Qualität bei hoher Bewertung. Der Gesamtwert ist nur der einfache Durchschnitt der Profilwerte. Keine Empfehlung."));
+    kids.push(foot("Der Quant Score fasst die Profilwerte gewichtet zusammen. Zielkonflikte, etwa hohe Qualität bei hoher Bewertung, zeigt nur das Profil. Keine Empfehlung."));
     return kids;
   }
 
