@@ -37,6 +37,10 @@ jobs:
     if: github.repository == 'dennismueller10x-sudo/vision-universe-research' && github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     timeout-minutes: 350
+    # Gemeinsam mit dem Emittenten-Job der ETF-Welt: nie zwei Abfrage-Wellen gleichzeitig bei denselben Anbietern.
+    concurrency:
+      group: vorsorge-emittenten-${{ github.ref_name }}
+      cancel-in-progress: false
     env:
       MAX_CREDITS: ${{ inputs.max_credits || '1500' }}
       STUFE_INPUT: ${{ inputs.stufe || '' }}
