@@ -117,3 +117,10 @@ test('ED8 Bewertung zum aktuellen Schluss: KGV, KUV, Börsenwert und Stufe neu, 
   assert.equal(E.repriceValuation(fund,{value:100,date:'2026-12-18'},{value:130,date:'2026-12-18'}),fund,'gleicher Tag: unverändert');
   assert.equal(E.repriceValuation(fund,{value:100,date:'2026-12-18',currency:'EUR'},{value:130,date:'2026-12-21',currency:'CHF'}),fund,'andere Währung: unverändert');
 });
+
+test('ED9 „Ebenfalls im <Index>“: Logo über logoKey der Karte, ohne logoKey Kürzel-Kachel ohne Logoabruf',()=>{
+  const ui=readFileSync(new URL('../ui/europe.js',import.meta.url),'utf8');
+  assert.match(ui,/U\.logo\(c\.logoKey\|\|c\.symbol,\{logo:Boolean\(c\.logoKey\)\}\)/);
+  const product=readFileSync(new URL('../engines/europe-product.js',import.meta.url),'utf8');
+  assert.match(product,/logoKey:data\.logoKey/,'Karten aus browse() tragen logoKey');
+});

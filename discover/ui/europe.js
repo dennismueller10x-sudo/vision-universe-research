@@ -79,7 +79,7 @@
     result.data.cards.forEach(c=>{
       const r=E.metricsFromCloses(c.priceSeries&&c.priceSeries.points).metrics.return12M,full=String(c.companyName||c.symbol).replace(/\s+(Aktiengesellschaft|AG|SE|KGaA)$/i,''),name=N&&N.shortName?N.shortName(full):full;
       const box=el('div',{class:'dr-poster',role:'listitem','data-security-id':c.securityId});
-      box.innerHTML='<a class="dr-poster__a" href="'+c.href+'">'+U.logo(c.symbol,{logo:false})+'<b class="dr-poster__n"></b><span class="dr-poster__t"></span><span class="dr-poster__ch"></span><span class="dr-poster__v">'+U.chg(typeof r==='number'?r*100:null,{digits:0})+'<small>12 Mon.</small></span></a>';
+      box.innerHTML='<a class="dr-poster__a" href="'+c.href+'">'+U.logo(c.logoKey||c.symbol,{logo:Boolean(c.logoKey)})+'<b class="dr-poster__n"></b><span class="dr-poster__t"></span><span class="dr-poster__ch"></span><span class="dr-poster__v">'+U.chg(typeof r==='number'?r*100:null,{digits:0})+'<small>12 Mon.</small></span></a>';
       box.querySelector('.dr-poster__n').textContent=name;box.querySelector('.dr-poster__t').textContent=c.symbol;
       box.querySelector('a').setAttribute('aria-label',name+' ('+c.symbol+')');
       rail.append(box);
