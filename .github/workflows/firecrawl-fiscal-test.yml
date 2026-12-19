@@ -1,0 +1,48 @@
+name: Firecrawl Fiscal.ai Stichprobe
+
+# Einmaliger, von Hand gestarteter Test: deckt Fiscal.ai (Firecrawl Alexandria) die europaeischen
+# Kurs- und Fundamentalluecken? Keine Rohdaten, keine Kurse im Artefakt (Lizenz Fiscal.ai Schedule D).
+on:
+  workflow_dispatch:
+    inputs:
+      budget:
+        description: "Credit-Obergrenze (1-1000)"
+        required: true
+        default: "150"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: firecrawl-fiscal-test-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  stichprobe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Tests
+        run: node --test "scripts/firecrawl/tests/*.test.mjs"
+      - name: Stichprobe abrufen
+        env:
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+          BUDGET: ${{ inputs.budget }}
+        run: |
+          set -euo pipefail
+          if [ -z "${FIRECRAWL_API_KEY:-}" ]; then echo "::error::FIRECRAWL_API_KEY secret is not configured"; exit 1; fi
+          node scripts/firecrawl/fiscal-sample-test.mjs --out="$RUNNER_TEMP/fiscal" --budget="$BUDGET"
+          cat "$RUNNER_TEMP/fiscal/summary.md" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: firecrawl-fiscal-stichprobe
+          path: ${{ runner.temp }}/fiscal/
+          retention-days: 7
+          if-no-files-found: ignore
