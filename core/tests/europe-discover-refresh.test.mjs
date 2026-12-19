@@ -84,13 +84,13 @@ const unsafeDisplay=b=>new Set(b.catalog.securities.filter(s=>s.listings[0].disc
 const stillUnsafe=(blocked,exempt)=>blocked.filter(x=>exempt.has(x.securityId)&&x.reasonCode==='UNSAFE_DISPLAY_CONTINUITY');
 function runDate(b){const last=b.catalog.securities.map(x=>x.listings[0].discoverChart.lastDate).sort().at(-1);return new Date(Date.parse(last)+10*86400000).toISOString().slice(0,10)+'T18:00:00.000Z';}
 
-test('a listing that cannot be refreshed is published as BLOCKED with its reason; the other 448 must each pass every gate',async()=>{
+test('a listing that cannot be refreshed is published as BLOCKED with its reason; all other listings must each pass every gate',async()=>{
  const b=await base(),now=runDate(b),out=await mkdtemp(join(tmpdir(),'eu-refresh-')),priv=await mkdtemp(join(tmpdir(),'eu-refresh-private-')),report=join(out,'..',out.split('/').pop()+'-report.json');
  const exempt=unsafeDisplay(b),conflict=b.catalog.securities.find(s=>s.listings[0].mic==='XAMS'&&!exempt.has(s.securityId)).securityId;
  try{
   const r=await R.refreshPublication({delistingNoticesPath:null,root,out,privateDir:join(priv,'run'),now,apiKey:'test-key',reprobeKnownInvalid:true,reportPath:report,fetchImpl:transport(b.catalog,{now,conflict:new Set([conflict])}),sleep:async()=>{}});
   const extra=stillUnsafe(r.blocked,exempt),extraIds=new Set(extra.map(x=>x.securityId));
-  assert.equal(r.failure,null);assert.equal(r.admitted,448-extra.length);
+  assert.equal(r.failure,null);assert.equal(r.admitted,b.catalog.securities.length-1-extra.length);
   assert.deepEqual(r.held.map(h=>[h.securityId,h.reason]),[[conflict,'OVERLAP_CLOSE_CONFLICT']]);
   assert.deepEqual(r.blocked.filter(x=>!extraIds.has(x.securityId)).map(x=>[x.securityId,x.reasonClass,x.reasonCode]),[[conflict,'PRICE_DISCONTINUITY_UNRESOLVED','OVERLAP_CLOSE_CONFLICT']]);
   const manifest=JSON.parse(await readFile(join(out,'manifest.json'),'utf8')),catalog=JSON.parse(await readFile(join(out,'catalog.json'),'utf8')),calendar=JSON.parse(await readFile(join(out,'calendar.json'),'utf8'));

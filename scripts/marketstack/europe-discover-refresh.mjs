@@ -44,7 +44,7 @@ const sha=b=>createHash('sha256').update(b).digest('hex'),hash=v=>sha(JSON.strin
 const DAY=86400000,shift=(d,n)=>new Date(Date.parse(d)+n*DAY).toISOString().slice(0,10);
 // Conservative reservation: one credit per listing request; the published
 // listings plus at most one extra page each stay below the hard cap.
-export const REFRESH_LIMITS=Object.freeze({defaultMaxCredits:600,hardCap:1000,maxPagesPerListing:2,retryPasses:1});
+export const REFRESH_LIMITS=Object.freeze({defaultMaxCredits:800,hardCap:1000,maxPagesPerListing:2,retryPasses:1});
 // Monthly quota protection across all runs and all Marketstack consumers:
 // a run never starts (from the last observed remainder of the same month) and
 // never continues (from the live x-quota-remaining header) when its remaining
@@ -60,7 +60,7 @@ export const QUOTA_POLICY=Object.freeze({minRemaining:5000});
 export const KNOWN_INVALID_POLICY=Object.freeze({providerErrorType:'no_valid_symbols_provided',holdReason:'providerError:no_valid_symbols_provided:HTTP422',reasonCode:'PROVIDER_REQUEST_FAILED:providerError:no_valid_symbols_provided:HTTP422',reasonClass:'PROVIDER_DATA_UNAVAILABLE',source:'PREVIOUS_REFRESH_PROVIDER_REJECTION'});
 export const CALENDAR_SOURCE_SHA256=hash({version:Calendar.VERSION,rules:Calendar.RULES,window:Calendar.WINDOW});
 const visualStatus=q=>q.breaks.some(b=>['UNKNOWN_BREAK','UNSAFE_BREAK'].includes(b.classification))?'CHART_BLOCKED':q.largeGapCount===0&&q.breaks.length===0&&q.missingRatio<=CONTINUITY.readyMissingRatio?'CHART_READY':'CHART_LIMITED';
-const yearBefore=d=>(+d.slice(0,4)-1)+d.slice(4);
+export const yearBefore=d=>(+d.slice(0,4)-1)+d.slice(4);
 
 async function readBound(root,binding){const bytes=await readFile(join(root,binding.url.slice(1)));if(sha(bytes)!==binding.sha256||bytes.length!==binding.bytes)throw Error('PUBLISHED_ARTIFACT_HASH_MISMATCH:'+binding.url);return JSON.parse(bytes);}
 
@@ -240,7 +240,7 @@ export function displayWindow(points,segments,calendar,mic,proof,identitySha){
  return {version:'vu-discover-display-window-2',sourcePointsSha256:proof.pointsSha256,sourceSegmentsSha256:proof.segmentsSha256,calendarSha256:calendar.sourceSha256,identityQuarantineDatesSha256:identitySha,safeHistoryStart:window.safeHistoryStart,truncated:window.truncated,reasonCodes:window.reasons,visualQualityStatus:q.visualQualityStatus,originalVisualQualityStatus:original.visualQualityStatus,longestMissingGapSessions:q.longestMissingGapSessions,missingRatio:q.missingRatio,segmentStartDates:segs.map(g=>g[0][0]),displaySegmentsSha256:hash(segs),chartStatus:visualStatus(q),_window:window,_segments:segs,_q:q};
 }
 export const publicWindow=w=>Object.fromEntries(Object.entries(w).filter(([k])=>!k.startsWith('_')));
-const comparable=w=>{const {calendarSha256,...rest}=publicWindow(w);return JSON.stringify(Object.keys(rest).sort().map(k=>[k,rest[k]]));};
+export const comparable=w=>{const {calendarSha256,...rest}=publicWindow(w);return JSON.stringify(Object.keys(rest).sort().map(k=>[k,rest[k]]));};
 
 /** Long-history windows cannot be recomputed without the private historical
  * calendar, so the previous assessment is extended by the appended tail only.
@@ -255,6 +255,14 @@ function extendWindow(old,points,tail,calendar,proof,identitySha){
  const degrade=s=>s==='BROKEN'?'BROKEN':s==='MAJOR_GAPS'||tail.majorGapStarts.length||ratio>CONTINUITY.maximumMinorMissingRatio?'MAJOR_GAPS':s==='MINOR_GAPS'||missing?'MINOR_GAPS':'CLEAN';
  const chartStatus=old.chartStatus==='CHART_READY'&&!tail.majorGapStarts.length&&ratio<=CONTINUITY.readyMissingRatio?'CHART_READY':old.chartStatus==='CHART_BLOCKED'?'CHART_BLOCKED':'CHART_LIMITED';
  return {...old,sourcePointsSha256:proof.pointsSha256,sourceSegmentsSha256:proof.segmentsSha256,calendarSha256:calendar.sourceSha256,identityQuarantineDatesSha256:identitySha,visualQualityStatus:degrade(old.visualQualityStatus),originalVisualQualityStatus:degrade(old.originalVisualQualityStatus),longestMissingGapSessions:Math.max(old.longestMissingGapSessions,tail.longestGap),missingRatio:ratio,segmentStartDates:segs.map(g=>g[0][0]),displaySegmentsSha256:hash(segs),chartStatus};
+}
+
+/** Gap fill (scripts/firecrawl/europe-close-fill.mjs): the 1Y file names its
+ * filled days in provenance.fill.dates; when the window slides, only the days
+ * still inside it stay listed. */
+export function fillWindow(provenance,points){
+ if(!provenance?.fill||!Array.isArray(provenance.fill.dates))return provenance;
+ const keep=new Set(points.map(p=>p[0]));return {...provenance,fill:{...provenance.fill,dates:provenance.fill.dates.filter(d=>keep.has(d))}};
 }
 
 /** Pure merge step: baseline + authenticated tail -> next projection (no I/O). */
@@ -365,7 +373,7 @@ export function mergeRefresh({baseline,results,now,runSummary}){
   l.discoverDisplay={...l.discoverDisplay,ranges:policies};
   const card={symbol:l.ticker,companyName:s.name,securityId:s.securityId,companyId:s.companyId,listingId:l.listingId,region:'EUROPE',currency:l.currency,asOf:l.latest.date,price:{value:w1._window.points.at(-1)[1]},priceSeries:{points:w1._window.points},visualQualityStatus:w1._q.visualQualityStatus,logoQuality:s.logo?.status==='LOGO_SUSPECT'?'LOGO_FALLBACK':s.logo?.status,performanceComparable:w1._segments.length===1,cardFundamentals:s.cardFundamentals};
   if(s.homeCardQuality)s.homeCardQuality=Home.homeCardQuality(card);
-  files.series.set(s.securityId,{...one,points:shortPoints,segments:shortSegments,provenance:{...one.provenance,evidenceRef:shortProof.evidenceRef.sha256,sourceInputSha256:shortProof.sourceInputSha256}});
+  files.series.set(s.securityId,{...one,points:shortPoints,segments:shortSegments,provenance:{...fillWindow(one.provenance,shortPoints),evidenceRef:shortProof.evidenceRef.sha256,sourceInputSha256:shortProof.sourceInputSha256}});
   files.long.set(s.securityId,{...long,points,segments,provenance:{...long.provenance,evidenceRef:maxProof.evidenceRef.sha256,sourceInputSha256:maxProof.sourceInputSha256}});
   rows.push({before,after:{securityId:s.securityId,lastDate:maxProof.lastDate,lastClose:points.at(-1)[1],observations1Y:shortPoints.length,appended:tail.length,missingSessions:tailInfo.missingSessions,rejected:rejected.length,rawResponseSha256:rawHashes,evidenceRef:maxProof.evidenceRef.sha256,unpublishedFrom:truncatedBefore,criticalIssues,providerAttempts:r.attempts,...(accepted.length?{reaccepted:accepted}:{}),status:'REFRESHED'}});
   for(const a of accepted)reaccepted.push({securityId:s.securityId,...a});
