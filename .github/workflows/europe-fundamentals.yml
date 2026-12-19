@@ -1,0 +1,94 @@
+# Europaeische Geschaeftszahlen aus Fiscal.ai (Firecrawl Alexandria) - Erzeuger scripts/firecrawl/europe-fundamentals.mjs,
+# Datenart europeFundamentals (core/registry/domains.json), Ausgabe discover/data/europe/fundamentals/.
+# Lizenz core/rights/fiscal-display.json: nur die Anzeige-Projektion wird committet; Rohantworten bleiben im Speicher
+# des Laufs, es gibt KEIN Actions-Artefakt (oeffentliches Repository).
+# Zeitplan (woechentlich, inkrementell: nur Titel mit faelligem Bericht, Monatsdeckel 500 Credits) ueber den
+# Cloudflare-Wecker (core/registry/schedule.json); wirksam nur mit der Repo-Variable EUROPE_FUNDAMENTALS_SCHEDULE_ENABLED=true.
+name: Europa-Geschaeftszahlen (Fiscal.ai)
+run-name: ${{ inputs.zeitplan && format('{0} · Takt {1}', github.workflow, inputs.zeitplan) || '' }}
+on:
+  workflow_dispatch:
+    inputs:
+      zeitplan:
+        description: 'Vom Cloudflare-Wecker gesetzt (Cron des Termins, core/registry/schedule.json); manuell leer lassen'
+        type: string
+        default: ''
+      budget:
+        description: 'Credit-Obergrenze dieses Laufs (1-1500)'
+        type: string
+        default: '120'
+      monthly_cap:
+        description: 'Credit-Deckel je Kalendermonat (Summe aller Laeufe, index.json creditsByMonth)'
+        type: string
+        default: '500'
+      scope:
+        description: 'dax, indices (DAX/MDAX/TecDAX/SDAX), xetr (alle Xetra-Titel), all'
+        type: choice
+        options: [dax, indices, xetr, all]
+        default: dax
+      mode:
+        description: 'incremental (nur faellige), full (alle im Umfang neu), reindex (ohne Abruf)'
+        type: choice
+        options: [incremental, full, reindex]
+        default: incremental
+      dry_run:
+        description: 'Nur Plan, kein Abruf, kein Commit'
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: europe-fundamentals-${{ github.ref_name }}
+  cancel-in-progress: false
+jobs:
+  fundamentals:
+    if: >-
+      github.repository == 'dennismueller10x-sudo/vision-universe-research' &&
+      ((github.event_name == 'workflow_dispatch' && !inputs.zeitplan) ||
+       ((inputs.zeitplan != '') && vars.EUROPE_FUNDAMENTALS_SCHEDULE_ENABLED == 'true' &&
+        github.ref == 'refs/heads/main' && github.run_attempt == 1))
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      BUDGET: ${{ inputs.zeitplan && '150' || inputs.budget }}
+      MONTHLY_CAP: ${{ inputs.zeitplan && '500' || inputs.monthly_cap }}
+      SCOPE: ${{ inputs.zeitplan && 'all' || inputs.scope }}
+      MODE: ${{ inputs.zeitplan && 'incremental' || inputs.mode }}
+      DRY_RUN: ${{ inputs.dry_run == true }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Tests
+        run: node --test "scripts/firecrawl/tests/*.test.mjs"
+      - name: Plan
+        run: node scripts/firecrawl/europe-fundamentals.mjs --dry-run --scope="$SCOPE" --mode="$MODE" --budget="$BUDGET"
+      - name: Abruf und Projektion
+        id: lauf
+        if: env.DRY_RUN != 'true'
+        env:
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+        run: |
+          set -euo pipefail
+          if [ "$MODE" != "reindex" ] && [ -z "${FIRECRAWL_API_KEY:-}" ]; then echo "::error::FIRECRAWL_API_KEY secret is not configured"; exit 1; fi
+          node scripts/firecrawl/europe-fundamentals.mjs --scope="$SCOPE" --mode="$MODE" --budget="$BUDGET" --monthly-cap="$MONTHLY_CAP" --report="$RUNNER_TEMP/europe-fundamentals.md"
+          cat "$RUNNER_TEMP/europe-fundamentals.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit der Anzeige-Projektion
+        if: steps.lauf.outcome == 'success' && github.ref == 'refs/heads/main'
+        # Je Titel gilt der Stand dieses Laufs (eigene Abrufe); index.json und der Bewertungsvergleich werden nach
+        # jedem Neuaufsetzen aus den zusammengefuehrten Titeldateien neu gebaut (Vertrag RB).
+        env:
+          PUSH_OWNED_PATHS: "discover/data/europe/fundamentals/"
+          PUSH_REGENERATE_PATHS: "discover/data/europe/fundamentals/index.json"
+          PUSH_REGENERATE: "node scripts/firecrawl/europe-fundamentals.mjs --mode=reindex"
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add discover/data/europe/fundamentals
+          if git diff --cached --quiet; then echo "Keine Aenderung"; exit 0; fi
+          git commit -m "Europa-Geschaeftszahlen: Fiscal.ai ${SCOPE} ${MODE} (Lauf ${GITHUB_RUN_ID})"
+          scripts/ci/push-with-retry.sh "${GITHUB_REF_NAME}"
