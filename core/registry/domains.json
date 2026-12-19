@@ -593,6 +593,33 @@
       ]
     },
     {
+      "id": "europeFundamentals",
+      "activation": {"state": "ACTIVATING", "decision": "Owner 19.12.2026: Fiscal.ai ueber Firecrawl Alexandria als Quelle fuer europaeische Geschaeftszahlen; erster Lauf DAX, danach Xetra-Katalog (bis ~1.500 Credits)."},
+      "label": "Europe fundamentals (Fiscal.ai)",
+      "layer": "CORE",
+      "group": "Securities",
+      "critical": false,
+      "artifact": "/discover/data/europe/fundamentals/index.json",
+      "timestamp": [
+        "generatedAt"
+      ],
+      "records": "count",
+      "role": "Anzeige-Projektion je europaeischem Titel (<securityId>.json: fundamentals fundamentals-1.2.0, hook, geschaeftszahlen, Kennzahlen f_*) aus den standardisierten Abschluessen von Fiscal.ai, gerechnet mit denselben Engines wie die US-Seiten; Bewertung gegen den Median der europaeischen Titel. Keine Rohdaten (core/rights/fiscal-display.json).",
+      "producer": "scripts/firecrawl/europe-fundamentals.mjs",
+      "workflow": "europe-fundamentals.yml",
+      "schedule": "woechentlich dienstags 05:23 UTC ueber den Wecker, nur mit Repo-Variable EUROPE_FUNDAMENTALS_SCHEDULE_ENABLED=true (inkrementell, Monatsdeckel 500 Credits); sonst manuell",
+      "freshness": { "kind": "hours", "warnAfter": 336, "staleAfter": 1080 },
+      "consumers": [
+        "Discover Europe (Aktienseite: Fundamentals, Hook, Geschaeftszahlen)"
+      ],
+      "knownGaps": [
+        "Bewertung (KGV, KUV, FCF-Rendite, Boersenwert) zum Kurs des Abruftags; zwischen zwei Abrufen nicht nachgefuehrt.",
+        "Nur Titel des Europa-Katalogs; companyKey = MIC_Ticker, abweichende Schluessel in scripts/firecrawl/fiscal-company-keys.json (nicht gefundene Titel: index.json notFound, neuer Versuch nach 90 Tagen).",
+        "Halbjahresberichter ohne TTM (Basis Geschaeftsjahr); Werte sind der juengste Stand (restated), nicht point-in-time.",
+        "Keine Quant-Eingabe."
+      ]
+    },
+    {
       "id": "globalDiscoverUniverse",
       "label": "Global Discover Universe",
       "layer": "CORE",
