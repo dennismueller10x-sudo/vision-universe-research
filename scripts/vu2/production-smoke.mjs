@@ -344,7 +344,7 @@ for(const width of [1440,390]){
    const elliottBild=/^\/elliott\/#\/|#\/elliott\/|#\/aktie\/[^/?]+\/(technik|chartbild)/.test(view);
    /* Konzept Quant 2026-11 (#1819): Strategien heißen Anlagestile. Rahmen nach App-Konzept 2 (11/2026): die Bereiche stehen als Reiter unter
       dem Kopf (frühere Leistenplätze, dann die übrigen Einträge „In <Welt>“); das Dock unten ist Home · Discover · [Universe] · News · Ich. */
-   const sollBereiche=elliottBild?['Elliott','Zählbar','Neu','Suche','Aufwärts','Abwärts']:['Quant','Screener','Anlagestile','Aktien','Meldungen','Forschung','Methodik','Technische Lagen','Fundamentaldaten'];
+   const sollBereiche=elliottBild?['Elliott','Zählbar','Neu','Suche','Aufwärts','Abwärts']:['Quant','Screener','Anlagestile','Aktien','Meldungen','Rangliste','Forschung','Methodik','Technische Lagen','Fundamentaldaten'];
    /* DISCOVER-ANGLEICHUNG (30.09.2026): Kopf- und Tab-Leiste sind EINE
       Leiste wie Discovers v2-dock - am Desktop oben mittig im Rahmen, am
       Handy unten am Bildschirmrand. Geprueft wird dieselbe Absicht wie
