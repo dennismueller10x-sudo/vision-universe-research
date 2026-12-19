@@ -6,6 +6,7 @@ import {createHash} from 'node:crypto';
 import {mitStrukturiertenDaten, llmsTxt} from './seo.mjs';
 import {ratgeberSeiten} from './ratgeber.mjs';
 import {reportSeiten} from './report-mag7.mjs';
+import {kiReport} from './report-ki2027.mjs';
 import {ueberUnsSeite, vergleichHtml, uspHtml} from './ueber-uns.mjs';
 import {WEITERE, RECHT, teilenTags} from './teilen.mjs';
 
@@ -143,7 +144,7 @@ export async function build({output = resolve(root,'dist'), config = {}, product
     html=html.replace(`${attribute}="./${asset}"`,`${attribute}="./${asset}?v=${version}"`);
   }
   // Story-Website: Stil und Skript mit inhaltsabhängigen Adressen auf allen Seiten.
-  const stamp={};for(const asset of ['web/site.css','web/site.js','web/home.css','web/home.js','web/sub.css','web/sub.js','web/consent.js','web/liste.css','web/news-artikel.css','web/ratgeber.css','web/ratgeber.js','web/report.css','web/report.js','newsletter.js'])stamp[asset]=createHash('sha256').update(await readFile(resolve(output,asset))).digest('hex').slice(0,16);
+  const stamp={};for(const asset of ['web/site.css','web/site.js','web/home.css','web/home.js','web/sub.css','web/sub.js','web/consent.js','web/liste.css','web/news-artikel.css','web/ratgeber.css','web/ratgeber.js','web/report.css','web/report.js','web/ki-report.css','web/ki-report.js','newsletter.js'])stamp[asset]=createHash('sha256').update(await readFile(resolve(output,asset))).digest('hex').slice(0,16);
   for(const asset of ['marktbriefing/mb.css','marktbriefing/mb.js']){try{stamp[asset]=createHash('sha256').update(await readFile(resolve(output,asset))).digest('hex').slice(0,16);}catch{/* noch nicht vorhanden */}}
   const stampPage=(page,prefix)=>{for(const asset of Object.keys(stamp))page=page.replaceAll(`"${prefix}${asset}"`,`"${prefix}${asset}?v=${stamp[asset]}"`);return page;};
   html=stampPage(html,'./').replace('<meta name="vu-ga" content="">',`<meta name="vu-ga" content="${ga}">`);
@@ -158,10 +159,13 @@ export async function build({output = resolve(root,'dist'), config = {}, product
   await writeFile(resolve(output,'index.html'),html);
   const llmsSeiten=[{pfad:'index.html',html}];
   const report=reportSeiten();
+  const ki=kiReport();
   for(const path of [...SITE_PAGES,...mbPages,...newsPages]){
     let page=await readFile(resolve(output,path),'utf8');
     // /report/: Hinweis auf den Aktienreport im Web (Magnificent 7), sobald er freigegeben ist.
     if(path==='report/index.html'&&report.oeffentlich)page=page.replace('<!--NEWS:page--><section class="ahero pvhero"','<!--NEWS:page-->'+report.teaser('../')+'<section class="ahero pvhero"');
+    // /report/: Spezial „KI-Beben 2027“ (scripts/report-ki2027.mjs) ganz oben, mit seinem Stil im Kopf.
+    if(path==='report/index.html'&&ki.oeffentlich)page=page.replace('<!--NEWS:page-->','<!--NEWS:page-->'+ki.teaser('../')).replace('</head>',ki.kopfReport('../')+'</head>');
     if(path==='start/index.html')page=formState(page);
     // Der Sync-Lauf („Integrate shared navigation on new pages“) fügt die research-Navigation in neue Seiten ein. Auf www gibt
     // es /assets/site-navigation.* nicht (404); die Story-Seiten haben ihr eigenes Menü. Wie bei index.html hier entfernen.
@@ -190,6 +194,16 @@ export async function build({output = resolve(root,'dist'), config = {}, product
     await writeFile(resolve(output,r.pfad),page);
     if (report.oeffentlich) llmsSeiten.push({pfad:r.pfad,html:page});
   }
+  // Aktienreport-Spezial „KI-Beben 2027“ (scripts/report-ki2027.mjs) samt PDF.
+  for(const r of ki.seiten){
+    let page=r.html.replace('<head>','<head>\n  <meta http-equiv="Content-Security-Policy" content="'+esc(csp)+'">\n  <meta name="referrer" content="no-referrer">');
+    if (production && ki.oeffentlich) page = page.replace('content="noindex, nofollow"','content="index, follow"');
+    page=stampPage(page,'../'.repeat(r.pfad.split('/').length-1)).replace('<meta name="vu-ga" content="">',`<meta name="vu-ga" content="${ga}">`);
+    await mkdir(dirname(resolve(output,r.pfad)),{recursive:true});
+    await writeFile(resolve(output,r.pfad),page);
+    if (ki.oeffentlich) llmsSeiten.push({pfad:r.pfad,html:page});
+  }
+  await cp(resolve(root,ki.pdf),resolve(output,ki.pdf));
   // Unbekannte Adressen: echte 404-Seite statt stiller Startseite (Cloudflare Pages liefert 404.html mit Status 404).
   // Die Seite bleibt immer noindex; Pfade sind absolut, daher Stempel mit Präfix "/".
   await writeFile(resolve(output,'404.html'),stampPage(ratgeber.fehler.replace('<head>','<head>\n  <meta http-equiv="Content-Security-Policy" content="'+esc(csp)+'">\n  <meta name="referrer" content="no-referrer">'),'/').replace('<meta name="vu-ga" content="">',`<meta name="vu-ga" content="${ga}">`));
@@ -236,7 +250,7 @@ export async function build({output = resolve(root,'dist'), config = {}, product
   await writeFile(resolve(output,'robots.txt'),production?'User-agent: *\nAllow: /\nSitemap: https://www.visionuniverse.de/sitemap.xml\n':'User-agent: *\nDisallow: /\n');
   // News mit Datum (Owner 12.12.2026): lastmod je Artikel aus products/insights/artikel, damit Google neue News schneller holt.
   const newsDatum={};for(const f of await readdir(resolve(root,'../products/insights/artikel')).catch(()=>[]))if(f.endsWith('.json')){const m=f.match(/^(\d{4}-\d{2}-\d{2})-(.+)\.json$/);if(m)newsDatum[`news/${m[2]}/index.html`]=m[1];}
-  if (production) await writeFile(resolve(output,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://www.visionuniverse.de/</loc></url>'+[...SITE_PAGES,...mbPages,...newsPages].map(p=>'<url><loc>https://www.visionuniverse.de/'+p.replace('index.html','')+'</loc>'+(newsDatum[p]?'<lastmod>'+newsDatum[p]+'</lastmod>':'')+'</url>').join('')+[...ratgeber.seiten,...(report.oeffentlich?report.seiten:[])].map(r=>'<url><loc>https://www.visionuniverse.de/'+r.pfad.replace('index.html','')+'</loc>'+(r.stand?'<lastmod>'+r.stand+'</lastmod>':'')+'</url>').join('')+'</urlset>');
+  if (production) await writeFile(resolve(output,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://www.visionuniverse.de/</loc></url>'+[...SITE_PAGES,...mbPages,...newsPages].map(p=>'<url><loc>https://www.visionuniverse.de/'+p.replace('index.html','')+'</loc>'+(newsDatum[p]?'<lastmod>'+newsDatum[p]+'</lastmod>':'')+'</url>').join('')+[...ratgeber.seiten,...(report.oeffentlich?report.seiten:[]),...(ki.oeffentlich?ki.seiten:[])].map(r=>'<url><loc>https://www.visionuniverse.de/'+r.pfad.replace('index.html','')+'</loc>'+(r.stand?'<lastmod>'+r.stand+'</lastmod>':'')+'</url>').join('')+'</urlset>');
   // Advanced-mode source contains binding names, never credential values.
   await cp(resolve(root,'server/newsletter.mjs'),resolve(output,'_worker.js'));
   await writeFile(resolve(output,'_routes.json'),JSON.stringify({version:1,include:['/api/*','/.newsletter-internal/*','/_worker*','/server/*'],exclude:[]}));
