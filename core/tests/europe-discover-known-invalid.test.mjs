@@ -73,8 +73,8 @@ test('known-invalid symbols come only from recorded 422 evidence of the last ref
  assert.deepEqual(R.knownInvalidSymbols(m([{securityId:s[0].securityId,reason:K.reasonCode}],[blocked(s[0].securityId)],[{...first[0],providerSymbol:'OTHER.PA'}]),b.catalog),[]);
 });
 
-test('chain: a real 422 is not retried, the next run does not request it, keeps it BLOCKED with provenance and no longer counts it against the 22 limit; only a re-probe requests it again',async()=>{
- const b=await base(),tmp=await mkdtemp(join(tmpdir(),'eu-known-invalid-')),dir=join(tmp,'discover/data/europe'),outs=[];
+test('chain: a real 422 is not retried, the next run does not request it, keeps it BLOCKED with provenance and no longer counts it against the 5 % limit; only a re-probe requests it again',async()=>{
+ const b=await base(),N=b.catalog.securities.length,L=Isolation.maxBlockedFor(N),LIMIT=new RegExp('BLOCKED_SHARE_LIMIT_EXCEEDED:\\d+>'+L),tmp=await mkdtemp(join(tmpdir(),'eu-known-invalid-')),dir=join(tmp,'discover/data/europe'),outs=[];
  const exempt=unsafeDisplay(b),xetr=b.catalog.securities.filter(s=>s.listings[0].mic==='XETR'&&s.securityId!=='ref_AMI_DE_XETR'&&!exempt.has(s.securityId)).slice(0,2),invalid=new Set(xetr.map(s=>s.listings[0].providerSymbol)),ids=xetr.map(s=>s.securityId).sort();
  const run=async(opts,label)=>{const out=await mkdtemp(join(tmpdir(),'eu-known-invalid-'+label+'-'));outs.push(out);return {out,r:await R.refreshPublication({delistingNoticesPath:null,root,privateDir:join(out+'-private','run'),apiKey:'test-key',sleep:async()=>{},...opts,out:opts.out||out})};};
  try{
@@ -83,7 +83,7 @@ test('chain: a real 422 is not retried, the next run does not request it, keeps 
   const now1=nextSession(newest(b)+'T00:00:00.000Z',10),calls1=new Map();
   const r1=(await run({out:dir,now:now1,reprobeKnownInvalid:true,fetchImpl:transport(b.catalog,dir,{now:now1,invalid,calls:calls1})},'r1')).r;
   for(const s of invalid)assert.equal(calls1.get(s),1,s+' a deterministic 422 is not retried');
-  assert.equal(r1.run.requests,449,'no retry pass for the 422 answers');assert.deepEqual(r1.preExcluded,[]);
+  assert.equal(r1.run.requests,N,'no retry pass for the 422 answers');assert.deepEqual(r1.preExcluded,[]);
   const x1=stillUnsafe(r1.blocked,exempt);assert.deepEqual(without(r1.blocked,x1).map(x=>[x.securityId,x.reasonClass,x.reasonCode]),ids.map(id=>[id,K.reasonClass,K.reasonCode]));
   const m1=JSON.parse(await readFile(join(dir,'manifest.json'),'utf8'));assert.deepEqual(m1.refresh.preExcluded,[]);assert.equal(m1.refresh.knownInvalidReprobe,true);
   const b1=await R.loadBaseline(root,dir);assert.deepEqual(R.knownInvalidSymbols(b1.manifest,b1.catalog).map(k=>[k.securityId,k.lastProbedAt]),ids.map(id=>[id,now1]));
@@ -91,8 +91,8 @@ test('chain: a real 422 is not retried, the next run does not request it, keeps 
   const now2=nextSession(now1),calls2=new Map();
   const {out:o2,r:r2}=await run({baselineDir:dir,now:now2,scheduled:true,fetchImpl:transport(b1.catalog,dir,{now:now2,invalid,calls:calls2})},'r2');
   for(const s of invalid)assert.equal(calls2.get(s),undefined,s+' not requested');
-  assert.equal(r2.run.requests,447);assert.equal(r2.run.actualBilledCredits,447);assert.equal(r2.plan.excluded,2);
-  const x2=stillUnsafe(r2.blocked,exempt);assert.equal(r2.failure,null);assert.equal(r2.admitted,447-x2.length);
+  assert.equal(r2.run.requests,N-2);assert.equal(r2.run.actualBilledCredits,N-2);assert.equal(r2.plan.excluded,2);
+  const x2=stillUnsafe(r2.blocked,exempt);assert.equal(r2.failure,null);assert.equal(r2.admitted,N-2-x2.length);
   assert.deepEqual(without(r2.blocked,x2).map(x=>[x.securityId,x.reasonClass,x.reasonCode]),ids.map(id=>[id,K.reasonClass,K.reasonCode]),'same reason class and code as after the real request');
   const m2=JSON.parse(await readFile(join(o2,'manifest.json'),'utf8')),c2=JSON.parse(await readFile(join(o2,'catalog.json'),'utf8'));
   assert.deepEqual(m2.refresh.preExcluded.map(k=>[k.securityId,k.providerSymbol,k.lastProbedAt,k.source]),xetr.map(s=>[s.securityId,s.listings[0].providerSymbol,now1,K.source]).sort((a,b)=>a[0]<b[0]?-1:1));
@@ -101,23 +101,23 @@ test('chain: a real 422 is not retried, the next run does not request it, keeps 
   // Identity stays published; the catalog flag carries the reason (the site labels it), no chart, no price.
   for(const id of ids){const s=c2.securities.find(x=>x.securityId===id),o=b.catalog.securities.find(x=>x.securityId===id);assert.equal(s.isin,o.isin);assert.equal(s.listings[0].providerSymbol,o.listings[0].providerSymbol);assert.deepEqual(s.listings[0].discoverPublication,{status:'BLOCKED',reasonClass:K.reasonClass,reasonCode:K.reasonCode});}
   assert.equal(Isolation.verify(m2,c2,sha).blocked.length,2+x2.length);
-  // Run 3: further faulty stocks up to 22 counted (with the baseline's unsafe ones) plus the two pre-excluded: published.
-  const pool=b1.catalog.securities.filter(s=>!ids.includes(s.securityId)&&s.securityId!=='ref_AMI_DE_XETR'&&!exempt.has(s.securityId)).map(s=>s.securityId),n3=22-exempt.size;
+  // Run 3: further faulty stocks up to the limit L (22 of 449) counted (with the baseline's unsafe ones) plus the two pre-excluded: published.
+  const pool=b1.catalog.securities.filter(s=>!ids.includes(s.securityId)&&s.securityId!=='ref_AMI_DE_XETR'&&!exempt.has(s.securityId)).map(s=>s.securityId),n3=L-exempt.size;
   // (a held stock is blocked by the unchanged freshness gate once its last close is more than three sessions old)
   const now3=nextSession(now1,8);
   const {out:o3,r:r3}=await run({baselineDir:dir,now:now3,fetchImpl:transport(b1.catalog,dir,{now:now3,invalid,conflict:new Set(pool.slice(0,n3))})},'r3');
   const x3=stillUnsafe(r3.blocked,exempt),c3n=n3+x3.length;
-  assert.equal(r3.failure,null);assert.equal(r3.blocked.length,2+c3n);assert.equal(r3.countedBlocked,c3n);assert.equal(r3.admitted,449-2-c3n);
+  assert.equal(r3.failure,null);assert.equal(r3.blocked.length,2+c3n);assert.equal(r3.countedBlocked,c3n);assert.equal(r3.admitted,N-2-c3n);
   const m3=JSON.parse(await readFile(join(o3,'manifest.json'),'utf8')),c3=JSON.parse(await readFile(join(o3,'catalog.json'),'utf8'));
   assert.equal(m3.publication.policy.countedBlocked,c3n);assert.equal(Isolation.verify(m3,c3,sha).blocked.length,2+c3n);
   // Without the pre-exclusion evidence the same list is too broad.
-  assert.throws(()=>Isolation.verify({...m3,refresh:{...m3.refresh,preExcluded:[]}},c3,sha),/BLOCKED_SHARE_LIMIT_EXCEEDED:\d+>22/);
-  // Run 3b: 23 further faulty stocks are 23 counted > 22: the publication aborts.
-  await assert.rejects(run({baselineDir:dir,now:now3,fetchImpl:transport(b1.catalog,dir,{now:now3,invalid,conflict:new Set(pool.slice(0,23))})},'r3b'),/BLOCKED_SHARE_LIMIT_EXCEEDED:\d+>22/);
+  assert.throws(()=>Isolation.verify({...m3,refresh:{...m3.refresh,preExcluded:[]}},c3,sha),LIMIT);
+  // Run 3b: L+1 further faulty stocks are counted > L: the publication aborts.
+  await assert.rejects(run({baselineDir:dir,now:now3,fetchImpl:transport(b1.catalog,dir,{now:now3,invalid,conflict:new Set(pool.slice(0,L+1))})},'r3b'),LIMIT);
   // Run 4: an explicit re-probe requests them again; served again, they are admitted.
   const calls4=new Map(),{r:r4}=await run({baselineDir:dir,now:now2,reprobeKnownInvalid:true,fetchImpl:transport(b1.catalog,dir,{now:now2,calls:calls4})},'r4');
   for(const s of invalid)assert.equal(calls4.get(s),1,s+' requested on re-probe');
-  const x4=stillUnsafe(r4.blocked,exempt);assert.equal(r4.run.requests,449);assert.equal(r4.admitted,449-x4.length);assert.deepEqual(without(r4.blocked,x4),[]);assert.deepEqual(r4.preExcluded,[]);
+  const x4=stillUnsafe(r4.blocked,exempt);assert.equal(r4.run.requests,N);assert.equal(r4.admitted,N-x4.length);assert.deepEqual(without(r4.blocked,x4),[]);assert.deepEqual(r4.preExcluded,[]);
  }finally{await rm(tmp,{recursive:true,force:true});for(const o of outs){await rm(o,{recursive:true,force:true});await rm(o+'-private',{recursive:true,force:true});}}
 });
 
@@ -180,7 +180,7 @@ test('delisting register: official notice plus no close for five sessions; not r
  const now=nextSession(last+'T00:00:00.000Z'),calls=new Map(),out=await mkdtemp(join(tmpdir(),'eu-delisted-out-'));outs.push(out);
  try{
   const r=await R.refreshPublication({delistingNoticesPath:path,root,out,privateDir:join(out+'-private','run'),apiKey:'test-key',sleep:async()=>{},reprobeKnownInvalid:true,now,fetchImpl:transport(b.catalog,join(root,'discover/data/europe'),{now,calls})});
-  assert.equal(calls.get(l.providerSymbol),undefined,'not requested');assert.equal(r.run.requests,448);
+  assert.equal(calls.get(l.providerSymbol),undefined,'not requested');assert.equal(r.run.requests,b.catalog.securities.length-1);
   const D=Isolation.DELISTED;assert.deepEqual(r.blocked.filter(x=>x.securityId===s.securityId).map(x=>[x.reasonClass,x.reasonCode]),[[D.reasonClass,D.reasonCode]]);
   assert.equal(r.countedBlocked,r.blocked.length-1);
   const m=JSON.parse(await readFile(join(out,'manifest.json'),'utf8')),c=JSON.parse(await readFile(join(out,'catalog.json'),'utf8'));
