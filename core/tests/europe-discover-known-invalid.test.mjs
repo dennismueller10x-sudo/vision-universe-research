@@ -91,8 +91,8 @@ test('chain: a real 422 is not retried, the next run does not request it, keeps 
   const now2=nextSession(now1),calls2=new Map();
   const {out:o2,r:r2}=await run({baselineDir:dir,now:now2,scheduled:true,fetchImpl:transport(b1.catalog,dir,{now:now2,invalid,calls:calls2})},'r2');
   for(const s of invalid)assert.equal(calls2.get(s),undefined,s+' not requested');
-  assert.equal(r2.run.requests,447);assert.equal(r2.run.actualBilledCredits,447);assert.equal(r2.plan.excluded,2);
-  const x2=stillUnsafe(r2.blocked,exempt);assert.equal(r2.failure,null);assert.equal(r2.admitted,447-x2.length);
+  assert.equal(r2.run.requests,N-2);assert.equal(r2.run.actualBilledCredits,N-2);assert.equal(r2.plan.excluded,2);
+  const x2=stillUnsafe(r2.blocked,exempt);assert.equal(r2.failure,null);assert.equal(r2.admitted,N-2-x2.length);
   assert.deepEqual(without(r2.blocked,x2).map(x=>[x.securityId,x.reasonClass,x.reasonCode]),ids.map(id=>[id,K.reasonClass,K.reasonCode]),'same reason class and code as after the real request');
   const m2=JSON.parse(await readFile(join(o2,'manifest.json'),'utf8')),c2=JSON.parse(await readFile(join(o2,'catalog.json'),'utf8'));
   assert.deepEqual(m2.refresh.preExcluded.map(k=>[k.securityId,k.providerSymbol,k.lastProbedAt,k.source]),xetr.map(s=>[s.securityId,s.listings[0].providerSymbol,now1,K.source]).sort((a,b)=>a[0]<b[0]?-1:1));
@@ -180,7 +180,7 @@ test('delisting register: official notice plus no close for five sessions; not r
  const now=nextSession(last+'T00:00:00.000Z'),calls=new Map(),out=await mkdtemp(join(tmpdir(),'eu-delisted-out-'));outs.push(out);
  try{
   const r=await R.refreshPublication({delistingNoticesPath:path,root,out,privateDir:join(out+'-private','run'),apiKey:'test-key',sleep:async()=>{},reprobeKnownInvalid:true,now,fetchImpl:transport(b.catalog,join(root,'discover/data/europe'),{now,calls})});
-  assert.equal(calls.get(l.providerSymbol),undefined,'not requested');assert.equal(r.run.requests,448);
+  assert.equal(calls.get(l.providerSymbol),undefined,'not requested');assert.equal(r.run.requests,b.catalog.securities.length-1);
   const D=Isolation.DELISTED;assert.deepEqual(r.blocked.filter(x=>x.securityId===s.securityId).map(x=>[x.reasonClass,x.reasonCode]),[[D.reasonClass,D.reasonCode]]);
   assert.equal(r.countedBlocked,r.blocked.length-1);
   const m=JSON.parse(await readFile(join(out,'manifest.json'),'utf8')),c=JSON.parse(await readFile(join(out,'catalog.json'),'utf8'));
