@@ -1,39 +1,137 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "IRS",
-  "stand": "2026-12-07",
-  "hook": "Neun Zehntel des Mietgewinns kommen aus *Einkaufszentren*.",
+  "stand": "2026-12-19",
+  "datenstand": "2026-09-30",
+  "hook": "Sieben von zehn Pesos Spartenumsatz kommen aus *Einkaufszentren*.",
   "satz": "Argentiniens Immobilienkonzern mit Einkaufszentren, Bürotürmen, Hotels und großen Grundstücken für neue Stadtviertel.",
   "karte": "Argentinischer Immobilienkonzern",
   "bausteine": [
-    { "icon": "store", "name": "Shoppingcenter" },
-    { "icon": "building", "name": "Büros" },
-    { "icon": "home", "name": "Hotels & Land" }
+    {
+      "icon": "store",
+      "name": "Shoppingcenter"
+    },
+    {
+      "icon": "building",
+      "name": "Büros"
+    },
+    {
+      "icon": "home",
+      "name": "Hotels & Land"
+    }
   ],
   "schaetzfrage": {
-    "frage": "Wie viel Prozent des bereinigten Miet-EBITDA kamen im Jahr bis Juni 2025 aus Einkaufszentren?",
-    "antwort": 90,
+    "frage": "Wie viel Prozent des Spartenumsatzes kamen im Geschäftsjahr bis Juni 2026 aus Einkaufszentren?",
+    "antwort": 70,
     "einheit": "%",
-    "text": "210.741 von 234.697 Mio. argentinischen Pesos stammten aus den Einkaufszentren, der Rest aus Büros und Hotels."
+    "text": "368.822 von 526.939 Mio. argentinischen Pesos stammten aus den Einkaufszentren, der Rest aus Hotels, Büros, Grundstücken und Sonstigem."
   },
   "staerken": [
-    { "icon": "store", "titel": "Volle Einkaufszentren", "kurz": "Belegung nahe 98 %.", "text": "Die Einkaufszentren waren im Geschäftsjahr bis Juni 2025 zu fast 98 % vermietet. Ihr Umsatz stieg um 8 %, ihr bereinigtes EBITDA um 10 %." },
-    { "icon": "building", "titel": "Gefragte Bürotürme", "kurz": "Klasse-A-Gebäude fast voll.", "text": "Die hochwertigen Bürogebäude der Klassen A+ und A waren laut Unternehmen nahezu voll vermietet." },
-    { "icon": "pin", "titel": "Landreserven", "kurz": "Grundstücke für neue Viertel.", "text": "Im Projekt Ramblas del Plata in Buenos Aires wurden 13 Geschäfte über rund 111.000 m² verkaufbare Fläche geschlossen, Wert etwa 81 Mio. $." }
+    {
+      "icon": "store",
+      "titel": "18 Einkaufszentren",
+      "kurz": "410.356 m² Mietfläche.",
+      "text": "Ende Juni 2026 betrieb IRSA 18 Einkaufszentren mit 410.356 m² Mietfläche, nach den Zukäufen Al Oeste und Los Gallegos. Alcorta Shopping und Distrito Arcos waren voll vermietet."
+    },
+    {
+      "icon": "building",
+      "titel": "Volle Bürotürme",
+      "kurz": "Premium-Büros zu 100 % vermietet.",
+      "text": "Die Premium-Büros waren im Geschäftsjahr bis Juni 2026 voll vermietet. In Polo Dot entsteht ein neues Bürohaus mit 15.350 m², Hauptmieter ist Mercado Libre."
+    },
+    {
+      "icon": "pin",
+      "titel": "Landreserven",
+      "kurz": "Grundstücke für neue Viertel.",
+      "text": "Im Projekt Ramblas del Plata in Buenos Aires waren bis Anfang September 2026 20 Grundstücke vermarktet. Ende Oktober 2026 folgte ein Tausch für rund 8.334 m² verkaufbare Fläche."
+    }
   ],
   "risiken": [
-    { "icon": "coin", "titel": "Peso und Inflation", "kurz": "Argentiniens Wirtschaft schwankt stark.", "text": "Umsätze und Gewinne werden in argentinischen Pesos berichtet. Inflation und Wechselkurssprünge verändern die Zahlen von Jahr zu Jahr deutlich." },
-    { "icon": "home", "titel": "Schwache Hotels", "kurz": "Starker Peso hält Gäste fern.", "text": "Der gegenüber dem Dollar aufgewertete Peso machte Argentinien teurer. Die Hotels hatten weniger Gäste und weniger Umsatz." },
-    { "icon": "cart", "titel": "Abhängig vom Konsum", "kurz": "Mieterumsätze fielen um 2,8 %.", "text": "Ein Teil der Mieten hängt an den Umsätzen der Läden. Nach einem schwachen ersten Halbjahr lagen die Mieterumsätze 2,8 % unter dem Vorjahr." }
+    {
+      "icon": "coin",
+      "titel": "Peso und Inflation",
+      "kurz": "Argentiniens Wirtschaft schwankt stark.",
+      "text": "Umsätze und Gewinne werden in argentinischen Pesos berichtet. Inflation und Wechselkurssprünge verändern die Zahlen von Jahr zu Jahr deutlich."
+    },
+    {
+      "icon": "down",
+      "titel": "Schwankende Immobilienwerte",
+      "kurz": "Verlust im Quartal bis September.",
+      "text": "Im Quartal bis September 2026 sank der Wert der Immobilien um 74.236 Mio. Pesos. IRSA wies einen Verlust von 6.380 Mio. Pesos aus, nach 217.952 Mio. Gewinn im Vorjahresquartal."
+    },
+    {
+      "icon": "cart",
+      "titel": "Abhängig vom Konsum",
+      "kurz": "Mieterumsätze fielen um 8,6 %.",
+      "text": "Ein Teil der Mieten hängt an den Umsätzen der Läden. Im Geschäftsjahr bis Juni 2026 lagen die realen Umsätze der Mieter 8,6 % unter dem Vorjahr."
+    }
   ],
   "quiz": {
-    "frage": "Wie hoch war der Gewinn im Geschäftsjahr bis Juni 2025?",
-    "optionen": ["Verlust wie im Vorjahr", "196.118 Mio. Pesos", "Genau null"],
+    "frage": "Wie hoch war der Gewinn im Geschäftsjahr bis Juni 2026?",
+    "optionen": [
+      "Ein Verlust",
+      "420.977 Mio. Pesos",
+      "Genau null"
+    ],
     "richtig": 1,
-    "text": "Nach einem Verlust von 32.141 Mio. Pesos im Vorjahr verdiente Irsa 196.118 Mio. argentinische Pesos."
+    "text": "Nach 261.911 Mio. Pesos im Vorjahr verdiente IRSA 420.977 Mio. argentinische Pesos, auch dank gestiegener Immobilienwerte."
   },
   "belege": [
-    { "titel": "IRSA: Ergebnisse Geschäftsjahr 2025 bis 30.06.2025 (Pressemitteilung)", "url": "https://www.prnewswire.com/news-releases/irsa-inversiones-y-representaciones-sa-announces-today-its-results-for-the-fiscal-year-2025-ended-june-30-2025-302544433.html", "abgerufen": "2026-12-07" },
-    { "titel": "Stock Titan: IRSA announces results for the Fiscal Year 2025", "url": "https://www.stocktitan.net/news/IRS/irsa-inversiones-y-representaciones-s-a-announces-today-its-results-1yxnv2cqryvy.html", "abgerufen": "2026-12-07" }
+    {
+      "titel": "IRSA: Results for the Fiscal Year 2026 ended June 30, 2026 (Pressemitteilung, PR Newswire, 04.09.2026)",
+      "url": "https://www.prnewswire.com/news-releases/irsa-inversiones-y-representaciones-sa-announces-its-results-for-the-fiscal-year-2026-ended-june-30-2026-302870122.html",
+      "abgerufen": "2026-12-19"
+    },
+    {
+      "titel": "IRSA: Jahresbericht Geschäftsjahr bis 30.06.2026 (Form 20-F)",
+      "url": "https://www.sec.gov/Archives/edgar/data/933267/000165495426009071/irsa_20f.htm",
+      "abgerufen": "2026-12-19"
+    },
+    {
+      "titel": "IRSA: Zwischenabschluss zum 30.09.2026 (Form 6-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/933267/000093326726000086/irsaiq27.htm",
+      "abgerufen": "2026-12-19"
+    },
+    {
+      "titel": "IRSA: Material Fact Ramblas del Plata, 29.10.2026 (Form 6-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/933267/000093326726000073/form6k.htm",
+      "abgerufen": "2026-12-19"
+    },
+    {
+      "titel": "IRSA: Dividend Distribution, 22.10.2026 (Form 6-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/933267/000093326726000067/form6k.htm",
+      "abgerufen": "2026-12-19"
+    },
+    {
+      "titel": "IRSA: Share Repurchase Plan, 03.12.2026 (Form 6-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/933267/000093326726000090/form6k.htm",
+      "abgerufen": "2026-12-19"
+    }
+  ],
+  "zuletzt": [
+    {
+      "datum": "2026-10-22",
+      "art": "sonstiges",
+      "text": "Die Hauptversammlung beschloss eine Bardividende von 211.000 Mio. argentinischen Pesos.",
+      "beleg": [
+        4
+      ]
+    },
+    {
+      "datum": "2026-11-20",
+      "art": "ergebnis",
+      "text": "Quartal bis September 2026: Umsatz 179.892 Mio. Pesos nach 172.373 Mio.; wegen gesunkener Immobilienwerte ein Verlust von 6.380 Mio. Pesos.",
+      "beleg": [
+        2
+      ]
+    },
+    {
+      "datum": "2026-12-03",
+      "art": "sonstiges",
+      "text": "Der Verwaltungsrat legte ein Rückkaufprogramm für eigene Aktien über bis zu 24.000 Mio. Pesos auf.",
+      "beleg": [
+        5
+      ]
+    }
   ]
 }

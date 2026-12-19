@@ -62,6 +62,9 @@
 /* Wischbare Spur der Aktie des Tages; Stile der Aktie des Tages unten (App-Konzept 2, .dp-hero) */
 .dr-bb__track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .dr-bb__track::-webkit-scrollbar{display:none}
+/* Owner 19.12.2026: Die Spur wischt nur seitlich. Die Polster und Lücken aus home.css (.v2-hero-track) machten sie 13 px höher
+   als die Bühne; mit overflow-y:auto ließ sie sich dann mit dem Finger nach oben und unten ziehen. */
+.dp-hero .dr-bb__track.v2-hero-track{margin:0;padding:0;gap:0;scroll-padding:0;overflow-y:hidden;overscroll-behavior:contain;touch-action:pan-x pan-y}
 .dr-bb__dates{display:flex;justify-content:space-between;margin-top:6px;font-size:11.5px;font-weight:600;color:#9b9b9b;min-height:16px}
 
 /* Themenkacheln (Symbol statt Bild): Hochformat 150 × 204 in der Schiene, längere Namen dürfen die Kachel strecken */
@@ -540,9 +543,10 @@ html body.dv2 .v2-home:has(>.dp-home){padding-bottom:0}
 
 /* Reel des Tages (Owner 07.12.2026): große dunkle Karte wie das Reel-Titelbild, Limette als Akzent. */
 .dr-reel{margin-top:28px}
-.dr-reel__card{display:flex;flex-direction:column;gap:10px;padding:22px 20px 18px;border-radius:28px;text-decoration:none;color:#f4f4f1;
+/* a.dr-reel__card: „.dv2 a{color:inherit}“ ist spezifischer als die Klasse allein und machte die Schrift im hellen Design schwarz auf Schwarz. */
+a.dr-reel__card{display:flex;flex-direction:column;gap:10px;padding:22px 20px 18px;border-radius:28px;text-decoration:none;color:#f4f4f1;
   background:radial-gradient(120% 90% at 100% 0%,rgb(200 245 49/.34),rgb(200 245 49/0) 60%),#0f0f12;box-shadow:inset 0 0 0 1.5px rgb(200 245 49/.55)}
-.dr-reel__card:hover,.dr-reel__card:focus-visible{box-shadow:inset 0 0 0 2px #c8f531;outline:none}
+a.dr-reel__card:hover,a.dr-reel__card:focus-visible{box-shadow:inset 0 0 0 2px #c8f531;outline:none}
 .dr-reel__kick{display:flex;align-items:center;gap:7px;color:#c8f531;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
 .dr-reel__kick i{width:8px;height:8px;border-radius:99px;background:#c8f531;box-shadow:0 0 0 4px rgb(200 245 49/.22)}
 .dr-reel__hook{font-size:26px;line-height:1.12;font-weight:900;letter-spacing:-.025em;min-height:2.24em}
