@@ -396,7 +396,7 @@
       pop("ek-kopf-pop", "Wo lassen sich Wellen zählen?", [el("p", { class: "el-tag" }, [el("span", { class: "vu-ltag", text: "Elliott" }), frag(U.pro()), asOf ? el("span", { class: "vu-ltag", text: "Wochencharts " + weekday(asOf) }) : null]),
         el("p", { class: "el-sheet-p", text: "Elliott ist ein experimentelles Strukturmodell. Jede Aktie bekommt die beste regelkonforme Wellen-Lesart mit Klarheit A bis D; klar zählbar ist nur ein kleiner Teil." }),
         a ? el("p", { class: "el-sheet-p", text: (typeof a.counted === "number" ? "Eine Wellen-Lesart haben " + a.counted.toLocaleString("de-DE") + " von " + a.n.toLocaleString("de-DE") + " Aktien. " : "") + "Klare Struktur (Klarheit A–C, Stammaktien ab 5 $): " + a.count.toLocaleString("de-DE") + ", davon sehr klar: " + a.high + ". Alle anderen Lesarten tragen Klarheit D: der Chart lässt mehrere Zählungen zu." }) : null,
-        frag(U.help(INV_HELP)), el("p", { class: "vu-mu vu-xs el-exp", text: EXP_LINE }),
+        frag(U.help(INV_HELP)), global.VUInfo ? global.VUInfo.node("elliott") : null, el("p", { class: "vu-mu vu-xs el-exp", text: EXP_LINE }),
         el("button", { class: "vu-btn vu-btn--line vu-btn--block ek-ok", type: "button", text: "Wellen in 3 Minuten", onclick: function () { var p = document.getElementById("ek-kopf-pop"); if (p) U.closeSheet(p); openAbout(); } })]);
     } }));
     return tile;

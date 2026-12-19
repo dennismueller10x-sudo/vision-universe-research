@@ -673,7 +673,7 @@ try{for(const width of [1440,390]){const page=await browser.newPage({viewport:{w
   if(view==='methodik'){
    const themen=v3?new Set(await page.locator('#qx-main a[href^="#/methodik/"]').evaluateAll(ns=>ns.map(n=>n.getAttribute('href').split('?')[0]))).size:await page.locator('#qx-main .qx-method-grid a').count();
    if(themen!==10)befund(view,width,'nicht zehn Methodik-Themen ('+themen+')');
-   if(v3)await page.locator('#qx-main a[href="/quant/methodology/"]').first().waitFor();   /* Q05: „Technische Dokumentation PRO“ */
+   if(v3)await page.locator('#qx-main a[href="/quant/data-inspector/"]').first().waitFor();   /* Owner 19.12.2026: „Technische Dokumentation“ nicht mehr auf der Übersicht (Steckbrief); der Meldedateninspektor bleibt */
    else await page.getByRole('link',{name:/Methodik im Detail/}).first().waitFor();
   }
   if(view==='nicht-gefunden'){

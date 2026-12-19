@@ -20,10 +20,8 @@
     var term = function (k, v) { return el("div", { class: "el-term" }, [el("b", { text: k }), el("span", { text: v })]); };
     box.setAttribute("aria-label", title);
     box.replaceChildren(el("p", { class: "vu-ltag", text: "Kurz erklärt" }), el("h2", { class: "vu-mt", text: title }),
-      el("p", { class: "el-sheet-p", text: "Nach Elliott laufen Kurse in Wellen: ein Impuls in 5 Schritten (3 nach vorn, 2 zurück), danach eine Korrektur in 3 Teilen (A, B, C)." }), frag(svg), el("p", { class: "vu-mu vu-xs", text: "Schema, keine echten Kurse." }),
-      term("Impuls", "Fünf Wellen in Trendrichtung. Welle 3 ist nach der Lehre meist die längste."), term("Korrektur", "Drei Teile gegen den Trend: Zickzack, flache Korrektur, Dreieck oder Kombinationen."),
-      term("Warum Zählungen oft wechseln", "Dieselben Kurse lassen sich oft auf mehrere Arten zählen. Die Engine zählt nur, wenn der Chart sauber verläuft, und nennt die Gefahr einer Neuzählung."),
-      term("Ungültig unter …", "Schließt die Woche jenseits dieser Grenze, stimmt die Zählung nicht mehr."),
+      
+      global.VUInfo ? (function (B) { return global.VUInfo.swiper("Die 5 Begriffe", [[B.impuls, "Impuls", "5 Wellen mit dem Trend"], [B.korrektur, "Korrektur", "3 Wellen dagegen: A, B, C"], [B.ungueltig, "Ungültig-Marke", "Darunter ist die Zählung falsch"], [B.neuzaehlung, "Neuzählung", "Oft passen zwei Lesarten"], [B.klarheit, "Klarheit A–D", "A klar, D mehrdeutig"]]); })(global.VUInfo.BILD) : "",
       frag(U.help("Eine Lesart ist keine Wahrscheinlichkeit, keine Prognose und kein Kursziel.")),
       el("p", { class: "vu-xs" }, [el("a", { href: "/quant/#/methodik", text: "Methodik ansehen" })]),
       el("button", { class: "vu-btn vu-btn--block", type: "button", text: "Verstanden", onclick: function () { U.closeSheet(node); } }));
