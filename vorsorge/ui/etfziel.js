@@ -47,6 +47,15 @@
     return 4;
   }
   W.stufe = stufe;
+  var KORB = {
+    welt: { t: "Die ganze Welt", ix: ["msci-world", "msci-acwi", "ftse-allworld"] },
+    usa: { t: "Amerika", ix: ["sp500", "msci-usa"] },
+    tech: { t: "Technologie-Riesen", ix: ["nasdaq100"] },
+    europa: { t: "Europa", ix: ["stoxx600", "msci-europe", "eurostoxx50", "msci-emu"] },
+    em: { t: "Schwellenländer", ix: ["msci-em"], ok: function (r) { return /emerging|\bEM\b/i.test(r.n || "") && !/latin|asia|europe|eastern|poland|china|india|korea|taiwan|brazil|gulf|arabia/i.test(r.n || ""); } },
+    de: { t: "Deutschland", ix: ["dax", "mdax"] },
+    ruhig: { t: "Ruhiger Baustein", ix: ["euro-geldmarkt", "euro-govt", "global-agg"], ok: function (r) { return r.kl === "Anleihen" || r.kl === "Geldmarkt"; } }
+  };
   var REG = [["welt", "Welt"], ["usa", "USA"], ["europa", "Europa"], ["deutschland", "Deutschland"], ["em", "Schwellenländer"], ["asien", "Asien"], ["japan", "Japan"]];
   var SORT = [["t", "Kosten"], ["1J", "1 Jahr"], ["3J", "3 Jahre"], ["5J", "5 Jahre"], ["10J", "10 Jahre"], ["v", "Größe"]];
   var PERF = { "1J": "1 Jahr", "3J": "3 Jahre", "5J": "5 Jahre", "10J": "10 Jahre" };
@@ -69,11 +78,11 @@
   function median(a) { a = a.filter(isNum).sort(function (x, y) { return x - y; }); return a.length ? a[Math.floor(a.length / 2)] : null; }
   function parseQ(q) {
     q = q || {};
-    return { z: +q.z || 0, re: (q.re || "").split(",").filter(Boolean), sort: q.sort || "t", q: q.q || "", th: q.th || "", ev: q.ev || "", bau: q.bau || "", av: q.av !== "0", limit: 25 };
+    return { k: q.k || "", z: +q.z || 0, re: (q.re || "").split(",").filter(Boolean), sort: q.sort || "t", q: q.q || "", th: q.th || "", ev: q.ev || "", bau: q.bau || "", av: q.av !== "0", limit: 25 };
   }
   function qs(st) {
     var p = [];
-    if (st.z) p.push("z=" + st.z); if (st.re.length) p.push("re=" + st.re.join(",")); if (st.sort !== "t") p.push("sort=" + st.sort);
+    if (st.k) p.push("k=" + st.k); if (st.z) p.push("z=" + st.z); if (st.re.length) p.push("re=" + st.re.join(",")); if (st.sort !== "t") p.push("sort=" + st.sort);
     if (st.q) p.push("q=" + encodeURIComponent(st.q)); if (st.th) p.push("th=" + st.th); if (st.ev) p.push("ev=" + st.ev); if (st.bau) p.push("bau=" + st.bau); if (!st.av) p.push("av=0");
     return p.join("&");
   }
@@ -81,6 +90,7 @@
     if (r.us) return false;
     if (st.av && r.av !== true) return false;
     if (st.z && stufe(r) !== st.z) return false;
+    if (st.k && KORB[st.k] && KORB[st.k].ix.indexOf(String(r.ix || "").split(":")[0]) < 0) return false;
     if (st.re.length && st.re.indexOf(r.re) < 0) return false;
     if (st.th && (r.th || []).indexOf(st.th) < 0) return false;
     if (st.ev && r.ev !== st.ev) return false;
@@ -89,7 +99,7 @@
     return true;
   }
   function famKey(r) {
-    return (r.e || "") + "|" + (r.ix || "") + "|" + String(r.n || "").toLowerCase().replace(/\[.*?\]|\(.*?\)/g, " ")
+    return (r.e || "") + "|" + String(r.ix || "").split(":")[0] + "|" + String(r.n || "").toLowerCase().replace(/\[.*?\]|\(.*?\)/g, " ")
       .replace(/\bucits?\b( e(tf?)?)?|\betfs?\b/g, " ").replace(/\b(acc|dist|dis|inc|accumulating|distributing|usd|eur|gbp|chf|mxn|jpy|class|shares?|cmn|b|c|d|h|\d[cd]|hdg|hedged?|currency|hedge|h?eur|h?gbp|h?chf|h?usd)\b/g, " ")
       .replace(/[^a-z0-9&+]+/g, " ").trim();
   }
@@ -182,10 +192,54 @@
     });
   };
 
+  /* ------------------------------------------------------------ Charts (Top 10 je Korb, Netflix-Reihen) */
+  var CH = [
+    { k: "t", t: "Günstigste", s: "Wenigste Kosten pro Jahr" },
+    { k: "5J", t: "Stärkste", s: "Wertentwicklung über 5 Jahre" },
+    { k: "v", t: "Größte", s: "Wo am meisten Geld liegt" }
+  ];
+  var HEBEL = /\b(2x|3x|leveraged|inverse|short|daily)\b/i;
+  var SEKTOR = /\b(banks?|oil|gas|insurance|telecom\w*|utilit\w*|chemicals?|automobiles?|autos?|media|retail|technology|health ?care|food|beverage|basic resources|construction|industrial\w*|personal|household|travel|leisure|real estate|financial\w*|mining|energy)\b/i;
+  function topOf(L, korb, k) {
+    var rows = L.rows.filter(function (r) { return !r.us && r.av === true && (r.sti || []).indexOf("aktiv") < 0 && !HEBEL.test(r.n || "") && !SEKTOR.test(r.n || "") && !BRANCHE.test(r.n || "") && KORB[korb].ix.indexOf(String(r.ix || "").split(":")[0]) >= 0 && (!KORB[korb].ok || KORB[korb].ok(r)); });
+    return ranked(rows, k).filter(function (x) { return x.e && isNum(x.x); }).slice(0, 10);
+  }
+  function short(x, k) { return k === "t" ? ter(x) : k === "v" ? vol(x).replace(" Mrd. €", " Mrd.").replace(" Mio. €", " Mio.") : F.pct(x, 0); }
+  function mono2(r) { var t = String(r.el || r.e || "?").replace(/[^A-Za-z0-9]/g, "").slice(0, 2); return '<span class="ez-mono" aria-hidden="true">' + esc(t) + '</span>'; }
+  function cTitle(f) { return famTitle(f).replace(/\b(UCITS|ETF|Fund)\b/gi, "").replace(/\s+/g, " ").trim(); }
+  function poster2(it, i, k) {
+    return '<a class="ez-t10" href="#/etf/' + esc(it.r.i) + '"><span class="ez-t10__n" aria-hidden="true">' + (i + 1) + '</span><span class="ez-pc">' + mono2(it.r) +
+      '<b class="ez-pc__n">' + esc(cTitle(it.f)) + '</b><span class="ez-pc__v' + (k === "5J" ? (it.x >= 0 ? " up" : " dn") : "") + '">' + short(it.x, k) + '</span></span></a>';
+  }
+  W.charts = function (rt) {
+    var q = rt.query || {}, k = ["t", "5J", "v"].indexOf(q.m) >= 0 ? q.m : "t";
+    var root = render('<div class="ew-load" role="status">Wird geladen …</div>');
+    W.liste().then(function (L) {
+      function paint() {
+        var C = CH.filter(function (c) { return c.k === k; })[0];
+        var hero = topOf(L, "welt", k)[0];
+        var html = '<section class="ez-ch"><p class="ew-eb">ETF-Charts · Altersvorsorgedepot</p><h1 class="ez-h1">Die Top 10</h1>' +
+          '<div class="ez-tabs" role="tablist">' + CH.map(function (c) { return '<button type="button" role="tab" data-m="' + c.k + '" aria-selected="' + (c.k === k) + '">' + c.t + '</button>'; }).join("") + '</div>' +
+          '<p class="ez-tabsub">' + esc(C.s) + '. Nur Index-ETFs fürs Altersvorsorgedepot, ab 100 Mio. € und einem Jahr am Markt.</p></section>';
+        if (hero) html += '<a class="ez-hero" href="#/etf/' + esc(hero.r.i) + '"><span class="ez-hero__n" aria-hidden="true">1</span><span class="ez-hero__b"><span class="ew-pill">Platz 1 · Die ganze Welt</span><b>' + esc(cTitle(hero.f)) + '</b><span class="ez-hero__v">' + short(hero.x, k) + '<small>' + esc(C.s) + '</small></span></span></a>';
+        Object.keys(KORB).forEach(function (kk) {
+          var top = topOf(L, kk, k); if (!top.length) return;
+          html += '<section class="ez-rowsec"><div class="ez-rowh"><h2>' + esc(KORB[kk].t) + '</h2><a href="#/etfs/screen?k=' + kk + (k === "t" ? "" : "&sort=" + k) + '">Alle ›</a></div><div class="ez-rail" role="list">' + top.map(function (it, i) { return poster2(it, i, k); }).join("") + '</div></section>';
+        });
+        html += '<a class="ez-scr" href="#/etfs/screen"><span><b>ETF-Screener</b>Alle ' + nf(L.rows.length) + ' ETFs durchsuchen, filtern und ordnen</span><i aria-hidden="true">›</i></a>' +
+          '<p class="ew-note">Geordnet nach einer Kennzahl, ohne Wertung. Keine Anlageberatung und keine Empfehlung; frühere Wertentwicklung sagt nichts über die Zukunft.</p>';
+        root.querySelector(".ew").innerHTML = html;
+        root.querySelector(".ez-tabs").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; k = b.getAttribute("data-m"); history.replaceState(null, "", "#/etfs/charts" + (k === "t" ? "" : "?m=" + k)); paint(); });
+      }
+      paint();
+      VS.dm([], L.meta.generatedAt);
+    });
+  };
+
   /* ------------------------------------------------------------ Rangliste (Screener) */
   W.screen = function (rt) {
     var st = parseQ(rt.query);
-    var root = render('<section class="ez-shead"><a class="ew-back" href="#/etfs/ziel">‹ Ziel-Regler</a><h1 class="ez-h1">ETF-Rangliste</h1>' +
+    var root = render('<section class="ez-shead"><a class="ew-back" href="#/etfs/charts">‹ Charts</a><h1 class="ez-h1">' + (st.k && KORB[st.k] ? esc(KORB[st.k].t) : "ETF-Screener") + '</h1>' +
       '<form class="ew-search" role="search" onsubmit="return false"><span aria-hidden="true">' + (U ? U.glyph("search", 18) : "⌕") + '</span><input id="ez-q" type="search" autocomplete="off" value="' + esc(st.q) + '" placeholder="Name, WKN, ISIN oder Anbieter" aria-label="ETFs durchsuchen"></form></section>' +
       '<div class="ez-sticky"><div class="ez-seg ez-seg--sort" id="ez-sort" role="group" aria-label="Ordnen nach">' + SORT.map(function (s) { return '<button type="button" data-s="' + s[0] + '" aria-pressed="' + (st.sort === s[0]) + '">' + s[1] + '</button>'; }).join("") + '</div>' +
       '<div class="ew-chips ez-chips" id="ez-zrow">' + [[0, "Alle"]].concat(STUFEN.map(function (s) { return [s.z, s.t]; })).map(function (s) { return '<button type="button" class="ew-chip ez-zc" data-z="' + s[0] + '" aria-pressed="' + (st.z === s[0]) + '">' + (s[0] ? meter(s[0]) : "") + s[1] + '</button>'; }).join("") + '</div>' +

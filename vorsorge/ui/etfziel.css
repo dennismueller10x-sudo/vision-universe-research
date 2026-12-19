@@ -94,3 +94,40 @@
 .ez-r--neu .ez-r__n{font-size:18px}
 .ez-dial__l{display:grid;grid-template-columns:repeat(5,1fr)}
 .ez .ez-dial__l button{text-align:center;font-size:11.5px}
+
+/* Charts: Top 10 je Korb (Netflix-Reihen) */
+.ez-ch{margin-top:10px}
+.ez-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:16px;padding:4px;border-radius:99px;background:var(--ew-card)}
+.ez .ez-tabs button{min-height:44px;border:0;border-radius:99px;background:none;color:var(--ew-mute);font:900 15px/1 var(--vu-font,Inter,sans-serif);letter-spacing:-.01em;cursor:pointer}
+.ez .ez-tabs button[aria-selected=true]{background:#c8f531;color:#101318}
+.ez-tabsub{margin:10px 2px 0;font-size:12.5px;line-height:1.4;color:var(--ew-mute)}
+.ez-hero{position:relative;display:flex;align-items:flex-end;min-height:250px;margin-top:18px;border-radius:30px;overflow:hidden;text-decoration:none;color:#f4f5f1;background:radial-gradient(110% 90% at 85% 0%,#3d520c,#000 66%) #000}
+.ez-hero__n{position:absolute;right:-6px;top:-34px;font-size:260px;font-weight:900;line-height:1;letter-spacing:-.08em;color:transparent;-webkit-text-stroke:3px #c8f531;opacity:.9}
+.ez-hero__b{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:20px}
+.ez-hero__b b{font-size:28px;line-height:1.02;font-weight:900;letter-spacing:-.04em;max-width:78%}
+.ez-hero__v{display:flex;align-items:baseline;gap:8px;font-size:40px;font-weight:900;letter-spacing:-.05em;color:#c8f531;font-variant-numeric:tabular-nums}
+.ez-hero__v small{font-size:12px;font-weight:600;letter-spacing:0;color:#a1a7af}
+.ez-rowsec{margin-top:26px}
+.ez-rowh{display:flex;align-items:baseline;justify-content:space-between}
+.ez-rowh h2{margin:0;font-size:21px;font-weight:900;letter-spacing:-.035em}
+.ez-rowh a{font-size:13.5px;font-weight:800;color:var(--ew-mute);text-decoration:none;padding:10px 0 10px 12px}
+.ez-rail{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:2px calc(-1 * var(--gutter,16px)) 0;padding:4px var(--gutter,16px);scroll-snap-type:x proximity;scroll-padding:0 var(--gutter,16px);overscroll-behavior-x:contain}
+.ez-rail::-webkit-scrollbar{display:none}
+.ez-t10{flex:none;display:flex;align-items:flex-end;text-decoration:none;scroll-snap-align:start}
+.ez-t10__n{margin-right:-14px;font-size:112px;font-weight:900;line-height:.8;letter-spacing:-.06em;color:var(--ew-inv);-webkit-text-stroke:2.5px var(--ew-ink);font-variant-numeric:tabular-nums;user-select:none}
+:root[data-theme=dark] .ez-t10__n,.ez-t10__n{-webkit-text-stroke-color:#c8f531;color:transparent}
+:root:not([data-theme=dark]) .ez-t10__n{-webkit-text-stroke-color:#000}
+.ez-pc{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:space-between;width:128px;height:168px;padding:12px;border-radius:22px;background:var(--ew-card);color:var(--ew-ink)}
+.ez-mono{display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:var(--ew-ink);color:var(--ew-inv);font-size:12px;font-weight:900}
+.ez-pc__n{font-size:13.5px;line-height:1.18;font-weight:800;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ez-pc__v{font-size:22px;font-weight:900;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.ez-pc__v.up{color:#c8f531}
+:root:not([data-theme=dark]) .ez-pc__v.up{color:#2f7d00}
+.ez-pc__v.dn{color:#ff5a4f}
+.ez-scr{display:flex;align-items:center;gap:12px;margin-top:30px;padding:20px;border-radius:26px;background:#c8f531;color:#101318!important;text-decoration:none}
+.ez-scr span{flex:1;display:flex;flex-direction:column;gap:4px;font-size:13.5px;font-weight:600}
+.ez-scr b{font-size:22px;font-weight:900;letter-spacing:-.03em}
+.ez-scr i{font-style:normal;font-size:30px;font-weight:900}
+.ez-hero__b b{color:#f4f5f1}
+.ez-hero__v{white-space:nowrap;font-size:36px}
+.ez-pc__v{font-size:20px;white-space:nowrap}
