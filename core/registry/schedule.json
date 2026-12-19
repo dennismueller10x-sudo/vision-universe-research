@@ -101,6 +101,12 @@
    "timer": "waker"
   },
   {
+   "id": "europe-close-fill",
+   "workflow": "europe-close-fill.yml",
+   "cron": "41 6 * * 6",
+   "timer": "waker"
+  },
+  {
    "id": "europe-discover-refresh",
    "workflow": "europe-discover-refresh.yml",
    "cron": "47 21 * * 1-5",
