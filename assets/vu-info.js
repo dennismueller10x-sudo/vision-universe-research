@@ -63,7 +63,7 @@
       ["auge", "Jede Zählung offen", "Auch die falschen"], ["lernt", "Lernt laufend", "Aus jedem Ergebnis"]],
     quant: [["neu", "Täglich neu", "Kurse und Scores aller Aktien"], ["amt", "Zahlen von der SEC", "Direkt aus den Pflichtmeldungen"],
       ["kal", "15 Jahre geprüft", "2010 bis 2025"], ["trend", "Momentum vorn", "Im Test am deutlichsten"]],
-    chartbild: [["welle", "Wellen gezählt", "Nach festen Elliott-Regeln"], ["zone", "Kaufzone", "Wo der Rücksetzer endet"], ["flagge", "Ziele", "Nächstes und großes Ziel"], ["stop", "Ungültig-Marke", "Ab hier gilt das Bild nicht"]],
+    chartbild: [["welle", "Wellen gezählt", "Nach festen Elliott-Regeln"], ["zone", "Zone laut Methode", "Wo der Rücksetzer enden kann"], ["flagge", "Ziele", "Nächstes und großes Ziel"], ["stop", "Ungültig-Marke", "Ab hier gilt das Bild nicht"]],
     supertrader: [["neu", "Jeden Morgen neu", "Nach jedem US-Handelstag"], ["leute", "13 Profi-Methoden", "Feste Regeln, alle US-Aktien"],
       ["buch", "Musterdepot je Methode", "Jeder Kauf protokolliert"], ["test", "Getestet seit 2016", "Rückwärtstest je Methode"]]
   };

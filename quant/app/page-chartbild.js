@@ -1623,7 +1623,7 @@
     function frag(h) { var t = document.createElement("template"); t.innerHTML = h; return t.content; }
     var chart = '<svg viewBox="0 0 340 170" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-label="Beispiel: Kurs, Zone, Ziel, Ungültig-Marke">' +
       '<rect x="0" y="24" width="340" height="16" fill="' + LI + '" opacity=".18"/><text x="6" y="36" font-size="11" font-weight="800" fill="' + LI + '">Ziel</text>' +
-      '<rect x="0" y="104" width="340" height="18" fill="' + LI + '" opacity=".35"/><text x="6" y="117" font-size="11" font-weight="800" fill="currentColor">Kaufzone</text>' +
+      '<rect x="0" y="104" width="340" height="18" fill="' + LI + '" opacity=".35"/><text x="6" y="117" font-size="11" font-weight="800" fill="currentColor">Zone laut Methode</text>' +
       '<path d="M0 146H340" stroke="' + RE + '" stroke-width="2" stroke-dasharray="6 5"/><text x="6" y="162" font-size="11" font-weight="800" fill="' + RE + '">Ungültig-Marke</text>' +
       '<path d="M70 130L110 84L140 100L190 50L220 112L270 70L330 30" stroke="currentColor" stroke-width="3"/><circle cx="220" cy="112" r="6" fill="' + LI + '"/></svg>';
     var steps = [["1", "Kurse"], ["2", "Hochs & Tiefs"], ["3", "7 Verfahren"], ["4", "Gewichten"], ["5", "Zonen"], ["6", "Szenario"]];
@@ -1638,7 +1638,7 @@
       var edge = typeof test.liftCiLow === "number" && test.liftCiLow > 0;
       bars = '<section><h3>Ziel erreicht?</h3><div class="cbv-bars">' + bar("Methode", m, LI) + bar("Zufall", z, "currentColor") + '<p class="cbv-verdict">' + (edge ? "Kleiner Vorsprung" : "Kein messbarer Vorsprung") + "</p></div></section>";
     }
-    var tags = [["welle", "Elliott-Wellen"], ["zone", "Kaufzone"], ["flagge", "Ziel"], ["stop", "Ungültig-Marke"], ["neu", "Täglich"], ["leute", "Alle US-Aktien"]];
+    var tags = [["welle", "Elliott-Wellen"], ["zone", "Zone laut Methode"], ["flagge", "Ziel"], ["stop", "Ungültig-Marke"], ["neu", "Täglich"], ["leute", "Alle US-Aktien"]];
     var tagHtml = '<div class="cbv-tags">' + tags.map(function (t) { return '<span class="cbv-tag">' + (global.VUInfo ? global.VUInfo.icon(t[0], 16) : "") + t[1] + "</span>"; }).join("") + "</div>";
     return el("div", { class: "cbv" }, [frag(tagHtml + '<section><h3>So sieht es aus</h3><div class="cbv-chart">' + chart + "</div></section>" +
       '<section><h3>Von Daten zum Bild</h3><div class="cbv-flow">' + steps.map(function (x) { return '<div class="cbv-step"><i>' + x[0] + "</i>" + x[1] + "</div>"; }).join("") + "</div></section>" +

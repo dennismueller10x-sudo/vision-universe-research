@@ -22,7 +22,7 @@
     { id: "branchen", title: "Branchenvorlagen", text: "Banken · Versicherer · REITs" },
     { id: "setups", title: "Setups", text: "Vier Stufen · täglich geprüft" },
     { id: "strategien", title: "Strategien", text: "Dein Stil als Checkliste" },
-    { id: "chartbild", title: "Chartbild & Wellen", text: "Wellen · Kaufzone · Ziele" },
+    { id: "chartbild", title: "Chartbild & Wellen", text: "Wellen · Zonen · Ziele" },
     { id: "historie", title: "Historie & Muster", text: "Was früher in gleicher Lage geschah" },
     { id: "grenzen", title: "Grenzen & fehlende Daten", text: "Was Quant bewusst nicht sagt" },
     { id: "versionen", title: "Versionen", text: "Jede Regel mit Version" }
