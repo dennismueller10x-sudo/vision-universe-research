@@ -660,7 +660,7 @@
       '<div class="ew-dhero__id">' + mono(r.e, r.el, true) + '<div><h1>' + esc(shortName(r.n)) + '</h1><p>' + esc(r.el || "Anbieter") + ' · ' + esc(r.i) + (r.wkn ? " · WKN " + esc(r.wkn) : "") + '</p></div></div>' +
       '<div class="ew-dhero__big"><span id="ew-pchg">' + chg(r.p && r.p[period], true) + '</span><div><b id="ew-plab">1 Jahr</b><span>' + esc(srcTxt) + '</span></div></div>' +
       '<div class="ew-periods" role="group" aria-label="Zeitraum">' + PERIODS.filter(function (p) { return isNum(r.p && r.p[p[0]]); }).map(function (p) { return '<button type="button" data-p="' + p[0] + '" aria-pressed="' + (p[0] === period) + '">' + p[1] + '</button>'; }).join("") + '</div>' +
-      '<div class="ew-hero__act"><a class="ew-btn" href="#/etfs/vergleich?i=' + esc(r.i) + '">Vergleichen</a><button type="button" class="ew-rnd" id="ew-merk" aria-pressed="' + merk + '" aria-label="Merken">' + (U ? U.glyph("heart", 18) : "♥") + '</button><a class="ew-rnd" href="#/etfs/roentgen?add=' + esc(r.i) + '" aria-label="Ins Depot-Röntgen">+</a></div></div></section>';
+      '<div class="ew-hero__act"><a class="ew-btn" href="#/etfs/vergleich?i=' + esc(r.i) + '">Vergleichen</a><button type="button" class="ew-rnd" id="ew-merk" aria-pressed="' + merk + '" aria-label="Merken">' + (U ? U.glyph("heart", 18) : "♥") + '</button><a class="ew-rnd" href="#/etfs/mix?add=' + esc(r.i) + '" aria-label="Zu Mein Mix hinzufügen">+</a></div></div></section>';
     var kpis = '<div class="ew-stats ew-stats--4">' + stat(ter(r.t), "Kosten pro Jahr (TER)") + stat(isNum(r.s) ? r.s + " von 7" : "–", "Risikoklasse") + stat(vol(r.v), "Fondsvolumen") + stat(isNum(r.hn) ? nf(r.hn) : "–", "Positionen") + '</div>';
     var html = hero + glance(r, d, A, H, L) + variants(r, L) + cheaperAlt(r, L) + avdBlock(r) +
       '<details class="ew-more ew-more--pro"><summary>Ausführlich: Quant, alle Positionen, Länder, Kosten und Risiko im Detail</summary>' + kpis + quantBlock(r, A, F) + valBlock(A) + holdBlock(r, H, A, F) + mixBlock(A) + costBlock(r, d) + riskBlock(r, d) + tradeBlock(r) + '</details>';
@@ -865,6 +865,12 @@
     if (a[0] === "index" && a[1]) return W.index(decodeURIComponent(a[1]));
     if (a[0] === "indizes") return W.indizes();
     if (a[0] === "finder") return W.finder(r);
+    if (a[0] === "ziel" && W.ziel) return W.ziel(r);
+    if (a[0] === "screen" && W.screen) return W.screen(r);
+    if (a[0] === "charts" && W.charts) return W.charts(r);
+    if (a[0] === "abfrage" && W.abfrage) return W.abfrage(r);
+    if (a[0] === "mix" && W.mix) return W.mix(r);
+    if (a[0] === "entdecken") return W.home();
     if (a[0] === "korb" && a[1]) return W.korb(decodeURIComponent(a[1]));
     if (a[0] === "thema" && a[1]) return W.thema(decodeURIComponent(a[1]));
     if (a[0] === "vergleich") return W.vergleich(r);
@@ -872,7 +878,7 @@
     var q = r.query || {};
     var keys = Object.keys(q).filter(function (k) { return k !== "keepScroll" && k !== "tab"; });
     if (keys.length) return W.list(r);
-    return W.home();
+    return W.charts ? W.charts(r) : W.home();
   };
   W.isIsin = function (s) { return /^[A-Z]{2}[A-Z0-9]{9}\d$/.test(String(s || "").toUpperCase()); };
 })(typeof window !== "undefined" ? window : globalThis);

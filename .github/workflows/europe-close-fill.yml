@@ -1,0 +1,124 @@
+# Europa-Kursluecken aus Fiscal.ai (Firecrawl Alexandria) - Erzeuger scripts/firecrawl/europe-close-fill.mjs.
+# Fuellt fehlende Handelstage der Marketstack-Schlusskursreihen (discover/data/europe/series, series-long) mit
+# umgerechneten Fiscal-Schluessen (Verhaeltnis an den echten Nachbartagen), gekennzeichnet in provenance.fill
+# (nur Schluss, kein Hoch/Tief). Beweiskette (discoverChart, Anzeigefenster, Manifest) baut der Erzeuger neu.
+# Lizenz core/rights/fiscal-display.json: nur die Anzeige-Reihe wird committet; Fiscal-Antworten bleiben im Speicher
+# des Laufs, es gibt KEIN Actions-Artefakt (oeffentliches Repository); Bericht und Manifest nur mit Zaehlungen.
+# 1 Credit je Titel. Zeitplan (woechentlich, inkrementell: nur Titel mit neuen oder offenen Luecken) ueber den
+# Cloudflare-Wecker (core/registry/schedule.json); wirksam nur mit der Repo-Variable EUROPE_CLOSE_FILL_SCHEDULE_ENABLED=true.
+# Gleiche Concurrency-Gruppe wie der Tagesrefresh: beide schreiben dieselbe Veroeffentlichung, nie gleichzeitig.
+name: Europa-Kursluecken (Fiscal.ai)
+run-name: ${{ inputs.zeitplan && format('{0} · Takt {1}', github.workflow, inputs.zeitplan) || '' }}
+on:
+  workflow_dispatch:
+    inputs:
+      zeitplan:
+        description: 'Vom Cloudflare-Wecker gesetzt (Cron des Termins, core/registry/schedule.json); manuell leer lassen'
+        type: string
+        default: ''
+      mode:
+        description: 'sample (nur die genannten Ticker) oder incremental (Titel mit neuen/offenen Luecken)'
+        type: choice
+        options: [sample, incremental]
+        default: sample
+      tickers:
+        description: 'Nur bei sample: Ticker mit Komma, z. B. SAP.DE,ALV.DE'
+        type: string
+        default: 'SAP.DE,ALV.DE,SIE.DE,BAS.DE,DTE.DE'
+      scope:
+        description: 'Nur bei incremental: dax, indices, xetr, all'
+        type: choice
+        options: [dax, indices, xetr, all]
+        default: all
+      budget:
+        description: 'Credit-Obergrenze dieses Laufs (1-700)'
+        type: string
+        default: '5'
+      monthly_cap:
+        description: 'Credit-Deckel je Kalendermonat (Summe aller Laeufe, manifest.fill.creditsByMonth)'
+        type: string
+        default: '700'
+      dry_run:
+        description: 'Nur Plan, kein Abruf, kein Commit'
+        type: boolean
+        default: false
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: europe-discover-refresh-${{ github.ref_name }}
+  cancel-in-progress: false
+jobs:
+  fill:
+    if: >-
+      github.repository == 'dennismueller10x-sudo/vision-universe-research' &&
+      ((github.event_name == 'workflow_dispatch' && !inputs.zeitplan) ||
+       ((inputs.zeitplan != '') && vars.EUROPE_CLOSE_FILL_SCHEDULE_ENABLED == 'true' &&
+        github.ref == 'refs/heads/main' && github.run_attempt == 1))
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      MODE: ${{ inputs.zeitplan && 'incremental' || inputs.mode }}
+      TICKERS: ${{ inputs.tickers }}
+      SCOPE: ${{ inputs.zeitplan && 'all' || inputs.scope }}
+      BUDGET: ${{ inputs.zeitplan && '100' || inputs.budget }}
+      MONTHLY_CAP: ${{ inputs.zeitplan && '300' || inputs.monthly_cap }}
+      DRY_RUN: ${{ inputs.dry_run == true }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Tests
+        run: node --test scripts/firecrawl/tests/europe-close-fill.test.mjs
+      - name: Plan
+        run: |
+          set -euo pipefail
+          node scripts/firecrawl/europe-close-fill.mjs --dry-run --mode="$MODE" --tickers="$TICKERS" --scope="$SCOPE" --budget="$BUDGET" --monthly-cap="$MONTHLY_CAP"
+      - name: Abruf, Umrechnung und Neubau der Veroeffentlichung
+        id: lauf
+        if: env.DRY_RUN != 'true'
+        env:
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "${FIRECRAWL_API_KEY:-}" ]; then echo "::error::FIRECRAWL_API_KEY secret is not configured"; exit 1; fi
+          node scripts/firecrawl/europe-close-fill.mjs --mode="$MODE" --tickers="$TICKERS" --scope="$SCOPE" --budget="$BUDGET" --monthly-cap="$MONTHLY_CAP" --report="$RUNNER_TEMP/europe-close-fill.md"
+          cat "$RUNNER_TEMP/europe-close-fill.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Globale Suche und Startseite aus der neuen Veroeffentlichung (Erzeuger)
+        if: steps.lauf.outcome == 'success'
+        run: node scripts/discover/global-search-index.mjs
+      - name: Pruefung der Veroeffentlichung gegen die Uhr
+        if: steps.lauf.outcome == 'success'
+        env:
+          EUROPE_LIVE_CALENDAR_CHECK: '1'
+        run: |
+          set -euo pipefail
+          node --test core/tests/europe-discover-refresh.test.mjs core/tests/europe-session-proof.test.mjs core/tests/global-published-contract.test.mjs core/tests/discover-universe.test.mjs
+          node scripts/marketstack/europe-discover-check.mjs
+      - name: Commit der Anzeige-Reihen
+        id: commit
+        if: steps.lauf.outcome == 'success' && github.ref == 'refs/heads/main'
+        # Wie der Tagesrefresh: GLOBAL.json und home.json werden nach jedem Neuaufsetzen aus dem zusammengefuehrten
+        # Baum neu gebaut (Vertrag GS).
+        env:
+          PUSH_REGENERATE_PATHS: "discover/data/search/GLOBAL.json discover/data/global/home.json"
+          PUSH_REGENERATE: "node scripts/discover/global-search-index.mjs"
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add discover/data/europe discover/data/search/GLOBAL.json discover/data/global/home.json
+          if git diff --cached --quiet; then echo "Keine Aenderung"; echo "pushed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git commit -m "Europa-Kursluecken: Fiscal.ai ${MODE} (Lauf ${GITHUB_RUN_ID})"
+          scripts/ci/push-with-retry.sh "${GITHUB_REF_NAME}"
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Live-Release-QA fuer die neue Veroeffentlichung
+        if: steps.commit.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DATA_COMMIT: ${{ steps.commit.outputs.sha }}
+        run: gh workflow run monitor.yml --ref main -f pruefung=europe-discover -f required_source_sha="$DATA_COMMIT"

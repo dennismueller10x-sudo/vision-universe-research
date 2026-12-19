@@ -236,7 +236,7 @@
   },
   "europe-discover-refresh.yml": {
    "bundle": "pipeline-daily",
-   "ausnahme": "Zwei parallele Jobs unter einer Workflow-Gruppe; als Job-Gruppen nicht gleichwertig."
+   "ausnahme": "Drei Jobs (Refresh, Aufnahme, E9-Probe) unter einer Workflow-Gruppe; als Job-Gruppen nicht gleichwertig."
   },
   "quant-produktionscheck.yml": {
    "bundle": "monitor",
@@ -361,6 +361,10 @@
   "europe-fundamentals.yml": {
    "bundle": "pipeline-weekly",
    "ausnahme": "Erzeuger der Europa-Geschaeftszahlen (Fiscal.ai ueber Firecrawl) mit Credit-Obergrenze, Monatsdeckel und eigener Schalter-Variable; bleibt einzeln startbar, damit kein Buendel-Lauf Credits ausloest."
+  },
+  "europe-close-fill.yml": {
+   "bundle": "pipeline-weekly",
+   "ausnahme": "Lueckenfuellung der Europa-Schlusskurse (Fiscal.ai ueber Firecrawl) mit Credit-Obergrenze, Monatsdeckel und eigener Schalter-Variable; teilt die Concurrency-Gruppe des Tagesrefresh und bleibt einzeln startbar, damit kein Buendel-Lauf Credits ausloest."
   }
  },
  "retired": {

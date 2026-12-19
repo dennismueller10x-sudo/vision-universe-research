@@ -9,7 +9,10 @@
   var VERSION = 'europe-discover-eligibility-2.1.0';
   var POLICY = Object.freeze({minimumObservations:20, minimumSpanDays:30, maximumSessionLag:3, maximumProofAgeMs:86400000});
   var SHA = /^[a-f0-9]{64}$/;
-  var COUNTRIES = ['DE','FR','NL','CH','GB','UK','SE','DK','NO','FI','ES','IT','AT','BE','IE','LU','PT','PL','CZ','HU','GR','IS','EE','LV','LT'];
+  // Issuer domicile: EU/EEA, CH and GB (as scripts/marketstack/europe-universe.mjs).
+  // BG, HR, CY, MT, RO, SK, SI, LI added 19.12.2026 (index members such as
+  // Shelly Group, BG, are German index members listed on Xetra).
+  var COUNTRIES = ['DE','FR','NL','CH','GB','UK','SE','DK','NO','FI','ES','IT','AT','BE','IE','LU','PT','PL','CZ','HU','GR','IS','EE','LV','LT','BG','HR','CY','MT','RO','SK','SI','LI'];
   function day(value) { return typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0,10)===value; }
   function hash(value) { return typeof value==='string' && SHA.test(value); }
   function proof(value) { return value && value.verified===true && hash(value.sha256); }

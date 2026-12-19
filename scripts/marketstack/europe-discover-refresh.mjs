@@ -11,10 +11,12 @@
  * Any conflict holds that security at its previous data (it then turns
  * stale through the unchanged freshness gate); nothing is interpolated.
  * Publication: per-stock isolation (core/europe-publication-isolation.js).
- * The 449-security universe stays published; each security is admitted only
+ * The published universe (manifest.securityCount: the reviewed 449 plus the
+ * securities added by the admission producer, europe-discover-admission.mjs)
+ * stays published; each security is admitted only
  * if it passes the unchanged admission gate on its own, otherwise it is listed
- * as BLOCKED with a reason (no chart, no price). More than 22 blocked (5 %)
- * abort the whole publication; known-invalid symbols pre-excluded from this
+ * as BLOCKED with a reason (no chart, no price). More than 5 % blocked
+ * (Isolation.maxBlockedFor(universe), 22 of 449) abort the whole publication; known-invalid symbols pre-excluded from this
  * run's requests are not counted (they carry no information about the run).
  * Known-invalid provider symbols: a listing whose last real request was
  * rejected with HTTP 422 no_valid_symbols_provided (recorded in the previous
@@ -40,9 +42,9 @@ const Calendar=require('../../core/europe-exchange-calendar.js'),Sessions=requir
 const {createAuditAdapter}=require('../../providers/marketstack/audit-adapter.js');
 const sha=b=>createHash('sha256').update(b).digest('hex'),hash=v=>sha(JSON.stringify(v));
 const DAY=86400000,shift=(d,n)=>new Date(Date.parse(d)+n*DAY).toISOString().slice(0,10);
-// Conservative reservation: one credit per listing request; 449 listings plus
-// at most one extra page each still stays below the hard cap.
-export const REFRESH_LIMITS=Object.freeze({defaultMaxCredits:600,hardCap:1000,maxPagesPerListing:2,retryPasses:1});
+// Conservative reservation: one credit per listing request; the published
+// listings plus at most one extra page each stay below the hard cap.
+export const REFRESH_LIMITS=Object.freeze({defaultMaxCredits:800,hardCap:1000,maxPagesPerListing:2,retryPasses:1});
 // Monthly quota protection across all runs and all Marketstack consumers:
 // a run never starts (from the last observed remainder of the same month) and
 // never continues (from the live x-quota-remaining header) when its remaining
@@ -58,17 +60,19 @@ export const QUOTA_POLICY=Object.freeze({minRemaining:5000});
 export const KNOWN_INVALID_POLICY=Object.freeze({providerErrorType:'no_valid_symbols_provided',holdReason:'providerError:no_valid_symbols_provided:HTTP422',reasonCode:'PROVIDER_REQUEST_FAILED:providerError:no_valid_symbols_provided:HTTP422',reasonClass:'PROVIDER_DATA_UNAVAILABLE',source:'PREVIOUS_REFRESH_PROVIDER_REJECTION'});
 export const CALENDAR_SOURCE_SHA256=hash({version:Calendar.VERSION,rules:Calendar.RULES,window:Calendar.WINDOW});
 const visualStatus=q=>q.breaks.some(b=>['UNKNOWN_BREAK','UNSAFE_BREAK'].includes(b.classification))?'CHART_BLOCKED':q.largeGapCount===0&&q.breaks.length===0&&q.missingRatio<=CONTINUITY.readyMissingRatio?'CHART_READY':'CHART_LIMITED';
-const yearBefore=d=>(+d.slice(0,4)-1)+d.slice(4);
+export const yearBefore=d=>(+d.slice(0,4)-1)+d.slice(4);
 
 async function readBound(root,binding){const bytes=await readFile(join(root,binding.url.slice(1)));if(sha(bytes)!==binding.sha256||bytes.length!==binding.bytes)throw Error('PUBLISHED_ARTIFACT_HASH_MISMATCH:'+binding.url);return JSON.parse(bytes);}
 
 /** Verifies the complete published hash chain and returns the baseline. */
 export async function loadBaseline(root,dir=join(root,'discover/data/europe')){
  const manifest=JSON.parse(await readFile(join(dir,'manifest.json'),'utf8')),registry=await readFile(join(root,'core/rights/marketstack-display.json')),rights=JSON.parse(registry);
- if(manifest.publicationAllowed!==true||manifest.securityCount!==449||sha(registry)!==manifest.rightsEvidence?.sha256||rights.status!=='CONFIRMED_BY_OWNER'||rights.rawRedistribution!==false||!rights.display||!rights.commercial||rights.evidenceRef!==manifest.rights?.evidenceRef)throw Error('OWNER_DISPLAY_EVIDENCE_REQUIRED');
+ if(manifest.publicationAllowed!==true||!Number.isSafeInteger(manifest.securityCount)||sha(registry)!==manifest.rightsEvidence?.sha256||rights.status!=='CONFIRMED_BY_OWNER'||rights.rawRedistribution!==false||!rights.display||!rights.commercial||rights.evidenceRef!==manifest.rights?.evidenceRef)throw Error('OWNER_DISPLAY_EVIDENCE_REQUIRED');
  const fileRoot=dir.endsWith('discover/data/europe')?resolve(dir,'../../..'):root;
  const catalog=await readBound(fileRoot,manifest.catalog),calendar=await readBound(fileRoot,manifest.calendar);
- if(catalog.securities?.length!==449||Object.keys(manifest.series).length!==449)throw Error('REVIEWED_449_SET_REQUIRED');
+ // The universe size is recorded (manifest.securityCount, manifest.universe) and
+ // bound by Isolation.verify; catalog and series must match it exactly.
+ if(catalog.securities?.length!==manifest.securityCount||Object.keys(manifest.series).length!==manifest.securityCount)throw Error('PUBLISHED_UNIVERSE_SET_REQUIRED');
  // The full universe stays published; the blocked list must match the catalog flags.
  Isolation.verify(manifest,catalog,sha);
  const series=new Map(),long=new Map();
@@ -104,7 +108,7 @@ export function knownInvalidSymbols(manifest,catalog){
  * listing (securityId, ISIN, provider symbol, MIC) plus either the effective
  * date reached or no published close for at least minSessionsWithoutClose
  * sessions of the exact MIC since the last published close. The security keeps
- * its identity in the 449 universe, is not requested again and is published
+ * its identity in the published universe, is not requested again and is published
  * as BLOCKED/DELISTED without price. No provider request. */
 export function europeDelistings(notices,catalog,now){
  if(!notices)return [];
@@ -188,11 +192,11 @@ export function scheduleDecision({manifest,catalog,now,plannedCredits,minRemaini
 }
 
 /** Authenticated collection; RAW bytes and the credit ledger stay private. */
-export async function collect({operations,apiKey,fetchImpl,privateDir,maxCredits,sleep,minRemaining=QUOTA_POLICY.minRemaining}){
+export async function collect({operations,apiKey,fetchImpl,privateDir,maxCredits,sleep,minRemaining=QUOTA_POLICY.minRemaining,maxPages=REFRESH_LIMITS.maxPagesPerListing,runId='europe-discover-refresh'}){
  if(!apiKey||typeof apiKey!=='string')throw Error('MARKETSTACK_API_KEY_NOT_CONFIGURED');
  const out=privateRoot(privateDir);if(existsSync(join(out,'credits.json')))throw Error('REFRESH_RUN_REENTRY_REFUSED');
  mkdirSync(join(out,'raw'),{recursive:true,mode:0o700});
- const budget=createEuropeBudget(join(out,'credits.json'),{maxCredits,targetCredits:maxCredits,hardCap:REFRESH_LIMITS.hardCap,runId:'europe-discover-refresh'});
+ const budget=createEuropeBudget(join(out,'credits.json'),{maxCredits,targetCredits:maxCredits,hardCap:REFRESH_LIMITS.hardCap,runId});
  let sequence=0,current=[];const usage=usageLedger();
  const api=createAuditAdapter({apiKey,fetchImpl,sleep,sharedBudget:budget,maxCredits,maxRequests:REFRESH_LIMITS.hardCap,maxRetries:0,timeoutMs:90000,cacheTtlMs:0,minIntervalMs:fetchImpl?0:250,onResponse:async response=>{
   usage.record(response.usageHeaders,response.retrievedAt);
@@ -215,7 +219,7 @@ export async function collect({operations,apiKey,fetchImpl,privateDir,maxCredits
   if(!terminal&&usage.quotaRemaining!==null&&usage.quotaRemaining-remainingOps<minRemaining)terminal='QUOTA_RESERVE_REACHED';
   remainingOps--;
   if(terminal){results.set(op.securityId,{ok:false,reason:terminal});continue;}
-  const res=await api.getHistoricalEOD(op.listing,{from:op.from,to:op.to,limit:1000,maxPages:REFRESH_LIMITS.maxPagesPerListing});
+  const res=await api.getHistoricalEOD(op.listing,{from:op.from,to:op.to,limit:1000,maxPages});
   if(!res.ok){const reason=(res.reason||'REQUEST_FAILED')+(res.providerErrorType?':'+res.providerErrorType:'')+(res.status?':HTTP'+res.status:'');if(FATAL.includes(res.reason))terminal=res.reason;else if(res.providerErrorType!==KNOWN_INVALID_POLICY.providerErrorType)failed.push(op);results.set(op.securityId,{ok:false,reason,attempts:pass+1});continue;}
   const responses=current.map(c=>c.meta),observations=res.data.map(o=>{const page=current.find(c=>Array.isArray(c.body?.data)&&c.body.data.some(r=>hash(r)===hash(o.raw)));if(!page)throw Error('RAW_NORMALIZED_OBSERVATION_BINDING');return {...o,provenance:{rawResponseId:page.meta.id,rawSha256:page.meta.sha256,normalizedSha256:hash(res.data),responses}};});
   results.set(op.securityId,{ok:true,complete:res.complete===true,observations,responses,attempts:pass+1});
@@ -228,15 +232,15 @@ export async function collect({operations,apiKey,fetchImpl,privateDir,maxCredits
  return {results,summary};
 }
 
-function micCalendar(mic,from,to){return {verified:true,mic,source:Calendar.VERSION+' '+mic,sourceSha256:CALENDAR_SOURCE_SHA256,sessions:Calendar.sessions(mic,from,to)};}
+export function micCalendar(mic,from,to){return {verified:true,mic,source:Calendar.VERSION+' '+mic,sourceSha256:CALENDAR_SOURCE_SHA256,sessions:Calendar.sessions(mic,from,to)};}
 
 /** Display window exactly as scripts/discover/rematerialize-europe-continuity.mjs builds it. */
-function displayWindow(points,segments,calendar,mic,proof,identitySha){
+export function displayWindow(points,segments,calendar,mic,proof,identitySha){
  const original=assessContinuity({points,segments,calendar,mic}),window=safeDisplayWindow(points,original),segs=safeSegments(window.points,original),q=assessContinuity({points:window.points,segments:segs,calendar,mic});
  return {version:'vu-discover-display-window-2',sourcePointsSha256:proof.pointsSha256,sourceSegmentsSha256:proof.segmentsSha256,calendarSha256:calendar.sourceSha256,identityQuarantineDatesSha256:identitySha,safeHistoryStart:window.safeHistoryStart,truncated:window.truncated,reasonCodes:window.reasons,visualQualityStatus:q.visualQualityStatus,originalVisualQualityStatus:original.visualQualityStatus,longestMissingGapSessions:q.longestMissingGapSessions,missingRatio:q.missingRatio,segmentStartDates:segs.map(g=>g[0][0]),displaySegmentsSha256:hash(segs),chartStatus:visualStatus(q),_window:window,_segments:segs,_q:q};
 }
-const publicWindow=w=>Object.fromEntries(Object.entries(w).filter(([k])=>!k.startsWith('_')));
-const comparable=w=>{const {calendarSha256,...rest}=publicWindow(w);return JSON.stringify(Object.keys(rest).sort().map(k=>[k,rest[k]]));};
+export const publicWindow=w=>Object.fromEntries(Object.entries(w).filter(([k])=>!k.startsWith('_')));
+export const comparable=w=>{const {calendarSha256,...rest}=publicWindow(w);return JSON.stringify(Object.keys(rest).sort().map(k=>[k,rest[k]]));};
 
 /** Long-history windows cannot be recomputed without the private historical
  * calendar, so the previous assessment is extended by the appended tail only.
@@ -251,6 +255,14 @@ function extendWindow(old,points,tail,calendar,proof,identitySha){
  const degrade=s=>s==='BROKEN'?'BROKEN':s==='MAJOR_GAPS'||tail.majorGapStarts.length||ratio>CONTINUITY.maximumMinorMissingRatio?'MAJOR_GAPS':s==='MINOR_GAPS'||missing?'MINOR_GAPS':'CLEAN';
  const chartStatus=old.chartStatus==='CHART_READY'&&!tail.majorGapStarts.length&&ratio<=CONTINUITY.readyMissingRatio?'CHART_READY':old.chartStatus==='CHART_BLOCKED'?'CHART_BLOCKED':'CHART_LIMITED';
  return {...old,sourcePointsSha256:proof.pointsSha256,sourceSegmentsSha256:proof.segmentsSha256,calendarSha256:calendar.sourceSha256,identityQuarantineDatesSha256:identitySha,visualQualityStatus:degrade(old.visualQualityStatus),originalVisualQualityStatus:degrade(old.originalVisualQualityStatus),longestMissingGapSessions:Math.max(old.longestMissingGapSessions,tail.longestGap),missingRatio:ratio,segmentStartDates:segs.map(g=>g[0][0]),displaySegmentsSha256:hash(segs),chartStatus};
+}
+
+/** Gap fill (scripts/firecrawl/europe-close-fill.mjs): the 1Y file names its
+ * filled days in provenance.fill.dates; when the window slides, only the days
+ * still inside it stay listed. */
+export function fillWindow(provenance,points){
+ if(!provenance?.fill||!Array.isArray(provenance.fill.dates))return provenance;
+ const keep=new Set(points.map(p=>p[0]));return {...provenance,fill:{...provenance.fill,dates:provenance.fill.dates.filter(d=>keep.has(d))}};
 }
 
 /** Pure merge step: baseline + authenticated tail -> next projection (no I/O). */
@@ -361,7 +373,7 @@ export function mergeRefresh({baseline,results,now,runSummary}){
   l.discoverDisplay={...l.discoverDisplay,ranges:policies};
   const card={symbol:l.ticker,companyName:s.name,securityId:s.securityId,companyId:s.companyId,listingId:l.listingId,region:'EUROPE',currency:l.currency,asOf:l.latest.date,price:{value:w1._window.points.at(-1)[1]},priceSeries:{points:w1._window.points},visualQualityStatus:w1._q.visualQualityStatus,logoQuality:s.logo?.status==='LOGO_SUSPECT'?'LOGO_FALLBACK':s.logo?.status,performanceComparable:w1._segments.length===1,cardFundamentals:s.cardFundamentals};
   if(s.homeCardQuality)s.homeCardQuality=Home.homeCardQuality(card);
-  files.series.set(s.securityId,{...one,points:shortPoints,segments:shortSegments,provenance:{...one.provenance,evidenceRef:shortProof.evidenceRef.sha256,sourceInputSha256:shortProof.sourceInputSha256}});
+  files.series.set(s.securityId,{...one,points:shortPoints,segments:shortSegments,provenance:{...fillWindow(one.provenance,shortPoints),evidenceRef:shortProof.evidenceRef.sha256,sourceInputSha256:shortProof.sourceInputSha256}});
   files.long.set(s.securityId,{...long,points,segments,provenance:{...long.provenance,evidenceRef:maxProof.evidenceRef.sha256,sourceInputSha256:maxProof.sourceInputSha256}});
   rows.push({before,after:{securityId:s.securityId,lastDate:maxProof.lastDate,lastClose:points.at(-1)[1],observations1Y:shortPoints.length,appended:tail.length,missingSessions:tailInfo.missingSessions,rejected:rejected.length,rawResponseSha256:rawHashes,evidenceRef:maxProof.evidenceRef.sha256,unpublishedFrom:truncatedBefore,criticalIssues,providerAttempts:r.attempts,...(accepted.length?{reaccepted:accepted}:{}),status:'REFRESHED'}});
   for(const a of accepted)reaccepted.push({securityId:s.securityId,...a});
@@ -384,9 +396,10 @@ export function mergeRefresh({baseline,results,now,runSummary}){
  // but do not count against the limit (Isolation.counted, 09.12.2026).
  const preExcluded=runSummary?.preExcluded??[],delisted=runSummary?.delisted??[],counted=Isolation.counted(blocked,preExcluded,delisted).map(b=>b.securityId);
  let failure=null,publication=null;
- if(counted.length>Isolation.POLICY.maxBlocked)failure='BLOCKED_SHARE_LIMIT_EXCEEDED:'+counted.length+'>'+Isolation.POLICY.maxBlocked+':'+counted.slice(0,5).join(',');
+ const maxBlocked=Isolation.maxBlockedFor(projected.securities.length);
+ if(counted.length>maxBlocked)failure='BLOCKED_SHARE_LIMIT_EXCEEDED:'+counted.length+'>'+maxBlocked+':'+counted.slice(0,5).join(',');
  else{
-  publication=Isolation.build(blocked,now,sha,preExcluded,delisted);
+  publication=Isolation.build(blocked,now,sha,preExcluded,delisted,projected.securities.length);
   const flagged=new Map(publication.blocked.map(b=>[b.securityId,b]));
   for(const s of projected.securities){const b=flagged.get(s.securityId);s.listings[0].discoverPublication=b?{status:'BLOCKED',reasonClass:b.reasonClass,reasonCode:b.reasonCode}:{status:'ADMITTED'};}
   // Re-check with the flags: admitted ones still pass every gate, blocked ones
@@ -435,7 +448,7 @@ export async function refreshPublication({root=process.cwd(),out,privateDir,now=
  for(const d of gone)results.set(d.securityId,{ok:false,reason:Isolation.DELISTED.reasonCode,attempts:0,delisted:true});
  if(summary.terminalReason){if(reportPath)await writeFile(reportPath,JSON.stringify({plan:plan.estimate,run:summary,failure:'PROVIDER_RUN_STOPPED:'+summary.terminalReason},null,1)+'\n');throw Error('PROVIDER_RUN_STOPPED:'+summary.terminalReason);}
  const merged=mergeRefresh({baseline,results,now,runSummary:summary});
- const report={plan:plan.estimate,run:summary,preExcluded:known,delisted,reaccepted:merged.reaccepted,window:merged.window,refreshed:merged.rows.filter(r=>r.after.status==='REFRESHED').length,held:merged.held.map(h=>({securityId:h.before.securityId,reason:h.after.reason,criticalIssues:h.after.criticalIssues})),ineligible:merged.ineligible,admitted:449-merged.blocked.length,blocked:merged.blocked,countedBlocked:merged.publication?.policy.countedBlocked??null,maxBlocked:Isolation.POLICY.maxBlocked,failure:merged.failure,rows:merged.rows};
+ const report={plan:plan.estimate,run:summary,preExcluded:known,delisted,reaccepted:merged.reaccepted,window:merged.window,refreshed:merged.rows.filter(r=>r.after.status==='REFRESHED').length,held:merged.held.map(h=>({securityId:h.before.securityId,reason:h.after.reason,criticalIssues:h.after.criticalIssues})),ineligible:merged.ineligible,universe:baseline.catalog.securities.length,admitted:baseline.catalog.securities.length-merged.blocked.length,blocked:merged.blocked,countedBlocked:merged.publication?.policy.countedBlocked??null,maxBlocked:Isolation.maxBlockedFor(baseline.catalog.securities.length),failure:merged.failure,rows:merged.rows};
  if(reportPath)await writeFile(reportPath,JSON.stringify(report,null,1)+'\n');
  if(merged.failure)throw Error(merged.failure);
  await writeRefresh({root,out,baseline,merged,now});
