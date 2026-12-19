@@ -10,11 +10,11 @@ on:
         required: true
         default: "150"
       modus:
-        description: "stichprobe (Test 1, gemischte Maerkte) oder deutschland (Test 2, alle XETR-Titel)"
+        description: "stichprobe (Test 1, gemischte Maerkte), deutschland (Test 2, alle XETR-Titel) oder schema (Kennzahl-Definitionen, 10 Credits)"
         required: true
         default: stichprobe
         type: choice
-        options: [stichprobe, deutschland]
+        options: [stichprobe, deutschland, schema]
 
 permissions:
   contents: read
@@ -46,6 +46,8 @@ jobs:
           if [ -z "${FIRECRAWL_API_KEY:-}" ]; then echo "::error::FIRECRAWL_API_KEY secret is not configured"; exit 1; fi
           case "$MODUS" in
             deutschland) script=scripts/firecrawl/fiscal-germany-coverage.mjs ;;
+            schema) node scripts/firecrawl/fiscal-schema-probe.mjs --out="$RUNNER_TEMP/fiscal" --keys=XETR_SAP,XETR_ALV,XETR_DBK
+                    cat "$RUNNER_TEMP/fiscal/summary.md" >> "$GITHUB_STEP_SUMMARY"; exit 0 ;;
             *) script=scripts/firecrawl/fiscal-sample-test.mjs ;;
           esac
           node "$script" --out="$RUNNER_TEMP/fiscal" --budget="$BUDGET"
