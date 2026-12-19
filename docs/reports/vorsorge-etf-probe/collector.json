@@ -1,35 +1,106 @@
 {
  "schema": "vu-vorsorge-etf-collector-1",
- "erstellt": "2026-12-18T12:17:42.016Z",
+ "erstellt": "2026-12-19T08:26:49.107Z",
  "forschung": "Forschung, nicht veroeffentlicht",
  "umfang": "all",
- "ziele": 3275,
- "anfragen": 8499,
+ "ziele": 3285,
+ "anfragen": 8300,
  "hinweis": "Nur Anzahlen; Fondswerte, Bestaende und Wertentwicklung liegen privat.",
- "erfasst": 2161,
- "nichtErfasst": 1025,
+ "erfasst": 2486,
+ "nichtErfasst": 703,
  "fehlerJeGrund": {
-  "EMITTENT_NICHT_ANGEBUNDEN": 973,
-  "HANETF_NICHT_IM_VERZEICHNIS": 35,
-  "HTTP_404": 16,
-  "HTTP_500": 1
+  "EMITTENT_NICHT_ANGEBUNDEN": 435,
+  "HTTP_406": 3,
+  "BOT_SCHUTZ_ABBRUCH": 241,
+  "HTTP_403": 3,
+  "JH": 5,
+  "HTTP_500": 1,
+  "HANETF_NICHT_IM_VERZEICHNIS": 15
  },
  "jeEmittent": {
+  "ubs": {
+   "fonds": 184,
+   "mitBestaenden": 0,
+   "mitWertentwicklung": 0,
+   "avdGeeignet": 178,
+   "swap": 0,
+   "felder": {
+    "ter": 178,
+    "laufendeKosten": 182,
+    "transaktionskosten": 178,
+    "sri": 182,
+    "auflage": 0,
+    "replikation": 0,
+    "fondsvolumen": 0,
+    "kidUrl": 184
+   }
+  },
+  "fidelity": {
+   "fonds": 35,
+   "mitBestaenden": 0,
+   "mitWertentwicklung": 0,
+   "avdGeeignet": 0,
+   "swap": 0,
+   "felder": {
+    "ter": 0,
+    "laufendeKosten": 0,
+    "transaktionskosten": 0,
+    "sri": 0,
+    "auflage": 0,
+    "replikation": 0,
+    "fondsvolumen": 0,
+    "kidUrl": 35
+   }
+  },
+  "goldman": {
+   "fonds": 36,
+   "mitBestaenden": 36,
+   "mitWertentwicklung": 16,
+   "avdGeeignet": 0,
+   "swap": 0,
+   "felder": {
+    "ter": 31,
+    "laufendeKosten": 0,
+    "transaktionskosten": 0,
+    "sri": 0,
+    "auflage": 36,
+    "replikation": 8,
+    "fondsvolumen": 36,
+    "kidUrl": 0
+   }
+  },
+  "wisdomtree": {
+   "fonds": 54,
+   "mitBestaenden": 0,
+   "mitWertentwicklung": 0,
+   "avdGeeignet": 50,
+   "swap": 0,
+   "felder": {
+    "ter": 0,
+    "laufendeKosten": 54,
+    "transaktionskosten": 0,
+    "sri": 54,
+    "auflage": 0,
+    "replikation": 0,
+    "fondsvolumen": 0,
+    "kidUrl": 54
+   }
+  },
   "amundi": {
-   "fonds": 415,
-   "mitBestaenden": 412,
-   "mitWertentwicklung": 412,
-   "avdGeeignet": 394,
+   "fonds": 418,
+   "mitBestaenden": 415,
+   "mitWertentwicklung": 414,
+   "avdGeeignet": 397,
    "swap": 111,
    "felder": {
-    "ter": 412,
-    "laufendeKosten": 412,
-    "transaktionskosten": 412,
-    "sri": 412,
-    "auflage": 412,
-    "replikation": 412,
-    "fondsvolumen": 412,
-    "kidUrl": 415
+    "ter": 415,
+    "laufendeKosten": 415,
+    "transaktionskosten": 415,
+    "sri": 415,
+    "auflage": 415,
+    "replikation": 415,
+    "fondsvolumen": 415,
+    "kidUrl": 418
    }
   },
   "vaneck": {
@@ -46,92 +117,41 @@
     "auflage": 40,
     "replikation": 0,
     "fondsvolumen": 40,
-    "kidUrl": 40
+    "kidUrl": 25
    }
   },
   "spdr": {
-   "fonds": 118,
+   "fonds": 134,
    "mitBestaenden": 115,
    "mitWertentwicklung": 118,
-   "avdGeeignet": 118,
+   "avdGeeignet": 134,
    "swap": 0,
    "felder": {
-    "ter": 118,
-    "laufendeKosten": 118,
-    "transaktionskosten": 118,
-    "sri": 118,
-    "auflage": 118,
+    "ter": 134,
+    "laufendeKosten": 134,
+    "transaktionskosten": 134,
+    "sri": 134,
+    "auflage": 134,
     "replikation": 0,
     "fondsvolumen": 0,
-    "kidUrl": 118
+    "kidUrl": 134
    }
   },
   "xtrackers": {
-   "fonds": 392,
-   "mitBestaenden": 390,
-   "mitWertentwicklung": 389,
-   "avdGeeignet": 387,
+   "fonds": 397,
+   "mitBestaenden": 395,
+   "mitWertentwicklung": 393,
+   "avdGeeignet": 388,
    "swap": 57,
    "felder": {
-    "ter": 392,
-    "laufendeKosten": 392,
-    "transaktionskosten": 392,
-    "sri": 390,
-    "auflage": 392,
-    "replikation": 392,
-    "fondsvolumen": 391,
+    "ter": 397,
+    "laufendeKosten": 397,
+    "transaktionskosten": 397,
+    "sri": 391,
+    "auflage": 397,
+    "replikation": 397,
+    "fondsvolumen": 396,
     "kidUrl": 0
-   }
-  },
-  "vanguard": {
-   "fonds": 107,
-   "mitBestaenden": 105,
-   "mitWertentwicklung": 107,
-   "avdGeeignet": 107,
-   "swap": 0,
-   "felder": {
-    "ter": 107,
-    "laufendeKosten": 107,
-    "transaktionskosten": 0,
-    "sri": 107,
-    "auflage": 107,
-    "replikation": 107,
-    "fondsvolumen": 105,
-    "kidUrl": 107
-   }
-  },
-  "globalx": {
-   "fonds": 46,
-   "mitBestaenden": 45,
-   "mitWertentwicklung": 0,
-   "avdGeeignet": 17,
-   "swap": 0,
-   "felder": {
-    "ter": 46,
-    "laufendeKosten": 23,
-    "transaktionskosten": 23,
-    "sri": 23,
-    "auflage": 46,
-    "replikation": 46,
-    "fondsvolumen": 46,
-    "kidUrl": 23
-   }
-  },
-  "deka": {
-   "fonds": 57,
-   "mitBestaenden": 57,
-   "mitWertentwicklung": 0,
-   "avdGeeignet": 57,
-   "swap": 0,
-   "felder": {
-    "ter": 57,
-    "laufendeKosten": 57,
-    "transaktionskosten": 57,
-    "sri": 57,
-    "auflage": 57,
-    "replikation": 56,
-    "fondsvolumen": 50,
-    "kidUrl": 57
    }
   },
   "ishares": {
@@ -168,17 +188,51 @@
     "kidUrl": 132
    }
   },
+  "deka": {
+   "fonds": 57,
+   "mitBestaenden": 57,
+   "mitWertentwicklung": 0,
+   "avdGeeignet": 57,
+   "swap": 0,
+   "felder": {
+    "ter": 57,
+    "laufendeKosten": 57,
+    "transaktionskosten": 57,
+    "sri": 57,
+    "auflage": 57,
+    "replikation": 56,
+    "fondsvolumen": 50,
+    "kidUrl": 57
+   }
+  },
+  "globalx": {
+   "fonds": 46,
+   "mitBestaenden": 45,
+   "mitWertentwicklung": 0,
+   "avdGeeignet": 17,
+   "swap": 0,
+   "felder": {
+    "ter": 46,
+    "laufendeKosten": 23,
+    "transaktionskosten": 23,
+    "sri": 23,
+    "auflage": 46,
+    "replikation": 46,
+    "fondsvolumen": 46,
+    "kidUrl": 23
+   }
+  },
   "franklin": {
    "fonds": 78,
    "mitBestaenden": 58,
    "mitWertentwicklung": 58,
-   "avdGeeignet": 0,
+   "avdGeeignet": 54,
    "swap": 0,
    "felder": {
     "ter": 58,
     "laufendeKosten": 56,
     "transaktionskosten": 0,
-    "sri": 0,
+    "sri": 56,
     "auflage": 58,
     "replikation": 0,
     "fondsvolumen": 58,
@@ -202,6 +256,23 @@
     "kidUrl": 30
    }
   },
+  "hsbc": {
+   "fonds": 54,
+   "mitBestaenden": 44,
+   "mitWertentwicklung": 54,
+   "avdGeeignet": 52,
+   "swap": 0,
+   "felder": {
+    "ter": 53,
+    "laufendeKosten": 54,
+    "transaktionskosten": 53,
+    "sri": 53,
+    "auflage": 54,
+    "replikation": 41,
+    "fondsvolumen": 54,
+    "kidUrl": 54
+   }
+  },
   "bnp": {
    "fonds": 201,
    "mitBestaenden": 161,
@@ -218,23 +289,57 @@
     "fondsvolumen": 201,
     "kidUrl": 193
    }
+  },
+  "janus": {
+   "fonds": 9,
+   "mitBestaenden": 9,
+   "mitWertentwicklung": 0,
+   "avdGeeignet": 8,
+   "swap": 0,
+   "felder": {
+    "ter": 9,
+    "laufendeKosten": 9,
+    "transaktionskosten": 0,
+    "sri": 8,
+    "auflage": 9,
+    "replikation": 9,
+    "fondsvolumen": 9,
+    "kidUrl": 8
+   }
+  },
+  "hanetf": {
+   "fonds": 36,
+   "mitBestaenden": 36,
+   "mitWertentwicklung": 33,
+   "avdGeeignet": 0,
+   "swap": 0,
+   "felder": {
+    "ter": 36,
+    "laufendeKosten": 0,
+    "transaktionskosten": 0,
+    "sri": 0,
+    "auflage": 0,
+    "replikation": 0,
+    "fondsvolumen": 0,
+    "kidUrl": 36
+   }
   }
  },
  "jeGruppe": {
   "themen-stichprobe": {
-   "erfasst": 8,
-   "mitBestaenden": 8,
+   "erfasst": 15,
+   "mitBestaenden": 15,
    "mitSri": 5
   },
   "trade-republic": {
-   "erfasst": 51,
-   "mitBestaenden": 51,
-   "mitSri": 51
+   "erfasst": 32,
+   "mitBestaenden": 32,
+   "mitSri": 32
   },
   "scalable-capital": {
-   "erfasst": 18,
-   "mitBestaenden": 18,
-   "mitSri": 18
+   "erfasst": 14,
+   "mitBestaenden": 14,
+   "mitSri": 14
   },
   "vergleich": {
    "erfasst": 7,
@@ -359,27 +464,7 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE0000FCGYF9",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE0000KA1ZX3",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
    "isin": "IE0000LTAD82",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE0000MK7GG1",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE0000QLH0G6",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
@@ -389,13 +474,8 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE0000TZZ2B2",
+   "isin": "IE000128BSS1",
    "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE0000VKUF67",
-   "emittent": "FIDELITY",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
@@ -406,11 +486,6 @@
   {
    "isin": "IE00018QXOE3",
    "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE0001DM7O60",
-   "emittent": "FIDELITY",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
@@ -444,16 +519,6 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE0001VDDL68",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE0001W4ZVM2",
-   "emittent": "FIDELITY",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
    "isin": "IE0001WF8VR9",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
@@ -469,17 +534,7 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE00021E4FE3",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
    "isin": "IE00022GJEG1",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE0002A3VE77",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
@@ -489,42 +544,7 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE0002G3KSC2",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE0002HWPU75",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE0002HWPU75",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE0002LUYGW0",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE0002QTP7B2",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
    "isin": "IE0002U1PIC8",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE0002XFS025",
-   "emittent": "FIDELITY",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE0002Y8CX98",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
@@ -544,37 +564,7 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE000389GTC0",
-   "emittent": "HSBC",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
    "isin": "IE0003A512E4",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE0003B4BV34",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE0003B9KF87",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE0003BJ2JS4",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE0003FHAKK4",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE0003MKK4H3",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
@@ -589,11 +579,6 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE0003RQ9F90",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
    "isin": "IE00042EX8S2",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
@@ -604,8 +589,8 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE0004L7EQG2",
-   "emittent": "HSBC",
+   "isin": "IE0004M8SVE4",
+   "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
@@ -619,27 +604,7 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE0004VOU3Y2",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE0004YRJHW4",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
    "isin": "IE000519M2U5",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00053WDH64",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00058NIPE4",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
@@ -649,32 +614,12 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE0005C9DSV5",
-   "emittent": "FIDELITY",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
    "isin": "IE0005F2R613",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE0005HNE843",
-   "emittent": "WISDOMTREE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE0005KF09R2",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE0005VCFMG0",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE0005ZIBSW1",
+   "isin": "IE0005TF2WL4",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
@@ -686,21 +631,6 @@
   {
    "isin": "IE00060Z4AE1",
    "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000610K8H9",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000611IJM3",
-   "emittent": "WISDOMTREE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00063GNWK1",
-   "emittent": "UBS",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
@@ -709,93 +639,18 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE00068R3DX9",
+   "isin": "IE000650M1V4",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE0006B9CPY7",
+   "isin": "IE00069H3LK0",
    "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE0006BDZN36",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE0006GUEKQ7",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE0006KNOFD1",
-   "emittent": "FIDELITY",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE0006LBEDV2",
-   "emittent": "INVESCO",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
    "isin": "IE0006NJAJS2",
    "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE0006NZSQW7",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE0006OIQXE9",
-   "emittent": "FIDELITY",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE0006QCIHM0",
-   "emittent": "FIDELITY",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE0006R681H8",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE0006VDD4K1",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000716YHJ7",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00072RHT03",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00075IVKF9",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00077IIPQ8",
-   "emittent": "WISDOMTREE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00079EUF59",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE0007BT2BH8",
-   "emittent": "INVESCO",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
@@ -809,23 +664,8 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE0007L3IJF6",
-   "emittent": "FIDELITY",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
    "isin": "IE0007M3MLF3",
    "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE0007P4PBU1",
-   "emittent": "HSBC",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE0007UE04X9",
-   "emittent": "WISDOMTREE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
@@ -835,11 +675,6 @@
   },
   {
    "isin": "IE0007WLHX89",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE0007YZZZN7",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
@@ -854,37 +689,12 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE0008119MO8",
-   "emittent": "HSBC",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00084KY2F2",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000893FCN6",
-   "emittent": "HSBC",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
    "isin": "IE0008BA4TY1",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
    "isin": "IE0008EKJPN4",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE0008GBXCA4",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE0008GO35B5",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
@@ -899,11 +709,6 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE0008JXFQK8",
-   "emittent": "HSBC",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
    "isin": "IE0008PLH7L4",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
@@ -911,26 +716,6 @@
   {
    "isin": "IE0008RSSHT4",
    "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE0008RX29L5",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE0008SEV3B2",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE0008WICO06",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE0008YN55P8",
-   "emittent": "INVESCO",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
@@ -959,47 +744,7 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE0009D15VO0",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
    "isin": "IE0009EB8850",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE0009EDBBS3",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE0009EGAHL0",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE0009TPHUV6",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE0009W21NT4",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE0009WMIIC0",
-   "emittent": "HSBC",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE0009ZTL4B5",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000A0RC215",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
@@ -1024,37 +769,17 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE000AFVONT7",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000AIFGRB9",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
    "isin": "IE000AON7ET1",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE000ARLR807",
-   "emittent": "FIDELITY",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
    "isin": "IE000ASNLWH9",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
    "isin": "IE000ASNLWH9",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000AWRDWI7",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
@@ -1069,42 +794,12 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE000AZ2HZ31",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000B4NK9I9",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000B5MAME7",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000B5MAME7",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000B5UZSG9",
-   "emittent": "FIDELITY",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
    "isin": "IE000BFNPCL9",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
    "isin": "IE000BLN64M9",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000BMDG046",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
@@ -1119,11 +814,6 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE000BRM9046",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
    "isin": "IE000BS31R00",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
@@ -1134,42 +824,7 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE000BV2QLJ0",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000BV2QLJ0",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000C5Q64P6",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000C692SN6",
-   "emittent": "HSBC",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000C9LBYZ8",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
    "isin": "IE000CBYU7J5",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000CCQKON9",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000CEUZ052",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
@@ -1184,22 +839,7 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE000CO65C82",
-   "emittent": "WISDOMTREE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000COQKPO9",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
    "isin": "IE000CP9R7Y0",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000CV0WWL4",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
@@ -1209,37 +849,12 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE000CWXN435",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000CXVOXQ1",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000CYTPBT0",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
    "isin": "IE000CZZKFP4",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE000D1017N2",
-   "emittent": "WISDOMTREE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
    "isin": "IE000D1DAPO5",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000D3E0G47",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
@@ -1264,37 +879,7 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE000DN0XQM1",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000DN1DKF8",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000DN1DKF8",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000DO580S2",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000DOZYQJ7",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
    "isin": "IE000DPO6LM8",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000DQAQ6J3",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
@@ -1309,32 +894,12 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE000E6TPCH9",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
    "isin": "IE000EGGFVG6",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE000EJ2EHO7",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
    "isin": "IE000EKKJ803",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000EPIJ442",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000ESLTCW9",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
@@ -1354,22 +919,12 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE000F4W1QI5",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
    "isin": "IE000F9AQNW6",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
    "isin": "IE000FAANJ61",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000FAQE2B1",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
@@ -1389,18 +944,8 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE000FK14CA5",
-   "emittent": "FIDELITY",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
    "isin": "IE000FMF9DG3",
    "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000FNVOB27",
-   "emittent": "HSBC",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
@@ -1410,11 +955,6 @@
   },
   {
    "isin": "IE000FQ808R5",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000FRX67F3",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
@@ -1439,18 +979,8 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE000FXHG8D6",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
    "isin": "IE000G4ONBO6",
    "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000G6GSP88",
-   "emittent": "HSBC",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
@@ -1474,16 +1004,6 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE000GB2EQ90",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000GE4QIR1",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
    "isin": "IE000GGQK173",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
@@ -1499,12 +1019,17 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE000GNOSM10",
+   "isin": "IE000GT6BRH3",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE000GT6BRH3",
+   "isin": "IE000GTBEXG4",
+   "emittent": "ANDERE",
+   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
+  },
+  {
+   "isin": "IE000GU6MFI0",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
@@ -1519,23 +1044,13 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE000GZD8ME7",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
    "isin": "IE000GZDIKR2",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE000H3AH951",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000HDEYKM3",
-   "emittent": "FIDELITY",
+   "isin": "IE000H3Q3AF6",
+   "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
@@ -1554,37 +1069,12 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE000HPBRE54",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
    "isin": "IE000HQXNLP9",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
    "isin": "IE000HSGQWC8",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000HYFO765",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000I25S1V5",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000I8CR2Q4",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000I8IKC59",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
@@ -1634,6 +1124,11 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
+   "isin": "IE000J7AY5Y3",
+   "emittent": "ANDERE",
+   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
+  },
+  {
    "isin": "IE000J7QYHD8",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
@@ -1659,32 +1154,12 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE000JHYO4T6",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
    "isin": "IE000JJMOWY0",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE000JJQ6248",
-   "emittent": "FIDELITY",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
    "isin": "IE000JMMZAP4",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000JQ2IJD3",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000JSJOR00",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
@@ -1714,8 +1189,8 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE000JZ473P7",
-   "emittent": "HSBC",
+   "isin": "IE000K7PC2G4",
+   "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
@@ -1729,22 +1204,7 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE000K9Z3SF5",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000KCS7J59",
-   "emittent": "HSBC",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
    "isin": "IE000KDIUAE4",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000KEFZYE7",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
@@ -1759,16 +1219,6 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE000KL4O2Z8",
-   "emittent": "HSBC",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000KLC2EN9",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
    "isin": "IE000KR2IEH1",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
@@ -1779,52 +1229,12 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE000L0X6L81",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
    "isin": "IE000L2SA8K5",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
    "isin": "IE000L4EH2K5",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000L77CGQ4",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000LCKJ888",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000LGHLQ71",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000LGWDNE5",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000LH4DDC2",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000LJ9LAV8",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000LKGEZQ6",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
@@ -1854,16 +1264,6 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE000LYBU7X5",
-   "emittent": "HSBC",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000M02BVY5",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
    "isin": "IE000M07S996",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
@@ -1879,17 +1279,12 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE000M284BG0",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
    "isin": "IE000M404MN7",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE000M5KXSP3",
+   "isin": "IE000M6STPW4",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
@@ -1906,11 +1301,6 @@
   {
    "isin": "IE000MJ79846",
    "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000MKIH0W7",
-   "emittent": "FIDELITY",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
@@ -1949,43 +1339,8 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE000MUAJIF4",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000MY0C911",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000MZFIJ99",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000N1ZEIG9",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000N42HDP2",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
    "isin": "IE000N4P5QK5",
    "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000N5JOGS2",
-   "emittent": "HSBC",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000N70F6V6",
-   "emittent": "UBS",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
@@ -2001,31 +1356,6 @@
   {
    "isin": "IE000NA8E2W0",
    "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000NFL4BX4",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000NKC01D0",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000NKGXEF0",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000NKGXEF0",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000NVVIF88",
-   "emittent": "HSBC",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
@@ -2049,11 +1379,6 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE000O6GI299",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
    "isin": "IE000O6Z73N7",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
@@ -2070,11 +1395,6 @@
   },
   {
    "isin": "IE000OBK3UE0",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000OEF25S1",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
@@ -2104,23 +1424,8 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE000OULL4R4",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000OV4XWA3",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
    "isin": "IE000P0FL8E3",
    "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000P2V15V8",
-   "emittent": "HSBC",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
@@ -2129,38 +1434,8 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE000P5IB8I8",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000PA766T7",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
    "isin": "IE000PBYDU26",
    "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000PH09T78",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000PJL7R74",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000PKN5N58",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000PNL0242",
-   "emittent": "FIDELITY",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
@@ -2174,23 +1449,8 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE000PWGE381",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000PXXRS03",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
    "isin": "IE000PY7F8J9",
    "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000Q0CAPZ0",
-   "emittent": "WISDOMTREE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
@@ -2200,6 +1460,11 @@
   },
   {
    "isin": "IE000Q1M7HB8",
+   "emittent": "ANDERE",
+   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
+  },
+  {
+   "isin": "IE000Q4J3CW6",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
@@ -2224,28 +1489,8 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE000QL3QEM2",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000QMIHY81",
-   "emittent": "HSBC",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
    "isin": "IE000QUCVEN9",
    "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000QVOGR82",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000R0M7C70",
-   "emittent": "FIDELITY",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
@@ -2269,27 +1514,7 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE000RAY1B92",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000RBFCPY3",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
    "isin": "IE000RFBLBR8",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000RFWAHV6",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000RITWOD4",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
@@ -2304,17 +1529,7 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE000RLUE8E9",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
    "isin": "IE000RMSPY39",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000RRCJI06",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
@@ -2324,17 +1539,7 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE000RW7V8Q4",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
    "isin": "IE000RYWBSX8",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000S0JMIY6",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
@@ -2349,23 +1554,8 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE000SB4G4I4",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
    "isin": "IE000SCAG5Q1",
    "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000SDZFVP4",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000SGVQIZ9",
-   "emittent": "HSBC",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
@@ -2375,11 +1565,6 @@
   },
   {
    "isin": "IE000SKTEI24",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000SNCKVM9",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
@@ -2419,8 +1604,8 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE000TB15RC6",
-   "emittent": "UBS",
+   "isin": "IE000TAV7246",
+   "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
@@ -2434,22 +1619,7 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE000TG1LGI4",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000TGK2UK9",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
    "isin": "IE000TGSG3Y5",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000TI21P14",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
@@ -2459,27 +1629,12 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE000TMA3NX9",
-   "emittent": "HSBC",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
    "isin": "IE000TYF5IG0",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE000TYGG0N6",
-   "emittent": "FIDELITY",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
    "isin": "IE000TZ4SIN6",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000U07IGB1",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
@@ -2489,7 +1644,7 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE000U7LIXH5",
+   "isin": "IE000U882CN5",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
@@ -2500,16 +1655,6 @@
   },
   {
    "isin": "IE000UDUSCI9",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000UERNJ93",
-   "emittent": "HSBC",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000UFAX9L6",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
@@ -2529,12 +1674,7 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE000UQND7H4",
-   "emittent": "HSBC",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000UU299V4",
+   "isin": "IE000US24HF4",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
@@ -2554,33 +1694,13 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE000UZO4IC7",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000V6KDJC9",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000V73IL86",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000V93BNU0",
+   "isin": "IE000UXDT343",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
    "isin": "IE000VCYXLY9",
    "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000VDH1PG3",
-   "emittent": "WISDOMTREE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
@@ -2594,13 +1714,13 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE000VK2UQF8",
+   "isin": "IE000VH3JSL8",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE000VQZQ963",
-   "emittent": "FIDELITY",
+   "isin": "IE000VK2UQF8",
+   "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
@@ -2609,8 +1729,8 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE000W080FK3",
-   "emittent": "HSBC",
+   "isin": "IE000VZ8BBU9",
+   "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
@@ -2624,52 +1744,7 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE000W2XZ560",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000W6YTDH7",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000W8WMSL2",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
    "isin": "IE000WJ7OF21",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000WJCYGB4",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000WLI0KY7",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000WN3JW15",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000WUTBLT5",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000WXLHR76",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000WYTQSF9",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
@@ -2689,11 +1764,6 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE000X7DRW38",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
    "isin": "IE000X8M8M80",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
@@ -2709,58 +1779,13 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE000XC6EVL9",
-   "emittent": "HSBC",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000XE0DHJ5",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000XE5BZ07",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
    "isin": "IE000XERHYF0",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000XFORJ80",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
    "isin": "IE000XFUFRR4",
    "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000XFXBGR0",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000XG0ZRI7",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000XGNMWE1",
-   "emittent": "HSBC",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000XHZP7D3",
-   "emittent": "WISDOMTREE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000XIBT2R7",
-   "emittent": "INVESCO",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
@@ -2779,16 +1804,6 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE000XNILW20",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000XOS4OJ6",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
    "isin": "IE000XUB7BX8",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
@@ -2799,38 +1814,8 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE000Y2JPPS4",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000Y3FZEN4",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000Y83YZ44",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000YCD1TY0",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000YDZG487",
-   "emittent": "HSBC",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
    "isin": "IE000YELA4E3",
    "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000YGEAK03",
-   "emittent": "WISDOMTREE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
@@ -2839,17 +1824,7 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE000YM4FP49",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
    "isin": "IE000YMQ2SC9",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000YNVI4W4",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
@@ -2874,16 +1849,6 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE000YUTMIU2",
-   "emittent": "FIDELITY",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000YUU9UG5",
-   "emittent": "HSBC",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
    "isin": "IE000YY9IYL1",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
@@ -2894,17 +1859,7 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE000Z6C4D62",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
    "isin": "IE000Z9UVQ99",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000ZC4C5Q1",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
@@ -2919,56 +1874,6 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE000ZURGSV2",
-   "emittent": "HSBC",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000ZUTO1I5",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000ZUTO1I5",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000ZWSN3F7",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE0032077012",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00B23D8S39",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00B23D8X81",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00B23D9570",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00B23LNQ02",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00B3BPCH51",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
    "isin": "IE00B3CNHG25",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
@@ -2976,31 +1881,6 @@
   {
    "isin": "IE00B3CNHJ55",
    "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00B3DWVS88",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00B3Q19T94",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00B3YCGJ38",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00B44T3H88",
-   "emittent": "HSBC",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00B46G8275",
-   "emittent": "HSBC",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
@@ -3014,203 +1894,8 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE00B4X9L533",
-   "emittent": "HSBC",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00B50XJX92",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00B53H0131",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00B5BD5K76",
-   "emittent": "HSBC",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00B5KQNG97",
-   "emittent": "HSBC",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00B5L01S80",
-   "emittent": "HSBC",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00B5LJZQ16",
-   "emittent": "HSBC",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00B5MJYB88",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00B5MJYC95",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00B5MJYX09",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00B5MJYY16",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00B5MTWD60",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00B5MTWH09",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00B5MTWY73",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00B5MTWZ80",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00B5MTXJ97",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00B5MTXK03",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00B5MTY077",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00B5MTY309",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00B5MTYK77",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00B5MTYL84",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00B5MTZ488",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00B5MTZ595",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00B5MTZM66",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00B5NLX835",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00B5SSQT16",
-   "emittent": "HSBC",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
    "isin": "IE00B5ZR2157",
    "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00B60SWW18",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00B60SWY32",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00B60SX170",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00B60SX287",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00B60SX394",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00B60SX402",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00B77D4428",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00B78JSG98",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00B7K93397",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00B7KMNP07",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00B7KQ7B66",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00B7WK2W23",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00B8CJW150",
-   "emittent": "INVESCO",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
@@ -3219,63 +1904,13 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE00B94ZB998",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BBQ2W338",
-   "emittent": "HSBC",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BD0Q9673",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
    "isin": "IE00BD26N851",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE00BD34DK07",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BD4TXS21",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BD4TXV59",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BD4TXW66",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BD4TYG73",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
    "isin": "IE00BD6GCF16",
    "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BD6RZT93",
-   "emittent": "WISDOMTREE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BD6RZW23",
-   "emittent": "WISDOMTREE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
@@ -3286,61 +1921,6 @@
   {
    "isin": "IE00BD8D5H32",
    "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BDF12W49",
-   "emittent": "WISDOMTREE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BDF16114",
-   "emittent": "WISDOMTREE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BDGV0415",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BDR55471",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BDR55927",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BDR5H073",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BDT8V027",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BDVPNG13",
-   "emittent": "WISDOMTREE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BDVPNS35",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BDVPNV63",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BDZCKK11",
-   "emittent": "INVESCO",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
@@ -3361,86 +1941,6 @@
   {
    "isin": "IE00BF0M6N54",
    "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BF2FN646",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BF2FN752",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BF2FN869",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BF2FNG46",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BF2FNH52",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BF2FNJ76",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BF2FNQ44",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BF2FNR50",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BF2FPB31",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BF2GFH28",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BF2GFK56",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BF4J0300",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BF4NQ904",
-   "emittent": "HSBC",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BF51K025",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BF51K132",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BF51K249",
-   "emittent": "INVESCO",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
@@ -3499,11 +1999,6 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE00BFZPF439",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
    "isin": "IE00BFZXGZ54",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
@@ -3514,73 +2009,38 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
+   "isin": "IE00BG47KH54",
+   "emittent": "ANDERE",
+   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
+  },
+  {
    "isin": "IE00BG88WG77",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE00BGBN6P67",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BGJWWT11",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BGJWWV33",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BGJWWW40",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BGJWWX56",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BGJWWY63",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BH3YZ803",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BHJYDV33",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BHXMHK04",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BHXMHL11",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BHXMHQ65",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BJ5CNR11",
+   "isin": "IE00BGYWCB81",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE00BJGWQN72",
-   "emittent": "WISDOMTREE",
+   "isin": "IE00BGYWFK87",
+   "emittent": "ANDERE",
+   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
+  },
+  {
+   "isin": "IE00BGYWFL94",
+   "emittent": "ANDERE",
+   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
+  },
+  {
+   "isin": "IE00BGYWT403",
+   "emittent": "ANDERE",
+   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
+  },
+  {
+   "isin": "IE00BH04GL39",
+   "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
@@ -3589,48 +2049,8 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE00BJQRDL90",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BJQRDM08",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BJQRDN15",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BJQRDP39",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BJSBCS90",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
    "isin": "IE00BJXRZJ40",
    "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BJXT3B87",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BJXT3C94",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BJXT3G33",
-   "emittent": "UBS",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
@@ -3651,41 +2071,6 @@
   {
    "isin": "IE00BK5BCH80",
    "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BK5LYT47",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BK72HH44",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BK72HJ67",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BK72HM96",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BK80XL30",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BKFB6K94",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BKFB6L02",
-   "emittent": "UBS",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
@@ -3719,53 +2104,8 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE00BKSBGS44",
-   "emittent": "FIDELITY",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BKSBGT50",
-   "emittent": "FIDELITY",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BKSBGV72",
-   "emittent": "FIDELITY",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BKSCBX74",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
    "isin": "IE00BKVKW020",
    "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BKWD3743",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BKWD3966",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BKWD3B81",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BKWD3C98",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BKY40J65",
-   "emittent": "HSBC",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
@@ -3774,58 +2114,13 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE00BKY55S33",
-   "emittent": "HSBC",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BKY58G26",
-   "emittent": "HSBC",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BKY59G90",
-   "emittent": "HSBC",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BKY59K37",
-   "emittent": "HSBC",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
    "isin": "IE00BL6K6H97",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE00BLCH1X54",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BLDGHT92",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
    "isin": "IE00BLPK3577",
    "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BLRB0028",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BLRB0242",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BLRPN388",
-   "emittent": "FIDELITY",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
@@ -3859,98 +2154,48 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE00BLSN7P11",
+   "isin": "IE00BMVB5K07",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE00BLSN7W87",
+   "isin": "IE00BMVB5L14",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE00BLSNMW37",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BM8QRY62",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BM8QRZ79",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BM8QS095",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BM9GRM34",
-   "emittent": "FIDELITY",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BM9GRP64",
-   "emittent": "FIDELITY",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BM9TSP27",
+   "isin": "IE00BMVB5M21",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE00BMC5DV85",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BMD8KP97",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BMDBMT65",
+   "isin": "IE00BMVB5N38",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE00BMDBMV87",
+   "isin": "IE00BMVB5P51",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE00BMDBMW94",
+   "isin": "IE00BMVB5Q68",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE00BMDBMY19",
+   "isin": "IE00BMVB5R75",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE00BMP3HG27",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BMQ5Y557",
+   "isin": "IE00BMVB5S82",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
    "isin": "IE00BMW3QX54",
    "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BMWXKN31",
-   "emittent": "HSBC",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
@@ -3979,118 +2224,23 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE00BN4GXL63",
+   "isin": "IE00BNDS1P30",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE00BN4PXC48",
+   "isin": "IE00BNDS1Q47",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE00BN4Q0370",
+   "isin": "IE00BNG8L278",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE00BN4Q0602",
+   "isin": "IE00BNG8L385",
    "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BN4Q0933",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BN4Q0L55",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BN4Q0P93",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BN4Q0X77",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BN4Q1675",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BN940Z87",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BN940Z87",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BN941009",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BNC0M350",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BNC0M913",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BNC0MD55",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BNC0MH93",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BNGFMX61",
-   "emittent": "FIDELITY",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BNGFMY78",
-   "emittent": "FIDELITY",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BNGJJT35",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BNRQM384",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BP2C0316",
-   "emittent": "HSBC",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BP2C1S34",
-   "emittent": "HSBC",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BP2C1V62",
-   "emittent": "HSBC",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
@@ -4099,143 +2249,13 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE00BPRCH686",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BQ70R696",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BQQ3Q067",
-   "emittent": "WISDOMTREE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BQZJBM26",
-   "emittent": "WISDOMTREE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BQZJBQ63",
-   "emittent": "WISDOMTREE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BQZJBX31",
-   "emittent": "WISDOMTREE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BQZJC527",
-   "emittent": "WISDOMTREE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BRKWGL70",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BVGC6645",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BVXBH163",
-   "emittent": "WISDOMTREE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BVXC4854",
-   "emittent": "WISDOMTREE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
    "isin": "IE00BVZ6SP04",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE00BWT3KJ20",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BWT3KL42",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BWT3KN65",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BWTN6Y99",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BX7RQY03",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BX7RR706",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BX7RRJ27",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BYML9W36",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BYMLZY74",
-   "emittent": "WISDOMTREE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BYMS5W68",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
    "isin": "IE00BYPLS672",
    "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BYQCZJ13",
-   "emittent": "WISDOMTREE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BYQCZN58",
-   "emittent": "WISDOMTREE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BYQCZX56",
-   "emittent": "WISDOMTREE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BYSX4176",
-   "emittent": "FIDELITY",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BYSX4283",
-   "emittent": "FIDELITY",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
@@ -4249,123 +2269,8 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE00BYT5CV85",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BYV1Y969",
-   "emittent": "FIDELITY",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BYV1YH46",
-   "emittent": "FIDELITY",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BYVTMS52",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BYVTMZ20",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BYX5K108",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BYXVGX24",
-   "emittent": "FIDELITY",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BYXVGY31",
-   "emittent": "FIDELITY",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BYXVGZ48",
-   "emittent": "FIDELITY",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BYXYX521",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BYYLVH00",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BYYLVJ24",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BYYXBF44",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BZ0XVF52",
-   "emittent": "WISDOMTREE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BZ0XVG69",
-   "emittent": "WISDOMTREE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BZ2GV965",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BZ56RG20",
+   "isin": "IE00BZ163H91",
    "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BZ56RN96",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BZ56SW52",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00BZ56TQ67",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU0136234654",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU0136240974",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU0136242590",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU0147308422",
-   "emittent": "UBS",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
@@ -4379,413 +2284,8 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "LU0340285161",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU0446734104",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU0446734369",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU0446734526",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU0446734872",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU0480132876",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU0629459743",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU0629460089",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU0629460675",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU0629460832",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU0671493277",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU0721552544",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU0721552973",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU0879397742",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU0879399441",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU0950668524",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU0950668870",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU0950669845",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU0950674332",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU0950674928",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU0950676469",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU0969639128",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU0969639474",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU1048313891",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU1048313974",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU1048314196",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU1048314949",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU1048315243",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU1048316647",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU1048317025",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU1169821029",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU1169821292",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU1169822266",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU1215451524",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU1215452928",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU1215454460",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU1215461325",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU1230561679",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU1273488715",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU1280303014",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU1324516050",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU1324516308",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU1459799943",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU1459800030",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU1459802754",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU1484799769",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU1484799843",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU1600334798",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU1645380368",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU1645380442",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU1645381689",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU1645385839",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU1645386308",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU1645386480",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU1720938841",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
    "isin": "LU1750178011",
    "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU1804202403",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU1805389258",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU1805389506",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU1852211215",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU1852211645",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU1852211991",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU1852212965",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU1953188833",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU1971906802",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU1974693662",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU1974694470",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU1974695790",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU1974696418",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU2050966394",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU2095995895",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU2098179695",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU2098180271",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU2099991536",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU2099992187",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU2099992260",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU2206597804",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU2206598109",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU2250132763",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU2265794276",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU2265794946",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU2408468291",
-   "emittent": "UBS",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
@@ -4814,27 +2314,12 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "LU2807512947",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
    "isin": "LU2825556892",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
    "isin": "LU2895488661",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU2941599081",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU2941599164",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
@@ -4874,11 +2359,6 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "LU3028243122",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
    "isin": "LU3035799587",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
@@ -4896,26 +2376,6 @@
   {
    "isin": "LU3075459852",
    "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU3079566835",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU3079566918",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU3079567056",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU3079567130",
-   "emittent": "UBS",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
@@ -5054,41 +2514,6 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE00BZ4BMM98",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00B5B5TG76",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00B60SWX25",
-   "emittent": "INVESCO",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU0136234068",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE00B4K6B022",
-   "emittent": "HSBC",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "IE000MWUQBJ0",
-   "emittent": "HSBC",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
-   "isin": "LU1971906984",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
-  },
-  {
    "isin": "IE000DB78H45",
    "emittent": "ANDERE",
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
@@ -5099,52 +2524,1272 @@
    "grund": "EMITTENT_NICHT_ANGEBUNDEN"
   },
   {
-   "isin": "IE000LOAUP03",
-   "emittent": "ANDERE",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
+   "isin": "IE0000FCGYF9",
+   "emittent": "invesco",
+   "grund": "HTTP_406"
   },
   {
-   "isin": "LU0950668367",
-   "emittent": "UBS",
-   "grund": "EMITTENT_NICHT_ANGEBUNDEN"
+   "isin": "IE0000QLH0G6",
+   "emittent": "invesco",
+   "grund": "HTTP_406"
   },
   {
-   "isin": "IE00035K8IR6",
-   "emittent": "hanetf",
-   "grund": "HANETF_NICHT_IM_VERZEICHNIS"
+   "isin": "IE0000TZZ2B2",
+   "emittent": "invesco",
+   "grund": "HTTP_406"
   },
   {
-   "isin": "IE0003XW12I8",
-   "emittent": "hanetf",
-   "grund": "HANETF_NICHT_IM_VERZEICHNIS"
+   "isin": "IE0001VDDL68",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
   },
   {
-   "isin": "IE00041H4WT9",
-   "emittent": "hanetf",
-   "grund": "HANETF_NICHT_IM_VERZEICHNIS"
+   "isin": "IE00021E4FE3",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE0002LUYGW0",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE0002QTP7B2",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE0003B9KF87",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00053WDH64",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE0005KF09R2",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00068R3DX9",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE0006GUEKQ7",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE0006LBEDV2",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE0006VDD4K1",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE000716YHJ7",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00072RHT03",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00079EUF59",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE0007BT2BH8",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE0007YZZZN7",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE0008GO35B5",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE0008RX29L5",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE0008SEV3B2",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE0008YN55P8",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE0009EGAHL0",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE000A0RC215",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE000AIFGRB9",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE000AWRDWI7",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE000BMDG046",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE000BRM9046",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE000C5Q64P6",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE000COQKPO9",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE000CYTPBT0",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE000E6TPCH9",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE000ESLTCW9",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE000FXHG8D6",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE000GB2EQ90",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE000GE4QIR1",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE000I25S1V5",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE000I8IKC59",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE000JSJOR00",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE000K9Z3SF5",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE000LGHLQ71",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE000LGWDNE5",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE000LKGEZQ6",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE000M284BG0",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE000MUAJIF4",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE000N1ZEIG9",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE000N42HDP2",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE000NKC01D0",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE000OEF25S1",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE000P5IB8I8",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE000PA766T7",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE000PJL7R74",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE000PKN5N58",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE000RBFCPY3",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE000RLUE8E9",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE000S0JMIY6",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE000SNCKVM9",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE000TI21P14",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE000U07IGB1",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE000U7LIXH5",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE000V93BNU0",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE000W6YTDH7",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE000WLI0KY7",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE000WN3JW15",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE000XE5BZ07",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE000XG0ZRI7",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE000XIBT2R7",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE000XOS4OJ6",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE000Y2JPPS4",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE000YNVI4W4",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE000Z6C4D62",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE000ZC4C5Q1",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE000ZWSN3F7",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE0032077012",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00B23D8S39",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00B23D8X81",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00B23D9570",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00B23LNQ02",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00B3BPCH51",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00B3DWVS88",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00B3Q19T94",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00B3YCGJ38",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00B5MJYB88",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00B5MJYC95",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00B5MJYX09",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00B5MJYY16",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00B5MTWD60",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00B5MTWH09",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00B5MTWY73",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00B5MTWZ80",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00B5MTXJ97",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00B5MTXK03",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00B5MTY077",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00B5MTY309",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00B5MTYK77",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00B5MTYL84",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00B5MTZ488",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00B5MTZ595",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00B5MTZM66",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00B5NLX835",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00B60SWW18",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00B60SWY32",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00B60SX170",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00B60SX287",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00B60SX394",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00B60SX402",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00B8CJW150",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00B94ZB998",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BD0Q9673",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BDT8V027",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BDZCKK11",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BF2FN646",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BF2FN752",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BF2FN869",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BF2FNG46",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BF2FNH52",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BF2FNJ76",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BF2FNQ44",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BF2FNR50",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BF2FPB31",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BF2GFH28",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BF2GFK56",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BF4J0300",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BF51K025",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BF51K132",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BF51K249",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BFZPF439",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BGBN6P67",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BGJWWT11",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BGJWWV33",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BGJWWW40",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BGJWWX56",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BGJWWY63",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BH3YZ803",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BHJYDV33",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BJQRDL90",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BJQRDM08",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BJQRDN15",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BJQRDP39",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BK5LYT47",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BK80XL30",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BKWD3743",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BKWD3966",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BKWD3B81",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BKWD3C98",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BLCH1X54",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BLRB0028",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BLRB0242",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BLSNMW37",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BM8QRY62",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BM8QRZ79",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BM8QS095",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BMD8KP97",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BMDBMT65",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BMDBMV87",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BMDBMW94",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BMDBMY19",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BNGJJT35",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BNRQM384",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BPRCH686",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BQ70R696",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BRKWGL70",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BVGC6645",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BWTN6Y99",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BYML9W36",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BYMS5W68",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BYVTMS52",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BYVTMZ20",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BYX5K108",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BYXYX521",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BYYXBF44",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BZ4BMM98",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00B5B5TG76",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00B60SWX25",
+   "emittent": "invesco",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BG143G97",
+   "emittent": "vanguard",
+   "grund": "HTTP_403"
+  },
+  {
+   "isin": "IE00004S2680",
+   "emittent": "vanguard",
+   "grund": "HTTP_403"
+  },
+  {
+   "isin": "IE0001VXZTV7",
+   "emittent": "vanguard",
+   "grund": "HTTP_403"
+  },
+  {
+   "isin": "IE0001Z91FY3",
+   "emittent": "vanguard",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE0003HUCA83",
+   "emittent": "vanguard",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE0004NSES78",
+   "emittent": "vanguard",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE0007TPRF31",
+   "emittent": "vanguard",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE0007XDORZ1",
+   "emittent": "vanguard",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE0008JY19B2",
+   "emittent": "vanguard",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE0008T6IUX0",
+   "emittent": "vanguard",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE0009A5ADV9",
+   "emittent": "vanguard",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE000AFVKJZ0",
+   "emittent": "vanguard",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE000B1A2798",
+   "emittent": "vanguard",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE000BHNZ4V0",
+   "emittent": "vanguard",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE000CVUM3N6",
+   "emittent": "vanguard",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE000F37PGZ3",
+   "emittent": "vanguard",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE000F8RXD33",
+   "emittent": "vanguard",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE000G1H7OC0",
+   "emittent": "vanguard",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE000GL5QEA4",
+   "emittent": "vanguard",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE000GOJO2A3",
+   "emittent": "vanguard",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE000HARFTG3",
+   "emittent": "vanguard",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE000KPJJWM6",
+   "emittent": "vanguard",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE000L2ZNB07",
+   "emittent": "vanguard",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE000NRGX9M3",
+   "emittent": "vanguard",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE000O58J820",
+   "emittent": "vanguard",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE000QADMYA3",
+   "emittent": "vanguard",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE000QUOSE01",
+   "emittent": "vanguard",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE000SOORXS0",
+   "emittent": "vanguard",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE000TF6B304",
+   "emittent": "vanguard",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE000VAHT5T0",
+   "emittent": "vanguard",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE000Y090178",
+   "emittent": "vanguard",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00B3RBWM25",
+   "emittent": "vanguard",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00B3VVMM84",
+   "emittent": "vanguard",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00B3XXRP09",
+   "emittent": "vanguard",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00B42WWV65",
+   "emittent": "vanguard",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00B810Q511",
+   "emittent": "vanguard",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00B8GKDB10",
+   "emittent": "vanguard",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00B945VV12",
+   "emittent": "vanguard",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00B95PGT31",
+   "emittent": "vanguard",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00B9F5YL18",
+   "emittent": "vanguard",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BDD48R20",
+   "emittent": "vanguard",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BDD48S37",
+   "emittent": "vanguard",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BFMXVQ44",
+   "emittent": "vanguard",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BFMXXD54",
+   "emittent": "vanguard",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BFMXYP42",
+   "emittent": "vanguard",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BFMXYX26",
+   "emittent": "vanguard",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BFMXYY33",
+   "emittent": "vanguard",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BG47KB92",
+   "emittent": "vanguard",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BGYWFS63",
+   "emittent": "vanguard",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BGYWSV06",
+   "emittent": "vanguard",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BGYWSW13",
+   "emittent": "vanguard",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BH04FZ00",
+   "emittent": "vanguard",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BH04GW44",
+   "emittent": "vanguard",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BK5BQT80",
+   "emittent": "vanguard",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BK5BQV03",
+   "emittent": "vanguard",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BK5BQW10",
+   "emittent": "vanguard",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BK5BQX27",
+   "emittent": "vanguard",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BK5BQY34",
+   "emittent": "vanguard",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BK5BQZ41",
+   "emittent": "vanguard",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BK5BR626",
+   "emittent": "vanguard",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BK5BR733",
+   "emittent": "vanguard",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BKX55Q28",
+   "emittent": "vanguard",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BKX55R35",
+   "emittent": "vanguard",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BKX55S42",
+   "emittent": "vanguard",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BKX55T58",
+   "emittent": "vanguard",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BLRPPV00",
+   "emittent": "vanguard",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BMX0B524",
+   "emittent": "vanguard",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BMX0B631",
+   "emittent": "vanguard",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BZ163G84",
+   "emittent": "vanguard",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BZ163K21",
+   "emittent": "vanguard",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BZ163L38",
+   "emittent": "vanguard",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE00BZ163M45",
+   "emittent": "vanguard",
+   "grund": "BOT_SCHUTZ_ABBRUCH"
+  },
+  {
+   "isin": "IE000CCQKON9",
+   "emittent": "janus",
+   "grund": "JH"
+  },
+  {
+   "isin": "IE000I8CR2Q4",
+   "emittent": "janus",
+   "grund": "JH"
+  },
+  {
+   "isin": "IE00BLCHJH52",
+   "emittent": "globalx",
+   "grund": "HTTP_500"
+  },
+  {
+   "isin": "IE00BMQ5Y557",
+   "emittent": "janus",
+   "grund": "JH"
+  },
+  {
+   "isin": "LU2941599081",
+   "emittent": "janus",
+   "grund": "JH"
+  },
+  {
+   "isin": "LU2941599164",
+   "emittent": "janus",
+   "grund": "JH"
   },
   {
    "isin": "IE0004EOTCG6",
-   "emittent": "hanetf",
-   "grund": "HANETF_NICHT_IM_VERZEICHNIS"
-  },
-  {
-   "isin": "IE0005YK6564",
-   "emittent": "hanetf",
-   "grund": "HANETF_NICHT_IM_VERZEICHNIS"
-  },
-  {
-   "isin": "IE0006WPPA00",
-   "emittent": "hanetf",
-   "grund": "HANETF_NICHT_IM_VERZEICHNIS"
-  },
-  {
-   "isin": "IE0007WMHDE3",
-   "emittent": "hanetf",
-   "grund": "HANETF_NICHT_IM_VERZEICHNIS"
-  },
-  {
-   "isin": "IE0008IQ0DI1",
    "emittent": "hanetf",
    "grund": "HANETF_NICHT_IM_VERZEICHNIS"
   },
@@ -5159,42 +3804,12 @@
    "grund": "HANETF_NICHT_IM_VERZEICHNIS"
   },
   {
-   "isin": "IE000C7EUDG1",
-   "emittent": "hanetf",
-   "grund": "HANETF_NICHT_IM_VERZEICHNIS"
-  },
-  {
    "isin": "IE000GDU4WA8",
    "emittent": "hanetf",
    "grund": "HANETF_NICHT_IM_VERZEICHNIS"
   },
   {
    "isin": "IE000I50V6C7",
-   "emittent": "hanetf",
-   "grund": "HANETF_NICHT_IM_VERZEICHNIS"
-  },
-  {
-   "isin": "IE000I7E6HL0",
-   "emittent": "hanetf",
-   "grund": "HANETF_NICHT_IM_VERZEICHNIS"
-  },
-  {
-   "isin": "IE000IQQEL77",
-   "emittent": "hanetf",
-   "grund": "HANETF_NICHT_IM_VERZEICHNIS"
-  },
-  {
-   "isin": "IE000KDY10O3",
-   "emittent": "hanetf",
-   "grund": "HANETF_NICHT_IM_VERZEICHNIS"
-  },
-  {
-   "isin": "IE000NYVK0R8",
-   "emittent": "hanetf",
-   "grund": "HANETF_NICHT_IM_VERZEICHNIS"
-  },
-  {
-   "isin": "IE000OJ5TQP4",
    "emittent": "hanetf",
    "grund": "HANETF_NICHT_IM_VERZEICHNIS"
   },
@@ -5209,22 +3824,7 @@
    "grund": "HANETF_NICHT_IM_VERZEICHNIS"
   },
   {
-   "isin": "IE000QVCOG22",
-   "emittent": "hanetf",
-   "grund": "HANETF_NICHT_IM_VERZEICHNIS"
-  },
-  {
-   "isin": "IE000R8PO127",
-   "emittent": "hanetf",
-   "grund": "HANETF_NICHT_IM_VERZEICHNIS"
-  },
-  {
    "isin": "IE000V0Q8BV4",
-   "emittent": "hanetf",
-   "grund": "HANETF_NICHT_IM_VERZEICHNIS"
-  },
-  {
-   "isin": "IE000W1S2PT6",
    "emittent": "hanetf",
    "grund": "HANETF_NICHT_IM_VERZEICHNIS"
   },
@@ -5239,22 +3839,7 @@
    "grund": "HANETF_NICHT_IM_VERZEICHNIS"
   },
   {
-   "isin": "IE00BDDRF700",
-   "emittent": "hanetf",
-   "grund": "HANETF_NICHT_IM_VERZEICHNIS"
-  },
-  {
-   "isin": "IE00BFYN8Y92",
-   "emittent": "hanetf",
-   "grund": "HANETF_NICHT_IM_VERZEICHNIS"
-  },
-  {
    "isin": "IE00BJQTJ848",
-   "emittent": "hanetf",
-   "grund": "HANETF_NICHT_IM_VERZEICHNIS"
-  },
-  {
-   "isin": "IE00BKPTXQ89",
    "emittent": "hanetf",
    "grund": "HANETF_NICHT_IM_VERZEICHNIS"
   },
@@ -5277,96 +3862,6 @@
    "isin": "IE00BNC1F287",
    "emittent": "hanetf",
    "grund": "HANETF_NICHT_IM_VERZEICHNIS"
-  },
-  {
-   "isin": "IE00BNTVVR89",
-   "emittent": "hanetf",
-   "grund": "HANETF_NICHT_IM_VERZEICHNIS"
-  },
-  {
-   "isin": "IE000BRX9DZ0",
-   "emittent": "spdr",
-   "grund": "HTTP_404"
-  },
-  {
-   "isin": "IE000F2IX674",
-   "emittent": "spdr",
-   "grund": "HTTP_404"
-  },
-  {
-   "isin": "IE000ZEOCR03",
-   "emittent": "spdr",
-   "grund": "HTTP_404"
-  },
-  {
-   "isin": "IE00BLCHJH52",
-   "emittent": "globalx",
-   "grund": "HTTP_500"
-  },
-  {
-   "isin": "IE00BKWQ0C77",
-   "emittent": "spdr",
-   "grund": "HTTP_404"
-  },
-  {
-   "isin": "IE00BKWQ0D84",
-   "emittent": "spdr",
-   "grund": "HTTP_404"
-  },
-  {
-   "isin": "IE00BKWQ0F09",
-   "emittent": "spdr",
-   "grund": "HTTP_404"
-  },
-  {
-   "isin": "IE00BKWQ0G16",
-   "emittent": "spdr",
-   "grund": "HTTP_404"
-  },
-  {
-   "isin": "IE00BKWQ0H23",
-   "emittent": "spdr",
-   "grund": "HTTP_404"
-  },
-  {
-   "isin": "IE00BKWQ0J47",
-   "emittent": "spdr",
-   "grund": "HTTP_404"
-  },
-  {
-   "isin": "IE00BKWQ0K51",
-   "emittent": "spdr",
-   "grund": "HTTP_404"
-  },
-  {
-   "isin": "IE00BKWQ0L68",
-   "emittent": "spdr",
-   "grund": "HTTP_404"
-  },
-  {
-   "isin": "IE00BKWQ0N82",
-   "emittent": "spdr",
-   "grund": "HTTP_404"
-  },
-  {
-   "isin": "IE00BKWQ0P07",
-   "emittent": "spdr",
-   "grund": "HTTP_404"
-  },
-  {
-   "isin": "IE00BKWQ0Q14",
-   "emittent": "spdr",
-   "grund": "HTTP_404"
-  },
-  {
-   "isin": "IE00BYTRRB94",
-   "emittent": "spdr",
-   "grund": "HTTP_404"
-  },
-  {
-   "isin": "IE00BYTRRD19",
-   "emittent": "spdr",
-   "grund": "HTTP_404"
   }
  ]
 }
