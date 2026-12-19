@@ -102,6 +102,7 @@ export function plan({ catalog, existing, notFound, overrides, scope = "dax", mo
     else if (!prev && nf && nf.companyKey === companyKey && nf.lastTried && addDays(nf.lastTried, RULES.notFoundRetryDays) > today) continue;
     else if (!prev) reason = nf ? "NOT_FOUND_RETRY" : "NEW";
     else if (prev.fetch && prev.fetch.companyKey !== companyKey) reason = "KEY_CHANGED";
+    else if (!prev.fetch || prev.fetch.mapping !== Fiscal.VERSION) reason = "MAPPING_CHANGED";
     else if (!prev.fetch || !prev.fetch.nextCheck || prev.fetch.nextCheck <= today) { reason = "REPORT_DUE"; since = (prev.fetch && prev.fetch.nextCheck) || since; }
     if (!reason) continue;
     due.push({ securityId: sec.securityId, ticker: sec.ticker, name: sec.name, companyKey, tier: tierOf(sec), reason, since, sec });
@@ -180,7 +181,7 @@ function fetchMeta(bundle, companyKey, today, template) {
   if (due && due > today && due < nextCheck) nextCheck = due;
   if (due && due <= today) nextCheck = addDays(today, RULES.retryDays);
   const c = (bundle && bundle.coverage) || {};
-  return { companyKey, fetchedAt: today, reportingTemplate: template, currency: (bundle && bundle.currency) || null,
+  return { companyKey, fetchedAt: today, mapping: Fiscal.VERSION, reportingTemplate: template, currency: (bundle && bundle.currency) || null,
            latestAnnual: c.latestAnnual ? c.latestAnnual.end : null, latestQuarter: c.latestQuarter ? c.latestQuarter.end : null,
            unitsSeen: bundle && bundle.unitsSeen ? Object.keys(bundle.unitsSeen).sort() : [], nextReportDue: due, nextCheck };
 }
