@@ -228,6 +228,14 @@ export function selectTitles({ catalog, long, state, overrides, mode, scope = "a
 
 /* ------------------------------------------------------------------ Merge in die Veroeffentlichung */
 /** Baseline + Fuellplaene -> naechste Projektion (rein). fills: Map securityId -> planTitle-Ergebnis + {evidence}. */
+/** Schranke: eine Fuellung aendert und entfernt nie einen bestehenden Schlusskurs; jeder neue Tag steht in filledDates. */
+export function assertOnlyAdded(before, after, filledDates, id = "") {
+  const now = new Map(after.map((p) => [p[0], p[1]])), filled = new Set(filledDates), had = new Set(before.map((p) => p[0]));
+  for (const [d, c] of before) if (now.get(d) !== c) throw Error("FILL_CHANGED_EXISTING_CLOSE:" + id);
+  for (const d of filled) if (had.has(d)) throw Error("FILL_MARKED_EXISTING_DAY:" + id);
+  for (const [d] of after) if (!had.has(d) && !filled.has(d)) throw Error("FILL_UNMARKED_DAY:" + id);
+}
+
 export function mergeFill({ baseline, fills, now }) {
   const catalog = structuredClone(baseline.catalog);
   const files = { series: new Map(), long: new Map() }, rows = [];
@@ -238,6 +246,7 @@ export function mergeFill({ baseline, fills, now }) {
     const { points, segments } = plan;
     const lastDate = points.at(-1)[0];
     if (lastDate !== long.points.at(-1)[0] || points[0][0] !== long.points[0][0]) throw Error("FILL_CHANGED_SERIES_ENDS:" + s.securityId);
+    assertOnlyAdded(long.points, points, plan.filledDates, s.securityId);
     const evidence = { version: VERSION, provider: "FISCAL_AI", companyKey: plan.companyKey, fiscalResponseSha256: plan.fiscalResponseSha256, filledDatesSha256: hash(plan.filledDates), rules: RULES };
     const fillMeta = { kind: "FISCAL_CLOSE_GAP_FILL", version: VERSION, provider: "FISCAL_AI", via: "FIRECRAWL_ALEXANDRIA", method: "RATIO_BRIDGED_CLOSE", closeOnly: true, evaluatedAt: now };
     const sourceInputSha256 = hash({ previous: maxOld.sourceInputSha256, fill: evidence });
