@@ -35,7 +35,7 @@ import {
 } from "./company-logos-web.mjs";
 import {
   USER_AGENT, THUMB_WIDTH, SPARQL_BY_CIK, SPARQL_BY_TICKER, SPARQL_SITE_BY_CIK, SPARQL_SITE_BY_TICKER, MIME_EXT,
-  collectItems, matchUniverse, checkLicense, safeSymbol, entityToItem, matchByName, searchName, nativeEuropeLogoMembers,
+  collectItems, matchUniverse, checkLicense, safeSymbol, entityToItem, matchByName, searchName, nativeEuropeLogoMembers, europeLogoMembers, sparqlEuropeIds,
   neueTitel, neueZuerst, watchFortschreiben
 } from "./company-logos-lib.mjs";
 
@@ -254,6 +254,16 @@ const universe = search.entries
   .map((e) => ({ symbol: e.s, name: e.n || e.s, cik: cikOf.get(e.s) || null }));
 const nativeMembers=nativeEuropeLogoMembers(readJson(join(root,'discover/data/europe/catalog.json'),{}));
 for(const member of nativeMembers)if(!universe.some(x=>x.symbol===member.symbol)&&!exclusions[member.symbol]&&(!ONLY||ONLY.has(member.symbol)))universe.push(member);
+/* Europa (Owner 19.12.2026): jeder gepruefte Titel des Europa-Katalogs, Emittent ueber ISIN/LEI (Wikidata),
+   Logo aus Commons, sonst Icon der offiziellen Website - dieselben Regeln und dieselbe Sichtpruefung wie US. */
+const europeMembers = europeLogoMembers(readJson(join(root, "discover/data/europe/catalog.json"), {}));
+for (const member of europeMembers) {
+  if (exclusions[member.symbol] || (ONLY && !ONLY.has(member.symbol))) continue;
+  const vorhanden = universe.find((x) => x.symbol === member.symbol);
+  if (vorhanden) Object.assign(vorhanden, { isin: member.isin, lei: member.lei, europe: member.europe, indexes: member.indexes });
+  else universe.push(member);
+}
+const europeOf = new Map(universe.filter((r) => r.europe).map((r) => [r.symbol, r.europe]));
 /* Neue Titel zuerst (Auftrag 22.11.2026): was der vorige Lauf nicht kannte, die Kurzhistorie-Titel und die
    Beobachtungsliste. "Bekannt" = im vorigen Lauf mit Logo (index.json) oder mit Grund (missing.json). */
 const vorigeIndex = readJson(join(REAL_OUT, "index.json"), null), vorigeFehlend = readJson(join(REAL_OUT, "missing.json"), null);
@@ -297,19 +307,24 @@ const INDEX_MITGLIEDER = { SP500: new Set(), NDX: new Set(), DJIA: new Set(), MS
   } catch (e) { console.log("     MSCI-World-Bestand nicht erreichbar:", e.message); }
   console.log("     Index-Titel im Universum:", Object.entries(INDEX_MITGLIEDER).map(([k, v]) => k + " " + v.size).join(", "));
 }
+/* Deutsche Leitindizes aus dem Europa-Katalog (Mitgliedschaft je Titel). */
+for (const id of ["DAX", "MDAX", "SDAX", "TecDAX"]) {
+  INDEX_MITGLIEDER[id] = new Set(universe.filter((r) => r.europe && (r.indexes || []).includes(id)).map((r) => r.symbol));
+}
 const PRIORITAET = new Set(Object.values(INDEX_MITGLIEDER).flatMap((v) => [...v]));
 
 /* ------------------------------------------------------------- Wikidata */
 console.log("1/3  Wikidata: Logos ueber CIK und Ticker …");
 const items = collectItems(await sparql(SPARQL_BY_CIK));
 collectItems(await sparql(SPARQL_BY_TICKER), items);
+for (const q of sparqlEuropeIds(universe.filter((r) => r.europe), { logo: true })) collectItems(await sparql(q), items);
 const { matches, reasons } = matchUniverse(universe, items);
 console.log(`     ${items.size} Items mit Logo, ${matches.size} Titel ueber CIK/Ticker zugeordnet`);
 
 /* Namens-Weg: nur fuer Titel, zu denen Wikidata bisher gar nichts kennt -
    ein Titel mit widersprechendem Treffer bleibt ohne Logo. */
 if (!args["no-name-search"]) {
-  const offen = universe.filter((r) => reasons.get(r.symbol) === "KEIN_WIKIDATA_LOGO" && r.name && r.name !== r.symbol).slice(0, LIMIT);
+  const offen = universe.filter((r) => !r.europe && reasons.get(r.symbol) === "KEIN_WIKIDATA_LOGO" && r.name && r.name !== r.symbol).slice(0, LIMIT);
   console.log(`     Namenssuche fuer ${offen.length} Titel …`);
   /* Suchergebnisse bleiben im Zwischenspeicher (name-search.json): Wikidata
      bremst bei Tausenden Suchen hintereinander (429), und ein gebremster Lauf
@@ -473,6 +488,7 @@ if (!args["no-web"] && !DRY) {
     /* Website: Wikidata (CIK, Ticker, Name), sonst SEC-Stammdaten. */
     const siteItems = collectItems(await sparql(SPARQL_SITE_BY_CIK));
     collectItems(await sparql(SPARQL_SITE_BY_TICKER), siteItems);
+    for (const q of sparqlEuropeIds(ohne.filter((r) => r.europe), { logo: false })) collectItems(await sparql(q), siteItems);
     const siteMatches = matchUniverse(ohne, siteItems).matches;
     const siteOf = new Map();
     /* Von Hand gepflegte Adressen gehen vor (discover/config/logo-sites.json). */
@@ -661,6 +677,8 @@ for (const c of Object.values(credits)) if (!c.wide) delete c.wide;
    ungesehenes Bild neben einer Aktie (Unterschriften, Partnerlogos, Fotos). */
 const FREIGABE = readJson(join(root, "discover", "config", "logo-reviewed.json"), { symbols: {} }).symbols || {};
 for(const member of nativeMembers)if(credits[member.symbol]&&credits[member.symbol].source==='WEBSITE')credits[member.symbol].nativeIssuerBinding=member.nativeIssuerBinding;
+/* Emittentenbindung der Europa-Titel: nur ein Logo mit dieser Bindung uebernimmt der Europa-Erzeuger in den Katalog. */
+for (const [sym, e] of europeOf) if (credits[sym]) credits[sym].europeIssuer = { securityId: e.securityId, isin: e.isin, companyId: e.companyId };
 const wartend = [];
 for (const [sym, c] of Object.entries(credits)) {
   if (files[sym] && FREIGABE[sym] !== c.sha1) {
