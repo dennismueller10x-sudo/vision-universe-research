@@ -35,12 +35,19 @@
     var stand = u.asOf ? C.dateShort(u.asOf) : "unbekannt";
     var pc = u.productComposition && u.productComposition.labels ? u.productComposition : null;
 
+    /* Steckbrief (Owner 19.12.2026); vu-info.js lädt nur auf dieser Seite (Discover-Budget). Die Quellenangaben bleiben darunter. */
+    var steckSlot = el("div", { class: "dx-daten-steck" });
+    var STECK = { tags: [["amt", "SEC-Meldungen"], ["trend", "Tagesschluss"], ["uhr", "5-Minuten-Kurse"], ["leute", "Alle US-Aktien"]],
+      ablauf: { h: "Jeden Tag", steps: ["Kurse holen", "Prüfen", "Sammlungen bauen"] },
+      features: { h: "Was du bekommst", items: [["doc", "Offene Quelle", "Jede Zahl mit Herkunft"], ["kal", "Mit Datum", "Wie alt jede Zahl ist"], ["pruef", "Nichts geraten", "Fehlt etwas, steht es da"], ["neu", "Täglich neu", "Nach US-Handelsschluss"]] } };
+    function fill() { steckSlot.innerHTML = global.VUInfo.steckbrief(STECK); }
+    if (global.VUInfo && global.VUInfo.steckbrief) fill();
+    else if (typeof document !== "undefined") { var sc = document.createElement("script"); sc.src = "/assets/vu-info.js"; sc.onload = function () { if (global.VUInfo) fill(); }; document.head.appendChild(sc); }
     var seite = el("main", { class: "dx-page dx-daten" }, [
       el("a", { class: "dx-back", href: "#/", text: "← Discover" }),
       el("h1", { text: "Daten & Quellen" }),
-      el("p", { class: "dx-daten-lead", text: "Woher die Kurse, Verläufe und Geschäftszahlen auf Discover kommen, wie oft sie erneuert werden, " +
-        "wie alt sie sein dürfen und nach welchen Regeln daraus Sammlungen entstehen. Nichts auf den Seiten wird geschätzt oder erfunden; " +
-        "was fehlt, fehlt sichtbar." }),
+      el("p", { class: "dx-daten-lead", text: "Belegte Quellen. Nichts geschätzt." }),
+      steckSlot,
 
       abschnitt("markt", "Marktdaten (Tagesschlusskurse)", [
         absatz("Kursreihen, Renditen, Jahreshochs und Scores beruhen auf Tagesschlusskursen des Produktuniversums (" +
@@ -112,6 +119,12 @@
         absatz(meta.disclaimer || "Discover zeigt Kursverhalten, keine Anlageempfehlung.")
       ])
     ]);
+    /* Quellen, Lizenz und Regeln bleiben vollständig, aber zugeklappt (Owner 19.12.2026). */
+    if (typeof document !== "undefined") {
+      var deep = el("details", { class: "dx-daten-deep", style: "margin-top:24px" }, [el("summary", { text: "Alle Angaben im Detail +", style: "cursor:pointer;font-size:18px;font-weight:800;padding:14px 0;list-style:none" })]);
+      Array.prototype.slice.call(seite.querySelectorAll(".dx-daten-abschnitt")).forEach(function (n) { deep.appendChild(n); });
+      seite.appendChild(deep);
+    }
     return seite;
   }
 
