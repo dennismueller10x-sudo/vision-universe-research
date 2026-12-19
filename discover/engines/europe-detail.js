@@ -162,6 +162,48 @@
     return Object.keys(out).length ? out : null;
   }
 
+  /* Ergänzte Schlusskurse (europe-close-fill-1): nur Schlusskurs, ohne Hoch und Tief. Gezählt werden nur Tage, die in der Reihe stehen. */
+  function closeFill(provenance, points) {
+    var f = provenance && provenance.fill;
+    if (!f || f.closeOnly !== true || !Array.isArray(f.dates) || !f.dates.length) return null;
+    var have = {};
+    (Array.isArray(points) ? points : []).forEach(function (p) { var d = Array.isArray(p) ? p[0] : p && p.date; if (d) have[d] = true; });
+    var dates = f.dates.filter(function (d) { return have[d]; }).sort();
+    return dates.length ? { closeOnly: true, count: dates.length, dates: dates } : null;
+  }
+
+  /* Bewertung zum aktuellen Schluss (Owner 19.12.2026): Die Datei friert KGV, KUV und Börsenwert am Abruftag ein (price.value).
+     Liegt ein späterer Schluss in derselben Währung vor, werden die Kennzahlen mit diesem Kurs neu gerechnet; Gewinn, Umsatz
+     und Aktienzahl bleiben die der Datei. Stufe nach valuation.context.rule (> 1,5 × Median hoch, < 0,67 × Median niedrig). */
+  var STUFE_LABEL = { hoch: "Deutlich höher bewertet als der europäische Markt", niedrig: "Günstiger bewertet als der europäische Markt", mittel: "Im Bereich des europäischen Markts" };
+  function repriceValuation(fundamentals, fetchPrice, close) {
+    var v = fundamentals && fundamentals.valuation;
+    if (!v || v.available === false || !fetchPrice || !isNum(fetchPrice.value) || fetchPrice.value <= 0 || !close || !isNum(close.value) || close.value <= 0) return fundamentals;
+    if (!close.date || !fetchPrice.date || close.date <= fetchPrice.date) return fundamentals;
+    if (fetchPrice.currency && close.currency && fetchPrice.currency !== close.currency) return fundamentals;
+    var k = close.value / fetchPrice.value, w = JSON.parse(JSON.stringify(v));
+    w.price = close.value;
+    w.priceDate = close.date;
+    if (w.marketCap && isNum(w.marketCap.shares)) w.marketCap.value = Math.round(w.marketCap.shares * close.value);
+    else if (w.marketCap && isNum(w.marketCap.value)) w.marketCap.value = Math.round(w.marketCap.value * k);
+    if (w.ps && isNum(w.ps.value)) w.ps.value = w.ps.value * k;
+    if (w.fcfYield && isNum(w.fcfYield.value)) w.fcfYield.value = w.fcfYield.value / k;
+    if (w.pe && isNum(w.pe.value)) w.pe.value = isNum(w.pe.eps) && w.pe.eps > 0 ? close.value / w.pe.eps : w.pe.value * k;
+    var med = w.relative && w.relative.peMedian;
+    if (w.relative && isNum(med) && med > 0 && w.pe && isNum(w.pe.value) && w.pe.value > 0) {
+      var q = w.pe.value / med, stufe = q > 1.5 ? "hoch" : q < 0.67 ? "niedrig" : "mittel";
+      w.relative.peVsMedian = q;
+      w.relative.stufe = stufe;
+      w.relative.label = STUFE_LABEL[stufe];
+    }
+    return Object.assign({}, fundamentals, { valuation: w });
+  }
+  function lastClose(points) {
+    var p = Array.isArray(points) && points.length ? points[points.length - 1] : null;
+    var d = Array.isArray(p) ? p[0] : p && p.date, c = Array.isArray(p) ? p[1] : p && (p.close != null ? p.close : p.value);
+    return d && isNum(c) ? { date: d, value: c } : null;
+  }
+
   /**
    * Die Europa-Projektion um die Felder der US-Aktiendatei ergaenzen.
    * @param {Object} stock Projektion aus europe-product.js
@@ -187,10 +229,14 @@
       s.zeitachse = K.zeitachse(s);
       s.jahresspanne = K.jahresspanne(s);
     }
+    if (o.provenance !== undefined) s.closeFill = closeFill(o.provenance, o.points || (s.priceSeries && s.priceSeries.points));
     if (o.indexes) s.indexMemberships = indexMemberships(o.indexes);
     var f = fundamentalsFrom(o.fundamentalsDoc, s.securityId);
     if (f) {
       Object.keys(f).forEach(function (k) { s[k] = f[k]; });
+      var src = o.fundamentalsDoc && (o.fundamentalsDoc.data || o.fundamentalsDoc), c = lastClose(o.points || (s.priceSeries && s.priceSeries.points));
+      if (c) c.currency = s.currency || (s.priceSeries && s.priceSeries.currency) || null;
+      s.fundamentals = repriceValuation(s.fundamentals, src && src.price, c);
       if (s.fundamentals && s.fundamentals.available !== false && K) s.plain = K.karte(s, {});
     }
     /* Die Seite rechnet Veränderungen über Lücken nur, wenn der gezeichnete Zeitraum keinen ungeklärten Sprung enthält (gapJumps). */
@@ -200,5 +246,5 @@
   }
 
   return { VERSION: VERSION, metricsFromCloses: metricsFromCloses, performancePath: performancePath, indexMemberships: indexMemberships,
-    fundamentalsFrom: fundamentalsFrom, enrich: enrich, gapJumps: gapJumps, monthsBack: monthsBack, TOLERANCE_DAYS: TOLERANCE_DAYS };
+    fundamentalsFrom: fundamentalsFrom, closeFill: closeFill, repriceValuation: repriceValuation, enrich: enrich, gapJumps: gapJumps, monthsBack: monthsBack, TOLERANCE_DAYS: TOLERANCE_DAYS };
 });

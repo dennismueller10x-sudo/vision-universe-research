@@ -148,7 +148,7 @@
       grid.querySelectorAll('.dx-poster').forEach(card=>card.removeAttribute('aria-label'));
       document.title=(germany?'Deutsche Aktien':'Europäische Aktien')+' — Discover — Vision Universe®';
       const chips=el('nav',{class:'vu-chips','aria-label':'Auswahl','data-europe-filter':''},[['all','Ganz Europa'],['de','Deutschland']].map(([k,label])=>el('a',{class:'vu-chip',href:'#/c/EUROPE/'+k,text:label,'aria-current':(k==='de')===germany?'page':null})));
-      root.append(el('h1',{text:germany?'Deutsche Aktien':result.data.title}),el('p',{class:'v2-lead',text:result.data.total+' Aktien · '+(germany?'Unternehmen mit Sitz in Deutschland, Kurse in Euro. Tagesschlusskurse · unbereinigt.':result.data.rule)+' Lücken in der Kursreihe bleiben offen.'}),chips,grid);
+      root.append(el('h1',{text:germany?'Deutsche Aktien':result.data.title}),el('p',{class:'v2-lead',text:result.data.total+' Aktien · '+(germany?'Unternehmen mit Sitz in Deutschland, Kurse in Euro. Tagesschlusskurse · unbereinigt.':result.data.rule)+' Einzelne fehlende Schlusskurse sind aus einer zweiten Quelle ergänzt (nur Schlusskurs), längere Lücken bleiben offen.'}),chips,grid);
       // Nicht freigegebene Aktien bleiben sichtbar, gekennzeichnet und ohne Kurs.
       const held=el('section',{class:'v2-watch-list','aria-label':'Aktien ohne geprüfte aktuelle Kurse','data-europe-withheld':''},[el('h2',{text:'Ohne geprüfte aktuelle Kurse'})]);
       const addHeld=list=>{(list||[]).forEach(w=>held.append(withheldRow(w)));held.hidden=held.childElementCount<2;};

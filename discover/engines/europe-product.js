@@ -143,7 +143,7 @@
         /* Kennzahlen, Klartext und Indizes wie auf der US-Seite (nur die Aktienseite; Karten und Listen bleiben unverändert). */
         const base=projection(found.data),E=detailEngine();
         let data=base;
-        if(E&&typeof E.enrich==='function'){try{data=E.enrich(base,{points:found.data.chart.data.points,indexes:Array.isArray(indexes[id])?indexes[id]:[]});}catch(_){data=base;}}
+        if(E&&typeof E.enrich==='function'){try{data=E.enrich(base,{points:found.data.chart.data.points,provenance:found.data.chart.data.provenance||null,indexes:Array.isArray(indexes[id])?indexes[id]:[]});}catch(_){data=base;}}
         return available(data,found.data.price.date);
       }
       const notice=await anyAdmitted()?await withheld(id):null;return notice?Object.assign(found,{reason:blocked.has(id)?'PUBLICATION_BLOCKED':found.reason,withheld:notice}):found;

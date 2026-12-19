@@ -91,3 +91,29 @@ test('ED6 ungeklärter Sprung über eine Lücke (> 25 %): Renditen über die Lü
   const detail=readFileSync(new URL('../ui/detail.js',import.meta.url),'utf8');
   assert.match(detail,/state\.detail\.performanceAcrossGaps === true && !!D\.EuropeDetail && D\.EuropeDetail\.gapJumps\(sel\.points\)\.length === 0/);
 });
+
+test('ED7 ergänzte Schlusskurse (provenance.fill): Anzahl nur für Tage in der Reihe, Fußnote ohne Quellennamen',()=>{
+  const p=series();
+  const f=E.closeFill({fill:{closeOnly:true,dates:[p[3][0],p[4][0],'1999-01-04']}},p);
+  assert.deepEqual(f,{closeOnly:true,count:2,dates:[p[3][0],p[4][0]]});
+  assert.equal(E.closeFill({fill:{closeOnly:false,dates:[p[3][0]]}},p),null);
+  assert.equal(E.closeFill(null,p),null);
+  const s=E.enrich({securityId:'ref_X',region:'EUROPE',priceSeries:{points:p}},{points:p,provenance:{fill:{closeOnly:true,dates:[p[3][0]]}}});
+  assert.equal(s.closeFill.count,1);
+  assert.equal(E.enrich(s,{}).closeFill.count,1,'zweites enrich (Geschäftszahlen) behält die Kennzeichnung');
+  const page=readFileSync(new URL('../detail.js',import.meta.url),'utf8');
+  assert.doesNotMatch(page,/es wird nichts aufgefüllt/);
+  assert.match(page,/europeFillNote\(detail\.closeFill\)/);
+  assert.match(page,/ohne Hoch und Tief/);
+  assert.doesNotMatch(page,/Fiscal/);
+});
+
+test('ED8 Bewertung zum aktuellen Schluss: KGV, KUV, Börsenwert und Stufe neu, nur bei späterem Schluss in gleicher Währung',()=>{
+  const fund={valuation:{available:true,price:100,marketCap:{value:1e9,shares:1e7},ps:{value:2},fcfYield:{value:0.05},pe:{value:20,eps:5},relative:{peMedian:16,stufe:'mittel',peVsMedian:1.25}}};
+  const r=E.repriceValuation(fund,{value:100,date:'2026-12-18',currency:'EUR'},{value:130,date:'2026-12-21',currency:'EUR'}).valuation;
+  assert.equal(r.pe.value,26);assert.ok(Math.abs(r.ps.value-2.6)<1e-9);assert.equal(r.marketCap.value,1.3e9);
+  assert.ok(Math.abs(r.fcfYield.value-0.05/1.3)<1e-12);assert.equal(r.relative.stufe,'hoch');assert.equal(r.relative.peMedian,16,'Europa-Median bleibt');
+  assert.equal(fund.valuation.pe.value,20,'Eingabe unverändert');
+  assert.equal(E.repriceValuation(fund,{value:100,date:'2026-12-18'},{value:130,date:'2026-12-18'}),fund,'gleicher Tag: unverändert');
+  assert.equal(E.repriceValuation(fund,{value:100,date:'2026-12-18',currency:'EUR'},{value:130,date:'2026-12-21',currency:'CHF'}),fund,'andere Währung: unverändert');
+});
