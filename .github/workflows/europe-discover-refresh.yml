@@ -259,10 +259,7 @@ jobs:
           set -euo pipefail
           f="${RUNNER_TEMP}/europe-admission-report.json"
           if [ ! -f "$f" ]; then echo "no run report"; exit 0; fi
-          node -e 'const r=require(process.argv[1]),q=(r.run||{}).quota||{};const lines=["### Europe-Aufnahme","","Universum: "+JSON.stringify(r.universe)+", Requests "+(r.run||{}).requests+", abgerechnet "+(r.run||{}).actualBilledCredits+", Kontingent "+q.remaining+" / "+q.limit,"","Aufgenommen ("+(r.admitted||[]).length+"):",...(r.admitted||[]).map(a=>"- "+a.securityId+" "+a.isin+" "+a.firstDate+".."+a.lastDate+" ("+a.observations+")"),"","Nicht aufgenommen ("+(r.rejected||[]).length+"):",...(r.rejected||[]).map(x=>"- "+x.isin+" "+(x.name||"")+" "+(x.providerSymbol||"")+": "+x.reason+(x.admissionReasons?" "+x.admissionReasons.join(","):"")+(x.reasonCodes?" "+x.reasonCodes.join(","):""))];console.log(lines.join("
-"));require("fs").appendFileSync(process.env.GITHUB_STEP_SUMMARY,lines.join("
-")+"
-");' "$f"
+          node -e 'const r=require(process.argv[1]),q=(r.run||{}).quota||{};const lines=["### Europe-Aufnahme","","Universum: "+JSON.stringify(r.universe)+", Requests "+(r.run||{}).requests+", abgerechnet "+(r.run||{}).actualBilledCredits+", Kontingent "+q.remaining+" / "+q.limit,"","Aufgenommen ("+(r.admitted||[]).length+"):",...(r.admitted||[]).map(a=>"- "+a.securityId+" "+a.isin+" "+a.firstDate+".."+a.lastDate+" ("+a.observations+")"),"","Nicht aufgenommen ("+(r.rejected||[]).length+"):",...(r.rejected||[]).map(x=>"- "+x.isin+" "+(x.name||"")+" "+(x.providerSymbol||"")+": "+x.reason+(x.admissionReasons?" "+x.admissionReasons.join(","):"")+(x.reasonCodes?" "+x.reasonCodes.join(","):""))];console.log(lines.join("\n"));require("fs").appendFileSync(process.env.GITHUB_STEP_SUMMARY,lines.join("\n")+"\n");' "$f"
       - name: Globale Suche und Startseite aus der neuen Veroeffentlichung (Erzeuger)
         if: steps.admission.outcome == 'success'
         run: node scripts/discover/global-search-index.mjs
