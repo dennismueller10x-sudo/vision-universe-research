@@ -1,0 +1,22 @@
+{
+  "schema": "vu-fiscal-display-rights-1",
+  "provider": "FISCAL_AI",
+  "via": "FIRECRAWL_ALEXANDRIA",
+  "status": "CONFIRMED_BY_OWNER",
+  "source": "OWNER_DECISION",
+  "evidenceRef": "vu-rights-fiscal-owner-2026-12-19",
+  "recordedAt": "2026-12-19T16:00:00Z",
+  "licence": "Firecrawl Alexandria Schedule D-1.0.0 (Fiscal.ai): display of the data in the customer's own application, including public pages, permitted; no attribution required. Prohibited: making the raw data available as a dataset, systematic caching or storage beyond operating the application, use for AI/ML training.",
+  "display": true,
+  "commercial": true,
+  "attributionRequired": false,
+  "dataPaths": ["STANDARDIZED_FINANCIAL_STATEMENTS"],
+  "permittedUse": "NORMALIZED_PRODUCT_DISPLAY",
+  "rawRedistribution": false,
+  "products": ["Discover Europe (Aktienseite: Fundamentals, Hook, Geschaeftszahlen, Kennzahlen f_*)"],
+  "scope": "Derived display projection per European security (discover/data/europe/fundamentals/<securityId>.json), produced by scripts/firecrawl/europe-fundamentals.mjs. Provider responses and the intermediate normalized bundle stay in the run's memory; they are never written, committed or uploaded as Actions artifacts (the repository and its artifacts are public).",
+  "ownerStatement": "Fiscal.ai ueber Firecrawl Alexandria als Quelle fuer europaeische Fundamentaldaten freigegeben (Owner 19.12.2026); ersetzt fuer diesen Zweck die Regel 'keine weiteren Datenanbieter' vom 05.11.2026.",
+  "evidenceLimit": "Owner decision recorded from the instruction of 19.12.2026 together with the provider's published Schedule D; this registry does not claim an independently negotiated contract.",
+  "excluded": ["Provider RAW responses", "normalized intermediate bundles", "API credentials", "bulk dataset redistribution", "AI training", "Actions artifacts with provider values"],
+  "schedulesEnabled": false
+}
