@@ -36,7 +36,7 @@ import {
 import {
   USER_AGENT, THUMB_WIDTH, SPARQL_BY_CIK, SPARQL_BY_TICKER, SPARQL_SITE_BY_CIK, SPARQL_SITE_BY_TICKER, MIME_EXT,
   collectItems, matchUniverse, checkLicense, safeSymbol, entityToItem, matchByName, searchName, nativeEuropeLogoMembers, europeLogoMembers, sparqlEuropeIds,
-  neueTitel, neueZuerst, watchFortschreiben
+  neueTitel, neueZuerst, watchFortschreiben, eigeneDatei
 } from "./company-logos-lib.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -424,7 +424,7 @@ for (const [sym, m0] of kandidaten) {
     if (buf.length > 1024 * 1024) { reasons.set(sym, "ZU_GROSS"); continue; }
     if (SHARP) { const n = await normalizeLogo(buf, SHARP); buf = n.png; breit = n.wide; ratio = Math.round(n.ratio * 100) / 100; zielExt = "png"; }
     const path = "files/" + sym + "." + zielExt;
-    for (const f of readdirSync(FILES)) if (f.startsWith(sym + ".") && f !== sym + "." + zielExt) rmSync(join(FILES, f));
+    for (const f of readdirSync(FILES)) if (eigeneDatei(f, sym) && f !== sym + "." + zielExt) rmSync(join(FILES, f));
     writeFileSync(join(OUT, path), buf);
     files[sym] = path;
     credits[sym] = {
@@ -463,7 +463,7 @@ if (!args["no-web"] && !DRY) {
         const res = await toPng(buf, sharp, { logo: true });
         if (!res.png) { dbg(sym, "gewaehlt", url, res.reason); continue; }
         const path = "files/" + sym + ".png";
-        for (const f of readdirSync(FILES)) if (f.startsWith(sym + ".") && f !== sym + ".png") rmSync(join(FILES, f));
+        for (const f of readdirSync(FILES)) if (eigeneDatei(f, sym) && f !== sym + ".png") rmSync(join(FILES, f));
         writeFileSync(join(OUT, path), res.png);
         files[sym] = path;
         const basis = { path, wide: breitSchreiben(sym, res.wide), iconUrl: url, sha1: createHash("sha1").update(res.png).digest("hex"),
@@ -563,7 +563,7 @@ if (!args["no-web"] && !DRY) {
       if (generisch.has(sym)) { reasons.set(sym, "WEB_ICON_GENERISCH"); continue; }
       if (ic.alt) { files[sym] = ic.alt.path; credits[sym] = ic.alt; webBehalten++; continue; }
       const path = "files/" + sym + ".png";
-      for (const f of readdirSync(FILES)) if (f.startsWith(sym + ".") && f !== sym + ".png") rmSync(join(FILES, f));
+      for (const f of readdirSync(FILES)) if (eigeneDatei(f, sym) && f !== sym + ".png") rmSync(join(FILES, f));
       writeFileSync(join(OUT, path), ic.png);
       files[sym] = path;
       credits[sym] = { source: "WEBSITE", path, wide: breitSchreiben(sym, ic.wide), page: ic.site.url, host: ic.site.host, iconUrl: ic.iconUrl,
@@ -614,7 +614,7 @@ if (!args["no-web"] && !DRY) {
           }
           if (!treffer) { stat.ohneBild++; continue; }
           const path = "files/" + r.symbol + ".png";
-          for (const f of readdirSync(FILES)) if (f.startsWith(r.symbol + ".") && f !== r.symbol + ".png") rmSync(join(FILES, f));
+          for (const f of readdirSync(FILES)) if (eigeneDatei(f, r.symbol) && f !== r.symbol + ".png") rmSync(join(FILES, f));
           writeFileSync(join(OUT, path), treffer.png);
           files[r.symbol] = path;
           credits[r.symbol] = { source: "SEC_FILING", path, wide: breitSchreiben(r.symbol, treffer.wide), page: treffer.doc, iconUrl: treffer.url, form: treffer.form,

@@ -13,7 +13,7 @@ import {
 import {
   normalizeCik, commonsTitle, namesAgree, namesEqual, collectItems, pickLogo, matchUniverse, checkLicense, safeSymbol,
   entityToItem, matchByName, searchName, namesStrong, licenseCode, cleanAuthor,
-  neueTitel, neueZuerst, watchFortschreiben, europeLogoMembers, sparqlEuropeIds
+  neueTitel, neueZuerst, watchFortschreiben, europeLogoMembers, sparqlEuropeIds, eigeneDatei
 } from "../../scripts/discover/company-logos-lib.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -528,4 +528,13 @@ test("Beobachtungsliste: Logo -> raus; ohne Logo Zaehler, Alarm ab 2 Laeufen mit
   assert.deepEqual([r2.alarms[0].symbol, r2.alarms[0].reason, r2.alarms[0].nameMissing, r2.alarms[0].cikMissing], ["ANT", "NAME_ODER_CIK_WIDERSPRICHT", true, true]);
   const r3 = watchFortschreiben({ neu, watch: r2.watch, hatLogo: () => true, grund, universe: u, today: "2026-11-24" });
   assert.equal(Object.keys(r3.watch).length, 0);
+});
+
+test("Logo-Dateien: Aufraeumen trifft nur die Datei des Titels, nicht Europa-Ticker mit gleichem Praefix", () => {
+  assert.equal(eigeneDatei("MRK.png", "MRK"), true);
+  assert.equal(eigeneDatei("MRK.svg", "MRK"), true);
+  assert.equal(eigeneDatei("MRK.DE.png", "MRK"), false);
+  assert.equal(eigeneDatei("G.MI.png", "G"), false);
+  assert.equal(eigeneDatei("MRK.DE.png", "MRK.DE"), true);
+  assert.equal(eigeneDatei("BRK.B.png", "BRK"), false);
 });
