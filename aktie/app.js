@@ -310,11 +310,22 @@
       '<span class="ak-rx-row"><span class="ak-rx-play"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l11 7-11 7z"/></svg></span><span class="ak-rx-cta">Reel starten</span>' +
       (card ? '<span class="ak-rx-badge">✓ Gesammelt · ' + card.p + " Punkte</span>" : "") + "</span></button>";
   }
+  var cameForReel = (function () {
+    var r = routeOfHash();
+    if (!r || r.mod !== "reel" || !root.history || root.history.length < 2) return false;
+    try { var ref = new URL(doc.referrer); return ref.origin === root.location.origin && ref.pathname !== root.location.pathname; } catch (err) { return false; }
+  })();
   function openReel() {
     var st = state, reel = reelOf(st);
     if (!reel) return null;
     if (root.history && root.history.replaceState) root.history.replaceState(root.history.state, "", root.location.pathname + root.location.search + "#/" + st.ticker + "/reel");
-    return R.open(reel, { onClose: function () { clearContext(st.ticker); if (state === st) reelTeaser(); } });
+    /* Owner 19.12.2026: Kam man direkt aus einer anderen Seite ins Reel (z. B. „Reel des Tages“ in Discover), führt das X
+       dorthin zurück, nicht auf die Aktienseite. Danach (Reel von der Aktienseite aus geöffnet) bleibt man auf der Seite. */
+    var back = cameForReel; cameForReel = false;
+    return R.open(reel, { onClose: function () {
+      if (back) { root.history.back(); return; }
+      clearContext(st.ticker); if (state === st) reelTeaser();
+    } });
   }
   function loadReelContent(st) {
     if (!R) { st.reelReady = true; return; }
