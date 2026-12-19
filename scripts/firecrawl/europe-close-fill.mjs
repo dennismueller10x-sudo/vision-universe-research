@@ -288,7 +288,7 @@ export function mergeFill({ baseline, fills, now }) {
     if (!e.DISCOVER_ELIGIBLE) blocked.push({ securityId: s.securityId, ticker: l.ticker, mic: l.mic, ...Isolation.classify(null, null, e.discoverReasonCodes), admissionReasons: e.discoverReasonCodes });
   }
   const refresh = baseline.manifest.refresh || {};
-  const publication = Isolation.build(blocked, now, sha, refresh.preExcluded, refresh.delisted);
+  const publication = Isolation.build(blocked, now, sha, refresh.preExcluded, refresh.delisted, projected.securities.length);
   const flagged = new Map(publication.blocked.map((b) => [b.securityId, b]));
   for (const s of projected.securities) { const b = flagged.get(s.securityId); s.listings[0].discoverPublication = b ? { status: "BLOCKED", reasonClass: b.reasonClass, reasonCode: b.reasonCode } : { status: "ADMITTED" }; }
   const wrong = projected.securities.filter((s) => Admission.evaluate(s, s.listings[0], now).DISCOVER_ELIGIBLE === flagged.has(s.securityId)).map((s) => s.securityId);
