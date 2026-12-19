@@ -208,10 +208,14 @@
     return { mdd: mdd * 100, jahr: new Date(start + at * 7 * 864e5).getUTCFullYear(), seit: new Date(start).getUTCFullYear() };
   }
 
+  function famCount(g, L) {
+    if (!g || !g.isins || !L) return null;
+    return W.familien(g.isins.map(function (i) { return L.by[i]; }).filter(Boolean)).length;
+  }
   function korbCard(K, G, L) {
     var gs = K.ix.map(function (k) { return G[k]; }).filter(Boolean);
     if (!gs.length) return "";
-    var n = 0, ts = []; gs.forEach(function (g) { n += g.isins.length; g.isins.forEach(function (i) { var r = L.by[i]; if (r && isNum(r.t)) ts.push(r.t); }); });
+    var n = 0, ts = []; gs.forEach(function (g) { n += famCount(g, L) || 0; g.isins.forEach(function (i) { var r = L.by[i]; if (r && isNum(r.t)) ts.push(r.t); }); });
     var labels = gs.map(function (g) { return g.label; }).join(" · ");
     return '<a class="ew-korb" href="#/etfs/korb/' + K.k + '"><span class="ew-korb__t"><b>' + esc(K.t) + '</b><span>' + esc(K.s) + '</span><small>' + n + ' ETFs · ab ' + ter(ts.length ? Math.min.apply(null, ts) : null) + ' im Jahr · ' + esc(labels) + '</small></span><i aria-hidden="true">›</i></a>';
   }
@@ -368,7 +372,7 @@
         '<p class="ew-lead">' + nf(A.tradeRepublic) + ' bei Trade Republic, ' + nf(A.scalable) + ' bei Scalable, ' + nf(A.avd) + ' nach heutigem Stand fürs Altersvorsorgedepot zugelassen.</p>' + find() + chips(QUICK) + '</section>';
       var R = {}; S.reihen.forEach(function (r) { R[r.id] = r; });
       var groups = '<section class="ew-sec">' + head("Gleicher Index, viele Anbieter", { sub: "Derselbe Index, unterschiedliche Kosten, Größe und Wertentwicklung", href: "#/etfs/indizes", link: "Alle" }) +
-        '<div class="ew-grid2">' + S.gruppen.slice(0, 16).map(groupTile).join("") + '</div></section>';
+        '<div class="ew-grid2">' + S.gruppen.slice(0, 16).map(function (g) { return groupTile(g, famCount(G0[g.k], L0)); }).join("") + '</div></section>';
       var themes = '<section class="ew-sec">' + head("Themen", { sub: "Median der Wertentwicklung über 1 Jahr, Anteil im Plus", href: "#/etfs?th=*" }) + '<div class="ew-rail" role="list" aria-label="Themen">' +
         S.themen.map(themeTile).join("") + '</div></section>';
       var order = ["re-welt", "re-usa", "quant", "kosten", "re-europa", "re-deutschland", "re-em", "dividende", "esg", "anleihen", "geldmarkt", "re-japan", "re-asien", "re-china", "re-indien", "immo", "neu", "nurtr"];
@@ -385,8 +389,8 @@
     }).catch(fail);
   };
   function tool(href, t, s) { return '<a class="ew-tool" href="' + href + '"><b>' + esc(t) + '</b><span>' + esc(s) + '</span><i aria-hidden="true">›</i></a>'; }
-  function groupTile(g) {
-    return '<a class="ew-gt" href="#/etfs/index/' + esc(g.k) + '"><span class="ew-gt__t"><b>' + esc(g.label) + '</b><small>' + g.n + ' ETFs · ' + g.anbieter + ' Anbieter · ab ' + ter(g.tMin) + '</small></span><span class="ew-gt__s">' + spark(g.spark, 64, 30) + '</span></a>';
+  function groupTile(g, nf0) {
+    return '<a class="ew-gt" href="#/etfs/index/' + esc(g.k) + '"><span class="ew-gt__t"><b>' + esc(g.label) + '</b><small>' + (nf0 || g.n) + ' ETFs · ' + g.anbieter + ' Anbieter · ab ' + ter(g.tMin) + '</small></span><span class="ew-gt__s">' + spark(g.spark, 64, 30) + '</span></a>';
   }
   function themeTile(t) {
     var share = t.mitP ? Math.round(t.plus / t.mitP * 100) : 0;
@@ -528,8 +532,9 @@
 
   W.indizes = function () {
     var root = render(loading(), DM_BASE);
-    W.start().then(function (S) {
-      root.querySelector(".ew").innerHTML = '<section class="ew-listhead"><a class="ew-back" href="#/etfs">‹ ETF-Welt</a><h1 class="ew-lt">Gleicher Index, viele Anbieter</h1><p class="ew-lead">Alle Indizes, die mehrere Anbieter abbilden.</p></section><div class="ew-grid2">' + S.gruppen.map(groupTile).join("") + '</div>';
+    Promise.all([W.start(), W.liste(), W.gruppen()]).then(function (res) {
+      var S = res[0], L0 = res[1], G0 = {}; res[2].index.forEach(function (g) { G0[g.k] = g; });
+      root.querySelector(".ew").innerHTML = '<section class="ew-listhead"><a class="ew-back" href="#/etfs">‹ ETF-Welt</a><h1 class="ew-lt">Gleicher Index, viele Anbieter</h1><p class="ew-lead">Alle Indizes, die mehrere Anbieter abbilden.</p></section><div class="ew-grid2">' + S.gruppen.map(function (g) { return groupTile(g, famCount(G0[g.k], L0)); }).join("") + '</div>';
     }).catch(fail);
   };
 
