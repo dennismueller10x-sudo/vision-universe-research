@@ -106,9 +106,6 @@
   .ki .ki-split{gap:24px}
   .ki .ki-waffel{max-width:220px}
   .ki .ki-text{font-size:17px}
-  .ki .ki-chart:has(.ki-svg){overflow-x:auto;-webkit-overflow-scrolling:touch}
-  .ki .ki-svg{min-width:660px}
-  .ki .ki-chart:has(.ki-svg)::after{content:"← wischen →";display:block;font-size:12px;font-weight:700;color:var(--mr-mute);margin-top:6px;position:sticky;left:0}
   .ki .ki-trends thead{display:none}
   .ki .ki-trends,.ki .ki-trends tbody,.ki .ki-trends tr,.ki .ki-trends td{display:block;width:100%}
   .ki .ki-trends tr{border-bottom:1.5px solid var(--mr-hair);padding:12px 0}
@@ -164,12 +161,9 @@
   .ki .ki-fotos{grid-template-columns:1fr}
   .ki .ki-ant{padding:18px 14px}
   .ki .ki-ant-z{grid-template-columns:1fr 1fr}
-  .ki .ki-ant-c .ki-svg{min-width:560px}
   .ki .ki-pdf-box{flex-direction:column;align-items:flex-start}
-  .ki .ki-chart:has(.ki-svg) .ki-kt{position:sticky;left:0}
 }
 .ki .ki-schmal{max-width:560px;margin:0 auto}
-@media (max-width:760px){.ki .ki-schmal .ki-svg{min-width:0}.ki .ki-chart:has(.ki-schmal)::after{display:none}}
 .ki .ki-hl .ki-rang-b span{background:var(--mr-lime);box-shadow:inset 0 0 0 2px #000}
 .ki-teaser .ki-teaser-bild img{width:100%;max-width:520px;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:22px;display:block}
 
@@ -292,6 +286,15 @@
 .ki .ki-app-bald{font-size:13px;color:#bbb;font-weight:700;margin:18px 0 0}
 @media (max-width:1100px){.ki .ki-mods{grid-template-columns:repeat(4,1fr)}}
 @media (max-width:760px){
-  .ki .ki-mods{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin:0 -20px;padding:0 20px 6px}
-  .ki .ki-mod{flex:0 0 46%;scroll-snap-align:start;height:290px}
+  .ki .ki-mods{grid-template-columns:1fr 1fr;gap:10px}
+  .ki .ki-mod{height:236px}
+  .ki .ki-mod b{font-size:14px;min-height:32px}
+}
+
+/* Handy (Owner 19.12.2026): keine Grafik zum Wischen. Jede Grafik hat eine eigene Handy-Fassung (.ki-svg-m) in Bildschirmbreite. */
+.ki .ki-svg-m{display:none!important}
+@media (max-width:760px){
+  .ki .ki-svg-d{display:none!important}
+  .ki .ki-svg-m{display:block!important;width:100%;min-width:0}
+  .ki .ki-ant-c{overflow:visible}
 }
