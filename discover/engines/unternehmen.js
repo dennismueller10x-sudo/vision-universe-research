@@ -197,9 +197,9 @@
   }
   /* Ein Verhaeltnis zum Dollarkurs nur, wenn Gewinn je Aktie, Gewinn und
      Umsatz alle in USD stehen - jede Abweichung haelt es zurueck. */
-  function nurDollar(model) {
-    var u = (model && model.units) || {};
-    return [u.eps_diluted, u.net_income, u.revenue].every(function (e) { var w = waehrungVon(e); return w === null || w === "USD"; });
+  function nurDollar(model, preisWaehrung) {
+    var u = (model && model.units) || {}, soll = preisWaehrung || "USD";
+    return [u.eps_diluted, u.net_income, u.revenue].every(function (e) { var w = waehrungVon(e); return w === null || w === soll; });
   }
 
   /* Nur Quartale: jüngstes Quartal mit Umsatz und Ergebnis, dazu das gleiche Quartal des Vorjahres, wenn es vorliegt. */
@@ -306,13 +306,18 @@
        (build-discover-data.mjs, shareBasis: NON_USD_REPORTING): zurueckhalten,
        nicht umrechnen - ADR-Verhaeltnis und Wechselkurs der Periode liegen
        hier nicht vor. */
+    /* Europa (19.12.2026): opt.preisWaehrung nennt die Waehrung des Kurses (Xetra: EUR). Dann gilt dieselbe Regel
+       gegen diese Waehrung; ohne Angabe bleibt alles beim Dollar. */
+    var preisWaehrung = opt.preisWaehrung || "USD";
+    /* Grund der Zurueckhaltung: beim Dollarkurs wie bisher NON_USD_REPORTING, sonst REPORTING_CURRENCY_MISMATCH. */
+    var fremdGrund = ({ USD: STATUS.NON_USD_REPORTING })[preisWaehrung] || "REPORTING_CURRENCY_MISMATCH";
     var waehrung = berichtswaehrung(model);
-    var fremd = !nurDollar(model);
+    var fremd = !nurDollar(model, preisWaehrung);
     var kgv = null, kgvStatus = STATUS.SOURCE_MISSING;
     if (!isNum(opt.preis)) {
       kgvStatus = opt.preisStatus === STATUS.WITHHELD_REDISTRIBUTION ? STATUS.WITHHELD_REDISTRIBUTION : STATUS.SOURCE_MISSING;
     } else if (fremd) {
-      kgvStatus = STATUS.NON_USD_REPORTING;
+      kgvStatus = fremdGrund;
     } else if (!isNum(gewinnJeAktie) || gewinnJeAktie <= 0) {
       kgvStatus = STATUS.SOURCE_MISSING;
     } else { kgv = opt.preis / gewinnJeAktie; kgvStatus = STATUS.CALCULATED; }
@@ -321,19 +326,19 @@
     var divRow = jahr("dividends_paid", latestFy);
     var divRendite = null, divStatus = STATUS.SOURCE_MISSING;
     if (divRow && fremd) {
-      divStatus = STATUS.NON_USD_REPORTING;
+      divStatus = fremdGrund;
     } else if (divRow && isNum(opt.preis) && isNum(aktien) && aktien > 0 && opt.preis > 0) {
       divRendite = Math.abs(divRow.v) / (opt.preis * aktien); divStatus = STATUS.CALCULATED;
     }
     var ergebnis = {
       engineVersion: ENGINE_VERSION,
-      quelle: "SEC_CONSUMER",
+      quelle: opt.quelle || "SEC_CONSUMER",
       status: STATUS.CALCULATED,
       basis: basis,
       zeitraum: zeitraum,
       umsatzTTM: round(umsatz / M, 2),
       gewinnTTM: round(gewinn / M, 2),
-      einheit: "usd_m",
+      einheit: preisWaehrung.toLowerCase() + "_m",
       umsatzWachstum: round(wachstum(umsatz, umsatzVor), 4),
       gewinnWachstum: round(wachstum(gewinn, gewinnVor), 4),
       marge: round(umsatz > 0 ? gewinn / umsatz : null, 4),
@@ -359,7 +364,7 @@
     }
     /* Nur wo sie den Grund traegt: Titel mit US-Berichten bleiben Byte fuer
        Byte, wie sie waren. */
-    if (fremd && waehrung && waehrung !== "USD") ergebnis.berichtswaehrung = waehrung;
+    if (fremd && waehrung && waehrung !== preisWaehrung) ergebnis.berichtswaehrung = waehrung;
     return ergebnis;
   }
 

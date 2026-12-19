@@ -1,50 +1,153 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "ONEW",
-  "stand": "2026-12-09",
+  "stand": "2026-12-19",
   "datenstand": "2026-09-30",
   "hook": "Der Autohändler unter den *Bootsverkäufern*.",
   "satz": "Eine der größten Ketten von Bootshändlern in den USA: neue und gebrauchte Boote, Finanzierung, Werkstatt und Ersatzteile.",
   "karte": "Bootshändler-Kette",
   "bausteine": [
-    { "icon": "store", "name": "Händler" },
-    { "icon": "gear", "name": "Werkstatt" },
-    { "icon": "box", "name": "Ersatzteile" }
+    {
+      "icon": "store",
+      "name": "Händler"
+    },
+    {
+      "icon": "gear",
+      "name": "Werkstatt"
+    },
+    {
+      "icon": "box",
+      "name": "Ersatzteile"
+    }
   ],
   "geldquellen": {
-    "gj": 2025,
+    "gj": 2026,
     "items": [
-      { "name": "Neue Boote", "icon": "store", "anteil": 62, "text": "Verkauf neuer Boote vieler Marken: 1,16 Mrd. $ im Geschäftsjahr bis September 2025." },
-      { "name": "Gebrauchte Boote", "icon": "loop", "anteil": 19, "text": "Inzahlungnahmen und Gebrauchtboote: 363,9 Mio. $ Umsatz." },
-      { "name": "Werkstatt und Teile", "icon": "gear", "anteil": 16, "text": "Wartung, Reparatur, Ersatzteile und Großhandel mit Teilen: 295,3 Mio. $ Umsatz." },
-      { "name": "Finanzierung und Vers.", "icon": "card", "anteil": 3, "text": "Provisionen für vermittelte Kredite und Versicherungen: 55,0 Mio. $." }
+      {
+        "name": "Neue Boote",
+        "icon": "store",
+        "anteil": 61,
+        "text": "Verkauf neuer Boote vieler Marken: 1,09 Mrd. $ im Geschäftsjahr bis September 2026."
+      },
+      {
+        "name": "Gebrauchte Boote",
+        "icon": "loop",
+        "anteil": 21,
+        "text": "Inzahlungnahmen und Gebrauchtboote: 376,9 Mio. $ Umsatz."
+      },
+      {
+        "name": "Werkstatt und Teile",
+        "icon": "gear",
+        "anteil": 15,
+        "text": "Wartung, Reparatur, Ersatzteile und Großhandel mit Teilen: 264,0 Mio. $ Umsatz."
+      },
+      {
+        "name": "Finanzierung und Vers.",
+        "icon": "card",
+        "anteil": 3,
+        "text": "Provisionen für vermittelte Kredite und Versicherungen: 51,8 Mio. $."
+      }
     ]
   },
   "schaetzfrage": {
     "frage": "Wie viel Prozent des Umsatzes kommen aus dem Verkauf neuer Boote?",
-    "antwort": 62,
+    "antwort": 61,
     "einheit": "%",
-    "text": "1,16 von 1,87 Mrd. $ Umsatz kamen im Geschäftsjahr 2025 aus neuen Booten, rund 62 %."
+    "text": "1,09 von 1,78 Mrd. $ Umsatz kamen im Geschäftsjahr 2026 aus neuen Booten, rund 61 %."
   },
   "staerken": [
-    { "icon": "pin", "titel": "Großes Händlernetz", "kurz": "88 Standorte in 17 Bundesstaaten.", "text": "OneWater betreibt 88 Verkaufsstandorte in 17 US-Bundesstaaten und dazu 6 Lager für den Teilegroßhandel." },
-    { "icon": "gear", "titel": "Werkstatt als Stütze", "kurz": "Wiederkehrende Erträge.", "text": "Wartung, Reparatur und Teile brachten 2026 264,0 Mio. $ Umsatz. Boote brauchen auch in schwachen Jahren Pflege." },
-    { "icon": "up", "titel": "Zurück in der Gewinnzone", "kurz": "Q4 2026: 0,5 Mio. $ Gewinn.", "text": "Im vierten Quartal 2026 stand ein Gewinn von 0,5 Mio. $ nach einem Verlust von 113,0 Mio. $ im Vorjahresquartal. Die Bruttomarge im Gesamtjahr stieg um 0,9 Punkte auf 23,7 %." }
+    {
+      "icon": "pin",
+      "titel": "Großes Händlernetz",
+      "kurz": "88 Standorte in 17 Bundesstaaten.",
+      "text": "OneWater betreibt 88 Verkaufsstandorte in 17 US-Bundesstaaten und dazu 6 Lager für den Teilegroßhandel."
+    },
+    {
+      "icon": "gear",
+      "titel": "Werkstatt als Stütze",
+      "kurz": "Wiederkehrende Erträge.",
+      "text": "Wartung, Reparatur und Teile brachten 2026 264,0 Mio. $ Umsatz und 105,8 Mio. $ Bruttogewinn. Boote brauchen auch in schwachen Jahren Pflege."
+    },
+    {
+      "icon": "up",
+      "titel": "Zurück in der Gewinnzone",
+      "kurz": "Q4 2026: 0,5 Mio. $ Gewinn.",
+      "text": "Im vierten Quartal 2026 stand ein Gewinn von 0,5 Mio. $ nach einem Verlust von 113,0 Mio. $ im Vorjahresquartal. Die Bruttomarge im Gesamtjahr stieg um 0,9 Punkte auf 23,7 %."
+    }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Abschreibungen und Verlust", "kurz": "8,4 Mio. $ Verlust im Jahr 2026.", "text": "Im Geschäftsjahr 2026 stand ein Nettoverlust von 8,4 Mio. $, darunter 14,9 Mio. $ Wertminderungen und Verkaufskosten. 2025 waren es 116,2 Mio. $ Verlust." },
-    { "icon": "pct", "titel": "Boote sind Luxus", "kurz": "Zinsen und Konjunktur wirken stark.", "text": "Boote werden oft auf Kredit gekauft. Hohe Zinsen und vorsichtige Kunden bremsen die Nachfrage, die Branche rechnet mit gleichbleibenden Stückzahlen." },
-    { "icon": "chart", "titel": "Umsatz sinkt", "kurz": "1,78 Mrd. $, minus 5,0 %.", "text": "Der Umsatz fiel im Geschäftsjahr 2026 von 1,87 auf 1,78 Mrd. $. An bestehenden Standorten ging er um 3,8 % zurück, im vierten Quartal um 7,4 %." }
+    {
+      "icon": "down",
+      "titel": "Abschreibungen und Verlust",
+      "kurz": "8,4 Mio. $ Verlust im Jahr 2026.",
+      "text": "Im Geschäftsjahr 2026 stand ein Nettoverlust von 8,4 Mio. $, darunter 14,9 Mio. $ Wertminderungen und Kosten für den Verkauf von Ocean Bio-Chem. 2025 waren es 116,2 Mio. $ Verlust."
+    },
+    {
+      "icon": "pct",
+      "titel": "Boote sind Luxus",
+      "kurz": "Zinsen und Konjunktur wirken stark.",
+      "text": "Boote werden oft auf Kredit gekauft. Hohe Zinsen und vorsichtige Kunden bremsen die Nachfrage, die Branche rechnet mit gleichbleibenden Stückzahlen."
+    },
+    {
+      "icon": "chart",
+      "titel": "Umsatz sinkt",
+      "kurz": "1,78 Mrd. $, minus 5,0 %.",
+      "text": "Der Umsatz fiel im Geschäftsjahr 2026 von 1,87 auf 1,78 Mrd. $. An bestehenden Standorten ging er um 3,8 % zurück, im vierten Quartal um 7,4 %."
+    }
   ],
   "quiz": {
     "frage": "In wie vielen US-Bundesstaaten hat OneWater Händler?",
-    "optionen": ["7 Staaten", "17 Staaten", "38 Staaten"],
+    "optionen": [
+      "7 Staaten",
+      "17 Staaten",
+      "38 Staaten"
+    ],
     "richtig": 1,
     "text": "88 Standorte in 17 Bundesstaaten, laut Mitteilung zum Geschäftsjahr 2026."
   },
   "belege": [
-    { "titel": "OneWater Marine: Ergebnisse viertes Quartal und Geschäftsjahr 2025 (Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1772921/000177292125000073/onew-q425earningsreleasexe.htm", "abgerufen": "2026-12-07" },
-    { "titel": "OneWater Marine: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Form 8-K, SEC, 17.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1772921/000177292126000057/onew-q426earningsreleasexe.htm", "abgerufen": "2026-12-09" },
-    { "titel": "OneWater Marine Inc. Announces Fiscal Fourth Quarter and Full Year 2025 Results (Business Wire)", "url": "https://www.businesswire.com/news/home/20251113644311/en", "abgerufen": "2026-12-07" }
+    {
+      "titel": "OneWater Marine: Ergebnisse viertes Quartal und Geschäftsjahr 2025 (Form 8-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1772921/000177292125000073/onew-q425earningsreleasexe.htm",
+      "abgerufen": "2026-12-07"
+    },
+    {
+      "titel": "OneWater Marine: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Form 8-K, SEC, 17.11.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1772921/000177292126000057/onew-q426earningsreleasexe.htm",
+      "abgerufen": "2026-12-19"
+    },
+    {
+      "titel": "OneWater Marine Inc. Announces Fiscal Fourth Quarter and Full Year 2025 Results (Business Wire)",
+      "url": "https://www.businesswire.com/news/home/20251113644311/en",
+      "abgerufen": "2026-12-07"
+    },
+    {
+      "titel": "OneWater Marine: Jahresbericht Geschäftsjahr bis 30.09.2026 (Form 10-K, 10.12.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1772921/000177292126000080/onew-20260930.htm",
+      "abgerufen": "2026-12-19"
+    },
+    {
+      "titel": "OneWater Marine: Verlängerung von Kredit und Lagerfinanzierung (Form 8-K, Item 1.01, 12.11.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1772921/000177292126000054/onew-20261110.htm",
+      "abgerufen": "2026-12-19"
+    }
+  ],
+  "zuletzt": [
+    {
+      "datum": "2026-11-10",
+      "art": "sonstiges",
+      "text": "Laufzeit von Bankkredit und Lagerfinanzierung bis 2029 verlängert; der Rahmen für die Bootsfinanzierung stieg um 50 Mio. $ auf 547,1 Mio. $.",
+      "beleg": [
+        4
+      ]
+    },
+    {
+      "datum": "2026-11-17",
+      "art": "ergebnis",
+      "text": "Geschäftsjahr 2026: Umsatz 1,78 Mrd. $ nach 1,87 Mrd. $, Bruttomarge 23,7 %, Nettoverlust 8,4 Mio. $.",
+      "beleg": [
+        1
+      ]
+    }
   ]
 }
