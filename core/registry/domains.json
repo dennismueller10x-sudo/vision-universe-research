@@ -515,7 +515,8 @@
       "workflow": "vorsorge-etf-welt.yml",
       "schedule": "Sa 01:17 UTC",
       "freshness": { "kind": "hours", "warnAfter": 192, "staleAfter": 384 },
-      "consumers": ["/vorsorge/"]
+      "consumers": ["/vorsorge/"],
+      "activation": {"state": "ACTIVATING", "decision": "Owner-Freigabe 19.12.2026 (oeffentliche Wertentwicklung, docs/ETF_DATA_RIGHTS.md Punkt 8); erster Lauf vorsorge-etf-welt.yml nach dem Merge, danach Feld entfernen."}
     },
     {
       "id": "analystConsensus",
