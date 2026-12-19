@@ -865,6 +865,8 @@
     if (a[0] === "index" && a[1]) return W.index(decodeURIComponent(a[1]));
     if (a[0] === "indizes") return W.indizes();
     if (a[0] === "finder") return W.finder(r);
+    if (a[0] === "ziel" && W.ziel) return W.ziel(r);
+    if (a[0] === "screen" && W.screen) return W.screen(r);
     if (a[0] === "korb" && a[1]) return W.korb(decodeURIComponent(a[1]));
     if (a[0] === "thema" && a[1]) return W.thema(decodeURIComponent(a[1]));
     if (a[0] === "vergleich") return W.vergleich(r);
