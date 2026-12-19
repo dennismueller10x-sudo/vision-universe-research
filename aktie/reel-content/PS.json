@@ -1,0 +1,103 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "PS",
+  "stand": "2026-12-19",
+  "datenstand": "2026-09-30",
+  "hook": "Nur 44 Mitarbeiter, aber rund 30,7 Mrd. $ verwaltetes Geld: die Firma von *Bill Ackman*.",
+  "satz": "Die Verwaltungsgesellschaft von Bill Ackman: Sie legt das Geld börsennotierter Fonds in wenige große Firmen an und erhält dafür Verwaltungs- und Erfolgsgebühren.",
+  "karte": "Fondsverwalter mit Dauerkapital",
+  "bausteine": [
+    { "icon": "wallet", "name": "Fondsgebühren" },
+    { "icon": "star", "name": "Erfolgsgebühr" },
+    { "icon": "building", "name": "Howard Hughes" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Erfolgsgebühr PSH", "icon": "star", "anteil": 64, "text": "Der Londoner Fonds PSH zahlt 16 % des Wertzuwachses über der Höchstmarke: 489,2 Mio. $ im Jahr 2025." },
+      { "name": "Verwaltungsgebühren", "icon": "cal", "anteil": 30, "text": "Rund 1,5 % pro Jahr auf das Fondsvermögen, dazu Gebühren von Howard Hughes: 230,4 Mio. $." },
+      { "name": "Gewinnanteil Privatfonds", "icon": "up", "anteil": 6, "text": "Anteil am Wertzuwachs der privaten Fonds PSLP und PSINTL: 29,7 und 13,1 Mio. $ im Jahr 2025." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "2025 flossen 532,1 Mio. $ Erfolgsgebühren. Wie viel Prozent davon gingen weiter an die Anlageprofis?",
+    "antwort": 75,
+    "einheit": "%",
+    "text": "399,7 Mio. $ gingen als nachrangige Erfolgsgebühr an CompCo, die die Anlageprofis bezahlt. Der Firma blieb ein Vorzugsanteil von 102,6 Mio. $."
+  },
+  "staerken": [
+    { "icon": "lock", "titel": "Fast nur Dauerkapital", "kurz": "98 % des Gebührengeldes sind fest gebunden.", "text": "Ende September 2026 lagen 22,5 von 23,0 Mrd. $ gebührenpflichtigem Geld in Fonds, aus denen Anleger es nicht abziehen können: PSH, PSUS und Howard Hughes." },
+    { "icon": "pct", "titel": "Kleine Mannschaft, hohe Marge", "kurz": "Von 100 $ Gebühren bleiben rund 84 $.", "text": "Die Firma hatte Ende 2025 nur 44 Mitarbeiter. Im dritten Quartal 2026 blieben von 75,6 Mio. $ Gebühren 63,7 Mio. $ Gewinn (bereinigte Rechnung der Firma)." },
+    { "icon": "up", "titel": "Neuer US-Fonds PSUS", "kurz": "5,0 Mrd. $ neues Kapital im April 2026.", "text": "Mit dem Börsengang am 30.04.2026 sammelte der New Yorker Fonds PSUS 5,0 Mrd. $ ein. Er zahlt 2,0 % Verwaltungsgebühr pro Jahr, aber keine Erfolgsgebühr." }
+  ],
+  "risiken": [
+    { "icon": "users", "titel": "Hängt an Bill Ackman", "kurz": "Er hat das letzte Wort bei jeder Position.", "text": "Laut Börsenprospekt entscheidet Ackman zuletzt über alle Positionen der Fonds. Bei seinem Tod oder dauerhafter Krankheit greifen Sonderregeln in Fonds und Anleihen von PSH." },
+    { "icon": "down", "titel": "Wenige große Beteiligungen", "kurz": "Kursverluste senken die Gebühren.", "text": "Die Fonds halten nur wenige große Positionen. In den neun Monaten bis September 2026 sank der Marktwert des verwalteten Geldes um 2.038 Mio. $; die Gebühren hängen daran." },
+    { "icon": "scale", "titel": "Erfolgsgebühren schwanken", "kurz": "2026 bisher praktisch keine.", "text": "Erfolgsgebühren fließen nur, wenn die Fonds über ihre Höchstmarke steigen. 2025 waren es 532,1 Mio. $, in den ersten neun Monaten 2026 praktisch nichts." }
+  ],
+  "quiz": {
+    "frage": "Welcher Fonds brachte Pershing Square 2025 die meisten Gebühren?",
+    "optionen": ["PSH (London)", "PSLP (privat)", "Howard Hughes"],
+    "richtig": 0,
+    "text": "PSH zahlte 2025 rund 208,0 Mio. $ Verwaltungsgebühr und 489,2 Mio. $ Erfolgsgebühr."
+  },
+  "belege": [
+    { "titel": "Pershing Square Inc.: Börsenprospekt (Form 424B4, 30.04.2026; Business, Risk Factors, Abschluss 2025)", "url": "https://www.sec.gov/Archives/edgar/data/2026053/000114036126018103/ny20040230x30_424b4.htm", "abgerufen": "2026-12-19" },
+    { "titel": "Pershing Square Inc.: Quartalsbericht bis 30.09.2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/2026053/000119312526450239/ps-20260930.htm", "abgerufen": "2026-12-19" },
+    { "titel": "Pershing Square Inc.: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1, 02.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/2026053/000119312526443749/d141430dex991.htm", "abgerufen": "2026-12-19" },
+    { "titel": "Pershing Square Inc.: Quartalsbericht bis 30.06.2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/2026053/000119312526349628/ps-20260630.htm", "abgerufen": "2026-12-19" },
+    { "titel": "Pershing Square Inc.: Ergebnisse zweites Quartal 2026 (Form 8-K, Anlage 99.1, 12.08.2026)", "url": "https://www.sec.gov/Archives/edgar/data/2026053/000119312526347123/ps-ex99_1.pdf", "abgerufen": "2026-12-19" }
+  ],
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "users",
+        "titel": "Wer zahlt",
+        "text": "Die Fonds PSH (London), PSUS (New York), zwei Privatfonds und die Firma Howard Hughes."
+      },
+      {
+        "icon": "chart",
+        "titel": "Wofür",
+        "text": "Anlage in wenige große, meist nordamerikanische Firmen; 32,8 Mrd. $ verwaltet (9/2026)."
+      },
+      {
+        "icon": "wallet",
+        "titel": "Wie das Geld fließt",
+        "text": "Vierteljährlich 1,5 bis 2,0 % pro Jahr aufs Fondsvermögen, bei PSH dazu 16 % vom Wertzuwachs."
+      }
+    ],
+    "beleg": [
+      0,
+      1,
+      2
+    ]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Anleger können ihr Geld aus PSH und PSUS nicht abziehen, die Gebühren laufen also weiter: 98 % des gebührenpflichtigen Geldes sind Dauerkapital (9/2026).",
+    "beleg": [
+      0,
+      2
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-11-02",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Umsatz 56,6 Mio. $, Verlust 19,9 Mio. $; verwaltetes Geld 32,8 Mrd. $.",
+      "beleg": [
+        2
+      ]
+    },
+    {
+      "datum": "2026-08-12",
+      "art": "ergebnis",
+      "text": "Zweites Quartal 2026: Umsatz 54,2 Mio. $ nach 53,2 Mio. $ im Vorjahresquartal, Verlust 42,7 Mio. $.",
+      "beleg": [
+        4,
+        3
+      ]
+    }
+  ]
+}
