@@ -1,6 +1,6 @@
 {
   "shard": "610",
-  "count": 3,
+  "count": 4,
   "issuers": [
     {
       "cik": "0001566610",
@@ -158,6 +158,163 @@
       },
       "sourceDigest": "32d807e90849871b5023f76b3f2036a394444cb416ec491543e107cc4ae1326a",
       "issuerId": "iss_cik_0001566610"
+    },
+    {
+      "cik": "0001841610",
+      "name": "BPGC Acquisition Corp.",
+      "sic": "6770",
+      "rawFacts": 1846,
+      "mappedFacts": 768,
+      "unmappedFacts": 1144,
+      "calendarYears": 5,
+      "industry": null,
+      "industryMetrics": {},
+      "fiscalYearEnd": "1231",
+      "tickers": [
+        "ROSS"
+      ],
+      "status": "INGESTED",
+      "annualPeriods": 5,
+      "quarterlyPeriods": 24,
+      "firstPeriodEnd": "2021-01-18",
+      "lastPeriodEnd": "2026-09-30",
+      "historyYears": 4.0,
+      "metrics": {
+        "capital_expenditures": {
+          "annualPeriods": 0,
+          "quarterlyPeriods": 0,
+          "firstAvailablePeriod": null,
+          "lastAvailablePeriod": null,
+          "historyYears": 0.0
+        },
+        "eps_diluted": {
+          "annualPeriods": 0,
+          "quarterlyPeriods": 0,
+          "firstAvailablePeriod": null,
+          "lastAvailablePeriod": null,
+          "historyYears": 0.0
+        },
+        "free_cash_flow": {
+          "annualPeriods": 0,
+          "quarterlyPeriods": 0,
+          "firstAvailablePeriod": null,
+          "lastAvailablePeriod": null,
+          "historyYears": 0.0,
+          "derivedFrom": [
+            [
+              "operating_cash_flow",
+              "capital_expenditures"
+            ]
+          ]
+        },
+        "long_term_debt": {
+          "annualPeriods": 0,
+          "quarterlyPeriods": 0,
+          "firstAvailablePeriod": null,
+          "lastAvailablePeriod": null,
+          "historyYears": 0.0
+        },
+        "net_income": {
+          "annualPeriods": 5,
+          "quarterlyPeriods": 22,
+          "firstAvailablePeriod": "2021-12-31",
+          "lastAvailablePeriod": "2025-12-31",
+          "historyYears": 4.0
+        },
+        "operating_cash_flow": {
+          "annualPeriods": 5,
+          "quarterlyPeriods": 18,
+          "firstAvailablePeriod": "2021-12-31",
+          "lastAvailablePeriod": "2025-12-31",
+          "historyYears": 4.0
+        },
+        "revenue": {
+          "annualPeriods": 0,
+          "quarterlyPeriods": 0,
+          "firstAvailablePeriod": null,
+          "lastAvailablePeriod": null,
+          "historyYears": 0.0
+        },
+        "short_term_debt": {
+          "annualPeriods": 4,
+          "quarterlyPeriods": 7,
+          "firstAvailablePeriod": "2022-12-31",
+          "lastAvailablePeriod": "2025-12-31",
+          "historyYears": 3.0
+        },
+        "stockholders_equity": {
+          "annualPeriods": 5,
+          "quarterlyPeriods": 23,
+          "firstAvailablePeriod": "2021-12-31",
+          "lastAvailablePeriod": "2025-12-31",
+          "historyYears": 4.0
+        },
+        "total_assets": {
+          "annualPeriods": 5,
+          "quarterlyPeriods": 18,
+          "firstAvailablePeriod": "2021-12-31",
+          "lastAvailablePeriod": "2025-12-31",
+          "historyYears": 4.0
+        },
+        "total_debt": {
+          "annualPeriods": 0,
+          "quarterlyPeriods": 0,
+          "firstAvailablePeriod": null,
+          "lastAvailablePeriod": null,
+          "historyYears": 0.0,
+          "derivedFrom": [
+            [
+              "total_debt"
+            ],
+            [
+              "long_term_debt",
+              "short_term_debt"
+            ]
+          ]
+        }
+      },
+      "quality": {
+        "HIGH": 112
+      },
+      "pit": {
+        "state": "PIT_READY",
+        "datableValues": 112,
+        "resolvedValues": 112
+      },
+      "qualitySummary": {
+        "rules_version": "1.1.0",
+        "total": 1181,
+        "by_severity": {
+          "INFO": 1144,
+          "WARNING": 37
+        },
+        "by_code": {
+          "CONCEPT_DISAGREEMENT": 11,
+          "RESTATEMENT_CONFLICT": 8,
+          "UNEXPECTED_DURATION": 18,
+          "UNKNOWN_CONCEPT": 1144
+        }
+      },
+      "latestFiling": {
+        "accession": "0001185185-26-006137",
+        "filing_date": "2026-12-18",
+        "form": "10-Q",
+        "periodic_filings": 19,
+        "acceptance_datetime": "2026-12-18T17:29:30.000Z"
+      },
+      "versions": {
+        "normalization_schema": "1.0.0",
+        "normalization_logic": "1.20.0",
+        "formula": "1.6.0",
+        "provider_adapter": "sec-edgar-1.0.0",
+        "quality_rules": "1.1.0",
+        "metric_registry": {
+          "schema_version": 1,
+          "mapping_version": "1.12.0"
+        }
+      },
+      "sourceDigest": "d4bf674935302484400aec4b78f8b03d76f326f10d790ffde0fed7feb811da8a",
+      "issuerId": "iss_cik_0001841610"
     },
     {
       "cik": "0001979610",

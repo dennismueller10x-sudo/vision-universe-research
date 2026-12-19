@@ -1,50 +1,50 @@
 {
  "schemaVersion": "vu-vorsorge-data-qa-2.0.0",
- "asOf": "2026-12-15",
+ "asOf": "2026-12-17",
  "scope": "TIINGO_ETF_INGEST",
  "ingest": {
   "status": "COMPLETE",
   "report": {
    "schemaVersion": "vu-vorsorge-ingest-report-1.0.0",
    "ingest": "vorsorge-ingest-2.0.0",
-   "activeTickers": 377,
+   "activeTickers": 386,
    "extraEtfs": 271,
    "onlyExtra": true,
-   "universeRows": 7574,
-   "keptFromPreviousRuns": 7304,
-   "processedOk": 270,
+   "universeRows": 7577,
+   "keptFromPreviousRuns": 7302,
+   "processedOk": 275,
    "notFound": 0,
-   "noPrices": 107,
-   "failed": 107,
+   "noPrices": 111,
+   "failed": 111,
    "pending": 0,
    "complete": true,
    "stoppedBecause": null,
    "thisRun": {
-    "requests": 11,
+    "requests": 19,
     "rateLimited": 0,
     "minutes": 0,
-    "newlyAttempted": 5
+    "newlyAttempted": 9
    }
   },
   "catalog": {
    "schemaVersion": "vu-vorsorge-catalog-stats-1.0.0",
    "source": "https://apimedia.tiingo.com/docs/tiingo/daily/supported_tickers.zip",
-   "catalogRows": 109822,
-   "etfRows": 10296,
+   "catalogRows": 109830,
+   "etfRows": 10303,
    "malformedRows": 215,
-   "activeRows": 7412,
+   "activeRows": 7419,
    "inactiveRows": 2669,
    "rowsWithoutPriceDates": 0,
-   "uniqueTickers": 9852,
+   "uniqueTickers": 9859,
    "tickersWithMultipleRows": 225,
-   "activeUniqueTickers": 7410,
+   "activeUniqueTickers": 7417,
    "byExchange": {
     "SHE": 439,
-    "SHG": 447,
-    "NYSE": 2959,
+    "SHG": 448,
+    "NYSE": 2957,
     "BATS": 1923,
-    "NYSE ARCA": 1680,
-    "NASDAQ": 1679,
+    "NYSE ARCA": 1687,
+    "NASDAQ": 1680,
     "NYSE MKT": 24,
     "PINK": 552,
     "OTCMKTS": 141,
@@ -58,72 +58,72 @@
     "OTCCE": 1
    },
    "byCurrency": {
-    "USD": 9324,
+    "USD": 9331,
     "CNY": 755,
     "AUD": 2
    },
    "activeByExchange": {
     "SHE": 411,
-    "SHG": 446,
-    "NYSE": 2646,
-    "BATS": 1575,
-    "NYSE ARCA": 341,
-    "NASDAQ": 1345,
+    "SHG": 447,
+    "NYSE": 2643,
+    "BATS": 1574,
+    "NYSE ARCA": 348,
+    "NASDAQ": 1346,
     "PINK": 454,
-    "OTCMKTS": 118,
+    "OTCMKTS": 119,
     "AMEX": 31,
     "OTCQB": 7,
-    "OTCGREY": 28,
+    "OTCGREY": 29,
     "OTCD": 2,
     "EXPM": 7,
     "NMFQS": 1
    },
    "otherAssetTypes": {
-    "Stock": 49603,
+    "Stock": 49604,
     "Mutual Fund": 49923
    },
-   "staleBefore": "2026-11-17",
-   "maxEndDate": "2026-12-17"
+   "staleBefore": "2026-11-18",
+   "maxEndDate": "2026-12-18"
   },
-  "failedCount": 107
+  "failedCount": 111
  },
  "layers": {
-  "raw": 10296,
-  "canonical": 7568,
-  "listings": 7585,
+  "raw": 10303,
+  "canonical": 7571,
+  "listings": 7588,
   "publicAnalysis": 3969,
-  "complex": 2132,
+  "complex": 2137,
   "archive": 9,
-  "review": 1475
+  "review": 1473
  },
  "counts": {
-  "rowsRead": 15561,
-  "listings": 7585,
-  "canonicalFunds": 7568,
-  "shareClasses": 7568,
-  "uniqueTickers": 7584,
+  "rowsRead": 15564,
+  "listings": 7588,
+  "canonicalFunds": 7571,
+  "shareClasses": 7571,
+  "uniqueTickers": 7587,
   "publicAnalysis": 3969,
-  "complex": 2132,
+  "complex": 2137,
   "archive": 9,
-  "review": 1475,
-  "consumerVisible": 6101,
-  "withPriceHistory": 7575,
-  "withHistory1Y": 5104,
-  "withHistory3Y": 3448,
-  "withHistory5Y": 2722,
+  "review": 1473,
+  "consumerVisible": 6106,
+  "withPriceHistory": 7578,
+  "withHistory1Y": 5108,
+  "withHistory3Y": 3453,
+  "withHistory5Y": 2727,
   "withHistory10Y": 1609,
-  "withTotalReturn": 7189,
+  "withTotalReturn": 7192,
   "leveragedOrInverse": 841,
   "inactive": 9
  },
  "priceCoverage": {
-  "withAnyHistory": 7575,
-  "ratio": 0.998681608437706,
-  "y1": 5104,
-  "y3": 3448,
-  "y5": 2722,
+  "withAnyHistory": 7578,
+  "ratio": 0.9986821296784396,
+  "y1": 5108,
+  "y3": 3453,
+  "y5": 2727,
   "y10": 1609,
-  "totalReturn": 7189
+  "totalReturn": 7192
  },
  "metadataCoverage": {
   "symbol": 1,
@@ -132,10 +132,10 @@
   "currency": 1,
   "country": 1,
   "assetClass": 0.882,
-  "issuer": 0.566,
-  "index": 0.148,
+  "issuer": 0.565,
+  "index": 0.147,
   "category": 1,
-  "region": 0.447,
+  "region": 0.448,
   "sector": 0,
   "theme": 0.207,
   "leverage": 1,
@@ -146,28 +146,28 @@
   "fundSize": 0,
   "inceptionDate": 0,
   "holdingsCount": 0,
-  "benchmark": 0.148,
+  "benchmark": 0.147,
   "isin": 0,
   "wkn": 0,
   "tiingoAvailable": 1,
   "priceHistoryAvailable": 1
  },
  "missingMetadata": {
-  "issuer": 3294,
-  "sector": 7585,
-  "theme": 6016,
-  "distributionPolicy": 2682,
-  "replicationMethod": 7585,
-  "ter": 7585,
-  "fundSize": 7585,
-  "inceptionDate": 7585,
-  "holdingsCount": 7585,
-  "isin": 7585,
-  "wkn": 7585,
-  "index": 6466,
-  "benchmark": 6466,
-  "assetClass": 896,
-  "region": 4194,
+  "issuer": 3297,
+  "sector": 7588,
+  "theme": 6019,
+  "distributionPolicy": 2683,
+  "replicationMethod": 7588,
+  "ter": 7588,
+  "fundSize": 7588,
+  "inceptionDate": 7588,
+  "holdingsCount": 7588,
+  "isin": 7588,
+  "wkn": 7588,
+  "index": 6469,
+  "benchmark": 6469,
+  "assetClass": 899,
+  "region": 4192,
   "name": 12
  },
  "missingName": 12,
@@ -3324,7 +3324,6 @@
   "WSEMF",
   "WSML",
   "WTIU",
-  "WZRD",
   "XDAP",
   "XMMEF",
   "XMTCF",
@@ -3401,8 +3400,8 @@
   }
  ],
  "productTypes": {
-  "ETF": 7488,
-  "ETN": 19,
+  "ETF": 7486,
+  "ETN": 24,
   "CEF": 37,
   "ETP": 33,
   "ETC": 8
@@ -3413,7 +3412,7 @@
   "MULTI_ASSET": 68,
   "BOND": 1154,
   "COMMODITY": 140,
-  "UNKNOWN": 775,
+  "UNKNOWN": 778,
   "ALTERNATIVE": 153,
   "LEVERAGED": 636,
   "LEVERAGED_INVERSE": 158,
@@ -3428,23 +3427,23 @@
  },
  "retirementClasses": {
   "STANDARD": 4597,
-  "KOMPLEX": 1378,
-  "NICHT_EINORDENBAR": 692,
+  "KOMPLEX": 1383,
+  "NICHT_EINORDENBAR": 690,
   "SEHR_KOMPLEX": 918
  },
  "leveragedInverse": 841,
  "singleStock": 441,
  "currencies": {
-  "USD": 6857,
+  "USD": 6860,
   "CNY": 726,
   "AUD": 2
  },
  "exchanges": {
   "SHE": 408,
   "SHG": 434,
-  "NYSE": 2803,
-  "BATS": 1680,
-  "NYSE ARCA": 258,
+  "NYSE": 2802,
+  "BATS": 1679,
+  "NYSE ARCA": 263,
   "NASDAQ": 1359,
   "PINK": 493,
   "OTCMKTS": 71,
@@ -3458,14 +3457,14 @@
  },
  "countries": {
   "CN": 842,
-  "US": 6743
+  "US": 6746
  },
  "assetClasses": {
   "EQUITY": 4708,
   "MULTI_ASSET": 293,
   "BOND": 1204,
   "COMMODITY": 173,
-  "UNKNOWN": 896,
+  "UNKNOWN": 899,
   "REAL_ESTATE": 73,
   "CRYPTO": 185,
   "MONEY_MARKET": 53
@@ -3473,8 +3472,8 @@
  "regions": {
   "CHINA": 894,
   "GERMANY": 6,
-  "USA": 1458,
-  "UNKNOWN": 4194,
+  "USA": 1463,
+  "UNKNOWN": 4192,
   "GLOBAL": 425,
   "JAPAN": 41,
   "INTERNATIONAL": 221,
@@ -3485,7 +3484,7 @@
   "VIETNAM": 2
  },
  "issuers": {
-  "UNKNOWN": 3294,
+  "UNKNOWN": 3297,
   "Invesco": 313,
   "UBS": 16,
   "Corgi": 205,
@@ -3541,33 +3540,33 @@
   "T. Rowe Price": 36
  },
  "statuses": {
-  "ACTIVE": 7234,
+  "ACTIVE": 7237,
   "REVIEW": 342,
   "INACTIVE": 9
  },
- "unknownClassification": 896,
+ "unknownClassification": 899,
  "intelligence": {
-  "publicUniverse": 6101,
+  "publicUniverse": 6106,
   "coverage": {
    "costs": {
     "count": 3923,
-    "ratio": 0.643
+    "ratio": 0.6425
    },
    "aum": {
     "count": 3952,
-    "ratio": 0.6478
+    "ratio": 0.6472
    },
    "holdings": {
     "count": 3952,
-    "ratio": 0.6478
+    "ratio": 0.6472
    },
    "domicile": {
     "count": 3952,
-    "ratio": 0.6478
+    "ratio": 0.6472
    },
    "ucitsStatus": {
     "count": 3952,
-    "ratio": 0.6478
+    "ratio": 0.6472
    },
    "isin": {
     "count": 0,
@@ -3677,8 +3676,8 @@
     "id": "TIINGO",
     "type": "MARKET_DATA_PROVIDER",
     "status": "HEALTHY",
-    "lastSuccessfulFetch": "2026-12-15",
-    "items": 7575,
+    "lastSuccessfulFetch": "2026-12-17",
+    "items": 7578,
     "fields": "Kurse, Ausschüttungen, Splits, Namen"
    },
    {
