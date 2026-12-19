@@ -323,10 +323,10 @@
       "cik": "0001854572",
       "name": "ICZOOM Group Inc.",
       "sic": "5731",
-      "rawFacts": 1728,
-      "mappedFacts": 448,
-      "unmappedFacts": 1261,
-      "calendarYears": 5,
+      "rawFacts": 2070,
+      "mappedFacts": 541,
+      "unmappedFacts": 1520,
+      "calendarYears": 6,
       "industry": null,
       "industryMetrics": {},
       "fiscalYearEnd": null,
@@ -334,32 +334,32 @@
         "IZM"
       ],
       "status": "INGESTED",
-      "annualPeriods": 5,
-      "quarterlyPeriods": 13,
+      "annualPeriods": 6,
+      "quarterlyPeriods": 14,
       "firstPeriodEnd": "2021-06-30",
-      "lastPeriodEnd": "2025-06-30",
-      "historyYears": 4.0,
+      "lastPeriodEnd": "2026-06-30",
+      "historyYears": 5.0,
       "metrics": {
         "capital_expenditures": {
-          "annualPeriods": 4,
+          "annualPeriods": 5,
           "quarterlyPeriods": 0,
           "firstAvailablePeriod": "2022-06-30",
-          "lastAvailablePeriod": "2025-06-30",
-          "historyYears": 3.0
+          "lastAvailablePeriod": "2026-06-30",
+          "historyYears": 4.0
         },
         "eps_diluted": {
-          "annualPeriods": 4,
+          "annualPeriods": 5,
           "quarterlyPeriods": 0,
           "firstAvailablePeriod": "2022-06-30",
-          "lastAvailablePeriod": "2025-06-30",
-          "historyYears": 3.0
+          "lastAvailablePeriod": "2026-06-30",
+          "historyYears": 4.0
         },
         "free_cash_flow": {
-          "annualPeriods": 4,
+          "annualPeriods": 5,
           "quarterlyPeriods": 0,
           "firstAvailablePeriod": "2022-06-30",
-          "lastAvailablePeriod": "2025-06-30",
-          "historyYears": 3.0,
+          "lastAvailablePeriod": "2026-06-30",
+          "historyYears": 4.0,
           "derivedFrom": [
             [
               "operating_cash_flow",
@@ -375,46 +375,46 @@
           "historyYears": 0.0
         },
         "net_income": {
-          "annualPeriods": 5,
+          "annualPeriods": 6,
           "quarterlyPeriods": 0,
           "firstAvailablePeriod": "2021-06-30",
-          "lastAvailablePeriod": "2025-06-30",
-          "historyYears": 4.0
+          "lastAvailablePeriod": "2026-06-30",
+          "historyYears": 5.0
         },
         "operating_cash_flow": {
-          "annualPeriods": 5,
+          "annualPeriods": 6,
           "quarterlyPeriods": 0,
           "firstAvailablePeriod": "2021-06-30",
-          "lastAvailablePeriod": "2025-06-30",
-          "historyYears": 4.0
+          "lastAvailablePeriod": "2026-06-30",
+          "historyYears": 5.0
         },
         "revenue": {
-          "annualPeriods": 4,
+          "annualPeriods": 5,
           "quarterlyPeriods": 0,
           "firstAvailablePeriod": "2022-06-30",
-          "lastAvailablePeriod": "2025-06-30",
-          "historyYears": 3.0
-        },
-        "short_term_debt": {
-          "annualPeriods": 3,
-          "quarterlyPeriods": 11,
-          "firstAvailablePeriod": "2022-06-30",
-          "lastAvailablePeriod": "2024-06-30",
-          "historyYears": 2.0
-        },
-        "stockholders_equity": {
-          "annualPeriods": 5,
-          "quarterlyPeriods": 5,
-          "firstAvailablePeriod": "2021-06-30",
-          "lastAvailablePeriod": "2025-06-30",
+          "lastAvailablePeriod": "2026-06-30",
           "historyYears": 4.0
         },
-        "total_assets": {
+        "short_term_debt": {
           "annualPeriods": 4,
-          "quarterlyPeriods": 4,
+          "quarterlyPeriods": 12,
           "firstAvailablePeriod": "2022-06-30",
           "lastAvailablePeriod": "2025-06-30",
           "historyYears": 3.0
+        },
+        "stockholders_equity": {
+          "annualPeriods": 6,
+          "quarterlyPeriods": 6,
+          "firstAvailablePeriod": "2021-06-30",
+          "lastAvailablePeriod": "2026-06-30",
+          "historyYears": 5.0
+        },
+        "total_assets": {
+          "annualPeriods": 5,
+          "quarterlyPeriods": 5,
+          "firstAvailablePeriod": "2022-06-30",
+          "lastAvailablePeriod": "2026-06-30",
+          "historyYears": 4.0
         },
         "total_debt": {
           "annualPeriods": 0,
@@ -434,45 +434,47 @@
         }
       },
       "quality": {
-        "HIGH": 47,
-        "MEDIUM": 7
+        "HIGH": 57,
+        "MEDIUM": 8
       },
       "pit": {
         "state": "PIT_READY",
-        "datableValues": 54,
-        "resolvedValues": 54
+        "datableValues": 65,
+        "resolvedValues": 65
       },
       "qualitySummary": {
-        "rules_version": "1.0.0",
-        "total": 1339,
+        "rules_version": "1.1.0",
+        "total": 1623,
         "by_severity": {
-          "INFO": 1261,
-          "WARNING": 78
+          "INFO": 1520,
+          "WARNING": 103
         },
         "by_code": {
-          "CONCEPT_DISAGREEMENT": 76,
-          "RESTATEMENT_CONFLICT": 2,
-          "UNKNOWN_CONCEPT": 1261
+          "CONCEPT_DISAGREEMENT": 84,
+          "PERIOD_MISMATCH": 1,
+          "RESTATEMENT_CONFLICT": 18,
+          "UNKNOWN_CONCEPT": 1520
         }
       },
       "latestFiling": {
-        "accession": "0001213900-25-102243",
-        "filing_date": "2025-10-24",
+        "accession": "0001213900-26-130699",
+        "filing_date": "2026-12-18",
         "form": "20-F",
-        "periodic_filings": 4
+        "periodic_filings": 5,
+        "acceptance_datetime": "2026-12-18T14:25:39.000Z"
       },
       "versions": {
         "normalization_schema": "1.0.0",
-        "normalization_logic": "1.9.0",
-        "formula": "1.2.0",
+        "normalization_logic": "1.20.0",
+        "formula": "1.6.0",
         "provider_adapter": "sec-edgar-1.0.0",
-        "quality_rules": "1.0.0",
+        "quality_rules": "1.1.0",
         "metric_registry": {
           "schema_version": 1,
-          "mapping_version": "1.5.0"
+          "mapping_version": "1.12.0"
         }
       },
-      "sourceDigest": "53153a5ae242b0e50517b6f30e1db2cd83e70db2e30ce99c8e750d466eb3756f",
+      "sourceDigest": "04b411a6b664534782460b5325ec34f9891edd565e8a0d0f3bc44515e31aa721",
       "issuerId": "iss_cik_0001854572"
     }
   ]

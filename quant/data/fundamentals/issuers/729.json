@@ -427,10 +427,10 @@
       "cik": "0000866729",
       "name": "SCHOLASTIC CORP",
       "sic": "2731",
-      "rawFacts": 27031,
-      "mappedFacts": 7498,
-      "unmappedFacts": 19346,
-      "calendarYears": 26,
+      "rawFacts": 27761,
+      "mappedFacts": 7764,
+      "unmappedFacts": 19900,
+      "calendarYears": 25,
       "industry": null,
       "industryMetrics": {},
       "fiscalYearEnd": "0531",
@@ -439,28 +439,28 @@
       ],
       "status": "INGESTED",
       "annualPeriods": 19,
-      "quarterlyPeriods": 67,
+      "quarterlyPeriods": 71,
       "firstPeriodEnd": "2008-05-31",
-      "lastPeriodEnd": "2026-05-31",
+      "lastPeriodEnd": "2026-11-30",
       "historyYears": 18.0,
       "metrics": {
         "capital_expenditures": {
           "annualPeriods": 18,
-          "quarterlyPeriods": 63,
+          "quarterlyPeriods": 66,
           "firstAvailablePeriod": "2009-05-31",
           "lastAvailablePeriod": "2026-05-31",
           "historyYears": 17.0
         },
         "eps_diluted": {
           "annualPeriods": 18,
-          "quarterlyPeriods": 64,
+          "quarterlyPeriods": 67,
           "firstAvailablePeriod": "2009-05-31",
           "lastAvailablePeriod": "2026-05-31",
           "historyYears": 17.0
         },
         "free_cash_flow": {
           "annualPeriods": 18,
-          "quarterlyPeriods": 63,
+          "quarterlyPeriods": 66,
           "firstAvailablePeriod": "2009-05-31",
           "lastAvailablePeriod": "2026-05-31",
           "historyYears": 17.0,
@@ -473,59 +473,59 @@
         },
         "long_term_debt": {
           "annualPeriods": 17,
-          "quarterlyPeriods": 61,
+          "quarterlyPeriods": 64,
           "firstAvailablePeriod": "2010-05-31",
           "lastAvailablePeriod": "2026-05-31",
           "historyYears": 16.0
         },
         "net_income": {
           "annualPeriods": 18,
-          "quarterlyPeriods": 64,
+          "quarterlyPeriods": 67,
           "firstAvailablePeriod": "2009-05-31",
           "lastAvailablePeriod": "2026-05-31",
           "historyYears": 17.0
         },
         "operating_cash_flow": {
           "annualPeriods": 18,
-          "quarterlyPeriods": 63,
+          "quarterlyPeriods": 66,
           "firstAvailablePeriod": "2009-05-31",
           "lastAvailablePeriod": "2026-05-31",
           "historyYears": 17.0
         },
         "revenue": {
           "annualPeriods": 18,
-          "quarterlyPeriods": 64,
+          "quarterlyPeriods": 67,
           "firstAvailablePeriod": "2009-05-31",
           "lastAvailablePeriod": "2026-05-31",
           "historyYears": 17.0
         },
         "short_term_debt": {
-          "annualPeriods": 2,
-          "quarterlyPeriods": 3,
-          "firstAvailablePeriod": "2011-05-31",
+          "annualPeriods": 3,
+          "quarterlyPeriods": 9,
+          "firstAvailablePeriod": "2010-05-31",
           "lastAvailablePeriod": "2012-05-31",
-          "historyYears": 1.0
+          "historyYears": 2.0
         },
         "stockholders_equity": {
           "annualPeriods": 19,
-          "quarterlyPeriods": 66,
+          "quarterlyPeriods": 69,
           "firstAvailablePeriod": "2008-05-31",
           "lastAvailablePeriod": "2026-05-31",
           "historyYears": 18.0
         },
         "total_assets": {
           "annualPeriods": 17,
-          "quarterlyPeriods": 64,
+          "quarterlyPeriods": 67,
           "firstAvailablePeriod": "2010-05-31",
           "lastAvailablePeriod": "2026-05-31",
           "historyYears": 16.0
         },
         "total_debt": {
-          "annualPeriods": 16,
-          "quarterlyPeriods": 61,
-          "firstAvailablePeriod": "2011-05-31",
+          "annualPeriods": 17,
+          "quarterlyPeriods": 67,
+          "firstAvailablePeriod": "2010-05-31",
           "lastAvailablePeriod": "2026-05-31",
-          "historyYears": 15.0,
+          "historyYears": 16.0,
           "derivedFrom": [
             [
               "total_debt"
@@ -538,48 +538,49 @@
         }
       },
       "quality": {
-        "HIGH": 663,
-        "MEDIUM": 71
+        "HIGH": 695,
+        "MEDIUM": 73
       },
       "pit": {
         "state": "PIT_READY",
-        "datableValues": 734,
-        "resolvedValues": 734
+        "datableValues": 768,
+        "resolvedValues": 768
       },
       "qualitySummary": {
-        "rules_version": "1.0.0",
-        "total": 20201,
+        "rules_version": "1.1.0",
+        "total": 20647,
         "by_severity": {
-          "INFO": 19346,
+          "INFO": 19900,
           "ERROR": 12,
-          "WARNING": 843
+          "WARNING": 735
         },
         "by_code": {
-          "CONCEPT_DISAGREEMENT": 679,
+          "CONCEPT_DISAGREEMENT": 581,
           "FISCAL_PERIOD_CONFLICT": 25,
           "FUTURE_DATA_LEAK": 12,
-          "RESTATEMENT_CONFLICT": 139,
-          "UNKNOWN_CONCEPT": 19346
+          "RESTATEMENT_CONFLICT": 129,
+          "UNKNOWN_CONCEPT": 19900
         }
       },
       "latestFiling": {
-        "accession": "0000866729-26-000018",
-        "filing_date": "2026-07-24",
-        "form": "10-K",
-        "periodic_filings": 126
+        "accession": "0000866729-26-000032",
+        "filing_date": "2026-12-18",
+        "form": "10-Q",
+        "periodic_filings": 128,
+        "acceptance_datetime": "2026-12-18T21:06:17.000Z"
       },
       "versions": {
         "normalization_schema": "1.0.0",
-        "normalization_logic": "1.9.0",
-        "formula": "1.2.0",
+        "normalization_logic": "1.20.0",
+        "formula": "1.6.0",
         "provider_adapter": "sec-edgar-1.0.0",
-        "quality_rules": "1.0.0",
+        "quality_rules": "1.1.0",
         "metric_registry": {
           "schema_version": 1,
-          "mapping_version": "1.5.0"
+          "mapping_version": "1.12.0"
         }
       },
-      "sourceDigest": "a52f0e9f4eea4c499505389a2ab4d00690729a151c4fdaa6c0c26212fe7c01f3",
+      "sourceDigest": "a4326a35129f16b97f040e248420755c8209403625ea45e06df7889fdbcdd3c7",
       "issuerId": "iss_cik_0000866729"
     },
     {

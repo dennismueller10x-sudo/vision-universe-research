@@ -163,40 +163,40 @@
       "cik": "0000866787",
       "name": "AUTOZONE INC",
       "sic": "5531",
-      "rawFacts": 23103,
-      "mappedFacts": 7158,
-      "unmappedFacts": 16386,
+      "rawFacts": 23328,
+      "mappedFacts": 7235,
+      "unmappedFacts": 16541,
       "calendarYears": 19,
       "industry": null,
       "industryMetrics": {},
-      "fiscalYearEnd": "0829",
+      "fiscalYearEnd": "0828",
       "tickers": [
         "AZO"
       ],
       "status": "INGESTED",
       "annualPeriods": 18,
-      "quarterlyPeriods": 74,
+      "quarterlyPeriods": 75,
       "firstPeriodEnd": "2007-08-25",
-      "lastPeriodEnd": "2026-08-29",
+      "lastPeriodEnd": "2026-11-21",
       "historyYears": 18.0,
       "metrics": {
         "capital_expenditures": {
           "annualPeriods": 18,
-          "quarterlyPeriods": 71,
+          "quarterlyPeriods": 72,
           "firstAvailablePeriod": "2008-08-30",
           "lastAvailablePeriod": "2026-08-29",
           "historyYears": 18.0
         },
         "eps_diluted": {
           "annualPeriods": 18,
-          "quarterlyPeriods": 71,
+          "quarterlyPeriods": 72,
           "firstAvailablePeriod": "2008-08-30",
           "lastAvailablePeriod": "2026-08-29",
           "historyYears": 18.0
         },
         "free_cash_flow": {
           "annualPeriods": 18,
-          "quarterlyPeriods": 71,
+          "quarterlyPeriods": 72,
           "firstAvailablePeriod": "2008-08-30",
           "lastAvailablePeriod": "2026-08-29",
           "historyYears": 18.0,
@@ -209,28 +209,28 @@
         },
         "long_term_debt": {
           "annualPeriods": 17,
-          "quarterlyPeriods": 69,
+          "quarterlyPeriods": 70,
           "firstAvailablePeriod": "2009-08-29",
           "lastAvailablePeriod": "2026-08-29",
           "historyYears": 17.0
         },
         "net_income": {
           "annualPeriods": 18,
-          "quarterlyPeriods": 71,
+          "quarterlyPeriods": 72,
           "firstAvailablePeriod": "2008-08-30",
           "lastAvailablePeriod": "2026-08-29",
           "historyYears": 18.0
         },
         "operating_cash_flow": {
           "annualPeriods": 18,
-          "quarterlyPeriods": 71,
+          "quarterlyPeriods": 72,
           "firstAvailablePeriod": "2008-08-30",
           "lastAvailablePeriod": "2026-08-29",
           "historyYears": 18.0
         },
         "revenue": {
           "annualPeriods": 18,
-          "quarterlyPeriods": 71,
+          "quarterlyPeriods": 72,
           "firstAvailablePeriod": "2008-08-30",
           "lastAvailablePeriod": "2026-08-29",
           "historyYears": 18.0
@@ -244,21 +244,21 @@
         },
         "stockholders_equity": {
           "annualPeriods": 18,
-          "quarterlyPeriods": 71,
+          "quarterlyPeriods": 72,
           "firstAvailablePeriod": "2008-08-30",
           "lastAvailablePeriod": "2026-08-29",
           "historyYears": 18.0
         },
         "total_assets": {
           "annualPeriods": 17,
-          "quarterlyPeriods": 69,
+          "quarterlyPeriods": 70,
           "firstAvailablePeriod": "2009-08-29",
           "lastAvailablePeriod": "2026-08-29",
           "historyYears": 17.0
         },
         "total_debt": {
           "annualPeriods": 17,
-          "quarterlyPeriods": 64,
+          "quarterlyPeriods": 65,
           "firstAvailablePeriod": "2009-08-29",
           "lastAvailablePeriod": "2026-08-29",
           "historyYears": 17.0,
@@ -274,50 +274,50 @@
         }
       },
       "quality": {
-        "HIGH": 805,
-        "MEDIUM": 2
+        "HIGH": 813,
+        "MEDIUM": 3
       },
       "pit": {
         "state": "PIT_READY",
-        "datableValues": 807,
-        "resolvedValues": 807
+        "datableValues": 816,
+        "resolvedValues": 816
       },
       "qualitySummary": {
-        "rules_version": "1.0.0",
-        "total": 16720,
+        "rules_version": "1.1.0",
+        "total": 16876,
         "by_severity": {
-          "INFO": 16386,
+          "INFO": 16541,
           "ERROR": 5,
-          "WARNING": 329
+          "WARNING": 330
         },
         "by_code": {
-          "CONCEPT_DISAGREEMENT": 78,
+          "CONCEPT_DISAGREEMENT": 79,
           "FUTURE_DATA_LEAK": 5,
           "RESTATEMENT_CONFLICT": 5,
           "UNEXPECTED_DURATION": 179,
-          "UNKNOWN_CONCEPT": 16386,
+          "UNKNOWN_CONCEPT": 16541,
           "UNPLACEABLE_PERIOD": 67
         }
       },
       "latestFiling": {
-        "accession": "0001104659-26-118791",
-        "filing_date": "2026-10-26",
-        "form": "10-K",
-        "periodic_filings": 131,
-        "acceptance_datetime": "2026-10-26T20:24:07.000Z"
+        "accession": "0001104659-26-139127",
+        "filing_date": "2026-12-18",
+        "form": "10-Q",
+        "periodic_filings": 132,
+        "acceptance_datetime": "2026-12-18T21:10:54.000Z"
       },
       "versions": {
         "normalization_schema": "1.0.0",
-        "normalization_logic": "1.13.0",
-        "formula": "1.2.0",
+        "normalization_logic": "1.20.0",
+        "formula": "1.6.0",
         "provider_adapter": "sec-edgar-1.0.0",
-        "quality_rules": "1.0.0",
+        "quality_rules": "1.1.0",
         "metric_registry": {
           "schema_version": 1,
-          "mapping_version": "1.7.0"
+          "mapping_version": "1.12.0"
         }
       },
-      "sourceDigest": "26bf4987e66d3e004ef38521935bcddca46013855a9c4d956f8332411aebc79b",
+      "sourceDigest": "0028eacb9111d33d876f7cc2d1736e071742545dd498148031f5e937a18bd82e",
       "issuerId": "iss_cik_0000866787"
     },
     {

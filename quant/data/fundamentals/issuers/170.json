@@ -6,10 +6,10 @@
       "cik": "0000794170",
       "name": "Toll Brothers, Inc.",
       "sic": "1531",
-      "rawFacts": 25522,
-      "mappedFacts": 6167,
-      "unmappedFacts": 19339,
-      "calendarYears": 18,
+      "rawFacts": 26018,
+      "mappedFacts": 6146,
+      "unmappedFacts": 19863,
+      "calendarYears": 19,
       "industry": null,
       "industryMetrics": {},
       "fiscalYearEnd": "1031",
@@ -17,32 +17,32 @@
         "TOL"
       ],
       "status": "INGESTED",
-      "annualPeriods": 19,
-      "quarterlyPeriods": 71,
+      "annualPeriods": 20,
+      "quarterlyPeriods": 72,
       "firstPeriodEnd": "2007-10-31",
-      "lastPeriodEnd": "2026-07-31",
-      "historyYears": 18.0,
+      "lastPeriodEnd": "2026-10-31",
+      "historyYears": 19.0,
       "metrics": {
         "capital_expenditures": {
-          "annualPeriods": 18,
-          "quarterlyPeriods": 68,
-          "firstAvailablePeriod": "2008-10-31",
-          "lastAvailablePeriod": "2025-10-31",
-          "historyYears": 17.0
-        },
-        "eps_diluted": {
-          "annualPeriods": 18,
+          "annualPeriods": 19,
           "quarterlyPeriods": 69,
           "firstAvailablePeriod": "2008-10-31",
-          "lastAvailablePeriod": "2025-10-31",
-          "historyYears": 17.0
+          "lastAvailablePeriod": "2026-10-31",
+          "historyYears": 18.0
+        },
+        "eps_diluted": {
+          "annualPeriods": 19,
+          "quarterlyPeriods": 70,
+          "firstAvailablePeriod": "2008-10-31",
+          "lastAvailablePeriod": "2026-10-31",
+          "historyYears": 18.0
         },
         "free_cash_flow": {
-          "annualPeriods": 18,
-          "quarterlyPeriods": 68,
+          "annualPeriods": 19,
+          "quarterlyPeriods": 69,
           "firstAvailablePeriod": "2008-10-31",
-          "lastAvailablePeriod": "2025-10-31",
-          "historyYears": 17.0,
+          "lastAvailablePeriod": "2026-10-31",
+          "historyYears": 18.0,
           "derivedFrom": [
             [
               "operating_cash_flow",
@@ -51,32 +51,32 @@
           ]
         },
         "long_term_debt": {
-          "annualPeriods": 0,
-          "quarterlyPeriods": 0,
-          "firstAvailablePeriod": null,
-          "lastAvailablePeriod": null,
+          "annualPeriods": 1,
+          "quarterlyPeriods": 7,
+          "firstAvailablePeriod": "2014-10-31",
+          "lastAvailablePeriod": "2014-10-31",
           "historyYears": 0.0
         },
         "net_income": {
-          "annualPeriods": 18,
-          "quarterlyPeriods": 69,
+          "annualPeriods": 19,
+          "quarterlyPeriods": 70,
           "firstAvailablePeriod": "2008-10-31",
-          "lastAvailablePeriod": "2025-10-31",
-          "historyYears": 17.0
+          "lastAvailablePeriod": "2026-10-31",
+          "historyYears": 18.0
         },
         "operating_cash_flow": {
-          "annualPeriods": 18,
-          "quarterlyPeriods": 68,
+          "annualPeriods": 19,
+          "quarterlyPeriods": 69,
           "firstAvailablePeriod": "2008-10-31",
-          "lastAvailablePeriod": "2025-10-31",
-          "historyYears": 17.0
+          "lastAvailablePeriod": "2026-10-31",
+          "historyYears": 18.0
         },
         "revenue": {
-          "annualPeriods": 9,
-          "quarterlyPeriods": 35,
+          "annualPeriods": 10,
+          "quarterlyPeriods": 36,
           "firstAvailablePeriod": "2017-10-31",
-          "lastAvailablePeriod": "2025-10-31",
-          "historyYears": 8.0
+          "lastAvailablePeriod": "2026-10-31",
+          "historyYears": 9.0
         },
         "short_term_debt": {
           "annualPeriods": 0,
@@ -86,18 +86,18 @@
           "historyYears": 0.0
         },
         "stockholders_equity": {
-          "annualPeriods": 19,
-          "quarterlyPeriods": 68,
+          "annualPeriods": 20,
+          "quarterlyPeriods": 69,
           "firstAvailablePeriod": "2007-10-31",
-          "lastAvailablePeriod": "2025-10-31",
-          "historyYears": 18.0
+          "lastAvailablePeriod": "2026-10-31",
+          "historyYears": 19.0
         },
         "total_assets": {
-          "annualPeriods": 17,
-          "quarterlyPeriods": 66,
+          "annualPeriods": 18,
+          "quarterlyPeriods": 67,
           "firstAvailablePeriod": "2009-10-31",
-          "lastAvailablePeriod": "2025-10-31",
-          "historyYears": 16.0
+          "lastAvailablePeriod": "2026-10-31",
+          "historyYears": 17.0
         },
         "total_debt": {
           "annualPeriods": 0,
@@ -117,49 +117,51 @@
         }
       },
       "quality": {
-        "HIGH": 560
+        "HIGH": 582
       },
       "pit": {
         "state": "PIT_READY",
-        "datableValues": 560,
-        "resolvedValues": 560
+        "datableValues": 582,
+        "resolvedValues": 582
       },
       "qualitySummary": {
-        "rules_version": "1.0.0",
-        "total": 19708,
+        "rules_version": "1.1.0",
+        "total": 20168,
         "by_severity": {
           "ERROR": 10,
-          "INFO": 19339,
-          "WARNING": 359
+          "INFO": 19863,
+          "WARNING": 295
         },
         "by_code": {
-          "CONCEPT_DISAGREEMENT": 281,
+          "CONCEPT_DISAGREEMENT": 227,
           "FISCAL_PERIOD_CONFLICT": 17,
           "FUTURE_DATA_LEAK": 10,
+          "FUTURE_PERIOD_END": 2,
           "PERIOD_MISMATCH": 21,
-          "RESTATEMENT_CONFLICT": 36,
+          "RESTATEMENT_CONFLICT": 24,
           "UNEXPECTED_DURATION": 4,
-          "UNKNOWN_CONCEPT": 19339
+          "UNKNOWN_CONCEPT": 19863
         }
       },
       "latestFiling": {
-        "accession": "0000794170-26-000102",
-        "filing_date": "2026-08-28",
-        "form": "10-Q",
-        "periodic_filings": 140
+        "accession": "0000794170-26-000130",
+        "filing_date": "2026-12-18",
+        "form": "10-K",
+        "periodic_filings": 141,
+        "acceptance_datetime": "2026-12-18T21:33:32.000Z"
       },
       "versions": {
         "normalization_schema": "1.0.0",
-        "normalization_logic": "1.9.0",
-        "formula": "1.2.0",
+        "normalization_logic": "1.20.0",
+        "formula": "1.6.0",
         "provider_adapter": "sec-edgar-1.0.0",
-        "quality_rules": "1.0.0",
+        "quality_rules": "1.1.0",
         "metric_registry": {
           "schema_version": 1,
-          "mapping_version": "1.5.0"
+          "mapping_version": "1.12.0"
         }
       },
-      "sourceDigest": "58ceffa1477285b850b8d3e0b7557f76429fdc1f62399506119e3ffaff4a04d1",
+      "sourceDigest": "0f23d7b8ae8e399d2cdc972bfc9ba07537d84448b5616bd2ad3186dd61082ea1",
       "issuerId": "iss_cik_0000794170"
     },
     {
