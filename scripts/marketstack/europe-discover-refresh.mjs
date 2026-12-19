@@ -44,7 +44,7 @@ const sha=b=>createHash('sha256').update(b).digest('hex'),hash=v=>sha(JSON.strin
 const DAY=86400000,shift=(d,n)=>new Date(Date.parse(d)+n*DAY).toISOString().slice(0,10);
 // Conservative reservation: one credit per listing request; the published
 // listings plus at most one extra page each stay below the hard cap.
-export const REFRESH_LIMITS=Object.freeze({defaultMaxCredits:600,hardCap:1000,maxPagesPerListing:2,retryPasses:1});
+export const REFRESH_LIMITS=Object.freeze({defaultMaxCredits:800,hardCap:1000,maxPagesPerListing:2,retryPasses:1});
 // Monthly quota protection across all runs and all Marketstack consumers:
 // a run never starts (from the last observed remainder of the same month) and
 // never continues (from the live x-quota-remaining header) when its remaining
