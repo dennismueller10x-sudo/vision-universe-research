@@ -1422,7 +1422,7 @@
   /* T06: Aktienseite, Perspektive „Chart“. Einsteiger: der eine Chart mit Zonen, drei Saetze, Preise, Signale.
      Chart Studio (Kerzen, alle Schichten) ist die PRO-Ansicht unter #/chart/<T>/studio. */
   /* Klickentwurf Modul-Aktienseiten (Owner 17.11.2026): Zonen und 200-Tage-Linie sind zu Beginn eingeschaltet. */
-  var simple = { range: "1J", zones: true, trend: false, avg: true, stage: false, fib: false, ema: false, sma20: false, sma50: false, ind: {} };
+  var simple = { range: "1J", zones: true, trend: false, avg: true, stage: false, fib: false, ema: false, sma20: false, sma50: false, muster: true, ind: {} };
   function stockHeadMount(host, T, name) {
     var SN = global.VUStockNavigator, SCX = global.VUCore && global.VUCore.StockContext, api = null;
     try { if (SN && SCX) api = SN.head(host, { ctx: SCX.fromUs(T, name ? { name: name } : undefined), current: "technical", name: name || null, pendingPrice: true, back: { href: "#/", label: "Technical" } }); } catch (e) { api = null; }
@@ -1948,6 +1948,170 @@
       return guided && fb.scale ? "gepunktet: Fibonacci-Marken des letzten großen Schwungs"
         : "Fibonacci vom " + (fb.up ? "Tief zum Hoch" : "Hoch zum Tief") + " des sichtbaren Ausschnitts (zoomen misst neu)";
     }
+    /* ---- Formationen im Chart, Preismarken und Gegenprobe (Owner 17.12.2026 Punkt 1 + 2, Design 19.12.2026) ----
+       Gezeichnet wird, was Formations.analyzeAt heute findet (ohne Trendlinien und Kanaele, die hat „Trendlinie“): die Punkte der
+       Formation als Linie, ihre Marken laut Methode (bestätigt über/unter, ungültig unter/über) und das 52-Wochen-Hoch und -Tief.
+       Die Gegenprobe je Typ kommt aus technical/data/formation-evidence.json; unter dessen Mindestzahl kein Urteil. */
+    var MU_SKIP = { TRENDLINE: 1, CHANNEL: 1 };
+    var MU = X.st.frozenSince ? [] : (X.analysis && X.analysis.formations || []).filter(function (f) { return f.state !== "INVALIDATED" && !MU_SKIP[f.family] && (f.points || []).length; })
+      .sort(function (a, b) { return String(b.detectedAt).localeCompare(String(a.detectedAt)); }).slice(0, 3);
+    function muUp(f) { return f.direction !== "BEARISH"; }
+    function muTone(f) { return f.direction === "BEARISH" ? "dn" : f.direction === "BULLISH" ? "up" : "nt"; }
+    function muLv(f) { var l = f.levels || {}; return { on: isNum(l.breakout) ? l.breakout : isNum(l.pivot) ? l.pivot : isNum(l.breakoutLineNow) ? l.breakoutLineNow : null, off: isNum(l.invalidation) ? l.invalidation : null }; }
+    function muEv(f) { return evidence && evidence.byType ? evidence.byType[f.type] || null : null; }
+    function muStamp(f) {
+      var e = muEv(f); if (!e) return null;
+      if (!e.published) return ["few", "zu wenige Fälle"];
+      return e.significant && (muUp(f) ? e.excess20Mean > 0 : e.excess20Mean < 0) ? ["held", "hielt"] : ["none", "kein Vorteil belegt"];
+    }
+    function muState(f) { return f.state === "CONFIRMED" && f.confirmedAt ? "bestätigt " + dShort(f.confirmedAt) : "erkannt " + dShort(f.detectedAt); }
+    var mu52 = (function () {
+      var a = Math.max(0, n - 252), hi = -Infinity, lo = Infinity, hiI = a, loI = a, H1 = S.high || [], L1 = S.low || [];
+      for (var i = a; i < n; i++) {
+        var hh = isNum(H1[i]) ? H1[i] : S.close[i], ll = isNum(L1[i]) ? L1[i] : S.close[i];
+        if (hh > hi) { hi = hh; hiI = i; } if (ll < lo) { lo = ll; loI = i; }
+      }
+      return isFinite(hi) && isFinite(lo) ? { hi: hi, lo: lo, hiT: String(S.dates[hiI]).slice(0, 10), loT: String(S.dates[loI]).slice(0, 10) } : null;
+    })();
+    function muSmooth(P) {
+      var d = "M" + P[0].x.toFixed(1) + " " + P[0].y.toFixed(1);
+      for (var i = 0; i < P.length - 1; i++) {
+        var p0 = P[i - 1] || P[i], p1 = P[i], p2 = P[i + 1], p3 = P[i + 2] || p2;
+        d += "C" + (p1.x + (p2.x - p0.x) / 6).toFixed(1) + " " + (p1.y + (p2.y - p0.y) / 6).toFixed(1) + " " + (p2.x - (p3.x - p1.x) / 6).toFixed(1) + " " +
+          (p2.y - (p3.y - p1.y) / 6).toFixed(1) + " " + p2.x.toFixed(1) + " " + p2.y.toFixed(1);
+      }
+      return d;
+    }
+    function paintMuster(layer, top, g, plotBottom, right) {
+      if (!MU.length && !mu52) return null;
+      var tags = [], placed = [], inV = function (y) { return y >= 0 && y <= plotBottom; };
+      /* Beschriftungen nicht übereinander: liegt schon eine in der Nähe, rückt die neue eine Zeile nach oben. */
+      function spot(x, y, wd) {
+        for (var k = 0; k < 6; k++) {
+          var hit = placed.some(function (b) { return Math.abs(b.x - x) < (b.w + wd) / 2 + 4 && Math.abs(b.y - y) < 13; });
+          if (!hit) break; y -= 13;
+        }
+        y = Math.max(11, y); placed.push({ x: x, y: y, w: wd }); return y;
+      }
+      MU.forEach(function (f) {
+        var tone = muTone(f), up = muUp(f), lv = muLv(f);
+        var P = (f.points || []).map(function (p) { return { x: xOf(g, String(p.time).slice(0, 10)), y: g.y(p.price) }; }).filter(function (q) { return q.x !== null && inV(q.y); });
+        var x0 = P.length ? P[0].x : g.pts[0].x;
+        if (P.length > 1) layer.appendChild(svgEl("path", { class: "tc-mu tc-mu--" + tone + (f.state === "DETECTED" ? " is-open" : ""), fill: "none",
+          d: /CUP|ROUND|SAUCER/.test(f.type) ? muSmooth(P) : "M" + P.map(function (q) { return q.x.toFixed(1) + " " + q.y.toFixed(1); }).join("L") }));
+        P.forEach(function (q) { top.appendChild(svgEl("circle", { class: "tc-mu-pt tc-mu-tx--" + tone, cx: q.x.toFixed(1), cy: q.y.toFixed(1), r: 3.5 })); });
+        if (P.length) {
+          var lp = P[P.length - 1], label = M.plain(f.name), lw = label.length * 6.6, lx = Math.min(right - lw / 2, Math.max(lw / 2, lp.x));
+          var nm = svgEl("text", { class: "tc-mu-name tc-mu-tx--" + tone, x: lx.toFixed(1), y: spot(lx, lp.y - 9, lw).toFixed(1), "text-anchor": "middle" });
+          nm.textContent = label; top.appendChild(nm);
+        }
+        [[lv.on, "on"], [lv.off, "off"]].forEach(function (L) {
+          if (!isNum(L[0]) || (L[1] === "on" && f.state === "CONFIRMED")) return;
+          var y = g.y(L[0]); if (!inV(y)) return;
+          layer.appendChild(svgEl("line", { class: "tc-mu-lv tc-mu-lv--" + L[1] + " tc-mu--" + tone, x1: x0.toFixed(1), x2: right.toFixed(1), y1: y.toFixed(1), y2: y.toFixed(1) }));
+          var ltx = L[1] === "on" ? (up ? "bestätigt über" : "bestätigt unter") : (up ? "ungültig unter" : "ungültig über"), lx0 = Math.min(x0 + 3, right - ltx.length * 5.6 - 4);
+          var lt = svgEl("text", { class: "tc-mu-lvt tc-mu-tx--" + tone, x: lx0.toFixed(1), y: spot(lx0 + ltx.length * 2.8, y - 4, ltx.length * 5.6).toFixed(1) });
+          lt.textContent = ltx; top.appendChild(lt);
+          tags.push({ y: y, v: L[0], k: L[1], tone: tone });
+        });
+      });
+      if (mu52) [[mu52.hi, mu52.hiT, "52W-Hoch ", -1], [mu52.lo, mu52.loT, "52W-Tief ", 1]].forEach(function (a) {
+        var x = xOf(g, a[1]), y = g.y(a[0]); if (x === null || !inV(y)) return;
+        top.appendChild(svgEl("path", { class: "tc-mu-52", d: "M" + (x - 5).toFixed(1) + " " + (y + a[3] * 12).toFixed(1) + "l5 " + (-a[3] * 7) + "l5 " + (a[3] * 7) + "z" }));
+        var t52 = svgEl("text", { class: "tc-mu-52t", x: Math.min(right - 40, Math.max(40, x)).toFixed(1), y: Math.max(10, y + (a[3] < 0 ? -17 : 26)).toFixed(1), "text-anchor": "middle" });
+        t52.textContent = a[2] + px(a[0]); top.appendChild(t52);
+      });
+      /* Preisschilder in der Achse rechts (wie im Entwurf), ueberlappungsfrei gestapelt. */
+      tags.sort(function (a, b) { return a.y - b.y; });
+      for (var i = 1; i < tags.length; i++) if (tags[i].y - tags[i - 1].y < 17) tags[i].y = tags[i - 1].y + 17;
+      tags.forEach(function (t) {
+        var gx = svgEl("g", { class: "tc-mu-tag tc-mu-lv--" + t.k + " tc-mu--" + t.tone });
+        gx.appendChild(svgEl("rect", { x: (right + 2).toFixed(1), y: (t.y - 8).toFixed(1), width: Math.max(40, g.w - right - 4).toFixed(1), height: 16, rx: 8 }));
+        var tt = svgEl("text", { x: (right + 8).toFixed(1), y: (t.y + 4).toFixed(1) }); tt.textContent = px(t.v); gx.appendChild(tt); top.appendChild(gx);
+      });
+      return MU.length ? "Formationen mit ihren Marken laut Methode (bestätigt über/unter, ungültig unter/über), keine Vorhersage" : null;
+    }
+    /* Kacheln mit Icons, Erklärung erst im Fenster (Owner 19.12.2026: „große, fette Icons … dann öffnet sich ein Overlay“). */
+    var MU_ICON = { gp: [["path", { d: "M12 3v17M6 20h12M3.5 7.5h17" }], ["path", { d: "M6.5 7.5 3.5 14h6zM17.5 7.5 14.5 14h6z" }]],
+      pm: [["circle", { cx: 12, cy: 12, r: 8.5 }], ["circle", { cx: 12, cy: 12, r: 4.5 }], ["circle", { cx: 12, cy: 12, r: 1.2, fill: "currentColor" }]],
+      dr: [["path", { d: "M4 9a8 8 0 0 1 14.5-3.5M20 15a8 8 0 0 1-14.5 3.5" }], ["path", { d: "M19 2.5v3.5h-3.5M5 21.5V18h3.5" }]] };
+    function muIcon(k) {
+      var s = svgEl("svg", { viewBox: "0 0 24 24", width: 26, height: 26, "aria-hidden": "true", fill: "none", stroke: "currentColor", "stroke-width": 2.1, "stroke-linecap": "round", "stroke-linejoin": "round" });
+      MU_ICON[k].forEach(function (d) { s.appendChild(svgEl(d[0], d[1])); }); return s;
+    }
+    var muPct = function (v) { return isNum(v) ? M.num(v * 100, 0) + " %" : "–"; };
+    var muSigned = function (v) { return isNum(v) ? (v > 0 ? "+" : v < 0 ? "−" : "±") + M.num(Math.abs(v * 100), 1) + " %" : "–"; };
+    var muMin = evidence && evidence.doc && evidence.doc.method && evidence.doc.method.minN || 100;
+    var MU_NOTE = { few: "Unter " + muMin + " Fällen zeigen wir kein Urteil, die Zahlen liegen noch nah am Zufall.",
+      none: "Gut sichtbar, aber danach im Mittel nicht anders als der Markt.",
+      held: "Lief danach im Mittel etwas besser als der Markt, statistisch belastbar, aber nur ein Marktjahr." };
+    function muWindow() {
+      var w = evidence && evidence.doc && evidence.doc.window;
+      return (w && w.from ? "Alle Aktien, Erkennungen " + M.dateDe(w.from) + " – " + M.dateDe(w.to) + ", " : "") + "Ergebnis nach 20 Handelstagen gegenüber allen Aktien am selben Tag. Forschung, nicht zertifiziert. Keine Aussage über die Zukunft.";
+    }
+    function muCard(f) {
+      var e = muEv(f), s = muStamp(f), rows = e ? [["Fälle", e.n.toLocaleString("de-DE")],
+        ["Nach 20 Tagen besser als der Markt", e.published ? muPct(e.hitRate) + " · üblich " + muPct(e.baseHitRate) : "–"],
+        ["Unterschied zum Markt, Mittel", e.published ? muSigned(e.excess20Mean) : "–"]] : [];
+      return el("section", { class: "tc-mu-card" }, [el("div", { class: "tc-mu-card-h" }, [el("i", { class: "tc-mu-dot tc-mu--" + muTone(f), "aria-hidden": "true" }), el("b", { text: M.plain(f.name) }),
+          s ? el("span", { class: "tc-mu-st tc-mu-st--" + s[0], text: s[1] }) : null]),
+        e ? el("dl", { class: "tc-mu-rows" }, rows.reduce(function (a, r) { return a.concat([el("dt", { text: r[0] }), el("dd", { class: "num", text: r[1] })]); }, []))
+          : el("p", { class: "tc-note", text: "Für diesen Typ liegt keine Gegenprobe vor." }),
+        s ? el("p", { class: "tc-note", text: MU_NOTE[s[0]] }) : null]);
+    }
+    function muTurns(f) {
+      var lv = muLv(f), up = muUp(f), out = [];
+      if (f.state !== "CONFIRMED" && isNum(lv.on)) out.push(["on", (up ? "über " : "unter ") + px(lv.on) + " $", M.plain(f.name) + " bestätigt"]);
+      if (isNum(lv.off)) out.push(["off", (up ? "unter " : "über ") + px(lv.off) + " $", M.plain(f.name) + " ungültig"]);
+      return out;
+    }
+    function muTurnRows(list) {
+      return el("div", { class: "tc-mu-turns" }, list.map(function (r) { return el("div", { class: "tc-mu-turn" }, [el("em", { class: "num tc-mu-lv--" + r[0], text: "Schluss " + r[1] }), el("span", { text: r[2] })]); }));
+    }
+    var MU_LAW = "Marken laut Methode: wo die Regel der Formation erfüllt oder verletzt wäre. Keine Vorhersage, keine Empfehlung.";
+    function muSheet(f) {
+      pop("tc-mu-pop", M.plain(f.name), [el("p", { class: "tc-sheet-lead", text: (f.direction === "BEARISH" ? "Deutet nach unten" : f.direction === "BULLISH" ? "Deutet nach oben" : "Richtung offen") + " · " + muState(f) + "." }),
+        TYPE_SENTENCE[f.type] ? el("p", { text: TYPE_SENTENCE[f.type] }) : null, muTurnRows(muTurns(f)), el("p", { class: "tc-note", text: MU_LAW }),
+        el("h3", { class: "tc-mu-h3", text: "Gegenprobe" }), muCard(f), el("p", { class: "tc-note", text: muWindow() })]);
+    }
+    function muMarks() {
+      var c = S.close[t], rows = [["Kurs heute", c, "now"]];
+      MU.forEach(function (f) { var lv = muLv(f), up = muUp(f);
+        if (f.state !== "CONFIRMED" && isNum(lv.on)) rows.push([M.plain(f.name) + ": bestätigt " + (up ? "über" : "unter"), lv.on, "on"]);
+        if (isNum(lv.off)) rows.push([M.plain(f.name) + ": ungültig " + (up ? "unter" : "über"), lv.off, "off"]); });
+      if (mu52) rows.push(["52-Wochen-Hoch", mu52.hi, "w"], ["52-Wochen-Tief", mu52.lo, "w"]);
+      if (R) rows.push(["Widerstand (Mitte der Zone)", R.center, "z"]);
+      if (Su) rows.push(["Unterstützung (Mitte der Zone)", Su.center, "z"]);
+      return rows.filter(function (r) { return isNum(r[1]); }).sort(function (a, b) { return b[1] - a[1]; });
+    }
+    function muTile(ic, cls, title, sub, open) {
+      return el("button", { type: "button", class: "tc-mu-tile", "aria-haspopup": "dialog", onclick: open }, [el("span", { class: "tc-mu-ic" + (cls ? " tc-mu-ic--" + cls : "") }, [muIcon(ic)]),
+        el("b", { text: title }), el("span", { class: "tc-mu-sub", text: sub }), el("span", { class: "tc-mu-go", "aria-hidden": "true", text: "›" })]);
+    }
+    var muChips = MU.length ? el("div", { class: "tc-mu-chips", role: "list", "aria-label": "Im Chart erkannt" }, MU.map(function (f) {
+      var s = muStamp(f);
+      return el("button", { type: "button", class: "tc-mu-chip", role: "listitem", "aria-haspopup": "dialog", onclick: function () { muSheet(f); } }, [el("i", { class: "tc-mu-dot tc-mu--" + muTone(f), "aria-hidden": "true" }),
+        el("b", { text: M.plain(f.name) }), el("small", { text: muState(f) }), s ? el("span", { class: "tc-mu-st tc-mu-st--" + s[0], text: s[1] }) : null]);
+    })) : null;
+    var muTiles = null;
+    if (MU.length) {
+      var f0 = MU[0], s0 = muStamp(f0), marks = muMarks(), turns = [];
+      MU.forEach(function (f) { turns = turns.concat(muTurns(f)); });
+      var t0 = muTurns(f0);
+      muTiles = el("div", { class: "tc-mu-tiles" }, [
+        muTile("gp", "w", "Gegenprobe", M.plain(f0.name) + ": " + (s0 ? s0[1] : "keine Auswertung"), function () {
+          pop("tc-mu-pop", "Gegenprobe", [el("p", { class: "tc-sheet-lead", text: "Was dieselbe Formation bei allen Aktien im letzten Jahr gebracht hat." })].concat(MU.map(muCard), [el("p", { class: "tc-note", text: muWindow() })]));
+        }),
+        muTile("pm", "r", "Preismarken", (marks.length - 1) + " Marken im Chart", function () {
+          var c = S.close[t];
+          pop("tc-mu-pop", "Preismarken", [el("dl", { class: "tc-mu-rows tc-mu-marks" }, marks.reduce(function (a, r) {
+            return a.concat([el("dt", { class: "tc-mu-mk--" + r[2], text: r[0] }), el("dd", { class: "num", text: px(r[1]) + " $" + (r[2] === "now" ? "" : " · " + muSigned(r[1] / c - 1)) })]);
+          }, [])), el("p", { class: "tc-note", text: MU_LAW })]);
+        }),
+        muTile("dr", "g", "Was es dreht", t0.length ? t0.map(function (r) { return r[1]; }).join(" · ") : "keine offene Marke", function () {
+          pop("tc-mu-pop", "Was es dreht", [el("p", { class: "tc-sheet-lead", text: "Ab diesen Schlusskursen ändert sich das Bild." }), muTurnRows(turns), el("p", { class: "tc-note", text: MU_LAW })]);
+        })]);
+    }
     /* 1T (Owner 19.11.2026): auch im Tagesverlauf Zonen, Fibonacci des Tages und die Linien als heutige Marke (Wert des letzten
        Tagesschlusses), statt nur der EMA-Baender. Trendlinie und Katalog-Indikatoren brauchen Kerzen und bleiben Tag/Woche/Monat. */
     function paintIntraday(svg, g) {
@@ -2048,6 +2212,7 @@
       }
       var fibNote = drawFib(layer, top, g, dailyGrain, plotBottom, right);
       if (fibNote) note.push(fibNote);
+      if (simple.muster && dailyGrain) { var muNote = paintMuster(layer, top, g, plotBottom, right); if (muNote) note.push(muNote); }
       var line = svg.querySelector(".vu-chart-line");
       if (layer.childNodes.length) svg.insertBefore(layer, line || null);
       if (top.childNodes.length) svg.appendChild(top);
@@ -2060,6 +2225,8 @@
       /* Der Strom kommt nur, wenn die gemeinsame Freigabe ihn fuer diesen Ticker erlaubt (sonst bleibt es beim Snapshot). */
       var RT = global.VURealtimeCapability && global.VUDisplayPolicy ? global.VURealtimeCapability.create({ loadJSON: fetchJSON, displayPolicy: global.VUDisplayPolicy }) : null;
       widget = Chart.create({ ticker: X.T, eod: eod, currency: "USD", adjusted: true, onPaint: paintLayers, zoom: true, fx: false,
+        /* Owner 19.12.2026: auf dem Telefon die Desktop-Form (lange Zeitachse, klein), mit zwei Fingern hineinzoomen. */
+        overview: 2,
         realtime: RT ? function () { return RT.getRealtimeCapability(X.T); } : undefined,
         longPath: M.LONG_DIR + global.VUCore.Identity.securityIdForTicker(X.T) + ".json", loadJSON: fetchJSON,
         /* Der Kopf zeigt denselben Kurs wie Quant und Discover: nur ein LAUFENDER Tag (p.live) ersetzt den veroeffentlichten Schluss; nach Schluss gilt der
@@ -2070,12 +2237,12 @@
       put(host, widget.node);
     });
     function tog(key, label) { return el("button", { type: "button", class: "vu-chip", "data-layer": key, "aria-pressed": String(simple[key]), text: label, onclick: function (ev) { simple[key] = !simple[key]; ev.currentTarget.setAttribute("aria-pressed", String(simple[key])); draw(); } }); }
-    var togs = el("div", { class: "vu-chips tc-togs" }, [tog("zones", "Zonen"), tog("trend", "Trendlinie"), tog("sma20", "20-Tage-Linie"), tog("sma50", "50-Tage-Linie"),
+    var togs = el("div", { class: "vu-chips tc-togs" }, [tog("muster", "Formationen"), tog("zones", "Zonen"), tog("trend", "Trendlinie"), tog("sma20", "20-Tage-Linie"), tog("sma50", "50-Tage-Linie"),
       tog("stage", "150-Tage-Linie"), tog("avg", "200-Tage-Linie"), tog("ema", "EMA-Bänder"), tog("fib", "Fibonacci"),
       el("button", { type: "button", class: "vu-chip vu-chip--lime tc-ind-open", "aria-haspopup": "dialog", onclick: openIndicators }, ["+ Indikatoren (" + catalog().length + ")"])]);
     function syncTogs() { Array.prototype.forEach.call(togs.querySelectorAll("[data-layer]"), function (b) { b.setAttribute("aria-pressed", String(!!simple[b.getAttribute("data-layer")])); }); }
     /* „Chart erklären“ (engine/chart-explain.js): sieben Schritte, je Schritt nur die passende Ebene im Chart. */
-    var LAYER_KEYS = ["zones", "trend", "sma20", "sma50", "avg", "stage", "ema", "fib"], guide = { data: null, i: 0, saved: null };
+    var LAYER_KEYS = ["muster", "zones", "trend", "sma20", "sma50", "avg", "stage", "ema", "fib"], guide = { data: null, i: 0, saved: null };
     var guideHost = el("section", { class: "tc-guide", "aria-live": "polite", "aria-label": "Chart erklären" });
     function setLayers(only) { LAYER_KEYS.forEach(function (k) { simple[k] = k === only; }); syncTogs(); draw(); }
     function activeFormation() {
@@ -2168,7 +2335,7 @@
     var foot = footNote(X.D && (X.D.meta && X.D.meta.asOf));
     put(body, [seriesNote(X.st),
       el("div", { class: "tk-tile tk-gl tk-say" }, [el("p", { class: "tk-eb tk-eb--l", text: "Was der Chart sagt" }), el("h2", { class: "tk-say-t", text: sum[0] }), el("div", { class: "tk-say-p" }, [h(U.verdict(sum[1]))])]),
-      explainBtn, sh("Kursverlauf"), host, guideHost, legend, togs,
+      explainBtn, sh("Kursverlauf"), muChips, host, guideHost, legend, togs, muTiles,
       sh("Der Chart in drei Sätzen", [storyInfo]), story, X.ideen || null,
       X.st.frozenSince ? null : zoneCard(lv, S.close[t], sh), bh[0], bh[1], verlauf, sh("Kapitel"), chapters, foot]);
     /* Indikator-Fenster direkt unter dem Chart, aktive Indikatoren unter den Chips (Owner 18.11.2026). */
