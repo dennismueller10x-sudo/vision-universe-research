@@ -1,7 +1,7 @@
 # Europe Discover Close refresh: owner-approved manual run, prepared daily schedule.
 # One bounded Marketstack /eod request per published primary listing, from the
-# last published session to the run date (449 requests / 449 reserved credits
-# at the conservative estimate; minus the known-invalid symbols below; one
+# last published session to the run date (one request / one reserved credit per
+# listing of the recorded universe, manifest.securityCount, at the conservative estimate; minus the known-invalid symbols below; one
 # bounded retry pass for transient failures only; hard cap 1,000). Provider RAW stays in the runner's private temp directory
 # and is deleted; only hashes are published.
 # Producer: scripts/marketstack/europe-discover-publication.mjs refresh.
@@ -47,7 +47,16 @@
 #   - per request one bounded retry pass; no retry of the whole run;
 #   - concurrency without cancel, ref-suffixed (ADR-005);
 #   - unchanged gates: Close evaluator, admission, per-stock isolation
-#     (more than 22 blocked of 449 abort the publication).
+#     (more than 5 % of the universe blocked aborts the publication).
+#
+# ADMISSION (mode admission, manual dispatch only; owner decision 19.12.2026):
+# appends the members of DAX, MDAX, SDAX and TecDAX that are not yet published
+# (providers/marketstack/europe-index-members.json) through the producer
+# (europe-discover-publication.mjs admission): one paginated /eod history
+# request per candidate (at most 12 pages), credit cap max_credits (hard cap
+# 1,000), optional ISIN list. A candidate is published only if it passes the
+# unchanged admission gate; every other one is recorded with its reason in
+# manifest.admission.rejected.
 # ============================================================================
 name: Europe Discover Close refresh
 # Zeitplan: core/registry/schedule.json, Takt ueber den Cloudflare-Wecker (RUNBOOK §10).
@@ -72,12 +81,17 @@ on:
         type: boolean
         default: false
       mode:
-        description: 'refresh (default) or e9-symbol-probe (E9 research probe, at most 64 requests, never on main, no data change)'
+        description: 'refresh (default), admission (index members into the universe) or e9-symbol-probe (E9 research probe, at most 64 requests, never on main, no data change)'
         type: choice
         options:
           - refresh
+          - admission
           - e9-symbol-probe
         default: refresh
+      isins:
+        description: 'Only for mode admission: ISINs to admit (comma separated); empty = every missing index member'
+        type: string
+        default: ''
   # ACTIVATION SWITCH 1 of 2: core/registry/schedule.json (switch 2 is the repository variable, see header).
 permissions:
   contents: write
@@ -92,7 +106,7 @@ jobs:
     # and only as the first attempt.
     if: >-
       github.repository == 'dennismueller10x-sudo/vision-universe-research' &&
-      (((github.event_name == 'workflow_dispatch' && !inputs.zeitplan) && inputs.mode != 'e9-symbol-probe') ||
+      (((github.event_name == 'workflow_dispatch' && !inputs.zeitplan) && inputs.mode != 'e9-symbol-probe' && inputs.mode != 'admission') ||
        ((inputs.zeitplan != '') && vars.EUROPE_REFRESH_SCHEDULE_ENABLED == 'true' &&
         github.ref == 'refs/heads/main' && github.run_attempt == 1))
     runs-on: ubuntu-latest
@@ -194,6 +208,92 @@ jobs:
       # completion, see its list); the live release QA is dispatched
       # explicitly and waits until a verified main release contains exactly
       # this data commit (runs 41929718926 / 41981113129, 04./05.11.2026).
+      - name: Start the live release QA for the new publication
+        if: steps.commit.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DATA_COMMIT: ${{ steps.commit.outputs.sha }}
+        run: gh workflow run monitor.yml --ref main -f pruefung=europe-discover -f required_source_sha="$DATA_COMMIT"
+
+  # Admission of index members (owner decision 19.12.2026). Manual dispatch only.
+  admission:
+    if: >-
+      github.repository == 'dennismueller10x-sudo/vision-universe-research' &&
+      (github.event_name == 'workflow_dispatch' && !inputs.zeitplan) && inputs.mode == 'admission' &&
+      github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      MAX_CREDITS: ${{ inputs.max_credits || '400' }}
+      DRY_RUN: ${{ inputs.dry_run == true }}
+      ADMISSION_ISINS: ${{ inputs.isins }}
+      MIN_QUOTA_REMAINING: '5000'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Admission, isolation and refresh regressions (fake provider)
+        run: node --test scripts/marketstack/tests/europe-discover-admission.test.mjs core/tests/global-published-contract.test.mjs
+      - name: Request estimate (no provider call)
+        run: |
+          set -euo pipefail
+          node scripts/marketstack/europe-discover-publication.mjs admission --out discover/data/europe --maxCredits "$MAX_CREDITS" --isins "$ADMISSION_ISINS" --dryRun true --reportPath "${RUNNER_TEMP}/europe-admission-plan.json"
+      - name: Authenticated admission
+        id: admission
+        if: env.DRY_RUN != 'true'
+        env:
+          MARKETSTACK_API_KEY: ${{ secrets.MARKETSTACK_API_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "${MARKETSTACK_API_KEY:-}" ]; then echo "::error::MARKETSTACK_API_KEY secret is not configured"; exit 1; fi
+          node scripts/marketstack/europe-discover-publication.mjs admission --out discover/data/europe --privateDir "${RUNNER_TEMP}/vu-europe-admission-private" --maxCredits "$MAX_CREDITS" --minQuotaRemaining "$MIN_QUOTA_REMAINING" --isins "$ADMISSION_ISINS" --reportPath "${RUNNER_TEMP}/europe-admission-report.json"
+      - name: Remove private provider responses
+        if: always()
+        run: rm -rf -- "${RUNNER_TEMP}/vu-europe-admission-private"
+      - name: Admission summary (admitted and rejected with reasons)
+        if: always() && steps.admission.outcome != 'skipped'
+        run: |
+          set -euo pipefail
+          f="${RUNNER_TEMP}/europe-admission-report.json"
+          if [ ! -f "$f" ]; then echo "no run report"; exit 0; fi
+          node -e 'const r=require(process.argv[1]),q=(r.run||{}).quota||{};const lines=["### Europe-Aufnahme","","Universum: "+JSON.stringify(r.universe)+", Requests "+(r.run||{}).requests+", abgerechnet "+(r.run||{}).actualBilledCredits+", Kontingent "+q.remaining+" / "+q.limit,"","Aufgenommen ("+(r.admitted||[]).length+"):",...(r.admitted||[]).map(a=>"- "+a.securityId+" "+a.isin+" "+a.firstDate+".."+a.lastDate+" ("+a.observations+")"),"","Nicht aufgenommen ("+(r.rejected||[]).length+"):",...(r.rejected||[]).map(x=>"- "+x.isin+" "+(x.name||"")+" "+(x.providerSymbol||"")+": "+x.reason+(x.admissionReasons?" "+x.admissionReasons.join(","):"")+(x.reasonCodes?" "+x.reasonCodes.join(","):""))];console.log(lines.join("\n"));require("fs").appendFileSync(process.env.GITHUB_STEP_SUMMARY,lines.join("\n")+"\n");' "$f"
+      - name: Globale Suche und Startseite aus der neuen Veroeffentlichung (Erzeuger)
+        if: steps.admission.outcome == 'success'
+        run: node scripts/discover/global-search-index.mjs
+      - name: Verify the new publication
+        if: steps.admission.outcome == 'success'
+        env:
+          EUROPE_LIVE_CALENDAR_CHECK: '1'
+        run: |
+          set -euo pipefail
+          node --test core/tests/global-published-contract.test.mjs core/tests/discover-universe.test.mjs core/tests/europe-session-proof.test.mjs discover/tests/europe-continuity-rematerialization.test.mjs
+          node scripts/marketstack/europe-discover-check.mjs
+      - name: Upload admission report
+        if: always() && steps.admission.outcome != 'skipped'
+        uses: actions/upload-artifact@v4
+        with:
+          name: europe-discover-admission-${{ github.run_id }}
+          path: ${{ runner.temp }}/europe-admission-report.json
+          if-no-files-found: warn
+      - name: Commit producer-owned display artifacts
+        id: commit
+        if: steps.admission.outcome == 'success' && github.ref == 'refs/heads/main'
+        env:
+          PUSH_REGENERATE_PATHS: "discover/data/search/GLOBAL.json discover/data/global/home.json"
+          PUSH_REGENERATE: "node scripts/discover/global-search-index.mjs"
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add discover/data/europe discover/data/search/GLOBAL.json discover/data/global/home.json
+          if git diff --cached --quiet; then echo "No change"; echo "pushed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git commit -m "Europe Discover: Indexmitglieder aufgenommen (Lauf ${GITHUB_RUN_ID})"
+          scripts/ci/push-with-retry.sh "${GITHUB_REF_NAME}"
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - name: Start the live release QA for the new publication
         if: steps.commit.outputs.pushed == 'true'
         env:
