@@ -3,11 +3,14 @@ import test from 'node:test';import assert from 'node:assert/strict';import {rea
 import '../../scripts/discover/tests/europe-chart-continuity.test.mjs';
 import '../../scripts/discover/tests/europe-continuity-live-qa.test.mjs';
 import '../../scripts/discover/tests/resolve-europe-live-release.test.mjs';
+// The reviewed 449 (report of 12.10.2026) keep their original approved closes as prefix. Securities added later by the
+// admission producer (manifest.universe.admitted, owner 19.12.2026) are not in that report; their proof is their own admission record.
+const admittedIds=m=>new Set((m.universe?.admitted||[]).map(a=>a.securityId));
 const require=createRequire(import.meta.url),Ranges=require('../../core/chart-history.js'),root=new URL('../../',import.meta.url),read=async p=>JSON.parse(await readFile(new URL(p,root),'utf8')),hash=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
-test('all 449 rematerialized histories preserve every original approved Close and hash-bound segment',async()=>{
+test('all 449 reviewed rematerialized histories preserve every original approved Close and hash-bound segment',async()=>{
  const catalog=await read('discover/data/europe/catalog.json'),manifest=await read('discover/data/europe/manifest.json'),report=await read('docs/reports/europe-continuity-449-20261012/europe_449_safe_history.json'),quality=await read('docs/reports/europe-continuity-449-20261012/europe_449_chart_quality.json');
- assert.equal(catalog.securities.length,449);assert.equal(report.rows.length,449);assert.equal(report.quarantineReleased,0);assert.equal(report.fabricatedPrices,0);
- for(const s of catalog.securities){const l=s.listings.find(x=>x.listingId===s.primaryListingId),row=report.rows.find(r=>r.securityId===s.securityId),full=await read(manifest.history[s.securityId].MAX.url.slice(1)),window=l.discoverDisplay.ranges.MAX;assert.equal(l.discoverDisplay.version,'vu-discover-display-policy-2');assert.equal(window.truncated,false);assert.equal(hash(full.points),l.discoverChart.ranges.MAX.pointsSha256);assert.equal(hash(full.segments),l.discoverChart.ranges.MAX.segmentsSha256);// Nach einem Append-only-Refresh (manifest.refresh) bleiben die geprueften Schlusskurse vom 12.10. unveraendert als Praefix erhalten; danach nur neuere Tage.
+ const added=admittedIds(manifest),reviewed=catalog.securities.filter(s=>!added.has(s.securityId));assert.equal(reviewed.length,449);assert.equal(catalog.securities.length,manifest.securityCount);assert.equal(report.rows.length,449);assert.deepEqual(new Set(report.rows.map(r=>r.securityId)),new Set(reviewed.map(s=>s.securityId)));assert.equal(report.quarantineReleased,0);assert.equal(report.fabricatedPrices,0);
+ for(const s of reviewed){const l=s.listings.find(x=>x.listingId===s.primaryListingId),row=report.rows.find(r=>r.securityId===s.securityId),full=await read(manifest.history[s.securityId].MAX.url.slice(1)),window=l.discoverDisplay.ranges.MAX;assert.equal(l.discoverDisplay.version,'vu-discover-display-policy-2');assert.equal(window.truncated,false);assert.equal(hash(full.points),l.discoverChart.ranges.MAX.pointsSha256);assert.equal(hash(full.segments),l.discoverChart.ranges.MAX.segmentsSha256);// Nach einem Append-only-Refresh (manifest.refresh) bleiben die geprueften Schlusskurse vom 12.10. unveraendert als Praefix erhalten; danach nur neuere Tage.
   const original=full.points.slice(0,row.barCount),appended=full.points.slice(row.barCount);assert.equal(row.retainedApprovedPercent,100);assert.equal(row.sourcePointsSha256,hash(original),s.securityId+' original approved closes unchanged');
   if(!manifest.refresh)assert.equal(row.barCount,full.points.length);else assert.ok(appended.every(p=>p[0]>original.at(-1)[0]),s.securityId+' only newer sessions appended');
   const starts=new Set(window.segmentStartDates),segments=[];for(const p of full.points){if(!segments.length||starts.has(p[0]))segments.push([]);segments.at(-1).push(p);}assert.deepEqual(segments.flat(),full.points);assert.equal(hash(segments),window.displaySegmentsSha256);const shape=segments.map(g=>({from:g[0][0],to:g.at(-1)[0],barCount:g.length}));
@@ -19,7 +22,15 @@ test('all 449 rematerialized histories preserve every original approved Close an
 });
 test('all449 offered ranges come from their real full series and source-specific quality',async()=>{
  const catalog=await read('discover/data/europe/catalog.json'),manifest=await read('discover/data/europe/manifest.json'),report=await read('docs/reports/europe-continuity-449-20261012/europe_449_range_availability.json');assert.equal(report.rows.length,449);
- for(const s of catalog.securities){const full=await read(manifest.history[s.securityId].MAX.url.slice(1)),row=report.rows.find(r=>r.securityId===s.securityId);for(const [range,r]of Object.entries(row.ranges)){if(!manifest.refresh){assert.equal(r.available,Ranges.available(full.points,range));const actual=Ranges.sliceRange(full.points,range);assert.equal(actual.from,r.from);assert.equal(actual.to,r.to);assert.equal(actual.points.length,r.barCount);}
+ const added=admittedIds(manifest);
+ for(const s of catalog.securities){if(added.has(s.securityId)){
+  // Admitted later: every offered long range is backed by the real full series and ends at its newest close.
+  const full=await read(manifest.history[s.securityId].MAX.url.slice(1)),l=s.listings[0];assert.equal(hash(full.points),l.discoverChart.ranges.MAX.pointsSha256,s.securityId);
+  const offered=Object.keys(manifest.history[s.securityId]).filter(range=>range!=='MAX'),win=l.discoverDisplay.ranges.MAX;
+  for(const range of offered){assert.ok(Ranges.available(full.points,range),s.securityId+' '+range);assert.equal(Ranges.sliceRange(full.points,range).to,full.points.at(-1)[0]);}
+  const starts=new Set(win.segmentStartDates),segments=[];for(const p of full.points.filter(p=>p[0]>=win.safeHistoryStart)){if(!segments.length||starts.has(p[0]))segments.push([]);segments.at(-1).push(p);}
+  assert.equal(hash(segments),win.displaySegmentsSha256,s.securityId);
+  continue;}const full=await read(manifest.history[s.securityId].MAX.url.slice(1)),row=report.rows.find(r=>r.securityId===s.securityId);for(const [range,r]of Object.entries(row.ranges)){if(!manifest.refresh){assert.equal(r.available,Ranges.available(full.points,range));const actual=Ranges.sliceRange(full.points,range);assert.equal(actual.from,r.from);assert.equal(actual.to,r.to);assert.equal(actual.points.length,r.barCount);}
   // Nach einem Refresh: ein angebotener Zeitraum bleibt angeboten und endet am neuesten veroeffentlichten Schlusskurs.
   else if(r.available){assert.ok(Ranges.available(full.points,range),s.securityId+' '+range);assert.equal(Ranges.sliceRange(full.points,range).to,full.points.at(-1)[0]);}}}
 });
