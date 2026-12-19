@@ -50,6 +50,13 @@ größter Verlust) → Wo handelbar → AV-Depot-Kasten (Förderung) → **Gleic
 **Depot-Röntgen**: mehrere ETFs mit Beträgen → zusammengeführte Bestände (Doppelungen mit „2×“), Quant-Durchschnitt
 (50-%-Regel), Faktorprofil, Länder, Branchen, gewichtete Kosten.
 
+### Neuer Einstieg (19.12.2026, Owner-Wunsch: einfacher, Apple-/Netflix-Stil)
+
+- `#/etfs` öffnet die **ETF-Charts** (`vorsorge/ui/etfziel.js`): oben Günstigste · Stärkste (5 Jahre) · Größte, Platz 1 als Bühne, darunter je Korb (Welt, Amerika, Technologie, Europa, Schwellenländer, Deutschland, Ruhiger Baustein) eine Top 10 zum Wischen, eine Zahl je Karte. In die Charts kommen nur Index-ETFs fürs AV-Depot ab 100 Mio. € und einem Jahr am Markt, ohne aktive, Hebel- und Branchen-ETFs.
+- `#/etfs/abfrage`: drei Fragen zu **Produkteigenschaften** (Korb, Schwankung, Kosten/Wertentwicklung/Größe), Mehrfachauswahl, Ergebnis sofort darunter. Keine Fragen zur Person (EINORDNUNG.md, § 34f GewO).
+- `#/etfs/mix`: **Mein Mix**: mehrere ETFs gewichten (Schieberegler, Summe bleibt 100 %), Regionen, gewichtete Kosten und Risikoklasse, Verlauf des Mix über 1–10 Jahre aus den Anbieter-Kursreihen (fehlt eine Reihe, die älteste Schwester-Anteilsklasse) und Projektion mit 3/5/7 % vor Kosten, optional mit AV-Zulage aus dem Regelwerk (`engines/funding.js`). Mix nur im Browser (`vu-vorsorge-mix-v1`).
+- `#/etfs/screen`: Rangliste, ein Fonds je Zeile, Varianten aufklappbar; Rangplatz nur ab 100 Mio. € und einem Jahr. Die bisherige Startseite bleibt unter `#/etfs/entdecken`.
+
 ## 3. Website (Desktop)
 
 Gleiche Reihenfolge, breiter: Bühne über volle Breite mit Kurve rechts; Reihen zeigen 5–7 Plakate; Index-Vergleich
