@@ -31,7 +31,12 @@
   }
   /* Europa (Owner 19.12.2026): Beträge in der Berichtswährung der Fundamentaldaten, sonst in der Börsenwährung; US wie bisher in Dollar. */
   function cur(d) { return d && d.region === "EUROPE" ? (d.fundamentals && d.fundamentals.currency) || d.currency || "EUR" : "USD"; }
-  function sym(d) { var c = cur(d); return c === "USD" ? "$" : c === "EUR" ? "€" : c; }
+  /* Zeichen der Währung aus dem zentralen Formatter (kein fest verdrahtetes Symbol); ohne ihn der Code. */
+  function sym(d) {
+    var c = cur(d), F = global.VUFx && global.VUFx.Format;
+    var t = F && F.formatPrice ? String(F.formatPrice(1, c, { numberLocale: "de-DE" }) || "").replace(/[\d.,\s\u00a0-]/g, "") : "";
+    return t || c;
+  }
   function U() { return global.VUUI; }
   function frag(html) { var t = document.createElement("template"); t.innerHTML = html; return t.content; }
   function section(id, title, inner, link) {
