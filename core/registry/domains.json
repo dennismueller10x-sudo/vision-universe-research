@@ -561,7 +561,8 @@
       "knownGaps": [
         "Exact-MIC runtime freshness: lag 0 current, lag 1 delayed, lag 2–3 limited, >3 blocked; the rule-based calendar window is derived from data and run date (core/europe-exchange-calendar.js), expiry still fails closed.",
         "Daily Marketstack refresh (europe-discover-refresh.yml) runs only while the repository variable EUROPE_REFRESH_SCHEDULE_ENABLED is true; one /eod request per listing except the known-invalid symbols of the last refresh (HTTP 422, kept BLOCKED), cap 600 credits, quota reserve 5,000.",
-        "Technical, Quant, SuperTrader and Backtesting remain separately gated."
+        "Technical, Quant, SuperTrader and Backtesting remain separately gated.",
+        "Kursluecken (Marketstack-Fehltage) fuellt scripts/firecrawl/europe-close-fill.mjs (europe-close-fill.yml, gleicher Erzeuger-Baum, gleiche Concurrency-Gruppe) mit umgerechneten Fiscal.ai-Schluessen; gefuellte Tage stehen in provenance.fill.dates (nur Schluss). Zeitplan woechentlich nur mit Repo-Variable EUROPE_CLOSE_FILL_SCHEDULE_ENABLED=true."
       ]
     },
     {

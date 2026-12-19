@@ -21,7 +21,9 @@ let baseline;const base=async()=>baseline??=await R.loadBaseline(root);
 const runNow=b=>new Date(Date.parse(b.manifest.generatedAt)+60000).toISOString();
 
 /** Two synthetic members outside the published catalog (never real ISINs). */
-const HAMBORNER='DE000A3H2333';
+const HAMBORNER='DE000A3H2333',REIT='DE000TEST091';
+// The committed exception is keyed by Hamborner's ISIN; the run test uses the same rule for a synthetic REIT.
+const exceptions={[REIT]:{...A.ASSET_TYPE_EXCEPTIONS[HAMBORNER],name:'Test REIT AG'}};
 function syntheticMembers(){
  const m=structuredClone(members),mk=(isin,mnemonic,name,country,indexes,scope='INDEX')=>({isin,name,indexes,scope,xetra:{mnemonic,instrument:name.toUpperCase(),instrumentType:'CS',status:'Active',settlementCurrency:'EUR',primaryMarketMic:'XETR',productGroup:indexes[0]||'DEUTSCHLAND'},
   issuer:{lei:('TEST'+mnemonic+'0000000000000000').slice(0,20),isin,legalName:name,jurisdiction:country,country,legalAddressCountry:country,entityStatus:'ACTIVE',registrationStatus:'ISSUED',otherNames:[],headquartersCountry:country,category:'GENERAL',basis:'GLEIF_ISIN_LEI_MAPPING',recordSha256:sha(isin)},resolution:'RESOLVED'});
@@ -29,7 +31,7 @@ function syntheticMembers(){
   mk('DE000TEST034','TSTD','Test Delta AG','DE',['SDAX']),mk('BG000TEST011','TSTE','Test Epsilon AD','BG',['SDAX']),{isin:'DE000TEST042',name:'Test Ohne Xetra AG',indexes:['SDAX'],xetra:null,issuer:null,resolution:'NO_ACTIVE_XETRA_CASH_SHARE_LINE'},
   mk('DE000TEST059','TSTF','Test Zeta AG','DE',[],'GERMAN_XETRA_EQUITY'),mk('DE000TEST067','TSTG','Test Eta AG','DE',[],'GERMAN_XETRA_EQUITY'),mk('DE000TEST075','TSTH','Thetatest AG','DE',['SDAX']),
   mk('LU000TEST080','TSTI','Test Iota S.A.','LU',[],'GERMAN_XETRA_EQUITY'),
-  {...mk(HAMBORNER,'HABA','Hamborner REIT AG','DE',['SDAX'])},...m.members.filter(x=>x.isin!==HAMBORNER)];
+  mk(REIT,'TSTR','Test REIT AG','DE',['SDAX']),...m.members];
  return m;
 }
 
@@ -52,8 +54,8 @@ function transport(now,{invalid=new Set(),jump=new Set(),young=new Set(),etf=new
   if(invalid.has(symbol))return {status:422,headers:h,text:async()=>JSON.stringify({error:{code:'no_valid_symbols_provided',message:'No valid symbols provided.'}})};
   let days=Calendar.sessions(mic,from>'2022-01-01'?from:'2022-01-01',to).filter(x=>Date.parse(x.close)<=Date.parse(now)).map(x=>x.date);
   if(young.has(symbol))days=days.slice(-10);
-  // Thinly traded: five isolated sessions without a close among the last 63.
-  if(thin.has(symbol)){const cut=new Set([5,17,29,41,53].map(k=>days[days.length-1-k]));days=days.filter(d=>!cut.has(d));}
+  // Thinly traded: three isolated sessions without a close among the last 20.
+  if(thin.has(symbol)){const cut=new Set([3,9,15].map(k=>days[days.length-1-k]));days=days.filter(d=>!cut.has(d));}
   const all=days.map((d,i)=>{const c=+(50*(jump.has(symbol)&&d<'2024-06-03'?3:1)*(1+i/4000)).toFixed(4);
    return {open:c,high:c,low:c,close:c,volume:1000,adj_close:c,split_factor:1,dividend:0,name:symbol,exchange_code:mic,asset_type:etf.has(symbol)?'ETF':'Stock',price_currency:'eur',symbol,exchange:mic,date:d+'T00:00:00+0000'};});
   const data=all.slice(offset,offset+limit);
@@ -106,9 +108,9 @@ test('admission appends gate-passing members, records rejections, retags indexes
  const tmp=await mkdtemp(join(tmpdir(),'eu-admission-')),out=join(tmp,'discover/data/europe'),priv=await mkdtemp(join(tmpdir(),'eu-admission-private-'));
  try{
   const b=await base(),now=runNow(b),m=syntheticMembers(),membersPath=join(tmp,'members.json');await writeFile(membersPath,JSON.stringify(m));
-  const isins=['DE000TEST018','LU000TEST023','DE000TEST026','DE000TEST034','BG000TEST011','DE000TEST042','DE000TEST059','DE000TEST067','DE000TEST075','LU000TEST080',HAMBORNER],calls=[];
-  const ids=['ref_TSTA_DE_XETR','ref_TSTB_DE_XETR','ref_TSTE_DE_XETR','ref_TSTF_DE_XETR','ref_TSTH1_DE_XETR','ref_HABA_DE_XETR'],K=ids.length;
-  const fetchImpl=transport(now,{jump:new Set(['TSTB.DE']),invalid:new Set(['TSTC.DE','TSTH.DE']),young:new Set(['TSTD.DE']),thin:new Set(['TSTG.DE']),etf:new Set(['HABA.DE']),
+  const isins=['DE000TEST018','LU000TEST023','DE000TEST026','DE000TEST034','BG000TEST011','DE000TEST042','DE000TEST059','DE000TEST067','DE000TEST075','LU000TEST080',REIT],calls=[];
+  const ids=['ref_TSTA_DE_XETR','ref_TSTB_DE_XETR','ref_TSTE_DE_XETR','ref_TSTF_DE_XETR','ref_TSTH1_DE_XETR','ref_TSTR_DE_XETR'],K=ids.length;
+  const fetchImpl=transport(now,{jump:new Set(['TSTB.DE']),invalid:new Set(['TSTC.DE','TSTH.DE']),young:new Set(['TSTD.DE']),thin:new Set(['TSTG.DE']),etf:new Set(['TSTR.DE']),
    tickers:[{name:'Thetatest AG',symbol:'TSTH1.DE',isin:'DE000TEST075'},{name:'Gammaware AG',symbol:'GMW.DE',isin:'DE000GAMMA00'}],calls});
   // Dry run: no request.
   const dry=await A.admitPublication({root,out,membersPath,now,isins,dryRun:true});
@@ -116,7 +118,7 @@ test('admission appends gate-passing members, records rejections, retags indexes
   // Index members first, then the broad German scope.
   assert.deepEqual(dry.plan.candidates.slice(-2).map(c=>c.isin),['DE000TEST059','DE000TEST067']);
   await assert.rejects(A.admitPublication({root,out,membersPath,now,isins,maxCredits:10,apiKey:'test-key',fetchImpl}),/PLANNED_REQUESTS_EXCEED_CREDIT_CAP/);
-  const report=join(tmp,'report.json'),r=await A.admitPublication({root,out,membersPath,now,isins,apiKey:'test-key',fetchImpl,privateDir:join(priv,'run'),reportPath:report,sleep:async()=>{}});
+  const report=join(tmp,'report.json'),r=await A.admitPublication({root,out,membersPath,now,isins,apiKey:'test-key',fetchImpl,privateDir:join(priv,'run'),reportPath:report,sleep:async()=>{},assetTypeExceptions:exceptions});
   assert.equal(r.failure,null);
   assert.deepEqual(r.admitted.map(a=>a.securityId).sort(),[...ids].sort());
   const reasons=Object.fromEntries(r.rejected.map(x=>[x.isin,x.reason]));
@@ -129,8 +131,8 @@ test('admission appends gate-passing members, records rejections, retags indexes
   assert.equal(r.run.alternatives.candidates,2);
   // Broad scope: a German issuer outside the indexes; thin trading and a foreign issuer stay out.
   assert.equal(reasons.DE000TEST067,'THIN_TRADING_CONTINUITY');assert.equal(reasons.LU000TEST080,'ISSUER_NOT_GERMAN_PER_GLEIF');
-  // Hamborner: provider asset type ETF, admitted only through the ISIN-keyed exception.
-  assert.equal(r.admitted.find(a=>a.isin===HAMBORNER).assetTypeException,'OPERATING_REIT_XETRA_CASH_SHARE_GLEIF_GENERAL_ENTITY');
+  // REIT: provider asset type ETF, admitted only through the ISIN-keyed exception.
+  assert.equal(r.admitted.find(a=>a.isin===REIT).assetTypeException,'OPERATING_REIT_XETRA_CASH_SHARE_GLEIF_GENERAL_ENTITY');
   assert.equal(reasons.DE000TEST042,'NO_ACTIVE_XETRA_CASH_SHARE_LINE');
   assert.match(reasons.DE000TEST034,/CLOSE_CHART_BLOCKED|DISCOVER_ADMISSION_FAILED|INSUFFICIENT/);
   // The 3x break is never joined: only the suffix after it is published.
@@ -158,7 +160,7 @@ test('admission appends gate-passing members, records rejections, retags indexes
   assert.deepEqual(next.catalog.securities.find(s=>s.securityId==='ref_TSTB_DE_XETR').indexes,[{index:'MDAX',asOf:m.asOf},{index:'TecDAX',asOf:m.asOf}]);
   assert.equal(next.catalog.securities.find(s=>s.securityId==='ref_TSTE_DE_XETR').listings[0].identityAdmission.issuerCountry,'BG');
   assert.ok(next.catalog.securities.find(s=>s.securityId==='ref_TSTA_DE_XETR').listings[0].discoverChart.ranges['3Y']);
-  assert.equal(next.catalog.securities.find(s=>s.securityId==='ref_HABA_DE_XETR').listings[0].identityAdmission.assetTypeBasis,'OPERATING_REIT_XETRA_CASH_SHARE_GLEIF_GENERAL_ENTITY');
+  assert.equal(next.catalog.securities.find(s=>s.securityId==='ref_TSTR_DE_XETR').listings[0].identityAdmission.assetTypeBasis,'OPERATING_REIT_XETRA_CASH_SHARE_GLEIF_GENERAL_ENTITY');
   assert.deepEqual(next.catalog.securities.find(s=>s.securityId==='ref_TSTF_DE_XETR').indexes,[]);
   assert.equal(man.admission.admitted.length,K);assert.equal(man.admission.rejected.length,5);assert.equal(man.admission.requests,calls.length);
   const text=await readFile(join(out,'catalog.json'),'utf8')+await readFile(join(out,'manifest.json'),'utf8');for(const secret of ['rawResponseId','test-key','access_key'])assert.ok(!text.includes(secret),secret);
@@ -212,8 +214,19 @@ test('index review: DAX/MDAX/SDAX follow the Xetra product group of the own ISIN
  assert.ok(M.SECONDARY_LINE.test('NAGARRO SE  NA O.N.Z.VK.')&&M.SECONDARY_LINE.test('BRANICKS GROUP AG NA JGE')&&M.SECONDARY_LINE.test('TUI AG N.NA O.N.')&&!M.SECONDARY_LINE.test('HAMBORNER REIT AG NA O.N.'));
 });
 
-test('trading continuity counts sessions without a close over the trailing 63 XETR sessions',()=>{
+test('trading continuity counts sessions without a close over the trailing 20 XETR sessions',()=>{
  const now='2026-12-18T20:00:00.000Z',days=Calendar.sessions('XETR','2026-06-01','2026-12-18').map(x=>x.date),pts=days.map(d=>[d,1]);
  assert.equal(A.tradingContinuity(pts,'XETR',now).ok,true);
  const gap=pts.filter((_,i)=>i<pts.length-10||i>pts.length-7);assert.equal(A.tradingContinuity(gap,'XETR',now).maxGapSessions,4);assert.equal(A.tradingContinuity(gap,'XETR',now).ok,false);
+ // An older gap outside the window (e.g. a provider gap of 12 sessions two months ago) does not count.
+ const old=pts.filter((_,i)=>i<pts.length-60||i>=pts.length-48);assert.equal(A.tradingContinuity(old,'XETR',now).ok,true);
+});
+
+test('a symbol the previous admission run saw rejected with HTTP 422 is not requested again without an explicit ISIN list',async()=>{
+ const b=await base(),m=syntheticMembers(),reason='PROVIDER_REQUEST_FAILED:providerError:no_valid_symbols_provided:HTTP422';
+ const manifest={admission:{evaluatedAt:'2026-12-19T22:00:00.000Z',rejected:[{isin:'DE000TEST026',providerSymbol:'TSTC.DE',reason},{isin:'DE000TEST034',providerSymbol:'TSTD.DE',reason:'CLOSE_CHART_BLOCKED'}]}};
+ const known=A.knownInvalidCandidates(manifest);assert.deepEqual([...known.keys()],['DE000TEST026']);
+ const r=A.admissionCandidates(m,b.catalog,{knownInvalid:known});
+ assert.ok(!r.candidates.some(c=>c.member.isin==='DE000TEST026'));assert.ok(r.candidates.some(c=>c.member.isin==='DE000TEST034'));
+ assert.deepEqual(r.skipped.filter(x=>x.isin==='DE000TEST026').map(x=>[x.reason,x.notRequested,x.lastProbedAt]),[[reason,true,'2026-12-19T22:00:00.000Z']]);
 });
