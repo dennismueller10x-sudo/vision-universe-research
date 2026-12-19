@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
-import {readFileSync,readdirSync} from 'node:fs';
+import {readFileSync,readdirSync,existsSync} from 'node:fs';
 import {resolve,join} from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
@@ -18,6 +18,8 @@ const sha=b=>createHash('sha256').update(b).digest('hex');
 const seriesBytes=id=>readFileSync(join(root,'quant/data/market/discover-series-long',id+'.json'),'utf8');
 const outcome=fn=>{try{return {ok:true,value:JSON.stringify(fn())};}catch(e){return {ok:false,value:e.message};}};
 const IDS=[...new Set(Registry.records.map(r=>r.securityId))].sort();
+// Reihen ausserhalb des Produktuniversums entfernt die Umfangsfolge (19.12.2026: ref_MIRA); geprueft wird jede Registry-Id, deren Reihe vorliegt.
+const SERIES_IDS=IDS.filter(id=>existsSync(join(root,'quant/data/market/discover-series-long',id+'.json')));
 const CA_ON={identityEvidence:true,corporateActionEvidence:true};
 
 test('registry schema: protocol-bound records with SEC sources pass; every broken variant fails closed',()=>{
@@ -62,9 +64,10 @@ test('opt-in only: default, identity-only and unknown options leave every regist
  const base=A.createLoader(root);
  for(const L of [R.createResearchLoader(root),R.createResearchLoader(root,{corporateActionEvidence:false}),R.createResearchLoader(root,{identityEvidence:true})]){
   assert.equal(L.corporateActionEvidence,undefined);
-  for(const id of IDS){const o=outcome(()=>L(id));assert.deepEqual(o,outcome(()=>base(id)),id);assert.match(o.value,/^CORPORATE_ACTION_UNRESOLVED:/,id);}
+  assert.ok(SERIES_IDS.length>=20,'zu wenige Registry-Reihen im Produktuniversum: '+SERIES_IDS.length);
+  for(const id of SERIES_IDS){const o=outcome(()=>L(id));assert.deepEqual(o,outcome(()=>base(id)),id);assert.match(o.value,/^CORPORATE_ACTION_UNRESOLVED:/,id);}
  }
- const loaded=execFileSync(process.execPath,['-e',"const R=require('./quant/engines/research-weekly-loader.cjs');for(const o of [undefined,{identityEvidence:true}]){const L=R.createResearchLoader('.',o);try{L('"+IDS[0]+"')}catch{}};process.stdout.write(String(Object.keys(require.cache).some(k=>k.endsWith('research-ca-evidence.cjs'))))"],{cwd:root,encoding:'utf8'});
+ const loaded=execFileSync(process.execPath,['-e',"const R=require('./quant/engines/research-weekly-loader.cjs');for(const o of [undefined,{identityEvidence:true}]){const L=R.createResearchLoader('.',o);try{L('"+SERIES_IDS[0]+"')}catch{}};process.stdout.write(String(Object.keys(require.cache).some(k=>k.endsWith('research-ca-evidence.cjs'))))"],{cwd:root,encoding:'utf8'});
  assert.equal(loaded,'false');
 });
 
@@ -72,7 +75,7 @@ test('opt-in resolves exactly the registry events, keeps validate() output other
  for(const opts of [{corporateActionEvidence:true},CA_ON]){
   const L=R.createResearchLoader(root,opts);
   assert.deepEqual(L.corporateActionEvidence.securityIds,IDS);assert.equal(L.corporateActionEvidence.protocolSha256,PROTOCOL_SHA256);
-  for(const id of IDS){
+  for(const id of SERIES_IDS){
    const r=L(id),recs=Registry.records.filter(x=>x.securityId===id);
    assert.equal(r.corporateActionQuality.status,'RESOLVED');
    const verified=r.corporateActionQuality.items.filter(i=>i.status==='RESOLVED_SOURCE_VERIFIED');
@@ -94,7 +97,7 @@ test('opt-in resolves exactly the registry events, keeps validate() output other
 
 test('mismatch fails closed with the unchanged validate() error',()=>{
  const L=R.createResearchLoader(root,CA_ON);
- for(const id of IDS){
+ for(const id of SERIES_IDS){
   const doc=JSON.parse(seriesBytes(id)),rec=Registry.records.find(x=>x.securityId===id),i=doc.points.findIndex(p=>p[0]===rec.week);
   const expectErr=d=>assert.throws(()=>L(id,JSON.stringify(d)),/^Error: CORPORATE_ACTION_UNRESOLVED:/,id);
   const closeOff=structuredClone(doc);closeOff.points[i][1]=closeOff.points[i][1]*(1+3e-5);expectErr(closeOff);
