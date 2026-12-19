@@ -166,7 +166,7 @@ function errorOf(status, json) {
   return null;
 }
 
-async function call(key, capability, options, ledger) {
+export async function callFiscal(key, capability, options, ledger) {
   const cost = CREDITS[capability];
   if (ledger.used + cost > ledger.budget) return { skipped: "BUDGET" };
   ledger.used += cost; ledger.calls++;
@@ -215,18 +215,18 @@ async function main() {
   const ledger = { budget, used: 0, calls: 0, fatal: null, pauseMs: Number(arg("pause-ms", "6500")) };
   const report = { generatedAt: new Date().toISOString(), provider: PROVIDER, plannedCredits: planned, ledger, rows: [] };
   // Vorpruefung: ein Balken SAP, deckt Bedingungen/Tarif/Key auf, bevor das Budget laeuft.
-  const pre = await call(key, "prices/daily", { companyKey: "XETR_SAP", latest: true }, ledger);
+  const pre = await callFiscal(key, "prices/daily", { companyKey: "XETR_SAP", latest: true }, ledger);
   report.preflight = pre.error ? { error: pre.error } : { ok: true, fields: extractBars(pre.body).fields };
   for (const s of sample) {
     if (ledger.fatal) break;
     const row = { ...s, errors: [], financials: {} };
-    const p = await call(key, "prices/daily", { companyKey: s.companyKey, startDate: "1990-01-01", endDate: report.generatedAt.slice(0, 10) }, ledger);
+    const p = await callFiscal(key, "prices/daily", { companyKey: s.companyKey, startDate: "1990-01-01", endDate: report.generatedAt.slice(0, 10) }, ledger);
     if (p.error) row.errors.push({ capability: "prices/daily", ...p.error });
     else if (p.body) { const x = extractBars(p.body); row.priceFields = x.fields; row.listing = { exchangeCode: p.body.exchangeCode ?? null, currency: p.body.tradingCurrency ?? null, mic: p.body.operatingMic ?? p.body.segmentMic ?? null, status: p.body.tradingStatus ?? null };
       row.compare = compareSeries(x.bars, ms.get(s.ticker)?.points || []); }
     for (const cap of ["financials/income-statement", "financials/balance-sheet", "financials/cash-flow-statement"]) {
       if (ledger.fatal) break;
-      const r = await call(key, cap, { companyKey: s.companyKey, periodType: "annual,quarterly" }, ledger);
+      const r = await callFiscal(key, cap, { companyKey: s.companyKey, periodType: "annual,quarterly" }, ledger);
       if (r.error) { row.errors.push({ capability: cap, ...r.error }); row.financials[cap] = { error: r.error.code || r.error.status }; }
       else if (r.skipped) row.financials[cap] = { skipped: r.skipped };
       else row.financials[cap] = summarizeFinancials(r.body);
