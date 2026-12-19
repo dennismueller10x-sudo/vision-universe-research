@@ -73,12 +73,10 @@ nicht nur, ob ein Abruf technisch möglich ist, sondern ob **Anzeige (Redisplay)
    Nutzung ohne Anfrage, Risiko als gering eingestuft. Verwendet nur für ETFs ohne Emittenten-NAV,
    gekennzeichnet als „Kurs, ohne Ausschüttungen“. Abruf schonend (400 ms Abstand, höchstens zwei
    parallele Anfragen, einmal je Woche).
-8. **Öffentliche Wertentwicklung** (ETF-Welt, Website und App): Der Eigentümer will die ETF-Welt am
-   18.12.2026 öffentlich auf Website und App. Eine Wertentwicklung ist eine öffentliche Aussage zur
-   Performance; die ausdrückliche Freigabe dafür steht noch aus. Bis dahin läuft der Datenlauf nicht
-   im Zeitplan (Merge erst nach Freigabe). Anzeige immer mit Quelle (Emittent: NAV mit
-   Ausschüttungen; LS Exchange: Kurs ohne Ausschüttungen), Stand und dem Satz „Vergangene
-   Wertentwicklung ist kein verlässlicher Indikator“.
+8. **Öffentliche Wertentwicklung** (ETF-Welt, Website und App): Eigentümerfreigabe 19.12.2026 („Ja,
+   freigegeben – PR erstellen und mergen“) – die ETF-Welt mit Wertentwicklung geht öffentlich auf Website
+   und App. Anzeige immer mit Quelle (Emittent: NAV mit Ausschüttungen; LS Exchange: Kurs ohne
+   Ausschüttungen), Stand und dem Satz „Vergangene Wertentwicklung ist kein verlässlicher Indikator“.
 9. **Quant-Durchschnitt je ETF**: gewichteter Mittelwert des Quant-Gesamtwerts nur über die Positionen
    mit Wert; ausgewiesen erst ab 50 % Abdeckung des Fondsgewichts (Owner 18.12.2026), die Abdeckung
    steht daneben. ETFs darunter bleiben gelistet, nur ohne Quant-Wert.
