@@ -6,40 +6,40 @@
       "cik": "0000723125",
       "name": "MICRON TECHNOLOGY INC",
       "sic": "3674",
-      "rawFacts": 26279,
-      "mappedFacts": 8057,
-      "unmappedFacts": 18530,
+      "rawFacts": 26508,
+      "mappedFacts": 8148,
+      "unmappedFacts": 18674,
       "calendarYears": 19,
       "industry": null,
       "industryMetrics": {},
-      "fiscalYearEnd": "0903",
+      "fiscalYearEnd": "0902",
       "tickers": [
         "MU"
       ],
       "status": "INGESTED",
       "annualPeriods": 18,
-      "quarterlyPeriods": 70,
+      "quarterlyPeriods": 71,
       "firstPeriodEnd": "2008-08-28",
-      "lastPeriodEnd": "2026-09-03",
+      "lastPeriodEnd": "2026-12-03",
       "historyYears": 17.0,
       "metrics": {
         "capital_expenditures": {
           "annualPeriods": 18,
-          "quarterlyPeriods": 66,
+          "quarterlyPeriods": 67,
           "firstAvailablePeriod": "2009-09-03",
           "lastAvailablePeriod": "2026-09-03",
           "historyYears": 17.0
         },
         "eps_diluted": {
           "annualPeriods": 18,
-          "quarterlyPeriods": 69,
+          "quarterlyPeriods": 70,
           "firstAvailablePeriod": "2009-09-03",
           "lastAvailablePeriod": "2026-09-03",
           "historyYears": 17.0
         },
         "free_cash_flow": {
           "annualPeriods": 18,
-          "quarterlyPeriods": 66,
+          "quarterlyPeriods": 67,
           "firstAvailablePeriod": "2009-09-03",
           "lastAvailablePeriod": "2026-09-03",
           "historyYears": 17.0,
@@ -59,42 +59,42 @@
         },
         "net_income": {
           "annualPeriods": 18,
-          "quarterlyPeriods": 69,
+          "quarterlyPeriods": 70,
           "firstAvailablePeriod": "2009-09-03",
           "lastAvailablePeriod": "2026-09-03",
           "historyYears": 17.0
         },
         "operating_cash_flow": {
           "annualPeriods": 18,
-          "quarterlyPeriods": 66,
+          "quarterlyPeriods": 67,
           "firstAvailablePeriod": "2009-09-03",
           "lastAvailablePeriod": "2026-09-03",
           "historyYears": 17.0
         },
         "revenue": {
           "annualPeriods": 18,
-          "quarterlyPeriods": 69,
+          "quarterlyPeriods": 70,
           "firstAvailablePeriod": "2009-09-03",
           "lastAvailablePeriod": "2026-09-03",
           "historyYears": 17.0
         },
         "short_term_debt": {
           "annualPeriods": 18,
-          "quarterlyPeriods": 66,
+          "quarterlyPeriods": 67,
           "firstAvailablePeriod": "2009-09-03",
           "lastAvailablePeriod": "2026-09-03",
           "historyYears": 17.0
         },
         "stockholders_equity": {
           "annualPeriods": 18,
-          "quarterlyPeriods": 69,
+          "quarterlyPeriods": 70,
           "firstAvailablePeriod": "2009-09-03",
           "lastAvailablePeriod": "2026-09-03",
           "historyYears": 17.0
         },
         "total_assets": {
           "annualPeriods": 18,
-          "quarterlyPeriods": 66,
+          "quarterlyPeriods": 67,
           "firstAvailablePeriod": "2009-09-03",
           "lastAvailablePeriod": "2026-09-03",
           "historyYears": 17.0
@@ -117,49 +117,49 @@
         }
       },
       "quality": {
-        "HIGH": 682,
+        "HIGH": 690,
         "MEDIUM": 46
       },
       "pit": {
         "state": "PIT_READY",
-        "datableValues": 728,
-        "resolvedValues": 728
+        "datableValues": 736,
+        "resolvedValues": 736
       },
       "qualitySummary": {
-        "rules_version": "1.0.0",
-        "total": 19266,
+        "rules_version": "1.1.0",
+        "total": 19415,
         "by_severity": {
-          "INFO": 18530,
+          "INFO": 18674,
           "ERROR": 1,
-          "WARNING": 735
+          "WARNING": 740
         },
         "by_code": {
-          "CONCEPT_DISAGREEMENT": 679,
+          "CONCEPT_DISAGREEMENT": 684,
           "FUTURE_DATA_LEAK": 1,
           "PERIOD_MISMATCH": 1,
           "RESTATEMENT_CONFLICT": 55,
-          "UNKNOWN_CONCEPT": 18530
+          "UNKNOWN_CONCEPT": 18674
         }
       },
       "latestFiling": {
-        "accession": "0000723125-26-000023",
-        "filing_date": "2026-10-09",
-        "form": "10-K",
-        "periodic_filings": 141,
-        "acceptance_datetime": "2026-10-09T16:21:00.000Z"
+        "accession": "0000723125-26-000044",
+        "filing_date": "2026-12-18",
+        "form": "10-Q",
+        "periodic_filings": 142,
+        "acceptance_datetime": "2026-12-18T00:07:14.000Z"
       },
       "versions": {
         "normalization_schema": "1.0.0",
-        "normalization_logic": "1.10.0",
-        "formula": "1.2.0",
+        "normalization_logic": "1.20.0",
+        "formula": "1.6.0",
         "provider_adapter": "sec-edgar-1.0.0",
-        "quality_rules": "1.0.0",
+        "quality_rules": "1.1.0",
         "metric_registry": {
           "schema_version": 1,
-          "mapping_version": "1.6.0"
+          "mapping_version": "1.12.0"
         }
       },
-      "sourceDigest": "bfbf9070fdaec5e9d09cd71670467be279bb37131ba2b84ff169ff786334ea45",
+      "sourceDigest": "94fd35f73d065c0f9201b581f23cede9198f0c46af39f87aed59685407cab8e2",
       "issuerId": "iss_cik_0000723125"
     },
     {
