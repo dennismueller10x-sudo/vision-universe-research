@@ -57,7 +57,7 @@ test("Werkzeug schreibt nur nach --out und verweigert erzeugte Datenordner", () 
   assert.equal(r.status, 0, r.stderr);
   for (const f of ["data.json", "script.txt", "caption.txt", "storyboard.json", "words-estimate.json"]) assert.ok(existsSync(join(out, f)), f);
   assert.equal(JSON.parse(readFileSync(join(out, "data.json"), "utf8")).currency, "EUR");
-  const bad = spawnSync(process.execPath, [tool, "--doc=" + docPath, "--out=" + join(root, "discover/data/x")], { encoding: "utf8" });
+  const bad = spawnSync(process.execPath, [tool, "--doc=" + docPath, "--out=" + join(root, "discover", "x", "..", "data", "y")], { encoding: "utf8" });
   assert.notEqual(bad.status, 0);
   assert.equal(spawnSync(process.execPath, [tool, "--doc=" + docPath], { encoding: "utf8" }).status, 2);
 });
