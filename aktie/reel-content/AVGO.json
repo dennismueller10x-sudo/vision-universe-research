@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "AVGO",
-  "stand": "2026-12-13",
+  "stand": "2026-12-19",
   "datenstand": "2026-11-01",
   "hook": "Der Umsatz mit KI-Chips hat sich in einem Jahr mehr als *verdreifacht*.",
   "satz": "Broadcom baut Chips für Netzwerke, Smartphones und KI-Rechenzentren und besitzt mit VMware eine große Sparte für Firmen-Software.",
@@ -21,28 +21,30 @@
     }
   ],
   "segmente": {
-    "gj": 2025,
+    "gj": 2026,
     "einheit": "Mrd. $",
     "items": [
       {
         "name": "Halbleiter",
         "icon": "chip",
-        "umsatz": 36.9,
-        "text": "Maßgefertigte KI-Chips, Netzwerk-, Funk- und Speicherchips. 36,9 Mrd. $ Umsatz, 58 % vom Konzern."
+        "umsatz": 74.9,
+        "gewinn": 45.7,
+        "text": "Maßgefertigte KI-Chips, Netzwerk-, Funk- und Speicherchips. 74,9 Mrd. $ Umsatz (70 % vom Konzern), 45,7 Mrd. $ operativer Gewinn."
       },
       {
         "name": "Infrastruktur-Software",
         "icon": "code",
-        "umsatz": 27,
-        "text": "Software für Rechenzentren, vor allem VMware. 27,0 Mrd. $ Umsatz, 42 % vom Konzern."
+        "umsatz": 31.6,
+        "gewinn": 25.7,
+        "text": "Software für Rechenzentren, vor allem VMware. 31,6 Mrd. $ Umsatz (30 % vom Konzern), 25,7 Mrd. $ operativer Gewinn."
       }
     ]
   },
   "schaetzfrage": {
     "frage": "Broadcom gilt als Chipfirma. Wie viel Prozent vom Umsatz bringt Software?",
-    "antwort": 42,
+    "antwort": 30,
     "einheit": "%",
-    "text": "27,0 von 63,9 Mrd. $ Umsatz kamen im Geschäftsjahr 2025 aus Infrastruktur-Software."
+    "text": "31,6 von 106,5 Mrd. $ Umsatz kamen im Geschäftsjahr 2026 aus Infrastruktur-Software, nach 42 % ein Jahr zuvor."
   },
   "staerken": [
     {
@@ -69,13 +71,13 @@
       "icon": "users",
       "titel": "Wenige große Kunden",
       "kurz": "Ein kleiner Kreis bestellt sehr viel.",
-      "text": "Das KI-Chip-Geschäft hängt an wenigen sehr großen Abnehmern. Seit Oktober 2026 steht Broadcom zudem mit bis zu 43 Mrd. $ für den Restwert geleaster KI-Racks eines Kunden ein."
+      "text": "Ein einzelner Händler brachte im Geschäftsjahr 2026 49 % des Umsatzes. Seit Oktober 2026 steht Broadcom zudem mit bis zu 43 Mrd. $ für den Restwert geleaster KI-Racks eines Kunden ein."
     },
     {
       "icon": "bank",
       "titel": "Schulden aus Übernahmen",
       "kurz": "Zukäufe wurden mit Krediten bezahlt.",
-      "text": "Broadcom ist durch große Übernahmen wie VMware gewachsen. Am 01.11.2026 standen noch 57,2 Mrd. $ Schulden in der Bilanz (Ende Geschäftsjahr 2025: 65,1 Mrd. $)."
+      "text": "Broadcom ist durch große Übernahmen wie VMware gewachsen. Am 01.11.2026 standen noch 57,2 Mrd. $ Schulden in der Bilanz, nach 65,1 Mrd. $ ein Jahr zuvor."
     },
     {
       "icon": "factory",
@@ -92,7 +94,7 @@
       "Salesforce"
     ],
     "richtig": 0,
-    "text": "VMware gehört zu Broadcom und ist der Kern der Sparte Infrastruktur-Software mit 27,0 Mrd. $ Umsatz."
+    "text": "VMware gehört zu Broadcom und ist der Kern der Sparte Infrastruktur-Software mit 31,6 Mrd. $ Umsatz im Geschäftsjahr 2026."
   },
   "belege": [
     {
@@ -144,6 +146,11 @@
       "titel": "Tom's Hardware: Custom-AI-Chips, Stand Mai 2026 (Broadcom und Marvell etwa 95 % des Marktes; 21.05.2026)",
       "url": "https://www.tomshardware.com/tech-industry/semiconductors/custom-ai-asics-examined-from-broadcom-to-mtia",
       "abgerufen": "2026-12-13"
+    },
+    {
+      "titel": "Broadcom: Jahresbericht Geschäftsjahr 2026 (Form 10-K, Sparten, Kunden, Schulden, Restwertgarantien)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/avgo-20261101.htm",
+      "abgerufen": "2026-12-19"
     }
   ],
   "geschaeft": {
@@ -151,7 +158,7 @@
       {
         "icon": "store",
         "titel": "Wer zahlt",
-        "text": "Händler: 48 % vom Umsatz (2025); dazu Gerätehersteller, Cloud-Konzerne und Software-Firmen."
+        "text": "Ein Händler: 49 % vom Umsatz (GJ 2026); dazu Gerätehersteller, Cloud-Konzerne und Software-Firmen."
       },
       {
         "icon": "chip",
@@ -165,6 +172,7 @@
       }
     ],
     "beleg": [
+      10,
       8
     ]
   },
@@ -185,6 +193,7 @@
       }
     ],
     "beleg": [
+      10,
       8,
       9,
       5,
@@ -205,7 +214,8 @@
       "art": "sonstiges",
       "text": "Broadcom sagt bis zu rund 43 Mrd. $ Restwertstütze für geleaste KI-Racks eines Kunden zu.",
       "beleg": [
-        4
+        4,
+        10
       ]
     }
   ]

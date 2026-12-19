@@ -1,76 +1,222 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "AVO",
-  "stand": "2026-12-17",
-  "datenstand": "2026-07-31",
-  "hook": "Fast 700 Millionen Pfund *Avocados* in einem einzigen Jahr.",
-  "satz": "Ein Händler aus Kalifornien, der Avocados und Mangos weltweit verteilt, eigene Plantagen und Blaubeerfarmen betreibt und seit Mai 2026 auch Calavo Growers besitzt.",
+  "stand": "2026-12-19",
+  "datenstand": "2026-10-31",
+  "hook": "Fast 900 Millionen Pfund *Avocados* in einem einzigen Jahr.",
+  "satz": "Ein Händler aus Kalifornien, der Avocados und Mangos weltweit verteilt, eigene Plantagen und Blaubeerfarmen betreibt und seit Mai 2026 Calavo Growers besitzt.",
   "karte": "Avocado-Händler mit eigenen Farmen",
   "bausteine": [
-    { "icon": "truck", "name": "Vertrieb" },
-    { "icon": "leaf", "name": "Plantagen" },
-    { "icon": "food", "name": "Blaubeeren" }
+    {
+      "icon": "truck",
+      "name": "Vertrieb"
+    },
+    {
+      "icon": "leaf",
+      "name": "Plantagen"
+    },
+    {
+      "icon": "food",
+      "name": "Blaubeeren"
+    }
   ],
   "segmente": {
-    "gj": 2025,
+    "gj": 2026,
     "einheit": "Mio. $",
     "items": [
-      { "name": "Vertrieb", "icon": "truck", "umsatz": 1274.3, "gewinn": 44.2, "text": "Einkauf, Reifung und Verteilung von Avocados und Mangos. 1.274,3 Mio. $ Umsatz." },
-      { "name": "Eigene Plantagen", "icon": "leaf", "umsatz": 23.8, "gewinn": 8.1, "text": "Eigene Avocado-Farmen im Ausland. 23,8 Mio. $ an Fremde, dazu 102,1 Mio. $ an den eigenen Vertrieb." },
-      { "name": "Blaubeeren", "icon": "food", "umsatz": 93.1, "gewinn": 13.1, "text": "Eigene Blaubeerfarmen, Fläche wächst. 93,1 Mio. $ Umsatz." }
+      {
+        "name": "Vertrieb",
+        "icon": "truck",
+        "umsatz": 1307.0,
+        "gewinn": 8.0,
+        "text": "Einkauf, Reifung und Verteilung von Avocados und Mangos, seit Mai 2026 mit dem Frischgeschäft von Calavo. 1.307,0 Mio. $ Umsatz."
+      },
+      {
+        "name": "Fertigprodukte",
+        "icon": "food",
+        "umsatz": 37.1,
+        "gewinn": -1.2,
+        "text": "Guacamole und Salsas aus dem Calavo-Zukauf, erst seit 28. Mai 2026 im Konzern. 37,1 Mio. $ Umsatz."
+      },
+      {
+        "name": "Eigene Plantagen",
+        "icon": "leaf",
+        "umsatz": 37.0,
+        "gewinn": 10.9,
+        "text": "Eigene Avocado-Farmen in Peru und Guatemala. 37,0 Mio. $ an Fremde, dazu 107,2 Mio. $ an den eigenen Vertrieb."
+      },
+      {
+        "name": "Blaubeeren",
+        "icon": "drop",
+        "umsatz": 93.5,
+        "gewinn": 8.1,
+        "text": "Eigene Blaubeerfarmen in Peru, Absatz über einen einzigen Vertriebspartner. 93,5 Mio. $ Umsatz."
+      }
     ]
   },
   "schaetzfrage": {
     "frage": "Wie viel Prozent vom Umsatz bringt der Vertrieb von Avocados und Mangos?",
-    "antwort": 92,
+    "antwort": 89,
     "einheit": "%",
-    "text": "1.274,3 von 1.391,2 Mio. $ Umsatz kamen im Geschäftsjahr 2025 aus der Vertriebssparte."
+    "text": "1.307,0 von 1.474,6 Mio. $ Umsatz kamen im Geschäftsjahr 2026 (bis 31. Oktober) aus der Vertriebssparte."
   },
   "staerken": [
-    { "icon": "globe", "titel": "Weltweites Netz", "kurz": "Kunden in über 25 Ländern.", "text": "Mission Produce bezieht Avocados aus über 20 Anbaugebieten und liefert in mehr als 25 Länder. So gibt es das ganze Jahr Ware." },
-    { "icon": "factory", "titel": "Eigene Packhäuser", "kurz": "Fünf Anlagen in vier Ländern.", "text": "Das Unternehmen besitzt Packhäuser in den USA, Mexiko, Peru und Guatemala und steuert damit Qualität und Reifung selbst." },
-    { "icon": "cart", "titel": "Zukauf Calavo", "kurz": "Abgeschlossen am 28. Mai 2026.", "text": "Mission kaufte den Avocado-Anbieter Calavo Growers für rund 17,5 Mio. eigene Aktien und etwa 267 Mio. $ in bar. Neu dazu kam eine Sparte für Fertigprodukte wie Guacamole." }
+    {
+      "icon": "globe",
+      "titel": "Ware das ganze Jahr",
+      "kurz": "Mexiko, Peru, Kalifornien und mehr.",
+      "text": "Mission Produce bezieht Avocados vor allem aus Mexiko, Peru und Kalifornien, dazu aus Kolumbien, Guatemala, Südafrika und Chile. So gibt es das ganze Jahr Ware."
+    },
+    {
+      "icon": "factory",
+      "titel": "Eigene Packhäuser",
+      "kurz": "Acht Anlagen nahe den Erzeugern.",
+      "text": "Das Unternehmen sortiert und packt Avocados in acht Packhäusern in Mexiko, Peru, Guatemala und Kalifornien und steuert Qualität und Reifung selbst."
+    },
+    {
+      "icon": "cart",
+      "titel": "Zukauf Calavo",
+      "kurz": "Abgeschlossen am 28. Mai 2026.",
+      "text": "Mission übernahm den Avocado-Anbieter Calavo Growers für 17.530.762 eigene Aktien und etwa 269 Mio. $ in bar. Neu dazu kam die Sparte Fertigprodukte mit Guacamole und Salsas."
+    }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Schwankende Avocado-Preise", "kurz": "Preis je Einheit im 3. Quartal −9 %.", "text": "Im dritten Quartal des Geschäftsjahrs 2026 (bis 31. Juli) stieg die Menge um 38 %, der Preis je Avocado-Einheit fiel um 9 %. Die eigenen Plantagen verdienten weniger." },
-    { "icon": "pct", "titel": "Dünne Marge", "kurz": "Wenig Gewinn je Dollar Umsatz.", "text": "Aus 1.391,2 Mio. $ Umsatz blieben im Geschäftsjahr 2025 nur 37,7 Mio. $ Nettogewinn, also weniger als 3 %." },
-    { "icon": "bank", "titel": "Mehr Schulden, Umbau", "kurz": "402,1 Mio. $ Kredite Ende Juli 2026.", "text": "Für den Calavo-Kauf nahm Mission neue Kredite auf. Im September 2026 beschloss die Firma, drei Standorte zusammenzulegen oder zu schließen. Q3: 25,4 Mio. $ Kosten für den Zukauf." }
+    {
+      "icon": "down",
+      "titel": "Schwankende Avocado-Preise",
+      "kurz": "Preis je Pfund 2026 −20 %.",
+      "text": "Im Geschäftsjahr 2026 stieg die abgesetzte Avocado-Menge um 30 % auf 898,0 Mio. Pfund, der Durchschnittspreis fiel von 1,71 auf 1,36 $ je Pfund."
+    },
+    {
+      "icon": "pct",
+      "titel": "Dünne Marge",
+      "kurz": "Bruttomarge 2026: 11,7 %.",
+      "text": "Aus 1.474,6 Mio. $ Umsatz blieben im Geschäftsjahr 2026 nur 2,3 Mio. $ Nettogewinn, belastet von 51,8 Mio. $ Kosten rund um den Calavo-Zukauf."
+    },
+    {
+      "icon": "bank",
+      "titel": "Mehr Schulden, Umbau",
+      "kurz": "342,6 Mio. $ Kredite Ende Oktober 2026.",
+      "text": "Für den Calavo-Zukauf nahm Mission Kredite auf: 342,6 Mio. $ Ende Oktober 2026 nach 95,8 Mio. $ im Vorjahr. Im September 2026 beschloss Mission, drei Standorte zu bündeln oder zu schließen."
+    }
   ],
   "quiz": {
     "frage": "Welches Obst baut Mission Produce neben Avocados selbst an?",
-    "optionen": ["Erdbeeren", "Blaubeeren", "Bananen"],
+    "optionen": [
+      "Erdbeeren",
+      "Blaubeeren",
+      "Bananen"
+    ],
     "richtig": 1,
-    "text": "Die Blaubeer-Sparte brachte im Geschäftsjahr 2025 rund 93,1 Mio. $ Umsatz."
+    "text": "Die Blaubeer-Sparte brachte im Geschäftsjahr 2026 rund 93,5 Mio. $ Umsatz."
   },
   "belege": [
-    { "titel": "Mission Produce: Ergebnisse viertes Quartal und Geschäftsjahr 2025 (8-K, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1802974/000180297425000045/exh991avoq42025earningsrel.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Mission Produce: Ergebnisse drittes Quartal Geschäftsjahr 2026 (8-K, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1802974/000180297426000042/exh991avoq32026earningsrel.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Mission Produce: Quartalsbericht bis 31.07.2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/1802974/000180297426000043/avo-20260731.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Mission Produce: Abschluss der Übernahme von Calavo Growers (8-K, 28.05.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1802974/000119312526246175/d227819d8k.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Mission Produce: Zusammenlegung von Standorten (8-K, Item 2.05, 16.09.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1802974/000119312526393058/d162936d8k.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Mission Produce: Jahresbericht Geschäftsjahr 2025 (Form 10-K, Kunden, Wettbewerb)", "url": "https://www.sec.gov/Archives/edgar/data/1802974/000180297425000048/avo-20251031.htm", "abgerufen": "2026-12-17" }
+    {
+      "titel": "Mission Produce: Ergebnisse viertes Quartal und Geschäftsjahr 2025 (8-K, Exhibit 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1802974/000180297425000045/exh991avoq42025earningsrel.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Mission Produce: Ergebnisse drittes Quartal Geschäftsjahr 2026 (8-K, Exhibit 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1802974/000180297426000042/exh991avoq32026earningsrel.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Mission Produce: Quartalsbericht bis 31.07.2026 (Form 10-Q)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1802974/000180297426000043/avo-20260731.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Mission Produce: Abschluss der Übernahme von Calavo Growers (8-K, 28.05.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1802974/000119312526246175/d227819d8k.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Mission Produce: Zusammenlegung von Standorten (8-K, Item 2.05, 16.09.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1802974/000119312526393058/d162936d8k.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Mission Produce: Jahresbericht Geschäftsjahr 2025 (Form 10-K, Kunden, Wettbewerb)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1802974/000180297425000048/avo-20251031.htm",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "titel": "Mission Produce: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (8-K, Exhibit 99.1, 17.12.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1802974/000180297426000053/exh991avoq42026earningsrel.htm",
+      "abgerufen": "2026-12-19"
+    },
+    {
+      "titel": "Mission Produce: Jahresbericht Geschäftsjahr 2026 (Form 10-K, Kunden, Wettbewerb, Kredite)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1802974/000180297426000055/avo-20261031.htm",
+      "abgerufen": "2026-12-19"
+    }
   ],
   "geschaeft": {
     "schritte": [
-      { "icon": "store", "titel": "Wer zahlt", "text": "Supermärkte, Großhändler und Gastronomie; die zehn größten Kunden machten 2025 rund 67 %." },
-      { "icon": "box", "titel": "Wofür", "text": "Sortierte, gepackte und gereifte Avocados nach Kundenwunsch, dazu Mangos und Blaubeeren." },
-      { "icon": "cal", "titel": "Wie das Geld fließt", "text": "Feste Saisonpreise je Kunde; langfristige Lieferverträge gibt es laut 10-K nicht." }
+      {
+        "icon": "store",
+        "titel": "Wer zahlt",
+        "text": "Supermärkte, Großhändler und Gastronomie; die zehn größten Kunden brachten 2026 rund 63 %."
+      },
+      {
+        "icon": "box",
+        "titel": "Wofür",
+        "text": "Sortierte, gepackte und gereifte Avocados, dazu Mangos, Blaubeeren und seit 2026 Guacamole."
+      },
+      {
+        "icon": "cal",
+        "titel": "Wie das Geld fließt",
+        "text": "Feste Saisonpreise je Kunde; langfristige Lieferverträge gibt es laut 10-K nicht."
+      }
     ],
-    "beleg": [5]
+    "beleg": [
+      7
+    ]
   },
   "burggraben": {
     "fall": "keiner",
     "arten": [],
-    "satz": "Avocados sind Frischware: Kunden wählen laut 10-K nach Preis, Qualität und pünktlicher Lieferung, ohne langfristige Verträge. Die Bruttomarge lag 2025 bei 11,6 %.",
+    "satz": "Avocados sind Frischware: Kunden wählen laut 10-K nach Qualität, Preis und pünktlicher Lieferung, ohne langfristige Verträge. Die Bruttomarge lag 2026 bei 11,7 %.",
     "worauf": [
-      { "icon": "down", "titel": "Preis und Menge", "text": "Im 3. Quartal 2026 stieg die Menge um 38 %, der Preis je Einheit fiel um 9 %." },
-      { "icon": "users", "titel": "Wenige große Kunden", "text": "Ein Kunde brachte 2025 19 % des Umsatzes, die zehn größten zusammen 67 %." },
-      { "icon": "gear", "titel": "Calavo-Umbau", "text": "Seit der Übernahme im Mai 2026 baut Mission das Netz um; drei Standorte werden zusammengelegt oder geschlossen." }
+      {
+        "icon": "down",
+        "titel": "Preis und Menge",
+        "text": "2026 stieg die Avocado-Menge um 30 %, der Preis je Pfund fiel von 1,71 auf 1,36 $."
+      },
+      {
+        "icon": "users",
+        "titel": "Wenige große Kunden",
+        "text": "Ein Kunde brachte 2026 12 % des Umsatzes, die zehn größten zusammen 63 %."
+      },
+      {
+        "icon": "gear",
+        "titel": "Calavo-Umbau",
+        "text": "Seit der Übernahme im Mai 2026 baut Mission das Netz um; drei Standorte werden zusammengelegt oder geschlossen."
+      }
     ],
-    "beleg": [5, 1, 4]
+    "beleg": [
+      7,
+      6,
+      4
+    ]
   },
   "zuletzt": [
-    { "datum": "2026-09-08", "art": "ergebnis", "text": "Drittes Quartal Geschäftsjahr 2026: Umsatz 450,0 Mio. $ (Vorjahr 357,7 Mio. $), Verlust 6,5 Mio. $ mit 25,4 Mio. $ Zukaufskosten.", "beleg": [1, 2] },
-    { "datum": "2026-09-16", "art": "sonstiges", "text": "Mission beschloss, nach dem Calavo-Zukauf drei Standorte zusammenzulegen oder zu schließen (Swedesboro, Dallas-Raum, Jacksonville).", "beleg": [4] }
+    {
+      "datum": "2026-09-16",
+      "art": "sonstiges",
+      "text": "Mission beschloss, nach dem Calavo-Zukauf drei Standorte zusammenzulegen oder zu schließen (Swedesboro, Dallas-Raum, Jacksonville).",
+      "beleg": [
+        4
+      ]
+    },
+    {
+      "datum": "2026-12-17",
+      "art": "ergebnis",
+      "text": "Geschäftsjahr 2026: Umsatz 1.474,6 Mio. $ (Vorjahr 1.391,2 Mio. $), Gewinn 2,3 Mio. $ nach 51,8 Mio. $ Kosten rund um den Zukauf.",
+      "beleg": [
+        6
+      ]
+    }
   ]
 }
