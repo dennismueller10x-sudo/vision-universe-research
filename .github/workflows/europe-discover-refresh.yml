@@ -231,7 +231,7 @@ jobs:
       (github.event_name == 'workflow_dispatch' && !inputs.zeitplan) && inputs.mode == 'admission' &&
       github.run_attempt == 1
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
     env:
       MAX_CREDITS: ${{ inputs.max_credits || '400' }}
       DRY_RUN: ${{ inputs.dry_run == true }}
