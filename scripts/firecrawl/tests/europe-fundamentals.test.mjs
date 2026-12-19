@@ -16,7 +16,9 @@ const Fundamentals = require(join(ROOT, "discover/engines/fundamentals.js"));
 
 /* ---------------------------------------------------- nachgebauter Anbieter */
 const IS = "income_statement_", BS = "balance_sheet_", CF = "cash_flow_statement_";
-const val = (v, unit = "Millions", currency = "EUR") => ({ value: v, unit, currency, originalCurrency: currency, isCalculated: false, mappingType: "standard", calcType: "none", asReportedValues: [] });
+/* Wie Fiscal: der Wert ist in ganzen Einheiten, "unit" nur der Anzeige-Hinweis. Die Fixture rechnet in Millionen. */
+const HINT = { Millions: 1e6, Units: 1 };
+const val = (v, unit = "Millions", currency = "EUR") => ({ value: v * (HINT[unit] ?? 1), unit, currency, originalCurrency: currency, isCalculated: false, mappingType: "standard", calcType: "none", asReportedValues: [] });
 function period(type, fy, fq, end, values) {
   return { periodId: `${type}-${fy}-${fq}`, periodType: type, periodDuration: type === "Annual" ? "12 Months" : "3 Months", reportDate: end,
            calendarYear: fy, calendarQuarter: fq, fiscalYear: fy, fiscalQuarter: fq, earningsDate: end, lastSourceFilingDate: end, isRestated: false, metricsValues: values };
@@ -88,7 +90,7 @@ test("EF-1 · Fiscal-Abschluesse -> Consumer-Bundle der SEC-Pipeline (Einheiten,
   assert.equal(b.units.revenue, "EUR"); assert.equal(b.units.eps_diluted, "EUR/shares"); assert.equal(b.units.shares_outstanding, "shares");
   const rev = b.annual.revenue;
   assert.equal(rev.length, 12); assert.equal(rev[0][0], 2014); assert.equal(rev[0][1], "FY");
-  assert.equal(rev[0][3], 10000e6, "Millionen -> ganze Euro");
+  assert.equal(rev[0][3], 10000e6, "ganze Euro, Einheit nur Anzeige-Hinweis");
   assert.ok(b.annual.capital_expenditures.every((r) => r[3] > 0), "Investitionen positiv wie bei der SEC");
   assert.ok(b.annual.cost_of_revenue.every((r) => r[3] > 0));
   const fcf = b.annual.free_cash_flow.at(-1), ocf = b.annual.operating_cash_flow.at(-1), capex = b.annual.capital_expenditures.at(-1);
@@ -112,7 +114,7 @@ test("EF-2 · Unbekannte Einheit, fehlende Quartale, Halbjahre: kein Wert statt 
   assert.ok(!b.annual.revenue.some((r) => r[0] === 2030), "Halbjahr ist kein Geschaeftsjahr");
   assert.deepEqual(Object.keys(b.ttm), [], "ohne vier Quartale kein TTM");
   assert.equal(b.coverage.ttmThrough, null);
-  assert.equal(Fiscal.scaleOf("Thousands"), 1e3); assert.equal(Fiscal.scaleOf("Billions"), 1e9); assert.equal(Fiscal.scaleOf("Gazillions"), null);
+  assert.equal(Fiscal.scaleOf("Thousands"), 1); assert.equal(Fiscal.scaleOf("M"), 1); assert.equal(Fiscal.scaleOf("K"), 1); assert.equal(Fiscal.scaleOf("Gazillions"), null);
   assert.equal(Fiscal.toConsumerBundle({}, {}), null);
 });
 
@@ -239,4 +241,15 @@ test("EF-10 · Der Workflow laedt keine Artefakte hoch und schreibt nur die Proj
   assert.match(wf, /git add discover\/data\/europe\/fundamentals/);
   assert.match(wf, /push-with-retry\.sh/);
   assert.ok(!existsSync(join(ROOT, "discover/data/europe/fundamentals/raw")));
+});
+
+test("EF-11 · Geaenderte Abbildung (Fiscal.VERSION) holt bestehende Titel neu, auch wenn kein Bericht faellig ist", () => {
+  const sec = { securityId: "ref_SAP_DE_XETR", ticker: "SAP.DE", name: "SAP SE", indexes: [{ index: "DAX" }], listings: [{ mic: "XETR" }] };
+  const catalog = { securities: [sec] };
+  const fetch = { companyKey: "XETR_SAP", nextCheck: "2027-02-28" };
+  const args = { catalog, notFound: new Map(), overrides: {}, scope: "dax", mode: "incremental", today: "2026-12-19" };
+  const old = plan({ ...args, existing: new Map([[sec.securityId, { fetch }]]) });
+  assert.equal(old.length, 1); assert.equal(old[0].reason, "MAPPING_CHANGED");
+  const cur = plan({ ...args, existing: new Map([[sec.securityId, { fetch: { ...fetch, mapping: Fiscal.VERSION } }]]) });
+  assert.equal(cur.length, 0);
 });

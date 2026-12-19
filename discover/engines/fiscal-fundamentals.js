@@ -32,7 +32,7 @@
   "use strict";
 
   var isNode = (typeof module !== "undefined" && module.exports);
-  var VERSION = "fiscal-fundamentals-1.0.0";
+  var VERSION = "fiscal-fundamentals-1.1.0";
   var SCHEMA = "vu-consumer-fundamentals-1.0.0";
   var SOURCE = "fiscal_ai:firecrawl_alexandria";
   var COLUMNS = ["fy", "fp", "end", "v", "filed", "accn", "derived"];
@@ -90,14 +90,15 @@
                    "depreciation_and_amortization", "pretax_income", "income_tax_expense"];
   var TTM_INSTANTS = ["cash_and_equivalents", "total_debt", "shares_outstanding", "total_assets"];
 
-  /* Einheit eines Fiscal-Werts -> Faktor auf ganze Einheiten. Unbekannt: null (Wert wird nicht verwendet). */
-  var SCALE = { "": 1, units: 1, unit: 1, none: 1, actual: 1, ones: 1, raw: 1, shares: 1, number: 1,
-                thousand: 1e3, thousands: 1e3, k: 1e3, million: 1e6, millions: 1e6, m: 1e6, mm: 1e6, mn: 1e6,
-                billion: 1e9, billions: 1e9, b: 1e9, bn: 1e9 };
+  /* Einheit eines Fiscal-Werts. Fiscal liefert ganze Einheiten; "unit" ist nur der Anzeige-Hinweis (K, M, B).
+     Beleg DAX-Lauf 19.12.2026: SAP "M" mit Wert 3,68e10 (Umsatz 36,8 Mrd. EUR), GEA "K" mit 5,5e9; ein Skalieren
+     machte die Werte 1e3 bis 1e6 zu gross, waehrend KGV und Marktwert (aus EPS und Aktien) stimmten.
+     Bekannte Hinweise -> Faktor 1; unbekannt: null (Wert wird nicht verwendet). */
+  var UNIT_HINTS = ["", "units", "unit", "none", "actual", "ones", "raw", "shares", "number", "undefined", "null",
+                    "thousand", "thousands", "k", "million", "millions", "m", "mm", "mn", "billion", "billions", "b", "bn"];
   function scaleOf(unit) {
     if (unit === null || unit === undefined) return 1;
-    var k = String(unit).trim().toLowerCase();
-    return Object.prototype.hasOwnProperty.call(SCALE, k) ? SCALE[k] : null;
+    return UNIT_HINTS.indexOf(String(unit).trim().toLowerCase()) >= 0 ? 1 : null;
   }
 
   function isNum(x) { return typeof x === "number" && isFinite(x); }
