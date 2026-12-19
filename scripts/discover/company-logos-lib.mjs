@@ -544,3 +544,8 @@ export function watchFortschreiben({ neu, watch = {}, hatLogo, grund, universe, 
   }
   return { watch: out, alarms };
 }
+
+/* Datei gehoert genau zu diesem Titel: Name ohne Endung = Symbol. Ein
+   Praefixvergleich ("MRK.") wuerde bei Europa-Tickern mit Punkt die Datei
+   eines anderen Titels loeschen (MRK -> MRK.DE.png, G -> G.MI.png). */
+export const eigeneDatei = (f, sym) => f.slice(0, f.lastIndexOf(".")) === sym;
