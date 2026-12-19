@@ -120,8 +120,8 @@
     var s = steck(t.id); if (!s || !global.VUInfo || !global.VUInfo.steckbrief) return false;
     topicHead(main, t, s.lead);
     var box = el("div", {}); box.innerHTML = global.VUInfo.steckbrief(s); main.append(box);
-    if (t.id === "historie") main.append(el("a", { class: "vu-btn vu-btn--line vu-btn--block", style: "margin:6px 0 18px", href: X.routes.backtest ? X.routes.backtest() : "#/backtesting", text: "Zum Backtesting" }));
-    if (t.id === "strategien") main.append(el("a", { class: "vu-btn vu-btn--line vu-btn--block", style: "margin:6px 0 18px", href: X.routes.screener(), text: "Stile im Screener ansehen" }));
+    if (t.id === "historie") main.append(el("a", { class: "vu-btn vu-btn--line vu-btn--block", style: "margin:6px 0 18px", href: X.routes.backtest(), text: "Zum Backtesting" }));
+    if (t.id === "strategien") main.append(el("a", { class: "vu-btn vu-btn--line vu-btn--block", style: "margin:6px 0 18px", href: X.routes.screener(), text: "Stile im Quant Screener ansehen" }));
     return true;
   }
   async function render(main, ctx, topic, params) {

@@ -512,7 +512,7 @@
     append(main, '<h1 class="st-x-lt vu-visually-hidden">Supertrader: ' + ABOUT + '</h1>' +
       tpl('st-k-about', (window.VUInfo && window.VUInfo.steckbrief ? window.VUInfo.steckbrief({ lead: '', tags: [['leute', '13 Profi-Methoden'], ['neu', 'Jeden Morgen'], ['amt', 'Alle US-Aktien'], ['buch', 'Musterdepot']],
         bild: { h: 'Vom Markt zum Plan', svg: stFunnel() },
-        ablauf: { h: 'Musterdepot in 5 Schritten', steps: ['Wartet', 'Gekauft', 'Im Depot', 'Verkauft', 'Zerfallen'] },
+        ablauf: { h: 'Musterdepot in 5 Schritten', steps: ['Wartet', 'Aufgenommen', 'Im Depot', 'Abgegeben', 'Zerfallen'] },
         features: { h: 'Was du bekommst', items: window.VUInfo.TEXT.supertrader } }) : '<p class="st-k-plain">13 Trader-Methoden als feste Regeln, jeden Tag auf alle US-Aktien.</p>' + flowExplain()) + '<p class="st-k-fine">' + LEGAL_LINE + '</p>'));
     stpTabs(main);
     /* Heute: Trichter der drei Stufen (Prototyp: Kachel p16, Balken 100 / 62 / 38 %, Zahl 34 px) und die Marktlage in einer Zeile. */

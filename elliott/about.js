@@ -22,6 +22,7 @@
     box.replaceChildren(el("p", { class: "vu-ltag", text: "Kurz erklärt" }), el("h2", { class: "vu-mt", text: title }),
       
       global.VUInfo ? (function (B) { return global.VUInfo.swiper("Die 5 Begriffe", [[B.impuls, "Impuls", "5 Wellen mit dem Trend"], [B.korrektur, "Korrektur", "3 Wellen dagegen: A, B, C"], [B.ungueltig, "Ungültig-Marke", "Darunter ist die Zählung falsch"], [B.neuzaehlung, "Neuzählung", "Oft passen zwei Lesarten"], [B.klarheit, "Klarheit A–D", "A klar, D mehrdeutig"]]); })(global.VUInfo.BILD) : "",
+      frag(U.help("Eine Lesart ist keine Wahrscheinlichkeit, keine Prognose und kein Kursziel.")),
       el("p", { class: "vu-xs" }, [el("a", { href: "/quant/#/methodik", text: "Methodik ansehen" })]),
       el("button", { class: "vu-btn vu-btn--block", type: "button", text: "Verstanden", onclick: function () { U.closeSheet(node); } }));
     U.openSheet(node);
