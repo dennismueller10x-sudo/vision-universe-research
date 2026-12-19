@@ -4,7 +4,10 @@ const a = Object.fromEntries(process.argv.slice(2).map(x => x.split("=")));
 const out = a.out || "frames"; const fps = 30; const T = JSON.parse(fs.readFileSync(a.timing || "timing.json", "utf8"));
 const times = a.times ? a.times.split(",").map(Number) : null;
 fs.mkdirSync(out, { recursive: true });
-const b = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium-1194/chrome-linux/chrome", args: ["--no-sandbox"] });
+/* Chromium der Sitzung: chrome=<Pfad>, sonst das erste vorhandene unter /opt/pw-browsers (Version wechselt mit dem Abbild). */
+const chrome = a.chrome || (fs.existsSync("/opt/pw-browsers") ? fs.readdirSync("/opt/pw-browsers").filter(d => /^chromium-\d+$/.test(d)).sort().reverse()
+  .flatMap(d => ["chrome-linux/chrome", "chrome-linux64/chrome"].map(x => path.join("/opt/pw-browsers", d, x))).find(x => fs.existsSync(x)) : undefined);
+const b = await chromium.launch({ executablePath: chrome, args: ["--no-sandbox"] });
 const p = await b.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
 const DATA = a.data ? JSON.parse(fs.readFileSync(a.data, "utf8")) : {};
 await p.addInitScript(`window.TM=${JSON.stringify(T.TM)};window.SUBS=${JSON.stringify(T.SUBS)};window.DATA=${JSON.stringify(DATA)};`);

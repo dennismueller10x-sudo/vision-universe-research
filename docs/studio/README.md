@@ -21,6 +21,7 @@ Einstieg für jede neue Sitzung, in der ein Reel entstehen soll. Stand 2026-10-2
 | [ERKLAERSERIE.md](../archiv/studio/ERKLAERSERIE.md) | Willkommensseite `/willkommen/`: Highlights mit Erklärvideos, Produkte, Neuigkeiten; Sprechertexte und Einsetzen neuer Videos |
 | [AUTOMATISIERUNG.md](../archiv/studio/AUTOMATISIERUNG.md) | Weg zum automatischen Ablauf, mit den Freigabe-Schranken |
 | [../../studio/reels/README.md](../../studio/reels/README.md) | Werkzeuge und Vorlage (Skripte) |
+| [../../studio/reels/templates/aktie-geschaeftszahlen/README.md](../../studio/reels/templates/aktie-geschaeftszahlen/README.md) | Aktien-Reel aus Produktdaten, auch deutsche Aktien (Euro, Fiscal.ai-Geschäftszahlen, Xetra-Schluss); Probelauf ohne Kosten mit `stock_storyboard.mjs` |
 
 ## Regeln des Owners (gelten immer)
 
