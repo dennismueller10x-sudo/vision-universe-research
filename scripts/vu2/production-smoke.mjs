@@ -85,7 +85,7 @@ const VIEWS=['/quant/#/','/quant/#/meldungen','/quant/#/meldungen?filter=setups'
  '/quant/#/stile/quality-compounder','/quant/#/stile/momentum-leader','/quant/#/stile/quality-momentum',
  '/quant/#/stile/garp','/quant/#/stile/future-leader','/quant/#/stile/defensive-quality',
  '/quant/#/stile/value-momentum','/quant/#/stile/earnings-revision-leader',
- '/quant/#/aktien',
+ '/quant/#/aktien','/quant/#/aktien/rangliste',
  /* Datenreich (NVDA, AAPL, MSFT, T, SO), Bank (JPM), REIT (O), Hypotheken-
     REIT (AGNC), datenarm (ACAA, EDVA, ABTC), Vorzugspapiere (AHT-P-D,
     ALL-P-B, ABR-P-D), zwei Gattungen eines Emittenten (GOOG, GOOGL), ein
