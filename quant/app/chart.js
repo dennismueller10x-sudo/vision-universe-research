@@ -1,5 +1,5 @@
 /* =========================================================================
-   VISION UNIVERSE QUANT — app/chart.js                   (quant-chart-1.4.0)
+   VISION UNIVERSE QUANT — app/chart.js                   (quant-chart-1.5.0)
 
    EIN CHART. ALLE ZEITRAEUME. DERSELBE WIE IN DISCOVER.
 
@@ -49,7 +49,7 @@
 (function (global) {
   "use strict";
 
-  var VERSION = "quant-chart-1.4.0";
+  var VERSION = "quant-chart-1.5.0";
   /* Reihenfolge und Beschriftung nach dem Chartstandard (core/chart-standard.js,
      docs/charts/CHART_STANDARD.md): Hauptleiste 1T 1W 1M 1J 5J MAX, die weiteren
      Zeitraeume dieser Welt dahinter. Die Beschriftung IST die kanonische Kennung;
@@ -192,7 +192,7 @@
 
   /**
    * @param {object} o {ticker, eod:[[date,close]], currency, adjusted, splitEvents,
-   *                    longPath, loadJSON, onPrice(fn), zoom, fx}
+   *                    longPath, loadJSON, onPrice(fn), zoom, fx, overview}
    *   fx: false zeigt immer die Boersenwaehrung und blendet den Waehrungsumschalter aus (nur Technical, Owner 18.11.2026).
    *   zoom: true schaltet Fingerzoom ein (nur Technical, Owner 18.11.2026): zwei Finger zoomen, ein Finger verschiebt
    *   den gezoomten Ausschnitt, Doppeltipp und „Zurücksetzen“ zeigen wieder den ganzen Zeitraum; Knöpfe − und +,
@@ -287,7 +287,13 @@
        mobil 180 bis 300 px (390x844 -> 300), breit 300 px und auf voller Inhaltsbreite bis 400 px; ohne den Baustein die
        frueheren 180/300 px. Nur Darstellung: Reihe, Zeitraum und Skala bleiben, wie sie sind. */
     var mobile = function () { return global.innerWidth < 760; };
-    function width() { return Math.max(280, Math.round(box.getBoundingClientRect().width || node.getBoundingClientRect().width || (mobile() ? global.innerWidth - 24 : 1100))); }
+    function realWidth() { return Math.max(280, Math.round(box.getBoundingClientRect().width || node.getBoundingClientRect().width || (mobile() ? global.innerWidth - 24 : 1100))); }
+    /* o.overview (nur Technical, Owner 19.12.2026): auf dem Telefon die Desktop-Form statt Hochformat. Gezeichnet wird auf
+       der o.overview-fachen Breite und verkleinert angezeigt (ganzer Zeitraum wie am Rechner, Seitenverhaeltnis 0,52);
+       nach dem Fingerzoom in voller Schriftgroesse. Ohne Option (Quant, Discover) unveraendert. */
+    function scale() { return o.overview > 1 && mobile() && !st.zoom ? o.overview : 1; }
+    function width() { return realWidth() * scale(); }
+    function shown() { return o.overview > 1 && mobile() ? Math.max(170, Math.round(realWidth() * 0.52)) : null; }
     /* Auf dem Telefon aendert sich innerHeight beim Rollen (Adressleiste faehrt ein und aus) und loest "resize" aus. Die Hoehe
        gilt deshalb je Bildschirmbreite: sie wird erst mit einer neuen Breite (Drehen, anderes Fenster) neu bestimmt. */
     var sized = null;
@@ -295,6 +301,7 @@
        bis zum Zeichnen die Grundhoehe, beim Zeichnen die Breite, mit der auch das Bild gerechnet wird (width()). */
     function height(reserve) {
       var VC = global.VUChart, w = global.innerWidth;
+      if (shown()) return shown() * scale();
       if (!VC || !VC.stockHeight) return mobile() ? 180 : 300;
       if (!mobile()) return VC.stockHeight(w, global.innerHeight, reserve ? undefined : width());
       if (!sized || sized.w !== w) sized = { w: w, h: VC.stockHeight(w, global.innerHeight) };
@@ -302,7 +309,7 @@
     }
     /* Die Flaeche bleibt bis zum ersten Zeichnen leer (Tagesverlauf bis zu 3 s). Ohne
        reservierte Hoehe schob das spaetere SVG alles darunter weg (CLS 0,25 auf NVDA). */
-    plot.style.minHeight = height(true) + "px";
+    plot.style.minHeight = (shown() || height(true)) + "px";
 
     /* Zeichnen: der gemeinsame Kurschart (VUChart.render). Fehlt er (Tests
        ohne Browser), zeichnet Discovers Komponente dieselben Punkte. */
@@ -669,7 +676,7 @@
 
     function draw(id) {
       if (st.disposed) return;
-      plot.style.minHeight = height() + "px";
+      plot.style.minHeight = (shown() || height()) + "px";
       var r = RANGES.filter(function (x) { return x.id === id; })[0] || RANGES[6];
       st.range = r.id;
       node.dataset.range = r.id;
@@ -705,7 +712,7 @@
        antwortet sofort aus dem Cache oder nach einem Abruf; wer nicht
        antwortet, haelt den Chart nicht auf. */
     function start() {
-      if (!st.disposed) plot.style.minHeight = height() + "px"; /* jetzt mit der Breite, mit der gezeichnet wird: die reservierte Flaeche ist die Endhoehe */
+      if (!st.disposed) plot.style.minHeight = (shown() || height()) + "px"; /* jetzt mit der Breite, mit der gezeichnet wird: die reservierte Flaeche ist die Endhoehe */
       if (!(global.VUChart && global.VUChart.render) && !(MC && MC.renderRange)) { empty("Chart nicht verfügbar", "Die Chart-Komponente konnte nicht geladen werden."); return; }
       if (eod.length < 2 && !(Hub && Hub.enabled && Hub.enabled())) {
         empty("Keine Kursreihe", "Für diesen Titel liegt keine veröffentlichte Kursreihe vor."); syncButtons(); return;
