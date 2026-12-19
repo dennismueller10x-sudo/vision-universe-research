@@ -47,6 +47,10 @@ jobs:
   emittenten:
     needs: universum
     runs-on: ubuntu-latest
+    # Eine Abfrage-Welle je Anbieter: parallel zur ETF-Probe (Stufe 3) antwortete Vanguard am 19.12.2026 mit HTTP 403.
+    concurrency:
+      group: vorsorge-emittenten-${{ github.ref_name }}
+      cancel-in-progress: false
     timeout-minutes: 340
     steps:
       - uses: actions/checkout@v4
