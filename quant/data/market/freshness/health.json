@@ -1,51 +1,51 @@
 {
   "schemaVersion": "freshness-health-1.0.0",
   "contractVersion": "freshness-contract-1.0.0",
-  "checkedAt": "2026-12-17T23:31:04.979Z",
+  "checkedAt": "2026-12-18T23:31:51.553Z",
   "target": "repository",
   "market": {
     "state": "AFTER_HOURS",
-    "localDate": "2026-12-17",
-    "localTime": "18:31:04",
-    "lastCompletedSession": "2026-12-17",
-    "currentSession": "2026-12-17",
-    "expectedIntradaySession": "2026-12-17"
+    "localDate": "2026-12-18",
+    "localTime": "18:31:51",
+    "lastCompletedSession": "2026-12-18",
+    "currentSession": "2026-12-18",
+    "expectedIntradaySession": "2026-12-18"
   },
   "intraday": {
-    "indexGeneratedAt": "2026-12-17T21:17:15.775Z",
+    "indexGeneratedAt": "2026-12-18T21:16:06.444Z",
     "indexSchema": "intraday-index-1.1.0",
     "displaySession": {
-      "sessionDate": "2026-12-17",
+      "sessionDate": "2026-12-18",
       "kind": "current",
       "isRunning": false,
       "isComplete": true
     },
     "dataSession": {
-      "sessionDate": "2026-12-17",
-      "asOf": "2026-12-17T21:10:00.000Z",
+      "sessionDate": "2026-12-18",
+      "asOf": "2026-12-18T21:10:00.000Z",
       "asOfLocal": "16:10",
       "regularComplete": false,
-      "snapshots": 1819,
+      "snapshots": 1811,
       "fetchedAfterClose": true,
-      "afterCloseSnapshots": 1207,
-      "finalSlotSnapshots": 1161,
+      "afterCloseSnapshots": 1203,
+      "finalSlotSnapshots": 1166,
       "universe": false
     },
     "dataState": "LAST_SESSION",
     "dataReason": "sessionCompleteNoLateTrades",
     "dataLabel": "Heute · Schluss · letzter Kurs 16:10",
-    "entries": 1839,
+    "entries": 1848,
     "byState": {
       "LIVE": 0,
-      "LAST_SESSION": 1207,
-      "STALE": 632,
+      "LAST_SESSION": 1203,
+      "STALE": 645,
       "UNAVAILABLE": 0
     },
     "byReason": {
-      "closeMissing": 612,
-      "lastCompletedSession": 1161,
-      "sessionCompleteNoLateTrades": 46,
-      "lastSessionMissing": 20
+      "closeMissing": 608,
+      "lastCompletedSession": 1166,
+      "sessionCompleteNoLateTrades": 37,
+      "lastSessionMissing": 37
     },
     "staleSample": [
       "A",
@@ -53,36 +53,36 @@
       "AAUC",
       "ABLV",
       "ABT",
-      "ACCO",
-      "ACHC",
-      "ACM",
-      "ACNB",
-      "ADBE",
-      "ADI",
-      "ADP",
-      "ADT",
-      "AEHR",
-      "AEO",
-      "AFG",
-      "AFRM",
-      "AGL",
-      "AHR",
-      "AIN",
-      "AIT",
-      "ALEC",
-      "ALH",
-      "ALL",
-      "ALNY"
+      "ACB",
+      "ACGL",
+      "ACLS",
+      "ACN",
+      "ACU",
+      "ADC",
+      "ADM",
+      "ADPT",
+      "AEE",
+      "AENT",
+      "AERT",
+      "AFRI",
+      "AGCO",
+      "AHCO",
+      "AII",
+      "AIR",
+      "AIRT",
+      "AJG",
+      "ALB",
+      "ALGM"
     ],
     "universeSessions": [
-      "2026-12-16"
+      "2026-12-17"
     ],
     "universeCoversLastSession": false,
     "state": "OK"
   },
   "daily": {
-    "universeAsOf": "2026-12-17",
-    "generatedAt": "2026-12-17T23:31:00.873Z",
+    "universeAsOf": "2026-12-18",
+    "generatedAt": "2026-12-18T23:31:47.497Z",
     "state": "LAST_SESSION",
     "basis": "series",
     "summaryState": "LAST_SESSION",
@@ -90,7 +90,7 @@
     "label": "Schluss Heute",
     "seriesState": "LAST_SESSION",
     "summaryContradictsSeries": false,
-    "expectedSession": "2026-12-17",
+    "expectedSession": "2026-12-18",
     "sample": {
       "sample": 40,
       "byState": {
@@ -103,7 +103,7 @@
         "lastCompletedSession": 40
       },
       "staleSample": [],
-      "seriesIndexCount": 5753
+      "seriesIndexCount": 5752
     }
   },
   "overall": "OK",

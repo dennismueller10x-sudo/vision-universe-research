@@ -1,6 +1,6 @@
 {
  "schemaVersion": "evidence-status-1.0.0",
- "generatedAt": "2026-12-18T00:32:33.911Z",
+ "generatedAt": "2026-12-19T00:52:15.382Z",
  "kinds": [
   {
    "id": "HISTORICAL_REPLAY",
@@ -35,9 +35,9 @@
     "outOfSample": "nicht anwendbar - beschreibt, prüft keine Regel"
    },
    "coverage": {
-    "universe": 5327,
-    "covered": 5036,
-    "available": 4063,
+    "universe": 5326,
+    "covered": 5035,
+    "available": 4062,
     "sufficient": {
      "m1": 1944,
      "m3": 1874,
@@ -78,10 +78,10 @@
     }
    },
    "trust": {
-    "sample": 927780,
+    "sample": 927759,
     "period": [
      "1992-01-31",
-     "2026-12-15"
+     "2026-12-17"
     ],
     "costs": {
      "roundTripBps": 20,
@@ -116,7 +116,7 @@
      "id": "SURVIVORSHIP",
      "label": "Dekotierte Titel mit Kurshistorie, Überlebenden-Kontrolle",
      "required": "Kontrolle aktiv",
-     "measured": "223 Titel mit Historie, Kontrolle nicht aktiv",
+     "measured": "221 Titel mit Historie, Kontrolle nicht aktiv",
      "state": "FAIL"
     },
     {
@@ -130,7 +130,7 @@
      "id": "PIT_FUNDAMENTALS",
      "label": "Fundamentaldaten zeitpunktgenau",
      "required": "datierbar je Wert",
-     "measured": "4933 von 5761 Titeln",
+     "measured": "4937 von 5760 Titeln",
      "state": "PASS"
     },
     {
@@ -169,7 +169,7 @@
      "id": "PIT",
      "label": "Stände unverändert (contentHash)",
      "required": "bestanden",
-     "measured": "57 von 57 geprüft",
+     "measured": "58 von 58 geprüft",
      "state": "PASS"
     },
     {
@@ -183,14 +183,14 @@
      "id": "HISTORYDATES",
      "label": "veröffentlichte Stichtage",
      "required": "120",
-     "measured": "57",
+     "measured": "58",
      "state": "FAIL"
     },
     {
      "id": "HISTORYSPAN",
      "label": "Spanne der Historie",
      "required": "180 Tage",
-     "measured": "98 Tage",
+     "measured": "99 Tage",
      "state": "FAIL"
     },
     {
@@ -337,9 +337,9 @@
    "setupRules": 9
   },
   "HISTORICAL_REPLAY_COVERAGE": {
-   "universe": 5327,
-   "covered": 5036,
-   "available": 4063,
+   "universe": 5326,
+   "covered": 5035,
+   "available": 4062,
    "sufficient": {
     "m1": 1944,
     "m3": 1874,

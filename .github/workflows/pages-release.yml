@@ -411,7 +411,19 @@ jobs:
           set -euo pipefail
           L="$RUNNER_TEMP/data-origin-live.json"
           curl -fsS --max-time 20 "https://research.visionuniverse.de/core/data-origin-pointer.json" -o "$L" || rm -f "$L"
-          node scripts/vu2/data-origin.mjs publish --site="$SITE_ROOT" --worker --state="$RUNNER_TEMP/data-origin-state.json" --live-pointer="$L" --out="$RUNNER_TEMP/data-origin-publish.json"
+          # Ohne strip liegen die Baeume weiter im Paket (Pages-Rueckfall): ein gescheiterter Upload haelt den Release dann nicht an
+          # (Steuerung 19.12.2026). publish schreibt Zeiger und Seiten-Umleiter erst nach Upload und Pruefung; scheitert es vorher,
+          # ist das Paket byte-gleich dem mit Schalter aus, und die Seiten laden die Chart-Signale aus dem Paket. Mit strip fehlen
+          # die Baeume im Paket: dann bleibt ein Fehler rot (fail closed).
+          rc=0
+          node scripts/vu2/data-origin.mjs publish --site="$SITE_ROOT" --worker --state="$RUNNER_TEMP/data-origin-state.json" --live-pointer="$L" --out="$RUNNER_TEMP/data-origin-publish.json" || rc=$?
+          if [ "$rc" -ne 0 ]; then
+            strip="$(node -e 'process.stdout.write(String(require("./core/registry/data-origin.json").strip === true))')"
+            if [ "$strip" = true ]; then echo "::error::data-origin publish gescheitert (rc=$rc), strip ist an: kein Release ohne die Baeume"; exit "$rc"; fi
+            rm -f "$SITE_ROOT/core/data-origin-pointer.json"
+            echo "::warning::data-origin publish gescheitert (rc=$rc): Release ohne Zeiger, die Chart-Signale kommen aus dem Pages-Paket (strip aus)"
+            echo "### data-origin: Upload gescheitert, Release ohne Zeiger (Pages-Rueckfall)" >> "$GITHUB_STEP_SUMMARY"
+          fi
           if [ -f "$SITE_ROOT/core/data-origin-pointer.json" ]; then
             echo "pointer=$(node -e 'process.stdout.write(JSON.stringify(require(process.argv[1])))' "$SITE_ROOT/core/data-origin-pointer.json")" >> "$GITHUB_OUTPUT"
           fi

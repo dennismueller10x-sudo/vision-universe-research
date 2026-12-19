@@ -93,7 +93,7 @@ test("PCK-7 · Datenstand-Abnahme: Schalter im Test, Abnahmewert in der Konfig, 
   }
   const py = readFileSync(join(ROOT, "scripts/quant/tests/test_canonical_market.py"), "utf8");
   assert.doesNotMatch(py, /^(ABGENOMMEN|AKTUELLER_POLICY_STAND) = \{\n\s+"PRODUCT_TITLES": 63/m, "keine festen Live-Zahlen mehr im Test");
-  assert.equal((py.match(/@nur_datenstand/g) || []).length, 8); // 8. seit der Neuabnahme 06.12.2026 (NeuabnahmeTests: Abgaenge gegen die Eignung)
+  assert.equal((py.match(/@nur_datenstand/g) || []).length, 7); // 18.12.2026: der Dauerabgleich der Abgaenge (06.12.) entfaellt, neue Abgaenge prueft BELEGTER_ABGANG
   const wf = readFileSync(join(ROOT, ".github/workflows/quant-produktionscheck.yml"), "utf8");
   assert.match(wf, /\n  abnahme:\n/);
   assert.match(wf, /VU_DATENSTAND_ABNAHME: '1'/);

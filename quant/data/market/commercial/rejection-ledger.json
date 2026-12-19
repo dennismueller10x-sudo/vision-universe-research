@@ -1,7 +1,7 @@
 {
   "schemaVersion": "rejection-ledger-1.0.0",
   "auftrag": "Owner 18.09.2026 P0: Rejection-Checkpoint klassifizieren statt loeschen",
-  "checkedAt": "2026-12-17T22:31:56.678Z",
+  "checkedAt": "2026-12-18T22:31:46.060Z",
   "applied": true,
   "staleAfterDays": 7,
   "checkpointsFound": 1,
@@ -17,12 +17,13 @@
       },
       "byCode": {
         "unexplained_adjustment_step": 1,
-        "adjustment_status_contradicted": 2
+        "adjustment_status_contradicted": 1,
+        "too_few_bars": 1
       },
       "retryDue": 3,
       "keptBlocked": 0,
-      "oldest": "2026-12-16T22:51:06.967Z",
-      "newest": "2026-12-16T23:13:12.472Z",
+      "oldest": "2026-12-17T22:51:00.639Z",
+      "newest": "2026-12-17T23:12:01.567Z",
       "keptExamples": [],
       "removed": 3
     }
