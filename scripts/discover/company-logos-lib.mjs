@@ -76,6 +76,37 @@ SELECT ?item ?itemLabel ?ticker ?exch ?cik ?site WHERE {
   SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
 }`;
 
+/* Europa (Owner 19.12.2026, "Logos wie bei den US-Aktien"): Emittent ueber
+   ISIN (P946) oder LEI (P1278) - beide sind so eindeutig wie die CIK der
+   US-Titel. Abgefragt werden nur die Kennungen des Europa-Katalogs. */
+const literal = (v) => '"' + String(v).replace(/[^A-Z0-9]/g, "") + '"';
+function idValues(members) {
+  const isins = [...new Set(members.map((m) => m.isin).filter((x) => /^[A-Z]{2}[A-Z0-9]{9}[0-9]$/.test(x || "")))].sort();
+  const leis = [...new Set(members.map((m) => m.lei).filter((x) => /^[A-Z0-9]{20}$/.test(x || "")))].sort();
+  return { isins, leis };
+}
+/** SPARQL je Kennungsart; mit logo=true die Logos (wie SPARQL_BY_CIK), sonst die Website (P856). */
+export function sparqlEuropeIds(members, { logo }) {
+  const { isins, leis } = idValues(members), out = [];
+  const body = logo ? LOGO_BLOCK : "?item wdt:P856 ?site .";
+  const cols = logo ? "?logo ?rank ?start ?lp" : "?site";
+  if (isins.length) out.push(`
+SELECT ?item ?itemLabel ?isin ${cols} WHERE {
+  VALUES ?isin { ${isins.map(literal).join(" ")} }
+  ?item wdt:P946 ?isin .
+  ${body}
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+}`);
+  if (leis.length) out.push(`
+SELECT ?item ?itemLabel ?lei ${cols} WHERE {
+  VALUES ?lei { ${leis.map(literal).join(" ")} }
+  ?item wdt:P1278 ?lei .
+  ${body}
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+}`);
+  return out;
+}
+
 export function normalizeCik(v) {
   if (v === null || v === undefined) return null;
   const digits = String(v).replace(/\D/g, "").replace(/^0+/, "");
@@ -179,8 +210,10 @@ export function collectItems(bindings, into = new Map()) {
     const site = (b.site && b.site.value) || null;
     if (!item || (!title && !site)) continue;
     let e = into.get(item);
-    if (!e) { e = { item, label: (b.itemLabel && b.itemLabel.value) || "", ciks: new Set(), tickers: new Set(), usTickers: new Set(), logos: new Map(), sites: new Set() }; into.set(item, e); }
+    if (!e) { e = { item, label: (b.itemLabel && b.itemLabel.value) || "", ciks: new Set(), tickers: new Set(), usTickers: new Set(), logos: new Map(), sites: new Set(), ids: new Set() }; into.set(item, e); }
     if (site) e.sites.add(site);
+    if (b.isin && b.isin.value) e.ids.add("ISIN:" + b.isin.value);
+    if (b.lei && b.lei.value) e.ids.add("LEI:" + b.lei.value);
     const cik = normalizeCik(b.cik && b.cik.value);
     if (cik) e.ciks.add(cik);
     if (b.ticker && b.ticker.value) {
@@ -222,8 +255,9 @@ export function pickLogo(entry) { return rankLogos(entry)[0] || null; }
  * @returns {{matches: Map<symbol,{item,title,via,label}>, reasons: Map<symbol,string>}}
  */
 export function matchUniverse(universe, items) {
-  const byCik = new Map(), byTicker = new Map();
+  const byCik = new Map(), byTicker = new Map(), byId = new Map();
   for (const e of items.values()) {
+    for (const k of e.ids || []) { if (!byId.has(k)) byId.set(k, []); byId.get(k).push(e); }
     for (const c of e.ciks) { if (!byCik.has(c)) byCik.set(c, []); byCik.get(c).push(e); }
     for (const t of e.tickers) { if (!byTicker.has(t)) byTicker.set(t, []); byTicker.get(t).push(e); }
   }
@@ -231,7 +265,16 @@ export function matchUniverse(universe, items) {
   for (const row of universe) {
     const cik = normalizeCik(row.cik);
     let via = null, cands = [];
-    if (cik && byCik.has(cik)) { via = "CIK"; cands = byCik.get(cik); }
+    if (row.europe) {
+      /* Europa: nur ueber ISIN, sonst LEI - kein Ticker- oder Namensweg
+         (gleiche Kuerzel an anderen Boersen gehoeren oft anderen Firmen). */
+      for (const [kind, value] of [["ISIN", row.europe.isin], ["LEI", row.europe.lei]]) {
+        const hit = [...new Set(byId.get(kind + ":" + value) || [])];
+        if (hit.length) { via = kind; cands = hit; break; }
+      }
+      /* Mehrere Items (Konzern und Aktiengattung): eines mit passendem Namen genuegt. */
+      if (cands.length > 1) { const named = cands.filter((e) => namesAgree(e.label, row.name)); if (named.length === 1) cands = named; }
+    } else if (cik && byCik.has(cik)) { via = "CIK"; cands = byCik.get(cik); }
     else {
       const sym = normalizeTicker(row.symbol);
       const t = byTicker.get(sym) || [];
@@ -363,6 +406,28 @@ export function nativeEuropeLogoMembers(catalog) {
     const l=s.listings?.find(x=>x.listingId===s.primaryListingId),b=s.logo?.nativeBinding;
     if(s.region!=='EUROPE'||s.identity?.status!=='VERIFIED'||!b||b.companyId!==s.companyId||b.isin!==s.isin||b.issuerName!==s.name||s.logo.key!==l?.ticker||!safeSymbol(l.ticker)||!/^LEI:[A-Z0-9]{20}$/.test(b.companyId)||!/^https:\/\//.test(b.page)||!/^[a-f0-9]{64}$/.test(b.sourcePageSha256||''))return [];
     return [{symbol:l.ticker,name:s.name,cik:null,nativeIssuerBinding:b}];
+  });
+}
+
+/**
+ * Alle geprueften Europa-Titel des Katalogs als Mitglieder der zentralen
+ * Logo-Pipeline. Schluessel ist das Kuerzel der Hauptnotierung (SIE.DE), es
+ * kollidiert nie mit einem US-Symbol. Die Bindung an den Emittenten (ISIN,
+ * LEI, securityId) wandert in credits.json; nur damit uebernimmt der
+ * Europa-Erzeuger ein Logo in den Katalog.
+ */
+export function europeLogoMembers(catalog) {
+  return (catalog?.securities || []).flatMap((s) => {
+    const l = s.listings?.find((x) => x.listingId === s.primaryListingId);
+    /* Emittent geprueft: Katalog-Identitaet VERIFIED oder die Zulassung der Hauptnotierung (ISIN und LEI gebunden). */
+    const a = l && l.identityAdmission;
+    const geprueft = s.identity?.status === "VERIFIED" ||
+      Boolean(a && a.status === "UNIVERSE_IDENTITY_READY" && a.isin === s.isin && a.companyId === s.companyId);
+    if (s.region !== "EUROPE" || !geprueft || !l || !safeSymbol(l.ticker) || !/\.[A-Z]{1,3}$/.test(l.ticker) ||
+        !/^LEI:[A-Z0-9]{20}$/.test(s.companyId || "") || !/^[A-Z]{2}[A-Z0-9]{9}[0-9]$/.test(s.isin || "")) return [];
+    return [{ symbol: l.ticker, name: s.name, cik: null, isin: s.isin, lei: s.companyId.slice(4),
+      europe: { securityId: s.securityId, isin: s.isin, lei: s.companyId.slice(4), companyId: s.companyId },
+      indexes: (s.indexes || []).map((i) => i && i.index).filter(Boolean) }];
   });
 }
 

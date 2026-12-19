@@ -13,7 +13,7 @@ import {
 import {
   normalizeCik, commonsTitle, namesAgree, namesEqual, collectItems, pickLogo, matchUniverse, checkLicense, safeSymbol,
   entityToItem, matchByName, searchName, namesStrong, licenseCode, cleanAuthor,
-  neueTitel, neueZuerst, watchFortschreiben
+  neueTitel, neueZuerst, watchFortschreiben, europeLogoMembers, sparqlEuropeIds
 } from "../../scripts/discover/company-logos-lib.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -116,6 +116,37 @@ test("Ticker-Treffer mit abweichender CIK wird verworfen", () => {
   const { matches, reasons } = matchUniverse([{ symbol: "DAL", name: "Delta Air Lines", cik: "99999" }], items);
   assert.equal(matches.size, 0);
   assert.equal(reasons.get("DAL"), "NAME_ODER_CIK_WIDERSPRICHT");
+});
+
+test("Europa: Emittent nur ueber ISIN oder LEI, nie ueber Ticker oder Namen", () => {
+  const lei = "W38RGI023J3WT1HWRP32", s = { region: "EUROPE", securityId: "ref_SIE_DE_XETR", companyId: "LEI:" + lei, isin: "DE0007236101",
+    name: "Siemens Aktiengesellschaft", identity: { status: "VERIFIED" }, primaryListingId: "x", listings: [{ listingId: "x", ticker: "SIE.DE" }], indexes: [{ index: "DAX" }] };
+  const zugelassen = { ...s, securityId: "ref_Z_DE_XETR", identity: { status: "BLOCKED" }, primaryListingId: "z",
+    listings: [{ listingId: "z", ticker: "Z.DE", identityAdmission: { status: "UNIVERSE_IDENTITY_READY", isin: s.isin, companyId: s.companyId } }] };
+  const fremd = { ...zugelassen, listings: [{ ...zugelassen.listings[0], identityAdmission: { status: "UNIVERSE_IDENTITY_READY", isin: "DE0000000001", companyId: s.companyId } }] };
+  const members = europeLogoMembers({ securities: [s, { ...s, identity: { status: "BLOCKED" } }, { ...s, isin: "kaputt" }, zugelassen, fremd] });
+  assert.deepEqual(members.map((m) => m.symbol), ["SIE.DE", "Z.DE"]);
+  members.pop();
+  assert.deepEqual(members[0].europe, { securityId: "ref_SIE_DE_XETR", isin: "DE0007236101", lei, companyId: "LEI:" + lei });
+  assert.deepEqual(members[0].indexes, ["DAX"]);
+  const qs = sparqlEuropeIds(members, { logo: true });
+  assert.equal(qs.length, 2);
+  assert.match(qs[0], /wdt:P946/); assert.match(qs[0], /"DE0007236101"/); assert.match(qs[1], /wdt:P1278/);
+  assert.match(sparqlEuropeIds(members, { logo: false })[0], /wdt:P856/);
+  /* ISIN-Treffer gilt; ein Item mit gleichem Ticker, aber ohne Kennung, nicht. */
+  const items = collectItems([
+    { ...b("Q81230", "Siemens", "Siemens-logo.svg"), isin: { value: "DE0007236101" } },
+    b("Q1", "Sienna Energy", "Sienna.svg", { ticker: "SIE.DE" })
+  ]);
+  const { matches } = matchUniverse(members, items);
+  assert.equal(matches.get("SIE.DE").item, "Q81230");
+  assert.equal(matches.get("SIE.DE").via, "ISIN");
+  const nurTicker = matchUniverse(members, collectItems([b("Q1", "Siemens", "Sienna.svg", { ticker: "SIEDE" })]));
+  assert.equal(nurTicker.matches.size, 0);
+  assert.equal(nurTicker.reasons.get("SIE.DE"), "KEIN_WIKIDATA_LOGO");
+  /* LEI als Ersatz, wenn die ISIN in Wikidata fehlt. */
+  const perLei = matchUniverse(members, collectItems([{ ...b("Q81230", "Siemens", "Siemens-logo.svg"), lei: { value: lei } }]));
+  assert.equal(perLei.matches.get("SIE.DE").via, "LEI");
 });
 
 test("Mehrere Items heisst kein Logo, mehrere Logos einer Firma nicht", () => {
