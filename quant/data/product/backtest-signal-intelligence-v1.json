@@ -1,6 +1,6 @@
 {
  "schemaVersion": "backtest-signal-intelligence-1.0.0",
- "generatedAt": "2026-12-19T07:22:17.777Z",
+ "generatedAt": "2026-12-19T13:59:57.721Z",
  "radarAsOf": "2026-12-18",
  "signalAsOf": "2026-12-18",
  "setupAsOf": "2026-12-18",
@@ -27,7 +27,7 @@
   },
   "SIGNAL_STUDY_SOURCE": {
    "asOf": "2026-12-18",
-   "generatedAt": "2026-12-19T07:18:50.008Z",
+   "generatedAt": "2026-12-19T13:56:16.234Z",
    "returnType": "TOTAL_RETURN",
    "studySchemaVersion": "signal-backtest-study-2.0.0",
    "studyEngineVersion": "signal-backtest-2.0.0",
@@ -41,8 +41,8 @@
     "contract": "canonical-total-return-1.0.0",
     "coverage": {
      "unit": "SECURITY_PRICE_SERIES",
-     "titles": 5589,
-     "withTotalReturn": 5471,
+     "titles": 5607,
+     "withTotalReturn": 5489,
      "share": 0.979,
      "minimumShare": 0.95
     }
@@ -183,7 +183,7 @@
    "durationDays": 9,
    "invalidation": null,
    "next": "Beobachten (1/2)",
-   "evidence": "THIN",
+   "evidence": "BROAD",
    "events": [
     "TREND_UP:LIMITED n=84373"
    ]
@@ -195,7 +195,7 @@
    "durationDays": 42,
    "invalidation": null,
    "next": "Beobachten (1/1)",
-   "evidence": "BROAD",
+   "evidence": "UNAVAILABLE",
    "events": []
   },
   {

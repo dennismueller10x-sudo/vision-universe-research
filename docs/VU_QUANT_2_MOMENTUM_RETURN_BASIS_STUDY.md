@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| Stand der Messung | 2026-12-19T06:46:20.000Z |
+| Stand der Messung | 2026-12-19T13:15:42.000Z |
 | Bestand | `CANONICAL_HISTORY` |
 | Studienlogik | `1.0.0` · Reihen `vu-return-series-1.0.0` · Vergleich `vu-return-basis-comparison-1.0.0` |
 | Entscheidung | **PENDING_METHOD_DECISION** |
@@ -95,8 +95,8 @@ Diese Frage stand im Return-Semantics-Vertrag als `UNKNOWN_UNTIL_MEASURED`. Sie 
 | | |
 |---|---|
 | Artefakt | `quant/data/product/factor-evidence-v1` |
-| Einträge | 5.678 |
-| Preisbasis | `close` 5.678 |
+| Einträge | 5.677 |
+| Preisbasis | `close` 5.677 |
 | gemessene Quant-V2-Momentumbasis | **MIXED_OR_UNCONFIRMED** |
 
 **Befund: Methodiktext und Rechnung sagen nicht dasselbe.**
@@ -236,8 +236,8 @@ Die Momentumnote wird auf beiden Basen aus denselben sechs Komponenten und dense
 | Grundlage | `EVIDENCE_AT_OR_BEFORE_CUTOFF` |
 | veröffentlichtes Evidence vom | 2026-12-18 (0 Tage nach dem Stichtag) |
 | ausgeschlossen, weil Fundamentaldaten erst nach dem Stichtag öffentlich | 0 |
-| ρ Simulation (Gesamtrendite) zur veröffentlichten Note | 0,9502 |
-| ρ Simulation (Kursrendite) zur veröffentlichten Note | 0,9598 |
+| ρ Simulation (Gesamtrendite) zur veröffentlichten Note | 0,9503 |
+| ρ Simulation (Kursrendite) zur veröffentlichten Note | 0,9599 |
 | bewertete Titel: veröffentlicht / Kurs / gesamt | 4.737 / 5.376 / 5.376 |
 
 **Die Momentumnote selbst, Kurs gegen gesamt:** ρ 0,9911 · Median 48 Ränge · P95 269,1 · Maximum 5.041 · 271 Titel bewegen sich um mindestens 5 Perzentilpunkte, 55 um mindestens 10.

@@ -41,9 +41,9 @@ test("Quant-Rangliste: Schaubild nur mit veroeffentlichter Messung, Liste laedt 
   const ordered = bands.bands.every((v, i) => i === 0 || v <= bands.bands[i - 1]);
   if (!ordered || bands.bands[0] <= bands.benchmark) assert.equal(bands.state, "WITHHELD");
   assert.match(src, /b\.state === "PUBLISHED"/);
-  assert.match(src, /if \(validBands\(bands\)\) host\.append\(chart\(bands\)\)/);
+  assert.match(src, /if \(validBands\(bands\) && bands\.schemaVersion === mode\.schema\) host\.append\(chart\(bands, LABEL\)\)/);
   assert.match(src, /IntersectionObserver/);
   assert.match(src, /type: "search"/);
-  assert.match(src, /U\.q\(bandsExplain\(b\)/);
+  assert.match(src, /U\.q\(bandsExplain\(b, label\)/);
   assert.match(src, /Forschung, nicht zertifiziert/);
 });

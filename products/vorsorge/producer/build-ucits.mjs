@@ -39,6 +39,15 @@ const r2 = (v) => (v == null || !Number.isFinite(v) ? null : Math.round(v * 100)
 export const SHARDS = 128;
 export const shardOf = (isin) => { let h = 0; for (const c of isin) h = (h * 31 + c.charCodeAt(0)) >>> 0; return String(h % SHARDS).padStart(3, "0"); };
 export const QUANT_MIN_COVER = 50;
+/** Ertragsverwendung aus dem Namen, wenn der Anbieter sie nicht liefert ("(Acc)", "Distributing", "1C", "1D"). */
+export function evAusName(n) {
+  const s = String(n || "");
+  if (/\b(Dist|Dis|Distributing|Ausschüttend|Ausschuettend|Inc)\b|\b\d[Dd]\b/.test(s)) return "A";
+  if (/\b(Acc|Accumulating|Thesaurierend|Cap)\b|\b\d[Cc]\b/.test(s)) return "T";
+  return null;
+}
+/** Fondssitz in Europa (OGAW/AIF mit Basisinformationsblatt); sonst (USA, Kanada, Australien ...) fuer EU-Privatanleger meist nicht kaufbar. */
+export const EU_SITZ = /^(IE|LU|DE|FR|AT|NL|BE|ES|IT|PT|FI|SE|DK|NO|IS|LI|CH|GB|JE|GG|IM|MT|CY|PL|CZ|HU|GR|SK|SI|EE|LV|LT|RO|BG|HR)/;
 /** Synthetische Nachbildung (Swap): Anbieterangabe oder Name. */
 export const isSynth = (f, name) => !!(f?.swap === true || /synth|swap/i.test(f?.replikation || "") || /\bswap\b/i.test(name || ""));
 /** Quant-Durchschnitt nur, wenn mindestens 50 % des Fondsgewichts einen Quant-Wert haben (Owner 18.12.2026); der ETF bleibt sonst gelistet. */
@@ -313,9 +322,9 @@ async function main() {
       i: u.isin, wkn: lx?.wkn || null, n: name, e: eid, el: elabel, w: f?.waehrung || u.waehrung || null,
       t: r2(f?.ter ?? null), lk: r2(f?.laufendeKosten ?? null), tk: r2(f?.transaktionskosten ?? null), s: f?.sri ?? null,
       av: f ? (f.avdGeeignet ?? (f.sri != null ? f.sri <= 5 : null)) : null,
-      v: vol ? Math.round(vol / 1e6) : null, ev: f?.ertragsverwendung === "ausschuettend" ? "A" : f?.ertragsverwendung === "thesaurierend" ? "T" : null,
+      v: vol ? Math.round(vol / 1e6) : null, ev: f?.ertragsverwendung === "ausschuettend" ? "A" : f?.ertragsverwendung === "thesaurierend" ? "T" : evAusName(name),
       sw: f?.swap ?? null, rp: f?.replikation || null, au: f?.auflage || null,
-      tr: !!u.lsx, sc: !!(u.gettex || u.xetra), xe: !!u.xetra, tg: !!u.tradegate, us: u.isin.startsWith("US"),
+      tr: !!u.lsx, sc: !!(u.gettex || u.xetra), xe: !!u.xetra, tg: !!u.tradegate, us: !EU_SITZ.test(u.isin),
       ix: tax.indexKey, kl: tax.klasse, re: tax.region, th: tax.themen, sti: tax.stil,
       p: Object.fromEntries(K.map((k) => [k, zz[k]?.prozent ?? null])), pa5: zz["5J"]?.proJahr ?? null, ps,
       q: A?.q ?? null, qc: A?.qc ?? null, fc: A?.fc ?? null, hn: A?.n ?? null, kgv: A?.mu?.kgv ?? null, sib: sib || null,

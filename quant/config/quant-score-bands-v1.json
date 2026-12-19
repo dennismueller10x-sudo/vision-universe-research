@@ -1,0 +1,20 @@
+{
+ "schemaVersion": "quant-score-bands-1.0.0",
+ "state": "WITHHELD",
+ "reason": "Stufen geordnet, aber oberstes Fünftel unter dem S&P 500 (Regel der Seite: dann kein Schaubild)",
+ "label": "Forschung, nicht zertifiziert",
+ "source": "scripts/research/backtest2/quant-stufen.mjs (Score Q25, breites Universum), Lauf 50114486704, docs/research/backtest2/PROTOKOLL.md §4ab",
+ "from": "01/2017",
+ "to": "09/2026",
+ "costs": "vor Kosten",
+ "bands": [
+  0.138,
+  0.137,
+  0.115,
+  0.095,
+  0.056
+ ],
+ "benchmark": 0.15,
+ "benchmarkLabel": "S&P 500",
+ "universe": "Gerechnet für die 3.600 größten US-Aktien mit Kurs ab 5 $ und einer Näherung des Quant Scores (dieselben Gewichte, Bausteine ohne Branchenvorlagen), im Mittel 2.408 Aktien je Monat; beendete Notierungen sind enthalten."
+}

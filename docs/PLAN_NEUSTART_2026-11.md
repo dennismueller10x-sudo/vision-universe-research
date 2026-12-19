@@ -120,7 +120,7 @@ Codex (ChatGPT) arbeitet mit eigenem Nutzungslimit an Aufgaben, die keinen Claud
 ## 9. Owner-Entscheidungen 05.11.2026
 
 - **Alte PRs:** Liste aus `docs/neustart/A-infrastruktur.md` bestätigt: vorgeschlagene PRs schließen, 21 behalten.
-- **Keine weiteren Datenanbieter**, auch keine Anfragen. Daten nur aus Tiingo und Marketstack. FP-ST-01 ruht.
+- **Keine weiteren Datenanbieter**, auch keine Anfragen. Daten nur aus Tiingo und Marketstack. FP-ST-01 ruht. *Geändert 19.12.2026 (Owner):* Fiscal.ai über Firecrawl Alexandria ist als Quelle für europäische Geschäftszahlen freigegeben (Anzeige-Projektion, keine Rohdaten im Repo; `core/rights/fiscal-display.json`, Erzeuger `scripts/firecrawl/europe-fundamentals.mjs`).
 - **Kein Buchkauf:** Die englische Minervini-Ausgabe war nur für die Zertifizierung (CC-1) nötig; Minervini-Regeln bleiben auf den bereitgestellten Übersetzungen und den englischen W-MIN18-Antworten.
 - **Backtest-Ergebnisse dürfen ins Produkt**, beschriftet „Forschung, nicht zertifiziert“, mit Grenzen und ohne Renditeversprechen. Keine interne Vorschau und kein Geschäftskonto nötig. Die Darstellung wird mit der Rechtsberatung (R1) mit abgestimmt.
 - **Ziel:** eine Methode finden, die den S&P 500 auf ehrlicher Basis schlägt (Strang E, E3).

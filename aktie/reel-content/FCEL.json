@@ -1,80 +1,234 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "FCEL",
-  "stand": "2026-12-17",
-  "datenstand": "2026-07-31",
+  "stand": "2026-12-19",
+  "datenstand": "2026-10-31",
   "hook": "Strom aus Gas, ganz *ohne* Flamme.",
   "satz": "Baut Brennstoffzellen-Kraftwerke, die aus Erdgas oder Biogas chemisch Strom und Wärme machen, und verkauft oft selbst den Strom daraus.",
   "karte": "Brennstoffzellen-Kraftwerke",
   "bausteine": [
-    { "icon": "factory", "name": "Kraftwerke" },
-    { "icon": "bolt", "name": "Stromverkauf" },
-    { "icon": "gear", "name": "Wartung" }
+    {
+      "icon": "factory",
+      "name": "Kraftwerke"
+    },
+    {
+      "icon": "bolt",
+      "name": "Stromverkauf"
+    },
+    {
+      "icon": "gear",
+      "name": "Wartung"
+    }
   ],
   "geldquellen": {
-    "gj": 2025,
+    "gj": 2026,
     "items": [
-      { "name": "Anlagen und Module", "icon": "factory", "anteil": 44, "text": "Verkauf von Brennstoffzellen-Modulen, vor allem an den koreanischen Kunden Gyeonggi Green Energy. 69,1 Mio. $." },
-      { "name": "Eigener Stromverkauf", "icon": "bolt", "anteil": 30, "text": "Eigene Kraftwerke liefern Strom über langjährige Abnahmeverträge. 48,0 Mio. $." },
-      { "name": "Forschungsaufträge", "icon": "flask", "anteil": 13, "text": "Bezahlte Entwicklungsarbeit, etwa zur Abscheidung von CO2. 20,6 Mio. $." },
-      { "name": "Wartung", "icon": "gear", "anteil": 13, "text": "Service-Verträge für laufende Anlagen bei Kunden. 20,4 Mio. $." }
+      {
+        "name": "Anlagen und Module",
+        "icon": "factory",
+        "anteil": 54,
+        "text": "Verkauf von Brennstoffzellen-Modulen und Anlagen, etwa nach Korea und an Fit Energy für Rechenzentren. 82,6 Mio. $."
+      },
+      {
+        "name": "Eigener Stromverkauf",
+        "icon": "bolt",
+        "anteil": 25,
+        "text": "Eigene Kraftwerke liefern Strom über langjährige Abnahmeverträge. 37,8 Mio. $."
+      },
+      {
+        "name": "Forschungsaufträge",
+        "icon": "flask",
+        "anteil": 11,
+        "text": "Bezahlte Entwicklungsarbeit, etwa zur Abscheidung von CO2. 16,2 Mio. $."
+      },
+      {
+        "name": "Wartung",
+        "icon": "gear",
+        "anteil": 10,
+        "text": "Service-Verträge für laufende Anlagen bei Kunden. 15,2 Mio. $."
+      }
     ]
   },
   "schaetzfrage": {
-    "frage": "Der Auftragsbestand liegt bei 1,19 Mrd. $. Wie viel Prozent davon ist künftiger Stromverkauf?",
-    "antwort": 79,
+    "frage": "Der feste Auftragsbestand liegt bei 1,18 Mrd. $. Wie viel Prozent davon ist künftiger Stromverkauf?",
+    "antwort": 71,
     "einheit": "%",
-    "text": "945 Mio. $ des Auftragsbestands von 1,19 Mrd. $ (Ende Oktober 2025) stammen aus Stromverträgen eigener Kraftwerke."
+    "text": "840,0 Mio. $ des festen Auftragsbestands von 1,18 Mrd. $ (Ende Oktober 2026) stammen aus Stromverträgen eigener Kraftwerke."
   },
   "staerken": [
-    { "icon": "clock", "titel": "Lange Stromverträge", "kurz": "Verträge laufen oft 20 Jahre.", "text": "Ein großer Teil des Auftragsbestands besteht aus langjährigen Stromabnahmeverträgen, etwa 20 Jahre für ein 7,4-MW-Kraftwerk in Hartford." },
-    { "icon": "flask", "titel": "Jahrzehnte Erfahrung", "kurz": "Über 55 Jahre an der Technik.", "text": "Das Unternehmen arbeitet seit mehr als 55 Jahren an Brennstoffzellen und hat nach eigenen Angaben fast 200 Module im Einsatz." },
-    { "icon": "chip", "titel": "Strom für Rechenzentren", "kurz": "Rahmenvertrag über bis zu 380 MW.", "text": "Im Quartal bis Juli 2026 schloss die Firma mit Fit Energy einen Vertrag über bis zu 380 MW Brennstoffzellen für Rechenzentren; fest sind zunächst 30 MW." }
+    {
+      "icon": "clock",
+      "titel": "Lange Stromverträge",
+      "kurz": "Verträge laufen oft 20 Jahre.",
+      "text": "Ein großer Teil des Auftragsbestands besteht aus langjährigen Stromabnahmeverträgen, etwa 20 Jahre für ein 7,4-MW-Kraftwerk in Hartford."
+    },
+    {
+      "icon": "flask",
+      "titel": "Jahrzehnte Erfahrung",
+      "kurz": "Über 20 Jahre im Betrieb.",
+      "text": "Laut Jahresbericht hat die Firma mehr als zwei Jahrzehnte Betriebserfahrung; Anlagen mit 10, 20 und 58,8 MW in den USA und Südkorea laufen seit über zehn Jahren."
+    },
+    {
+      "icon": "chip",
+      "titel": "Strom für Rechenzentren",
+      "kurz": "Rahmenvertrag über bis zu 380 MW.",
+      "text": "Mit Fit Energy gilt ein Vertrag über bis zu 380 MW für Rechenzentren, fest sind zunächst 30 MW; bis Oktober 2026 waren 8,75 MW geliefert. Dazu kam eine Reservierung für 75 MW in Texas."
+    }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Hohe Verluste", "kurz": "Minus 149 Mio. $ in neun Monaten.", "text": "In den neun Monaten bis Juli 2026 stand ein Nettoverlust von 149,0 Mio. $ bei 99,1 Mio. $ Umsatz. Im Geschäftsjahr 2025 waren es 191,4 Mio. $ Verlust." },
-    { "icon": "users", "titel": "Korea-Auftrag erledigt", "kurz": "Weitere Phasen sind nur Optionen.", "text": "Alle 42 Module für Gyeonggi Green Energy sind geliefert. Drei weitere Phasen mit 350 MW für Fit Energy liegen im Ermessen des Kunden." },
-    { "icon": "pct", "titel": "Viele neue Aktien", "kurz": "Rund 298 Mio. $ frisches Kapital.", "text": "Im Quartal bis Juli 2026 gab die Firma rund 16,4 Mio. neue Aktien aus. Das brachte rund 298 Mio. $ netto, verkleinert aber den Anteil der bisherigen Aktionäre." }
+    {
+      "icon": "down",
+      "titel": "Hohe Verluste",
+      "kurz": "Minus 193,7 Mio. $ im Geschäftsjahr 2026.",
+      "text": "Im Geschäftsjahr bis Oktober 2026 stand ein Nettoverlust von 193,7 Mio. $ bei 151,8 Mio. $ Umsatz. Schon der Bruttoverlust lag bei 69,6 Mio. $."
+    },
+    {
+      "icon": "users",
+      "titel": "Korea-Auftrag erledigt",
+      "kurz": "Weitere Fit-Phasen sind nur Optionen.",
+      "text": "Die großen Lieferungen nach Südkorea liefen 2026 aus; für das erste Quartal 2027 nennt die Firma 20 bis 24 Mio. $ Umsatz. Weitere 350 MW für Fit Energy sind nur Optionen."
+    },
+    {
+      "icon": "pct",
+      "titel": "Viele neue Aktien",
+      "kurz": "Aktienzahl mehr als verdoppelt.",
+      "text": "Im Geschäftsjahr 2026 lag die durchschnittliche Aktienzahl bei 63,3 Mio. nach 25,7 Mio. im Vorjahr. Im Juli 2026 kamen allein 12,3 Mio. Aktien zu 21 $ hinzu."
+    }
   ],
   "quiz": {
     "frage": "Was verbrennen die Kraftwerke von FuelCell Energy, um Strom zu erzeugen?",
-    "optionen": ["Kohle", "Erdgas", "Nichts"],
+    "optionen": [
+      "Kohle",
+      "Erdgas",
+      "Nichts"
+    ],
     "richtig": 2,
     "text": "Nichts: Die Brennstoffzelle wandelt Erdgas oder Biogas chemisch in Strom um, ohne Flamme."
   },
   "geschaeft": {
     "schritte": [
-      {"icon": "users", "titel": "Wer zahlt", "text": "Industrie, Kommunen, Behörden und Rechenzentren; per Kauf oder Stromvertrag (meist 10 bis 20 Jahre)."},
-      {"icon": "factory", "titel": "Wofür", "text": "Brennstoffzellen-Kraftwerke für Erdgas oder Biogas; Bau, Betrieb und Wartung aus einer Hand."},
-      {"icon": "bolt", "titel": "Wie das Geld fließt", "text": "Verkauf bei Lieferung, Strom monatlich laut Vertrag, Wartung über die Laufzeit."}
+      {
+        "icon": "users",
+        "titel": "Wer zahlt",
+        "text": "Industrie, Kommunen, Behörden und Rechenzentren; per Kauf oder Stromvertrag (meist 10 bis 20 Jahre)."
+      },
+      {
+        "icon": "factory",
+        "titel": "Wofür",
+        "text": "Brennstoffzellen-Kraftwerke für Erdgas oder Biogas; Bau, Betrieb und Wartung aus einer Hand."
+      },
+      {
+        "icon": "bolt",
+        "titel": "Wie das Geld fließt",
+        "text": "Verkauf bei Lieferung, Strom monatlich laut Vertrag, Wartung über die Laufzeit."
+      }
     ],
-    "beleg": [4]
+    "beleg": [
+      9
+    ]
   },
   "burggraben": {
     "fall": "keiner",
     "arten": [],
-    "satz": "Brennstoffzellen-Strom konkurriert mit Netz, Wind, Solar und Gasmotoren; FuelCell schrieb 2025 einen Bruttoverlust von 26,4 Mio. $ bei 158,2 Mio. $ Umsatz.",
+    "satz": "Strom aus Brennstoffzellen konkurriert mit Netz, Wind, Solar und Gasmotoren; im Geschäftsjahr 2026 stand ein Bruttoverlust von 69,6 Mio. $ bei 151,8 Mio. $ Umsatz.",
     "worauf": [
-      {"icon": "coin", "titel": "Kosten je Anlage", "text": "Im Quartal bis Juli 2026 lagen die Kosten über dem Vertragspreis für Fit Energy; Bruttoverlust 24,5 Mio. $."},
-      {"icon": "box", "titel": "Von Zusage zu Auftrag", "text": "Fester Auftragsbestand 1,30 Mrd. $ (Juli 2026); weitere Fit-Phasen sind nur reserviert, nicht fest bestellt."},
-      {"icon": "clock", "titel": "Stromverträge", "text": "915,7 Mio. $ des festen Bestands sind Stromverträge; Umsatz setzt fertig gebaute Anlagen voraus."}
+      {
+        "icon": "coin",
+        "titel": "Kosten je Anlage",
+        "text": "2026 kosteten verkaufte Anlagen 126,7 Mio. $ bei 82,6 Mio. $ Umsatz, mehr als der Preis im Fit-Vertrag."
+      },
+      {
+        "icon": "box",
+        "titel": "Von Zusage zu Auftrag",
+        "text": "Fest bestellt sind 1,18 Mrd. $, nur reserviert weitere 2,85 Mrd. $ (Fit-Phasen 1 bis 3, Texas), Oktober 2026."
+      },
+      {
+        "icon": "clock",
+        "titel": "Stromverträge",
+        "text": "840,0 Mio. $ des festen Bestands sind Stromverträge; Umsatz setzt fertig gebaute und laufende Anlagen voraus."
+      }
     ],
-    "beleg": [4, 5]
+    "beleg": [
+      8,
+      9
+    ]
   },
   "zuletzt": [
-    {"datum": "2026-07-07", "art": "sonstiges", "text": "FuelCell Energy gibt über Banken 10,7 Mio. neue Aktien zu 21,00 $ aus; eine Option auf 1,6 Mio. weitere kommt hinzu.", "beleg": [6]},
-    {"datum": "2026-10-07", "art": "chefwechsel", "text": "Finanzchef Michael Bishop tritt am 6. Oktober 2026 ab und berät den Chef bis April 2027; Matthew Latino übernimmt.", "beleg": [7]},
-    {"datum": "2026-12-17", "art": "ergebnis", "text": "Geschäftsjahr bis Oktober 2026: Umsatz 151,8 Mio. $, Bruttoverlust 69,6 Mio. $; Bargeld samt gebundener Mittel 719,1 Mio. $.", "beleg": [8]}
+    {
+      "datum": "2026-07-07",
+      "art": "sonstiges",
+      "text": "FuelCell Energy gibt über Banken 10,7 Mio. neue Aktien zu 21,00 $ aus; eine Option auf 1,6 Mio. weitere kommt hinzu.",
+      "beleg": [
+        6
+      ]
+    },
+    {
+      "datum": "2026-10-07",
+      "art": "chefwechsel",
+      "text": "Finanzchef Michael Bishop tritt am 6. Oktober 2026 ab und berät den Chef bis April 2027; Matthew Latino übernimmt.",
+      "beleg": [
+        7
+      ]
+    },
+    {
+      "datum": "2026-12-17",
+      "art": "ergebnis",
+      "text": "Geschäftsjahr bis Oktober 2026: Umsatz 151,8 Mio. $, Bruttoverlust 69,6 Mio. $; Bargeld samt gebundener Mittel 719,1 Mio. $.",
+      "beleg": [
+        8
+      ]
+    }
   ],
   "belege": [
-    { "titel": "FuelCell Energy: Ergebnisse viertes Quartal und Geschäftsjahr 2025 (SEC, Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/886128/000110465925122295/fcel-20251218xex99d1.htm", "abgerufen": "2026-12-06" },
-    { "titel": "FuelCell Energy Ends FY2025 with Revenue Growth and a Focus on Data Center Opportunities", "url": "https://investor.fce.com/press-releases/press-release-details/2025/FuelCell-Energy-Ends-FY2025-with-Revenue-Growth-and-a-Focus-on-Data-Center-Opportunities/default.aspx", "abgerufen": "2026-12-06" },
-    { "titel": "FuelCell Energy: Ergebnisse drittes Quartal Geschäftsjahr 2026 (Pressemitteilung, 02.09.2026)", "url": "https://finviz.com/news/387919/fuelcell-energy-reports-third-fiscal-quarter-2026-results-executes-first-data-center-power-agreement-increases-annualized-production-rate-focuses-on-capacity-expansion", "abgerufen": "2026-12-09" },
-    { "titel": "SEC: XBRL-Finanzdaten FuelCell Energy (u. a. Form 10-Q zum 31.07.2026)", "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000886128.json", "abgerufen": "2026-12-09" },
-    {"titel": "FuelCell Energy: Jahresbericht Geschäftsjahr 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/886128/000110465925122302/fcel-20251031x10k.htm", "abgerufen": "2026-12-17"},
-    {"titel": "FuelCell Energy: Quartalsbericht bis 31.07.2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/886128/000110465926104501/fcel-20260731x10q.htm", "abgerufen": "2026-12-17"},
-    {"titel": "FuelCell Energy: Form 8-K vom 09.07.2026 (Aktienausgabe, Item 1.01)", "url": "https://www.sec.gov/Archives/edgar/data/886128/000110465926082100/tm2620028d1_8k.htm", "abgerufen": "2026-12-17"},
-    {"titel": "FuelCell Energy: Form 8-K vom 07.10.2026 (Wechsel des Finanzchefs, Item 5.02)", "url": "https://www.sec.gov/Archives/edgar/data/886128/000110465926114207/tm2627140d2_8k.htm", "abgerufen": "2026-12-17"},
-    {"titel": "FuelCell Energy: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Form 8-K, Anlage 99.1, 17.12.2026)", "url": "https://www.sec.gov/Archives/edgar/data/886128/000110465926138076/fcel-ex99d1.htm", "abgerufen": "2026-12-17"}
+    {
+      "titel": "FuelCell Energy: Ergebnisse viertes Quartal und Geschäftsjahr 2025 (SEC, Form 8-K, Anlage 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/886128/000110465925122295/fcel-20251218xex99d1.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "FuelCell Energy Ends FY2025 with Revenue Growth and a Focus on Data Center Opportunities",
+      "url": "https://investor.fce.com/press-releases/press-release-details/2025/FuelCell-Energy-Ends-FY2025-with-Revenue-Growth-and-a-Focus-on-Data-Center-Opportunities/default.aspx",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "FuelCell Energy: Ergebnisse drittes Quartal Geschäftsjahr 2026 (Pressemitteilung, 02.09.2026)",
+      "url": "https://finviz.com/news/387919/fuelcell-energy-reports-third-fiscal-quarter-2026-results-executes-first-data-center-power-agreement-increases-annualized-production-rate-focuses-on-capacity-expansion",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "SEC: XBRL-Finanzdaten FuelCell Energy (u. a. Form 10-Q zum 31.07.2026)",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000886128.json",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "FuelCell Energy: Jahresbericht Geschäftsjahr 2025 (Form 10-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/886128/000110465925122302/fcel-20251031x10k.htm",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "titel": "FuelCell Energy: Quartalsbericht bis 31.07.2026 (Form 10-Q)",
+      "url": "https://www.sec.gov/Archives/edgar/data/886128/000110465926104501/fcel-20260731x10q.htm",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "titel": "FuelCell Energy: Form 8-K vom 09.07.2026 (Aktienausgabe, Item 1.01)",
+      "url": "https://www.sec.gov/Archives/edgar/data/886128/000110465926082100/tm2620028d1_8k.htm",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "titel": "FuelCell Energy: Form 8-K vom 07.10.2026 (Wechsel des Finanzchefs, Item 5.02)",
+      "url": "https://www.sec.gov/Archives/edgar/data/886128/000110465926114207/tm2627140d2_8k.htm",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "titel": "FuelCell Energy: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Form 8-K, Anlage 99.1, 17.12.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/886128/000110465926138076/fcel-ex99d1.htm",
+      "abgerufen": "2026-12-19"
+    },
+    {
+      "titel": "FuelCell Energy: Jahresbericht Geschäftsjahr 2026 (Form 10-K, 17.12.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/886128/000110465926138447/fcel-20261031x10k.htm",
+      "abgerufen": "2026-12-19"
+    }
   ]
 }
