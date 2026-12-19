@@ -534,7 +534,7 @@
         v ? el("div", { class: "tk-ms-sheet tc-ms--" + v[0], "data-state": v[0] }, [el("span", { class: "tc-ampel", "aria-hidden": "true" }, ["weak", "mid", "strong"].map(function (k) { return el("i", { class: "is-" + k + (k === v[0] ? " is-on" : "") }); })),
           el("div", {}, [el("span", { class: "vu-ltag", text: "Markt heute" }), el("b", { text: v[1] })])]) : null,
         b ? el("p", { class: "tc-sheet-lead", text: M.breadthSentence(b).replace(/\.?$/, ".") + (isNum(b.matched) ? " Das sind " + Math.round(b.matched).toLocaleString("de-DE") + " Aktien." : "") }) : null,
-        global.VUInfo && global.VUInfo.steckbriefNode ? global.VUInfo.steckbriefNode(TK_STECK.chart) : el("p", { class: "tc-sheet-lead", text: LEAD }), stand ? el("p", { class: "tc-note", text: stand }) : null,
+        el("p", { class: "tc-sheet-lead", text: LEAD }), global.VUInfo && global.VUInfo.steckbriefNode ? global.VUInfo.steckbriefNode(TK_STECK.chart) : null, stand ? el("p", { class: "tc-note", text: stand }) : null,
         b ? el("p", { class: "tc-note", text: b.source === "market-pulse" ? "Quelle: Marktlage aller US-Aktien (dieselbe Zahl wie in Quant). Zustand heute, keine Prognose." : "Quelle: eigene Zählung von Technical (Marktlage nicht verfügbar). Zustand heute, keine Prognose." }) : null,
         el("p", { class: "tc-note" }, [el("a", { class: "tc-link", href: TPL.href("aboveSma200"), text: "Aktien über der 200-Tage-Linie im Screener" })]),
         el("p", { class: "tc-note" }, [el("a", { class: "tc-link", href: "#/muster?reiter=regeln", text: "Regeln und Grenzen" })])]);

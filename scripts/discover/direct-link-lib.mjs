@@ -48,7 +48,7 @@ export const SPECS = {
     chart: {scope: '.dx-chapter--chart', minW: 150, minH: 100, minGeom: 2}, core: '.dx-dhero, .dx-chapter--chart', minText: 800},
   einzeln: {path: '/discover/#/einzeln/NVDA', critical: true, feed: true, minText: 250, // Redesign D05: leitet auf #/swipen, eine Karte
     chart: {scope: '.dx-feed-screen', minW: 150, minH: 100, minGeom: 2}},
-  daten: {path: '/discover/#/daten', h1: '^Daten & Quellen', minText: 3000, includes: ['Marktdaten']},
+  daten: {path: '/discover/#/daten', h1: '^Daten & Quellen', minText: 250, includes: ['Alle Angaben im Detail']}, // Owner 19.12.2026: Steckbrief, Quellenangaben zugeklappt
   maerkte: {path: '/discover/#/maerkte', h1: '^Märkte', minText: 3000, includes: ['Marktbarometer'], textRe: '[−+-]\\d+,\\d+\\s*%',
     chart: {scope: 'main', minW: 60, minH: 20, minGeom: 2}}, // D07: je Markt eine Verlaufslinie (74×32) statt eines großen Charts
   strategien: {path: '/discover/#/strategien', h1: '^Strategien$', minText: 1500, list: {selector: '#v2-main a[href*="#/"]', min: 5}},
