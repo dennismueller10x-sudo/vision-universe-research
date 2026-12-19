@@ -1,13 +1,16 @@
 /* Canonical Discover admission independent of analysis gates. */
 (function(root,factory){
   'use strict';
-  const Contract=typeof module==='object'&&module.exports?require('./contract.js'):root.VUDiscover.Contract;
-  const api=factory(Contract);
+  const node=typeof module==='object'&&module.exports;
+  const Contract=node?require('./contract.js'):root.VUDiscover.Contract;
+  /* Aktienseite in der Form der US-Aktiendatei (europe-detail.js); im Browser erst beim Aufruf gesucht (Ladereihenfolge). */
+  const detailEngine=node?()=>require('./europe-detail.js'):()=>root.VUDiscover&&root.VUDiscover.EuropeDetail||null;
+  const api=factory(Contract,detailEngine);
   if(typeof module==='object'&&module.exports)module.exports=api;
   root.VUDiscover=root.VUDiscover||{};root.VUDiscover.EuropeProduct=api;
-})(typeof globalThis!=='undefined'?globalThis:this,function(Contract){
+})(typeof globalThis!=='undefined'?globalThis:this,function(Contract,detailEngine){
   'use strict';
-  const VERSION='discover-europe-product-2.1.0';
+  const VERSION='discover-europe-product-2.2.0';
   const QUANT_MISSING='Quant-Analyse für dieses Wertpapier noch nicht verfügbar.';
   const TECHNICAL_MISSING='Technische Analyse für dieses Wertpapier noch nicht verfügbar.';
   /* Freigabe je Aktie (core/europe-publication-isolation.js): eine nicht freigegebene Aktie wird mit Grundklasse gekennzeichnet, nie mit Kurs. */
@@ -31,7 +34,7 @@
     if(!client||['getSecurity','getReadiness','getPriceSeries','getLatestPrice','search'].some(name=>typeof client[name]!=='function'))throw Error('EUROPE_CORE_CONTRACT_REQUIRED');
     if(!watch||['add','save','reload','remove','values'].some(name=>typeof watch[name]!=='function'))throw Error('EUROPE_CANONICAL_WATCHLIST_REQUIRED');
     if(!Array.isArray(opts.securityRefs))throw Error('EUROPE_CANONICAL_REFERENCES_REQUIRED');
-    const refs=new Map(),cache=new Map(),blocked=new Map();
+    const refs=new Map(),cache=new Map(),blocked=new Map(),indexes=opts.indexes&&typeof opts.indexes==='object'?opts.indexes:{};
     (Array.isArray(opts.blocked)?opts.blocked:[]).forEach(b=>{if(b&&typeof b.securityId==='string'&&REASONS[b.reasonClass])blocked.set(b.securityId,b.reasonClass);});
     opts.securityRefs.forEach(value=>{
       const id=typeof value==='string'?value:value&&value.securityId;
@@ -135,7 +138,14 @@
       return available({universeId:'EUROPE',universeLabel:'Europäische Aktien',entries:entries.slice(0,14)});
     }
     async function detail(id){
-      const found=await admitted(id);if(found.state==='AVAILABLE')return available(projection(found.data),found.data.price.date);
+      const found=await admitted(id);
+      if(found.state==='AVAILABLE'){
+        /* Kennzahlen, Klartext und Indizes wie auf der US-Seite (nur die Aktienseite; Karten und Listen bleiben unverändert). */
+        const base=projection(found.data),E=detailEngine();
+        let data=base;
+        if(E&&typeof E.enrich==='function'){try{data=E.enrich(base,{points:found.data.chart.data.points,indexes:Array.isArray(indexes[id])?indexes[id]:[]});}catch(_){data=base;}}
+        return available(data,found.data.price.date);
+      }
       const notice=await anyAdmitted()?await withheld(id):null;return notice?Object.assign(found,{reason:blocked.has(id)?'PUBLICATION_BLOCKED':found.reason,withheld:notice}):found;
     }
     async function series(ref,seriesOptions){
@@ -180,7 +190,13 @@
       }
       return available({members});
     }
-    return {VERSION,universeId:'EUROPE',audience,privatePreview,search,detail,series,browse,toggle,saved,savedIds,remove};
+    /** Weitere Aktien aus dem ersten Index der Aktie (Katalogreihenfolge, ohne gesperrte); nur Kennungen, keine Bewertung. */
+    function sameIndex(id,limit){
+      const own=Array.isArray(indexes[id])?indexes[id]:[],first=own[0]&&own[0].index;if(!first)return {index:null,ids:[]};
+      const ids=Array.from(refs.keys()).filter(x=>x!==id&&!blocked.has(x)&&(indexes[x]||[]).some(i=>i&&i.index===first));
+      return {index:first,ids:ids.slice(0,Number.isInteger(limit)&&limit>0?limit:8)};
+    }
+    return {VERSION,universeId:'EUROPE',audience,privatePreview,search,detail,series,browse,toggle,saved,savedIds,remove,sameIndex};
   }
   return {VERSION,create,href,basisLabel,QUANT_MISSING,TECHNICAL_MISSING,WITHHELD,REASONS};
 });

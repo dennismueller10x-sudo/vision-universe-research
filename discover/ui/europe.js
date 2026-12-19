@@ -58,6 +58,37 @@
       box.querySelectorAll('p').forEach(p=>p.remove());box.append(list,src);
     });
   }
+  /* Fundamentaldaten je Aktie aus dem Europa-Erzeuger; fehlt die Datei (404) oder ist sie ungültig, bleibt die Seite ohne. */
+  const fundamentalsCache=new Map();
+  function europeFundamentals(id){
+    if(!/^[A-Za-z0-9_.-]+$/.test(id))return Promise.resolve(null);
+    if(!fundamentalsCache.has(id))fundamentalsCache.set(id,fetch('/discover/data/europe/fundamentals/'+encodeURIComponent(id)+'.json',{credentials:'same-origin'})
+      .then(r=>r.ok?r.json():null).then(d=>d&&typeof d==='object'?d:null).catch(()=>null));
+    return fundamentalsCache.get(id);
+  }
+  /* „Ebenfalls im DAX“ (statt „Gleiches Thema“, das für Europa noch keine Themen hat): Karten wie die Europa-Liste, nach dem Kapitelblock. */
+  async function indexPeers(root,id,product,detail,active){
+    if(typeof product.sameIndex!=='function')return;
+    const peer=product.sameIndex(id,8);if(!peer.ids.length)return;
+    const label=((detail.indexMemberships||[]).find(x=>x.indexId===peer.index)||{}).shortLabel||peer.index;
+    let result;try{result=await product.browse({offset:0,limit:8,ids:peer.ids});}catch(_){return;}
+    if(!active()||result.state!=='AVAILABLE'||!result.data.cards.length)return;
+    /* Poster wie „Mehr wie …“ auf der US-Seite (Logo, Name, Kürzel, Veränderung 12 Monate), Kennzahl aus derselben Regel wie die Aktienseite. */
+    const U=global.VUUI,E=D.EuropeDetail,N=global.VUStockNavigator;if(!U||!E)return;
+    const rail=el('div',{class:'dv3-rail dv3-posters',role:'list'});
+    result.data.cards.forEach(c=>{
+      const r=E.metricsFromCloses(c.priceSeries&&c.priceSeries.points).metrics.return12M,full=String(c.companyName||c.symbol).replace(/\s+(Aktiengesellschaft|AG|SE|KGaA)$/i,''),name=N&&N.shortName?N.shortName(full):full;
+      const box=el('div',{class:'dr-poster',role:'listitem','data-security-id':c.securityId});
+      box.innerHTML='<a class="dr-poster__a" href="'+c.href+'">'+U.logo(c.symbol,{logo:false})+'<b class="dr-poster__n"></b><span class="dr-poster__t"></span><span class="dr-poster__ch"></span><span class="dr-poster__v">'+U.chg(typeof r==='number'?r*100:null,{digits:0})+'<small>12 Mon.</small></span></a>';
+      box.querySelector('.dr-poster__n').textContent=name;box.querySelector('.dr-poster__t').textContent=c.symbol;
+      box.querySelector('a').setAttribute('aria-label',name+' ('+c.symbol+')');
+      rail.append(box);
+    });
+    const all=['DAX','MDAX','SDAX','TecDAX'].includes(peer.index)?'#/c/EUROPE/de':'#/c/EUROPE/all';
+    const sec=el('section',{class:'dv3-sec dv3-next','data-next':'sameIndex','aria-label':'Ebenfalls im '+label},[el('div',{class:'vu-sect'},[el('h2',{text:'Ebenfalls im '+label}),el('a',{href:all,text:'Alle'})]),el('p',{class:'dv3-sub',text:'Weitere Aktien aus demselben Index · 12 Monate'}),rail]);
+    const titel=root.querySelector('.dv3-titel');
+    if(titel)titel.append(sec);else{const profi=root.querySelector('.dv3-profi');if(profi)profi.before(sec);else root.append(sec);}
+  }
   async function render(root,{parts,ctx,route,active,message}) {
     if(!D.europeProduct){await ensureLoader();if(D.europePublicLoader){try{await D.europePublicLoader.connect();}catch(_){}}}
     if(!active())return;
@@ -68,22 +99,29 @@
       if(result.state!=='AVAILABLE'&&result.withheld){const w=result.withheld;message(root,w.name+(w.ticker?' · '+w.ticker:''),w.message+' '+w.reason);
         const box=root.querySelector('p')||root;box.setAttribute&&box.setAttribute('data-withheld',w.reasonClass);document.title=w.name+' — Discover';return;}
       if(result.state!=='AVAILABLE'){message(root,'Aktie derzeit nicht verfügbar','Identität, Datenqualität oder Anzeigerechte sind noch nicht freigegeben.');return;}
-      const detail=result.data;root.classList.add('dx-detail');
+      /* Fundamentaldaten je Aktie (discover/data/europe/fundamentals/<securityId>.json, Form wie die US-Aktiendatei), wenn vorhanden. */
+      const fdoc=await europeFundamentals(id);if(!active())return;
+      const E=D.EuropeDetail,detail=E&&fdoc&&result.data.europeDetailVersion?E.enrich(result.data,{fundamentalsDoc:fdoc}):result.data;root.classList.add('dx-detail');
       D.Views.Detail.render(root,detail,Object.assign({},ctx,{universeId:'EUROPE'}));
       /* Lange europaeische Namen ("AKTIENGESELLSCHAFT") umbrechen statt seitlich abzuschneiden - im einheitlichen Aktienkopf (ui/stock-head.js) wie im alten Kopf. */const title=root.querySelector('.vu-shead-name, .dx-dhero-title h1');if(title)title.style.overflowWrap='anywhere';
+      /* Owner 19.12.2026 („genauso wie NVIDIA“): keine grauen Platzhalter mehr auf der Seite. Was es zu Quant, Technik und Basiszahlen
+         zu sagen gibt, steht in „Alle Kennzahlen“ (PRO) wie die übrigen Profi-Abschnitte; die Hinweise zu Vorschau und Verzögerung bleiben sichtbar. */
+      const profi=root.querySelector('.dv3-profi');
       const states=el('section',{class:'dx-chapter','aria-label':'Verfügbarkeit der Analysen'},[
         el('p',{text:detail.quantMessage}),el('p',{text:detail.technicalMessage})]);
-      if(detail.privatePreview)states.prepend(el('p',{class:'dx-intraday-note',text:detail.disclaimer}));
-      if(detail.freshness==='DELAYED'||detail.freshness==='STALE')states.append(el('p',{class:'dx-intraday-note',text:'Verzögerter Tagesschlusskurs vom '+detail.asOf+'. Kein Echtzeitkurs.'}));
-      const analysis=root.querySelector('.dx-analyse');
-      if(analysis)analysis.before(states);else root.append(states);
+      const notes=[];
+      if(detail.privatePreview)notes.push(el('p',{class:'dx-intraday-note',text:detail.disclaimer}));
+      if(detail.freshness==='DELAYED'||detail.freshness==='STALE')notes.push(el('p',{class:'dx-intraday-note',text:'Verzögerter Tagesschlusskurs vom '+detail.asOf+'. Kein Echtzeitkurs.'}));
+      if(notes.length){const chart=root.querySelector('.dx-chapter--chart');if(chart)chart.after(...notes);else root.append(...notes);}
       const facts=detail.cardFundamentals||{metrics:[]},basis=el('section',{class:'dx-chapter','aria-label':'Fundamentale Basisinformationen'},[el('h2',{text:'Fundamentale Basisinformationen'})]);
       if(facts.metrics&&facts.metrics.length){
         const labels={revenue:'Umsatz',netIncome:'Gewinn',operatingCashFlow:'Operativer Cashflow'};
         facts.metrics.forEach(m=>{const row=el('p',{},[document.createTextNode(labels[m.metric]+' · Geschäftsjahr '+m.fiscalYear+' · '+new Intl.NumberFormat('de-DE',{style:'currency',currency:m.currency,notation:'compact',maximumFractionDigits:1}).format(m.value)+' · Konzernzahlen · '),el('a',{href:m.sourceDocument,text:m.source+'-Quelle',target:'_blank',rel:'noopener noreferrer'})]);basis.append(row);});
         basis.append(el('p',{text:'Basisinformationen zum Unternehmen. Keine Bewertung oder Quant-Freigabe.'}));
-      }else{basis.append(el('p',{text:'Fundamentale Basisdaten für diese Aktie noch nicht verfügbar.'}));esefFacts(basis,id,active);}
-      states.after(basis);
+      }else{basis.hidden=true;basis.append(el('p',{text:'Fundamentale Basisdaten für diese Aktie noch nicht verfügbar.'}));esefFacts(basis,id,()=>{const ok=active();if(ok)basis.hidden=false;return ok;});}
+      if(profi){profi.append(states,basis);}
+      else{const analysis=root.querySelector('.dx-analyse');if(analysis)analysis.before(states);else root.append(states);states.after(basis);}
+      indexPeers(root,id,product,detail,active);
       watchButton(root,id,product,detail.symbol);document.title=(detail.companyName||detail.symbol)+' — Discover';
     }else if(parts[0]==='watchlist'){
       document.title='Watchlist — Discover — Vision Universe®';

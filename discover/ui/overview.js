@@ -24,11 +24,14 @@
   function pct(v, d) { return isNum(v) ? (v > 0 ? "+" : v < 0 ? "−" : "") + num(Math.abs(v), d) + " %" : "–"; }
   /** Beträge in Dollar wie die SEC-Quelle (D09 „Entfällt“), formatiert über den zentralen Formatter
       (quant/engines/fx/money-format.js); ohne ihn nur die Zahl, nie ein fest verdrahtetes Zeichen. */
-  function usd(v) {
+  function usd(v, cur) {
     if (!isNum(v)) return "–";
     var F = global.VUFx && global.VUFx.Format;
-    return F && F.formatCompact ? F.formatCompact(v, "USD", { numberLocale: "de-DE" }) : num(v, 0);
+    return F && F.formatCompact ? F.formatCompact(v, cur || "USD", { numberLocale: "de-DE" }) : num(v, 0);
   }
+  /* Europa (Owner 19.12.2026): Beträge in der Berichtswährung der Fundamentaldaten, sonst in der Börsenwährung; US wie bisher in Dollar. */
+  function cur(d) { return d && d.region === "EUROPE" ? (d.fundamentals && d.fundamentals.currency) || d.currency || "EUR" : "USD"; }
+  function sym(d) { var c = cur(d); return c === "USD" ? "$" : c === "EUR" ? "€" : c; }
   function U() { return global.VUUI; }
   function frag(html) { var t = document.createElement("template"); t.innerHTML = html; return t.content; }
   function section(id, title, inner, link) {
@@ -64,7 +67,7 @@
     if (!z.length) return "";
     return section("zeitachse", "Zeitachse", '<div class="vu-grid">' + z.map(function (x) {
       return '<div class="vu-box dv3-zeit"><span class="vu-sm"><b>' + esc(x.label) + "</b></span>" + U().chg(x.roh * 100, { digits: 1 }) + "</div>";
-    }).join("") + "</div>" + (d.region === "EUROPE" ? "" : '<p class="vu-xs vu-mu" data-zeitachse-def style="margin-top:8px">Feste Fenster in Handelstagen (21, 63, 126 und 252)' + standBis(d) +
+    }).join("") + "</div>" + (d.region === "EUROPE" ? '<p class="vu-xs vu-mu" data-zeitachse-def style="margin-top:8px">Letzter Schluss' + standBis(d) + " gegen den Schluss einen, drei, sechs und zwölf Kalendermonate davor; liegt am Stichtag eine Datenlücke, zählt der nächste echte Schluss innerhalb von 7 Tagen. Nichts wird aufgefüllt.</p>" : '<p class="vu-xs vu-mu" data-zeitachse-def style="margin-top:8px">Feste Fenster in Handelstagen (21, 63, 126 und 252)' + standBis(d) +
       ". Der Kurschart oben misst „1 Jahr“ ab dem Kalendertag vor einem Jahr; die beiden Jahreswerte können deshalb leicht voneinander abweichen.</p>"));
   }
   /* Prüfung 29.11.2026: Kopf („1 Jahr · seit …“, Kalenderjahr der Kursreihe) und Kapitel („in 12 Monaten“, Kennzahl return12M über
@@ -156,6 +159,8 @@
     }).join("");
     var text = d.description || d.was;
     if (!text && !meta) return "";
+    /* Europa ohne Beschreibung, Sektor und Themen: kein grauer Platzhalter, das Kapitel fällt weg (wie US ohne Daten). */
+    if (d.region === "EUROPE" && !text && !chips && !d.sector) return "";
     return section("firma", "Was macht " + (d.companyName || d.symbol) + "?", '<div class="vu-box dv3-firma">' + (text ? '<p class="dv3-firma-t">' + esc(text) + "</p>" : chips || d.sector ? "" : '<p class="dv3-firma-t vu-mu" data-keine-beschreibung>Für diesen Titel ist keine Beschreibung hinterlegt.</p>') + (meta ? '<div class="vu-xs vu-mu" style="font-weight:700;margin-top:6px">' + esc(meta) + "</div>" : "") +
       (chips ? '<div class="dv3-chips">' + chips + "</div>" : "") + "</div>");
   }
@@ -179,7 +184,7 @@
     var body = host.querySelector(".dv3-gesch-body");
     if (!body || pts.length < 2) return;
     var a = pts[0], b = pts[pts.length - 1];
-    body.innerHTML = '<div class="dv3-vonbis"><div><div class="vu-xs vu-mu"><b>GJ ' + esc(a.fy) + '</b></div><div class="dv3-von">' + esc(usd(a.v)) + '</div></div><span aria-hidden="true">›</span><div><div class="vu-xs vu-mu"><b>GJ ' + esc(b.fy) + '</b></div><div class="dv3-bis">' + esc(usd(b.v)) + "</div></div></div>" +
+    body.innerHTML = '<div class="dv3-vonbis"><div><div class="vu-xs vu-mu"><b>GJ ' + esc(a.fy) + '</b></div><div class="dv3-von">' + esc(usd(a.v, cur(d))) + '</div></div><span aria-hidden="true">›</span><div><div class="vu-xs vu-mu"><b>GJ ' + esc(b.fy) + '</b></div><div class="dv3-bis">' + esc(usd(b.v, cur(d))) + "</div></div></div>" +
       '<div style="margin-top:12px">' + U().bars(pts.map(function (p) { return [String(p.fy), p.v]; }), { height: 130, label: "Werte je Geschäftsjahr" }) + "</div>";
   }
   /** Wie gesund ist die Firma? 4 Kategorien mit Frage, Urteil, Beleg */
@@ -191,7 +196,7 @@
     var nm = (h.categories || []).filter(function (c) { return c.id === "profitability"; })[0];
     return section("gesund", "Wie gesund ist die Firma?", '<div class="vu-grid">' + h.categories.map(function (c) {
       return '<div class="vu-box dv3-gesund"><div class="vu-xs vu-mu"><b>' + esc(FRAGE[c.id] || c.label) + "</b></div><b>" + esc(NAME[c.id] || c.label) + '</b><div style="margin-top:8px">' + U().verdict(gradeKind(c.grade), c.grade) + '</div><div class="vu-xs" style="margin-top:8px;font-weight:700">' + esc(String(c.detail || "").replace(/Geschaeftsjahr/g, "Geschäftsjahr").replace(/Geschaeftsjahresende/g, "Geschäftsjahresende")) + "</div></div>";
-    }).join("") + "</div>" + (nm && isNum(nm.value) ? '<div style="margin-top:10px">' + U().help("Nettomarge " + num(nm.value * 100, 1) + " %: Von 100 $ Umsatz bleiben " + num(nm.value * 100, 2) + " $ Gewinn übrig.") + "</div>" : ""));
+    }).join("") + "</div>" + (nm && isNum(nm.value) ? '<div style="margin-top:10px">' + U().help("Nettomarge " + num(nm.value * 100, 1) + " %: Von 100 " + sym(d) + " Umsatz bleiben " + num(nm.value * 100, 2) + " " + sym(d) + " Gewinn übrig.") + "</div>" : ""));
   }
   /** Ist <Firma> teuer? KGV gegen den Marktmedian, Urteil, „?“, vier Kacheln */
   function teuer(d) {
@@ -201,17 +206,17 @@
     var mx = Math.max(pe, isNum(med) ? med : 0) || 1;
     var ctx = v.context || {};
     var tiles = [
-      U().tile("Börsenwert", v.marketCap && isNum(v.marketCap.value) ? usd(v.marketCap.value) : "–", "Kurs × Aktien"),
+      U().tile("Börsenwert", v.marketCap && isNum(v.marketCap.value) ? usd(v.marketCap.value, cur(d)) : "–", "Kurs × Aktien"),
       U().tile("Kurs-Umsatz (KUV)", v.ps && isNum(v.ps.value) ? num(v.ps.value, 1) : "–", isNum(ctx.psMedian) ? "Markt: " + num(ctx.psMedian, 1) : ""),
       U().tile("Gewinnrendite", pe > 0 ? num(100 / pe, 1) + " %" : "–", "1 / KGV"),
-      U().tile("Free-Cashflow-Rendite", v.fcfYield && isNum(v.fcfYield.value) ? num(v.fcfYield.value * 100, 1) + " %" : "–", "Cash je 100 $ Börsenwert")
+      U().tile("Free-Cashflow-Rendite", v.fcfYield && isNum(v.fcfYield.value) ? num(v.fcfYield.value * 100, 1) + " %" : "–", "Cash je 100 " + sym(d) + " Börsenwert")
     ];
     var name = d.companyName || d.symbol;
     return '<section class="dv3-sec dv2-stock-valuation" data-sec="teuer">' + U().sect("Ist " + name + " teuer?") +
       '<div class="vu-box dv3-teuer"><div class="dv3-teuer-h"><b>Kurs-Gewinn-Verhältnis</b>' + U().verdict(u[0], u[1]) + "</div>" +
       '<div class="dv3-kgv"><span>' + esc(name) + '</span><div class="vu-meter"><i style="--v:' + (pe / mx * 100).toFixed(0) + '"></i></div><span class="vu-num">' + num(pe, 1) + "</span>" +
       (isNum(med) ? '<span class="vu-mu">Markt</span><div class="vu-meter dv3-markt"><i style="--v:' + (med / mx * 100).toFixed(0) + '"></i></div><span class="vu-num vu-mu">' + num(med, 1) + "</span>" : "") + "</div>" +
-      '<div style="margin-top:12px">' + U().help("KGV " + num(pe, 1) + ": Du zahlst " + num(pe, 2) + " $ für 1 $ Jahresgewinn. Höher heißt: Im Kurs steckt mehr Erwartung.") + "</div></div>" +
+      '<div style="margin-top:12px">' + U().help("KGV " + num(pe, 1) + ": Du zahlst " + num(pe, 2) + " " + sym(d) + " für 1 " + sym(d) + " Jahresgewinn. Höher heißt: Im Kurs steckt mehr Erwartung.") + "</div></div>" +
       '<div class="vu-grid dv2-valuation-components" style="margin-top:10px">' + tiles.join("") + "</div></section>";
   }
   /** Was dafür spricht, was dagegen (Einordnung, 3 + 2) */
@@ -374,9 +379,9 @@
     var plus = wz ? wz.rows.filter(function (x) { return x[0] === "+"; }).length : 0, minus = wz ? wz.rows.length - plus : 0;
     var ix = d.indexMemberships || [];
     return [
-      ["kurs", "Kurs: Zeitachse und Jahresspanne", [y ? y.wert + " in 12 Monaten (252 Handelstage" + standBis(d) + ")" : null, j && j.zumHoch ? j.zumHoch.replace(/^[−-]/, "") + " unter dem Hoch" : null].filter(Boolean).join(" · "), null, zeitachse(d) + spanne(d)],
+      ["kurs", "Kurs: Zeitachse und Jahresspanne", [y ? y.wert + " in 12 Monaten (" + (d.region === "EUROPE" ? "Schluss vor einem Jahr" : "252 Handelstage") + standBis(d) + ")" : null, j && j.zumHoch ? j.zumHoch.replace(/^[−-]/, "") + " unter dem Hoch" : null].filter(Boolean).join(" · "), null, zeitachse(d) + spanne(d)],
       ["firma", "Was macht " + name + "?", [d.was, (d.themes || []).length ? d.themes.length + (d.themes.length === 1 ? " Thema" : " Themen") : null].filter(Boolean).join(" · "), null, firma(d, universe)],
-      ["geschaeft", "Wie sich das Geschäft entwickelt hat", last ? "Umsatz " + usd(last.v) + " im GJ " + last.fy : "", null, geschaeft(d)],
+      ["geschaeft", "Wie sich das Geschäft entwickelt hat", last ? "Umsatz " + usd(last.v, cur(d)) + " im GJ " + last.fy : "", null, geschaeft(d)],
       ["gesund", "Wie gesund ist die Firma?", hc[1] ? hc[0] + " von " + hc[1] + " sehr stark" : "", null, gesundheit(d)],
       ["teuer", "Ist " + name + " teuer?", v && v.pe && isNum(v.pe.value) ? "KGV " + num(v.pe.value, 1) + (v.relative && isNum(v.relative.peMedian) ? " · Markt " + num(v.relative.peMedian, 1) : "") : "", null, teuer(d)],
       ["waage", "Stärken und Schwächen laut Kennzahlen", wz && wz.rows.length ? plus + (plus === 1 ? " Stärke" : " Stärken") + " · " + minus + (minus === 1 ? " Schwäche" : " Schwächen") : "", null, waage(d)],
@@ -526,7 +531,9 @@
   function render(d, opts) {
     if (!U() || !d) return null;
     var universe = (opts && opts.universeId) || d.universeId || "US_REAL";
-    if (d.region !== "EUROPE" && D.Reihen && D.ReihenUI) return renderTitel(d, universe, opts);
+    /* Europa (Owner 19.12.2026: „genauso wie NVIDIA, in jedem Bereich“): dieselbe Titelseite, sobald die Aktienseite die US-Form trägt
+       (discover/engines/europe-detail.js). Abschnitte ohne Daten fallen weg wie bei US-Titeln ohne Daten. */
+    if ((d.region !== "EUROPE" || d.europeDetailVersion) && D.Reihen && D.ReihenUI) return renderTitel(d, universe, opts);
     var html = [satz(d), zeitachse(d), spanne(d), blick(d), firma(d, universe), geschaeft(d), gesundheit(d), teuer(d), waage(d), indizes(d), ranglisten(d, universe),
       liste(d, "similar", "Ähnliche Aktien", universe), liste(d, "sameTheme", "Gleiches Thema", universe), liste(d, "cheaperAlternatives", "Günstiger bewertet", universe), welten(d)].join("");
     var box = document.createElement("div");
