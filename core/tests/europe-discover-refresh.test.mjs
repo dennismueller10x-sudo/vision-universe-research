@@ -66,10 +66,10 @@ test('the published calendar keeps every listing evaluable today (coverage must 
 test('dry run estimates one request and one reserved credit per listing, within the cap',async()=>{
  const out=await mkdtemp(join(tmpdir(),'eu-refresh-'));
  try{const b=await base(),now=runDate(b),r=await R.refreshPublication({delistingNoticesPath:null,root,out,now,dryRun:true,reprobeKnownInvalid:true});
-  assert.equal(r.listings,449);assert.equal(r.plan.requests,449);assert.equal(r.plan.credits,449);assert.ok(r.plan.worstCaseCredits<=R.REFRESH_LIMITS.hardCap);
+  const N=b.catalog.securities.length;assert.equal(r.listings,N);assert.equal(r.plan.requests,N);assert.equal(r.plan.credits,N);assert.ok(r.plan.worstCaseCredits<=R.REFRESH_LIMITS.hardCap);
   // Default: known-invalid provider symbols from the last refresh are not requested.
   const known=R.knownInvalidSymbols(b.manifest,b.catalog),d=await R.refreshPublication({delistingNoticesPath:null,root,out,now,dryRun:true});
-  assert.equal(d.plan.requests,449-known.length);assert.equal(d.plan.excluded,known.length);assert.deepEqual(d.preExcluded,known);
+  assert.equal(d.plan.requests,N-known.length);assert.equal(d.plan.excluded,known.length);assert.deepEqual(d.preExcluded,known);
  }finally{await rm(out,{recursive:true,force:true});}
 });
 
@@ -96,8 +96,8 @@ test('a listing that cannot be refreshed is published as BLOCKED with its reason
   const manifest=JSON.parse(await readFile(join(out,'manifest.json'),'utf8')),catalog=JSON.parse(await readFile(join(out,'catalog.json'),'utf8')),calendar=JSON.parse(await readFile(join(out,'calendar.json'),'utf8'));
   const sha=x=>createHash('sha256').update(x).digest('hex');
   assert.equal(sha(await readFile(join(out,'catalog.json'))),manifest.catalog.sha256);
-  const p=Isolation.verify(manifest,catalog,sha);assert.equal(p.admitted.length,448-extra.length);assert.deepEqual(p.blocked.map(x=>x.securityId).filter(id=>!extraIds.has(id)),[conflict]);
-  assert.equal(catalog.securities.length,449,'the universe stays complete');assert.equal(Object.keys(manifest.series).length,449);
+  const N=b.catalog.securities.length,p=Isolation.verify(manifest,catalog,sha);assert.equal(p.admitted.length,N-1-extra.length);assert.deepEqual(p.blocked.map(x=>x.securityId).filter(id=>!extraIds.has(id)),[conflict]);
+  assert.equal(catalog.securities.length,N,'the universe stays complete');assert.equal(Object.keys(manifest.series).length,N);assert.equal(manifest.securityCount,N);
   const projected=Sessions.refreshCatalog(catalog,calendar,{now});
   for(const s of projected.securities){const e=Admission.evaluate(s,s.listings[0],now);assert.equal(e.DISCOVER_ELIGIBLE,s.securityId!==conflict&&!extraIds.has(s.securityId),s.securityId);}
   const s=projected.securities.find(x=>x.securityId===conflict),e=Admission.evaluate(s,s.listings[0],now);assert.ok(e.discoverReasonCodes.includes('PUBLICATION_BLOCKED'));
@@ -109,12 +109,12 @@ test('a listing that cannot be refreshed is published as BLOCKED with its reason
  }finally{await rm(out,{recursive:true,force:true});await rm(priv,{recursive:true,force:true});await rm(report,{force:true});}
 });
 
-test('more than 22 blocked securities (5 % of 449) abort the whole publication; nothing is written',async()=>{
- const b=await base(),now=runDate(b),out=await mkdtemp(join(tmpdir(),'eu-refresh-')),priv=await mkdtemp(join(tmpdir(),'eu-refresh-private-')),report=join(out,'..',out.split('/').pop()+'-report.json');
- const exempt=unsafeDisplay(b),many=new Set(b.catalog.securities.filter(s=>!exempt.has(s.securityId)).slice(0,23).map(s=>s.securityId));
+test('more than 5 % blocked securities (22 of 449, maxBlockedFor(universe)) abort the whole publication; nothing is written',async()=>{
+ const b=await base(),L=Isolation.maxBlockedFor(b.catalog.securities.length),now=runDate(b),out=await mkdtemp(join(tmpdir(),'eu-refresh-')),priv=await mkdtemp(join(tmpdir(),'eu-refresh-private-')),report=join(out,'..',out.split('/').pop()+'-report.json');
+ const exempt=unsafeDisplay(b),many=new Set(b.catalog.securities.filter(s=>!exempt.has(s.securityId)).slice(0,L+1).map(s=>s.securityId));
  try{
-  await assert.rejects(R.refreshPublication({delistingNoticesPath:null,root,out,privateDir:join(priv,'run'),now,apiKey:'test-key',reprobeKnownInvalid:true,reportPath:report,fetchImpl:transport(b.catalog,{now,conflict:many}),sleep:async()=>{}}),/BLOCKED_SHARE_LIMIT_EXCEEDED:\d+>22/);
-  const r=JSON.parse(await readFile(report,'utf8')),extra=stillUnsafe(r.blocked,exempt);assert.equal(r.blocked.length-extra.length,23);assert.deepEqual(r.blocked.filter(x=>!extra.includes(x)).map(x=>x.securityId).sort(),[...many].sort());
+  await assert.rejects(R.refreshPublication({delistingNoticesPath:null,root,out,privateDir:join(priv,'run'),now,apiKey:'test-key',reprobeKnownInvalid:true,reportPath:report,fetchImpl:transport(b.catalog,{now,conflict:many}),sleep:async()=>{}}),new RegExp('BLOCKED_SHARE_LIMIT_EXCEEDED:\\d+>'+L));
+  const r=JSON.parse(await readFile(report,'utf8')),extra=stillUnsafe(r.blocked,exempt);assert.equal(r.blocked.length-extra.length,L+1);assert.deepEqual(r.blocked.filter(x=>!extra.includes(x)).map(x=>x.securityId).sort(),[...many].sort());
   await assert.rejects(readFile(join(out,'manifest.json')),'nothing is published');
  }finally{await rm(out,{recursive:true,force:true});await rm(priv,{recursive:true,force:true});await rm(report,{force:true});}
 });
@@ -127,14 +127,14 @@ test('append-only refresh keeps every old price, binds the new calendar and pass
  let calls=0;const flaky=transport(b.catalog,{now,jump:new Set([jump]),skipDates:new Map([[skip,[skipDay]]])}),fetchImpl=async url=>{calls++;if(calls===3)return {status:500,headers:{get:()=>null},text:async()=>JSON.stringify({error:{code:500,type:'internal_error'}})};return flaky(url);};
  try{
   const r=await R.refreshPublication({delistingNoticesPath:null,root,out,privateDir:join(priv,'run'),now,apiKey:'test-key',reprobeKnownInvalid:true,fetchImpl,sleep:async()=>{}});
-  assert.equal(r.run.requests,450,'449 listings plus one bounded retry');assert.deepEqual(r.held,[]);
+  assert.equal(r.run.requests,b.catalog.securities.length+1,'every listing plus one bounded retry');assert.deepEqual(r.held,[]);
   const manifest=JSON.parse(await readFile(join(out,'manifest.json'),'utf8')),catalog=JSON.parse(await readFile(join(out,'catalog.json'),'utf8')),calendar=JSON.parse(await readFile(join(out,'calendar.json'),'utf8'));
   assert.deepEqual(catalog.securities.map(s=>s.securityId),b.catalog.securities.map(s=>s.securityId),'same European coverage');
   const raw=await readFile(join(out,'catalog.json'),'utf8');assert.ok(!raw.includes('test-key')&&!raw.includes('access_key'));
   const projected=Sessions.refreshCatalog(catalog,calendar,{now});
   const extra=stillUnsafe(manifest.publication.blocked,exempt),extraIds=new Set(extra.map(x=>x.securityId));
   assert.deepEqual(projected.securities.filter(s=>!Admission.evaluate(s,s.listings[0],now).DISCOVER_ELIGIBLE).map(s=>s.securityId).sort(),[...extraIds].sort());
-  assert.equal(manifest.publication.admitted,449-extra.length);assert.deepEqual(manifest.publication.blocked.filter(x=>!extraIds.has(x.securityId)),[]);
+  assert.equal(manifest.publication.admitted,b.catalog.securities.length-extra.length);assert.deepEqual(manifest.publication.blocked.filter(x=>!extraIds.has(x.securityId)),[]);
   const s=projected.securities.find(x=>x.securityId===rhm),p=s.listings[0].discoverChart,expected=Calendar.sessions('XETR',p.lastDate,now.slice(0,10)).filter(x=>Date.parse(x.close)<=Date.parse(now)).at(-1).date;
   assert.equal(p.lastDate,expected);assert.equal(p.sessionLag,0);assert.ok(p.calendarProof.coverageTo>now.slice(0,10));
   const one=JSON.parse(await readFile(join(out,'series',rhm+'.json'),'utf8')),long=JSON.parse(await readFile(join(out,'series-long',rhm+'.json'),'utf8'));
