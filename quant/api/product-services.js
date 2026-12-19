@@ -840,7 +840,7 @@ function create(options){
     marketCap:record.marketCap,peer:record.peer,dataQuality:record.dataQuality,
     publication:shard.publication,composite:record.composite,
     /* Gesamtwert (vu-profile-mean-1.0.0): Durchschnitt der Profilwerte, eigenes Feld; composite bleibt WITHHELD. */
-    profileMean:record.profileMean||null,
+    profileMean:record.profileMean||null,weighted:record.weighted||null,
     factors:FactorEvidence.ordered(record),
     summary:FactorEvidence.summarySentence(record),
     change:ChangeEngine.hydrate(record.change),

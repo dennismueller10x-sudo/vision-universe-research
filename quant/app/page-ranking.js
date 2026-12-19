@@ -118,7 +118,7 @@
         used.sort(function (a, b) { return weights[b] - weights[a]; }).map(function (k) { return (WEIGHT_LABEL[k] || k) + " " + Math.round(weights[k] / usedSum * 100) + " %"; }).join(", ") +
         ". Der Bereich Erwartungstrend hat noch keine Daten und zählt nicht mit. Fehlt ein Bereich, zählen die übrigen im selben Verhältnis; ohne mindestens " + Math.round((data.minimumWeight || 0.6) * 100) +
         " % belegtes Gewicht gibt es keinen Quant Score (in der Liste „–“). Die Platzierung zählt alle " + de(data.total) + " Aktien mit Quant Score, Stand " + data.asOf +
-        ". Auf der Aktienseite steht daneben der Gesamtwert (einfacher Durchschnitt ohne Gewichtung); er kann abweichen. Branche = Wirtschaftszweig nach SIC (nicht GICS). Methode " + data.methodologyVersion + ". Keine Anlageempfehlung, keine Prognose."
+        ". Die Aktienseite zeigt denselben Quant Score und Platz. Branche = Wirtschaftszweig nach SIC (nicht GICS). Methode " + data.methodologyVersion + ". Keine Anlageempfehlung, keine Prognose."
       : SENTENCE + " Gesamtwert = einfacher Durchschnitt der vorhandenen Profilwerte (0–100, mindestens " + data.minimumFactors + " von sechs, keine Gewichtung). Die Platzierung zählt alle " +
         de(data.total) + " Aktien mit Gesamtwert, Stand " + data.asOf + ". Branche = Wirtschaftszweig nach SIC (nicht GICS). Methode " + data.methodologyVersion + ". Keine Anlageempfehlung, keine Prognose.";
     var search = el("input", { type: "search", class: "kr-find-i", placeholder: "Aktie suchen, z. B. NVDA", "aria-label": "Aktie in der Rangliste suchen", autocomplete: "off", enterkeyhint: "search" });
@@ -151,7 +151,7 @@
         '<span class="kr-s vu-num' + (typeof r[state.sort] === "number" && r[state.sort] >= HIGH ? " is-hi" : "") + '">' + num(r[state.sort]) + "</span>"));
       d.addEventListener("toggle", function () {
         if (!d.open || d.querySelector(".kr-open")) return;
-        d.append(html("div", "kr-open", '<div class="qk-pbars" role="list">' + [COLS[0]].concat(strongest(r, 6), mode === MODES.score ? [["mean", "Gesamtwert (Durchschnitt, wie auf der Aktienseite)"]] : []).filter(function (c, i) { return i === 0 || typeof r[c[0]] === "number"; }).map(function (c) {
+        d.append(html("div", "kr-open", '<div class="qk-pbars" role="list">' + [COLS[0]].concat(strongest(r, 6), mode === MODES.score && typeof r[KEY] !== "number" ? [["mean", "Gesamtwert (Durchschnitt, wie auf der Aktienseite)"]] : []).filter(function (c, i) { return i === 0 || typeof r[c[0]] === "number"; }).map(function (c) {
           var v = r[c[0]]; if (typeof v !== "number") return '<p class="kr-none">Kein ' + esc(c[1]) + ": Für diese Aktie fehlen zu viele Bereiche.</p>"; return '<div class="qk-pbar" role="listitem"><span class="qk-pbar-l"><span>' + esc(c[1]) + '</span><b class="vu-num">' + num(v) + '</b></span><span class="qk-bar' + (v >= HIGH ? " is-hi" : "") + '" aria-hidden="true"><i style="width:' + Math.max(0, Math.min(100, Math.round(v))) + '%"></i></span></div>';
         }).join("") + '</div><a class="kr-go" href="' + esc(X.routes.aktie(r.ticker)) + '" data-vu-stock="' + esc(r.ticker) + '" data-vu-stock-name="' + esc(nameOf(r.ticker)) + '">Zur Aktie ' + esc(r.ticker) + " ›</a>"));
       });

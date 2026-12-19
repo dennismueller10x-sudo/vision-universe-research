@@ -385,7 +385,7 @@ test("Strategien zeigen keine erfundene Trefferquote", () => {
   }
 });
 
-test("Die Aktienseite sagt, warum es keine Gesamtnote gibt", () => {
+test("Die Aktienseite ordnet den Quant Score ein und nennt die Zielkonflikte", () => {
   /* Der Entwurf zeigte an dieser Stelle "Quant Score 91/100". Den gibt es
      nicht - nicht weil er fehlt, sondern weil er abgelehnt ist. Ein Leser,
      der die grosse Zahl sucht, verdient den Grund dort, wo er sie sucht.
@@ -393,8 +393,9 @@ test("Die Aktienseite sagt, warum es keine Gesamtnote gibt", () => {
      Frontend-Rebuild: die Stelle, an der die grosse Zahl gesucht wird, ist
      die "Quant-Einordnung" (verdictCard in quant/app/page-stock.js). */
   const karte = abschnitt(stockSrc, "function verdictCard(", "function setupSection(");
-  assert.ok(/Eine (gewichtete )?Gesamtnote gibt es bewusst nicht|Es gibt bewusst keine Gesamtnote/.test(karte),
-    "die Absage an die Gesamtnote fehlt auf der Aktienseite");
+  /* Owner 19.12.2026: der Quant Score ist freigegeben; an der Stelle steht jetzt, was er ist und was er nicht zeigt. */
+  assert.ok(/Der Quant Score fasst die Profilwerte gewichtet zusammen/.test(karte),
+    "die Einordnung des Quant Scores fehlt auf der Aktienseite");
   assert.ok(/Zielkonflikt/.test(karte), "der Grund muss dabeistehen, nicht nur die Absage");
   /* Das View Model bildet keine Gesamtzahl: die Einordnung ist eine
      Zaehlung, keine Punktzahl. */
@@ -405,7 +406,10 @@ test("Die Aktienseite sagt, warum es keine Gesamtnote gibt", () => {
      wird der Code OHNE Kommentare - der Satz, der die Absage begruendet,
      nennt den abgelehnten Namen naturgemaess selbst, und daran darf diese
      Pruefung nicht scheitern. */
-  for (const datei of ["ui.js", "pages.js", "page-stock.js", "page-tools.js", "page-method.js", "app.js", "view-model.js", "chart.js"]) {
+  /* Owner 19.12.2026: der Quant Score (vu-quant-score-1.0.0) ist fuer Rangliste und Aktienseite freigegeben;
+     page-stock.js, page-method.js, pages.js und app.js (Titel, Link, Methodik) nennen ihn deshalb.
+     In den uebrigen Dateien bleibt der Name aus. */
+  for (const datei of ["ui.js", "page-tools.js", "view-model.js", "chart.js"]) {
     assert.ok(!/Quant Score/.test(ohneKommentare(src("quant/app/" + datei))),
       "'Quant Score' als Gesamtnote darf nicht in der Oberflaeche stehen (" + datei + ")");
   }
