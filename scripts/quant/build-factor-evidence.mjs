@@ -34,6 +34,7 @@ const PublishedClose = require(join(ROOT, "quant/engines/published-close.js"));
 const Catalog = require(join(ROOT, "quant/engines/catalog.js"));
 const Radar = require(join(ROOT, "quant/engines/quant-radar.js"));
 const ProfileMean = require(join(ROOT, "quant/engines/profile-mean.js"));
+const QuantScore = require(join(ROOT, "quant/engines/ranking-score.js"));
 const SecurityMaster = require(join(ROOT, "quant/engines/us-security-master.js"));
 const Survivorship = require(join(ROOT, "quant/engines/survivorship-control.js"));
 const MarketCap = require(join(ROOT, "quant/engines/market-cap.js"));
@@ -1004,6 +1005,21 @@ function main() {
   for (const securities of out.values()) for (const [ticker, rec] of Object.entries(securities)) {
     if (rec.profileMean.state === "AVAILABLE") { rec.profileMean.place = meanPlaces.places[ticker]; rec.profileMean.of = meanPlaces.total; }
   }
+  /* 4d. Quant Score fuer die Rangliste (vu-quant-score-1.0.0, Owner-Freigabe 19.12.2026):
+     gewichtetes Mittel der vorhandenen Faktorwerte mit den Gewichten des Vertrags, ab 60 %
+     belegtem Gewicht; eigenes Feld. Der vollstaendige composite bleibt WITHHELD. */
+  const weightedByTicker = {};
+  for (const securities of out.values()) for (const [ticker, rec] of Object.entries(securities)) {
+    const values = {};
+    for (const id of FactorEvidence.FACTOR_ORDER) values[id] = rec.factors[id].state === "AVAILABLE" ? rec.factors[id].score : null;
+    const w = QuantScore.score(values, contract.factorWeights);
+    rec.weighted = { version: QuantScore.VERSION, state: w.state, reason: w.reason, value: w.score, weight: w.weight, count: w.count };
+    if (w.state === "AVAILABLE") weightedByTicker[ticker] = w.score;
+  }
+  const weightedPlaces = QuantScore.places(weightedByTicker);
+  for (const securities of out.values()) for (const [ticker, rec] of Object.entries(securities)) {
+    if (rec.weighted.state === "AVAILABLE") { rec.weighted.place = weightedPlaces.places[ticker]; rec.weighted.of = weightedPlaces.total; }
+  }
   const bandSemantics = { version: FactorEvidence.BAND_SEMANTICS_VERSION, basis: "RELATIVE_POSITION", universe: bandUniverse, scoreCuts: bandCuts,
     minimumUniverse: FactorEvidence.MIN_POSITION_UNIVERSE, methodology: "quant/methodology/factor-bands-v2.json" };
 
@@ -1053,6 +1069,31 @@ function main() {
     fields: ["mean", "count", "place", "division"].concat(contract.factorOrder),
     total: meanPlaces.total,
     rows: rankingRows
+  })), { level: 9 }));
+
+  /* Rangliste Quant Score: eigenes Artefakt. Zeilen fuer jede Aktie mit Quant Score oder
+     Gesamtwert (ohne Quant Score: value und place null). */
+  mkdirSync(join(OUT_DIR, "quant-score"), { recursive: true });
+  const weightedRows = {};
+  for (const securities of out.values()) for (const [ticker, rec] of Object.entries(securities)) {
+    const has = rec.weighted.state === "AVAILABLE";
+    if (!has && rec.profileMean.state !== "AVAILABLE") continue;
+    weightedRows[ticker] = [has ? rec.weighted.value : null, rec.weighted.weight, has ? rec.weighted.place : null, rec.peer ? rec.peer.division || null : null]
+      .concat(FactorEvidence.FACTOR_ORDER.map((id) => (rec.factors[id].state === "AVAILABLE" ? rec.factors[id].score : null)))
+      .concat([rec.profileMean.state === "AVAILABLE" ? rec.profileMean.score : null]);
+  }
+  writeFileSync(join(OUT_DIR, "quant-score", "ranking.json.gz"), gzipSync(Buffer.from(JSON.stringify({
+    schemaVersion: QuantScore.SCHEMA,
+    methodologyVersion: QuantScore.VERSION,
+    factorMethodology: FactorEvidence.METHODOLOGY_VERSION,
+    generatedAt,
+    asOf: cutoff,
+    minimumWeight: QuantScore.MIN_WEIGHT,
+    factorOrder: contract.factorOrder,
+    factorWeights: contract.factorWeights,
+    fields: ["score", "weight", "place", "division"].concat(contract.factorOrder, ["mean"]),
+    total: weightedPlaces.total,
+    rows: weightedRows
   })), { level: 9 }));
 
   /* One compact universe-wide table so the Screener and Strategy Match can
