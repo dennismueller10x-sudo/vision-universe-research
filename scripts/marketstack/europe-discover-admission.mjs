@@ -61,7 +61,7 @@ import {join,resolve,dirname} from 'node:path';
 import {createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
 import {evaluateCloseChart} from './europe-discover-chart-quality.mjs';
-import {loadBaseline,collect,micCalendar,displayWindow,publicWindow,usageLedger,QUOTA_POLICY,CALENDAR_SOURCE_SHA256} from './europe-discover-refresh.mjs';
+import {loadBaseline,collect,micCalendar,displayWindow,publicWindow,usageLedger,QUOTA_POLICY,CALENDAR_SOURCE_SHA256,TIME_BUDGET_REASON} from './europe-discover-refresh.mjs';
 import {MEMBERS_PATH,INDEXES,SCOPES,germanIssuer} from './europe-index-members.mjs';
 import {BLUE_CHIP_PATH,EUROPE_SCOPE,EUROPE_VENUES,EUROPE_INDEXES,namesAgree,acronymAgrees,REVIEWED_NAMES} from './europe-blue-chip-members.mjs';
 import {estimateEuropeBatch,createEuropeBudget} from './europe-credits.mjs';
@@ -420,8 +420,14 @@ export async function verifyBindings({candidates,apiKey,fetchImpl,privateDir,max
 
 const addSummary=(a,b)=>({...a,requests:a.requests+(b.requests||0),reservedCredits:a.reservedCredits+(b.reservedCredits||0),actualBilledCredits:typeof a.actualBilledCredits==='number'&&typeof b.actualBilledCredits==='number'?a.actualBilledCredits+b.actualBilledCredits:'UNKNOWN',quota:b.quota?.remaining!=null?b.quota:a.quota});
 
-export async function admitPublication({root=process.cwd(),out,privateDir,now=new Date().toISOString(),apiKey=process.env.MARKETSTACK_API_KEY,fetchImpl,maxCredits=ADMISSION_POLICY.defaultMaxCredits,isins=null,limit=null,dryRun=false,reportPath,sleep,minQuotaRemaining=QUOTA_POLICY.minRemaining,baselineDir,membersPath=join(root,MEMBERS_PATH),blueChipPath=join(root,BLUE_CHIP_PATH),migrate=true,assetTypeExceptions=ASSET_TYPE_EXCEPTIONS}={}){
+export async function admitPublication({root=process.cwd(),out,privateDir,now=new Date().toISOString(),apiKey=process.env.MARKETSTACK_API_KEY,fetchImpl,maxCredits=ADMISSION_POLICY.defaultMaxCredits,isins=null,limit=null,dryRun=false,reportPath,sleep,minQuotaRemaining=QUOTA_POLICY.minRemaining,baselineDir,membersPath=join(root,MEMBERS_PATH),blueChipPath=join(root,BLUE_CHIP_PATH),migrate=true,assetTypeExceptions=ASSET_TYPE_EXCEPTIONS,timeBudgetMinutes=null,clock=Date.now,log=line=>console.log(line)}={}){
  if(!out)throw Error('EXPLICIT_OUTPUT_REQUIRED');
+ // Time budget (run 50615258474 hung for the whole job): after it no further
+ // history request starts; the remaining candidates are deferred (not rejected,
+ // not known-invalid) and what was collected is still built and written.
+ const started=clock(),budgetMin=timeBudgetMinutes===null||timeBudgetMinutes===undefined||timeBudgetMinutes===''?null:Number(timeBudgetMinutes);
+ if(budgetMin!==null&&!(Number.isFinite(budgetMin)&&budgetMin>0))throw Error('INVALID_TIME_BUDGET');
+ const deadline=budgetMin===null?null:started+budgetMin*60000,minutes=()=>((clock()-started)/60000).toFixed(1);
  maxCredits=Number(maxCredits);if(!Number.isSafeInteger(maxCredits)||maxCredits<1||maxCredits>ADMISSION_POLICY.hardCap)throw Error('INVALID_CREDIT_CAP');
  const baseline0=await loadBaseline(root,baselineDir??join(root,'discover/data/europe')),membersBytes=await readFile(membersPath),members=JSON.parse(membersBytes);
  let blueBytes=null;try{blueBytes=await readFile(blueChipPath);}catch(e){if(e.code!=='ENOENT')throw e;}
@@ -432,7 +438,7 @@ export async function admitPublication({root=process.cwd(),out,privateDir,now=ne
  const today=new Date(now).toISOString().slice(0,10),checked=candidates.filter(c=>venueOf(c).europe);
  const opOf=c=>{const v=venueOf(c);return {securityId:c.securityId,listing:{securityId:c.securityId,listingId:c.listingId,providerTicker:c.symbol,mic:v.mic,currency:v.currency,isin:c.member.isin},from:v.historyFrom,to:today,pages:v.maxPages};};
  const worst=estimateEuropeBatch([...checked.map(c=>({endpoint:'/tickers/{symbol}',pages:1,attempts:1})),...candidates.map(c=>{const o=opOf(c);return {endpoint:'/eod',params:{symbols:o.listing.providerTicker},pages:o.pages,attempts:1};})]);
- const plan={candidates:candidates.map(c=>({isin:c.member.isin,securityId:c.securityId,providerSymbol:c.symbol,mic:venueOf(c).mic,indexes:c.member.indexes,...(c.migration?{migratedFrom:c.migration.from}:{})})),skipped,deferred,bindingChecks:checked.length,requestsAtLeast:checked.length+candidates.length,worstCaseCredits:worst.credits,maxCredits};
+ const plan={candidates:candidates.map(c=>({isin:c.member.isin,securityId:c.securityId,providerSymbol:c.symbol,mic:venueOf(c).mic,indexes:c.member.indexes,...(c.migration?{migratedFrom:c.migration.from}:{})})),skipped,deferred:[...deferred],bindingChecks:checked.length,requestsAtLeast:checked.length+candidates.length,worstCaseCredits:worst.credits,maxCredits};
  if(worst.credits>maxCredits)throw Error('PLANNED_REQUESTS_EXCEED_CREDIT_CAP:'+worst.credits+'>'+maxCredits);
  // New proofs bind the published calendar entry of their MIC. A rule change
  // since the last refresh is accepted only if the current rules reproduce the
@@ -448,18 +454,23 @@ export async function admitPublication({root=process.cwd(),out,privateDir,now=ne
  let summary={requests:0,reservedCredits:0,...usageLedger().summary()};const bindingRejected=[];
  // European bindings: checked again in this run before any history request.
  if(checked.length){const b=await verifyBindings({candidates:checked,apiKey,fetchImpl,privateDir:join(privateDir,'bindings'),maxCredits:checked.length,sleep});summary=addSummary(summary,b);
+  log('EUROPE-ADMISSION-PROGRESS bindings '+checked.length+' checked, '+[...b.verdicts.values()].filter(v=>v.ok).length+' confirmed, credits '+summary.reservedCredits+', '+minutes()+' min');
   if(b.stopped){if(reportPath)await writeFile(reportPath,JSON.stringify({plan,run:summary,failure:'PROVIDER_RUN_STOPPED:'+b.stopped},null,1)+'\n');throw Error('PROVIDER_RUN_STOPPED:'+b.stopped);}
   candidates=candidates.filter(c=>{const v=b.verdicts.get(c.securityId);if(!v)return true;if(v.ok){c.bindingCheck={basis:v.basis,responseSha256:v.responseSha256,checkedAt:now,reportedSymbol:v.seen?.reportedSymbol??null};return true;}
    bindingRejected.push({isin:c.member.isin,name:c.member.name,securityId:c.securityId,providerSymbol:c.symbol,indexes:c.member.indexes,scope:c.migration?'SYMBOL_MIGRATION':scopeOf(c.member),reason:'PROVIDER_BINDING_NOT_CONFIRMED:'+v.reason,...(v.seen?{seen:v.seen}:{}),...(c.migration?{migration:c.migration}:{})});return false;});}
  const operations=candidates.map(opOf);
  let results=new Map();
- if(operations.length){const c=await collect({operations:operations.map(({pages,...o})=>o),apiKey,fetchImpl,privateDir,maxCredits:maxCredits-summary.reservedCredits,sleep,minRemaining:Number(minQuotaRemaining),maxPages:Math.max(...operations.map(o=>o.pages)),runId:'europe-discover-admission'});results=c.results;summary=addSummary(summary,c.summary);
+ const timeDeferred=[];
+ if(operations.length){const base=summary.reservedCredits,progress=p=>log('EUROPE-ADMISSION-PROGRESS history '+p.done+'/'+p.total+' (with data '+p.ok+', failed '+p.failed+(p.notAttempted?', not started '+p.notAttempted:'')+'), credits '+(base+p.reservedCredits)+(p.quotaRemaining!==null?', quota remaining '+p.quotaRemaining:'')+', '+minutes()+' min');
+  const c=await collect({operations:operations.map(({pages,...o})=>o),apiKey,fetchImpl,privateDir,maxCredits:maxCredits-summary.reservedCredits,sleep,minRemaining:Number(minQuotaRemaining),maxPages:Math.max(...operations.map(o=>o.pages)),runId:'europe-discover-admission',deadline,clock,onProgress:progress});results=c.results;summary=addSummary(summary,c.summary);
+  if(c.summary.timeBudgetReached){candidates=candidates.filter(x=>{if(results.get(x.securityId)?.reason!==TIME_BUDGET_REASON)return true;timeDeferred.push(x.member.isin);results.delete(x.securityId);return false;});
+   summary.timeBudget={minutes:budgetMin,reached:true,deferred:timeDeferred.length};log('EUROPE-ADMISSION-PROGRESS time budget of '+budgetMin+' min reached: '+timeDeferred.length+' candidates deferred to the next run');}
   if(c.summary.terminalReason){summary.terminalReason=c.summary.terminalReason;if(reportPath)await writeFile(reportPath,JSON.stringify({plan,run:summary,failure:'PROVIDER_RUN_STOPPED:'+summary.terminalReason},null,1)+'\n');throw Error('PROVIDER_RUN_STOPPED:'+summary.terminalReason);}}
  // German candidates rejected with HTTP 422: one alternative-symbol search each
  // on XETR, then one /eod history request for every symbol bound to the ISIN.
  let alternatives=null;const invalid=candidates.filter(c=>{const r=results.get(c.securityId);return !venueOf(c).europe&&r&&!r.ok&&String(r.reason).includes(ADMISSION_POLICY.alternatives.providerErrorType);});
  const left=()=>maxCredits-(summary.reservedCredits||0);
- if(invalid.length&&left()>=1+ADMISSION_POLICY.alternatives.maxSymbols){
+ if(invalid.length&&left()>=1+ADMISSION_POLICY.alternatives.maxSymbols&&(deadline===null||clock()<deadline)){
   alternatives=await probeAlternatives({candidates:invalid,apiKey,fetchImpl,privateDir:join(privateDir,'alternatives'),maxCredits:left(),sleep});
   summary=addSummary(summary,alternatives);
   const proven=invalid.filter(c=>alternatives.found.get(c.member.isin)?.provenSymbol).map(c=>({...c,...coordinates(c.member,alternatives.found.get(c.member.isin).provenSymbol),alternative:{symbol:alternatives.found.get(c.member.isin).provenSymbol,originalSymbol:c.symbol,basis:'PROVIDER_TICKER_ISIN_MATCH'}}));
@@ -476,8 +487,10 @@ export async function admitPublication({root=process.cwd(),out,privateDir,now=ne
  const built=candidates.map(c=>buildSecurity({candidate:c,result:results.get(c.securityId),now,calendarTo,xetraSha256:members.xetraReference.sha256,asOf:members.asOf,exceptions:assetTypeExceptions,europeAsOf:blue?.asOf??null,indexSourcesSha256:sourcesOf(c.member)}));
  const merged=mergeAdmission({baseline,members,blue,built,now,runSummary:summary});
  merged.rejected=[...bindingRejected,...merged.rejected];
+ deferred.push(...timeDeferred);
  const report={plan,run:summary,calendarAdded,admitted:merged.admitted.filter(b=>!b.migration).map(b=>b.summary),migrated:merged.admitted.filter(b=>b.migration).map(b=>b.summary),rejected:[...skipped,...merged.rejected],deferred,failure:merged.failure,universe:{before:baseline.catalog.securities.length,after:merged.catalog?.securities.length??null},blocked:merged.publication?.blockedCount??null,maxBlocked:merged.publication?.policy.maxBlocked??null};
  if(reportPath)await writeFile(reportPath,JSON.stringify(report,null,1)+'\n');
+ log('EUROPE-ADMISSION-PROGRESS built: '+report.admitted.length+' admitted, '+report.migrated.length+' migrated, '+report.rejected.length+' rejected, '+deferred.length+' deferred, credits '+summary.reservedCredits+', '+minutes()+' min');
  if(merged.failure)throw Error(merged.failure);
  await writeAdmission({root,out,baseline,baselineDir:baselineDir??join(root,'discover/data/europe'),merged,members,membersSha256:sha(membersBytes),blue,blueSha256:blueBytes?sha(blueBytes):null,originalCalendar:baseline0.calendar,now,skipped,deferred});
  return report;
