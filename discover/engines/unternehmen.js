@@ -54,26 +54,35 @@
     /* Juengstes Geschaeftsjahr aelter als zwei Jahre (Fundamentals.staleness): keine Auskunft ueber heute.
        Audit 08.12.2026: MS zeigte FY2014 als Zahlen mit KGV zum heutigen Kurs, WFC FY2019 (308 Titel). */
     STALE_FUNDAMENTALS: "STALE_FUNDAMENTALS",
-    /* Europa (20.12.2026): gezahlte Dividende eines Geschaeftsjahrs, dessen Zwoelfmonatszahlen schon eine neuere
-       Ausschuettungssaison enthalten (dividendePeriodeVeraltet). */
+    /* Europa (20.12.2026): Ausschuettungen eines Geschaeftsjahrs, nach dessen Ende schon die naechste Saison vorbei ist
+       (dividendePeriodeVeraltet). Die Rendite steht dann nur noch als dividendenRenditeVeraltet mit Zeitraum da. */
     DIVIDEND_PERIOD_STALE: "DIVIDEND_PERIOD_STALE"
   };
 
   /* Dividendenrendite Europa (20.12.2026, MBG.DE 11,7 %): "gezahlte Dividende" der Kapitalflussrechnung im Geschaeftsjahr
-     N ist die Ausschuettung fuer N-1, gezahlt in der Hauptsaison April bis Juni des Jahres N. Reichen die Zwoelfmonatszahlen
-     mehr als ein Quartal ueber das Geschaeftsjahresende hinaus (Q2 oder spaeter), liegt die naechste Saison schon im
-     Fenster: die GJ-Zahl ist eine Ausschuettung alt, gegen den heutigen Kurs gerechnet (Mercedes: 4,30 EUR je Aktie aus
-     dem Fruehjahr 2025 gegen den Kurs von Dezember 2026, der seitdem um 40 % fiel). Dann keine Rendite, bis TTM-Dividenden
-     (Quartale) oder das naechste Geschaeftsjahr vorliegen. Schwelle 120 Tage: Q1-Fenster (92 Tage) bleibt, Q2 (181) nicht.
-     Ohne Zwoelfmonatszahlen (Basis GJ) gilt der Kurstag: mehr als ein Jahr plus 120 Tage nach GJ-Ende ist auch die
-     Saison des Folgejahrs vorbei (3U Holding: Dividende 2024 gegen den Kurs von Dezember 2026). */
-  var DIVIDENDE_MAX_VERSATZ_TAGE = 120;
-  function dividendePeriodeVeraltet(fyEnde, ttmEnde, preisDatum) {
-    var a = Date.parse(fyEnde), b = Date.parse(ttmEnde), c = Date.parse(preisDatum);
-    if (isNaN(a)) return false;
-    if (!isNaN(b)) return (b - a) / 864e5 > DIVIDENDE_MAX_VERSATZ_TAGE;
-    if (!isNaN(c)) return (c - a) / 864e5 > 365 + DIVIDENDE_MAX_VERSATZ_TAGE;
-    return false;
+     N sind die Ausschuettungen WAEHREND N - bei Jahreszahlern die Dividende fuer N-1 (Hauptsaison April bis Juni). Die
+     Rendite traegt deshalb ihren Zeitraum (dividendenZeitraum: GJ oder zwoelf Monate). Liegt der Kurstag mehr als 180 Tage
+     nach dem Ende dieses Geschaeftsjahrs, ist die naechste Saison vorbei und noch nicht in den Daten: die Zahl ist eine
+     Ausschuettung alt (Mercedes: 4,30 EUR aus dem Fruehjahr 2025 gegen den Kurs von Dezember 2026). Dann Status
+     DIVIDEND_PERIOD_STALE, dividendenRendite null (Verbraucher ohne Statuspruefung, etwa Vorsorge, sehen nichts), und
+     die Aktienseite zeigt den Wert als dividendenRenditeVeraltet ausdruecklich als veraltet. Zwoelfmonats-Dividenden aus
+     Quartalen (Abbildung 1.2.0) veralten so nicht. */
+  var DIVIDENDE_SAISON_TAGE = 180;
+  function dividendePeriodeVeraltet(fyEnde, preisDatum) {
+    var a = Date.parse(fyEnde), c = Date.parse(preisDatum);
+    if (isNaN(a) || isNaN(c)) return false;
+    return (c - a) / 864e5 > DIVIDENDE_SAISON_TAGE;
+  }
+  /* Zeitraum an eine berechnete Rendite schreiben und Veraltetes umsetzen (Abruf und Reindex). */
+  function dividendeVerorten(g, dz, preisDatum) {
+    if (!g || g.dividendenRenditeStatus !== STATUS.CALCULATED || !dz) return g;
+    g.dividendenZeitraum = dz;
+    if (dz.art === "GJ" && dividendePeriodeVeraltet(dz.bis, preisDatum)) {
+      g.dividendenRenditeVeraltet = g.dividendenRendite;
+      g.dividendenRendite = null;
+      g.dividendenRenditeStatus = STATUS.DIVIDEND_PERIOD_STALE;
+    }
+    return g;
   }
 
   function isNum(v) { return typeof v === "number" && Number.isFinite(v); }
@@ -344,14 +353,14 @@
     /* Dividendenrendite: gezahlte Dividende (FY) zu Marktwert (Kurs x Aktien).
        Dieselbe Waehrungsregel wie beim KGV. */
     var divRow = jahr("dividends_paid", latestFy);
-    var divRendite = null, divStatus = STATUS.SOURCE_MISSING, divVeraltet = false;
-    /* Europa: Zwoelfmonats-Dividenden aus Quartalen gehen vor; sonst Geschaeftsjahr mit Periodenpruefung (oben). */
-    if (opt.preisWaehrung && basis === "TTM" && ttm.dividends_paid && isNum(ttm.dividends_paid.v)) divRow = ttm.dividends_paid;
-    else if (opt.preisWaehrung && divRow && dividendePeriodeVeraltet(divRow.end, basis === "TTM" ? zeitraum.bis : null, opt.preisDatum)) divVeraltet = true;
+    var divRendite = null, divStatus = STATUS.SOURCE_MISSING;
+    /* Europa: Zwoelfmonats-Dividenden aus Quartalen gehen vor; sonst Geschaeftsjahr mit Zeitraum (dividendeVerorten). */
+    var divZeitraum = divRow ? { art: "GJ", fy: latestFy, bis: divRow.end } : null;
+    if (opt.preisWaehrung && basis === "TTM" && ttm.dividends_paid && isNum(ttm.dividends_paid.v)) {
+      divRow = ttm.dividends_paid; divZeitraum = { art: "TTM", bis: ttm.dividends_paid.end };
+    }
     if (divRow && fremd) {
       divStatus = fremdGrund;
-    } else if (divVeraltet) {
-      divStatus = STATUS.DIVIDEND_PERIOD_STALE;
     } else if (divRow && isNum(opt.preis) && isNum(aktien) && aktien > 0 && opt.preis > 0) {
       divRendite = Math.abs(divRow.v) / (opt.preis * aktien); divStatus = STATUS.CALCULATED;
     }
@@ -393,6 +402,7 @@
     /* Europa (20.12.2026): die Berichtswaehrung steht immer dran, auch wenn sie der Kurswaehrung gleicht. Sonst las die
        Aktienseite (discover/ui/detail.js, "sonst Euro") Lonza-Zahlen in CHF als Euro. US (ohne opt.preisWaehrung): unveraendert. */
     else if (opt.preisWaehrung && waehrung) ergebnis.berichtswaehrung = waehrung;
+    if (opt.preisWaehrung) dividendeVerorten(ergebnis, divZeitraum, opt.preisDatum);
     return ergebnis;
   }
 
@@ -411,7 +421,7 @@
     ENGINE_VERSION: ENGINE_VERSION, STATUS: STATUS,
     ausSecFakten: ausSecFakten, ausConsumerBundle: ausConsumerBundle, leer: leer, berichtswaehrung: berichtswaehrung,
     zwoelfMonate: zwoelfMonate, wachstum: wachstum,
-    dividendePeriodeVeraltet: dividendePeriodeVeraltet
+    dividendePeriodeVeraltet: dividendePeriodeVeraltet, dividendeVerorten: dividendeVerorten
   };
 
   if (isNode) module.exports = api;

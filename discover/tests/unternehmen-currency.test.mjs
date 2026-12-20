@@ -103,8 +103,8 @@ test("ausgelieferte Discover-Daten: kein KGV aus einer Fremdwaehrung", () => {
   assert.deepEqual(falsch.slice(0, 10), [], falsch.length + " Titel mit Verhaeltnis aus Fremdwaehrung");
 });
 
-/* Dividendenrendite Europa (20.12.2026, MBG.DE 11,7 %): die gezahlte Dividende eines Geschaeftsjahrs ist eine
-   Ausschuettung alt, sobald die Zwoelfmonatszahlen ueber die naechste Saison (April bis Juni) hinausreichen. */
+/* Dividendenrendite Europa (20.12.2026, MBG.DE 11,7 %): Ausschuettungen im GJ N, Kurstag mehr als 180 Tage nach
+   dem GJ-Ende -> die naechste Saison fehlt noch, der Wert steht nur noch als veraltet da (mit Zeitraum). */
 function mitTtm(through, ttmDiv) {
   const m = modell("EUR");
   m.ttm = { revenue: { v: 31e9, end: through, through: "FY2026Q3" }, net_income: { v: 9e9, end: through } };
@@ -112,20 +112,23 @@ function mitTtm(through, ttmDiv) {
   return m;
 }
 
-test("Dividendenrendite Europa: GJ-Dividende gegen spaete Zwoelfmonatszahlen wird zurueckgehalten, TTM-Dividende geht vor", () => {
-  const eu = { preis: 40, preisStatus: "CALCULATED", preisWaehrung: "EUR", preisDatum: "2026-12-18" };
-  const alt = U.ausConsumerBundle(mitTtm("2026-09-30"), eu);
-  assert.equal(alt.basis, "TTM");
-  assert.equal(alt.dividendenRendite, null);
+test("Dividendenrendite Europa: Zeitraum dran, veraltete GJ-Ausschuettung nur als veraltet, TTM-Dividende geht vor", () => {
+  const eu = (preisDatum) => ({ preis: 40, preisStatus: "CALCULATED", preisWaehrung: "EUR", preisDatum });
+  const wert = Math.round(2.5e9 / (40 * 3.9e8) * 1e4) / 1e4;
+  const frisch = U.ausConsumerBundle(mitTtm("2026-03-31"), eu("2026-05-15"));
+  assert.equal(frisch.dividendenRenditeStatus, "CALCULATED");
+  assert.equal(frisch.dividendenRendite, wert);
+  assert.deepEqual(frisch.dividendenZeitraum, { art: "GJ", fy: 2025, bis: "2025-12-31" });
+  const alt = U.ausConsumerBundle(mitTtm("2026-09-30"), eu("2026-12-18"));
+  assert.equal(alt.dividendenRendite, null, "Verbraucher ohne Statuspruefung sehen nichts");
   assert.equal(alt.dividendenRenditeStatus, "DIVIDEND_PERIOD_STALE");
-  const q1 = U.ausConsumerBundle(mitTtm("2026-03-31"), eu);           /* Q1: Saison noch nicht im Fenster */
-  assert.equal(q1.dividendenRenditeStatus, "CALCULATED");
-  const ttm = U.ausConsumerBundle(mitTtm("2026-09-30", 1.95e9), eu);  /* Quartalsdividenden vorhanden */
+  assert.equal(alt.dividendenRenditeVeraltet, wert);
+  const ttm = U.ausConsumerBundle(mitTtm("2026-09-30", 1.95e9), eu("2026-12-18"));
   assert.equal(ttm.dividendenRenditeStatus, "CALCULATED");
   assert.equal(ttm.dividendenRendite, Math.round(1.95e9 / (40 * 3.9e8) * 1e4) / 1e4);
-  /* Basis GJ ohne Zwoelfmonatszahlen: der Kurstag zaehlt (mehr als ein Jahr plus 120 Tage nach GJ-Ende) */
-  assert.equal(U.ausConsumerBundle(modell("EUR"), Object.assign({}, eu, { preisDatum: "2027-06-01" })).dividendenRenditeStatus, "DIVIDEND_PERIOD_STALE");
-  assert.equal(U.ausConsumerBundle(modell("EUR"), eu).dividendenRenditeStatus, "CALCULATED");
+  assert.deepEqual(ttm.dividendenZeitraum, { art: "TTM", bis: "2026-09-30" });
+  assert.equal(U.ausConsumerBundle(modell("EUR"), eu("2026-12-18")).dividendenRenditeStatus, "DIVIDEND_PERIOD_STALE");
+  assert.equal(U.ausConsumerBundle(modell("EUR"), eu(undefined)).dividendenRenditeStatus, "CALCULATED", "ohne Kurstag keine Aussage");
 });
 
 test("Dividendenrendite US (ohne preisWaehrung): Rechnung unveraendert", () => {
@@ -134,4 +137,5 @@ test("Dividendenrendite US (ohne preisWaehrung): Rechnung unveraendert", () => {
   const g = U.ausConsumerBundle(m, { preis: 40, preisStatus: "CALCULATED" });
   assert.equal(g.dividendenRenditeStatus, "CALCULATED");
   assert.equal(g.dividendenRendite, Math.round(2.5e9 / (40 * 3.9e8) * 1e4) / 1e4);
+  assert.equal(g.dividendenZeitraum, undefined, "US-Ergebnis Byte fuer Byte wie bisher");
 });

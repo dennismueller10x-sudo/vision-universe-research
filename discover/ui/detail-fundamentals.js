@@ -152,6 +152,15 @@
     var text = abs >= 1000 ? Math.round(abs).toLocaleString("de-DE") : abs.toFixed(d).replace(".", ",");
     return (v > 0 ? "+" : v < 0 ? "−" : "") + text + " %";
   }
+  /* Dividendenrendite mit Zeitraum (Europa, 20.12.2026): GJ-Ausschuettungen oder zwoelf Monate; ist die naechste Saison schon
+   vorbei, steht der alte Wert ausdruecklich als veraltet da (dividendenRenditeVeraltet). US ohne Zeitraum wie bisher. */
+  function dividendeZeile(g, fmt) {
+    var z = g.dividendenZeitraum, alt = isNum(g.dividendenRenditeVeraltet);
+    if (!isNum(g.dividendenRendite) && !alt) return null;
+    var wann = !z ? "" : z.art === "TTM" ? " · Ausschüttungen der letzten zwölf Monate" : " · Ausschüttungen im GJ " + z.fy;
+    return alt ? { label: "Dividendenrendite (veraltet)" + wann + ", die Ausschüttung danach fehlt noch", wert: fmt(g.dividendenRenditeVeraltet) }
+               : { label: "Dividendenrendite" + wann, wert: fmt(g.dividendenRendite) };
+  }
   function prozentOhneVz(v, digits) {
     if (!isNum(v)) return "–";
     return (v * 100).toFixed(digits === undefined ? 1 : digits).replace(".", ",") + " %";
@@ -597,7 +606,7 @@
       a.cash_and_equivalents ? { label: "Kasse (Ende GJ " + l.fiscalYear + ")", wert: zahl(a.cash_and_equivalents, "cash_and_equivalents") } : null,
       a.total_debt ? { label: "Schulden (Ende GJ " + l.fiscalYear + ")", wert: zahl(a.total_debt, "total_debt") } : null,
       a.shares_outstanding ? { label: "Aktien (Ende GJ " + l.fiscalYear + ")", wert: geld(a.shares_outstanding.v, "shares") } : null,
-      isNum(g.dividendenRendite) ? { label: "Dividendenrendite", wert: prozentOhneVz(g.dividendenRendite) } : null
+      dividendeZeile(g, prozentOhneVz)
     ].filter(Boolean);
     if (weitere.length) {
       var auf = el("details", { class: "dx-weitere" }, [

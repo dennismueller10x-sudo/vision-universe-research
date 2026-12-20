@@ -456,19 +456,26 @@ test("EF-16 · EZB-Bedarf: Berichtswaehrungen der Europa-Geschaeftszahlen (GEL f
   assert.match(ecb, /europeReportingCurrencies\(ROOT\)/, "der EZB-Erzeuger liest den Bedarf");
 });
 
-test("EF-17 · Dividendenrendite: GJ-Ausschuettung gegen spaete Zwoelfmonatszahlen wird beim Reindex zurueckgehalten (MBG.DE 11,7 %)", () => {
-  const rec = (ttmEnde, basis = "TTM", ttmDiv = null, preisDatum = "2026-12-18") => ({
+test("EF-17 · Dividendenrendite: Reindex schreibt den Zeitraum dazu und kennzeichnet eine veraltete GJ-Ausschuettung (MBG.DE 11,7 %)", () => {
+  const rec = (preisDatum, ttmDiv = null) => ({
     price: { value: 36.865, date: preisDatum, currency: "EUR" },
-    geschaeftszahlen: { status: "CALCULATED", basis, zeitraum: { bis: ttmEnde }, dividendenRendite: 0.1167, dividendenRenditeStatus: "CALCULATED" },
-    fundamentals: { latest: { annual: { dividends_paid: { v: 4.14e9, end: "2025-12-31" } },
-                              ttm: Object.assign(ttmEnde ? { net_income: { v: 5.4e9, end: ttmEnde } } : {}, ttmDiv ? { dividends_paid: { v: ttmDiv, end: ttmEnde } } : {}) } } });
-  const mbg = rec("2026-09-30");
+    geschaeftszahlen: { status: "CALCULATED", basis: "TTM", zeitraum: { bis: "2026-09-30" }, dividendenRendite: 0.1167, dividendenRenditeStatus: "CALCULATED" },
+    fundamentals: { latest: { fiscalYear: 2025, annual: { dividends_paid: { v: 4.14e9, end: "2025-12-31" } },
+                              ttm: Object.assign({ net_income: { v: 5.4e9, end: "2026-09-30" } }, ttmDiv ? { dividends_paid: { v: ttmDiv, end: "2026-09-30" } } : {}) } } });
+  const mbg = rec("2026-12-18");
   assert.equal(dividendePruefen(mbg), true);
-  assert.equal(mbg.geschaeftszahlen.dividendenRendite, null);
-  assert.equal(mbg.geschaeftszahlen.dividendenRenditeStatus, "DIVIDEND_PERIOD_STALE");
+  const g = mbg.geschaeftszahlen;
+  assert.equal(g.dividendenRendite, null);
+  assert.equal(g.dividendenRenditeVeraltet, 0.1167);
+  assert.equal(g.dividendenRenditeStatus, "DIVIDEND_PERIOD_STALE");
+  assert.deepEqual(g.dividendenZeitraum, { art: "GJ", fy: 2025, bis: "2025-12-31" });
   assert.equal(dividendePruefen(mbg), false, "idempotent");
-  assert.equal(dividendePruefen(rec("2026-03-31")), false, "Q1-Fenster: Saison noch nicht darin");
-  assert.equal(dividendePruefen(rec("2026-09-30", "TTM", 2.6e9)), false, "TTM-Dividende vorhanden");
-  assert.equal(dividendePruefen(rec(null, "FY")), false, "Basis GJ, Kurstag knapp ein Jahr nach GJ-Ende");
-  assert.equal(dividendePruefen(rec(null, "FY", null, "2027-06-01")), true, "Basis GJ, Folgesaison vorbei");
+  const frisch = rec("2026-05-15");
+  dividendePruefen(frisch);
+  assert.equal(frisch.geschaeftszahlen.dividendenRenditeStatus, "CALCULATED");
+  assert.equal(frisch.geschaeftszahlen.dividendenRendite, 0.1167);
+  const ttm = rec("2026-12-18", 2.6e9);
+  dividendePruefen(ttm);
+  assert.equal(ttm.geschaeftszahlen.dividendenRenditeStatus, "CALCULATED");
+  assert.equal(ttm.geschaeftszahlen.dividendenZeitraum.art, "TTM");
 });

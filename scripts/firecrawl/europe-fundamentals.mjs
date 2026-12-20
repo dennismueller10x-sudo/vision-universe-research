@@ -353,17 +353,16 @@ function berichtswaehrungNachtragen(r) {
   if (b) g.berichtswaehrung = b;
 }
 
-/* Dividendenrendite ohne Rohdaten pruefen (20.12.2026, MBG.DE 11,7 %): dieselbe Periodenregel wie beim Abruf
-   (Unternehmen.dividendePeriodeVeraltet). Liegen TTM-Dividenden vor, bleibt die Rendite (sie kam dann schon daraus). */
+/* Dividendenrendite ohne Rohdaten einordnen (20.12.2026, MBG.DE 11,7 %): Zeitraum dazuschreiben und Veraltetes als
+   veraltet kennzeichnen, mit derselben Regel wie beim Abruf (Unternehmen.dividendeVerorten). Idempotent. */
 export function dividendePruefen(r) {
   const g = r && r.geschaeftszahlen, l = r && r.fundamentals && r.fundamentals.latest;
-  if (!g || g.dividendenRenditeStatus !== "CALCULATED" || !l) return false;
-  const dp = l.annual && l.annual.dividends_paid, t = l.ttm || {};
-  if (g.basis === "TTM" && t.dividends_paid && isNum(t.dividends_paid.v)) return false;
-  const ttmEnde = g.basis !== "TTM" ? null : (t.revenue && t.revenue.end) || (t.net_income && t.net_income.end) || (g.zeitraum && g.zeitraum.bis) || null;
-  if (!dp || !Unternehmen.dividendePeriodeVeraltet(dp.end, ttmEnde, r.price && r.price.date)) return false;
-  g.dividendenRendite = null;
-  g.dividendenRenditeStatus = Unternehmen.STATUS.DIVIDEND_PERIOD_STALE;
+  if (!g || g.dividendenRenditeStatus !== "CALCULATED" || g.dividendenZeitraum || !l) return false;
+  const t = l.ttm || {}, dp = l.annual && l.annual.dividends_paid;
+  const dz = g.basis === "TTM" && t.dividends_paid && isNum(t.dividends_paid.v) ? { art: "TTM", bis: t.dividends_paid.end }
+           : dp ? { art: "GJ", fy: l.fiscalYear || (r.fundamentals.latestFiscalYear ?? null), bis: dp.end } : null;
+  if (!dz) return false;
+  Unternehmen.dividendeVerorten(g, dz, r.price && r.price.date);
   return true;
 }
 
