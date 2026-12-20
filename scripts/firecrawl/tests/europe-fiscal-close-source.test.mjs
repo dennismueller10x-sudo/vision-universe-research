@@ -124,7 +124,7 @@ test("Aufnahme ueber Fiscal nur fuer Indexmitglieder mit frischer Marketstack-42
     assert.equal(next.catalog.securities.length, n + 2); assert.equal(man.securityCount, n + 2);
     assert.deepEqual(man.admission.rejected.map((x) => x.isin).filter((x) => ISINS.includes(x)).sort(), ISINS.slice().sort(), "der Marketstack-Beleg bleibt unveraendert");
     assert.deepEqual(man.universe.admitted.slice(-2).map((a) => a.source), [F.POLICY.version, F.POLICY.version]);
-    assert.equal(man.fiscalSource.kind, "FISCAL_CLOSE_SOURCE"); assert.equal(man.fiscalSource.creditsByMonth[now.slice(0, 7)], 3);
+    assert.equal(man.fiscalSource.kind, "FISCAL_CLOSE_SOURCE"); assert.equal(man.fiscalSource.creditsByMonth[now.slice(0, 7)], (b.manifest.fiscalSource?.creditsByMonth?.[now.slice(0, 7)] ?? 0) + 3);
     assert.equal(man.fiscalSource.titles.ref_FSCA_DE_XETR.marketstackOutcome, REASON);
     for (const id of ["ref_FSCA_DE_XETR", "ref_FSCB_DE_XETR"]) {
       const s = next.catalog.securities.find((x) => x.securityId === id), l = s.listings[0];
@@ -145,7 +145,7 @@ test("Aufnahme ueber Fiscal nur fuer Indexmitglieder mit frischer Marketstack-42
     // 3) Marketstack-Tagesrefresh am naechsten Handelstag: fragt die Fiscal-Titel nicht an und sperrt sie nicht.
     const later = Calendar.sessions("XETR", new Date(Date.parse(now) + 86400000).toISOString().slice(0, 10), "2099-12-31")[0], refreshNow = new Date(Date.parse(later.close) + 3600000).toISOString();
     const plan = R.planRefresh(next.catalog, refreshNow);
-    assert.equal(plan.estimate.fiscalSource, 2); assert.ok(!plan.operations.some((o) => o.securityId.startsWith("ref_FSC")));
+    assert.equal(plan.estimate.fiscalSource, 2 + b.catalog.securities.filter(R.isFiscalCloseSource).length); assert.ok(!plan.operations.some((o) => o.securityId.startsWith("ref_FSC")));
     const msCalls = [], refreshTransport = async (url) => {
       const u = new URL(url), symbol = u.searchParams.get("symbols"), mic = u.searchParams.get("exchange"), from = u.searchParams.get("date_from"), to = u.searchParams.get("date_to"); msCalls.push(symbol);
       const s = next.catalog.securities.find((x) => x.listings[0].providerSymbol === symbol && x.listings[0].mic === mic);
@@ -164,21 +164,21 @@ test("Aufnahme ueber Fiscal nur fuer Indexmitglieder mit frischer Marketstack-42
     }
     // 4) Fiscal-Tageslauf: ersetzt die ganze Reihe (bis zur neuen Sitzung), ein Credit je Titel; ein zweiter Lauf fragt nichts an.
     const l2 = ledger(), calls2 = [];
-    const d = await F.run({ root, out, mode: "refresh", call: counting(fiscal(refreshNow, { jump: new Set(["XETR_FSCB"]), calls: calls2 }), l2), ledger: l2, now: refreshNow, membersPath, monthlyCap: 100000 });
+    const d = await F.run({ root, out, mode: "refresh", call: counting(fiscal(refreshNow, { jump: new Set(["XETR_FSCB"]), calls: calls2 }), l2), ledger: l2, now: refreshNow, membersPath, isins: ISINS, monthlyCap: 100000 });
     assert.equal(d.credits, 2); assert.equal(d.admitted.length, 2);
     const day2 = await R.loadBaseline(root, out);
     for (const id of ["ref_FSCA_DE_XETR", "ref_FSCB_DE_XETR"]) { const l = day2.catalog.securities.find((x) => x.securityId === id).listings[0]; assert.equal(l.discoverChart.lastDate, later.date); assert.equal(Admission.evaluate(day2.catalog.securities.find((x) => x.securityId === id), l, refreshNow).DISCOVER_ELIGIBLE, true); }
     assert.equal(day2.catalog.securities.length, n + 2); assert.equal(day2.manifest.universe.admitted.length, next.manifest.universe.admitted.length, "ein Tageslauf nimmt nichts neu auf");
-    assert.equal(day2.manifest.fiscalSource.creditsByMonth[refreshNow.slice(0, 7)], refreshNow.slice(0, 7) === now.slice(0, 7) ? 5 : 2);
+    assert.equal(day2.manifest.fiscalSource.creditsByMonth[refreshNow.slice(0, 7)], (b.manifest.fiscalSource?.creditsByMonth?.[refreshNow.slice(0, 7)] ?? 0) + (refreshNow.slice(0, 7) === now.slice(0, 7) ? 5 : 2));
     const l3 = ledger(), calls3 = [];
-    const again = await F.run({ root, out, mode: "refresh", call: counting(fiscal(refreshNow, { calls: calls3 }), l3), ledger: l3, now: refreshNow, membersPath, monthlyCap: 100000 });
+    const again = await F.run({ root, out, mode: "refresh", call: counting(fiscal(refreshNow, { calls: calls3 }), l3), ledger: l3, now: refreshNow, membersPath, isins: ISINS, monthlyCap: 100000 });
     assert.equal(again.planned, 0); assert.equal(calls3.length, 0); assert.equal(again.written, false);
     // Gemeinsamer Monatsdeckel mit der Lueckenfuellung: deren Credits zaehlen mit; ist der Deckel erreicht, kein Abruf.
     const fillSpent = day2.manifest.fill?.creditsByMonth?.[refreshNow.slice(0, 7)] || 0, own = day2.manifest.fiscalSource.creditsByMonth[refreshNow.slice(0, 7)];
-    const lc = ledger(), shared = await F.run({ root, out, mode: "refresh", call: counting(fiscal(refreshNow), lc), ledger: lc, now: new Date(Date.parse(refreshNow) + 3 * 86400000).toISOString(), membersPath, monthlyCap: fillSpent + own + 1, dryRun: true });
+    const lc = ledger(), shared = await F.run({ root, out, mode: "refresh", call: counting(fiscal(refreshNow), lc), ledger: lc, now: new Date(Date.parse(refreshNow) + 3 * 86400000).toISOString(), membersPath, isins: ISINS, monthlyCap: fillSpent + own + 1, dryRun: true });
     assert.equal(shared.budget, 1);
     // Monatsdeckel: kein Credit mehr frei -> kein Abruf.
-    const l4 = ledger(), capped = await F.run({ root, out, mode: "refresh", call: counting(fiscal(refreshNow), l4), ledger: l4, now: new Date(Date.parse(refreshNow) + 3 * 86400000).toISOString(), membersPath, monthlyCap: 0 });
+    const l4 = ledger(), capped = await F.run({ root, out, mode: "refresh", call: counting(fiscal(refreshNow), l4), ledger: l4, now: new Date(Date.parse(refreshNow) + 3 * 86400000).toISOString(), membersPath, isins: ISINS, monthlyCap: 0 });
     assert.equal(l4.used, 0); assert.equal(capped.budget, 0);
     // Wochenrhythmus: ein Fiscal-Titel bleibt bis 7 Sitzungen im Verzug freigegeben (Seite zeigt den Stand), danach gesperrt; Marketstack-Titel ab 4.
     const fsca = day2.catalog.securities.find((x) => x.securityId === "ref_FSCA_DE_XETR"), after = (k) => { const d = Calendar.sessions("XETR", later.date, "2099-12-31")[k]; return new Date(Date.parse(d.close) + 3600000).toISOString(); };
@@ -188,7 +188,7 @@ test("Aufnahme ueber Fiscal nur fuer Indexmitglieder mit frischer Marketstack-42
       assert.deepEqual(at(5), [5, true, "DELAYED"]); assert.deepEqual(at(7), [7, true, "DELAYED"]); assert.deepEqual(at(8), [8, false, "STALE"]);
     }
     // 5) Rueckwechsel: jeder Lauf prueft alle Fiscal-Titel bei Marketstack; liefert Marketstack, ersetzt die Marketstack-Reihe den Fiscal-Eintrag sofort.
-    assert.deepEqual(F.dueForMarketstack(day2.catalog), ["DE000FISC011", "DE000FISC029"]);
+    assert.deepEqual(F.dueForMarketstack(day2.catalog).filter((x) => ISINS.includes(x)), ["DE000FISC011", "DE000FISC029"]);
     assert.deepEqual(A.admissionCandidates(m, day2.catalog, { isins: ["DE000FISC011"] }).candidates, [], "ohne replaceFiscal kein Kandidat");
     const sw = await A.admitPublication({ root, out, baselineDir: out, membersPath, now: refreshNow, isins: ["DE000FISC011", "DE000FISC029"], replaceFiscal: "true", apiKey: "test-key", fetchImpl: marketstack(refreshNow, { serve: new Set(["FSCA.DE"]) }), privateDir: join(priv, "s"), sleep: async () => {} });
     assert.deepEqual(sw.admitted.map((a) => [a.securityId, a.replacesFiscal]), [["ref_FSCA_DE_XETR", true]]);
@@ -199,7 +199,7 @@ test("Aufnahme ueber Fiscal nur fuer Indexmitglieder mit frischer Marketstack-42
     assert.equal(JSON.parse(await readFile(join(out, "series-long", "ref_FSCA_DE_XETR.json"), "utf8")).basis, "RAW_UNADJUSTED");
     // Der naechste Fiscal-Lauf vermerkt Wechsel und Pruefergebnis und fragt nur noch Beta an.
     const l5 = ledger(), calls5 = [], laterStill = new Date(Date.parse(refreshNow) + 3 * 86400000).toISOString();
-    await F.run({ root, out, mode: "refresh", call: counting(fiscal(laterStill, { jump: new Set(["XETR_FSCB"]), calls: calls5 }), l5), ledger: l5, now: laterStill, membersPath, monthlyCap: 100000 });
+    await F.run({ root, out, mode: "refresh", call: counting(fiscal(laterStill, { jump: new Set(["XETR_FSCB"]), calls: calls5 }), l5), ledger: l5, now: laterStill, membersPath, isins: ISINS, monthlyCap: 100000 });
     assert.deepEqual(calls5, ["XETR_FSCB"]);
     const day4 = await R.loadBaseline(root, out);
     assert.equal(day4.manifest.fiscalSource.titles.ref_FSCA_DE_XETR.status, "SWITCHED_TO_MARKETSTACK");

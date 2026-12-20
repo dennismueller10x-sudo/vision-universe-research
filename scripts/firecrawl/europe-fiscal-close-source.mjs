@@ -129,9 +129,9 @@ export function fiscalAdmissionCandidates({ members, catalog, manifest, now, isi
 }
 
 /** Fiscal-Titel des Katalogs fuer den Wochenlauf (Koordinaten aus der Mitgliederdatei, wie bei der Aufnahme). */
-export function fiscalRefreshCandidates({ members, catalog, overrides = {} }) {
+export function fiscalRefreshCandidates({ members, catalog, overrides = {}, isins = null }) {
   const byIsin = new Map(members.members.map((m) => [m.isin, m])), out = [], skipped = [];
-  for (const s of catalog.securities.filter(isFiscalCloseSource)) {
+  for (const s of catalog.securities.filter((x) => isFiscalCloseSource(x) && (!isins || isins.includes(x.isin)))) {
     const m = byIsin.get(s.isin), l = s.listings[0];
     if (!m || m.resolution !== "RESOLVED" || !m.xetra || !m.issuer) { skipped.push({ isin: s.isin, securityId: s.securityId, reason: "NOT_A_RESOLVED_MEMBER" }); continue; }
     const c = coordinates(m);
@@ -173,7 +173,7 @@ export async function run({ root = ROOT, out, mode, call, ledger, now = new Date
   const spentOwn = creditsByMonth[month] || 0, spent = spentOwn + (baseline.manifest.fill?.creditsByMonth?.[month] || 0);
   if (mode === "refresh") ledger.budget = Math.max(0, Math.min(ledger.budget, monthlyCap - spent));
   const pick = mode === "admission" ? fiscalAdmissionCandidates({ members, catalog: baseline.catalog, manifest: baseline.manifest, now, isins, overrides })
-    : fiscalRefreshCandidates({ members, catalog: baseline.catalog, overrides });
+    : fiscalRefreshCandidates({ members, catalog: baseline.catalog, overrides, isins });
   const latest = lastCompletedSession(ADMISSION_POLICY.mic, now);
   const todo = mode === "refresh" ? pick.candidates.filter((c) => !latest || c.lastDate < latest) : pick.candidates;
   const report = { version: POLICY.version, now, mode, planned: todo.length, upToDate: pick.candidates.length - todo.length, budget: ledger.budget, monthSpentBefore: spent, fetched: 0,

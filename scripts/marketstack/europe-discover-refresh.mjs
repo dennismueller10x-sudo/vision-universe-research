@@ -163,7 +163,9 @@ export function planRefresh(catalog,now,{exclude=new Set()}={}){
  if(operations.some(o=>o.from>o.to))throw Error('FUTURE_PUBLISHED_SESSION');
  const estimate=estimateEuropeBatch(operations.map(o=>({endpoint:'/eod',params:{symbols:o.listing.providerTicker},pages:1,attempts:1})));
  const worstCase=estimateEuropeBatch(operations.map(o=>({endpoint:'/eod',params:{symbols:o.listing.providerTicker},pages:REFRESH_LIMITS.maxPagesPerListing,attempts:1})));
- return {operations,today,estimate:{listings:catalog.securities.length,excluded:catalog.securities.length-operations.length,fiscalSource:catalog.securities.filter(isFiscalCloseSource).length,requests:estimate.requests,credits:estimate.credits,worstCaseRequests:worstCase.requests,worstCaseCredits:worstCase.credits,semantics:estimate.semantics}};
+ const fiscalSource=catalog.securities.filter(isFiscalCloseSource).length;
+ // excluded: nur bekannte Fehlsymbole und Delistings; Fiscal-Titel zaehlen getrennt (fiscalSource).
+ return {operations,today,estimate:{listings:catalog.securities.length,excluded:catalog.securities.length-operations.length-fiscalSource,fiscalSource,requests:estimate.requests,credits:estimate.credits,worstCaseRequests:worstCase.requests,worstCaseCredits:worstCase.credits,semantics:estimate.semantics}};
 }
 
 /** Billing as reported by the provider per response (header names observed in
