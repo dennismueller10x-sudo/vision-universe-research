@@ -587,7 +587,7 @@
         var top = f.rows.slice(0, 6), mx = top.length ? top[0].weight : 1, c = ((f.exposures || {}).countries || []).filter(function (k) { return k.key !== "UNKNOWN"; });
         var shown = c.slice(0, 5), rest = c.slice(5).reduce(function (a, k) { return a + k.weight; }, 0), cmx = shown.length ? shown[0].weight : 1;
         el.querySelector("#vs-ov-hold").innerHTML = VS.sect("Größte Firmen im Korb", null) + top.map(function (h) {
-          var id = VS.holdingIdentity ? VS.holdingIdentity(h) : {}, t = h.vuTicker || h.ticker || id.ticker || "";
+          var id = VS.holdingIdentity ? VS.holdingIdentity(h) : {}, t = h.vuTicker || h.vuLogoKey || h.ticker || id.ticker || "";
           return '<div class="vs-hrow">' + VS.logo(t || "·") + '<span><b class="vu-sm">' + esc(h.name || t) + '</b><span class="vs-wbar-track"><i style="width:' + (h.weight / mx * 100).toFixed(1) + '%"></i></span></span><b class="num vu-sm">' + F.pct(h.weight, 2) + '</b></div>';
         }).join("") + '<p class="vu-xs vu-mu" style="margin-top:6px">Die 10 größten zusammen: ' + F.pct(f.concentration && f.concentration.top10, 1) + ' · Stand ' + F.date(f.asOf) + '</p>' +
           (shown.length ? VS.sect("Länder") + shown.map(function (k, i) { return VS.wbar(VS.countryName(k.key), F.pct(k.weight, 1), k.weight / cmx * 100, i === 0); }).join("") + (rest > 0.0005 ? VS.wbar("Weitere", F.pct(rest, 1), rest / cmx * 100) : "") : "");

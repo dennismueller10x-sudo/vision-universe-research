@@ -41,7 +41,7 @@
 
   if (!Identity || typeof Identity.securityIdForTicker !== "function") throw new Error("VUCore.Identity fehlt (core/identity.js vor stock-context.js laden)");
 
-  var VERSION = "core-stock-context-1.2.0";
+  var VERSION = "core-stock-context-1.3.0";
   var REGIONS = Object.freeze(["US", "EUROPE"]);
   /* Reihenfolge der Kacheln im Navigator. */
   var PRODUCTS = Object.freeze(["discover", "quant", "technical", "technik", "elliott", "supertrader", "fundamental", "hedgefonds"]);
@@ -167,6 +167,15 @@
     return null;
   }
 
+  /** Aktienseite eines Listings - das Ziel, wenn ein anderes Produkt "diese Aktie" oeffnet (ETF-Bestand, Suche, Kopf):
+      US die Aktienzentrale /aktie/#/<T>, Europa die Discover-Seite des Listings (Europa hat keine Aktienzentrale;
+      Europa-Phase 1, Owner 20.12.2026). */
+  function page(ctx) {
+    var ok = ctx && (ctx.region === "US" ? US_TICKER.test(ctx.ticker || "") : ctx.region === "EUROPE" && EU_SECURITY_ID.test(ctx.securityId || ""));
+    if (!ok) throw fail("INVALID_CONTEXT");
+    return ctx.region === "US" ? "/aktie/#/" + enc(ctx.ticker) : "/discover/#/s/EUROPE/" + enc(ctx.securityId);
+  }
+
   var FUNDAMENTAL_VIEWS = ["methodik", "ranglisten", "branchen", "suche", "entdecken"];
   function dec(s) { try { return decodeURIComponent(s); } catch (e) { return null; } }
 
@@ -256,7 +265,7 @@
     VERSION: VERSION, SCHEMA: SCHEMA, REGIONS: REGIONS, PRODUCTS: PRODUCTS, STATES: STATES, ROUTABLE: ROUTABLE,
     fromUs: fromUs, fromEurope: fromEurope, fromSearchEntry: fromSearchEntry,
     key: key, sameListing: sameListing, sameCompany: sameCompany,
-    href: href, parse: parse, moduleState: moduleState, availability: availability,
+    href: href, page: page, parse: parse, moduleState: moduleState, availability: availability,
     availabilityShard: availabilityShard, availabilityUrl: availabilityUrl
   });
 });

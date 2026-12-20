@@ -1,12 +1,13 @@
 /* =========================================================================
-   VISION UNIVERSE VORSORGE — build-etf-intelligence.mjs  (vorsorge-intel-1.0.0)
+   VISION UNIVERSE VORSORGE — build-etf-intelligence.mjs  (vorsorge-intel-1.1.0)
 
    VERDICHTET DIE HOLDINGS-SNAPSHOTS ZU AUSGELIEFERTEN DATEIEN
 
    Eingang (Arbeitsablage, nicht im Git):
      .market-cache/vorsorge/nport/nport-manifest.json + snapshots/<SERIES>/<asOf>.json
    Nur gelesen: vorsorge/data/sources/sec-sic.json, hedgefonds/data/cusip-map.json,
-     quant/data/market/scale/universe-FULL_UNIVERSE.json (VU-Aktienstamm: Ticker, kuratierte Sektoren)
+     quant/data/market/scale/universe-FULL_UNIVERSE.json (VU-Aktienstamm: Ticker, kuratierte Sektoren),
+     discover/data/europe/catalog.json (Europa-Katalog: ISIN, Emittenten-LEI, securityId, Logo; --europe-catalog)
 
    Ausgabe (im Git, klein, je Fonds lazy geladen):
      vorsorge/data/holdings/<SERIES>.json   aktueller Bestand (Top 100), Exposures und
@@ -35,7 +36,8 @@ const arg = (n, f) => { const i = argv.indexOf(n); return i >= 0 ? argv[i + 1] :
 const WORK = arg("--work", join(root, ".market-cache/vorsorge/nport"));
 const OUT = arg("--out", join(root, "vorsorge/data/holdings"));
 const TOP = Number(arg("--top", "100"));
-const VERSION = "vorsorge-intel-1.0.0";
+const EU_CATALOG = arg("--europe-catalog", join(root, "discover/data/europe/catalog.json"));
+const VERSION = "vorsorge-intel-1.1.0";
 
 const read = (p, fb) => { try { return JSON.parse(readFileSync(p, "utf8")); } catch { return fb; } };
 const manifest = read(join(WORK, "nport-manifest.json"), null);
@@ -46,6 +48,17 @@ const sic = (read(join(root, "vorsorge/data/sources/sec-sic.json"), { map: {} })
 const cusipMap = read(join(root, "hedgefonds/data/cusip-map.json"), {});
 const vu = read(join(root, "quant/data/market/scale/universe-FULL_UNIVERSE.json"), { securities: [] });
 const vuTickers = new Map(vu.securities.map((s) => [String(s.ticker).toUpperCase(), s]));
+/* Europa-Phase 1 (Owner 20.12.2026): europaeische Positionen per ISIN (danach Emittenten-LEI) auf den Europa-Katalog.
+   Nur Positionen ohne US-Zuordnung; US-Zeilen bleiben byte-gleich (Zusatzspalten nur bei einem Europa-Treffer). */
+const euIndex = H.europeIndex(read(EU_CATALOG, { securities: [] }));
+function enrichSnapshot(s) {
+  s.holdings.forEach(enrich);
+  const lei = H.leiCounts(s.holdings);
+  for (const h of s.holdings) {
+    const m = H.matchEurope(h, euIndex, lei);
+    if (m) { h.vuRegion = "EUROPE"; h.vuSecurityId = m.securityId; h.vuLogoKey = m.logoKey; h.matchMethod = m.method; }
+  }
+}
 function enrich(h) {
   if (!h.holdingTicker && h.holdingCusip && cusipMap[h.holdingCusip] && cusipMap[h.holdingCusip].ticker) { h.holdingTicker = cusipMap[h.holdingCusip].ticker; h.tickerSource = "CUSIP_MAP"; }
   if (h.assetType !== "EQUITY") return;
@@ -61,7 +74,12 @@ function enrich(h) {
 
 /* ------------------------------------------------------- Ausgabe */
 const r6 = (x) => (x === null || x === undefined || !Number.isFinite(x) ? null : Math.round(x * 1e6) / 1e6);
-function compactRow(h) { return [h.holdingTicker || null, h.holdingName || null, r6(h.weight), h.country || null, h.sector || null, h.assetType, h.holdingIsin || null, h.holdingCusip || null, h.vuTicker || null]; }
+function compactRow(h) {
+  const row = [h.holdingTicker || null, h.holdingName || null, r6(h.weight), h.country || null, h.sector || null, h.assetType, h.holdingIsin || null, h.holdingCusip || null, h.vuTicker || null];
+  // Europa-Spalten nur bei einem Treffer (rowFields nennt sie; fehlende Spalten am Zeilenende = null).
+  if (h.vuSecurityId) row.push(h.vuRegion, h.vuSecurityId, h.vuLogoKey || null);
+  return row;
+}
 const DN = (() => { try { return new Intl.DisplayNames(["de"], { type: "region" }); } catch { return null; } })();
 const countryDe = (k) => { try { return (DN && /^[A-Z]{2}$/.test(k) && DN.of(k)) || k; } catch { return k; } };
 /** Erklaerungstexte mit deutschen Bezeichnungen fuer Sektor- und Laenderereignisse. */
@@ -74,7 +92,7 @@ function localize(e) {
    Quelle, Stand) stehen einmal je Datei; eventId wird im Browser deterministisch gleich gebildet. */
 const EVENT_FIELDS = ["eventType", "entityId", "entityName", "oldValue", "newValue", "absoluteChange", "importance", "explanation", "driver"];
 const compactEvent = (e) => EVENT_FIELDS.map((k) => (typeof e[k] === "number" ? Math.round(e[k] * 1e6) / 1e6 : e[k] === undefined ? null : e[k]));
-const ROW = ["ticker", "name", "weight", "country", "sector", "assetType", "isin", "cusip", "vuTicker"];
+const ROW = ["ticker", "name", "weight", "country", "sector", "assetType", "isin", "cusip", "vuTicker", "vuRegion", "vuSecurityId", "vuLogoKey"];
 function topList(list, n) { return list.slice(0, n).map((x) => ({ key: x.key, weight: x.weight })); }
 
 if (existsSync(OUT)) for (const f of readdirSync(OUT)) if (f.endsWith(".json")) rmSync(join(OUT, f));
@@ -95,7 +113,7 @@ for (const meta of manifest.series) {
   let prev = null, lastDiff = null, rejected = null;
   for (const s of uniq) {
     s.fundId = "sec:" + meta.seriesId;
-    s.holdings.forEach(enrich);
+    enrichSnapshot(s);
     const q = H.qualityGates(s, prev, { today: s.publishedAt || s.asOf });
     stats.qualityErrors += q.errors.length; stats.qualityWarnings += q.warnings.length;
     const conc = H.concentration(s);
@@ -115,14 +133,20 @@ for (const meta of manifest.series) {
   const rejectedNewer = rejected && prev && rejected.asOf > prev.asOf ? rejected : null;
   const cur = prev || uniq[uniq.length - 1];
   const conc = H.concentration(cur), ex = H.exposures(cur);
-  const map = (() => { let eq = 0, mw = 0; cur.holdings.forEach((h) => { if (h.assetType === "EQUITY" && h.weight > 0) { eq += h.weight; if (h.vuTicker) mw += h.weight; } }); return { equityWeight: r6(eq), mappedWeight: r6(mw), mappedShareOfEquity: eq ? r6(mw / eq) : null }; })();
+  const map = (() => {
+    let eq = 0, mw = 0, ew = 0;
+    cur.holdings.forEach((h) => { if (h.assetType === "EQUITY" && h.weight > 0) { eq += h.weight; if (h.vuTicker) mw += h.weight; else if (h.vuSecurityId) { mw += h.weight; ew += h.weight; } } });
+    const m = { equityWeight: r6(eq), mappedWeight: r6(mw), mappedShareOfEquity: eq ? r6(mw / eq) : null };
+    if (ew > 0) m.mappedEuropeWeight = r6(ew);
+    return m;
+  })();
   const secW = cur.holdings.reduce((a, h) => a + (h.sector && h.weight > 0 ? h.weight : 0), 0);
   const listed = cur.holdings.filter((h) => h.weight !== null);
   const totalW = listed.reduce((a, h) => a + h.weight, 0);
   // Hebel-/Derivatefonds: Gewichte in % des Nettovermoegens koennen ueber 100 % liegen (Sicherheiten, Swap-Nominale).
   const derivativeHeavy = ex.derivativeGrossWeight > 0.05 || listed.some((h) => h.weight > 1 || h.weight < -0.05) || totalW > 1.3 || totalW < 0.7;
   const file = {
-    schemaVersion: "vu-vorsorge-holdings-file-1.0.0", version: VERSION, seriesId: meta.seriesId, seriesName: meta.seriesName, registrant: meta.registrant, registrantCik: meta.cik, seriesLei: meta.lei,
+    schemaVersion: "vu-vorsorge-holdings-file-1.1.0", version: VERSION, seriesId: meta.seriesId, seriesName: meta.seriesName, registrant: meta.registrant, registrantCik: meta.cik, seriesLei: meta.lei,
     listings: meta.classes.map((c) => ({ symbol: c.symbol, classId: c.classId, slug: c.slug })),
     source: "SEC_NPORT", sourceType: "REGULATORY", sourceLabel: "SEC Form N-PORT (öffentlicher Teil)", sourceUrl: cur.sourceUrl, accession: cur.accession,
     asOf: cur.asOf, publishedAt: cur.publishedAt, weightBasis: "Anteil am Nettofondsvermögen (NET_ASSETS)", netAssets: cur.totalNetAssets, netAssetsCurrency: "USD", netAssetsLevel: "FUND",
