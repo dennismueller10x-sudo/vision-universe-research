@@ -308,7 +308,7 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
         state.closeOnly = !!loaded.closeOnly;
       }
       /* Überblick (Folie AX01): startet mit 1J wie im Mockup, auch während die Börse offen ist; 1T bleibt wählbar. */
-      if (state.intraday && !(loaded && ueberblickUS(state))) state.range = "1D";
+      if (state.intraday && !(loaded && ueberblickTitel(state))) state.range = "1D";
       else if (!loaded) { chartHost.appendChild(noSeries(detail)); return; }
       chartHost.appendChild(chartSection(state));
     }).catch(function (err) {
@@ -999,7 +999,7 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
     /* Start nach dem Chartstandard, einmal je Aktie: gemerkte Wahl (gilt in allen Welten), sonst 1T,
        sonst der laengste abgedeckte Zeitraum bis 1J. */
     var CS = CStd();
-    if (!state.rangeStarted && ueberblickUS(state) && leiste.some(function (r) { return r.id === "1Y" && r.available; })) {
+    if (!state.rangeStarted && ueberblickTitel(state) && leiste.some(function (r) { return r.id === "1Y" && r.available; })) {
       state.rangeStarted = true; state.range = "1Y";
     }
     if (CS && !state.rangeStarted) {
@@ -1032,7 +1032,7 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
 
     wrap.appendChild(el("div", { class: "dx-chart-head" }, [tf]));
     wrap.appendChild(chartBox);
-    if (ueberblickUS(state)) wrap.appendChild(state.chartPills = el("div", { class: "dx-chart-pills", "aria-label": "Kurs in Euro und Spanne der letzten 12 Monate" }));
+    if (ueberblickTitel(state)) wrap.appendChild(state.chartPills = el("div", { class: "dx-chart-pills", "aria-label": state.detail.region === "EUROPE" ? "Spanne der letzten 12 Monate" : "Kurs in Euro und Spanne der letzten 12 Monate" }));
     /* Die Werkzeuge sind zugeklappt. Wer sie braucht, findet sie in einer
        Zeile; wer sie nicht kennt, wird von ihnen nicht aufgehalten. */
     var werkzeuge = el("details", { class: "dx-werkzeuge" }, [
@@ -1300,9 +1300,10 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
     var anzeige = inAnzeigewaehrung(sel.points, nativeCurrency);
     /* Konzept „Reihe für Reihe“, Entscheidung 7 (ADR-002, eine Preiswahrheit): US-Aktien im Überblick in Dollar wie
        an der Börse, alle Prozentwerte in Dollar; die Euro-Umrechnung des letzten Kurses steht nur klein daneben. */
-    var dollarKopf = state.detail.region !== "EUROPE" && !!D.Overview && D.Reihen;
+    /* Europa (Owner 19.12.2026, „genauso wie NVIDIA“): derselbe Kopf C04, in der Börsenwährung (Euro), ohne Umrechnung daneben. */
+    var europa = state.detail.region === "EUROPE", dollarKopf = ueberblickTitel(state);
     var euroDaneben = null;
-    if (dollarKopf && anzeige.punkte.length >= 2 && anzeige.waehrung && anzeige.waehrung !== "USD") {
+    if (dollarKopf && !europa && anzeige.punkte.length >= 2 && anzeige.waehrung && anzeige.waehrung !== "USD") {
       euroDaneben = (function (letzterEuro, waehrung) { return alsAngezeigt(letzterEuro, waehrung); })(anzeige.punkte[anzeige.punkte.length - 1][1], anzeige.waehrung);
       anzeige = { punkte: [], waehrung: "USD" };
     }
@@ -1311,7 +1312,9 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
                                             to: anzeige.punkte[anzeige.punkte.length - 1][0],
                                             complete: sel.complete && !anzeige.gekuerzt };
     var erster = sel.points[0][1], letzter = sel.points[sel.points.length - 1][1];
-    var vergleichbar = global.VUCore.ChartHistory.performanceComparable(state.europeSegments,sel.from,sel.to);
+    /* Europa: die Veränderung über eine Datenlücke ist vergleichbar, wenn die Aktienseite es ausweist (discover/engines/europe-detail.js:
+       jede freigegebene Aktie hat die Kurssprung-Prüfung bestanden, und im gezeichneten Zeitraum springt der Kurs über keine Lücke um mehr als 25 %); sonst wie bisher nur innerhalb eines Abschnitts. */
+    var vergleichbar = (state.detail.performanceAcrossGaps === true && !!D.EuropeDetail && D.EuropeDetail.gapJumps(sel.points).length === 0) || global.VUCore.ChartHistory.performanceComparable(state.europeSegments,sel.from,sel.to);
     var veraenderung = erster > 0 && vergleichbar ? (letzter / erster - 1) * 100 : null;
     var mobil = global.innerWidth < 860, kopf;
     /* Kopf: der Kurs, die Veraenderung im Zeitraum, das Datum - mit
@@ -1322,7 +1325,7 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
     if (dollarKopf) {
       var tage = (state.dailyPoints || []).filter(function (p) { return p && isNum(p[1]); });
       var tag = tage.length >= 2 && tage[tage.length - 2][1] > 0 ? (tage[tage.length - 1][1] / tage[tage.length - 2][1] - 1) * 100 : null;
-      var spanText = C().dateShort(sel.from) + " – " + C().dateShort(sel.to) + (woechentlich ? " · Wochenschlusskurse" : " · Tagesschlusskurse") + " · split-bereinigt";
+      var spanText = C().dateShort(sel.from) + " – " + C().dateShort(sel.to) + (woechentlich ? " · Wochenschlusskurse" : " · Tagesschlusskurse") + " · " + (europa ? state.detail.basisLabel + (state.europeSegments && state.europeSegments.length > 1 ? " · Kursreihe mit Lücken" : "") : "split-bereinigt");
       kopf = el("div", { class: "dx-chart-hero dx-chart-hero--c04", "data-range": z.id }, [
         el("div", { class: "dx-chart-hero-preis" }, [
           el("b", { class: "num", text: alsAngezeigt(tage.length ? tage[tage.length - 1][1] : letzter, waehrung) }),
@@ -1331,7 +1334,7 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
           el("span", { class: "dx-chart-hero-wort" })
         ]),
         el("div", { class: "dx-chart-hero-meta" }, [
-          frischeTages(state),
+          frischeTages(state, true),
           el("span", { class: "dx-chart-hero-vt dx-chart-hero-zr", text: (z.lang || z.wort) + " · seit " + String(sel.from).slice(8, 10) + "." + String(sel.from).slice(5, 7) + "." + String(sel.from).slice(0, 4) }),
           el("span", { class: "dx-chart-hero-span dv3-sr", text: "Kursverlauf " + z.wort + ": " + spanText })
         ])
@@ -1378,8 +1381,9 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
        wie ein halber Bildschirm. */
     var mass = chartMass(chartBox, mobil);
     if (dollarKopf) kopfMass(mass, chartBox, mobil);   /* die Browser-QA verlangt auf dem Telefon mindestens 180 px (Chart bleibt die Hauptfläche) */
-    var svgNode = (dollarKopf && gemeinsamerChart(sel.points.map(function (q) { return [String(q[0]).slice(0, 10), q[1]]; }), { width: mass.w, height: mass.h, label: state.detail.symbol + " " + z.wort, range: z.id }))
-      || MC.renderRange(sel.points, { width: mass.w, height: mass.h, symbol: state.detail.symbol, compact: !!dollarKopf,
+    /* Europa zeichnet mit Abschnitten (Lücken bleiben sichtbar offen); der gemeinsame Chart kennt keine Lücken. */
+    var svgNode = (!(europa && state.europeSegments && state.europeSegments.length > 1) && dollarKopf && gemeinsamerChart(sel.points.map(function (q) { return [String(q[0]).slice(0, 10), q[1]]; }), { width: mass.w, height: mass.h, label: state.detail.symbol + " " + z.wort, range: z.id }))
+      || MC.renderRange(sel.points, { width: mass.w, height: mass.h, symbol: state.detail.symbol, compact: !!dollarKopf && !europa,
                                                  range: z.id, label: z.wort, grain: woechentlich ? "weekly" : "daily",
                                                  segments: state.detail.region === 'EUROPE' ? state.europeSegments || undefined : undefined });
     if (svgNode && svgNode.getAttribute("data-scale") === "log") {
@@ -1419,9 +1423,15 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
     if (jahr.length >= 20) pillen.push("Hoch 12 Mon. " + alsAngezeigt(hoch, waehrung), "Tief 12 Mon. " + alsAngezeigt(tief, waehrung));
     pillen.filter(Boolean).forEach(function (t) { host.appendChild(el("span", { class: "dx-chart-pill num", text: t })); });
   }
-  function frischeTages(state) {
+  function frischeTages(state, kurz) {
     if (state.detail.region === "EUROPE") {
       var status = state.detail.freshness || "MISSING";
+      /* Kopf C04 (wie US „Schluss Freitag“): kurz mit Wochentag; die lange Lesart steht im Titel. */
+      if (kurz && ["CURRENT", "LAST_VALID_SESSION", "CURRENT_LAST_SESSION"].indexOf(status) >= 0 && /^\d{4}-\d\d-\d\d/.test(String(state.seriesAsOf || ""))) {
+        var tag = new Date(String(state.seriesAsOf).slice(0, 10) + "T12:00:00Z"), alt = (Date.now() - tag.getTime()) / 86400000;
+        return el("span", { class: "dx-live-label", "data-freshness": status, title: "Schluss " + C().dateShort(state.seriesAsOf) + " · letzter abgeschlossener Handelstag" }, [
+          document.createTextNode("Schluss " + (alt < 6 ? tag.toLocaleDateString("de-DE", { weekday: "long", timeZone: "UTC" }) : C().dateShort(state.seriesAsOf)))]);
+      }
       return el("span", { class: "dx-live-label", "data-freshness": status }, [
         document.createTextNode("Schluss " + C().dateShort(state.seriesAsOf) + " · " +
           (["CURRENT", "LAST_VALID_SESSION", "CURRENT_LAST_SESSION"].indexOf(status) >= 0 ? "letzter abgeschlossener Handelstag" : status === "DELAYED" ? "verzögert" : status === "STALE" ? "älterer Stand" : "Stand nicht bestätigt"))
@@ -1501,6 +1511,8 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
 
   /* Konzept „Reihe für Reihe“ (Entscheidung 7, Folie AX01): US-Aktien im Überblick mit Kopf C04 in Dollar. */
   function ueberblickUS(state) { return !!(state && state.detail && state.detail.region !== "EUROPE" && D.Overview && D.Reihen); }
+  /* Kopf C04, Zeitraum 1J zu Beginn und Pillen: US wie bisher, Europa, sobald die Seite die Kennzahlen der US-Form trägt (europe-detail.js). */
+  function ueberblickTitel(state) { return ueberblickUS(state) || !!(state && state.detail && state.detail.region === "EUROPE" && state.detail.europeDetailVersion && D.Overview && D.Reihen); }
 
   function zeichneIntraday(state, chartBox, paneHost, controls) {
     if (ueberblickUS(state) && global.VUDayChart && global.VUDayChart.mount) { tagG(state, chartBox, paneHost, controls); return; }

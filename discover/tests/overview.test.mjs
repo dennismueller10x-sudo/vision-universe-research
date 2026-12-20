@@ -84,7 +84,8 @@ test("OV9 ein Jahreswert: alle 12-Monats-Angaben der Titelseite sind derselbe Do
   const werte = new Set(((ks.map((k) => k[2] + k[4]).join(" ") + OV.story(NVDA)).match(/[−+]\d+,\d\s%(?=\sin 12 Monaten)/g) || []).map((w) => w.replace(/\s/g, " ")));
   assert.deepEqual([...werte], ["−4,4 %"]);
   const detail = readFileSync(new URL("../ui/detail.js", import.meta.url), "utf8");
-  assert.match(detail, /var dollarKopf = state\.detail\.region !== "EUROPE"/);
+  assert.match(detail, /var europa = state\.detail\.region === "EUROPE", dollarKopf = ueberblickTitel\(state\);/);
+  assert.match(detail, /if \(dollarKopf && !europa && anzeige\.punkte\.length >= 2/, "Euro daneben nur für US-Titel; Europa bleibt in der Börsenwährung");
   assert.match(detail, /dx-chart-hero-eur/);
   const css = readFileSync(new URL("../ui/overview.css", import.meta.url), "utf8");
   assert.match(css, /dx-chart-hero-preis>\.down\{background:#c4281c;color:#fff\}/, "Minus rot (#c4281c, Owner 11.11.2026)");
@@ -147,8 +148,8 @@ test("OV12 Aktienkopf C04 (Klickentwurf 17.11.2026): Kurs, Tagesbewegung, darunt
 
 test("OV13 Überblick startet mit 1J wie im Mockup (auch bei offener Börse); 1T trägt denselben Kopf C04 in Dollar", () => {
   const detail = readFileSync(new URL("../ui/detail.js", import.meta.url), "utf8");
-  assert.match(detail, /if \(state\.intraday && !\(loaded && ueberblickUS\(state\)\)\) state\.range = "1D";/);
-  assert.match(detail, /ueberblickUS\(state\) && leiste\.some\(function \(r\) \{ return r\.id === "1Y" && r\.available; \}\)\) \{\s*state\.rangeStarted = true; state\.range = "1Y";/);
+  assert.match(detail, /if \(state\.intraday && !\(loaded && ueberblickTitel\(state\)\)\) state\.range = "1D";/);
+  assert.match(detail, /ueberblickTitel\(state\) && leiste\.some\(function \(r\) \{ return r\.id === "1Y" && r\.available; \}\)\) \{\s*state\.rangeStarted = true; state\.range = "1Y";/);
   const intraday = detail.slice(detail.indexOf("function zeichneIntraday"), detail.indexOf("function staleSatzAusZustand") > 0 ? detail.indexOf("function staleSatzAusZustand") : undefined);
   assert.match(intraday, /dx-chart-hero dx-chart-hero--c04", "data-range": "1D"/);
   assert.match(intraday, /umgerechnet = \{ snap: snapNativ, waehrung: "USD" \}/, "1T im Überblick in Dollar");
