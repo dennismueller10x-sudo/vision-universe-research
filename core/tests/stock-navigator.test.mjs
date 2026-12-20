@@ -63,8 +63,18 @@ test("Kopf · Europa (Prüfung 29.11.2026): „Zurück“ und „Übersicht“ f
   assert.match(h, /class="vu-sothers-back" href="\/discover\/#\/c\/EUROPE\/all"[^>]*>.*Zurück zu den europäischen Aktien/);
   assert.doesNotMatch(h, /vu-sothers-pill--aktie|Diese Aktie in anderen Modulen/, "ohne anderes Modul keine Pille „Übersicht“ und keine Überschrift");
   const src = readFileSync(join(ROOT, "assets", "stock-navigator.js"), "utf8");
-  assert.match(src, /: EUROPE_HOME; \}/, "Europa hat keine Aktienzentrale: Ziel ist die Europa-Übersicht");
-  assert.match(src, /ctx\.region === "US" \? short \|\| ctx\.displaySymbol : "Europa"/, "Schaltfläche heißt „Europa · Übersicht“");
+  assert.match(src, /onEuropePage\(ctx, current\) \? EUROPE_HOME : SC\.page\(ctx\)/, "auf der Europa-Seite selbst: Ziel ist die Europa-Übersicht");
+  assert.match(src, /onEuropePage\(ctx, o\.current\) \? "Europa" : short \|\| ctx\.displaySymbol/, "Schaltfläche heißt dort „Europa · Übersicht“");
+});
+
+test("Europa-Phase 1 (Owner 20.12.2026): aus einem anderen Modul führen „Zurück“ und „Übersicht“ auf die Europa-Aktienseite", () => {
+  const ctx = SC.fromEurope({ securityId: "ref_SAP_DE_XETR", ticker: "SAP.DE", name: "SAP SE" });
+  assert.equal(SC.page(ctx), "/discover/#/s/EUROPE/ref_SAP_DE_XETR");
+  assert.equal(SC.page(SC.fromUs("NVDA")), "/aktie/#/NVDA");
+  const h = NAV.othersHtml(ctx, [], "quant", "SAP SE");
+  assert.match(h, /class="vu-sothers-back" href="\/discover\/#\/s\/EUROPE\/ref_SAP_DE_XETR"/);
+  assert.doesNotMatch(h, /c\/EUROPE\/all/);
+  assert.throws(() => SC.page({ region: "EUROPE", securityId: "../x" }), /INVALID_CONTEXT/);
 });
 
 test("Börsenname lesbar (Prüfung 29.11.2026): eine Quelle für die Beschriftung europäischer Handelsplätze", () => {
@@ -145,8 +155,9 @@ test("Kopf (Klickentwurf 17.11.2026) · großer Kurs mit Pille, darunter die Sch
   assert.match(css, /:root:not\(\[data-theme=dark\]\) \.vu-shead--k2/, "helles Design");
   assert.match(css, /\.vu-shead--k2\.vu-shead--k2 \.vu-shead-price\[data-direction=down\] \.vu-shead-change\{background:#c4281c;color:#fff\}/, "Minus rot (Owner 06.11.2026)");
   const src = readFileSync(join(ROOT, "assets", "stock-navigator.js"), "utf8");
-  assert.match(src, /class="vu-shead-home" href="' \+ esc\(aktieHref\(ctx\)\)/, "kleine Schaltfläche zur Aktienzentrale (Owner 18.11.2026)");
+  assert.match(src, /class="vu-shead-home" href="' \+ esc\(aktieHref\(ctx, o\.current\)\)/, "kleine Schaltfläche zur Aktienzentrale (Owner 18.11.2026)");
   assert.match(src, /history\.back\(\)/, "Pfeil: zurück, woher ich kam");
-  assert.match(src, /return ctx\.region === "US" \? "\/aktie\/#\/" \+ encodeURIComponent\(ctx\.ticker\)/);
+  assert.match(src, /: SC\.page\(ctx\); \}/, "Ziel ist die Aktienseite aus StockContext.page");
+  assert.equal(SC.page(SC.fromUs("NVDA")), "/aktie/#/NVDA", "US: Aktienzentrale /aktie/#/<T>");
   assert.doesNotMatch(src.slice(src.indexOf("function head(")), /vu-shead-nav/, "keine Reiterleiste im Kopf");
 });

@@ -241,7 +241,11 @@
   /* Prüfung 29.11.2026: Europa hat keine Aktienzentrale; das Ziel war die gerade offene Discover-Seite. „Zurück“ und
      „Übersicht“ führen dort zur Europa-Übersicht (der Pfeil weiter zuerst dorthin, woher man kam). */
   var EUROPE_HOME = "/discover/#/c/EUROPE/all";
-  function aktieHref(ctx) { return ctx.region === "US" ? "/aktie/#/" + encodeURIComponent(ctx.ticker) : EUROPE_HOME; }
+  /* Europa-Phase 1 (Owner 20.12.2026, „nahtlos in das gesamte Universum“): Ziel ist die Aktienseite des Listings
+     (StockContext.page: US /aktie/#/<T>, Europa /discover/#/s/EUROPE/<securityId>). Nur auf der Europa-Aktienseite selbst
+     (Discover) bleibt es die Europa-Übersicht, damit kein Ziel die gerade offene Seite ist. */
+  function onEuropePage(ctx, current) { return ctx.region !== "US" && (!current || perspectiveOf(current) === "discover"); }
+  function aktieHref(ctx, current) { return onEuropePage(ctx, current) ? EUROPE_HOME : SC.page(ctx); }
   var HOME = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>';
   function othersHtml(ctx, states, current, name) {
     var cur = perspectiveOf(current), by = {}, nm = shortName(name || ctx.name || ctx.displaySymbol || "");
@@ -251,15 +255,15 @@
       return '<a class="vu-sothers-pill" href="' + esc(by[p].href) + '" data-module="' + esc(p) + '"><span class="vu-sothers-hud"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="' + SPRITE + esc(m.icon) + '"/></svg></span>' + esc(m.plain || m.label) + "</a>";
     });
     /* Owner 18.11.2026: „Übersicht“ (die Aktienzentrale /aktie/#/<T>) steht als erste Pille; am Ende eine Karte zurück dorthin. */
-    if (ctx.region !== "US") {
+    if (onEuropePage(ctx, current)) {
       /* Europa: kein anderes Modul führt den Titel (StockContext.ROUTABLE); ohne Pillen entfällt die Überschrift. */
       return (pills.length ? '<h2 class="vu-sothers-h">Diese Aktie in anderen Modulen</h2><div class="vu-sothers-list">' + pills.join("") + "</div>" : "") +
-        '<a class="vu-sothers-back" href="' + esc(aktieHref(ctx)) + '" data-module="europa"><span class="vu-sothers-back-ic">' + HOME + '</span><span class="vu-sothers-back-t"><b>Zurück zu den europäischen Aktien</b><span>alle Titel aus Europa auf einen Blick</span></span>' +
+        '<a class="vu-sothers-back" href="' + esc(EUROPE_HOME) + '" data-module="europa"><span class="vu-sothers-back-ic">' + HOME + '</span><span class="vu-sothers-back-t"><b>Zurück zu den europäischen Aktien</b><span>alle Titel aus Europa auf einen Blick</span></span>' +
         '<svg class="vu-sothers-back-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>';
     }
-    pills.unshift('<a class="vu-sothers-pill vu-sothers-pill--aktie" href="' + esc(aktieHref(ctx)) + '" data-module="aktie"><span class="vu-sothers-ic">' + HOME + "</span>Übersicht</a>");
+    pills.unshift('<a class="vu-sothers-pill vu-sothers-pill--aktie" href="' + esc(aktieHref(ctx, current)) + '" data-module="aktie"><span class="vu-sothers-ic">' + HOME + "</span>Übersicht</a>");
     return '<h2 class="vu-sothers-h">Diese Aktie in anderen Modulen</h2><div class="vu-sothers-list">' + pills.join("") + "</div>" +
-      '<a class="vu-sothers-back" href="' + esc(aktieHref(ctx)) + '" data-module="aktie"><span class="vu-sothers-back-ic">' + HOME + '</span><span class="vu-sothers-back-t"><b>Zurück zur ' + esc(nm) + "-Übersicht</b><span>alle Module auf einen Blick</span></span>" +
+      '<a class="vu-sothers-back" href="' + esc(aktieHref(ctx, current)) + '" data-module="aktie"><span class="vu-sothers-back-ic">' + HOME + '</span><span class="vu-sothers-back-t"><b>Zurück zur ' + esc(nm) + "-Übersicht</b><span>alle Module auf einen Blick</span></span>" +
       '<svg class="vu-sothers-back-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>';
   }
   /**
@@ -293,8 +297,8 @@
     var meta = subLine(full, short, ctx.displaySymbol, o.exchange).map(esc).join(" · ");
     /* Owner 18.11.2026: Pfeil = zurück, woher ich kam (ohne Verlauf: Aktienzentrale); daneben die kleine grüne Schaltfläche
        „⌂ <Name> · Übersicht“, die immer in die Aktienzentrale /aktie/#/<T> führt, und klein, in welchem Modul man ist. */
-    wrap.innerHTML = '<div class="vu-shead-top"><a class="vu-shead-back" href="' + esc(aktieHref(ctx)) + '" aria-label="Zurück"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>' +
-      '<a class="vu-shead-home" href="' + esc(aktieHref(ctx)) + '">' + HOME + '<span class="vu-shead-home-n">' + esc(ctx.region === "US" ? short || ctx.displaySymbol : "Europa") + "</span><span>· Übersicht</span></a>" +
+    wrap.innerHTML = '<div class="vu-shead-top"><a class="vu-shead-back" href="' + esc(aktieHref(ctx, o.current)) + '" aria-label="Zurück"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>' +
+      '<a class="vu-shead-home" href="' + esc(aktieHref(ctx, o.current)) + '">' + HOME + '<span class="vu-shead-home-n">' + esc(onEuropePage(ctx, o.current) ? "Europa" : short || ctx.displaySymbol) + "</span><span>· Übersicht</span></a>" +
       (m ? '<span class="vu-shead-mod">in <b>' + esc(m.plain || m.label) + "</b></span>" : "") + "</div>" +
       '<div class="vu-shead-id">' + logoHtml(o) + '<div class="vu-shead-names"><h1 class="vu-shead-name">' + esc(short || ctx.displaySymbol) + "</h1>" +
       '<p class="vu-shead-meta">' + meta + "</p></div>" + '<div class="vu-shead-actions"></div></div>' +

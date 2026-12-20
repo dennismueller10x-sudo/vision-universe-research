@@ -187,6 +187,9 @@ for (const q of quarterList()) {
   await streamTsv(zipPath, m("REGISTRANT"), (r) => { if (acc.has(r.ACCESSION_NUMBER)) regs.set(r.ACCESSION_NUMBER, { cik: r.CIK, name: r.REGISTRANT_NAME, lei: r.LEI }); });
   // 4. Holdings
   const rowsByAcc = new Map(), holdingAcc = new Map();
+  /* Emittenten-LEI (ISO 17442) fuer die Europa-Zuordnung nach einem ISIN-Wechsel (build-etf-intelligence.mjs, H.matchEurope);
+     "N/A" und Vorzugsaktien (ASSET_CAT EP) ohne LEI - ein Vorzug wird nie ueber den Emittenten der Stammaktie zugeordnet. */
+  const lei20 = (x) => { const v = String(x || "").trim().toUpperCase(); return /^[A-Z0-9]{18}[0-9]{2}$/.test(v) ? v : null; };
   let hRows = 0;
   await streamTsv(zipPath, m("FUND_REPORTED_HOLDING"), (r) => {
     if (!acc.has(r.ACCESSION_NUMBER)) return;
@@ -198,7 +201,7 @@ for (const q of quarterList()) {
     const row = { sourceRowId: r.HOLDING_ID, holdingName: (addTitle ? nm + " – " + ti : nm || ti) || null,
       issuerName: r.ISSUER_NAME, holdingCusip: F.cleanId("cusip", r.ISSUER_CUSIP), weight: r.PERCENTAGE, assetType: r.ASSET_CAT || r.OTHER_ASSET, derivativeType: r.DERIVATIVE_CAT,
       marketValue: val, marketValueCurrency: null, shares: r.UNIT === "NS" ? r.BALANCE : null, principal: r.UNIT === "PA" ? r.BALANCE : null, currency: r.CURRENCY_CODE,
-      country: r.INVESTMENT_COUNTRY, issuerType: r.ISSUER_TYPE, payoff: r.PAYOFF_PROFILE, issuerLei: r.ISSUER_LEI };
+      country: r.INVESTMENT_COUNTRY, issuerType: r.ISSUER_TYPE, payoff: r.PAYOFF_PROFILE, issuerLei: r.ASSET_CAT === "EP" ? null : lei20(r.ISSUER_LEI) };
     let list = rowsByAcc.get(r.ACCESSION_NUMBER); if (!list) rowsByAcc.set(r.ACCESSION_NUMBER, (list = []));
     list.push(row); holdingAcc.set(r.HOLDING_ID, row); hRows++;
   });
