@@ -10,7 +10,7 @@
   root.VUDiscover=root.VUDiscover||{};root.VUDiscover.EuropeProduct=api;
 })(typeof globalThis!=='undefined'?globalThis:this,function(Contract,detailEngine){
   'use strict';
-  const VERSION='discover-europe-product-2.2.0';
+  const VERSION='discover-europe-product-2.3.0';
   const QUANT_MISSING='Quant-Analyse für dieses Wertpapier noch nicht verfügbar.';
   const TECHNICAL_MISSING='Technische Analyse für dieses Wertpapier noch nicht verfügbar.';
   /* Freigabe je Aktie (core/europe-publication-isolation.js): eine nicht freigegebene Aktie wird mit Grundklasse gekennzeichnet, nie mit Kurs. */
@@ -26,6 +26,11 @@
   const discoverBasis=r=>r.discoverPriceBasis||r.priceBasis;
   /* FISCAL_ADJUSTED_CLOSE: ganze Reihe aus der zweiten Quelle (Fiscal.ai), dort um Dividenden und Kapitalmaßnahmen bereinigt, nur Schlusskurs. */
   const basisLabel=basis=>basis==='CANONICAL_SPLIT_ADJUSTED'?'split-bereinigt · kanonisch geprüft':basis==='FISCAL_ADJUSTED_CLOSE'?'bereinigt (Dividenden und Kapitalmaßnahmen) aus einer zweiten Quelle':'unbereinigt';
+  /* Europa in Euro (Owner 20.12.2026: „Und die Europa Aktien würde ich konsequent in Euro umrechnen. Dollar würde ich nur bei us Aktien
+     verwenden“). Die Daten bleiben in der Börsenwährung (CHF, DKK, SEK, GBX …); umgerechnet wird erst hier, für die Anzeige, über den
+     zentralen FX-Layer (opts.fx.series -> VUFx.Bootstrap.regionSeries: EZB-Referenzkurs je Tag, GBX -> GBP über die Registry).
+     Eine Euro-Aktie geht unverändert durch. Gelingt die Umrechnung nicht vollständig, bleibt die Aktie in ihrer Börsenwährung. */
+  const convertedLabel=from=>'umgerechnet aus '+(from==='GBX'?'GBX (Pence)':from)+' · EZB-Referenzkurs je Tag';
   function create(options){
     const opts=options||{},client=opts.client,watch=opts.watchlist;
     const audience=opts.audience||'public',privatePreview=audience==='research'&&opts.privateResearch===true;
@@ -36,6 +41,20 @@
     if(!watch||['add','save','reload','remove','values'].some(name=>typeof watch[name]!=='function'))throw Error('EUROPE_CANONICAL_WATCHLIST_REQUIRED');
     if(!Array.isArray(opts.securityRefs))throw Error('EUROPE_CANONICAL_REFERENCES_REQUIRED');
     const refs=new Map(),cache=new Map(),blocked=new Map(),indexes=opts.indexes&&typeof opts.indexes==='object'?opts.indexes:{};
+    const fx=opts.fx&&typeof opts.fx.series==='function'?opts.fx:null,views=new Map();
+    /** Reihe {points, segments} in Euro; null = unverändert (Euro-Aktie, kein FX-Layer, Umrechnung unvollständig). */
+    async function inEuro(series,currency){
+      if(!fx||!currency||currency==='EUR'||!series||!Array.isArray(series.points)||!series.points.length)return null;
+      const last=series.points[series.points.length-1],key=currency+'\n'+series.points.length+'\n'+series.points[0][0]+'\n'+last[0]+'\n'+last[1];
+      if(!views.has(key))views.set(key,Promise.resolve().then(()=>fx.series(series.points,currency)).then(r=>{
+        if(!r||r.available!==true||!Array.isArray(r.points)||r.points.length!==series.points.length||r.points.some((p,n)=>!p||p[0]!==series.points[n][0]||!(p[1]>0)))return null;
+        const at=new Map(r.points.map(p=>[p[0],p[1]]));
+        return {points:r.points.map(p=>[p[0],p[1]]),segments:Array.isArray(series.segments)?series.segments.map(seg=>seg.map(p=>[p[0],at.get(p[0])])):undefined,
+          currency:r.displayCurrency,originalCurrency:r.quoteUnit||currency,fx:{method:r.fxMethod,lastRate:r.lastRate||null,source:'EZB-Referenzkurse'}};
+      }).catch(()=>null).then(v=>{if(!v)views.delete(key);return v;}));
+      return views.get(key);
+    }
+    async function view(data){return inEuro({points:data.chart.data.points,segments:data.chart.data.segments},data.identity.currency);}
     (Array.isArray(opts.blocked)?opts.blocked:[]).forEach(b=>{if(b&&typeof b.securityId==='string'&&REASONS[b.reasonClass])blocked.set(b.securityId,b.reasonClass);});
     opts.securityRefs.forEach(value=>{
       const id=typeof value==='string'?value:value&&value.securityId;
@@ -109,17 +128,25 @@
       }
       return available({...copy(old),readiness:current.readiness});
     }
-    function projection(data){
-      const i=data.identity,r=data.readiness,price=data.price;
+    function projection(data,eur){
+      const i=data.identity,r=data.readiness,native=data.price;
+      let price=native,points=data.chart.data.points,segments=data.chart.data.segments||[data.chart.data.points],currency=i.currency;
+      if(eur){
+        const n=eur.points.length,prev=n>1?eur.points[n-2][1]:null;
+        price=Object.assign({},native,{close:eur.points[n-1][1],previousClose:prev,currency:eur.currency,
+          changePercent:native.changePercent===null||prev===null?native.changePercent:Math.round((eur.points[n-1][1]/prev-1)*1e6)/1e4});
+        points=eur.points;segments=eur.segments||[eur.points];currency=eur.currency;
+      }
       const stock=Contract.normalizeStock({symbol:i.ticker,securityId:i.securityId,instrumentId:i.instrumentId,companyName:i.name,
-        universeId:'EUROPE',dataMode:'real',currency:i.currency,exchange:i.exchange||i.mic,price:price.close,changePercent:price.changePercent});
+        universeId:'EUROPE',dataMode:'real',currency,exchange:i.exchange||i.mic,price:price.close,changePercent:price.changePercent});
       return Object.assign(stock,{region:'EUROPE',companyId:i.companyId,listingId:i.listingId,country:i.country,isin:i.isin,
         europeRef:refs.get(i.securityId),href:href(i.securityId),logoKey:data.logoKey,universeLabel:'Europäische Aktien',
         scores:{leadership:null,momentum:null,relativeStrength:null,breakout:null},ranks:{},
         cardFundamentals:i.cardFundamentals||{status:'MISSING',metrics:[],marketCap:null},homeCardQuality:i.homeCardQuality||{},fundamentals:{available:false,message:'Für dieses Wertpapier liegen noch keine vollständig geprüften und zugeordneten Fundamentaldaten vor.'},
         technicalIntelligence:{layers:{}},quantAvailable:false,technicalAvailable:false,quantMessage:QUANT_MISSING,technicalMessage:TECHNICAL_MISSING,
-        why:[],indexMemberships:[],readiness:r,discoveryEligible:true,asOf:price.date,priceBasis:price.basis,basisLabel:basisLabel(price.basis),
-        priceSeries:{status:'CALCULATED',source:'vu-core-europe',priceSeriesType:price.basis,range:'1Y',asOf:price.date,points:copy(data.chart.data.points),segments:copy(data.chart.data.segments||[data.chart.data.points])},
+        why:[],indexMemberships:[],readiness:r,discoveryEligible:true,asOf:price.date,priceBasis:price.basis,basisLabel:basisLabel(price.basis)+(eur?' · '+convertedLabel(eur.originalCurrency):''),
+        ...(eur?{originalCurrency:eur.originalCurrency,fxConversion:copy(eur.fx),nativeClose:{date:native.date,value:native.close,currency:i.currency}}:{}),
+        priceSeries:Object.assign({status:'CALCULATED',source:'vu-core-europe',priceSeriesType:price.basis,range:'1Y',asOf:price.date},eur?{currency}:{},{points:copy(points),segments:copy(segments)}),
         chartStatus:r.CHART,freshness:r.discoverFreshness||price.freshness,sessionLag:r.sessionLag??null,provenance:price.provenance,privatePreview,
         series:{source:'vu-core-europe',ref:refs.get(i.securityId),priceSeriesType:price.basis},
         disclaimer:privatePreview?'Private Recherche-Vorschau · nicht öffentlich freigegeben.':'Informationen zur eigenen Recherche. Keine Anlageempfehlung.'});
@@ -142,9 +169,9 @@
       const found=await admitted(id);
       if(found.state==='AVAILABLE'){
         /* Kennzahlen, Klartext und Indizes wie auf der US-Seite (nur die Aktienseite; Karten und Listen bleiben unverändert). */
-        const base=projection(found.data),E=detailEngine();
+        const eur=await view(found.data),base=projection(found.data,eur),E=detailEngine();
         let data=base;
-        if(E&&typeof E.enrich==='function'){try{data=E.enrich(base,{points:found.data.chart.data.points,provenance:found.data.chart.data.provenance||null,indexes:Array.isArray(indexes[id])?indexes[id]:[]});}catch(_){data=base;}}
+        if(E&&typeof E.enrich==='function'){try{data=E.enrich(base,{points:eur?eur.points:found.data.chart.data.points,provenance:found.data.chart.data.provenance||null,indexes:Array.isArray(indexes[id])?indexes[id]:[]});}catch(_){data=base;}}
         return available(data,found.data.price.date);
       }
       const notice=await anyAdmitted()?await withheld(id):null;return notice?Object.assign(found,{reason:blocked.has(id)?'PUBLICATION_BLOCKED':found.reason,withheld:notice}):found;
@@ -153,17 +180,21 @@
       if(!ref||ref.region!=='EUROPE'||ref.listingId)return unavailable('PRIMARY_EUROPE_CANONICAL_REFERENCE_REQUIRED');
       const found=await admitted(ref.securityId);if(found.state!=='AVAILABLE')return found;
       const range=seriesOptions&&seriesOptions.range||'1Y';
-      if(range==='1Y')return available(copy(found.data.chart.data),found.data.chart.asOf);
+      /* Wie die Aktienseite: in Euro, mit dem Kurs je Tag; die Börsenwährung steht in originalCurrency. */
+      const euro=async(d,asOf)=>{const eur=await inEuro({points:d.points,segments:d.segments},found.data.identity.currency),out=copy(d);
+        if(eur){out.points=eur.points;if(eur.segments)out.segments=eur.segments;out.currency=eur.currency;out.quoteUnit=eur.currency;out.originalCurrency=eur.originalCurrency;out.fxConversion=copy(eur.fx);}
+        return available(out,asOf);};
+      if(range==='1Y')return euro(found.data.chart.data,found.data.chart.asOf);
       const result=await client.getPriceSeries(refs.get(ref.securityId),{range,basis:discoverBasis(found.data.readiness)});
       const current=await permission(ref.securityId);if(current.error)return current.error;
-      return meaningful(result,found.data.identity,current.readiness)?available(copy(result.data),result.asOf):unavailable('MEANINGFUL_CANONICAL_CHART_REQUIRED');
+      return meaningful(result,found.data.identity,current.readiness)?euro(result.data,result.asOf):unavailable('MEANINGFUL_CANONICAL_CHART_REQUIRED');
     }
     async function browse(page){
       const offset=page&&page.offset!==undefined?page.offset:0,limit=page&&page.limit!==undefined?page.limit:refs.size;
       if(!Number.isInteger(offset)||offset<0||!Number.isInteger(limit)||limit<1||limit>5000)throw Error('INVALID_EUROPE_PAGE');
       /* Optionale Auswahl (z. B. Deutschland): nur bekannte IDs, in der Reihenfolge der Referenzen. */const pick=page&&Array.isArray(page.ids)?new Set(page.ids):null,pool=Array.from(refs.keys()).filter(id=>!pick||pick.has(id)),ids=pool.slice(offset,offset+limit),rows=new Array(ids.length);let next=0;
       const held=new Array(ids.length);
-      await Promise.all(Array.from({length:Math.min(6,ids.length)},async()=>{while(next<ids.length){const n=next++;const found=blocked.has(ids[n])?null:await admitted(ids[n]);if(found&&found.state==='AVAILABLE')rows[n]=projection(found.data);else held[n]=ids[n];}}));
+      await Promise.all(Array.from({length:Math.min(6,ids.length)},async()=>{while(next<ids.length){const n=next++;const found=blocked.has(ids[n])?null:await admitted(ids[n]);if(found&&found.state==='AVAILABLE')rows[n]=projection(found.data,await view(found.data));else held[n]=ids[n];}}));
       const cards=rows.filter(Boolean);
       // Global "nicht verfügbar" nur, solange keine einzige Aktie freigegeben ist; sonst Kennzeichnung je Aktie.
       if(!cards.length&&!(await anyAdmitted()))return unavailable('DISPLAY_RIGHTS_OR_DISCOVER_GATE_CLOSED');
