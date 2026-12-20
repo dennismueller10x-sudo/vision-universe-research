@@ -71,10 +71,26 @@
 
      Ohne Zeitangabe wird NICHT umgerechnet. Der richtige Dollarbetrag
      ist besser als ein Euro-Betrag zum falschen Kurs (§39). */
+  /* EUROPA IN EURO (Owner 20.12.2026: „Und die Europa Aktien würde ich konsequent in Euro umrechnen. Dollar würde ich nur bei
+     us Aktien verwenden“). Die Spuren und Bewertungszeilen unten nennen "USD" als Einheit, weil sie fuer die US-Datei gebaut
+     sind. Auf einer europaeischen Aktienseite steht dort die Berichtswaehrung der Datei (units, z. B. EUR; Qiagen USD), und
+     Ziel ist immer Euro, auch wenn oben Dollar gewaehlt ist (Registry.displayCurrencyForRegion). US-Seiten: unveraendert. */
+  var rahmen = { quelle: null, ziel: null };
+  function setzeRahmen(detail) {
+    rahmen = { quelle: null, ziel: null };
+    if (!detail || detail.region !== "EUROPE") return;
+    var u = (detail.fundamentals && detail.fundamentals.units) || {}, R = (typeof VUFx !== "undefined" && VUFx) ? VUFx.Registry : null;
+    var erste = ["revenue", "net_income", "total_assets", "operating_cash_flow"].map(function (k) { return u[k]; }).filter(function (x) { return typeof x === "string" && x !== "shares"; })[0];
+    rahmen.quelle = erste ? String(erste).split("/")[0] : null;
+    rahmen.ziel = R && R.displayCurrencyForRegion ? R.displayCurrencyForRegion("EUROPE") : "EUR";
+  }
   function inAnzeigewaehrung(v, unit, zeit, metricId, kontext) {
     var aus = { value: v, currency: nativeWaehrung(unit) };
     var L = (typeof VUFx !== "undefined" && VUFx) ? VUFx.layer : null;
+    if (rahmen.ziel && aus.currency === rahmen.ziel) return aus;
     if (!L || !zeit || !zeit.end) return aus;
+    var ziel = rahmen.ziel ? { displayCurrency: rahmen.ziel } : null;
+    if (ziel && unit) ziel.unit = unit;
     var m = kontext
       /* Ein ausdruecklicher Kontext schlaegt die Kennzahlklasse.
 
@@ -83,10 +99,12 @@
          unter dem Waehrungswechsel nicht bewegen. Das tut es nur, wenn
          Zaehler und Nenner mit DEMSELBEN Kurs desselben Tages
          umgerechnet werden. */
-      ? L.money(v, aus.currency, zeit.end, kontext, { unit: unit })
+      ? L.money(v, aus.currency, zeit.end, kontext, ziel || { unit: unit })
       : (metricId
-          ? L.metric({ metricId: metricId, value: v, currency: aus.currency, unit: unit,
-                       periodStart: zeit.start || null, periodEnd: zeit.end })
+          ? (ziel ? L.metric({ metricId: metricId, value: v, currency: aus.currency, unit: unit,
+                               periodStart: zeit.start || null, periodEnd: zeit.end }, ziel)
+                  : L.metric({ metricId: metricId, value: v, currency: aus.currency, unit: unit,
+                               periodStart: zeit.start || null, periodEnd: zeit.end }))
           : null);
     if (m && m.conversionAvailable && m.display && isNum(m.display.value)) {
       return { value: m.display.value, currency: m.display.currency };
@@ -94,6 +112,7 @@
     return aus;
   }
   function nativeWaehrung(unit) {
+    if (rahmen.quelle && unit !== "shares") return rahmen.quelle;
     return (typeof unit === "string" && unit.indexOf("/") > 0) ? unit.split("/")[0] : (unit || "USD");
   }
 
@@ -185,6 +204,7 @@
 
   /* -------------------------------------------------- DAMALS VS. HEUTE */
   function damalsHeute(detail) {
+    setzeRahmen(detail);
     var f = detail.fundamentals;
     if (!f || !f.available) return null;
     var c = f.compare;
@@ -349,6 +369,7 @@
   }
 
   function journey(detail) {
+    setzeRahmen(detail);
     var f = detail.fundamentals;
     if (!f || !f.available) return null;
     var j = f.journey;
@@ -454,6 +475,7 @@
      Tippen zeigt die Spur in der Journey. Alles Weitere hinter "Weitere
      Kennzahlen". Nichts wird weggelassen, es wird nur geordnet. */
   function heute(detail) {
+    setzeRahmen(detail);
     var f = detail.fundamentals;
     if (!f || !f.available) return null;
     var l = f.latest;
@@ -598,6 +620,7 @@
      "nur eingeschraenkt aussagekraeftig", und die Umsatz-Sicht kommt zuerst. */
   var BEWERTUNG_SANITY = { maxPe: 75, minNetMargin: 0.03 };
   function bewertung(detail) {
+    setzeRahmen(detail);
     var f = detail.fundamentals;
     if (!f || !f.available) return null;
     var v = f.valuation;

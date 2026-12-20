@@ -79,6 +79,45 @@
     return /^[A-Z]{3}$/.test(c) ? c : null;
   }
 
+  /* NOTIERUNGSEINHEITEN IN UNTEREINHEITEN (Europa in Euro, 20.12.2026).
+
+     London notiert in Pence (GBX, auch "GBp"), Johannesburg in Cent (ZAc),
+     Tel Aviv in Agorot (ILA). Das ist keine Waehrung, sondern eine Einheit
+     der Waehrung: 1 GBX = 1/100 GBP. Die Teilung ist deshalb eine
+     Einheitenumrechnung und steht hier, im Core - nicht als "/ 100" in
+     einer Oberflaeche. Gross- und Kleinschreibung zaehlen: "GBp" ist
+     Pence, "GBP" ist Pfund. */
+  var QUOTE_UNITS = {
+    GBX: { currency: "GBP", divisor: 100 }, GBp: { currency: "GBP", divisor: 100 }, GBx: { currency: "GBP", divisor: 100 },
+    ZAc: { currency: "ZAR", divisor: 100 }, ZAC: { currency: "ZAR", divisor: 100 },
+    ILA: { currency: "ILS", divisor: 100 }, ILa: { currency: "ILS", divisor: 100 }
+  };
+
+  /**
+   * Notierungseinheit -> Waehrung und Teiler.
+   * quoteUnit("GBX") = { unit: "GBX", currency: "GBP", divisor: 100 };
+   * quoteUnit("CHF") = { unit: "CHF", currency: "CHF", divisor: 1 }; unbekannt -> null.
+   */
+  function quoteUnit(code) {
+    if (typeof code !== "string") return null;
+    var raw = code.trim(), minor = QUOTE_UNITS[raw];
+    if (minor) return { unit: raw.toUpperCase() === "GBP" ? "GBX" : raw.toUpperCase(), currency: minor.currency, divisor: minor.divisor };
+    var c = normalize(raw);
+    return c ? { unit: c, currency: c, divisor: 1 } : null;
+  }
+
+  /* ANZEIGEWAEHRUNG JE REGION (Owner 20.12.2026: „Und die Europa Aktien
+     würde ich konsequent in Euro umrechnen. Dollar würde ich nur bei us
+     Aktien verwenden“; „Falls jemand den us Dollar Schalter betätigt bei
+     den Euro Aktien dann bleibt halt einfach Euro stehen.“).
+
+     Europaeische Aktien zeigen immer Euro, gleich welche Anzeigewaehrung
+     gewaehlt ist. Fuer jede andere Region gilt die gewaehlte. */
+  var REGION_DISPLAY_CURRENCY = { EUROPE: "EUR" };
+  function displayCurrencyForRegion(region, preferred) {
+    return REGION_DISPLAY_CURRENCY[region] || normalize(preferred) || null;
+  }
+
   function isKnown(code) { return !!KNOWN[normalize(code)]; }
   function meta(code) { return KNOWN[normalize(code)] || null; }
 
@@ -232,6 +271,8 @@
     DISPLAY_CURRENCIES: DISPLAY_CURRENCIES,
     DEFAULT_DISPLAY_CURRENCY: DEFAULT_DISPLAY_CURRENCY,
     normalize: normalize, isKnown: isKnown, meta: meta,
+    quoteUnit: quoteUnit, REGION_DISPLAY_CURRENCY: REGION_DISPLAY_CURRENCY,
+    displayCurrencyForRegion: displayCurrencyForRegion,
     tradingCurrency: tradingCurrency,
     reportingCurrency: reportingCurrency,
     nativeCurrency: nativeCurrency,

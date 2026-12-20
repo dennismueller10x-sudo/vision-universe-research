@@ -58,7 +58,7 @@
     var count = h('p', { class: 'sc-note sc-eucount', role: 'status' }), slot = h('div');
     main.append(h('label', { class: 'sc-eufind' }, [svg('<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>'), find]), chips, count, slot,
       h('footer', { class: 'sc-foot' }, [h('details', { class: 'vu-dm sc-dm' }, [h('summary', {}, ['Daten & Methodik ', h('small', { text: 'Schluss ' + dateDe(data.asOf) })]),
-        h('p', { text: rows.length + ' Aktien an zehn Börsen · Schluss ' + dateDe(data.asOf) + ' · Kurse in Landeswährung, unbereinigt.' }),
+        h('p', { text: rows.length + ' Aktien an zehn Börsen · Schluss ' + dateDe(data.asOf) + ' · Kurse in Euro (andere Börsenwährungen mit dem EZB-Referenzkurs des Tages umgerechnet), unbereinigt.' }),
         h('p', { text: 'Leere Felder (–) sind Absicht: Ein Wert steht nur, wenn mindestens 90 % der Börsentage im Fenster einen Schlusskurs haben ' +
           '(Kursveränderung: zusätzlich am ersten und letzten Tag; 52-Wochen-Hoch: 252 Börsentage; 50-Tage-Linie: 45 von 50 Tagen). Ein Sprung über 40 % zwischen zwei Schlüssen macht den Wert leer, weil die Kurse unbereinigt sind (möglicher Split). Lücken werden nie aufgefüllt.' }),
         stale ? h('p', { text: stale + ' Aktien sind nicht aufgeführt, weil ihr letzter Schluss mehr als drei Börsentage zurückliegt.' }) : null]),
@@ -78,7 +78,10 @@
       var body = h('tbody', {}, list.slice(0, 500).map(function (r) {
         var tr = h('tr', { 'data-security-id': r.securityId, onclick: function (e) { if (!e.target.closest('a')) global.location.href = r.href; } }, [
           h('td', { style: 'white-space:normal;min-width:120px;max-width:150px' }, [h('a', { href: r.href }, [h('b', { text: r.name, style: 'overflow-wrap:anywhere' })]), h('span', { text: r.ticker + ' · ' + r.mic })])
-        ].concat(COLS.map(function (c) { var v = r[c.id]; return h('td', { class: c.pct ? sign(v) : null, text: c.money ? money(v, r.currency) : pct(v) }); })));
+        ].concat(COLS.map(function (c) { var v = r[c.id];
+          /* Europa in Euro (20.12.2026): umgerechnete Kurse tragen die Börsenwährung klein darunter („aus CHF“). */
+          if (c.money && r.originalCurrency && v !== null) return h('td', { title: 'Umgerechnet aus ' + r.originalCurrency + ' mit dem EZB-Referenzkurs des Tages' }, [money(v, r.currency), h('small', { class: 'sc-muted', style: 'display:block;font-size:11px', text: 'aus ' + r.originalCurrency })]);
+          return h('td', { class: c.pct ? sign(v) : null, text: c.money ? money(v, r.currency) : pct(v) }); })));
         return tr;
       }));
       slot.replaceChildren(h('div', { class: 'sc-tablewrap', role: 'region', 'aria-label': 'Europäische Aktien, horizontal scrollbar', tabindex: '0' },
