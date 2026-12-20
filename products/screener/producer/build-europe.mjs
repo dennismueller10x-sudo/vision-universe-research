@@ -10,6 +10,7 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import { ecbEuroLayer, DATA_BRANCH_REF, FX_DIR, fetchDataBranch } from '../../../scripts/market/lib/europe-eur-layer.mjs';
+import { attachFundamentals } from './europe-fundamentals.mjs';
 
 const require = createRequire(import.meta.url);
 const Calendar = require('../../../core/europe-exchange-calendar.js');
@@ -104,6 +105,9 @@ export async function buildEurope({ root = process.cwd(), fx: fxIn } = {}) {
       ...(cmp ? { dax: cmp } : {}),
     });
   }
+  /* Geschaeftszahlen aus Fiscal.ai (Projektionen unter discover/data/europe/fundamentals), Betraege in Euro: Spalten wie im
+     US-Universum (europe-fundamentals.mjs). Owner 20.12.2026. */
+  const fundamentals = await attachFundamentals(rows, { root, fx });
   const asOf = rows.map((r) => r.asOf).sort().at(-1) || null;
   const filled = Object.fromEntries(FIELDS.map((f) => [f, rows.filter((r) => r[f] !== null).length]));
   return {
@@ -111,7 +115,7 @@ export async function buildEurope({ root = process.cwd(), fx: fxIn } = {}) {
     blocked: blocked.size, basis: 'RAW_UNADJUSTED', rule: Metrics.RULE, metricsVersion: Metrics.VERSION,
     catalogSha256: manifest.catalog?.sha256 || null, coverage: filled, emptyReasons: reasons,
     currency: { display: 'EUR', convertedFromOther: converted, keptInListingCurrency: nativeKept, fxSource: 'EZB-Referenzkurse je Tag (quant/data/market/fx/ecb)', ...(fx && fx.fxStand ? { fxAsOf: fx.fxStand.asOf } : {}) },
-    ...(dax ? { benchmark: { id: 'DAX', proxy: Brief.DAX_PROXY, asOf: dax.to || null, rows: withDax } } : {}), rows,
+    ...(dax ? { benchmark: { id: 'DAX', proxy: Brief.DAX_PROXY, asOf: dax.to || null, rows: withDax } } : {}), fundamentals, rows,
   };
 }
 

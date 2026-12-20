@@ -5,6 +5,10 @@
 (function (global) {
   'use strict';
   var M = global.VUFundamental.Model, C = global.VUFundamental.Catalog, K = global.VUFundamental.Compare;
+  /* Europa (20.12.2026): EU_NOW gilt fuer die gezeichnete Aktie; Gruende ohne Wert nennen dann die Fiscal-Geschaeftszahlen
+     statt der SEC-Meldungen. Fuer US-Aktien bleibt C.reason unveraendert. */
+  var EU_NOW = false;
+  C = (function (C0) { var o = {}; Object.keys(C0).forEach(function (k) { o[k] = C0[k]; }); o.reason = function (code) { var t = C0.reason(code); return EU_NOW ? t.replace('nicht in den SEC-Meldungen', 'nicht in den Geschäftszahlen (Fiscal.ai)') : t; }; return o; })(C);
   var ID = global.VUCore && global.VUCore.Identity;
   var main = document.getElementById('fu-main');
   var EXAMPLES = [['NVDA', 'NVIDIA'], ['AAPL', 'Apple'], ['MSFT', 'Microsoft'], ['PLTR', 'Palantir'], ['JPM', 'JPMorgan Chase'], ['KO', 'Coca-Cola']];
@@ -95,8 +99,75 @@
       })
       .catch(function (e) { return { state: e && e.message === 'GZIP_UNSUPPORTED' ? 'GZIP_UNSUPPORTED' : 'SHARD_UNAVAILABLE', issuer: null }; });
   }
+  /* ------------------------------------------------------------ Europa (Owner 20.12.2026: „Die gesamte Infrastruktur steht ja
+   * schon. Man muss das ja jetzt einfach nur in die Hülle reingeben.“)
+   * Europaeische Listings (#/ref_SAP_DE_XETR, auch #/SAP.DE) lesen die committete Anzeige-Projektion
+   * discover/data/europe/fundamentals/<securityId>.json (Fiscal.ai, fiscal-fundamentals-1.1.0) und zeigen sie in derselben Huelle
+   * wie US-Aktien (Buch aus dem Discover-Block, catalog.js#fromDiscover). Betraege in Euro ueber core/europe-fundamentals.js
+   * (zentraler FX-Layer, EZB-Referenzkurse; Berichtswaehrung wird genannt), Kurs = letzter Schluss der Europa-Reihe in Euro.
+   * Skripte (FX-Layer, Europa-Rechnung) laden erst hier: US-Seiten laden nichts davon. */
+  var EU_BASE = '/discover/data/europe/', EU_SCRIPTS = ['/quant/engines/fx/fx-provider-registry.js', '/quant/engines/fx/fx-rates.js', '/quant/engines/fx/fx-freshness.js',
+    '/quant/engines/fx/currency-class.js', '/quant/engines/fx/currency-engine.js', '/quant/engines/fx/currency-preference.js', '/quant/engines/fx/currency-contract.js',
+    '/quant/engines/fx/bootstrap.js', '/core/europe-fundamentals.js'];
+  function loadScript(src) {
+    return new Promise(function (ok, fail) { var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = function () { fail(new Error('SCRIPT ' + src)); }; document.head.append(s); });
+  }
+  function loadEuropeScripts() {
+    return once('eu-scripts', function () { return EU_SCRIPTS.reduce(function (p, src) { return p.then(function () { return loadScript(src); }); }, Promise.resolve()); });
+  }
+  function loadEuropeIndex() {
+    return once('eu-index', function () { return fetchJson(EU_BASE + 'fundamentals/index.json'); }).then(function (ix) {
+      var by = {}; (ix.entries || []).forEach(function (e) { if (e && e.securityId) { by[e.securityId] = e; if (e.ticker && !by[e.ticker]) by[e.ticker] = e; } });
+      return by;
+    });
+  }
+  function euNotFound(t) { var e = new Error('EUROPE_NO_FUNDAMENTALS'); e.status = 404; e.europe = t; return e; }
+  function loadEuropeCompany(t) {
+    return Promise.all([loadEuropeIndex(), loadEuropeScripts()]).then(function (r) {
+      var entry = r[0][t];
+      if (!entry || !entry.available) throw euNotFound(t);
+      var id = entry.securityId, Bt = global.VUFx && global.VUFx.Bootstrap;
+      return Promise.all([fetchJson(EU_BASE + 'fundamentals/' + encodeURIComponent(id) + '.json'),
+        fetchJson(EU_BASE + 'series/' + encodeURIComponent(id) + '.json').catch(function () { return null; }), Bt ? Bt.boot({}) : null]).then(function (parts) {
+        var p = parts[0], series = parts[1], EF = global.VUCore.EuropeFundamentals, rc = EF.reportingCurrency(p);
+        var need = rc && rc !== 'EUR' && Bt ? [Bt.ensureCurrency(rc).catch(function () { return null; })] : [];
+        var pts = series && Array.isArray(series.points) ? series.points.slice(-2) : [];
+        var quoteP = !pts.length ? Promise.resolve(null) : series.currency === 'EUR' ? Promise.resolve({ available: true, points: pts }) : Bt ? Bt.regionSeries(pts, series.quoteUnit || series.currency, 'EUROPE') : Promise.resolve(null);
+        return Promise.all([quoteP].concat(need)).then(function (q) {
+          var conv = q[0] && q[0].available && q[0].points ? q[0].points : null, last = conv && conv[conv.length - 1], prev = conv && conv.length > 1 ? conv[conv.length - 2] : null;
+          var quote = last && isNum(last[1]) ? { price: last[1], date: last[0] } : null;
+          var eur = EF.toEur(p, EF.converter(global.VUFx && global.VUFx.layer)), v = EF.valuation(p, eur.projection, quote);
+          var f = Object.assign({}, eur.projection.fundamentals);
+          var ctxV = (p.fundamentals.valuation || {}).context || null, num = function (x) { return isNum(x) ? { value: x, basis: v.epsBasis || 'TTM' } : null; };
+          /* Bewertung in Euro in der Form der Discover-Bewertung (catalog.js#snapshot liest sie). */
+          f.valuation = { available: !!v.available, context: ctxV, price: quote ? quote.price : null, pe: num(v.pe), ps: num(v.ps), fcfYield: num(v.fcfYield),
+            marketCap: isNum(v.marketCap) ? { value: v.marketCap, shares: v.shares } : null, peReason: v.reasons.pe || null };
+          var gz = Object.assign({}, p.geschaeftszahlen || {}, { dividendenRendite: isNum(v.dividendYield) ? v.dividendYield : null, dividendenRenditeStatus: isNum(v.dividendYield) ? 'CALCULATED' : (v.reasons.dividendYield || 'NO_DIVIDEND') });
+          var raw = { symbol: entry.ticker || t, companyName: p.name, fundamentals: f, geschaeftszahlen: gz, metrics: p.metrics || {}, asOf: quote ? quote.date : null, price: quote ? { value: quote.price } : null };
+          var book = C.fromDiscover(raw);
+          if (book) { book.source = 'europe'; book.state = null; }
+          var chg = last && prev && isNum(prev[1]) && prev[1] > 0 ? (last[1] / prev[1] - 1) * 100 : null;
+          /* Werte, die das US-Universum je Zeile traegt (KBV, EV, EV/Umsatz, EV/EBITDA, Kurs/FCF): hier aus derselben Euro-Rechnung. */
+          var urow = { pb: v.pb, ev: v.ev, evSales: v.evSales, evEbitda: v.evEbitda, pFcf: v.pFcf, peg: null, mcap: v.marketCap, totalDebt: (f.latest && f.latest.annual && f.latest.annual.total_debt) ? f.latest.annual.total_debt.v : null, nv: [] };
+          var ctx = null; try { ctx = global.VUCore.StockContext.fromEurope({ securityId: id, ticker: entry.ticker, name: p.name }); } catch (e) { ctx = null; }
+          return { t: t, raw: raw, f: M.fromStock(raw), book: book, historyState: 'EUROPE', name: p.name || entry.ticker || t, region: 'EUROPE', securityId: id, ticker: entry.ticker || null,
+            ctx: ctx, urow: urow, valuationEur: v, reportingCurrency: eur.reportingCurrency, fxConverted: eur.converted, fxMissing: eur.missing || 0, fiscalAsOf: p.asOf || null,
+            quote: quote ? { value: quote.price, currency: 'EUR', changePct: chg, changeLabel: chg == null ? null : 'zum Vortag', kind: 'close', at: M.dateDe(quote.date), date: quote.date } : null,
+            exchange: (series && series.mic) || id.slice(id.lastIndexOf('_') + 1) };
+        });
+      });
+    });
+  }
+  /* Quelle und Waehrung einer europaeischen Aktie, ehrlich unter der Seite (statt des US-Hinweises auf die SEC-Historie). */
+  function europeNote(co) {
+    var rc = co.reportingCurrency, parts = ['Geschäftszahlen aus Fiscal.ai (Geschäftsberichte des Unternehmens)' + (co.fiscalAsOf ? ', Stand ' + M.dateDe(co.fiscalAsOf) : '')];
+    parts.push(rc && rc !== 'EUR' ? 'Beträge in Euro, umgerechnet aus der Berichtswährung ' + rc + ' mit EZB-Referenzkursen (Durchschnitt des Geschäftsjahres, Bilanzwerte zum Stichtag); Wachstumsraten in Euro enthalten den Wechselkurseffekt' + (co.fxMissing ? '; ' + co.fxMissing + ' Werte ohne EZB-Kurs bleiben leer' : '') : 'Beträge in Euro, wie berichtet');
+    parts.push('Bewertung zum Schlusskurs in Euro' + (co.quote ? ' vom ' + co.quote.at : '') + '; Jahreswerte ohne Quartale, keine Branchenvergleiche mit US-Unternehmen');
+    return el('p', { class: 'fu-note fu-fallback', role: 'note', 'data-fu-fallback': 'EUROPE', 'data-fu-reporting-currency': rc || '' }, [parts.join(' · ') + '.']);
+  }
   /* Ein Unternehmen: Discover-Aktiendatei (Pflicht) + SEC-Historie (wenn ausgeliefert). */
   function loadCompany(t) {
+    if (M.isEuropeKey && M.isEuropeKey(t)) return state.cache[t] || (state.cache[t] = loadEuropeCompany(t).catch(function (e) { delete state.cache[t]; throw e; }));
     return state.cache[t] || (state.cache[t] = Promise.all([fetchJson(M.stockPath(t)), loadHistory(t)]).then(function (parts) {
       var raw = parts[0], h = parts[1];
         var hb = C.fromHistory(h.issuer, raw), book = hb || C.fromDiscover(raw);
@@ -476,6 +547,15 @@
       .catch(function (e) { state.searchPromise = null; throw e; });
     return state.searchPromise;
   }
+  /* Europa in der Suche: Titel mit Fiscal-Geschaeftszahlen (index.json, available) fuehren direkt auf #/<securityId>. */
+  function euSearch(q, limit) {
+    return loadEuropeIndex().then(function (by) {
+      var seen = {}, list = [];
+      Object.keys(by).forEach(function (k) { var e = by[k]; if (e.available && e.ticker && !seen[e.securityId]) { seen[e.securityId] = 1; list.push({ s: e.ticker, n: e.name || e.ticker, id: e.securityId }); } });
+      var ids = {}; list.forEach(function (e) { ids[e.s] = e.id; });
+      return M.search(list, q, limit).map(function (h) { return { ticker: h.ticker, name: h.name, eu: ids[h.ticker] }; });
+    }).catch(function () { return []; });
+  }
   function searchBox(opt) {
     opt = opt || {};
     var input = el('input', { id: 'fu-q', class: 'fu-input', type: 'search', placeholder: opt.placeholder || 'Aktie, Kürzel oder Unternehmen …', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false',
@@ -489,16 +569,18 @@
       [].forEach.call(list.children, function (li, k) { li.classList.toggle('is-active', k === i); li.setAttribute('aria-selected', String(k === i)); });
       if (i >= 0) input.setAttribute('aria-activedescendant', 'fu-hit-' + i); else input.removeAttribute('aria-activedescendant');
     }
-    function go(t) { fuPreview(t); }
+    function go(t, eu) { if (eu) { location.hash = '#/' + encodeURIComponent(eu); return; } fuPreview(t); }
     function paint() {
       var q = input.value;
       if (!q.trim()) { close(); live.textContent = ''; return; }
-      loadSearch().then(function (entries) {
+      Promise.all([loadSearch(), euSearch(q, 3)]).then(function (both) {
+        var entries = both[0];
         if (input.value !== q) return;
         hits = M.search(entries, q, 8);
+        hits = hits.concat(both[1].slice(0, Math.max(0, 8 - hits.length) || 2));
         put(list, hits.map(function (h, i) {
-          return el('li', { id: 'fu-hit-' + i, role: 'option', 'aria-selected': 'false', onmousedown: function (ev) { ev.preventDefault(); go(h.ticker); } },
-            [el('b', { text: h.ticker }), el('span', { text: h.name })]);
+          return el('li', { id: 'fu-hit-' + i, role: 'option', 'aria-selected': 'false', onmousedown: function (ev) { ev.preventDefault(); go(h.ticker, h.eu); } },
+            [el('b', { text: h.ticker }), el('span', { text: h.eu ? h.name + ' · Europa' : h.name })]);
         }));
         list.hidden = !hits.length; input.setAttribute('aria-expanded', String(!!hits.length)); mark(-1);
         live.textContent = hits.length ? hits.length + ' Treffer' : 'Keine US-Aktie gefunden';
@@ -513,8 +595,8 @@
       else if (ev.key === 'Escape') close();
       else if (ev.key === 'Enter') {
         ev.preventDefault();
-        var t = active >= 0 ? hits[active].ticker : hits.length ? hits[0].ticker : M.normTicker(input.value);
-        if (M.validTicker(t)) go(t);
+        var hit = active >= 0 ? hits[active] : hits[0], t = hit ? hit.ticker : M.normTicker(input.value);
+        if (hit && hit.eu) go(t, hit.eu); else if (M.validTicker(t)) go(t);
       }
     });
     return el('form', { class: 'fu-search', role: 'search', onsubmit: function (e) { e.preventDefault(); } }, [glyph('search', 'fu-search-ico'), input, list, live]);
@@ -937,10 +1019,11 @@
       var q = input.value.trim(), my = ++tok; firstHit = null;
       if (!q) { put(out, idle()); return; }
       var ql = q.toLowerCase(), mets = C.METRICS.filter(function (m) { return (m.label + ' ' + m.id.replace(/_/g, ' ')).toLowerCase().indexOf(ql) >= 0; }).slice(0, 3);
-      loadSearch().then(function (entries) {
+      Promise.all([loadSearch(), euSearch(q, 3)]).then(function (both) {
+        var entries = both[0], eu = both[1];
         if (my !== tok) return;
         var hits = M.search(entries, q, 6); firstHit = hits[0] || null;
-        if (!hits.length && !mets.length) {
+        if (!hits.length && !mets.length && !eu.length) {
           put(out, emptyState({ id: 'search', verdict: 'Kein Treffer', title: '„' + q + '“: keine US-Firma mit Pflichtmeldungen', text: 'Fundamental zeigt US-Firmen mit Pflichtmeldungen. Kurse und Chart findest du trotzdem.', actions: [el('a', { class: 'vu-btn vu-btn--sm vu-btn--line', href: '/discover/#/suche' }, 'In Discover suchen')] }),
             el('p', { class: 'vu-ltag fu-gap', text: 'Probier' }), el('div', { class: 'vu-box fu-rows' }, EXAMPLES.slice(0, 3).map(function (e) { return frag(UI.stockRow({ ticker: e[0], name: e[1], sub: e[0], href: '/aktie/#/' + e[0], preview: true, noPrice: true })); })));
           return;
@@ -951,13 +1034,15 @@
           loadRow(M.stockPath(h.ticker)).then(function (raw) { var z = raw && raw.geschaeftszahlen; if (z && z.status === 'CALCULATED' && isNum(z.umsatzTTM) && z.einheit === 'usd_m') node.querySelector('.vu-lrow__name span').textContent = h.ticker + ' · Umsatz ' + usd(z.umsatzTTM * 1e6) + ' (12 M)'; }).catch(function () {});
           return node;
         });
+        if (!firstHit && eu.length) firstHit = eu[0];
         put(out, hits.length ? [el('p', { class: 'vu-ltag fu-gap', text: 'Firmen' }), el('div', { class: 'vu-box fu-rows' }, rows)] : null,
+          eu.length ? [el('p', { class: 'vu-ltag fu-gap', text: 'Europa' }), el('div', { class: 'vu-box fu-rows' }, eu.map(function (h) { return frag(UI.stockRow({ ticker: h.ticker, name: h.name, sub: h.ticker + ' · Zahlen in Euro', href: '#/' + encodeURIComponent(h.eu), noPrice: true })); }))] : null,
           mets.length ? [el('p', { class: 'vu-ltag fu-gap', text: 'Kennzahlen' }), el('div', { class: 'vu-stack' }, mets.map(function (m) { return navEl('#/methodik?k=' + m.id, hudGlyph('info'), 'Was heißt „' + m.label + '“?', 'Erklärung in der Methodik'); }))] : null);
       }).catch(function () { if (my === tok) put(out, emptyState({ id: 'search', title: 'Suche gerade nicht verfügbar.', text: 'Das Verzeichnis der US-Aktien konnte nicht geladen werden.', actions: [reloadBtn(paint)] })); });
     }
     input.addEventListener('input', paint);
     input.addEventListener('keydown', function (ev) {
-      if (ev.key === 'Enter') { ev.preventDefault(); var t = firstHit ? firstHit.ticker : M.normTicker(input.value); if (M.validTicker(t)) fuPreview(t, firstHit && firstHit.name); }
+      if (ev.key === 'Enter') { ev.preventDefault(); var t = firstHit ? firstHit.ticker : M.normTicker(input.value); if (firstHit && firstHit.eu) location.hash = '#/' + encodeURIComponent(firstHit.eu); else if (M.validTicker(t)) fuPreview(t, firstHit && firstHit.name); }
       else if (ev.key === 'Escape') location.hash = '#/';
     });
     put(main, el('form', { class: 'fu-bigq', role: 'search', onsubmit: function (e) { e.preventDefault(); } }, [glyph('search', 'fu-glyph'), input, cancel]), out);
@@ -1073,13 +1158,15 @@
   function stockHead(t, co, others) {
     var host = el('div', { class: 'fu-shead' });
     var SN = global.VUStockNavigator, SCX = global.VUCore && global.VUCore.StockContext, ctx = null;
-    try { ctx = SN && SCX ? SCX.fromUs(t, { name: co && co.name }) : null; } catch (e) { ctx = null; }
+    try { ctx = SN && SCX ? (co && co.region === 'EUROPE' ? co.ctx : SCX.fromUs(t, { name: co && co.name })) : null; } catch (e) { ctx = null; }
     if (ctx) {
       var hd = SN.head(host, { ctx: ctx, current: 'fundamental', name: (co && co.name) || t, exchange: co && co.exchange, price: co && co.quote, back: { href: '#/', label: 'Fundamental' }, others: others || undefined });
       /* Vorläufiger Sitzungskurs, solange der amtliche Schluss der Sitzung fehlt (Owner-Lesart 11.12.2026, core/session-quote.js). */
       var SQ = global.VUCore && global.VUCore.SessionQuote;
       /* Variante G (Owner 12.12.2026): dazu die Box Vorbörse/Nachbörse unter dem Kurs (assets/vu-day-chart.js#attachHead). */
       var DC = global.VUDayChart, q = co && co.quote;
+      /* Europa: Tagesschluss der Europa-Reihe in Euro; Vor-/Nachboerse und Sitzungskurs gibt es nur fuer US-Aktien. */
+      if (co && co.region === 'EUROPE') return host;
       if (DC && DC.attachHead && q) DC.attachHead(hd, t, typeof q.value === 'number' && /^\d{4}-\d{2}-\d{2}/.test(String(q.date || '')) ? { value: q.value, date: String(q.date).slice(0, 10) } : null, q, { range: '1T' });
       else if (SQ && q) SQ.attach(hd, t, q);
       return host;
@@ -1087,8 +1174,9 @@
     host.append(el('header', { class: 'fu-head' }, [backLink('#/', 'Fundamental'), el('h1', { class: 'fu-h1', text: (co && co.name) || t })]));
     return host;
   }
+  /* Europa: Gruende ohne Wert nennen die Fiscal-Geschaeftszahlen statt der SEC-Meldungen (EU_NOW gilt fuer die gezeichnete Aktie). */
   function compactHead(t, co, title, sub, back) {
-    var h = pageHead(back || [href(t), co.name + ' · Zahlen'], title, sub, t + ' · ' + co.name);
+    var h = pageHead(back || [href(t), co.name + ' · Zahlen'], title, sub, (co.region === 'EUROPE' && co.ticker ? co.ticker : t) + ' · ' + co.name);
     h.classList.add('fu-chead'); return h;
   }
   function company(r) {
@@ -1099,7 +1187,8 @@
     main.setAttribute('data-ticker', t);
     loadCompany(t).then(function (co) {
       if (M.parseRoute(location.hash).ticker !== t) return;
-      setTitle(co.name + ' (' + t + ')' + (sub ? ' · ' + (AREAS[sub] || (VIEWS.filter(function (v) { return v[0] === sub; })[0] || [0, ''])[1] || '') : ''));
+      EU_NOW = co.region === 'EUROPE';
+      setTitle(co.name + ' (' + (EU_NOW && co.ticker ? co.ticker : t) + ')' + (sub ? ' · ' + (AREAS[sub] || (VIEWS.filter(function (v) { return v[0] === sub; })[0] || [0, ''])[1] || '') : ''));
       // Discover kann "verfuegbar" melden, obwohl kein Geschaeftsjahr vorliegt (z. B. neue CIK nach Umstrukturierung): ehrlicher Leerzustand.
       if (!co.f.available || !co.book || (!co.book.years.length && !co.book.quarters.length)) {
         put(main, stockHead(t, co), el('p', { class: 'vu-empty' }, [el('b', { text: 'Für diese Aktie liegen keine Geschäftszahlen vor.' }),
@@ -1109,7 +1198,7 @@
       main.setAttribute('data-fu-source', co.book.source);
       /* Universum aus einem frueheren Aufruf (co ist gecacht) gleich nutzen: sonst zeichnet withUniverse sofort mit einer
          Bewertung ohne Universumszeile, und KBV, EV, EV/EBITDA, PEG stehen faelschlich als „Vergleichsdaten nicht geladen“. */
-      var ctx = { snap: C.snapshot(co.raw, co.U ? co.U.get(t) : null), others: el('div', { class: 'fu-others' }) };
+      var ctx = { snap: C.snapshot(co.raw, co.urow || (co.U ? co.U.get(t) : null)), others: el('div', { class: 'fu-others' }) };
       var views = { '': overview, kennzahlen: catalogView, kennzahl: metricView, vergleich: compareView, branche: compareView, finanzen: financeView, mehr: moreView };
       var fn = views[sub] || (AREAS[sub] ? areaView : overview);
       var content = fn(co, r, ctx);
@@ -1121,6 +1210,7 @@
       // Fehlt die volle SEC-Historie, steht das als ehrlicher Hinweis unten – kein Warnkasten ueber der Seite.
       var fallback = co.book.source === 'discover' && co.historyState !== 'NOT_IN_SHARD'
         ? el('p', { class: 'fu-note fu-fallback', role: 'note', 'data-fu-fallback': co.historyState, text: 'Volle Historie gerade nicht verfügbar' + (co.historyState === 'GZIP_UNSUPPORTED' ? ' (Browser zu alt)' : '') + ': gezeigt wird der Discover-Auszug ohne Quartale und mit weniger Kennzahlen.' }) : null;
+      if (co.region === 'EUROPE') fallback = europeNote(co);
       // Auf der Aktie steht der Datenstand im Fuß (Klickentwurf); hier bleibt nur der Hinweis auf eine noch nicht verarbeitete Meldung.
       var st = isOverview ? stateNotes(co).slice(1) : stateNotes(co);
       var nodes = isOverview ? [stockHead(t, co, ctx.others)].concat(content, st, fallback) : content.concat(st, fallback);
@@ -1129,12 +1219,13 @@
       done();
       // Bewertung und Vergleich brauchen das Universum; nachladen und Platzhalter fuellen.
       // Vergleichsgruppen brauchen Universum und SIC-4-Index (peers.json); beide laden, dann einmal melden.
-      Promise.all([loadUniverse(), loadPeers()]).then(function (res) { co.U = res[0]; co.P = res[1]; ctx.snap = C.snapshot(co.raw, co.U.get(t)); main.dispatchEvent(new CustomEvent('fu-universe', { detail: co.U })); }).catch(function () { main.dispatchEvent(new CustomEvent('fu-universe', { detail: null })); });
+      Promise.all([loadUniverse(), loadPeers()]).then(function (res) { co.U = res[0]; co.P = res[1]; ctx.snap = C.snapshot(co.raw, co.urow || co.U.get(t)); main.dispatchEvent(new CustomEvent('fu-universe', { detail: co.U })); }).catch(function () { main.dispatchEvent(new CustomEvent('fu-universe', { detail: null })); });
     }).catch(function (e) {
-      var notFound = e && e.status === 404;
+      var notFound = e && e.status === 404, eu = e && e.europe;
       put(main, el('header', { class: 'fu-chead' }, [backLink('#/', 'Fundamental'), el('h1', { class: 'fu-h1', text: t })]),
-        el('p', { class: 'vu-empty' }, [el('b', { text: notFound ? 'Diese Aktie ist nicht im US-Universum.' : 'Die Daten konnten gerade nicht geladen werden.' }),
-          notFound ? 'Fundamental zeigt US-Unternehmen mit Pflichtmeldungen.' : 'Bitte später erneut versuchen.']),
+        el('p', { class: 'vu-empty' }, [el('b', { text: eu ? 'Für diese europäische Aktie liegen keine Geschäftszahlen vor.' : notFound ? 'Diese Aktie ist nicht im US-Universum.' : 'Die Daten konnten gerade nicht geladen werden.' }),
+          eu ? 'Fiscal.ai führt für dieses Listing keine Geschäftsberichte. Kurs und Chart stehen in Discover.' : notFound ? 'Fundamental zeigt US-Unternehmen mit Pflichtmeldungen.' : 'Bitte später erneut versuchen.',
+          eu ? el('a', { class: 'fu-sec-link', href: '/discover/#/c/EUROPE/all' }, ['Europäische Aktien in Discover']) : null]),
         notFound ? el('div', { class: 'fu-retry' }, [searchBox(), exampleChips()]) : null);
       done();
     });
@@ -1200,7 +1291,7 @@
     var bz = business(co.raw), g = ttmGrowth(co.raw), nm = C.current(co.book, C.BY_ID.net_margin, ctx);
     if (!bz) return emptyState({ id: 'business', title: 'Kein Urteil zum Geschäft', text: 'Für ' + co.name + ' fehlen Wachstum oder Marge über mehrere Jahre. Die Zahlen unten gelten trotzdem.' });
     var facts = [isNum(g) ? 'Umsatz ' + C.fmt({ kind: 'growth' }, g).replace(/,\d %$/, ' %') + ' in 12 Monaten' : null,
-      isNum(nm.v) && nm.v > 0 && nm.v < 1 ? 'von ' + usdPlain(100, 0) + ' Umsatz bleiben ' + usdPlain(nm.v * 100, 2) + ' Gewinn' : null].filter(Boolean);
+      isNum(nm.v) && nm.v > 0 && nm.v < 1 ? (co.region === 'EUROPE' ? 'von 100 € Umsatz bleiben ' + C.fmt({ kind: 'perShare' }, nm.v * 100, 'EUR') + ' Gewinn' : 'von ' + usdPlain(100, 0) + ' Umsatz bleiben ' + usdPlain(nm.v * 100, 2) + ' Gewinn') : null].filter(Boolean);
     return el('section', { class: 'fu-story', 'aria-label': 'Das Geschäft in einem Satz' }, [
       el('div', { class: 'fu-story-h' }, [el('span', { class: 'vu-ltag' }, ['Das Geschäft in einem Satz', qEl(BUSINESS_RULE, 'Wie entsteht das Urteil?')]), verdictEl(bz.kind, bz.label)]),
       el('p', { class: 'fu-story-t', text: bz.text + '.' }),
@@ -1212,7 +1303,7 @@
     var b = co.book, cu = cur(co), which = 0, period = 'annual';
     var range = el('span', { class: 'fu-fin-r' }), big = el('div', { class: 'fu-fin-big' }), plot = el('div', { class: 'fu-fin-plot' }), xs = el('div', { class: 'fu-fin-x', 'aria-hidden': 'true' });
     var seg = el('div', { class: 'fu-fin-seg', role: 'group', 'aria-label': 'Reihe' }, FIN.map(function (x, i) { return el('button', { type: 'button', 'aria-pressed': String(i === which), onclick: function () { which = i; paint(); } }, x[1]); }));
-    var per = el('div', { class: 'fu-fin-per', role: 'group', 'aria-label': 'Zeitraum' }, [['annual', 'Jahre'], ['quarterly', 'Quartale']].map(function (x) {
+    var per = el('div', { class: 'fu-fin-per', role: 'group', 'aria-label': 'Zeitraum' }, [['annual', 'Jahre'], ['quarterly', 'Quartale']].filter(function (x) { return !EU_NOW || x[0] === 'annual'; }).map(function (x) {
       return el('button', { type: 'button', class: 'fu-pill', 'aria-pressed': String(x[0] === period), 'data-p': x[0], onclick: function () { period = x[0]; paint(); } }, x[1]);
     }));
     var cmp = el('a', { class: 'fu-pill fu-fin-cmp' }, [glyph('plus', 'fu-glyph-sm'), 'Vergleichen']);
@@ -1273,12 +1364,14 @@
   }
   function chapters(co, ctx) {
     var subs = {};
-    var list = el('ol', { class: 'fu-chap fu-k2-list' }, CHAPTERS.map(function (c) {
+    /* Europa: kein US-Branchenvergleich (SIC) und keine Analysten-Einstufungen; diese Kapitel entfallen. */
+    var list = el('ol', { class: 'fu-chap fu-k2-list' }, CHAPTERS.filter(function (c) { return co.region !== 'EUROPE' || (c[0] !== 'branche' && c[0] !== 'analysten'); }).map(function (c) {
       var sub = el('span', { text: chapterSub(co, c[0], ctx) }); subs[c[0]] = sub;
       var bar = c[0] === 'branche' ? (subs.bar = el('span', { class: 'fu-chap-bar', 'aria-hidden': 'true', hidden: true }, el('i'))) : null;
       return el('li', {}, el('a', { href: chapterHref(co.t, c[0]) }, [el('span', { class: 'fu-chap-t' }, [el('b', { text: c[1] }), sub]), bar, glyph('chevron', 'fu-glyph-sm')]));
     }));
     /* Nachgeladen: Branchenmedian des KGV, Lage in der Branche, Analysten (Angabe Dritter). */
+    if (co.region === 'EUROPE') return list;
     main.addEventListener('fu-universe', function h(e) {
       main.removeEventListener('fu-universe', h); var U = e.detail; if (!U) return;
       /* Branche = SIC-Hauptgruppe (wie Branchen-Seiten der Startseite), Lage des Umsatzes und Median des KGV in dieser Gruppe. */
@@ -1359,10 +1452,10 @@
       f.stale && f.stale.stale ? el('p', { class: 'fu-note', role: 'note', text: 'Die Geschäftszahlen sind veraltet: letztes gemeldetes Geschäftsjahr ' + f.latestFiscalYear + '.' }) : null,
       k2Sh('Kennzahlen'), stripHost,
       fin[0], fin[1],
-      CK ? k2Sh('Checklisten', 'Tipp zeigt jede Bedingung') : null,
-      checklistRows(co),
+      CK && co.region !== 'EUROPE' ? k2Sh('Checklisten', 'Tipp zeigt jede Bedingung') : null,
+      co.region !== 'EUROPE' ? checklistRows(co) : null,
       k2Sh('Kapitel', 'Alle', href(t, 'mehr')), chapters(co, ctx),
-      el('div', { class: 'fu-next' }, nextEl({ title: 'Zahlen in Quant', sub: 'Dieselben Geschäftszahlen im Quant-Profil', href: '/quant/#/aktie/' + encodeURIComponent(t) + '/zahlen' })),
+      co.region === 'EUROPE' ? null : el('div', { class: 'fu-next' }, nextEl({ title: 'Zahlen in Quant', sub: 'Dieselben Geschäftszahlen im Quant-Profil', href: '/quant/#/aktie/' + encodeURIComponent(t) + '/zahlen' })),
       dataMethod(co), ctx.others, stockFoot(co)];
   }
   function fyNote(b) { var e = C.fiscalYearEnd(b); return e ? (e.calendar ? 'Geschäftsjahr = Kalenderjahr' : 'Geschäftsjahr endet im ' + e.month) : 'Geschäftsjahre laut Jahresbericht'; }
@@ -1391,7 +1484,7 @@
     }
     function paintTiles() {
       var k = C.catalogCounts(all), ys = co.book.years || [];
-      put(tiles, frag(UI.tile('Definiert', String(k.defined), 'Kennzahlen')), frag(UI.tile('Mit Wert', String(k.available), 'für ' + t)), frag(UI.tile('Verlauf', ys.length ? ys.length + ' J.' : '–', ys.length ? 'GJ ' + ys[0] + '–' + String(ys[ys.length - 1]).slice(2) : 'keine Jahre')));
+      put(tiles, frag(UI.tile('Definiert', String(k.defined), 'Kennzahlen')), frag(UI.tile('Mit Wert', String(k.available), 'für ' + (EU_NOW ? co.ticker || t : t))), frag(UI.tile('Verlauf', ys.length ? ys.length + ' J.' : '–', ys.length ? 'GJ ' + ys[0] + '–' + String(ys[ys.length - 1]).slice(2) : 'keine Jahre')));
     }
     function paint() {
       var match = function (x) { return (!cat || x.def.cat === cat) && (!q || (x.def.label + ' ' + x.def.desc + ' ' + x.def.id).toLowerCase().indexOf(q) >= 0); };
@@ -1404,7 +1497,7 @@
       if (!cat && !q) groups = [];
       put(list, (cat || q ? [el('div', { class: 'fu-catfilter' }, [el('span', { class: 'vu-sm', text: (cat ? CAT_LABEL[cat] : 'Alle') + (q ? ' · „' + q + '“' : '') }), el('button', { type: 'button', class: 'vu-chip', onclick: function () { cat = ''; q = ''; input.value = ''; paint(); paintCards(); } }, 'Alle zeigen')])] : [])
         .concat(groups.length || (!cat && !q) ? groups : [frag(UI.blank('Keine Kennzahl gefunden. Anderen Begriff versuchen.'))]).concat([
-          missing.length ? more('Ohne Angabe für ' + t + ' (' + missing.length + ')', [el('ul', { class: 'fu-missing' }, missing.map(function (x) { return el('li', {}, el('a', { href: href(t, 'kennzahl', '&k=' + x.def.id) }, [el('b', { text: x.def.label }), el('small', { text: C.reason(x.cur.reason) })])); })),
+          missing.length ? more('Ohne Angabe für ' + (EU_NOW ? co.ticker || t : t) + ' (' + missing.length + ')', [el('ul', { class: 'fu-missing' }, missing.map(function (x) { return el('li', {}, el('a', { href: href(t, 'kennzahl', '&k=' + x.def.id) }, [el('b', { text: x.def.label }), el('small', { text: C.reason(x.cur.reason) })])); })),
             el('p', { text: 'Diese Werte meldet das Unternehmen nicht in der nötigen Form, oder eine Eingabe fehlt. Sie zählen nicht als verfügbar; es wird nichts geschätzt.' })]) : null]));
     }
     function refresh() { all = C.catalogFor(co.book, ctx); paint(); paintCards(); paintTiles(); }
@@ -1485,7 +1578,7 @@
       if (!v || cmpData[v]) { paint(); return; }
       put(cmpNote, 'Vergleichsdaten werden geladen …'); paint();
       withGroup(function (g) {
-        if (!g) { cmpData.note = 'Keine Vergleichsgruppe: für ' + t + ' liegt kein Branchencode (SIC) vor.'; cmp = ''; paint(); return; }
+        if (!g) { cmpData.note = 'Keine Vergleichsgruppe: für ' + (EU_NOW ? co.ticker || t : t) + ' liegt kein Branchencode (SIC) vor.'; cmp = ''; paint(); return; }
         if (v === 'median') loadIndustry(g.file).then(function (doc) { var sr = C.industrySeries(doc, def.id); cmpData.median = sr || {}; cmpData.group = g; paint(); });
         else Promise.all(g.peers.filter(function (x) { return x.s !== t; }).slice(0, PEERS_SHOWN).map(function (x) {
           return loadPeerBook(x.s, histVal).then(function (pb) { return { t: x.s, b: pb, fx: !!x.fx }; }).catch(function () { return { t: x.s, b: null }; });
@@ -1587,7 +1680,7 @@
     /* Ein Reiter: 3 J · 5 J · 10 J · Max · Quartale (Konzept FX03, Entscheidung 7). */
     var SPAN = [['3', '3 J'], ['5', '5 J'], ['10', '10 J'], ['0', 'Max'], ['q', 'Quartale']];
     function paint() {
-      segP.redraw(period); put(segR, SPAN.map(function (x) {
+      segP.redraw(period); put(segR, SPAN.filter(function (x) { return !EU_NOW || x[0] !== 'q'; }).map(function (x) {
         var on = x[0] === 'q' ? period === 'quarterly' : period === 'annual' && x[0] === range, off = x[0] === 'q' && (!hasQ || def.snap);
         return el('button', { type: 'button', class: 'fu-seg-b', 'aria-pressed': String(on), disabled: off ? true : null, onclick: function () {
           if (x[0] === 'q') { period = 'quarterly'; range = '8'; cmp = cmpKept = ''; firms = []; } else { period = 'annual'; range = x[0]; }
@@ -1722,7 +1815,7 @@
   function peerBars(co, def, U, countEl) {
     if (!U) return notice('Vergleichsdaten gerade nicht verfügbar.');
     var g = groupOf(co, U);
-    if (!g) return notice('Keine Branche hinterlegt.');
+    if (!g) return notice(EU_NOW ? 'Kein Branchenvergleich für europäische Aktien.' : 'Keine Branche hinterlegt.');
     if (g.self.fx && def.kind !== 'ratio' && def.kind !== 'growth' && def.kind !== 'multiple') return notice('Kein Betragsvergleich', co.name + ' berichtet in ' + cur(co) + '. Beträge werden nicht mit Dollarwerten verglichen; Quoten und Renditen schon.');
     var p = C.position(g.members, def.u, g.self[def.u]);
     if (countEl) put(countEl, (p ? p.count : g.members.length).toLocaleString('de-DE') + ' Firmen');
@@ -1743,8 +1836,8 @@
   /* Bewertung: Wert, Marktmedian (Discover-Kontext, nur KGV/KUV), Branchenmedian und Lage. */
   function valuationContext(co, def, U, ctx) {
     var s = ctx.snap, out = [];
-    if (def.id === 'pe' && isNum(s.pe) && isNum(s.peMedian)) out.push(gauge('KGV', s.pe, s.peMedian, 'Median aller US-Aktien'));
-    if (def.id === 'ps' && isNum(s.ps) && isNum(s.psMedian)) out.push(gauge('KUV', s.ps, s.psMedian, 'Median aller US-Aktien'));
+    if (def.id === 'pe' && isNum(s.pe) && isNum(s.peMedian)) out.push(gauge('KGV', s.pe, s.peMedian, EU_NOW ? 'Median europäischer Aktien' : 'Median aller US-Aktien'));
+    if (def.id === 'ps' && isNum(s.ps) && isNum(s.psMedian)) out.push(gauge('KUV', s.ps, s.psMedian, EU_NOW ? 'Median europäischer Aktien' : 'Median aller US-Aktien'));
     if (def.u && U) out.push(peerBars(co, def, U));
     if (!out.length) out.push(notice('Kein Vergleich möglich', 'Für diese Kennzahl liegt kein Wert vor.'));
     return out;
@@ -1850,7 +1943,7 @@
     var spanEl = el('div', { class: 'fu-wrapchips fu-gap', role: 'group', 'aria-label': 'Spalten' });
     function paint() {
       [].forEach.call(tabsEl.children, function (bt, k) { bt.setAttribute('aria-pressed', String(Object.keys(STATEMENTS)[k] === tab)); });
-      put(spanEl, SPANS.map(function (x) { return el('button', { type: 'button', class: 'vu-chip', 'aria-pressed': String(x[2] === period && (period === 'quarterly' || x[0] === span)), onclick: function () { period = x[2]; span = x[0]; paint(); } }, x[1]); }));
+      put(spanEl, SPANS.filter(function (x) { return !EU_NOW || x[2] === 'annual'; }).map(function (x) { return el('button', { type: 'button', class: 'vu-chip', 'aria-pressed': String(x[2] === period && (period === 'quarterly' || x[0] === span)), onclick: function () { period = x[2]; span = x[0]; paint(); } }, x[1]); }));
       var st = STATEMENTS[tab], cols = period === 'quarterly' ? b.quarters.map(function (q) { return q.fy * 4 + q.q - 1; }) : b.years.slice();
       var defs = st.rows.map(function (id) { return C.BY_ID[id]; }).filter(function (d) { return period === 'annual' || d.q; });
       var series = {}; defs.forEach(function (d) { var m = {}; C.seriesOf(b, d, period).forEach(function (x) { m[x.key] = x; }); series[d.id] = m; });
@@ -1916,9 +2009,9 @@
     var a = r.sub, t = co.t, back = a === 'aktie' || a === 'unternehmen' ? [href(t, 'mehr'), 'Weitere Bereiche'] : null;
     var title = AREAS[a], d = AREA_LIST.filter(function (x) { return x[0] === a; })[0];
     var head = compactHead(t, co, title, d ? d[3] : null, back);
-    if (a === 'dividende') return [head].concat(metricBlock(co, ctx, ['dividend_yield', 'dividends_paid', 'dividends_per_share', 'payout_ratio', 'dividend_growth', 'dividend_streak', 'shareholder_payout']), [chartFor(co, 'dividends_paid'), histChart(co, 'dividend_yield')]);
+    if (a === 'dividende') return [head].concat(metricBlock(co, ctx, ['dividend_yield', 'dividends_paid', 'dividends_per_share', 'payout_ratio', 'dividend_growth'].concat(EU_NOW ? [] : ['dividend_streak']).concat(['shareholder_payout'])), [chartFor(co, 'dividends_paid'), histChart(co, 'dividend_yield')]);
     if (a === 'aktie') return [head].concat(metricBlock(co, ctx, ['shares_outstanding', 'diluted_weighted_average_shares', 'share_change', 'share_repurchases', 'stock_based_compensation', 'eps_diluted', 'book_value_per_share']), [chartFor(co, 'diluted_weighted_average_shares'), splitNote(co)]);
-    if (a === 'bewertung') return [head, withUniverse(co, function () { return [el('div', { class: 'fu-kgrid' }, C.METRICS.filter(function (m) { return m.cat === 'bewertung'; }).map(function (m) { return kpiTile(co, m.id, ctx); }))].concat(isNum(ctx.snap.pe) && isNum(ctx.snap.peMedian) ? [gauge('KGV', ctx.snap.pe, ctx.snap.peMedian, 'Median aller US-Aktien')] : []); }),
+    if (a === 'bewertung') return [head, withUniverse(co, function () { return [el('div', { class: 'fu-kgrid' }, C.METRICS.filter(function (m) { return m.cat === 'bewertung'; }).map(function (m) { return kpiTile(co, m.id, ctx); }))].concat(isNum(ctx.snap.pe) && isNum(ctx.snap.peMedian) ? [gauge('KGV', ctx.snap.pe, ctx.snap.peMedian, EU_NOW ? 'Median europäischer Aktien' : 'Median aller US-Aktien')] : []); }),
       valuationTable(co),
       more('Wie wird bewertet?', [el('p', { text: 'Alle Kennzahlen zum Schlusskurs' + (ctx.snap.priceDate ? ' vom ' + M.dateDe(ctx.snap.priceDate) : '') + ' und den zuletzt gemeldeten Zahlen (letzte zwölf Monate, Bilanz zum letzten Geschäftsjahresende). Ist die Aktienbasis nicht plausibel, wird kein Börsenwert und damit keine Bewertung gezeigt.' })])];
     if (a === 'analysten') return [head, analystBlock(co)];

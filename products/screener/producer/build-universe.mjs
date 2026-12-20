@@ -377,6 +377,54 @@ function themeIds(themes, wide) {
 }
 async function loadJson(path) { return JSON.parse(await readFile(path, 'utf8')); }
 
+/* Fundamentalspalten einer Zeile aus dem Fundamentals-Block (Discover-Form: latest.annual/ttm/derived, journey.tracks),
+   den Kennzahlen (metrics f_*), den Geschaeftszahlen und der Marktkapitalisierung. Eine Rechnung fuer US-Aktien (hier) und
+   europaeische Aktien (build-europe.mjs, Betraege und Bewertung in Euro ueber core/europe-fundamentals.js), damit jede
+   Spalte in beiden Regionen dieselbe Bedeutung hat. ctx: Zwischenwerte fuer negativeValues und den Rest der Zeile. */
+export function fundamentalValues(f, m, gz, mcap, plausibleGross = (v) => v) {
+  m = m || {};
+  const cash = annual(f, 'cash_and_equivalents');
+  const totalDebt = annual(f, 'total_debt');
+  const equity = annual(f, 'stockholders_equity');
+  const ev = mcap !== null && totalDebt !== null && cash !== null ? mcap + totalDebt - cash : null;
+  const revTtm = ttm(f, 'revenue') ?? annual(f, 'revenue');
+  const ebitda = ttm(f, 'ebitda') ?? annual(f, 'ebitda');
+  const fcfTtm = ttm(f, 'free_cash_flow');
+  const opInc = annual(f, 'operating_income'), pretax = annual(f, 'pretax_income'), tax = annual(f, 'income_tax_expense');
+  const taxRate = pretax && pretax > 0 && tax !== null ? Math.min(Math.max(tax / pretax, 0), 0.5) : 0.21;
+  const invested = equity !== null && totalDebt !== null && cash !== null ? equity + totalDebt - cash : null;
+  const ni = annual(f, 'net_income'), ocf = annual(f, 'operating_cash_flow'), assets = annual(f, 'total_assets');
+  const eps = track(f, 'eps_diluted'), fcf = track(f, 'free_cash_flow');
+  const epsGrowth = eps.length >= 2 ? growth(eps.at(-1).v, eps.at(-2).v) : null;
+  let epsCagr3 = null;
+  if (eps.length >= 4) { const a = eps.at(-4).v, b = eps.at(-1).v; if (a > 0 && b > 0) epsCagr3 = Math.pow(b / a, 1 / 3) - 1; }
+  const pe = num(m.f_pe);
+  const values = {
+    mcap, ev,
+    revGrowth: num(m.f_revenueGrowthTTM), revCagr3: num(m.f_revenueGrowth3y), revCagr10: num(m.f_revenueGrowth10y),
+    epsGrowth, epsCagr3, niGrowthTtm: num(gz?.gewinnWachstum),
+    fcfGrowth: fcf.length >= 2 ? growth(fcf.at(-1).v, fcf.at(-2).v) : null,
+    marginExp3y: num(m.f_marginExpansion3y),
+    grossMargin: plausibleGross(num(f?.latest?.derived?.grossMargin)), opMargin: num(f?.latest?.derived?.operatingMargin), netMargin: num(f?.latest?.derived?.netMargin),
+    fcfMargin: num(f?.latest?.derived?.fcfMargin), roe: num(f?.latest?.derived?.roe),
+    roa: assets && assets > 0 ? ratio(ni, assets) : null,
+    roic: invested && invested > 0 && opInc !== null ? (opInc * (1 - taxRate)) / invested : null,
+    cashConversion: ni && ni > 0 ? ratio(ocf, ni) : null,
+    debtToEquity: equity && equity > 0 ? ratio(totalDebt, equity) : null,
+    netDebtEbitda: ebitda && ebitda > 0 && totalDebt !== null && cash !== null ? (totalDebt - cash) / ebitda : null,
+    cash, totalDebt, netCash: cash !== null && totalDebt !== null ? cash - totalDebt : null, revenue: revTtm,
+    fcf: fcfTtm ?? annual(f, 'free_cash_flow'), eps: ttm(f, 'eps_diluted') ?? annual(f, 'eps_diluted'),
+    pe, peg: pe && pe > 0 && epsCagr3 && epsCagr3 > 0 ? pe / (epsCagr3 * 100) : null,
+    ps: num(m.f_ps), pb: mcap && equity && equity > 0 ? mcap / equity : null,
+    evSales: ev !== null && revTtm && revTtm > 0 ? ev / revTtm : null,
+    evEbitda: ev !== null && ebitda && ebitda > 0 ? ev / ebitda : null,
+    pFcf: mcap && fcfTtm && fcfTtm > 0 ? mcap / fcfTtm : null, fcfYield: num(m.f_fcfYield)
+  };
+  return { values, ctx: { cash, totalDebt, equity, ev, revTtm, ebitda, fcfTtm, ni, ocf, epsCagr3 } };
+}
+/** Spaltenrundung des Artefakts (Text- und Listenspalten unveraendert, Zahlen auf 5 signifikante Stellen). */
+export function columnValue(c, v) { return TEXT.has(c) || LIST.has(c) ? (v ?? null) : (typeof v === 'number' ? round(v) : null); }
+
 export async function buildUniverse({ root = process.cwd(), log = () => {} } = {}) {
   root = resolve(root);
   const stocksDir = join(root, 'discover/data/stocks', UNIVERSE);
@@ -472,22 +520,8 @@ export async function buildUniverse({ root = process.cwd(), log = () => {} } = {
     else if (mcap !== null && (mcap <= 0 || (dollarVolRaw !== null && (dollarVolRaw / mcap < MIN_TURNOVER || dollarVolRaw / mcap > MAX_TURNOVER)))) vq = 'IMPLAUSIBLE_SHARE_BASIS';
     else if (mcap && mcap > MAX_MARKET_CAP) vq = 'IMPLAUSIBLE_SHARE_BASIS';
     if (vq !== 'OK') { sanitized[vq] = (sanitized[vq] || 0) + 1; mcap = null; }
-    const cash = annual(f, 'cash_and_equivalents');
-    const totalDebt = annual(f, 'total_debt');
-    const equity = annual(f, 'stockholders_equity');
-    const ev = mcap !== null && totalDebt !== null && cash !== null ? mcap + totalDebt - cash : null;
-    const revTtm = ttm(f, 'revenue') ?? annual(f, 'revenue');
-    const ebitda = ttm(f, 'ebitda') ?? annual(f, 'ebitda');
-    const fcfTtm = ttm(f, 'free_cash_flow');
-    const opInc = annual(f, 'operating_income'), pretax = annual(f, 'pretax_income'), tax = annual(f, 'income_tax_expense');
-    const taxRate = pretax && pretax > 0 && tax !== null ? Math.min(Math.max(tax / pretax, 0), 0.5) : 0.21;
-    const invested = equity !== null && totalDebt !== null && cash !== null ? equity + totalDebt - cash : null;
-    const ni = annual(f, 'net_income'), ocf = annual(f, 'operating_cash_flow'), assets = annual(f, 'total_assets');
-    const eps = track(f, 'eps_diluted'), fcf = track(f, 'free_cash_flow');
-    const epsGrowth = eps.length >= 2 ? growth(eps.at(-1).v, eps.at(-2).v) : null;
-    let epsCagr3 = null;
-    if (eps.length >= 4) { const a = eps.at(-4).v, b = eps.at(-1).v; if (a > 0 && b > 0) epsCagr3 = Math.pow(b / a, 1 / 3) - 1; }
-    const pe = num(m.f_pe);
+    const fv = fundamentalValues(f, m, d.geschaeftszahlen, mcap, plausibleGross);
+    const { cash, totalDebt, equity, ev, revTtm, ebitda, fcfTtm, ni, ocf, epsCagr3 } = fv.ctx;
     const row = {
       s: d.symbol, n: d.companyName || d.symbol, ex: d.exchange || inst.exchange || null, co: inst.country || null,
       cls: inst.securityClass || null, sec: sic4 ? sectorForIssuer(sic4, d.symbol) : null, sic2: sic4 ? sic4.slice(0, 2) : null,
@@ -496,25 +530,7 @@ export async function buildUniverse({ root = process.cwd(), log = () => {} } = {
       th: themeIds(d.themes, false), thx: themeIds(d.themes, true),
       was: recognition.businessDescriptions?.[d.symbol] || recognition.companies?.[d.symbol]?.was || null,
       price, chg1d: num(d.changePercent?.value) !== null ? d.changePercent.value / 100 : null,
-      mcap, ev, avgVol: num(rv.avgVolume20d), dollarVol: num(d.qualification?.avgDollarVolume20d), beta: num(rv.beta252d), relVol: num(rv.volumeRatio20over60),
-      revGrowth: num(m.f_revenueGrowthTTM), revCagr3: num(m.f_revenueGrowth3y), revCagr10: num(m.f_revenueGrowth10y),
-      epsGrowth, epsCagr3, niGrowthTtm: num(d.geschaeftszahlen?.gewinnWachstum),
-      fcfGrowth: fcf.length >= 2 ? growth(fcf.at(-1).v, fcf.at(-2).v) : null,
-      marginExp3y: num(m.f_marginExpansion3y),
-      grossMargin: plausibleGross(num(f?.latest?.derived?.grossMargin)), opMargin: num(f?.latest?.derived?.operatingMargin), netMargin: num(f?.latest?.derived?.netMargin),
-      fcfMargin: num(f?.latest?.derived?.fcfMargin), roe: num(f?.latest?.derived?.roe),
-      roa: assets && assets > 0 ? ratio(ni, assets) : null,
-      roic: invested && invested > 0 && opInc !== null ? (opInc * (1 - taxRate)) / invested : null,
-      cashConversion: ni && ni > 0 ? ratio(ocf, ni) : null,
-      debtToEquity: equity && equity > 0 ? ratio(totalDebt, equity) : null,
-      netDebtEbitda: ebitda && ebitda > 0 && totalDebt !== null && cash !== null ? (totalDebt - cash) / ebitda : null,
-      cash, totalDebt, netCash: cash !== null && totalDebt !== null ? cash - totalDebt : null, revenue: revTtm,
-      fcf: fcfTtm ?? annual(f, 'free_cash_flow'), eps: ttm(f, 'eps_diluted') ?? annual(f, 'eps_diluted'),
-      pe, peg: pe && pe > 0 && epsCagr3 && epsCagr3 > 0 ? pe / (epsCagr3 * 100) : null,
-      ps: num(m.f_ps), pb: mcap && equity && equity > 0 ? mcap / equity : null,
-      evSales: ev !== null && revTtm && revTtm > 0 ? ev / revTtm : null,
-      evEbitda: ev !== null && ebitda && ebitda > 0 ? ev / ebitda : null,
-      pFcf: mcap && fcfTtm && fcfTtm > 0 ? mcap / fcfTtm : null, fcfYield: num(m.f_fcfYield),
+      ...fv.values, avgVol: num(rv.avgVolume20d), dollarVol: num(d.qualification?.avgDollarVolume20d), beta: num(rv.beta252d), relVol: num(rv.volumeRatio20over60),
       perf1w: ind.perf1w, perf1m: num(m.return1M), perf3m: num(m.return3M), perf6m: num(m.return6M), perfYtd: ind.perfYtd, perf1y: num(m.return12M),
       rs6m: num(m.relativeStrength6M), rsPct: num(m.relativeStrengthPercentile), momPct: num(m.momentumPercentile),
       distSma20: num(rv.distanceToSMA20), distSma50: num(rv.distanceToSMA50), distSma100: num(rv.distanceToSMA100), distSma200: num(rv.distanceToSMA200),
@@ -548,7 +564,7 @@ export async function buildUniverse({ root = process.cwd(), log = () => {} } = {
     Object.assign(row, st.byTicker.get(d.symbol) || ST_EMPTY);
     for (const c of COLUMNS) {
       const v = row[c];
-      cols[c].push(TEXT.has(c) || LIST.has(c) ? (v ?? null) : (typeof v === 'number' ? round(v) : null));
+      cols[c].push(columnValue(c, v));
     }
   }
   const count = cols.s.length;

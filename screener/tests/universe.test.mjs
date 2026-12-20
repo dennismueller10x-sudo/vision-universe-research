@@ -83,8 +83,10 @@ test('Chartbild-Index im Repo deckt die Registry-Zustaende ab', { skip: !existsS
   }
 });
 
-test('Jede verfuegbare Registry-Spalte existiert im Artefakt', () => {
-  for (const f of Fields.FIELDS) if (f.available && !f.derive) assert.ok(COLUMNS.includes(f.col), f.id + ' -> ' + f.col);
+test('Jede verfuegbare Registry-Spalte existiert im Artefakt', async () => {
+  /* Spalten nur der Europa-Zeilen (europeOnly, z. B. Dividendenrendite) stehen im Europa-Artefakt (europe-fundamentals.mjs). */
+  const { FUND_COLUMNS } = await import('../../products/screener/producer/europe-fundamentals.mjs');
+  for (const f of Fields.FIELDS) if (f.available && !f.derive) assert.ok(f.europeOnly ? FUND_COLUMNS.includes(f.col) && !COLUMNS.includes(f.col) : COLUMNS.includes(f.col), f.id + ' -> ' + f.col);
 });
 
 // Gegen das echte Artefakt, sofern lokal gebaut (node products/screener/producer/build-universe.mjs).
