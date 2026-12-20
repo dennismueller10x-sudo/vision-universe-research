@@ -66,10 +66,11 @@ test('the published calendar keeps every listing evaluable today (coverage must 
 test('dry run estimates one request and one reserved credit per listing, within the cap',async()=>{
  const out=await mkdtemp(join(tmpdir(),'eu-refresh-'));
  try{const b=await base(),now=runDate(b),r=await R.refreshPublication({delistingNoticesPath:null,root,out,now,dryRun:true,reprobeKnownInvalid:true});
-  const N=b.catalog.securities.length;assert.equal(r.listings,N);assert.equal(r.plan.requests,N);assert.equal(r.plan.credits,N);assert.ok(r.plan.worstCaseCredits<=R.REFRESH_LIMITS.hardCap);
+  // Fiscal-Titel (zweiter Preisweg) fragt der Marketstack-Refresh nie an.
+  const N=b.catalog.securities.length,F=b.catalog.securities.filter(R.isFiscalCloseSource).length;assert.equal(r.listings,N-F);assert.equal(r.plan.requests,N-F);assert.equal(r.plan.credits,N-F);assert.ok(r.plan.worstCaseCredits<=R.REFRESH_LIMITS.hardCap);
   // Default: known-invalid provider symbols from the last refresh are not requested.
   const known=R.knownInvalidSymbols(b.manifest,b.catalog),d=await R.refreshPublication({delistingNoticesPath:null,root,out,now,dryRun:true});
-  assert.equal(d.plan.requests,N-known.length);assert.equal(d.plan.excluded,known.length);assert.deepEqual(d.preExcluded,known);
+  assert.equal(d.plan.requests,N-F-known.filter(k=>!b.catalog.securities.some(x=>x.securityId===k.securityId&&R.isFiscalCloseSource(x))).length);assert.equal(d.plan.excluded,known.length);assert.deepEqual(d.preExcluded,known);
  }finally{await rm(out,{recursive:true,force:true});}
 });
 
@@ -127,7 +128,7 @@ test('append-only refresh keeps every old price, binds the new calendar and pass
  let calls=0;const flaky=transport(b.catalog,{now,jump:new Set([jump]),skipDates:new Map([[skip,[skipDay]]])}),fetchImpl=async url=>{calls++;if(calls===3)return {status:500,headers:{get:()=>null},text:async()=>JSON.stringify({error:{code:500,type:'internal_error'}})};return flaky(url);};
  try{
   const r=await R.refreshPublication({delistingNoticesPath:null,root,out,privateDir:join(priv,'run'),now,apiKey:'test-key',reprobeKnownInvalid:true,fetchImpl,sleep:async()=>{}});
-  assert.equal(r.run.requests,b.catalog.securities.length+1,'every listing plus one bounded retry');assert.deepEqual(r.held,[]);
+  assert.equal(r.run.requests,b.catalog.securities.filter(x=>!R.isFiscalCloseSource(x)).length+1,'every Marketstack listing plus one bounded retry');assert.deepEqual(r.held,[]);
   const manifest=JSON.parse(await readFile(join(out,'manifest.json'),'utf8')),catalog=JSON.parse(await readFile(join(out,'catalog.json'),'utf8')),calendar=JSON.parse(await readFile(join(out,'calendar.json'),'utf8'));
   assert.deepEqual(catalog.securities.map(s=>s.securityId),b.catalog.securities.map(s=>s.securityId),'same European coverage');
   const raw=await readFile(join(out,'catalog.json'),'utf8');assert.ok(!raw.includes('test-key')&&!raw.includes('access_key'));

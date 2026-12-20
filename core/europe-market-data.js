@@ -115,7 +115,7 @@
       QUANT_READY: quant === "QUANT_FULL", SUPERTRADER_READY: trader, BACKTEST_READY: backtest,
       discoverReasonCodes: discover.discoverReasonCodes, chartReasonCodes: discover.chartReasonCodes,
       discoverFreshness: discover.discoverFreshness, sessionLag: discover.sessionLag,
-      discoverPriceBasis: discoveryConfigured ? "RAW_UNADJUSTED" : null, BASE_SCREENER: discover.BASE_SCREENER,
+      discoverPriceBasis: discoveryConfigured ? (l.discoverChart && l.discoverChart.priceBasis === "FISCAL_ADJUSTED_CLOSE" ? "FISCAL_ADJUSTED_CLOSE" : "RAW_UNADJUSTED") : null, BASE_SCREENER: discover.BASE_SCREENER,
       SCREENER: identity && fresh && prices ? "READY" : "BLOCKED",
       TECHNICAL: l.technical && l.technical.engineProjection === true && !projectionBound(l.technical,s,l,true) ? "TECHNICAL_BLOCKED" :
         technical ? "TECHNICAL_READY" : identity && history && prices ? "TECHNICAL_PARTIAL" : "TECHNICAL_BLOCKED",
@@ -252,9 +252,11 @@
       var chartProof = h.listing.discoverChart;
       if (chartProof && (!discoverEligibility || !discoverEligibility.chart(h.security,h.listing,opts.now,range).ready)) return unavailable("CHART_RANGE_NOT_VALIDATED",source);
       if (chartProof) chartProof = range === "1Y" ? chartProof : chartProof.ranges && chartProof.ranges[range];
-      if (!gate(basis === "RAW_UNADJUSTED" ? "RAW_EOD" : "CANONICAL_EOD")) return unavailable("DISPLAY_RIGHTS_UNCONFIRMED", source);
+      /* FISCAL_ADJUSTED_CLOSE (zweiter Preisweg, 20.12.2026): Tagesschluss-Anzeige wie RAW_EOD, nur mit gebundenem Chart-Nachweis derselben Basis. */
+      var fiscalBasis = basis === "FISCAL_ADJUSTED_CLOSE" && !!chartProof && chartProof.priceBasis === basis;
+      if (!gate(basis === "RAW_UNADJUSTED" || fiscalBasis ? "RAW_EOD" : "CANONICAL_EOD")) return unavailable("DISPLAY_RIGHTS_UNCONFIRMED", source);
       if (["1Y", "3Y", "5Y", "10Y", "MAX"].indexOf(range) < 0) return unavailable("INVALID_RANGE", source);
-      if (basis !== "RAW_UNADJUSTED" && (basis !== "CANONICAL_SPLIT_ADJUSTED" || state.adjustmentStatus !== "ADJUSTMENT_CERTIFIED"))
+      if (basis !== "RAW_UNADJUSTED" && !fiscalBasis && (basis !== "CANONICAL_SPLIT_ADJUSTED" || state.adjustmentStatus !== "ADJUSTMENT_CERTIFIED"))
         return unavailable("ADJUSTMENT_BASIS_NOT_CERTIFIED", source);
       if (typeof opts.loadSeries !== "function") return unavailable("SOURCE_MISSING", source);
       var request = { region: "EUROPE", securityId: h.security.securityId, listingId: h.listing.listingId, range: range, basis: basis };
