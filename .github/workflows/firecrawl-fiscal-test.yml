@@ -10,13 +10,17 @@ on:
         required: true
         default: "150"
       modus:
-        description: "stichprobe (Test 1, gemischte Maerkte), deutschland (Test 2, alle XETR-Titel), schema (Kennzahl-Definitionen, 10 Credits) oder plausibel (Schlusskurse neu aufgenommener oder genannter Titel gegen Fiscal, 1 Credit je Titel)"
+        description: "stichprobe (Test 1, gemischte Maerkte), deutschland (Test 2, alle XETR-Titel), schema (Kennzahl-Definitionen, 10 Credits) plausibel (Schlusskurse neu aufgenommener oder genannter Titel gegen Fiscal, 1 Credit je Titel) oder schluessel (kennt Fiscal diese companyKeys? 1 Credit je Schluessel, hoechstens 20)"
         required: true
         default: stichprobe
         type: choice
-        options: [stichprobe, deutschland, schema, plausibel]
+        options: [stichprobe, deutschland, schema, plausibel, schluessel]
       tickers:
         description: "Nur bei plausibel: Ticker mit Komma; leer = alle neu aufgenommenen Titel (manifest.universe.admitted)"
+        required: false
+        default: ''
+      keys:
+        description: "Nur bei schluessel: companyKeys mit optionaler ISIN, z. B. XETR_SHA0:DE000SHA0100,XETR_TKMS"
         required: false
         default: ''
 
@@ -46,6 +50,7 @@ jobs:
           BUDGET: ${{ inputs.budget }}
           MODUS: ${{ inputs.modus }}
           TICKERS: ${{ inputs.tickers }}
+          KEYS: ${{ inputs.keys }}
         run: |
           set -euo pipefail
           if [ -z "${FIRECRAWL_API_KEY:-}" ]; then echo "::error::FIRECRAWL_API_KEY secret is not configured"; exit 1; fi
@@ -55,6 +60,8 @@ jobs:
                     cat "$RUNNER_TEMP/fiscal/summary.md" >> "$GITHUB_STEP_SUMMARY"; exit 0 ;;
             plausibel) node scripts/firecrawl/europe-plausibility.mjs --out="$RUNNER_TEMP/plausi" --budget="$BUDGET" ${TICKERS:+--tickers="$TICKERS"}
                     cat "$RUNNER_TEMP/plausi/summary.md" >> "$GITHUB_STEP_SUMMARY"; exit 0 ;;
+            schluessel) node scripts/firecrawl/fiscal-key-probe.mjs --out="$RUNNER_TEMP/probe" --budget="$BUDGET" --keys="$KEYS"
+                    cat "$RUNNER_TEMP/probe/summary.md" >> "$GITHUB_STEP_SUMMARY"; exit 0 ;;
             *) script=scripts/firecrawl/fiscal-sample-test.mjs ;;
           esac
           node "$script" --out="$RUNNER_TEMP/fiscal" --budget="$BUDGET"
