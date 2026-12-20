@@ -203,6 +203,35 @@ export function loadIndex(out) {
   try { return existsSync(f) ? readJSON(f) : null; } catch { return null; }
 }
 
+/* Feste Textbausteine der Engine, die bis 20.12.2026 mit Umschreibungen statt Umlauten ausgeliefert wurden (PR #3083).
+   Der Reindex hat keine Rohdaten, um Story und Health neu zu rechnen; er gleicht deshalb nur diese bekannten Bausteine
+   in den Textfeldern (text, label, detail) an die aktuelle Engine an. Zahlen und alle anderen Felder bleiben unberuehrt. */
+export const ALTE_TEXTBAUSTEINE = [
+  ["kaum veraendert (", "kaum verändert ("],
+  ["im letzten Geschaeftsjahr negativ.", "im letzten Geschäftsjahr negativ."],
+  [" % im Geschaeftsjahr ", " % im Geschäftsjahr "],
+  ["(Nettokasse) zum Geschaeftsjahresende ", "(Nettokasse) zum Geschäftsjahresende "],
+  ["freien Cashflow im Geschaeftsjahr ", "freien Cashflow im Geschäftsjahr "],
+  ["Free Cashflow zu Umsatz ist fuer ", "Free Cashflow zu Umsatz ist für "],
+  ["ein Bilanzgeschaeft (Umsatz unter", "ein Bilanzgeschäft (Umsatz unter"],
+  ["Juengstes Geschaeftsjahr ", "Jüngstes Geschäftsjahr "],
+  ["Margenaenderung ", "Margenänderung "]
+];
+const TEXTFELDER = new Set(["text", "label", "detail"]);
+export function textbausteineAngleichen(node) {
+  if (Array.isArray(node)) { node.forEach(textbausteineAngleichen); return node; }
+  if (!node || typeof node !== "object") return node;
+  for (const k of Object.keys(node)) {
+    const x = node[k];
+    if (typeof x === "string" && TEXTFELDER.has(k)) {
+      let y = k === "label" && x === "Profitabilitaet" ? "Profitabilität" : x;
+      for (const [alt, neu] of ALTE_TEXTBAUSTEINE) y = y.split(alt).join(neu);
+      if (y !== x) node[k] = y;
+    } else if (x && typeof x === "object") textbausteineAngleichen(x);
+  }
+  return node;
+}
+
 /** Bewertung im Vergleich zum Median der europaeischen Titel; Index neu. Schreibt nur geaenderte Dateien. */
 export function reindex(out, { today, run = null, notFound = null } = {}) {
   mkdirSync(out, { recursive: true });
@@ -213,11 +242,13 @@ export function reindex(out, { today, run = null, notFound = null } = {}) {
     { universe: "EUROPE_FISCAL", note: "Median der europaeischen Titel mit Geschaeftszahlen aus Fiscal.ai (KGV, KUV zwischen 0 und 500)" });
   for (const r of list) {
     const v = r.fundamentals && r.fundamentals.valuation;
-    if (!v) continue;
     const before = serialize(r);
-    delete v.relative;
-    v.context = context;
-    Projection.applyRelative(v, context, "EUROPE");
+    textbausteineAngleichen(r);
+    if (v) {
+      delete v.relative;
+      v.context = context;
+      Projection.applyRelative(v, context, "EUROPE");
+    }
     const after = serialize(r);
     if (after !== before) writeFileSync(join(out, r.securityId + ".json"), after);
   }
