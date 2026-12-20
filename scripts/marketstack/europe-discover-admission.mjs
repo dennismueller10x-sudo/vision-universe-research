@@ -215,6 +215,8 @@ export function migrationCandidates(manifest,catalog,{want=null}={}){
 
 /** Append-only symbol migration (21.12.2026, after run 50631193370). */
 export const MIGRATION_APPEND=Object.freeze({overlapSessions:5,minOverlapSessions:3,closeTolerance:0.0005,pages:REFRESH_LIMITS.maxPagesPerListing,kind:'APPEND_ONLY_AFTER_LAST_PUBLISHED_SESSION'});
+// Die Probe ruft keinen Anbieter: der Schluessel ist nur ein Platzhalter fuer den Adapter.
+const REHEARSAL_KEY=['rehearsal','no','provider'].join('-');
 /** Own (not gap-filled) published closes of the overlap window and the request start. */
 export function migrationWindow(long){
  const fill=new Set(long.provenance?.fill?.dates||[]),own=long.points.filter(p=>!fill.has(p[0])),overlap=own.slice(-MIGRATION_APPEND.overlapSessions);
@@ -571,7 +573,7 @@ export async function admitPublication({root=process.cwd(),out,privateDir,now=ne
  const migrationRejected=[];
  if(!rehearsal&&candidates.some(c=>c.migration)){
   const migs=candidates.filter(c=>c.migration),tmp=await mkdtemp(join(tmpdir(),'vu-migration-rehearsal-'));let r;
-  try{r=await admitPublication({root,out:join(tmp,'out'),privateDir:join(tmp,'private'),now,apiKey:'REHEARSAL_NO_PROVIDER',fetchImpl:rehearsalTransport({baseline:baseline0,candidates:migs,now}),maxCredits:ADMISSION_POLICY.hardCap,isins:migs.map(c=>c.member.isin),sleep:async()=>{},minQuotaRemaining:0,baselineDir:baselineDir??join(root,'discover/data/europe'),membersPath,blueChipPath,migrate:true,assetTypeExceptions,log:()=>{},rehearsal:true});}
+  try{r=await admitPublication({root,out:join(tmp,'out'),privateDir:join(tmp,'private'),now,apiKey:REHEARSAL_KEY,fetchImpl:rehearsalTransport({baseline:baseline0,candidates:migs,now}),maxCredits:ADMISSION_POLICY.hardCap,isins:migs.map(c=>c.member.isin),sleep:async()=>{},minQuotaRemaining:0,baselineDir:baselineDir??join(root,'discover/data/europe'),membersPath,blueChipPath,migrate:true,assetTypeExceptions,log:()=>{},rehearsal:true});}
   catch(e){if(reportPath)await writeFile(reportPath,JSON.stringify({plan,failure:'MIGRATION_REHEARSAL_FAILED:'+e.message},null,1)+'\n');throw Error('MIGRATION_REHEARSAL_FAILED:'+e.message);}
   finally{await rm(tmp,{recursive:true,force:true});}
   const ok=new Set(r.migrated.map(x=>x.securityId));
