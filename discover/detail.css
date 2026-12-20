@@ -365,3 +365,12 @@ body.dv2 .dv2-worlds{margin:0 0 24px}body.dv2 .dv2-worlds ul{list-style:none;mar
 body.dv2 .dv2-stock:has(.dv2-head) .dx-dhero{display:none}
 body.dv2 .dv2-stock > .dv2-head-nav + .dx-chapter--chart{min-height:381px}
 @media(min-width:761px){body.dv2 .dv2-stock > .dv2-head-nav + .dx-chapter--chart{min-height:418px}}
+
+/* Europa 1T „Letzter Handelstag“ (Owner 20.12.2026): eine Tageskerze statt Tagesverlauf, darunter die Tageswerte. */
+.dx-lasttag-svg{display:block;width:100%;height:auto}
+.dx-lasttag-marke{font-weight:700;opacity:.8}
+.dx-lasttag-fakten{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;max-width:780px;margin:12px 0 0;padding:0}
+.dx-lasttag-fakt{display:flex;flex-direction:column;gap:3px;min-width:0;margin:0;padding:8px 12px;border-radius:14px;background:var(--vu-card,#f4f4f4);color:var(--vu-ink,#000)}
+:root[data-theme=dark] .dx-lasttag-fakt{background:color-mix(in srgb,#fff 12%,#000)}
+.dx-lasttag-fakt dt{font-size:11px;font-weight:700;opacity:.7}
+.dx-lasttag-fakt dd{margin:0;font-size:14px;font-weight:800}
