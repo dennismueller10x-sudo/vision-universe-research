@@ -1606,14 +1606,58 @@
     apply();
   }
 
+  /* Methodik visuell: annotiertes Chartbild, Ablauf in 6 Symbolen, 3 Elliott-Regeln als Bilder, Prüfung als zwei Balken. */
+  function visualMethod(test) {
+    var LI = "#c6f432", RE = "#ff5a5f";
+    if (!document.getElementById("cbv-css")) { var st = document.createElement("style"); st.id = "cbv-css"; st.textContent =
+      ".cbv{display:flex;flex-direction:column;gap:22px;margin:8px 0 18px}.cbv h3{margin:0 0 10px;font-size:20px;font-weight:900}" +
+      ".cbv-chart{border-radius:18px;background:var(--vu-card,#1c1c1f);padding:10px}.cbv-chart svg{display:block;width:100%;height:auto}" +
+      ".cbv-flow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.cbv-step{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;border-radius:14px;background:var(--vu-card,#1c1c1f);text-align:center;font-size:13px;font-weight:800;line-height:1.2}" +
+      ".cbv-step i{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:" + LI + ";color:#000;font-style:normal;font-weight:900}" +
+      ".cbv-rules{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.cbv-rule{border-radius:14px;background:var(--vu-card,#1c1c1f);padding:8px;text-align:center;font-size:12.5px;font-weight:800;line-height:1.25}.cbv-rule svg{display:block;width:100%;height:56px;margin-bottom:6px}" +
+      ".cbv-bars{border-radius:18px;background:var(--vu-card,#1c1c1f);padding:14px}.cbv-bar{display:grid;grid-template-columns:86px 1fr 48px;align-items:center;gap:8px;font-size:14px;font-weight:800}.cbv-bar+.cbv-bar{margin-top:10px}" +
+      ".cbv-bar s{display:block;height:16px;border-radius:8px;background:rgba(128,128,128,.22);position:relative;text-decoration:none}.cbv-bar s b{position:absolute;inset:0 auto 0 0;border-radius:8px}" +
+      ".cbv-tags{display:flex;flex-wrap:wrap;gap:8px}.cbv-tag{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;background:var(--vu-card,#1c1c1f);border:1px solid var(--vu-hair,#2a2a2e);font-size:14px;font-weight:800}.cbv-tag svg{color:#c6f432}" +
+      ".cbv-verdict{margin-top:12px;font-size:15px;font-weight:900}.cbv-deep{margin-top:8px}.cbv-deep>summary{cursor:pointer;font-weight:800;padding:14px 0;list-style:none}.cbv-deep>summary::after{content:\" +\";opacity:.6}";
+      document.head.appendChild(st); }
+    function frag(h) { var t = document.createElement("template"); t.innerHTML = h; return t.content; }
+    var chart = '<svg viewBox="0 0 340 170" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-label="Beispiel: Kurs, Zone, Ziel, Ungültig-Marke">' +
+      '<rect x="0" y="24" width="340" height="16" fill="' + LI + '" opacity=".18"/><text x="6" y="36" font-size="11" font-weight="800" fill="' + LI + '">Ziel</text>' +
+      '<rect x="0" y="104" width="340" height="18" fill="' + LI + '" opacity=".35"/><text x="6" y="117" font-size="11" font-weight="800" fill="currentColor">Zone laut Methode</text>' +
+      '<path d="M0 146H340" stroke="' + RE + '" stroke-width="2" stroke-dasharray="6 5"/><text x="6" y="162" font-size="11" font-weight="800" fill="' + RE + '">Ungültig-Marke</text>' +
+      '<path d="M70 130L110 84L140 100L190 50L220 112L270 70L330 30" stroke="currentColor" stroke-width="3"/><circle cx="220" cy="112" r="6" fill="' + LI + '"/></svg>';
+    var steps = [["1", "Kurse"], ["2", "Hochs & Tiefs"], ["3", "7 Verfahren"], ["4", "Gewichten"], ["5", "Zonen"], ["6", "Szenario"]];
+    var rule = function (path, ok, t) { return '<div class="cbv-rule"><svg viewBox="0 0 100 56" fill="none" stroke-linecap="round" stroke-linejoin="round">' + path + "</svg>" + t + "</div>"; };
+    var rules = rule('<path d="M6 48L30 14L46 52" stroke="currentColor" stroke-width="3"/><path d="M4 48H96" stroke="' + RE + '" stroke-width="2" stroke-dasharray="4 4"/><path d="M60 22l14 14M74 22L60 36" stroke="' + RE + '" stroke-width="3"/>', 0, "2 nie unter Start") +
+      rule('<rect x="8" y="30" width="18" height="20" rx="3" fill="currentColor" opacity=".5"/><rect x="40" y="6" width="18" height="44" rx="3" fill="' + LI + '"/><rect x="72" y="24" width="18" height="26" rx="3" fill="currentColor" opacity=".5"/>', 0, "3 nie die kürzeste") +
+      rule('<path d="M4 50L30 20L44 34L70 6L82 28" stroke="currentColor" stroke-width="3"/><path d="M4 20H96" stroke="' + RE + '" stroke-width="2" stroke-dasharray="4 4"/>', 0, "4 nie im Gebiet von 1");
+    var pctv = function (x) { return typeof x === "number" ? Math.round(x * 100) : null; };
+    var m = pctv(test.t1HitRate), z = pctv(test.baselineRate), bars = "";
+    if (m != null && z != null) {
+      var bar = function (lab, v, c) { return '<div class="cbv-bar"><span>' + lab + '</span><s><b style="width:' + v + "%;background:" + c + '"></b></s><span>' + v + " %</span></div>"; };
+      var edge = typeof test.liftCiLow === "number" && test.liftCiLow > 0;
+      bars = '<section><h3>Ziel erreicht?</h3><div class="cbv-bars">' + bar("Methode", m, LI) + bar("Zufall", z, "currentColor") + '<p class="cbv-verdict">' + (edge ? "Kleiner Vorsprung" : "Kein messbarer Vorsprung") + "</p></div></section>";
+    }
+    var tags = [["welle", "Elliott-Wellen"], ["zone", "Zone laut Methode"], ["flagge", "Ziel"], ["stop", "Ungültig-Marke"], ["neu", "Täglich"], ["leute", "Alle US-Aktien"]];
+    var tagHtml = '<div class="cbv-tags">' + tags.map(function (t) { return '<span class="cbv-tag">' + (global.VUInfo ? global.VUInfo.icon(t[0], 16) : "") + t[1] + "</span>"; }).join("") + "</div>";
+    return el("div", { class: "cbv" }, [frag(tagHtml + '<section><h3>So sieht es aus</h3><div class="cbv-chart">' + chart + "</div></section>" +
+      '<section><h3>Von Daten zum Bild</h3><div class="cbv-flow">' + steps.map(function (x) { return '<div class="cbv-step"><i>' + x[0] + "</i>" + x[1] + "</div>"; }).join("") + "</div></section>" +
+      '<section><h3>Was du bekommst</h3>' + (global.VUInfo ? global.VUInfo.html("chartbild").replace(/<h3[^>]*>.*?<\/h3>/, "") : "") + "</section>")]);
+  }
+
   // ================================================================ Methodik
   async function method(main, ctx, t, topicHead) {
-    topicHead(main, t, "Wie das Chartbild entsteht, welche Regeln gelten – und was die eigene historische Prüfung zeigt.");
+    topicHead(main, t, "Wellen zählen, Zonen finden, Ziele zeigen.");
     var host = el("div", {}, [X.loading()]); main.append(host);
     var ev = await TI.getEvidenceSummary().catch(function () { return null; });
     var mev = TI.getMethodEvidence ? await TI.getMethodEvidence() : null;
     host.replaceChildren();
     function para(text) { return el("p", { class: "qx-small", text: text }); }
+    /* Visuell zuerst (Owner 17.12.2026: in 3 Sekunden verstehen): Bild, Ablauf, Regeln, Prüfung; aller Text klappt darunter auf. */
+    var stTop = ev && ev.studies && ev.studies.weekly, tTop = stTop && stTop.byPeriod && stTop.byPeriod.TEST || {};
+    host.append(visualMethod(tTop));
+    var deep = el("details", { class: "cbv-deep" }, [el("summary", { text: "Alle Details für Profis" })]);
+    host = deep;   /* Owner 17.12.2026: Kunde braucht keine Herleitung – Detailtext wird nicht mehr angezeigt */
     host.append(el("div", { class: "qx-grid qx-grid-2" }, [
       X.card([el("h3", { class: "qx-h3", text: "Von den Daten zum Szenario" }), el("ol", { class: "cb-list" }, [
         el("li", { text: "Splitbereinigte Kurse, nur Daten bis zum Analysetag." }),

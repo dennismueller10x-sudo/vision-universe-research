@@ -30,6 +30,7 @@
 <a class="tc-skip" href="#tc-main">Zum Inhalt</a>
 <main id="tc-main" class="tc vu-ui" tabindex="-1" aria-busy="true"><div class="tc-boot"><div class="tc-skel" style="height:104px;width:104px;border-radius:23px"></div><div class="tc-skel" style="height:36px;width:48%;margin-top:16px"></div><div class="tc-skel" style="height:52px;margin-top:16px;border-radius:999px"></div></div></main>
 <noscript><p style="padding:24px">Technical benötigt JavaScript.</p></noscript>
+<script src="/assets/vu-info.js"></script>
 <script src="/core/identity.js"></script>
 <!-- Veroeffentlichter Schluss des Chart-Deep-Links vorladen (gleiche Adresse wie technical/app.js#loadPublishedClose, Identitaet nur ueber core/identity.js). -->
 <script>(function(){var m=/^#\/?chart\/([^\/?]+)/.exec(location.hash),t=m?decodeURIComponent(m[1]).toUpperCase():"";if(!/^[A-Z0-9.-]{1,12}$/.test(t)||!window.VUCore||!VUCore.Identity)return;var l=document.createElement("link");l.rel="preload";l.as="fetch";l.crossOrigin="anonymous";l.href="/quant/data/market/discover-series/"+VUCore.Identity.securityIdForTicker(t)+".json";document.head.appendChild(l);})();</script>

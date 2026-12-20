@@ -8,13 +8,12 @@
 #
 # ============================================================================
 # DAILY SCHEDULE (owner approval of 04.11.2026, under conditions).
-# Two switches, both required:
+# Two switches, both in the repository (since 20.12.2026; before, switch 2 was the
+# repository variable EUROPE_REFRESH_SCHEDULE_ENABLED):
 #   1. the entry europe-discover-refresh in core/registry/schedule.json (timer waker: the
 #      Cloudflare waker dispatches with zeitplan=<cron>; that run counts as scheduled), and
-#   2. the repository variable EUROPE_REFRESH_SCHEDULE_ENABLED=true
-#      (Settings > Secrets and variables > Actions > Variables; owner only).
-# Either one alone does nothing. Switching off: unset the variable (or set
-# it to anything but 'true'); a scheduled event then ends as a skipped job.
+#   2. its field "enabled": true (read by the job zeitplan-schalter).
+# Switching off: set "enabled": false on main; a scheduled event then ends as a skipped job.
 #
 # Cron '47 21 * * 1-5' (UTC, Cloudflare-Wecker): 22:47 CET in winter, 23:47 CEST in summer.
 # All ten venues are on Central European time (CET/CEST switch together on
@@ -86,11 +85,12 @@ on:
         type: boolean
         default: false
       mode:
-        description: 'refresh (default), admission (index members into the universe) or e9-symbol-probe (E9 research probe, at most 64 requests, never on main, no data change)'
+        description: 'refresh (default), admission (index members into the universe), logos (reviewed central logos into the catalog, no provider call) or e9-symbol-probe (E9 research probe, at most 64 requests, never on main, no data change)'
         type: choice
         options:
           - refresh
           - admission
+          - logos
           - e9-symbol-probe
         default: refresh
       isins:
@@ -101,7 +101,7 @@ on:
         description: 'Only for mode admission: at most this many candidates in this batch (empty = all; worst case 12 credits each must fit max_credits)'
         type: string
         default: ''
-  # ACTIVATION SWITCH 1 of 2: core/registry/schedule.json (switch 2 is the repository variable, see header).
+  # ACTIVATION SWITCH 1 of 2: core/registry/schedule.json (switch 2 is its field enabled, see header).
 permissions:
   contents: write
   actions: write
@@ -109,14 +109,39 @@ concurrency:
   group: europe-discover-refresh-${{ github.ref_name }}
   cancel-in-progress: false
 jobs:
+  zeitplan-schalter:
+    # Zeitplan-Schalter im Repo (20.12.2026, statt Repo-Variable): Feld "enabled" des Eintrags in
+    # core/registry/schedule.json; nur beim Takt des Weckers, liest nur das Register.
+    if: github.repository == 'dennismueller10x-sudo/vision-universe-research' && inputs.zeitplan != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      an: ${{ steps.schalter.outputs.an }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          sparse-checkout: |
+            core/registry/schedule.json
+            scripts/core/schedule-registry.mjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - id: schalter
+        env:
+          ZEITPLAN: ${{ inputs.zeitplan }}
+        run: node scripts/core/schedule-registry.mjs --schalter europe-discover-refresh.yml
   refresh:
-    # ACTIVATION SWITCH 2 of 2: a scheduled event runs only with the
-    # repository variable EUROPE_REFRESH_SCHEDULE_ENABLED=true, only on main
-    # and only as the first attempt.
+    # ACTIVATION SWITCH 2 of 2: a scheduled event runs only while the entry is
+    # "enabled": true (job zeitplan-schalter), only on main and only as the first attempt.
+    needs: zeitplan-schalter
     if: >-
-      github.repository == 'dennismueller10x-sudo/vision-universe-research' &&
-      (((github.event_name == 'workflow_dispatch' && !inputs.zeitplan) && inputs.mode != 'e9-symbol-probe' && inputs.mode != 'admission') ||
-       ((inputs.zeitplan != '') && vars.EUROPE_REFRESH_SCHEDULE_ENABLED == 'true' &&
+      !cancelled() && github.repository == 'dennismueller10x-sudo/vision-universe-research' &&
+      (((github.event_name == 'workflow_dispatch' && !inputs.zeitplan) && inputs.mode != 'e9-symbol-probe' && inputs.mode != 'admission' && inputs.mode != 'logos') ||
+       ((inputs.zeitplan != '') && needs.zeitplan-schalter.outputs.an == 'true' &&
         github.ref == 'refs/heads/main' && github.run_attempt == 1))
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -169,6 +194,11 @@ jobs:
           f="${RUNNER_TEMP}/europe-refresh-report.json"
           if [ ! -f "$f" ]; then echo "no run report"; exit 0; fi
           node -e 'const r=require(process.argv[1]).run||{};const q=r.quota||{};const line="Marketstack: "+r.requests+" Requests, abgerechnet "+r.actualBilledCredits+" Credits, Kontingent "+q.remaining+" / "+q.limit+" (Stand "+q.observedAt+"), ohne Anfrage gesperrt (bekannt ungueltig): "+((r.preExcluded||[]).length);console.log(line);require("fs").appendFileSync(process.env.GITHUB_STEP_SUMMARY,"### Europe-Refresh\n\n"+line+"\n");' "$f"
+      # Europa-Logos (Owner 19.12.2026): gesichtete Logos der zentralen Pipeline mit Emittentenbindung (ISIN, LEI)
+      # in Katalog und Manifest; ohne Anbieter-Anfrage (scripts/marketstack/europe-discover-logos.mjs).
+      - name: Zentrale Logos in den Europa-Katalog (Erzeuger, ohne Anfrage)
+        if: steps.refresh.outcome == 'success'
+        run: node scripts/marketstack/europe-discover-publication.mjs logos --out discover/data/europe
       # Die globale Suche und die globale Startseite projizieren Europa-Katalog und -Manifest (catalogSha256, asOf je
       # Eintrag). Ohne Neubau passt GLOBAL.json bis zum naechsten Nachtlauf nicht zum neuen Manifest: Europa faellt aus
       # der Suche ("Allianz" -> US-ETF ARLI) und Core ist rot (05./06.11.2026). Derselbe Erzeuger wie in
@@ -231,7 +261,7 @@ jobs:
       (github.event_name == 'workflow_dispatch' && !inputs.zeitplan) && inputs.mode == 'admission' &&
       github.run_attempt == 1
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
     env:
       MAX_CREDITS: ${{ inputs.max_credits || '400' }}
       DRY_RUN: ${{ inputs.dry_run == true }}
@@ -270,6 +300,9 @@ jobs:
           f="${RUNNER_TEMP}/europe-admission-report.json"
           if [ ! -f "$f" ]; then echo "no run report"; exit 0; fi
           node -e 'const r=require(process.argv[1]),q=(r.run||{}).quota||{};const lines=["### Europe-Aufnahme","","Universum: "+JSON.stringify(r.universe)+", Requests "+(r.run||{}).requests+", abgerechnet "+(r.run||{}).actualBilledCredits+", Kontingent "+q.remaining+" / "+q.limit,"","Aufgenommen ("+(r.admitted||[]).length+"):",...(r.admitted||[]).map(a=>"- "+a.securityId+" "+a.isin+" "+a.firstDate+".."+a.lastDate+" ("+a.observations+")"),"","Nicht aufgenommen ("+(r.rejected||[]).length+"):",...(r.rejected||[]).map(x=>"- "+x.isin+" "+(x.name||"")+" "+(x.providerSymbol||"")+": "+x.reason+(x.admissionReasons?" "+x.admissionReasons.join(","):"")+(x.reasonCodes?" "+x.reasonCodes.join(","):""))];console.log(lines.join("\n"));require("fs").appendFileSync(process.env.GITHUB_STEP_SUMMARY,lines.join("\n")+"\n");' "$f"
+      - name: Zentrale Logos in den Europa-Katalog (Erzeuger, ohne Anfrage)
+        if: steps.admission.outcome == 'success'
+        run: node scripts/marketstack/europe-discover-publication.mjs logos --out discover/data/europe
       - name: Globale Suche und Startseite aus der neuen Veroeffentlichung (Erzeuger)
         if: steps.admission.outcome == 'success'
         run: node scripts/discover/global-search-index.mjs
@@ -310,6 +343,49 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           DATA_COMMIT: ${{ steps.commit.outputs.sha }}
         run: gh workflow run monitor.yml --ref main -f pruefung=europe-discover -f required_source_sha="$DATA_COMMIT"
+
+  # Europa-Logos ohne Kursabruf (manuell, mode logos): uebernimmt die gesichteten Logos der zentralen
+  # Pipeline (discover/logos, Emittentenbindung ISIN/LEI) in Katalog und Manifest, baut die globale Suche neu.
+  logos:
+    if: >-
+      github.repository == 'dennismueller10x-sudo/vision-universe-research' &&
+      (github.event_name == 'workflow_dispatch' && !inputs.zeitplan) && inputs.mode == 'logos'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Zentrale Logos in den Europa-Katalog (Erzeuger, ohne Anfrage)
+        run: |
+          set -euo pipefail
+          node scripts/marketstack/europe-discover-publication.mjs logos --out discover/data/europe | tee "${RUNNER_TEMP}/europe-logos.txt"
+          { echo '### Europa-Logos'; echo ''; cat "${RUNNER_TEMP}/europe-logos.txt"; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Globale Suche und Startseite aus der neuen Veroeffentlichung (Erzeuger)
+        run: node scripts/discover/global-search-index.mjs
+      - name: Verify the publication
+        env:
+          EUROPE_LIVE_CALENDAR_CHECK: '1'
+        run: |
+          set -euo pipefail
+          node --test core/tests/global-published-contract.test.mjs core/tests/discover-universe.test.mjs core/tests/europe-market-data.test.mjs discover/tests/europe-logos.test.mjs
+          node scripts/marketstack/europe-discover-check.mjs
+      - name: Commit producer-owned display artifacts
+        if: github.ref == 'refs/heads/main'
+        env:
+          PUSH_REGENERATE_PATHS: "discover/data/search/GLOBAL.json discover/data/global/home.json"
+          PUSH_REGENERATE: "node scripts/discover/global-search-index.mjs"
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add discover/data/europe discover/data/search/GLOBAL.json discover/data/global/home.json
+          if git diff --cached --quiet; then echo "No change"; exit 0; fi
+          git commit -m "Europe Discover: Firmenlogos aus der zentralen Logo-Pipeline (Lauf ${GITHUB_RUN_ID})"
+          scripts/ci/push-with-retry.sh "${GITHUB_REF_NAME}"
 
   # E9 research probe (docs/reports/europe-gap-solutions-20261107, ways 1/2):
   # new symbol formats on known gap days, hard cap 64 requests in code, one

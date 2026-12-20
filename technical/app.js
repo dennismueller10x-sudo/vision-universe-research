@@ -534,7 +534,7 @@
         v ? el("div", { class: "tk-ms-sheet tc-ms--" + v[0], "data-state": v[0] }, [el("span", { class: "tc-ampel", "aria-hidden": "true" }, ["weak", "mid", "strong"].map(function (k) { return el("i", { class: "is-" + k + (k === v[0] ? " is-on" : "") }); })),
           el("div", {}, [el("span", { class: "vu-ltag", text: "Markt heute" }), el("b", { text: v[1] })])]) : null,
         b ? el("p", { class: "tc-sheet-lead", text: M.breadthSentence(b).replace(/\.?$/, ".") + (isNum(b.matched) ? " Das sind " + Math.round(b.matched).toLocaleString("de-DE") + " Aktien." : "") }) : null,
-        el("p", { class: "tc-sheet-lead", text: LEAD }), stand ? el("p", { class: "tc-note", text: stand }) : null,
+        el("p", { class: "tc-sheet-lead", text: LEAD }), global.VUInfo && global.VUInfo.steckbriefNode ? global.VUInfo.steckbriefNode(TK_STECK.chart) : null, stand ? el("p", { class: "tc-note", text: stand }) : null,
         b ? el("p", { class: "tc-note", text: b.source === "market-pulse" ? "Quelle: Marktlage aller US-Aktien (dieselbe Zahl wie in Quant). Zustand heute, keine Prognose." : "Quelle: eigene Zählung von Technical (Marktlage nicht verfügbar). Zustand heute, keine Prognose." }) : null,
         el("p", { class: "tc-note" }, [el("a", { class: "tc-link", href: TPL.href("aboveSma200"), text: "Aktien über der 200-Tage-Linie im Screener" })]),
         el("p", { class: "tc-note" }, [el("a", { class: "tc-link", href: "#/muster?reiter=regeln", text: "Regeln und Grenzen" })])]);
@@ -2763,6 +2763,15 @@
     if (familie) { var t = doc.getElementById(String(familie).replace(/[^a-z]/g, "")); if (t) t.scrollIntoView({ block: "start" }); }
   }
   /* Regeln und Grenzen: Formationen, Daten, Suche in Worten, historische Evidenz (vollstaendig wie die fruehere Methodik). */
+  /* Steckbriefe (Owner 17./19.12.2026): Schlagworte, Bild, Kacheln; die Herleitung steht zugeklappt darunter. */
+  var TK_STECK = {
+    chart: { tags: [["trend", "Alle US-Aktien"], ["neu", "Täglich"], ["pruef", "Feste Regeln"]],
+      ablauf: { h: "So entsteht es", steps: ["Kurse", "Indikatoren", "Muster", "In Worten"] },
+      features: { h: "Was du bekommst", items: [["welle", "Muster erkannt", "Dreieck, Doppelboden & Co."], ["trend", "Trend klar", "Über oder unter der 200-Tage-Linie"], ["filter", "Fertige Suchen", "Ein Tipp, fertige Liste"], ["buch", "In Worten", "Kein Fachchinesisch"]] } },
+    regeln: { tags: [["welle", "Muster"], ["trend", "Indikatoren"], ["neu", "Täglich"], ["pruef", "Feste Regeln"]],
+      ablauf: { h: "Ein Muster in 3 Stufen", steps: ["Erkannt", "Bestätigt", "Ungültig"] },
+      features: { h: "Was du bekommst", items: [["auge", "Erkannt", "Muster in Bildung"], ["pruef", "Bestätigt", "Regel erfüllt"], ["stop", "Ungültig", "Bild gilt nicht mehr"], ["uhr", "Historie", "Was früher danach kam"]] } }
+  };
   function rulesTab(slot) {
     var VT = global.VUTechnical;
     var rules = VT.Formations.RULES, legacy = VT.Formations.LEGACY, names = Q.FORMATION_TYPES;
@@ -2801,7 +2810,7 @@
     loadEvidence().then(function (E) {
       if (!E) return;
       var d = E.doc, w = d.window, fmt = function (v) { return isNum(v) ? (v * 100).toLocaleString("de-DE", { maximumFractionDigits: 0 }) + " %" : "–"; };
-      put(evSec, el("details", { class: "tc-filter vu-box", open: true }, [el("summary", {}, [el("b", { text: "Historische Evidenz der Formationen" }), glyph("chevron", "tc-chev tc-rot")]),
+      put(evSec, el("details", { class: "tc-filter vu-box" }, [el("summary", {}, [el("b", { text: "Historische Evidenz der Formationen" }), glyph("chevron", "tc-chev tc-rot")]),
         el("div", { class: "tc-filter-body" }, [h(U.research()),
           el("p", { text: "Jede Formation zählt einmal, am ersten Tag, an dem sie mit den damaligen Daten sichtbar war. Gemessen wird 20 Handelstage danach: Zustand laut Regel und die richtungsbereinigte Rendite im Vergleich zum Durchschnitt aller Titel am selben Tag. Erkennungen " + M.dateDe(w.from) + " bis " + M.dateDe(w.to) + ", " + d.titles.toLocaleString("de-DE") + " Titel – rund ein Marktjahr, kein voller Zyklus. Keine Handelssimulation, keine Kosten, keine Prognose." }),
           el("p", { class: "tc-note", text: "„Entfallen“: Die Formation wurde vor Ablauf nicht mehr geführt, ohne dass Bestätigung oder Invalidierung festgehalten wurde – bei den Bestandsformationen (Dreiecke, Doppelböden, SKS, Rechteck, Flaggen) häufig, weil sie beim Bruch verschwinden. Belastbar heißt: Das Ergebnis besteht die Bonferroni-Korrektur über alle " + d.types.length + " Typen. Ab " + d.method.minN + " Fällen wird ein Typ ausgewiesen." }),
@@ -2816,7 +2825,9 @@
             }))]))])]));
     });
     signalEvidence(sigSec);
-    put(slot, [data, forms, evSec, sigSec, ind, search, disclaimer(null)]);
+    data.open = false;
+    var steck = global.VUInfo && global.VUInfo.steckbriefNode ? global.VUInfo.steckbriefNode(TK_STECK.regeln) : null;
+    put(slot, [steck, steck ? el("h3", { class: "tc-deep-h", text: "Im Detail", style: "margin:8px 0 10px;font-size:20px;font-weight:900" }) : null, data, forms, evSec, sigSec, ind, search, disclaimer(null)]);
   }
   /* AP6 (H4): historische Beobachtung zu Indikator-Ereignissen und Kerzenmustern; fehlt die Datei, bleibt der Abschnitt weg. */
   function signalEvidence(sigSec) {

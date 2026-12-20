@@ -439,7 +439,7 @@ try{for(const width of [1440,390]){const page=await browser.newPage({viewport:{w
    const ruht=await page.evaluate(()=>Object.entries(globalThis.VUFactorCoverage||{}).filter(([,n])=>n===0).map(([k])=>k));
    const ERWARTET=PROFIL.filter(k=>!ruht.includes(k));
    if(ids.join('|')!==ERWARTET.join('|'))befund(view,width,'factor order drifted: '+ids.join('|')+' (erwartet '+ERWARTET.join('|')+')');
-   await page.getByText(/Eine gewichtete Gesamtnote gibt es bewusst nicht/).first().waitFor();
+   await page.getByText(/Der Quant Score fasst die Profilwerte gewichtet zusammen/).first().waitFor();
    /* Quant Daily Usefulness: Pro/Contra hat einen eigenen Abschnitt (#dafuer). */
    const gruppen=(await page.locator('#dafuer .qx-pc-col h3').allTextContents()).map(t=>t.trim());
    if(gruppen.join('|')!=='Stärken laut Kennzahlen|Schwächen laut Kennzahlen')befund(view,width,'Pro/Contra ohne Stärken/Schwächen laut Kennzahlen: '+gruppen.join('|'));
@@ -673,7 +673,7 @@ try{for(const width of [1440,390]){const page=await browser.newPage({viewport:{w
   if(view==='methodik'){
    const themen=v3?new Set(await page.locator('#qx-main a[href^="#/methodik/"]').evaluateAll(ns=>ns.map(n=>n.getAttribute('href').split('?')[0]))).size:await page.locator('#qx-main .qx-method-grid a').count();
    if(themen!==10)befund(view,width,'nicht zehn Methodik-Themen ('+themen+')');
-   if(v3)await page.locator('#qx-main a[href="/quant/methodology/"]').first().waitFor();   /* Q05: „Technische Dokumentation PRO“ */
+   if(v3)await page.locator('#qx-main a[href="/quant/data-inspector/"]').first().waitFor();   /* Owner 19.12.2026: „Technische Dokumentation“ nicht mehr auf der Übersicht (Steckbrief); der Meldedateninspektor bleibt */
    else await page.getByRole('link',{name:/Methodik im Detail/}).first().waitFor();
   }
   if(view==='nicht-gefunden'){

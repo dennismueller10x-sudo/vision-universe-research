@@ -623,7 +623,7 @@
     if (!summe) return null;
     var pct = function (n) { return Math.round(100 * n / summe); };
     return el("div", { class: "dx-m3-tally", role: "img",
-      "aria-label": support + " von " + summe + " bewerteten Dimensionen unterstuetzen das Bild, " + neutral + " neutral, " + headwind + " Gegenwind" }, [
+      "aria-label": support + " von " + summe + " bewerteten Dimensionen unterstützen das Bild, " + neutral + " neutral, " + headwind + " Gegenwind" }, [
       el("div", { class: "dx-m3-tally-spur" }, [
         el("span", { class: "dx-m3-tally-support", style: "width:" + pct(support) + "%" }),
         el("span", { class: "dx-m3-tally-neutral", style: "width:" + pct(neutral) + "%" }),

@@ -53,11 +53,14 @@ const sha=b=>createHash('sha256').update(b).digest('hex'),hash=v=>sha(JSON.strin
 const DAY=86400000,shift=(d,n)=>new Date(Date.parse(d)+n*DAY).toISOString().slice(0,10),yearBefore=d=>(+d.slice(0,4)-1)+d.slice(4);
 export const ADMISSION_POLICY=Object.freeze({version:'europe-discover-admission-1',mic:'XETR',currency:'EUR',historyFrom:'1990-01-01',maxPagesPerListing:12,defaultMaxCredits:400,hardCap:1000,
  localListingRule:'GERMAN_INDEX_MEMBER_LISTED_ON_XETRA',localListingRules:{INDEX:'GERMAN_INDEX_MEMBER_LISTED_ON_XETRA',GERMAN_XETRA_EQUITY:'GERMAN_ISSUER_LISTED_ON_XETRA'},providerAssetTypes:['STOCK','EQUITY','COMMON STOCK'],
- // Broad scope (German equities outside the indexes, 19.12.2026): the trailing
- // XETR sessions must carry a close on nearly every session, so that a thinly
- // traded share cannot turn stale (session lag > 3) in the daily refresh and
- // count against the 5 % isolation limit of the whole publication.
- continuity:{scopes:['GERMAN_XETRA_EQUITY'],sessions:63,maxMissingShare:0.05,maxGapSessions:2},
+ // Broad scope (German equities outside the indexes, 19.12.2026): the last 20
+ // completed XETR sessions must carry a close on at least 90 % of them with no
+ // gap over 2 sessions, so that a thinly traded share cannot turn stale
+ // (session lag > 3) in the daily refresh and count against the 5 % isolation
+ // limit of the whole publication. (First run 19.12.2026 used 63 sessions/5 %:
+ // that window caught an older provider gap of 12 sessions shared by liquid
+ // shares such as Nagarro, which says nothing about current trading.)
+ continuity:{scopes:['GERMAN_XETRA_EQUITY'],sessions:20,maxMissingShare:0.1,maxGapSessions:2},
  // Alternative provider symbols for a candidate answered with HTTP 422
  // no_valid_symbols_provided: one /tickerslist search on XETR, at most three
  // symbols checked with /tickers/{symbol}; a symbol is used only if the provider
@@ -69,8 +72,8 @@ export const ADMISSION_POLICY=Object.freeze({version:'europe-discover-admission-
  * ETF/ETN/ETC) and whose issuer GLEIF records as a general entity (not FUND). */
 export const ASSET_TYPE_EXCEPTIONS=Object.freeze({
  DE000A3H2333:Object.freeze({name:'Hamborner REIT AG',providerAssetType:'ETF',basis:'OPERATING_REIT_XETRA_CASH_SHARE_GLEIF_GENERAL_ENTITY',decidedAt:'2026-12-19'})});
-export function assetTypeException(member,types){
- const x=ASSET_TYPE_EXCEPTIONS[member?.isin];
+export function assetTypeException(member,types,exceptions=ASSET_TYPE_EXCEPTIONS){
+ const x=exceptions[member?.isin];
  if(!x||!(member.indexes||[]).length||member.xetra?.instrumentType!=='CS'||member.issuer?.category!=='GENERAL')return null;
  return types.length&&types.every(t=>t===x.providerAssetType||ADMISSION_POLICY.providerAssetTypes.includes(t))?x:null;
 }
@@ -90,7 +93,17 @@ export function coordinates(member,providerSymbol=null){
 
 /** Members not yet published, with the reason for every member that cannot be
  * requested at all (no Xetra cash-share line, no issuer, collision). */
-export function admissionCandidates(members,catalog,{isins=null,limit=null}={}){
+/** Candidates the previous admission run requested and the provider rejected
+ * with HTTP 422 (same provider symbol): not requested again unless named
+ * explicitly through `isins` (a run without ISIN list would otherwise spend
+ * one /eod request and one ticker search per rejected symbol every time). */
+export function knownInvalidCandidates(manifest){
+ const r=manifest?.admission,out=new Map();if(!Array.isArray(r?.rejected))return out;
+ for(const x of r.rejected)if(typeof x?.reason==='string'&&x.reason.includes(ADMISSION_POLICY.alternatives.providerErrorType)&&x.providerSymbol)out.set(x.isin,{...x,lastProbedAt:x.lastProbedAt??r.evaluatedAt});
+ return out;
+}
+
+export function admissionCandidates(members,catalog,{isins=null,limit=null,knownInvalid=null}={}){
  if(!['vu-europe-index-members-1','vu-europe-index-members-2'].includes(members?.schema)||!Array.isArray(members.members)||!members.xetraReference||!/^[a-f0-9]{64}$/.test(members.xetraReference.sha256||''))throw Error('RESOLVED_INDEX_MEMBERS_REQUIRED');
  const published=new Set(catalog.securities.map(s=>s.isin)),ids=new Set(catalog.securities.map(s=>s.securityId)),want=isins?new Set(isins):null,candidates=[],skipped=[];
  // Index members first, then the other German equities (each by ISIN).
@@ -105,12 +118,14 @@ export function admissionCandidates(members,catalog,{isins=null,limit=null}={}){
   if(scopeOf(m)===SCOPES.GERMAN&&!germanIssuer(m.issuer)){reject('ISSUER_NOT_GERMAN_PER_GLEIF');continue;}
   const c=coordinates(m);
   if(ids.has(c.securityId)){reject('SECURITY_ID_COLLISION:'+c.securityId);continue;}
+  const known=knownInvalid?.get(m.isin);
+  if(known&&known.providerSymbol===c.symbol){skipped.push({...known,notRequested:true});continue;}
   candidates.push({member:m,...c});
  }
  return {candidates:limit?candidates.slice(0,limit):candidates,deferred:limit?candidates.slice(limit).map(c=>c.member.isin):[],skipped};
 }
 
-/** Close coverage of the trailing completed XETR sessions (rule calendar). */
+/** Close coverage of the trailing completed XETR sessions (rule calendar; window ADMISSION_POLICY.continuity.sessions). */
 export function tradingContinuity(points,mic,now,policy=ADMISSION_POLICY.continuity){
  const today=new Date(now).toISOString().slice(0,10),sessions=Calendar.sessions(mic,shift(today,-200),today).filter(x=>Date.parse(x.close)<=Date.parse(now)).map(x=>x.date).slice(-policy.sessions),have=new Set(points.map(p=>p[0]));
  let missing=0,run=0,maxGap=0;for(const d of sessions){if(have.has(d)){run=0;continue;}missing++;run++;maxGap=Math.max(maxGap,run);}
@@ -120,14 +135,14 @@ export function tradingContinuity(points,mic,now,policy=ADMISSION_POLICY.continu
 
 /** Builds one security from its authenticated provider history (pure, no I/O).
  * Returns {security, series, long, history} or {rejected}. */
-export function buildSecurity({candidate,result,now,calendarTo,xetraSha256,asOf}){
+export function buildSecurity({candidate,result,now,calendarTo,xetraSha256,asOf,exceptions=ASSET_TYPE_EXCEPTIONS}){
  const m=candidate.member,{symbol,canonicalTicker,securityId,listingId,companyId,instrumentId}=candidate,mic=ADMISSION_POLICY.mic,currency=ADMISSION_POLICY.currency;
  const reject=(reason,extra={})=>({rejected:{isin:m.isin,name:m.name,securityId,providerSymbol:symbol,indexes:m.indexes,scope:scopeOf(m),reason,...(candidate.alternativeSearch?{alternativeSearch:candidate.alternativeSearch}:{}),...extra}});
  if(!result?.ok)return reject('PROVIDER_REQUEST_FAILED:'+(result?.reason||'MISSING'));
  if(!result.complete)return reject('PROVIDER_PAGINATION_INCOMPLETE');
  const obs=result.observations;if(!obs.length)return reject('PROVIDER_NO_HISTORY');
  const types=[...new Set(obs.map(o=>o.raw.asset_type).filter(Boolean).map(t=>String(t).toUpperCase()))];
- const typeException=types.some(t=>!ADMISSION_POLICY.providerAssetTypes.includes(t))?assetTypeException(m,types):null;
+ const typeException=types.some(t=>!ADMISSION_POLICY.providerAssetTypes.includes(t))?assetTypeException(m,types,exceptions):null;
  if(types.some(t=>!ADMISSION_POLICY.providerAssetTypes.includes(t))&&!typeException)return reject('PROVIDER_ASSET_TYPE_NOT_STOCK',{assetTypes:types});
  const currencies=[...new Set(obs.map(o=>o.raw.price_currency??o.raw.currency).filter(Boolean).map(c=>String(c).toUpperCase()))];
  if(currencies.some(c=>c!==currency))return reject('PROVIDER_CURRENCY_NOT_EUR',{currencies});
@@ -266,11 +281,11 @@ export async function probeAlternatives({candidates,apiKey,fetchImpl,privateDir,
  return {found,requests:st.requests,reservedCredits:st.estimatedCredits,...usage.summary()};
 }
 
-export async function admitPublication({root=process.cwd(),out,privateDir,now=new Date().toISOString(),apiKey=process.env.MARKETSTACK_API_KEY,fetchImpl,maxCredits=ADMISSION_POLICY.defaultMaxCredits,isins=null,limit=null,dryRun=false,reportPath,sleep,minQuotaRemaining=QUOTA_POLICY.minRemaining,baselineDir,membersPath=join(root,MEMBERS_PATH)}={}){
+export async function admitPublication({root=process.cwd(),out,privateDir,now=new Date().toISOString(),apiKey=process.env.MARKETSTACK_API_KEY,fetchImpl,maxCredits=ADMISSION_POLICY.defaultMaxCredits,isins=null,limit=null,dryRun=false,reportPath,sleep,minQuotaRemaining=QUOTA_POLICY.minRemaining,baselineDir,membersPath=join(root,MEMBERS_PATH),assetTypeExceptions=ASSET_TYPE_EXCEPTIONS}={}){
  if(!out)throw Error('EXPLICIT_OUTPUT_REQUIRED');
  maxCredits=Number(maxCredits);if(!Number.isSafeInteger(maxCredits)||maxCredits<1||maxCredits>ADMISSION_POLICY.hardCap)throw Error('INVALID_CREDIT_CAP');
  const baseline=await loadBaseline(root,baselineDir??join(root,'discover/data/europe')),membersBytes=await readFile(membersPath),members=JSON.parse(membersBytes);
- const {candidates,skipped,deferred}=admissionCandidates(members,baseline.catalog,{isins,limit:limit?Number(limit):null});
+ const {candidates,skipped,deferred}=admissionCandidates(members,baseline.catalog,{isins,limit:limit?Number(limit):null,knownInvalid:isins?null:knownInvalidCandidates(baseline.manifest)});
  const today=new Date(now).toISOString().slice(0,10),operations=candidates.map(c=>({securityId:c.securityId,listing:{securityId:c.securityId,listingId:c.listingId,providerTicker:c.symbol,mic:ADMISSION_POLICY.mic,currency:ADMISSION_POLICY.currency,isin:c.member.isin},from:ADMISSION_POLICY.historyFrom,to:today}));
  const worst=estimateEuropeBatch(operations.map(o=>({endpoint:'/eod',params:{symbols:o.listing.providerTicker},pages:ADMISSION_POLICY.maxPagesPerListing,attempts:1})));
  const plan={candidates:candidates.map(c=>({isin:c.member.isin,securityId:c.securityId,providerSymbol:c.symbol,indexes:c.member.indexes})),skipped,deferred,requestsAtLeast:operations.length,worstCaseCredits:worst.credits,maxCredits};
@@ -295,7 +310,7 @@ export async function admitPublication({root=process.cwd(),out,privateDir,now=ne
   summary={...summary,requests:summary.requests+alternatives.requests,reservedCredits:summary.reservedCredits+alternatives.reservedCredits,actualBilledCredits:typeof summary.actualBilledCredits==='number'&&typeof alternatives.actualBilledCredits==='number'?summary.actualBilledCredits+alternatives.actualBilledCredits:'UNKNOWN',alternatives:{candidates:invalid.length,requests:alternatives.requests,outcomes:Object.fromEntries([...alternatives.found].map(([k,v])=>[k,v.outcome]))}};
  }
  const calendarTo=baseline.calendar.calendars[ADMISSION_POLICY.mic]?.coverageTo;if(!calendarTo)throw Error('XETR_PUBLICATION_CALENDAR_REQUIRED');
- const built=candidates.map(c=>buildSecurity({candidate:c,result:results.get(c.securityId),now,calendarTo,xetraSha256:members.xetraReference.sha256,asOf:members.asOf}));
+ const built=candidates.map(c=>buildSecurity({candidate:c,result:results.get(c.securityId),now,calendarTo,xetraSha256:members.xetraReference.sha256,asOf:members.asOf,exceptions:assetTypeExceptions}));
  const merged=mergeAdmission({baseline,members,built,now,runSummary:summary});
  const report={plan,run:summary,admitted:merged.admitted.map(b=>b.summary),rejected:[...skipped,...merged.rejected],deferred,failure:merged.failure,universe:{before:baseline.catalog.securities.length,after:merged.catalog?.securities.length??null},blocked:merged.publication?.blockedCount??null,maxBlocked:merged.publication?.policy.maxBlocked??null};
  if(reportPath)await writeFile(reportPath,JSON.stringify(report,null,1)+'\n');

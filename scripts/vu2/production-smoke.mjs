@@ -289,7 +289,10 @@ for(const width of [1440,390]){
   /* Backtest-Forschung (backtest-research-v1.json, Datenzweig): bis zum ersten Wochenlauf sagt die Prueffall-Seite ehrlich,
      dass die Ergebnisse noch nicht vorliegen - das ist kein leeres Rendering. */
   const forschungWartet=/#\/forschung\/(fall|art|methode)\//.test(view)&&/liegen noch nicht vor/.test(text);
-  if(!absage&&!ausgeschieden&&!vergleichVoll&&!forschungWartet&&text.length<400)bad.push('ZU_WENIG_INHALT='+text.length);
+  /* Methodik-Themen sind seit 19.12.2026 Steckbriefe (Owner: "in 3 Sekunden verstehen"): Schlagworte, ein Bild,
+     Kacheln. Sie gelten als gerendert, wenn der Steckbrief steht; der Boden fuer diese Ansichten liegt bei 250 Zeichen. */
+  const steckbrief=/#\/methodik\/[a-z]/.test(view)&&text.length>=250&&await page.locator('.vu-sb').count()>0;
+  if(!absage&&!ausgeschieden&&!vergleichVoll&&!forschungWartet&&!steckbrief&&text.length<400)bad.push('ZU_WENIG_INHALT='+text.length);
   if(ausgeschieden){
    const kopf=(await page.locator('main#qx-main h1').first().innerText().catch(()=>'')).trim();
    if(kopf!==ausgeschieden.name)bad.push('NAME_FALSCH:'+kopf);

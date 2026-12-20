@@ -7,7 +7,7 @@ import { join, dirname } from "node:path";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
-import { run, plan, project, priceOf, tierOf, companyKeyOf, checkRights, RULES, SCHEMA } from "../europe-fundamentals.mjs";
+import { run, plan, project, priceOf, tierOf, companyKeyOf, checkRights, reindex, textbausteineAngleichen, RULES, SCHEMA } from "../europe-fundamentals.mjs";
 
 const require = createRequire(import.meta.url);
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
@@ -252,4 +252,44 @@ test("EF-11 · Geaenderte Abbildung (Fiscal.VERSION) holt bestehende Titel neu, 
   assert.equal(old.length, 1); assert.equal(old[0].reason, "MAPPING_CHANGED");
   const cur = plan({ ...args, existing: new Map([[sec.securityId, { fetch: { ...fetch, mapping: Fiscal.VERSION } }]]) });
   assert.equal(cur.length, 0);
+});
+
+test("EF-12 · Reindex gleicht alte Textbausteine (Umschreibungen) an die Engine an, Zahlen bleiben", () => {
+  const dir = mkdtempSync(join(tmpdir(), "ef12-"));
+  const alt = {
+    schema: SCHEMA, securityId: "XETR_TEST",
+    fundamentals: {
+      story: { statements: [
+        { id: "revenue_flat", text: "Der Umsatz hat sich in 10 Jahren kaum veraendert (-12 %).", evidence: { valueStart: 1, calculation: "revenue FY2025 / FY2015 - 1" } },
+        { id: "fcf_negative", text: "Der freie Cashflow war im letzten Geschaeftsjahr negativ." }] },
+      health: { categories: [
+        { id: "profitability", label: "Profitabilitaet", value: 0.031, detail: "Nettomarge 3,1 % im Geschaeftsjahr 2025" },
+        { id: "balance", label: "Bilanz", detail: "Mehr Kasse als Schulden (Nettokasse) zum Geschaeftsjahresende 2025" }],
+        omitted: { cashflow: { reason: "NOT_APPLICABLE_FINANCIAL", detail: "Free Cashflow zu Umsatz ist fuer ein Bilanzgeschaeft (Umsatz unter 8 % der Bilanzsumme) keine belastbare Kennzahl" } } }
+    },
+    fundamentalOmitted: { all: { detail: "Juengstes Geschaeftsjahr 2019 (Ende 2019-12-31) ist 7 Jahre alt" }, marginExpansion3y: { detail: "Margenaenderung -189 pp" } },
+    hook: { id: "x", text: "Umsatz +10 % pro Jahr", note: "Geschaeftsjahr bleibt in Nicht-Textfeldern" }
+  };
+  writeFileSync(join(dir, "XETR_TEST.json"), JSON.stringify(alt));
+  reindex(dir, { today: "2026-12-20" });
+  const neu = JSON.parse(readFileSync(join(dir, "XETR_TEST.json"), "utf8"));
+  assert.equal(neu.fundamentals.story.statements[0].text, "Der Umsatz hat sich in 10 Jahren kaum verändert (-12 %).");
+  assert.equal(neu.fundamentals.story.statements[1].text, "Der freie Cashflow war im letzten Geschäftsjahr negativ.");
+  assert.equal(neu.fundamentals.health.categories[0].label, "Profitabilität");
+  assert.equal(neu.fundamentals.health.categories[0].detail, "Nettomarge 3,1 % im Geschäftsjahr 2025");
+  assert.equal(neu.fundamentals.health.categories[1].detail, "Mehr Kasse als Schulden (Nettokasse) zum Geschäftsjahresende 2025");
+  assert.equal(neu.fundamentals.health.omitted.cashflow.detail, "Free Cashflow zu Umsatz ist für ein Bilanzgeschäft (Umsatz unter 8 % der Bilanzsumme) keine belastbare Kennzahl");
+  assert.equal(neu.fundamentalOmitted.all.detail, "Jüngstes Geschäftsjahr 2019 (Ende 2019-12-31) ist 7 Jahre alt");
+  assert.equal(neu.fundamentalOmitted.marginExpansion3y.detail, "Margenänderung -189 pp");
+  assert.equal(neu.fundamentals.health.categories[0].value, 0.031, "Zahlen bleiben");
+  assert.deepEqual(neu.fundamentals.story.statements[0].evidence, alt.fundamentals.story.statements[0].evidence, "Belege bleiben");
+  assert.equal(neu.hook.note, "Geschaeftsjahr bleibt in Nicht-Textfeldern", "nur text/label/detail");
+  /* Die Bausteine stimmen mit dem, was die Engine heute schreibt. */
+  const engine = readFileSync(join(ROOT, "discover/engines/fundamentals.js"), "utf8");
+  for (const s of ["kaum verändert (", "im letzten Geschäftsjahr negativ.", "\"Profitabilität\"", "% im Geschäftsjahr ", "(Nettokasse) zum Geschäftsjahresende ",
+                   "freien Cashflow im Geschäftsjahr ", "Free Cashflow zu Umsatz ist für ", "ein Bilanzgeschäft (Umsatz unter", "Jüngstes Geschäftsjahr ", "Margenänderung "])
+    assert.ok(engine.includes(s), "Engine schreibt: " + s);
+  /* Zweiter Lauf ändert nichts mehr. */
+  const einmal = readFileSync(join(dir, "XETR_TEST.json"), "utf8");
+  assert.deepEqual(textbausteineAngleichen(JSON.parse(einmal)), JSON.parse(einmal));
 });

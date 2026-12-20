@@ -298,3 +298,15 @@
   .ki .ki-svg-m{display:block!important;width:100%;min-width:0}
   .ki .ki-ant-c{overflow:visible}
 }
+
+/* Kasten auf /report/: zwei Buttons und das PDF aufgefächert (Owner 20.12.2026) */
+.ki-teaser .mr7-k:hover{transform:none;box-shadow:none}
+.ki-teaser .ki-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.ki-teaser .ki-btns .mr7-btn{margin-top:0;text-decoration:none;transition:transform .2s}
+.ki-teaser .ki-btns .mr7-btn:hover{transform:translateY(-2px)}
+.ki-teaser .ki-btn2{background:#fff}
+.ki-teaser .ki-fan{display:grid;justify-items:center;gap:16px;color:#fff;text-decoration:none}
+.ki-teaser .ki-fan .m3.pvm{height:400px}
+.ki-teaser .ki-fan .pvnow small{color:#a6a6a6}
+.ki-teaser .ki-fan .pvnow b{color:#fff;font-size:20px;letter-spacing:-.015em;line-height:1.2}
+@media (max-width:520px){.ki-teaser .ki-btns{display:grid;width:100%}.ki-teaser .ki-btns .mr7-btn{justify-content:space-between}.ki-teaser .ki-fan .m3.pvm{height:370px}}

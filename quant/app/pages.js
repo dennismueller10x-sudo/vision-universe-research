@@ -537,8 +537,9 @@
     howHost.append(frag(qpSh("So arbeitet Quant", "Alle", "#qk-how") + '<div class="qp-px qp-grid3">' + steps().map(function (st, i) { return '<div class="qp-tile qp-step"><i class="qp-stepn">' + (i + 1) + '</i><b class="qp-b8">' + st[0] + '</b><span class="qp-xs qp-mut">' + st[1] + "</span></div>"; }).join("") + "</div>"));
     if (ctx.api && ctx.api.getFactorEvidenceScreening) ctx.api.getFactorEvidenceScreening().then(refreshProfileWords, function () {});
     var sheet = frag(U().sheet("qv3-how-sheet", "So arbeitet Quant", '<p class="vu-ltag" style="margin:0">Drei Schritte, jeden Tag gleich</p><div class="vu-stack" style="margin-top:14px">' + steps().map(function (st, i) { return '<div class="qv3-sstep"><i>' + (i + 1) + "</i><div><b>" + ["Messen", "Melden", "Vergleichen"][i] + '</b><p class="vu-sm vu-mu">' + st[2] + "</p></div></div>"; }).join("") + "</div>" +
-      '<div class="vu-box" style="margin-top:14px;display:flex;gap:10px;align-items:center">' + U().verdict("none", "Keine Empfehlung") + '<span class="vu-sm">Quant sagt nie „kaufen“ oder „verkaufen“.</span></div><div class="qv3-proof"></div><button type="button" class="vu-btn vu-btn--ink vu-btn--block" data-close style="margin-top:14px">Verstanden</button>')).firstElementChild;
+      (global.VUInfo ? global.VUInfo.html("quant") : "") + '<div class="vu-box" style="margin-top:14px;display:flex;gap:10px;align-items:center">' + U().verdict("none", "Keine Empfehlung") + '<span class="vu-sm">Quant sagt nie „kaufen“ oder „verkaufen“.</span></div><div class="qv3-proof"></div><button type="button" class="vu-btn vu-btn--ink vu-btn--block" data-close style="margin-top:14px">Verstanden</button>')).firstElementChild;
     document.body.append(sheet);
+    if (global.VUInfo) { var stk = sheet.querySelector(".vu-stack"), ltg = sheet.querySelector(".vu-sheet-body > .vu-ltag"); if (ltg) ltg.remove(); if (stk) stk.replaceWith(global.VUInfo.swiper("In drei Schritten", [["test", "Misst", "6 Eigenschaften je Aktie", "Verdient gut, gewachsen, solide Bilanz, Kurs lief gut, Preis im Branchenvergleich, ruhig."], ["neu", "Meldet", "Was sich seit gestern ändert", "Mit Auslöser und Datum, z. B. „Risiko steigt“."], ["kal", "Vergleicht", "Was früher in gleicher Lage geschah", "Und wie belastbar dieser Vergleich ist."]])); }
     var proofHost = sheet.querySelector(".qv3-proof");
     proofHost.append(promiseList());
     /* Der Beleg im Fenster (proofCard, braucht QXEvidence aus page-evidence.js) entsteht erst beim Öffnen: der Start lädt das
@@ -1632,7 +1633,7 @@
     var field = el("label", { class: "vu-find qv3-search" }); field.innerHTML = U.glyph("search", 18); field.append(input); field.insertAdjacentHTML("beforeend", '<i aria-hidden="true">' + U.glyph("spark", 18) + "</i>");
     page.append(el("header", { class: "qv3-intro" }, [el("p", { class: "vu-ltag", text: "Quant" }), el("h1", { class: "vu-lt", text: "Welche Aktie willst du verstehen?" })]), field,
       el("div", { class: "vu-chips qv3-known" }, KNOWN_CHIPS.map(function (k) { return el("a", { class: "vu-chip", href: X.routes.aktie(k[0]), dataset: X.stockData(k[0], k[1]), text: k[1] }); })),
-      el("p", { class: "qx-small" }, [el("a", { href: "#/aktien/rangliste", text: "Rangliste nach Gesamtwert ansehen →" })]), results);
+      el("p", { class: "qx-small" }, [el("a", { href: "#/aktien/rangliste", text: "Rangliste nach Quant Score ansehen →" })]), results);
     var req = 0;
     input.addEventListener("input", async function () {
       var mine = ++req, q = input.value.trim();

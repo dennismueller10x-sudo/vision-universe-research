@@ -217,7 +217,7 @@ function project(model, o) {
   const fopts = { sector: o.sector || null };
   const stale = Fundamentals.staleness(model);
   if (stale.stale) {
-    return { stale, omitted: { all: { reason: stale.reason, detail: "Juengstes Geschaeftsjahr " + stale.fiscalYear + " (Ende " + stale.end + "), " + stale.ageYears + " Jahre alt" } } };
+    return { stale, omitted: { all: { reason: stale.reason, detail: "Jüngstes Geschäftsjahr " + stale.fiscalYear + " (Ende " + stale.end + "), " + stale.ageYears + " Jahre alt" } } };
   }
   const sig = Fundamentals.signals(model, fopts);
   const v = (x) => (x && isNum(x.value)) ? x.value : null;
