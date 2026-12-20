@@ -1,6 +1,6 @@
 {
  "schema": "vu-schedule-1",
- "purpose": "Einziges Zeitplan-Register (Plan Neustart §3: ein Zeitgeber). timer github = Cron steht noch im Workflow; timer waker = der Cloudflare-Wecker (worker-waker/src/zeitplan.mjs) liest diese Datei jede Minute von main und stoesst den Workflow per workflow_dispatch mit inputs.zeitplan=<cron> an. Umstellung je Eintrag: Cron aus dem Workflow und timer waker im selben Commit (kein Doppelstart). Vertragstest core/tests/schedule-registry.test.mjs.",
+ "purpose": "Einziges Zeitplan-Register (Plan Neustart §3: ein Zeitgeber). timer github = Cron steht noch im Workflow; timer waker = der Cloudflare-Wecker (worker-waker/src/zeitplan.mjs) liest diese Datei jede Minute von main und stoesst den Workflow per workflow_dispatch mit inputs.zeitplan=<cron> an. Umstellung je Eintrag: Cron aus dem Workflow und timer waker im selben Commit (kein Doppelstart). Vertragstest core/tests/schedule-registry.test.mjs. Optionales Feld enabled (fehlt = an): false schaltet einen Takt ab, ohne den Eintrag zu loeschen; Workflows mit Job zeitplan-schalter lesen es (scripts/core/schedule-registry.mjs --schalter).",
  "cronSemantik": "wie GitHub: UTC, POSIX; sind Tag des Monats und Wochentag beide eingeschraenkt, genuegt eines",
  "nachholenMinuten": [
   0,
@@ -98,19 +98,25 @@
    "id": "europe-fundamentals",
    "workflow": "europe-fundamentals.yml",
    "cron": "23 5 * * 2",
-   "timer": "waker"
+   "timer": "waker",
+   "enabled": true,
+   "note": "Zeitplan-Schalter im Repo (Owner 20.12.2026, statt Repo-Variable): enabled true/false; Takt <=150 Credits je Lauf, Monatsdeckel 500."
   },
   {
    "id": "europe-close-fill",
    "workflow": "europe-close-fill.yml",
    "cron": "41 6 * * 6",
-   "timer": "waker"
+   "timer": "waker",
+   "enabled": true,
+   "note": "Zeitplan-Schalter im Repo (Owner 20.12.2026, statt Repo-Variable): enabled true/false; Takt <=100 Credits je Lauf, Monatsdeckel 300."
   },
   {
    "id": "europe-discover-refresh",
    "workflow": "europe-discover-refresh.yml",
    "cron": "47 21 * * 1-5",
-   "timer": "waker"
+   "timer": "waker",
+   "enabled": true,
+   "note": "Zeitplan-Schalter im Repo (20.12.2026, statt Repo-Variable EUROPE_REFRESH_SCHEDULE_ENABLED, die auf true stand): enabled true/false."
   },
   {
    "id": "quant-produktionscheck",

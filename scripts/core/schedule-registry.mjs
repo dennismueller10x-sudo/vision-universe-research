@@ -12,8 +12,11 @@
      node scripts/core/schedule-registry.mjs --json     Inventar als JSON (alle Crons aus .github/workflows)
      node scripts/core/schedule-registry.mjs --sync     Register nachziehen: neue Crons als timer github eintragen,
                                                         verschwundene github-Eintraege streichen. waker-Eintraege
-                                                        bleiben unberuehrt (ihr Cron steht absichtlich nicht im Workflow). */
-import { writeFileSync } from "node:fs";
+                                                        bleiben unberuehrt (ihr Cron steht absichtlich nicht im Workflow).
+     node scripts/core/schedule-registry.mjs --schalter <workflow.yml>
+                                                        Zeitplan-Schalter im Repo: liest den Eintrag zu Workflow und Takt
+                                                        (env ZEITPLAN) und schreibt an=true|false nach GITHUB_OUTPUT. */
+import { writeFileSync, appendFileSync } from "node:fs";
 import { readFileSync, readdirSync } from "node:fs";
 import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -110,6 +113,16 @@ export function drift(reg, inv) {
   return fehler;
 }
 
+/* Zeitplan-Schalter im Repo (20.12.2026, statt Repo-Variablen *_SCHEDULE_ENABLED): Feld "enabled" eines Eintrags.
+   Fehlt es, ist der Eintrag an; "enabled": false schaltet den Takt ab (der Wecker stoesst weiter an, der Job
+   zeitplan-schalter des Workflows meldet an=false und der Arbeitsjob wird uebersprungen). Ein Takt ohne Eintrag ist aus. */
+export function schalter(reg, workflow, cron) {
+  const e = (reg.entries || []).find((x) => x.workflow === workflow && x.cron === cron);
+  if (!e) return { an: false, grund: "kein Eintrag fuer " + workflow + " | " + cron };
+  if (e.enabled === false) return { an: false, grund: e.id + ": enabled false" };
+  return { an: true, grund: e.id + (e.enabled === true ? ": enabled true" : "") };
+}
+
 export function sync(reg, inv) {
   const key = (w, c) => w + " | " + c;
   const invKeys = new Set(inv.map((r) => key(r.workflow, r.cron)));
@@ -130,7 +143,14 @@ export function sync(reg, inv) {
   return { ...reg, entries };
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url) && process.argv.includes("--schalter")) {
+  /* Laeuft im sparse checkout (nur Register und dieses Skript): liest keine Workflows. */
+  const wfName = process.argv[process.argv.indexOf("--schalter") + 1] || "";
+  const r = schalter(loadRegistry(), wfName, String(process.env.ZEITPLAN || "").trim());
+  console.log("Zeitplan-Schalter " + wfName + ": " + (r.an ? "an" : "aus") + " (" + r.grund + ")");
+  if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, "an=" + r.an + "\n");
+  if (!r.an && process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, "Zeitplan-Takt aus: " + r.grund + " (core/registry/schedule.json, Feld enabled)\n");
+} else if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const inv = inventory();
   if (process.argv.includes("--sync")) {
     const next = sync(loadRegistry(), inv);
