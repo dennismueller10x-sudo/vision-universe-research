@@ -195,9 +195,9 @@
 
   /* ------------------------------------------------------------ Charts (Top 10 je Korb, Netflix-Reihen) */
   var CH = [
-    { k: "5J", t: "Stärkste", s: "Wertentwicklung über 5 Jahre", o: "Platz 1 bis 10 nach der Wertentwicklung der letzten 5 Jahre" },
-    { k: "t", t: "Günstigste", s: "Wenigste Kosten pro Jahr", o: "Platz 1 bis 10 nach den laufenden Kosten, die günstigsten zuerst" },
-    { k: "v", t: "Größte", s: "Wo am meisten Geld liegt", o: "Platz 1 bis 10 nach Fondsvermögen, die größten zuerst" }
+    { k: "t", t: "Günstigste", s: "Wenigste Kosten pro Jahr" },
+    { k: "5J", t: "Stärkste", s: "Wertentwicklung über 5 Jahre" },
+    { k: "v", t: "Größte", s: "Wo am meisten Geld liegt" }
   ];
   var HEBEL = /\b(2x|3x|leveraged|inverse|short|daily)\b/i;
   var SEKTOR = /\b(banks?|oil|gas|insurance|telecom\w*|utilit\w*|chemicals?|automobiles?|autos?|media|retail|technology|health ?care|food|beverage|basic resources|construction|industrial\w*|personal|household|travel|leisure|real estate|financial\w*|mining|energy)\b/i;
@@ -208,22 +208,12 @@
   function short(x, k) { return k === "t" ? ter(x) : k === "v" ? vol(x).replace(" Mrd. €", " Mrd.").replace(" Mio. €", " Mio.") : F.pct(x, 0); }
   function mono2(r) { var t = String(r.el || r.e || "?").replace(/[^A-Za-z0-9]/g, "").slice(0, 2); return '<span class="ez-mono" aria-hidden="true">' + esc(t) + '</span>'; }
   function cTitle(f) { return famTitle(f).replace(/\b(UCITS|ETF|Fund)\b/gi, "").replace(/\s+/g, " ").trim(); }
-  var KLBL = { "5J": "in 5 Jahren", t: "Kosten pro Jahr", v: "Fondsvermögen" };
-  /* Mini-Vergleich je Kachel (Owner 20.12.2026): 1, 3, 5 und 10 Jahre nebeneinander, die Sortier-Kennzahl hervorgehoben. */
-  function perfStrip(r, k, cls) {
-    return '<span class="' + cls + '">' + ["1J", "3J", "5J", "10J"].map(function (j) {
-      var v = r.p && r.p[j];
-      return '<span class="' + (j === k ? "is-k" : "") + '"><small>' + j.replace("J", " J.") + '</small><b class="' + (isNum(v) ? (v >= 0 ? "up" : "dn") : "") + '">' + (isNum(v) ? F.pct(v, 0) : "–") + '</b></span>';
-    }).join("") + '</span>';
-  }
   function poster2(it, i, k) {
-    var big = k === "5J" ? F.pct(it.x, 0) : short(it.x, k);
     return '<a class="ez-t10" href="#/etf/' + esc(it.r.i) + '"><span class="ez-t10__n" aria-hidden="true">' + (i + 1) + '</span><span class="ez-pc">' + mono2(it.r) +
-      '<b class="ez-pc__n">' + esc(cTitle(it.f)) + '</b><span class="ez-pc__vv"><span class="ez-pc__v' + (k === "5J" ? (it.x >= 0 ? " up" : " dn") : "") + '">' + big + '</span><small>' + KLBL[k] + '</small></span>' +
-      perfStrip(it.r, k, "ez-pf") + '<span class="ez-pc__t">Kosten ' + (ok(it.r.t) ? ter(it.r.t) : "–") + '</span></span></a>';
+      '<b class="ez-pc__n">' + esc(cTitle(it.f)) + '</b><span class="ez-pc__v' + (k === "5J" ? (it.x >= 0 ? " up" : " dn") : "") + '">' + short(it.x, k) + '</span></span></a>';
   }
   W.charts = function (rt) {
-    var q = rt.query || {}, k = ["t", "5J", "v"].indexOf(q.m) >= 0 ? q.m : "5J";
+    var q = rt.query || {}, k = ["t", "5J", "v"].indexOf(q.m) >= 0 ? q.m : "t";
     var root = render('<div class="ew-load" role="status">Wird geladen …</div>');
     W.liste().then(function (L) {
       function paint() {
@@ -231,18 +221,18 @@
         var hero = topOf(L, "welt", k)[0];
         var html = '<section class="ez-ch"><p class="ew-eb">ETF-Charts · Altersvorsorgedepot</p><h1 class="ez-h1">Die Top 10</h1>' +
           '<div class="ez-tabs" role="tablist">' + CH.map(function (c) { return '<button type="button" role="tab" data-m="' + c.k + '" aria-selected="' + (c.k === k) + '">' + c.t + '</button>'; }).join("") + '</div>' +
-          '<p class="ez-tabsub"><b>' + esc(C.o) + '.</b> Nur Index-ETFs fürs Altersvorsorgedepot, ab 100 Mio. € und einem Jahr am Markt. Gleiche Fonds in mehreren Varianten zählen einmal.</p></section>';
-        if (hero) html += '<a class="ez-hero" href="#/etf/' + esc(hero.r.i) + '"><span class="ez-hero__n" aria-hidden="true">1</span><span class="ez-hero__b"><span class="ew-pill">Platz 1 · Die ganze Welt</span><b>' + esc(cTitle(hero.f)) + '</b><span class="ez-hero__v">' + (k === "5J" ? F.pct(hero.x, 0) : short(hero.x, k)) + '<small>' + esc(C.s) + '</small></span>' + perfStrip(hero.r, k, "ez-pf ez-pf--hero") + '<span class="ez-hero__t">Kosten ' + (ok(hero.r.t) ? ter(hero.r.t) : "–") + ' pro Jahr · Fondsvermögen ' + vol(hero.r.v) + '</span></span></a>';
+          '<p class="ez-tabsub">' + esc(C.s) + '. Nur Index-ETFs fürs Altersvorsorgedepot, ab 100 Mio. € und einem Jahr am Markt.</p></section>';
+        if (hero) html += '<a class="ez-hero" href="#/etf/' + esc(hero.r.i) + '"><span class="ez-hero__n" aria-hidden="true">1</span><span class="ez-hero__b"><span class="ew-pill">Platz 1 · Die ganze Welt</span><b>' + esc(cTitle(hero.f)) + '</b><span class="ez-hero__v">' + short(hero.x, k) + '<small>' + esc(C.s) + '</small></span></span></a>';
         html += '<div class="ez-hub">' + [["#/etfs/abfrage", "Abfrage", "In drei Fragen zu passenden ETFs", "check"], ["#/etfs/mix", "Mein Mix", "Mehrere ETFs gewichten und hochrechnen", "pie"], ["#/etfs/screen", "Screener", "Alle ETFs filtern und ordnen", "list"]].map(function (t) {
           return '<a class="ez-hubt" href="' + t[0] + '"><span class="ez-hubt__i">' + VS.glyph(t[3], 20) + '</span><b>' + t[1] + '</b><span>' + t[2] + '</span></a>'; }).join("") + '</div>';
         Object.keys(KORB).forEach(function (kk) {
           var top = topOf(L, kk, k); if (!top.length) return;
-          html += '<section class="ez-rowsec"><div class="ez-rowh"><h2>' + esc(KORB[kk].t) + '</h2><a href="#/etfs/screen?k=' + kk + (k === "t" ? "" : "&sort=" + k) + '">Alle ›</a></div><p class="ez-rowo">' + esc(C.o.replace("Platz 1 bis 10 nach ", "Nach ")) + '</p><div class="ez-rail" role="list">' + top.map(function (it, i) { return poster2(it, i, k); }).join("") + '</div></section>';
+          html += '<section class="ez-rowsec"><div class="ez-rowh"><h2>' + esc(KORB[kk].t) + '</h2><a href="#/etfs/screen?k=' + kk + (k === "t" ? "" : "&sort=" + k) + '">Alle ›</a></div><div class="ez-rail" role="list">' + top.map(function (it, i) { return poster2(it, i, k); }).join("") + '</div></section>';
         });
         html += '<a class="ez-more" href="#/etfs/entdecken">Mehr entdecken: Themen, gleicher Index, alle Anbieter ›</a><a class="ez-scr" href="#/etfs/screen"><span><b>ETF-Screener</b>Alle ' + nf(L.rows.length) + ' ETFs durchsuchen, filtern und ordnen</span><i aria-hidden="true">›</i></a>' +
           '<p class="ew-note">Geordnet nach einer Kennzahl, ohne Wertung. Keine Anlageberatung und keine Empfehlung; frühere Wertentwicklung sagt nichts über die Zukunft.</p>';
         root.querySelector(".ew").innerHTML = html;
-        root.querySelector(".ez-tabs").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; k = b.getAttribute("data-m"); history.replaceState(null, "", "#/etfs/charts" + (k === "5J" ? "" : "?m=" + k)); paint(); });
+        root.querySelector(".ez-tabs").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; k = b.getAttribute("data-m"); history.replaceState(null, "", "#/etfs/charts" + (k === "t" ? "" : "?m=" + k)); paint(); });
       }
       paint();
       VS.dm([], L.meta.generatedAt);

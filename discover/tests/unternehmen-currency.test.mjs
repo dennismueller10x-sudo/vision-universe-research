@@ -102,3 +102,36 @@ test("ausgelieferte Discover-Daten: kein KGV aus einer Fremdwaehrung", () => {
   }
   assert.deepEqual(falsch.slice(0, 10), [], falsch.length + " Titel mit Verhaeltnis aus Fremdwaehrung");
 });
+
+/* Dividendenrendite Europa (20.12.2026, MBG.DE 11,7 %): die gezahlte Dividende eines Geschaeftsjahrs ist eine
+   Ausschuettung alt, sobald die Zwoelfmonatszahlen ueber die naechste Saison (April bis Juni) hinausreichen. */
+function mitTtm(through, ttmDiv) {
+  const m = modell("EUR");
+  m.ttm = { revenue: { v: 31e9, end: through, through: "FY2026Q3" }, net_income: { v: 9e9, end: through } };
+  if (ttmDiv !== undefined) m.ttm.dividends_paid = { v: ttmDiv, end: through };
+  return m;
+}
+
+test("Dividendenrendite Europa: GJ-Dividende gegen spaete Zwoelfmonatszahlen wird zurueckgehalten, TTM-Dividende geht vor", () => {
+  const eu = { preis: 40, preisStatus: "CALCULATED", preisWaehrung: "EUR", preisDatum: "2026-12-18" };
+  const alt = U.ausConsumerBundle(mitTtm("2026-09-30"), eu);
+  assert.equal(alt.basis, "TTM");
+  assert.equal(alt.dividendenRendite, null);
+  assert.equal(alt.dividendenRenditeStatus, "DIVIDEND_PERIOD_STALE");
+  const q1 = U.ausConsumerBundle(mitTtm("2026-03-31"), eu);           /* Q1: Saison noch nicht im Fenster */
+  assert.equal(q1.dividendenRenditeStatus, "CALCULATED");
+  const ttm = U.ausConsumerBundle(mitTtm("2026-09-30", 1.95e9), eu);  /* Quartalsdividenden vorhanden */
+  assert.equal(ttm.dividendenRenditeStatus, "CALCULATED");
+  assert.equal(ttm.dividendenRendite, Math.round(1.95e9 / (40 * 3.9e8) * 1e4) / 1e4);
+  /* Basis GJ ohne Zwoelfmonatszahlen: der Kurstag zaehlt (mehr als ein Jahr plus 120 Tage nach GJ-Ende) */
+  assert.equal(U.ausConsumerBundle(modell("EUR"), Object.assign({}, eu, { preisDatum: "2027-06-01" })).dividendenRenditeStatus, "DIVIDEND_PERIOD_STALE");
+  assert.equal(U.ausConsumerBundle(modell("EUR"), eu).dividendenRenditeStatus, "CALCULATED");
+});
+
+test("Dividendenrendite US (ohne preisWaehrung): Rechnung unveraendert", () => {
+  const m = mitTtm("2026-09-30");
+  m.units = { revenue: "USD", net_income: "USD", eps_diluted: "USD/shares", shares_outstanding: "shares", dividends_paid: "USD" };
+  const g = U.ausConsumerBundle(m, { preis: 40, preisStatus: "CALCULATED" });
+  assert.equal(g.dividendenRenditeStatus, "CALCULATED");
+  assert.equal(g.dividendenRendite, Math.round(2.5e9 / (40 * 3.9e8) * 1e4) / 1e4);
+});

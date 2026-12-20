@@ -85,9 +85,9 @@
   /* Zaehlt die SEC-Pipeline zu "quarterly" (consumer.py QUARTERLY_METRICS). */
   var QUARTERLY = ["revenue", "gross_profit", "net_income", "eps_diluted", "operating_cash_flow", "capital_expenditures",
                    "cash_and_equivalents", "total_assets", "shares_outstanding", "depreciation_and_amortization", "pretax_income",
-                   "income_tax_expense", "free_cash_flow", "ebitda", "total_debt"];
+                   "income_tax_expense", "free_cash_flow", "ebitda", "total_debt", "dividends_paid"];
   var TTM_FLOWS = ["revenue", "gross_profit", "net_income", "eps_diluted", "operating_cash_flow", "capital_expenditures",
-                   "depreciation_and_amortization", "pretax_income", "income_tax_expense"];
+                   "depreciation_and_amortization", "pretax_income", "income_tax_expense", "dividends_paid"];
   var TTM_INSTANTS = ["cash_and_equivalents", "total_debt", "shares_outstanding", "total_assets"];
 
   /* Einheit eines Fiscal-Werts. Fiscal liefert ganze Einheiten; "unit" ist nur der Anzeige-Hinweis (K, M, B).

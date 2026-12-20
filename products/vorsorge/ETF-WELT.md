@@ -57,8 +57,6 @@ größter Verlust) → Wo handelbar → AV-Depot-Kasten (Förderung) → **Gleic
 - `#/etfs/mix`: **Mein Mix**: mehrere ETFs gewichten (Schieberegler, Summe bleibt 100 %), Regionen, gewichtete Kosten und Risikoklasse, Verlauf des Mix über 1–10 Jahre aus den Anbieter-Kursreihen (fehlt eine Reihe, die älteste Schwester-Anteilsklasse) und Projektion mit 3/5/7 % vor Kosten, optional mit AV-Zulage aus dem Regelwerk (`engines/funding.js`). Mix nur im Browser (`vu-vorsorge-mix-v1`).
 - `#/etfs/screen`: Rangliste, ein Fonds je Zeile, Varianten aufklappbar; Rangplatz nur ab 100 Mio. € und einem Jahr. Die bisherige Startseite bleibt unter `#/etfs/entdecken`.
 
-Nachtrag 20.12.2026 (Owner-Feedback): Die Charts starten mit „Stärkste“ (5 Jahre Wertentwicklung); jede Kachel zeigt den Vergleich 1, 3, 5 und 10 Jahre und die Kosten, und jede Reihe sagt, wonach sie geordnet ist. Screener und Mein Mix stehen im Vorsorge-Menü. Der Vorsorge-Start hat eine eigene Kopfkachel (Altersvorsorgedepot, Zulage zur Sparrate), der Planer zeigt oben die nötige Sparrate.
-
 ## 3. Website (Desktop)
 
 Gleiche Reihenfolge, breiter: Bühne über volle Breite mit Kurve rechts; Reihen zeigen 5–7 Plakate; Index-Vergleich

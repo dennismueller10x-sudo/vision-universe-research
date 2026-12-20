@@ -7,7 +7,7 @@ import { join, dirname } from "node:path";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
-import { run, plan, project, priceOf, tierOf, companyKeyOf, checkRights, reindex, textbausteineAngleichen, priceInCurrency, loadFxStore, revalue, RULES, SCHEMA } from "../europe-fundamentals.mjs";
+import { run, plan, project, priceOf, tierOf, companyKeyOf, checkRights, reindex, textbausteineAngleichen, priceInCurrency, loadFxStore, revalue, dividendePruefen, RULES, SCHEMA } from "../europe-fundamentals.mjs";
 
 const require = createRequire(import.meta.url);
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
@@ -454,4 +454,21 @@ test("EF-16 · EZB-Bedarf: Berichtswaehrungen der Europa-Geschaeftszahlen (GEL f
   assert.deepEqual(m.get("GEL").examples, ["BGEO.L"]);
   const ecb = readFileSync(join(ROOT, "scripts/market/build-fx-history-ecb.mjs"), "utf8");
   assert.match(ecb, /europeReportingCurrencies\(ROOT\)/, "der EZB-Erzeuger liest den Bedarf");
+});
+
+test("EF-17 · Dividendenrendite: GJ-Ausschuettung gegen spaete Zwoelfmonatszahlen wird beim Reindex zurueckgehalten (MBG.DE 11,7 %)", () => {
+  const rec = (ttmEnde, basis = "TTM", ttmDiv = null, preisDatum = "2026-12-18") => ({
+    price: { value: 36.865, date: preisDatum, currency: "EUR" },
+    geschaeftszahlen: { status: "CALCULATED", basis, zeitraum: { bis: ttmEnde }, dividendenRendite: 0.1167, dividendenRenditeStatus: "CALCULATED" },
+    fundamentals: { latest: { annual: { dividends_paid: { v: 4.14e9, end: "2025-12-31" } },
+                              ttm: Object.assign(ttmEnde ? { net_income: { v: 5.4e9, end: ttmEnde } } : {}, ttmDiv ? { dividends_paid: { v: ttmDiv, end: ttmEnde } } : {}) } } });
+  const mbg = rec("2026-09-30");
+  assert.equal(dividendePruefen(mbg), true);
+  assert.equal(mbg.geschaeftszahlen.dividendenRendite, null);
+  assert.equal(mbg.geschaeftszahlen.dividendenRenditeStatus, "DIVIDEND_PERIOD_STALE");
+  assert.equal(dividendePruefen(mbg), false, "idempotent");
+  assert.equal(dividendePruefen(rec("2026-03-31")), false, "Q1-Fenster: Saison noch nicht darin");
+  assert.equal(dividendePruefen(rec("2026-09-30", "TTM", 2.6e9)), false, "TTM-Dividende vorhanden");
+  assert.equal(dividendePruefen(rec(null, "FY")), false, "Basis GJ, Kurstag knapp ein Jahr nach GJ-Ende");
+  assert.equal(dividendePruefen(rec(null, "FY", null, "2027-06-01")), true, "Basis GJ, Folgesaison vorbei");
 });

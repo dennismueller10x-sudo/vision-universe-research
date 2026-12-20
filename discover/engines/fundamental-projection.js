@@ -272,6 +272,7 @@ function project(model, o) {
   m.f_roe = latest.derived && isNum(latest.derived.roe) ? latest.derived.roe : null;
   const uo = { preis: o.price, preisStatus: o.priceStatus, veraltet: stale, finanz: !!o.finanz };
   if (o.priceCurrency) uo.preisWaehrung = o.priceCurrency;
+  if (o.priceDate) uo.preisDatum = o.priceDate;
   if (o.quelle) uo.quelle = o.quelle;
   const g = Unternehmen.ausConsumerBundle(model, uo);
   m.f_revenueGrowthTTM = isNum(g.umsatzWachstum) ? g.umsatzWachstum : null;

@@ -223,14 +223,14 @@ export function project({ statements, sec, companyKey, price, today, generatedAt
   const berichtet = reportingCurrencyOf(bundle && bundle.units);
   const fx = berichtet && berichtet !== priceCurrency ? fxFor(fxStore, berichtet, priceCurrency, price.price && price.price.date) : null;
   const opts = { sector: finanz ? "Financials" : null, price: priceValue, priceStatus: priceValue === null ? "SOURCE_MISSING" : "CALCULATED", finanz,
-                 avgDollarVolume: null, splits: [], priceCurrency, foreignCheck: false, quelle: "FISCAL_AI", fx };
+                 avgDollarVolume: null, splits: [], priceCurrency, priceDate: (price.price && price.price.date) || null, foreignCheck: false, quelle: "FISCAL_AI", fx };
   const p = Projection.project(model, opts);
   const signals = { fundamentals: true };
   let hook = null, valuation = { available: false }, geschaeftszahlen, omitted = null, stale = null;
   if (p.stale) {
     stale = p.stale; omitted = p.omitted;
     for (const key of Object.keys(metricStatus)) metricStatus[key] = "STALE_FUNDAMENTALS";
-    geschaeftszahlen = Unternehmen.ausConsumerBundle(model, { preis: priceValue, preisStatus: opts.priceStatus, veraltet: stale, finanz, preisWaehrung: priceCurrency, quelle: "FISCAL_AI" });
+    geschaeftszahlen = Unternehmen.ausConsumerBundle(model, { preis: priceValue, preisStatus: opts.priceStatus, veraltet: stale, finanz, preisWaehrung: priceCurrency, preisDatum: price.price && price.price.date, quelle: "FISCAL_AI" });
   } else {
     omitted = p.omitted;
     Object.assign(metrics, p.metrics);
@@ -353,6 +353,20 @@ function berichtswaehrungNachtragen(r) {
   if (b) g.berichtswaehrung = b;
 }
 
+/* Dividendenrendite ohne Rohdaten pruefen (20.12.2026, MBG.DE 11,7 %): dieselbe Periodenregel wie beim Abruf
+   (Unternehmen.dividendePeriodeVeraltet). Liegen TTM-Dividenden vor, bleibt die Rendite (sie kam dann schon daraus). */
+export function dividendePruefen(r) {
+  const g = r && r.geschaeftszahlen, l = r && r.fundamentals && r.fundamentals.latest;
+  if (!g || g.dividendenRenditeStatus !== "CALCULATED" || !l) return false;
+  const dp = l.annual && l.annual.dividends_paid, t = l.ttm || {};
+  if (g.basis === "TTM" && t.dividends_paid && isNum(t.dividends_paid.v)) return false;
+  const ttmEnde = g.basis !== "TTM" ? null : (t.revenue && t.revenue.end) || (t.net_income && t.net_income.end) || (g.zeitraum && g.zeitraum.bis) || null;
+  if (!dp || !Unternehmen.dividendePeriodeVeraltet(dp.end, ttmEnde, r.price && r.price.date)) return false;
+  g.dividendenRendite = null;
+  g.dividendenRenditeStatus = Unternehmen.STATUS.DIVIDEND_PERIOD_STALE;
+  return true;
+}
+
 /** Bewertung im Vergleich zum Median der europaeischen Titel; Index neu. Schreibt nur geaenderte Dateien. */
 export function reindex(out, { today, run = null, notFound = null, root = ROOT } = {}) {
   mkdirSync(out, { recursive: true });
@@ -361,7 +375,7 @@ export function reindex(out, { today, run = null, notFound = null, root = ROOT }
   const list = [...records.values()].sort((a, b) => a.securityId.localeCompare(b.securityId));
   const before0 = new Map(list.map((r) => [r.securityId, serialize(r)]));
   const fxStore = loadFxStore(root);
-  for (const r of list) { revalue(r, fxStore); berichtswaehrungNachtragen(r); }
+  for (const r of list) { revalue(r, fxStore); berichtswaehrungNachtragen(r); dividendePruefen(r); }
   const context = Object.assign(Projection.valuationContext(list.map((r) => r.metrics && r.metrics.f_pe), list.map((r) => r.metrics && r.metrics.f_ps)),
     { universe: "EUROPE_FISCAL", note: "Median der europaeischen Titel mit Geschaeftszahlen aus Fiscal.ai (KGV, KUV zwischen 0 und 500)" });
   for (const r of list) {

@@ -115,7 +115,7 @@ test('product tabs: former dock places first, then the remaining entries of the 
   assert.deepEqual(labels('hedgefonds'), ['Hedgefonds','Investoren','Aktien','Gruppen-Käufe','Datenbank']);
   assert.deepEqual(labels('elliott'), ['Elliott','Zählbar','Neu','Suche','Aufwärts','Abwärts']);
   assert.deepEqual(labels('screener'), ['Screener','Filter','Treffer','Gespeichert','Watchlist']);
-  assert.deepEqual(labels('vorsorge'), ['Vorsorge','Planer','ETFs','Portfolio','ETF-Screener','Mein Mix','Vergleichen','Förderung','Veränderungen','Wissen']);
+  assert.deepEqual(labels('vorsorge'), ['Vorsorge','Planer','ETFs','Portfolio','Vergleichen','Förderung','Veränderungen','Wissen']);
   assert.deepEqual(labels('portfolios'), ['Portfolios','Supertrader','Quant','KI']);
   assert.deepEqual(labels('mein'), ['Mein Bereich','Ich','Gespeichert','Konto']);
   const key = href => { const u = new URL(href, 'https://x'); return u.pathname + u.search + (/^#\/?$/.test(u.hash) ? '' : u.hash); };

@@ -53,8 +53,28 @@
     QUARTER_ONLY: "QUARTER_ONLY",
     /* Juengstes Geschaeftsjahr aelter als zwei Jahre (Fundamentals.staleness): keine Auskunft ueber heute.
        Audit 08.12.2026: MS zeigte FY2014 als Zahlen mit KGV zum heutigen Kurs, WFC FY2019 (308 Titel). */
-    STALE_FUNDAMENTALS: "STALE_FUNDAMENTALS"
+    STALE_FUNDAMENTALS: "STALE_FUNDAMENTALS",
+    /* Europa (20.12.2026): gezahlte Dividende eines Geschaeftsjahrs, dessen Zwoelfmonatszahlen schon eine neuere
+       Ausschuettungssaison enthalten (dividendePeriodeVeraltet). */
+    DIVIDEND_PERIOD_STALE: "DIVIDEND_PERIOD_STALE"
   };
+
+  /* Dividendenrendite Europa (20.12.2026, MBG.DE 11,7 %): "gezahlte Dividende" der Kapitalflussrechnung im Geschaeftsjahr
+     N ist die Ausschuettung fuer N-1, gezahlt in der Hauptsaison April bis Juni des Jahres N. Reichen die Zwoelfmonatszahlen
+     mehr als ein Quartal ueber das Geschaeftsjahresende hinaus (Q2 oder spaeter), liegt die naechste Saison schon im
+     Fenster: die GJ-Zahl ist eine Ausschuettung alt, gegen den heutigen Kurs gerechnet (Mercedes: 4,30 EUR je Aktie aus
+     dem Fruehjahr 2025 gegen den Kurs von Dezember 2026, der seitdem um 40 % fiel). Dann keine Rendite, bis TTM-Dividenden
+     (Quartale) oder das naechste Geschaeftsjahr vorliegen. Schwelle 120 Tage: Q1-Fenster (92 Tage) bleibt, Q2 (181) nicht.
+     Ohne Zwoelfmonatszahlen (Basis GJ) gilt der Kurstag: mehr als ein Jahr plus 120 Tage nach GJ-Ende ist auch die
+     Saison des Folgejahrs vorbei (3U Holding: Dividende 2024 gegen den Kurs von Dezember 2026). */
+  var DIVIDENDE_MAX_VERSATZ_TAGE = 120;
+  function dividendePeriodeVeraltet(fyEnde, ttmEnde, preisDatum) {
+    var a = Date.parse(fyEnde), b = Date.parse(ttmEnde), c = Date.parse(preisDatum);
+    if (isNaN(a)) return false;
+    if (!isNaN(b)) return (b - a) / 864e5 > DIVIDENDE_MAX_VERSATZ_TAGE;
+    if (!isNaN(c)) return (c - a) / 864e5 > 365 + DIVIDENDE_MAX_VERSATZ_TAGE;
+    return false;
+  }
 
   function isNum(v) { return typeof v === "number" && Number.isFinite(v); }
   function round(v, n) {
@@ -324,9 +344,14 @@
     /* Dividendenrendite: gezahlte Dividende (FY) zu Marktwert (Kurs x Aktien).
        Dieselbe Waehrungsregel wie beim KGV. */
     var divRow = jahr("dividends_paid", latestFy);
-    var divRendite = null, divStatus = STATUS.SOURCE_MISSING;
+    var divRendite = null, divStatus = STATUS.SOURCE_MISSING, divVeraltet = false;
+    /* Europa: Zwoelfmonats-Dividenden aus Quartalen gehen vor; sonst Geschaeftsjahr mit Periodenpruefung (oben). */
+    if (opt.preisWaehrung && basis === "TTM" && ttm.dividends_paid && isNum(ttm.dividends_paid.v)) divRow = ttm.dividends_paid;
+    else if (opt.preisWaehrung && divRow && dividendePeriodeVeraltet(divRow.end, basis === "TTM" ? zeitraum.bis : null, opt.preisDatum)) divVeraltet = true;
     if (divRow && fremd) {
       divStatus = fremdGrund;
+    } else if (divVeraltet) {
+      divStatus = STATUS.DIVIDEND_PERIOD_STALE;
     } else if (divRow && isNum(opt.preis) && isNum(aktien) && aktien > 0 && opt.preis > 0) {
       divRendite = Math.abs(divRow.v) / (opt.preis * aktien); divStatus = STATUS.CALCULATED;
     }
@@ -385,7 +410,8 @@
   var api = {
     ENGINE_VERSION: ENGINE_VERSION, STATUS: STATUS,
     ausSecFakten: ausSecFakten, ausConsumerBundle: ausConsumerBundle, leer: leer, berichtswaehrung: berichtswaehrung,
-    zwoelfMonate: zwoelfMonate, wachstum: wachstum
+    zwoelfMonate: zwoelfMonate, wachstum: wachstum,
+    dividendePeriodeVeraltet: dividendePeriodeVeraltet
   };
 
   if (isNode) module.exports = api;
