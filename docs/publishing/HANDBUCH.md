@@ -163,6 +163,11 @@ Alles frei lesbar und für Google und KI-Suchen gebaut (statisches HTML, `NewsAr
    HTML in `products/insights/build.mjs` (`diagramm()`), geprüft in IN-2; der Tageslauf setzt sie, wo Zahlen im Text stehen.
    Die Datenbox im Artikel zeigt nur Kacheln mit Wert; bei jungen Notierungen ohne vier Quartale SEC-Zahlen den Abstand zum
    Hoch seit dem ersten Handelstag und einen Satz, dass Umsatz, Marge und Bewertung noch fehlen (Owner 16.11.2026).
+   **Europa (Owner 20.12.2026):** Deutsche und europäische Aktien stehen mit Börsensuffix im Feld `ticker` (`ALV.DE`, `SAP.DE`, `NESN.SW`).
+   `snapshot.mjs` friert sie über `core/europe-stock-brief.js` ein: Kurs in Euro (Screener-Europa-Universum, EZB-Kurs je Tag),
+   Geschäftszahlen von Fiscal.ai, Vergleich mit den DAX-Werten (bzw. dem nationalen Leitindex) als gleich gewichteter Durchschnitt,
+   ausdrücklich nicht der Indexstand. Die Datenbox zeigt Euro und schreibt, was fehlt. Themenkandidaten für Europa:
+   `node products/insights/themen.mjs --europa`. App-Screens (`screens.mjs`) gibt es für Europa noch nicht (die Aktienseite `/aktie/` ist US).
 4. **Bilder mit Bezug statt Symbolbild** (Owner 09.11.2026): offizielles Pressematerial des Unternehmens oder Produkts
    (Pressefotos, Artwork, Screenshots aus Presseseiten) mit Bildnachweis `quelle` („Bild: Rockstar Games“), sonst eigene
    App-Screens; KI-Bilder nur, wenn es nichts Echtes gibt (`ki: true`, Hinweis „KI-Bild“). Keine Fotos von Privatpersonen.

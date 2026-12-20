@@ -46,6 +46,9 @@ const de = (v, d = 0) => v.toLocaleString('de-DE', { minimumFractionDigits: d, m
 const pct = (v, d = 0) => (v == null ? '–' : (v > 0 ? '+' : v < 0 ? '−' : '') + de(Math.abs(v * 100), d) + '&nbsp;%');
 const usd = (v) => (v == null ? '–' : v >= 1e12 ? de(v / 1e12, 2) + '&nbsp;Bio.&nbsp;$' : v >= 1e9 ? de(v / 1e9, 1) + '&nbsp;Mrd.&nbsp;$' : de(v / 1e6, 0) + '&nbsp;Mio.&nbsp;$');
 const datumDE = (iso) => iso.split('-').reverse().join('.');
+// Europa-Aktien (eingefroren mit region EUROPE, products/insights/snapshot.mjs): Beträge in Euro bzw. der genannten Währung; US unverändert in Dollar.
+const ZEICHEN = { EUR: '€', USD: '$', GBP: '£', GBX: 'GBX', CHF: 'CHF', DKK: 'DKK', SEK: 'SEK', NOK: 'NOK' };
+const geld = (v, w) => (!w || w === 'USD' ? usd(v) : v == null ? '–' : (v >= 1e12 ? de(v / 1e12, 2) + '&nbsp;Bio.' : v >= 1e9 ? de(v / 1e9, 1) + '&nbsp;Mrd.' : de(v / 1e6, 0) + '&nbsp;Mio.') + '&nbsp;' + (ZEICHEN[w] || w));
 const MONATE = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
 const datumLang = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `${d}. ${MONATE[m - 1]} ${y}`; };
 const ttm = (s) => (s ? s.replace(/FY(\d{4})Q(\d)/, 'Q$2 des Geschäftsjahres $1') : 'k. A.');
@@ -65,17 +68,19 @@ const pill = (v, txt) => `<span class="in-vpill ${v >= 0 ? 'plus' : 'minus'}">${
 const prozent = (v) => (v == null ? '–' : (v < 0 ? '−' : '') + de(Math.abs(v * 100), 0) + '&nbsp;%');
 
 // "So zeigt Vision Universe <Aktie>": Kennzahlen-Kacheln, echte App-Screens vom Erscheinungstag, Gesundheitscheck, 13F.
-function datenBox(t, a) {
+export function datenBox(t, a) {
   const d = a.daten.aktien[t], f = d.fonds, kurz = esc(d.name.split(' ')[0].replace(/,$/, ''));
   // Junge Notierungen (z. B. Börsengang im laufenden Jahr): Abstand zum Hoch aus der eingefrorenen Kursreihe seit dem
   // ersten Handelstag; Kacheln ohne Wert entfallen, statt Striche zu zeigen.
   const jung = d.abstandHoch == null && d.serie?.length >= 20;
   const hoch = jung ? d.kurs / Math.max(...d.serie.map((x) => x[1])) - 1 : d.abstandHoch;
+  const eu = d.region === 'EUROPE', w = eu ? d.waehrung : null, v = d.vergleich;
   const kacheln = [
-    [`Schlusskurs ${datumDE(d.kursStand).slice(0, 6)}`, de(d.kurs, 2) + '&nbsp;$', d.r12m == null ? '' : pill(d.r12m, pct(d.r12m) + ' in 12&nbsp;Monaten'), 'gross'],
+    [`Schlusskurs ${datumDE(d.kursStand).slice(0, 6)}`, de(d.kurs, 2) + '&nbsp;' + (eu ? ZEICHEN[w] || w : '$'), d.r12m == null ? '' : pill(d.r12m, pct(d.r12m) + ' in 12&nbsp;Monaten'), 'gross'],
     [jung ? `Abstand zum Hoch seit ${datumDE(d.serie[0][0]).slice(0, 6)}` : 'Abstand zum 52-Wochen-Hoch', hoch == null ? null : pct(hoch), ''],
-    ['Marktwert', d.marktwert == null ? null : usd(d.marktwert), ''],
-    ['Umsatz, letzte 4 Quartale', d.umsatzTTM == null ? null : usd(d.umsatzTTM), d.wachstum == null ? '' : pill(d.wachstum, pct(d.wachstum))],
+    ...(eu && v?.index ? [[`${esc(v.index)}-Werte im Schnitt, 12&nbsp;Monate`, v.r12m == null ? 'keine Daten' : pct(v.r12m), v.r12m == null ? '' : '<em>gleich gewichtet, nicht der Indexstand</em>']] : []),
+    ['Marktwert', d.marktwert == null ? null : geld(d.marktwert, w), ''],
+    ['Umsatz, letzte 4 Quartale', d.umsatzTTM == null ? null : geld(d.umsatzTTM, w), d.wachstum == null ? '' : pill(d.wachstum, pct(d.wachstum))],
     ['Nettomarge', d.nettomarge == null ? null : prozent(d.nettomarge), ''],
     d.kgv == null && d.kuv == null ? ['KGV', null, '']
       : [d.kgv == null ? 'KUV (Kurs-Umsatz)' : 'KGV', d.kgv == null ? de(d.kuv, 1) : de(d.kgv, 1), d.kgv == null ? '<em>KGV entfällt: Verlust</em>' : ''],
@@ -97,8 +102,15 @@ function datenBox(t, a) {
     ${d.gesundheit.length ? `<div class="in-vu-health"><b class="in-vu-label">Gesundheitscheck</b><div>${d.gesundheit.map(([k, v]) => `<span class="${TON(v)}"><i>${k}</i>${esc(v)}</span>`).join('')}</div></div>` : ''}
     ${fondsHtml}
   </div>
-  <div class="in-vu-fuss"><span class="vu-btn vu-btn--sm">${kurz} live in Vision Universe</span><p class="in-klein">Kurse bis ${datumDE(d.kursStand)}${d.ttmBis ? `, Geschäftszahlen aus SEC-Meldungen bis ${ttm(d.ttmBis)}` : ''}.${ohneZahlen ? ' Für Umsatz, Marge und Bewertung über vier Quartale liegen noch nicht genug SEC-Meldungen vor.' : ''} Fondsdaten: Pflichtmeldungen an die SEC (Angabe Dritter). Die App zeigt den aktuellen Stand.</p></div>
+  <div class="in-vu-fuss"><span class="vu-btn vu-btn--sm">${kurz} live in Vision Universe</span><p class="in-klein">${eu ? europaFuss(d, ohneZahlen) : `Kurse bis ${datumDE(d.kursStand)}${d.ttmBis ? `, Geschäftszahlen aus SEC-Meldungen bis ${ttm(d.ttmBis)}` : ''}.${ohneZahlen ? ' Für Umsatz, Marge und Bewertung über vier Quartale liegen noch nicht genug SEC-Meldungen vor.' : ''} Fondsdaten: Pflichtmeldungen an die SEC (Angabe Dritter).`} Die App zeigt den aktuellen Stand.</p></div>
 </section>`;
+}
+
+// Fußzeile der Datenbox einer Europa-Aktie: Börse, Währung, Quelle der Geschäftszahlen, Rechenweg des Indexvergleichs, ehrlich „keine Daten“.
+function europaFuss(d, ohneZahlen) {
+  const umgerechnet = d.originalWaehrung ? `, umgerechnet aus ${esc(d.originalWaehrung)} (EZB-Referenzkurs je Tag)` : d.waehrung !== 'EUR' ? `, in ${esc(d.waehrung)} (Umrechnung in Euro derzeit nicht möglich)` : '';
+  const zahlen = d.zahlenQuelle ? `, Geschäftszahlen von ${esc(d.zahlenQuelle)} bis ${ttm(d.ttmBis)}${d.zahlenWaehrung && d.zahlenWaehrung !== 'EUR' ? ` (in ${esc(d.zahlenWaehrung)}, Beträge daher nicht gezeigt)` : ''}` : '';
+  return `Schlusskurse ${esc(d.boerse || '')} bis ${datumDE(d.kursStand)}${umgerechnet}${zahlen}.${ohneZahlen ? ' Für Umsatz, Marge und Bewertung liegen keine Geschäftszahlen vor.' : ''}${d.vergleich?.methode ? ` Vergleich: ${esc(d.vergleich.methode)}.` : d.vergleich?.index ? ` Vergleich mit dem ${esc(d.vergleich.index)}: keine Daten.` : ''}`;
 }
 
 // Bild im Text: groß über die Spalte oder als Porträt neben dem Text; Bildnachweis immer sichtbar
