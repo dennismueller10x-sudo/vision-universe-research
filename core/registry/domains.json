@@ -548,7 +548,7 @@
       "role": "Licensed normalized identity and unadjusted Close display projection; provider RAW remains private.",
       "producer": "scripts/marketstack/europe-discover-publication.mjs",
       "workflow": "europe-discover-refresh.yml",
-      "schedule": "werktags 21:47 UTC (22:47 MEZ / 23:47 MESZ), nur mit Repo-Variable EUROPE_REFRESH_SCHEDULE_ENABLED=true; sonst manuell",
+      "schedule": "werktags 21:47 UTC (22:47 MEZ / 23:47 MESZ), an/aus ueber enabled im Eintrag europe-discover-refresh (core/registry/schedule.json); sonst manuell",
       "freshness": {
         "kind": "none"
       },
@@ -560,9 +560,9 @@
       ],
       "knownGaps": [
         "Exact-MIC runtime freshness: lag 0 current, lag 1 delayed, lag 2–3 limited, >3 blocked; the rule-based calendar window is derived from data and run date (core/europe-exchange-calendar.js), expiry still fails closed.",
-        "Daily Marketstack refresh (europe-discover-refresh.yml) runs only while the repository variable EUROPE_REFRESH_SCHEDULE_ENABLED is true; one /eod request per listing except the known-invalid symbols of the last refresh (HTTP 422, kept BLOCKED), cap 600 credits, quota reserve 5,000.",
+        "Daily Marketstack refresh (europe-discover-refresh.yml) runs only while its entry in core/registry/schedule.json is enabled (field enabled, in the repository since 20.12.2026); one /eod request per listing except the known-invalid symbols of the last refresh (HTTP 422, kept BLOCKED), cap 600 credits, quota reserve 5,000.",
         "Technical, Quant, SuperTrader and Backtesting remain separately gated.",
-        "Kursluecken (Marketstack-Fehltage) fuellt scripts/firecrawl/europe-close-fill.mjs (europe-close-fill.yml, gleicher Erzeuger-Baum, gleiche Concurrency-Gruppe) mit umgerechneten Fiscal.ai-Schluessen; gefuellte Tage stehen in provenance.fill.dates (nur Schluss). Zeitplan woechentlich nur mit Repo-Variable EUROPE_CLOSE_FILL_SCHEDULE_ENABLED=true."
+        "Kursluecken (Marketstack-Fehltage) fuellt scripts/firecrawl/europe-close-fill.mjs (europe-close-fill.yml, gleicher Erzeuger-Baum, gleiche Concurrency-Gruppe) mit umgerechneten Fiscal.ai-Schluessen; gefuellte Tage stehen in provenance.fill.dates (nur Schluss). Zeitplan woechentlich (samstags 06:41 UTC, <=100 Credits je Lauf, Monatsdeckel 300), an/aus ueber enabled im Eintrag europe-close-fill (core/registry/schedule.json)."
       ]
     },
     {
@@ -608,7 +608,7 @@
       "role": "Anzeige-Projektion je europaeischem Titel (<securityId>.json: fundamentals fundamentals-1.2.0, hook, geschaeftszahlen, Kennzahlen f_*) aus den standardisierten Abschluessen von Fiscal.ai, gerechnet mit denselben Engines wie die US-Seiten; Bewertung gegen den Median der europaeischen Titel. Keine Rohdaten (core/rights/fiscal-display.json).",
       "producer": "scripts/firecrawl/europe-fundamentals.mjs",
       "workflow": "europe-fundamentals.yml",
-      "schedule": "woechentlich dienstags 05:23 UTC ueber den Wecker, nur mit Repo-Variable EUROPE_FUNDAMENTALS_SCHEDULE_ENABLED=true (inkrementell, Monatsdeckel 500 Credits); sonst manuell",
+      "schedule": "woechentlich dienstags 05:23 UTC ueber den Wecker, an/aus ueber enabled im Eintrag europe-fundamentals (core/registry/schedule.json; inkrementell, <=150 Credits je Lauf, Monatsdeckel 500); sonst manuell",
       "freshness": { "kind": "hours", "warnAfter": 336, "staleAfter": 1080 },
       "consumers": [
         "Discover Europe (Aktienseite: Fundamentals, Hook, Geschaeftszahlen)"

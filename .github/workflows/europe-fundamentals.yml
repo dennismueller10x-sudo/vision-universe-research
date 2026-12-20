@@ -3,7 +3,7 @@
 # Lizenz core/rights/fiscal-display.json: nur die Anzeige-Projektion wird committet; Rohantworten bleiben im Speicher
 # des Laufs, es gibt KEIN Actions-Artefakt (oeffentliches Repository).
 # Zeitplan (woechentlich, inkrementell: nur Titel mit faelligem Bericht, Monatsdeckel 500 Credits) ueber den
-# Cloudflare-Wecker (core/registry/schedule.json); wirksam nur mit der Repo-Variable EUROPE_FUNDAMENTALS_SCHEDULE_ENABLED=true.
+# Cloudflare-Wecker (core/registry/schedule.json); an/aus ueber das Feld "enabled" des Eintrags (Job zeitplan-schalter; frueher Repo-Variable).
 name: Europa-Geschaeftszahlen (Fiscal.ai)
 run-name: ${{ inputs.zeitplan && format('{0} · Takt {1}', github.workflow, inputs.zeitplan) || '' }}
 on:
@@ -41,11 +41,37 @@ concurrency:
   group: europe-fundamentals-${{ github.ref_name }}
   cancel-in-progress: false
 jobs:
+  zeitplan-schalter:
+    # Zeitplan-Schalter im Repo (20.12.2026, statt Repo-Variable): Feld "enabled" des Eintrags in
+    # core/registry/schedule.json; nur beim Takt des Weckers, liest nur das Register.
+    if: github.repository == 'dennismueller10x-sudo/vision-universe-research' && inputs.zeitplan != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      an: ${{ steps.schalter.outputs.an }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          sparse-checkout: |
+            core/registry/schedule.json
+            scripts/core/schedule-registry.mjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - id: schalter
+        env:
+          ZEITPLAN: ${{ inputs.zeitplan }}
+        run: node scripts/core/schedule-registry.mjs --schalter europe-fundamentals.yml
   fundamentals:
+    needs: zeitplan-schalter
     if: >-
-      github.repository == 'dennismueller10x-sudo/vision-universe-research' &&
+      !cancelled() && github.repository == 'dennismueller10x-sudo/vision-universe-research' &&
       ((github.event_name == 'workflow_dispatch' && !inputs.zeitplan) ||
-       ((inputs.zeitplan != '') && vars.EUROPE_FUNDAMENTALS_SCHEDULE_ENABLED == 'true' &&
+       ((inputs.zeitplan != '') && needs.zeitplan-schalter.outputs.an == 'true' &&
         github.ref == 'refs/heads/main' && github.run_attempt == 1))
     runs-on: ubuntu-latest
     timeout-minutes: 120
