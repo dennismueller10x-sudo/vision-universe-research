@@ -14,7 +14,7 @@ on:
         required: true
         default: stichprobe
         type: choice
-        options: [stichprobe, deutschland, schema, plausibel]
+        options: [stichprobe, deutschland, schema, plausibel, keys]
       tickers:
         description: "Nur bei plausibel: Ticker mit Komma; leer = alle neu aufgenommenen Titel (manifest.universe.admitted)"
         required: false
@@ -51,6 +51,7 @@ jobs:
           if [ -z "${FIRECRAWL_API_KEY:-}" ]; then echo "::error::FIRECRAWL_API_KEY secret is not configured"; exit 1; fi
           case "$MODUS" in
             deutschland) script=scripts/firecrawl/fiscal-germany-coverage.mjs ;;
+            keys) node scripts/firecrawl/fiscal-key-probe.mjs --keys="$TICKERS"; exit 0 ;;
             schema) node scripts/firecrawl/fiscal-schema-probe.mjs --out="$RUNNER_TEMP/fiscal" --keys=XETR_SAP,XETR_ALV,XETR_DBK
                     cat "$RUNNER_TEMP/fiscal/summary.md" >> "$GITHUB_STEP_SUMMARY"; exit 0 ;;
             plausibel) node scripts/firecrawl/europe-plausibility.mjs --out="$RUNNER_TEMP/plausi" --budget="$BUDGET" ${TICKERS:+--tickers="$TICKERS"}
