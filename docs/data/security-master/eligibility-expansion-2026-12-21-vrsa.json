@@ -1,0 +1,39 @@
+{
+ "schema": "vu-eligibility-catchup-1",
+ "id": "eligibility-expansion-2026-12-21-vrsa",
+ "prevSha256": "47355c275079badd34b659d7f262a882f61b5271c9bee9866e2cbfee6ad8455f",
+ "sourceRun": "security-master-eligibility.yml (approved_catchup, freigabe, erweiterung=VRSA, commit) am Montag 21.12.2026 im Eignungsfenster; gegen main nach dem PR mit dem Register-Eintrag ref_VBNK (SUCCESSOR_ISSUER)",
+ "decidedBy": "Steuerung 19.12.2026: VersaBank (VBNK, CIK 0001690639) wurde per Holding-Reorganisation durch Versa Bancorp (CIK 0002100848) ersetzt, Nasdaq-Kuerzel VRSA ab etwa 17.11.2026, Tausch 1:1. VRSA kommt ueber diese Freigabe ins Produkt, VBNK geht im selben Lauf ueber Regel B (SUCCESSOR_ISSUER). Keine Verkettung der Historie ueber den CIK-Wechsel (ADR-009): VRSA beginnt mit eigener Reihe.",
+ "productUniverseBefore": 5759,
+ "productUniverseAfter": 5759,
+ "counts": {
+  "changes": 1,
+  "leaveProduct": 1,
+  "enterProduct": 1,
+  "membersAdded": 1
+ },
+ "changes": [
+  {
+   "securityId": "ref_VBNK",
+   "ticker": "VBNK",
+   "from": "REVIEW",
+   "to": "EXCLUDED",
+   "reason": "CONFIRMED_LISTING_ENDED:SUCCESSOR_ISSUER"
+  }
+ ],
+ "membersAdded": [
+  "ref_VRSA"
+ ],
+ "evidence": [
+  {
+   "securityId": "ref_VRSA",
+   "ticker": "VRSA",
+   "note": "Versa Bancorp, CIK 0002100848. SEC 8-K12B 0001104659-26-127233 vom 13.11.2026, Ex. 99.1: 'Versa Bancorp Shares to Replace VersaBank Shares Under Symbol \"VRSA\" on NASDAQ and TSX on or Around November 17, 2026'. SEC company_tickers_exchange fuehrt VRSA -> 0002100848 (Nasdaq)."
+  },
+  {
+   "securityId": "ref_VBNK",
+   "ticker": "VBNK",
+   "note": "Letzte Kursbar 16.11.2026; Abgang ueber quant/config/listing-ended-evidence.json (SUCCESSOR_ISSUER, Regel B in scripts/market/apply-ended-listings.mjs)."
+  }
+ ]
+}
