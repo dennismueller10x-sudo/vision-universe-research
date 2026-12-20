@@ -103,7 +103,8 @@ test('ED7 ergänzte Schlusskurse (provenance.fill): Anzahl nur für Tage in der 
   assert.equal(E.enrich(s,{}).closeFill.count,1,'zweites enrich (Geschäftszahlen) behält die Kennzeichnung');
   const page=readFileSync(new URL('../detail.js',import.meta.url),'utf8');
   assert.doesNotMatch(page,/es wird nichts aufgefüllt/);
-  assert.match(page,/europeFillNote\(detail\.closeFill\)/);
+  assert.match(page,/europeFillNote\(detail\.closeFill, detail\.priceBasis\)/);
+  assert.match(page,/die ganze Kursreihe stammt deshalb aus einer zweiten Quelle, nur mit Schlusskursen, ohne Hoch und Tief/,"zweiter Preisweg: ganze Reihe aus der zweiten Quelle, ohne Quellennamen");
   assert.match(page,/ohne Hoch und Tief/);
   assert.doesNotMatch(page,/Fiscal/);
 });

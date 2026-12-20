@@ -1,6 +1,6 @@
 {
   "schema": "sec-concept-census-1.0.0",
-  "generated_at_utc": "2026-12-18T06:56:35+00:00",
+  "generated_at_utc": "2026-12-20T15:19:30+00:00",
   "versions": {
     "census_logic": "1.1.0",
     "metric_registry": {
@@ -14,7 +14,7 @@
   ],
   "pattern": "debt|borrow|notespayable|capitallease|financelease",
   "sic": null,
-  "issuers": 5219,
+  "issuers": 5218,
   "mapped": [
     {
       "concept": "us-gaap:LongTermDebt",
@@ -35,7 +35,7 @@
       "servesMetrics": [
         "long_term_debt"
       ],
-      "issuers": 535
+      "issuers": 536
     },
     {
       "concept": "us-gaap:DebtLongtermAndShorttermCombinedAmount",
@@ -150,7 +150,7 @@
     },
     {
       "concept": "us-gaap:PaymentsOfDebtIssuanceCosts",
-      "issuers": 2038
+      "issuers": 2039
     },
     {
       "concept": "us-gaap:ProceedsFromIssuanceOfLongTermDebt",
@@ -201,12 +201,12 @@
       "issuers": 1409
     },
     {
-      "concept": "us-gaap:FinanceLeaseLiabilityPaymentsDueYearThree",
+      "concept": "us-gaap:LineOfCreditFacilityMaximumBorrowingCapacity",
       "issuers": 1392
     },
     {
-      "concept": "us-gaap:LineOfCreditFacilityMaximumBorrowingCapacity",
-      "issuers": 1391
+      "concept": "us-gaap:FinanceLeaseLiabilityPaymentsDueYearThree",
+      "issuers": 1392
     },
     {
       "concept": "us-gaap:AvailableForSaleSecuritiesDebtSecurities",
