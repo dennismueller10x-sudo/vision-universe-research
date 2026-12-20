@@ -100,13 +100,16 @@ test("ohne Beleg kein Link: fehlender Ausschnitt (404) oder Modul nicht im Manif
   assert.equal(SH.worldLinks(SC, SC.fromUs("NVDA"), null).length, 0);
 });
 
-test("Europa zugelassen (Rheinmetall RHM.DE): kein Block, kein Abruf - auch wenn ein Ausschnitt anderes behauptet", async () => {
+test("Europa zugelassen (Rheinmetall RHM.DE): nur Technical, und nur mit Beleg - auch wenn ein Ausschnitt anderes behauptet", async () => {
   const w = load(), { p } = page(), calls = [];
   const detail = { symbol: "RHM.DE", region: "EUROPE", securityId: "ref_RHM_DE_XETR", companyName: "Rheinmetall Aktiengesellschaft" };
+  /* Ausschnitt RH belegt Technical nicht fuer Europa: ein Abruf (derselbe Ausschnitt wie der Navigator), kein Block. */
   assert.equal(await w.VUDiscover.StockHead.worlds(p, detail, { fetch: fetcher({ RH }, calls) }), null);
-  assert.deepEqual(calls, []);
-  const SC = w.VUCore.StockContext;
-  assert.equal(w.VUDiscover.StockHead.worldLinks(SC, SC.fromEurope({ securityId: "ref_RHM_DE_XETR", ticker: "RHM.DE" }), RH).length, 0);
+  assert.equal(calls.length, 1);
+  const SC = w.VUCore.StockContext, ctx = SC.fromEurope({ securityId: "ref_RHM_DE_XETR", ticker: "RHM.DE" });
+  assert.equal(w.VUDiscover.StockHead.worldLinks(SC, ctx, RH).length, 0, "Quant behauptet Europa, adressiert es aber nicht");
+  const withTech = { ...RH, modules: { ...RH.modules, technical: { US: ["RH"], EUROPE: ["ref_RHM_DE_XETR"] } } };
+  assert.deepEqual(plain(w.VUDiscover.StockHead.worldLinks(SC, ctx, withTech)), [{ product: "technical", href: "/technical/#/chart/EUROPE/ref_RHM_DE_XETR" }]);
 });
 
 test("Europa gesperrt (LVMH MC.PA, publicationBlocked): kein Block, kein Abruf", async () => {
