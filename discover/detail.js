@@ -4,6 +4,16 @@
   var cleanup = null;
   var serial = 0;
 
+  /* Europa (19.12.2026): einzelne fehlende Handelstage sind mit umgerechneten Schlusskursen einer zweiten Quelle ergänzt (provenance.fill, nur Schlusskurs).
+     Die Quelle wird nicht genannt (core/rights/fiscal-display.json: keine Namensnennung nötig). */
+  function europeFillNote(fill) {
+    var n = fill && fill.closeOnly === true && fill.count > 0 ? fill.count : 0;
+    if (!n) return " Lücken in der Kursreihe bleiben offen.";
+    return (n === 1 ? " An einem Handelstag ist ein fehlender Schlusskurs mit einem umgerechneten Kurs einer zweiten Quelle ergänzt; für diesen Tag gibt es"
+      : " An " + n + " Handelstagen sind fehlende Schlusskurse mit umgerechneten Kursen einer zweiten Quelle ergänzt; für diese Tage gibt es") +
+      " nur den Schlusskurs, ohne Hoch und Tief. Längere Lücken bleiben offen.";
+  }
+
   function node(tag, cls, text) {
     var n = document.createElement(tag);
     if (cls) n.className = cls;
@@ -58,7 +68,8 @@
       var ps = detail.priceSeries, asOf = ps && /^\d{4}-\d\d-\d\d/.test(ps.asOf || "") ? ps.asOf : null, titel = page.querySelector(".dv3-titel");
       if (head && head.others && (titel || detail.region === "EUROPE")) { /* Europa (Prüfung 29.11.2026): ohne .dv3-titel lag der Block am Ende von <main>, am Handy ohne Seitenrand. */
         head.others.place(page);
-        if (titel && asOf) page.appendChild(node("p", "dv2-endnote", "Tagesschlusskurse, split-bereinigt. Kursreihe bis " + asOf.slice(8, 10) + "." + asOf.slice(5, 7) + "." + asOf.slice(0, 4) + "."));
+        if (titel && asOf) page.appendChild(node("p", "dv2-endnote", "Tagesschlusskurse, " + (detail.region === "EUROPE" ? (detail.basisLabel || "unbereinigt") : "split-bereinigt") + ". Kursreihe bis " + asOf.slice(8, 10) + "." + asOf.slice(5, 7) + "." + asOf.slice(0, 4) + "." +
+          (detail.region === "EUROPE" ? europeFillNote(detail.closeFill) : "")));
       }
       /* app.js und ui/europe.js setzen den Watchlist-Knopf nach dem Zeichnen vor die Seite: in den Kopf holen. */
       Promise.resolve().then(function () {

@@ -1,0 +1,250 @@
+/* =========================================================================
+   VISION UNIVERSE DISCOVER — europe-detail.js
+
+   Die europaeische Aktienseite in derselben Form wie die US-Seite.
+
+   Die US-Aktiendatei (discover/data/stocks/US_REAL/<T>.json) traegt
+   Kennzahlen (metrics), 52-Wochen-Lage (high52w), Klartext (plain,
+   zeitachse, jahresspanne), Verlaufspfad (performancePath), Indizes
+   (indexMemberships) und Fundamentaldaten (fundamentals, hook,
+   geschaeftszahlen). Fuer Europa entsteht dieselbe Form hier aus den
+   Daten, die die Europa-Seite ohnehin laedt: der freigegebenen
+   Tagesschlussreihe (1 Jahr) und den Indexmitgliedschaften des Katalogs.
+   Die Saetze kommen aus denselben Engines wie bei US (klartext.js,
+   high52w.js); hier wird nichts neu formuliert.
+
+   REGELN (Europa-Tagesschlussreihe, unbereinigt, mit Luecken)
+
+   - Rendite ueber 1/3/6/12 Monate: letzter Schluss gegen den echten
+     Schluss am Stichtag (Kalendermonat zurueck). Liegt am Stichtag kein
+     Schluss vor, zaehlt der naechstgelegene innerhalb von 7 Kalendertagen;
+     sonst bleibt der Wert leer. Nichts wird interpoliert.
+   - Jahreshoch und -tief: hoechster und tiefster Schluss der letzten
+     365 Kalendertage (Schlusskurse, keine Tageshochs). Nur, wenn die Reihe
+     das Jahr abdeckt (erster Schluss hoechstens 14 Tage nach dem Beginn
+     des Fensters) und mindestens 100 Schluesse traegt.
+   - Luecken: Die Veraenderung zwischen zwei echten Schluessen ueber eine
+     Datenluecke (mehr als 5 Kalendertage ohne Schluss) gilt als
+     vergleichbar, weil jede freigegebene Aktie die Kurssprung-Pruefung der
+     Freigabe bestanden hat (core/europe-publication-isolation.js) und der
+     Kurs ueber keine Luecke um mehr als 25 % springt. Springt er, bleibt
+     jede Rendite ueber diese Luecke und die Jahresspanne leer; der
+     Chart-Kopf prueft den gezeichneten Zeitraum mit derselben Regel
+     (gapJumps).
+   ========================================================================= */
+(function (root, factory) {
+  "use strict";
+  var isNode = typeof module === "object" && module.exports;
+  var api = factory(root, isNode ? function (name) { return require("./" + name + ".js"); } : null);
+  if (isNode) module.exports = api;
+  else { root.VUDiscover = root.VUDiscover || {}; root.VUDiscover.EuropeDetail = api; }
+})(typeof globalThis !== "undefined" ? globalThis : this, function (root, load) {
+  "use strict";
+  var VERSION = "discover-europe-detail-1.0.0";
+  var DAY = 86400000, GAP_DAYS = 5, GAP_JUMP = 0.25, TOLERANCE_DAYS = 7, YEAR_DAYS = 365, YEAR_COVER_DAYS = 14, YEAR_MIN_CLOSES = 100;
+  var HORIZONS = [["return1M", 1], ["return3M", 3], ["return6M", 6], ["return12M", 12]];
+  /* Kurz- und Langname je Index des Europa-Katalogs (core/europe-market-data.js, Feld indexes[].index). */
+  var INDEX_NAMES = {
+    "DAX": ["DAX", "DAX"], "MDAX": ["MDAX", "MDAX"], "SDAX": ["SDAX", "SDAX"], "TecDAX": ["TecDAX", "TecDAX"],
+    "CAC 40": ["CAC 40", "CAC 40"], "AEX": ["AEX", "AEX"], "SMI": ["SMI", "Swiss Market Index"], "FTSEMIB": ["FTSE MIB", "FTSE MIB"]
+  };
+  var INDEX_ORDER = ["DAX", "CAC 40", "AEX", "SMI", "FTSEMIB", "MDAX", "TecDAX", "SDAX"];
+
+  function engine(name, key) {
+    if (load) return load(name);
+    var D = root.VUDiscover || {};
+    return D[key] || null;
+  }
+  function isNum(v) { return typeof v === "number" && isFinite(v); }
+  function round(v, d) { var f = Math.pow(10, d); return Math.round(v * f) / f; }
+  function iso(t) { return new Date(t).toISOString().slice(0, 10); }
+  function monthsBack(date, n) {
+    var d = new Date(date + "T00:00:00Z"), day = d.getUTCDate();
+    d.setUTCDate(1); d.setUTCMonth(d.getUTCMonth() - n);
+    var last = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate();
+    d.setUTCDate(Math.min(day, last));
+    return iso(d.getTime());
+  }
+  function clean(points) {
+    return (Array.isArray(points) ? points : []).filter(function (p) {
+      return Array.isArray(p) && /^\d{4}-\d{2}-\d{2}$/.test(String(p[0]).slice(0, 10)) && isNum(p[1]) && p[1] > 0;
+    }).map(function (p) { return [String(p[0]).slice(0, 10), p[1]]; });
+  }
+  /** Echter Schluss am Stichtag oder der naechstgelegene innerhalb der Toleranz (bei Gleichstand der fruehere). */
+  function closeNear(points, target) {
+    var t = Date.parse(target), best = null, bestGap = Infinity;
+    for (var i = 0; i < points.length; i++) {
+      var gap = Math.abs(Date.parse(points[i][0]) - t) / DAY;
+      if (gap < bestGap) { best = points[i]; bestGap = gap; }
+    }
+    return best && bestGap <= TOLERANCE_DAYS ? best : null;
+  }
+
+  /** Erster Tag nach einer Luecke, ueber die der Kurs um mehr als 25 % springt (ungeklaert, z. B. Kapitalmassnahme). */
+  function gapJumps(points) {
+    var out = [];
+    for (var i = 1; i < points.length; i++) {
+      var gap = (Date.parse(points[i][0]) - Date.parse(points[i - 1][0])) / DAY;
+      if (gap > GAP_DAYS && Math.abs(points[i][1] / points[i - 1][1] - 1) > GAP_JUMP) out.push(points[i][0]);
+    }
+    return out;
+  }
+  /**
+   * Kennzahlen aus der Tagesschlussreihe (Feldnamen wie die US-Kennzahlen).
+   * @param {Array<[string,number]>} points aufsteigend
+   * @returns {{metrics:Object, metricStatus:Object, asOf:string|null, high:number|null, low:number|null}}
+   */
+  function metricsFromCloses(points) {
+    var p = clean(points), metrics = {}, status = {};
+    HORIZONS.forEach(function (h) { metrics[h[0]] = null; status[h[0]] = "INSUFFICIENT_HISTORY"; });
+    metrics.distanceTo52wHigh = null; metrics.distanceTo52wLow = null;
+    status.distanceTo52wHigh = status.distanceTo52wLow = "INSUFFICIENT_HISTORY";
+    if (p.length < 2) return { metrics: metrics, metricStatus: status, asOf: null, high: null, low: null, gapJumps: [] };
+    var last = p[p.length - 1], asOf = last[0], px = last[1], jumps = gapJumps(p);
+    var crosses = function (fromDate) { return jumps.some(function (d) { return d > fromDate; }); };
+    HORIZONS.forEach(function (h) {
+      var target = monthsBack(asOf, h[1]), start = closeNear(p.slice(0, -1), target);
+      if (start && crosses(start[0])) status[h[0]] = "UNEXPLAINED_GAP_JUMP";
+      else if (start) { metrics[h[0]] = round(px / start[1] - 1, 6); status[h[0]] = "CALCULATED"; }
+    });
+    var from = iso(Date.parse(asOf) - YEAR_DAYS * DAY), year = p.filter(function (q) { return q[0] >= from; });
+    var covered = year.length >= YEAR_MIN_CLOSES && (Date.parse(year[0][0]) - Date.parse(from)) / DAY <= YEAR_COVER_DAYS;
+    var high = null, low = null;
+    if (covered && crosses(year[0][0])) status.distanceTo52wHigh = status.distanceTo52wLow = "UNEXPLAINED_GAP_JUMP";
+    else if (covered) {
+      high = Math.max.apply(null, year.map(function (q) { return q[1]; }));
+      low = Math.min.apply(null, year.map(function (q) { return q[1]; }));
+      metrics.distanceTo52wHigh = round(px / high - 1, 6); status.distanceTo52wHigh = "CALCULATED";
+      metrics.distanceTo52wLow = round(px / low - 1, 6); status.distanceTo52wLow = "CALCULATED";
+    }
+    return { metrics: metrics, metricStatus: status, asOf: asOf, high: high, low: low, gapJumps: jumps };
+  }
+
+  /** Verlaufspfad wie die US-Karte (P(-12M)/P(heute) = 1/(1+r12), normiert auf 100); null, wenn ein Wert fehlt. */
+  function performancePath(m) {
+    var out = [];
+    for (var i = HORIZONS.length - 1; i >= 0; i--) {
+      var r = m[HORIZONS[i][0]];
+      if (!isNum(r) || r <= -0.999) return null;
+      out.push({ label: HORIZONS[i][0].replace("return", ""), value: round(100 / (1 + r), 3) });
+    }
+    out.push({ label: "heute", value: 100 });
+    return out;
+  }
+
+  /** Indexmitgliedschaften des Katalogs in der Form der US-Aktiendatei (ohne Gewicht: der Katalog fuehrt keins). */
+  function indexMemberships(indexes) {
+    var seen = {};
+    return (Array.isArray(indexes) ? indexes : []).filter(function (x) {
+      var k = x && x.index; if (!k || seen[k]) return false; seen[k] = true; return true;
+    }).sort(function (a, b) {
+      var ia = INDEX_ORDER.indexOf(a.index), ib = INDEX_ORDER.indexOf(b.index);
+      return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+    }).map(function (x) {
+      var n = INDEX_NAMES[x.index] || [x.index, x.index];
+      return { indexId: x.index, indexName: n[1], shortLabel: n[0], asOf: x.asOf || null, weight: null, proxy: null, source: "EUROPE_CATALOG_INDEX_MEMBERSHIP" };
+    });
+  }
+
+  /**
+   * Fundamentaldaten je Aktie (discover/data/europe/fundamentals/<securityId>.json), Form wie in der US-Aktiendatei:
+   * fundamentals, hook, geschaeftszahlen; optional was/description/sector. Gehoert die Datei zu einer anderen Aktie
+   * oder fehlt sie, bleibt alles leer (die Abschnitte der Seite fallen dann weg).
+   */
+  function fundamentalsFrom(doc, securityId) {
+    var src = doc && typeof doc === "object" ? (doc.data && typeof doc.data === "object" ? doc.data : doc) : null;
+    if (!src || (src.securityId && src.securityId !== securityId) || (doc.securityId && doc.securityId !== securityId)) return null;
+    var out = {};
+    if (src.fundamentals && typeof src.fundamentals === "object") out.fundamentals = src.fundamentals;
+    if (src.hook && typeof src.hook === "object") out.hook = src.hook;
+    if (src.geschaeftszahlen && typeof src.geschaeftszahlen === "object") out.geschaeftszahlen = src.geschaeftszahlen;
+    ["was", "description", "sector", "industry"].forEach(function (k) { if (typeof src[k] === "string" && src[k].trim()) out[k] = src[k].trim(); });
+    return Object.keys(out).length ? out : null;
+  }
+
+  /* Ergänzte Schlusskurse (europe-close-fill-1): nur Schlusskurs, ohne Hoch und Tief. Gezählt werden nur Tage, die in der Reihe stehen. */
+  function closeFill(provenance, points) {
+    var f = provenance && provenance.fill;
+    if (!f || f.closeOnly !== true || !Array.isArray(f.dates) || !f.dates.length) return null;
+    var have = {};
+    (Array.isArray(points) ? points : []).forEach(function (p) { var d = Array.isArray(p) ? p[0] : p && p.date; if (d) have[d] = true; });
+    var dates = f.dates.filter(function (d) { return have[d]; }).sort();
+    return dates.length ? { closeOnly: true, count: dates.length, dates: dates } : null;
+  }
+
+  /* Bewertung zum aktuellen Schluss (Owner 19.12.2026): Die Datei friert KGV, KUV und Börsenwert am Abruftag ein (price.value).
+     Liegt ein späterer Schluss in derselben Währung vor, werden die Kennzahlen mit diesem Kurs neu gerechnet; Gewinn, Umsatz
+     und Aktienzahl bleiben die der Datei. Stufe nach valuation.context.rule (> 1,5 × Median hoch, < 0,67 × Median niedrig). */
+  var STUFE_LABEL = { hoch: "Deutlich höher bewertet als der europäische Markt", niedrig: "Günstiger bewertet als der europäische Markt", mittel: "Im Bereich des europäischen Markts" };
+  function repriceValuation(fundamentals, fetchPrice, close) {
+    var v = fundamentals && fundamentals.valuation;
+    if (!v || v.available === false || !fetchPrice || !isNum(fetchPrice.value) || fetchPrice.value <= 0 || !close || !isNum(close.value) || close.value <= 0) return fundamentals;
+    if (!close.date || !fetchPrice.date || close.date <= fetchPrice.date) return fundamentals;
+    if (fetchPrice.currency && close.currency && fetchPrice.currency !== close.currency) return fundamentals;
+    var k = close.value / fetchPrice.value, w = JSON.parse(JSON.stringify(v));
+    w.price = close.value;
+    w.priceDate = close.date;
+    if (w.marketCap && isNum(w.marketCap.shares)) w.marketCap.value = Math.round(w.marketCap.shares * close.value);
+    else if (w.marketCap && isNum(w.marketCap.value)) w.marketCap.value = Math.round(w.marketCap.value * k);
+    if (w.ps && isNum(w.ps.value)) w.ps.value = w.ps.value * k;
+    if (w.fcfYield && isNum(w.fcfYield.value)) w.fcfYield.value = w.fcfYield.value / k;
+    if (w.pe && isNum(w.pe.value)) w.pe.value = isNum(w.pe.eps) && w.pe.eps > 0 ? close.value / w.pe.eps : w.pe.value * k;
+    var med = w.relative && w.relative.peMedian;
+    if (w.relative && isNum(med) && med > 0 && w.pe && isNum(w.pe.value) && w.pe.value > 0) {
+      var q = w.pe.value / med, stufe = q > 1.5 ? "hoch" : q < 0.67 ? "niedrig" : "mittel";
+      w.relative.peVsMedian = q;
+      w.relative.stufe = stufe;
+      w.relative.label = STUFE_LABEL[stufe];
+    }
+    return Object.assign({}, fundamentals, { valuation: w });
+  }
+  function lastClose(points) {
+    var p = Array.isArray(points) && points.length ? points[points.length - 1] : null;
+    var d = Array.isArray(p) ? p[0] : p && p.date, c = Array.isArray(p) ? p[1] : p && (p.close != null ? p.close : p.value);
+    return d && isNum(c) ? { date: d, value: c } : null;
+  }
+
+  /**
+   * Die Europa-Projektion um die Felder der US-Aktiendatei ergaenzen.
+   * @param {Object} stock Projektion aus europe-product.js
+   * @param {{points?:Array, indexes?:Array, fundamentalsDoc?:Object}} input
+   */
+  function enrich(stock, input) {
+    var o = input || {}, s = Object.assign({}, stock);
+    var K = engine("klartext", "Klartext"), H = engine("high52w", "High52w");
+    var r = metricsFromCloses(o.points || (s.priceSeries && s.priceSeries.points));
+    s.metrics = Object.assign({}, s.metrics || {}, r.metrics);
+    s.metricStatus = Object.assign({}, s.metricStatus || {}, r.metricStatus);
+    s.rawValues = Object.assign({}, s.rawValues || {}, { high52w: r.high, low52w: r.low, basis: "close" });
+    s.signals = Object.assign({}, s.signals || {});
+    if (H && H.fromDistance && isNum(s.metrics.distanceTo52wHigh)) {
+      s.high52w = H.fromDistance(s.metrics.distanceTo52wHigh, s.metrics.distanceTo52wLow, { priceSeriesType: s.priceBasis || "RAW_UNADJUSTED" });
+      s.signals.new52WeekHigh = s.high52w.isNew52WeekHigh === true;
+      s.signals.nearHigh = !s.signals.new52WeekHigh && (s.high52w.state === "nearHigh" || s.high52w.state === "watch");
+    } else s.high52w = null;
+    s.performancePath = performancePath(s.metrics);
+    s.performancePathStatus = s.performancePath ? "CALCULATED" : "INSUFFICIENT_HISTORY";
+    if (K) {
+      s.plain = K.karte(s, {});
+      s.zeitachse = K.zeitachse(s);
+      s.jahresspanne = K.jahresspanne(s);
+    }
+    if (o.provenance !== undefined) s.closeFill = closeFill(o.provenance, o.points || (s.priceSeries && s.priceSeries.points));
+    if (o.indexes) s.indexMemberships = indexMemberships(o.indexes);
+    var f = fundamentalsFrom(o.fundamentalsDoc, s.securityId);
+    if (f) {
+      Object.keys(f).forEach(function (k) { s[k] = f[k]; });
+      var src = o.fundamentalsDoc && (o.fundamentalsDoc.data || o.fundamentalsDoc), c = lastClose(o.points || (s.priceSeries && s.priceSeries.points));
+      if (c) c.currency = s.currency || (s.priceSeries && s.priceSeries.currency) || null;
+      s.fundamentals = repriceValuation(s.fundamentals, src && src.price, c);
+      if (s.fundamentals && s.fundamentals.available !== false && K) s.plain = K.karte(s, {});
+    }
+    /* Die Seite rechnet Veränderungen über Lücken nur, wenn der gezeichnete Zeitraum keinen ungeklärten Sprung enthält (gapJumps). */
+    s.performanceAcrossGaps = true;
+    s.europeDetailVersion = VERSION;
+    return s;
+  }
+
+  return { VERSION: VERSION, metricsFromCloses: metricsFromCloses, performancePath: performancePath, indexMemberships: indexMemberships,
+    fundamentalsFrom: fundamentalsFrom, closeFill: closeFill, repriceValuation: repriceValuation, enrich: enrich, gapJumps: gapJumps, monthsBack: monthsBack, TOLERANCE_DAYS: TOLERANCE_DAYS };
+});
