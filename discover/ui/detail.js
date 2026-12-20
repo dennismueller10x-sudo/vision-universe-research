@@ -1453,6 +1453,10 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
   function frischeTages(state, kurz) {
     if (state.detail.region === "EUROPE") {
       var status = state.detail.freshness || "MISSING";
+      /* Zweiter Preisweg (Owner 20.12.2026): Reihe aus der zweiten Quelle, wöchentlich aktualisiert - immer das Datum des letzten Schlusses zeigen. */
+      if (state.detail.priceBasis === "FISCAL_ADJUSTED_CLOSE" && /^\d{4}-\d\d-\d\d/.test(String(state.seriesAsOf || "")))
+        return el("span", { class: "dx-live-label", "data-freshness": status, title: "Letzter Schlusskurs " + C().dateShort(state.seriesAsOf) + " · Kursreihe aus einer zweiten Quelle, wöchentlich aktualisiert" }, [
+          document.createTextNode("Stand: Schluss " + C().dateShort(state.seriesAsOf) + " · wöchentlich aktualisiert")]);
       /* Kopf C04 (wie US „Schluss Freitag“): kurz mit Wochentag; die lange Lesart steht im Titel. */
       if (kurz && ["CURRENT", "LAST_VALID_SESSION", "CURRENT_LAST_SESSION"].indexOf(status) >= 0 && /^\d{4}-\d\d-\d\d/.test(String(state.seriesAsOf || ""))) {
         var tag = new Date(String(state.seriesAsOf).slice(0, 10) + "T12:00:00Z"), alt = (Date.now() - tag.getTime()) / 86400000;

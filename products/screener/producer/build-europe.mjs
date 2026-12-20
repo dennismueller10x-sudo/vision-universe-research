@@ -24,7 +24,7 @@ async function json(path) { return JSON.parse(await readFile(path, 'utf8')); }
    der Nicht-Euro-Aktien (CHF, DKK, SEK, GBX …) aus der in Euro umgerechneten Reihe, Punkt für Punkt mit dem EZB-Referenzkurs
    des Tages über den zentralen FX-Layer (quant/engines/fx, Reihen aus quant/data/market/fx/ecb). Fehlt ein Kurs, bleibt die
    Zeile in der Börsenwährung. */
-function fxLayer(root) {
+export function fxLayer(root) {
   const dir = join(root, 'quant/data/market/fx/ecb');
   const store = Fx.Rates.createStore();
   let index = null;

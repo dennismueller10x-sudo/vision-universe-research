@@ -24,7 +24,8 @@
   const unavailable=reason=>({state:'UNAVAILABLE',reason,source:'VU_CANONICAL_EUROPE',asOf:null,data:null,publicationAllowed:false});
   const href=id=>'#/s/EUROPE/'+encodeURIComponent(id);
   const discoverBasis=r=>r.discoverPriceBasis||r.priceBasis;
-  const basisLabel=basis=>basis==='CANONICAL_SPLIT_ADJUSTED'?'split-bereinigt · kanonisch geprüft':'unbereinigt';
+  /* FISCAL_ADJUSTED_CLOSE: ganze Reihe aus der zweiten Quelle (Fiscal.ai), dort um Dividenden und Kapitalmaßnahmen bereinigt, nur Schlusskurs. */
+  const basisLabel=basis=>basis==='CANONICAL_SPLIT_ADJUSTED'?'split-bereinigt · kanonisch geprüft':basis==='FISCAL_ADJUSTED_CLOSE'?'bereinigt (Dividenden und Kapitalmaßnahmen) aus einer zweiten Quelle':'unbereinigt';
   /* Europa in Euro (Owner 20.12.2026: „Und die Europa Aktien würde ich konsequent in Euro umrechnen. Dollar würde ich nur bei us Aktien
      verwenden“). Die Daten bleiben in der Börsenwährung (CHF, DKK, SEK, GBX …); umgerechnet wird erst hier, für die Anzeige, über den
      zentralen FX-Layer (opts.fx.series -> VUFx.Bootstrap.regionSeries: EZB-Referenzkurs je Tag, GBX -> GBP über die Registry).
@@ -84,7 +85,7 @@
     function meaningful(result,i,r){
       const d=result.data,points=d&&d.points;
       if(result.state!=='AVAILABLE'||!d||d.securityId!==i.securityId||d.listingId!==i.listingId||d.currency!==i.currency||d.basis!==discoverBasis(r)||(d.quoteUnit&&d.quoteUnit!==i.currency)||
-        !['RAW_UNADJUSTED','CANONICAL_SPLIT_ADJUSTED'].includes(d.basis)||!Array.isArray(points)||points.length<20)return false;
+        !['RAW_UNADJUSTED','CANONICAL_SPLIT_ADJUSTED','FISCAL_ADJUSTED_CLOSE'].includes(d.basis)||!Array.isArray(points)||points.length<20)return false;
       for(let n=0;n<points.length;n++){
         const p=points[n];
         if(!Array.isArray(p)||!/^\d{4}-\d{2}-\d{2}$/.test(p[0])||!Number.isFinite(Date.parse(p[0]))||new Date(p[0]).toISOString().slice(0,10)!==p[0]||
@@ -181,8 +182,15 @@
       const found=await admitted(ref.securityId);if(found.state!=='AVAILABLE')return found;
       const range=seriesOptions&&seriesOptions.range||'1Y';
       /* Wie die Aktienseite: in Euro, mit dem Kurs je Tag; die Börsenwährung steht in originalCurrency. */
+      /* Eröffnung/Hoch/Tief (europe-ohlc-1) stehen nur in der 1-Jahres-Reihe; längere Zeiträume tragen sie für 1T mit. In Euro mit
+         demselben Tageskurs wie der Schluss desselben Tages (Verhältnis Euro-Schluss zu Börsen-Schluss); ohne Kurs entfällt die Zeile. */
+      const year=found.data.chart.data;
       const euro=async(d,asOf)=>{const eur=await inEuro({points:d.points,segments:d.segments},found.data.identity.currency),out=copy(d);
-        if(eur){out.points=eur.points;if(eur.segments)out.segments=eur.segments;out.currency=eur.currency;out.quoteUnit=eur.currency;out.originalCurrency=eur.originalCurrency;out.fxConversion=copy(eur.fx);}
+        if(!out.ohlc&&year&&year.ohlc)out.ohlc=copy(year.ohlc);
+        if(eur){const orig=new Map(d.points.map(p=>[p[0],p[1]])),conv=new Map(eur.points.map(p=>[p[0],p[1]]));
+          out.points=eur.points;if(eur.segments)out.segments=eur.segments;out.currency=eur.currency;out.quoteUnit=eur.currency;out.originalCurrency=eur.originalCurrency;out.fxConversion=copy(eur.fx);
+          if(out.ohlc&&Array.isArray(out.ohlc.rows)){const rows=out.ohlc.rows.filter(r=>orig.get(r[0])>0&&conv.get(r[0])>0).map(r=>{const k=conv.get(r[0])/orig.get(r[0]);return [r[0],r[1]*k,r[2]*k,r[3]*k];});out.ohlc=rows.length?Object.assign(out.ohlc,{rows}):null;}}
+        else if(out.ohlc&&Array.isArray(out.ohlc.rows)){const have=new Set(out.points.map(p=>p[0]));const rows=out.ohlc.rows.filter(r=>have.has(r[0]));out.ohlc=rows.length?Object.assign(out.ohlc,{rows}):null;}
         return available(out,asOf);};
       if(range==='1Y')return euro(found.data.chart.data,found.data.chart.asOf);
       const result=await client.getPriceSeries(refs.get(ref.securityId),{range,basis:discoverBasis(found.data.readiness)});

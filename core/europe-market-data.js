@@ -119,7 +119,7 @@
       QUANT_READY: quant === "QUANT_FULL", SUPERTRADER_READY: trader, BACKTEST_READY: backtest,
       discoverReasonCodes: discover.discoverReasonCodes, chartReasonCodes: discover.chartReasonCodes,
       discoverFreshness: discover.discoverFreshness, sessionLag: discover.sessionLag,
-      discoverPriceBasis: discoveryConfigured ? "RAW_UNADJUSTED" : null, BASE_SCREENER: discover.BASE_SCREENER,
+      discoverPriceBasis: discoveryConfigured ? (l.discoverChart && l.discoverChart.priceBasis === "FISCAL_ADJUSTED_CLOSE" ? "FISCAL_ADJUSTED_CLOSE" : "RAW_UNADJUSTED") : null, BASE_SCREENER: discover.BASE_SCREENER,
       SCREENER: identity && fresh && prices ? "READY" : "BLOCKED",
       TECHNICAL: l.technical && l.technical.engineProjection === true && !projectionBound(l.technical,s,l,true) ? "TECHNICAL_BLOCKED" :
         technical ? "TECHNICAL_READY" : identity && history && prices ? "TECHNICAL_PARTIAL" : "TECHNICAL_BLOCKED",
@@ -256,9 +256,11 @@
       var chartProof = h.listing.discoverChart;
       if (chartProof && (!discoverEligibility || !discoverEligibility.chart(h.security,h.listing,opts.now,range).ready)) return unavailable("CHART_RANGE_NOT_VALIDATED",source);
       if (chartProof) chartProof = range === "1Y" ? chartProof : chartProof.ranges && chartProof.ranges[range];
-      if (!gate(basis === "RAW_UNADJUSTED" ? "RAW_EOD" : "CANONICAL_EOD")) return unavailable("DISPLAY_RIGHTS_UNCONFIRMED", source);
+      /* FISCAL_ADJUSTED_CLOSE (zweiter Preisweg, 20.12.2026): Tagesschluss-Anzeige wie RAW_EOD, nur mit gebundenem Chart-Nachweis derselben Basis. */
+      var fiscalBasis = basis === "FISCAL_ADJUSTED_CLOSE" && !!chartProof && chartProof.priceBasis === basis;
+      if (!gate(basis === "RAW_UNADJUSTED" || fiscalBasis ? "RAW_EOD" : "CANONICAL_EOD")) return unavailable("DISPLAY_RIGHTS_UNCONFIRMED", source);
       if (["1Y", "3Y", "5Y", "10Y", "MAX"].indexOf(range) < 0) return unavailable("INVALID_RANGE", source);
-      if (basis !== "RAW_UNADJUSTED" && (basis !== "CANONICAL_SPLIT_ADJUSTED" || state.adjustmentStatus !== "ADJUSTMENT_CERTIFIED"))
+      if (basis !== "RAW_UNADJUSTED" && !fiscalBasis && (basis !== "CANONICAL_SPLIT_ADJUSTED" || state.adjustmentStatus !== "ADJUSTMENT_CERTIFIED"))
         return unavailable("ADJUSTMENT_BASIS_NOT_CERTIFIED", source);
       if (typeof opts.loadSeries !== "function") return unavailable("SOURCE_MISSING", source);
       var request = { region: "EUROPE", securityId: h.security.securityId, listingId: h.listing.listingId, range: range, basis: basis };
@@ -332,8 +334,24 @@
         freshness: chartProof ? state.discoverFreshness : state.LATEST_EOD, sessionLag: chartProof ? state.sessionLag : null,
         chartStatus: chartProof ? discoverEligibility.chart(h.security,h.listing,opts.now,range).status : state.CHART, quoteUnit: chartProof ? chartProof.quoteUnit : s.currency,
         availableRanges: h.listing.discoverChart && discoverEligibility ? ["1Y","3Y","5Y","10Y","MAX"].filter(function(r){var years={'1Y':366,'3Y':1096,'5Y':1827,'10Y':3653};return discoverEligibility.chart(h.security,h.listing,opts.now,r).ready&&(!displayWindow||r==='MAX'||Date.parse(points[points.length-1][0])-Date.parse(points[0][0])>=years[r]*86400000*.95);}) : [range], segments: displaySegments ? clone(displaySegments) : null, displayWindow:displayWindow,
-        sessionContinuity: s.sessionContinuity || "UNKNOWN", provenance: clone(s.provenance)
+        sessionContinuity: s.sessionContinuity || "UNKNOWN", provenance: clone(s.provenance), ohlc: ohlcFor(s.ohlc, s.points, points, s.provenance && s.provenance.fill && s.provenance.fill.dates)
       });
+    }
+    /* Eröffnung, Hoch, Tief neben dem Schluss (europe-ohlc-1, scripts/marketstack/europe-discover-refresh.mjs#ohlcRows): nur Zeilen
+       für Tage der ausgelieferten Reihe ohne ergänzte Schlusskurse, geprüft gegen den Schluss der Datei (raw); gezeigt im Maßstab
+       der ausgelieferten Punkte (shown/raw desselben Tages, z. B. nach einer Bereinigung). Sonst null: die Seite zeigt nur den Schluss. */
+    function ohlcFor(o, raw, shown, fillDates) {
+      if (!o || o.version !== "europe-ohlc-1" || !Array.isArray(o.rows) || !Array.isArray(raw) || !Array.isArray(shown)) return null;
+      var close = {}, scale = {};
+      raw.forEach(function (p) { close[p[0]] = p[1]; });
+      shown.forEach(function (p) { if (close[p[0]] > 0 && p[1] > 0) scale[p[0]] = p[1] / close[p[0]]; });
+      (Array.isArray(fillDates) ? fillDates : []).forEach(function (d) { delete scale[d]; });   /* ergänzte Schlusskurse: nur Schluss */
+      var ok = function (v) { return typeof v === "number" && isFinite(v) && v > 0; };
+      var rows = o.rows.filter(function (r) {
+        var c = Array.isArray(r) && r.length === 4 && scale[r[0]] ? close[r[0]] : undefined;
+        return c !== undefined && ok(r[1]) && ok(r[2]) && ok(r[3]) && r[2] >= Math.max(r[1], c, r[3]) && r[3] <= Math.min(r[1], c, r[2]);
+      }).map(function (r) { var k = scale[r[0]]; return k === 1 ? r.slice() : [r[0], r[1] * k, r[2] * k, r[3] * k]; });
+      return rows.length ? { version: o.version, basis: o.basis || null, columns: ["date", "open", "high", "low"], rows: rows } : null;
     }
     async function getLatestPrice(ref) {
       if (!ref || ref.region !== "EUROPE") return us("getLatestPrice", arguments);

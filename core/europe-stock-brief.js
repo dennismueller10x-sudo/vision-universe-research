@@ -1,0 +1,218 @@
+/* =========================================================================
+   VISION UNIVERSE — core/europe-stock-brief.js
+
+   EINE EUROPA-AKTIE IN KURZFORM, für Insights, Reels und die KI
+   (Browser und Node, ohne Abhängigkeiten).
+
+   Liest nur, was ohnehin veröffentlicht wird:
+   - die Kurszeile des Screener-Europa-Universums (/screener/data/universe-EUROPE.json,
+     products/screener/producer/build-europe.mjs: Kurs und Kursspalten in Euro, Punkt für
+     Punkt mit dem EZB-Referenzkurs umgerechnet; fehlt ein Kurs, bleibt die Börsenwährung),
+   - die Aktiendatei mit den Geschäftszahlen (/discover/data/europe/fundamentals/<securityId>.json,
+     Fiscal.ai über discover/engines/fiscal-fundamentals.js und fundamental-projection.js).
+
+   Identität kommt aus den Zeilen (securityId, ticker), nie aus einer eigenen Bildung (ADR-001).
+   Gerechnet wird nur der Vergleich mit dem Leitindex: Durchschnitt der Kursveränderung aller
+   Werte des Index im Universum, gleich gewichtet. Das ist ausdrücklich NICHT der Indexstand
+   (für den DAX selbst liegen keine Indexdaten vor) und wird so beschriftet.
+   Fehlt etwas, steht es in `missing` und die Oberfläche schreibt „keine Daten“.
+   ========================================================================= */
+(function (root, factory) {
+  'use strict';
+  var api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  root.VUCore = root.VUCore || {};
+  root.VUCore.EuropeStockBrief = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+  var VERSION = 'europe-stock-brief-1.0.0';
+  var DE_INDEXES = ['DAX', 'MDAX', 'SDAX', 'TecDAX'];
+  /* Nationale Leitindizes; deutsche Werte (DAX-Familie oder Sitz DE) vergleichen mit dem DAX. */
+  var LEADING = ['DAX', 'SMI', 'CAC 40', 'AEX', 'FTSEMIB', 'FTSE 100', 'IBEX 35', 'BEL 20', 'ATX', 'OMXS30', 'OMXC25', 'OMXH25', 'OBX', 'PSI', 'ISEQ 20', 'EURO STOXX 50'];
+  var UNIT = { eur_m: ['EUR', 1e6], chf_m: ['CHF', 1e6], gbx_m: ['GBP', 1e6], sek_m: ['SEK', 1e6], dkk_m: ['DKK', 1e6], nok_m: ['NOK', 1e6], usd_m: ['USD', 1e6] };
+  var MISSING_TEXT = 'keine Daten';
+  /* Börsenname je MIC für Quellenzeilen (dieselben Namen wie studio/reels/tools/stock_storyboard.mjs). */
+  var VENUE = { XETR: 'Xetra', XPAR: 'Euronext Paris', XAMS: 'Euronext Amsterdam', XSWX: 'SIX Swiss Exchange', XMIL: 'Borsa Italiana', XMAD: 'BME', XBRU: 'Euronext Brüssel',
+    XCSE: 'Nasdaq Kopenhagen', XWBO: 'Wiener Börse', XSTO: 'Nasdaq Stockholm', XLON: 'London Stock Exchange', XHEL: 'Nasdaq Helsinki', XOSL: 'Oslo Børs', XLIS: 'Euronext Lissabon', XDUB: 'Euronext Dublin' };
+  function venue(mic) { return VENUE[mic] || mic || ''; }
+
+  function num(v) { return typeof v === 'number' && isFinite(v) ? v : null; }
+  function fold(s) {
+    return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+      .replace(/\b(aktiengesellschaft|ag|se|sa|s\.a\.|n\.v\.|nv|plc|kgaa|co\.?|& co\.?|holding|group|gruppe)\b/g, ' ')
+      .replace(/[^a-z0-9]+/g, ' ').trim();
+  }
+
+  /** Index der Zeilen nach Ticker, securityId und Name (für die Auflösung einer Frage). */
+  function indexRows(rows) {
+    var byTicker = Object.create(null), byId = Object.create(null), list = [];
+    (rows || []).forEach(function (r) {
+      if (!r || !r.securityId) return;
+      byId[r.securityId] = r;
+      if (r.ticker) byTicker[String(r.ticker).toUpperCase()] = r;
+      list.push({ row: r, name: fold(r.name) });
+    });
+    return { byTicker: byTicker, byId: byId, list: list, rows: rows || [] };
+  }
+
+  /**
+   * Eine Europa-Aktie zu einer Eingabe: securityId, Börsenticker mit Suffix (ALV.DE, NESN.SW),
+   * Ticker ohne Suffix nur mit `allowBare` (sonst wäre SAP die US-Notierung) und Firmenname.
+   * Bei mehreren Treffern gewinnt die Zeile mit Leitindex, dann die deutsche Notierung.
+   */
+  function resolve(ix, query, opts) {
+    if (!ix || query == null) return null;
+    var q = String(query).trim();
+    if (!q) return null;
+    if (ix.byId[q]) return ix.byId[q];
+    var up = q.toUpperCase();
+    if (ix.byTicker[up]) return ix.byTicker[up];
+    var bare = /^[A-Z0-9]{1,8}$/.test(up);
+    var candidates = [];
+    if (bare && opts && opts.allowBare) ix.rows.forEach(function (r) { if (String(r.ticker || '').toUpperCase().split('.')[0] === up) candidates.push(r); });
+    if (!candidates.length && !/^[A-Z0-9]{1,6}\.[A-Z]{1,3}$/.test(up)) {
+      var f = fold(q);
+      if (f.length >= 3) {
+        ix.list.forEach(function (x) { if (x.name === f) candidates.push(x.row); });
+        if (!candidates.length) ix.list.forEach(function (x) { if ((' ' + x.name + ' ').indexOf(' ' + f + ' ') >= 0) candidates.push(x.row); });
+      }
+    }
+    if (!candidates.length) return null;
+    candidates.sort(function (a, b) { return rank(a) - rank(b); });
+    return candidates[0];
+  }
+  function rank(r) {
+    var idx = r.indexes || [];
+    var lead = idx.some(function (i) { return LEADING.indexOf(i) >= 0; }) ? 0 : 2;
+    return lead + (r.country === 'DE' ? 0 : 1);
+  }
+
+  /** Leitindex für den Vergleich: DAX für deutsche Werte, sonst der nationale Leitindex, sonst EURO STOXX 50. */
+  function referenceIndex(row) {
+    var idx = (row && row.indexes) || [];
+    if (row && (row.country === 'DE' || idx.some(function (i) { return DE_INDEXES.indexOf(i) >= 0; }))) return 'DAX';
+    for (var i = 0; i < LEADING.length; i++) if (idx.indexOf(LEADING[i]) >= 0) return LEADING[i];
+    return null;
+  }
+
+  /** Gleich gewichteter Durchschnitt der Kursveränderung der Indexwerte im Universum (kein Indexstand). */
+  function reference(rows, index) {
+    if (!index) return { index: null, available: false, reason: MISSING_TEXT };
+    var members = (rows || []).filter(function (r) { return (r.indexes || []).indexOf(index) >= 0; });
+    var out = { index: index, available: members.length >= 5, members: members.length,
+      method: 'Durchschnitt der ' + members.length + ' ' + index + '-Werte in Vision Universe, gleich gewichtet (nicht der Indexstand)' };
+    ['r1m', 'r3m', 'r6m', 'r1y'].forEach(function (k) {
+      var v = members.map(function (r) { return num(r[k]); }).filter(function (x) { return x !== null; });
+      out[k] = v.length >= 5 ? Math.round(v.reduce(function (a, b) { return a + b; }, 0) / v.length * 100) / 100 : null;
+      out[k + 'Count'] = v.length;
+    });
+    if (!out.available) out.reason = MISSING_TEXT;
+    return out;
+  }
+
+  /** Geschäftszahlen aus der Aktiendatei (Form der US-Aktiendatei, Quelle Fiscal.ai). */
+  function fundamentals(doc) {
+    var g = doc && doc.geschaeftszahlen, f = doc && doc.fundamentals;
+    if (!g || !f || f.available === false) return { available: false, reason: MISSING_TEXT };
+    var unit = UNIT[g.einheit] || null, factor = unit ? unit[1] : null;
+    var currency = (f.units && f.units.revenue) || (unit && unit[0]) || null;
+    var rows = (f.compare && f.compare.rows) || [];
+    var rev = rows.filter(function (r) { return r.metric === 'revenue'; })[0];
+    var ni = rows.filter(function (r) { return r.metric === 'net_income'; })[0];
+    function cmp(r) {
+      return r && r.then && r.now && num(r.then.value) !== null && num(r.now.value) !== null
+        ? { fromFy: r.then.fy, toFy: r.now.fy, from: r.then.value, to: r.now.value, pct: r.change ? num(r.change.pct) : null, cagr: r.change ? num(r.change.cagr) : null } : null;
+    }
+    var mc = f.valuation && f.valuation.marketCap;
+    return {
+      available: true, currency: currency, asOf: doc.asOf || f.asOf || null, status: g.status || null,
+      source: doc.source && doc.source.provider === 'FISCAL_AI' ? 'Fiscal.ai' : (doc.source && doc.source.provider) || null,
+      period: g.zeitraum || null, ttmThrough: f.ttmThrough || null,
+      revenueTTM: factor && num(g.umsatzTTM) !== null ? g.umsatzTTM * factor : null,
+      netIncomeTTM: factor && num(g.gewinnTTM) !== null ? g.gewinnTTM * factor : null,
+      revenueGrowth: num(g.umsatzWachstum), netIncomeGrowth: num(g.gewinnWachstum),
+      netMargin: num(g.marge), eps: num(g.gewinnJeAktie),
+      pe: g.kgvStatus === 'CALCULATED' ? num(g.kgv) : null,
+      dividendYield: g.dividendenRenditeStatus === 'CALCULATED' ? num(g.dividendenRendite) : null,
+      fcfMargin: doc.metrics ? num(doc.metrics.f_fcfMargin) : null,
+      marketCap: mc ? num(mc.value) : null,
+      revenue: cmp(rev), netIncome: cmp(ni),
+      hook: doc.hook && doc.hook.text ? doc.hook.text : null,
+      stale: !!doc.fundamentalStale || g.status === 'STALE_FUNDAMENTALS'
+    };
+  }
+
+  /**
+   * Kurzform einer Aktie.
+   * @param {object} row   Zeile aus universe-EUROPE.json
+   * @param {object|null} doc  Aktiendatei mit Geschäftszahlen (oder null)
+   * @param {object[]} rows   alle Zeilen (für den Indexvergleich)
+   */
+  function brief(row, doc, rows) {
+    if (!row) return null;
+    var refIndex = referenceIndex(row);
+    var fund = fundamentals(doc);
+    var missing = [];
+    if (num(row.price) === null) missing.push('Schlusskurs');
+    ['r1m', 'r1y'].forEach(function (k) { if (num(row[k]) === null) missing.push(k === 'r1m' ? 'Kursveränderung 1 Monat' : 'Kursveränderung 1 Jahr'); });
+    if (!fund.available) missing.push('Geschäftszahlen');
+    var ref = reference(rows, refIndex);
+    if (!ref.available) missing.push('Indexvergleich');
+    return {
+      version: VERSION, region: 'EUROPE', securityId: row.securityId, ticker: row.ticker, name: row.name, isin: row.isin || null,
+      country: row.country || null, mic: row.mic || null, indexes: row.indexes || [], logoKey: row.logoKey || null,
+      href: row.href || null,
+      price: num(row.price), currency: row.currency || null, originalCurrency: row.originalCurrency || null,
+      converted: row.currency === 'EUR' && !!row.originalCurrency, inEuro: row.currency === 'EUR', asOf: row.asOf || null,
+      r1m: num(row.r1m), r3m: num(row.r3m), r6m: num(row.r6m), r1y: num(row.r1y), fromHigh52w: num(row.fromHigh52w),
+      reference: ref, fundamentals: fund, missing: missing
+    };
+  }
+
+  /* ------------------------------------------------------------ Text */
+  function de(v, d) { return v.toLocaleString('de-DE', { minimumFractionDigits: d, maximumFractionDigits: d }); }
+  var SIGN = { EUR: '€', USD: '$', GBP: '£', CHF: 'CHF', SEK: 'SEK', DKK: 'DKK', NOK: 'NOK', GBX: 'GBX' };
+  function money(v, cur) {
+    if (num(v) === null) return MISSING_TEXT;
+    var s = SIGN[cur] || cur || '', a = Math.abs(v), neg = v < 0 ? '−' : '';
+    if (a >= 1e12) return neg + de(a / 1e12, 2) + ' Bio. ' + s;
+    if (a >= 1e9) return neg + de(a / 1e9, 1) + ' Mrd. ' + s;
+    if (a >= 1e6) return neg + de(a / 1e6, 0) + ' Mio. ' + s;
+    return neg + de(a, 2) + ' ' + s;
+  }
+  /** Prozentpunkte der Kursspalten (18,9 = +18,9 %). */
+  function pp(v) { return num(v) === null ? MISSING_TEXT : (v > 0 ? '+' : v < 0 ? '−' : '') + de(Math.abs(v), 1) + ' %'; }
+  /** Anteile (0,208 = 20,8 %). */
+  function share(v) { return num(v) === null ? MISSING_TEXT : (v < 0 ? '−' : '') + de(Math.abs(v * 100), 1) + ' %'; }
+  function dateDe(iso) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || '')); return m ? m[3] + '.' + m[2] + '.' + m[1] : ''; }
+  /** Kurzname für Sätze: Rechtsform weg, GROSSSCHREIBUNG des Katalogs als Eigenname (DEUTSCHE BANK -> Deutsche Bank, Kürzel bis 3 Buchstaben bleiben). */
+  function shortName(n) {
+    var s = String(n || '').replace(/\s+(SE|AG)\s*&\s*Co\.?\s*KGaA$/i, '').replace(/\s+(Aktiengesellschaft|AG|SE|KGaA|N\.V\.|S\.A\.|SA|plc|ASA|AB|A\/S|Oyj)\.?$/i, '').trim();
+    if (s === s.toUpperCase()) s = s.split(' ').map(function (w) { return w.length > 3 ? w.charAt(0) + w.slice(1).toLowerCase() : w; }).join(' ');
+    return s;
+  }
+
+  /** Antwortsätze (deutsch, beschreibend, keine Empfehlung) für KI und Vorlesen. */
+  function sentences(b) {
+    if (!b) return [];
+    var name = shortName(b.name), out = [];
+    var cur = b.inEuro ? '€' : (b.currency || '');
+    out.push(b.price !== null
+      ? name + ' schloss am ' + dateDe(b.asOf) + ' bei ' + de(b.price, 2) + ' ' + cur + (b.converted ? ' (umgerechnet aus ' + b.originalCurrency + ')' : (!b.inEuro ? ' (Börsenwährung; Umrechnung in Euro derzeit nicht möglich)' : '')) + '.'
+      : 'Für ' + name + ' liegt kein geprüfter Schlusskurs vor.');
+    if (b.r1m !== null || b.r1y !== null) out.push('Kursveränderung: ' + pp(b.r1m) + ' in einem Monat, ' + pp(b.r1y) + ' in einem Jahr.');
+    var r = b.reference;
+    if (r && r.available && (r.r1y !== null || r.r1m !== null)) out.push('Zum Vergleich die ' + r.index + '-Werte im Schnitt: ' + pp(r.r1m) + ' in einem Monat, ' + pp(r.r1y) + ' in einem Jahr.');
+    else if (r && r.index) out.push('Vergleich mit dem ' + r.index + ': ' + MISSING_TEXT + '.');
+    var f = b.fundamentals;
+    if (f && f.available) {
+      out.push('Umsatz der letzten zwölf Monate: ' + money(f.revenueTTM, f.currency) + (f.revenueGrowth !== null ? ' (' + pp(f.revenueGrowth * 100) + ' zum Vorjahr)' : '') +
+        ', Gewinn: ' + money(f.netIncomeTTM, f.currency) + (f.netMargin !== null ? ', Nettomarge ' + share(f.netMargin) : '') + '.');
+      if (f.pe !== null) out.push('Kurs-Gewinn-Verhältnis: ' + de(f.pe, 1) + '.');
+    } else out.push('Geschäftszahlen: ' + MISSING_TEXT + '.');
+    return out;
+  }
+
+  return { VERSION: VERSION, MISSING_TEXT: MISSING_TEXT, VENUE: VENUE, venue: venue, LEADING: LEADING, fold: fold, indexRows: indexRows, resolve: resolve, referenceIndex: referenceIndex,
+    reference: reference, fundamentals: fundamentals, brief: brief, sentences: sentences, money: money, pp: pp, share: share, dateDe: dateDe, shortName: shortName };
+});

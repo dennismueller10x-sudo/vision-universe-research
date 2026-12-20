@@ -68,6 +68,13 @@
 # 1,000), optional ISIN list. A candidate is published only if it passes the
 # unchanged admission gate; every other one is recorded with its reason in
 # manifest.admission.rejected.
+# SECOND PRICE PATH (owner 20.12.2026, scripts/firecrawl/europe-fiscal-close-source.mjs):
+# index members Marketstack cannot serve carry Fiscal closes (quoteBasis
+# FISCAL_CLOSE, updated weekly in europe-close-fill.yml). The refresh never
+# requests them as normal listings; after every refresh and in every admission
+# run they are re-checked at Marketstack (admission --replaceFiscal: /eod, on
+# HTTP 422 the ticker search bound by ISIN) and switched to Marketstack at once
+# when it serves them. A failing re-check never blocks the refresh commit.
 # ============================================================================
 name: Europe Discover Close refresh
 # Zeitplan: core/registry/schedule.json, Takt ueber den Cloudflare-Wecker (RUNBOOK §10).
@@ -201,6 +208,17 @@ jobs:
           f="${RUNNER_TEMP}/europe-refresh-report.json"
           if [ ! -f "$f" ]; then echo "no run report"; exit 0; fi
           node -e 'const r=require(process.argv[1]).run||{};const q=r.quota||{};const line="Marketstack: "+r.requests+" Requests, abgerechnet "+r.actualBilledCredits+" Credits, Kontingent "+q.remaining+" / "+q.limit+" (Stand "+q.observedAt+"), ohne Anfrage gesperrt (bekannt ungueltig): "+((r.preExcluded||[]).length);console.log(line);require("fs").appendFileSync(process.env.GITHUB_STEP_SUMMARY,"### Europe-Refresh\n\n"+line+"\n");' "$f"
+      # Zweiter Preisweg: liefert Marketstack einen Fiscal-Titel inzwischen, sofort umschalten (Owner 20.12.2026).
+      - name: Marketstack-Pruefung der Fiscal-Titel
+        if: steps.refresh.outcome == 'success'
+        env:
+          MARKETSTACK_API_KEY: ${{ secrets.MARKETSTACK_API_KEY }}
+        run: |
+          set -uo pipefail
+          due="$(node scripts/firecrawl/europe-fiscal-close-source.mjs due-marketstack)" || exit 0
+          if [ -z "$due" ]; then echo "Keine Fiscal-Titel"; exit 0; fi
+          node scripts/marketstack/europe-discover-publication.mjs admission --out discover/data/europe --privateDir "${RUNNER_TEMP}/vu-europe-fiscal-check-private" --maxCredits 100 --minQuotaRemaining "$MIN_QUOTA_REMAINING" --isins "$due" --replaceFiscal true || echo "::warning::Marketstack-Pruefung der Fiscal-Titel fehlgeschlagen; Veroeffentlichung unveraendert"
+          rm -rf -- "${RUNNER_TEMP}/vu-europe-fiscal-check-private"
       # Europa-Logos (Owner 19.12.2026): gesichtete Logos der zentralen Pipeline mit Emittentenbindung (ISIN, LEI)
       # in Katalog und Manifest; ohne Anbieter-Anfrage (scripts/marketstack/europe-discover-logos.mjs).
       - name: Zentrale Logos in den Europa-Katalog (Erzeuger, ohne Anfrage)
@@ -309,7 +327,7 @@ jobs:
         run: |
           set -euo pipefail
           if [ -z "${MARKETSTACK_API_KEY:-}" ]; then echo "::error::MARKETSTACK_API_KEY secret is not configured"; exit 1; fi
-          node scripts/marketstack/europe-discover-publication.mjs admission --out discover/data/europe --privateDir "${RUNNER_TEMP}/vu-europe-admission-private" --maxCredits "$MAX_CREDITS" --minQuotaRemaining "$MIN_QUOTA_REMAINING" --isins "$ADMISSION_ISINS" --limit "$ADMISSION_LIMIT" --timeBudgetMinutes "$TIME_BUDGET_MINUTES" --reportPath "${RUNNER_TEMP}/europe-admission-report.json"
+          node scripts/marketstack/europe-discover-publication.mjs admission --out discover/data/europe --privateDir "${RUNNER_TEMP}/vu-europe-admission-private" --maxCredits "$MAX_CREDITS" --minQuotaRemaining "$MIN_QUOTA_REMAINING" --isins "$ADMISSION_ISINS" --limit "$ADMISSION_LIMIT" --timeBudgetMinutes "$TIME_BUDGET_MINUTES" --replaceFiscal true --reportPath "${RUNNER_TEMP}/europe-admission-report.json"
       - name: Remove private provider responses
         if: always()
         run: rm -rf -- "${RUNNER_TEMP}/vu-europe-admission-private"

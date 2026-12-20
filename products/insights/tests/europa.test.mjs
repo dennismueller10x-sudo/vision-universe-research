@@ -1,0 +1,52 @@
+// Insights mit deutschen und europäischen Aktien (Owner 20.12.2026: „genau wie die US-Aktien“): ein Artikel mit ALV.DE friert Kurs
+// in Euro, Geschäftszahlen aus Fiscal.ai und den Vergleich mit den DAX-Werten ein; die Datenbox zeigt Euro, nennt Quelle und Rechenweg
+// und schreibt bei fehlenden Daten (Nestlé ohne Geschäftszahlen) ehrlich, was fehlt. Der Artikel liegt nur in einem Temp-Ordner.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { datenBox } from '../build.mjs';
+
+const root = path.resolve(import.meta.dirname, '../../..');
+
+test('IN-EU · Snapshot und Datenbox für SAP, Allianz (Euro, DAX-Werte) und Nestlé (CHF, keine Geschäftszahlen)', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'insights-eu-')), file = path.join(dir, 'artikel.json');
+  fs.writeFileSync(file, JSON.stringify({ slug: 'test-europa', ticker: ['SAP.DE', 'ALV.DE', 'NESN.SW'] }));
+  const r = spawnSync(process.execPath, [path.join(root, 'products/insights/snapshot.mjs'), file], { encoding: 'utf8', cwd: root });
+  assert.equal(r.status, 0, r.stderr);
+  const a = JSON.parse(fs.readFileSync(file, 'utf8')), sap = a.daten.aktien['SAP.DE'], alv = a.daten.aktien['ALV.DE'], nes = a.daten.aktien['NESN.SW'];
+  fs.rmSync(dir, { recursive: true, force: true });
+  for (const d of [sap, alv]) {
+    assert.equal(d.region, 'EUROPE'); assert.equal(d.waehrung, 'EUR'); assert.equal(d.zahlenQuelle, 'Fiscal.ai');
+    assert.equal(d.vergleich.index, 'DAX'); assert.ok(d.vergleich.werte >= 30); assert.match(d.vergleich.methode, /nicht der Indexstand/);
+    assert.ok(d.kurs > 0 && d.umsatzTTM > 0 && d.serie.length > 100);
+    assert.equal(d.fonds, null, 'keine 13F-Daten für Europa');
+  }
+  assert.equal(alv.securityId, 'ref_ALV_DE_XETR');
+  assert.equal(nes.vergleich.index, 'SMI');
+  assert.equal(nes.umsatzTTM, null);
+  assert.equal(nes.name, 'Nestlé');
+
+  const html = datenBox('ALV.DE', a);
+  assert.match(html, /463,10&nbsp;€/);
+  assert.match(html, /DAX-Werte im Schnitt, 12&nbsp;Monate/);
+  assert.match(html, /Mrd\.&nbsp;€/);
+  assert.match(html, /Geschäftszahlen von Fiscal\.ai/);
+  assert.doesNotMatch(html, /SEC|\$|13F/);
+  const n = datenBox('NESN.SW', a);
+  assert.match(n, /85,09&nbsp;CHF/);
+  assert.match(n, /Umrechnung in Euro derzeit nicht möglich/);
+  assert.match(n, /Für Umsatz, Marge und Bewertung liegen keine Geschäftszahlen vor/);
+});
+
+test('IN-EU · Themenkandidaten: Europa nur mit --europa, US-Gruppen unverändert', () => {
+  const us = spawnSync(process.execPath, [path.join(root, 'products/insights/themen.mjs'), '--json'], { encoding: 'utf8', cwd: root });
+  const eu = spawnSync(process.execPath, [path.join(root, 'products/insights/themen.mjs'), '--json', '--europa'], { encoding: 'utf8', cwd: root });
+  assert.equal(us.status, 0, us.stderr); assert.equal(eu.status, 0, eu.stderr);
+  const a = JSON.parse(us.stdout), b = JSON.parse(eu.stdout);
+  assert.deepEqual(Object.keys(a), ['gross', 'neben']);
+  assert.deepEqual(b.gross, a.gross); assert.deepEqual(b.neben, a.neben);
+  assert.ok(b.europa.length > 0 && b.europa.every((x) => /\.[A-Z]{1,3}$/.test(x.t) && Number.isFinite(x.tag) && x.index));
+});

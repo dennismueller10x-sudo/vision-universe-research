@@ -49,7 +49,7 @@ import { join, dirname, resolve } from "node:path";
 import { createHash } from "node:crypto";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
-import { loadBaseline, displayWindow, publicWindow, comparable, micCalendar, yearBefore, CALENDAR_SOURCE_SHA256 } from "../marketstack/europe-discover-refresh.mjs";
+import { loadBaseline, displayWindow, publicWindow, comparable, micCalendar, yearBefore, CALENDAR_SOURCE_SHA256, isFiscalCloseSource } from "../marketstack/europe-discover-refresh.mjs";
 import { companyKeyOf, tierOf, checkRights, KEYS_REL } from "./europe-fundamentals.mjs";
 
 const require = createRequire(import.meta.url);
@@ -216,6 +216,8 @@ export function selectTitles({ catalog, long, state, overrides, mode, scope = "a
     if (tickers && !tickers.includes(sec.ticker) && !tickers.includes(l.ticker)) continue;
     if (!tickers && !inScope(sec, scope)) continue;
     if (blocked.has(sec.securityId)) continue;
+    // Reihen aus dem zweiten Preisweg (ganz aus Fiscal, europe-fiscal-close-source.mjs) haben keine Marketstack-Luecken.
+    if (isFiscalCloseSource(sec)) continue;
     const companyKey = companyKeyOf(sec, overrides);
     if (!companyKey) continue;
     const series = long.get(sec.securityId);
@@ -398,7 +400,8 @@ export async function run({ root = ROOT, out, call, ledger, mode = "incremental"
   const state = structuredClone(prevFill.titles || {}), marketDays = structuredClone(prevFill.marketDays || {}), creditsByMonth = { ...(prevFill.creditsByMonth || {}) };
   const overrides = existsSync(join(root, KEYS_REL)) ? (JSON.parse(readFileSync(join(root, KEYS_REL), "utf8")).keys || {}) : {};
   const todo = selectTitles({ catalog: baseline.catalog, long: baseline.long, state, overrides, mode, scope, tickers, today });
-  const spent = creditsByMonth[month] || 0;
+  // Gemeinsamer Monatsdeckel mit dem Fiscal-Preisweg (manifest.fiscalSource.creditsByMonth, Owner 20.12.2026).
+  const spentOwn = creditsByMonth[month] || 0, spent = spentOwn + (baseline.manifest.fiscalSource?.creditsByMonth?.[month] || 0);
   ledger.budget = Math.max(0, Math.min(ledger.budget, monthlyCap - spent));
   const report = { version: VERSION, now, mode, scope, tickers, planned: todo.length, budget: ledger.budget, monthSpentBefore: spent, fetched: 0, notFound: [], errors: [], skipped: [],
     titlesFilled: 0, daysFilled: 0, daysFilled1Y: 0, refused: {}, refusedTitles: {}, remaining: null, newlyBlocked: [], rows: [] };
@@ -421,7 +424,7 @@ export async function run({ root = ROOT, out, call, ledger, mode = "incremental"
     report.fetched++;
     log(`${t.ticker} ${t.companyKey}: ${f.bars.size} Fiscal-Tage, Credits ${ledger.used}`);
   }
-  creditsByMonth[month] = spent + ledger.used;
+  creditsByMonth[month] = spentOwn + ledger.used;
   // 2) Marktweite Tage: Marketstack-Fehlanteil aus allen Titeln, Fiscal-Zaehlung aus den Abrufen (kumuliert ueber Laeufe).
   const msShare = marketstackMissingShare(baseline.catalog.securities.map((s) => ({ mic: s.listings[0].mic, points: baseline.long.get(s.securityId).points })));
   const isMarketWide = (mic, d, min) => (msShare.get(mic)?.get(d) || 0) >= min;
