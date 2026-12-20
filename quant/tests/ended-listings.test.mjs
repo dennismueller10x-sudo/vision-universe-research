@@ -64,7 +64,7 @@ test("Bezugssitzung ist die haeufigste letzte Bar des Datenbestands, nicht die U
 
 test("Das committete Register ist gueltig und belegt jeden Eintrag", () => {
   const ev = indexEvidence(JSON.parse(readFileSync(join(ROOT, "quant/config/listing-ended-evidence.json"), "utf8")));
-  assert.deepEqual([...ev.keys()].sort(), ["ref_ARI", "ref_BWMN", "ref_CBZ", "ref_ITGR", "ref_JAB", "ref_KVUE", "ref_LNAI", "ref_LXFR", "ref_LXP", "ref_RAMP", "ref_ROKU"]);
+  assert.deepEqual([...ev.keys()].sort(), ["ref_ARI", "ref_BWMN", "ref_CBZ", "ref_ITGR", "ref_JAB", "ref_KVUE", "ref_LNAI", "ref_LXFR", "ref_LXP", "ref_RAMP", "ref_ROKU", "ref_VBNK"]);
 });
 
 test("Regel C · Fortschreibung: nach der Bereinigung (Reihe entfernt) bleibt eine beendete Notierung ausgeschlossen", () => {
@@ -162,4 +162,24 @@ test("Regel A mit aktiver CIK: Umbenennung warnt, echte Abgaenge und bekannte Na
   const w = renameWarnings(changes, o);
   assert.deepEqual(w, [{ ticker: "WPRT", securityId: "ref_WPRT", cik: "0001370416", candidates: ["AETR"] }]);
   assert.deepEqual(renameWarnings([], o), []);
+});
+
+test("Regel B · SUCCESSOR_ISSUER (Steuerung 19.12.2026, VBNK -> VRSA): nur 8-K12B mit ausdruecklichem Tausch, sonst fail closed", () => {
+  const lag = lagFn(JSON.parse(readFileSync(join(ROOT, "quant/config/market-calendar.json"), "utf8")));
+  const rec = { securityId: "ref_X", ticker: "X", event: "SUCCESSOR_ISSUER", effectiveDate: "2026-11-02", counterparty: "X Holdings (neue CIK)",
+    sources: ["https://www.sec.gov/Archives/edgar/data/1/0000000000-26-000001-index.htm"],
+    successor: { form: "8-K12B", accession: "0000000000-26-000001", cik: "0000000002", ticker: "XH", replacesClass: true, exchangeRatio: "1:1",
+      quote: "X Holdings Shares to Replace X Shares Under Symbol XH" } };
+  const doc = (r) => ({ schemaVersion: "listing-ended-evidence-1.0.0", records: r });
+  const ev = indexEvidence(doc([rec])).get("ref_X");
+  const live = { ticker: "X", securityId: "ref_X", active_status: "ACTIVE", product_eligibility: "REVIEW", product_eligibility_reason: "UNCONFIRMED:LISTING_INACTIVE" };
+  const j = judgeEnded(live, series("2026-11-06"), { active: true }, ev, REF, lag);
+  assert.equal(j.next.product_eligibility_reason, "CONFIRMED_LISTING_ENDED:SUCCESSOR_ISSUER");
+  assert.equal(j.evidence.successor.ticker, "XH");
+  assert.equal(judgeEnded(live, series("2026-11-13"), { active: true }, ev, REF, lag), null, "Reihe laeuft noch");
+  for (const [m, re] of [[{ sources: ["https://example.org/x"] }, /sec\.gov/], [{ successor: { ...rec.successor, form: "8-K" } }, /8-K12B/],
+    [{ successor: { ...rec.successor, replacesClass: false } }, /replacesClass/], [{ successor: { ...rec.successor, exchangeRatio: "" } }, /exchangeRatio/],
+    [{ successor: { ...rec.successor, cik: "123" } }, /cik/], [{ successor: { ...rec.successor, quote: "kurz" } }, /quote/]]) {
+    assert.throws(() => indexEvidence(doc([{ ...rec, ...m }])), re);
+  }
 });
