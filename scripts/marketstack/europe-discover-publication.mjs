@@ -45,12 +45,15 @@ export async function produce({catalogPath,seriesPath,logosPath,calendarPath,out
 // (scripts/marketstack/europe-discover-refresh.mjs, manual workflow only).
 // `preflight`: schedule decision from committed data and the rule calendar
 // only (no provider request); writes run=true|false for the workflow.
+// `logos`: reviewed central logos with issuer binding into catalog and manifest
+// (scripts/marketstack/europe-discover-logos.mjs, no provider request).
 // `admission`: appends new securities (index members) to the published
 // projection (scripts/marketstack/europe-discover-admission.mjs, 19.12.2026).
 // The one-shot `produce` above is the historical reviewed-449 build from pinned
 // private inputs; the universe grows only through `admission`.
-if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){const mode=['refresh','preflight','admission'].includes(process.argv[2])?process.argv[2]:null,argv=process.argv.slice(mode?3:2),args={};for(let i=0;i<argv.length;i+=2)args[argv[i].replace(/^--/,'')]=argv[i+1];
+if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){const mode=['refresh','preflight','admission','logos'].includes(process.argv[2])?process.argv[2]:null,argv=process.argv.slice(mode?3:2),args={};for(let i=0;i<argv.length;i+=2)args[argv[i].replace(/^--/,'')]=argv[i+1];
  if(!mode)console.log(JSON.stringify(await produce(args)));
+ else if(mode==='logos'){const {applyEuropeLogos}=await import('./europe-discover-logos.mjs');console.log('EUROPE-LOGOS '+JSON.stringify(await applyEuropeLogos({root:process.cwd(),out:args.out})));}
  else if(mode==='admission'){const {admitPublication}=await import('./europe-discover-admission.mjs'),result=await admitPublication({...args,dryRun:args.dryRun==='true',isins:args.isins?args.isins.split(/[\s,]+/).filter(Boolean):null,limit:args.limit?Number(args.limit):null,...(args.minQuotaRemaining!==undefined?{minQuotaRemaining:Number(args.minQuotaRemaining)}:{})});
   console.log('EUROPE-ADMISSION '+JSON.stringify({admitted:result.admitted?.length??0,rejected:(result.rejected||result.plan?.skipped||[]).length,universe:result.universe,run:result.run?{requests:result.run.requests,actualBilledCredits:result.run.actualBilledCredits,quota:result.run.quota}:null,plan:result.plan&&{candidates:result.plan.candidates.length,worstCaseCredits:result.plan.worstCaseCredits}}));}
  else if(mode==='preflight'){const R=await import('./europe-discover-refresh.mjs'),root=process.cwd(),baseline=await R.loadBaseline(root),now=args.now||new Date().toISOString(),known=args.reprobeKnownInvalid==='true'?[]:R.knownInvalidSymbols(baseline.manifest,baseline.catalog),{readFile:rf}=await import('node:fs/promises'),gone=R.europeDelistings(JSON.parse(await rf(resolve(root,R.DELISTING_NOTICES),'utf8')),baseline.catalog,now).filter(d=>d.status==='DELISTED'),plan=R.planRefresh(baseline.catalog,now,{exclude:new Set([...known.map(k=>k.securityId),...gone.map(d=>d.securityId)])});
