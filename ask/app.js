@@ -441,6 +441,12 @@
      Bezug aufhebt. */
   var context = null;
   function compactOf(question, r) {
+    if (r.europe) return {
+      question: question.length > 390 ? '…' + question.slice(-389) : question, kind: r.kind, universe: 'EUROPE',
+      filters: [].concat(r.europe.indexes.length ? [['index', 'in', r.europe.indexes]] : [], r.europe.countries.length ? [['country', 'in', r.europe.countries]] : [],
+        r.europe.filters.map(function (f) { var d = EQ.FIELDS[f.field]; return [f.field, f.op, f.value / d.scale, f.value2 === undefined ? null : f.value2 / d.scale]; })),
+      tickers: [], show: [], supertrader: null, chartbild: false
+    };
     return {
       question: question.length > 390 ? '…' + question.slice(-389) : question, kind: r.kind,
       filters: r.query ? Query.filters(r.query).map(function (f) { return [f.field, f.op, f.value, f.value2]; }) : [],
@@ -483,6 +489,7 @@
         if (!eu) return stockAnswer(mount, r, ds, sig, ti, info, question, gapText);
         return europeAnswer(mount, r, eu, ds, sig, ti, info, question, gapText);
       });
+      if (r.europe) return europeScreen(mount, r, question, gapText);
       /* Die Abfrage wird hier noch einmal geprueft - der Browser rechnet nur, was die Screener-Validierung durchlaesst. */
       var limit = r.query.limit;
       r.query = Query.validate(r.query); r.query.limit = limit;
@@ -675,7 +682,7 @@
   function europeIndex() {
     if (!europePromise) europePromise = fetch('/screener/data/universe-EUROPE.json', { cache: 'default' })
       .then(function (res) { if (!res.ok) throw Error('HTTP ' + res.status); return res.json(); })
-      .then(function (u) { return EB.indexRows(u.rows || []); })
+      .then(function (u) { var ix = EB.indexRows(u.rows || []); ix.meta = { asOf: u.asOf || null, currency: u.currency || null }; return ix; })
       .catch(function () { europePromise = null; return null; });
     return europePromise;
   }
@@ -718,7 +725,7 @@
     mount.appendChild(h('div', { class: 'ak-ans ak-calc' }, [h('span', { class: 'vu-ltag', text: 'So hat Vision Universe gerechnet' }),
       h('div', { class: 'ak-rcs' }, [].concat(briefs.map(function (x) { return h('span', { class: 'ak-rc', text: 'Firma: ' + EB.shortName(x.name) + ' (' + x.ticker + ')' }); }),
         [h('span', { class: 'ak-rc', text: 'Kurs: Schluss in ' + (b.inEuro ? 'Euro' : b.currency || EB.MISSING_TEXT) }),
-          h('span', { class: 'ak-rc', text: b.reference && b.reference.available ? 'Vergleich: ' + b.reference.index + '-Werte im Schnitt' : 'Vergleich: ' + EB.MISSING_TEXT }),
+          h('span', { class: 'ak-rc', text: b.reference && b.reference.available ? 'Vergleich: ' + (b.reference.kind === 'DAX_ETF_PROXY' ? 'DAX (ETF EXS1)' : b.reference.index + '-Werte im Schnitt') : 'Vergleich: ' + EB.MISSING_TEXT }),
           h('span', { class: 'ak-rc', text: 'Geschäftszahlen: ' + (b.fundamentals.available ? b.fundamentals.source || 'Fiscal.ai' : EB.MISSING_TEXT) })]))]));
     mount.appendChild(h('h2', { class: 'vu-sect', text: 'Weiter fragen' }));
     mount.appendChild(h('div', { class: 'ak-nextq' }, [
@@ -727,6 +734,73 @@
     mount.appendChild(markup(U.help('Antwort aus festen Daten. Keine Vorhersage, keine Anlageberatung.')));
     mount.appendChild(missingBlock(r));
     setContext(compactOf(question, r));
+  }
+  /* Suche über europäische Aktien (Owner 20.12.2026): dieselben Zeilen wie der Screener Europa (/screener/data/universe-EUROPE.json),
+     Regeln und Abbildung der Felder in screener/europe-query.js; ausgeblendet wie dort, wenn der letzte Schluss älter als drei Börsentage ist. */
+  var EQ = window.VUScreenerEuropeQuery, calendarPromise = null;
+  function europeCalendar() {
+    if (window.VUCore && window.VUCore.EuropeExchangeCalendar) return Promise.resolve(window.VUCore.EuropeExchangeCalendar);
+    if (!calendarPromise) calendarPromise = new Promise(function (ok) {
+      var sc = document.createElement('script'); sc.src = '/core/europe-exchange-calendar.js';
+      sc.onload = function () { ok(window.VUCore && window.VUCore.EuropeExchangeCalendar || null); }; sc.onerror = function () { ok(null); };
+      document.head.appendChild(sc);
+    });
+    return calendarPromise;
+  }
+  function europeScreen(mount, r, question, gapText) {
+    return Promise.all([EB && EQ ? europeIndex() : null, europeCalendar()]).then(function (got) {
+      var ix = got[0], cal = got[1], q = r.europe;
+      if (!ix) { mount.appendChild(card('Daten nicht verfügbar', 'Die europäischen Aktien konnten nicht geladen werden. Bitte die Seite neu laden.', true)); return 'Die europäischen Aktien konnten nicht geladen werden.'; }
+      var spoken = '';
+      function refresh(first) {
+        var res = EQ.run(ix.rows, q, { calendar: cal }), col = res.sortCol;
+        mount.textContent = '';
+        function drop(kind, id) {
+          if (kind === 'index') q.indexes = []; else if (kind === 'country') q.countries = [];
+          else if (kind === 'filter') q.filters = q.filters.filter(function (f, i) { return i !== id; });
+          refresh(false); setContext(compactOf(question, r));
+        }
+        mount.appendChild(h('div', { class: 'ak-ans ak-ans--lime' }, [
+          h('span', { class: 'vu-ltag ak-ans-tag' }, [markup(U.glyph('spark', 13)), 'So hat die KI übersetzt']),
+          h('h2', { class: 'ak-count' }, [h('b', { class: 'vu-num', text: res.matched.toLocaleString('de-DE') }), ' ',
+            h('span', { text: 'von ' + res.universe.toLocaleString('de-DE') + ' europäischen Aktien erfüllen ' + (q.filters.length + (q.indexes.length ? 1 : 0) + (q.countries.length ? 1 : 0) === 1 ? 'die Regel' : 'alle Regeln') })]),
+          r.understood ? h('p', { class: 'ak-fine', text: r.understood }) : null,
+          r.notes && r.notes.length ? h('p', { class: 'ak-fine', text: 'Annahmen: ' + r.notes.join(' · ') }) : null,
+          h('div', { class: 'ak-rcs' }, EQ.rules(q).map(function (x) {
+            return h('span', { class: 'ak-rc' }, [x.text, x.kind !== 'sort' ? h('button', { class: 'ak-rc-x', type: 'button', 'aria-label': 'Regel entfernen: ' + x.text, title: 'Entfernen (kostenlos neu rechnen)', onclick: function () { drop(x.kind, x.id); } }, '×') : null]);
+          })),
+          h('a', { class: 'vu-btn vu-btn--ink ak-btn2 ak-btn-all', href: '/screener/europa/', text: 'Alle europäischen Aktien im Screener' })
+        ]));
+        if (!res.rows.length) mount.appendChild(h('div', { class: 'vu-blank ak-none', text: 'Kein Titel erfüllt alle Regeln gleichzeitig. Fehlende Daten erfüllen keine Regel.' }));
+        else {
+          var rest = ['r1m', 'r1y', 'price'].filter(function (c) { return c !== col; }).slice(0, 2);
+          mount.appendChild(markup('<div class="ak-eb">Aktien</div><div class="ak-list">' + res.rows.slice(0, Math.min(10, q.limit)).map(function (row) {
+            var name = EB.shortName(row.name);
+            return '<a class="ak-pos" href="' + U.esc(row.href) + '">' + U.logo(row.ticker, row.logoKey ? { src: '/discover/logos/files/' + encodeURIComponent(row.logoKey) + '.png' } : { logo: false }) +
+              '<span class="ak-pos-n"><b>' + U.esc(name) + '</b><span>' + U.esc(row.ticker + ' · ' + rest.map(function (c) { return EQ.label(c) + ' ' + EQ.value(c, row[c]); }).join(' · ')) + '</span></span>' +
+              '<span class="ak-pos-v"><small>' + U.esc(EQ.label(col)) + '</small><b class="vu-num">' + U.esc(EQ.value(col, row[col])) + '</b></span></a>';
+          }).join('') + '</div>'));
+        }
+        mount.appendChild(h('div', { class: 'ak-btns' }, [
+          h('button', { class: 'vu-btn vu-btn--line ak-btn2', type: 'button', onclick: function () { followUp(compactOf(question, r), 'Regel ändern, z. B. „nur MDAX“ …'); } }, 'Regel ändern'),
+          h('button', { class: 'vu-btn vu-btn--line ak-btn2 ak-more', type: 'button', onclick: function () { followUp(compactOf(question, r)); } }, ['Weiter fragen', markup(U.glyph('next', 14))])
+        ]));
+        var asOf = ix.meta && ix.meta.asOf;
+        var chips = [[U.worldIcon('screener', 12), 'Screener Europa' + (asOf ? ', Schluss ' + dateDe(asOf) : '')], ['', 'Kurse in Euro, andere Börsenwährungen mit dem EZB-Referenzkurs des Tages umgerechnet'],
+          ['', 'Zeitraum ' + EQ.label(col) + ': bis zum letzten Schluss, unbereinigt']];
+        if (res.stale) chips.push(['', res.stale + ' Aktien ohne Schluss in den letzten drei Börsentagen nicht berücksichtigt']);
+        mount.appendChild(markup('<div class="ak-eb">Quellen</div><div class="ak-srcs">' + chips.map(function (c) { return '<span class="ak-src">' + c[0] + U.esc(c[1]) + '</span>'; }).join('') + '</div>'));
+        mount.appendChild(markup(U.help('Eine Liste nach Regeln, keine Empfehlung. Vergangene Kursveränderungen sagen nichts über künftige.')));
+        mount.appendChild(missingBlock(r));
+        var top = res.rows.slice(0, 3).map(function (x) { return EB.shortName(x.name) + ' ' + EQ.value(col, x[col]); });
+        spoken = !res.matched ? 'Keine europäische Aktie erfüllt alle Regeln gleichzeitig.' :
+          (res.matched === 1 ? 'Eine europäische Aktie erfüllt' : res.matched.toLocaleString('de-DE') + ' europäische Aktien erfüllen') + ' die Regeln.' + (top.length ? ' Ganz oben: ' + top.join(', ') + '.' : '');
+        if (!first) try { mount.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
+      }
+      refresh(true);
+      setContext(compactOf(question, r));
+      return spoken + gapText;
+    });
   }
   /* Eine Europa-Aktie: Zeile mit Kurs in Euro, Kacheln (Kurs, Leitindex, Geschäftszahlen), Umsatz je Geschäftsjahr, Quellen. Fehlendes heißt „keine Daten“. */
   function europeBlock(b, doc) {
@@ -738,13 +812,16 @@
     var flat = row.querySelector('.vu-chg'); if (flat) flat.remove();
     ans.appendChild(row);
     ans.appendChild(h('p', { class: 'ak-sent', text: EB.sentences(b).slice(0, 2).join(' ') }));
+    /* Vergleich: DAX über den ETF-Proxy wie die Aktienseite (row.dax), sonst der gleich gewichtete Ersatz der Leitindex-Werte. */
+    var dax = ref.kind === 'DAX_ETF_PROXY', refName = dax ? 'DAX' : ref.index + '-Werte';
     var tiles = [
-      ['1 Monat', EB.pp(b.r1m), ref.available ? ref.index + '-Werte: ' + EB.pp(ref.r1m) : null],
-      ['1 Jahr', EB.pp(b.r1y), ref.available ? ref.index + '-Werte: ' + EB.pp(ref.r1y) : (ref.index ? ref.index + ': ' + KD : null)],
+      ['1 Monat', EB.pp(b.r1m), ref.available ? refName + ': ' + EB.pp(ref.r1m) : null],
+      ['1 Jahr', EB.pp(b.r1y), ref.available ? refName + ': ' + EB.pp(ref.r1y) : (ref.index ? ref.index + ': ' + KD : null)]].concat(dax ? [
+      ['Gegenüber dem DAX, 12 Monate', EB.pp(ref.rel1y), ref.beta1y !== null ? 'Beta ' + ref.beta1y.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : null]] : []).concat([
       ['Abstand zum 52-Wochen-Hoch', EB.pp(b.fromHigh52w), null],
       ['Umsatz, letzte 12 Monate', f.available ? EB.money(f.revenueTTM, f.currency) : KD, f.available && f.revenueGrowth !== null ? EB.pp(f.revenueGrowth * 100) + ' zum Vorjahr' : null],
       ['Gewinn, letzte 12 Monate', f.available ? EB.money(f.netIncomeTTM, f.currency) : KD, f.available && f.netMargin !== null ? 'Nettomarge ' + EB.share(f.netMargin) : null],
-      ['KGV', f.available && f.pe !== null ? f.pe.toLocaleString('de-DE', { maximumFractionDigits: 1 }) : KD, f.available && f.dividendYield !== null ? 'Dividendenrendite ' + EB.share(f.dividendYield) : null]];
+      ['KGV', f.available && f.pe !== null ? f.pe.toLocaleString('de-DE', { maximumFractionDigits: 1 }) : KD, f.available && f.dividendYield !== null ? 'Dividendenrendite ' + EB.share(f.dividendYield) : null]]);
     ans.appendChild(markup('<div class="vu-grid ak-tiles">' + tiles.map(function (t) { return U.tile(t[0], t[1], t[2]); }).join('') + '</div>'));
     var e = doc ? Ask.explain(doc, 'revenue', 4) : null;
     if (e) {

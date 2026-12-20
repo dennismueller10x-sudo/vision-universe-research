@@ -194,7 +194,8 @@ test("Dieselbe Frage (anders geschrieben) kommt aus dem Cache: kostenlos, ohne K
 });
 
 test("Monatsbudget: die Reservierung des schlechtesten Falls sperrt vor dem Aufruf", async () => {
-  const env = { ...ENV, VU_ASK_MONTHLY_USD: "0.02", VU_ASK_PER_USER_DAILY: "100" };
+  /* Grenze knapp ueber dem schlechtesten Fall einer Frage (Systemtext + Schema, ca. 0,0203 $; Europa-Suchen 20.12.2026). */
+  const env = { ...ENV, VU_ASK_MONTHLY_USD: "0.025", VU_ASK_PER_USER_DAILY: "100" };
   const { gate, fetchImpl, storage } = makeGate(env, anthropic(MINERVINI_ANSWER, { usage: { input_tokens: 5000, output_tokens: 1200 } }));
   let refused = null;
   for (let i = 0; i < 10 && !refused; i++) {
@@ -203,7 +204,7 @@ test("Monatsbudget: die Reservierung des schlechtesten Falls sperrt vor dem Aufr
   }
   assert.equal(refused.body.reason, "MONTHLY_BUDGET");
   const month = storage.map.get("m:2026-09");
-  assert.ok(month.usd <= 0.02, "gebucht " + month.usd + " liegt nicht ueber der Grenze");
+  assert.ok(month.usd <= 0.025, "gebucht " + month.usd + " liegt nicht ueber der Grenze");
   assert.ok(fetchImpl.calls.length >= 1 && fetchImpl.calls.length < 10);
 });
 
@@ -579,4 +580,35 @@ test("Turnstile-Schalter: Secret allein wirkt nicht, wenn VU_ASK_TURNSTILE=false
   assert.equal((await ask(aus.gate, "Frage zu Aktien ohne Token")).status, 200, "Schalter aus: keine Pruefung");
   const an = makeGate({ ...ENV, TURNSTILE_SECRET: "ts", VU_ASK_TURNSTILE: "true" }, fetchImpl);
   assert.equal((await ask(an.gate, "Frage zu Aktien ohne Token")).body.reason, "BOT_CHECK");
+});
+
+test("Europa-Suche: universe EUROPE geht ueber screener/europe-query.js, US-Abfragen bleiben unveraendert", () => {
+  assert.deepEqual(OUTPUT_SCHEMA.properties.universe.enum, ["US_REAL", "EUROPE"]);
+  assert.ok(OUTPUT_SCHEMA.required.includes("universe"));
+  assert.match(SYSTEM_PROMPT, /kind screen mit universe EUROPE/);
+  assert.doesNotMatch(SYSTEM_PROMPT, /Suchen ueber europaeische Aktien \(screen\) gibt es noch nicht/);
+  const base = { kind: "screen", understood: "DAX-Aktien nach Kursveraenderung im letzten Monat", tickers: [], show: [], chartbild: false,
+    supertrader: { strategy: "NONE", mode: "none" }, sort: { field: "perf1m", dir: "desc" }, limit: 10, missing: [], notes: ["'im Dezember' als ein Monat verstanden"] };
+  const eu = translate({ ...base, universe: "EUROPE", filters: [
+    { field: "index", op: "in", value: null, value2: null, values: ["DAX"], flag: null },
+    { field: "peTtm", op: "lt", value: 20, value2: null, values: [], flag: null }] });
+  assert.equal(eu.query, null);
+  assert.deepEqual(eu.europe.indexes, ["DAX"]);
+  assert.deepEqual(eu.europe.sort, { field: "perf1m", col: "r1m", dir: "desc" });
+  assert.deepEqual(eu.dropped, ["peTtm"]);
+  assert.match(eu.notes.at(-1), /Fuer europaeische Aktien nicht vorhanden: peTtm/);
+  assert.equal(statusOf(eu), "partial");
+  /* US: dieselbe Antwort mit und ohne universe-Feld, kein europe-Schluessel. */
+  const filters = [{ field: "perf1m", op: "gt", value: 0, value2: null, values: [], flag: null }];
+  const us = translate({ ...base, universe: "US_REAL", filters }), alt = translate({ ...base, filters });
+  const ohneId = (x) => JSON.parse(JSON.stringify(x, (k, v) => (k === "id" ? undefined : v)));
+  assert.deepEqual(ohneId(us), ohneId(alt), "Filter-Ids sind zufaellig, sonst gleich");
+  assert.equal("europe" in us, false);
+  assert.ok(us.query && us.query.universe === "US_REAL");
+});
+
+test("Nachfrage zu einer Europa-Suche traegt universe EUROPE, US-Nachfragen unveraendert", () => {
+  const prev = { question: "Welche DAX-Aktien liefen im Dezember am besten?", kind: "screen", filters: [["index", "in", ["DAX"], null]], tickers: [], show: [], supertrader: null, chartbild: false };
+  assert.match(followUpPrompt("nur MDAX", { ...prev, universe: "EUROPE" }), /"universe":"EUROPE"/);
+  assert.doesNotMatch(followUpPrompt("nur Tech", prev), /universe/);
 });

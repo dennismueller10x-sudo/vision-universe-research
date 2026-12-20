@@ -4,7 +4,9 @@
  * exchanges' published recurring holiday and early-close rules, so a calendar
  * built from it never expires because of a hard-coded end date. The rules
  * reproduce the reviewed exchange_calendars 4.13.2 schedules that bound the
- * October 2026 publication (see core/tests/europe-exchange-calendar.test.mjs).
+ * October 2026 publication (see core/tests/europe-discover-refresh.test.mjs). Historical closures that no
+ * longer recur are year-bounded rules ("KEY@FROM-TO"), checked against the published series
+ * (core/tests/europe-exchange-calendar-history.test.mjs).
  * Unscheduled one-off closures cannot be predicted; they surface as missing
  * provider sessions and are never filled with prices. */
 (function(root,factory){'use strict';var api=factory();if(typeof module==='object'&&module.exports)module.exports=api;root.VUCore=root.VUCore||{};root.VUCore.EuropeExchangeCalendar=api;})(typeof globalThis!=='undefined'?globalThis:this,function(){
@@ -13,7 +15,11 @@
  // Holiday keys: fixed "MM-DD" dates or Easter-relative / computed names.
  // close: regular local close; early: local close of shortened sessions.
  var RULES=Object.freeze({
-  XETR:{timeZone:'Europe/Berlin',close:'17:30',holidays:['01-01','GOOD_FRIDAY','EASTER_MONDAY','05-01','12-24','12-25','12-26','12-31'],early:{}},
+  // Historische Schliessungen (Nachtrag 20.12.2026): nur Tage, an denen KEINE veroeffentlichte Reihe einen Schluss hat
+  // (core/tests/europe-exchange-calendar-history.test.mjs): Tag der Deutschen Einheit 2010 bis 2016, 2018, 2019 und
+  // Pfingstmontag 2015, 2016, 2019 bis 2021. 03.10.2017, 31.10.2017, 05.06.2017 und 21.05.2018 tragen bei rund 20 Titeln
+  // einen Schluss und bleiben deshalb Sitzungen (ein Feiertag mit veroeffentlichtem Schluss wuerde die Reihe ungueltig machen).
+  XETR:{timeZone:'Europe/Berlin',close:'17:30',holidays:['01-01','GOOD_FRIDAY','EASTER_MONDAY','05-01','12-24','12-25','12-26','12-31','10-03@-2016','10-03@2018-2019','WHIT_MONDAY@2015-2016','WHIT_MONDAY@2019-2021'],early:{}},
   XPAR:{timeZone:'Europe/Paris',close:'17:30',holidays:['01-01','GOOD_FRIDAY','EASTER_MONDAY','05-01','12-25','12-26'],early:{'12-24':'14:05','12-31':'14:05'}},
   XAMS:{timeZone:'Europe/Amsterdam',close:'17:30',holidays:['01-01','GOOD_FRIDAY','EASTER_MONDAY','05-01','12-25','12-26'],early:{'12-24':'14:05','12-31':'14:05'}},
   XBRU:{timeZone:'Europe/Brussels',close:'17:30',holidays:['01-01','GOOD_FRIDAY','EASTER_MONDAY','05-01','12-25','12-26'],early:{'12-24':'14:05','12-31':'14:05'}},
@@ -22,7 +28,11 @@
   XSWX:{timeZone:'Europe/Zurich',close:'17:30',holidays:['01-01','01-02','GOOD_FRIDAY','EASTER_MONDAY','05-01','ASCENSION','WHIT_MONDAY','08-01','12-24','12-25','12-26','12-31'],early:{}},
   XSTO:{timeZone:'Europe/Stockholm',close:'17:30',holidays:['01-01','01-06','GOOD_FRIDAY','EASTER_MONDAY','05-01','ASCENSION','06-06','MIDSUMMER_EVE','12-24','12-25','12-26','12-31'],early:{'01-05':'13:00','MAUNDY_THURSDAY':'13:00','04-30':'13:00','ASCENSION_EVE':'13:00','ALL_SAINTS_EVE':'13:00'}},
   XCSE:{timeZone:'Europe/Copenhagen',close:'17:00',holidays:['01-01','MAUNDY_THURSDAY','GOOD_FRIDAY','EASTER_MONDAY','GREAT_PRAYER_DAY_UNTIL_2023','ASCENSION','ASCENSION_FRIDAY','WHIT_MONDAY','06-05','12-24','12-25','12-26','12-31'],early:{}},
-  XWBO:{timeZone:'Europe/Vienna',close:'17:30',holidays:['01-01','GOOD_FRIDAY','EASTER_MONDAY','05-01','10-26','12-24','12-25','12-26','12-31'],early:{}},
+  // Wiener Boerse historisch (Nachtrag 20.12.2026, belegt an den veroeffentlichten Reihen): Christi Himmelfahrt, Fronleichnam,
+  // Allerheiligen und Mariae Empfaengnis bis 2016 (2017/2018 tragen 7 der 19 Wiener Reihen Schlusskurse), Dreikoenig bis 2018,
+  // Mariae Himmelfahrt bis 2019, Pfingstmontag bis 2017 und 2020-2022 (2018/2019 mit Schlusskursen), Freitag 30.12. bis 2018,
+  // wenn Silvester auf einen Samstag faellt. Kein Tag wird geschlossen, an dem eine veroeffentlichte Reihe einen Schluss hat.
+  XWBO:{timeZone:'Europe/Vienna',close:'17:30',holidays:['01-01','GOOD_FRIDAY','EASTER_MONDAY','05-01','10-26','12-24','12-25','12-26','12-31','01-06@-2018','ASCENSION@-2016','WHIT_MONDAY@-2017','WHIT_MONDAY@2020-2022','CORPUS_CHRISTI@-2016','08-15@-2019','11-01@-2016','12-08@-2016','NYE_SATURDAY_FRIDAY@-2018'],early:{}},
   // Erweiterung 20.12.2026 (Leitindizes Europa): Nasdaq Helsinki, Euronext Oslo, Euronext Lisbon, London Stock Exchange.
   // Regelwerk wie exchange_calendars (XHEL, XOSL, XLIS, XLON); einmalige Sonderschliessungen sind nicht vorhersagbar.
   XHEL:{timeZone:'Europe/Helsinki',close:'18:30',holidays:['01-01','01-06','GOOD_FRIDAY','EASTER_MONDAY','05-01','ASCENSION','MIDSUMMER_EVE','12-06','12-24','12-25','12-26','12-31'],early:{}},
@@ -38,6 +48,9 @@
  function lastWeekday(y,m,wd){var t=utc(y,m+1,1)-DAY;while(new Date(t).getUTCDay()!==wd)t-=DAY;return t;}
  function named(key,y){
   var e=easter(y);
+  // Zeitlich begrenzte Regel "SCHLUESSEL@VON-BIS" (Jahre, eine Seite darf fehlen).
+  var bounded=/^(.+)@(\d{4})?-(\d{4})?$/.exec(key);
+  if(bounded)return (bounded[2]&&y<+bounded[2])||(bounded[3]&&y>+bounded[3])?null:named(bounded[1],y);
   if(/^\d{2}-\d{2}$/.test(key))return iso(utc(y,+key.slice(0,2),+key.slice(3)));
   switch(key){
    case 'MAUNDY_THURSDAY':return iso(e-3*DAY);
@@ -47,6 +60,8 @@
    case 'ASCENSION':return iso(e+39*DAY);
    case 'ASCENSION_FRIDAY':return iso(e+40*DAY);
    case 'WHIT_MONDAY':return iso(e+50*DAY);
+   case 'CORPUS_CHRISTI':return iso(e+60*DAY);
+   case 'NYE_SATURDAY_FRIDAY':return new Date(utc(y,12,31)).getUTCDay()===6?iso(utc(y,12,30)):null;
    case 'GREAT_PRAYER_DAY_UNTIL_2023':return y<=2023?iso(e+26*DAY):null;
    case 'MIDSUMMER_EVE':{for(var d=19;d<=25;d++){var t=utc(y,6,d);if(new Date(t).getUTCDay()===5)return iso(t);}return null;}
    // Britische Bankfeiertage: Ersatztag am folgenden Werktag, wenn der Feiertag auf ein Wochenende faellt.

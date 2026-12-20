@@ -40,6 +40,12 @@
  * der Workflow traegt sie mit --record-failed (nur manifest.fill, Erzeuger) nach. Nachtrag fuer Laeufe vor dieser
  * Regel: UNRECORDED_FAILED_RUNS.
  *
+ * Kapitalmassnahmen (seit 20.12.2026, Owner-Entscheidung core/rights/fiscal-display.json derivedAnalytics): aus derselben
+ * Fiscal-Antwort leitet der Lauf je abgerufenem Titel Split- und Dividendenereignisse ab (core/europe-price-adjustment.js,
+ * Verhaeltnis Marketstack/Fiscal an gemeinsamen echten Tagen; 0 zusaetzliche Credits). Sie stehen als corporateActions
+ * (Datum, splitFactor, divCash) in den Reihen; die Schlusskurse selbst bleiben byte-gleich. Angewendet werden sie nur
+ * ueber quant/engines/return-series.js#splitFactors (ADR-002).
+ *
  * LIZENZ (core/rights/fiscal-display.json): Anzeige in der eigenen App erlaubt, keine Rohdaten-Weitergabe. Die
  * Fiscal-Antworten bleiben im Speicher dieses Prozesses; committet wird nur die normale Anzeige-Reihe, Bericht und
  * Manifest enthalten nur Zaehlungen und Datumsangaben, kein Actions-Artefakt.
@@ -66,6 +72,7 @@ const Sessions = require("../../core/europe-session-proof.js");
 const Admission = require("../../core/europe-discover-eligibility.js");
 const Isolation = require("../../core/europe-publication-isolation.js");
 const Home = require("../../core/discover-universe.js");
+const Adjust = require("../../core/europe-price-adjustment.js");
 
 export const VERSION = "europe-close-fill-1";
 export const OUT_REL = "discover/data/europe";
@@ -342,6 +349,31 @@ export function mergeFill({ baseline, fills, now, calendarSha = null }) {
   const newlyBlocked = publication.blocked.filter((b) => !previous.has(b.securityId)).map((b) => b.securityId);
   return { catalog: projected, files, rows, failed, harmed: [], publication, newlyBlocked, failure: null };
 }
+/** Kapitalmassnahmen eines Titels in seine Reihen (Kurz- und Langreihe) schreiben; Punkte und Segmente bleiben. */
+export function withActions(file, actions) {
+  if (!file || !actions) return file;
+  const first = file.points[0][0], last = file.points.at(-1)[0];
+  return { ...file, corporateActions: { ...actions, events: actions.events.filter((e) => e.date > first && e.date <= last) } };
+}
+/** Titel mit einem Kurssprung ueber RULES_JUMP (Faktor) zwischen zwei aufeinanderfolgenden Schluessen, vor und nach der Bereinigung. */
+export const JUMP_FACTOR = 1.8;
+export function jumpDates(points) {
+  const out = [];
+  for (let i = 1; i < points.length; i++) { const r = points[i][1] / points[i - 1][1]; if (r > JUMP_FACTOR || r < 1 / JUMP_FACTOR) out.push(points[i][0]); }
+  return out;
+}
+export function jumpSummary(baseline, longFiles) {
+  const rows = [];
+  for (const s of baseline.catalog.securities) {
+    const long = longFiles.get(s.securityId) || baseline.long.get(s.securityId);
+    const before = jumpDates(long.points);
+    if (!before.length) continue;
+    const after = jumpDates(Adjust.adjust(long.points, null, long.corporateActions).points);
+    const splits = (long.corporateActions?.events || []).filter((e) => e.kind === "SPLIT").map((e) => ({ date: e.date, ratio: e.ratio, splitFactor: e.splitFactor }));
+    rows.push({ securityId: s.securityId, before: before.length, after: after.length, splits });
+  }
+  return { series: rows.length, seriesAfter: rows.filter((r) => r.after > 0).length, rows };
+}
 function mergeDates(old, added, points) { const keep = new Set(points.map((p) => p[0])); return [...new Set([...(old || []), ...added])].filter((d) => keep.has(d)).sort(); }
 
 /** Strukturfelder eines Anzeigefensters (sichere Historie, Segmentgrenzen), die der Regelkalender reproduzieren muss.
@@ -533,6 +565,21 @@ async function runFill({ root = ROOT, out, call, ledger, mode = "incremental", s
     }
   }
   for (const m of Object.values(marketDays)) for (const c of Object.values(m)) if (c.status !== "OPEN" && c.status !== "CLOSED") c.status = marketDayStatus(c);
+  // 2b) Kapitalmassnahmen aus derselben Fiscal-Antwort (0 zusaetzliche Credits); nur Zaehlungen im Bericht.
+  const actions = new Map();
+  report.actions = { titlesChecked: 0, titlesWithSplits: 0, splits: 0, dividends: 0, status: {}, rejected: {} };
+  for (const s of baseline.catalog.securities) {
+    const f = fetched.get(s.securityId); if (!f || !f.bars.size) continue;
+    if (f.currency && f.currency !== s.listings[0].currency) continue;
+    const long = baseline.long.get(s.securityId);
+    const r = Adjust.derive({ points: long.points, fiscal: f.bars, excluded: new Set(long.provenance?.fill?.dates || []) });
+    bump(report.actions.status, r.status);
+    for (const [k, n] of Object.entries(r.rejected)) bump(report.actions.rejected, k, n);
+    if (r.status !== "CHECKED") continue;
+    const splits = r.events.filter((e) => e.kind === "SPLIT").length, dividends = r.events.length - splits;
+    report.actions.titlesChecked++; report.actions.splits += splits; report.actions.dividends += dividends; if (splits) report.actions.titlesWithSplits++;
+    actions.set(s.securityId, { record: Adjust.record(r, now), summary: { checkedAt: today, status: r.status, splits, dividends } });
+  }
   // 3) Fuellplaene.
   const fills = new Map();
   for (const s of baseline.catalog.securities) {
@@ -553,6 +600,7 @@ async function runFill({ root = ROOT, out, call, ledger, mode = "incremental", s
     state[s.securityId] = { ...rec, status: plan.filledDates.length ? "FILLED" : "NOTHING_FILLABLE", filledLastRun: plan.filledDates.length, filledTotal: (prev.filledTotal || 0) + plan.filledDates.length,
       refusedDays: Object.values(plan.refused).reduce((a, b) => a + b, 0) - (plan.refused.NOT_A_SOURCE_GAP || 0) };
   }
+  for (const [id, a] of actions) state[id] = { ...(state[id] || {}), adjustment: a.summary };
   // 4) Merge, Beweiskette, Freigabe. Ein Titel, dessen Neubau scheitert oder den die Fuellung sperren wuerde, bleibt
   //    ungefuellt (Grund im Titelstand); nur ein Scheitern der ganzen Veroeffentlichung bricht ab.
   let merged;
@@ -564,6 +612,13 @@ async function runFill({ root = ROOT, out, call, ledger, mode = "incremental", s
     if (!drop.length) break;
     if (round >= 2) throw Error("FILL_MERGE_NOT_STABLE");
   }
+  // Kapitalmassnahmen in die Reihen (auch ungefuellter Titel); Punkte und Segmente bleiben unveraendert.
+  for (const [id, a] of actions) {
+    const one = merged.files.series.get(id) || baseline.series.get(id), long = merged.files.long.get(id) || baseline.long.get(id);
+    merged.files.series.set(id, withActions(one, a.record));
+    merged.files.long.set(id, withActions(long, a.record));
+  }
+  report.jumps = jumpSummary(baseline, merged.files.long);
   report.rows = merged.rows;
   report.titlesFilled = merged.rows.length;
   report.daysFilled = merged.rows.reduce((n, r) => n + r.filled, 0);
@@ -604,7 +659,10 @@ export function markdown(r) {
     `- Titel verweigert: ${Object.entries(r.refusedTitles).map(([k, v]) => `${k} ${v}`).join(", ") || "keine"}`,
     r.preflight ? `- Vorprüfung ohne Abruf: ${r.preflight.selected} ausgewählt, ${r.preflight.passed} abgerufen, übersprungen ${Object.entries(r.preflight.skipped).map(([k, v]) => `${k} ${v}`).join(", ") || "keine"}` : "",
     r.remaining ? `- Verbleibende Lücken (alle freigegebenen Titel): 1 Jahr ${r.remaining.days1Y} Tage bei ${r.remaining.titlesWithGaps1Y} Titeln, ganze Reihe ${r.remaining.daysMax} Tage` : "",
-    "", "Nur Zählungen; keine Fiscal-Kurse oder Rohdaten im Bericht (core/rights/fiscal-display.json)."];
+    r.actions ? `- Kapitalmaßnahmen: ${r.actions.titlesChecked} Titel geprüft, ${r.actions.splits} Splits bei ${r.actions.titlesWithSplits} Titeln, ${r.actions.dividends} Dividenden; verworfen: ${Object.entries(r.actions.rejected).map(([k, v]) => `${k} ${v}`).join(", ") || "keine"}` : "",
+    r.jumps ? `- Kurssprünge über Faktor ${JUMP_FACTOR} (unbereinigt → bereinigt): ${r.jumps.series} → ${r.jumps.seriesAfter} Reihen` : "",
+    ...(r.jumps ? r.jumps.rows.filter((x) => x.splits.length).map((x) => `  - ${x.securityId}: ${x.splits.map((e) => `${e.date} ${e.ratio}`).join(", ")} (Sprünge ${x.before} → ${x.after})`) : []),
+    "", "Nur Zählungen, Daten und Faktoren; keine Fiscal-Kurse oder Rohdaten im Bericht (core/rights/fiscal-display.json)."];
   return L.filter((x) => x !== null).join("\n") + "\n";
 }
 
