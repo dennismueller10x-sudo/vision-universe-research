@@ -266,6 +266,27 @@
     return fertig;
   }
 
+  /**
+   * Eine Boersenreihe in der Anzeigewaehrung ihrer Region, mit allem, was
+   * dafuer geladen sein muss (Europa in Euro, 20.12.2026). Holt die ganze
+   * EZB-Reihe der Notierungswaehrung (lange Zeitraeume reichen ueber die
+   * kurze Startreihe hinaus) und rechnet dann ueber den Vertrag
+   * (layer.regionSeries). Ohne Layer oder Kurse: available false - die
+   * Flaeche bleibt in der Originalwaehrung.
+   */
+  function regionSeries(points, quote, region, opts) {
+    var Registry = VUFx.Registry, unit = Registry && Registry.quoteUnit(quote);
+    var ready = state.booted ? (state.ready || Promise.resolve(state.layer)) : boot({});
+    return Promise.resolve(ready).then(function () {
+      if (!state.layer) return { available: false, reason: "fxLayerUnavailable" };
+      var to = state.layer.displayCurrencyForRegion(region);
+      var need = unit && unit.currency !== to ? [unit.currency, to].filter(function (c) { return c !== "EUR"; }) : [];
+      return Promise.all(need.map(function (c) { return ensureCurrency(c); })).then(function () {
+        return state.layer.regionSeries(points, quote, region, opts);
+      });
+    }).catch(function (err) { log("Umrechnung der Reihe nicht moeglich", err); return { available: false, reason: "fxLayerUnavailable" }; });
+  }
+
   /** Die Quellennennungen der tatsaechlich geladenen Reihen. */
   function attributions() { return Object.keys(state.attributions).sort(); }
 
@@ -279,6 +300,7 @@
     VERSION: VERSION,
     boot: boot,
     ensureCurrency: ensureCurrency,
+    regionSeries: regionSeries,
     hasCurrency: hasCurrency,
     setCurrentRate: setCurrentRate,
     attributions: attributions,

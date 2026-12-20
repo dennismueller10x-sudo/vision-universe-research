@@ -48,6 +48,7 @@ import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const Registry = require(join(ROOT, "quant", "engines", "fx", "currency-registry.js"));
+import { europeTradingCurrencies, EUROPE_CATALOG } from "./lib/europe-trading-currencies.mjs";
 
 const args = new Set(process.argv.slice(2));
 const PUBLISH = args.has("--publish");
@@ -118,6 +119,17 @@ if (existsSync(SERIES_DIR)) {
   }
 }
 
+/* Europa (20.12.2026): die Boersenwaehrungen des Europa-Katalogs sind Handelswaehrungen wie die der US-Reihen. */
+const europe = europeTradingCurrencies(ROOT);
+let europeListings = 0;
+for (const [code, info] of europe) {
+  europeListings += info.count;
+  if (!trading.has(code)) trading.set(code, { count: 0, examples: [] });
+  const entry = trading.get(code);
+  entry.count += info.count;
+  for (const ex of info.examples) if (entry.examples.length < 5) entry.examples.push(ex);
+}
+
 /* Die Paare. Ein Paar entsteht, wenn eine vorkommende Quellwaehrung von
    einer Anzeigewaehrung verschieden ist - der Fast Path braucht keines. */
 const pairs = new Map();
@@ -168,6 +180,10 @@ const report = {
       path: "quant/data/market/discover-series-long/*.json -> currency",
       files: seriesFiles, withoutCurrency: seriesWithoutCurrency,
       distinctCurrencies: trading.size
+    },
+    europeTradingCurrency: {
+      path: EUROPE_CATALOG + " -> securities[].listings[].currency",
+      listings: europeListings, distinctCurrencies: europe.size
     }
   },
   reportingCurrencies: Object.fromEntries([...reporting].sort((a, b) => b[1].count - a[1].count)),

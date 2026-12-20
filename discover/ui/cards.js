@@ -310,7 +310,7 @@
     var host = el("div", { class: opts.klasse || "dx-lazy-media" });
     var ps = card.priceSeries;
     if (card.region === 'EUROPE' && ps && ps.points && D().MicroChart) {
-      var chart = D().MicroChart.renderRange(ps.points, { width: w, height: h, segments: ps.segments, symbol: card.symbol, label: 'Tagesschlusskurse · unbereinigt · ' + card.currency });
+      var chart = D().MicroChart.renderRange(ps.points, { width: w, height: h, segments: ps.segments, symbol: card.symbol, label: 'Tagesschlusskurse · unbereinigt · ' + card.currency + (card.originalCurrency ? ' (umgerechnet aus ' + card.originalCurrency + ')' : '') });
       if (chart) host.appendChild(chart);
       return host;
     }
@@ -514,6 +514,9 @@
             el("span", { class: "dx-poster-sym", text: card.symbol + (card.region === "EUROPE" && card.exchange ? " · " + card.exchange : "") }),
             isNum(preis) ? el("span", { class: "dx-poster-preis" }, [
               document.createTextNode(money(preis, card.asOf, card.region === "EUROPE" ? card.currency : null)),
+              /* Europa in Euro (Owner 20.12.2026): umgerechnete Kurse nennen leise die Börsenwährung. */
+              card.region === "EUROPE" && card.originalCurrency ? el("small", { class: "dx-poster-fx", "data-fx-from": card.originalCurrency, style: "opacity:.7",
+                title: "Umgerechnet aus " + card.originalCurrency + " mit dem EZB-Referenzkurs des Tages", text: " · aus " + card.originalCurrency }) : null,
               altStand ? el("small", { class: "dx-poster-stand", text: " · Stand " + altStand }) : null,
               isNum(change) ? el("i", { class: toneClass(change),
                                         text: pctPoints(change) }) : null

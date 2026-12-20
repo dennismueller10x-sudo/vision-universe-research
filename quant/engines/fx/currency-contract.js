@@ -126,6 +126,16 @@
     }
 
     /**
+     * Eine Boersenreihe in der Anzeigewaehrung IHRER REGION (Europa immer
+     * Euro, Owner 20.12.2026; sonst die gewaehlte). Notierungseinheit wie
+     * an der Boerse (z. B. "GBX"); Umrechnung Punkt fuer Punkt mit dem Kurs
+     * des Tages (engine.convertListingSeries).
+     */
+    function regionSeries(points, quote, region, opts) {
+      return engine.convertListingSeries(points, quote, Registry.displayCurrencyForRegion(region, preference.get()), opts || {});
+    }
+
+    /**
      * Eine Kennzahl - die Klasse entscheidet, ob und wie.
      *
      * Nicht umzurechnende Kennzahlen kommen unveraendert zurueck, nicht
@@ -253,7 +263,8 @@
     return {
       VERSION: VERSION, CONTRACT_VERSION: CONTRACT_VERSION,
       engine: engine, preference: preference,
-      money: money, price: price, series: series, metric: metric,
+      money: money, price: price, series: series, metric: metric, regionSeries: regionSeries,
+      displayCurrencyForRegion: function (region) { return Registry.displayCurrencyForRegion(region, preference.get()); },
       format: Format, registry: Registry, classify: Classifier.classify,
       state: state, attributions: attributions, availability: availability,
       setDisplayCurrency: function (code) { return preference.set(code); },
