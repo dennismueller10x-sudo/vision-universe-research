@@ -61,3 +61,48 @@ test("Werkzeug schreibt nur nach --out und verweigert erzeugte Datenordner", () 
   assert.notEqual(bad.status, 0);
   assert.equal(spawnSync(process.execPath, [tool, "--doc=" + docPath], { encoding: "utf8" }).status, 2);
 });
+
+test("Europa in Euro: Nicht-Euro-Titel über den zentralen FX-Layer umgerechnet, sonst kein halbes Reel", async () => {
+  const { inEuro } = await import("../../../studio/reels/tools/stock_storyboard.mjs");
+  /* FX-Layer als Attrappe mit der Schnittstelle des zentralen Layers (regionSeries): 1 CHF = 1,05 €, ein Tag ohne Kurs. */
+  const fx = { regionSeries: (pts, from) => pts[0][0] === "2026-12-18" && from === "CHF" ? { available: false } : { available: true, points: pts.map(([d, v]) => [d, from === "CHF" ? v * 1.05 : v]) } };
+  const chf = { ...doc, price: { value: 80, date: "2026-12-17", currency: "CHF" }, fundamentals: { units: { revenue: "CHF" }, compare: { rows: [{ metric: "revenue", then: { fy: 2015, end: "2015-12-31", value: 1e10 }, now: { fy: 2025, end: "2025-12-31", value: 2e10 }, change: { pct: 1 } }] } },
+    geschaeftszahlen: { ...doc.geschaeftszahlen, einheit: "chf_m", gewinnTTM: 1000, zeitraum: { bis: "2026-09-30", durch: "FY2026Q3" } } };
+  const e = inEuro(chf, fx);
+  assert.equal(e.doc.price.currency, "EUR");
+  assert.equal(e.doc.price.value, 84);
+  assert.equal(e.doc.geschaeftszahlen.gewinnTTM, 1050);
+  assert.equal(e.doc.geschaeftszahlen.einheit, "eur_m");
+  assert.equal(e.umgerechnet.von, "CHF");
+  assert.equal(buildStoryboard(e.doc, { name: "Beispiel AG" }).data.price.show, "84,00 €");
+  const stale = inEuro({ ...chf, price: { ...chf.price, date: "2026-12-18" } }, fx);
+  assert.equal(stale.umgerechnet, null);
+  assert.match(stale.hinweis, /In CHF belassen: kein EZB-Referenzkurs für Kurs 2026-12-18/);
+  assert.equal(inEuro(doc, fx).doc, doc, "Euro-Titel unverändert");
+});
+
+test("Verlust heißt Verlust (kein fehlender Gewinn), Katalognamen in Großbuchstaben als Eigenname", async () => {
+  const { eigenname } = await import("../../../studio/reels/tools/stock_storyboard.mjs");
+  const r = buildStoryboard({ ...doc, geschaeftszahlen: { ...doc.geschaeftszahlen, gewinnTTM: -412, marge: -0.05, kgvStatus: "NEGATIVE_EARNINGS" } }, { name: "Beispiel SE" });
+  assert.equal(r.ok, true);
+  assert.match(r.script, /Verlust der letzten zwölf Monate: \{vierhundertzwölf Millionen Euro\|\*\*412 Mio\. €\*\*\}/);
+  assert.ok(!/Nettomarge/.test(r.script));
+  assert.equal(r.data.items[0].k, "Verlust, letzte 12 Monate");
+  assert.equal(r.storyboard.wortwahl.ok, true);
+  assert.equal(eigenname("DEUTSCHE BANK AKTIENGESELLSCHAFT"), "Deutsche Bank Aktiengesellschaft");
+  assert.equal(eigenname("SAP SE"), "SAP SE");
+  assert.equal(eigenname("NESTLÉ S.A.", ["NESN.SW", "NESTLÉ S.A.", "Nestlé S.A."]), "Nestlé S.A.");
+  assert.equal(eigenname("INDUSTRIA DE DISEÑO TEXTIL, S.A."), "Industria de Diseño Textil, S.A.");
+});
+
+test("Alle Europa-Titel mit Geschäftszahlen: Storyboard je Titel in Euro oder ein benannter Grund, SAP und Allianz bereit", async () => {
+  const { allEurope } = await import("../../../studio/reels/tools/stock_storyboard.mjs");
+  const all = await allEurope();
+  assert.ok(all.length >= 500, "Europa-Titel mit Geschäftszahlen");
+  for (const x of all) {
+    if (x.result.ok) { assert.equal(x.result.data.currency, "EUR", x.securityId); assert.equal(x.result.storyboard.wortwahl.ok, true, x.securityId); }
+    else assert.ok((x.result.fehlt || []).length > 0, x.securityId);
+  }
+  for (const id of ["ref_SAP_DE_XETR", "ref_ALV_DE_XETR"]) assert.equal(all.find((x) => x.securityId === id).result.ok, true, id);
+  assert.ok(!all.some((x) => x.securityId === "ref_NESN_SW_XSWX"), "Nestlé hat keine Geschäftszahlen: kein Reel statt Platzhalter");
+});

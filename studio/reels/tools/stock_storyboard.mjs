@@ -14,7 +14,7 @@
  * words-estimate.json (geschätzte Wortzeiten, nur für die Vorschau ohne Stimme).
  * Wortwahl: docs/legal/WORTWAHL.md - beschreibend, keine Empfehlung, kein Kursziel, kein Ausblick.
  */
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from "node:fs";
 import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -106,14 +106,16 @@ export function buildStoryboard(doc, meta = {}) {
   const umsatz = (f.compare?.rows || []).find((r) => r.metric === "revenue");
   const fehlt = [];
   if (!umsatz?.then?.value || !umsatz?.now?.value) fehlt.push("Umsatzvergleich (compare.revenue)");
-  if (!(g.gewinnTTM > 0) && g.gewinnTTM !== 0) fehlt.push("Gewinn TTM");
+  if (!Number.isFinite(g.gewinnTTM)) fehlt.push("Gewinn TTM");
   if (!(price.value > 0)) fehlt.push("Schlusskurs");
   if (fehlt.length) return { ok: false, reason: "DATEN_FEHLEN", fehlt };
   const einheit = g.einheit === "eur_m" || g.einheit === "usd_m" ? 1e6 : 1;
   const uThen = betrag(umsatz.then.value, waehrung), uNow = betrag(umsatz.now.value, waehrung);
   const jahre = umsatz.now.fy - umsatz.then.fy, wachstum = prozent(umsatz.change.pct, 0);
-  const gewinn = betrag(g.gewinnTTM * einheit, waehrung);
-  const marge = Number.isFinite(g.marge) ? anteil(g.marge) : null;
+  /* Verlust (Gewinn unter null) heißt Verlust, mit positivem Betrag; die negative Marge entfällt dann. */
+  const verlust = g.gewinnTTM < 0, gewinnWort = verlust ? "Verlust" : "Gewinn";
+  const gewinn = betrag(Math.abs(g.gewinnTTM) * einheit, waehrung);
+  const marge = Number.isFinite(g.marge) && !verlust ? anteil(g.marge) : null;
   const fcf = Number.isFinite(doc.metrics?.f_fcfMargin) ? anteil(doc.metrics.f_fcfMargin) : null;
   const kgv = g.kgvStatus === "CALCULATED" && Number.isFinite(g.kgv) ? { show: zahl(g.kgv), say: sprechZahl(g.kgv) } : null;
   const kurs = betrag(price.value, waehrung);
@@ -124,7 +126,7 @@ export function buildStoryboard(doc, meta = {}) {
   const hw = hookText.replace(/\.$/, "").split(" ");
   s.push(`[[s1]] ${name}: ${hw.slice(0, -1).join(" ")} **${hw.at(-1)}.**`);
   s.push(`[[s2]] [[e:rev]] Umsatz ${jahre === 10 ? "vor zehn Jahren" : "im Geschäftsjahr {" + jahrWort(umsatz.then.fy) + "|" + umsatz.then.fy + "}"}: ${dsl(uThen)}. [[e:rev2]] Im Geschäftsjahr {${jahrWort(umsatz.now.fy)}|${umsatz.now.fy}}: ${dsl(uNow, true)}. [[e:grow]] Das sind ${dsl(wachstum, true)}.`);
-  let s3 = `[[s3]] [[e:i1]] Gewinn der letzten zwölf Monate: ${dsl(gewinn, true)}.`;
+  let s3 = `[[s3]] [[e:i1]] ${gewinnWort} der letzten zwölf Monate: ${dsl(gewinn, true)}.`;
   if (marge) s3 += ` [[e:i2]] Nettomarge: ${dsl(marge)}.`;
   if (fcf) s3 += ` [[e:i3]] Freier Cashflow: ${dsl(fcf)} vom Umsatz.`;
   s.push(s3);
@@ -139,7 +141,7 @@ export function buildStoryboard(doc, meta = {}) {
     `${name} (${ticker}): ${hookText}`,
     "",
     `Umsatz Geschäftsjahr ${umsatz.then.fy}: ${uThen.show} · Geschäftsjahr ${umsatz.now.fy}: ${uNow.show} (${wachstum.show}).`,
-    `Gewinn letzte zwölf Monate (bis ${periode(g.zeitraum?.durch) || "zuletzt"}): ${gewinn.show}` + (marge ? `, Nettomarge ${marge.show}` : "") + (fcf ? `, freier Cashflow ${fcf.show} vom Umsatz` : "") + ".",
+    `${gewinnWort} letzte zwölf Monate (bis ${periode(g.zeitraum?.durch) || "zuletzt"}): ${gewinn.show}` + (marge ? `, Nettomarge ${marge.show}` : "") + (fcf ? `, freier Cashflow ${fcf.show} vom Umsatz` : "") + ".",
     `Schlusskurs ${datum(price.date)}: ${kurs.show}` + (kgv ? `, KGV ${kgv.show} (Kurs / Gewinn je Aktie der letzten zwölf Monate)` : "") + ".",
     "",
     `Quellen: Geschäftszahlen ${quelleZahlen}; Kurs: ${quelleKurs}.`,
@@ -149,7 +151,7 @@ export function buildStoryboard(doc, meta = {}) {
 
   const data = { demo: false, name, ticker, currency: waehrung, index, kicker: `${name} · Geschäftszahlen`, hook: hookText,
     rev: { then: { fy: umsatz.then.fy, v: umsatz.then.value, show: uThen.show }, now: { fy: umsatz.now.fy, v: umsatz.now.value, show: uNow.show }, growth: wachstum.show, years: jahre },
-    items: [{ k: "Gewinn, letzte 12 Monate", v: gewinn.show, s: g.zeitraum?.durch ? "bis " + periode(g.zeitraum.durch) : "" },
+    items: [{ k: gewinnWort + ", letzte 12 Monate", v: gewinn.show, s: g.zeitraum?.durch ? "bis " + periode(g.zeitraum.durch) : "" },
       marge && { k: "Nettomarge", v: marge.show, s: "Gewinn / Umsatz" },
       fcf && { k: "Freier Cashflow", v: fcf.show, s: "vom Umsatz" }].filter(Boolean),
     price: { show: kurs.show, date: datum(price.date) }, kgv: kgv ? kgv.show : null };
@@ -183,6 +185,38 @@ export function estimateWords(script) {
   return gesprochen.split(/\s+/).filter(Boolean).map((w) => { const d = 0.16 + 0.045 * w.length; const r = { word: w, start: +t.toFixed(3), end: +(t + d).toFixed(3) }; t += d + (/[.!?:]$/.test(w) ? 0.28 : 0.06); return r; });
 }
 
+/* Europa in Euro (Owner 20.12.2026: „Europa-Aktien konsequent in Euro“). Nicht-Euro-Titel (CHF, GBX, DKK, SEK, NOK …) werden über den
+   zentralen FX-Layer umgerechnet (products/screener/producer/build-europe.mjs#fxLayer, EZB-Referenzkurs des jeweiligen Tages:
+   Kurs am Kurstag, Umsatz zum Geschäftsjahresende, Gewinn der letzten zwölf Monate zum Ende des Zeitraums). Fehlt ein Tageskurs,
+   bleibt das Reel in der Börsenwährung und das Storyboard nennt den Grund (keine halbe Umrechnung). */
+export function inEuro(doc, fx) {
+  const price = doc.price || {}, cur = price.currency;
+  if (!cur || cur === "EUR") return { doc, umgerechnet: null };
+  const f = doc.fundamentals || {}, g = doc.geschaeftszahlen || {};
+  const fundCur = (f.units && f.units.revenue) || null;
+  const conv = (value, date, from) => {
+    if (!fx || !Number.isFinite(value) || !date) return null;
+    const r = fx.regionSeries([[date, value]], from, "EUROPE");
+    return r && r.available && r.points.length === 1 ? r.points[0][1] : null;
+  };
+  const rev = (f.compare?.rows || []).find((r) => r.metric === "revenue");
+  const einheit = { eur_m: 1e6, chf_m: 1e6, gbx_m: 1e6, sek_m: 1e6, dkk_m: 1e6, nok_m: 1e6, usd_m: 1e6 }[g.einheit] || 1;
+  const kurs = conv(price.value, price.date, cur);
+  const then = rev?.then ? conv(rev.then.value, rev.then.end, fundCur) : null, now = rev?.now ? conv(rev.now.value, rev.now.end, fundCur) : null;
+  const gewinn = conv(g.gewinnTTM * einheit, g.zeitraum?.bis, fundCur);
+  const fehlt = [kurs === null && "Kurs " + price.date, rev && (then === null || now === null) && "Umsatz", Number.isFinite(g.gewinnTTM) && gewinn === null && "Gewinn"].filter(Boolean);
+  if (fehlt.length) return { doc, umgerechnet: null, hinweis: `In ${cur} belassen: kein EZB-Referenzkurs für ${fehlt.join(", ")} (quant/data/market/fx/ecb).` };
+  const kgv = g.kgvStatus === "CALCULATED" && Number.isFinite(g.kgv) ? g.kgv : null; /* Verhältnis, gleich in jeder Währung, solange Kurs und Gewinn umgerechnet sind */
+  const out = JSON.parse(JSON.stringify(doc));
+  out.price = { ...price, value: kurs, currency: "EUR", originalCurrency: cur, originalValue: price.value };
+  if (rev) {
+    const r2 = out.fundamentals.compare.rows.find((r) => r.metric === "revenue");
+    r2.then.value = then; r2.now.value = now; r2.change = { ...r2.change, pct: now / then - 1 }; r2.unit = "EUR";
+  }
+  out.geschaeftszahlen = { ...g, gewinnTTM: gewinn / 1e6, einheit: "eur_m", kgv };
+  return { doc: out, umgerechnet: { von: cur, geschaeftszahlenVon: fundCur, quelle: "EZB-Referenzkurs je Tag (zentraler FX-Layer)" } };
+}
+
 export function loadEurope(securityId, root = ROOT) {
   if (!/^ref_[A-Z0-9_]+$/.test(securityId)) throw Error("UNGUELTIGE_SECURITY_ID");
   const p = join(root, "discover/data/europe/fundamentals", securityId + ".json");
@@ -191,8 +225,39 @@ export function loadEurope(securityId, root = ROOT) {
   const cat = JSON.parse(readFileSync(join(root, "discover/data/europe/catalog.json"), "utf8"));
   const s = (cat.securities || []).find((x) => x.securityId === securityId) || {};
   const l = (s.listings || [])[0] || {};
-  const venue = { XETR: "Xetra", XPAR: "Euronext Paris", XAMS: "Euronext Amsterdam", XSWX: "SIX", XMIL: "Borsa Italiana", XMAD: "BME", XBRU: "Euronext Brüssel", XCSE: "Nasdaq Kopenhagen", XWBO: "Wiener Börse", XSTO: "Nasdaq Stockholm", XLON: "London Stock Exchange", XHEL: "Nasdaq Helsinki", XOSL: "Oslo Børs", XLIS: "Euronext Lissabon" }[l.mic] || l.mic;
-  return { doc, meta: { name: s.name || doc.name, ticker: l.ticker || doc.ticker, indexes: (s.indexes || []).map((i) => i.index), venue } };
+  const venue = VENUE[l.mic] || l.mic;
+  return { doc, meta: { name: eigenname(s.name || doc.name, s.aliases), ticker: l.ticker || doc.ticker, indexes: (s.indexes || []).map((i) => i.index), venue, marketCap: doc.fundamentals?.valuation?.marketCap?.value ?? null } };
+}
+/* Der Europa-Katalog schreibt manche Namen in Großbuchstaben (ANGLO AMERICAN PLC): im Reel als Eigenname, Kürzel bis drei Buchstaben bleiben. */
+export function eigenname(n, aliases = []) {
+  const s = String(n || "");
+  if (s !== s.toUpperCase()) return s;
+  const alias = (aliases || []).find((a) => typeof a === "string" && a !== a.toUpperCase() && !/^[A-Z0-9]+\.[A-Z]+/.test(a));
+  if (alias) return alias;
+  /* Namen nur aus kurzen Wörtern bleiben (SAP SE, BASF SE); sonst: Füllwörter klein (de, et), Kürzel bis drei Buchstaben und
+     Wörter ohne Vokal bleiben groß (SA, LVMH), übrige Wörter groß am Anfang (DEUTSCHE BANK -> Deutsche Bank). */
+  if (!s.split(/\s+/).some((w) => w.replace(/[^\p{L}]/gu, "").length >= 5)) return s;
+  const KLEIN = new Set(["DE", "DU", "DES", "ET", "LA", "LE", "Y", "DI", "DEL", "VAN", "VON", "OF", "AND", "THE", "FOR", "POUR", "UND"]);
+  return s.split(" ").map((w, i) => i > 0 && KLEIN.has(w) ? w.toLowerCase() : w.replace(/[^\p{L}]/gu, "").length <= 3 || !/[AEIOUÄÖÜÉÈ]/.test(w) ? w : w[0] + w.slice(1).toLowerCase()).join(" ");
+}
+const VENUE = { XETR: "Xetra", XPAR: "Euronext Paris", XAMS: "Euronext Amsterdam", XSWX: "SIX", XMIL: "Borsa Italiana", XMAD: "BME", XBRU: "Euronext Brüssel", XCSE: "Nasdaq Kopenhagen", XWBO: "Wiener Börse", XSTO: "Nasdaq Stockholm", XLON: "London Stock Exchange", XHEL: "Nasdaq Helsinki", XOSL: "Oslo Børs", XLIS: "Euronext Lissabon" };
+
+/** Alle Europa-Titel mit Geschäftszahlen (discover/data/europe/fundamentals): Storyboard je Titel, in Euro, ohne zu schreiben. */
+export async function allEurope(root = ROOT) {
+  const { fxLayer } = await import("../../../products/screener/producer/build-europe.mjs");
+  const fx = fxLayer(root), dir = join(root, "discover/data/europe/fundamentals");
+  const cat = JSON.parse(readFileSync(join(root, "discover/data/europe/catalog.json"), "utf8"));
+  const bySec = new Map((cat.securities || []).map((x) => [x.securityId, x]));
+  const out = [];
+  for (const f of readdirSync(dir).filter((x) => /^ref_[A-Z0-9_]+\.json$/.test(x)).sort()) {
+    const securityId = f.slice(0, -5), s = bySec.get(securityId) || {}, l = (s.listings || [])[0] || {};
+    let doc; try { doc = JSON.parse(readFileSync(join(dir, f), "utf8")); } catch { continue; }
+    const meta = { name: eigenname(s.name || doc.name, s.aliases), ticker: l.ticker || doc.ticker, indexes: (s.indexes || []).map((i) => i.index), venue: VENUE[l.mic] || l.mic };
+    const eur = inEuro(doc, fx), r = eur.doc.price?.currency && eur.doc.price.currency !== "EUR" ? { ok: false, reason: "NICHT_IN_EURO", fehlt: ["Euro-Umrechnung"] } : buildStoryboard(eur.doc, meta);
+    if (r.ok) r.storyboard.waehrung = eur.umgerechnet ? { anzeige: "EUR", ...eur.umgerechnet } : { anzeige: r.data.currency, hinweis: eur.hinweis || null };
+    out.push({ securityId, ticker: meta.ticker, name: meta.name, indexes: meta.indexes, marketCap: doc.fundamentals?.valuation?.marketCap?.value ?? null, result: r, umgerechnet: eur.umgerechnet, hinweis: eur.hinweis || null });
+  }
+  return out;
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
@@ -200,8 +265,32 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   if (!args.out) { console.error("--out=<Ordner> fehlt (das Werkzeug schreibt nie ins Repository)"); process.exit(2); }
   const out = resolve(args.out);
   if (out.startsWith(ROOT + "/discover") || out.startsWith(ROOT + "/quant") || out.startsWith(ROOT + "/social/data")) { console.error("Ausgabe nicht in erzeugte Daten"); process.exit(2); }
-  const { doc, meta } = args.security ? loadEurope(String(args.security)) : { doc: JSON.parse(readFileSync(String(args.doc), "utf8")), meta: {} };
+  if (args["alle-europa"]) {
+    /* Alle Europa-Titel mit Geschäftszahlen: je Titel ein Ordner <out>/<securityId>/ und eine Übersicht <out>/europa.json. */
+    const all = await allEurope();
+    mkdirSync(out, { recursive: true });
+    const rows = all.map((x) => ({ securityId: x.securityId, ticker: x.ticker, name: x.name, ok: x.result.ok, fehlt: x.result.fehlt || [], waehrung: x.result.ok ? x.result.data.currency : null, hinweis: x.hinweis }));
+    for (const x of all.filter((y) => y.result.ok)) {
+      const d = join(out, x.securityId); mkdirSync(d, { recursive: true });
+      writeFileSync(join(d, "data.json"), JSON.stringify(x.result.data, null, 1) + "\n");
+      writeFileSync(join(d, "script.txt"), x.result.script);
+      writeFileSync(join(d, "caption.txt"), x.result.caption);
+      writeFileSync(join(d, "storyboard.json"), JSON.stringify(x.result.storyboard, null, 1) + "\n");
+    }
+    writeFileSync(join(out, "europa.json"), JSON.stringify({ schema: "stock-reel-europe-batch-1", dryRun: true, titel: rows.length, ok: rows.filter((r) => r.ok).length, rows }, null, 1) + "\n");
+    console.log(JSON.stringify({ out, titel: rows.length, ok: rows.filter((r) => r.ok).length, inEuro: rows.filter((r) => r.waehrung === "EUR").length }));
+    process.exit(0);
+  }
+  if (args.security && !existsSync(join(ROOT, "discover/data/europe/fundamentals", String(args.security) + ".json"))) {
+    console.error(JSON.stringify({ ok: false, reason: "KEINE_GESCHAEFTSZAHLEN", securityId: String(args.security), hinweis: "Für diese Aktie liegen keine Geschäftszahlen vor; ein Geschäftszahlen-Reel entsteht erst mit Daten." }));
+    process.exit(1);
+  }
+  let { doc, meta } = args.security ? loadEurope(String(args.security)) : { doc: JSON.parse(readFileSync(String(args.doc), "utf8")), meta: {} };
+  let eur = null;
+  if (args.security) { const { fxLayer } = await import("../../../products/screener/producer/build-europe.mjs"); eur = inEuro(doc, fxLayer(ROOT)); doc = eur.doc; }
   const r = buildStoryboard(doc, meta);
+  if (r.ok && eur && !eur.umgerechnet && doc.price?.currency !== "EUR") { console.error(JSON.stringify({ ok: false, reason: "NICHT_IN_EURO", hinweis: eur.hinweis })); process.exit(1); }
+  if (r.ok && eur) r.storyboard.waehrung = eur.umgerechnet ? { anzeige: "EUR", ...eur.umgerechnet } : { anzeige: r.data.currency, hinweis: eur.hinweis || null };
   if (!r.ok) { console.error(JSON.stringify(r)); process.exit(1); }
   mkdirSync(out, { recursive: true });
   writeFileSync(join(out, "data.json"), JSON.stringify(r.data, null, 1) + "\n");
