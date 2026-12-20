@@ -79,6 +79,10 @@ test('ELT5 US unverändert: das Intraday-Gate steht weiter vor den Daten, 1T ent
   assert.match(detail,/if \(europaTag\) eintag = \{ id: "1D", label: "1T", available: true, message: "", europe: true \};/);
   assert.match(detail,/if \(state\.range === "1D"\) \{ if \(eintag\.europe\) zeichneLetzterTag\(state, chartBox, paneHost, controls\); else zeichneIntraday\(state, chartBox, paneHost, controls\); return; \}/);
   assert.match(detail,/function europaWoche\(state\) \{[\s\S]{0,80}state\.detail\.region === "EUROPE"/);
+  // Tageswerte (europe-ohlc-1) aus der Reihe: nur die Zeile des letzten Tages, mit dem Schluss der Reihe; lastSession prüft sie.
+  assert.match(detail,/ohlc: data\.ohlc \|\| null \}/);
+  assert.match(detail,/state\.europeOhlc = loaded\.ohlc \|\| null;/);
+  assert.match(detail,/var bar = zeile \? \{ date: zeile\[0\], open: zeile\[1\], high: zeile\[2\], low: zeile\[3\], close: letzt\[1\] \} : null;/);
   // Der Europa-1T zeichnet keine Linie: keine Pfad-Linie im Tag, nur Kerze/Säule und Schlussmarke.
   const kerze=detail.slice(detail.indexOf('function tagesKerze('),detail.indexOf('function vuZahl('));
   assert.ok(kerze.length>100);
