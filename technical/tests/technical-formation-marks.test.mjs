@@ -70,3 +70,10 @@ test("Entwurf 19.12.: Zeitleiste und Kacheln direkt unter dem Chart, Schrift wä
   assert.match(css, /\.tc-layers \.tc-mu-name\{font-size:calc\(11\.5px \* var\(--k,1\)\)/);
   assert.match(css, /\.tc-pane-svg \.tc-pane-ln\{stroke:#000\}/);
 });
+
+test("Entwurf 19.12.: vier Kacheln 2×2 mit „Chart erklären“, Preisschilder mit Wort", () => {
+  const src = readFileSync(new URL("../app.js", import.meta.url), "utf8");
+  assert.match(src, /class: "tc-mu-tile tc-explain-btn", onclick: startGuide/);
+  assert.match(src, /!VT\.ChartExplain \|\| muTiles \? null/);
+  assert.match(src, /w: L\[1\] === "on" \? "Bestätigung " : "Ungültig "/);
+});

@@ -1854,7 +1854,7 @@
       svg.appendChild(svgEl("rect", { class: "tc-nav-win", x: xq(ia).toFixed(1), y: 1, width: Math.max(4, xq(ib) - xq(ia)).toFixed(1), height: H0 - 2, rx: 4, "vector-effect": "non-scaling-stroke" }));
       var yrs = Math.round((n0 - a0) / 252);
       navStrip.hidden = false;
-      put(navStrip, [svg, el("div", { class: "tc-nav-cap" }, [el("span", { text: (RANGE_WORD[rangeId] || "Ausschnitt") + (K > 1 ? " · wie am Desktop" : "") }), el("span", { text: "Leiste: " + (yrs > 1 ? yrs + " Jahre" : "1 Jahr") + " Verlauf" })])]);
+      put(navStrip, [svg, el("div", { class: "tc-nav-cap" }, [el("span", { text: (RANGE_WORD[rangeId] || "Ausschnitt") + (K > 1 ? " · wie am Desktop" : "") }), el("span", { text: K > 1 ? "Mit zwei Fingern zoomen" : "Leiste: " + (yrs > 1 ? yrs + " Jahre" : "1 Jahr") + " Verlauf" })])]);
     }
     var activeHost = el("div", { class: "vu-chips tc-active" });
     function activeIds() { return Object.keys(simple.ind).filter(function (k) { return simple.ind[k]; }); }
@@ -2091,7 +2091,7 @@
           var ltx = L[1] === "on" ? (up ? "bestätigt über" : "bestätigt unter") : (up ? "ungültig unter" : "ungültig über"), lx0 = Math.min(x0 + 3, right - ltx.length * 5.6 * K - 4);
           var lt = svgEl("text", { class: "tc-mu-lvt tc-mu-tx--" + tone, x: lx0.toFixed(1), y: spot(lx0 + ltx.length * 2.8 * K, y - 4 * K, ltx.length * 5.6 * K).toFixed(1) });
           lt.textContent = ltx; top.appendChild(lt);
-          tags.push({ y: y, v: L[0], k: L[1], tone: tone });
+          tags.push({ y: y, v: L[0], k: L[1], tone: tone, w: L[1] === "on" ? "Bestätigung " : "Ungültig " });
         });
       });
       if (mu52) [[mu52.hi, mu52.hiT, "52W-Hoch ", -1], [mu52.lo, mu52.loT, "52W-Tief ", 1]].forEach(function (a) {
@@ -2106,8 +2106,10 @@
       for (var i = 1; i < tags.length; i++) if (tags[i].y - tags[i - 1].y < 19 * K) tags[i].y = tags[i - 1].y + 19 * K;
       tags.forEach(function (t) {
         var gx = svgEl("g", { class: "tc-mu-tag tc-mu-lv--" + t.k + " tc-mu--" + t.tone });
-        gx.appendChild(svgEl("rect", { x: (right + 2).toFixed(1), y: (t.y - 9 * K).toFixed(1), width: Math.max(40 * K, g.w - right - 4).toFixed(1), height: 18 * K, rx: 9 * K }));
-        var tt = svgEl("text", { x: (right + 8).toFixed(1), y: (t.y + 4 * K).toFixed(1) }); tt.textContent = px(t.v); gx.appendChild(tt); top.appendChild(gx);
+        /* Pille mit Wort und Preis, rechtsbündig an der Achse wie im Entwurf („Bestätigung 133,19“). */
+        var txt = t.w + px(t.v), tw = txt.length * 6.1 * K + 14 * K, tx0 = Math.max(4, g.w - tw - 2);
+        gx.appendChild(svgEl("rect", { x: tx0.toFixed(1), y: (t.y - 9 * K).toFixed(1), width: tw.toFixed(1), height: 18 * K, rx: 9 * K }));
+        var tt = svgEl("text", { x: (tx0 + 7 * K).toFixed(1), y: (t.y + 4 * K).toFixed(1) }); tt.textContent = txt; gx.appendChild(tt); top.appendChild(gx);
       });
       return MU.length ? "Formationen mit ihren Marken laut Methode (bestätigt über/unter, ungültig unter/über), keine Vorhersage"
         : MU_PAST.length ? "blass: zuletzt erkannte Formation, nicht mehr gültig" : null;
@@ -2115,6 +2117,7 @@
     /* Kacheln mit Icons, Erklärung erst im Fenster (Owner 19.12.2026: „große, fette Icons … dann öffnet sich ein Overlay“). */
     var MU_ICON = { gp: [["path", { d: "M12 3v17M6 20h12M3.5 7.5h17" }], ["path", { d: "M6.5 7.5 3.5 14h6zM17.5 7.5 14.5 14h6z" }]],
       pm: [["circle", { cx: 12, cy: 12, r: 8.5 }], ["circle", { cx: 12, cy: 12, r: 4.5 }], ["circle", { cx: 12, cy: 12, r: 1.2, fill: "currentColor" }]],
+      pl: [["path", { d: "M8.5 5.5v13l10-6.5z", fill: "currentColor" }]],
       dr: [["path", { d: "M4 9a8 8 0 0 1 14.5-3.5M20 15a8 8 0 0 1-14.5 3.5" }], ["path", { d: "M19 2.5v3.5h-3.5M5 21.5V18h3.5" }]] };
     function muIcon(k) {
       var s = svgEl("svg", { viewBox: "0 0 24 24", width: 26, height: 26, "aria-hidden": "true", fill: "none", stroke: "currentColor", "stroke-width": 2.1, "stroke-linecap": "round", "stroke-linejoin": "round" });
@@ -2189,13 +2192,16 @@
       MU.forEach(function (f) { turns = turns.concat(muTurns(f)); });
       var t0 = MU[0] ? muTurns(MU[0]) : [], zt = zoneTurns(), subTurns = (t0.length ? t0 : zt).map(function (r) { return r[1]; }).join(" · ");
       turns = turns.concat(zt);
-      muTiles = el("div", { class: "tc-mu-tiles" }, [
+      /* Entwurf 19.12.2026: vier Kacheln 2×2; die vierte ist „Chart erklären“ (bis der KI-Analyst kommt). */
+      var goTile = VT.ChartExplain ? el("button", { type: "button", class: "tc-mu-tile tc-explain-btn", onclick: startGuide }, [el("span", { class: "tc-mu-ic" }, [muIcon("pl")]),
+        el("b", { text: "Chart erklären" }), el("span", { class: "tc-mu-sub", text: "8 Schritte, ohne Vorwissen" }), el("span", { class: "tc-mu-go", "aria-hidden": "true", text: "›" })]) : null;
+      muTiles = el("div", { class: "tc-mu-tiles" + (goTile ? " tc-mu-tiles--4" : "") }, [goTile,
         muTile("gp", "w", "Gegenprobe", MU[0] ? M.plain(MU[0].name) + ": " + (s0 ? s0[1] : "keine Auswertung") : "gerade keine gültige Formation", function () {
           pop("tc-mu-pop", "Gegenprobe", [el("p", { class: "tc-sheet-lead", text: "Was dieselbe Formation bei allen Aktien im letzten Jahr gebracht hat." })].concat(
             MU.length ? MU.map(muCard) : [el("p", { text: "Bei dieser Aktie ist gerade keine Formation gültig." + (f0 ? " Zuletzt erkannt: " + M.plain(f0.name) + " (" + muState(f0) + "). So lief diese Formation bei allen Aktien:" : "") }), f0 ? muCard(f0) : null],
             [el("p", { class: "tc-note", text: muWindow() })]));
         }),
-        muTile("pm", "r", "Preismarken", (marks.length - 1) + " Marken", function () {
+        muTile("pm", "o", "Preismarken", (marks.length - 1) + " Marken", function () {
           var c = S.close[t];
           pop("tc-mu-pop", "Preismarken", [el("dl", { class: "tc-mu-rows tc-mu-marks" }, marks.reduce(function (a, r) {
             return a.concat([el("dt", { class: "tc-mu-mk--" + r[2], text: r[0] }), el("dd", { class: "num", text: px(r[1]) + " $" + (r[2] === "now" ? "" : " · " + muSigned(r[1] / c - 1)) })]);
@@ -2394,7 +2400,7 @@
       if (guide.saved) { LAYER_KEYS.forEach(function (k) { simple[k] = guide.saved[k]; }); guide.saved = null; }
       put(guideHost, ""); syncTogs(); draw();
     }
-    var explainBtn = X.st.frozenSince || !VT.ChartExplain ? null : el("button", { type: "button", class: "tc-explain-btn", onclick: startGuide }, [el("span", { "aria-hidden": "true", text: "▶" }),
+    var explainBtn = X.st.frozenSince || !VT.ChartExplain || muTiles ? null : el("button", { type: "button", class: "tc-explain-btn", onclick: startGuide }, [el("span", { "aria-hidden": "true", text: "▶" }),
       el("span", {}, [el("b", { text: "Chart erklären" }), el("small", { text: "In 8 einfachen Schritten, ohne Vorwissen" })])]);
     var RSI_HELP = "Schwung: wie stark der Kurs zuletzt gestiegen oder gefallen ist. Fachleute messen das mit dem RSI (0 bis 100); über 70 gilt als „überkauft“, unter 30 als „überverkauft“.";
     /* Klickentwurf Modul-Aktienseiten (#modul-technical, Owner 17.11.2026): Urteilskachel, Kursverlauf, drei Sätze als Karussell,
