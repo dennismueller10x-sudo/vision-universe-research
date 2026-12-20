@@ -1871,7 +1871,7 @@
       var box = host.querySelector(".qc-box"); if (box && panes.previousSibling !== box) box.parentNode.insertBefore(panes, box.nextSibling);
       return missing.length ? "Ohne Hoch, Tief und Volumen nicht rechenbar" + (daily ? "" : " im Wochenchart") + ": " + missing.join(", ") : "";
     }
-    /* Volumen als Balken (Tag grün/rot nach Schluss gegen Vortag), dazu der Schnitt der letzten 50 Tage bzw. 10 Wochen;
+    /* Volumen als Balken (Plus-Tag lime, Minus-Tag grau; Technical bleibt ohne Rot/Grün, Browser-QA), dazu der Schnitt der letzten 50 Tage bzw. 10 Wochen;
        Kopf: letzter Wert und Verhältnis zum Schnitt in Worten. */
     function volPane(g, daily) {
       var src = daily ? H : W; if (!src || !src.volume || !src.volume.some(isNum)) return null;
