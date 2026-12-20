@@ -50,7 +50,7 @@ jobs:
           BUDGET: ${{ inputs.budget }}
           MODUS: ${{ inputs.modus }}
           TICKERS: ${{ inputs.tickers }}
-          KEYS: ${{ inputs.keys }}
+          COMPANY_IDS: ${{ inputs.keys }}
         run: |
           set -euo pipefail
           if [ -z "${FIRECRAWL_API_KEY:-}" ]; then echo "::error::FIRECRAWL_API_KEY secret is not configured"; exit 1; fi
@@ -60,7 +60,7 @@ jobs:
                     cat "$RUNNER_TEMP/fiscal/summary.md" >> "$GITHUB_STEP_SUMMARY"; exit 0 ;;
             plausibel) node scripts/firecrawl/europe-plausibility.mjs --out="$RUNNER_TEMP/plausi" --budget="$BUDGET" ${TICKERS:+--tickers="$TICKERS"}
                     cat "$RUNNER_TEMP/plausi/summary.md" >> "$GITHUB_STEP_SUMMARY"; exit 0 ;;
-            schluessel) node scripts/firecrawl/fiscal-key-probe.mjs --out="$RUNNER_TEMP/probe" --budget="$BUDGET" --keys="$KEYS"
+            schluessel) node scripts/firecrawl/fiscal-key-probe.mjs --out="$RUNNER_TEMP/probe" --budget="$BUDGET" --keys="$COMPANY_IDS"
                     cat "$RUNNER_TEMP/probe/summary.md" >> "$GITHUB_STEP_SUMMARY"; exit 0 ;;
             *) script=scripts/firecrawl/fiscal-sample-test.mjs ;;
           esac
