@@ -111,6 +111,19 @@
       (own !== null && own < req ? '<span class="vs-nh-z"><b>Im Altersvorsorgedepot: ' + eurN(own) + ' Eigenanteil</b><span>den Rest legt der Staat als Zulage dazu</span></span>' : "") +
       foot;
   };
+  VS.startHero = function (rule) {
+    var pl = VS.state.plan, m = pl.monthly || 0, start = "2027-01-01", today = new Date().toISOString().slice(0, 10);
+    var days = Math.ceil((Date.parse(start) - Date.parse(today)) / 864e5);
+    var pill = days > 1 ? "Startet in " + days + " Tagen · 1. Januar 2027" : days === 1 ? "Startet morgen · 1. Januar 2027" : "Seit 1. Januar 2027";
+    var z = rule && V.Funding ? V.Funding.altersvorsorgedepot(rule, { ownContribution: m * 12 }) : null, mf = (rule && rule.maximumFunding) || {};
+    var req = VS.currentPlan().scenarios[1].requiredMonthly;
+    return '<span class="vs-st-pill">' + pill + '</span>' +
+      '<span class="vsp-num vs-nh-n">' + (z ? eurN(z.total) : "…") + '</span>' +
+      '<h1 class="vsp-lage vs-nh-h">Zulage vom Staat im Jahr</h1>' +
+      '<span class="vsp-sm vsp-mut vsp-b7">bei ' + eurN(m) + ' eigener Sparrate im Monat' + (mf.childAllowancePerChildPerYear ? ', plus bis zu ' + eurN(mf.childAllowancePerChildPerYear) + ' je Kind' : "") + '</span>' +
+      '<span class="vs-st-go"><a class="vs-st-a" href="#/plan"><small>Wie viel muss ich sparen?</small><b>' + (isFinite(req) && req > 0 ? eurN(Math.ceil(req / 5) * 5) + ' im Monat' : "Planer") + ' ›</b></a>' +
+      '<a class="vs-st-a" href="#/etfs"><small>Welche ETFs gibt es?</small><b>ETF-Charts ›</b></a></span>';
+  };
   VS.heroRules = function () {
     if (heroRule) return Promise.resolve(heroRule);
     return VS.rules().then(function (rs) { heroRule = V.Funding.selectRule(rs, "DE-ALTERSVORSORGEDEPOT", "2027-01-01") || null; return heroRule; }).catch(function () { return null; });
@@ -120,10 +133,12 @@
     var p = VS.currentPlan(), base = p.scenarios[1], cur = done ? 2 : 1;
     var path = []; for (var y = 0; y <= p.years; y++) path.push(M.inflationAdjustedValue(M.futureValue({ start: pl.start, lumpSum: pl.lumpSum, monthly: pl.monthly, years: y, annualReturn: base.annualReturn, annualCost: pl.cost }).nominal, y, pl.inflation));
     var att = base.goalAttainment;
-    var head = '<header class="vs-intro vsp-head"><a class="vsp-tile vsp-tap vsp-markt" href="#/plan">' +
-      '<span class="vsp-eb">' + (done ? "Dein Plan" : "Beispielrechnung") + ' · ' + F.eur(pl.monthly) + ' im Monat</span>' +
-      '<span class="vs-nh" id="vs-home-nh">' + VS.needHero(p, base) + '</span>' +
-      '<span class="vsp-mline">' + VS.area(path, 402, 56) + '</span></a>' +
+    /* Start eigene Kopfkachel (Owner 20.12.2026: „Start und Planer sehen gleich aus“): der Start zeigt das Altersvorsorgedepot
+       (Starttermin, Zulage zur eigenen Sparrate) und führt in Planer und ETFs; die nötige Sparrate steht nur im Planer. */
+    var head = '<header class="vs-intro vsp-head"><div class="vsp-tile vsp-markt vs-st">' +
+      '<span class="vsp-eb">Altersvorsorgedepot</span>' +
+      '<span class="vs-st-in" id="vs-home-nh">' + VS.startHero(null) + '</span>' +
+      '<span class="vsp-mline">' + VS.area(path, 402, 56) + '</span></div>' +
       '<p class="vsp-cap">' + VS.bsp("Beispielrechnung") + ' <span>Rechnen, verstehen, anfangen. Ohne Produktverkauf, mit amtlichen Regeln.</span></p></header>';
     /* Beispielrechnung: drei Kacheln wie „Heute im Markt“ (Zahl 34 px, Säulen; die Basis neongrün). */
     var reals = p.scenarios.map(function (s) { return s.real; });
@@ -143,7 +158,7 @@
     var hero = '<div class="vsp-px vsp-sect"><a class="vsp-tile vsp-tap vsp-lime" href="#/start"><span class="vsp-eb">Neu hier?</span><span class="vsp-num vsp-limet">Mit 10&nbsp;€ im Monat anfangen</span><span class="vsp-sm vsp-b7">6 Fragen, 3 Minuten. Mit Beispielrechnung, ETF und Förderung.</span><span class="vsp-btn vsp-btn--bk">Los geht’s</span></a></div>';
     var funding = '<section id="vs-home-fd">' + VS.sh("Was der Staat ab 2027 dazulegt", "#/foerderung", "Förderung") + '<div class="vsp-px vsp-today"><div class="vsp-tile vsp-stat"><span class="vsp-num">…</span></div><div class="vsp-tile vsp-stat"><span class="vsp-num">…</span></div><div class="vsp-tile vsp-stat"><span class="vsp-num">…</span></div></div></section>';
     var etfs = '<section id="vs-home-world">' + VS.sh("Die großen Indizes", "#/etfs", "Alle ETFs") + '<div class="vsp-px"><div class="vsp-tile vsp-list"><div class="vs-loading">ETF-Verzeichnis wird geladen …</div></div></div></section>';
-    if (!heroRule) VS.heroRules().then(function (rl) { var el = document.getElementById("vs-home-nh"); if (rl && el) el.innerHTML = VS.needHero(p, base); });
+    VS.heroRules().then(function (rl) { var el = document.getElementById("vs-home-nh"); if (rl && el) el.innerHTML = VS.startHero(rl); });
     var root = VS.render(head + calc + way + hero + funding + etfs,
       { dm: [["Beispielrechnung", "Planer-Formel mit " + (done ? "deinen gespeicherten Angaben" : "Standardannahmen") + ": " + F.eur(pl.monthly) + " im Monat, " + F.eur(pl.start) + " Startvermögen, Kosten " + F.pct(pl.cost, 2) + ", Inflation " + F.pct(pl.inflation, 1) + ", Szenarien 3 / 5 / 7 % pro Jahr vor Kosten. Heutige Kaufkraft: was das Geld nach Inflation heute wert wäre. Der Bogen zeigt, welchen Teil der Lücke zwischen Rente und Wunsch das Vermögen im mittleren Szenario deckt; die Fläche den Verlauf bis zum Rentenbeginn. Keine Prognose."]] });
 

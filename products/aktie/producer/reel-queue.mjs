@@ -94,9 +94,30 @@ export function plan(n = 150, opts = {}) {
   return { aufraeumen: weg, recherche: rest.slice(0, n), offen: rest.length };
 }
 
+/* Europa (Owner 20.12.2026: deutsche und europäische Aktien „genau wie die US-Aktien“): Titel mit Geschäftszahlen aus Fiscal.ai
+   (discover/data/europe/fundamentals) bekommen das datengetriebene Geschäftszahlen-Reel (studio/reels/tools/stock_storyboard.mjs,
+   Vorlage aktie-geschaeftszahlen, in Euro). Reihenfolge wie bei den US-Aktien: größter Börsenwert zuerst. bereit = Storyboard ohne
+   Lücke und in Euro; sonst der Grund (z. B. „Euro-Umrechnung“, solange der EZB-Kurs des Kurstags fehlt). Schreibt nichts.
+   Aufruf: node products/aktie/producer/reel-queue.mjs --europa [--n 20] [--json] */
+export async function europa({ root = ROOT } = {}) {
+  const { allEurope } = await import("../../../studio/reels/tools/stock_storyboard.mjs");
+  return (await allEurope(root)).map((x) => ({ securityId: x.securityId, ticker: x.ticker, name: x.name, indexes: x.indexes, marketCap: x.marketCap || 0,
+    bereit: x.result.ok === true, fehlt: x.result.ok ? [] : x.result.fehlt || [x.result.reason], hinweis: x.hinweis, href: "/discover/#/s/EUROPE/" + encodeURIComponent(x.securityId) }))
+    .sort((a, b) => b.bereit - a.bereit || b.marketCap - a.marketCap || a.ticker.localeCompare(b.ticker));
+}
+
 const MAIN = process.argv[1] === fileURLToPath(import.meta.url), ARG = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? +process.argv[i + 1] : d; };
 const mrd = (x) => x ? (x / 1e9).toFixed(1).replace(".", ",") + " Mrd. $" : "ohne Börsenwert";
-if (MAIN && process.argv.includes("--plan")) {
+if (MAIN && process.argv.includes("--europa")) {
+  /* EZB-Kurse wie die Aktienseite aus dem Datenzweig (fxReference); ohne Netz bleibt der Stand im Arbeitsbaum. */
+  if (!process.env.CI && !process.env.VU_FX_OHNE_ABRUF) (await import("../../../products/screener/producer/build-europe.mjs")).fetchDataBranch(ROOT);
+  const n = ARG("--n", 20), all = await europa(), bereit = all.filter((r) => r.bereit);
+  if (process.argv.includes("--json")) console.log(JSON.stringify({ titel: all.length, bereit: bereit.length, naechste: all.slice(0, n) }, null, 1));
+  else {
+    console.log(all.length + " Europa-Aktien mit Geschäftszahlen, " + bereit.length + " bereit für das Geschäftszahlen-Reel (in Euro). Die nächsten " + n + ":");
+    for (const r of all.slice(0, n)) console.log(r.ticker.padEnd(10) + r.name + (r.indexes.length ? " (" + r.indexes[0] + ")" : "") + ", " + (r.marketCap ? (r.marketCap / 1e9).toFixed(1).replace(".", ",") + " Mrd." : "ohne Börsenwert") + (r.bereit ? "" : " – fehlt: " + r.fehlt.join(", ")));
+  }
+} else if (MAIN && process.argv.includes("--plan")) {
   const p = plan(ARG("--n", 150));
   if (process.argv.includes("--json")) console.log(JSON.stringify(p, null, 1));
   else {

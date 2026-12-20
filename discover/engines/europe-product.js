@@ -144,7 +144,7 @@
         scores:{leadership:null,momentum:null,relativeStrength:null,breakout:null},ranks:{},
         cardFundamentals:i.cardFundamentals||{status:'MISSING',metrics:[],marketCap:null},homeCardQuality:i.homeCardQuality||{},fundamentals:{available:false,message:'Für dieses Wertpapier liegen noch keine vollständig geprüften und zugeordneten Fundamentaldaten vor.'},
         technicalIntelligence:{layers:{}},quantAvailable:false,technicalAvailable:false,quantMessage:QUANT_MISSING,technicalMessage:TECHNICAL_MISSING,
-        why:[],indexMemberships:[],readiness:r,discoveryEligible:true,asOf:price.date,priceBasis:price.basis,basisLabel:basisLabel(price.basis)+(eur?' · '+convertedLabel(eur.originalCurrency):''),
+        why:[],indexMemberships:[],readiness:r,discoveryEligible:true,asOf:price.date,priceBasis:price.basis,basisLabel:(data.chart.data.splitAdjusted?'split-bereinigt':basisLabel(price.basis))+(eur?' · '+convertedLabel(eur.originalCurrency):''),
         ...(eur?{originalCurrency:eur.originalCurrency,fxConversion:copy(eur.fx),nativeClose:{date:native.date,value:native.close,currency:i.currency}}:{}),
         priceSeries:Object.assign({status:'CALCULATED',source:'vu-core-europe',priceSeriesType:price.basis,range:'1Y',asOf:price.date},eur?{currency}:{},{points:copy(points),segments:copy(segments)}),
         chartStatus:r.CHART,freshness:r.discoverFreshness||price.freshness,sessionLag:r.sessionLag??null,provenance:price.provenance,privatePreview,
@@ -171,7 +171,8 @@
         /* Kennzahlen, Klartext und Indizes wie auf der US-Seite (nur die Aktienseite; Karten und Listen bleiben unverändert). */
         const eur=await view(found.data),base=projection(found.data,eur),E=detailEngine();
         let data=base;
-        if(E&&typeof E.enrich==='function'){try{data=E.enrich(base,{points:eur?eur.points:found.data.chart.data.points,provenance:found.data.chart.data.provenance||null,indexes:Array.isArray(indexes[id])?indexes[id]:[]});}catch(_){data=base;}}
+        const bench=typeof opts.benchmark==='function'?await opts.benchmark().then(b=>b&&b.benchmark==='DAX'&&Array.isArray(b.points)?b.points:null,()=>null):null;
+        if(E&&typeof E.enrich==='function'){try{data=E.enrich(base,{points:eur?eur.points:found.data.chart.data.points,benchmark:bench,provenance:found.data.chart.data.provenance||null,indexes:Array.isArray(indexes[id])?indexes[id]:[]});}catch(_){data=base;}}
         return available(data,found.data.price.date);
       }
       const notice=await anyAdmitted()?await withheld(id):null;return notice?Object.assign(found,{reason:blocked.has(id)?'PUBLICATION_BLOCKED':found.reason,withheld:notice}):found;

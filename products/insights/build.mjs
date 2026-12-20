@@ -78,7 +78,8 @@ export function datenBox(t, a) {
   const kacheln = [
     [`Schlusskurs ${datumDE(d.kursStand).slice(0, 6)}`, de(d.kurs, 2) + '&nbsp;' + (eu ? ZEICHEN[w] || w : '$'), d.r12m == null ? '' : pill(d.r12m, pct(d.r12m) + ' in 12&nbsp;Monaten'), 'gross'],
     [jung ? `Abstand zum Hoch seit ${datumDE(d.serie[0][0]).slice(0, 6)}` : 'Abstand zum 52-Wochen-Hoch', hoch == null ? null : pct(hoch), ''],
-    ...(eu && v?.index ? [[`${esc(v.index)}-Werte im Schnitt, 12&nbsp;Monate`, v.r12m == null ? 'keine Daten' : pct(v.r12m), v.r12m == null ? '' : '<em>gleich gewichtet, nicht der Indexstand</em>']] : []),
+    ...(eu && v?.art === 'DAX_ETF_PROXY' ? [['Gegenüber dem DAX, 12&nbsp;Monate', v.relativ12m == null ? 'keine Daten' : pct(v.relativ12m), v.r12m == null ? '' : `<em>DAX ${pct(v.r12m)} (ETF EXS1)</em>`]]
+      : eu && v?.index ? [[`${esc(v.index)}-Werte im Schnitt, 12&nbsp;Monate`, v.r12m == null ? 'keine Daten' : pct(v.r12m), v.r12m == null ? '' : '<em>gleich gewichtet, nicht der Indexstand</em>']] : []),
     ['Marktwert', d.marktwert == null ? null : geld(d.marktwert, w), ''],
     ['Umsatz, letzte 4 Quartale', d.umsatzTTM == null ? null : geld(d.umsatzTTM, w), d.wachstum == null ? '' : pill(d.wachstum, pct(d.wachstum))],
     ['Nettomarge', d.nettomarge == null ? null : prozent(d.nettomarge), ''],

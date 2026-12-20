@@ -53,8 +53,37 @@
     QUARTER_ONLY: "QUARTER_ONLY",
     /* Juengstes Geschaeftsjahr aelter als zwei Jahre (Fundamentals.staleness): keine Auskunft ueber heute.
        Audit 08.12.2026: MS zeigte FY2014 als Zahlen mit KGV zum heutigen Kurs, WFC FY2019 (308 Titel). */
-    STALE_FUNDAMENTALS: "STALE_FUNDAMENTALS"
+    STALE_FUNDAMENTALS: "STALE_FUNDAMENTALS",
+    /* Europa (20.12.2026): Ausschuettungen eines Geschaeftsjahrs, nach dessen Ende schon die naechste Saison vorbei ist
+       (dividendePeriodeVeraltet). Die Rendite steht dann nur noch als dividendenRenditeVeraltet mit Zeitraum da. */
+    DIVIDEND_PERIOD_STALE: "DIVIDEND_PERIOD_STALE"
   };
+
+  /* Dividendenrendite Europa (20.12.2026, MBG.DE 11,7 %): "gezahlte Dividende" der Kapitalflussrechnung im Geschaeftsjahr
+     N sind die Ausschuettungen WAEHREND N - bei Jahreszahlern die Dividende fuer N-1 (Hauptsaison April bis Juni). Die
+     Rendite traegt deshalb ihren Zeitraum (dividendenZeitraum: GJ oder zwoelf Monate). Liegt der Kurstag mehr als 180 Tage
+     nach dem Ende dieses Geschaeftsjahrs, ist die naechste Saison vorbei und noch nicht in den Daten: die Zahl ist eine
+     Ausschuettung alt (Mercedes: 4,30 EUR aus dem Fruehjahr 2025 gegen den Kurs von Dezember 2026). Dann Status
+     DIVIDEND_PERIOD_STALE, dividendenRendite null (Verbraucher ohne Statuspruefung, etwa Vorsorge, sehen nichts), und
+     die Aktienseite zeigt den Wert als dividendenRenditeVeraltet ausdruecklich als veraltet. Zwoelfmonats-Dividenden aus
+     Quartalen (Abbildung 1.2.0) veralten so nicht. */
+  var DIVIDENDE_SAISON_TAGE = 180;
+  function dividendePeriodeVeraltet(fyEnde, preisDatum) {
+    var a = Date.parse(fyEnde), c = Date.parse(preisDatum);
+    if (isNaN(a) || isNaN(c)) return false;
+    return (c - a) / 864e5 > DIVIDENDE_SAISON_TAGE;
+  }
+  /* Zeitraum an eine berechnete Rendite schreiben und Veraltetes umsetzen (Abruf und Reindex). */
+  function dividendeVerorten(g, dz, preisDatum) {
+    if (!g || g.dividendenRenditeStatus !== STATUS.CALCULATED || !dz) return g;
+    g.dividendenZeitraum = dz;
+    if (dz.art === "GJ" && dividendePeriodeVeraltet(dz.bis, preisDatum)) {
+      g.dividendenRenditeVeraltet = g.dividendenRendite;
+      g.dividendenRendite = null;
+      g.dividendenRenditeStatus = STATUS.DIVIDEND_PERIOD_STALE;
+    }
+    return g;
+  }
 
   function isNum(v) { return typeof v === "number" && Number.isFinite(v); }
   function round(v, n) {
@@ -325,6 +354,11 @@
        Dieselbe Waehrungsregel wie beim KGV. */
     var divRow = jahr("dividends_paid", latestFy);
     var divRendite = null, divStatus = STATUS.SOURCE_MISSING;
+    /* Europa: Zwoelfmonats-Dividenden aus Quartalen gehen vor; sonst Geschaeftsjahr mit Zeitraum (dividendeVerorten). */
+    var divZeitraum = divRow ? { art: "GJ", fy: latestFy, bis: divRow.end } : null;
+    if (opt.preisWaehrung && basis === "TTM" && ttm.dividends_paid && isNum(ttm.dividends_paid.v)) {
+      divRow = ttm.dividends_paid; divZeitraum = { art: "TTM", bis: ttm.dividends_paid.end };
+    }
     if (divRow && fremd) {
       divStatus = fremdGrund;
     } else if (divRow && isNum(opt.preis) && isNum(aktien) && aktien > 0 && opt.preis > 0) {
@@ -365,6 +399,10 @@
     /* Nur wo sie den Grund traegt: Titel mit US-Berichten bleiben Byte fuer
        Byte, wie sie waren. */
     if (fremd && waehrung && waehrung !== preisWaehrung) ergebnis.berichtswaehrung = waehrung;
+    /* Europa (20.12.2026): die Berichtswaehrung steht immer dran, auch wenn sie der Kurswaehrung gleicht. Sonst las die
+       Aktienseite (discover/ui/detail.js, "sonst Euro") Lonza-Zahlen in CHF als Euro. US (ohne opt.preisWaehrung): unveraendert. */
+    else if (opt.preisWaehrung && waehrung) ergebnis.berichtswaehrung = waehrung;
+    if (opt.preisWaehrung) dividendeVerorten(ergebnis, divZeitraum, opt.preisDatum);
     return ergebnis;
   }
 
@@ -382,7 +420,8 @@
   var api = {
     ENGINE_VERSION: ENGINE_VERSION, STATUS: STATUS,
     ausSecFakten: ausSecFakten, ausConsumerBundle: ausConsumerBundle, leer: leer, berichtswaehrung: berichtswaehrung,
-    zwoelfMonate: zwoelfMonate, wachstum: wachstum
+    zwoelfMonate: zwoelfMonate, wachstum: wachstum,
+    dividendePeriodeVeraltet: dividendePeriodeVeraltet, dividendeVerorten: dividendeVerorten
   };
 
   if (isNode) module.exports = api;
