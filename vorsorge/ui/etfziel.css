@@ -253,3 +253,10 @@
 .ez-pc .ez-pf{grid-template-columns:1fr 1fr;gap:3px 4px}
 .ez-pc .ez-pf>span{flex-direction:row;justify-content:space-between;align-items:baseline;gap:4px;padding:2px 5px}
 .ez-pc .ez-pf b{font-size:12px}
+/* Kontrast (VU3-Regression, 4,5:1): Grautöne und Farben in den Chart-Kacheln dunkler im Hellmodus */
+:root:not([data-theme=dark]) .ez-pc__vv small,:root:not([data-theme=dark]) .ez-pf small,:root:not([data-theme=dark]) .ez-pc__t,:root:not([data-theme=dark]) .ez-rowo{color:#4d5157}
+:root[data-theme=dark] .ez-pc__vv small,:root[data-theme=dark] .ez-pf small,:root[data-theme=dark] .ez-pc__t,:root[data-theme=dark] .ez-rowo{color:#b3b8bf}
+:root:not([data-theme=dark]) .ez-pf b.up,:root:not([data-theme=dark]) .ez-pc__v.up{color:#1f5c00}
+:root:not([data-theme=dark]) .ez-pf b.dn{color:#a8231b}
+.ez-pf>span.is-k{background:rgba(127,127,127,.12)}
+:root:not([data-theme=dark]) .ez-pc__v.dn{color:#a8231b}
