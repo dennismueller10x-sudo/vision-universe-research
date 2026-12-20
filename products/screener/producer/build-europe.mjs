@@ -14,6 +14,7 @@ const require = createRequire(import.meta.url);
 const Calendar = require('../../../core/europe-exchange-calendar.js');
 const Metrics = require('../../../screener/europe-close-metrics.js');
 const Fx = require('../../../quant/engines/fx/index.js');
+const Adjust = require('../../../core/europe-price-adjustment.js');
 
 export const SCHEMA = 'vu-screener-europe-1';
 const FIELDS = ['price', 'r1m', 'r3m', 'r6m', 'r1y', 'fromHigh52w', 'vsSma50', 'coverage1y'];
@@ -55,7 +56,8 @@ export async function buildEurope({ root = process.cwd() } = {}) {
     if (!path) continue;
     const series = await json(path);
     if (series.securityId !== s.securityId || series.currency !== l.currency || (series.quoteUnit && series.quoteUnit !== l.currency)) continue;
-    let points = series.points || [], currency = l.currency, originalCurrency = null;
+    // Splits aus den abgeleiteten Kapitalmassnahmen (core/europe-price-adjustment.js, Faktoren nur ueber return-series.js#splitFactors).
+    let points = Adjust.adjust(series.points || [], null, series.corporateActions).points, currency = l.currency, originalCurrency = null;
     if (currency !== 'EUR') {
       const eur = fx ? fx.regionSeries(points, currency, 'EUROPE') : null;
       if (eur && eur.available && eur.points.length === points.length) { points = eur.points; originalCurrency = eur.quoteUnit || currency; currency = eur.displayCurrency; converted++; }

@@ -10,13 +10,60 @@
   "display": true,
   "commercial": true,
   "attributionRequired": false,
-  "dataPaths": ["STANDARDIZED_FINANCIAL_STATEMENTS"],
+  "dataPaths": [
+    "STANDARDIZED_FINANCIAL_STATEMENTS"
+  ],
   "permittedUse": "NORMALIZED_PRODUCT_DISPLAY",
   "rawRedistribution": false,
-  "products": ["Discover Europe (Aktienseite: Fundamentals, Hook, Geschaeftszahlen, Kennzahlen f_*)"],
+  "products": [
+    "Discover Europe (Aktienseite: Fundamentals, Hook, Geschaeftszahlen, Kennzahlen f_*)"
+  ],
   "scope": "Derived display projection per European security (discover/data/europe/fundamentals/<securityId>.json), produced by scripts/firecrawl/europe-fundamentals.mjs. Provider responses and the intermediate normalized bundle stay in the run's memory; they are never written, committed or uploaded as Actions artifacts (the repository and its artifacts are public).",
   "ownerStatement": "Fiscal.ai ueber Firecrawl Alexandria als Quelle fuer europaeische Fundamentaldaten freigegeben (Owner 19.12.2026); ersetzt fuer diesen Zweck die Regel 'keine weiteren Datenanbieter' vom 05.11.2026.",
   "evidenceLimit": "Owner decision recorded from the instruction of 19.12.2026 together with the provider's published Schedule D; this registry does not claim an independently negotiated contract.",
-  "excluded": ["Provider RAW responses", "normalized intermediate bundles", "API credentials", "bulk dataset redistribution", "AI training", "Actions artifacts with provider values"],
-  "schedulesEnabled": false
+  "excluded": [
+    "Provider RAW responses",
+    "normalized intermediate bundles",
+    "API credentials",
+    "bulk dataset redistribution",
+    "AI training",
+    "Actions artifacts with provider values"
+  ],
+  "schedulesEnabled": false,
+  "derivedAnalytics": {
+    "permitted": true,
+    "decidedAt": "2026-12-20",
+    "evidenceRef": "vu-rights-derived-analytics-owner-2026-12-20",
+    "products": [
+      "Quant",
+      "Technical",
+      "Elliott",
+      "Supertrader",
+      "Screener",
+      "Watchlist",
+      "Mein-Dashboard",
+      "Split- und Dividendenbereinigung"
+    ],
+    "scope": "Abgeleitete Kennzahlen und Ereignisse in der eigenen App (Renditen, Scores, Signale, Split- und Dividendenereignisse aus dem Verhältnis zu Marketstack). Grundlage bleibt die Lizenz oben: Anzeige und Nutzung in der eigenen Anwendung.",
+    "conditions": [
+      "Keine Fiscal-Rohwerte oder -Kurse in Repository, Bericht oder Actions-Artefakt; veröffentlicht werden nur abgeleitete Werte (Datum, Faktor, Kennzahl).",
+      "Keine Bereitstellung der Rohdaten als Datensatz.",
+      "Keine systematische Speicherung über den Betrieb der Anwendung hinaus.",
+      "Keine Verwendung für KI-/ML-Training."
+    ],
+    "registry": "core/rights/derived-analytics.json"
+  },
+  "ownerDecisions": [
+    {
+      "date": "2026-12-19",
+      "topic": "Fiscal.ai über Firecrawl Alexandria als Quelle für europäische Fundamentaldaten",
+      "quote": "Fiscal.ai ueber Firecrawl Alexandria als Quelle fuer europaeische Fundamentaldaten freigegeben (Owner 19.12.2026); ersetzt fuer diesen Zweck die Regel 'keine weiteren Datenanbieter' vom 05.11.2026."
+    },
+    {
+      "date": "2026-12-20",
+      "topic": "Marketstack- und Fiscal-Daten auch für Quant, Technical, Elliott, Supertrader und Co.",
+      "quote": "Und natürlich, dass du Marketing und Fiskaldaten auch für die Quant-Technik, Elliott Supertrader und Co. verwenden, wieso auch nicht. Das ist ja nicht verboten.",
+      "note": "„Marketing“ meint Marketstack."
+    }
+  ]
 }

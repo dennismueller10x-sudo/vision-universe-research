@@ -73,7 +73,7 @@
         let catalog=await read(manifest.catalog);
         validateCatalog(manifest,catalog);
         await loadScript('/core/identity.js');await loadScript('/core/client.js');
-        await loadScript('/core/europe-discover-eligibility.js');await loadScript('/core/europe-session-proof.js');await loadScript('/core/europe-market-data.js');
+        await loadScript('/core/europe-discover-eligibility.js');await loadScript('/core/europe-session-proof.js');await loadScript('/quant/engines/return-series.js');await loadScript('/core/europe-price-adjustment.js');await loadScript('/core/europe-market-data.js');
         const calendar=await read(manifest.calendar);catalog=root.VUCore.EuropeSessionProof.refreshCatalog(catalog,calendar,{now:new Date().toISOString()});
         const Core=root.VUCore.EuropeMarketData,cache=new Map(),logoCache=new Map();
         const usClient=root.VUDiscover.usMarketDataClient||root.VUCore.Client.create({load:path=>root.QuantShell.loadJSON(path),universeId:'US_REAL'});

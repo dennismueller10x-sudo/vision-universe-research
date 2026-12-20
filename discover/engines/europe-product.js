@@ -143,7 +143,7 @@
         scores:{leadership:null,momentum:null,relativeStrength:null,breakout:null},ranks:{},
         cardFundamentals:i.cardFundamentals||{status:'MISSING',metrics:[],marketCap:null},homeCardQuality:i.homeCardQuality||{},fundamentals:{available:false,message:'Für dieses Wertpapier liegen noch keine vollständig geprüften und zugeordneten Fundamentaldaten vor.'},
         technicalIntelligence:{layers:{}},quantAvailable:false,technicalAvailable:false,quantMessage:QUANT_MISSING,technicalMessage:TECHNICAL_MISSING,
-        why:[],indexMemberships:[],readiness:r,discoveryEligible:true,asOf:price.date,priceBasis:price.basis,basisLabel:basisLabel(price.basis)+(eur?' · '+convertedLabel(eur.originalCurrency):''),
+        why:[],indexMemberships:[],readiness:r,discoveryEligible:true,asOf:price.date,priceBasis:price.basis,basisLabel:(data.chart.data.splitAdjusted?'split-bereinigt':basisLabel(price.basis))+(eur?' · '+convertedLabel(eur.originalCurrency):''),
         ...(eur?{originalCurrency:eur.originalCurrency,fxConversion:copy(eur.fx),nativeClose:{date:native.date,value:native.close,currency:i.currency}}:{}),
         priceSeries:Object.assign({status:'CALCULATED',source:'vu-core-europe',priceSeriesType:price.basis,range:'1Y',asOf:price.date},eur?{currency}:{},{points:copy(points),segments:copy(segments)}),
         chartStatus:r.CHART,freshness:r.discoverFreshness||price.freshness,sessionLag:r.sessionLag??null,provenance:price.provenance,privatePreview,
