@@ -159,13 +159,15 @@ test('append-only refresh keeps every old price, binds the new calendar and pass
   for(const [d,c]of days){const r=byDay.get(d);assert.equal(r[1],+(c*0.995).toFixed(4));assert.equal(r[2],+(c*1.01).toFixed(4));assert.equal(r[3],+(c*0.98).toFixed(4));}
   assert.deepEqual(one.points.filter(p=>p[0]<oldLong.points.at(-1)[0]),oldOne.points.filter(p=>p[0]>=one.points[0][0]&&p[0]<oldLong.points.at(-1)[0]),'alte Schlusskurse byte-gleich');
   const y=await client.getPriceSeries(ref,{range:'1Y'});assert.deepEqual(y.data.ohlc.rows,one.ohlc.rows,'der Client reicht die Tageswerte durch');
-  const m=await client.getPriceSeries(ref,{range:'MAX'});assert.equal(m.data.ohlc,null,'die lange Reihe trägt keine Tageswerte');
+  const m=await client.getPriceSeries(ref,{range:'MAX'});
+  assert.equal(m.data.ohlc,null,'die lange Reihe trägt keine Tageswerte');
  }finally{await rm(out,{recursive:true,force:true});await rm(priv,{recursive:true,force:true});}
 });
 
 test('Lauf ohne neue Sitzung: die geprüfte Überlappung trägt nur Eröffnung/Hoch/Tief nach, die Schlussreihe bleibt byte-gleich',async()=>{
  const b=await base(),out=await mkdtemp(join(tmpdir(),'eu-refresh-')),priv=await mkdtemp(join(tmpdir(),'eu-refresh-private-'));
- const rhm='ref_RHM_DE_XETR',last=b.catalog.securities.find(s=>s.securityId===rhm).listings[0].discoverChart.lastDate;
+ // Eine Xetra-Aktie mit dem jüngsten Schluss (aus dem Katalog bestimmt, kein fester Wert).
+ const xetra=b.catalog.securities.filter(s=>s.listings[0].mic==='XETR'),last=xetra.map(s=>s.listings[0].discoverChart.lastDate).sort().at(-1),rhm=xetra.find(s=>s.listings[0].discoverChart.lastDate===last).securityId;
  // Am Tag nach dem letzten Schluss, vor der nächsten Sitzung (Wochenende oder früher Morgen): keine neue abgeschlossene Sitzung.
  const next=Calendar.sessions('XETR',last,new Date(Date.parse(last)+10*86400000).toISOString().slice(0,10)).find(x=>x.date>last);
  const now=new Date(Date.parse(next.date+'T06:00:00Z')).toISOString();
