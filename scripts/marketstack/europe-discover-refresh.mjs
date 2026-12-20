@@ -55,6 +55,7 @@ export const REFRESH_LIMITS=Object.freeze({defaultMaxCredits:1000,hardCap:1800,m
 // made to read the quota: the first billed /eod response carries it.
 export const DELISTING_NOTICES='providers/marketstack/europe-delisting-notices.json';
 export const QUOTA_POLICY=Object.freeze({minRemaining:5000});
+export const TIME_BUDGET_REASON='TIME_BUDGET_REACHED';
 // Deterministic provider rejection: Marketstack answers HTTP 422
 // no_valid_symbols_provided for a symbol it does not serve. Repeating the
 // request the next day (or in the retry pass) only costs credits. The evidence
@@ -195,7 +196,11 @@ export function scheduleDecision({manifest,catalog,now,plannedCredits,minRemaini
 }
 
 /** Authenticated collection; RAW bytes and the credit ledger stay private. */
-export async function collect({operations,apiKey,fetchImpl,privateDir,maxCredits,sleep,minRemaining=QUOTA_POLICY.minRemaining,maxPages=REFRESH_LIMITS.maxPagesPerListing,runId='europe-discover-refresh'}){
+/** Bounded provider collection. `deadline` (epoch ms, optional): once passed,
+ * no further operation is started; the rest end as TIME_BUDGET_REACHED (not
+ * attempted, no credit, no retry) so that the caller can still publish what
+ * was collected. `onProgress` receives counts only (never provider data). */
+export async function collect({operations,apiKey,fetchImpl,privateDir,maxCredits,sleep,minRemaining=QUOTA_POLICY.minRemaining,maxPages=REFRESH_LIMITS.maxPagesPerListing,runId='europe-discover-refresh',deadline=null,clock=Date.now,onProgress=null}){
  if(!apiKey||typeof apiKey!=='string')throw Error('MARKETSTACK_API_KEY_NOT_CONFIGURED');
  const out=privateRoot(privateDir);if(existsSync(join(out,'credits.json')))throw Error('REFRESH_RUN_REENTRY_REFUSED');
  mkdirSync(join(out,'raw'),{recursive:true,mode:0o700});
@@ -211,8 +216,9 @@ export async function collect({operations,apiKey,fetchImpl,privateDir,maxCredits
  // One bounded retry pass for transient provider failures (each retry is
  // reserved against the same credit cap; fatal account errors stop the run;
  // a deterministic 422 no_valid_symbols_provided is not retried).
- let pending=operations;
- for(let pass=0;pass<=REFRESH_LIMITS.retryPasses&&pending.length&&!terminal;pass++){
+ let pending=operations,timeBudgetHit=false;const total=operations.length;
+ const report=()=>{if(!onProgress)return;const st=budget.status(),v=[...results.values()];onProgress({done:results.size,total,ok:v.filter(x=>x.ok).length,failed:v.filter(x=>!x.ok&&!x.notAttempted).length,notAttempted:v.filter(x=>x.notAttempted).length,requests:st.requests,reservedCredits:st.estimatedCredits,quotaRemaining:usage.quotaRemaining});};
+ for(let pass=0;pass<=REFRESH_LIMITS.retryPasses&&pending.length&&!terminal&&!timeBudgetHit;pass++){
  if(pass&&sleep)await sleep(5000);else if(pass)await new Promise(r=>setTimeout(r,5000));
  const failed=[];
  for(const op of pending){
@@ -222,15 +228,21 @@ export async function collect({operations,apiKey,fetchImpl,privateDir,maxCredits
   if(!terminal&&usage.quotaRemaining!==null&&usage.quotaRemaining-remainingOps<minRemaining)terminal='QUOTA_RESERVE_REACHED';
   remainingOps--;
   if(terminal){results.set(op.securityId,{ok:false,reason:terminal});continue;}
+  if(deadline!==null&&clock()>=deadline){timeBudgetHit=true;results.set(op.securityId,{ok:false,reason:TIME_BUDGET_REASON,notAttempted:true});report();continue;}
   const res=await api.getHistoricalEOD(op.listing,{from:op.from,to:op.to,limit:1000,maxPages});
-  if(!res.ok){const reason=(res.reason||'REQUEST_FAILED')+(res.providerErrorType?':'+res.providerErrorType:'')+(res.status?':HTTP'+res.status:'');if(FATAL.includes(res.reason))terminal=res.reason;else if(res.providerErrorType!==KNOWN_INVALID_POLICY.providerErrorType)failed.push(op);results.set(op.securityId,{ok:false,reason,attempts:pass+1});continue;}
-  const responses=current.map(c=>c.meta),observations=res.data.map(o=>{const page=current.find(c=>Array.isArray(c.body?.data)&&c.body.data.some(r=>hash(r)===hash(o.raw)));if(!page)throw Error('RAW_NORMALIZED_OBSERVATION_BINDING');return {...o,provenance:{rawResponseId:page.meta.id,rawSha256:page.meta.sha256,normalizedSha256:hash(res.data),responses}};});
-  results.set(op.securityId,{ok:true,complete:res.complete===true,observations,responses,attempts:pass+1});
+  if(!res.ok){const reason=(res.reason||'REQUEST_FAILED')+(res.providerErrorType?':'+res.providerErrorType:'')+(res.status?':HTTP'+res.status:'');if(FATAL.includes(res.reason))terminal=res.reason;else if(res.providerErrorType!==KNOWN_INVALID_POLICY.providerErrorType)failed.push(op);results.set(op.securityId,{ok:false,reason,attempts:pass+1});report();continue;}
+  // Bind every normalized observation to the first raw page carrying the same
+  // row (one hash per row and one of the whole series; was quadratic in the
+  // history length: ~85 s per 4,200-row history, run 50615258474).
+  const responses=current.map(c=>c.meta),normalizedSha256=hash(res.data),pageOf=new Map();
+  for(const c of current)if(Array.isArray(c.body?.data))for(const r of c.body.data){const k=hash(r);if(!pageOf.has(k))pageOf.set(k,c);}
+  const observations=res.data.map(o=>{const page=pageOf.get(hash(o.raw));if(!page)throw Error('RAW_NORMALIZED_OBSERVATION_BINDING');return {...o,provenance:{rawResponseId:page.meta.id,rawSha256:page.meta.sha256,normalizedSha256,responses}};});
+  results.set(op.securityId,{ok:true,complete:res.complete===true,observations,responses,attempts:pass+1});report();
  }
  pending=failed;remainingOps=failed.length;
  }
  const status=budget.status();budget.close();
- const summary={requests:status.requests,reservedCredits:status.estimatedCredits,...usage.summary(),minQuotaRemaining:minRemaining,terminalReason:terminal,responses:sequence};
+ const summary={requests:status.requests,reservedCredits:status.estimatedCredits,...usage.summary(),minQuotaRemaining:minRemaining,terminalReason:terminal,responses:sequence,...(timeBudgetHit?{timeBudgetReached:true}:{})};
  writeFileSync(join(out,'summary.json'),JSON.stringify(summary)+'\n',{mode:0o600});
  return {results,summary};
 }
