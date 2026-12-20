@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const file = path.resolve(process.argv[2] || '');
@@ -31,8 +32,44 @@ function fonds(t) {
   return null;
 }
 
+// Europa (Owner 20.12.2026: deutsche und europäische Aktien „genau wie die US-Aktien“): Kürzel mit Börsensuffix (ALV.DE, NESN.SW)
+// ohne US-Aktiendatei. Kurs und Kursveränderung in Euro aus dem Screener-Europa-Universum (products/screener/producer/build-europe.mjs,
+// zentraler FX-Layer), Geschäftszahlen aus der Europa-Aktiendatei (Fiscal.ai), Vergleich mit den DAX-Werten bzw. dem nationalen
+// Leitindex (core/europe-stock-brief.js: gleich gewichteter Durchschnitt, nicht der Indexstand). Fehlendes bleibt null („keine Daten“).
+const istEuropa = (t) => /\.[A-Z]{1,3}$/.test(t) && !has(`discover/data/stocks/US_REAL/${t}.json`);
+let europa = null;
+async function europaDaten(t) {
+  if (!europa) {
+    const { buildEurope, fxLayer } = await import('../screener/producer/build-europe.mjs');
+    const Brief = createRequire(import.meta.url)('../../core/europe-stock-brief.js');
+    const u = await buildEurope({ root });
+    europa = { u, Brief, ix: Brief.indexRows(u.rows), fx: fxLayer(root) };
+  }
+  const { u, Brief, ix, fx } = europa, row = Brief.resolve(ix, t);
+  if (!row) throw Error(`${t}: keine Europa-Aktie im Universum (discover/data/europe)`);
+  const fp = `discover/data/europe/fundamentals/${row.securityId}.json`, doc = has(fp) ? J(fp) : null;
+  const b = Brief.brief(row, doc, u.rows), f = b.fundamentals, ref = b.reference;
+  const sp = ['series-long', 'series'].map((d) => `discover/data/europe/${d}/${row.securityId}.json`).find(has);
+  let pts = sp ? J(sp).points : [];
+  if (b.converted && fx) { const c = fx.regionSeries(pts, b.originalCurrency, 'EUROPE'); pts = c && c.available && c.points.length === pts.length ? c.points : []; }
+  const p100 = (v) => (v == null ? null : r(v / 100));
+  return {
+    name: row.name === row.name.toUpperCase() ? Brief.shortName(row.name) : row.name, region: 'EUROPE', securityId: row.securityId, waehrung: b.currency, ...(b.converted ? { originalWaehrung: b.originalCurrency } : {}),
+    boerse: Brief.venue(row.mic), indizes: b.indexes, kursStand: b.asOf, kurs: b.price, r1m: p100(b.r1m), r12m: p100(b.r1y), abstandHoch: p100(b.fromHigh52w),
+    kgv: f.available ? f.pe : null, kuv: null, wachstum: f.available ? r(f.revenueGrowth) : null, nettomarge: f.available ? r(f.netMargin) : null, fcfMarge: f.available ? r(f.fcfMargin) : null,
+    marktwert: f.available && f.currency === 'EUR' ? f.marketCap : null, umsatzTTM: f.available && f.currency === 'EUR' ? f.revenueTTM : null, ttmBis: f.available ? f.ttmThrough : null, fundStand: f.available ? f.asOf : null,
+    zahlenQuelle: f.available ? f.source : null, zahlenWaehrung: f.available ? f.currency : null,
+    gesundheit: (doc?.fundamentals?.health?.categories || []).map((c) => [c.label.replace('Profitabilitaet', 'Profitabilität'), c.grade]),
+    vergleich: ref.available ? { index: ref.index, r1m: p100(ref.r1m), r12m: p100(ref.r1y), werte: ref.members, methode: ref.method } : { index: ref.index, r1m: null, r12m: null, werte: 0, methode: null },
+    rs: null, trend: null, trendStand: null,
+    logo: b.logoKey && has(`discover/logos/files/${b.logoKey}.png`) ? `/discover/logos/files/${b.logoKey}.png` : null,
+    serie: pts.slice(-130).map(([dt, v]) => [dt, r(v, 2)]), fonds: null,
+  };
+}
+
 A.daten = { commit: execSync('git rev-parse HEAD', { cwd: root }).toString().trim(), aktien: {} };
 for (const t of A.ticker) {
+  if (istEuropa(t)) { A.daten.aktien[t] = await europaDaten(t); continue; }
   const d = J(`discover/data/stocks/US_REAL/${t}.json`), mt = d.metrics, f = d.fundamentals || {};
   const pts = J(`quant/data/market/discover-series/${d.securityId}.json`).points;
   const sh = `technical/data/stock/${t.slice(0, 2)}.json`, ts = has(sh) ? J(sh).stocks[t] : null;

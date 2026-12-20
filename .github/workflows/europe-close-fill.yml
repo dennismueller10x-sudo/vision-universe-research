@@ -7,6 +7,16 @@
 # 1 Credit je Titel. Zeitplan (woechentlich, inkrementell: nur Titel mit neuen oder offenen Luecken) ueber den
 # Cloudflare-Wecker (core/registry/schedule.json); an/aus ueber das Feld "enabled" des Eintrags (Job zeitplan-schalter; frueher Repo-Variable).
 # Gleiche Concurrency-Gruppe wie der Tagesrefresh: beide schreiben dieselbe Veroeffentlichung, nie gleichzeitig.
+#
+# Zweiter Preisweg (Owner 20.12.2026, scripts/firecrawl/europe-fiscal-close-source.mjs): deutsche Indexmitglieder, deren
+# Xetra-Linie Marketstack nicht liefert, haben Fiscal-Tagesschluesse als Reihenquelle. Marketstack bleibt die Kursquelle:
+#   - mode fiscal-admission (nur von Hand): Marketstack-Aufnahme der fehlenden Indexmitglieder (belegt HTTP 422), dann
+#     einmalig die Fiscal-Historie (1 Credit je Titel);
+#   - jeder Lauf: zuerst die Marketstack-Pruefung aller Fiscal-Titel (/eod, bei 422 Ticker-Suche mit ISIN-Bindung);
+#     liefert Marketstack, wird sofort umgeschaltet;
+#   - incremental (woechentlich): danach die Fiscal-Titel aktualisieren (1 Credit je Titel), aus demselben Monatsdeckel
+#     wie die Lueckenfuellung. Kein Tageslauf, keine Nebenwerte.
+# Firecrawl bleibt im Free-Tarif (1.000 Credits/Monat): Geschaeftszahlen 500 + Luecken inkl. dieser Titel 300.
 name: Europa-Kursluecken (Fiscal.ai)
 run-name: ${{ inputs.zeitplan && format('{0} · Takt {1}', github.workflow, inputs.zeitplan) || '' }}
 on:
@@ -17,9 +27,9 @@ on:
         type: string
         default: ''
       mode:
-        description: 'sample (nur die genannten Ticker) oder incremental (Titel mit neuen/offenen Luecken)'
+        description: 'sample (nur die genannten Ticker), incremental (Titel mit neuen/offenen Luecken, dazu Fiscal-Titel) oder fiscal-admission (fehlende Indexmitglieder ueber Fiscal, einmalig)'
         type: choice
-        options: [sample, incremental]
+        options: [sample, incremental, fiscal-admission]
         default: sample
       tickers:
         description: 'Nur bei sample: Ticker mit Komma, z. B. SAP.DE,ALV.DE'
@@ -98,16 +108,43 @@ jobs:
         with:
           node-version: '22'
       - name: Tests
-        run: node --test scripts/firecrawl/tests/europe-close-fill.test.mjs scripts/firecrawl/tests/europe-close-fill-preflight.test.mjs
+        run: node --test scripts/firecrawl/tests/europe-close-fill.test.mjs scripts/firecrawl/tests/europe-close-fill-preflight.test.mjs scripts/firecrawl/tests/europe-fiscal-close-source.test.mjs
       # Plan mit Vorpruefung ohne Anbieter (Kalenderbindung, Anzeigefenster, Freigabe-Tore mit Probefuellung im Speicher):
-      # scheitert sie, bricht der Lauf hier ab, vor dem Schluessel und vor dem ersten Credit.
+      # scheitert sie, bricht der Lauf hier ab, vor dem Schluessel und vor dem ersten Credit (Marketstack wie Fiscal).
       - name: Plan
+        if: env.MODE != 'fiscal-admission'
         run: |
           set -euo pipefail
           node scripts/firecrawl/europe-close-fill.mjs --dry-run --mode="$MODE" --tickers="$TICKERS" --scope="$SCOPE" --budget="$BUDGET" --monthly-cap="$MONTHLY_CAP"
+      # Dasselbe fuer den Fiscal-Preisweg (fiscal-admission und Wochenstand): XETR-Kalenderbindung und Freigabe-Tor der
+      # Veroeffentlichung ohne neue Titel; scheitert es, wuerde der Fiscal-Schritt erst nach dem Abruf scheitern.
+      - name: Plan Fiscal-Preisweg (Vorpruefung ohne Anbieter)
+        if: env.MODE != 'sample'
+        run: |
+          set -euo pipefail
+          if [ "$MODE" = "fiscal-admission" ]; then kind=admission; else kind=refresh; fi
+          node scripts/firecrawl/europe-fiscal-close-source.mjs "$kind" --dry-run --budget=20 --monthly-cap="$MONTHLY_CAP"
+      # Marketstack-Pruefung (Owner 20.12.2026): Fiscal-Titel und, bei fiscal-admission, fehlende Indexmitglieder zuerst bei
+      # Marketstack anfragen; ein Titel, den Marketstack liefert, wird dort aufgenommen bzw. sofort umgeschaltet.
+      - name: Marketstack-Pruefung (Fiscal-Titel, fehlende Indexmitglieder)
+        id: marketstack
+        if: env.DRY_RUN != 'true' && env.MODE != 'sample'
+        env:
+          MARKETSTACK_API_KEY: ${{ secrets.MARKETSTACK_API_KEY }}
+        run: |
+          set -euo pipefail
+          due="$(node scripts/firecrawl/europe-fiscal-close-source.mjs due-marketstack)"
+          if [ "$MODE" = "fiscal-admission" ]; then missing="$(node scripts/firecrawl/europe-fiscal-close-source.mjs missing)"; due="$(printf '%s,%s' "$due" "$missing" | sed 's/^,//;s/,$//')"; fi
+          if [ -z "$due" ]; then echo "Keine Fiscal-Titel und keine fehlenden Indexmitglieder"; exit 0; fi
+          if [ -z "${MARKETSTACK_API_KEY:-}" ]; then echo "::error::MARKETSTACK_API_KEY secret is not configured"; exit 1; fi
+          node scripts/marketstack/europe-discover-publication.mjs admission --out discover/data/europe --privateDir "${RUNNER_TEMP}/vu-fiscal-ms-private" --maxCredits 200 --isins "$due" --replaceFiscal true --reportPath "${RUNNER_TEMP}/fiscal-ms-check.json"
+          node -e 'const r=require(process.argv[1]),nl=String.fromCharCode(10);const l=["### Marketstack-Pruefung","","Aufgenommen/umgeschaltet: "+((r.admitted||[]).map(a=>a.securityId).join(", ")||"keine"),"Weiter nicht bei Marketstack: "+((r.rejected||[]).map(x=>x.isin+" "+x.reason).join("; ")||"keine")];console.log(l.join(nl));require("fs").appendFileSync(process.env.GITHUB_STEP_SUMMARY,l.join(nl)+nl);' "${RUNNER_TEMP}/fiscal-ms-check.json"
+      - name: Remove private provider responses
+        if: always()
+        run: rm -rf -- "${RUNNER_TEMP}/vu-fiscal-ms-private"
       - name: Abruf, Umrechnung und Neubau der Veroeffentlichung
         id: lauf
-        if: env.DRY_RUN != 'true'
+        if: env.DRY_RUN != 'true' && env.MODE != 'fiscal-admission'
         env:
           FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
         run: |
@@ -115,11 +152,26 @@ jobs:
           if [ -z "${FIRECRAWL_API_KEY:-}" ]; then echo "::error::FIRECRAWL_API_KEY secret is not configured"; exit 1; fi
           node scripts/firecrawl/europe-close-fill.mjs --mode="$MODE" --tickers="$TICKERS" --scope="$SCOPE" --budget="$BUDGET" --monthly-cap="$MONTHLY_CAP" --report="$RUNNER_TEMP/europe-close-fill.md" --ledger-out="$RUNNER_TEMP/europe-close-fill-ledger.json"
           cat "$RUNNER_TEMP/europe-close-fill.md" >> "$GITHUB_STEP_SUMMARY"
+      # Fiscal-Titel: einmalige Historie (fiscal-admission) oder Wochenstand (incremental), gemeinsamer Monatsdeckel.
+      - name: Fiscal-Preisweg (Indexmitglieder ohne Marketstack)
+        id: fiscal
+        if: env.DRY_RUN != 'true' && env.MODE != 'sample' && steps.marketstack.outcome == 'success' && (env.MODE == 'fiscal-admission' || steps.lauf.outcome == 'success')
+        env:
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "${FIRECRAWL_API_KEY:-}" ]; then echo "::error::FIRECRAWL_API_KEY secret is not configured"; exit 1; fi
+          if [ "$MODE" = "fiscal-admission" ]; then kind=admission; else kind=refresh; fi
+          node scripts/firecrawl/europe-fiscal-close-source.mjs "$kind" --budget=20 --monthly-cap="$MONTHLY_CAP" --report="$RUNNER_TEMP/europe-fiscal-source.md"
+          cat "$RUNNER_TEMP/europe-fiscal-source.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Zentrale Logos in den Europa-Katalog (Erzeuger, ohne Anfrage)
+        if: steps.fiscal.outcome == 'success' || steps.marketstack.outcome == 'success' && steps.lauf.outcome != 'failure'
+        run: node scripts/marketstack/europe-discover-publication.mjs logos --out discover/data/europe
       - name: Globale Suche und Startseite aus der neuen Veroeffentlichung (Erzeuger)
-        if: steps.lauf.outcome == 'success'
+        if: steps.lauf.outcome == 'success' || steps.fiscal.outcome == 'success'
         run: node scripts/discover/global-search-index.mjs
       - name: Pruefung der Veroeffentlichung gegen die Uhr
-        if: steps.lauf.outcome == 'success'
+        if: steps.lauf.outcome == 'success' || steps.fiscal.outcome == 'success'
         env:
           EUROPE_LIVE_CALENDAR_CHECK: '1'
         run: |
@@ -128,7 +180,7 @@ jobs:
           node scripts/marketstack/europe-discover-check.mjs
       - name: Commit der Anzeige-Reihen
         id: commit
-        if: steps.lauf.outcome == 'success' && github.ref == 'refs/heads/main'
+        if: (steps.lauf.outcome == 'success' || steps.fiscal.outcome == 'success') && github.ref == 'refs/heads/main'
         # Wie der Tagesrefresh: GLOBAL.json und home.json werden nach jedem Neuaufsetzen aus dem zusammengefuehrten
         # Baum neu gebaut (Vertrag GS).
         env:

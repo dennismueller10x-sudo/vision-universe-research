@@ -90,9 +90,9 @@ test('scheduled path: one faulty stock is isolated as BLOCKED, all others are ad
   const r=await R.refreshPublication({delistingNoticesPath:null,root,out,privateDir:join(priv,'run'),now,apiKey:'test-key',scheduled:true,reprobeKnownInvalid:true,fetchImpl:transport(b.catalog,{now,conflict:new Set([conflict]),calls}),sleep:async()=>{}});
   const extra=stillUnsafe(r.blocked,exempt);assert.equal(r.failure,null);assert.equal(r.admitted,N-1-extra.length);assert.deepEqual(without(r.blocked,extra).map(x=>x.securityId),[conflict]);
   // Billing comes through the real client (providers/marketstack/client.js reads x-increment-usage / x-quota-*).
-  assert.equal(r.run.requests,N);assert.equal(r.run.actualBilledCredits,N);assert.equal(r.run.quota.remaining,90000-N);assert.equal(r.run.scheduled,true);
+  const M=N-b.catalog.securities.filter(R.isFiscalCloseSource).length;assert.equal(r.run.requests,M);assert.equal(r.run.actualBilledCredits,M);assert.equal(r.run.quota.remaining,90000-M);assert.equal(r.run.scheduled,true);
   const manifest=JSON.parse(await readFile(join(out,'manifest.json'),'utf8'));
-  assert.equal(manifest.refresh.schedule,true);assert.equal(manifest.refresh.actualBilledCredits,N);assert.equal(manifest.refresh.quota.remaining,90000-N);assert.equal(manifest.refresh.quota.limit,100000);
+  assert.equal(manifest.refresh.schedule,true);assert.equal(manifest.refresh.actualBilledCredits,M);assert.equal(manifest.refresh.quota.remaining,90000-M);assert.equal(manifest.refresh.quota.limit,100000);
   const mx=stillUnsafe(manifest.publication.blocked,exempt);assert.equal(manifest.publication.admitted,N-1-mx.length);assert.deepEqual(without(manifest.publication.blocked,mx).map(x=>x.securityId),[conflict]);
   // The next scheduled check on the same evening refuses a second run without a request.
   assert.equal(R.scheduleDecision({manifest,catalog:b.catalog,now,plannedCredits:N}).reason,'ALREADY_REFRESHED_AFTER_TODAYS_CLOSE');

@@ -91,7 +91,9 @@ test("Monatsdeckel: Credits gescheiterter Laeufe zaehlen (Nachtrag 50644541690, 
     assert.equal(f.credits, 277);
     const recorded = (b.manifest.fill?.recordedFailedRuns || []).includes(f.runId), before = b.manifest.fill?.creditsByMonth?.["2026-12"] || 0;
     const dry = await run({ root: ROOT, out: join(ROOT, "discover/data/europe"), baseline: b, call: async () => ({}), ledger: { budget: 1, used: 0, calls: 0, fatal: null }, mode: "sample", tickers: ["SAP.DE"], now: "2026-12-21T22:30:00Z", monthlyCap: 10000, dryRun: true });
-    assert.equal(dry.monthSpentBefore, before + (recorded ? 0 : 277), "the failed run counts against the December cap");
+    // Gemeinsamer Monatsdeckel mit dem Fiscal-Preisweg (manifest.fiscalSource.creditsByMonth).
+    const fiscalSpent = b.manifest.fiscalSource?.creditsByMonth?.["2026-12"] || 0;
+    assert.equal(dry.monthSpentBefore, before + fiscalSpent + (recorded ? 0 : 277), "the failed run counts against the December cap");
     // Ein Lauf, der nach Abrufen scheitert, nennt seine Credits.
     const ledger = { budget: 5, used: 0, calls: 0, fatal: null };
     await assert.rejects(run({ root: ROOT, out: join(tmp, "x"), baseline: b, call: async () => { ledger.used += 1; ledger.calls += 1; throw Error("SIMULATED_CRASH"); }, ledger, mode: "sample", tickers: ["SAP.DE"], now, monthlyCap: 10000 }),
@@ -108,4 +110,20 @@ test("Monatsdeckel: Credits gescheiterter Laeufe zaehlen (Nachtrag 50644541690, 
     const again = await loadBaseline(ROOT, out);
     assert.deepEqual(again.catalog, b.catalog, "only manifest.fill changes");
   } finally { await rm(tmp, { recursive: true, force: true }); }
+});
+
+test("Vorpruefung auch fuer den Fiscal-Preisweg (fiscal-admission und Wochenstand): Kalenderbindung und Freigabe-Tor vor dem ersten Credit", async () => {
+  const { fiscalPreflight } = await import("../europe-fiscal-close-source.mjs");
+  const { MEMBERS_PATH } = await import("../../marketstack/europe-index-members.mjs");
+  const b = await base(), now = nowOf(b), members = JSON.parse(await readFile(join(ROOT, MEMBERS_PATH), "utf8"));
+  const ok = fiscalPreflight({ baseline: b, members, now });
+  assert.equal(ok.abort, null); assert.ok(["CURRENT", "PUBLISHED_ENTRY_REPRODUCED"].includes(ok.calendar));
+  // Vor dem Tagesrefresh (alter Hash, Sitzungen reproduziert): gebunden ueber den veroeffentlichten Eintrag.
+  assert.equal(fiscalPreflight({ baseline: beforeDailyRefresh(b), members, now }).calendar, "PUBLISHED_ENTRY_REPRODUCED");
+  // XETR-Eintrag weicht von den Regeln ab: Abbruch ohne Anfrage.
+  const drift = { ...b, calendar: structuredClone(b.calendar) };
+  drift.calendar.calendars.XETR.sourceSha256 = OLD; drift.calendar.calendars.XETR.sessions = drift.calendar.calendars.XETR.sessions.slice(1);
+  assert.deepEqual(fiscalPreflight({ baseline: drift, members, now }), { abort: "PREFLIGHT_CALENDAR_REFRESH_REQUIRED", calendar: "CALENDAR_REFRESH_REQUIRED" });
+  const missing = { ...b, calendar: { ...b.calendar, calendars: { ...b.calendar.calendars } } }; delete missing.calendar.calendars.XETR;
+  assert.equal(fiscalPreflight({ baseline: missing, members, now }).abort, "PREFLIGHT_CALENDAR_ENTRY_MISSING");
 });
