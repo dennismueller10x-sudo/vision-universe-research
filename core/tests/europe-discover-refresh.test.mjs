@@ -25,7 +25,7 @@ function transport(catalog,{now=NOW,conflict=new Set(),skipDates=new Map(),jump=
   const series=JSON.parse(await readFile(join(root,'discover/data/europe/series/'+s.securityId+'.json'),'utf8')),close=series.points.at(-1)[1];
   const days=Calendar.sessions(mic,from,to).filter(x=>Date.parse(x.close)<=Date.parse(now)).map(x=>x.date).filter(d=>!(skipDates.get(s.securityId)||[]).includes(d));
   const data=days.map((d,i)=>{const c=d===from?(conflict.has(s.securityId)?close+1:close):+(close*(jump.has(s.securityId)&&i===days.length-1?3:1+i/1000)).toFixed(4);
-   return {open:c,high:c,low:c,close:c,volume:1000,adj_close:c,split_factor:1,dividend:0,name:s.name,exchange_code:mic,asset_type:'Stock',price_currency:s.listings[0].currency.toLowerCase(),symbol,exchange:mic,date:d+'T00:00:00+0000'};});
+   return {open:+(c*0.995).toFixed(4),high:+(c*1.01).toFixed(4),low:+(c*0.98).toFixed(4),close:c,volume:1000,adj_close:c,split_factor:1,dividend:0,name:s.name,exchange_code:mic,asset_type:'Stock',price_currency:s.listings[0].currency.toLowerCase(),symbol,exchange:mic,date:d+'T00:00:00+0000'};});
   return {status:200,headers:{get:()=>null},text:async()=>JSON.stringify({pagination:{limit:1000,offset:0,count:data.length,total:data.length},data})};
  };
 }
@@ -66,10 +66,11 @@ test('the published calendar keeps every listing evaluable today (coverage must 
 test('dry run estimates one request and one reserved credit per listing, within the cap',async()=>{
  const out=await mkdtemp(join(tmpdir(),'eu-refresh-'));
  try{const b=await base(),now=runDate(b),r=await R.refreshPublication({delistingNoticesPath:null,root,out,now,dryRun:true,reprobeKnownInvalid:true});
-  const N=b.catalog.securities.length;assert.equal(r.listings,N);assert.equal(r.plan.requests,N);assert.equal(r.plan.credits,N);assert.ok(r.plan.worstCaseCredits<=R.REFRESH_LIMITS.hardCap);
+  // Fiscal-Titel (zweiter Preisweg) fragt der Marketstack-Refresh nie an.
+  const N=b.catalog.securities.length,F=b.catalog.securities.filter(R.isFiscalCloseSource).length;assert.equal(r.listings,N-F);assert.equal(r.plan.requests,N-F);assert.equal(r.plan.credits,N-F);assert.ok(r.plan.worstCaseCredits<=R.REFRESH_LIMITS.hardCap);
   // Default: known-invalid provider symbols from the last refresh are not requested.
   const known=R.knownInvalidSymbols(b.manifest,b.catalog),d=await R.refreshPublication({delistingNoticesPath:null,root,out,now,dryRun:true});
-  assert.equal(d.plan.requests,N-known.length);assert.equal(d.plan.excluded,known.length);assert.deepEqual(d.preExcluded,known);
+  assert.equal(d.plan.requests,N-F-known.filter(k=>!b.catalog.securities.some(x=>x.securityId===k.securityId&&R.isFiscalCloseSource(x))).length);assert.equal(d.plan.excluded,known.length);assert.deepEqual(d.preExcluded,known);
  }finally{await rm(out,{recursive:true,force:true});}
 });
 
@@ -127,7 +128,7 @@ test('append-only refresh keeps every old price, binds the new calendar and pass
  let calls=0;const flaky=transport(b.catalog,{now,jump:new Set([jump]),skipDates:new Map([[skip,[skipDay]]])}),fetchImpl=async url=>{calls++;if(calls===3)return {status:500,headers:{get:()=>null},text:async()=>JSON.stringify({error:{code:500,type:'internal_error'}})};return flaky(url);};
  try{
   const r=await R.refreshPublication({delistingNoticesPath:null,root,out,privateDir:join(priv,'run'),now,apiKey:'test-key',reprobeKnownInvalid:true,fetchImpl,sleep:async()=>{}});
-  assert.equal(r.run.requests,b.catalog.securities.length+1,'every listing plus one bounded retry');assert.deepEqual(r.held,[]);
+  assert.equal(r.run.requests,b.catalog.securities.filter(x=>!R.isFiscalCloseSource(x)).length+1,'every Marketstack listing plus one bounded retry');assert.deepEqual(r.held,[]);
   const manifest=JSON.parse(await readFile(join(out,'manifest.json'),'utf8')),catalog=JSON.parse(await readFile(join(out,'catalog.json'),'utf8')),calendar=JSON.parse(await readFile(join(out,'calendar.json'),'utf8'));
   assert.deepEqual(catalog.securities.map(s=>s.securityId),b.catalog.securities.map(s=>s.securityId),'same European coverage');
   const raw=await readFile(join(out,'catalog.json'),'utf8');assert.ok(!raw.includes('test-key')&&!raw.includes('access_key'));
@@ -151,5 +152,32 @@ test('append-only refresh keeps every old price, binds the new calendar and pass
   const client=Market.create({catalog:projected,rights:manifest.rights,audience:'public',now,usClient:{},loadSeries:async q=>{const binding=q.range==='1Y'?manifest.series[q.securityId]:manifest.history[q.securityId][q.range];return JSON.parse(await readFile(join(out,binding.url.replace('/discover/data/europe/','')),'utf8'));}});
   const ref={region:'EUROPE',securityId:rhm,listingId:s.listings[0].listingId};
   for(const range of ['1Y','MAX']){const res=await client.getPriceSeries(ref,{range});assert.equal(res.state,'AVAILABLE',range+' '+res.reason);assert.equal(res.data.points.at(-1)[0],expected);}
+  // Eröffnung/Hoch/Tief (europe-ohlc-1): neben dem Schluss, nur für Tage mit exakt gleichem Schluss; die Schlussreihe bleibt unberührt.
+  const oldOne=b.series.get(rhm);assert.equal(oldOne.ohlc,undefined,'Ausgangsstand ohne Tageswerte');
+  assert.equal(one.ohlc.version,'europe-ohlc-1');assert.deepEqual(one.ohlc.columns,['date','open','high','low']);
+  const days=one.points.filter(p=>p[0]>=oldLong.points.at(-1)[0]),byDay=new Map(one.ohlc.rows.map(r=>[r[0],r]));
+  assert.deepEqual(one.ohlc.rows.map(r=>r[0]),days.map(p=>p[0]),'Überlappungstag und neue Tage, sonst keine');
+  for(const [d,c]of days){const r=byDay.get(d);assert.equal(r[1],+(c*0.995).toFixed(4));assert.equal(r[2],+(c*1.01).toFixed(4));assert.equal(r[3],+(c*0.98).toFixed(4));}
+  assert.deepEqual(one.points.filter(p=>p[0]<oldLong.points.at(-1)[0]),oldOne.points.filter(p=>p[0]>=one.points[0][0]&&p[0]<oldLong.points.at(-1)[0]),'alte Schlusskurse byte-gleich');
+  const y=await client.getPriceSeries(ref,{range:'1Y'});assert.deepEqual(y.data.ohlc.rows,one.ohlc.rows,'der Client reicht die Tageswerte durch');
+  const m=await client.getPriceSeries(ref,{range:'MAX'});
+  assert.equal(m.data.ohlc,null,'die lange Reihe trägt keine Tageswerte');
+ }finally{await rm(out,{recursive:true,force:true});await rm(priv,{recursive:true,force:true});}
+});
+
+test('Lauf ohne neue Sitzung: die geprüfte Überlappung trägt nur Eröffnung/Hoch/Tief nach, die Schlussreihe bleibt byte-gleich',async()=>{
+ const b=await base(),out=await mkdtemp(join(tmpdir(),'eu-refresh-')),priv=await mkdtemp(join(tmpdir(),'eu-refresh-private-'));
+ // Eine Xetra-Aktie mit dem jüngsten Schluss (aus dem Katalog bestimmt, kein fester Wert).
+ const xetra=b.catalog.securities.filter(s=>s.listings[0].mic==='XETR'),last=xetra.map(s=>s.listings[0].discoverChart.lastDate).sort().at(-1),rhm=xetra.find(s=>s.listings[0].discoverChart.lastDate===last).securityId;
+ // Am Tag nach dem letzten Schluss, vor der nächsten Sitzung (Wochenende oder früher Morgen): keine neue abgeschlossene Sitzung.
+ const next=Calendar.sessions('XETR',last,new Date(Date.parse(last)+10*86400000).toISOString().slice(0,10)).find(x=>x.date>last);
+ const now=new Date(Date.parse(next.date+'T06:00:00Z')).toISOString();
+ try{
+  const r=await R.refreshPublication({delistingNoticesPath:null,root,out,privateDir:join(priv,'run'),now,apiKey:'test-key',reprobeKnownInvalid:true,fetchImpl:transport(b.catalog,{now}),sleep:async()=>{}});
+  assert.ok(r.held.some(h=>h.securityId===rhm&&h.reason==='NO_NEW_COMPLETED_SESSION'),'RHM ohne neue Sitzung gehalten');
+  const before=await readFile(join(root,'discover/data/europe/series',rhm+'.json'),'utf8'),after=JSON.parse(await readFile(join(out,'series',rhm+'.json'),'utf8')),old=JSON.parse(before);
+  assert.equal(JSON.stringify(after.points),JSON.stringify(old.points),'Schlusskurse byte-gleich');
+  assert.equal(JSON.stringify(after.segments),JSON.stringify(old.segments));assert.deepEqual(after.provenance,old.provenance);
+  const c=old.points.at(-1)[1];assert.deepEqual(after.ohlc.rows,[[last,+(c*0.995).toFixed(4),+(c*1.01).toFixed(4),+(c*0.98).toFixed(4)]]);
  }finally{await rm(out,{recursive:true,force:true});await rm(priv,{recursive:true,force:true});}
 });

@@ -22,18 +22,25 @@ function calendarState(calendar, listing, now) {
   if(!future.length)return null;
   return { completed:completed.map(s=>s.date), completedIndex:new Map(completed.map((s,i)=>[s.date,i])), latest:completed.at(-1)?.date, next:future[0]?{date:future[0].date,close:future[0].close}:null, coverageFrom:sessions[0].date,coverageTo:sessions.at(-1).date,all:new Set(sessions.map(s=>s.date)), source:calendar.source };
 }
+/* Dokumentierte Variante FISCAL_CLOSE (20.12.2026, scripts/firecrawl/europe-fiscal-close-source.mjs): fuer deutsche
+ * Indexmitglieder, die Marketstack nicht liefert, sind Fiscal.ai-Tagesschluesse die Reihenquelle. Die Beobachtungen
+ * tragen dieselbe Huelle (raw/normalized/provenance), ihre Antwort-Bindung nennt den Endpunkt FISCAL_ENDPOINT mit
+ * Handelsplatz und Symbol der Xetra-Linie. Gilt nur, wenn die Kursbasis des Listings FISCAL_CLOSE ist; die Reihe
+ * heisst dann FISCAL_ADJUSTED_CLOSE (von der Quelle bereinigt, nur Schluss). Alle anderen Regeln unveraendert. */
+export const FISCAL_ENDPOINT = 'fiscal-ai:prices/daily';
+const fiscalListing = listing => listing?.quoteBasis?.kind==='FISCAL_CLOSE'&&listing.quoteBasis.provider==='FISCAL_AI'&&listing.quoteBasis.closeOnly===true;
 function quoteBound(listing) {
   const q=listing.quoteBasis;
   return Boolean(quoteCode(listing.currency)&&quoteCode(listing.quoteUnit)&&q&&q.mic===listing.mic&&q.currency===listing.currency&&q.quoteUnit===listing.quoteUnit&&
     q.providerSymbol===listing.providerSymbol&&(!listing.isin||q.isin===listing.isin)&&SHA(q.sourceSha256)&&
-    ['OFFICIAL_LISTING_QUOTE_REFERENCE','PROVIDER_DOCUMENTED_QUOTE_CONTRACT','PROVIDER_EXPLICIT_QUOTE_CURRENCY'].includes(q.kind)&&
+    (['OFFICIAL_LISTING_QUOTE_REFERENCE','PROVIDER_DOCUMENTED_QUOTE_CONTRACT','PROVIDER_EXPLICIT_QUOTE_CURRENCY'].includes(q.kind)||fiscalListing(listing))&&
     (q.kind!=='PROVIDER_EXPLICIT_QUOTE_CURRENCY'||SHA(q.providerCurrencyObservationSha256)&&SHA(q.contractSchemaSha256))&&
     listing.quoteUnit===listing.currency&&
     (listing.currency!=='GBP'||q.kind==='PROVIDER_DOCUMENTED_QUOTE_CONTRACT'&&SHA(q.unitContractSha256)));
 }
 function sourceBound(row, listing, symbols) {
   const p=row.provenance, r=p?.responses?.find(r=>r.id===p.rawResponseId&&r.sha256===p.rawSha256);
-  return Boolean(SHA(p?.rawSha256)&&SHA(p?.normalizedSha256)&&r&&r.status===200&&['/eod','/eod/latest'].includes(r.endpoint)&&r.params?.exchange===listing.mic&&
+  return Boolean(SHA(p?.rawSha256)&&SHA(p?.normalizedSha256)&&r&&r.status===200&&(fiscalListing(listing)?r.endpoint===FISCAL_ENDPOINT:['/eod','/eod/latest'].includes(r.endpoint))&&r.params?.exchange===listing.mic&&
     String(r.params?.symbols||'').split(',').includes(row.normalized?.providerTicker??row.raw?.symbol)&&symbols.has(row.normalized?.providerTicker??row.raw?.symbol));
 }
 /** Exclusions are immutable known prior RAW quarantines, including Review rows.
@@ -100,6 +107,6 @@ export function evaluateCloseChart({ listing={}, observations=[], calendar={}, n
   if(['STALE','UNKNOWN'].includes(freshness))reasons.push('LAST_CLOSE_TOO_OLD_OR_UNVERIFIABLE');
   if(criticalIssues.length)reasons.push('CRITICAL_CLOSE_QUALITY_ISSUES');
   const chartStatus=reasons.length?'CHART_BLOCKED':sessionLag>=2||bars.length<CLOSE_CHART_POLICY.idealObservations||spanDays<CLOSE_CHART_POLICY.idealSpanDays||warnings.length||rejected.length?'CHART_LIMITED':'CHART_READY';
-  return {version:CLOSE_CHART_VERSION,listingKey:listing.listingKey,companyId:listing.companyId??listing.companyKey??null,securityId:listing.securityId??null,listingId:listing.listingId??listing.listingKey??null,mic:listing.mic,providerSymbol:listing.providerSymbol,pointsSha256:digest(bars.map(b=>[b.date,b.close])),chartStatus,status:chartStatus,reasonCodes:reasons,points:bars.map(b=>[b.date,b.close]),pointRecords:bars.map(b=>({date:b.date,close:b.close,breakBefore:b.breakBefore,sourceBindings:b.sourceBindings})),segments,firstDate,lastDate,observationCount:bars.length,spanDays,currency:listing.currency,quoteUnit:listing.quoteUnit,priceBasis:'RAW_UNADJUSTED',quoteBasis:listing.quoteBasis,sessionLag,freshness,evaluatedAt:now,calendarSource:state?.source??null,calendarSourceSha256:calendar.sourceSha256??null,calendarProof:{mic:listing.mic,sourceSha256:calendar.sourceSha256??null,source:state?.source??null,coverageFrom:state?.coverageFrom??null,coverageTo:state?.coverageTo??null,expectedLastCompletedSession:state?.latest??null,nextScheduledSession:state?.next??null,evaluatedAt:now,verified:Boolean(state?.latest)},currencyComparison:'DOCUMENTED_ISO_CODE_CASE_INSENSITIVE_RAW_UNCHANGED',displayRange,sourceBindings:bars.flatMap(b=>b.sourceBindings),sourceInputSha256:digest(observations),immutableExclusionsSha256:digest(excludedQuarantineDates),excludedQuarantineDates:[...excludedQuarantineDates],criticalIssues,warnings,rejectedObservations:rejected,annotations,discoverChartEligible:chartStatus!=='CHART_BLOCKED',sourceAuthenticationRequiredUpstream:true,ohlcCertified:false,volumeCertified:false,adjustmentCertified:false,historicalIdentityCertified:false,quoteCurrencyTransitionCertified:false,technicalCertified:false,quantCertified:false,backtestCertified:false,publicationAllowed:false};
+  return {version:CLOSE_CHART_VERSION,listingKey:listing.listingKey,companyId:listing.companyId??listing.companyKey??null,securityId:listing.securityId??null,listingId:listing.listingId??listing.listingKey??null,mic:listing.mic,providerSymbol:listing.providerSymbol,pointsSha256:digest(bars.map(b=>[b.date,b.close])),chartStatus,status:chartStatus,reasonCodes:reasons,points:bars.map(b=>[b.date,b.close]),pointRecords:bars.map(b=>({date:b.date,close:b.close,breakBefore:b.breakBefore,sourceBindings:b.sourceBindings})),segments,firstDate,lastDate,observationCount:bars.length,spanDays,currency:listing.currency,quoteUnit:listing.quoteUnit,priceBasis:fiscalListing(listing)?'FISCAL_ADJUSTED_CLOSE':'RAW_UNADJUSTED',quoteBasis:listing.quoteBasis,sessionLag,freshness,evaluatedAt:now,calendarSource:state?.source??null,calendarSourceSha256:calendar.sourceSha256??null,calendarProof:{mic:listing.mic,sourceSha256:calendar.sourceSha256??null,source:state?.source??null,coverageFrom:state?.coverageFrom??null,coverageTo:state?.coverageTo??null,expectedLastCompletedSession:state?.latest??null,nextScheduledSession:state?.next??null,evaluatedAt:now,verified:Boolean(state?.latest)},currencyComparison:'DOCUMENTED_ISO_CODE_CASE_INSENSITIVE_RAW_UNCHANGED',displayRange,sourceBindings:bars.flatMap(b=>b.sourceBindings),sourceInputSha256:digest(observations),immutableExclusionsSha256:digest(excludedQuarantineDates),excludedQuarantineDates:[...excludedQuarantineDates],criticalIssues,warnings,rejectedObservations:rejected,annotations,discoverChartEligible:chartStatus!=='CHART_BLOCKED',sourceAuthenticationRequiredUpstream:true,ohlcCertified:false,volumeCertified:false,adjustmentCertified:false,historicalIdentityCertified:false,quoteCurrencyTransitionCertified:false,technicalCertified:false,quantCertified:false,backtestCertified:false,publicationAllowed:false};
 }
 export const buildCloseChartEvidence = evaluateCloseChart;

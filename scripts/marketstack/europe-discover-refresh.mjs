@@ -65,6 +65,27 @@ export const KNOWN_INVALID_POLICY=Object.freeze({providerErrorType:'no_valid_sym
 export const CALENDAR_SOURCE_SHA256=hash({version:Calendar.VERSION,rules:Calendar.RULES,window:Calendar.WINDOW});
 const visualStatus=q=>q.breaks.some(b=>['UNKNOWN_BREAK','UNSAFE_BREAK'].includes(b.classification))?'CHART_BLOCKED':q.largeGapCount===0&&q.breaks.length===0&&q.missingRatio<=CONTINUITY.readyMissingRatio?'CHART_READY':'CHART_LIMITED';
 export const yearBefore=d=>(+d.slice(0,4)-1)+d.slice(4);
+// Tageswerte neben dem Schluss (Owner 20.12.2026, Europa 1T „Letzter Handelstag“): Eröffnung, Hoch und Tief aus den
+// normalisierten /eod-Beobachtungen desselben Laufs, nur für Tage, deren veröffentlichter Schluss exakt dem Schluss der
+// Beobachtung entspricht, und nie für ergänzte Schlusskurse (provenance.fill, nur Schluss). Die Schlussreihe (points,
+// segments) bleibt byte-gleich; die Zeilen stehen getrennt in `ohlc` und laufen rollierend über die letzten 260 Sitzungen.
+export const OHLC_POLICY=Object.freeze({version:'europe-ohlc-1',maxSessions:260});
+const ohlcNum=v=>typeof v==='number'&&Number.isFinite(v)&&v>0?v:null;
+export function ohlcRows({previous,points,observations,fillDates,maxSessions=OHLC_POLICY.maxSessions}){
+ const close=new Map((points||[]).map(p=>[p[0],p[1]])),fill=new Set(fillDates||[]),rows=new Map();
+ const valid=(d,o,h,l)=>{const c=close.get(d);return c!==undefined&&!fill.has(d)&&[o,h,l].every(v=>ohlcNum(v)!==null)&&h>=Math.max(o,c,l)&&l<=Math.min(o,c,h);};
+ if(previous&&previous.version===OHLC_POLICY.version&&Array.isArray(previous.rows))for(const r of previous.rows)if(Array.isArray(r)&&r.length===4&&valid(r[0],r[1],r[2],r[3]))rows.set(r[0],r.slice());
+ const seen=new Map();
+ for(const o of observations||[]){
+  const n=o&&o.normalized,d=n&&n.tradingDate;
+  if(!d||!close.has(d)||ohlcNum(n.close)!==close.get(d))continue;
+  if(!seen.has(d))seen.set(d,new Set());seen.get(d).add(JSON.stringify([n.open,n.high,n.low]));
+ }
+ // Widersprechen sich zwei Beobachtungen desselben Tages, gilt keine von beiden (auch keine ältere Zeile).
+ for(const [d,v]of seen){if(v.size!==1){rows.delete(d);continue;}const [o,h,l]=JSON.parse([...v][0]);if(valid(d,o,h,l))rows.set(d,[d,o,h,l]);}
+ const out=[...rows.values()].sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0).slice(-maxSessions);
+ return out.length?{version:OHLC_POLICY.version,basis:'RAW_UNADJUSTED',columns:['date','open','high','low'],close:'points',maxSessions,rows:out}:null;
+}
 
 async function readBound(root,binding){const bytes=await readFile(join(root,binding.url.slice(1)));if(sha(bytes)!==binding.sha256||bytes.length!==binding.bytes)throw Error('PUBLISHED_ARTIFACT_HASH_MISMATCH:'+binding.url);return JSON.parse(bytes);}
 
@@ -152,13 +173,24 @@ function carryEvidence(previous,list,now){
  return list.map(e=>{const p=prev.find(x=>sameConflict(x,e));return {kind:e.kind,date:e.date,publishedClose:e.publishedClose,providerClose:e.providerClose,observedAt:p&&typeof p.observedAt==='string'?p.observedAt:new Date(now).toISOString()};});
 }
 
+/** Second price path (20.12.2026): German index members that Marketstack
+ * cannot serve carry Fiscal.ai daily closes as their series source
+ * (scripts/firecrawl/europe-fiscal-close-source.mjs). Their chart proof has
+ * quoteBasis.kind FISCAL_CLOSE; the Marketstack refresh never requests them
+ * (their symbol is unknown to Marketstack) and leaves prices and proofs
+ * unchanged; the unchanged gates still judge their freshness. */
+export const isFiscalCloseSource=s=>s?.listings?.[0]?.discoverChart?.quoteBasis?.kind==='FISCAL_CLOSE';
+export const FISCAL_SOURCE_HOLD='FISCAL_CLOSE_SOURCE';
+
 export function planRefresh(catalog,now,{exclude=new Set()}={}){
  const today=new Date(now).toISOString().slice(0,10);
- const operations=catalog.securities.filter(s=>!exclude.has(s.securityId)).map(s=>{const l=s.listings[0];return {securityId:s.securityId,listing:{securityId:s.securityId,listingId:l.listingId,providerTicker:l.providerSymbol,mic:l.mic,currency:l.currency,isin:s.isin??null},from:l.discoverChart.lastDate,to:today};});
+ const operations=catalog.securities.filter(s=>!exclude.has(s.securityId)&&!isFiscalCloseSource(s)).map(s=>{const l=s.listings[0];return {securityId:s.securityId,listing:{securityId:s.securityId,listingId:l.listingId,providerTicker:l.providerSymbol,mic:l.mic,currency:l.currency,isin:s.isin??null},from:l.discoverChart.lastDate,to:today};});
  if(operations.some(o=>o.from>o.to))throw Error('FUTURE_PUBLISHED_SESSION');
  const estimate=estimateEuropeBatch(operations.map(o=>({endpoint:'/eod',params:{symbols:o.listing.providerTicker},pages:1,attempts:1})));
  const worstCase=estimateEuropeBatch(operations.map(o=>({endpoint:'/eod',params:{symbols:o.listing.providerTicker},pages:REFRESH_LIMITS.maxPagesPerListing,attempts:1})));
- return {operations,today,estimate:{listings:catalog.securities.length,excluded:catalog.securities.length-operations.length,requests:estimate.requests,credits:estimate.credits,worstCaseRequests:worstCase.requests,worstCaseCredits:worstCase.credits,semantics:estimate.semantics}};
+ const fiscalSource=catalog.securities.filter(isFiscalCloseSource).length;
+ // excluded: nur bekannte Fehlsymbole und Delistings; Fiscal-Titel zaehlen getrennt (fiscalSource).
+ return {operations,today,estimate:{listings:catalog.securities.length,excluded:catalog.securities.length-operations.length-fiscalSource,fiscalSource,requests:estimate.requests,credits:estimate.credits,worstCaseRequests:worstCase.requests,worstCaseCredits:worstCase.credits,semantics:estimate.semantics}};
 }
 
 /** Billing as reported by the provider per response (header names observed in
@@ -305,7 +337,8 @@ export function mergeRefresh({baseline,results,now,runSummary}){
   const l=s.listings[0],base=l.discoverChart,maxOld=base.ranges.MAX,long=baseline.long.get(s.securityId),one=baseline.series.get(s.securityId),r=results.get(s.securityId),cal=full[l.mic];
   const before={securityId:s.securityId,name:s.name,ticker:l.ticker,mic:l.mic,currency:l.currency,lastDate:base.lastDate,lastClose:one.points.at(-1)[1],observations1Y:one.points.length};
   let hold=null,tail=[],evaluated=null,criticalIssues=[],truncatedBefore=null;const prevHeld=heldBefore.get(s.securityId),conflicts=[],accepted=[];
-  if(r?.delisted)hold=Isolation.DELISTED.reasonCode;
+  if(r?.fiscalSource)hold=FISCAL_SOURCE_HOLD;
+  else if(r?.delisted)hold=Isolation.DELISTED.reasonCode;
   else if(!r?.ok)hold='PROVIDER_REQUEST_FAILED:'+(r?.reason||'MISSING');
   else if(!r.complete)hold='PROVIDER_PAGINATION_INCOMPLETE';
   if(!hold){
@@ -339,6 +372,10 @@ export function mergeRefresh({baseline,results,now,runSummary}){
    }
   }
   if(!hold&&!tail.length)hold='NO_NEW_COMPLETED_SESSION';
+  // Ohne neue Sitzung (z. B. Lauf am Wochenende) bleibt die Schlussreihe unverändert; die geprüfte Überlappung (Schluss gleich dem
+  // veröffentlichten) darf aber ihre Tageswerte nachtragen. Nur das Feld ohlc ändert sich, points und segments bleiben byte-gleich.
+  if(hold==='NO_NEW_COMPLETED_SESSION'){const o=ohlcRows({previous:one.ohlc,points:one.points,observations:r.observations,fillDates:one.provenance?.fill?.dates});
+   if(o&&JSON.stringify(o)!==JSON.stringify(one.ohlc??null)){const {ohlc:_prev,...rest}=one;files.series.set(s.securityId,{...rest,ohlc:o});}}
   // Session continuity of the appended tail on the exact-MIC schedule.
   let tailInfo=null;
   if(!hold){
@@ -354,6 +391,8 @@ export function mergeRefresh({baseline,results,now,runSummary}){
    // the unchanged freshness gate can evaluate (and block) the stale listing.
    const bind=p=>{p.calendarMigration={previousSha256:p.calendarSourceSha256,sourceSha256:CALENDAR_SOURCE_SHA256,kind:'RULE_CALENDAR_REPRODUCES_PREVIOUS_SCHEDULE'};p.calendarSource=cal.source;p.calendarSourceSha256=CALENDAR_SOURCE_SHA256;};
    bind(base);Object.values(base.ranges).forEach(bind);Object.values(l.discoverDisplay.ranges).forEach(w=>{w.calendarSha256=CALENDAR_SOURCE_SHA256;});
+   // A Fiscal-sourced listing is not requested here and not held: only its schedule binding moves (prices unchanged).
+   if(r?.fiscalSource){rows.push({before,after:{...before,status:'OTHER_SOURCE',reason:hold}});continue;}
    const evidence=carryEvidence(prevHeld,conflicts,now);
    rows.push({before,after:{...before,status:'HELD',reason:hold,providerAttempts:r?.attempts??0,criticalIssues,...(evidence.length?{evidence}:{})}});continue;
   }
@@ -388,7 +427,9 @@ export function mergeRefresh({baseline,results,now,runSummary}){
   l.discoverDisplay={...l.discoverDisplay,ranges:policies};
   const card={symbol:l.ticker,companyName:s.name,securityId:s.securityId,companyId:s.companyId,listingId:l.listingId,region:'EUROPE',currency:l.currency,asOf:l.latest.date,price:{value:w1._window.points.at(-1)[1]},priceSeries:{points:w1._window.points},visualQualityStatus:w1._q.visualQualityStatus,logoQuality:s.logo?.status==='LOGO_SUSPECT'?'LOGO_FALLBACK':s.logo?.status,performanceComparable:w1._segments.length===1,cardFundamentals:s.cardFundamentals};
   if(s.homeCardQuality)s.homeCardQuality=Home.homeCardQuality(card);
-  files.series.set(s.securityId,{...one,points:shortPoints,segments:shortSegments,provenance:{...fillWindow(one.provenance,shortPoints),evidenceRef:shortProof.evidenceRef.sha256,sourceInputSha256:shortProof.sourceInputSha256}});
+  const shortProvenance=fillWindow(one.provenance,shortPoints),ohlc=ohlcRows({previous:one.ohlc,points:shortPoints,observations:r.observations,fillDates:shortProvenance?.fill?.dates});
+  const {ohlc:_oldOhlc,...oneRest}=one;
+  files.series.set(s.securityId,{...oneRest,points:shortPoints,segments:shortSegments,provenance:{...shortProvenance,evidenceRef:shortProof.evidenceRef.sha256,sourceInputSha256:shortProof.sourceInputSha256},...(ohlc?{ohlc}:{})});
   files.long.set(s.securityId,{...long,points,segments,provenance:{...long.provenance,evidenceRef:maxProof.evidenceRef.sha256,sourceInputSha256:maxProof.sourceInputSha256}});
   rows.push({before,after:{securityId:s.securityId,lastDate:maxProof.lastDate,lastClose:points.at(-1)[1],observations1Y:shortPoints.length,appended:tail.length,missingSessions:tailInfo.missingSessions,rejected:rejected.length,rawResponseSha256:rawHashes,evidenceRef:maxProof.evidenceRef.sha256,unpublishedFrom:truncatedBefore,criticalIssues,providerAttempts:r.attempts,...(accepted.length?{reaccepted:accepted}:{}),status:'REFRESHED'}});
   for(const a of accepted)reaccepted.push({securityId:s.securityId,...a});
@@ -460,6 +501,7 @@ export async function refreshPublication({root=process.cwd(),out,privateDir,now=
  const {results,summary:collected}=await collect({operations:plan.operations,apiKey,fetchImpl,privateDir,maxCredits,sleep,minRemaining:minQuotaRemaining}),summary={...collected,scheduled:scheduled===true,preExcluded:known,delisted,reprobeKnownInvalid:reprobeKnownInvalid===true};
  // Pre-excluded listings keep the exact hold reason of their last real request.
  for(const k of known)results.set(k.securityId,{ok:false,reason:KNOWN_INVALID_POLICY.holdReason,attempts:0,preExcluded:true});
+ for(const s of baseline.catalog.securities)if(isFiscalCloseSource(s))results.set(s.securityId,{ok:false,reason:FISCAL_SOURCE_HOLD,attempts:0,fiscalSource:true});
  for(const d of gone)results.set(d.securityId,{ok:false,reason:Isolation.DELISTED.reasonCode,attempts:0,delisted:true});
  if(summary.terminalReason){if(reportPath)await writeFile(reportPath,JSON.stringify({plan:plan.estimate,run:summary,failure:'PROVIDER_RUN_STOPPED:'+summary.terminalReason},null,1)+'\n');throw Error('PROVIDER_RUN_STOPPED:'+summary.terminalReason);}
  const merged=mergeRefresh({baseline,results,now,runSummary:summary});
