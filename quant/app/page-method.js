@@ -16,16 +16,16 @@
   var X = global.QX, el = X.el, VM = global.VUQuantViewModel;
 
   var TOPICS = [
-    { id: "daten", title: "Daten", text: "Woher die Zahlen kommen und wie aktuell sie sind." },
-    { id: "faktoren", get title() { return "Die " + VM.nWord() + " Eigenschaften"; }, text: "Was jeder Faktor misst – und was nicht." },
-    { id: "gewichtung", title: "Gewichtung & Vergleich", text: "Wie Kennzahlen eingeordnet und zusammengeführt werden." },
-    { id: "branchen", title: "Branchenvorlagen", text: "Warum Banken, Versicherer und REITs eigene Kennzahlen bekommen." },
-    { id: "setups", title: "Setups", text: "Wie ein Setup entsteht, bestätigt wird oder endet." },
-    { id: "strategien", title: "Strategien", text: "Wie ein Anlagestil geprüft wird – ohne Trefferquote." },
-    { id: "chartbild", title: "Chartbild & Wellen", text: "Wie Szenarien, Zonen und Elliott-Zählungen entstehen – und was die Evidenz zeigt." },
-    { id: "historie", title: "Historical Replay & Muster", text: "Was ähnliche Situationen früher zeigten – und was nicht." },
-    { id: "grenzen", title: "Grenzen & fehlende Daten", text: "Was Quant bewusst nicht sagt, und warum." },
-    { id: "versionen", title: "Versionen", text: "Welche Methodik gerade gilt." }
+    { id: "daten", title: "Daten", text: "SEC-Meldungen · Kurse · mit Datum" },
+    { id: "faktoren", get title() { return "Die " + VM.nWord() + " Eigenschaften"; }, text: "Ein Profil, eine Zahl je Eigenschaft" },
+    { id: "gewichtung", title: "Gewichtung & Vergleich", text: "Rang 0–100 · Branche zuerst" },
+    { id: "branchen", title: "Branchenvorlagen", text: "Banken · Versicherer · REITs" },
+    { id: "setups", title: "Setups", text: "Vier Stufen · täglich geprüft" },
+    { id: "strategien", title: "Strategien", text: "Dein Stil als Checkliste" },
+    { id: "chartbild", title: "Chartbild & Wellen", text: "Wellen · Zonen · Ziele" },
+    { id: "historie", title: "Historie & Muster", text: "Was früher in gleicher Lage geschah" },
+    { id: "grenzen", title: "Grenzen & fehlende Daten", text: "Was Quant bewusst nicht sagt" },
+    { id: "versionen", title: "Versionen", text: "Jede Regel mit Version" }
   ];
   var TEMPLATE_LABEL = { BALANCE_SHEET_FINANCIAL: "Banken und bilanzbasierte Finanzunternehmen", INSURANCE_CARRIER: "Versicherer", REAL_ESTATE_TRUST: "Immobilien-REITs" };
 
@@ -54,9 +54,80 @@
     return shard;
   }
 
+
+  /* Steckbrief je Thema (Owner 17.12.2026: „kurz und knapp, wie bei einer Serie“). Die Herleitung bleibt im Code der
+     Themen-Renderer, Kunden sehen Schlagworte, ein Bild und Kacheln. */
+  var LI = "#c6f432", RE = "#ff5a5f";
+  function svgBox(inner) { return '<svg viewBox="0 0 320 130" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round" font-family="inherit">' + inner + "</svg>"; }
+  function txt(x, y, t, o) { o = o || {}; return '<text x="' + x + '" y="' + y + '" text-anchor="' + (o.a || "middle") + '" font-size="' + (o.s || 12) + '" font-weight="800" fill="' + (o.c || "currentColor") + '" stroke="none"' + (o.op ? ' opacity="' + o.op + '"' : "") + ">" + t + "</text>"; }
+  function ico(k, x, y, n) { return global.VUInfo ? global.VUInfo.icon(k, n).replace("<svg ", '<svg x="' + x + '" y="' + y + '" style="color:' + LI + '" ') : ""; }
+  var PIC = {
+    daten: function () { var b = function (x, ic, t) { return '<rect x="' + x + '" y="30" width="80" height="56" rx="12" fill="rgba(128,128,128,.14)"/>' + ico(ic, x + 26, 44, 28) + txt(x + 40, 106, t); };
+      return svgBox(b(10, "amt", "SEC-Meldung") + b(120, "pruef", "Geprüft") + b(230, "kal", "Mit Datum") + '<path d="M94 58h20M204 58h20" stroke="' + LI + '" stroke-width="3"/><path d="M108 52l6 6-6 6M218 52l6 6-6 6" stroke="' + LI + '" stroke-width="3"/>'); },
+    faktoren: function () { var v = [86, 62, 74, 92, 40, 55], n = ["Rent.", "Wachst.", "Qualität", "Momentum", "Preis", "Ruhe"];
+      return svgBox(v.map(function (x, i) { var y = 18 + i * 18; return txt(64, y + 10, n[i], { a: "end", s: 11 }) + '<rect x="72" y="' + y + '" width="230" height="11" rx="5.5" fill="rgba(128,128,128,.2)"/><rect x="72" y="' + y + '" width="' + (2.3 * x) + '" height="11" rx="5.5" fill="' + (x >= 75 ? LI : "currentColor") + '" opacity="' + (x >= 75 ? 1 : .55) + '"/>'; }).join("")); },
+    gewichtung: function () { var c = ["#3a3a3f", "#55555c", "#7a7a82", "#9bcf2a", LI], w = [80, 64, 96, 48, 32], x = 0, h = "";
+      w.forEach(function (ww, i) { h += '<rect x="' + (10 + x) + '" y="52" width="' + (ww - 3) + '" height="22" rx="6" fill="' + c[i] + '"/>'; x += ww; });
+      return svgBox(h + txt(10, 92, "0", { a: "start", s: 11, op: .7 }) + txt(310, 92, "100", { a: "end", s: 11, op: .7 }) + '<path d="M276 38v46" stroke="#fff" stroke-width="3"/><circle cx="276" cy="34" r="6" fill="#fff"/>' + txt(310, 22, "Deine Aktie: Rang 93", { a: "end", s: 12 }) + txt(160, 116, "Im Vergleich zur eigenen Branche", { s: 12, op: .8 })); },
+    branchen: function () { var b = function (x, ic, t) { return '<rect x="' + x + '" y="20" width="92" height="76" rx="14" fill="rgba(128,128,128,.14)"/>' + ico(ic, x + 28, 40, 36) + txt(x + 46, 116, t); };
+      return svgBox(b(10, "bank", "Banken") + b(114, "schild", "Versicherer") + b(218, "haus", "REITs")); },
+    setups: function () { var st = VM.SETUP_STAGES || []; return svgBox(st.map(function (s, i) { var x = 10 + i * 77, y = 96 - i * 22, on = i === st.length - 1;
+      return '<rect x="' + x + '" y="' + y + '" width="72" height="' + (120 - y) + '" rx="8" fill="' + (on ? LI : "rgba(128,128,128," + (.15 + i * .08) + ")") + '"/>' + txt(x + 36, y + 16, s.label.replace("Setup ", ""), { s: 11, c: on ? "#000" : "currentColor" }); }).join("")); },
+    strategien: function () { var r = [["✓", "Gewinn wächst", LI], ["✓", "Kurs im Aufwärtstrend", LI], ["✓", "Solide Bilanz", LI], ["–", "Bewertung: keine Daten", "rgba(160,160,160,.9)"]];
+      return svgBox(r.map(function (x, i) { var y = 14 + i * 26; return '<circle cx="24" cy="' + (y + 9) + '" r="10" fill="' + x[2] + '"/>' + txt(24, y + 13, x[0], { s: 12, c: "#000" }) + txt(44, y + 14, x[1], { a: "start", s: 13 }); }).join("") + '<rect x="230" y="34" width="80" height="60" rx="14" fill="' + LI + '"/>' + txt(270, 68, "3 / 3", { s: 20, c: "#000" }) + txt(270, 86, "passt", { s: 11, c: "#000" })); },
+    historie: function () { var p = ["M20 70 L80 64 L140 52 L200 46 L300 30", "M20 70 L80 74 L140 66 L200 58 L300 50", "M20 70 L80 80 L140 86 L200 82 L300 78", "M20 70 L80 60 L140 40 L200 34 L300 18", "M20 70 L80 72 L140 76 L200 92 L300 100"];
+      return svgBox(p.map(function (d, i) { return '<path d="' + d + '" stroke="currentColor" stroke-width="2" opacity=".3"/>'; }).join("") + '<path d="M20 70 L80 68 L140 60 L200 54 L300 44" stroke="' + LI + '" stroke-width="4"/><circle cx="20" cy="70" r="6" fill="#fff"/>' + txt(20, 96, "heute", { s: 11 }) + txt(300, 122, "was danach geschah", { a: "end", s: 11, op: .8 })); },
+    grenzen: function () { var b = function (x, t) { return '<rect x="' + x + '" y="26" width="92" height="60" rx="14" fill="rgba(255,90,95,.12)" stroke="' + RE + '" stroke-width="2"/><path d="M' + (x + 34) + ' 44l24 24M' + (x + 58) + ' 44l-24 24" stroke="' + RE + '" stroke-width="4"/>' + txt(x + 46, 108, t); };
+      return svgBox(b(10, "Kein Kauf") + b(114, "Kein Kursziel") + b(218, "Kein Raten")); },
+    versionen: function () { return svgBox('<path d="M20 64h280" stroke="currentColor" stroke-width="3" opacity=".35"/>' + [["1.0", 40], ["1.1", 120], ["2.0", 200], ["heute", 280]].map(function (v, i) { var on = i === 3;
+      return '<circle cx="' + v[1] + '" cy="64" r="' + (on ? 14 : 10) + '" fill="' + (on ? LI : "rgba(128,128,128,.5)") + '"/>' + txt(v[1], 100, v[0], { s: 12 }); }).join("")); }
+  };
+  function steck(id) {
+    var F = function (k) { return VM.FACTORS[k] ? VM.FACTORS[k].name : k; };
+    return ({
+      daten: { lead: "Belegte Quellen. Jede Zahl mit Datum.", tags: [["amt", "SEC-Meldungen"], ["trend", "Tagesschluss"], ["neu", "Täglich"], ["leute", "Alle US-Aktien"]],
+        bild: { h: "So kommt eine Zahl zu dir", svg: PIC.daten() },
+        features: { h: "Was du bekommst", items: [["doc", "Offene Quelle", "Jede Zahl führt zur Meldung"], ["kal", "Mit Datum", "Wann sie öffentlich wurde"], ["pruef", "Nichts geraten", "Fehlt etwas, steht es da"], ["trend", "Bereinigt", "Splits sauber verrechnet"]] } },
+      faktoren: { lead: VM.nWord().charAt(0).toUpperCase() + VM.nWord().slice(1) + " Eigenschaften. Ein Profil.",         bild: { h: "So sieht ein Profil aus", svg: PIC.faktoren() },
+        features: { h: "Was jede misst", items: [["geld", F("profitability"), "Marge und Rendite"], ["trend", F("growth"), "Umsatz und Gewinn"], ["schild", F("quality"), "Bilanz und Cashflow"], ["welle", F("momentum"), "Kursverlauf zuletzt"], ["waage", F("value"), "Bewertung je Branche"], ["auge", F("risk"), "Schwankung je Branche"]].concat(VM.isOpen("revisions") ? [["lernt", F("revisions"), "Schätzungen der Analysten"]] : []) } },
+      gewichtung: { lead: "Jede Aktie im Vergleich. Rang 0 bis 100.", tags: [["rang", "Rang"], ["leute", "Branchenvergleich"], ["filter", "Ausreißer gekappt"]],
+        bild: { h: "So liest du den Rang", svg: PIC.gewichtung() },
+        ablauf: { h: "In vier Schritten", steps: ["Kennzahl", "Branche", "Rang", "Profil"] },
+        features: { h: "Was du bekommst", items: [["leute", "Fair verglichen", "Bank gegen Bank"], ["filter", "Robust", "Ein Ausreißer kippt nichts"], ["pruef", "Nichts geschätzt", "Fehlt was, zählt es nicht"], ["auge", "Klares Bild", "Stärken auf einen Blick"]] } },
+      branchen: { lead: "Banken, Versicherer, REITs: eigene Maßstäbe.", tags: [["bank", "Banken"], ["schild", "Versicherer"], ["haus", "REITs"]],
+        bild: { h: "Drei Sondergruppen", svg: PIC.branchen() },
+        features: { h: "Was du bekommst", items: [["bank", "Passende Zahlen", "Keine Bruttomarge für Banken"], ["waage", "Fairer Vergleich", "Innerhalb der Gruppe"]] } },
+      setups: { lead: "Was der Kurs heute zeigt. Stufe für Stufe.", tags: [["stufen", "Stufen"], ["neu", "Täglich"], ["pruef", "Feste Regeln"]],
+        bild: { h: "Vier Stufen", svg: PIC.setups() },
+        features: { h: "Was du bekommst", items: [["stufen", "Klare Stufe", "Wo die Aktie heute steht"], ["neu", "Täglich neu", "Nach jedem Handelstag"], ["pruef", "Feste Regeln", "Immer gleich geprüft"], ["info", "Kein Kursziel", "Beobachtung, kein Rat"]] } },
+      strategien: { lead: "Dein Anlagestil als Checkliste.", tags: [["liste", "Checkliste"], ["filter", "Bedingungen"], ["neu", "Täglich"]],
+        bild: { h: "So prüft Quant einen Stil", svg: PIC.strategien() },
+        ablauf: { h: "In drei Schritten", steps: ["Stil wählen", "Prüfen", "Passt?"] },
+        features: { h: "Was du bekommst", items: [["pruef", "Erfüllt", "Grün abgehakt"], ["stop", "Verfehlt", "Klar benannt"], ["info", "Offen", "Keine Daten, kein Raten"], ["liste", "Alle Stile", "Für jede Aktie"]] } },
+      historie: { lead: "Was früher in gleicher Lage geschah.", tags: [["uhr", "Historie"], ["leute", "Ähnliche Fälle"], ["test", "Backtests"]],
+        bild: { h: "So sieht es aus", svg: PIC.historie() },
+        ablauf: { h: "In drei Schritten", steps: ["Lage heute", "Ähnliche Fälle", "Was folgte"] },
+        features: { h: "Was du bekommst", items: [["uhr", "Viele Jahre", "Tausende Vergleichsfälle"], ["auge", "Alle Wege", "Gute und schlechte"], ["pruef", "Ehrlich", "Zu wenig Fälle? Steht da"]] } },
+      grenzen: { lead: "Was Quant bewusst nicht sagt.", tags: [["stop", "Keine Empfehlung"], ["info", "Offene Lücken"]],
+        bild: { h: "Drei klare Grenzen", svg: PIC.grenzen() },
+        features: { h: "Darauf kannst du dich verlassen", items: [["stop", "Keine Empfehlung", "Kein Kauf, kein Verkauf"], ["flagge", "Kein Kursziel", "Nur Beobachtung"], ["info", "Lücken offen", "Fehlende Daten sichtbar"], ["kal", "Junge Aktien", "Kurze Historie markiert"]] } },
+      versionen: { lead: "Jede Regel hat eine Version.", tags: [["doc", "Versioniert"], ["lock", "Nie still geändert"]],
+        bild: { h: "So bleibt es nachvollziehbar", svg: PIC.versionen() },
+        features: { h: "Was du bekommst", items: [["lock", "Keine stillen Änderungen", "Neue Regel, neue Version"], ["kal", "Mit Datum", "Seit wann sie gilt"]] } }
+    })[id] || null;
+  }
+  function steckPage(main, t) {
+    var s = steck(t.id); if (!s || !global.VUInfo || !global.VUInfo.steckbrief) return false;
+    topicHead(main, t, s.lead);
+    var box = el("div", {}); box.innerHTML = global.VUInfo.steckbrief(s); main.append(box);
+    if (t.id === "historie") main.append(el("a", { class: "vu-btn vu-btn--line vu-btn--block", style: "margin:6px 0 18px", href: X.routes.backtest(), text: "Zum Backtesting" }));
+    if (t.id === "strategien") main.append(el("a", { class: "vu-btn vu-btn--line vu-btn--block", style: "margin:6px 0 18px", href: X.routes.screener(), text: "Stile im Quant Screener ansehen" }));
+    return true;
+  }
   async function render(main, ctx, topic, params) {
     var t = TOPICS.filter(function (x) { return x.id === topic; })[0];
     if (!t) return start(main, ctx);
+    if (t.id !== "chartbild" && steckPage(main, t)) return;
     return ({ daten: daten, faktoren: faktoren, gewichtung: gewichtung, branchen: branchen, setups: setups, strategien: strategien, chartbild: function (m, c, t, p) { return global.QXLoadChartbild().then(function (CB) { return CB.method(m, c, t, topicHead); }); }, historie: historie, grenzen: grenzen, versionen: versionen })[t.id](main, ctx, t, params);
   }
 
@@ -100,7 +171,7 @@
       '<div style="margin-top:10px">' + U.help("Die Stufe ist ein Vergleich, kein Gütesiegel. Sie sagt, wo eine Aktie im Feld steht, nicht ob sie für sich gut ist.") + "</div>" +
       U.sect("Alles im Detail") + '<div class="vu-box qv3-liste">' + TOPICS.filter(function (t) { return t.id !== "grenzen"; }).map(function (t) { return '<a class="qv3-li" href="' + U.esc(X.routes.method(t.id)) + '"><span><b class="vu-sm">' + U.esc(t.title) + '</b><span class="vu-xs vu-mu">' + U.esc(t.text) + "</span></span>" + U.glyph("next", 16) + "</a>"; }).join("") + "</div>" +
       U.sect("Was Quant bewusst nicht sagt", { href: X.routes.method("grenzen"), link: "Alle Grenzen" }) + '<div class="vu-grid">' + [["Keine Empfehlung", "Kein Kauf, kein Verkauf, kein Kursziel."], ["Fehlende Daten", "Unter 80 % Abdeckung entsteht kein Wert."], ["Junge Aktien", "Zu wenig Historie wird offen genannt."], ["Backtests", "Noch gesperrt, darum keine Trefferquoten."]].map(function (x) { return '<div class="vu-box">' + U.verdict("none", x[0]) + '<p class="vu-xs vu-mu" style="margin:8px 0 0">' + x[1] + "</p></div>"; }).join("") + "</div>" +
-      '<div class="vu-stack" style="margin-top:14px"><a class="vu-btn vu-btn--line vu-btn--block" href="/quant/methodology/">Technische Dokumentation ' + U.pro() + '</a><a class="vu-btn vu-btn--line vu-btn--block" href="/quant/data-inspector/">Meldedateninspektor ' + U.pro() + "</a></div>";
+      '<div class="vu-stack" style="margin-top:14px"><a class="vu-btn vu-btn--line vu-btn--block" href="/quant/data-inspector/">Meldedateninspektor ' + U.pro() + "</a></div>";
     var box = el("div", { class: "vu-ui qv3" }); box.innerHTML = h; main.append(box);
     if (ctx && ctx.api && ctx.api.getFactorEvidenceScreening) ctx.api.getFactorEvidenceScreening().then(function (r) {
       var w = r && r.factorWeights; if (!w) return;

@@ -151,6 +151,12 @@
     var w = function (v) { return mx ? ((v || 0) / mx * 100).toFixed(1) + '%' : '0'; };
     return '<div class="st-r-sbar" role="img" aria-label="' + esc(STAGES.map(function (k) { return STAGE_TXT[k] + ' ' + n0(by[k] || 0); }).join(', ')) + '"><i class="s1" style="width:' + w(by.CHART_CANDIDATE) + '"></i><i class="s2" style="width:' + w(by.CONFIRMED_RESEARCH_SETUP) + '"></i><i class="s3" style="width:' + w(by.MODELED_TRADE_PLAN) + '"></i></div>';
   }
+  /* Steckbrief-Bild: Trichter Alle Aktien → Muster → Regel → Plan (Owner 19.12.2026). */
+  function stFunnel() {
+    var L = '#c6f432', rows = [['Alle US-Aktien', 300, .16], ['Muster erkannt', 230, .3], ['Regel erfüllt', 160, .5], ['Plan fertig', 96, 1]];
+    return '<svg viewBox="0 0 320 150" aria-hidden="true">' + rows.map(function (r, i) { var x = (320 - r[1]) / 2, y = 6 + i * 36, on = i === 3;
+      return '<rect x="' + x + '" y="' + y + '" width="' + r[1] + '" height="30" rx="10" fill="' + (on ? L : 'rgba(128,128,128,' + r[2] + ')') + '"/><text x="160" y="' + (y + 20) + '" text-anchor="middle" font-size="13" font-weight="800" fill="' + (on ? '#000' : 'currentColor') + '">' + r[0] + '</text>'; }).join('') + '</svg>';
+  }
   function legend() {
     return '<div class="st-r-legend"><span><i class="s1"></i>Muster erkannt</span><span><i class="s2"></i>Regel erfüllt</span><span><i class="s3"></i>Plan fertig</span></div>';
   }
@@ -504,7 +510,10 @@
     main.classList.add('stp');
     if (window.VUNavigation && window.VUNavigation.rahmen) window.VUNavigation.rahmen({ tabs: 'inhalt' });
     append(main, '<h1 class="st-x-lt vu-visually-hidden">Supertrader: ' + ABOUT + '</h1>' +
-      tpl('st-k-about', '<p class="st-k-plain">13 Methoden berühmter Trader als feste Regeln, jeden Tag auf alle US-Aktien angewendet. Musterdepots zeigen, was die Regel tun würde. Ohne echtes Geld.</p><div class="st-k-gap">' + forschTag() + '</div><p class="st-k-fine"><b>Die 13 Methoden.</b> Jede sucht ein bestimmtes Kursmuster.</p>' + flowExplain() + '<p class="st-k-fine">' + LEGAL_LINE + '</p>'));
+      tpl('st-k-about', (window.VUInfo && window.VUInfo.steckbrief ? window.VUInfo.steckbrief({ lead: '', tags: [['leute', '13 Profi-Methoden'], ['neu', 'Jeden Morgen'], ['amt', 'Alle US-Aktien'], ['buch', 'Musterdepot']],
+        bild: { h: 'Vom Markt zum Plan', svg: stFunnel() },
+        ablauf: { h: 'Musterdepot in 5 Schritten', steps: ['Wartet', 'Aufgenommen', 'Im Depot', 'Abgegeben', 'Zerfallen'] },
+        features: { h: 'Was du bekommst', items: window.VUInfo.TEXT.supertrader } }) : '<p class="st-k-plain">13 Trader-Methoden als feste Regeln, jeden Tag auf alle US-Aktien.</p>' + flowExplain()) + '<p class="st-k-fine">' + LEGAL_LINE + '</p>'));
     stpTabs(main);
     /* Heute: Trichter der drei Stufen (Prototyp: Kachel p16, Balken 100 / 62 / 38 %, Zahl 34 px) und die Marktlage in einer Zeile. */
     var todayWrap = document.createElement('div'); todayWrap.className = 'stp-px'; todayWrap.id = 'stp-heute'; main.appendChild(todayWrap);
