@@ -124,6 +124,44 @@
     return { metrics: metrics, metricStatus: status, asOf: asOf, high: high, low: low, gapJumps: jumps };
   }
 
+  /**
+   * Vergleich mit dem DAX (Owner 20.12.2026, ETF-Proxy EXS1, discover/data/europe/benchmark/dax.json).
+   * Relative Staerke wie die US-Engine (quant/engines/technical/relative-strength-engine.js): Differenz der
+   * Log-Renditen ueber denselben Zeitraum; Stichtage nach derselben Regel wie die Renditen (closeNear) in beiden
+   * Reihen. Beta: taegliche Log-Renditen an gemeinsamen aufeinanderfolgenden Schluessen der letzten 365 Tage
+   * (mindestens BETA_MIN_PAIRS Paare), Kovarianz / Varianz des DAX. Kein Wert ueber einen ungeklaerten Sprung.
+   */
+  var BETA_MIN_PAIRS = 120;
+  function benchmarkComparison(points, benchmarkPoints) {
+    var p = clean(points), b = clean(benchmarkPoints), out = { metrics: {}, status: {} };
+    HORIZONS.forEach(function (h) { var k = h[0].replace("return", "relativeStrength"); out.metrics[k] = null; out.status[k] = "INSUFFICIENT_HISTORY"; });
+    out.metrics.beta1Y = null; out.status.beta1Y = "INSUFFICIENT_HISTORY";
+    if (p.length < 2 || b.length < 2) return out;
+    var last = p[p.length - 1], bLast = closeNear(b, last[0]), jumps = gapJumps(p);
+    if (!bLast) return out;
+    HORIZONS.forEach(function (h) {
+      var k = h[0].replace("return", "relativeStrength"), target = monthsBack(last[0], h[1]);
+      var s0 = closeNear(p.slice(0, -1), target), b0 = closeNear(b, target);
+      if (!s0 || !b0) return;
+      if (jumps.some(function (d) { return d > s0[0]; })) { out.status[k] = "UNEXPLAINED_GAP_JUMP"; return; }
+      out.metrics[k] = round(Math.log(last[1] / s0[1]) - Math.log(bLast[1] / b0[1]), 6); out.status[k] = "CALCULATED";
+    });
+    var from = iso(Date.parse(last[0]) - YEAR_DAYS * DAY), bm = new Map(b.map(function (q) { return [q[0], q[1]]; })), xs = [], ys = [];
+    var yp = p.filter(function (q) { return q[0] >= from; });
+    if (jumps.some(function (d) { return yp.length && d > yp[0][0]; })) { out.status.beta1Y = "UNEXPLAINED_GAP_JUMP"; return out; }
+    for (var i = 1; i < yp.length; i++) {
+      var b1 = bm.get(yp[i - 1][0]), b2 = bm.get(yp[i][0]);
+      if (!isNum(b1) || !isNum(b2)) continue;
+      xs.push(Math.log(b2 / b1)); ys.push(Math.log(yp[i][1] / yp[i - 1][1]));
+    }
+    if (xs.length >= BETA_MIN_PAIRS) {
+      var mx = xs.reduce(function (a, v) { return a + v; }, 0) / xs.length, my = ys.reduce(function (a, v) { return a + v; }, 0) / ys.length, cov = 0, vx = 0;
+      for (var j = 0; j < xs.length; j++) { cov += (xs[j] - mx) * (ys[j] - my); vx += (xs[j] - mx) * (xs[j] - mx); }
+      if (vx > 0) { out.metrics.beta1Y = round(cov / vx, 4); out.status.beta1Y = "CALCULATED"; }
+    }
+    return out;
+  }
+
   /** Verlaufspfad wie die US-Karte (P(-12M)/P(heute) = 1/(1+r12), normiert auf 100); null, wenn ein Wert fehlt. */
   function performancePath(m) {
     var out = [];
@@ -276,6 +314,11 @@
       s.zeitachse = K.zeitachse(s);
       s.jahresspanne = K.jahresspanne(s);
     }
+    if (Array.isArray(o.benchmark) && o.benchmark.length) {
+      var cmp = benchmarkComparison(o.points || (s.priceSeries && s.priceSeries.points), o.benchmark);
+      Object.assign(s.metrics, cmp.metrics); Object.assign(s.metricStatus, cmp.status);
+      s.benchmark = { id: "DAX", label: "DAX", proxy: "iShares Core DAX UCITS ETF (EXS1)", kind: "ETF_PROXY" };
+    }
     if (o.provenance !== undefined) s.closeFill = closeFill(o.provenance, o.points || (s.priceSeries && s.priceSeries.points));
     if (o.indexes) s.indexMemberships = indexMemberships(o.indexes);
     var f = fundamentalsFrom(o.fundamentalsDoc, s.securityId);
@@ -296,6 +339,6 @@
     return s;
   }
 
-  return { VERSION: VERSION, metricsFromCloses: metricsFromCloses, performancePath: performancePath, indexMemberships: indexMemberships,
+  return { VERSION: VERSION, metricsFromCloses: metricsFromCloses, benchmarkComparison: benchmarkComparison, performancePath: performancePath, indexMemberships: indexMemberships,
     fundamentalsFrom: fundamentalsFrom, closeFill: closeFill, repriceValuation: repriceValuation, enrich: enrich, gapJumps: gapJumps, lastSession: lastSession, lastWeek: lastWeek, monthsBack: monthsBack, TOLERANCE_DAYS: TOLERANCE_DAYS };
 });

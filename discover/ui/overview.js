@@ -364,6 +364,10 @@
     var j = d.jahresspanne, k = hochUrteil(m.distanceTo52wHigh);
     if (j && j.zumHoch && k) rows.push(["technical", "Kurs", "Der Kurs liegt " + j.zumHoch.replace(/^[−-]/, "") + " unter dem Hoch der letzten 12 Monate.", k, "kurs", grafikSpanne(d)]);
     else if (d.plain && d.plain.story) rows.push(["technical", "Kurs", d.plain.story + ".", kursUrteil(m.return1M), "kurs", grafikSpanne(d)]);
+    /* Europa: Vergleich mit dem DAX (ETF-Proxy, discover/engines/europe-detail.js#benchmarkComparison); US unverändert. */
+    var kursZeile = rows.length && rows[rows.length - 1][1] === "Kurs" ? rows[rows.length - 1] : null;
+    if (kursZeile && d.region === "EUROPE" && d.benchmark && isNum(m.relativeStrength12M))
+      kursZeile[2] += " Gegenüber dem DAX " + pctFromRatio(Math.exp(m.relativeStrength12M) - 1, 1) + " in 12 Monaten" + (isNum(m.beta1Y) ? ", Beta " + num(m.beta1Y, 2) : "") + ".";
     var v = f.valuation, b = bewertungsUrteil(v);
     if (b && v.pe && isNum(v.pe.value)) {
       var med = v.relative.peMedian, txt = b[1] === "Wie der Markt" ? "etwa wie der Markt" : b[0] === "weak" ? "über dem Markt" : "unter dem Markt";

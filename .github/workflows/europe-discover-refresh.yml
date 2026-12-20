@@ -206,6 +206,15 @@ jobs:
       - name: Zentrale Logos in den Europa-Katalog (Erzeuger, ohne Anfrage)
         if: steps.refresh.outcome == 'success'
         run: node scripts/marketstack/europe-discover-publication.mjs logos --out discover/data/europe
+      # Vergleichsindex DAX (Owner 20.12.2026, „Vergleichsindex wäre der dax“): ETF-Proxy EXS1 (iShares Core DAX) über
+      # Marketstack, 1 Credit je Tag (erster Lauf bis 6 Seiten Historie). Schreibt nur, wenn die Reihe nachweislich
+      # geliefert wird (scripts/marketstack/europe-benchmark.mjs#verifyServed); ein Fehlschlag hält den Refresh nicht auf.
+      - name: DAX-Vergleichsindex (ETF-Proxy EXS1, Erzeuger)
+        if: steps.refresh.outcome == 'success'
+        continue-on-error: true
+        env:
+          MARKETSTACK_API_KEY: ${{ secrets.MARKETSTACK_API_KEY }}
+        run: node scripts/marketstack/europe-benchmark.mjs --out discover/data/europe
       # Die globale Suche und die globale Startseite projizieren Europa-Katalog und -Manifest (catalogSha256, asOf je
       # Eintrag). Ohne Neubau passt GLOBAL.json bis zum naechsten Nachtlauf nicht zum neuen Manifest: Europa faellt aus
       # der Suche ("Allianz" -> US-ETF ARLI) und Core ist rot (05./06.11.2026). Derselbe Erzeuger wie in
