@@ -2397,6 +2397,18 @@
       "kategorie": "schema-vertrag",
       "grund": "Altbestand 10.11.2026 (Inventur Strang S): liest Live-Artefakte fuer Struktur-/Vertragspruefung; heuristisch ohne feste Datenwerte.",
       "harteWerte": 0
+    },
+    {
+      "file": "core/tests/europe-exchange-calendar-history.test.mjs",
+      "kategorie": "schema-vertrag",
+      "grund": "Vertrag Regelkalender gegen die veroeffentlichte Europa-Historie (20.12.2026): kein veroeffentlichter Schluss auf einem Kalender-Feiertag, sonst werden Reihen fuer Tagesrefresh und Lueckenlauf ungueltig; die historischen Schliessungen sind nur am Live-Bestand belegbar.",
+      "harteWerte": 15
+    },
+    {
+      "file": "core/tests/rights-derived-analytics.test.mjs",
+      "kategorie": "schema-vertrag",
+      "grund": "Vertrag Rechte (20.12.2026): core/rights/marketstack-display.json muss byte-gleich zum SHA-256 im veroeffentlichten Europa-Manifest bleiben, sonst lehnen Browser und Tageslauf Europa ab.",
+      "harteWerte": 2
     }
   ]
 }
