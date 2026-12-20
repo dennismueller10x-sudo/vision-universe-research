@@ -804,7 +804,7 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
   function unternehmen(detail) {
     var g = detail.geschaeftszahlen;
     if (!g) return null;
-    var name = detail.companyName || detail.symbol;
+    var name = detail.companyName || detail.symbol, gw = detail.region === "EUROPE" ? (g.berichtswaehrung || "EUR") : null;
     var section = el("section", { class: "dx-chapter dx-fade" }, [
       el("p", { class: "dx-kicker", text: "Das Unternehmen" }),
       el("h2", { text: "Was macht " + name + "?" })
@@ -818,8 +818,8 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
       /* Neu an der Börse: nur Quartale. Beschriftet als Quartal, nie als zwölf Monate, ohne KGV. */
       var KQ = D.Klartext, ql = (g.quartal.fp || "") + " " + g.quartal.fy;
       var gq = el("div", { class: "dx-firma" });
-      [{ label: "Umsatz (Quartal " + ql + ")", wert: geld(g.umsatzQuartal), v: g.umsatzWachstumQuartal },
-       { label: (g.gewinnQuartal < 0 ? "Verlust" : "Gewinn") + " (Quartal " + ql + ")", wert: geld(g.gewinnQuartal), v: g.gewinnWachstumQuartal }]
+      [{ label: "Umsatz (Quartal " + ql + ")", wert: geld(g.umsatzQuartal, gw), v: g.umsatzWachstumQuartal },
+       { label: (g.gewinnQuartal < 0 ? "Verlust" : "Gewinn") + " (Quartal " + ql + ")", wert: geld(g.gewinnQuartal, gw), v: g.gewinnWachstumQuartal }]
         .forEach(function (z) {
           gq.appendChild(el("div", {}, [
             el("span", { text: z.label }),
@@ -848,10 +848,10 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
       return section;
     }
     var zahlen = [
-      { label: g.basis === "FY" ? "Umsatz (Geschäftsjahr)" : "Umsatz (12 Monate)", wert: geld(g.umsatzTTM),
+      { label: g.basis === "FY" ? "Umsatz (Geschäftsjahr)" : "Umsatz (12 Monate)", wert: geld(g.umsatzTTM, gw),
         zusatz: isNum(g.umsatzWachstum) ? K.prozent(g.umsatzWachstum) + (g.basis === "FY" ? " gegenüber dem Vorjahr" : " gegenüber den zwölf Monaten davor") : null,
         ton: tonVon(g.umsatzWachstum) },
-      { label: g.basis === "FY" ? "Gewinn (Geschäftsjahr)" : "Gewinn (12 Monate)", wert: geld(g.gewinnTTM),
+      { label: g.basis === "FY" ? "Gewinn (Geschäftsjahr)" : "Gewinn (12 Monate)", wert: geld(g.gewinnTTM, gw),
         zusatz: isNum(g.gewinnWachstum) ? K.prozent(g.gewinnWachstum) + (g.basis === "FY" ? " gegenüber dem Vorjahr" : " gegenüber den zwölf Monaten davor") : null,
         ton: tonVon(g.gewinnWachstum) },
       { label: "Vom Umsatz bleibt als Gewinn", wert: isNum(g.marge) ? K.prozent(g.marge, false) : "–",
@@ -895,9 +895,12 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
     return (F && typeof F[fn] === "function") ? F[fn](value, currency || "USD", opts) : null;
   }
 
-  function geld(millionen) {
+  function geld(millionen, waehrung) {
     if (!isNum(millionen)) return "–";
     var v = millionen;
+    /* Europa: die Berichtswaehrung der Datei (geschaeftszahlen.berichtswaehrung, sonst Euro), nie ein angenommener Dollar. */
+    if (waehrung && waehrung !== "USD") return vuFormat("formatCompact", v * 1e6, waehrung, { numberLocale: "de-DE", decimals: Math.abs(v) >= 1000 ? 1 : 0 }) ||
+      (Math.abs(v) >= 1000 ? (Math.round(v / 100) / 10).toFixed(1).replace(".", ",") + " Mrd. " : Math.round(v) + " Mio. ") + waehrung;
     /* Der Wert kommt in MILLIONEN herein; der zentrale Formatter
        erwartet den vollen Betrag. Die Skalierung ist eine
        Einheitenumrechnung, keine Waehrungsumrechnung - sie darf hier
@@ -1422,6 +1425,10 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
     var hoch = Math.max.apply(null, jahr), tief = Math.min.apply(null, jahr);
     if (jahr.length >= 20) pillen.push("Hoch 12 Mon. " + alsAngezeigt(hoch, waehrung), "Tief 12 Mon. " + alsAngezeigt(tief, waehrung));
     pillen.filter(Boolean).forEach(function (t) { host.appendChild(el("span", { class: "dx-chart-pill num", text: t })); });
+    /* Europa in Euro (Owner 20.12.2026): umgerechnete Kurse nennen die Börsenwährung, leise, als letzte Pille. */
+    var aus = state.detail.region === "EUROPE" && state.detail.originalCurrency && waehrung === state.detail.currency ? state.detail.originalCurrency : null;
+    if (aus) host.appendChild(el("span", { class: "dx-chart-pill", "data-fx-from": aus, style: "opacity:.72",
+      title: "Börsenwährung " + aus + ". Jeder Schlusskurs ist mit dem EZB-Referenzkurs seines Tages in Euro umgerechnet.", text: "umgerechnet aus " + aus }));
   }
   function frischeTages(state, kurz) {
     if (state.detail.region === "EUROPE") {

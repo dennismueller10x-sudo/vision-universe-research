@@ -238,8 +238,12 @@
     var f = fundamentalsFrom(o.fundamentalsDoc, s.securityId);
     if (f) {
       Object.keys(f).forEach(function (k) { s[k] = f[k]; });
-      var src = o.fundamentalsDoc && (o.fundamentalsDoc.data || o.fundamentalsDoc), c = lastClose(o.points || (s.priceSeries && s.priceSeries.points));
-      if (c) c.currency = s.currency || (s.priceSeries && s.priceSeries.currency) || null;
+      /* Bewertung in der Börsenwährung: ist die Anzeige in Euro umgerechnet (europe-product.js, originalCurrency), zählt der
+         Schluss in der Börsenwährung (nativeClose), denn Gewinn je Aktie und Aktienzahl der Datei stehen in ihr. */
+      var src = o.fundamentalsDoc && (o.fundamentalsDoc.data || o.fundamentalsDoc), c = s.originalCurrency && s.nativeClose && isNum(s.nativeClose.value)
+        ? { date: s.nativeClose.date, value: s.nativeClose.value, currency: s.nativeClose.currency || null }
+        : lastClose(o.points || (s.priceSeries && s.priceSeries.points));
+      if (c && !c.currency) c.currency = s.currency || (s.priceSeries && s.priceSeries.currency) || null;
       s.fundamentals = repriceValuation(s.fundamentals, src && src.price, c);
       if (s.fundamentals && s.fundamentals.available !== false && K) s.plain = K.karte(s, {});
     }

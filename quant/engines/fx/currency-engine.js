@@ -388,6 +388,57 @@
     }
 
     /**
+     * EINE KURSREIHE IN DER NOTIERUNGSEINHEIT IHRER BOERSE -> ANZEIGEWAEHRUNG
+     * (Europa in Euro, 20.12.2026).
+     *
+     * Zwei Schritte in fester Reihenfolge: zuerst die Einheit (GBX -> GBP,
+     * Teiler aus der Registry), dann die Waehrung, Punkt fuer Punkt mit dem
+     * EZB-Referenzkurs SEINES Tages (convertSeries, PREVIOUS_AVAILABLE bis
+     * zehn Tage). Die Reihe gilt nur als umgerechnet, wenn JEDER Punkt
+     * einen Kurs hat - eine halb umgerechnete Reihe haette einen Sprung,
+     * der nie stattgefunden hat. Sonst available false, und die Flaeche
+     * bleibt in der Originalwaehrung.
+     *
+     * Eine Reihe, die schon in der Zielwaehrung notiert, geht unveraendert
+     * durch (dieselben Zahlen, kein Rechenschritt).
+     */
+    function convertListingSeries(points, quote, toCurrency, opts) {
+      var unit = Registry.quoteUnit(quote), to = Registry.normalize(toCurrency);
+      var out = {
+        contractVersion: CONTRACT_VERSION, engineVersion: VERSION,
+        quoteUnit: unit ? unit.unit : null, nativeCurrency: unit ? unit.currency : null, displayCurrency: to,
+        divisor: unit ? unit.divisor : null, fxMethod: null, points: [], observations: 0, converted: 0,
+        lastRate: null, gaps: [], available: false, reason: null
+      };
+      if (!unit || !to) { out.reason = !unit ? "unknownQuoteUnit" : "unknownTargetCurrency"; return out; }
+      var rows = (points || []).filter(function (p) { return Array.isArray(p) && typeof p[0] === "string" && typeof p[1] === "number" && isFinite(p[1]); });
+      out.observations = rows.length;
+      if (!rows.length) { out.reason = "emptySeries"; return out; }
+      if (unit.divisor === 1 && unit.currency === to) {
+        out.points = rows.map(function (p) { return [p[0], p[1]]; });
+        out.converted = rows.length; out.fxMethod = "IDENTITY"; out.available = true;
+        return out;
+      }
+      var scaled = rows.map(function (p) { return [p[0], p[1] / unit.divisor]; });
+      if (unit.currency === to) {
+        out.points = scaled; out.converted = rows.length; out.fxMethod = "UNIT_ONLY"; out.available = true;
+        return out;
+      }
+      var c = convertSeries(scaled, unit.currency, to, opts);
+      out.gaps = c.gaps || [];
+      if (!c.available || c.converted !== rows.length) {
+        out.reason = c.available ? "incompleteConversion" : (c.reason || "conversionUnavailable");
+        return out;
+      }
+      out.points = c.points.map(function (p) { return [p.date, p.display]; });
+      out.converted = c.converted; out.fxMethod = "DAILY_AT_DATE";
+      var last = c.points[c.points.length - 1];
+      out.lastRate = { rate: last.rate, asOf: last.fxAsOf, method: last.fxMethod };
+      out.available = true;
+      return out;
+    }
+
+    /**
      * §10/§41: Kursrendite in der Anzeigewaehrung - NEU BERECHNET, nicht
      * umgerechnet. Der Aufrufer bekommt beide Renditen und die Differenz,
      * damit gar nicht erst die Versuchung entsteht, eine USD-Rendite
@@ -598,6 +649,7 @@
       availableFrom: availableFrom,
       convertMoney: convertMoney,
       convertSeries: convertSeries,
+      convertListingSeries: convertListingSeries,
       convertMetric: convertMetric,
       priceReturn: priceReturn
     };
