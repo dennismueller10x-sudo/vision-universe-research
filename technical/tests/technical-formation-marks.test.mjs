@@ -59,3 +59,14 @@ test("Volumen und RSI von Anfang an, abschaltbar, mit Einordnung in Worten (Owne
   assert.match(simple, /"deutlich mehr Handel als üblich"/);
   assert.ok(css.includes(".tc-vol--up") && css.includes(".tc-pane-word"));
 });
+
+test("Entwurf 19.12.: Zeitleiste und Kacheln direkt unter dem Chart, Schrift wächst mit der Desktop-Form, RSI in Produktfarbe", () => {
+  const src = readFileSync(new URL("../app.js", import.meta.url), "utf8"), css = readFileSync(new URL("../technical.css", import.meta.url), "utf8");
+  assert.match(src, /\[navStrip, muTiles, panes\]\.forEach/);
+  assert.match(src, /function paintNav\(g, rangeId, K\)/);
+  assert.match(src, /var K = layerScale\(svg, g\)/);
+  assert.match(src, /paintMuster\(layer, top, g, plotBottom, right, K\)/);
+  assert.match(src, /class: q \? "" : "tc-pane-ln"/);
+  assert.match(css, /\.tc-layers \.tc-mu-name\{font-size:calc\(11\.5px \* var\(--k,1\)\)/);
+  assert.match(css, /\.tc-pane-svg \.tc-pane-ln\{stroke:#000\}/);
+});

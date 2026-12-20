@@ -1509,3 +1509,44 @@ svg .tc-layers{pointer-events:none}
 :root[data-theme=dark] .tc-vol-avg{stroke:#f4f5f1}
 .tc-pane-word{font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;background:rgba(127,127,127,.15);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 @media (max-width:759px){.tc-pane-svg{height:56px}.tc-vol-svg{height:46px}.tc-pane-box{padding:4px 8px 2px}.tc-pane-h{font-size:11.5px;gap:6px}.tc-pane-x{width:24px;height:24px;font-size:13px}.tc-pane-word{font-size:11px}}
+
+/* Entwurf 19.12.2026 im Chart: Schrift und Marken wachsen mit der Desktop-Form auf dem Telefon (--k aus technical/app.js),
+   kräftige Formationslinie, Preisschilder als Pillen (bestätigt über: lime, ungültig: grau), Zeitleiste, RSI in Produktfarbe. */
+.tc-layers .tc-mu{stroke-width:calc(3px * var(--k,1))}
+.tc-layers .tc-mu-lv{stroke-width:calc(1.4px * var(--k,1))}
+.tc-layers .tc-mu-pt{stroke-width:calc(1.5px * var(--k,1))}
+.tc-layers .tc-mu-name{font-size:calc(11.5px * var(--k,1));stroke-width:calc(3px * var(--k,1))}
+.tc-layers .tc-mu-lvt{font-size:calc(10px * var(--k,1));stroke-width:calc(3px * var(--k,1))}
+.tc-layers .tc-mu-52t{font-size:calc(10.5px * var(--k,1));font-weight:800;stroke-width:calc(3px * var(--k,1))}
+.tc-layers .tc-mu-tag text{font-size:calc(11px * var(--k,1))}
+.tc-layers .tc-zone-label,.tc-layers--top .tc-zone-label{font-size:calc(10.5px * var(--k,1))}
+.tc-layers .tc-fib-label{font-size:calc(10.5px * var(--k,1))}
+.tc-layers .tc-mu-tag.tc-mu-lv--on rect{fill:#c8f531}
+.tc-layers .tc-mu-tag.tc-mu-lv--on text{fill:#000}
+.tc-layers .tc-mu-tag.tc-mu-lv--off rect{fill:#3a3d42}
+.tc-layers .tc-mu-tag.tc-mu-lv--off text{fill:#fff}
+:root[data-theme=dark] .tc-layers .tc-mu-tag.tc-mu-lv--off rect{fill:#4a4d52}
+.tc-nav{margin:6px 0 2px}
+.tc-nav[hidden]{display:none}
+.tc-nav-svg{display:block;width:100%;height:36px;border-radius:10px;background:var(--tk-tile,#f4f4f4)}
+.tc-nav-ln{stroke:var(--vu-ink,#000);stroke-width:1.2;opacity:.75}
+:root[data-theme=dark] .tc-nav-ln{stroke:#c3c7cc}
+.tc-nav-win{fill:rgba(200,245,49,.18);stroke:#9fc41c;stroke-width:2}
+:root[data-theme=dark] .tc-nav-win{stroke:#c8f531}
+.tc-nav-cap{display:flex;justify-content:space-between;gap:10px;margin-top:5px;font-size:12.5px;font-weight:700;color:var(--tk-mut,#6e6e6e)}
+.tc-pane-svg .tc-pane-ln{stroke:#000}
+:root[data-theme=dark] .tc-pane-svg .tc-pane-ln{stroke:#c8f531}
+.tc-nav + .tc-mu-tiles{margin-top:12px}
+.tc-pane-h{flex-wrap:wrap}
+.tc-pane-h .tc-pane-x{margin-left:auto}
+.tc-pane-word{white-space:normal;overflow:visible}
+@media (max-width:759px){
+  .tc-mu-tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .tc-mu-tile:last-child:nth-child(odd){grid-column:auto}
+  .tc-mu-tile{padding:11px 10px 12px;border-radius:16px}
+  .tc-mu-ic{width:42px;height:42px}
+  .tc-mu-ic svg{width:22px;height:22px}
+  .tc-mu-tile b{font-size:13.5px;margin-top:4px}
+  .tc-mu-sub{font-size:11.5px}
+  .tc-mu-go{top:9px;right:10px;font-size:18px}
+}
