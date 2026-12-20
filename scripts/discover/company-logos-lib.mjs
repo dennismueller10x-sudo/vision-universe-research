@@ -249,6 +249,28 @@ export function rankLogos(entry) {
 export function pickLogo(entry) { return rankLogos(entry)[0] || null; }
 
 /**
+ * Von Hand gewaehlte Commons-Datei je Titel (discover/config/logo-commons.json), fuer
+ * Emittenten, deren Wikidata-Item kein passendes Logo traegt oder bei denen das Item
+ * der Marke das Firmenzeichen fuehrt (Volkswagen AG: Item Q156578 hat nur den
+ * Schriftzug "VOLKSWAGEN GROUP", das runde VW-Zeichen steht am Marken-Item Q246).
+ * Gleiche Quelle und gleiche Regeln wie der Wikidata-Weg: Commons-Lizenz (checkLicense),
+ * Sperrlisten und Sichtpruefung gelten unveraendert. Setzt nur Titel des Universums.
+ * Eintrag: "TICKER": { "title": "File:….svg", "wikidata": "Q…", "grund": "…" }.
+ */
+export function kuratierteCommons(matches, reasons, universe, symbols) {
+  const imUniv = new Set((universe || []).map((r) => r.symbol)), gesetzt = [];
+  for (const [sym, k] of Object.entries(symbols || {})) {
+    if (!imUniv.has(sym) || !k || !/^File:[^|#<>[\]{}]+\.(svg|png)$/i.test(k.title || "")) continue;
+    const alt = matches.get(sym);
+    matches.set(sym, { item: /^Q\d+$/.test(k.wikidata || "") ? k.wikidata : (alt ? alt.item : null), label: alt ? alt.label : null,
+      title: k.title, titles: [k.title], via: "KURATIERT", sites: alt ? alt.sites || [] : [] });
+    reasons.delete(sym);
+    gesetzt.push(sym);
+  }
+  return gesetzt;
+}
+
+/**
  * Ordnet jedem Titel des Universums hoechstens ein Wikidata-Item zu.
  * @param {Array<{symbol, cik, name}>} universe
  * @param {Map} items  aus collectItems
