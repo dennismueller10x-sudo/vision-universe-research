@@ -2,7 +2,7 @@
  "schemaVersion": "vu-market-pulse-1.1.0",
  "methodVersion": "market-pulse-1.0.0",
  "configVersion": "vu-market-pulse-config-1.0.0",
- "generatedAt": "2026-12-19T21:28:29.171Z",
+ "generatedAt": "2026-12-20T00:24:03.388Z",
  "kind": "DESCRIPTIVE_MARKET_PULSE",
  "notes": {
   "quantMarketRegime": "FAIL_CLOSED - nicht verwendet, nicht imitiert",
@@ -84,7 +84,7 @@
      "dimension": "CROSS_ASSET",
      "state": "OBSERVED",
      "label": "Auffällige Bewegungen",
-     "text": "Bitcoin ist deutlich gefallen. Der Euro ist zum Dollar deutlich schwächer."
+     "text": "Der Euro ist zum Dollar deutlich schwächer."
     }
    ]
   },
@@ -105,7 +105,7 @@
   "disclaimer": "Einordnung des Marktumfelds aus festen Regeln – keine Anlageberatung, keine Kauf- oder Verkaufsempfehlung, keine Prognose."
  },
  "evaluation": {
-  "generatedAt": "2026-12-19T21:28:29.171Z",
+  "generatedAt": "2026-12-20T00:24:03.388Z",
   "dataAsOf": "2026-12-18",
   "previousDataAsOf": "2026-12-17",
   "schedule": {
@@ -280,13 +280,13 @@
   },
   {
    "dimension": "CROSS_ASSET",
-   "title": "Kontext: Bitcoin ist deutlich gefallen",
+   "title": "Kontext: Der Euro ist zum Dollar deutlich schwächer",
    "state": "OBSERVED",
    "stateLabel": "Auffällige Bewegungen",
-   "why": "Bitcoin schwankt deutlich stärker als Aktien und handelt rund um die Uhr.",
+   "why": "Der Euro-Dollar-Kurs bestimmt, was US-Anlagen in Euro wert sind.",
    "watch": [],
    "symbols": [
-    "BTCUSD"
+    "EURUSD"
    ],
    "near": false,
    "anchor": "maerkte-crossasset"
@@ -430,13 +430,13 @@
    "previousDate": "2026-12-17"
   },
   "CROSS_ASSET": {
-   "value": 2,
+   "value": 1,
    "min": 0,
    "max": 6,
    "unit": "COUNT",
    "context": true,
    "marks": [],
-   "valueText": "2 von 6 Anlageklassen deutlich bewegt",
+   "valueText": "1 von 6 Anlageklassen deutlich bewegt",
    "zones": [
     {
      "from": 0,
@@ -660,7 +660,7 @@
    "id": "CROSS_ASSET",
    "state": "OBSERVED",
    "label": "Auffällige Bewegungen",
-   "summary": "Bitcoin ist deutlich gefallen. Der Euro ist zum Dollar deutlich schwächer.",
+   "summary": "Der Euro ist zum Dollar deutlich schwächer.",
    "evidence": [
     {
      "key": "EQUITY",
@@ -705,11 +705,11 @@
     {
      "key": "BTC",
      "label": "Bitcoin",
-     "text": "−27,4 % · 1,1-fach typisch (deutlich)",
-     "change": -27.444,
-     "ratio": -1.12,
-     "notable": true,
-     "asOf": "2026-12-18",
+     "text": "−24,0 % · 1,0-fach typisch",
+     "change": -24.02,
+     "ratio": -0.98,
+     "notable": false,
+     "asOf": "2026-12-19",
      "kind": "PERCENT"
     },
     {
@@ -726,13 +726,6 @@
    "explanation": "Anlageklassen hängen oft zusammen, aber nicht immer gleich. Hier steht, was sich gleichzeitig bewegt hat – nicht, warum.",
    "methodology": "Veränderung über einen Monat (21 Beobachtungen) je Anlageklasse, verglichen mit der typischen Veränderung desselben Zeitraums in den letzten 10 Jahren (Standardabweichung). Deutlich ab 1,0-fach typisch. Beschrieben werden nur gleichzeitige deutliche Bewegungen – keine Ursache, keine Bewertung. Steigende Renditen, steigendes Gold oder Bitcoin gelten nicht automatisch als gut oder schlecht.",
    "observations": [
-    {
-     "id": "BTC_DOWN",
-     "text": "Bitcoin ist deutlich gefallen.",
-     "symbols": [
-      "BTCUSD"
-     ]
-    },
     {
      "id": "EUR_DOWN",
      "text": "Der Euro ist zum Dollar deutlich schwächer.",
@@ -862,7 +855,7 @@
    "kind": "PRICE",
    "asOf": "2026-12-18",
    "last": 3657.77,
-   "observations": 1531,
+   "observations": 1530,
    "changes": {
     "1M": -2.21,
     "3M": -16.51,
@@ -883,10 +876,10 @@
    "drawdown52w": -33.65,
    "vol20": 26.69,
    "volContext": {
-    "median": 14,
+    "median": 14.1,
     "p25": 10.8,
     "p75": 18.9,
-    "samples": 1510,
+    "samples": 1509,
     "from": "2021-12-19",
     "state": "HIGHER"
    },
@@ -903,7 +896,7 @@
    "kind": "PRICE",
    "asOf": "2026-12-18",
    "last": 42.894,
-   "observations": 1531,
+   "observations": 1530,
    "changes": {
     "1M": -5.71,
     "3M": -35.35,
@@ -927,7 +920,7 @@
     "median": 26.3,
     "p25": 20.7,
     "p75": 35.4,
-    "samples": 1510,
+    "samples": 1509,
     "from": "2021-12-19",
     "state": "HIGHER"
    },
@@ -937,7 +930,7 @@
    "kind": "PRICE",
    "asOf": "2026-12-18",
    "last": 1326.4,
-   "observations": 1524,
+   "observations": 1523,
    "changes": {
     "1M": -3.96,
     "3M": -26.42,
@@ -959,9 +952,9 @@
    "vol20": 36.41,
    "volContext": {
     "median": 24.5,
-    "p25": 20.4,
+    "p25": 20.5,
     "p75": 30.8,
-    "samples": 1503,
+    "samples": 1502,
     "from": "2021-12-19",
     "state": "HIGHER"
    },
@@ -971,7 +964,7 @@
    "kind": "PRICE",
    "asOf": "2026-12-18",
    "last": 924.345,
-   "observations": 1512,
+   "observations": 1511,
    "changes": {
     "1M": -2.96,
     "3M": -29.08,
@@ -995,7 +988,7 @@
     "median": 33.5,
     "p25": 27.6,
     "p75": 42.5,
-    "samples": 1491,
+    "samples": 1490,
     "from": "2021-12-19",
     "state": "HIGHER"
    },
@@ -1112,13 +1105,13 @@
   },
   "BTCUSD": {
    "kind": "PRICE",
-   "asOf": "2026-12-18",
-   "last": 45700.268227,
-   "observations": 5567,
+   "asOf": "2026-12-19",
+   "last": 47044.136246,
+   "observations": 5568,
    "changes": {
-    "1M": -27.44,
-    "3M": -43.49,
-    "1Y": -46.54
+    "1M": -24.02,
+    "3M": -42.09,
+    "1Y": -46.61
    },
    "high52w": {
     "date": "2026-01-14",
@@ -1128,18 +1121,18 @@
     "date": "2026-12-05",
     "value": 43035.551873
    },
-   "rangePosition": 4.9,
-   "dist50": -24.87,
-   "dist200": -33.77,
+   "rangePosition": 7.4,
+   "dist50": -21.89,
+   "dist200": -31.72,
    "trend": "NEGATIVE",
-   "drawdown52w": -52.86,
-   "vol20": 101.38,
+   "drawdown52w": -51.47,
+   "vol20": 102.5,
    "volContext": {
     "median": 44.7,
     "p25": 33.8,
     "p75": 56.9,
     "samples": 1825,
-    "from": "2021-12-19",
+    "from": "2021-12-20",
     "state": "HIGHER"
    },
    "roles": [
@@ -1147,19 +1140,19 @@
      "dimension": "CROSS_ASSET",
      "state": "OBSERVED",
      "stateLabel": "Auffällige Bewegungen",
-     "text": "Teil des Cross-Asset-Kontexts. Über einen Monat: −27,4 % – das 1,1-Fache einer typischen Monatsbewegung, also deutlich."
+     "text": "Teil des Cross-Asset-Kontexts. Über einen Monat: −24,0 % – das 1,0-Fache einer typischen Monatsbewegung, also im üblichen Rahmen."
     }
    ]
   },
   "ETHUSD": {
    "kind": "PRICE",
-   "asOf": "2026-12-18",
-   "last": 1514.847014,
-   "observations": 4131,
+   "asOf": "2026-12-19",
+   "last": 1563.156797,
+   "observations": 4132,
    "changes": {
-    "1M": -14.64,
-    "3M": -41.99,
-    "1Y": -46.41
+    "1M": -10.95,
+    "3M": -40.6,
+    "1Y": -47.51
    },
    "high52w": {
     "date": "2026-01-14",
@@ -1169,31 +1162,31 @@
     "date": "2026-12-05",
     "value": 1328.631537
    },
-   "rangePosition": 9.2,
-   "dist50": -14.21,
-   "dist200": -25.78,
+   "rangePosition": 11.6,
+   "dist50": -10.78,
+   "dist200": -23.36,
    "trend": "NEGATIVE",
-   "drawdown52w": -54.84,
-   "vol20": 89.48,
+   "drawdown52w": -53.4,
+   "vol20": 90.7,
    "volContext": {
     "median": 60.2,
     "p25": 46.2,
     "p75": 77.2,
     "samples": 1825,
-    "from": "2021-12-19",
+    "from": "2021-12-20",
     "state": "HIGHER"
    },
    "roles": []
   },
   "SOLUSD": {
    "kind": "PRICE",
-   "asOf": "2026-12-18",
-   "last": 57.684877,
-   "observations": 2270,
+   "asOf": "2026-12-19",
+   "last": 60.271557,
+   "observations": 2271,
    "changes": {
-    "1M": -21.59,
-    "3M": -48.78,
-    "1Y": -51.74
+    "1M": -17.51,
+    "3M": -45.7,
+    "1Y": -52.24
    },
    "high52w": {
     "date": "2026-01-14",
@@ -1203,31 +1196,31 @@
     "date": "2026-12-16",
     "value": 54.158161
    },
-   "rangePosition": 3.8,
-   "dist50": -20.44,
-   "dist200": -32.32,
+   "rangePosition": 6.6,
+   "dist50": -16.04,
+   "dist200": -29.23,
    "trend": "NEGATIVE",
-   "drawdown52w": -60.67,
-   "vol20": 97.37,
+   "drawdown52w": -58.91,
+   "vol20": 99.75,
    "volContext": {
     "median": 77.9,
     "p25": 61.7,
     "p75": 99.8,
     "samples": 1825,
-    "from": "2021-12-19",
+    "from": "2021-12-20",
     "state": "USUAL"
    },
    "roles": []
   },
   "XRPUSD": {
    "kind": "PRICE",
-   "asOf": "2026-12-18",
-   "last": 0.770169,
-   "observations": 4126,
+   "asOf": "2026-12-19",
+   "last": 0.793104,
+   "observations": 4127,
    "changes": {
-    "1M": -20.31,
-    "3M": -44.83,
-    "1Y": -57.37
+    "1M": -17.31,
+    "3M": -43.75,
+    "1Y": -58.44
    },
    "high52w": {
     "date": "2026-01-05",
@@ -1237,18 +1230,18 @@
     "date": "2026-12-16",
     "value": 0.732697
    },
-   "rangePosition": 2.3,
-   "dist50": -19.34,
-   "dist200": -34.06,
+   "rangePosition": 3.7,
+   "dist50": -16.13,
+   "dist200": -31.98,
    "trend": "NEGATIVE",
-   "drawdown52w": -67.2,
-   "vol20": 84.36,
+   "drawdown52w": -66.22,
+   "vol20": 85.96,
    "volContext": {
     "median": 59.3,
     "p25": 45.1,
     "p75": 83.1,
     "samples": 1825,
-    "from": "2021-12-19",
+    "from": "2021-12-20",
     "state": "HIGHER"
    },
    "roles": []
@@ -1804,7 +1797,7 @@
     "symbol": "XAUUSD",
     "asOf": "2026-12-18",
     "horizon": 26,
-    "samples": 1505
+    "samples": 1504
    },
    "OIL": {
     "symbol": "WTI",
@@ -1814,7 +1807,7 @@
    },
    "BTC": {
     "symbol": "BTCUSD",
-    "asOf": "2026-12-18",
+    "asOf": "2026-12-19",
     "horizon": 30,
     "samples": 3650
    },
