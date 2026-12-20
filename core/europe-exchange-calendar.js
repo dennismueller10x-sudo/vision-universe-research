@@ -28,9 +28,11 @@
   XSWX:{timeZone:'Europe/Zurich',close:'17:30',holidays:['01-01','01-02','GOOD_FRIDAY','EASTER_MONDAY','05-01','ASCENSION','WHIT_MONDAY','08-01','12-24','12-25','12-26','12-31'],early:{}},
   XSTO:{timeZone:'Europe/Stockholm',close:'17:30',holidays:['01-01','01-06','GOOD_FRIDAY','EASTER_MONDAY','05-01','ASCENSION','06-06','MIDSUMMER_EVE','12-24','12-25','12-26','12-31'],early:{'01-05':'13:00','MAUNDY_THURSDAY':'13:00','04-30':'13:00','ASCENSION_EVE':'13:00','ALL_SAINTS_EVE':'13:00'}},
   XCSE:{timeZone:'Europe/Copenhagen',close:'17:00',holidays:['01-01','MAUNDY_THURSDAY','GOOD_FRIDAY','EASTER_MONDAY','GREAT_PRAYER_DAY_UNTIL_2023','ASCENSION','ASCENSION_FRIDAY','WHIT_MONDAY','06-05','12-24','12-25','12-26','12-31'],early:{}},
-  // Wiener Boerse historisch (Nachtrag 20.12.2026, belegt an den veroeffentlichten Reihen): oesterreichische Feiertage bis 2018,
-  // Mariae Himmelfahrt bis 2019, Pfingstmontag bis 2022, Freitag 30.12. bis 2018, wenn Silvester auf einen Samstag faellt.
-  XWBO:{timeZone:'Europe/Vienna',close:'17:30',holidays:['01-01','GOOD_FRIDAY','EASTER_MONDAY','05-01','10-26','12-24','12-25','12-26','12-31','01-06@-2018','ASCENSION@-2018','WHIT_MONDAY@-2022','CORPUS_CHRISTI@-2018','08-15@-2019','11-01@-2018','12-08@-2018','NYE_SATURDAY_FRIDAY@-2018'],early:{}},
+  // Wiener Boerse historisch (Nachtrag 20.12.2026, belegt an den veroeffentlichten Reihen): Christi Himmelfahrt, Fronleichnam,
+  // Allerheiligen und Mariae Empfaengnis bis 2016 (2017/2018 tragen 7 der 19 Wiener Reihen Schlusskurse), Dreikoenig bis 2018,
+  // Mariae Himmelfahrt bis 2019, Pfingstmontag bis 2017 und 2020-2022 (2018/2019 mit Schlusskursen), Freitag 30.12. bis 2018,
+  // wenn Silvester auf einen Samstag faellt. Kein Tag wird geschlossen, an dem eine veroeffentlichte Reihe einen Schluss hat.
+  XWBO:{timeZone:'Europe/Vienna',close:'17:30',holidays:['01-01','GOOD_FRIDAY','EASTER_MONDAY','05-01','10-26','12-24','12-25','12-26','12-31','01-06@-2018','ASCENSION@-2016','WHIT_MONDAY@-2017','WHIT_MONDAY@2020-2022','CORPUS_CHRISTI@-2016','08-15@-2019','11-01@-2016','12-08@-2016','NYE_SATURDAY_FRIDAY@-2018'],early:{}},
   // Erweiterung 20.12.2026 (Leitindizes Europa): Nasdaq Helsinki, Euronext Oslo, Euronext Lisbon, London Stock Exchange.
   // Regelwerk wie exchange_calendars (XHEL, XOSL, XLIS, XLON); einmalige Sonderschliessungen sind nicht vorhersagbar.
   XHEL:{timeZone:'Europe/Helsinki',close:'18:30',holidays:['01-01','01-06','GOOD_FRIDAY','EASTER_MONDAY','05-01','ASCENSION','MIDSUMMER_EVE','12-06','12-24','12-25','12-26','12-31'],early:{}},

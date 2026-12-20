@@ -24,7 +24,7 @@ test('jeder veroeffentlichte Schluss liegt auf einer Sitzung seines Handelsplatz
   }
   const historical = {
     XETR: ['2011-10-03', '2016-10-03', '2018-10-03', '2019-10-03', '2015-05-25', '2021-05-24'],
-    XWBO: ['2018-01-05', '2018-05-10', '2018-05-21', '2018-05-31', '2019-08-15', '2018-11-01', '2017-12-08', '2022-06-06', '2016-12-30']
+    XWBO: ['2018-01-05', '2016-05-05', '2017-06-05', '2016-05-26', '2019-08-15', '2016-11-01', '2016-12-08', '2022-06-06', '2016-12-30']
   };
   for (const [mic, days] of Object.entries(historical)) for (const d of days) {
     if (d === '2018-01-05') continue; // Kontrolltag: Freitag vor Dreikoenig ist eine Sitzung
