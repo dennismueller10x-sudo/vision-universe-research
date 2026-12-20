@@ -1,6 +1,6 @@
 {
   "schema": "vu-ecb-coverage-1.0.0",
-  "generatedAtUtc": "2026-12-18T15:48:44.924Z",
+  "generatedAtUtc": "2026-12-20T19:36:48.525Z",
   "provider": "ecb",
   "roles": {
     "HISTORICAL_DAILY": "PRIMARY",
@@ -12,7 +12,7 @@
     "label": "Vollstaendige Historie ab 1999-01-04"
   },
   "attribution": "Wechselkurse: Europäische Zentralbank (EZB-Referenzkurse).",
-  "durationMs": 1597,
+  "durationMs": 1476,
   "daysParsed": 7161,
   "rejectedRows": 0,
   "earliest": "1999-01-04",
@@ -83,6 +83,7 @@
     "MOP",
     "MXN",
     "MYR",
+    "NOK",
     "PEN",
     "PHP",
     "RUB",
@@ -110,6 +111,7 @@
     "KRW",
     "MXN",
     "MYR",
+    "NOK",
     "PHP",
     "RUB",
     "SEK",
@@ -246,6 +248,14 @@
       "pair": "EUR/MYR",
       "observations": 5562,
       "first": "2005-04-01",
+      "last": "2026-12-18",
+      "recentFirst": "2024-12-17",
+      "recentObservations": 512
+    },
+    {
+      "pair": "EUR/NOK",
+      "observations": 7161,
+      "first": "1999-01-04",
       "last": "2026-12-18",
       "recentFirst": "2024-12-17",
       "recentObservations": 512
