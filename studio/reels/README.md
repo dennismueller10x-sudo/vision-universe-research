@@ -20,7 +20,7 @@ Nichts hier veröffentlicht etwas. Veröffentlicht wird nur im Approval Center d
 | `templates/meta-muse/` | Hook ab Bild 1, Zeichnungen, Handy-Mock-up, Hintergrundbilder |
 | `templates/quartalszahlen/` | datengesteuerte Zahlenvorlage (`data.json`), Beispiel Tesla Q3 |
 | `templates/aktie-geschaeftszahlen/` | Einzelaktie aus den Produktdaten (US und Europa, Beträge in Landeswährung), Daten/Sprechtext/Caption/Storyboard aus `tools/stock_storyboard.mjs` (Probelauf ohne Kosten) |
-| `tools/stock_storyboard.mjs` | Aktien-Reel als Probelauf: liest die Aktiendatei (Europa: Fiscal.ai-Geschäftszahlen), schreibt `data.json`, `script.txt`, `caption.txt`, `storyboard.json` nach `--out`, prüft die Wortwahl |
+| `tools/stock_storyboard.mjs` | Aktien-Reel als Probelauf: liest die Aktiendatei (Europa: Fiscal.ai-Geschäftszahlen), schreibt `data.json`, `script.txt`, `caption.txt`, `storyboard.json` nach `--out`, prüft die Wortwahl; `--alle-europa` für alle Europa-Titel mit Geschäftszahlen (in Euro; EZB-Kurse aus dem Datenzweig wie die Aktienseite, Umsatz und Gewinn mit dem Kurs des Kurstags) |
 | `templates/marktbriefing-film/` | zeitloser Produktfilm im hellen Website-Design (weißer Grund), Bildschirme aus einer Ausgabe, Ablage der Videos |
 
 ## Ablauf in Kürze

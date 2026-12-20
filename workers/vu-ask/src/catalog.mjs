@@ -18,6 +18,11 @@
 import Fields from "../../../screener/engine/fields.js";
 import { SECTORS, MAJOR_GROUPS } from "../../../products/screener/producer/sic.mjs";
 import TIAITools from "../../../quant/engines/technical/ti/ai-tools.js";
+import EuropeQuery from "../../../screener/europe-query.js";
+
+const EUROPE_INDEXES = EuropeQuery.INDEXES;
+const EUROPE_COUNTRIES = EuropeQuery.COUNTRIES;
+export const UNIVERSES = ["US_REAL", "EUROPE"];
 
 export const STRATEGIES = ["MINERVINI_VCP", "MOMENTUM_BREAKOUT", "WEINSTEIN_STAGE", "DARVAS_BOX"];
 export const MISSING_TYPES = ["field", "withheld", "estimates", "history", "product", "other"];
@@ -79,7 +84,13 @@ export const SYSTEM_PROMPT = [
   "  Bei deutschen und europaeischen Firmen immer die Heimatnotierung, nie die US-Notierung (also SAP.DE, nicht SAP).",
   "  Kennst du das Kuerzel nicht sicher, schreibe den Firmennamen in tickers (z. B. \"Rheinmetall\"); Vision Universe loest ihn auf.",
   "  Fuer europaeische Aktien zeigt Vision Universe Kurs (in Euro), Kursveraenderung, Vergleich mit dem Leitindex (DAX) und Geschaeftszahlen;",
-  "  show und chartbild gelten nur fuer US-Aktien. Suchen ueber europaeische Aktien (screen) gibt es noch nicht -> missing type product.",
+  "  show und chartbild gelten nur fuer US-Aktien.",
+  "- Suchen ueber europaeische Aktien (\"welche DAX-Aktien liefen im Dezember am besten\", \"franzoesische Aktien nahe am Jahreshoch\")",
+  "  -> kind screen mit universe EUROPE (sonst immer universe US_REAL). Fuer Europa gibt es nur diese Felder: perf1m, perf3m, perf6m, perf1y,",
+  "  distance52wHigh, priceVsSma50, price (in Euro) sowie index (op in; values: " + EUROPE_INDEXES.join(", ") + ")",
+  "  und country (op in; values: " + Object.keys(EUROPE_COUNTRIES).join(", ") + "). \"im Dezember\", \"diesen Monat\", \"zuletzt\" -> perf1m",
+  "  (ein Monat bis zum letzten Schluss; Monatsanfang gibt es nicht), in notes nennen. \"am besten gelaufen\" -> sort desc, \"am schlechtesten\" -> asc.",
+  "  Alles andere (KGV, Umsatz, Marge, Supertrader, Chartlage) gibt es fuer europaeische Suchen nicht -> missing type field, nicht umbiegen.",
   "- forecast: Kursprognosen, Kursziele, \"wird die Aktie steigen\", Kaufempfehlungen. Vision Universe macht keine Prognosen.",
   "  Ebenfalls forecast: Fragen, die eine persoenliche Lage nennen oder eine Entscheidung fuer den Nutzer verlangen (Alter, Vermoegen,",
   "  Sparbetrag, Ziele, \"ich habe 10.000 Euro\", \"soll ich verkaufen\", \"was passt zu mir\"). Vision Universe ist eine Analyse-Software ohne Anlageberatung.",
@@ -157,9 +168,10 @@ const nullable = (type) => ({ anyOf: [{ type }, { type: "null" }] });
 export const OUTPUT_SCHEMA = {
   type: "object",
   additionalProperties: false,
-  required: ["kind", "understood", "filters", "tickers", "show", "supertrader", "chartbild", "sort", "limit", "missing", "notes"],
+  required: ["kind", "universe", "understood", "filters", "tickers", "show", "supertrader", "chartbild", "sort", "limit", "missing", "notes"],
   properties: {
     kind: { type: "string", enum: KINDS },
+    universe: { type: "string", enum: UNIVERSES },
     understood: { type: "string" },
     filters: {
       type: "array",
