@@ -51,7 +51,7 @@
     if (!f || f.derivativeHeavy) return null;
     // Nur Wertpapiere (keine Sicherheiten-/Geldmarktfonds, keine Optionen) gehen in Durchschau und Overlap.
     return { asOf: f.asOf, source: f.source, coverage: f.shownWeight, holdings: f.rows.filter(function (r) { return r.weight > 0 && (r.assetType === "EQUITY" || r.assetType === "BOND" || r.assetType === "ETF"); }).map(function (r) {
-      return { name: r.name, ticker: r.ticker, isin: null, holdingIdentifier: VS.holdingIdentity(r), weight: r.weight, country: r.country, sector: r.sector, vuTicker: r.vuTicker };
+      return { name: r.name, ticker: r.ticker, isin: null, holdingIdentifier: VS.holdingIdentity(r), weight: r.weight, country: r.country, sector: r.sector, vuTicker: r.vuTicker, vuRegion: r.vuRegion, vuSecurityId: r.vuSecurityId };
     }) };
   };
   /** Kanonische Identitaet ueber ETFs hinweg: CUSIP (bei US/CA-ISIN daraus abgeleitet), sonst ISIN, sonst Ticker. */
@@ -60,7 +60,24 @@
     return c ? "CUSIP:" + c : r.isin ? "ISIN:" + r.isin : r.ticker ? "T:" + r.ticker : "N:" + String(r.name || "").toLowerCase();
   };
   /* App-Konzept 2 (Owner 16.11.2026): ein Tipp auf eine Fonds-Position öffnet die Aktien-Vorschau des Rahmens (data-vu-stock), „Ganz öffnen“ /aktie/#/<T>. */
-  VS.stockHref = function (r) { return r.vuTicker ? "/aktie/#/" + encodeURIComponent(r.vuTicker) : null; };
+  /* Europa-Phase 1 (Owner 20.12.2026): europäische Positionen (vuRegion EUROPE, vuSecurityId aus dem Europa-Katalog) öffnen
+     ihre Aktienseite in Discover; das Ziel kommt aus core/stock-context.js#page (eine Regel für alle Produkte). */
+  function stockCtx(r) {
+    var SC = global.VUCore && global.VUCore.StockContext;
+    if (!SC) return null;
+    try { return r.vuTicker ? SC.fromUs(r.vuTicker) : r.vuRegion === "EUROPE" && r.vuSecurityId ? SC.fromEurope({ securityId: r.vuSecurityId }) : null; } catch (e) { return null; }
+  }
+  VS.stockHref = function (r) {
+    var ctx = stockCtx(r);
+    if (ctx) return global.VUCore.StockContext.page(ctx);
+    return r.vuTicker ? "/aktie/#/" + encodeURIComponent(r.vuTicker) : null;
+  };
+  /** Attribute fuer die Aktien-Vorschau (assets/vu-stock-sheet.js): US das Kuerzel, Europa die securityId mit Region und Logo. */
+  VS.stockAttrs = function (r, nm) {
+    if (r.vuTicker) return ' data-vu-stock="' + esc(r.vuTicker) + '" data-vu-stock-name="' + nm + '"';
+    if (r.vuRegion === "EUROPE" && r.vuSecurityId) return ' data-vu-stock="' + esc(r.vuSecurityId) + '" data-vu-stock-region="EUROPE"' + (r.vuLogoKey ? ' data-vu-stock-logo="' + esc(r.vuLogoKey) + '"' : "") + ' data-vu-stock-name="' + nm + '"';
+    return "";
+  };
 
   /* ---------------------------------------------- Kurzkopf (Übersicht) */
   function fv(d, k) { var f = d.fundamentals && d.fundamentals[k]; return f && typeof f === "object" && "value" in f ? f.value : null; }
@@ -125,7 +142,7 @@
           U.sect((n === 10 ? "Top 10" : "Top " + Math.min(n, f.rows.length)) + " · Stand " + F.date(f.asOf)) +
           '<div class="vu-box vs-kvbox">' + rows.map(function (r) {
             var href = VS.stockHref(r), nm = esc(VS.displayName ? VS.displayName(r.name || r.ticker || "") : (r.name || r.ticker || ""));
-            return '<' + (href ? 'a href="' + href + '" data-vu-stock="' + esc(r.vuTicker) + '" data-vu-stock-name="' + nm + '"' : "div") + ' class="vs-kv"><span class="vu-sm"><b>' + nm + '</b>' + (r.ticker ? ' <span class="vu-mu">' + esc(r.ticker) + '</span>' : "") +
+            return '<' + (href ? 'a href="' + esc(href) + '"' + VS.stockAttrs(r, nm) : "div") + ' class="vs-kv"><span class="vu-sm"><b>' + nm + '</b>' + (r.ticker ? ' <span class="vu-mu">' + esc(r.ticker) + '</span>' : "") +
               (r.assetType !== "EQUITY" ? ' <span class="vu-mu">· ' + esc(VS.assetName(r.assetType)) + '</span>' : "") + '</span><b class="num">' + wpct(r.weight) + '</b></' + (href ? "a" : "div") + '>';
           }).join("") + '</div>' +
           (f.rows.length > 10 ? '<button type="button" class="vu-btn vu-btn--line vu-btn--block vs-best-more" data-more style="margin-top:10px">' + (n === 10 ? "Die " + Math.min(25, f.rows.length) + " größten zeigen" : n < f.rows.length ? "Alle " + f.rows.length + " gezeigten" : "Nur Top 10") + '</button>' : "") +
