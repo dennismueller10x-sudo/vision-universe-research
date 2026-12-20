@@ -15,11 +15,12 @@ const require = createRequire(import.meta.url);
 const Calendar = require('../../../core/europe-exchange-calendar.js');
 const Metrics = require('../../../screener/europe-close-metrics.js');
 const Fx = require('../../../quant/engines/fx/index.js');
-const Detail = require('../../../discover/engines/europe-detail.js');
-const Brief = require('../../../core/europe-stock-brief.js');
 
 export const SCHEMA = 'vu-screener-europe-1';
 const FIELDS = ['price', 'r1m', 'r3m', 'r6m', 'r1y', 'fromHigh52w', 'vsSma50', 'coverage1y'];
+/* DAX-Vergleich wie die Aktienseite (core/europe-stock-brief.js#daxComparison mit europe-detail.js#benchmarkComparison). */
+const Detail = require('../../../discover/engines/europe-detail.js');
+const Brief = require('../../../core/europe-stock-brief.js');
 
 async function json(path) { return JSON.parse(await readFile(path, 'utf8')); }
 /* Europa in Euro (Owner 20.12.2026: „Und die Europa Aktien würde ich konsequent in Euro umrechnen“): Kurs und Kursspalten
