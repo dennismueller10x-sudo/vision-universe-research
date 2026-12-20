@@ -31,7 +31,6 @@
   var EU_ID = /^ref_[A-Z0-9_]+_[A-Z0-9]{4}$/;
   function isEu(t) { return EU_ID.test(String(t || "")); }
   function stockHref(t) { return isEu(t) ? "/discover/#/s/EUROPE/" + encodeURIComponent(t) : X.routes.stock(t); }
-  function techHref(t) { return "/technical/#/chart/" + (isEu(t) ? "EUROPE/" : "") + encodeURIComponent(t); }
   function withUnit(t) { return /[$€]|USD|EUR/.test(String(t)) ? t : t + UNIT; }
   function pct(v) { return isNum(v) ? Math.round(v * 100) + " %" : "–"; }
   function readView() { try { return global.localStorage.getItem(VIEW_KEY) === "pro" ? "pro" : "simple"; } catch (e) { return "simple"; } }
@@ -594,7 +593,7 @@
         el("p", { class: "cb-ew-tags" }, [ewVerdict("none", "Keine Zählung"), el("span", { class: "vu-ltag", text: "Elliott · " + name })]),
         el("h2", { class: "vu-mt", text: "Bei " + name + " lassen sich gerade keine Wellen sauber zählen." }),
         noneP = el("p", { class: "cb-ew-none-p", text: shareText(share) })]),
-        el("a", { class: "vu-navcard cb-ew-link", href: techHref(ticker) }, [el("span", { class: "vu-hud", style: "--vu-hud:42px", "aria-hidden": "true" }, [ewIcon(EW_IC.chart)]), el("span", { class: "vu-navcard__text" }, [el("b", { text: "Chart-Lage in Technical ansehen" }), el("span", { text: "Trend, Zonen, Befunde" })]), el("span", { class: "cb-ep-go", "aria-hidden": "true", text: "›" })]),
+        el("a", { class: "vu-navcard cb-ew-link", href: "/technical/#/chart/" + (isEu(ticker) ? "EUROPE/" : "") + encodeURIComponent(ticker) }, [el("span", { class: "vu-hud", style: "--vu-hud:42px", "aria-hidden": "true" }, [ewIcon(EW_IC.chart)]), el("span", { class: "vu-navcard__text" }, [el("b", { text: "Chart-Lage in Technical ansehen" }), el("span", { text: "Trend, Zonen, Befunde" })]), el("span", { class: "cb-ep-go", "aria-hidden": "true", text: "›" })]),
         el("a", { class: "vu-navcard cb-ew-link", href: "/elliott/#/?zaehlbar=1" }, [el("span", { class: "vu-hud", style: "--vu-hud:42px", "aria-hidden": "true" }, [ewIcon(EW_IC.list)]), el("span", { class: "vu-navcard__text" }, [el("b", { text: "Aktien mit sauberer Zählung" }), listSub = el("span", { text: share ? share.count.toLocaleString("de-DE") + " heute" : "Liste der zählbaren Aktien" })]), el("span", { class: "cb-ep-go", "aria-hidden": "true", text: "›" })]));
       if (o.isPro) host.append(o.proHost);   // ?ansicht=profi: Regeln und Niveaus auch ohne Zaehlung
       return;
