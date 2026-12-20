@@ -46,9 +46,13 @@
   /* Kurz- und Langname je Index des Europa-Katalogs (core/europe-market-data.js, Feld indexes[].index). */
   var INDEX_NAMES = {
     "DAX": ["DAX", "DAX"], "MDAX": ["MDAX", "MDAX"], "SDAX": ["SDAX", "SDAX"], "TecDAX": ["TecDAX", "TecDAX"],
-    "CAC 40": ["CAC 40", "CAC 40"], "AEX": ["AEX", "AEX"], "SMI": ["SMI", "Swiss Market Index"], "FTSEMIB": ["FTSE MIB", "FTSE MIB"]
+    "CAC 40": ["CAC 40", "CAC 40"], "AEX": ["AEX", "AEX"], "SMI": ["SMI", "Swiss Market Index"], "FTSEMIB": ["FTSE MIB", "FTSE MIB"],
+    "EURO STOXX 50": ["EURO STOXX 50", "EURO STOXX 50"], "FTSE 100": ["FTSE 100", "FTSE 100"], "IBEX 35": ["IBEX 35", "IBEX 35"],
+    "BEL 20": ["BEL 20", "BEL 20"], "ATX": ["ATX", "Austrian Traded Index"], "OMXS30": ["OMXS30", "OMX Stockholm 30"],
+    "OMXC25": ["OMXC25", "OMX Copenhagen 25"], "OMXH25": ["OMXH25", "OMX Helsinki 25"], "OBX": ["OBX", "OBX Index (Oslo)"],
+    "PSI": ["PSI", "PSI (Lissabon)"], "ISEQ 20": ["ISEQ 20", "ISEQ 20"]
   };
-  var INDEX_ORDER = ["DAX", "CAC 40", "AEX", "SMI", "FTSEMIB", "MDAX", "TecDAX", "SDAX"];
+  var INDEX_ORDER = ["DAX", "EURO STOXX 50", "CAC 40", "FTSE 100", "AEX", "SMI", "FTSEMIB", "IBEX 35", "BEL 20", "ATX", "OMXS30", "OMXC25", "OMXH25", "OBX", "PSI", "ISEQ 20", "MDAX", "TecDAX", "SDAX"];
 
   function engine(name, key) {
     if (load) return load(name);

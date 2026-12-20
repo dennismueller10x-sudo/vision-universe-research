@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 export const CLOSE_CHART_VERSION = 'europe-discover-close-chart-1';
 export const CLOSE_CHART_POLICY = Object.freeze({ minimumObservations: 20, minimumSpanDays: 30, idealObservations: 200, idealSpanDays: 330,
   severeOneStepRatio: 2, maximumSessionLag: 3 });
-const MICS = new Set(['XETR','XFRA','XBER','XDUS','XHAM','XHAN','XMUN','XSTU','XPAR','XAMS','XSWX','XVTX','XLON','XSTO','XCSE','XOSL','XHEL','XMAD','XMIL','XWBO','XBRU']);
+const MICS = new Set(['XETR','XFRA','XBER','XDUS','XHAM','XHAN','XMUN','XSTU','XPAR','XAMS','XSWX','XVTX','XLON','XSTO','XCSE','XOSL','XHEL','XMAD','XMIL','XWBO','XBRU','XLIS']);
 const SHA = value => typeof value === 'string' && /^[a-f0-9]{64}$/.test(value);
 const isoDay = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && Number.isFinite(Date.parse(value+'T00:00:00Z')) && new Date(value+'T00:00:00Z').toISOString().slice(0,10)===value;
 const timestamp = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:?\d{2})$/.test(value) && Number.isFinite(Date.parse(value));

@@ -36,7 +36,26 @@
  * admission gate on its own; otherwise its ISIN is recorded with the reason
  * (manifest.admission.rejected) and nothing is published for it. Existing
  * securities keep prices, proofs and blocked entries; the per-stock isolation
- * is rebuilt for the larger universe (5 % rule as a ratio). */
+ * is rebuilt for the larger universe (5 % rule as a ratio).
+ *
+ * European index members (owner decision 20.12.2026: the large German and
+ * European indexes must be filled; Marketstack stays the price source):
+ *   - input providers/marketstack/europe-blue-chip-members.json
+ *     (scripts/marketstack/europe-blue-chip-members.mjs): index membership per
+ *     ISIN, one home-venue listing (Marketstack symbol, MIC, quote currency;
+ *     London in pence, currency GBX) and the GLEIF issuer;
+ *   - the binding of the provider symbol is checked again in this run
+ *     (/tickers/{symbol}, one credit): same MIC and the ISIN (or, for a
+ *     provider without ISIN or with the pre-consolidation ISIN, the same
+ *     provider ISIN and name as reviewed in the membership file);
+ *   - history from 2010 (like the reviewed 449), quote basis
+ *     PROVIDER_EXPLICIT_QUOTE_CURRENCY (price_currency of every /eod row);
+ *   - a new MIC gets its exact rule calendar in calendar.json; entries of
+ *     MICs already published stay byte-identical.
+ * Symbol migration: a published security whose provider symbol the refresh
+ * pre-excludes after HTTP 422 (Paris, October 2026: AC.PA, MC.PA, ...) is
+ * reloaded under the venue-qualified symbol (MC.XPAR) when /tickers reports
+ * the same ISIN and MIC; identity, ticker, logo and index tags stay. */
 import {readFile,writeFile,mkdir,cp} from 'node:fs/promises';
 import {join,resolve,dirname} from 'node:path';
 import {createHash} from 'node:crypto';
@@ -44,6 +63,7 @@ import {createRequire} from 'node:module';
 import {evaluateCloseChart} from './europe-discover-chart-quality.mjs';
 import {loadBaseline,collect,micCalendar,displayWindow,publicWindow,usageLedger,QUOTA_POLICY,CALENDAR_SOURCE_SHA256} from './europe-discover-refresh.mjs';
 import {MEMBERS_PATH,INDEXES,SCOPES,germanIssuer} from './europe-index-members.mjs';
+import {BLUE_CHIP_PATH,EUROPE_SCOPE,EUROPE_VENUES,EUROPE_INDEXES,namesAgree,acronymAgrees,REVIEWED_NAMES} from './europe-blue-chip-members.mjs';
 import {estimateEuropeBatch,createEuropeBudget} from './europe-credits.mjs';
 import {privateRoot} from './europe-ingestion.mjs';
 const require=createRequire(import.meta.url);
@@ -52,7 +72,12 @@ const Sessions=require('../../core/europe-session-proof.js'),Admission=require('
 const sha=b=>createHash('sha256').update(b).digest('hex'),hash=v=>sha(JSON.stringify(v));
 const DAY=86400000,shift=(d,n)=>new Date(Date.parse(d)+n*DAY).toISOString().slice(0,10),yearBefore=d=>(+d.slice(0,4)-1)+d.slice(4);
 export const ADMISSION_POLICY=Object.freeze({version:'europe-discover-admission-1',mic:'XETR',currency:'EUR',historyFrom:'1990-01-01',maxPagesPerListing:12,defaultMaxCredits:400,hardCap:1000,
- localListingRule:'GERMAN_INDEX_MEMBER_LISTED_ON_XETRA',localListingRules:{INDEX:'GERMAN_INDEX_MEMBER_LISTED_ON_XETRA',GERMAN_XETRA_EQUITY:'GERMAN_ISSUER_LISTED_ON_XETRA'},providerAssetTypes:['STOCK','EQUITY','COMMON STOCK'],
+ localListingRule:'GERMAN_INDEX_MEMBER_LISTED_ON_XETRA',localListingRules:{INDEX:'GERMAN_INDEX_MEMBER_LISTED_ON_XETRA',GERMAN_XETRA_EQUITY:'GERMAN_ISSUER_LISTED_ON_XETRA',[EUROPE_SCOPE]:'EUROPEAN_INDEX_MEMBER_ON_HOME_VENUE'},
+ // European index members and symbol migrations: history from 2010 (as the
+ // reviewed 449), at most 6 pages of 1000 rows; provider bindings accepted
+ // from the membership file, each checked again in the run (/tickers).
+ europe:{historyFrom:'2010-01-01',maxPagesPerListing:6,bindings:['PROVIDER_ISIN_MATCH','PROVIDER_NO_ISIN_NAME_MATCH','PROVIDER_PREVIOUS_ISIN_NAME_MATCH'],bindingCheck:'PROVIDER_TICKER_METADATA_IN_RUN'},
+ symbolMigration:{reasonCode:'PROVIDER_REQUEST_FAILED:providerError:no_valid_symbols_provided:HTTP422',pattern:'BASE.MIC',basis:'PROVIDER_TICKER_ISIN_AND_MIC_MATCH'},providerAssetTypes:['STOCK','EQUITY','COMMON STOCK'],
  // Broad scope (German equities outside the indexes, 19.12.2026): the last 20
  // completed XETR sessions must carry a close on at least 90 % of them with no
  // gap over 2 sessions, so that a thinly traded share cannot turn stale
@@ -78,6 +103,15 @@ export function assetTypeException(member,types,exceptions=ASSET_TYPE_EXCEPTIONS
  return types.length&&types.every(t=>t===x.providerAssetType||ADMISSION_POLICY.providerAssetTypes.includes(t))?x:null;
 }
 const scopeOf=m=>m.scope??SCOPES.INDEX;
+const EUROPE_INDEX_IDS=Object.keys(EUROPE_INDEXES);
+/** Venue of a candidate: Xetra for the German members, the home venue of a
+ * European member (or of the migrated security). */
+export function venueOf(candidate){
+ const mic=candidate.mic??'XETR';
+ if(scopeOf(candidate.member)!==EUROPE_SCOPE&&!candidate.migration)return {mic:'XETR',currency:ADMISSION_POLICY.currency,country:'DE',historyFrom:ADMISSION_POLICY.historyFrom,maxPages:ADMISSION_POLICY.maxPagesPerListing,europe:false};
+ const v=EUROPE_VENUES[mic];if(!v)throw Error('UNKNOWN_EUROPE_VENUE:'+mic);
+ return {mic,currency:v.currency,country:v.country,...(v.quoteUnitScale?{quoteUnitScale:v.quoteUnitScale}:{}),historyFrom:ADMISSION_POLICY.europe.historyFrom,maxPages:ADMISSION_POLICY.europe.maxPagesPerListing,europe:true};
+}
 const proofKeys='version listingKey securityId companyId listingId isin mic providerSymbol pointsSha256 chartStatus status reasonCodes firstDate lastDate observationCount spanDays currency quoteUnit priceBasis sessionLag freshness evaluatedAt calendarSource calendarSourceSha256 calendarProof sourceInputSha256 immutableExclusionsSha256 criticalIssues annotations quoteBasis'.split(' ');
 const pick=(o,keys)=>Object.fromEntries(keys.filter(k=>o[k]!==undefined).map(k=>[k,o[k]]));
 const LONG=['3Y','5Y','10Y'];
@@ -87,8 +121,8 @@ export function displayName(member){const n=member.issuer?.legalName;return type
 
 /** Listing coordinates of a member (identity only via core/identity.js). */
 export function coordinates(member,providerSymbol=null){
- const symbol=providerSymbol??member.xetra.mnemonic+'.DE',canonicalTicker=symbol+'.XETR';
- return {symbol,canonicalTicker,securityId:Identity.securityIdForTicker(canonicalTicker),listingId:'marketstack:XETR:'+symbol,companyId:'LEI:'+member.issuer.lei,instrumentId:CompanyMaster.mintInstrumentId({provider:'marketstack',exchange:'XETR',symbol})};
+ const eu=scopeOf(member)===EUROPE_SCOPE,mic=eu?member.listing.mic:'XETR',symbol=providerSymbol??(eu?member.listing.providerSymbol:member.xetra.mnemonic+'.DE'),canonicalTicker=symbol+'.'+mic;
+ return {symbol,mic,canonicalTicker,securityId:Identity.securityIdForTicker(canonicalTicker),listingId:'marketstack:'+mic+':'+symbol,companyId:'LEI:'+member.issuer.lei,instrumentId:CompanyMaster.mintInstrumentId({provider:'marketstack',exchange:mic,symbol})};
 }
 
 /** Members not yet published, with the reason for every member that cannot be
@@ -103,7 +137,30 @@ export function knownInvalidCandidates(manifest){
  return out;
 }
 
-export function admissionCandidates(members,catalog,{isins=null,limit=null,knownInvalid=null}={}){
+/** Members of the European indexes (blue-chip file) not yet published. */
+export function europeCandidates(blue,catalog,{want=null,knownInvalid=null,taken=new Set()}={}){
+ if(blue?.schema!=='vu-europe-blue-chip-members-1'||!Array.isArray(blue.members))throw Error('RESOLVED_EUROPE_MEMBERS_REQUIRED');
+ const published=new Set(catalog.securities.map(s=>s.isin)),ids=new Set(catalog.securities.map(s=>s.securityId)),candidates=[],skipped=[];
+ for(const m of [...blue.members].sort((a,b)=>a.isin<b.isin?-1:a.isin>b.isin?1:0)){
+  if(published.has(m.isin)||taken.has(m.isin)||want&&!want.has(m.isin))continue;
+  const reject=reason=>skipped.push({isin:m.isin,name:m.name,indexes:m.indexes,scope:EUROPE_SCOPE,...(m.listing?.providerSymbol?{providerSymbol:m.listing.providerSymbol}:{}),reason});
+  if(m.scope!==EUROPE_SCOPE){reject('UNKNOWN_MEMBER_SCOPE');continue;}
+  if(m.resolution!=='RESOLVED'||!m.listing||!m.issuer?.lei){reject(m.resolution||'UNRESOLVED_MEMBER');continue;}
+  if(m.listing.mic==='XETR'){reject('GERMAN_LINE_ADMITTED_FROM_INDEX_MEMBERS');continue;}
+  const v=EUROPE_VENUES[m.listing.mic];
+  if(!v||v.currency!==m.listing.currency){reject('VENUE_OR_CURRENCY_UNRESOLVED');continue;}
+  if(!ADMISSION_POLICY.europe.bindings.includes(m.listing.binding)){reject('PROVIDER_BINDING_NOT_ACCEPTED');continue;}
+  if(!Admission.COUNTRIES.includes(m.issuer.country)){reject('ISSUER_DOMICILE_OUTSIDE_EUROPE:'+m.issuer.country);continue;}
+  const c=coordinates(m);
+  if(ids.has(c.securityId)){reject('SECURITY_ID_COLLISION:'+c.securityId);continue;}
+  const known=knownInvalid?.get(m.isin);
+  if(known&&known.providerSymbol===c.symbol){skipped.push({...known,notRequested:true});continue;}
+  candidates.push({member:m,...c});
+ }
+ return {candidates,skipped};
+}
+
+export function admissionCandidates(members,catalog,{isins=null,limit=null,knownInvalid=null,blue=null}={}){
  if(!['vu-europe-index-members-1','vu-europe-index-members-2'].includes(members?.schema)||!Array.isArray(members.members)||!members.xetraReference||!/^[a-f0-9]{64}$/.test(members.xetraReference.sha256||''))throw Error('RESOLVED_INDEX_MEMBERS_REQUIRED');
  const published=new Set(catalog.securities.map(s=>s.isin)),ids=new Set(catalog.securities.map(s=>s.securityId)),want=isins?new Set(isins):null,candidates=[],skipped=[];
  // Index members first, then the other German equities (each by ISIN).
@@ -122,7 +179,26 @@ export function admissionCandidates(members,catalog,{isins=null,limit=null,known
   if(known&&known.providerSymbol===c.symbol){skipped.push({...known,notRequested:true});continue;}
   candidates.push({member:m,...c});
  }
+ // Order: German index members, European index members, other German equities.
+ if(blue){const eu=europeCandidates(blue,catalog,{want,knownInvalid,taken:new Set(candidates.map(c=>c.member.isin))});skipped.push(...eu.skipped);
+  const rank=c=>scopeOf(c.member)===SCOPES.INDEX?0:scopeOf(c.member)===EUROPE_SCOPE?1:2;
+  candidates.push(...eu.candidates);candidates.sort((a,b)=>rank(a)-rank(b));}
  return {candidates:limit?candidates.slice(0,limit):candidates,deferred:limit?candidates.slice(limit).map(c=>c.member.isin):[],skipped};
+}
+
+/** Published securities the refresh pre-excludes after HTTP 422 on a European
+ * venue: one candidate each under the venue-qualified symbol (BASE.MIC). */
+export function migrationCandidates(manifest,catalog,{want=null}={}){
+ const pre=(manifest?.refresh?.preExcluded||[]).filter(x=>x.reasonCode===ADMISSION_POLICY.symbolMigration.reasonCode),by=new Map(catalog.securities.map(s=>[s.securityId,s])),out=[];
+ for(const x of pre){const s=by.get(x.securityId),l=s?.listings?.[0];
+  if(!s||!l||l.providerSymbol!==x.providerSymbol||l.mic==='XETR'||!EUROPE_VENUES[l.mic]||want&&!want.has(s.isin))continue;
+  const base=l.providerSymbol.replace(/\.[A-Z]{1,2}$/,'');if(!base||base===l.providerSymbol)continue;
+  const p=l.identityAdmission,issuerRef=(p.evidenceRefs||[]).find(e=>e.kind==='OFFICIAL_LEGAL_ISSUER');
+  out.push({migration:{from:l.providerSymbol,to:base+'.'+l.mic,securityId:s.securityId},existing:s,
+   member:{isin:s.isin,name:s.name,indexes:(s.indexes||[]).map(i=>typeof i==='string'?i:i.index),scope:EUROPE_SCOPE,issuer:{lei:s.companyId.replace(/^LEI:/,''),country:p.issuerCountry,basis:p.issuerBindingBasis??'PUBLISHED_IDENTITY_ADMISSION',recordSha256:issuerRef?.sha256}},
+   symbol:base+'.'+l.mic,mic:l.mic,canonicalTicker:s.canonicalTicker,securityId:s.securityId,listingId:l.listingId,companyId:s.companyId,instrumentId:s.instrumentId});
+ }
+ return out;
 }
 
 /** Close coverage of the trailing completed XETR sessions (rule calendar; window ADMISSION_POLICY.continuity.sessions). */
@@ -135,9 +211,9 @@ export function tradingContinuity(points,mic,now,policy=ADMISSION_POLICY.continu
 
 /** Builds one security from its authenticated provider history (pure, no I/O).
  * Returns {security, series, long, history} or {rejected}. */
-export function buildSecurity({candidate,result,now,calendarTo,xetraSha256,asOf,exceptions=ASSET_TYPE_EXCEPTIONS}){
- const m=candidate.member,{symbol,canonicalTicker,securityId,listingId,companyId,instrumentId}=candidate,mic=ADMISSION_POLICY.mic,currency=ADMISSION_POLICY.currency;
- const reject=(reason,extra={})=>({rejected:{isin:m.isin,name:m.name,securityId,providerSymbol:symbol,indexes:m.indexes,scope:scopeOf(m),reason,...(candidate.alternativeSearch?{alternativeSearch:candidate.alternativeSearch}:{}),...extra}});
+export function buildSecurity({candidate,result,now,calendarTo,xetraSha256,asOf,exceptions=ASSET_TYPE_EXCEPTIONS,europeAsOf=null,indexSourcesSha256=null}){
+ const m=candidate.member,{symbol,canonicalTicker,securityId,listingId,companyId,instrumentId}=candidate,venue=venueOf(candidate),mic=venue.mic,currency=venue.currency,existing=candidate.existing??null;
+ const reject=(reason,extra={})=>({rejected:{isin:m.isin,name:m.name,securityId,providerSymbol:symbol,indexes:m.indexes,scope:scopeOf(m),reason,...(candidate.alternativeSearch?{alternativeSearch:candidate.alternativeSearch}:{}),...(candidate.migration?{migration:candidate.migration}:{}),...extra}});
  if(!result?.ok)return reject('PROVIDER_REQUEST_FAILED:'+(result?.reason||'MISSING'));
  if(!result.complete)return reject('PROVIDER_PAGINATION_INCOMPLETE');
  const obs=result.observations;if(!obs.length)return reject('PROVIDER_NO_HISTORY');
@@ -145,11 +221,19 @@ export function buildSecurity({candidate,result,now,calendarTo,xetraSha256,asOf,
  const typeException=types.some(t=>!ADMISSION_POLICY.providerAssetTypes.includes(t))?assetTypeException(m,types,exceptions):null;
  if(types.some(t=>!ADMISSION_POLICY.providerAssetTypes.includes(t))&&!typeException)return reject('PROVIDER_ASSET_TYPE_NOT_STOCK',{assetTypes:types});
  const currencies=[...new Set(obs.map(o=>o.raw.price_currency??o.raw.currency).filter(Boolean).map(c=>String(c).toUpperCase()))];
- if(currencies.some(c=>c!==currency))return reject('PROVIDER_CURRENCY_NOT_EUR',{currencies});
- const quoteBasis={kind:'OFFICIAL_LISTING_QUOTE_REFERENCE',mic,providerSymbol:symbol,isin:m.isin,currency,quoteUnit:currency,sourceSha256:xetraSha256};
+ if(currencies.some(c=>c!==currency))return reject(venue.europe?'PROVIDER_CURRENCY_NOT_'+currency:'PROVIDER_CURRENCY_NOT_EUR',{currencies});
+ if(venue.europe&&!currencies.length)return reject('PROVIDER_CURRENCY_NOT_REPORTED');
+ const rawHashes=[...new Set(result.responses.map(r=>r.sha256))].sort();
+ // European venues: the provider reports price_currency on every /eod row
+ // (contract of the venue table, London in pence = GBX).
+ const contract=venue.europe?hash({kind:'MARKETSTACK_EOD_PRICE_CURRENCY',mic,currency,quoteUnit:currency,venue:EUROPE_VENUES[mic]}):null;
+ const quoteBasis=venue.europe?{kind:'PROVIDER_EXPLICIT_QUOTE_CURRENCY',mic,providerSymbol:symbol,isin:m.isin,currency,quoteUnit:currency,sourceSha256:contract,contractSchemaSha256:contract,providerCurrencyObservationSha256:hash({symbol,mic,currencies,rawResponseSha256:rawHashes})}
+  :{kind:'OFFICIAL_LISTING_QUOTE_REFERENCE',mic,providerSymbol:symbol,isin:m.isin,currency,quoteUnit:currency,sourceSha256:xetraSha256};
  const listing={listingKey:listingId,listingId,securityId,companyId,isin:m.isin,mic,providerSymbol:symbol,currency,quoteUnit:currency,quoteBasis};
  const first=obs.map(o=>o.normalized.tradingDate).filter(Boolean).sort()[0];if(!first)return reject('PROVIDER_NO_HISTORY');
- const cal=micCalendar(mic,first,calendarTo);
+ // Proofs bind the published calendar entry of the MIC (admitPublication
+ // checks that the rule calendar reproduces it), a new MIC the current rules.
+ const cal={...micCalendar(mic,first,calendarTo),...(candidate.calendarSha256?{sourceSha256:candidate.calendarSha256}:{})};
  let evaluated=evaluateCloseChart({listing,observations:obs,calendar:cal,now,excludedQuarantineDates:[]}),suffixFrom=null;
  // Unexplained breaks are never adjusted or joined: only the suffix after the
  // last critical date can be published (europe-discover-history.mjs rule).
@@ -157,10 +241,9 @@ export function buildSecurity({candidate,result,now,calendarTo,xetraSha256,asOf,
  if(evaluated.chartStatus==='CHART_BLOCKED'||evaluated.criticalIssues.length||evaluated.reasonCodes.length)return reject('CLOSE_CHART_BLOCKED',{reasonCodes:evaluated.reasonCodes,criticalIssues:evaluated.criticalIssues.length,observations:evaluated.observationCount,lastDate:evaluated.lastDate});
  const continuity=ADMISSION_POLICY.continuity.scopes.includes(scopeOf(m))?tradingContinuity(evaluated.points,mic,now):null;
  if(continuity&&!continuity.ok)return reject('THIN_TRADING_CONTINUITY',{continuity});
- const rawHashes=[...new Set(result.responses.map(r=>r.sha256))].sort();
  const points=evaluated.points,segments=evaluated.segments;
- const p={...pick(evaluated,proofKeys),isin:m.isin,segmentsSha256:hash(segments),sourceEvaluatedAt:now,admission:{kind:'AUTHENTICATED_INDEX_MEMBER_ADMISSION',version:ADMISSION_POLICY.version,historyRequestedFrom:ADMISSION_POLICY.historyFrom,...(suffixFrom?{publishedFrom:suffixFrom,reason:'UNEXPLAINED_CLOSE_DISCONTINUITY_BEFORE'}:{}),rejectedObservations:evaluated.rejectedObservations.length}};
- p.evidenceRef={verified:true,sha256:hash({rawResponseSha256:rawHashes,sourceInputSha256:p.sourceInputSha256,pointsSha256:p.pointsSha256,segmentsSha256:p.segmentsSha256,calendarSha256:CALENDAR_SOURCE_SHA256,immutableExclusionsSha256:p.immutableExclusionsSha256})};
+ const p={...pick(evaluated,proofKeys),isin:m.isin,segmentsSha256:hash(segments),sourceEvaluatedAt:now,admission:{kind:candidate.migration?'AUTHENTICATED_PROVIDER_SYMBOL_MIGRATION':'AUTHENTICATED_INDEX_MEMBER_ADMISSION',version:ADMISSION_POLICY.version,historyRequestedFrom:venue.historyFrom,...(suffixFrom?{publishedFrom:suffixFrom,reason:'UNEXPLAINED_CLOSE_DISCONTINUITY_BEFORE'}:{}),rejectedObservations:evaluated.rejectedObservations.length}};
+ p.evidenceRef={verified:true,sha256:hash({rawResponseSha256:rawHashes,sourceInputSha256:p.sourceInputSha256,pointsSha256:p.pointsSha256,segmentsSha256:p.segmentsSha256,calendarSha256:cal.sourceSha256,immutableExclusionsSha256:p.immutableExclusionsSha256})};
  // 1Y: the trailing year of the same real observations (refresh rule).
  const cut=yearBefore(p.lastDate),shortPoints=points.filter(x=>x[0]>cut),shortSegments=segments.map(g=>g.filter(x=>x[0]>cut)).filter(g=>g.length);
  if(shortPoints.length<2)return reject('INSUFFICIENT_MEANINGFUL_CLOSE_HISTORY',{observations:shortPoints.length});
@@ -170,85 +253,108 @@ export function buildSecurity({candidate,result,now,calendarTo,xetraSha256,asOf,
  const ranges={MAX:{...p}};for(const k of LONG)if(Ranges.available(points,k))ranges[k]={...p};
  const noQuarantine=hash([]),w1=displayWindow(shortPoints,shortSegments,cal,mic,shortProof,noQuarantine),wMax=displayWindow(points,segments,cal,mic,p,noQuarantine);
  const display={version:'vu-discover-display-policy-2',ranges:{'1Y':publicWindow(w1)}};for(const k of Object.keys(ranges))display.ranges[k]=publicWindow(wMax);
- const providerMeta={symbol,mic,names:[...new Set(obs.map(o=>o.raw.name).filter(Boolean))].sort(),assetTypes:types,currencies,rawResponseSha256:rawHashes,...(typeException?{assetTypeException:{isin:m.isin,...typeException}}:{}),...(candidate.alternative?{alternativeSymbol:candidate.alternative}:{})};
+ const providerMeta={symbol,mic,names:[...new Set(obs.map(o=>o.raw.name).filter(Boolean))].sort(),assetTypes:types,currencies,rawResponseSha256:rawHashes,...(typeException?{assetTypeException:{isin:m.isin,...typeException}}:{}),...(candidate.alternative?{alternativeSymbol:candidate.alternative}:{}),...(candidate.bindingCheck?{bindingCheck:candidate.bindingCheck}:{}),...(candidate.migration?{migration:candidate.migration}:{})};
+ const evidenceRefs=[{kind:'AUTHENTICATED_PROVIDER_METADATA',sha256:hash(providerMeta),verified:true}];
+ if(existing)evidenceRefs.push(...existing.listings[0].identityAdmission.evidenceRefs.filter(e=>e.kind!=='AUTHENTICATED_PROVIDER_METADATA'));
+ else if(venue.europe)evidenceRefs.push({kind:'INDEX_CONSTITUENT_REFERENCE',sha256:indexSourcesSha256,verified:true},{kind:'OFFICIAL_LEGAL_ISSUER',sha256:m.issuer.recordSha256,verified:true});
+ else evidenceRefs.push({kind:'OFFICIAL_CASH_SHARE_REFERENCE',sha256:xetraSha256,verified:true},{kind:'OFFICIAL_LEGAL_ISSUER',sha256:m.issuer.recordSha256,verified:true});
  const identityAdmission={version:'europe-discover-identity-2.0.0',status:'UNIVERSE_IDENTITY_READY',securityId,companyId,listingId,isin:m.isin,securityKey:'ISIN:'+m.isin,mic,providerSymbol:symbol,currency,
-  issuerCountry:m.issuer.country,issuerCountryBasis:'GLEIF_ENTITY_JURISDICTION',assetType:'EQUITY',...(typeException?{assetTypeBasis:typeException.basis}:{}),issuerBinding:'VERIFIED_LEGAL_ISSUER',issuerBindingBasis:m.issuer.basis,active:true,localListingPlausible:true,localListingBasis:ADMISSION_POLICY.localListingRules[scopeOf(m)],duplicateResolved:true,
-  evidenceRefs:[{kind:'AUTHENTICATED_PROVIDER_METADATA',sha256:hash(providerMeta),verified:true},{kind:'OFFICIAL_CASH_SHARE_REFERENCE',sha256:xetraSha256,verified:true},{kind:'OFFICIAL_LEGAL_ISSUER',sha256:m.issuer.recordSha256,verified:true}],reasonCodes:[]};
- const name=displayName(m);
- const l={listingId,instrumentId,ticker:symbol,providerSymbol:symbol,mic,exchange:mic,country:'DE',currency,aliases:[symbol,canonicalTicker],identityAdmission,latest:{date:p.lastDate,status:'LAST_VALID_SESSION'},history:{valid:true,observations:shortPoints.length,chartStatus:'CHART_LIMITED'},
+  issuerCountry:m.issuer.country,issuerCountryBasis:'GLEIF_ENTITY_JURISDICTION',assetType:'EQUITY',...(typeException?{assetTypeBasis:typeException.basis}:{}),issuerBinding:existing?existing.listings[0].identityAdmission.issuerBinding:'VERIFIED_LEGAL_ISSUER',issuerBindingBasis:m.issuer.basis,active:true,localListingPlausible:true,localListingBasis:existing?'PUBLISHED_LISTING_PROVIDER_SYMBOL_MIGRATED':ADMISSION_POLICY.localListingRules[scopeOf(m)],duplicateResolved:true,
+  evidenceRefs,reasonCodes:[],...(candidate.migration?{symbolMigration:{from:candidate.migration.from,to:symbol,basis:ADMISSION_POLICY.symbolMigration.basis,migratedAt:now}}:{})};
+ const name=existing?existing.name:displayName(m),ticker=existing?existing.ticker:symbol;
+ const aliases=existing?[...new Set([...existing.listings[0].aliases,symbol])]:[symbol,canonicalTicker];
+ const l={listingId,instrumentId,ticker,providerSymbol:symbol,mic,exchange:mic,country:venue.country,currency,...(venue.quoteUnitScale?{quoteUnitScale:venue.quoteUnitScale}:{}),aliases,identityAdmission,latest:{date:p.lastDate,status:'LAST_VALID_SESSION'},history:{valid:true,observations:shortPoints.length,chartStatus:'CHART_LIMITED'},
   discoverChart:{...shortProof,ranges},provenance:{provider:'MARKETSTACK',priceBasis:'RAW_UNADJUSTED',evidenceRef:p.evidenceRef.sha256},adjustment:{status:'ADJUSTMENT_UNKNOWN'},discoverDisplay:display};
- const security={region:'EUROPE',securityId,companyId,instrumentId,name,ticker:symbol,canonicalTicker,isin:m.isin,shareClassId:'ISIN:'+m.isin,aliases:[symbol,canonicalTicker,name],primaryListingId:listingId,acceptance:'ACCEPTED',identity:{status:'VERIFIED'},
-  indexes:INDEXES.filter(i=>m.indexes.includes(i)).map(index=>({index,asOf})),
+ const security=existing?{...structuredClone(existing),aliases:[...new Set([...existing.aliases,symbol])],listings:[l]}:{region:'EUROPE',securityId,companyId,instrumentId,name,ticker:symbol,canonicalTicker,isin:m.isin,shareClassId:'ISIN:'+m.isin,aliases:[symbol,canonicalTicker,name],primaryListingId:listingId,acceptance:'ACCEPTED',identity:{status:'VERIFIED'},
+  indexes:venue.europe?EUROPE_INDEX_IDS.filter(i=>m.indexes.includes(i)).map(index=>({index,asOf:europeAsOf})):INDEXES.filter(i=>m.indexes.includes(i)).map(index=>({index,asOf})),
   logo:{status:'LOGO_FALLBACK',key:null,companyId,initial:(name.match(/[\p{L}\p{N}]/u)||['?'])[0].toUpperCase(),issuerCountry:m.issuer.country,evidenceRef:ADMISSION_POLICY.version+':'+companyId,reason:'NO_EXACT_OFFICIAL_ISSUER_CENTRAL_MATCH',blocksIdentity:false},
   listings:[l],cardFundamentals:{status:'MISSING',metrics:[],marketCap:null,quantInputReady:false}};
- security.homeCardQuality=Home.homeCardQuality({symbol,companyName:name,securityId,companyId,listingId,region:'EUROPE',currency,asOf:p.lastDate,price:{value:w1._window.points.at(-1)[1]},priceSeries:{points:w1._window.points},visualQualityStatus:w1._q.visualQualityStatus,logoQuality:'LOGO_FALLBACK',performanceComparable:w1._segments.length===1,cardFundamentals:security.cardFundamentals});
+ security.homeCardQuality=Home.homeCardQuality({symbol:ticker,companyName:name,securityId,companyId,listingId,region:'EUROPE',currency,asOf:p.lastDate,price:{value:w1._window.points.at(-1)[1]},priceSeries:{points:w1._window.points},visualQualityStatus:w1._q.visualQualityStatus,logoQuality:existing?(existing.logo?.status==='LOGO_SUSPECT'?'LOGO_FALLBACK':existing.logo?.status):'LOGO_FALLBACK',performanceComparable:w1._segments.length===1,cardFundamentals:security.cardFundamentals});
  const provenance={provider:'MARKETSTACK',sourceInputSha256:p.sourceInputSha256,immutableExclusionsSha256:p.immutableExclusionsSha256};
  return {security,
   series:{securityId,listingId,range:'1Y',basis:'RAW_UNADJUSTED',currency,quoteUnit:currency,points:shortPoints,segments:shortSegments,sessionContinuity:'UNKNOWN',provenance:{...provenance,evidenceRef:shortProof.evidenceRef.sha256}},
   long:{securityId,listingId,range:'MAX',basis:'RAW_UNADJUSTED',currency,quoteUnit:currency,points,segments,sessionContinuity:'UNKNOWN',provenance:{...provenance,evidenceRef:p.evidenceRef.sha256}},
-  ranges:Object.keys(ranges),summary:{securityId,isin:m.isin,lei:m.issuer.lei,providerSymbol:symbol,indexes:m.indexes,scope:scopeOf(m),...(typeException?{assetTypeException:typeException.basis}:{}),...(candidate.alternative?{alternativeSymbol:true}:{}),firstDate:p.firstDate,lastDate:p.lastDate,observations:p.observationCount,observations1Y:shortPoints.length,chart1Y:status1Y,...(suffixFrom?{publishedFrom:suffixFrom}:{})}};
+  ranges:Object.keys(ranges),migration:candidate.migration??null,summary:{securityId,isin:m.isin,lei:m.issuer.lei,providerSymbol:symbol,mic,currency,indexes:m.indexes,scope:scopeOf(m),...(candidate.migration?{migratedFrom:candidate.migration.from}:{}),...(typeException?{assetTypeException:typeException.basis}:{}),...(candidate.alternative?{alternativeSymbol:true}:{}),firstDate:p.firstDate,lastDate:p.lastDate,observations:p.observationCount,observations1Y:shortPoints.length,chart1Y:status1Y,...(suffixFrom?{publishedFrom:suffixFrom}:{})}};
 }
 
-/** Index tags of every published security from the membership file: German
- * index tags are replaced by the current membership, other tags stay. */
-export function retagIndexes(catalog,members){
- const by=new Map(members.members.map(m=>[m.isin,m]));let tagged=0;
- for(const s of catalog.securities){const m=by.get(s.isin),other=(s.indexes||[]).filter(i=>!INDEXES.includes(typeof i==='string'?i:i.index));
-  s.indexes=[...(m?INDEXES.filter(i=>m.indexes.includes(i)).map(index=>({index,asOf:members.asOf})):[]),...other];if(m)tagged++;}
+/** Index tags of every published security from the membership files: German
+ * index tags (and, with the blue-chip file, the European index tags) are
+ * replaced by the current membership, other tags stay. */
+export function retagIndexes(catalog,members,blue=null){
+ const by=new Map(members.members.map(m=>[m.isin,m])),eu=new Map((blue?.members||[]).map(m=>[m.isin,m])),own=[...INDEXES,...(blue?EUROPE_INDEX_IDS:[])];let tagged=0;
+ for(const s of catalog.securities){const m=by.get(s.isin),e=eu.get(s.isin),other=(s.indexes||[]).filter(i=>!own.includes(typeof i==='string'?i:i.index));
+  s.indexes=[...(m?INDEXES.filter(i=>m.indexes.includes(i)).map(index=>({index,asOf:members.asOf})):[]),...(e?EUROPE_INDEX_IDS.filter(i=>e.indexes.includes(i)).map(index=>({index,asOf:blue.asOf})):[]),...other];if(m||e)tagged++;}
  return tagged;
 }
 
 /** Pure merge: baseline + built securities -> next projection (no I/O). */
-export function mergeAdmission({baseline,members,built,now,runSummary}){
+export function mergeAdmission({baseline,members,blue=null,built,now,runSummary}){
  const catalog=structuredClone(baseline.catalog),known=new Set(catalog.securities.map(s=>s.securityId));
  for(const s of catalog.securities)for(const l of s.listings)delete l.discoverPublication;
  // Each new security must pass the unchanged gate on its own before it is appended.
  const admitted=[],rejected=[];
  for(const b of built){if(b.rejected){rejected.push(b.rejected);continue;}
-  if(known.has(b.security.securityId)){rejected.push({isin:b.summary.isin,securityId:b.security.securityId,reason:'ALREADY_PUBLISHED'});continue;}
+  if(known.has(b.security.securityId)&&!b.migration){rejected.push({isin:b.summary.isin,securityId:b.security.securityId,reason:'ALREADY_PUBLISHED'});continue;}
   let alone;try{alone=Sessions.refreshCatalog({securities:[b.security]},baseline.calendar,{now}).securities[0];}catch(e){rejected.push({isin:b.summary.isin,securityId:b.security.securityId,providerSymbol:b.summary.providerSymbol,reason:'SESSION_PROOF_FAILED:'+e.message});continue;}
   const e=Admission.evaluate(alone,alone.listings[0],now);
   if(!e.DISCOVER_ELIGIBLE){rejected.push({isin:b.summary.isin,securityId:b.security.securityId,providerSymbol:b.summary.providerSymbol,reason:'DISCOVER_ADMISSION_FAILED',admissionReasons:e.discoverReasonCodes});continue;}
   admitted.push(b);known.add(b.security.securityId);}
- for(const b of admitted)catalog.securities.push(b.security);
+ // A symbol migration replaces the published security in place.
+ const migratedIds=new Set(admitted.filter(b=>b.migration).map(b=>b.security.securityId));
+ for(const b of admitted){if(b.migration){const i=catalog.securities.findIndex(s=>s.securityId===b.security.securityId);catalog.securities[i]=b.security;}else catalog.securities.push(b.security);}
  const companyIds=new Set(catalog.companies.map(c=>c.companyId));for(const b of admitted)if(!companyIds.has(b.security.companyId)){catalog.companies.push({companyId:b.security.companyId});companyIds.add(b.security.companyId);}
- const tagged=retagIndexes(catalog,members);
+ const tagged=retagIndexes(catalog,members,blue);
  const projected=Sessions.refreshCatalog(catalog,baseline.calendar,{now});
  // Previously blocked securities keep their recorded entry (reason of the last
  // refresh); every other one must still pass the unchanged gate.
  const prev=new Map((baseline.manifest.publication?.blocked||[]).map(b=>[b.securityId,b])),blocked=[];
- for(const s of projected.securities){const l=s.listings[0];if(prev.has(s.securityId)){blocked.push(prev.get(s.securityId));continue;}
+ for(const s of projected.securities){const l=s.listings[0];if(prev.has(s.securityId)&&!migratedIds.has(s.securityId)){blocked.push(prev.get(s.securityId));continue;}
   const e=Admission.evaluate(s,l,now);if(e.DISCOVER_ELIGIBLE)continue;
   blocked.push({securityId:s.securityId,ticker:l.ticker,mic:l.mic,...Isolation.classify(null,[],e.discoverReasonCodes),admissionReasons:e.discoverReasonCodes});}
- const universe=projected.securities.length,preExcluded=baseline.manifest.refresh?.preExcluded??[],delisted=baseline.manifest.refresh?.delisted??[],counted=Isolation.counted(blocked,preExcluded,delisted),limit=Isolation.maxBlockedFor(universe);
+ const universe=projected.securities.length,preExcluded=(baseline.manifest.refresh?.preExcluded??[]).filter(x=>!migratedIds.has(x.securityId)),delisted=baseline.manifest.refresh?.delisted??[],counted=Isolation.counted(blocked,preExcluded,delisted),limit=Isolation.maxBlockedFor(universe);
  if(counted.length>limit)return {failure:'BLOCKED_SHARE_LIMIT_EXCEEDED:'+counted.length+'>'+limit,admitted,rejected};
  const publication=Isolation.build(blocked,now,sha,preExcluded,delisted,universe),flagged=new Map(publication.blocked.map(b=>[b.securityId,b]));
  for(const s of projected.securities){const b=flagged.get(s.securityId);s.listings[0].discoverPublication=b?{status:'BLOCKED',reasonClass:b.reasonClass,reasonCode:b.reasonCode}:{status:'ADMITTED'};}
  const wrong=projected.securities.filter(s=>Admission.evaluate(s,s.listings[0],now).DISCOVER_ELIGIBLE===flagged.has(s.securityId)).map(s=>s.securityId);
  if(wrong.length)return {failure:'PUBLICATION_ISOLATION_INCONSISTENT:'+wrong.slice(0,5).join(','),admitted,rejected};
- return {catalog:projected,publication,admitted,rejected,tagged,runSummary,failure:null};
+ return {catalog:projected,publication,admitted,rejected,tagged,runSummary,preExcluded,failure:null};
 }
 
 /** Emits the merged projection into the producer-owned directory. */
-export async function writeAdmission({root,out,baseline,baselineDir=join(root,'discover/data/europe'),merged,members,membersSha256,now,skipped=[],deferred=[]}){
+/** calendar.json with the exact rule calendar of every MIC a new security
+ * needs; entries of MICs already published stay unchanged. */
+export function extendCalendar(calendar,mics){
+ const out=structuredClone(calendar),ref=calendar.calendars.XETR;if(!ref)throw Error('XETR_PUBLICATION_CALENDAR_REQUIRED');
+ const added=[];for(const mic of [...new Set(mics)].sort())if(!out.calendars[mic]){const c=micCalendar(mic,ref.coverageFrom,ref.coverageTo);out.calendars[mic]={mic,source:c.source,sourceSha256:CALENDAR_SOURCE_SHA256,coverageFrom:ref.coverageFrom,coverageTo:ref.coverageTo,sessions:c.sessions};added.push(mic);}
+ out.calendars=Object.fromEntries(Object.keys(out.calendars).sort().map(k=>[k,out.calendars[k]]));
+ return {calendar:out,added};
+}
+
+export async function writeAdmission({root,out,baseline,baselineDir=join(root,'discover/data/europe'),merged,members,membersSha256,blue=null,blueSha256=null,originalCalendar=baseline.calendar,now,skipped=[],deferred=[]}){
  const output=resolve(out);if(output.startsWith(resolve(root)+'/')&&output!==resolve(root,'discover/data/europe'))throw Error('OWNED_OUTPUT_PATH_REQUIRED');
  // Unchanged histories stay byte-identical; a separate output directory gets copies.
  if(output!==resolve(baselineDir))for(const d of ['series','series-long'])await cp(join(baselineDir,d),join(output,d),{recursive:true});
  const manifest=structuredClone(baseline.manifest);
  async function emit(name,data){const bytes=JSON.stringify(data)+'\n';if(bytes.includes('/workspace/')||bytes.includes('access_key')||bytes.includes('evidenceRoot')||bytes.includes('normalizedPath')||bytes.includes('rawResponseId'))throw Error('PRIVATE_EVIDENCE_DISCLOSURE');const path=join(output,name);await mkdir(dirname(path),{recursive:true});await writeFile(path,bytes);return{url:'/discover/data/europe/'+name,sha256:sha(bytes),bytes:Buffer.byteLength(bytes)};}
+ if(manifest.refresh&&merged.preExcluded)manifest.refresh.preExcluded=merged.preExcluded;
  for(const b of merged.admitted){const id=b.security.securityId;manifest.series[id]=await emit('series/'+id+'.json',b.series);const bind=await emit('series-long/'+id+'.json',b.long);manifest.history[id]=Object.fromEntries(b.ranges.map(k=>[k,bind]));}
  const sortKeys=o=>Object.fromEntries(Object.keys(o).sort().map(k=>[k,o[k]]));manifest.series=sortKeys(manifest.series);manifest.history=sortKeys(manifest.history);
  manifest.catalog=await emit('catalog.json',merged.catalog);manifest.calendar=await emit('calendar.json',baseline.calendar);
- if(manifest.calendar.sha256!==baseline.manifest.calendar.sha256)throw Error('PUBLISHED_CALENDAR_CHANGED');
+ // Only new MICs may be added; every published MIC keeps its calendar entry.
+ if(manifest.calendar.sha256!==baseline.manifest.calendar.sha256){
+  if(sha(JSON.stringify(originalCalendar)+'\n')!==baseline.manifest.calendar.sha256)throw Error('PUBLISHED_CALENDAR_CHANGED');
+  for(const [mic,c] of Object.entries(originalCalendar.calendars))if(JSON.stringify(baseline.calendar.calendars[mic])!==JSON.stringify(c))throw Error('PUBLISHED_CALENDAR_CHANGED:'+mic);
+  for(const k of Object.keys(originalCalendar))if(k!=='calendars'&&JSON.stringify(baseline.calendar[k])!==JSON.stringify(originalCalendar[k]))throw Error('PUBLISHED_CALENDAR_CHANGED:'+k);}
  manifest.generatedAt=now;manifest.securityCount=merged.catalog.securities.length;manifest.companyCount=new Set(merged.catalog.securities.map(s=>s.companyId)).size;
  manifest.universe={version:Isolation.UNIVERSE_VERSION,reviewedBaseline:Isolation.POLICY.reviewedBaseline,securityCount:manifest.securityCount,
   rule:'reviewed 449 (October 2026) plus securities admitted by scripts/marketstack/europe-discover-admission.mjs; never smaller than the reviewed baseline',
-  admitted:[...(baseline.manifest.universe?.admitted||[]),...merged.admitted.map(b=>({securityId:b.security.securityId,isin:b.summary.isin,admittedAt:now,source:ADMISSION_POLICY.version}))]};
+  admitted:[...(baseline.manifest.universe?.admitted||[]),...merged.admitted.filter(b=>!b.migration).map(b=>({securityId:b.security.securityId,isin:b.summary.isin,admittedAt:now,source:ADMISSION_POLICY.version}))]};
  manifest.publication=merged.publication;
  const r=merged.runSummary||{};
  manifest.admission={version:ADMISSION_POLICY.version,evaluatedAt:now,provider:'MARKETSTACK',membersSource:{path:'/'+MEMBERS_PATH,sha256:membersSha256,asOf:members.asOf},xetraReference:{sha256:members.xetraReference.sha256,dateLastUpdate:members.xetraReference.dateLastUpdate},
   requests:r.requests??0,reservedCredits:r.reservedCredits??0,actualBilledCredits:r.actualBilledCredits??'UNKNOWN',quota:r.quota??null,localListingRule:ADMISSION_POLICY.localListingRule,localListingRules:ADMISSION_POLICY.localListingRules,continuity:ADMISSION_POLICY.continuity,assetTypeExceptions:Object.entries(ASSET_TYPE_EXCEPTIONS).map(([isin,x])=>({isin,...x})),...(r.alternatives?{alternatives:r.alternatives}:{}),
-  admitted:merged.admitted.map(b=>b.summary),rejected:[...skipped,...merged.rejected],deferred,indexTagged:merged.tagged};
+  ...(blue?{europeMembersSource:{path:'/'+BLUE_CHIP_PATH,sha256:blueSha256,asOf:blue.asOf,sources:blue.sources.map(x=>({index:x.index,sha256:x.sha256,retrievedAt:x.retrievedAt}))},europe:ADMISSION_POLICY.europe}:{}),
+  admitted:merged.admitted.filter(b=>!b.migration).map(b=>b.summary),migrated:merged.admitted.filter(b=>b.migration).map(b=>b.summary),rejected:[...skipped,...merged.rejected],deferred,indexTagged:merged.tagged};
  Isolation.verify(manifest,merged.catalog,sha);
  await emit('manifest.json',manifest);return manifest;
 }
@@ -281,40 +387,98 @@ export async function probeAlternatives({candidates,apiKey,fetchImpl,privateDir,
  return {found,requests:st.requests,reservedCredits:st.estimatedCredits,...usage.summary()};
 }
 
-export async function admitPublication({root=process.cwd(),out,privateDir,now=new Date().toISOString(),apiKey=process.env.MARKETSTACK_API_KEY,fetchImpl,maxCredits=ADMISSION_POLICY.defaultMaxCredits,isins=null,limit=null,dryRun=false,reportPath,sleep,minQuotaRemaining=QUOTA_POLICY.minRemaining,baselineDir,membersPath=join(root,MEMBERS_PATH),assetTypeExceptions=ASSET_TYPE_EXCEPTIONS}={}){
+/** Verdict on the provider binding of a European candidate or a symbol
+ * migration from one /tickers/{symbol} answer (pure). */
+export function bindingVerdict(candidate,result){
+ if(!result?.ok)return {ok:false,reason:'PROVIDER_TICKER_REQUEST_FAILED:'+(result?.reason||'MISSING')+(result?.status?':HTTP'+result.status:'')};
+ const rows=(result.observations||[]).map(o=>o.normalized);if(rows.length!==1)return {ok:false,reason:'PROVIDER_TICKER_NOT_UNIQUE'};
+ const r=rows[0],m=candidate.member,seen={reportedSymbol:r.providerTicker??null,isin:r.isin??null,mic:r.providerExchange??null,name:r.name??null};
+ if(r.providerExchange!==candidate.mic)return {ok:false,reason:'PROVIDER_MIC_DIFFERS',seen};
+ if(candidate.migration)return r.isin===m.isin?{ok:true,basis:ADMISSION_POLICY.symbolMigration.basis,seen}:{ok:false,reason:'PROVIDER_ISIN_DIFFERS',seen};
+ const L=m.listing,iss=m.issuer;
+ if(L.binding==='PROVIDER_ISIN_MATCH')return r.isin===m.isin?{ok:true,basis:L.binding,seen}:{ok:false,reason:'PROVIDER_ISIN_DIFFERS',seen};
+ if((r.isin||null)!==(L.providerIsin||null))return {ok:false,reason:'PROVIDER_ISIN_CHANGED_SINCE_REVIEW',seen};
+ const agrees=!!r.name&&(namesAgree(r.name,iss.legalName,...(iss.otherNames||[]))||acronymAgrees(r.name,iss.legalName)||!!REVIEWED_NAMES[m.isin]);
+ return agrees?{ok:true,basis:L.binding,seen}:{ok:false,reason:'PROVIDER_NAME_DIFFERS_FROM_ISSUER',seen};
+}
+
+/** One /tickers/{symbol} request per candidate (own credit ledger). */
+export async function verifyBindings({candidates,apiKey,fetchImpl,privateDir,maxCredits,sleep}){
+ const out=privateRoot(privateDir),verdicts=new Map();if(!candidates.length)return {verdicts,requests:0,reservedCredits:0};
+ const budget=createEuropeBudget(join(out,'credits.json'),{maxCredits,targetCredits:maxCredits,hardCap:ADMISSION_POLICY.hardCap,runId:'europe-discover-admission-bindings'}),usage=usageLedger();
+ const api=createAuditAdapter({apiKey,fetchImpl,sleep,sharedBudget:budget,maxCredits,maxRequests:ADMISSION_POLICY.hardCap,maxRetries:0,timeoutMs:90000,cacheTtlMs:0,minIntervalMs:fetchImpl?0:250,onResponse:async r=>usage.record(r.usageHeaders,r.retrievedAt)});
+ let stop=null;
+ for(const c of candidates){
+  if(stop){verdicts.set(c.securityId,{ok:false,reason:'PROVIDER_RUN_STOPPED:'+stop});continue;}
+  const t=await api.getTicker(c.symbol);
+  if(!t.ok&&['authError','quotaExceeded','budgetExceeded','EUROPE_RUN_BUDGET_EXCEEDED'].includes(t.reason))stop=t.reason;
+  const v=bindingVerdict(c,t);verdicts.set(c.securityId,{...v,symbol:c.symbol,...(t.ok?{responseSha256:hash(t.raw??null)}:{})});
+ }
+ const st=budget.status();budget.close();
+ return {verdicts,stopped:stop,requests:st.requests,reservedCredits:st.estimatedCredits,...usage.summary()};
+}
+
+const addSummary=(a,b)=>({...a,requests:a.requests+(b.requests||0),reservedCredits:a.reservedCredits+(b.reservedCredits||0),actualBilledCredits:typeof a.actualBilledCredits==='number'&&typeof b.actualBilledCredits==='number'?a.actualBilledCredits+b.actualBilledCredits:'UNKNOWN',quota:b.quota?.remaining!=null?b.quota:a.quota});
+
+export async function admitPublication({root=process.cwd(),out,privateDir,now=new Date().toISOString(),apiKey=process.env.MARKETSTACK_API_KEY,fetchImpl,maxCredits=ADMISSION_POLICY.defaultMaxCredits,isins=null,limit=null,dryRun=false,reportPath,sleep,minQuotaRemaining=QUOTA_POLICY.minRemaining,baselineDir,membersPath=join(root,MEMBERS_PATH),blueChipPath=join(root,BLUE_CHIP_PATH),migrate=true,assetTypeExceptions=ASSET_TYPE_EXCEPTIONS}={}){
  if(!out)throw Error('EXPLICIT_OUTPUT_REQUIRED');
  maxCredits=Number(maxCredits);if(!Number.isSafeInteger(maxCredits)||maxCredits<1||maxCredits>ADMISSION_POLICY.hardCap)throw Error('INVALID_CREDIT_CAP');
- const baseline=await loadBaseline(root,baselineDir??join(root,'discover/data/europe')),membersBytes=await readFile(membersPath),members=JSON.parse(membersBytes);
- const {candidates,skipped,deferred}=admissionCandidates(members,baseline.catalog,{isins,limit:limit?Number(limit):null,knownInvalid:isins?null:knownInvalidCandidates(baseline.manifest)});
- const today=new Date(now).toISOString().slice(0,10),operations=candidates.map(c=>({securityId:c.securityId,listing:{securityId:c.securityId,listingId:c.listingId,providerTicker:c.symbol,mic:ADMISSION_POLICY.mic,currency:ADMISSION_POLICY.currency,isin:c.member.isin},from:ADMISSION_POLICY.historyFrom,to:today}));
- const worst=estimateEuropeBatch(operations.map(o=>({endpoint:'/eod',params:{symbols:o.listing.providerTicker},pages:ADMISSION_POLICY.maxPagesPerListing,attempts:1})));
- const plan={candidates:candidates.map(c=>({isin:c.member.isin,securityId:c.securityId,providerSymbol:c.symbol,indexes:c.member.indexes})),skipped,deferred,requestsAtLeast:operations.length,worstCaseCredits:worst.credits,maxCredits};
+ const baseline0=await loadBaseline(root,baselineDir??join(root,'discover/data/europe')),membersBytes=await readFile(membersPath),members=JSON.parse(membersBytes);
+ let blueBytes=null;try{blueBytes=await readFile(blueChipPath);}catch(e){if(e.code!=='ENOENT')throw e;}
+ const blue=blueBytes?JSON.parse(blueBytes):null;
+ const sel=admissionCandidates(members,baseline0.catalog,{isins,limit:limit?Number(limit):null,knownInvalid:isins?null:knownInvalidCandidates(baseline0.manifest),blue}),{skipped,deferred}=sel;
+ const migrations=migrate&&String(migrate)!=='false'?migrationCandidates(baseline0.manifest,baseline0.catalog,{want:isins?new Set(isins):null}):[];
+ let candidates=[...migrations,...sel.candidates];
+ const today=new Date(now).toISOString().slice(0,10),checked=candidates.filter(c=>venueOf(c).europe);
+ const opOf=c=>{const v=venueOf(c);return {securityId:c.securityId,listing:{securityId:c.securityId,listingId:c.listingId,providerTicker:c.symbol,mic:v.mic,currency:v.currency,isin:c.member.isin},from:v.historyFrom,to:today,pages:v.maxPages};};
+ const worst=estimateEuropeBatch([...checked.map(c=>({endpoint:'/tickers/{symbol}',pages:1,attempts:1})),...candidates.map(c=>{const o=opOf(c);return {endpoint:'/eod',params:{symbols:o.listing.providerTicker},pages:o.pages,attempts:1};})]);
+ const plan={candidates:candidates.map(c=>({isin:c.member.isin,securityId:c.securityId,providerSymbol:c.symbol,mic:venueOf(c).mic,indexes:c.member.indexes,...(c.migration?{migratedFrom:c.migration.from}:{})})),skipped,deferred,bindingChecks:checked.length,requestsAtLeast:checked.length+candidates.length,worstCaseCredits:worst.credits,maxCredits};
  if(worst.credits>maxCredits)throw Error('PLANNED_REQUESTS_EXCEED_CREDIT_CAP:'+worst.credits+'>'+maxCredits);
+ // New proofs bind the published calendar entry of their MIC. A rule change
+ // since the last refresh is accepted only if the current rules reproduce the
+ // published sessions of that MIC exactly; otherwise the daily refresh first
+ // carries the change into the publication.
+ const calendarSha=new Map();
+ for(const mic of new Set(candidates.map(c=>venueOf(c).mic))){const e=baseline0.calendar.calendars[mic];if(!e){calendarSha.set(mic,CALENDAR_SOURCE_SHA256);continue;}
+  if(e.sourceSha256!==CALENDAR_SOURCE_SHA256&&JSON.stringify(micCalendar(mic,e.coverageFrom,e.coverageTo).sessions)!==JSON.stringify(e.sessions))throw Error('CALENDAR_REFRESH_REQUIRED:'+mic);
+  calendarSha.set(mic,e.sourceSha256);}
+ for(const c of candidates)c.calendarSha256=calendarSha.get(venueOf(c).mic);
  if(dryRun){if(reportPath)await writeFile(reportPath,JSON.stringify({plan},null,1)+'\n');return {dryRun:true,plan,requests:0};}
- let results=new Map(),summary={requests:0,reservedCredits:0,...usageLedger().summary()};
- if(operations.length){const c=await collect({operations,apiKey,fetchImpl,privateDir,maxCredits,sleep,minRemaining:Number(minQuotaRemaining),maxPages:ADMISSION_POLICY.maxPagesPerListing,runId:'europe-discover-admission'});results=c.results;summary=c.summary;
-  if(summary.terminalReason){if(reportPath)await writeFile(reportPath,JSON.stringify({plan,run:summary,failure:'PROVIDER_RUN_STOPPED:'+summary.terminalReason},null,1)+'\n');throw Error('PROVIDER_RUN_STOPPED:'+summary.terminalReason);}}
- // Candidates rejected with HTTP 422: one alternative-symbol search each, then
- // one /eod history request for every symbol the provider binds to the ISIN.
- let alternatives=null;const invalid=candidates.filter(c=>{const r=results.get(c.securityId);return r&&!r.ok&&String(r.reason).includes(ADMISSION_POLICY.alternatives.providerErrorType);});
- const left=()=>maxCredits-(summary.reservedCredits||0)-(alternatives?.reservedCredits||0);
+ const {calendar,added:calendarAdded}=extendCalendar(baseline0.calendar,candidates.map(c=>venueOf(c).mic)),baseline={...baseline0,calendar};
+ let summary={requests:0,reservedCredits:0,...usageLedger().summary()};const bindingRejected=[];
+ // European bindings: checked again in this run before any history request.
+ if(checked.length){const b=await verifyBindings({candidates:checked,apiKey,fetchImpl,privateDir:join(privateDir,'bindings'),maxCredits:checked.length,sleep});summary=addSummary(summary,b);
+  if(b.stopped){if(reportPath)await writeFile(reportPath,JSON.stringify({plan,run:summary,failure:'PROVIDER_RUN_STOPPED:'+b.stopped},null,1)+'\n');throw Error('PROVIDER_RUN_STOPPED:'+b.stopped);}
+  candidates=candidates.filter(c=>{const v=b.verdicts.get(c.securityId);if(!v)return true;if(v.ok){c.bindingCheck={basis:v.basis,responseSha256:v.responseSha256,checkedAt:now,reportedSymbol:v.seen?.reportedSymbol??null};return true;}
+   bindingRejected.push({isin:c.member.isin,name:c.member.name,securityId:c.securityId,providerSymbol:c.symbol,indexes:c.member.indexes,scope:c.migration?'SYMBOL_MIGRATION':scopeOf(c.member),reason:'PROVIDER_BINDING_NOT_CONFIRMED:'+v.reason,...(v.seen?{seen:v.seen}:{}),...(c.migration?{migration:c.migration}:{})});return false;});}
+ const operations=candidates.map(opOf);
+ let results=new Map();
+ if(operations.length){const c=await collect({operations:operations.map(({pages,...o})=>o),apiKey,fetchImpl,privateDir,maxCredits:maxCredits-summary.reservedCredits,sleep,minRemaining:Number(minQuotaRemaining),maxPages:Math.max(...operations.map(o=>o.pages)),runId:'europe-discover-admission'});results=c.results;summary=addSummary(summary,c.summary);
+  if(c.summary.terminalReason){summary.terminalReason=c.summary.terminalReason;if(reportPath)await writeFile(reportPath,JSON.stringify({plan,run:summary,failure:'PROVIDER_RUN_STOPPED:'+summary.terminalReason},null,1)+'\n');throw Error('PROVIDER_RUN_STOPPED:'+summary.terminalReason);}}
+ // German candidates rejected with HTTP 422: one alternative-symbol search each
+ // on XETR, then one /eod history request for every symbol bound to the ISIN.
+ let alternatives=null;const invalid=candidates.filter(c=>{const r=results.get(c.securityId);return !venueOf(c).europe&&r&&!r.ok&&String(r.reason).includes(ADMISSION_POLICY.alternatives.providerErrorType);});
+ const left=()=>maxCredits-(summary.reservedCredits||0);
  if(invalid.length&&left()>=1+ADMISSION_POLICY.alternatives.maxSymbols){
   alternatives=await probeAlternatives({candidates:invalid,apiKey,fetchImpl,privateDir:join(privateDir,'alternatives'),maxCredits:left(),sleep});
+  summary=addSummary(summary,alternatives);
   const proven=invalid.filter(c=>alternatives.found.get(c.member.isin)?.provenSymbol).map(c=>({...c,...coordinates(c.member,alternatives.found.get(c.member.isin).provenSymbol),alternative:{symbol:alternatives.found.get(c.member.isin).provenSymbol,originalSymbol:c.symbol,basis:'PROVIDER_TICKER_ISIN_MATCH'}}));
-  const ops=proven.map(c=>({securityId:c.securityId,listing:{securityId:c.securityId,listingId:c.listingId,providerTicker:c.symbol,mic:ADMISSION_POLICY.mic,currency:ADMISSION_POLICY.currency,isin:c.member.isin},from:ADMISSION_POLICY.historyFrom,to:today}));
-  const altWorst=estimateEuropeBatch(ops.map(o=>({endpoint:'/eod',params:{symbols:o.listing.providerTicker},pages:ADMISSION_POLICY.maxPagesPerListing,attempts:1}))).credits;
-  if(ops.length&&altWorst<=left()){const c2=await collect({operations:ops,apiKey,fetchImpl,privateDir:join(privateDir,'alternatives-eod'),maxCredits:left(),sleep,minRemaining:Number(minQuotaRemaining),maxPages:ADMISSION_POLICY.maxPagesPerListing,runId:'europe-discover-admission-alternatives-eod'});
+  const ops=proven.map(opOf);
+  const altWorst=estimateEuropeBatch(ops.map(o=>({endpoint:'/eod',params:{symbols:o.listing.providerTicker},pages:o.pages,attempts:1}))).credits;
+  if(ops.length&&altWorst<=left()){const c2=await collect({operations:ops.map(({pages,...o})=>o),apiKey,fetchImpl,privateDir:join(privateDir,'alternatives-eod'),maxCredits:left(),sleep,minRemaining:Number(minQuotaRemaining),maxPages:ADMISSION_POLICY.maxPagesPerListing,runId:'europe-discover-admission-alternatives-eod'});
    for(const [k,v] of c2.results)results.set(k,v);for(const c of proven){const i=candidates.findIndex(x=>x.member.isin===c.member.isin);candidates[i]=c;}
-   summary={...summary,requests:summary.requests+c2.summary.requests,reservedCredits:summary.reservedCredits+c2.summary.reservedCredits,actualBilledCredits:typeof summary.actualBilledCredits==='number'&&typeof c2.summary.actualBilledCredits==='number'?summary.actualBilledCredits+c2.summary.actualBilledCredits:'UNKNOWN',quota:c2.summary.quota?.remaining!=null?c2.summary.quota:summary.quota};}
+   summary=addSummary(summary,c2.summary);}
   for(const c of candidates){const a=alternatives.found.get(c.member.isin);if(a&&!c.alternative)c.alternativeSearch={keyword:a.keyword,outcome:a.outcome,symbols:a.symbols,checked:a.checked};}
-  summary={...summary,requests:summary.requests+alternatives.requests,reservedCredits:summary.reservedCredits+alternatives.reservedCredits,actualBilledCredits:typeof summary.actualBilledCredits==='number'&&typeof alternatives.actualBilledCredits==='number'?summary.actualBilledCredits+alternatives.actualBilledCredits:'UNKNOWN',alternatives:{candidates:invalid.length,requests:alternatives.requests,outcomes:Object.fromEntries([...alternatives.found].map(([k,v])=>[k,v.outcome]))}};
+  summary.alternatives={candidates:invalid.length,requests:alternatives.requests,outcomes:Object.fromEntries([...alternatives.found].map(([k,v])=>[k,v.outcome]))};
  }
- const calendarTo=baseline.calendar.calendars[ADMISSION_POLICY.mic]?.coverageTo;if(!calendarTo)throw Error('XETR_PUBLICATION_CALENDAR_REQUIRED');
- const built=candidates.map(c=>buildSecurity({candidate:c,result:results.get(c.securityId),now,calendarTo,xetraSha256:members.xetraReference.sha256,asOf:members.asOf,exceptions:assetTypeExceptions}));
- const merged=mergeAdmission({baseline,members,built,now,runSummary:summary});
- const report={plan,run:summary,admitted:merged.admitted.map(b=>b.summary),rejected:[...skipped,...merged.rejected],deferred,failure:merged.failure,universe:{before:baseline.catalog.securities.length,after:merged.catalog?.securities.length??null},blocked:merged.publication?.blockedCount??null,maxBlocked:merged.publication?.policy.maxBlocked??null};
+ const calendarTo=baseline.calendar.calendars.XETR?.coverageTo;if(!calendarTo)throw Error('XETR_PUBLICATION_CALENDAR_REQUIRED');
+ const sourcesOf=m=>blue?hash(blue.sources.filter(x=>(m.indexes||[]).includes(x.index)).map(x=>({index:x.index,url:x.url,sha256:x.sha256,retrievedAt:x.retrievedAt}))):null;
+ const built=candidates.map(c=>buildSecurity({candidate:c,result:results.get(c.securityId),now,calendarTo,xetraSha256:members.xetraReference.sha256,asOf:members.asOf,exceptions:assetTypeExceptions,europeAsOf:blue?.asOf??null,indexSourcesSha256:sourcesOf(c.member)}));
+ const merged=mergeAdmission({baseline,members,blue,built,now,runSummary:summary});
+ merged.rejected=[...bindingRejected,...merged.rejected];
+ const report={plan,run:summary,calendarAdded,admitted:merged.admitted.filter(b=>!b.migration).map(b=>b.summary),migrated:merged.admitted.filter(b=>b.migration).map(b=>b.summary),rejected:[...skipped,...merged.rejected],deferred,failure:merged.failure,universe:{before:baseline.catalog.securities.length,after:merged.catalog?.securities.length??null},blocked:merged.publication?.blockedCount??null,maxBlocked:merged.publication?.policy.maxBlocked??null};
  if(reportPath)await writeFile(reportPath,JSON.stringify(report,null,1)+'\n');
  if(merged.failure)throw Error(merged.failure);
- await writeAdmission({root,out,baseline,baselineDir:baselineDir??join(root,'discover/data/europe'),merged,members,membersSha256:sha(membersBytes),now,skipped,deferred});
+ await writeAdmission({root,out,baseline,baselineDir:baselineDir??join(root,'discover/data/europe'),merged,members,membersSha256:sha(membersBytes),blue,blueSha256:blueBytes?sha(blueBytes):null,originalCalendar:baseline0.calendar,now,skipped,deferred});
  return report;
 }

@@ -83,7 +83,8 @@
      (Kalender: core/europe-exchange-calendar.js). Ein unbekannter Code bleibt, wie er ist. */
   var MIC_LABELS = Object.freeze({
     XETR: "Xetra", XAMS: "Euronext Amsterdam", XBRU: "Euronext Brüssel", XPAR: "Euronext Paris", XCSE: "Nasdaq Kopenhagen",
-    XSTO: "Nasdaq Stockholm", XMAD: "Börse Madrid", XMIL: "Borsa Italiana", XSWX: "SIX Swiss Exchange", XWBO: "Wiener Börse"
+    XSTO: "Nasdaq Stockholm", XMAD: "Börse Madrid", XMIL: "Borsa Italiana", XSWX: "SIX Swiss Exchange", XWBO: "Wiener Börse",
+    XLON: "London Stock Exchange", XHEL: "Nasdaq Helsinki", XOSL: "Oslo Børs", XLIS: "Euronext Lissabon"
   });
   function label(code) { var k = key(code); return Object.prototype.hasOwnProperty.call(MIC_LABELS, k) ? MIC_LABELS[k] : (code === null || code === undefined ? "" : String(code)); }
 
