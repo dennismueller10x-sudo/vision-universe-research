@@ -556,8 +556,8 @@ test("LS-27 der Kopf des Zeitraum-Charts (1J usw.) fuehrt bei offener Boerse und
   /* der Kopf nimmt heroKurs (nur frischer Tick bei offener Boerse) und die Quelle aus SourceState */
   assert.match(d, /state\.chartKopfLive = kopfPreis \? function \(\) \{\s*var k = heroKurs\(state\.detail, state\);\s*if \(!k\.hat \|\| !isNum\(k\.preis\)\) return;/);
   assert.match(d, /SS\.bestimme\(\{ resolution: D\.LiveHub/);
-  /* Zeitraumwechsel: beide Zeichner setzen den Haken zurueck, 1T fuehrt sich selbst nach */
-  assert.equal((d.match(/state\.chartKopfLive = null;/g) || []).length, 2);
+  /* Zeitraumwechsel: beide Zeichner setzen den Haken zurueck, 1T fuehrt sich selbst nach; dazu der Europa-1T (letzter Handelstag, ohne Live-Kurs) */
+  assert.equal((d.match(/state\.chartKopfLive = null;/g) || []).length, 3);
 });
 
 test("LS-21 die Detailseite beschriftet den Verlauf aus dem Strom ehrlich und holt die Startlinie aus der Tagesreihe", () => {
