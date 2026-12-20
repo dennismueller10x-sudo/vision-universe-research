@@ -80,13 +80,40 @@
      keinen eigenen Bildschirm; der Start setzt sich aus seinen Bausteinen zusammen (#quant: Kopfkachel mit Bogen und
      Verlaufsfläche, Kacheln mit Zahl und Säulen; #quant/#supertrader: Schiene; #ich: Zeilenliste und neongrüne Kachel; Weiter).
      Inhalte wie bisher: Beispielrechnung (Planer-Engine), Weg in drei Schritten, 10-Euro-Sparplan, Förderung (Regelwerk), Indizes. */
-  /* Was der Bogen bedeutet (Owner 20.12.2026: „52 % macht keinen Sinn“): in Euro sagen, welchen Teil der Lücke das Vermögen deckt. */
-  VS.attText = function (p, base) {
+  /* Kopfkachel (Owner 20.12.2026: „52 % sind nichtssagend“): oben steht die Antwort auf „Wie viel muss ich sparen?“,
+     also die nötige Sparrate für den Wunsch, daneben was du heute sparst, und was davon im Altersvorsorgedepot die Zulage trägt.
+     Gerechnet nur mit Planer-Engine (requiredMonthly, mittleres Szenario) und Förder-Engine. */
+  var heroRule = null;
+  function eurN(v) { return F.eur(v).replace(/ €/, "\u00a0€"); }
+  /* Eigenanteil im AV-Depot: kleinster Eigenbeitrag m, für den m + Zulage/12 die nötige Sparrate erreicht. */
+  function ownWithZulage(req) {
+    if (!heroRule || !V.Funding || !(req > 0)) return null;
+    var lo = 0, hi = Math.ceil(req);
+    var tot = function (m) { return m + V.Funding.altersvorsorgedepot(heroRule, { ownContribution: m * 12 }).total / 12; };
+    if (tot(hi) < req) return null;
+    while (hi - lo > 1) { var mid = Math.floor((lo + hi) / 2); if (tot(mid) >= req) hi = mid; else lo = mid; }
+    return hi;
+  }
+  VS.needHero = function (p, base) {
     var pl = VS.state.plan, gap = Math.max(0, (pl.desiredIncome || 0) - (pl.existingIncome || 0));
-    if (!gap) return "Deine Rente deckt deinen Wunsch schon. Bei " + F.pct(base.annualReturn, 0) + " pro Jahr, heutige Kaufkraft.";
-    var cov = Math.max(0, Math.min(gap, gap - (base.gapMonthlyReal || 0)));
-    var e = function (v) { return F.eur(v).replace(/ €/, "\u00a0€"); };
-    return "Von " + e(gap) + " Lücke im Monat deckt dein Vermögen " + e(cov) + ". Bei " + F.pct(base.annualReturn, 0) + " pro Jahr, ab " + p.input.targetAge + ", heutige Kaufkraft.";
+    var req = base.requiredMonthly, cur = pl.monthly || 0;
+    var foot = '<span class="vsp-xs vsp-mut vsp-b7 vs-nh-f">Bei ' + F.pct(base.annualReturn, 0) + ' pro Jahr · ' + p.input.age + ' → ' + p.input.targetAge + ' Jahre · Wunsch ' + eurN(pl.desiredIncome) + ' im Monat in heutiger Kaufkraft</span>';
+    if (!gap) return '<span class="vsp-num vs-nh-n">0\u00a0€</span><h1 class="vsp-lage vs-nh-h">musst du extra sparen</h1><span class="vsp-sm vsp-mut vsp-b7">Rente und Einkünfte (' + eurN(pl.existingIncome) + ') decken deinen Wunsch schon.</span>' + foot;
+    if (!(req >= 0) || !isFinite(req)) return '<h1 class="vsp-lage vs-nh-h">Zu wenig Zeit bis zur Rente</h1><span class="vsp-sm vsp-mut vsp-b7">Setze das Rentenalter später, dann rechnen wir die Sparrate.</span>' + foot;
+    req = Math.ceil(req / 5) * 5;
+    var mx = Math.max(req, cur, 1), ok = cur >= req;
+    var own = ownWithZulage(req);
+    var bar = function (lbl, v, hi) { return '<span class="vs-nh-b"><span class="vs-nh-bl"><span>' + lbl + '</span><b class="num">' + eurN(v) + '</b></span><span class="vs-nh-bt"><i class="' + (hi ? "is-hi" : "") + '" style="width:' + Math.max(2, v / mx * 100).toFixed(1) + '%"></i></span></span>'; };
+    return '<span class="vsp-num vs-nh-n">' + eurN(req) + '</span>' +
+      '<h1 class="vsp-lage vs-nh-h">im Monat für deinen Wunsch</h1>' +
+      '<span class="vs-nh-bars">' + bar("Nötig", req, true) + bar("Du sparst", cur, false) + '</span>' +
+      '<span class="vsp-sm vsp-b7 vs-nh-s">' + (ok ? "Deine Sparrate reicht, " + eurN(cur - req) + " Puffer im Monat." : "Es fehlen " + eurN(req - cur) + " im Monat.") + '</span>' +
+      (own !== null && own < req ? '<span class="vs-nh-z"><b>Im Altersvorsorgedepot: ' + eurN(own) + ' Eigenanteil</b><span>den Rest legt der Staat als Zulage dazu</span></span>' : "") +
+      foot;
+  };
+  VS.heroRules = function () {
+    if (heroRule) return Promise.resolve(heroRule);
+    return VS.rules().then(function (rs) { heroRule = V.Funding.selectRule(rs, "DE-ALTERSVORSORGEDEPOT", "2027-01-01") || null; return heroRule; }).catch(function () { return null; });
   };
   VS.views.home = function (r) {
     var U = VS.U, pl = VS.state.plan, done = VS.state.planDone;
@@ -95,9 +122,7 @@
     var att = base.goalAttainment;
     var head = '<header class="vs-intro vsp-head"><a class="vsp-tile vsp-tap vsp-markt" href="#/plan">' +
       '<span class="vsp-eb">' + (done ? "Dein Plan" : "Beispielrechnung") + ' · ' + F.eur(pl.monthly) + ' im Monat</span>' +
-      '<span class="vsp-gwrap">' + VS.gauge(Math.min(100, att * 100), 260) + '<span class="vsp-gnum vsp-num">' + F.pct(att, 0) + '</span></span>' +
-      '<h1 class="vsp-lage">deiner Lücke gedeckt</h1>' +
-      '<span class="vsp-sm vsp-mut vsp-b7">' + VS.esc(VS.attText(p, base)) + '</span>' +
+      '<span class="vs-nh" id="vs-home-nh">' + VS.needHero(p, base) + '</span>' +
       '<span class="vsp-mline">' + VS.area(path, 402, 56) + '</span></a>' +
       '<p class="vsp-cap">' + VS.bsp("Beispielrechnung") + ' <span>Rechnen, verstehen, anfangen. Ohne Produktverkauf, mit amtlichen Regeln.</span></p></header>';
     /* Beispielrechnung: drei Kacheln wie „Heute im Markt“ (Zahl 34 px, Säulen; die Basis neongrün). */
@@ -118,6 +143,7 @@
     var hero = '<div class="vsp-px vsp-sect"><a class="vsp-tile vsp-tap vsp-lime" href="#/start"><span class="vsp-eb">Neu hier?</span><span class="vsp-num vsp-limet">Mit 10&nbsp;€ im Monat anfangen</span><span class="vsp-sm vsp-b7">6 Fragen, 3 Minuten. Mit Beispielrechnung, ETF und Förderung.</span><span class="vsp-btn vsp-btn--bk">Los geht’s</span></a></div>';
     var funding = '<section id="vs-home-fd">' + VS.sh("Was der Staat ab 2027 dazulegt", "#/foerderung", "Förderung") + '<div class="vsp-px vsp-today"><div class="vsp-tile vsp-stat"><span class="vsp-num">…</span></div><div class="vsp-tile vsp-stat"><span class="vsp-num">…</span></div><div class="vsp-tile vsp-stat"><span class="vsp-num">…</span></div></div></section>';
     var etfs = '<section id="vs-home-world">' + VS.sh("Die großen Indizes", "#/etfs", "Alle ETFs") + '<div class="vsp-px"><div class="vsp-tile vsp-list"><div class="vs-loading">ETF-Verzeichnis wird geladen …</div></div></div></section>';
+    if (!heroRule) VS.heroRules().then(function (rl) { var el = document.getElementById("vs-home-nh"); if (rl && el) el.innerHTML = VS.needHero(p, base); });
     var root = VS.render(head + calc + way + hero + funding + etfs,
       { dm: [["Beispielrechnung", "Planer-Formel mit " + (done ? "deinen gespeicherten Angaben" : "Standardannahmen") + ": " + F.eur(pl.monthly) + " im Monat, " + F.eur(pl.start) + " Startvermögen, Kosten " + F.pct(pl.cost, 2) + ", Inflation " + F.pct(pl.inflation, 1) + ", Szenarien 3 / 5 / 7 % pro Jahr vor Kosten. Heutige Kaufkraft: was das Geld nach Inflation heute wert wäre. Der Bogen zeigt, welchen Teil der Lücke zwischen Rente und Wunsch das Vermögen im mittleren Szenario deckt; die Fläche den Verlauf bis zum Rentenbeginn. Keine Prognose."]] });
 
@@ -160,8 +186,8 @@
     var nf = function (v) { return Number(v).toLocaleString("de-DE"); };
     /* App-Konzept 2: Kopfkachel wie der Start (Bogen = Zielerreichung im mittleren Szenario, Fläche = Vermögensverlauf),
        darunter die Angaben als Regler in einer Kachel; alles Weitere in den Bausteinen des Prototyps. */
-    var root = VS.render('<header class="vs-intro vsp-head"><div class="vsp-tile vsp-markt" id="vs-plan-head"><span class="vsp-eb">Wie viel muss ich sparen? · Beispiel</span>' +
-      '<span class="vsp-gwrap" id="vs-plan-g"></span><h1 class="vsp-lage">deiner Lücke gedeckt</h1><span class="vsp-sm vsp-mut vsp-b7" id="vs-plan-gs"></span><span class="vsp-mline" id="vs-plan-gl"></span></div>' +
+    var root = VS.render('<header class="vs-intro vsp-head"><div class="vsp-tile vsp-markt" id="vs-plan-head"><span class="vsp-eb">Wie viel muss ich sparen?</span>' +
+      '<span class="vs-nh" id="vs-plan-g"></span><span class="vsp-mline" id="vs-plan-gl"></span></div>' +
       '<p class="vsp-cap">' + VS.bsp("Beispielrechnung") + ' <span>Fünf Angaben, drei Beispiele. In heutiger Kaufkraft gerechnet.</span></p></header>' +
       (sp && !VS.state.planDone ? '<div class="vu-box vu-box--line vs-row-sb" style="margin-top:14px"><span class="vu-sm">Dein Sparplan aus dem 10-Euro-Ablauf: <b>' + F.eur(sp.amount) + ' im Monat</b>, ' + esc(sp.index) + '.</span><button type="button" class="vu-btn vu-btn--sm" id="vs-take-sp">Als Sparrate nehmen</button></div>' : "") +
       VS.sh("Deine Angaben") + '<form class="vu-box vs-sliders" id="vs-plan-form" novalidate>' + SLIDERS.map(function (s) { return VS.slider(s[0], s[1], pl[s[0]], { unit: s[2], min: s[3], max: s[4], step: s[5], fmt: nf }); }).join("") + '</form>' +
@@ -276,8 +302,8 @@
     var num = function (v) { return F.eurK(v).replace(" Tsd. €", "").replace(" Mio. €", "").replace(" €", ""); };
     var head = document.getElementById("vs-plan-head");
     if (head) {
-      head.querySelector("#vs-plan-g").innerHTML = VS.gauge(Math.min(100, base.goalAttainment * 100), 260) + '<span class="vsp-gnum vsp-num">' + F.pct(base.goalAttainment, 0) + '</span>';
-      head.querySelector("#vs-plan-gs").textContent = VS.attText(p, base);
+      head.querySelector("#vs-plan-g").innerHTML = VS.needHero(p, base);
+      if (!heroRule) VS.heroRules().then(function (rl) { if (rl && document.getElementById("vs-plan-g")) document.getElementById("vs-plan-g").innerHTML = VS.needHero(VS.currentPlan(), VS.currentPlan().scenarios[1]); });
       head.querySelector("#vs-plan-gl").innerHTML = VS.area(paths[0].points.map(function (q) { return q[1]; }), 402, 56);
     }
     /* Ergebnis: Urteil und zwei Kacheln mit Zahl (Prototyp „Heute im Markt“). */

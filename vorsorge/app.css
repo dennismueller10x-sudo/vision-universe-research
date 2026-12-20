@@ -1338,3 +1338,18 @@ html:not([data-theme=dark]) body.vs .vs-mod.vu-box--ink .vu-ltag{color:#101318}
 .vs-zl-r .num:last-child{text-align:right}
 .vs-zl-r.is-on{background:var(--vsp-lime,#c8f531);color:#000;font-weight:800}
 .vs-zl-r.is-on .vsp-mut{color:#000}
+
+/* Kopfkachel „Wie viel muss ich sparen?“ (Owner 20.12.2026): nötige Sparrate statt Zielprozent */
+.vs-nh{display:flex;flex-direction:column;align-items:center;width:100%;margin-top:10px}
+body.vs .vs-nh-n{font-size:64px;line-height:1;letter-spacing:-.04em;color:var(--vsp-lc)}
+body.vs .vs-nh-h{font-size:24px;margin:6px 0 14px}
+.vs-nh-bars{display:flex;flex-direction:column;gap:10px;width:100%;text-align:left}
+.vs-nh-b{display:block}
+.vs-nh-bl{display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin-bottom:4px}
+.vs-nh-bt{display:block;height:10px;border-radius:99px;background:var(--vsp-track)}
+.vs-nh-bt i{display:block;height:100%;border-radius:99px;background:var(--vsp-mut)}
+.vs-nh-bt i.is-hi{background:var(--vsp-lc)}
+.vs-nh-s{margin-top:12px}
+.vs-nh-z{display:flex;flex-direction:column;gap:2px;margin-top:12px;padding:10px 14px;border-radius:14px;background:var(--vsp-lime);color:#000;font-size:14px;width:100%}
+.vs-nh-z span{font-size:12px;font-weight:600}
+.vs-nh-f{margin-top:12px}
