@@ -12,9 +12,14 @@
      Fiscal.ai über discover/engines/fiscal-fundamentals.js und fundamental-projection.js).
 
    Identität kommt aus den Zeilen (securityId, ticker), nie aus einer eigenen Bildung (ADR-001).
-   Gerechnet wird nur der Vergleich mit dem Leitindex: Durchschnitt der Kursveränderung aller
-   Werte des Index im Universum, gleich gewichtet. Das ist ausdrücklich NICHT der Indexstand
-   (für den DAX selbst liegen keine Indexdaten vor) und wird so beschriftet.
+   Vergleichsindex (Owner 20.12.2026, „Vergleichsindex wäre der dax“): der DAX über den ETF-Proxy
+   iShares Core DAX (EXS1, discover/data/europe/benchmark/dax.json, scripts/marketstack/europe-benchmark.mjs),
+   gerechnet mit derselben Funktion wie die Aktienseite (discover/engines/europe-detail.js#benchmarkComparison,
+   Renditen des Proxys mit #metricsFromCloses). Der Screener-Bau legt das Ergebnis je Zeile ab (row.dax,
+   daxComparison unten); KI und Insights lesen es von dort, die Aktienseite rechnet es mit derselben
+   Funktion auf denselben Euro-Schlüssen – eine Zahl. Nur wenn dax.json fehlt, bleibt der Ersatz:
+   Durchschnitt der Kursveränderung aller Werte des nationalen Leitindex im Universum, gleich gewichtet,
+   ausdrücklich NICHT der Indexstand und so beschriftet.
    Fehlt etwas, steht es in `missing` und die Oberfläche schreibt „keine Daten“.
    ========================================================================= */
 (function (root, factory) {
@@ -25,7 +30,7 @@
   root.VUCore.EuropeStockBrief = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';
-  var VERSION = 'europe-stock-brief-1.0.0';
+  var VERSION = 'europe-stock-brief-1.1.0';
   var DE_INDEXES = ['DAX', 'MDAX', 'SDAX', 'TecDAX'];
   /* Nationale Leitindizes; deutsche Werte (DAX-Familie oder Sitz DE) vergleichen mit dem DAX. */
   var LEADING = ['DAX', 'SMI', 'CAC 40', 'AEX', 'FTSEMIB', 'FTSE 100', 'IBEX 35', 'BEL 20', 'ATX', 'OMXS30', 'OMXC25', 'OMXH25', 'OBX', 'PSI', 'ISEQ 20', 'EURO STOXX 50'];
@@ -110,6 +115,41 @@
     return out;
   }
 
+  var DAX_PROXY = 'iShares Core DAX UCITS ETF (EXS1)';
+  function r2(v) { return num(v) === null ? null : Math.round(v * 100) / 100; }
+  /**
+   * DAX-Vergleich einer Aktie, genau wie die Aktienseite (discover/engines/europe-product.js -> europe-detail.js#enrich):
+   * benchmarkComparison(Schlüsse der Aktie in Euro, Schlüsse des DAX-Proxys). Dazu die Rendite des Proxys bis zum
+   * letzten Schluss der Aktie (metricsFromCloses, dieselbe Stichtagsregel). Werte in Prozentpunkten wie die Kursspalten;
+   * rel* = exp(relative Stärke) - 1, so wie die Aktienseite „Gegenüber dem DAX … in 12 Monaten“ schreibt.
+   * @param {Array} points Schlüsse der Aktie (aufsteigend, Euro), @param {object} daxDoc dax.json, @param {object} Detail VUDiscover.EuropeDetail
+   * @returns {object|null} null, wenn Reihe, Proxy oder Rechenfunktion fehlt
+   */
+  function daxComparison(points, daxDoc, Detail) {
+    if (!Detail || typeof Detail.benchmarkComparison !== 'function' || typeof Detail.metricsFromCloses !== 'function') return null;
+    if (!daxDoc || daxDoc.benchmark !== 'DAX' || !Array.isArray(daxDoc.points) || !daxDoc.points.length || !Array.isArray(points) || points.length < 2) return null;
+    var last = String(points[points.length - 1][0]).slice(0, 10);
+    var cmp = Detail.benchmarkComparison(points, daxDoc.points);
+    var own = Detail.metricsFromCloses(daxDoc.points.filter(function (p) { return p[0] <= last; })).metrics;
+    var rel = function (k) { return num(cmp.metrics[k]) === null ? null : r2((Math.exp(cmp.metrics[k]) - 1) * 100); };
+    var pct = function (k) { return num(own[k]) === null ? null : r2(own[k] * 100); };
+    return { asOf: daxDoc.to || null, r1m: pct('return1M'), r3m: pct('return3M'), r6m: pct('return6M'), r1y: pct('return12M'),
+      rel1m: rel('relativeStrength1M'), rel3m: rel('relativeStrength3M'), rel6m: rel('relativeStrength6M'), rel1y: rel('relativeStrength12M'),
+      beta1y: num(cmp.metrics.beta1Y) };
+  }
+  /** Vergleich über den DAX-Proxy aus der Zeile (row.dax, vom Screener-Bau); null, wenn er fehlt. */
+  function daxReference(row) {
+    var d = row && row.dax;
+    if (!d || typeof d !== 'object') return null;
+    var out = { index: 'DAX', kind: 'DAX_ETF_PROXY', proxy: DAX_PROXY, asOf: d.asOf || null,
+      method: 'DAX über den ETF ' + DAX_PROXY + ', gleiche Rechnung wie die Aktienseite' };
+    ['r1m', 'r3m', 'r6m', 'r1y', 'rel1m', 'rel3m', 'rel6m', 'rel1y'].forEach(function (k) { out[k] = num(d[k]); });
+    out.beta1y = num(d.beta1y);
+    out.available = out.r1y !== null || out.r1m !== null || out.rel1y !== null;
+    if (!out.available) out.reason = MISSING_TEXT;
+    return out;
+  }
+
   /** Geschäftszahlen aus der Aktiendatei (Form der US-Aktiendatei, Quelle Fiscal.ai). */
   function fundamentals(doc) {
     var g = doc && doc.geschaeftszahlen, f = doc && doc.fundamentals;
@@ -156,7 +196,7 @@
     if (num(row.price) === null) missing.push('Schlusskurs');
     ['r1m', 'r1y'].forEach(function (k) { if (num(row[k]) === null) missing.push(k === 'r1m' ? 'Kursveränderung 1 Monat' : 'Kursveränderung 1 Jahr'); });
     if (!fund.available) missing.push('Geschäftszahlen');
-    var ref = reference(rows, refIndex);
+    var ref = daxReference(row) || reference(rows, refIndex);
     if (!ref.available) missing.push('Indexvergleich');
     return {
       version: VERSION, region: 'EUROPE', securityId: row.securityId, ticker: row.ticker, name: row.name, isin: row.isin || null,
@@ -187,7 +227,7 @@
   function dateDe(iso) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || '')); return m ? m[3] + '.' + m[2] + '.' + m[1] : ''; }
   /** Kurzname für Sätze: Rechtsform weg, GROSSSCHREIBUNG des Katalogs als Eigenname (DEUTSCHE BANK -> Deutsche Bank, Kürzel bis 3 Buchstaben bleiben). */
   function shortName(n) {
-    var s = String(n || '').replace(/\s+(SE|AG)\s*&\s*Co\.?\s*KGaA$/i, '').replace(/\s+(Aktiengesellschaft|AG|SE|KGaA|N\.V\.|S\.A\.|SA|plc|ASA|AB|A\/S|Oyj)\.?$/i, '').trim();
+    var s = String(n || '').replace(/\s+(SE|AG)\s*&\s*Co\.?\s*KGaA$/i, '').replace(/\s+Kommanditgesellschaft auf Aktien$/i, '').replace(/\s+(Aktiengesellschaft|AG|SE|KGaA|N\.V\.|S\.A\.|SA|plc|ASA|AB|A\/S|Oyj)\.?$/i, '').trim();
     if (s === s.toUpperCase()) s = s.split(' ').map(function (w) { return w.length > 3 ? w.charAt(0) + w.slice(1).toLowerCase() : w; }).join(' ');
     return s;
   }
@@ -202,7 +242,10 @@
       : 'Für ' + name + ' liegt kein geprüfter Schlusskurs vor.');
     if (b.r1m !== null || b.r1y !== null) out.push('Kursveränderung: ' + pp(b.r1m) + ' in einem Monat, ' + pp(b.r1y) + ' in einem Jahr.');
     var r = b.reference;
-    if (r && r.available && (r.r1y !== null || r.r1m !== null)) out.push('Zum Vergleich die ' + r.index + '-Werte im Schnitt: ' + pp(r.r1m) + ' in einem Monat, ' + pp(r.r1y) + ' in einem Jahr.');
+    if (r && r.available && r.kind === 'DAX_ETF_PROXY') {
+      if (r.r1m !== null || r.r1y !== null) out.push('Zum Vergleich der DAX (über den ETF EXS1): ' + pp(r.r1m) + ' in einem Monat, ' + pp(r.r1y) + ' in einem Jahr.');
+      if (r.rel1y !== null) out.push('Gegenüber dem DAX ' + pp(r.rel1y) + ' in 12 Monaten' + (r.beta1y !== null ? ', Beta ' + de(r.beta1y, 2) : '') + '.');
+    } else if (r && r.available && (r.r1y !== null || r.r1m !== null)) out.push('Zum Vergleich die ' + r.index + '-Werte im Schnitt: ' + pp(r.r1m) + ' in einem Monat, ' + pp(r.r1y) + ' in einem Jahr.');
     else if (r && r.index) out.push('Vergleich mit dem ' + r.index + ': ' + MISSING_TEXT + '.');
     var f = b.fundamentals;
     if (f && f.available) {
@@ -214,5 +257,5 @@
   }
 
   return { VERSION: VERSION, MISSING_TEXT: MISSING_TEXT, VENUE: VENUE, venue: venue, LEADING: LEADING, fold: fold, indexRows: indexRows, resolve: resolve, referenceIndex: referenceIndex,
-    reference: reference, fundamentals: fundamentals, brief: brief, sentences: sentences, money: money, pp: pp, share: share, dateDe: dateDe, shortName: shortName };
+    reference: reference, daxComparison: daxComparison, daxReference: daxReference, DAX_PROXY: DAX_PROXY, fundamentals: fundamentals, brief: brief, sentences: sentences, money: money, pp: pp, share: share, dateDe: dateDe, shortName: shortName };
 });

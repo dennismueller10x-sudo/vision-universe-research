@@ -72,6 +72,7 @@ export function followUpPrompt(question, previous) {
     supertrader: previous.supertrader && typeof previous.supertrader === "object"
       ? { strategy: String(previous.supertrader.strategy || "").slice(0, 30), mode: String(previous.supertrader.mode || "").slice(0, 10) } : null,
     chartbild: previous.chartbild === true,
+    ...(previous.universe === "EUROPE" ? { universe: "EUROPE" } : {}),
   };
   return "VORHERIGE FRAGE: " + prevQ + "\nVORHERIGE INTERPRETATION (Filter als [Feld, Operator, Wert, Wert2]): " +
     JSON.stringify(compact).slice(0, 2500) + "\nNEUE NACHRICHT (Korrektur oder Ergaenzung): " + question;
@@ -292,7 +293,7 @@ export class AskGate {
     const entry = {
       at: new Date(now).toISOString(), question, source, status, error,
       kind: result ? result.kind : null,
-      fields: result && result.query ? result.query.groups[0].filters.map((f) => f.field) : [],
+      fields: result && result.query ? result.query.groups[0].filters.map((f) => f.field) : result && result.europe ? ["universe:EUROPE", ...result.europe.filters.map((f) => f.field)] : [],
       tickers: result ? result.tickers : [],
       supertrader: result && result.supertrader ? result.supertrader.strategy : null,
       missing: result ? result.missing : [],

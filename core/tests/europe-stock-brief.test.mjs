@@ -93,3 +93,40 @@ test('Gleiche Engine im Browser: UMD unter VUCore.EuropeStockBrief, ohne Abhäng
   const ctx = { }; ctx.globalThis = ctx; vm.runInNewContext(src, ctx);
   assert.equal(typeof ctx.VUCore.EuropeStockBrief.brief, 'function');
 });
+
+/* DAX-Vergleich über den ETF-Proxy (Owner 20.12.2026): dieselbe Funktion wie die Aktienseite (europe-detail.js#benchmarkComparison). */
+const Detail = require('../../discover/engines/europe-detail.js');
+function reihe(von, tage, start, schritt) {
+  const out = []; let t = Date.parse(von + 'T00:00:00Z'), v = start;
+  while (out.length < tage) { const d = new Date(t), w = d.getUTCDay(); if (w && w < 6) { out.push([d.toISOString().slice(0, 10), Math.round(v * 1e4) / 1e4]); v *= 1 + schritt(out.length); } t += 86400000; }
+  return out;
+}
+
+test('DAX-Vergleich: aus row.dax wie die Aktienseite, sonst Ersatz mit Beschriftung; fehlt die Rechenfunktion, kein Vergleich', () => {
+  const aktie = reihe('2025-06-02', 400, 100, (i) => (i % 2 ? 0.004 : -0.002)), dax = { benchmark: 'DAX', to: '2026-12-18', points: reihe('2025-06-02', 400, 200, (i) => (i % 3 ? 0.001 : -0.001)) };
+  assert.equal(B.daxComparison(aktie, dax, {}), null, 'ohne benchmarkComparison kein Vergleich');
+  assert.equal(B.daxComparison(aktie, null, Detail), null, 'ohne dax.json kein Vergleich');
+  assert.equal(B.daxComparison(aktie, { benchmark: 'SMI', points: dax.points }, Detail), null);
+  if (typeof Detail.benchmarkComparison === 'function') {
+    const c = B.daxComparison(aktie, dax, Detail), seite = Detail.benchmarkComparison(aktie, dax.points);
+    assert.equal(c.rel1y, Math.round((Math.exp(seite.metrics.relativeStrength12M) - 1) * 1e4) / 100, 'dieselbe Zahl wie „Gegenüber dem DAX … in 12 Monaten“');
+    assert.equal(c.r1y, Math.round(Detail.metricsFromCloses(dax.points.filter((p) => p[0] <= aktie.at(-1)[0])).metrics.return12M * 1e4) / 100);
+    assert.equal(c.beta1y, seite.metrics.beta1Y);
+  }
+  /* Kurzform: row.dax hat Vorrang vor dem Ersatz, Sätze wie die Aktienseite. */
+  const mitDax = { ...rows[0], dax: { asOf: '2026-12-18', r1m: 2.1, r3m: 4, r6m: 5, r1y: 12.5, rel1m: -0.9, rel3m: 1, rel6m: 2, rel1y: 5.69, beta1y: 0.83 } };
+  const b = B.brief(mitDax, doc, rows);
+  assert.equal(b.reference.kind, 'DAX_ETF_PROXY');
+  assert.equal(b.reference.index, 'DAX');
+  assert.match(b.reference.method, /EXS1/);
+  const s = B.sentences(b).join(' ');
+  assert.match(s, /Zum Vergleich der DAX \(über den ETF EXS1\): \+2,1 % in einem Monat, \+12,5 % in einem Jahr\./);
+  assert.match(s, /Gegenüber dem DAX \+5,7 % in 12 Monaten, Beta 0,83\./);
+  assert.doesNotMatch(s, /im Schnitt/);
+  /* Nicht-deutsche Werte vergleichen ebenfalls mit dem DAX, wenn der Proxy da ist (Owner: Vergleichsindex für alle Europa-Titel). */
+  assert.equal(B.brief({ ...rows[6], dax: mitDax.dax }, null, rows).reference.index, 'DAX');
+  /* Ohne row.dax bleibt der Ersatz mit seiner Beschriftung. */
+  const ohne = B.brief(rows[0], doc, rows);
+  assert.notEqual(ohne.reference.kind, 'DAX_ETF_PROXY');
+  assert.match(ohne.reference.method, /gleich gewichtet \(nicht der Indexstand\)/);
+});
