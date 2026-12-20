@@ -50,3 +50,12 @@ test("Telefon: Desktop-Form mit Fingerzoom (overview: 2 nur aus Technical)", () 
   assert.match(chart, /function scale\(\) \{ return o\.overview > 1 && mobile\(\) && !st\.zoom \? o\.overview : 1; \}/);
   assert.match(chart, /quant-chart-1\.5\.0/);
 });
+
+test("Volumen und RSI von Anfang an, abschaltbar, mit Einordnung in Worten (Owner 20.12.2026)", () => {
+  assert.match(app, /var simple = \{[^}]*vol: true, ind: \{ rsi: true \} \};/);
+  assert.match(simple, /tog\("vol", "Volumen"\)/);
+  assert.match(simple, /if \(simple\.vol\) \{ var vp = volPane\(g, daily\);/);
+  assert.match(simple, /"überkauft \(über 70\)"/);
+  assert.match(simple, /"deutlich mehr Handel als üblich"/);
+  assert.ok(css.includes(".tc-vol--up") && css.includes(".tc-pane-word"));
+});

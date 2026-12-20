@@ -1422,7 +1422,7 @@
   /* T06: Aktienseite, Perspektive „Chart“. Einsteiger: der eine Chart mit Zonen, drei Saetze, Preise, Signale.
      Chart Studio (Kerzen, alle Schichten) ist die PRO-Ansicht unter #/chart/<T>/studio. */
   /* Klickentwurf Modul-Aktienseiten (Owner 17.11.2026): Zonen und 200-Tage-Linie sind zu Beginn eingeschaltet. */
-  var simple = { range: "1J", zones: true, trend: false, avg: true, stage: false, fib: false, ema: false, sma20: false, sma50: false, muster: true, ind: {} };
+  var simple = { range: "1J", zones: true, trend: false, avg: true, stage: false, fib: false, ema: false, sma20: false, sma50: false, muster: true, vol: true, ind: { rsi: true } };
   function stockHeadMount(host, T, name) {
     var SN = global.VUStockNavigator, SCX = global.VUCore && global.VUCore.StockContext, api = null;
     try { if (SN && SCX) api = SN.head(host, { ctx: SCX.fromUs(T, name ? { name: name } : undefined), current: "technical", name: name || null, pendingPrice: true, back: { href: "#/", label: "Technical" } }); } catch (e) { api = null; }
@@ -1850,6 +1850,8 @@
     function shortInd(c) { var m = /\(([^)]+)\)\s*$/.exec(c.name); return m && m[1].length <= 14 ? m[1] : c.name.length > 24 ? c.name.slice(0, 22) + "…" : c.name; }
     function paintExtras(layer, g, daily, plotBottom) {
       var ids = activeIds(), cat = catalog(), missing = [], paneEls = [];
+      /* Owner 20.12.2026: Volumen und RSI sind von Anfang an da (abschaltbar), damit der Chart ohne Klicks etwas sagt. */
+      if (simple.vol) { var vp = volPane(g, daily); if (vp) paneEls.push(vp); }
       ids.forEach(function (id, n) {
         var c = cat.filter(function (x) { return x.id === id; })[0]; if (!c) return;
         var r = indResult(id, daily);
@@ -1869,6 +1871,35 @@
       var box = host.querySelector(".qc-box"); if (box && panes.previousSibling !== box) box.parentNode.insertBefore(panes, box.nextSibling);
       return missing.length ? "Ohne Hoch, Tief und Volumen nicht rechenbar" + (daily ? "" : " im Wochenchart") + ": " + missing.join(", ") : "";
     }
+    /* Volumen als Balken (Tag grün/rot nach Schluss gegen Vortag), dazu der Schnitt der letzten 50 Tage bzw. 10 Wochen;
+       Kopf: letzter Wert und Verhältnis zum Schnitt in Worten. */
+    function volPane(g, daily) {
+      var src = daily ? H : W; if (!src || !src.volume || !src.volume.some(isNum)) return null;
+      var len = daily ? 50 : 10, avg = [], sum = 0, cnt = 0;
+      src.volume.forEach(function (v, i) {
+        if (isNum(v)) { sum += v; cnt++; } var old = i - len; if (old >= 0 && isNum(src.volume[old])) { sum -= src.volume[old]; cnt--; }
+        avg.push(i >= len - 1 && cnt ? sum / cnt : null);
+      });
+      var mv = byDate(src.dates, src.volume), ma = byDate(src.dates, avg), up = {};
+      src.dates.forEach(function (d, i) { if (i && isNum(src.close[i]) && isNum(src.close[i - 1])) up[gkey(d)] = src.close[i] >= src.close[i - 1]; });
+      var HH = 70, top = 14, hi = 0, last = null, lastAvg = null;
+      g.pts.forEach(function (p) { var v = mv[gkey(p.t)]; if (isNum(v)) { hi = Math.max(hi, v); last = v; lastAvg = ma[gkey(p.t)]; } });
+      if (!(hi > 0)) return null;
+      var y = function (v) { return top + (1 - v / hi) * (HH - top - 2); }, bw = Math.max(1, Math.min(6, (g.w - g.padR) / Math.max(1, g.pts.length) * 0.7));
+      var svg = svgEl("svg", { class: "tc-pane-svg tc-vol-svg", viewBox: "0 0 " + g.w + " " + HH, preserveAspectRatio: "none", role: "img", "aria-label": "Volumen" }), d = "";
+      g.pts.forEach(function (p) {
+        var k = gkey(p.t), v = mv[k]; if (!isNum(v)) return;
+        svg.appendChild(svgEl("rect", { class: "tc-vol " + (up[k] === false ? "tc-vol--dn" : "tc-vol--up"), x: (p.x - bw / 2).toFixed(1), y: y(v).toFixed(1), width: bw.toFixed(1), height: Math.max(0.5, HH - 2 - y(v)).toFixed(1) }));
+        if (isNum(ma[k])) d += (d ? "L" : "M") + p.x.toFixed(1) + " " + y(ma[k]).toFixed(1) + " ";
+      });
+      if (d) svg.appendChild(svgEl("path", { class: "tc-vol-avg", d: d.trim(), fill: "none", "vector-effect": "non-scaling-stroke" }));
+      var ratio = isNum(last) && lastAvg > 0 ? last / lastAvg : null;
+      var word = !isNum(ratio) ? "" : ratio >= 1.5 ? "deutlich mehr Handel als üblich" : ratio >= 1.1 ? "etwas mehr Handel als üblich" : ratio > 0.9 ? "üblicher Handel" : "weniger Handel als üblich";
+      var fmt = function (v) { return v >= 1e9 ? M.num(v / 1e9, 1) + " Mrd." : v >= 1e6 ? M.num(v / 1e6, 1) + " Mio." : M.num(v / 1e3, 0) + " Tsd."; };
+      return el("div", { class: "tc-pane-box", "data-ind": "volumen" }, [el("div", { class: "tc-pane-h" }, [el("b", { text: "Volumen" }), el("span", { class: "num", text: isNum(last) ? fmt(last) + (isNum(ratio) ? " · " + M.num(ratio, 1) + "× Schnitt " + (daily ? "50 Tage" : "10 Wochen") : "") : "–" }),
+        word ? el("span", { class: "tc-pane-word", text: word }) : null,
+        el("button", { type: "button", class: "tc-pane-x", "aria-label": "Volumen ausblenden", text: "×", onclick: function () { simple.vol = false; syncTogs(); draw(); } })]), svg]);
+    }
     /* Feste Skalen mit den ueblichen Marken fuer begrenzte Oszillatoren. */
     var FIXED = { rsi: [0, 100, [30, 70]], mfi: [0, 100, [20, 80]], stochastic: [0, 100, [20, 80]], stochRsi: [0, 100, [20, 80]], stochFast: [0, 100, [20, 80]],
       connorsRsi: [0, 100, [10, 90]], ultimateOscillator: [0, 100, [30, 70]], williamsR: [-100, 0, [-80, -20]], cmo: [-100, 100, [-50, 50]], aroon: [0, 100, [30, 70]] };
@@ -1887,7 +1918,10 @@
         g.pts.forEach(function (p) { var v = mp.m[gkey(p.t)]; if (isNum(v)) { d += (d ? "L" : "M") + p.x.toFixed(1) + " " + y(v).toFixed(1) + " "; if (!q) last = v; } });
         if (d) svg.appendChild(svgEl("path", { d: d.trim(), fill: "none", stroke: q ? "#6e6e6e" : color, "stroke-width": q ? 1.1 : 1.6, "stroke-dasharray": q ? "3 2" : "", "vector-effect": "non-scaling-stroke" }));
       });
+      /* RSI in Worten (dieselben Marken 30/70 wie „Schwung“ in den drei Sätzen). */
+      var rsiWord = c.id === "rsi" && isNum(last) ? (last >= 70 ? "überkauft (über 70)" : last <= 30 ? "überverkauft (unter 30)" : last >= 50 ? "Schwung eher nach oben" : "Schwung eher nach unten") : "";
       return el("div", { class: "tc-pane-box", "data-ind": c.id }, [el("div", { class: "tc-pane-h" }, [el("b", { text: shortInd(c) }), el("span", { class: "num", text: isNum(last) ? M.num(last, Math.abs(last) < 10 ? 2 : 1) : "–" }),
+        rsiWord ? el("span", { class: "tc-pane-word", text: rsiWord }) : null,
         el("button", { type: "button", class: "tc-pane-x", "aria-label": c.name + " ausblenden", text: "×", onclick: function () { simple.ind[c.id] = false; syncActive(); draw(); } })]), svg]);
     }
     /* Fenster „Indikatoren“: alle Katalogeintraege nach Familie, Suche, Schalter. */
@@ -2275,12 +2309,12 @@
       put(host, widget.node);
     });
     function tog(key, label) { return el("button", { type: "button", class: "vu-chip", "data-layer": key, "aria-pressed": String(simple[key]), text: label, onclick: function (ev) { simple[key] = !simple[key]; ev.currentTarget.setAttribute("aria-pressed", String(simple[key])); draw(); } }); }
-    var togs = el("div", { class: "vu-chips tc-togs" }, [tog("muster", "Formationen"), tog("zones", "Zonen"), tog("trend", "Trendlinie"), tog("sma20", "20-Tage-Linie"), tog("sma50", "50-Tage-Linie"),
+    var togs = el("div", { class: "vu-chips tc-togs" }, [tog("muster", "Formationen"), tog("vol", "Volumen"), tog("zones", "Zonen"), tog("trend", "Trendlinie"), tog("sma20", "20-Tage-Linie"), tog("sma50", "50-Tage-Linie"),
       tog("stage", "150-Tage-Linie"), tog("avg", "200-Tage-Linie"), tog("ema", "EMA-Bänder"), tog("fib", "Fibonacci"),
       el("button", { type: "button", class: "vu-chip vu-chip--lime tc-ind-open", "aria-haspopup": "dialog", onclick: openIndicators }, ["+ Indikatoren (" + catalog().length + ")"])]);
     function syncTogs() { Array.prototype.forEach.call(togs.querySelectorAll("[data-layer]"), function (b) { b.setAttribute("aria-pressed", String(!!simple[b.getAttribute("data-layer")])); }); }
     /* „Chart erklären“ (engine/chart-explain.js): sieben Schritte, je Schritt nur die passende Ebene im Chart. */
-    var LAYER_KEYS = ["muster", "zones", "trend", "sma20", "sma50", "avg", "stage", "ema", "fib"], guide = { data: null, i: 0, saved: null };
+    var LAYER_KEYS = ["muster", "vol", "zones", "trend", "sma20", "sma50", "avg", "stage", "ema", "fib"], guide = { data: null, i: 0, saved: null };
     var guideHost = el("section", { class: "tc-guide", "aria-live": "polite", "aria-label": "Chart erklären" });
     function setLayers(only) { LAYER_KEYS.forEach(function (k) { simple[k] = k === only; }); syncTogs(); draw(); }
     function activeFormation() {
@@ -2378,6 +2412,7 @@
       X.st.frozenSince ? null : zoneCard(lv, S.close[t], sh), bh[0], bh[1], verlauf, sh("Kapitel"), chapters, foot]);
     /* Indikator-Fenster direkt unter dem Chart, aktive Indikatoren unter den Chips (Owner 18.11.2026). */
     if (togs.parentNode) togs.parentNode.insertBefore(activeHost, togs.nextSibling);
+    syncActive();
     /* „Diese Aktie in anderen Modulen“ steht wie im Entwurf vor der Fußzeile. */
     if (X.head && X.head.others && X.head.others.place) X.head.others.place(body, foot);
   }
