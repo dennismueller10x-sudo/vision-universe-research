@@ -1,0 +1,63 @@
+name: Quant Europa (Kursfaktoren und Supertrader-Schattenlauf)
+
+# Quant Europa: Eignung je Titel und Momentum/Risiko in der Grundgesamtheit EUROPE mit dem DAX als Vergleichsindex
+# (scripts/quant/build-europe-quant.mjs -> quant/data/product/europe-quant-v1.json, Seite /quant/europa/).
+# Supertrader Europa: Schattenlauf der unveraenderten Erkenner auf denselben Titeln (scripts/supertrader/europe-shadow-run.mjs).
+# Der Pruefbericht geht nur als Lauf-Artefakt heraus, nie ins Repository und auf keine Seite: Europa ist bis zur
+# Validierung intern, und Aussagen ueber Wertentwicklung brauchen die Owner-Freigabe.
+# Kein Anbieteraufruf, kein Schluessel. Ausloeser: nach jedem Lauf, der die Europa-Reihen aendert, oder von Hand.
+
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows:
+      - "Europe Discover Close refresh"
+      - "Europa-Kursluecken (Fiscal.ai)"
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: quant-europe-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Spitze des Zweigs, nicht der Ausloese-Commit (ADR-005)
+          ref: ${{ github.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Tests Quant Europa und Schattenlauf
+        run: node --test quant/tests/europe-quant.test.mjs scripts/supertrader/tests/europe-shadow-run.test.mjs
+      - name: Quant Europa erzeugen
+        run: node scripts/quant/build-europe-quant.mjs --out quant/data/product
+      - name: Supertrader Europa Schattenlauf (intern)
+        run: node scripts/supertrader/europe-shadow-run.mjs --out "$RUNNER_TEMP/europe-shadow"
+      - name: Pruefbericht als Lauf-Artefakt
+        uses: actions/upload-artifact@v4
+        with:
+          name: supertrader-europe-shadow
+          path: ${{ runner.temp }}/europe-shadow/europe-shadow-report.json
+          retention-days: 30
+      - name: Commit, wenn sich der Stand geaendert hat
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- quant/data/product/europe-quant-v1.json && git ls-files --error-unmatch quant/data/product/europe-quant-v1.json >/dev/null 2>&1; then
+            echo "Quant Europa unveraendert."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add quant/data/product/europe-quant-v1.json
+          git commit -m "Quant Europa: Kursfaktoren aktualisiert (automatischer Lauf)"
+          scripts/ci/push-with-retry.sh "${GITHUB_REF_NAME}"

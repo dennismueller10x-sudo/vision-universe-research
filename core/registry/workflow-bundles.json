@@ -290,6 +290,10 @@
    "bundle": "pipeline-daily",
    "ausnahme": "Wird per workflow_call eingebunden und pipeline-daily selbst hoert auf seinen Namen; der Generator buendelt keinen workflow_call."
   },
+  "quant-europe.yml": {
+   "bundle": "pipeline-daily",
+   "ausnahme": "Hoert per workflow_run auf den Europa-Tagesrefresh und die Lueckenfuellung; als Teil von pipeline-daily liefe er vor den Europa-Reihen, die er liest."
+  },
   "quant-ci.yml": {
    "bundle": "ci",
    "ausnahme": "Die eingefrorene Quant-Evidenz (docs/quant-recovery/v8, v9) nennt die manuellen V8-Archiv-Jobs dieser Datei als Zugangsweg und fuehrt ihren Hash."
