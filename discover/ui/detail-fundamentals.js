@@ -111,6 +111,14 @@
     }
     return aus;
   }
+  /* Der Boersenwert steht in der Kurswaehrung (valuation.marketCap.currency), nicht in der Berichtswaehrung der Datei
+     (AstraZeneca: Bericht USD, Boersenwert GBP). Fuer diese eine Zeile gilt sie als Quelle. */
+  function inKurswaehrung(waehrung, f) {
+    if (!waehrung || !rahmen.quelle) return f();
+    var alt = rahmen.quelle;
+    rahmen.quelle = waehrung;
+    try { return f(); } finally { rahmen.quelle = alt; }
+  }
   function nativeWaehrung(unit) {
     if (rahmen.quelle && unit !== "shares") return rahmen.quelle;
     return (typeof unit === "string" && unit.indexOf("/") > 0) ? unit.split("/")[0] : (unit || "USD");
@@ -703,13 +711,14 @@
        genau dieser Tag; ohne ihn bleibt die Zeile in Originalwaehrung. */
     var bewertungsTag = f.asOf || null;
     var stichtag = bewertungsTag ? { end: bewertungsTag, start: null } : null;
+    var kursW = v.marketCap && v.marketCap.currency || null;
     var weitere = [
-      v.marketCap ? { label: "Marktwert", wert: geld(v.marketCap.value, "USD", stichtag, null, "MARKET_PRICE"),
+      v.marketCap ? { label: "Marktwert", wert: inKurswaehrung(v.marketCap.currency, function () { return geld(v.marketCap.value, v.marketCap.currency || "USD", stichtag, null, "MARKET_PRICE"); }),
                       zusatz: "Kurs × " + geld(v.marketCap.shares, "shares") + " Aktien" } : null,
       v.pe ? { label: "Gewinn je Aktie (" + v.pe.basis + ")",
-               wert: geld(v.pe.eps, "USD/shares", stichtag, null, "MARKET_PRICE"), zusatz: null } : null,
+               wert: inKurswaehrung(kursW, function () { return geld(v.pe.eps, "USD/shares", stichtag, null, "MARKET_PRICE"); }), zusatz: null } : null,
       isNum(v.price) ? { label: "Kurs der Rechnung",
-                         wert: geld(v.price, "USD/shares", stichtag, null, "MARKET_PRICE"),
+                         wert: inKurswaehrung(kursW, function () { return geld(v.price, "USD/shares", stichtag, null, "MARKET_PRICE"); }),
                          zusatz: "Stand " + (bewertungsTag || "") } : null
     ].filter(Boolean);
     if (weitere.length) {

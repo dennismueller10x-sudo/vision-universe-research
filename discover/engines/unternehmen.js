@@ -365,6 +365,9 @@
     /* Nur wo sie den Grund traegt: Titel mit US-Berichten bleiben Byte fuer
        Byte, wie sie waren. */
     if (fremd && waehrung && waehrung !== preisWaehrung) ergebnis.berichtswaehrung = waehrung;
+    /* Europa (20.12.2026): die Berichtswaehrung steht immer dran, auch wenn sie der Kurswaehrung gleicht. Sonst las die
+       Aktienseite (discover/ui/detail.js, "sonst Euro") Lonza-Zahlen in CHF als Euro. US (ohne opt.preisWaehrung): unveraendert. */
+    else if (opt.preisWaehrung && waehrung) ergebnis.berichtswaehrung = waehrung;
     return ergebnis;
   }
 

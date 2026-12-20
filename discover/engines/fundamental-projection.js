@@ -17,7 +17,7 @@
   const Unternehmen = isNode ? require("./unternehmen.js") : global.VUDiscover.Unternehmen;
   const Contract = isNode ? require("./contract.js") : global.VUDiscover.Contract;
   const isNum = (x) => typeof x === "number" && Number.isFinite(x);
-  const VERSION = "fundamental-projection-1.0.0";
+  const VERSION = "fundamental-projection-1.1.0";
 
 /* AKTIENBASIS DER BEWERTUNG
 
@@ -121,7 +121,12 @@ function shareBasis(model, preis, avgDollarVolume, splits, opts) {
   const o = opts || {};
   const priceCurrency = o.priceCurrency || "USD";
   const currency = model.units && (model.units.revenue || model.units.net_income || model.units.stockholders_equity || model.units.total_assets) || null;
-  if (currency && currency !== priceCurrency) return { ok: false, reason: ({ USD: "NON_USD_REPORTING" })[priceCurrency] || "REPORTING_CURRENCY_MISMATCH", currency };
+  /* Heimatnotierung (foreignCheck false, Europa 20.12.2026): die gemeldeten Aktien SIND die gehandelten Aktien, der
+     Boersenwert (Kurs x Aktien) braucht die Berichtswaehrung nicht. AstraZeneca und HSBC berichten in USD und notieren
+     in London: Boersenwert in GBP, Kennzahlen gegen Gewinn und Umsatz nur mit einem belegten Wechselkurs (valuationOf).
+     Eine US-Zweitnotierung (ADR, Verhaeltnis unbekannt) bleibt zurueckgehalten wie bisher. */
+  const fremd = !!(currency && currency !== priceCurrency);
+  if (fremd && o.foreignCheck !== false) return { ok: false, reason: ({ USD: "NON_USD_REPORTING" })[priceCurrency] || "REPORTING_CURRENCY_MISMATCH", currency };
   const gemeldet = currentShares(model, splits);
   if (!gemeldet) return { ok: false, reason: "NO_CURRENT_SHARE_COUNT" };
   const aktien = splitBestaetigt(model, gemeldet, splits) || gemeldet;
@@ -131,9 +136,10 @@ function shareBasis(model, preis, avgDollarVolume, splits, opts) {
   if (foreign && (turnover === null || turnover < SHARE_BASIS.foreignMinTurnover)) return { ok: false, reason: "FOREIGN_FILER", aktien };
   if (mcap > SHARE_BASIS.maxMarketCap || (turnover !== null && (turnover < SHARE_BASIS.minTurnover || turnover > SHARE_BASIS.maxTurnover)))
     return { ok: false, reason: "IMPLAUSIBLE_SHARE_BASIS", aktien };
-  return { ok: true, aktien, currency: currency || priceCurrency };
+  return { ok: true, aktien, currency: fremd ? priceCurrency : (currency || priceCurrency), reportingCurrency: fremd ? currency : null };
 }
 
+const FX_MIN_PE = 3;
 function valuationOf(model, g, preis, avgDollarVolume, splits, opts) {
   const out = { available: false, basis: g.basis || null };
   if (!isNum(preis) || preis <= 0) { out.reason = "NO_PRICE"; return out; }
@@ -149,14 +155,46 @@ function valuationOf(model, g, preis, avgDollarVolume, splits, opts) {
   }
   const aktien = basis.aktien;
   out.marketCap = { value: preis * aktien.v, shares: aktien.v, sharesFy: aktien.fy, sharesEnd: aktien.end };
+  /* Waehrung des Boersenwerts = Waehrung des Kurses (nur wenn der Aufrufer sie nennt; US-Dateien bleiben byte-gleich). */
+  if (opts && opts.priceCurrency) out.marketCap.currency = basis.currency;
   if (aktien.splitFaktor) { out.marketCap.splitFaktor = aktien.splitFaktor; out.marketCap.splitTag = aktien.splitTag; }
-  if (isNum(g.umsatzTTM) && g.umsatzTTM > 0) out.ps = { value: (preis * aktien.v) / (g.umsatzTTM * M), basis: g.basis, period: g.zeitraum, calculation: "Kurs x Aktien / Umsatz (" + g.basis + ")" };
+  /* Berichtswaehrung ungleich Kurswaehrung (Heimatnotierung): Gewinn, Umsatz und Cashflow werden mit EINEM belegten Kurs
+     des Bewertungstags in die Kurswaehrung umgerechnet (opts.fx: { rate, from, to, date, source }). Ohne ihn: nur der
+     Boersenwert, die Kennzahlen bleiben mit Grund zurueckgehalten - nie Pfund gegen Dollar geteilt. */
+  let k = 1;
+  if (basis.reportingCurrency) {
+    const fx = opts && opts.fx;
+    if (fx && isNum(fx.rate) && fx.rate > 0 && fx.from === basis.reportingCurrency && fx.to === basis.currency) {
+      k = fx.rate;
+      out.fx = { from: fx.from, to: fx.to, rate: fx.rate, date: fx.date || null, source: fx.source || null };
+    } else {
+      out.marketCapOnly = true;
+      out.peReason = out.psReason = "REPORTING_CURRENCY_MISMATCH";
+      out.available = true;
+      out.price = preis;
+      return out;
+    }
+  }
+  const fxNote = k !== 1 ? ", " + basis.reportingCurrency + " in " + basis.currency + " zum Kurs vom " + (out.fx.date || "Bewertungstag") : "";
+  if (isNum(g.umsatzTTM) && g.umsatzTTM > 0) out.ps = { value: (preis * aktien.v) / (g.umsatzTTM * M * k), basis: g.basis, period: g.zeitraum, calculation: "Kurs x Aktien / Umsatz (" + g.basis + fxNote + ")" };
   const fcf = (model.ttm.free_cash_flow && isNum(model.ttm.free_cash_flow.v)) ? { v: model.ttm.free_cash_flow.v, basis: "TTM", through: model.ttm.free_cash_flow.through }
             : (model.annual.free_cash_flow && model.annual.free_cash_flow.length) ? Object.assign({ basis: "FY" }, model.annual.free_cash_flow[model.annual.free_cash_flow.length - 1]) : null;
-  if (fcf) out.fcfYield = { value: fcf.v / (preis * aktien.v), basis: fcf.basis, through: fcf.through || null, fy: fcf.fy || null, calculation: "Free Cashflow (" + fcf.basis + ") / (Kurs x Aktien)" };
-  if (g.kgvStatus === "CALCULATED" && isNum(g.kgv)) out.pe = { value: g.kgv, basis: g.basis, eps: g.gewinnJeAktie, period: g.zeitraum, calculation: "Kurs / Gewinn je Aktie (" + g.basis + ")" };
+  if (fcf) out.fcfYield = { value: fcf.v * k / (preis * aktien.v), basis: fcf.basis, through: fcf.through || null, fy: fcf.fy || null, calculation: "Free Cashflow (" + fcf.basis + fxNote + ") / (Kurs x Aktien)" };
+  /* Mit Wechselkurs, oder wenn der Kompaktblock nur wegen der Notierungseinheit zurueckhielt (GBX gegen GBP, Reindex
+     einer Datei von vor dem 20.12.2026): KGV aus dem Gewinn je Aktie. */
+  if (k !== 1 || (g.kgvStatus === "REPORTING_CURRENCY_MISMATCH" && !basis.reportingCurrency && opts && opts.priceCurrency)) {
+    const eps = isNum(g.gewinnJeAktie) ? g.gewinnJeAktie * k : null;
+    if (isNum(eps) && eps > 0) out.pe = { value: preis / eps, basis: g.basis, eps, period: g.zeitraum, calculation: "Kurs / Gewinn je Aktie (" + g.basis + fxNote + ")" };
+    else out.peReason = "SOURCE_MISSING";
+    /* Aktienbasis eines Berichts in Fremdwaehrung pruefen (BP, 20.12.2026): Fiscal fuehrt Aktienzahl und Gewinn je Aktie
+       mancher 20-F-Filer je ADS (1 ADS = 6 Aktien), der Kurs ist der je Aktie - Boersenwert ein Sechstel, KGV 2. Ein KGV
+       unter FX_MIN_PE ist bei einer Heimatnotierung ein Zeichen fuer diese Verwechslung: zurueckhalten statt falsch zeigen. */
+    if (basis.reportingCurrency && out.pe && out.pe.value < FX_MIN_PE) {
+      return { available: false, basis: g.basis || null, marketCapReason: "IMPLAUSIBLE_SHARE_BASIS", peReason: "IMPLAUSIBLE_SHARE_BASIS", price: preis };
+    }
+  } else if (g.kgvStatus === "CALCULATED" && isNum(g.kgv)) out.pe = { value: g.kgv, basis: g.basis, eps: g.gewinnJeAktie, period: g.zeitraum, calculation: "Kurs / Gewinn je Aktie (" + g.basis + ")" };
   else out.peReason = g.kgvStatus;
-  out.available = !!(out.pe || out.ps || out.fcfYield);
+  out.available = !!(out.pe || out.ps || out.fcfYield || (opts && opts.priceCurrency && out.marketCap));
   out.price = preis;
   return out;
 }
@@ -241,7 +279,7 @@ function project(model, o) {
      Basis (TTM oder FY) steht dran; nichts wird gemischt. */
   const preis = o.price;
   const bewertung = valuationOf(model, g, preis, isNum(o.avgDollarVolume) ? o.avgDollarVolume : null, o.splits || [],
-    { priceCurrency: o.priceCurrency, foreignCheck: o.foreignCheck });
+    { priceCurrency: o.priceCurrency, foreignCheck: o.foreignCheck, fx: o.fx || null });
   m.f_pe = bewertung.pe ? bewertung.pe.value : null;
   m.f_ps = bewertung.ps ? bewertung.ps.value : null;
   m.f_fcfYield = bewertung.fcfYield ? bewertung.fcfYield.value : null;

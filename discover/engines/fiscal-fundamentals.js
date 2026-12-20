@@ -32,7 +32,7 @@
   "use strict";
 
   var isNode = (typeof module !== "undefined" && module.exports);
-  var VERSION = "fiscal-fundamentals-1.1.0";
+  var VERSION = "fiscal-fundamentals-1.2.0";
   var SCHEMA = "vu-consumer-fundamentals-1.0.0";
   var SOURCE = "fiscal_ai:firecrawl_alexandria";
   var COLUMNS = ["fy", "fp", "end", "v", "filed", "accn", "derived"];
@@ -167,6 +167,64 @@
     return out;
   }
 
+  /* FORTGEFUEHRTE GESCHAEFTE (fiscal-fundamentals-1.2.0, 20.12.2026).
+
+     Fiscal.ai fuehrt als Nettogewinn den Gewinn der Aktionaere EINSCHLIESSLICH aufgegebener Geschaeftsbereiche. Lonza
+     (Verkauf der Kapsel-Sparte, GJ 2025): Vorsteuergewinn 1,10 Mrd. CHF, Steuern 0,19 Mrd., Nettogewinn -0,28 Mrd. CHF,
+     daraus "Verlust 119 Mio." in den Geschaeftszahlen und ein negatives KGV. Ein Einmalergebnis aus einem verkauften
+     Bereich beschreibt nicht das Geschaeft, das man mit der Aktie kauft. Deshalb, je Periode:
+       1. Fuehrt Fiscal eine Zeile "aufgegebene Geschaeftsbereiche" (Kennzahl-Id mit discontinued_operations), gilt
+          Nettogewinn minus diese Zeile; Gewinn je Aktie aus der Zeile "fortgefuehrt, verwaessert", sonst Gewinn / Aktien.
+       2. Ohne diese Zeile nur im eindeutigen Fall: der Nettogewinn hat ein anderes Vorzeichen als der Gewinn nach
+          Steuern (Vorsteuergewinn -/+ Steuern, beide Vorzeichen-Konventionen) und weicht um mehr als 10 % des Umsatzes
+          ab. Dann gilt der Gewinn nach Steuern (Vorsteuergewinn - |Steuern|), als abgeleitet markiert.
+     Alles andere bleibt, wie Fiscal es liefert. Gezaehlt in bundle.adjustments. */
+  var DISC_RE = /discontinued_operations/;
+  var DISC_SKIP_RE = /per_share|_eps|eps_|before_tax|pre_tax|pretax|tax_on|assets|liabilities/;
+  var CONT_EPS_RE = /continuing_operations/;
+  function incomeIds(mv) {
+    if (!mv) return [];
+    if (Array.isArray(mv)) return mv.map(function (x) { return x && (x.standardizedMetricId || x.metricId); }).filter(Boolean);
+    return Object.keys(mv);
+  }
+  function discontinuedLine(row, unitsSeen) {
+    var mv = row.values.income;
+    var ids = incomeIds(mv).filter(function (id) { return DISC_RE.test(id) && !DISC_SKIP_RE.test(id); })
+      .sort(function (a, b) { return (/attributable/.test(b) ? 1 : 0) - (/attributable/.test(a) ? 1 : 0) || a.localeCompare(b); });
+    for (var i = 0; i < ids.length; i++) { var x = readValue(mv, ids[i], unitsSeen); if (x && isNum(x.v)) return x; }
+    return null;
+  }
+  function continuingEps(row, unitsSeen) {
+    var mv = row.values.income;
+    var ids = incomeIds(mv).filter(function (id) { return CONT_EPS_RE.test(id) && /eps|per_share/.test(id) && !/discontinued/.test(id); })
+      .sort(function (a, b) { return (/diluted/.test(b) ? 1 : 0) - (/diluted/.test(a) ? 1 : 0) || a.localeCompare(b); });
+    for (var i = 0; i < ids.length; i++) { var x = readValue(mv, ids[i], unitsSeen); if (x && isNum(x.v)) return x; }
+    return null;
+  }
+  function sign(x) { return x > 0 ? 1 : x < 0 ? -1 : 0; }
+  function continuingOperations(row, vals, unitsSeen, adj) {
+    var ni = vals.net_income;
+    if (!ni || !isNum(ni.v)) return;
+    var cont = null, how = null;
+    var disc = discontinuedLine(row, unitsSeen);
+    if (disc && disc.v !== 0) { cont = ni.v - disc.v; how = "explicit"; }
+    else {
+      var p = vals.pretax_income, t = vals.income_tax_expense, r = vals.revenue;
+      if (p && t && r && isNum(p.v) && isNum(t.v) && isNum(r.v) && r.v !== 0) {
+        var a = p.v - t.v, b = p.v + t.v;
+        if (sign(a) === sign(b) && sign(a) !== 0 && sign(ni.v) !== sign(a) &&
+            Math.min(Math.abs(ni.v - a), Math.abs(ni.v - b)) > 0.1 * Math.abs(r.v)) { cont = p.v - Math.abs(t.v); how = "estimated"; }
+      }
+    }
+    if (cont === null) return;
+    vals.net_income = { v: cont, currency: ni.currency, derived: true };
+    adj[how] = (adj[how] || 0) + 1;
+    var ce = continuingEps(row, unitsSeen), sh = vals.diluted_weighted_average_shares;
+    if (ce) vals.eps_diluted = { v: ce.v, currency: ce.currency };
+    else if (sh && isNum(sh.v) && sh.v > 0) vals.eps_diluted = { v: cont / sh.v, currency: ni.currency, derived: true };
+    else delete vals.eps_diluted;
+  }
+
   /**
    * statements: { income, balance, cashflow } - die Antwort-Koerper (data.alexandria[0].data) der drei Abschluesse.
    * opts: { name, companyKey, securityId, ticker, asOf (YYYY-MM-DD), generatedAt }
@@ -177,7 +235,7 @@
     var unitsSeen = {};
     var rows = mergePeriods(statements, unitsSeen).sort(function (a, b) { return a.end.localeCompare(b.end) || a.fq - b.fq; });
     if (!rows.length) return null;
-    var annual = {}, quarterly = {}, currencies = {}, units = {};
+    var annual = {}, quarterly = {}, currencies = {}, units = {}, adj = {};
     function put(block, metric, row, val, derived) {
       (block[metric] || (block[metric] = [])).push([row.fy, row.kind === "annual" ? "FY" : "Q" + row.fq, row.end, val, row.filed, null, derived ? 1 : 0]);
     }
@@ -189,6 +247,7 @@
         vals[m] = x;
         if (x.currency && !MAP[m].shares && !MAP[m].perShare) currencies[x.currency] = (currencies[x.currency] || 0) + 1;
       });
+      continuingOperations(row, vals, unitsSeen, adj);
       Object.keys(DERIVED).forEach(function (m) {
         var d = DERIVED[m], a = vals[d.inputs[0]], b = vals[d.inputs[1]];
         if (a && b) vals[m] = { v: d.f(a.v, b.v), currency: a.currency, derived: true };
@@ -236,6 +295,7 @@
       units: units,
       currency: currency,
       unitsSeen: unitsSeen,
+      adjustments: { continuingOperations: { explicit: adj.explicit || 0, estimated: adj.estimated || 0 } },
       coverage: { annualYears: years, annualMetrics: annualMetrics, quarterlyMetrics: quarterlyMetrics, ttmMetrics: Object.keys(ttm).sort(),
                   ttmThrough: ttm.revenue ? ttm.revenue.through : null, horizons: horizons,
                   latestAnnual: lastA ? { fy: lastA[0], end: lastA[2], filed: lastA[4] } : null,
@@ -287,7 +347,21 @@
     return null;
   }
 
-  var api = { VERSION: VERSION, SCHEMA: SCHEMA, SOURCE: SOURCE, MAP: MAP, DERIVED: DERIVED, scaleOf: scaleOf,
+  /* Braucht eine Projektion der Abbildung 1.1.0 einen neuen Abruf? Nur wenn ihr Nettogewinn (GJ oder TTM) um mehr als
+     10 % des Umsatzes von Vorsteuergewinn -/+ Steuern abweicht (Kandidat fuer aufgegebene Bereiche). Alle anderen ziehen
+     die neue Abbildung mit ihrem naechsten faelligen Bericht nach - ein Vollabruf aller Titel kostete ~1 650 Credits. */
+  function netIncomeSuspect(latest) {
+    var blocks = latest ? [latest.annual, latest.ttm] : [];
+    return blocks.some(function (b) {
+      if (!b) return false;
+      var g = function (k) { return b[k] && isNum(b[k].v) ? b[k].v : null; };
+      var ni = g("net_income"), p = g("pretax_income"), t = g("income_tax_expense"), r = g("revenue");
+      if (ni === null || p === null || t === null || r === null || r === 0) return false;
+      return Math.min(Math.abs(ni - (p - t)), Math.abs(ni - (p + t))) > 0.1 * Math.abs(r);
+    });
+  }
+
+  var api = { VERSION: VERSION, SCHEMA: SCHEMA, SOURCE: SOURCE, MAP: MAP, DERIVED: DERIVED, scaleOf: scaleOf, netIncomeSuspect: netIncomeSuspect,
               mergePeriods: mergePeriods, toConsumerBundle: toConsumerBundle, nextReportDue: nextReportDue };
   if (isNode) module.exports = api;
   else {

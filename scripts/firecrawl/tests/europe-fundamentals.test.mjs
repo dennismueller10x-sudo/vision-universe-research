@@ -7,7 +7,7 @@ import { join, dirname } from "node:path";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
-import { run, plan, project, priceOf, tierOf, companyKeyOf, checkRights, reindex, textbausteineAngleichen, RULES, SCHEMA } from "../europe-fundamentals.mjs";
+import { run, plan, project, priceOf, tierOf, companyKeyOf, checkRights, reindex, textbausteineAngleichen, priceInCurrency, loadFxStore, revalue, RULES, SCHEMA } from "../europe-fundamentals.mjs";
 
 const require = createRequire(import.meta.url);
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
@@ -82,6 +82,18 @@ function fixture() {
   return { root, out: join(root, "discover/data/europe/fundamentals") };
 }
 
+/** EZB-Ablage im Temp-Verzeichnis: je Waehrung ein konstanter Kurs EUR -> Waehrung fuer den Dezember 2026. */
+function fxRoot(rates) {
+  const root = mkdtempSync(join(tmpdir(), "vu-eu-fx-"));
+  const dir = join(root, "quant/data/market/fx/ecb");
+  mkdirSync(dir, { recursive: true });
+  for (const [q, r] of Object.entries(rates)) {
+    const points = []; for (let d = 1; d <= 20; d++) points.push(["2026-12-" + String(d).padStart(2, "0"), r]);
+    writeFileSync(join(dir, "EUR" + q + ".json"), JSON.stringify({ schema: "vu-fx-series-1.0.0", base: "EUR", quote: q, source: "ecb", points }));
+  }
+  return root;
+}
+
 /* ---------------------------------------------------- Abbildung */
 test("EF-1 · Fiscal-Abschluesse -> Consumer-Bundle der SEC-Pipeline (Einheiten, Vorzeichen, abgeleitete Kennzahlen, TTM)", () => {
   const b = Fiscal.toConsumerBundle(company(), { name: "SAP SE", ticker: "SAP.DE", asOf: "2026-12-19" });
@@ -151,14 +163,51 @@ test("EF-4 · Projektion hat die Felder der US-Aktienseite (fundamentals 1.2.0, 
   assert.ok(!JSON.stringify(r).includes("asReportedValues"), "keine Rohfelder des Anbieters");
 });
 
-test("EF-5 · Berichtswaehrung ungleich Kurswaehrung: keine Kurs-Kennzahlen (wie NON_USD_REPORTING)", () => {
+test("EF-5 · Berichtswaehrung ungleich Kurswaehrung: Boersenwert in der Kurswaehrung, Kennzahlen nur mit belegtem Wechselkurs", () => {
   const sec = { securityId: "ref_X", ticker: "X.DE", name: "X" };
-  const r = project({ statements: company({ currency: "USD" }), sec, companyKey: "XETR_X", price: { price: { value: 50, date: "2026-12-18", currency: "EUR" }, range: null }, today: "2026-12-19", generatedAt: "t" });
-  assert.equal(r.fundamentals.valuation.marketCapReason, "REPORTING_CURRENCY_MISMATCH");
-  assert.equal(r.fundamentals.valuation.marketCap, undefined);
+  const price = { price: { value: 50, date: "2026-12-18", currency: "EUR" }, range: null };
+  const r = project({ statements: company({ currency: "USD" }), sec, companyKey: "XETR_X", price, today: "2026-12-19", generatedAt: "t" });
+  const v = r.fundamentals.valuation;
+  assert.equal(v.marketCap.value, 50 * 1200e6, "Kurs x Aktien braucht die Berichtswaehrung nicht (Heimatnotierung)");
+  assert.equal(v.marketCap.currency, "EUR");
+  assert.equal(v.marketCapOnly, true); assert.equal(v.peReason, "REPORTING_CURRENCY_MISMATCH"); assert.equal(v.psReason, "REPORTING_CURRENCY_MISMATCH");
+  assert.equal(v.pe, undefined); assert.equal(v.ps, undefined); assert.equal(v.fcfYield, undefined);
   assert.equal(r.metrics.f_pe, null);
   assert.equal(r.geschaeftszahlen.kgvStatus, "REPORTING_CURRENCY_MISMATCH");
   assert.equal(r.geschaeftszahlen.berichtswaehrung, "USD");
+  /* Mit EZB-Kurs des Bewertungstags: KGV, KUV und FCF-Rendite in Euro gerechnet. */
+  const fxStore = loadFxStore(fxRoot({ USD: 1.25 }));
+  const m = project({ statements: company({ currency: "USD" }), sec, companyKey: "XETR_X", price, today: "2026-12-19", generatedAt: "t", fxStore });
+  const w = m.fundamentals.valuation, eur = project({ statements: company(), sec, companyKey: "XETR_X", price, today: "2026-12-19", generatedAt: "t" }).fundamentals.valuation;
+  assert.equal(w.fx.from, "USD"); assert.equal(w.fx.to, "EUR"); assert.ok(Math.abs(w.fx.rate - 0.8) < 1e-12); assert.equal(w.fx.source, "ecb");
+  assert.ok(Math.abs(w.pe.eps - eur.pe.eps * 0.8) < 1e-9, "Gewinn je Aktie in USD x 0,8 = EUR"); assert.ok(Math.abs(w.pe.value - 50 / w.pe.eps) < 1e-9);
+  assert.ok(Math.abs(w.ps.value - eur.ps.value / 0.8) < 1e-9);
+  assert.ok(Math.abs(w.fcfYield.value - eur.fcfYield.value * 0.8) < 1e-12);
+  assert.equal(m.metricStatus.f_pe, "CALCULATED");
+  assert.equal(m.geschaeftszahlen.kgvStatus, "CALCULATED", "Kompaktblock zeigt dasselbe KGV"); assert.equal(m.geschaeftszahlen.kgvFx.rate, w.fx.rate);
+});
+
+test("EF-5b · London: Kurs in Pence (GBX), Bericht in Pfund oder Dollar - Boersenwert in GBP, nie das Hundertfache", () => {
+  const sec = { securityId: "ref_AZN_L_XLON", ticker: "AZN.L", name: "AstraZeneca" };
+  const price = { price: { value: 13652, date: "2026-12-18", currency: "GBX" }, range: null };
+  assert.deepEqual(priceInCurrency(price.price), { value: 136.52, currency: "GBP" });
+  const gbp = project({ statements: company({ currency: "GBP" }), sec, companyKey: "XLON_AZN", price, today: "2026-12-19", generatedAt: "t" });
+  const v = gbp.fundamentals.valuation;
+  assert.ok(Math.abs(v.marketCap.value - 136.52 * 1200e6) < 1); assert.equal(v.marketCap.currency, "GBP");
+  assert.equal(gbp.geschaeftszahlen.kgvStatus, "CALCULATED"); assert.ok(v.pe.value > 0 && v.ps.value > 0);
+  assert.equal(gbp.price.value, 13652, "die Datei behaelt den Schluss in der Notierungseinheit (Neubewertung im Browser)");
+  assert.equal(gbp.geschaeftszahlen.berichtswaehrung, "GBP", "Berichtswaehrung steht immer dran (Europa)");
+  const usd = project({ statements: company({ currency: "USD" }), sec, companyKey: "XLON_AZN", price, today: "2026-12-19", generatedAt: "t",
+    fxStore: loadFxStore(fxRoot({ USD: 1.2, GBP: 0.84 })) });
+  const u = usd.fundamentals.valuation;
+  assert.ok(Math.abs(u.marketCap.value - 136.52 * 1200e6) < 1); assert.equal(u.marketCap.currency, "GBP");
+  assert.ok(Math.abs(u.fx.rate - 0.84 / 1.2) < 1e-12, "USD -> GBP ueber EUR trianguliert");
+  assert.ok(u.pe.value > 0 && Math.abs(u.pe.eps - v.pe.eps * u.fx.rate) < 1e-9);
+  /* BP: Aktienzahl und Gewinn je Aktie je ADS (1 ADS = 6 Aktien), Kurs je Aktie -> KGV ~2, Boersenwert ein Sechstel. Zurueckhalten. */
+  const bp = project({ statements: company({ currency: "USD" }), sec: { securityId: "ref_BP_L_XLON", ticker: "BP.L", name: "BP" }, companyKey: "XLON_BP",
+    price: { price: { value: 300, date: "2026-12-18", currency: "GBX" }, range: null }, today: "2026-12-19", generatedAt: "t", fxStore: loadFxStore(fxRoot({ USD: 1.2, GBP: 0.84 })) });
+  assert.equal(bp.fundamentals.valuation.marketCap, undefined); assert.equal(bp.fundamentals.valuation.marketCapReason, "IMPLAUSIBLE_SHARE_BASIS");
+  assert.equal(bp.metrics.f_pe, null);
 });
 
 test("EF-6 · Versicherer/Bank: keine FCF-Marge (Bilanzgeschaeft), Hook und Geschaeftszahlen bleiben", () => {
@@ -297,4 +346,112 @@ test("EF-12 · Reindex gleicht alte Textbausteine (Umschreibungen) an die Engine
   /* Zweiter Lauf ändert nichts mehr. */
   const einmal = readFileSync(join(dir, "XETR_TEST.json"), "utf8");
   assert.deepEqual(textbausteineAngleichen(JSON.parse(einmal)), JSON.parse(einmal));
+});
+
+/* ---------------------------------------------------- Fortgefuehrte Geschaefte (fiscal-fundamentals-1.2.0) */
+function mitAufgegebenemBereich(c, fy, { disc, explicitLine }) {
+  /* Nettogewinn der Aktionaere enthaelt einen Verlust aus einem verkauften Bereich (Lonza 2025: Kapseln). */
+  for (const p of c.income.data) {
+    if (p.fiscalYear !== fy || p.periodType !== "Annual") continue;
+    const mv = p.metricsValues, ni = mv[IS + "net_income_attributable_to_common_shareholders"].value;
+    mv[IS + "net_income_attributable_to_common_shareholders"] = val((ni + disc) / 1e6);
+    mv[IS + "diluted_eps"] = val((ni + disc) / 1200e6, "Units");
+    if (explicitLine) mv[IS + "net_income_from_discontinued_operations"] = val(disc / 1e6);
+  }
+  return c;
+}
+
+test("EF-13 · Aufgegebene Bereiche: Nettogewinn und Gewinn je Aktie aus fortgefuehrtem Geschaeft (Zeile oder eindeutiger Vorzeichenwechsel)", () => {
+  const base = Fiscal.toConsumerBundle(company(), {});
+  const ni = base.annual.net_income.at(-1)[3];
+  /* 1. Fiscal fuehrt die Zeile: Nettogewinn minus aufgegebene Bereiche. */
+  const a = Fiscal.toConsumerBundle(mitAufgegebenemBereich(company(), 2025, { disc: -3 * ni, explicitLine: true }), {});
+  assert.ok(Math.abs(a.annual.net_income.at(-1)[3] - ni) < 1, "fortgefuehrt wie ohne Verkauf");
+  assert.equal(a.annual.net_income.at(-1)[6], 1, "als abgeleitet markiert");
+  assert.ok(Math.abs(a.annual.eps_diluted.at(-1)[3] - ni / 1200e6) < 1e-9);
+  assert.equal(a.adjustments.continuingOperations.explicit, 1);
+  assert.equal(a.versions.mapping, "fiscal-fundamentals-1.2.0");
+  /* 2. Ohne Zeile, Vorzeichen kippt und Abweichung > 10 % des Umsatzes: Gewinn nach Steuern (Vorsteuer - |Steuern|). */
+  const b = Fiscal.toConsumerBundle(mitAufgegebenemBereich(company(), 2025, { disc: -3 * ni, explicitLine: false }), {});
+  const rev = b.annual.revenue.at(-1)[3];
+  assert.ok(Math.abs(b.annual.net_income.at(-1)[3] - (rev * 0.17 - rev * 0.05)) < 1, "Vorsteuer 17 % - Steuern 5 % des Umsatzes");
+  assert.ok(b.annual.net_income.at(-1)[3] > 0);
+  assert.equal(b.adjustments.continuingOperations.estimated, 1);
+  /* 3. Kleine Abweichung (Minderheiten) oder gleiches Vorzeichen: unveraendert, wie Fiscal es liefert. */
+  const c = Fiscal.toConsumerBundle(mitAufgegebenemBereich(company(), 2025, { disc: -0.5 * ni, explicitLine: false }), {});
+  assert.ok(Math.abs(c.annual.net_income.at(-1)[3] - 0.5 * ni) < 1);
+  assert.deepEqual(c.adjustments.continuingOperations, { explicit: 0, estimated: 0 });
+  /* Die Projektion zeigt den Gewinn, nicht den Verlust aus dem Verkauf. */
+  const p = project({ statements: mitAufgegebenemBereich(company({ quarters: false }), 2025, { disc: -3 * ni, explicitLine: false }), sec: { securityId: "ref_LONN_SW_XSWX", ticker: "LONN.SW", name: "Lonza" },
+    companyKey: "XSWX_LONN", price: { price: { value: 100, date: "2026-12-18", currency: "EUR" }, range: null }, today: "2026-12-19", generatedAt: "t" });
+  assert.ok(p.geschaeftszahlen.gewinnTTM > 0, "kein Verlust aus dem verkauften Bereich");
+  assert.equal(p.geschaeftszahlen.kgvStatus, "CALCULATED");
+  assert.equal(p.fetch.mapping, "fiscal-fundamentals-1.2.0");
+});
+
+test("EF-14 · Abbildung 1.1.0 -> 1.2.0: nur Verdachtsfaelle sofort neu holen, die uebrigen mit dem naechsten Bericht", () => {
+  const sec = { securityId: "ref_LONN_SW_XSWX", ticker: "LONN.SW", name: "Lonza", indexes: [], listings: [{ mic: "XSWX" }] };
+  const args = { catalog: { securities: [sec] }, notFound: new Map(), overrides: {}, scope: "all", mode: "incremental", today: "2026-12-20" };
+  const fetch = { companyKey: "XSWX_LONN", mapping: "fiscal-fundamentals-1.1.0", nextCheck: "2027-01-10" };
+  const latest = (ni) => ({ annual: { revenue: { v: 6531e6 }, pretax_income: { v: 1101e6 }, income_tax_expense: { v: 192e6 }, net_income: { v: ni } } });
+  const verdacht = plan({ ...args, existing: new Map([[sec.securityId, { fetch, fundamentals: { latest: latest(-275e6) } }]]) });
+  assert.equal(verdacht.length, 1); assert.equal(verdacht[0].reason, "MAPPING_CHANGED");
+  const normal = plan({ ...args, existing: new Map([[sec.securityId, { fetch, fundamentals: { latest: latest(880e6) } }]]) });
+  assert.equal(normal.length, 0, "kein Verdacht, Bericht nicht faellig: kein Abruf");
+  const faellig = plan({ ...args, today: "2027-01-10", existing: new Map([[sec.securityId, { fetch, fundamentals: { latest: latest(880e6) } }]]) });
+  assert.equal(faellig[0].reason, "REPORT_DUE", "mit dem naechsten Bericht kommt die neue Abbildung");
+  assert.equal(Fiscal.netIncomeSuspect(latest(-275e6)), true); assert.equal(Fiscal.netIncomeSuspect(latest(880e6)), false);
+});
+
+test("EF-15 · Reindex zieht die Bewertung ohne Rohdaten nach: London (GBX/GBP), Bericht in USD mit EZB-Kurs, Waehrung am Boersenwert", () => {
+  const root = fxRoot({ USD: 1.2, GBP: 0.84 });
+  const dir = join(root, "out"); mkdirSync(dir, { recursive: true });
+  const sec = { securityId: "ref_AZN_L_XLON", ticker: "AZN.L", name: "AstraZeneca" };
+  const price = { price: { value: 13652, date: "2026-12-18", currency: "GBX" }, range: null };
+  /* So sah die Datei vor dem 20.12.2026 aus: Kurs in Pence gegen Bericht in USD -> keine Bewertung. */
+  const alt = project({ statements: company({ currency: "USD" }), sec, companyKey: "XLON_AZN", price, today: "2026-12-19", generatedAt: "t" });
+  alt.fundamentals.valuation = { available: false, basis: "TTM", marketCapReason: "REPORTING_CURRENCY_MISMATCH", peReason: "REPORTING_CURRENCY_MISMATCH", price: 13652 };
+  alt.geschaeftszahlen.kgv = null; alt.geschaeftszahlen.kgvStatus = "REPORTING_CURRENCY_MISMATCH";
+  for (const k of ["f_pe", "f_ps", "f_fcfYield"]) { alt.metrics[k] = null; alt.metricStatus[k] = "SOURCE_MISSING"; }
+  writeFileSync(join(dir, sec.securityId + ".json"), JSON.stringify(alt));
+  /* Ein Euro-Titel mit Boersenwert ohne Waehrung (Stand vor dem 20.12.2026) und eine Lonza-Datei ohne Berichtswaehrung. */
+  const eur = project({ statements: company(), sec: { securityId: "ref_SAP_DE_XETR", ticker: "SAP.DE", name: "SAP" }, companyKey: "XETR_SAP",
+    price: { price: { value: 100, date: "2026-12-18", currency: "EUR" }, range: null }, today: "2026-12-19", generatedAt: "t" });
+  delete eur.fundamentals.valuation.marketCap.currency;
+  writeFileSync(join(dir, "ref_SAP_DE_XETR.json"), JSON.stringify(eur));
+  const chf = project({ statements: company({ currency: "CHF" }), sec: { securityId: "ref_LONN_SW_XSWX", ticker: "LONN.SW", name: "Lonza" }, companyKey: "XSWX_LONN",
+    price: { price: { value: 700, date: "2026-12-18", currency: "CHF" }, range: null }, today: "2026-12-19", generatedAt: "t" });
+  delete chf.geschaeftszahlen.berichtswaehrung;
+  writeFileSync(join(dir, "ref_LONN_SW_XSWX.json"), JSON.stringify(chf));
+  const index = reindex(dir, { today: "2026-12-20", root });
+  const neu = JSON.parse(readFileSync(join(dir, sec.securityId + ".json"), "utf8"));
+  const v = neu.fundamentals.valuation;
+  assert.ok(Math.abs(v.marketCap.value - 136.52 * 1200e6) < 1e3); assert.equal(v.marketCap.currency, "GBP");
+  assert.ok(Math.abs(v.fx.rate - 0.7) < 1e-12); assert.ok(v.pe.value > 0 && v.ps.value > 0 && v.fcfYield.value > 0);
+  assert.equal(neu.metricStatus.f_pe, "CALCULATED"); assert.equal(neu.geschaeftszahlen.kgvStatus, "CALCULATED");
+  assert.ok(v.relative && v.context, "Europa-Vergleich gesetzt");
+  assert.equal(index.entries.find((e) => e.securityId === sec.securityId).hasValuation, true);
+  assert.equal(JSON.parse(readFileSync(join(dir, "ref_SAP_DE_XETR.json"), "utf8")).fundamentals.valuation.marketCap.currency, "EUR");
+  assert.equal(JSON.parse(readFileSync(join(dir, "ref_LONN_SW_XSWX.json"), "utf8")).geschaeftszahlen.berichtswaehrung, "CHF");
+  /* Ohne EZB-Ablage: nur der Boersenwert, Kennzahlen mit Grund zurueckgehalten. Zweiter Lauf: keine Aenderung. */
+  const r2 = JSON.parse(JSON.stringify(alt));
+  assert.equal(revalue(r2, null), true);
+  assert.equal(r2.fundamentals.valuation.marketCapOnly, true); assert.equal(r2.fundamentals.valuation.pe, undefined);
+  const vorher = readFileSync(join(dir, sec.securityId + ".json"), "utf8");
+  reindex(dir, { today: "2026-12-20", root });
+  assert.equal(readFileSync(join(dir, sec.securityId + ".json"), "utf8"), vorher, "idempotent");
+});
+
+test("EF-16 · EZB-Bedarf: Berichtswaehrungen der Europa-Geschaeftszahlen (GEL fuer Bank of Georgia) stehen im Bedarf", async () => {
+  const { europeReportingCurrencies } = await import("../../market/lib/europe-trading-currencies.mjs");
+  const root = mkdtempSync(join(tmpdir(), "vu-eu-rep-"));
+  const dir = join(root, "discover/data/europe/fundamentals"); mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, "ref_BGEO_L_XLON.json"), JSON.stringify({ ticker: "BGEO.L", fetch: { currency: "GEL" } }));
+  writeFileSync(join(dir, "ref_AZN_L_XLON.json"), JSON.stringify({ ticker: "AZN.L", fetch: { currency: "USD" } }));
+  writeFileSync(join(dir, "index.json"), JSON.stringify({ entries: [] }));
+  const m = europeReportingCurrencies(root);
+  assert.deepEqual([...m.keys()].sort(), ["GEL", "USD"]);
+  assert.deepEqual(m.get("GEL").examples, ["BGEO.L"]);
+  const ecb = readFileSync(join(ROOT, "scripts/market/build-fx-history-ecb.mjs"), "utf8");
+  assert.match(ecb, /europeReportingCurrencies\(ROOT\)/, "der EZB-Erzeuger liest den Bedarf");
 });
