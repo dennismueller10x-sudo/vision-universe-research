@@ -6,6 +6,8 @@
    oder „zonen“ (neutrale Worte nach docs/legal/WORTWAHL.md). Ohne geladene Einstellung gelten die neutralen Worte. */
 (function (global) {
   "use strict";
+  /* Kurseinheit: Dollar; Europa-Aktien (a.europe, Owner 20.12.2026) in Euro. Gesetzt beim Zeichnen einer Analyse. */
+  var CUR = " $";
   var CONFIG = "/elliott/config/kursmarken.json";
   /* KURSMARKEN-BEGIN (Owner-Entscheidung 23.11.2026: Kursziele und Einstiege im Elliott-Bild; Restrisiko docs/legal/EINORDNUNG.md §0) */
   var WORDS = {
@@ -213,14 +215,14 @@
   function rowsHtml(td, rows) {
     var W0 = WORDS[mode], c = td.close, h = [];
     rows.forEach(function (r) {
-      var s = r.step, range = num(r.lo) + "–" + num(r.hi) + " $", inside = c >= r.lo && c <= r.hi;
+      var s = r.step, range = num(r.lo) + "–" + num(r.hi) + CUR, inside = c >= r.lo && c <= r.hi;
       var dist = inside ? "Kurs liegt in der Zone" : pct(s.dir === "UP" ? r.lo : r.hi, c) + " bis " + pct(s.dir === "UP" ? r.hi : r.lo, c);
       var k = r.role === "entry" ? W0.entry : r.role === "target" ? (mode === "kursziele" ? W0.target + " " + r.n : W0.target) : "Zwischenschritt";
-      var extra = r.role === "entry" && W0.guard ? '<span class="bp-sub">' + esc(W0.guard + ": " + W0.guardText + " (" + num(s.dir === "UP" ? r.hi * 1.01 : r.lo * 0.99) + " $)") + "</span>" : "";
-      h.push('<li class="bp-row bp-row-' + r.role + '"><span class="bp-k">' + esc(k) + ' <b>' + esc(s.disp) + "</b></span><span class=\"bp-v num\">" + esc(range) + '</span><span class="bp-d num">' + esc(dist) + '</span><span class="bp-sub">' + esc((REL[s.rel] || "") + (s.dev ? " · Welle läuft" : "") + (r.zones && r.zones.length > 1 ? " · " + r.zones.map(function (z, q) { return "Zone " + (q + 1) + ": " + num(z.lo) + "–" + num(z.hi) + " $ (" + pct(s.dir === "UP" ? z.lo : z.hi, c) + ")"; }).join(" · ") : "")) + "</span>" + extra + "</li>");
+      var extra = r.role === "entry" && W0.guard ? '<span class="bp-sub">' + esc(W0.guard + ": " + W0.guardText + " (" + num(s.dir === "UP" ? r.hi * 1.01 : r.lo * 0.99) + CUR + ")") + "</span>" : "";
+      h.push('<li class="bp-row bp-row-' + r.role + '"><span class="bp-k">' + esc(k) + ' <b>' + esc(s.disp) + "</b></span><span class=\"bp-v num\">" + esc(range) + '</span><span class="bp-d num">' + esc(dist) + '</span><span class="bp-sub">' + esc((REL[s.rel] || "") + (s.dev ? " · Welle läuft" : "") + (r.zones && r.zones.length > 1 ? " · " + r.zones.map(function (z, q) { return "Zone " + (q + 1) + ": " + num(z.lo) + "–" + num(z.hi) + CUR + " (" + pct(s.dir === "UP" ? z.lo : z.hi, c) + ")"; }).join(" · ") : "")) + "</span>" + extra + "</li>");
     });
     var inv = td.primary.inv;
-    if (inv) h.push('<li class="bp-row bp-row-inv"><span class="bp-k">' + esc(W0.invalid) + '</span><span class="bp-v num">' + esc((inv.d === "below" ? "unter " : "über ") + num(inv.p) + " $") + '</span><span class="bp-d num">' + esc(pct(inv.p, c)) + '</span><span class="bp-sub">' + esc(inv.text || "") + "</span></li>");
+    if (inv) h.push('<li class="bp-row bp-row-inv"><span class="bp-k">' + esc(W0.invalid) + '</span><span class="bp-v num">' + esc((inv.d === "below" ? "unter " : "über ") + num(inv.p) + CUR) + '</span><span class="bp-d num">' + esc(pct(inv.p, c)) + '</span><span class="bp-sub">' + esc(inv.text || "") + "</span></li>");
     return h.join("");
   }
   /* Sicht auf eine Zaehlung: Haupt- oder Alternativzaehlung mit eigener Unterteilung und eigenem Pfad (elliott-topdown 1.1.0). */
@@ -237,8 +239,8 @@
     var now = (PHASE[lab] || "Welle " + lab + " läuft").replace("Welle " + lab, "Welle " + deg);
     if (cur.dir === "DOWN" && cur.kind === "IMPULSE") now = now.replace("Aufwärtsschub", "Abwärtsschub");
     var entry = rows.filter(function (r) { return r.role === "entry"; })[0], t1 = rows.filter(function (r) { return r.role === "target"; })[0];
-    var plan = (entry ? "erst " + W0.entry.replace(" laut Methode", "") + " " + num(entry.lo) + "–" + num(entry.hi) + " $" : "") + (entry && t1 ? ", dann " : "") + (t1 ? (mode === "kursziele" ? W0.target + " 1" : W0.target) + " " + num(t1.lo) + "–" + num(t1.hi) + " $ (" + pct(t1.step.dir === "UP" ? t1.lo : t1.hi, td.close) + ")" : "");
-    var inv = td.primary.inv ? "Schluss " + (td.primary.inv.d === "below" ? "unter " : "über ") + num(td.primary.inv.p) + " $" : "keine feste Marke";
+    var plan = (entry ? "erst " + W0.entry.replace(" laut Methode", "") + " " + num(entry.lo) + "–" + num(entry.hi) + CUR : "") + (entry && t1 ? ", dann " : "") + (t1 ? (mode === "kursziele" ? W0.target + " 1" : W0.target) + " " + num(t1.lo) + "–" + num(t1.hi) + CUR + " (" + pct(t1.step.dir === "UP" ? t1.lo : t1.hi, td.close) + ")" : "");
+    var inv = td.primary.inv ? "Schluss " + (td.primary.inv.d === "below" ? "unter " : "über ") + num(td.primary.inv.p) + CUR : "keine feste Marke";
     var rw = td.rw || null, S = td.score || null, ar = function (v) { return v > 0.15 ? "▲" : v < -0.15 ? "▼" : "◆"; };
     var R = S ? [["Relative Stärke", S.parts.rs], ["Trend", S.parts.trend], ["Momentum", S.parts.mom], ["Elliott-Plan", S.parts.elliott]].map(function (x) { return x[0] + " " + ar(x[1]); }).join(" · ")
       : rw ? [["Trend", rw.trend], ["Momentum", rw.mom], ["Relative Stärke", rw.rsT]].map(function (x) { return x[0] + " " + ar(x[1]); }).join(" · ") : null;
@@ -257,8 +259,8 @@
   function headline(td, rows) {
     var e = rows.filter(function (r) { return r.role === "entry"; })[0], t = rows.filter(function (r) { return r.role === "target"; })[0], W0 = WORDS[mode];
     var tw = W0.tShort;
-    if (e && t) return (e.step.dir === "DOWN" ? "Erst runter bis " : "Erst hoch bis ") + num(e.lo) + "–" + num(e.hi) + " $, dann " + tw + " " + num(t.lo) + "–" + num(t.hi) + " $";
-    if (t) return "Welle " + t.step.disp + " – " + tw + " " + num(t.lo) + "–" + num(t.hi) + " $";
+    if (e && t) return (e.step.dir === "DOWN" ? "Erst runter bis " : "Erst hoch bis ") + num(e.lo) + "–" + num(e.hi) + CUR + ", dann " + tw + " " + num(t.lo) + "–" + num(t.hi) + CUR;
+    if (t) return "Welle " + t.step.disp + " – " + tw + " " + num(t.lo) + "–" + num(t.hi) + CUR;
     return titleOf(td);
   }
   function facts(td, rows) {
@@ -278,8 +280,8 @@
     var note = '<p class="vb-note">' + esc("Elliott-Zählung auf Wochenbasis · Zonen laut Methode · keine Anlageberatung") + "</p>";
     if (v === "a") return '<div class="vb vb-a"><div class="vb-head"><h2 class="vb-h">' + esc(headline(td, rows)) + "</h2>" + pill + "</div>" + seg +
       '<div class="bp-chart hk">' + svgHK(td, rows, W2, a, "3j", {}) + "</div>" +
-      '<dl class="vb-lines">' + (f.t ? '<div class="vb-l vb-l-t"><dt>' + T + "</dt><dd>" + esc(f.t.v + " $") + "<span>" + esc(f.t.d) + "</span></dd></div>" : "") +
-      (f.e ? '<div class="vb-l"><dt>' + E + "</dt><dd>" + esc(f.e.v + " $") + "</dd></div>" : "") + (f.i ? '<div class="vb-l"><dt>Ungültig</dt><dd>' + esc(f.i.v + " $") + "</dd></div>" : "") + "</dl>" +
+      '<dl class="vb-lines">' + (f.t ? '<div class="vb-l vb-l-t"><dt>' + T + "</dt><dd>" + esc(f.t.v + CUR) + "<span>" + esc(f.t.d) + "</span></dd></div>" : "") +
+      (f.e ? '<div class="vb-l"><dt>' + E + "</dt><dd>" + esc(f.e.v + CUR) + "</dd></div>" : "") + (f.i ? '<div class="vb-l"><dt>Ungültig</dt><dd>' + esc(f.i.v + CUR) + "</dd></div>" : "") + "</dl>" +
       details(td, rows, td0, other, amb) + note + "</div>";
     if (v === "b") return '<div class="vb vb-b"><h2 class="vb-h">' + esc(headline(td, rows)) + "</h2>" + seg +
       '<div class="vb-card">' + svgHK(td, rows, W2 - 24, a, "3j", { light: true, short: true }) + "</div>" +
@@ -290,10 +292,10 @@
       details(td, rows, td0, other, amb) + note + "</div>";
     if (v === "c") return '<div class="vb vb-c"><div class="vb-head"><h2 class="vb-h">Der Plan in 3 Schritten</h2>' + pill + "</div>" + seg +
       '<div class="bp-chart hk">' + svgHK(td, rows, W2, a, "3j", { numbered: true }) + "</div>" +
-      '<ol class="vb-steps"><li><span class="vb-n vb-n1">1</span><div><b>' + esc("Jetzt " + num(td.close) + " $") + "</b><small>" + esc((td.sub ? "Welle (" + td.sub.cur + ")" : "Welle [" + td.primary.cur + "]") + " läuft") + "</small></div></li>" +
-      (f.e ? '<li><span class="vb-n vb-n2">2</span><div><b>' + esc(E + " " + f.e.v + " $") + "</b><small>dort endet laut Methode der Rücksetzer</small></div></li>" : "") +
-      (f.t ? '<li><span class="vb-n vb-n3">3</span><div><b class="vb-lime">' + esc(T + " " + f.t.v + " $ · " + f.t.d) + "</b><small>" + esc("nächste Welle " + f.t.l) + "</small></div></li>" : "") + "</ol>" +
-      (f.i ? '<p class="vb-foot">' + esc("Ungültig " + f.i.v + " $") + "</p>" : "") + details(td, rows, td0, other, amb) + note + "</div>";
+      '<ol class="vb-steps"><li><span class="vb-n vb-n1">1</span><div><b>' + esc("Jetzt " + num(td.close) + CUR) + "</b><small>" + esc((td.sub ? "Welle (" + td.sub.cur + ")" : "Welle [" + td.primary.cur + "]") + " läuft") + "</small></div></li>" +
+      (f.e ? '<li><span class="vb-n vb-n2">2</span><div><b>' + esc(E + " " + f.e.v + CUR) + "</b><small>dort endet laut Methode der Rücksetzer</small></div></li>" : "") +
+      (f.t ? '<li><span class="vb-n vb-n3">3</span><div><b class="vb-lime">' + esc(T + " " + f.t.v + CUR + " · " + f.t.d) + "</b><small>" + esc("nächste Welle " + f.t.l) + "</small></div></li>" : "") + "</ol>" +
+      (f.i ? '<p class="vb-foot">' + esc("Ungültig " + f.i.v + CUR) + "</p>" : "") + details(td, rows, td0, other, amb) + note + "</div>";
     return '<div class="vb vb-d"><div class="vb-head"><h2 class="vb-h vb-h-s">' + esc("Wochenchart · " + titleOf(td)) + "</h2>" + pill + "</div>" + seg +
       '<div class="bp-chart hk">' + svgHK(td, rows, W2, a, "3j", { labels: true, tall: true }) + "</div>" +
       '<p class="vb-sum">' + esc(headline(td, rows) + (f.t ? " (" + f.t.d + ")" : "")) + "</p>" + details(td, rows, td0, other, amb) + note + "</div>";
@@ -327,6 +329,7 @@
   }
   /** Abschnitt fuer das Aktienbild; null ohne Zaehlung von oben. */
   function section(a) {
+    CUR = a && a.europe ? " €" : " $";
     var td = a && a.elliottTopDown;
     if (!td || td.status !== "OK" || !td.primary || !(td.path && td.path.length) || !(td.monthly && td.monthly.length >= 6)) return null;
     var host = document.createElement("section");

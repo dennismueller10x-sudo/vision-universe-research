@@ -32,6 +32,19 @@ test("Identitaet · SAP.DE ist nicht SAP, MRK.DE (Merck KGaA) ist nicht MRK (Mer
   /* Navigator-Ziele bleiben getrennt. */
   assert.equal(SC.href(sap, "discover"), "/discover/#/s/US_REAL/SAP");
   assert.equal(SC.href(sapDe, "discover"), "/discover/#/s/EUROPE/ref_SAP_DE_XETR");
+  /* Europa in Technical und Elliott (Owner 20.12.2026): Adresse über die securityId, nie über das Kürzel. */
+  assert.equal(SC.href(sapDe, "technical"), "/technical/#/chart/EUROPE/ref_SAP_DE_XETR");
+  assert.equal(SC.href(sapDe, "technik"), "/elliott/#/EUROPE/ref_SAP_DE_XETR");
+  assert.equal(SC.href(sapDe, "elliott"), "/elliott/#/EUROPE/ref_SAP_DE_XETR?ansicht=profi");
+  for (const p of ["quant", "supertrader", "fundamental", "hedgefonds"]) assert.equal(SC.href(sapDe, p), null, p);
+  for (const p of ["discover", "technical", "technik", "elliott"]) {
+    const back = SC.parse(SC.href(sapDe, p));
+    assert.equal(back.product, p);
+    assert.equal(back.ctx.securityId, "ref_SAP_DE_XETR");
+  }
+  assert.equal(SC.parse("/technical/#/chart/EUROPE/ref_SAP_DE_XETR/signale").product, "technical");
+  assert.equal(SC.parse("/elliott/#/EUROPE/SAP.DE"), null);
+  assert.equal(SC.parse("/technical/#/chart/EUROPE/SAP.DE"), null);
   assert.equal(SC.href(mrkDe, "quant"), null, "Quant fuehrt keine europaeischen Listings");
 });
 

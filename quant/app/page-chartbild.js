@@ -26,6 +26,12 @@
   /* Kursmarken der Szenarien mit Einheit: die Wellenanalyse rechnet und zeigt in der Boersenwaehrung
      (USD, wie Kurs im Kopf und Chart dieser Seite); ohne Einheit war das nicht erkennbar. */
   var UNIT = " $";
+  /* Europa-Aktien (Owner 20.12.2026): Schluessel ist die securityId (ref_SAP_DE_XETR, scripts/technical/lib/ti-europe.mjs),
+     Kurse in Euro, Aktienseite ist die Discover-Seite des Listings (core/stock-context.js#page), Technical unter #/chart/EUROPE/<id>. */
+  var EU_ID = /^ref_[A-Z0-9_]+_[A-Z0-9]{4}$/;
+  function isEu(t) { return EU_ID.test(String(t || "")); }
+  function stockHref(t) { return isEu(t) ? "/discover/#/s/EUROPE/" + encodeURIComponent(t) : X.routes.stock(t); }
+  function techHref(t) { return "/technical/#/chart/" + (isEu(t) ? "EUROPE/" : "") + encodeURIComponent(t); }
   function withUnit(t) { return /[$€]|USD|EUR/.test(String(t)) ? t : t + UNIT; }
   function pct(v) { return isNum(v) ? Math.round(v * 100) + " %" : "–"; }
   function readView() { try { return global.localStorage.getItem(VIEW_KEY) === "pro" ? "pro" : "simple"; } catch (e) { return "simple"; } }
@@ -502,7 +508,7 @@
     var c = (a.chart && a.chart.close) || [], ts = (a.chart && a.chart.timestamps) || [];
     var prev = c.length > 1 && ts[ts.length - 1] === a.asOf && c[c.length - 1] === last ? c[c.length - 2] : null;
     /* Wochenchart: Schluss der letzten Wochenkerze, kein aktueller Kurs - deshalb ausdruecklich "Wochenschluss". */
-    return { value: last, currency: "USD", kind: a.timeframe === "1W" ? "Wochenschluss" : "close", at: at, changePct: isNum(prev) && prev > 0 ? (last / prev - 1) * 100 : null, changeLabel: a.timeframe === "1W" ? "zur Vorwoche" : "zum Vortag" };
+    return { value: last, currency: a.europe ? "EUR" : "USD", kind: a.timeframe === "1W" ? "Wochenschluss" : "close", at: at, changePct: isNum(prev) && prev > 0 ? (last / prev - 1) * 100 : null, changeLabel: a.timeframe === "1W" ? "zur Vorwoche" : "zum Vortag" };
   }
   /* VU3-Finalisierung, eine Preiswahrheit im Kopf: Technik und Elliott zeigen denselben veroeffentlichten Tages-
      schlusskurs wie Quant, Fundamental und Supertrader (Dienst getStockIntelligence, s.price). Der Wochenschluss des
@@ -517,11 +523,11 @@
   }
   function stockHead(host, ctx, ticker, current) {
     var name = (ctx && ctx.names && ctx.names[ticker]) || ticker, SN = global.VUStockNavigator, SCX = global.VUCore && global.VUCore.StockContext, sctx = null, api = null;
-    try { if (SN && SCX) { sctx = SCX.fromUs(ticker, { name: name }); api = SN.head(host, { ctx: sctx, current: current, name: name }); } } catch (e) { api = null; }
+    try { if (SN && SCX) { sctx = isEu(ticker) ? SCX.fromEurope({ securityId: ticker, ticker: ctx && ctx.euTickers && ctx.euTickers[ticker], name: name }) : SCX.fromUs(ticker, { name: name }); api = SN.head(host, { ctx: sctx, current: current, name: name }); } } catch (e) { api = null; }
     if (!api || !api.el) { host.replaceChildren(el("h1", { class: "qx-h1 cb-name", text: name })); return { setPrice: function () {}, setCurrent: function () {} }; }
     /* Variante G (Owner 12.12.2026): derselbe Kopfkurs wie in allen Welten (vorläufiger Sitzungskurs, core/session-quote.js) und die Box
        Vorbörse/Nachbörse unter dem Kurs (assets/vu-day-chart.js#attachHead). Das Chartbild selbst bleibt, wie es ist. */
-    if (global.VUDayChart && global.VUDayChart.attachHead) global.VUDayChart.attachHead(api, ticker, null, null);
+    if (!isEu(ticker) && global.VUDayChart && global.VUDayChart.attachHead) global.VUDayChart.attachHead(api, ticker, null, null);
     return {
       setPrice: function (p) { api.setPrice(p); },
       /* Technik und Elliott sind dasselbe Aktienbild (Einfach | Profi): der Navigator folgt der Ansicht. */
@@ -588,7 +594,7 @@
         el("p", { class: "cb-ew-tags" }, [ewVerdict("none", "Keine Zählung"), el("span", { class: "vu-ltag", text: "Elliott · " + name })]),
         el("h2", { class: "vu-mt", text: "Bei " + name + " lassen sich gerade keine Wellen sauber zählen." }),
         noneP = el("p", { class: "cb-ew-none-p", text: shareText(share) })]),
-        el("a", { class: "vu-navcard cb-ew-link", href: "/technical/#/chart/" + encodeURIComponent(ticker) }, [el("span", { class: "vu-hud", style: "--vu-hud:42px", "aria-hidden": "true" }, [ewIcon(EW_IC.chart)]), el("span", { class: "vu-navcard__text" }, [el("b", { text: "Chart-Lage in Technical ansehen" }), el("span", { text: "Trend, Zonen, Befunde" })]), el("span", { class: "cb-ep-go", "aria-hidden": "true", text: "›" })]),
+        el("a", { class: "vu-navcard cb-ew-link", href: techHref(ticker) }, [el("span", { class: "vu-hud", style: "--vu-hud:42px", "aria-hidden": "true" }, [ewIcon(EW_IC.chart)]), el("span", { class: "vu-navcard__text" }, [el("b", { text: "Chart-Lage in Technical ansehen" }), el("span", { text: "Trend, Zonen, Befunde" })]), el("span", { class: "cb-ep-go", "aria-hidden": "true", text: "›" })]),
         el("a", { class: "vu-navcard cb-ew-link", href: "/elliott/#/?zaehlbar=1" }, [el("span", { class: "vu-hud", style: "--vu-hud:42px", "aria-hidden": "true" }, [ewIcon(EW_IC.list)]), el("span", { class: "vu-navcard__text" }, [el("b", { text: "Aktien mit sauberer Zählung" }), listSub = el("span", { text: share ? share.count.toLocaleString("de-DE") + " heute" : "Liste der zählbaren Aktien" })]), el("span", { class: "cb-ep-go", "aria-hidden": "true", text: "›" })]));
       if (o.isPro) host.append(o.proHost);   // ?ansicht=profi: Regeln und Niveaus auch ohne Zaehlung
       return;
@@ -642,18 +648,29 @@
     /* Im Elliott-Produkt bestimmt die Adresse die Ansicht: /elliott/#/<T> = Technik (Einfach), ?ansicht=profi = Elliott (Profi). */
     var view = params && params.get("ansicht") === "profi" ? "pro" : inElliott ? "simple" : readView();
     var layout = params && /^[abcd]$/.test(params.get("layout") || "") ? params.get("layout") : "d";
-    main.append(inElliott ? elliottBar(ctx, ticker) : el("a", { class: "v2-back qx-back", href: X.routes.stock(ticker), text: "← Zur Aktienanalyse " + ticker }));
+    var eu = isEu(ticker);
+    UNIT = eu ? " €" : " $";
+    /* Europa: Name und Kuerzel vor dem Kopf aus dem Europa-Index der Analyse (auch fuer ausgelassene Titel, mit Grund). */
+    var euIx = eu && TI.getEuropeIndex ? await TI.getEuropeIndex().catch(function () { return null; }) : null;
+    if (eu && ctx) {
+      var euRow = euIx ? (euIx.rows || []).concat(euIx.skipped || []).filter(function (r) { return r.t === ticker; })[0] : null;
+      ctx.names = ctx.names || {}; ctx.euTickers = ctx.euTickers || {};
+      if (euRow && euRow.n) ctx.names[ticker] = euRow.n;
+      if (euRow && euRow.d) ctx.euTickers[ticker] = euRow.d;
+    }
+    main.append(inElliott ? elliottBar(ctx, eu ? (ctx && ctx.names && ctx.names[ticker]) || ticker : ticker) : el("a", { class: "v2-back qx-back", href: stockHref(ticker), text: "← Zur Aktienanalyse " + ticker }));
     var headHost = el("div", { class: "cb-head" }); main.append(headHost);
     var head = stockHead(headHost, ctx, ticker, view === "pro" ? "elliott" : "technik"), dailySet = false;
-    if (ctx && ctx.api && ctx.api.getStockIntelligence) ctx.api.getStockIntelligence(ticker).then(function (s) { var p = dailyClose(s); if (p) { dailySet = true; head.setPrice(p); } }).catch(function () { /* Kopf ohne Tageskurs */ });
+    if (!eu && ctx && ctx.api && ctx.api.getStockIntelligence) ctx.api.getStockIntelligence(ticker).then(function (s) { var p = dailyClose(s); if (p) { dailySet = true; head.setPrice(p); } }).catch(function () { /* Kopf ohne Tageskurs */ });
     var host = el("div", { class: "cb cb-layout-" + layout }, [X.loading("Chartbild wird geladen …")]);
     main.append(host);
     var res = await TI.getAnalysis(ticker);
     host.replaceChildren();
     if (res.state !== "AVAILABLE") {
-      host.append(el("p", { class: "vu-result cb-none", text: "Für " + ticker + " liegt noch kein Chartbild vor" }),
-        el("p", { class: "vu-empty", text: res.state === "ERROR" ? "Die Daten konnten gerade nicht geladen werden. Bitte später erneut versuchen." : "Für die Analyse braucht es mindestens drei Jahre Kursverlauf. Dieser Titel ist (noch) nicht abgedeckt." }),
-        el("div", { class: "qx-actions" }, [X.btn("Zur Aktienanalyse", X.routes.stock(ticker), "secondary")]));
+      var label = eu ? (ctx && ctx.euTickers && ctx.euTickers[ticker]) || (ctx && ctx.names && ctx.names[ticker]) || ticker : ticker;
+      host.append(el("p", { class: "vu-result cb-none", text: "Für " + label + " liegt noch kein Chartbild vor" }),
+        el("p", { class: "vu-empty", text: res.state === "ERROR" ? "Die Daten konnten gerade nicht geladen werden. Bitte später erneut versuchen." : eu && res.text ? res.text : "Für die Analyse braucht es mindestens drei Jahre Kursverlauf. Dieser Titel ist (noch) nicht abgedeckt." }),
+        el("div", { class: "qx-actions" }, [X.btn("Zur Aktienanalyse", stockHref(ticker), "secondary")]));
       return;
     }
     var a = res.analysis;
@@ -668,7 +685,7 @@
     if (a.dataQuality && a.dataQuality.stalePriceBars) {
       host.append(el("p", { class: "vu-result cb-none", text: "Für " + ticker + " gibt es kein aktuelles Chartbild" }),
         el("p", { class: "vu-alert", role: "status", text: "Der Schlusskurs ist seit " + a.dataQuality.stalePriceBars + (a.timeframe === "1W" ? " Wochen" : " Handelstagen") + " unverändert – etwa nach einer Übernahme, einem Delisting oder einer Handelsaussetzung. Für eine solche Kursreihe gibt es keine Szenarien." }),
-        el("div", { class: "qx-actions" }, [X.btn("Zur Aktienanalyse", X.routes.stock(ticker), "secondary")]));
+        el("div", { class: "qx-actions" }, [X.btn("Zur Aktienanalyse", stockHref(ticker), "secondary")]));
       return;
     }
     /* Datenstand-Richtlinie (data-freshness-1.0.0): zurueckgehaltene Titel zeigen keine laufende These – nur Zustand, Hinweis und im Profi-Modus die Belege. */
@@ -682,7 +699,7 @@
           el("dt", { text: "Alter" }), el("dd", { class: "num", text: (ageTxt || "–") + " (Bezug " + X.dateDe(fz.reference) + ")" }),
           el("dt", { text: "Einstufung" }), el("dd", { text: fz.state + " · Richtlinie " + fz.version }),
           el("dt", { text: "Grund" }), el("dd", { text: fz.reason ? fz.reason.text + (fz.reason.known ? "" : " (nicht belegt)") : "–" })]) : null,
-        el("div", { class: "qx-actions" }, [X.btn("Zur Aktienanalyse", X.routes.stock(ticker), "secondary")])].filter(Boolean));   // null-Kinder wuerden als Text "null" erscheinen
+        el("div", { class: "qx-actions" }, [X.btn("Zur Aktienanalyse", stockHref(ticker), "secondary")])].filter(Boolean));   // null-Kinder wuerden als Text "null" erscheinen
       return;
     }
     if (!dailySet) head.setPrice(headPrice(a));
@@ -807,7 +824,7 @@
         projection: pjOnChart ? pjChart(pjT, pjT.source === "ALTERNATIVE" || altSource(pjT) ? "alt" : null) : null, logScale: pjOnChart ? (pjLog === null ? pjAutoLog(pjT) : pjLog) : false,
         cutoff: replayStep ? replayStep.d : null, showPath: !replayStep && !ms && !io, uncertain: replayStep ? replayStep.cl === "AMBIGUOUS" : uncertain,
         waves: wavesOn ? waveMarks() : null, waveTone: !replayStep && (waveSet === "alt" || (pjOnChart && altSource(pjT))) ? "alt" : null, onWave: replayStep || waveSet === "alt" || (pjOnChart && (pjT.degree === "HIGHER" || altSource(pjT))) ? null : function (w) { waveInspector(a, w, rules, methodEv); },
-        width: width, height: width < 520 ? 380 : 460, bars: barsFor(), mode: mode, title: ticker + " · Chartbild · " + tfLabel, labels: true }));
+        width: width, height: width < 520 ? 380 : 460, bars: barsFor(), mode: mode, title: (a.europe && a.europe.ticker || ticker) + " · Chartbild · " + tfLabel, labels: true }));
       if (replayStep) chartHost.prepend(el("p", { class: "cb-replay-flag", role: "status", text: "Zeitreise · Stand " + X.dateDe(replayStep.d) + " · nur damals verfügbare Daten" }));
       chartCard.classList.toggle("is-replay", !!replayStep);
     }
