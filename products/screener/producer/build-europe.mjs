@@ -5,15 +5,17 @@
 // Rechenregel und Schwellen: screener/europe-close-metrics.js. Kein Anbieterabruf, kein Fachmodell.
 // Aufruf: node products/screener/producer/build-europe.mjs [--root=.] [--out=screener/data]
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
+import { ecbEuroLayer } from '../../../scripts/market/lib/europe-eur-layer.mjs';
 
 const require = createRequire(import.meta.url);
 const Calendar = require('../../../core/europe-exchange-calendar.js');
 const Metrics = require('../../../screener/europe-close-metrics.js');
-const Fx = require('../../../quant/engines/fx/index.js');
+const EuropeDetail = require('../../../discover/engines/europe-detail.js');
+const Exchanges = require('../../../core/exchanges.js');
 
 export const SCHEMA = 'vu-screener-europe-1';
 const FIELDS = ['price', 'r1m', 'r3m', 'r6m', 'r1y', 'fromHigh52w', 'vsSma50', 'coverage1y'];
@@ -23,20 +25,8 @@ async function json(path) { return JSON.parse(await readFile(path, 'utf8')); }
    der Nicht-Euro-Aktien (CHF, DKK, SEK, GBX …) aus der in Euro umgerechneten Reihe, Punkt für Punkt mit dem EZB-Referenzkurs
    des Tages über den zentralen FX-Layer (quant/engines/fx, Reihen aus quant/data/market/fx/ecb). Fehlt ein Kurs, bleibt die
    Zeile in der Börsenwährung. */
-export function fxLayer(root) {
-  const dir = join(root, 'quant/data/market/fx/ecb');
-  const store = Fx.Rates.createStore();
-  let index = null;
-  try { index = JSON.parse(readFileSync(join(dir, 'index.json'), 'utf8')); } catch { return null; }
-  for (const pair of index.pairs || []) {
-    if (pair.base !== 'EUR' || !pair.file) continue;
-    try {
-      const d = JSON.parse(readFileSync(join(dir, pair.file), 'utf8'));
-      if (Array.isArray(d.points) && d.points.length) store.ingest('EUR', pair.quote, d.points, Fx.Providers.ingestMeta(d.source || 'ecb', { frequency: d.frequency || 'DAILY' }));
-    } catch { /* Paar ohne lesbare Reihe: Aktien dieser Währung bleiben in der Börsenwährung */ }
-  }
-  return Fx.Contract.createLayer({ store, storage: null });
-}
+/* Gemeinsame EUR-Schicht (scripts/market/lib/europe-eur-layer.mjs; auch Watchlist-Übersicht). Export bleibt für products/insights/snapshot.mjs. */
+export const fxLayer = ecbEuroLayer;
 function shift(date, days) { return new Date(Date.parse(date) + days * 86400000).toISOString().slice(0, 10); }
 
 export async function buildEurope({ root = process.cwd() } = {}) {
@@ -68,9 +58,13 @@ export async function buildEurope({ root = process.cwd() } = {}) {
     if (m.values.price === null) continue;
     Object.values(m.reasons).forEach((r) => { reasons[r] = (reasons[r] || 0) + 1; });
     const ia = l.identityAdmission || {};
+    /* Tagesveränderung wie die Europa-Aktienseite (europe-detail.js#lastSession: Schluss gegen den Vortagesschluss derselben,
+       ggf. in Euro umgerechneten Reihe), in Prozent wie die übrigen Kursspalten. Für den Haupt-Screener (Owner 20.12.2026). */
+    const day = EuropeDetail.lastSession(points);
+    const r1d = day && typeof day.changePct === 'number' && Number.isFinite(day.changePct) ? Math.round(day.changePct * 100) / 100 : null;
     rows.push({
-      securityId: s.securityId, name: s.name, ticker: s.ticker, isin: s.isin,
-      country: ia.issuerCountry || l.country || null, mic: l.mic, currency, ...(originalCurrency ? { originalCurrency } : {}), asOf: last,
+      securityId: s.securityId, name: s.name, ticker: s.ticker, isin: s.isin, instrumentId: s.instrumentId || null, r1d,
+      country: ia.issuerCountry || l.country || null, exchangeCountry: Exchanges.country(l.mic), exchange: Exchanges.label(l.mic) || l.mic, mic: l.mic, currency, ...(originalCurrency ? { originalCurrency } : {}), asOf: last,
       indexes: (s.indexes || []).map((x) => x.index),
       logoKey: s.logo && s.logo.status === 'LOGO_VALID' ? s.logo.key : null,
       href: '/discover/#/s/EUROPE/' + encodeURIComponent(s.securityId),

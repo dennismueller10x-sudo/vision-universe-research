@@ -51,6 +51,7 @@
     LISTING_INACTIVE: "Listing nicht aktiv (delistet oder ersetzt)", NOT_COVERED: "Keine Abdeckung",
     LISTING_AMBIGUOUS: "Listing nicht eindeutig", CURRENCY_MISMATCH: "Währung passt nicht zum Listing",
     COMPOSITE_WITHHELD: "Gesamtscore nicht freigegeben", STALE: "Datenstand veraltet",
+    EUROPE_NOT_COVERED: "Für europäische Aktien noch nicht verfügbar",
     IDENTITY_QUARANTINED: "Unter diesem Kürzel handelt heute ein anderes Wertpapier; die frühere Zuordnung ist gesperrt, bis die Identität geklärt ist."
   };
 
@@ -108,13 +109,19 @@
       }
       return out;
     }
+    /* Aktives Europa-Listing zu einer securityId (Uebernahme der Europa-Liste vu.core.europe.watchlist.v1, Spalte eu). */
+    function resolveSecurity(securityId) {
+      if (!c.eu) return null;
+      for (var k = 0; k < c.i.length; k++) if (c.eu[k] === securityId && c.act[k] === 1) return c.i[k];
+      return null;
+    }
     /* Aktives Listing zu einem Ticker (Uebernahme alter Browser-Watchlists). */
     function resolveTicker(ticker) {
       var t = String(ticker || "").trim().toUpperCase(), hit = [];
       for (var k = 0; k < c.i.length; k++) if (c.s[k] === t && c.act[k] === 1) hit.push(c.i[k]);
       return hit.length === 1 ? hit[0] : null;
     }
-    return { doc: doc, get: get, search: search, resolveTicker: resolveTicker, size: c.i.length };
+    return { doc: doc, get: get, search: search, resolveTicker: resolveTicker, resolveSecurity: resolveSecurity, size: c.i.length };
   }
 
   /* ----------------------------------------------------------- Aktualitaet */
@@ -177,8 +184,14 @@
       base.links = []; base.relevance = 0;
       return base;
     }
-    var active = r.act === 1;
+    var active = r.act === 1, europe = r.rg === "EUROPE";
     base.ticker = r.s; base.name = r.n; base.exchange = r.x; base.currency = r.cu;
+    /* Europa (Owner 20.12.2026): Region, securityId des Listings (Katalog, nie aus dem Kuerzel), Logo-Schluessel und
+       Aktienseite /discover/#/s/EUROPE/<securityId>. US-Zeilen bekommen keine neuen Felder. */
+    if (europe) {
+      base.region = "EUROPE"; base.securityId = r.eu || null; base.logoKey = r.lg || null; base.href = null;
+      if (SC && r.eu) { try { base.href = SC.page(SC.fromEurope({ securityId: r.eu, ticker: r.s })); } catch (e) { base.href = null; } }
+    }
     base.identity = { state: active ? "AVAILABLE" : "UNAVAILABLE", listing: active ? "ACTIVE" : "INACTIVE", delistedAt: r.del || null,
       tickerChanged: !!(item.ticker && item.ticker !== r.s), reason: active ? null : "LISTING_INACTIVE",
       reasonText: active ? null : REASON.LISTING_INACTIVE };
@@ -198,8 +211,19 @@
       return base;
     }
 
-    // Kurs
-    if (!src.price) base.price = unavailable("SOURCE_MISSING");
+    // Kurs (Europa: letzter Schluss der Europa-Reihe, fuer die Anzeige in Euro; originalCurrency nennt die Boersenwaehrung)
+    if (europe) {
+      if (!src.europe) base.price = unavailable("SOURCE_MISSING");
+      else if (!(r.c > 0)) base.price = unavailable(why(r, "price"));
+      else {
+        var ef = freshness(doc, "europe", r.cd, now);
+        base.price = { state: ef.state === "STALE" ? "STALE" : "AVAILABLE", close: r.c, currency: r.pu || r.cu, date: r.cd, freshness: ef,
+          basis: src.europe.basis || null, kind: "EOD_CLOSE" };
+        if (r.ou && r.oc > 0) { base.price.originalCurrency = r.ou; base.price.originalClose = r.oc; }
+        if (typeof r.d1 === "number" && isFinite(r.d1) && typeof r.dp === "string") { base.price.change = r.d1; base.price.previousDate = r.dp; }
+      }
+    }
+    else if (!src.price) base.price = unavailable("SOURCE_MISSING");
     else if (!(r.c > 0)) base.price = unavailable(why(r, "price"));
     else {
       var pf = freshness(doc, "price", r.cd, now);
@@ -289,7 +313,8 @@
 
     // Produktwelten (eine Adressregel: core/stock-context.js)
     base.links = [];
-    if (SC) {
+    if (europe) { if (base.href) base.links.push({ product: "discover", href: base.href }); }
+    else if (SC) {
       try {
         var ctx = SC.fromUs(r.s);
         ["discover", "quant", "technical", "technik", "supertrader", "fundamental"].forEach(function (p) {
@@ -359,7 +384,8 @@
     newHigh: function (v) { return v.high52.signal === "NEW_HIGH"; },
     nearHigh: function (v) { return v.high52.signal === "NEW_HIGH" || v.high52.signal === "NEAR_HIGH"; },
     volume: function (v) { return v.volume.signal === "SPIKE" || v.volume.signal === "ELEVATED"; },
-    attention: function (v) { return [v.identity, v.price, v.quant, v.high52, v.supertrader].some(function (s) { return s.state !== "AVAILABLE"; }); }
+    /* Europa: Abschnitte, die es fuer Europa noch nicht gibt (EUROPE_NOT_COVERED), sind keine offene Pruefung. */
+    attention: function (v) { return [v.identity, v.price, v.quant, v.high52, v.supertrader].some(function (s) { return s.state !== "AVAILABLE" && s.reason !== "EUROPE_NOT_COVERED"; }); }
   };
   function filter(views, opts) {
     var q = String((opts && opts.query) || "").trim().toLowerCase(), f = FILTERS[(opts && opts.filter) || "all"] || FILTERS.all;
@@ -428,11 +454,31 @@
     });
     return out;
   }
-  /** names: index(names.json); existing: instrumentIds der Konto-Watchlist. */
+  /* Europa-Liste von Discover (vu.core.europe.watchlist.v1, {securityIds}): nur gelesen. Uebernommen wird ein Titel ueber
+     seine Katalog-Kennung (names.json, Spalte eu -> instrumentId); Listings ohne geklaerte Identitaet bleiben auf dem Geraet. */
+  var EUROPE_KEY = "vu.core.europe.watchlist.v1";
+  /** getItem(key) -> string|null. Liefert [{securityId, sources:["Discover Europa"]}] (max. 500). */
+  function legacyEurope(getItem) {
+    var raw = null, ids = [];
+    try { raw = getItem(EUROPE_KEY); } catch (e) { raw = null; }
+    if (!raw || raw.length > 40000) return [];
+    try { var v = JSON.parse(raw); ids = v && Array.isArray(v.securityIds) ? v.securityIds : []; } catch (e) { ids = []; }
+    var seen = {};
+    return ids.filter(function (id) { if (typeof id !== "string" || !/^ref_[A-Z0-9_]+_[A-Z0-9]{4}$/.test(id) || seen[id]) return false; seen[id] = true; return true; })
+      .slice(0, 500).map(function (id) { return { securityId: id, sources: ["Discover Europa"] }; });
+  }
+  /** names: index(names.json); existing: instrumentIds der Konto-Watchlist. legacy: [{ticker}] und/oder [{securityId}] (Europa). */
   function planMerge(names, legacy, existing) {
     var have = {}, plan = { add: [], alreadyPresent: [], unresolved: [] };
     (existing || []).forEach(function (id) { have[id] = true; });
     legacy.forEach(function (l) {
+      if (l.securityId) {
+        var eid = names.resolveSecurity ? names.resolveSecurity(l.securityId) : null, er = eid ? names.get(eid) : null;
+        if (!eid || !er) (plan.localOnly = plan.localOnly || []).push(l.securityId);
+        else if (have[eid]) plan.alreadyPresent.push(er.s);
+        else { have[eid] = true; plan.add.push({ instrumentId: eid, ticker: er.s }); }
+        return;
+      }
       var id = names.resolveTicker(l.ticker);
       if (!id) plan.unresolved.push(l.ticker);
       else if (have[id]) plan.alreadyPresent.push(l.ticker);
@@ -491,7 +537,8 @@
     function sid(ticker) { try { return ticker ? Id.securityIdForTicker(ticker) : null; } catch (e) { return null; } }
     function ev(o) {
       var asOf = isDate(o.asOf) ? o.asOf : fallbackDay, s = o.sourceId && (srcB[o.sourceId] || srcA[o.sourceId]) || {};
-      var securityId = o.v ? sid(o.v.ticker) : null;
+      /* Europa: securityId des Katalogs (ref_SAP_DE_XETR), nie aus dem Kuerzel gebildet. */
+      var securityId = o.v ? (o.v.region === "EUROPE" ? o.v.securityId || null : sid(o.v.ticker)) : null;
       out.push({ schemaVersion: "vu-event-1.0.0",
         eventId: eventIdFor({ instrumentId: o.v ? o.v.instrumentId : null, securityId: securityId || (o.v ? null : "source:" + o.sourceId), type: o.type, subtype: o.subtype,
           subject: o.subject, before: o.before, after: o.after, asOf: asOf }),
@@ -628,7 +675,7 @@
   }
 
   return { VERSION: VERSION, SCHEMA: SCHEMA, RULE_VERSION: RULE_VERSION, NEAR_HIGH: NEAR_HIGH, MOVE_THRESHOLD: MOVE_THRESHOLD, FACTOR_LABEL: FACTOR_LABEL, REASON: REASON,
-    PATHS: PATHS, LEGACY_KEYS: LEGACY.map(function (l) { return l.key; }), legacyTickers: legacyTickers, planMerge: planMerge, inEuro: inEuro, load: load, merge: merge, index: index, freshness: freshness, view: view, aggregate: aggregate, sort: sort, filter: filter, group: group, events: events,
+    PATHS: PATHS, LEGACY_KEYS: LEGACY.map(function (l) { return l.key; }), legacyTickers: legacyTickers, legacyEurope: legacyEurope, planMerge: planMerge, inEuro: inEuro, load: load, merge: merge, index: index, freshness: freshness, view: view, aggregate: aggregate, sort: sort, filter: filter, group: group, events: events,
     EVENT_SOURCES: EVENT_SOURCES.slice(), eventId: eventIdFor,
     GROUPS: GROUPS.map(function (g) { return { id: g.id, label: g.label }; }) };
 });

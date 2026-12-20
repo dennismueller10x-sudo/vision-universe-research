@@ -423,3 +423,33 @@ test("Frische: ein Datum vor dem aeltesten Quellstand zaehlt in Sitzungen (calen
   assert.equal(W.freshness(doc, "price", "2026-10-16", sat).state, "STALE", "vor calendar.before: veraltet");
   assert.equal(W.freshness({ ...doc, calendar: { after: "2026-11-20", sessions: [] } }, "price", "2026-11-19", sat).state, "STALE", "ohne before: veraltet");
 });
+
+/* Europa (Owner 20.12.2026: Watchlist wie bei US-Aktien): Titel aus Discover Europa mit Katalog-instrumentId stehen in der
+   Übersicht (rg EUROPE, eu = securityId), Kurs in Euro, Link auf die Europa-Seite; DISCOVER_ONLY bleibt auf dem Gerät. */
+test("Europa: SAP.DE aus dem Katalog mit Kurs in Euro und Europa-Link; Europa-Liste übernehmen nur mit geklärter Identität", () => {
+  const cat = JSON.parse(readFileSync(join(ROOT, "discover/data/europe/catalog.json"), "utf8"));
+  const sap = cat.securities.find(s => s.securityId === "ref_SAP_DE_XETR");
+  const blocked = cat.securities.find(s => !s.instrumentId);
+  assert.ok(sap && sap.instrumentId && blocked);
+  const k = real.cols.i.indexOf(sap.instrumentId);
+  assert.ok(k >= 0, "SAP.DE in der Übersicht");
+  assert.equal(real.cols.rg[k], "EUROPE");
+  assert.equal(real.cols.eu[k], "ref_SAP_DE_XETR");
+  assert.equal(real.cols.s[k], "SAP.DE");
+  assert.ok(!real.cols.eu.includes(blocked.securityId), "ohne instrumentId nicht in der Übersicht");
+  assert.ok(real.cols.rg.filter(r => r !== "EUROPE").every(r => r === null || r === undefined), "US-Zeilen ohne Region");
+  const v = W.view(ix, { instrumentId: sap.instrumentId, ticker: "SAP.DE" }, REAL_NOW);
+  assert.equal(v.region, "EUROPE");
+  assert.equal(v.securityId, "ref_SAP_DE_XETR");
+  assert.equal(v.href, "/discover/#/s/EUROPE/ref_SAP_DE_XETR");
+  assert.ok(v.links.every(l => l.product === "discover"));
+  if (v.price.state === "AVAILABLE") assert.equal(v.price.currency, "EUR");
+  const store = { "vu.core.europe.watchlist.v1": JSON.stringify({ version: "core-europe-contract-1.0.0", region: "EUROPE", securityIds: ["ref_SAP_DE_XETR", blocked.securityId, "kaputt", "ref_SAP_DE_XETR"] }) };
+  const legacy = W.legacyEurope(key => store[key] ?? null);
+  assert.deepEqual(legacy.map(l => l.securityId), ["ref_SAP_DE_XETR", blocked.securityId]);
+  const plan = W.planMerge(ix, legacy, []);
+  assert.deepEqual(plan.add, [{ instrumentId: sap.instrumentId, ticker: "SAP.DE" }]);
+  assert.deepEqual(plan.localOnly, [blocked.securityId]);
+  assert.deepEqual(W.planMerge(ix, legacy, [sap.instrumentId]).alreadyPresent, ["SAP.DE"]);
+  assert.deepEqual(W.legacyEurope(() => "{kaputt"), []);
+});

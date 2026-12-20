@@ -37,7 +37,7 @@
 })(typeof globalThis !== "undefined" ? globalThis : this, function (root) {
   "use strict";
 
-  var VERSION = "watchlist-button-1.2.1";
+  var VERSION = "watchlist-button-1.3.0";
   var PATH = "M6 3h12v18l-6-4-6 4z";
   var cache = null;          /* Promise<{signedIn, ids:{instrumentId: Ticker beim Speichern}}> je Seite */
   var resolved = {};         /* ticker -> Promise<instrumentId|null> */
@@ -208,6 +208,28 @@
       });
     });
   }
+  /* Europa (Owner 20.12.2026: „nahtlos wie bei US-Aktien“): Listings des Europa-Katalogs tragen ihre instrumentId selbst
+     (discover/data/europe/catalog.json, ADR-001) und werden nicht ueber den US-Company-Master aufgeloest. Die lokale Liste bleibt
+     die Europa-Liste von Discover (vu.core.europe.watchlist.v1, securityIds); angemeldet schreibt ein Klick dieselbe Kennung ins
+     Konto. Listings ohne geklaerte Identitaet (keine instrumentId) bleiben auf dem Geraet. */
+  function followListing(listing, want) {
+    var Id = root.VUCore && root.VUCore.Identity, id = listing && listing.instrumentId, t = listing && listing.ticker;
+    return central().then(function (st) {
+      if (!st || !st.signedIn) return { ok: true, state: "LOCAL_ONLY" };
+      if (!Id || !Id.isInstrumentId(id) || !Id.normalizeTicker(t)) return { ok: false, state: "INSTRUMENT_NOT_RESOLVED" };
+      if (!!st.ids[id] === want) return { ok: true, state: "UNCHANGED" };
+      var req = want ? account().post("/v1/watchlist/items", { instrumentId: id, ticker: t })
+        : account().post("/v1/watchlist/items/remove", { instrumentId: id });
+      return req.then(function (r) {
+        if (r.ok) { if (want) st.ids[id] = t; else delete st.ids[id]; store(st); changed(id, t, want); }
+        else if (root.dispatchEvent && root.CustomEvent) root.dispatchEvent(new root.CustomEvent("vu-watchlist-sync", { detail: { ticker: t, saved: want, state: r.state || "ERROR" } }));
+        return { ok: !!r.ok, state: r.ok ? (want ? "ADDED" : "REMOVED") : (r.state || "ERROR") };
+      });
+    });
+  }
+  /** Steht die instrumentId in der Konto-Watchlist (geladener Stand)? Ohne Anmeldung false. Loest das Laden einmal aus. */
+  function inAccount(instrumentId) { central(); return !!(snap && snap.signedIn && instrumentId && snap.ids[instrumentId]); }
+
   /**
    * Koppelt eine lokale Liste {has(t), toggle(t) -> boolean an} an die Konto-Watchlist, an Ort und Stelle
    * (Verweise anderer Module auf dasselbe Objekt bleiben gueltig). Idempotent. Gibt das Objekt zurueck.
@@ -310,7 +332,7 @@
   }
 
   return Object.freeze({ VERSION: VERSION, mount: mount, auto: auto, resolveInstrument: resolveInstrument, enabled: enabled,
-    couple: couple, follow: follow, STORE: STORE,
+    couple: couple, follow: follow, followListing: followListing, inAccount: inAccount, STORE: STORE,
     _reset: function () { cache = null; resolved = {}; known = {}; on = null; snap = null; },
     _ready: function (p) { on = p; } });
 });

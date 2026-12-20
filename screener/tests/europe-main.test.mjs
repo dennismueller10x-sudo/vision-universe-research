@@ -1,0 +1,73 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+const Query = require('../engine/query.js');
+const Engine = require('../engine/engine.js');
+const Adapters = require('../engine/adapters.js');
+
+/* Europa im Haupt-Screener (Owner 20.12.2026): Zeilen aus universe-EUROPE.json haengen sich an das US-Universum an,
+   Kurse in Euro, Link und Merken ueber die securityId; US-Zeilen bleiben unveraendert. */
+const US_COLS = ['s', 'n', 'ex', 'co', 'cls', 'sec', 'ipo', 'idx', 'price', 'chg1d', 'perf1m', 'perf1y', 'dist52wH', 'distSma50', 'revenue'];
+function us() {
+  const rows = [{ s: 'NVDA', n: 'NVIDIA Corp', ex: 'NASDAQ', co: 'US', cls: 'EQUITY_COMMON', price: 180.5, chg1d: 0.012, revenue: 1e11 }];
+  const cols = {};
+  for (const c of US_COLS) cols[c] = rows.map((r) => (c in r ? r[c] : null));
+  return { schema: 'vu-screener-universe-1.0.0', asOf: '2026-12-18', cols };
+}
+const EU = {
+  schema: 'vu-screener-europe-1', asOf: '2026-12-18', currency: { display: 'EUR' },
+  rows: [
+    { securityId: 'ref_SAP_DE_XETR', instrumentId: 'vu_c19e9fc706e870', ticker: 'SAP.DE', name: 'SAP SE', mic: 'XETR', exchange: 'Xetra', exchangeCountry: 'DE', indexes: ['DAX'], price: 187.2, currency: 'EUR', r1d: 2.1, r1m: -3.5, r1y: -10, fromHigh52w: -25.4, vsSma50: 1.2 },
+    { securityId: 'ref_NESN_SW_XSWX', instrumentId: 'vu_028651638c7c5c', ticker: 'NESN.SW', name: 'Nestlé S.A.', mic: 'XSWX', exchange: 'SIX Swiss Exchange', exchangeCountry: 'CH', price: 91.56, currency: 'EUR', originalCurrency: 'CHF', r1d: 0.8 },
+    { securityId: 'kaputt', ticker: 'BAD.DE', price: 1 },
+    { securityId: 'ref_NVDA_DE_XETR', ticker: 'NVDA', price: 150 }
+  ]
+};
+
+test('mergeEurope: gültige Europa-Zeilen angehängt, Prozent als Verhältnis, US-Zeilen unverändert', () => {
+  const a = us(), before = JSON.stringify(a.cols.s.map((_, i) => US_COLS.map((c) => a.cols[c][i])));
+  assert.equal(Adapters.mergeEurope(a, EU), 2, 'ungültige securityId und schon belegtes Kürzel fallen weg');
+  assert.equal(JSON.stringify([0].map((i) => US_COLS.map((c) => a.cols[c][i]))), before);
+  assert.deepEqual(a.cols.s, ['NVDA', 'SAP.DE', 'NESN.SW']);
+  assert.deepEqual(a.cols.rg, [null, 'EUROPE', 'EUROPE']);
+  assert.deepEqual(a.cols.eu, [null, 'ref_SAP_DE_XETR', 'ref_NESN_SW_XSWX']);
+  assert.equal(a.cols.chg1d[1], 0.021);
+  assert.equal(a.cols.dist52wH[1], -0.254);
+  assert.equal(a.cols.revenue[1], null, 'keine SEC-Kennzahlen für Europa');
+  assert.deepEqual(a.cols.co, ['US', 'DE', 'CH']);
+  assert.equal(a.count, 3);
+  assert.equal(Adapters.mergeEurope(us(), null), 0);
+  assert.equal(Adapters.mergeEurope(us(), { schema: 'falsch', rows: [] }), 0);
+});
+
+test('Filter Börsenland Deutschland findet SAP.DE; Kurs in Euro; US-Kurs bleibt in Dollar', () => {
+  const a = us(); Adapters.mergeEurope(a, EU);
+  const ds = Engine.createDataset(a);
+  const r = Engine.evaluate(ds, Query.validate({ v: 1, groups: [{ id: 'g1', op: 'AND', filters: [{ field: 'country', op: 'in', value: ['DE'] }] }] }));
+  assert.deepEqual(r.indices.map((i) => ds.symbol(i)), ['SAP.DE']);
+  const eu = Engine.evaluate(ds, Query.validate({ v: 1, groups: [{ id: 'g1', op: 'AND', filters: [{ field: 'region', op: 'in', value: ['EU'] }] }] }));
+  assert.deepEqual(eu.indices.map((i) => ds.symbol(i)).sort(), ['NESN.SW', 'SAP.DE']);
+  assert.match(ds.text('price', 1), /€$/);
+  assert.match(ds.text('price', 0), /\$$/);
+  assert.doesNotMatch(ds.text('revenue', 1), /SEC/, 'Europa: kein SEC-Hinweis');
+});
+
+test('Static-Adapter lädt Europa mit, Kursreihe aus Discover Europa; fehlt die Datei, bleibt es beim US-Universum', async () => {
+  const urls = [];
+  const a = Adapters.StaticUniverseAdapter({ fetchJson: async (u) => { urls.push(u); if (u.endsWith('universe-US_REAL.json')) return us(); if (u.endsWith('universe-EUROPE.json')) return EU; if (u.includes('/europe/series/')) return { points: [['2026-12-18', 187.2]] }; throw Error('404'); } });
+  await a.load();
+  assert.equal(a.dataset().size, 3);
+  assert.equal(a.info().count, 1, 'Zahl der US-Aktien bleibt die der Kopfdatei');
+  assert.equal(a.info().europe.count, 2);
+  assert.equal(a.europeId('SAP.DE'), 'ref_SAP_DE_XETR');
+  assert.equal(a.europeId('NVDA'), null);
+  assert.deepEqual(await a.sparkSeries('SAP.DE'), [['2026-12-18', 187.2]]);
+  assert.ok(urls.includes('/discover/data/europe/series/ref_SAP_DE_XETR.json'));
+  const b = Adapters.StaticUniverseAdapter({ fetchJson: async (u) => { if (u.endsWith('universe-US_REAL.json')) return us(); throw Error('404'); } });
+  await b.load();
+  assert.equal(b.dataset().size, 1);
+  const c = Adapters.StaticUniverseAdapter({ europeUrl: null, fetchJson: async (u) => { assert.ok(!u.includes('EUROPE')); return us(); } });
+  await c.load();
+  assert.equal(c.dataset().size, 1);
+});
