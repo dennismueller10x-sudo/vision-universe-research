@@ -14,6 +14,9 @@ import Fields from "../../../screener/engine/fields.js";
 import { STRATEGIES, MISSING_TYPES, KINDS } from "./catalog.mjs";
 
 const TICKER = /^[A-Z][A-Z0-9.\-]{0,9}$/;
+/* Europaeische Aktien darf das Modell auch beim Firmennamen nennen (catalog.mjs); aufgeloest wird im Browser
+   gegen das Europa-Universum (core/europe-stock-brief.js#resolve). */
+const COMPANY = /^[\p{Lu}0-9][\p{Lu}0-9 .&'\-]{1,39}$/u;
 
 function text(v, max) {
   return typeof v === "string" ? v.replace(/[\u0000-\u001f]/g, " ").trim().slice(0, max) : "";
@@ -77,7 +80,7 @@ export function translate(out) {
     ? { strategy: st.strategy, mode: st.mode } : null;
 
   const tickers = [...new Set((Array.isArray(out && out.tickers) ? out.tickers : [])
-    .map((t) => String(t).toUpperCase().trim()).filter((t) => TICKER.test(t)))].slice(0, 10);
+    .map((t) => String(t).toUpperCase().replace(/\s+/g, " ").trim()).filter((t) => TICKER.test(t) || COMPANY.test(t)))].slice(0, 10);
 
   if (dropped.length) notes.push("Nicht ausgewertet, weil nicht eindeutig: " + dropped.join(", "));
 
