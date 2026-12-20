@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { inventory, loadRegistry, drift, workflowCrons, dispatchInputs } from "../../scripts/core/schedule-registry.mjs";
+import { inventory, loadRegistry, drift, workflowCrons, dispatchInputs, schalter } from "../../scripts/core/schedule-registry.mjs";
 import { leseCron, cronTrifft, faellig, takte, marke } from "../../worker-waker/src/zeitplan.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -213,4 +213,30 @@ test("SZ-13 · kein schedule:-Trigger, und Bedingungen auf das Schedule-Ereignis
     if (AUSNAHMEN.has(f)) { assert.ok(tot > 0, f + ": steht nicht mehr in den Ausnahmen noetig - aus AUSNAHMEN streichen"); continue; }
     assert.equal(tot, 0, f + ": " + tot + " Bedingung(en) auf das Schedule-Ereignis (nie wahr). Stattdessen inputs.zeitplan verwenden.");
   }
+});
+
+/* SZ-14 · Zeitplan-Schalter im Repo (Owner 20.12.2026: "Kann man das nicht direkt ins Repo schreiben?"): An/Aus eines Takts
+   steht als Feld "enabled" am Eintrag, nicht in einer Repo-Variable. Ein Workflow, der den Schalter liest, hat den Job
+   zeitplan-schalter (nur beim Takt, liest nur das Register) und sein Arbeitsjob laeuft beim Takt nur mit an == 'true'. */
+test("SZ-14 · Zeitplan-Schalter: enabled am Eintrag statt Repo-Variable, Job zeitplan-schalter, Arbeitsjob haengt daran", () => {
+  for (const e of REG.entries) if ("enabled" in e) assert.equal(typeof e.enabled, "boolean", e.id + ": enabled ist boolean");
+  const reg = { entries: [{ id: "a", workflow: "a.yml", cron: "1 2 * * *", timer: "waker" }, { id: "b", workflow: "b.yml", cron: "1 2 * * *", timer: "waker", enabled: false }, { id: "c", workflow: "c.yml", cron: "1 2 * * *", timer: "waker", enabled: true }] };
+  assert.equal(schalter(reg, "a.yml", "1 2 * * *").an, true, "ohne Feld an");
+  assert.equal(schalter(reg, "b.yml", "1 2 * * *").an, false);
+  assert.equal(schalter(reg, "c.yml", "1 2 * * *").an, true);
+  assert.equal(schalter(reg, "c.yml", "9 9 * * *").an, false, "Takt ohne Eintrag ist aus");
+  const MIT_SCHALTER = { "europe-fundamentals.yml": "fundamentals", "europe-close-fill.yml": "fill", "europe-discover-refresh.yml": "refresh" };
+  for (const [f, job] of Object.entries(MIT_SCHALTER)) {
+    const ohne = wf(f).replace(/^\s*#.*$/gm, "");
+    assert.doesNotMatch(ohne, /vars\.[A-Z_]*SCHEDULE_ENABLED/, f + ": Zeitplan-Schalter steht im Register, nicht in einer Repo-Variable");
+    assert.match(ohne, /\n  zeitplan-schalter:\n(?:[ \t]*\n)*    if: [^\n]*inputs\.zeitplan != ''\n/, f + ": Job zeitplan-schalter nur beim Takt");
+    assert.ok(ohne.includes("run: node scripts/core/schedule-registry.mjs --schalter " + f), f + ": Schalter liest den eigenen Workflow");
+    const block = ohne.slice(ohne.indexOf("\n  " + job + ":\n"), ohne.indexOf("runs-on:", ohne.indexOf("\n  " + job + ":\n")));
+    assert.match(block, /needs: zeitplan-schalter/, f + ": " + job + " haengt am Schalter");
+    assert.match(block, /!cancelled\(\)/, f + ": manueller Lauf trotz uebersprungenem Schalter");
+    assert.match(block, /\(inputs\.zeitplan != ''\) && needs\.zeitplan-schalter\.outputs\.an == 'true'/, f + ": Takt nur mit an");
+    const eintraege = REG.entries.filter((x) => x.workflow === f);
+    assert.ok(eintraege.length > 0 && eintraege.every((x) => typeof x.enabled === "boolean"), f + ": Eintrag nennt enabled ausdruecklich");
+  }
+  for (const id of ["europe-fundamentals", "europe-close-fill", "europe-discover-refresh"]) assert.equal(REG.entries.find((x) => x.id === id).enabled, true, id + " ist an (Owner-Freigabe)");
 });

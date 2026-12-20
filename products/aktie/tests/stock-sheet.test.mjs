@@ -252,3 +252,21 @@ test("AK-13 · 1T „Variante G“ (Owner 12.12.2026): gemeinsamer 1-Tages-Chart
   assert.match(app, /since\.hidden = day/, "im 1T keine Zeile „… · zum Vortag“");
   assert.doesNotMatch(dc, /localStorage\.setItem|published-close/, "speichert nichts, leitet keinen Schluss ab");
 });
+
+test("AK-EU · Europa-Phase 1 (Owner 20.12.2026): Vorschau aus der Discover-Kursreihe, Veränderung nach der Discover-Regel, Ziel Discover-Seite", () => {
+  const SK = require(join(ROOT, "assets/vu-stock-sheet.js"));
+  const D = require(join(ROOT, "discover/engines/europe-detail.js")), E = require(join(ROOT, "core/exchanges.js"));
+  const pts = []; for (let i = 0; i < 260; i++) pts.push([new Date(Date.UTC(2025, 11, 1) + i * 86400000 * 1.4).toISOString().slice(0, 10), 100 + i / 10]);
+  const v = SK.model.summarizeEurope({ securityId: "ref_SAP_DE_XETR", name: "SAP SE", logoKey: "SAP.DE", series: { securityId: "ref_SAP_DE_XETR", currency: "EUR", points: pts },
+    fundamentals: { ticker: "SAP.DE" }, detail: D, exchanges: E, page: "/discover/#/s/EUROPE/ref_SAP_DE_XETR" });
+  assert.equal(v.price.currency, "EUR"); assert.equal(v.price.value, pts[pts.length - 1][1]); assert.equal(v.exchange, "Xetra"); assert.equal(v.ticker, "SAP.DE");
+  assert.equal(v.change.label, "12 Monate"); assert.ok(v.change.pct > 0);
+  const h = SK.html.europe(v);
+  assert.match(h, /href="\/discover\/#\/s\/EUROPE\/ref_SAP_DE_XETR" data-vsk-open/);
+  assert.match(h, /\/discover\/logos\/files\/SAP\.DE\.png/); assert.match(h, /€/);
+  assert.doesNotMatch(h, /data-vsk-heart|In diesen Modulen|Vergleichen/, "keine Merkliste und keine Modul-Pillen für Europa (noch nicht routbar)");
+  // Ein ungeklärter Kurssprung über eine Lücke: keine Veränderung über diesen Zeitraum (europe-detail.js#gapJumps)
+  const jump = pts.map((p, i) => [p[0], i > 200 ? p[1] * 3 : p[1]]); jump.splice(195, 6);
+  const w = SK.model.summarizeEurope({ securityId: "ref_SAP_DE_XETR", series: { currency: "EUR", points: jump }, detail: D, exchanges: E });
+  assert.ok(!w.change || w.change.label !== "12 Monate");
+});

@@ -30,7 +30,7 @@
   var DERIVATIVES = { FUTURE: 1, OPTION: 1, SWAP: 1, FORWARD: 1, DERIVATIVE: 1 };
   var ROW_FIELDS = ["holdingId", "holdingIsin", "holdingCusip", "holdingSedol", "holdingTicker", "holdingExchange", "holdingName", "assetType",
     "weight", "marketValue", "marketValueCurrency", "shares", "country", "sector", "industry", "currency", "maturityDate", "coupon",
-    "derivativeType", "underlying", "payoff", "sourceRowId", "confidence"];
+    "derivativeType", "underlying", "payoff", "sourceRowId", "confidence", "issuerLei"];
 
   /* ---------------------------------------------------------- Zahlen */
   function parseNumber(raw) {
@@ -239,6 +239,50 @@
       mappedShareOfEquity: eqW ? round(mappedW / eqW, 4) : null, unresolvedCount: unresolved.length };
   }
 
+  /* ------------------------------------------------ Europa-Katalog
+     Europaeische Positionen (Europa-Phase 1, Owner 20.12.2026: „auch in Bereiche wie Vorsorge bei den ETF-Bestaenden“)
+     werden gegen den Europa-Katalog (discover/data/europe/catalog.json) gestellt. Kein unscharfer Namensabgleich:
+       1. ISIN exakt (Katalog-ISIN der Aktiengattung)
+       2. Emittenten-LEI (N-PORT ISSUER_LEI = Katalog companyId), nur wenn die ISIN gewechselt hat (Fresenius, Novo Nordisk):
+          genau ein Katalogtitel mit diesem LEI, gleiches ISIN-Land, keine zweite Position desselben Emittenten im Fonds
+          (Stamm und Vorzug nebeneinander) und kein Vorzugs-/Genussschein-Wort im Namen.
+     Positionen mit US-Zuordnung (vuTicker) bleiben unberuehrt. */
+  var PREFERRED = /\b(PRF|PFD|PREF|PREFERRED|PREFERENCE|VZ|VORZ[A-Z]*|NON[- ]?VOTING|GENUSS[A-Z]*)\b/i;
+  /* Beide Stufen haben eine Discover-Seite (/discover/#/s/EUROPE/<securityId>); DISCOVER_ONLY = noch nicht im Quant-Stamm. */
+  var OPEN_IN_DISCOVER = ["ACCEPTED", "DISCOVER_ONLY"];
+  function europeIndex(catalog) {
+    var rows = Array.isArray(catalog) ? catalog : (catalog && catalog.securities) || [];
+    var byIsin = {}, byLei = {};
+    rows.forEach(function (s) {
+      if (!s || s.region !== "EUROPE" || !s.securityId || (s.acceptance && OPEN_IN_DISCOVER.indexOf(s.acceptance) < 0)) return;
+      var e = { securityId: s.securityId, isin: s.isin || null, logoKey: s.logo && s.logo.status === "LOGO_VALID" && s.logo.key ? s.logo.key : null };
+      if (e.isin) byIsin[e.isin] = e;
+      var m = /^LEI:([A-Z0-9]{20})$/.exec(String(s.companyId || ""));
+      if (m) (byLei[m[1]] = byLei[m[1]] || []).push(e);
+    });
+    return { byIsin: byIsin, byLei: byLei };
+  }
+  /** Zuordnung einer Aktienposition zum Europa-Katalog: {securityId, logoKey, method: "ISIN_EUROPE"|"LEI_EUROPE"} oder null.
+      leiCount: Zahl der Aktienpositionen je Emittenten-LEI in diesem Bestand. */
+  function matchEurope(h, index, leiCount) {
+    if (!h || !index || h.assetType !== "EQUITY" || h.vuTicker) return null;
+    var e = h.holdingIsin && index.byIsin[h.holdingIsin];
+    if (e) return { securityId: e.securityId, logoKey: e.logoKey, method: "ISIN_EUROPE" };
+    var lei = h.issuerLei && String(h.issuerLei).toUpperCase(), list = lei && index.byLei[lei];
+    if (!list || list.length !== 1 || !h.holdingIsin) return null;
+    e = list[0];
+    if (!e.isin || e.isin.slice(0, 2) !== h.holdingIsin.slice(0, 2)) return null;
+    if (leiCount && leiCount[lei] !== 1) return null;
+    if (PREFERRED.test(String(h.holdingName || ""))) return null;
+    return { securityId: e.securityId, logoKey: e.logoKey, method: "LEI_EUROPE" };
+  }
+  /** Aktienpositionen je Emittenten-LEI (fuer matchEurope). */
+  function leiCounts(holdings) {
+    var c = {};
+    (holdings || []).forEach(function (h) { if (h && h.assetType === "EQUITY" && h.issuerLei) { var k = String(h.issuerLei).toUpperCase(); c[k] = (c[k] || 0) + 1; } });
+    return c;
+  }
+
   /**
    * Gewichtete Faktorwerte: scores = { vuCompanyId: { quality: 0..100, ... } }. Unter minCoverage (Anteil am Aktiengewicht) -> null.
    */
@@ -303,7 +347,7 @@
   var api = { SCHEMA: SCHEMA, ETF_HOLDINGS_SCHEMA_VERSION: SCHEMA, ASSET_TYPES: ASSET_TYPES, ROW_FIELDS: ROW_FIELDS, DERIVATIVES: DERIVATIVES,
     parseNumber: parseNumber, inferWeightUnit: inferWeightUnit, normalizeAssetType: normalizeAssetType, holdingKey: holdingKey, fnv: fnv,
     snapshot: snapshot, qualityGates: qualityGates, concentration: concentration, exposures: exposures, mapToCompanies: mapToCompanies,
-    factorExposure: factorExposure, summary: summary, COUNTRY_DE: COUNTRY_DE, sicSector: sicSector, SECTORS_DE: SECTORS_DE };
+    factorExposure: factorExposure, summary: summary, europeIndex: europeIndex, matchEurope: matchEurope, leiCounts: leiCounts, COUNTRY_DE: COUNTRY_DE, sicSector: sicSector, SECTORS_DE: SECTORS_DE };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else { global.VUVorsorge = global.VUVorsorge || {}; global.VUVorsorge.Holdings = api; }
 })(typeof window !== "undefined" ? window : globalThis);

@@ -55,6 +55,31 @@ test("Replikation, Ertragsverwendung, UCITS, Emittent normalisiert", () => {
 });
 
 /* ------------------------------------------------------------ Holdings */
+test("Europa-Katalog: ISIN exakt, LEI nur nach ISIN-Wechsel, eindeutig und ohne Vorzug; US-Zuordnung bleibt", () => {
+  const cat = { securities: [
+    { region: "EUROPE", securityId: "ref_FRE_DE_XETR", isin: "DE000FRE5EN2", companyId: "LEI:XDFJ0CYCOO1FXRFTQS51", acceptance: "ACCEPTED", logo: { status: "LOGO_VALID", key: "FRE.DE" } },
+    { region: "EUROPE", securityId: "ref_SAN_MC_XMAD", isin: "ES0113900J37", companyId: "LEI:5493006QMFDDMYWIAM13", acceptance: "DISCOVER_ONLY", logo: { status: "LOGO_FALLBACK" } },
+    { region: "EUROPE", securityId: "ref_VOW_DE_XETR", isin: "DE0007664005", companyId: "LEI:529900NNUPAGGOMPXZ31", acceptance: "ACCEPTED" },
+    { region: "EUROPE", securityId: "ref_VOW3_DE_XETR", isin: "DE0007664039", companyId: "LEI:529900NNUPAGGOMPXZ31", acceptance: "ACCEPTED" },
+    { region: "EUROPE", securityId: "ref_BMW_DE_XETR", isin: "DE0005190003", companyId: "LEI:YEH5ZCD6E441RHVHD759", acceptance: "ACCEPTED" },
+    { region: "EUROPE", securityId: "ref_XX_DE_XETR", isin: "DE0000000XX0", companyId: "LEI:529900XXXXXXXXXXXX00", acceptance: "REJECTED" }] };
+  const E = H.europeIndex(cat);
+  const eq = (x) => Object.assign({ assetType: "EQUITY" }, x);
+  assert.deepEqual(H.matchEurope(eq({ holdingIsin: "ES0113900J37" }), E), { securityId: "ref_SAN_MC_XMAD", logoKey: null, method: "ISIN_EUROPE" });
+  const fre = eq({ holdingIsin: "DE0005785604", issuerLei: "XDFJ0CYCOO1FXRFTQS51", holdingName: "Fresenius SE & Co. KGaA" });
+  assert.deepEqual(H.matchEurope(fre, E, H.leiCounts([fre])), { securityId: "ref_FRE_DE_XETR", logoKey: "FRE.DE", method: "LEI_EUROPE" });
+  // Zwei Gattungen im Katalog (VW St/Vz): der LEI ist nicht eindeutig
+  assert.equal(H.matchEurope(eq({ holdingIsin: "DE0007664013", issuerLei: "529900NNUPAGGOMPXZ31" }), E, null), null);
+  // BMW St und BMW Vz im selben Fonds: der LEI zeigt nicht, welche Gattung gemeint ist
+  const bmw = eq({ holdingIsin: "DE0005190003", issuerLei: "YEH5ZCD6E441RHVHD759" }), bmw3 = eq({ holdingIsin: "DE0005190037", issuerLei: "YEH5ZCD6E441RHVHD759" });
+  assert.equal(H.matchEurope(bmw3, E, H.leiCounts([bmw, bmw3])), null);
+  assert.equal(H.matchEurope(eq({ holdingIsin: "DE0005190037", issuerLei: "YEH5ZCD6E441RHVHD759", holdingName: "BMW AG Vz" }), E, {}), null);
+  // anderes ISIN-Land, nicht aufgenommener Titel, Nicht-Aktie, US-Zuordnung
+  assert.equal(H.matchEurope(eq({ holdingIsin: "US0000000001", issuerLei: "XDFJ0CYCOO1FXRFTQS51" }), E, null), null);
+  assert.equal(H.matchEurope(eq({ holdingIsin: "DE0000000XX0" }), E), null);
+  assert.equal(H.matchEurope({ assetType: "BOND", holdingIsin: "ES0113900J37" }, E), null);
+  assert.equal(H.matchEurope(eq({ holdingIsin: "ES0113900J37", vuTicker: "SAN" }), E), null);
+});
 const row = (name, w, extra) => Object.assign({ holdingName: name, weight: w, assetType: "EQUITY" }, extra || {});
 test("Gewichte: Prozent vs. Dezimal je Datei, 6,8 % bleibt 6,8 %", () => {
   assert.equal(H.inferWeightUnit([6.8, 5, 88.2]), "percent");
@@ -272,10 +297,10 @@ test("Amundi (Dezimal), Invesco (Prozent), EMT (laufende Kosten je ISIN)", () =>
 /* ------------------------------------------- N-PORT-Pipeline (Fixture) */
 test("SEC-N-PORT-Pipeline: Quartale -> Snapshots -> Holdings-Datei mit Exposures und Ereignissen", () => {
   const dir = mkdtempSync(join(tmpdir(), "vu-nport-"));
-  const { zips, mf } = makeFixture(dir);
+  const { zips, mf, catalog } = makeFixture(dir);
   execFileSync("node", [join(root, "products/vorsorge/producer/ingest-sec-nport.mjs"), "--work", join(dir, "work"), "--local", Object.entries(zips).map(([k, v]) => k + "=" + v).join(","), "--mf", mf], { stdio: "pipe" });
   const out = join(dir, "out");
-  execFileSync("node", [join(root, "products/vorsorge/producer/build-etf-intelligence.mjs"), "--work", join(dir, "work"), "--out", out], { stdio: "pipe" });
+  execFileSync("node", [join(root, "products/vorsorge/producer/build-etf-intelligence.mjs"), "--work", join(dir, "work"), "--out", out, "--europe-catalog", catalog], { stdio: "pipe" });
   const f = JSON.parse(readFileSync(join(out, "S000004310.json"), "utf8"));
   assert.equal(f.source, "SEC_NPORT"); assert.equal(f.asOf, "2026-06-30"); assert.equal(f.publishedAt, "2026-08-27");
   assert.equal(f.netAssets, 1200000000); assert.equal(f.netAssetsLevel, "FUND");
@@ -285,6 +310,16 @@ test("SEC-N-PORT-Pipeline: Quartale -> Snapshots -> Holdings-Datei mit Exposures
   assert.ok(ev.some((e) => e.eventType === "HOLDING_REMOVED" && e.entityName === "Delta AG"));
   assert.equal(f.changes.eventVersion, "1.0.0");
   assert.ok(Math.abs(f.exposures.countries.find((c) => c.key === "US").weight - 0.934) < 1e-9);
+  // Europa-Phase 1: europaeische Positionen per ISIN, nach ISIN-Wechsel per Emittenten-LEI; Vorzug (EP) nie ueber den LEI.
+  assert.equal(f.schemaVersion, "vu-vorsorge-holdings-file-1.1.0");
+  assert.deepEqual(f.rowFields.slice(-3), ["vuRegion", "vuSecurityId", "vuLogoKey"]);
+  const rowOf = (name) => f.holdings.find((r) => r[1] === name);
+  assert.deepEqual(rowOf("Epsilon SA").slice(-3), ["EUROPE", "ref_EPS_PA_XPAR", "EPS.PA"]);
+  assert.deepEqual(rowOf("Zeta SE").slice(-3), ["EUROPE", "ref_ZET_DE_XETR", null]);
+  assert.equal(rowOf("Eta AG").length, 9, "Vorzug ohne Europa-Spalten");
+  // US- und unzugeordnete Zeilen behalten genau die neun Spalten von 1.0.0
+  for (const n of ["Alpha Corp", "Beta Inc", "Gamma Ltd", "Omega Holdings"]) assert.equal(rowOf(n).length, 9, n);
+  assert.ok(Math.abs(f.mapping.mappedEuropeWeight - 0.034) < 1e-9);
   const idx = JSON.parse(readFileSync(join(out, "index.json"), "utf8"));
   assert.equal(idx.bySymbol.IVV[0], "S000004310"); assert.ok(!idx.bySymbol.NOTINDEX);
   // Schlanker Auszug fuer Startseite/Monitor: dieselben Quartale und derselbe Feed, ohne bySymbol
@@ -292,7 +327,7 @@ test("SEC-N-PORT-Pipeline: Quartale -> Snapshots -> Holdings-Datei mit Exposures
   assert.deepEqual(feed.quarters, idx.quarters); assert.deepEqual(feed.feed, idx.feed); assert.equal(feed.bySymbol, undefined);
   // Deterministisch: zweiter Build byte-gleich
   const out2 = join(dir, "out2");
-  execFileSync("node", [join(root, "products/vorsorge/producer/build-etf-intelligence.mjs"), "--work", join(dir, "work"), "--out", out2], { stdio: "pipe" });
+  execFileSync("node", [join(root, "products/vorsorge/producer/build-etf-intelligence.mjs"), "--work", join(dir, "work"), "--out", out2, "--europe-catalog", catalog], { stdio: "pipe" });
   assert.equal(readFileSync(join(out2, "S000004310.json"), "utf8"), readFileSync(join(out, "S000004310.json"), "utf8"));
 });
 test("Kostenaenderung zwischen Prospektstaenden: nur gleich definierte Felder, fehlend ist keine Aenderung", () => {

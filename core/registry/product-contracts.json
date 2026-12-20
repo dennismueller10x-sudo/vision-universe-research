@@ -244,6 +244,24 @@
       "ci": "ci.yml",
       "contractTests": ["screener/tests/*.test.mjs"],
       "consumes": ["technicalScreener"]
+    },
+    "vorsorge": {
+      "paths": ["vorsorge/**", "products/vorsorge/**"],
+      "reads": [
+        ".github/workflows/research.yml",
+        "assets/site-navigation.css",
+        "assets/site-navigation.js",
+        "core/identity.js",
+        "core/stock-context.js",
+        "index.html",
+        "konto/push-settings.js",
+        "quant/engines/canonical-total-return.js",
+        "scripts/access-gate/build.mjs",
+        "scripts/vorsorge/**"
+      ],
+      "ci": "ci.yml",
+      "contractTests": ["products/vorsorge/tests/*.test.mjs"],
+      "consumes": ["europeCatalog"]
     }
   },
   "interfaces": {
@@ -253,6 +271,8 @@
     "discoverSeries": { "artifact": "quant/data/market/discover-series/index.json", "schemaField": "schemaVersion", "schema": "discover-series-1.1.0", "provider": "quant" },
     "marketCapability": { "artifact": "quant/data/universe/market-capability.json", "schemaField": "version", "schema": "company-master-1.0.0", "provider": "quant" },
     "technicalScreener": { "artifact": "technical/data/screener-v1.json", "schemaField": "schemaVersion", "schema": "vu-technical-screener-1.0.0", "provider": "technical" },
+    "europeCatalog": { "artifact": "discover/data/europe/catalog.json", "schemaField": "schema", "schema": "europe-discover-public-catalog-1", "provider": "discover" },
+    "vorsorgeHoldings": { "artifact": "vorsorge/data/holdings/S000063351.json", "schemaField": "schemaVersion", "schema": "vu-vorsorge-holdings-file-1.1.0", "provider": "vorsorge" },
     "marketPulse": { "artifact": "quant/data/market/intelligence/market-pulse.json", "schemaField": "schemaVersion", "schema": "vu-market-pulse-1.1.0", "provider": "quant" }
   }
 }
