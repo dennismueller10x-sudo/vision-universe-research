@@ -82,7 +82,7 @@
           if(!logoCache.has(key))logoCache.set(key,(async()=>{const response=await fetchRetry(asset.path);if(!response.ok)throw Error('EUROPE_LOGO_UNAVAILABLE');const bytes=await response.arrayBuffer();if(await sha(bytes)!==asset.sha256||bytes.byteLength!==asset.bytes)throw Error('EUROPE_LOGO_HASH_MISMATCH');return asset;})().catch(()=>null));return logoCache.get(key);
         },loadSeries:async request=>{
           const binding=request.range==='1Y'?manifest.series[request.securityId]:manifest.history&&manifest.history[request.securityId]&&manifest.history[request.securityId][request.range];
-          if(!binding||request.basis!=='RAW_UNADJUSTED')throw Error('EUROPE_SERIES_NOT_PUBLISHED');
+          if(!binding||!['RAW_UNADJUSTED','FISCAL_ADJUSTED_CLOSE'].includes(request.basis))throw Error('EUROPE_SERIES_NOT_PUBLISHED');
           const key=binding.sha256;
           if(!cache.has(key))cache.set(key,read(binding).catch(error=>{cache.delete(key);throw error;}));
           return cache.get(key);

@@ -14,30 +14,35 @@ const root = path.resolve(import.meta.dirname, '../../..');
 test('IN-EU · Snapshot und Datenbox für SAP, Allianz (Euro, DAX-Werte) und Nestlé (CHF, keine Geschäftszahlen)', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'insights-eu-')), file = path.join(dir, 'artikel.json');
   fs.writeFileSync(file, JSON.stringify({ slug: 'test-europa', ticker: ['SAP.DE', 'ALV.DE', 'NESN.SW'] }));
-  const r = spawnSync(process.execPath, [path.join(root, 'products/insights/snapshot.mjs'), file], { encoding: 'utf8', cwd: root });
+  const r = spawnSync(process.execPath, [path.join(root, 'products/insights/snapshot.mjs'), file], { encoding: 'utf8', cwd: root, env: { ...process.env, VU_FX_OHNE_ABRUF: '1' } });
   assert.equal(r.status, 0, r.stderr);
   const a = JSON.parse(fs.readFileSync(file, 'utf8')), sap = a.daten.aktien['SAP.DE'], alv = a.daten.aktien['ALV.DE'], nes = a.daten.aktien['NESN.SW'];
   fs.rmSync(dir, { recursive: true, force: true });
+  /* DAX über den ETF-Proxy, sobald der Erzeuger dax.json geschrieben hat (scripts/marketstack/europe-benchmark.mjs); sonst der beschriftete Ersatz. */
+  const dax = alv.vergleich.art === 'DAX_ETF_PROXY';
   for (const d of [sap, alv]) {
     assert.equal(d.region, 'EUROPE'); assert.equal(d.waehrung, 'EUR'); assert.equal(d.zahlenQuelle, 'Fiscal.ai');
-    assert.equal(d.vergleich.index, 'DAX'); assert.ok(d.vergleich.werte >= 30); assert.match(d.vergleich.methode, /nicht der Indexstand/);
+    assert.equal(d.vergleich.index, 'DAX');
+    if (dax) { assert.equal(d.vergleich.art, 'DAX_ETF_PROXY'); assert.match(d.vergleich.methode, /EXS1/); }
+    else { assert.ok(d.vergleich.werte >= 30); assert.match(d.vergleich.methode, /nicht der Indexstand/); }
     assert.ok(d.kurs > 0 && d.umsatzTTM > 0 && d.serie.length > 100);
     assert.equal(d.fonds, null, 'keine 13F-Daten für Europa');
   }
   assert.equal(alv.securityId, 'ref_ALV_DE_XETR');
-  assert.equal(nes.vergleich.index, 'SMI');
+  assert.equal(nes.vergleich.index, dax ? 'DAX' : 'SMI');
   assert.equal(nes.umsatzTTM, null);
   assert.equal(nes.name, 'Nestlé');
 
   const html = datenBox('ALV.DE', a);
   assert.match(html, /463,10&nbsp;€/);
-  assert.match(html, /DAX-Werte im Schnitt, 12&nbsp;Monate/);
+  assert.match(html, dax ? /Gegenüber dem DAX, 12&nbsp;Monate/ : /DAX-Werte im Schnitt, 12&nbsp;Monate/);
   assert.match(html, /Mrd\.&nbsp;€/);
   assert.match(html, /Geschäftszahlen von Fiscal\.ai/);
   assert.doesNotMatch(html, /SEC|\$|13F/);
   const n = datenBox('NESN.SW', a);
-  assert.match(n, /85,09&nbsp;CHF/);
-  assert.match(n, /Umrechnung in Euro derzeit nicht möglich/);
+  /* Euro, wenn der EZB-Kurs des Schlusstags vorliegt (Datenzweig wie die Aktienseite), sonst ehrlich in CHF. */
+  if (nes.waehrung === 'EUR') { assert.equal(nes.originalWaehrung, 'CHF'); assert.match(n, /&nbsp;€/); assert.match(n, /umgerechnet aus CHF \(EZB-Referenzkurs je Tag\)/); }
+  else { assert.match(n, /85,09&nbsp;CHF/); assert.match(n, /Umrechnung in Euro derzeit nicht möglich/); }
   assert.match(n, /Für Umsatz, Marge und Bewertung liegen keine Geschäftszahlen vor/);
 });
 
