@@ -8,13 +8,12 @@
 #
 # ============================================================================
 # DAILY SCHEDULE (owner approval of 04.11.2026, under conditions).
-# Two switches, both required:
+# Two switches, both in the repository (since 20.12.2026; before, switch 2 was the
+# repository variable EUROPE_REFRESH_SCHEDULE_ENABLED):
 #   1. the entry europe-discover-refresh in core/registry/schedule.json (timer waker: the
 #      Cloudflare waker dispatches with zeitplan=<cron>; that run counts as scheduled), and
-#   2. the repository variable EUROPE_REFRESH_SCHEDULE_ENABLED=true
-#      (Settings > Secrets and variables > Actions > Variables; owner only).
-# Either one alone does nothing. Switching off: unset the variable (or set
-# it to anything but 'true'); a scheduled event then ends as a skipped job.
+#   2. its field "enabled": true (read by the job zeitplan-schalter).
+# Switching off: set "enabled": false on main; a scheduled event then ends as a skipped job.
 #
 # Cron '47 21 * * 1-5' (UTC, Cloudflare-Wecker): 22:47 CET in winter, 23:47 CEST in summer.
 # All ten venues are on Central European time (CET/CEST switch together on
@@ -109,7 +108,7 @@ on:
         description: 'Only for mode admission: at most this many candidates in this batch (empty = all; worst case 12 credits each must fit max_credits)'
         type: string
         default: ''
-  # ACTIVATION SWITCH 1 of 2: core/registry/schedule.json (switch 2 is the repository variable, see header).
+  # ACTIVATION SWITCH 1 of 2: core/registry/schedule.json (switch 2 is its field enabled, see header).
 permissions:
   contents: write
   actions: write
@@ -117,14 +116,39 @@ concurrency:
   group: europe-discover-refresh-${{ github.ref_name }}
   cancel-in-progress: false
 jobs:
+  zeitplan-schalter:
+    # Zeitplan-Schalter im Repo (20.12.2026, statt Repo-Variable): Feld "enabled" des Eintrags in
+    # core/registry/schedule.json; nur beim Takt des Weckers, liest nur das Register.
+    if: github.repository == 'dennismueller10x-sudo/vision-universe-research' && inputs.zeitplan != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      an: ${{ steps.schalter.outputs.an }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          sparse-checkout: |
+            core/registry/schedule.json
+            scripts/core/schedule-registry.mjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - id: schalter
+        env:
+          ZEITPLAN: ${{ inputs.zeitplan }}
+        run: node scripts/core/schedule-registry.mjs --schalter europe-discover-refresh.yml
   refresh:
-    # ACTIVATION SWITCH 2 of 2: a scheduled event runs only with the
-    # repository variable EUROPE_REFRESH_SCHEDULE_ENABLED=true, only on main
-    # and only as the first attempt.
+    # ACTIVATION SWITCH 2 of 2: a scheduled event runs only while the entry is
+    # "enabled": true (job zeitplan-schalter), only on main and only as the first attempt.
+    needs: zeitplan-schalter
     if: >-
-      github.repository == 'dennismueller10x-sudo/vision-universe-research' &&
+      !cancelled() && github.repository == 'dennismueller10x-sudo/vision-universe-research' &&
       (((github.event_name == 'workflow_dispatch' && !inputs.zeitplan) && inputs.mode != 'e9-symbol-probe' && inputs.mode != 'admission' && inputs.mode != 'logos') ||
-       ((inputs.zeitplan != '') && vars.EUROPE_REFRESH_SCHEDULE_ENABLED == 'true' &&
+       ((inputs.zeitplan != '') && needs.zeitplan-schalter.outputs.an == 'true' &&
         github.ref == 'refs/heads/main' && github.run_attempt == 1))
     runs-on: ubuntu-latest
     timeout-minutes: 60

@@ -13,7 +13,7 @@ import {
 import {
   normalizeCik, commonsTitle, namesAgree, namesEqual, collectItems, pickLogo, matchUniverse, checkLicense, safeSymbol,
   entityToItem, matchByName, searchName, namesStrong, licenseCode, cleanAuthor,
-  neueTitel, neueZuerst, watchFortschreiben, europeLogoMembers, sparqlEuropeIds, eigeneDatei
+  neueTitel, neueZuerst, watchFortschreiben, europeLogoMembers, sparqlEuropeIds, eigeneDatei, kuratierteCommons
 } from "../../scripts/discover/company-logos-lib.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -537,4 +537,30 @@ test("Logo-Dateien: Aufraeumen trifft nur die Datei des Titels, nicht Europa-Tic
   assert.equal(eigeneDatei("G.MI.png", "G"), false);
   assert.equal(eigeneDatei("MRK.DE.png", "MRK.DE"), true);
   assert.equal(eigeneDatei("BRK.B.png", "BRK"), false);
+});
+
+test("Kuratierte Commons-Dateien: gehen dem Wikidata-Treffer vor, nur Titel des Universums, nur Commons-Dateinamen", () => {
+  const cfg = JSON.parse(readFileSync(join(root, "discover", "config", "logo-commons.json"), "utf8")).symbols;
+  const rejects = JSON.parse(readFileSync(join(root, "discover", "config", "logo-rejects.json"), "utf8"));
+  for (const [sym, k] of Object.entries(cfg)) {
+    assert.ok(safeSymbol(sym), sym);
+    assert.match(k.title, /^File:[^|#<>]+\.(svg|png)$/i, sym);
+    assert.ok(!(rejects.titles || {})[k.title], "Gesperrte Datei gewaehlt: " + sym);
+    assert.ok(k.grund, sym + ": Grund fehlt");
+  }
+  assert.equal(cfg["VOW3.DE"].title, "File:Volkswagen logo 2019.svg", "VW: das runde VW-Zeichen, nicht der Schriftzug der Holding");
+  const matches = new Map([["VOW3.DE", { item: "Q156578", label: "Volkswagen Group", title: "File:Volkswagen Group Logo 2023.svg", titles: ["File:Volkswagen Group Logo 2023.svg"], via: "ISIN", sites: ["https://www.volkswagen-group.com/"] }]]);
+  const reasons = new Map([["AD.AS", "MEHRERE_ITEMS"]]);
+  const universe = [{ symbol: "VOW3.DE" }, { symbol: "AD.AS" }];
+  const gesetzt = kuratierteCommons(matches, reasons, universe, {
+    "VOW3.DE": { title: "File:Volkswagen logo 2019.svg", wikidata: "Q246" },
+    "AD.AS": { title: "File:Ahold Delhaize.svg" },
+    "XYZ.DE": { title: "File:Fremd.svg" },
+    "BAD.DE": { title: "https://example.com/x.png" }
+  });
+  assert.deepEqual(gesetzt, ["VOW3.DE", "AD.AS"]);
+  assert.deepEqual(matches.get("VOW3.DE"), { item: "Q246", label: "Volkswagen Group", title: "File:Volkswagen logo 2019.svg", titles: ["File:Volkswagen logo 2019.svg"], via: "KURATIERT", sites: ["https://www.volkswagen-group.com/"] });
+  assert.equal(matches.get("AD.AS").via, "KURATIERT");
+  assert.equal(reasons.has("AD.AS"), false);
+  assert.equal(matches.has("XYZ.DE"), false);
 });

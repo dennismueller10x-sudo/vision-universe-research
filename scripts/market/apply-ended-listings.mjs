@@ -54,8 +54,12 @@ export const RULE_VERSION = "ended-listings-1.0.0";
 export const EVIDENCE_SCHEMA = "listing-ended-evidence-1.0.0";
 export const MAX_LAG = 2;
 export const GRACE_DAYS = 7;
-/* Regel B: ACQUISITION; DELISTED (24.11.2026, Liquidation/Boersenabgang mit Form 25) nur mit sec.gov-Beleg. */
-const EVENTS = ["ACQUISITION", "DELISTED"];
+/* Regel B: ACQUISITION; DELISTED (24.11.2026, Liquidation/Boersenabgang mit Form 25) nur mit sec.gov-Beleg;
+   SUCCESSOR_ISSUER (Steuerung 19.12.2026, VBNK -> VRSA): ein Nachfolge-Emittent mit NEUER CIK ersetzt die Klasse per 8-K12B
+   (Rule 12g-3). Eng gefasst: nur Formular 8-K12B auf sec.gov, ausdruecklicher Tausch der alten Klasse (replacesClass: true,
+   exchangeRatio), Nachfolger-CIK und -Kuerzel und ein woertliches Zitat. Keine Verkettung der Historie (ADR-009 verlangt die
+   gleiche CIK): der Nachfolger beginnt mit eigener Reihe und kommt ueber die Freigabeliste ins Produkt. */
+const EVENTS = ["ACQUISITION", "DELISTED", "SUCCESSOR_ISSUER"];
 /* Regel E (Steuerung 23.11.2026): Ereignisse fuer Titel OHNE eigene Reihe. Nur mit SEC-Beleg (sources auf sec.gov) und
    noSeries: true im Eintrag; wirkt nur ueber die Freigabeliste (Gate --approved), nie fuer einen Titel mit Reihe. */
 export const EVENTS_NO_SERIES = Object.freeze(["TICKER_CHANGE", "DELISTED"]);
@@ -76,6 +80,13 @@ export function indexEvidence(doc) {
     if (!noSeries && r.event === "TICKER_CHANGE") bad("Regel E verlangt noSeries: true und einen sec.gov-Beleg");
     if (noSeries ? !EVENTS_NO_SERIES.includes(r.event) : !EVENTS.includes(r.event)) bad("event " + r.event);
     if (r.event === "DELISTED" && !(r.sources || []).some((u) => /^https:\/\/www\.sec\.gov\//.test(u))) bad("DELISTED verlangt einen sec.gov-Beleg");
+    if (r.event === "SUCCESSOR_ISSUER") {
+      const n = r.successor || {};
+      if (!(r.sources || []).some((u) => /^https:\/\/www\.sec\.gov\//.test(u))) bad("SUCCESSOR_ISSUER verlangt einen sec.gov-Beleg");
+      if (n.form !== "8-K12B" || !/^\d{10}-\d{2}-\d{6}$/.test(String(n.accession || ""))) bad("SUCCESSOR_ISSUER verlangt form 8-K12B mit accession");
+      if (n.replacesClass !== true || !/^\d+(\.\d+)?:\d+(\.\d+)?$/.test(String(n.exchangeRatio || ""))) bad("SUCCESSOR_ISSUER verlangt replacesClass: true und exchangeRatio");
+      if (!/^\d{10}$/.test(String(n.cik || "")) || typeof n.ticker !== "string" || !n.ticker || typeof n.quote !== "string" || n.quote.length < 20) bad("SUCCESSOR_ISSUER verlangt cik, ticker und quote des Nachfolgers");
+    }
     if (noSeries && !(r.sources || []).some((u) => /^https:\/\/www\.sec\.gov\//.test(u))) bad("Regel E verlangt noSeries: true und einen sec.gov-Beleg");
     if (!ISO.test(r.effectiveDate || "")) bad("effectiveDate");
     if (typeof r.counterparty !== "string" || !r.counterparty) bad("counterparty");
@@ -115,7 +126,8 @@ export function judgeEnded(decision, series, state, evidence, ref, lag) {
   }
   if (evidence && !evidence.noSeries && EVENTS.includes(evidence.event) && t.to <= addDays(evidence.effectiveDate, GRACE_DAYS)) {
     return exclude("CONFIRMED_LISTING_ENDED:" + evidence.event, "ENDED_LISTING:" + evidence.event,
-      { event: evidence.event, effectiveDate: evidence.effectiveDate, counterparty: evidence.counterparty, sources: evidence.sources });
+      { event: evidence.event, effectiveDate: evidence.effectiveDate, counterparty: evidence.counterparty, sources: evidence.sources,
+        ...(evidence.successor ? { successor: evidence.successor } : {}) });
   }
   return null;
 }

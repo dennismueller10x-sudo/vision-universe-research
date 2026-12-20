@@ -98,7 +98,9 @@ test('V10 identity bindings select the recorded master row on the sourced interv
    const rows=JSON.parse(readFileSync(join(root,'quant/data/market/security-master/us-security-master.json'),'utf8')).rows.filter(r=>r.ticker===resolved.ticker);
    assert.equal(rows.length,1,rec.securityId+': Ausnahme gilt nur, solange der Produktstamm genau eine Zeile führt ('+resolved.cause+', Stamm-Commit '+resolved.masterCommit+')');
    assert.doesNotThrow(()=>A.createLoader(root)(rec.securityId));
-  } else assert.throws(()=>A.createLoader(root)(rec.securityId),/^Error: AMBIGUOUS_LISTING_IDENTITY$/);
+  // Fail closed bleibt Pflicht. Eine offene Kapitalmassnahme der Reihe (CORPORATE_ACTION_UNRESOLVED) prueft der Lader VOR der Identitaet
+  // und sperrt dann ebenfalls (19.12.2026: ref_LAB, Umfirmierung zu TRLN mit 1:35-Reverse-Split, Split-Woche 11.12. offen).
+  } else assert.throws(()=>A.createLoader(root)(rec.securityId),/^Error: (AMBIGUOUS_LISTING_IDENTITY|CORPORATE_ACTION_UNRESOLVED:\[.*\])$/);
   const o=outcome(()=>L(rec.securityId));
   // Ein Split nach dem Pruefstand rechnet die split-bereinigte Reihe rueckwirkend um: der Verlaufsschutz schlaegt dann zu Recht fehl (fail closed).
   // Zugelassen nur, wenn die Live-Reihe einen Split nach historyGuard.checkedTo belegt; jede andere Abweichung bleibt ein Fehler.
