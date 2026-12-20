@@ -111,6 +111,14 @@
     }
     return aus;
   }
+  /* Der Boersenwert steht in der Kurswaehrung (valuation.marketCap.currency), nicht in der Berichtswaehrung der Datei
+     (AstraZeneca: Bericht USD, Boersenwert GBP). Fuer diese eine Zeile gilt sie als Quelle. */
+  function inKurswaehrung(waehrung, f) {
+    if (!waehrung || !rahmen.quelle) return f();
+    var alt = rahmen.quelle;
+    rahmen.quelle = waehrung;
+    try { return f(); } finally { rahmen.quelle = alt; }
+  }
   function nativeWaehrung(unit) {
     if (rahmen.quelle && unit !== "shares") return rahmen.quelle;
     return (typeof unit === "string" && unit.indexOf("/") > 0) ? unit.split("/")[0] : (unit || "USD");
@@ -143,6 +151,15 @@
     var abs = Math.abs(v * 100);
     var text = abs >= 1000 ? Math.round(abs).toLocaleString("de-DE") : abs.toFixed(d).replace(".", ",");
     return (v > 0 ? "+" : v < 0 ? "−" : "") + text + " %";
+  }
+  /* Dividendenrendite mit Zeitraum (Europa, 20.12.2026): GJ-Ausschuettungen oder zwoelf Monate; ist die naechste Saison schon
+   vorbei, steht der alte Wert ausdruecklich als veraltet da (dividendenRenditeVeraltet). US ohne Zeitraum wie bisher. */
+  function dividendeZeile(g, fmt) {
+    var z = g.dividendenZeitraum, alt = isNum(g.dividendenRenditeVeraltet);
+    if (!isNum(g.dividendenRendite) && !alt) return null;
+    var wann = !z ? "" : z.art === "TTM" ? " · Ausschüttungen der letzten zwölf Monate" : " · Ausschüttungen im GJ " + z.fy;
+    return alt ? { label: "Dividendenrendite (veraltet)" + wann + ", die Ausschüttung danach fehlt noch", wert: fmt(g.dividendenRenditeVeraltet) }
+               : { label: "Dividendenrendite" + wann, wert: fmt(g.dividendenRendite) };
   }
   function prozentOhneVz(v, digits) {
     if (!isNum(v)) return "–";
@@ -589,7 +606,7 @@
       a.cash_and_equivalents ? { label: "Kasse (Ende GJ " + l.fiscalYear + ")", wert: zahl(a.cash_and_equivalents, "cash_and_equivalents") } : null,
       a.total_debt ? { label: "Schulden (Ende GJ " + l.fiscalYear + ")", wert: zahl(a.total_debt, "total_debt") } : null,
       a.shares_outstanding ? { label: "Aktien (Ende GJ " + l.fiscalYear + ")", wert: geld(a.shares_outstanding.v, "shares") } : null,
-      isNum(g.dividendenRendite) ? { label: "Dividendenrendite", wert: prozentOhneVz(g.dividendenRendite) } : null
+      dividendeZeile(g, prozentOhneVz)
     ].filter(Boolean);
     if (weitere.length) {
       var auf = el("details", { class: "dx-weitere" }, [
@@ -703,13 +720,14 @@
        genau dieser Tag; ohne ihn bleibt die Zeile in Originalwaehrung. */
     var bewertungsTag = f.asOf || null;
     var stichtag = bewertungsTag ? { end: bewertungsTag, start: null } : null;
+    var kursW = v.marketCap && v.marketCap.currency || null;
     var weitere = [
-      v.marketCap ? { label: "Marktwert", wert: geld(v.marketCap.value, "USD", stichtag, null, "MARKET_PRICE"),
+      v.marketCap ? { label: "Marktwert", wert: inKurswaehrung(v.marketCap.currency, function () { return geld(v.marketCap.value, v.marketCap.currency || "USD", stichtag, null, "MARKET_PRICE"); }),
                       zusatz: "Kurs × " + geld(v.marketCap.shares, "shares") + " Aktien" } : null,
       v.pe ? { label: "Gewinn je Aktie (" + v.pe.basis + ")",
-               wert: geld(v.pe.eps, "USD/shares", stichtag, null, "MARKET_PRICE"), zusatz: null } : null,
+               wert: inKurswaehrung(kursW, function () { return geld(v.pe.eps, "USD/shares", stichtag, null, "MARKET_PRICE"); }), zusatz: null } : null,
       isNum(v.price) ? { label: "Kurs der Rechnung",
-                         wert: geld(v.price, "USD/shares", stichtag, null, "MARKET_PRICE"),
+                         wert: inKurswaehrung(kursW, function () { return geld(v.price, "USD/shares", stichtag, null, "MARKET_PRICE"); }),
                          zusatz: "Stand " + (bewertungsTag || "") } : null
     ].filter(Boolean);
     if (weitere.length) {

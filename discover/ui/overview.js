@@ -31,6 +31,16 @@
   }
   /* Europa (Owner 19.12.2026): Beträge in der Berichtswährung der Fundamentaldaten, sonst in der Börsenwährung; US wie bisher in Dollar. */
   function cur(d) { return d && d.region === "EUROPE" ? (d.fundamentals && d.fundamentals.currency) || d.currency || "EUR" : "USD"; }
+  /* Börsenwert (Europa 20.12.2026): steht in der Kurswährung (marketCap.currency, z. B. GBP bei AstraZeneca mit Bericht in USD),
+     angezeigt in Euro, wenn der Kurs des Stichtags vorliegt; sonst in der Kurswährung. US: wie bisher. */
+  function boersenwert(mc, d) {
+    var L = global.VUFx && global.VUFx.layer, from = mc.currency || cur(d), when = (d.fundamentals && d.fundamentals.asOf) || d.asOf || null;
+    if (d && d.region === "EUROPE" && L && L.money && when && from !== "EUR") {
+      var m = L.money(mc.value, from, when, "MARKET_PRICE", { displayCurrency: "EUR" });
+      if (m && m.conversionAvailable && m.display && isNum(m.display.value)) return usd(m.display.value, "EUR");
+    }
+    return usd(mc.value, from);
+  }
   /* Zeichen der Währung aus dem zentralen Formatter (kein fest verdrahtetes Symbol); ohne ihn der Code. */
   function sym(d) {
     var c = cur(d), F = global.VUFx && global.VUFx.Format;
@@ -211,7 +221,7 @@
     var mx = Math.max(pe, isNum(med) ? med : 0) || 1;
     var ctx = v.context || {};
     var tiles = [
-      U().tile("Börsenwert", v.marketCap && isNum(v.marketCap.value) ? usd(v.marketCap.value, cur(d)) : "–", "Kurs × Aktien"),
+      U().tile("Börsenwert", v.marketCap && isNum(v.marketCap.value) ? boersenwert(v.marketCap, d) : "–", "Kurs × Aktien"),
       U().tile("Kurs-Umsatz (KUV)", v.ps && isNum(v.ps.value) ? num(v.ps.value, 1) : "–", isNum(ctx.psMedian) ? "Markt: " + num(ctx.psMedian, 1) : ""),
       U().tile("Gewinnrendite", pe > 0 ? num(100 / pe, 1) + " %" : "–", "1 / KGV"),
       U().tile("Free-Cashflow-Rendite", v.fcfYield && isNum(v.fcfYield.value) ? num(v.fcfYield.value * 100, 1) + " %" : "–", "Cash je 100 " + sym(d) + " Börsenwert")

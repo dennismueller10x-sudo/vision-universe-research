@@ -279,11 +279,13 @@
 
 
 
-  function compactMoney(value, when) {
+  /* Europa (20.12.2026): der Boersenwert steht in der Kurswaehrung (valuation.marketCap.currency, z. B. GBP, CHF) und
+     wird immer in Euro gezeigt (Registry.displayCurrencyForRegion). Ohne Angabe wie bisher Dollar. */
+  function compactMoney(value, when, native, region) {
     var L = (typeof VUFx !== "undefined" && VUFx) ? VUFx.layer : null;
-    var cur = "USD";
+    var cur = native || "USD";
     if (L && when) {
-      var m = L.money(value, "USD", when, "MARKET_PRICE");
+      var m = L.money(value, cur, when, "MARKET_PRICE", region === "EUROPE" ? { displayCurrency: "EUR" } : undefined);
       if (m && m.conversionAvailable && m.display && Number.isFinite(m.display.value)) {
         value = m.display.value;
         cur = m.display.currency;
@@ -312,7 +314,7 @@
     }
     if (valuation.marketCap && Number.isFinite(valuation.marketCap.value))
       cards.push({ label: "Marktkapitalisierung",
-                   text: compactMoney(valuation.marketCap.value, (detail && detail.asOf) || null),
+                   text: compactMoney(valuation.marketCap.value, (detail && detail.asOf) || null, valuation.marketCap.currency || null, detail && detail.region),
                    note: "Kurs × ausgegebene Aktien" });
     if (valuation.pe) add("KGV", valuation.pe.value, "Kurs ÷ Gewinn je Aktie · " + valuation.pe.basis);
     if (valuation.ps) add("KUV", valuation.ps.value, "Marktwert ÷ Umsatz · " + valuation.ps.basis);

@@ -269,11 +269,13 @@
     var k = close.value / fetchPrice.value, w = JSON.parse(JSON.stringify(v));
     w.price = close.value;
     w.priceDate = close.date;
-    if (w.marketCap && isNum(w.marketCap.shares)) w.marketCap.value = Math.round(w.marketCap.shares * close.value);
-    else if (w.marketCap && isNum(w.marketCap.value)) w.marketCap.value = Math.round(w.marketCap.value * k);
+    /* Nur das Verhaeltnis der Schluesse (k) zaehlt: der Boersenwert steht in der Waehrung (GBP), der Schluss in der
+       Notierungseinheit (GBX, Pence) - Aktien x Schluss waere das Hundertfache. KGV und Gewinn je Aktie stehen bei einem
+       umgerechneten Bericht (valuation.fx) in einer anderen Waehrung als der Schluss. */
+    if (w.marketCap && isNum(w.marketCap.value)) w.marketCap.value = Math.round(w.marketCap.value * k);
     if (w.ps && isNum(w.ps.value)) w.ps.value = w.ps.value * k;
     if (w.fcfYield && isNum(w.fcfYield.value)) w.fcfYield.value = w.fcfYield.value / k;
-    if (w.pe && isNum(w.pe.value)) w.pe.value = isNum(w.pe.eps) && w.pe.eps > 0 ? close.value / w.pe.eps : w.pe.value * k;
+    if (w.pe && isNum(w.pe.value)) w.pe.value = w.pe.value * close.value / fetchPrice.value;
     var med = w.relative && w.relative.peMedian;
     if (w.relative && isNum(med) && med > 0 && w.pe && isNum(w.pe.value) && w.pe.value > 0) {
       var q = w.pe.value / med, stufe = q > 1.5 ? "hoch" : q < 0.67 ? "niedrig" : "mittel";

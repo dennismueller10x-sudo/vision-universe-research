@@ -60,7 +60,7 @@ async function europaDaten(t) {
     name: row.name === row.name.toUpperCase() ? Brief.shortName(row.name) : row.name, region: 'EUROPE', securityId: row.securityId, waehrung: b.currency, ...(b.converted ? { originalWaehrung: b.originalCurrency } : {}),
     boerse: Brief.venue(row.mic), indizes: b.indexes, kursStand: b.asOf, kurs: b.price, r1m: p100(b.r1m), r12m: p100(b.r1y), abstandHoch: p100(b.fromHigh52w),
     kgv: f.available ? f.pe : null, kuv: null, wachstum: f.available ? r(f.revenueGrowth) : null, nettomarge: f.available ? r(f.netMargin) : null, fcfMarge: f.available ? r(f.fcfMargin) : null,
-    marktwert: f.available && f.currency === 'EUR' ? f.marketCap : null, umsatzTTM: f.available && f.currency === 'EUR' ? f.revenueTTM : null, ttmBis: f.available ? f.ttmThrough : null, fundStand: f.available ? f.asOf : null,
+    marktwert: f.available && f.marketCapCurrency === 'EUR' ? f.marketCap : null, umsatzTTM: f.available && f.currency === 'EUR' ? f.revenueTTM : null, ttmBis: f.available ? f.ttmThrough : null, fundStand: f.available ? f.asOf : null,
     zahlenQuelle: f.available ? f.source : null, zahlenWaehrung: f.available ? f.currency : null,
     gesundheit: (doc?.fundamentals?.health?.categories || []).map((c) => [c.label.replace('Profitabilitaet', 'Profitabilität'), c.grade]),
     vergleich: ref.kind === 'DAX_ETF_PROXY' ? { index: 'DAX', art: ref.kind, r1m: p100(ref.r1m), r12m: p100(ref.r1y), relativ12m: p100(ref.rel1y), beta: ref.beta1y, stand: ref.asOf, methode: ref.method }

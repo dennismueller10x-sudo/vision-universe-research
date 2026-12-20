@@ -862,7 +862,10 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
         : null,
       isNum(g.dividendenRendite)
         ? { label: "Dividendenrendite", wert: K.prozent(g.dividendenRendite, false),
-            zusatz: null, ton: null }
+            zusatz: g.dividendenZeitraum ? (g.dividendenZeitraum.art === "TTM" ? "Ausschüttungen der letzten zwölf Monate" : "Ausschüttungen im GJ " + g.dividendenZeitraum.fy) : null, ton: null }
+        : isNum(g.dividendenRenditeVeraltet) && g.dividendenZeitraum
+        ? { label: "Dividendenrendite (veraltet)", wert: K.prozent(g.dividendenRenditeVeraltet, false),
+            zusatz: "Ausschüttungen im GJ " + g.dividendenZeitraum.fy + ", die Ausschüttung danach fehlt noch in den Daten", ton: null }
         : null
     ].filter(Boolean);
 
