@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<html lang="de" data-theme="dark" data-theme-mode="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="de"><head><meta charset="utf-8">
+<!-- Hell/Dunkel folgt dem Regler der Seite (Owner 20.12.2026), wie /technical/: gespeicherte Wahl, sonst dunkel. -->
+<script>(function(){var w="dark";try{var v=localStorage.getItem("vu-discover-theme-v1");if(v==="dark"||v==="light")w=v;}catch(e){}var h=document.documentElement;h.setAttribute("data-theme",w);h.setAttribute("data-theme-mode",w);})();</script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Ideen · Technical · Vision Universe®</title>
 <!-- Technical Ideen-Engine (Owner 05.12.2026): Auswahl nach Momentum + Profitabilität + Rückkäufen, Zonenbühne und Technik-Check als Orientierung.
@@ -64,7 +66,43 @@ svg{display:block;width:100%}
 .find button{background:var(--lime);color:#000;border:0;border-radius:99px;font:inherit;font-weight:900;padding:0 18px}.findmsg{margin:-6px 14px 12px;color:#ffe94d;font-size:13px;font-weight:600}
 .strip button.single{outline:2px solid var(--lime)}
 .ix{margin-top:10px;border:1px solid #232326;border-radius:16px;background:#101012;overflow:hidden}.ix-d+.ix-d{border-top:1px solid #1f1f22}.ix-d summary{list-style:none;cursor:pointer;display:flex !important;align-items:center;gap:10px;box-sizing:border-box;min-height:44px;margin:0;padding:8px 12px;line-height:1.3}.ix-d summary::-webkit-details-marker{display:none}.ix-i{flex:none;display:flex !important;align-items:center;justify-content:center;width:26px;height:26px;margin:0 !important;border-radius:8px;background:var(--lime);color:#000}.ix svg{display:block;width:auto;flex:none}.ix-t{flex:1;min-width:0;color:#e4e4e8;font-size:13px;font-weight:700}.ix-t b{color:var(--lime);font-weight:900}.ix-m{color:#8c8c92;font-weight:600}.ix-c{flex:none;display:block;color:#7c7c82;transition:transform .2s}.ix-d[open] .ix-c{transform:rotate(180deg)}.ix-b{padding:0 12px 12px 48px}.ix-b p{margin:0;color:#b4b4b8;font-size:12.5px;font-weight:600;line-height:1.45}.ix-b p.ix-s{color:#7c7c82;font-size:11.5px;margin-top:6px}
-</style></head><body class="tc-body"><vu-navigation theme="dark" no-preview no-dock></vu-navigation><script src="/assets/site-navigation.js"></script><div class="app vu-ui">
+
+/* Helle Darstellung (Owner 20.12.2026: der Regler oben gilt überall). Die Bühne zeichnet ihre Linien mit festen Farben;
+   hier werden sie für den hellen Grund umgefärbt (CSS schlägt SVG-Attribute). */
+:root:not([data-theme=dark]){--mut:#6e6e6e;--card:#f4f4f4;--pill:#e9e9e9;--hair:#e1e1e1}
+:root:not([data-theme=dark]) html,:root:not([data-theme=dark]) body{background:#fff;color:#000}
+:root:not([data-theme=dark]) .brand,:root:not([data-theme=dark]) .rnd,:root:not([data-theme=dark]) .crumb a{background:#f0f0f0;color:#000}
+:root:not([data-theme=dark]) .brand i{background:#eef7d2;color:#3f6600}
+:root:not([data-theme=dark]) .strip button,:root:not([data-theme=dark]) .src button,:root:not([data-theme=dark]) .sctl button,:root:not([data-theme=dark]) .tabs a{color:#000}
+:root:not([data-theme=dark]) .strip button.on,:root:not([data-theme=dark]) .tabs a.on{background:#000;color:#fff}:root:not([data-theme=dark]) .strip button.on small{color:#bbb}
+:root:not([data-theme=dark]) .tabs a,:root:not([data-theme=dark]) .sctl button,:root:not([data-theme=dark]) .src em{background:#e9e9e9}
+:root:not([data-theme=dark]) .src em.hit{background:var(--lime);color:#000}
+:root:not([data-theme=dark]) .st{background:#fff}
+:root:not([data-theme=dark]) .st-sub b{color:#000}
+:root:not([data-theme=dark]) .ax{fill:#8a8a8a}:root:not([data-theme=dark]) .gl{stroke:#efefef}
+:root:not([data-theme=dark]) .price{stroke:#111}
+:root:not([data-theme=dark]) .lab{stroke:#fff}
+:root:not([data-theme=dark]) .story{background:rgba(255,255,255,.95);border-color:#e1e1e1}
+:root:not([data-theme=dark]) .bars i{background:#ddd}:root:not([data-theme=dark]) .bars i.done{background:#000}
+:root:not([data-theme=dark]) .why div:before{color:#bbb}
+:root:not([data-theme=dark]) .bil{background:#fafafa}:root:not([data-theme=dark]) .bil .g b{color:#000}
+:root:not([data-theme=dark]) .warn,:root:not([data-theme=dark]) .findmsg{color:#8a6d00!important}
+:root:not([data-theme=dark]) .nav{background:rgba(255,255,255,.94);border-color:#e1e1e1;color:#444}
+:root:not([data-theme=dark]) .draft{background:#f4f4f4;color:#555}
+:root:not([data-theme=dark]) .rg .bar{background:#e6e6e6}:root:not([data-theme=dark]) .rg em,:root:not([data-theme=dark]) .ix-t b{color:#3f6600}
+:root:not([data-theme=dark]) .find input{background:#f4f4f4;border-color:#e1e1e1;color:#000}
+:root:not([data-theme=dark]) .ix{background:#fafafa;border-color:#e6e6e6}:root:not([data-theme=dark]) .ix-d+.ix-d{border-color:#ececec}
+:root:not([data-theme=dark]) .ix-t{color:#222}:root:not([data-theme=dark]) .ix-b p{color:#555}
+:root:not([data-theme=dark]) .st svg [stroke="#fff"],:root:not([data-theme=dark]) .st svg [stroke="#ffffff"]{stroke:#000}
+:root:not([data-theme=dark]) .st svg [fill="#fff"],:root:not([data-theme=dark]) .st svg [fill="#ffffff"]{fill:#000}
+:root:not([data-theme=dark]) .st svg circle[fill="#000"]{fill:#fff}
+:root:not([data-theme=dark]) .st svg circle[fill="#fff"][stroke="#000"]{fill:#000;stroke:#fff}
+:root:not([data-theme=dark]) .st svg [stroke="#c8f531"]{stroke:#4f8a00}
+:root:not([data-theme=dark]) .st svg [fill="#c8f531"]{fill:#4f8a00}
+:root:not([data-theme=dark]) .st svg [stroke="#333"],:root:not([data-theme=dark]) .st svg [stroke="#2e2e2e"]{stroke:#d0d0d0}
+:root:not([data-theme=dark]) .st svg [stroke="#bdbdbd"]{stroke:#8a8a8a}
+:root:not([data-theme=dark]) .st svg [fill="#ffe94d"]{fill:#8a6d00}:root:not([data-theme=dark]) .st svg [stroke="#ffe94d"]{stroke:#8a6d00}
+</style></head><body class="tc-body"><vu-navigation theme="dark" theme-switch no-preview no-dock></vu-navigation><script>document.querySelector("vu-navigation").setAttribute("theme",document.documentElement.getAttribute("data-theme")||"dark");</script><script src="/assets/site-navigation.js"></script><div class="app vu-ui">
 <div class="draft">Forschung, nicht zertifiziert · Kurse vom <span id="asof"></span> · Firmenzahlen SEC · Auswahl vom <span id="sel"></span></div>
 <nav class="tabs"><a href="/technical/">Heute</a><a class="on" href="/technical/ideen/">Ideen</a><a href="/technical/#/muster">Muster</a><a href="/technical/#/screener">Screener</a><a href="/technical/#/chart">Chart</a><a href="/technical/#/lernen">Lernen</a></nav>
 <div class="sec" style="padding-top:0;padding-bottom:0"><h2 class="h2" style="margin-bottom:2px">Ideen des Monats</h2><div style="color:#8c8c8c;font-size:13px;font-weight:600;line-height:1.35">Starker Trend, hohe Profitabilität, Aktienrückkäufe.</div>
@@ -143,7 +181,7 @@ function side(){document.getElementById("tc").innerHTML=techCheck(Z.ideas[cur]);
  document.getElementById("cb").hidden=!(x.ev||[]).length;document.getElementById("why").innerHTML=(x.ev||[]).map(q=>`<div class="${q.s==="SUPPORTS"?"s":q.s==="CONTRADICTS"?"c":""}">${q.t}</div>`).join("");
  const e=null;document.getElementById("bil").innerHTML=`<div class="k">Vorwärtstest seit Dezember 2026 · Forschung, nicht zertifiziert</div><p>Die Auswahl jedes Monats wird beim ersten Lauf gespeichert und danach nicht mehr verändert. Gemessen wird der Durchschnitt der Ideen vom Auswahlkurs bis zur nächsten Auswahl, ohne Kosten, gegen SPY.</p>`+Z.raw.vorwaerts.map(v=>`<div class="zr"><span>${v.monat.split("-").reverse().join("/")}${v.offen?" · läuft":""}<small>${v.gemessen} von ${v.ideen} Ideen · ${de(v.von)} bis ${de(v.bis)}</small></span><b>${v.rendite==null?"–":(v.rendite>=0?"+":"−")+Math.abs(v.rendite*100).toFixed(1).replace(".",",")+" %"}<small>SPY ${v.spy==null?"–":(v.spy>=0?"+":"−")+Math.abs(v.spy*100).toFixed(1).replace(".",",")+" %"}</small></b></div>`).join("")+(e?`<div class="g"><div><b>${Math.round(e.fill*100)} %</b>Zone erreicht</div><div><b>${Math.round(e.t1*100)} %</b>Ziel 1 vor Absicherung</div><div><b>${Math.round(e.base*100)} %</b>Zufallsvergleich</div></div><p class="warn">Bisher kein Vorteil gegenüber zufälligen Einstiegen gleicher Geometrie (${e.n.toLocaleString("de-DE")} Fälle, heutige Engine). Die neue Engine misst je Quellen-Kombination neu, die Lernrunde behält nur, was besser ist.</p>`:"")}
 
-function techCheck(x){const T=x.tech,G="#c8f531",Y="#ffe94d",R="#ff4d6d",f=v=>v==null?"–":(Math.round(v*10)/10).toString().replace(".",","),yes=v=>v===true;
+function techCheck(x){const lt=document.documentElement.getAttribute("data-theme")!=="dark",T=x.tech,G=lt?"#4f8a00":"#c8f531",Y=lt?"#8a6d00":"#ffe94d",R=lt?"#d92d20":"#ff4d6d",f=v=>v==null?"–":(Math.round(v*10)/10).toString().replace(".",","),yes=v=>v===true;
  const row=(c,t,s,v)=>`<div class="tc-r"><i class="tc-d" style="background:${c}"></i><span><b>${t}</b><small>${s}</small></span><em style="color:${c}">${v}</em></div>`,L=T.linien,V=T.volumen,Rs=T.rsi,Tr=T.trend;
  const nL=[L.w10,L.w30,L.w40].filter(Boolean).length,ph=L.w30&&L.w30r?"Phase 2 (Aufwärtstrend)":!L.w30&&!L.w30r?"Phase 4 (Abwärtstrend)":"Phase 1/3 (Übergang)";
  const vr=V.rel,vc=V.hat===false?"#8c8c8c":vr>=1.5&&V.obv?G:vr>=1||V.obv?Y:R,rd=Rs.woche,rc=rd>=50&&rd<=75?G:rd>75?Y:R;
