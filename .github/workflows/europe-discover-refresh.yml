@@ -293,6 +293,10 @@ jobs:
       ADMISSION_ISINS: ${{ inputs.isins }}
       ADMISSION_LIMIT: ${{ inputs.limit }}
       MIN_QUOTA_REMAINING: '5000'
+      # Time budget of the provider phase (run 50615258474 hung for the whole
+      # 120-minute job): after it no further history request starts, the rest
+      # is deferred to the next run and what was collected is still published.
+      TIME_BUDGET_MINUTES: '75'
     steps:
       - uses: actions/checkout@v4
         with:
@@ -301,7 +305,7 @@ jobs:
         with:
           node-version: '22'
       - name: Admission, isolation and refresh regressions (fake provider)
-        run: node --test scripts/marketstack/tests/europe-discover-admission.test.mjs core/tests/global-published-contract.test.mjs
+        run: node --test scripts/marketstack/tests/europe-discover-admission.test.mjs scripts/marketstack/tests/europe-blue-chip-admission.test.mjs scripts/marketstack/tests/europe-admission-time-budget.test.mjs core/tests/global-published-contract.test.mjs
       - name: Request estimate (no provider call)
         run: |
           set -euo pipefail
@@ -314,7 +318,7 @@ jobs:
         run: |
           set -euo pipefail
           if [ -z "${MARKETSTACK_API_KEY:-}" ]; then echo "::error::MARKETSTACK_API_KEY secret is not configured"; exit 1; fi
-          node scripts/marketstack/europe-discover-publication.mjs admission --out discover/data/europe --privateDir "${RUNNER_TEMP}/vu-europe-admission-private" --maxCredits "$MAX_CREDITS" --minQuotaRemaining "$MIN_QUOTA_REMAINING" --isins "$ADMISSION_ISINS" --limit "$ADMISSION_LIMIT" --replaceFiscal true --reportPath "${RUNNER_TEMP}/europe-admission-report.json"
+          node scripts/marketstack/europe-discover-publication.mjs admission --out discover/data/europe --privateDir "${RUNNER_TEMP}/vu-europe-admission-private" --maxCredits "$MAX_CREDITS" --minQuotaRemaining "$MIN_QUOTA_REMAINING" --isins "$ADMISSION_ISINS" --limit "$ADMISSION_LIMIT" --timeBudgetMinutes "$TIME_BUDGET_MINUTES" --replaceFiscal true --reportPath "${RUNNER_TEMP}/europe-admission-report.json"
       - name: Remove private provider responses
         if: always()
         run: rm -rf -- "${RUNNER_TEMP}/vu-europe-admission-private"
@@ -324,7 +328,7 @@ jobs:
           set -euo pipefail
           f="${RUNNER_TEMP}/europe-admission-report.json"
           if [ ! -f "$f" ]; then echo "no run report"; exit 0; fi
-          node -e 'const r=require(process.argv[1]),q=(r.run||{}).quota||{};const lines=["### Europe-Aufnahme","","Universum: "+JSON.stringify(r.universe)+", Requests "+(r.run||{}).requests+", abgerechnet "+(r.run||{}).actualBilledCredits+", Kontingent "+q.remaining+" / "+q.limit,"","Aufgenommen ("+(r.admitted||[]).length+"):",...(r.admitted||[]).map(a=>"- "+a.securityId+" "+a.isin+" "+a.firstDate+".."+a.lastDate+" ("+a.observations+")"),"","Nicht aufgenommen ("+(r.rejected||[]).length+"):",...(r.rejected||[]).map(x=>"- "+x.isin+" "+(x.name||"")+" "+(x.providerSymbol||"")+": "+x.reason+(x.admissionReasons?" "+x.admissionReasons.join(","):"")+(x.reasonCodes?" "+x.reasonCodes.join(","):""))];console.log(lines.join("\n"));require("fs").appendFileSync(process.env.GITHUB_STEP_SUMMARY,lines.join("\n")+"\n");' "$f"
+          node -e 'const r=require(process.argv[1]),q=(r.run||{}).quota||{};const lines=["### Europe-Aufnahme","","Universum: "+JSON.stringify(r.universe)+", Requests "+(r.run||{}).requests+", abgerechnet "+(r.run||{}).actualBilledCredits+", Kontingent "+q.remaining+" / "+q.limit,"","Aufgenommen ("+(r.admitted||[]).length+"):",...(r.admitted||[]).map(a=>"- "+a.securityId+" "+a.isin+" "+a.firstDate+".."+a.lastDate+" ("+a.observations+")"),"","Zurueckgestellt (naechster Lauf): "+(r.deferred||[]).length+((r.run||{}).timeBudget?" (Zeitbudget erreicht)":""),"","Nicht aufgenommen ("+(r.rejected||[]).length+"):",...(r.rejected||[]).map(x=>"- "+x.isin+" "+(x.name||"")+" "+(x.providerSymbol||"")+": "+x.reason+(x.admissionReasons?" "+x.admissionReasons.join(","):"")+(x.reasonCodes?" "+x.reasonCodes.join(","):""))];console.log(lines.join("\n"));require("fs").appendFileSync(process.env.GITHUB_STEP_SUMMARY,lines.join("\n")+"\n");' "$f"
       - name: Zentrale Logos in den Europa-Katalog (Erzeuger, ohne Anfrage)
         if: steps.admission.outcome == 'success'
         run: node scripts/marketstack/europe-discover-publication.mjs logos --out discover/data/europe
