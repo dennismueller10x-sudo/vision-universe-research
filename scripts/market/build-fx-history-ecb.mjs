@@ -38,7 +38,7 @@ import { writeFileSync, mkdirSync, readFileSync, existsSync, readdirSync } from 
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { recentSeries, RECENT_DAYS } from "./lib/fx-recent.mjs";
-import { europeTradingCurrencies } from "./lib/europe-trading-currencies.mjs";
+import { europeTradingCurrencies, europeReportingCurrencies } from "./lib/europe-trading-currencies.mjs";
 import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
@@ -81,7 +81,7 @@ const requirements = readFirst(
 /* Dazu die Boersenwaehrungen des Europa-Katalogs (Europa in Euro, 20.12.2026): sie stehen direkt im Katalog, damit ein neuer
    Handelsplatz (Oslo NOK, London GBX -> GBP) schon im naechsten taeglichen Lauf sein Paar bekommt, nicht erst nach dem
    naechsten Lauf des Paarbedarfs (currency-fx-verify.yml). */
-const europeCurrencies = [...europeTradingCurrencies(ROOT).keys()];
+const europeCurrencies = [...europeTradingCurrencies(ROOT).keys(), ...europeReportingCurrencies(ROOT).keys()];
 const neededCurrencies = requirements
   ? [...new Set([
       ...Object.keys(requirements.reportingCurrencies || {}),

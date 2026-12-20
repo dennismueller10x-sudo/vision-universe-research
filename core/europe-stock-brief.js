@@ -30,11 +30,14 @@
   root.VUCore.EuropeStockBrief = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';
-  var VERSION = 'europe-stock-brief-1.1.0';
+  var VERSION = 'europe-stock-brief-1.2.0';
   var DE_INDEXES = ['DAX', 'MDAX', 'SDAX', 'TecDAX'];
   /* Nationale Leitindizes; deutsche Werte (DAX-Familie oder Sitz DE) vergleichen mit dem DAX. */
   var LEADING = ['DAX', 'SMI', 'CAC 40', 'AEX', 'FTSEMIB', 'FTSE 100', 'IBEX 35', 'BEL 20', 'ATX', 'OMXS30', 'OMXC25', 'OMXH25', 'OBX', 'PSI', 'ISEQ 20', 'EURO STOXX 50'];
-  var UNIT = { eur_m: ['EUR', 1e6], chf_m: ['CHF', 1e6], gbx_m: ['GBP', 1e6], sek_m: ['SEK', 1e6], dkk_m: ['DKK', 1e6], nok_m: ['NOK', 1e6], usd_m: ['USD', 1e6] };
+  /* Einheit des Kompaktblocks = Kurswaehrung in Mio. (discover/engines/unternehmen.js); London seit 20.12.2026 gbp_m
+     (Kurs von Pence in Pfund umgerechnet), aeltere Dateien gbx_m. Weitere ISO-Codes ueber unitOf. */
+  var UNIT = { eur_m: ['EUR', 1e6], chf_m: ['CHF', 1e6], gbp_m: ['GBP', 1e6], gbx_m: ['GBP', 1e6], sek_m: ['SEK', 1e6], dkk_m: ['DKK', 1e6], nok_m: ['NOK', 1e6], usd_m: ['USD', 1e6] };
+  function unitOf(e) { return UNIT[e] || (/^[a-z]{3}_m$/.test(e || '') ? [e.slice(0, 3).toUpperCase(), 1e6] : null); }
   var MISSING_TEXT = 'keine Daten';
   /* Börsenname je MIC für Quellenzeilen (dieselben Namen wie studio/reels/tools/stock_storyboard.mjs). */
   var VENUE = { XETR: 'Xetra', XPAR: 'Euronext Paris', XAMS: 'Euronext Amsterdam', XSWX: 'SIX Swiss Exchange', XMIL: 'Borsa Italiana', XMAD: 'BME', XBRU: 'Euronext Brüssel',
@@ -154,7 +157,7 @@
   function fundamentals(doc) {
     var g = doc && doc.geschaeftszahlen, f = doc && doc.fundamentals;
     if (!g || !f || f.available === false) return { available: false, reason: MISSING_TEXT };
-    var unit = UNIT[g.einheit] || null, factor = unit ? unit[1] : null;
+    var unit = unitOf(g.einheit), factor = unit ? unit[1] : null;
     var currency = (f.units && f.units.revenue) || (unit && unit[0]) || null;
     var rows = (f.compare && f.compare.rows) || [];
     var rev = rows.filter(function (r) { return r.metric === 'revenue'; })[0];
@@ -164,6 +167,10 @@
         ? { fromFy: r.then.fy, toFy: r.now.fy, from: r.then.value, to: r.now.value, pct: r.change ? num(r.change.pct) : null, cagr: r.change ? num(r.change.cagr) : null } : null;
     }
     var mc = f.valuation && f.valuation.marketCap;
+    /* Boersenwert in der Kurswaehrung (Bewertung, 20.12.2026), nicht in der Berichtswaehrung: AstraZeneca berichtet in USD,
+       der Boersenwert ist GBP. Dateien vor dem Reindex tragen keine Waehrung am Boersenwert; dort ist es die Kurswaehrung
+       der Einheit. */
+    var mcCurrency = mc ? (mc.currency || (unit && unit[0]) || null) : null;
     return {
       available: true, currency: currency, asOf: doc.asOf || f.asOf || null, status: g.status || null,
       source: doc.source && doc.source.provider === 'FISCAL_AI' ? 'Fiscal.ai' : (doc.source && doc.source.provider) || null,
@@ -175,7 +182,7 @@
       pe: g.kgvStatus === 'CALCULATED' ? num(g.kgv) : null,
       dividendYield: g.dividendenRenditeStatus === 'CALCULATED' ? num(g.dividendenRendite) : null,
       fcfMargin: doc.metrics ? num(doc.metrics.f_fcfMargin) : null,
-      marketCap: mc ? num(mc.value) : null,
+      marketCap: mc ? num(mc.value) : null, marketCapCurrency: mcCurrency,
       revenue: cmp(rev), netIncome: cmp(ni),
       hook: doc.hook && doc.hook.text ? doc.hook.text : null,
       stale: !!doc.fundamentalStale || g.status === 'STALE_FUNDAMENTALS'

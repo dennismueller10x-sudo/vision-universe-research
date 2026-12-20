@@ -16,8 +16,9 @@
  *
  * Bewertung: Kurs = juengster Marketstack-Schluss (discover/data/europe/series, EUR) zum Abrufzeitpunkt;
  * "im Vergleich" = Median der europaeischen Titel mit Geschaeftszahlen (nicht der US-Markt), siehe index.json
- * valuationContext. Abschluesse in einer anderen Waehrung als der Kurs: keine Kurs-Kennzahlen
- * (REPORTING_CURRENCY_MISMATCH), wie NON_USD_REPORTING bei US-Titeln.
+ * valuationContext. Kurs in der Waehrung (GBX -> GBP). Abschluesse in einer anderen Waehrung als der Kurs: Boersenwert
+ * in der Kurswaehrung, Kennzahlen mit dem EZB-Kurs des Bewertungstags (quant/data/market/fx/ecb), ohne ihn zurueckgehalten
+ * (REPORTING_CURRENCY_MISMATCH).
  *
  * Inkrementell: ein Titel wird nur neu geholt, wenn sein naechster Bericht faellig ist (fetch.nextCheck:
  * Quartalsende + 151 Tage, Jahresende + 465 Tage bei Jahresberichtern; danach alle 21 Tage, bis er da ist)
@@ -92,6 +93,9 @@ function inScope(sec, scope) {
   return true;
 }
 
+/* Abbildungen, deren Projektionen nur bei Verdacht sofort neu geholt werden (sonst mit dem naechsten faelligen Bericht):
+   1.1.0 -> 1.2.0 aendert nur den Nettogewinn bei aufgegebenen Geschaeftsbereichen (Fiscal.netIncomeSuspect). */
+const SOFT_MAPPINGS = new Set(["fiscal-fundamentals-1.1.0"]);
 /** Was ist faellig? Liefert die Liste in Abrufreihenfolge (Rang, dann am laengsten faellig). */
 export function plan({ catalog, existing, notFound, overrides, scope = "dax", mode = "incremental", today, limit = Infinity }) {
   const due = [];
@@ -106,7 +110,8 @@ export function plan({ catalog, existing, notFound, overrides, scope = "dax", mo
     else if (!prev && nf && nf.companyKey === companyKey && nf.lastTried && addDays(nf.lastTried, RULES.notFoundRetryDays) > today) continue;
     else if (!prev) reason = nf ? "NOT_FOUND_RETRY" : "NEW";
     else if (prev.fetch && prev.fetch.companyKey !== companyKey) reason = "KEY_CHANGED";
-    else if (!prev.fetch || prev.fetch.mapping !== Fiscal.VERSION) reason = "MAPPING_CHANGED";
+    else if (!prev.fetch || (prev.fetch.mapping !== Fiscal.VERSION && (!SOFT_MAPPINGS.has(prev.fetch.mapping) ||
+             Fiscal.netIncomeSuspect(prev.fundamentals && prev.fundamentals.latest)))) reason = "MAPPING_CHANGED";
     else if (!prev.fetch || !prev.fetch.nextCheck || prev.fetch.nextCheck <= today) { reason = "REPORT_DUE"; since = (prev.fetch && prev.fetch.nextCheck) || since; }
     if (!reason) continue;
     due.push({ securityId: sec.securityId, ticker: sec.ticker, name: sec.name, companyKey, tier: tierOf(sec), reason, since, sec });
@@ -132,11 +137,67 @@ export function priceOf(root, securityId) {
   return out;
 }
 
+/* -------------------------------------------------------------- Waehrung des Kurses, Wechselkurs */
+const Registry = require(join(ROOT, "quant/engines/fx/currency-registry.js"));
+const FxRates = require(join(ROOT, "quant/engines/fx/fx-rates.js"));
+const FxProviders = require(join(ROOT, "quant/engines/fx/fx-provider-registry.js"));
+export const FX_DIR_REL = "quant/data/market/fx/ecb";
+
+/** Kurs in der Waehrung statt in der Notierungseinheit: London notiert in Pence (GBX), Abschluesse stehen in Pfund (GBP).
+ *  Ohne diese Umrechnung galt jeder Londoner Titel als "Berichtswaehrung ungleich Kurswaehrung" (54 Titel ohne Boersenwert). */
+export function priceInCurrency(price) {
+  if (!price || !isNum(price.value)) return { value: null, currency: (price && price.currency) || "EUR" };
+  const u = Registry.quoteUnit(price.currency || "EUR");
+  if (!u) return { value: price.value, currency: price.currency || "EUR" };
+  return { value: price.value / u.divisor, currency: u.currency };
+}
+
+/** EZB-Referenzkurse (Erzeuger scripts/market/build-fx-history-ecb.mjs, Datenart fxReference) als Store; fehlt die Ablage: null. */
+export function loadFxStore(root) {
+  const dir = join(root, FX_DIR_REL);
+  if (!existsSync(dir)) return null;
+  const store = FxRates.createStore();
+  let n = 0;
+  for (const f of readdirSync(dir)) {
+    if (!/^EUR[A-Z]{3}\.json$/.test(f)) continue;
+    try {
+      const d = readJSON(join(dir, f));
+      if (d && d.base === "EUR" && Array.isArray(d.points) && d.points.length) { store.ingest("EUR", d.quote, d.points, FxProviders.ingestMeta("ecb", { frequency: "DAILY" })); n++; }
+    } catch { /* defekte Reihe: dieses Paar fehlt */ }
+  }
+  return n ? store : null;
+}
+
+/** Ein belegter Kurs from -> to am Tag date (EZB, ueber EUR trianguliert) oder null. Kein Raten, kein alter Kurs ueber zehn Tage. */
+export function fxFor(store, from, to, date) {
+  if (!store || !from || !to || from === to || !date) return null;
+  const q = store.rateAt(from, to, date);
+  if (!q || q.available !== true || !isNum(q.rate) || q.rate <= 0) return null;
+  return { from, to, rate: q.rate, date: q.asOf || date, source: "ecb" };
+}
+
+/** Berichtswaehrung einer Projektion (units der Datei). */
+function reportingCurrencyOf(units) {
+  const u = units || {};
+  const c = [u.revenue, u.net_income, u.stockholders_equity, u.total_assets].find((x) => typeof x === "string" && x !== "shares");
+  return c ? String(c).split("/")[0] : null;
+}
+
+/** Geschaeftszahlen-Kompakt an eine mit Wechselkurs berechnete Bewertung angleichen: dasselbe KGV, ein Wert. */
+function kompaktAngleichen(g, valuation) {
+  if (!g || !valuation || !valuation.pe || g.kgvStatus === "CALCULATED") return g;
+  if (g.kgvStatus !== "REPORTING_CURRENCY_MISMATCH") return g;
+  g.kgv = Math.round(valuation.pe.value * 100) / 100;
+  g.kgvStatus = "CALCULATED";
+  if (valuation.fx) g.kgvFx = valuation.fx;
+  return g;
+}
+
 /* -------------------------------------------------------------- Projektion */
 const FINANZ_TEMPLATES = new Set(["Financials", "Insurance", "Bank", "Banks"]);
 
 /** Aus den drei Abschluessen (nur im Speicher) die Anzeige-Projektion eines Titels. */
-export function project({ statements, sec, companyKey, price, today, generatedAt }) {
+export function project({ statements, sec, companyKey, price, today, generatedAt, fxStore = null }) {
   const bundle = Fiscal.toConsumerBundle(statements, { name: sec.name, ticker: sec.ticker, securityId: sec.securityId, companyKey, asOf: today, generatedAt });
   const template = (statements.income && statements.income.reportingTemplate) || null;
   const finanz = FINANZ_TEMPLATES.has(template);
@@ -153,17 +214,23 @@ export function project({ statements, sec, companyKey, price, today, generatedAt
   }
   model.source = Fiscal.SOURCE;
   const capabilities = Fundamentals.capabilities(model);
-  const priceValue = price.price ? price.price.value : null;
-  const priceCurrency = price.price ? price.price.currency : "EUR";
+  /* Kurs in der Waehrung (GBX -> GBP); die Datei behaelt den Schluss in der Notierungseinheit (price), die Bewertung
+     rechnet in der Waehrung. Berichtet der Titel in einer anderen Waehrung (AstraZeneca USD, Kurs GBP), kommt der
+     EZB-Kurs des Bewertungstags dazu; ohne ihn nur der Boersenwert. */
+  const pc = priceInCurrency(price.price);
+  const priceValue = pc.value;
+  const priceCurrency = pc.currency;
+  const berichtet = reportingCurrencyOf(bundle && bundle.units);
+  const fx = berichtet && berichtet !== priceCurrency ? fxFor(fxStore, berichtet, priceCurrency, price.price && price.price.date) : null;
   const opts = { sector: finanz ? "Financials" : null, price: priceValue, priceStatus: priceValue === null ? "SOURCE_MISSING" : "CALCULATED", finanz,
-                 avgDollarVolume: null, splits: [], priceCurrency, foreignCheck: false, quelle: "FISCAL_AI" };
+                 avgDollarVolume: null, splits: [], priceCurrency, priceDate: (price.price && price.price.date) || null, foreignCheck: false, quelle: "FISCAL_AI", fx };
   const p = Projection.project(model, opts);
   const signals = { fundamentals: true };
   let hook = null, valuation = { available: false }, geschaeftszahlen, omitted = null, stale = null;
   if (p.stale) {
     stale = p.stale; omitted = p.omitted;
     for (const key of Object.keys(metricStatus)) metricStatus[key] = "STALE_FUNDAMENTALS";
-    geschaeftszahlen = Unternehmen.ausConsumerBundle(model, { preis: priceValue, preisStatus: opts.priceStatus, veraltet: stale, finanz, preisWaehrung: priceCurrency, quelle: "FISCAL_AI" });
+    geschaeftszahlen = Unternehmen.ausConsumerBundle(model, { preis: priceValue, preisStatus: opts.priceStatus, veraltet: stale, finanz, preisWaehrung: priceCurrency, preisDatum: price.price && price.price.date, quelle: "FISCAL_AI" });
   } else {
     omitted = p.omitted;
     Object.assign(metrics, p.metrics);
@@ -171,7 +238,7 @@ export function project({ statements, sec, companyKey, price, today, generatedAt
     for (const key of Object.keys(metrics)) metricStatus[key] = isNum(metrics[key]) ? "CALCULATED" : "SOURCE_MISSING";
     Object.assign(signals, p.signals);
     valuation = p.valuation;
-    geschaeftszahlen = p.kompakt;
+    geschaeftszahlen = kompaktAngleichen(p.kompakt, valuation);
     hook = Projection.fundamentalHook(model, p.sig);
   }
   const fundamentals = Projection.detail(model, { capabilities, priceRange: price.range, context: null, valuation });
@@ -236,17 +303,83 @@ export function textbausteineAngleichen(node) {
   return node;
 }
 
+/* BEWERTUNG OHNE ROHDATEN NACHZIEHEN (20.12.2026). Bis dahin galt jeder Titel, dessen Kurswaehrung nicht der
+   Berichtswaehrung glich, als nicht bewertbar - auch London (Kurs in Pence, Bericht in Pfund) und Heimatnotierungen mit
+   Bericht in Dollar (AstraZeneca, HSBC). Der Reindex hat keine Abschluesse, aber die Datei traegt, was die Bewertung
+   braucht: Aktienzahlen und Free Cashflow im Block latest, Umsatz, Gewinn je Aktie und Basis im Kompaktblock. Daraus
+   rechnet dieselbe Funktion wie beim Abruf (Projection.valuationOf) neu - nur fuer diese Titel; alle anderen bekommen nur
+   die Waehrung an den Boersenwert geschrieben. */
+function miniModel(f) {
+  const l = f.latest || {}, a = l.annual || {}, t = l.ttm || {};
+  const fy = l.fiscalYear || f.latestFiscalYear || null;
+  const row = (x) => (x && isNum(x.v) ? { fy, end: x.end, v: x.v, filed: x.filed || null } : null);
+  const list = (x) => (row(x) ? [row(x)] : []);
+  const qShares = t.shares_outstanding && t.shares_outstanding.kind === "INSTANT" && isNum(t.shares_outstanding.v) ? [{ end: t.shares_outstanding.end, v: t.shares_outstanding.v }] : [];
+  return { units: f.units || {}, years: f.fiscalYears || [], coverage: { ttmThrough: f.ttmThrough || null },
+           annual: { revenue: list(a.revenue), shares_outstanding: list(a.shares_outstanding), diluted_weighted_average_shares: list(a.diluted_weighted_average_shares),
+                     free_cash_flow: list(a.free_cash_flow) },
+           quarterly: { shares_outstanding: qShares },
+           ttm: t.free_cash_flow && isNum(t.free_cash_flow.v) ? { free_cash_flow: { v: t.free_cash_flow.v, through: t.free_cash_flow.through || null } } : {} };
+}
+const NACHZIEHEN = new Set(["REPORTING_CURRENCY_MISMATCH", "NON_USD_REPORTING"]);
+export function revalue(r, fxStore) {
+  const f = r && r.fundamentals;
+  if (!f || f.available === false || !f.valuation || r.fundamentalStale) return false;
+  const v = f.valuation, pc = priceInCurrency(r.price);
+  if (v.marketCap && !v.marketCap.currency && !v.fx) { v.marketCap.currency = pc.currency; return true; }
+  if (v.marketCap || !NACHZIEHEN.has(v.marketCapReason) || !isNum(pc.value) || pc.value <= 0) return false;
+  const g = r.geschaeftszahlen || {};
+  const berichtet = reportingCurrencyOf(f.units);
+  const fx = berichtet && berichtet !== pc.currency ? fxFor(fxStore, berichtet, pc.currency, r.price && r.price.date) : null;
+  const neu = Projection.valuationOf(miniModel(f), g, pc.value, null, [], { priceCurrency: pc.currency, foreignCheck: false, fx });
+  if (!neu.marketCap) return false;
+  f.valuation = Object.assign(neu, { context: v.context || null });
+  kompaktAngleichen(g, neu);
+  if (g.berichtswaehrung === undefined && berichtet && g.status === "CALCULATED") g.berichtswaehrung = berichtet;
+  r.metrics = r.metrics || {}; r.metricStatus = r.metricStatus || {};
+  for (const [key, x] of [["f_pe", neu.pe], ["f_ps", neu.ps], ["f_fcfYield", neu.fcfYield]]) {
+    const val = x && isNum(x.value) ? Contract.shippedNumber(x.value) : null;
+    r.metrics[key] = val; r.metricStatus[key] = isNum(val) ? "CALCULATED" : (r.metricStatus[key] === "STALE_FUNDAMENTALS" ? "STALE_FUNDAMENTALS" : "SOURCE_MISSING");
+  }
+  return true;
+}
+
+/* Berichtswaehrung im Kompaktblock (discover/engines/unternehmen.js seit 20.12.2026): Dateien von vorher nannten sie nur,
+   wenn sie von der Kurswaehrung abwich; die Aktienseite las Lonza-Zahlen in CHF deshalb als Euro. */
+function berichtswaehrungNachtragen(r) {
+  const g = r && r.geschaeftszahlen, f = r && r.fundamentals;
+  if (!g || g.status !== "CALCULATED" || g.berichtswaehrung || !f) return;
+  const b = reportingCurrencyOf(f.units);
+  if (b) g.berichtswaehrung = b;
+}
+
+/* Dividendenrendite ohne Rohdaten einordnen (20.12.2026, MBG.DE 11,7 %): Zeitraum dazuschreiben und Veraltetes als
+   veraltet kennzeichnen, mit derselben Regel wie beim Abruf (Unternehmen.dividendeVerorten). Idempotent. */
+export function dividendePruefen(r) {
+  const g = r && r.geschaeftszahlen, l = r && r.fundamentals && r.fundamentals.latest;
+  if (!g || g.dividendenRenditeStatus !== "CALCULATED" || g.dividendenZeitraum || !l) return false;
+  const t = l.ttm || {}, dp = l.annual && l.annual.dividends_paid;
+  const dz = g.basis === "TTM" && t.dividends_paid && isNum(t.dividends_paid.v) ? { art: "TTM", bis: t.dividends_paid.end }
+           : dp ? { art: "GJ", fy: l.fiscalYear || (r.fundamentals.latestFiscalYear ?? null), bis: dp.end } : null;
+  if (!dz) return false;
+  Unternehmen.dividendeVerorten(g, dz, r.price && r.price.date);
+  return true;
+}
+
 /** Bewertung im Vergleich zum Median der europaeischen Titel; Index neu. Schreibt nur geaenderte Dateien. */
-export function reindex(out, { today, run = null, notFound = null } = {}) {
+export function reindex(out, { today, run = null, notFound = null, root = ROOT } = {}) {
   mkdirSync(out, { recursive: true });
   const records = loadExisting(out);
   const prev = loadIndex(out) || {};
   const list = [...records.values()].sort((a, b) => a.securityId.localeCompare(b.securityId));
+  const before0 = new Map(list.map((r) => [r.securityId, serialize(r)]));
+  const fxStore = loadFxStore(root);
+  for (const r of list) { revalue(r, fxStore); berichtswaehrungNachtragen(r); dividendePruefen(r); }
   const context = Object.assign(Projection.valuationContext(list.map((r) => r.metrics && r.metrics.f_pe), list.map((r) => r.metrics && r.metrics.f_ps)),
     { universe: "EUROPE_FISCAL", note: "Median der europaeischen Titel mit Geschaeftszahlen aus Fiscal.ai (KGV, KUV zwischen 0 und 500)" });
   for (const r of list) {
     const v = r.fundamentals && r.fundamentals.valuation;
-    const before = serialize(r);
+    const before = before0.get(r.securityId);
     textbausteineAngleichen(r);
     if (v) {
       delete v.relative;
@@ -289,7 +422,8 @@ const NOT_FOUND = /not.?found/i;
 export async function run({ root = ROOT, out, call, ledger, scope = "dax", mode = "incremental", limit = Infinity, today, generatedAt, monthlyCap = RULES.monthlyCap, log = () => {} }) {
   checkRights(root);
   mkdirSync(out, { recursive: true });
-  if (mode === "reindex") return { index: reindex(out, { today }), fetched: [], errors: [], skipped: [], planned: [] };
+  if (mode === "reindex") return { index: reindex(out, { today, root }), fetched: [], errors: [], skipped: [], planned: [] };
+  const fxStore = loadFxStore(root);
   const catalog = readJSON(join(root, "discover/data/europe/catalog.json"));
   const overrides = existsSync(join(root, KEYS_REL)) ? (readJSON(join(root, KEYS_REL)).keys || {}) : {};
   const prevIndex = loadIndex(out) || {};
@@ -323,7 +457,7 @@ export async function run({ root = ROOT, out, call, ledger, scope = "dax", mode 
     }
     if (failure) { errors.push({ ticker: item.ticker, capability: CAPABILITIES.income, code: failure.code }); if (failure.code === "BUDGET") skipped.push(item.ticker); continue; }
     notFound.delete(item.securityId);
-    const rec = project({ statements, sec: item.sec, companyKey: item.companyKey, price: priceOf(root, item.securityId), today, generatedAt });
+    const rec = project({ statements, sec: item.sec, companyKey: item.companyKey, price: priceOf(root, item.securityId), today, generatedAt, fxStore });
     writeFileSync(join(out, item.securityId + ".json"), serialize(rec));
     const v = rec.fundamentals.valuation || {};
     fetched.push({ ticker: item.ticker, reason: item.reason, years: (rec.fundamentals.fiscalYears || []).length, ttmThrough: rec.fundamentals.ttmThrough || null,
@@ -333,7 +467,7 @@ export async function run({ root = ROOT, out, call, ledger, scope = "dax", mode 
   }
   const runInfo = { finishedAt: generatedAt, scope, mode, planned: todo.length, fetched: fetched.length, errors: errors.length, skipped: skipped.length,
                     credits: ledger.used, fatal: ledger.fatal ? (ledger.fatal.code || ledger.fatal.status || "FATAL") : null };
-  const index = reindex(out, { today, run: runInfo, notFound: [...notFound.values()].sort((a, b) => a.securityId.localeCompare(b.securityId)) });
+  const index = reindex(out, { today, root, run: runInfo, notFound: [...notFound.values()].sort((a, b) => a.securityId.localeCompare(b.securityId)) });
   return { index, fetched, errors, skipped, planned: todo.map((t) => ({ ticker: t.ticker, companyKey: t.companyKey, reason: t.reason, tier: t.tier })) };
 }
 
