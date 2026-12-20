@@ -874,6 +874,7 @@
       factors: factors,
       overall: record ? overall(factors) : null,
       profileMean: record && record.profileMean && record.profileMean.state === "AVAILABLE" && isNum(record.profileMean.score) ? record.profileMean : null,
+      weighted: record && record.weighted && record.weighted.state === "AVAILABLE" && isNum(record.weighted.value) ? record.weighted : null,
       proCon: record ? proCon(factors) : null,
       gaps: record ? gapGroups(factors) : [],
       returns: returnKinds(record),

@@ -353,7 +353,7 @@
       el("li", { text: "Jede Kennzahl bekommt einen Rangplatz von 0 bis 100 – in der eigenen Branche (mindestens 20 vergleichbare Unternehmen), sonst im Wirtschaftszweig (40), sonst im Gesamtmarkt (200)." }),
       el("li", { text: "Branchen- und Gesamtmarkt-Rang werden 70 : 30 gemischt." }),
       el("li", { text: "Der Faktorwert ist das gewichtete Mittel der vorhandenen Kennzahlen. Fehlt eine, fällt ihr Gewicht heraus – es wird nichts geschätzt. Unter 80 % Abdeckung gibt es keinen Faktorwert." }),
-      el("li", { text: "Eine gewichtete Gesamtnote aus allen sieben Faktoren wird bewusst nicht veröffentlicht; der Gesamtwert ist nur der einfache Durchschnitt der Profilwerte." })
+      el("li", { text: "Der Quant Score fasst die Profilwerte gewichtet zusammen, ohne den Erwartungstrend; der Gesamtwert ist der einfache Durchschnitt der Profilwerte. Die vollständige Note aus allen sieben Faktoren wird nicht veröffentlicht, solange der Erwartungstrend keine Daten hat." })
     ]), el("div", { class: "qx-actions" }, [X.btn("Gewichte je Kennzahl", X.routes.method("faktoren"), "secondary")]));
   }
 
@@ -432,8 +432,8 @@
       return X.card([el("h3", { class: "qx-h3", text: e.name + ": derzeit ohne Werte, ruht" }), para(e.text),
         el("p", { class: "qx-small", text: "Deshalb werden für jede Aktie höchstens " + (VM.ORDER.length - gap.empty.length) + " Eigenschaften bewertet – für alle gleich." })]);
     }), [
-      X.card([el("h3", { class: "qx-h3", text: "Gesamtwert: ein Durchschnitt, kein Urteil" }), para("Der Gesamtwert ist der einfache Durchschnitt der vorhandenen Profilwerte (mindestens vier von sechs, keine Gewichtung). Rückwärts geprüft zeigt er keinen Vorteil gegenüber dem Markt: Aktien mit hohem Gesamtwert lagen früher nicht besser. Er beschreibt das Profil und sagt nichts über künftige Kurse."),
-        el("p", { class: "qx-small" }, [el("a", { href: "#/aktien/rangliste", text: "Rangliste nach Gesamtwert" }), " · Der frühere, gewichtete Gesamtscore bleibt geschlossen, solange Erwartungstrend, Branchenvergleich und zeitpunktgenaue Historie nicht produktionsreif sind."])]),
+      X.card([el("h3", { class: "qx-h3", text: "Quant Score: gewichteter Durchschnitt, kein Urteil" }), para("Der Quant Score ist der gewichtete Durchschnitt der vorhandenen Profilwerte (0–100). Am stärksten zählen „Kurs lief gut“ und „Verdient gut“; fehlt ein Bereich, zählen die übrigen im selben Verhältnis, ohne mindestens 60 % belegtes Gewicht gibt es keinen Quant Score. Dann steht auf der Aktienseite der Gesamtwert, der einfache Durchschnitt der Profilwerte. Rückwärts geprüft: Aktien mit hohem Quant Score lagen früher nicht über dem S&P 500. Er beschreibt das Profil und sagt nichts über künftige Kurse."),
+        el("p", { class: "qx-small" }, [el("a", { href: "#/aktien/rangliste", text: "Rangliste nach Quant Score" }), " · Der Bereich Erwartungstrend hat noch keine Daten und zählt nicht mit; die vollständige Note aus allen sieben Faktoren bleibt deshalb geschlossen."])]),
       X.card([el("h3", { class: "qx-h3", text: "Fehlende Kennzahlen" }), para("Fehlt eine Kennzahl, fällt ihr Gewicht aus dem Faktor. Unter 80 % Abdeckung entsteht kein Faktorwert. Auf jeder Aktienseite steht, welche Kennzahl fehlt."),
         el("p", { class: "qx-small", text: "Bekannte Lücke: Die Nettoverschuldung liegt derzeit nur für einen kleinen Teil der Aktien vor, weil Schulden- und Cashflow-Zeiträume noch nicht sicher zusammenpassen. Sie wird erst eingerechnet, wenn das belegt ist." })]),
       X.card([el("h3", { class: "qx-h3", text: "Datenarme Aktien" }), para("Junge Aktien, Börsengänge oder selten gehandelte Titel haben oft zu wenig Historie. Quant nennt dann die Zahl: „Für diese Analyse werden 252 Handelstage benötigt; vorhanden sind 116.“")]),

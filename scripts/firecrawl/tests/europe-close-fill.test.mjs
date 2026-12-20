@@ -176,3 +176,13 @@ test("Lizenz: Bericht nur Zaehlungen, Workflow ohne Artefakt, Schluessel nur aus
   const src = readFileSync(ROOT + "scripts/firecrawl/europe-close-fill.mjs", "utf8");
   assert.doesNotMatch(src, /writeFile[^;]*fiscal|appendFile/i);
 });
+
+test("Schranke: bestehende Schlusskurse bleiben unveraendert, neue Tage sind gekennzeichnet", async () => {
+  const { assertOnlyAdded } = await import("../europe-close-fill.mjs");
+  const before = [["2026-01-02", 10], ["2026-01-06", 11]];
+  assert.doesNotThrow(() => assertOnlyAdded(before, [["2026-01-02", 10], ["2026-01-05", 10.5], ["2026-01-06", 11]], ["2026-01-05"]));
+  assert.throws(() => assertOnlyAdded(before, [["2026-01-02", 10.01], ["2026-01-05", 10.5], ["2026-01-06", 11]], ["2026-01-05"]), /FILL_CHANGED_EXISTING_CLOSE/);
+  assert.throws(() => assertOnlyAdded(before, [["2026-01-02", 10], ["2026-01-06", 11]], ["2026-01-06"]), /FILL_MARKED_EXISTING_DAY/);
+  assert.throws(() => assertOnlyAdded(before, [["2026-01-02", 10], ["2026-01-05", 10.5], ["2026-01-06", 11]], []), /FILL_UNMARKED_DAY/);
+  assert.throws(() => assertOnlyAdded(before, [["2026-01-02", 10]], []), /FILL_CHANGED_EXISTING_CLOSE/);
+});
