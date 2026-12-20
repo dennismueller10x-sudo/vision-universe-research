@@ -2,39 +2,39 @@
   "note": "Drei Ebenen, drei Nenner. Sie duerfen NICHT addiert werden - die erste zaehlt aufgeloeste Werte, die zweite rohe XBRL-Fakten, die dritte Titel.",
   "values": {
     "denominator": {
-      "RESOLVED_VALUES": 1903399,
-      "ISSUERS_WITH_VALUES": 5350
+      "RESOLVED_VALUES": 1903846,
+      "ISSUERS_WITH_VALUES": 5351
     },
     "byState": {
-      "VALID": 1732463,
-      "WARNING": 170936
+      "VALID": 1732834,
+      "WARNING": 171012
     },
     "note": "Zustand je aufgeloestem Wert. VALID entspricht der internen Stufe HIGH, WARNING der Stufe MEDIUM."
   },
   "findings": {
     "denominator": {
-      "RAW_XBRL_FACTS_WITH_FINDING": 50451600
+      "RAW_XBRL_FACTS_WITH_FINDING": 50455738
     },
     "byState": {
-      "AMBIGUOUS": 1262689,
-      "RESTATED": 304071,
-      "NON_COMPARABLE": 71166,
-      "MISSING": 48795720,
-      "WARNING": 17954
+      "AMBIGUOUS": 1262309,
+      "RESTATED": 304092,
+      "NON_COMPARABLE": 71183,
+      "MISSING": 48800196,
+      "WARNING": 17958
     },
     "byCode": {
-      "UNKNOWN_CONCEPT": 48795720,
-      "CONCEPT_DISAGREEMENT": 1251879,
-      "RESTATEMENT_CONFLICT": 304071,
-      "UNEXPECTED_DURATION": 54976,
-      "PERIOD_MISMATCH": 14929,
+      "UNKNOWN_CONCEPT": 48800196,
+      "CONCEPT_DISAGREEMENT": 1251497,
+      "RESTATEMENT_CONFLICT": 304092,
+      "UNEXPECTED_DURATION": 54992,
+      "PERIOD_MISMATCH": 14930,
       "FISCAL_PERIOD_CONFLICT": 12497,
       "FUTURE_DATA_LEAK": 7513,
-      "UNPLACEABLE_PERIOD": 3297,
+      "UNPLACEABLE_PERIOD": 3299,
       "NEGATIVE_WHERE_IMPOSSIBLE": 2577,
       "EXTREME_VALUE": 2215,
       "UNIT_MISMATCH": 1261,
-      "FUTURE_PERIOD_END": 650,
+      "FUTURE_PERIOD_END": 654,
       "IMPLAUSIBLE_FILING_FY": 15
     },
     "note": "Befunde je ROHEM Fakt. UNKNOWN_CONCEPT heisst 'von der Registry nicht gemappt' und nicht 'fehlerhaft' - ein Emittent meldet Tausende Konzepte, von denen die wenigsten gebraucht werden."
@@ -56,54 +56,54 @@
   "metricsByMissingRate": [
     {
       "metric": "total_debt",
-      "MISSING_COUNT": 2482,
-      "MISSING_RATE": 46.3925
+      "MISSING_COUNT": 2481,
+      "MISSING_RATE": 46.3652
     },
     {
       "metric": "revenue",
-      "MISSING_COUNT": 931,
-      "MISSING_RATE": 17.4019
+      "MISSING_COUNT": 932,
+      "MISSING_RATE": 17.4173
     },
     {
       "metric": "free_cash_flow",
-      "MISSING_COUNT": 818,
-      "MISSING_RATE": 15.2897
+      "MISSING_COUNT": 819,
+      "MISSING_RATE": 15.3056
     },
     {
       "metric": "capital_expenditures",
-      "MISSING_COUNT": 808,
-      "MISSING_RATE": 15.1028
+      "MISSING_COUNT": 809,
+      "MISSING_RATE": 15.1187
     },
     {
       "metric": "eps_diluted",
-      "MISSING_COUNT": 573,
-      "MISSING_RATE": 10.7103
+      "MISSING_COUNT": 574,
+      "MISSING_RATE": 10.727
     },
     {
       "metric": "operating_cash_flow",
       "MISSING_COUNT": 294,
-      "MISSING_RATE": 5.4953
+      "MISSING_RATE": 5.4943
     },
     {
       "metric": "net_income",
       "MISSING_COUNT": 276,
-      "MISSING_RATE": 5.1589
+      "MISSING_RATE": 5.1579
     },
     {
       "metric": "stockholders_equity",
       "MISSING_COUNT": 77,
-      "MISSING_RATE": 1.4393
+      "MISSING_RATE": 1.439
     },
     {
       "metric": "total_assets",
       "MISSING_COUNT": 39,
-      "MISSING_RATE": 0.729
+      "MISSING_RATE": 0.7288
     }
   ],
   "highestMissingRate": {
     "metric": "total_debt",
-    "MISSING_COUNT": 2482,
-    "MISSING_RATE": 46.3925
+    "MISSING_COUNT": 2481,
+    "MISSING_RATE": 46.3652
   },
   "versions": {
     "normalization_schema": "1.0.0",
@@ -116,5 +116,5 @@
       "mapping_version": "1.12.0"
     }
   },
-  "generatedAtUtc": "2026-12-19T06:22:30+00:00"
+  "generatedAtUtc": "2026-12-20T06:10:51+00:00"
 }
