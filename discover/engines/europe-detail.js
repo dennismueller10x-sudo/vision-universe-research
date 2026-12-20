@@ -176,6 +176,49 @@
     return dates.length ? { closeOnly: true, count: dates.length, dates: dates } : null;
   }
 
+  /* 1T und 1W ohne Intraday (Owner 20.12.2026: „Ja, dann setzt das so um für einen Tag, das finde ich gut.“).
+     Für Europa gibt es keinen Tagesverlauf (Marketstack-Intraday nur US). 1T zeigt deshalb den letzten Handelstag aus der
+     Tagesschlussreihe: Schluss und Veränderung zum Vortagesschluss; Eröffnung, Hoch und Tief nur, wenn ein echter Tagesbalken
+     desselben Tages vorliegt (bar) und der Tag kein ergänzter Schlusskurs ist. Nie eine erfundene Linie im Tag.
+     1W: die letzten fünf Handelstage als echte Tagesschlüsse, mit dem Schluss davor als Ausgangspunkt. */
+  var WEEK_SESSIONS = 5, WEEK_MAX_DAYS = 14;
+  function validBar(bar, date) {
+    if (!bar || typeof bar !== "object" || String(bar.date || "").slice(0, 10) !== date) return false;
+    var o = bar.open, h = bar.high, l = bar.low, c = bar.close;
+    return [o, h, l, c].every(function (v) { return isNum(v) && v > 0; }) && h >= Math.max(o, c, l) && l <= Math.min(o, c, h);
+  }
+  /**
+   * Der letzte Handelstag aus der Tagesschlussreihe.
+   * @param {Array<[string,number]>} points aufsteigend
+   * @param {{fillDates?:string[], bar?:{date,open,high,low,close}}} [opt]
+   * @returns {null|{date,close,previousDate,previousClose,change,changePct,open,high,low,ohlc:boolean,fill:boolean}}
+   */
+  function lastSession(points, opt) {
+    var p = clean(points), o = opt || {};
+    if (!p.length) return null;
+    var last = p[p.length - 1], prev = p.length > 1 ? p[p.length - 2] : null;
+    var fill = Array.isArray(o.fillDates) && o.fillDates.indexOf(last[0]) >= 0;
+    var ohlc = !fill && validBar(o.bar, last[0]) && o.bar.close === last[1];
+    var change = prev ? round(last[1] - prev[1], 6) : null;
+    return {
+      date: last[0], close: last[1], previousDate: prev ? prev[0] : null, previousClose: prev ? prev[1] : null,
+      change: change, changePct: prev && prev[1] > 0 ? (last[1] / prev[1] - 1) * 100 : null,
+      open: ohlc ? o.bar.open : null, high: ohlc ? o.bar.high : null, low: ohlc ? o.bar.low : null, ohlc: ohlc, fill: fill
+    };
+  }
+  /**
+   * 1W: die letzten fünf Handelstage (echte Schlüsse) und der Schluss davor als Ausgangspunkt (sechs Punkte).
+   * Nicht verfügbar, wenn die Reihe zu kurz ist oder die sechs Schlüsse mehr als 14 Kalendertage umspannen (Lücke).
+   * @returns {{available:boolean, points:Array, from:string|null, to:string|null, sessions:number, message:string}}
+   */
+  function lastWeek(points) {
+    var p = clean(points), none = function (m) { return { available: false, points: [], from: null, to: null, sessions: 0, message: m }; };
+    if (p.length < WEEK_SESSIONS + 1) return none("Die Kursreihe hat noch keine fünf Handelstage.");
+    var w = p.slice(-(WEEK_SESSIONS + 1));
+    if ((Date.parse(w[w.length - 1][0]) - Date.parse(w[0][0])) / DAY > WEEK_MAX_DAYS) return none("In den letzten Handelstagen fehlen Schlusskurse.");
+    return { available: true, points: w, from: w[0][0], to: w[w.length - 1][0], sessions: WEEK_SESSIONS, message: "" };
+  }
+
   /* Bewertung zum aktuellen Schluss (Owner 19.12.2026): Die Datei friert KGV, KUV und Börsenwert am Abruftag ein (price.value).
      Liegt ein späterer Schluss in derselben Währung vor, werden die Kennzahlen mit diesem Kurs neu gerechnet; Gewinn, Umsatz
      und Aktienzahl bleiben die der Datei. Stufe nach valuation.context.rule (> 1,5 × Median hoch, < 0,67 × Median niedrig). */
@@ -250,5 +293,5 @@
   }
 
   return { VERSION: VERSION, metricsFromCloses: metricsFromCloses, performancePath: performancePath, indexMemberships: indexMemberships,
-    fundamentalsFrom: fundamentalsFrom, closeFill: closeFill, repriceValuation: repriceValuation, enrich: enrich, gapJumps: gapJumps, monthsBack: monthsBack, TOLERANCE_DAYS: TOLERANCE_DAYS };
+    fundamentalsFrom: fundamentalsFrom, closeFill: closeFill, repriceValuation: repriceValuation, enrich: enrich, gapJumps: gapJumps, lastSession: lastSession, lastWeek: lastWeek, monthsBack: monthsBack, TOLERANCE_DAYS: TOLERANCE_DAYS };
 });

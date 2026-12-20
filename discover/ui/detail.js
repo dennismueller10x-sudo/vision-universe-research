@@ -995,6 +995,10 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
     var SS = global.VUQuant && global.VUQuant.SeriesSampling;
     var engineLeiste = Ranges.rangeBar(weekly || daily, { gates: gates });
     var eintag = engineLeiste.filter(function (r) { return r.id === "1D"; })[0] || { id: "1D", label: "1T", available: false, message: "Kein Tagesverlauf" };
+    /* Europa (Owner 20.12.2026): kein Tagesverlauf (Marketstack-Intraday nur US), deshalb ist 1T dort der letzte Handelstag aus
+       der Tagesschlussreihe (zeichneLetzterTag). Das Intraday-Gate der US-Seite (VUChartRanges, Gate vor Daten) bleibt unberührt. */
+    var europaTag = europaLetzterTag(state);
+    if (europaTag) eintag = { id: "1D", label: "1T", available: true, message: "", europe: true };
     var leiste = [eintag].concat(verbraucherZeitraeume(state, SS));
     /* Start nach dem Chartstandard, einmal je Aktie: gemerkte Wahl (gilt in allen Welten), sonst 1T,
        sonst der laengste abgedeckte Zeitraum bis 1J. */
@@ -1058,7 +1062,7 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
 
     function zeichnen() {
       state.redraw = zeichnen;
-      if (state.range === "1D") { zeichneIntraday(state, chartBox, paneHost, controls); return; }
+      if (state.range === "1D") { if (eintag.europe) zeichneLetzterTag(state, chartBox, paneHost, controls); else zeichneIntraday(state, chartBox, paneHost, controls); return; }
       if (!state.pro || state.range === "1W") { zeichneVerbraucher(state, chartBox, paneHost, controls, zeichnen); return; }
       var gewaehlt = quelleFuer(state.range);
       var selection = gewaehlt.selection;
@@ -1169,7 +1173,19 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
     return !!CS && CS.covers(punkte, id);
   }
   function verbraucherZeitraeume(state) {
-    return VERBRAUCHER_ZEITRAEUME.map(function(z){var points=z.quelle==='weekly'?(state.weeklyPoints||state.dailyPoints||[]):state.dailyPoints||[];var ok=traegt(points,z.id);return {id:z.id,label:z.label,available:ok,message:ok?"":"Die Kursreihe reicht nicht so weit zurück."};});
+    return VERBRAUCHER_ZEITRAEUME.map(function(z){var wk=z.id==='1W'?europaWoche(state):null;if(wk)return {id:z.id,label:z.label,available:wk.available,message:wk.message};var points=z.quelle==='weekly'?(state.weeklyPoints||state.dailyPoints||[]):state.dailyPoints||[];var ok=traegt(points,z.id);return {id:z.id,label:z.label,available:ok,message:ok?"":"Die Kursreihe reicht nicht so weit zurück."};});
+  }
+  /* Europa 1W (Owner 20.12.2026): die letzten fünf Handelstage als echte Tagesschlüsse (discover/engines/europe-detail.js#lastWeek). */
+  function europaWoche(state) {
+    var E = D.EuropeDetail;
+    return state && state.detail && state.detail.region === "EUROPE" && E && E.lastWeek ? E.lastWeek(state.dailyPoints || []) : null;
+  }
+  /* Europa 1T: der letzte Handelstag (europe-detail.js#lastSession); null außerhalb Europas oder ohne Schlusskurs. */
+  function europaLetzterTag(state) {
+    var E = D.EuropeDetail;
+    if (!state || !state.detail || state.detail.region !== "EUROPE" || !E || !E.lastSession) return null;
+    var fill = state.detail.closeFill && state.detail.closeFill.dates;
+    return E.lastSession(state.dailyPoints || [], { fillDates: fill || [] });
   }
 
   /* Der Verbraucher-Chart: eine Linie, der Kurs, die Veraenderung im
@@ -1285,7 +1301,8 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
       chartBox.appendChild(C().emptyState("Zeitraum nicht verfügbar", "Für diesen Zeitraum liegt keine Kursreihe vor."));
       return;
     }
-    var sel = zeitfenster(punkte, z.id);
+    var sel = zeitfenster(punkte, z.id), woche = z.id === "1W" ? europaWoche(state) : null;
+    if (woche && woche.available) sel = { points: woche.points, from: woche.from, to: woche.to, complete: true };
     if (sel.points.length < 2) { chartBox.appendChild(C().emptyState("Zeitraum nicht verfügbar", "Zu wenige Kurse im Zeitraum.")); return; }
     /* Der Chart wird in der Anzeigewaehrung gezeichnet, Punkt fuer Punkt
        mit dem Kurs SEINES Tages. Nicht mit dem heutigen: eine Reihe, die
@@ -1325,7 +1342,7 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
     if (dollarKopf) {
       var tage = (state.dailyPoints || []).filter(function (p) { return p && isNum(p[1]); });
       var tag = tage.length >= 2 && tage[tage.length - 2][1] > 0 ? (tage[tage.length - 1][1] / tage[tage.length - 2][1] - 1) * 100 : null;
-      var spanText = C().dateShort(sel.from) + " – " + C().dateShort(sel.to) + (woechentlich ? " · Wochenschlusskurse" : " · Tagesschlusskurse") + " · " + (europa ? state.detail.basisLabel + (state.europeSegments && state.europeSegments.length > 1 ? " · Kursreihe mit Lücken" : "") : "split-bereinigt");
+      var spanText = C().dateShort(sel.from) + " – " + C().dateShort(sel.to) + (woechentlich ? " · Wochenschlusskurse" : woche && woche.available ? " · Tagesschlusskurse der letzten 5 Handelstage" : " · Tagesschlusskurse") + " · " + (europa ? state.detail.basisLabel + (state.europeSegments && state.europeSegments.length > 1 ? " · Kursreihe mit Lücken" : "") : "split-bereinigt");
       kopf = el("div", { class: "dx-chart-hero dx-chart-hero--c04", "data-range": z.id }, [
         el("div", { class: "dx-chart-hero-preis" }, [
           el("b", { class: "num", text: alsAngezeigt(tage.length ? tage[tage.length - 1][1] : letzter, waehrung) }),
@@ -1508,6 +1525,101 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
     kopie.streaming = true;
     return kopie;
   }
+
+  /* Europa 1T „Letzter Handelstag“ (Owner 20.12.2026: „Ja, dann setzt das so um für einen Tag, das finde ich gut.“).
+     Derselbe Kopf C04 wie jeder Zeitraum: Schluss, Veränderung zum Vortagesschluss als Pille, darunter das Datum mit
+     „kein Verlauf im Tag“. Gezeichnet wird EINE Tageskerze, keine Linie: mit Tagesbalken (Eröffnung, Hoch, Tief) als Kerze,
+     sonst als Säule vom Vortagesschluss zum Schluss. Ein ergänzter Schlusskurs (provenance.fill) zeigt nur Schluss und Veränderung. */
+  function zeichneLetzterTag(state, chartBox, paneHost, controls) {
+    S.clear(chartBox); S.clear(paneHost); S.clear(controls);
+    state.chartKopfLive = null;
+    var t = europaLetzterTag(state), waehrung = state.detail.currency;
+    if (!t) { chartBox.appendChild(C().emptyState("Kein Schlusskurs", "Für diese Aktie liegt noch kein Schlusskurs vor.")); return; }
+    var datum = C().dateShort(t.date), mobil = global.innerWidth < 860;
+    var pct = t.changePct, zeile = "Schlusskurs vom " + datum + " · kein Verlauf im Tag";
+    var kopf = el("div", { class: "dx-chart-hero dx-chart-hero--c04", "data-range": "1D" }, [
+      el("div", { class: "dx-chart-hero-preis" }, [
+        el("b", { class: "num", text: alsAngezeigt(t.close, waehrung) }),
+        el("span", { class: "num " + C().toneClass(pct), title: "Veränderung zum Vortagesschluss", text: isNum(pct) ? prozentTag(pct) : "" }),
+        el("span", { class: "dx-chart-hero-wort" })
+      ]),
+      el("div", { class: "dx-chart-hero-meta" }, [
+        frischeTages(state, true),
+        el("span", { class: "dx-chart-hero-vt dx-chart-hero-zr", text: zeile }),
+        el("span", { class: "dx-chart-hero-span dv3-sr", text: "Letzter Handelstag: " + zeile + " · " + state.detail.basisLabel })
+      ])
+    ]);
+    chartBox.appendChild(kopf);
+    chartPillen(state, (state.dailyPoints || []).filter(function (p) { return p && isNum(p[1]); }), null, waehrung);
+    var mass = chartMass(chartBox, mobil);
+    kopfMass(mass, chartBox, mobil);
+    var svg = tagesKerze(t, mass, waehrung);
+    var rahmen = el("div", { class: "dx-range-chart-wrap dx-lasttag", "data-range": "1D", "data-grain": "daily",
+                             "data-ohlc": String(t.ohlc), "data-fill": String(t.fill),
+                             "data-direction": isNum(t.change) ? (t.change > 0 ? "up" : t.change < 0 ? "down" : "flat") : "flat" });
+    rahmen.appendChild(svg);
+    chartBox.appendChild(rahmen);
+    var betrag = Math.abs(t.change);
+    var fakten = (t.ohlc ? [["Eröffnung", alsAngezeigt(t.open, waehrung)], ["Hoch", alsAngezeigt(t.high, waehrung)], ["Tief", alsAngezeigt(t.low, waehrung)]] : [])
+      .concat([["Schluss", alsAngezeigt(t.close, waehrung)]])
+      .concat(isNum(t.previousClose) ? [["Vortag " + C().dateShort(t.previousDate).slice(0, 6), alsAngezeigt(t.previousClose, waehrung)],
+        ["Veränderung", (t.change > 0 ? "+" : t.change < 0 ? "−" : "") + alsAngezeigt(betrag, waehrung) + " (" + prozentTag(pct) + ")"]] : []);
+    chartBox.appendChild(el("dl", { class: "dx-lasttag-fakten" }, fakten.map(function (f, i) {
+      var ton = f[0] === "Veränderung" ? " " + C().toneClass(t.change) : "";
+      return el("div", { class: "dx-lasttag-fakt" + ton }, [el("dt", { text: f[0] }), el("dd", { class: "num", text: f[1] })]);
+    })));
+    chartBox.appendChild(el("p", { class: "dx-intraday-note", text: t.fill
+      ? "Ergänzter Schlusskurs: Für den " + datum + " liegt nur der Schluss vor, ohne Eröffnung, Hoch und Tief. Ein Verlauf im Tag liegt für europäische Börsen nicht vor."
+      : t.ohlc ? "Eröffnung, Hoch, Tief und Schluss aus dem Tagesbalken vom " + datum + ". Ein Verlauf im Tag liegt für europäische Börsen nicht vor."
+      : "Für europäische Börsen liegen Tagesschlusskurse vor, kein Verlauf im Tag. Die Säule zeigt den Weg vom Vortagesschluss zum Schluss; Eröffnung, Hoch und Tief enthält die Tagesreihe nicht." }));
+  }
+  /* Die eine Tageskerze als SVG in der Geometrie des gemeinsamen Charts (rechte Kursachse 58 px, Vortag als gestrichelte Basis). */
+  function tagesKerze(t, mass, waehrung) {
+    var ns = "http://www.w3.org/2000/svg", w = mass.w, h = mass.h, padTop = 14, padBottom = 26, padR = 58;
+    var mk = function (name, attrs, text) { var n = document.createElementNS(ns, name); Object.keys(attrs).forEach(function (k) { n.setAttribute(k, attrs[k]); }); if (text) n.textContent = text; return n; };
+    var werte = [t.close, t.previousClose, t.open, t.high, t.low].filter(isNum);
+    var lo = Math.min.apply(null, werte), hi = Math.max.apply(null, werte), mitte = (lo + hi) / 2;
+    /* Mindestens 4 % des Kurses als Spanne: eine kleine Bewegung bleibt klein und füllt nicht das ganze Bild. */
+    var spanne = Math.max(hi - lo, t.close * 0.04);
+    lo = mitte - spanne / 2 * 1.12; hi = mitte + spanne / 2 * 1.12;
+    var Y = function (v) { return h - padBottom - (v - lo) / (hi - lo) * (h - padTop - padBottom); };
+    var plotW = w - padR - 2, cx = 2 + plotW / 2, breite = Math.max(18, Math.min(56, plotW * 0.08));
+    var richtung = t.ohlc ? (t.close >= t.open ? "up" : "down") : (isNum(t.change) && t.change < 0 ? "down" : "up");
+    var farbe = richtung === "down" ? "#c4281c" : "#c8f531";
+    var label = "Letzter Handelstag " + C().dateShort(t.date) + ": Schluss " + alsAngezeigt(t.close, waehrung) +
+      (isNum(t.previousClose) ? ", Vortag " + alsAngezeigt(t.previousClose, waehrung) + ", " + prozentTag(t.changePct) : "") + ", kein Verlauf im Tag";
+    var svg = mk("svg", { viewBox: "0 0 " + w + " " + h, role: "img", "aria-label": label, class: "dx-range-chart dx-lasttag-svg", "data-range": "1D", "data-direction": richtung });
+    var marken = [];
+    if (isNum(t.previousClose)) {
+      var yv = Y(t.previousClose);
+      svg.appendChild(mk("line", { class: "vu-chart-base dx-art-base", x1: 2, x2: w - padR, y1: yv.toFixed(1), y2: yv.toFixed(1) }));
+      marken.push({ y: yv, v: t.previousClose, name: "Vortag" });
+    }
+    if (t.ohlc) {
+      svg.appendChild(mk("line", { class: "dx-lasttag-docht", x1: cx.toFixed(1), x2: cx.toFixed(1), y1: Y(t.high).toFixed(1), y2: Y(t.low).toFixed(1), stroke: farbe, "stroke-width": 2 }));
+      var oben = Y(Math.max(t.open, t.close)), unten = Y(Math.min(t.open, t.close));
+      svg.appendChild(mk("rect", { class: "dx-lasttag-koerper", x: (cx - breite / 2).toFixed(1), y: oben.toFixed(1), width: breite.toFixed(1), height: Math.max(2, unten - oben).toFixed(1), rx: 3, fill: farbe }));
+      marken.push({ y: Y(t.high), v: t.high, name: "Hoch" }, { y: Y(t.low), v: t.low, name: "Tief" });
+    } else if (isNum(t.previousClose)) {
+      var a = Y(Math.max(t.previousClose, t.close)), b = Y(Math.min(t.previousClose, t.close));
+      svg.appendChild(mk("rect", { class: "dx-lasttag-koerper dx-lasttag-koerper--schluss", x: (cx - breite / 2).toFixed(1), y: a.toFixed(1), width: breite.toFixed(1), height: Math.max(2, b - a).toFixed(1), rx: 3, fill: farbe, "fill-opacity": ".35" }));
+    }
+    var ys = Y(t.close);
+    svg.appendChild(mk("line", { class: "dx-lasttag-schluss", x1: (cx - breite / 2 - 6).toFixed(1), x2: (cx + breite / 2 + 6).toFixed(1), y1: ys.toFixed(1), y2: ys.toFixed(1), stroke: farbe, "stroke-width": 3, "stroke-linecap": "round" }));
+    svg.appendChild(mk("circle", { class: "vu-chart-dot", cx: cx.toFixed(1), cy: ys.toFixed(1), r: 5 }));
+    var benutzt = [ys];
+    svg.appendChild(mk("text", { class: "vu-chart-axis dx-range-axis", x: w - padR + 8, y: (ys + 4).toFixed(1), "font-weight": "800" }, vuZahl(t.close)));
+    marken.forEach(function (m) {
+      if (benutzt.some(function (u) { return Math.abs(u - m.y) < 14; })) return;
+      benutzt.push(m.y);
+      svg.appendChild(mk("text", { class: "vu-chart-axis dx-range-axis", x: w - padR + 8, y: (m.y + 4).toFixed(1) }, vuZahl(m.v)));
+      svg.appendChild(mk("text", { class: "vu-chart-axis dx-lasttag-marke", x: w - padR - 4, y: (m.y - 6).toFixed(1), "text-anchor": "end" }, m.name));
+    });
+    var tag = new Date(t.date + "T12:00:00Z").toLocaleDateString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit", year: "numeric", timeZone: "UTC" });
+    svg.appendChild(mk("text", { class: "vu-chart-axis dx-range-date", x: cx.toFixed(1), y: h - 6, "text-anchor": "middle" }, tag));
+    return svg;
+  }
+  function vuZahl(v) { return isNum(v) ? v.toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : ""; }
 
   /* Konzept „Reihe für Reihe“ (Entscheidung 7, Folie AX01): US-Aktien im Überblick mit Kopf C04 in Dollar. */
   function ueberblickUS(state) { return !!(state && state.detail && state.detail.region !== "EUROPE" && D.Overview && D.Reihen); }
