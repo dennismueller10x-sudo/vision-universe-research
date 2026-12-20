@@ -45,7 +45,7 @@ for(const e of input.eod||[]){
  const [symbol,mic]=e.split('@');
  const r=await api.client.paginate('/eod',{symbols:symbol,...(mic?{exchange:mic}:{}),date_from:from,date_to:today,limit:100},{maxPages:1,cacheTtlMs:0});
  // Keine Kurse: nur Feldnamen, Waehrung, Boerse und Zeilenzahl.
- out.eod[e]=r.ok?{ok:true,rows:(r.data||[]).length,fields:[...new Set((r.data||[]).flatMap(x=>Object.keys(x)))],currencies:[...new Set((r.data||[]).map(x=>x.price_currency??x.currency))],exchanges:[...new Set((r.data||[]).map(x=>x.exchange))],dates:(r.data||[]).map(x=>String(x.date).slice(0,10))}:{ok:false,reason:r.reason,status:r.status??null,message:r.message??null};
+ out.eod[e]=r.ok?{ok:true,rows:(r.data||[]).length,fields:[...new Set((r.data||[]).flatMap(x=>Object.keys(x)))],currencies:[...new Set((r.data||[]).map(x=>x.price_currency??x.currency))],exchanges:[...new Set((r.data||[]).map(x=>x.exchange))],symbols:[...new Set((r.data||[]).map(x=>x.symbol))],dates:(r.data||[]).map(x=>String(x.date).slice(0,10))}:{ok:false,reason:r.reason,status:r.status??null,message:r.message??null};
 }
 const st=budget.status();budget.close();out.credits=st;
 await writeFile(args.out,JSON.stringify(out)+'\n');
