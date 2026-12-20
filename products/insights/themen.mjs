@@ -27,8 +27,29 @@ for (const f of fs.readdirSync(dir)) {
 const top = (liste) => [...liste].sort((a, b) => Math.abs(b.tag) - Math.abs(a.tag)).slice(0, 12);
 const gruppen = { gross: top(alle.filter((x) => x.mcap >= 50e9)), neben: top(alle.filter((x) => x.mcap >= 2e9 && x.mcap < 50e9)) };
 
+// Europa (Owner 20.12.2026: deutsche und europäische Aktien „genau wie die US-Aktien“): größte Tagesbewegungen der Werte aus DAX,
+// MDAX, TecDAX und den Leitindizes (core/europe-stock-brief.js#LEADING), Schlusskurs gegen den vorigen aus der veröffentlichten
+// Europa-Reihe (discover/data/europe/series). Nur mit --europa, damit die US-Ausgabe unverändert bleibt. Kürzel mit Suffix (ALV.DE)
+// gehen so in den Artikel (snapshot.mjs friert sie in Euro ein).
+if (process.argv.includes('--europa')) {
+  const { createRequire } = await import('node:module');
+  const Brief = createRequire(import.meta.url)('../../core/europe-stock-brief.js');
+  const cat = J(path.join(root, 'discover/data/europe/catalog.json')), blocked = new Set((J(path.join(root, 'discover/data/europe/manifest.json')).publication?.blocked || []).map((b) => b.securityId));
+  const LEIT = new Set([...Brief.LEADING, 'MDAX', 'TecDAX']), eu = [];
+  for (const s of cat.securities) {
+    const idx = (s.indexes || []).map((i) => i.index), f = path.join(root, 'discover/data/europe/series', s.securityId + '.json');
+    if (blocked.has(s.securityId) || !idx.some((i) => LEIT.has(i)) || !fs.existsSync(f)) continue;
+    const pts = J(f).points || [];
+    if (pts.length < 2 || !(pts.at(-2)[1] > 0)) continue;
+    const t = s.listings?.[0]?.ticker || s.ticker;
+    eu.push({ t, name: s.name, index: idx.find((i) => LEIT.has(i)), tag: Math.round((pts.at(-1)[1] / pts.at(-2)[1] - 1) * 1000) / 10, kurs: pts.at(-1)[1], waehrung: s.listings?.[0]?.currency || null, stand: pts.at(-1)[0], schon: kuerzlich.has(t) });
+  }
+  gruppen.europa = top(eu);
+}
+
 if (process.argv.includes('--json')) console.log(JSON.stringify(gruppen, null, 1));
 else for (const [g, liste] of Object.entries(gruppen)) {
+  if (g === 'europa') { console.log('\nEuropa (DAX, MDAX, TecDAX, Leitindizes): größte Tagesbewegungen'); for (const x of liste) console.log(`  ${x.t.padEnd(9)} ${(x.tag > 0 ? '+' : '') + x.tag}%`.padEnd(21) + `${x.index.padEnd(14)} ${x.name}${x.schon ? '  (schon in Insights)' : ''}`); continue; }
   console.log(`\n${g === 'gross' ? 'Große Werte (ab 50 Mrd. $)' : 'Nebenwerte (2 bis 50 Mrd. $)'}: größte Tagesbewegungen`);
   for (const x of liste) console.log(`  ${x.t.padEnd(6)} ${(x.tag > 0 ? '+' : '') + x.tag}%`.padEnd(18) + `${(x.mcap / 1e9).toFixed(0).padStart(5)} Mrd. $  ${x.name}${x.schon ? '  (schon in Insights)' : ''}`);
 }
