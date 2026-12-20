@@ -64,6 +64,27 @@ export const KNOWN_INVALID_POLICY=Object.freeze({providerErrorType:'no_valid_sym
 export const CALENDAR_SOURCE_SHA256=hash({version:Calendar.VERSION,rules:Calendar.RULES,window:Calendar.WINDOW});
 const visualStatus=q=>q.breaks.some(b=>['UNKNOWN_BREAK','UNSAFE_BREAK'].includes(b.classification))?'CHART_BLOCKED':q.largeGapCount===0&&q.breaks.length===0&&q.missingRatio<=CONTINUITY.readyMissingRatio?'CHART_READY':'CHART_LIMITED';
 export const yearBefore=d=>(+d.slice(0,4)-1)+d.slice(4);
+// Tageswerte neben dem Schluss (Owner 20.12.2026, Europa 1T „Letzter Handelstag“): Eröffnung, Hoch und Tief aus den
+// normalisierten /eod-Beobachtungen desselben Laufs, nur für Tage, deren veröffentlichter Schluss exakt dem Schluss der
+// Beobachtung entspricht, und nie für ergänzte Schlusskurse (provenance.fill, nur Schluss). Die Schlussreihe (points,
+// segments) bleibt byte-gleich; die Zeilen stehen getrennt in `ohlc` und laufen rollierend über die letzten 260 Sitzungen.
+export const OHLC_POLICY=Object.freeze({version:'europe-ohlc-1',maxSessions:260});
+const ohlcNum=v=>typeof v==='number'&&Number.isFinite(v)&&v>0?v:null;
+export function ohlcRows({previous,points,observations,fillDates,maxSessions=OHLC_POLICY.maxSessions}){
+ const close=new Map((points||[]).map(p=>[p[0],p[1]])),fill=new Set(fillDates||[]),rows=new Map();
+ const valid=(d,o,h,l)=>{const c=close.get(d);return c!==undefined&&!fill.has(d)&&[o,h,l].every(v=>ohlcNum(v)!==null)&&h>=Math.max(o,c,l)&&l<=Math.min(o,c,h);};
+ if(previous&&previous.version===OHLC_POLICY.version&&Array.isArray(previous.rows))for(const r of previous.rows)if(Array.isArray(r)&&r.length===4&&valid(r[0],r[1],r[2],r[3]))rows.set(r[0],r.slice());
+ const seen=new Map();
+ for(const o of observations||[]){
+  const n=o&&o.normalized,d=n&&n.tradingDate;
+  if(!d||!close.has(d)||ohlcNum(n.close)!==close.get(d))continue;
+  if(!seen.has(d))seen.set(d,new Set());seen.get(d).add(JSON.stringify([n.open,n.high,n.low]));
+ }
+ // Widersprechen sich zwei Beobachtungen desselben Tages, gilt keine von beiden (auch keine ältere Zeile).
+ for(const [d,v]of seen){if(v.size!==1){rows.delete(d);continue;}const [o,h,l]=JSON.parse([...v][0]);if(valid(d,o,h,l))rows.set(d,[d,o,h,l]);}
+ const out=[...rows.values()].sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0).slice(-maxSessions);
+ return out.length?{version:OHLC_POLICY.version,basis:'RAW_UNADJUSTED',columns:['date','open','high','low'],close:'points',maxSessions,rows:out}:null;
+}
 
 async function readBound(root,binding){const bytes=await readFile(join(root,binding.url.slice(1)));if(sha(bytes)!==binding.sha256||bytes.length!==binding.bytes)throw Error('PUBLISHED_ARTIFACT_HASH_MISMATCH:'+binding.url);return JSON.parse(bytes);}
 
@@ -327,6 +348,10 @@ export function mergeRefresh({baseline,results,now,runSummary}){
    }
   }
   if(!hold&&!tail.length)hold='NO_NEW_COMPLETED_SESSION';
+  // Ohne neue Sitzung (z. B. Lauf am Wochenende) bleibt die Schlussreihe unverändert; die geprüfte Überlappung (Schluss gleich dem
+  // veröffentlichten) darf aber ihre Tageswerte nachtragen. Nur das Feld ohlc ändert sich, points und segments bleiben byte-gleich.
+  if(hold==='NO_NEW_COMPLETED_SESSION'){const o=ohlcRows({previous:one.ohlc,points:one.points,observations:r.observations,fillDates:one.provenance?.fill?.dates});
+   if(o&&JSON.stringify(o)!==JSON.stringify(one.ohlc??null)){const {ohlc:_prev,...rest}=one;files.series.set(s.securityId,{...rest,ohlc:o});}}
   // Session continuity of the appended tail on the exact-MIC schedule.
   let tailInfo=null;
   if(!hold){
@@ -376,7 +401,9 @@ export function mergeRefresh({baseline,results,now,runSummary}){
   l.discoverDisplay={...l.discoverDisplay,ranges:policies};
   const card={symbol:l.ticker,companyName:s.name,securityId:s.securityId,companyId:s.companyId,listingId:l.listingId,region:'EUROPE',currency:l.currency,asOf:l.latest.date,price:{value:w1._window.points.at(-1)[1]},priceSeries:{points:w1._window.points},visualQualityStatus:w1._q.visualQualityStatus,logoQuality:s.logo?.status==='LOGO_SUSPECT'?'LOGO_FALLBACK':s.logo?.status,performanceComparable:w1._segments.length===1,cardFundamentals:s.cardFundamentals};
   if(s.homeCardQuality)s.homeCardQuality=Home.homeCardQuality(card);
-  files.series.set(s.securityId,{...one,points:shortPoints,segments:shortSegments,provenance:{...fillWindow(one.provenance,shortPoints),evidenceRef:shortProof.evidenceRef.sha256,sourceInputSha256:shortProof.sourceInputSha256}});
+  const shortProvenance=fillWindow(one.provenance,shortPoints),ohlc=ohlcRows({previous:one.ohlc,points:shortPoints,observations:r.observations,fillDates:shortProvenance?.fill?.dates});
+  const {ohlc:_oldOhlc,...oneRest}=one;
+  files.series.set(s.securityId,{...oneRest,points:shortPoints,segments:shortSegments,provenance:{...shortProvenance,evidenceRef:shortProof.evidenceRef.sha256,sourceInputSha256:shortProof.sourceInputSha256},...(ohlc?{ohlc}:{})});
   files.long.set(s.securityId,{...long,points,segments,provenance:{...long.provenance,evidenceRef:maxProof.evidenceRef.sha256,sourceInputSha256:maxProof.sourceInputSha256}});
   rows.push({before,after:{securityId:s.securityId,lastDate:maxProof.lastDate,lastClose:points.at(-1)[1],observations1Y:shortPoints.length,appended:tail.length,missingSessions:tailInfo.missingSessions,rejected:rejected.length,rawResponseSha256:rawHashes,evidenceRef:maxProof.evidenceRef.sha256,unpublishedFrom:truncatedBefore,criticalIssues,providerAttempts:r.attempts,...(accepted.length?{reaccepted:accepted}:{}),status:'REFRESHED'}});
   for(const a of accepted)reaccepted.push({securityId:s.securityId,...a});
