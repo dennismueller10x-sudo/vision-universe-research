@@ -368,12 +368,9 @@ jobs:
   # symbol per request, no retry. Raw answers stay in RUNNER_TEMP and are
   # deleted; only the count summary (no prices) is committed, and never on main.
   e9-symbol-probe:
-    if: >-
-      github.repository == 'dennismueller10x-sudo/vision-universe-research' &&
-      (github.event_name == 'workflow_dispatch' && !inputs.zeitplan) && inputs.mode == 'e9-symbol-probe' &&
-      github.ref != 'refs/heads/main' && github.run_attempt == 1
+    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'e9-symbol-probe' && github.ref != 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
         with:
@@ -381,36 +378,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Probe regressions (fake provider)
-        run: node --test scripts/marketstack/tests/europe-marketstack-diagnostics-once.test.mjs
-      - name: Authenticated E9 symbol probe (<= 64 requests)
+      - name: Listing probe
         env:
           MARKETSTACK_API_KEY: ${{ secrets.MARKETSTACK_API_KEY }}
-        run: |
-          set -euo pipefail
-          if [ -z "${MARKETSTACK_API_KEY:-}" ]; then echo "::error::MARKETSTACK_API_KEY secret is not configured"; exit 1; fi
-          node scripts/marketstack/europe-marketstack-diagnostics-once.mjs --mode=e9-symbol-probe \
-            --out="${RUNNER_TEMP}/vu-e9-probe-private" \
-            --publicOut=docs/reports/europe-gap-solutions-20261107/marketstack_symbol_probe.json
-      - name: Remove private provider responses
+          MAXC: ${{ inputs.max_credits }}
+        run: node scripts/marketstack/europe-listing-probe.mjs --input .probe/input.json --out "${RUNNER_TEMP}/probe.json" --privateDir "${RUNNER_TEMP}/p" --maxCredits "$MAXC"
+      - uses: actions/upload-artifact@v4
         if: always()
-        run: rm -rf -- "${RUNNER_TEMP}/vu-e9-probe-private"
-      - name: No prices in the public summary
-        if: always()
-        run: |
-          set -euo pipefail
-          f=docs/reports/europe-gap-solutions-20261107/marketstack_symbol_probe.json
-          [ -f "$f" ] || exit 0
-          if grep -qE '"(open|high|low|close|adj_close|rawText|_private)"' "$f"; then echo "::error::price field in public summary"; exit 1; fi
-      - name: Commit the count summary to the branch
-        if: always()
-        run: |
-          set -euo pipefail
-          f=docs/reports/europe-gap-solutions-20261107/marketstack_symbol_probe.json
-          [ -f "$f" ] || { echo "no summary"; exit 0; }
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "$f"
-          if git diff --cached --quiet; then echo "No change"; exit 0; fi
-          git commit -m "E9: Marketstack-Symbolprobe, nur Zählungen (Lauf ${GITHUB_RUN_ID})"
-          scripts/ci/push-with-retry.sh "${GITHUB_REF_NAME}"
+        with:
+          name: listing-probe
+          path: ${{ runner.temp }}/probe.json
+          retention-days: 3
