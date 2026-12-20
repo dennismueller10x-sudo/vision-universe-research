@@ -83,7 +83,7 @@
     }
     if (fcf && typeof fcf.v === "number") {
       var fm = fcf.v / rev.v;
-      if (finanz) out.omitted.fcfMargin = { reason: "NOT_APPLICABLE_FINANCIAL", detail: "Free Cashflow zu Umsatz ist fuer " + (opts.sector || "ein Bilanzgeschaeft (Umsatz unter 8 % der Bilanzsumme)") + " keine belastbare Kennzahl" };
+      if (finanz) out.omitted.fcfMargin = { reason: "NOT_APPLICABLE_FINANCIAL", detail: "Free Cashflow zu Umsatz ist für " + (opts.sector || "ein Bilanzgeschäft (Umsatz unter 8 % der Bilanzsumme)") + " keine belastbare Kennzahl" };
       else if (Math.abs(fcf.v) > rev.v * PLAUSIBILITY.revenueFragmentFactor) out.omitted.fcfMargin = { reason: "REVENUE_FRAGMENT_SUSPECTED", detail: "|FCF| " + Math.round(fcf.v) + " > " + PLAUSIBILITY.revenueFragmentFactor + " x Umsatz " + Math.round(rev.v) };
       else if (Math.abs(fm) > PLAUSIBILITY.maxAbsMargin) out.omitted.fcfMargin = { reason: "MARGIN_OUT_OF_BAND", detail: "FCF-Marge " + (fm * 100).toFixed(0) + " %" };
       else out.fcfMargin = fm;
@@ -420,7 +420,7 @@
       if (g >= 1) add("revenue_doubled", "Der Umsatz hat sich in " + jahre + " Jahren " + vielfaches(1 + g) + ".", rev[h.from], rev[h.to], "revenue FY " + h.to + " / FY " + h.from + " - 1 = " + fmtPct(g), { growth: g, years: jahre, multiple: 1 + g });
       else if (g >= 0.25) add("revenue_up", "Der Umsatz ist in " + jahre + " Jahren um " + fmtPct(g) + " gewachsen.", rev[h.from], rev[h.to], "revenue FY " + h.to + " / FY " + h.from + " - 1", { growth: g, years: jahre });
       else if (g <= -0.15) add("revenue_down", "Der Umsatz liegt heute " + fmtPct(g) + " unter dem Stand vor " + jahre + " Jahren.", rev[h.from], rev[h.to], "revenue FY " + h.to + " / FY " + h.from + " - 1", { growth: g, years: jahre });
-      else add("revenue_flat", "Der Umsatz hat sich in " + jahre + " Jahren kaum veraendert (" + fmtPct(g) + ").", rev[h.from], rev[h.to], "revenue FY " + h.to + " / FY " + h.from + " - 1", { growth: g, years: jahre });
+      else add("revenue_flat", "Der Umsatz hat sich in " + jahre + " Jahren kaum verändert (" + fmtPct(g) + ").", rev[h.from], rev[h.to], "revenue FY " + h.to + " / FY " + h.from + " - 1", { growth: g, years: jahre });
     }
     /* Gewinn schneller als Umsatz. */
     if (rev[h.from] && rev[h.to] && ni[h.from] && ni[h.to] && rev[h.from].v > 0 && ni[h.from].v > 0 && ni[h.to].v > 0) {
@@ -442,7 +442,7 @@
       var df = pct(fcf[latest].v, fcf[prev].v);
       if (fcf[prev].v > 0 && fcf[latest].v > 0 && df <= -0.15) add("fcf_down", "Der freie Cashflow ist zuletzt zurückgegangen (" + fmtPct(df) + ").", fcf[prev], fcf[latest], "free_cash_flow FY " + latest + " / FY " + prev + " - 1", { change: df });
       else if (fcf[prev].v > 0 && fcf[latest].v > 0 && df >= 0.15) add("fcf_up", "Der freie Cashflow ist zuletzt kräftig gestiegen (" + fmtPct(df) + ").", fcf[prev], fcf[latest], "free_cash_flow FY " + latest + " / FY " + prev + " - 1", { change: df });
-      else if (fcf[latest].v < 0) add("fcf_negative", "Der freie Cashflow war im letzten Geschaeftsjahr negativ.", fcf[prev], fcf[latest], "free_cash_flow FY " + latest + " < 0");
+      else if (fcf[latest].v < 0) add("fcf_negative", "Der freie Cashflow war im letzten Geschäftsjahr negativ.", fcf[prev], fcf[latest], "free_cash_flow FY " + latest + " < 0");
     }
     /* Aktienanzahl - nur ohne Split/Kapitalmassnahme im Zeitraum. */
     if (!shareDiscontinuity(model, h.from, h.to) && sh[h.from] && sh[h.to] && sh[h.from].v > 0) {
@@ -497,22 +497,22 @@
     var omitted = {};
     if (mc.netMargin !== null) {
       var nm = mc.netMargin;
-      cats.push({ id: "profitability", label: "Profitabilitaet", grade: grade(THRESHOLDS.profitability, nm), value: nm, unit: "ratio",
-        detail: "Nettomarge " + (nm * 100).toFixed(1).replace(".", ",") + " % im Geschaeftsjahr " + latest, evidence: evidence(ni[latest], rev[latest], model, "net_income / revenue FY " + latest), thresholds: THRESHOLDS.profitability });
+      cats.push({ id: "profitability", label: "Profitabilität", grade: grade(THRESHOLDS.profitability, nm), value: nm, unit: "ratio",
+        detail: "Nettomarge " + (nm * 100).toFixed(1).replace(".", ",") + " % im Geschäftsjahr " + latest, evidence: evidence(ni[latest], rev[latest], model, "net_income / revenue FY " + latest), thresholds: THRESHOLDS.profitability });
     } else if (mc.omitted.netMargin) omitted.profitability = mc.omitted.netMargin;
     if (mc.fcfMargin !== null) {
       var fm = mc.fcfMargin;
       cats.push({ id: "cashflow", label: "Cashflow", grade: grade(THRESHOLDS.cashflow, fm), value: fm, unit: "ratio",
-        detail: "Free-Cashflow-Marge " + (fm * 100).toFixed(1).replace(".", ",") + " % im Geschaeftsjahr " + latest, evidence: evidence(fcf[latest], rev[latest], model, "free_cash_flow / revenue FY " + latest), thresholds: THRESHOLDS.cashflow });
+        detail: "Free-Cashflow-Marge " + (fm * 100).toFixed(1).replace(".", ",") + " % im Geschäftsjahr " + latest, evidence: evidence(fcf[latest], rev[latest], model, "free_cash_flow / revenue FY " + latest), thresholds: THRESHOLDS.cashflow });
     } else if (mc.omitted.fcfMargin) omitted.cashflow = mc.omitted.fcfMargin;
     if (nd[latest]) {
       var g2, det;
-      if (nd[latest].v <= 0) { g2 = "Sehr solide"; det = "Mehr Kasse als Schulden (Nettokasse) zum Geschaeftsjahresende " + latest; }
+      if (nd[latest].v <= 0) { g2 = "Sehr solide"; det = "Mehr Kasse als Schulden (Nettokasse) zum Geschäftsjahresende " + latest; }
       else if (fcf[latest] && fcf[latest].v > 0) {
         var x = nd[latest].v / fcf[latest].v;
         g2 = x <= 2 ? "Solide" : x <= 4 ? "Belastet" : "Angespannt";
         det = "Nettoschulden entsprechen " + x.toFixed(1).replace(".", ",") + " Jahren freiem Cashflow (FY " + latest + ")";
-      } else { g2 = "Angespannt"; det = "Nettoschulden ohne positiven freien Cashflow im Geschaeftsjahr " + latest; }
+      } else { g2 = "Angespannt"; det = "Nettoschulden ohne positiven freien Cashflow im Geschäftsjahr " + latest; }
       cats.push({ id: "balance", label: "Bilanz", grade: g2, value: nd[latest].v, unit: model.units.net_debt || "USD", detail: det,
         evidence: evidence(nd[latest], nd[latest], model, "net_debt FY " + latest + (fcf[latest] ? " / free_cash_flow FY " + latest : "")),
         thresholds: [["net cash", "Sehr solide"], ["<= 2x FCF", "Solide"], ["<= 4x FCF", "Belastet"], ["> 4x FCF oder FCF <= 0", "Angespannt"]] });
@@ -579,7 +579,7 @@
     if (!model || !model.years.length) return out;
     out.omitted = {};
     var st = staleness(model);
-    if (st.stale) { out.omitted.all = { reason: st.reason, detail: "Juengstes Geschaeftsjahr " + st.fiscalYear + " (Ende " + st.end + ") ist " + st.ageYears + " Jahre alt" }; out.staleness = st; return out; }
+    if (st.stale) { out.omitted.all = { reason: st.reason, detail: "Jüngstes Geschäftsjahr " + st.fiscalYear + " (Ende " + st.end + ") ist " + st.ageYears + " Jahre alt" }; out.staleness = st; return out; }
     var y = model.years, latest = y[y.length - 1];
     var rev = byYear(model.annual.revenue || []), ni = byYear(model.annual.net_income || []), fcf = byYear(model.annual.free_cash_flow || []);
     var opm = byYear(marginSeries(model, "operating_income")), nd = byYear(model.annual.net_debt || []);
@@ -606,7 +606,7 @@
       if (revLatest === null || revFrom === null || revLatest < PLAUSIBILITY.minRevenueForMargins || revFrom < PLAUSIBILITY.minRevenueForMargins) {
         out.omitted.marginExpansion3y = { reason: "REVENUE_TOO_SMALL", detail: "Umsatzbasis in FY" + (latest - 3) + " oder FY" + latest + " unter " + PLAUSIBILITY.minRevenueForMargins + " $" };
       } else if (Math.abs(me) > PLAUSIBILITY.maxAbsMarginExpansionPp || mc.omitted.netMargin) {
-        out.omitted.marginExpansion3y = { reason: mc.omitted.netMargin ? mc.omitted.netMargin.reason : "MARGIN_OUT_OF_BAND", detail: "Margenaenderung " + me.toFixed(0) + " pp" };
+        out.omitted.marginExpansion3y = { reason: mc.omitted.netMargin ? mc.omitted.netMargin.reason : "MARGIN_OUT_OF_BAND", detail: "Margenänderung " + me.toFixed(0) + " pp" };
       } else {
         out.marginExpansion3y = { value: me, evidence: evidence(opm[latest - 3], opm[latest], model, "operating margin FY" + latest + " minus FY" + (latest - 3) + " (pp)") };
       }
