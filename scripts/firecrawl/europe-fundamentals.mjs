@@ -73,12 +73,16 @@ export function tierOf(sec) {
   if (idx.length) return Math.min(...idx);
   return ((sec.listings && sec.listings[0] && sec.listings[0].mic) === "XETR") ? 4 : 5;
 }
+/* Fiscal.ai fuehrt Madrid unter "BME" statt XMAD und Aktiengattungen mit Punkt statt Bindestrich
+ * (Probe 20.12.2026, je 1 Credit: BME_SAN, XSTO_ERIC.B, XSTO_VOLV.B, XCSE_NOVO.B gefunden; XMAD_SAN,
+ * XMCE_SAN, XSTO_ERIC-B, XSTO_ERICB, XSTO_ERIC_B, XCSE_NOVOB nicht). Einzelfaelle: fiscal-company-keys.json. */
+const FISCAL_EXCHANGE = Object.freeze({ XMAD: "BME" });
 export function companyKeyOf(sec, overrides) {
   if (overrides && Object.prototype.hasOwnProperty.call(overrides, sec.ticker)) return overrides[sec.ticker];
   const mic = sec.listings && sec.listings[0] && sec.listings[0].mic;
-  const base = String(sec.ticker || "").split(".")[0].trim().toUpperCase();
+  const base = String(sec.ticker || "").split(".")[0].trim().toUpperCase().replace(/-([A-Z])$/, ".$1");
   if (!/^[A-Z]{4}$/.test(String(mic)) || !base) return null;
-  return mic + "_" + base;
+  return (FISCAL_EXCHANGE[mic] || mic) + "_" + base;
 }
 function inScope(sec, scope) {
   const t = tierOf(sec);

@@ -39,11 +39,11 @@
 #     close, or last observed quota of the month below reserve -> no run;
 #   - first attempt only (a re-run of a scheduled run is refused; a repeat
 #     needs a deliberate manual dispatch);
-#   - max_credits 800 per run (raised from 600 on 19.12.2026 for the German
-#     expansion: about one credit per published listing and session, so
-#     ~560 listings cost ~12,000-13,000 of the 100,000 monthly credits; raise
-#     it together with the universe, never above ~900 listings/day), hard cap
-#     1,000 in code;
+#   - max_credits 1,000 per run (600 until 19.12.2026, 800 until 20.12.2026;
+#     raised for the European index members: about one credit per published
+#     listing and session, so ~780 listings cost ~17,000 of the 100,000
+#     monthly credits; raise it together with the universe, never above ~900
+#     listings/day), hard cap 1,800 in code (worst case two pages per listing);
 #   - quota reserve 5,000: the live x-quota-remaining header of every billed
 #     response must cover all still planned requests plus the reserve, else
 #     the run stops and publishes nothing;
@@ -52,6 +52,13 @@
 #   - unchanged gates: Close evaluator, admission, per-stock isolation
 #     (more than 5 % of the universe blocked aborts the publication).
 #
+# European index members (owner decision 20.12.2026): the same mode also
+# admits the members of EURO STOXX 50 and the national blue-chip indexes
+# outside Xetra (providers/marketstack/europe-blue-chip-members.json): one
+# /tickers check of the provider binding, then /eod from 2010 (at most 6
+# pages); published Paris titles pre-excluded after HTTP 422 are reloaded
+# under the venue-qualified symbol (MC.XPAR). Batches with limit so that the
+# worst case (7 credits per European candidate) fits max_credits.
 # ADMISSION (mode admission, manual dispatch only; owner decision 19.12.2026):
 # appends the members of DAX, MDAX, SDAX and TecDAX and every other German
 # equity with an active Xetra cash-share line that are not yet published
@@ -73,9 +80,9 @@ on:
         type: string
         default: ''
       max_credits:
-        description: 'Reserved credit cap for this run (1-1000)'
+        description: 'Reserved credit cap for this run (refresh 1-1800, admission 1-1000)'
         type: string
-        default: '800'
+        default: '1000'
       dry_run:
         description: 'Only estimate the requests (no provider call, no commit)'
         type: boolean
@@ -147,7 +154,7 @@ jobs:
     timeout-minutes: 60
     env:
       SCHEDULED: ${{ (inputs.zeitplan != '') }}
-      MAX_CREDITS: ${{ inputs.max_credits || '800' }}
+      MAX_CREDITS: ${{ inputs.max_credits || '1000' }}
       DRY_RUN: ${{ inputs.dry_run == true }}
       REPROBE_KNOWN_INVALID: ${{ (github.event_name == 'workflow_dispatch' && !inputs.zeitplan) && inputs.reprobe_known_invalid == true }}
       MIN_QUOTA_REMAINING: '5000'
