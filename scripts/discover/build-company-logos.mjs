@@ -36,7 +36,7 @@ import {
 import {
   USER_AGENT, THUMB_WIDTH, SPARQL_BY_CIK, SPARQL_BY_TICKER, SPARQL_SITE_BY_CIK, SPARQL_SITE_BY_TICKER, MIME_EXT,
   collectItems, matchUniverse, checkLicense, safeSymbol, entityToItem, matchByName, searchName, nativeEuropeLogoMembers, europeLogoMembers, sparqlEuropeIds,
-  neueTitel, neueZuerst, watchFortschreiben, eigeneDatei
+  neueTitel, neueZuerst, watchFortschreiben, eigeneDatei, kuratierteCommons
 } from "./company-logos-lib.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -365,6 +365,11 @@ if (!args["no-name-search"]) {
   }
   console.log(`     Namenssuche: ${neu} weitere Titel zugeordnet`);
 }
+
+/* Von Hand gewaehlte Commons-Dateien (discover/config/logo-commons.json) gehen dem
+   Wikidata-Treffer vor; Lizenzpruefung und Sichtpruefung bleiben dieselben. */
+const kuratiertC = kuratierteCommons(matches, reasons, universe, readJson(join(root, "discover", "config", "logo-commons.json"), { symbols: {} }).symbols);
+if (kuratiertC.length) console.log("     Kuratierte Commons-Dateien: " + kuratiertC.join(", "));
 
 /* -------------------------------------------------------------- Commons */
 console.log("2/3  Commons: Lizenz je Datei …");
