@@ -6,7 +6,15 @@
   root.VUCore = root.VUCore || {}; root.VUCore.EuropeDiscoverEligibility = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';
-  var VERSION = 'europe-discover-eligibility-2.1.0';
+  var VERSION = 'europe-discover-eligibility-2.2.0';
+  // Zweiter Preisweg (20.12.2026): deutsche Indexmitglieder, die Marketstack nicht liefert, haben Fiscal.ai-Tagesschluesse
+  // als Reihenquelle (scripts/firecrawl/europe-fiscal-close-source.mjs). Diese Reihe ist von der Quelle bereinigt
+  // (Dividenden, Kapitalmassnahmen) und nur Schluss; sie traegt priceBasis FISCAL_ADJUSTED_CLOSE und quoteBasis.kind
+  // FISCAL_CLOSE, beides nur zusammen gueltig. Fiscal-Titel werden nur woechentlich aktualisiert (Owner 20.12.2026,
+  // Lueckenlauf europe-close-fill): ihr letzter Schluss darf bis zu FISCAL.maximumSessionLag Sitzungen alt sein (eine Woche
+  // plus Feiertagspuffer); die Seite zeigt den Stand des Schlusses. Jede andere Pruefung bleibt unveraendert.
+  var FISCAL = Object.freeze({priceBasis:'FISCAL_ADJUSTED_CLOSE', quoteKind:'FISCAL_CLOSE', provider:'FISCAL_AI', maximumSessionLag:7});
+  function fiscalQuote(q){ return !!q && q.kind===FISCAL.quoteKind && q.provider===FISCAL.provider && q.closeOnly===true && typeof q.companyKey==='string' && /^[A-Z]{4}_[A-Z0-9.]{1,12}$/.test(q.companyKey); }
   var POLICY = Object.freeze({minimumObservations:20, minimumSpanDays:30, maximumSessionLag:3, maximumProofAgeMs:86400000});
   var SHA = /^[a-f0-9]{64}$/;
   // Issuer domicile: EU/EEA, CH and GB (as scripts/marketstack/europe-universe.mjs).
@@ -41,12 +49,13 @@
     var evalMs=p&&Date.parse(p.evaluatedAt);
     if (!Number.isFinite(nowMs) || !Number.isFinite(evalMs) || evalMs>nowMs || nowMs-evalMs>POLICY.maximumProofAgeMs) reasons.push('CHART_SESSION_PROOF_EXPIRED_OR_FUTURE');
     if (!p || !Number.isInteger(p.observationCount) || p.observationCount<POLICY.minimumObservations || !day(p.firstDate) || !day(p.lastDate) || p.firstDate>p.lastDate || p.lastDate>cutoff || (Date.parse(p.lastDate)-Date.parse(p.firstDate))/86400000<POLICY.minimumSpanDays) reasons.push('INSUFFICIENT_MEANINGFUL_CLOSE_HISTORY');
-    if (!p || !Number.isInteger(p.sessionLag) || p.sessionLag<0 || p.sessionLag>POLICY.maximumSessionLag || !p.calendarSource) reasons.push('LAST_CLOSE_TOO_OLD_OR_UNVERIFIABLE');
-    if (!p || p.priceBasis!=='RAW_UNADJUSTED' || !/^[A-Z]{3}$/.test(p.currency||'') || !/^[A-Z]{3}$/.test(p.quoteUnit||'') || !p.quoteBasis || !hash(p.quoteBasis.sourceSha256) || p.currency!==l.currency) reasons.push('QUOTE_CURRENCY_OR_UNIT_UNRESOLVED');
+    var fiscal=!!p && p.priceBasis===FISCAL.priceBasis && fiscalQuote(p.quoteBasis), maxLag=fiscal ? FISCAL.maximumSessionLag : POLICY.maximumSessionLag;
+    if (!p || !Number.isInteger(p.sessionLag) || p.sessionLag<0 || p.sessionLag>maxLag || !p.calendarSource) reasons.push('LAST_CLOSE_TOO_OLD_OR_UNVERIFIABLE');
+    if (!p || (p.priceBasis!=='RAW_UNADJUSTED' && !fiscal) || (p.priceBasis==='RAW_UNADJUSTED' && p.quoteBasis && p.quoteBasis.kind===FISCAL.quoteKind) || !/^[A-Z]{3}$/.test(p.currency||'') || !/^[A-Z]{3}$/.test(p.quoteUnit||'') || !p.quoteBasis || !hash(p.quoteBasis.sourceSha256) || p.currency!==l.currency) reasons.push('QUOTE_CURRENCY_OR_UNIT_UNRESOLVED');
     var calendar=p&&p.calendarProof, next=calendar&&calendar.nextScheduledSession;
     if (!calendar || calendar.verified!==true || calendar.mic!==l.mic || !hash(calendar.sourceSha256) || calendar.sourceSha256!==p.calendarSourceSha256 || calendar.evaluatedAt!==p.evaluatedAt || !day(calendar.coverageFrom) || !day(calendar.coverageTo) || calendar.coverageFrom>cutoff || calendar.coverageTo<cutoff || !day(calendar.expectedLastCompletedSession) || calendar.expectedLastCompletedSession>cutoff || calendar.expectedLastCompletedSession< (p&&p.lastDate) || (p&&p.sessionLag===0&&calendar.expectedLastCompletedSession!==p.lastDate) || !next || !day(next.date) || next.date<=calendar.expectedLastCompletedSession || !Number.isFinite(Date.parse(next.close)) || next.close.slice(0,10)!==next.date || Date.parse(next.close)<=nowMs) reasons.push('CURRENT_EXACT_MIC_SESSION_PROOF_REQUIRED');
     var q=p&&p.quoteBasis;
-    if (!q || q.mic!==l.mic || q.providerSymbol!==l.providerSymbol || q.currency!==l.currency || q.quoteUnit!==p.quoteUnit || (s.isin&&q.isin!==s.isin) || !['OFFICIAL_LISTING_QUOTE_REFERENCE','PROVIDER_DOCUMENTED_QUOTE_CONTRACT','PROVIDER_EXPLICIT_QUOTE_CURRENCY'].includes(q.kind) || p.quoteUnit!==p.currency || (q.kind==='PROVIDER_EXPLICIT_QUOTE_CURRENCY'&&(!hash(q.providerCurrencyObservationSha256)||!hash(q.contractSchemaSha256))) || (p.currency==='GBP'&&(q.kind!=='PROVIDER_DOCUMENTED_QUOTE_CONTRACT'||!hash(q.unitContractSha256)))) reasons.push('QUOTE_BASIS_NOT_BOUND');
+    if (!q || q.mic!==l.mic || q.providerSymbol!==l.providerSymbol || q.currency!==l.currency || q.quoteUnit!==p.quoteUnit || (s.isin&&q.isin!==s.isin) || !(['OFFICIAL_LISTING_QUOTE_REFERENCE','PROVIDER_DOCUMENTED_QUOTE_CONTRACT','PROVIDER_EXPLICIT_QUOTE_CURRENCY'].includes(q.kind)||fiscal) || p.quoteUnit!==p.currency || (q.kind==='PROVIDER_EXPLICIT_QUOTE_CURRENCY'&&(!hash(q.providerCurrencyObservationSha256)||!hash(q.contractSchemaSha256))) || (p.currency==='GBP'&&(q.kind!=='PROVIDER_DOCUMENTED_QUOTE_CONTRACT'||!hash(q.unitContractSha256)))) reasons.push('QUOTE_BASIS_NOT_BOUND');
     if (!p || !Array.isArray(p.criticalIssues) || p.criticalIssues.length || !Array.isArray(p.reasonCodes) || p.reasonCodes.length) reasons.push('CRITICAL_CLOSE_QUALITY_ISSUES');
     if (!p || !['CHART_READY','CHART_LIMITED'].includes(p.chartStatus)) reasons.push('CHART_BLOCKED');
     // Per-stock isolation (core/europe-publication-isolation.js): a listing the
@@ -62,7 +71,7 @@
     }
     var ready=reasons.length===0, status=ready?(p.sessionLag>=2?'CHART_LIMITED':chartStatus):'CHART_BLOCKED';
     return {status:status,ready:ready,reasonCodes:reasons,sessionLag:p&&p.sessionLag!==undefined?p.sessionLag:null,
-      freshness:p&&Number.isInteger(p.sessionLag)?p.sessionLag===0?'CURRENT_LAST_SESSION':p.sessionLag<=3?'DELAYED':'STALE':'UNKNOWN',
+      freshness:p&&Number.isInteger(p.sessionLag)?p.sessionLag===0?'CURRENT_LAST_SESSION':p.sessionLag<=maxLag?'DELAYED':'STALE':'UNKNOWN',
       evidence:p||null};
   }
   function evaluate(security,listing,now,range) {
@@ -71,5 +80,5 @@
       CHART:c.status,discoverReasonCodes:i.reasonCodes.concat(c.reasonCodes),chartReasonCodes:c.reasonCodes,discoverFreshness:c.freshness,sessionLag:c.sessionLag,
       BASE_SCREENER:eligible?'READY':'BLOCKED',publicationAllowed:false};
   }
-  return {VERSION:VERSION,POLICY:POLICY,evaluate:evaluate,identity:identity,chart:chart};
+  return {VERSION:VERSION,POLICY:POLICY,FISCAL:FISCAL,evaluate:evaluate,identity:identity,chart:chart};
 });

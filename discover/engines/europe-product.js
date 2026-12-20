@@ -24,7 +24,8 @@
   const unavailable=reason=>({state:'UNAVAILABLE',reason,source:'VU_CANONICAL_EUROPE',asOf:null,data:null,publicationAllowed:false});
   const href=id=>'#/s/EUROPE/'+encodeURIComponent(id);
   const discoverBasis=r=>r.discoverPriceBasis||r.priceBasis;
-  const basisLabel=basis=>basis==='CANONICAL_SPLIT_ADJUSTED'?'split-bereinigt · kanonisch geprüft':'unbereinigt';
+  /* FISCAL_ADJUSTED_CLOSE: ganze Reihe aus der zweiten Quelle (Fiscal.ai), dort um Dividenden und Kapitalmaßnahmen bereinigt, nur Schlusskurs. */
+  const basisLabel=basis=>basis==='CANONICAL_SPLIT_ADJUSTED'?'split-bereinigt · kanonisch geprüft':basis==='FISCAL_ADJUSTED_CLOSE'?'bereinigt (Dividenden und Kapitalmaßnahmen) aus einer zweiten Quelle':'unbereinigt';
   function create(options){
     const opts=options||{},client=opts.client,watch=opts.watchlist;
     const audience=opts.audience||'public',privatePreview=audience==='research'&&opts.privateResearch===true;
@@ -65,7 +66,7 @@
     function meaningful(result,i,r){
       const d=result.data,points=d&&d.points;
       if(result.state!=='AVAILABLE'||!d||d.securityId!==i.securityId||d.listingId!==i.listingId||d.currency!==i.currency||d.basis!==discoverBasis(r)||(d.quoteUnit&&d.quoteUnit!==i.currency)||
-        !['RAW_UNADJUSTED','CANONICAL_SPLIT_ADJUSTED'].includes(d.basis)||!Array.isArray(points)||points.length<20)return false;
+        !['RAW_UNADJUSTED','CANONICAL_SPLIT_ADJUSTED','FISCAL_ADJUSTED_CLOSE'].includes(d.basis)||!Array.isArray(points)||points.length<20)return false;
       for(let n=0;n<points.length;n++){
         const p=points[n];
         if(!Array.isArray(p)||!/^\d{4}-\d{2}-\d{2}$/.test(p[0])||!Number.isFinite(Date.parse(p[0]))||new Date(p[0]).toISOString().slice(0,10)!==p[0]||

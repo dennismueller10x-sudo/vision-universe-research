@@ -112,8 +112,9 @@
     }
     function technicalGate() { return research || licensed(opts.rights, 'TECHNICAL'); }
     function basisGate(basis) {
-      return ['RAW_UNADJUSTED', 'CANONICAL_SPLIT_ADJUSTED'].indexOf(basis) >= 0 && (research ||
-        licensed(opts.rights, basis === 'RAW_UNADJUSTED' ? 'RAW_EOD' : 'CANONICAL_EOD'));
+      // FISCAL_ADJUSTED_CLOSE: Tagesschluss aus dem zweiten Preisweg (Fiscal.ai), Anzeige wie RAW_EOD.
+      return ['RAW_UNADJUSTED', 'CANONICAL_SPLIT_ADJUSTED', 'FISCAL_ADJUSTED_CLOSE'].indexOf(basis) >= 0 && (research ||
+        licensed(opts.rights, basis === 'CANONICAL_SPLIT_ADJUSTED' ? 'CANONICAL_EOD' : 'RAW_EOD'));
     }
     function currentProjectionKey() { return String(gate()) + '|' + String(technicalGate()) + '|' +
       String(basisGate('RAW_UNADJUSTED')) + '|' + String(basisGate('CANONICAL_SPLIT_ADJUSTED')) + '|' + JSON.stringify(opts.scopeFilters || []); }

@@ -42,7 +42,7 @@ import {join,resolve,dirname} from 'node:path';
 import {createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
 import {evaluateCloseChart} from './europe-discover-chart-quality.mjs';
-import {loadBaseline,collect,micCalendar,displayWindow,publicWindow,usageLedger,QUOTA_POLICY,CALENDAR_SOURCE_SHA256} from './europe-discover-refresh.mjs';
+import {loadBaseline,collect,micCalendar,displayWindow,publicWindow,usageLedger,QUOTA_POLICY,CALENDAR_SOURCE_SHA256,isFiscalCloseSource} from './europe-discover-refresh.mjs';
 import {MEMBERS_PATH,INDEXES,SCOPES,germanIssuer} from './europe-index-members.mjs';
 import {estimateEuropeBatch,createEuropeBudget} from './europe-credits.mjs';
 import {privateRoot} from './europe-ingestion.mjs';
@@ -81,6 +81,7 @@ const scopeOf=m=>m.scope??SCOPES.INDEX;
 const proofKeys='version listingKey securityId companyId listingId isin mic providerSymbol pointsSha256 chartStatus status reasonCodes firstDate lastDate observationCount spanDays currency quoteUnit priceBasis sessionLag freshness evaluatedAt calendarSource calendarSourceSha256 calendarProof sourceInputSha256 immutableExclusionsSha256 criticalIssues annotations quoteBasis'.split(' ');
 const pick=(o,keys)=>Object.fromEntries(keys.filter(k=>o[k]!==undefined).map(k=>[k,o[k]]));
 const LONG=['3Y','5Y','10Y'];
+export const FISCAL_RIGHTS_REF='core/rights/fiscal-display.json';
 
 /** Display name: the GLEIF legal name in Latin script, else the index name. */
 export function displayName(member){const n=member.issuer?.legalName;return typeof n==='string'&&/^[\p{Script=Latin}\p{N}\p{P}\p{Zs}&+]+$/u.test(n)?n:member.name;}
@@ -103,9 +104,14 @@ export function knownInvalidCandidates(manifest){
  return out;
 }
 
-export function admissionCandidates(members,catalog,{isins=null,limit=null,knownInvalid=null}={}){
+/** replaceFiscal (second price path, 20.12.2026): a published security whose
+ * series comes from Fiscal.ai (isFiscalCloseSource) is a candidate again, so
+ * that the monthly Marketstack re-check can switch it back to the primary
+ * provider; it keeps its securityId (same Xetra coordinates). */
+export function admissionCandidates(members,catalog,{isins=null,limit=null,knownInvalid=null,replaceFiscal=false}={}){
  if(!['vu-europe-index-members-1','vu-europe-index-members-2'].includes(members?.schema)||!Array.isArray(members.members)||!members.xetraReference||!/^[a-f0-9]{64}$/.test(members.xetraReference.sha256||''))throw Error('RESOLVED_INDEX_MEMBERS_REQUIRED');
- const published=new Set(catalog.securities.map(s=>s.isin)),ids=new Set(catalog.securities.map(s=>s.securityId)),want=isins?new Set(isins):null,candidates=[],skipped=[];
+ const fiscal=new Set(replaceFiscal?catalog.securities.filter(isFiscalCloseSource).map(s=>s.securityId):[]);
+ const published=new Set(catalog.securities.filter(s=>!fiscal.has(s.securityId)).map(s=>s.isin)),ids=new Set(catalog.securities.filter(s=>!fiscal.has(s.securityId)).map(s=>s.securityId)),want=isins?new Set(isins):null,candidates=[],skipped=[];
  // Index members first, then the other German equities (each by ISIN).
  const ordered=[...members.members].sort((a,b)=>(scopeOf(a)===SCOPES.INDEX?0:1)-(scopeOf(b)===SCOPES.INDEX?0:1)||(a.isin<b.isin?-1:a.isin>b.isin?1:0));
  for(const m of ordered){
@@ -119,8 +125,9 @@ export function admissionCandidates(members,catalog,{isins=null,limit=null,known
   const c=coordinates(m);
   if(ids.has(c.securityId)){reject('SECURITY_ID_COLLISION:'+c.securityId);continue;}
   const known=knownInvalid?.get(m.isin);
-  if(known&&known.providerSymbol===c.symbol){skipped.push({...known,notRequested:true});continue;}
-  candidates.push({member:m,...c});
+  // A Fiscal-sourced title is re-checked at Marketstack on every run (owner 20.12.2026), whatever the last answer was.
+  if(known&&known.providerSymbol===c.symbol&&!fiscal.has(c.securityId)){skipped.push({...known,notRequested:true});continue;}
+  candidates.push({member:m,...c,...(fiscal.has(c.securityId)?{replacesFiscal:true}:{})});
  }
  return {candidates:limit?candidates.slice(0,limit):candidates,deferred:limit?candidates.slice(limit).map(c=>c.member.isin):[],skipped};
 }
@@ -146,7 +153,12 @@ export function buildSecurity({candidate,result,now,calendarTo,xetraSha256,asOf,
  if(types.some(t=>!ADMISSION_POLICY.providerAssetTypes.includes(t))&&!typeException)return reject('PROVIDER_ASSET_TYPE_NOT_STOCK',{assetTypes:types});
  const currencies=[...new Set(obs.map(o=>o.raw.price_currency??o.raw.currency).filter(Boolean).map(c=>String(c).toUpperCase()))];
  if(currencies.some(c=>c!==currency))return reject('PROVIDER_CURRENCY_NOT_EUR',{currencies});
- const quoteBasis={kind:'OFFICIAL_LISTING_QUOTE_REFERENCE',mic,providerSymbol:symbol,isin:m.isin,currency,quoteUnit:currency,sourceSha256:xetraSha256};
+ // Second price path (candidate.fiscal, scripts/firecrawl/europe-fiscal-close-source.mjs): Fiscal.ai daily closes of the
+ // same Xetra line (companyKey MIC_mnemonic), source-adjusted, close only; marked FISCAL_CLOSE / FISCAL_ADJUSTED_CLOSE.
+ const fx=candidate.fiscal||null;
+ const quoteBasis=fx?{kind:'FISCAL_CLOSE',provider:'FISCAL_AI',via:'FIRECRAWL_ALEXANDRIA',companyKey:fx.companyKey,closeOnly:true,mic,providerSymbol:symbol,isin:m.isin,currency,quoteUnit:currency,sourceSha256:xetraSha256,rightsRef:FISCAL_RIGHTS_REF}
+  :{kind:'OFFICIAL_LISTING_QUOTE_REFERENCE',mic,providerSymbol:symbol,isin:m.isin,currency,quoteUnit:currency,sourceSha256:xetraSha256};
+ const basis=fx?'FISCAL_ADJUSTED_CLOSE':'RAW_UNADJUSTED';
  const listing={listingKey:listingId,listingId,securityId,companyId,isin:m.isin,mic,providerSymbol:symbol,currency,quoteUnit:currency,quoteBasis};
  const first=obs.map(o=>o.normalized.tradingDate).filter(Boolean).sort()[0];if(!first)return reject('PROVIDER_NO_HISTORY');
  const cal=micCalendar(mic,first,calendarTo);
@@ -159,7 +171,7 @@ export function buildSecurity({candidate,result,now,calendarTo,xetraSha256,asOf,
  if(continuity&&!continuity.ok)return reject('THIN_TRADING_CONTINUITY',{continuity});
  const rawHashes=[...new Set(result.responses.map(r=>r.sha256))].sort();
  const points=evaluated.points,segments=evaluated.segments;
- const p={...pick(evaluated,proofKeys),isin:m.isin,segmentsSha256:hash(segments),sourceEvaluatedAt:now,admission:{kind:'AUTHENTICATED_INDEX_MEMBER_ADMISSION',version:ADMISSION_POLICY.version,historyRequestedFrom:ADMISSION_POLICY.historyFrom,...(suffixFrom?{publishedFrom:suffixFrom,reason:'UNEXPLAINED_CLOSE_DISCONTINUITY_BEFORE'}:{}),rejectedObservations:evaluated.rejectedObservations.length}};
+ const p={...pick(evaluated,proofKeys),isin:m.isin,segmentsSha256:hash(segments),sourceEvaluatedAt:now,admission:{kind:fx?'FISCAL_CLOSE_INDEX_MEMBER_ADMISSION':'AUTHENTICATED_INDEX_MEMBER_ADMISSION',version:fx?fx.version:ADMISSION_POLICY.version,historyRequestedFrom:ADMISSION_POLICY.historyFrom,...(suffixFrom?{publishedFrom:suffixFrom,reason:'UNEXPLAINED_CLOSE_DISCONTINUITY_BEFORE'}:{}),rejectedObservations:evaluated.rejectedObservations.length}};
  p.evidenceRef={verified:true,sha256:hash({rawResponseSha256:rawHashes,sourceInputSha256:p.sourceInputSha256,pointsSha256:p.pointsSha256,segmentsSha256:p.segmentsSha256,calendarSha256:CALENDAR_SOURCE_SHA256,immutableExclusionsSha256:p.immutableExclusionsSha256})};
  // 1Y: the trailing year of the same real observations (refresh rule).
  const cut=yearBefore(p.lastDate),shortPoints=points.filter(x=>x[0]>cut),shortSegments=segments.map(g=>g.filter(x=>x[0]>cut)).filter(g=>g.length);
@@ -170,23 +182,24 @@ export function buildSecurity({candidate,result,now,calendarTo,xetraSha256,asOf,
  const ranges={MAX:{...p}};for(const k of LONG)if(Ranges.available(points,k))ranges[k]={...p};
  const noQuarantine=hash([]),w1=displayWindow(shortPoints,shortSegments,cal,mic,shortProof,noQuarantine),wMax=displayWindow(points,segments,cal,mic,p,noQuarantine);
  const display={version:'vu-discover-display-policy-2',ranges:{'1Y':publicWindow(w1)}};for(const k of Object.keys(ranges))display.ranges[k]=publicWindow(wMax);
- const providerMeta={symbol,mic,names:[...new Set(obs.map(o=>o.raw.name).filter(Boolean))].sort(),assetTypes:types,currencies,rawResponseSha256:rawHashes,...(typeException?{assetTypeException:{isin:m.isin,...typeException}}:{}),...(candidate.alternative?{alternativeSymbol:candidate.alternative}:{})};
+ const providerMeta=fx?{provider:'FISCAL_AI',via:'FIRECRAWL_ALEXANDRIA',companyKey:fx.companyKey,symbol,mic,listing:fx.listing,currencies,rawResponseSha256:rawHashes}:{symbol,mic,names:[...new Set(obs.map(o=>o.raw.name).filter(Boolean))].sort(),assetTypes:types,currencies,rawResponseSha256:rawHashes,...(typeException?{assetTypeException:{isin:m.isin,...typeException}}:{}),...(candidate.alternative?{alternativeSymbol:candidate.alternative}:{})};
  const identityAdmission={version:'europe-discover-identity-2.0.0',status:'UNIVERSE_IDENTITY_READY',securityId,companyId,listingId,isin:m.isin,securityKey:'ISIN:'+m.isin,mic,providerSymbol:symbol,currency,
-  issuerCountry:m.issuer.country,issuerCountryBasis:'GLEIF_ENTITY_JURISDICTION',assetType:'EQUITY',...(typeException?{assetTypeBasis:typeException.basis}:{}),issuerBinding:'VERIFIED_LEGAL_ISSUER',issuerBindingBasis:m.issuer.basis,active:true,localListingPlausible:true,localListingBasis:ADMISSION_POLICY.localListingRules[scopeOf(m)],duplicateResolved:true,
+  issuerCountry:m.issuer.country,issuerCountryBasis:'GLEIF_ENTITY_JURISDICTION',assetType:'EQUITY',...(fx?{priceSource:'FISCAL_CLOSE',providerBindingBasis:'FISCAL_COMPANY_KEY_EQUALS_OFFICIAL_XETRA_MNEMONIC'}:{}),...(typeException?{assetTypeBasis:typeException.basis}:{}),issuerBinding:'VERIFIED_LEGAL_ISSUER',issuerBindingBasis:m.issuer.basis,active:true,localListingPlausible:true,localListingBasis:ADMISSION_POLICY.localListingRules[scopeOf(m)],duplicateResolved:true,
   evidenceRefs:[{kind:'AUTHENTICATED_PROVIDER_METADATA',sha256:hash(providerMeta),verified:true},{kind:'OFFICIAL_CASH_SHARE_REFERENCE',sha256:xetraSha256,verified:true},{kind:'OFFICIAL_LEGAL_ISSUER',sha256:m.issuer.recordSha256,verified:true}],reasonCodes:[]};
  const name=displayName(m);
  const l={listingId,instrumentId,ticker:symbol,providerSymbol:symbol,mic,exchange:mic,country:'DE',currency,aliases:[symbol,canonicalTicker],identityAdmission,latest:{date:p.lastDate,status:'LAST_VALID_SESSION'},history:{valid:true,observations:shortPoints.length,chartStatus:'CHART_LIMITED'},
-  discoverChart:{...shortProof,ranges},provenance:{provider:'MARKETSTACK',priceBasis:'RAW_UNADJUSTED',evidenceRef:p.evidenceRef.sha256},adjustment:{status:'ADJUSTMENT_UNKNOWN'},discoverDisplay:display};
+  discoverChart:{...shortProof,ranges},provenance:fx?{provider:'FISCAL_AI',via:'FIRECRAWL_ALEXANDRIA',priceBasis:basis,priceSource:'FISCAL_CLOSE',closeOnly:true,companyKey:fx.companyKey,rightsRef:FISCAL_RIGHTS_REF,evidenceRef:p.evidenceRef.sha256}:{provider:'MARKETSTACK',priceBasis:'RAW_UNADJUSTED',evidenceRef:p.evidenceRef.sha256},adjustment:{status:'ADJUSTMENT_UNKNOWN'},discoverDisplay:display};
  const security={region:'EUROPE',securityId,companyId,instrumentId,name,ticker:symbol,canonicalTicker,isin:m.isin,shareClassId:'ISIN:'+m.isin,aliases:[symbol,canonicalTicker,name],primaryListingId:listingId,acceptance:'ACCEPTED',identity:{status:'VERIFIED'},
   indexes:INDEXES.filter(i=>m.indexes.includes(i)).map(index=>({index,asOf})),
   logo:{status:'LOGO_FALLBACK',key:null,companyId,initial:(name.match(/[\p{L}\p{N}]/u)||['?'])[0].toUpperCase(),issuerCountry:m.issuer.country,evidenceRef:ADMISSION_POLICY.version+':'+companyId,reason:'NO_EXACT_OFFICIAL_ISSUER_CENTRAL_MATCH',blocksIdentity:false},
   listings:[l],cardFundamentals:{status:'MISSING',metrics:[],marketCap:null,quantInputReady:false}};
  security.homeCardQuality=Home.homeCardQuality({symbol,companyName:name,securityId,companyId,listingId,region:'EUROPE',currency,asOf:p.lastDate,price:{value:w1._window.points.at(-1)[1]},priceSeries:{points:w1._window.points},visualQualityStatus:w1._q.visualQualityStatus,logoQuality:'LOGO_FALLBACK',performanceComparable:w1._segments.length===1,cardFundamentals:security.cardFundamentals});
- const provenance={provider:'MARKETSTACK',sourceInputSha256:p.sourceInputSha256,immutableExclusionsSha256:p.immutableExclusionsSha256};
+ const provenance=fx?{provider:'FISCAL_AI',via:'FIRECRAWL_ALEXANDRIA',priceSource:'FISCAL_CLOSE',closeOnly:true,companyKey:fx.companyKey,rightsRef:FISCAL_RIGHTS_REF,sourceInputSha256:p.sourceInputSha256,immutableExclusionsSha256:p.immutableExclusionsSha256}
+  :{provider:'MARKETSTACK',sourceInputSha256:p.sourceInputSha256,immutableExclusionsSha256:p.immutableExclusionsSha256};
  return {security,
-  series:{securityId,listingId,range:'1Y',basis:'RAW_UNADJUSTED',currency,quoteUnit:currency,points:shortPoints,segments:shortSegments,sessionContinuity:'UNKNOWN',provenance:{...provenance,evidenceRef:shortProof.evidenceRef.sha256}},
-  long:{securityId,listingId,range:'MAX',basis:'RAW_UNADJUSTED',currency,quoteUnit:currency,points,segments,sessionContinuity:'UNKNOWN',provenance:{...provenance,evidenceRef:p.evidenceRef.sha256}},
-  ranges:Object.keys(ranges),summary:{securityId,isin:m.isin,lei:m.issuer.lei,providerSymbol:symbol,indexes:m.indexes,scope:scopeOf(m),...(typeException?{assetTypeException:typeException.basis}:{}),...(candidate.alternative?{alternativeSymbol:true}:{}),firstDate:p.firstDate,lastDate:p.lastDate,observations:p.observationCount,observations1Y:shortPoints.length,chart1Y:status1Y,...(suffixFrom?{publishedFrom:suffixFrom}:{})}};
+  series:{securityId,listingId,range:'1Y',basis,currency,quoteUnit:currency,points:shortPoints,segments:shortSegments,sessionContinuity:'UNKNOWN',provenance:{...provenance,evidenceRef:shortProof.evidenceRef.sha256}},
+  long:{securityId,listingId,range:'MAX',basis,currency,quoteUnit:currency,points,segments,sessionContinuity:'UNKNOWN',provenance:{...provenance,evidenceRef:p.evidenceRef.sha256}},
+  ranges:Object.keys(ranges),summary:{securityId,isin:m.isin,lei:m.issuer.lei,providerSymbol:symbol,indexes:m.indexes,scope:scopeOf(m),...(typeException?{assetTypeException:typeException.basis}:{}),...(candidate.alternative?{alternativeSymbol:true}:{}),...(fx?{priceSource:'FISCAL_CLOSE',companyKey:fx.companyKey}:{}),...(candidate.replacesFiscal?{replacesFiscal:true}:{}),firstDate:p.firstDate,lastDate:p.lastDate,observations:p.observationCount,observations1Y:shortPoints.length,chart1Y:status1Y,...(suffixFrom?{publishedFrom:suffixFrom}:{})}};
 }
 
 /** Index tags of every published security from the membership file: German
@@ -200,7 +213,7 @@ export function retagIndexes(catalog,members){
 
 /** Pure merge: baseline + built securities -> next projection (no I/O). */
 export function mergeAdmission({baseline,members,built,now,runSummary}){
- const catalog=structuredClone(baseline.catalog),known=new Set(catalog.securities.map(s=>s.securityId));
+ const catalog=structuredClone(baseline.catalog),known=new Set(catalog.securities.filter(s=>!isFiscalCloseSource(s)).map(s=>s.securityId)),replaced=[];
  for(const s of catalog.securities)for(const l of s.listings)delete l.discoverPublication;
  // Each new security must pass the unchanged gate on its own before it is appended.
  const admitted=[],rejected=[];
@@ -210,14 +223,18 @@ export function mergeAdmission({baseline,members,built,now,runSummary}){
   const e=Admission.evaluate(alone,alone.listings[0],now);
   if(!e.DISCOVER_ELIGIBLE){rejected.push({isin:b.summary.isin,securityId:b.security.securityId,providerSymbol:b.summary.providerSymbol,reason:'DISCOVER_ADMISSION_FAILED',admissionReasons:e.discoverReasonCodes});continue;}
   admitted.push(b);known.add(b.security.securityId);}
- for(const b of admitted)catalog.securities.push(b.security);
+ // A Marketstack build replaces the Fiscal-sourced entry of the same security in place (identity, index tags and logo stay).
+ for(const b of admitted){const i=catalog.securities.findIndex(s=>s.securityId===b.security.securityId);
+  if(i<0){catalog.securities.push(b.security);continue;}
+  const old=catalog.securities[i];if(!isFiscalCloseSource(old)||isFiscalCloseSource(b.security)&&!b.refreshesFiscal)throw Error('ADMISSION_WOULD_REPLACE_PRIMARY_SOURCE:'+b.security.securityId);
+  catalog.securities[i]={...b.security,logo:old.logo,cardFundamentals:old.cardFundamentals??b.security.cardFundamentals,indexes:old.indexes};if(!b.refreshesFiscal)replaced.push(b.security.securityId);}
  const companyIds=new Set(catalog.companies.map(c=>c.companyId));for(const b of admitted)if(!companyIds.has(b.security.companyId)){catalog.companies.push({companyId:b.security.companyId});companyIds.add(b.security.companyId);}
  const tagged=retagIndexes(catalog,members);
  const projected=Sessions.refreshCatalog(catalog,baseline.calendar,{now});
  // Previously blocked securities keep their recorded entry (reason of the last
  // refresh); every other one must still pass the unchanged gate.
- const prev=new Map((baseline.manifest.publication?.blocked||[]).map(b=>[b.securityId,b])),blocked=[];
- for(const s of projected.securities){const l=s.listings[0];if(prev.has(s.securityId)){blocked.push(prev.get(s.securityId));continue;}
+ const prev=new Map((baseline.manifest.publication?.blocked||[]).map(b=>[b.securityId,b])),blocked=[],rebuilt=new Set(admitted.map(b=>b.security.securityId));
+ for(const s of projected.securities){const l=s.listings[0];if(prev.has(s.securityId)&&!rebuilt.has(s.securityId)){blocked.push(prev.get(s.securityId));continue;}
   const e=Admission.evaluate(s,l,now);if(e.DISCOVER_ELIGIBLE)continue;
   blocked.push({securityId:s.securityId,ticker:l.ticker,mic:l.mic,...Isolation.classify(null,[],e.discoverReasonCodes),admissionReasons:e.discoverReasonCodes});}
  const universe=projected.securities.length,preExcluded=baseline.manifest.refresh?.preExcluded??[],delisted=baseline.manifest.refresh?.delisted??[],counted=Isolation.counted(blocked,preExcluded,delisted),limit=Isolation.maxBlockedFor(universe);
@@ -226,16 +243,20 @@ export function mergeAdmission({baseline,members,built,now,runSummary}){
  for(const s of projected.securities){const b=flagged.get(s.securityId);s.listings[0].discoverPublication=b?{status:'BLOCKED',reasonClass:b.reasonClass,reasonCode:b.reasonCode}:{status:'ADMITTED'};}
  const wrong=projected.securities.filter(s=>Admission.evaluate(s,s.listings[0],now).DISCOVER_ELIGIBLE===flagged.has(s.securityId)).map(s=>s.securityId);
  if(wrong.length)return {failure:'PUBLICATION_ISOLATION_INCONSISTENT:'+wrong.slice(0,5).join(','),admitted,rejected};
- return {catalog:projected,publication,admitted,rejected,tagged,runSummary,failure:null};
+ return {catalog:projected,publication,admitted,rejected,tagged,runSummary,replaced,failure:null};
 }
 
 /** Emits the merged projection into the producer-owned directory. */
-export async function writeAdmission({root,out,baseline,baselineDir=join(root,'discover/data/europe'),merged,members,membersSha256,now,skipped=[],deferred=[]}){
+/** fiscalSource (second price path): the producer's own manifest section
+ * (manifest.fiscalSource); with recordAdmission=false the Marketstack record
+ * manifest.admission stays as it was (daily Fiscal refresh). */
+export async function writeAdmission({root,out,baseline,baselineDir=join(root,'discover/data/europe'),merged,members,membersSha256,now,skipped=[],deferred=[],recordAdmission=true,fiscalSource,universeSource=ADMISSION_POLICY.version}){
  const output=resolve(out);if(output.startsWith(resolve(root)+'/')&&output!==resolve(root,'discover/data/europe'))throw Error('OWNED_OUTPUT_PATH_REQUIRED');
  // Unchanged histories stay byte-identical; a separate output directory gets copies.
  if(output!==resolve(baselineDir))for(const d of ['series','series-long'])await cp(join(baselineDir,d),join(output,d),{recursive:true});
  const manifest=structuredClone(baseline.manifest);
  async function emit(name,data){const bytes=JSON.stringify(data)+'\n';if(bytes.includes('/workspace/')||bytes.includes('access_key')||bytes.includes('evidenceRoot')||bytes.includes('normalizedPath')||bytes.includes('rawResponseId'))throw Error('PRIVATE_EVIDENCE_DISCLOSURE');const path=join(output,name);await mkdir(dirname(path),{recursive:true});await writeFile(path,bytes);return{url:'/discover/data/europe/'+name,sha256:sha(bytes),bytes:Buffer.byteLength(bytes)};}
+ const newIds=new Set(merged.admitted.filter(b=>!baseline.catalog.securities.some(s=>s.securityId===b.security.securityId)).map(b=>b.security.securityId));
  for(const b of merged.admitted){const id=b.security.securityId;manifest.series[id]=await emit('series/'+id+'.json',b.series);const bind=await emit('series-long/'+id+'.json',b.long);manifest.history[id]=Object.fromEntries(b.ranges.map(k=>[k,bind]));}
  const sortKeys=o=>Object.fromEntries(Object.keys(o).sort().map(k=>[k,o[k]]));manifest.series=sortKeys(manifest.series);manifest.history=sortKeys(manifest.history);
  manifest.catalog=await emit('catalog.json',merged.catalog);manifest.calendar=await emit('calendar.json',baseline.calendar);
@@ -243,12 +264,13 @@ export async function writeAdmission({root,out,baseline,baselineDir=join(root,'d
  manifest.generatedAt=now;manifest.securityCount=merged.catalog.securities.length;manifest.companyCount=new Set(merged.catalog.securities.map(s=>s.companyId)).size;
  manifest.universe={version:Isolation.UNIVERSE_VERSION,reviewedBaseline:Isolation.POLICY.reviewedBaseline,securityCount:manifest.securityCount,
   rule:'reviewed 449 (October 2026) plus securities admitted by scripts/marketstack/europe-discover-admission.mjs; never smaller than the reviewed baseline',
-  admitted:[...(baseline.manifest.universe?.admitted||[]),...merged.admitted.map(b=>({securityId:b.security.securityId,isin:b.summary.isin,admittedAt:now,source:ADMISSION_POLICY.version}))]};
+  admitted:[...(baseline.manifest.universe?.admitted||[]),...merged.admitted.filter(b=>newIds.has(b.security.securityId)).map(b=>({securityId:b.security.securityId,isin:b.summary.isin,admittedAt:now,source:universeSource}))]};
  manifest.publication=merged.publication;
  const r=merged.runSummary||{};
- manifest.admission={version:ADMISSION_POLICY.version,evaluatedAt:now,provider:'MARKETSTACK',membersSource:{path:'/'+MEMBERS_PATH,sha256:membersSha256,asOf:members.asOf},xetraReference:{sha256:members.xetraReference.sha256,dateLastUpdate:members.xetraReference.dateLastUpdate},
+ if(fiscalSource)manifest.fiscalSource=fiscalSource;
+ if(recordAdmission)manifest.admission={version:ADMISSION_POLICY.version,evaluatedAt:now,provider:'MARKETSTACK',membersSource:{path:'/'+MEMBERS_PATH,sha256:membersSha256,asOf:members.asOf},xetraReference:{sha256:members.xetraReference.sha256,dateLastUpdate:members.xetraReference.dateLastUpdate},
   requests:r.requests??0,reservedCredits:r.reservedCredits??0,actualBilledCredits:r.actualBilledCredits??'UNKNOWN',quota:r.quota??null,localListingRule:ADMISSION_POLICY.localListingRule,localListingRules:ADMISSION_POLICY.localListingRules,continuity:ADMISSION_POLICY.continuity,assetTypeExceptions:Object.entries(ASSET_TYPE_EXCEPTIONS).map(([isin,x])=>({isin,...x})),...(r.alternatives?{alternatives:r.alternatives}:{}),
-  admitted:merged.admitted.map(b=>b.summary),rejected:[...skipped,...merged.rejected],deferred,indexTagged:merged.tagged};
+  admitted:merged.admitted.map(b=>b.summary),rejected:[...skipped,...merged.rejected],deferred,indexTagged:merged.tagged,...(merged.replaced?.length?{replacedFiscal:merged.replaced}:{})};
  Isolation.verify(manifest,merged.catalog,sha);
  await emit('manifest.json',manifest);return manifest;
 }
@@ -281,11 +303,11 @@ export async function probeAlternatives({candidates,apiKey,fetchImpl,privateDir,
  return {found,requests:st.requests,reservedCredits:st.estimatedCredits,...usage.summary()};
 }
 
-export async function admitPublication({root=process.cwd(),out,privateDir,now=new Date().toISOString(),apiKey=process.env.MARKETSTACK_API_KEY,fetchImpl,maxCredits=ADMISSION_POLICY.defaultMaxCredits,isins=null,limit=null,dryRun=false,reportPath,sleep,minQuotaRemaining=QUOTA_POLICY.minRemaining,baselineDir,membersPath=join(root,MEMBERS_PATH),assetTypeExceptions=ASSET_TYPE_EXCEPTIONS}={}){
+export async function admitPublication({root=process.cwd(),out,privateDir,now=new Date().toISOString(),apiKey=process.env.MARKETSTACK_API_KEY,fetchImpl,maxCredits=ADMISSION_POLICY.defaultMaxCredits,isins=null,limit=null,dryRun=false,reportPath,sleep,minQuotaRemaining=QUOTA_POLICY.minRemaining,baselineDir,membersPath=join(root,MEMBERS_PATH),assetTypeExceptions=ASSET_TYPE_EXCEPTIONS,replaceFiscal=false}={}){
  if(!out)throw Error('EXPLICIT_OUTPUT_REQUIRED');
  maxCredits=Number(maxCredits);if(!Number.isSafeInteger(maxCredits)||maxCredits<1||maxCredits>ADMISSION_POLICY.hardCap)throw Error('INVALID_CREDIT_CAP');
  const baseline=await loadBaseline(root,baselineDir??join(root,'discover/data/europe')),membersBytes=await readFile(membersPath),members=JSON.parse(membersBytes);
- const {candidates,skipped,deferred}=admissionCandidates(members,baseline.catalog,{isins,limit:limit?Number(limit):null,knownInvalid:isins?null:knownInvalidCandidates(baseline.manifest)});
+ const {candidates,skipped,deferred}=admissionCandidates(members,baseline.catalog,{isins,limit:limit?Number(limit):null,knownInvalid:isins?null:knownInvalidCandidates(baseline.manifest),replaceFiscal:replaceFiscal===true||replaceFiscal==='true'});
  const today=new Date(now).toISOString().slice(0,10),operations=candidates.map(c=>({securityId:c.securityId,listing:{securityId:c.securityId,listingId:c.listingId,providerTicker:c.symbol,mic:ADMISSION_POLICY.mic,currency:ADMISSION_POLICY.currency,isin:c.member.isin},from:ADMISSION_POLICY.historyFrom,to:today}));
  const worst=estimateEuropeBatch(operations.map(o=>({endpoint:'/eod',params:{symbols:o.listing.providerTicker},pages:ADMISSION_POLICY.maxPagesPerListing,attempts:1})));
  const plan={candidates:candidates.map(c=>({isin:c.member.isin,securityId:c.securityId,providerSymbol:c.symbol,indexes:c.member.indexes})),skipped,deferred,requestsAtLeast:operations.length,worstCaseCredits:worst.credits,maxCredits};

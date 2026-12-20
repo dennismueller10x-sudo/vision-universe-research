@@ -148,13 +148,22 @@ function carryEvidence(previous,list,now){
  return list.map(e=>{const p=prev.find(x=>sameConflict(x,e));return {kind:e.kind,date:e.date,publishedClose:e.publishedClose,providerClose:e.providerClose,observedAt:p&&typeof p.observedAt==='string'?p.observedAt:new Date(now).toISOString()};});
 }
 
+/** Second price path (20.12.2026): German index members that Marketstack
+ * cannot serve carry Fiscal.ai daily closes as their series source
+ * (scripts/firecrawl/europe-fiscal-close-source.mjs). Their chart proof has
+ * quoteBasis.kind FISCAL_CLOSE; the Marketstack refresh never requests them
+ * (their symbol is unknown to Marketstack) and leaves prices and proofs
+ * unchanged; the unchanged gates still judge their freshness. */
+export const isFiscalCloseSource=s=>s?.listings?.[0]?.discoverChart?.quoteBasis?.kind==='FISCAL_CLOSE';
+export const FISCAL_SOURCE_HOLD='FISCAL_CLOSE_SOURCE';
+
 export function planRefresh(catalog,now,{exclude=new Set()}={}){
  const today=new Date(now).toISOString().slice(0,10);
- const operations=catalog.securities.filter(s=>!exclude.has(s.securityId)).map(s=>{const l=s.listings[0];return {securityId:s.securityId,listing:{securityId:s.securityId,listingId:l.listingId,providerTicker:l.providerSymbol,mic:l.mic,currency:l.currency,isin:s.isin??null},from:l.discoverChart.lastDate,to:today};});
+ const operations=catalog.securities.filter(s=>!exclude.has(s.securityId)&&!isFiscalCloseSource(s)).map(s=>{const l=s.listings[0];return {securityId:s.securityId,listing:{securityId:s.securityId,listingId:l.listingId,providerTicker:l.providerSymbol,mic:l.mic,currency:l.currency,isin:s.isin??null},from:l.discoverChart.lastDate,to:today};});
  if(operations.some(o=>o.from>o.to))throw Error('FUTURE_PUBLISHED_SESSION');
  const estimate=estimateEuropeBatch(operations.map(o=>({endpoint:'/eod',params:{symbols:o.listing.providerTicker},pages:1,attempts:1})));
  const worstCase=estimateEuropeBatch(operations.map(o=>({endpoint:'/eod',params:{symbols:o.listing.providerTicker},pages:REFRESH_LIMITS.maxPagesPerListing,attempts:1})));
- return {operations,today,estimate:{listings:catalog.securities.length,excluded:catalog.securities.length-operations.length,requests:estimate.requests,credits:estimate.credits,worstCaseRequests:worstCase.requests,worstCaseCredits:worstCase.credits,semantics:estimate.semantics}};
+ return {operations,today,estimate:{listings:catalog.securities.length,excluded:catalog.securities.length-operations.length,fiscalSource:catalog.securities.filter(isFiscalCloseSource).length,requests:estimate.requests,credits:estimate.credits,worstCaseRequests:worstCase.requests,worstCaseCredits:worstCase.credits,semantics:estimate.semantics}};
 }
 
 /** Billing as reported by the provider per response (header names observed in
@@ -290,7 +299,8 @@ export function mergeRefresh({baseline,results,now,runSummary}){
   const l=s.listings[0],base=l.discoverChart,maxOld=base.ranges.MAX,long=baseline.long.get(s.securityId),one=baseline.series.get(s.securityId),r=results.get(s.securityId),cal=full[l.mic];
   const before={securityId:s.securityId,name:s.name,ticker:l.ticker,mic:l.mic,currency:l.currency,lastDate:base.lastDate,lastClose:one.points.at(-1)[1],observations1Y:one.points.length};
   let hold=null,tail=[],evaluated=null,criticalIssues=[],truncatedBefore=null;const prevHeld=heldBefore.get(s.securityId),conflicts=[],accepted=[];
-  if(r?.delisted)hold=Isolation.DELISTED.reasonCode;
+  if(r?.fiscalSource)hold=FISCAL_SOURCE_HOLD;
+  else if(r?.delisted)hold=Isolation.DELISTED.reasonCode;
   else if(!r?.ok)hold='PROVIDER_REQUEST_FAILED:'+(r?.reason||'MISSING');
   else if(!r.complete)hold='PROVIDER_PAGINATION_INCOMPLETE';
   if(!hold){
@@ -338,6 +348,8 @@ export function mergeRefresh({baseline,results,now,runSummary}){
    // Unchanged prices; only the schedule binding moves to the rule calendar so
    // the unchanged freshness gate can evaluate (and block) the stale listing.
    const bind=p=>{p.calendarMigration={previousSha256:p.calendarSourceSha256,sourceSha256:CALENDAR_SOURCE_SHA256,kind:'RULE_CALENDAR_REPRODUCES_PREVIOUS_SCHEDULE'};p.calendarSource=cal.source;p.calendarSourceSha256=CALENDAR_SOURCE_SHA256;};
+   // A Fiscal-sourced listing is built on the rule calendar already; it is not held, only not requested here.
+   if(r?.fiscalSource){rows.push({before,after:{...before,status:'OTHER_SOURCE',reason:hold}});continue;}
    bind(base);Object.values(base.ranges).forEach(bind);Object.values(l.discoverDisplay.ranges).forEach(w=>{w.calendarSha256=CALENDAR_SOURCE_SHA256;});
    const evidence=carryEvidence(prevHeld,conflicts,now);
    rows.push({before,after:{...before,status:'HELD',reason:hold,providerAttempts:r?.attempts??0,criticalIssues,...(evidence.length?{evidence}:{})}});continue;
@@ -445,6 +457,7 @@ export async function refreshPublication({root=process.cwd(),out,privateDir,now=
  const {results,summary:collected}=await collect({operations:plan.operations,apiKey,fetchImpl,privateDir,maxCredits,sleep,minRemaining:minQuotaRemaining}),summary={...collected,scheduled:scheduled===true,preExcluded:known,delisted,reprobeKnownInvalid:reprobeKnownInvalid===true};
  // Pre-excluded listings keep the exact hold reason of their last real request.
  for(const k of known)results.set(k.securityId,{ok:false,reason:KNOWN_INVALID_POLICY.holdReason,attempts:0,preExcluded:true});
+ for(const s of baseline.catalog.securities)if(isFiscalCloseSource(s))results.set(s.securityId,{ok:false,reason:FISCAL_SOURCE_HOLD,attempts:0,fiscalSource:true});
  for(const d of gone)results.set(d.securityId,{ok:false,reason:Isolation.DELISTED.reasonCode,attempts:0,delisted:true});
  if(summary.terminalReason){if(reportPath)await writeFile(reportPath,JSON.stringify({plan:plan.estimate,run:summary,failure:'PROVIDER_RUN_STOPPED:'+summary.terminalReason},null,1)+'\n');throw Error('PROVIDER_RUN_STOPPED:'+summary.terminalReason);}
  const merged=mergeRefresh({baseline,results,now,runSummary:summary});

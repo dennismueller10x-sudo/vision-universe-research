@@ -28,7 +28,7 @@ export function describeProbe(body, expectedIsin = null) {
   return { bars: bars.size, firstDate: dates[0] || null, lastDate: dates.at(-1) || null, currency, fields,
     topKeys: Object.keys(body || {}).filter((k) => k !== "prices" && k !== "data").sort(),
     exchangeCode: str("exchangeCode"), mic: str("operatingMic") || str("segmentMic"), status: str("tradingStatus"), name: str("companyName") || str("name"),
-    isin, isinMatch: expectedIsin && isin ? isin === expectedIsin : null };
+    responseIsin: isin, isinMatch: expectedIsin && isin ? isin === expectedIsin : null };
 }
 
 export function markdown(r) {
