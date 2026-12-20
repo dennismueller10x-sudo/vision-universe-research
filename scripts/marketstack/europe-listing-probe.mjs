@@ -33,6 +33,13 @@ for(const s of input.tickers||[]){
  const r=await api.getTicker(s);
  out.tickers[s]=r.ok?{ok:true,rows:(r.observations||[]).map(o=>({...keep(o),rawKeys:Object.keys(o.raw||{}),stockExchange:o.raw.stock_exchange??null,stockExchanges:o.raw.stock_exchanges??null}))}:{ok:false,reason:r.reason,status:r.status??null};
 }
+out.search={};
+for(const q of input.search||[]){
+ const r=await api.searchTicker(q.q,{exchange:q.mic,maxPages:1,limit:50});
+ const rows=r.ok?(r.data||[]).map(keep).filter(x=>!/^0P0/.test(x.symbol)):[];const checked=[];
+ for(const x of rows.slice(0,q.check??3)){const t=await api.getTicker(x.symbol);checked.push(t.ok?(t.observations||[]).map(keep):[{error:t.status}]);}
+ out.search[q.q+'@'+q.mic]={ok:!!r.ok,rows:rows.slice(0,10),checked};
+}
 const today=new Date().toISOString().slice(0,10),from=new Date(Date.now()-10*86400000).toISOString().slice(0,10);
 for(const e of input.eod||[]){
  const [symbol,mic]=e.split('@');
