@@ -1,4 +1,4 @@
-// Supertrader Europa Schattenlauf (scripts/supertrader/europe-shadow-run.mjs): intern, ohne Wertentwicklung,
+// Supertrader Europa Schattenlauf (scripts/supertrader/source-faithful/research/europe-shadow-run.mjs): intern, ohne Wertentwicklung,
 // unveraenderte Erkenner auf Schlusskursen. Synthetische Titel, keine Produktionsdaten.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -6,7 +6,7 @@ import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
-import { closeBars, runShadow, sanity, VOLUME_BLOCKED, weeklyCloses } from '../europe-shadow-run.mjs';
+import { closeBars, runShadow, sanity, VOLUME_BLOCKED, weeklyCloses } from '../source-faithful/research/europe-shadow-run.mjs';
 const require = createRequire(import.meta.url);
 const EQ = require('../../../quant/engines/europe-quant.js');
 
@@ -62,7 +62,7 @@ test('ES-3 Plausibilitaet: nicht endliche oder nicht positive Marken werden geza
 });
 
 test('ES-4 der Bericht landet nie in einem oeffentlichen Datenpfad; --out ist Pflicht', () => {
-  const script = fileURLToPath(new URL('../europe-shadow-run.mjs', import.meta.url));
+  const script = fileURLToPath(new URL('../source-faithful/research/europe-shadow-run.mjs', import.meta.url));
   const none = spawnSync(process.execPath, [script], { encoding: 'utf8' });
   assert.equal(none.status, 2);
   const pub = spawnSync(process.execPath, [script, '--out', fileURLToPath(new URL('../../../supertrader/europe-shadow', import.meta.url))], { encoding: 'utf8' });
@@ -70,4 +70,13 @@ test('ES-4 der Bericht landet nie in einem oeffentlichen Datenpfad; --out ist Pf
   assert.match(pub.stderr, /nicht unter supertrader/);
   const src = readFileSync(script, 'utf8');
   assert.doesNotMatch(src, /runPortfolio|simulate\(|backtest\.mjs/, 'kein Backtest, keine Wertentwicklung');
+});
+
+test('ES-5 quant-europe.yml legt den Schattenbericht nur als Lauf-Artefakt ab und committet ihn nie', () => {
+  const wf = readFileSync(fileURLToPath(new URL('../../../.github/workflows/quant-europe.yml', import.meta.url)), 'utf8');
+  const run = wf.split('\n').filter((l) => /^\s*run:.*node .*europe-shadow-run\.mjs/.test(l));
+  assert.equal(run.length, 1);
+  assert.match(run[0], /--out "\$RUNNER_TEMP\/europe-shadow"/);
+  for (const l of wf.split('\n').filter((x) => /git add/.test(x))) assert.doesNotMatch(l, /shadow|supertrader/);
+  assert.doesNotMatch(wf, /^\s*schedule:/m);
 });

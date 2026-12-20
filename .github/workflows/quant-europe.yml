@@ -2,7 +2,7 @@ name: Quant Europa (Kursfaktoren und Supertrader-Schattenlauf)
 
 # Quant Europa: Eignung je Titel und Momentum/Risiko in der Grundgesamtheit EUROPE mit dem DAX als Vergleichsindex
 # (scripts/quant/build-europe-quant.mjs -> quant/data/product/europe-quant-v1.json, Seite /quant/europa/).
-# Supertrader Europa: Schattenlauf der unveraenderten Erkenner auf denselben Titeln (scripts/supertrader/europe-shadow-run.mjs).
+# Supertrader Europa: Schattenlauf der unveraenderten Erkenner auf denselben Titeln (scripts/supertrader/source-faithful/research/europe-shadow-run.mjs).
 # Der Pruefbericht geht nur als Lauf-Artefakt heraus, nie ins Repository und auf keine Seite: Europa ist bis zur
 # Validierung intern, und Aussagen ueber Wertentwicklung brauchen die Owner-Freigabe.
 # Kein Anbieteraufruf, kein Schluessel. Ausloeser: nach jedem Lauf, der die Europa-Reihen aendert, oder von Hand.
@@ -37,11 +37,11 @@ jobs:
         with:
           node-version: "22"
       - name: Tests Quant Europa und Schattenlauf
-        run: node --test quant/tests/europe-quant.test.mjs scripts/supertrader/tests/europe-shadow-run.test.mjs
+        run: node --test quant/tests/europe-quant.test.mjs scripts/supertrader/tests/sf-europe-shadow-run.test.mjs
       - name: Quant Europa erzeugen
         run: node scripts/quant/build-europe-quant.mjs --out quant/data/product
       - name: Supertrader Europa Schattenlauf (intern)
-        run: node scripts/supertrader/europe-shadow-run.mjs --out "$RUNNER_TEMP/europe-shadow"
+        run: node scripts/supertrader/source-faithful/research/europe-shadow-run.mjs --out "$RUNNER_TEMP/europe-shadow"
       - name: Pruefbericht als Lauf-Artefakt
         uses: actions/upload-artifact@v4
         with:

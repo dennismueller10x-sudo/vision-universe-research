@@ -68,7 +68,7 @@ const shiftDays = (date, days) => new Date(Date.parse(date + "T00:00:00Z") + day
 
 /**
  * Alle europaeischen Titel mit geprueften Reihen, Kalender und Eignung (Quant-Tor). Gemeinsamer Leser fuer
- * Quant Europa und den Supertrader-Schattenlauf (scripts/supertrader/europe-shadow-run.mjs).
+ * Quant Europa und den Supertrader-Schattenlauf (scripts/supertrader/source-faithful/research/europe-shadow-run.mjs).
  * Rueckgabe: { titles: [{security, listing, row, points, raw, alreadyAdjusted, sessions, verdict}], benchmark }.
  */
 export async function loadEuropeTitles({ root = ROOT_DEFAULT, now = new Date().toISOString() } = {}) {

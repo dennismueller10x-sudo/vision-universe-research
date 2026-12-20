@@ -21,20 +21,20 @@
  *   - Kein Volumen: Pocket Pivot und Buyable Gap-Up sind DATA_BLOCKED (ihre Regeln sind Volumenregeln); Volumenfelder
  *     anderer Methoden bleiben leer.
  *
- *   node scripts/supertrader/europe-shadow-run.mjs --out <dir> [--now ISO]
+ *   node scripts/supertrader/source-faithful/research/europe-shadow-run.mjs --out <dir> [--now ISO]
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
-import { loadEuropeTitles } from '../quant/build-europe-quant.mjs';
-import { DETECTORS, momentumIndex, withNextSession } from './source-faithful/product/detectors.mjs';
-import { STRATEGY_DATA_NEEDS } from './source-faithful/product/data-quality.mjs';
-import { benchmarkWeekly } from './source-faithful/methods/weinstein.mjs';
+import { loadEuropeTitles } from '../../../quant/build-europe-quant.mjs';
+import { DETECTORS, momentumIndex, withNextSession } from '../product/detectors.mjs';
+import { STRATEGY_DATA_NEEDS } from '../product/data-quality.mjs';
+import { benchmarkWeekly } from '../methods/weinstein.mjs';
 
 const require = createRequire(import.meta.url);
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../..');
 export const VERSION = 'supertrader-europe-shadow-1';
 export const DAILY_SESSIONS = 504;
 /* Volumenregeln: ohne Volumen nicht prüfbar. */

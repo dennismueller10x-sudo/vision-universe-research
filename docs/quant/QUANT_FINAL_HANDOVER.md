@@ -600,7 +600,7 @@ Anlass: Vergleich mit Market Jury (Stufen-Feed, Score „Short-Druck“). Kein F
 
 Seite `/quant/europa/` (noch nicht im Menü), Artefakt `quant/data/product/europe-quant-v1.json` aus `scripts/quant/build-europe-quant.mjs` (Engine `quant/engines/europe-quant.js`, Lauf `quant-europe.yml` nach dem Europa-Tagesrefresh und der Lückenfüllung).
 Entscheidungen: (1) Grundgesamtheit `EUROPE` getrennt von US, Komponenten, Gewichte und Bänder unverändert aus `quant-v2.json`; (2) Eignungstor je Titel: mindestens 253 Schlusskurse, im letzten Jahr mindestens 95 % der Börsensitzungen beobachtet, keine Lücke über 5 Sitzungen, kein ungeklärter Tagessprung über Faktor 1,8 nach Split-Bereinigung, letzter Kurs höchstens 3 Sitzungen alt; jeder Ausschluss nennt seinen Grund; (3) Rechnung in Börsenwährung wie US in Dollar (die EZB-Reihen sind veraltet; Beta gegen DAX enthält bei Nicht-Euro-Titeln den Währungseffekt); (4) Hoch/Tief auf Schlussbasis, kein Volumen; (5) kein Quant Score, solange Fundamentalfaktoren fehlen (Momentum und Risiko tragen 42,5 % des Gewichts, nötig sind 60 %); Beta erscheint, sobald die DAX-Reihe veröffentlicht ist (#3099).
-Stand 18.12.2026: 573 von 754 Titeln geeignet. Supertrader-Schattenlauf Europa (`scripts/supertrader/europe-shadow-run.mjs`) läuft im selben Workflow nur als Lauf-Artefakt (intern, keine Seite, keine Wertentwicklung).
+Stand 18.12.2026: 573 von 754 Titeln geeignet. Supertrader-Schattenlauf Europa (`scripts/supertrader/source-faithful/research/europe-shadow-run.mjs`) läuft im selben Workflow nur als Lauf-Artefakt (intern, keine Seite, keine Wertentwicklung).
 
 ## Ladezeit der Startseite: Vorschau der Marktlage-Kachel (23.11.2026)
 
