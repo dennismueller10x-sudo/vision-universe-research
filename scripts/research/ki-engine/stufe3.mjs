@@ -11,6 +11,8 @@
      D Ausbruch: Einstieg nur in einer Woche mit Schluss über dem Hoch der 50 Tage davor und Wochenvolumen ≥ 1,5 × Schnitt (50 Tage)
      E RSI: Einstieg nur bei RSI 14 Wochen zwischen 50 und 75
    Handel zur nächsten Eröffnung, Kosten je Seite nach Umsatz (engine.mjs#sideBps), freie Plätze in Kasse (0 %), 20 Plätze zu je 1/20.
+   --treffer (Owner 20.12.2026): Trefferquoten derselben Regel (neue Lesart, ohne Bausteine): Monate und Jahre vor SPY, Anteil Positionen im Plus,
+   Anteil Ideen nach 3, 6 und 12 Monaten im Plus, Gewinner- und Verliererschnitt. Rendite und Auswahl unverändert.
    Aufruf: node scripts/research/ki-engine/stufe3.mjs --work-dir D --delisted-dir D --delisted-raw-dir D --fundamentals D --out DIR [--smoke] */
 import fs from "node:fs";
 import path from "node:path";
@@ -22,7 +24,7 @@ import { valueAt } from "../backtest2/search.mjs";
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../../..");
 const PIT = require(path.join(ROOT, "quant/engines/pit-fundamental-history.js"));
-const a = parseArgs(process.argv.filter((x) => x !== "--universen"));
+const a = parseArgs(process.argv.filter((x) => x !== "--universen" && x !== "--treffer"));
 const TOP = 20, BUF = 40, SPERRE = 12, isNum = (x) => typeof x === "number" && Number.isFinite(x);
 const log = (...x) => console.error(new Date().toISOString().slice(11, 19), ...x);
 const { m, bench, counts, diagnostics, bundleOf } = loadInputs(a);
@@ -126,6 +128,73 @@ if (process.argv.includes("--universen")) {
   const spyY = res.SPY.pruef.jahre; for (const v of Object.values(res)) v.jahreVorSpy = Object.entries(v.pruef.jahre).filter(([y, x]) => x > (spyY[y] ?? Infinity)).length + "/" + Object.keys(v.pruef.jahre).length;
   fs.mkdirSync(a.out, { recursive: true }); fs.writeFileSync(path.join(a.out, "ideen-universen.json"), JSON.stringify({ schema: "vu-technical-ideen-universen-1", label: "Forschung, nicht zertifiziert", daten: counts, fingerabdruck: diagnostics.dataFingerprint, pruefAb: D[from], gesperrtAb: D[lockT], ergebnis: res }, null, 1));
   console.log("UNIVERSEN " + JSON.stringify(Object.fromEntries(Object.entries(res).map(([k, v]) => [k, [v.pruef.cagr, v.pruef.maxVerlust, v.jahreVorSpy, v.pruef.tradesJeJahr, v.gesperrt.cagr, v.gesperrt.maxVerlust, v.abdeckung ?? null, v.pruef.jahre]]))));
+  process.exit(0);
+}
+/* --treffer (Owner 20.12.2026): Trefferquoten der Regel, gleiche Simulation wie sim(…, null, …), zusätzlich je Woche das Depot und je Position das Ergebnis. */
+if (process.argv.includes("--treffer")) {
+  const u = selection(true), from = D.findIndex((d) => d >= "2014-01-01"), lockT = ends[ends.length - 1 - SPERRE], last = T - 1;
+  const closeAt = (s, t) => { const base = s * T, term = m.terminal[s]; if (term >= 0 && term <= t) return m.c[base + term] * m.recovery[s]; for (let k = t; k >= 0; k--) if (m.c[base + k] > 0) return m.c[base + k]; return NaN; };
+  function lauf(fromT, toT) {
+    const sAt = new Map(u.sel.map((x) => [x.t, x.set])); let set = new Set(); const pos = new Map(); let cash = 1, prevEq = 1; const wochen = [], pos2 = [];
+    const openAfter = (s, t) => { for (let k = t + 1; k < Math.min(T, t + 6); k++) if (m.o[s * T + k] > 0) return [m.o[s * T + k], k]; return null; };
+    const ft = u.sel.findLast((x) => x.t <= fromT); if (ft) set = ft.set;
+    const schliesse = (s, p, wert, t) => pos2.push({ r: wert / p.einsatz - 1, wochen: Math.round((t - p.t) / 5) });
+    for (let j = 1; j < WE.length; j++) {
+      const t0 = WE[j - 1], t1 = WE[j]; if (t1 <= fromT) continue;
+      for (const [s, p] of [...pos]) {
+        const base = s * T, term = m.terminal[s];
+        if (term >= 0 && term <= t1) { const end = m.c[base + term] * m.recovery[s]; p.v *= end / p.ref; cash += p.v; schliesse(s, p, p.v, t1); pos.delete(s); continue; }
+        let end = NaN; for (let k = t1; k > t0; k--) if (m.c[base + k] > 0) { end = m.c[base + k]; break; }
+        if (end > 0) { p.v *= end / p.ref; p.ref = end; }
+      }
+      let inv = 0; pos.forEach((p) => (inv += p.v)); const eq = cash + inv; prevEq = eq; wochen.push([D[t1], eq]);
+      if (t1 >= toT) break;
+      if (sAt.has(t1)) set = sAt.get(t1);
+      for (const [s, p] of [...pos]) {
+        if (set.has(s)) continue;
+        const o = openAfter(s, t1); const v = o ? p.v * (o[0] / p.ref) : p.v, netto = v * (1 - sideBps(m.adv[s * T + t1]) / 1e4);
+        cash += netto; schliesse(s, p, netto, t1); pos.delete(s);
+      }
+      for (const s of set) {
+        if (pos.has(s) || pos.size >= TOP) continue;
+        const o = openAfter(s, t1); if (!o) continue;
+        let iv = 0; pos.forEach((p) => (iv += p.v)); const amt = Math.min(cash, (cash + iv) / TOP); if (amt <= 1e-9) break;
+        cash -= amt; pos.set(s, { v: amt * (1 - sideBps(m.adv[s * T + t1]) / 1e4), ref: o[0], einsatz: amt, t: t1, s, kauf: o[0], kaufT: o[1] }); pos2.push({ neu: true, s, kauf: o[0], kaufT: o[1] });
+      }
+    }
+    for (const [s, p] of pos) schliesse(s, p, p.v, toT);   // am Ende offene Positionen zum letzten Wochenschluss
+    return { wochen, positionen: pos2.filter((x) => !x.neu), einstiege: pos2.filter((x) => x.neu) };
+  }
+  const spyW = (fromT, toT) => { const w = []; for (let j = 1; j < WE.length; j++) { const t1 = WE[j]; if (t1 <= fromT) continue; w.push([D[t1], valueAt(bench.SPY, D[t1])]); if (t1 >= toT) break; } return w; };
+  const perioden = (w, key) => { const o = new Map(); for (const [d, v] of w) o.set(key(d), v); return o; };
+  const ret = (mp) => { const k = [...mp.keys()], r = new Map(); for (let i = 1; i < k.length; i++) r.set(k[i], mp.get(k[i]) / mp.get(k[i - 1]) - 1); return r; };
+  const quote = (xs) => xs.length ? +(xs.filter(Boolean).length / xs.length * 100).toFixed(1) : null;
+  const mittel = (xs) => xs.length ? +(xs.reduce((q, x) => q + x, 0) / xs.length * 100).toFixed(1) : null;
+  const median = (xs) => { if (!xs.length) return null; const z = [...xs].sort((p, q) => p - q); return +(z[Math.floor(z.length / 2)] * 100).toFixed(1); };
+  function auswerten(fromT, toT) {
+    const L = lauf(fromT, toT), S = spyW(fromT, toT);
+    const mD = ret(perioden(L.wochen, (d) => d.slice(0, 7))), mS = ret(perioden(S, (d) => d.slice(0, 7)));
+    const jD = ret(perioden([[D[fromT], 1], ...L.wochen], (d) => d.slice(0, 4))), jS = ret(perioden([[D[fromT], valueAt(bench.SPY, D[fromT])], ...S], (d) => d.slice(0, 4)));
+    const monate = [...mD.keys()].filter((k) => mS.has(k)), jahre = [...jD.keys()].filter((k) => jS.has(k));
+    const roll = []; const ks = [...perioden(L.wochen, (d) => d.slice(0, 7)).keys()], dv = perioden(L.wochen, (d) => d.slice(0, 7)), sv = perioden(S, (d) => d.slice(0, 7));
+    for (let i = 12; i < ks.length; i++) if (sv.has(ks[i]) && sv.has(ks[i - 12])) roll.push(dv.get(ks[i]) / dv.get(ks[i - 12]) > sv.get(ks[i]) / sv.get(ks[i - 12]));
+    const P = L.positionen.map((p) => p.r), gew = P.filter((x) => x > 0), ver = P.filter((x) => x <= 0);
+    const nach = (wo) => { const xs = []; for (const e of L.einstiege) { const t = Math.min(e.kaufT + Math.round(wo * 5), toT); if (t - e.kaufT < wo * 5 * 0.9) continue; const c = closeAt(e.s, t); if (c > 0) xs.push(c / e.kauf - 1); } return xs; };
+    const h = { 3: nach(13), 6: nach(26), 12: nach(52) };
+    return {
+      von: D[fromT], bis: D[toT],
+      monate: { anzahl: monate.length, imPlus: quote(monate.map((k) => mD.get(k) > 0)), vorSpy: quote(monate.map((k) => mD.get(k) > mS.get(k))) },
+      jahre: { anzahl: jahre.length, vorSpy: quote(jahre.map((k) => jD.get(k) > jS.get(k))), je: Object.fromEntries(jahre.map((k) => [k, [+(jD.get(k) * 100).toFixed(1), +(jS.get(k) * 100).toFixed(1)]])) },
+      rollend12MonateVorSpy: quote(roll),
+      positionen: { anzahl: P.length, imPlus: quote(P.map((x) => x > 0)), schnittGewinner: mittel(gew), schnittVerlierer: mittel(ver), median: median(P), haltedauerWochenMedian: L.positionen.length ? [...L.positionen.map((p) => p.wochen)].sort((p, q) => p - q)[Math.floor(L.positionen.length / 2)] : null },
+      ideenNach: Object.fromEntries(Object.entries(h).map(([k, xs]) => [k + " Monate", { anzahl: xs.length, imPlus: quote(xs.map((x) => x > 0)), median: median(xs) }])),
+      rendite: sim(u.sel, null, fromT, toT)
+    };
+  }
+  const res = { pruef: auswerten(from, lockT), gesperrt: auswerten(lockT, last), gesamt: auswerten(from, last) };
+  fs.mkdirSync(a.out, { recursive: true });
+  fs.writeFileSync(path.join(a.out, "ideen-treffer.json"), JSON.stringify({ schema: "vu-technical-ideen-treffer-1", label: "Forschung, nicht zertifiziert", generatedAt: new Date().toISOString(), daten: counts, fingerabdruck: diagnostics.dataFingerprint, abdeckung: u.abdeckung, ergebnis: res }, null, 1));
+  console.log("TREFFER " + JSON.stringify(Object.fromEntries(Object.entries(res).map(([k, v]) => [k, { von: v.von, bis: v.bis, cagr: v.rendite.cagr, maxVerlust: v.rendite.maxVerlust, monate: v.monate, jahre: { anzahl: v.jahre.anzahl, vorSpy: v.jahre.vorSpy }, rollend: v.rollend12MonateVorSpy, positionen: v.positionen, ideenNach: v.ideenNach }]))));
   process.exit(0);
 }
 const neu = selection(true), alt = selection(false);
