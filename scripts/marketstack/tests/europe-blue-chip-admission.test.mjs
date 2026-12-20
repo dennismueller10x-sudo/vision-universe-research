@@ -96,13 +96,15 @@ test('Aufnahme: neue MICs mit Kalender, London in Pence, Paris umgestellt; die n
   const isins=[...blue.members.map(m=>m.isin)];
   const dry=await A.admitPublication({root,out,membersPath,blueChipPath:bluePath,now,isins,dryRun:true});
   assert.equal(dry.plan.candidates.length,6);assert.equal(dry.plan.bindingChecks,6);assert.equal(dry.plan.worstCaseCredits,6+6*6);
-  assert.deepEqual(dry.plan.candidates[0],{isin:LVMH,securityId:'ref_MC_PA_XPAR',providerSymbol:'MC.XPAR',mic:'XPAR',indexes:['CAC 40'],migratedFrom:'MC.PA'});
+  // Index tags of the published security (the committed catalog is retagged by every admission run).
+  const mcIndexes=(b.catalog.securities.find(x=>x.securityId==='ref_MC_PA_XPAR').indexes||[]).map(i=>typeof i==='string'?i:i.index);
+  assert.deepEqual(dry.plan.candidates[0],{isin:LVMH,securityId:'ref_MC_PA_XPAR',providerSymbol:'MC.XPAR',mic:'XPAR',indexes:mcIndexes,migratedFrom:'MC.PA'});
   const r=await A.admitPublication({root,out,membersPath,blueChipPath:bluePath,now,isins,apiKey:'test-key',fetchImpl:transport(now,calls),privateDir:join(priv,'run'),sleep:async()=>{}});
   assert.equal(r.failure,null);
   const ids=['ref_TSTI_HE_XHEL','ref_TSTP_L_XLON','ref_TSTN_L_XLON','ref_TSTL_LS_XLIS'];
   assert.deepEqual(r.admitted.map(a=>a.securityId).sort(),[...ids].sort());
   assert.deepEqual(r.migrated.map(a=>[a.securityId,a.providerSymbol,a.migratedFrom]),[['ref_MC_PA_XPAR','MC.XPAR','MC.PA']]);
-  assert.deepEqual(r.calendarAdded,['XHEL','XLIS','XLON']);
+  assert.deepEqual(r.calendarAdded,['XHEL','XLIS','XLON'].filter(mic=>!b.calendar.calendars[mic]),'only MICs new to the publication');
   const rej=Object.fromEntries(r.rejected.map(x=>[x.isin,x.reason]));
   assert.equal(rej.IT000TEST014,'PROVIDER_BINDING_NOT_CONFIRMED:PROVIDER_ISIN_DIFFERS');
   assert.ok(!calls.some(c=>c.startsWith('eod:TSTA.MI')),'no history request without a confirmed binding');
