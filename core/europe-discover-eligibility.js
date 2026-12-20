@@ -20,7 +20,9 @@
   // Issuer domicile: EU/EEA, CH and GB (as scripts/marketstack/europe-universe.mjs).
   // BG, HR, CY, MT, RO, SK, SI, LI added 19.12.2026 (index members such as
   // Shelly Group, BG, are German index members listed on Xetra).
-  var COUNTRIES = ['DE','FR','NL','CH','GB','UK','SE','DK','NO','FI','ES','IT','AT','BE','IE','LU','PT','PL','CZ','HU','GR','IS','EE','LV','LT','BG','HR','CY','MT','RO','SK','SI','LI'];
+  // JE, GG, IM (britische Kronbesitzungen) added 20.12.2026: FTSE 100 members
+  // such as Experian or Glencore are incorporated there and listed in London.
+  var COUNTRIES = ['DE','FR','NL','CH','GB','UK','SE','DK','NO','FI','ES','IT','AT','BE','IE','LU','PT','PL','CZ','HU','GR','IS','EE','LV','LT','BG','HR','CY','MT','RO','SK','SI','LI','JE','GG','IM'];
   function day(value) { return typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0,10)===value; }
   function hash(value) { return typeof value==='string' && SHA.test(value); }
   function proof(value) { return value && value.verified===true && hash(value.sha256); }
@@ -80,5 +82,5 @@
       CHART:c.status,discoverReasonCodes:i.reasonCodes.concat(c.reasonCodes),chartReasonCodes:c.reasonCodes,discoverFreshness:c.freshness,sessionLag:c.sessionLag,
       BASE_SCREENER:eligible?'READY':'BLOCKED',publicationAllowed:false};
   }
-  return {VERSION:VERSION,POLICY:POLICY,FISCAL:FISCAL,evaluate:evaluate,identity:identity,chart:chart};
+  return {VERSION:VERSION,POLICY:POLICY,FISCAL:FISCAL,COUNTRIES:COUNTRIES.slice(),evaluate:evaluate,identity:identity,chart:chart};
 });

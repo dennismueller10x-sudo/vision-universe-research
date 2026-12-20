@@ -24,7 +24,8 @@
   var THEMES = ["kuenstliche-intelligenz", "kernenergie-uran", "raumfahrt", "cybersecurity"];
   /* Handelsplatz in Worten: unterscheidet zwei Notierungen desselben Unternehmens (SAP an Xetra in Euro, SAP in den USA in Dollar). */
   var VENUES = { XETR: "Xetra", XAMS: "Euronext Amsterdam", XBRU: "Euronext Brüssel", XPAR: "Euronext Paris", XMIL: "Borsa Italiana", XMAD: "Börse Madrid",
-                 XSWX: "SIX Swiss Exchange", XWBO: "Wiener Börse", XCSE: "Nasdaq Kopenhagen", XSTO: "Nasdaq Stockholm" };
+                 XSWX: "SIX Swiss Exchange", XWBO: "Wiener Börse", XCSE: "Nasdaq Kopenhagen", XSTO: "Nasdaq Stockholm",
+                 XLON: "London Stock Exchange", XHEL: "Nasdaq Helsinki", XOSL: "Oslo Børs", XLIS: "Euronext Lissabon" };
   var TERMS_PATH = "/core/search-terms.json", termsCache = null;
   function terms() { if (!termsCache) termsCache = S.loadJSON(TERMS_PATH).then(function (x) { return (x && x.terms) || []; }).catch(function () { termsCache = null; return []; }); return termsCache; }
   function venue(hit, mark) {

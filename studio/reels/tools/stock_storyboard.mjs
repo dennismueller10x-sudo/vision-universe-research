@@ -191,7 +191,7 @@ export function loadEurope(securityId, root = ROOT) {
   const cat = JSON.parse(readFileSync(join(root, "discover/data/europe/catalog.json"), "utf8"));
   const s = (cat.securities || []).find((x) => x.securityId === securityId) || {};
   const l = (s.listings || [])[0] || {};
-  const venue = { XETR: "Xetra", XPAR: "Euronext Paris", XAMS: "Euronext Amsterdam", XSWX: "SIX", XMIL: "Borsa Italiana", XMAD: "BME", XBRU: "Euronext Brüssel", XCSE: "Nasdaq Kopenhagen", XWBO: "Wiener Börse", XSTO: "Nasdaq Stockholm" }[l.mic] || l.mic;
+  const venue = { XETR: "Xetra", XPAR: "Euronext Paris", XAMS: "Euronext Amsterdam", XSWX: "SIX", XMIL: "Borsa Italiana", XMAD: "BME", XBRU: "Euronext Brüssel", XCSE: "Nasdaq Kopenhagen", XWBO: "Wiener Börse", XSTO: "Nasdaq Stockholm", XLON: "London Stock Exchange", XHEL: "Nasdaq Helsinki", XOSL: "Oslo Børs", XLIS: "Euronext Lissabon" }[l.mic] || l.mic;
   return { doc, meta: { name: s.name || doc.name, ticker: l.ticker || doc.ticker, indexes: (s.indexes || []).map((i) => i.index), venue } };
 }
 

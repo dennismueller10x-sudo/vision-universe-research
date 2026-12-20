@@ -44,7 +44,10 @@ const sha=b=>createHash('sha256').update(b).digest('hex'),hash=v=>sha(JSON.strin
 const DAY=86400000,shift=(d,n)=>new Date(Date.parse(d)+n*DAY).toISOString().slice(0,10);
 // Conservative reservation: one credit per listing request; the published
 // listings plus at most one extra page each stay below the hard cap.
-export const REFRESH_LIMITS=Object.freeze({defaultMaxCredits:800,hardCap:1000,maxPagesPerListing:2,retryPasses:1});
+// 20.12.2026 (europaeische Leitindizes, Universum ~780): Regellauf etwa ein
+// Credit je Notierung, Obergrenze 1,000 je Lauf; hardCap deckt den
+// schlechtesten Fall (2 Seiten je Notierung) fuer bis zu 900 Notierungen.
+export const REFRESH_LIMITS=Object.freeze({defaultMaxCredits:1000,hardCap:1800,maxPagesPerListing:2,retryPasses:1});
 // Monthly quota protection across all runs and all Marketstack consumers:
 // a run never starts (from the last observed remainder of the same month) and
 // never continues (from the live x-quota-remaining header) when its remaining
@@ -350,9 +353,9 @@ export function mergeRefresh({baseline,results,now,runSummary}){
    // Unchanged prices; only the schedule binding moves to the rule calendar so
    // the unchanged freshness gate can evaluate (and block) the stale listing.
    const bind=p=>{p.calendarMigration={previousSha256:p.calendarSourceSha256,sourceSha256:CALENDAR_SOURCE_SHA256,kind:'RULE_CALENDAR_REPRODUCES_PREVIOUS_SCHEDULE'};p.calendarSource=cal.source;p.calendarSourceSha256=CALENDAR_SOURCE_SHA256;};
-   // A Fiscal-sourced listing is built on the rule calendar already; it is not held, only not requested here.
-   if(r?.fiscalSource){rows.push({before,after:{...before,status:'OTHER_SOURCE',reason:hold}});continue;}
    bind(base);Object.values(base.ranges).forEach(bind);Object.values(l.discoverDisplay.ranges).forEach(w=>{w.calendarSha256=CALENDAR_SOURCE_SHA256;});
+   // A Fiscal-sourced listing is not requested here and not held: only its schedule binding moves (prices unchanged).
+   if(r?.fiscalSource){rows.push({before,after:{...before,status:'OTHER_SOURCE',reason:hold}});continue;}
    const evidence=carryEvidence(prevHeld,conflicts,now);
    rows.push({before,after:{...before,status:'HELD',reason:hold,providerAttempts:r?.attempts??0,criticalIssues,...(evidence.length?{evidence}:{})}});continue;
   }

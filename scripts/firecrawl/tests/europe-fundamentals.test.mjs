@@ -222,6 +222,11 @@ test("EF-9 · Auswahl, Schluessel, Kurs und Rechte", () => {
   assert.equal(tierOf({ indexes: [{ index: "CAC 40" }], listings: [{ mic: "XPAR" }] }), 5);
   assert.equal(companyKeyOf({ ticker: "HEN3.DE", listings: [{ mic: "XETR" }] }), "XETR_HEN3");
   assert.equal(companyKeyOf({ ticker: "PNE3.DE", listings: [{ mic: "XETR" }] }, { "PNE3.DE": "XETR_PNE" }), "XETR_PNE");
+  // Madrid unter BME, Aktiengattung mit Punkt (Probe 20.12.2026).
+  assert.equal(companyKeyOf({ ticker: "SAN.MC", listings: [{ mic: "XMAD" }] }), "BME_SAN");
+  assert.equal(companyKeyOf({ ticker: "ERIC-B.ST", listings: [{ mic: "XSTO" }] }), "XSTO_ERIC.B");
+  assert.equal(companyKeyOf({ ticker: "NOVO-B.CO", listings: [{ mic: "XCSE" }] }), "XCSE_NOVO.B");
+  assert.equal(companyKeyOf({ ticker: "BANB.SW", listings: [{ mic: "XSWX" }] }), "XSWX_BANB");
   const { root } = fixture();
   const cat = JSON.parse(readFileSync(join(root, "discover/data/europe/catalog.json"), "utf8"));
   const all = plan({ catalog: cat, existing: new Map(), notFound: new Map(), overrides: {}, scope: "all", today: "2026-12-19" });

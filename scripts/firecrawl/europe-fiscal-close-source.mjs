@@ -194,7 +194,8 @@ export async function run({ root = ROOT, out, mode, call, ledger, now = new Date
     }
     report.fetched++;
     const result = fiscalResult(r.body, { symbol: c.symbol, today });
-    const candidate = { ...c, fiscal: { companyKey: c.companyKey, version: POLICY.version, listing: result.listing ?? null } };
+    // Der Beweis bindet den veroeffentlichten XETR-Kalendereintrag (wie admitPublication).
+    const candidate = { ...c, calendarSha256: baseline.calendar.calendars[ADMISSION_POLICY.mic]?.sourceSha256, fiscal: { companyKey: c.companyKey, version: POLICY.version, listing: result.listing ?? null } };
     const b = buildSecurity({ candidate, result, now, calendarTo: baseline.calendar.calendars[ADMISSION_POLICY.mic]?.coverageTo, xetraSha256: members.xetraReference.sha256, asOf: members.asOf });
     if (!b.rejected && mode === "refresh") {
       b.refreshesFiscal = true;
