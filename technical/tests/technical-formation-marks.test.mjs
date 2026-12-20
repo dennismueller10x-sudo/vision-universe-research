@@ -10,13 +10,17 @@ const css = readFileSync("technical/technical.css", "utf8");
 const chart = readFileSync("quant/app/chart.js", "utf8");
 const simple = app.slice(app.indexOf("function renderSimple("), app.indexOf("function zoneCard("));
 
-test("Formationen: eigene Ebene, zu Beginn an, nur im Tageschart, ohne Trendlinien und ungültige", () => {
+test("Formationen: eigene Ebene, zu Beginn an, nur im Tageschart, ohne Trendlinien; ohne gültige die zuletzt erkannte blass", () => {
   assert.match(app, /var simple = \{[^}]*muster: true/);
   assert.match(simple, /tog\("muster", "Formationen"\)/);
   assert.match(simple, /var LAYER_KEYS = \["muster",/);
   assert.match(simple, /if \(simple\.muster && dailyGrain\) \{ var muNote = paintMuster\(/);
-  assert.match(simple, /f\.state !== "INVALIDATED" && !MU_SKIP\[f\.family\]/);
-  assert.match(simple, /var MU_SKIP = \{ TRENDLINE: 1, CHANNEL: 1 \}/);
+  assert.match(simple, /var MU = muAll\.filter\(function \(f\) \{ return f\.state !== "INVALIDATED"; \}\)\.slice\(0, 3\)/);
+  assert.match(simple, /var MU_SKIP = \{ TRENDLINE: 1 \}/);
+  assert.match(simple, /var MU_PAST = MU\.length \? \[\] : /);
+  assert.match(simple, /"Gerade keine gültige Formation"/);
+  assert.match(simple, /if \(past \|\| !isNum\(L\[0\]\)/, "keine Marken für eine ungültige Formation");
+  assert.match(simple, /function zoneTurns\(\)/, "Was es dreht fällt auf die Zonen zurück");
 });
 
 test("Marken laut Methode: bestätigt/ungültig, kein Stopp- oder Kursziel-Wort", () => {

@@ -1949,12 +1949,17 @@
         : "Fibonacci vom " + (fb.up ? "Tief zum Hoch" : "Hoch zum Tief") + " des sichtbaren Ausschnitts (zoomen misst neu)";
     }
     /* ---- Formationen im Chart, Preismarken und Gegenprobe (Owner 17.12.2026 Punkt 1 + 2, Design 19.12.2026) ----
-       Gezeichnet wird, was Formations.analyzeAt heute findet (ohne Trendlinien und Kanaele, die hat „Trendlinie“): die Punkte der
+       Gezeichnet wird, was Formations.analyzeAt heute findet (ohne Trendlinien, die hat „Trendlinie“; Kanaele mit ihren zwei Linien): die Punkte der
        Formation als Linie, ihre Marken laut Methode (bestätigt über/unter, ungültig unter/über) und das 52-Wochen-Hoch und -Tief.
        Die Gegenprobe je Typ kommt aus technical/data/formation-evidence.json; unter dessen Mindestzahl kein Urteil. */
-    var MU_SKIP = { TRENDLINE: 1, CHANNEL: 1 };
-    var MU = X.st.frozenSince ? [] : (X.analysis && X.analysis.formations || []).filter(function (f) { return f.state !== "INVALIDATED" && !MU_SKIP[f.family] && (f.points || []).length; })
-      .sort(function (a, b) { return String(b.detectedAt).localeCompare(String(a.detectedAt)); }).slice(0, 3);
+    var MU_SKIP = { TRENDLINE: 1 };
+    var muAll = X.st.frozenSince ? [] : (X.analysis && X.analysis.formations || []).filter(function (f) { return !MU_SKIP[f.family] && ((f.points || []).length || (f.lines || []).length); })
+      .sort(function (a, b) { return String(b.detectedAt).localeCompare(String(a.detectedAt)); });
+    var MU = muAll.filter(function (f) { return f.state !== "INVALIDATED"; }).slice(0, 3);
+    /* Keine gültige Formation (Owner 20.12.2026, NVDA „nur 2 Linien“): die zuletzt erkannte im sichtbaren Jahr blass, als „nicht mehr gültig“. */
+    var muFrom = String(S.dates[Math.max(0, n - 252)]).slice(0, 10);
+    var MU_PAST = MU.length ? [] : muAll.filter(function (f) { return String(f.detectedAt).slice(0, 10) >= muFrom; }).slice(0, 1);
+    var MU_DRAW = MU.length ? MU : MU_PAST;
     function muUp(f) { return f.direction !== "BEARISH"; }
     function muTone(f) { return f.direction === "BEARISH" ? "dn" : f.direction === "BULLISH" ? "up" : "nt"; }
     function muLv(f) { var l = f.levels || {}; return { on: isNum(l.breakout) ? l.breakout : isNum(l.pivot) ? l.pivot : isNum(l.breakoutLineNow) ? l.breakoutLineNow : null, off: isNum(l.invalidation) ? l.invalidation : null }; }
@@ -1964,7 +1969,10 @@
       if (!e.published) return ["few", "zu wenige Fälle"];
       return e.significant && (muUp(f) ? e.excess20Mean > 0 : e.excess20Mean < 0) ? ["held", "hielt"] : ["none", "kein Vorteil belegt"];
     }
-    function muState(f) { return f.state === "CONFIRMED" && f.confirmedAt ? "bestätigt " + dShort(f.confirmedAt) : "erkannt " + dShort(f.detectedAt); }
+    function muState(f) {
+      if (f.state === "INVALIDATED") return f.invalidatedAt ? "ungültig seit " + dShort(String(f.invalidatedAt).slice(0, 10)) : "nicht mehr gültig";
+      return f.state === "CONFIRMED" && f.confirmedAt ? "bestätigt " + dShort(f.confirmedAt) : "erkannt " + dShort(f.detectedAt);
+    }
     var mu52 = (function () {
       var a = Math.max(0, n - 252), hi = -Infinity, lo = Infinity, hiI = a, loI = a, H1 = S.high || [], L1 = S.low || [];
       for (var i = a; i < n; i++) {
@@ -1983,7 +1991,7 @@
       return d;
     }
     function paintMuster(layer, top, g, plotBottom, right) {
-      if (!MU.length && !mu52) return null;
+      if (!MU_DRAW.length && !mu52) return null;
       var tags = [], placed = [], inV = function (y) { return y >= 0 && y <= plotBottom; };
       /* Beschriftungen nicht übereinander: liegt schon eine in der Nähe, rückt die neue eine Zeile nach oben. */
       function spot(x, y, wd) {
@@ -1993,20 +2001,36 @@
         }
         y = Math.max(11, y); placed.push({ x: x, y: y, w: wd }); return y;
       }
-      MU.forEach(function (f) {
-        var tone = muTone(f), up = muUp(f), lv = muLv(f);
+      /* Strecke auf die Höhe des Charts beschneiden (Kanallinien laufen oft darüber hinaus). */
+      function clipSeg(a, b) {
+        var t0 = 0, t1 = 1, dy = b.y - a.y;
+        if (Math.abs(dy) < 1e-9) { if (!inV(a.y)) return null; } else {
+          var ta = (0 - a.y) / dy, tb = (plotBottom - a.y) / dy;
+          t0 = Math.max(t0, Math.min(ta, tb)); t1 = Math.min(t1, Math.max(ta, tb)); if (t0 >= t1) return null;
+        }
+        return [{ x: a.x + (b.x - a.x) * t0, y: a.y + dy * t0 }, { x: a.x + (b.x - a.x) * t1, y: a.y + dy * t1 }];
+      }
+      MU_DRAW.forEach(function (f) {
+        var tone = muTone(f), up = muUp(f), lv = muLv(f), past = f.state === "INVALIDATED";
+        var cls = "tc-mu tc-mu--" + tone + (f.state === "DETECTED" ? " is-open" : "") + (past ? " is-past" : "");
         var P = (f.points || []).map(function (p) { return { x: xOf(g, String(p.time).slice(0, 10)), y: g.y(p.price) }; }).filter(function (q) { return q.x !== null && inV(q.y); });
         var x0 = P.length ? P[0].x : g.pts[0].x;
-        if (P.length > 1) layer.appendChild(svgEl("path", { class: "tc-mu tc-mu--" + tone + (f.state === "DETECTED" ? " is-open" : ""), fill: "none",
+        if ((f.lines || []).length) f.lines.forEach(function (ln) {
+          var xa = xOf(g, String(ln.from.time).slice(0, 10)), xb = xOf(g, String(ln.to.time).slice(0, 10)); if (xb === null) xb = g.pts[g.pts.length - 1].x;
+          if (xa === null) xa = g.pts[0].x;
+          var c = clipSeg({ x: xa, y: g.y(ln.from.price) }, { x: xb, y: g.y(ln.to.price) }); if (!c) return;
+          layer.appendChild(svgEl("line", { class: cls, x1: c[0].x.toFixed(1), y1: c[0].y.toFixed(1), x2: c[1].x.toFixed(1), y2: c[1].y.toFixed(1) }));
+        });
+        else if (P.length > 1) layer.appendChild(svgEl("path", { class: cls, fill: "none",
           d: /CUP|ROUND|SAUCER/.test(f.type) ? muSmooth(P) : "M" + P.map(function (q) { return q.x.toFixed(1) + " " + q.y.toFixed(1); }).join("L") }));
-        P.forEach(function (q) { top.appendChild(svgEl("circle", { class: "tc-mu-pt tc-mu-tx--" + tone, cx: q.x.toFixed(1), cy: q.y.toFixed(1), r: 3.5 })); });
+        P.forEach(function (q) { top.appendChild(svgEl("circle", { class: "tc-mu-pt tc-mu-tx--" + tone + (past ? " is-past" : ""), cx: q.x.toFixed(1), cy: q.y.toFixed(1), r: 3.5 })); });
         if (P.length) {
-          var lp = P[P.length - 1], label = M.plain(f.name), lw = label.length * 6.6, lx = Math.min(right - lw / 2, Math.max(lw / 2, lp.x));
-          var nm = svgEl("text", { class: "tc-mu-name tc-mu-tx--" + tone, x: lx.toFixed(1), y: spot(lx, lp.y - 9, lw).toFixed(1), "text-anchor": "middle" });
+          var lp = P[P.length - 1], label = M.plain(f.name) + (past ? " (nicht mehr gültig)" : ""), lw = label.length * 6.6, lx = Math.min(right - lw / 2, Math.max(lw / 2, lp.x));
+          var nm = svgEl("text", { class: "tc-mu-name tc-mu-tx--" + tone + (past ? " is-past" : ""), x: lx.toFixed(1), y: spot(lx, lp.y - 9, lw).toFixed(1), "text-anchor": "middle" });
           nm.textContent = label; top.appendChild(nm);
         }
         [[lv.on, "on"], [lv.off, "off"]].forEach(function (L) {
-          if (!isNum(L[0]) || (L[1] === "on" && f.state === "CONFIRMED")) return;
+          if (past || !isNum(L[0]) || (L[1] === "on" && f.state === "CONFIRMED")) return;
           var y = g.y(L[0]); if (!inV(y)) return;
           layer.appendChild(svgEl("line", { class: "tc-mu-lv tc-mu-lv--" + L[1] + " tc-mu--" + tone, x1: x0.toFixed(1), x2: right.toFixed(1), y1: y.toFixed(1), y2: y.toFixed(1) }));
           var ltx = L[1] === "on" ? (up ? "bestätigt über" : "bestätigt unter") : (up ? "ungültig unter" : "ungültig über"), lx0 = Math.min(x0 + 3, right - ltx.length * 5.6 - 4);
@@ -2016,7 +2040,8 @@
         });
       });
       if (mu52) [[mu52.hi, mu52.hiT, "52W-Hoch ", -1], [mu52.lo, mu52.loT, "52W-Tief ", 1]].forEach(function (a) {
-        var x = xOf(g, a[1]), y = g.y(a[0]); if (x === null || !inV(y)) return;
+        /* Hoch/Tief des Tages liegt oft knapp außerhalb der Schlusskurs-Skala: Marke dann an den Rand. */
+        var x = xOf(g, a[1]), y = Math.max(13, Math.min(plotBottom - 13, g.y(a[0]))); if (x === null) return;
         top.appendChild(svgEl("path", { class: "tc-mu-52", d: "M" + (x - 5).toFixed(1) + " " + (y + a[3] * 12).toFixed(1) + "l5 " + (-a[3] * 7) + "l5 " + (a[3] * 7) + "z" }));
         var t52 = svgEl("text", { class: "tc-mu-52t", x: Math.min(right - 40, Math.max(40, x)).toFixed(1), y: Math.max(10, y + (a[3] < 0 ? -17 : 26)).toFixed(1), "text-anchor": "middle" });
         t52.textContent = a[2] + px(a[0]); top.appendChild(t52);
@@ -2029,7 +2054,8 @@
         gx.appendChild(svgEl("rect", { x: (right + 2).toFixed(1), y: (t.y - 8).toFixed(1), width: Math.max(40, g.w - right - 4).toFixed(1), height: 16, rx: 8 }));
         var tt = svgEl("text", { x: (right + 8).toFixed(1), y: (t.y + 4).toFixed(1) }); tt.textContent = px(t.v); gx.appendChild(tt); top.appendChild(gx);
       });
-      return MU.length ? "Formationen mit ihren Marken laut Methode (bestätigt über/unter, ungültig unter/über), keine Vorhersage" : null;
+      return MU.length ? "Formationen mit ihren Marken laut Methode (bestätigt über/unter, ungültig unter/über), keine Vorhersage"
+        : MU_PAST.length ? "blass: zuletzt erkannte Formation, nicht mehr gültig" : null;
     }
     /* Kacheln mit Icons, Erklärung erst im Fenster (Owner 19.12.2026: „große, fette Icons … dann öffnet sich ein Overlay“). */
     var MU_ICON = { gp: [["path", { d: "M12 3v17M6 20h12M3.5 7.5h17" }], ["path", { d: "M6.5 7.5 3.5 14h6zM17.5 7.5 14.5 14h6z" }]],
@@ -2071,7 +2097,7 @@
     var MU_LAW = "Marken laut Methode: wo die Regel der Formation erfüllt oder verletzt wäre. Keine Vorhersage, keine Empfehlung.";
     function muSheet(f) {
       pop("tc-mu-pop", M.plain(f.name), [el("p", { class: "tc-sheet-lead", text: (f.direction === "BEARISH" ? "Deutet nach unten" : f.direction === "BULLISH" ? "Deutet nach oben" : "Richtung offen") + " · " + muState(f) + "." }),
-        TYPE_SENTENCE[f.type] ? el("p", { text: TYPE_SENTENCE[f.type] }) : null, muTurnRows(muTurns(f)), el("p", { class: "tc-note", text: MU_LAW }),
+        TYPE_SENTENCE[f.type] ? el("p", { text: TYPE_SENTENCE[f.type] }) : null, f.state === "INVALIDATED" ? el("p", { class: "tc-note", text: "Die Regel der Formation ist verletzt; sie steht nur noch blass im Chart, damit du siehst, was zuletzt da war." }) : muTurnRows(muTurns(f)), el("p", { class: "tc-note", text: MU_LAW }),
         el("h3", { class: "tc-mu-h3", text: "Gegenprobe" }), muCard(f), el("p", { class: "tc-note", text: muWindow() })]);
     }
     function muMarks() {
@@ -2088,27 +2114,39 @@
       return el("button", { type: "button", class: "tc-mu-tile", "aria-haspopup": "dialog", onclick: open }, [el("span", { class: "tc-mu-ic" + (cls ? " tc-mu-ic--" + cls : "") }, [muIcon(ic)]),
         el("b", { text: title }), el("span", { class: "tc-mu-sub", text: sub }), el("span", { class: "tc-mu-go", "aria-hidden": "true", text: "›" })]);
     }
-    var muChips = MU.length ? el("div", { class: "tc-mu-chips", role: "list", "aria-label": "Im Chart erkannt" }, MU.map(function (f) {
-      var s = muStamp(f);
-      return el("button", { type: "button", class: "tc-mu-chip", role: "listitem", "aria-haspopup": "dialog", onclick: function () { muSheet(f); } }, [el("i", { class: "tc-mu-dot tc-mu--" + muTone(f), "aria-hidden": "true" }),
-        el("b", { text: M.plain(f.name) }), el("small", { text: muState(f) }), s ? el("span", { class: "tc-mu-st tc-mu-st--" + s[0], text: s[1] }) : null]);
-    })) : null;
+    function muChip(f) {
+      var s = f.state === "INVALIDATED" ? null : muStamp(f);
+      return el("button", { type: "button", class: "tc-mu-chip" + (f.state === "INVALIDATED" ? " is-past" : ""), role: "listitem", "aria-haspopup": "dialog", onclick: function () { muSheet(f); } }, [el("i", { class: "tc-mu-dot tc-mu--" + muTone(f), "aria-hidden": "true" }),
+        el("b", { text: (f.state === "INVALIDATED" ? "zuletzt: " : "") + M.plain(f.name) }), el("small", { text: muState(f) }), s ? el("span", { class: "tc-mu-st tc-mu-st--" + s[0], text: s[1] }) : null]);
+    }
+    var muChips = X.st.frozenSince ? null : el("div", { class: "tc-mu-chips", role: "list", "aria-label": "Im Chart erkannt" },
+      (MU.length ? [] : [el("span", { class: "tc-mu-none", role: "listitem", text: "Gerade keine gültige Formation" })]).concat(MU_DRAW.map(muChip)));
+    /* Zonen als Rückfall für „Was es dreht“: Schluss über dem Widerstand oder unter der Unterstützung. */
+    function zoneTurns() {
+      var out = [];
+      if (R) out.push(["on", "über " + px(R.zoneHigh) + " $", "Widerstand " + px(R.zoneLow) + "–" + px(R.zoneHigh) + " $ überwunden"]);
+      if (Su) out.push(["off", "unter " + px(Su.zoneLow) + " $", "Unterstützung " + px(Su.zoneLow) + "–" + px(Su.zoneHigh) + " $ gebrochen"]);
+      return out;
+    }
     var muTiles = null;
-    if (MU.length) {
-      var f0 = MU[0], s0 = muStamp(f0), marks = muMarks(), turns = [];
+    if (!X.st.frozenSince) {
+      var f0 = MU[0] || MU_PAST[0] || null, s0 = MU[0] ? muStamp(MU[0]) : null, marks = muMarks(), turns = [];
       MU.forEach(function (f) { turns = turns.concat(muTurns(f)); });
-      var t0 = muTurns(f0);
+      var t0 = MU[0] ? muTurns(MU[0]) : [], zt = zoneTurns(), subTurns = (t0.length ? t0 : zt).map(function (r) { return r[1]; }).join(" · ");
+      turns = turns.concat(zt);
       muTiles = el("div", { class: "tc-mu-tiles" }, [
-        muTile("gp", "w", "Gegenprobe", M.plain(f0.name) + ": " + (s0 ? s0[1] : "keine Auswertung"), function () {
-          pop("tc-mu-pop", "Gegenprobe", [el("p", { class: "tc-sheet-lead", text: "Was dieselbe Formation bei allen Aktien im letzten Jahr gebracht hat." })].concat(MU.map(muCard), [el("p", { class: "tc-note", text: muWindow() })]));
+        muTile("gp", "w", "Gegenprobe", MU[0] ? M.plain(MU[0].name) + ": " + (s0 ? s0[1] : "keine Auswertung") : "gerade keine gültige Formation", function () {
+          pop("tc-mu-pop", "Gegenprobe", [el("p", { class: "tc-sheet-lead", text: "Was dieselbe Formation bei allen Aktien im letzten Jahr gebracht hat." })].concat(
+            MU.length ? MU.map(muCard) : [el("p", { text: "Bei dieser Aktie ist gerade keine Formation gültig." + (f0 ? " Zuletzt erkannt: " + M.plain(f0.name) + " (" + muState(f0) + "). So lief diese Formation bei allen Aktien:" : "") }), f0 ? muCard(f0) : null],
+            [el("p", { class: "tc-note", text: muWindow() })]));
         }),
-        muTile("pm", "r", "Preismarken", (marks.length - 1) + " Marken im Chart", function () {
+        muTile("pm", "r", "Preismarken", (marks.length - 1) + " Marken", function () {
           var c = S.close[t];
           pop("tc-mu-pop", "Preismarken", [el("dl", { class: "tc-mu-rows tc-mu-marks" }, marks.reduce(function (a, r) {
             return a.concat([el("dt", { class: "tc-mu-mk--" + r[2], text: r[0] }), el("dd", { class: "num", text: px(r[1]) + " $" + (r[2] === "now" ? "" : " · " + muSigned(r[1] / c - 1)) })]);
           }, [])), el("p", { class: "tc-note", text: MU_LAW })]);
         }),
-        muTile("dr", "g", "Was es dreht", t0.length ? t0.map(function (r) { return r[1]; }).join(" · ") : "keine offene Marke", function () {
+        muTile("dr", "g", "Was es dreht", subTurns || "keine offene Marke", function () {
           pop("tc-mu-pop", "Was es dreht", [el("p", { class: "tc-sheet-lead", text: "Ab diesen Schlusskursen ändert sich das Bild." }), muTurnRows(turns), el("p", { class: "tc-note", text: MU_LAW })]);
         })]);
     }
