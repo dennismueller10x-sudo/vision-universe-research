@@ -1,0 +1,52 @@
+{
+  "schema": "vu-derived-analytics-rights-1",
+  "status": "CONFIRMED_BY_OWNER",
+  "source": "OWNER_DECISION",
+  "evidenceRef": "vu-rights-derived-analytics-owner-2026-12-20",
+  "recordedAt": "2026-12-20T12:00:00Z",
+  "ownerDecision": {
+    "date": "2026-12-20",
+    "quote": "Und natürlich, dass du Marketing und Fiskaldaten auch für die Quant-Technik, Elliott Supertrader und Co. verwenden, wieso auch nicht. Das ist ja nicht verboten.",
+    "reading": "„Marketing“ meint Marketstack, „Fiskaldaten“ Fiscal.ai (über Firecrawl Alexandria)."
+  },
+  "permitted": true,
+  "products": [
+    "Quant",
+    "Technical",
+    "Elliott",
+    "Supertrader",
+    "Screener",
+    "Watchlist",
+    "Mein-Dashboard",
+    "Split- und Dividendenbereinigung"
+  ],
+  "providers": [
+    {
+      "provider": "MARKETSTACK",
+      "rightsRef": "core/rights/marketstack-display.json",
+      "dataPaths": [
+        "IDENTITY",
+        "RAW_EOD"
+      ],
+      "use": "Europäische Tagesschlüsse (EOD) und daraus abgeleitete Reihen und Kennzahlen in der eigenen App, auch splitbereinigt und als Vergleichsindex (DAX-ETF-Proxy).",
+      "registryUnchanged": "core/rights/marketstack-display.json bleibt byte-gleich: ihr SHA-256 ist in discover/data/europe/manifest.json (rightsEvidence) gebunden und wird von Tagesrefresh, Lückenlauf und Browser geprüft. Diese Freigabe ergänzt sie, statt sie zu ändern."
+    },
+    {
+      "provider": "FISCAL_AI",
+      "via": "FIRECRAWL_ALEXANDRIA",
+      "rightsRef": "core/rights/fiscal-display.json",
+      "dataPaths": [
+        "STANDARDIZED_FINANCIAL_STATEMENTS",
+        "DAILY_PRICES_IN_MEMORY"
+      ],
+      "use": "Fundamentaldaten und daraus abgeleitete Kennzahlen; Tagesschlüsse nur im Speicher des Laufs für Lückenfüllung und die Ableitung von Split- und Dividendenereignissen."
+    }
+  ],
+  "unchanged": [
+    "Keine Rohdaten-Weitergabe (rawRedistribution false für beide Anbieter).",
+    "Fiscal: keine Bereitstellung als Datensatz, keine systematische Speicherung über den Betrieb der Anwendung hinaus, kein KI-/ML-Training.",
+    "Keine Fiscal-Kurse oder Anbieterantworten in Repository, Berichten oder Actions-Artefakten (Repository und Artefakte sind öffentlich).",
+    "Schlüssel nur als GitHub-Secret; Fiscal-Abrufe nur in GitHub Actions."
+  ],
+  "evidenceLimit": "Owner-Entscheidung aus der Anweisung vom 20.12.2026; kein eigens verhandelter Vertrag."
+}

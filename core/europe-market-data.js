@@ -30,6 +30,10 @@
     if (!Array.isArray(segments) || !segments.length || segments.some(function(s){return !Array.isArray(s)||!s.length;})) return false;
     return JSON.stringify([].concat.apply([],segments)) === JSON.stringify(points);
   }
+  function priceAdjustment() {
+    if (typeof module === "object" && module.exports) { try { return require("./europe-price-adjustment.js"); } catch (e) { return null; } }
+    return typeof globalThis !== "undefined" && globalThis.VUCore && globalThis.VUCore.EuropePriceAdjustment || null;
+  }
   function numeric(value) { return typeof value === "number" && Number.isFinite(value) ? value : null; }
   function optionalMetrics(metrics, benchmark) {
     var result = {};
@@ -317,9 +321,15 @@
         }
         if(points.length<20||Date.parse(points[points.length-1][0])-Date.parse(points[0][0])<30*86400000)return unavailable('INSUFFICIENT_SAFE_DISPLAY_WINDOW',source);
       }
+      /* Splits aus den abgeleiteten Kapitalmassnahmen (core/europe-price-adjustment.js) nach allen Integritaetspruefungen:
+         gezeigt wird die splitbereinigte Reihe, die Faktoren kommen allein aus return-series.js#splitFactors (ADR-002).
+         Ohne Ereignisse oder ohne Engine bleibt die Reihe unveraendert (unbereinigt). */
+      var Adjust = priceAdjustment(), adjusted = Adjust && basis === "RAW_UNADJUSTED" ? Adjust.adjust(points, displaySegments, s.corporateActions) : null;
+      if (adjusted && adjusted.splits) { points = adjusted.points; displaySegments = adjusted.segments; }
       return available(source, points[points.length - 1][0], {
         securityId: request.securityId, listingId: request.listingId, ticker: h.listing.ticker || null,
         grain: s.grain || "daily", range: range, basis: basis, currency: s.currency, points: clone(points),
+        splitAdjusted: adjusted && adjusted.splits ? { splits: adjusted.splits, method: s.corporateActions.method } : null,
         from: points[0][0], to: points[points.length - 1][0], adjustmentStatus: state.adjustmentStatus,
         freshness: chartProof ? state.discoverFreshness : state.LATEST_EOD, sessionLag: chartProof ? state.sessionLag : null,
         chartStatus: chartProof ? discoverEligibility.chart(h.security,h.listing,opts.now,range).status : state.CHART, quoteUnit: chartProof ? chartProof.quoteUnit : s.currency,

@@ -11,6 +11,7 @@
    ========================================================================= */
 import Query from "../../../screener/engine/query.js";
 import Fields from "../../../screener/engine/fields.js";
+import EuropeQuery from "../../../screener/europe-query.js";
 import { STRATEGIES, MISSING_TYPES, KINDS } from "./catalog.mjs";
 
 const TICKER = /^[A-Z][A-Z0-9.\-]{0,9}$/;
@@ -43,6 +44,17 @@ export function translate(out) {
     .map((m) => ({ wish: text(m && m.wish, 120), type: MISSING_TYPES.includes(m && m.type) ? m.type : "other" }))
     .filter((m) => m.wish)
     .slice(0, 6);
+
+  /* Europa-Suche (catalog.mjs): eigene Pruefung auf die Spalten des Screeners Europa (screener/europe-query.js);
+     die US-Abfrage bleibt dann leer. Fuer US-Fragen aendert sich nichts. */
+  if (kind === "screen" && out && out.universe === "EUROPE") {
+    const europe = EuropeQuery.validate({
+      filters: (Array.isArray(out.filters) ? out.filters : []).map((f) => ({ field: f && f.field, op: f && f.op, value: f && f.value, value2: f && f.value2, values: f && f.values })),
+      sort: out.sort, limit: Number.isInteger(out.limit) ? out.limit : 25,
+    });
+    if (europe.dropped.length) notes.push("Fuer europaeische Aktien nicht vorhanden: " + europe.dropped.join(", "));
+    return { kind, understood: text(out && out.understood, 300), query: null, europe, tickers: [], show: [], supertrader: null, chartbild: false, missing, notes, dropped: europe.dropped };
+  }
 
   const dropped = [];
   const filters = [];
@@ -96,6 +108,7 @@ export function translate(out) {
 /** Status fuer das Lernprotokoll: was konnte beantwortet werden? */
 export function statusOf(result) {
   if (result.kind === "off_topic" || result.kind === "forecast" || result.kind === "unclear") return result.kind;
+  if (result.kind === "screen" && result.europe) return result.missing.length || result.dropped.length ? "partial" : "ok";
   const empty = result.kind === "screen" ? !result.query || (!Query.count(result.query) && !result.supertrader)
     : !result.tickers.length;
   if (empty && result.missing.length) return "gap";

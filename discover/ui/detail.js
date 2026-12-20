@@ -115,7 +115,7 @@
   }
 
   function loadSeries(detail) {
-var series = detail.series || {}; if (detail.region === "EUROPE" && series.source === "vu-core-europe") { if (!D.europeProduct) return Promise.resolve(null); return D.europeProduct.series(series.ref,{range:'MAX'}).then(function(result){return result.state==='AVAILABLE'?result:D.europeProduct.series(series.ref);}).then(function (result) { if (result.state !== "AVAILABLE") return null; var data = result.data; return { bars: punkteAlsBars(data.points), dailyPoints: data.points, weeklyPoints: null, weeklyBars: null, bundle: null, closeOnly: true, asOf: data.to, segments: data.segments, displayWindow: data.displayWindow, priceSeriesType: data.basis, ohlc: data.ohlc || null }; }); }
+var series = detail.series || {}; if (detail.region === "EUROPE" && series.source === "vu-core-europe") { if (!D.europeProduct) return Promise.resolve(null); return D.europeProduct.series(series.ref,{range:'MAX'}).then(function(result){return result.state==='AVAILABLE'?result:D.europeProduct.series(series.ref);}).then(function (result) { if (result.state !== "AVAILABLE") return null; var data = result.data; if (data.splitAdjusted) detail.basisLabel = String(detail.basisLabel || "unbereinigt").replace(/^unbereinigt/, "split-bereinigt"); return { bars: punkteAlsBars(data.points), dailyPoints: data.points, weeklyPoints: null, weeklyBars: null, bundle: null, closeOnly: true, asOf: data.to, segments: data.segments, displayWindow: data.displayWindow, priceSeriesType: data.basis, ohlc: data.ohlc || null }; }); }
     if (series.source === "technical-instrument" && series.path) {
       return Promise.all([S.loadJSON(series.path), langeReihe(series)]).then(function (teile) {
         var payload = teile[0], lang = teile[1];
@@ -862,7 +862,10 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
         : null,
       isNum(g.dividendenRendite)
         ? { label: "Dividendenrendite", wert: K.prozent(g.dividendenRendite, false),
-            zusatz: null, ton: null }
+            zusatz: g.dividendenZeitraum ? (g.dividendenZeitraum.art === "TTM" ? "Ausschüttungen der letzten zwölf Monate" : "Ausschüttungen im GJ " + g.dividendenZeitraum.fy) : null, ton: null }
+        : isNum(g.dividendenRenditeVeraltet) && g.dividendenZeitraum
+        ? { label: "Dividendenrendite (veraltet)", wert: K.prozent(g.dividendenRenditeVeraltet, false),
+            zusatz: "Ausschüttungen im GJ " + g.dividendenZeitraum.fy + ", die Ausschüttung danach fehlt noch in den Daten", ton: null }
         : null
     ].filter(Boolean);
 

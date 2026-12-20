@@ -296,3 +296,17 @@ test("RL-16 Burggraben gegen die Zahlen: „keiner“ bei hoher Marge und „kla
   assert.equal(grabenFehler({ fall: "nische" }, 100, -3), null);
   assert.equal(grabenFehler(undefined, 100, 25), null);
 });
+
+test("RL-10 Europa in der Warteschlange: Titel mit Geschäftszahlen nach Börsenwert, bereit zuerst, Grund bei den übrigen", async () => {
+  const { europa } = await import("../producer/reel-queue.mjs");
+  const all = await europa();
+  assert.ok(all.length >= 500);
+  const bereit = all.filter((r) => r.bereit);
+  assert.ok(bereit.length >= 400);
+  assert.deepEqual(all.slice(0, bereit.length), bereit, "bereit zuerst");
+  for (let i = 1; i < bereit.length; i++) assert.ok(bereit[i - 1].marketCap >= bereit[i].marketCap, "nach Börsenwert");
+  for (const r of all.filter((x) => !x.bereit)) assert.ok(r.fehlt.length > 0, r.securityId);
+  const sap = all.find((r) => r.securityId === "ref_SAP_DE_XETR");
+  assert.equal(sap.bereit, true);
+  assert.equal(sap.href, "/discover/#/s/EUROPE/ref_SAP_DE_XETR");
+});
