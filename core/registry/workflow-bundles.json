@@ -360,11 +360,11 @@
   },
   "europe-fundamentals.yml": {
    "bundle": "pipeline-weekly",
-   "ausnahme": "Erzeuger der Europa-Geschaeftszahlen (Fiscal.ai ueber Firecrawl) mit Credit-Obergrenze, Monatsdeckel und eigener Schalter-Variable; bleibt einzeln startbar, damit kein Buendel-Lauf Credits ausloest."
+   "ausnahme": "Erzeuger der Europa-Geschaeftszahlen (Fiscal.ai ueber Firecrawl) mit Credit-Obergrenze, Monatsdeckel und eigenem Zeitplan-Schalter (enabled in core/registry/schedule.json); bleibt einzeln startbar, damit kein Buendel-Lauf Credits ausloest."
   },
   "europe-close-fill.yml": {
    "bundle": "pipeline-weekly",
-   "ausnahme": "Lueckenfuellung der Europa-Schlusskurse (Fiscal.ai ueber Firecrawl) mit Credit-Obergrenze, Monatsdeckel und eigener Schalter-Variable; teilt die Concurrency-Gruppe des Tagesrefresh und bleibt einzeln startbar, damit kein Buendel-Lauf Credits ausloest."
+   "ausnahme": "Lueckenfuellung der Europa-Schlusskurse (Fiscal.ai ueber Firecrawl) mit Credit-Obergrenze, Monatsdeckel und eigenem Zeitplan-Schalter (enabled in core/registry/schedule.json); teilt die Concurrency-Gruppe des Tagesrefresh und bleibt einzeln startbar, damit kein Buendel-Lauf Credits ausloest."
   }
  },
  "retired": {

@@ -281,17 +281,41 @@ def wirksame_abnahme():
     return _WIRKSAM[0]
 
 
-def messungs_abnahme(metriken=None):
-    """Die Abnahme, gegen die die DECKUNGSMESSUNG (coverage-metrics.json) zu pruefen ist (Quant 18.12.2026).
+def abnahme_der_messung(abnahme, metriken, entscheidungen):
+    """Abnahme mit genau den belegten Abgaengen, die im namentlich gemessenen Produkt schon fehlen; (abnahme, befund).
+    Liste und Nenner der Messung muessen zusammenpassen, sonst bleibt die Abnahme unveraendert (und der Vergleich rot)."""
+    ids = metriken["measuredProduct"]["securityIds"]
+    if len(ids) != len(set(ids)) or len(ids) != metriken["CHART_AVAILABILITY"]["denominator"]:
+        return abnahme, "measuredProduct passt nicht zum Nenner der Messung"
+    wirksam, _, befund = belegte_abgaenge(abnahme, ids, entscheidungen)
+    return wirksam, befund
 
-    Die Messung laeuft seltener als die Eignung. Belegte Abgaenge nach der Messung (TRNR am 18.12. gegen die Messung vom 17.12.)
-    kennt sie noch nicht: Dann gilt fuer sie die Abnahme selbst. Kennt sie alle Abgaenge (ihr Nenner ist der heutige Umfang), gilt
-    die wirksame Abnahme. Ein Nenner dazwischen passt zu keinem Stand und bleibt rot."""
+
+def messungs_abnahme(metriken=None):
+    """Die Abnahme, gegen die die DECKUNGSMESSUNG (coverage-metrics.json) zu pruefen ist (Quant 18.12./20.12.2026).
+
+    Die Messung laeuft seltener als die Eignung und kennt nur die belegten Abgaenge bis zu ihrem Lauf. Sie fuehrt ihr Produkt
+    namentlich (measuredProduct.securityIds); dann gilt die Abnahme mit genau den belegten Abgaengen, die in diesem Produkt
+    schon fehlen (20.12.: TRNR bekannt, MIRA noch nicht). Ohne Namensliste wie bisher: Nenner = Abnahme -> die Abnahme selbst,
+    sonst die wirksame Abnahme. Ein Abgang ohne belegten Grund oder ein Zugang in der Messung bleibt rot."""
     m = metriken or lade(METRIKEN)
+    if (m.get("measuredProduct") or {}).get("securityIds"):
+        key = id(m)
+        if key not in _MESSUNG:
+            entscheidungen = {d["securityId"]: d for d in
+                              lade(ROOT / "quant/data/market/security-master/eligibility.json")["decisions"]}
+            wirksam, befund = abnahme_der_messung(ABNAHME, m, entscheidungen)
+            if befund:
+                print(f"KEINE AUTOMATISCHE ANNAHME (Messung): {befund}", file=sys.stderr)
+            _MESSUNG[key] = (m, wirksam)
+        return _MESSUNG[key][1]
     nenner = m["CHART_AVAILABILITY"]["denominator"]
     if nenner == ABNAHME["abgenommen"]["PRODUCT_TITLES"] and nenner != wirksame_abnahme()["abgenommen"]["PRODUCT_TITLES"]:
         return ABNAHME
     return wirksame_abnahme()
+
+
+_MESSUNG = {}
 
 
 def technisch_bereit_erwartet(metriken=None, abnahme=None):
@@ -299,7 +323,9 @@ def technisch_bereit_erwartet(metriken=None, abnahme=None):
     m = metriken or lade(METRIKEN)
     produkt = {x["ticker"] for x in lade(KANON_UNIVERSUM)["securities"]}
     abnahme = abnahme or wirksame_abnahme()
-    gealtert, befund = erklaerte_alterung(abnahme, m, produkt)
+    # Die Alterung ist eine Aussage der Messung und wird gegen deren Abnahme geprueft (Nenner, Summe); sie gilt dann auch fuer
+    # den heutigen Umfang, weil gealterte Titel noch im Produkt stehen muessen.
+    gealtert, befund = erklaerte_alterung(messungs_abnahme(m), m, produkt)
     if gealtert:
         print(f"HINWEIS AGED_PAST_THRESHOLD: {len(gealtert)} Titel seit der Abnahme ueber 300 Bars gealtert, automatisch "
               f"angenommen: {', '.join(sorted(gealtert))}", file=sys.stderr)
@@ -565,6 +591,26 @@ class BelegteAbgaengeTests(unittest.TestCase):
 
     def test_unveraendert_ist_nichts_anzunehmen(self):
         self.assertEqual(belegte_abgaenge(self.abn, self.abn["produktSecurityIds"], self.e), (self.abn, [], None))
+
+    def test_messung_zwischen_zwei_abgaengen_kennt_nur_den_ersten(self):
+        # 20.12.2026: Messung vom 18.12. kennt TRNR (raus 18.12.), noch nicht MIRA (raus 19.12.)
+        self.raus("A", "DORMANT_LISTING:PENNY_PRICE"); self.raus("B", "DORMANT_LISTING:PENNY_PRICE")
+        m = {"measuredProduct": {"securityIds": ["ref_B", "ref_C", "ref_D", "ref_E"]},
+             "CHART_AVAILABILITY": {"denominator": 4}}
+        w, befund = abnahme_der_messung(self.abn, m, self.e)
+        self.assertIsNone(befund)
+        self.assertEqual(w["abgenommen"]["PRODUCT_TITLES"], 4)
+        self.assertEqual(w["produktSecurityIds"], ["ref_B", "ref_C", "ref_D", "ref_E"])
+
+    def test_messung_mit_unbelegtem_abgang_oder_falschem_nenner_bleibt_rot(self):
+        m = {"measuredProduct": {"securityIds": ["ref_B", "ref_C", "ref_D", "ref_E"]},
+             "CHART_AVAILABILITY": {"denominator": 4}}
+        w, befund = abnahme_der_messung(self.abn, m, self.e)
+        self.assertIs(w, self.abn); self.assertIn("ref_A", befund)
+        self.raus("A", "DORMANT_LISTING:PENNY_PRICE")
+        m["CHART_AVAILABILITY"]["denominator"] = 5
+        w, befund = abnahme_der_messung(self.abn, m, self.e)
+        self.assertIs(w, self.abn); self.assertIn("Nenner", befund)
 
     def test_die_konfig_nennt_ihren_bezug_je_titel(self):
         ids = ABNAHME["produktSecurityIds"]

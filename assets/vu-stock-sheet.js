@@ -14,6 +14,9 @@
                             Trend, 52-Wochen-Hoch, Supertrader-Methoden, Fonds, Elliott – mit den Freigaben dieser Ansicht)
 
    VUStockSheet.open(ticker, {name, trigger})  öffnet die Vorschau (VUUI.popup); liefert Promise<boolean>
+                                               Europa (Phase 1, Owner 20.12.2026): ticker = securityId (ref_SAP_DE_XETR) bzw.
+                                               data-vu-stock-region="EUROPE" am Auslöser – Vorschau aus der Discover-Kursreihe
+                                               /discover/data/europe/series/<securityId>.json, „Ganz öffnen“ = Discover-Seite
    VUStockSheet.bind(root)                     Klick-Delegation auf [data-vu-stock] (für eigene Seiten)
    VUStockSheet.model / .draw / .data          geteilt mit der Aktienseite /aktie/ (aktie/app.js)
 
@@ -27,9 +30,11 @@
 })(typeof globalThis !== "undefined" ? globalThis : this, function (root) {
   "use strict";
 
-  var VERSION = "vu-stock-sheet-2.0.0";
+  var VERSION = "vu-stock-sheet-2.1.0";
   var SPRITE = "/assets/product-icons.svg#";
   var US_TICKER = /^[A-Z0-9][A-Z0-9-]{0,11}$/;
+  /* Europa-Listing: ref_<SYM>_<SUFFIX>_<MIC> (core/stock-context.js#EU_SECURITY_ID); nie aus einem Kürzel gebildet. */
+  var EU_SECURITY_ID = /^ref_[A-Z0-9_]+_[A-Z0-9]{4}$/;
   var WATCH_KEY = "vu-discover-watchlist-v1"; /* dieselbe lokale Liste wie Discover (discover/app.js) */
 
   function isNum(v) { return typeof v === "number" && isFinite(v); }
@@ -731,6 +736,7 @@
    * (der Aufrufer folgt dann seinem Link).
    */
   function open(ticker, o) {
+    if (root.document && isEurope(String(ticker || "").trim(), o)) return openEurope(String(ticker).trim(), o);
     var t = String(ticker || "").trim().toUpperCase(), opt = o || {};
     if (!US_TICKER.test(t) || !root.document) return Promise.resolve(false);
     return load(t, opt).then(function (src) {
@@ -772,6 +778,76 @@
       return true;
     });
   }
+  /* ------------------------------------------------------------ Europa
+     Europa-Phase 1 (Owner 20.12.2026: „nahtlos in das gesamte Universum“; Design wie bei Nvidia, Owner 19.12.2026): dieselbe
+     Vorschau, nur was die Discover-Europa-Seite trägt – Logo, Name, Kürzel und Börse, Schlusskurs in Landeswährung (Euro bei
+     Euro-Titeln; der Dollar-Schalter rechnet Europa-Kurse nicht um), Veränderung über zwölf Monate aus derselben Regel wie die
+     Discover-Seite (discover/engines/europe-detail.js#metricsFromCloses: keine Rendite über einen ungeklärten Kurssprung),
+     Kurslinie eines Jahres und „Ganz öffnen“ = Discover-Aktienseite (StockContext.page). Keine Urteile, keine Modul-Pillen:
+     Quant, Technical und Supertrader führen Europa noch nicht (StockContext.ROUTABLE). Kein Tageswert: Discover zeigt für
+     Europa keine Tagesveränderung ohne belegte Sitzungsfolge (core/europe-market-data.js#getLatestPrice). */
+  var EU_HORIZONS = [["return12M", "12 Monate"], ["return6M", "6 Monate"], ["return3M", "3 Monate"], ["return1M", "1 Monat"]];
+  function europeSeriesPath(id) { return "/discover/data/europe/series/" + encodeURIComponent(id) + ".json"; }
+  function europeFundamentalsPath(id) { return "/discover/data/europe/fundamentals/" + encodeURIComponent(id) + ".json"; }
+  /**
+   * Ansicht eines Europa-Listings. src: {securityId, name?, ticker?, logoKey?, series (discover/data/europe/series/<id>.json),
+   * fundamentals (discover/data/europe/fundamentals/<id>.json, optional), detail (VUDiscover.EuropeDetail), exchanges (VUCore.Exchanges), page (href)}.
+   */
+  function summarizeEurope(src) {
+    var s = src || {}, ser = s.series || {}, fd = s.fundamentals || {};
+    var pts = (Array.isArray(ser.points) ? ser.points : []).filter(function (p) { return Array.isArray(p) && typeof p[0] === "string" && isNum(p[1]) && p[1] > 0; });
+    var mic = String(s.securityId || "").slice(String(s.securityId || "").lastIndexOf("_") + 1);
+    var name = s.name || fd.name || s.securityId, ticker = s.ticker || fd.ticker || null, last = pts[pts.length - 1] || null;
+    var out = { region: "EUROPE", securityId: s.securityId, ticker: ticker, name: name, short: shortName(name), logoKey: s.logoKey || null,
+      exchange: s.exchanges && s.exchanges.label ? s.exchanges.label(mic) : mic, mic: mic, points: pts, href: s.page || "/discover/#/s/EUROPE/" + encodeURIComponent(s.securityId || "") };
+    if (last) out.price = { value: last[1], currency: ser.currency || null, date: last[0] };
+    var m = s.detail && s.detail.metricsFromCloses ? s.detail.metricsFromCloses(pts) : null;
+    if (m) for (var i = 0; i < EU_HORIZONS.length; i++) {
+      var k = EU_HORIZONS[i][0];
+      if (m.metricStatus[k] === "CALCULATED" && isNum(m.metrics[k])) { out.change = { pct: m.metrics[k] * 100, label: EU_HORIZONS[i][1] }; break; }
+    }
+    return out;
+  }
+  function europeHtml(v) {
+    var sub = [v.ticker, v.exchange, v.price && v.price.currency].filter(Boolean).join(" · ");
+    return '<div class="k-fl k-g12">' + logo(v.logoKey || v.short || "", "b") + '<div class="k-f1"><h2 class="k-h2" style="font-size:24px">' + esc(v.name) + '</h2><div class="k-sm k-mut">' + esc(sub) + "</div></div></div>" +
+      (v.price && isNum(v.price.value) ? '<div class="k-fl k-g8 k-mt12" style="align-items:center;flex-wrap:wrap"><span class="k-num" style="font-size:26px" data-vsk-price>' + esc(money(v.price.value, v.price.currency)) + '</span><span data-vsk-move>' + (v.change ? move(v.change.pct) : "") + "</span></div>" +
+        (v.change ? '<div class="k-xs k-mut k-b7 k-mt4" data-vsk-since>' + esc(v.change.label) + "</div>" : "") : "") +
+      '<div data-vsk-chart style="margin-top:8px">' + (v.points.length > 1 ? line(v.points.map(function (p) { return p[1]; }), 430, 130, { fill: true, base: true, sw: 2.2 }) : "") + "</div>" +
+      '<div class="k-fl k-g8 k-mt16"><a class="k-btn k-f1 k-tap" href="' + esc(v.href) + '" data-vsk-open>Ganz öffnen</a></div>' +
+      (v.price && v.price.date ? '<p class="k-xs k-mut k-mt8" style="text-align:center">Schluss ' + esc(dateShort(v.price.date)) + " · Europa · keine Empfehlung</p>" : "");
+  }
+  function europePage(id) {
+    var SC = root.VUCore && root.VUCore.StockContext;
+    try { return SC && SC.page ? SC.page(SC.fromEurope({ securityId: id })) : null; } catch (e) { return null; }
+  }
+  /** Europa-Vorschau öffnen. Liegt keine Kursreihe vor, führt der Tipp auf die Discover-Seite (liefert dann ebenfalls true). */
+  function openEurope(id, o) {
+    var opt = o || {}, tr = opt.trigger && opt.trigger.getAttribute ? opt.trigger : null;
+    return ready().then(function () {
+      return Promise.all([getJSON(europeSeriesPath(id)), getJSON(europeFundamentalsPath(id)),
+        root.VUDiscover && root.VUDiscover.EuropeDetail ? true : script("/discover/engines/europe-detail.js"),
+        root.VUCore && root.VUCore.Exchanges ? true : script("/core/exchanges.js")]);
+    }).then(function (r) {
+      var page = europePage(id) || "/discover/#/s/EUROPE/" + encodeURIComponent(id);
+      if (!r[0] || !Array.isArray(r[0].points) || r[0].securityId !== id) { root.location.assign(page); return true; }
+      var v = summarizeEurope({ securityId: id, name: opt.name || (tr && tr.getAttribute("data-vu-stock-name")) || null, ticker: tr && tr.getAttribute("data-vu-stock-ticker"),
+        logoKey: opt.logoKey || (tr && tr.getAttribute("data-vu-stock-logo")) || null, series: r[0], fundamentals: r[1],
+        detail: root.VUDiscover && root.VUDiscover.EuropeDetail, exchanges: root.VUCore && root.VUCore.Exchanges, page: page });
+      var el = popup("vsk-stock", europeHtml(v), "Aktien-Vorschau " + (v.name || id));
+      if (!el) { root.location.assign(page); return true; }
+      el.setAttribute("data-vsk-security", id);
+      drawPreviewChart(el, v.points);
+      var go = el.querySelector("[data-vsk-open]");
+      if (go) go.addEventListener("click", function () { if (root.VUUI) root.VUUI.closeSheet(el); });
+      return true;
+    });
+  }
+  function isEurope(id, o) {
+    var tr = o && o.trigger && o.trigger.getAttribute ? o.trigger : null;
+    return EU_SECURITY_ID.test(String(id || "")) && (!tr || !tr.getAttribute("data-vu-stock-region") || tr.getAttribute("data-vu-stock-region") === "EUROPE");
+  }
+
   /** Klick-Delegation: ein Tipp auf [data-vu-stock] öffnet die Vorschau (Name aus data-vu-stock-name). Einmal je Bereich. */
   function bind(scope) {
     var host = scope || root.document;
@@ -782,7 +858,7 @@
       if (!n || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
       if (e.target.closest("[data-vsk-heart]") || n.tagName === "HEADER") return;
       var t = n.getAttribute("data-vu-stock");
-      if (!US_TICKER.test(String(t || "").toUpperCase())) return;
+      if (!US_TICKER.test(String(t || "").toUpperCase()) && !isEurope(t, { trigger: n })) return;
       e.preventDefault();
       open(t, { name: n.getAttribute("data-vu-stock-name") || "", trigger: n }).then(function (ok) { if (!ok && n.href) root.location.assign(n.href); });
     });
@@ -790,11 +866,11 @@
 
   return Object.freeze({
     VERSION: VERSION, open: open, bind: bind, moduleContext: moduleContext, aktieHref: aktieHref, CONTEXT_MODULES: CONTEXT_MODULES,
-    model: Object.freeze({ summarize: summarize, shortName: shortName, nameRest: nameRest, compare: compare, balance: balance, valuationWord: valuationWord, businessVerdict: businessVerdict, shortOf: shortOf, movesOf: movesOf, chartSummary: chartSummary, techVerdict: techVerdict, supertraderOf: supertraderOf, elliottOf: elliottOf,
+    model: Object.freeze({ summarize: summarize, summarizeEurope: summarizeEurope, EU_HORIZONS: EU_HORIZONS, shortName: shortName, nameRest: nameRest, compare: compare, balance: balance, valuationWord: valuationWord, businessVerdict: businessVerdict, shortOf: shortOf, movesOf: movesOf, chartSummary: chartSummary, techVerdict: techVerdict, supertraderOf: supertraderOf, elliottOf: elliottOf,
       PROFILE_KEYS: PROFILE_KEYS, PROFILE_LABEL: PROFILE_LABEL, BAND_LABEL: BAND_LABEL, SHORT_LEVEL: SHORT_LEVEL, PRESSURE: PRESSURE, STRONG: STRONG, STRONG_BANDS: STRONG_BANDS, GRADE: GRADE, TREND: TREND, F_GRADE: F_GRADE, F_GROW: F_GROW, F_PROF: F_PROF, ST_STAGES: ST_STAGES, ST_STAGE_TXT: ST_STAGE_TXT }),
     draw: Object.freeze({ line: line, bars: bars, radar: radar, ring: ring, move: move, icon: icon, logo: logo, HEART: HEART, CHEV: CHEV }),
     fmt: Object.freeze({ num: num, pct: pct, money: money, compact: compact, dateShort: dateShort, esc: esc }),
-    html: Object.freeze({ preview: previewHtml, compare: compareHtml }),
+    html: Object.freeze({ preview: previewHtml, compare: compareHtml, europe: europeHtml }),
     data: Object.freeze({ ready: ready, getJSON: getJSON, load: load, loadWatch: loadWatch, loadSeries: loadSeries, loadIntraday: loadIntraday, loadDetail: loadDetail, seriesPath: seriesPath, script: script, sessionQuote: sessionQuote, dayReady: dayReady }),
     chart: Object.freeze({ mount: mountChart, dayHead: dayHead, dayLive: dayLive }),
     ui: Object.freeze({ popup: popup, bindHearts: bindHearts, toast: toast, watchStore: watchStore, openCompare: openCompare, comparePartner: comparePartner })

@@ -10,13 +10,17 @@ const css = readFileSync("technical/technical.css", "utf8");
 const chart = readFileSync("quant/app/chart.js", "utf8");
 const simple = app.slice(app.indexOf("function renderSimple("), app.indexOf("function zoneCard("));
 
-test("Formationen: eigene Ebene, zu Beginn an, nur im Tageschart, ohne Trendlinien und ungültige", () => {
+test("Formationen: eigene Ebene, zu Beginn an, nur im Tageschart, ohne Trendlinien; ohne gültige die zuletzt erkannte blass", () => {
   assert.match(app, /var simple = \{[^}]*muster: true/);
   assert.match(simple, /tog\("muster", "Formationen"\)/);
   assert.match(simple, /var LAYER_KEYS = \["muster",/);
   assert.match(simple, /if \(simple\.muster && dailyGrain\) \{ var muNote = paintMuster\(/);
-  assert.match(simple, /f\.state !== "INVALIDATED" && !MU_SKIP\[f\.family\]/);
-  assert.match(simple, /var MU_SKIP = \{ TRENDLINE: 1, CHANNEL: 1 \}/);
+  assert.match(simple, /var MU = muAll\.filter\(function \(f\) \{ return f\.state !== "INVALIDATED"; \}\)\.slice\(0, 3\)/);
+  assert.match(simple, /var MU_SKIP = \{ TRENDLINE: 1 \}/);
+  assert.match(simple, /var MU_PAST = MU\.length \? \[\] : /);
+  assert.match(simple, /"Gerade keine gültige Formation"/);
+  assert.match(simple, /if \(past \|\| !isNum\(L\[0\]\)/, "keine Marken für eine ungültige Formation");
+  assert.match(simple, /function zoneTurns\(\)/, "Was es dreht fällt auf die Zonen zurück");
 });
 
 test("Marken laut Methode: bestätigt/ungültig, kein Stopp- oder Kursziel-Wort", () => {
@@ -45,4 +49,13 @@ test("Telefon: Desktop-Form mit Fingerzoom (overview: 2 nur aus Technical)", () 
   assert.match(simple, /zoom: true, fx: false,[\s\S]{0,200}overview: 2,/);
   assert.match(chart, /function scale\(\) \{ return o\.overview > 1 && mobile\(\) && !st\.zoom \? o\.overview : 1; \}/);
   assert.match(chart, /quant-chart-1\.5\.0/);
+});
+
+test("Volumen und RSI von Anfang an, abschaltbar, mit Einordnung in Worten (Owner 20.12.2026)", () => {
+  assert.match(app, /var simple = \{[^}]*vol: true, ind: \{ rsi: true \} \};/);
+  assert.match(simple, /tog\("vol", "Volumen"\)/);
+  assert.match(simple, /if \(simple\.vol\) \{ var vp = volPane\(g, daily\);/);
+  assert.match(simple, /"überkauft \(über 70\)"/);
+  assert.match(simple, /"deutlich mehr Handel als üblich"/);
+  assert.ok(css.includes(".tc-vol--up") && css.includes(".tc-pane-word"));
 });

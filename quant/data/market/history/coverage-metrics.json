@@ -1,10 +1,10 @@
 {
- "generatedAt": "2026-12-18T07:11:22.524Z",
+ "generatedAt": "2026-12-20T06:10:45.292Z",
  "engine": "coverage-metrics-1.0.0",
  "gate": "FULL_UNIVERSE",
  "provider": "tiingo",
  "market": "US",
- "today": "2026-12-18",
+ "today": "2026-12-20",
  "phase": "POST_BACKFILL_CLEANUP_NO_PRICE_REQUESTS",
  "tiingoPriceRequests": 0,
  "storageSource": {
@@ -15,19 +15,19 @@
  },
  "eligibilitySource": {
   "file": "quant/data/market/security-master/eligibility.json",
-  "generatedAt": "2026-12-18T06:21:28.408Z",
+  "generatedAt": "2026-12-19T06:22:02.324Z",
   "version": "us-security-master-1.3.0"
  },
  "eligibilityCounts": {
   "universeMembers": 7835,
-  "ELIGIBLE": 5038,
+  "ELIGIBLE": 5037,
   "SEPARATE_CLASS": 683,
-  "EXCLUDED": 2075,
+  "EXCLUDED": 2076,
   "REVIEW": 39,
-  "productUniverse": 5760
+  "productUniverse": 5759
  },
  "measuredProduct": {
-  "count": 5760,
+  "count": 5759,
   "securityIds": [
    "ref_A",
    "ref_AA",
@@ -3319,7 +3319,6 @@
    "ref_MIND",
    "ref_MINE",
    "ref_MIR",
-   "ref_MIRA",
    "ref_MIRM",
    "ref_MIST",
    "ref_MITK",
@@ -5814,8 +5813,8 @@
   "STORAGE_COVERAGE_PERCENT": 99.97
  },
  "CHART_AVAILABILITY": {
-  "denominator": 5760,
-  "renderable": 5759,
+  "denominator": 5759,
+  "renderable": 5758,
   "notRenderable": 1,
   "notRenderableSymbols": [
    "FFTT"
@@ -5823,8 +5822,8 @@
   "CHART_AVAILABILITY_PERCENT": 99.98
  },
  "TECHNICAL_HISTORY_ELIGIBILITY": {
-  "denominator": 5760,
-  "eligible": 5340,
+  "denominator": 5759,
+  "eligible": 5339,
   "tooShort": 420,
   "tooShortSymbols": [
    "AACI",
@@ -6252,28 +6251,28 @@
  },
  "LONG_HISTORY": {
   "universeSize": 7835,
-  "ELIGIBLE_FOR_LONG_HISTORY_CHECK": 5431,
-  "PASS": 5411,
+  "ELIGIBLE_FOR_LONG_HISTORY_CHECK": 5430,
+  "PASS": 5410,
   "FAIL": 20,
   "LONG_HISTORY_COVERAGE_PERCENT": 99.63,
   "notEligibleByReason": {
-   "NOT_IN_PRODUCT_UNIVERSE": 2075,
+   "NOT_IN_PRODUCT_UNIVERSE": 2076,
    "LISTING_TOO_YOUNG": 329
   },
   "failSymbols": [
    {
     "ticker": "DINE",
-    "bars": 158,
+    "bars": 159,
     "startDate": "2001-01-02"
    },
    {
     "ticker": "MINE",
-    "bars": 226,
+    "bars": 227,
     "startDate": "2010-03-03"
    },
    {
     "ticker": "LQ",
-    "bars": 158,
+    "bars": 159,
     "startDate": "2014-04-09"
    },
    {
@@ -6283,82 +6282,82 @@
    },
    {
     "ticker": "OXLCM",
-    "bars": 213,
+    "bars": 214,
     "startDate": "2017-06-08"
    },
    {
     "ticker": "MDA",
-    "bars": 198,
+    "bars": 199,
     "startDate": "2017-10-05"
    },
    {
     "ticker": "ATCX",
-    "bars": 237,
+    "bars": 238,
     "startDate": "2019-01-23"
    },
    {
     "ticker": "EDVA",
-    "bars": 83,
+    "bars": 84,
     "startDate": "2019-02-05"
    },
    {
     "ticker": "AUC",
-    "bars": 149,
+    "bars": 150,
     "startDate": "2019-05-03"
    },
    {
     "ticker": "GPAC",
-    "bars": 142,
+    "bars": 143,
     "startDate": "2021-03-05"
    },
    {
     "ticker": "RAIN",
-    "bars": 142,
+    "bars": 143,
     "startDate": "2021-04-23"
    },
    {
     "ticker": "CNL",
-    "bars": 91,
+    "bars": 92,
     "startDate": "2021-07-15"
    },
    {
     "ticker": "AACI",
-    "bars": 184,
+    "bars": 185,
     "startDate": "2021-11-10"
    },
    {
     "ticker": "BPAC",
-    "bars": 240,
+    "bars": 241,
     "startDate": "2022-01-25"
    },
    {
     "ticker": "SMTK",
-    "bars": 142,
+    "bars": 143,
     "startDate": "2022-02-03"
    },
    {
     "ticker": "GRML",
-    "bars": 150,
+    "bars": 151,
     "startDate": "2022-04-29"
    },
    {
     "ticker": "LNC-P-D",
-    "bars": 142,
+    "bars": 143,
     "startDate": "2022-11-17"
    },
    {
     "ticker": "AHMA",
-    "bars": 186,
+    "bars": 187,
     "startDate": "2025-10-21"
    },
    {
     "ticker": "VSNT",
-    "bars": 243,
+    "bars": 244,
     "startDate": "2025-12-15"
    },
    {
     "ticker": "AXNX",
-    "bars": 47,
+    "bars": 48,
     "startDate": "2018-10-31"
    }
   ],
