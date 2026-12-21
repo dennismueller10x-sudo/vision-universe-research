@@ -57,3 +57,16 @@ test("Workflow: Proxy-Lauf im Tagesrefresh, Schluessel nur aus dem Secret, kein 
   assert.match(step, /continue-on-error: true/);
   assert.match(step, /MARKETSTACK_API_KEY: \$\{\{ secrets\.MARKETSTACK_API_KEY \}\}/);
 });
+
+test("echter Lauf (ohne Test-Transport) bucht über die gemeinsame Credit-Abrechnung statt budgetUnverified", async () => {
+  const out = mkdtempSync(join(tmpdir(), "vu-bench-live-")); writeFileSync(join(out, "manifest.json"), "{}\n");
+  const original = globalThis.fetch; let calls = 0;
+  globalThis.fetch = async () => { calls++; const data = rows.slice().reverse().map((r) => ({ symbol: "EXS1.DE", exchange: "XETR", date: r.date + "T00:00:00+0000", open: r.close, high: r.close, low: r.close, close: r.close, volume: 1 }));
+    const body = JSON.stringify({ pagination: { limit: 1000, offset: 0, count: data.length, total: data.length }, data });
+    return { ok: true, status: 200, headers: { get: () => null }, text: async () => body, json: async () => JSON.parse(body) }; };
+  try {
+    const r = await run({ out, apiKey: "synthetic", now: "2026-12-20T12:00:00Z" });
+    assert.ok(calls >= 1, "Anfrage wurde gesendet");
+    assert.ok(!r.reasons.some((x) => /budgetUnverified/.test(x)), r.reasons.join(","));
+  } finally { globalThis.fetch = original; }
+});
