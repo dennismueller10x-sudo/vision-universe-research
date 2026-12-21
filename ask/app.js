@@ -706,17 +706,64 @@
     return fetch('/discover/data/europe/fundamentals/' + encodeURIComponent(row.securityId) + '.json', { cache: 'default' })
       .then(function (res) { return res.ok ? res.json() : null; }).catch(function () { return null; });
   }
+  /* Module der Aktienseite (Owner 21.12.2026): Quant, Technical und Elliott aus denselben veröffentlichten Dateien wie /aktie/
+     (aktie/europa.js). Technical rechnet die Regel des Moduls auf dem geprüften Analyse-Eingang in Euro (core/europe-analysis-input.js,
+     Umrechnung über den zentralen FX-Layer); sperrt der Eingang, steht dort „keine Daten“. */
+  var EU_SCRIPTS = ['/core/europe-exchange-calendar.js', '/quant/engines/return-series.js', '/core/europe-price-adjustment.js', '/quant/engines/technical/price-jumps.js', '/core/europe-analysis-input.js'];
+  var FX_SCRIPTS = ['/quant/engines/fx/fx-provider-registry.js', '/quant/engines/fx/fx-rates.js', '/quant/engines/fx/fx-freshness.js', '/quant/engines/fx/currency-registry.js', '/quant/engines/fx/currency-class.js',
+    '/quant/engines/fx/currency-engine.js', '/quant/engines/fx/money-format.js', '/quant/engines/fx/currency-preference.js', '/quant/engines/fx/currency-contract.js', '/quant/engines/fx/bootstrap.js'];
+  var scriptPromises = {};
+  function loadScript(src) {
+    if (!scriptPromises[src]) scriptPromises[src] = new Promise(function (ok) {
+      var sc = document.createElement('script'); sc.src = src; sc.onload = function () { ok(true); }; sc.onerror = function () { ok(false); }; document.head.appendChild(sc);
+    });
+    return scriptPromises[src];
+  }
+  function loadScripts(list) { return list.reduce(function (p, src) { return p.then(function () { return loadScript(src); }); }, Promise.resolve()); }
+  var jsonPromises = {};
+  function json(url) {
+    if (!jsonPromises[url]) jsonPromises[url] = fetch(url, { cache: 'default' }).then(function (res) { return res.ok ? res.json() : null; }).catch(function () { jsonPromises[url] = null; return null; });
+    return jsonPromises[url];
+  }
+  function europeTrend(id) {
+    return Promise.all([json('/discover/data/europe/series-long/' + encodeURIComponent(id) + '.json'), loadScripts(EU_SCRIPTS)]).then(function (x) {
+      var series = x[0], EAI = window.VUCore && window.VUCore.EuropeAnalysisInput;
+      if (!series || series.securityId !== id || !Array.isArray(series.points) || !EAI) return null;
+      var euro = series.currency === 'EUR' ? Promise.resolve(series) : loadScripts(FX_SCRIPTS).then(function () {
+        var B = window.VUFx && window.VUFx.Bootstrap;
+        if (!B || typeof B.regionSeries !== 'function') return null;
+        return B.regionSeries(series.points, series.quoteUnit || series.currency, 'EUROPE').then(function (r) {
+          if (!r || r.available !== true || !Array.isArray(r.points) || r.points.length !== series.points.length) return null;
+          var pts = r.points.map(function (p) { return [p[0], p[1]]; });
+          return Object.assign({}, series, { points: pts, currency: 'EUR', quoteUnit: 'EUR', ohlc: EAI.convertOhlc ? EAI.convertOhlc(series, pts) : null });
+        });
+      });
+      return euro.then(function (s) {
+        if (!s) return null;
+        var inp = EAI.daily(s, { securityId: id });
+        return inp.status === 'READY' ? EB.trendOf(inp.rows.map(function (rr) { return rr.close; }), inp.rows.length ? inp.rows[inp.rows.length - 1].date : null) : null;
+      });
+    }).catch(function () { return null; });
+  }
+  function europeModules(row) {
+    var id = row.securityId;
+    return Promise.all([json('/quant/data/product/europe-quant-v1.json'), json('/quant/data/technical-intelligence/v3/europe/index.json'), europeTrend(id)]).then(function (x) {
+      var q = x[0] && Array.isArray(x[0].rows) ? x[0].rows.filter(function (y) { return y && y.securityId === id; })[0] : null;
+      return { quant: EB.quantOf(q), technical: x[2], elliott: x[1] ? EB.elliottOf(x[1], id) : null };
+    }).catch(function () { return { quant: null, technical: null, elliott: null }; });
+  }
   function europeAnswer(mount, r, eu, ds, sig, ti, info, question, gapText) {
     var us = eu.rest.filter(function (t) { return ds.indexOf(t) >= 0; });
     var first = us.length ? stockAnswer(mount, Object.assign({}, r, { tickers: us, chartbild: false }), ds, sig, null, info, question, '') : Promise.resolve('');
     return first.then(function (usSpoken) {
-      return Promise.all(eu.stocks.map(function (x) { return europeDoc(x.row); })).then(function (docs) {
+      return Promise.all([Promise.all(eu.stocks.map(function (x) { return europeDoc(x.row); })), Promise.all(eu.stocks.map(function (x) { return europeModules(x.row); }))]).then(function (got) {
+        var docs = got[0], mods = got[1];
         var briefs = eu.stocks.map(function (x, i) { return EB.brief(x.row, docs[i], eu.ix.rows); });
-        briefs.forEach(function (b, i) { mount.appendChild(europeBlock(b, docs[i])); });
+        briefs.forEach(function (b, i) { mount.appendChild(europeBlock(b, docs[i], mods[i])); });
         var unknown = eu.rest.filter(function (t) { return ds.indexOf(t) < 0; });
         if (unknown.length) mount.appendChild(h('p', { class: 'ak-fine', text: unknown.join(', ') + ' gehört nicht zum Vision-Universe-Aktienuniversum (US-Börsen und rund 750 europäische Aktien).' }));
         if (!us.length) europeTail(mount, r, briefs, question);
-        return (usSpoken ? usSpoken + ' ' : '') + briefs.map(function (b) { return EB.sentences(b).slice(0, 3).join(' '); }).join(' ') + gapText;
+        return (usSpoken ? usSpoken + ' ' : '') + briefs.map(function (b, i) { return EB.sentences(b).slice(0, 3).concat(EB.moduleSentences(b, mods[i])).join(' '); }).join(' ') + gapText;
       });
     });
   }
@@ -730,7 +777,7 @@
     mount.appendChild(h('h2', { class: 'vu-sect', text: 'Weiter fragen' }));
     mount.appendChild(h('div', { class: 'ak-nextq' }, [
       h('button', { class: 'vu-chip', type: 'button', onclick: function () { setContext(compactOf(question, r)); ask('Wie hat sich der Umsatz bei ' + name + ' entwickelt?', true); } }, 'Wie hat sich der Umsatz entwickelt?'),
-      b.href ? h('a', { class: 'vu-chip', href: b.href, text: 'Aktie in Discover öffnen' }) : null]));
+      h('a', { class: 'vu-chip', href: '/aktie/#/' + encodeURIComponent(b.ticker || b.securityId), text: 'Aktie öffnen' })]));
     mount.appendChild(markup(U.help('Antwort aus festen Daten. Keine Vorhersage, keine Anlageberatung.')));
     mount.appendChild(missingBlock(r));
     setContext(compactOf(question, r));
@@ -803,7 +850,7 @@
     });
   }
   /* Eine Europa-Aktie: Zeile mit Kurs in Euro, Kacheln (Kurs, Leitindex, Geschäftszahlen), Umsatz je Geschäftsjahr, Quellen. Fehlendes heißt „keine Daten“. */
-  function europeBlock(b, doc) {
+  function europeBlock(b, doc, m) {
     var KD = EB.MISSING_TEXT, f = b.fundamentals, ref = b.reference, cur = b.inEuro ? 'EUR' : b.currency;
     var ans = h('div', { class: 'ak-ans ak-eu', 'data-security-id': b.securityId }, [h('span', { class: 'vu-ltag', text: 'Antwort' })]);
     var row = markup(U.stockRow({ ticker: b.ticker, name: EB.shortName(b.name), sub: b.ticker + (b.indexes.length ? ' · ' + b.indexes.slice(0, 2).join(', ') : '') + (b.asOf ? ' · Schluss ' + EB.dateDe(b.asOf).slice(0, 6) : ''),
@@ -822,7 +869,14 @@
       ['Umsatz, letzte 12 Monate', f.available ? EB.money(f.revenueTTM, f.currency) : KD, f.available && f.revenueGrowth !== null ? EB.pp(f.revenueGrowth * 100) + ' zum Vorjahr' : null],
       ['Gewinn, letzte 12 Monate', f.available ? EB.money(f.netIncomeTTM, f.currency) : KD, f.available && f.netMargin !== null ? 'Nettomarge ' + EB.share(f.netMargin) : null],
       ['KGV', f.available && f.pe !== null ? f.pe.toLocaleString('de-DE', { maximumFractionDigits: 1 }) : KD, f.available && f.dividendYield !== null ? 'Dividendenrendite ' + EB.share(f.dividendYield) : null]]);
+    /* Module wie auf der Aktienseite: Quant Score und Eigenschaften, Technical-Trend, Elliott. */
+    var q = m && m.quant, t = m && m.technical, ew = m && m.elliott;
+    tiles = tiles.concat([
+      ['Quant Score', q && q.score ? String(q.score.value) : KD, q ? (q.score ? (q.score.place && q.score.of ? 'Platz ' + q.score.place + ' von ' + q.score.of : '') + (q.score.band ? (q.score.place ? ' · ' : '') + q.score.band : '') : 'nicht genug Daten') : null],
+      ['Technical', t ? t.word : KD, t ? EB.pp(t.dist200) + ' zur 200-Tage-Linie' : null],
+      ['Elliott', ew ? (ew.countable ? 'Zählbar' : 'Keine Zählung') : KD, null]]);
     ans.appendChild(markup('<div class="vu-grid ak-tiles">' + tiles.map(function (t) { return U.tile(t[0], t[1], t[2]); }).join('') + '</div>'));
+    if (m) ans.appendChild(h('p', { class: 'ak-sub', text: EB.moduleSentences(b, m).join(' ') }));
     var e = doc ? Ask.explain(doc, 'revenue', 4) : null;
     if (e) {
       ans.appendChild(h('p', { class: 'ak-sub', text: 'Umsatz je Geschäftsjahr ' + e.fromFy + ' bis ' + e.toFy + (e.lastChange !== null ? ' · zuletzt ' + U.pct(e.lastChange * 100, 1) + ' zum Vorjahr' : '') }));
@@ -831,6 +885,8 @@
     var src = [b.price !== null ? 'Kurs: Tagesschluss ' + EB.venue(b.mic) + ', Stand ' + EB.dateDe(b.asOf) + (b.converted ? ', umgerechnet aus ' + b.originalCurrency + ' (EZB-Referenzkurs)' : !b.inEuro ? ', in ' + b.currency + ' (Umrechnung in Euro derzeit nicht möglich)' : '') : 'Kurs: ' + KD,
       f.available ? 'Geschäftszahlen: ' + (f.source || 'Fiscal.ai') + (f.asOf ? ', Stand ' + EB.dateDe(f.asOf) : '') + (f.currency && f.currency !== 'EUR' ? ', in ' + f.currency : '') : 'Geschäftszahlen: ' + KD];
     if (ref.available) src.push(ref.method);
+    if (q) src.push('Quant: Europa-Universum' + (q.asOf ? ', Stand ' + EB.dateDe(q.asOf) : ''));
+    if (t) src.push('Technical: 50- und 200-Tage-Linie auf Tagesschlüssen in Euro' + (t.asOf ? ', Stand ' + EB.dateDe(t.asOf) : ''));
     ans.appendChild(markup('<div class="ak-eb">Quellen</div><div class="ak-srcs">' + src.map(function (t) { return '<span class="ak-src">' + U.esc(t) + '</span>'; }).join('') + '</div>'));
     return ans;
   }

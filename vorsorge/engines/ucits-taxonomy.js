@@ -111,7 +111,11 @@
     ["indien", "Indien", /INDIA|NIFTY/],
     ["asien", "Asien-Pazifik", /ASIA|PACIFIC|KOREA|TAIWAN|AUSTRALIA/],
     ["uk", "Großbritannien", /\bUK\b|FTSE\s*100|FTSE\s*250|GILT|UNITED\s*KINGDOM/],
-    ["schweiz", "Schweiz", /\bSMI\b|SWISS|SWITZERLAND/],
+    ["schweiz", "Schweiz", /\bSMI\b|SMIM|\bSLI\b|\bSPI\d?\b|SWISS|SWITZERLAND|\bSXI\b/],
+    // Einzellaender (21.12.2026): Europa- und Schwellenlaender einordnen statt "ohne Region"
+    ["deutschland", "Deutschland", /DIVDAX|\bDE\)|\(DE\)/],
+    ["europa", "Europa", /\bCAC\b|FTSE\s*MIB|ITALY|ITALIA|FRANCE|SPAIN|IBEX|NETHERLANDS|\bAEX\b|BELGIUM|AUSTRIA|\bATX\b|NORDIC|SWEDEN|NORWAY|DENMARK|FINLAND|PORTUGAL|IRELAND|SLOVENIA|CROATIA|CZECH|SLOVAKIA|\bPX\b|\bBUX\b|EASTERN\s*EUROPE|\bCEE\b/],
+    ["em", "Schwellenländer", /BRAZIL|MEXICO|THAILAND|INDONESIA|MALAYSIA|PHILIPPINES|VIETNAM|\bGCC\b|SAUDI|QATAR|\bUAE\b|TURKEY|SOUTH\s*AFRICA|RUSSIA|POLAND|WIG20|GREECE|\bASE\b|HUNGARY|ROMANIA|BULGARIA|SERBIA|MACEDONIA|CHILE|PERU|COLOMBIA|LATIN|ARGENTINA|EGYPT|AFRICA|KUWAIT/],
   ];
 
   var STYLES = [
@@ -168,6 +172,8 @@
     if (out.indexKey && /^(sp500|msci-world|msci-acwi|ftse-allworld|msci-usa|msci-europe|stoxx600|eurostoxx50|dax|msci-em)/.test(out.indexKey)) out.themen = out.themen.filter(function (x) { return x !== "tech"; });
     if (out.indexKey === "nasdaq100") out.themen = ["tech"];
     if (out.klasse !== "Aktien") out.themen = out.themen.filter(function (x) { return x === "immobilien" || x === "rohstoffe"; });
+    // Themen- und Branchenfonds ohne Laenderangabe streuen weltweit
+    if (!out.region && out.klasse === "Aktien" && out.themen.length) out.region = "welt";
     // Varianten bekommen eigene Gruppe
     if (out.indexKey) {
       if (out.stil.indexOf("hedged") >= 0) out.indexKey += ":h";
