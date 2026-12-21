@@ -49,3 +49,35 @@ test("AV aus Schaetzung: nur mit Abstand zur Grenze, Hebel/Krypto bleibt offen",
   assert.equal(avAusSchaetzung({ k: 5, vol: 29 }, "Emerging"), null);
   assert.equal(avAusSchaetzung({ k: 4, vol: 15 }, "Bitcoin ETN"), null);
 });
+
+test("Ertragsverwendung vereinheitlicht (deutsch/englisch, Umlaut, Kurzformen)", async () => {
+  const { evNorm } = await import("../producer/build-ucits.mjs");
+  for (const x of ["thesaurierend", "Thesaurierend", "Capitalisation", "Accumulating", "ACC", "Reinvestment"]) assert.equal(evNorm(x), "T", x);
+  for (const x of ["ausschüttend", "Ausschüttend", "ausschuettend", "Distribution", "Distributing", "DIST", "Quarterly", "Semi-Annually"]) assert.equal(evNorm(x), "A", x);
+  for (const x of [null, "", "None", "Capitalisation and/or distribution"]) assert.equal(evNorm(x), null, String(x));
+});
+
+test("Fondsvolumen aus Kurzschreibweise (SPDR-Fondsliste)", async () => {
+  const { aumWert } = await import("../../../scripts/vorsorge/lib/issuers.mjs");
+  assert.deepEqual(aumWert("$6,26 M"), { wert: 6260000, waehrung: "USD" });
+  assert.deepEqual(aumWert("€1.234,50 M"), { wert: 1234500000, waehrung: "EUR" });
+  assert.deepEqual(aumWert("JPY ¥  12,3 B"), { wert: 12300000000, waehrung: "JPY" });
+  assert.equal(aumWert("-"), null);
+});
+
+test("Recherche fuellt nur Luecken; vollstaendig verlangt Klasse, Kosten, Ertrag, Wertentwicklung (ausser jung), Region bei Aktien", async () => {
+  const { mitRecherche, vollstaendig } = await import("../producer/build-ucits.mjs");
+  const rq = { sri: 4, ter: 0.2, ertrag: "T", quelle: "https://example.org/kid.pdf", stand: "2026-12-01" };
+  const g = mitRecherche({ isin: "X", sri: 3, ter: null }, rq, "X");
+  assert.equal(g.sri, 3, "Datenlauf hat Vorrang");
+  assert.equal(g.ter, 0.2);
+  assert.equal(g.ertragsverwendung, "thesaurierend");
+  assert.equal(mitRecherche(null, { sri: 9 }, "Y").sri, undefined, "ungueltige Klasse verworfen");
+  const r = { s: 4, t: 0.2, ev: "T", p: { "1J": 5 }, kl: "Aktien", re: "welt" };
+  assert.equal(vollstaendig(r), true);
+  assert.equal(vollstaendig({ ...r, re: null }), false);
+  assert.equal(vollstaendig({ ...r, t: null }), false);
+  assert.equal(vollstaendig({ ...r, p: { "1J": null }, au: "2020-01-01" }), false);
+  assert.equal(vollstaendig({ ...r, p: { "1J": null }, au: new Date().toISOString().slice(0, 10) }), true, "junger Fonds ohne Wertentwicklung");
+  assert.equal(vollstaendig({ ...r, s: null, sx: 5, kl: "Anleihen", re: null }), true);
+});
