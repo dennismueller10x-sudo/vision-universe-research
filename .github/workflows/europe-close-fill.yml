@@ -33,9 +33,9 @@ on:
         type: string
         default: ''
       mode:
-        description: 'sample (nur die genannten Ticker), incremental (Titel mit neuen/offenen Luecken, dazu Fiscal-Titel), fiscal-admission (fehlende Indexmitglieder ueber Fiscal, einmalig) oder marketstack (Wiederabruf und Ersatzplatz bei Marketstack, kein Fiscal)'
+        description: 'sample (nur die genannten Ticker), incremental (Titel mit neuen/offenen Luecken, dazu Fiscal-Titel), fiscal-admission (fehlende Indexmitglieder ueber Fiscal, einmalig), marketstack (Wiederabruf und Ersatzplatz bei Marketstack, kein Fiscal) oder guthaben (nur Firecrawl-Guthaben lesen, 0 Credits)'
         type: choice
-        options: [sample, incremental, fiscal-admission, marketstack]
+        options: [sample, incremental, fiscal-admission, marketstack, guthaben]
         default: sample
       tickers:
         description: 'Nur bei sample: Ticker mit Komma, z. B. SAP.DE,ALV.DE'
@@ -134,6 +134,12 @@ jobs:
           set -euo pipefail
           node --test core/tests/europe-discover-refresh.test.mjs core/tests/europe-session-proof.test.mjs core/tests/global-published-contract.test.mjs core/tests/discover-universe.test.mjs
           node scripts/marketstack/europe-discover-check.mjs
+      # Firecrawl-Guthaben (0 Credits): vor jedem groesseren Fiscal-Lauf Bedarf gegen Guthaben pruefen (Owner 21.12.2026).
+      - name: Firecrawl-Guthaben lesen
+        if: env.MODE == 'guthaben'
+        env:
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+        run: node scripts/firecrawl/credit-balance.mjs
       - name: Plan Marketstack (ohne Anbieter)
         if: env.MODE == 'marketstack'
         env:
@@ -158,14 +164,14 @@ jobs:
       # Plan mit Vorpruefung ohne Anbieter (Kalenderbindung, Anzeigefenster, Freigabe-Tore mit Probefuellung im Speicher):
       # scheitert sie, bricht der Lauf hier ab, vor dem Schluessel und vor dem ersten Credit (Marketstack wie Fiscal).
       - name: Plan
-        if: env.MODE != 'fiscal-admission' && env.MODE != 'marketstack'
+        if: env.MODE != 'fiscal-admission' && env.MODE != 'marketstack' && env.MODE != 'guthaben'
         run: |
           set -euo pipefail
           node scripts/firecrawl/europe-close-fill.mjs --dry-run --mode="$MODE" --tickers="$TICKERS" --scope="$SCOPE" --budget="$BUDGET" --monthly-cap="$MONTHLY_CAP"
       # Dasselbe fuer den Fiscal-Preisweg (fiscal-admission und Wochenstand): XETR-Kalenderbindung und Freigabe-Tor der
       # Veroeffentlichung ohne neue Titel; scheitert es, wuerde der Fiscal-Schritt erst nach dem Abruf scheitern.
       - name: Plan Fiscal-Preisweg (Vorpruefung ohne Anbieter)
-        if: env.MODE != 'sample' && env.MODE != 'marketstack'
+        if: env.MODE != 'sample' && env.MODE != 'marketstack' && env.MODE != 'guthaben'
         run: |
           set -euo pipefail
           if [ "$MODE" = "fiscal-admission" ]; then kind=admission; else kind=refresh; fi
@@ -174,7 +180,7 @@ jobs:
       # Marketstack anfragen; ein Titel, den Marketstack liefert, wird dort aufgenommen bzw. sofort umgeschaltet.
       - name: Marketstack-Pruefung (Fiscal-Titel, fehlende Indexmitglieder)
         id: marketstack
-        if: env.DRY_RUN != 'true' && env.MODE != 'sample' && env.MODE != 'marketstack'
+        if: env.DRY_RUN != 'true' && env.MODE != 'sample' && env.MODE != 'marketstack' && env.MODE != 'guthaben'
         env:
           MARKETSTACK_API_KEY: ${{ secrets.MARKETSTACK_API_KEY }}
         run: |
@@ -190,7 +196,7 @@ jobs:
         run: rm -rf -- "${RUNNER_TEMP}/vu-fiscal-ms-private"
       - name: Abruf, Umrechnung und Neubau der Veroeffentlichung
         id: lauf
-        if: env.DRY_RUN != 'true' && env.MODE != 'fiscal-admission' && env.MODE != 'marketstack'
+        if: env.DRY_RUN != 'true' && env.MODE != 'fiscal-admission' && env.MODE != 'marketstack' && env.MODE != 'guthaben'
         env:
           FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
         run: |

@@ -132,3 +132,10 @@ test("Workflow: Tests und Plan vor dem ersten Credit, Schluessel nur aus dem Sec
   assert.equal(POLICY.maxCreditsHardCap, 20000);
   assert.ok(!wf.includes("upload-artifact"));
 });
+
+test("Firecrawl-Guthaben: Felder beider Schreibweisen, unbekannt bleibt null", async () => {
+  const { readBalance } = await import("../../firecrawl/credit-balance.mjs");
+  assert.deepEqual(readBalance({ success: true, data: { remainingCredits: 120, planCredits: 500, billingPeriodEnd: "2027-01-01" } }), { remaining: 120, plan: 500, periodEnd: "2027-01-01" });
+  assert.equal(readBalance({ data: { remaining_credits: 7 } }).remaining, 7);
+  assert.equal(readBalance(null).remaining, null);
+});
