@@ -166,7 +166,7 @@ async function main() {
     try {
       let url = src.url;
       if (!url && src.page) { const html = await shared.req(src.page, { as: "text" }); url = (String(html).match(src.link) || [])[0] || null; if (!url) throw new Error("kein Datei-Link auf der Literaturseite"); }
-      const body = src.format === "xlsx" ? xlsxRows(await shared.req(url, { as: "buffer" })) : await shared.req(url, { as: "text" });
+      const body = src.format === "xlsx" ? xlsxRows(await shared.req(url, { as: "buffer", headers: src.accept ? { accept: src.accept } : {} })) : await shared.req(url, { as: "text", headers: src.accept ? { accept: src.accept } : {} });
       const n0 = eptSri.size; for (const [isin, v] of readEptSri(body, src)) if (!eptSri.has(isin)) eptSri.set(isin, v);
       console.log(`EPT/EMT ${src.id}: ${eptSri.size - n0} ISINs mit SRI`);
     }
