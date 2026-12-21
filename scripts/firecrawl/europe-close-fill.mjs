@@ -93,6 +93,7 @@ export const UNRECORDED_FAILED_RUNS = Object.freeze([
   Object.freeze({ runId: "50644541690", at: "2026-12-20T15:33:56Z", mode: "incremental", credits: 277, failure: "BLOCKED_SHARE_LIMIT_EXCEEDED:125>37" }),
   // Abruf erfolgreich (191 Fuell- und 5 Preisweg-Credits), die Pruefung gegen die Uhr scheiterte am Test, nichts committet.
   Object.freeze({ runId: "50874077643", at: "2026-12-21T19:17:25Z", mode: "incremental", credits: 196, failure: "VERIFY_FAILED_AFTER_FETCH" }),
+  Object.freeze({ runId: "50890270566", at: "2026-12-21T20:30:00Z", mode: "incremental", credits: 196, failure: "VERIFY_FAILED_AFTER_FETCH:FUTURE_CLOSE_IN_CALENDAR" }),
 ]);
 const bump = (o, k, n = 1) => { o[k] = (o[k] || 0) + n; return o; };
 
