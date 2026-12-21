@@ -63,7 +63,7 @@ on:
         required: false
         default: portfolios
         type: choice
-        options: [portfolios, holdout-quant, ema-cluster-dev, ema-cluster-archive, ema-cluster-complete, backtest2-smoke, backtest2, backtest2-survivors, merkmale-smoke, merkmale, merkmale-wf-smoke, merkmale-wf, quant-varianten, quant-monitor, merkmale-trader-smoke, merkmale-trader, merkmale-familie-smoke, merkmale-familie, merkmale-ereignis-smoke, merkmale-ereignis, merkmale-traderwf-smoke, merkmale-traderwf, merkmale-rueckkauf-smoke, merkmale-rueckkauf, merkmale-laufen-smoke, merkmale-laufen, merkmale-laufenwf-smoke, merkmale-laufenwf, merkmale-nachlauf-smoke, merkmale-nachlauf, merkmale-ziel20-smoke, merkmale-ziel20, merkmale-grosssuche-smoke, merkmale-grosssuche, merkmale-konzentriert-smoke, merkmale-konzentriert, merkmale-monatslauf-smoke, merkmale-monatslauf, merkmale-quantstufen-smoke, merkmale-quantstufen, merkmale-mom2-smoke, merkmale-mom2-final, merkmale-ki-smoke, merkmale-ki, merkmale-bausteine, merkmale-universen, merkmale-treffer, merkmale-elliott, elliott-depot, elliott-lernrunde, elliott-ki]
+        options: [portfolios, holdout-quant, ema-cluster-dev, ema-cluster-archive, ema-cluster-complete, backtest2-smoke, backtest2, backtest2-survivors, merkmale-smoke, merkmale, merkmale-wf-smoke, merkmale-wf, quant-varianten, quant-monitor, merkmale-trader-smoke, merkmale-trader, merkmale-familie-smoke, merkmale-familie, merkmale-ereignis-smoke, merkmale-ereignis, merkmale-traderwf-smoke, merkmale-traderwf, merkmale-rueckkauf-smoke, merkmale-rueckkauf, merkmale-laufen-smoke, merkmale-laufen, merkmale-laufenwf-smoke, merkmale-laufenwf, merkmale-nachlauf-smoke, merkmale-nachlauf, merkmale-ziel20-smoke, merkmale-ziel20, merkmale-grosssuche-smoke, merkmale-grosssuche, merkmale-konzentriert-smoke, merkmale-konzentriert, merkmale-monatslauf-smoke, merkmale-monatslauf, merkmale-quantstufen-smoke, merkmale-quantstufen, merkmale-mom2-smoke, merkmale-mom2-final, merkmale-ki-smoke, merkmale-ki, merkmale-bausteine, merkmale-universen, merkmale-treffer, merkmale-elliott, elliott-depot, elliott-lernrunde, elliott-ki, elliott-ki2, elliott-ki3]
       ema_archive_metadata: {description: 'EMA-Archiv/Vervollstaendigung: Pruefsummen und verschluesselte Dateischluessel, keine Klartextschluessel', required: false, default: '', type: string}
       reviewer_public_key_b64: {description: 'portfolio: Nur holdout-quant: oeffentlicher RSA-Schluessel (PEM, base64 in einer Zeile) der Steuerung', required: false, default: '', type: string}
       phase: {description: 'labor: dev, test, holdout, qi-smoke oder qi (Studie Qualitaet + Insider)', required: false, default: dev}
@@ -271,7 +271,7 @@ jobs:
             printf '%s' "$REVIEWER_B64" | base64 -d > "$RUNNER_TEMP/holdout/reviewer.pem"
             openssl pkey -pubin -in "$RUNNER_TEMP/holdout/reviewer.pem" -noout || { echo "REVIEWER_KEY_NOT_A_PUBLIC_KEY"; exit 2; }
           fi
-          case "${IN_MODE:-}" in ema-cluster-dev|ema-cluster-archive|ema-cluster-complete|backtest2-smoke|backtest2|backtest2-survivors|merkmale-smoke|merkmale|merkmale-wf-smoke|merkmale-wf|merkmale-trader-smoke|merkmale-trader|merkmale-familie-smoke|merkmale-familie|merkmale-ereignis-smoke|merkmale-ereignis|merkmale-traderwf-smoke|merkmale-traderwf|merkmale-rueckkauf-smoke|merkmale-rueckkauf|merkmale-laufen-smoke|merkmale-laufen|merkmale-laufenwf-smoke|merkmale-laufenwf|merkmale-nachlauf-smoke|merkmale-nachlauf|merkmale-ziel20-smoke|merkmale-ziel20|merkmale-grosssuche-smoke|merkmale-grosssuche|merkmale-konzentriert-smoke|merkmale-konzentriert|merkmale-monatslauf-smoke|merkmale-monatslauf|merkmale-quantstufen-smoke|merkmale-quantstufen|merkmale-mom2-smoke|merkmale-mom2-final|merkmale-ki-smoke|merkmale-ki|merkmale-bausteine|merkmale-universen|merkmale-treffer|merkmale-elliott|elliott-depot|elliott-lernrunde|elliott-ki) m="$IN_MODE";; esac
+          case "${IN_MODE:-}" in ema-cluster-dev|ema-cluster-archive|ema-cluster-complete|backtest2-smoke|backtest2|backtest2-survivors|merkmale-smoke|merkmale|merkmale-wf-smoke|merkmale-wf|merkmale-trader-smoke|merkmale-trader|merkmale-familie-smoke|merkmale-familie|merkmale-ereignis-smoke|merkmale-ereignis|merkmale-traderwf-smoke|merkmale-traderwf|merkmale-rueckkauf-smoke|merkmale-rueckkauf|merkmale-laufen-smoke|merkmale-laufen|merkmale-laufenwf-smoke|merkmale-laufenwf|merkmale-nachlauf-smoke|merkmale-nachlauf|merkmale-ziel20-smoke|merkmale-ziel20|merkmale-grosssuche-smoke|merkmale-grosssuche|merkmale-konzentriert-smoke|merkmale-konzentriert|merkmale-monatslauf-smoke|merkmale-monatslauf|merkmale-quantstufen-smoke|merkmale-quantstufen|merkmale-mom2-smoke|merkmale-mom2-final|merkmale-ki-smoke|merkmale-ki|merkmale-bausteine|merkmale-universen|merkmale-treffer|merkmale-elliott|elliott-depot|elliott-lernrunde|elliott-ki|elliott-ki2|elliott-ki3) m="$IN_MODE";; esac
           echo "mode=${m:-portfolios}" >> "$GITHUB_OUTPUT"
           echo "Modus: ${m:-portfolios}"
 
@@ -434,6 +434,45 @@ jobs:
           set -euo pipefail
           X="$RUNNER_TEMP/elliott-depot"; mkdir -p "$X/upload"
           node scripts/technical/elliott-topdown/depot-delisted-export.mjs --delisted-dir "$DELISTED_DIR" --out "$X/delisted"
+          if [ "$MODE" = elliott-ki3 ]; then
+            # Gegenprobe zur lernenden Elliott-Engine (Owner 21.12.2026), vorab festgelegt. Elliott trägt eigene Information, wenn
+            # (a) struktur (nur Elliott ohne Alter und Größe der ersten Welle) im Prüfzeitraum SPY und das gleich gewichtete Universum schlägt
+            # und im gesperrten Zeitraum nicht unter dem Universum liegt, (b) nur-elliott den Nachbau aus Alter/Wachstum/Abstand/Schwankung
+            # (proxy) um ≥ 2 Pp. p. a. schlägt und (c) auf dem Nasdaq-100 nur-elliott nicht unter proxy liegt.
+            node --max-old-space-size=8192 scripts/technical/ki-engine/elliott-merkmale.mjs --out "$X/em" --step 2 --workers "$(nproc)" \
+              --pit scripts/technical/elliott-topdown/data/sp500-pit.csv --extra-dir "$X/delisted"
+            node --max-old-space-size=8192 scripts/technical/ki-engine/elliott-merkmale.mjs --out "$X/em-ndx" --step 2 --workers "$(nproc)" --index NDX
+            for v in proxy struktur nur-elliott-h26 ndx-nur-elliott ndx-proxy; do
+              u=(--pit scripts/technical/elliott-topdown/data/sp500-pit.csv --extra-dir "$X/delisted"); e="$X/em"
+              case "$v" in ndx-*) u=(--index NDX); e="$X/em-ndx";; esac
+              case "$v" in
+                proxy|ndx-proxy) o=(--proxy --nur alter,wAll,ddAll,vol52);;
+                struktur) o=(--elliott-dir "$e" --nur 'e*' --ohne eAge,eW1);;
+                nur-elliott-h26) o=(--elliott-dir "$e" --nur-elliott --horizont 26);;
+                ndx-nur-elliott) o=(--elliott-dir "$e" --nur-elliott);;
+              esac
+              node --max-old-space-size=12288 scripts/technical/ki-engine/research.mjs --out "$X/ki3-$v" --trees 120 "${u[@]}" "${o[@]}" > "$X/ki3-$v.log"
+              cp "$X/ki3-$v/ki-forschung.json" "$X/upload/ki3-$v.json"
+              node -e 'const o=require(process.argv[1]);const y=(e)=>JSON.stringify(e.jahre);console.log("KI3",process.argv[2],JSON.stringify(o.zehntelPruefjahre.map(z=>z.ueberrenditeProzent)),JSON.stringify(o.zehntelGesperrt.map(z=>z.ueberrenditeProzent)));for(const [k,e] of Object.entries(o.depotPruefjahre))console.log("KI3",process.argv[2],"pruef",k,e.cagr,e.maxVerlust,y(e));for(const [k,e] of Object.entries(o.depotGesperrt))console.log("KI3",process.argv[2],"gesperrt",k,e.cagr,e.maxVerlust);console.log("KI3",process.argv[2],"gewicht",JSON.stringify(o.merkmalsGewicht.slice(0,10)))' "$X/ki3-$v/ki-forschung.json" "$v"
+            done
+            rm -rf "$X/em" "$X/em-ndx" "$X/delisted" "$RUNNER_TEMP/priv" "$RUNNER_TEMP/canonical-history"; exit 0
+          fi
+          if [ "$MODE" = elliott-ki2 ]; then
+            # Lernende Elliott-Engine, Forschung (Owner 21.12.2026): dieselbe KI wie elliott-ki, zusätzlich die Elliott-Geometrie jeder Aktie
+            # und Woche (elliott-merkmale.mjs). Vorab festgelegt: basis (ohne Elliott), elliott (basis + Elliott), nur-elliott.
+            # Erfolg: elliott schlägt basis im Prüfzeitraum um ≥ 1 Pp. p. a. im Depot, mit höherem oberstem Zehntel, in der Mehrzahl der Jahre
+            # und im gesperrten Zeitraum nicht schlechter.
+            node --max-old-space-size=8192 scripts/technical/ki-engine/elliott-merkmale.mjs --out "$X/em" --step 2 --workers "$(nproc)" \
+              --pit scripts/technical/elliott-topdown/data/sp500-pit.csv --extra-dir "$X/delisted"
+            for v in basis elliott nur-elliott; do
+              o=(); case "$v" in elliott) o=(--elliott-dir "$X/em");; nur-elliott) o=(--elliott-dir "$X/em" --nur-elliott);; esac
+              node --max-old-space-size=12288 scripts/technical/ki-engine/research.mjs --out "$X/ki2-$v" --trees 120 \
+                --pit scripts/technical/elliott-topdown/data/sp500-pit.csv --extra-dir "$X/delisted" "${o[@]}" > "$X/ki2-$v.log"
+              cp "$X/ki2-$v/ki-forschung.json" "$X/upload/ki2-$v.json"
+              node -e 'const o=require(process.argv[1]);const y=(e)=>JSON.stringify(e.jahre);console.log("KI2",process.argv[2],JSON.stringify(o.zehntelPruefjahre.map(z=>z.ueberrenditeProzent)),JSON.stringify(o.zehntelGesperrt.map(z=>z.ueberrenditeProzent)));for(const [k,e] of Object.entries(o.depotPruefjahre))console.log("KI2",process.argv[2],"pruef",k,e.cagr,e.maxVerlust,y(e));for(const [k,e] of Object.entries(o.depotGesperrt))console.log("KI2",process.argv[2],"gesperrt",k,e.cagr,e.maxVerlust);console.log("KI2",process.argv[2],"gewicht",JSON.stringify(o.merkmalsGewicht.slice(0,15)))' "$X/ki2-$v/ki-forschung.json" "$v"
+            done
+            rm -rf "$X/em" "$X/delisted" "$RUNNER_TEMP/priv" "$RUNNER_TEMP/canonical-history"; exit 0
+          fi
           if [ "$MODE" = elliott-ki ]; then
             # Technical KI-Engine, Forschung (Owner 30.11.2026): Gradient Boosting über alle Wochenmerkmale, walk-forward, letzte 52 Wochen gesperrt;
             # S&P 500 zum Zeitpunkt mit delisteten Titeln. Drei vorab festgelegte Varianten (Basis, ohne Marktlage, Ziel je Schwankung ohne Marktlage).
