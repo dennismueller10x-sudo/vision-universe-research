@@ -24,7 +24,8 @@ function fixture() {
 }
 const inhalt = (t, id, extra = {}) => ({ ...JSON.parse(readFileSync(join(ROOT, "aktie", "reel-content", "AMZN.json"), "utf8")), ticker: t, securityId: id, stand: "2026-12-21", datenstand: "2026-09-30",
   segmente: { gj: 2025, einheit: "Mrd. €", items: [{ name: "Eins", icon: "box", umsatz: 6, text: "Erste Sparte mit 6 Mrd. €." }, { name: "Zwei", icon: "box", umsatz: 4, text: "Zweite Sparte mit 4 Mrd. €." }] },
-  geldquellen: undefined, zuletzt: undefined, schaetzfrage: undefined, ...extra });
+  geldquellen: undefined, schaetzfrage: undefined,
+  zuletzt: [{ datum: "2026-11-05", art: "ergebnis", text: "Die Firma meldet die Zahlen zum dritten Quartal 2026.", beleg: [0] }], ...extra });
 
 test("RE-1 Kürzel mit Börsensuffix sind gültig, US-Kürzel unverändert", () => {
   const c = inhalt("SAP.DE", "ref_SAP_DE_XETR");
@@ -50,6 +51,8 @@ test("RE-3 Prüfung: securityId, Euro-Einheit, Sparten-Summe gegen Fiscal.ai, Da
     assert.ok(check("AAA.DE", { ...f, kat }).some((e) => /securityId/.test(e)));
     w(inhalt("AAA.DE", "ref_AAA_DE_XETR", { segmente: { ...inhalt("X", "y").segmente, einheit: "Mrd. $" } }));
     assert.ok(check("AAA.DE", { ...f, kat }).some((e) => /Mrd\. €/.test(e)));
+    w(inhalt("AAA.DE", "ref_AAA_DE_XETR", { burggraben: undefined, zuletzt: undefined }));
+    assert.deepEqual(check("AAA.DE", { ...f, kat }).filter((e) => /vollständig/.test(e)).length, 2, "Burggraben und Zuletzt sind Pflicht");
     w(inhalt("BBB.DE", "ref_BBB_DE_XETR"));
     assert.ok(check("BBB.DE", { ...f, kat }).some((e) => /Sparten-Umsätze/.test(e)), "10 Mrd. € Sparten gegen 2 Mrd. € Konzern");
     w(inhalt("BBB.DE", "ref_BBB_DE_XETR", { segmente: { ...inhalt("X", "y").segmente, ohneSummenabgleich: "Versicherer: Sparten nach Beiträgen, Konzern nach IFRS-Umsatz." } }));

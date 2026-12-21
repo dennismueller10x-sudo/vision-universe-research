@@ -24,8 +24,10 @@
   var setReg = function (b) { REG = regionOf(b); CUR = REG === 'EUROPE' ? 'EUR' : 'USD'; };
   var regIds = function () { var a = []; for (var z = 0; z < N; z++) if ((REG === 'EUROPE') === isEU(z)) a.push(z); return a; };
   var country = function (c) { return EUB && EUB.countries && EUB.countries[c] || c || ''; };
-  /* Gruppe einer Zeile: Sektor (US und Europa, dieselbe SIC-Zuordnung); nur Europa-Zeilen ohne Sektor zeigen das Börsenland */
-  var secName = function (i) { return D.sectors[C.sec[i]] || (isEU(i) ? country(C.co[i]) : ''); };
+  /* Gruppe einer Zeile: Sektor (US und Europa, dieselbe SIC-Zuordnung, discover/data/europe/classification.json); Europa-Zeilen
+     ohne Sektor gruppieren nach Börsenland. Angezeigt wird bei Europa „Sektor · Börsenland“. */
+  var grpName = function (i) { return D.sectors[C.sec[i]] || (isEU(i) ? country(C.co[i]) : ''); };
+  var secName = function (i) { return isEU(i) ? (C.sec[i] && D.sectors[C.sec[i]] ? D.sectors[C.sec[i]] + ' · ' : '') + country(C.co[i]) : D.sectors[C.sec[i]] || ''; };
   var asOfReg = function () { return REG === 'EUROPE' && EUB.asOf ? EUB.asOf : D.asOf; };
   var APP = 'https://research.visionuniverse.de';
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -135,7 +137,7 @@
     else if (r.b.indexOf('land:') === 0) { for (var e2 = 0; e2 < N; e2++) if (isEU(e2) && C.co[e2] === r.b.slice(5)) ids.push(e2); }
     else if (r.b.indexOf('list:') === 0) (LISTS[r.b.slice(5)] || { symbols: [] }).symbols.forEach(function (s) { ids.push(IDX[s]); });
     else if (r.b === 'wl') watchlist().forEach(function (s) { ids.push(IDX[s]); });
-    else if (r.b.indexOf('sec:') === 0) { for (var j = 0; j < N; j++) if (C.sec[j] === r.b.slice(4)) ids.push(j); }
+    else if (r.b.indexOf('sec:') === 0) { for (var j = 0; j < N; j++) if (!isEU(j) && C.sec[j] === r.b.slice(4)) ids.push(j); } /* Sektor-Grundmenge rechnet in Dollar (US) */
     else for (var i = 0; i < N; i++) if (r.b === 'all' ? !isEU(i) : (C.idx[i] || []).indexOf(r.b) >= 0) ids.push(i);
     var base = ids.length;
     r.f.forEach(function (c) {
@@ -231,13 +233,16 @@
   }
 
   /* Europa: Herkunft der Zahlen und was fehlt (Methodik-Seite) */
-  var EU_DEF = { divYield: 'Gezahlte Dividenden des letzten Geschäftsjahres (Fiscal.ai, in Euro) / Börsenwert heute.', mcap: 'Kurs in Euro × ausstehende Aktien laut letztem Geschäftsbericht.',
+  var EU_DEF = { rsPct: 'Rang der Kursstärke gegenüber dem DAX (ETF EXS1) über 3, 6 und 12 Monate im europäischen Universum, 0 bis 100.', rsi14: 'RSI nach Wilder, 14 Tage, Tagesschluss in Euro.',
+    fQuality: 'Quant-Faktor Qualität, 0 bis 100 (Quant Europa, Rang im europäischen Universum).', divYield: 'Gezahlte Dividenden des letzten Geschäftsjahres (Fiscal.ai, in Euro) / Börsenwert heute.', mcap: 'Kurs in Euro × ausstehende Aktien laut letztem Geschäftsbericht.',
     repAgo: 'Für europäische Aktien liegen noch keine Meldetermine vor.', divYrs: 'Für europäische Aktien liegt noch keine Dividendenhistorie vor.', divGr: 'Für europäische Aktien liegt noch keine Dividendenhistorie vor.' };
   function euData() {
     var fa = EUB.fundamentalsAsOf ? ', Stand ' + dateDe(EUB.fundamentalsAsOf) : '';
     return 'Kurse: Tagesschluss vom ' + dateDe(asOfReg()) + ' in Euro; Notierungen in anderer Währung mit EZB-Referenzkursen umgerechnet. Geschäftszahlen: Fiscal.ai (Geschäftsberichte der Unternehmen)' + fa +
       '. Beträge in der Berichtswährung des Unternehmens werden mit EZB-Referenzkursen in Euro umgerechnet (Umsatz, Gewinn, Cashflow zum Durchschnitt des Zeitraums, Bilanzwerte zum Stichtag); Wachstumsraten in Euro enthalten den Wechselkurseffekt. ' +
-      'Gruppiert wird nach Börsenland, weil für Europa noch kein Sektor vorliegt. Für europäische Aktien gibt es noch keine Quant-Faktoren, keinen RSI, keine relative Stärke, keine Wochen- und Jahresanfangswerte, keine Dividendenhistorie und keine Meldetermine: dort steht ein Strich. ' +
+      'Gruppiert wird nach Börsenland: ein Sektor liegt für Europa nur bei Banken, Versicherern, Kapitalmarkt, Immobilien und Versorgern vor (Berichtsvorlage von Fiscal.ai). ' +
+      'Quant-Faktoren aus Quant Europa (Rang im europäischen Universum, nicht im Branchenvergleich). RSI, Woche und laufendes Jahr auf den Tagesschlüssen in Euro. Relative Stärke: Rang 0 bis 100 im europäischen Universum, gemessen gegen den DAX (ETF EXS1) über 3, 6 und 12 Monate, dieselbe Rechnung wie bei US-Aktien gegen den S&P 500. ' +
+      'Für europäische Aktien gibt es noch keine Dividendenhistorie und keine Meldetermine: dort steht ein Strich. ' +
       (EUB.dax ? 'Vergleich mit dem DAX: Kursentwicklung des ETF iShares Core DAX UCITS ETF (EXS1, Xetra) bis ' + dateDe(EUB.dax.asOf) + ', derselbe Wert wie auf der Aktienseite; der ETF bildet den DAX ab, ein lizenzierter Indexstand wird nicht verwendet. '
         : 'Vergleich mit dem DAX: ersatzweise Median der DAX-Mitglieder im Datenstand, kein Indexstand (Indexstände sind lizenzierte Daten; der Vergleichswert über den ETF EXS1 liegt noch nicht vor). ') +
       'Ein Strich bedeutet: Für diese Kennzahl liegt kein belastbarer Wert vor; es wird nichts geschätzt.';
@@ -289,7 +294,7 @@
     if (has('chart') && rows.length > 1) {
       var top = rows.filter(function (i) { return C[sf][i] != null; }).slice(0, 12), mx = Math.max.apply(null, top.map(function (i) { return Math.abs(C[sf][i]); })) || 1;
       var bars = top.map(function (i) { var v = C[sf][i]; return '<div class="br"><span class="bn">' + link(i, esc(C.s[i])) + '</span><span class="bt"><i class="' + (v < 0 ? 'neg' : '') + '" style="width:' + (Math.abs(v) / mx * 100).toFixed(1) + '%"></i></span><span class="bv">' + fmt(sf, v, i) + '</span></div>'; }).join('');
-      var sec = {}; rows.forEach(function (i) { var s = secName(i) || 'Sonstige'; sec[s] = (sec[s] || 0) + 1; });
+      var sec = {}; rows.forEach(function (i) { var s = grpName(i) || 'Sonstige'; sec[s] = (sec[s] || 0) + 1; });
       var sl = Object.keys(sec).sort(function (a, b) { return sec[b] - sec[a]; }).slice(0, 8), smx = sec[sl[0]];
       var secs = sl.map(function (s) { return '<div class="br"><span class="bn w">' + esc(s) + '</span><span class="bt"><i class="ink" style="width:' + (sec[s] / smx * 100).toFixed(1) + '%"></i></span><span class="bv">' + sec[s] + '</span></div>'; }).join('');
       var pair = r.c.indexOf('pe1y') >= 0 || r.c.indexOf('dpe') >= 0 ? ['pe', 'pe1y'] : r.c.indexOf('ps1y') >= 0 || r.c.indexOf('dps') >= 0 ? ['ps', 'ps1y'] : null, second;
@@ -348,7 +353,7 @@
   }
   window.addEventListener('resize', fit);
 
-  window.VUR = { F: F, C: C, D: D, run: run, isEU: isEU, region: function () { return REG; }, nUS: NUS, countries: EUB ? EUB.countries : {}, euIndexes: Object.keys(EU_IDX), secName: secName, enc: enc, dec: dec, fmt: fmt, limit: limit, nf: nf, ruleText: ruleText, baseLabel: baseLabel, dateDe: dateDe, watchlist: watchlist, store: store,
+  window.VUR = { F: F, C: C, D: D, run: run, isEU: isEU, region: function () { return REG; }, nUS: NUS, countries: EUB ? EUB.countries : {}, euIndexes: Object.keys(EU_IDX), secName: secName, grpName: grpName, enc: enc, dec: dec, fmt: fmt, limit: limit, nf: nf, ruleText: ruleText, baseLabel: baseLabel, dateDe: dateDe, watchlist: watchlist, store: store,
     names: NAMES, loadProfiles: function (r) { return loadProfiles(r, run(r)); }, facts: facts, dayDe: dayDe, html: function () { return lastHtml; }, number: function () { [].forEach.call(document.querySelectorAll('#pdf .pn'), function (e, i, a) { e.textContent = (i + 1) + ' / ' + a.length; }); },
     pdf: function (r) { cur = r; res = run(r); renderPdf(); return res; } };
 })();

@@ -169,7 +169,7 @@ Alles frei lesbar und für Google und KI-Suchen gebaut (statisches HTML, `NewsAr
    Vergleich mit dem DAX über den ETF-Proxy EXS1 (`discover/data/europe/benchmark/dax.json`, dieselbe Rechnung und Reihe wie die
    Aktienseite, „Gegenüber dem DAX … in 12 Monaten“). Nur solange `dax.json` fehlt: DAX-Werte bzw. nationaler Leitindex als gleich
    gewichteter Durchschnitt, ausdrücklich nicht der Indexstand. Die Datenbox zeigt Euro und schreibt, was fehlt. Themenkandidaten für Europa:
-   `node products/insights/themen.mjs --europa` (DAX und MDAX zuerst). **Rotation (21.12.2026):** etwa jeder dritte Artikel betrifft eine deutsche oder europäische Aktie: `node products/insights/themen.mjs --rotation` meldet einen Europa-Lauf, wenn keiner der letzten zwei Artikel (Datum und Uhrzeit) eine Europa-Aktie hatte (`products/insights/rotation.mjs`, Skill `insights-tageslauf` Schritt 2). App-Screens (`screens.mjs`) nimmt der Lauf für Europa nur auf, wenn die Aktienseite die Aktie zeigt; sonst bleibt der Artikel ohne App-Screens dieser Aktie (IN-7).
+   `node products/insights/themen.mjs --europa` (DAX und MDAX zuerst). **Rotation (21.12.2026):** etwa jeder dritte Artikel betrifft eine deutsche oder europäische Aktie: `node products/insights/themen.mjs --rotation` meldet einen Europa-Lauf, wenn keiner der letzten zwei Artikel (Datum und Uhrzeit) eine Europa-Aktie hatte (`products/insights/rotation.mjs`, Skill `insights-tageslauf` Schritt 2). App-Screens (`screens.mjs`) nimmt der Lauf für Europa nur auf, wenn die Aktienseite die Aktie zeigt; sonst bleibt der Artikel ohne App-Screens dieser Aktie (IN-7). **Folgeaufgabe (Owner 21.12.2026):** Diese Ausnahme gilt nur als Übergang. Sobald `/aktie/` Europa-Aktien zeigt, bekommen Europa-Artikel App-Screens wie US-Artikel: Ausnahme in `screens.mjs` und in Test IN-7 (`products/insights/tests/insights.test.mjs`) entfernen.
 4. **Bilder mit Bezug statt Symbolbild** (Owner 09.11.2026): offizielles Pressematerial des Unternehmens oder Produkts
    (Pressefotos, Artwork, Screenshots aus Presseseiten) mit Bildnachweis `quelle` („Bild: Rockstar Games“), sonst eigene
    App-Screens; KI-Bilder nur, wenn es nichts Echtes gibt (`ki: true`, Hinweis „KI-Bild“). Keine Fotos von Privatpersonen.
@@ -646,9 +646,11 @@ Kürzel mit Börsensuffix wie in Insights und der Watchlist (`SAP.DE`, `AIR.PA`)
 (`ref_SAP_DE_XETR`). Verzeichnis `aktie/reel-content/europa/index.json`: `tickers` (Kürzel → Stand) wie das US-Verzeichnis und `securityIds`
 (securityId → Kürzel); die Aktienseite findet eine Europa-Aktie so über das Kürzel oder die securityId. Eigener Ordner, damit die
 SEC-Werkzeuge (`reel-queue --veraltet`, `reel-check`, `reel-fakten`, `reel-klassen`) die Dateien nicht als „ohne Aktie“ aufräumen.
-Beträge in Euro (`segmente.einheit` „Mrd. €“ oder „Mio. €“), Prüfung gegen die Fiscal.ai-Zahlen der Europa-Aktiendatei
-(`node products/aktie/producer/reel-europa.mjs --check`, Sparten-Summe ±6 %; Banken und Versicherer mit abweichender Abgrenzung
-nennen den Grund in `segmente.ohneSummenabgleich`), Warteschlange `--plan` (DAX, dann MDAX, TecDAX, SDAX, EURO STOXX 50, je Gruppe
+Europa-Dateien sind so vollständig wie US-Dateien (Owner 21.12.2026: Europa wie eine neu aufgenommene US-Aktie, ohne Sonderregeln):
+`geschaeft`, `segmente`, `burggraben` und `zuletzt` sind Pflicht; liegen nur Neunmonatszahlen vor, kommen die Sparten aus dem letzten
+vollen Geschäftsjahr. Beträge in der Berichtswährung (`segmente.einheit` „Mrd. €“/„Mio. €“, bei Dollar-Berichtern wie QIAGEN „Mrd. $“),
+Prüfung gegen die Fiscal.ai-Zahlen der Europa-Aktiendatei (`node products/aktie/producer/reel-europa.mjs --check`, Sparten-Summe ±2 %
+wie US; Banken, Versicherer und Sparten vor Konsolidierung nennen den Grund in `segmente.ohneSummenabgleich`), Warteschlange `--plan` (DAX, dann MDAX, TecDAX, SDAX, EURO STOXX 50, je Gruppe
 nach Börsenwert), Aktualität `--veraltet` (neues Geschäftsjahr, Quartal seit 60 Tagen, älter als 4 Monate; läuft in
 `reel-queue.mjs --veraltet --json` unter `europa` mit), Verzeichnis `--index`. Test `products/aktie/tests/reel-europa.test.mjs`.
 
