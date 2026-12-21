@@ -80,7 +80,7 @@ const shiftDays = (date, days) => new Date(Date.parse(date + "T00:00:00Z") + day
  * Quant Europa und den Supertrader-Schattenlauf (scripts/supertrader/source-faithful/research/europe-shadow-run.mjs).
  * Rueckgabe: { titles: [{security, listing, row, points, raw, alreadyAdjusted, sessions, verdict}], benchmark }.
  */
-export async function loadEuropeTitles({ root = ROOT_DEFAULT, now = new Date().toISOString() } = {}) {
+export async function loadEuropeTitles({ root = ROOT_DEFAULT, now = new Date().toISOString(), fxRoot = null } = {}) {
   const Core = require(join(root, "core/europe-market-data.js"));
   const SessionProof = require(join(root, "core/europe-session-proof.js"));
   const Calendar = require(join(root, "core/europe-exchange-calendar.js"));
@@ -100,7 +100,7 @@ export async function loadEuropeTitles({ root = ROOT_DEFAULT, now = new Date().t
       return data;
     } });
   const benchmark = loadBenchmark(root, manifest);
-  const fx = fxLayer(root);
+  const fx = fxLayer(fxRoot || root);
   const nowMs = Date.parse(now);
   const titles = [];
   for (const security of catalog.securities) {
@@ -146,15 +146,53 @@ export function lastPrice(fx, points, currency) {
   return out;
 }
 
+/* Rohwerte, die bei fehlendem TTM-Wert aus dem juengsten bekannten Geschaeftsjahr kommen duerfen
+   (Steuerung 21.12.2026). Wachstum und Veraenderung nicht: sie messen schon Geschaeftsjahre, und
+   revenueGrowthTtmYoy (Quartalsreihe) bliebe sonst nur eine zweite Zaehlung des Jahreswachstums. */
+export const FY_FILL = Object.freeze(["roicTtm", "operatingMarginTtm", "grossProfitabilityTtm", "fcfMarginTtm", "roaTtm",
+  "fcfYield", "earningsYield", "bookToMarket", "salesYield", "ebitdaYield", "pretaxEarningsYield", "cashFlowYield", "dividendYield",
+  "roeTtm", "pretaxRoaTtm", "cashReturnOnAssets", "netMarginTtm", "ocfMarginTtm", "dividendCoverageByOcf"]);
+
+/* Boersenwert = letzter Schluss x verwaesserte durchschnittliche Aktienzahl des juengsten bekannten Geschaeftsjahres,
+   in der Berichtswaehrung der Geschaeftszahlen. Umrechnung ueber den zentralen FX-Layer (beide Waehrungen ueber Euro,
+   Kurs des Schlusstages). Ausnahme: Berichtswaehrung USD bei einer Notierung in anderer Waehrung (20-F-Berichterstatter wie
+   BP) - die gemeldete Aktienzahl kann dort in ADS-Einheiten stehen (BP: 2,65 Mrd. statt rund 16 Mrd. Stammaktien), ein
+   Verhaeltnis ist nicht belegt. Dann kein Boersenwert (REPORTING_CURRENCY_MISMATCH), Bewertung bleibt mit Grund leer. */
+export function marketCapFor(fx, price, shares, reportingCurrency) {
+  const none = (reason) => ({ value: null, reason });
+  if (!shares || !(shares.value > 0)) return none("NO_SHARE_COUNT");
+  if (!price || typeof price.close !== "number" || !(price.close > 0)) return none("NO_PRICE");
+  const rep = String(reportingCurrency || "").toUpperCase();
+  if (!/^[A-Z]{3}$/.test(rep)) return none("NO_REPORTING_CURRENCY");
+  const listing = String(price.currency || "").toUpperCase();
+  if (rep === "USD" && listing !== "USD") return none("REPORTING_CURRENCY_MISMATCH");
+  let close = null;
+  if (listing === rep) close = price.close;
+  else if (listing === "GBX" && rep === "GBP") close = price.close / 100;
+  else {
+    const eur = (value, cur) => {
+      if (cur === "EUR") return value;
+      const c = fx ? fx.regionSeries([[price.date, value]], cur, "EUROPE") : null;
+      return c && c.available && c.points.length === 1 && Number.isFinite(c.points[0][1]) ? c.points[0][1] : null;
+    };
+    const closeEur = eur(price.close, listing), oneRepEur = eur(1, rep);
+    if (Number.isFinite(closeEur) && Number.isFinite(oneRepEur) && oneRepEur > 0) close = closeEur / oneRepEur;
+  }
+  if (!Number.isFinite(close)) return none("FX_UNAVAILABLE");
+  return { value: close * shares.value, reason: null, currency: rep, priceDate: price.date, shares: shares.value, sharesFy: shares.fy,
+    sharesEnd: shares.end, sharesBasis: shares.basis };
+}
+
 /**
  * Einen Stand bauen (rein bis auf Lesen). Rueckgabe: das Artefakt-Objekt.
  */
-export async function buildEuropeQuant({ root = ROOT_DEFAULT, now = new Date().toISOString() } = {}) {
+export async function buildEuropeQuant({ root = ROOT_DEFAULT, now = new Date().toISOString(), fxRoot = null } = {}) {
   const EuropeQuant = require(join(root, "quant/engines/europe-quant.js"));
   const FundamentalDoc = require(join(root, "quant/engines/europe-fundamental-doc.js"));
   const FundamentalInputs = require(join(root, "quant/engines/fundamental-inputs.js"));
   const contract = JSON.parse(readFileSync(join(root, "quant/methodology/quant-v2.json"), "utf8"));
-  const { titles, benchmark } = await loadEuropeTitles({ root, now });
+  const { titles, benchmark } = await loadEuropeTitles({ root, now, fxRoot });
+  const fx = fxLayer(fxRoot || root);
   const rows = titles.map((t) => t.row);
   for (const t of titles) {
     if (!t.verdict || !t.verdict.eligible) continue;
@@ -182,10 +220,23 @@ export async function buildEuropeQuant({ root = ROOT_DEFAULT, now = new Date().t
     if (!existsSync(path)) return { securityId: t.security.securityId, fundamentals: null, template: null, reportingTemplate: null };
     const file = JSON.parse(readFileSync(path, "utf8"));
     const doc = FundamentalDoc.toConsumerDoc(file, cutoff);
-    const computed = doc ? FundamentalInputs.compute(doc, cutoff, null) : null;
-    if (computed) { computed.marketCap = null; computed.marketCapReason = "NO_PIT_SHARE_COUNT"; }
-    return { securityId: t.security.securityId, fundamentals: computed, template: doc ? FundamentalDoc.templateFor(doc.reportingTemplate) : null,
-      reportingTemplate: doc ? doc.reportingTemplate : null };
+    if (!doc) return { securityId: t.security.securityId, fundamentals: null, template: null, reportingTemplate: null };
+    const cap = marketCapFor(fx, t.row.price, FundamentalDoc.sharesAt(doc, cutoff), doc.currency);
+    const computed = FundamentalInputs.compute(doc, cutoff, cap.value);
+    let fyBasis = null;
+    if (computed) {
+      computed.marketCap = cap.value; computed.marketCapReason = cap.reason; computed.marketCapInfo = cap;
+      /* Geschaeftsjahr statt letzte zwoelf Monate: nur Rohwerte, die auf TTM-Basis fehlen, mit denselben Formeln. */
+      const fyDoc = FundamentalDoc.toFiscalYearDoc(doc, cutoff);
+      const fy = fyDoc ? FundamentalInputs.compute(fyDoc, cutoff, cap.value) : null;
+      if (fy) {
+        const filled = Object.keys(fy.raws).filter((k) => FY_FILL.includes(k) && Number.isFinite(fy.raws[k]) && !Number.isFinite(computed.raws[k])).sort();
+        for (const k of filled) computed.raws[k] = fy.raws[k];
+        if (filled.length) fyBasis = { fiscalYearEnd: fyDoc.fiscalYearEnd, components: filled };
+      }
+    }
+    return { securityId: t.security.securityId, fundamentals: computed, fyBasis, template: FundamentalDoc.templateFor(doc.reportingTemplate),
+      reportingTemplate: doc.reportingTemplate };
   });
   const fundamental = EuropeQuant.rankFundamentals(records, contract);
   rows.forEach((r, i) => {
@@ -193,7 +244,10 @@ export async function buildEuropeQuant({ root = ROOT_DEFAULT, now = new Date().t
     const fundamentalFactors = compactFactors(fundamental[i]);
     r.factors = Object.assign({}, r.factors || {}, fundamentalFactors);
     r.fundamentals = f ? { asOf: f.fundamentalsAsOf, knownFrom: f.availableAt, years: f.annualYears, template: rec.template,
-      reportingTemplate: rec.reportingTemplate } : null;
+      reportingTemplate: rec.reportingTemplate, fiscalYearBasis: rec.fyBasis,
+      marketCap: f.marketCapInfo && f.marketCapInfo.value ? { value: Math.round(f.marketCapInfo.value), currency: f.marketCapInfo.currency,
+        shares: f.marketCapInfo.shares, sharesFy: f.marketCapInfo.sharesFy, sharesEnd: f.marketCapInfo.sharesEnd, sharesBasis: f.marketCapInfo.sharesBasis } : null,
+      marketCapReason: f.marketCapReason || null } : null;
   });
   const scores = EuropeQuant.quantScores(rows.map((r) => r.factors), contract);
   rows.forEach((r, i) => {
@@ -233,11 +287,17 @@ export async function buildEuropeQuant({ root = ROOT_DEFAULT, now = new Date().t
       quantScore: { method: "vu-quant-score-1.0.0", minimumWeight: 0.6 },
       fundamentals: { source: "FISCAL_AI (discover/data/europe/fundamentals, Anzeige-Projektion)", document: FundamentalDoc.VERSION,
         inputs: FundamentalInputs.VERSION, cutoff, lagDays: FundamentalDoc.LAG, assumption: FundamentalDoc.ASSUMPTION_TEXT,
-        templates: FundamentalDoc.TEMPLATE_BY_REPORTING, marketCap: "NO_PIT_SHARE_COUNT (die Projektion fuehrt keine ausstehende Aktienzahl)" } },
+        templates: FundamentalDoc.TEMPLATE_BY_REPORTING,
+        marketCap: "letzter Schluss x verwaesserte durchschnittliche Aktienzahl des juengsten bekannten Geschaeftsjahres (US: ausstehende Aktien), Berichtswaehrung ueber den FX-Layer",
+        fiscalYearFallback: { label: "Geschäftsjahr statt letzte zwölf Monate", components: FY_FILL, filedMinDays: FundamentalDoc.FILED_MIN_DAYS },
+        revenueGrowthTtmYoy: "leer: keine Quartalsreihe; kein Ersatz durch Jahreswachstum (das messen revenueCagr3y und revenueGrowthAcceleration schon)" } },
     benchmark: { id: "DAX", state: benchmark.state, reason: benchmark.reason, proxy: benchmark.proxy ?? null, from: benchmark.from ?? null, to: benchmark.to ?? null },
     asOf,
     counts: { universe: rows.length, eligible: rows.filter((r) => r.eligible).length, withFundamentals: rows.filter((r) => r.fundamentals).length,
-      quantScore: scored.length, quantScoreBands: scoreBands, factors: factorCounts, reasons: reasonCounts, missingComponents, byMic },
+      quantScore: scored.length, quantScoreBands: scoreBands,
+      marketCap: rows.filter((r) => r.fundamentals && r.fundamentals.marketCap).length,
+      marketCapReasons: rows.reduce((a, r) => { const k = r.fundamentals && r.fundamentals.marketCapReason; if (k) a[k] = (a[k] || 0) + 1; return a; }, {}),
+      fiscalYearBasis: rows.filter((r) => r.fundamentals && r.fundamentals.fiscalYearBasis).length, factors: factorCounts, reasons: reasonCounts, missingComponents, byMic },
     rows
   };
 }
@@ -252,12 +312,13 @@ function arg(name, fallback) {
 if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
   const root = resolve(arg("root", ROOT_DEFAULT));
   const out = resolve(arg("out", join(root, "quant/data/product")));
-  const artifact = await buildEuropeQuant({ root, now: arg("now", new Date().toISOString()) });
+  const fxRoot = arg("fx-root", null);
+  const artifact = await buildEuropeQuant({ root, now: arg("now", new Date().toISOString()), fxRoot: fxRoot ? resolve(fxRoot) : null });
   mkdirSync(out, { recursive: true });
   const target = join(out, FILE);
   const bytes = JSON.stringify(artifact) + "\n";
   const before = existsSync(target) ? readFileSync(target, "utf8") : null;
   if (before !== bytes) writeFileSync(target, bytes);
   const c = artifact.counts;
-  console.log(`Quant Europa: ${c.eligible} von ${c.universe} Titeln geeignet; Momentum ${c.factors.momentum}, Risiko ${c.factors.risk}; Geschaeftszahlen ${c.withFundamentals}, Quality ${c.factors.quality}, Growth ${c.factors.growth}, Value ${c.factors.value}, Profitability ${c.factors.profitability}; Quant Score ${c.quantScore} ${JSON.stringify(c.quantScoreBands)}; DAX ${artifact.benchmark.state}${artifact.benchmark.reason ? " (" + artifact.benchmark.reason + ")" : ""}; Gruende ${JSON.stringify(c.reasons)}${before === bytes ? "; unveraendert" : ""}`);
+  console.log(`Quant Europa: ${c.eligible} von ${c.universe} Titeln geeignet; Momentum ${c.factors.momentum}, Risiko ${c.factors.risk}; Geschaeftszahlen ${c.withFundamentals}, Quality ${c.factors.quality}, Growth ${c.factors.growth}, Value ${c.factors.value}, Profitability ${c.factors.profitability}; Boersenwert ${c.marketCap}, Geschaeftsjahr-Basis ${c.fiscalYearBasis}; Quant Score ${c.quantScore} ${JSON.stringify(c.quantScoreBands)}; DAX ${artifact.benchmark.state}${artifact.benchmark.reason ? " (" + artifact.benchmark.reason + ")" : ""}; Gruende ${JSON.stringify(c.reasons)}${before === bytes ? "; unveraendert" : ""}`);
 }

@@ -15,7 +15,7 @@
   var X = global.QX, el = X.el;
   var FILE = "/quant/data/product/europe-quant-v1.json";
   var EU_ID = /^ref_[A-Z0-9_]+_[A-Z0-9]{4}$/;
-  var ASSUMPTION = "Annahme: Geschäftszahlen gelten 60 Tage nach Quartalsende bzw. 120 Tage nach Geschäftsjahresende als veröffentlicht (Fiscal.ai liefert kein Veröffentlichungsdatum).";
+  var ASSUMPTION = "Annahme: Geschäftszahlen gelten 60 Tage nach Quartalsende bzw. 120 Tage nach Geschäftsjahresende als veröffentlicht; nennt Fiscal.ai für ein Geschäftsjahr ein Veröffentlichungsdatum, gilt dieses. Fehlt ein Wert der letzten zwölf Monate, rechnet Quant mit dem letzten veröffentlichten Geschäftsjahr (Geschäftsjahr statt letzte zwölf Monate).";
   var REGION_NOTE = "Scores sind innerhalb der Region berechnet (USA bzw. Europa).";
   var ORDER = ["profitability", "growth", "quality", "momentum", "value", "risk", "revisions"];
   var ASK = { growth: "Ist die Firma gewachsen?", profitability: "Verdient sie gut?", risk: "Wie ruhig ist der Kurs?", momentum: "Lief der Kurs gut?", value: "Wie ist der Preis?", quality: "Sind Bilanz und Gewinn solide?", revisions: "Heben Analysten Schätzungen an?" };
@@ -25,13 +25,17 @@
     risk: "Je ruhiger der Kurs, desto höher der Wert: Schwankung, Schwankung an Verlusttagen, größter Rückgang im Jahr und Beta zum DAX.",
     quality: "Bilanz und Gewinnqualität: Abstand zwischen Gewinn und Zahlungsfluss, Verschuldung, Eigenkapitalquote, Jahre mit positivem freiem Zahlungsfluss, Einbrüche der Marge.",
     growth: "Wachstum von Umsatz, Gewinn je Aktie und freiem Zahlungsfluss über drei Jahre, Margenausweitung und Tempo des Umsatzwachstums.",
-    value: "Preis im Verhältnis zu Gewinn, Zahlungsfluss, Umsatz und Eigenkapital. Braucht einen Börsenwert aus der ausstehenden Aktienzahl.",
+    value: "Preis im Verhältnis zu Gewinn, Zahlungsfluss, Umsatz und Eigenkapital. Braucht einen Börsenwert: letzter Schluss × verwässerte Aktienzahl des letzten Geschäftsjahres.",
     profitability: "Rendite auf das eingesetzte Kapital, Rohertrag je Bilanzsumme, operative Marge, Marge des freien Zahlungsflusses, Rendite auf die Bilanzsumme.",
     revisions: "Veränderung der Analystenschätzungen. Dafür liegen weder für US- noch für europäische Aktien Daten vor."
   };
   var TEMPLATE = { BALANCE_SHEET_FINANCIAL: "Vorlage Banken und Finanzdienstleister", INSURANCE_CARRIER: "Vorlage Versicherer", REAL_ESTATE_TRUST: "Vorlage Immobilien" };
   var MISSING = { INPUT_NOT_MATERIALIZED: "fehlt in den Geschäftszahlen", NO_PIT_SHARE_COUNT: "ohne Börsenwert (keine ausstehende Aktienzahl)",
+    NO_SHARE_COUNT: "ohne Börsenwert (keine Aktienzahl im Geschäftsjahr)", NO_PRICE: "ohne Börsenwert (kein Schlusskurs)",
+    FX_UNAVAILABLE: "ohne Börsenwert (kein Wechselkurs der EZB)", NO_REPORTING_CURRENCY: "ohne Börsenwert (Berichtswährung unbekannt)",
+    REPORTING_CURRENCY_MISMATCH: "ohne Börsenwert (Bericht in US-Dollar, Aktienzahl kann sich auf ADS beziehen)",
     POPULATION_TOO_SMALL: "zu wenige Vergleichswerte (unter 200)", FUNDAMENTALS_UNAVAILABLE: "keine Geschäftszahlen" };
+  var FY_LABEL = "Geschäftsjahr statt letzte zwölf Monate";
   var STATE = { INSUFFICIENT_WEIGHTED_COVERAGE: "Zu wenige Bausteine belegt (nötig sind 60 % des Gewichts).", INSUFFICIENT_COMPONENTS: "Zu wenige Bausteine belegt (nötig sind drei).",
     MANDATORY_COMPONENT_MISSING: "Ein Pflichtbaustein fehlt.", FUNDAMENTALS_UNAVAILABLE: "Für diese Aktie liegen keine Geschäftszahlen vor.",
     BLOCKED_EXTERNAL: "Keine Analystendaten angebunden – wie bei den US-Aktien.", INPUT_NOT_MATERIALIZED: "Kein Baustein belegt." };
@@ -77,8 +81,8 @@
   }
   function tone(f) { return !f || f.state ? "unknown" : f.score >= 75 ? "good" : f.score < 45 ? "bad" : "neutral"; }
   function mark(f) { var t = tone(f); return t === "good" ? "▲" : t === "bad" ? "▼" : t === "neutral" ? "●" : "○"; }
-  function partNote(cid, c) {
-    if (c[1] != null) return "Perzentil " + num(c[1], 0);
+  function partNote(cid, c, fy) {
+    if (c[1] != null) return "Perzentil " + num(c[1], 0) + (fy ? " · " + FY_LABEL : "");
     if (cid === "beta252d" && c[0] == null) return "erscheint mit der DAX-Reihe";
     return MISSING[c[2]] || "nicht verfügbar";
   }
@@ -126,7 +130,7 @@
     return card;
   }
 
-  function factorRow(id, f) {
+  function factorRow(id, f, fyParts) {
     var available = f && !f.state, t = tone(f);
     var d = el("details", { class: "qx-factor dx-zahlen-karte tone-" + t, id: "faktor-" + id, dataset: { factor: id } });
     d.append(el("summary", { class: "qx-frow" }, [
@@ -145,7 +149,7 @@
       body.append(el("h3", { class: "qx-sub", text: "Woraus der Wert besteht" }));
       body.append(el("div", { class: "dx-firma" }, parts.map(function (cid) {
         var c = f.components[cid];
-        return el("div", {}, [el("span", { text: PART[cid] || cid }), el("b", { text: raw(cid, c[0]) + " · " + partNote(cid, c) })]);
+        return el("div", {}, [el("span", { text: PART[cid] || cid }), el("b", { text: raw(cid, c[0]) + " · " + partNote(cid, c, c[0] != null && fyParts.indexOf(cid) >= 0) })]);
       })));
     }
     d.append(body);
@@ -178,15 +182,19 @@
     if (r.eligible) root.append(profileBlock(r));
     else root.append(X.notice("Kurse noch nicht bewertbar", (r.reasons || []).map(function (x) { return x.text; }).join(" ") +
       " Quant bewertet die Kurse einer europäischen Aktie erst, wenn mindestens 253 Handelstage vorliegen, im letzten Jahr höchstens 5 % der Handelstage fehlen, keine Lücke länger als 5 Tage ist und kein Kurssprung ungeklärt ist."));
-    var f = r.factors || {};
+    var f = r.factors || {}, fyb = fu && fu.fiscalYearBasis, fyParts = fyb && fyb.components ? fyb.components : [], mc = fu && fu.marketCap;
     root.append(el("section", { class: "qk-chaps" }, [el("div", { class: "qk-sh" }, [el("h2", { text: "Die Eigenschaften" }), el("span", { text: "Region Europa" })]),
-      el("div", { class: "qx-factors qv-frows" }, ORDER.filter(function (id) { return r.eligible || (id !== "momentum" && id !== "risk"); }).map(function (id) { return factorRow(id, f[id]); }))]));
+      el("div", { class: "qx-factors qv-frows" }, ORDER.filter(function (id) { return r.eligible || (id !== "momentum" && id !== "risk"); }).map(function (id) { return factorRow(id, f[id], fyParts); }))]));
     root.append(el("p", { class: "qx-small" }, [
       ["Geschäftszahlen bis", fu && fu.asOf ? day(fu.asOf) : "keine"],
       ["gelten als veröffentlicht ab", fu && fu.knownFrom ? day(fu.knownFrom) : "–"],
       ["letzter Schluss", day(r.asOf)],
-      ["Handelstage im letzten Jahr", m.windowSessions ? m.windowObserved + " von " + m.windowSessions : "–"]
+      ["Handelstage im letzten Jahr", m.windowSessions ? m.windowObserved + " von " + m.windowSessions : "–"],
+      ["Börsenwert", mc ? num(mc.value / 1e9, 1) + " Mrd. " + (mc.currency === "EUR" ? "€" : mc.currency) + " (letzter Schluss × verwässerte Aktienzahl Geschäftsjahr " + mc.sharesFy + ")"
+        : fu && fu.marketCapReason ? (MISSING[fu.marketCapReason] || "nicht verfügbar").replace(/^ohne Börsenwert \((.*)\)$/, "nicht verfügbar: $1") : "–"]
     ].reduce(function (a, p, i) { if (i) a.push(document.createTextNode(" · ")); a.push(document.createTextNode(p[0] + " "), el("b", { text: p[1] })); return a; }, [])));
+    if (fyParts.length) root.append(el("p", { class: "qx-small", text: FY_LABEL + ": " + fyParts.map(function (cid) { return PART[cid] || cid; }).join(", ") +
+      " aus dem Geschäftsjahr bis " + day(fyb.fiscalYearEnd) + " – für diese Werte fehlen Zahlen der letzten zwölf Monate." }));
     root.append(el("p", { class: "qx-small", text: ASSUMPTION }),
       el("p", { class: "qx-small", text: REGION_NOTE + " Gerechnet auf splitbereinigten Schlusskursen in Börsenwährung; das 52-Wochen-Hoch ist das höchste Schlusskursniveau. Geschäftszahlen: Fiscal.ai, Formeln und Gewichte wie bei den US-Aktien (quant-v2). Keine Anlageempfehlung." }));
     return headApi && headApi.dispose ? headApi.dispose : null;
