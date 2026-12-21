@@ -153,10 +153,14 @@ test('append-only refresh keeps every old price, binds the new calendar and pass
   const ref={region:'EUROPE',securityId:rhm,listingId:s.listings[0].listingId};
   for(const range of ['1Y','MAX']){const res=await client.getPriceSeries(ref,{range});assert.equal(res.state,'AVAILABLE',range+' '+res.reason);assert.equal(res.data.points.at(-1)[0],expected);}
   // Eröffnung/Hoch/Tief (europe-ohlc-1): neben dem Schluss, nur für Tage mit exakt gleichem Schluss; die Schlussreihe bleibt unberührt.
-  const oldOne=b.series.get(rhm);assert.equal(oldOne.ohlc,undefined,'Ausgangsstand ohne Tageswerte');
+  // Der Ausgangsstand ist der veröffentlichte Stand: er darf schon Tageswerte tragen (seit dem ersten Lauf mit europe-ohlc-1).
+  // Ältere Zeilen vor dem Überlappungstag bleiben unverändert erhalten; Überlappungstag und neue Tage kommen aus der Lieferung.
+  const oldOne=b.series.get(rhm),overlap=oldLong.points.at(-1)[0],shortDays=new Set(one.points.map(p=>p[0]));
+  const kept=(oldOne.ohlc?.rows||[]).filter(r=>r[0]<overlap&&shortDays.has(r[0]));
   assert.equal(one.ohlc.version,'europe-ohlc-1');assert.deepEqual(one.ohlc.columns,['date','open','high','low']);
-  const days=one.points.filter(p=>p[0]>=oldLong.points.at(-1)[0]),byDay=new Map(one.ohlc.rows.map(r=>[r[0],r]));
-  assert.deepEqual(one.ohlc.rows.map(r=>r[0]),days.map(p=>p[0]),'Überlappungstag und neue Tage, sonst keine');
+  const days=one.points.filter(p=>p[0]>=overlap),byDay=new Map(one.ohlc.rows.map(r=>[r[0],r]));
+  assert.deepEqual(one.ohlc.rows.map(r=>r[0]),[...kept.map(r=>r[0]),...days.map(p=>p[0])].slice(-260),'ältere Zeilen, Überlappungstag und neue Tage, sonst keine');
+  for(const r of kept)if(byDay.has(r[0]))assert.deepEqual(byDay.get(r[0]),r,'ältere Tageswerte unverändert');
   for(const [d,c]of days){const r=byDay.get(d);assert.equal(r[1],+(c*0.995).toFixed(4));assert.equal(r[2],+(c*1.01).toFixed(4));assert.equal(r[3],+(c*0.98).toFixed(4));}
   assert.deepEqual(one.points.filter(p=>p[0]<oldLong.points.at(-1)[0]),oldOne.points.filter(p=>p[0]>=one.points[0][0]&&p[0]<oldLong.points.at(-1)[0]),'alte Schlusskurse byte-gleich');
   const y=await client.getPriceSeries(ref,{range:'1Y'});assert.deepEqual(y.data.ohlc.rows,one.ohlc.rows,'der Client reicht die Tageswerte durch');
