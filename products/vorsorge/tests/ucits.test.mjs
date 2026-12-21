@@ -104,3 +104,15 @@ test("UC-7 · Kursreihen: Splits werden herausgerechnet, echte Schwankungen nich
   assert.deepEqual(b.splits, [], "-42 % ist ein Kurssturz, kein Split");
   assert.equal(pickName("Invesco S&amp;P 500 UCITS ETF", null), "Invesco S&P 500 UCITS ETF");
 });
+
+test("LS-Kurse: Vorlauf behaelt Reihen, Abruf beginnt bei Luecken, 'fehlt' erst nach 28 Tagen erneut", async () => {
+  const { mergeVorlauf, abrufReihenfolge } = await import("../../../scripts/vorsorge/lsx-prices.mjs");
+  const neu = { A: { fehler: "HTTP_403" }, B: { id: 2, reihe: [["2026-12-20", 1]], stand: "2026-12-21" } };
+  const alt = { A: { id: 1, reihe: [["2026-12-10", 1]], stand: "2026-12-14" }, B: { id: 2, reihe: [["2026-12-01", 1]], stand: "2026-12-07" }, C: { fehlt: true, stand: "2026-12-20" }, D: { fehlt: true, stand: "2026-10-01" } };
+  const m = mergeVorlauf([neu, alt]);
+  assert.equal(m.A.stand, "2026-12-14", "Fehler ueberschreibt keine vorhandene Reihe");
+  assert.equal(m.B.stand, "2026-12-21");
+  const t = abrufReihenfolge(["A", "B", "C", "D", "E"], m, "2026-12-28");
+  assert.deepEqual(t, ["E", "D", "A", "B"]);
+  assert.deepEqual(abrufReihenfolge(["B"], m, "2026-12-21"), [], "heute schon geholt");
+});

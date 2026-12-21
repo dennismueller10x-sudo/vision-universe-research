@@ -10,7 +10,8 @@
    diese Vorrang (etf-collector).
 
    Aufruf: node scripts/vorsorge/lsx-prices.mjs --universe <universe.json> --out <dir>
-           [--isins A,B] [--spacing-ms 400] [--workers 1..3] [--limit N] [--resume true]
+           [--isins A,B] [--spacing-ms 1200] [--workers 1..3] [--limit N] [--resume true]
+           [--cache vorlauf1.json,vorlauf2.json] [--max-minutes 280]
    Ausgabe: <dir>/kurse.json { isin: { id, name, perf, reihe:[[datum, kurs]] (Wochenwerte) } }
 */
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
@@ -58,6 +59,24 @@ export function weekly(series) {
   return out.map((x) => x.p);
 }
 
+/** Vorlaeufe zusammenfuehren (neueste zuerst uebergeben): je ISIN gewinnt ein Eintrag mit Reihe, darunter der juengste Stand. */
+export function mergeVorlauf(list) {
+  const out = {};
+  for (const k of list) for (const [isin, v] of Object.entries(k || {})) {
+    const a = out[isin];
+    if (!a || (!a.reihe && v.reihe) || (a.reihe && v.reihe && (v.stand || "") > (a.stand || "")) || (!a.reihe && !v.reihe && !a.id && v.id)) out[isin] = v;
+  }
+  return out;
+}
+
+/** Reihenfolge der Abrufe: ohne Eintrag oder mit Fehler zuerst, dann der aelteste Stand. "fehlt" (nicht an der LS) erst nach 28 Tagen erneut. */
+export function abrufReihenfolge(isins, out, heute) {
+  const alt = (v) => (v?.reihe ? v.stand || "0000" : v?.fehlt ? v.stand || "0000" : "");
+  const frist = new Date(Date.parse(heute) - 28 * 864e5).toISOString().slice(0, 10);
+  return isins.filter((i) => !(out[i]?.fehlt && (out[i].stand || "0000") > frist) && (out[i]?.stand || "") < heute)
+    .sort((a, b) => (alt(out[a]) < alt(out[b]) ? -1 : alt(out[a]) > alt(out[b]) ? 1 : 0));
+}
+
 async function main() {
   const args = Object.fromEntries(process.argv.slice(2).reduce((a, x, i, all) => (x.startsWith("--") ? [...a, [x.slice(2), all[i + 1]]] : a), []));
   if (!args.out) throw Error("--out fehlt");
@@ -65,24 +84,36 @@ async function main() {
   const file = args.out + "/kurse.json";
   let isins = args.isins ? args.isins.split(",") : JSON.parse(readFileSync(args.universe, "utf8")).rows.filter((r) => r.lsx).map((r) => r.isin);
   if (args.limit) isins = isins.slice(0, +args.limit);
-  const out = args.resume === "true" && existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : {};
-  let n = 0, fehler = 0;
-  const todo = isins.filter((i) => !out[i]);
+  // Vorlaeufe (--cache a.json,b.json, neueste zuerst; --resume true nimmt die eigene Ausgabe dazu): bereits geholte Reihen
+  // bleiben erhalten, die LS-ID wird nicht erneut gesucht. So reicht ein Lauf mit wenigen Anfragen.
+  const caches = [...(args.resume === "true" ? [file] : []), ...String(args.cache || "").split(",").filter(Boolean)].filter((f) => existsSync(f));
+  const out = mergeVorlauf(caches.map((f) => { try { return JSON.parse(readFileSync(f, "utf8")); } catch { return null; } }));
+  const heute = new Date().toISOString().slice(0, 10);
+  const todo = abrufReihenfolge(isins, out, heute);
+  const bis = Date.now() + 60000 * +(args["max-minutes"] || 280);
+  console.log("Vorlauf", Object.values(out).filter((v) => v.reihe).length, "Reihen aus", caches.length, "Datei(en); abzurufen", todo.length);
+  let n = 0, fehler = 0, gesperrt = null;
   const workers = Math.max(1, Math.min(3, +(args.workers || 1)));
   await Promise.all(Array.from({ length: workers }, async (_, w) => {
-    const http = makeHttp({ spacingMs: +(args["spacing-ms"] || 400), timeoutMs: 30000 });
-    for (let k = w; k < todo.length; k += workers) {
-      const isin = todo[k];
+    const http = makeHttp({ spacingMs: +(args["spacing-ms"] || 1200), timeoutMs: 30000 });
+    for (let k = w; k < todo.length && !gesperrt && Date.now() < bis; k += workers) {
+      const isin = todo[k], alt = out[isin];
       try {
-        const l = await lsxLookup(http, isin);
-        if (!l) { out[isin] = { fehlt: true }; continue; }
+        const l = alt?.id ? { id: alt.id, name: alt.name, wkn: alt.wkn, kategorie: alt.kat } : await lsxLookup(http, isin);
+        if (!l) { out[isin] = { fehlt: true, stand: heute }; continue; }
         const { s, splits } = splitBereinigt(await lsxHistory(http, l.id));
-        out[isin] = { id: l.id, name: l.name, wkn: l.wkn, kat: l.kategorie, perf: s.length > 1 ? perf(s) : null, reihe: weekly(s), splits: splits.length ? splits : undefined };
-      } catch (e) { fehler++; out[isin] = { fehler: e.message }; }
+        out[isin] = { id: l.id, name: l.name, wkn: l.wkn, kat: l.kategorie, stand: heute, perf: s.length > 1 ? perf(s) : null, reihe: weekly(s), splits: splits.length ? splits : undefined };
+      } catch (e) {
+        fehler++;
+        // 403/429 = die LS sperrt weitere Abrufe: sofort aufhoeren (nicht weiter anfragen, nichts umgehen); der Rest kommt aus dem Vorlauf.
+        if (/HTTP_(403|429)/.test(e.message)) { gesperrt = e.message; }
+        if (!alt?.reihe) out[isin] = { ...(alt?.id ? { id: alt.id, name: alt.name, wkn: alt.wkn, kat: alt.kat } : {}), fehler: e.message };
+      }
       if (++n % 100 === 0) { writeFileSync(file, JSON.stringify(out)); console.log(n, "von", todo.length, "Fehler", fehler); }
     }
   }));
   writeFileSync(file, JSON.stringify(out));
-  console.log("fertig", Object.keys(out).length, "Fehler", fehler);
+  const mitReihe = isins.filter((i) => out[i]?.reihe).length;
+  console.log("fertig: abgerufen", n, "Fehler", fehler, gesperrt ? "· LS sperrt (" + gesperrt + "), Abbruch" : "", "· mit Reihe", mitReihe, "von", isins.length);
 }
 if (import.meta.url === `file://${process.argv[1]}`) main().catch((e) => { console.error(e); process.exit(1); });
