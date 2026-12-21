@@ -107,7 +107,12 @@ function daxBlock(b) {
 }
 
 export function buildEuropeReportData({ root, eu, COLS, minMcap, logos = null }) {
-  const keep = (eu.rows || []).filter((r) => typeof r.price === 'number' && !(r.fund && typeof r.fund.mcap === 'number' && r.fund.mcap < minMcap));
+  /* Vergleichskurs EUR -> USD (EZB, build-europe.mjs currency.compare): gemischte Reports vergleichen Beträge in US-Dollar
+     (reports/core.js#val). Die Grenze von 300 Mio. $ gilt damit für beide Regionen in einer Basis; ohne Kurs 300 Mio. €. */
+  const cmp = eu.currency && eu.currency.compare;
+  const compare = cmp && cmp.currency === 'USD' && cmp.perUnit && cmp.perUnit.EUR > 0 ? { currency: 'USD', perUnit: { EUR: cmp.perUnit.EUR }, asOf: cmp.asOf || null, source: cmp.source || null } : null;
+  const minEur = compare ? Math.round(minMcap / compare.perUnit.EUR) : minMcap;
+  const keep = (eu.rows || []).filter((r) => typeof r.price === 'number' && !(r.fund && typeof r.fund.mcap === 'number' && r.fund.mcap < minEur));
   const r4 = (v) => (typeof v === 'number' ? Number(v.toPrecision(5)) : v);
   const pct = (v) => (typeof v === 'number' ? r4(v / 100) : null);
   const F = (r, k) => (r.fund && typeof r.fund[k] === 'number' ? r4(r.fund[k]) : null);
@@ -156,7 +161,8 @@ export function buildEuropeReportData({ root, eu, COLS, minMcap, logos = null })
   const seen = [...new Set(cols.co.filter(Boolean))].sort();
   return {
     asOf: eu.asOf, fundamentalsAsOf: keep.map((r) => r.fundamentalsAsOf).filter(Boolean).sort().pop() || null,
-    universe: { total: (eu.rows || []).length, shown: keep.length, minMcap, currency: 'EUR' },
+    universe: { total: (eu.rows || []).length, shown: keep.length, minMcap: minEur, currency: 'EUR' },
+    ...(compare ? { compare } : {}),
     source: eu.fundamentals && eu.fundamentals.source || null, fxSource: eu.currency && eu.currency.fxSource || null,
     /* DAX-Vergleich über den ETF-Proxy EXS1 (eine Wahrheit mit Aktienseite, KI und Insights: core/europe-stock-brief.js#daxReturns
        über build-europe.mjs, benchmark.returns). Anteile statt Prozent wie die übrigen Spalten. Fehlt dax.json, fehlt das Feld:
