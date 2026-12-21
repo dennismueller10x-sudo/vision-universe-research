@@ -110,3 +110,30 @@ test('Auswahl der Welten (Owner 06.12.2026): ausgeblendete Welten liefern keine 
   assert.deepEqual(E.compose(stocks, data, {hidden: 'technical'}).events, all.events, 'eine kaputte Auswahl blendet nichts aus');
   assert.deepEqual(Object.keys(E.LABEL).sort(), [...E.WORLDS].sort(), 'jede Welt hat einen Namen für ihren Schalter');
 });
+
+/* Europa (Owner 21.12.2026): europäische Titel bekommen Ereignisse aus den Watchlist-Ereignissen der Auslieferung; US unverändert. */
+test('Europa: Quant-Stufenwechsel, Elliott, 200-Tage-Linie und 52W-Hoch aus watchlist-events-v1.json, nur über die instrumentId', async () => {
+  const doc = {events: [
+    {eventId: 'a', instrumentId: 'vu_sap', type: 'QUANT_CHANGE', subtype: 'FACTOR_BAND_UP', asOf: '2026-12-18', evidence: {factor: 'momentum', bandBefore: 'WEAK', band: 'STRONG'}},
+    {eventId: 'b', instrumentId: 'vu_sap', type: 'TECHNICAL_CHANGE', subtype: 'SMA200_CROSS_DOWN', asOf: '2026-12-18', evidence: {}},
+    {eventId: 'c', instrumentId: 'vu_sap', type: 'DATA_STATE_CHANGE', subtype: 'SECTION_STATE_CHANGED', asOf: '2026-12-18', evidence: {}},
+    {eventId: 'd', instrumentId: 'vu_other', type: 'ELLIOTT_CHANGE', subtype: 'READING_CHANGED', asOf: '2026-12-18', evidence: {}}]};
+  const rows = E.europe(doc, 'vu_sap');
+  assert.deepEqual(rows.map(r => r.world), ['quant', 'technical']);
+  assert.match(rows[0].text, /^Momentum: Schwach → Stark/);
+  const stocks = [{ticker: 'SAP.DE', name: 'SAP', region: 'EUROPE', instrumentId: 'vu_sap'}];
+  const out = E.compose(stocks, {watchlistEvents: doc});
+  assert.equal(out.cards.length, 1);
+  assert.deepEqual(out.cards[0].rows.map(r => r.world), ['technical', 'quant']);
+  assert.equal(E.compose(stocks, {watchlistEvents: doc}, {hidden: ['quant', 'technical']}).cards.length, 0);
+  /* load: Europa holt nur die Watchlist-Ereignisse, keine US-Schalen; ohne Europa-Titel wird die Datei nicht angefragt. */
+  const asked = [];
+  const fetchJson = p => { asked.push(p); return p === E.PATHS.watchlistEvents ? Promise.resolve(doc) : Promise.reject(new Error('404')); };
+  const data = await E.load(fetchJson, null, Id, stocks);
+  assert.ok(asked.includes(E.PATHS.watchlistEvents));
+  assert.ok(!asked.some(p => /\/stock\/|ticker\//.test(p)), 'keine US-Schale für Europa');
+  assert.equal(E.compose(stocks, data).cards.length, 1);
+  const usAsked = [];
+  await E.load(p => { usAsked.push(p); return Promise.reject(new Error('404')); }, null, Id, [{ticker: 'NVDA'}]);
+  assert.ok(!usAsked.includes(E.PATHS.watchlistEvents), 'US-Liste lädt die Europa-Quelle nicht');
+});

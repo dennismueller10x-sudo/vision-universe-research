@@ -55,3 +55,19 @@ test('IN-EU · Themenkandidaten: Europa nur mit --europa, US-Gruppen unveränder
   assert.deepEqual(b.gross, a.gross); assert.deepEqual(b.neben, a.neben);
   assert.ok(b.europa.length > 0 && b.europa.every((x) => /\.[A-Z]{1,3}$/.test(x.t) && Number.isFinite(x.tag) && x.index));
 });
+
+test('IN-EU · Rotation: etwa jeder dritte Artikel ist ein Europa-Lauf (die letzten zwei ohne Europa-Aktie)', async () => {
+  const { rotation } = await import('../rotation.mjs');
+  const eu = (t) => /\.[A-Z]{1,3}$/.test(t) && t !== 'BRK.B';
+  const a = (datum, zeit, ...ticker) => ({ datum, zeit, ticker, slug: datum + zeit });
+  assert.equal(rotation([a('2026-12-20', '06:00', 'NVDA'), a('2026-12-20', '12:00', 'BRK.B')], eu).europaLauf, true);
+  assert.equal(rotation([a('2026-12-20', '06:00', 'SAP.DE'), a('2026-12-20', '12:00', 'NVDA')], eu).europaLauf, false);
+  assert.equal(rotation([a('2026-12-21', '06:00', 'NVDA'), a('2026-12-20', '12:00', 'ALV.DE', 'MSFT'), a('2026-12-20', '06:00', 'AAPL')], eu).europaLauf, false, 'sortiert nach Datum und Uhrzeit');
+  assert.equal(rotation([a('2026-12-21', '06:00', 'NVDA')], eu).europaLauf, false);
+  /* Über viele Läufe: genau jeder dritte. */
+  const liste = [];
+  for (let i = 0; i < 30; i++) { const r = rotation(liste, eu); liste.push(a('2026-12-' + String(1 + Math.floor(i / 3)).padStart(2, '0'), ['06:00', '12:00', '15:00'][i % 3], r.europaLauf ? 'SAP.DE' : 'NVDA')); }
+  assert.equal(liste.filter((x) => x.ticker[0] === 'SAP.DE').length, 10);
+  const cli = spawnSync(process.execPath, [path.join(root, 'products/insights/themen.mjs'), '--rotation', '--json'], { encoding: 'utf8', cwd: root });
+  assert.equal(cli.status, 0, cli.stderr); assert.equal(typeof JSON.parse(cli.stdout).europaLauf, 'boolean');
+});
