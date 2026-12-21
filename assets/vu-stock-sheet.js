@@ -783,8 +783,10 @@
      Vorschau, nur was die Discover-Europa-Seite trägt – Logo, Name, Kürzel und Börse, Schlusskurs in Landeswährung (Euro bei
      Euro-Titeln; der Dollar-Schalter rechnet Europa-Kurse nicht um), Veränderung über zwölf Monate aus derselben Regel wie die
      Discover-Seite (discover/engines/europe-detail.js#metricsFromCloses: keine Rendite über einen ungeklärten Kurssprung),
-     Kurslinie eines Jahres und „Ganz öffnen“ = Discover-Aktienseite (StockContext.page). Keine Urteile, keine Modul-Pillen:
-     Quant, Technical und Supertrader führen Europa noch nicht (StockContext.ROUTABLE). Kein Tageswert: Discover zeigt für
+     Kurslinie eines Jahres und „Ganz öffnen“ = Discover-Aktienseite (StockContext.page). Keine Urteile. Modul-Pillen nur aus
+     dem Verfügbarkeits-Manifest (/core/data/stock-availability/<shard>.json, wie der Navigator): Quant Europa, Technical,
+     Chartbild, Elliott und Fundamental, wenn sie den Titel nachweislich führen; Supertrader führt Europa nicht (nur
+     Schattenlauf, StockContext.ROUTABLE). Kein Tageswert: Discover zeigt für
      Europa keine Tagesveränderung ohne belegte Sitzungsfolge (core/europe-market-data.js#getLatestPrice). */
   var EU_HORIZONS = [["return12M", "12 Monate"], ["return6M", "6 Monate"], ["return3M", "3 Monate"], ["return1M", "1 Monat"]];
   function europeSeriesPath(id) { return "/discover/data/europe/series/" + encodeURIComponent(id) + ".json"; }
@@ -808,12 +810,24 @@
     }
     return out;
   }
+  /* Modul-Pillen eines Europa-Listings aus dem Ausschnitt des Verfügbarkeits-Manifests (nur Zustand "available"). */
+  var EU_PILLS = [["quant", "quant", "Quant Europa"], ["technical", "technical", "Technical"], ["technik", "chartbild", "Chartbild"], ["elliott", "elliott", "Elliott"], ["fundamental", "fundamental", "Fundamental"]];
+  function europePills(id, manifest) {
+    var SC = root.VUCore && root.VUCore.StockContext, ctx = null;
+    try { ctx = SC ? SC.fromEurope({ securityId: id }) : null; } catch (e) { ctx = null; }
+    if (!ctx || !manifest) return [];
+    return EU_PILLS.map(function (p) { var m = SC.moduleState(ctx, p[0], manifest); return m.state === "available" && m.href ? { icon: p[1], text: p[2], href: m.href, module: p[0] } : null; }).filter(Boolean);
+  }
+  function loadEuropeAvail(id) { var SC = root.VUCore && root.VUCore.StockContext; try { return SC ? getJSON(SC.availabilityUrl(SC.fromEurope({ securityId: id }))) : Promise.resolve(null); } catch (e) { return Promise.resolve(null); } }
   function europeHtml(v) {
     var sub = [v.ticker, v.exchange, v.price && v.price.currency].filter(Boolean).join(" · ");
     return '<div class="k-fl k-g12">' + logo(v.logoKey || v.short || "", "b") + '<div class="k-f1"><h2 class="k-h2" style="font-size:24px">' + esc(v.name) + '</h2><div class="k-sm k-mut">' + esc(sub) + "</div></div></div>" +
       (v.price && isNum(v.price.value) ? '<div class="k-fl k-g8 k-mt12" style="align-items:center;flex-wrap:wrap"><span class="k-num" style="font-size:26px" data-vsk-price>' + esc(money(v.price.value, v.price.currency)) + '</span><span data-vsk-move>' + (v.change ? move(v.change.pct) : "") + "</span></div>" +
         (v.change ? '<div class="k-xs k-mut k-b7 k-mt4" data-vsk-since>' + esc(v.change.label) + "</div>" : "") : "") +
       '<div data-vsk-chart style="margin-top:8px">' + (v.points.length > 1 ? line(v.points.map(function (p) { return p[1]; }), 430, 130, { fill: true, base: true, sw: 2.2 }) : "") + "</div>" +
+      (v.pills && v.pills.length ? '<div class="k-eb k-mt16">In diesen Modulen</div><div class="k-fl k-g6 k-wr k-mt8" data-vsk-modules>' + v.pills.map(function (p) {
+        return '<a class="k-pill dk k-tap" style="height:32px" href="' + esc(p.href) + '" data-module="' + esc(p.module) + '">' + icon(p.icon, 15) + " " + esc(p.text) + "</a>";
+      }).join("") + "</div>" : "") +
       '<div class="k-fl k-g8 k-mt16"><a class="k-btn k-f1 k-tap" href="' + esc(v.href) + '" data-vsk-open>Ganz öffnen</a></div>' +
       (v.price && v.price.date ? '<p class="k-xs k-mut k-mt8" style="text-align:center">Schluss ' + esc(dateShort(v.price.date)) + " · Europa · keine Empfehlung</p>" : "");
   }
@@ -827,13 +841,14 @@
     return ready().then(function () {
       return Promise.all([getJSON(europeSeriesPath(id)), getJSON(europeFundamentalsPath(id)),
         root.VUDiscover && root.VUDiscover.EuropeDetail ? true : script("/discover/engines/europe-detail.js"),
-        root.VUCore && root.VUCore.Exchanges ? true : script("/core/exchanges.js")]);
+        root.VUCore && root.VUCore.Exchanges ? true : script("/core/exchanges.js"), loadEuropeAvail(id)]);
     }).then(function (r) {
       var page = europePage(id) || "/discover/#/s/EUROPE/" + encodeURIComponent(id);
       if (!r[0] || !Array.isArray(r[0].points) || r[0].securityId !== id) { root.location.assign(page); return true; }
       var v = summarizeEurope({ securityId: id, name: opt.name || (tr && tr.getAttribute("data-vu-stock-name")) || null, ticker: tr && tr.getAttribute("data-vu-stock-ticker"),
         logoKey: opt.logoKey || (tr && tr.getAttribute("data-vu-stock-logo")) || null, series: r[0], fundamentals: r[1],
         detail: root.VUDiscover && root.VUDiscover.EuropeDetail, exchanges: root.VUCore && root.VUCore.Exchanges, page: page });
+      v.pills = europePills(id, r[4]);
       var el = popup("vsk-stock", europeHtml(v), "Aktien-Vorschau " + (v.name || id));
       if (!el) { root.location.assign(page); return true; }
       el.setAttribute("data-vsk-security", id);
@@ -866,7 +881,7 @@
 
   return Object.freeze({
     VERSION: VERSION, open: open, bind: bind, moduleContext: moduleContext, aktieHref: aktieHref, CONTEXT_MODULES: CONTEXT_MODULES,
-    model: Object.freeze({ summarize: summarize, summarizeEurope: summarizeEurope, EU_HORIZONS: EU_HORIZONS, shortName: shortName, nameRest: nameRest, compare: compare, balance: balance, valuationWord: valuationWord, businessVerdict: businessVerdict, shortOf: shortOf, movesOf: movesOf, chartSummary: chartSummary, techVerdict: techVerdict, supertraderOf: supertraderOf, elliottOf: elliottOf,
+    model: Object.freeze({ summarize: summarize, summarizeEurope: summarizeEurope, europePills: europePills, EU_HORIZONS: EU_HORIZONS, shortName: shortName, nameRest: nameRest, compare: compare, balance: balance, valuationWord: valuationWord, businessVerdict: businessVerdict, shortOf: shortOf, movesOf: movesOf, chartSummary: chartSummary, techVerdict: techVerdict, supertraderOf: supertraderOf, elliottOf: elliottOf,
       PROFILE_KEYS: PROFILE_KEYS, PROFILE_LABEL: PROFILE_LABEL, BAND_LABEL: BAND_LABEL, SHORT_LEVEL: SHORT_LEVEL, PRESSURE: PRESSURE, STRONG: STRONG, STRONG_BANDS: STRONG_BANDS, GRADE: GRADE, TREND: TREND, F_GRADE: F_GRADE, F_GROW: F_GROW, F_PROF: F_PROF, ST_STAGES: ST_STAGES, ST_STAGE_TXT: ST_STAGE_TXT }),
     draw: Object.freeze({ line: line, bars: bars, radar: radar, ring: ring, move: move, icon: icon, logo: logo, HEART: HEART, CHEV: CHEV }),
     fmt: Object.freeze({ num: num, pct: pct, money: money, compact: compact, dateShort: dateShort, esc: esc }),

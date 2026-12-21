@@ -191,7 +191,21 @@ test('RP-7 · Europa: eigener Block, US unverändert, Euro je Zeile, Region und 
   assert.match(V.fmt('mcap', V.C.mcap[i0], i0), /Mrd\. €$/);
   assert.match(V.fmt('price', V.C.price[u0], u0), /\$$/, 'US-Zeile bleibt in Dollar');
   const fx = V.facts({ ...base, b: 'land:DE', s: ['perf1y', -1], f: [] }, V.run({ ...base, b: 'land:DE', f: [] }));
-  assert.ok(fx.some((t) => /DAX-Werte im Median .* kein Indexstand/.test(t)), 'DAX als Vergleich, ehrlich als Median der Mitglieder');
+  assert.ok(fx.some((t) => /DAX-Werte im Median .*\(Ersatz: Median der Mitglieder, kein Indexstand/.test(t)), fx.join(' | '));
+  assert.equal(E.dax, undefined, 'ohne benchmark.returns kein DAX-Block');
+  /* Mit dax.json (Screener-Bau: benchmark.returns aus core/europe-stock-brief.js#daxReturns): eine Zahl über EXS1, kein Median. */
+  const withDax = buildReportData({ root, uni: universe(), consumerDir: join(tmpdir(), 'vu-rp-keine-sec-daten'),
+    europe: { ...eu, benchmark: { id: 'DAX', proxy: 'iShares Core DAX UCITS ETF (EXS1)', asOf: '2026-12-18', rows: 14, returns: { asOf: '2026-12-18', r1m: 1.5, r3m: 2, r6m: 4.25, r1y: 12.34 } } } });
+  assert.deepEqual(withDax.europe.dax, { id: 'DAX', proxy: 'iShares Core DAX UCITS ETF (EXS1)', asOf: '2026-12-18', perf1m: 0.015, perf3m: 0.02, perf6m: 0.0425, perf1y: 0.1234 });
+  const { europe: _e, ...usOnly2 } = withDax;
+  assert.equal(JSON.stringify(usOnly2), JSON.stringify(data), 'US-Teil auch mit DAX-Block byte-gleich');
+  const win2 = { VU_REPORT_DATA: JSON.parse(JSON.stringify(withDax)), addEventListener() {}, localStorage: { getItem: () => null, setItem() {} } };
+  const ctx2 = vm.createContext({ window: win2, localStorage: win2.localStorage, document: { querySelector: () => null }, btoa: (x) => Buffer.from(x, 'binary').toString('base64'), atob: (x) => Buffer.from(x, 'base64').toString('binary'),
+    escape, unescape, encodeURIComponent, decodeURIComponent, getComputedStyle: () => ({}), console });
+  for (const f of ['quant/engines/fx/currency-registry.js', 'quant/engines/fx/money-format.js', 'reports/core.js']) vm.runInContext(read(f), ctx2);
+  const V2 = win2.VUR, fx2 = V2.facts({ ...base, b: 'land:DE', s: ['perf1y', -1], f: [] }, V2.run({ ...base, b: 'land:DE', f: [] }));
+  assert.ok(fx2.some((t) => /der DAX \(über den ETF iShares Core DAX, EXS1\) \+12,3\s?% über ein Jahr, die Treffer im Median/.test(t)), fx2.join(' | '));
+  assert.ok(!fx2.some((t) => /Median der Mitglieder/.test(t)), 'kein Median, wenn der EXS1-Wert vorliegt');
   assert.ok(fx.some((t) => /europäischen Aktien im Datenstand/.test(t)), 'Vergleich innerhalb der Region');
   const core_ = read('reports/core.js');
   assert.ok(/noch keine Quant-Faktoren/.test(core_) && /EZB-Referenzkursen/.test(core_) && /Fiscal\.ai/.test(core_), 'Methodik nennt Quelle, Umrechnung und Lücken');

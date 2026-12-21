@@ -97,6 +97,14 @@ export function buildReportData({ root, uni, consumerDir, europe = null }) {
    fr (Grund je fehlender Kennzahl, aus dem Screener-Erzeuger). Was es für Europa nicht gibt, bleibt null und wird im Report
    als Lücke gezeigt: Sektor, Quant-Faktoren, RSI, relative Stärke, Woche, laufendes Jahr, Dividendenhistorie, Meldetermine.
    Grenze: Börsenwert ab 300 Mio. € (wie US in Dollar); Zeilen ohne Geschäftszahlen bleiben drin (Lücke statt Auslassung). */
+function daxBlock(b) {
+  const r = b && b.id === 'DAX' && b.returns;
+  if (!r) return null;
+  const share = (v) => (typeof v === 'number' && Number.isFinite(v) ? Number((v / 100).toPrecision(5)) : null);
+  const out = { id: 'DAX', proxy: b.proxy || null, asOf: r.asOf || b.asOf || null, perf1m: share(r.r1m), perf3m: share(r.r3m), perf6m: share(r.r6m), perf1y: share(r.r1y) };
+  return out.perf1y === null && out.perf6m === null && out.perf3m === null && out.perf1m === null ? null : out;
+}
+
 export function buildEuropeReportData({ root, eu, COLS, minMcap, logos = null }) {
   const keep = (eu.rows || []).filter((r) => typeof r.price === 'number' && !(r.fund && typeof r.fund.mcap === 'number' && r.fund.mcap < minMcap));
   const r4 = (v) => (typeof v === 'number' ? Number(v.toPrecision(5)) : v);
@@ -143,6 +151,10 @@ export function buildEuropeReportData({ root, eu, COLS, minMcap, logos = null })
     asOf: eu.asOf, fundamentalsAsOf: keep.map((r) => r.fundamentalsAsOf).filter(Boolean).sort().pop() || null,
     universe: { total: (eu.rows || []).length, shown: keep.length, minMcap, currency: 'EUR' },
     source: eu.fundamentals && eu.fundamentals.source || null, fxSource: eu.currency && eu.currency.fxSource || null,
+    /* DAX-Vergleich über den ETF-Proxy EXS1 (eine Wahrheit mit Aktienseite, KI und Insights: core/europe-stock-brief.js#daxReturns
+       über build-europe.mjs, benchmark.returns). Anteile statt Prozent wie die übrigen Spalten. Fehlt dax.json, fehlt das Feld:
+       reports/core.js nimmt dann den beschrifteten Ersatz (Median der DAX-Mitglieder, kein Indexstand). */
+    ...(daxBlock(eu.benchmark) ? { dax: daxBlock(eu.benchmark) } : {}),
     countries: Object.fromEntries(seen.map((c) => [c, countries[c] || c])), cols, spark
   };
 }

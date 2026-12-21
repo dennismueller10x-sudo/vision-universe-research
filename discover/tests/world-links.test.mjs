@@ -100,16 +100,19 @@ test("ohne Beleg kein Link: fehlender Ausschnitt (404) oder Modul nicht im Manif
   assert.equal(SH.worldLinks(SC, SC.fromUs("NVDA"), null).length, 0);
 });
 
-test("Europa zugelassen (Rheinmetall RHM.DE): nur Technical, und nur mit Beleg - auch wenn ein Ausschnitt anderes behauptet", async () => {
+test("Europa zugelassen (Rheinmetall RHM.DE): Quant Europa und Technical, jeweils nur mit Beleg im Ausschnitt", async () => {
   const w = load(), { p } = page(), calls = [];
   const detail = { symbol: "RHM.DE", region: "EUROPE", securityId: "ref_RHM_DE_XETR", companyName: "Rheinmetall Aktiengesellschaft" };
-  /* Ausschnitt RH belegt Technical nicht fuer Europa: ein Abruf (derselbe Ausschnitt wie der Navigator), kein Block. */
-  assert.equal(await w.VUDiscover.StockHead.worlds(p, detail, { fetch: fetcher({ RH }, calls) }), null);
+  /* Ausschnitt ohne Europa-Beleg fuer Quant und Technical: ein Abruf (derselbe Ausschnitt wie der Navigator), kein Block. */
+  const none = { ...RH, modules: { ...RH.modules, quant: { US: ["RH"] } } };
+  assert.equal(await w.VUDiscover.StockHead.worlds(p, detail, { fetch: fetcher({ RH: none }, calls) }), null);
   assert.equal(calls.length, 1);
   const SC = w.VUCore.StockContext, ctx = SC.fromEurope({ securityId: "ref_RHM_DE_XETR", ticker: "RHM.DE" });
-  assert.equal(w.VUDiscover.StockHead.worldLinks(SC, ctx, RH).length, 0, "Quant behauptet Europa, adressiert es aber nicht");
+  assert.equal(w.VUDiscover.StockHead.worldLinks(SC, ctx, none).length, 0);
+  /* Quant Europa (core/stock-context.js 1.5.0): Link nur mit Beleg quant.EUROPE. */
+  assert.deepEqual(plain(w.VUDiscover.StockHead.worldLinks(SC, ctx, RH)), [{ product: "quant", href: "/quant/europa/#/ref_RHM_DE_XETR" }]);
   const withTech = { ...RH, modules: { ...RH.modules, technical: { US: ["RH"], EUROPE: ["ref_RHM_DE_XETR"] } } };
-  assert.deepEqual(plain(w.VUDiscover.StockHead.worldLinks(SC, ctx, withTech)), [{ product: "technical", href: "/technical/#/chart/EUROPE/ref_RHM_DE_XETR" }]);
+  assert.deepEqual(plain(w.VUDiscover.StockHead.worldLinks(SC, ctx, withTech)), [{ product: "quant", href: "/quant/europa/#/ref_RHM_DE_XETR" }, { product: "technical", href: "/technical/#/chart/EUROPE/ref_RHM_DE_XETR" }]);
 });
 
 test("Europa gesperrt (LVMH MC.PA, publicationBlocked): kein Block, kein Abruf", async () => {

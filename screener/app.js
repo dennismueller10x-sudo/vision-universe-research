@@ -96,6 +96,13 @@
   function euRowAt(i) { var d = ds(); return !!(d && d.cols.rg && d.cols.rg[i] === 'EUROPE'); }
   function euRow(sym) { var d = ds(), i = d && d.cols.rg ? d.indexOf(sym) : -1; return i >= 0 && d.cols.rg[i] === 'EUROPE' ? i : -1; }
   function stockHref(sym) { var i = euRow(sym); return i >= 0 ? '/discover/#/s/EUROPE/' + encodeURIComponent(ds().cols.eu[i]) : '/aktie/#/' + encodeURIComponent(sym); }
+  /* Hinweis für Geldfilter, wenn europäische Aktien im Universum sind (adapters.js#mergeEurope, europe.compare). */
+  function moneyCompareHint(eu) {
+    var c = eu && eu.compare, rate = c && c.perUnit && c.perUnit.EUR;
+    if (!(rate > 0)) return 'Europäische Aktien (Beträge in Euro) nehmen an diesem Filter nicht teil: kein Wechselkurs für den Vergleich in US-Dollar.';
+    return 'Vergleich in US-Dollar: Beträge europäischer Aktien (Euro) werden dafür mit dem EZB-Referenzkurs' + (c.asOf ? ' vom ' + dateDe(c.asOf) : '') +
+      ' umgerechnet (1 € = ' + rate.toLocaleString('de-DE', { minimumFractionDigits: 4, maximumFractionDigits: 4 }) + ' $). Angezeigt bleibt der Euro-Betrag.';
+  }
   function priceText(i) { var d = ds(), t = F.format('price', d.value('price', i)); var c = d.cols.cur && d.cols.cur[i]; return !c || c === 'USD' ? t : t.replace(/\$$/, c === 'EUR' ? '€' : c); }
   function fxHint(i) { var d = ds(), o = d.cols.ou && d.cols.ou[i]; return o ? 'umgerechnet aus ' + (o === 'GBX' ? 'GBP' : o) : ''; }
   function euSub(i) { var d = ds(); return [d.value('exchange', i), fxHint(i)].filter(Boolean).join(' · '); }
@@ -442,7 +449,7 @@
     return h('footer', { class: 'sc-foot' }, [
       window.VUNavigation && window.VUNavigation.openHinweise ? h('p', { class: 'sc-ak-end' }, h('button', { class: 'sc-ak-lk', type: 'button', onclick: function () { window.VUNavigation.openHinweise(); } }, 'Daten & Hinweise')) : null,
       h('details', { class: 'vu-dm sc-dm' }, [h('summary', {}, ['Daten & Methodik ', h('small', { text: 'Stand ' + dateDe(i.asOf) })]),
-        h('p', { text: 'Universum: ' + nf(i.count) + ' ' + i.universeLabel + ' · Kurse Stand ' + dateDe(i.asOf) + ' · Fundamentaldaten Unternehmensmeldungen bis ' + dateDe(i.fundamentalsAsOf) + '.' + (i.europe ? ' Dazu ' + nf(i.europe.count) + ' europäische Aktien aus Discover Europa (Kurse Stand ' + dateDe(i.europe.asOf) + ', in Euro umgerechnet; Kennzahlen aus SEC-Meldungen, Quant, Technik und Supertrader gibt es für sie noch nicht).' : '') }),
+        h('p', { text: 'Universum: ' + nf(i.count) + ' ' + i.universeLabel + ' · Kurse Stand ' + dateDe(i.asOf) + ' · Fundamentaldaten Unternehmensmeldungen bis ' + dateDe(i.fundamentalsAsOf) + '.' + (i.europe ? ' Dazu ' + nf(i.europe.count) + ' europäische Aktien aus Discover Europa (Kurse Stand ' + dateDe(i.europe.asOf) + ', in Euro umgerechnet). Quant- und Technik-Filter sowie Supertrader gelten nur für US-Aktien; Quant Europa (Momentum, Risiko), Technical, Elliott und Fundamental stehen je Titel in der Aktien-Vorschau, Supertrader führt Europa nicht.' : '') }),
         h('p', { text: 'Branchen aus SIC-Codes (kein GICS). Fehlt ein Wert, erfüllt die Aktie das Kriterium nicht. Match = gewichteter Durchschnitt der Perzentile im Gesamtuniversum.' }),
         h('button', { class: 'sc-link', type: 'button', onclick: function () { openUniverseInfo(); } }, 'Universum und Plausibilitätsprüfung')]),
       h('p', { class: 'sc-legal', text: 'Filter und Übereinstimmung beschreiben Kennzahlen – kein Anlageurteil und keine Kaufempfehlung.' })]);
@@ -1375,6 +1382,9 @@
       s.body.append(h('div', { class: 'sc-bigthr' }, readout), histSlot, sliderWrap);
       if (f.presets && f.presets.length) s.body.append(presets);
       s.body.append(h('div', { class: 'sc-gap-s' }, helpLine('Jede Säule: wie viele der ' + nf(d.size) + ' Aktien diesen Wert haben. Neongrün: deine Auswahl.')));
+      /* Geldfilter mit Europa (engine.js#compareColumn): Schwelle in US-Dollar, Euro-Beträge nur für den Vergleich umgerechnet. */
+      var euCmp = f.unit === 'usd' && info().europe ? moneyCompareHint(info().europe) : null;
+      if (euCmp) s.body.append(h('p', { class: 'sc-note sc-fx-hint', 'data-fx-compare': '', text: euCmp }));
       var fine = h('details', { class: 'sc-fine' }, [h('summary', {}, ['Genau einstellen', icon('chevdown')]), h('div', {}, [ops, inputs, hintSlot])]);
       if (isTech) fine.lastChild.append(h('p', { class: 'sc-label', text: 'So sieht das aus' }), vizSlot);
       if (f.formula && info().formulas && info().formulas[f.formula]) fine.lastChild.append(h('div', { class: 'sc-formula', text: 'Berechnung: ' + info().formulas[f.formula] }));

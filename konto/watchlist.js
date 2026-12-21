@@ -40,7 +40,9 @@
   var Id = root.VUCore && root.VUCore.Identity;
   var UI_KEY = 'vu-watchlist-ui-v1';
   var FACTORS = ['quality', 'growth', 'momentum', 'value', 'profitability', 'revisions', 'risk'];
-  var PRODUCT = {discover: 'Discover', quant: 'Quant', technical: 'Technical', technik: 'Chartbild', supertrader: 'Supertrader', fundamental: 'Fundamental'};
+  var PRODUCT = {discover: 'Discover', quant: 'Quant', technical: 'Technical', technik: 'Chartbild', elliott: 'Elliott', supertrader: 'Supertrader', fundamental: 'Fundamental'};
+  /* Europa: Beschriftung je Modul in der Zeile (Quant Europa rechnet Momentum und Risiko, kein Sieben-Faktoren-Bild wie bei US). */
+  var EU_MODULE = {quant: 'Quant Europa', technical: 'Technical', technik: 'Chartbild', elliott: 'Elliott', fundamental: 'Fundamental', supertrader: 'Supertrader'};
   var ALERTS = [['PRICE_EVENT', 'Neues 52W-Hoch und Volumen'], ['SUPERTRADER_SIGNAL', 'Supertrader: erfüllt die Regel einer Methode'], ['QUANT_CHANGE', 'Deutliche Faktoränderung']];
   var ICON = {
     bookmark: 'M6 3h12v18l-6-4-6 4z', high: 'M3 17l6-6 4 4 8-8M15 7h6v6', volume: 'M4 20V10M10 20V4M16 20v-8M22 20H2',
@@ -80,7 +82,7 @@
   function saveUi(s) { try { localStorage.setItem(UI_KEY, JSON.stringify(s)); } catch (e) { /* nur Komfort */ } }
 
   // ------------------------------------------------------------ Zustand
-  var A, notice, state = {ix: null, meta: null, names: null, summaryState: 'loading', items: [], limits: null, ui: {}};
+  var A, notice, state = {ix: null, meta: null, names: null, summaryState: 'loading', items: [], limits: null, ui: {}, avail: {}};
 
   function fetchJson(path) {
     return fetch(path, {cache: 'default', credentials: 'omit'}).then(function (r) { if (!r.ok) throw new Error('HTTP_' + r.status); return r.json(); });
@@ -92,7 +94,17 @@
   }
   function keysFor(tickers) { return tickers.map(function (t) { return t && Id.normalizeTicker(t) ? Id.shardKey(t) : null; }).filter(Boolean); }
   /* Nur die Scherben der eigenen Titel. Ein seit dem Speichern geaenderter Ticker wird ueber das Namensverzeichnis gefunden. */
-  function loadSummary() {
+  /* Europa-Module je Titel: Ausschnitte des Verfuegbarkeits-Manifests (/core/data/stock-availability/<shard>.json), nur fuer
+     Europa-Titel und nur einmal je Ausschnitt. Fehlt einer, bleiben die Module dieses Titels ohne Verweis (Zustand unbekannt). */
+  function loadAvailability() {
+    if (!state.ix || !W.availabilityShards) return Promise.resolve();
+    var need = W.availabilityShards(views()).filter(function (s) { return !Object.prototype.hasOwnProperty.call(state.avail, s.key); });
+    return Promise.all(need.map(function (s) {
+      return fetchJson(s.url).then(function (d) { state.avail[s.key] = d && d.shard === s.key ? d : null; }, function () { state.avail[s.key] = null; });
+    }));
+  }
+  function loadSummary() { return loadSummaryRows().then(loadAvailability); }
+  function loadSummaryRows() {
     return W.load(fetchJson, keysFor(state.items.map(function (i) { return i.ticker; })), state.meta).then(function (r) {
       state.meta = r.meta; state.ix = W.index(r.doc); state.summaryState = 'ok';
       var missing = state.items.filter(function (i) { return !state.ix.get(i.instrumentId); });
@@ -117,7 +129,7 @@
   function views() {
     var now = new Date();
     return state.items.map(function (it) {
-      if (state.ix) return W.view(state.ix, it, now);
+      if (state.ix) return W.view(state.ix, it, now, state.avail);
       var na = {state: 'UNAVAILABLE', reason: 'SOURCE_MISSING', reasonText: 'Kennzahlen gerade nicht verfügbar'};
       return {instrumentId: it.instrumentId, ticker: it.ticker, name: null, note: it.note, alerts: it.alerts || {}, listId: it.listId, addedAt: it.addedAt,
         identity: na, price: na, quant: na, high52: na, volume: na, trend: na, supertrader: na, links: [], relevance: 0};
@@ -217,7 +229,10 @@
     var chips = el('div', {className: 'wl-chips'});
     if (inactive) chips.appendChild(chip(v.identity.reasonText || 'Nicht verfügbar', 'warn', 'alert'));
     else {
-      if (v.region === 'EUROPE') chips.appendChild(chip('Europa · ' + (v.exchange || ''), 'muted', null, 'Quant, Technik und Supertrader führen europäische Aktien noch nicht.'));
+      if (v.region === 'EUROPE') {
+        chips.appendChild(chip('Europa · ' + (v.exchange || ''), 'muted'));
+        europeModuleLinks(v).forEach(function (c) { chips.appendChild(c); });
+      }
       else [highChip(v.high52), volumeChip(v.volume), traderChip(v.supertrader)].forEach(function (c) { if (c) chips.appendChild(c); });
       if (v.trend.state === 'AVAILABLE' && v.trend.structure) chips.appendChild(chip(TREND[v.trend.structure] || v.trend.structure, v.trend.structure === 'BULLISH' ? null : 'muted'));
       if (v.identity.tickerChanged) chips.appendChild(chip('Ticker geändert (war ' + v.tickerAtAdd + ')', 'warn'));
@@ -233,6 +248,25 @@
     li.appendChild(el('div', {className: 'wl-row-sub'}, v.region === 'EUROPE' ? [chips] : [chips, factorBars(v.quant)]));
     li.appendChild(details(v));
     return li;
+  }
+
+  /* Europa (Owner 20.12.2026): je Titel die Module, die ihn nachweislich führen (Verfügbarkeits-Manifest, core/watchlist-view.js#europeModules),
+     als Verweis; Supertrader führt Europa nicht (nur interner Schattenlauf). Unbekannte Module (Ausschnitt fehlt) erscheinen nicht. */
+  function europeModuleLinks(v) {
+    var out = [];
+    (v.modules || []).forEach(function (m) {
+      if (m.state === 'available' && m.href) out.push(el('a', {className: 'wl-chip wl-mod', href: m.href, 'data-module': m.product}, [EU_MODULE[m.product] || m.product]));
+      else if (m.product === 'supertrader' && m.state === 'unavailable')
+        out.push(chip('Supertrader: nicht verfügbar', 'muted', null, 'Supertrader führt europäische Aktien nicht; Europa läuft dort nur intern im Schattenlauf.'));
+    });
+    return out;
+  }
+
+  /* Europa in „Alle Kennzahlen“: statt der US-Kennzahlen der Verweis in das Modul, wenn es den Titel führt. */
+  function europeSection(v, product, label) {
+    var m = (v.modules || []).filter(function (x) { return x.product === product; })[0];
+    if (m && m.state === 'available' && m.href) return el('p', {}, [el('a', {className: 'ka-link', href: m.href, text: label + ' öffnen'})]);
+    return el('p', {className: 'ka-muted', text: m && m.state === 'unknown' ? 'Verfügbarkeit wird geprüft.' : 'Für diesen Titel nicht verfügbar.'});
   }
 
   function details(v) {
@@ -253,7 +287,8 @@
       t.appendChild(tb); qs.appendChild(t);
       qs.appendChild(el('p', {className: 'wl-fine', text: 'Jede Zahl von 0 bis 100: 86 heißt besser als 86 von 100 US-Aktien. Datenqualität ' + (q.dataQuality || '–') + ' · Stand ' + fmtDate(q.asOf) +
         (q.state === 'STALE' ? ' · veraltet' : '')}));
-    } else qs.appendChild(el('p', {className: 'ka-muted', text: q.reasonText || 'Nicht verfügbar'}));
+    } else if (v.region === 'EUROPE') qs.appendChild(europeSection(v, 'quant', 'Momentum und Risiko in Quant Europa'));
+    else qs.appendChild(el('p', {className: 'ka-muted', text: q.reasonText || 'Nicht verfügbar'}));
     body.appendChild(qs);
     var pair = el('div', {className: 'wl-pair'});
     body.appendChild(pair);
@@ -264,7 +299,7 @@
       var ul = el('ul', {className: 'wl-list'});
       s.entries.forEach(function (e) { ul.appendChild(el('li', {}, [el('b', {text: e.name}), ' · ' + e.stateLabel + ' · ', el('span', {className: e.released ? null : 'ka-muted', text: e.released ? 'freigegeben' : (e.levelLabel || 'nicht freigegeben')})])); });
       ss.appendChild(ul);
-    } else ss.appendChild(el('p', {className: 'ka-muted', text: s.label || s.reasonText || 'Nicht verfügbar'}));
+    } else ss.appendChild(el('p', {className: 'ka-muted', text: v.region === 'EUROPE' ? 'Für europäische Aktien nicht verfügbar.' : s.label || s.reasonText || 'Nicht verfügbar'}));
     pair.appendChild(ss);
     // Technik
     var tr = v.trend, ts = el('section', {className: 'wl-mini'}, [el('h3', {text: 'Technik'})]);
@@ -276,7 +311,8 @@
         kv.appendChild(el('dt', {text: x[0]})); kv.appendChild(el('dd', {text: x[1]}));
       });
       ts.appendChild(kv);
-    } else ts.appendChild(el('p', {className: 'ka-muted', text: tr.reasonText || 'Nicht verfügbar'}));
+    } else if (v.region === 'EUROPE') ts.appendChild(europeSection(v, 'technical', 'Chart-Lage in Technical'));
+    else ts.appendChild(el('p', {className: 'ka-muted', text: tr.reasonText || 'Nicht verfügbar'}));
     pair.appendChild(ts);
     // Notiz und Benachrichtigung
     var ns = el('section', {className: 'wl-own'}, [el('h3', {text: 'Deine Notiz'})]);

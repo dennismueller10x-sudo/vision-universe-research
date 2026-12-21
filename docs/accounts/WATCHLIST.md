@@ -167,8 +167,10 @@ Ohne Anmeldung merken sich die Produkte Aktien nur im Browser:
 das Listing im Europa-Katalog (`discover/data/europe/catalog.json`) eine geklärte Identität (`instrumentId`, Status ACCEPTED) trägt:
 565 von 754 Titeln. Die Übersicht (`scripts/watchlist/build-summary.mjs`, Spalten `rg` = `EUROPE`, `eu` = `securityId`, `lg`, `oc`/`ou`)
 führt diese Titel mit Schlusskurs in Euro aus der Tagesreihe von Discover Europa (EZB-Referenzkurs vom Kursdatum, Hinweis
-„umgerechnet aus CHF“), Tagesveränderung und Link auf `/discover/#/s/EUROPE/<securityId>`; Quant, Technik und Supertrader zeigen
-„Für europäische Aktien noch nicht verfügbar“. Keine Datenbankänderung: `watchlist_items.instrument_id` (`^vu_[a-f0-9]+$`) und
+„umgerechnet aus CHF“), Tagesveränderung und Link auf `/discover/#/s/EUROPE/<securityId>`. Weitere Module je Titel aus dem echten Verfügbarkeits-Manifest
+(`/core/data/stock-availability/<shard>.json`, `scripts/core/stock-availability.mjs`, `core/watchlist-view.js` 1.1.0
+`availabilityShards`/`modules`): Quant Europa (`/quant/europa/#/<securityId>`), Technical, Chartbild, Elliott und Fundamental
+erscheinen als Link, sobald der Erzeuger den Titel führt; Supertrader bleibt „nicht verfügbar“ (nur Schattenlauf). Keine Datenbankänderung: `watchlist_items.instrument_id` (`^vu_[a-f0-9]+$`) und
 `ticker_at_add` (`SAP.DE`) passen schon. Die 189 Titel ohne geklärte Identität (DISCOVER_ONLY) bleiben auf dem Gerät und werden beim
 Übernehmen genannt (`planMerge` → `localOnly`). Merken auf der Europa-Seite und im Screener schreibt angemeldet zugleich ins Konto
 (`assets/watchlist-button.js#followListing`).

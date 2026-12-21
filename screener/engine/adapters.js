@@ -83,7 +83,11 @@
       added++;
     });
     a.count = cols.s.length;
+    /* Vergleichskurs der Geldfilter (products/screener/producer/build-europe.mjs, currency.compare): Euro -> US-Dollar, nur fuer den
+       Vergleich (engine.js#compareColumn); fehlt er, nehmen Europa-Zeilen an Geldfiltern nicht teil. */
+    var cmp = e.currency && e.currency.compare;
     a.europe = { schema: e.schema, asOf: e.asOf || null, count: added, currency: e.currency || null,
+      compare: cmp && cmp.currency === 'USD' && cmp.perUnit && cmp.perUnit.EUR > 0 ? { currency: 'USD', perUnit: { EUR: cmp.perUnit.EUR }, asOf: cmp.asOf || null, source: cmp.source || null } : null,
       fundamentals: e.fundamentals ? { withData: e.fundamentals.withData, convertedFromOther: e.fundamentals.convertedFromOther, source: e.fundamentals.source || null } : null };
     return added;
   }

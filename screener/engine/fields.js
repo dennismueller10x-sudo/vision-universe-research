@@ -72,7 +72,7 @@
     n('enterpriseValue', { col: 'ev', group: 'size', unit: 'usd', label: 'Unternehmenswert (EV)', short: 'EV', en: 'Enterprise Value', source: 'fundamentals', scale: 'log', pro: true, formula: 'ev',
       desc: 'Marktkapitalisierung plus Finanzschulden minus Kasse. Nur wo die Verschuldung berichtet ist.', keywords: ['ev', 'enterprise'] }),
     n('price', { col: 'price', group: 'size', unit: 'usd', label: 'Kurs', en: 'Price', source: 'price', scale: 'log',
-      desc: 'Letzter Tagesschlusskurs in US-Dollar; europäische Aktien in Euro (umgerechnet mit dem EZB-Referenzkurs vom Kursdatum).', keywords: ['preis', 'price', 'kurs'], presets: [['> 5 $', 'gt', 5], ['> 20 $', 'gt', 20], ['< 10 $', 'lt', 10]] }),
+      desc: 'Letzter Tagesschlusskurs in US-Dollar; europäische Aktien in Euro (umgerechnet mit dem EZB-Referenzkurs vom Kursdatum). Filter und Sortierung vergleichen in US-Dollar: Euro-Kurse dafür mit dem EZB-Kurs EUR/USD umgerechnet.', keywords: ['preis', 'price', 'kurs'], presets: [['> 5 $', 'gt', 5], ['> 20 $', 'gt', 20], ['< 10 $', 'lt', 10]] }),
     n('avgVolume', { col: 'avgVol', group: 'size', unit: 'count', label: 'Ø Handelsvolumen (20 T.)', short: 'Ø Volumen', en: 'Average Volume', source: 'price', scale: 'log',
       desc: 'Durchschnittlich gehandelte Stückzahl der letzten 20 Handelstage.', keywords: ['volume', 'volumen', 'liquidität'], presets: [['> 500 Tsd.', 'gt', 5e5], ['> 1 Mio.', 'gt', 1e6]] }),
     n('dollarVolume', { col: 'dollarVol', group: 'size', unit: 'usd', label: 'Ø Handelsumsatz (20 T.)', short: 'Dollar-Volumen', en: 'Dollar Volume', source: 'price', scale: 'log',

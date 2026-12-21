@@ -71,3 +71,34 @@ test('Static-Adapter lädt Europa mit, Kursreihe aus Discover Europa; fehlt die 
   await c.load();
   assert.equal(c.dataset().size, 1);
 });
+
+/* Kursfilter mit Europa (Folgearbeit 21.12.2026): „Kurs > X $“ verglich US-Dollar mit Euro. Geldspalten vergleichen jetzt in
+   US-Dollar, Europa-Beträge mit dem einen EZB-Kurs des Europa-Universums (currency.compare, build-europe.mjs, zentraler FX-Layer);
+   angezeigt bleibt Euro. US-Ergebnisse bleiben byte-gleich. */
+test('Geldfilter mit Europa: Vergleich in US-Dollar über currency.compare, Anzeige in Euro, US unverändert', () => {
+  const EUc = { ...EU, currency: { display: 'EUR', compare: { currency: 'USD', perUnit: { EUR: 1.1 }, asOf: '2026-12-18', source: 'ecb' } } };
+  const q = (filters, sort) => Query.validate({ v: 1, groups: [{ id: 'g1', op: 'AND', filters }], ...(sort ? { sort } : {}) });
+  /* SAP 187,20 € = 205,92 $; NVDA 180,50 $; Nestlé 91,56 € = 100,72 $. */
+  const a = us(); Adapters.mergeEurope(a, EUc);
+  const ds = Engine.createDataset(a);
+  const over200 = Engine.evaluate(ds, q([{ field: 'price', op: 'gt', value: 200 }]));
+  assert.deepEqual(over200.indices.map((i) => ds.symbol(i)), ['SAP.DE'], '187,20 € liegen über 200 $');
+  const under185 = Engine.evaluate(ds, q([{ field: 'price', op: 'lt', value: 185 }]));
+  assert.deepEqual(under185.indices.map((i) => ds.symbol(i)).sort(), ['NESN.SW', 'NVDA'], 'ohne Umrechnung wäre SAP (187,20) nicht unter 185 – richtig; NVDA 180,50 $ ja');
+  assert.match(ds.text('price', 1), /^187,20\s€$/, 'Anzeige weiter in Euro');
+  assert.equal(ds.value('price', 1), 187.2, 'ds.value bleibt der Euro-Betrag');
+  const why = Engine.why(ds, q([{ field: 'price', op: 'gt', value: 200 }]), 1)[0].items[0];
+  assert.equal(why.pass, true); assert.match(why.shown, /€$/);
+  const sorted = Engine.sortIndices(ds, q([], { field: 'price', dir: 'desc' }), [0, 1, 2]).map((i) => ds.symbol(i));
+  assert.deepEqual(sorted, ['SAP.DE', 'NVDA', 'NESN.SW'], 'Sortierung in US-Dollar');
+  /* Ohne Kurs: Europa nimmt am Geldfilter nicht teil (nie Euro als Dollar). */
+  const b = us(); Adapters.mergeEurope(b, EU);
+  const dsb = Engine.createDataset(b);
+  assert.deepEqual(Engine.evaluate(dsb, q([{ field: 'price', op: 'gt', value: 1 }])).indices.map((i) => dsb.symbol(i)), ['NVDA']);
+  /* Nur US: dieselbe Spalte, dieselben Treffer, dieselbe Reihenfolge wie ohne Europa. */
+  const onlyUs = us(), dsu = Engine.createDataset(onlyUs);
+  assert.equal(dsu.compareColumn('price'), dsu.column('price'));
+  const usFilter = [{ field: 'country', op: 'in', value: ['US'] }, { field: 'price', op: 'gt', value: 100 }];
+  assert.deepEqual(Engine.evaluate(ds, q(usFilter)).indices.map((i) => ds.symbol(i)), Engine.evaluate(dsu, q(usFilter)).indices.map((i) => dsu.symbol(i)));
+  assert.deepEqual(Engine.histogram(dsu, 'price'), Engine.histogram(Engine.createDataset(us()), 'price'));
+});
