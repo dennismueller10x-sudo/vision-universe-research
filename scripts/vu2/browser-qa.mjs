@@ -122,7 +122,7 @@ const ROUTES=[
    Screenreader "Quant Screener". Methodik ist sekundaer (Hero, Fuss). */
 /* Konzept Quant 2026-11, Entscheidung 3: Quant · Screener · Anlagestile · Aktien. Rahmen nach App-Konzept 2 (11/2026): die Bereiche
    stehen als Reiter unter dem Kopf, danach die uebrigen Eintraege der Menueliste „In Quant“; das Dock ist auf jeder Seite dasselbe. */
-const SOLL_BEREICHE=['Quant','Screener','Anlagestile','Aktien','Meldungen','Rangliste','Quant Europa','Forschung','Methodik','Technische Lagen','Fundamentaldaten'];
+const SOLL_BEREICHE=['Quant','Screener','Anlagestile','Aktien','Meldungen','Rangliste','Forschung','Methodik','Technische Lagen','Fundamentaldaten'];
 const SOLL_DOCK=['Home','Discover','News','Ich'];
 async function bereit(page,view){
  await page.waitForFunction(v=>{const m=document.querySelector('main#qx-main');return !!m&&m.dataset.ready==='true'&&m.getAttribute('aria-busy')==='false'&&(!v||m.dataset.view===v)&&!m.querySelector('.qx-loading');},view||null,{timeout:45000});

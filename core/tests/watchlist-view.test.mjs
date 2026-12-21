@@ -460,7 +460,7 @@ test("Europa: SAP.DE aus dem Katalog mit Kurs in Euro und Europa-Link; Europa-Li
   }
   assert.equal(withAvail.modules.find(m => m.product === "supertrader").href, null);
   const q = withAvail.links.find(l => l.product === "quant");
-  if (has("quant")) assert.equal(q.href, "/quant/europa/#/ref_SAP_DE_XETR");
+  if (has("quant")) assert.equal(q.href, "/quant/#/aktie/ref_SAP_DE_XETR");
   /* US-Ansichten bleiben unverändert: kein Feld modules, dieselben Verweise mit und ohne Ausschnitt. */
   const nv = byTicker("NVDA");
   assert.deepEqual(W.view(ix, { instrumentId: nv }, REAL_NOW, { [shards[0].key]: shard }), W.view(ix, { instrumentId: nv }, REAL_NOW));

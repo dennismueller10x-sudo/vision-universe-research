@@ -8,8 +8,8 @@
      discover US      stock-index/US_REAL.json  UND  stocks/US_REAL/<SYM>.json   (discover/app.js laedt beides)
      discover EUROPE  europe/catalog.json       UND  europe/manifest.json#series  (Detail = Katalog + Kursreihe)
      quant            product/universe-list-v1.json.gz entries[].s               (Aktienliste der Quant-Seite)
-     quant EUROPE     product/europe-quant-v1.json rows[] mit eligible=true      (Quant Europa /quant/europa/#/<securityId>:
-                      Momentum und Risiko; nicht bewertete Titel zeigt die Seite nur mit Grund, sie gelten nicht als verfuegbar)
+     quant EUROPE     product/europe-quant-v1.json rows[] mit eligible=true      (Quant-Aktienseite /quant/#/aktie/<securityId>:
+                      Quant Score und Faktoren der Region Europa; nicht bewertete Titel zeigt die Seite nur mit Grund, sie gelten nicht als verfuegbar)
      technik/elliott  technical-intelligence/v3/index.json.gz rows[].t           (Chartbild /elliott/#/<T>)
      technik/elliott EUROPE  technical-intelligence/v3/europe/index.json rows[].t  (Chartbild /elliott/#/EUROPE/<securityId>)
      technical        technical/data/screener-v1.json cols.s                      (Chart Studio /technical/#/chart/<T>)

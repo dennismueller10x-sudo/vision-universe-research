@@ -59,7 +59,8 @@
      Discover, Technical (Chart Studio rechnet im Browser aus der Europa-Kurshistorie,
      technical/engine/europe.js), Technik/Elliott (Chartbild aus v3/europe/<securityId>,
      scripts/technical/lib/ti-europe.mjs), Fundamental (Geschaeftszahlen aus Fiscal.ai) und
-     Quant Europa (Momentum und Risiko, /quant/europa/, quant/data/product/europe-quant-v1.json).
+     Quant (Aktienseite der Quant-App /quant/#/aktie/<securityId>, Werte aus quant/data/product/europe-quant-v1.json;
+     seit 21.12.2026 in die bestehende Ansicht integriert, die fruehere Seite /quant/europa/ ist entfernt).
      Supertrader (nur Schattenlauf) und Hedgefonds (13F) fuehren keine .DE/.PA-Listings. */
   var ROUTABLE = Object.freeze({
     US: Object.freeze(["discover", "quant", "technical", "technik", "elliott", "supertrader", "fundamental", "hedgefonds"]),
@@ -161,8 +162,8 @@
       /* Fundamental Europa: Adresse ueber die securityId des Listings (fundamental/engine/model.js#parseRoute:
          #/ref_SAP_DE_XETR; das Kuerzel allein #/SAP.DE nennt die Boerse nicht). */
       if (product === "fundamental") return "/fundamental/#/" + id;
-      /* Quant Europa (quant/europa/app.js#route): #/<securityId>, eigene Seite neben dem US-Quant. */
-      if (product === "quant") return "/quant/europa/#/" + id;
+      /* Quant-App (quant/app/app.js#parse, Ansicht aktieEu): #/aktie/<securityId>, dieselbe Ansicht wie für US-Aktien. */
+      if (product === "quant") return "/quant/#/aktie/" + id;
       return "/discover/#/s/EUROPE/" + id;
     }
     var t = enc(ctx.ticker);
@@ -213,12 +214,15 @@
       if (parts[1] === "EUROPE") { try { return { product: "discover", ctx: fromEurope({ securityId: parts[2] }) }; } catch (e) { return null; } }
       return null;
     }
+    if (path === "/quant/" && parts[0] === "aktie" && parts[1] && parts.length === 2 && EU_SECURITY_ID.test(parts[1])) {
+      try { return { product: "quant", ctx: fromEurope({ securityId: parts[1] }) }; } catch (e) { return null; }
+    }
     if (path === "/quant/" && parts[0] === "aktie" && parts[1]) {
       /* Wie quant/app/app.js#parse: technik/chartbild sind Altadressen des Chartbilds, alles andere die Aktienseite. */
       if (parts[2] === "technik" || parts[2] === "chartbild") return us(pro ? "elliott" : "technik", parts[1]);
       return us("quant", parts[1]);
     }
-    /* quant/europa/app.js#route: #/<securityId> (dekodiert); #/ ist die Europa-Liste, keine Aktie. */
+    /* Fruehere Adresse /quant/europa/#/<securityId> (Seite entfernt 21.12.2026) bleibt lesbar; #/ ist keine Aktie. */
     if (path === "/quant/europa/" && parts.length === 1 && EU_SECURITY_ID.test(parts[0])) {
       try { return { product: "quant", ctx: fromEurope({ securityId: parts[0] }) }; } catch (e) { return null; }
     }

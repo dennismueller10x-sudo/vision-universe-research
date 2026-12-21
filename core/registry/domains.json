@@ -637,7 +637,7 @@
       "workflow": "quant-europe.yml",
       "schedule": "nach jedem erfolgreichen Europa-Tagesrefresh, jeder Lueckenfuellung und jedem Lauf der Europa-Geschaeftszahlen (workflow_run); sonst manuell",
       "freshness": {"kind": "none"},
-      "consumers": ["Quant Europa (/quant/europa/)", "Supertrader Europa Schattenlauf (intern, nur Lauf-Artefakt)"],
+      "consumers": ["Quant-Rangliste (Filter Region) und Quant-Aktienseite (/quant/#/aktie/<securityId>)", "Supertrader Europa Schattenlauf (intern, nur Lauf-Artefakt)"],
       "knownGaps": [
         "Profitabilitaet fehlt, solange die Fiscal-Projektion kein operatives Ergebnis TTM fuehrt (roicTtm, operatingMarginTtm); Bewertung fehlt ohne ausstehende Aktienzahl (NO_PIT_SHARE_COUNT); Revisions wie in den USA BLOCKED_EXTERNAL. Damit erreichte am 21.12.2026 kein Titel 60 % Gewicht.",
         "Nur Schlusskurse: 52-Wochen-Hoch auf Schlussbasis, kein Volumen.",

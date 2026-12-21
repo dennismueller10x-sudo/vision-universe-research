@@ -38,8 +38,8 @@ test("Identitaet · SAP.DE ist nicht SAP, MRK.DE (Merck KGaA) ist nicht MRK (Mer
   assert.equal(SC.href(sapDe, "elliott"), "/elliott/#/EUROPE/ref_SAP_DE_XETR?ansicht=profi");
   /* Fundamental Europa (Fiscal.ai, Owner 20.12.2026): ebenfalls über die securityId. */
   assert.equal(SC.href(sapDe, "fundamental"), "/fundamental/#/ref_SAP_DE_XETR");
-  /* Quant Europa (Momentum und Risiko, /quant/europa/): ebenfalls über die securityId. */
-  assert.equal(SC.href(sapDe, "quant"), "/quant/europa/#/ref_SAP_DE_XETR");
+  /* Quant (Owner 21.12.2026: integriert in die Quant-App, /quant/#/aktie/<securityId>): ebenfalls über die securityId. */
+  assert.equal(SC.href(sapDe, "quant"), "/quant/#/aktie/ref_SAP_DE_XETR");
   /* Supertrader führt Europa nur im Schattenlauf: kein Ziel. */
   for (const p of ["supertrader", "hedgefonds"]) assert.equal(SC.href(sapDe, p), null, p);
   for (const p of ["discover", "quant", "technical", "technik", "elliott", "fundamental"]) {
@@ -50,10 +50,13 @@ test("Identitaet · SAP.DE ist nicht SAP, MRK.DE (Merck KGaA) ist nicht MRK (Mer
   assert.equal(SC.parse("/technical/#/chart/EUROPE/ref_SAP_DE_XETR/signale").product, "technical");
   assert.equal(SC.parse("/elliott/#/EUROPE/SAP.DE"), null);
   assert.equal(SC.parse("/technical/#/chart/EUROPE/SAP.DE"), null);
-  assert.equal(SC.href(mrkDe, "quant"), "/quant/europa/#/ref_MRK_DE_XETR", "Merck KGaA, nicht Merck & Co");
+  assert.equal(SC.href(mrkDe, "quant"), "/quant/#/aktie/ref_MRK_DE_XETR", "Merck KGaA, nicht Merck & Co");
   assert.equal(SC.href(mrk, "quant"), "/quant/#/aktie/MRK");
   assert.equal(SC.parse("/quant/europa/#/"), null, "Europa-Liste ist keine Aktie");
   assert.equal(SC.parse("/quant/europa/#/SAP.DE"), null, "Kürzel nennt die Börse nicht");
+  const qe = SC.parse("/quant/#/aktie/ref_SAP_DE_XETR");
+  assert.equal(qe.product, "quant"); assert.equal(qe.ctx.region, "EUROPE"); assert.equal(qe.ctx.securityId, "ref_SAP_DE_XETR");
+  assert.equal(SC.parse("/quant/europa/#/ref_SAP_DE_XETR").ctx.securityId, "ref_SAP_DE_XETR", "Altadresse bleibt lesbar");
   assert.equal(SC.VERSION, "core-stock-context-1.5.0");
 });
 
@@ -176,7 +179,7 @@ test("Verfuegbarkeit · nur mit Nachweis 'available'; ohne Manifest neutral 'unk
   const e = Object.fromEntries(SC.availability(sapDe, manifest).map((m) => [m.product, m]));
   assert.equal(e.discover.state, "available");
   /* Quant Europa: adressierbar; ohne Europa-Liste im Manifest neutral "unknown", mit Liste nur bei Nachweis. */
-  assert.deepEqual([e.quant.state, e.quant.reason, e.quant.href], ["unknown", "NOT_IN_MANIFEST", "/quant/europa/#/ref_SAP_DE_XETR"]);
+  assert.deepEqual([e.quant.state, e.quant.reason, e.quant.href], ["unknown", "NOT_IN_MANIFEST", "/quant/#/aktie/ref_SAP_DE_XETR"]);
   const withQe = { schema: SC.SCHEMA, modules: Object.assign({}, manifest.modules, { quant: { US: ["NVDA"], EUROPE: ["ref_SAP_DE_XETR"] } }) };
   assert.equal(SC.moduleState(sapDe, "quant", withQe).state, "available");
   assert.equal(SC.moduleState(SC.fromSearchEntry(entry("EUROPE", "MRK.DE")), "quant", withQe).state, "unavailable");

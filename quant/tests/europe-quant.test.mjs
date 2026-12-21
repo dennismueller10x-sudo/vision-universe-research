@@ -2,7 +2,7 @@
 // unveraenderten US-Vertrag, eigene Grundgesamtheit. Synthetische Reihen, keine Produktionsdaten.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const EQ = require('../engines/europe-quant.js');
@@ -240,4 +240,28 @@ test('EQ-11 Fundamentalfaktoren in der Grundgesamtheit EUROPE: generisch ab 200 
   // Bankwerte stehen nicht in der generischen Grundgesamtheit (Qualitaet): 210 generische Titel.
   const genericEquity = out.filter((o) => o.quality.template === null && o.quality.components.find((c) => c.id === 'equityToAssets').state === 'AVAILABLE');
   assert.equal(genericEquity.length, 210);
+});
+
+test('EQ-12 · Eine Ansicht (Owner 21.12.2026): Europa in Rangliste und Aktienseite der Quant-App, Vorgabe USA, Region genannt', async () => {
+  const read = (p) => readFileSync(new URL(p, import.meta.url), 'utf8');
+  const ranking = read('../app/page-ranking.js'), app = read('../app/app.js'), stock = read('../app/page-stock-europe.js');
+  const ASSUMPTION = 'Annahme: Geschäftszahlen gelten 60 Tage nach Quartalsende bzw. 120 Tage nach Geschäftsjahresende als veröffentlicht (Fiscal.ai liefert kein Veröffentlichungsdatum).';
+  // Filter Alle | USA | Europa | Deutschland; ohne Parameter bleibt es USA (Erstaufruf wie bisher), Europa laedt erst bei Bedarf.
+  assert.match(ranking, /\["alle", "Alle"\], \["usa", "USA"\], \["europa", "Europa"\], \["deutschland", "Deutschland"\]/);
+  assert.match(ranking, /: "usa"; \}/);
+  assert.match(ranking, /if \(state\.region !== "usa"\) setRegion\(state\.region\); else draw\(\);/);
+  for (const src of [ranking, stock]) { assert.ok(src.includes('Scores sind innerhalb der Region berechnet (USA bzw. Europa).')); assert.ok(src.includes(ASSUMPTION)); }
+  // Aktienseite: securityId-Adresse in der App, kein eigenes Menue, alte Adresse leitet weiter.
+  assert.match(app, /r\.view = "aktieEu"/);
+  assert.match(app, /page-stock-europe\.js/);
+  assert.equal(existsSync(new URL('../europa/', import.meta.url)), false, 'keine zweite Europa-Seite');
+  assert.doesNotMatch(read('../../products/quant/module.json'), /europa/);
+  const SC = require('../../core/stock-context.js');
+  assert.equal(SC.href(SC.fromEurope({ securityId: 'ref_SAP_DE_XETR', ticker: 'SAP.DE' }), 'quant'), '/quant/#/aktie/ref_SAP_DE_XETR');
+  // Euro ueber den zentralen FX-Layer; ohne Kurs bleibt die Boersenwaehrung mit Grund.
+  const { lastPrice } = await import('../../scripts/quant/build-europe-quant.mjs');
+  assert.deepEqual(lastPrice(null, [['2026-12-18', 187.2]], 'EUR'), { date: '2026-12-18', close: 187.2, currency: 'EUR', eur: 187.2, eurReason: null });
+  assert.equal(lastPrice(null, [['2026-12-18', 100]], 'GBX').eurReason, 'FX_UNAVAILABLE');
+  const fx = { regionSeries: (pts, cur) => ({ available: true, points: pts.map((p) => [p[0], p[1] / 10]) }) };
+  assert.equal(lastPrice(fx, [['2026-12-18', 100]], 'SEK').eur, 10);
 });

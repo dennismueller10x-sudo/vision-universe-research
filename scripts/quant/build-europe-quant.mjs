@@ -26,6 +26,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
+import { fxLayer } from "../technical/lib/ti-europe.mjs";
 
 const require = createRequire(import.meta.url);
 const ROOT_DEFAULT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -99,12 +100,15 @@ export async function loadEuropeTitles({ root = ROOT_DEFAULT, now = new Date().t
       return data;
     } });
   const benchmark = loadBenchmark(root, manifest);
+  const fx = fxLayer(root);
   const nowMs = Date.parse(now);
   const titles = [];
   for (const security of catalog.securities) {
     const listing = (security.listings || []).find((l) => l.listingId === security.primaryListingId) || security.listings?.[0] || {};
+    const isinCountry = /^[A-Z]{2}/.test(security.isin || "") ? security.isin.slice(0, 2) : null;
     const row = { securityId: security.securityId, ticker: listing.ticker || security.ticker || null, name: security.name || null,
-      mic: listing.mic || null, currency: listing.currency || null, eligible: false, reasons: [], metrics: null, asOf: null, factors: null };
+      mic: listing.mic || null, currency: listing.currency || null, country: isinCountry || security.logo?.issuerCountry || null,
+      eligible: false, reasons: [], metrics: null, asOf: null, price: null, factors: null };
     const title = { security, listing, row, points: null, raw: null, alreadyAdjusted: false, sessions: [], verdict: null };
     titles.push(title);
     const res = await client.getPriceSeries({ region: "EUROPE", securityId: security.securityId }, { range: "MAX" });
@@ -123,8 +127,23 @@ export async function loadEuropeTitles({ root = ROOT_DEFAULT, now = new Date().t
     row.metrics = verdict.metrics;
     row.reasons = verdict.reasons;
     row.asOf = last;
+    row.price = lastPrice(fx, points, row.currency);
   }
   return { titles, benchmark };
+}
+
+/* Letzter veroeffentlichter Schluss in Boersenwaehrung und in Euro ueber den zentralen FX-Layer
+   (quant/engines/fx, EZB-Reihen dieser Auslieferung). Ohne verwendbaren Kurs bleibt eur null, mit Grund. */
+export function lastPrice(fx, points, currency) {
+  const p = Array.isArray(points) && points.length ? points.at(-1) : null;
+  if (!p || typeof p[1] !== "number") return null;
+  const cur = String(currency || "").toUpperCase();
+  const out = { date: p[0], close: p[1], currency: cur || null, eur: null, eurReason: null };
+  if (cur === "EUR") { out.eur = p[1]; return out; }
+  const c = fx && cur ? fx.regionSeries([p], cur, "EUROPE") : null;
+  if (c && c.available && c.points.length === 1 && typeof c.points[0][1] === "number") out.eur = Math.round(c.points[0][1] * 10000) / 10000;
+  else out.eurReason = "FX_UNAVAILABLE";
+  return out;
 }
 
 /**
