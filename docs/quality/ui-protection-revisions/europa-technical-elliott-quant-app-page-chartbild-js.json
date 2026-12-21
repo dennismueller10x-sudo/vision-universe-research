@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-20",
+  "pr": 3112,
+  "ownerApproval": "Owner 20.12.2026 (Auftrag dieser Sitzung, weitergegeben von der Steuerungssitzung): deutsche und europäische Aktien sollen in Technical und Elliott wie US-Aktien funktionieren, gleiches Design; Marketstack- und Fiscal-Kurse sind für diese Analysen freigegeben (core/rights/derived-analytics.json, #3099).",
+  "file": "quant/app/page-chartbild.js",
+  "from": "90788903fc48d8ee741f4504f42798b45de7f1df578dfc07ae965fa44d741238",
+  "to": "76e06c064dd65b7b58d06dd0126918fdea58381acac39f44b0697a106edab3da",
+  "scope": "Europa-Aktien im Chartbild: Schlüssel securityId (ref_SAP_DE_XETR), Kurseinheit Euro, Aktienkopf über StockContext.fromEurope ohne US-Tageskurs, Rückweg zur Discover-Seite, Technical-Link #/chart/EUROPE/<id>, Grund der Auslassung aus v3/europe/index.json. US-Pfad unverändert (DOM vorher/nachher identisch); keine Zahlen, Scores oder Bewertungen berührt."
+}

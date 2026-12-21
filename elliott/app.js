@@ -41,10 +41,18 @@
     if (!state.namesPromise) {
       state.namesPromise = fetchRes("/quant/data/product/universe-names-v1.json.gz").then(gunzipJson)
         .catch(function () { return fetchRes("/quant/data/product/universe-list-v1.json.gz").then(gunzipJson); })
-        .then(function (d) { state.names = (d.entries || []).filter(function (e) { return e && e.s; }); return state.names; })
+        .then(function (d) { return europeNames().then(function (eu) { state.names = (d.entries || []).filter(function (e) { return e && e.s; }).concat(eu); return state.names; }); })
         .catch(function (e) { state.namesPromise = null; throw e; });
     }
     return state.namesPromise;
+  }
+  /* Europa-Aktien (Owner 20.12.2026) in der Suche: aus dem Europa-Index der Analyse (v3/europe/index.json), auch Titel ohne Analyse -
+     die Detailseite nennt dann den Grund. Eintrag { s: Kuerzel (SAP.DE), n: Name, id: securityId }; ohne Index nur US. */
+  function europeNames() {
+    return fetchRes("/quant/data/technical-intelligence/v3/europe/index.json").then(function (r) { return r.json(); }).then(function (ix) {
+      return (ix.rows || []).concat(ix.skipped || []).filter(function (r) { return r && r.t && r.d && M.isEuropeId(r.t); })
+        .map(function (r) { return { s: r.d, n: r.n || r.d, id: r.t }; });
+    }).catch(function () { return []; });
   }
   function ensureHome() {
     if (state.status === "ready" || state.status === "loading") return;
@@ -131,7 +139,7 @@
         if (global.console) console.error("Elliott detail", e);
         if (state.detailKey !== mine) return;
         detailRoot.replaceChildren(el("main", { class: "qx-main" }, [el("section", { class: "el-empty", role: "alert" }, [el("h2", { text: "Die Elliott-Analyse ist gerade nicht verfügbar" }),
-          el("p", { text: "Die Analyse konnte nicht geladen werden." }), el("a", { class: "el-btn", href: "/elliott/#/" + encodeURIComponent(s.ticker), onclick: function (ev) { ev.preventDefault(); showDetail(s); }, text: "Erneut versuchen" }),
+          el("p", { text: "Die Analyse konnte nicht geladen werden." }), el("a", { class: "el-btn", href: M.detailHref(s.ticker), onclick: function (ev) { ev.preventDefault(); showDetail(s); }, text: "Erneut versuchen" }),
           el("a", { class: "el-all", href: "#/", text: "Zur Elliott-Übersicht" })])]));
       });
     if (global.VUNavigation) global.VUNavigation.dock({});
@@ -258,7 +266,7 @@
         hits.forEach(function (h, i) {
           var cards = byT[h.s];
           list.append(el("li", { id: "el-hit-" + i, role: "option", "aria-selected": "false", class: "el-hit" }, [
-            el("a", { href: M.detailHref(h.s), tabindex: "-1" }, [el("b", { text: h.n || h.s }), el("span", { class: "el-hit-t", text: h.s }), el("span", { class: "el-hit-h" + (cards ? " has" : ""), text: M.searchHint(cards) })])
+            el("a", { href: M.detailHref(h.id || h.s), tabindex: "-1" }, [el("b", { text: h.n || h.s }), el("span", { class: "el-hit-t", text: h.s }), el("span", { class: "el-hit-h" + (cards ? " has" : ""), text: M.searchHint(cards) })])
           ]));
         });
         live.textContent = hits.length + (hits.length === 1 ? " Treffer" : " Treffer");
@@ -286,8 +294,9 @@
       else if (ev.key === "Enter") {
         ev.preventDefault();
         var pick = hits[active >= 0 ? active : 0], raw = input.value.trim().toUpperCase();
-        if (pick) global.location.hash = "#/" + encodeURIComponent(pick.s);
-        else if (/^[A-Z0-9.-]{1,12}$/.test(raw) && (!state.names || state.names.some(function (e) { return String(e.s).toUpperCase() === raw; }))) global.location.hash = "#/" + encodeURIComponent(raw);   // Namensliste nicht geladen: Kuerzel direkt oeffnen; geladen: nur bekannte Kuerzel
+        var known = !pick && state.names ? state.names.filter(function (e) { return String(e.s).toUpperCase() === raw; })[0] : null;
+        if (pick || (known && known.id)) global.location.hash = (pick || known).id ? "#/EUROPE/" + encodeURIComponent((pick || known).id) : "#/" + encodeURIComponent(pick.s);
+        else if (/^[A-Z0-9.-]{1,12}$/.test(raw) && (!state.names || known)) global.location.hash = "#/" + encodeURIComponent(raw);   // Namensliste nicht geladen: Kuerzel direkt oeffnen; geladen: nur bekannte Kuerzel
       }
     });
     closeSearch = close;

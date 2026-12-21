@@ -41,7 +41,7 @@
 
   if (!Identity || typeof Identity.securityIdForTicker !== "function") throw new Error("VUCore.Identity fehlt (core/identity.js vor stock-context.js laden)");
 
-  var VERSION = "core-stock-context-1.3.0";
+  var VERSION = "core-stock-context-1.4.0";
   var REGIONS = Object.freeze(["US", "EUROPE"]);
   /* Reihenfolge der Kacheln im Navigator. */
   var PRODUCTS = Object.freeze(["discover", "quant", "technical", "technik", "elliott", "supertrader", "fundamental", "hedgefonds"]);
@@ -55,11 +55,14 @@
   /* ref_<SYM>_<SUFFIX>_<MIC>, MIC nach ISO 10383 (vier Zeichen). */
   var EU_SECURITY_ID = /^ref_[A-Z0-9_]+_[A-Z0-9]{4}$/;
 
-  /* Welche Produkte eine Region adressieren koennen. Europa hat heute nur Discover
-     (Quant-Universum, Technik-Index und Supertrader-Seiten fuehren keine .DE/.PA-Listings). */
+  /* Welche Produkte eine Region adressieren koennen. Europa (Owner-Freigabe 20.12.2026):
+     Discover, Technical (Chart Studio rechnet im Browser aus der Europa-Kurshistorie,
+     technical/engine/europe.js) und Technik/Elliott (Chartbild aus v3/europe/<securityId>,
+     scripts/technical/lib/ti-europe.mjs). Quant-Universum, Supertrader, Fundamental (SEC)
+     und Hedgefonds (13F) fuehren keine .DE/.PA-Listings. */
   var ROUTABLE = Object.freeze({
     US: Object.freeze(["discover", "quant", "technical", "technik", "elliott", "supertrader", "fundamental", "hedgefonds"]),
-    EUROPE: Object.freeze(["discover"])
+    EUROPE: Object.freeze(["discover", "technical", "technik", "elliott"])
   });
 
   function str(x) { return x == null ? "" : String(x).trim(); }
@@ -147,7 +150,15 @@
     var ok = ctx && (ctx.region === "US" ? US_TICKER.test(ctx.ticker || "") : ctx.region === "EUROPE" && EU_SECURITY_ID.test(ctx.securityId || ""));
     if (!ok) throw fail("INVALID_CONTEXT");
     if ((ROUTABLE[ctx.region] || []).indexOf(product) < 0) return null;
-    if (ctx.region === "EUROPE") return "/discover/#/s/EUROPE/" + enc(ctx.securityId);
+    if (ctx.region === "EUROPE") {
+      var id = enc(ctx.securityId);
+      /* technical/engine/model.js#parseRoute: #/chart/EUROPE/<securityId>. */
+      if (product === "technical") return "/technical/#/chart/EUROPE/" + id;
+      /* elliott/engine/home-model.js#parseHash: #/EUROPE/<securityId>, Profi-Ansicht mit ?ansicht=profi. */
+      if (product === "technik") return "/elliott/#/EUROPE/" + id;
+      if (product === "elliott") return "/elliott/#/EUROPE/" + id + "?ansicht=profi";
+      return "/discover/#/s/EUROPE/" + id;
+    }
     var t = enc(ctx.ticker);
     switch (product) {
       case "discover": return "/discover/#/s/US_REAL/" + t;
@@ -202,8 +213,16 @@
       return us("quant", parts[1]);
     }
     if (path === "/quant/" && parts[0] === "elliott" && parts[1] && parts.length === 2) return us(pro ? "elliott" : "technik", parts[1]);
+    /* elliott/engine/home-model.js#parseHash: #/EUROPE/<securityId> (keine Dekodierung). */
+    if (path === "/elliott/" && rawParts.length === 2 && rawParts[0] === "EUROPE" && /^\/?EUROPE\/ref_[A-Z0-9_]+_[A-Z0-9]{4}$/.test(hpath)) {
+      try { return { product: pro ? "elliott" : "technik", ctx: fromEurope({ securityId: rawParts[1] }) }; } catch (e) { return null; }
+    }
     /* elliott/engine/home-model.js#parseHash: genau ein fuehrender Schraegstrich, keine Dekodierung. */
     if (path === "/elliott/" && /^\/?[A-Za-z0-9.-]{1,12}\/*$/.test(hpath) && rawParts.length === 1) return us(pro ? "elliott" : "technik", rawParts[0]);
+    /* technical/engine/model.js#parseRoute: #/chart/EUROPE/<securityId>[/signale]. */
+    if (path === "/technical/" && parts[0] === "chart" && parts[1] === "EUROPE" && parts[2] && (parts.length === 3 || (parts.length === 4 && parts[3] === "signale"))) {
+      try { return { product: "technical", ctx: fromEurope({ securityId: parts[2] }) }; } catch (e) { return null; }
+    }
     /* technical/engine/model.js#parseRoute: #/chart/<T> und #/chart/<T>/signale. */
     if (path === "/technical/" && parts[0] === "chart" && parts[1] && (parts.length === 2 || (parts.length === 3 && parts[2] === "signale"))) return us("technical", parts[1].toUpperCase());
     /* fundamental/engine/model.js#parseRoute: #/<T> (dekodiert, Grossschreibung); #/methodik ist keine Aktie. */
