@@ -211,3 +211,16 @@ test('RP-7 · Europa: eigener Block, US unverändert, Euro je Zeile, Region und 
   assert.ok(/noch keine Quant-Faktoren/.test(core_) && /EZB-Referenzkursen/.test(core_) && /Fiscal\.ai/.test(core_), 'Methodik nennt Quelle, Umrechnung und Lücken');
   assert.match(read('reports/app.js'), /DAX-Werte mit KGV unter 15/, 'fertiger Europa-Report');
 });
+
+/* Europa (Owner 21.12.2026): Quant-Faktoren, RSI, Woche, laufendes Jahr, relative Stärke gegen den DAX und Sektor aus dem
+   Screener-Erzeuger (build-europe.mjs, scripts/market/lib/europe-product-columns.mjs); fehlt ein Wert, bleibt er null. */
+test('RP-8 · Europa: Quant, RSI, relative Stärke und Sektor werden durchgereicht, nichts erfunden', () => {
+  const base = { ticker: 'SAP.DE', name: 'SAP SE', exchange: 'Xetra', exchangeCountry: 'DE', currency: 'EUR', indexes: ['DAX'], price: 187.2, r1y: -10 };
+  const eu = { asOf: '2026-12-18', rows: [
+    { ...base, securityId: 'ref_SAP_DE_XETR', quant: { fQuality: 54.29, fGrowth: 70.17, fMomentum: 59.24, fValue: 29.92, fProfitability: 76.64, fRevisions: null, fRisk: 21.91, fAvail: 6 },
+      tech: { rsi14: 45.78, perf1w: 0.0223, perfYtd: -0.1015 }, rsPct: 60.65, sector: null },
+    { ...base, ticker: 'ALV.DE', securityId: 'ref_ALV_DE_XETR', quant: null, tech: { rsi14: null }, rsPct: null, sector: 'fin' }] };
+  const out = buildReportData({ root, uni: universe(), consumerDir: join(tmpdir(), 'vu-rp-keine-sec-daten'), europe: eu }).europe.cols;
+  assert.deepEqual([out.fQuality[0], out.fMomentum[0], out.fRisk[0], out.rsi14[0], out.rsPct[0], out.perf1w[0], out.perfYtd[0], out.sec[0]], [54.29, 59.24, 21.91, 45.78, 60.65, 0.0223, -0.1015, null]);
+  assert.deepEqual([out.fQuality[1], out.rsi14[1], out.rsPct[1], out.sec[1]], [null, null, null, 'fin']);
+});

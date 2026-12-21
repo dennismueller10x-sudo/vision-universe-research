@@ -474,3 +474,35 @@ test("Europa: SAP.DE aus dem Katalog mit Kurs in Euro und Europa-Link; Europa-Li
   assert.deepEqual(W.planMerge(ix, legacy, [sap.instrumentId]).alreadyPresent, ["SAP.DE"]);
   assert.deepEqual(W.legacyEurope(() => "{kaputt"), []);
 });
+
+/* Europa wie US (Owner 21.12.2026): Quant-Faktoren aus europe-quant-v1.json (nur eligible), Technik auf den Euro-Schlüssen,
+   Elliott aus der Europa-Chartbild-Datei. Gesamtscore bleibt wie bei US zurückgehalten; Supertrader, SEC und 13F nicht. */
+test("Europa: Quant, Technik und Elliott aus veröffentlichten Europa-Daten, Werte wie die Quelle", () => {
+  const eq = JSON.parse(readFileSync(join(ROOT, "quant/data/product/europe-quant-v1.json"), "utf8"));
+  const cat = JSON.parse(readFileSync(join(ROOT, "discover/data/europe/catalog.json"), "utf8"));
+  const sap = cat.securities.find(s => s.securityId === "ref_SAP_DE_XETR");
+  const src = eq.rows.find(r => r.securityId === "ref_SAP_DE_XETR");
+  const v = W.view(ix, { instrumentId: sap.instrumentId, ticker: "SAP.DE" }, REAL_NOW);
+  if (src && src.eligible) {
+    assert.notEqual(v.quant.state, "UNAVAILABLE");
+    for (const f of v.quant.factors) {
+      const s = src.factors[f.id];
+      if (s && typeof s.score === "number") { assert.equal(f.score, Math.round(s.score * 10) / 10, f.id); assert.equal(f.band, s.band, f.id); }
+      else assert.equal(f.state, "UNAVAILABLE", f.id);
+    }
+    assert.equal(v.quant.composite.state, "WITHHELD", "Gesamtscore wie bei US zurückgehalten");
+  }
+  assert.ok(["AVAILABLE", "STALE"].includes(v.trend.state), "Technik auf Schlusskursen");
+  assert.equal(typeof v.trend.rsi14, "number");
+  assert.equal(v.trend.structure, null, "keine Trendstruktur für Europa");
+  assert.equal(v.volume.state, "UNAVAILABLE", "kein Volumen in der Europa-Reihe");
+  assert.equal(v.supertrader.reason, "EUROPE_NOT_COVERED");
+  assert.equal(v.filings.reason, "EUROPE_NOT_COVERED");
+  /* Nicht zugelassene Quant-Titel (eligible=false) tragen keine Faktoren. */
+  const out = eq.rows.find(r => r.eligible === false && cat.securities.some(s => s.securityId === r.securityId && s.instrumentId));
+  if (out) {
+    const k = real.cols.eu.indexOf(out.securityId);
+    if (k >= 0) assert.equal(real.cols.q[k], null);
+  }
+  assert.ok(real.sources.europe.covered.quant > 0 && real.sources.europe.covered.technical > 0 && real.sources.europe.covered.elliott > 0);
+});

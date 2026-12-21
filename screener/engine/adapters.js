@@ -47,7 +47,7 @@
      (products/screener/producer/build-europe.mjs, vu-screener-europe-1, Kurse in Euro) haengen sich an die US-Tabelle an.
      Gefuellt werden nur die Spalten, die Europa belegt: Name, Kuerzel, Boerse, Boersenland, Index, Kurs, Tagesveraenderung,
      1M/3M/6M/1J, Abstand zum 52W-Hoch und zur 50-Tage-Linie (Prozent -> Verhaeltnis wie die US-Spalten). Alles andere bleibt
-     null (keine SEC-Zahlen, Quant, Technik, Supertrader fuer Europa). Neue Spalten nur fuer die Darstellung: rg (Region),
+     null (keine SEC-Zahlen, kein Supertrader fuer Europa; Quant, Technik und Chartbild seit 21.12.2026, siehe unten). Neue Spalten nur fuer die Darstellung: rg (Region),
      eu (securityId), ei (instrumentId), cur (Anzeigewaehrung), ou (Boersenwaehrung vor der Umrechnung); bei US-Zeilen null.
      Fehlt die Datei oder passt das Schema nicht, bleibt der Screener beim US-Universum. */
   var EUROPE_SCHEMA = 'vu-screener-europe-1';
@@ -59,6 +59,10 @@
     'netMargin', 'fcfMargin', 'roe', 'roa', 'roic', 'cashConversion', 'curRatio', 'intCov', 'altZ', 'pioF', 'divGr', 'divYrs', 'payout', 'debtToEquity',
     'netDebtEbitda', 'cash', 'totalDebt', 'netCash', 'revenue', 'fcf', 'eps', 'pe', 'peg', 'ps', 'pb', 'evSales', 'evEbitda', 'pFcf', 'fcfYield', 'divYld']
     .forEach(function (k) { FUND_COLS[k] = true; });
+  /* Quant- und Technik-Spalten einer Europa-Zeile (Namen wie im US-Universum, products/screener/producer/build-universe.mjs#COLUMNS). */
+  var EU_COLS = {};
+  ['fQuality', 'fGrowth', 'fMomentum', 'fValue', 'fProfitability', 'fRevisions', 'fRisk', 'fAvail', 'rsi14', 'macdHist', 'sma50vs200', 'distEma21', 'bollB',
+    'perf1w', 'perfYtd', 'distSma200'].forEach(function (k) { EU_COLS[k] = true; });
   function mergeEurope(a, e) {
     if (!a || !a.cols || !e || e.schema !== EUROPE_SCHEMA || !Array.isArray(e.rows)) return 0;
     var cols = a.cols, n = cols.s.length, extra = ['rg', 'eu', 'ei', 'cur', 'ou', 'rc', 'fr', 'divYld'], seen = {};
@@ -72,6 +76,12 @@
         idx: Array.isArray(r.indexes) && r.indexes.length ? r.indexes.slice() : null, price: r.price, chg1d: ratio(r.r1d), perf1m: ratio(r.r1m), perf3m: ratio(r.r3m),
         perf6m: ratio(r.r6m), perf1y: ratio(r.r1y), dist52wH: ratio(r.fromHigh52w), distSma50: ratio(r.vsSma50),
         rg: 'EUROPE', eu: r.securityId, ei: r.instrumentId || null, cur: r.currency || null, ou: r.originalCurrency || null };
+      /* Quant Europa, Technik auf Schlusskursen, Chartbild und relative Staerke gegen den DAX (Owner 21.12.2026: Quant-,
+         Technik- und Elliott-Filter gelten auch fuer Europa; products/screener/producer/build-europe.mjs). Spaltennamen wie US. */
+      if (r.quant && typeof r.quant === 'object') Object.keys(r.quant).forEach(function (k) { if (EU_COLS[k] && typeof r.quant[k] === 'number' && isFinite(r.quant[k])) v[k] = r.quant[k]; });
+      if (r.tech && typeof r.tech === 'object') Object.keys(r.tech).forEach(function (k) { if (EU_COLS[k] && typeof r.tech[k] === 'number' && isFinite(r.tech[k])) v[k] = r.tech[k]; });
+      ['tiOut', 'tiStr', 'tiEw'].forEach(function (k) { if (typeof r[k] === 'string' && r[k]) v[k] = r[k]; });
+      if (typeof r.rsPct === 'number' && isFinite(r.rsPct)) v.rsPct = r.rsPct;
       /* Geschaeftszahlen (Fiscal.ai, products/screener/producer/europe-fundamentals.mjs): dieselben Spalten wie die
          US-Zeilen, Betraege in Euro; rc = Berichtswaehrung, fr = Gruende leerer Bewertungsspalten. */
       if (r.fund && typeof r.fund === 'object') {
