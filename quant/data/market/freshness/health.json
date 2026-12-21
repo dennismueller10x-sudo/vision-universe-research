@@ -1,18 +1,18 @@
 {
   "schemaVersion": "freshness-health-1.0.0",
   "contractVersion": "freshness-contract-1.0.0",
-  "checkedAt": "2026-12-21T22:33:26.301Z",
+  "checkedAt": "2026-12-21T23:31:45.683Z",
   "target": "repository",
   "market": {
     "state": "AFTER_HOURS",
     "localDate": "2026-12-21",
-    "localTime": "17:33:26",
+    "localTime": "18:31:45",
     "lastCompletedSession": "2026-12-21",
     "currentSession": "2026-12-21",
     "expectedIntradaySession": "2026-12-21"
   },
   "intraday": {
-    "indexGeneratedAt": "2026-12-21T22:33:07.007Z",
+    "indexGeneratedAt": "2026-12-21T21:16:39.261Z",
     "indexSchema": "intraday-index-1.1.0",
     "displaySession": {
       "sessionDate": "2026-12-21",
@@ -22,58 +22,72 @@
     },
     "dataSession": {
       "sessionDate": "2026-12-21",
-      "asOf": "2026-12-21T21:55:00.000Z",
-      "asOfLocal": "16:55",
+      "asOf": "2026-12-21T21:10:00.000Z",
+      "asOfLocal": "16:10",
       "regularComplete": false,
-      "snapshots": 4841,
+      "snapshots": 1815,
       "fetchedAfterClose": true,
-      "afterCloseSnapshots": 4841,
-      "finalSlotSnapshots": 4331,
-      "universe": true
+      "afterCloseSnapshots": 1216,
+      "finalSlotSnapshots": 1176,
+      "universe": false
     },
     "dataState": "LAST_SESSION",
     "dataReason": "sessionCompleteNoLateTrades",
-    "dataLabel": "Heute · Schluss · letzter Kurs 16:55",
-    "entries": 1827,
+    "dataLabel": "Heute · Schluss · letzter Kurs 16:10",
+    "entries": 1826,
     "byState": {
       "LIVE": 0,
-      "LAST_SESSION": 1816,
-      "STALE": 11,
+      "LAST_SESSION": 1216,
+      "STALE": 610,
       "UNAVAILABLE": 0
     },
     "byReason": {
-      "lastCompletedSession": 1760,
-      "sessionCompleteNoLateTrades": 56,
+      "closeMissing": 599,
+      "lastCompletedSession": 1176,
+      "sessionCompleteNoLateTrades": 40,
       "lastSessionMissing": 11
     },
     "staleSample": [
-      "AUBN",
-      "BIOX",
-      "CPOP",
-      "EHLD",
-      "GHG",
-      "HUDI",
-      "JCTC",
-      "LITB",
-      "MTEK",
-      "RDIB",
-      "SGU"
+      "A",
+      "AAON",
+      "ABBV",
+      "ABNB",
+      "ABTC",
+      "ACEL",
+      "ACHR",
+      "ACMR",
+      "ACTG",
+      "ADBE",
+      "ADI",
+      "ADP",
+      "ADUS",
+      "AEM",
+      "AEP",
+      "AFL",
+      "AGCC",
+      "AGX",
+      "AIFA",
+      "AIP",
+      "AIRJ",
+      "AIZ",
+      "AKAM",
+      "ALB",
+      "ALGM"
     ],
     "universeSessions": [
-      "2026-12-18",
-      "2026-12-21"
+      "2026-12-18"
     ],
-    "universeCoversLastSession": true,
+    "universeCoversLastSession": false,
     "state": "OK"
   },
   "daily": {
-    "universeAsOf": "2026-12-18",
-    "generatedAt": "2026-12-21T08:09:02.806Z",
+    "universeAsOf": "2026-12-21",
+    "generatedAt": "2026-12-21T23:31:41.358Z",
     "state": "LAST_SESSION",
     "basis": "series",
     "summaryState": "LAST_SESSION",
-    "reason": "closePendingWithinGrace",
-    "label": "Schluss Fr., 18.12. · Montag folgt",
+    "reason": "lastCompletedSession",
+    "label": "Schluss Heute",
     "seriesState": "LAST_SESSION",
     "summaryContradictsSeries": false,
     "expectedSession": "2026-12-21",
@@ -86,7 +100,7 @@
         "UNAVAILABLE": 0
       },
       "byReason": {
-        "closePendingWithinGrace": 40
+        "lastCompletedSession": 40
       },
       "staleSample": [],
       "seriesIndexCount": 5751
