@@ -90,6 +90,11 @@ jobs:
           node-version: '22'
       - name: Tests
         run: node --test "scripts/firecrawl/tests/*.test.mjs"
+      # EZB-Referenzkurse (Datenart fxReference, BRANCH_ONLY): Bewertung eines Titels, der in einer anderen Waehrung
+      # berichtet als er notiert (AstraZeneca USD/GBP), rechnet mit dem Kurs des Bewertungstags. Ohne sie nur der Boersenwert.
+      - name: EZB-Kurse aus dem Datenzweig
+        if: env.DRY_RUN != 'true'
+        run: scripts/ci/seed-data-branch.sh fxReference
       - name: Plan
         run: node scripts/firecrawl/europe-fundamentals.mjs --dry-run --scope="$SCOPE" --mode="$MODE" --budget="$BUDGET"
       - name: Abruf und Projektion

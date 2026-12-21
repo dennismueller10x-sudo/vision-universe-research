@@ -130,3 +130,19 @@ test('DAX-Vergleich: aus row.dax wie die Aktienseite, sonst Ersatz mit Beschrift
   assert.notEqual(ohne.reference.kind, 'DAX_ETF_PROXY');
   assert.match(ohne.reference.method, /gleich gewichtet \(nicht der Indexstand\)/);
 });
+
+test('Börsenwert in der Kurswährung aus der Bewertung (AstraZeneca: Bericht USD, Börsenwert GBP), Einheit gbp_m', () => {
+  const azn = { asOf: '2026-12-20', source: { provider: 'FISCAL_AI' },
+    geschaeftszahlen: { status: 'CALCULATED', einheit: 'gbp_m', berichtswaehrung: 'USD', umsatzTTM: 56000, gewinnTTM: 8000, kgvStatus: 'CALCULATED', kgv: 24.7 },
+    fundamentals: { available: true, units: { revenue: 'USD' }, valuation: { marketCap: { value: 213.2e9, currency: 'GBP' } } } };
+  const f = B.fundamentals(azn);
+  assert.equal(f.currency, 'USD', 'Umsatz und Gewinn in der Berichtswährung');
+  assert.equal(f.marketCapCurrency, 'GBP');
+  assert.equal(f.marketCap, 213.2e9);
+  assert.equal(f.revenueTTM, 56000e6, 'gbp_m ist eine bekannte Einheit (Faktor Mio.)');
+  /* Datei vor dem Reindex: Börsenwert ohne Währung -> Kurswährung der Einheit */
+  const alt = JSON.parse(JSON.stringify(azn)); delete alt.fundamentals.valuation.marketCap.currency; alt.geschaeftszahlen.einheit = 'gbx_m';
+  assert.equal(B.fundamentals(alt).marketCapCurrency, 'GBP');
+  assert.equal(B.fundamentals(doc).marketCapCurrency, 'EUR');
+  assert.equal(B.fundamentals({ geschaeftszahlen: { status: 'CALCULATED', einheit: 'pln_m', umsatzTTM: 1 }, fundamentals: { available: true, units: {} } }).revenueTTM, 1e6);
+});
