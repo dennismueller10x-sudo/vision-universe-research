@@ -108,7 +108,11 @@ jobs:
         with:
           node-version: '22'
       - name: Tests
-        run: node --test scripts/firecrawl/tests/europe-close-fill.test.mjs scripts/firecrawl/tests/europe-close-fill-preflight.test.mjs scripts/firecrawl/tests/europe-fiscal-close-source.test.mjs
+        # Die Fiscal-Tests laden den ganzen Europa-Stand mehrfach; mit der Standard-Heapgrenze (~2 GB) brach der Lauf
+        # 50748368705 mit „heap out of memory“ ab. Nacheinander mit 6 GB Heap (Runner 16 GB), vor jedem Credit.
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144
+        run: node --test --test-concurrency=1 scripts/firecrawl/tests/europe-close-fill.test.mjs scripts/firecrawl/tests/europe-close-fill-preflight.test.mjs scripts/firecrawl/tests/europe-fiscal-close-source.test.mjs
       # Plan mit Vorpruefung ohne Anbieter (Kalenderbindung, Anzeigefenster, Freigabe-Tore mit Probefuellung im Speicher):
       # scheitert sie, bricht der Lauf hier ab, vor dem Schluessel und vor dem ersten Credit (Marketstack wie Fiscal).
       - name: Plan
