@@ -13,7 +13,7 @@
 export const EPT_SOURCES = [
   { id: "ishares", url: "https://www.blackrock.com/fund-regulatory/literature/regional-regulatory-report/ept-v21-blackrock-en.xlsx", format: "xlsx" },
   { id: "ishares-emt", url: "https://www.blackrock.com/fund-regulatory/literature/regional-regulatory-report/emt-v4-blackrock.xlsx", format: "xlsx" },
-  { id: "invesco", url: "https://www.invesco.com/content/dam/invesco/emea/en/product-documents/etf/umbrella/other/emt-report_en_invesco-combined.csv", format: "text" },
+  { id: "invesco", url: "https://www.invesco.com/content/dam/invesco/emea/en/product-documents/etf/umbrella/other/emt-report_en_invesco-combined.csv", format: "text", accept: "text/csv,text/plain;q=0.9,*/*;q=0.8" },
   { id: "schroders", page: "https://www.schroders.com/en-lu/lu/professional/literature/european-esg-template-european-priips-template-european-mifid-template-data/", link: /https?:\/\/[^"'\s>]+EPT[^"'\s>]*DEU[^"'\s>]*\.xlsx/i, format: "xlsx" },
   { id: "ubs", url: "https://www.ubs.com/2/e/priip/EPT/EPT_UBSAME_V2.1_de.csv", format: "text" },
 ];
