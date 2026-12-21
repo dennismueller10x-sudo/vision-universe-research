@@ -18,8 +18,8 @@
    (scripts/quant/build-europe-quant.mjs) und sind gegen die US-Aktien eingestuft (europe-quant-2.0.0,
    gemeinsamer Maßstab). In „Alle“ zählt der Platz über US- und europäische Aktien zusammen (Rang des
    veröffentlichten Werts, gleiche Werte gleicher Platz); unter „USA“ der US-Platz, unter „Europa“ und
-   „Deutschland“ der Platz unter den europäischen Aktien. Branche: SIC-Bereich, für Europa aus der
-   Fiscal-Vorlage (fundamentals.division im Artefakt), sonst ohne Branche.
+   „Deutschland“ der Platz unter den europäischen Aktien. Branche: SIC-Bereich, für Europa aus discover/data/europe/classification.json
+   (fundamentals.division im Artefakt), sonst ohne Branche.
    ========================================================================= */
 (function (global) {
   "use strict";

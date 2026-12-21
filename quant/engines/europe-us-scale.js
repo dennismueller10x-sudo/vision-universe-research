@@ -12,16 +12,17 @@
         US-Verteilung hinzugefuegt (n US-Werte + 1): Rang = Zahl der
         niedrigeren US-Werte + halbe Zahl der gleichen, geteilt durch n.
         Richtung "lower" wird wie in den USA umgedreht.
-     3. Branchenstufe: Wo die USA nach SIC normieren, gilt dasselbe. Europa
-        hat keine SIC-Klassifikation; abgebildet wird nur, was belegt ist
-        (DIVISION_BY_TEMPLATE: Fiscal-Vorlage -> SIC-Bereich). Die Gruppe
-        braucht wie in den USA mindestens 40 gueltige US-Titel (sector);
-        Gruppengrenzen und Perzentil aus den universumsgekappten US-Werten
-        der Gruppe; Mischung 70 % Gruppe, 30 % Universum (blend).
-        Ohne Bereich: Universum allein (US-Regel fuer unbekannte
-        Klassifikation, unknownClassificationPolicy).
-     4. Branchenvorlagen (Banken, Versicherer, Immobilien): Kohorte INDUSTRY
-        der USA, also alle rangierbaren US-Titel im Branchentor, je Kennzahl.
+     3. Branchenstufe wie in den USA: SIC-Klassifikation der europaeischen
+        Titel aus discover/data/europe/classification.json (sic4, sicDivision,
+        dieselbe SIC-Logik wie die US-Aktien). Erst die vierstellige Branche
+        (mindestens 20 gueltige US-Titel), sonst der SIC-Bereich (mindestens
+        40), sonst Universum allein. Gruppengrenzen und Perzentil aus den
+        universumsgekappten US-Werten der Gruppe; Mischung 70 % Gruppe,
+        30 % Universum (blend). Fehlt die Klassifikation, gilt hilfsweise
+        DIVISION_BY_TEMPLATE (Fiscal-Vorlage -> SIC-Bereich).
+     4. Branchenvorlagen (Banken, Versicherer, Immobilien) wie in den USA nach
+        SIC (templateForSic, Tore aus build-factor-evidence.mjs): Kohorte
+        INDUSTRY der USA, also alle rangierbaren US-Titel im Branchentor.
      5. Faktorwert, Pflichtbausteine und Mindestbelegung unveraendert;
         Position eines Faktors und des Quant Score ebenfalls eingefuegt in
         die US-Verteilung (Anteil der US-Werte darunter), Stufe aus der
@@ -70,53 +71,67 @@
    */
   function buildReference(usRecords, options) {
     var o = options || {};
-    var noWinsor = o.noWinsor || [], minU = o.minimumUniverse || 200, minS = o.minimumSector || 40;
+    var noWinsor = o.noWinsor || [], minU = o.minimumUniverse || 200, minS = o.minimumSector || 40, minI = o.minimumIndustry || 20;
     var byKey = {};
     usRecords.forEach(function (r) {
       Object.keys(r.values || {}).forEach(function (key) {
         var v = r.values[key];
         if (!finite(v)) return;
-        (byKey[key] || (byKey[key] = [])).push({ v: v, division: r.division || null });
+        (byKey[key] || (byKey[key] = [])).push({ v: v, division: r.division || null, industry: r.industry != null ? String(r.industry) : null });
       });
     });
-    var ref = { version: VERSION, minimumUniverse: minU, minimumSector: minS, keys: {} };
+    var ref = { version: VERSION, minimumUniverse: minU, minimumSector: minS, minimumIndustry: minI, keys: {} };
     Object.keys(byKey).sort().forEach(function (key) {
       var entries = byKey[key], id = key.split(":").pop();
       var bounds = noWinsor.indexOf(id) >= 0 ? null : FactorEvidence.winsorBounds(entries.map(function (e) { return e.v; }));
-      var clamped = entries.map(function (e) { return { v: FactorEvidence.clamp(e.v, bounds), division: e.division }; });
-      var groups = {};
-      clamped.forEach(function (e) { if (e.division) (groups[e.division] || (groups[e.division] = [])).push(e.v); });
-      var divisions = {};
-      Object.keys(groups).sort().forEach(function (d) {
-        var g = groups[d];
-        if (g.length < minS) return;
-        var gb = noWinsor.indexOf(id) >= 0 ? null : FactorEvidence.winsorBounds(g);
-        divisions[d] = { bounds: gb, sorted: g.map(function (v) { return FactorEvidence.clamp(v, gb); }).sort(function (a, b) { return a - b; }) };
-      });
-      ref.keys[key] = { bounds: bounds, sorted: clamped.map(function (e) { return e.v; }).sort(function (a, b) { return a - b; }), divisions: divisions };
+      var clamped = entries.map(function (e) { return { v: FactorEvidence.clamp(e.v, bounds), division: e.division, industry: e.industry }; });
+      function grouped(field, minimum) {
+        var groups = {}, outG = {};
+        clamped.forEach(function (e) { if (e[field]) (groups[e[field]] || (groups[e[field]] = [])).push(e.v); });
+        Object.keys(groups).sort().forEach(function (d) {
+          var g = groups[d];
+          if (g.length < minimum) return;
+          var gb = noWinsor.indexOf(id) >= 0 ? null : FactorEvidence.winsorBounds(g);
+          outG[d] = { bounds: gb, sorted: g.map(function (v) { return FactorEvidence.clamp(v, gb); }).sort(function (a, b) { return a - b; }) };
+        });
+        return outG;
+      }
+      ref.keys[key] = { bounds: bounds, sorted: clamped.map(function (e) { return e.v; }).sort(function (a, b) { return a - b; }),
+        divisions: grouped("division", minS), industries: grouped("industry", minI) };
     });
     return ref;
   }
 
   /**
-   * Komponente platzieren. key wie in buildReference, raw: europaeischer Rohwert, division: SIC-Bereich oder null.
+   * Komponente platzieren. key wie in buildReference, raw: europaeischer Rohwert, division: SIC-Bereich oder null,
+   * industry: SIC-4-Branche oder null (hat Vorrang, wenn die US-Gruppe gross genug ist).
    * Rueckgabe {score, universePercentile, peerPercentile, peerLevel, peerSize, universeSize} oder null (ohne Referenz).
    */
-  function place(ref, key, raw, direction, division) {
+  function place(ref, key, raw, direction, division, industry) {
     var k = ref && ref.keys[key];
     if (!k || !finite(raw) || k.sorted.length < ref.minimumUniverse) return null;
     var xu = FactorEvidence.clamp(raw, k.bounds);
     var pu = insertedPercentile(k.sorted, xu, direction);
-    var g = division ? k.divisions[division] : null, pp = null, level = "universe";
-    if (g) { pp = insertedPercentile(g.sorted, FactorEvidence.clamp(xu, g.bounds), direction); level = "sic_division"; }
+    var gi = industry != null && k.industries ? k.industries[String(industry)] : null;
+    var g = gi || (division ? k.divisions[division] : null), pp = null, level = "universe";
+    if (g) { pp = insertedPercentile(g.sorted, FactorEvidence.clamp(xu, g.bounds), direction); level = gi ? "sic4_industry" : "sic_division"; }
     return { score: FactorEvidence.blend(pp, pu, level), universePercentile: pu, peerPercentile: pp, peerLevel: level,
       peerSize: g ? g.sorted.length : null, universeSize: k.sorted.length };
   }
 
   function divisionFor(reportingTemplate) { return DIVISION_BY_TEMPLATE[reportingTemplate] || null; }
+  /* Branchentore wie scripts/quant/build-factor-evidence.mjs (isBank, isInsurer, isReit); EQ-10 prueft die Abschrift. */
+  function templateForSic(sic4) {
+    var n = Number(sic4);
+    if (!Number.isFinite(n)) return null;
+    if (n >= 6020 && n <= 6220) return "BALANCE_SHEET_FINANCIAL";
+    if (n >= 6300 && n <= 6399) return "INSURANCE_CARRIER";
+    if (n === 6798) return "REAL_ESTATE_TRUST";
+    return null;
+  }
 
   var api = { VERSION: VERSION, TEMPLATE_PREFIX: TEMPLATE_PREFIX, DIVISION_BY_TEMPLATE: DIVISION_BY_TEMPLATE, DIVISION_LABEL: DIVISION_LABEL,
-    insertedPercentile: insertedPercentile, insertedPosition: insertedPosition, buildReference: buildReference, place: place, divisionFor: divisionFor };
+    insertedPercentile: insertedPercentile, insertedPosition: insertedPosition, buildReference: buildReference, place: place, divisionFor: divisionFor, templateForSic: templateForSic };
   if (isNode) module.exports = api;
   else global.VUEuropeUsScale = api;
 })(typeof window !== "undefined" ? window : globalThis);

@@ -350,7 +350,20 @@ test('EQ-14 · US-Massstab (europe-us-scale-1.0.0): Einfügen in die US-Verteilu
   assert.equal(US.place(ref, 'momentum:priceReturn3m', 2.5, 'higher', 'E').peerLevel, 'universe', 'Bereich unter 40 US-Titeln');
   assert.equal(US.place(ref, 'INDUSTRY:quality:equityToAssets', 2.5, 'higher', 'H'), null, 'Vorlagenkohorte unter 200 US-Titeln: kein Wert');
   assert.equal(US.place(ref, 'value:fcfYield', 0.1, 'higher', null), null);
-  // Zuordnung Fiscal-Vorlage -> SIC-Bereich.
+  // SIC-4-Branche vor dem Bereich, ab 20 US-Titeln (wie peerFallback der USA).
+  const rec2 = usVals.map((v, i) => ({ division: 'D', industry: i < 25 ? 3711 : i < 35 ? 3714 : 2834, values: { 'momentum:priceReturn3m': v } }));
+  const ref2 = US.buildReference(rec2, { noWinsor: EQ.NO_WINSOR, minimumUniverse: 200, minimumSector: 40, minimumIndustry: 20 });
+  assert.equal(US.place(ref2, 'momentum:priceReturn3m', 2.5, 'higher', 'D', 3711).peerLevel, 'sic4_industry');
+  assert.equal(US.place(ref2, 'momentum:priceReturn3m', 2.5, 'higher', 'D', 3714).peerLevel, 'sic_division', 'Branche unter 20 US-Titeln: Bereich');
+  assert.equal(US.place(ref2, 'momentum:priceReturn3m', 2.5, 'higher', null, null).peerLevel, 'universe');
+  // Branchenvorlage nach SIC wie in den USA.
+  assert.deepEqual([6021, 6220, 6221, 6331, 6798, 6513, null].map(US.templateForSic),
+    ['BALANCE_SHEET_FINANCIAL', 'BALANCE_SHEET_FINANCIAL', null, 'INSURANCE_CARRIER', 'REAL_ESTATE_TRUST', null, null]);
+  const usSrc = readFileSync(new URL('../../scripts/quant/build-factor-evidence.mjs', import.meta.url), 'utf8');
+  assert.match(usSrc, /const isBank = \(sic4\) => sic4 >= 6020 && sic4 <= 6220;/);
+  assert.match(usSrc, /const isInsurer = \(sic4\) => sic4 >= 6300 && sic4 <= 6399;/);
+  assert.match(usSrc, /const isReit = \(sic4\) => sic4 === 6798;/);
+  // Ersatz ohne Klassifikationsdatei: Fiscal-Vorlage -> SIC-Bereich.
   assert.equal(US.divisionFor('Insurance'), 'H');
   assert.equal(US.divisionFor('Utilities'), 'E');
   assert.equal(US.divisionFor('Standard'), null);

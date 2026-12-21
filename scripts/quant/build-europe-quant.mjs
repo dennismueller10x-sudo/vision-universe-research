@@ -198,6 +198,15 @@ export function marketCapFor(fx, price, shares, reportingCurrency) {
        Boersenwert des US-Datensatzes.
    Dazu je Titel der SIC-Bereich (peer.division) und die US-Verteilungen der Faktorwerte und des Quant Score.
    Jede securityId einmal. Rueckgabe {records, factorScores, weighted, asOf, titles, templateTitles, recomputed}. */
+/* SIC-Klassifikation Europa: Map securityId -> {sic4, sicDivision} oder null ohne Datei. */
+export function loadClassification(root) {
+  const path = join(root, "discover/data/europe/classification.json");
+  if (!existsSync(path)) return null;
+  const doc = JSON.parse(readFileSync(path, "utf8"));
+  if (!doc || doc.schema !== "vu-europe-classification-1" || !doc.securities) return null;
+  return new Map(Object.entries(doc.securities).map(([id, c]) => [id, { sic4: c.sic4 ?? null, sicDivision: c.sicDivision ?? null }]));
+}
+
 export function loadUsReference(root, contract, { FundamentalInputs = require(join(root, "quant/engines/fundamental-inputs.js")) } = {}) {
   const dir = join(root, "quant/data/product/factor-evidence-v1");
   const out = { records: [], factorScores: {}, weighted: [], asOf: null, titles: 0, templateTitles: {}, recomputed: 0 };
@@ -246,7 +255,8 @@ export function loadUsReference(root, contract, { FundamentalInputs = require(jo
           if (fin(v)) { values["INDUSTRY:" + key] = Math.round(v * 1e6) / 1e6; out.recomputed++; }
         }
       }
-      out.records.push({ division: rec.peer && rec.peer.division ? rec.peer.division : null, values });
+      out.records.push({ division: rec.peer && rec.peer.division ? rec.peer.division : null,
+        industry: rec.peer && fin(rec.peer.industry) ? rec.peer.industry : null, values });
     }
   }
   for (const k of Object.keys(out.factorScores)) out.factorScores[k].sort((a, b) => a - b);
@@ -280,6 +290,10 @@ export async function buildEuropeQuant({ root = ROOT_DEFAULT, now = new Date().t
   /* Geschaeftszahlen: Stichtag ist der juengste Schluss der bewerteten Titel; eine Zahl zaehlt erst ab ihrem
      angenommenen Veroeffentlichungsdatum (60 Tage nach Quartals-, 120 Tage nach Geschaeftsjahresende). */
   const cutoff = asOf || now.slice(0, 10);
+  /* SIC-Klassifikation der europaeischen Titel (discover/data/europe/classification.json, gleiche SIC-Logik wie die
+     US-Aktien): Branchenvorlage und Branchenstufe wie bei einer neu aufgenommenen US-Aktie. Ohne Datei hilfsweise die
+     Fiscal-Vorlage (FundamentalDoc.templateFor, UsScale.divisionFor). */
+  const classification = loadClassification(root);
   const fundDir = join(root, "discover/data/europe/fundamentals");
   const records = titles.map((t) => {
     const path = join(fundDir, t.security.securityId + ".json");
@@ -304,20 +318,26 @@ export async function buildEuropeQuant({ root = ROOT_DEFAULT, now = new Date().t
     return { securityId: t.security.securityId, fundamentals: computed, fyBasis, template: FundamentalDoc.templateFor(doc.reportingTemplate),
       reportingTemplate: doc.reportingTemplate };
   });
+  for (const rec of records) {
+    const cls = classification ? classification.get(rec.securityId) : null;
+    rec.industry = cls && Number.isFinite(Number(cls.sic4)) ? Number(cls.sic4) : null;
+    rec.division = cls ? cls.sicDivision || null : UsScale.divisionFor(rec.reportingTemplate);
+    if (classification) rec.template = rec.fundamentals ? UsScale.templateForSic(rec.industry) : null;
+  }
   /* US-Massstab (Owner 21.12.2026): jede Komponente in der US-Verteilung derselben Komponente, SIC-Bereich aus der
      Fiscal-Vorlage (UsScale.DIVISION_BY_TEMPLATE). Ohne US-Referenz (nur in Tests ohne US-Daten) wie bisher innerhalb Europas. */
   const us = loadUsReference(root, contract);
   const usScale = us.titles ? { reference: UsScale.buildReference(us.records, { noWinsor: EuropeQuant.NO_WINSOR,
     minimumUniverse: contract.normalization.peerFallback.at(-1).minimumValidIssuers,
-    minimumSector: contract.normalization.peerFallback.find((e) => e.level === "sector").minimumValidIssuers }),
+    minimumSector: contract.normalization.peerFallback.find((e) => e.level === "sector").minimumValidIssuers,
+    minimumIndustry: contract.normalization.peerFallback.find((e) => e.level === "industry").minimumValidIssuers }),
     factorScores: us.factorScores, weighted: us.weighted } : null;
-  records.forEach((rec) => { rec.division = UsScale.divisionFor(rec.reportingTemplate); });
-  const divisionById = new Map(records.map((rec) => [rec.securityId, rec.division]));
+  const peerById = new Map(records.map((rec) => [rec.securityId, rec]));
   if (!usScale && eligibleRows.length < EuropeQuant.RULES.MIN_POPULATION) {
     for (const r of eligibleRows) { r.eligible = false; r.reasons.push({ code: "POPULATION_TOO_SMALL", text: EuropeQuant.REASONS.POPULATION_TOO_SMALL }); }
   } else {
     const ranked = EuropeQuant.rankPopulation(eligibleRows.map((r) => ({ securityId: r.securityId, factorRow: r._factorRow,
-      division: divisionById.get(r.securityId) || null })), contract, { usScale });
+      division: peerById.get(r.securityId).division || null, industry: peerById.get(r.securityId).industry ?? null })), contract, { usScale });
     eligibleRows.forEach((r, i) => { r.factors = compactFactors(ranked[i].factors); });
   }
   const fundamental = EuropeQuant.rankFundamentals(records, contract, { usScale });
@@ -326,7 +346,7 @@ export async function buildEuropeQuant({ root = ROOT_DEFAULT, now = new Date().t
     const fundamentalFactors = compactFactors(fundamental[i]);
     r.factors = Object.assign({}, r.factors || {}, fundamentalFactors);
     r.fundamentals = f ? { asOf: f.fundamentalsAsOf, knownFrom: f.availableAt, years: f.annualYears, template: rec.template,
-      reportingTemplate: rec.reportingTemplate, division: rec.division || null, fiscalYearBasis: rec.fyBasis,
+      reportingTemplate: rec.reportingTemplate, division: rec.division || null, sic4: rec.industry ?? null, fiscalYearBasis: rec.fyBasis,
       marketCap: f.marketCapInfo && f.marketCapInfo.value ? { value: Math.round(f.marketCapInfo.value), currency: f.marketCapInfo.currency,
         shares: f.marketCapInfo.shares, sharesFy: f.marketCapInfo.sharesFy, sharesEnd: f.marketCapInfo.sharesEnd, sharesBasis: f.marketCapInfo.sharesBasis } : null,
       marketCapReason: f.marketCapReason || null } : null;
@@ -367,9 +387,12 @@ export async function buildEuropeQuant({ root = ROOT_DEFAULT, now = new Date().t
       scale: usScale ? "US" : "EUROPE",
       normalization: usScale ? {
         id: UsScale.VERSION, label: "Eingestuft im Vergleich zu US-Aktien derselben Branche",
-        rule: "Jede Komponente in der US-Verteilung derselben Komponente (US-Winsorgrenzen 2/98, Mittelrang als waere der Titel der US-Grundgesamtheit hinzugefuegt); Branchenstufe ueber den SIC-Bereich der Fiscal-Vorlage (70 % Bereich, 30 % Universum, mindestens 40 US-Titel), sonst Universum; Branchenvorlagen in der US-Kohorte INDUSTRY; Faktor- und Quant-Score-Position in der US-Verteilung; Platz X von N unter den europaeischen Titeln",
+        rule: "Jede Komponente in der US-Verteilung derselben Komponente (US-Winsorgrenzen 2/98, Mittelrang als waere der Titel der US-Grundgesamtheit hinzugefuegt); Branchenstufe wie in den USA (SIC-4 ab 20, SIC-Bereich ab 40 US-Titeln, 70 % Gruppe, 30 % Universum), sonst Universum; Branchenvorlagen nach SIC wie in den USA, in der US-Kohorte INDUSTRY; Faktor- und Quant-Score-Position in der US-Verteilung; Platz X von N unter den europaeischen Titeln",
         source: "quant/data/product/factor-evidence-v1 (nur lesend; Rohwerte; Vorlagenkomponenten, die die eigene Vorlage eines US-Titels nicht fuehrt: compute() auf quant/data/sec/consumer mit Stichtag und Boersenwert des US-Datensatzes)",
-        divisionByTemplate: UsScale.DIVISION_BY_TEMPLATE, divisionLabels: UsScale.DIVISION_LABEL,
+        classification: classification ? { source: "discover/data/europe/classification.json", titles: classification.size,
+          templates: records.reduce((a, r) => { if (r.template) a[r.template] = (a[r.template] || 0) + 1; return a; }, {}) }
+          : { source: "Fiscal-Vorlage (keine Klassifikationsdatei)", divisionByTemplate: UsScale.DIVISION_BY_TEMPLATE },
+        peerLevels: "SIC-4-Branche ab 20 US-Titeln, sonst SIC-Bereich ab 40, sonst Universum (wie USA)",
         usAsOf: us.asOf, europeAsOf: asOf, usTitles: us.titles, usTemplateTitles: us.templateTitles, usRecomputedValues: us.recomputed,
         usFactorScores: Object.fromEntries(Object.entries(us.factorScores).map(([k, v]) => [k, v.length]).sort()), usQuantScores: us.weighted.length,
         referenceSizes: Object.fromEntries(Object.entries(usScale.reference.keys).map(([k, v]) => [k, [v.sorted.length, Object.fromEntries(Object.entries(v.divisions).map(([d, g]) => [d, g.sorted.length]))]])),

@@ -187,8 +187,8 @@
   }
 
   /* US-Massstab (europe-us-scale.js): Komponente in der US-Verteilung platzieren; Position in der US-Verteilung der Faktorwerte. */
-  function usComponent(usScale, key, raw, direction, division) {
-    var p = UsScale.place(usScale.reference, key, raw, direction, division);
+  function usComponent(usScale, key, raw, direction, division, industry) {
+    var p = UsScale.place(usScale.reference, key, raw, direction, division, industry);
     return p ? { score: p.score, peerLevel: p.peerLevel } : null;
   }
   function setBand(f, position) {
@@ -233,7 +233,7 @@
         var valid = raws.filter(finite).length;
         var bounds = FactorEvidence.winsorBounds(raws);
         var clamped = raws.map(function (v) { return v === null ? null : FactorEvidence.clamp(v, bounds); });
-        var pct = usScale ? raws.map(function (v, i) { var c = usComponent(usScale, factorId + ":" + component.id, v, component.direction, rows[i].division || null); return c ? c.score : null; })
+        var pct = usScale ? raws.map(function (v, i) { var c = usComponent(usScale, factorId + ":" + component.id, v, component.direction, rows[i].division || null, rows[i].industry || null); return c ? c.score : null; })
           : valid >= minimum ? FactorEvidence.midrankPercentiles(clamped, component.direction) : raws.map(function () { return null; });
         return { component: component, raws: raws, pct: pct };
       });
@@ -346,7 +346,7 @@
         return finite(v) ? v : null;
       });
       var u = usScale ? { pct: raws.map(function (v, i) {
-        var c = usComponent(usScale, (cohort === TEMPLATE_COHORT ? UsScale.TEMPLATE_PREFIX : "") + factorId + ":" + component.id, v, component.direction, records[i].division || null);
+        var c = usComponent(usScale, (cohort === TEMPLATE_COHORT ? UsScale.TEMPLATE_PREFIX : "") + factorId + ":" + component.id, v, component.direction, records[i].division || null, records[i].industry || null);
         return c ? c.score : null;
       }) } : universeScores(raws, component.id, component.direction, minimum);
       cache[key] = { raws: raws, pct: u.pct };
