@@ -531,7 +531,7 @@ await check('direct links to lazy-loaded routes render on every fresh load',asyn
 });
 await check('Europa-Direktlink der alten Discover-Adresse fuehrt auf die eine Aktienseite /aktie/ (Owner 21.12.2026)',async()=>{
  const context=await browser.newContext({viewport:{width:390,height:844}}),page=await context.newPage();
- try{await navigate(page,base+SPECS.rheinmetall.path,{waitUntil:'load'});await page.waitForURL(u=>new URL(u).pathname==='/aktie/',{timeout:15000});assert.match(page.url(),/\/aktie\/#\/ref_RHM_DE_XETR|\/aktie\/#\/RHM\.DE/);}
+ try{/* page.goto statt navigate(): die Seite leitet sofort weiter, ein evaluate danach liefe in den abgeloesten Kontext (WebKit) */await page.goto(base+SPECS.rheinmetall.path,{waitUntil:'commit'}).catch(e=>{if(!/interrupted|aborted|cancel/i.test(String(e&&e.message)))throw e;});await page.waitForURL(u=>new URL(u).pathname==='/aktie/',{timeout:15000});assert.match(page.url(),/\/aktie\/#\/ref_RHM_DE_XETR|\/aktie\/#\/RHM\.DE/);}
  finally{await context.close();}
 });
 await check('no uncaught page errors',async()=>assert.deepEqual(errors.filter(e=>!(engine==='webkit'&&istAbbruchMeldung(e.message,abgebrochen))),[]));
