@@ -41,7 +41,7 @@ const TICKERS={'TSTI.HE':{isin:'FI000TEST011',mic:'XHEL',name:'Testi Oyj'},'TSTP
  'TSTA.MI':{isin:'IT000OTHER99',mic:'XMIL',name:'Test Altro S.p.A.'},'TSTL.LS':{isin:'PT000TEST016',mic:'XLIS',name:'Teste SGPS'},'MC.XPAR':{symbol:'MC.PA',isin:LVMH,mic:'XPAR',name:'LVMH Moet Hennessy Louis Vuitton SE'}};
 const CURRENCY={'TSTP.L':'GBX','TSTN.L':'GBX'};
 
-function transport(now,calls){
+function transport(now,calls,published=null){
  let n=0;
  return async url=>{
   const u=new URL(url);n++;const headers={'x-increment-usage':'1','x-quota-limit':'100000','x-quota-remaining':String(90000-n)},h={get:k=>headers[k.toLowerCase()]??null};
@@ -49,6 +49,11 @@ function transport(now,calls){
    return t?{status:200,headers:h,text:async()=>JSON.stringify({name:t.name,symbol:t.symbol??sym,isin:t.isin,stock_exchange:{mic:t.mic}})}:{status:404,headers:h,text:async()=>JSON.stringify({error:{code:'not_found'}})};}
   const symbol=u.searchParams.get('symbols'),mic=u.searchParams.get('exchange'),from=u.searchParams.get('date_from'),to=u.searchParams.get('date_to'),limit=Number(u.searchParams.get('limit')),offset=Number(u.searchParams.get('offset')||0);
   calls.push('eod:'+symbol+'@'+mic+':'+from);
+  // Symbolumstellung: das neue Symbol meldet die veroeffentlichten Schluesse der Ueberlappung, danach neue Tage.
+  const pub=published?.get(symbol);
+  if(pub){const last=pub.at(-1),rows=[...pub.filter(p=>p[0]>=from&&p[0]<=to),...Calendar.sessions(mic,last[0],to).filter(x=>x.date>last[0]&&Date.parse(x.close)<=Date.parse(now)).map((x,i)=>[x.date,+(last[1]*(1+(i+1)/2000)).toFixed(2)])];
+   const data=rows.map(([d,c])=>({open:c,high:c,low:c,close:c,volume:1000,name:symbol,exchange_code:mic,asset_type:'Stock',price_currency:'eur',symbol,exchange:mic,date:d+'T00:00:00+0000'}));
+   return {status:200,headers:h,text:async()=>JSON.stringify({pagination:{limit,offset,count:data.length,total:data.length},data})};}
   const days=Calendar.sessions(mic,from>'2022-01-01'?from:'2022-01-01',to).filter(x=>Date.parse(x.close)<=Date.parse(now)).map(x=>x.date);
   const all=days.map((d,i)=>{const c=+(40*(1+i/4000)).toFixed(4);return {open:c,high:c,low:c,close:c,volume:1000,adj_close:c,split_factor:1,dividend:0,name:symbol,exchange_code:mic,asset_type:'Stock',price_currency:(CURRENCY[symbol]||(mic==='XOSL'?'NOK':'EUR')).toLowerCase(),symbol,exchange:mic,date:d+'T00:00:00+0000'};});
   const data=all.slice(offset,offset+limit);
@@ -95,11 +100,12 @@ test('Aufnahme: neue MICs mit Kalender, London in Pence, Paris umgestellt; die n
   await writeFile(bluePath,JSON.stringify(blue));await writeFile(membersPath,JSON.stringify(members));
   const isins=[...blue.members.map(m=>m.isin)];
   const dry=await A.admitPublication({root,out,membersPath,blueChipPath:bluePath,now,isins,dryRun:true});
-  assert.equal(dry.plan.candidates.length,6);assert.equal(dry.plan.bindingChecks,6);assert.equal(dry.plan.worstCaseCredits,6+6*6);
+  assert.equal(dry.plan.candidates.length,6);assert.equal(dry.plan.bindingChecks,6);assert.equal(dry.plan.worstCaseCredits,6+5*6+2,'a migration requests at most two pages of its append window');
+  assert.deepEqual(dry.plan.rehearsal,{migrations:1,passed:1,failed:[],provider:'NONE_SIMULATED_PUBLISHED_CLOSES'});
   // Index tags of the published security (the committed catalog is retagged by every admission run).
   const mcIndexes=(b.catalog.securities.find(x=>x.securityId==='ref_MC_PA_XPAR').indexes||[]).map(i=>typeof i==='string'?i:i.index);
   assert.deepEqual(dry.plan.candidates[0],{isin:LVMH,securityId:'ref_MC_PA_XPAR',providerSymbol:'MC.XPAR',mic:'XPAR',indexes:mcIndexes,migratedFrom:'MC.PA'});
-  const r=await A.admitPublication({root,out,membersPath,blueChipPath:bluePath,now,isins,apiKey:'test-key',fetchImpl:transport(now,calls),privateDir:join(priv,'run'),sleep:async()=>{}});
+  const r=await A.admitPublication({root,out,membersPath,blueChipPath:bluePath,now,isins,apiKey:'test-key',fetchImpl:transport(now,calls,new Map([['MC.XPAR',b.long.get('ref_MC_PA_XPAR').points]])),privateDir:join(priv,'run'),sleep:async()=>{}});
   assert.equal(r.failure,null);
   const ids=['ref_TSTI_HE_XHEL','ref_TSTP_L_XLON','ref_TSTN_L_XLON','ref_TSTL_LS_XLIS'];
   assert.deepEqual(r.admitted.map(a=>a.securityId).sort(),[...ids].sort());
@@ -109,6 +115,7 @@ test('Aufnahme: neue MICs mit Kalender, London in Pence, Paris umgestellt; die n
   assert.equal(rej.IT000TEST014,'PROVIDER_BINDING_NOT_CONFIRMED:PROVIDER_ISIN_DIFFERS');
   assert.ok(!calls.some(c=>c.startsWith('eod:TSTA.MI')),'no history request without a confirmed binding');
   assert.ok(calls.includes('eod:TSTI.HE@XHEL:2010-01-01'),'European history from 2010');
+  assert.deepEqual(calls.filter(c=>c.startsWith('eod:MC.XPAR')),['eod:MC.XPAR@XPAR:'+A.migrationWindow(b.long.get('ref_MC_PA_XPAR')).from],'a migration requests only its append window, never the history');
   const next=await R.loadBaseline(root,out),man=next.manifest,n=b.catalog.securities.length;
   assert.equal(next.catalog.securities.length,n+ids.length);assert.equal(man.universe.securityCount,n+ids.length);
   // Kalender: veroeffentlichte MICs unveraendert, neue MICs mit Regelkalender.
