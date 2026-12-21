@@ -111,7 +111,11 @@
     var h = headlineTier(card);
     return [card.n + " (" + card.t + ")", waveLabel(card), DIR_LABEL[card.dir], STATUS_LABEL[card.st], roleLabel(card.role), h ? h.label + " " + h.text : null].filter(Boolean).join(", ");
   }
-  function detailHref(ticker) { return DETAIL_BASE + encodeURIComponent(String(ticker || "").toUpperCase()); }
+  /* Europa-Aktien (Owner 20.12.2026): Adresse #/EUROPE/<securityId> (ref_SAP_DE_XETR), Schluessel der Europa-Analyse
+     (scripts/technical/lib/ti-europe.mjs). Ein Europa-Kuerzel (SAP.DE) ist nie eindeutig gegen US-Kuerzel. */
+  var EU_ID = /^ref_[A-Z0-9_]+_[A-Z0-9]{4}$/;
+  function isEuropeId(t) { return EU_ID.test(String(t || "")); }
+  function detailHref(ticker) { return isEuropeId(ticker) ? DETAIL_BASE + "EUROPE/" + encodeURIComponent(ticker) : DETAIL_BASE + encodeURIComponent(String(ticker || "").toUpperCase()); }
 
   var DIR_PARAM = { auf: "UP", ab: "DOWN" };
   var ST_PARAM = { bestaetigt: "CONFIRMED", aufbau: "DEVELOPING" };
@@ -132,6 +136,7 @@
     s.bilanz = params.get("bilanz") === "1";
     s.q = (params.get("q") || "").slice(0, 60);
     if (/^[A-Za-z0-9.-]{1,12}$/.test(lead)) { s.ticker = lead.toUpperCase(); s.detailQuery = q >= 0 ? h.slice(q + 1) : ""; }
+    else if (/^EUROPE\/ref_[A-Z0-9_]+_[A-Z0-9]{4}$/.test(lead)) { s.ticker = lead.slice(7); s.region = "EUROPE"; s.detailQuery = q >= 0 ? h.slice(q + 1) : ""; }
     return s;
   }
   function buildHash(s) {
@@ -298,14 +303,14 @@
     if (!a || !a.price) return null;
     var prim = (a.scenarios || []).filter(function (x) { return x && x.kind === "PRIMARY"; })[0], inv = prim && prim.invalidation;
     if (!inv) return null;
-    return invalidGap({ close: a.price.close, mark: inv.price, side: inv.direction, asOf: a.asOf, tf: a.timeframe, cur: "USD" });
+    return invalidGap({ close: a.price.close, mark: inv.price, side: inv.direction, asOf: a.asOf, tf: a.timeframe, cur: a.europe ? "€" : "USD" });   // Europa-Aktien in Euro (Owner 20.12.2026)
   }
 
   var api = {
     VERSION: VERSION, SCHEMAS: SCHEMAS, INDEX_PATH: INDEX_PATH, DETAIL_BASE: DETAIL_BASE, PAGE: PAGE,
     ROLE_LABEL: ROLE_LABEL, ROLE_NOTE: ROLE_NOTE, STATUS_LABEL: STATUS_LABEL, DIR_LABEL: DIR_LABEL, TIER_LABEL: TIER_LABEL, CHANGE_LABEL: CHANGE_LABEL,
     pct: pct, range: range, headlineTier: headlineTier, otherTiers: otherTiers, price: price, dateDe: dateDe,
-    waveLabel: waveLabel, roleLabel: roleLabel, ariaLabel: ariaLabel, detailHref: detailHref,
+    waveLabel: waveLabel, roleLabel: roleLabel, ariaLabel: ariaLabel, detailHref: detailHref, isEuropeId: isEuropeId,
     parseHash: parseHash, buildHash: buildHash, isFiltered: isFiltered, matches: matches, filterCards: filterCards, chipGroups: chipGroups, withChip: withChip, filterTitle: filterTitle,
     rowHref: rowHref, validate: validate, emptyState: emptyState,
     norm: norm, searchEntries: searchEntries, cardsByTicker: cardsByTicker, searchHint: searchHint,

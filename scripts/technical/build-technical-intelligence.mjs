@@ -31,7 +31,7 @@
    Mission III: Elliott Engine 3.x (PRODUCT_METHODOLOGY), parallel in Worker-Threads (Standard: CPU-Kerne − 0),
    Versionsfelder je Titel (versions: analysis, elliott, ruleSet, dataAsOf).
    ========================================================================= */
-import { readdirSync, writeFileSync, mkdirSync, existsSync, readFileSync } from "node:fs";
+import { readdirSync, writeFileSync, mkdirSync, existsSync, readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { gzipSync, gunzipSync } from "node:zlib";
 import { createRequire } from "node:module";
@@ -41,6 +41,7 @@ import { Worker, isMainThread, parentPort, workerData } from "node:worker_thread
 import { projectFor, motiveCandidateFor, candidatePool, exploreCandidatesFor, exploreLegacyPick, wave3PoolAudit, projectionInput, splitResolutionFor, dataIntegrity, rsInput, rsRanks, advanceStore, attachLifecycle, PROJECTION_VERSION, STORE_SCHEMA } from "./lib/ti-projection.mjs";
 import { pruneStaleShards } from "./lib/ti-shards.mjs";
 import { MARKETS, MARKETS_VERSION, marketSeries } from "./lib/ti-markets.mjs";
+import { EUROPE_VERSION, europeWeekly, europeIds, europeManifest, europeCatalog, fxLayer } from "./lib/ti-europe.mjs";
 import { topDownFor } from "./lib/ti-topdown.mjs";
 import { tailwind, tdRow, eventsFor } from "./lib/ti-elliott-events.mjs";
 const SetupScore = createRequire(import.meta.url)(join(ROOT, "quant/engines/technical/elliott/setup-score.js"));
@@ -314,6 +315,12 @@ if (!isMainThread && workerData && workerData.role === "ti-build") {
 }
 
 async function main() {
+  /* --europe-only [--europe ID,ID]: nur die Europa-Phase (Entwicklung und QA); US-Shards, Index und meta bleiben unberuehrt. */
+  if (process.argv.includes("--europe-only")) {
+    const ids = arg("europe", null), C0 = workCtx(null);
+    console.log(JSON.stringify(buildEurope(C0, OUT, arg("reference", null), { only: ids ? new Set(ids.split(",").map((x) => x.trim())) : null })));
+    return;
+  }
   const limit = +arg("limit", "0"), workDir = arg("work-dir", null), nWorkers = Math.max(1, +arg("workers", String(cpus().length)));
   const C = workCtx(workDir), ev1W = C.ev1W, ev1D = C.ev1D;
   const shards = {}, rows = [], t0 = Date.now(), dailyDone = new Set();
@@ -400,8 +407,10 @@ async function main() {
   };
   meta.projection = projStats;
   if (!only) meta.markets = buildMarkets(C, OUT, arg("reference", null));
+  if (!only) meta.europe = buildEurope(C, OUT, arg("reference", null));
   meta.paths.projectionTheses = "/quant/data/technical-intelligence/v3/projection-theses.json";
   meta.paths.markets = "/quant/data/technical-intelligence/v3/markets/index.json";
+  meta.paths.europe = "/quant/data/technical-intelligence/v3/europe/index.json";
   writeFileSync(join(OUT, "meta.json"), JSON.stringify(meta, null, 1));
   writeFileSync(join(OUT, "evidence-summary.json"), JSON.stringify(evidenceSummary(), null, 1));
   const me = join(ROOT, "quant/methodology/technical-method-evidence.json");
@@ -437,6 +446,47 @@ export function buildMarkets(C, out = OUT, reference = null) {
   const doc = { schemaVersion: API_VERSION, version: MARKETS_VERSION, generatedAt: new Date().toISOString(), reference: ref, rows, skipped, events,
     note: "Indizes über ETFs (kein lizenzierter Indexkurs), Krypto, Edelmetalle und Energie aus den Multi-Asset-Reihen; Wochenschluss, gleiche Analyse wie bei Aktien." };
   writeFileSync(join(out, "markets", "index.json"), JSON.stringify(doc, null, 1));
+  return { count: rows.length, skipped: skipped.length };
+}
+
+/** Europa-Aktien (Owner-Freigabe 20.12.2026): dieselbe Produktanalyse wie fuer US-Wochentitel auf den Euro-Wochenschluessen der
+    Europa-Kurshistorie (scripts/technical/lib/ti-europe.mjs). Je Aktie v3/europe/<securityId>.json.gz (Form eines Shards), dazu
+    v3/europe/index.json mit allen Zeilen und jedem ausgelassenen Titel samt Grund (die Seite zeigt ihn im Zustand „nicht verfügbar“).
+    Keine Relative Staerke im US-Querschnitt (eigener Markt), kein US-Stamm; Datenstand nach derselben Richtlinie. US-Ausgaben bleiben unberuehrt. */
+export function buildEurope(C, out = OUT, reference = null, opts = {}) {
+  const manifest = europeManifest();
+  if (!manifest) return { count: 0, skipped: 0, reason: "EUROPE_MANIFEST_MISSING" };
+  const ref = reference || Freshness.lastCompletedSession(new Date().toISOString());
+  const fx = fxLayer(), catalog = europeCatalog(), rows = [], skipped = [], dir = join(out, "europe");
+  mkdirSync(dir, { recursive: true });
+  let ids = europeIds(manifest);
+  if (opts.only) ids = ids.filter((id) => opts.only.has(id));
+  const keep = new Set();
+  for (const id of ids) {
+    const w = europeWeekly(id, { manifest, fx, catalog });
+    const cat = catalog.get(id) || {}, who = { t: id, n: cat.name || null, d: cat.ticker || null };
+    if (!w.ok) { skipped.push(Object.assign(who, { reason: w.reason, text: w.text })); continue; }
+    let p;
+    try { p = payload(w.series, analyzeProduct(w.series, productOpts("weekly", C, id)), "€", null); }
+    catch (e) { skipped.push(Object.assign(who, { reason: "ANALYSIS_FAILED", text: "Die Analyse konnte für diese Aktie nicht gerechnet werden." })); continue; }
+    const f = freshnessOf(p, { reference: ref, master: new Map() });
+    p.freshness = shardBlock(f);
+    p.projection = projectFor(p, null);
+    if (f.withheld) p = withholdPayload(p, f);
+    p.europe = w.info;
+    if (p.elliottTopDown && p.elliottTopDown.status === "OK") { const tw = p.elliottTopDown.rw = tailwind(p.chart.close, null);
+      p.elliottTopDown.score = tw ? SetupScore.score({ rs: null, trend: tw.trend, mom: tw.mom, elliott: SetupScore.planDir(p.elliottTopDown.path) }) : null; }
+    gz(join(dir, id + ".json.gz"), { schemaVersion: API_VERSION, shard: "europe", instruments: { [id]: p } });
+    keep.add(id + ".json.gz");
+    const row = p.withheld ? withheldIndexRow(p, f) : indexRow(p);
+    if (f.state !== Freshness.STATES.FRESH) row.fr = Freshness.compact(f);
+    rows.push(Object.assign(row, { n: w.info.name, d: w.info.ticker, mic: w.info.mic, oc: w.info.originalCurrency }));
+  }
+  /* Verwaiste Dateien (Titel, die aus der Analyse gefallen sind) nur nach einem vollstaendigen Lauf entfernen. */
+  if (!opts.only) for (const f of readdirSync(dir)) if (f.endsWith(".json.gz") && !keep.has(f)) rmSync(join(dir, f));
+  const doc = { schemaVersion: API_VERSION, version: EUROPE_VERSION, generatedAt: new Date().toISOString(), reference: ref, currency: "EUR", rows, skipped,
+    note: "Europäische Aktien: Wochenschluss in Euro aus der veröffentlichten Europa-Kurshistorie (Marketstack/Fiscal), gleiche Analyse wie bei US-Aktien, ohne Volumen und ohne Hoch/Tief." };
+  writeFileSync(join(dir, "index.json"), JSON.stringify(doc, null, 1));
   return { count: rows.length, skipped: skipped.length };
 }
 

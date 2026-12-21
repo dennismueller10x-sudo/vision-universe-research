@@ -6,6 +6,8 @@
    (scripts/technical/lib/ti-topdown.mjs), Rollen und Worte aus elliott/bigpicture.js (VUElliottBig.plan, WORDS). */
 (function (global) {
   "use strict";
+  /* Kurseinheit: Dollar; Europa-Aktien (a.europe, Owner 20.12.2026) in Euro. Gesetzt beim Zeichnen einer Analyse. */
+  var CUR = " $";
   var DAY = 864e5, YEAR = 365.25 * DAY, MON = ["Jan.", "Feb.", "März", "Apr.", "Mai", "Juni", "Juli", "Aug.", "Sep.", "Okt.", "Nov.", "Dez."];
   function Big() { return global.VUElliottBig || null; }
   function words() { var b = Big(), W = b && b.WORDS ? b.WORDS[b.mode ? b.mode() : "zonen"] : null; return W || { tShort: "Ziel", eShort: "Zone" }; }
@@ -38,6 +40,7 @@
   }
 
   function mount(host, a, opt) {
+    CUR = a && a.europe ? " €" : " $";
     opt = opt || {};
     var td0 = a.elliottTopDown, b = Big();
     if (!td0 || !td0.primary || !(td0.path && td0.path.length) || !b) return null;
@@ -196,7 +199,7 @@
         var k5p = -1; rows.forEach(function (r, k) { if (String(r.step.l) === "5" && r.step.deg === "BIG") k5p = k; });
         if (k5p >= 0) g.push('<g class="st-far"' + dim("far") + ' opacity="' + fk.toFixed(2) + '"><circle cx="' + f(pts[k5p][0]) + '" cy="' + f((y(rows[k5p].lo) + y(rows[k5p].hi)) / 2) + '" r="110" fill="url(#st-glow)"/></g>');
       } else if (fk > 0 && rows.length) {
-        var lastK = rows.length - 1, A1 = pts[lastK] || P0, fx = xEnd - 2, fw = narrow ? 40 : 52, fc = fx - fw / 2, fyB = (y(FT.lo) + y(FT.hi)) / 2, ft = num(FT.lo) + "–" + num(FT.hi) + " $";
+        var lastK = rows.length - 1, A1 = pts[lastK] || P0, fx = xEnd - 2, fw = narrow ? 40 : 52, fc = fx - fw / 2, fyB = (y(FT.lo) + y(FT.hi)) / 2, ft = num(FT.lo) + "–" + num(FT.hi) + CUR;
         var deg = function (cx, cy, t) { var w = 14 + t.length * 7; return '<g class="st-deg"><rect x="' + f(cx - w / 2) + '" y="' + f(cy - 12) + '" width="' + f(w) + '" height="24" rx="6"/><text x="' + f(cx) + '" y="' + f(cy + 4.5) + '" text-anchor="middle">' + esc(t) + "</text></g>"; };
         var fg = ['<circle cx="' + f(fc) + '" cy="' + f(fyB) + '" r="110" fill="url(#st-glow)"/>',
           '<rect class="st-pad st-pad-target st-z2" x="' + f(fx - fw) + '" y="' + f(y(FT.ext.hi)) + '" width="' + fw + '" height="' + f(Math.max(4, y(FT.ext.lo) - y(FT.ext.hi))) + '" rx="8"/>',
@@ -229,7 +232,7 @@
       }
       /* Beschriftung der Ungültig-Linie dort, wo kein Kreis und kein Zielpunkt steht */
       if (invIn) {
-        var iy = y(inv.p), itx = "ungültig " + (inv.d === "below" ? "unter " : "über ") + num(inv.p) + " $", iw = itx.length * 5.6;
+        var iy = y(inv.p), itx = "ungültig " + (inv.d === "below" ? "unter " : "über ") + num(inv.p) + CUR, iw = itx.length * 5.6;
         var free = function (x1, yy) { return !used.concat(nodes.map(function (n) { return [n.x, n.y]; })).some(function (u) { return u[0] > x1 - 14 && u[0] < x1 + iw + 14 && Math.abs(u[1] - yy) < 18; }); };
         var cand = [[8, iy - 6], [8, iy + 15], [Math.max(8, xNow * 0.45), iy - 6], [Math.max(8, xNow * 0.45), iy + 15], [xNow - iw - 8, iy - 6], [xNow - iw - 8, iy + 15]], pick = cand[0];
         for (var ci = 0; ci < cand.length; ci++) if (free(cand[ci][0], cand[ci][1])) { pick = cand[ci]; break; }
@@ -275,26 +278,26 @@
       if (V.tm) {
         var q = V.tm, rT = V.rows.filter(function (r) { return r.role === "target"; })[0], v = verdict(q), W1 = words(), n = tally();
         var line = v === "t" ? "✓ " + W1.tShort + " erreicht im " + md(T(q.o.t)) + " (nach " + months(q.a, q.o.t) + ")" : v === "x" ? "✗ Zählung ungültig im " + md(T(q.o.x)) + " (nach " + months(q.a, q.o.x) + ")" : "○ offen: bisher weder " + W1.tShort + " noch ungültig";
-        return '<div class="st-head"><div class="st-f1"><div class="st-kick">' + esc("Zeitreise · Stand " + md(T(q.a)) + " · Kurs damals " + num(q.c) + " $") + '</div><div class="st-big">' +
-          esc(rT ? num(rT.lo) + "–" + num(rT.hi) + " $" : waveName(q.p.cur, "BIG") + " lief") + '</div><div class="st-sub st-v-' + v + '"><b>' + esc(line) + "</b></div></div>" +
+        return '<div class="st-head"><div class="st-f1"><div class="st-kick">' + esc("Zeitreise · Stand " + md(T(q.a)) + " · Kurs damals " + num(q.c) + CUR) + '</div><div class="st-big">' +
+          esc(rT ? num(rT.lo) + "–" + num(rT.hi) + CUR : waveName(q.p.cur, "BIG") + " lief") + '</div><div class="st-sub st-v-' + v + '"><b>' + esc(line) + "</b></div></div>" +
           '<div class="st-tally" title="Alle Stände dieser Aktie, Forschung"><b>' + n.t + "</b><small>" + esc(W1.tShort) + "</small><b>" + n.x + "</b><small>ungültig</small><b>" + n.o + "</b><small>offen</small></div></div>";
       }
       var td = V.td, rows = V.rows, W0 = words(), e = rows.filter(function (r) { return r.role === "entry"; })[0], t = rows.filter(function (r) { return r.role === "target"; })[0], c = td.close;
       var sc = td0.score, scH = sc && isNum(sc.v) ? '<div class="st-score' + (sc.v >= 65 ? " st-score-up" : sc.v <= 35 ? " st-score-dn" : "") + '" title="Setup-Score"><b>' + sc.v + "</b><small>Score</small></div>" : "";
       var asOf = td0.asOf ? String(td0.asOf).slice(0, 10).split("-").reverse().join(".") : "", kick = esc((a.name ? a.name + " · Wellen seit " : "Elliott-Wellen seit ") + new Date(V.S[0].t).getUTCFullYear() + (asOf ? " · Wochenschluss " + asOf : ""));
       if (!t) return '<div class="st-head"><div class="st-f1"><div class="st-kick">' + kick + '</div><div class="st-big">' + esc(waveName(td.primary.cur, "BIG") + " läuft") + "</div></div>" + scH + "</div>";
-      var sub = e ? '<span>' + esc("nach " + (e.step.dir === "DOWN" ? "Rücksetzer" : "Anstieg") + " bis " + num(e.lo) + "–" + num(e.hi) + " $") + "</span>" : "";
-      return '<div class="st-head"><div class="st-f1"><div class="st-kick">' + kick + '</div><div class="st-big">' + esc(num(t.lo) + "–" + num(t.hi) + " $") + '</div><div class="st-sub"><b>' +
+      var sub = e ? '<span>' + esc("nach " + (e.step.dir === "DOWN" ? "Rücksetzer" : "Anstieg") + " bis " + num(e.lo) + "–" + num(e.hi) + CUR) + "</span>" : "";
+      return '<div class="st-head"><div class="st-f1"><div class="st-kick">' + kick + '</div><div class="st-big">' + esc(num(t.lo) + "–" + num(t.hi) + CUR) + '</div><div class="st-sub"><b>' +
         esc(W0.tShort + " " + waveName(t.step.l, t.step.deg) + " · " + pct(t.step.dir === "UP" ? t.lo : t.hi, c)) + "</b>" + sub + "</div></div>" + scH + "</div>";
     }
     /* „Woran man es erkennt“: die Regeln (Frost & Prechter), an denen die laufende Welle hängt, mit den Kursen der Zählung */
     function recog(p) {
       if (p.kind !== "IMPULSE") return null;
       var by = {}; p.waves.forEach(function (w) { by[w.l] = w; }); var up = p.dir === "UP", hi = up ? "Hoch" : "Tief", ab = up ? "über" : "unter", w1 = by["1"], w2 = by["2"], w3 = by["3"], w4 = by["4"], cur = String(p.cur);
-      if (cur === "3" && w1 && w2) return "Woran man Welle 3 erkennt: Welle 2 blieb " + ab + " dem Start von Welle 1 (" + num(w1.fp) + " $), und der Kurs lief danach " + ab + " das " + hi + " von Welle 1 (" + num(w1.tp) + " $).";
-      if (cur === "4" && w1 && w3) return "Woran man Welle 4 erkennt: Welle 3 ist gelaufen (bis " + num(w3.tp) + " $). Welle 4 darf nicht in den Bereich von Welle 1 zurückfallen, also nicht " + (up ? "unter " : "über ") + num(w1.tp) + " $.";
-      if (cur === "5" && w1 && w4) return "Woran man Welle 5 erkennt: Welle 4 blieb " + ab + " dem " + hi + " von Welle 1 (" + num(w1.tp) + " $), die Wellen überlappen sich also nicht. Welle 3 war nicht die kürzeste.";
-      if (cur === "2" && w1) return "Woran man Welle 2 erkennt: Welle 1 ist gelaufen (" + num(w1.fp) + " → " + num(w1.tp) + " $). Welle 2 darf nicht " + (up ? "unter" : "über") + " den Start von Welle 1 (" + num(w1.fp) + " $) laufen.";
+      if (cur === "3" && w1 && w2) return "Woran man Welle 3 erkennt: Welle 2 blieb " + ab + " dem Start von Welle 1 (" + num(w1.fp) + CUR + "), und der Kurs lief danach " + ab + " das " + hi + " von Welle 1 (" + num(w1.tp) + CUR + ").";
+      if (cur === "4" && w1 && w3) return "Woran man Welle 4 erkennt: Welle 3 ist gelaufen (bis " + num(w3.tp) + CUR + "). Welle 4 darf nicht in den Bereich von Welle 1 zurückfallen, also nicht " + (up ? "unter " : "über ") + num(w1.tp) + CUR + ".";
+      if (cur === "5" && w1 && w4) return "Woran man Welle 5 erkennt: Welle 4 blieb " + ab + " dem " + hi + " von Welle 1 (" + num(w1.tp) + CUR + "), die Wellen überlappen sich also nicht. Welle 3 war nicht die kürzeste.";
+      if (cur === "2" && w1) return "Woran man Welle 2 erkennt: Welle 1 ist gelaufen (" + num(w1.fp) + " → " + num(w1.tp) + CUR + "). Welle 2 darf nicht " + (up ? "unter" : "über") + " den Start von Welle 1 (" + num(w1.fp) + CUR + ") laufen.";
       return null;
     }
     function story(V) {
@@ -306,14 +309,14 @@
       out.push({ r: "all", f: "big,price", s: "Seit " + y0 + " zählt die Methode " + kind });
       var why = recog(p); if (why) out.push({ r: "all", f: "big,price", s: why });
       var best = done.slice().sort(function (u, v) { return Math.abs(Math.log(v.tp / v.fp)) - Math.abs(Math.log(u.tp / u.fp)); })[0];
-      if (best) out.push({ r: "all", f: "wave:" + best.l + ",price", s: "Welle " + best.l + " war die stärkste: von " + num(best.fp) + " $ auf " + num(best.tp) + " $ (" + pct(best.tp, best.fp) + ")." });
+      if (best) out.push({ r: "all", f: "wave:" + best.l + ",price", s: "Welle " + best.l + " war die stärkste: von " + num(best.fp) + CUR + " auf " + num(best.tp) + CUR + " (" + pct(best.tp, best.fp) + ")." });
       var e = rows.filter(function (r) { return r.role === "entry"; })[0], t = rows.filter(function (r) { return r.role === "target"; })[0];
-      out.push({ r: "focus", f: "sub,price,entry,big", s: "Jetzt läuft " + waveName(p.cur, "BIG") + "." + (e ? " Laut Methode endet " + (e.step.dir === "DOWN" ? "der Rücksetzer" : "der Anstieg") + " bei " + num(e.lo) + "–" + num(e.hi) + " $ (" + pct(e.step.dir === "DOWN" ? e.hi : e.lo, c) + ")." : "") });
+      out.push({ r: "focus", f: "sub,price,entry,big", s: "Jetzt läuft " + waveName(p.cur, "BIG") + "." + (e ? " Laut Methode endet " + (e.step.dir === "DOWN" ? "der Rücksetzer" : "der Anstieg") + " bei " + num(e.lo) + "–" + num(e.hi) + CUR + " (" + pct(e.step.dir === "DOWN" ? e.hi : e.lo, c) + ")." : "") });
       var FT = farOf(V), yrs = FT ? Math.max(1, Math.round((V.S[V.S.length - 1].t - T(FT.since + "-06-30")) / YEAR)) : 0;
-      if (t) out.push({ r: "focus", f: "target,entry,price", s: "Danach " + waveName(t.step.l, t.step.deg) + ": " + W0.tShort + " " + num(t.lo) + "–" + num(t.hi) + " $ (" + pct(t.step.dir === "UP" ? t.lo : t.hi, c) + "). Eine Zeit nennt die Methode nicht." });
-      if (FT) out.push({ r: "all", f: "far,target,price,big", far: 1, s: FT.kind === "III" ? "Das große Bild: Die Wellen 1 bis 5 seit " + FT.since + " bilden zusammen Welle I. Danach kommt die Korrektur II, meist in drei Schritten A-B-C" + (FT.twoFrom === "Zone C im Pfad" ? "; sie läuft gerade" : ", laut Methode bis etwa " + num(FT.two) + " $") + ". Dann folgt Welle III, oft der stärkste Anstieg: Fernziel " + num(FT.lo) + "–" + num(FT.hi) + " $ (" + pct(FT.lo, c) + "), erweitert bis " + num(FT.ext.hi) + " $. Welle I dauerte rund " + yrs + " Jahre."
-        : "Das große Bild: Der Impuls seit " + FT.since + " läuft noch. Welle 5 schließt ihn ab, laut Methode bei " + num(FT.lo) + "–" + num(FT.hi) + " $ (" + pct(FT.lo, c) + "), erweitert bis " + num(FT.ext.hi) + " $. Danach wären die Wellen 1 bis 5 zusammen Welle I des nächsthöheren Grads." });
-      if (p.inv) out.push({ r: "all", f: "inv,price,big", s: "Falsch ist die Zählung, wenn ein Wochenschluss " + (p.inv.d === "below" ? "unter " : "über ") + num(p.inv.p) + " $ liegt. Dann zählt die Methode neu." });
+      if (t) out.push({ r: "focus", f: "target,entry,price", s: "Danach " + waveName(t.step.l, t.step.deg) + ": " + W0.tShort + " " + num(t.lo) + "–" + num(t.hi) + CUR + " (" + pct(t.step.dir === "UP" ? t.lo : t.hi, c) + "). Eine Zeit nennt die Methode nicht." });
+      if (FT) out.push({ r: "all", f: "far,target,price,big", far: 1, s: FT.kind === "III" ? "Das große Bild: Die Wellen 1 bis 5 seit " + FT.since + " bilden zusammen Welle I. Danach kommt die Korrektur II, meist in drei Schritten A-B-C" + (FT.twoFrom === "Zone C im Pfad" ? "; sie läuft gerade" : ", laut Methode bis etwa " + num(FT.two) + CUR) + ". Dann folgt Welle III, oft der stärkste Anstieg: Fernziel " + num(FT.lo) + "–" + num(FT.hi) + CUR + " (" + pct(FT.lo, c) + "), erweitert bis " + num(FT.ext.hi) + CUR + ". Welle I dauerte rund " + yrs + " Jahre."
+        : "Das große Bild: Der Impuls seit " + FT.since + " läuft noch. Welle 5 schließt ihn ab, laut Methode bei " + num(FT.lo) + "–" + num(FT.hi) + CUR + " (" + pct(FT.lo, c) + "), erweitert bis " + num(FT.ext.hi) + CUR + ". Danach wären die Wellen 1 bis 5 zusammen Welle I des nächsthöheren Grads." });
+      if (p.inv) out.push({ r: "all", f: "inv,price,big", s: "Falsch ist die Zählung, wenn ein Wochenschluss " + (p.inv.d === "below" ? "unter " : "über ") + num(p.inv.p) + CUR + " liegt. Dann zählt die Methode neu." });
       return out;
     }
 
@@ -340,7 +343,7 @@
       var seg = [["focus", "Aktuell"]].concat(startFor("focus", S) > S[0].t + YEAR ? [["all", "Seit " + new Date(S[0].t).getUTCFullYear()]] : []);
       var stories = story(V), on = st.story >= 0 ? stories[st.story] : null;
       root.innerHTML = '<div class="st' + (st.t1 != null ? " st-past" : "") + '" style="height:' + H + 'px">' + head(V) + '<div class="st-svgbox"></div><div class="st-bub" hidden></div><button type="button" class="st-back">Zurück zu heute →</button>' +
-        (farOf(V) && !V.tm && st.story < 0 ? '<div class="st-farseg" role="group" aria-label="Zeithorizont" style="top:' + ((W < 560 ? 162 : 150) - 2) + 'px"><button type="button" data-far="0" aria-pressed="' + !(st.farK > 0) + '">Nächste Ziele</button><button type="button" data-far="1" aria-pressed="' + (st.farK > 0) + '">Fernziel ' + num(farOf(V).lo) + "–" + num(farOf(V).hi) + " $</button></div>" : "") +
+        (farOf(V) && !V.tm && st.story < 0 ? '<div class="st-farseg" role="group" aria-label="Zeithorizont" style="top:' + ((W < 560 ? 162 : 150) - 2) + 'px"><button type="button" data-far="0" aria-pressed="' + !(st.farK > 0) + '">Nächste Ziele</button><button type="button" data-far="1" aria-pressed="' + (st.farK > 0) + '">Fernziel ' + num(farOf(V).lo) + "–" + num(farOf(V).hi) + CUR + "</button></div>" : "") +
         /* Story oben sichtbar (Owner 29.11.2026: der Knopf unten lag auf dem Handy unter dem Bildrand) */
         (!V.tm && st.story < 0 ? '<button type="button" class="st-play st-play-top" style="top:' + ((W < 560 ? 162 : 150) - 2 + (farOf(V) ? 44 : 0)) + 'px">▶ Story: die Wellen erklärt</button>' : "") +
         (on ? '<div class="st-story' + (st.paused ? " st-paused" : "") + '" role="region" aria-label="Story"><div class="st-bars">' + stories.map(function (_, i) { return '<i data-i="' + i + '" role="button" tabindex="0" aria-label="Schritt ' + (i + 1) + '" class="' + (i < st.story ? "done" : i === st.story ? "on" : "") + '"><b></b></i>'; }).join("") +
@@ -490,11 +493,11 @@
       if (!geo || st.story >= 0) return;
       var r = svgBox.getBoundingClientRect(), mx = ev.clientX - r.left, my = ev.clientY - r.top, G = geo, txt = "", lx = mx, ly = G.padT - 4, gl = "";
       var nb = null, dmin = 26; G.nodes.forEach(function (n) { var dd = Math.hypot(n.x - mx, n.y - my); if (dd < dmin) { dmin = dd; nb = n; } });
-      if (nb && nb.q) { var w = nb.q.w; txt = "<b>Welle " + esc(w.l) + "</b> · " + esc(md(T(w.ft)) + " – " + md(T(w.tt))) + "<br>" + esc(num(w.fp) + " → " + num(w.tp) + " $ (" + pct(w.tp, w.fp) + ")"); lx = nb.x; ly = nb.y - 20; }
+      if (nb && nb.q) { var w = nb.q.w; txt = "<b>Welle " + esc(w.l) + "</b> · " + esc(md(T(w.ft)) + " – " + md(T(w.tt))) + "<br>" + esc(num(w.fp) + " → " + num(w.tp) + CUR + " (" + pct(w.tp, w.fp) + ")"); lx = nb.x; ly = nb.y - 20; }
       else if (mx > G.xNow + 6 && !G.tm) {
         var best = null; G.nodes.forEach(function (n) { if (n.row && (!best || Math.abs(n.x - mx) < Math.abs(best.x - mx))) best = n; });
         if (best) { var R0 = best.row, W0 = words(), nm = R0.role === "target" ? W0.tShort : R0.role === "entry" ? W0.eShort : "Zwischenschritt", rel = R0.step.rel, RL = (b.REL || {})[rel];
-          txt = "<b>" + esc(waveName(R0.step.l, R0.step.deg)) + "</b> · " + esc(nm) + "<br>" + esc(num(R0.lo) + "–" + num(R0.hi) + " $ (" + pct(R0.step.dir === "UP" ? R0.lo : R0.hi, G.close) + ")") + (RL ? '<br><small>' + esc(RL) + "</small>" : "");
+          txt = "<b>" + esc(waveName(R0.step.l, R0.step.deg)) + "</b> · " + esc(nm) + "<br>" + esc(num(R0.lo) + "–" + num(R0.hi) + CUR + " (" + pct(R0.step.dir === "UP" ? R0.lo : R0.hi, G.close) + ")") + (RL ? '<br><small>' + esc(RL) + "</small>" : "");
           lx = best.x; ly = Math.min(best.y, G.y(R0.hi)) - 30; gl = measure(G, R0, best.x);
           if (best !== lastPad && global.navigator && navigator.vibrate) { try { navigator.vibrate(8); } catch (e) { } } lastPad = best; }
       } else {
@@ -503,7 +506,7 @@
         var inW = function (P) { for (var i = 1; i < P.length; i++) if (p.t > P[i - 1].t && p.t <= P[i].t && P[i].l) return P[i]; return null; };
         var wb = inW(G.big), ws = inW(G.sub);
         if (p.t > G.tC) wb = ws = null;
-        txt = "<b>" + esc(num(p.c) + " $") + "</b> · " + esc(md(p.t)) + (wb ? "<br>" + esc("in Welle " + wb.l + (ws ? " · darin (" + ws.l + ")" : "")) : p.t > G.tC ? "<br>danach" : "");
+        txt = "<b>" + esc(num(p.c) + CUR) + "</b> · " + esc(md(p.t)) + (wb ? "<br>" + esc("in Welle " + wb.l + (ws ? " · darin (" + ws.l + ")" : "")) : p.t > G.tC ? "<br>danach" : "");
         var wk = (wb ? wb.l : "") + "/" + (ws ? ws.l : ""); if (wk !== lastWave && lastWave !== null && global.navigator && navigator.vibrate) { try { navigator.vibrate(6); } catch (e) { } } lastWave = wk;
         var X = G.x(p.t), Y = G.y(p.c); gl = '<line x1="' + f(X) + '" x2="' + f(X) + '" y1="' + G.padT + '" y2="' + (G.H - G.padB) + '"/><circle cx="' + f(X) + '" cy="' + f(Y) + '" r="5"/>'; lx = X; ly = Math.min(Y, G.padT + 40) - 30;
       }
@@ -516,12 +519,12 @@
       var td = V.td, rows = V.rows, W0 = words(), e = rows.filter(function (r) { return r.role === "entry"; })[0], t = rows.filter(function (r) { return r.role === "target"; })[0], inv = td.primary.inv, c = td.close;
       var cell = function (k, v, s, cls) { return '<div class="st-c ' + (cls || "") + '"><span>' + esc(k) + "</span><b>" + esc(v) + "</b>" + (s ? "<small>" + esc(s) + "</small>" : "") + "</div>"; };
       var cur = td.primary.waves.filter(function (w) { return w.dev; })[0];
-      return '<div class="st-facts">' + cell("Jetzt", num(c) + " $", cur ? "Welle " + cur.l + " läuft" : "") +
-        (t ? cell(W0.tShort, num(t.lo) + "–" + num(t.hi) + " $", pct(t.step.dir === "UP" ? t.lo : t.hi, c) + " · " + waveName(t.step.l, t.step.deg), "st-c-t") : "") +
-        (e ? cell(W0.eShort, num(e.lo) + "–" + num(e.hi) + " $", pct(e.step.dir === "DOWN" ? e.hi : e.lo, c) + " · " + waveName(e.step.l, e.step.deg)) : "") +
-        (inv ? cell("Ungültig", (inv.d === "below" ? "unter " : "über ") + num(inv.p) + " $", "Wochenschluss") : "") +
-        (function () { var FT = farOf(V); return FT ? '<div class="st-c st-c-far"><span>Fernziel der Methode · ' + esc(FT.kind === "III" ? "Welle III" : "Ende Welle 5") + "</span><b>" + esc(num(FT.lo) + "–" + num(FT.hi) + " $") + "</b><small>" +
-          esc(pct(FT.lo, c) + " bis " + pct(FT.hi, c) + " · erweitert bis " + num(FT.ext.hi) + " $ (" + pct(FT.ext.hi, c) + ") · ohne Zeitangabe") + "</small><small>" + esc(FT.assume + ". " + FT.rule + ".") + "</small></div>" : ""; })() + "</div>" +
+      return '<div class="st-facts">' + cell("Jetzt", num(c) + CUR, cur ? "Welle " + cur.l + " läuft" : "") +
+        (t ? cell(W0.tShort, num(t.lo) + "–" + num(t.hi) + CUR, pct(t.step.dir === "UP" ? t.lo : t.hi, c) + " · " + waveName(t.step.l, t.step.deg), "st-c-t") : "") +
+        (e ? cell(W0.eShort, num(e.lo) + "–" + num(e.hi) + CUR, pct(e.step.dir === "DOWN" ? e.hi : e.lo, c) + " · " + waveName(e.step.l, e.step.deg)) : "") +
+        (inv ? cell("Ungültig", (inv.d === "below" ? "unter " : "über ") + num(inv.p) + CUR, "Wochenschluss") : "") +
+        (function () { var FT = farOf(V); return FT ? '<div class="st-c st-c-far"><span>Fernziel der Methode · ' + esc(FT.kind === "III" ? "Welle III" : "Ende Welle 5") + "</span><b>" + esc(num(FT.lo) + "–" + num(FT.hi) + CUR) + "</b><small>" +
+          esc(pct(FT.lo, c) + " bis " + pct(FT.hi, c) + " · erweitert bis " + num(FT.ext.hi) + CUR + " (" + pct(FT.ext.hi, c) + ") · ohne Zeitangabe") + "</small><small>" + esc(FT.assume + ". " + FT.rule + ".") + "</small></div>" : ""; })() + "</div>" +
         (hasAlt ? '<div class="st-which" role="group" aria-label="Zählung"><button type="button" data-w="main" aria-pressed="' + (st.which === "main") + '">Hauptzählung</button><button type="button" data-w="alt" aria-pressed="' + (st.which === "alt") + '">Alternative</button></div>' : "") +
         '<div class="st-key"><span><i class="st-k-n">3</i>große Welle</span><span><i class="st-k-s">(c)</i>Unterwelle</span><span><i class="st-k-t"></i>' + esc(W0.tShort) + '</span><span><i class="st-k-e"></i>' + esc(W0.eShort) + '</span><span><i class="st-k-i"></i>ungültig</span></div>' +
         '<p class="st-note">Zählung von oben auf Wochen- und Monatsschlusskursen nach Frost &amp; Prechter, Elliott Wave Principle. Zonen ohne Zeitangabe, keine Wahrscheinlichkeit. Analyse nach einer Methode, keine Anlageberatung.</p>';

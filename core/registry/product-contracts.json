@@ -5,6 +5,7 @@
     "supertrader": {
       "paths": ["supertrader/**", "products/supertrader/**", "scripts/supertrader/**"],
       "reads": [
+        ".github/workflows/quant-europe.yml",
         ".github/workflows/supertrader-paper-2027.yml",
         ".github/workflows/supertrader-sf8-candidates.yml",
         ".github/workflows/supertrader-signals.yml",
@@ -30,6 +31,7 @@
         "scripts/market/storage/s3-driver.mjs",
         "scripts/mobile/tests/stock-json.test.mjs",
         "scripts/mobile/tests/supertrader-home-view.test.mjs",
+        "scripts/quant/build-europe-quant.mjs",
         "scripts/quant/lib/frozen-data.mjs",
         "scripts/quant/portfolio/model-portfolios.cjs",
         "scripts/quant/v13/archive/restore-archive.sh",
@@ -214,6 +216,7 @@
         "quant/config/ticker-reuse-quarantine.json",
         "quant/engines/*",
         "quant/engines/realtime/*",
+        "quant/engines/fx/*",
         "scripts/ci/lib/workflow-part.mjs",
         "scripts/core/schedule-registry.mjs",
         "scripts/quant/lib/frozen-data.mjs",

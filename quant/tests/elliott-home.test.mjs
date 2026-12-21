@@ -296,7 +296,8 @@ test("EH-15 · the page never scans shards, never defaults to a stock, loads one
   /* App-Konzept 2 (Owner 16.11.2026): der Start besteht aus den Prototyp-Bausteinen (Reiter, Kopfkachel, drei Schienen, Wellenlagen
      mit Schema, „Weiter“-Karte); dafür ist das Bündel von 64 auf 88 KB gewachsen. Es bleibt eine Datei je Art, ohne Quant-Bündel. */
   /* Elliott-Neustart (Owner 22.11.2026): Kopfkachel mit Lesarten und Klarheit A–C, Grenze 92 KB. */
-  assert.ok(bytes < 92 * 1024, "kleines Produktbuendel: " + bytes + " B");
+  /* Europa-Aktien (Owner 20.12.2026): Adresse #/EUROPE/<securityId>, Europa-Titel in der Suche, Euro-Einheit; Grenze 94 KB. */
+  assert.ok(bytes < 94 * 1024, "kleines Produktbuendel: " + bytes + " B");
 });
 
 test("EH-16 · accessibility basics of the page", () => {

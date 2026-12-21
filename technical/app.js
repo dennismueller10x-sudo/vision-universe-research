@@ -182,6 +182,7 @@
   /* Identitaet nur ueber core/identity.js (ADR-001). */
   /* Technical-Stand je Aktie (engine/stock-summary.js), hier nur fuer den RS-Rang in „Chart erklären“. */
   function loadStockSummary(ticker) {
+    if (isEU(ticker)) return Promise.resolve(null);
     return fetchJSON("/technical/data/stock/" + global.VUCore.Identity.shardKey(ticker) + ".json").then(function (d) { return d && d.stocks && d.stocks[ticker] || null; }).catch(function () { return null; });
   }
   /* Veroeffentlichter Schlusskurs (discover-series, dieselbe Reihe wie Quant product-services#publishedPriceAsOf). */
@@ -194,7 +195,60 @@
       return { value: last[1], date: last[0].slice(0, 10), changePct: prev && prev[1] > 0 ? (last[1] / prev[1] - 1) * 100 : null };
     }).catch(function () { return null; });
   }
-  function loadWeekly(ticker) { return fetchJSON(M.LONG_DIR + global.VUCore.Identity.securityIdForTicker(ticker) + ".json"); }
+  function loadWeekly(ticker) {
+    if (isEU(ticker)) return europe().then(function (E) { return E.load(ticker); }).then(function (r) { if (!r || r.state !== "READY" || !r.weekly) throw new Error("NOT_AVAILABLE"); return { status: "CALCULATED", points: r.weekly }; });
+    return fetchJSON(M.LONG_DIR + global.VUCore.Identity.securityIdForTicker(ticker) + ".json");
+  }
+
+  /* ------------------------------------------------ Europa (Owner 20.12.2026)
+     #/chart/EUROPE/<securityId>: dieselbe Seite wie fuer US-Aktien. Die Reihe kommt aus der Europa-Veroeffentlichung von Discover
+     (Pruefsumme), der Analyse-Eingang aus core/europe-analysis-input.js, die Rechnung aus denselben Engines wie die US-Materialisierung
+     (engine/europe.js#instrument). Kurse in Euro ueber den zentralen FX-Layer. US-Wege bleiben unveraendert. */
+  function isEU(t) { return !!(M.EU_ID && M.EU_ID.test(String(t || ""))); }
+  /* Europa-Einträge der globalen Suche (dieselbe Datei wie Discover), erst beim Tippen: { s: Kürzel, n: Name, id: securityId }. */
+  var euEntriesP = null;
+  function europeEntries() {
+    if (!euEntriesP) euEntriesP = fetchJSON("/discover/data/search/GLOBAL.json").then(function (g) {
+      return (g && Array.isArray(g.entries) ? g.entries : []).filter(function (e) { return e && e.region === "EUROPE" && isEU(e.securityId) && (e.displaySymbol || e.ticker); })
+        .map(function (e) { return { s: String(e.displaySymbol || e.ticker).toUpperCase(), n: e.n || e.name || "", id: e.securityId }; });
+    }).catch(function () { euEntriesP = null; return []; });
+    return euEntriesP;
+  }
+  var EUROPE_SCRIPTS = ["/core/europe-exchange-calendar.js", "/quant/engines/return-series.js", "/core/europe-price-adjustment.js", "/core/europe-analysis-input.js", "/technical/engine/europe.js",
+    "/quant/engines/fx/fx-provider-registry.js", "/quant/engines/fx/fx-rates.js", "/quant/engines/fx/fx-freshness.js", "/quant/engines/fx/currency-registry.js", "/quant/engines/fx/currency-class.js",
+    "/quant/engines/fx/currency-engine.js", "/quant/engines/fx/money-format.js", "/quant/engines/fx/currency-preference.js", "/quant/engines/fx/currency-contract.js", "/quant/engines/fx/bootstrap.js"];
+  /* Die Engines, die materialize-product-intelligence.mjs fuer das US-Dokument nutzt (technical-analysis.js#analyze, product-materialization.js#project). */
+  var ANALYSIS_SCRIPTS = ["/quant/engines/technical/engine-common.js", "/quant/engines/technical/market-structure.js", "/quant/engines/technical/trend-engine.js", "/quant/engines/technical/momentum-engine.js",
+    "/quant/engines/technical/relative-strength-engine.js", "/quant/engines/technical/volatility-engine.js", "/quant/engines/technical/volume-engine.js", "/quant/engines/technical/support-resistance.js",
+    "/quant/engines/technical/fibonacci.js", "/quant/engines/technical/scenario-engine.js", "/quant/engines/technical/trade-setup.js", "/quant/engines/technical/confluence.js",
+    "/quant/engines/technical/technical-score.js", "/quant/engines/technical/annotations.js", "/quant/engines/technical/technical-analysis.js", "/quant/engines/technical/product-materialization.js"];
+  function loadScripts(list) {
+    return Promise.all(list.filter(function (src) { return !doc.querySelector('script[src="' + src + '"]'); }).map(function (src) {
+      return new Promise(function (ok) { var sc = doc.createElement("script"); sc.src = src; sc.async = false; sc.onload = sc.onerror = ok; doc.head.appendChild(sc); });
+    }));
+  }
+  var europeP = null;
+  function europe() {
+    if (!europeP) europeP = loadScripts(EUROPE_SCRIPTS).then(function () {
+      var EU = global.VUTechnical && global.VUTechnical.Europe, EAI = global.VUCore && global.VUCore.EuropeAnalysisInput;
+      if (!EU || !EAI) throw new Error("EUROPE_ENGINE_UNAVAILABLE");
+      var fxBoot = global.VUFx && global.VUFx.Bootstrap && typeof global.VUFx.Bootstrap.regionSeries === "function" ? global.VUFx.Bootstrap : null;
+      return EU.create({ fetch: function (u) { return global.fetch(u, { credentials: "same-origin" }); }, EAI: EAI, dateDe: M.dateDe,
+        fx: fxBoot ? function (points, quote) { return fxBoot.regionSeries(points, quote, "EUROPE"); } : null });
+    }).catch(function (e) { europeP = null; throw e; });
+    return europeP;
+  }
+  /* Instrument-Dokument einer europaeischen Aktie in derselben Form wie loadInstrument (inst.bars, inst.bundle, inst.history). */
+  var euInst = {};
+  function loadEuropeInstrument(id) {
+    if (!euInst[id]) euInst[id] = europe().then(function (E) { return Promise.all([E.load(id), loadEngines(), loadScripts(ANALYSIS_SCRIPTS)]); }).then(function (r) {
+      var loaded = r[0];
+      if (!loaded || loaded.state !== "READY") { var err = new Error(loaded && loaded.state === "ERROR" ? "EUROPE_LOAD" : "NOT_AVAILABLE"); err.europe = loaded; throw err; }
+      var inst = global.VUTechnical.Europe.instrument(loaded, global.VUTechnical);
+      return { inst: inst, generatedAt: null, europe: loaded };
+    }).catch(function (e) { delete euInst[id]; throw e; });
+    return euInst[id];
+  }
 
   /* Engines fuer das Chart Studio: erst bei Bedarf, in Abhaengigkeitsreihenfolge. */
   var ENGINE_SCRIPTS = ["/quant/engines/hash.js", "/quant/engines/technical/feature-store.js", "/quant/engines/technical/pivot-engine.js",
@@ -252,14 +306,16 @@
     var input = el("input", { class: "tc-input", type: "search", placeholder: placeholder || "Aktie, Kürzel oder Suche in Worten …", autocomplete: "off", autocapitalize: "off", spellcheck: "false",
       role: "combobox", "aria-expanded": "false", "aria-controls": "tc-results", "aria-autocomplete": "list", "aria-label": "Aktie suchen" });
     var list = el("ul", { id: "tc-results", class: "tc-results", role: "listbox", hidden: true });
-    var hits = [], active = -1;
-    /* Startseite (words): ein Treffer öffnet die Aktien-Vorschau (App-Konzept 2, tkPreview); im Chart Studio (ohne words) führt er in den Chart. */
-    function go(t) { if (words) tkPreview(t, ""); else location.hash = M.chartHref(t); }
+    var hits = [], active = -1, eu = null;
+    /* Startseite (words): ein Treffer öffnet die Aktien-Vorschau (App-Konzept 2, tkPreview); im Chart Studio (ohne words) führt er in den Chart.
+       Europäische Aktien (Owner 20.12.2026) führen immer in ihren Chart (#/chart/EUROPE/<securityId>). */
+    function go(t) { if (t && typeof t === "object") { if (t.id) { location.hash = M.chartHref(t.id); return; } t = t.s; } if (words) tkPreview(t, ""); else location.hash = M.chartHref(t); }
     function close() { list.hidden = true; input.setAttribute("aria-expanded", "false"); active = -1; }
     function paint() {
-      hits = M.search(entries, input.value, 8);
+      europeEntries().then(function (x) { if (!eu && x.length) { eu = x; if (input.value.trim()) paint(); } });
+      hits = M.search(eu ? entries.concat(eu) : entries, input.value, 8);
       put(list, hits.map(function (h, i) {
-        return el("li", { role: "option", id: "tc-hit-" + i, "aria-selected": "false", onmousedown: function (ev) { ev.preventDefault(); go(h.s); } }, [el("b", { text: h.s }), el("span", { text: h.n || "" })]);
+        return el("li", { role: "option", id: "tc-hit-" + i, "aria-selected": "false", onmousedown: function (ev) { ev.preventDefault(); go(h); } }, [el("b", { text: h.s }), el("span", { text: h.n || "" })]);
       }));
       list.hidden = !hits.length; input.setAttribute("aria-expanded", String(!!hits.length)); active = -1;
     }
@@ -274,10 +330,10 @@
       } else if (ev.key === "Enter") {
         var t = active >= 0 ? hits[active] : hits[0], v = input.value.trim();
         if (words && v.indexOf(" ") > 0 && active < 0) location.hash = "#/screener?q=" + encodeURIComponent(v);
-        else if (t) go(t.s); else if (words && v) location.hash = "#/screener?q=" + encodeURIComponent(v); else if (/^[A-Za-z0-9.-]{1,12}$/.test(v)) go(v.toUpperCase());
+        else if (t) go(t); else if (words && v) location.hash = "#/screener?q=" + encodeURIComponent(v); else if (/^[A-Za-z0-9.-]{1,12}$/.test(v)) go(v.toUpperCase());
       } else if (ev.key === "Escape") close();
     });
-    var goBtn = words ? el("button", { type: "button", class: "tc-search-go", "aria-label": "Suchen", onclick: function () { var v = input.value.trim(); if (!v) { input.focus(); return; } var x = M.search(entries, v, 1)[0]; if (x && v.indexOf(" ") < 0) go(x.s); else location.hash = "#/screener?q=" + encodeURIComponent(v); } }, h(U.glyph("spark", 18))) : null;
+    var goBtn = words ? el("button", { type: "button", class: "tc-search-go", "aria-label": "Suchen", onclick: function () { var v = input.value.trim(); if (!v) { input.focus(); return; } var x = M.search(eu ? entries.concat(eu) : entries, v, 1)[0]; if (x && v.indexOf(" ") < 0) go(x); else location.hash = "#/screener?q=" + encodeURIComponent(v); } }, h(U.glyph("spark", 18))) : null;
     return el("div", { class: "tc-search" + (words ? " tc-search--words" : ""), role: "search" }, [glyph("search", "tc-search-icon"), input, goBtn, list]);
   }
 
@@ -1464,6 +1520,8 @@
   function viewChart(main, route) {
     var T = route.ticker;
     if (!T) return viewChartPicker(main);
+    if (isEU(T)) return viewEuropeChart(main, route);
+    if (studio.modeBeforeEurope) { studio.mode = studio.modeBeforeEurope; studio.modeBeforeEurope = null; }
     rememberTicker(T);
     var headHost = el("div", { class: "tc-shead" }), head = stockHeadMount(headHost, T, null);
     var body = el("div", { class: "tc-studio", "aria-busy": "true" }, [el("div", { class: "tc-skel", style: "height:360px" })]);
@@ -1528,6 +1586,84 @@
         ? "Für dieses Kürzel liegt keine ausreichend lange, geprüfte Tagesreihe vor (mindestens etwa ein Jahr Handel, gültiger Kalender)."
         /* Prüfung 29.11.2026: kein roher Fehlertext („HTTP 404“) in der Oberfläche; der Grund steht in der Konsole. */
         : (console.warn("technical chart", T, e), e && /^HTTP 404/.test(e.message || "") ? "Für dieses Kürzel liegt kein technisches Chartbild vor." : "Die Kursdaten konnten gerade nicht geladen werden. Bitte später noch einmal versuchen."), el("a", { class: "tc-link", href: "#/chart", text: "Andere Aktie wählen" })));
+    });
+  }
+
+  /* Europaeische Aktie (#/chart/EUROPE/<securityId>): dieselbe Seite, dieselben Bausteine und Rechnungen wie viewChart; Kopf ueber
+     StockContext.fromEurope, Kurse in Euro, Vergleich DAX statt S&P 500. Ohne gepruefte Reihe der bestehende Zustand „nicht verfuegbar“
+     mit dem Grund aus core/europe-analysis-input.js (zu kurz, Luecken, ungeklaerter Sprung, gesperrt). */
+  function europeHead(host, T, e, ticker) {
+    var SN = global.VUStockNavigator, SCX = global.VUCore && global.VUCore.StockContext, api = null, name = e && e.n || null;
+    try { if (SN && SCX) api = SN.head(host, { ctx: SCX.fromEurope({ securityId: T, ticker: ticker && /\./.test(ticker) ? ticker : null, name: name, isin: e && e.isin, companyId: e && e.companyId }), current: "technical", name: name || ticker, pendingPrice: true, back: { href: "#/", label: "Technical" } }); } catch (err) { api = null; }
+    if (!api || !api.el) { put(host, h(U.stockHead({ ticker: ticker || T, name: name || ticker || T, backHref: "#/" }, { active: "technical" }))); api = { setPrice: function () {}, el: host.firstChild }; }
+    return api;
+  }
+  function europeNote(loaded, inst) {
+    var bits = ["Europäische Aktie" + (loaded.entry && loaded.entry.a ? " (Börse " + loaded.entry.a + ")" : ""), loaded.original ? "Kurse in Euro, umgerechnet aus " + (loaded.original === "GBX" ? "GBX (Pence)" : loaded.original) + " mit dem EZB-Referenzkurs je Tag" : "Kurse in Euro"];
+    bits.push(inst.closeOnly ? "Tagesschlusskurse ohne Hoch, Tief und Volumen: Kennzahlen, die sie brauchen, bleiben leer" : "Tageskerzen mit Hoch und Tief, ohne Volumen");
+    bits.push(loaded.benchmark ? "Vergleich: DAX (ETF EXS1)" : "Vergleich mit dem DAX folgt, sobald seine Reihe veröffentlicht ist");
+    return el("p", { class: "tc-note tc-eu-note", role: "note", text: bits.join(" · ") + "." });
+  }
+  function viewEuropeChart(main, route) {
+    var T = route.ticker;
+    rememberTicker(T);
+    M.useCurrency("EUR");
+    var headHost = el("div", { class: "tc-shead" }), head = { setPrice: function () {}, el: null };
+    var body = el("div", { class: "tc-studio", "aria-busy": "true" }, [el("div", { class: "tc-skel", style: "height:360px" })]);
+    var noteHost = el("div", { class: "tc-eu" });
+    put(main, [headHost, body, noteHost]);
+    europe().then(function (E) { return E.entry(T); }).then(function (e) {
+      if (!headHost.isConnected || headHost.firstChild) return;
+      head = europeHead(headHost, T, e, e && e.d);
+    }).catch(function () { /* Kopf folgt mit dem Instrument */ });
+    Promise.all([loadEuropeInstrument(T), loadEvidence()]).then(function (r) {
+      if (!headHost.isConnected) return;
+      M.useCurrency("EUR");
+      var inst = r[0].inst, loaded = r[0].europe, e = loaded.entry || {}, label = loaded.ticker || e.d || T, name = e.n || null;
+      if (!headHost.firstChild) head = europeHead(headHost, T, e, label);
+      var b = inst.bars, t0 = b.close.length - 1, chg = b.close[t0] / b.close[t0 - 1] - 1;
+      head.setPrice({ value: b.close[t0], currency: "EUR", changePct: isNum(chg) ? chg * 100 : null, changeLabel: "zum Vortag", kind: "close", at: M.dateDe(b.timestamps[t0]), date: String(b.timestamps[t0]).slice(0, 10) });
+      doc.title = label + " · " + (route.tab === "studio" ? "Chart Studio" : "Chart") + " · Technical · Vision Universe®";
+      var VT = global.VUTechnical, bundle = inst.bundle || {};
+      var series = VT.CanonicalBars.fromRows(b.timestamps.map(function (d, i) { return { date: d, open: b.open[i], high: b.high[i], low: b.low[i], close: b.close[i], volume: b.volume[i] }; }),
+        { instrumentId: label, exchange: e.a || "EUROPE", currency: "EUR", timeframe: "1D", priceSeriesType: "SPLIT_ADJUSTED", source: "marketstack", sourceRevision: "europe", meta: { closeOnly: !!inst.closeOnly } });
+      var prep = VT.TIContext.prepare(series), t = series.length - 1;
+      var analysis = VT.Formations.analyzeAt(prep, t), ctx = VT.TIContext.at(prep, t), levels = VT.TILevels.supportResistance(ctx);
+      var fromIdx = Math.max(0, series.length - 252), hist = route.tab === "signals" || route.tab === "studio" ? VT.Formations.history(prep, fromIdx, t) : [];
+      var S = { dates: b.timestamps, open: b.open, high: b.high, low: b.low, close: b.close, volume: b.volume };
+      var cs = bundle.chartSeries || {}, F = bundle.featuresAtCutoff || {};
+      var st = M.seriesState(b.timestamps, b.close, loaded.asOf, global.VUCore && global.VUCore.ListingStaleness);
+      if (st.frozenSince) { analysis = { formations: [] }; levels = { supports: [], resistances: [] }; hist = []; F = {}; }
+      /* Reine Schlusskurse: ATR und andere Hoch/Tief-Werte waeren Scheinwerte (Spanne = Schlussdifferenz). */
+      if (inst.closeOnly) { F = Object.assign({}, F); ["atr", "atrPct", "trueRange", "adx", "plusDI", "minusDI"].forEach(function (k) { if (k in F) F[k] = null; }); }
+      body.removeAttribute("aria-busy");
+      put(noteHost, europeNote(loaded, inst));
+      var histOf = function () { if (!hist.length && !st.frozenSince) hist = VT.Formations.history(prep, fromIdx, t); return hist; };
+      var D = { name: function () { return name; }, meta: null, index: { asOf: loaded.asOf } };
+      var common = { T: T, label: label, europe: loaded, S: S, analysis: analysis, F: F, levels: levels, inst: inst, D: D, st: st, name: name };
+      if (route.tab === "signals") return renderSignals(body, Object.assign(common, { hist: histOf(), teil: route.params && route.params.teil }));
+      if (route.tab !== "studio") return renderSimple(body, Object.assign(common, { ideen: el("div", { hidden: true }), ctx: ctx, head: head, cs: cs, histOf: histOf, fromDate: b.timestamps[fromIdx] }));
+      var ind = { ema20: VT.Indicators.compute(S, "ema", { period: 20 }).values, ema50: VT.Indicators.compute(S, "ema", { period: 50 }).values, sma150: VT.Indicators.compute(S, "sma", { period: 150 }).values,
+        bb: VT.Indicators.compute(S, "bollinger").values, rsi: VT.Indicators.compute(S, "rsi").values, macd: VT.Indicators.compute(S, "macd").values,
+        stoch: inst.closeOnly ? null : VT.Indicators.compute(S, "stochastic").values };
+      var EUX = VT.Europe;
+      ["keltner", "donchian", "ichimoku", "supertrend", "psar", "vwma", "adx", "atr", "cci", "williamsR", "aroon", "mfi", "obv", "cmf",
+        "hma", "chandelier", "vortex", "choppiness", "elderImpulse", "zScore", "ulcerIndex", "historicalVolatility", "connorsRsi"].forEach(function (id) {
+        if (EUX.NEEDS_VOLUME.indexOf(id) >= 0 || (inst.closeOnly && EUX.NEEDS_HL.indexOf(id) >= 0)) { ind[id] = null; return; }
+        var r2 = VT.Indicators.compute(S, id); ind[id] = r2.error ? null : r2.values;
+      });
+      ind.roc21 = VT.Indicators.compute(S, "roc", { period: 21 }).values; ind.roc63 = VT.Indicators.compute(S, "roc", { period: 63 }).values;
+      ind.candles = !inst.closeOnly && VT.Candlesticks ? VT.Candlesticks.detect({ open: b.open, high: b.high, low: b.low, close: b.close }, { only: Object.keys(Q.CANDLE_TYPES) }).patterns : null;
+      if (inst.closeOnly && studio.mode !== "line") { studio.modeBeforeEurope = studio.mode; studio.mode = "line"; }
+      renderStudio(body, Object.assign(common, { cs: cs, ind: ind, hist: hist, histOf: histOf, focus: route.params && route.params.f || null }));
+    }).catch(function (err) {
+      body.removeAttribute("aria-busy");
+      var ld = err && err.europe, label = ld && (ld.entry && ld.entry.d) || T;
+      if (!headHost.firstChild) head = europeHead(headHost, T, ld && ld.entry, label);
+      head.setPrice(null);
+      if (!(err && err.europe)) console.warn("technical europe chart", T, err);
+      put(body, stateBox("Kein technisches Chartbild für " + label, ld && ld.text ? ld.text : "Die Kursdaten konnten gerade nicht geladen werden. Bitte später noch einmal versuchen.",
+        el("a", { class: "tc-link", href: "#/chart", text: "Andere Aktie wählen" })));
     });
   }
 
@@ -1637,7 +1773,7 @@
     var R = lv && lv.nearestResistance, Su = lv && lv.nearestSupport;
     if (!R || !Su || !isNum(close) || !(R.zoneHigh > Su.zoneLow)) return null;
     var lo = Su.zoneLow, span = R.zoneHigh - lo, at = function (v) { return Math.max(0, Math.min(100, (v - lo) / span * 100)); };
-    return el("div", { class: "tc-zl", role: "img", "aria-label": "Kurs " + money$(close) + " zwischen Unterstützung " + de(Su.zoneLow) + "–" + de(Su.zoneHigh) + " $ und Widerstand " + de(R.zoneLow) + "–" + de(R.zoneHigh) + " $" }, [
+    return el("div", { class: "tc-zl", role: "img", "aria-label": "Kurs " + money$(close) + " zwischen Unterstützung " + de(Su.zoneLow) + "–" + de(Su.zoneHigh) + M.unit() + " und Widerstand " + de(R.zoneLow) + "–" + de(R.zoneHigh) + M.unit() }, [
       el("span", { class: "tc-zl-t" }, [el("i", { class: "is-lo", style: "left:0;width:" + Math.max(2, at(Su.zoneHigh)).toFixed(1) + "%" }), el("i", { class: "is-hi", style: "left:" + Math.min(98, at(R.zoneLow)).toFixed(1) + "%;right:0" }),
         el("em", { style: "left:" + at(close).toFixed(1) + "%" })]),
       el("span", { class: "tc-zl-l" }, [el("span", { text: "Unterstützung" }), el("b", { class: "num", text: "Kurs " + money$(close) }), el("span", { text: "Widerstand" })])]);
@@ -1646,8 +1782,8 @@
   function zoneTiles(lv, close) {
     var R = lv && lv.nearestResistance, Su = lv && lv.nearestSupport;
     return el("div", { class: "tc-zt2" }, [zoneLadder(lv, close),
-      el("div", { class: "tc-zt" }, [el("small", { text: "Widerstand ▲" }), el("b", { class: "num", text: R ? money$(R.center) : "–" }), el("span", { text: R ? "Zone " + de(R.zoneLow) + "–" + de(R.zoneHigh) + " $ · " + R.touches + "-mal gestoppt" : "Kein Widerstand über dem Kurs" })]),
-      el("div", { class: "tc-zt is-lo" }, [el("small", { text: "Unterstützung ▼" }), el("b", { class: "num", text: Su ? money$(Su.center) : "–" }), el("span", { text: Su ? "Zone " + de(Su.zoneLow) + "–" + de(Su.zoneHigh) + " $ · " + Su.touches + "-mal gehalten" : "Keine Unterstützung unter dem Kurs" })])]);
+      el("div", { class: "tc-zt" }, [el("small", { text: "Widerstand ▲" }), el("b", { class: "num", text: R ? money$(R.center) : "–" }), el("span", { text: R ? "Zone " + de(R.zoneLow) + "–" + de(R.zoneHigh) + M.unit() + " · " + R.touches + "-mal gestoppt" : "Kein Widerstand über dem Kurs" })]),
+      el("div", { class: "tc-zt is-lo" }, [el("small", { text: "Unterstützung ▼" }), el("b", { class: "num", text: Su ? money$(Su.center) : "–" }), el("span", { text: Su ? "Zone " + de(Su.zoneLow) + "–" + de(Su.zoneHigh) + M.unit() + " · " + Su.touches + "-mal gehalten" : "Keine Unterstützung unter dem Kurs" })])]);
   }
   /** „Befunde heute“: die ersten drei, „Alle N“ öffnet das Kapitel. */
   function befundeHeute(X, n) {
@@ -1762,7 +1898,7 @@
       var r = bands.byDate[last], right = g.w - g.padR, bottom = g.h - g.padBottom, layer = svgEl("g", { class: "tc-layers" }), outside = [];
       ["slow", "fast"].forEach(function (k) {
         var y1 = Math.max(0, Math.min(g.y(r[k][1]), g.y(r[k][0]))), y2 = Math.min(bottom, Math.max(g.y(r[k][1]), g.y(r[k][0])));
-        if (y2 <= 0 || y1 >= bottom) { outside.push((k === "fast" ? "schnell " : "langsam ") + de(r[k][0]) + "–" + de(r[k][1]) + " $"); return; }
+        if (y2 <= 0 || y1 >= bottom) { outside.push((k === "fast" ? "schnell " : "langsam ") + de(r[k][0]) + "–" + de(r[k][1]) + M.unit()); return; }
         layer.appendChild(svgEl("rect", { class: "tc-ema tc-ema--" + k, x: 2, y: y1.toFixed(1), width: Math.max(0, right - 2), height: Math.max(2, y2 - y1).toFixed(1) }));
       });
       var line = svg.querySelector(".vu-chart-line"); if (layer.childNodes.length) svg.insertBefore(layer, line || null);
@@ -2145,8 +2281,8 @@
     }
     function muTurns(f) {
       var lv = muLv(f), up = muUp(f), out = [];
-      if (f.state !== "CONFIRMED" && isNum(lv.on)) out.push(["on", (up ? "über " : "unter ") + px(lv.on) + " $", M.plain(f.name) + " bestätigt"]);
-      if (isNum(lv.off)) out.push(["off", (up ? "unter " : "über ") + px(lv.off) + " $", M.plain(f.name) + " ungültig"]);
+      if (f.state !== "CONFIRMED" && isNum(lv.on)) out.push(["on", (up ? "über " : "unter ") + px(lv.on) + M.unit(), M.plain(f.name) + " bestätigt"]);
+      if (isNum(lv.off)) out.push(["off", (up ? "unter " : "über ") + px(lv.off) + M.unit(), M.plain(f.name) + " ungültig"]);
       return out;
     }
     function muTurnRows(list) {
@@ -2182,8 +2318,8 @@
     /* Zonen als Rückfall für „Was es dreht“: Schluss über dem Widerstand oder unter der Unterstützung. */
     function zoneTurns() {
       var out = [];
-      if (R) out.push(["on", "über " + px(R.zoneHigh) + " $", "Widerstand " + px(R.zoneLow) + "–" + px(R.zoneHigh) + " $ überwunden"]);
-      if (Su) out.push(["off", "unter " + px(Su.zoneLow) + " $", "Unterstützung " + px(Su.zoneLow) + "–" + px(Su.zoneHigh) + " $ gebrochen"]);
+      if (R) out.push(["on", "über " + px(R.zoneHigh) + M.unit(), "Widerstand " + px(R.zoneLow) + "–" + px(R.zoneHigh) + M.unit() + " überwunden"]);
+      if (Su) out.push(["off", "unter " + px(Su.zoneLow) + M.unit(), "Unterstützung " + px(Su.zoneLow) + "–" + px(Su.zoneHigh) + M.unit() + " gebrochen"]);
       return out;
     }
     var muTiles = null;
@@ -2204,7 +2340,7 @@
         muTile("pm", "o", "Preismarken", (marks.length - 1) + " Marken", function () {
           var c = S.close[t];
           pop("tc-mu-pop", "Preismarken", [el("dl", { class: "tc-mu-rows tc-mu-marks" }, marks.reduce(function (a, r) {
-            return a.concat([el("dt", { class: "tc-mu-mk--" + r[2], text: r[0] }), el("dd", { class: "num", text: px(r[1]) + " $" + (r[2] === "now" ? "" : " · " + muSigned(r[1] / c - 1)) })]);
+            return a.concat([el("dt", { class: "tc-mu-mk--" + r[2], text: r[0] }), el("dd", { class: "num", text: px(r[1]) + M.unit() + (r[2] === "now" ? "" : " · " + muSigned(r[1] / c - 1)) })]);
           }, [])), el("p", { class: "tc-note", text: MU_LAW })]);
         }),
         muTile("dr", "g", "Was es dreht", subTurns || "keine offene Marke", function () {
@@ -2330,6 +2466,15 @@
       var eod = H.dates.map(function (d, i) { return [d, H.close[i]]; });
       /* Der Strom kommt nur, wenn die gemeinsame Freigabe ihn fuer diesen Ticker erlaubt (sonst bleibt es beim Snapshot). */
       var RT = global.VURealtimeCapability && global.VUDisplayPolicy ? global.VURealtimeCapability.create({ loadJSON: fetchJSON, displayPolicy: global.VUDisplayPolicy }) : null;
+      /* Europa: Kurse schon in Euro, kein Live-Strom, lange Reihe aus der Europa-Veroeffentlichung (Wochenschluesse). */
+      if (X.europe) {
+        widget = Chart.create({ ticker: X.label || X.T, eod: eod, currency: "EUR", adjusted: true, onPaint: paintLayers, zoom: true, fx: false, overview: 2,
+          longPath: X.europe.weekly ? global.VUTechnical.Europe.LONG_KEY + X.T : null,
+          loadJSON: function () { return Promise.resolve({ status: "CALCULATED", points: X.europe.weekly || [] }); },
+          onRange: function (r) { if (X.head && X.head.setRange) X.head.setRange(r); } });
+        put(host, widget.node);
+        return;
+      }
       widget = Chart.create({ ticker: X.T, eod: eod, currency: "USD", adjusted: true, onPaint: paintLayers, zoom: true, fx: false,
         /* Owner 19.12.2026: auf dem Telefon die Desktop-Form (lange Zeitachse, klein), mit zwei Fingern hineinzoomen. */
         overview: 2,
@@ -2457,13 +2602,13 @@
     var dist = function (z) { return close >= z.zoneLow && close <= z.zoneHigh ? "am Kurs" : (z.center >= close ? "+" : "−") + M.num(Math.abs(z.center / close - 1) * 100, 1) + " %"; };
     var side = function (z, label, word, cls) {
       return el("div", { class: "tk-zc-s" }, [el("div", { class: "tk-f1" }, [el("p", { class: "tk-eb", text: label }), el("b", { class: "tk-num tk-zc-n", text: z ? money$(z.center) : "–" }),
-        el("span", { class: "tk-xs tk-mut tk-b7", text: z ? "Zone " + de(z.zoneLow) + "–" + de(z.zoneHigh) + " $ · " + z.touches + "-mal " + word : (cls ? "Keine Unterstützung unter dem Kurs" : "Kein Widerstand über dem Kurs") })]),
+        el("span", { class: "tk-xs tk-mut tk-b7", text: z ? "Zone " + de(z.zoneLow) + "–" + de(z.zoneHigh) + M.unit() + " · " + z.touches + "-mal " + word : (cls ? "Keine Unterstützung unter dem Kurs" : "Kein Widerstand über dem Kurs") })]),
         z ? el("span", { class: "tk-pill" + (cls ? "" : " tk-pill--wh"), text: dist(z) }) : null]);
     };
     var mid = null;
     if (R && Su && isNum(close) && R.zoneHigh > Su.zoneLow) {
       var lo = Su.zoneLow, span = R.zoneHigh - lo, y = function (v) { return Math.max(0, Math.min(100, (R.zoneHigh - v) / span * 100)); };
-      mid = el("div", { class: "tk-zc-m", role: "img", "aria-label": "Kurs " + money$(close) + " zwischen Unterstützung " + de(Su.zoneLow) + "–" + de(Su.zoneHigh) + " $ und Widerstand " + de(R.zoneLow) + "–" + de(R.zoneHigh) + " $" }, [
+      mid = el("div", { class: "tk-zc-m", role: "img", "aria-label": "Kurs " + money$(close) + " zwischen Unterstützung " + de(Su.zoneLow) + "–" + de(Su.zoneHigh) + M.unit() + " und Widerstand " + de(R.zoneLow) + "–" + de(R.zoneHigh) + M.unit() }, [
         el("i", { class: "tk-zc-r", style: "top:0;height:max(12px," + y(R.zoneLow).toFixed(1) + "%)" }),
         el("i", { class: "tk-zc-u", style: "bottom:0;height:max(12px," + (100 - y(Su.zoneHigh)).toFixed(1) + "%)" }),
         el("em", { style: "top:" + y(close).toFixed(1) + "%" }, [el("span", { class: "tk-pill tk-pill--k", text: "Kurs " + money$(close) })])]);
@@ -2473,7 +2618,9 @@
 
   var benchP = null;
   /** SPY-Vergleichsreihe fuer das Unterfenster „Rel. Stärke“; erst beim Einschalten geladen. Fehlt sie, bleibt das Fenster leer. */
-  function loadBenchmark() {
+  function loadBenchmark(X) {
+    /* Europa: DAX (ETF EXS1) aus der Europa-Veroeffentlichung statt S&P 500 (SPY). */
+    if (X && X.europe) { var bp = X.europe.benchmark && X.europe.benchmark.points || []; return Promise.resolve(bp.length ? { dates: bp.map(function (p) { return p[0]; }), close: bp.map(function (p) { return p[1]; }) } : null); }
     if (!benchP) benchP = fetchJSON(M.BENCHMARK_PATH).then(function (s) {
       var pts = (s && s.points || []).filter(function (p) { return isNum(p[1]); });
       return { dates: pts.map(function (p) { return p[0]; }), close: pts.map(function (p) { return p[1]; }) };
@@ -2483,7 +2630,7 @@
   function renderStudio(body, X) {
     if (studio.layers.rs && X.bench === undefined) {
       X.bench = null;
-      loadBenchmark().then(function (bm) { X.bench = bm; if (bm) { X.ind.rs63 = M.relativeStrength(X.S.dates, X.S.close, bm, 63); X.ind.rs126 = M.relativeStrength(X.S.dates, X.S.close, bm, 126); } renderStudio(body, X); });
+      loadBenchmark(X).then(function (bm) { X.bench = bm; if (bm) { X.ind.rs63 = M.relativeStrength(X.S.dates, X.S.close, bm, 63); X.ind.rs126 = M.relativeStrength(X.S.dates, X.S.close, bm, 126); } renderStudio(body, X); });
     }
     var S = X.S, n = S.close.length, last = n - 1;
     var host = el("div", { class: "tc-chart-host" });
@@ -2526,7 +2673,7 @@
 
     if (!X.focus && studio.range === "1J·W") {
       var W = weeklyCandleConfig(X);
-      if (!W) put(host, stateBox("Keine Wochenkerzen", "Aus den Tagesbars entstehen weniger als zwei abgeschlossene Wochen."));
+      if (!W) put(host, X.inst && X.inst.closeOnly ? stateBox("Keine Wochenkerzen", "Für diese Aktie liegen nur Tagesschlusskurse vor, ohne Hoch und Tief. Kerzen wären erfunden.") : stateBox("Keine Wochenkerzen", "Aus den Tagesbars entstehen weniger als zwei abgeschlossene Wochen."));
       else {
         put(legend, legendItems(W.cfg.legend).concat([el("span", { class: "tc-note", text: W.note })]));
         chart = Chart.render(host, W.cfg);
@@ -2538,7 +2685,7 @@
         var dates = pts.map(function (p) { return p[0]; }), close = pts.map(function (p) { return p[1]; });
         var VT = global.VUTechnical, s10 = VT.Indicators.sma(close, 10), s40 = VT.Indicators.sma(close, 40);
         put(legend, legendItems([["Kurs (Woche)", "var(--tc-price)"], ["SMA 10 W", "var(--tc-c1)"], ["SMA 40 W", "var(--tc-c2)"]]));
-        chart = Chart.render(host, { title: X.T + " Wochenchart", mode: "line", window: studio.range === "5J" ? 260 : 0,
+        chart = Chart.render(host, { title: (X.label || X.T) + " Wochenchart", mode: "line", window: studio.range === "5J" ? 260 : 0,
           data: { dates: dates, close: close, open: close, high: close, low: close, volume: [] },
           overlays: [{ id: "s10", label: "SMA 10 W", values: s10, color: "var(--tc-c1)" }, { id: "s40", label: "SMA 40 W", values: s40, color: "var(--tc-c2)" }] });
       }).catch(function () { put(host, stateBox("Keine Wochenreihe", "Für diese Aktie liegt keine lange Wochenreihe vor.")); });
@@ -2577,7 +2724,8 @@
    */
   function weeklyCandleConfig(X) {
     var VT = global.VUTechnical, S = X.S;
-    if (!VT.MultiTimeframe) return null;
+    /* Europa mit reinen Schlusskursen: keine Wochenkerzen (Hoch und Tief waeren nur Schluesse). */
+    if (!VT.MultiTimeframe || (X.inst && X.inst.closeOnly)) return null;
     var series = VT.CanonicalBars.fromRows(S.dates.map(function (d, i) { return { date: d, open: S.open[i], high: S.high[i], low: S.low[i], close: S.close[i], volume: S.volume[i] }; }),
       { instrumentId: X.T, exchange: "US", currency: "USD", timeframe: "1D", priceSeriesType: "SPLIT_ADJUSTED", source: "tiingo", sourceRevision: "technical-signals-v1" });
     var wk = VT.MultiTimeframe.completedSeries(series, "1W");
@@ -2596,7 +2744,7 @@
     (analysis.formations || []).forEach(function (f) { if (f.state !== "INVALIDATED" && active.indexOf(f.name) < 0) active.push(f.name); });
     var note = wk.bars + " abgeschlossene Wochen bis " + M.dateDe(wk.asOf) + (wk.droppedOpenBar ? " (laufende Woche nicht enthalten)" : "") + " · " +
       (frozen ? "Kurs unverändert: keine Formationen" : !enough ? "unter 26 Wochen: keine Wochenformationen" : active.length ? "Wochenformationen: " + active.join(", ") : "keine Wochenformation erkannt");
-    return { cfg: { title: X.T + " Wochenkerzen", mode: "candles", window: 0, data: WS, overlays: overlays, lines: lines, zones: zones, levels: [], markers: markers, volume: !!L.volumen, pane: null, legend: legend },
+    return { cfg: { title: (X.label || X.T) + " Wochenkerzen", mode: "candles", window: 0, data: WS, overlays: overlays, lines: lines, zones: zones, levels: [], markers: markers, volume: !!L.volumen, pane: null, legend: legend },
       note: note, analysis: analysis, weeks: wk };
   }
 
@@ -2686,7 +2834,7 @@
     if (L.macd) pane = { title: "MACD 12/26/9", guides: [0], series: [{ label: "Histogramm", values: X.ind.macd.histogram, bars: true }, { label: "MACD", values: X.ind.macd.macd, color: "var(--tc-c1)" }, { label: "Signallinie", values: X.ind.macd.signal, color: "var(--tc-c2)" }] };
     if (L.stoch) pane = { title: "Stochastik 14/3/3", min: 0, max: 100, guides: [20, 80], series: [{ label: "%K", values: X.ind.stoch.k, color: "var(--tc-c1)" }, { label: "%D", values: X.ind.stoch.d, color: "var(--tc-c2)" }] };
     if (L.adx) pane = { title: "ADX 14", min: 0, guides: [20, 25], series: [{ label: "ADX", values: ex.adx, color: "var(--tc-c1)" }] };
-    if (L.atr) pane = { title: "ATR 14 (USD)", series: [{ label: "ATR", values: ex.atr, color: "var(--tc-c1)" }] };
+    if (L.atr) pane = { title: "ATR 14 (" + (M.unit() === " €" ? "EUR" : "USD") + ")", series: [{ label: "ATR", values: ex.atr, color: "var(--tc-c1)" }] };
     if (L.cci) pane = { title: "CCI 20", guides: [-100, 0, 100], series: [{ label: "CCI", values: ex.cci, color: "var(--tc-c1)" }] };
     if (L.williams) pane = { title: "Williams %R 14", min: -100, max: 0, guides: [-80, -20], series: [{ label: "%R", values: ex.williamsR, color: "var(--tc-c1)" }] };
     if (L.aroon) pane = { title: "Aroon 25", min: 0, max: 100, guides: [30, 70], series: [{ label: "Aroon Up", values: ex.aroon.up, color: "var(--tc-up)" }, { label: "Aroon Down", values: ex.aroon.down, color: "var(--tc-down)" }] };
@@ -2701,9 +2849,9 @@
     if (L.chop) pane = ex.choppiness ? { title: "Choppiness 14", min: 0, max: 100, guides: [38.2, 61.8], series: [{ label: "Choppiness", values: ex.choppiness, color: "var(--tc-c1)" }] } : null;
     if (L.hv) pane = ex.historicalVolatility ? { title: "Historische Volatilität 20 (% p. a.)", min: 0, series: [{ label: "HV 20", values: ex.historicalVolatility, color: "var(--tc-c1)" }] } : null;
     /* Prozentpunkte wie die Screener-Spalten rs3m/rs6m; ohne Vergleichsreihe kein Fenster. */
-    if (L.rs) pane = ex.rs63 && !(X.st && X.st.frozenSince) ? { title: "Relative Stärke ggü. S&P 500 (SPY), Prozentpunkte", guides: [0], series: [{ label: "3 Monate", values: ex.rs63.map(function (v) { return v * 100; }), color: "var(--tc-c1)" }, { label: "6 Monate", values: ex.rs126.map(function (v) { return v * 100; }), color: "var(--tc-c2)" }] } : null;
+    if (L.rs) pane = ex.rs63 && !(X.st && X.st.frozenSince) ? { title: "Relative Stärke ggü. " + (X.europe ? "DAX (ETF EXS1)" : "S&P 500 (SPY)") + ", Prozentpunkte", guides: [0], series: [{ label: "3 Monate", values: ex.rs63.map(function (v) { return v * 100; }), color: "var(--tc-c1)" }, { label: "6 Monate", values: ex.rs126.map(function (v) { return v * 100; }), color: "var(--tc-c2)" }] } : null;
     if (L.ulcer) pane = ex.ulcerIndex ? { title: "Ulcer Index 14 (%)", min: 0, series: [{ label: "Ulcer", values: ex.ulcerIndex, color: "var(--tc-c1)" }] } : null;
-    return { title: X.T + " Tageschart", mode: studio.mode === "line" ? "line" : "candles", area: studio.mode === "line", window: win, data: S, overlays: overlays, lines: lines, zones: zones, levels: levels, markers: markers, volume: !!L.volumen, pane: pane, legend: legend };
+    return { title: (X.label || X.T) + " Tageschart", mode: studio.mode === "line" ? "line" : "candles", area: studio.mode === "line", window: win, data: S, overlays: overlays, lines: lines, zones: zones, levels: levels, markers: markers, volume: !!L.volumen, pane: pane, legend: legend };
   }
 
   function renderSignalCards(host, analysis, F, close, compact, st) {
@@ -2769,6 +2917,8 @@
         return at.length ? [el("dt", { text: "Kurssprünge" }), el("dd", { class: "is-warn", text: "Datenverdacht am " + at.slice(-3).join(", ") + ": Schlussfaktor mit Split-Signatur oder außerhalb 0,2–5. Indikatoren und Formationen um diese Tage können verfälscht sein; Kurslücken werden dort nicht gemeldet. Ob ein Sprung als Datenfehler bestätigt ist, zeigt die Vorlagen-Prüfleiste." })] : null;
       })(),
       el("dt", { text: "Volumen" }), el("dd", { text: b.volume && b.volume.some(function (v) { return v > 0; }) ? "vorhanden" : "nicht vorhanden – Volumenindikatoren entfallen" }),
+      inst.region === "EUROPE" ? [el("dt", { text: "Herkunft" }), el("dd", { text: "Europäische Tagesschlüsse (Marketstack; einzelne Lückentage nur mit Schluss aus Fiscal.ai), dieselbe geprüfte Reihe wie in Discover" + (inst.originalCurrency ? "; in Euro umgerechnet aus " + inst.originalCurrency + " (EZB-Referenzkurs je Tag)" : "; in Euro") }),
+        el("dt", { text: "Hoch und Tief" }), el("dd", { class: inst.closeOnly ? "is-warn" : null, text: inst.closeOnly ? "nicht vorhanden – Kerzen, ATR, Stochastik und andere Hoch/Tief-Kennzahlen entfallen; Formationen und Linien auf Schlusskursen" : "vorhanden" })] : null,
       el("dt", { text: "Formationen" }), el("dd", { text: "Nur bestätigte Swing-Punkte; Erkennung ohne Blick in die Zukunft (Engine " + global.VUTechnical.Formations.ENGINE_VERSION + ")" }),
       weekly ? el("dt", { text: "Wochenchart" }) : null, weekly ? el("dd", { text: "Wochenschlüsse aus der langen Reihe (discover-series-long), nur Schlusskurse" }) : null,
       el("dt", { text: "Screener-Stand" }), el("dd", { text: D && D.meta ? M.dateDe(D.meta.asOf) + " · " + D.meta.counts.rows.toLocaleString("de-DE") + " Titel" : "nicht geladen" })
@@ -2966,6 +3116,7 @@
   function render() {
     var main = doc.getElementById("tc-main"), route = M.parseRoute(location.hash);
     closeSheets();
+    M.useCurrency(route.region === "EUROPE" ? "EUR" : "USD");
     /* Bausteine des Redesigns (vu-ui) gelten fuer Technical; die Akademie behaelt ihre eigene Typografie. */
     main.classList.toggle("vu-ui", route.view !== "academy");
     main.classList.toggle("is-home", route.view === "home");
@@ -3000,7 +3151,7 @@
     if (key !== lastView) global.scrollTo(0, 0);
     lastView = key;
   }
-  if (global.VUUI.bindIntent) global.VUUI.bindIntent(function (url) { if (url.origin !== location.origin || url.pathname !== "/technical/") return null; var r = M.parseRoute(url.hash); return r.view === "chart" ? r.ticker : null; }, loadInstrument);
+  if (global.VUUI.bindIntent) global.VUUI.bindIntent(function (url) { if (url.origin !== location.origin || url.pathname !== "/technical/") return null; var r = M.parseRoute(url.hash); return r.view === "chart" && r.region !== "EUROPE" ? r.ticker : null; }, loadInstrument);
   /* Weiterleitungen (Entscheidung 8) vor dem Seitenübergang: sonst bricht der laufende Übergang ab. */
   function redirectOf(hash) { var r = M.parseRoute(hash); return (r.view === "academy" || r.view === "assistant") && !r.id ? "#/lernen" : null; }
   var redirected = false;

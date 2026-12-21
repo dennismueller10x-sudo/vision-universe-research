@@ -35,6 +35,8 @@
 
   /* ------------------------------------------------------------ Routen */
   var TICKER = /^[A-Z0-9.-]{1,12}$/;
+  /* Europa (Owner 20.12.2026): #/chart/EUROPE/<securityId> (ref_<SYM>_<SUFFIX>_<MIC>, core/stock-context.js). */
+  var EU_ID = /^ref_[A-Z0-9_]+_[A-Z0-9]{4}$/;
   function parseRoute(hash) {
     var h = String(hash || "").replace(/^#\/?/, ""), qi = h.indexOf("?");
     var path = (qi >= 0 ? h.slice(0, qi) : h).split("/").filter(Boolean), params = {};
@@ -51,12 +53,16 @@
     if (head === "assistent") return { view: "assistant", id: path[1] ? decodeURIComponent(path[1]) : null, params: params };
     if (head === "vorlagen") return { view: "templates", id: path[1] ? decodeURIComponent(path[1]) : null, params: params };
     if (head === "chart") {
+      if (path[1] === "EUROPE") {
+        var id = decodeURIComponent(path[2] || "");
+        return EU_ID.test(id) ? { view: "chart", ticker: id, region: "EUROPE", tab: path[3] === "signale" ? "signals" : path[3] === "studio" ? "studio" : "chart", params: params } : { view: "chart", ticker: null, params: params };
+      }
       var t = String(path[1] || "").toUpperCase();
       return TICKER.test(t) ? { view: "chart", ticker: t, tab: path[2] === "signale" ? "signals" : path[2] === "studio" ? "studio" : "chart", params: params } : { view: "chart", ticker: null, params: params };
     }
     return { view: "notfound", params: params };
   }
-  function chartHref(ticker, tab, query) { return "#/chart/" + encodeURIComponent(ticker) + (tab === "signals" ? "/signale" : tab === "studio" ? "/studio" : "") + (query ? "?" + query : ""); }
+  function chartHref(ticker, tab, query) { return "#/chart/" + (EU_ID.test(String(ticker)) ? "EUROPE/" : "") + encodeURIComponent(ticker) + (tab === "signals" ? "/signale" : tab === "studio" ? "/studio" : "") + (query ? "?" + query : ""); }
   /** Zweistelliger Schluessel der technical-signals-Scherben (wie quant/api/product-services.js#technicalShard). */
   function technicalShard(ticker) { return (String(ticker) + "_").slice(0, 2); }
   function technicalPaths(ticker) { return [TECH_DIR + "by-ticker/" + ticker + ".json.gz", TECH_DIR + technicalShard(ticker) + ".json.gz"]; }
@@ -326,7 +332,11 @@
   var FAMILY_ICON = { TRENDLINE: "trend", CHANNEL: "trend", WEDGE: "triangle", TRIANGLE: "triangle", PENNANT: "triangle", FLAG: "flag", RANGE: "range", BREAKOUT: "breakout", CONTRACTION: "contraction", REVERSAL: "reversal", CONTINUATION: "flag" };
 
   function dateDe(iso) { return iso ? iso.slice(8, 10) + "." + iso.slice(5, 7) + "." + iso.slice(0, 4) : "–"; }
-  function price(v) { return isNum(v) ? v.toLocaleString("de-DE", { minimumFractionDigits: v >= 1 ? 2 : 4, maximumFractionDigits: v >= 1 ? 2 : 4 }) + " $" : "–"; }
+  /* Waehrungszeichen der angezeigten Aktie: US-Aktien in Dollar, europaeische in Euro (Owner 20.12.2026). Die Seite setzt es je Aufruf. */
+  var UNIT = " $";
+  function useCurrency(c) { UNIT = c === "EUR" ? " €" : " $"; return UNIT; }
+  function unit() { return UNIT; }
+  function price(v) { return isNum(v) ? v.toLocaleString("de-DE", { minimumFractionDigits: v >= 1 ? 2 : 4, maximumFractionDigits: v >= 1 ? 2 : 4 }) + UNIT : "–"; }
   function pct(v, d) { return isNum(v) ? (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v * 100).toLocaleString("de-DE", { minimumFractionDigits: d === undefined ? 2 : d, maximumFractionDigits: d === undefined ? 2 : d }) + " %" : "–"; }
   function num(v, d) { return isNum(v) ? v.toLocaleString("de-DE", { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }) : "–"; }
 
@@ -619,7 +629,7 @@
     SCREENER_PATH: SCREENER_PATH, META_PATH: META_PATH, SPARK_PATH: SPARK_PATH, EVIDENCE_PATH: EVIDENCE_PATH, evidenceText: evidenceText,
     SIGNAL_EVIDENCE_PATH: SIGNAL_EVIDENCE_PATH, READING_TEXT: READING_TEXT, READING_SHORT: READING_SHORT, signalEvidenceText: signalEvidenceText, signalEvidenceSummary: signalEvidenceSummary, INDEX_PATH: INDEX_PATH, INDEX_SCHEMA: INDEX_SCHEMA, FOCUS: FOCUS, RANKS: RANKS, homeIndex: homeIndex, freshList: freshList, LONG_DIR: LONG_DIR, STORE_KEY: STORE_KEY, LAST_KEY: LAST_KEY,
     PATTERN_PILLS: PATTERN_PILLS, STATE_BADGE: STATE_BADGE, TREND_PILLS: TREND_PILLS, trendLabel: trendLabel,
-    parseRoute: parseRoute, chartHref: chartHref, technicalShard: technicalShard, technicalPaths: technicalPaths,
+    parseRoute: parseRoute, chartHref: chartHref, useCurrency: useCurrency, unit: unit, EU_ID: EU_ID, technicalShard: technicalShard, technicalPaths: technicalPaths,
     defaultState: defaultState, stateFromParams: stateFromParams, paramsFromState: paramsFromState, queryFromState: queryFromState,
     loadScreens: loadScreens, saveScreen: saveScreen, migrateParams: migrateParams, QUERY_TEXT_SEMANTICS: QUERY_TEXT_SEMANTICS, deleteScreen: deleteScreen, updateScreen: updateScreen, linkScreen: linkScreen, addRemoteScreen: addRemoteScreen, exportScreens: exportScreens, importScreens: importScreens,
     builderFromQuery: builderFromQuery, queryFromBuilder: queryFromBuilder, parseFieldInput: parseFieldInput, formatFieldInput: formatFieldInput, defaultRow: defaultRow,
