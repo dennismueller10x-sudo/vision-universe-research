@@ -1553,3 +1553,6 @@ svg .tc-layers{pointer-events:none}
   .tc-mu-sub{font-size:13px;font-weight:700}
   .tc-mu-ic{width:52px;height:52px}
 }
+/* Namen der Linien am Linienende (Owner 21.12.2026) */
+.tc-layers .tc-line-tag{font-size:calc(10px * var(--k,1));font-weight:800;fill:var(--vu-ink,#000);stroke:var(--vu-inv,#fff);stroke-width:calc(3px * var(--k,1));paint-order:stroke;stroke-linejoin:round}
+:root[data-theme=dark] .tc-layers .tc-line-tag{fill:#e8e8e8;stroke:#000}

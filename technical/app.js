@@ -2399,31 +2399,38 @@
         var y1 = g.y(zone.zoneHigh), y2 = g.y(zone.zoneLow); if (!inView(y1) && !inView(y2)) return;
         var top = Math.max(0, Math.min(y1, y2)), bot = Math.min(plotBottom, Math.max(y1, y2));
         layer.appendChild(svgEl("rect", { class: "tc-zone tc-zone--" + z[1], x: 2, y: top.toFixed(1), width: Math.max(0, right - 2), height: Math.max(2, bot - top).toFixed(1) }));
-        var ly = top + 12; if (zoneLabelY !== null && Math.abs(ly - zoneLabelY) < 14) ly = zoneLabelY + 14; zoneLabelY = ly;
+        var ly = top + 12 * K; if (zoneLabelY !== null && Math.abs(ly - zoneLabelY) < 14 * K) ly = zoneLabelY + 14 * K; zoneLabelY = ly;
         var tx = svgEl("text", { class: "tc-zone-label", x: 6, y: ly.toFixed(1) }); tx.textContent = z[2] + " " + px(zone.zoneLow) + "–" + px(zone.zoneHigh); layer.appendChild(tx);
       });
       if (simple.trend && dailyGrain) {
-        var lines = []; formationLayers(X.analysis, S, { trend: true, muster: false }, null, g.pts[0].t.slice(0, 10), lines, [], []);
+        var lines = [], trendTagged = false; formationLayers(X.analysis, S, { trend: true, muster: false }, null, g.pts[0].t.slice(0, 10), lines, [], []);
         lines.forEach(function (l) {
           var x1 = xOf(g, l.from.time), x2 = xOf(g, l.to.time); if (x2 === null) x2 = g.pts[0].x;
           if (x1 === null) return;
           var y1 = g.y(l.from.price), y2 = g.y(l.to.price), x3 = x2, y3 = y2;
           if (l.extend && g.pts.length > 1 && x2 < right) { var k = (y2 - y1) / Math.max(1, x2 - x1); x3 = g.pts[g.pts.length - 1].x; y3 = y2 + k * (x3 - x2); }
           layer.appendChild(svgEl("line", { class: "tc-trend tc-trend--" + l.tone, x1: x1.toFixed(1), y1: y1.toFixed(1), x2: x3.toFixed(1), y2: y3.toFixed(1), "stroke-dasharray": l.dash || "" }));
+          if (!trendTagged && inView(y1)) { trendTagged = true; var tt = svgEl("text", { class: "tc-line-tag", x: (x1 + 6 * K).toFixed(1), y: (y1 - 6 * K).toFixed(1) }); tt.textContent = "Trendlinie"; top.appendChild(tt); }
         });
         note.push("Trendlinien gelten für den Tageschart");
       } else if (simple.trend) note.push("Trendlinie nur im Tageschart (bis 1J)");
       /* Gleitende Durchschnitte (Owner 18.11.2026): 20/50/150/200 Tage; im Wochenchart (5J, Max) dieselbe Zeitspanne als
          4/10/30/40 Wochen. Tag: chartSeries der Materialisierung (volle Historie), sonst indicators.js auf den Tagesbalken. */
-      var lineNote = [];
+      var lineNote = [], lineTags = [];
       LINE_DEF.forEach(function (L) {
         if (!simple[L[0]]) return;
         var m = lineSeries(L[0], dailyGrain); if (!m) return;
         var d = "";
         g.pts.forEach(function (p) { var v = m[gkey(p.t)]; if (isNum(v)) d += (d ? "L" : "M") + p.x.toFixed(1) + " " + Math.max(0, Math.min(plotBottom, g.y(v))).toFixed(1) + " "; });
         if (d) layer.appendChild(svgEl("path", { class: "tc-avg tc-line", d: d.trim(), fill: "none", stroke: L[4], "stroke-dasharray": L[5] || "" }));
+        /* Name und Wert am Ende der Linie (Owner 21.12.2026: „keine Linien“ – man muss sehen, welche Linie was ist). */
+        var lp = null; g.pts.forEach(function (p) { var v = m[gkey(p.t)]; if (isNum(v)) lp = { x: p.x, v: v }; });
+        if (lp) { var ly2 = g.y(lp.v); if (inView(ly2)) lineTags.push({ y: ly2, t: (dailyGrain ? L[2] + " Tage " : L[3] + " Wochen ") + px(lp.v) }); }
         lineNote.push(dailyGrain ? L[1] : L[3] + "-Wochen-Linie");
       });
+      lineTags.sort(function (a, b) { return a.y - b.y; });
+      for (var li = 1; li < lineTags.length; li++) if (lineTags[li].y - lineTags[li - 1].y < 13 * K) lineTags[li].y = lineTags[li - 1].y + 13 * K;
+      lineTags.forEach(function (q) { var tx = svgEl("text", { class: "tc-line-tag", x: (right - 4).toFixed(1), y: (q.y - 4 * K).toFixed(1), "text-anchor": "end" }); tx.textContent = q.t; top.appendChild(tx); });
       if (lineNote.length) note.push("Linien: " + lineNote.join(", ") + (dailyGrain ? "" : " (Wochenchart)"));
       /* Indikatoren aus dem Katalog (indicators.js): im Kurs als Linien, die uebrigen in Fenstern unter dem Chart. */
       paintNav(g, rangeId, K);
