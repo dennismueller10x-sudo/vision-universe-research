@@ -8,7 +8,7 @@ import '../../scripts/discover/tests/resolve-europe-live-release.test.mjs';
 const admittedIds=m=>new Set((m.universe?.admitted||[]).map(a=>a.securityId));
 // Gefuellte Tage (europe-close-fill, provenance.fill) kommen nur hinzu und sind gekennzeichnet; ohne sie muessen die
 // geprueften Originalschluesse byte-identisch bleiben, und eine Fuellung darf nur alte Segmentgrenzen schliessen.
-const fillOf=series=>{const f=series.provenance?.fill;if(!f)return new Set();assert.equal(f.closeOnly,true);assert.equal(f.kind,'FISCAL_CLOSE_GAP_FILL');const d=new Set(f.dates);assert.equal(d.size,f.dates.length);for(const x of d)assert.ok(series.points.some(p=>p[0]===x),'fill date is a published point');return d;};
+const fillOf=series=>{const f=series.provenance?.fill;if(!f)return new Set();assert.equal(f.closeOnly,true);assert.ok(['FISCAL_CLOSE_GAP_FILL','MARKETSTACK_VENUE_CLOSE_FILL'].includes(f.kind));const d=new Set(f.dates);assert.equal(d.size,f.dates.length);for(const x of d)assert.ok(series.points.some(p=>p[0]===x),'fill date is a published point');return d;};
 const withoutFill=(points,fill)=>points.filter(p=>!fill.has(p[0]));
 const require=createRequire(import.meta.url),Ranges=require('../../core/chart-history.js'),root=new URL('../../',import.meta.url),read=async p=>JSON.parse(await readFile(new URL(p,root),'utf8')),hash=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
 test('all 449 reviewed rematerialized histories preserve every original approved Close and hash-bound segment',async()=>{

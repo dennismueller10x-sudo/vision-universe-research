@@ -21,7 +21,11 @@
        (core/europe-exchange-calendar.js#sessions). Es entsteht nie ein Balken
        fuer einen fehlenden Tag; zu viele Luecken sperren die Analyse.
      - Kurssprung: dieselbe Regel wie Technical (quant/engines/technical/
-       price-jumps.js#latest). Ein ungeklaerter Sprung im Fenster sperrt.
+       price-jumps.js#latest). Ein ungeklaerter Sprung im Fenster sperrt; eine
+       am Ersatzplatz bestaetigte Bewegung (provenance.priceJumps,
+       CONFIRMED_MARKET_MOVE) ist kein Datenfehler und sperrt nicht.
+     - Kein Handel (provenance.noTrade, Nebenwert an keinem Platz gehandelt):
+       zaehlt nicht als fehlender Tag; der letzte Schluss gilt fort.
    Gesperrt heisst: status NOT_AVAILABLE mit Grund (reason) und deutschem Text
    (REASON_TEXT); die Seiten zeigen dann ihren bestehenden Zustand „nicht
    verfuegbar“ mit diesem Grund statt falscher Signale.
@@ -138,6 +142,28 @@
     return out;
   }
 
+  /** Tage ohne Handel (provenance.noTrade.dates, scripts/marketstack/europe-gap-venue-fill.mjs): an der Heimatlinie und
+      an jedem geprueften Ersatzplatz kein Umsatz, kein marktweiter Ausfall, Nebenwert. Sie zaehlen nicht als fehlend;
+      der letzte Schluss gilt fort (wie die uebliche Praxis bei Nebenwerten). Es entsteht kein Balken. */
+  function noTradeSet(series) {
+    var nt = series && series.provenance && series.provenance.noTrade;
+    return new Set(nt && nt.kind === "NO_TRADE_ANY_VENUE" && Array.isArray(nt.dates) ? nt.dates.filter(day) : []);
+  }
+  /** Am Ersatzplatz bestaetigte Kursbewegungen (provenance.priceJumps, verdict CONFIRMED_MARKET_MOVE): kein Datenfehler. */
+  function confirmedMoves(series) {
+    var pj = series && series.provenance && series.provenance.priceJumps;
+    return new Set(pj && Array.isArray(pj.events) ? pj.events.filter(function (e) { return e && e.verdict === "CONFIRMED_MARKET_MOVE"; }).map(function (e) { return e.date; }) : []);
+  }
+  /** Juengster ungeklaerter Sprung im Fenster ohne die bestaetigten Bewegungen. */
+  function openJump(dates, close, window, confirmed) {
+    if (!confirmed || !confirmed.size) return jumpIn(dates, close, window);
+    var PJ = deps.jumps();
+    if (!PJ || typeof PJ.all !== "function") return jumpIn(dates, close, window);
+    var from = Math.max(0, dates.length - (window || dates.length)), list = PJ.all({ timestamps: dates.slice(from), close: close.slice(from), volume: null }, []);
+    for (var i = list.length - 1; i >= 0; i--) if (!confirmed.has(list[i].date)) return list[i];
+    return null;
+  }
+
   /**
    * Tagesbalken fuer Technical.
    * @param series  veroeffentlichte Reihe (points, provenance.fill.dates, optional ohlc, corporateActions); Punkte ggf. schon in Euro
@@ -156,10 +182,10 @@
     var mic = micOf(o.securityId || series.securityId);
     var expected = mic ? sessionsOf(mic, gapFrom(dates[0], dates[dates.length - 1]), dates[dates.length - 1]) : null;
     if (!expected) return no("CALENDAR_UNAVAILABLE", mic);
-    var have = new Set(dates), recent = expected.slice(-RULES.gapWindow);
-    var missing = recent.filter(function (d) { return !have.has(d); });
+    var have = new Set(dates), noTrade = noTradeSet(series), recent = expected.slice(-RULES.gapWindow);
+    var missing = recent.filter(function (d) { return !have.has(d) && !noTrade.has(d); });
     if (missing.length > RULES.maxMissingSessions) return no("SESSIONS_MISSING", { missing: missing.length, window: recent.length, max: RULES.maxMissingSessions, dates: missing.slice(-5) });
-    var jump = jumpIn(dates, close, dates.length);
+    var jump = openJump(dates, close, dates.length, confirmedMoves(series));
     if (jump) return no("UNRESOLVED_PRICE_JUMP", jump);
     var fill = new Set(series.provenance && series.provenance.fill && Array.isArray(series.provenance.fill.dates) ? series.provenance.fill.dates : []);
     var hl = ohlcMap(series), ratio = adj.splits ? new Map(series.points.map(function (p) { return [p[0], p[1]]; })) : null;
@@ -174,6 +200,7 @@
     if (closeOnly) rows = rows.map(function (r) { return { date: r.date, open: r.close, high: r.close, low: r.close, close: r.close, volume: null }; });
     else rows = rows.map(function (r) { return { date: r.date, open: r.open, high: r.high, low: r.low, close: r.close, volume: null }; });
     return { status: "READY", rows: rows, closeOnly: closeOnly, missingSessions: missing.length, gapWindow: recent.length,
+      noTradeSessions: recent.filter(function (d) { return noTrade.has(d); }).length,
       fillDays: dates.filter(function (d) { return fill.has(d); }).length, splits: adj.splits, from: dates[0], to: dates[dates.length - 1] };
   }
 
@@ -200,19 +227,30 @@
     if (!expected) return no("CALENDAR_UNAVAILABLE", mic);
     var lastSession = new Map();
     expected.forEach(function (d) { lastSession.set(isoWeek(d), d); });
-    var byWeek = new Map();
+    var byWeek = new Map(), noTrade = noTradeSet(series), have = new Set(all.map(function (p) { return p[0]; }));
     all.forEach(function (p) { byWeek.set(isoWeek(p[0]), p); });
-    var weeks = Array.from(lastSession.keys()), points = [], missingRecent = [];
+    /* Eine Woche ist vollstaendig, wenn ihre letzte Kalendersitzung einen Schluss hat oder - bei einem Nebenwert - an
+       keinem Platz gehandelt wurde und alle Sitzungen der Woche nach dem letzten Schluss kein Handel waren (der letzte
+       Schluss der Woche bzw. der Vorwoche gilt fort). */
+    var sessionsByWeek = new Map();
+    expected.forEach(function (d) { var w = isoWeek(d); (sessionsByWeek.get(w) || sessionsByWeek.set(w, []).get(w)).push(d); });
+    var weeks = Array.from(lastSession.keys()), points = [], missingRecent = [], lastPoint = null;
     var recentFrom = weeks.length - RULES.weeklyGapWindow;
     weeks.forEach(function (w, i) {
       var p = byWeek.get(w), complete = p && p[0] === lastSession.get(w);
+      if (!complete && noTrade.size) {
+        var after = (sessionsByWeek.get(w) || []).filter(function (d) { return !p || d > p[0]; });
+        var carried = p || lastPoint;
+        if (carried && after.length && after.every(function (d) { return noTrade.has(d) && !have.has(d); })) { points.push([lastSession.get(w), carried[1]]); lastPoint = carried; return; }
+      }
+      if (p) lastPoint = p;
       if (complete) points.push([p[0], p[1]]);
       else if (i >= recentFrom) missingRecent.push(w);
     });
     if (points.length < RULES.weeklyMinWeeks) return no("INSUFFICIENT_HISTORY", { weeks: points.length, min: RULES.weeklyMinWeeks });
     if (missingRecent.length > RULES.maxMissingWeeks) return no("SESSIONS_MISSING", { missingWeeks: missingRecent.length, window: RULES.weeklyGapWindow, max: RULES.maxMissingWeeks, weeks: missingRecent.slice(-5) });
     /* Sprungpruefung auf den Tagesschluessen des genutzten Zeitraums (ein Wochenschluss verdeckt sonst den Sprungtag). */
-    var jump = jumpIn(all.map(function (p) { return p[0]; }), all.map(function (p) { return p[1]; }), all.length);
+    var jump = openJump(all.map(function (p) { return p[0]; }), all.map(function (p) { return p[1]; }), all.length, confirmedMoves(series));
     if (jump) return no("UNRESOLVED_PRICE_JUMP", jump);
     return { status: "READY", points: points, missingWeeks: missingRecent.length, splits: adj.splits, from: points[0][0], to: points[points.length - 1][0] };
   }
