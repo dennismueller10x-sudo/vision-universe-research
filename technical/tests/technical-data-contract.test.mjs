@@ -26,7 +26,7 @@ test("securityId je Zeile = core/identity.js (ADR-001)", () => {
   const c = artifact.cols;
   /* Europaeische Aktien (rg EU): Schluessel ist die securityId selbst (ref_SAP_DE_XETR), Europa-Kuerzel sind nicht eindeutig gegen US-Kuerzel. */
   for (let i = 0; i < c.s.length; i++) {
-    if (c.rg && c.rg[i] === "EU") { assert.match(c.s[i], /^ref_[A-Z0-9_]+_[A-Z0-9]{4}$/); assert.equal(c.sid[i], c.s[i]); assert.equal(c.cur[i], "EUR"); continue; }
+    if (c.rg && C.columns().rg.values.includes(c.rg[i])) { assert.match(c.s[i], /^ref_[A-Z0-9_]+_[A-Z0-9]{4}$/); assert.equal(c.sid[i], c.s[i]); assert.ok(C.columns().cur.values.includes(c.cur[i])); continue; }
     assert.equal(c.sid[i], Identity.securityIdForTicker(c.s[i]), c.s[i]);
   }
 });

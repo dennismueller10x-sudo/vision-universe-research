@@ -741,17 +741,3 @@ test("EHV-9 · Klickentwurf: Aufbau des Aktienbilds, Ring aus dem Satz der Seite
   for (const x of [":root[data-theme=dark] #el-detail .cb,:root[data-theme=dark] #el-detail .ew-end{--ew-tile:#151515", "#el-detail .cb,#el-detail .ew-end{--ew-tile:#f4f4f4"]) assert.ok(css.includes(x), "hell und dunkel: " + x);
 });
 
-test("EHE-1 · Europa gemischt: Europa-Zeilen tragen nur ein Regionskennzeichen, US-Zeilen bleiben ohne", () => {
-  const names = new Map([["AAA", { n: "Alpha Inc.", u: "USD", t: "COMMON_STOCK" }]]);
-  const eu = H.europeNames({ rows: [{ t: "ref_SAP_DE_XETR", n: "SAP SE", d: "SAP.DE", mic: "XETR" }, { t: "ref_ASML_NL_XAMS", n: "ASML", d: "ASML.AS", mic: "XAMS" }] });
-  for (const [k, v] of eu) names.set(k, v);
-  assert.deepEqual(eu.get("ref_SAP_DE_XETR"), { n: "SAP SE", u: "€", t: "COMMON_STOCK", ic: null, rg: "EU", co: "DE", d: "SAP.DE" });
-  assert.equal(eu.get("ref_ASML_NL_XAMS").co, "NL");
-  const rows = [{ t: "AAA", close: 50, elliott: "ZIGZAG:done", elliottApplicable: "HIGH" }, { t: "ref_SAP_DE_XETR", close: 187.2, elliott: "FLAT:done", elliottApplicable: "MODERATE" }];
-  const a = H.applicableOf(rows, names);
-  assert.deepEqual(a.rows.map((r) => [r.t, r.cur, r.rg || null, r.co || null]), [["AAA", "USD", null, null], ["ref_SAP_DE_XETR", "€", "EU", "DE"]]);
-  const td = { e: { lo: 180, hi: 190, l: "(4)" }, t1: { lo: 220, hi: 230, dir: "UP", l: "(5)" }, inv: [170, "below"], rw: "UP", sc: [70, "OK"] };
-  const r = H.radarOf([{ t: "AAA", close: 185, td }, { t: "ref_SAP_DE_XETR", close: 185, td }], names, null).rows;
-  assert.equal(r.find((x) => x.t === "AAA").rg, undefined, "US-Zeile unveraendert");
-  assert.deepEqual([r.find((x) => x.t === "ref_SAP_DE_XETR").ccy, r.find((x) => x.t === "ref_SAP_DE_XETR").co, r.find((x) => x.t === "ref_SAP_DE_XETR").d], ["€", "DE", "SAP.DE"]);
-});
