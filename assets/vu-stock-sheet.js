@@ -618,10 +618,12 @@
    */
   function mountChart(host, ticker, opt) {
     var o = opt || {};
-    return Promise.all([root.VUChart ? true : script("/assets/vu-chart.js"), root.VUCore && root.VUCore.ChartStandard ? true : script("/core/chart-standard.js"), loadSeries(ticker), dayReady()]).then(function (r) {
+    /* o.points (europäische Aktie, aktie/europa.js): die ganze Tagesreihe liegt schon vor, in o.currency; ohne Tagesverlauf (1T grau). */
+    var given = Array.isArray(o.points) ? o.points : null;
+    return Promise.all([root.VUChart ? true : script("/assets/vu-chart.js"), root.VUCore && root.VUCore.ChartStandard ? true : script("/core/chart-standard.js"), given || loadSeries(ticker), given ? null : dayReady()]).then(function (r) {
       var C = root.VUChart, daily = r[2], DC = r[3];
       if (!C || !host.isConnected) return null;
-      var longP = null;
+      var longP = given ? Promise.resolve(given) : null;
       function long() {
         if (!longP) longP = loadSeries(ticker, true).then(function (lp) {
           if (!lp.length) return daily;
@@ -631,7 +633,7 @@
         return longP;
       }
       /* 1T zeichnet sich selbst (Variante G); ohne Baustein der bisherige Tagesverlauf. */
-      var ranges = [DC ? { id: "1T", custom: function (el) {
+      var ranges = given ? [] : [DC ? { id: "1T", custom: function (el) {
         var ref = o.extendedReference ? o.extendedReference() : null;
         return DC.mount(el, { symbol: ticker, currency: "USD", official: ref ? { value: ref.price, date: ref.date } : null });
       } } : { id: "1T", load: function () { var me = this; return loadIntraday(ticker).then(function (d) { if (!d) return []; me.base = d.base; me.sessionEnd = d.sessionEnd; return d.points; }); } }];
@@ -644,8 +646,8 @@
       ranges.forEach(function (x) { var f = x.load; x.load = function () { return f.call(x); }; });
       var initial = "1J";
       try { var mem = root.localStorage.getItem(RANGE_KEY); if (mem) initial = C.canonRange(mem === "MAX" ? "Max" : mem); } catch (e) { /* ohne Gedächtnis */ }
-      if (C.RANGES.indexOf(initial) < 0) initial = "1J";
-      var chart = C.mount(host, { ranges: ranges, initial: initial, fullBar: true, bleed: o.bleed, currency: "USD", label: o.label || ticker, height: o.height,
+      if (C.RANGES.indexOf(initial) < 0 || (given && initial === "1T")) initial = "1J";
+      var chart = C.mount(host, { ranges: ranges, initial: initial, fullBar: true, bleed: o.bleed, currency: o.currency || "USD", label: o.label || ticker, height: o.height,
         onSelect: function (id) { try { root.localStorage.setItem(RANGE_KEY, id === "Max" ? "MAX" : id); } catch (e) { /* ohne Gedächtnis */ } },
         onRange: function (id, g) { if (o.onRange) o.onRange(Object.assign({ id: id }, C.rangeChange(id, g))); } });
       return chart;

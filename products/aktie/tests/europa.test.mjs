@@ -81,16 +81,37 @@ test("Elliott: zählbar nur mit Einstufung HIGH/MODERATE des Europa-Index, sonst
   assert.match(c.skipped.text, /Wochenschlüsse/);
 });
 
-test("DAX-Vergleich und „Mehr wie …“ nur aus vorhandenen Reihen", () => {
-  const days = Array.from({ length: 400 }, (_, i) => new Date(Date.UTC(2025, 11, 1) + i * 864e5).toISOString().slice(0, 10));
-  const a = days.map((d, i) => [d, 100 + i * 0.1]), b = days.map((d) => [d, 50]);
-  const c = M.daxCompare(a, b, 366);
-  assert.equal(c.daxPct, 0);
-  assert.ok(c.stockPct > 0);
-  assert.equal(M.daxCompare(a.slice(-30), b, 366), null, "zu kurze Reihe: kein Vergleich");
-  const rows = [{ securityId: "x", ticker: "X.DE", country: "DE", fundamentals: { marketCap: { value: 100 } } }, { securityId: "y", ticker: "Y.DE", country: "DE", fundamentals: { marketCap: { value: 1e6 } } },
-    { securityId: "z", ticker: "Z.DE", country: "DE", fundamentals: { marketCap: { value: 120 } } }, { securityId: "f", ticker: "F.PA", country: "FR", fundamentals: { marketCap: { value: 100 } } }];
-  assert.deepEqual(M.peersOf(rows, rows[0], 8).map((p) => p.ticker), ["F.PA", "Z.DE", "Y.DE"], "ohne Ländertrennung");
+test("„Mehr wie …“: ähnliche Größe ohne Ländertrennung, andere Gattung derselben Firma nicht", () => {
+  const rows = [{ securityId: "x", ticker: "X.DE", name: "X AG", fundamentals: { marketCap: { value: 100 } } }, { securityId: "y", ticker: "Y.DE", name: "Y AG", fundamentals: { marketCap: { value: 1e6 } } },
+    { securityId: "z", ticker: "Z.DE", name: "Z AG", fundamentals: { marketCap: { value: 120 } } }, { securityId: "f", ticker: "F.PA", name: "F SA", fundamentals: { marketCap: { value: 100 } } },
+    { securityId: "x3", ticker: "X3.DE", name: "X AG", fundamentals: { marketCap: { value: 101 } } }];
+  assert.deepEqual(M.peersOf(rows, rows[0], 8).map((p) => p.ticker), ["F.PA", "Z.DE", "Y.DE"]);
+});
+
+test("Dieselbe Seite wie jede Aktie: Europa-Quellen laufen durch VUStockSheet.model.summarize", () => {
+  const fd = JSON.parse(read("discover/data/europe/fundamentals/ref_SAP_DE_XETR.json"));
+  const q = JSON.parse(read("quant/data/product/europe-quant-v1.json")), row = q.rows.find((r) => r.securityId === "ref_SAP_DE_XETR");
+  const up = Array.from({ length: 260 }, (_, i) => [new Date(Date.UTC(2025, 0, 1) + i * 864e5).toISOString().slice(0, 10), 100 + i]);
+  const x = { id: "ref_SAP_DE_XETR", ticker: "SAP.DE", name: row.name, venue: "Xetra", fd, row, price: { value: 359, date: up.at(-1)[0], changePct: 0.3 },
+    tech: M.techOf(up, S.model.chartSummary), money: "EUR", elliott: { countable: false, word: "Keine Zählung", share: { count: 40, n: 401 } },
+    href: (p) => SC.href(SC.fromEurope({ securityId: "ref_SAP_DE_XETR", ticker: "SAP.DE" }), p), compact: S.fmt.compact, peers: [{ securityId: "ref_SIE_DE_XETR", ticker: "SIE.DE", name: "SIEMENS AG", path: [1, 2], return12M: 5 }] };
+  const v = M.patchView(S.model.summarize(M.sourcesOf(x, S.model.PROFILE_KEYS)), x, S.model);
+  assert.equal(v.short, "SAP");
+  assert.equal(v.price.currency, "EUR");
+  assert.equal(v.chart.word, "Aufwärtstrend intakt");
+  assert.ok(v.business && v.modules.fundamental, "Geschäft und Fundamental aus derselben Aktiendatei");
+  assert.equal(v.modules.quant.of, Object.values(row.factors).filter((f) => typeof f.score === "number").length);
+  assert.equal(v.modules.technical.word, "Aufwärtstrend intakt");
+  assert.equal(v.modules.elliott.word, "Keine Zählung");
+  assert.equal(v.modules.discover, undefined);
+  assert.equal(v.modules.hedgefonds, undefined, "ohne Daten keine Kachel, wie bei US-Aktien");
+  assert.ok(v.tracks.length >= 2);
+  assert.match(v.facts[0].value, /€/);
+  assert.equal(v.similar[0].name, "Siemens");
+  assert.match(v.modules.quant.href, /ref_SAP_DE_XETR/, "Modul-Adresse aus dem Aktienkontext, nicht die US-Adresse");
+  /* Gesperrter Analyse-Eingang: „Keine Aussage zum Trend“ wie eine US-Aktie ohne gültigen Stand. */
+  const b = M.patchView(S.model.summarize(M.sourcesOf({ ...x, tech: null, blocked: true }, S.model.PROFILE_KEYS)), { ...x, tech: null }, S.model);
+  assert.equal(b.modules.technical.word, "Keine Aussage zum Trend");
 });
 
 test("Kurzname: Rechtsform weg, Großschreibung als Eigenname", () => {
@@ -100,13 +121,15 @@ test("Kurzname: Rechtsform weg, Großschreibung als Eigenname", () => {
   assert.equal(M.euShort("Münchener Rückversicherungs-Gesellschaft Aktiengesellschaft in München"), "Münchener Rückversicherungs-Gesellschaft");
 });
 
-test("Seite: Europa-Adressen gehen vor der US-Normalisierung an aktie/europa.js; ohne Europa-Daten kein leerer Bereich", () => {
+test("Seite: Europa-Adressen gehen vor der US-Normalisierung; aktie/europa.js zeichnet nichts Eigenes", () => {
   const app = read("aktie/app.js"), html = read("aktie/index.html"), eu = read("aktie/europa.js");
   assert.match(app, /if \(euRoute\(\)\) return null;/, "SAP.DE oder VOD.L werden nie zu SAP-DE/VOD-L umgeschrieben");
-  assert.match(app, /E\.show\(eu\.raw, eu\.mod\)/);
+  assert.match(app, /showEurope\(eu\.raw, eu\.mod\)/);
+  assert.match(app, /reel-content\/europa\//, "Reel-Inhalte Europa wie bei US-Aktien");
   assert.ok(html.indexOf("/aktie/europa.js") > 0 && html.indexOf("/aktie/europa.js") < html.indexOf("/aktie/app.js"), "europa.js vor app.js");
-  assert.match(eu, /Geldfluss, Insidern, Hedgefonds \(13F\) und Analysten/);
-  assert.doesNotMatch(eu, /"Europäische Aktie/, "kein Europa-Sonderetikett auf der Seite");
-  assert.doesNotMatch(eu, /data-vsk-heart/, "das US-Herz (Kürzel-Liste) gilt nicht für Europa");
+  assert.doesNotMatch(eu, /innerHTML|k-tile|k-sh|<h2/, "keine eigene Darstellung: Kopf, Kacheln und Fenster kommen aus aktie/app.js");
+  assert.doesNotMatch(eu + app, /Europa · Übersicht|Zurück zu den europäischen Aktien|"Europäische Aktie/);
   assert.match(eu, /vu\.core\.europe\.watchlist\.v1/);
+  const ds = read("discover/ui/europe.js");
+  assert.match(ds, /location\.replace\('\/aktie\/#\/'/, "alte Discover-Adresse #/s/EUROPE/<id> leitet auf /aktie/ um");
 });
