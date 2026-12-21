@@ -30,6 +30,10 @@ const COST = Number(arg("cost", 0.001)), SPERRE = Number(arg("sperre", 52)), TRE
 /* --elliott-dir DIR (Owner 21.12.2026): Elliott-Geometrie aus elliott-merkmale.mjs als zusätzliche Merkmale (Wert der letzten Zählung bis
    zu dieser Woche, höchstens 4 Wochen alt); --nur-elliott: alle anderen Merkmale konstant 0, zeigt, was Elliott allein trägt. */
 const EDIR = arg("elliott-dir", null), NUR_E = process.argv.includes("--nur-elliott");
+/* Gegenprobe (Owner 21.12.2026): --proxy ergänzt zwei Nicht-Elliott-Merkmale, die Alter und Größe einer langen Welle nachbilden könnten
+   (alter = Wochen seit der ersten Notiz, wAll = log Kurs / erster Kurs); --nur a,b,e* behält nur diese Merkmale (Präfix mit *), alle
+   anderen konstant 0; --ohne a,b nimmt Merkmale heraus. */
+const PROXY = process.argv.includes("--proxy"), NUR = (arg("nur", "") || "").split(",").filter(Boolean), OHNE = (arg("ohne", "") || "").split(",").filter(Boolean);
 const ZIEL = arg("ziel", "rendite"), OHNE_MARKT = process.argv.includes("--ohne-markt"), PIT = arg("pit", null), EXTRA = arg("extra-dir", null), INDEX = arg("index", "SP500,NDX").split(",");
 const RAND = rng(20261130), t0 = Date.now(), log = (...a) => console.error(((Date.now() - t0) / 1000).toFixed(0) + "s", ...a);
 
@@ -64,7 +68,7 @@ log("Universum", uni.size, "Reihen");
 
 /* ---------- Merkmale je Aktie und Woche */
 const FEAT_BASIS = ["r1", "r4", "r13", "r26", "r52", "d10", "d20", "d30", "d40", "s10", "s40", "m10_40", "rsi", "drsi", "macd", "stoch", "bb", "vol13", "vol52", "dd52", "ddAll", "up52", "wHi", "zonen", "zDist", "round", "trend", "rs13", "rs26", "rs52", "mSpy40", "mSpy13", "mVol"];
-const FEAT = EDIR ? FEAT_BASIS.concat(ELLIOTT_FEAT) : FEAT_BASIS;
+const FEAT = FEAT_BASIS.concat(PROXY ? ["alter", "wAll"] : [], EDIR ? ELLIOTT_FEAT : []);
 const NF = FEAT.length, F = (n) => FEAT.indexOf(n);
 function sma(c, n, i) { if (i < n - 1) return NaN; let s = 0; for (let k = i - n + 1; k <= i; k++) { if (!(c[k] > 0)) return NaN; s += c[k]; } return s / n; }
 function ema(c, n) { const o = new Float64Array(c.length).fill(NaN), a = 2 / (n + 1); let e = NaN; for (let i = 0; i < c.length; i++) { if (!(c[i] > 0)) { e = NaN; continue; } e = isNaN(e) ? c[i] : a * c[i] + (1 - a) * e; o[i] = e; } return o; }
@@ -104,6 +108,7 @@ for (const [f, iv] of uni) {
     for (const v of [m10, m40, ...P3.map((p) => p[1])]) if (v < c[i]) near = Math.min(near, 1 - v / c[i]);
     x("zonen", z); x("zDist", near); x("round", (c[i] - rnd) / c[i]);
     x("trend", (c[i] > m10 ? 1 : 0) + (m10 > m30 ? 1 : 0) + (m30 > m40 ? 1 : 0) + (m40 > m40p ? 1 : 0));
+    if (PROXY) { x("alter", (Date.parse(CAL[i]) - Date.parse(j.points[0][0])) / 6048e5); x("wAll", Math.log(c[i] / j.points[0][1])); }
     x("mSpy40", spyM40[i]); x("mSpy13", spyR13[i]); x("mVol", spyV[i]);
   }
   if (EDIR) {   // Elliott-Merkmale: je Kalenderwoche die letzte Zählung bis dahin (höchstens 4 Wochen alt)
@@ -132,6 +137,9 @@ for (let i = 0; i < NW; i++) {
   v.sort((a, b) => a[0] - b[0]); v.forEach(([, k, r], q) => { Y[k][i] = q / Math.max(1, v.length - 1); FWD[k][i] = r; });
 }
 log("Ziele berechnet");
+const passt = (n, L) => L.some((q) => (q.endsWith("*") ? n.startsWith(q.slice(0, -1)) : n === q));
+const AUS = FEAT.map((n, k) => k).filter((k) => (NUR.length && !passt(FEAT[k], NUR)) || passt(FEAT[k], OHNE));
+if (AUS.length) for (const s of stocks) for (let i = 0; i < NW; i++) if (!isNaN(s.X[i * NF])) for (const k of AUS) s.X[i * NF + k] = 0;
 if (NUR_E) for (const s of stocks) for (let i = 0; i < NW; i++) if (!isNaN(s.X[i * NF])) for (let n = 0; n < FEAT_BASIS.length; n++) s.X[i * NF + n] = 0;   // nach Relativer Stärke und Ziel
 
 /* ---------- Gradient Boosting (Regression, Histogramm-Splits, reine JS-Implementierung) */
@@ -223,7 +231,7 @@ function depotAll(a, b) { let eq = 1, peak = 1, mdd = 0; const byYear = {}; for 
 const span = (a, b) => ({ modell: depot(rankModel, a, b), nurRelativeStaerke: depot(rankRS, a, b), universumGleichgewichtet: depotAll(a, b), SPY: bench(spy, a, b), QQQ: bench(qqq, a, b) });
 const out = {
   schema: "vu-technical-ki-forschung-1", label: "Forschung, nicht zertifiziert", generatedAt: new Date().toISOString(),
-  params: { ziel: ZIEL, ohneMarkt: OHNE_MARKT, elliott: !!EDIR, nurElliott: NUR_E, universum: PIT ? "S&P 500 zum Zeitpunkt" : INDEX.join("+") + " (heutige Mitglieder)", delistete: extra.length, aktien: stocks.length, von: FROM, pruefAb: CAL[iTest], gesperrtAb: CAL[lockFrom], horizontWochen: H, top: TOP, haltWochen: HOLD, kostenJeSeite: COST, baeume: TREES, tiefe: DEPTH, merkmale: FEAT },
+  params: { ziel: ZIEL, ohneMarkt: OHNE_MARKT, elliott: !!EDIR, nurElliott: NUR_E, proxy: PROXY, nur: NUR, ohne: OHNE, universum: PIT ? "S&P 500 zum Zeitpunkt" : INDEX.join("+") + " (heutige Mitglieder)", delistete: extra.length, aktien: stocks.length, von: FROM, pruefAb: CAL[iTest], gesperrtAb: CAL[lockFrom], horizontWochen: H, top: TOP, haltWochen: HOLD, kostenJeSeite: COST, baeume: TREES, tiefe: DEPTH, merkmale: FEAT },
   zehntelPruefjahre: deciles(iTest, lockFrom), zehntelGesperrt: deciles(lockFrom, NW),
   depotPruefjahre: span(iTest, lockFrom), depotGesperrt: span(lockFrom, NW),
   merkmalsGewicht: FEAT.map((n, k) => [n, +(gainSum[k] / gainSum.reduce((a, b) => a + b, 0) * 100).toFixed(1)]).sort((a, b) => b[1] - a[1])
