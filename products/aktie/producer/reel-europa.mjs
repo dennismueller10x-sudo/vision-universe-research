@@ -6,7 +6,7 @@
    Verzeichnis aktie/reel-content/europa/index.json: tickers (Kürzel → Stand) wie das US-Verzeichnis, dazu securityIds (securityId → Kürzel),
    damit die Aktienseite eine Europa-Aktie über das Kürzel oder die securityId findet.
    Prüfung gegen die Fiscal.ai-Zahlen der Europa-Aktiendatei (discover/data/europe/fundamentals/<securityId>.json) statt gegen die SEC:
-   Sparten-Summe ±6 % zum Konzernumsatz desselben Geschäftsjahrs, Einheit in Euro, Datenstand nicht nach dem jüngsten Quartal.
+   Sparten-Summe ±2 % (wie US) zum Konzernumsatz desselben Geschäftsjahrs, Einheit in der Berichtswährung (Euro, bei Dollar-Berichtern Dollar), Datenstand nicht nach dem jüngsten Quartal.
    Aufrufe:
      node products/aktie/producer/reel-europa.mjs --plan [--n 40] [--json]   Warteschlange: DAX, dann MDAX, TecDAX, Leitindizes, Rest; je Gruppe Börsenwert
      node products/aktie/producer/reel-europa.mjs --check [<Kürzel> …]       prüft die Dateien (ohne Kürzel: alle)
@@ -20,7 +20,9 @@ import { createRequire } from "node:module";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 const R = createRequire(import.meta.url)(join(ROOT, "aktie", "reel.js"));
 export const PATHS = { dir: join(ROOT, "aktie", "reel-content", "europa"), europe: join(ROOT, "discover", "data", "europe") };
-export const UNIT = { "Mrd. €": 1e9, "Mio. €": 1e6 };
+/* Einheit der Sparten in der Berichtswährung des Unternehmens (Fiscal.ai `fetch.currency`): Euro, bei Dollar-Berichtern (QIAGEN) Dollar. */
+export const UNIT = { "Mrd. €": 1e9, "Mio. €": 1e6, "Mrd. $": 1e9, "Mio. $": 1e6 };
+const WAEHRUNG = { EUR: "€", USD: "$" };
 const MAX_ALTER_TAGE = 120, BERICHT_TAGE = 60;
 /* Reihenfolge der Indizes (Auftrag 21.12.2026: DAX und MDAX bevorzugt). */
 export const INDEX_RANG = ["DAX", "MDAX", "TecDAX", "SDAX", "EURO STOXX 50"];
@@ -39,10 +41,10 @@ export function katalog(europe = PATHS.europe) {
 export function fundamentals(securityId, europe = PATHS.europe) {
   const p = join(europe, "fundamentals", securityId + ".json");
   if (!existsSync(p)) return null;
-  const f = J(p).fundamentals || {}, a = (f.latest && f.latest.annual) || {}, t = (f.latest && f.latest.ttm) || {}, v = (x) => (x && typeof x.v === "number" ? x.v : null);
+  const doc = J(p), f = doc.fundamentals || {}, a = (f.latest && f.latest.annual) || {}, t = (f.latest && f.latest.ttm) || {}, v = (x) => (x && typeof x.v === "number" ? x.v : null);
   const mcap = f.valuation && f.valuation.marketCap && (f.valuation.marketCap.value || f.valuation.marketCap.v);
   return { geschaeftsjahr: (f.latest && f.latest.fiscalYear) || f.latestFiscalYear || null, geschaeftsjahrEnde: a.revenue && a.revenue.end, umsatz: v(a.revenue),
-    gewinn: v(a.net_income), operativerGewinn: v(a.operating_income), quartalEnde: (t.revenue && t.revenue.end) || null, marketCap: typeof mcap === "number" ? mcap : 0 };
+    gewinn: v(a.net_income), operativerGewinn: v(a.operating_income), quartalEnde: (t.revenue && t.revenue.end) || null, waehrung: (doc.fetch && doc.fetch.currency) || "EUR", marketCap: typeof mcap === "number" ? mcap : 0 };
 }
 const rang = (idx) => { const r = INDEX_RANG.findIndex((i) => idx.includes(i)); return r < 0 ? INDEX_RANG.length : r; };
 const dateien = (dir) => existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith(".json") && f !== "index.json").sort() : [];
@@ -68,6 +70,8 @@ export function check(t, { dir = PATHS.dir, europe = PATHS.europe, kat = katalog
   if (!/\.[A-Z]{1,3}$/.test(t)) e.push("ticker: Europa-Kürzel mit Börsensuffix (SAP.DE)");
   if (!c.datenstand) e.push("datenstand fehlt: Periodenende des jüngsten gelesenen Jahres- oder Quartalsberichts (JJJJ-MM-TT)");
   if (!Array.isArray(c.belege) || c.belege.length < 2) e.push("belege: mindestens zwei");
+  /* Owner 21.12.2026: Europa wie eine neu aufgenommene US-Aktie, vollständig: Geschäftsmodell, Sparten, Burggraben, Zuletzt passiert. */
+  for (const feld of ["geschaeft", "segmente", "burggraben", "zuletzt"]) if (c[feld] === undefined) e.push(feld + " fehlt (vollständig wie eine US-Datei)");
   const k = kat.get(t);
   if (!k) return e.concat("Aktie nicht im Europa-Universum (discover/data/europe/catalog.json)");
   if (c.securityId !== k.securityId) e.push("securityId: erwartet " + k.securityId);
@@ -81,10 +85,11 @@ export function check(t, { dir = PATHS.dir, europe = PATHS.europe, kat = katalog
   }
   if (c.segmente && Array.isArray(c.segmente.items)) {
     const u = UNIT[c.segmente.einheit];
-    if (!u) e.push("segmente.einheit: „Mrd. €“ oder „Mio. €“");
+    const w = WAEHRUNG[f.waehrung] || "€";
+    if (!u || !c.segmente.einheit.endsWith(w)) e.push("segmente.einheit: „Mrd. " + w + "“ oder „Mio. " + w + "“ (Berichtswährung " + f.waehrung + ")");
     else if (f.umsatz && c.segmente.gj === f.geschaeftsjahr && !c.segmente.ohneSummenabgleich) {
       const sum = c.segmente.items.reduce((a, s) => a + (s.umsatz || 0), 0) * u, dev = sum / f.umsatz - 1;
-      if (Math.abs(dev) > 0.06) e.push("Sparten-Umsätze ergeben " + (sum / 1e9).toFixed(2) + " Mrd. €, Konzernumsatz laut Aktiendatei " + (f.umsatz / 1e9).toFixed(2) + " Mrd. € (" + (dev * 100).toFixed(1) + " %); weicht die Abgrenzung ab (Banken, Versicherer), segmente.ohneSummenabgleich mit Grund");
+      if (Math.abs(dev) > 0.02) e.push("Sparten-Umsätze ergeben " + (sum / 1e9).toFixed(2) + " Mrd. €, Konzernumsatz laut Aktiendatei " + (f.umsatz / 1e9).toFixed(2) + " Mrd. € (" + (dev * 100).toFixed(1) + " %); weicht die Abgrenzung ab (Banken, Versicherer), segmente.ohneSummenabgleich mit Grund");
     }
     if (c.segmente.ohneSummenabgleich !== undefined && (typeof c.segmente.ohneSummenabgleich !== "string" || c.segmente.ohneSummenabgleich.length < 20)) e.push("segmente.ohneSummenabgleich: Grund in einem Satz");
   }
