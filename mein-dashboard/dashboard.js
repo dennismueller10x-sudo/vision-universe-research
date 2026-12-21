@@ -134,12 +134,14 @@
   /* Ereignisse der Welten zu den Watchlist-Aktien (events.js); nichts davon wird gespeichert. */
   function loadEvents() {
     if (!E || !ctx.ix) { ctx.events = null; return Promise.resolve(); }
-    /* Europa: die Ereignisse kommen aus der Watchlist-Übersicht (US-Quant-Faktoren, Technik, Supertrader, SEC, 13F) und führen europäische
-       Aktien nicht. Welche Module einen Europa-Titel führen, zeigt die Vorschau (assets/vu-stock-sheet.js#europePills, Verfügbarkeits-Manifest). */
-    var stocks = views().slice(0, SHOWN).filter(function (v) { return v.region !== 'EUROPE'; }).map(function (v) {
+    /* Europa (Owner 21.12.2026): europäische Titel bekommen ihre Ereignisse aus den Watchlist-Ereignissen der Auslieferung
+       (events.js#europe: Quant-Stufenwechsel, Elliott, 200-Tage-Linie, 52-Wochen-Hoch), über die instrumentId. US-Zeilen unverändert. */
+    var stocks = views().slice(0, SHOWN).map(function (v) {
       var priced = v.price && typeof v.price.close === 'number';
-      return {ticker: v.ticker, name: cleanName(v.name) || v.ticker, href: stockHref(v), funds13f: v.funds13f,
+      var s = {ticker: v.ticker, name: cleanName(v.name) || v.ticker, href: stockHref(v), funds13f: v.funds13f,
         priceText: priced ? fmtPrice(v.price) + (typeof v.pct === 'number' ? ' · ' + U.pct(v.pct) : '') : 'kein Kurs'};
+      if (v.region === 'EUROPE') { s.region = 'EUROPE'; s.instrumentId = v.instrumentId; }
+      return s;
     }).filter(function (s) { return s.ticker && !(s.href === null && s.name); });
     var period = ctx.meta && ctx.meta.sources && ctx.meta.sources.funds13f && ctx.meta.sources.funds13f.asOf;
     var names = root.STNames && root.STNames.method ? function (cid) { var m = root.STNames.method(cid); return m && m.name; } : null;

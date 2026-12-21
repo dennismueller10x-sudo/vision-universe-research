@@ -232,13 +232,13 @@ export function scheduleDecision({manifest,catalog,now,plannedCredits,minRemaini
  * no further operation is started; the rest end as TIME_BUDGET_REACHED (not
  * attempted, no credit, no retry) so that the caller can still publish what
  * was collected. `onProgress` receives counts only (never provider data). */
-export async function collect({operations,apiKey,fetchImpl,privateDir,maxCredits,sleep,minRemaining=QUOTA_POLICY.minRemaining,maxPages=REFRESH_LIMITS.maxPagesPerListing,runId='europe-discover-refresh',deadline=null,clock=Date.now,onProgress=null}){
+export async function collect({operations,apiKey,fetchImpl,privateDir,maxCredits,sleep,minRemaining=QUOTA_POLICY.minRemaining,maxPages=REFRESH_LIMITS.maxPagesPerListing,runId='europe-discover-refresh',deadline=null,clock=Date.now,onProgress=null,hardCap=REFRESH_LIMITS.hardCap}){
  if(!apiKey||typeof apiKey!=='string')throw Error('MARKETSTACK_API_KEY_NOT_CONFIGURED');
  const out=privateRoot(privateDir);if(existsSync(join(out,'credits.json')))throw Error('REFRESH_RUN_REENTRY_REFUSED');
  mkdirSync(join(out,'raw'),{recursive:true,mode:0o700});
- const budget=createEuropeBudget(join(out,'credits.json'),{maxCredits,targetCredits:maxCredits,hardCap:REFRESH_LIMITS.hardCap,runId});
+ const budget=createEuropeBudget(join(out,'credits.json'),{maxCredits,targetCredits:maxCredits,hardCap,runId});
  let sequence=0,current=[];const usage=usageLedger();
- const api=createAuditAdapter({apiKey,fetchImpl,sleep,sharedBudget:budget,maxCredits,maxRequests:REFRESH_LIMITS.hardCap,maxRetries:0,timeoutMs:90000,cacheTtlMs:0,minIntervalMs:fetchImpl?0:250,onResponse:async response=>{
+ const api=createAuditAdapter({apiKey,fetchImpl,sleep,sharedBudget:budget,maxCredits,maxRequests:hardCap,maxRetries:0,timeoutMs:90000,cacheTtlMs:0,minIntervalMs:fetchImpl?0:250,onResponse:async response=>{
   usage.record(response.usageHeaders,response.retrievedAt);
   const id='r'+String(++sequence).padStart(5,'0'),bytes=Buffer.from(response.rawText);
   writeFileSync(join(out,'raw',id+'.json.gz'),gzipSync(bytes),{flag:'wx',mode:0o600});
@@ -307,9 +307,19 @@ function extendWindow(old,points,tail,calendar,proof,identitySha){
 /** Gap fill (scripts/firecrawl/europe-close-fill.mjs): the 1Y file names its
  * filled days in provenance.fill.dates; when the window slides, only the days
  * still inside it stay listed. */
+/* Marketstack-Ersatzplatz (scripts/marketstack/europe-gap-venue-fill.mjs): fill.marketstack.byVenue nennt je Platz
+ * die gefuellten Tage, provenance.noTrade die Tage ohne Handel an jedem geprueften Platz (keine Punkte); beide
+ * gleiten mit dem Fenster (noTrade: Tage ab dem ersten Punkt). */
 export function fillWindow(provenance,points){
- if(!provenance?.fill||!Array.isArray(provenance.fill.dates))return provenance;
- const keep=new Set(points.map(p=>p[0]));return {...provenance,fill:{...provenance.fill,dates:provenance.fill.dates.filter(d=>keep.has(d))}};
+ if(!provenance)return provenance;
+ const keep=new Set(points.map(p=>p[0])),first=points.length?points[0][0]:null;let out=provenance;
+ if(out.fill&&Array.isArray(out.fill.dates)){
+  const fill={...out.fill,dates:out.fill.dates.filter(d=>keep.has(d))};
+  if(fill.marketstack&&fill.marketstack.byVenue)fill.marketstack={...fill.marketstack,byVenue:Object.fromEntries(Object.entries(fill.marketstack.byVenue).map(([k,v])=>[k,(v||[]).filter(d=>keep.has(d))]).filter(([,v])=>v.length))};
+  out={...out,fill};
+ }
+ if(out.noTrade&&Array.isArray(out.noTrade.dates)&&first)out={...out,noTrade:{...out.noTrade,dates:out.noTrade.dates.filter(d=>d>=first)}};
+ return out;
 }
 
 /** Pure merge step: baseline + authenticated tail -> next projection (no I/O). */

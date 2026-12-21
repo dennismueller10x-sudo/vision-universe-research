@@ -44,6 +44,10 @@ for (const t of A.ticker) {
     const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
     await page.goto(`${base}/aktie/#/${t}`, { waitUntil: 'networkidle' });
     await page.waitForTimeout(2500);
+    /* Europa-Aktien (Kürzel mit Börsensuffix, region EUROPE im Datenschnappschuss): nur aufnehmen, wenn die Aktienseite die Aktie
+       wirklich zeigt (Name im Seitenkopf). Solange /aktie/ Europa nicht kann, bleibt der Artikel ohne App-Screens dieser Aktie (IN-7). */
+    const eu = A.daten?.aktien?.[t]?.region === 'EUROPE';
+    if (eu && !(await page.evaluate((n) => { const h = document.querySelector('h1'); return !!h && n && h.textContent.includes(n.split(' ')[0]); }, A.daten.aktien[t].name || ''))) { await page.close(); break; }
     let titel = null;
     if (abschnitte) {
       titel = await page.evaluate((liste) => {
@@ -60,6 +64,7 @@ for (const t of A.ticker) {
     A.appScreens[t].push({ id, label: neben ? titel.replace(/^Mehr wie .*/, 'Ähnliche Aktien') : label, text: neben ? 'Auf der Aktienseite' : text, src: `/insights/img/app/${name}`, href: `/aktie/#/${t}` });
     await page.close();
   }
+  if (A.appScreens[t].length < 2 && A.daten?.aktien?.[t]?.region === 'EUROPE') { delete A.appScreens[t]; console.log(`${t}: Aktienseite zeigt die Europa-Aktie noch nicht, keine App-Screens.`); }
 }
 await browser.close();
 server.close();

@@ -175,6 +175,16 @@ erscheinen als Link, sobald der Erzeuger den Titel führt; Supertrader bleibt �
 Übernehmen genannt (`planMerge` → `localOnly`). Merken auf der Europa-Seite und im Screener schreibt angemeldet zugleich ins Konto
 (`assets/watchlist-button.js#followListing`).
 
+**Europa wie US (Owner 21.12.2026):** Die Übersicht trägt für Europa-Titel dieselben Abschnitte wie für US-Titel, soweit die Daten
+veröffentlicht sind (`products/screener/producer/europe-product-columns.mjs`): Quant = sieben Faktoren mit Stufe aus
+`quant/data/product/europe-quant-v1.json` (nur `eligible`, Rang im Europa-Universum; Gesamtscore wie bei US zurückgehalten),
+Technik = RSI 14, 200-Tage-Linie und 52-Wochen-Hoch auf den Euro-Schlüssen der Europa-Reihe (kein Volumen, keine Trendstruktur:
+die Reihe trägt beides nicht), Elliott = Hauptlesart der Europa-Chartbild-Datei. SEC-Berichte, 13F und Supertrader führen Europa
+nicht (`EUROPE_NOT_COVERED`). Die Watchlist-Ereignisse (Quant-Stufenwechsel, Elliott, 200-Tage-Linie, 52W-Hoch) entstehen damit
+auch für Europa; `/mein-dashboard/` zeigt sie unter „Was sich getan hat“ (`mein-dashboard/events.js#europe`). Die Zeile eines
+europäischen Titels sieht aus wie die eines US-Titels (dieselben Chips, Faktorbalken und Abschnitte, Kurs in Euro); gesonderte
+Europa-Hinweise und Modul-Chips gibt es nicht mehr, die Produktwelten stehen wie bei US unter „Alle Kennzahlen“.
+
 **Eine Watchlist für alle Welten (Owner 30.11.2026):** Quant führte bis dahin eine eigene Liste; ein Herz auf `/aktie/` erschien in
 Discover und im Screener, aber nicht in Quant, und „Beobachten“ in Quant nur dort. Quant liest und schreibt jetzt die gemeinsame Liste.
 Der Bestand des alten Schlüssels wird beim ersten Laden von Quant einmal übernommen (`quant/app/ui.js#adoptLegacyWatch`,

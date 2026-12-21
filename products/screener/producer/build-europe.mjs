@@ -11,6 +11,8 @@ import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import { ecbEuroLayer, DATA_BRANCH_REF, FX_DIR, fetchDataBranch } from '../../../scripts/market/lib/europe-eur-layer.mjs';
 import { attachFundamentals } from './europe-fundamentals.mjs';
+import * as EuropeColumns from './europe-product-columns.mjs';
+import { technicalIntelligenceColumns } from './build-universe.mjs';
 
 const require = createRequire(import.meta.url);
 const Calendar = require('../../../core/europe-exchange-calendar.js');
@@ -67,6 +69,11 @@ export async function buildEurope({ root = process.cwd(), fx: fxIn } = {}) {
   const dax = existsSync(daxPath) ? await json(daxPath) : null;
   let withDax = 0;
   let converted = 0, nativeKept = 0;
+  /* Quant, Chartbild, Technik, relative Staerke und Sektor (Owner 21.12.2026: Filter gelten auch fuer Europa), alles aus
+     veroeffentlichten Europa-Daten ueber products/screener/producer/europe-product-columns.mjs; Spaltennamen wie im US-Universum. */
+  const EQ = EuropeColumns.loadEuropeQuant(root), CB = EuropeColumns.loadEuropeChartbild(root);
+  const ti = CB ? technicalIntelligenceColumns(CB.index) : { byTicker: new Map(), meta: null };
+  const rsScores = [];
   for (const s of catalog.securities) {
     if (blocked.has(s.securityId)) continue;
     const l = s.listings[0];
@@ -93,8 +100,12 @@ export async function buildEurope({ root = process.cwd(), fx: fxIn } = {}) {
        ggf. in Euro umgerechneten Reihe), in Prozent wie die übrigen Kursspalten. Für den Haupt-Screener (Owner 20.12.2026). */
     const day = EuropeDetail.lastSession(points);
     const r1d = day && typeof day.changePct === 'number' && Number.isFinite(day.changePct) ? Math.round(day.changePct * 100) / 100 : null;
-    const cmp = dax ? Brief.daxComparison(await pagePoints(short, l.currency, fx), dax, Detail) : null;
+    const page = dax ? await pagePoints(short, l.currency, fx) : null;
+    const cmp = dax ? Brief.daxComparison(page, dax, Detail) : null;
     if (cmp) withDax++;
+    const eq = EQ && EQ.bySecurity.get(s.securityId), fac = (id) => (eq && eq.factors[id] ? Math.round(eq.factors[id].score * 100) / 100 : null);
+    const tk = EuropeColumns.closeTechnicals(points), r4 = (v) => (typeof v === 'number' && Number.isFinite(v) ? Number(v.toPrecision(5)) : null);
+    rsScores.push(dax && page ? EuropeColumns.relativeStrengthScore(root, page, dax) : null);
     rows.push({
       securityId: s.securityId, name: s.name, ticker: s.ticker, isin: s.isin, instrumentId: s.instrumentId || null, r1d,
       country: ia.issuerCountry || l.country || null, exchangeCountry: Exchanges.country(l.mic), exchange: Exchanges.label(l.mic) || l.mic, mic: l.mic, currency, ...(originalCurrency ? { originalCurrency } : {}), asOf: last,
@@ -103,10 +114,18 @@ export async function buildEurope({ root = process.cwd(), fx: fxIn } = {}) {
       href: '/discover/#/s/EUROPE/' + encodeURIComponent(s.securityId),
       ...Object.fromEntries(FIELDS.map((f) => [f, m.values[f] ?? null])),
       ...(cmp ? { dax: cmp } : {}),
+      quant: eq ? { fQuality: fac('quality'), fGrowth: fac('growth'), fMomentum: fac('momentum'), fValue: fac('value'), fProfitability: fac('profitability'),
+        fRevisions: fac('revisions'), fRisk: fac('risk'), fAvail: eq.available } : null,
+      tech: { rsi14: r4(tk.rsi14), macdHist: r4(tk.macdHist), sma50vs200: r4(tk.sma50vs200), distEma21: r4(tk.distEma21), bollB: r4(tk.bollB),
+        perf1w: r4(tk.perf1w), perfYtd: r4(tk.perfYtd), distSma200: r4(tk.distSma200) },
+      ...(ti.byTicker.get(s.securityId) || { tiOut: null, tiStr: null, tiEw: null }),
+      sector: EuropeColumns.europeSector(root, s.securityId),
     });
   }
   /* Geschaeftszahlen aus Fiscal.ai (Projektionen unter discover/data/europe/fundamentals), Betraege in Euro: Spalten wie im
      US-Universum (europe-fundamentals.mjs). Owner 20.12.2026. */
+  /* Relative Staerke gegen den DAX als Rang 0..100 im Europa-Universum (wie rsPct der US-Zeilen gegen SPY). */
+  EuropeColumns.percentiles(rsScores).forEach((v, k) => { rows[k].rsPct = v; });
   const fundamentals = await attachFundamentals(rows, { root, fx });
   const asOf = rows.map((r) => r.asOf).sort().at(-1) || null;
   /* Vergleichskurs fuer die Geldfilter des Haupt-Screeners (Kurs, Boersenwert, Umsatz …): die US-Spalten stehen in US-Dollar, die
@@ -123,6 +142,8 @@ export async function buildEurope({ root = process.cwd(), fx: fxIn } = {}) {
     catalogSha256: manifest.catalog?.sha256 || null, coverage: filled, emptyReasons: reasons,
     currency: { display: 'EUR', convertedFromOther: converted, keptInListingCurrency: nativeKept, fxSource: 'EZB-Referenzkurse je Tag (quant/data/market/fx/ecb)', ...(fx && fx.fxStand ? { fxAsOf: fx.fxStand.asOf } : {}), ...(compare ? { compare } : {}) },
     /* returns: Renditen des Proxys bis zum Kursstand (Brief.daxReturns, dieselbe Rechnung wie row.dax) – eine Zahl fuer Reports. */
+    analytics: { version: EuropeColumns.VERSION, quant: EQ ? { asOf: EQ.asOf, version: EQ.version, normalization: EQ.normalization, rows: rows.filter((r) => r.quant).length } : null,
+      chartbild: ti.meta, rsi14: rows.filter((r) => r.tech.rsi14 !== null).length, rsPct: rows.filter((r) => r.rsPct !== null).length, sector: rows.filter((r) => r.sector).length },
     ...(dax ? { benchmark: { id: 'DAX', proxy: Brief.DAX_PROXY, asOf: dax.to || null, rows: withDax, returns: Brief.daxReturns(dax, Detail, asOf) } } : {}), fundamentals, rows,
   };
 }

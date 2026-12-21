@@ -89,11 +89,12 @@ test("Monatsdeckel: Credits gescheiterter Laeufe zaehlen (Nachtrag 50644541690, 
   try {
     const f = UNRECORDED_FAILED_RUNS.find((x) => x.runId === "50644541690");
     assert.equal(f.credits, 277);
-    const recorded = (b.manifest.fill?.recordedFailedRuns || []).includes(f.runId), before = b.manifest.fill?.creditsByMonth?.["2026-12"] || 0;
+    const before = b.manifest.fill?.creditsByMonth?.["2026-12"] || 0;
     const dry = await run({ root: ROOT, out: join(ROOT, "discover/data/europe"), baseline: b, call: async () => ({}), ledger: { budget: 1, used: 0, calls: 0, fatal: null }, mode: "sample", tickers: ["SAP.DE"], now: "2026-12-21T22:30:00Z", monthlyCap: 10000, dryRun: true });
     // Gemeinsamer Monatsdeckel mit dem Fiscal-Preisweg (manifest.fiscalSource.creditsByMonth).
     const fiscalSpent = b.manifest.fiscalSource?.creditsByMonth?.["2026-12"] || 0;
-    assert.equal(dry.monthSpentBefore, before + fiscalSpent + (recorded ? 0 : 277), "the failed run counts against the December cap");
+    const open = UNRECORDED_FAILED_RUNS.filter((x) => x.at.startsWith("2026-12") && !(b.manifest.fill?.recordedFailedRuns || []).includes(x.runId)).reduce((n, x) => n + x.credits, 0);
+    assert.equal(dry.monthSpentBefore, before + fiscalSpent + open, "the failed run counts against the December cap");
     // Ein Lauf, der nach Abrufen scheitert, nennt seine Credits.
     const ledger = { budget: 5, used: 0, calls: 0, fatal: null };
     await assert.rejects(run({ root: ROOT, out: join(tmp, "x"), baseline: b, call: async () => { ledger.used += 1; ledger.calls += 1; throw Error("SIMULATED_CRASH"); }, ledger, mode: "sample", tickers: ["SAP.DE"], now, monthlyCap: 10000 }),
