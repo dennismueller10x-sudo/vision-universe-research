@@ -13,16 +13,23 @@
        Rohwerte aus quant/engines/fundamental-inputs.js#compute)
      quant/methodology/quant-v2.json (Komponenten, Gewichte, Mindestwerte)
 
+     quant/data/product/factor-evidence-v1/*.json.gz (nur lesend, seit
+       europe-quant-1.2.0): Rohwerte der Vorlagenkomponenten der US-Banken,
+       -Versicherer und -REITs als Vergleichsgruppe der europaeischen
+       Vorlagentitel (loadUsTemplatePeers, quant/engines/europe-quant.js
+       TEMPLATE_PEER_COHORT)
+
    Schreibt genau eine Datei: <out>/europe-quant-v1.json (Standard
-   quant/data/product). Keine US-Datei wird gelesen, um sie zu aendern, und
-   keine geschrieben: der US-Lauf (build-factor-evidence.mjs) bleibt
+   quant/data/product). Keine US-Datei wird geaendert und keine
+   geschrieben: der US-Lauf (build-factor-evidence.mjs) bleibt
    unberuehrt. Ohne Uhrzeit im Ergebnis: dieselben Eingaben ergeben
    dieselben Bytes.
 
    node scripts/quant/build-europe-quant.mjs [--out quant/data/product] [--now ISO] [--root .]
    ========================================================================= */
 import { createHash } from "node:crypto";
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from "node:fs";
+import { gunzipSync } from "node:zlib";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
@@ -64,7 +71,7 @@ export function compactFactors(factors) {
   const rawOf = (c) => (c.raw === null ? null : Math.round(c.raw * 1e4) / 1e4);
   const comp = (c) => [c.id, c.state === "AVAILABLE" ? [rawOf(c), c.score] : [rawOf(c), null, c.reason || "INPUT_NOT_MATERIALIZED"]];
   for (const [id, f] of Object.entries(factors)) {
-    const extra = f.template ? { template: f.template } : {};
+    const extra = f.template ? (f.cohort ? { template: f.template, cohort: f.cohort } : { template: f.template }) : {};
     out[id] = f.state === "AVAILABLE"
       ? { score: f.score, position: f.position, band: f.band, bandLabel: f.bandLabel, availableWeight: f.availableWeight, ...extra,
           components: Object.fromEntries(f.components.map(comp)) }
@@ -183,6 +190,56 @@ export function marketCapFor(fx, price, shares, reportingCurrency) {
     sharesEnd: shares.end, sharesBasis: shares.basis };
 }
 
+/* Vergleichsgruppe der Branchenvorlagen aus den US-Daten (nur lesen), genau die US-Kohorte INDUSTRY
+   (build-factor-evidence.mjs): je Vorlagenkomponente (Schluessel faktor:komponente ueber ALLE Vorlagen) die Rohwerte
+   ALLER rangierbaren US-Titel im Branchentor - auch der Titel, deren eigene Vorlage die Komponente nicht fuehrt (die
+   Nettomarge einer Bank steht in der US-Kohorte der Versicherer-Komponente netMarginTtm).
+   Quelle je Wert: die veroeffentlichte Komponente in factor-evidence-v1 (Rohwert, AVAILABLE); fuehrt die eigene Vorlage
+   die Komponente nicht, dieselbe compute() auf dem Konsumdokument (quant/data/sec/consumer/CIK<cik>.json) mit dem
+   Stichtag (dataCutoff) und Boersenwert des US-Datensatzes. Fuehrt die eigene Vorlage sie, aber ohne Wert, bleibt sie
+   leer (wie in den USA). Jede securityId einmal. Rueckgabe {peers, titles, byTemplate, asOf, recomputed}. */
+export function loadUsTemplatePeers(root, contract, { FundamentalInputs = require(join(root, "quant/engines/fundamental-inputs.js")) } = {}) {
+  const dir = join(root, "quant/data/product/factor-evidence-v1");
+  const out = { peers: {}, titles: 0, byTemplate: {}, asOf: null, recomputed: 0 };
+  if (!existsSync(dir)) return out;
+  const keys = new Set();
+  for (const section of Object.values(contract.industryTemplates || {})) {
+    if (!section || !section.factors) continue;
+    for (const [factorId, spec] of Object.entries(section.factors)) for (const c of spec.components) keys.add(factorId + ":" + c.id);
+  }
+  const fin = (v) => typeof v === "number" && Number.isFinite(v);
+  const seen = new Set();
+  for (const f of readdirSync(dir).filter((x) => /^[A-Z0-9_]{1,3}\.json\.gz$/.test(x)).sort()) {
+    const shard = JSON.parse(gunzipSync(readFileSync(join(dir, f))).toString("utf8"));
+    if (shard.asOf && (!out.asOf || shard.asOf > out.asOf)) out.asOf = shard.asOf;
+    for (const rec of Object.values(shard.securities || {})) {
+      const tpl = rec && rec.template && rec.template.id;
+      if (!tpl || seen.has(rec.securityId) || !rec.factors || !rec.factors.quality || rec.factors.quality.state === "NOT_APPLICABLE") continue;
+      const own = new Map();
+      for (const [factorId, factor] of Object.entries(rec.factors)) for (const c of factor.components || []) own.set(factorId + ":" + c.id, c);
+      let computed;
+      const values = {};
+      for (const key of keys) {
+        const c = own.get(key);
+        if (c) { if (c.state === "AVAILABLE" && fin(c.raw)) values[key] = c.raw; continue; }
+        if (computed === undefined) {
+          const path = join(root, "quant/data/sec/consumer", "CIK" + rec.cik + ".json");
+          computed = rec.cik && rec.dataCutoff && existsSync(path)
+            ? FundamentalInputs.compute(JSON.parse(readFileSync(path, "utf8")), rec.dataCutoff, fin(rec.marketCap) ? rec.marketCap : null) : null;
+        }
+        const v = computed && computed.raws ? computed.raws[key.split(":")[1]] : null;
+        if (fin(v)) { values[key] = Math.round(v * 1e6) / 1e6; out.recomputed++; }
+      }
+      if (!Object.keys(values).length) continue;
+      for (const [key, v] of Object.entries(values)) (out.peers[key] ||= []).push(v);
+      seen.add(rec.securityId);
+      out.titles++;
+      out.byTemplate[tpl] = (out.byTemplate[tpl] || 0) + 1;
+    }
+  }
+  return out;
+}
+
 /**
  * Einen Stand bauen (rein bis auf Lesen). Rueckgabe: das Artefakt-Objekt.
  */
@@ -238,7 +295,8 @@ export async function buildEuropeQuant({ root = ROOT_DEFAULT, now = new Date().t
     return { securityId: t.security.securityId, fundamentals: computed, fyBasis, template: FundamentalDoc.templateFor(doc.reportingTemplate),
       reportingTemplate: doc.reportingTemplate };
   });
-  const fundamental = EuropeQuant.rankFundamentals(records, contract);
+  const usPeers = loadUsTemplatePeers(root, contract);
+  const fundamental = EuropeQuant.rankFundamentals(records, contract, { templatePeers: usPeers.titles ? usPeers.peers : null });
   rows.forEach((r, i) => {
     const rec = records[i], f = rec.fundamentals;
     const fundamentalFactors = compactFactors(fundamental[i]);
@@ -283,6 +341,11 @@ export async function buildEuropeQuant({ root = ROOT_DEFAULT, now = new Date().t
     schema: SCHEMA, version: EuropeQuant.VERSION, population: EuropeQuant.POPULATION,
     methodology: { contract: contract.methodologyVersion, factors: EuropeQuant.FACTOR_ORDER, factorWeights: contract.factorWeights,
       normalization: "universe-only (keine Branchenklassifikation fuer Europa)",
+      templateCohort: { id: EuropeQuant.TEMPLATE_PEER_COHORT, label: "Vergleich mit Banken, Versicherern und Immobilienfirmen aus USA und Europa",
+        rule: "Vorlagenkomponenten (Qualitaet, Bewertung, Profitabilitaet der Vorlagen Banken, Versicherer, Immobilien) gemeinsam mit den US-Vorlagentiteln winsorisiert und als Mittelrang-Perzentil eingestuft; waehrungsfreie Quoten, Formeln aus fundamental-inputs.js; Wachstum und allgemeine Komponenten nur in Europa",
+        source: "quant/data/product/factor-evidence-v1 (Rohwert der Vorlagenkomponente; fuehrt die eigene Vorlage die Komponente nicht: compute() auf quant/data/sec/consumer mit Stichtag und Boersenwert des US-Datensatzes), nur lesend",
+        usAsOf: usPeers.asOf, usTitles: usPeers.titles, usByTemplate: usPeers.byTemplate, usRecomputedValues: usPeers.recomputed,
+        peerCounts: Object.fromEntries(Object.entries(usPeers.peers).map(([k, v]) => [k, v.length]).sort()) },
       priceBasis: "SPLIT_ADJUSTED_PRICE in Boersenwaehrung", highLowBasis: "CLOSE", rules: EuropeQuant.RULES,
       quantScore: { method: "vu-quant-score-1.0.0", minimumWeight: 0.6 },
       fundamentals: { source: "FISCAL_AI (discover/data/europe/fundamentals, Anzeige-Projektion)", document: FundamentalDoc.VERSION,

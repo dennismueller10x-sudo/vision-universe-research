@@ -6,6 +6,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const EQ = require('../engines/europe-quant.js');
+const FE = require('../engines/factor-evidence.js');
 const contract = JSON.parse(readFileSync(new URL('../methodology/quant-v2.json', import.meta.url), 'utf8'));
 
 /* Werktage ab 2025-01-01 als Kalender (ohne Feiertage, reicht fuer die Regeln). */
@@ -101,9 +102,14 @@ test('EQ-6 Quant Score wie in den USA (ranking-score.js): ab 60 % belegtem Gewic
   assert.equal(many[0].place, 120);
 });
 
-test('EQ-7 eigene Grundgesamtheit: Erzeuger schreibt nur nach --out und liest keine US-Faktordatei', () => {
+test('EQ-7 eigene Grundgesamtheit: Erzeuger schreibt nur nach --out; aus US-Daten liest er nur die Vorlagen-Vergleichsgruppe', () => {
   const src = readFileSync(new URL('../../scripts/quant/build-europe-quant.mjs', import.meta.url), 'utf8');
-  assert.doesNotMatch(src, /factor-evidence-v1|factors-FULL_UNIVERSE|quant\/data\/sec/);
+  assert.doesNotMatch(src, /factors-FULL_UNIVERSE/);
+  // US-Pfade nur in loadUsTemplatePeers (europe-quant-1.2.0), und nur lesend.
+  const peers = src.slice(src.indexOf('export function loadUsTemplatePeers'), src.indexOf('/**\n * Einen Stand bauen'));
+  const rest = src.replace(peers, '');
+  assert.doesNotMatch(rest.slice(rest.indexOf('export async function buildEuropeQuant')), /readFileSync\(join\(root, "quant\/data\/(sec|product\/factor-evidence)/);
+  assert.doesNotMatch(peers, /writeFileSync|rmSync|mkdirSync/);
   assert.match(src, /writeFileSync\(target/);
   assert.equal((src.match(/writeFileSync\(/g) || []).length, 1);
   assert.equal(EQ.POPULATION, 'EUROPE');
@@ -313,4 +319,61 @@ test('EQ-13 · Geschäftsjahr statt letzte zwölf Monate: Datum filed, Jahresdok
   // Workflow liest den aktuellen EZB-Stand vom Datenzweig vor dem Bau
   const wf = readFileSync(new URL('../../.github/workflows/quant-europe.yml', import.meta.url), 'utf8');
   assert.ok(wf.indexOf('seed-data-branch.sh fxReference') > 0 && wf.indexOf('seed-data-branch.sh fxReference') < wf.indexOf('name: Quant Europa erzeugen'));
+});
+
+test('EQ-14 · Branchenvorlagen gegen USA + Europa (europe-quant-1.2.0): Perzentil aus der gemeinsamen Gruppe, allgemeine Komponenten unberührt', () => {
+  const records = Array.from({ length: 240 }, (_, k) => {
+    const tpl = k < 30 ? 'Financials' : 'Standard';
+    const doc = Doc.toConsumerDoc(projection({ template: tpl, scale: 1 + k / 10 }), '2026-12-18');
+    doc.annual.stockholders_equity[0][3] = 500 + k * 3;
+    doc.ttm.net_income.v = 50 + (k * 37) % 113;
+    const f = FI.compute(doc, '2026-12-18', null);
+    f.marketCap = null; f.marketCapReason = 'NO_PIT_SHARE_COUNT';
+    return { securityId: 'eu' + k, fundamentals: f, template: Doc.templateFor(tpl) };
+  });
+  const alone = EQ.rankFundamentals(records, contract);
+  // Ohne Vergleichsgruppe: wie bisher unter 200 -> kein Perzentil.
+  assert.equal(alone[0].quality.components.find((c) => c.id === 'equityToAssets').reason, 'POPULATION_TOO_SMALL');
+  const us = Array.from({ length: 300 }, (_, i) => 0.05 + i / 1000);
+  const pooled = EQ.rankFundamentals(records, contract, { templatePeers: { 'quality:equityToAssets': us } });
+  const eq = pooled[0].quality.components.find((c) => c.id === 'equityToAssets');
+  assert.equal(eq.state, 'AVAILABLE');
+  // Perzentil = Mittelrang in der gemeinsamen, gemeinsam winsorisierten Gruppe (30 Europa + 300 USA).
+  const euRaws = records.map((r) => (r.template ? r.fundamentals.raws.equityToAssets : null)).filter((v) => v !== null);
+  const all = euRaws.concat(us), b = FE.winsorBounds(all), pct = FE.midrankPercentiles(all.map((v) => FE.clamp(v, b)), 'higher');
+  assert.equal(eq.score, Math.round(pct[0] * 100) / 100);
+  assert.equal(pooled[0].quality.cohort, EQ.TEMPLATE_PEER_COHORT);
+  assert.equal(pooled[0].growth.cohort, undefined, 'Wachstum bleibt in Europa');
+  // Allgemeine Titel: Werte byte-gleich mit und ohne Vergleichsgruppe.
+  assert.deepEqual(pooled.slice(30).map((o) => [o.quality, o.growth, o.value, o.profitability]), alone.slice(30).map((o) => [o.quality, o.growth, o.value, o.profitability]));
+});
+
+test('EQ-15 · Vergleichsgruppe aus den US-Daten: nur rangierbare Vorlagentitel, eigene Komponente aus factor-evidence, fremde per compute()', async () => {
+  const { mkdtempSync, mkdirSync, writeFileSync, rmSync } = await import('node:fs');
+  const { gzipSync } = await import('node:zlib');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+  const { loadUsTemplatePeers } = await import('../../scripts/quant/build-europe-quant.mjs');
+  const root = mkdtempSync(join(tmpdir(), 'eq15-'));
+  try {
+    mkdirSync(join(root, 'quant/data/product/factor-evidence-v1'), { recursive: true });
+    const comp = (id, raw) => ({ id, state: raw === null ? 'UNAVAILABLE' : 'AVAILABLE', raw });
+    const securities = {
+      BANK: { securityId: 'ref_BANK', cik: '1', dataCutoff: '2026-12-18', marketCap: 100, template: { id: 'BALANCE_SHEET_FINANCIAL' },
+        factors: { quality: { state: 'AVAILABLE', components: [comp('equityToAssets', 0.1), comp('roaStability5y', null)] }, value: { components: [] }, profitability: { components: [] } } },
+      GEN: { securityId: 'ref_GEN', cik: '2', dataCutoff: '2026-12-18', template: null, factors: { quality: { state: 'AVAILABLE', components: [comp('equityToAssets', 0.5)] } } },
+      PREF: { securityId: 'ref_PREF', cik: '1', template: { id: 'BALANCE_SHEET_FINANCIAL' }, factors: { quality: { state: 'NOT_APPLICABLE', components: [] } } }
+    };
+    writeFileSync(join(root, 'quant/data/product/factor-evidence-v1/BA.json.gz'), gzipSync(JSON.stringify({ asOf: '2026-12-18', securities })));
+    const calls = [];
+    const fake = { compute: (doc, cutoff, cap) => { calls.push([doc.id, cutoff, cap]); return { raws: { netMarginTtm: 0.123456789, roaStability5y: 9, equityToAssets: 9 } }; } };
+    mkdirSync(join(root, 'quant/data/sec/consumer'), { recursive: true });
+    writeFileSync(join(root, 'quant/data/sec/consumer/CIK1.json'), JSON.stringify({ id: 'doc1' }));
+    const out = loadUsTemplatePeers(root, contract, { FundamentalInputs: fake });
+    assert.equal(out.titles, 1);
+    assert.deepEqual(out.peers['quality:equityToAssets'], [0.1], 'eigene Komponente aus factor-evidence, nicht neu gerechnet');
+    assert.equal(out.peers['quality:roaStability5y'], undefined, 'eigene Komponente ohne Wert bleibt leer');
+    assert.deepEqual(out.peers['profitability:netMarginTtm'], [0.123457], 'fremde Vorlagenkomponente per compute()');
+    assert.deepEqual(calls, [['doc1', '2026-12-18', 100]]);
+  } finally { rmSync(root, { recursive: true, force: true }); }
 });

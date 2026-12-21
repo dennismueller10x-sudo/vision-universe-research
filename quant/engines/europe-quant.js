@@ -16,7 +16,9 @@
 
    WAS ANDERS IST (und deshalb benannt)
    - Eigene Grundgesamtheit EUROPE: kein europaeischer Titel aendert einen
-     US-Rang, kein US-Titel einen europaeischen. Ohne SIC-Klassifikation gibt
+     US-Rang, und ausser in den Branchenvorlagen (seit europe-quant-1.2.0:
+     Vergleichsgruppe US + Europa, siehe TEMPLATE_PEER_COHORT) kein US-Titel
+     einen europaeischen. Ohne SIC-Klassifikation gibt
      es keine Branchenstufe; normiert wird ueber das Universum (wie in den USA
      der Rueckfall, wenn eine Branche zu klein ist).
    - Gerechnet wird in der Boersenwaehrung des Titels, wie die US-Seite in
@@ -35,7 +37,8 @@
      bekannt ist. Rohwerte aus fundamental-inputs.js#compute, Normierung,
      Pflichtkomponenten und Branchenvorlagen wie in
      scripts/quant/build-factor-evidence.mjs, nur in der Grundgesamtheit
-     EUROPE und ohne Branchenstufe. Revisions ist wie in den USA
+     EUROPE und ohne Branchenstufe; Vorlagenkomponenten seit 1.2.0 gegen
+     die Vorlagentitel aus USA und Europa. Revisions ist wie in den USA
      BLOCKED_EXTERNAL. Der Quant Score ist ranking-score.js
      (vu-quant-score-1.0.0, ab 60 % belegtem Gewicht), Platz unter den
      europaeischen Titeln. Die US-Rechnung wird weder gelesen noch geaendert.
@@ -60,7 +63,7 @@
   var Series = isNode ? require("./return-series.js") : global.VUReturnSeries;
   var QuantScore = isNode ? require("./ranking-score.js") : global.VURankingScore;
 
-  var VERSION = "europe-quant-1.1.0";
+  var VERSION = "europe-quant-1.2.0";
   var POPULATION = "EUROPE";
   var FACTORS = ["momentum", "risk"];
   var RULES = Object.freeze({
@@ -310,13 +313,28 @@
     return { pct: pct, valid: valid };
   }
 
+  /* Vergleichsgruppe der Branchenvorlagen (europe-quant-1.2.0, Owner 21.12.2026 „wir dürfen keine Lücken haben"):
+     Banken, Versicherer und Immobilienfirmen Europas sind je Vorlage zu wenige fuer das Vertragsminimum von 200
+     (53 Banken, 15 Versicherer, 22 Immobilien). Die USA loesen dasselbe Problem mit EINER gemeinsamen Kohorte aller
+     Vorlagentitel (quant-v2.json industryTemplates.normalization; 130 Versicherer allein erreichten 200 nie). Europa
+     nimmt dieselbe Kohorte und legt die US-Vorlagentitel dazu: die Rohwerte der Vorlagenkomponenten sind
+     waehrungsfreie Quoten (Rendite, Quote, Rendite je Boersenwert, Jahre mit Gewinn) mit denselben Formeln
+     (fundamental-inputs.js#compute). Winsorisierung und Mittelrang-Perzentile laufen ueber die gemeinsame Gruppe
+     US + Europa; ein Perzentil wird nur fuer die europaeischen Titel gelesen. Die US-Werte werden nur gelesen
+     (quant/data/product/factor-evidence-v1, Komponente AVAILABLE mit Rohwert), kein US-Rang aendert sich.
+     Allgemeine Komponenten und Wachstum bleiben in der Grundgesamtheit EUROPE. */
+  var TEMPLATE_PEER_COHORT = "INDUSTRY_US_EUROPE";
+
   /**
    * Fundamentalfaktoren in der Grundgesamtheit EUROPE.
    * records: [{securityId, fundamentals: compute()-Ergebnis oder null, template: Vorlagen-Id oder null}]
+   * options.templatePeers: {"<factorId>:<componentId>": [Rohwerte der US-Vorlagentitel]} (optional). Ohne sie
+   * rechnen die Vorlagen nur unter den europaeischen Titeln (wie europe-quant-1.1.0).
    * Ergebnis je Record: {quality, growth, value, profitability, revisions} im Format von rankPopulation.
    */
-  function rankFundamentals(records, contract) {
+  function rankFundamentals(records, contract, options) {
     var fallback = contract.normalization.peerFallback, minimum = fallback[fallback.length - 1].minimumValidIssuers;
+    var peers = options && options.templatePeers ? options.templatePeers : null;
     var cache = {};
     function scoresFor(factorId, component, cohort) {
       var key = cohort + ":" + factorId + ":" + component.id;
@@ -328,8 +346,9 @@
         var v = r.fundamentals.raws ? r.fundamentals.raws[component.id] : null;
         return finite(v) ? v : null;
       });
-      var u = universeScores(raws, component.id, component.direction, minimum);
-      cache[key] = { raws: raws, pct: u.pct, valid: u.valid };
+      var extra = cohort === TEMPLATE_COHORT && peers ? (peers[factorId + ":" + component.id] || []).filter(finite) : [];
+      var u = universeScores(raws.concat(extra), component.id, component.direction, minimum);
+      cache[key] = { raws: raws, pct: u.pct.slice(0, raws.length), valid: u.valid, peers: extra.length };
       return cache[key];
     }
     var out = records.map(function () { return {}; });
@@ -355,6 +374,7 @@
         if (!r.fundamentals && assembled.state !== "AVAILABLE") assembled = { state: "UNAVAILABLE", reason: "FUNDAMENTALS_UNAVAILABLE", score: null, availableWeight: 0 };
         out[index][factorId] = { state: assembled.state, reason: assembled.reason, score: round(assembled.score, 2),
           availableWeight: round(assembled.availableWeight, 4), template: spec.template ? r.template : null, components: components };
+        if (spec.template && peers) out[index][factorId].cohort = TEMPLATE_PEER_COHORT;
         return assembled.state === "AVAILABLE" ? assembled.score : null;
       });
       var sorted = scores.filter(finite).sort(function (a, b) { return a - b; });
@@ -419,7 +439,7 @@
     VERSION: VERSION, POPULATION: POPULATION, FACTORS: FACTORS, RULES: RULES, REASONS: REASONS, READERS: READERS,
     barsFrom: barsFrom, assess: assess, factorRow: factorRow, rankPopulation: rankPopulation,
     FUNDAMENTAL_FACTORS: FUNDAMENTAL_FACTORS, FACTOR_ORDER: FACTOR_ORDER, NO_WINSOR: NO_WINSOR, TEMPLATE_DIRECTION: TEMPLATE_DIRECTION,
-    MARKET_CAP_DEPENDENT: MARKET_CAP_DEPENDENT, TEMPLATE_MANDATORY: TEMPLATE_MANDATORY, FACTOR_NAME: FACTOR_NAME,
+    MARKET_CAP_DEPENDENT: MARKET_CAP_DEPENDENT, TEMPLATE_MANDATORY: TEMPLATE_MANDATORY, FACTOR_NAME: FACTOR_NAME, TEMPLATE_PEER_COHORT: TEMPLATE_PEER_COHORT,
     mandatoryUnmet: mandatoryUnmet, rankFundamentals: rankFundamentals, quantScores: quantScores, scoreText: scoreText
   };
   if (isNode) module.exports = api;

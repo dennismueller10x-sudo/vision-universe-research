@@ -8,7 +8,9 @@
    (VUStockNavigator), das Profil und die Faktorzeilen der Aktienseite.
    Nur Darstellung: Werte, Plätze und Gründe kommen fertig aus
    quant/data/product/europe-quant-v1.json (scripts/quant/build-europe-quant.mjs).
-   Die Werte sind innerhalb der Region EUROPE gerechnet, nicht gegen US-Aktien.
+   Die Werte sind innerhalb der Region EUROPE gerechnet, nicht gegen US-Aktien. Ausnahme (europe-quant-1.2.0): die
+   Bausteine der Branchenvorlagen (Banken, Versicherer, Immobilien) im Vergleich mit den Vorlagentiteln aus USA und
+   Europa; der Faktor sagt das an (templateText).
    ========================================================================= */
 (function (global) {
   "use strict";
@@ -30,6 +32,14 @@
     revisions: "Veränderung der Analystenschätzungen. Dafür liegen weder für US- noch für europäische Aktien Daten vor."
   };
   var TEMPLATE = { BALANCE_SHEET_FINANCIAL: "Vorlage Banken und Finanzdienstleister", INSURANCE_CARRIER: "Vorlage Versicherer", REAL_ESTATE_TRUST: "Vorlage Immobilien" };
+  /* europe-quant-1.2.0: Vorlagenkomponenten gegen die Vorlagentitel aus USA und Europa (Kohorte INDUSTRY_US_EUROPE). */
+  var PEERS = { BALANCE_SHEET_FINANCIAL: "Banken und Finanzdienstleistern", INSURANCE_CARRIER: "Versicherern", REAL_ESTATE_TRUST: "Immobilienfirmen" };
+  function templateText(f) {
+    var base = TEMPLATE[f.template] || f.template;
+    if (f.cohort !== "INDUSTRY_US_EUROPE") return base;
+    return base + ": Vergleich mit " + (PEERS[f.template] || "Branchenwerten") + " aus USA und Europa. Weil es in Europa zu wenige Vergleichswerte gibt (unter 200), " +
+      "stuft Quant die Bausteine dieser Vorlage gemeinsam mit den Banken, Versicherern und Immobilienfirmen der USA ein – dieselben Formeln, Quoten ohne Währung.";
+  }
   var MISSING = { INPUT_NOT_MATERIALIZED: "fehlt in den Geschäftszahlen", NO_PIT_SHARE_COUNT: "ohne Börsenwert (keine ausstehende Aktienzahl)",
     NO_SHARE_COUNT: "ohne Börsenwert (keine Aktienzahl im Geschäftsjahr)", NO_PRICE: "ohne Börsenwert (kein Schlusskurs)",
     FX_UNAVAILABLE: "ohne Börsenwert (kein Wechselkurs der EZB)", NO_REPORTING_CURRENCY: "ohne Börsenwert (Berichtswährung unbekannt)",
@@ -143,7 +153,7 @@
       el("i", { class: "qv2-chev", "aria-hidden": "true" })
     ]));
     var body = el("div", { class: "qx-factor-body" }, [el("p", { class: "dx-bewertung-erklaerung", text: NOTE[id] }),
-      f && f.template ? el("p", { class: "qx-small", text: TEMPLATE[f.template] || f.template }) : null]);
+      f && f.template ? el("p", { class: "qx-small", dataset: { cohort: f.cohort || "EUROPE" }, text: templateText(f) }) : null]);
     var parts = f ? Object.keys(f.components || {}) : [];
     if (parts.length) {
       body.append(el("h3", { class: "qx-sub", text: "Woraus der Wert besteht" }));
@@ -193,6 +203,10 @@
       ["Börsenwert", mc ? num(mc.value / 1e9, 1) + " Mrd. " + (mc.currency === "EUR" ? "€" : mc.currency) + " (letzter Schluss × verwässerte Aktienzahl Geschäftsjahr " + mc.sharesFy + ")"
         : fu && fu.marketCapReason ? (MISSING[fu.marketCapReason] || "nicht verfügbar").replace(/^ohne Börsenwert \((.*)\)$/, "nicht verfügbar: $1") : "–"]
     ].reduce(function (a, p, i) { if (i) a.push(document.createTextNode(" · ")); a.push(document.createTextNode(p[0] + " "), el("b", { text: p[1] })); return a; }, [])));
+    var tplFactor = ["quality", "value", "profitability"].map(function (k) { return f[k]; }).filter(function (x) { return x && x.cohort === "INDUSTRY_US_EUROPE"; })[0];
+    if (tplFactor) root.append(el("p", { class: "qx-small qx-template-cohort", text: "Vergleich mit " + (PEERS[tplFactor.template] || "Branchenwerten") +
+      " aus USA und Europa: Qualität, Bewertung und Profitabilität dieser Aktie sind mit der " + (TEMPLATE[tplFactor.template] || "Branchenvorlage") +
+      " gerechnet und gegen die Titel derselben Vorlagen aus USA und Europa eingestuft (in Europa allein zu wenige Vergleichswerte). Wachstum, Momentum und Risiko sowie Platz und Quant Score bleiben innerhalb Europas." }));
     if (fyParts.length) root.append(el("p", { class: "qx-small", text: FY_LABEL + ": " + fyParts.map(function (cid) { return PART[cid] || cid; }).join(", ") +
       " aus dem Geschäftsjahr bis " + day(fyb.fiscalYearEnd) + " – für diese Werte fehlen Zahlen der letzten zwölf Monate." }));
     root.append(el("p", { class: "qx-small", text: ASSUMPTION }),
