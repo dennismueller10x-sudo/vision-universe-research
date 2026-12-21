@@ -28,10 +28,30 @@ den Stand nennen („Schlusskurs vom …“) und die nächsten Termine. Grundlag
 1. **Repo und Zweig.** Auf dem neuesten `main` arbeiten: `git fetch origin main` und den Arbeitszweig der Sitzung neu von
    `origin/main` anlegen (`git checkout -B <zweig> origin/main`). Lehnt der Push danach ab, weil auf dem Remote-Zweig noch
    der gestrige, schon gemergte Stand liegt: `git merge -s ours origin/<zweig>` und normal pushen, nie Force-Push. Läuft schon ein Insights-PR oder steht der Artikel dieses Laufs (Früh oder Mittag) für heute schon in `insights/artikel.json`: nichts tun.
-2. **Themen wählen.** Zwei Quellen für Kandidaten, in dieser Reihenfolge:
+2. **Europa-Rotation zuerst prüfen (21.12.2026: etwa jeder dritte Artikel über eine deutsche oder europäische Aktie).**
+   `node products/insights/themen.mjs --rotation` sagt, ob dieser Lauf ein **Europa-Lauf** ist (keiner der letzten zwei
+   Artikel hatte eine Europa-Aktie). Dann ist der Hauptwert eine europäische Aktie, **DAX und MDAX bevorzugt**, sonst
+   TecDAX oder ein Leitindex (EURO STOXX 50, CAC 40, SMI …); Rubrik und Uhrzeit bleiben die des Laufs (Frühlauf: großer
+   Wert, z. B. ein DAX-Wert mit Nachricht seit dem letzten Xetra-Schluss; Mittag: Nebenwert oder Zukunftsthema mit
+   MDAX-/TecDAX-Wert; Nachmittag/Abend: großer Wert mit Tagesnachricht). Das gilt auch, wenn der Auftrag des Laufs
+   „aus der US-Sitzung“ sagt: der Anlass ist dann die Xetra- bzw. Heimatbörsen-Sitzung. Kandidaten:
+   `node products/insights/themen.mjs --europa` (DAX/MDAX zuerst) und Nachrichten des Tages (Ad-hoc-Mitteilungen,
+   Quartalszahlen, Hauptversammlungen, Übernahmen; Quellen zuerst Investor-Relations-Seite und Pflichtmitteilungen, dann
+   Handelsblatt, FAZ, Reuters, Bloomberg). Findet sich nach sechs geprüften Europa-Kandidaten keiner mit drei Quellen,
+   darf der Lauf einen US-Wert nehmen; dann ist der nächste Lauf wieder ein Europa-Lauf.
+   **Europa-Regeln:** `ticker` mit Börsensuffix wie im Europa-Universum (`SAP.DE`, `ALV.DE`, `AIR.PA`, `NESN.SW`);
+   `snapshot.mjs` friert Kurs in Euro, Fiscal.ai-Zahlen und den DAX-Vergleich ein (HANDBUCH §8). Beträge in Euro, keine
+   Dollarumrechnung im Text. 13F-Fondsdaten gibt es für Europa nicht, also keine Fondsabsätze. `screens.mjs` nimmt
+   App-Screens nur auf, wenn die Aktienseite die Europa-Aktie zeigt; sonst bleibt der Artikel ohne App-Screens dieser Aktie
+   (Test IN-7 lässt das für `region: EUROPE` zu). `themen`: ein bis zwei passende Themenwelten in normaler Schreibweise
+   (z. B. „Software & Cloud“, „Rüstung & Verteidigung“). Die Datenbox nennt „Geschäftszahlen von Fiscal.ai“; den Bezug
+   auf SEC-Meldungen im Text weglassen. Recherchierter Hintergrund steht oft schon im Reel-Inhalt
+   `aktie/reel-content/europa/<Kürzel>.json` (Sparten, Belege).
+2b. **Themen wählen.** Zwei Quellen für Kandidaten, in dieser Reihenfolge:
    - **Nachrichten des Tages:** Quartalszahlen von gestern Abend und heute früh, Übernahmen, Zulassungen, Gerichts- und
      Politikentscheidungen, Ausblicke (Websuche „earnings today“, „stock movers today“, Wirtschaftskalender).
-   - **Unsere Daten:** `node products/insights/themen.mjs` (größte Tagesbewegungen, groß und Nebenwerte).
+   - **Unsere Daten:** `node products/insights/themen.mjs` (größte Tagesbewegungen, groß und Nebenwerte; mit `--europa`
+     zusätzlich DAX, MDAX, TecDAX und Leitindizes).
    - **Was gesucht wird:** der Search-Console-Bericht (täglich 02:23 UTC, 03:23 Uhr Berlin, intern im Datenzweig):
      `git fetch -q origin data/live && git show origin/data/live:seo/search-console/latest.json`. Er nennt je Artikel
      Klicks, Impressionen, Position, die Suchbegriffe und den Indexierungsstand. Nutzen: Themen, nach denen Leser schon
