@@ -91,6 +91,8 @@ const round = (x) => Number(x.toFixed(x < 1 ? 6 : 4));
  *  Der naechste Lauf traegt sie einmal nach (fill.recordedFailedRuns). Nur Zaehlungen. */
 export const UNRECORDED_FAILED_RUNS = Object.freeze([
   Object.freeze({ runId: "50644541690", at: "2026-12-20T15:33:56Z", mode: "incremental", credits: 277, failure: "BLOCKED_SHARE_LIMIT_EXCEEDED:125>37" }),
+  // Abruf erfolgreich (191 Fuell- und 5 Preisweg-Credits), die Pruefung gegen die Uhr scheiterte am Test, nichts committet.
+  Object.freeze({ runId: "50874077643", at: "2026-12-21T19:17:25Z", mode: "incremental", credits: 196, failure: "VERIFY_FAILED_AFTER_FETCH" }),
 ]);
 const bump = (o, k, n = 1) => { o[k] = (o[k] || 0) + n; return o; };
 
@@ -160,7 +162,7 @@ export function bridgeGap(gap, ctx) {
   const refuseAll = (reason) => { res.refused[reason] = days; return res; };
   if (!gap.sourceBreak) return refuseAll("NOT_A_SOURCE_GAP");
   if (ctx.annotated && ctx.annotated.has(gap.b[0])) return refuseAll("NON_GAP_BREAK");
-  if (days > RULES.maxGapSessions) return refuseAll("GAP_TOO_LONG");
+  if (days > (ctx.maxGapSessions ?? RULES.maxGapSessions)) return refuseAll("GAP_TOO_LONG");
   const fa = ctx.fiscal.get(gap.a[0]), fb = ctx.fiscal.get(gap.b[0]);
   if (!(fa > 0) || !(fb > 0)) return refuseAll("ANCHOR_MISSING_IN_FISCAL");
   const rA = gap.a[1] / fa, rB = gap.b[1] / fb;
@@ -266,7 +268,15 @@ export function assertOnlyAdded(before, after, filledDates, id = "") {
 /** calendarSha: Map MIC -> Kalender-Hash, den die neuen Fenster binden (calendarBinding; Standard der aktuelle Regel-Hash).
  *  Ein Titel, dessen Neubau scheitert, bleibt unveraendert (failed); ein Titel, den die Fuellung sperren wuerde, steht in
  *  harmed (der Aufrufer laesst ihn weg und mergt neu); die 5-%-Grenze meldet failure statt zu werfen. */
-export function mergeFill({ baseline, fills, now, calendarSha = null }) {
+/** Quelle der Fuellung: Standard Fiscal (dieser Erzeuger); scripts/marketstack/europe-gap-venue-fill.mjs uebergibt
+ *  die Marketstack-Quelle (Wiederabruf und Ersatzplatz). provFill(alt, Tage, plan, Punkte) baut provenance.fill. */
+export const FISCAL_FILL_SOURCE = Object.freeze({
+  meta: (now) => ({ kind: "FISCAL_CLOSE_GAP_FILL", version: VERSION, provider: "FISCAL_AI", via: "FIRECRAWL_ALEXANDRIA", method: "RATIO_BRIDGED_CLOSE", closeOnly: true, evaluatedAt: now }),
+  evidence: (plan) => ({ version: VERSION, provider: "FISCAL_AI", companyKey: plan.companyKey, fiscalResponseSha256: plan.fiscalResponseSha256, filledDatesSha256: hash(plan.filledDates), rules: RULES }),
+  // Ein frueherer Marketstack-Eintrag (Ersatzplatz) bleibt erhalten; die Tage stehen weiter in dates.
+  provFill: (old, dates, plan, points, meta) => ({ ...(old?.marketstack ? { marketstack: old.marketstack } : {}), ...meta, rightsRef: "core/rights/fiscal-display.json", dates }),
+});
+export function mergeFill({ baseline, fills, now, calendarSha = null, source = FISCAL_FILL_SOURCE }) {
   const catalog = structuredClone(baseline.catalog);
   const files = { series: new Map(), long: new Map() }, rows = [], failed = new Map();
   const pristine = new Map(baseline.catalog.securities.map((s, i) => [s.securityId, i]));
@@ -279,8 +289,8 @@ export function mergeFill({ baseline, fills, now, calendarSha = null }) {
     const lastDate = points.at(-1)[0];
     if (lastDate !== long.points.at(-1)[0] || points[0][0] !== long.points[0][0]) throw Error("FILL_CHANGED_SERIES_ENDS:" + s.securityId);
     assertOnlyAdded(long.points, points, plan.filledDates, s.securityId);
-    const evidence = { version: VERSION, provider: "FISCAL_AI", companyKey: plan.companyKey, fiscalResponseSha256: plan.fiscalResponseSha256, filledDatesSha256: hash(plan.filledDates), rules: RULES };
-    const fillMeta = { kind: "FISCAL_CLOSE_GAP_FILL", version: VERSION, provider: "FISCAL_AI", via: "FIRECRAWL_ALEXANDRIA", method: "RATIO_BRIDGED_CLOSE", closeOnly: true, evaluatedAt: now };
+    const evidence = source.evidence(plan);
+    const fillMeta = source.meta(now);
     const sourceInputSha256 = hash({ previous: maxOld.sourceInputSha256, fill: evidence });
     const maxPatch = { pointsSha256: hash(points), segmentsSha256: hash(segments), observationCount: points.length, sourceInputSha256 };
     const maxProof = { ...maxOld, ...maxPatch, fill: { ...fillMeta, filled: plan.filledDates.length } };
@@ -311,9 +321,9 @@ export function mergeFill({ baseline, fills, now, calendarSha = null }) {
       price: { value: w1._window.points.at(-1)[1] }, priceSeries: { points: w1._window.points }, visualQualityStatus: w1._q.visualQualityStatus,
       logoQuality: s.logo?.status === "LOGO_SUSPECT" ? "LOGO_FALLBACK" : s.logo?.status, performanceComparable: w1._segments.length === 1, cardFundamentals: s.cardFundamentals };
     if (s.homeCardQuality) s.homeCardQuality = Home.homeCardQuality(card);
-    const prov = (p, ev, dates) => ({ ...p, evidenceRef: ev, sourceInputSha256, fill: { ...fillMeta, rightsRef: "core/rights/fiscal-display.json", dates } });
-    files.series.set(s.securityId, { ...one, points: shortPoints, segments: shortSegments, provenance: prov(one.provenance, shortProof.evidenceRef.sha256, mergeDates(one.provenance?.fill?.dates, shortFilled, shortPoints)) });
-    files.long.set(s.securityId, { ...long, points, segments, provenance: prov(long.provenance, maxProof.evidenceRef.sha256, mergeDates(long.provenance?.fill?.dates, plan.filledDates, points)) });
+    const prov = (p, ev, dates, pts) => ({ ...p, evidenceRef: ev, sourceInputSha256, fill: source.provFill(p?.fill, dates, plan, pts, fillMeta) });
+    files.series.set(s.securityId, { ...one, points: shortPoints, segments: shortSegments, provenance: prov(one.provenance, shortProof.evidenceRef.sha256, mergeDates(one.provenance?.fill?.dates, shortFilled, shortPoints), shortPoints) });
+    files.long.set(s.securityId, { ...long, points, segments, provenance: prov(long.provenance, maxProof.evidenceRef.sha256, mergeDates(long.provenance?.fill?.dates, plan.filledDates, points), points) });
     rows.push({ securityId: s.securityId, filled: plan.filledDates.length, filled1Y: shortFilled.length,
       before: { segments1Y: oldDisplay["1Y"].segmentStartDates.length, missingRatio1Y: oldDisplay["1Y"].missingRatio, status1Y: oldDisplay["1Y"].chartStatus },
       after: { segments1Y: w1.segmentStartDates.length, missingRatio1Y: w1.missingRatio, status1Y: w1.chartStatus, missingRatioMax: wMax.missingRatio, statusMax: wMax.chartStatus } });
@@ -403,7 +413,8 @@ export function contractWindow(old, fresh, oldPoints, filledDates, proof, identi
 }
 
 /** Schreibt die neue Projektion in das Erzeuger-Verzeichnis (gleiche Huellen wie der Tagesrefresh). */
-export async function writeFill({ root, out, baseline, merged, fillState, now }) {
+/** stateKey: Feld des Manifests fuer den Laufstand (Fiscal: fill; Marketstack-Ersatzplatz: marketstackFill). */
+export async function writeFill({ root, out, baseline, merged, fillState, now, stateKey = "fill" }) {
   const output = resolve(out);
   if (output.startsWith(resolve(root) + "/") && output !== resolve(root, OUT_REL)) throw Error("OWNED_OUTPUT_PATH_REQUIRED");
   const manifest = structuredClone(baseline.manifest);
@@ -418,7 +429,7 @@ export async function writeFill({ root, out, baseline, merged, fillState, now })
   manifest.catalog = await emit("catalog.json", merged.catalog);
   manifest.generatedAt = now;
   manifest.publication = merged.publication;
-  manifest.fill = fillState;
+  manifest[stateKey] = fillState;
   Isolation.verify(manifest, merged.catalog, sha);
   await emit("manifest.json", manifest);
   return manifest;

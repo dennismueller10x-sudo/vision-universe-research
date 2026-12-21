@@ -113,5 +113,25 @@ Aufbau, Ton und Länge: `aktie/reel-content/AMZN.json`. Regeln: `docs/publishing
    www.visionuniverse.de zeigt diese beiden Reels mit demselben Player (`landing/web/reel/`, Test `core/tests/www-reels.test.mjs`).
 7. **Veröffentlichen.** Ein Commit, ein PR „Reel-Inhalte: <Ticker …>“, Label `merge-bereit`.
 
+## Europa (deutsche und europäische Aktien, 21.12.2026)
+
+- **Datei und Kennung:** `aktie/reel-content/europa/<Kürzel>.json`, Kürzel mit Börsensuffix wie im Europa-Universum, in Insights
+  und der Watchlist (`SAP.DE`, `ALV.DE`, `AIR.PA`), dazu `"securityId"` aus `discover/data/europe/catalog.json` (`ref_SAP_DE_XETR`).
+- **Wählen:** `node products/aktie/producer/reel-europa.mjs --plan --n <Anzahl>` (DAX zuerst, dann MDAX, TecDAX, SDAX,
+  EURO STOXX 50, je Gruppe nach Börsenwert). Aktualisieren: `reel-europa.mjs --veraltet` (steht auch in
+  `reel-queue.mjs --veraltet --json` unter `europa`).
+- **Quellen statt SEC:** Geschäftsbericht bzw. Ergebnis-Mitteilung zum Geschäftsjahr (Sparten), jüngste Quartalsmitteilung bzw.
+  Halbjahresbericht (Datenstand), Ad-hoc-Mitteilungen seit dem Jahresbericht (für `zuletzt`); alles von der Investor-Relations-Seite.
+  `datenstand` = Periodenende des jüngsten gelesenen Berichts (Quartal, Halbjahr oder Geschäftsjahr).
+- **Vollständig wie US (Owner 21.12.2026):** Europa wird behandelt wie eine neu aufgenommene US-Aktie, ohne Sonderregeln.
+  `geschaeft`, `segmente`, `burggraben` und `zuletzt` sind Pflicht (`--check` meldet fehlende Felder). Liegen nur
+  Neunmonatszahlen vor, nimm für die Sparten das letzte volle Geschäftsjahr.
+- **Währung:** `segmente.einheit` in der Berichtswährung: „Mrd. €“ oder „Mio. €“, bei Dollar-Berichtern (z. B. QIAGEN) „Mrd. $“.
+  Die Sparten-Summe muss zum Konzernumsatz der Europa-Aktiendatei passen (Fiscal.ai, ±2 % wie US); bei Banken und Versicherern
+  (Erträge, Beiträge statt Umsatz) und bei Sparten vor Konsolidierung stattdessen `segmente.ohneSummenabgleich` mit einem Satz Grund. Sparten-Gewinn nur, wenn die Firma ihn je Sparte nennt (z. B. bereinigtes EBIT/EBITDA; im Text so benennen).
+- **Prüfen:** `node products/aktie/producer/reel-europa.mjs --check <Kürzel …>`, dann `--index`, dann
+  `node --test products/aktie/tests/reel-europa.test.mjs products/aktie/tests/reel.test.mjs`. Die US-Werkzeuge (`reel-check`,
+  `reel-fakten`, `reel-klassen`, `build-reel-index`) gelten für Europa nicht.
+
 Nicht nehmen: Zahlen, die nur ein Dritter nennt; Vorwürfe gegen Personen; alles, was sich nicht belegen lässt. Lieber eine
 Szene weniger (Feld weglassen) als eine unbelegte Zahl.
