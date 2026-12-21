@@ -852,7 +852,8 @@ jobs:
                         quant/engines/technical/timeframe.js quant/engines/technical/canonical-bars.js quant/engines/hash.js quant/engines/corporate-action-evidence.js \
                         scripts/technical/lib scripts/technical/build-technical-intelligence.mjs \
                         quant/data/technical-intelligence/evidence quant/data/technical-intelligence/elliott-validation \
-                        quant/methodology/technical-method-evidence.json quant/data/market/security-master/eligibility.json; do echo "$p $(git rev-parse "HEAD:$p")"; done | sha256sum | cut -c1-32)
+                        quant/methodology/technical-method-evidence.json quant/data/market/security-master/eligibility.json \
+                        discover/data/europe core/europe-analysis-input.js core/europe-exchange-calendar.js; do echo "$p $(git rev-parse "HEAD:$p")"; done | sha256sum | cut -c1-32)
           OLD=$(node -e 'try{console.log(require("./'"$V3"'/build-inputs.json").fingerprint||"")}catch(e){console.log("")}')
           echo "fp=$FP" >> "$GITHUB_OUTPUT"
           echo "Eingaben: $FP · zuletzt gebaut: ${OLD:-nie}"
@@ -863,10 +864,11 @@ jobs:
             echo "noop=false" >> "$GITHUB_OUTPUT"
           fi
 
-      # Leitmaerkte fuer Elliott (Elliott-Neustart Schritt 2): aktuelle Multi-Asset-Reihen aus dem Datenzweig (marketPulse)
-      - name: Datenzweig in den Arbeitsbaum (Multi-Asset)
+      # Leitmaerkte fuer Elliott (Elliott-Neustart Schritt 2): aktuelle Multi-Asset-Reihen aus dem Datenzweig (marketPulse).
+      # Europa-Aktien fuer Elliott (Owner 20.12.2026): EZB-Referenzkurse (fxReference) fuer die Euro-Umrechnung von GBX, CHF, SEK, DKK, NOK.
+      - name: Datenzweig in den Arbeitsbaum (Multi-Asset, EZB-Kurse)
         if: steps.inputs.outputs.noop != 'true'
-        run: scripts/ci/seed-data-branch.sh marketPulse
+        run: scripts/ci/seed-data-branch.sh marketPulse,fxReference
 
       - name: Chartbild-Daten bauen
         if: steps.inputs.outputs.noop != 'true'

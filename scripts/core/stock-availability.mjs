@@ -9,7 +9,10 @@
      discover EUROPE  europe/catalog.json       UND  europe/manifest.json#series  (Detail = Katalog + Kursreihe)
      quant            product/universe-list-v1.json.gz entries[].s               (Aktienliste der Quant-Seite)
      technik/elliott  technical-intelligence/v3/index.json.gz rows[].t           (Chartbild /elliott/#/<T>)
+     technik/elliott EUROPE  technical-intelligence/v3/europe/index.json rows[].t  (Chartbild /elliott/#/EUROPE/<securityId>)
      technical        technical/data/screener-v1.json cols.s                      (Chart Studio /technical/#/chart/<T>)
+     technical EUROPE europe/manifest.json#history.MAX bzw. #series UND Tor core/europe-analysis-input.js#daily = READY
+                      (Chart Studio /technical/#/chart/EUROPE/<securityId> rechnet im Browser aus genau dieser Reihe)
      supertrader      (data/build.json slices.stock  ODER  data/sf-candidates/ticker/*.json views[].ticker)
                       UND  stock/<SYM>/index.html                                  (Seite und Daten)
      fundamental      fundamental/index.html  UND  discover stocks/US_REAL/<SYM>.json fundamentals.available
@@ -23,6 +26,7 @@ import {join,resolve} from 'node:path';
 import {gunzipSync} from 'node:zlib';
 import {createRequire} from 'node:module';
 import {pathToFileURL} from 'node:url';
+import {fxLayer} from '../technical/lib/ti-europe.mjs';
 
 const require=createRequire(import.meta.url);
 const SC=require('../../core/stock-context.js');
@@ -57,9 +61,35 @@ export function collectEvidence(root){
   const keys=idx.rows.map(r=>r.t).filter(s=>valid(()=>SC.fromUs(s)));
   put('technik','US',keys);put('elliott','US',keys);
  });
+ tryModule('technik.EUROPE',()=>{
+  /* Der Europa-Index entsteht mit dem naechsten Chartbild-Lauf (pipeline-daily.yml); bis dahin fehlt die Region: "unknown", kein Befund. */
+  if(!existsSync(join(root,'quant/data/technical-intelligence/v3/europe/index.json')))return;
+  const idx=readJson(root,'quant/data/technical-intelligence/v3/europe/index.json');if(!Array.isArray(idx.rows))throw Error('TECHNICAL_EUROPE_INDEX_INVALID');
+  const keys=idx.rows.map(r=>r.t).filter(id=>valid(()=>SC.fromEurope({securityId:id})));
+  put('technik','EUROPE',keys);put('elliott','EUROPE',keys);
+ });
  tryModule('technical.US',()=>{
   const ds=readJson(root,'technical/data/screener-v1.json');if(!ds||!ds.cols||!Array.isArray(ds.cols.s))throw Error('TECHNICAL_SCREENER_MISSING');
   put('technical','US',ds.cols.s.filter(s=>valid(()=>SC.fromUs(s))));
+ });
+ tryModule('technical.EUROPE',()=>{
+  const man=readJson(root,'discover/data/europe/manifest.json');if(!man||!man.series)throw Error('EUROPE_SOURCES_MISSING');
+  const EAI=require('../../core/europe-analysis-input.js');
+  /* Euro wie im Browser ueber den FX-Layer (EZB-Reihen dieser Auslieferung); ohne Kurs (z. B. NOK) zeigt die Seite FX_UNAVAILABLE. */
+  const fx=fxLayer(root);
+  const keys=[];
+  for(const id of Object.keys(man.series)){
+   if(!valid(()=>SC.fromEurope({securityId:id})))continue;
+   const bind=(man.history&&man.history[id]&&man.history[id].MAX)||man.series[id];
+   const rel=bind&&typeof bind.url==='string'&&bind.url.startsWith('/discover/data/europe/')?bind.url.slice(1):null;
+   const series=rel?readJson(root,rel):null;
+   if(!series||!Array.isArray(series.points))continue;
+   const cur=String(series.quoteUnit||series.currency||'').toUpperCase();
+   let s=series;
+   if(cur!=='EUR'){const c=fx?fx.regionSeries(series.points,cur,'EUROPE'):null;if(!c||!c.available||!Array.isArray(c.points)||c.points.length!==series.points.length)continue;s=Object.assign({},series,{points:c.points});}
+   if(EAI.daily(s,{securityId:id,blocked:EAI.blockedReason(man,id)}).status==='READY')keys.push(id);
+  }
+  put('technical','EUROPE',keys);
  });
  tryModule('supertrader.US',()=>{
   const build=readJson(root,'supertrader/data/build.json');if(!build||!build.slices||!Array.isArray(build.slices.stock))throw Error('SUPERTRADER_BUILD_MISSING');
