@@ -6,7 +6,9 @@
 
   /* Europa (19.12.2026): einzelne fehlende Handelstage sind mit umgerechneten Schlusskursen einer zweiten Quelle ergänzt (provenance.fill, nur Schlusskurs).
      Die Quelle wird nicht genannt (core/rights/fiscal-display.json: keine Namensnennung nötig). */
-  function europeFillNote(fill) {
+  /* Zweiter Preisweg (20.12.2026): liefert der Hauptanbieter eine Aktie nicht, stammt die ganze Reihe aus der zweiten Quelle (priceBasis FISCAL_ADJUSTED_CLOSE). */
+  function europeFillNote(fill, basis) {
+    if (basis === "FISCAL_ADJUSTED_CLOSE") return " Der Hauptanbieter liefert diese Aktie noch nicht; die ganze Kursreihe stammt deshalb aus einer zweiten Quelle, nur mit Schlusskursen, ohne Hoch und Tief.";
     var n = fill && fill.closeOnly === true && fill.count > 0 ? fill.count : 0;
     if (!n) return " Lücken in der Kursreihe bleiben offen.";
     return (n === 1 ? " An einem Handelstag ist ein fehlender Schlusskurs mit einem umgerechneten Kurs einer zweiten Quelle ergänzt; für diesen Tag gibt es"
@@ -69,7 +71,7 @@
       if (head && head.others && (titel || detail.region === "EUROPE")) { /* Europa (Prüfung 29.11.2026): ohne .dv3-titel lag der Block am Ende von <main>, am Handy ohne Seitenrand. */
         head.others.place(page);
         if (titel && asOf) page.appendChild(node("p", "dv2-endnote", "Tagesschlusskurse, " + (detail.region === "EUROPE" ? (detail.basisLabel || "unbereinigt") : "split-bereinigt") + ". Kursreihe bis " + asOf.slice(8, 10) + "." + asOf.slice(5, 7) + "." + asOf.slice(0, 4) + "." +
-          (detail.region === "EUROPE" ? europeFillNote(detail.closeFill) : "")));
+          (detail.region === "EUROPE" ? europeFillNote(detail.closeFill, detail.priceBasis) : "")));
       }
       /* app.js und ui/europe.js setzen den Watchlist-Knopf nach dem Zeichnen vor die Seite: in den Kopf holen. */
       Promise.resolve().then(function () {
@@ -277,11 +279,13 @@
 
 
 
-  function compactMoney(value, when) {
+  /* Europa (20.12.2026): der Boersenwert steht in der Kurswaehrung (valuation.marketCap.currency, z. B. GBP, CHF) und
+     wird immer in Euro gezeigt (Registry.displayCurrencyForRegion). Ohne Angabe wie bisher Dollar. */
+  function compactMoney(value, when, native, region) {
     var L = (typeof VUFx !== "undefined" && VUFx) ? VUFx.layer : null;
-    var cur = "USD";
+    var cur = native || "USD";
     if (L && when) {
-      var m = L.money(value, "USD", when, "MARKET_PRICE");
+      var m = L.money(value, cur, when, "MARKET_PRICE", region === "EUROPE" ? { displayCurrency: "EUR" } : undefined);
       if (m && m.conversionAvailable && m.display && Number.isFinite(m.display.value)) {
         value = m.display.value;
         cur = m.display.currency;
@@ -310,7 +314,7 @@
     }
     if (valuation.marketCap && Number.isFinite(valuation.marketCap.value))
       cards.push({ label: "Marktkapitalisierung",
-                   text: compactMoney(valuation.marketCap.value, (detail && detail.asOf) || null),
+                   text: compactMoney(valuation.marketCap.value, (detail && detail.asOf) || null, valuation.marketCap.currency || null, detail && detail.region),
                    note: "Kurs × ausgegebene Aktien" });
     if (valuation.pe) add("KGV", valuation.pe.value, "Kurs ÷ Gewinn je Aktie · " + valuation.pe.basis);
     if (valuation.ps) add("KUV", valuation.ps.value, "Marktwert ÷ Umsatz · " + valuation.ps.basis);

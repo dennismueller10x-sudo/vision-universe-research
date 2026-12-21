@@ -103,7 +103,8 @@ test('ED7 ergänzte Schlusskurse (provenance.fill): Anzahl nur für Tage in der 
   assert.equal(E.enrich(s,{}).closeFill.count,1,'zweites enrich (Geschäftszahlen) behält die Kennzeichnung');
   const page=readFileSync(new URL('../detail.js',import.meta.url),'utf8');
   assert.doesNotMatch(page,/es wird nichts aufgefüllt/);
-  assert.match(page,/europeFillNote\(detail\.closeFill\)/);
+  assert.match(page,/europeFillNote\(detail\.closeFill, detail\.priceBasis\)/);
+  assert.match(page,/die ganze Kursreihe stammt deshalb aus einer zweiten Quelle, nur mit Schlusskursen, ohne Hoch und Tief/,"zweiter Preisweg: ganze Reihe aus der zweiten Quelle, ohne Quellennamen");
   assert.match(page,/ohne Hoch und Tief/);
   assert.doesNotMatch(page,/Fiscal/);
 });
@@ -116,6 +117,11 @@ test('ED8 Bewertung zum aktuellen Schluss: KGV, KUV, Börsenwert und Stufe neu, 
   assert.equal(fund.valuation.pe.value,20,'Eingabe unverändert');
   assert.equal(E.repriceValuation(fund,{value:100,date:'2026-12-18'},{value:130,date:'2026-12-18'}),fund,'gleicher Tag: unverändert');
   assert.equal(E.repriceValuation(fund,{value:100,date:'2026-12-18',currency:'EUR'},{value:130,date:'2026-12-21',currency:'CHF'}),fund,'andere Währung: unverändert');
+  /* London (20.12.2026): Börsenwert in GBP, Schluss in GBX (Pence); Bericht in USD, KGV mit Wechselkurs. Nur das Verhältnis zählt. */
+  const lon={valuation:{available:true,price:136.52,marketCap:{value:136.52*1.55e9,shares:1.55e9,currency:'GBP'},pe:{value:25,eps:136.52/25},fx:{from:'USD',to:'GBP',rate:0.75}}};
+  const l=E.repriceValuation(lon,{value:13652,date:'2026-12-18',currency:'GBX'},{value:14000,date:'2026-12-21',currency:'GBX'}).valuation;
+  assert.ok(Math.abs(l.marketCap.value-140*1.55e9)<2,'Aktien × 140 GBP, nicht × 14 000 Pence');
+  assert.ok(Math.abs(l.pe.value-25*14000/13652)<1e-9);
 });
 
 test('ED9 „Ebenfalls im <Index>“: Logo über logoKey der Karte, ohne logoKey Kürzel-Kachel ohne Logoabruf',()=>{

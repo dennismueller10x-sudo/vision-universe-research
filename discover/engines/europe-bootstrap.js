@@ -73,7 +73,7 @@
         let catalog=await read(manifest.catalog);
         validateCatalog(manifest,catalog);
         await loadScript('/core/identity.js');await loadScript('/core/client.js');
-        await loadScript('/core/europe-discover-eligibility.js');await loadScript('/core/europe-session-proof.js');await loadScript('/core/europe-market-data.js');
+        await loadScript('/core/europe-discover-eligibility.js');await loadScript('/core/europe-session-proof.js');await loadScript('/quant/engines/return-series.js');await loadScript('/core/europe-price-adjustment.js');await loadScript('/core/europe-market-data.js');
         const calendar=await read(manifest.calendar);catalog=root.VUCore.EuropeSessionProof.refreshCatalog(catalog,calendar,{now:new Date().toISOString()});
         const Core=root.VUCore.EuropeMarketData,cache=new Map(),logoCache=new Map();
         const usClient=root.VUDiscover.usMarketDataClient||root.VUCore.Client.create({load:path=>root.QuantShell.loadJSON(path),universeId:'US_REAL'});
@@ -82,14 +82,15 @@
           if(!logoCache.has(key))logoCache.set(key,(async()=>{const response=await fetchRetry(asset.path);if(!response.ok)throw Error('EUROPE_LOGO_UNAVAILABLE');const bytes=await response.arrayBuffer();if(await sha(bytes)!==asset.sha256||bytes.byteLength!==asset.bytes)throw Error('EUROPE_LOGO_HASH_MISMATCH');return asset;})().catch(()=>null));return logoCache.get(key);
         },loadSeries:async request=>{
           const binding=request.range==='1Y'?manifest.series[request.securityId]:manifest.history&&manifest.history[request.securityId]&&manifest.history[request.securityId][request.range];
-          if(!binding||request.basis!=='RAW_UNADJUSTED')throw Error('EUROPE_SERIES_NOT_PUBLISHED');
+          if(!binding||!['RAW_UNADJUSTED','FISCAL_ADJUSTED_CLOSE'].includes(request.basis))throw Error('EUROPE_SERIES_NOT_PUBLISHED');
           const key=binding.sha256;
           if(!cache.has(key))cache.set(key,read(binding).catch(error=>{cache.delete(key);throw error;}));
           return cache.get(key);
         }});
         /* Europa in Euro (Owner 20.12.2026): Umrechnung für die Anzeige nur über den zentralen FX-Layer (quant/engines/fx/bootstrap.js). */
         const fxBoot=root.VUFx&&root.VUFx.Bootstrap&&typeof root.VUFx.Bootstrap.regionSeries==='function'?root.VUFx.Bootstrap:null;
-        const product=root.VUDiscover.App.configureEurope({client,fx:fxBoot?{series:(points,quote)=>fxBoot.regionSeries(points,quote,'EUROPE')}:null,watchlist:Core.createWatchlist({catalog,storage:root.localStorage}),securityRefs:(()=>{/* Reihenfolge der Europa-Liste: Leitindizes zuerst (DAX; EURO STOXX 50 und nationale Leitindizes), dann MDAX, TecDAX, SDAX, dann Katalogreihenfolge. Nur Sortierung, keine Auswahl. */const rank={'DAX':0,'EURO STOXX 50':1,'CAC 40':1,'AEX':1,'SMI':1,'FTSEMIB':1,'FTSE 100':1,'IBEX 35':1,'BEL 20':1,'ATX':1,'OMXS30':1,'OMXC25':1,'OMXH25':1,'OBX':1,'PSI':1,'ISEQ 20':1,'MDAX':2,'TecDAX':3,'SDAX':4};return catalog.securities.map((s,i)=>({id:s.securityId,i,r:Math.min(9,...(s.indexes||[]).map(x=>x.index in rank?rank[x.index]:9))})).sort((a,b)=>a.r-b.r||a.i-b.i).map(x=>x.id);})(),blocked:manifest.publication&&manifest.publication.blocked||[],indexes:Object.fromEntries(catalog.securities.map(s=>[s.securityId,(s.indexes||[]).map(x=>({index:x.index,asOf:x.asOf||null}))])),audience:'public'});
+        /* DAX-Vergleich (scripts/marketstack/europe-benchmark.mjs): erst beim ersten Aufruf einer Aktienseite geladen, Hash wie jede Europa-Datei. */
+        let benchmarkCache=null;const product=root.VUDiscover.App.configureEurope({client,benchmark:manifest.benchmark?()=>benchmarkCache||(benchmarkCache=read(manifest.benchmark).catch(()=>null)):null,fx:fxBoot?{series:(points,quote)=>fxBoot.regionSeries(points,quote,'EUROPE')}:null,watchlist:Core.createWatchlist({catalog,storage:root.localStorage}),securityRefs:(()=>{/* Reihenfolge der Europa-Liste: Leitindizes zuerst (DAX; EURO STOXX 50 und nationale Leitindizes), dann MDAX, TecDAX, SDAX, dann Katalogreihenfolge. Nur Sortierung, keine Auswahl. */const rank={'DAX':0,'EURO STOXX 50':1,'CAC 40':1,'AEX':1,'SMI':1,'FTSEMIB':1,'FTSE 100':1,'IBEX 35':1,'BEL 20':1,'ATX':1,'OMXS30':1,'OMXC25':1,'OMXH25':1,'OBX':1,'PSI':1,'ISEQ 20':1,'MDAX':2,'TecDAX':3,'SDAX':4};return catalog.securities.map((s,i)=>({id:s.securityId,i,r:Math.min(9,...(s.indexes||[]).map(x=>x.index in rank?rank[x.index]:9))})).sort((a,b)=>a.r-b.r||a.i-b.i).map(x=>x.id);})(),blocked:manifest.publication&&manifest.publication.blocked||[],indexes:Object.fromEntries(catalog.securities.map(s=>[s.securityId,(s.indexes||[]).map(x=>({index:x.index,asOf:x.asOf||null}))])),audience:'public'});
         root.VUDiscover.publicEuropeManifest=manifest;return product;
       })().catch(error=>{ready=null;throw error;});
       return ready;

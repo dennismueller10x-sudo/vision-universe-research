@@ -30,6 +30,10 @@
     if (!Array.isArray(segments) || !segments.length || segments.some(function(s){return !Array.isArray(s)||!s.length;})) return false;
     return JSON.stringify([].concat.apply([],segments)) === JSON.stringify(points);
   }
+  function priceAdjustment() {
+    if (typeof module === "object" && module.exports) { try { return require("./europe-price-adjustment.js"); } catch (e) { return null; } }
+    return typeof globalThis !== "undefined" && globalThis.VUCore && globalThis.VUCore.EuropePriceAdjustment || null;
+  }
   function numeric(value) { return typeof value === "number" && Number.isFinite(value) ? value : null; }
   function optionalMetrics(metrics, benchmark) {
     var result = {};
@@ -115,7 +119,7 @@
       QUANT_READY: quant === "QUANT_FULL", SUPERTRADER_READY: trader, BACKTEST_READY: backtest,
       discoverReasonCodes: discover.discoverReasonCodes, chartReasonCodes: discover.chartReasonCodes,
       discoverFreshness: discover.discoverFreshness, sessionLag: discover.sessionLag,
-      discoverPriceBasis: discoveryConfigured ? "RAW_UNADJUSTED" : null, BASE_SCREENER: discover.BASE_SCREENER,
+      discoverPriceBasis: discoveryConfigured ? (l.discoverChart && l.discoverChart.priceBasis === "FISCAL_ADJUSTED_CLOSE" ? "FISCAL_ADJUSTED_CLOSE" : "RAW_UNADJUSTED") : null, BASE_SCREENER: discover.BASE_SCREENER,
       SCREENER: identity && fresh && prices ? "READY" : "BLOCKED",
       TECHNICAL: l.technical && l.technical.engineProjection === true && !projectionBound(l.technical,s,l,true) ? "TECHNICAL_BLOCKED" :
         technical ? "TECHNICAL_READY" : identity && history && prices ? "TECHNICAL_PARTIAL" : "TECHNICAL_BLOCKED",
@@ -252,9 +256,11 @@
       var chartProof = h.listing.discoverChart;
       if (chartProof && (!discoverEligibility || !discoverEligibility.chart(h.security,h.listing,opts.now,range).ready)) return unavailable("CHART_RANGE_NOT_VALIDATED",source);
       if (chartProof) chartProof = range === "1Y" ? chartProof : chartProof.ranges && chartProof.ranges[range];
-      if (!gate(basis === "RAW_UNADJUSTED" ? "RAW_EOD" : "CANONICAL_EOD")) return unavailable("DISPLAY_RIGHTS_UNCONFIRMED", source);
+      /* FISCAL_ADJUSTED_CLOSE (zweiter Preisweg, 20.12.2026): Tagesschluss-Anzeige wie RAW_EOD, nur mit gebundenem Chart-Nachweis derselben Basis. */
+      var fiscalBasis = basis === "FISCAL_ADJUSTED_CLOSE" && !!chartProof && chartProof.priceBasis === basis;
+      if (!gate(basis === "RAW_UNADJUSTED" || fiscalBasis ? "RAW_EOD" : "CANONICAL_EOD")) return unavailable("DISPLAY_RIGHTS_UNCONFIRMED", source);
       if (["1Y", "3Y", "5Y", "10Y", "MAX"].indexOf(range) < 0) return unavailable("INVALID_RANGE", source);
-      if (basis !== "RAW_UNADJUSTED" && (basis !== "CANONICAL_SPLIT_ADJUSTED" || state.adjustmentStatus !== "ADJUSTMENT_CERTIFIED"))
+      if (basis !== "RAW_UNADJUSTED" && !fiscalBasis && (basis !== "CANONICAL_SPLIT_ADJUSTED" || state.adjustmentStatus !== "ADJUSTMENT_CERTIFIED"))
         return unavailable("ADJUSTMENT_BASIS_NOT_CERTIFIED", source);
       if (typeof opts.loadSeries !== "function") return unavailable("SOURCE_MISSING", source);
       var request = { region: "EUROPE", securityId: h.security.securityId, listingId: h.listing.listingId, range: range, basis: basis };
@@ -315,9 +321,15 @@
         }
         if(points.length<20||Date.parse(points[points.length-1][0])-Date.parse(points[0][0])<30*86400000)return unavailable('INSUFFICIENT_SAFE_DISPLAY_WINDOW',source);
       }
+      /* Splits aus den abgeleiteten Kapitalmassnahmen (core/europe-price-adjustment.js) nach allen Integritaetspruefungen:
+         gezeigt wird die splitbereinigte Reihe, die Faktoren kommen allein aus return-series.js#splitFactors (ADR-002).
+         Ohne Ereignisse oder ohne Engine bleibt die Reihe unveraendert (unbereinigt). */
+      var Adjust = priceAdjustment(), adjusted = Adjust && basis === "RAW_UNADJUSTED" ? Adjust.adjust(points, displaySegments, s.corporateActions) : null;
+      if (adjusted && adjusted.splits) { points = adjusted.points; displaySegments = adjusted.segments; }
       return available(source, points[points.length - 1][0], {
         securityId: request.securityId, listingId: request.listingId, ticker: h.listing.ticker || null,
         grain: s.grain || "daily", range: range, basis: basis, currency: s.currency, points: clone(points),
+        splitAdjusted: adjusted && adjusted.splits ? { splits: adjusted.splits, method: s.corporateActions.method } : null,
         from: points[0][0], to: points[points.length - 1][0], adjustmentStatus: state.adjustmentStatus,
         freshness: chartProof ? state.discoverFreshness : state.LATEST_EOD, sessionLag: chartProof ? state.sessionLag : null,
         chartStatus: chartProof ? discoverEligibility.chart(h.security,h.listing,opts.now,range).status : state.CHART, quoteUnit: chartProof ? chartProof.quoteUnit : s.currency,

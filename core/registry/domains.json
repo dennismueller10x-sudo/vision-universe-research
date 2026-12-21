@@ -623,6 +623,28 @@
       ]
     },
     {
+      "id": "europeQuant",
+      "label": "Quant Europa (Kursfaktoren)",
+      "layer": "PRODUCT",
+      "group": "Quant",
+      "critical": false,
+      "artifact": "/quant/data/product/europe-quant-v1.json",
+      "timestamp": ["asOf"],
+      "records": "counts.eligible",
+      "role": "Eignung je europaeischem Titel (Historie, Luecken, ungeklaerte Kursspruenge, Aktualitaet) und Momentum/Risiko nach quant-v2.json in der eigenen Grundgesamtheit EUROPE, DAX als Vergleichsindex; kein Quant Score, solange die Fundamentalfaktoren fehlen. Liest die Europa-Reihen ueber core/europe-market-data.js.",
+      "producer": "scripts/quant/build-europe-quant.mjs",
+      "workflow": "quant-europe.yml",
+      "schedule": "nach jedem erfolgreichen Europa-Tagesrefresh und jeder Lueckenfuellung (workflow_run); sonst manuell",
+      "freshness": {"kind": "none"},
+      "consumers": ["Quant Europa (/quant/europa/)", "Supertrader Europa Schattenlauf (intern, nur Lauf-Artefakt)"],
+      "knownGaps": [
+        "Fundamentalfaktoren (Qualitaet, Wachstum, Bewertung, Ertragskraft) fuer Europa noch nicht angebunden: kein Quant Score.",
+        "Nur Schlusskurse: 52-Wochen-Hoch auf Schlussbasis, kein Volumen.",
+        "Beta erst, wenn discover/data/europe/benchmark/dax.json veroeffentlicht ist (#3099)."
+      ],
+      "activation": {"state": "ACTIVATING", "decision": "Steuerung 20.12.2026 (Europa in Quant wie US): neue Datenart ohne Fachmodell-Aenderung; erster Lauf quant-europe.yml nach dem Merge, danach Feld entfernen."}
+    },
+    {
       "id": "globalDiscoverUniverse",
       "label": "Global Discover Universe",
       "layer": "CORE",

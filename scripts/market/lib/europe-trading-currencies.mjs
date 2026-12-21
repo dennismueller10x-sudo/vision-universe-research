@@ -13,7 +13,7 @@
    Notierungseinheiten in Unterwaehrungen (GBX) zaehlen als ihre Waehrung
    (quant/engines/fx/currency-registry.js#quoteUnit).
    ========================================================================= */
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { createRequire } from "node:module";
 
@@ -38,6 +38,30 @@ export function europeTradingCurrencies(root, catalogPath = EUROPE_CATALOG) {
       e.count++;
       if (e.examples.length < 5) e.examples.push(l.ticker || s.ticker || s.securityId);
     }
+  }
+  return out;
+}
+
+export const EUROPE_FUNDAMENTALS = "discover/data/europe/fundamentals";
+
+/** Berichtswaehrungen der Europa-Geschaeftszahlen (fetch.currency je Titeldatei, Erzeuger scripts/firecrawl/europe-fundamentals.mjs):
+ *  Bank of Georgia (BGEO.L) berichtet in GEL, AstraZeneca in USD. Die EZB fuehrt nicht jede (GEL fehlt); der EZB-Bericht nennt sie
+ *  dann unter currenciesMissing, und die Seite zeigt diese Zahlen ehrlich in der Berichtswaehrung statt umgerechnet. */
+export function europeReportingCurrencies(root, dir = EUROPE_FUNDAMENTALS) {
+  const Registry = require("../../../quant/engines/fx/currency-registry.js");
+  const out = new Map();
+  const base = join(root, dir);
+  if (!existsSync(base)) return out;
+  for (const f of readdirSync(base)) {
+    if (!f.endsWith(".json") || f === "index.json") continue;
+    let d;
+    try { d = JSON.parse(readFileSync(join(base, f), "utf8")); } catch { continue; }
+    const c = Registry.normalize(d && d.fetch && d.fetch.currency);
+    if (!c) continue;
+    if (!out.has(c)) out.set(c, { count: 0, examples: [] });
+    const e = out.get(c);
+    e.count++;
+    if (e.examples.length < 5) e.examples.push(d.ticker || d.securityId);
   }
   return out;
 }

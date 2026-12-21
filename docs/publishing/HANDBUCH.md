@@ -164,9 +164,11 @@ Alles frei lesbar und für Google und KI-Suchen gebaut (statisches HTML, `NewsAr
    Die Datenbox im Artikel zeigt nur Kacheln mit Wert; bei jungen Notierungen ohne vier Quartale SEC-Zahlen den Abstand zum
    Hoch seit dem ersten Handelstag und einen Satz, dass Umsatz, Marge und Bewertung noch fehlen (Owner 16.11.2026).
    **Europa (Owner 20.12.2026):** Deutsche und europäische Aktien stehen mit Börsensuffix im Feld `ticker` (`ALV.DE`, `SAP.DE`, `NESN.SW`).
-   `snapshot.mjs` friert sie über `core/europe-stock-brief.js` ein: Kurs in Euro (Screener-Europa-Universum, EZB-Kurs je Tag),
-   Geschäftszahlen von Fiscal.ai, Vergleich mit den DAX-Werten (bzw. dem nationalen Leitindex) als gleich gewichteter Durchschnitt,
-   ausdrücklich nicht der Indexstand. Die Datenbox zeigt Euro und schreibt, was fehlt. Themenkandidaten für Europa:
+   `snapshot.mjs` friert sie über `core/europe-stock-brief.js` ein: Kurs in Euro (Screener-Europa-Universum, EZB-Kurs je Tag aus dem
+   Datenzweig wie die Aktienseite; das Skript holt `data/live` flach, `VU_FX_OHNE_ABRUF=1` schaltet das ab), Geschäftszahlen von Fiscal.ai,
+   Vergleich mit dem DAX über den ETF-Proxy EXS1 (`discover/data/europe/benchmark/dax.json`, dieselbe Rechnung und Reihe wie die
+   Aktienseite, „Gegenüber dem DAX … in 12 Monaten“). Nur solange `dax.json` fehlt: DAX-Werte bzw. nationaler Leitindex als gleich
+   gewichteter Durchschnitt, ausdrücklich nicht der Indexstand. Die Datenbox zeigt Euro und schreibt, was fehlt. Themenkandidaten für Europa:
    `node products/insights/themen.mjs --europa`. App-Screens (`screens.mjs`) gibt es für Europa noch nicht (die Aktienseite `/aktie/` ist US).
 4. **Bilder mit Bezug statt Symbolbild** (Owner 09.11.2026): offizielles Pressematerial des Unternehmens oder Produkts
    (Pressefotos, Artwork, Screenshots aus Presseseiten) mit Bildnachweis `quelle` („Bild: Rockstar Games“), sonst eigene
