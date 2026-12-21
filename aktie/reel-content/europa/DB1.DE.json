@@ -1,0 +1,60 @@
+{
+ "schema": "vu-reel-content-1",
+ "ticker": "DB1.DE",
+ "securityId": "ref_DB1_DE_XETR",
+ "stand": "2026-12-21",
+ "datenstand": "2026-09-30",
+ "hook": "Die Börse verdient am meisten mit *Absicherung*, nicht mit Aktienhandel.",
+ "satz": "Betreibt Xetra, die Terminbörse Eurex und den Verwahrer Clearstream, dazu Daten- und Softwaregeschäft für Fondsanbieter und Investoren.",
+ "karte": "Börse, Verwahrung, Fondsdaten",
+ "bausteine": [
+  { "icon": "chart", "name": "Handel" },
+  { "icon": "lock", "name": "Verwahrung" },
+  { "icon": "search", "name": "Daten" }
+ ],
+ "segmente": {
+  "gj": 2025,
+  "einheit": "Mrd. €",
+  "ohneSummenabgleich": "Sparten nach Nettoerlösen (nach volumenabhängigen Kosten, 6,0 Mrd. €); die Aktiendatei führt den Bruttoumsatz.",
+  "items": [
+   { "name": "Trading & Clearing", "icon": "chart", "umsatz": 2.55, "gewinn": 1.57, "text": "Eurex-Terminbörse, Xetra, Strom- und Devisenhandel, Clearing. 2,55 Mrd. € Nettoerlös, 1,57 Mrd. € EBITDA." },
+   { "name": "Securities Services", "icon": "lock", "umsatz": 1.61, "gewinn": 1.14, "text": "Clearstream verwahrt und wickelt Wertpapiere ab. 1,61 Mrd. € Nettoerlös, 1,14 Mrd. € EBITDA." },
+   { "name": "Investment Mgmt. Sol.", "icon": "search", "umsatz": 1.33, "gewinn": 0.48, "text": "Indizes, Daten und Software für Investoren. 1,33 Mrd. € Nettoerlös, 0,48 Mrd. € EBITDA." },
+   { "name": "Fund Services", "icon": "loop", "umsatz": 0.54, "gewinn": 0.32, "text": "Abwicklung und Vertrieb von Fonds. 0,54 Mrd. € Nettoerlös, 0,32 Mrd. € EBITDA." }
+  ]
+ },
+ "geschaeft": {
+  "schritte": [
+   { "icon": "bank", "titel": "Wer zahlt", "text": "Banken, Händler, Fondsgesellschaften, Vermögensverwalter und Firmen, die Risiken absichern." },
+   { "icon": "chart", "titel": "Wofür", "text": "Handel und Abwicklung von Termingeschäften und Aktien, Verwahrung, Indizes, Daten und Software." },
+   { "icon": "coin", "titel": "Wie das Geld fließt", "text": "Gebühren je Geschäft, Verwahrgebühren, Lizenzen und Abos, Zinsen auf Kundengelder." }
+  ],
+  "beleg": [0]
+ },
+ "schaetzfrage": {
+  "frage": "Wie viel Prozent der Nettoerlöse 2025 kamen aus Trading & Clearing?",
+  "antwort": 42,
+  "einheit": "%",
+  "text": "2,55 von 6,03 Mrd. € Nettoerlösen kamen 2025 aus Trading & Clearing, vor allem aus Termingeschäften."
+ },
+ "staerken": [
+  { "icon": "up", "titel": "Rekordjahr 2025", "kurz": "Nettoerlös ohne Zinsen plus 9 %.", "text": "2025 stiegen die Nettoerlöse ohne Treasury-Ergebnis um 9 % auf 5,19 Mrd. €, das EBITDA ohne Treasury-Ergebnis um 14 % auf 2,7 Mrd. €." },
+  { "icon": "chart", "titel": "Starkes 3. Quartal 2026", "kurz": "Plus 14 % Nettoerlös.", "text": "Im 3. Quartal 2026 stiegen die Nettoerlöse ohne Treasury-Ergebnis um 14 % auf 1.415 Mio. €, der Gewinn um 18 % auf 559 Mio. €." },
+  { "icon": "lock", "titel": "Unruhe hilft", "kurz": "Absicherung bei Schwankungen.", "text": "Laut Unternehmen trieb 2025 die Nachfrage nach Absicherungsprodukten das Wachstum von Trading & Clearing; das EBITDA der Sparte stieg um 8 %." }
+ ],
+ "risiken": [
+  { "icon": "pct", "titel": "Zinsen auf Kundengelder", "kurz": "Treasury-Ergebnis minus 20 %.", "text": "Das Treasury-Ergebnis aus Zinsen auf Kundengelder fiel 2025 um 20 % auf 837 Mio. €; sinkende Zinsen drücken es weiter." },
+  { "icon": "chart", "titel": "Ruhige Märkte", "kurz": "Weniger Handel, weniger Gebühren.", "text": "Viele Erlöse hängen an Handelsvolumen; in ruhigen Börsenphasen sinkt die Nachfrage nach Termingeschäften." },
+  { "icon": "bank", "titel": "Übernahme Allfunds", "kurz": "Kosten für den geplanten Kauf.", "text": "Die geplante Übernahme der Fondsplattform Allfunds verursachte 2026 bereits Kosten; die Einbindung ist ein großes Vorhaben." }
+ ],
+ "quiz": {
+  "frage": "Wie hoch soll die Dividende für 2025 sein?",
+  "optionen": ["2,20 €", "4,20 €", "8,40 €"],
+  "richtig": 1,
+  "text": "Vorgeschlagen sind 4,20 € je Aktie, 5 % mehr als im Vorjahr."
+ },
+ "belege": [
+  { "titel": "Deutsche Börse Group: Preliminary results for 2025, company release Q4 2025 (11.02.2026)", "url": "https://deutsche-boerse.com/resource/blob/4887536/a68752b1b7c85f9cf530531c0c221dc4/data/company-release-q4-2025-en.pdf", "abgerufen": "2026-12-21" },
+  { "titel": "Mondo Visione: Q3/2026 Deutsche Börse Group continues strong growth in the third quarter", "url": "https://mondovisione.com/news/q32026-deutsche-brse-group-continues-strong-growth-in-the-third-quarter-and-r-20261020/", "abgerufen": "2026-12-21" }
+ ]
+}
