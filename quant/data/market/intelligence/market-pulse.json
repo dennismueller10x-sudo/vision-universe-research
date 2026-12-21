@@ -2,7 +2,7 @@
  "schemaVersion": "vu-market-pulse-1.1.0",
  "methodVersion": "market-pulse-1.0.0",
  "configVersion": "vu-market-pulse-config-1.0.0",
- "generatedAt": "2026-12-21T18:37:47.979Z",
+ "generatedAt": "2026-12-21T21:23:04.994Z",
  "kind": "DESCRIPTIVE_MARKET_PULSE",
  "notes": {
   "quantMarketRegime": "FAIL_CLOSED - nicht verwendet, nicht imitiert",
@@ -105,7 +105,7 @@
   "disclaimer": "Einordnung des Marktumfelds aus festen Regeln – keine Anlageberatung, keine Kauf- oder Verkaufsempfehlung, keine Prognose."
  },
  "evaluation": {
-  "generatedAt": "2026-12-21T18:37:47.979Z",
+  "generatedAt": "2026-12-21T21:23:04.994Z",
   "dataAsOf": "2026-12-18",
   "previousDataAsOf": "2026-12-17",
   "schedule": {
@@ -172,10 +172,10 @@
     "key": "US10Y",
     "label": "US-Rendite 10 Jahre",
     "from": "4,99 %",
-    "to": "4,98 %",
+    "to": "5,02 %",
     "change": "CONTEXT",
-    "delta": -1,
-    "deltaText": "−1 bp",
+    "delta": 3,
+    "deltaText": "+3 bp",
     "symbol": "US10Y"
    }
   ],
@@ -675,11 +675,11 @@
     {
      "key": "US10Y",
      "label": "US-Rendite 10 Jahre",
-     "text": "−9 bp · 0,4-fach typisch",
-     "change": -9,
-     "ratio": -0.37,
+     "text": "+10 bp · 0,4-fach typisch",
+     "change": 10,
+     "ratio": 0.43,
      "notable": false,
-     "asOf": "2026-12-18",
+     "asOf": "2026-12-21",
      "kind": "BP"
     },
     {
@@ -819,34 +819,34 @@
  "instruments": {
   "N225": {
    "kind": "PRICE",
-   "asOf": "2026-12-18",
-   "last": 60482.35,
-   "observations": 19263,
+   "asOf": "2026-12-21",
+   "last": 61438.76,
+   "observations": 19264,
    "changes": {
-    "1M": 2.47,
-    "3M": -6.98,
-    "1Y": 23.43
+    "1M": 8.86,
+    "3M": -5.51,
+    "1Y": 24.1
    },
    "high52w": {
     "date": "2026-06-25",
     "value": 72366.34
    },
    "low52w": {
-    "date": "2025-12-19",
-    "value": 49507.21
+    "date": "2025-12-30",
+    "value": 50339.48
    },
-   "rangePosition": 48,
-   "dist50": -1.67,
-   "dist200": -3.42,
-   "trend": "NEGATIVE",
-   "drawdown52w": -16.42,
-   "vol20": 36.8,
+   "rangePosition": 50.4,
+   "dist50": 0.16,
+   "dist200": -1.92,
+   "trend": "MIXED",
+   "drawdown52w": -15.1,
+   "vol20": 31.36,
    "volContext": {
     "median": 19,
     "p25": 15.7,
     "p75": 24.8,
-    "samples": 1221,
-    "from": "2021-12-19",
+    "samples": 1219,
+    "from": "2021-12-22",
     "state": "HIGHER"
    },
    "roles": []
@@ -1289,13 +1289,13 @@
   },
   "US2Y": {
    "kind": "YIELD",
-   "asOf": "2026-12-18",
-   "last": 4.81,
-   "observations": 9247,
+   "asOf": "2026-12-21",
+   "last": 4.86,
+   "observations": 9248,
    "changes": {
-    "1M": 1,
-    "3M": 5,
-    "1Y": 135
+    "1M": 23,
+    "3M": 10,
+    "1Y": 138
    },
    "high52w": {
     "date": "2026-09-28",
@@ -1305,19 +1305,19 @@
     "date": "2026-02-27",
     "value": 3.38
    },
-   "rangePosition": 92.9,
-   "vs200": 53.2,
-   "vs50": 8.5,
+   "rangePosition": 96.1,
+   "vs200": 57.5,
+   "vs50": 13.3,
    "roles": []
   },
   "US5Y": {
    "kind": "YIELD",
-   "asOf": "2026-12-18",
-   "last": 4.82,
-   "observations": 9247,
+   "asOf": "2026-12-21",
+   "last": 4.86,
+   "observations": 9248,
    "changes": {
-    "1M": -7,
-    "3M": -4,
+    "1M": 15,
+    "3M": 3,
     "1Y": 116
    },
    "high52w": {
@@ -1328,19 +1328,19 @@
     "date": "2026-02-27",
     "value": 3.51
    },
-   "rangePosition": 82.9,
-   "vs200": 41.4,
-   "vs50": -0.4,
+   "rangePosition": 85.4,
+   "vs200": 44.8,
+   "vs50": 4,
    "roles": []
   },
   "US10Y": {
    "kind": "YIELD",
-   "asOf": "2026-12-18",
-   "last": 4.98,
-   "observations": 9247,
+   "asOf": "2026-12-21",
+   "last": 5.02,
+   "observations": 9248,
    "changes": {
-    "1M": -9,
-    "3M": -3,
+    "1M": 10,
+    "3M": 6,
     "1Y": 86
    },
    "high52w": {
@@ -1351,27 +1351,27 @@
     "date": "2026-02-27",
     "value": 3.97
    },
-   "rangePosition": 75.4,
-   "vs200": 30.1,
-   "vs50": -3.1,
+   "rangePosition": 78.4,
+   "vs200": 33.7,
+   "vs50": 1.4,
    "roles": [
     {
      "dimension": "CROSS_ASSET",
      "state": "OBSERVED",
      "stateLabel": "Auffällige Bewegungen",
-     "text": "Teil des Cross-Asset-Kontexts. Über einen Monat: −9 bp – das 0,4-Fache einer typischen Monatsbewegung, also im üblichen Rahmen."
+     "text": "Teil des Cross-Asset-Kontexts. Über einen Monat: +10 bp – das 0,4-Fache einer typischen Monatsbewegung, also im üblichen Rahmen."
     }
    ]
   },
   "US30Y": {
    "kind": "YIELD",
-   "asOf": "2026-12-18",
-   "last": 5.37,
-   "observations": 8253,
+   "asOf": "2026-12-21",
+   "last": 5.41,
+   "observations": 8254,
    "changes": {
-    "1M": -4,
-    "3M": 3,
-    "1Y": 57
+    "1M": 10,
+    "3M": 12,
+    "1Y": 59
    },
    "high52w": {
     "date": "2026-10-07",
@@ -1381,9 +1381,9 @@
     "date": "2026-02-27",
     "value": 4.64
    },
-   "rangePosition": 70.9,
-   "vs200": 21.7,
-   "vs50": -0.1,
+   "rangePosition": 74.8,
+   "vs200": 25.3,
+   "vs50": 4.4,
    "roles": []
   },
   "DE2Y": {
@@ -1789,9 +1789,9 @@
    },
    "US10Y": {
     "symbol": "US10Y",
-    "asOf": "2026-12-18",
-    "horizon": 21,
-    "samples": 2498
+    "asOf": "2026-12-21",
+    "horizon": 20,
+    "samples": 2496
    },
    "GOLD": {
     "symbol": "XAUUSD",
