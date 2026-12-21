@@ -13,11 +13,9 @@
        Rohwerte aus quant/engines/fundamental-inputs.js#compute)
      quant/methodology/quant-v2.json (Komponenten, Gewichte, Mindestwerte)
 
-     quant/data/product/factor-evidence-v1/*.json.gz (nur lesend, seit
-       europe-quant-1.2.0): Rohwerte der Vorlagenkomponenten der US-Banken,
-       -Versicherer und -REITs als Vergleichsgruppe der europaeischen
-       Vorlagentitel (loadUsTemplatePeers, quant/engines/europe-quant.js
-       TEMPLATE_PEER_COHORT)
+     quant/data/product/factor-evidence-v1/*.json.gz und quant/data/sec/consumer
+     (nur lesend, seit europe-quant-2.0.0): US-Referenz fuer den US-Massstab
+     (loadUsReference, quant/engines/europe-us-scale.js)
 
    Schreibt genau eine Datei: <out>/europe-quant-v1.json (Standard
    quant/data/product). Keine US-Datei wird geaendert und keine
@@ -71,7 +69,7 @@ export function compactFactors(factors) {
   const rawOf = (c) => (c.raw === null ? null : Math.round(c.raw * 1e4) / 1e4);
   const comp = (c) => [c.id, c.state === "AVAILABLE" ? [rawOf(c), c.score] : [rawOf(c), null, c.reason || "INPUT_NOT_MATERIALIZED"]];
   for (const [id, f] of Object.entries(factors)) {
-    const extra = f.template ? (f.cohort ? { template: f.template, cohort: f.cohort } : { template: f.template }) : {};
+    const extra = f.template ? { template: f.template } : {};
     out[id] = f.state === "AVAILABLE"
       ? { score: f.score, position: f.position, band: f.band, bandLabel: f.bandLabel, availableWeight: f.availableWeight, ...extra,
           components: Object.fromEntries(f.components.map(comp)) }
@@ -190,22 +188,24 @@ export function marketCapFor(fx, price, shares, reportingCurrency) {
     sharesEnd: shares.end, sharesBasis: shares.basis };
 }
 
-/* Vergleichsgruppe der Branchenvorlagen aus den US-Daten (nur lesen), genau die US-Kohorte INDUSTRY
-   (build-factor-evidence.mjs): je Vorlagenkomponente (Schluessel faktor:komponente ueber ALLE Vorlagen) die Rohwerte
-   ALLER rangierbaren US-Titel im Branchentor - auch der Titel, deren eigene Vorlage die Komponente nicht fuehrt (die
-   Nettomarge einer Bank steht in der US-Kohorte der Versicherer-Komponente netMarginTtm).
-   Quelle je Wert: die veroeffentlichte Komponente in factor-evidence-v1 (Rohwert, AVAILABLE); fuehrt die eigene Vorlage
-   die Komponente nicht, dieselbe compute() auf dem Konsumdokument (quant/data/sec/consumer/CIK<cik>.json) mit dem
-   Stichtag (dataCutoff) und Boersenwert des US-Datensatzes. Fuehrt die eigene Vorlage sie, aber ohne Wert, bleibt sie
-   leer (wie in den USA). Jede securityId einmal. Rueckgabe {peers, titles, byTemplate, asOf, recomputed}. */
-export function loadUsTemplatePeers(root, contract, { FundamentalInputs = require(join(root, "quant/engines/fundamental-inputs.js")) } = {}) {
+/* US-Referenz fuer den US-Massstab (quant/engines/europe-us-scale.js), nur lesend aus factor-evidence-v1. Je Schluessel die
+   Rohwerte der rangierbaren US-Titel genau in der US-Grundgesamtheit dieser Komponente (build-factor-evidence.mjs):
+     <faktor>:<komponente> fuer Kurs- (Momentum, Risiko) und Wachstumskomponenten: alle rangierbaren Titel;
+       fuer die uebrigen allgemeinen Komponenten nur Titel ohne Branchenvorlage;
+     INDUSTRY:<faktor>:<komponente>: alle rangierbaren Titel im Branchentor (Banken, Versicherer, REITs), auch fuer
+       Komponenten, die ihre eigene Vorlage nicht fuehrt (US-Kohorte INDUSTRY). Fuehrt die eigene Vorlage die Komponente
+       nicht, dieselbe compute() auf dem Konsumdokument (quant/data/sec/consumer/CIK<cik>.json) mit Stichtag und
+       Boersenwert des US-Datensatzes.
+   Dazu je Titel der SIC-Bereich (peer.division) und die US-Verteilungen der Faktorwerte und des Quant Score.
+   Jede securityId einmal. Rueckgabe {records, factorScores, weighted, asOf, titles, templateTitles, recomputed}. */
+export function loadUsReference(root, contract, { FundamentalInputs = require(join(root, "quant/engines/fundamental-inputs.js")) } = {}) {
   const dir = join(root, "quant/data/product/factor-evidence-v1");
-  const out = { peers: {}, titles: 0, byTemplate: {}, asOf: null, recomputed: 0 };
+  const out = { records: [], factorScores: {}, weighted: [], asOf: null, titles: 0, templateTitles: {}, recomputed: 0 };
   if (!existsSync(dir)) return out;
-  const keys = new Set();
+  const templateKeys = new Set();
   for (const section of Object.values(contract.industryTemplates || {})) {
     if (!section || !section.factors) continue;
-    for (const [factorId, spec] of Object.entries(section.factors)) for (const c of spec.components) keys.add(factorId + ":" + c.id);
+    for (const [factorId, spec] of Object.entries(section.factors)) for (const c of spec.components) templateKeys.add(factorId + ":" + c.id);
   }
   const fin = (v) => typeof v === "number" && Number.isFinite(v);
   const seen = new Set();
@@ -213,30 +213,44 @@ export function loadUsTemplatePeers(root, contract, { FundamentalInputs = requir
     const shard = JSON.parse(gunzipSync(readFileSync(join(dir, f))).toString("utf8"));
     if (shard.asOf && (!out.asOf || shard.asOf > out.asOf)) out.asOf = shard.asOf;
     for (const rec of Object.values(shard.securities || {})) {
-      const tpl = rec && rec.template && rec.template.id;
-      if (!tpl || seen.has(rec.securityId) || !rec.factors || !rec.factors.quality || rec.factors.quality.state === "NOT_APPLICABLE") continue;
-      const own = new Map();
-      for (const [factorId, factor] of Object.entries(rec.factors)) for (const c of factor.components || []) own.set(factorId + ":" + c.id, c);
-      let computed;
-      const values = {};
-      for (const key of keys) {
-        const c = own.get(key);
-        if (c) { if (c.state === "AVAILABLE" && fin(c.raw)) values[key] = c.raw; continue; }
-        if (computed === undefined) {
-          const path = join(root, "quant/data/sec/consumer", "CIK" + rec.cik + ".json");
-          computed = rec.cik && rec.dataCutoff && existsSync(path)
-            ? FundamentalInputs.compute(JSON.parse(readFileSync(path, "utf8")), rec.dataCutoff, fin(rec.marketCap) ? rec.marketCap : null) : null;
-        }
-        const v = computed && computed.raws ? computed.raws[key.split(":")[1]] : null;
-        if (fin(v)) { values[key] = Math.round(v * 1e6) / 1e6; out.recomputed++; }
-      }
-      if (!Object.keys(values).length) continue;
-      for (const [key, v] of Object.entries(values)) (out.peers[key] ||= []).push(v);
+      if (!rec || !rec.factors || seen.has(rec.securityId)) continue;
+      if (!Object.values(rec.factors).some((x) => x && x.state !== "NOT_APPLICABLE")) continue;
       seen.add(rec.securityId);
       out.titles++;
-      out.byTemplate[tpl] = (out.byTemplate[tpl] || 0) + 1;
+      for (const [factorId, factor] of Object.entries(rec.factors)) {
+        if (factor && factor.state === "AVAILABLE" && fin(factor.score)) (out.factorScores[factorId] ||= []).push(factor.score);
+      }
+      if (rec.weighted && rec.weighted.state === "AVAILABLE" && fin(rec.weighted.value)) out.weighted.push(rec.weighted.value);
+      const tpl = rec.template && rec.template.id;
+      const values = {};
+      const own = new Map();
+      for (const [factorId, factor] of Object.entries(rec.factors)) for (const c of factor.components || []) own.set(factorId + ":" + c.id, c);
+      for (const [factorId, factor] of Object.entries(rec.factors)) {
+        /* Qualitaet, Bewertung, Profitabilitaet eines Vorlagentitels rechnen in der Kohorte INDUSTRY (unten). */
+        if (tpl && ["quality", "value", "profitability"].includes(factorId)) continue;
+        for (const c of factor.components || []) if (c.state === "AVAILABLE" && fin(c.raw)) values[factorId + ":" + c.id] = c.raw;
+      }
+      /* Ohne Geschaeftszahlen im US-Lauf (Qualitaet NOT_APPLICABLE) steht der Titel in keiner Fundamental-Grundgesamtheit. */
+      if (tpl && rec.factors.quality && rec.factors.quality.state !== "NOT_APPLICABLE") {
+        out.templateTitles[tpl] = (out.templateTitles[tpl] || 0) + 1;
+        let computed;
+        for (const key of templateKeys) {
+          const c = own.get(key);
+          if (c) { if (c.state === "AVAILABLE" && fin(c.raw)) values["INDUSTRY:" + key] = c.raw; continue; }
+          if (computed === undefined) {
+            const path = join(root, "quant/data/sec/consumer", "CIK" + rec.cik + ".json");
+            computed = rec.cik && rec.dataCutoff && existsSync(path)
+              ? FundamentalInputs.compute(JSON.parse(readFileSync(path, "utf8")), rec.dataCutoff, fin(rec.marketCap) ? rec.marketCap : null) : null;
+          }
+          const v = computed && computed.raws ? computed.raws[key.split(":")[1]] : null;
+          if (fin(v)) { values["INDUSTRY:" + key] = Math.round(v * 1e6) / 1e6; out.recomputed++; }
+        }
+      }
+      out.records.push({ division: rec.peer && rec.peer.division ? rec.peer.division : null, values });
     }
   }
+  for (const k of Object.keys(out.factorScores)) out.factorScores[k].sort((a, b) => a - b);
+  out.weighted.sort((a, b) => a - b);
   return out;
 }
 
@@ -245,6 +259,7 @@ export function loadUsTemplatePeers(root, contract, { FundamentalInputs = requir
  */
 export async function buildEuropeQuant({ root = ROOT_DEFAULT, now = new Date().toISOString(), fxRoot = null } = {}) {
   const EuropeQuant = require(join(root, "quant/engines/europe-quant.js"));
+  const UsScale = require(join(root, "quant/engines/europe-us-scale.js"));
   const FundamentalDoc = require(join(root, "quant/engines/europe-fundamental-doc.js"));
   const FundamentalInputs = require(join(root, "quant/engines/fundamental-inputs.js"));
   const contract = JSON.parse(readFileSync(join(root, "quant/methodology/quant-v2.json"), "utf8"));
@@ -260,12 +275,6 @@ export async function buildEuropeQuant({ root = ROOT_DEFAULT, now = new Date().t
   }
 
   const eligibleRows = rows.filter((r) => r.eligible);
-  if (eligibleRows.length < EuropeQuant.RULES.MIN_POPULATION) {
-    for (const r of eligibleRows) { r.eligible = false; r.reasons.push({ code: "POPULATION_TOO_SMALL", text: EuropeQuant.REASONS.POPULATION_TOO_SMALL }); }
-  } else {
-    const ranked = EuropeQuant.rankPopulation(eligibleRows.map((r) => ({ securityId: r.securityId, factorRow: r._factorRow })), contract);
-    eligibleRows.forEach((r, i) => { r.factors = compactFactors(ranked[i].factors); });
-  }
   const asOf = eligibleRows.length ? eligibleRows.map((r) => r.asOf).sort().at(-1) : null;
 
   /* Geschaeftszahlen: Stichtag ist der juengste Schluss der bewerteten Titel; eine Zahl zaehlt erst ab ihrem
@@ -295,19 +304,34 @@ export async function buildEuropeQuant({ root = ROOT_DEFAULT, now = new Date().t
     return { securityId: t.security.securityId, fundamentals: computed, fyBasis, template: FundamentalDoc.templateFor(doc.reportingTemplate),
       reportingTemplate: doc.reportingTemplate };
   });
-  const usPeers = loadUsTemplatePeers(root, contract);
-  const fundamental = EuropeQuant.rankFundamentals(records, contract, { templatePeers: usPeers.titles ? usPeers.peers : null });
+  /* US-Massstab (Owner 21.12.2026): jede Komponente in der US-Verteilung derselben Komponente, SIC-Bereich aus der
+     Fiscal-Vorlage (UsScale.DIVISION_BY_TEMPLATE). Ohne US-Referenz (nur in Tests ohne US-Daten) wie bisher innerhalb Europas. */
+  const us = loadUsReference(root, contract);
+  const usScale = us.titles ? { reference: UsScale.buildReference(us.records, { noWinsor: EuropeQuant.NO_WINSOR,
+    minimumUniverse: contract.normalization.peerFallback.at(-1).minimumValidIssuers,
+    minimumSector: contract.normalization.peerFallback.find((e) => e.level === "sector").minimumValidIssuers }),
+    factorScores: us.factorScores, weighted: us.weighted } : null;
+  records.forEach((rec) => { rec.division = UsScale.divisionFor(rec.reportingTemplate); });
+  const divisionById = new Map(records.map((rec) => [rec.securityId, rec.division]));
+  if (!usScale && eligibleRows.length < EuropeQuant.RULES.MIN_POPULATION) {
+    for (const r of eligibleRows) { r.eligible = false; r.reasons.push({ code: "POPULATION_TOO_SMALL", text: EuropeQuant.REASONS.POPULATION_TOO_SMALL }); }
+  } else {
+    const ranked = EuropeQuant.rankPopulation(eligibleRows.map((r) => ({ securityId: r.securityId, factorRow: r._factorRow,
+      division: divisionById.get(r.securityId) || null })), contract, { usScale });
+    eligibleRows.forEach((r, i) => { r.factors = compactFactors(ranked[i].factors); });
+  }
+  const fundamental = EuropeQuant.rankFundamentals(records, contract, { usScale });
   rows.forEach((r, i) => {
     const rec = records[i], f = rec.fundamentals;
     const fundamentalFactors = compactFactors(fundamental[i]);
     r.factors = Object.assign({}, r.factors || {}, fundamentalFactors);
     r.fundamentals = f ? { asOf: f.fundamentalsAsOf, knownFrom: f.availableAt, years: f.annualYears, template: rec.template,
-      reportingTemplate: rec.reportingTemplate, fiscalYearBasis: rec.fyBasis,
+      reportingTemplate: rec.reportingTemplate, division: rec.division || null, fiscalYearBasis: rec.fyBasis,
       marketCap: f.marketCapInfo && f.marketCapInfo.value ? { value: Math.round(f.marketCapInfo.value), currency: f.marketCapInfo.currency,
         shares: f.marketCapInfo.shares, sharesFy: f.marketCapInfo.sharesFy, sharesEnd: f.marketCapInfo.sharesEnd, sharesBasis: f.marketCapInfo.sharesBasis } : null,
       marketCapReason: f.marketCapReason || null } : null;
   });
-  const scores = EuropeQuant.quantScores(rows.map((r) => r.factors), contract);
+  const scores = EuropeQuant.quantScores(rows.map((r) => r.factors), contract, { usScale });
   rows.forEach((r, i) => {
     const s = scores[i];
     r.quantScore = s.state === "AVAILABLE"
@@ -340,12 +364,17 @@ export async function buildEuropeQuant({ root = ROOT_DEFAULT, now = new Date().t
   return {
     schema: SCHEMA, version: EuropeQuant.VERSION, population: EuropeQuant.POPULATION,
     methodology: { contract: contract.methodologyVersion, factors: EuropeQuant.FACTOR_ORDER, factorWeights: contract.factorWeights,
-      normalization: "universe-only (keine Branchenklassifikation fuer Europa)",
-      templateCohort: { id: EuropeQuant.TEMPLATE_PEER_COHORT, label: "Vergleich mit Banken, Versicherern und Immobilienfirmen aus USA und Europa",
-        rule: "Vorlagenkomponenten (Qualitaet, Bewertung, Profitabilitaet der Vorlagen Banken, Versicherer, Immobilien) gemeinsam mit den US-Vorlagentiteln winsorisiert und als Mittelrang-Perzentil eingestuft; waehrungsfreie Quoten, Formeln aus fundamental-inputs.js; Wachstum und allgemeine Komponenten nur in Europa",
-        source: "quant/data/product/factor-evidence-v1 (Rohwert der Vorlagenkomponente; fuehrt die eigene Vorlage die Komponente nicht: compute() auf quant/data/sec/consumer mit Stichtag und Boersenwert des US-Datensatzes), nur lesend",
-        usAsOf: usPeers.asOf, usTitles: usPeers.titles, usByTemplate: usPeers.byTemplate, usRecomputedValues: usPeers.recomputed,
-        peerCounts: Object.fromEntries(Object.entries(usPeers.peers).map(([k, v]) => [k, v.length]).sort()) },
+      scale: usScale ? "US" : "EUROPE",
+      normalization: usScale ? {
+        id: UsScale.VERSION, label: "Eingestuft im Vergleich zu US-Aktien derselben Branche",
+        rule: "Jede Komponente in der US-Verteilung derselben Komponente (US-Winsorgrenzen 2/98, Mittelrang als waere der Titel der US-Grundgesamtheit hinzugefuegt); Branchenstufe ueber den SIC-Bereich der Fiscal-Vorlage (70 % Bereich, 30 % Universum, mindestens 40 US-Titel), sonst Universum; Branchenvorlagen in der US-Kohorte INDUSTRY; Faktor- und Quant-Score-Position in der US-Verteilung; Platz X von N unter den europaeischen Titeln",
+        source: "quant/data/product/factor-evidence-v1 (nur lesend; Rohwerte; Vorlagenkomponenten, die die eigene Vorlage eines US-Titels nicht fuehrt: compute() auf quant/data/sec/consumer mit Stichtag und Boersenwert des US-Datensatzes)",
+        divisionByTemplate: UsScale.DIVISION_BY_TEMPLATE, divisionLabels: UsScale.DIVISION_LABEL,
+        usAsOf: us.asOf, europeAsOf: asOf, usTitles: us.titles, usTemplateTitles: us.templateTitles, usRecomputedValues: us.recomputed,
+        usFactorScores: Object.fromEntries(Object.entries(us.factorScores).map(([k, v]) => [k, v.length]).sort()), usQuantScores: us.weighted.length,
+        referenceSizes: Object.fromEntries(Object.entries(usScale.reference.keys).map(([k, v]) => [k, [v.sorted.length, Object.fromEntries(Object.entries(v.divisions).map(([d, g]) => [d, g.sorted.length]))]])),
+        beta: "Europa gegen den DAX, USA gegen den US-Vergleichsindex" }
+        : "universe-only (keine US-Referenz)",
       priceBasis: "SPLIT_ADJUSTED_PRICE in Boersenwaehrung", highLowBasis: "CLOSE", rules: EuropeQuant.RULES,
       quantScore: { method: "vu-quant-score-1.0.0", minimumWeight: 0.6 },
       fundamentals: { source: "FISCAL_AI (discover/data/europe/fundamentals, Anzeige-Projektion)", document: FundamentalDoc.VERSION,

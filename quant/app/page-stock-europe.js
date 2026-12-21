@@ -8,9 +8,10 @@
    (VUStockNavigator), das Profil und die Faktorzeilen der Aktienseite.
    Nur Darstellung: Werte, Plätze und Gründe kommen fertig aus
    quant/data/product/europe-quant-v1.json (scripts/quant/build-europe-quant.mjs).
-   Die Werte sind innerhalb der Region EUROPE gerechnet, nicht gegen US-Aktien. Ausnahme (europe-quant-1.2.0): die
-   Bausteine der Branchenvorlagen (Banken, Versicherer, Immobilien) im Vergleich mit den Vorlagentiteln aus USA und
-   Europa; der Faktor sagt das an (templateText).
+   Seit europe-quant-2.0.0 (Owner 21.12.2026) ist jeder Wert gegen die US-Aktien eingestuft
+   (quant/engines/europe-us-scale.js): Faktorwerte, Stufen und Quant Score stehen auf dem US-Maßstab;
+   nur „Platz X von N“ zählt die europäischen Titel. Hinweise nur, wo die Methode abweicht
+   (Geschäftsjahr statt letzte zwölf Monate, Beta zum DAX).
    ========================================================================= */
 (function (global) {
   "use strict";
@@ -18,7 +19,8 @@
   var FILE = "/quant/data/product/europe-quant-v1.json";
   var EU_ID = /^ref_[A-Z0-9_]+_[A-Z0-9]{4}$/;
   var ASSUMPTION = "Annahme: Geschäftszahlen gelten 60 Tage nach Quartalsende bzw. 120 Tage nach Geschäftsjahresende als veröffentlicht; nennt Fiscal.ai für ein Geschäftsjahr ein Veröffentlichungsdatum, gilt dieses. Fehlt ein Wert der letzten zwölf Monate, rechnet Quant mit dem letzten veröffentlichten Geschäftsjahr (Geschäftsjahr statt letzte zwölf Monate).";
-  var REGION_NOTE = "Scores sind innerhalb der Region berechnet (USA bzw. Europa).";
+  var REGION_NOTE = "Eingestuft im Vergleich zu US-Aktien derselben Branche: Faktorwerte und Quant Score stehen auf demselben Maßstab wie bei den US-Aktien.";
+  var SCALE = "Eingestuft im Vergleich zu US-Aktien derselben Branche";
   var ORDER = ["profitability", "growth", "quality", "momentum", "value", "risk", "revisions"];
   var ASK = { growth: "Ist die Firma gewachsen?", profitability: "Verdient sie gut?", risk: "Wie ruhig ist der Kurs?", momentum: "Lief der Kurs gut?", value: "Wie ist der Preis?", quality: "Sind Bilanz und Gewinn solide?", revisions: "Heben Analysten Schätzungen an?" };
   var NAME = { momentum: "Momentum", risk: "Risiko", quality: "Qualität", growth: "Wachstum", value: "Bewertung", profitability: "Profitabilität", revisions: "Erwartungstrend" };
@@ -32,19 +34,12 @@
     revisions: "Veränderung der Analystenschätzungen. Dafür liegen weder für US- noch für europäische Aktien Daten vor."
   };
   var TEMPLATE = { BALANCE_SHEET_FINANCIAL: "Vorlage Banken und Finanzdienstleister", INSURANCE_CARRIER: "Vorlage Versicherer", REAL_ESTATE_TRUST: "Vorlage Immobilien" };
-  /* europe-quant-1.2.0: Vorlagenkomponenten gegen die Vorlagentitel aus USA und Europa (Kohorte INDUSTRY_US_EUROPE). */
-  var PEERS = { BALANCE_SHEET_FINANCIAL: "Banken und Finanzdienstleistern", INSURANCE_CARRIER: "Versicherern", REAL_ESTATE_TRUST: "Immobilienfirmen" };
-  function templateText(f) {
-    var base = TEMPLATE[f.template] || f.template;
-    if (f.cohort !== "INDUSTRY_US_EUROPE") return base;
-    return base + ": Vergleich mit " + (PEERS[f.template] || "Branchenwerten") + " aus USA und Europa. Weil es in Europa zu wenige Vergleichswerte gibt (unter 200), " +
-      "stuft Quant die Bausteine dieser Vorlage gemeinsam mit den Banken, Versicherern und Immobilienfirmen der USA ein – dieselben Formeln, Quoten ohne Währung.";
-  }
+  function templateText(f) { return (TEMPLATE[f.template] || f.template) + ": wie bei US-Aktien dieser Branche gerechnet und gegen die US-Titel derselben Vorlagen eingestuft."; }
   var MISSING = { INPUT_NOT_MATERIALIZED: "fehlt in den Geschäftszahlen", NO_PIT_SHARE_COUNT: "ohne Börsenwert (keine ausstehende Aktienzahl)",
     NO_SHARE_COUNT: "ohne Börsenwert (keine Aktienzahl im Geschäftsjahr)", NO_PRICE: "ohne Börsenwert (kein Schlusskurs)",
     FX_UNAVAILABLE: "ohne Börsenwert (kein Wechselkurs der EZB)", NO_REPORTING_CURRENCY: "ohne Börsenwert (Berichtswährung unbekannt)",
     REPORTING_CURRENCY_MISMATCH: "ohne Börsenwert (Bericht in US-Dollar, Aktienzahl kann sich auf ADS beziehen)",
-    POPULATION_TOO_SMALL: "zu wenige Vergleichswerte (unter 200)", FUNDAMENTALS_UNAVAILABLE: "keine Geschäftszahlen" };
+    POPULATION_TOO_SMALL: "zu wenige Vergleichswerte (unter 200)", US_REFERENCE_MISSING: "kein US-Vergleichswert", FUNDAMENTALS_UNAVAILABLE: "keine Geschäftszahlen" };
   var FY_LABEL = "Geschäftsjahr statt letzte zwölf Monate";
   var STATE = { INSUFFICIENT_WEIGHTED_COVERAGE: "Zu wenige Bausteine belegt (nötig sind 60 % des Gewichts).", INSUFFICIENT_COMPONENTS: "Zu wenige Bausteine belegt (nötig sind drei).",
     MANDATORY_COMPONENT_MISSING: "Ein Pflichtbaustein fehlt.", FUNDAMENTALS_UNAVAILABLE: "Für diese Aktie liegen keine Geschäftszahlen vor.",
@@ -114,10 +109,10 @@
     var q = r.quantScore, w = data.methodology && data.methodology.factorWeights || {};
     var weights = ORDER.filter(function (id) { return w[id]; }).map(function (id) { return NAME[id] + " " + String(Math.round(w[id] * 10000) / 100).replace(".", ",") + " %"; }).join(" · ");
     var box = el("section", { class: "qk-story qk-block", "data-quant-score": "" });
-    box.append(el("div", { class: "qk-sh" }, [el("h2", { text: "Quant Score" }), el("span", { text: "Region Europa" })]));
+    box.append(el("div", { class: "qk-sh" }, [el("h2", { text: "Quant Score" }), el("span", { text: SCALE })]));
     var tile = el("div", { class: "qk-tile kr-chart" });
     if (q) tile.append(el("p", { class: "kr-big" }, [el("em", { text: num(q.value, 0) }), document.createTextNode(" von 100")]),
-      el("p", { class: "kr-sub", text: "Platz " + q.place + " von " + q.of + " europäischen Aktien mit Quant Score · belegt " + num(q.weight * 100, 0) + " % des Gewichts" + (q.bandLabel ? " · " + q.bandLabel : "") }));
+      el("p", { class: "kr-sub", text: "Platz " + q.place + " von " + q.of + " europäischen Aktien mit Quant Score" + (typeof q.position === "number" ? " · höher als " + num(q.position, 0) + " % der US-Aktien" : "") + " · belegt " + num(q.weight * 100, 0) + " % des Gewichts" + (q.bandLabel ? " · " + q.bandLabel : "") }));
     else tile.append(el("p", { class: "kr-sub", text: r.quantScoreText || "Quant Score nicht verfügbar." }));
     tile.append(el("p", { class: "qx-small", text: "Gewichteter Durchschnitt der vorhandenen Faktorwerte mit den Gewichten der US-Methodik (" + weights + "); er entsteht erst ab 60 % belegtem Gewicht. " + REGION_NOTE + " Er beschreibt das Profil und sagt nichts über künftige Kurse. Keine Anlageempfehlung." }));
     box.append(tile);
@@ -128,10 +123,8 @@
     var U = global.VUUI, f = r.factors || {}, keys = ORDER.filter(function (k) { return k !== "revisions"; });
     var val = function (k) { var x = f[k]; return x && !x.state && typeof x.score === "number" ? Math.max(0, Math.min(100, Math.round(x.score))) : null; };
     var card = el("div", { class: "qv3-profile qk-profile" });
-    /* Europa wird ohne Branchenvergleich gerechnet (nur Grundgesamtheit EUROPE): Preis und Ruhe ohne „Branche“ benennen. */
-    var OWN = { value: "Preis", risk: "Ruhiger Kurs" };
-    var label = function (k) { return OWN[k] || (U && U.PROFILE ? U.PROFILE.label[k] : NAME[k]); };
-    card.innerHTML = '<div class="qk-sh qv3-profile-h"><h2>Das Profil</h2><span>0–100 · Rang in Europa</span></div><div class="qk-tile qk-prof"><div class="qk-prof-top">' +
+    var label = function (k) { return U && U.PROFILE ? U.PROFILE.label[k] : NAME[k]; };
+    card.innerHTML = '<div class="qk-sh qv3-profile-h"><h2>Das Profil</h2><span>0–100 · im Vergleich zu US-Aktien</span></div><div class="qk-tile qk-prof"><div class="qk-prof-top">' +
       (U && U.radar ? U.radar(keys.map(val), { size: 150, names: keys.map(label), label: "Das Profil von " + (r.name || r.ticker) }) : "") +
       '<div class="qk-pbars" role="list">' + keys.map(function (k) {
         var v = val(k);
@@ -145,7 +138,7 @@
     var d = el("details", { class: "qx-factor dx-zahlen-karte tone-" + t, id: "faktor-" + id, dataset: { factor: id } });
     d.append(el("summary", { class: "qx-frow" }, [
       el("span", { class: "qx-fr-name" }, [el("span", { class: "qx-fr-label", text: ASK[id] }),
-        el("small", { class: "qx-fr-rank", text: NAME[id] + (available ? " · höher als " + num(f.position, 0) + " % der europäischen Aktien" : "") }),
+        el("small", { class: "qx-fr-rank", text: NAME[id] + (available ? " · höher als " + num(f.position, 0) + " % der US-Aktien" : "") }),
         X.pill((available ? mark(f) + " " + (f.bandLabel || "") : "Nicht bewertbar"), t)]),
       el("b", { class: "qx-fr-value num", text: available ? String(Math.round(f.score)) : "–" }),
       available ? el("span", { class: "vu-bar qv2-fbar", "aria-hidden": "true", style: "--v:" + Math.max(2, Math.min(100, f.score)).toFixed(0) }, [el("i")])
@@ -153,7 +146,7 @@
       el("i", { class: "qv2-chev", "aria-hidden": "true" })
     ]));
     var body = el("div", { class: "qx-factor-body" }, [el("p", { class: "dx-bewertung-erklaerung", text: NOTE[id] }),
-      f && f.template ? el("p", { class: "qx-small", dataset: { cohort: f.cohort || "EUROPE" }, text: templateText(f) }) : null]);
+      f && f.template ? el("p", { class: "qx-small", text: templateText(f) }) : null]);
     var parts = f ? Object.keys(f.components || {}) : [];
     if (parts.length) {
       body.append(el("h3", { class: "qx-sub", text: "Woraus der Wert besteht" }));
@@ -187,13 +180,13 @@
     } catch (e) { headApi = null; }
     if (!headApi) hero.append(el("h1", { class: "qx-h1", text: r.name || r.ticker }));
     var fu = r.fundamentals, m = r.metrics || {};
-    root.append(el("p", { class: "qx-small" }, [el("b", { text: r.ticker || "" }), document.createTextNode(" · " + (VENUE[r.mic] || r.mic || "–") + " · Region Europa · " + priceText(r))]));
+    root.append(el("p", { class: "qx-small" }, [el("b", { text: r.ticker || "" }), document.createTextNode(" · " + (VENUE[r.mic] || r.mic || "–") + " · " + priceText(r))]));
     root.append(scoreBlock(r, data));
     if (r.eligible) root.append(profileBlock(r));
     else root.append(X.notice("Kurse noch nicht bewertbar", (r.reasons || []).map(function (x) { return x.text; }).join(" ") +
       " Quant bewertet die Kurse einer europäischen Aktie erst, wenn mindestens 253 Handelstage vorliegen, im letzten Jahr höchstens 5 % der Handelstage fehlen, keine Lücke länger als 5 Tage ist und kein Kurssprung ungeklärt ist."));
     var f = r.factors || {}, fyb = fu && fu.fiscalYearBasis, fyParts = fyb && fyb.components ? fyb.components : [], mc = fu && fu.marketCap;
-    root.append(el("section", { class: "qk-chaps" }, [el("div", { class: "qk-sh" }, [el("h2", { text: "Die Eigenschaften" }), el("span", { text: "Region Europa" })]),
+    root.append(el("section", { class: "qk-chaps" }, [el("div", { class: "qk-sh" }, [el("h2", { text: "Die Eigenschaften" }), el("span", { text: SCALE })]),
       el("div", { class: "qx-factors qv-frows" }, ORDER.filter(function (id) { return r.eligible || (id !== "momentum" && id !== "risk"); }).map(function (id) { return factorRow(id, f[id], fyParts); }))]));
     root.append(el("p", { class: "qx-small" }, [
       ["Geschäftszahlen bis", fu && fu.asOf ? day(fu.asOf) : "keine"],
@@ -203,14 +196,10 @@
       ["Börsenwert", mc ? num(mc.value / 1e9, 1) + " Mrd. " + (mc.currency === "EUR" ? "€" : mc.currency) + " (letzter Schluss × verwässerte Aktienzahl Geschäftsjahr " + mc.sharesFy + ")"
         : fu && fu.marketCapReason ? (MISSING[fu.marketCapReason] || "nicht verfügbar").replace(/^ohne Börsenwert \((.*)\)$/, "nicht verfügbar: $1") : "–"]
     ].reduce(function (a, p, i) { if (i) a.push(document.createTextNode(" · ")); a.push(document.createTextNode(p[0] + " "), el("b", { text: p[1] })); return a; }, [])));
-    var tplFactor = ["quality", "value", "profitability"].map(function (k) { return f[k]; }).filter(function (x) { return x && x.cohort === "INDUSTRY_US_EUROPE"; })[0];
-    if (tplFactor) root.append(el("p", { class: "qx-small qx-template-cohort", text: "Vergleich mit " + (PEERS[tplFactor.template] || "Branchenwerten") +
-      " aus USA und Europa: Qualität, Bewertung und Profitabilität dieser Aktie sind mit der " + (TEMPLATE[tplFactor.template] || "Branchenvorlage") +
-      " gerechnet und gegen die Titel derselben Vorlagen aus USA und Europa eingestuft (in Europa allein zu wenige Vergleichswerte). Wachstum, Momentum und Risiko sowie Platz und Quant Score bleiben innerhalb Europas." }));
     if (fyParts.length) root.append(el("p", { class: "qx-small", text: FY_LABEL + ": " + fyParts.map(function (cid) { return PART[cid] || cid; }).join(", ") +
       " aus dem Geschäftsjahr bis " + day(fyb.fiscalYearEnd) + " – für diese Werte fehlen Zahlen der letzten zwölf Monate." }));
     root.append(el("p", { class: "qx-small", text: ASSUMPTION }),
-      el("p", { class: "qx-small", text: REGION_NOTE + " Gerechnet auf splitbereinigten Schlusskursen in Börsenwährung; das 52-Wochen-Hoch ist das höchste Schlusskursniveau. Geschäftszahlen: Fiscal.ai, Formeln und Gewichte wie bei den US-Aktien (quant-v2). Keine Anlageempfehlung." }));
+      el("p", { class: "qx-small", text: REGION_NOTE + " Gerechnet auf splitbereinigten Schlusskursen in Börsenwährung; das 52-Wochen-Hoch ist das höchste Schlusskursniveau. Geschäftszahlen: Fiscal.ai, Formeln und Gewichte wie bei den US-Aktien (quant-v2). Abweichung: Beta gegen den DAX statt gegen den US-Vergleichsindex. Keine Anlageempfehlung." }));
     return headApi && headApi.dispose ? headApi.dispose : null;
   }
 
