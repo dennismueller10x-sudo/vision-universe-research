@@ -40,6 +40,14 @@ export const SHARDS = 128;
 export const shardOf = (isin) => { let h = 0; for (const c of isin) h = (h * 31 + c.charCodeAt(0)) >>> 0; return String(h % SHARDS).padStart(3, "0"); };
 export const QUANT_MIN_COVER = 50;
 /** Ertragsverwendung aus dem Namen, wenn der Anbieter sie nicht liefert ("(Acc)", "Distributing", "1C", "1D"). */
+/** Ertragsverwendung der Anbieterangabe vereinheitlichen (deutsch/englisch, Umlaut oder nicht, Kurzformen). */
+export function evNorm(x) {
+  const s = String(x || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  if (!s || /and\/or|und\/oder/.test(s)) return null;
+  if (/^(thesaur|capitali|accumul|acc\b|reinvest|keine ertr)/.test(s)) return "T";
+  if (/^(ausschu|distrib|dist\b|dis\b|income|semi-annual|annual|monthly|quarterly|jahrlich|halbjahr|quartal|monatlich)/.test(s)) return "A";
+  return null;
+}
 export function evAusName(n) {
   const s = String(n || "");
   if (/\b(Dist|Dis|Distributing|Ausschüttend|Ausschuettend|Inc)\b|\b\d[Dd]\b/.test(s)) return "A";
@@ -188,6 +196,35 @@ export function sriSchaetzung(series) {
 const HEBEL_KRYPTO = /\b(2x|3x|4x|5x|leveraged|levered|inverse|short|daily|bitcoin|ethereum|crypto|krypto)\b/i;
 export const avAusSchaetzung = (e, name) => (!e ? null : e.vol >= 33 ? false : HEBEL_KRYPTO.test(String(name || "")) ? null : e.vol < 27 ? true : null);
 
+/* Einzelrecherche (Owner 21.12.2026): Werte, die kein Datenlauf liefert, aus dem Basisinformationsblatt bzw. Factsheet
+   des Anbieters, je Eintrag mit Quelle und Datum (products/vorsorge/producer/recherche/etf-recherche.json).
+   Ein Wert aus dem Datenlauf hat immer Vorrang; die Recherche fuellt nur Luecken. */
+export const RECHERCHE_DATEI = join(ROOT, "products/vorsorge/producer/recherche/etf-recherche.json");
+export function ladeRecherche(file = RECHERCHE_DATEI) {
+  if (!existsSync(file)) return {};
+  const j = J(file);
+  return j?.eintraege || {};
+}
+export function mitRecherche(f, rq, isin) {
+  if (!rq) return f;
+  const g = { ...(f || { isin }) };
+  if (g.sri == null && Number.isInteger(rq.sri) && rq.sri >= 1 && rq.sri <= 7) { g.sri = rq.sri; g.sriQuelle = "recherche"; }
+  if (g.ter == null && g.laufendeKosten == null && typeof rq.ter === "number" && rq.ter >= 0 && rq.ter < 5) g.ter = rq.ter;
+  if (!evNorm(g.ertragsverwendung) && (rq.ertrag === "A" || rq.ertrag === "T")) g.ertragsverwendung = rq.ertrag === "A" ? "ausschüttend" : "thesaurierend";
+  if (g.fondsvolumen == null && typeof rq.volumenMioEur === "number" && rq.volumenMioEur > 0) { g.fondsvolumen = rq.volumenMioEur * 1e6; g.volWaehrung = "EUR"; }
+  if (!g.kidUrl && /^https:\/\//.test(rq.quelle || "")) g.kidUrl = rq.quelle;
+  if (!g.auflage && /^\d{4}-\d{2}-\d{2}$/.test(rq.auflage || "")) g.auflage = rq.auflage;
+  g.recherche = { quelle: rq.quelle || null, stand: rq.stand || null };
+  return g;
+}
+/** Vollstaendig = Risikoklasse (offiziell, recherchiert oder berechnet), Kosten, Ertragsverwendung, Wertentwicklung und
+ *  (ausser bei Fonds juenger als 18 Monate) und bei Aktien-ETFs die Region. Nur vollstaendige ETFs zeigt die App (Owner 21.12.2026). */
+export function vollstaendig(r) {
+  // Wertentwicklung: junge Fonds (Auflage < 18 Monate) duerfen noch keine haben
+  const jung = !!r.au && Date.now() - Date.parse(r.au) < 548 * 864e5;
+  return (r.s != null || r.sx != null) && r.t != null && !!r.ev && (jung || !!(r.p && Object.values(r.p).some((v) => v != null))) && (r.kl !== "Aktien" || !!r.re);
+}
+
 async function main() {
   if (!args.out || !args.universe) throw Error("--universe und --out noetig");
   const uni = J(args.universe);
@@ -198,6 +235,7 @@ async function main() {
     if (existsSync(join(dir, "nav.json"))) Object.assign(navs, J(join(dir, "nav.json")));
   }
   const lsx = args.lsx && existsSync(args.lsx) ? J(args.lsx) : {};
+  const RECH = ladeRecherche(args.recherche || RECHERCHE_DATEI);
 
   /* Waehrungen fuer Fondsvolumen */
   let FX = { EUR: 1 };
@@ -316,7 +354,7 @@ async function main() {
   const sriKlasse = new Map();
   for (const [, f] of fonds) if (f.sri != null && f.name) { const k = nameKey(f.name); if (k && !sriKlasse.has(k)) sriKlasse.set(k, f.sri); }
   for (const u of universe) {
-    const f = fonds.get(u.isin) || null;
+    const f = mitRecherche(fonds.get(u.isin) || null, RECH[u.isin], u.isin);
     let lx = lsx[u.isin] && lsx[u.isin].perf ? lsx[u.isin] : null;
     // Aeltere Kursdateien ohne Split-Bereinigung: auf den Wochenwerten nachholen; Zeitraeume vor dem Split neu rechnen.
     if (lx && !lx.splits && lx.reihe?.length > 1) {
@@ -346,7 +384,7 @@ async function main() {
     const ps = navOk ? "nav" : lx ? "kurs" : null;
     const serie = navOk && navs[u.isin]?.reihe?.length ? packWeekly(navs[u.isin].reihe) : lx?.reihe?.length ? packWeekly(lx.reihe) : null;
     const ri = navOk ? risiko(navs[u.isin]?.reihe) : null;
-    const vol = f ? eur(f.fondsvolumen, f.waehrung) : null;
+    const vol = f ? eur(f.fondsvolumen, f.volWaehrung || f.waehrung) : null;
     // Risikoklasse: offiziell (KID/EPT) > Schwester-Anteilsklasse (offiziell) > berechnet nach PRIIPs aus dem Kursverlauf.
     let sx = null, sq = null, avx = null;
     if (f?.sri == null) {
@@ -361,10 +399,10 @@ async function main() {
       i: u.isin, wkn: lx?.wkn || null, n: name, e: eid, el: elabel, w: f?.waehrung || u.waehrung || null,
       t: r2(f?.ter ?? f?.laufendeKosten ?? null), lk: r2(f?.laufendeKosten ?? null), tk: r2(f?.transaktionskosten ?? null), s: f?.sri ?? null,
       av: (f ? (f.avdGeeignet ?? (f.sri != null ? f.sri <= 5 : null)) : null) ?? avx, sx, sq,
-      v: vol ? Math.round(vol / 1e6) : null, ev: f?.ertragsverwendung === "ausschuettend" ? "A" : f?.ertragsverwendung === "thesaurierend" ? "T" : evAusName(name),
+      v: vol ? Math.round(vol / 1e6) : null, ev: evNorm(f?.ertragsverwendung) || evAusName(name),
       sw: f?.swap ?? null, rp: f?.replikation || null, au: f?.auflage || null,
       tr: !!u.lsx, sc: !!(u.gettex || u.xetra), xe: !!u.xetra, tg: !!u.tradegate, us: !EU_SITZ.test(u.isin),
-      ix: tax.indexKey, kl: tax.klasse, re: tax.region, th: tax.themen, sti: tax.stil,
+      ix: tax.indexKey, kl: tax.klasse, re: RECH[u.isin]?.region || tax.region, th: tax.themen, sti: tax.stil,
       p: Object.fromEntries(K.map((k) => [k, zz[k]?.prozent ?? null])), pa5: zz["5J"]?.proJahr ?? null, ps,
       q: A?.q ?? null, qc: A?.qc ?? null, fc: A?.fc ?? null, hn: A?.n ?? null, kgv: A?.mu?.kgv ?? null, sib: sib || null,
       d: f ? 2 : A || lx ? 1 : 0,
@@ -372,7 +410,7 @@ async function main() {
     rows.push(row);
     const sk = shardOf(u.isin);
     (detail[sk] ||= {})[u.isin] = {
-      kid: f?.kidUrl || null, kidStand: f?.kidStand || null, idx: f?.index || null, halte: f?.haltedauerJahre ?? null,
+      kid: f?.kidUrl || null, kidStand: f?.kidStand || f?.recherche?.stand || null, rq: f?.recherche || null, idx: f?.index || null, halte: f?.haltedauerJahre ?? null,
       perf: zz, pstand: navOk ? f.wertentwicklung.stichtag : lx?.perf?.stichtag || null, phinweis: f?.wertentwicklung?.hinweis || null,
       serie, ri, h: src === u.isin ? A?.h || null : null, hsrc: src && src !== u.isin ? src : null, hart: src && src !== u.isin ? (src === ixSwap ? "index" : "klasse") : null,
       hstand: A?.stand || null, rest: A?.rest ?? null, fx: A?.fx || null, mu: A?.mu || null, top10: A?.top10 ?? null, la: A?.la || null, se: A?.se || null, kl: A?.kl || null,
@@ -391,10 +429,11 @@ async function main() {
     r.sx = l[Math.floor(l.length / 2)]; r.sq = "index";
     if (r.av == null && !/\b(2x|3x|leveraged|inverse|short|daily)\b/i.test(r.n || "")) r.av = r.sx <= 5;
   }
+  for (const r of rows) r.vz = vollstaendig(r) && !RECH[r.i]?.aufgeloest ? 1 : 0;
 
   /* Gruppen: gleicher Index, Themen */
   const gruppen = {};
-  for (const r of rows) if (r.ix && !r.us) (gruppen[r.ix] ||= []).push(r.i);
+  for (const r of rows) if (r.ix && !r.us && r.vz) (gruppen[r.ix] ||= []).push(r.i);
   const idx = Object.entries(gruppen).filter(([, v]) => v.length >= 2).map(([k, v]) => {
     const base = k.split(":")[0];
     let label = T.LABELS.index[base] || k;
@@ -407,7 +446,7 @@ async function main() {
   for (const sh of Object.values(detail)) for (const [isin, d] of Object.entries(sh)) if (d.serie) serieOf.set(isin, d.serie);
   const spark = (isin) => { const s = serieOf.get(isin); if (!s) return null; const w = s.w.slice(-53); const b = w[0]; return w.filter((_, i) => i % 2 === 0 || i === w.length - 1).map((v) => Math.round((v / b) * 1000)); };
   const mini = (r) => [r.i, shortName(r.n), r.el, r.t, r.p["1J"], r.q, spark(r.i), r.v, r.s, r.tr ? 1 : 0, r.sc ? 1 : 0, r.av ? 1 : 0];
-  const pool = rows.filter((r) => !r.us && r.d >= 1);
+  const pool = rows.filter((r) => !r.us && r.d >= 1 && r.vz);
   const big = (r) => (r.v || 0) >= 100;
   const hasP = (r) => (r.p["1J"] != null ? 1 : 0) + (serieOf.has(r.i) ? 1 : 0);
   const byVol = (a, b) => (b.v || 0) - (a.v || 0) || hasP(b) - hasP(a) || (a.t ?? 9) - (b.t ?? 9);
@@ -442,13 +481,13 @@ async function main() {
     return { k: g.k, label: g.label, n: g.n, anbieter: new Set(list.map((r) => r.e)).size, tMin: ts.length ? Math.min(...ts) : null, tMax: ts.length ? Math.max(...ts) : null, pMin: p.length ? Math.min(...p) : null, pMax: p.length ? Math.max(...p) : null, vol: list.reduce((s, r) => s + (r.v || 0), 0), spark: largest ? spark(largest.i) : null, groesster: largest ? mini(largest) : null };
   }).sort((a, b) => b.vol - a.vol);
   const start = { schema: "vu-vorsorge-ucits-start-1.0.0", generatedAt: new Date().toISOString().slice(0, 10), held: gIndex.slice(0, 6), gruppen: gIndex.slice(0, 30), reihen, themen,
-    anzahl: { alle: rows.length, tradeRepublic: rows.filter((r) => r.tr).length, scalable: rows.filter((r) => r.sc).length, avd: rows.filter((r) => r.av === true).length, anbieter: new Set(rows.map((r) => r.e)).size } };
+    anzahl: (() => { const v = rows.filter((r) => r.vz); return { alle: v.length, tradeRepublic: v.filter((r) => r.tr).length, scalable: v.filter((r) => r.sc).length, avd: v.filter((r) => r.av === true).length, anbieter: new Set(v.map((r) => r.e)).size, ausgeblendet: rows.length - v.length }; })() };
 
   /* Ausgabe */
   const out = resolve(args.out);
   if (existsSync(join(out, "d"))) rmSync(join(out, "d"), { recursive: true });
   mkdirSync(join(out, "d"), { recursive: true });
-  const FIELDS = ["i", "wkn", "n", "e", "el", "w", "t", "lk", "tk", "s", "av", "sx", "sq", "v", "ev", "sw", "rp", "au", "tr", "sc", "xe", "tg", "us", "ix", "kl", "re", "th", "sti", "p", "pa5", "ps", "q", "qc", "fc", "hn", "kgv", "sib", "d"];
+  const FIELDS = ["i", "wkn", "n", "e", "el", "w", "t", "lk", "tk", "s", "av", "sx", "sq", "v", "ev", "sw", "rp", "au", "tr", "sc", "xe", "tg", "us", "ix", "kl", "re", "th", "sti", "p", "pa5", "ps", "q", "qc", "fc", "hn", "kgv", "sib", "d", "vz"];
   const stand = uni.stand;
   const count = (fn) => rows.filter(fn).length;
   const meta = {
