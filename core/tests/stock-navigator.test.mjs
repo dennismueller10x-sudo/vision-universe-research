@@ -46,12 +46,15 @@ test("Perspektiven · Elliott-Profiansicht aktiviert „Wellen“ (/elliott/#/<T
   assert.match(w, /href="\/elliott\/#\/NVDA"/);
 });
 
-test("Kacheln · Europa: nur Discover verlinkt, die anderen erklaeren die Region", () => {
+test("Kacheln · Europa: Discover, Technical, Technik und Elliott verlinkt (Owner 20.12.2026), die anderen erklaeren die Region", () => {
   const ctx = SC.parse("/discover/#/s/EUROPE/ref_SAP_DE_XETR").ctx;
-  const h = NAV.html(ctx, SC.availability(ctx, { schema: SC.SCHEMA, modules: { discover: { EUROPE: ["ref_SAP_DE_XETR"] } } }), "discover");
-  const c = chips(h);
-  assert.match(c[0], /href="\/discover\/#\/s\/EUROPE\/ref_SAP_DE_XETR"/);
-  for (const a of c.slice(1)) { assert.doesNotMatch(a, /href=/); assert.match(a, /aria-disabled="true"/); }
+  const h = NAV.html(ctx, SC.availability(ctx, { schema: SC.SCHEMA, modules: { discover: { EUROPE: ["ref_SAP_DE_XETR"] }, technical: { EUROPE: ["ref_SAP_DE_XETR"] } } }), "discover");
+  const c = chips(h), by = (m) => c.find((a) => a.includes('data-module="' + m + '"'));
+  assert.match(by("discover"), /href="\/discover\/#\/s\/EUROPE\/ref_SAP_DE_XETR"/);
+  assert.match(by("technical"), /href="\/technical\/#\/chart\/EUROPE\/ref_SAP_DE_XETR"/);
+  assert.match(by("technik"), /href="\/elliott\/#\/EUROPE\/ref_SAP_DE_XETR"/);
+  if (by("elliott")) assert.match(by("elliott"), /href="\/elliott\/#\/EUROPE\/ref_SAP_DE_XETR\?ansicht=profi"/);
+  for (const m of ["quant", "supertrader", "fundamental", "hedgefonds"]) { const a = by(m); assert.ok(a, m); assert.doesNotMatch(a, /href=/); assert.match(a, /aria-disabled="true"/); }
   assert.match(h, /europäisches Listing – Quant analysiert derzeit nur US-Aktien/);
   assert.doesNotMatch(h, /<script|javascript:/i);
 });

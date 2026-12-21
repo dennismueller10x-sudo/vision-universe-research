@@ -111,7 +111,8 @@
   }
   /* "Dieselbe Aktie in ...": Quant, Technical, Fundamental, Supertrader - nur Welten, die den Titel belegt fuehren
      (StockContext.moduleState "available" aus dem Verfuegbarkeits-Ausschnitt des Navigators, derselbe Abruf, kein zweiter).
-     Ohne Beleg ("unknown") kein Link. Europa: diese Welten adressieren keine europaeischen Listings, also kein Block. */
+     Ohne Beleg ("unknown") kein Link. Europa (Owner 20.12.2026): nur Technical adressiert europaeische Listings
+     (#/chart/EUROPE/<securityId>); eine gesperrte Europa-Aktie hat nirgends eine Analyse, also kein Abruf. */
   var WORLDS = ["quant", "technical", "fundamental", "supertrader"];
   function worldLinks(SC, ctx, manifest) {
     if (!SC || !ctx || !manifest) return [];
@@ -122,7 +123,7 @@
   function worlds(page, detail, opts) {
     var N = global.VUStockNavigator, SC = global.VUCore && global.VUCore.StockContext;
     var ctx = N && SC && stockContext(SC, detail);
-    if (!ctx || !WORLDS.some(function (p) { return SC.href(ctx, p); })) return Promise.resolve(null);
+    if (!ctx || (detail && detail.publicationBlocked) || !WORLDS.some(function (p) { return SC.href(ctx, p); })) return Promise.resolve(null);
     return N.loadShard(ctx, opts && opts.fetch).then(function (manifest) {
       var links = worldLinks(SC, ctx, manifest), next = page.querySelector(".dv2-stock-next");
       if (!links.length || !page.isConnected || page.querySelector(".dv2-worlds")) return null;

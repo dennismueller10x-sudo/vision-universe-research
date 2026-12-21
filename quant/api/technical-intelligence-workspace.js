@@ -17,7 +17,10 @@
 (function (global) {
   "use strict";
   var BASE = "/quant/data/technical-intelligence/v3/";
-  var ALLOWED = /^\/quant\/data\/technical-intelligence\/v3\/(meta\.json|index\.json\.gz|discover-rows\.json|rules-catalog\.json|alerts\.json|evidence-summary\.json|method-evidence\.json|shards\/[A-Z0-9._-]{2}\.json\.gz|markets\/(index\.json|[A-Z0-9]{2,8}\.json\.gz))$/;
+  var ALLOWED = /^\/quant\/data\/technical-intelligence\/v3\/(meta\.json|index\.json\.gz|discover-rows\.json|rules-catalog\.json|alerts\.json|evidence-summary\.json|method-evidence\.json|shards\/[A-Z0-9._-]{2}\.json\.gz|markets\/(index\.json|[A-Z0-9]{2,8}\.json\.gz)|europe\/(index\.json|ref_[A-Z0-9_]+_[A-Z0-9]{4}\.json\.gz))$/;
+  /* Europa-Aktien (Owner 20.12.2026): eigene Ablage v3/europe/<securityId>.json.gz, Schluessel ist die securityId
+     (scripts/technical/lib/ti-europe.mjs). Ein Europa-Kuerzel ist nie eindeutig gegen ein US-Kuerzel (SAP, MRK). */
+  var EU_ID = /^ref_[A-Z0-9_]+_[A-Z0-9]{4}$/;
   /* Leitmaerkte (Elliott-Neustart Schritt 2): eigene Ablage v3/markets/<ID>.json.gz, gleiche Form wie ein Shard.
      Dieselbe Liste wie scripts/technical/lib/ti-markets.mjs#MARKETS (Test ti-markets prueft die Gleichheit). */
   var MARKETS = ["SPY", "QQQ", "DIA", "IWM", "FEZ", "URTH", "EEM", "BTCUSD", "ETHUSD", "SOLUSD", "XRPUSD", "XAUUSD", "XAGUSD", "USOIL", "UKOIL", "NATGAS"];
@@ -47,6 +50,7 @@
 
   /** Analyse eines Titels: { state, analysis, meta } — state AVAILABLE | NOT_AVAILABLE | ERROR. */
   function getAnalysis(ticker) {
+    if (EU_ID.test(String(ticker || ""))) return getEurope(String(ticker));
     var t = String(ticker || "").toUpperCase();
     if (!/^[A-Z0-9.-]{1,12}$/.test(t)) return Promise.resolve({ state: "NOT_AVAILABLE", reason: "INVALID_TICKER" });
     var file = MARKETS.indexOf(t) >= 0 ? "markets/" + t + ".json.gz" : "shards/" + shardKey(t) + ".json.gz";
@@ -57,6 +61,21 @@
       })
       .catch(function (e) { return { state: e && e.status === 404 ? "NOT_AVAILABLE" : "ERROR", reason: e && e.message }; });
   }
+  /** Europa-Aktie: Analyse oder NOT_AVAILABLE mit dem Grund aus v3/europe/index.json (skipped). */
+  function getEurope(id) {
+    var meta = load(BASE + "meta.json").catch(function () { return null; });
+    return Promise.all([load(BASE + "europe/" + id + ".json.gz"), meta]).then(function (r) {
+      var a = r[0] && r[0].instruments ? r[0].instruments[id] : null;
+      return a ? { state: "AVAILABLE", analysis: a, meta: r[1] } : { state: "NOT_AVAILABLE", reason: "NOT_COVERED", meta: r[1] };
+    }).catch(function (e) {
+      if (!e || e.status !== 404) return { state: "ERROR", reason: e && e.message };
+      return getEuropeIndex().then(function (ix) {
+        var s = (ix && ix.skipped || []).filter(function (x) { return x.t === id; })[0];
+        return { state: "NOT_AVAILABLE", reason: s ? s.reason : "NOT_COVERED", text: s ? s.text : null, region: "EUROPE" };
+      }, function () { return { state: "NOT_AVAILABLE", reason: "NOT_COVERED", region: "EUROPE" }; });
+    });
+  }
+  function getEuropeIndex() { return load(BASE + "europe/index.json"); }
   function getIndex() { return load(BASE + "index.json.gz"); }
   function getMarkets() { return load(BASE + "markets/index.json"); }
   function getDiscoverRows() { return load(BASE + "discover-rows.json"); }
@@ -97,5 +116,5 @@
   /** Evidenz-Status je Methode (Validierungsstudie): fehlt die Datei, zeigt die Seite neutrale Standardtexte. */
   function getMethodEvidence() { return load(BASE + "method-evidence.json").catch(function () { return null; }); }
 
-  global.VUTechnicalIntelligence = { BASE: BASE, shardKey: shardKey, getAnalysis: getAnalysis, getIndex: getIndex, getMarkets: getMarkets, MARKETS: MARKETS, getDiscoverRows: getDiscoverRows, getRulesCatalog: getRulesCatalog, getMeta: getMeta, getEvidenceSummary: getEvidenceSummary, getAlerts: getAlerts, getWatchlistAlerts: getWatchlistAlerts, watchlistAlerts: watchlistAlerts, ALERT_TEXT: ALERT_TEXT, getMethodEvidence: getMethodEvidence, ALLOWED: ALLOWED };
+  global.VUTechnicalIntelligence = { BASE: BASE, shardKey: shardKey, getAnalysis: getAnalysis, getEuropeIndex: getEuropeIndex, isEuropeId: function (x) { return EU_ID.test(String(x || "")); }, getIndex: getIndex, getMarkets: getMarkets, MARKETS: MARKETS, getDiscoverRows: getDiscoverRows, getRulesCatalog: getRulesCatalog, getMeta: getMeta, getEvidenceSummary: getEvidenceSummary, getAlerts: getAlerts, getWatchlistAlerts: getWatchlistAlerts, watchlistAlerts: watchlistAlerts, ALERT_TEXT: ALERT_TEXT, getMethodEvidence: getMethodEvidence, ALLOWED: ALLOWED };
 })(typeof window !== "undefined" ? window : globalThis);
