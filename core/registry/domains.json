@@ -592,7 +592,7 @@
       "knownGaps": [
         "Zuerst DAX; Quellenliste von Hand gepflegt (scripts/official-filings/de-esef-sources.json).",
         "Banken und Versicherer ohne Umsatz.",
-        "Quant-Eingabe fuer Quant Europa (Fundamentalfaktoren) mit angenommenem Veroeffentlichungsdatum (Quartal/TTM +60 Tage, Geschaeftsjahr +120 Tage); die Projektion fuehrt kein operatives Ergebnis TTM, keine Quartalsreihen und keine ausstehende Aktienzahl."
+        "Quant-Eingabe fuer Quant Europa (Fundamentalfaktoren) mit angenommenem Veroeffentlichungsdatum (Quartal/TTM +60 Tage, Geschaeftsjahr +120 Tage); die Projektion fuehrt kein operatives Ergebnis TTM und keine Quartalsreihen: fehlende TTM-Werte rechnet Quant aus dem letzten veroeffentlichten Geschaeftsjahr (Datum filed ab 14 Tagen nach Jahresende, sonst +120 Tage), Boersenwert = letzter Schluss x verwaesserte Durchschnittsaktienzahl des Geschaeftsjahres; revenueGrowthTtmYoy bleibt leer."
       ]
     },
     {
@@ -620,7 +620,7 @@
         "Bewertung (KGV, KUV, FCF-Rendite, Boersenwert) zum Kurs des Abruftags; zwischen zwei Abrufen nicht nachgefuehrt.",
         "Nur Titel des Europa-Katalogs; companyKey = MIC_Ticker, abweichende Schluessel in scripts/firecrawl/fiscal-company-keys.json (nicht gefundene Titel: index.json notFound, neuer Versuch nach 90 Tagen).",
         "Halbjahresberichter ohne TTM (Basis Geschaeftsjahr); Werte sind der juengste Stand (restated), nicht point-in-time.",
-        "Quant-Eingabe fuer Quant Europa (Fundamentalfaktoren) mit angenommenem Veroeffentlichungsdatum (Quartal/TTM +60 Tage, Geschaeftsjahr +120 Tage); die Projektion fuehrt kein operatives Ergebnis TTM, keine Quartalsreihen und keine ausstehende Aktienzahl."
+        "Quant-Eingabe fuer Quant Europa (Fundamentalfaktoren) mit angenommenem Veroeffentlichungsdatum (Quartal/TTM +60 Tage, Geschaeftsjahr +120 Tage); die Projektion fuehrt kein operatives Ergebnis TTM und keine Quartalsreihen: fehlende TTM-Werte rechnet Quant aus dem letzten veroeffentlichten Geschaeftsjahr (Datum filed ab 14 Tagen nach Jahresende, sonst +120 Tage), Boersenwert = letzter Schluss x verwaesserte Durchschnittsaktienzahl des Geschaeftsjahres; revenueGrowthTtmYoy bleibt leer."
       ]
     },
     {
@@ -639,7 +639,7 @@
       "freshness": {"kind": "none"},
       "consumers": ["Quant-Rangliste (Filter Region) und Quant-Aktienseite (/quant/#/aktie/<securityId>)", "Supertrader Europa Schattenlauf (intern, nur Lauf-Artefakt)"],
       "knownGaps": [
-        "Profitabilitaet fehlt, solange die Fiscal-Projektion kein operatives Ergebnis TTM fuehrt (roicTtm, operatingMarginTtm); Bewertung fehlt ohne ausstehende Aktienzahl (NO_PIT_SHARE_COUNT); Revisions wie in den USA BLOCKED_EXTERNAL. Damit erreichte am 21.12.2026 kein Titel 60 % Gewicht.",
+        "Profitabilitaet und Bewertung teils auf Geschaeftsjahresbasis statt TTM (fiscalYearBasis je Titel); Boersenwert aus der verwaesserten Durchschnittsaktienzahl des Geschaeftsjahres, nicht der ausstehenden Zahl; Berichterstatter in US-Dollar mit Notierung in anderer Waehrung ohne Boersenwert (REPORTING_CURRENCY_MISMATCH, Aktienzahl evtl. in ADS); Umsatzwachstum TTM fehlt (keine Quartalsreihe); Revisions wie in den USA BLOCKED_EXTERNAL; Versicherer- und Bankvorlage unter 200 Titeln (POPULATION_TOO_SMALL).",
         "Nur Schlusskurse: 52-Wochen-Hoch auf Schlussbasis, kein Volumen.",
         "Beta erst, wenn discover/data/europe/benchmark/dax.json veroeffentlicht ist (#3099)."
       ],

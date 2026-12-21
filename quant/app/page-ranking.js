@@ -39,7 +39,7 @@
   var EUROPE_FILE = "/quant/data/product/europe-quant-v1.json";
   var REGIONS = [["alle", "Alle"], ["usa", "USA"], ["europa", "Europa"], ["deutschland", "Deutschland"]];
   var REGION_NOTE = "Scores sind innerhalb der Region berechnet (USA bzw. Europa).";
-  var ASSUMPTION = "Annahme: Geschäftszahlen gelten 60 Tage nach Quartalsende bzw. 120 Tage nach Geschäftsjahresende als veröffentlicht (Fiscal.ai liefert kein Veröffentlichungsdatum).";
+  var ASSUMPTION = "Annahme: Geschäftszahlen gelten 60 Tage nach Quartalsende bzw. 120 Tage nach Geschäftsjahresende als veröffentlicht; nennt Fiscal.ai für ein Geschäftsjahr ein Veröffentlichungsdatum, gilt dieses. Fehlt ein Wert der letzten zwölf Monate, rechnet Quant mit dem letzten veröffentlichten Geschäftsjahr (Geschäftsjahr statt letzte zwölf Monate).";
   var europeP = null;
   /* Europa nur bei Bedarf laden: der Erstaufruf (USA) liest keine Datei mehr als bisher. */
   function loadEurope() {
@@ -212,7 +212,7 @@
       lead.textContent = state.region === "alle" ? "US-Aktien und europäische Aktien, sortiert nach " + LABEL + ". Jede Region hat ihren eigenen Platz."
         : (de0 ? "Deutsche Aktien" : "Europäische Aktien") + ", sortiert nach " + LABEL + (europe && europe.asOf ? ". Kursstand " + dateDe(europe.asOf) + "." : ".");
       regionNote.hidden = false;
-      regionNote.textContent = REGION_NOTE + " " + ASSUMPTION + (europe && !c.quantScore ? " Noch keine europäische Aktie erreicht 60 % belegtes Gewicht: Profitabilität und Bewertung fehlen, weil die Geschäftszahlen kein operatives Ergebnis der letzten zwölf Monate und keine ausstehende Aktienzahl enthalten. Ohne Quant Score steht „–“, die Eigenschaften stehen an der Aktie." : "");
+      regionNote.textContent = REGION_NOTE + " " + ASSUMPTION + (europe && !c.quantScore ? " Noch keine europäische Aktie erreicht 60 % belegtes Gewicht. Ohne Quant Score steht „–“, die Eigenschaften stehen an der Aktie." : "");
       euTop.hidden = state.region === "alle";
       if (!euTop.hidden) {
         var t = europeRows.filter(function (r) { return typeof r.place === "number" && inRegion(r); }).sort(function (a, b) { return a.place - b.place; }).slice(0, TOP);

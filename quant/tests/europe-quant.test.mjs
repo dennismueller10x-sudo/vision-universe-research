@@ -142,7 +142,7 @@ function projection({ fyEnds = ['2021-12-31', '2022-12-31', '2023-12-31', '2024-
 }
 
 test('EQ-8 Annahme zum Veröffentlichungsdatum: Quartal/TTM +60 Tage, Geschäftsjahr +120 Tage; vorher unsichtbar', () => {
-  assert.equal(Doc.ASSUMPTION_TEXT, 'Annahme: Geschäftszahlen gelten 60 Tage nach Quartalsende bzw. 120 Tage nach Geschäftsjahresende als veröffentlicht (Fiscal.ai liefert kein Veröffentlichungsdatum).');
+  assert.equal(Doc.ASSUMPTION_TEXT, 'Annahme: Geschäftszahlen gelten 60 Tage nach Quartalsende bzw. 120 Tage nach Geschäftsjahresende als veröffentlicht; nennt Fiscal.ai für ein Geschäftsjahr ein Veröffentlichungsdatum, gilt dieses. Fehlt ein Wert der letzten zwölf Monate, rechnet Quant mit dem letzten veröffentlichten Geschäftsjahr (Geschäftsjahr statt letzte zwölf Monate).');
   assert.equal(Doc.knownQuarter('2026-09-30'), '2026-11-29');
   assert.equal(Doc.knownAnnual('2025-12-31'), '2026-04-30');
   const doc = Doc.toConsumerDoc(projection(), '2026-12-18');
@@ -245,7 +245,7 @@ test('EQ-11 Fundamentalfaktoren in der Grundgesamtheit EUROPE: generisch ab 200 
 test('EQ-12 · Eine Ansicht (Owner 21.12.2026): Europa in Rangliste und Aktienseite der Quant-App, Vorgabe USA, Region genannt', async () => {
   const read = (p) => readFileSync(new URL(p, import.meta.url), 'utf8');
   const ranking = read('../app/page-ranking.js'), app = read('../app/app.js'), stock = read('../app/page-stock-europe.js');
-  const ASSUMPTION = 'Annahme: Geschäftszahlen gelten 60 Tage nach Quartalsende bzw. 120 Tage nach Geschäftsjahresende als veröffentlicht (Fiscal.ai liefert kein Veröffentlichungsdatum).';
+  const ASSUMPTION = 'Annahme: Geschäftszahlen gelten 60 Tage nach Quartalsende bzw. 120 Tage nach Geschäftsjahresende als veröffentlicht; nennt Fiscal.ai für ein Geschäftsjahr ein Veröffentlichungsdatum, gilt dieses. Fehlt ein Wert der letzten zwölf Monate, rechnet Quant mit dem letzten veröffentlichten Geschäftsjahr (Geschäftsjahr statt letzte zwölf Monate).';
   // Filter Alle | USA | Europa | Deutschland; ohne Parameter bleibt es USA (Erstaufruf wie bisher), Europa laedt erst bei Bedarf.
   assert.match(ranking, /\["alle", "Alle"\], \["usa", "USA"\], \["europa", "Europa"\], \["deutschland", "Deutschland"\]/);
   assert.match(ranking, /: "usa"; \}/);
@@ -264,4 +264,53 @@ test('EQ-12 · Eine Ansicht (Owner 21.12.2026): Europa in Rangliste und Aktiense
   assert.equal(lastPrice(null, [['2026-12-18', 100]], 'GBX').eurReason, 'FX_UNAVAILABLE');
   const fx = { regionSeries: (pts, cur) => ({ available: true, points: pts.map((p) => [p[0], p[1] / 10]) }) };
   assert.equal(lastPrice(fx, [['2026-12-18', 100]], 'SEK').eur, 10);
+});
+
+test('EQ-13 · Geschäftsjahr statt letzte zwölf Monate: Datum filed, Jahresdokument, Aktienzahl, Börsenwert in Berichtswährung', async () => {
+  // filed gilt ab 14 Tagen nach Jahresende, sonst Jahresende + 120 Tage
+  assert.equal(Doc.FILED_MIN_DAYS, 14);
+  assert.equal(Doc.knownAnnualFrom('2025-12-31', '2026-02-26'), '2026-02-26');
+  assert.equal(Doc.knownAnnualFrom('2025-12-31', '2026-01-05'), '2026-04-30', 'unplausibel frueh');
+  assert.equal(Doc.knownAnnualFrom('2025-12-31', null), '2026-04-30');
+  const p = projection();
+  const a = p.fundamentals.latest.annual;
+  Object.assign(a, { operating_income: { v: 210, end: '2025-12-31', filed: '2026-02-26' }, income_tax_expense: { v: 50, end: '2025-12-31', filed: '2026-02-26' },
+    pretax_income: { v: 200, end: '2025-12-31', filed: '2026-02-26' }, total_debt: { v: 300, end: '2025-12-31', filed: '2026-02-26' },
+    cash_and_equivalents: { v: 200, end: '2025-12-31', filed: '2026-02-26' }, diluted_weighted_average_shares: { v: 100, end: '2025-12-31', filed: '2026-02-26' } });
+  a.revenue.filed = '2026-02-26';
+  const doc = Doc.toConsumerDoc(p, '2026-12-18');
+  // Aktienzahl erst ab Veroeffentlichung
+  assert.equal(Doc.sharesAt(doc, '2026-02-25'), null);
+  const sh = Doc.sharesAt(doc, '2026-12-18');
+  assert.equal(sh.value, 100); assert.equal(sh.basis, 'DILUTED_WEIGHTED_AVERAGE_FY'); assert.equal(sh.end, '2025-12-31');
+  // Jahresdokument: dasselbe compute(), Stichtag = Geschaeftsjahresende, keine Quartalsreihe
+  const fyDoc = Doc.toFiscalYearDoc(doc, '2026-12-18');
+  assert.equal(fyDoc.ttm.operating_income.end, '2025-12-31');
+  assert.equal(fyDoc.ttm.net_debt.v, 100);
+  assert.deepEqual(fyDoc.quarterly, {});
+  const ttm = FI.compute(doc, '2026-12-18', 1000), fy = FI.compute(fyDoc, '2026-12-18', 1000);
+  assert.equal(ttm.raws.operatingMarginTtm, undefined, 'TTM ohne operatives Ergebnis');
+  assert.ok(Number.isFinite(fy.raws.operatingMarginTtm) && Number.isFinite(fy.raws.roicTtm));
+  assert.equal(fy.raws.revenueGrowthTtmYoy, undefined);
+  const { FY_FILL, marketCapFor } = await import('../../scripts/quant/build-europe-quant.mjs');
+  assert.ok(FY_FILL.includes('roicTtm') && FY_FILL.includes('operatingMarginTtm') && FY_FILL.includes('earningsYield'));
+  assert.ok(!FY_FILL.includes('revenueGrowthTtmYoy') && !FY_FILL.includes('revenueCagr3y'), 'Wachstum nie aus dem Geschaeftsjahr ersetzt');
+  // Boersenwert: gleiche Waehrung, Pence -> Pfund, Umrechnung ueber Euro, US-Dollar-Bericht bei Fremdnotierung zurueckgehalten
+  const price = (close, currency) => ({ date: '2026-12-18', close, currency });
+  assert.equal(marketCapFor(null, price(10, 'EUR'), sh, 'EUR').value, 1000);
+  assert.equal(marketCapFor(null, price(500, 'GBX'), sh, 'GBP').value, 500);
+  const fx = { regionSeries: (pts, cur) => ({ available: true, points: pts.map((x) => [x[0], x[1] * ({ SEK: 0.1, CHF: 1.05 })[cur]]) }) };
+  const sek = marketCapFor(fx, price(100, 'SEK'), sh, 'EUR');
+  assert.equal(sek.value, 1000); assert.equal(sek.currency, 'EUR');
+  assert.equal(marketCapFor(fx, price(100, 'GBX'), sh, 'USD').reason, 'REPORTING_CURRENCY_MISMATCH', 'Aktienzahl kann ADS-Einheiten meinen');
+  assert.equal(marketCapFor(null, price(100, 'SEK'), sh, 'EUR').reason, 'FX_UNAVAILABLE');
+  assert.equal(marketCapFor(null, price(100, 'EUR'), null, 'EUR').reason, 'NO_SHARE_COUNT');
+  assert.equal(marketCapFor(null, null, sh, 'EUR').reason, 'NO_PRICE');
+  // Kennzeichnung auf der Aktienseite
+  const page = readFileSync(new URL('../app/page-stock-europe.js', import.meta.url), 'utf8');
+  assert.match(page, /Geschäftsjahr statt letzte zwölf Monate/);
+  assert.match(page, /fiscalYearBasis/);
+  // Workflow liest den aktuellen EZB-Stand vom Datenzweig vor dem Bau
+  const wf = readFileSync(new URL('../../.github/workflows/quant-europe.yml', import.meta.url), 'utf8');
+  assert.ok(wf.indexOf('seed-data-branch.sh fxReference') > 0 && wf.indexOf('seed-data-branch.sh fxReference') < wf.indexOf('name: Quant Europa erzeugen'));
 });

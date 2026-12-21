@@ -44,6 +44,22 @@
    - TTM-Fenster aelter als 400 Tage gegen den Stichtag fallen weg
      (consumer.py TTM_MAX_AGE_DAYS).
 
+   NACHTRAG 21.12.2026 (europe-fundamental-doc-1.1.0, Steuerung nach Owner-Auftrag
+   „Quant Score Europa mit den vorhandenen Daten“):
+   - Jahreswerte tragen in der Projektion ein Datum "filed" (Veroeffentlichung
+     laut Fiscal.ai). Es gilt, wenn es mindestens 14 Tage nach dem
+     Geschaeftsjahresende liegt; sonst (fehlend oder unplausibel frueh) bleibt
+     es bei Geschaeftsjahresende + 120 Tage. Ein spaeteres "filed" (juengerer
+     Bericht mit Vorjahreszahlen) macht einen Wert nur spaeter bekannt, nie
+     frueher.
+   - toFiscalYearDoc: dasselbe Dokument mit dem juengsten bekannten
+     Geschaeftsjahr an Stelle der letzten zwoelf Monate. Darauf rechnet
+     wieder unveraendert compute(); der Erzeuger nimmt daraus nur Rohwerte,
+     die auf TTM-Basis fehlen (operatives Ergebnis TTM fuehrt die Projektion
+     nicht), und kennzeichnet sie „Geschäftsjahr statt letzte zwölf Monate“.
+   - sharesAt: verwaesserte durchschnittliche Aktienzahl des juengsten
+     bekannten Geschaeftsjahres; daraus der Boersenwert (Kurs x Aktien).
+
    BRANCHENVORLAGEN
    Ohne SIC traegt die Vorlage von Fiscal.ai (fetch.reportingTemplate) die
    Zuordnung: "Financials" und "Capital Markets" -> Bilanzbank-Vorlage
@@ -55,11 +71,11 @@
   "use strict";
   var isNode = typeof module !== "undefined" && module.exports;
 
-  var VERSION = "europe-fundamental-doc-1.0.0";
+  var VERSION = "europe-fundamental-doc-1.1.0";
   var SCHEMA = "vu-consumer-fundamentals-1.0.0";
   var LAG = Object.freeze({ QUARTER_DAYS: 60, ANNUAL_DAYS: 120 });
   var TTM_MAX_AGE_DAYS = 400;
-  var ASSUMPTION_TEXT = "Annahme: Geschäftszahlen gelten 60 Tage nach Quartalsende bzw. 120 Tage nach Geschäftsjahresende als veröffentlicht (Fiscal.ai liefert kein Veröffentlichungsdatum).";
+  var ASSUMPTION_TEXT = "Annahme: Geschäftszahlen gelten 60 Tage nach Quartalsende bzw. 120 Tage nach Geschäftsjahresende als veröffentlicht; nennt Fiscal.ai für ein Geschäftsjahr ein Veröffentlichungsdatum, gilt dieses. Fehlt ein Wert der letzten zwölf Monate, rechnet Quant mit dem letzten veröffentlichten Geschäftsjahr (Geschäftsjahr statt letzte zwölf Monate).";
   var TEMPLATE_BY_REPORTING = Object.freeze({
     "Financials": "BALANCE_SHEET_FINANCIAL",
     "Capital Markets": "BALANCE_SHEET_FINANCIAL",
@@ -76,6 +92,9 @@
   function plusDays(date, days) { return new Date(Date.parse(date + "T00:00:00Z") + days * 86400000).toISOString().slice(0, 10); }
   function knownQuarter(end) { return plusDays(end, LAG.QUARTER_DAYS); }
   function knownAnnual(end) { return plusDays(end, LAG.ANNUAL_DAYS); }
+  var FILED_MIN_DAYS = 14;
+  /* Bekannt ab: Veroeffentlichungsdatum laut Fiscal.ai, wenn plausibel (>= Ende + 14 Tage), sonst Ende + 120 Tage. */
+  function knownAnnualFrom(end, filed) { return isDate(filed) && filed >= plusDays(end, FILED_MIN_DAYS) ? filed : knownAnnual(end); }
 
   /* Quartal aus "FY2026Q3". */
   function parseThrough(through) {
@@ -96,15 +115,15 @@
     var tracks = (f.journey && f.journey.tracks) || {};
     var annual = {}, quarterly = {}, ttm = {};
 
-    function putAnnual(metric, fy, end, v, derived) {
+    function putAnnual(metric, fy, end, v, derived, filed) {
       if (!finite(v) || !isDate(end)) return;
-      var rows = annual[metric] || (annual[metric] = []);
-      for (var i = 0; i < rows.length; i++) if (rows[i][2] === end) { rows[i] = [fy, "FY", end, v, knownAnnual(end), null, derived ? 1 : 0]; return; }
-      rows.push([fy, "FY", end, v, knownAnnual(end), null, derived ? 1 : 0]);
+      var rows = annual[metric] || (annual[metric] = []), known = knownAnnualFrom(end, filed);
+      for (var i = 0; i < rows.length; i++) if (rows[i][2] === end) { rows[i] = [fy, "FY", end, v, known, null, derived ? 1 : 0]; return; }
+      rows.push([fy, "FY", end, v, known, null, derived ? 1 : 0]);
     }
 
     Object.keys(TRACKS).forEach(function (track) {
-      (Array.isArray(tracks[track]) ? tracks[track] : []).forEach(function (p) { if (p) putAnnual(TRACKS[track], p.fy, p.end, p.v, false); });
+      (Array.isArray(tracks[track]) ? tracks[track] : []).forEach(function (p) { if (p) putAnnual(TRACKS[track], p.fy, p.end, p.v, false, p.filed); });
     });
     /* Operatives Ergebnis je Jahr = operative Marge x Umsatz desselben Geschaeftsjahres. */
     var revenueByFy = {};
@@ -112,13 +131,13 @@
     var opMargins = tracks.margins && Array.isArray(tracks.margins.operating) ? tracks.margins.operating : [];
     opMargins.forEach(function (p) {
       var r = p && revenueByFy[p.fy];
-      if (r && r.end === p.end && finite(p.v)) putAnnual("operating_income", p.fy, p.end, p.v * r.v, true);
+      if (r && r.end === p.end && finite(p.v)) putAnnual("operating_income", p.fy, p.end, p.v * r.v, true, r.filed);
     });
     /* Juengstes Geschaeftsjahr vollstaendig (ueberschreibt dieselbe Periode aus den Reihen). */
     if (latest && latest.annual) {
       Object.keys(latest.annual).forEach(function (metric) {
         var e = latest.annual[metric];
-        if (e) putAnnual(metric, latest.fiscalYear, e.end, e.v, false);
+        if (e) putAnnual(metric, latest.fiscalYear, e.end, e.v, false, e.filed);
       });
     }
     Object.keys(annual).forEach(function (m) { annual[m].sort(function (a, b) { return a[2] < b[2] ? -1 : a[2] > b[2] ? 1 : 0; }); });
@@ -164,8 +183,51 @@
     };
   }
 
+  function knownRows(doc, metric, cutoff) {
+    var rows = doc && doc.annual && doc.annual[metric];
+    return Array.isArray(rows) ? rows.filter(function (r) { return finite(r[3]) && isDate(r[4]) && (!isDate(cutoff) || r[4] <= cutoff); }) : [];
+  }
+
+  /**
+   * Dasselbe Dokument mit dem juengsten zum Stichtag bekannten Geschaeftsjahr als Rechenfenster
+   * (an Stelle von TTM). Alle Werte stammen aus DIESEM Geschaeftsjahr (gleicher Stichtag); keine Quartale.
+   * Rueckgabe: Dokument (Feld fiscalYearEnd) oder null.
+   */
+  function toFiscalYearDoc(doc, cutoff) {
+    if (!doc || !doc.annual) return null;
+    var refEnd = null;
+    ["revenue", "operating_income", "net_income"].forEach(function (m) {
+      knownRows(doc, m, cutoff).forEach(function (r) { if (!refEnd || r[2] > refEnd) refEnd = r[2]; });
+    });
+    if (!refEnd) return null;
+    var ttm = {};
+    Object.keys(doc.annual).forEach(function (m) {
+      var row = knownRows(doc, m, cutoff).filter(function (r) { return r[2] === refEnd; })[0];
+      if (row) ttm[m] = { fp: "FY", end: refEnd, v: row[3], filed: row[4], kind: "FY", derived: row[6] === 1 };
+    });
+    if (ttm.total_debt && ttm.cash_and_equivalents) {
+      var filed = ttm.total_debt.filed > ttm.cash_and_equivalents.filed ? ttm.total_debt.filed : ttm.cash_and_equivalents.filed;
+      ttm.net_debt = { fp: "FY", end: refEnd, v: ttm.total_debt.v - ttm.cash_and_equivalents.v, filed: filed, kind: "FY", derived: true };
+    }
+    var out = {};
+    Object.keys(doc).forEach(function (k) { out[k] = doc[k]; });
+    out.quarterly = {};
+    out.ttm = ttm;
+    out.fiscalYearEnd = refEnd;
+    return out;
+  }
+
+  /* Verwaesserte durchschnittliche Aktienzahl des juengsten bekannten Geschaeftsjahres (US: ausstehende Aktien zum Stichtag). */
+  function sharesAt(doc, cutoff) {
+    var rows = knownRows(doc, "diluted_weighted_average_shares", cutoff).filter(function (r) { return r[3] > 0; });
+    if (!rows.length) return null;
+    var r = rows.sort(function (a, b) { return a[2] < b[2] ? -1 : a[2] > b[2] ? 1 : 0; })[rows.length - 1];
+    return { value: r[3], fy: r[0], end: r[2], knownFrom: r[4], basis: "DILUTED_WEIGHTED_AVERAGE_FY" };
+  }
+
   var api = { VERSION: VERSION, SCHEMA: SCHEMA, LAG: LAG, TTM_MAX_AGE_DAYS: TTM_MAX_AGE_DAYS, ASSUMPTION_TEXT: ASSUMPTION_TEXT,
-    TEMPLATE_BY_REPORTING: TEMPLATE_BY_REPORTING, templateFor: templateFor, knownQuarter: knownQuarter, knownAnnual: knownAnnual,
+    TEMPLATE_BY_REPORTING: TEMPLATE_BY_REPORTING, templateFor: templateFor, knownQuarter: knownQuarter, knownAnnual: knownAnnual, knownAnnualFrom: knownAnnualFrom,
+    toFiscalYearDoc: toFiscalYearDoc, sharesAt: sharesAt, FILED_MIN_DAYS: FILED_MIN_DAYS,
     toConsumerDoc: toConsumerDoc };
   if (isNode) module.exports = api;
   else global.VUEuropeFundamentalDoc = api;

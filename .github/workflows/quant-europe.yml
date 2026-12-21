@@ -41,6 +41,10 @@ jobs:
           node-version: "22"
       - name: Tests Quant Europa und Schattenlauf
         run: node --test quant/tests/europe-quant.test.mjs scripts/supertrader/tests/sf-europe-shadow-run.test.mjs
+      # Aktueller EZB-Stand liegt auf dem Datenzweig (main fuehrt nur eine alte Kopie): wie pipeline-daily
+      # ueberlagern, damit Euro-Kurse und Boersenwerte in Berichtswaehrung nicht an der Haltedauer scheitern.
+      - name: EZB-Referenzkurse aus dem Datenzweig
+        run: scripts/ci/seed-data-branch.sh fxReference
       - name: Quant Europa erzeugen
         run: node scripts/quant/build-europe-quant.mjs --out quant/data/product
       - name: Supertrader Europa Schattenlauf (intern)
