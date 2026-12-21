@@ -175,10 +175,11 @@ test('Lauf ohne neue Sitzung: die geprüfte Überlappung trägt nur Eröffnung/H
  // Reihen aus dem Fiscal-Preisweg haelt der Lauf mit FISCAL_SOURCE_HOLD; ihr Schluss kann juenger sein als der Marketstack-Stand (Lauf 50874077643).
  const xetra=b.catalog.securities.filter(s=>s.listings[0].mic==='XETR'&&s.listings[0].discoverChart?.quoteBasis?.kind!=='FISCAL_CLOSE'),last=xetra.map(s=>s.listings[0].discoverChart.lastDate).sort().at(-1),rhm=xetra.find(s=>s.listings[0].discoverChart.lastDate===last).securityId;
  // Am Tag nach dem letzten Schluss, vor der nächsten Sitzung (Wochenende oder früher Morgen): keine neue abgeschlossene Sitzung.
- // Steht eine Fiscal-Preisweg-Reihe schon eine Sitzung weiter (Abruf nach Handelsschluss, vor dem Abend-Refresh;
- // Laeufe 50874077643, 50890270566), gibt es keinen Zeitpunkt ohne neue Sitzung: der Fall ist bis zum naechsten Refresh nicht baubar.
- const ahead=b.catalog.securities.filter(s=>s.listings[0].discoverChart?.quoteBasis?.kind==='FISCAL_CLOSE'&&s.listings[0].discoverChart.lastDate>last);
- if(ahead.length){await rm(out,{recursive:true,force:true});await rm(priv,{recursive:true,force:true});t.skip(`${ahead.length} Fiscal-Preisweg-Reihen nach ${last}`);return;}
+ // Steht eine Reihe schon weiter als der juengste Xetra-Schluss (Fiscal-Preisweg nach Handelsschluss vor dem Abend-Refresh,
+ // Laeufe 50874077643 und 50890270566; oder ein Abend-Refresh, in dem der Anbieter andere Plaetze schon, Xetra noch nicht
+ // geliefert hat, Lauf 50906906246), gibt es keinen Zeitpunkt ohne neue Sitzung: der Fall ist erst nach dem naechsten Refresh baubar.
+ const ahead=b.catalog.securities.filter(s=>s.listings[0].discoverChart.lastDate>last);
+ if(ahead.length){await rm(out,{recursive:true,force:true});await rm(priv,{recursive:true,force:true});t.skip(`${ahead.length} Reihen nach ${last}`);return;}
  const next=Calendar.sessions('XETR',last,new Date(Date.parse(last)+10*86400000).toISOString().slice(0,10)).find(x=>x.date>last);
  const now=new Date(Date.parse(next.date+'T06:00:00Z')).toISOString();
  try{
