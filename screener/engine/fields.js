@@ -45,7 +45,7 @@
   var FIELDS = [
     // ---------------- UNTERNEHMEN ----------------
     n('country', { col: 'co', group: 'company', kind: 'enum', label: 'Börsenland', en: 'Country', source: 'master',
-      desc: 'Land der Primärbörse laut Wertpapierstamm. Das aktuelle Universum umfasst US-Börsen.', keywords: ['land', 'usa', 'country'] }),
+      desc: 'Land der Primärbörse laut Wertpapierstamm. Das Universum umfasst US-Börsen und die europäischen Handelsplätze von Discover Europa (Kurse in Euro).', keywords: ['land', 'usa', 'country', 'deutschland', 'europa'] }),
     n('region', { col: 'co', group: 'company', kind: 'enum', label: 'Region', en: 'Region', source: 'master', derive: 'region',
       desc: 'Region der Primärbörse, abgeleitet aus dem Börsenland.', keywords: ['region', 'nordamerika'] }),
     n('exchange', { col: 'ex', group: 'company', kind: 'enum', label: 'Börse', en: 'Exchange', source: 'master',
@@ -72,7 +72,7 @@
     n('enterpriseValue', { col: 'ev', group: 'size', unit: 'usd', label: 'Unternehmenswert (EV)', short: 'EV', en: 'Enterprise Value', source: 'fundamentals', scale: 'log', pro: true, formula: 'ev',
       desc: 'Marktkapitalisierung plus Finanzschulden minus Kasse. Nur wo die Verschuldung berichtet ist.', keywords: ['ev', 'enterprise'] }),
     n('price', { col: 'price', group: 'size', unit: 'usd', label: 'Kurs', en: 'Price', source: 'price', scale: 'log',
-      desc: 'Letzter Tagesschlusskurs in US-Dollar.', keywords: ['preis', 'price', 'kurs'], presets: [['> 5 $', 'gt', 5], ['> 20 $', 'gt', 20], ['< 10 $', 'lt', 10]] }),
+      desc: 'Letzter Tagesschlusskurs in US-Dollar; europäische Aktien in Euro (umgerechnet mit dem EZB-Referenzkurs vom Kursdatum).', keywords: ['preis', 'price', 'kurs'], presets: [['> 5 $', 'gt', 5], ['> 20 $', 'gt', 20], ['< 10 $', 'lt', 10]] }),
     n('avgVolume', { col: 'avgVol', group: 'size', unit: 'count', label: 'Ø Handelsvolumen (20 T.)', short: 'Ø Volumen', en: 'Average Volume', source: 'price', scale: 'log',
       desc: 'Durchschnittlich gehandelte Stückzahl der letzten 20 Handelstage.', keywords: ['volume', 'volumen', 'liquidität'], presets: [['> 500 Tsd.', 'gt', 5e5], ['> 1 Mio.', 'gt', 1e6]] }),
     n('dollarVolume', { col: 'dollarVol', group: 'size', unit: 'usd', label: 'Ø Handelsumsatz (20 T.)', short: 'Dollar-Volumen', en: 'Dollar Volume', source: 'price', scale: 'log',
@@ -424,8 +424,9 @@
 
   // ---------------------------------------------------------------- Enums
   var ENUM_LABELS = {
-    country: { US: 'USA' },
-    region: { NA: 'Nordamerika' },
+    country: { US: 'USA', DE: 'Deutschland', AT: 'Österreich', CH: 'Schweiz', FR: 'Frankreich', NL: 'Niederlande', BE: 'Belgien', IT: 'Italien',
+      ES: 'Spanien', PT: 'Portugal', GB: 'Großbritannien', SE: 'Schweden', DK: 'Dänemark', FI: 'Finnland', NO: 'Norwegen' },
+    region: { NA: 'Nordamerika', EU: 'Europa' },
     companyType: { EQUITY_COMMON: 'Stammaktie', REIT: 'REIT', SPAC: 'SPAC', TRUST: 'Trust', ADR: 'ADR' },
     index: { SP500: 'S&P 500', SPX: 'S&P 500', NDX: 'Nasdaq-100', DJIA: 'Dow Jones' },
     // Wortlaut wie im Chartbild (quant/engines/technical/ti/explain.js)
@@ -441,7 +442,8 @@
     "formationConfirmedUp": {"SYMMETRICAL_TRIANGLE": "Symmetrisches Dreieck", "ASCENDING_TRIANGLE": "Aufsteigendes Dreieck", "DESCENDING_TRIANGLE": "Absteigendes Dreieck", "BULL_FLAG": "Bullische Flagge", "BEAR_FLAG": "Bärische Flagge", "BULL_PENNANT": "Bullischer Wimpel", "BEAR_PENNANT": "Bärischer Wimpel", "RISING_WEDGE": "Steigender Keil", "FALLING_WEDGE": "Fallender Keil", "DOUBLE_TOP": "Doppeltop", "DOUBLE_BOTTOM": "Doppelboden", "HEAD_AND_SHOULDERS": "Schulter-Kopf-Schulter", "INVERSE_HEAD_AND_SHOULDERS": "Umgekehrte Schulter-Kopf-Schulter", "RECTANGLE": "Seitwärtsrange (Rechteck)", "CUP_WITH_HANDLE": "Tasse mit Henkel", "SUPPORT_TRENDLINE": "Steigende Unterstützungslinie", "RESISTANCE_TRENDLINE": "Fallende Widerstandslinie", "ASCENDING_CHANNEL": "Aufwärtskanal", "DESCENDING_CHANNEL": "Abwärtskanal", "RANGE_BREAKOUT": "Range-Ausbruch", "RESISTANCE_BREAKOUT": "Ausbruch über Widerstand", "VOLATILITY_CONTRACTION": "Volatilitätskontraktion", "GAP_UP": "Kurslücke nach oben", "GAP_DOWN": "Kurslücke nach unten"},
     "formationConfirmedDown": {"SYMMETRICAL_TRIANGLE": "Symmetrisches Dreieck", "ASCENDING_TRIANGLE": "Aufsteigendes Dreieck", "DESCENDING_TRIANGLE": "Absteigendes Dreieck", "BULL_FLAG": "Bullische Flagge", "BEAR_FLAG": "Bärische Flagge", "BULL_PENNANT": "Bullischer Wimpel", "BEAR_PENNANT": "Bärischer Wimpel", "RISING_WEDGE": "Steigender Keil", "FALLING_WEDGE": "Fallender Keil", "DOUBLE_TOP": "Doppeltop", "DOUBLE_BOTTOM": "Doppelboden", "HEAD_AND_SHOULDERS": "Schulter-Kopf-Schulter", "INVERSE_HEAD_AND_SHOULDERS": "Umgekehrte Schulter-Kopf-Schulter", "RECTANGLE": "Seitwärtsrange (Rechteck)", "CUP_WITH_HANDLE": "Tasse mit Henkel", "SUPPORT_TRENDLINE": "Steigende Unterstützungslinie", "RESISTANCE_TRENDLINE": "Fallende Widerstandslinie", "ASCENDING_CHANNEL": "Aufwärtskanal", "DESCENDING_CHANNEL": "Abwärtskanal", "RANGE_BREAKOUT": "Range-Ausbruch", "RESISTANCE_BREAKOUT": "Ausbruch über Widerstand", "VOLATILITY_CONTRACTION": "Volatilitätskontraktion", "GAP_UP": "Kurslücke nach oben", "GAP_DOWN": "Kurslücke nach unten"}
   };
-  var REGION_OF = { US: 'NA', CA: 'NA' };
+  /* Europa im Haupt-Screener (Owner 20.12.2026): Börsenländer der Europa-Handelsplätze (core/exchanges.js#MIC_COUNTRY). */
+  var REGION_OF = { US: 'NA', CA: 'NA', DE: 'EU', AT: 'EU', CH: 'EU', FR: 'EU', NL: 'EU', BE: 'EU', IT: 'EU', ES: 'EU', PT: 'EU', GB: 'EU', SE: 'EU', DK: 'EU', FI: 'EU', NO: 'EU' };
 
   // ------------------------------------------------------------ Operatoren
   var OPERATORS = {

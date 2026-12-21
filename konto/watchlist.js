@@ -24,6 +24,11 @@
       ' ' + (v > 0 ? '+' : v < 0 ? '−' : '') + fmtNum(Math.abs(v), 2) + ' %']);
   }
   function logoEl(t) { return el('span', {className: 'vu-logo-tile', 'aria-hidden': 'true', text: String(t || '?').slice(0, 5)}); }
+  /* Europa (Owner 20.12.2026): Kürzel ohne Börsenzusatz in der Kachel (SAP.DE -> SAP), Aktienseite aus der Ansicht (Discover Europa). */
+  function tileText(v) { return v.region === 'EUROPE' ? String(v.ticker || '').split('.')[0] : v.ticker; }
+  function pageOf(v) { return v.region === 'EUROPE' ? v.href || null : '/aktie/' + encodeURIComponent(v.ticker || ''); }
+  /* Hinweis bei umgerechneten Kursen: „umgerechnet aus CHF“ (wie die Europa-Aktienseite). */
+  function fxNote(p) { return p && p.originalCurrency ? ' · umgerechnet aus ' + (p.originalCurrency === 'GBX' ? 'GBP' : p.originalCurrency) : ''; }
   function svgEl(markup) {
     /* Nur Zahlenwerte aus der Tagesreihe (VUChart.sparkline); als SVG-Dokument geparst. */
     try { if (!/xmlns=/.test(markup)) markup = markup.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"'); var d = new DOMParser().parseFromString(markup, 'image/svg+xml').documentElement; return d && d.nodeName.toLowerCase() === 'svg' ? document.importNode(d, true) : null; } catch (e) { return null; }
@@ -156,7 +161,8 @@
     box.textContent = '';
     if (!state.ix) { box.appendChild(chip('Kennzahlen nicht verfügbar', 'warn', 'alert')); return; }
     var s = state.ix.doc.sources, now = new Date();
-    [['price', 'Kurse'], ['quant', 'Quant'], ['technical', 'Technik'], ['supertrader', 'Supertrader']].forEach(function (x) {
+    var hasEurope = state.items.some(function (i) { var r0 = state.ix.get(i.instrumentId); return r0 && r0.rg === 'EUROPE'; });
+    [['price', 'Kurse'], hasEurope ? ['europe', 'Kurse Europa'] : null, ['quant', 'Quant'], ['technical', 'Technik'], ['supertrader', 'Supertrader']].filter(Boolean).forEach(function (x) {
       if (!s[x[0]]) { box.appendChild(chip(x[1] + ': nicht verfügbar', 'warn')); return; }
       var f = W.freshness(state.ix.doc, x[0], s[x[0]].asOf, now);
       box.appendChild(chip(x[1] + ' ' + fmtDate(s[x[0]].asOf), f.state === 'STALE' ? 'down' : f.state === 'WARN' ? 'warn' : null, 'clock',
@@ -206,12 +212,13 @@
     if (v.price.state === 'AVAILABLE' || v.price.state === 'STALE') {
       price.appendChild(el('b', {text: fmtPrice(v.price)}));
       price.appendChild(el('span', {className: 'wl-meta', 'data-tone': v.price.state === 'STALE' ? 'down' : v.price.freshness && v.price.freshness.state === 'WARN' ? 'warn' : null,
-        text: 'Schluss ' + fmtDate(v.price.date) + (v.price.state === 'STALE' ? ' · veraltet' : '')}));
+        text: 'Schluss ' + fmtDate(v.price.date) + fxNote(v.price) + (v.price.state === 'STALE' ? ' · veraltet' : '')}));
     } else price.appendChild(el('span', {className: 'wl-meta', text: v.price.reasonText || 'Nicht verfügbar'}));
     var chips = el('div', {className: 'wl-chips'});
     if (inactive) chips.appendChild(chip(v.identity.reasonText || 'Nicht verfügbar', 'warn', 'alert'));
     else {
-      [highChip(v.high52), volumeChip(v.volume), traderChip(v.supertrader)].forEach(function (c) { if (c) chips.appendChild(c); });
+      if (v.region === 'EUROPE') chips.appendChild(chip('Europa · ' + (v.exchange || ''), 'muted', null, 'Quant, Technik und Supertrader führen europäische Aktien noch nicht.'));
+      else [highChip(v.high52), volumeChip(v.volume), traderChip(v.supertrader)].forEach(function (c) { if (c) chips.appendChild(c); });
       if (v.trend.state === 'AVAILABLE' && v.trend.structure) chips.appendChild(chip(TREND[v.trend.structure] || v.trend.structure, v.trend.structure === 'BULLISH' ? null : 'muted'));
       if (v.identity.tickerChanged) chips.appendChild(chip('Ticker geändert (war ' + v.tickerAtAdd + ')', 'warn'));
     }
@@ -219,11 +226,11 @@
     remove.addEventListener('click', function () { removeItem(v, remove); });
     /* Redesign 2027 (E09): Kopf wie die Aktienzeile (C10) – Logo, Name, Kurs mit Tagesbewegung; darunter Ereignisse und Faktorbalken. */
     var logo = el('span', {className: 'wl-logo', 'aria-hidden': 'true'});
-    logo.appendChild(logoEl(v.ticker));
+    logo.appendChild(logoEl(tileText(v)));
     price.appendChild(el('span', {className: 'wl-chg', 'data-chg': v.instrumentId}));
     var head = el('div', {className: 'wl-row-main'}, [logo, name, price, remove]);
     li.appendChild(head);
-    li.appendChild(el('div', {className: 'wl-row-sub'}, [chips, factorBars(v.quant)]));
+    li.appendChild(el('div', {className: 'wl-row-sub'}, v.region === 'EUROPE' ? [chips] : [chips, factorBars(v.quant)]));
     li.appendChild(details(v));
     return li;
   }
@@ -290,7 +297,7 @@
     fs.appendChild(el('p', {className: 'wl-fine', text: 'Gespeichert, aber noch nicht aktiv: Benachrichtigungen werden erst mit der Freigabe versendet.'}));
     ns.appendChild(fs);
     body.appendChild(ns);
-    var go = el('div', {className: 'wl-go'}, [el('a', {className: 'vu-chip vu-chip--on', href: '/aktie/' + encodeURIComponent(v.ticker || ''), text: 'Zur Aktie'})]);
+    var go = el('div', {className: 'wl-go'}, [pageOf(v) ? el('a', {className: 'vu-chip vu-chip--on', href: pageOf(v), text: 'Zur Aktie'}) : null]);
     var drop = el('button', {type: 'button', className: 'vu-chip', text: 'Entfernen'});
     drop.addEventListener('click', function () { removeItem(v, drop); });
     go.appendChild(drop);
@@ -425,7 +432,7 @@
   /* Bisherige Browser-Watchlists (Discover, Quant) einmalig uebernehmen - nur auf Wunsch. */
   function setupLegacy() {
     var box = $('wl-legacy');
-    var legacy = W.legacyTickers(function (k) { return localStorage.getItem(k); });
+    var legacy = W.legacyTickers(function (k) { return localStorage.getItem(k); }).concat(W.legacyEurope ? W.legacyEurope(function (k) { return localStorage.getItem(k); }) : []);
     if (!legacy.length || state.summaryState !== 'ok') { box.hidden = true; return; }
     ensureNames().then(function (names) {
       if (!names) return;
@@ -433,7 +440,7 @@
       var items = plan.add;
       if (!items.length) { box.hidden = true; return; }
       box.hidden = false;
-      $('wl-legacy-text').textContent = items.length + ' Aktie' + (items.length === 1 ? '' : 'n') + ' aus deiner bisherigen Browser-Watchlist (Discover/Quant) übernehmen?' +
+      $('wl-legacy-text').textContent = items.length + ' Aktie' + (items.length === 1 ? '' : 'n') + ' aus deiner bisherigen Browser-Watchlist (Discover/Quant/Europa) übernehmen?' +
         (plan.unresolved.length ? ' Nicht eindeutig zuzuordnen: ' + plan.unresolved.slice(0, 8).join(', ') + (plan.unresolved.length > 8 ? ' …' : '') + '.' : '') +
         ' Deine Listen auf diesem Gerät bleiben unverändert.';
       var btn = $('wl-legacy-btn'), fresh = btn.cloneNode(true);

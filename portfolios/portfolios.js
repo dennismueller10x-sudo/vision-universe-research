@@ -80,6 +80,15 @@
   function isNum(v) { return typeof v === "number" && isFinite(v); }
   function dDe(d) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(d || "")); return m ? m[3] + "." + m[2] + "." + m[1] : "–"; }
   function maxDate(list) { return list.filter(Boolean).sort().pop() || null; }
+  /* Europa-Position (Owner 20.12.2026: Portfolios wie bei US-Aktien): führt ein Export zu einer Position die securityId
+     eines Listings aus Discover Europa (discover/data/europe/catalog.json, ADR-001: nie aus dem Kürzel gebildet), zeigt die
+     Zeile Logo, Kurs in Euro (Währung laut Export), Mini-Chart aus discover/data/europe/series/ und verlinkt die Europa-Seite.
+     Die heutigen Depots führen nur US-Aktien; ohne securityId bleibt alles wie bisher. */
+  var EU_SECURITY_ID = /^ref_[A-Z0-9_]+_[A-Z0-9]{4}$/;
+  function withListing(p, out) {
+    if (p && EU_SECURITY_ID.test(p.securityId || "") && (p.region === "EUROPE" || p.region === undefined)) { out.region = "EUROPE"; out.securityId = p.securityId; if (p.originalCurrency) out.originalCurrency = p.originalCurrency; }
+    return out;
+  }
   function sinceEntry(entry, last) { return isNum(entry) && isNum(last) && entry > 0 ? (last / entry - 1) * 100 : null; }
 
   /* ---------------------------------------------------------------- Modell (rein, testbar)
@@ -144,7 +153,7 @@
       return { group: "quant", id: d.profileId, key: d.profileId, name: d.name, method: neutralRule(d.rule), by: "Quant-Profil",
         liveSince: doc.liveStart, asOf: doc.asOf, stops: false, short: d.name, seats: maxPos,
         perf: pub && n ? { pct: (n[1] - 1) * 100, since: doc.liveStart, asOf: n[0] } : null,
-        positions: (d.positions || []).map(function (p) { return { ticker: p.ticker, weight: p.weight, since: p.since, entryPrice: p.entryPrice, lastPrice: pub ? p.lastPrice : null, lastDate: p.lastDate, currency: "USD", stop: null, changePct: pub ? sinceEntry(p.entryPrice, p.lastPrice) : null }; }),
+        positions: (d.positions || []).map(function (p) { return withListing(p, { ticker: p.ticker, weight: p.weight, since: p.since, entryPrice: p.entryPrice, lastPrice: pub ? p.lastPrice : null, lastDate: p.lastDate, currency: p.securityId && p.currency ? p.currency : "USD", stop: null, changePct: pub ? sinceEntry(p.entryPrice, p.lastPrice) : null }); }),
         protocol: (d.protocol || []).map(function (e) { return { date: e.date, action: e.action, ticker: e.ticker, weight: e.action === "REIN" ? e.weight : null, price: e.price }; }),
         nextDecision: d.nextRebalance,
         source: { href: "/quant/musterdepots/#/" + encodeURIComponent(d.profileId), label: "Depot in Quant" } };
@@ -160,8 +169,8 @@
       var last = idx ? idx[idx.length - 1] : null;
       var perfPct = isNum(pf.changeSinceStart) ? pf.changeSinceStart * 100 : last && isNum(last[1]) && isNum(idx[0][1]) && idx[0][1] > 0 ? (last[1] / idx[0][1] - 1) * 100 : null;
       var positions = (d.positions || []).map(function (p) {
-        return { ticker: p.ticker, name: p.name, weight: isNum(p.currentWeight) ? p.currentWeight : p.targetWeight, since: p.since, entryPrice: p.entryPrice, lastPrice: p.lastPrice, lastDate: p.lastDate,
-          currency: p.currency || "USD", stop: null, changePct: isNum(p.changeSinceEntry) ? p.changeSinceEntry * 100 : sinceEntry(p.entryPrice, p.lastPrice), reason: p.reason || "", neutralized: p.reasonNeutralized === true, news: p.news || [] };
+        return withListing(p, { ticker: p.ticker, name: p.name, weight: isNum(p.currentWeight) ? p.currentWeight : p.targetWeight, since: p.since, entryPrice: p.entryPrice, lastPrice: p.lastPrice, lastDate: p.lastDate,
+          currency: p.currency || "USD", stop: null, changePct: isNum(p.changeSinceEntry) ? p.changeSinceEntry * 100 : sinceEntry(p.entryPrice, p.lastPrice), reason: p.reason || "", neutralized: p.reasonNeutralized === true, news: p.news || [] });
       });
       var pend = d.pending && Array.isArray(d.pending.positions) ? { date: d.pending.decisionDate, entry: d.pending.entry, positions: d.pending.positions.map(function (p) { return { ticker: p.ticker, name: p.name, weight: p.targetWeight, reason: p.reason || "", neutralized: p.reasonNeutralized === true, news: p.news || [] }; }) } : null;
       return { group: "ki", id: slug, key: d.id, name: d.name, short: d.name, seats: null, method: d.method || "", rule: d.rule, by: "KI",
@@ -208,7 +217,10 @@
   function pctW(w) { return isNum(w) ? U.num(w * 100, 1) + " %" : "–"; }
   /* Aktien-Ziel: Vorschau-Fenster des Rahmens (data-vu-stock), „Ganz öffnen“ führt auf die Aktienseite. */
   function stockHref(t) { return "/aktie/#/" + encodeURIComponent(t); }
-  function stockAttrs(p) { return ' href="' + esc(stockHref(p.ticker)) + '" data-vu-stock="' + esc(p.ticker) + '" data-vu-stock-name="' + esc(nameOf(p)) + '"'; }
+  function stockAttrs(p) {
+    if (p.region === "EUROPE") return ' href="' + esc("/discover/#/s/EUROPE/" + encodeURIComponent(p.securityId)) + '" data-vu-stock="' + esc(p.securityId) + '" data-vu-stock-name="' + esc(nameOf(p)) + '" data-vu-stock-region="EUROPE" data-vu-stock-logo="' + esc(p.ticker) + '"';
+    return ' href="' + esc(stockHref(p.ticker)) + '" data-vu-stock="' + esc(p.ticker) + '" data-vu-stock-name="' + esc(nameOf(p)) + '"';
+  }
   /* Abschnittskopf (Prototyp sh()): h2 22 px, rechts ein Link, ein Knopf (Fenster) oder ein stiller Text. */
   function sh(title, o) {
     var x = o || {};
@@ -347,7 +359,7 @@
   function methodHtml(text) { return esc(text).replace(/Phase 2/, '<b class="pf-hl">Phase 2</b>'); }
   /* Zeile mit Logo (Prototyp .row: Logo 44 px, Name, Zeile darunter, Linie 64 × 30, Pille). */
   function posRow(d, p) {
-    var sub = "seit " + (p.since ? dmy(p.since) : "–") + " · " + pctW(p.weight);
+    var sub = "seit " + (p.since ? dmy(p.since) : "–") + " · " + pctW(p.weight) + (p.region === "EUROPE" && isNum(p.lastPrice) ? " · " + U.money(p.lastPrice, p.currency || "EUR") + (p.originalCurrency ? " (umgerechnet aus " + (p.originalCurrency === "GBX" ? "GBP" : p.originalCurrency) + ")" : "") : "");
     return '<li class="pfp-li"><a class="pfp-row"' + stockAttrs(p) + ">" + U.logo(p.ticker) +
       '<span class="pfp-f1 pfp-col"><b class="pfp-b8 pfp-ell">' + esc(nameOf(p)) + '</b><span class="pfp-xs pfp-mut">' + esc(sub) + "</span></span>" +
       '<span class="pfp-spark" data-pf-chart="' + esc(p.ticker) + '"></span>' + U.chg(p.changePct, { digits: 1 }) + "</a>" + reasonHtml(d, p) + "</li>";
@@ -551,11 +563,13 @@
   /* Kursreihen der letzten 30 Handelstage je Position (dieselbe Tagesreihe wie der veröffentlichte Schluss, ADR-002;
      Adresse über core/identity.js, ADR-001). Fehlt eine Reihe, bleibt nur ihr Mini-Chart leer. */
   var SERIES = "/quant/data/market/discover-series/", seriesCache = {};
-  function seriesOf(ticker) {
+  var EU_SERIES = "/discover/data/europe/series/";
+  function seriesOf(ticker, securityId) {
     var Id = root.VUCore && root.VUCore.Identity, sid = null;
-    try { sid = Id && Id.securityIdForTicker(ticker); } catch (e) { sid = null; }
+    if (securityId) sid = EU_SECURITY_ID.test(securityId) ? securityId : null;
+    else try { sid = Id && Id.securityIdForTicker(ticker); } catch (e) { sid = null; }
     if (!sid) return Promise.resolve(null);
-    if (!seriesCache[sid]) seriesCache[sid] = getJSON(SERIES + sid + ".json").then(function (s) { return (s && s.points || []).slice(-30); }, function () { return null; });
+    if (!seriesCache[sid]) seriesCache[sid] = getJSON((securityId ? EU_SERIES : SERIES) + sid + ".json").then(function (s) { return (s && s.points || []).slice(-30); }, function () { return null; });
     return seriesCache[sid];
   }
   function currentDepot() {
@@ -569,7 +583,7 @@
     var byT = {}; d.positions.forEach(function (p) { byT[p.ticker] = p; });
     Array.prototype.forEach.call(scope.querySelectorAll("[data-pf-chart]"), function (host) {
       var p = byT[host.getAttribute("data-pf-chart")];
-      if (p) seriesOf(p.ticker).then(function (pts) { if (pts && host.isConnected) host.innerHTML = posChart(pts, p.since, d.stops ? p.stop : null, { w: 64, h: 30 }); });
+      if (p) seriesOf(p.ticker, p.region === "EUROPE" ? p.securityId : null).then(function (pts) { if (pts && host.isConnected) host.innerHTML = posChart(pts, p.since, d.stops ? p.stop : null, { w: 64, h: 30 }); });
     });
   }
   /* Fenster (Prototyp .sheet) mit dem Inhalt eines <template>: Plätze einer Gruppe, „Alle N“ Positionen, das ganze Protokoll. */

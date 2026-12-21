@@ -158,3 +158,19 @@ test("Quant: QX.watch wird im Browser gekoppelt, ohne gesperrte Quant-Dateien zu
   for (const f of ["quant/app/page-stock.js", "quant/app/pages.js"])
     assert.equal(createHash("sha256").update(readFileSync(join(ROOT, f))).digest("hex"), lock.files[f], f);
 });
+
+/* Europa (Owner 20.12.2026): Merken auf der Europa-Seite und im Screener schreibt die Katalog-instrumentId ins Konto. */
+test("Europa: followListing schreibt die Katalog-instrumentId, ohne Anmeldung nur lokal, ohne Kennung nichts", async () => {
+  B._reset(); signIn(false); globalThis.VUAccount = { available: () => false }; B._ready(Promise.resolve(false));
+  assert.equal((await B.followListing({ instrumentId: "vu_c19e9fc706e870", ticker: "SAP.DE" }, true)).state, "LOCAL_ONLY");
+  B._reset(); withMaster(); signIn(true); const calls = [];
+  globalThis.VUAccount = signedInAccount([], calls); B._ready(Promise.resolve(true));
+  assert.equal((await B.followListing({ instrumentId: "vu_c19e9fc706e870", ticker: "SAP.DE" }, true)).state, "ADDED");
+  assert.deepEqual(calls.at(-1), ["/v1/watchlist/items", "vu_c19e9fc706e870"]);
+  assert.equal(B.inAccount("vu_c19e9fc706e870"), true);
+  assert.equal((await B.followListing({ instrumentId: "vu_c19e9fc706e870", ticker: "SAP.DE" }, true)).state, "UNCHANGED");
+  assert.equal((await B.followListing({ instrumentId: null, ticker: "123F.DE" }, true)).state, "INSTRUMENT_NOT_RESOLVED");
+  assert.equal((await B.followListing({ instrumentId: "vu_c19e9fc706e870", ticker: "SAP.DE" }, false)).state, "REMOVED");
+  assert.equal(B.inAccount("vu_c19e9fc706e870"), false);
+  delete globalThis.VUAccount; signIn(false);
+});

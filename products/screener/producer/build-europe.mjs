@@ -5,16 +5,17 @@
 // Rechenregel und Schwellen: screener/europe-close-metrics.js. Kein Anbieterabruf, kein Fachmodell.
 // Aufruf: node products/screener/producer/build-europe.mjs [--root=.] [--out=screener/data]
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
-import { execFileSync } from 'node:child_process';
+import { ecbEuroLayer, DATA_BRANCH_REF, FX_DIR, fetchDataBranch } from '../../../scripts/market/lib/europe-eur-layer.mjs';
 
 const require = createRequire(import.meta.url);
 const Calendar = require('../../../core/europe-exchange-calendar.js');
 const Metrics = require('../../../screener/europe-close-metrics.js');
-const Fx = require('../../../quant/engines/fx/index.js');
+const EuropeDetail = require('../../../discover/engines/europe-detail.js');
+const Exchanges = require('../../../core/exchanges.js');
 const Adjust = require('../../../core/europe-price-adjustment.js');
 
 export const SCHEMA = 'vu-screener-europe-1';
@@ -28,56 +29,11 @@ async function json(path) { return JSON.parse(await readFile(path, 'utf8')); }
    der Nicht-Euro-Aktien (CHF, DKK, SEK, GBX …) aus der in Euro umgerechneten Reihe, Punkt für Punkt mit dem EZB-Referenzkurs
    des Tages über den zentralen FX-Layer (quant/engines/fx). Fehlt ein Kurs, bleibt die Zeile in der Börsenwährung.
 
-   Quelle der Kurse wie bei der Aktienseite: quant/data/market/fx/ecb/ in der ausgelieferten Fassung. Die Datenart
-   fxReference steht im Datenzweig (core/registry/data-branch.json, BRANCH_ONLY); Pages legt den Zweig über main
-   (scripts/ci/overlay-data-branch.mjs), Läufe säen ihn mit scripts/ci/seed-data-branch.sh. Die Kopie in main ist
-   eingefroren. Liegt der Zweig als Ref vor (DATA_BRANCH_REF, von fetchDataBranch geholt), gilt je Datei dieselbe
-   Regel wie beim Ausliefern: die Fassung des Zweigs, wenn sie gültig und nicht älter ist; sonst der Arbeitsbaum. */
-export const DATA_BRANCH_REF = 'refs/remotes/origin/data/live';
-export const FX_DIR = 'quant/data/market/fx/ecb';
-
-/** Holt den Datenzweig flach als DATA_BRANCH_REF (nur Baum, Dateien bei Bedarf). Für Werkzeuge außerhalb der Läufe. */
-export function fetchDataBranch(root) {
-  try {
-    const branch = JSON.parse(readFileSync(join(root, 'core/registry/data-branch.json'), 'utf8')).branch;
-    execFileSync('git', ['fetch', '--quiet', '--depth=1', '--filter=blob:none', 'origin', `refs/heads/${branch}:${DATA_BRANCH_REF}`], { cwd: root, stdio: 'ignore', timeout: 60000 });
-    return true;
-  } catch { return false; }
-}
-function branchFile(root, ref, path) {
-  try { return execFileSync('git', ['show', `${ref}:${path}`], { cwd: root, encoding: 'utf8', maxBuffer: 256 << 20, stdio: ['ignore', 'pipe', 'ignore'] }); } catch { return null; }
-}
-function hasRef(root, ref) {
-  try { execFileSync('git', ['rev-parse', '--verify', '-q', ref + '^{commit}'], { cwd: root, stdio: 'ignore' }); return true; } catch { return false; }
-}
-const parse = (text) => { try { return text ? JSON.parse(text) : null; } catch { return null; } };
-const stand = (d) => (d && (d.last || d.asOf || (Array.isArray(d.points) && d.points.length ? d.points.at(-1)[0] : null))) || '';
-
-/** FX-Layer über die EZB-Reihen; layer.fxStand nennt Quelle und Stand. ref: false = nur Arbeitsbaum. */
-export function fxLayer(root, { ref = DATA_BRANCH_REF } = {}) {
-  const useRef = ref && hasRef(root, ref);
-  const read = (name) => {
-    const local = parse((() => { try { return readFileSync(join(root, FX_DIR, name), 'utf8'); } catch { return null; } })());
-    const branch = useRef ? parse(branchFile(root, ref, `${FX_DIR}/${name}`)) : null;
-    return branch && stand(branch) >= stand(local) ? { doc: branch, from: 'data/live' } : { doc: local, from: 'main' };
-  };
-  const idx = read('index.json'), index = idx.doc;
-  if (!index) return null;
-  const store = Fx.Rates.createStore();
-  let last = '', from = idx.from;
-  for (const pair of index.pairs || []) {
-    if (pair.base !== 'EUR' || !pair.file) continue;
-    const { doc: d, from: f } = read(pair.file);
-    if (d && Array.isArray(d.points) && d.points.length) {
-      store.ingest('EUR', pair.quote, d.points, Fx.Providers.ingestMeta(d.source || 'ecb', { frequency: d.frequency || 'DAILY' }));
-      if (d.points.at(-1)[0] > last) last = d.points.at(-1)[0];
-      if (f !== from) from = 'gemischt';
-    } /* Paar ohne lesbare Reihe: Aktien dieser Währung bleiben in der Börsenwährung */
-  }
-  const layer = Fx.Contract.createLayer({ store, storage: null });
-  layer.fxStand = { quelle: from, asOf: last || null };
-  return layer;
-}
+   Quelle der Kurse wie bei der Aktienseite: quant/data/market/fx/ecb/ in der ausgelieferten Fassung, Datenzweig vor
+   eingefrorener main-Kopie (Regel und Umsetzung in scripts/market/lib/europe-eur-layer.mjs, gemeinsam mit der
+   Watchlist-Übersicht). Exporte bleiben für products/insights/snapshot.mjs, products/aktie/producer/reel-queue.mjs und Tests. */
+export { DATA_BRANCH_REF, FX_DIR, fetchDataBranch };
+export const fxLayer = ecbEuroLayer;
 function shift(date, days) { return new Date(Date.parse(date) + days * 86400000).toISOString().slice(0, 10); }
 
 /* Die Reihe, auf der die Aktienseite den DAX-Vergleich rechnet (discover/engines/europe-product.js#detail): die 1-Jahres-Reihe
@@ -132,11 +88,15 @@ export async function buildEurope({ root = process.cwd(), fx: fxIn } = {}) {
     if (m.values.price === null) continue;
     Object.values(m.reasons).forEach((r) => { reasons[r] = (reasons[r] || 0) + 1; });
     const ia = l.identityAdmission || {};
+    /* Tagesveränderung wie die Europa-Aktienseite (europe-detail.js#lastSession: Schluss gegen den Vortagesschluss derselben,
+       ggf. in Euro umgerechneten Reihe), in Prozent wie die übrigen Kursspalten. Für den Haupt-Screener (Owner 20.12.2026). */
+    const day = EuropeDetail.lastSession(points);
+    const r1d = day && typeof day.changePct === 'number' && Number.isFinite(day.changePct) ? Math.round(day.changePct * 100) / 100 : null;
     const cmp = dax ? Brief.daxComparison(await pagePoints(short, l.currency, fx), dax, Detail) : null;
     if (cmp) withDax++;
     rows.push({
-      securityId: s.securityId, name: s.name, ticker: s.ticker, isin: s.isin,
-      country: ia.issuerCountry || l.country || null, mic: l.mic, currency, ...(originalCurrency ? { originalCurrency } : {}), asOf: last,
+      securityId: s.securityId, name: s.name, ticker: s.ticker, isin: s.isin, instrumentId: s.instrumentId || null, r1d,
+      country: ia.issuerCountry || l.country || null, exchangeCountry: Exchanges.country(l.mic), exchange: Exchanges.label(l.mic) || l.mic, mic: l.mic, currency, ...(originalCurrency ? { originalCurrency } : {}), asOf: last,
       indexes: (s.indexes || []).map((x) => x.index),
       logoKey: s.logo && s.logo.status === 'LOGO_VALID' ? s.logo.key : null,
       href: '/discover/#/s/EUROPE/' + encodeURIComponent(s.securityId),

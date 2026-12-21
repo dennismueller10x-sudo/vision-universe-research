@@ -48,7 +48,6 @@
   // Lokale Listen: Produkt -> eigene Listenansicht der Welt.
   var LOCAL_VIEWS = {'Discover': '/discover/#/watchlist', 'Quant': '/quant/#/aktien', 'Quant-Watchlist': '/quant/#/aktien'};
   var LOCAL_ICONS = {'Discover': 'discover', 'Quant': 'quant', 'Quant-Watchlist': 'quant', 'Technical': 'technical', 'Screener': 'screener'};
-  var EUROPE_KEY = 'vu.core.europe.watchlist.v1';
 
   // ------------------------------------------------------------ Bausteine
   function $(id) { return document.getElementById(id); }
@@ -135,7 +134,8 @@
   /* Ereignisse der Welten zu den Watchlist-Aktien (events.js); nichts davon wird gespeichert. */
   function loadEvents() {
     if (!E || !ctx.ix) { ctx.events = null; return Promise.resolve(); }
-    var stocks = views().slice(0, SHOWN).map(function (v) {
+    /* Europa: die Welten der Ereignisse (Quant, Technik, Supertrader, SEC, 13F) führen europäische Aktien noch nicht. */
+    var stocks = views().slice(0, SHOWN).filter(function (v) { return v.region !== 'EUROPE'; }).map(function (v) {
       var priced = v.price && typeof v.price.close === 'number';
       return {ticker: v.ticker, name: cleanName(v.name) || v.ticker, href: stockHref(v), funds13f: v.funds13f,
         priceText: priced ? fmtPrice(v.price) + (typeof v.pct === 'number' ? ' · ' + U.pct(v.pct) : '') : 'kein Kurs'};
@@ -170,6 +170,8 @@
   function stockHref(v) {
     // Gesperrte Identitaet (Ticker-Wiederverwendung): die Produktseiten meinen noch das fruehere Wertpapier - kein Verweis.
     if (v.identity && v.identity.reason === 'IDENTITY_QUARANTINED') return null;
+    // Europa (Owner 20.12.2026): Aktienseite des Listings aus der Ansicht (/discover/#/s/EUROPE/<securityId>, core/stock-context.js#page).
+    if (v.region === 'EUROPE') return v.href || null;
     // Ziel jeder Aktie ist die Aktienseite (App-Konzept 2); das Kuerzel kommt aus der einen Identitaetsregel (core/identity.js).
     var t = v.ticker && Id.normalizeTicker(v.ticker);
     return t ? '/aktie/#/' + encodeURIComponent(t) : null;
@@ -244,7 +246,10 @@
   /* Ziel einer Aktie: die Aktienseite /aktie/#/<T>; ein Tipp öffnet über den Rahmen die Vorschau (data-vu-stock, Fenster „stock“). */
   function stockAttrs(v, name, cls, label) {
     var href = stockHref(v);
-    return {className: cls, href: href, 'data-vu-stock': href ? v.ticker : null, 'data-vu-stock-name': href ? name : null, 'aria-label': label || null};
+    var a = {className: cls, href: href, 'data-vu-stock': href ? v.ticker : null, 'data-vu-stock-name': href ? name : null, 'aria-label': label || null};
+    /* Europa: die Vorschau erkennt das Listing an der securityId (assets/vu-stock-sheet.js#isEurope), Logo über den Katalog-Schlüssel. */
+    if (v.region === 'EUROPE' && href) { a['data-vu-stock'] = v.securityId; a['data-vu-stock-region'] = 'EUROPE'; a['data-vu-stock-logo'] = v.logoKey || null; }
+    return a;
   }
   /* Watchlist als Liste (Prototyp: Logo, Name, eine Zeile darunter, Verlauf, Bewegung als Pille). Die Zeile unter dem Namen ist
      das jüngste Ereignis aus „Was sich getan hat“ (events.js), sonst das Kürzel. Mehr als FOLD + 1 Zeilen klappen hinter
@@ -433,12 +438,12 @@
   }});
 
   /* Lokale Beobachten-Listen der Produktwelten: nur lesen, nichts loeschen. Was schon im Konto steht, zaehlt nicht als offen.
-     Platz 2 „Gespeichert“ (Mockup E08-c): je Liste eine Karte mit „Übernehmen“; Europa wird nur gezaehlt. */
+     Platz 2 „Gespeichert“ (Mockup E08-c): je Liste eine Karte mit „Übernehmen“, auch die Europa-Liste von Discover
+     (vu.core.europe.watchlist.v1, securityIds; übernommen werden Titel mit geklärter Identität, core/watchlist-view.js#planMerge). */
   MODULES.push({id: 'local', render: function () {
     var box = $('md-local'), ul = $('md-local-sources'), text = $('md-local-text');
     var legacy = W.legacyTickers(function (k) { return root.localStorage.getItem(k); });
-    var europe = 0;
-    try { var e = JSON.parse(root.localStorage.getItem(EUROPE_KEY) || '[]'); europe = Array.isArray(e) ? e.length : 0; } catch (err) { europe = 0; }
+    var europeList = W.legacyEurope ? W.legacyEurope(function (k) { return root.localStorage.getItem(k); }) : [], europe = europeList.length;
     var bySource = {};
     legacy.forEach(function (l) { l.sources.forEach(function (s) { (bySource[s] = bySource[s] || []).push(l); }); });
     var names = Object.keys(bySource), lists = names.length + (europe ? 1 : 0);
@@ -456,20 +461,25 @@
       go.addEventListener('click', function () { take(bySource[s], go); });
       ul.appendChild(li);
     });
-    if (europe) ul.appendChild(el('li', {className: 'md-source md-source--line'}, [
-      markup(el('span', {}), U.verdict('none', 'Europa')),
-      el('span', {className: 'md-source-text'}, [el('b', {text: 'Europa-Liste: ' + europe + ' Titel'}), el('span', {text: 'wird nur gezählt, Übernahme folgt.'})])]));
+    if (europe) {
+      var goEu = el('button', {className: 'md-take', type: 'button', text: 'Übernehmen', hidden: ctx.summary !== 'ok'});
+      ul.appendChild(el('li', {className: 'md-source'}, [
+        markup(el('span', {className: 'md-source-icon'}), U.hud('discover', 40, 12)),
+        el('a', {className: 'md-source-text', href: '/discover/#/watchlist/EUROPE'}, [el('b', {text: 'Europa-Liste'}), el('span', {text: europe + (europe === 1 ? ' Titel' : ' Titel') + ' aus Discover Europa'})]), goEu]));
+      goEu.addEventListener('click', function () { take(europeList, goEu); });
+    }
   }});
   function take(legacy, btn) {
     btn.disabled = true;
     ensureNames().then(function (names) {
       if (!names) { btn.disabled = false; return notice('Die Übernahme ist gerade nicht möglich.', 'info'); }
       var plan = W.planMerge(names, legacy, ctx.items.map(function (i) { return i.instrumentId; }));
-      if (!plan.add.length) { btn.disabled = false; return notice('Alles aus dieser Liste steht bereits in deiner Watchlist.', 'info'); }
+      var local = plan.localOnly ? plan.localOnly.length : 0, localText = local ? ' ' + local + (local === 1 ? ' europäischer Titel bleibt' : ' europäische Titel bleiben') + ' auf diesem Gerät: ohne geklärte Identität speichert das Konto sie noch nicht.' : '';
+      if (!plan.add.length) { btn.disabled = false; return notice((plan.alreadyPresent.length || !local ? 'Alles aus dieser Liste steht bereits in deiner Watchlist.' : '') + localText, 'info'); }
       return A.post('/v1/watchlist/import', {items: plan.add.slice(0, 500)}).then(function (r) {
         btn.disabled = false;
         if (!r.ok) return notice(A.message(r.state), 'error');
-        notice(r.data.added + ' übernommen' + (r.data.limitReached ? ' – die Grenze deines Tarifs ist erreicht.' : '.'), r.data.limitReached ? 'info' : 'ok');
+        notice(r.data.added + ' übernommen' + (r.data.limitReached ? ' – die Grenze deines Tarifs ist erreicht.' : '.') + localText, r.data.limitReached ? 'info' : 'ok');
         return refresh();
       });
     });

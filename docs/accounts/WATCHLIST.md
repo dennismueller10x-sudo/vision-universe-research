@@ -163,8 +163,15 @@ Ohne Anmeldung merken sich die Produkte Aktien nur im Browser:
 | `vu.quant.watchlist.v1` | Ticker-Liste | früherer eigener Quant-Speicher; wird nicht mehr geschrieben, nur noch übernommen (siehe unten) |
 | `vu2.watchlist.selection.v1` | `{version: "1.0.0", tickers}` | Quant-Watchlist |
 
-Die europäische Discover-Liste (`vu.core.europe.watchlist.v1`, `securityId`) wird nicht übernommen. Für europäische Listings gibt es
-im Company Master noch keine `instrumentId`.
+**Europa (Owner 20.12.2026):** Die europäische Discover-Liste (`vu.core.europe.watchlist.v1`, `securityId`) wird übernommen, soweit
+das Listing im Europa-Katalog (`discover/data/europe/catalog.json`) eine geklärte Identität (`instrumentId`, Status ACCEPTED) trägt:
+565 von 754 Titeln. Die Übersicht (`scripts/watchlist/build-summary.mjs`, Spalten `rg` = `EUROPE`, `eu` = `securityId`, `lg`, `oc`/`ou`)
+führt diese Titel mit Schlusskurs in Euro aus der Tagesreihe von Discover Europa (EZB-Referenzkurs vom Kursdatum, Hinweis
+„umgerechnet aus CHF“), Tagesveränderung und Link auf `/discover/#/s/EUROPE/<securityId>`; Quant, Technik und Supertrader zeigen
+„Für europäische Aktien noch nicht verfügbar“. Keine Datenbankänderung: `watchlist_items.instrument_id` (`^vu_[a-f0-9]+$`) und
+`ticker_at_add` (`SAP.DE`) passen schon. Die 189 Titel ohne geklärte Identität (DISCOVER_ONLY) bleiben auf dem Gerät und werden beim
+Übernehmen genannt (`planMerge` → `localOnly`). Merken auf der Europa-Seite und im Screener schreibt angemeldet zugleich ins Konto
+(`assets/watchlist-button.js#followListing`).
 
 **Eine Watchlist für alle Welten (Owner 30.11.2026):** Quant führte bis dahin eine eigene Liste; ein Herz auf `/aktie/` erschien in
 Discover und im Screener, aber nicht in Quant, und „Beobachten“ in Quant nur dort. Quant liest und schreibt jetzt die gemeinsame Liste.
@@ -207,7 +214,7 @@ legt sich um die lokale Liste des Produkts (`{has, toggle}`), ohne deren Speiche
   und `/konto/watchlist/` bietet den Titel weiter zur Übernahme an.
 - Die Listenansichten der Produkte (Discover „Watchlist“, Quant „Merkliste“) zeigen weiter die Liste dieses Geräts (seit 30.11.2026 dieselbe); die vereinigte
   Liste mit Kurs, Quant und Supertrader steht auf `/konto/watchlist/`.
-- Nur US-Listings mit genau einem aktiven `instrumentId`. Die europäische Discover-Liste bleibt rein lokal.
+- US-Listings mit genau einem aktiven `instrumentId`; europäische Listings über die `instrumentId` des Europa-Katalogs (siehe oben).
 - Quant: `quant/app/page-stock.js` ist byte-gesperrt und bleibt unverändert (`quant/app/ui.js` mit `QX.watch` ist seit 11.11.2026 entsperrt). Die Kopplung legt
   sich zur Laufzeit um `QX.watch`, geladen über `assets/watchlist-button.js`, das #951 in `quant/index.html` einbindet. Ein Titel,
   der nur im Konto steht, erscheint im Quant-Knopf ab dem nächsten Zeichnen der Seite.

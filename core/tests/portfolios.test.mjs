@@ -214,3 +214,21 @@ test("PF-12 · Kopfkachel: „Wertentwicklung seit <Start>“ aus d.perf des Exp
   const s = src(); s.quant.performance.state = "PENDING";
   assert.doesNotMatch(heroOf(text(P.render(P.collect(s), "#/quant"))), /Wertentwicklung seit/);
 });
+
+test("PF-EU · Europa-Position mit securityId: Link auf die Europa-Seite, Euro mit Umrechnungshinweis; US-Zeile unverändert", () => {
+  const base = { schemaVersion: "ki-depots-1.0.0", label: P.LABEL, recommendation: false, liveStart: "2026-11-06" };
+  const pos = (x) => ({ targetWeight: 0.1, currentWeight: 0.1, since: "2026-12-01", entryPrice: 100, lastPrice: 95, lastDate: "2026-12-18", changeSinceEntry: -0.05, reason: "Regel.", news: [], ...x });
+  const doc = { ...base, asOf: "2026-12-18", depots: [{ id: "EDGE2-KI-B-PAPER", slug: "b", name: "KI-Depot B", method: "M.", pending: null,
+    positions: [pos({ ticker: "NVDA", name: "NVIDIA" }), pos({ ticker: "NESN.SW", name: "Nestlé", securityId: "ref_NESN_SW_XSWX", region: "EUROPE", currency: "EUR", originalCurrency: "CHF", lastPrice: 91.56 }), pos({ ticker: "BAD", securityId: "ref_kaputt" })],
+    performance: { start: "2026-11-06", index: [["2026-11-06", 100]] }, protocol: [] }] };
+  const [d] = P.fromKi(doc);
+  assert.equal(d.positions[1].region, "EUROPE");
+  assert.equal(d.positions[1].securityId, "ref_NESN_SW_XSWX");
+  assert.equal(d.positions[2].region, undefined, "ungültige securityId bleibt eine US-Zeile");
+  const html = P.render([d], "#/ki/b");
+  assert.match(html, /href="\/discover\/#\/s\/EUROPE\/ref_NESN_SW_XSWX" data-vu-stock="ref_NESN_SW_XSWX"[^>]*data-vu-stock-region="EUROPE"/);
+  assert.match(html, /umgerechnet aus CHF/);
+  assert.match(html, /href="\/aktie\/#\/NVDA" data-vu-stock="NVDA" data-vu-stock-name="NVIDIA"/);
+  const usOnly = P.render(P.fromKi({ ...doc, depots: [{ ...doc.depots[0], positions: [pos({ ticker: "NVDA", name: "NVIDIA" })] }] }), "#/ki/b");
+  assert.doesNotMatch(usOnly, /EUROPE|umgerechnet/);
+});

@@ -63,7 +63,10 @@
     var noFundamentals = function (i) { return ['revenue', 'cash', 'eps', 'netMargin'].every(function (c) { return !cols[c] || cols[c][i] === null || cols[c][i] === undefined; }); };
     ds.text = function (fieldId, i, opts) {
       var v = ds.value(fieldId, i);
-      if (v !== null && v !== undefined) return Fields.format(fieldId, v, opts);
+      /* Europa-Zeilen (adapters.js#mergeEurope): Kurs in der Anzeigewaehrung (Euro), fehlende SEC-Kennzahlen ohne SEC-Hinweis. */
+      var cur = cols.cur && cols.cur[i];
+      if (v !== null && v !== undefined) { var t = Fields.format(fieldId, v, opts); return fieldId === 'price' && cur && cur !== 'USD' ? t.replace(/\$$/, cur === 'EUR' ? '\u20ac' : cur) : t; }
+      if (cols.rg && cols.rg[i] === 'EUROPE') return Fields.format(fieldId, null);
       var a = ds.alt(fieldId, i);
       if (a) return a.v === null ? a.hint : Fields.format(fieldId, a.v, opts).replace(/^-/, '\u2212') + ' (' + a.hint + ')';
       var f = Fields.field(fieldId), vq = cols.vq && cols.vq[i];
@@ -146,16 +149,22 @@
     if (ds._pct[key]) return ds._pct[key];
     var c = ds.column(fieldId), n = ds.size, out = new Float32Array(n).fill(NaN);
     if (!c) return (ds._pct[key] = out);
-    var idx = [];
+    /* Europa-Zeilen (adapters.js#mergeEurope) bilden ihr eigenes Vergleichsfeld: US-Perzentile bleiben exakt die des
+       US-Universums, europaeische Titel werden unter europaeischen eingeordnet. */
+    var rg = ds.cols && ds.cols.rg, groups = { us: [] };
     for (var i = 0; i < n; i++) {
       var v = c[i];
       if (v === null || v === undefined) continue;
       if (dir < 0 && v <= 0) continue; // negatives KGV etc. ist keine "guenstige" Bewertung
-      idx.push(i);
+      var g = rg && rg[i] ? rg[i] : 'us';
+      (groups[g] || (groups[g] = [])).push(i);
     }
-    idx.sort(function (a, b) { return (c[a] - c[b]) * dir; });
-    var m = idx.length;
-    for (var r = 0; r < m; r++) out[idx[r]] = m > 1 ? (r / (m - 1)) * 100 : 50;
+    Object.keys(groups).forEach(function (g) {
+      var idx = groups[g];
+      idx.sort(function (a, b) { return (c[a] - c[b]) * dir; });
+      var m = idx.length;
+      for (var r = 0; r < m; r++) out[idx[r]] = m > 1 ? (r / (m - 1)) * 100 : 50;
+    });
     return (ds._pct[key] = out);
   }
   function familyScore(ds, family, i) {

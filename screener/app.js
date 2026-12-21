@@ -89,6 +89,28 @@
   }
   function signCls(v) { return v > 0 ? 'sc-up' : v < 0 ? 'sc-down' : 'sc-muted'; }
   function ds() { return adapter.dataset(); }
+  /* Europa im Haupt-Screener (Owner 20.12.2026, screener/engine/adapters.js#mergeEurope): Zeilen mit rg = EUROPE führen zur
+     Europa-Aktienseite (/discover/#/s/EUROPE/<securityId>), zeigen den Kurs in Euro (cur) mit „umgerechnet aus CHF“ (ou) und
+     merken in der Europa-Liste von Discover (securityId; angemeldet zugleich im Konto über die instrumentId des Katalogs).
+     US-Zeilen bleiben unverändert. */
+  function euRow(sym) { var d = ds(), i = d && d.cols.rg ? d.indexOf(sym) : -1; return i >= 0 && d.cols.rg[i] === 'EUROPE' ? i : -1; }
+  function stockHref(sym) { var i = euRow(sym); return i >= 0 ? '/discover/#/s/EUROPE/' + encodeURIComponent(ds().cols.eu[i]) : '/aktie/#/' + encodeURIComponent(sym); }
+  function priceText(i) { var d = ds(), t = F.format('price', d.value('price', i)); var c = d.cols.cur && d.cols.cur[i]; return !c || c === 'USD' ? t : t.replace(/\$$/, c === 'EUR' ? '€' : c); }
+  function fxHint(i) { var d = ds(), o = d.cols.ou && d.cols.ou[i]; return o ? 'umgerechnet aus ' + (o === 'GBX' ? 'GBP' : o) : ''; }
+  function euSub(i) { var d = ds(); return [d.value('exchange', i), fxHint(i)].filter(Boolean).join(' · '); }
+  var EU_WATCH = 'vu.core.europe.watchlist.v1';
+  var euWatch = {
+    ids: function () { try { var v = JSON.parse(storage ? storage.getItem(EU_WATCH) || 'null' : 'null'); return v && v.region === 'EUROPE' && Array.isArray(v.securityIds) ? v.securityIds.slice() : []; } catch (e) { return []; } },
+    has: function (id) { var W = window.VUWatchButton, i = ds().cols.eu.indexOf(id); return euWatch.ids().indexOf(id) >= 0 || !!(W && W.inAccount && i >= 0 && W.inAccount(ds().cols.ei[i])); },
+    toggle: function (id) {
+      var want = !euWatch.has(id), list = euWatch.ids().filter(function (x) { return x !== id; }), d = ds(), i = d.cols.eu.indexOf(id), W = window.VUWatchButton;
+      if (want) list.unshift(id);
+      /* Dasselbe Format wie core/europe-market-data.js#createWatchlist (save). */
+      try { storage.setItem(EU_WATCH, JSON.stringify({ version: 'core-europe-contract-1.0.0', region: 'EUROPE', securityIds: list.slice(0, 500) })); } catch (e) { /* nur diese Sitzung */ }
+      if (W && W.followListing && i >= 0) W.followListing({ instrumentId: d.cols.ei[i], ticker: d.symbol(i) }, want);
+      return want;
+    }
+  };
   /* Vor dem vollen Universum traegt state.preview die Kopfdaten (adapter.loadMeta),
      damit die Startansicht sofort steht. Danach gilt allein adapter.info(). */
   function info() { return adapter.info() || state.preview; }
@@ -419,7 +441,7 @@
     return h('footer', { class: 'sc-foot' }, [
       window.VUNavigation && window.VUNavigation.openHinweise ? h('p', { class: 'sc-ak-end' }, h('button', { class: 'sc-ak-lk', type: 'button', onclick: function () { window.VUNavigation.openHinweise(); } }, 'Daten & Hinweise')) : null,
       h('details', { class: 'vu-dm sc-dm' }, [h('summary', {}, ['Daten & Methodik ', h('small', { text: 'Stand ' + dateDe(i.asOf) })]),
-        h('p', { text: 'Universum: ' + nf(i.count) + ' ' + i.universeLabel + ' · Kurse Stand ' + dateDe(i.asOf) + ' · Fundamentaldaten Unternehmensmeldungen bis ' + dateDe(i.fundamentalsAsOf) + '.' }),
+        h('p', { text: 'Universum: ' + nf(i.count) + ' ' + i.universeLabel + ' · Kurse Stand ' + dateDe(i.asOf) + ' · Fundamentaldaten Unternehmensmeldungen bis ' + dateDe(i.fundamentalsAsOf) + '.' + (i.europe ? ' Dazu ' + nf(i.europe.count) + ' europäische Aktien aus Discover Europa (Kurse Stand ' + dateDe(i.europe.asOf) + ', in Euro umgerechnet; Kennzahlen aus SEC-Meldungen, Quant, Technik und Supertrader gibt es für sie noch nicht).' : '') }),
         h('p', { text: 'Branchen aus SIC-Codes (kein GICS). Fehlt ein Wert, erfüllt die Aktie das Kriterium nicht. Match = gewichteter Durchschnitt der Perzentile im Gesamtuniversum.' }),
         h('button', { class: 'sc-link', type: 'button', onclick: function () { openUniverseInfo(); } }, 'Universum und Plausibilitätsprüfung')]),
       h('p', { class: 'sc-legal', text: 'Filter und Übereinstimmung beschreiben Kennzahlen – kein Anlageurteil und keine Kaufempfehlung.' })]);
@@ -471,7 +493,8 @@
   /** Eine Trefferzeile (Prototyp .row): Logo, Name, Kennzahlen, Tagesbewegung als Pille. Öffnet die Aktien-Vorschau des Rahmens. */
   function akRow(i) {
     var d = ds(), sym = d.symbol(i), nm = shortName(d.name(i));
-    return h('a', { class: 'sc-ak-row sc-ak-hit', href: '/aktie/#/' + encodeURIComponent(sym), 'data-vu-stock': sym, 'data-vu-stock-name': nm }, [logo(sym),
+    var eu = euRow(sym) >= 0;
+    return h('a', { class: 'sc-ak-row sc-ak-hit', href: stockHref(sym), 'data-vu-stock': eu ? d.cols.eu[i] : sym, 'data-vu-stock-name': nm, 'data-vu-stock-region': eu ? 'EUROPE' : null, 'data-vu-stock-logo': eu ? sym : null }, [logo(sym),
       h('span', { class: 'sc-ak-rowt' }, [h('b', { text: nm }), h('span', { text: hitSub(i) })]), chgEl(d.value('perf1d', i))]);
   }
   /** Fertige Suche als Kachel (Prototyp: Symbol, Trefferzahl groß, Titel, Modul · Art). */
@@ -497,6 +520,8 @@
     /* Trefferzahl groß; ohne Bedingung das ganze Universum (aus der Kopfdatei, steht sofort). */
     var count = fs.length ? h('p', { class: 'sc-ak-n' }, [liveN(function () { return result().total; }), ' ', h('b', { text: 'Treffer' })])
       : h('p', { class: 'sc-ak-n sc-universe' }, [h('strong', { class: 'sc-num', text: nf(i.count) }), ' ', h('b', { text: 'US-Aktien' })]);
+    /* Europa (adapters.js#mergeEurope): eigene kleine Zeile unter der großen Zahl, damit sie auf schmalen Bildschirmen nicht überläuft. */
+    if (!fs.length && i.europe) count = h('div', {}, [count, h('p', { class: 'sc-note sc-universe-eu', text: '+ ' + nf(i.europe.count) + ' europäische Aktien (Kurse in Euro)' })]);
     main.append(h('div', { class: 'sc-ak-px sc-ak-counthead' }, [count, fs.length ? h('div', { class: 'sc-ak-pills' }, [
       h('button', { class: 'sc-ak-pill', type: 'button', 'aria-haspopup': 'dialog', onclick: needsData(function () { var sv = state.screenId && store.get(state.screenId); if (!sv) { openSave(); toast('Erst speichern, dann melden'); return; } var sh = openSheet({ title: sv.name }); sh.body.append(notifyCard(sv)); }) }, [icon('bell'), 'Melden']),
       h('button', { class: 'sc-ak-pill sc-save', type: 'button', 'aria-haspopup': 'dialog', onclick: needsData(openSave) }, saved ? 'Gespeichert' : 'Speichern')]) : null]));
@@ -598,7 +623,7 @@
     opts = opts || {};
     var i = info(), share = r.universe ? r.total / r.universe * 100 : 0;
     var el = h('div', { class: 'sc-counter', 'aria-live': 'polite' }, [h('div', { class: 'sc-counter-row' }, [h('strong', { class: 'sc-num', text: nf(r.total) }),
-      h('span', { text: opts.short ? (r.total === 1 ? 'Treffer' : 'Treffer') : 'von ' + nf(i.count) + ' Aktien' }), opts.right ? h('span', { class: 'sc-counter-r', text: opts.right }) : null]),
+      h('span', { text: opts.short ? (r.total === 1 ? 'Treffer' : 'Treffer') : 'von ' + nf(r.universe || i.count) + ' Aktien' }), opts.right ? h('span', { class: 'sc-counter-r', text: opts.right }) : null]),
       opts.short ? null : h('div', { class: 'vu-meter vu-meter--lime sc-counter-bar', role: 'img', 'aria-label': 'Anteil am Universum ' + share.toLocaleString('de-DE', { maximumFractionDigits: 1 }) + ' %' }, h('i', { style: { '--v': String(Math.max(share, r.total ? 1 : 0)) } }))]);
     if (counter._last !== undefined && counter._last !== r.total) el.classList.add('is-pulse');
     counter._last = r.total;
@@ -649,7 +674,7 @@
     r.funnel.forEach(function (st, i) {
       var last = i === r.funnel.length - 1 && i > 0, share = r.universe ? st.count / r.universe * 100 : 0;
       var f = st.filterId ? fs.filter(function (x) { return x.id === st.filterId; })[0] : null, def = f ? F.field(f.field) : null;
-      var label = st.kind === 'start' ? 'Alle US-Aktien' : st.label;
+      var label = st.kind === 'start' ? (adapter.info() && adapter.info().europe ? 'Alle Aktien (USA und Europa)' : 'Alle US-Aktien') : st.label;
       var sub = def ? perspOf(def).label + ' · ' + F.group(def.group).label : st.kind === 'group' ? (st.standalone ? 'unabhängig von den anderen Gruppen' : 'Gruppe') : null;
       var meta = st.kind !== 'start' && st.lost ? '−' + nf(st.lost) + (st.missing ? ' · davon ' + nf(st.missing) + ' ohne Angabe' : '') : null;
       var pf = f ? r.perFilter[f.id] : null;
@@ -857,15 +882,17 @@
     var f = F.field(fieldId), v = ds().value(fieldId, i);
     if (v === null || v === undefined) return h('span', { class: 'sc-vpill is-none', text: '–' });
     if (f && f.unit === 'pct' && typeof v === 'number') return h('span', { class: 'vu-chg' + (v < 0 ? ' vu-chg--down' : '') }, [h('span', { 'aria-hidden': 'true', text: v < 0 ? '▼' : '▲' }), ' ' + F.format(f, Math.abs(v), { signed: false }).replace(/,0 %$/, ' %')]);
-    return h('span', { class: 'sc-vpill', text: F.format(f, v) });
+    return h('span', { class: 'sc-vpill', text: fieldId === 'price' ? priceText(i) : F.format(f, v) });
   }
   /** Trefferzeile (FX05): Logo, Name, was die Firma macht, die gesuchte Zahl als Pille. */
   function hitRow(i) {
     var d = ds(), sym = d.symbol(i), fs = Q.filters(state.query), key = fs.length && F.field(fs[0].field) && F.field(fs[0].field).kind === 'number' ? fs[0].field : 'marketCap';
+    /* Europa-Zeile: kein Börsenwert aus SEC-Meldungen – die Sortierkennzahl oder der Kurs in Euro. */
+    if (key === 'marketCap' && d.cols.rg && d.cols.rg[i] === 'EUROPE') { var sf = F.field(state.query.sort.field); key = sf && sf.kind === 'number' && sf.id !== 'marketCap' ? sf.id : 'price'; }
     var open = function () { if (state.select) toggleSelect(sym); else openPeek(sym); };
     return h('article', { class: 'sc-hr', tabindex: '0', role: 'button', 'aria-label': d.name(i) + ', ' + sym + ': Vorschau öffnen', onclick: open, onkeydown: function (e) { if (e.key === 'Enter' && e.target === this) open(); } }, [
       state.select ? selectToggle(sym) : logo(sym),
-      h('div', { class: 'sc-hr-id' }, [h('b', { text: shortName(d.name(i)) }), h('span', { text: d.cols.was && d.cols.was[i] ? d.cols.was[i] : sym })]),
+      h('div', { class: 'sc-hr-id' }, [h('b', { text: shortName(d.name(i)) }), h('span', { text: d.cols.was && d.cols.was[i] ? d.cols.was[i] : d.cols.rg && d.cols.rg[i] === 'EUROPE' ? sym + ' · ' + euSub(i) : sym })]),
       h('div', { class: 'sc-hr-r' }, [valuePill(key, i), h('small', { text: shortField(key) })])]);
   }
   /** Vorschau eines Treffers als Sheet (FX06): „Erfüllt deinen Filter“, Kurs 1 Jahr, drei Zahlen, Aktie öffnen · Merken · Nächster. */
@@ -882,7 +909,7 @@
       var nm = d.value('netMargin', i);
       s.body.replaceChildren(
         h('div', { class: 'sc-peek-head' }, [logo(cur, true), h('div', { class: 'sc-peek-id' }, [h('b', { text: shortName(d.name(i)) }), h('span', { text: cur + (d.cols.was && d.cols.was[i] ? ' · ' + d.cols.was[i] : '') })]),
-          h('div', { class: 'sc-peek-px' }, [h('b', { class: 'sc-num', text: F.format('price', d.value('price', i)) }), chgEl(d.value('perf1d', i))])]),
+          h('div', { class: 'sc-peek-px' }, [h('b', { class: 'sc-num', text: priceText(i) }), chgEl(d.value('perf1d', i))])]),
         items.length ? h('section', { class: 'sc-peek-why', 'aria-label': 'Erfüllt deinen Filter' }, [h('p', { class: 'vu-ltag', text: 'Erfüllt deinen Filter' + (pos >= 0 ? ' · Treffer ' + nf(pos + 1) + ' von ' + nf(r.total) : '') })].concat(items.map(function (x) {
           return h('div', { class: 'sc-kvrow' }, [h('b', { text: shortField(x.field.id) + ' ' + x.shown }), h('span', { class: 'sc-peek-want', text: 'gesucht: ' + condText(x.filter) }),
             x.pass === true ? h('span', { class: 'sc-visually-hidden', 'data-verdict': 'strong', text: 'erfüllt' }) : x.pass === false ? verdictEl('weak', 'nicht erfüllt') : verdictEl('none', 'ohne Angabe')]);
@@ -891,7 +918,7 @@
         h('div', { class: 'sc-peek-nums' }, [['Börsenwert', F.format('marketCap', d.value('marketCap', i)), ''], ['KGV', d.text('pe', i), ''], ['Nettomarge', F.format('netMargin', nm), 'GJ']].map(function (x) {
           return h('div', { class: 'sc-peek-num' }, [h('small', { text: x[0] }), h('b', { class: 'sc-num', text: x[1] }), x[2] ? h('span', { text: x[2] }) : null]);
         })),
-        h('div', { class: 'sc-peek-act' }, [h('a', { class: 'vu-btn vu-btn--ink sc-peek-open', href: '/aktie/?t=' + encodeURIComponent(cur) }, 'Aktie öffnen'), watchBtn(cur),
+        h('div', { class: 'sc-peek-act' }, [h('a', { class: 'vu-btn vu-btn--ink sc-peek-open', href: euRow(cur) >= 0 ? stockHref(cur) : '/aktie/?t=' + encodeURIComponent(cur) }, 'Aktie öffnen'), watchBtn(cur),
           h('button', { class: 'vu-round sc-peek-next', type: 'button', disabled: next ? null : true, 'aria-label': next ? 'Nächster Treffer: ' + next : 'Kein weiterer Treffer', onclick: function () { if (next) paint(next); } }, icon('next'))]),
         h('button', { class: 'sc-link sc-peek-more', type: 'button', onclick: function () { closeTop().then(function () { openQuick(cur); }); } }, 'Alle Zahlen und Kennzahlen im Überblick'));
       s.body.dataset.prev = prev || ''; s.body.dataset.next = next || '';
@@ -980,9 +1007,10 @@
     render({ keepScroll: true });
   }
   function watchBtn(sym, cls) {
-    var on = store.isWatched(sym);
+    var eu = euRow(sym) >= 0 ? ds().cols.eu[euRow(sym)] : null;
+    var on = eu ? euWatch.has(eu) : store.isWatched(sym);
     return h('button', { class: 'vu-round sc-watch' + (cls ? ' ' + cls : ''), type: 'button', 'aria-pressed': String(on), 'aria-label': sym + (on ? ' von der Watchlist entfernen' : ' zur Watchlist hinzufügen'),
-      onclick: function (e) { e.stopPropagation(); var now = store.toggleWatch(sym); this.setAttribute('aria-pressed', String(now)); this.setAttribute('aria-label', sym + (now ? ' von der Watchlist entfernen' : ' zur Watchlist hinzufügen')); toast(now ? sym + ' auf der Watchlist' : sym + ' entfernt'); } }, icon('heart'));
+      onclick: function (e) { e.stopPropagation(); var now = eu ? euWatch.toggle(eu) : store.toggleWatch(sym); this.setAttribute('aria-pressed', String(now)); this.setAttribute('aria-label', sym + (now ? ' von der Watchlist entfernen' : ' zur Watchlist hinzufügen')); toast(now ? sym + ' auf der Watchlist' : sym + ' entfernt'); } }, icon('heart'));
   }
   function secLine(i) {
     var d = ds(), sec = d.value('sector', i), ind = d.value('industry', i);
@@ -994,6 +1022,7 @@
   /** Was macht das Unternehmen – redaktioneller Einzeiler, sonst Sektor. */
   function subLine(i) {
     var d = ds(), was = d.cols.was && d.cols.was[i];
+    if (d.cols.rg && d.cols.rg[i] === 'EUROPE') return euSub(i);
     if (was) return was;
     var sec = d.value('sector', i);
     return sec ? F.enumLabel('sector', sec, d.meta.dict) : d.symbol(i);
@@ -1013,7 +1042,7 @@
       h('div', { class: 'sc-rc-head' }, [state.select ? selectToggle(sym) : vuLogo(sym),
         h('div', { class: 'sc-rc-id' }, [h('b', { text: d.name(i) }), h('span', { text: subLine(i) })]),
         h('span', { class: 'sc-spark-slot sc-rc-spark', 'data-sym': sym }),
-        h('div', { class: 'sc-rc-price' }, [h('span', { class: 'sc-num', text: F.format('price', d.value('price', i)) }), chgEl(d.value('perf1d', i))])]),
+        h('div', { class: 'sc-rc-price' }, [h('span', { class: 'sc-num', text: priceText(i) }), chgEl(d.value('perf1d', i))])]),
       h('div', { class: 'sc-metrics is-row', style: { gridTemplateColumns: 'repeat(' + cols.length + ',minmax(0,1fr))' } }, cols)]);
   }
   function compactRow(i, metrics) {
@@ -1023,7 +1052,7 @@
       state.select ? selectToggle(sym) : vuLogo(sym),
       h('div', { class: 'sc-cr-main' }, [h('b', { text: d.name(i) }), h('span', { text: subLine(i) })]),
       h('span', { class: 'sc-spark-slot sc-cr-spark', 'data-sym': sym }),
-      h('div', { class: 'sc-cr-side sc-num' }, [h('b', { text: F.format('price', d.value('price', i)) }), chgEl(d.value('perf1d', i))])]);
+      h('div', { class: 'sc-cr-side sc-num' }, [h('b', { text: priceText(i) }), chgEl(d.value('perf1d', i))])]);
   }
   function tableView(list, metrics) {
     var d = ds(), q = state.query;
@@ -1388,7 +1417,7 @@
     s.body.append(h('div', { class: 'sc-qr-head' }, [logo(sym), h('div', {}, [h('b', { text: d.name(i) }), h('span', { text: sym + ' · ' + (d.value('sector', i) ? F.enumLabel('sector', d.value('sector', i), d.meta.dict) : 'ohne Sektor') })])]));
     whyList(s.body, sym, true);
     s.foot.append(h('button', { class: 'sc-btn sc-btn-secondary', type: 'button', onclick: function () { closeTop().then(function () { openQuick(sym); }); } }, 'Quick Research'),
-      h('a', { class: 'sc-btn sc-btn-primary', href: '/aktie/#/' + encodeURIComponent(sym) }, 'Aktie öffnen'));
+      h('a', { class: 'sc-btn sc-btn-primary', href: stockHref(sym) }, 'Aktie öffnen'));
   }
   function whyList(container, sym, withCharts) {
     var d = ds(), i = d.indexOf(sym), q = state.query;
@@ -1430,14 +1459,16 @@
   // ------------------------------------------------------------ QUICK RESEARCH
   function openQuick(sym, opts) {
     opts = opts || {};
+    /* Europa: keine Screener-Aktiendatei (Kennzahlen, Chart, Perspektiven) – die Europa-Aktienseite ist das Ziel. */
+    if (euRow(sym) >= 0) { location.assign(stockHref(sym)); return; }
     var d = ds(), i = d.indexOf(sym);
     var s = openSheet({ title: 'Aktie', full: true, foot: true, onClose: function () { if (state.stock) { state.stock = null; } } });
     s.stock = true;
-    if (i < 0) { s.body.append(h('div', { class: 'sc-state' }, [h('h3', { text: 'Nicht im Screener-Universum' }), h('p', { text: sym + ' gehört nicht zum aktuellen Universum (z. B. ETF oder separate Aktiengattung).' })])); s.foot.append(h('a', { class: 'sc-btn sc-btn-primary', href: '/aktie/#/' + encodeURIComponent(sym) }, 'Aktie öffnen')); return; }
+    if (i < 0) { s.body.append(h('div', { class: 'sc-state' }, [h('h3', { text: 'Nicht im Screener-Universum' }), h('p', { text: sym + ' gehört nicht zum aktuellen Universum (z. B. ETF oder separate Aktiengattung).' })])); s.foot.append(h('a', { class: 'sc-btn sc-btn-primary', href: stockHref(sym) }, 'Aktie öffnen')); return; }
     var chg = d.value('perf1d', i), r0 = Q.count(state.query) ? result() : null, pos = r0 ? r0.order.indexOf(i) : -1, navEl = null;
     s.body.append(h('div', { class: 'sc-qr-head vu-stockhead' }, [h('div', { class: 'vu-stockhead__top' }, [vuLogo(sym),
       h('div', { class: 'vu-stockhead__name' }, [h('b', { text: d.name(i) }), h('span', { text: sym + ' · ' + subLine(i) })]), watchBtn(sym)]),
-      h('div', { class: 'vu-stockhead__price' }, [h('b', { text: F.format('price', d.value('price', i)) }), chgEl(chg, true), h('span', { class: 'vu-stockhead__meta', text: 'Schluss ' + dateDe(info().asOf) })])]));
+      h('div', { class: 'vu-stockhead__price' }, [h('b', { text: priceText(i) }), chgEl(chg, true), h('span', { class: 'vu-stockhead__meta', text: 'Schluss ' + dateDe(info().asOf) })])]));
     /* C05: eine Aktienseite, Perspektive passend zur meistgenutzten Filtergruppe */
     if (window.VUUI && window.VUUI.persp) {
       var pw = h('div', { class: 'sc-qr-persp' });
@@ -1477,7 +1508,7 @@
     adapter.research(sym).then(function (r) { research = r; paintPanel(); }).catch(function () { failed = true; paintPanel(); });
     adapter.series(sym).then(function (p) { series = p || []; if (cur === 'chart') paintPanel(); });
     s.foot.append(state.select ? null : h('button', { class: 'sc-btn sc-btn-secondary', type: 'button', onclick: function () { var c = state.cmp.indexOf(sym) >= 0 ? state.cmp : state.cmp.concat([sym]).slice(-3); go({ view: 'compare', cmp: c }); } }, [icon('compare'), 'Vergleich']),
-      h('a', { class: 'sc-btn sc-btn-primary', href: '/aktie/#/' + encodeURIComponent(sym) }, 'Aktie vollständig öffnen'));
+      h('a', { class: 'sc-btn sc-btn-primary', href: stockHref(sym) }, 'Aktie vollständig öffnen'));
   }
   /** Welt der meistgenutzten Filter-Perspektive (fuer die Perspektiven-Leiste C05). */
   function topWorld() {
@@ -1516,7 +1547,7 @@
         ['Börse', d.value('exchange', i) || '–'], ['Erster Handelstag', d.cols.ipo[i] ? dateDe(d.cols.ipo[i]) : '–'], ['Index', (d.cols.idx[i] || []).map(function (x) { return F.enumLabel('index', x); }).join(', ') || '–'], ['Umsatz (TTM)', F.format('revenue', d.value('revenue', i))]]));
     panel.append(h('div', { class: 'sc-actions' }, [
       h('a', { class: 'sc-row', href: '/vu2/?view=stock&ticker=' + encodeURIComponent(sym) }, [icon('vu'), h('div', { class: 'sc-row-main' }, [h('b', { text: 'Quant-Analyse' }), h('span', { text: 'Faktoren, Technik und Fundamentaldaten in Vision Universe Quant' })]), icon('next')]),
-      h('a', { class: 'sc-row', href: '/aktie/#/' + encodeURIComponent(sym) }, [icon('open'), h('div', { class: 'sc-row-main' }, [h('b', { text: 'Aktienanalyse' }), h('span', { text: 'Vollständige Aktienseite mit Chart und Einordnung' })]), icon('next')])]));
+      h('a', { class: 'sc-row', href: stockHref(sym) }, [icon('open'), h('div', { class: 'sc-row-main' }, [h('b', { text: 'Aktienanalyse' }), h('span', { text: 'Vollständige Aktienseite mit Chart und Einordnung' })]), icon('next')])]));
     if (failed) panel.append(h('p', { class: 'sc-note', text: 'Detaildaten konnten nicht geladen werden.' }));
   }
   function numbers(panel, r, failed) {
@@ -1664,7 +1695,7 @@
       box.append(h('div', { class: 'vu-lrow sc-lrow', role: 'button', tabindex: '0', onclick: function () { openQuick(sym); }, onkeydown: function (e) { if (e.key === 'Enter') this.click(); } }, [vuLogo(sym),
         h('div', { class: 'vu-lrow__name' }, [h('b', { text: i >= 0 ? d.name(i) : sym }), h('span', { text: subFn(sym, i) })]),
         i >= 0 ? h('span', { class: 'vu-lrow__mini sc-spark-slot', 'data-sym': sym }) : h('span'),
-        i >= 0 ? h('div', { class: 'vu-lrow__price' }, [h('span', { text: F.format('price', d.value('price', i)) }), chgEl(d.value('perf1d', i))]) : h('span', { class: 'sc-muted', text: '–' })]));
+        i >= 0 ? h('div', { class: 'vu-lrow__price' }, [h('span', { text: priceText(i) }), chgEl(d.value('perf1d', i))]) : h('span', { class: 'sc-muted', text: '–' })]));
     });
     setTimeout(function () { lazySparks(box); }, 0);
     return box;
@@ -1725,7 +1756,7 @@
     var chg = i >= 0 ? d.value('perf1d', i) : null;
     return h('div', { class: 'sc-cr', role: 'button', tabindex: '0', onclick: function () { openQuick(sym); }, onkeydown: function (e) { if (e.key === 'Enter') this.click(); } }, [logo(sym),
       h('div', { class: 'sc-cr-main' }, [h('b', { text: i >= 0 ? d.name(i) : sym }), h('span', { text: sym + (note ? ' · ' + note : '') })]),
-      h('div', { class: 'sc-cr-side sc-num' }, i >= 0 ? [h('b', { text: F.format('price', d.value('price', i)) }), h('span', { class: signCls(chg), text: F.format('perf1d', chg) })] : [])]);
+      h('div', { class: 'sc-cr-side sc-num' }, i >= 0 ? [h('b', { text: priceText(i) }), h('span', { class: signCls(chg), text: F.format('perf1d', chg) })] : [])]);
   }
   function notifyCard(s) {
     var n = s.notify || {};

@@ -42,10 +42,44 @@
     });
   }
 
+  // ---------------------------------------------------------------- Europa
+  /* Europa im Haupt-Screener (Owner 20.12.2026: „Screener … genauso wie bei US-Aktien“): die Zeilen des Europa-Universums
+     (products/screener/producer/build-europe.mjs, vu-screener-europe-1, Kurse in Euro) haengen sich an die US-Tabelle an.
+     Gefuellt werden nur die Spalten, die Europa belegt: Name, Kuerzel, Boerse, Boersenland, Index, Kurs, Tagesveraenderung,
+     1M/3M/6M/1J, Abstand zum 52W-Hoch und zur 50-Tage-Linie (Prozent -> Verhaeltnis wie die US-Spalten). Alles andere bleibt
+     null (keine SEC-Zahlen, Quant, Technik, Supertrader fuer Europa). Neue Spalten nur fuer die Darstellung: rg (Region),
+     eu (securityId), ei (instrumentId), cur (Anzeigewaehrung), ou (Boersenwaehrung vor der Umrechnung); bei US-Zeilen null.
+     Fehlt die Datei oder passt das Schema nicht, bleibt der Screener beim US-Universum. */
+  var EUROPE_SCHEMA = 'vu-screener-europe-1';
+  var EU_SECURITY_ID = /^ref_[A-Z0-9_]+_[A-Z0-9]{4}$/;
+  function ratio(v) { return typeof v === 'number' && isFinite(v) ? Math.round(v * 100) / 10000 : null; }
+  function mergeEurope(a, e) {
+    if (!a || !a.cols || !e || e.schema !== EUROPE_SCHEMA || !Array.isArray(e.rows)) return 0;
+    var cols = a.cols, n = cols.s.length, extra = ['rg', 'eu', 'ei', 'cur', 'ou'], seen = {};
+    extra.forEach(function (k) { if (!cols[k]) { cols[k] = new Array(n); for (var j = 0; j < n; j++) cols[k][j] = null; } });
+    cols.s.forEach(function (s) { seen[s] = true; });
+    var keys = Object.keys(cols), added = 0;
+    e.rows.forEach(function (r) {
+      if (!r || !EU_SECURITY_ID.test(r.securityId || '') || !r.ticker || seen[r.ticker] || !(r.price > 0)) return;
+      seen[r.ticker] = true;
+      var v = { s: r.ticker, n: r.name || r.ticker, ex: r.exchange || r.mic || null, co: r.exchangeCountry || null, cls: 'EQUITY_COMMON',
+        idx: Array.isArray(r.indexes) && r.indexes.length ? r.indexes.slice() : null, price: r.price, chg1d: ratio(r.r1d), perf1m: ratio(r.r1m), perf3m: ratio(r.r3m),
+        perf6m: ratio(r.r6m), perf1y: ratio(r.r1y), dist52wH: ratio(r.fromHigh52w), distSma50: ratio(r.vsSma50),
+        rg: 'EUROPE', eu: r.securityId, ei: r.instrumentId || null, cur: r.currency || null, ou: r.originalCurrency || null };
+      keys.forEach(function (k) { var x = v[k]; cols[k].push(x === undefined ? null : x); });
+      added++;
+    });
+    a.count = cols.s.length;
+    a.europe = { schema: e.schema, asOf: e.asOf || null, count: added, currency: e.currency || null };
+    return added;
+  }
+
   // ---------------------------------------------------------------- Static
   function StaticUniverseAdapter(opts) {
     opts = opts || {};
     var url = opts.url || '/screener/data/universe-US_REAL.json';
+    /* Europa-Universum (optional): opts.europeUrl === null schaltet es ab. */
+    var europeUrl = opts.europeUrl === undefined ? '/screener/data/universe-EUROPE.json' : opts.europeUrl;
     /* Kopfdatei = dasselbe Artefakt ohne `cols` (products/screener/producer/build-universe.mjs). */
     var metaUrl = opts.metaUrl || url.replace(/\.json$/, '.meta.json');
     var researchBase = opts.researchBase || '/discover/data/stocks/US_REAL/';
@@ -58,8 +92,10 @@
       id: 'static-json',
       load: function () {
         if (ds) return Promise.resolve();
-        if (!loading) loading = (opts.fetchJson || fetchJson)(url).then(function (a) {
+        if (!loading) loading = Promise.all([(opts.fetchJson || fetchJson)(url), europeUrl ? Promise.resolve().then(function () { return (opts.fetchJson || fetchJson)(europeUrl); }).then(null, function () { return null; }) : null]).then(function (both) {
+          var a = both[0];
           if (!a || a.schema !== 'vu-screener-universe-1.0.0') throw Error('SCHEMA_MISMATCH');
+          mergeEurope(a, both[1]);
           // Z5: Namen der Supertrader-Methoden und -Stufen aus dem Kandidatenstand in das Woerterbuch der Oberflaeche.
           var stc = a.supertrader && a.supertrader.criteria;
           if (stc) {
@@ -85,7 +121,10 @@
       dataset: function () { return ds; },
       info: function () {
         if (!ds) return null;
-        return infoOf(ds.meta, ds.size);
+        /* count bleibt die Zahl der US-Aktien (wie die Kopfdatei); Europa steht daneben (europe.count). */
+        var eu = ds.meta.europe || null, info = infoOf(ds.meta, ds.size - (eu ? eu.count : 0));
+        if (eu && eu.count) info.europe = eu;
+        return info;
       },
       /** Wertet lokal aus. Pagination ueber offset/limit wie beim Server. */
       screen: function (query, page) {
@@ -105,8 +144,20 @@
         if (!researchCache[symbol]) researchCache[symbol] = (opts.fetchJson || fetchJson)(researchBase + encodeURIComponent(symbol) + '.json').catch(function (e) { delete researchCache[symbol]; throw e; });
         return researchCache[symbol];
       },
+      /** securityId einer Europa-Zeile (mergeEurope), sonst null. */
+      europeId: function (symbol) {
+        var i = ds && ds.cols.rg ? ds.indexOf(symbol) : -1;
+        return i >= 0 && ds.cols.rg[i] === 'EUROPE' ? ds.cols.eu[i] : null;
+      },
       series: function (symbol) {
         if (seriesCache[symbol]) return seriesCache[symbol];
+        var eu = self.europeId(symbol);
+        /* Europa: Tagesschlüsse im Handelsplatz-Format (Discover Europa, Verlauf; Kurve, keine Kursangabe in Euro). */
+        if (eu) {
+          seriesCache[symbol] = (opts.fetchJson || fetchJson)('/discover/data/europe/series/' + encodeURIComponent(eu) + '.json')
+            .then(function (s) { return s && Array.isArray(s.points) ? s.points : null; }).catch(function () { delete seriesCache[symbol]; return null; });
+          return seriesCache[symbol];
+        }
         seriesCache[symbol] = self.research(symbol).then(function (d) {
           var p = d && d.priceSeries && d.priceSeries.path;
           if (!p || !/^\/quant\/data\/market\/discover-series\/[A-Za-z0-9_.-]+\.json$/.test(p)) return null;
@@ -118,6 +169,8 @@
       sparkSeries: function (symbol) {
         var key = 'spark:' + symbol;
         if (seriesCache[key]) return seriesCache[key];
+        var eu = self.europeId(symbol);
+        if (eu) return self.series(symbol);
         var id;
         try { id = Identity.securityIdForTicker(symbol); } catch (e) { return self.series(symbol); }
         seriesCache[key] = (opts.fetchJson || fetchJson)('/quant/data/market/discover-series/' + id + '.json')
@@ -183,7 +236,7 @@
     return StaticUniverseAdapter(opts);
   }
 
-  var API = { VERSION: 'vu-screener-adapters-1.0.0', StaticUniverseAdapter: StaticUniverseAdapter, RemoteScreenerAdapter: RemoteScreenerAdapter, PROVIDER_FIELD_MAP: PROVIDER_FIELD_MAP, create: create };
+  var API = { VERSION: 'vu-screener-adapters-1.1.0', mergeEurope: mergeEurope, StaticUniverseAdapter: StaticUniverseAdapter, RemoteScreenerAdapter: RemoteScreenerAdapter, PROVIDER_FIELD_MAP: PROVIDER_FIELD_MAP, create: create };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   global.VUScreenerAdapters = API;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

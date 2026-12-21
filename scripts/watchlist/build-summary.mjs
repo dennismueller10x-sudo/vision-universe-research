@@ -25,12 +25,15 @@ import {join,dirname} from 'node:path';
 import {gunzipSync} from 'node:zlib';
 import {createRequire} from 'node:module';
 import {loadTickerReuseQuarantine} from '../market/universe-source.mjs';
+import {ecbEuroLayer} from '../market/lib/europe-eur-layer.mjs';
 
 const require=createRequire(import.meta.url);
 const Identity=require('../../core/identity.js');
 const FE=require('../../quant/engines/factor-evidence.js');
 const TS=require('../../quant/engines/realtime/trading-session.js');
 const Close=require('../../quant/engines/published-close.js');
+const Exchanges=require('../../core/exchanges.js');
+const EuropeDetail=require('../../discover/engines/europe-detail.js');
 export const SUMMARY_DIR='core/data/watchlist-summary-v1/';
 export const SHARD_BUDGET=48*1024; /* groesste Scherbe heute ~20 KB roh (AL), ~4,5 KB gzip */
 export const SCHEMA='vu-watchlist-summary-1.0.0';
@@ -249,6 +252,51 @@ export function buildSummary(root,{now=new Date()}={}){
    slices:new Set(((build&&build.slices&&build.slices.stock)||[]))};
  });
 
+ // ---- Europa (Owner 20.12.2026: „nahtlos wie bei US-Aktien“): die zugelassenen Listings des Europa-Katalogs
+ //      (discover/data/europe/, Erzeuger europe-discover-publication) mit Kennung aus dem Katalog (instrumentId, ADR-001;
+ //      Listings ohne geklaerte Identitaet - acceptance DISCOVER_ONLY - tragen keine und bleiben aussen vor). Kurs ist der
+ //      letzte Schluss der veroeffentlichten Reihe, fuer die Anzeige in Euro ueber den zentralen FX-Layer umgerechnet
+ //      (europe-eur-layer.mjs; c/pu in Euro, oc/ou in der Boersenwaehrung, nur wenn umgerechnet). Tagesveraenderung wie
+ //      die Europa-Aktienseite (europe-detail.js#lastSession: Schluss gegen den Vortagesschluss derselben Reihe). Quant,
+ //      Technik, Supertrader, SEC und 13F fuehren Europa nicht: diese Abschnitte bleiben leer mit Grund EUROPE_NOT_COVERED.
+ tryPart('europe',()=>{
+  const catalog=readJson(root,'discover/data/europe/catalog.json'),manifest=readJson(root,'discover/data/europe/manifest.json');
+  if(!catalog||!Array.isArray(catalog.securities)||!manifest)throw Error('EUROPE_CATALOG_MISSING');
+  if(catalog.publicationAllowed!==true||manifest.publicationAllowed!==true)throw Error('EUROPE_PUBLICATION_NOT_ALLOWED');
+  const blocked=new Set(((manifest.publication&&manifest.publication.blocked)||[]).map(b=>b.securityId));
+  const taken=new Set(rows.map(r=>r.i)),fx=ecbEuroLayer(root),why={};
+  for(const sec of ['quant','filings','funds13f','elliott','technical','supertrader'])why[sec]='EUROPE_NOT_COVERED';
+  let asOf=null,added=0,converted=0,native=0;
+  for(const s of catalog.securities){
+   const l=(s.listings||[])[0];
+   if(!l||!Identity.isInstrumentId(s.instrumentId)||!Identity.isSecurityId(s.securityId)||taken.has(s.instrumentId))continue;
+   if(s.acceptance!=='ACCEPTED'||blocked.has(s.securityId)){withheld['europe:NOT_ADMITTED']=(withheld['europe:NOT_ADMITTED']||0)+1;continue;}
+   taken.add(s.instrumentId);
+   const r={i:s.instrumentId,s:s.ticker,n:s.name||null,x:(l.mic&&Exchanges.label(l.mic))||l.mic||null,cu:l.currency||null,act:1,del:null,el:null,rg:'EUROPE',eu:s.securityId,
+    lg:s.logo&&s.logo.status==='LOGO_VALID'&&s.logo.key?s.logo.key:null,why:{...why}};
+   const ser=readJson(root,'discover/data/europe/series/'+s.securityId+'.json');
+   if(ser&&ser.securityId===s.securityId&&ser.currency===l.currency&&Array.isArray(ser.points)&&ser.points.length){
+    let pts=ser.points,cur=l.currency;
+    if(cur!=='EUR'){
+     const eur=fx?fx.regionSeries(pts,cur,'EUROPE'):null;
+     if(eur&&eur.available&&eur.points.length===pts.length){r.oc=pts[pts.length-1][1];r.ou=eur.quoteUnit||cur;pts=eur.points;cur=eur.displayCurrency;converted++;}
+     else native++;
+    }
+    const last=EuropeDetail.lastSession(pts);
+    if(last&&last.close>0){
+     Object.assign(r,{c:round(last.close,4),cd:last.date,pu:cur});
+     if(typeof last.changePct==='number'&&isDay(last.previousDate))Object.assign(r,{d1:round(last.changePct/100,6),dp:last.previousDate});
+     if(!asOf||last.date>asOf)asOf=last.date;
+    }
+   }
+   if(!r.c)r.why.price='SOURCE_MISSING';
+   rows.push(r);added++;
+  }
+  sources.europe={...domainRule(registry,'europeDiscoverDisplay'),freshness:domainRule(registry,'eodPrices').freshness,
+   artifact:'/discover/data/europe/series/',asOf,generatedAt:catalog.generatedAt||null,basis:'RAW_UNADJUSTED',rows:added,
+   currency:{display:'EUR',convertedFromOther:converted,keptInListingCurrency:native,fxSource:'EZB-Referenzkurse je Tag (quant/data/market/fx/ecb)'}};
+ });
+
  // ---- Optionale Euro-Anzeige (nur vorbereitet, Standard aus): EZB-Referenzkurse aus quant/data/market/fx/ecb (vorhandener
  //      Datenlauf, kein neuer Anbieter). Je Listing-Waehrung der letzte Kurs bis zum Kursstand; massgeblich bleibt die Listing-Waehrung.
  tryPart('fx',()=>{
@@ -274,7 +322,7 @@ export function buildSummary(root,{now=new Date()}={}){
  if(oldest&&calendar){let d=oldest;before.push(d);for(let k=0;k<9;k++){d=TS.previousTradingDay(d,{calendar});if(!d)break;before.unshift(d);}}
 
  // ---- spaltenweise ausgeben
- const FIELDS=['i','s','n','x','cu','act','del','el','c','cd','pu','d1','dp','rf','rk','rp','re','fp','fc','fn','ew','ewd','q','qdq','qd','mc','td','tf','h52','h52w','h52m','dh','rv','vs','rsi','a200','st','sts','why'];
+ const FIELDS=['i','s','n','x','cu','act','del','el','c','cd','pu','d1','dp','rf','rk','rp','re','fp','fc','fn','ew','ewd','q','qdq','qd','mc','td','tf','h52','h52w','h52m','dh','rv','vs','rsi','a200','st','sts','why','rg','eu','lg','oc','ou'];
  rows.sort((a,b)=>a.s<b.s?-1:a.s>b.s?1:a.i<b.i?-1:1);
  const cols={};for(const f of FIELDS)cols[f]=rows.map(r=>r[f]===undefined?null:r[f]);
  const slices=sources.supertrader&&sources.supertrader.slices;
@@ -295,7 +343,7 @@ export function splitSummary(doc){
  cols.s.forEach((s,k)=>{const key=Identity.shardKey(s);(shards[key]=shards[key]||[]).push(k);});
  const pick=(ks,fields)=>{const o={};for(const f of fields)o[f]=ks.map(k=>cols[f][k]);return o;};
  const rows={};for(const [key,ks] of Object.entries(shards))rows[key]={schemaVersion:doc.schemaVersion,shard:key,cols:pick(ks,doc.fields)};
- const all=cols.i.map((_,k)=>k),nameFields=['i','s','n','x','act'];
+ const all=cols.i.map((_,k)=>k),nameFields=['i','s','n','x','act','eu'];
  return {meta:{...meta,shards:Object.keys(rows).sort()},rows,names:{schemaVersion:doc.schemaVersion,generatedAt:doc.generatedAt,fields:nameFields,cols:pick(all,nameFields)}};
 }
 

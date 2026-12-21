@@ -19,7 +19,9 @@
   root.VUToday = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';
-  var SERIES = '/quant/data/market/discover-series/';
+  var SERIES = '/quant/data/market/discover-series/', EUROPE_SERIES = '/discover/data/europe/series/';
+  /* Europa-Listing (core/stock-context.js#EU_SECURITY_ID): securityId aus dem Katalog, nie aus dem Kürzel. */
+  var EU_SECURITY_ID = /^ref_[A-Z0-9_]+_[A-Z0-9]{4}$/;
   function isNum(v) { return typeof v === 'number' && isFinite(v); }
 
   /** Adresse der Tagesreihe über die eine Identitätsregel (core/identity.js, ADR-001). */
@@ -56,15 +58,29 @@
     return list;
   }
 
+  /** Europa (Owner 20.12.2026): Tagesreihe der Europa-Aktienseite (/discover/data/europe/series/<securityId>.json, Börsenwährung)
+   *  für den Mini-Chart; die Bewegung ist die der Watchlist-Übersicht (price.change, aus der in Euro umgerechneten Reihe,
+   *  scripts/watchlist/build-summary.mjs), damit Kurs und Bewegung dieselbe Währung tragen. Gezeigt nur, wenn der letzte Punkt
+   *  der Reihe das Datum des Schlusses trägt. */
+  function europeMove(series, price) {
+    var m = move(series, price);
+    if (m.pct === null || !price || !isNum(price.change)) return { pct: null, values: m.values };
+    return { pct: price.change * 100, values: m.values };
+  }
+
   /** Lädt Reihen für bis zu `max` Aktien parallel; Fehler einer Reihe lassen nur deren Bewegung leer. */
   function load(fetchJson, Id, views, max) {
     var shown = (views || []).slice(0, max || 12);
     return Promise.all(shown.map(function (v) {
+      if (v && v.region === 'EUROPE') {
+        if (!v.price || v.price.state === 'UNAVAILABLE' || !EU_SECURITY_ID.test(v.securityId || '')) return Promise.resolve({ pct: null, values: [] });
+        return fetchJson(EUROPE_SERIES + encodeURIComponent(v.securityId) + '.json').then(function (s) { return europeMove(s, v.price); }, function () { return { pct: null, values: [] }; });
+      }
       var path = v && v.ticker && v.price && v.price.state !== 'UNAVAILABLE' ? seriesPath(Id, v.ticker) : null;
       if (!path) return Promise.resolve({ pct: null, values: [] });
       return fetchJson(path).then(function (s) { return move(s, v.price); }, function () { return { pct: null, values: [] }; });
     }));
   }
 
-  return Object.freeze({ seriesPath: seriesPath, move: move, summary: summary, sortRows: sortRows, load: load });
+  return Object.freeze({ seriesPath: seriesPath, move: move, europeMove: europeMove, summary: summary, sortRows: sortRows, load: load });
 });

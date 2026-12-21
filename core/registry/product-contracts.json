@@ -238,15 +238,16 @@
         "core/*",
         "discover/config/company-recognition.json",
         "discover/config/themes.json",
+        "discover/engines/europe-detail.js",
         "fundamental/engine/catalog.js",
         "products/fundamental/producer/build-history.mjs",
         "quant/api/screener-workspace.js",
         "quant/app/pages.js",
         "quant/engines/fx/*",
         "quant/engines/technical/technical-query.js",
+        "scripts/market/lib/europe-eur-layer.mjs",
         "technical/app.js",
-        "core/registry/data-branch.json",
-        "discover/engines/europe-detail.js"
+        "core/registry/data-branch.json"
       ],
       "ci": "ci.yml",
       "contractTests": ["screener/tests/*.test.mjs"],

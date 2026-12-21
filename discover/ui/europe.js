@@ -27,16 +27,26 @@
   }
   function handles(parts,ctx) { return ctx.universeId==='EUROPE'&&['s','c','u','watchlist'].includes(parts[0]); }
   function loadIndex(ctx) { return ctx.universeId==='EUROPE'?null:D.LiveHub.loadIndex().catch(()=>null); }
-  function watchButton(root,id,product,symbol) {
-    const button=el('button',{type:'button',class:'v2-watch-button'});
+  /* Merken: lokale Europa-Liste (securityId); angemeldet zugleich die Konto-Watchlist über die instrumentId des Katalogs
+     (assets/watchlist-button.js#followListing, Owner 20.12.2026: Europa wie US-Aktien in Watchlist und Mein Dashboard). */
+  function watchButton(root,id,product,symbol,instrumentId) {
+    const button=el('button',{type:'button',class:'v2-watch-button'}),W=global.VUWatchButton,listing={instrumentId,ticker:symbol};
+    const saved=()=>product.savedIds().includes(id)||!!(W&&W.inAccount&&W.inAccount(instrumentId));
     const paint=()=>{
-      const saved=product.savedIds().includes(id);
-      button.textContent=saved?'♥ Auf Watchlist':'♡ Zur Watchlist';
-      button.setAttribute('aria-pressed',String(saved));
-      button.setAttribute('aria-label',(saved?'Auf Watchlist · ':'')+symbol+(saved?' aus Watchlist entfernen':' zur Watchlist hinzufügen'));
+      const on=saved();
+      button.textContent=on?'♥ Auf Watchlist':'♡ Zur Watchlist';
+      button.setAttribute('aria-pressed',String(on));
+      button.setAttribute('aria-label',(on?'Auf Watchlist · ':'')+symbol+(on?' aus Watchlist entfernen':' zur Watchlist hinzufügen'));
     };
-    button.onclick=async()=>{if((await product.toggle(id)).state==='AVAILABLE')paint();};
+    button.onclick=async()=>{
+      const want=!saved();
+      if(product.savedIds().includes(id)!==want&&(await product.toggle(id)).state!=='AVAILABLE')return;
+      paint();
+      if(W&&W.followListing)W.followListing(listing,want).then(()=>{if(button.isConnected)paint();});
+    };
     paint();root.prepend(button);
+    const repaint=()=>{if(button.isConnected)paint();else for(const e of['vu-watchlist-ready','vu-watchlist-change'])global.removeEventListener(e,repaint);};
+    for(const e of['vu-watchlist-ready','vu-watchlist-change'])global.addEventListener(e,repaint);
   }
   /** Gekennzeichnete Aktie ohne geprüfte aktuelle Kurse: Name, Grundklasse, kein Kurs und kein Chart. */
   function withheldRow(w){
@@ -122,7 +132,7 @@
       if(profi){profi.append(states,basis);}
       else{const analysis=root.querySelector('.dx-analyse');if(analysis)analysis.before(states);else root.append(states);states.after(basis);}
       indexPeers(root,id,product,detail,active);
-      watchButton(root,id,product,detail.symbol);document.title=(detail.companyName||detail.symbol)+' — Discover';
+      watchButton(root,id,product,detail.symbol,detail.instrumentId||null);document.title=(detail.companyName||detail.symbol)+' — Discover';
     }else if(parts[0]==='watchlist'){
       document.title='Watchlist — Discover — Vision Universe®';
       root.append(el('p',{class:'v2-eyebrow',text:'Deine Auswahl'}),el('h1',{text:'Watchlist'}));

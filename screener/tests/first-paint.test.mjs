@@ -12,6 +12,8 @@ import { universeMeta, SCHEMA } from '../../products/screener/producer/build-uni
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const FULL_URL = '/screener/data/universe-US_REAL.json';
 const META_URL = '/screener/data/universe-US_REAL.meta.json';
+/* Europa-Zeilen (screener/engine/adapters.js#mergeEurope, Owner 20.12.2026) gehören zum vollen Universum und laden mit ihm. */
+const EUROPE_URL = '/screener/data/universe-EUROPE.json';
 
 // ---------------------------------------------------------------- Artefakte
 const artifact = {
@@ -159,13 +161,13 @@ test('Startansicht: sofort aus der Kopfdatei, volles Universum laedt parallel, T
   const full = deferred();
   const app = startApp({ respond: (u) => (u === META_URL ? Promise.resolve({ status: 200, body: universeMeta(artifact) }) : u === FULL_URL ? full.promise : Promise.resolve({ status: 404 })) });
   assert.equal(skeleton(app.root), true, 'vor jeder Antwort: Platzhalter wie bisher');
-  assert.deepEqual(app.requests.map((r) => r.url).sort(), [FULL_URL, META_URL].sort(), 'volles Universum startet sofort mit, nicht erst bei Bedarf');
+  assert.deepEqual(app.requests.map((r) => r.url).filter((u) => u !== EUROPE_URL).sort(), [FULL_URL, META_URL].sort(), 'volles Universum startet sofort mit, nicht erst bei Bedarf');
   await tick();
   assert.equal(skeleton(app.root), false, 'Startansicht steht ohne Spalten');
   assert.equal(text(app.root), expected, 'Vorschau = spaetere Startansicht');
   assert.equal(app.root.querySelectorAll('.sc-ak-hit').length, 0, 'Vorschau: keine Trefferzeilen ohne Spalten');
   assert.ok(liveCounts(app.root).length > 0 && liveCounts(app.root).every((t) => t === '…'), 'Vorschau: Trefferzahlen offen, nicht erfunden');
-  assert.equal(app.requests.length, 2, "keine weiteren Abrufe fuer die Startansicht");
+  assert.equal(app.requests.filter((r) => r.url !== EUROPE_URL).length, 2, "keine weiteren Abrufe fuer die Startansicht");
 
   // Eine Aktion, die Spalten braucht, wartet auf das Universum (und laeuft dann).
   findButton(app.root, 'Zahlen').dispatch('click');
@@ -195,7 +197,7 @@ test('Link mit Zustand (?view=…): keine Kopfdatei, Platzhalter bis zum Univers
   const full = deferred();
   const app = startApp({ search: '?view=saved', respond: (u) => (u === FULL_URL ? full.promise : Promise.resolve({ status: 200, body: universeMeta(artifact) })) });
   await tick();
-  assert.deepEqual(app.requests.map((r) => r.url), [FULL_URL]);
+  assert.deepEqual(app.requests.map((r) => r.url).filter((u) => u !== EUROPE_URL), [FULL_URL]);
   assert.equal(skeleton(app.root), true);
   full.resolve({ status: 200, body: artifact });
   await tick();

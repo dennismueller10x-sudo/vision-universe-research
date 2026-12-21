@@ -86,6 +86,13 @@
     XSTO: "Nasdaq Stockholm", XMAD: "Börse Madrid", XMIL: "Borsa Italiana", XSWX: "SIX Swiss Exchange", XWBO: "Wiener Börse",
     XLON: "London Stock Exchange", XHEL: "Nasdaq Helsinki", XOSL: "Oslo Børs", XLIS: "Euronext Lissabon"
   });
+  /* Land des Handelsplatzes (ISO 3166-1) je Operating MIC des Europa-Katalogs: „Börsenland“ im Screener (Owner 20.12.2026:
+     Europa im Haupt-Screener, Filter Deutschland). Nur Beschriftung und Filterwert, keine Entscheidung. */
+  var MIC_COUNTRY = Object.freeze({
+    XETR: "DE", XAMS: "NL", XBRU: "BE", XPAR: "FR", XCSE: "DK", XSTO: "SE", XMAD: "ES", XMIL: "IT", XSWX: "CH", XWBO: "AT",
+    XLON: "GB", XHEL: "FI", XOSL: "NO", XLIS: "PT"
+  });
+  function country(code) { var k = key(code); return Object.prototype.hasOwnProperty.call(MIC_COUNTRY, k) ? MIC_COUNTRY[k] : null; }
   function label(code) { var k = key(code); return Object.prototype.hasOwnProperty.call(MIC_LABELS, k) ? MIC_LABELS[k] : (code === null || code === undefined ? "" : String(code)); }
 
   return Object.freeze({
@@ -93,7 +100,9 @@
     VENUES: VENUES,
     FAMILIES: FAMILIES,
     MIC_LABELS: MIC_LABELS,
+    MIC_COUNTRY: MIC_COUNTRY,
     label: label,
+    country: country,
     venue: venue,
     isRegular: function (code) { var x = venue(code); return !!(x && x.regular); },
     isOtc: function (code) { var x = venue(code); return !!(x && x.otc); },
