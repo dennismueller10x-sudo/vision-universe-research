@@ -18,6 +18,9 @@ const M = require(join(ROOT, "elliott/engine/home-model.js"));
 const H = await import(new URL("../../scripts/technical/elliott-home/home.mjs", import.meta.url));
 const read = (p) => readFileSync(join(ROOT, p), "utf8");
 const V3 = join(ROOT, "quant/data/technical-intelligence/v3");
+/* Europaeische Aktien gehoeren zum Produktuniversum wie jede US-Aktie (Owner 21.12.2026): Wellen-Index plus Europa-Index. */
+const EU_IX = join(V3, "europe", "index.json");
+const euRows = () => (existsSync(EU_IX) ? JSON.parse(readFileSync(EU_IX, "utf8")).rows || [] : []);
 const HAVE_DATA = existsSync(join(V3, "index.json.gz")) && existsSync(join(V3, "meta.json"));
 const gz = (p) => JSON.parse(gunzipSync(readFileSync(p)).toString("utf8"));
 
@@ -116,8 +119,8 @@ test("EH-7 · rows are derived from the data, small groups form no row, and no t
 test("EH-8 · build is deterministic and the index is compact", { skip: !HAVE_DATA && "v3-Daten fehlen" }, () => {
   const a = H.buildHomeFromDir(ROOT), b = H.buildHomeFromDir(ROOT);
   assert.equal(JSON.stringify(a), JSON.stringify(b));
-  assert.equal(a.schemaVersion, "vu-elliott-home-1.2.0");
-  assert.equal(a.version, "elliott-home-1.2.0");
+  assert.equal(a.schemaVersion, "vu-elliott-home-1.3.0");
+  assert.equal(a.version, "elliott-home-1.3.0");
   assert.equal(M.validate(a).ok, true);
   const bytes = gunzipSync ? Buffer.byteLength(JSON.stringify(a)) : 0;
   assert.ok(bytes < 400 * 1024, "kompakter Index: " + bytes + " B");
@@ -127,7 +130,7 @@ test("EH-8 · build is deterministic and the index is compact", { skip: !HAVE_DA
 
 test("EH-9 · against the published data: nothing withheld, only product titles, rows derive from the cards", { skip: !HAVE_DATA && "v3-Daten fehlen" }, () => {
   const home = H.buildHomeFromDir(ROOT), meta = JSON.parse(read("quant/data/technical-intelligence/v3/meta.json"));
-  const index = gz(join(V3, "index.json.gz")).rows, product = new Set(index.map((r) => r.t));
+  const index = gz(join(V3, "index.json.gz")).rows, product = new Set(index.map((r) => r.t).concat(euRows().map((r) => r.t)));
   const withheld = new Set(index.filter((r) => r.withheld || (r.fr && (r.fr.st === "STALE" || r.fr.st === "NON_TRADING"))).map((r) => r.t));
   assert.equal(withheld.size, ((meta.projection.freshness || {}).withheldTitles || []).length || withheld.size);
   const byId = new Map(home.cards.map((c) => [c.id, c]));
@@ -162,9 +165,15 @@ test("EH-9 · against the published data: nothing withheld, only product titles,
       for (const hl of (d.projection || {}).exploreHighlights || []) if (H.liveTiers(hl) && Object.keys(H.liveTiers(hl)).length) fromShards++;
     }
   }
+  for (const r of euRows()) {
+    const f = join(V3, "europe", r.t + ".json.gz"); if (!existsSync(f)) continue;
+    const d = (gz(f).instruments || {})[r.t]; if (!d || d.withheld) continue;
+    for (const hl of (d.projection || {}).exploreHighlights || []) if (H.liveTiers(hl) && Object.keys(H.liveTiers(hl)).length) fromShards++;
+  }
   assert.equal(home.cards.filter((c) => c.role === "EXPLORE_HIGHLIGHT").length <= fromShards, true);
   /* Wertpapierart: nur Stammaktien ohne Identitaetskonflikt (Universumsliste) */
   const list = new Map(gz(join(ROOT, "quant/data/product/universe-list-v1.json.gz")).entries.map((e) => [e.s, e]));
+  for (const [k, v] of H.europeNames({ rows: euRows() })) if (!list.has(k)) list.set(k, v);
   for (const c of home.cards) { const e = list.get(c.t); assert.equal(e.t, "COMMON_STOCK", c.t + " ist keine Stammaktie"); assert.ok(!e.ic, c.t + " hat einen Identitaetskonflikt"); assert.ok(["CONFIRMED", "DEVELOPING"].includes(c.st)); }
   /* "Alle N" einer Reihe oeffnet genau N Karten */
   for (const r of home.rows) assert.equal(M.filterCards(home.cards, M.parseHash(M.rowHref(r)), home.rows).length, r.total, r.id + ": Alle-Link und Reihe stimmen ueberein");
@@ -297,7 +306,8 @@ test("EH-15 · the page never scans shards, never defaults to a stock, loads one
      mit Schema, „Weiter“-Karte); dafür ist das Bündel von 64 auf 88 KB gewachsen. Es bleibt eine Datei je Art, ohne Quant-Bündel. */
   /* Elliott-Neustart (Owner 22.11.2026): Kopfkachel mit Lesarten und Klarheit A–C, Grenze 92 KB. */
   /* Europa-Aktien (Owner 20.12.2026): Adresse #/EUROPE/<securityId>, Europa-Titel in der Suche, Euro-Einheit; Grenze 94 KB. */
-  assert.ok(bytes < 94 * 1024, "kleines Produktbuendel: " + bytes + " B");
+  /* Regionen gemischt (Owner 21.12.2026): Regionsfilter als Option, Europa-Titel in Start, Liste und Radar; Grenze 98 KB. */
+  assert.ok(bytes < 98 * 1024, "kleines Produktbuendel: " + bytes + " B");
 });
 
 test("EH-16 · accessibility basics of the page", () => {
@@ -503,9 +513,10 @@ test("EHV-1 · Heute anwendbar: Anteil und genau diese Aktien aus elliottApplica
 
 test("EHV-1 · echte Daten: Anteil passt zum Wellen-Index", { skip: !HAVE_DATA && "v3-Daten fehlen" }, () => {
   const a = H.buildHomeFromDir(ROOT).applicable;
-  const ix = JSON.parse(gunzipSync(readFileSync(join(V3, "index.json.gz"))).toString("utf8")).rows;
+  const ix = JSON.parse(gunzipSync(readFileSync(join(V3, "index.json.gz"))).toString("utf8")).rows.concat(euRows());
   assert.equal(a.n, ix.length);
   const names = H.loadNames(ROOT);
+  for (const [k, v] of H.europeNames({ rows: euRows() })) if (!names.has(k)) names.set(k, v);
   assert.equal(a.count, ix.filter((r) => (r.elliottApplicable === "HIGH" || r.elliottApplicable === "MODERATE") && r.close >= H.MIN_PRICE
     && (!names.size || (names.get(r.t) && names.get(r.t).t === "COMMON_STOCK" && !names.get(r.t).ic))).length);
   assert.equal(a.counted, ix.filter((r) => r.elliott).length);
@@ -728,4 +739,19 @@ test("EHV-9 · Klickentwurf: Aufbau des Aktienbilds, Ring aus dem Satz der Seite
   /* Der Balken „Kurs gegen Ungültig-Marke“ bleibt direkt nach den drei Sätzen. */
   assert.match(css, /#el-detail \.is-ak2 \.cb-story\.ew-rail\+\.ew-gap\{/);
   for (const x of [":root[data-theme=dark] #el-detail .cb,:root[data-theme=dark] #el-detail .ew-end{--ew-tile:#151515", "#el-detail .cb,#el-detail .ew-end{--ew-tile:#f4f4f4"]) assert.ok(css.includes(x), "hell und dunkel: " + x);
+});
+
+test("EHE-1 · Europa gemischt: Europa-Zeilen tragen nur ein Regionskennzeichen, US-Zeilen bleiben ohne", () => {
+  const names = new Map([["AAA", { n: "Alpha Inc.", u: "USD", t: "COMMON_STOCK" }]]);
+  const eu = H.europeNames({ rows: [{ t: "ref_SAP_DE_XETR", n: "SAP SE", d: "SAP.DE", mic: "XETR" }, { t: "ref_ASML_NL_XAMS", n: "ASML", d: "ASML.AS", mic: "XAMS" }] });
+  for (const [k, v] of eu) names.set(k, v);
+  assert.deepEqual(eu.get("ref_SAP_DE_XETR"), { n: "SAP SE", u: "€", t: "COMMON_STOCK", ic: null, rg: "EU", co: "DE", d: "SAP.DE" });
+  assert.equal(eu.get("ref_ASML_NL_XAMS").co, "NL");
+  const rows = [{ t: "AAA", close: 50, elliott: "ZIGZAG:done", elliottApplicable: "HIGH" }, { t: "ref_SAP_DE_XETR", close: 187.2, elliott: "FLAT:done", elliottApplicable: "MODERATE" }];
+  const a = H.applicableOf(rows, names);
+  assert.deepEqual(a.rows.map((r) => [r.t, r.cur, r.rg || null, r.co || null]), [["AAA", "USD", null, null], ["ref_SAP_DE_XETR", "€", "EU", "DE"]]);
+  const td = { e: { lo: 180, hi: 190, l: "(4)" }, t1: { lo: 220, hi: 230, dir: "UP", l: "(5)" }, inv: [170, "below"], rw: "UP", sc: [70, "OK"] };
+  const r = H.radarOf([{ t: "AAA", close: 185, td }, { t: "ref_SAP_DE_XETR", close: 185, td }], names, null).rows;
+  assert.equal(r.find((x) => x.t === "AAA").rg, undefined, "US-Zeile unveraendert");
+  assert.deepEqual([r.find((x) => x.t === "ref_SAP_DE_XETR").ccy, r.find((x) => x.t === "ref_SAP_DE_XETR").co, r.find((x) => x.t === "ref_SAP_DE_XETR").d], ["€", "DE", "SAP.DE"]);
 });

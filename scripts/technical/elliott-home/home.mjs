@@ -24,8 +24,8 @@ import { join } from "node:path";
 import { gunzipSync } from "node:zlib";
 import { displayedTheses } from "../lib/ti-projection.mjs";
 
-export const HOME_VERSION = "elliott-home-1.2.0";
-export const HOME_SCHEMA = "vu-elliott-home-1.2.0";
+export const HOME_VERSION = "elliott-home-1.3.0";
+export const HOME_SCHEMA = "vu-elliott-home-1.3.0";
 export const HOME_PATH = "quant/data/technical-intelligence/v3/elliott-home.json";
 
 /** Rollen in Anzeigereihenfolge (klein = vorn). Rolle und Kennzeichnung bleiben im Kartenfeld role. */
@@ -90,7 +90,7 @@ export function liveTiers(thesis) {
 }
 
 /** Eine kundensichtbare These -> Karte. Reine Funktion der Shard-Daten. */
-export function cardOf({ symbol, name, currency, role, thesis, proj, doc, ordinal }) {
+export function cardOf({ symbol, name, currency, role, thesis, proj, doc, ordinal, region }) {
   const fr = doc.freshness || {};
   const pool = thesis.pool && num(thesis.pool.rank) !== null && num(thesis.pool.size) ? { pos: thesis.pool.rank + 1, size: thesis.pool.size } : null;
   const tiers = liveTiers(thesis);
@@ -99,6 +99,7 @@ export function cardOf({ symbol, name, currency, role, thesis, proj, doc, ordina
   return {
     id: symbol + ":" + role.charAt(0) + ":" + ordinal,
     t: symbol, n: name, cur: currency || null,
+    ...regionOf(region),
     role,
     type: thesis.type, wave: WAVE_OF_TYPE[thesis.type] || null,
     dir: thesis.direction, st: thesis.status,
@@ -186,7 +187,7 @@ export function cardsOfDocument(symbol, doc, names) {
       if (!thesis || !thesis.zones || !thesis.key || seen.has(thesis.key) || !STATUS_OK.has(thesis.status)) continue;
       seen.add(thesis.key);
       if (!Object.keys(liveTiers(thesis)).length) continue;      // alle Zonen durchlaufen oder gegenlaeufig: keine Entdeckung
-      out.push(cardOf({ symbol, name: entry.n || symbol, currency: entry.u, role, thesis, proj, doc, ordinal: ordinal++ }));
+      out.push(cardOf({ symbol, name: entry.n || symbol, currency: entry.u, role, thesis, proj, doc, ordinal: ordinal++, region: entry }));
     }
   }
   return out;
@@ -213,33 +214,43 @@ export function applicableOf(rows, names) {
     count: pick.length,
     high: pick.filter((r) => r.elliottApplicable === "HIGH").length,
     asOf: pick.reduce((m, r) => (r.asOf && (!m || r.asOf > m) ? r.asOf : m), null),
+    ...regionCounts(rows, names),
     rows: pick.map((r) => {
       const e = names && names.get(r.t);
-      return { t: r.t, n: (e && e.n) || r.t, cur: (e && e.u) || null, tf: r.tf || null, asOf: r.asOf || null, close: num(r.close),
+      return { t: r.t, n: (e && e.n) || r.t, cur: (e && e.u) || null, ...regionOf(e), tf: r.tf || null, asOf: r.asOf || null, close: num(r.close),
         el: r.elliott || null, st: r.structure || null, dir: r.direction || null, inv: num(r.invalidation),
         app: r.elliottApplicable, cl: r.elliottClarity || null, rr: r.relabelRisk || null };
     })
   };
 }
 
+/** Bestand je Region fuer den optionalen Regionsfilter der Seite (Owner 21.12.2026): Anzahl Zeilen und Zeilen mit Lesart fuer Europa (EU)
+    und Deutschland (DE); USA ist der Rest. Ohne europaeische Zeilen entfaellt das Feld (US-Index unveraendert). */
+function regionCounts(rows, names) {
+  const of = (pred) => { const xs = (rows || []).filter((r) => r && pred(names && names.get(r.t))); return { n: xs.length, counted: xs.filter((r) => r.elliott).length }; };
+  const eu = of((e) => !!(e && e.rg === "EU"));
+  return eu.n ? { regions: { EU: eu, DE: of((e) => !!(e && e.rg === "EU" && e.co === "DE")) } } : {};
+}
+
 /** Wochen-Radar (Owner 23.11.2026): Titel, deren Kurs in der Einstiegszone der Zählung von oben liegt (Indexzeile td, Rollen wie
     elliott/bigpicture.js#plan). Reihenfolge: Setup-Score in Richtung des Kursziels zuerst, dann Rückenwind, dann Abstand zum Kursziel. Nur Stammaktien ab 5 $. */
 export function radarOf(rows, names, markets) {
   const pick = [];
-  const add = (r, n, kind) => {
+  const add = (r, n, kind, e) => {
     const td = r && r.td; if (!td || !td.e || !td.t1 || num(r.close) === null) return;
     if (!(r.close >= td.e.lo && r.close <= td.e.hi)) return;
     const up = td.t1.dir === "UP", near = up ? td.t1.lo : td.t1.hi, dist = near / r.close - 1;
     pick.push({ t: r.t, n, kind, close: num(r.close), cur: td.cur, e: [td.e.lo, td.e.hi], ew: td.e.l, t1: [td.t1.lo, td.t1.hi], tw: td.t1.l, dir: td.t1.dir,
       dist: Math.round(dist * 1000) / 1000, inv: td.inv, rw: td.rw || null, rwOk: td.rw === td.t1.dir,
-      sc: td.sc ? td.sc[0] : null, scOk: !!(td.sc && (td.t1.dir === "UP" ? td.sc[0] >= 65 : td.sc[0] <= 35)) });
+      sc: td.sc ? td.sc[0] : null, scOk: !!(td.sc && (td.t1.dir === "UP" ? td.sc[0] >= 65 : td.sc[0] <= 35)), ...(e && e.rg ? { ccy: e.u, ...regionOf(e) } : {}) });
   };
-  for (const r of rows || []) { if (!listable(r, names)) continue; const e = names && names.get(r.t); add(r, (e && e.n) || r.t, "stock"); }
+  for (const r of rows || []) { if (!listable(r, names)) continue; const e = names && names.get(r.t); add(r, (e && e.n) || r.t, "stock", e); }
   for (const r of (markets && markets.rows) || []) if (!r.withheld) add(r, r.n || r.t, "market");
   /* Setup-Score in Richtung des Kursziels zuerst (je weiter von 50, desto weiter vorn), dann Rückenwind, dann Abstand zum Ziel */
   const str = (r) => (r.sc === null ? 0 : (r.dir === "UP" ? r.sc - 50 : 50 - r.sc));
   pick.sort((a, b) => (b.scOk - a.scOk) || str(b) - str(a) || (b.rwOk - a.rwOk) || Math.abs(b.dist) - Math.abs(a.dist) || (a.t < b.t ? -1 : 1));
-  return { count: pick.length, rows: pick.slice(0, 60) };
+  const eu = pick.filter((r) => r.rg === "EU");
+  return { count: pick.length, ...(eu.length ? { regions: { US: pick.filter((r) => r.kind === "stock" && !r.rg).length, EU: eu.length, DE: eu.filter((r) => r.co === "DE").length } } : {}), rows: pick.slice(0, 60) };
 }
 /** Elliott-Alarme der letzten Läufe (v3/elliott-events.json und Leitmärkte), neueste zuerst, höchstens 40. */
 export function eventsOf(doc, marketsDoc, names) {
@@ -336,11 +347,26 @@ export function loadNames(root) {
   return m;
 }
 
+/** Europaeische Aktien (Owner 21.12.2026): ein europaeischer Titel ist eine Aktie wie jede neu aufgenommene US-Aktie. Startseite, Liste
+    „Zählbar heute“ und Radar mischen alle Regionen; die Zeilen tragen nur ein Regionskennzeichen (rg „EU“, co Land) fuer den optionalen
+    Regionsfilter der Seite. Quelle: der veroeffentlichte Europa-Index der Analyse (v3/europe/index.json, Kurse bereits in Euro) und
+    dessen Dokumente in Shard-Form (v3/europe/<securityId>.json.gz). US-Zeilen bleiben ohne Kennzeichen. */
+export const COUNTRY_OF_MIC = { XETR: "DE", XFRA: "DE", XPAR: "FR", XAMS: "NL", XCSE: "DK", XWBO: "AT", XSWX: "CH", XMIL: "IT", XBRU: "BE", XLON: "GB", XMAD: "ES", XLIS: "PT", XHEL: "FI", XOSL: "NO", XDUB: "IE" };
+export function regionOf(e) { return e && e.rg ? { rg: e.rg, co: e.co || null, d: e.d || null } : {}; }
+export function europeNames(euIndex) {
+  const m = new Map();
+  for (const r of (euIndex && euIndex.rows) || []) if (r && r.t) m.set(r.t, { n: r.n || r.d || r.t, u: "€", t: "COMMON_STOCK", ic: null, rg: "EU", co: COUNTRY_OF_MIC[r.mic] || null, d: r.d || null });
+  return m;
+}
+
 /** Baut den Index aus einem Verzeichnis veroeffentlichter TI-Daten. */
 export function buildHomeFromDir(root, dir = join(root, "quant/data/technical-intelligence/v3")) {
   const meta = readJson(join(dir, "meta.json"));
   const index = readGz(join(dir, "index.json.gz"));
   const names = loadNames(root);
+  const euf = join(dir, "europe", "index.json"), euIndex = existsSync(euf) ? readJson(euf) : null, euNames = europeNames(euIndex);
+  for (const [k, v] of euNames) if (!names.has(k)) names.set(k, v);
+  const rows = index.rows.concat(((euIndex && euIndex.rows) || []).filter((r) => r && euNames.has(r.t)));
   const product = new Set(index.rows.map((r) => r.t));     // Produktuniversum des Builds (ausgeschlossene Papiere haben keine Zeile)
   const cards = [];
   let dataAsOf = null;
@@ -353,6 +379,13 @@ export function buildHomeFromDir(root, dir = join(root, "quant/data/technical-in
       cards.push(...cardsOfDocument(symbol, doc, names));
     }
   }
+  for (const id of [...euNames.keys()].sort()) {
+    const f = join(dir, "europe", id + ".json.gz");
+    if (!existsSync(f)) continue;
+    const doc = (readGz(f).instruments || {})[id];
+    if (doc && doc.asOf && (!dataAsOf || doc.asOf > dataAsOf)) dataAsOf = doc.asOf;
+    cards.push(...cardsOfDocument(id, doc, names));
+  }
   const mf = join(dir, "markets", "index.json");
   const reg = join(root, "quant/data/technical-intelligence/elliott-registry"), rf = join(reg, "reports", "latest.json"), hf = join(reg, "HEAD.json"), lf = join(reg, "ledger.jsonl");
   let since = null;
@@ -360,6 +393,6 @@ export function buildHomeFromDir(root, dir = join(root, "quant/data/technical-in
   const cf = join(root, "elliott/config/bilanz.json");
   const bilanz = existsSync(rf) && existsSync(hf) ? bilanzOf({ report: readJson(rf), head: readJson(hf), since, config: existsSync(cf) ? readJson(cf) : null }) : null;
   const mdoc = existsSync(mf) ? readJson(mf) : null, ef = join(dir, "elliott-events.json");
-  return assembleHome({ cards, meta, indexGeneratedAt: index.generatedAt, dataAsOf, applicable: applicableOf(index.rows, names), markets: mdoc ? marketsOf(mdoc) : null, bilanz,
-    radar: radarOf(index.rows, names, mdoc), events: eventsOf(existsSync(ef) ? readJson(ef) : null, mdoc, names) });
+  return assembleHome({ cards, meta, indexGeneratedAt: index.generatedAt, dataAsOf, applicable: applicableOf(rows, names), markets: mdoc ? marketsOf(mdoc) : null, bilanz,
+    radar: radarOf(rows, names, mdoc), events: eventsOf(existsSync(ef) ? readJson(ef) : null, mdoc, names) });
 }
