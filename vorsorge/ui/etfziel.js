@@ -167,7 +167,7 @@
         '<section class="ez-stage" id="ez-stage"></section>' +
 '<section class="ez-reg"><p class="ez-lab">Wo sollen die Firmen sitzen? <span>Mehrere möglich</span></p><div class="ew-chips ez-chips" id="ez-re">' + REG.map(function (g) { return '<button type="button" class="ew-chip" data-re="' + g[0] + '" aria-pressed="' + (st.re.indexOf(g[0]) >= 0) + '">' + g[1] + '</button>'; }).join("") + '</div></section>' +
         '<section class="ez-prev"><div class="ez-prev__h"><h2>Rangliste</h2><div class="ez-seg" id="ez-sort">' + [["t", "Kosten"], ["5J", "5 Jahre"], ["1J", "1 Jahr"]].map(function (s) { return '<button type="button" data-s="' + s[0] + '" aria-pressed="' + (st.sort === s[0]) + '">' + s[1] + '</button>'; }).join("") + '</div></div><ol class="ez-list" id="ez-list"></ol><a class="ew-btn ez-cta" id="ez-cta" href="#/etfs/screen">Alle ansehen</a></section>' +
-        '<p class="ew-note">Die Stufe ergibt sich aus Eigenschaften der ETFs: Risikoklasse laut Basisinformationsblatt, Anlageklasse, Region und Thema. Keine Anlageberatung und keine Empfehlung; frühere Wertentwicklung sagt nichts über die Zukunft.</p>';
+        '<p class="ew-note">Die Stufe ergibt sich aus Eigenschaften der ETFs: Risikoklasse (laut Basisinformationsblatt, wo es fehlt nach EU-Methode berechnet), Anlageklasse, Region und Thema. Keine Anlageberatung und keine Empfehlung; frühere Wertentwicklung sagt nichts über die Zukunft.</p>';
       root.querySelector(".ew").innerHTML = html;
       var slider = root.querySelector("#ez-z");
       function paint() {
@@ -292,7 +292,7 @@
         '<section class="ez-qs"><h2 class="ez-q">2 · Wie stark darf es schwanken?</h2><div class="ez-opts ez-opts--z">' + STUFEN.map(function (s) { return chip("z", s.z, s.t, s.k, st.z.indexOf(s.z) >= 0).replace("<b>", meter(s.z) + "<b>"); }).join("") + '</div><p class="ez-hint">Nichts angetippt heißt: jede Schwankung.</p></section>' +
         '<section class="ez-qs"><h2 class="ez-q">3 · Was ist dir am wichtigsten?</h2><div class="ez-tabs" id="ez-m">' + CH.map(function (c) { return '<button type="button" data-m="' + c.k + '" aria-selected="' + (c.k === st.m) + '">' + c.t + '</button>'; }).join("") + '</div></section>' +
         '<section class="ez-qs"><div class="ez-prev__h"><h2>Dein Ergebnis</h2><span class="ez-cnt" id="ez-cnt"></span></div><ol class="ez-list" id="ez-res"></ol><a class="ew-btn ez-cta" id="ez-all" href="#/etfs/screen">Alle im Screener</a></section>' +
-        '<p class="ew-note">Die Abfrage filtert nur nach Eigenschaften der ETFs (Anlagekorb, Risikoklasse laut Basisinformationsblatt, Kosten, Wertentwicklung, Größe). Sie kennt deine persönliche Lage nicht und ist keine Anlageberatung und keine Empfehlung.</p>';
+        '<p class="ew-note">Die Abfrage filtert nur nach Eigenschaften der ETFs (Anlagekorb, Risikoklasse laut Basisinformationsblatt oder nach EU-Methode berechnet, Kosten, Wertentwicklung, Größe). Sie kennt deine persönliche Lage nicht und ist keine Anlageberatung und keine Empfehlung.</p>';
       function paint() {
         var rows = korbRows(L, st.k.length ? st.k : KORDER).filter(function (r) { return !st.z.length || st.z.indexOf(stufe(r)) >= 0; });
         var list = ranked(rows, st.m).filter(function (x) { return x.e && isNum(x.x); });
