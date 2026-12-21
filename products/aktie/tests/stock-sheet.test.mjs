@@ -271,7 +271,7 @@ test("AK-EU · Europa-Phase 1 (Owner 20.12.2026): Vorschau aus der Discover-Kurs
     elliott: { EUROPE: ["ref_SAP_DE_XETR"] }, fundamental: { EUROPE: [] }, supertrader: { US: ["AAPL"] } } };
   const pills = SK.model.europePills("ref_SAP_DE_XETR", manifest);
   assert.deepEqual(pills.map((p) => p.module), ["quant", "technical", "technik", "elliott"]);
-  assert.equal(pills[0].href, "/quant/europa/#/ref_SAP_DE_XETR");
+  assert.equal(pills[0].href, "/quant/#/aktie/ref_SAP_DE_XETR");
   assert.deepEqual(SK.model.europePills("ref_SAP_DE_XETR", null), [], "ohne Ausschnitt nichts behaupten");
   const hp = SK.html.europe(Object.assign({}, v, { pills }));
   assert.match(hp, /In diesen Modulen/); assert.match(hp, /href="\/elliott\/#\/EUROPE\/ref_SAP_DE_XETR\?ansicht=profi"/);

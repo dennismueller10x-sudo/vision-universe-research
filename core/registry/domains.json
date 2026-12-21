@@ -592,7 +592,7 @@
       "knownGaps": [
         "Zuerst DAX; Quellenliste von Hand gepflegt (scripts/official-filings/de-esef-sources.json).",
         "Banken und Versicherer ohne Umsatz.",
-        "Keine Quant-Eingabe."
+        "Quant-Eingabe fuer Quant Europa (Fundamentalfaktoren) mit angenommenem Veroeffentlichungsdatum (Quartal/TTM +60 Tage, Geschaeftsjahr +120 Tage); die Projektion fuehrt kein operatives Ergebnis TTM, keine Quartalsreihen und keine ausstehende Aktienzahl."
       ]
     },
     {
@@ -613,13 +613,14 @@
       "schedule": "woechentlich dienstags 05:23 UTC ueber den Wecker, an/aus ueber enabled im Eintrag europe-fundamentals (core/registry/schedule.json; inkrementell, <=150 Credits je Lauf, Monatsdeckel 500); sonst manuell",
       "freshness": { "kind": "hours", "warnAfter": 336, "staleAfter": 1080 },
       "consumers": [
-        "Discover Europe (Aktienseite: Fundamentals, Hook, Geschaeftszahlen)"
+        "Discover Europe (Aktienseite: Fundamentals, Hook, Geschaeftszahlen)",
+        "Quant Europa (Fundamentalfaktoren, scripts/quant/build-europe-quant.mjs)"
       ],
       "knownGaps": [
         "Bewertung (KGV, KUV, FCF-Rendite, Boersenwert) zum Kurs des Abruftags; zwischen zwei Abrufen nicht nachgefuehrt.",
         "Nur Titel des Europa-Katalogs; companyKey = MIC_Ticker, abweichende Schluessel in scripts/firecrawl/fiscal-company-keys.json (nicht gefundene Titel: index.json notFound, neuer Versuch nach 90 Tagen).",
         "Halbjahresberichter ohne TTM (Basis Geschaeftsjahr); Werte sind der juengste Stand (restated), nicht point-in-time.",
-        "Keine Quant-Eingabe."
+        "Quant-Eingabe fuer Quant Europa (Fundamentalfaktoren) mit angenommenem Veroeffentlichungsdatum (Quartal/TTM +60 Tage, Geschaeftsjahr +120 Tage); die Projektion fuehrt kein operatives Ergebnis TTM, keine Quartalsreihen und keine ausstehende Aktienzahl."
       ]
     },
     {
@@ -631,14 +632,14 @@
       "artifact": "/quant/data/product/europe-quant-v1.json",
       "timestamp": ["asOf"],
       "records": "counts.eligible",
-      "role": "Eignung je europaeischem Titel (Historie, Luecken, ungeklaerte Kursspruenge, Aktualitaet) und Momentum/Risiko nach quant-v2.json in der eigenen Grundgesamtheit EUROPE, DAX als Vergleichsindex; kein Quant Score, solange die Fundamentalfaktoren fehlen. Liest die Europa-Reihen ueber core/europe-market-data.js.",
+      "role": "Eignung je europaeischem Titel (Historie, Luecken, ungeklaerte Kursspruenge, Aktualitaet) Momentum/Risiko und Fundamentalfaktoren (Geschaeftszahlen aus discover/data/europe/fundamentals, Annahme: Quartal/TTM 60, Geschaeftsjahr 120 Tage nach Periodenende veroeffentlicht) nach quant-v2.json in der eigenen Grundgesamtheit EUROPE, DAX als Vergleichsindex; Quant Score (vu-quant-score-1.0.0) ab 60 % belegtem Gewicht. Liest die Europa-Reihen ueber core/europe-market-data.js.",
       "producer": "scripts/quant/build-europe-quant.mjs",
       "workflow": "quant-europe.yml",
-      "schedule": "nach jedem erfolgreichen Europa-Tagesrefresh und jeder Lueckenfuellung (workflow_run); sonst manuell",
+      "schedule": "nach jedem erfolgreichen Europa-Tagesrefresh, jeder Lueckenfuellung und jedem Lauf der Europa-Geschaeftszahlen (workflow_run); sonst manuell",
       "freshness": {"kind": "none"},
-      "consumers": ["Quant Europa (/quant/europa/)", "Supertrader Europa Schattenlauf (intern, nur Lauf-Artefakt)"],
+      "consumers": ["Quant-Rangliste (Filter Region) und Quant-Aktienseite (/quant/#/aktie/<securityId>)", "Supertrader Europa Schattenlauf (intern, nur Lauf-Artefakt)"],
       "knownGaps": [
-        "Fundamentalfaktoren (Qualitaet, Wachstum, Bewertung, Ertragskraft) fuer Europa noch nicht angebunden: kein Quant Score.",
+        "Profitabilitaet fehlt, solange die Fiscal-Projektion kein operatives Ergebnis TTM fuehrt (roicTtm, operatingMarginTtm); Bewertung fehlt ohne ausstehende Aktienzahl (NO_PIT_SHARE_COUNT); Revisions wie in den USA BLOCKED_EXTERNAL. Damit erreichte am 21.12.2026 kein Titel 60 % Gewicht.",
         "Nur Schlusskurse: 52-Wochen-Hoch auf Schlussbasis, kein Volumen.",
         "Beta erst, wenn discover/data/europe/benchmark/dax.json veroeffentlicht ist (#3099)."
       ],

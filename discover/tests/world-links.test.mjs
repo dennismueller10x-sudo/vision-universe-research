@@ -110,9 +110,9 @@ test("Europa zugelassen (Rheinmetall RHM.DE): Quant Europa und Technical, jeweil
   const SC = w.VUCore.StockContext, ctx = SC.fromEurope({ securityId: "ref_RHM_DE_XETR", ticker: "RHM.DE" });
   assert.equal(w.VUDiscover.StockHead.worldLinks(SC, ctx, none).length, 0);
   /* Quant Europa (core/stock-context.js 1.5.0): Link nur mit Beleg quant.EUROPE. */
-  assert.deepEqual(plain(w.VUDiscover.StockHead.worldLinks(SC, ctx, RH)), [{ product: "quant", href: "/quant/europa/#/ref_RHM_DE_XETR" }]);
+  assert.deepEqual(plain(w.VUDiscover.StockHead.worldLinks(SC, ctx, RH)), [{ product: "quant", href: "/quant/#/aktie/ref_RHM_DE_XETR" }]);
   const withTech = { ...RH, modules: { ...RH.modules, technical: { US: ["RH"], EUROPE: ["ref_RHM_DE_XETR"] } } };
-  assert.deepEqual(plain(w.VUDiscover.StockHead.worldLinks(SC, ctx, withTech)), [{ product: "quant", href: "/quant/europa/#/ref_RHM_DE_XETR" }, { product: "technical", href: "/technical/#/chart/EUROPE/ref_RHM_DE_XETR" }]);
+  assert.deepEqual(plain(w.VUDiscover.StockHead.worldLinks(SC, ctx, withTech)), [{ product: "quant", href: "/quant/#/aktie/ref_RHM_DE_XETR" }, { product: "technical", href: "/technical/#/chart/EUROPE/ref_RHM_DE_XETR" }]);
 });
 
 test("Europa gesperrt (LVMH MC.PA, publicationBlocked): kein Block, kein Abruf", async () => {
