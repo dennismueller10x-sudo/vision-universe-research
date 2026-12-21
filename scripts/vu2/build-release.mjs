@@ -461,7 +461,7 @@ export async function buildRelease({root,output}){
  // Reports (/reports/): Datenstand des Moduls aus genau diesem Universum, den Discover-Reihen und den Kursformen.
  // Ein Fehler blockiert die Seite nicht; das Modul meldet dann, dass der Datenstand fehlt.
  let reports;
- try{const {writeReportData}=await import('../../products/reports/producer/build-data.mjs');reports=await writeReportData({root,universe:resolve(output,'screener/data/universe-US_REAL.json'),out:resolve(output,'reports/data'),log:()=>{}});}
+ try{const {writeReportData}=await import('../../products/reports/producer/build-data.mjs');reports=await writeReportData({root,universe:resolve(output,'screener/data/universe-US_REAL.json'),europe:resolve(output,'screener/data/universe-EUROPE.json'),out:resolve(output,'reports/data'),log:()=>{}});}
  catch(e){reports={state:'UNAVAILABLE',reason:String(e&&e.message||e).slice(0,200)};await mkdir(resolve(output,'reports/data'),{recursive:true});await writeFile(resolve(output,'reports/data/status.json'),JSON.stringify(reports));}
  if(paths.includes('discover/index.html')){const {bundleDiscover}=await import('../mobile/bundle-discover.mjs');await bundleDiscover({root,output});const {writeDiscoverHeroPreview}=await import('../ci/discover-hero-preview.mjs');await writeDiscoverHeroPreview({root,output});}
  const bytes=emitted.reduce((n,f)=>n+f.bytes,0);

@@ -36,8 +36,10 @@ test("Identitaet · SAP.DE ist nicht SAP, MRK.DE (Merck KGaA) ist nicht MRK (Mer
   assert.equal(SC.href(sapDe, "technical"), "/technical/#/chart/EUROPE/ref_SAP_DE_XETR");
   assert.equal(SC.href(sapDe, "technik"), "/elliott/#/EUROPE/ref_SAP_DE_XETR");
   assert.equal(SC.href(sapDe, "elliott"), "/elliott/#/EUROPE/ref_SAP_DE_XETR?ansicht=profi");
-  for (const p of ["quant", "supertrader", "fundamental", "hedgefonds"]) assert.equal(SC.href(sapDe, p), null, p);
-  for (const p of ["discover", "technical", "technik", "elliott"]) {
+  /* Fundamental Europa (Fiscal.ai, Owner 20.12.2026): ebenfalls über die securityId. */
+  assert.equal(SC.href(sapDe, "fundamental"), "/fundamental/#/ref_SAP_DE_XETR");
+  for (const p of ["quant", "supertrader", "hedgefonds"]) assert.equal(SC.href(sapDe, p), null, p);
+  for (const p of ["discover", "technical", "technik", "elliott", "fundamental"]) {
     const back = SC.parse(SC.href(sapDe, p));
     assert.equal(back.product, p);
     assert.equal(back.ctx.securityId, "ref_SAP_DE_XETR");
@@ -168,7 +170,10 @@ test("Verfuegbarkeit · nur mit Nachweis 'available'; ohne Manifest neutral 'unk
   assert.equal(e.discover.state, "available");
   assert.equal(e.quant.state, "unavailable");
   assert.equal(e.quant.reason, "REGION_NOT_COVERED");
-  assert.deepEqual([e.fundamental.state, e.fundamental.reason], ["unavailable", "REGION_NOT_COVERED"], "Fundamental nur US (SEC)");
+  /* Fundamental Europa (Fiscal.ai, Owner 20.12.2026): adressierbar; ohne Nachweis im Manifest neutral "unknown". */
+  assert.deepEqual([e.fundamental.state, e.fundamental.reason, e.fundamental.href], ["unknown", "NOT_IN_MANIFEST", "/fundamental/#/ref_SAP_DE_XETR"]);
+  const withEu = { schema: SC.SCHEMA, modules: Object.assign({}, manifest.modules, { fundamental: { US: ["NVDA"], EUROPE: ["ref_SAP_DE_XETR"] } }) };
+  assert.equal(SC.moduleState(sapDe, "fundamental", withEu).state, "available");
   /* Fremdes Schema zaehlt nicht als Nachweis. */
   assert.equal(SC.moduleState(nvda, "quant", { schema: "x", modules: manifest.modules }).state, "unknown");
   /* Map: nur true belegt. */
@@ -203,7 +208,11 @@ test("Fundamental · Adresse /fundamental/#/<T> und zurueck; #/methodik ist kein
   assert.equal(SC.parse("/fundamental/#/methodik"), null);
   assert.equal(SC.parse("/fundamental/#/"), null);
   assert.equal(SC.parse("/fundamental/#/AAPL/x"), null);
-  assert.equal(SC.href(SC.fromEurope({ securityId: "ref_SAP_DE_XETR" }), "fundamental"), null);
+  /* Europa: Adresse ueber die securityId (Boerse eindeutig), zurueck derselbe Kontext; das Kuerzel allein traegt keinen. */
+  assert.equal(SC.href(SC.fromEurope({ securityId: "ref_SAP_DE_XETR" }), "fundamental"), "/fundamental/#/ref_SAP_DE_XETR");
+  const eu = SC.parse("/fundamental/#/ref_SAP_DE_XETR");
+  assert.deepEqual([eu.product, eu.ctx.region, eu.ctx.securityId], ["fundamental", "EUROPE", "ref_SAP_DE_XETR"]);
+  assert.equal(SC.parse("/fundamental/#/SAP.DE"), null);
 });
 
 test("Fundamental-Ansichten (Ranglisten, Branchen, Suche, Entdecken, Methodik) sind keine Aktien", () => {

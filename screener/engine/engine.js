@@ -31,6 +31,10 @@
     SMALL_REVENUE: 'Umsatz unter 50 Mio. $', OUT_OF_BAND: 'Extremwert', FINANCIAL: 'Bilanzgeschäft', REVENUE_FRAGMENT: 'Umsatz unvollständig gemeldet', CHECK_FAILED: 'Prüfung nicht bestanden',
     EST_INDUSTRY_MEDIAN: 'geschätzt: Branchenmedian, keine Herstellungskosten gemeldet',
     EST_EBIT_FROM_PRETAX: 'geschätzt: Vorsteuerergebnis + Zinsen', EST_PRETAX_MARGIN: 'geschätzt: Vorsteuermarge' };
+  /* Gruende leerer Bewertungsspalten europaeischer Zeilen (core/europe-fundamentals.js#valuation, Spalte fr). */
+  var EU_HINT = { LOSS: 'Verlust', NEG_EQUITY: 'Eigenkapital negativ', NEG_EBITDA: 'EBITDA negativ', NEG_FCF: 'FCF negativ', FIN_NA: 'für Banken und Versicherer nicht definiert',
+    NO_DEBT_REPORTED: 'keine Schulden gemeldet', NO_DIVIDEND: 'keine Dividende gemeldet', FX_UNAVAILABLE: 'kein EZB-Kurs für die Berichtswährung',
+    NO_CURRENT_SHARE_COUNT: 'keine aktuelle Aktienzahl', IMPLAUSIBLE_SHARE_BASIS: 'Aktienzahl nicht plausibel', NO_EUR_PRICE: 'kein Kurs in Euro' };
   /* Zurueckgehaltene Bewertung (Spalte vq, products/screener/producer/build-universe.mjs#SHARE_BASIS_COLUMNS). */
   var VQ_WITHHELD = ['mcap', 'ev', 'pe', 'peg', 'ps', 'pb', 'evSales', 'evEbitda', 'pFcf', 'fcfYield', 'eps'];
   var VQ_HINT = { FOREIGN_FILER: 'zurückgehalten: ausländischer Emittent', NON_USD_REPORTING: 'zurückgehalten: Meldung nicht in US-Dollar', IMPLAUSIBLE_SHARE_BASIS: 'zurückgehalten: Aktienzahl nicht plausibel' };
@@ -63,10 +67,16 @@
     var noFundamentals = function (i) { return ['revenue', 'cash', 'eps', 'netMargin'].every(function (c) { return !cols[c] || cols[c][i] === null || cols[c][i] === undefined; }); };
     ds.text = function (fieldId, i, opts) {
       var v = ds.value(fieldId, i);
-      /* Europa-Zeilen (adapters.js#mergeEurope): Kurs in der Anzeigewaehrung (Euro), fehlende SEC-Kennzahlen ohne SEC-Hinweis. */
-      var cur = cols.cur && cols.cur[i];
-      if (v !== null && v !== undefined) { var t = Fields.format(fieldId, v, opts); return fieldId === 'price' && cur && cur !== 'USD' ? t.replace(/\$$/, cur === 'EUR' ? '\u20ac' : cur) : t; }
-      if (cols.rg && cols.rg[i] === 'EUROPE') return Fields.format(fieldId, null);
+      /* Europa-Zeilen (adapters.js#mergeEurope): Kurs und Geldbetraege der Geschaeftszahlen in der Anzeigewaehrung (Euro);
+         leere Kennzahlen mit dem Grund aus der Europa-Rechnung (Spalte fr), ohne SEC-Hinweis. */
+      var cur = cols.cur && cols.cur[i], fu = Fields.field(fieldId);
+      if (v !== null && v !== undefined) { var t = Fields.format(fieldId, v, opts); return fu && fu.unit === 'usd' && cur && cur !== 'USD' ? t.replace(/\$$/, cur === 'EUR' ? '\u20ac' : cur) : t; }
+      if (cols.rg && cols.rg[i] === 'EUROPE') {
+        var fr = cols.fr && cols.fr[i], code = fu && fu.col && fr ? fr[fu.col] : null;
+        if (code && EU_HINT[code]) return EU_HINT[code];
+        if (fu && fu.source === 'fundamentals' && !(cols.rc && cols.rc[i])) return 'keine Geschäftszahlen';
+        return Fields.format(fieldId, null);
+      }
       var a = ds.alt(fieldId, i);
       if (a) return a.v === null ? a.hint : Fields.format(fieldId, a.v, opts).replace(/^-/, '\u2212') + ' (' + a.hint + ')';
       var f = Fields.field(fieldId), vq = cols.vq && cols.vq[i];

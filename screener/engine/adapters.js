@@ -53,9 +53,15 @@
   var EUROPE_SCHEMA = 'vu-screener-europe-1';
   var EU_SECURITY_ID = /^ref_[A-Z0-9_]+_[A-Z0-9]{4}$/;
   function ratio(v) { return typeof v === 'number' && isFinite(v) ? Math.round(v * 100) / 10000 : null; }
+  /* Fundamentalspalten, die eine Europa-Zeile tragen darf (Namen wie im US-Universum; divYld nur Europa). */
+  var FUND_COLS = {};
+  ['mcap', 'ev', 'revGrowth', 'revCagr3', 'revCagr10', 'epsGrowth', 'epsCagr3', 'niGrowthTtm', 'fcfGrowth', 'marginExp3y', 'grossMargin', 'opMargin',
+    'netMargin', 'fcfMargin', 'roe', 'roa', 'roic', 'cashConversion', 'curRatio', 'intCov', 'altZ', 'pioF', 'divGr', 'divYrs', 'payout', 'debtToEquity',
+    'netDebtEbitda', 'cash', 'totalDebt', 'netCash', 'revenue', 'fcf', 'eps', 'pe', 'peg', 'ps', 'pb', 'evSales', 'evEbitda', 'pFcf', 'fcfYield', 'divYld']
+    .forEach(function (k) { FUND_COLS[k] = true; });
   function mergeEurope(a, e) {
     if (!a || !a.cols || !e || e.schema !== EUROPE_SCHEMA || !Array.isArray(e.rows)) return 0;
-    var cols = a.cols, n = cols.s.length, extra = ['rg', 'eu', 'ei', 'cur', 'ou'], seen = {};
+    var cols = a.cols, n = cols.s.length, extra = ['rg', 'eu', 'ei', 'cur', 'ou', 'rc', 'fr', 'divYld'], seen = {};
     extra.forEach(function (k) { if (!cols[k]) { cols[k] = new Array(n); for (var j = 0; j < n; j++) cols[k][j] = null; } });
     cols.s.forEach(function (s) { seen[s] = true; });
     var keys = Object.keys(cols), added = 0;
@@ -66,11 +72,19 @@
         idx: Array.isArray(r.indexes) && r.indexes.length ? r.indexes.slice() : null, price: r.price, chg1d: ratio(r.r1d), perf1m: ratio(r.r1m), perf3m: ratio(r.r3m),
         perf6m: ratio(r.r6m), perf1y: ratio(r.r1y), dist52wH: ratio(r.fromHigh52w), distSma50: ratio(r.vsSma50),
         rg: 'EUROPE', eu: r.securityId, ei: r.instrumentId || null, cur: r.currency || null, ou: r.originalCurrency || null };
+      /* Geschaeftszahlen (Fiscal.ai, products/screener/producer/europe-fundamentals.mjs): dieselben Spalten wie die
+         US-Zeilen, Betraege in Euro; rc = Berichtswaehrung, fr = Gruende leerer Bewertungsspalten. */
+      if (r.fund && typeof r.fund === 'object') {
+        Object.keys(r.fund).forEach(function (k) { if (FUND_COLS[k] && typeof r.fund[k] === 'number' && isFinite(r.fund[k])) v[k] = r.fund[k]; });
+        v.rc = r.reportingCurrency || null;
+        v.fr = r.fundReasons || null;
+      }
       keys.forEach(function (k) { var x = v[k]; cols[k].push(x === undefined ? null : x); });
       added++;
     });
     a.count = cols.s.length;
-    a.europe = { schema: e.schema, asOf: e.asOf || null, count: added, currency: e.currency || null };
+    a.europe = { schema: e.schema, asOf: e.asOf || null, count: added, currency: e.currency || null,
+      fundamentals: e.fundamentals ? { withData: e.fundamentals.withData, convertedFromOther: e.fundamentals.convertedFromOther, source: e.fundamentals.source || null } : null };
     return added;
   }
 

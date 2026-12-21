@@ -558,7 +558,7 @@ den redaktionellen **Aktienreports** unter `/insights/reports/` (Abschnitt 8). K
 | Seite, Oberfläche, Stile | `reports/index.html`, `reports/app.js`, `reports/app.css` (feste Fläche zwischen Kopf und unterem Rand, Rahmen von `assets/site-navigation.js`; Vollbild-Leser `#/p/…`) |
 | Rechenkern und PDF-Seiten | `reports/core.js`, `reports/pdf.css` (alle Regeln nur in `#pdf`) |
 | Datenstand | `products/reports/producer/build-data.mjs` → `/reports/data/data.js` und `status.json`; entsteht im Release-Bau (`scripts/vu2/build-release.mjs`) aus dem Screener-Universum desselben Baus, `discover/data/rows/US_REAL` und `quant/data/market/discover-series`; nie committet (`.gitignore`) |
-| Tests | `products/reports/tests/reports.test.mjs` (RP-1 bis RP-6) |
+| Tests | `products/reports/tests/reports.test.mjs` (RP-1 bis RP-7) |
 
 Regeln:
 - **Ein Report ist ein Rezept**, keine Datei: Ort (alle US-Aktien, S&P 500, Nasdaq-100, Dow Jones, Watchlist, Discover-Reihe,
@@ -605,6 +605,16 @@ Regeln:
 - **Ausgaben (wie ein Heft):** Im Leser legt „Ablegen“ den Report mit dem Datenstand des Tages im Gerät ab (`vu-rs-ed`, höchstens
   zwölf, die ältesten fallen bei vollem Speicher heraus). Unter „Meine Ausgaben“ öffnet er sich unverändert im Leser (`#/e/<n>`).
   Es wird nicht neu gerechnet. Es gibt keine Datei, keinen Druck und kein Teilen.
+- **Europa (20.12.2026):** `build-data.mjs` liest zusätzlich `screener/data/universe-EUROPE.json` und schreibt einen eigenen Block
+  `europe` (dieselben Spalten wie US, dazu Region, Börsenland, Anzeigewährung je Zeile, Berichtswährung, securityId, Grund je
+  Lücke). Die US-Spalten bleiben byte-gleich; `core.js` hängt die Europa-Zeilen beim Laden an. Grundmengen: „Alle Europa-Aktien“,
+  europäische Indizes (DAX, MDAX, SDAX, TecDAX, EURO STOXX 50, CAC 40, FTSE 100, SMI …) und Börsenländer (`land:DE` …); ein
+  Report rechnet immer in einer Region. Kurse und Beträge in Euro, Einheit je Zeile (`fmt(k, v, i)`), Geschäftszahlen aus Fiscal.ai
+  in Euro umgerechnet. Fertige Reports unter „Europa“, z. B. „DAX-Werte mit KGV unter 15“. **DAX als Vergleich** ist der Median
+  der DAX-Mitglieder im Datenstand, kein Indexstand (Indexstände sind lizenziert, `multi-asset/instruments.json`). Gruppiert wird
+  nach Börsenland statt Sektor. Ehrliche Lücken (Strich, Methodik-Seite nennt sie): Quant-Faktoren, RSI, relative Stärke, Woche,
+  laufendes Jahr, Dividendenhistorie, Meldetermine, Profilseiten. Untergrenze 300 Mio. € Börsenwert; Titel ohne Geschäftszahlen
+  bleiben drin (Lücke statt Auslassung).
 - **Kosten:** Gerechnet wird im Browser auf der Datendatei des Abends. Es gibt keinen Server-Aufruf und keinen KI-Aufruf je Nutzer.
 
 Offen: „Meine Reports“ und Ausgaben ins Konto (wie die Watchlist), Knopf „Als Report“ an Discover-Reihen, Kennzahlen aus

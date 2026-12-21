@@ -145,6 +145,15 @@ Fundamental selbst rechnet weiter nur mit SEC-Daten. Für europäische Aktien ze
 - **Rechtslage in einem Satz:** Übernommen werden nur drei Kennzahlen als Fakten aus der gesetzlichen Pflichtveröffentlichung, keine Dokumente oder Texte; das Original ist verlinkt; Prüfpunkt N7 der Anwaltsmappe (`docs/legal/ANWALTSMAPPE.md`).
 - **Offen (Owner-Entscheidung):** Eine echte deutsche Abdeckung gibt es nur über das Unternehmensregister (Erlaubnis oder Lizenz nötig). Für ~110 nicht-deutsche Titel kommt `filings.xbrl.org` in Frage (Nutzungsbedingungen bei XBRL International klären).
 
+## Europa in Fundamental (Stand 20.12.2026)
+
+Europäische Aktien mit Fiscal-Geschäftszahlen (`discover/data/europe/fundamentals/<securityId>.json`, `index.json` mit `available`) stehen in Fundamental unter `#/<securityId>` (z. B. `#/ref_SAP_DE_XETR`), im selben Design wie US. Erreichbar über die Suche (Gruppe „Europa“), die Aktienseite und den Navigator (`core/stock-context.js` 1.4.0: `ROUTABLE.EUROPE` enthält `fundamental`; Verfügbarkeit im Release-Manifest über `scripts/core/stock-availability.mjs`, Modul `fundamental.EUROPE`).
+
+- **Alles in Euro:** `core/europe-fundamentals.js` rechnet die Projektion aus der Berichtswährung (`fetch.currency`) mit dem zentralen FX-Layer in Euro um – Umsatz, Gewinn, Cashflow zum Durchschnitt des Berichtszeitraums, Bilanzwerte zum Stichtag, Kurs zum Handelstag. Der Originalwert bleibt je Zeile (`reported`). Fehlt ein EZB-Kurs (z. B. GEL), bleibt der Wert leer mit Grund `FX_UNAVAILABLE`. Die Berichtswährung steht im Hinweis unter der Seite; Wachstumsraten in Euro enthalten den Wechselkurseffekt.
+- **Bewertung bei abweichender Berichtswährung (Qiagen USD, AstraZeneca USD …):** Kurs in Euro / EPS in Euro; damit haben die 77 Titel mit `REPORTING_CURRENCY_MISMATCH` eine Bewertung. Euro-Berichter (SAP, Allianz) ergeben genau die Werte der Projektion.
+- **Was es für Europa nicht gibt** (ausgeblendet, kein Platzhalter): Quartale, Branche und Branchenvergleich, Analysten, Checklisten, „Zahlen in Quant“, Dividendenjahre in Folge. Der Bewertungsmaßstab ist der Median europäischer Aktien (`index.json#valuationContext`, `EUROPE_FISCAL`). Leere Werte nennen „nicht in den Geschäftszahlen (Fiscal.ai)“ statt der SEC.
+- **US unverändert:** NVDA und AAPL (Übersicht, Bewertung, Dividende, Finanzen, Kennzahlen, Kennzahl) sind vor und nach der Änderung pixel- und textgleich.
+
 ## Grenzen
 
 - **Segmentdaten** stehen nicht in den SEC-Companyfacts; nicht enthalten.

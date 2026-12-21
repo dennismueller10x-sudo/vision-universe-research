@@ -29,6 +29,10 @@
   function isNum(v) { return typeof v === 'number' && isFinite(v); }
   function normTicker(t) { return String(t == null ? '' : t).trim().toUpperCase(); }
   function validTicker(t) { return /^[A-Z0-9][A-Z0-9.-]{0,11}$/.test(t); }
+  /* Europaeische Listings: securityId wie core/stock-context.js (ref_<SYM>_<SUFFIX>_<MIC>), Kuerzel mit europaeischem Boersensuffix (SAP.DE;
+     US-Klassen schreiben sich mit Bindestrich, BRK-B, und bleiben US). */
+  var EU_SECURITY_ID = /^ref_[A-Z0-9_-]+_[A-Z0-9]{4}$/;
+  function isEuropeKey(t) { return EU_SECURITY_ID.test(String(t || '')) || /^[A-Z0-9][A-Z0-9-]{0,15}\.(DE|MI|L|SW|BR|AS|PA|MC|ST|OL|LS|CO|VI|HE|IR)$/.test(String(t || '')); }
   function stockPath(t) { return STOCK_BASE + encodeURIComponent(normTicker(t)) + '.json'; }
 
   function tracksOf(journey) {
@@ -351,7 +355,10 @@
     if (t === 'BRANCHEN') return { view: 'home', focus: 'branchen' };
     if (t === 'RANGLISTE') return /^[a-z]{3,20}$/.test(parts[1] || '') ? { view: 'ranking', id: parts[1] } : { view: 'home', focus: 'entdecken' };
     if (t === 'BRANCHE') return /^\d{2}$/.test(parts[1] || '') ? { view: 'industry', id: parts[1] } : { view: 'home', focus: 'entdecken' };
-    if (!validTicker(t)) return { view: 'home', invalid: true };
+    /* Europa (Owner 20.12.2026): #/ref_SAP_DE_XETR (securityId, core/stock-context.js#href) – Schreibweise wie im Katalog. */
+    var raw0 = (function () { try { return decodeURIComponent(h.split('?')[0].split('/')[0] || ''); } catch (e) { return ''; } })();
+    if (EU_SECURITY_ID.test(raw0)) t = raw0;
+    else if (!validTicker(t)) return { view: 'home', invalid: true };
     // Unteransichten der Aktie nur im Query-Teil: #/<T>?ansicht=kennzahlen|kennzahl|vergleich|finanzen|mehr|<bereich>&k=<id>
     var out = { view: 'company', ticker: t }, q = h.indexOf('?') >= 0 ? h.slice(h.indexOf('?') + 1) : '';
     q.split('&').forEach(function (kv) {
@@ -371,7 +378,7 @@
 
   var api = { VERSION: VERSION, METRICS: METRICS, MARGINS: MARGINS, STOCK_BASE: STOCK_BASE, SEARCH_PATH: SEARCH_PATH,
     fromStock: fromStock, change: change, series: series, money: money, count: count, pct: pct, value: value, changeText: changeText,
-    dateDe: dateDe, yearRanges: yearRanges, cagr: cagr, yoy: yoy, HOME_ROWS: HOME_ROWS, homeRow: homeRow, homeTile: homeTile, peerOptions: peerOptions, peersFromRow: peersFromRow, compareRow: compareRow, compareScale: compareScale, titleCase: titleCase, ROWS_BASE: ROWS_BASE, reasonText: reasonText, multiple: multiple, HORIZONS: HORIZONS, secFilingUrl: secFilingUrl, search: search, parseRoute: parseRoute, stockPath: stockPath, normTicker: normTicker, validTicker: validTicker };
+    dateDe: dateDe, yearRanges: yearRanges, cagr: cagr, yoy: yoy, HOME_ROWS: HOME_ROWS, homeRow: homeRow, homeTile: homeTile, peerOptions: peerOptions, peersFromRow: peersFromRow, compareRow: compareRow, compareScale: compareScale, titleCase: titleCase, ROWS_BASE: ROWS_BASE, reasonText: reasonText, multiple: multiple, HORIZONS: HORIZONS, secFilingUrl: secFilingUrl, search: search, parseRoute: parseRoute, isEuropeKey: isEuropeKey, EU_SECURITY_ID: EU_SECURITY_ID, stockPath: stockPath, normTicker: normTicker, validTicker: validTicker };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   global.VUFundamental = global.VUFundamental || {};
   global.VUFundamental.Model = api;
