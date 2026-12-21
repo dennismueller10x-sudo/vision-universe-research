@@ -401,7 +401,7 @@ test('EQ-16 · US-Referenz aus factor-evidence-v1: rangierbare Titel, Vorlagen i
   const { loadUsReference } = await import('../../scripts/quant/build-europe-quant.mjs');
   const root = mkdtempSync(join(tmpdir(), 'eq16-'));
   try {
-    mkdirSync(join(root, 'quant/data/product/factor-evidence-v1'), { recursive: true });
+    mkdirSync(join(root, './quant/data/product/factor-evidence-v1'), { recursive: true });
     const comp = (id, raw) => ({ id, state: raw === null ? 'UNAVAILABLE' : 'AVAILABLE', raw });
     const securities = {
       BANK: { securityId: 'ref_BANK', cik: '1', dataCutoff: '2026-12-18', marketCap: 100, peer: { division: 'H' }, template: { id: 'BALANCE_SHEET_FINANCIAL' },
@@ -412,11 +412,11 @@ test('EQ-16 · US-Referenz aus factor-evidence-v1: rangierbare Titel, Vorlagen i
         factors: { quality: { state: 'AVAILABLE', score: 60, components: [comp('equityToAssets', 0.5)] } } },
       PREF: { securityId: 'ref_PREF', cik: '1', template: { id: 'BALANCE_SHEET_FINANCIAL' }, factors: { quality: { state: 'NOT_APPLICABLE', components: [] }, momentum: { state: 'NOT_APPLICABLE', components: [] } } }
     };
-    writeFileSync(join(root, 'quant/data/product/factor-evidence-v1/BA.json.gz'), gzipSync(JSON.stringify({ asOf: '2026-12-18', securities })));
+    writeFileSync(join(root, './quant/data/product/factor-evidence-v1/BA.json.gz'), gzipSync(JSON.stringify({ asOf: '2026-12-18', securities })));
     const calls = [];
     const fake = { compute: (doc, cutoff, cap) => { calls.push([doc.id, cutoff, cap]); return { raws: { netMarginTtm: 0.123456789, roaStability5y: 9, equityToAssets: 9 } }; } };
-    mkdirSync(join(root, 'quant/data/sec/consumer'), { recursive: true });
-    writeFileSync(join(root, 'quant/data/sec/consumer/CIK1.json'), JSON.stringify({ id: 'doc1' }));
+    mkdirSync(join(root, './quant/data/sec/consumer'), { recursive: true });
+    writeFileSync(join(root, './quant/data/sec/consumer/CIK1.json'), JSON.stringify({ id: 'doc1' }));
     const out = loadUsReference(root, contract, { FundamentalInputs: fake });
     assert.equal(out.titles, 2, 'nicht rangierbarer Titel zaehlt nicht');
     const bank = out.records.find((r) => r.division === 'H').values, gen = out.records.find((r) => r.division === 'D').values;
