@@ -8,18 +8,87 @@
  "satz": "Wissenschafts- und Technologiekonzern aus Darmstadt: Laborbedarf und Produktionsmittel für Biotech, Arzneimittel und Spezialmaterialien für Halbleiter.",
  "karte": "Labor, Pharma, Chipmaterial",
  "bausteine": [
-  { "icon": "flask", "name": "Life Science" },
-  { "icon": "health", "name": "Healthcare" },
-  { "icon": "chip", "name": "Electronics" }
+  {
+   "icon": "flask",
+   "name": "Life Science"
+  },
+  {
+   "icon": "health",
+   "name": "Healthcare"
+  },
+  {
+   "icon": "chip",
+   "name": "Electronics"
+  }
  ],
+ "segmente": {
+  "gj": 2025,
+  "einheit": "Mrd. €",
+  "items": [
+   {
+    "name": "Life Science",
+    "icon": "flask",
+    "umsatz": 8.98,
+    "gewinn": 2.59,
+    "text": "Laborbedarf und Material für die Arzneiherstellung: 8,98 Mrd. € Umsatz 2025, 2,59 Mrd. € EBITDA pre."
+   },
+   {
+    "name": "Healthcare",
+    "icon": "health",
+    "umsatz": 8.61,
+    "gewinn": 3.08,
+    "text": "Verschreibungspflichtige Arzneien, etwa gegen Krebs und Multiple Sklerose: 8,61 Mrd. € Umsatz, 3,08 Mrd. € EBITDA pre."
+   },
+   {
+    "name": "Electronics",
+    "icon": "chip",
+    "umsatz": 3.52,
+    "gewinn": 0.83,
+    "text": "Materialien für Chipfabriken und Displays: 3,52 Mrd. € Umsatz, 0,83 Mrd. € EBITDA pre."
+   }
+  ]
+ },
  "geschaeft": {
   "schritte": [
-   { "icon": "flask", "titel": "Wer zahlt", "text": "Forschungslabore und Pharmahersteller, Ärzte und Kliniken, Halbleiter- und Displayhersteller." },
-   { "icon": "box", "titel": "Wofür", "text": "Laborbedarf, Medikamente (Krebs, MS, Fruchtbarkeit) und Spezialmaterialien für Chips." },
-   { "icon": "loop", "titel": "Wie das Geld fließt", "text": "Laufende Nachbestellungen von Verbrauchsmaterial und Medikamenten." }
+   {
+    "icon": "flask",
+    "titel": "Wer zahlt",
+    "text": "Forschungslabore und Pharmahersteller, Ärzte und Kliniken, Halbleiter- und Displayhersteller."
+   },
+   {
+    "icon": "box",
+    "titel": "Wofür",
+    "text": "Laborbedarf, Medikamente (Krebs, MS, Fruchtbarkeit) und Spezialmaterialien für Chips."
+   },
+   {
+    "icon": "loop",
+    "titel": "Wie das Geld fließt",
+    "text": "Laufende Nachbestellungen von Verbrauchsmaterial und Medikamenten."
+   }
   ],
-  "beleg": [0]
+  "beleg": [
+   0
+  ]
  },
+ "burggraben": {
+  "fall": "nische",
+  "arten": [],
+  "satz": "Merck liefert Material für Labore, Arzneifabriken und Chipwerke: 2025 lag die EBITDA-pre-Marge des Konzerns bei 28,9 %.",
+  "beleg": [
+   2
+  ]
+ },
+ "zuletzt": [
+  {
+   "datum": "2026-11-13",
+   "art": "ergebnis",
+   "text": "Merck meldet das 3. Quartal 2026: Life Science organisch plus 6,1 %, Electronics plus 13,3 %; Jahresausblick angehoben.",
+   "beleg": [
+    0,
+    1
+   ]
+  }
+ ],
  "schaetzfrage": {
   "frage": "Wie viel Prozent des Umsatzes im 3. Quartal 2026 kamen aus der Region Asien-Pazifik?",
   "antwort": 35,
@@ -27,23 +96,70 @@
   "text": "34,8 % des Umsatzes kamen aus Asien-Pazifik, 29,1 % aus Europa und 24,5 % aus Nordamerika."
  },
  "staerken": [
-  { "icon": "flask", "titel": "Life Science wächst", "kurz": "Plus 6,1 % im 3. Quartal 2026.", "text": "Life Science steigerte den Umsatz im 3. Quartal 2026 organisch um 6,1 % auf 2,4 Mrd. €, das EBITDA pre um 8,7 % auf 736 Mio. €." },
-  { "icon": "chip", "titel": "Chip-Materialien gefragt", "kurz": "Electronics plus 13,3 %.", "text": "Electronics wuchs im 3. Quartal 2026 organisch um 13,3 % auf 948 Mio. € Umsatz, Halbleitermaterialien um 18,7 %." },
-  { "icon": "health", "titel": "Neue Arzneimittel", "kurz": "Seltene Krankheiten plus 41,5 %.", "text": "Mittel gegen seltene Krankheiten wuchsen im 3. Quartal 2026 um 41,5 %; am 10.11.2026 ließ die FDA Pimjetmi gegen eine seltene Tumorart zu." }
+  {
+   "icon": "flask",
+   "titel": "Life Science wächst",
+   "kurz": "Plus 6,1 % im 3. Quartal 2026.",
+   "text": "Life Science steigerte den Umsatz im 3. Quartal 2026 organisch um 6,1 % auf 2,4 Mrd. €, das EBITDA pre um 8,7 % auf 736 Mio. €."
+  },
+  {
+   "icon": "chip",
+   "titel": "Chip-Materialien gefragt",
+   "kurz": "Electronics plus 13,3 %.",
+   "text": "Electronics wuchs im 3. Quartal 2026 organisch um 13,3 % auf 948 Mio. € Umsatz, Halbleitermaterialien um 18,7 %."
+  },
+  {
+   "icon": "health",
+   "titel": "Neue Arzneimittel",
+   "kurz": "Seltene Krankheiten plus 41,5 %.",
+   "text": "Mittel gegen seltene Krankheiten wuchsen im 3. Quartal 2026 um 41,5 %; am 10.11.2026 ließ die FDA Pimjetmi gegen eine seltene Tumorart zu."
+  }
  ],
  "risiken": [
-  { "icon": "health", "titel": "Generika bei Mavenclad", "kurz": "US-Umsatz fällt weg.", "text": "Das MS-Mittel Mavenclad verlor im 3. Quartal 2026 25,1 % Umsatz durch Nachahmer in den USA; der Ausblick setzt ab November 2026 keinen US-Umsatz mehr an." },
-  { "icon": "bank", "titel": "Große Übernahme", "kurz": "Bio-Techne für rund 9,9 Mrd. €.", "text": "Merck kauft die US-Firma Bio-Techne für rund 11,3 Mrd. $ (9,9 Mrd. €); die Einbindung kostet Geld und Aufmerksamkeit." },
-  { "icon": "pct", "titel": "Abschreibung belastet", "kurz": "366 Mio. € auf das CDMO-Geschäft.", "text": "Eine Abschreibung von 366 Mio. € auf das Auftragsfertigungsgeschäft, das an Lonza gehen soll, drückte den berichteten Gewinn im 3. Quartal 2026." }
+  {
+   "icon": "health",
+   "titel": "Generika bei Mavenclad",
+   "kurz": "US-Umsatz fällt weg.",
+   "text": "Das MS-Mittel Mavenclad verlor im 3. Quartal 2026 25,1 % Umsatz durch Nachahmer in den USA; der Ausblick setzt ab November 2026 keinen US-Umsatz mehr an."
+  },
+  {
+   "icon": "bank",
+   "titel": "Große Übernahme",
+   "kurz": "Bio-Techne für rund 9,9 Mrd. €.",
+   "text": "Merck kauft die US-Firma Bio-Techne für rund 11,3 Mrd. $ (9,9 Mrd. €); die Einbindung kostet Geld und Aufmerksamkeit."
+  },
+  {
+   "icon": "pct",
+   "titel": "Abschreibung belastet",
+   "kurz": "366 Mio. € auf das CDMO-Geschäft.",
+   "text": "Eine Abschreibung von 366 Mio. € auf das Auftragsfertigungsgeschäft, das an Lonza gehen soll, drückte den berichteten Gewinn im 3. Quartal 2026."
+  }
  ],
  "quiz": {
   "frage": "Welcher Bereich hatte im 3. Quartal 2026 den meisten Umsatz?",
-  "optionen": ["Electronics", "Life Science", "Healthcare"],
+  "optionen": [
+   "Electronics",
+   "Life Science",
+   "Healthcare"
+  ],
   "richtig": 1,
   "text": "Life Science mit 2,4 Mrd. €, knapp vor Healthcare mit 2,3 Mrd. €; Electronics 0,9 Mrd. €."
  },
  "belege": [
-  { "titel": "Merck KGaA: Merck Delivers Solid Q3 2026 Results (Pressemitteilung via CHEManager/chemeurope)", "url": "https://www.chemeurope.com/en/news/1190328/merck-delivers-solid-q3-2026-results-and-advances-strategic-priorities-across-the-business.html", "abgerufen": "2026-12-21" },
-  { "titel": "vermoegenszentrum.ch: Merck KGaA ups annual view but impairments hit quarterly profit", "url": "https://www.vermoegenszentrum.ch/en/stock-exchange-and-markets/news/merck-kgaa-ups-annual-view-impairments-hit-quarterly-profit", "abgerufen": "2026-12-21" }
+  {
+   "titel": "Merck KGaA: Merck Delivers Solid Q3 2026 Results (Pressemitteilung via CHEManager/chemeurope)",
+   "url": "https://www.chemeurope.com/en/news/1190328/merck-delivers-solid-q3-2026-results-and-advances-strategic-priorities-across-the-business.html",
+   "abgerufen": "2026-12-21"
+  },
+  {
+   "titel": "vermoegenszentrum.ch: Merck KGaA ups annual view but impairments hit quarterly profit",
+   "url": "https://www.vermoegenszentrum.ch/en/stock-exchange-and-markets/news/merck-kgaa-ups-annual-view-impairments-hit-quarterly-profit",
+   "abgerufen": "2026-12-21"
+  },
+  {
+   "titel": "Merck KGaA: Geschäftsbericht 2025, Segmentberichterstattung (Umsatz und EBITDA pre je Unternehmensbereich)",
+   "url": "https://reports.emdgroup.com/en/annualreport/2025/notes/operating-activities/segment-reporting.html",
+   "abgerufen": "2026-12-21"
+  }
  ]
 }

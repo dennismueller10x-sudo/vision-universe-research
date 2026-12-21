@@ -6,7 +6,7 @@
    Verzeichnis aktie/reel-content/europa/index.json: tickers (Kürzel → Stand) wie das US-Verzeichnis, dazu securityIds (securityId → Kürzel),
    damit die Aktienseite eine Europa-Aktie über das Kürzel oder die securityId findet.
    Prüfung gegen die Fiscal.ai-Zahlen der Europa-Aktiendatei (discover/data/europe/fundamentals/<securityId>.json) statt gegen die SEC:
-   Sparten-Summe ±6 % zum Konzernumsatz desselben Geschäftsjahrs, Einheit in Euro, Datenstand nicht nach dem jüngsten Quartal.
+   Sparten-Summe ±2 % (wie US) zum Konzernumsatz desselben Geschäftsjahrs, Einheit in Euro, Datenstand nicht nach dem jüngsten Quartal.
    Aufrufe:
      node products/aktie/producer/reel-europa.mjs --plan [--n 40] [--json]   Warteschlange: DAX, dann MDAX, TecDAX, Leitindizes, Rest; je Gruppe Börsenwert
      node products/aktie/producer/reel-europa.mjs --check [<Kürzel> …]       prüft die Dateien (ohne Kürzel: alle)
@@ -68,6 +68,8 @@ export function check(t, { dir = PATHS.dir, europe = PATHS.europe, kat = katalog
   if (!/\.[A-Z]{1,3}$/.test(t)) e.push("ticker: Europa-Kürzel mit Börsensuffix (SAP.DE)");
   if (!c.datenstand) e.push("datenstand fehlt: Periodenende des jüngsten gelesenen Jahres- oder Quartalsberichts (JJJJ-MM-TT)");
   if (!Array.isArray(c.belege) || c.belege.length < 2) e.push("belege: mindestens zwei");
+  /* Owner 21.12.2026: Europa wie eine neu aufgenommene US-Aktie, vollständig: Geschäftsmodell, Sparten, Burggraben, Zuletzt passiert. */
+  for (const feld of ["geschaeft", "segmente", "burggraben", "zuletzt"]) if (c[feld] === undefined) e.push(feld + " fehlt (vollständig wie eine US-Datei)");
   const k = kat.get(t);
   if (!k) return e.concat("Aktie nicht im Europa-Universum (discover/data/europe/catalog.json)");
   if (c.securityId !== k.securityId) e.push("securityId: erwartet " + k.securityId);
@@ -84,7 +86,7 @@ export function check(t, { dir = PATHS.dir, europe = PATHS.europe, kat = katalog
     if (!u) e.push("segmente.einheit: „Mrd. €“ oder „Mio. €“");
     else if (f.umsatz && c.segmente.gj === f.geschaeftsjahr && !c.segmente.ohneSummenabgleich) {
       const sum = c.segmente.items.reduce((a, s) => a + (s.umsatz || 0), 0) * u, dev = sum / f.umsatz - 1;
-      if (Math.abs(dev) > 0.06) e.push("Sparten-Umsätze ergeben " + (sum / 1e9).toFixed(2) + " Mrd. €, Konzernumsatz laut Aktiendatei " + (f.umsatz / 1e9).toFixed(2) + " Mrd. € (" + (dev * 100).toFixed(1) + " %); weicht die Abgrenzung ab (Banken, Versicherer), segmente.ohneSummenabgleich mit Grund");
+      if (Math.abs(dev) > 0.02) e.push("Sparten-Umsätze ergeben " + (sum / 1e9).toFixed(2) + " Mrd. €, Konzernumsatz laut Aktiendatei " + (f.umsatz / 1e9).toFixed(2) + " Mrd. € (" + (dev * 100).toFixed(1) + " %); weicht die Abgrenzung ab (Banken, Versicherer), segmente.ohneSummenabgleich mit Grund");
     }
     if (c.segmente.ohneSummenabgleich !== undefined && (typeof c.segmente.ohneSummenabgleich !== "string" || c.segmente.ohneSummenabgleich.length < 20)) e.push("segmente.ohneSummenabgleich: Grund in einem Satz");
   }

@@ -8,18 +8,89 @@
  "satz": "Größter Hersteller von Verkehrsflugzeugen, dazu Hubschrauber, Militärflugzeuge und Satelliten; Sitz in den Niederlanden, Werke unter anderem in Hamburg und Toulouse.",
  "karte": "Flugzeugbauer mit Rüstung",
  "bausteine": [
-  { "icon": "plane", "name": "Jets" },
-  { "icon": "gear", "name": "Hubschrauber" },
-  { "icon": "rocket", "name": "Rüstung, All" }
+  {
+   "icon": "plane",
+   "name": "Jets"
+  },
+  {
+   "icon": "gear",
+   "name": "Hubschrauber"
+  },
+  {
+   "icon": "rocket",
+   "name": "Rüstung, All"
+  }
  ],
+ "segmente": {
+  "gj": 2025,
+  "einheit": "Mrd. €",
+  "ohneSummenabgleich": "Sparten vor Abzug der Lieferungen untereinander (1,5 Mrd. €); der Konzernumsatz 2025 betrug 73,4 Mrd. €.",
+  "items": [
+   {
+    "name": "Verkehrsflugzeuge",
+    "icon": "plane",
+    "umsatz": 52.58,
+    "gewinn": 5.47,
+    "text": "A220 bis A350 und Service: 52,6 Mrd. € Umsatz 2025, 5,47 Mrd. € bereinigtes EBIT."
+   },
+   {
+    "name": "Defence and Space",
+    "icon": "shield",
+    "umsatz": 13.41,
+    "gewinn": 0.8,
+    "text": "Militärflugzeuge, Satelliten und Raumfahrt: 13,4 Mrd. € Umsatz, 0,8 Mrd. € bereinigtes EBIT."
+   },
+   {
+    "name": "Hubschrauber",
+    "icon": "plane",
+    "umsatz": 8.97,
+    "gewinn": 0.93,
+    "text": "Airbus Helicopters, zivil und militärisch: 9,0 Mrd. € Umsatz, 0,93 Mrd. € bereinigtes EBIT."
+   }
+  ]
+ },
  "geschaeft": {
   "schritte": [
-   { "icon": "plane", "titel": "Wer zahlt", "text": "Fluggesellschaften, Leasingfirmen, Polizei und Rettungsdienste, Streitkräfte und Raumfahrtbehörden." },
-   { "icon": "box", "titel": "Wofür", "text": "Verkehrsflugzeuge (A220 bis A350), Hubschrauber, Tank- und Transportflugzeuge, Satelliten." },
-   { "icon": "cal", "titel": "Wie das Geld fließt", "text": "Anzahlungen bei Bestellung, der Rest bei Auslieferung, oft Jahre später; dazu Wartung und Service." }
+   {
+    "icon": "plane",
+    "titel": "Wer zahlt",
+    "text": "Fluggesellschaften, Leasingfirmen, Polizei und Rettungsdienste, Streitkräfte und Raumfahrtbehörden."
+   },
+   {
+    "icon": "box",
+    "titel": "Wofür",
+    "text": "Verkehrsflugzeuge (A220 bis A350), Hubschrauber, Tank- und Transportflugzeuge, Satelliten."
+   },
+   {
+    "icon": "cal",
+    "titel": "Wie das Geld fließt",
+    "text": "Anzahlungen bei Bestellung, der Rest bei Auslieferung, oft Jahre später; dazu Wartung und Service."
+   }
   ],
-  "beleg": [0]
+  "beleg": [
+   0
+  ]
  },
+ "burggraben": {
+  "fall": "nische",
+  "arten": [],
+  "satz": "Fluggesellschaften bestellen Verkehrsflugzeuge viele Jahre im Voraus: Ende 2025 standen 8.754 Airbus-Jets im Auftragsbestand, Ende September 2026 schon 9.310.",
+  "beleg": [
+   2,
+   0
+  ]
+ },
+ "zuletzt": [
+  {
+   "datum": "2026-10-28",
+   "art": "ergebnis",
+   "text": "Airbus meldet neun Monate 2026: 547 Verkehrsflugzeuge ausgeliefert, 40 mehr als ein Jahr zuvor.",
+   "beleg": [
+    0,
+    1
+   ]
+  }
+ ],
  "schaetzfrage": {
   "frage": "Wie viel Prozent des Umsatzes kamen bis September 2026 aus Verkehrsflugzeugen?",
   "antwort": 72,
@@ -27,23 +98,70 @@
   "text": "36,7 von 50,6 Mrd. € Umsatz kamen in den ersten neun Monaten 2026 aus dem Verkehrsflugzeuggeschäft."
  },
  "staerken": [
-  { "icon": "box", "titel": "Riesiger Auftragsbestand", "kurz": "9.310 Flugzeuge in den Büchern.", "text": "Ende September 2026 lagen Bestellungen über 9.310 Verkehrsflugzeuge vor; bis dahin kamen 2026 netto 1.105 neue Bestellungen dazu." },
-  { "icon": "plane", "titel": "Mehr Auslieferungen", "kurz": "547 Jets in neun Monaten.", "text": "Bis September 2026 lieferte Airbus 547 Verkehrsflugzeuge aus, 40 mehr als ein Jahr zuvor; für 2026 sind rund 870 geplant." },
-  { "icon": "shield", "titel": "Rüstung zieht an", "kurz": "Aufträge 11,5 Mrd. €.", "text": "Defence and Space erhielt bis September 2026 Aufträge über 11,5 Mrd. € (Vorjahr 6,8 Mrd. €); das bereinigte EBIT der Sparte stieg um 60 %." }
+  {
+   "icon": "box",
+   "titel": "Riesiger Auftragsbestand",
+   "kurz": "9.310 Flugzeuge in den Büchern.",
+   "text": "Ende September 2026 lagen Bestellungen über 9.310 Verkehrsflugzeuge vor; bis dahin kamen 2026 netto 1.105 neue Bestellungen dazu."
+  },
+  {
+   "icon": "plane",
+   "titel": "Mehr Auslieferungen",
+   "kurz": "547 Jets in neun Monaten.",
+   "text": "Bis September 2026 lieferte Airbus 547 Verkehrsflugzeuge aus, 40 mehr als ein Jahr zuvor; für 2026 sind rund 870 geplant."
+  },
+  {
+   "icon": "shield",
+   "titel": "Rüstung zieht an",
+   "kurz": "Aufträge 11,5 Mrd. €.",
+   "text": "Defence and Space erhielt bis September 2026 Aufträge über 11,5 Mrd. € (Vorjahr 6,8 Mrd. €); das bereinigte EBIT der Sparte stieg um 60 %."
+  }
  ],
  "risiken": [
-  { "icon": "truck", "titel": "Lieferketten", "kurz": "Zulieferer bremsen die Produktion.", "text": "Im 3. Quartal 2026 sank der Umsatz um 2 % auf 17,5 Mrd. €, weil weniger Flugzeuge ausgeliefert wurden; Airbus senkte das Ziel für die A220-Produktion." },
-  { "icon": "wallet", "titel": "Geld fließt erst spät", "kurz": "Freier Mittelfluss minus 1,1 Mrd. €.", "text": "Bis September 2026 war der freie Mittelfluss negativ (minus 1,1 Mrd. €); das Geld kommt größtenteils erst mit den Auslieferungen zum Jahresende." },
-  { "icon": "dollar", "titel": "Dollar und Zölle", "kurz": "Flugzeuge kosten Dollar.", "text": "Flugzeuge werden in Dollar bezahlt, Kosten fallen oft in Euro an; ein schwacher Dollar dämpfte 2026 den Umsatz. Der Ausblick schließt geltende Zölle ein." }
+  {
+   "icon": "truck",
+   "titel": "Lieferketten",
+   "kurz": "Zulieferer bremsen die Produktion.",
+   "text": "Im 3. Quartal 2026 sank der Umsatz um 2 % auf 17,5 Mrd. €, weil weniger Flugzeuge ausgeliefert wurden; Airbus senkte das Ziel für die A220-Produktion."
+  },
+  {
+   "icon": "wallet",
+   "titel": "Geld fließt erst spät",
+   "kurz": "Freier Mittelfluss minus 1,1 Mrd. €.",
+   "text": "Bis September 2026 war der freie Mittelfluss negativ (minus 1,1 Mrd. €); das Geld kommt größtenteils erst mit den Auslieferungen zum Jahresende."
+  },
+  {
+   "icon": "dollar",
+   "titel": "Dollar und Zölle",
+   "kurz": "Flugzeuge kosten Dollar.",
+   "text": "Flugzeuge werden in Dollar bezahlt, Kosten fallen oft in Euro an; ein schwacher Dollar dämpfte 2026 den Umsatz. Der Ausblick schließt geltende Zölle ein."
+  }
  ],
  "quiz": {
   "frage": "Welches Flugzeug lieferte Airbus bis September 2026 am häufigsten aus?",
-  "optionen": ["A350", "A320-Familie", "A220"],
+  "optionen": [
+   "A350",
+   "A320-Familie",
+   "A220"
+  ],
   "richtig": 1,
   "text": "428 von 547 Auslieferungen waren Jets der A320-Familie, dazu 68 A220, 38 A350 und 13 A330."
  },
  "belege": [
-  { "titel": "Airbus: Airbus reports Nine-Month (9M) 2026 results (Pressemitteilung, Oktober 2026)", "url": "https://www.airbus.com/en/newsroom/press-releases/2026-10-airbus-reports-nine-month-9m-2026-results", "abgerufen": "2026-12-21" },
-  { "titel": "Aviation News: Airbus reports solid third quarter earnings, cuts A220 production rate target", "url": "https://aviationnews-online.com/public/article/airbus-reports-solid-third-quarter-earnings-cuts-a220-production-rate-target", "abgerufen": "2026-12-21" }
+  {
+   "titel": "Airbus: Airbus reports Nine-Month (9M) 2026 results (Pressemitteilung, Oktober 2026)",
+   "url": "https://www.airbus.com/en/newsroom/press-releases/2026-10-airbus-reports-nine-month-9m-2026-results",
+   "abgerufen": "2026-12-21"
+  },
+  {
+   "titel": "Aviation News: Airbus reports solid third quarter earnings, cuts A220 production rate target",
+   "url": "https://aviationnews-online.com/public/article/airbus-reports-solid-third-quarter-earnings-cuts-a220-production-rate-target",
+   "abgerufen": "2026-12-21"
+  },
+  {
+   "titel": "Airbus: Full-Year 2025 results (Pressemitteilung vom 19.02.2026, Umsatz und EBIT nach Segmenten)",
+   "url": "https://www.bnains.org/archives/communiques/EADS/20260219_Communique_resultats_annuels_2025_Airbus_EN.pdf",
+   "abgerufen": "2026-12-21"
+  }
  ]
 }

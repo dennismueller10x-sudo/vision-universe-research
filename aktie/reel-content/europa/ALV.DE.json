@@ -8,18 +8,88 @@
  "satz": "Einer der größten Versicherer der Welt: Schaden- und Unfallversicherung, Lebens- und Krankenversicherung, dazu die Vermögensverwalter PIMCO und Allianz Global Investors.",
  "karte": "Versicherer mit Fondshaus",
  "bausteine": [
-  { "icon": "shield", "name": "Schaden" },
-  { "icon": "heart", "name": "Leben" },
-  { "icon": "bank", "name": "Fonds" }
+  {
+   "icon": "shield",
+   "name": "Schaden"
+  },
+  {
+   "icon": "heart",
+   "name": "Leben"
+  },
+  {
+   "icon": "bank",
+   "name": "Fonds"
+  }
  ],
+ "segmente": {
+  "gj": 2025,
+  "einheit": "Mrd. €",
+  "ohneSummenabgleich": "Versicherer: Sparten nach gesamtem Geschäftsvolumen (gebuchte Beiträge, Erlöse der Vermögensverwaltung), der Konzernumsatz der Aktiendatei nach IFRS 17.",
+  "items": [
+   {
+    "name": "Leben/Kranken",
+    "icon": "heart",
+    "umsatz": 92.3,
+    "gewinn": 5.6,
+    "text": "Lebens- und Krankenversicherung: 92,3 Mrd. € Geschäftsvolumen 2025, 5,6 Mrd. € operatives Ergebnis."
+   },
+   {
+    "name": "Schaden/Unfall",
+    "icon": "shield",
+    "umsatz": 86.7,
+    "gewinn": 9.0,
+    "text": "Auto, Haus, Haftpflicht und Industrie: 86,7 Mrd. € Geschäftsvolumen 2025, 9,0 Mrd. € operatives Ergebnis."
+   },
+   {
+    "name": "Vermögensverwaltung",
+    "icon": "bank",
+    "umsatz": 8.5,
+    "gewinn": 3.3,
+    "text": "PIMCO und Allianz Global Investors: 8,5 Mrd. € Erlöse 2025, 3,3 Mrd. € operatives Ergebnis."
+   }
+  ]
+ },
  "geschaeft": {
   "schritte": [
-   { "icon": "users", "titel": "Wer zahlt", "text": "Privatkunden und Firmen in rund 70 Ländern sowie Anleger in Fonds von PIMCO und AllianzGI." },
-   { "icon": "shield", "titel": "Wofür", "text": "Schutz gegen Schäden, Vorsorge für Alter und Krankheit, Verwaltung von Vermögen." },
-   { "icon": "loop", "titel": "Wie das Geld fließt", "text": "Laufende Beiträge, Erträge aus angelegten Beiträgen und Gebühren auf verwaltetes Vermögen." }
+   {
+    "icon": "users",
+    "titel": "Wer zahlt",
+    "text": "Privatkunden und Firmen in rund 70 Ländern sowie Anleger in Fonds von PIMCO und AllianzGI."
+   },
+   {
+    "icon": "shield",
+    "titel": "Wofür",
+    "text": "Schutz gegen Schäden, Vorsorge für Alter und Krankheit, Verwaltung von Vermögen."
+   },
+   {
+    "icon": "loop",
+    "titel": "Wie das Geld fließt",
+    "text": "Laufende Beiträge, Erträge aus angelegten Beiträgen und Gebühren auf verwaltetes Vermögen."
+   }
   ],
-  "beleg": [0]
+  "beleg": [
+   0
+  ]
  },
+ "burggraben": {
+  "fall": "nische",
+  "arten": [],
+  "satz": "Größe streut die Risiken über viele Länder und Sparten: 2025 kamen 186,9 Mrd. € Geschäftsvolumen zusammen, PIMCO und AllianzGI verwalteten 1.990 Mrd. € für andere.",
+  "beleg": [
+   2
+  ]
+ },
+ "zuletzt": [
+  {
+   "datum": "2026-11-11",
+   "art": "ergebnis",
+   "text": "Allianz meldet neun Monate 2026: operatives Ergebnis plus 7,8 % auf 14,1 Mrd. €, Jahresziel oben auf rund 18,6 Mrd. € angehoben.",
+   "beleg": [
+    0,
+    1
+   ]
+  }
+ ],
  "schaetzfrage": {
   "frage": "Wie viel Prozent des operativen Gewinns kamen bis September 2026 aus der Vermögensverwaltung?",
   "antwort": 21,
@@ -27,23 +97,70 @@
   "text": "2,9 von 14,1 Mrd. € operativem Gewinn kamen in den ersten neun Monaten 2026 aus Asset Management."
  },
  "staerken": [
-  { "icon": "chart", "titel": "Rekord beim operativen Gewinn", "kurz": "14,1 Mrd. € in neun Monaten.", "text": "Von Januar bis September 2026 stieg der operative Gewinn um 7,8 % auf 14,1 Mrd. €; für 2026 hob Allianz die obere Spanne auf rund 18,6 Mrd. € an." },
-  { "icon": "shield", "titel": "Viel Kapitalpuffer", "kurz": "Solvenzquote 219 %.", "text": "Die Solvency-II-Quote lag am 30.09.2026 bei 219 %; die Aufsicht verlangt mindestens 100 %." },
-  { "icon": "bank", "titel": "Großer Vermögensverwalter", "kurz": "2.152 Mrd. € für Dritte.", "text": "PIMCO und Allianz Global Investors verwalteten am 30.09.2026 2.152 Mrd. € für fremde Anleger; die Gebühren schwanken weniger als Versicherungsschäden." }
+  {
+   "icon": "chart",
+   "titel": "Rekord beim operativen Gewinn",
+   "kurz": "14,1 Mrd. € in neun Monaten.",
+   "text": "Von Januar bis September 2026 stieg der operative Gewinn um 7,8 % auf 14,1 Mrd. €; für 2026 hob Allianz die obere Spanne auf rund 18,6 Mrd. € an."
+  },
+  {
+   "icon": "shield",
+   "titel": "Viel Kapitalpuffer",
+   "kurz": "Solvenzquote 219 %.",
+   "text": "Die Solvency-II-Quote lag am 30.09.2026 bei 219 %; die Aufsicht verlangt mindestens 100 %."
+  },
+  {
+   "icon": "bank",
+   "titel": "Großer Vermögensverwalter",
+   "kurz": "2.152 Mrd. € für Dritte.",
+   "text": "PIMCO und Allianz Global Investors verwalteten am 30.09.2026 2.152 Mrd. € für fremde Anleger; die Gebühren schwanken weniger als Versicherungsschäden."
+  }
  ],
  "risiken": [
-  { "icon": "drop", "titel": "Naturkatastrophen", "kurz": "Unwetter kosten Gewinn.", "text": "Hohe Schäden aus Naturkatastrophen drückten 2026 das Ergebnis der Schaden- und Unfallversicherung; die Schaden-Kosten-Quote lag bei 92,2 %." },
-  { "icon": "down", "titel": "Weniger Lebensversicherung", "kurz": "Geschäftsvolumen minus 4,1 %.", "text": "Das Geschäftsvolumen in Leben/Kranken sank in den ersten neun Monaten 2026 um 4,1 % auf 65,8 Mrd. €." },
-  { "icon": "chart", "titel": "Kapitalmärkte", "kurz": "Kurse und Zinsen wirken direkt.", "text": "Fallende Märkte senken das verwaltete Vermögen und damit die Gebühren; der Ausblick setzt keine großen Marktverwerfungen voraus." }
+  {
+   "icon": "drop",
+   "titel": "Naturkatastrophen",
+   "kurz": "Unwetter kosten Gewinn.",
+   "text": "Hohe Schäden aus Naturkatastrophen drückten 2026 das Ergebnis der Schaden- und Unfallversicherung; die Schaden-Kosten-Quote lag bei 92,2 %."
+  },
+  {
+   "icon": "down",
+   "titel": "Weniger Lebensversicherung",
+   "kurz": "Geschäftsvolumen minus 4,1 %.",
+   "text": "Das Geschäftsvolumen in Leben/Kranken sank in den ersten neun Monaten 2026 um 4,1 % auf 65,8 Mrd. €."
+  },
+  {
+   "icon": "chart",
+   "titel": "Kapitalmärkte",
+   "kurz": "Kurse und Zinsen wirken direkt.",
+   "text": "Fallende Märkte senken das verwaltete Vermögen und damit die Gebühren; der Ausblick setzt keine großen Marktverwerfungen voraus."
+  }
  ],
  "quiz": {
   "frage": "Welche Sparte hatte bis September 2026 das größte Geschäftsvolumen?",
-  "optionen": ["Leben/Kranken", "Schaden/Unfall", "Vermögensverwaltung"],
+  "optionen": [
+   "Leben/Kranken",
+   "Schaden/Unfall",
+   "Vermögensverwaltung"
+  ],
   "richtig": 1,
   "text": "Schaden/Unfall: 70,5 Mrd. €, Leben/Kranken: 65,8 Mrd. €, Vermögensverwaltung: 7,1 Mrd. €."
  },
  "belege": [
-  { "titel": "Allianz SE: Rekordergebnis nach neun Monaten 2026 (Pressemitteilung 11.11.2026, Business Wire)", "url": "https://www.uniindia.com/business-wire-india/allianz-delivers-record-nine-month-result-of-141-billion-euros-and-raises-2026-outlook-102670/242673", "abgerufen": "2026-12-21" },
-  { "titel": "Allianz SE: Investor-Relations-Mitteilung zum 3. Quartal 2026", "url": "https://www.allianz.com/en/investor_relations/announcements/ir_announcements/261111.html", "abgerufen": "2026-12-21" }
+  {
+   "titel": "Allianz SE: Rekordergebnis nach neun Monaten 2026 (Pressemitteilung 11.11.2026, Business Wire)",
+   "url": "https://www.uniindia.com/business-wire-india/allianz-delivers-record-nine-month-result-of-141-billion-euros-and-raises-2026-outlook-102670/242673",
+   "abgerufen": "2026-12-21"
+  },
+  {
+   "titel": "Allianz SE: Investor-Relations-Mitteilung zum 3. Quartal 2026",
+   "url": "https://www.allianz.com/en/investor_relations/announcements/ir_announcements/261111.html",
+   "abgerufen": "2026-12-21"
+  },
+  {
+   "titel": "Allianz Konzern: Geschäftsbericht 2025 (Gesamtes Geschäftsvolumen und operatives Ergebnis nach Geschäftsbereichen)",
+   "url": "https://www.allianz.com/content/dam/onemarketing/azcom/Allianz_com/investor-relations/en/results-reports/annual-report/ar-2025/de-allianz-konzern-geschaeftsbericht-2025.pdf",
+   "abgerufen": "2026-12-21"
+  }
  ]
 }

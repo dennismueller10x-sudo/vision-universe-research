@@ -8,18 +8,95 @@
  "satz": "Technologiekonzern für Fabrikautomatisierung, Gebäude- und Stromnetztechnik und Züge, mit wachsendem Softwaregeschäft.",
  "karte": "Automatisierung, Gebäude, Bahn",
  "bausteine": [
-  { "icon": "factory", "name": "Fabriken" },
-  { "icon": "building", "name": "Gebäude" },
-  { "icon": "truck", "name": "Bahn" }
+  {
+   "icon": "factory",
+   "name": "Fabriken"
+  },
+  {
+   "icon": "building",
+   "name": "Gebäude"
+  },
+  {
+   "icon": "truck",
+   "name": "Bahn"
+  }
  ],
+ "segmente": {
+  "gj": 2026,
+  "einheit": "Mrd. €",
+  "items": [
+   {
+    "name": "Smart Infrastructure",
+    "icon": "building",
+    "umsatz": 25.09,
+    "text": "Technik für Gebäude und Stromverteilung: 25,1 Mrd. € Umsatz im Geschäftsjahr 2026, 4,9 Mrd. € Ergebnis."
+   },
+   {
+    "name": "Healthineers",
+    "icon": "health",
+    "umsatz": 23.63,
+    "text": "Medizintechnik der Tochter Siemens Healthineers: 23,6 Mrd. € Umsatz, 3,5 Mrd. € Ergebnis; Abspaltung 2027 geplant."
+   },
+   {
+    "name": "Digital Industries",
+    "icon": "factory",
+    "umsatz": 19.68,
+    "text": "Automatisierung und Industriesoftware für Fabriken: 19,7 Mrd. € Umsatz, 3,8 Mrd. € Ergebnis."
+   },
+   {
+    "name": "Mobility",
+    "icon": "truck",
+    "umsatz": 12.96,
+    "text": "Züge, Signaltechnik und Bahnsoftware: 13,0 Mrd. € Umsatz, 1,1 Mrd. € Ergebnis."
+   },
+   {
+    "name": "Übrige",
+    "icon": "bank",
+    "umsatz": 2.01,
+    "text": "Finanzierungstochter SFS und Überleitung zum Konzern: zusammen 2,0 Mrd. € Umsatz."
+   }
+  ]
+ },
  "geschaeft": {
   "schritte": [
-   { "icon": "factory", "titel": "Wer zahlt", "text": "Industrie, Netzbetreiber, Gebäudebesitzer, Rechenzentren und Bahngesellschaften." },
-   { "icon": "gear", "titel": "Wofür", "text": "Steuerungen, Antriebe, Industriesoftware, Gebäude- und Netztechnik, Züge und Signaltechnik." },
-   { "icon": "loop", "titel": "Wie das Geld fließt", "text": "Geräteverkauf und Großprojekte, dazu Software-Abos und Service über viele Jahre." }
+   {
+    "icon": "factory",
+    "titel": "Wer zahlt",
+    "text": "Industrie, Netzbetreiber, Gebäudebesitzer, Rechenzentren und Bahngesellschaften."
+   },
+   {
+    "icon": "gear",
+    "titel": "Wofür",
+    "text": "Steuerungen, Antriebe, Industriesoftware, Gebäude- und Netztechnik, Züge und Signaltechnik."
+   },
+   {
+    "icon": "loop",
+    "titel": "Wie das Geld fließt",
+    "text": "Geräteverkauf und Großprojekte, dazu Software-Abos und Service über viele Jahre."
+   }
   ],
-  "beleg": [0]
+  "beleg": [
+   0
+  ]
  },
+ "burggraben": {
+  "fall": "nische",
+  "arten": [],
+  "satz": "Fabriken steuern Maschinen mit Siemens-Automatisierung und planen sie mit Siemens-Software: Digital Industries setzte 2026 19,7 Mrd. € um, bei 19,1 % Marge.",
+  "beleg": [
+   0
+  ]
+ },
+ "zuletzt": [
+  {
+   "datum": "2026-11-12",
+   "art": "ergebnis",
+   "text": "Siemens meldet das Geschäftsjahr 2026: 83,4 Mrd. € Umsatz, Ergebnis des Industriegeschäfts plus 13 % auf 13,3 Mrd. €.",
+   "beleg": [
+    0
+   ]
+  }
+ ],
  "schaetzfrage": {
   "frage": "Siemens setzte im Geschäftsjahr 2026 83,4 Mrd. € um. Wie viel Prozent davon kamen aus Smart Infrastructure?",
   "antwort": 30,
@@ -27,23 +104,65 @@
   "text": "Smart Infrastructure (Gebäude, Stromnetze) setzte 25,1 von 83,4 Mrd. € um, 9 % mehr als im Vorjahr."
  },
  "staerken": [
-  { "icon": "chart", "titel": "Rekord bei Aufträgen", "kurz": "108,2 Mrd. € im Geschäftsjahr 2026.", "text": "Im Geschäftsjahr bis 30.09.2026 kamen Aufträge über 108,2 Mrd. € herein, 1,3-mal so viel wie der Umsatz von 83,4 Mrd. €." },
-  { "icon": "code", "titel": "Software wächst", "kurz": "7,2 Mrd. € Softwareumsatz.", "text": "Das Softwaregeschäft von Digital Industries wuchs vergleichbar um 13 % auf 7,2 Mrd. €; das gesamte Digitalgeschäft um 16 % auf 10,9 Mrd. €." },
-  { "icon": "wallet", "titel": "Viel freies Geld", "kurz": "Rekord: 12,1 Mrd. € freier Mittelfluss.", "text": "Der freie Mittelfluss stieg im Geschäftsjahr 2026 auf den Rekord von 12,1 Mrd. €; vorgeschlagen ist eine Dividende von 5,50 € je Aktie." }
+  {
+   "icon": "chart",
+   "titel": "Rekord bei Aufträgen",
+   "kurz": "108,2 Mrd. € im Geschäftsjahr 2026.",
+   "text": "Im Geschäftsjahr bis 30.09.2026 kamen Aufträge über 108,2 Mrd. € herein, 1,3-mal so viel wie der Umsatz von 83,4 Mrd. €."
+  },
+  {
+   "icon": "code",
+   "titel": "Software wächst",
+   "kurz": "7,2 Mrd. € Softwareumsatz.",
+   "text": "Das Softwaregeschäft von Digital Industries wuchs vergleichbar um 13 % auf 7,2 Mrd. €; das gesamte Digitalgeschäft um 16 % auf 10,9 Mrd. €."
+  },
+  {
+   "icon": "wallet",
+   "titel": "Viel freies Geld",
+   "kurz": "Rekord: 12,1 Mrd. € freier Mittelfluss.",
+   "text": "Der freie Mittelfluss stieg im Geschäftsjahr 2026 auf den Rekord von 12,1 Mrd. €; vorgeschlagen ist eine Dividende von 5,50 € je Aktie."
+  }
  ],
  "risiken": [
-  { "icon": "health", "titel": "Abspaltung von Healthineers", "kurz": "Konzern wird kleiner.", "text": "Siemens will im Geschäftsjahr 2027 einen Teil seiner Healthineers-Beteiligung direkt an die Aktionäre abgeben und Healthineers nicht mehr einbeziehen." },
-  { "icon": "pct", "titel": "Weniger Gewinn als im Vorjahr", "kurz": "9,5 statt 10,4 Mrd. €.", "text": "Der Nettogewinn sank 2026 auf 9,5 Mrd. €; im Vorjahr steckte ein Gewinn von 2,1 Mrd. € aus dem Verkauf von Innomotics darin." },
-  { "icon": "globe", "titel": "Abhängig von der Industrie", "kurz": "Fabrik-Investitionen schwanken.", "text": "Automatisierung hängt davon ab, wie viel Fabriken weltweit investieren; der Ausblick 2027 nennt Lasten aus Rechts- und Regulierungsthemen nicht mit." }
+  {
+   "icon": "health",
+   "titel": "Abspaltung von Healthineers",
+   "kurz": "Konzern wird kleiner.",
+   "text": "Siemens will im Geschäftsjahr 2027 einen Teil seiner Healthineers-Beteiligung direkt an die Aktionäre abgeben und Healthineers nicht mehr einbeziehen."
+  },
+  {
+   "icon": "pct",
+   "titel": "Weniger Gewinn als im Vorjahr",
+   "kurz": "9,5 statt 10,4 Mrd. €.",
+   "text": "Der Nettogewinn sank 2026 auf 9,5 Mrd. €; im Vorjahr steckte ein Gewinn von 2,1 Mrd. € aus dem Verkauf von Innomotics darin."
+  },
+  {
+   "icon": "globe",
+   "titel": "Abhängig von der Industrie",
+   "kurz": "Fabrik-Investitionen schwanken.",
+   "text": "Automatisierung hängt davon ab, wie viel Fabriken weltweit investieren; der Ausblick 2027 nennt Lasten aus Rechts- und Regulierungsthemen nicht mit."
+  }
  ],
  "quiz": {
   "frage": "Wie viele Healthineers-Aktien soll es je zwei Siemens-Aktien geben?",
-  "optionen": ["Eine", "Zwei", "Fünf"],
+  "optionen": [
+   "Eine",
+   "Zwei",
+   "Fünf"
+  ],
   "richtig": 0,
   "text": "Geplant ist eine Healthineers-Aktie je zwei Siemens-Aktien, zusammen 34,1 % der Healthineers-Anteile."
  },
  "belege": [
-  { "titel": "Siemens AG: Earnings Release and Financial Results Q4 FY 2026 (12.11.2026)", "url": "https://press.siemens.com/global/en/node/7494", "abgerufen": "2026-12-21" },
-  { "titel": "Siemens AG: Ergebnisse Geschäftsjahr 2026, Smart Infrastructure und Digital Industries (Pressemitteilung)", "url": "https://press.siemens.com/global/en/node/7496", "abgerufen": "2026-12-21" }
+  {
+   "titel": "Siemens AG: Earnings Release and Financial Results Q4 FY 2026 (12.11.2026)",
+   "url": "https://press.siemens.com/global/en/node/7494",
+   "abgerufen": "2026-12-21"
+  },
+  {
+   "titel": "Siemens AG: Ergebnisse Geschäftsjahr 2026, Smart Infrastructure und Digital Industries (Pressemitteilung)",
+   "url": "https://press.siemens.com/global/en/node/7496",
+   "abgerufen": "2026-12-21"
+  }
  ]
 }

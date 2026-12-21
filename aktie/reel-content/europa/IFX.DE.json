@@ -8,28 +8,94 @@
  "satz": "Chiphersteller aus Neubiberg bei München: Leistungshalbleiter, Sensoren und Mikrocontroller für Autos, Rechenzentren, Industrie und Ausweise.",
  "karte": "Strom-Chips für Auto und KI",
  "bausteine": [
-  { "icon": "car", "name": "Auto" },
-  { "icon": "bolt", "name": "Stromchips" },
-  { "icon": "chip", "name": "Sicherheit" }
+  {
+   "icon": "car",
+   "name": "Auto"
+  },
+  {
+   "icon": "bolt",
+   "name": "Stromchips"
+  },
+  {
+   "icon": "chip",
+   "name": "Sicherheit"
+  }
  ],
  "segmente": {
   "gj": 2026,
   "einheit": "Mrd. €",
   "items": [
-   { "name": "Automotive", "icon": "car", "umsatz": 7.67, "gewinn": 1.56, "text": "Chips für Elektroantrieb, Assistenzsysteme und Steuergeräte. 7,67 Mrd. € Umsatz, 1,56 Mrd. € Segmentergebnis." },
-   { "name": "Power & Sensor Systems", "icon": "bolt", "umsatz": 5.67, "gewinn": 1.37, "text": "Stromversorgung für Rechenzentren, Sensoren und Mikrofone. 5,67 Mrd. € Umsatz, plus 32 %." },
-   { "name": "Green Industrial Power", "icon": "factory", "umsatz": 1.7, "gewinn": 0.19, "text": "Leistungschips für Antriebe, Solar, Wind und Bahn. 1,70 Mrd. € Umsatz." },
-   { "name": "Connected Secure Sys.", "icon": "lock", "umsatz": 1.31, "gewinn": 0.1, "text": "Sicherheitschips für Ausweise und Bankkarten, Funkchips. 1,31 Mrd. € Umsatz." }
+   {
+    "name": "Automotive",
+    "icon": "car",
+    "umsatz": 7.67,
+    "gewinn": 1.56,
+    "text": "Chips für Elektroantrieb, Assistenzsysteme und Steuergeräte. 7,67 Mrd. € Umsatz, 1,56 Mrd. € Segmentergebnis."
+   },
+   {
+    "name": "Power & Sensor Systems",
+    "icon": "bolt",
+    "umsatz": 5.67,
+    "gewinn": 1.37,
+    "text": "Stromversorgung für Rechenzentren, Sensoren und Mikrofone. 5,67 Mrd. € Umsatz, plus 32 %."
+   },
+   {
+    "name": "Green Industrial Power",
+    "icon": "factory",
+    "umsatz": 1.7,
+    "gewinn": 0.19,
+    "text": "Leistungschips für Antriebe, Solar, Wind und Bahn. 1,70 Mrd. € Umsatz."
+   },
+   {
+    "name": "Connected Secure Sys.",
+    "icon": "lock",
+    "umsatz": 1.31,
+    "gewinn": 0.1,
+    "text": "Sicherheitschips für Ausweise und Bankkarten, Funkchips. 1,31 Mrd. € Umsatz."
+   }
   ]
  },
  "geschaeft": {
   "schritte": [
-   { "icon": "factory", "titel": "Wer zahlt", "text": "Autozulieferer und Autohersteller, Server- und Gerätehersteller, Industrie, Kartenhersteller." },
-   { "icon": "chip", "titel": "Wofür", "text": "Leistungshalbleiter, die Strom schalten und wandeln, Sensoren, Mikrocontroller, Sicherheitschips." },
-   { "icon": "box", "titel": "Wie das Geld fließt", "text": "Verkauf großer Stückzahlen über Händler und direkt, oft über mehrjährige Lieferbeziehungen." }
+   {
+    "icon": "factory",
+    "titel": "Wer zahlt",
+    "text": "Autozulieferer und Autohersteller, Server- und Gerätehersteller, Industrie, Kartenhersteller."
+   },
+   {
+    "icon": "chip",
+    "titel": "Wofür",
+    "text": "Leistungshalbleiter, die Strom schalten und wandeln, Sensoren, Mikrocontroller, Sicherheitschips."
+   },
+   {
+    "icon": "box",
+    "titel": "Wie das Geld fließt",
+    "text": "Verkauf großer Stückzahlen über Händler und direkt, oft über mehrjährige Lieferbeziehungen."
+   }
   ],
-  "beleg": [0]
+  "beleg": [
+   0
+  ]
  },
+ "burggraben": {
+  "fall": "nische",
+  "arten": [],
+  "satz": "Infineon baut Chips, die Strom in Autos, Rechenzentren und Fabriken schalten: 2026 kamen 13,3 von 16,4 Mrd. € Umsatz aus Auto- und Stromversorgungs-Chips.",
+  "beleg": [
+   0
+  ]
+ },
+ "zuletzt": [
+  {
+   "datum": "2026-11-10",
+   "art": "ergebnis",
+   "text": "Infineon schließt das Geschäftsjahr 2026 ab: 4. Quartal mit 4,71 Mrd. € Umsatz und 23,8 % Segmentergebnis-Marge.",
+   "beleg": [
+    0,
+    1
+   ]
+  }
+ ],
  "schaetzfrage": {
   "frage": "Wie viel Prozent des Umsatzes im Geschäftsjahr 2026 kamen aus dem Autogeschäft?",
   "antwort": 47,
@@ -37,23 +103,65 @@
   "text": "7,67 von 16,35 Mrd. € Umsatz kamen 2026 aus dem Segment Automotive."
  },
  "staerken": [
-  { "icon": "bolt", "titel": "KI-Rechenzentren", "kurz": "Power & Sensor plus 32 %.", "text": "Stromversorgung für Rechenzentren trieb Power & Sensor Systems 2026 auf 5,67 Mrd. € Umsatz (plus 32 %); für 2027 erwartet Infineon hier fast 4 Mrd. €." },
-  { "icon": "chart", "titel": "Rekordquartal", "kurz": "4,71 Mrd. € im 4. Quartal.", "text": "Im 4. Quartal des Geschäftsjahres 2026 stieg der Umsatz um 13 % zum Vorquartal auf 4,71 Mrd. €, die Segmentergebnis-Marge auf 23,8 %." },
-  { "icon": "up", "titel": "Ausblick 2027", "kurz": "Rund 20 Mrd. € Umsatz erwartet.", "text": "Für das Geschäftsjahr 2027 rechnet Infineon mit rund 20 Mrd. € Umsatz, mehr als 20 % Wachstum, bei 1,15 $ je Euro." }
+  {
+   "icon": "bolt",
+   "titel": "KI-Rechenzentren",
+   "kurz": "Power & Sensor plus 32 %.",
+   "text": "Stromversorgung für Rechenzentren trieb Power & Sensor Systems 2026 auf 5,67 Mrd. € Umsatz (plus 32 %); für 2027 erwartet Infineon hier fast 4 Mrd. €."
+  },
+  {
+   "icon": "chart",
+   "titel": "Rekordquartal",
+   "kurz": "4,71 Mrd. € im 4. Quartal.",
+   "text": "Im 4. Quartal des Geschäftsjahres 2026 stieg der Umsatz um 13 % zum Vorquartal auf 4,71 Mrd. €, die Segmentergebnis-Marge auf 23,8 %."
+  },
+  {
+   "icon": "up",
+   "titel": "Ausblick 2027",
+   "kurz": "Rund 20 Mrd. € Umsatz erwartet.",
+   "text": "Für das Geschäftsjahr 2027 rechnet Infineon mit rund 20 Mrd. € Umsatz, mehr als 20 % Wachstum, bei 1,15 $ je Euro."
+  }
  ],
  "risiken": [
-  { "icon": "loop", "titel": "Chipzyklus", "kurz": "Nachfrage schwankt stark.", "text": "Connected Secure Systems verlor 2026 8 % Umsatz, das Segmentergebnis fiel um 35 %; Halbleiternachfrage schwankt mit Lagerbeständen der Kunden." },
-  { "icon": "factory", "titel": "Hohe Investitionen", "kurz": "3,0 bis 3,5 Mrd. € für 2027.", "text": "Für 2027 plant Infineon 3,0 bis 3,5 Mrd. € Investitionen; der freie Mittelfluss lag 2026 bei 993 Mio. €." },
-  { "icon": "dollar", "titel": "Dollar", "kurz": "Viele Preise in Dollar.", "text": "Ein Großteil der Umsätze wird in Dollar abgerechnet; der Ausblick gilt für 1,15 $ je Euro, ein stärkerer Euro senkt Umsatz und Marge." }
+  {
+   "icon": "loop",
+   "titel": "Chipzyklus",
+   "kurz": "Nachfrage schwankt stark.",
+   "text": "Connected Secure Systems verlor 2026 8 % Umsatz, das Segmentergebnis fiel um 35 %; Halbleiternachfrage schwankt mit Lagerbeständen der Kunden."
+  },
+  {
+   "icon": "factory",
+   "titel": "Hohe Investitionen",
+   "kurz": "3,0 bis 3,5 Mrd. € für 2027.",
+   "text": "Für 2027 plant Infineon 3,0 bis 3,5 Mrd. € Investitionen; der freie Mittelfluss lag 2026 bei 993 Mio. €."
+  },
+  {
+   "icon": "dollar",
+   "titel": "Dollar",
+   "kurz": "Viele Preise in Dollar.",
+   "text": "Ein Großteil der Umsätze wird in Dollar abgerechnet; der Ausblick gilt für 1,15 $ je Euro, ein stärkerer Euro senkt Umsatz und Marge."
+  }
  ],
  "quiz": {
   "frage": "Welches Segment wuchs im Geschäftsjahr 2026 am stärksten?",
-  "optionen": ["Automotive", "Power & Sensor Systems", "Connected Secure Systems"],
+  "optionen": [
+   "Automotive",
+   "Power & Sensor Systems",
+   "Connected Secure Systems"
+  ],
   "richtig": 1,
   "text": "Power & Sensor Systems wuchs um 32 %, Automotive um 4 %, Connected Secure Systems schrumpfte um 8 %."
  },
  "belege": [
-  { "titel": "Infineon: Infineon closes FY 2026 with record quarter (Pressemitteilung 10.11.2026, Segmenttabellen)", "url": "https://www.infineon.com/assets/row/public/documents/corporate/press/2026/infpr202611-025e.pdf", "abgerufen": "2026-12-21" },
-  { "titel": "Infineon: Q4 FY26 Intro Statement Analyst Call (10.11.2026)", "url": "https://www.infineon.com/assets/row/public/documents/corporate/investors/presentations/2026/2026-11-10-q4-fy26-intro-statement-analyst-call-v01-00-en.pdf", "abgerufen": "2026-12-21" }
+  {
+   "titel": "Infineon: Infineon closes FY 2026 with record quarter (Pressemitteilung 10.11.2026, Segmenttabellen)",
+   "url": "https://www.infineon.com/assets/row/public/documents/corporate/press/2026/infpr202611-025e.pdf",
+   "abgerufen": "2026-12-21"
+  },
+  {
+   "titel": "Infineon: Q4 FY26 Intro Statement Analyst Call (10.11.2026)",
+   "url": "https://www.infineon.com/assets/row/public/documents/corporate/investors/presentations/2026/2026-11-10-q4-fy26-intro-statement-analyst-call-v01-00-en.pdf",
+   "abgerufen": "2026-12-21"
+  }
  ]
 }
