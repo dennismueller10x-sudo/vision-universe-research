@@ -110,6 +110,8 @@ const VIEWS=['/quant/#/','/quant/#/meldungen','/quant/#/meldungen?filter=setups'
     Reise. Sie war ein 404, und der Smoke hat nie eine Ansicht ausserhalb
     der App angesehen, obwohl die App dorthin verlinkt. */
  '/quant/methodology/',
+ /* Quant Europa (Menue-Eintrag seit 21.12.2026): eigene Seite neben der App. */
+ '/quant/europa/',
  /* ALTE ADRESSEN. Links aus Suchmaschinen, Lesezeichen und anderen Produkten
     zeigen weiter auf /vu2/?view=... und /quant/?view=... - sie muessen auf
     der richtigen neuen Route landen, nicht auf Home. */
@@ -245,7 +247,7 @@ for(const width of [1440,390]){
   currentView=view;
   await page.goto('about:blank');
   await page.goto(origin+view);
-  const app=!view.startsWith('/quant/methodology/');
+  const app=!view.startsWith('/quant/methodology/')&&!view.startsWith('/quant/europa/'); /* Quant Europa ist eine eigene Seite neben der App (kein main#qx-main). */
   const bad=[];
   if(app){
    /* Ein einzelner Seitenaufbau, der binnen 45 s nicht fertig meldet, hat
@@ -347,7 +349,7 @@ for(const width of [1440,390]){
    const elliottBild=/^\/elliott\/#\/|#\/elliott\/|#\/aktie\/[^/?]+\/(technik|chartbild)/.test(view);
    /* Konzept Quant 2026-11 (#1819): Strategien heißen Anlagestile. Rahmen nach App-Konzept 2 (11/2026): die Bereiche stehen als Reiter unter
       dem Kopf (frühere Leistenplätze, dann die übrigen Einträge „In <Welt>“); das Dock unten ist Home · Discover · [Universe] · News · Ich. */
-   const sollBereiche=elliottBild?['Elliott','Zählbar','Neu','Suche','Aufwärts','Abwärts']:['Quant','Screener','Anlagestile','Aktien','Meldungen','Rangliste','Forschung','Methodik','Technische Lagen','Fundamentaldaten'];
+   const sollBereiche=elliottBild?['Elliott','Zählbar','Neu','Suche','Aufwärts','Abwärts']:['Quant','Screener','Anlagestile','Aktien','Meldungen','Rangliste','Quant Europa','Forschung','Methodik','Technische Lagen','Fundamentaldaten'];
    /* DISCOVER-ANGLEICHUNG (30.09.2026): Kopf- und Tab-Leiste sind EINE
       Leiste wie Discovers v2-dock - am Desktop oben mittig im Rahmen, am
       Handy unten am Bildschirmrand. Geprueft wird dieselbe Absicht wie

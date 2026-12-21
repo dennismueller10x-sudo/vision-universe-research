@@ -78,11 +78,27 @@ test('EQ-5 Beta gegen den DAX, sobald die Vergleichsreihe vorliegt', () => {
   assert.ok(Number.isFinite(f.values.beta252d));
 });
 
-test('EQ-6 Quant Score wird nicht erfunden: ohne Fundamentalfaktoren unter 60 % Gewicht', () => {
-  const a = EQ.scoreAvailability(contract);
-  assert.equal(a.available, false);
-  assert.equal(a.reason, 'FUNDAMENTAL_FACTORS_NOT_CONNECTED');
-  assert.match(a.text, /42,5 % des Gewichts/);
+test('EQ-6 Quant Score wie in den USA (ranking-score.js): ab 60 % belegtem Gewicht, sonst der Grund mit den fehlenden Faktoren', () => {
+  const W = contract.factorWeights;
+  const full = { momentum: { score: 80 }, risk: { score: 40 }, quality: { score: 60 }, growth: { score: 50 }, profitability: { score: 70 },
+    value: { state: 'UNAVAILABLE' }, revisions: { state: 'UNAVAILABLE', reason: 'BLOCKED_EXTERNAL' } };
+  const priceOnly = { momentum: { score: 90 }, risk: { score: 90 }, quality: { score: 90 }, growth: { score: 90 },
+    profitability: { state: 'UNAVAILABLE', reason: 'INSUFFICIENT_WEIGHTED_COVERAGE' }, value: { state: 'UNAVAILABLE' }, revisions: { state: 'UNAVAILABLE' } };
+  const [a, b] = EQ.quantScores([full, priceOnly], contract);
+  const used = W.momentum + W.risk + W.quality + W.growth + W.profitability;
+  assert.equal(a.state, 'AVAILABLE');
+  assert.equal(a.value, Math.round(((80 * W.momentum + 40 * W.risk + 60 * W.quality + 50 * W.growth + 70 * W.profitability) / used) * 100) / 100);
+  assert.equal(a.place, 1); assert.equal(a.of, 1);
+  assert.equal(b.state, 'UNAVAILABLE');
+  assert.equal(b.weight, 0.55, 'Momentum, Risiko, Qualität und Wachstum ergeben 55,25 % - unter 60 %');
+  assert.deepEqual(b.missingFactors, ['value', 'profitability', 'revisions']);
+  assert.equal(EQ.scoreText(b), 'Quant Score nicht verfügbar: belegt sind 55 % des Gewichts, nötig sind 60 %. Es fehlen Bewertung, Profitabilität, Erwartungstrend.');
+  assert.equal(EQ.scoreText(a), null);
+  // Stufe des Quant Score erst ab 100 Titeln mit Score (factor-band-2.0.0, Mindestuniversum).
+  const many = EQ.quantScores(Array.from({ length: 120 }, (_, k) => ({ ...full, momentum: { score: k / 1.2 } })), contract);
+  assert.equal(many.at(-1).band, 'VERY_STRONG');
+  assert.equal(many[0].band, 'VERY_WEAK');
+  assert.equal(many[0].place, 120);
 });
 
 test('EQ-7 eigene Grundgesamtheit: Erzeuger schreibt nur nach --out und liest keine US-Faktordatei', () => {
@@ -91,4 +107,137 @@ test('EQ-7 eigene Grundgesamtheit: Erzeuger schreibt nur nach --out und liest ke
   assert.match(src, /writeFileSync\(target/);
   assert.equal((src.match(/writeFileSync\(/g) || []).length, 1);
   assert.equal(EQ.POPULATION, 'EUROPE');
+});
+
+/* ---------------- Geschaeftszahlen (europe-quant-1.1.0, Owner 21.12.2026) ---------------- */
+const Doc = require('../engines/europe-fundamental-doc.js');
+const FI = require('../engines/fundamental-inputs.js');
+
+function projection({ fyEnds = ['2021-12-31', '2022-12-31', '2023-12-31', '2024-12-31', '2025-12-31'], ttmEnd = '2026-09-30', template = 'Standard', scale = 1 } = {}) {
+  const track = (f) => fyEnds.map((end, i) => ({ fy: Number(end.slice(0, 4)), end, v: f(i), filed: '2026-02-26', accn: null }));
+  const rev = (i) => scale * 1000 * (1 + 0.1 * i);
+  const last = fyEnds.length - 1;
+  return {
+    schema: 'vu-europe-fundamentals-1', securityId: 'ref_TEST_DE_XETR', ticker: 'TEST.DE', name: 'Test AG',
+    source: { mapping: 'fiscal-fundamentals-1.2.0', projection: 'fundamental-projection-1.0.0' },
+    fetch: { reportingTemplate: template, currency: 'EUR' },
+    fundamentals: {
+      available: true, units: { revenue: 'EUR' },
+      journey: { tracks: {
+        revenue: track(rev), net_income: track((i) => scale * (80 + 5 * i)), free_cash_flow: track((i) => scale * (60 + 4 * i)),
+        operating_cash_flow: track((i) => scale * (100 + 5 * i)), eps_diluted: track((i) => 1 + 0.1 * i), cash: track(() => scale * 200),
+        debt: track(() => scale * 300), shares: track(() => 100),
+        margins: { operating: track((i) => 0.12 + 0.01 * i), gross: [], net: [] } } },
+      latest: { available: true, fiscalYear: Number(fyEnds[last].slice(0, 4)),
+        annual: { total_assets: { v: scale * 2000, end: fyEnds[last] }, stockholders_equity: { v: scale * 900, end: fyEnds[last] },
+          operating_income: { v: rev(last) * (0.12 + 0.01 * last), end: fyEnds[last] }, revenue: { v: rev(last), end: fyEnds[last] } },
+        ttmThrough: 'FY2026Q3',
+        ttm: ttmEnd ? {
+          revenue: { v: scale * 1500, end: ttmEnd, through: 'FY2026Q3', kind: 'TTM' }, net_income: { v: scale * 110, end: ttmEnd, kind: 'TTM' },
+          gross_profit: { v: scale * 600, end: ttmEnd, kind: 'TTM' }, operating_cash_flow: { v: scale * 130, end: ttmEnd, kind: 'TTM' },
+          free_cash_flow: { v: scale * 90, end: ttmEnd, kind: 'TTM', derived: true },
+          cash_and_equivalents: { v: scale * 250, end: ttmEnd, kind: 'INSTANT' }, total_debt: { v: scale * 350, end: ttmEnd, kind: 'INSTANT' },
+          total_assets: { v: scale * 2100, end: ttmEnd, kind: 'INSTANT' } } : {} } }
+  };
+}
+
+test('EQ-8 Annahme zum Veröffentlichungsdatum: Quartal/TTM +60 Tage, Geschäftsjahr +120 Tage; vorher unsichtbar', () => {
+  assert.equal(Doc.ASSUMPTION_TEXT, 'Annahme: Geschäftszahlen gelten 60 Tage nach Quartalsende bzw. 120 Tage nach Geschäftsjahresende als veröffentlicht (Fiscal.ai liefert kein Veröffentlichungsdatum).');
+  assert.equal(Doc.knownQuarter('2026-09-30'), '2026-11-29');
+  assert.equal(Doc.knownAnnual('2025-12-31'), '2026-04-30');
+  const doc = Doc.toConsumerDoc(projection(), '2026-12-18');
+  assert.equal(doc.schema, FI.CONSUMER_SCHEMA);
+  assert.equal(doc.ttm.revenue.filed, '2026-11-29', 'nicht das "filed" der Projektion (Datum der juengsten Quelle)');
+  assert.equal(doc.annual.revenue.at(-1)[4], '2026-04-30');
+  assert.equal(doc.ttm.net_debt.v, 100, 'Gesamtschulden minus Kasse desselben Stichtags');
+  // Einen Tag vor dem angenommenen Datum ist das TTM-Fenster unbekannt, am Tag selbst bekannt.
+  assert.equal(FI.compute(doc, '2026-11-28', null).fundamentalsAsOf, '2025-12-31');
+  const known = FI.compute(doc, '2026-11-29', null);
+  assert.equal(known.fundamentalsAsOf, '2026-09-30');
+  assert.equal(known.availableAt, '2026-11-29');
+  // Das Geschaeftsjahr 2025 zaehlt erst ab 30.04.2026: vorher endet die Jahresreihe 2024.
+  assert.equal(FI.compute(doc, '2026-04-29', null).raws.revenueCagr3y, FI.cagr(FI.annualSeries(doc, 'revenue', '2026-04-29'), 3));
+  assert.equal(FI.annualSeries(doc, 'revenue', '2026-04-29').at(-1).end, '2024-12-31');
+  assert.equal(FI.annualSeries(doc, 'revenue', '2026-04-30').at(-1).end, '2025-12-31');
+});
+
+test('EQ-9 was Fiscal nicht liefert, fehlt wie in den USA: TTM-Betriebsergebnis, Quartalsreihen, ausstehende Aktienzahl; altes TTM faellt weg', () => {
+  const doc = Doc.toConsumerDoc(projection(), '2026-12-18');
+  const r = FI.compute(doc, '2026-12-18', null);
+  for (const id of ['accrualRatio', 'netDebtToAssets', 'equityToAssets', 'positiveFcfYears', 'operatingMarginDrawdown', 'revenueCagr3y', 'epsCagr3y',
+    'fcfCagr3y', 'operatingMarginExpansion3y', 'revenueGrowthAcceleration', 'grossProfitabilityTtm', 'fcfMarginTtm', 'roaTtm']) assert.ok(Number.isFinite(r.raws[id]), id);
+  for (const id of ['operatingMarginTtm', 'roicTtm', 'roicMedian3y', 'revenueGrowthTtmYoy']) assert.equal(r.raws[id], undefined, id);
+  assert.equal(r.shares, null, 'keine ausstehende Aktienzahl -> kein Boersenwert');
+  // Operative Marge je Jahr aus Marge x Umsatz: die Marge selbst bleibt erhalten.
+  assert.ok(Math.abs(r.raws.operatingMarginExpansion3y - 0.03) < 1e-9);
+  const stale = Doc.toConsumerDoc(projection({ ttmEnd: '2025-09-30' }), '2026-12-18');
+  assert.deepEqual(Object.keys(stale.ttm), [], 'TTM-Fenster aelter als 400 Tage');
+  assert.equal(Doc.toConsumerDoc({ fundamentals: { available: false } }, '2026-12-18'), null);
+  assert.equal(Doc.templateFor('Financials'), 'BALANCE_SHEET_FINANCIAL');
+  assert.equal(Doc.templateFor('Capital Markets'), 'BALANCE_SHEET_FINANCIAL');
+  assert.equal(Doc.templateFor('Insurance'), 'INSURANCE_CARRIER');
+  assert.equal(Doc.templateFor('Real Estate'), 'REAL_ESTATE_TRUST');
+  assert.equal(Doc.templateFor('Utilities'), null);
+  assert.equal(Doc.templateFor('Standard'), null);
+});
+
+test('EQ-10 Abschriften aus dem US-Skript stimmen: Pflichtkomponenten, Zaehlgroessen, Richtungen der Vorlagen, Boersenwert-Abhaengigkeit', () => {
+  const src = readFileSync(new URL('../../scripts/quant/build-factor-evidence.mjs', import.meta.url), 'utf8');
+  const body = src.slice(src.indexOf('function mandatoryUnmet(factorId, components) {'));
+  const usMandatory = new Function('return ' + body.slice(0, body.indexOf('\n}\n') + 2))();
+  const ids = Object.values(contract.factors).flatMap((f) => f.components.map((c) => c.id));
+  let seed = 7;
+  for (const factorId of ['momentum', 'risk', 'quality', 'growth', 'value', 'profitability']) {
+    for (let k = 0; k < 400; k++) {
+      const comps = ids.map((id) => { seed = (seed * 16807) % 2147483647; return { id, state: seed % 3 ? 'AVAILABLE' : 'UNAVAILABLE' }; });
+      assert.equal(EQ.mandatoryUnmet(factorId, comps), usMandatory(factorId, comps), factorId);
+    }
+  }
+  const noWinsor = [...src.matchAll(/id: "(\w+)"[^\n]*noWinsor: true/g), ...src.matchAll(/(\w+): \{ label: "[^"]*"[^\n]*noWinsor: true/g)].map((m) => m[1]).sort();
+  assert.deepEqual(EQ.NO_WINSOR.slice().sort(), noWinsor);
+  const lowerTemplates = [...src.slice(src.indexOf('const TEMPLATE_LABELS'), src.indexOf('const TEMPLATE_GATES')).matchAll(/(\w+): \{ label: "[^"]*", direction: "lower"/g)].map((m) => m[1]);
+  assert.deepEqual(Object.keys(EQ.TEMPLATE_DIRECTION), lowerTemplates);
+  assert.deepEqual(EQ.MARKET_CAP_DEPENDENT, FI.MARKET_CAP_DEPENDENT_RAWS);
+  const usTemplateMandatory = src.slice(src.indexOf('const TEMPLATE_MANDATORY'), src.indexOf('/* Die Vorlagen entstehen'));
+  for (const [tpl, rules] of Object.entries(EQ.TEMPLATE_MANDATORY)) {
+    assert.ok(usTemplateMandatory.includes(tpl + ': {'), tpl);
+    for (const [factorId, fn] of Object.entries(rules)) {
+      const needed = [...String(fn).matchAll(/has\("(\w+)"\)/g)].map((m) => m[1]);
+      const usBlock = usTemplateMandatory.slice(usTemplateMandatory.indexOf(tpl + ': {'));
+      const usLine = usBlock.slice(usBlock.indexOf(factorId + ':'), usBlock.indexOf('\n', usBlock.indexOf(factorId + ':') + factorId.length + 40));
+      for (const id of needed) assert.ok(usLine.includes('has("' + id + '")'), tpl + ':' + factorId + ':' + id);
+    }
+  }
+});
+
+test('EQ-11 Fundamentalfaktoren in der Grundgesamtheit EUROPE: generisch ab 200 Titeln, Vorlagen eigene Kohorte, Revisions gesperrt', () => {
+  const records = Array.from({ length: 240 }, (_, k) => {
+    const tpl = k < 30 ? 'Financials' : 'Standard';
+    const doc = Doc.toConsumerDoc(projection({ template: tpl, scale: 1 + k / 10 }), '2026-12-18');
+    // Unterschiedliche Rohwerte je Titel: Eigenkapital und Ertrag variieren.
+    doc.annual.stockholders_equity[0][3] = 500 + k * 3;
+    doc.ttm.net_income.v = 50 + (k * 37) % 113;
+    const f = FI.compute(doc, '2026-12-18', null);
+    f.marketCap = null; f.marketCapReason = 'NO_PIT_SHARE_COUNT';
+    return { securityId: 'eu' + k, fundamentals: f, template: Doc.templateFor(tpl) };
+  }).concat([{ securityId: 'none', fundamentals: null, template: null }]);
+  const out = EQ.rankFundamentals(records, contract);
+  const generic = out[100], bank = out[0], none = out.at(-1);
+  assert.equal(generic.quality.state, 'AVAILABLE');
+  assert.equal(generic.growth.state, 'AVAILABLE');
+  assert.equal(generic.profitability.state, 'UNAVAILABLE');
+  assert.equal(generic.profitability.reason, 'INSUFFICIENT_WEIGHTED_COVERAGE', 'ohne TTM-Betriebsergebnis 45 %');
+  assert.equal(generic.profitability.availableWeight, 0.45);
+  assert.equal(generic.value.components.find((c) => c.id === 'fcfYield').reason, 'NO_PIT_SHARE_COUNT');
+  assert.equal(generic.revisions.reason, 'BLOCKED_EXTERNAL');
+  assert.ok(generic.quality.band && Number.isFinite(generic.quality.position));
+  // Bank: Vorlage, eigene Kohorte von 30 Titeln -> unter dem Vertragsminimum 200, kein Perzentil.
+  assert.equal(bank.quality.template, 'BALANCE_SHEET_FINANCIAL');
+  assert.equal(bank.quality.components.find((c) => c.id === 'equityToAssets').reason, 'POPULATION_TOO_SMALL');
+  assert.equal(bank.growth.template, null, 'Wachstum bleibt generisch');
+  assert.equal(bank.growth.state, 'AVAILABLE');
+  assert.equal(none.quality.reason, 'FUNDAMENTALS_UNAVAILABLE');
+  // Bankwerte stehen nicht in der generischen Grundgesamtheit (Qualitaet): 210 generische Titel.
+  const genericEquity = out.filter((o) => o.quality.template === null && o.quality.components.find((c) => c.id === 'equityToAssets').state === 'AVAILABLE');
+  assert.equal(genericEquity.length, 210);
 });
