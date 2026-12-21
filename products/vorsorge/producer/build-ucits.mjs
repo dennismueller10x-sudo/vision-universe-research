@@ -162,6 +162,32 @@ function risiko(series) {
   return { vol: r2(sd * Math.sqrt(252) * 100), mdd: r2(mdd * 100), jahre: r2((end - Date.parse(w[0][0])) / (365.25 * 864e5)) };
 }
 
+/** Risikoklasse nach der PRIIPs-Methode (Delegierte VO (EU) 2017/653, Anhang II: Marktrisikoklasse aus der
+    Volatilitaet, VEV-Grenzen 0,5 / 5 / 12 / 20 / 30 / 80 %), wenn der Anbieter kein SRI liefert (Owner 21.12.2026:
+    840 ETFs ohne Risikoklasse duerfen nicht einfach wegfallen). Aus bis zu 5 Jahren Kursverlauf, mindestens 1 Jahr.
+    Nur Marktrisiko; Kreditrisiko (bei OGAW meist Klasse 1) bleibt unberuecksichtigt. Kennzeichnung „berechnet“. */
+export const VEV_GRENZEN = [0.5, 5, 12, 20, 30, 80];
+export function sriSchaetzung(series) {
+  if (!series?.length) return null;
+  const s = series.filter(([d, v]) => d && v > 0).sort((a, b) => (a[0] < b[0] ? -1 : 1));
+  if (s.length < 40) return null;
+  const end = Date.parse(s.at(-1)[0]);
+  const w = s.filter(([d]) => Date.parse(d) >= end - 5 * 365.25 * 864e5);
+  const jahre = (end - Date.parse(w[0][0])) / (365.25 * 864e5);
+  if (jahre < 1 || w.length < 40) return null;
+  const rets = [];
+  for (let i = 1; i < w.length; i++) { const r = Math.log(w[i][1] / w[i - 1][1]); if (Math.abs(r) < 0.3) rets.push(r); }
+  if (rets.length < 30) return null;
+  const m = rets.reduce((a, b) => a + b, 0) / rets.length;
+  const sd = Math.sqrt(rets.reduce((a, b) => a + (b - m) ** 2, 0) / (rets.length - 1));
+  const vol = sd * Math.sqrt(rets.length / jahre) * 100;
+  const k = 1 + VEV_GRENZEN.filter((g) => vol >= g).length;
+  return { k, vol: r2(vol), jahre: r2(jahre) };
+}
+/** Altersvorsorgedepot (hoechstens Klasse 5) aus der berechneten Klasse: nur mit Abstand zur Grenze 30 %, sonst offen. */
+const HEBEL_KRYPTO = /\b(2x|3x|4x|5x|leveraged|levered|inverse|short|daily|bitcoin|ethereum|crypto|krypto)\b/i;
+export const avAusSchaetzung = (e, name) => (!e ? null : e.vol >= 33 ? false : HEBEL_KRYPTO.test(String(name || "")) ? null : e.vol < 27 ? true : null);
+
 async function main() {
   if (!args.out || !args.universe) throw Error("--universe und --out noetig");
   const uni = J(args.universe);
@@ -286,6 +312,9 @@ async function main() {
     if (ix && (!ixPhys.has(ix) || ixPhys.get(ix)[1] < vol)) ixPhys.set(ix, [u.isin, vol]);
   }
 
+  // Offizielle Risikoklasse einer Schwester-Anteilsklasse desselben Fonds (gleicher Name ohne Klassen-/Waehrungszusatz).
+  const sriKlasse = new Map();
+  for (const [, f] of fonds) if (f.sri != null && f.name) { const k = nameKey(f.name); if (k && !sriKlasse.has(k)) sriKlasse.set(k, f.sri); }
   for (const u of universe) {
     const f = fonds.get(u.isin) || null;
     let lx = lsx[u.isin] && lsx[u.isin].perf ? lsx[u.isin] : null;
@@ -318,10 +347,20 @@ async function main() {
     const serie = navOk && navs[u.isin]?.reihe?.length ? packWeekly(navs[u.isin].reihe) : lx?.reihe?.length ? packWeekly(lx.reihe) : null;
     const ri = navOk ? risiko(navs[u.isin]?.reihe) : null;
     const vol = f ? eur(f.fondsvolumen, f.waehrung) : null;
+    // Risikoklasse: offiziell (KID/EPT) > Schwester-Anteilsklasse (offiziell) > berechnet nach PRIIPs aus dem Kursverlauf.
+    let sx = null, sq = null, avx = null;
+    if (f?.sri == null) {
+      const kl = sriKlasse.get(nameKey(f?.name || u.name));
+      if (kl != null) { sx = kl; sq = "klasse"; avx = kl <= 5; }
+      else {
+        const e = sriSchaetzung(navOk && navs[u.isin]?.reihe?.length ? navs[u.isin].reihe : lx?.reihe);
+        if (e) { sx = e.k; sq = "kurs:" + e.vol; avx = avAusSchaetzung(e, f?.name || u.name); }
+      }
+    }
     const row = {
       i: u.isin, wkn: lx?.wkn || null, n: name, e: eid, el: elabel, w: f?.waehrung || u.waehrung || null,
-      t: r2(f?.ter ?? null), lk: r2(f?.laufendeKosten ?? null), tk: r2(f?.transaktionskosten ?? null), s: f?.sri ?? null,
-      av: f ? (f.avdGeeignet ?? (f.sri != null ? f.sri <= 5 : null)) : null,
+      t: r2(f?.ter ?? f?.laufendeKosten ?? null), lk: r2(f?.laufendeKosten ?? null), tk: r2(f?.transaktionskosten ?? null), s: f?.sri ?? null,
+      av: (f ? (f.avdGeeignet ?? (f.sri != null ? f.sri <= 5 : null)) : null) ?? avx, sx, sq,
       v: vol ? Math.round(vol / 1e6) : null, ev: f?.ertragsverwendung === "ausschuettend" ? "A" : f?.ertragsverwendung === "thesaurierend" ? "T" : evAusName(name),
       sw: f?.swap ?? null, rp: f?.replikation || null, au: f?.auflage || null,
       tr: !!u.lsx, sc: !!(u.gettex || u.xetra), xe: !!u.xetra, tg: !!u.tradegate, us: !EU_SITZ.test(u.isin),
@@ -339,6 +378,18 @@ async function main() {
       hstand: A?.stand || null, rest: A?.rest ?? null, fx: A?.fx || null, mu: A?.mu || null, top10: A?.top10 ?? null, la: A?.la || null, se: A?.se || null, kl: A?.kl || null,
       lsxName: lx?.name || null, esma: u.nurAnbieter ? null : { name: u.name, cfi: u.cfi, lei: u.lei },
     };
+  }
+  // Dritte Stufe: weder offiziell noch Schwesterklasse noch Kursverlauf -> Median der offiziellen Klassen anderer ETFs
+  // auf denselben Index (mindestens drei). Fondssitz Schweiz: kein OGAW, fuers Altersvorsorgedepot nicht zugelassen.
+  const ixSri = {};
+  for (const r of rows) if (r.s != null && r.ix) (ixSri[r.ix] ||= []).push(r.s);
+  for (const r of rows) {
+    if (/^CH/.test(r.i)) { r.av = false; r.sq = r.sq || "sitz:CH"; }
+    if (r.s != null || r.sx != null || !r.ix) continue;
+    const l = (ixSri[r.ix] || []).slice().sort((a, b) => a - b);
+    if (l.length < 3) continue;
+    r.sx = l[Math.floor(l.length / 2)]; r.sq = "index";
+    if (r.av == null && !/\b(2x|3x|leveraged|inverse|short|daily)\b/i.test(r.n || "")) r.av = r.sx <= 5;
   }
 
   /* Gruppen: gleicher Index, Themen */
@@ -397,7 +448,7 @@ async function main() {
   const out = resolve(args.out);
   if (existsSync(join(out, "d"))) rmSync(join(out, "d"), { recursive: true });
   mkdirSync(join(out, "d"), { recursive: true });
-  const FIELDS = ["i", "wkn", "n", "e", "el", "w", "t", "lk", "tk", "s", "av", "v", "ev", "sw", "rp", "au", "tr", "sc", "xe", "tg", "us", "ix", "kl", "re", "th", "sti", "p", "pa5", "ps", "q", "qc", "fc", "hn", "kgv", "sib", "d"];
+  const FIELDS = ["i", "wkn", "n", "e", "el", "w", "t", "lk", "tk", "s", "av", "sx", "sq", "v", "ev", "sw", "rp", "au", "tr", "sc", "xe", "tg", "us", "ix", "kl", "re", "th", "sti", "p", "pa5", "ps", "q", "qc", "fc", "hn", "kgv", "sib", "d"];
   const stand = uni.stand;
   const count = (fn) => rows.filter(fn).length;
   const meta = {
