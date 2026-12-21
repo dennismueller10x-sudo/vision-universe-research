@@ -108,7 +108,7 @@ test('Insights and Portfolios carry the dock: News leads to a page with the glob
 test('product tabs: former dock places first, then the remaining entries of the menu group, each destination once', () => {
   const labels = id => Array.from(tabEntries(PRODUCTS.find(p => p.id === id)), e => e.label);
   assert.deepEqual(labels('discover'), ['Discover','Swipen','Themen','Strategien','Suchen','Märkte','Watchlist','Alle Reihen']);
-  assert.deepEqual(labels('quant'), ['Quant','Screener','Anlagestile','Aktien','Meldungen','Rangliste','Forschung','Methodik','Technische Lagen','Fundamentaldaten']);
+  assert.deepEqual(labels('quant'), ['Quant','Screener','Anlagestile','Aktien','Meldungen','Rangliste','Quant Europa','Forschung','Methodik','Technische Lagen','Fundamentaldaten']);
   assert.deepEqual(labels('technical'), ['Technical','Screener','Chart','Muster','Ideen','Vorlagen','Gespeichert','Lernen']);
   assert.deepEqual(labels('fundamental'), ['Fundamental','Ranglisten','Branchen','Methodik','Suchen']);
   assert.deepEqual(labels('supertrader'), ['Supertrader','Methoden','Treffer','Forschung','Quellen']);
