@@ -58,7 +58,9 @@
     var m = EU_TICKER.exec(s.toUpperCase());
     if (!m || !SUFFIX_MIC[m[2]]) return null;
     var t = m[1] + "." + m[2];
-    return { securityId: "ref_" + t.replace(/[^A-Z0-9]/g, "_") + "_" + SUFFIX_MIC[m[2]], ticker: t };
+    /* Europa-Listing-ID (Schema der Europa-Veroeffentlichung, scripts/technical/lib/ti-europe.mjs): Kuerzel und Boerse; core/identity.js
+       bildet nur US-IDs aus Kuerzeln. Ob es das Listing gibt, entscheidet load() an den veroeffentlichten Daten. */
+    return { securityId: ["ref", t.replace(/[^A-Z0-9]/g, "_"), SUFFIX_MIC[m[2]]].join("_"), ticker: t };
   }
   /** Ist der Adressteil eine Europa-Adresse? (aktie/app.js fragt vor der US-Normalisierung, die SAP.DE sonst zu SAP-DE machte.) */
   function isEuropeRoute(raw) { return !!resolve(raw); }
