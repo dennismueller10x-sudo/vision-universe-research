@@ -30,7 +30,7 @@
   root.VUCore.EuropeStockBrief = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';
-  var VERSION = 'europe-stock-brief-1.2.0';
+  var VERSION = 'europe-stock-brief-1.3.0';  /* 1.3.0: daxReturns (eine DAX-Rendite fuer Reports und Aktienvergleich) */
   var DE_INDEXES = ['DAX', 'MDAX', 'SDAX', 'TecDAX'];
   /* Nationale Leitindizes; deutsche Werte (DAX-Familie oder Sitz DE) vergleichen mit dem DAX. */
   var LEADING = ['DAX', 'SMI', 'CAC 40', 'AEX', 'FTSEMIB', 'FTSE 100', 'IBEX 35', 'BEL 20', 'ATX', 'OMXS30', 'OMXC25', 'OMXH25', 'OBX', 'PSI', 'ISEQ 20', 'EURO STOXX 50'];
@@ -128,15 +128,29 @@
    * @param {Array} points Schlüsse der Aktie (aufsteigend, Euro), @param {object} daxDoc dax.json, @param {object} Detail VUDiscover.EuropeDetail
    * @returns {object|null} null, wenn Reihe, Proxy oder Rechenfunktion fehlt
    */
+  /**
+   * Renditen des DAX-Proxys bis einschließlich `last` (JJJJ-MM-TT), in Prozentpunkten: metricsFromCloses auf dax.json, dieselbe
+   * Stichtagsregel wie die Aktienseite. Eine Zahl für den Aktienvergleich (daxComparison) und für Reports (Vergleich der Treffer).
+   * @returns {object|null} {asOf, r1m, r3m, r6m, r1y} oder null, wenn Proxy oder Rechenfunktion fehlt
+   */
+  function daxReturns(daxDoc, Detail, last) {
+    if (!Detail || typeof Detail.metricsFromCloses !== 'function') return null;
+    if (!daxDoc || daxDoc.benchmark !== 'DAX' || !Array.isArray(daxDoc.points) || !daxDoc.points.length) return null;
+    var upTo = last ? String(last).slice(0, 10) : null, pts = upTo ? daxDoc.points.filter(function (p) { return p[0] <= upTo; }) : daxDoc.points;
+    if (pts.length < 2) return null;
+    var own = Detail.metricsFromCloses(pts).metrics;
+    var pct = function (k) { return num(own[k]) === null ? null : r2(own[k] * 100); };
+    return { asOf: pts[pts.length - 1][0], r1m: pct('return1M'), r3m: pct('return3M'), r6m: pct('return6M'), r1y: pct('return12M') };
+  }
   function daxComparison(points, daxDoc, Detail) {
     if (!Detail || typeof Detail.benchmarkComparison !== 'function' || typeof Detail.metricsFromCloses !== 'function') return null;
     if (!daxDoc || daxDoc.benchmark !== 'DAX' || !Array.isArray(daxDoc.points) || !daxDoc.points.length || !Array.isArray(points) || points.length < 2) return null;
     var last = String(points[points.length - 1][0]).slice(0, 10);
     var cmp = Detail.benchmarkComparison(points, daxDoc.points);
-    var own = Detail.metricsFromCloses(daxDoc.points.filter(function (p) { return p[0] <= last; })).metrics;
+    var own = daxReturns(daxDoc, Detail, last) || {};
     var rel = function (k) { return num(cmp.metrics[k]) === null ? null : r2((Math.exp(cmp.metrics[k]) - 1) * 100); };
-    var pct = function (k) { return num(own[k]) === null ? null : r2(own[k] * 100); };
-    return { asOf: daxDoc.to || null, r1m: pct('return1M'), r3m: pct('return3M'), r6m: pct('return6M'), r1y: pct('return12M'),
+    var pct = function (k) { return num(own[k]); };
+    return { asOf: daxDoc.to || null, r1m: pct('r1m'), r3m: pct('r3m'), r6m: pct('r6m'), r1y: pct('r1y'),
       rel1m: rel('relativeStrength1M'), rel3m: rel('relativeStrength3M'), rel6m: rel('relativeStrength6M'), rel1y: rel('relativeStrength12M'),
       beta1y: num(cmp.metrics.beta1Y) };
   }
@@ -264,5 +278,5 @@
   }
 
   return { VERSION: VERSION, MISSING_TEXT: MISSING_TEXT, VENUE: VENUE, venue: venue, LEADING: LEADING, fold: fold, indexRows: indexRows, resolve: resolve, referenceIndex: referenceIndex,
-    reference: reference, daxComparison: daxComparison, daxReference: daxReference, DAX_PROXY: DAX_PROXY, fundamentals: fundamentals, brief: brief, sentences: sentences, money: money, pp: pp, share: share, dateDe: dateDe, shortName: shortName };
+    reference: reference, daxReturns: daxReturns, daxComparison: daxComparison, daxReference: daxReference, DAX_PROXY: DAX_PROXY, fundamentals: fundamentals, brief: brief, sentences: sentences, money: money, pp: pp, share: share, dateDe: dateDe, shortName: shortName };
 });

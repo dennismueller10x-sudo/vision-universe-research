@@ -46,9 +46,9 @@ test("Perspektiven · Elliott-Profiansicht aktiviert „Wellen“ (/elliott/#/<T
   assert.match(w, /href="\/elliott\/#\/NVDA"/);
 });
 
-test("Kacheln · Europa: Discover, Technical, Technik, Elliott und Fundamental verlinkt (Owner 20.12.2026), die anderen erklaeren die Region", () => {
+test("Kacheln · Europa: Discover, Quant, Technical, Technik, Elliott und Fundamental verlinkt (Owner 20.12.2026), die anderen erklaeren die Region", () => {
   const ctx = SC.parse("/discover/#/s/EUROPE/ref_SAP_DE_XETR").ctx;
-  const h = NAV.html(ctx, SC.availability(ctx, { schema: SC.SCHEMA, modules: { discover: { EUROPE: ["ref_SAP_DE_XETR"] }, technical: { EUROPE: ["ref_SAP_DE_XETR"] }, fundamental: { EUROPE: ["ref_SAP_DE_XETR"] } } }), "discover");
+  const h = NAV.html(ctx, SC.availability(ctx, { schema: SC.SCHEMA, modules: { discover: { EUROPE: ["ref_SAP_DE_XETR"] }, technical: { EUROPE: ["ref_SAP_DE_XETR"] }, fundamental: { EUROPE: ["ref_SAP_DE_XETR"] }, quant: { EUROPE: ["ref_SAP_DE_XETR"] } } }), "discover");
   const c = chips(h), by = (m) => c.find((a) => a.includes('data-module="' + m + '"'));
   assert.match(by("discover"), /href="\/discover\/#\/s\/EUROPE\/ref_SAP_DE_XETR"/);
   assert.match(by("technical"), /href="\/technical\/#\/chart\/EUROPE\/ref_SAP_DE_XETR"/);
@@ -56,8 +56,13 @@ test("Kacheln · Europa: Discover, Technical, Technik, Elliott und Fundamental v
   if (by("elliott")) assert.match(by("elliott"), /href="\/elliott\/#\/EUROPE\/ref_SAP_DE_XETR\?ansicht=profi"/);
   /* Fundamental Europa (Geschaeftszahlen aus Fiscal.ai, Owner 20.12.2026). */
   assert.match(by("fundamental"), /href="\/fundamental\/#\/ref_SAP_DE_XETR"/);
-  for (const m of ["quant", "supertrader", "hedgefonds"]) { const a = by(m); assert.ok(a, m); assert.doesNotMatch(a, /href=/); assert.match(a, /aria-disabled="true"/); }
-  assert.match(h, /europäisches Listing – Quant analysiert derzeit nur US-Aktien/);
+  /* Quant Europa (core/stock-context.js 1.5.0): Link nur fuer Titel im Manifest (quant.EUROPE). */
+  assert.match(by("quant"), /href="\/quant\/europa\/#\/ref_SAP_DE_XETR"/);
+  for (const m of ["supertrader", "hedgefonds"]) { const a = by(m); assert.ok(a, m); assert.doesNotMatch(a, /href=/); assert.match(a, /aria-disabled="true"/); }
+  assert.match(h, /europäisches Listing – Supertrader analysiert derzeit nur US-Aktien/);
+  const notIn = NAV.html(ctx, SC.availability(ctx, { schema: SC.SCHEMA, modules: { discover: { EUROPE: ["ref_SAP_DE_XETR"] }, quant: { EUROPE: ["ref_MRK_DE_XETR"] } } }), "discover");
+  const q = chips(notIn).find((a) => a.includes('data-module="quant"'));
+  assert.doesNotMatch(q, /href=/, "nicht im Quant-Manifest: kein Link"); assert.match(q, /data-state="unavailable"/);
   assert.doesNotMatch(h, /<script|javascript:/i);
 });
 

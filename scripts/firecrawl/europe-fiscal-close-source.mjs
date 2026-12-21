@@ -37,7 +37,12 @@
  *   node scripts/firecrawl/europe-fiscal-close-source.mjs due-marketstack         # Fiscal-Titel fuer die Marketstack-Pruefung
  *   FIRECRAWL_API_KEY=... node scripts/firecrawl/europe-fiscal-close-source.mjs admission --budget=10 [--isins=...]
  *   FIRECRAWL_API_KEY=... node scripts/firecrawl/europe-fiscal-close-source.mjs refresh --budget=10 --monthly-cap=300
- * Optionen: --out=DIR (Standard discover/data/europe), --root=DIR, --now=ISO, --dry-run, --report=DATEI
+ *   node scripts/firecrawl/europe-fiscal-close-source.mjs --record-failed=DATEI --run-id=N   # Credits eines gescheiterten Laufs buchen
+ * Optionen: --out=DIR (Standard discover/data/europe), --root=DIR, --now=ISO, --dry-run, --report=DATEI, --ledger-out=DATEI
+ *
+ * Credit-Buchfuehrung wie europe-close-fill.mjs: ein Lauf, der nach Abrufen scheitert, schreibt seine Credits mit
+ * --ledger-out in eine Datei; der Workflow traegt sie mit --record-failed nach (nur manifest.fiscalSource.creditsByMonth,
+ * je Lauf-Nummer einmal). So bleibt der gemeinsame Monatsdeckel auch nach einem gescheiterten Lauf richtig.
  */
 import { readFileSync, existsSync } from "node:fs";
 import { readFile, writeFile } from "node:fs/promises";
@@ -55,6 +60,7 @@ import { checkRights, KEYS_REL } from "./europe-fundamentals.mjs";
 const require = createRequire(import.meta.url);
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const Calendar = require("../../core/europe-exchange-calendar.js");
+const Isolation = require("../../core/europe-publication-isolation.js");
 
 export const OUT_REL = "discover/data/europe";
 export const POLICY = Object.freeze({
@@ -162,8 +168,41 @@ export function fiscalPreflight({ baseline, members, now }) {
   return { abort: null, calendar };
 }
 
-/** Lauf. call(companyKey) -> {body}|{error}|{skipped}; ledger {used,budget,fatal}. Bericht nur mit Zaehlungen. */
-export async function run({ root = ROOT, out, mode, call, ledger, now = new Date().toISOString(), monthlyCap = POLICY.monthlyCap, isins = null, dryRun = false, membersPath, log = () => {} }) {
+/** Lauf. call(companyKey) -> {body}|{error}|{skipped}; ledger {used,budget,fatal}. Bericht nur mit Zaehlungen.
+ *  Scheitert der Lauf, traegt der Fehler e.ledger (Zeit, Modus, Credits, Aufrufe, Grund) fuer --ledger-out. */
+export async function run(opts) {
+  const { ledger, now = new Date().toISOString(), mode } = opts;
+  try { return await runSource(opts); }
+  catch (e) {
+    e.ledger = { at: now, mode: String(mode || ""), credits: ledger?.used || 0, calls: ledger?.calls || 0, failure: String(e.message).slice(0, 200) };
+    throw e;
+  }
+}
+
+/** Nachtrag der Credits eines gescheiterten Laufs in manifest.fiscalSource.creditsByMonth (Erzeuger, nur das Manifest).
+ *  Je Lauf-Nummer hoechstens einmal (recordedFailedRuns); 0 Credits buchen nichts. */
+export async function recordFailedRun({ root = ROOT, out, entry }) {
+  if (!out) throw Error("EXPLICIT_OUTPUT_REQUIRED");
+  if (!entry || !/^\d+$/.test(String(entry.runId || "")) || !Number.isSafeInteger(entry.credits) || entry.credits < 0 || !Number.isFinite(Date.parse(entry.at))) throw Error("INVALID_FAILED_RUN_ENTRY");
+  const output = resolve(out);
+  if (output.startsWith(resolve(root) + "/") && output !== resolve(root, OUT_REL)) throw Error("OWNED_OUTPUT_PATH_REQUIRED");
+  const baseline = await loadBaseline(root, output), manifest = structuredClone(baseline.manifest);
+  const fs = manifest.fiscalSource || (manifest.fiscalSource = { kind: "FISCAL_CLOSE_SOURCE", version: POLICY.version, provider: POLICY.provider });
+  const recorded = fs.recordedFailedRuns || [];
+  if (recorded.includes(String(entry.runId)) || !entry.credits) return { recorded: false, credits: entry.credits };
+  const month = new Date(entry.at).toISOString().slice(0, 7);
+  const row = { at: new Date(entry.at).toISOString(), mode: String(entry.mode || ""), credits: entry.credits, failed: true, runId: String(entry.runId), failure: String(entry.failure || "").slice(0, 200) };
+  fs.creditsByMonth = { ...(fs.creditsByMonth || {}), [month]: ((fs.creditsByMonth || {})[month] || 0) + entry.credits };
+  fs.recordedFailedRuns = [...recorded, row.runId];
+  fs.runs = [...(fs.runs || []), row].sort((a, b) => a.at.localeCompare(b.at)).slice(-30);
+  Isolation.verify(manifest, baseline.catalog, sha);
+  const bytes = JSON.stringify(manifest) + "\n";
+  if (bytes.includes("FIRECRAWL_API_KEY") || bytes.includes("/workspace/")) throw Error("PRIVATE_EVIDENCE_DISCLOSURE");
+  await writeFile(join(output, "manifest.json"), bytes);
+  return { recorded: true, month, credits: entry.credits, monthTotal: fs.creditsByMonth[month] };
+}
+
+async function runSource({ root = ROOT, out, mode, call, ledger, now = new Date().toISOString(), monthlyCap = POLICY.monthlyCap, isins = null, dryRun = false, membersPath, log = () => {} }) {
   if (!out) throw Error("EXPLICIT_OUTPUT_REQUIRED");
   if (!["admission", "refresh"].includes(mode)) throw Error("MODE_ADMISSION_OR_REFRESH");
   checkRights(root);
@@ -259,6 +298,14 @@ function arg(name, def) { const a = process.argv.find((x) => x.startsWith(`--${n
 async function main() {
   const cmd = process.argv[2];
   const root = resolve(arg("root", ROOT)), out = resolve(arg("out", join(root, OUT_REL))), now = arg("now", new Date().toISOString());
+  if (arg("record-failed")) {
+    // Nachtrag der Credits eines gescheiterten Laufs (Datei von --ledger-out); fehlt die Datei, gab es nichts zu buchen.
+    if (!existsSync(resolve(arg("record-failed")))) { console.log("Kein Credit-Nachtrag (keine Ledger-Datei)"); return; }
+    const entry = { ...JSON.parse(readFileSync(resolve(arg("record-failed")), "utf8")), runId: arg("run-id") };
+    const r = await recordFailedRun({ root, out, entry });
+    console.log(r.recorded ? `Fiscal-Credits nachgetragen: ${r.credits} (Monat ${r.month} jetzt ${r.monthTotal})` : "Kein Credit-Nachtrag (schon gebucht oder 0 Credits)");
+    return;
+  }
   if (cmd === "missing" || cmd === "due-marketstack") {
     const baseline = await loadBaseline(root, out);
     const list = cmd === "missing" ? missingIndexMembers(JSON.parse(await readFile(join(root, MEMBERS_PATH), "utf8")), baseline.catalog)
@@ -285,7 +332,13 @@ async function main() {
       return r;
     };
   }
-  const rep = await run({ root, out, mode: cmd, call, ledger, now, monthlyCap, isins, dryRun, log: (s) => console.log(s) });
+  let rep;
+  try { rep = await run({ root, out, mode: cmd, call, ledger, now, monthlyCap, isins, dryRun, log: (s) => console.log(s) }); }
+  catch (e) {
+    if (e.ledger && arg("ledger-out") && e.ledger.credits > 0) await writeFile(resolve(arg("ledger-out")), JSON.stringify(e.ledger) + "\n");
+    if (e.ledger) console.error(`Abbruch nach ${e.ledger.credits} Credits: ${e.ledger.failure}`);
+    throw e;
+  }
   if (dryRun) {
     console.log(`Plan: ${rep.planned} Titel (schon aktuell ${rep.upToDate}), hoechstens ${Math.min(rep.planned, rep.budget)} Credits (Budget ${rep.budget}, Monat bisher ${rep.monthSpentBefore}).`);
     if (rep.preflight.calendar) console.log(`Vorpruefung ohne Anbieter: bestanden (XETR-Kalender ${rep.preflight.calendar}).`);

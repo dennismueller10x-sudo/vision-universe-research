@@ -8,6 +8,8 @@
      discover US      stock-index/US_REAL.json  UND  stocks/US_REAL/<SYM>.json   (discover/app.js laedt beides)
      discover EUROPE  europe/catalog.json       UND  europe/manifest.json#series  (Detail = Katalog + Kursreihe)
      quant            product/universe-list-v1.json.gz entries[].s               (Aktienliste der Quant-Seite)
+     quant EUROPE     product/europe-quant-v1.json rows[] mit eligible=true      (Quant Europa /quant/europa/#/<securityId>:
+                      Momentum und Risiko; nicht bewertete Titel zeigt die Seite nur mit Grund, sie gelten nicht als verfuegbar)
      technik/elliott  technical-intelligence/v3/index.json.gz rows[].t           (Chartbild /elliott/#/<T>)
      technik/elliott EUROPE  technical-intelligence/v3/europe/index.json rows[].t  (Chartbild /elliott/#/EUROPE/<securityId>)
      technical        technical/data/screener-v1.json cols.s                      (Chart Studio /technical/#/chart/<T>)
@@ -57,6 +59,10 @@ export function collectEvidence(root){
  tryModule('quant.US',()=>{
   const list=readJson(root,'quant/data/product/universe-list-v1.json.gz');if(!list||!Array.isArray(list.entries))throw Error('QUANT_LIST_MISSING');
   put('quant','US',list.entries.map(e=>e.s).filter(s=>valid(()=>SC.fromUs(s))));
+ });
+ tryModule('quant.EUROPE',()=>{
+  const doc=readJson(root,'quant/data/product/europe-quant-v1.json');if(!doc||doc.schema!=='vu-europe-quant-1'||!Array.isArray(doc.rows))throw Error('QUANT_EUROPE_MISSING');
+  put('quant','EUROPE',doc.rows.filter(r=>r&&r.eligible===true&&valid(()=>SC.fromEurope({securityId:r.securityId,ticker:r.ticker}))).map(r=>r.securityId));
  });
  tryModule('technik.US',()=>{
   const idx=readJson(root,'quant/data/technical-intelligence/v3/index.json.gz');if(!idx||!Array.isArray(idx.rows))throw Error('TECHNICAL_INDEX_MISSING');

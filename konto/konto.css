@@ -129,6 +129,9 @@ ul.ka-hint li[data-ok=true]{color:var(--vu-accent-text)}
 .wl-chip[data-tone=warn]{border-color:var(--vu-warn);color:var(--vu-warn);background:transparent}
 .wl-chip[data-tone=down]{border-color:var(--vu-down);color:var(--vu-down);background:transparent}
 .wl-chip[data-tone=muted]{color:var(--vu-muted);background:transparent}
+/* Europa: Module, die den Titel führen, als Verweis-Chip (konto/watchlist.js#europeModuleLinks). */
+.wl-chip.wl-mod{text-decoration:none;color:var(--vu-accent-text);border-color:var(--vu-accent-soft)}
+.wl-chip.wl-mod:hover,.wl-chip.wl-mod:focus-visible{background:var(--vu-accent-soft)}
 .wl-legacy{margin-bottom:var(--vu-space-3)}
 .wl-add{position:relative;display:grid;gap:6px;margin-bottom:12px}
 .wl-results{position:absolute;z-index:5;top:100%;left:0;right:0;margin-top:4px;display:grid;border-radius:16px;overflow:hidden;

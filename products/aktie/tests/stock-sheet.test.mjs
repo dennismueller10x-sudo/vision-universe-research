@@ -264,7 +264,18 @@ test("AK-EU · Europa-Phase 1 (Owner 20.12.2026): Vorschau aus der Discover-Kurs
   const h = SK.html.europe(v);
   assert.match(h, /href="\/discover\/#\/s\/EUROPE\/ref_SAP_DE_XETR" data-vsk-open/);
   assert.match(h, /\/discover\/logos\/files\/SAP\.DE\.png/); assert.match(h, /€/);
-  assert.doesNotMatch(h, /data-vsk-heart|In diesen Modulen|Vergleichen/, "keine Merkliste und keine Modul-Pillen für Europa (noch nicht routbar)");
+  assert.doesNotMatch(h, /data-vsk-heart|In diesen Modulen|Vergleichen/, "keine Merkliste; ohne Verfügbarkeits-Ausschnitt keine Modul-Pillen");
+  /* Modul-Pillen nur aus dem Verfügbarkeits-Manifest (scripts/core/stock-availability.mjs): belegte Module mit Ziel, Supertrader nie. */
+  require(join(ROOT, "core/identity.js")); const SC = require(join(ROOT, "core/stock-context.js"));
+  const manifest = { schema: SC.SCHEMA, modules: { quant: { EUROPE: ["ref_SAP_DE_XETR"] }, technical: { EUROPE: ["ref_SAP_DE_XETR"] }, technik: { EUROPE: ["ref_SAP_DE_XETR"] },
+    elliott: { EUROPE: ["ref_SAP_DE_XETR"] }, fundamental: { EUROPE: [] }, supertrader: { US: ["AAPL"] } } };
+  const pills = SK.model.europePills("ref_SAP_DE_XETR", manifest);
+  assert.deepEqual(pills.map((p) => p.module), ["quant", "technical", "technik", "elliott"]);
+  assert.equal(pills[0].href, "/quant/europa/#/ref_SAP_DE_XETR");
+  assert.deepEqual(SK.model.europePills("ref_SAP_DE_XETR", null), [], "ohne Ausschnitt nichts behaupten");
+  const hp = SK.html.europe(Object.assign({}, v, { pills }));
+  assert.match(hp, /In diesen Modulen/); assert.match(hp, /href="\/elliott\/#\/EUROPE\/ref_SAP_DE_XETR\?ansicht=profi"/);
+  assert.doesNotMatch(hp, /supertrader|Fundamental/);
   // Ein ungeklärter Kurssprung über eine Lücke: keine Veränderung über diesen Zeitraum (europe-detail.js#gapJumps)
   const jump = pts.map((p, i) => [p[0], i > 200 ? p[1] * 3 : p[1]]); jump.splice(195, 6);
   const w = SK.model.summarizeEurope({ securityId: "ref_SAP_DE_XETR", series: { currency: "EUR", points: jump }, detail: D, exchanges: E });

@@ -88,6 +88,24 @@
       var c = column(fieldId); if (!c) return 0;
       var k = 0; for (var j = 0; j < n; j++) if (c[j] !== null && c[j] !== undefined) k++; return k;
     };
+    /* Geldspalten (unit usd) im Vergleich: US-Zeilen stehen in US-Dollar, Europa-Zeilen in ihrer Anzeigewaehrung (cur, Euro).
+       Filter, Sortierung und Verteilung vergleichen in US-Dollar: Europa-Betraege mit dem einen EZB-Kurs des Europa-Universums
+       (meta.europe.compare, zentraler FX-Layer); ohne Kurs fuer die Waehrung kein Vergleichswert (null), nie Euro als Dollar.
+       Ohne Europa-Zeilen ist es dieselbe Spalte (gleiches Objekt): US-Ergebnisse bleiben byte-gleich. Angezeigt wird ds.value. */
+    var cmpCache = {};
+    ds.compareColumn = function (fieldId) {
+      var c = column(fieldId), f = Fields.field(fieldId), cur = cols.cur;
+      if (!c || !f || f.unit !== 'usd' || !cur) return c;
+      if (cmpCache[fieldId]) return cmpCache[fieldId];
+      var eu = artifact.europe, per = (eu && eu.compare && eu.compare.currency === 'USD' && eu.compare.perUnit) || {}, out = null;
+      for (var j = 0; j < n; j++) {
+        var k = cur[j];
+        if (!k || k === 'USD' || c[j] === null || c[j] === undefined) continue;
+        if (!out) out = c.slice();
+        out[j] = per[k] > 0 ? c[j] * per[k] : null;
+      }
+      return (cmpCache[fieldId] = out || c);
+    };
     ds._pct = {};
     return ds;
   }
@@ -104,7 +122,7 @@
   // ------------------------------------------------------------ Praedikate
   /** true | false | null (null = kein Wert vorhanden) */
   function compile(ds, filter) {
-    var f = Fields.field(filter.field), c = ds.column(filter.field);
+    var f = Fields.field(filter.field), c = ds.compareColumn ? ds.compareColumn(filter.field) : ds.column(filter.field);
     if (!f || !c) return function () { return null; };
     if (f.kind === 'enum') return QE.predicate(c, filter, { kind: 'enum', listOnly: !!f.multi });
     if (f.kind === 'bool') return QE.predicate(c, filter, { kind: 'bool' });
@@ -136,7 +154,8 @@
           var shown;
           if (raw === null || raw === undefined) shown = 'Keine Daten';
           else if (def.kind === 'enum') shown = def.multi ? raw.map(function (v) { return Fields.enumLabel(def, v); }).join(', ') : Fields.enumLabel(def, raw);
-          else shown = Fields.format(def, raw, { signed: def.unit === 'pct' });
+          /* Europa-Zeilen: Geldbetrag in ihrer Anzeigewaehrung (Euro), wie ds.text; US unveraendert. */
+          else shown = def.unit === 'usd' && ds.cols.cur && ds.cols.cur[i] && ds.cols.cur[i] !== 'USD' ? ds.text(f.field, i) : Fields.format(def, raw, { signed: def.unit === 'pct' });
           return { filter: f, field: def, label: Fields.describeFilter(f), value: raw, shown: shown, pass: r };
         })
       };
@@ -207,7 +226,7 @@
     } else if (s.field === 'name') {
       return arr.sort(function (a, b) { return String(ds.name(a)).localeCompare(String(ds.name(b)), 'de') * dir; });
     } else {
-      var c = ds.column(s.field) || ds.column('marketCap');
+      var c = (ds.compareColumn ? ds.compareColumn(s.field) : ds.column(s.field)) || ds.compareColumn('marketCap') || ds.column('marketCap');
       key = function (i) { return c[i]; };
     }
     var mcap = ds.cols.mcap;
@@ -248,7 +267,7 @@
   /** Histogramm einer Kennzahl im Universum (fuer die Filter-Detailansicht). */
   function histogram(ds, fieldId, bins) {
     bins = bins || 28;
-    var f = Fields.field(fieldId), c = ds.column(fieldId);
+    var f = Fields.field(fieldId), c = ds.compareColumn ? ds.compareColumn(fieldId) : ds.column(fieldId);
     if (!f || !c || f.kind !== 'number') return null;
     var vals = [];
     for (var i = 0; i < ds.size; i++) { var v = c[i]; if (v !== null && v !== undefined && isFinite(v)) vals.push(v); }

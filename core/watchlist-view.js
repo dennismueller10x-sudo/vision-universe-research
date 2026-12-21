@@ -38,7 +38,7 @@
 })(typeof globalThis !== "undefined" ? globalThis : this, function (SC, Id) {
   "use strict";
 
-  var VERSION = "watchlist-view-1.0.0";
+  var VERSION = "watchlist-view-1.1.0";  /* 1.1.0: Europa-Module je Titel aus dem Verfuegbarkeits-Manifest */
   var SCHEMA = "vu-watchlist-summary-1.0.0";
   var RULE_VERSION = "watchlist-events-1.5.0";  /* 1.2.0: PRICE_MOVE (Tagesbewegung ab 5 %); 1.3.0: EARNINGS (neuer SEC-Bericht); 1.4.0: FUND_13F (neue Fondsposition); 1.5.0: ELLIOTT_CHANGE */
   var MOVE_THRESHOLD = 0.05;       /* PRICE_MOVE: Tagesbewegung mindestens 5 % (Betrag), splitbereinigt */
@@ -171,8 +171,39 @@
   function unavailable(reason, extra) { var o = { state: "UNAVAILABLE", reason: reason, reasonText: REASON[reason] || reason }; for (var k in extra || {}) o[k] = extra[k]; return o; }
   function why(r, section) { return (r.why && r.why[section]) || "NOT_COVERED"; }
 
+  /* ---------------------------------------------------- Europa-Module
+     Welche Produktwelten einen europaeischen Titel fuehren, steht nicht in der Watchlist-Uebersicht, sondern im
+     Verfuegbarkeits-Manifest des Release-Baus (scripts/core/stock-availability.mjs -> /core/data/stock-availability/<shard>.json),
+     derselben Quelle wie der Aktien-Navigator. Zustand je Modul ueber core/stock-context.js#moduleState: "available" nur mit
+     Nachweis (Quant Europa nur fuer bewertete Titel), "unknown" ohne Ausschnitt (kein Verweis, nichts behauptet), Supertrader
+     immer "unavailable" (Europa nur im internen Schattenlauf, StockContext.ROUTABLE). */
+  var EUROPE_MODULES = ["quant", "technical", "technik", "elliott", "fundamental", "supertrader"];
+  function europeContext(securityId, ticker) { try { return SC.fromEurope({ securityId: securityId, ticker: ticker }); } catch (e) { return null; } }
+  /** Ausschnitte, die eine Liste von Ansichten braucht: [{key, url}] (nur Europa-Titel; US-Zeilen laden nichts nach). */
+  function availabilityShards(views) {
+    var seen = {}, out = [];
+    (views || []).forEach(function (v) {
+      if (!SC || !v || v.region !== "EUROPE" || !v.securityId) return;
+      var ctx = europeContext(v.securityId, null);
+      if (!ctx) return;
+      var key = SC.availabilityShard(ctx);
+      if (!seen[key]) { seen[key] = true; out.push({ key: key, url: SC.availabilityUrl(ctx) }); }
+    });
+    return out;
+  }
+  function europeModules(securityId, ticker, availability) {
+    var ctx = SC ? europeContext(securityId, ticker) : null;
+    if (!ctx) return [];
+    var manifest = availability ? availability[SC.availabilityShard(ctx)] || null : null;
+    return EUROPE_MODULES.map(function (p) {
+      var m = SC.moduleState(ctx, p, manifest);
+      return { product: p, state: m.state, href: m.state === "available" ? m.href : null, reason: m.reason };
+    });
+  }
+
   /* ------------------------------------------------------------- Ansicht */
-  function view(ix, item, now) {
+  /** availability (optional): {<shardKey>: Ausschnitt des Verfuegbarkeits-Manifests}; nur fuer Europa-Zeilen gelesen. */
+  function view(ix, item, now, availability) {
     now = now || new Date();
     var doc = ix.doc, r = ix.get(item.instrumentId), src = doc.sources || {};
     var base = { instrumentId: item.instrumentId, tickerAtAdd: item.ticker || null, note: item.note || null, addedAt: item.addedAt || null,
@@ -313,7 +344,11 @@
 
     // Produktwelten (eine Adressregel: core/stock-context.js)
     base.links = [];
-    if (europe) { if (base.href) base.links.push({ product: "discover", href: base.href }); }
+    if (europe) {
+      if (base.href) base.links.push({ product: "discover", href: base.href });
+      base.modules = europeModules(r.eu, r.s, availability);
+      base.modules.forEach(function (m) { if (m.href) base.links.push({ product: m.product, href: m.href }); });
+    }
     else if (SC) {
       try {
         var ctx = SC.fromUs(r.s);
@@ -675,7 +710,7 @@
   }
 
   return { VERSION: VERSION, SCHEMA: SCHEMA, RULE_VERSION: RULE_VERSION, NEAR_HIGH: NEAR_HIGH, MOVE_THRESHOLD: MOVE_THRESHOLD, FACTOR_LABEL: FACTOR_LABEL, REASON: REASON,
-    PATHS: PATHS, LEGACY_KEYS: LEGACY.map(function (l) { return l.key; }), legacyTickers: legacyTickers, legacyEurope: legacyEurope, planMerge: planMerge, inEuro: inEuro, load: load, merge: merge, index: index, freshness: freshness, view: view, aggregate: aggregate, sort: sort, filter: filter, group: group, events: events,
+    PATHS: PATHS, EUROPE_MODULES: EUROPE_MODULES.slice(), availabilityShards: availabilityShards, LEGACY_KEYS: LEGACY.map(function (l) { return l.key; }), legacyTickers: legacyTickers, legacyEurope: legacyEurope, planMerge: planMerge, inEuro: inEuro, load: load, merge: merge, index: index, freshness: freshness, view: view, aggregate: aggregate, sort: sort, filter: filter, group: group, events: events,
     EVENT_SOURCES: EVENT_SOURCES.slice(), eventId: eventIdFor,
     GROUPS: GROUPS.map(function (g) { return { id: g.id, label: g.label }; }) };
 });

@@ -207,3 +207,38 @@ test("Aufnahme ueber Fiscal nur fuer Indexmitglieder mit frischer Marketstack-42
     Isolation.verify(day4.manifest, day4.catalog, sha);
   } finally { await rm(tmp, { recursive: true, force: true }); await rm(priv, { recursive: true, force: true }); }
 });
+
+test("Credits eines gescheiterten Fiscal-Laufs: e.ledger fuer --ledger-out, --record-failed bucht sie einmal in den gemeinsamen Monatsdeckel", async () => {
+  const tmp = await mkdtemp(join(tmpdir(), "eu-fiscal-fail-")), priv = await mkdtemp(join(tmpdir(), "eu-fiscal-fail-private-"));
+  try {
+    const out = await copyPublication(tmp), b = await R.loadBaseline(root, out);
+    const now = new Date(Date.parse(b.manifest.generatedAt) + 60000).toISOString(), m = syntheticMembers(), membersPath = join(tmp, "members.json"), month = now.slice(0, 7);
+    await writeFile(membersPath, JSON.stringify(m));
+    await A.admitPublication({ root, out, baselineDir: out, membersPath, now, isins: ISINS, apiKey: "test-key", fetchImpl: marketstack(now), privateDir: join(priv, "a"), sleep: async () => {} });
+    const before = await readFile(join(out, "manifest.json"), "utf8"), own = JSON.parse(before).fiscalSource?.creditsByMonth?.[month] || 0;
+    // Der Transport bricht nach zwei abgerechneten Abrufen ab: nichts wird veroeffentlicht, der Fehler traegt die Credits.
+    const l = ledger(); let n = 0;
+    const broken = async (k) => { l.used++; l.calls++; if (++n === 2) throw Error("TRANSPORT_RESET"); return fiscal(now)(k); };
+    const err = await F.run({ root, out, mode: "admission", call: broken, ledger: l, now, membersPath, isins: ISINS }).catch((e) => e);
+    assert.ok(err instanceof Error); assert.equal(err.message, "TRANSPORT_RESET");
+    assert.deepEqual(err.ledger, { at: now, mode: "admission", credits: 2, calls: 2, failure: "TRANSPORT_RESET" });
+    assert.equal(await readFile(join(out, "manifest.json"), "utf8"), before, "der gescheiterte Lauf schreibt nichts");
+    // Nachtrag nur ueber den Erzeuger, nur in manifest.fiscalSource, je Lauf-Nummer einmal.
+    const catalogBefore = await readFile(join(out, "catalog.json"), "utf8");
+    const r = await F.recordFailedRun({ root, out, entry: { ...err.ledger, runId: "777" } });
+    assert.deepEqual(r, { recorded: true, month, credits: 2, monthTotal: own + 2 });
+    const man = JSON.parse(await readFile(join(out, "manifest.json"), "utf8"));
+    assert.equal(man.fiscalSource.creditsByMonth[month], own + 2); assert.deepEqual(man.fiscalSource.recordedFailedRuns, ["777"]);
+    assert.equal(man.fiscalSource.runs.at(-1).failed, true); assert.equal(man.fiscalSource.runs.at(-1).runId, "777");
+    assert.deepEqual(man.fill, JSON.parse(before).fill, "die Lueckenfuellung bleibt unberuehrt");
+    assert.equal(await readFile(join(out, "catalog.json"), "utf8"), catalogBefore);
+    assert.equal((await F.recordFailedRun({ root, out, entry: { ...err.ledger, runId: "777" } })).recorded, false, "idempotent");
+    assert.equal((await F.recordFailedRun({ root, out, entry: { ...err.ledger, credits: 0, runId: "778" } })).recorded, false, "0 Credits buchen nichts");
+    await assert.rejects(F.recordFailedRun({ root, out, entry: { ...err.ledger, runId: "x" } }), /INVALID_FAILED_RUN_ENTRY/);
+    await assert.rejects(F.recordFailedRun({ root, out: join(root, "discover/data/other"), entry: { ...err.ledger, runId: "779" } }), /OWNED_OUTPUT_PATH_REQUIRED/);
+    // Der naechste Wochenstand sieht die gebuchten Credits im gemeinsamen Deckel.
+    const fillSpent = man.fill?.creditsByMonth?.[month] || 0, lc = ledger();
+    const plan = await F.run({ root, out, mode: "refresh", call: counting(fiscal(now), lc), ledger: lc, now, membersPath, isins: ISINS, monthlyCap: fillSpent + own + 2 + 1, dryRun: true });
+    assert.equal(plan.monthSpentBefore, fillSpent + own + 2); assert.equal(plan.budget, 1);
+  } finally { await rm(tmp, { recursive: true, force: true }); await rm(priv, { recursive: true, force: true }); }
+});

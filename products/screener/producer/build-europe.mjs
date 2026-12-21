@@ -109,13 +109,21 @@ export async function buildEurope({ root = process.cwd(), fx: fxIn } = {}) {
      US-Universum (europe-fundamentals.mjs). Owner 20.12.2026. */
   const fundamentals = await attachFundamentals(rows, { root, fx });
   const asOf = rows.map((r) => r.asOf).sort().at(-1) || null;
+  /* Vergleichskurs fuer die Geldfilter des Haupt-Screeners (Kurs, Boersenwert, Umsatz …): die US-Spalten stehen in US-Dollar, die
+     Europa-Zeilen in Euro. Damit „Kurs > 20 $“ nicht Dollar mit Euro vergleicht, rechnet der Screener Euro-Betraege nur fuer den
+     Vergleich mit genau einem EZB-Referenzkurs EUR/USD zum Kursstand um (zentraler FX-Layer, quant/engines/fx); angezeigt wird
+     weiter Euro. Ohne Kurs kein Feld: Europa-Zeilen fallen dann aus Geldfiltern heraus, statt falsch verglichen zu werden. */
+  const usd = fx && asOf ? fx.money(1, 'EUR', asOf, 'CURRENT_VALUE', { displayCurrency: 'USD' }) : null;
+  const compare = usd && usd.available && usd.display && usd.display.currency === 'USD' && usd.display.value > 0 && usd.fx
+    ? { currency: 'USD', perUnit: { EUR: usd.display.value }, asOf: usd.fx.asOf || null, source: usd.fx.source || 'ecb' } : null;
   const filled = Object.fromEntries(FIELDS.map((f) => [f, rows.filter((r) => r[f] !== null).length]));
   return {
     schema: SCHEMA, universeId: 'EUROPE', universeLabel: 'Europäische Aktien', asOf, count: rows.length,
     blocked: blocked.size, basis: 'RAW_UNADJUSTED', rule: Metrics.RULE, metricsVersion: Metrics.VERSION,
     catalogSha256: manifest.catalog?.sha256 || null, coverage: filled, emptyReasons: reasons,
-    currency: { display: 'EUR', convertedFromOther: converted, keptInListingCurrency: nativeKept, fxSource: 'EZB-Referenzkurse je Tag (quant/data/market/fx/ecb)', ...(fx && fx.fxStand ? { fxAsOf: fx.fxStand.asOf } : {}) },
-    ...(dax ? { benchmark: { id: 'DAX', proxy: Brief.DAX_PROXY, asOf: dax.to || null, rows: withDax } } : {}), fundamentals, rows,
+    currency: { display: 'EUR', convertedFromOther: converted, keptInListingCurrency: nativeKept, fxSource: 'EZB-Referenzkurse je Tag (quant/data/market/fx/ecb)', ...(fx && fx.fxStand ? { fxAsOf: fx.fxStand.asOf } : {}), ...(compare ? { compare } : {}) },
+    /* returns: Renditen des Proxys bis zum Kursstand (Brief.daxReturns, dieselbe Rechnung wie row.dax) – eine Zahl fuer Reports. */
+    ...(dax ? { benchmark: { id: 'DAX', proxy: Brief.DAX_PROXY, asOf: dax.to || null, rows: withDax, returns: Brief.daxReturns(dax, Detail, asOf) } } : {}), fundamentals, rows,
   };
 }
 

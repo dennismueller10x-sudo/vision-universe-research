@@ -134,7 +134,8 @@
   /* Ereignisse der Welten zu den Watchlist-Aktien (events.js); nichts davon wird gespeichert. */
   function loadEvents() {
     if (!E || !ctx.ix) { ctx.events = null; return Promise.resolve(); }
-    /* Europa: die Welten der Ereignisse (Quant, Technik, Supertrader, SEC, 13F) führen europäische Aktien noch nicht. */
+    /* Europa: die Ereignisse kommen aus der Watchlist-Übersicht (US-Quant-Faktoren, Technik, Supertrader, SEC, 13F) und führen europäische
+       Aktien nicht. Welche Module einen Europa-Titel führen, zeigt die Vorschau (assets/vu-stock-sheet.js#europePills, Verfügbarkeits-Manifest). */
     var stocks = views().slice(0, SHOWN).filter(function (v) { return v.region !== 'EUROPE'; }).map(function (v) {
       var priced = v.price && typeof v.price.close === 'number';
       return {ticker: v.ticker, name: cleanName(v.name) || v.ticker, href: stockHref(v), funds13f: v.funds13f,

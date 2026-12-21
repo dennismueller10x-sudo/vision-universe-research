@@ -206,10 +206,16 @@
     }
     var m1 = median(all.map(function (i) { return C.perf1y[i]; })), mA = median(ri.map(function (i) { return C.perf1y[i]; }));
     if (m1 != null && mA != null && n >= 3) f.push('Kurs über ein Jahr im Median ' + pctTxt(m1) + ', über alle ' + nf(ri.length, 0) + (EUr ? ' europäischen' : '') + ' Aktien im Datenstand ' + pctTxt(mA) + '.');
-    /* Europa: DAX als Vergleich – Median der DAX-Mitglieder im Datenstand, kein Indexstand (Indexstände sind lizenzierte Daten) */
+    /* Europa: DAX als Vergleich über den ETF-Proxy EXS1 (EUB.dax, products/reports/producer/build-data.mjs; dieselbe Rechnung wie
+       Aktienseite, KI und Insights: core/europe-stock-brief.js#daxReturns). Nur wenn dax.json fehlt, der beschriftete Ersatz:
+       Median der DAX-Mitglieder im Datenstand, kein Indexstand (Indexstände sind lizenzierte Daten). */
     if (EUr && n >= 3) {
-      var dax = ri.filter(function (i) { return (C.idx[i] || []).indexOf('DAX') >= 0; }), mD = median(dax.map(function (i) { return C.perf1y[i]; }));
-      if (mD != null && dax.length >= 10) f.push((r.b === 'DAX' ? 'Alle ' : 'Zum Vergleich: die ') + dax.length + ' DAX-Werte im Median ' + pctTxt(mD) + ' über ein Jahr' + (r.b === 'DAX' ? '' : ', die Treffer ' + pctTxt(m1)) + ' (Median der Mitglieder, kein Indexstand).');
+      var dx = EUB.dax;
+      if (dx && dx.perf1y != null) f.push('Zum Vergleich: der DAX (über den ETF iShares Core DAX, EXS1) ' + pctTxt(dx.perf1y) + ' über ein Jahr' + (r.b === 'DAX' ? ', die DAX-Werte im Median ' : ', die Treffer im Median ') + pctTxt(m1) + '.');
+      else {
+        var dax = ri.filter(function (i) { return (C.idx[i] || []).indexOf('DAX') >= 0; }), mD = median(dax.map(function (i) { return C.perf1y[i]; }));
+        if (mD != null && dax.length >= 10) f.push((r.b === 'DAX' ? 'Alle ' : 'Zum Vergleich: die ') + dax.length + ' DAX-Werte im Median ' + pctTxt(mD) + ' über ein Jahr' + (r.b === 'DAX' ? '' : ', die Treffer ' + pctTxt(m1)) + ' (Ersatz: Median der Mitglieder, kein Indexstand; der DAX-Vergleichswert liegt noch nicht vor).');
+      }
     }
     var near = all.filter(function (i) { return C.dist52wH[i] != null && C.dist52wH[i] >= -0.05; }), far = all.filter(function (i) { return C.dist52wH[i] != null && C.dist52wH[i] <= -0.3; });
     if (near.length >= Math.max(2, n * 0.3)) f.push(near.length + ' von ' + n + ' notieren weniger als 5 % unter ihrem 52-Wochen-Hoch.');
@@ -231,7 +237,9 @@
     return 'Kurse: Tagesschluss vom ' + dateDe(asOfReg()) + ' in Euro; Notierungen in anderer Währung mit EZB-Referenzkursen umgerechnet. Geschäftszahlen: Fiscal.ai (Geschäftsberichte der Unternehmen)' + fa +
       '. Beträge in der Berichtswährung des Unternehmens werden mit EZB-Referenzkursen in Euro umgerechnet (Umsatz, Gewinn, Cashflow zum Durchschnitt des Zeitraums, Bilanzwerte zum Stichtag); Wachstumsraten in Euro enthalten den Wechselkurseffekt. ' +
       'Gruppiert wird nach Börsenland, weil für Europa noch kein Sektor vorliegt. Für europäische Aktien gibt es noch keine Quant-Faktoren, keinen RSI, keine relative Stärke, keine Wochen- und Jahresanfangswerte, keine Dividendenhistorie und keine Meldetermine: dort steht ein Strich. ' +
-      'Vergleich mit dem DAX: Median der DAX-Mitglieder im Datenstand, kein Indexstand (Indexstände sind lizenzierte Daten). Ein Strich bedeutet: Für diese Kennzahl liegt kein belastbarer Wert vor; es wird nichts geschätzt.';
+      (EUB.dax ? 'Vergleich mit dem DAX: Kursentwicklung des ETF iShares Core DAX UCITS ETF (EXS1, Xetra) bis ' + dateDe(EUB.dax.asOf) + ', derselbe Wert wie auf der Aktienseite; der ETF bildet den DAX ab, ein lizenzierter Indexstand wird nicht verwendet. '
+        : 'Vergleich mit dem DAX: ersatzweise Median der DAX-Mitglieder im Datenstand, kein Indexstand (Indexstände sind lizenzierte Daten; der Vergleichswert über den ETF EXS1 liegt noch nicht vor). ') +
+      'Ein Strich bedeutet: Für diese Kennzahl liegt kein belastbarer Wert vor; es wird nichts geschätzt.';
   }
 
   /* ---------- PDF (A4 hoch, Heft-Design) ---------- */

@@ -69,5 +69,8 @@ test('Erzeuger: nur freigegebene Aktien, Identität und Währung aus dem Katalog
     assert.ok(data.rows.filter((x) => x.country === 'DE').length > 200);
     assert.ok(data.coverage.r1m > data.count * 0.9, JSON.stringify(data.coverage));
     assert.equal(data.basis, 'RAW_UNADJUSTED');
+    /* Vergleichskurs der Geldfilter (EUR -> USD, zentraler FX-Layer): genau ein EZB-Kurs, nie nach dem Kursstand. */
+    const cmp = data.currency.compare;
+    if (cmp) { assert.equal(cmp.currency, 'USD'); assert.ok(cmp.perUnit.EUR > 0.5 && cmp.perUnit.EUR < 2, String(cmp.perUnit.EUR)); assert.ok(!cmp.asOf || cmp.asOf <= data.asOf); }
   } finally { rmSync(out, { recursive: true, force: true }); }
 });

@@ -40,7 +40,14 @@ test("Bestand · Manifest aus den veroeffentlichten Artefakten, nur in --out, im
     assert.deepEqual([acu.discover, acu.fundamental], ["available", "unavailable"], ohneFu);
     const sapDe = state(SC.parse("/discover/#/s/EUROPE/ref_SAP_DE_XETR").ctx);
     assert.equal(sapDe.discover, "available");
-    assert.equal(sapDe.quant, "unavailable");
+    /* Quant Europa (Momentum und Risiko): nur bewertete Titel (eligible) gelten als verfuegbar; Supertrader nie (nur Schattenlauf). */
+    const qe = JSON.parse(readFileSync(join(ROOT, "quant/data/product/europe-quant-v1.json"), "utf8"));
+    const sapRow = qe.rows.find((x) => x.securityId === "ref_SAP_DE_XETR");
+    assert.equal(sapDe.quant, sapRow && sapRow.eligible === true ? "available" : "unavailable");
+    assert.equal(sapDe.supertrader, "unavailable");
+    assert.equal(r.counts.quant.EUROPE, qe.rows.filter((x) => x.eligible === true).length);
+    const notEligible = qe.rows.find((x) => x.eligible !== true);
+    if (notEligible) assert.equal(state(SC.fromEurope({ securityId: notEligible.securityId })).quant, "unavailable", notEligible.securityId);
     /* Supertrader nur mit Seite UND Daten. Das Beispiel kommt aus den Daten selbst (frueher fest AAL;
        seit dem frischen Kandidatenlauf 04.11.2026 hat AAL Daten): ein Titel mit Discover-Seite ohne Supertrader-Daten. */
     const { evidence } = collectEvidence(ROOT);

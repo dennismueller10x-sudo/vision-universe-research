@@ -10,6 +10,7 @@ import { gzipSync } from "node:zlib";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 import { buildSummary, writeSummary, splitSummary, SCHEMA, SHARD_BUDGET } from "../../scripts/watchlist/build-summary.mjs";
+import { collectEvidence, buildShards } from "../../scripts/core/stock-availability.mjs";
 
 const require = createRequire(import.meta.url);
 const W = require("../watchlist-view.js");
@@ -442,8 +443,28 @@ test("Europa: SAP.DE aus dem Katalog mit Kurs in Euro und Europa-Link; Europa-Li
   assert.equal(v.region, "EUROPE");
   assert.equal(v.securityId, "ref_SAP_DE_XETR");
   assert.equal(v.href, "/discover/#/s/EUROPE/ref_SAP_DE_XETR");
+  /* Ohne Verfügbarkeits-Ausschnitt: nur die Aktienseite, alle Module "unknown" (nichts behauptet), Supertrader nie. */
   assert.ok(v.links.every(l => l.product === "discover"));
+  assert.deepEqual(v.modules.map(m => [m.product, m.state]), [["quant", "unknown"], ["technical", "unknown"], ["technik", "unknown"], ["elliott", "unknown"], ["fundamental", "unknown"], ["supertrader", "unavailable"]]);
   if (v.price.state === "AVAILABLE") assert.equal(v.price.currency, "EUR");
+  /* Mit dem echten Ausschnitt des Release-Baus (scripts/core/stock-availability.mjs): Verweise je belegtem Modul. */
+  const SC = require("../stock-context.js");
+  const shards = W.availabilityShards([v, W.view(ix, { instrumentId: byTicker("NVDA") }, REAL_NOW)]);
+  assert.deepEqual(shards, [{ key: SC.availabilityShard(SC.fromEurope({ securityId: "ref_SAP_DE_XETR" })), url: SC.availabilityUrl(SC.fromEurope({ securityId: "ref_SAP_DE_XETR" })) }], "nur Europa-Titel laden nach");
+  const ev = collectEvidence(ROOT).evidence, shard = buildShards(ev)[shards[0].key];
+  const withAvail = W.view(ix, { instrumentId: sap.instrumentId, ticker: "SAP.DE" }, REAL_NOW, { [shards[0].key]: shard });
+  const has = (p) => (ev[p] && ev[p].EUROPE || []).includes("ref_SAP_DE_XETR");
+  for (const m of withAvail.modules.filter(m => m.product !== "supertrader")) {
+    assert.equal(m.state, has(m.product) ? "available" : ev[m.product] && ev[m.product].EUROPE ? "unavailable" : "unknown", m.product);
+    assert.equal(withAvail.links.some(l => l.product === m.product), m.state === "available", m.product);
+  }
+  assert.equal(withAvail.modules.find(m => m.product === "supertrader").href, null);
+  const q = withAvail.links.find(l => l.product === "quant");
+  if (has("quant")) assert.equal(q.href, "/quant/europa/#/ref_SAP_DE_XETR");
+  /* US-Ansichten bleiben unverändert: kein Feld modules, dieselben Verweise mit und ohne Ausschnitt. */
+  const nv = byTicker("NVDA");
+  assert.deepEqual(W.view(ix, { instrumentId: nv }, REAL_NOW, { [shards[0].key]: shard }), W.view(ix, { instrumentId: nv }, REAL_NOW));
+  assert.equal(W.view(ix, { instrumentId: nv }, REAL_NOW).modules, undefined);
   const store = { "vu.core.europe.watchlist.v1": JSON.stringify({ version: "core-europe-contract-1.0.0", region: "EUROPE", securityIds: ["ref_SAP_DE_XETR", blocked.securityId, "kaputt", "ref_SAP_DE_XETR"] }) };
   const legacy = W.legacyEurope(key => store[key] ?? null);
   assert.deepEqual(legacy.map(l => l.securityId), ["ref_SAP_DE_XETR", blocked.securityId]);
