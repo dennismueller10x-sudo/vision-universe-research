@@ -131,8 +131,8 @@ test('Echte Daten: Luecken bleiben sichtbar (Free Cashflow) und Banken ohne Brut
 test('Nur bestehende, ausgelieferte Daten: Discover-Aktiendatei und Suchliste', () => {
   const src = readFileSync(new URL('../../../fundamental/engine/model.js', import.meta.url), 'utf8') + readFileSync(new URL('../../../fundamental/app.js', import.meta.url), 'utf8');
   const paths = [...src.matchAll(/['"](\/[a-z0-9-]+\/data\/[^'"]*)['"]/g)].map((m) => m[1]);
-  assert.deepEqual([...new Set(paths)].sort(), ['/discover/data/rows/US_REAL/', '/discover/data/search/US_REAL.json', '/discover/data/stocks/US_REAL/', '/quant/data/market/discover-series-long/'],
-    'lange Wochenreihe (Kurs + Split-Beleg) wie die Discover-Aktiendatei sie verlinkt');
+  assert.deepEqual([...new Set(paths)].sort(), ['/discover/data/europe/', '/discover/data/rows/US_REAL/', '/discover/data/search/US_REAL.json', '/discover/data/stocks/US_REAL/', '/quant/data/market/discover-series-long/'],
+    'lange Wochenreihe (Kurs + Split-Beleg) wie die Discover-Aktiendatei sie verlinkt; Europa: veröffentlichte Projektionen und Kursreihen von Discover Europa');
   assert.ok(existsSync(new URL('../../../discover/data/rows/US_REAL/thema-ki.json', import.meta.url)));
   assert.ok(existsSync(new URL('../../../discover/data/search/US_REAL.json', import.meta.url)));
   assert.doesNotMatch(src, /quant\/data\/sec|quant\/data\/fundamentals/, 'keine nicht ausgelieferten SEC-Rohdaten');
@@ -244,4 +244,13 @@ test('Entdecken: Kachelwerte der Discover-Zeile stimmen mit dem Modell der Unter
   assert.deepEqual(M.homeTile({ symbol: 'x', metrics: { f_pe: NaN } }).pe, null);
   const odd = M.homeTile({ symbol: 'x', metrics: { f_netMargin: 1.18, f_fcfMargin: 0.2 } });
   assert.deepEqual([odd.netMargin, odd.implausible.netMargin, odd.fcfMargin], [null, true, 0.2], 'wie im Vergleich: Marge > 100 % nicht als Wert');
+});
+
+test('Europa-Route: #/<securityId> mit Unteransicht, US-Kürzel unverändert', () => {
+  assert.deepEqual(M.parseRoute('#/ref_SAP_DE_XETR'), { view: 'company', ticker: 'ref_SAP_DE_XETR' });
+  const r = M.parseRoute('#/ref_ALV_DE_XETR?ansicht=bewertung');
+  assert.equal(r.ticker, 'ref_ALV_DE_XETR'); assert.equal(r.sub, 'bewertung');
+  assert.equal(M.parseRoute('#/nvda').ticker, 'NVDA', 'US-Kürzel wie bisher groß');
+  assert.ok(M.isEuropeKey('ref_SAP_DE_XETR') && M.isEuropeKey('SAP.DE'));
+  assert.ok(!M.isEuropeKey('NVDA') && !M.isEuropeKey('BRK.B'), 'US-Klassenaktien bleiben US');
 });

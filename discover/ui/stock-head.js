@@ -111,8 +111,9 @@
   }
   /* "Dieselbe Aktie in ...": Quant, Technical, Fundamental, Supertrader - nur Welten, die den Titel belegt fuehren
      (StockContext.moduleState "available" aus dem Verfuegbarkeits-Ausschnitt des Navigators, derselbe Abruf, kein zweiter).
-     Ohne Beleg ("unknown") kein Link. Europa (Owner 20.12.2026): nur Technical adressiert europaeische Listings
-     (#/chart/EUROPE/<securityId>); eine gesperrte Europa-Aktie hat nirgends eine Analyse, also kein Abruf. */
+     Ohne Beleg ("unknown") kein Link. Europa (Owner 20.12.2026): Technical (#/chart/EUROPE/<securityId>) und Fundamental
+     (#/<securityId>, Geschaeftszahlen aus Fiscal.ai) adressieren europaeische Listings; eine gesperrte Europa-Aktie hat
+     nirgends eine Analyse, also kein Abruf. */
   var WORLDS = ["quant", "technical", "fundamental", "supertrader"];
   function worldLinks(SC, ctx, manifest) {
     if (!SC || !ctx || !manifest) return [];

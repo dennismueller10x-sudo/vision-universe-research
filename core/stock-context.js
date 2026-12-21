@@ -57,12 +57,12 @@
 
   /* Welche Produkte eine Region adressieren koennen. Europa (Owner-Freigabe 20.12.2026):
      Discover, Technical (Chart Studio rechnet im Browser aus der Europa-Kurshistorie,
-     technical/engine/europe.js) und Technik/Elliott (Chartbild aus v3/europe/<securityId>,
-     scripts/technical/lib/ti-europe.mjs). Quant-Universum, Supertrader, Fundamental (SEC)
-     und Hedgefonds (13F) fuehren keine .DE/.PA-Listings. */
+     technical/engine/europe.js), Technik/Elliott (Chartbild aus v3/europe/<securityId>,
+     scripts/technical/lib/ti-europe.mjs) und Fundamental (Geschaeftszahlen aus Fiscal.ai).
+     Quant-Universum, Supertrader und Hedgefonds (13F) fuehren keine .DE/.PA-Listings. */
   var ROUTABLE = Object.freeze({
     US: Object.freeze(["discover", "quant", "technical", "technik", "elliott", "supertrader", "fundamental", "hedgefonds"]),
-    EUROPE: Object.freeze(["discover", "technical", "technik", "elliott"])
+    EUROPE: Object.freeze(["discover", "technical", "technik", "elliott", "fundamental"])
   });
 
   function str(x) { return x == null ? "" : String(x).trim(); }
@@ -157,6 +157,9 @@
       /* elliott/engine/home-model.js#parseHash: #/EUROPE/<securityId>, Profi-Ansicht mit ?ansicht=profi. */
       if (product === "technik") return "/elliott/#/EUROPE/" + id;
       if (product === "elliott") return "/elliott/#/EUROPE/" + id + "?ansicht=profi";
+      /* Fundamental Europa: Adresse ueber die securityId des Listings (fundamental/engine/model.js#parseRoute:
+         #/ref_SAP_DE_XETR; das Kuerzel allein #/SAP.DE nennt die Boerse nicht). */
+      if (product === "fundamental") return "/fundamental/#/" + id;
       return "/discover/#/s/EUROPE/" + id;
     }
     var t = enc(ctx.ticker);
@@ -227,7 +230,12 @@
     if (path === "/technical/" && parts[0] === "chart" && parts[1] && (parts.length === 2 || (parts.length === 3 && parts[2] === "signale"))) return us("technical", parts[1].toUpperCase());
     /* fundamental/engine/model.js#parseRoute: #/<T> (dekodiert, Grossschreibung); #/methodik ist keine Aktie. */
     /* Ansichten der Fundamental-Welt (Redesign 2027: Ranglisten, Branchen, Suche) sind keine Aktien. */
-    if (path === "/fundamental/" && parts.length === 1 && FUNDAMENTAL_VIEWS.indexOf(parts[0].toLowerCase()) < 0) return us("fundamental", parts[0].toUpperCase());
+    if (path === "/fundamental/" && parts.length === 1 && FUNDAMENTAL_VIEWS.indexOf(parts[0].toLowerCase()) < 0) {
+      /* Europa: #/ref_SAP_DE_XETR (securityId); #/SAP.DE nennt die Boerse nicht und bleibt ohne Kontext. */
+      if (EU_SECURITY_ID.test(parts[0])) { try { return { product: "fundamental", ctx: fromEurope({ securityId: parts[0] }) }; } catch (e) { return null; } }
+      if (EU_TICKER.test(parts[0].toUpperCase())) return null;
+      return us("fundamental", parts[0].toUpperCase());
+    }
     /* Hedgefonds: nur die Kuerzel-Adresse; eine CUSIP (#/aktie/69608A108) traegt kein Kuerzel, dort zeichnet die Seite selbst. */
     if (path === "/hedgefonds/" && parts[0] === "aktie" && parts[1] && parts.length === 2 && !/^[0-9A-Z]{8}[0-9]$/.test(parts[1])) return us("hedgefonds", parts[1]);
     var st = /^\/supertrader\/stock\/([^/]+)\/$/.exec(path);

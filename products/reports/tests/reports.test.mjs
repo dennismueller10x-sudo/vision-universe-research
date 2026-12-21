@@ -5,6 +5,7 @@
 //   RP-5  PDF nur im Leser der App (Owner 07.12.2026): Vollbild, kein Drucken, kein Speichern als Datei, kein Teilen
 //   RP-4  Wortwahl: keine Empfehlung, kein Kursziel, kein Signal
 //   RP-6  Stand heute (keine geschätzten Termine, Owner 14.12.2026), Dividende, Sektor als Grundmenge, Was auffällt, Ausgaben, Profilseiten
+//   RP-7  Europa (20.12.2026): eigener Block, US-Zeilen unverändert, Euro je Zeile, Region/Index/Land als Grundmenge, DAX als Vergleich, Lücken
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
@@ -81,7 +82,7 @@ test('RP-3 · Seite: Rahmen, Skript-Reihenfolge, PDF-Regeln nur in #pdf, Release
   const pdf = read('reports/pdf.css').replace(/\/\*.*?\*\//gs, '').replace(/@(font-face|page)[^{]*\{[^}]*\}/g, '').replace(/@media[^{]*\{/g, '');
   for (const m of pdf.matchAll(/(^|\})\s*([^@{}][^{}]*)\{/g)) for (const sel of m[2].split(',')) if (sel.trim()) assert.ok(sel.trim().startsWith('#pdf'), 'PDF-Regel außerhalb von #pdf: ' + sel.trim());
   const rel = read('scripts/vu2/build-release.mjs');
-  assert.match(rel, /writeReportData\(\{root,universe:resolve\(output,'screener\/data\/universe-US_REAL\.json'\),out:resolve\(output,'reports\/data'\)/);
+  assert.match(rel, /writeReportData\(\{root,universe:resolve\(output,'screener\/data\/universe-US_REAL\.json'\),europe:resolve\(output,'screener\/data\/universe-EUROPE\.json'\),out:resolve\(output,'reports\/data'\)/);
   assert.match(read('.gitignore'), /^reports\/data\/$/m, 'der Datenstand entsteht im Release-Bau und wird nie committet');
 });
 
@@ -151,4 +152,48 @@ test('RP-Logo · Spalte lg aus discover/logos/index.json: ohne Logo keine Bildan
   const files = JSON.parse(readFileSync(join(root, 'discover/logos/index.json'), 'utf8')).files;
   assert.deepEqual(data.cols.lg, data.cols.s.map((t) => (files[t] ? 1 : 0)));
   for (const f of ['reports/app.js', 'reports/core.js']) assert.match(readFileSync(join(root, f), 'utf8'), /C\.lg && C\.lg\[i\] === 0 \? '' : '<img src="\/discover\/logos\/files\//, f);
+});
+
+test('RP-7 · Europa: eigener Block, US unverändert, Euro je Zeile, Region und Land, DAX als Vergleich, ehrliche Lücken', () => {
+  const fund = (o) => ({ mcap: 5e10, pe: 12, ps: 1.5, pb: 1.2, evEbitda: 6, fcfYield: 0.05, revGrowth: 0.04, niGrowthTtm: 0.1, netMargin: 0.08, divYld: 0.03, ...o });
+  const row = (t, c, idx, f, x = {}) => ({ securityId: 'ref_' + t.replace('.', '_') + '_TEST', ticker: t, name: 'Firma ' + t, exchange: 'Xetra', exchangeCountry: c, country: c, currency: 'EUR', indexes: idx,
+    price: 50, r1d: 1, r1m: 2, r3m: 3, r6m: 4, r1y: 10, fromHigh52w: -12, ...(f ? { fund: f, reportingCurrency: 'EUR', fundamentalsAsOf: '2026-12-19' } : {}), ...x });
+  const rows = [row('AAA.DE', 'DE', ['DAX'], fund({ pe: 10 })), row('BBB.DE', 'DE', ['DAX'], fund({ pe: 20, divYld: null }), { fundReasons: { divYld: 'NO_DIVIDEND' } }),
+    row('CCC.PA', 'FR', ['CAC 40'], fund({ pe: 8, mcap: 2e10 }), { reportingCurrency: 'USD' }), row('DDD.DE', 'DE', [], null), row('EEE.DE', 'DE', [], fund({ mcap: 1e8 }))];
+  for (let k = 0; k < 9; k++) rows.push(row('D' + k + '.DE', 'DE', ['DAX'], fund({ pe: 30 + k }), { r1y: k }));
+  const eu = { asOf: '2026-12-18', rows, currency: { fxSource: 'EZB' }, fundamentals: { source: 'Fiscal.ai' } };
+  const both = buildReportData({ root, uni: universe(), consumerDir: join(tmpdir(), 'vu-rp-keine-sec-daten'), europe: eu });
+  const usOnly = { ...both }; delete usOnly.europe;
+  assert.equal(JSON.stringify(usOnly), JSON.stringify(data), 'US-Teil byte-gleich mit und ohne Europa');
+  const E = both.europe;
+  assert.deepEqual(E.cols.s.slice(0, 4), ['AAA.DE', 'BBB.DE', 'CCC.PA', 'DDD.DE'], 'unter 300 Mio. € fällt heraus, ohne Geschäftszahlen bleibt drin (Lücke)');
+  assert.equal(E.cols.perf1y[0], 0.1, 'Prozent werden Anteile wie bei US');
+  assert.equal(E.cols.divYield[0], 0.03); assert.equal(E.cols.divYield[1], null);
+  assert.deepEqual(E.cols.fr[1], { divYld: 'NO_DIVIDEND' }, 'Grund der Lücke wird durchgereicht');
+  assert.equal(E.cols.rc[2], 'USD', 'Berichtswährung je Zeile');
+  for (const k of ['fQuality', 'rsi14', 'rsPct', 'perf1w', 'perfYtd', 'divYrs', 'repAgo', 'sec']) assert.ok(E.cols[k].every((v) => v === null), 'für Europa nichts erfunden: ' + k);
+  assert.equal(E.countries.DE, 'Deutschland');
+
+  const win = { VU_REPORT_DATA: JSON.parse(JSON.stringify(both)), addEventListener() {}, localStorage: { getItem: () => null, setItem() {} } };
+  const ctx = vm.createContext({ window: win, localStorage: win.localStorage, document: { querySelector: () => null }, btoa: (s) => Buffer.from(s, 'binary').toString('base64'), atob: (s) => Buffer.from(s, 'base64').toString('binary'),
+    escape, unescape, encodeURIComponent, decodeURIComponent, getComputedStyle: () => ({}), console });
+  for (const f of ['quant/engines/fx/currency-registry.js', 'quant/engines/fx/money-format.js', 'reports/core.js']) vm.runInContext(read(f), ctx);
+  const V = win.VUR, base = { t: 'T', sub: '', c: ['pe'], s: ['pe', 1], n: 25, k: ['cover'] };
+  assert.deepEqual(Array.from(V.run({ ...base, b: 'all', f: [] }).all, (i) => V.C.s[i]).sort(), ['AAPL', 'NVDA', 'ZZZQ'], 'Alle US-Aktien bleibt US');
+  assert.equal(V.run({ ...base, b: 'eu', f: [] }).all.length, 13);
+  const dax = V.run({ ...base, b: 'DAX', f: [['pe', 'lte', 15]] });
+  assert.deepEqual(Array.from(dax.all, (i) => V.C.s[i]), ['AAA.DE'], 'Rezept „DAX-Werte mit KGV unter 15“');
+  assert.equal(dax.base, 11);
+  assert.deepEqual(Array.from(V.run({ ...base, b: 'land:FR', f: [] }).all, (i) => V.C.s[i]), ['CCC.PA'], 'Börsenland als Grundmenge');
+  assert.match(V.ruleText({ ...base, b: 'land:DE', f: [['mcap', 'gte', 10]] }), /^Börsenland Deutschland · Börsenwert ab 10 Mrd\. €/, 'Grenzen in Euro');
+  const i0 = V.C.s.indexOf('AAA.DE'), u0 = V.C.s.indexOf('NVDA');
+  assert.match(V.fmt('price', V.C.price[i0], i0), /€$/, 'Kurs in Euro je Zeile');
+  assert.match(V.fmt('mcap', V.C.mcap[i0], i0), /Mrd\. €$/);
+  assert.match(V.fmt('price', V.C.price[u0], u0), /\$$/, 'US-Zeile bleibt in Dollar');
+  const fx = V.facts({ ...base, b: 'land:DE', s: ['perf1y', -1], f: [] }, V.run({ ...base, b: 'land:DE', f: [] }));
+  assert.ok(fx.some((t) => /DAX-Werte im Median .* kein Indexstand/.test(t)), 'DAX als Vergleich, ehrlich als Median der Mitglieder');
+  assert.ok(fx.some((t) => /europäischen Aktien im Datenstand/.test(t)), 'Vergleich innerhalb der Region');
+  const core_ = read('reports/core.js');
+  assert.ok(/noch keine Quant-Faktoren/.test(core_) && /EZB-Referenzkursen/.test(core_) && /Fiscal\.ai/.test(core_), 'Methodik nennt Quelle, Umrechnung und Lücken');
+  assert.match(read('reports/app.js'), /DAX-Werte mit KGV unter 15/, 'fertiger Europa-Report');
 });

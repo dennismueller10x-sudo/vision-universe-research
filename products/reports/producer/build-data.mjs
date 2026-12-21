@@ -3,6 +3,9 @@
 // Nie committet: Der Release-Bau ruft writeReportData auf (scripts/vu2/build-release.mjs), wie beim Screener.
 //   node products/screener/producer/build-universe.mjs --out=/tmp/uni
 //   node products/reports/producer/build-data.mjs --universe=/tmp/uni/universe-US_REAL.json --out=/tmp/reports-data
+// Europa (20.12.2026): mit --europe=<universe-EUROPE.json> (products/screener/producer/build-europe.mjs) kommt ein eigener
+// Block `europe` dazu. Die US-Spalten bleiben unverändert (US-Zeilen byte-gleich); reports/core.js hängt die Europa-Zeilen
+// beim Laden an. Kurse und Beträge der Europa-Zeilen in Euro, Geschäftszahlen aus Fiscal.ai (in Euro umgerechnet).
 // Es wird nichts erfunden: fehlt ein Wert, bleibt er null. Zwei Spalten sind eigene Rechnungen (pe1y, ps1y), siehe
 // docs/publishing/HANDBUCH.md, Abschnitt Reports. Kurse erscheinen nur als Form ohne Kursniveau (spark).
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
@@ -12,7 +15,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 export const SCHEMA = 'vu-reports-data-1';
 
-export function buildReportData({ root, uni, consumerDir }) {
+export function buildReportData({ root, uni, consumerDir, europe = null }) {
   const COLS = ['s', 'n', 'ex', 'sec', 'idx', 'was', 'price', 'chg1d', 'mcap', 'revGrowth', 'niGrowthTtm', 'grossMargin', 'opMargin', 'netMargin',
     'roic', 'debtToEquity', 'fcfYield', 'pe', 'ps', 'pb', 'evEbitda', 'perf1m', 'perf3m', 'perf6m', 'perfYtd', 'perf1y', 'dist52wH', 'newHigh',
     'rsi14', 'rsPct', 'fQuality', 'fGrowth', 'fMomentum', 'fValue', 'fProfitability', 'fRisk',
@@ -80,10 +83,67 @@ export function buildReportData({ root, uni, consumerDir }) {
   const themeIcons = {};
   for (const m of readFileSync(join(root, 'assets/theme-icons.svg'), 'utf8').matchAll(/<symbol id="([^"]+)" viewBox="([^"]+)">(.*?)<\/symbol>/gs)) themeIcons[m[1]] = [m[2], m[3]];
 
-  return {
+  const out = {
     schema: SCHEMA, asOf: uni.asOf, fundamentalsAsOf: uni.fundamentalsAsOf,
     universe: { total: uni.count, shown: keep.length, minMcap: MIN_MCAP },
     quantComposite: uni.factorPublication, sectors: uni.dict.sectors, cols, spark, lists, themes, themeIcons
+  };
+  if (europe) out.europe = buildEuropeReportData({ root, eu: europe, COLS, minMcap: MIN_MCAP, logos });
+  return out;
+}
+
+/* Europa-Block: dieselben Spalten wie US (gleiche Bedeutung, gleiche Einheiten: Anteile statt Prozent, Beträge roh), dazu
+   rg (Region), co (Börsenland), cur (Anzeigewährung der Zeile, EUR), rc (Berichtswährung der Geschäftszahlen), eu (securityId),
+   fr (Grund je fehlender Kennzahl, aus dem Screener-Erzeuger). Was es für Europa nicht gibt, bleibt null und wird im Report
+   als Lücke gezeigt: Sektor, Quant-Faktoren, RSI, relative Stärke, Woche, laufendes Jahr, Dividendenhistorie, Meldetermine.
+   Grenze: Börsenwert ab 300 Mio. € (wie US in Dollar); Zeilen ohne Geschäftszahlen bleiben drin (Lücke statt Auslassung). */
+export function buildEuropeReportData({ root, eu, COLS, minMcap, logos = null }) {
+  const keep = (eu.rows || []).filter((r) => typeof r.price === 'number' && !(r.fund && typeof r.fund.mcap === 'number' && r.fund.mcap < minMcap));
+  const r4 = (v) => (typeof v === 'number' ? Number(v.toPrecision(5)) : v);
+  const pct = (v) => (typeof v === 'number' ? r4(v / 100) : null);
+  const F = (r, k) => (r.fund && typeof r.fund[k] === 'number' ? r4(r.fund[k]) : null);
+  const MAP = {
+    s: (r) => r.ticker, n: (r) => r.name, ex: (r) => r.exchange || null, sec: () => null, idx: (r) => r.indexes || [], was: () => null,
+    price: (r) => r4(r.price), chg1d: (r) => pct(r.r1d), mcap: (r) => F(r, 'mcap'), perf1m: (r) => pct(r.r1m), perf3m: (r) => pct(r.r3m), perf6m: (r) => pct(r.r6m),
+    perfYtd: () => null, perf1y: (r) => pct(r.r1y), dist52wH: (r) => pct(r.fromHigh52w), newHigh: () => null, rsi14: () => null, rsPct: () => null, perf1w: () => null,
+    fQuality: () => null, fGrowth: () => null, fMomentum: () => null, fValue: () => null, fProfitability: () => null, fRisk: () => null
+  };
+  const cols = {};
+  for (const k of COLS) cols[k] = keep.map((r) => (MAP[k] ? MAP[k](r) : F(r, k)));
+  const prior = (mult, growth, perf) => (mult > 0 && growth != null && growth > -0.75 && growth < 3 && perf != null && perf > -0.95 ? r4(mult * (1 + growth) / (1 + perf)) : null);
+  cols.pe1y = keep.map((r, k) => prior(cols.pe[k], cols.niGrowthTtm[k], cols.perf1y[k]));
+  cols.ps1y = keep.map((r, k) => prior(cols.ps[k], cols.revGrowth[k], cols.perf1y[k]));
+  cols.divYield = keep.map((r) => F(r, 'divYld')); // |gezahlte Dividende GJ| / Börsenwert heute, in Euro (core/europe-fundamentals.js)
+  cols.repAgo = keep.map(() => null);
+  if (logos) cols.lg = cols.s.map((t) => (logos[t] ? 1 : 0));
+  cols.rg = keep.map(() => 'EUROPE');
+  cols.co = keep.map((r) => r.exchangeCountry || r.country || null);
+  cols.cur = keep.map(() => 'EUR');
+  cols.rc = keep.map((r) => r.reportingCurrency || null);
+  cols.eu = keep.map((r) => r.securityId);
+  cols.fr = keep.map((r) => (r.fundReasons && Object.keys(r.fundReasons).length ? r.fundReasons : null));
+  // Kursform aus der Europa-Tagesreihe (ein Jahr, ohne Kursniveau, wie US)
+  const A62 = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  const from = new Date(Date.parse(eu.asOf + 'T00:00:00Z') - 365 * 864e5).toISOString().slice(0, 10);
+  const spark = keep.map((r) => {
+    const f = join(root, 'discover/data/europe/series', r.securityId + '.json');
+    if (!existsSync(f)) return null;
+    let pts; try { pts = JSON.parse(readFileSync(f, 'utf8')).points || []; } catch { return null; }
+    const p = pts.filter((x) => x[0] >= from && typeof x[1] === 'number').map((x) => x[1]);
+    if (p.length < 40) return null;
+    const mn = Math.min(...p), mx = Math.max(...p);
+    let o = '';
+    for (let i = 0; i < 32; i++) o += A62[Math.round(((p[Math.round(i * (p.length - 1) / 31)] - mn) / (mx - mn || 1)) * 61)];
+    return o;
+  });
+  const { ENUM_LABELS } = createRequire(import.meta.url)(join(root, 'screener/engine/fields.js'));
+  const countries = { ...ENUM_LABELS.country, LU: 'Luxemburg', IE: 'Irland', JE: 'Jersey' };
+  const seen = [...new Set(cols.co.filter(Boolean))].sort();
+  return {
+    asOf: eu.asOf, fundamentalsAsOf: keep.map((r) => r.fundamentalsAsOf).filter(Boolean).sort().pop() || null,
+    universe: { total: (eu.rows || []).length, shown: keep.length, minMcap, currency: 'EUR' },
+    source: eu.fundamentals && eu.fundamentals.source || null, fxSource: eu.currency && eu.currency.fxSource || null,
+    countries: Object.fromEntries(seen.map((c) => [c, countries[c] || c])), cols, spark
   };
 }
 
@@ -114,14 +174,18 @@ export function reportCalendar({ root, dir: dirIn, tickers, asOf }) {
   return { ago, div };
 }
 
-export async function writeReportData({ root, universe, out, log = console.log }) {
+export async function writeReportData({ root, universe, europe = null, out, log = console.log }) {
   const uni = JSON.parse(readFileSync(universe, 'utf8'));
   if (uni.schema !== 'vu-screener-universe-1.0.0' || !uni.cols) throw Error('UNIVERSE_SCHEMA');
-  const data = buildReportData({ root, uni });
+  // Europa ist optional: fehlt die Datei oder passt sie nicht, bleibt der Report US-only (nichts blockiert).
+  let eu = null;
+  if (europe && existsSync(europe)) { try { eu = JSON.parse(readFileSync(europe, 'utf8')); if (!Array.isArray(eu.rows)) eu = null; } catch { eu = null; } }
+  const data = buildReportData({ root, uni, europe: eu });
   mkdirSync(out, { recursive: true });
   const file = join(out, 'data.js');
   writeFileSync(file, 'window.VU_REPORT_DATA=' + JSON.stringify(data) + ';\n');
   const status = { schema: SCHEMA, state: 'AVAILABLE', asOf: data.asOf, count: data.universe.shown, lists: data.lists.length, bytes: readFileSync(file).length };
+  if (data.europe) status.europe = { count: data.europe.universe.shown, asOf: data.europe.asOf };
   writeFileSync(join(out, 'status.json'), JSON.stringify(status));
   log(`${status.count} von ${uni.count} Titeln, ${status.lists} Discover-Reihen -> ${file} (${(status.bytes / 1024).toFixed(0)} KiB)`);
   return status;
@@ -131,5 +195,5 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const arg = (k) => process.argv.find((a) => a.startsWith('--' + k + '='))?.slice(k.length + 3);
   const root = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
   if (!arg('universe') || !arg('out')) { console.error('--universe=<universe-US_REAL.json> und --out=<ordner> fehlen'); process.exit(1); }
-  await writeReportData({ root, universe: arg('universe'), out: arg('out') });
+  await writeReportData({ root, universe: arg('universe'), europe: arg('europe') || null, out: arg('out') });
 }

@@ -17,6 +17,8 @@
                       UND  stock/<SYM>/index.html                                  (Seite und Daten)
      fundamental      fundamental/index.html  UND  discover stocks/US_REAL/<SYM>.json fundamentals.available
                       (fundamental/engine/model.js liest genau diesen Block; ohne ihn zeigt die Seite nur den Leerzustand)
+     fundamental EUROPE  fundamental/index.html  UND  discover/data/europe/fundamentals/index.json entries[].available
+                      UND die Projektion <securityId>.json (fundamental/app.js#loadEuropeCompany liest genau diese)
      hedgefonds       hedgefonds/data/stocks/index.json rows[].ticker               (hedgefonds/app.js#stockByTicker: Kuerzel -> CUSIP-Seite)
    Fehlt die Quelle eines Moduls, fehlt das Modul im Manifest: der Navigator zeigt es neutral als "unknown".
 
@@ -112,6 +114,11 @@ export function collectEvidence(root){
    if(doc&&doc.fundamentals&&doc.fundamentals.available===true)keys.push(s);
   }
   put('fundamental','US',keys);
+ });
+ tryModule('fundamental.EUROPE',()=>{
+  if(!existsSync(join(root,'fundamental/index.html')))throw Error('FUNDAMENTAL_PAGE_MISSING');
+  const idx=readJson(root,'discover/data/europe/fundamentals/index.json');if(!idx||!Array.isArray(idx.entries))throw Error('EUROPE_FUNDAMENTALS_INDEX_MISSING');
+  put('fundamental','EUROPE',idx.entries.filter(e=>e&&e.available===true&&existsSync(join(root,'discover/data/europe/fundamentals',e.securityId+'.json'))&&valid(()=>SC.fromEurope({securityId:e.securityId,ticker:e.ticker}))).map(e=>e.securityId));
  });
  tryModule('hedgefonds.US',()=>{
   const idx=readJson(root,'hedgefonds/data/stocks/index.json');if(!idx||!Array.isArray(idx.fields)||!Array.isArray(idx.rows))throw Error('HEDGEFONDS_INDEX_MISSING');

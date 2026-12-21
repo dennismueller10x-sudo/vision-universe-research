@@ -8,6 +8,8 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (m) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]; }); };
   var AKTIE = '/aktie/#/';
+  /* Ziel einer Zeile: US-Aktienseite oder Discover Europa (securityId) */
+  var href = function (i) { return V.isEU && V.isEU(i) ? '/discover/#/s/EUROPE/' + encodeURIComponent(C.eu[i]) : AKTIE + C.s[i]; };
   var A62 = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
 
   /* ---------- Symbole ---------- */
@@ -37,8 +39,8 @@
       '<path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="' + (o.sw || 2) + '" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>' +
       (o.dot ? '<circle cx="' + (lx - 3) + '" cy="' + ly.toFixed(1) + '" r="4" fill="#c8f531" stroke="#000" stroke-width="1.5"/>' : '') + '</svg>';
   }
-  function val(k, v) {
-    var t = V.fmt(k, v); if (v == null) return '<span class="pill dk">–</span>';
+  function val(k, v, i) {
+    var t = V.fmt(k, v, i); if (v == null) return '<span class="pill dk">–</span>';
     if (F[k].tone) return '<span class="pill ' + (v < 0 ? 'wh' : '') + '">' + (v < 0 ? '▼' : '▲') + ' ' + t.replace(/^[+−]/, '') + '</span>';
     return '<span class="pill dk">' + t + '</span>';
   }
@@ -70,6 +72,13 @@
   var ticon = function (id) { var x = (D.themeIcons || {})[id]; return x ? '<svg width="30" height="30" viewBox="' + x[0] + '" aria-hidden="true">' + x[1] + '</svg>' : ''; };
   var THEMES = (D.themes || []).map(function (t) { return [t[0].slice(6), t[1], t[2]]; }).filter(function (t) { return DLIST['thema-' + t[0]]; });
   THEMES.forEach(function (t) { WO.push(['list:thema-' + t[0], t[1], 'dem Thema „' + t[1] + '“']); });
+  /* Europa (20.12.2026): Region, europäische Indizes und Börsenländer als eigene Gruppe „Europa“ */
+  var WO_T = WO.length, EU_IX = ['DAX', 'MDAX', 'SDAX', 'TecDAX', 'EURO STOXX 50', 'CAC 40', 'FTSE 100', 'SMI', 'AEX', 'IBEX 35', 'FTSEMIB', 'ATX'];
+  if (D.europe) {
+    WO.push(['eu', 'Alle Europa-Aktien', 'ganz Europa']);
+    EU_IX.filter(function (x) { return V.euIndexes.indexOf(x) >= 0; }).forEach(function (x) { WO.push([x, x, x === 'DAX' || x === 'MDAX' || x === 'SDAX' || x === 'TecDAX' || x === 'SMI' || x === 'ATX' || x === 'AEX' ? 'dem ' + x : 'den Werten im ' + x]); });
+    Object.keys(V.countries).sort(function (a, b) { return a === 'DE' ? -1 : b === 'DE' ? 1 : V.countries[a] < V.countries[b] ? -1 : 1; }).forEach(function (c) { WO.push(['land:' + c, V.countries[c], 'dem Börsenland ' + V.countries[c]]); });
+  }
   WO.forEach(function (w) { if (w[0].indexOf('list:') === 0) V.names[w[0]] = w[1]; });
   var woOf = function (w) { return WO.filter(function (x) { return x[0] === w; })[0] || [w, V.baseLabel(w)]; };
   var woLabel = function (w) { return woOf(w)[1]; };
@@ -150,6 +159,12 @@
   var DIV = [mk('Dividende steigt seit 10 Jahren', 'all', { ds: 1 }, 'dividende', 50, { s: ['divYrs', -1] }), mk('Hohe Dividendenrendite, große Werte', 'all', { big: 0 }, 'dividende', 50, { x: [['divYield', 'gte', 4]] }),
     mk('Dividende wächst zweistellig', 'all', {}, 'dividende', 50, { x: [['divGr', 'gte', 10], ['divYield', 'gte', 1.5]], s: ['divGr', -1] }),
     mk('Dividende aus dem Cashflow gedeckt', 'all', {}, 'dividende', 50, { x: [['divYield', 'gte', 2], ['payout', 'gte', 0], ['payout', 'lte', 80]] }), mk('Dividenden im Dow Jones', 'DJIA', {}, 'dividende', 30)];
+  var EUR = D.europe ? [mk('DAX-Werte mit KGV unter 15', 'DAX', {}, 'bewertung', 40, { x: [['pe', 'lte', 15]], s: ['pe', 1] }),
+    mk('DAX: Dividendenrendite', 'DAX', {}, 'dividende', 40, { c: ['divYield', 'payout', 'fcfYield', 'pe', 'mcap'], s: ['divYield', -1] }),
+    mk('Deutschland: die größten Werte', 'land:DE', {}, 'ueberblick', 25, { c: ['mcap', 'perf1y', 'pe', 'revGrowth', 'netMargin', 'divYield'], s: ['mcap', -1] }),
+    mk('Europa: Wachstum mit Marge', 'eu', { rev: 1, mar: 2, big: 0 }, 'wachstum', 50, { c: ['revGrowth', 'niGrowthTtm', 'grossMargin', 'netMargin', 'mcap'] }),
+    mk('Europa: Große Namen unter dem Hoch', 'eu', { big: 1, lo: 1 }, 'kurs', 30, { c: ['perf1y', 'perf6m', 'perf1m', 'dist52wH', 'pe', 'mcap'] }),
+    mk('EURO STOXX 50: Bewertung', 'EURO STOXX 50', {}, 'bewertung', 50)].filter(function (s) { return V.euIndexes.indexOf(s.wo) >= 0 || s.wo === 'eu' || s.wo.indexOf('land:') === 0; }) : [];
   var SECR = SECS.map(function (k) { return mk('Sektor ' + D.sectors[k], 'sec:' + k, {}, 'ueberblick', 25); });
   var MARKT = mk('Der Markt nach Sektoren', 'all', { big: 0 }, 'ueberblick', 50);
   /* Report des Tages: wechselt täglich durch alle fertigen Reports mit Frage; übersprungen wird, was heute unter 5 Treffer hat */
@@ -184,7 +199,7 @@
   /* Kopf des Starts: der Report des Tages als aufgefächertes Heft (Owner-Entscheidung 06.12.2026) */
   function hero(d, r) {
     var a = r.all, s = d[3], rc = recipe(s), sf = rc.s[0], go = link('r', s);
-    var top = r.rows.slice(0, 3).map(function (i, n) { return '<span class="hr"><b>' + (n + 1) + '</b>' + logo(i, 's') + '<span>' + esc(C.n[i]) + '</span><em>' + V.fmt(sf, C[sf][i]) + '</em></span>'; }).join('');
+    var top = r.rows.slice(0, 3).map(function (i, n) { return '<span class="hr"><b>' + (n + 1) + '</b>' + logo(i, 's') + '<span>' + esc(C.n[i]) + '</span><em>' + V.fmt(sf, C[sf][i], i) + '</em></span>'; }).join('');
     return '<section class="hero h2v"><div class="eb">Report des Tages · ' + esc(d[0]) + '</div><a class="desk" href="' + go + '"><span class="sh3 s3"></span><span class="sh3 s2"></span><span class="sh3 s1"><span class="k"><i></i>Vision Universe · Report</span><span class="tg">Heute neu</span><span class="tt">' + esc(d[1]) + '</span><span class="nn"><b>' + a.length + '</b>Aktien</span>' + top + '</span></a>' +
       '<h1>' + esc(d[2]) + '</h1><div class="cta2"><a class="btn tap go" href="' + go + '">Aufschlagen</a><a class="rnd tap" href="' + link('p', s) + '" aria-label="PDF ansehen">' + sv(I.pdf, 20) + '</a><button class="rnd tap" id="dice" aria-label="Überrasch mich">' + sv(I.dice, 20) + '</button></div></section>';
   }
@@ -194,7 +209,7 @@
   }
   var shead = function (id, h2, sub) { return '<div class="sh"' + (id ? ' id="' + id + '"' : '') + '><h2>' + h2 + '</h2><span>' + sub + '</span></div>'; };
   var rail = function (a) { return '<div class="rail">' + a.map(poster).join('') + '</div>'; };
-  var TABS = [['Bauen', 'sec-bauen'], ['Diese Woche', 'sec-woche'], ['Beliebt', 'sec-beliebt'], ['Discover', 'sec-discover'], ['Themen', 'sec-themen'], ['Rückblick', 'sec-rueck'], ['Dividende', 'sec-div'], ['Sektoren', 'sec-sektoren'], ['Quant', 'sec-quant'], ['Meine', 'sec-meine']];
+  var TABS = [['Bauen', 'sec-bauen'], ['Diese Woche', 'sec-woche']].concat(D.europe ? [['Europa', 'sec-europa']] : []).concat([ ['Beliebt', 'sec-beliebt'], ['Discover', 'sec-discover'], ['Themen', 'sec-themen'], ['Rückblick', 'sec-rueck'], ['Dividende', 'sec-div'], ['Sektoren', 'sec-sektoren'], ['Quant', 'sec-quant'], ['Meine', 'sec-meine']]);
   function home(keep) {
     document.body.className = ''; view = 'home';
     var d = daily(), r = runS(d[3]), shelf = store.get('vu-rs-shelf', []), eds = editions();
@@ -202,6 +217,7 @@
     h += '<div class="tabs2">' + TABS.map(function (t) { return '<button class="tab" data-go="' + t[1] + '">' + t[0] + '</button>'; }).join('') + '</div>';
     h += '<section class="build" id="sec-bauen"><div class="eb">Dein eigener Report · in einem Satz</div><div class="s">Zeig mir Aktien aus <u>dem S&amp;P 500</u>, bei denen <u>der Umsatz wächst</u> und <u>das KGV gesunken ist</u>.</div><div class="bb"><a class="btn bk tap" href="' + link('b', fresh('all')) + '">Report bauen</a><button class="btn o tap" id="dice2">' + sv(I.dice, 18) + 'Überrasch mich</button></div></section>';
     h += shead('sec-woche', 'Diese Woche', 'Stand heute') + rail(WEEK);
+    if (EUR.length) h += shead('sec-europa', 'Europa', 'Kurse und Zahlen in Euro') + rail(EUR);
     h += shead('sec-beliebt', 'Beliebte Reports', 'Trefferzahl von heute') + rail(POP);
     h += shead('sec-discover', 'Aus Discover', LIDS.length + ' Listen') + rail(LIDS.map(function (id) { return lst(id); }));
     h += shead('sec-themen', 'Themen als Report', THEMES.length + ' Themen · 1 Jahr') + '<div class="rail">' + FEAT.filter(function (t) { return DLIST['thema-' + t[0]]; }).map(themeTile).join('') +
@@ -257,13 +273,13 @@
     var rc = recipe(S); R = V.pdf(rc);
     var rows = R.rows, all = R.all, bw = bwOf(S), cols = BW[bw][1], sf = rc.s[0], saved = isSaved();
     var h = '<section class="rtop">' + back('#/', 'Reports') + '<div class="kick2"><span class="pill up">Report</span><span>' + esc(woLabel(S.wo)) + '</span></div><h1 contenteditable="true" spellcheck="false" id="title">' + esc(rc.t) + '</h1><p class="sm mut">' + esc(V.ruleText(rc)) + '.</p>' +
-      '<div class="cnt"><div class="num" id="cnt">' + all.length + '</div><div class="l">' + (all.length === 1 ? 'Aktie' : 'Aktien') + '<small>von ' + nf(R.base, 0) + ' · Stand ' + V.dateDe(D.asOf) + '</small></div></div></section>';
+      '<div class="cnt"><div class="num" id="cnt">' + all.length + '</div><div class="l">' + (all.length === 1 ? 'Aktie' : 'Aktien') + '<small>von ' + nf(R.base, 0) + ' · Stand ' + V.dateDe(V.region() === 'EUROPE' && D.europe ? D.europe.asOf : D.asOf) + '</small></div></div></section>';
     var fx = V.facts(rc, R), sn = seenNew(all); if (sn) fx.unshift(sn);
     if (fx.length) h += '<div class="sh"><h2>Was auffällt</h2><span>aus den Zahlen</span></div><div class="px"><ol class="tile fxl">' + fx.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ol></div>';
     if (!all.length) h += '<div class="zero">Keine Aktie erfüllt alle Bedingungen. Nimm eine Bedingung heraus oder stelle sie lockerer.</div>';
     else {
       h += '<div class="sh"><h2>Die ersten drei</h2><span>nach ' + esc(F[sf].l) + '</span></div><div class="rail" style="gap:4px">' + rows.slice(0, 3).map(function (i, n) {
-        return '<div class="pod"><span class="nr">' + (n + 1) + '</span><a class="tile tap" href="' + AKTIE + C.s[i] + '">' + logo(i) + '<div class="nm">' + esc(C.n[i]) + '</div><div class="c">' + spark(i, 100, 36, { fill: .3 }) + '</div>' + val(sf, C[sf][i]) + '</a></div>';
+        return '<div class="pod"><span class="nr">' + (n + 1) + '</span><a class="tile tap" href="' + href(i) + '">' + logo(i) + '<div class="nm">' + esc(C.n[i]) + '</div><div class="c">' + spark(i, 100, 36, { fill: .3 }) + '</div>' + val(sf, C[sf][i], i) + '</a></div>';
       }).join('') + '</div>';
       h += '<div class="st3 mt16"><div class="tile"><div class="num">' + rows.length + '</div><div class="xs">im Report' + (all.length > rows.length ? ' von ' + all.length : '') + '</div></div>' + cols.filter(function (k) { return k !== 'mcap'; }).slice(0, 2).map(function (k) {
         return '<div class="tile"><div class="num">' + V.fmt(k, median(rows.map(function (i) { return C[k][i]; }))).replace(' %', '&#8239;%') + '</div><div class="xs mut">Median ' + esc(F[k].l) + '</div></div>';
@@ -272,12 +288,12 @@
       var mx = Math.max.apply(null, rows.map(function (i) { return Math.abs(C[sf][i] || 0); })) || 1, sub = cols.filter(function (k) { return k !== sf; }).slice(0, 2);
       h += '<div class="px"><div class="tile rk">' + rows.map(function (i, n) {
         var v = C[sf][i];
-        return '<a class="rr" href="' + AKTIE + C.s[i] + '"><span class="no">' + (n + 1) + '</span>' + logo(i, 's') + '<span class="f1"><span class="nm" style="display:block">' + esc(C.n[i]) + '</span>' + (C.was[i] ? '<span class="sub wa" style="display:block">' + esc(C.was[i]) + '</span>' : '') + '<span class="sub" style="display:block">' + sub.map(function (k) { return esc(F[k].l) + ' ' + V.fmt(k, C[k][i]); }).join(' · ') + '</span><span class="mb"><i class="' + (v < 0 ? 'neg' : '') + '" style="width:' + (v == null ? 0 : Math.max(3, Math.abs(v) / mx * 100)).toFixed(1) + '%"></i></span></span><span class="c">' + spark(i, 46, 26, { sw: 1.6, color: '#fff' }) + '</span>' + val(sf, v) + '</a>';
+        return '<a class="rr" href="' + href(i) + '"><span class="no">' + (n + 1) + '</span>' + logo(i, 's') + '<span class="f1"><span class="nm" style="display:block">' + esc(C.n[i]) + '</span>' + (C.was[i] ? '<span class="sub wa" style="display:block">' + esc(C.was[i]) + '</span>' : '') + '<span class="sub" style="display:block">' + sub.map(function (k) { return esc(F[k].l) + ' ' + V.fmt(k, C[k][i], i); }).join(' · ') + '</span><span class="mb"><i class="' + (v < 0 ? 'neg' : '') + '" style="width:' + (v == null ? 0 : Math.max(3, Math.abs(v) / mx * 100)).toFixed(1) + '%"></i></span></span><span class="c">' + spark(i, 46, 26, { sw: 1.6, color: '#fff' }) + '</span>' + val(sf, v, i) + '</a>';
       }).join('') + '</div></div>';
-      var sec = {}; rows.forEach(function (i) { var s = D.sectors[C.sec[i]] || 'Sonstige'; sec[s] = (sec[s] || 0) + 1; });
+      var sec = {}; rows.forEach(function (i) { var s = V.secName(i) || 'Sonstige'; sec[s] = (sec[s] || 0) + 1; });
       var sl = Object.keys(sec).sort(function (a, b) { return sec[b] - sec[a]; }), top = sl.slice(0, 4), rest = sl.slice(4).reduce(function (a, s) { return a + sec[s]; }, 0), col = ['#c8f531', '#ffffff', '#8f959d', '#5d636b', '#2f3134'];
       var parts = top.map(function (s) { return [s, sec[s]]; }); if (rest) parts.push(['Weitere', rest]);
-      h += '<div class="sh"><h2>Sektoren</h2><span>' + sl.length + ' im Report</span></div><div class="px"><div class="tile"><div class="secb">' + parts.map(function (p, k) { return '<i style="flex:' + p[1] + ';background:' + col[k] + '"></i>'; }).join('') + '</div><div class="secl">' + parts.map(function (p, k) { return '<span><i style="background:' + col[k] + '"></i>' + esc(p[0]) + ' ' + p[1] + '</span>'; }).join('') + '</div></div></div>';
+      h += '<div class="sh"><h2>' + (V.region() === 'EUROPE' ? 'Börsenländer' : 'Sektoren') + '</h2><span>' + sl.length + ' im Report</span></div><div class="px"><div class="tile"><div class="secb">' + parts.map(function (p, k) { return '<i style="flex:' + p[1] + ';background:' + col[k] + '"></i>'; }).join('') + '</div><div class="secl">' + parts.map(function (p, k) { return '<span><i style="background:' + col[k] + '"></i>' + esc(p[0]) + ' ' + p[1] + '</span>'; }).join('') + '</div></div></div>';
       h += '<div class="px mt16"><div class="tile"><b style="display:block">Wie viele im Report?</b><span class="sm mut">Die Rangliste und das PDF zeigen die ersten ' + rows.length + '.</span><div class="fl g8 mt12" role="group" aria-label="Anzahl im Report">' + [10, 25, 50].map(function (n) { return '<button class="tab' + ((S.n || 25) === n ? ' on' : '') + '" data-n="' + n + '" aria-pressed="' + ((S.n || 25) === n) + '">' + n + '</button>'; }).join('') + '</div></div></div>';
     }
     h += '<p class="legal">Trefferliste nach den eingestellten Regeln. Keine Anlageberatung, keine Empfehlung. Kurslinien zeigen den Verlauf über ein Jahr.</p>';
@@ -306,7 +322,7 @@
     else {
       var sf = rc.s[0];
       h += '<div class="px mt12"><div class="tile rk">' + R.rows.slice(0, 4).map(function (i, n) {
-        return '<div class="rr"><span class="no">' + (n + 1) + '</span>' + logo(i, 's') + '<span class="f1"><span class="nm" style="display:block">' + esc(C.n[i]) + '</span><span class="sub" style="display:block">' + esc(D.sectors[C.sec[i]] || '') + '</span></span><span class="c">' + spark(i, 46, 26, { sw: 1.6, color: '#fff' }) + '</span>' + val(sf, C[sf][i]) + '</div>';
+        return '<div class="rr"><span class="no">' + (n + 1) + '</span>' + logo(i, 's') + '<span class="f1"><span class="nm" style="display:block">' + esc(C.n[i]) + '</span><span class="sub" style="display:block">' + esc(V.secName(i)) + '</span></span><span class="c">' + spark(i, 46, 26, { sw: 1.6, color: '#fff' }) + '</span>' + val(sf, C[sf][i], i) + '</div>';
       }).join('') + '</div></div>';
     }
     h += '<p class="legal">Jede Bedingung hat drei Stärken: locker, mittel, streng. Ein Tipp auf das grüne Wort ändert sie.</p>';
@@ -325,7 +341,7 @@
   function sheet(html) { $('#sheet').innerHTML = '<div class="grab"></div><div class="shc">' + html + '</div>'; $('#sheet').classList.add('on'); $('#sheetbg').classList.add('on'); document.body.classList.add('rs-sheet'); }
   function closeSheet() { $('#sheet').classList.remove('on'); $('#sheetbg').classList.remove('on'); document.body.classList.remove('rs-sheet'); }
   function sheetWo() {
-    var grp = [['Märkte', WO.slice(0, WO_M)], ['Sektoren', WO.slice(WO_M, WO_S)], ['Listen aus Discover', WO.slice(WO_S, WO_L)], ['Themen', WO.slice(WO_L)]];
+    var grp = [['Märkte', WO.slice(0, WO_M)], ['Europa (in Euro)', WO.slice(WO_T)], ['Sektoren', WO.slice(WO_M, WO_S)], ['Listen aus Discover', WO.slice(WO_S, WO_L)], ['Themen', WO.slice(WO_L, WO_T)]].filter(function (g) { return g[1].length; });
     sheet('<h2>Wo suchen?</h2><p class="sm mut">Die Zahl zeigt, wie viele Aktien dort mit deinen Bedingungen bleiben.</p>' + grp.map(function (g) {
       return '<div class="q">' + g[0] + '</div><div class="opts">' + g[1].map(function (w) { var s = clone(S); s.wo = w[0]; var n = count(s); return '<button class="opt' + (w[0] === S.wo ? ' on' : '') + '" data-wo="' + w[0] + '">' + esc(w[1]) + ' <em class="' + (n ? '' : 'z') + '">' + n + '</em></button>'; }).join('') + '</div>';
     }).join(''));

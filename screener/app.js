@@ -93,6 +93,7 @@
      Europa-Aktienseite (/discover/#/s/EUROPE/<securityId>), zeigen den Kurs in Euro (cur) mit „umgerechnet aus CHF“ (ou) und
      merken in der Europa-Liste von Discover (securityId; angemeldet zugleich im Konto über die instrumentId des Katalogs).
      US-Zeilen bleiben unverändert. */
+  function euRowAt(i) { var d = ds(); return !!(d && d.cols.rg && d.cols.rg[i] === 'EUROPE'); }
   function euRow(sym) { var d = ds(), i = d && d.cols.rg ? d.indexOf(sym) : -1; return i >= 0 && d.cols.rg[i] === 'EUROPE' ? i : -1; }
   function stockHref(sym) { var i = euRow(sym); return i >= 0 ? '/discover/#/s/EUROPE/' + encodeURIComponent(ds().cols.eu[i]) : '/aktie/#/' + encodeURIComponent(sym); }
   function priceText(i) { var d = ds(), t = F.format('price', d.value('price', i)); var c = d.cols.cur && d.cols.cur[i]; return !c || c === 'USD' ? t : t.replace(/\$$/, c === 'EUR' ? '€' : c); }
@@ -486,7 +487,7 @@
     var d = ds(), parts = [];
     Q.filters(state.query).forEach(function (f) {
       var def = F.field(f.field); if (!def || def.kind !== 'number' || parts.length >= 3) return;
-      parts.push(shortField(def.id) + ' ' + F.format(def, d.value(def.id, i)));
+      parts.push((euRowAt(i) ? shortField(def.id).replace('$', '€') : shortField(def.id)) + ' ' + (def.unit === 'usd' && euRowAt(i) ? d.text(def.id, i) : F.format(def, d.value(def.id, i))));
     });
     return parts.length ? parts.join(' · ') : subLine(i);
   }
@@ -882,18 +883,18 @@
     var f = F.field(fieldId), v = ds().value(fieldId, i);
     if (v === null || v === undefined) return h('span', { class: 'sc-vpill is-none', text: '–' });
     if (f && f.unit === 'pct' && typeof v === 'number') return h('span', { class: 'vu-chg' + (v < 0 ? ' vu-chg--down' : '') }, [h('span', { 'aria-hidden': 'true', text: v < 0 ? '▼' : '▲' }), ' ' + F.format(f, Math.abs(v), { signed: false }).replace(/,0 %$/, ' %')]);
-    return h('span', { class: 'sc-vpill', text: fieldId === 'price' ? priceText(i) : F.format(f, v) });
+    return h('span', { class: 'sc-vpill', text: fieldId === 'price' ? priceText(i) : f && f.unit === 'usd' ? ds().text(fieldId, i) : F.format(f, v) });
   }
   /** Trefferzeile (FX05): Logo, Name, was die Firma macht, die gesuchte Zahl als Pille. */
   function hitRow(i) {
     var d = ds(), sym = d.symbol(i), fs = Q.filters(state.query), key = fs.length && F.field(fs[0].field) && F.field(fs[0].field).kind === 'number' ? fs[0].field : 'marketCap';
-    /* Europa-Zeile: kein Börsenwert aus SEC-Meldungen – die Sortierkennzahl oder der Kurs in Euro. */
-    if (key === 'marketCap' && d.cols.rg && d.cols.rg[i] === 'EUROPE') { var sf = F.field(state.query.sort.field); key = sf && sf.kind === 'number' && sf.id !== 'marketCap' ? sf.id : 'price'; }
+    /* Europa-Zeile ohne Börsenwert (keine Geschäftszahlen aus Fiscal.ai): die Sortierkennzahl oder der Kurs in Euro. */
+    if (key === 'marketCap' && d.cols.rg && d.cols.rg[i] === 'EUROPE' && d.value('marketCap', i) == null) { var sf = F.field(state.query.sort.field); key = sf && sf.kind === 'number' && sf.id !== 'marketCap' ? sf.id : 'price'; }
     var open = function () { if (state.select) toggleSelect(sym); else openPeek(sym); };
     return h('article', { class: 'sc-hr', tabindex: '0', role: 'button', 'aria-label': d.name(i) + ', ' + sym + ': Vorschau öffnen', onclick: open, onkeydown: function (e) { if (e.key === 'Enter' && e.target === this) open(); } }, [
       state.select ? selectToggle(sym) : logo(sym),
       h('div', { class: 'sc-hr-id' }, [h('b', { text: shortName(d.name(i)) }), h('span', { text: d.cols.was && d.cols.was[i] ? d.cols.was[i] : d.cols.rg && d.cols.rg[i] === 'EUROPE' ? sym + ' · ' + euSub(i) : sym })]),
-      h('div', { class: 'sc-hr-r' }, [valuePill(key, i), h('small', { text: shortField(key) })])]);
+      h('div', { class: 'sc-hr-r' }, [valuePill(key, i), h('small', { text: euRowAt(i) ? shortField(key).replace('$', '€') : shortField(key) })])]);
   }
   /** Vorschau eines Treffers als Sheet (FX06): „Erfüllt deinen Filter“, Kurs 1 Jahr, drei Zahlen, Aktie öffnen · Merken · Nächster. */
   function openPeek(sym, opts) {
@@ -915,7 +916,7 @@
             x.pass === true ? h('span', { class: 'sc-visually-hidden', 'data-verdict': 'strong', text: 'erfüllt' }) : x.pass === false ? verdictEl('weak', 'nicht erfüllt') : verdictEl('none', 'ohne Angabe')]);
         }))) : null,
         chart,
-        h('div', { class: 'sc-peek-nums' }, [['Börsenwert', F.format('marketCap', d.value('marketCap', i)), ''], ['KGV', d.text('pe', i), ''], ['Nettomarge', F.format('netMargin', nm), 'GJ']].map(function (x) {
+        h('div', { class: 'sc-peek-nums' }, [['Börsenwert', euRowAt(i) ? d.text('marketCap', i) : F.format('marketCap', d.value('marketCap', i)), ''], ['KGV', d.text('pe', i), ''], ['Nettomarge', F.format('netMargin', nm), 'GJ']].map(function (x) {
           return h('div', { class: 'sc-peek-num' }, [h('small', { text: x[0] }), h('b', { class: 'sc-num', text: x[1] }), x[2] ? h('span', { text: x[2] }) : null]);
         })),
         h('div', { class: 'sc-peek-act' }, [h('a', { class: 'vu-btn vu-btn--ink sc-peek-open', href: euRow(cur) >= 0 ? stockHref(cur) : '/aktie/?t=' + encodeURIComponent(cur) }, 'Aktie öffnen'), watchBtn(cur),
