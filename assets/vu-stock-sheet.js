@@ -16,7 +16,7 @@
    VUStockSheet.open(ticker, {name, trigger})  öffnet die Vorschau (VUUI.popup); liefert Promise<boolean>
                                                Europa (Phase 1, Owner 20.12.2026): ticker = securityId (ref_SAP_DE_XETR) bzw.
                                                data-vu-stock-region="EUROPE" am Auslöser – Vorschau aus der Discover-Kursreihe
-                                               /discover/data/europe/series/<securityId>.json, „Ganz öffnen“ = Discover-Seite
+                                               /discover/data/europe/series/<securityId>.json, „Ganz öffnen“ = Aktienseite /aktie/
    VUStockSheet.bind(root)                     Klick-Delegation auf [data-vu-stock] (für eigene Seiten)
    VUStockSheet.model / .draw / .data          geteilt mit der Aktienseite /aktie/ (aktie/app.js)
 
@@ -783,7 +783,7 @@
      Vorschau, nur was die Discover-Europa-Seite trägt – Logo, Name, Kürzel und Börse, Schlusskurs in Landeswährung (Euro bei
      Euro-Titeln; der Dollar-Schalter rechnet Europa-Kurse nicht um), Veränderung über zwölf Monate aus derselben Regel wie die
      Discover-Seite (discover/engines/europe-detail.js#metricsFromCloses: keine Rendite über einen ungeklärten Kurssprung),
-     Kurslinie eines Jahres und „Ganz öffnen“ = Discover-Aktienseite (StockContext.page). Keine Urteile. Modul-Pillen nur aus
+     Kurslinie eines Jahres und „Ganz öffnen“ = Aktienseite /aktie/#/<Kürzel> (StockContext.page, Europa-Phase 2, aktie/europa.js). Keine Urteile. Modul-Pillen nur aus
      dem Verfügbarkeits-Manifest (/core/data/stock-availability/<shard>.json, wie der Navigator): Quant Europa, Technical,
      Chartbild, Elliott und Fundamental, wenn sie den Titel nachweislich führen; Supertrader führt Europa nicht (nur
      Schattenlauf, StockContext.ROUTABLE). Kein Tageswert: Discover zeigt für
@@ -801,7 +801,7 @@
     var mic = String(s.securityId || "").slice(String(s.securityId || "").lastIndexOf("_") + 1);
     var name = s.name || fd.name || s.securityId, ticker = s.ticker || fd.ticker || null, last = pts[pts.length - 1] || null;
     var out = { region: "EUROPE", securityId: s.securityId, ticker: ticker, name: name, short: shortName(name), logoKey: s.logoKey || null,
-      exchange: s.exchanges && s.exchanges.label ? s.exchanges.label(mic) : mic, mic: mic, points: pts, href: s.page || "/discover/#/s/EUROPE/" + encodeURIComponent(s.securityId || "") };
+      exchange: s.exchanges && s.exchanges.label ? s.exchanges.label(mic) : mic, mic: mic, points: pts, href: s.page || "/aktie/#/" + encodeURIComponent(s.securityId || "") };
     if (last) out.price = { value: last[1], currency: ser.currency || null, date: last[0] };
     var m = s.detail && s.detail.metricsFromCloses ? s.detail.metricsFromCloses(pts) : null;
     if (m) for (var i = 0; i < EU_HORIZONS.length; i++) {
@@ -843,7 +843,7 @@
         root.VUDiscover && root.VUDiscover.EuropeDetail ? true : script("/discover/engines/europe-detail.js"),
         root.VUCore && root.VUCore.Exchanges ? true : script("/core/exchanges.js"), loadEuropeAvail(id)]);
     }).then(function (r) {
-      var page = europePage(id) || "/discover/#/s/EUROPE/" + encodeURIComponent(id);
+      var page = europePage(id) || "/aktie/#/" + encodeURIComponent(id);
       if (!r[0] || !Array.isArray(r[0].points) || r[0].securityId !== id) { root.location.assign(page); return true; }
       var v = summarizeEurope({ securityId: id, name: opt.name || (tr && tr.getAttribute("data-vu-stock-name")) || null, ticker: tr && tr.getAttribute("data-vu-stock-ticker"),
         logoKey: opt.logoKey || (tr && tr.getAttribute("data-vu-stock-logo")) || null, series: r[0], fundamentals: r[1],

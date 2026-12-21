@@ -442,7 +442,7 @@ test("Europa: SAP.DE aus dem Katalog mit Kurs in Euro und Europa-Link; Europa-Li
   const v = W.view(ix, { instrumentId: sap.instrumentId, ticker: "SAP.DE" }, REAL_NOW);
   assert.equal(v.region, "EUROPE");
   assert.equal(v.securityId, "ref_SAP_DE_XETR");
-  assert.equal(v.href, "/discover/#/s/EUROPE/ref_SAP_DE_XETR");
+  assert.equal(v.href, "/aktie/#/SAP.DE", "Europa-Phase 2: die Aktienseite /aktie/");
   /* Ohne Verfügbarkeits-Ausschnitt: nur die Aktienseite, alle Module "unknown" (nichts behauptet), Supertrader nie. */
   assert.ok(v.links.every(l => l.product === "discover"));
   assert.deepEqual(v.modules.map(m => [m.product, m.state]), [["quant", "unknown"], ["technical", "unknown"], ["technik", "unknown"], ["elliott", "unknown"], ["fundamental", "unknown"], ["supertrader", "unavailable"]]);

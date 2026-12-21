@@ -41,7 +41,7 @@
 
   if (!Identity || typeof Identity.securityIdForTicker !== "function") throw new Error("VUCore.Identity fehlt (core/identity.js vor stock-context.js laden)");
 
-  var VERSION = "core-stock-context-1.5.0";  /* 1.4.0: Technical/Technik/Elliott Europa; 1.5.0: Fundamental und Quant Europa */
+  var VERSION = "core-stock-context-1.6.0";  /* 1.4.0: Technical/Technik/Elliott Europa; 1.5.0: Fundamental und Quant Europa; 1.6.0: Europa-Aktienseite /aktie/ */
   var REGIONS = Object.freeze(["US", "EUROPE"]);
   /* Reihenfolge der Kacheln im Navigator. */
   var PRODUCTS = Object.freeze(["discover", "quant", "technical", "technik", "elliott", "supertrader", "fundamental", "hedgefonds"]);
@@ -186,12 +186,14 @@
   }
 
   /** Aktienseite eines Listings - das Ziel, wenn ein anderes Produkt "diese Aktie" oeffnet (ETF-Bestand, Suche, Kopf):
-      US die Aktienzentrale /aktie/#/<T>, Europa die Discover-Seite des Listings (Europa hat keine Aktienzentrale;
-      Europa-Phase 1, Owner 20.12.2026). */
+      die Aktienzentrale /aktie/#/<T>. Europa (Phase 2, Owner 21.12.2026: „so integriert wie US-Aktien“): /aktie/#/<Kuerzel>
+      (SAP.DE, aktie/europa.js), ohne belegtes Kuerzel /aktie/#/<securityId>; die Discover-Seite /discover/#/s/EUROPE/<id>
+      bleibt fuer Lesezeichen erreichbar (href(ctx, "discover")). */
   function page(ctx) {
     var ok = ctx && (ctx.region === "US" ? US_TICKER.test(ctx.ticker || "") : ctx.region === "EUROPE" && EU_SECURITY_ID.test(ctx.securityId || ""));
     if (!ok) throw fail("INVALID_CONTEXT");
-    return ctx.region === "US" ? "/aktie/#/" + enc(ctx.ticker) : "/discover/#/s/EUROPE/" + enc(ctx.securityId);
+    if (ctx.region === "US") return "/aktie/#/" + enc(ctx.ticker);
+    return "/aktie/#/" + (ctx.ticker && EU_TICKER.test(ctx.ticker) ? enc(ctx.ticker) : enc(ctx.securityId));
   }
 
   var FUNDAMENTAL_VIEWS = ["methodik", "ranglisten", "branchen", "suche", "entdecken"];

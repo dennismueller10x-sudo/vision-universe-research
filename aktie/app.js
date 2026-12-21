@@ -37,10 +37,19 @@
     /* Eine Schreibweise (Owner 29.11.2026): #/brk.b, #/BRK.B und #/BRK%20B meinen BRK-B (VUCore.StockAddress.normalizeTicker). */
     var hash = root.location.hash || "";
     try { hash = decodeURIComponent(hash); } catch (e) { /* bleibt roh */ }
+    if (euRoute()) return null; /* Europa (SAP.DE, VOD.L, ref_SAP_DE_XETR): aktie/europa.js, nie zu einem US-Kürzel umgeschrieben */
     var m = /^#\/([A-Za-z0-9][A-Za-z0-9. _-]{0,11})(?:\/([a-z]{1,16}))?\/?$/.exec(hash), A = root.VUCore && root.VUCore.StockAddress;
     var t = m ? (A && A.normalizeTicker ? A.normalizeTicker(m[1]) : m[1].toUpperCase()) : null;
     if (t && m[1] !== t && US_TICKER.test(t) && root.history && root.history.replaceState) root.history.replaceState(root.history.state, "", root.location.pathname + root.location.search + "#/" + t + (m[2] ? "/" + m[2] : ""));
     return t && US_TICKER.test(t) ? { ticker: t, mod: m[2] && (SHEET_IDS.indexOf(m[2]) >= 0 || m[2] === "reel" || m[2] === "analyse") ? m[2] : null } : null;
+  }
+  /* Europa (Owner 21.12.2026): /aktie/#/SAP.DE, /aktie/#/ref_SAP_DE_XETR und /aktie/#/SAP.DE/<modul> zeigt aktie/europa.js. */
+  function euRoute() {
+    var E = root.VUAktieEuropa, hash = root.location.hash || "";
+    if (!E) return null;
+    try { hash = decodeURIComponent(hash); } catch (e) { /* bleibt roh */ }
+    var m = /^#\/([A-Za-z0-9][A-Za-z0-9._-]{0,31})(?:\/([a-z]{1,16}))?\/?$/.exec(hash);
+    return m && E.isEuropeRoute(m[1]) ? { raw: m[1], mod: m[2] || null } : null;
   }
   function sh(title, more, attr) { return '<div class="k-sh"><h2>' + esc(title) + "</h2>" + (more ? "<button type=\"button\" class=\"k-tap\" " + (attr || "") + "><span>" + esc(more) + " ›</span></button>" : "") + "</div>"; }
   var MARK = { strong: "▲", weak: "▼", mid: "●" };
@@ -638,6 +647,18 @@
     });
   }
   function route() {
+    var eu = euRoute(), E = root.VUAktieEuropa;
+    if (eu) {
+      doc.documentElement.setAttribute("data-state", "PAGE");
+      if (state && state.dayHead) state.dayHead.dispose();
+      if (state && state.liveStop) state.liveStop();
+      if (state && state.chart) state.chart.dispose();
+      state = null;
+      if (gfHandle) { gfHandle.destroy(); gfHandle = null; }
+      E.show(eu.raw, eu.mod);
+      return;
+    }
+    if (E && E.active()) E.leave();
     var r = routeOfHash();
     if (r) {
       doc.documentElement.setAttribute("data-state", "PAGE");
@@ -654,6 +675,7 @@
   }
 
   main.addEventListener("click", function (e) {
+    if (root.VUAktieEuropa && root.VUAktieEuropa.click(e)) return;
     var go = e.target.closest("[data-ak-an-go]");
     if (go) { e.preventDefault(); var to = doc.getElementById(go.getAttribute("data-ak-an-go")); if (to) to.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
     var n = e.target.closest("[data-ak-sheet],[data-ak-track],[data-ak-compare],[data-ak-reel]");

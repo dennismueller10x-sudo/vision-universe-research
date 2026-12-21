@@ -55,11 +55,15 @@
     } catch (_) { /* ohne Speicher keine Liste */ }
   }
   /* App-Konzept 2 (Owner 16.11.2026): Ein Treffer, der eine US-Aktie ist (#/s/US_REAL/<T>), öffnet die Vorschau des Rahmens
-     (data-vu-stock, assets/vu-stock-sheet.js); „Ganz öffnen“ führt auf /aktie/#/<T>. Europa-Treffer bleiben auf ihrer Seite. */
+     (data-vu-stock, assets/vu-stock-sheet.js); „Ganz öffnen“ führt auf /aktie/#/<T>. */
   function usTicker(href) { var m = /^#\/s\/US_REAL\/([A-Za-z0-9-]{1,12})(?:$|\?)/.exec(String(href || "")); return m ? m[1].toUpperCase() : null; }
+  /* Europa-Phase 2 (Owner 21.12.2026): ein Europa-Treffer (#/s/EUROPE/<securityId>) öffnet die Aktienseite /aktie/#/<securityId>
+     (aktie/europa.js, sie schreibt die Adresse auf das Kürzel um); die Discover-Seite bleibt für Lesezeichen erreichbar. */
+  function euPage(href) { var m = /^#\/s\/EUROPE\/(ref_[A-Z0-9_]+_[A-Z0-9]{4})(?:$|\?)/.exec(String(href || "")); return m ? "/aktie/#/" + m[1] : null; }
   function stockLink(a, href, name) {
-    var t = usTicker(href);
+    var t = usTicker(href), eu = euPage(href);
     if (t) { a.setAttribute("href", "/aktie/#/" + t); a.setAttribute("data-vu-stock", t); a.setAttribute("data-vu-stock-name", name || t); }
+    else if (eu) a.setAttribute("href", eu);
     return a;
   }
   function forget() { try { global.localStorage.removeItem(RECENT_KEY); } catch (_) {} }
@@ -241,6 +245,7 @@
       schliessen();
       var t = usTicker(hit.href), K = D.V3 && D.V3.kit;
       if (t && K && K.openStock) K.openStock({ universeId: "US_REAL" }, t, hit.n || t);
+      else if (euPage(hit.href)) location.assign(euPage(hit.href));
       else location.hash = hit.href;
     }
 
