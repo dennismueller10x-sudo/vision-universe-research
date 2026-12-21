@@ -66,6 +66,10 @@ export async function buildEurope({ root = process.cwd(), fx: fxIn } = {}) {
   const daxPath = join(base, 'benchmark', 'dax.json');
   const dax = existsSync(daxPath) ? await json(daxPath) : null;
   let withDax = 0;
+  /* Sektor und Branche wie die US-Zeilen (sec, sic2): discover/data/europe/classification.json (scripts/discover/build-europe-classification.mjs). */
+  const clsPath = join(base, 'classification.json');
+  const cls = existsSync(clsPath) ? ((await json(clsPath)).securities || {}) : {};
+  let withSector = 0;
   let converted = 0, nativeKept = 0;
   for (const s of catalog.securities) {
     if (blocked.has(s.securityId)) continue;
@@ -103,7 +107,9 @@ export async function buildEurope({ root = process.cwd(), fx: fxIn } = {}) {
       href: '/discover/#/s/EUROPE/' + encodeURIComponent(s.securityId),
       ...Object.fromEntries(FIELDS.map((f) => [f, m.values[f] ?? null])),
       ...(cmp ? { dax: cmp } : {}),
+      ...(cls[s.securityId] ? { sec: cls[s.securityId].sector, sic2: cls[s.securityId].sic2, sic4: cls[s.securityId].sic4 } : {}),
     });
+    if (cls[s.securityId]) withSector++;
   }
   /* Geschaeftszahlen aus Fiscal.ai (Projektionen unter discover/data/europe/fundamentals), Betraege in Euro: Spalten wie im
      US-Universum (europe-fundamentals.mjs). Owner 20.12.2026. */
@@ -120,7 +126,7 @@ export async function buildEurope({ root = process.cwd(), fx: fxIn } = {}) {
   return {
     schema: SCHEMA, universeId: 'EUROPE', universeLabel: 'Europäische Aktien', asOf, count: rows.length,
     blocked: blocked.size, basis: 'RAW_UNADJUSTED', rule: Metrics.RULE, metricsVersion: Metrics.VERSION,
-    catalogSha256: manifest.catalog?.sha256 || null, coverage: filled, emptyReasons: reasons,
+    catalogSha256: manifest.catalog?.sha256 || null, coverage: { ...filled, sector: withSector }, emptyReasons: reasons,
     currency: { display: 'EUR', convertedFromOther: converted, keptInListingCurrency: nativeKept, fxSource: 'EZB-Referenzkurse je Tag (quant/data/market/fx/ecb)', ...(fx && fx.fxStand ? { fxAsOf: fx.fxStand.asOf } : {}), ...(compare ? { compare } : {}) },
     /* returns: Renditen des Proxys bis zum Kursstand (Brief.daxReturns, dieselbe Rechnung wie row.dax) – eine Zahl fuer Reports. */
     ...(dax ? { benchmark: { id: 'DAX', proxy: Brief.DAX_PROXY, asOf: dax.to || null, rows: withDax, returns: Brief.daxReturns(dax, Detail, asOf) } } : {}), fundamentals, rows,

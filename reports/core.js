@@ -24,8 +24,8 @@
   var setReg = function (b) { REG = regionOf(b); CUR = REG === 'EUROPE' ? 'EUR' : 'USD'; };
   var regIds = function () { var a = []; for (var z = 0; z < N; z++) if ((REG === 'EUROPE') === isEU(z)) a.push(z); return a; };
   var country = function (c) { return EUB && EUB.countries && EUB.countries[c] || c || ''; };
-  /* Gruppe einer Zeile: Sektor (US) oder Börsenland (Europa, dort liegt noch kein Sektor vor) */
-  var secName = function (i) { return isEU(i) ? country(C.co[i]) : D.sectors[C.sec[i]] || ''; };
+  /* Gruppe einer Zeile: Sektor (US und Europa, dieselbe SIC-Zuordnung); nur Europa-Zeilen ohne Sektor zeigen das Börsenland */
+  var secName = function (i) { return D.sectors[C.sec[i]] || (isEU(i) ? country(C.co[i]) : ''); };
   var asOfReg = function () { return REG === 'EUROPE' && EUB.asOf ? EUB.asOf : D.asOf; };
   var APP = 'https://research.visionuniverse.de';
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -189,7 +189,7 @@
 
 
   /* ---------- Was auffällt: Sätze aus den Zahlen (beschreibend, keine Bewertung), für App und PDF ---------- */
-  var secKey = function (i) { return isEU(i) ? 'co:' + (C.co[i] || '') : D.sectors[C.sec[i]] && C.sec[i] !== 'other' ? C.sec[i] : 'other'; };
+  var secKey = function (i) { return D.sectors[C.sec[i]] && C.sec[i] !== 'other' ? C.sec[i] : isEU(i) && !C.sec[i] ? 'co:' + (C.co[i] || '') : 'other'; };
   var keyName = function (k) { return k.indexOf('co:') === 0 ? country(k.slice(3)) || 'Sonstige' : D.sectors[k] || 'Sonstige'; };
   var pctTxt = function (v) { return fmt('perf1y', v); };
   var names = function (ids, n) { var a = ids.slice(0, n || 3).map(function (i) { return C.n[i]; }); return a.length > 1 ? a.slice(0, -1).join(', ') + ' und ' + a[a.length - 1] : a[0] || ''; };
@@ -200,9 +200,10 @@
     var sk = Object.keys(sec).sort(function (a, b) { return sec[b] - sec[a]; });
     var EUr = REG === 'EUROPE', ri = regIds();
     if (r.b.indexOf('sec:') !== 0 && r.b.indexOf('land:') !== 0 && n >= 5) {
-      if (EUr && sec[sk[0]] === n) { /* alle aus einem Börsenland (z. B. DAX): kein eigener Satz */ }
-      else if (sec[sk[0]] / n >= 0.4) f.push(sec[sk[0]] + ' von ' + n + ' Treffern ' + (EUr ? 'notieren in ' + keyName(sk[0]) : 'gehören zum Sektor ' + keyName(sk[0])) + '.');
-      else if (sk.length >= 4) f.push('Breit gestreut: Die ' + n + ' Treffer verteilen sich auf ' + sk.filter(function (k) { return k !== 'other'; }).length + (EUr ? ' Börsenländer' : ' Sektoren') + ', am häufigsten ' + keyName(sk[0]) + ' mit ' + sec[sk[0]] + '.');
+      var land = sk[0].indexOf('co:') === 0;
+      if (EUr && land && sec[sk[0]] === n) { /* alle aus einem Börsenland (z. B. DAX): kein eigener Satz */ }
+      else if (sec[sk[0]] / n >= 0.4) f.push(sec[sk[0]] + ' von ' + n + ' Treffern ' + (land ? 'notieren in ' + keyName(sk[0]) : 'gehören zum Sektor ' + keyName(sk[0])) + '.');
+      else if (sk.length >= 4) f.push('Breit gestreut: Die ' + n + ' Treffer verteilen sich auf ' + sk.filter(function (k) { return k !== 'other'; }).length + (land ? ' Gruppen' : ' Sektoren') + ', am häufigsten ' + keyName(sk[0]) + ' mit ' + sec[sk[0]] + '.');
     }
     var m1 = median(all.map(function (i) { return C.perf1y[i]; })), mA = median(ri.map(function (i) { return C.perf1y[i]; }));
     if (m1 != null && mA != null && n >= 3) f.push('Kurs über ein Jahr im Median ' + pctTxt(m1) + ', über alle ' + nf(ri.length, 0) + (EUr ? ' europäischen' : '') + ' Aktien im Datenstand ' + pctTxt(mA) + '.');

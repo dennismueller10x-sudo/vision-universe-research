@@ -1,0 +1,5461 @@
+{
+ "schema": "vu-europe-classification-source-1",
+ "asOf": "2026-12-21",
+ "taxonomy": "SEC-SIC vierstellig wie die US-Aktien (quant/data/product/sic-peer-taxonomy-v1.json); Sektor und Branche daraus mit products/screener/producer/sic.mjs (sectorForIssuer, MAJOR_GROUPS)",
+ "rules": [
+  "Titel mit eigener US-Notierung bei der SEC (ADR oder Stammaktie im US-Universum): SIC-Code genau wie die US-Aktie (basis SEC, secTicker).",
+  "Sonst: SIC-Code nach der Geschäftstätigkeit laut Geschäftsbericht bzw. Investor-Relations-Angaben, bevorzugt der Code, den vergleichbare US-Aktien tragen (basis ACTIVITY, note mit Begründung).",
+  "Holdings und Mischkonzerne: größter Umsatzbereich (largestSegmentRule, in note vermerkt); reine Beteiligungs- und Investmentgesellschaften ohne operativen Konzernumsatz: 6799 (Holdings und Investmentgesellschaften).",
+  "Zahlungsabwickler (payments): Sektor Finanzen wie PAYMENTS_FIN der US-Aktien, SIC bleibt.",
+  "Nur Codes aus der SEC-Liste (quant/data/sec/sic-history/sic-codes.json) oder dem US-Universum."
+ ],
+ "entries": {
+  "ref_123F_DE_XETR": {
+   "ticker": "123F.DE",
+   "name": "123fahrschule SE",
+   "sic4": "8200",
+   "basis": "ACTIVITY",
+   "note": "Fahrschulen und Fahrausbildung"
+  },
+  "ref_14D_DE_XETR": {
+   "ticker": "14D.DE",
+   "name": "tokentus investment AG",
+   "sic4": "6799",
+   "basis": "ACTIVITY",
+   "note": "Beteiligungsgesellschaft (Blockchain-Unternehmen)"
+  },
+  "ref_1SXP_DE_XETR": {
+   "ticker": "1SXP.DE",
+   "name": "SCHOTT Pharma AG & Co. KGaA",
+   "sic4": "3221",
+   "basis": "ACTIVITY",
+   "note": "Pharmaverpackungen (Spritzen, Fläschchen)"
+  },
+  "ref_1U1_DE_XETR": {
+   "ticker": "1U1.DE",
+   "name": "1&1 AG",
+   "sic4": "4812",
+   "basis": "ACTIVITY",
+   "note": "Mobilfunk- und Festnetzanbieter"
+  },
+  "ref_27N0_DE_XETR": {
+   "ticker": "27N0.DE",
+   "name": "CANNOVUM CANNABIS AG",
+   "sic4": "2833",
+   "basis": "ACTIVITY",
+   "note": "Medizinal-Cannabis (Import, Vertrieb)"
+  },
+  "ref_2GB_DE_XETR": {
+   "ticker": "2GB.DE",
+   "name": "2G Energy AG",
+   "sic4": "3510",
+   "basis": "ACTIVITY",
+   "note": "Blockheizkraftwerke (Gas- und Wasserstoffmotoren)"
+  },
+  "ref_2HRA_DE_XETR": {
+   "ticker": "2HRA.DE",
+   "name": "H&R GmbH & Co. KGaA",
+   "sic4": "2911",
+   "basis": "ACTIVITY",
+   "note": "Raffinerie für Spezialprodukte (Paraffine, Weißöle)"
+  },
+  "ref_4DS_DE_XETR": {
+   "ticker": "4DS.DE",
+   "name": "Daldrup & Söhne Aktiengesellschaft",
+   "sic4": "1381",
+   "basis": "ACTIVITY",
+   "note": "Bohrdienstleistungen (Geothermie, Rohstoffe)"
+  },
+  "ref_7V0_DE_XETR": {
+   "ticker": "7V0.DE",
+   "name": "Novogenia AG",
+   "sic4": "8071",
+   "basis": "ACTIVITY",
+   "note": "Gentests"
+  },
+  "ref_8TRA_DE_XETR": {
+   "ticker": "8TRA.DE",
+   "name": "TRATON SE",
+   "sic4": "3711",
+   "basis": "ACTIVITY",
+   "note": "Lkw und Busse (MAN, Scania, Navistar)"
+  },
+  "ref_93M1_DE_XETR": {
+   "ticker": "93M1.DE",
+   "name": "MPH Health Care AG",
+   "sic4": "6799",
+   "basis": "ACTIVITY",
+   "note": "Beteiligungsgesellschaft (Gesundheitswesen, M1 Kliniken, CR Energy)"
+  },
+  "ref_A1OS_DE_XETR": {
+   "ticker": "A1OS.DE",
+   "name": "All for One Group SE",
+   "sic4": "7373",
+   "basis": "ACTIVITY",
+   "note": "IT-Dienstleister für SAP-Lösungen"
+  },
+  "ref_A2A_MI_XMIL": {
+   "ticker": "A2A.MI",
+   "name": "A2A S.P.A.",
+   "sic4": "4931",
+   "basis": "ACTIVITY",
+   "note": "Energie- und Umweltversorger"
+  },
+  "ref_A6T_DE_XETR": {
+   "ticker": "A6T.DE",
+   "name": "artec technologies AG",
+   "sic4": "7372",
+   "basis": "ACTIVITY",
+   "note": "Software für Videoanalyse und Medienbeobachtung"
+  },
+  "ref_AAD_DE_XETR": {
+   "ticker": "AAD.DE",
+   "name": "AMADEUS FIRE AG",
+   "sic4": "7363",
+   "basis": "ACTIVITY",
+   "note": "Personaldienstleistungen (Zeitarbeit) und Weiterbildung"
+  },
+  "ref_AAF_L_XLON": {
+   "ticker": "AAF.L",
+   "name": "AIRTEL AFRICA PLC",
+   "sic4": "4812",
+   "basis": "ACTIVITY",
+   "note": "Mobilfunk Afrika"
+  },
+  "ref_AAG_DE_XETR": {
+   "ticker": "AAG.DE",
+   "name": "Aumann AG",
+   "sic4": "3559",
+   "basis": "ACTIVITY",
+   "note": "Spezialmaschinen für Elektromobilität (Wickeltechnik)"
+  },
+  "ref_AAL_L_XLON": {
+   "ticker": "AAL.L",
+   "name": "ANGLO AMERICAN PLC",
+   "sic4": "1000",
+   "basis": "ACTIVITY",
+   "note": "Bergbau (Kupfer, Eisenerz)"
+  },
+  "ref_AAQ1_DE_XETR": {
+   "ticker": "AAQ1.DE",
+   "name": "aap Implantate AG",
+   "sic4": "3842",
+   "basis": "ACTIVITY",
+   "note": "Orthopädische Implantate"
+  },
+  "ref_ABBN_SW_XSWX": {
+   "ticker": "ABBN.SW",
+   "name": "ABB Ltd",
+   "sic4": "3613",
+   "basis": "ACTIVITY",
+   "note": "Elektrifizierung und Automatisierung"
+  },
+  "ref_ABDN_L_XLON": {
+   "ticker": "ABDN.L",
+   "name": "ABERDEEN GROUP PLC",
+   "sic4": "6282",
+   "basis": "ACTIVITY",
+   "note": "Vermögensverwaltung"
+  },
+  "ref_ABF_L_XLON": {
+   "ticker": "ABF.L",
+   "name": "ASSOCIATED BRITISH FOODS PLC",
+   "sic4": "5651",
+   "basis": "ACTIVITY",
+   "note": "Holding: Nahrungsmittel und Handel; größter Bereich Primark (Bekleidungshandel)",
+   "largestSegmentRule": true
+  },
+  "ref_ABI_BR_XBRU": {
+   "ticker": "ABI.BR",
+   "name": "ANHEUSER-BUSCH INBEV",
+   "sic4": "2082",
+   "basis": "SEC",
+   "secTicker": "BUD",
+   "note": "SEC-SIC der US-Notierung BUD (dieselbe Zuordnung wie die US-Aktie)"
+  },
+  "ref_ABN_AS_XAMS": {
+   "ticker": "ABN.AS",
+   "name": "ABN AMRO Bank N.V.",
+   "sic4": "6029",
+   "basis": "ACTIVITY",
+   "note": "Universalbank (Privat-, Firmenkunden)"
+  },
+  "ref_ABO_DE_XETR": {
+   "ticker": "ABO.DE",
+   "name": "clearvise AG",
+   "sic4": "4911",
+   "basis": "ACTIVITY",
+   "note": "Stromerzeugung aus Wind- und Solarparks"
+  },
+  "ref_ABX_DE_XETR": {
+   "ticker": "ABX.DE",
+   "name": "Advanced Blockchain AG",
+   "sic4": "6799",
+   "basis": "ACTIVITY",
+   "note": "Beteiligungsgesellschaft (Blockchain)"
+  },
+  "ref_ACA_PA_XPAR": {
+   "ticker": "ACA.PA",
+   "name": "CREDIT AGRICOLE SA",
+   "sic4": "6029",
+   "basis": "ACTIVITY",
+   "note": "Bank (Privat- und Firmenkunden)"
+  },
+  "ref_ACKB_BR_XBRU": {
+   "ticker": "ACKB.BR",
+   "name": "ACKERMANS & VAN HAAREN",
+   "sic4": "1600",
+   "basis": "ACTIVITY",
+   "note": "Holding: größter konsolidierter Bereich Wasserbau (DEME)",
+   "largestSegmentRule": true
+  },
+  "ref_ACS_MC_XMAD": {
+   "ticker": "ACS.MC",
+   "name": "ACS ACTIVIDADES DE CONSTRUCCION Y SERVICIOS, S.A.",
+   "sic4": "1600",
+   "basis": "ACTIVITY",
+   "note": "Bau (Hochtief, Turner)"
+  },
+  "ref_ACT0_DE_XETR": {
+   "ticker": "ACT0.DE",
+   "name": "Alzchem Group AG",
+   "sic4": "2810",
+   "basis": "ACTIVITY",
+   "note": "Spezialchemie (Kreatin, Nitroguanidin)"
+  },
+  "ref_ACWN_DE_XETR": {
+   "ticker": "ACWN.DE",
+   "name": "A.S. Création Tapeten AG",
+   "sic4": "2670",
+   "basis": "ACTIVITY",
+   "note": "Tapetenhersteller"
+  },
+  "ref_ACX_DE_XETR": {
+   "ticker": "ACX.DE",
+   "name": "bet-at-home.com AG",
+   "sic4": "7990",
+   "basis": "ACTIVITY",
+   "note": "Online-Sportwetten"
+  },
+  "ref_ACX_MC_XMAD": {
+   "ticker": "ACX.MC",
+   "name": "ACERINOX SA",
+   "sic4": "3312",
+   "basis": "ACTIVITY",
+   "note": "Edelstahl"
+  },
+  "ref_AC_PA_XPAR": {
+   "ticker": "AC.PA",
+   "name": "ACCOR",
+   "sic4": "7011",
+   "basis": "ACTIVITY",
+   "note": "Hotelbetreiber"
+  },
+  "ref_ADDT_B_ST_XSTO": {
+   "ticker": "ADDT-B.ST",
+   "name": "Addtech AB",
+   "sic4": "5084",
+   "basis": "ACTIVITY",
+   "note": "Vertrieb technischer Komponenten"
+  },
+  "ref_ADEN_SW_XSWX": {
+   "ticker": "ADEN.SW",
+   "name": "Adecco Group AG",
+   "sic4": "7363",
+   "basis": "ACTIVITY",
+   "note": "Zeitarbeit (wie MAN, RHI)"
+  },
+  "ref_ADE_DE_XETR": {
+   "ticker": "ADE.DE",
+   "name": "Bitcoin Group SE",
+   "sic4": "6199",
+   "basis": "ACTIVITY",
+   "note": "Kryptowährungs-Marktplatz bitcoin.de (Coinbase führt bei der SEC 6199); Zweitprüfung"
+  },
+  "ref_ADM_L_XLON": {
+   "ticker": "ADM.L",
+   "name": "ADMIRAL GROUP PLC",
+   "sic4": "6331",
+   "basis": "ACTIVITY",
+   "note": "Kfz-Versicherung"
+  },
+  "ref_ADN1_DE_XETR": {
+   "ticker": "ADN1.DE",
+   "name": "adesso SE",
+   "sic4": "7371",
+   "basis": "ACTIVITY",
+   "note": "IT-Dienstleistungen und Software"
+  },
+  "ref_ADS_DE_XETR": {
+   "ticker": "ADS.DE",
+   "name": "adidas AG",
+   "sic4": "3021",
+   "basis": "ACTIVITY",
+   "note": "Sportschuhe und Sportbekleidung (wie NKE)"
+  },
+  "ref_ADV_DE_XETR": {
+   "ticker": "ADV.DE",
+   "name": "Adtran Networks SE",
+   "sic4": "3661",
+   "basis": "ACTIVITY",
+   "note": "Optische Übertragungstechnik (Netzwerkausrüstung)"
+  },
+  "ref_ADYEN_AS_XAMS": {
+   "ticker": "ADYEN.AS",
+   "name": "Adyen N.V.",
+   "sic4": "7374",
+   "basis": "ACTIVITY",
+   "note": "Zahlungsabwicklung",
+   "payments": true
+  },
+  "ref_AD_AS_XAMS": {
+   "ticker": "AD.AS",
+   "name": "Koninklijke Ahold Delhaize N.V.",
+   "sic4": "5411",
+   "basis": "ACTIVITY",
+   "note": "Supermärkte (Albert Heijn, Food Lion, Delhaize)"
+  },
+  "ref_AED_BR_XBRU": {
+   "ticker": "AED.BR",
+   "name": "AEDIFICA",
+   "sic4": "6798",
+   "basis": "ACTIVITY",
+   "note": "REIT (Pflegeimmobilien)"
+  },
+  "ref_AEIN_DE_XETR": {
+   "ticker": "AEIN.DE",
+   "name": "Allgeier SE",
+   "sic4": "7371",
+   "basis": "ACTIVITY",
+   "note": "IT-Dienstleistungen und Software"
+  },
+  "ref_AENA_MC_XMAD": {
+   "ticker": "AENA.MC",
+   "name": "AENA S.M.E. SA",
+   "sic4": "4581",
+   "basis": "ACTIVITY",
+   "note": "Flughafenbetreiber"
+  },
+  "ref_AFX_DE_XETR": {
+   "ticker": "AFX.DE",
+   "name": "Carl Zeiss Meditec AG",
+   "sic4": "3845",
+   "basis": "ACTIVITY",
+   "note": "Medizintechnik für Ophthalmologie und Mikrochirurgie"
+  },
+  "ref_AG1_DE_XETR": {
+   "ticker": "AG1.DE",
+   "name": "AUTO1 Group SE",
+   "sic4": "5500",
+   "basis": "ACTIVITY",
+   "note": "Gebrauchtwagenhandel online"
+  },
+  "ref_AGS_BR_XBRU": {
+   "ticker": "AGS.BR",
+   "name": "ageas SA/NV",
+   "sic4": "6311",
+   "basis": "ACTIVITY",
+   "note": "Versicherer; größter Bereich Leben (Belgien, Asien)",
+   "largestSegmentRule": true
+  },
+  "ref_AIR_PA_XPAR": {
+   "ticker": "AIR.PA",
+   "name": "AIRBUS SE",
+   "sic4": "3721",
+   "basis": "ACTIVITY",
+   "note": "Flugzeuge"
+  },
+  "ref_AIXA_DE_XETR": {
+   "ticker": "AIXA.DE",
+   "name": "AIXTRON SE",
+   "sic4": "3559",
+   "basis": "ACTIVITY",
+   "note": "Anlagen für die Halbleiterfertigung (MOCVD)"
+  },
+  "ref_AI_PA_XPAR": {
+   "ticker": "AI.PA",
+   "name": "L'AIR LIQUIDE SOCIETE ANONYME POUR L'ETUDE ET L'EXPLOITATION DES PROCEDES GEORGES CLAUDE",
+   "sic4": "2810",
+   "basis": "ACTIVITY",
+   "note": "Industriegase (wie LIN, APD)"
+  },
+  "ref_AJ91_DE_XETR": {
+   "ticker": "AJ91.DE",
+   "name": "DocCheck AG",
+   "sic4": "7370",
+   "basis": "ACTIVITY",
+   "note": "Medizinportal und Online-Apotheke-Dienste"
+  },
+  "ref_AKRBP_OL_XOSL": {
+   "ticker": "AKRBP.OL",
+   "name": "AKER BP ASA",
+   "sic4": "1311",
+   "basis": "ACTIVITY",
+   "note": "Öl- und Gasförderung"
+  },
+  "ref_AKZA_AS_XAMS": {
+   "ticker": "AKZA.AS",
+   "name": "Akzo Nobel N.V.",
+   "sic4": "2851",
+   "basis": "ACTIVITY",
+   "note": "Farben und Lacke"
+  },
+  "ref_ALC_SW_XSWX": {
+   "ticker": "ALC.SW",
+   "name": "ALCON AG",
+   "sic4": "3851",
+   "basis": "SEC",
+   "secTicker": "ALC",
+   "note": "SEC-SIC der US-Notierung ALC (dieselbe Zuordnung wie die US-Aktie)"
+  },
+  "ref_ALFA_ST_XSTO": {
+   "ticker": "ALFA.ST",
+   "name": "Alfa Laval AB",
+   "sic4": "3443",
+   "basis": "ACTIVITY",
+   "note": "Wärmetauscher, Separatoren, Pumpen"
+  },
+  "ref_ALFEN_AS_XAMS": {
+   "ticker": "ALFEN.AS",
+   "name": "Alfen N.V.",
+   "sic4": "3613",
+   "basis": "ACTIVITY",
+   "note": "Netzstationen, Ladesäulen, Energiespeicher; größter Bereich Smart Grid",
+   "largestSegmentRule": true
+  },
+  "ref_ALG_DE_XETR": {
+   "ticker": "ALG.DE",
+   "name": "Albis Leasing AG",
+   "sic4": "6159",
+   "basis": "ACTIVITY",
+   "note": "Leasing für Mittelstand"
+  },
+  "ref_ALO_PA_XPAR": {
+   "ticker": "ALO.PA",
+   "name": "ALSTOM",
+   "sic4": "3743",
+   "basis": "ACTIVITY",
+   "note": "Schienenfahrzeuge und Signaltechnik"
+  },
+  "ref_ALTR_LS_XLIS": {
+   "ticker": "ALTR.LS",
+   "name": "ALTRI, S.G.P.S., S.A.",
+   "sic4": "2611",
+   "basis": "ACTIVITY",
+   "note": "Zellstoff"
+  },
+  "ref_ALV_DE_XETR": {
+   "ticker": "ALV.DE",
+   "name": "Allianz SE",
+   "sic4": "6331",
+   "basis": "ACTIVITY",
+   "note": "Versicherer; größter Bereich Schaden/Unfall vor Leben/Kranken und Asset Management",
+   "largestSegmentRule": true
+  },
+  "ref_AMBU_B_CO_XCSE": {
+   "ticker": "AMBU-B.CO",
+   "name": "AMBU A/S",
+   "sic4": "3841",
+   "basis": "ACTIVITY",
+   "note": "Einweg-Endoskope und Medizinprodukte"
+  },
+  "ref_AMG_AS_XAMS": {
+   "ticker": "AMG.AS",
+   "name": "AMG Critical Materials N.V.",
+   "sic4": "3390",
+   "basis": "ACTIVITY",
+   "note": "Kritische Metalle (Lithium, Vanadium, Tantal)"
+  },
+  "ref_AMI_DE_XETR": {
+   "ticker": "AMI.DE",
+   "name": "medondo holding AG",
+   "sic4": "7372",
+   "basis": "ACTIVITY",
+   "note": "Software für Medizin (medondo); Beteiligungen"
+  },
+  "ref_AMM_DE_XETR": {
+   "ticker": "AMM.DE",
+   "name": "The Grounds Real Estate Development AG",
+   "sic4": "6552",
+   "basis": "ACTIVITY",
+   "note": "Projektentwicklung Wohnimmobilien"
+  },
+  "ref_AMP_MI_XMIL": {
+   "ticker": "AMP.MI",
+   "name": "AMPLIFON S.P.A.",
+   "sic4": "5990",
+   "basis": "ACTIVITY",
+   "note": "Hörgeräte-Fachhandel"
+  },
+  "ref_AMS_MC_XMAD": {
+   "ticker": "AMS.MC",
+   "name": "AMADEUS IT GROUP SOCIEDAD ANONIMA",
+   "sic4": "7374",
+   "basis": "ACTIVITY",
+   "note": "Reisebuchungs- und IT-Lösungen für Airlines und Hotels"
+  },
+  "ref_AMV0_DE_XETR": {
+   "ticker": "AMV0.DE",
+   "name": "AUMOVIO SE",
+   "sic4": "3714",
+   "basis": "ACTIVITY",
+   "note": "Autozulieferer (Elektronik, Sensoren)"
+  },
+  "ref_ANA_MC_XMAD": {
+   "ticker": "ANA.MC",
+   "name": "Acciona SA",
+   "sic4": "1600",
+   "basis": "ACTIVITY",
+   "note": "Holding: Infrastruktur und Bau; größter Bereich Infrastruktur (Bau)",
+   "largestSegmentRule": true
+  },
+  "ref_ANDR_VI_XWBO": {
+   "ticker": "ANDR.VI",
+   "name": "Andritz AG",
+   "sic4": "3550",
+   "basis": "ACTIVITY",
+   "note": "Anlagen für Zellstoff, Papier, Wasserkraft, Metallverarbeitung"
+  },
+  "ref_ANE_MC_XMAD": {
+   "ticker": "ANE.MC",
+   "name": "Corporacion Acciona Energias Renovables SA",
+   "sic4": "4911",
+   "basis": "ACTIVITY",
+   "note": "Erneuerbare Stromerzeugung"
+  },
+  "ref_ANTO_L_XLON": {
+   "ticker": "ANTO.L",
+   "name": "ANTOFAGASTA PLC",
+   "sic4": "1000",
+   "basis": "ACTIVITY",
+   "note": "Kupferbergbau"
+  },
+  "ref_AOF_DE_XETR": {
+   "ticker": "AOF.DE",
+   "name": "ATOSS Software SE",
+   "sic4": "7372",
+   "basis": "ACTIVITY",
+   "note": "Software für Personaleinsatzplanung"
+  },
+  "ref_APAM_AS_XAMS": {
+   "ticker": "APAM.AS",
+   "name": "APERAM",
+   "sic4": "3312",
+   "basis": "ACTIVITY",
+   "note": "Edelstahl"
+  },
+  "ref_APM_DE_XETR": {
+   "ticker": "APM.DE",
+   "name": "ad pepper media International N.V.",
+   "sic4": "7311",
+   "basis": "ACTIVITY",
+   "note": "Online-Werbenetzwerk"
+  },
+  "ref_ARGX_BR_XBRU": {
+   "ticker": "ARGX.BR",
+   "name": "argenx SE",
+   "sic4": "2836",
+   "basis": "SEC",
+   "secTicker": "ARGX",
+   "note": "SEC-SIC der US-Notierung ARGX (dieselbe Zuordnung wie die US-Aktie)"
+  },
+  "ref_ASML_AS_XAMS": {
+   "ticker": "ASML.AS",
+   "name": "ASML Holding N.V.",
+   "sic4": "3559",
+   "basis": "SEC",
+   "secTicker": "ASML",
+   "note": "SEC-SIC der US-Notierung ASML (dieselbe Zuordnung wie die US-Aktie)"
+  },
+  "ref_ASM_AS_XAMS": {
+   "ticker": "ASM.AS",
+   "name": "ASM International N.V.",
+   "sic4": "3559",
+   "basis": "ACTIVITY",
+   "note": "Anlagen für die Halbleiterfertigung (ALD, Epitaxie)"
+  },
+  "ref_ASRNL_AS_XAMS": {
+   "ticker": "ASRNL.AS",
+   "name": "ASR Nederland N.V.",
+   "sic4": "6311",
+   "basis": "ACTIVITY",
+   "note": "Versicherer; größter Bereich Leben und Pensionen (nach Übernahme Aegon NL)",
+   "largestSegmentRule": true
+  },
+  "ref_ASSA_B_ST_XSTO": {
+   "ticker": "ASSA-B.ST",
+   "name": "ASSA ABLOY AB",
+   "sic4": "3420",
+   "basis": "ACTIVITY",
+   "note": "Schlösser und Türen"
+  },
+  "ref_AT1_DE_XETR": {
+   "ticker": "AT1.DE",
+   "name": "Aroundtown SA",
+   "sic4": "6512",
+   "basis": "ACTIVITY",
+   "note": "Gewerbe- und Wohnimmobilien"
+  },
+  "ref_ATCO_A_ST_XSTO": {
+   "ticker": "ATCO-A.ST",
+   "name": "ATLAS COPCO AKTIEBOLAG",
+   "sic4": "3560",
+   "basis": "ACTIVITY",
+   "note": "Kompressoren, Vakuum, Werkzeuge"
+  },
+  "ref_ATS_VI_XWBO": {
+   "ticker": "ATS.VI",
+   "name": "AT & S Austria Technologie & Systemtechnik Aktiengesellschaft",
+   "sic4": "3672",
+   "basis": "ACTIVITY",
+   "note": "Leiterplatten und IC-Substrate"
+  },
+  "ref_AUTO_L_XLON": {
+   "ticker": "AUTO.L",
+   "name": "AUTOTRADER GROUP PLC",
+   "sic4": "7374",
+   "basis": "ACTIVITY",
+   "note": "Automarkt-Portal (wie CARG)"
+  },
+  "ref_AVIO_MI_XMIL": {
+   "ticker": "AVIO.MI",
+   "name": "AVIO S.P.A.",
+   "sic4": "3760",
+   "basis": "ACTIVITY",
+   "note": "Trägerraketen und Antriebe"
+  },
+  "ref_AV_L_XLON": {
+   "ticker": "AV.L",
+   "name": "AVIVA PLC",
+   "sic4": "6311",
+   "basis": "ACTIVITY",
+   "note": "Versicherer; größter Bereich Leben und Pensionen",
+   "largestSegmentRule": true
+  },
+  "ref_AZE_BR_XBRU": {
+   "ticker": "AZE.BR",
+   "name": "Azelis Group",
+   "sic4": "5160",
+   "basis": "ACTIVITY",
+   "note": "Vertrieb von Spezialchemikalien"
+  },
+  "ref_AZM_MI_XMIL": {
+   "ticker": "AZM.MI",
+   "name": "AZIMUT HOLDING S.P.A.",
+   "sic4": "6282",
+   "basis": "ACTIVITY",
+   "note": "Vermögensverwaltung"
+  },
+  "ref_AZN_L_XLON": {
+   "ticker": "AZN.L",
+   "name": "ASTRAZENECA PLC",
+   "sic4": "2834",
+   "basis": "SEC",
+   "secTicker": "AZN",
+   "note": "SEC-SIC der US-Notierung AZN (dieselbe Zuordnung wie die US-Aktie)"
+  },
+  "ref_B7E_DE_XETR": {
+   "ticker": "B7E.DE",
+   "name": "Blue Cap AG",
+   "sic4": "6799",
+   "basis": "ACTIVITY",
+   "note": "Beteiligungsgesellschaft (Industrie-Mittelstand)"
+  },
+  "ref_B8FK_DE_XETR": {
+   "ticker": "B8FK.DE",
+   "name": "Biofrontera AG",
+   "sic4": "2834",
+   "basis": "ACTIVITY",
+   "note": "Dermatologische Arzneimittel (photodynamische Therapie)"
+  },
+  "ref_BAB_L_XLON": {
+   "ticker": "BAB.L",
+   "name": "BABCOCK INTERNATIONAL GROUP PLC",
+   "sic4": "8711",
+   "basis": "ACTIVITY",
+   "note": "Verteidigungs- und Technikdienstleistungen"
+  },
+  "ref_BAMI_MI_XMIL": {
+   "ticker": "BAMI.MI",
+   "name": "BANCO BPM SOCIETA' PER AZIONI",
+   "sic4": "6029",
+   "basis": "ACTIVITY",
+   "note": "Bank (Privat- und Firmenkunden)"
+  },
+  "ref_BARC_L_XLON": {
+   "ticker": "BARC.L",
+   "name": "BARCLAYS PLC",
+   "sic4": "6029",
+   "basis": "SEC",
+   "secTicker": "BCS",
+   "note": "SEC-SIC der US-Notierung BCS (dieselbe Zuordnung wie die US-Aktie)"
+  },
+  "ref_BAS_DE_XETR": {
+   "ticker": "BAS.DE",
+   "name": "BASF SE",
+   "sic4": "2800",
+   "basis": "ACTIVITY",
+   "note": "Chemie (Grund-, Spezial-, Agrarchemie)"
+  },
+  "ref_BATS_L_XLON": {
+   "ticker": "BATS.L",
+   "name": "BRITISH AMERICAN TOBACCO P.L.C.",
+   "sic4": "2111",
+   "basis": "SEC",
+   "secTicker": "BTI",
+   "note": "SEC-SIC der US-Notierung BTI (dieselbe Zuordnung wie die US-Aktie)"
+  },
+  "ref_BAVA_CO_XCSE": {
+   "ticker": "BAVA.CO",
+   "name": "BAVARIAN NORDIC A/S",
+   "sic4": "2836",
+   "basis": "ACTIVITY",
+   "note": "Impfstoffe"
+  },
+  "ref_BAYN_DE_XETR": {
+   "ticker": "BAYN.DE",
+   "name": "Bayer Aktiengesellschaft",
+   "sic4": "2870",
+   "basis": "ACTIVITY",
+   "note": "Mischkonzern: größter Umsatzbereich Crop Science (Saatgut, Pflanzenschutz) vor Pharma",
+   "largestSegmentRule": true
+  },
+  "ref_BA_L_XLON": {
+   "ticker": "BA.L",
+   "name": "BAE SYSTEMS PLC",
+   "sic4": "3812",
+   "basis": "ACTIVITY",
+   "note": "Verteidigung (Luftfahrt, Marine, Elektronik)"
+  },
+  "ref_BBVA_MC_XMAD": {
+   "ticker": "BBVA.MC",
+   "name": "BANCO BILBAO VIZCAYA ARGENTARIA SOCIEDAD ANONIMA",
+   "sic4": "6029",
+   "basis": "SEC",
+   "secTicker": "BBVA",
+   "note": "SEC-SIC der US-Notierung BBVA (dieselbe Zuordnung wie die US-Aktie)"
+  },
+  "ref_BBY_L_XLON": {
+   "ticker": "BBY.L",
+   "name": "BALFOUR BEATTY PLC",
+   "sic4": "1600",
+   "basis": "ACTIVITY",
+   "note": "Bau (Hoch-, Tief- und Infrastrukturbau)"
+  },
+  "ref_BC8_DE_XETR": {
+   "ticker": "BC8.DE",
+   "name": "Bechtle Aktiengesellschaft",
+   "sic4": "7373",
+   "basis": "ACTIVITY",
+   "note": "IT-Systemhaus und IT-Handel"
+  },
+  "ref_BCP_LS_XLIS": {
+   "ticker": "BCP.LS",
+   "name": "BANCO COMERCIAL PORTUGUÊS S.A.",
+   "sic4": "6029",
+   "basis": "ACTIVITY",
+   "note": "Bank (Privat- und Firmenkunden)"
+  },
+  "ref_BC_MI_XMIL": {
+   "ticker": "BC.MI",
+   "name": "BRUNELLO CUCINELLI S.P.A.",
+   "sic4": "2300",
+   "basis": "ACTIVITY",
+   "note": "Luxusmode"
+  },
+  "ref_BDT_DE_XETR": {
+   "ticker": "BDT.DE",
+   "name": "Bertrandt Aktiengesellschaft",
+   "sic4": "8711",
+   "basis": "ACTIVITY",
+   "note": "Ingenieurdienstleistungen für die Autoindustrie"
+  },
+  "ref_BEI_DE_XETR": {
+   "ticker": "BEI.DE",
+   "name": "Beiersdorf Aktiengesellschaft",
+   "sic4": "2844",
+   "basis": "ACTIVITY",
+   "note": "Hautpflege (Nivea, Eucerin) und Klebstoffe (tesa)"
+  },
+  "ref_BESI_AS_XAMS": {
+   "ticker": "BESI.AS",
+   "name": "BE Semiconductor Industries N.V.",
+   "sic4": "3559",
+   "basis": "ACTIVITY",
+   "note": "Anlagen für die Halbleitermontage (Die-Attach, Hybrid Bonding)"
+  },
+  "ref_BEZ_DE_XETR": {
+   "ticker": "BEZ.DE",
+   "name": "Berentzen-Gruppe Aktiengesellschaft",
+   "sic4": "2080",
+   "basis": "ACTIVITY",
+   "note": "Spirituosen und Erfrischungsgetränke"
+  },
+  "ref_BFSA_DE_XETR": {
+   "ticker": "BFSA.DE",
+   "name": "BEFESA S.A.",
+   "sic4": "4955",
+   "basis": "ACTIVITY",
+   "note": "Recycling von Stahlstaub und Aluminiumsalzschlacke"
+  },
+  "ref_BGEO_L_XLON": {
+   "ticker": "BGEO.L",
+   "name": "LION FINANCE GROUP PLC",
+   "sic4": "6029",
+   "basis": "ACTIVITY",
+   "note": "Bank (Georgien, Armenien)"
+  },
+  "ref_BGN_MI_XMIL": {
+   "ticker": "BGN.MI",
+   "name": "BANCA GENERALI - SOCIETA' PER AZIONI O IN FORMA ABBREVIATA: GENERBANCA",
+   "sic4": "6282",
+   "basis": "ACTIVITY",
+   "note": "Private Banking und Vermögensverwaltung"
+  },
+  "ref_BG_VI_XWBO": {
+   "ticker": "BG.VI",
+   "name": "BAWAG Group AG",
+   "sic4": "6029",
+   "basis": "ACTIVITY",
+   "note": "Bank (Privat- und Firmenkunden)"
+  },
+  "ref_BIJ_DE_XETR": {
+   "ticker": "BIJ.DE",
+   "name": "Bijou Brigitte modische Accessoires Aktiengesellschaft",
+   "sic4": "5944",
+   "basis": "ACTIVITY",
+   "note": "Modeschmuck-Filialen"
+  },
+  "ref_BIKE_DE_XETR": {
+   "ticker": "BIKE.DE",
+   "name": "Bike24 Holding AG",
+   "sic4": "5961",
+   "basis": "ACTIVITY",
+   "note": "Online-Fahrradhandel"
+  },
+  "ref_BION_SW_XSWX": {
+   "ticker": "BION.SW",
+   "name": "BB Biotech AG",
+   "sic4": "6799",
+   "basis": "ACTIVITY",
+   "note": "Beteiligungsgesellschaft (Biotech-Aktien)"
+  },
+  "ref_BKHT_DE_XETR": {
+   "ticker": "BKHT.DE",
+   "name": "Brockhaus Technologies AG",
+   "sic4": "7374",
+   "basis": "ACTIVITY",
+   "note": "Holding: größter Bereich Gehaltsextras-Plattform (Bikeleasing)",
+   "largestSegmentRule": true
+  },
+  "ref_BKT_MC_XMAD": {
+   "ticker": "BKT.MC",
+   "name": "BANKINTER SOCIEDAD ANONIMA",
+   "sic4": "6029",
+   "basis": "ACTIVITY",
+   "note": "Bank (Privat- und Firmenkunden)"
+  },
+  "ref_BLND_L_XLON": {
+   "ticker": "BLND.L",
+   "name": "BRITISH LAND COMPANY PUBLIC LIMITED COMPANY(THE)",
+   "sic4": "6798",
+   "basis": "ACTIVITY",
+   "note": "REIT (Büro, Einzelhandel)"
+  },
+  "ref_BMED_MI_XMIL": {
+   "ticker": "BMED.MI",
+   "name": "BANCA MEDIOLANUM SPA",
+   "sic4": "6029",
+   "basis": "ACTIVITY",
+   "note": "Bank und Vermögensverwaltung"
+  },
+  "ref_BMPS_MI_XMIL": {
+   "ticker": "BMPS.MI",
+   "name": "BANCA MONTE DEI PASCHI DI SIENA S.P.A.",
+   "sic4": "6029",
+   "basis": "ACTIVITY",
+   "note": "Bank (Privat- und Firmenkunden)"
+  },
+  "ref_BMW_DE_XETR": {
+   "ticker": "BMW.DE",
+   "name": "Bayerische Motoren Werke Aktiengesellschaft",
+   "sic4": "3711",
+   "basis": "ACTIVITY",
+   "note": "Pkw und Motorräder"
+  },
+  "ref_BNN_DE_XETR": {
+   "ticker": "BNN.DE",
+   "name": "BRAIN Biotech AG",
+   "sic4": "2836",
+   "basis": "ACTIVITY",
+   "note": "Enzyme und Biotech-Produkte"
+  },
+  "ref_BNP_PA_XPAR": {
+   "ticker": "BNP.PA",
+   "name": "BNP PARIBAS",
+   "sic4": "6029",
+   "basis": "ACTIVITY",
+   "note": "Bank (Privat- und Firmenkunden)"
+  },
+  "ref_BNR_DE_XETR": {
+   "ticker": "BNR.DE",
+   "name": "BRENNTAG SE",
+   "sic4": "5160",
+   "basis": "ACTIVITY",
+   "note": "Vertrieb von Chemikalien"
+  },
+  "ref_BNZL_L_XLON": {
+   "ticker": "BNZL.L",
+   "name": "BUNZL PUBLIC LIMITED COMPANY",
+   "sic4": "5099",
+   "basis": "ACTIVITY",
+   "note": "Vertrieb von Verbrauchsmaterial für Unternehmen"
+  },
+  "ref_BN_PA_XPAR": {
+   "ticker": "BN.PA",
+   "name": "DANONE",
+   "sic4": "2020",
+   "basis": "ACTIVITY",
+   "note": "Milchprodukte, Wasser, Spezialernährung"
+  },
+  "ref_BOG_DE_XETR": {
+   "ticker": "BOG.DE",
+   "name": "stock3 AG",
+   "sic4": "7370",
+   "basis": "ACTIVITY",
+   "note": "Börsenportal und Software (Finanzinformationen)"
+  },
+  "ref_BOL_ST_XSTO": {
+   "ticker": "BOL.ST",
+   "name": "BOLIDEN AB",
+   "sic4": "1000",
+   "basis": "ACTIVITY",
+   "note": "Bergbau und Schmelzen (Kupfer, Zink)"
+  },
+  "ref_BOSS_DE_XETR": {
+   "ticker": "BOSS.DE",
+   "name": "HUGO BOSS AG",
+   "sic4": "2320",
+   "basis": "ACTIVITY",
+   "note": "Bekleidung (Hugo Boss)"
+  },
+  "ref_BPE_MI_XMIL": {
+   "ticker": "BPE.MI",
+   "name": "BPER BANCA S.P.A.",
+   "sic4": "6029",
+   "basis": "ACTIVITY",
+   "note": "Bank (Privat- und Firmenkunden)"
+  },
+  "ref_BP_L_XLON": {
+   "ticker": "BP.L",
+   "name": "BP P.L.C.",
+   "sic4": "2911",
+   "basis": "SEC",
+   "secTicker": "BP",
+   "note": "SEC-SIC der US-Notierung BP (dieselbe Zuordnung wie die US-Aktie)"
+  },
+  "ref_BRBY_L_XLON": {
+   "ticker": "BRBY.L",
+   "name": "BURBERRY GROUP PLC",
+   "sic4": "2300",
+   "basis": "ACTIVITY",
+   "note": "Luxusmode"
+  },
+  "ref_BRNK_DE_XETR": {
+   "ticker": "BRNK.DE",
+   "name": "BRANICKS Group AG",
+   "sic4": "6531",
+   "basis": "ACTIVITY",
+   "note": "Immobilien-Asset-Management und Gewerbeimmobilien"
+  },
+  "ref_BSL_DE_XETR": {
+   "ticker": "BSL.DE",
+   "name": "Basler Aktiengesellschaft",
+   "sic4": "3861",
+   "basis": "ACTIVITY",
+   "note": "Industriekameras"
+  },
+  "ref_BST_DE_XETR": {
+   "ticker": "BST.DE",
+   "name": "Bastei Lübbe AG",
+   "sic4": "2731",
+   "basis": "ACTIVITY",
+   "note": "Buchverlag"
+  },
+  "ref_BT_A_L_XLON": {
+   "ticker": "BT-A.L",
+   "name": "BT GROUP PLC",
+   "sic4": "4813",
+   "basis": "ACTIVITY",
+   "note": "Telekommunikation"
+  },
+  "ref_BVB_DE_XETR": {
+   "ticker": "BVB.DE",
+   "name": "Borussia Dortmund GmbH & Co. Kommanditgesellschaft auf Aktien",
+   "sic4": "7990",
+   "basis": "ACTIVITY",
+   "note": "Profifußballverein"
+  },
+  "ref_BVI_PA_XPAR": {
+   "ticker": "BVI.PA",
+   "name": "BUREAU VERITAS",
+   "sic4": "8734",
+   "basis": "ACTIVITY",
+   "note": "Prüfung, Inspektion und Zertifizierung (wie ULS)"
+  },
+  "ref_BWB_DE_XETR": {
+   "ticker": "BWB.DE",
+   "name": "Baader Bank Aktiengesellschaft",
+   "sic4": "6211",
+   "basis": "ACTIVITY",
+   "note": "Wertpapierhandelsbank (Market Making, Brokerage)"
+  },
+  "ref_BYW6_DE_XETR": {
+   "ticker": "BYW6.DE",
+   "name": "BayWa Aktiengesellschaft",
+   "sic4": "5150",
+   "basis": "ACTIVITY",
+   "note": "Agrarhandel, Baustoffe, Energie; größter Bereich Agrarhandel",
+   "largestSegmentRule": true
+  },
+  "ref_BYW_DE_XETR": {
+   "ticker": "BYW.DE",
+   "name": "BayWa Aktiengesellschaft",
+   "sic4": "5150",
+   "basis": "ACTIVITY",
+   "note": "Agrarhandel, Baustoffe, Energie; größter Bereich Agrarhandel",
+   "largestSegmentRule": true
+  },
+  "ref_BZU_MI_XMIL": {
+   "ticker": "BZU.MI",
+   "name": "BUZZI SPA",
+   "sic4": "3241",
+   "basis": "ACTIVITY",
+   "note": "Zement"
+  },
+  "ref_CA1_DE_XETR": {
+   "ticker": "CA1.DE",
+   "name": "Circus SE",
+   "sic4": "3569",
+   "basis": "ACTIVITY",
+   "note": "Roboter für Gastronomie (Kochroboter)"
+  },
+  "ref_CABK_MC_XMAD": {
+   "ticker": "CABK.MC",
+   "name": "CAIXABANK SA",
+   "sic4": "6029",
+   "basis": "ACTIVITY",
+   "note": "Bank (Privat- und Firmenkunden)"
+  },
+  "ref_CAI_VI_XWBO": {
+   "ticker": "CAI.VI",
+   "name": "CA Immobilien Anlagen Aktiengesellschaft",
+   "sic4": "6512",
+   "basis": "ACTIVITY",
+   "note": "Büroimmobilien"
+  },
+  "ref_CAP_PA_XPAR": {
+   "ticker": "CAP.PA",
+   "name": "CAPGEMINI",
+   "sic4": "7371",
+   "basis": "ACTIVITY",
+   "note": "IT-Dienstleistungen und Beratung (wie CTSH, EPAM)"
+  },
+  "ref_CARL_B_CO_XCSE": {
+   "ticker": "CARL-B.CO",
+   "name": "CARLSBERG A/S",
+   "sic4": "2082",
+   "basis": "ACTIVITY",
+   "note": "Brauerei (Bier)"
+  },
+  "ref_CA_PA_XPAR": {
+   "ticker": "CA.PA",
+   "name": "CARREFOUR",
+   "sic4": "5411",
+   "basis": "ACTIVITY",
+   "note": "Supermärkte"
+  },
+  "ref_CBK_DE_XETR": {
+   "ticker": "CBK.DE",
+   "name": "COMMERZBANK Aktiengesellschaft",
+   "sic4": "6029",
+   "basis": "ACTIVITY",
+   "note": "Universalbank"
+  },
+  "ref_CCC_L_XLON": {
+   "ticker": "CCC.L",
+   "name": "COMPUTACENTER PLC",
+   "sic4": "5961",
+   "basis": "ACTIVITY",
+   "note": "IT-Beschaffung und IT-Dienste; größter Bereich Technology Sourcing (CDW, Insight führen 5961); Zweitprüfung",
+   "largestSegmentRule": true
+  },
+  "ref_CCEP_L_XLON": {
+   "ticker": "CCEP.L",
+   "name": "COCA-COLA EUROPACIFIC PARTNERS PLC",
+   "sic4": "2086",
+   "basis": "SEC",
+   "secTicker": "CCEP",
+   "note": "SEC-SIC der US-Notierung CCEP (dieselbe Zuordnung wie die US-Aktie)"
+  },
+  "ref_CCH_L_XLON": {
+   "ticker": "CCH.L",
+   "name": "Coca-Cola HBC AG",
+   "sic4": "2086",
+   "basis": "ACTIVITY",
+   "note": "Abfüller für Coca-Cola (wie CCEP)"
+  },
+  "ref_CDI_PA_XPAR": {
+   "ticker": "CDI.PA",
+   "name": "CHRISTIAN DIOR",
+   "sic4": "3100",
+   "basis": "ACTIVITY",
+   "note": "Holding: konsolidiert LVMH; größter Umsatzbereich Mode und Lederwaren",
+   "largestSegmentRule": true
+  },
+  "ref_CDZ0_DE_XETR": {
+   "ticker": "CDZ0.DE",
+   "name": "MHP Hotel AG",
+   "sic4": "7011",
+   "basis": "ACTIVITY",
+   "note": "Hotelgruppe"
+  },
+  "ref_CEA_DE_XETR": {
+   "ticker": "CEA.DE",
+   "name": "FRIWO AG",
+   "sic4": "3679",
+   "basis": "ACTIVITY",
+   "note": "Netzteile und Ladegeräte"
+  },
+  "ref_CEC_DE_XETR": {
+   "ticker": "CEC.DE",
+   "name": "CECONOMY AG",
+   "sic4": "5731",
+   "basis": "ACTIVITY",
+   "note": "Elektronikhandel (MediaMarkt, Saturn)"
+  },
+  "ref_CEK_DE_XETR": {
+   "ticker": "CEK.DE",
+   "name": "CEOTRONICS AG",
+   "sic4": "3663",
+   "basis": "ACTIVITY",
+   "note": "Funkkommunikation für Behörden und Industrie"
+  },
+  "ref_CFC_DE_XETR": {
+   "ticker": "CFC.DE",
+   "name": "aconnic AG",
+   "sic4": "3661",
+   "basis": "ACTIVITY",
+   "note": "Netzwerkausrüstung für Glasfaser- und Gigabitnetze (Telekom-Ausrüster)"
+  },
+  "ref_CFR_SW_XSWX": {
+   "ticker": "CFR.SW",
+   "name": "COMPAGNIE FINANCIERE RICHEMONT SA",
+   "sic4": "3873",
+   "basis": "ACTIVITY",
+   "note": "Uhren und Schmuck; größter Bereich Schmuck (Cartier, Van Cleef)",
+   "largestSegmentRule": true
+  },
+  "ref_CGX_DE_XETR": {
+   "ticker": "CGX.DE",
+   "name": "CGRE AG",
+   "sic4": "6552",
+   "basis": "ACTIVITY",
+   "note": "Quartiersentwicklung und Bauland"
+  },
+  "ref_CHG_DE_XETR": {
+   "ticker": "CHG.DE",
+   "name": "CHAPTERS Group AG",
+   "sic4": "7372",
+   "basis": "ACTIVITY",
+   "note": "Holding: Beteiligungen an vertikalen Softwareunternehmen",
+   "largestSegmentRule": true
+  },
+  "ref_CLIQ_DE_XETR": {
+   "ticker": "CLIQ.DE",
+   "name": "Cliq Digital AG",
+   "sic4": "7374",
+   "basis": "ACTIVITY",
+   "note": "Digitale Abonnements (Streaming)"
+  },
+  "ref_CLNX_MC_XMAD": {
+   "ticker": "CLNX.MC",
+   "name": "CELLNEX TELECOM SA",
+   "sic4": "6798",
+   "basis": "ACTIVITY",
+   "note": "Funkturm-Infrastruktur (wie AMT, CCI)"
+  },
+  "ref_CNA_L_XLON": {
+   "ticker": "CNA.L",
+   "name": "CENTRICA PLC",
+   "sic4": "4931",
+   "basis": "ACTIVITY",
+   "note": "Energieversorger (Gas, Strom)"
+  },
+  "ref_COK_DE_XETR": {
+   "ticker": "COK.DE",
+   "name": "CANCOM SE",
+   "sic4": "7373",
+   "basis": "ACTIVITY",
+   "note": "IT-Systemhaus und IT-Dienstleistungen"
+  },
+  "ref_COLO_B_CO_XCSE": {
+   "ticker": "COLO-B.CO",
+   "name": "COLOPLAST A/S",
+   "sic4": "3842",
+   "basis": "ACTIVITY",
+   "note": "Stoma-, Kontinenz- und Wundversorgung"
+  },
+  "ref_COL_MC_XMAD": {
+   "ticker": "COL.MC",
+   "name": "COLONIAL SFL SOCIMI SA",
+   "sic4": "6798",
+   "basis": "ACTIVITY",
+   "note": "REIT (Büroimmobilien)"
+  },
+  "ref_CON_DE_XETR": {
+   "ticker": "CON.DE",
+   "name": "Continental Aktiengesellschaft",
+   "sic4": "3011",
+   "basis": "ACTIVITY",
+   "note": "Reifen und Gummiprodukte (nach Abspaltung Aumovio)"
+  },
+  "ref_COR_LS_XLIS": {
+   "ticker": "COR.LS",
+   "name": "CORTICEIRA AMORIM, SGPS, S.A.",
+   "sic4": "2400",
+   "basis": "ACTIVITY",
+   "note": "Korkprodukte"
+  },
+  "ref_CPR_MI_XMIL": {
+   "ticker": "CPR.MI",
+   "name": "DAVIDE CAMPARI-MILANO N.V.",
+   "sic4": "2080",
+   "basis": "ACTIVITY",
+   "note": "Spirituosen"
+  },
+  "ref_CRDA_L_XLON": {
+   "ticker": "CRDA.L",
+   "name": "CRODA INTERNATIONAL PUBLIC LIMITED COMPANY",
+   "sic4": "2860",
+   "basis": "ACTIVITY",
+   "note": "Spezialchemie"
+  },
+  "ref_CSH_DE_XETR": {
+   "ticker": "CSH.DE",
+   "name": "CENIT Aktiengesellschaft",
+   "sic4": "7373",
+   "basis": "ACTIVITY",
+   "note": "IT-Beratung und Software (PLM, SAP)"
+  },
+  "ref_CS_PA_XPAR": {
+   "ticker": "CS.PA",
+   "name": "AXA",
+   "sic4": "6331",
+   "basis": "ACTIVITY",
+   "note": "Versicherer; größter Bereich Schaden/Unfall",
+   "largestSegmentRule": true
+  },
+  "ref_CTEC_L_XLON": {
+   "ticker": "CTEC.L",
+   "name": "CONVATEC GROUP PLC",
+   "sic4": "3841",
+   "basis": "ACTIVITY",
+   "note": "Medizinprodukte (Wundversorgung, Stoma)"
+  },
+  "ref_CTT_LS_XLIS": {
+   "ticker": "CTT.LS",
+   "name": "CTT - CORREIOS DE PORTUGAL S.A.",
+   "sic4": "4210",
+   "basis": "ACTIVITY",
+   "note": "Post, Pakete und Bank; größter Bereich Post und Pakete",
+   "largestSegmentRule": true
+  },
+  "ref_CWC_DE_XETR": {
+   "ticker": "CWC.DE",
+   "name": "CEWE Stiftung & Co. KGaA",
+   "sic4": "7384",
+   "basis": "ACTIVITY",
+   "note": "Fotoservice (Fotobuch, Fotoprodukte) und Online-Druck"
+  },
+  "ref_CY1K_DE_XETR": {
+   "ticker": "CY1K.DE",
+   "name": "SBF AG",
+   "sic4": "3640",
+   "basis": "ACTIVITY",
+   "note": "Beleuchtung und Sensorik für Bahn und Industrie"
+  },
+  "ref_CYR_DE_XETR": {
+   "ticker": "CYR.DE",
+   "name": "cyan AG",
+   "sic4": "7372",
+   "basis": "ACTIVITY",
+   "note": "Cybersicherheitssoftware für Telekommunikationsanbieter"
+  },
+  "ref_D77_DE_XETR": {
+   "ticker": "D77.DE",
+   "name": "DN Group AG",
+   "sic4": "6799",
+   "basis": "ACTIVITY",
+   "note": "Beteiligungsgesellschaft und Börsengangsberatung (ESG-Wachstumsunternehmen)"
+  },
+  "ref_DAM_DE_XETR": {
+   "ticker": "DAM.DE",
+   "name": "DATA MODUL Aktiengesellschaft Produktion und Vertrieb von elektronischen Systemen",
+   "sic4": "3679",
+   "basis": "ACTIVITY",
+   "note": "Displays und Embedded-Systeme"
+  },
+  "ref_DANSKE_CO_XCSE": {
+   "ticker": "DANSKE.CO",
+   "name": "DANSKE BANK A/S",
+   "sic4": "6029",
+   "basis": "ACTIVITY",
+   "note": "Universalbank"
+  },
+  "ref_DAR_DE_XETR": {
+   "ticker": "DAR.DE",
+   "name": "DATRON AG",
+   "sic4": "3541",
+   "basis": "ACTIVITY",
+   "note": "Fräsmaschinen und Dosiertechnik"
+  },
+  "ref_DB1_DE_XETR": {
+   "ticker": "DB1.DE",
+   "name": "Deutsche Börse Aktiengesellschaft",
+   "sic4": "6200",
+   "basis": "ACTIVITY",
+   "note": "Börse, Clearing, Daten (wie ICE, CME)"
+  },
+  "ref_DBAN_DE_XETR": {
+   "ticker": "DBAN.DE",
+   "name": "Deutsche Beteiligungs AG",
+   "sic4": "6282",
+   "basis": "ACTIVITY",
+   "note": "Private-Equity-Gesellschaft und Fondsberater"
+  },
+  "ref_DBK_DE_XETR": {
+   "ticker": "DBK.DE",
+   "name": "DEUTSCHE BANK AKTIENGESELLSCHAFT",
+   "sic4": "6022",
+   "basis": "SEC",
+   "secTicker": "DB",
+   "note": "SEC-SIC der US-Notierung DB (dieselbe Zuordnung wie die US-Aktie)"
+  },
+  "ref_DCC_L_XLON": {
+   "ticker": "DCC.L",
+   "name": "DCC ENERGY PUBLIC LIMITED COMPANY",
+   "sic4": "5171",
+   "basis": "ACTIVITY",
+   "note": "Energiehandel (Heizöl, Flüssiggas); größter Bereich Energie",
+   "largestSegmentRule": true
+  },
+  "ref_DEF_DE_XETR": {
+   "ticker": "DEF.DE",
+   "name": "DEFAMA Deutsche Fachmarkt Aktiengesellschaft",
+   "sic4": "6512",
+   "basis": "ACTIVITY",
+   "note": "Fachmarktzentren (Vermietung)"
+  },
+  "ref_DEMANT_CO_XCSE": {
+   "ticker": "DEMANT.CO",
+   "name": "DEMANT A/S",
+   "sic4": "3842",
+   "basis": "ACTIVITY",
+   "note": "Hörgeräte"
+  },
+  "ref_DEQ_DE_XETR": {
+   "ticker": "DEQ.DE",
+   "name": "Deutsche EuroShop SE",
+   "sic4": "6798",
+   "basis": "ACTIVITY",
+   "note": "Einkaufszentren (Vermietung)"
+  },
+  "ref_DEX_DE_XETR": {
+   "ticker": "DEX.DE",
+   "name": "Delticom AG",
+   "sic4": "5961",
+   "basis": "ACTIVITY",
+   "note": "Online-Reifenhandel"
+  },
+  "ref_DEZ_DE_XETR": {
+   "ticker": "DEZ.DE",
+   "name": "DEUTZ Aktiengesellschaft",
+   "sic4": "3510",
+   "basis": "ACTIVITY",
+   "note": "Motoren (Diesel, Gas, Wasserstoff)"
+  },
+  "ref_DFTK_DE_XETR": {
+   "ticker": "DFTK.DE",
+   "name": "DF Deutsche Forfait Aktiengesellschaft",
+   "sic4": "6153",
+   "basis": "ACTIVITY",
+   "note": "Außenhandelsfinanzierung (Forfaitierung)"
+  },
+  "ref_DGE_L_XLON": {
+   "ticker": "DGE.L",
+   "name": "DIAGEO PLC",
+   "sic4": "2080",
+   "basis": "SEC",
+   "secTicker": "DEO",
+   "note": "SEC-SIC der US-Notierung DEO (dieselbe Zuordnung wie die US-Aktie)"
+  },
+  "ref_DGR_DE_XETR": {
+   "ticker": "DGR.DE",
+   "name": "Deutsche Grundstücksauktionen AG vormals Berliner Grundstücksauktionen",
+   "sic4": "6531",
+   "basis": "ACTIVITY",
+   "note": "Immobilienauktionen"
+  },
+  "ref_DG_PA_XPAR": {
+   "ticker": "DG.PA",
+   "name": "VINCI",
+   "sic4": "1600",
+   "basis": "ACTIVITY",
+   "note": "Bau und Konzessionen (Autobahnen, Flughäfen); größter Umsatzbereich Bau",
+   "largestSegmentRule": true
+  },
+  "ref_DHER_DE_XETR": {
+   "ticker": "DHER.DE",
+   "name": "Delivery Hero SE",
+   "sic4": "7389",
+   "basis": "ACTIVITY",
+   "note": "Essenslieferung (wie DASH)"
+  },
+  "ref_DHL_DE_XETR": {
+   "ticker": "DHL.DE",
+   "name": "DHL AG",
+   "sic4": "4210",
+   "basis": "ACTIVITY",
+   "note": "Post, Paket und Express (wie UPS)"
+  },
+  "ref_DIE_BR_XBRU": {
+   "ticker": "DIE.BR",
+   "name": "D'IETEREN GROUP",
+   "sic4": "5500",
+   "basis": "ACTIVITY",
+   "note": "Holding: größter Bereich Autohandel (D'Ieteren Automotive) vor Belron",
+   "largestSegmentRule": true
+  },
+  "ref_DIE_DE_XETR": {
+   "ticker": "DIE.DE",
+   "name": "Dierig Holding Aktiengesellschaft",
+   "sic4": "2211",
+   "basis": "ACTIVITY",
+   "note": "Textilien (Bettwäsche) und Immobilien; größter Bereich Textil",
+   "largestSegmentRule": true
+  },
+  "ref_DLX_DE_XETR": {
+   "ticker": "DLX.DE",
+   "name": "Delignit AG",
+   "sic4": "2430",
+   "basis": "ACTIVITY",
+   "note": "Holzwerkstoffe für Fahrzeuge"
+  },
+  "ref_DMP_DE_XETR": {
+   "ticker": "DMP.DE",
+   "name": "Dermapharm Holding SE",
+   "sic4": "2834",
+   "basis": "ACTIVITY",
+   "note": "Arzneimittel (Generika, Pflanzenmedizin)"
+  },
+  "ref_DMRE_DE_XETR": {
+   "ticker": "DMRE.DE",
+   "name": "DEMIRE Deutsche Mittelstand Real Estate AG",
+   "sic4": "6512",
+   "basis": "ACTIVITY",
+   "note": "Gewerbeimmobilien (Vermietung)"
+  },
+  "ref_DNB_OL_XOSL": {
+   "ticker": "DNB.OL",
+   "name": "DNB BANK ASA",
+   "sic4": "6029",
+   "basis": "ACTIVITY",
+   "note": "Bank (Privat- und Firmenkunden)"
+  },
+  "ref_DOC_VI_XWBO": {
+   "ticker": "DOC.VI",
+   "name": "DO & CO Aktiengesellschaft",
+   "sic4": "5812",
+   "basis": "ACTIVITY",
+   "note": "Airline-Catering und Gastronomie"
+  },
+  "ref_DOU_DE_XETR": {
+   "ticker": "DOU.DE",
+   "name": "Douglas AG",
+   "sic4": "5990",
+   "basis": "ACTIVITY",
+   "note": "Parfümerien und Online-Kosmetikhandel"
+  },
+  "ref_DPLM_L_XLON": {
+   "ticker": "DPLM.L",
+   "name": "DIPLOMA PLC",
+   "sic4": "5084",
+   "basis": "ACTIVITY",
+   "note": "Vertrieb technischer Komponenten"
+  },
+  "ref_DR0_DE_XETR": {
+   "ticker": "DR0.DE",
+   "name": "Deutsche Rohstoff AG",
+   "sic4": "1311",
+   "basis": "ACTIVITY",
+   "note": "Öl- und Gasförderung (USA)"
+  },
+  "ref_DRW3_DE_XETR": {
+   "ticker": "DRW3.DE",
+   "name": "Drägerwerk AG & Co. KGaA",
+   "sic4": "3845",
+   "basis": "ACTIVITY",
+   "note": "Medizin- und Sicherheitstechnik; größter Bereich Medizintechnik",
+   "largestSegmentRule": true
+  },
+  "ref_DRW8_DE_XETR": {
+   "ticker": "DRW8.DE",
+   "name": "Drägerwerk AG & Co. KGaA",
+   "sic4": "3845",
+   "basis": "ACTIVITY",
+   "note": "Medizin- und Sicherheitstechnik; größter Bereich Medizintechnik",
+   "largestSegmentRule": true
+  },
+  "ref_DSFIR_AS_XAMS": {
+   "ticker": "DSFIR.AS",
+   "name": "DSM-Firmenich AG",
+   "sic4": "2860",
+   "basis": "ACTIVITY",
+   "note": "Aromen, Duftstoffe, Ernährungsinhaltsstoffe (wie IFF)"
+  },
+  "ref_DSV_CO_XCSE": {
+   "ticker": "DSV.CO",
+   "name": "DSV A/S",
+   "sic4": "4731",
+   "basis": "ACTIVITY",
+   "note": "Spedition und Kontraktlogistik"
+  },
+  "ref_DSY_PA_XPAR": {
+   "ticker": "DSY.PA",
+   "name": "DASSAULT SYSTEMES",
+   "sic4": "7372",
+   "basis": "ACTIVITY",
+   "note": "Konstruktions- und Simulationssoftware"
+  },
+  "ref_DTD2_DE_XETR": {
+   "ticker": "DTD2.DE",
+   "name": "B+S Banksysteme Aktiengesellschaft",
+   "sic4": "7372",
+   "basis": "ACTIVITY",
+   "note": "Bankensoftware"
+  },
+  "ref_DTE_DE_XETR": {
+   "ticker": "DTE.DE",
+   "name": "DEUTSCHE TELEKOM AG",
+   "sic4": "4812",
+   "basis": "ACTIVITY",
+   "note": "Telekommunikation; größter Bereich T-Mobile US (Mobilfunk)",
+   "largestSegmentRule": true
+  },
+  "ref_DTG_DE_XETR": {
+   "ticker": "DTG.DE",
+   "name": "Daimler Truck Holding AG",
+   "sic4": "3711",
+   "basis": "ACTIVITY",
+   "note": "Lkw und Busse"
+  },
+  "ref_DUE_DE_XETR": {
+   "ticker": "DUE.DE",
+   "name": "Dürr Aktiengesellschaft",
+   "sic4": "3559",
+   "basis": "ACTIVITY",
+   "note": "Lackier- und Produktionsanlagen, Holzbearbeitungsmaschinen"
+  },
+  "ref_DWNI_DE_XETR": {
+   "ticker": "DWNI.DE",
+   "name": "Deutsche Wohnen SE",
+   "sic4": "6513",
+   "basis": "ACTIVITY",
+   "note": "Wohnimmobilien (Vermietung)"
+  },
+  "ref_DWS_DE_XETR": {
+   "ticker": "DWS.DE",
+   "name": "DWS Group GmbH & Co. KGaA",
+   "sic4": "6282",
+   "basis": "ACTIVITY",
+   "note": "Vermögensverwaltung"
+  },
+  "ref_E4C_DE_XETR": {
+   "ticker": "E4C.DE",
+   "name": "ecotel communication ag",
+   "sic4": "4813",
+   "basis": "ACTIVITY",
+   "note": "Telekommunikation für Geschäftskunden"
+  },
+  "ref_EBK_DE_XETR": {
+   "ticker": "EBK.DE",
+   "name": "EnBW Energie Baden-Württemberg AG",
+   "sic4": "4911",
+   "basis": "ACTIVITY",
+   "note": "Strom- und Gasversorger"
+  },
+  "ref_EBS_VI_XWBO": {
+   "ticker": "EBS.VI",
+   "name": "ERSTE GROUP BANK AG",
+   "sic4": "6029",
+   "basis": "ACTIVITY",
+   "note": "Bank (Privat- und Firmenkunden)"
+  },
+  "ref_ECF_DE_XETR": {
+   "ticker": "ECF.DE",
+   "name": "Mountain Alliance AG",
+   "sic4": "6799",
+   "basis": "ACTIVITY",
+   "note": "Beteiligungsgesellschaft"
+  },
+  "ref_ED4_DE_XETR": {
+   "ticker": "ED4.DE",
+   "name": "EDAG Engineering Group AG",
+   "sic4": "8711",
+   "basis": "ACTIVITY",
+   "note": "Ingenieurdienstleistungen für Fahrzeuge"
+  },
+  "ref_EDL_DE_XETR": {
+   "ticker": "EDL.DE",
+   "name": "Edel SE & Co. KGaA",
+   "sic4": "7812",
+   "basis": "ACTIVITY",
+   "note": "Musik- und Filmvertrieb (Kontor, Optimal Media)"
+  },
+  "ref_EDPR_LS_XLIS": {
+   "ticker": "EDPR.LS",
+   "name": "EDP RENEWABLES SOCIEDAD ANONIMA",
+   "sic4": "4911",
+   "basis": "ACTIVITY",
+   "note": "Erneuerbare Stromerzeugung"
+  },
+  "ref_EDP_LS_XLIS": {
+   "ticker": "EDP.LS",
+   "name": "EDP, S.A.",
+   "sic4": "4911",
+   "basis": "ACTIVITY",
+   "note": "Strom (Netze, Erzeugung)"
+  },
+  "ref_EDV_L_XLON": {
+   "ticker": "EDV.L",
+   "name": "ENDEAVOUR MINING PLC",
+   "sic4": "1040",
+   "basis": "ACTIVITY",
+   "note": "Goldbergbau"
+  },
+  "ref_EGL_LS_XLIS": {
+   "ticker": "EGL.LS",
+   "name": "MOTA - ENGIL, SGPS S.A.",
+   "sic4": "1600",
+   "basis": "ACTIVITY",
+   "note": "Bau (Hoch-, Tief- und Infrastrukturbau)"
+  },
+  "ref_EIF_DE_XETR": {
+   "ticker": "EIF.DE",
+   "name": "MedNation AG",
+   "sic4": "8062",
+   "basis": "ACTIVITY",
+   "note": "Kliniken (Rehabilitation)"
+  },
+  "ref_EIN_DE_XETR": {
+   "ticker": "EIN.DE",
+   "name": "Einhell Germany AG",
+   "sic4": "3420",
+   "basis": "ACTIVITY",
+   "note": "Werkzeuge und Gartengeräte"
+  },
+  "ref_EKT_DE_XETR": {
+   "ticker": "EKT.DE",
+   "name": "Energiekontor AG",
+   "sic4": "4911",
+   "basis": "ACTIVITY",
+   "note": "Projektierung und Betrieb von Wind- und Solarparks"
+  },
+  "ref_ELB_DE_XETR": {
+   "ticker": "ELB.DE",
+   "name": "elumeo SE",
+   "sic4": "5961",
+   "basis": "ACTIVITY",
+   "note": "Teleshopping und Online-Handel mit Schmuck"
+  },
+  "ref_ELE_MC_XMAD": {
+   "ticker": "ELE.MC",
+   "name": "ENDESA SA",
+   "sic4": "4911",
+   "basis": "ACTIVITY",
+   "note": "Stromversorger"
+  },
+  "ref_ELG_DE_XETR": {
+   "ticker": "ELG.DE",
+   "name": "Elmos Semiconductor SE",
+   "sic4": "3674",
+   "basis": "ACTIVITY",
+   "note": "Halbleiter (Mixed-Signal für Autos)"
+  },
+  "ref_ELISA_HE_XHEL": {
+   "ticker": "ELISA.HE",
+   "name": "Elisa Oyj",
+   "sic4": "4812",
+   "basis": "ACTIVITY",
+   "note": "Telekommunikation"
+  },
+  "ref_ELI_BR_XBRU": {
+   "ticker": "ELI.BR",
+   "name": "ELIA GROUP",
+   "sic4": "4911",
+   "basis": "ACTIVITY",
+   "note": "Stromübertragungsnetz"
+  },
+  "ref_EL_PA_XPAR": {
+   "ticker": "EL.PA",
+   "name": "ESSILORLUXOTTICA",
+   "sic4": "3851",
+   "basis": "ACTIVITY",
+   "note": "Brillengläser und Brillen"
+  },
+  "ref_EMH_DE_XETR": {
+   "ticker": "EMH.DE",
+   "name": "pferdewetten.de AG",
+   "sic4": "7990",
+   "basis": "ACTIVITY",
+   "note": "Online-Pferdewetten"
+  },
+  "ref_ENEL_MI_XMIL": {
+   "ticker": "ENEL.MI",
+   "name": "ENEL - SPA",
+   "sic4": "4911",
+   "basis": "ACTIVITY",
+   "note": "Strom (Netze, Erzeugung, Vertrieb)"
+  },
+  "ref_ENGI_PA_XPAR": {
+   "ticker": "ENGI.PA",
+   "name": "ENGIE",
+   "sic4": "4931",
+   "basis": "ACTIVITY",
+   "note": "Strom und Gas"
+  },
+  "ref_ENG_MC_XMAD": {
+   "ticker": "ENG.MC",
+   "name": "ENAGAS, S.A.",
+   "sic4": "4922",
+   "basis": "ACTIVITY",
+   "note": "Gasfernleitungsnetz"
+  },
+  "ref_ENI_MI_XMIL": {
+   "ticker": "ENI.MI",
+   "name": "ENI S.P.A.",
+   "sic4": "1311",
+   "basis": "SEC",
+   "secTicker": "E",
+   "note": "SEC-SIC der US-Notierung E (dieselbe Zuordnung wie die US-Aktie)"
+  },
+  "ref_ENR_DE_XETR": {
+   "ticker": "ENR.DE",
+   "name": "Siemens Energy AG",
+   "sic4": "3510",
+   "basis": "ACTIVITY",
+   "note": "Kraftwerks- und Netztechnik, Windturbinen (wie GEV)"
+  },
+  "ref_ENX_PA_XPAR": {
+   "ticker": "ENX.PA",
+   "name": "Euronext N.V.",
+   "sic4": "6200",
+   "basis": "ACTIVITY",
+   "note": "Börse"
+  },
+  "ref_EN_PA_XPAR": {
+   "ticker": "EN.PA",
+   "name": "BOUYGUES",
+   "sic4": "1600",
+   "basis": "ACTIVITY",
+   "note": "Bau, Telekommunikation (Bouygues Telecom), Energie; größter Bereich Bau",
+   "largestSegmentRule": true
+  },
+  "ref_EOAN_DE_XETR": {
+   "ticker": "EOAN.DE",
+   "name": "E.ON SE",
+   "sic4": "4931",
+   "basis": "ACTIVITY",
+   "note": "Strom- und Gasnetze, Energievertrieb"
+  },
+  "ref_EPI_A_ST_XSTO": {
+   "ticker": "EPI-A.ST",
+   "name": "Epiroc Aktiebolag",
+   "sic4": "3532",
+   "basis": "ACTIVITY",
+   "note": "Bergbauausrüstung"
+  },
+  "ref_EQNR_OL_XOSL": {
+   "ticker": "EQNR.OL",
+   "name": "EQUINOR ASA",
+   "sic4": "2911",
+   "basis": "SEC",
+   "secTicker": "EQNR",
+   "note": "SEC-SIC der US-Notierung EQNR (dieselbe Zuordnung wie die US-Aktie)"
+  },
+  "ref_EQT_ST_XSTO": {
+   "ticker": "EQT.ST",
+   "name": "EQT AB",
+   "sic4": "6282",
+   "basis": "ACTIVITY",
+   "note": "Private-Equity-Vermögensverwalter"
+  },
+  "ref_ERF_PA_XPAR": {
+   "ticker": "ERF.PA",
+   "name": "EUROFINS SCIENTIFIC SE",
+   "sic4": "8071",
+   "basis": "ACTIVITY",
+   "note": "Laboranalytik (Lebensmittel, Umwelt, Klinik)"
+  },
+  "ref_ERIC_B_ST_XSTO": {
+   "ticker": "ERIC-B.ST",
+   "name": "Telefonaktiebolaget LM Ericsson",
+   "sic4": "3663",
+   "basis": "SEC",
+   "secTicker": "ERIC",
+   "note": "SEC-SIC der US-Notierung ERIC (dieselbe Zuordnung wie die US-Aktie)"
+  },
+  "ref_ESSITY_B_ST_XSTO": {
+   "ticker": "ESSITY-B.ST",
+   "name": "Essity Aktiebolag (publ)",
+   "sic4": "2670",
+   "basis": "ACTIVITY",
+   "note": "Hygiene- und Gesundheitsprodukte (wie KMB)"
+  },
+  "ref_ETG_DE_XETR": {
+   "ticker": "ETG.DE",
+   "name": "EnviTec Biogas AG",
+   "sic4": "4911",
+   "basis": "ACTIVITY",
+   "note": "Biogasanlagen (Bau und Betrieb)"
+  },
+  "ref_EUZ_DE_XETR": {
+   "ticker": "EUZ.DE",
+   "name": "Eckert & Ziegler SE",
+   "sic4": "3844",
+   "basis": "ACTIVITY",
+   "note": "Isotopentechnik für Medizin und Industrie"
+  },
+  "ref_EVD_DE_XETR": {
+   "ticker": "EVD.DE",
+   "name": "CTS Eventim AG & Co. KGaA",
+   "sic4": "7900",
+   "basis": "ACTIVITY",
+   "note": "Ticketing und Live-Entertainment (wie LYV)"
+  },
+  "ref_EVK_DE_XETR": {
+   "ticker": "EVK.DE",
+   "name": "Evonik Industries AG",
+   "sic4": "2800",
+   "basis": "ACTIVITY",
+   "note": "Spezialchemie"
+  },
+  "ref_EVN_VI_XWBO": {
+   "ticker": "EVN.VI",
+   "name": "EVN AG",
+   "sic4": "4931",
+   "basis": "ACTIVITY",
+   "note": "Energie- und Wasserversorger"
+  },
+  "ref_EVO_ST_XSTO": {
+   "ticker": "EVO.ST",
+   "name": "Evolution AB (publ)",
+   "sic4": "7990",
+   "basis": "ACTIVITY",
+   "note": "Live-Casino-Software für Online-Glücksspiel"
+  },
+  "ref_EVT_DE_XETR": {
+   "ticker": "EVT.DE",
+   "name": "Evotec SE",
+   "sic4": "2834",
+   "basis": "SEC",
+   "secTicker": "EVO",
+   "note": "SEC-SIC der US-Notierung EVO (dieselbe Zuordnung wie die US-Aktie)"
+  },
+  "ref_EXL_DE_XETR": {
+   "ticker": "EXL.DE",
+   "name": "EXASOL AG",
+   "sic4": "7372",
+   "basis": "ACTIVITY",
+   "note": "Datenbanksoftware"
+  },
+  "ref_EXO_AS_XAMS": {
+   "ticker": "EXO.AS",
+   "name": "EXOR N.V.",
+   "sic4": "6799",
+   "basis": "ACTIVITY",
+   "note": "Holding: Beteiligungsgesellschaft der Agnelli-Familie (Ferrari, Stellantis, Philips, CNH)",
+   "largestSegmentRule": true
+  },
+  "ref_EXPN_L_XLON": {
+   "ticker": "EXPN.L",
+   "name": "Experian plc",
+   "sic4": "7320",
+   "basis": "ACTIVITY",
+   "note": "Auskunftei (wie EFX, TRU)"
+  },
+  "ref_EZJ_L_XLON": {
+   "ticker": "EZJ.L",
+   "name": "EASYJET PLC",
+   "sic4": "4512",
+   "basis": "ACTIVITY",
+   "note": "Fluggesellschaft"
+  },
+  "ref_F3C_DE_XETR": {
+   "ticker": "F3C.DE",
+   "name": "SFC Energy AG",
+   "sic4": "3690",
+   "basis": "ACTIVITY",
+   "note": "Brennstoffzellen und Leistungselektronik"
+  },
+  "ref_FBK_MI_XMIL": {
+   "ticker": "FBK.MI",
+   "name": "FINECOBANK BANCA FINECO S.P.A.",
+   "sic4": "6029",
+   "basis": "ACTIVITY",
+   "note": "Direktbank und Broker"
+  },
+  "ref_FC9_DE_XETR": {
+   "ticker": "FC9.DE",
+   "name": "FCR Immobilien Aktiengesellschaft",
+   "sic4": "6512",
+   "basis": "ACTIVITY",
+   "note": "Fachmarktzentren (Vermietung)"
+  },
+  "ref_FCIT_L_XLON": {
+   "ticker": "FCIT.L",
+   "name": "F&C INVESTMENT TRUST PLC",
+   "sic4": "6799",
+   "basis": "ACTIVITY",
+   "note": "Investmentgesellschaft (weltweite Aktien)"
+  },
+  "ref_FCT_MI_XMIL": {
+   "ticker": "FCT.MI",
+   "name": "FINCANTIERI S.P.A.",
+   "sic4": "3730",
+   "basis": "ACTIVITY",
+   "note": "Schiffbau"
+  },
+  "ref_FDR_MC_XMAD": {
+   "ticker": "FDR.MC",
+   "name": "FLUIDRA S.A.",
+   "sic4": "3561",
+   "basis": "ACTIVITY",
+   "note": "Poolausrüstung (Pumpen, Filter)"
+  },
+  "ref_FER_MC_XMAD": {
+   "ticker": "FER.MC",
+   "name": "Ferrovial N.V.",
+   "sic4": "1600",
+   "basis": "SEC",
+   "secTicker": "FER",
+   "note": "SEC-SIC der US-Notierung FER (dieselbe Zuordnung wie die US-Aktie)"
+  },
+  "ref_FEV_DE_XETR": {
+   "ticker": "FEV.DE",
+   "name": "FORTEC Elektronik Aktiengesellschaft",
+   "sic4": "5065",
+   "basis": "ACTIVITY",
+   "note": "Vertrieb von Stromversorgungen und Displays"
+  },
+  "ref_FGR_PA_XPAR": {
+   "ticker": "FGR.PA",
+   "name": "EIFFAGE",
+   "sic4": "1600",
+   "basis": "ACTIVITY",
+   "note": "Bau und Konzessionen; größter Umsatzbereich Bau",
+   "largestSegmentRule": true
+  },
+  "ref_FIE_DE_XETR": {
+   "ticker": "FIE.DE",
+   "name": "Fielmann Group AG",
+   "sic4": "5990",
+   "basis": "ACTIVITY",
+   "note": "Augenoptik-Filialen"
+  },
+  "ref_FLS_CO_XCSE": {
+   "ticker": "FLS.CO",
+   "name": "FLSMIDTH & CO. A/S",
+   "sic4": "3532",
+   "basis": "ACTIVITY",
+   "note": "Ausrüstung für Bergbau"
+  },
+  "ref_FME_DE_XETR": {
+   "ticker": "FME.DE",
+   "name": "Fresenius Medical Care AG",
+   "sic4": "8090",
+   "basis": "SEC",
+   "secTicker": "FMS",
+   "note": "SEC-SIC der US-Notierung FMS (dieselbe Zuordnung wie die US-Aktie)"
+  },
+  "ref_FNTN_DE_XETR": {
+   "ticker": "FNTN.DE",
+   "name": "freenet AG",
+   "sic4": "4812",
+   "basis": "ACTIVITY",
+   "note": "Mobilfunkanbieter und TV (waipu.tv)"
+  },
+  "ref_FORTUM_HE_XHEL": {
+   "ticker": "FORTUM.HE",
+   "name": "Fortum Oyj",
+   "sic4": "4911",
+   "basis": "ACTIVITY",
+   "note": "Stromerzeugung"
+  },
+  "ref_FPE3_DE_XETR": {
+   "ticker": "FPE3.DE",
+   "name": "FUCHS SE",
+   "sic4": "2990",
+   "basis": "ACTIVITY",
+   "note": "Schmierstoffe"
+  },
+  "ref_FPE_DE_XETR": {
+   "ticker": "FPE.DE",
+   "name": "FUCHS SE",
+   "sic4": "2990",
+   "basis": "ACTIVITY",
+   "note": "Schmierstoffe"
+  },
+  "ref_FRA_DE_XETR": {
+   "ticker": "FRA.DE",
+   "name": "Fraport AG Frankfurt Airport Services Worldwide",
+   "sic4": "4581",
+   "basis": "ACTIVITY",
+   "note": "Flughafenbetreiber"
+  },
+  "ref_FRES_L_XLON": {
+   "ticker": "FRES.L",
+   "name": "FRESNILLO PLC",
+   "sic4": "1040",
+   "basis": "ACTIVITY",
+   "note": "Silber- und Goldbergbau"
+  },
+  "ref_FRE_DE_XETR": {
+   "ticker": "FRE.DE",
+   "name": "Fresenius SE & Co. KGaA",
+   "sic4": "8062",
+   "basis": "ACTIVITY",
+   "note": "Holding: größter Bereich Kliniken (Helios) vor Kabi",
+   "largestSegmentRule": true
+  },
+  "ref_FRS_DE_XETR": {
+   "ticker": "FRS.DE",
+   "name": "FORIS AG",
+   "sic4": "6199",
+   "basis": "ACTIVITY",
+   "note": "Prozessfinanzierung und Finanzdienstleistungen"
+  },
+  "ref_FRVIA_PA_XPAR": {
+   "ticker": "FRVIA.PA",
+   "name": "FORVIA",
+   "sic4": "3714",
+   "basis": "ACTIVITY",
+   "note": "Autozulieferer (Sitze, Innenraum, Elektronik)"
+  },
+  "ref_FTK_DE_XETR": {
+   "ticker": "FTK.DE",
+   "name": "flatexDEGIRO SE",
+   "sic4": "6211",
+   "basis": "ACTIVITY",
+   "note": "Online-Broker"
+  },
+  "ref_FYB_DE_XETR": {
+   "ticker": "FYB.DE",
+   "name": "Formycon AG",
+   "sic4": "2836",
+   "basis": "ACTIVITY",
+   "note": "Biosimilars"
+  },
+  "ref_G1A_DE_XETR": {
+   "ticker": "G1A.DE",
+   "name": "GEA Group Aktiengesellschaft",
+   "sic4": "3550",
+   "basis": "ACTIVITY",
+   "note": "Maschinen für Lebensmittel- und Getränkeindustrie"
+  },
+  "ref_G24_DE_XETR": {
+   "ticker": "G24.DE",
+   "name": "Scout24 SE",
+   "sic4": "7389",
+   "basis": "ACTIVITY",
+   "note": "Immobilienportal ImmoScout24 (Zillow, CoStar führen bei der SEC 7389); Zweitprüfung"
+  },
+  "ref_GALP_LS_XLIS": {
+   "ticker": "GALP.LS",
+   "name": "Galp Energia, SGPS, S.A.",
+   "sic4": "2911",
+   "basis": "ACTIVITY",
+   "note": "Öl, Gas, Raffinerie"
+  },
+  "ref_GAW_L_XLON": {
+   "ticker": "GAW.L",
+   "name": "GAMES WORKSHOP GROUP PLC",
+   "sic4": "3944",
+   "basis": "ACTIVITY",
+   "note": "Tabletop-Spiele und Miniaturen"
+  },
+  "ref_GBF_DE_XETR": {
+   "ticker": "GBF.DE",
+   "name": "Bilfinger SE",
+   "sic4": "8711",
+   "basis": "ACTIVITY",
+   "note": "Industriedienstleistungen (Engineering, Wartung)"
+  },
+  "ref_GBLB_BR_XBRU": {
+   "ticker": "GBLB.BR",
+   "name": "GROUPE BRUXELLES LAMBERT",
+   "sic4": "6799",
+   "basis": "ACTIVITY",
+   "note": "Beteiligungsgesellschaft"
+  },
+  "ref_GEBN_SW_XSWX": {
+   "ticker": "GEBN.SW",
+   "name": "Geberit AG",
+   "sic4": "3430",
+   "basis": "ACTIVITY",
+   "note": "Sanitärtechnik"
+  },
+  "ref_GFT_DE_XETR": {
+   "ticker": "GFT.DE",
+   "name": "GFT Technologies SE",
+   "sic4": "7371",
+   "basis": "ACTIVITY",
+   "note": "IT-Dienstleistungen für Banken"
+  },
+  "ref_GIL_DE_XETR": {
+   "ticker": "GIL.DE",
+   "name": "DMG MORI AKTIENGESELLSCHAFT",
+   "sic4": "3541",
+   "basis": "ACTIVITY",
+   "note": "Werkzeugmaschinen"
+  },
+  "ref_GIVN_SW_XSWX": {
+   "ticker": "GIVN.SW",
+   "name": "GIVAUDAN SA",
+   "sic4": "2860",
+   "basis": "ACTIVITY",
+   "note": "Duft- und Geschmacksstoffe"
+  },
+  "ref_GJF_OL_XOSL": {
+   "ticker": "GJF.OL",
+   "name": "Gjensidige Forsikring ASA",
+   "sic4": "6331",
+   "basis": "ACTIVITY",
+   "note": "Schaden- und Unfallversicherung"
+  },
+  "ref_GLEN_L_XLON": {
+   "ticker": "GLEN.L",
+   "name": "GLENCORE PLC",
+   "sic4": "1000",
+   "basis": "ACTIVITY",
+   "note": "Bergbau und Rohstoffhandel; größter Umsatzbereich Marketing (Rohstoffhandel), Einordnung Bergbau",
+   "largestSegmentRule": true
+  },
+  "ref_GLE_PA_XPAR": {
+   "ticker": "GLE.PA",
+   "name": "SOCIETE GENERALE",
+   "sic4": "6029",
+   "basis": "ACTIVITY",
+   "note": "Bank (Privat- und Firmenkunden)"
+  },
+  "ref_GLJ_DE_XETR": {
+   "ticker": "GLJ.DE",
+   "name": "GRENKE AG",
+   "sic4": "6159",
+   "basis": "ACTIVITY",
+   "note": "Leasing für kleine Unternehmen"
+  },
+  "ref_GMAB_CO_XCSE": {
+   "ticker": "GMAB.CO",
+   "name": "GENMAB A/S",
+   "sic4": "2834",
+   "basis": "SEC",
+   "secTicker": "GMAB",
+   "note": "SEC-SIC der US-Notierung GMAB (dieselbe Zuordnung wie die US-Aktie)"
+  },
+  "ref_GME_DE_XETR": {
+   "ticker": "GME.DE",
+   "name": "Geratherm Medical AG",
+   "sic4": "3841",
+   "basis": "ACTIVITY",
+   "note": "Medizintechnik (Wärmetherapie, Diagnostik)"
+  },
+  "ref_GMM_DE_XETR": {
+   "ticker": "GMM.DE",
+   "name": "GRAMMER Aktiengesellschaft",
+   "sic4": "3714",
+   "basis": "ACTIVITY",
+   "note": "Sitze und Innenraum für Fahrzeuge (Autozulieferer; Lear führt bei der SEC 3714); Zweitprüfung"
+  },
+  "ref_GN_CO_XCSE": {
+   "ticker": "GN.CO",
+   "name": "GN STORE NORD A/S",
+   "sic4": "3842",
+   "basis": "ACTIVITY",
+   "note": "Hörgeräte, Headsets; größter Bereich Hearing",
+   "largestSegmentRule": true
+  },
+  "ref_GRF_MC_XMAD": {
+   "ticker": "GRF.MC",
+   "name": "GRIFOLS S.A.",
+   "sic4": "2834",
+   "basis": "SEC",
+   "secTicker": "GRFS",
+   "note": "SEC-SIC der US-Notierung GRFS (dieselbe Zuordnung wie die US-Aktie)"
+  },
+  "ref_GSC1_DE_XETR": {
+   "ticker": "GSC1.DE",
+   "name": "GESCO SE",
+   "sic4": "3490",
+   "basis": "ACTIVITY",
+   "note": "Holding: Mittelstandsbeteiligungen; größter Bereich Prozesstechnik und Metall",
+   "largestSegmentRule": true
+  },
+  "ref_GSK_L_XLON": {
+   "ticker": "GSK.L",
+   "name": "GSK PLC",
+   "sic4": "2834",
+   "basis": "SEC",
+   "secTicker": "GSK",
+   "note": "SEC-SIC der US-Notierung GSK (dieselbe Zuordnung wie die US-Aktie)"
+  },
+  "ref_GTK_DE_XETR": {
+   "ticker": "GTK.DE",
+   "name": "Tonkens Agrar AG",
+   "sic4": "0200",
+   "basis": "ACTIVITY",
+   "note": "Landwirtschaft (Eier, Ackerbau)"
+  },
+  "ref_GTY_DE_XETR": {
+   "ticker": "GTY.DE",
+   "name": "Gateway Real Estate AG",
+   "sic4": "6552",
+   "basis": "ACTIVITY",
+   "note": "Projektentwicklung Immobilien"
+  },
+  "ref_GXI_DE_XETR": {
+   "ticker": "GXI.DE",
+   "name": "Gerresheimer AG",
+   "sic4": "3221",
+   "basis": "ACTIVITY",
+   "note": "Pharmaverpackungen aus Glas und Kunststoff"
+  },
+  "ref_GYC_DE_XETR": {
+   "ticker": "GYC.DE",
+   "name": "Grand City Properties S.A.",
+   "sic4": "6513",
+   "basis": "ACTIVITY",
+   "note": "Wohnimmobilien (Vermietung)"
+  },
+  "ref_G_MI_XMIL": {
+   "ticker": "G.MI",
+   "name": "ASSICURAZIONI GENERALI SOCIETA' PER AZIONI",
+   "sic4": "6311",
+   "basis": "ACTIVITY",
+   "note": "Versicherer; größter Bereich Leben",
+   "largestSegmentRule": true
+  },
+  "ref_H2O_DE_XETR": {
+   "ticker": "H2O.DE",
+   "name": "Enapter AG",
+   "sic4": "3569",
+   "basis": "ACTIVITY",
+   "note": "Elektrolyseure für Wasserstoff"
+  },
+  "ref_H9W_DE_XETR": {
+   "ticker": "H9W.DE",
+   "name": "HWA AG",
+   "sic4": "3711",
+   "basis": "ACTIVITY",
+   "note": "Rennfahrzeuge und Fahrzeugtechnik"
+  },
+  "ref_HABA_DE_XETR": {
+   "ticker": "HABA.DE",
+   "name": "HAMBORNER REIT AG",
+   "sic4": "6798",
+   "basis": "ACTIVITY",
+   "note": "REIT (Einzelhandel, Büro)"
+  },
+  "ref_HAG_DE_XETR": {
+   "ticker": "HAG.DE",
+   "name": "HENSOLDT AG",
+   "sic4": "3812",
+   "basis": "ACTIVITY",
+   "note": "Verteidigungselektronik (Sensoren, Radar)"
+  },
+  "ref_HAUTO_OL_XOSL": {
+   "ticker": "HAUTO.OL",
+   "name": "HÖEGH AUTOLINERS ASA",
+   "sic4": "4412",
+   "basis": "ACTIVITY",
+   "note": "Autotransport per Schiff"
+  },
+  "ref_HAW_DE_XETR": {
+   "ticker": "HAW.DE",
+   "name": "Hawesko Holding SE",
+   "sic4": "5180",
+   "basis": "ACTIVITY",
+   "note": "Weinhandel"
+  },
+  "ref_HBH_DE_XETR": {
+   "ticker": "HBH.DE",
+   "name": "HORNBACH Holding AG & Co. KGaA",
+   "sic4": "5211",
+   "basis": "ACTIVITY",
+   "note": "Baumärkte"
+  },
+  "ref_HDD_DE_XETR": {
+   "ticker": "HDD.DE",
+   "name": "Heidelberger Druckmaschinen Aktiengesellschaft",
+   "sic4": "3555",
+   "basis": "ACTIVITY",
+   "note": "Druckmaschinen"
+  },
+  "ref_HEIA_AS_XAMS": {
+   "ticker": "HEIA.AS",
+   "name": "Heineken N.V.",
+   "sic4": "2082",
+   "basis": "ACTIVITY",
+   "note": "Brauerei (Bier)"
+  },
+  "ref_HEI_DE_XETR": {
+   "ticker": "HEI.DE",
+   "name": "Heidelberg Materials AG",
+   "sic4": "3241",
+   "basis": "ACTIVITY",
+   "note": "Zement und Zuschlagstoffe (wie CRH)"
+  },
+  "ref_HEN3_DE_XETR": {
+   "ticker": "HEN3.DE",
+   "name": "Henkel AG & Co. KGaA",
+   "sic4": "2891",
+   "basis": "ACTIVITY",
+   "note": "Klebstoffe und Konsumgüter; größter Bereich Klebstoffe",
+   "largestSegmentRule": true
+  },
+  "ref_HEN_DE_XETR": {
+   "ticker": "HEN.DE",
+   "name": "Henkel AG & Co. KGaA",
+   "sic4": "2891",
+   "basis": "ACTIVITY",
+   "note": "Klebstoffe und Konsumgüter; größter Bereich Klebstoffe",
+   "largestSegmentRule": true
+  },
+  "ref_HER_MI_XMIL": {
+   "ticker": "HER.MI",
+   "name": "HERA S.P.A.",
+   "sic4": "4931",
+   "basis": "ACTIVITY",
+   "note": "Energie-, Wasser- und Entsorgungsversorger"
+  },
+  "ref_HEXA_B_ST_XSTO": {
+   "ticker": "HEXA-B.ST",
+   "name": "Hexagon Aktiebolag",
+   "sic4": "3829",
+   "basis": "ACTIVITY",
+   "note": "Mess- und Sensortechnik, Software"
+  },
+  "ref_HFG_DE_XETR": {
+   "ticker": "HFG.DE",
+   "name": "HelloFresh SE",
+   "sic4": "5961",
+   "basis": "ACTIVITY",
+   "note": "Kochboxen im Abonnement"
+  },
+  "ref_HGEA_DE_XETR": {
+   "ticker": "HGEA.DE",
+   "name": "hGears AG",
+   "sic4": "3560",
+   "basis": "ACTIVITY",
+   "note": "Präzisionszahnräder"
+  },
+  "ref_HHFA_DE_XETR": {
+   "ticker": "HHFA.DE",
+   "name": "Hamburger Hafen und Logistik Aktiengesellschaft",
+   "sic4": "4400",
+   "basis": "ACTIVITY",
+   "note": "Containerterminals und Hafenlogistik"
+  },
+  "ref_HIGH_DE_XETR": {
+   "ticker": "HIGH.DE",
+   "name": "Cantourage Group SE",
+   "sic4": "5122",
+   "basis": "ACTIVITY",
+   "note": "Medizinal-Cannabis (Großhandel)"
+  },
+  "ref_HLAG_DE_XETR": {
+   "ticker": "HLAG.DE",
+   "name": "Hapag-Lloyd Aktiengesellschaft",
+   "sic4": "4412",
+   "basis": "ACTIVITY",
+   "note": "Containerschifffahrt"
+  },
+  "ref_HLE_DE_XETR": {
+   "ticker": "HLE.DE",
+   "name": "HELLA GmbH & Co. KGaA",
+   "sic4": "3714",
+   "basis": "ACTIVITY",
+   "note": "Lichttechnik und Elektronik für Autos"
+  },
+  "ref_HLMA_L_XLON": {
+   "ticker": "HLMA.L",
+   "name": "HALMA PUBLIC LIMITED COMPANY",
+   "sic4": "3829",
+   "basis": "ACTIVITY",
+   "note": "Sicherheits-, Umwelt- und Medizintechnik"
+  },
+  "ref_HLN_L_XLON": {
+   "ticker": "HLN.L",
+   "name": "HALEON PLC",
+   "sic4": "2844",
+   "basis": "SEC",
+   "secTicker": "HLN",
+   "note": "SEC-SIC der US-Notierung HLN (dieselbe Zuordnung wie die US-Aktie)"
+  },
+  "ref_HMU_DE_XETR": {
+   "ticker": "HMU.DE",
+   "name": "HMS Bergbau AG",
+   "sic4": "5050",
+   "basis": "ACTIVITY",
+   "note": "Rohstoffhandel (Metalle, Kohle)"
+  },
+  "ref_HM_B_ST_XSTO": {
+   "ticker": "HM-B.ST",
+   "name": "H & M Hennes & Mauritz AB",
+   "sic4": "5651",
+   "basis": "ACTIVITY",
+   "note": "Bekleidungshandel (wie TJX, GAP)"
+  },
+  "ref_HNL_DE_XETR": {
+   "ticker": "HNL.DE",
+   "name": "Hoenle AG",
+   "sic4": "3559",
+   "basis": "ACTIVITY",
+   "note": "UV-Technik und Klebstoffe für Industrie"
+  },
+  "ref_HNR1_DE_XETR": {
+   "ticker": "HNR1.DE",
+   "name": "Hannover Rück SE",
+   "sic4": "6331",
+   "basis": "ACTIVITY",
+   "note": "Rückversicherung; größter Bereich Schaden-Rück",
+   "largestSegmentRule": true
+  },
+  "ref_HOLN_SW_XSWX": {
+   "ticker": "HOLN.SW",
+   "name": "Holcim AG",
+   "sic4": "3241",
+   "basis": "ACTIVITY",
+   "note": "Zement und Baustoffe"
+  },
+  "ref_HOT_DE_XETR": {
+   "ticker": "HOT.DE",
+   "name": "HOCHTIEF Aktiengesellschaft",
+   "sic4": "1600",
+   "basis": "ACTIVITY",
+   "note": "Bau (Turner, CIMIC)"
+  },
+  "ref_HO_PA_XPAR": {
+   "ticker": "HO.PA",
+   "name": "THALES",
+   "sic4": "3812",
+   "basis": "ACTIVITY",
+   "note": "Verteidigung, Luftfahrt- und Sicherheitselektronik"
+  },
+  "ref_HP3A_DE_XETR": {
+   "ticker": "HP3A.DE",
+   "name": "Ringmetall SE",
+   "sic4": "3412",
+   "basis": "ACTIVITY",
+   "note": "Verschlüsse und Spannringe für Industriefässer"
+  },
+  "ref_HPHA_DE_XETR": {
+   "ticker": "HPHA.DE",
+   "name": "Heidelberg Pharma AG",
+   "sic4": "2836",
+   "basis": "ACTIVITY",
+   "note": "Antikörper-Wirkstoff-Konjugate (Biotech)"
+  },
+  "ref_HRPK_DE_XETR": {
+   "ticker": "HRPK.DE",
+   "name": "7C Solarparken AG",
+   "sic4": "4911",
+   "basis": "ACTIVITY",
+   "note": "Solarparks"
+  },
+  "ref_HSBA_L_XLON": {
+   "ticker": "HSBA.L",
+   "name": "HSBC HOLDINGS PLC",
+   "sic4": "6035",
+   "basis": "SEC",
+   "secTicker": "HSBC",
+   "note": "SEC-SIC der US-Notierung HSBC (dieselbe Zuordnung wie die US-Aktie)"
+  },
+  "ref_HUH1V_HE_XHEL": {
+   "ticker": "HUH1V.HE",
+   "name": "Huhtamäki Oyj",
+   "sic4": "2650",
+   "basis": "ACTIVITY",
+   "note": "Lebensmittel- und Getränkeverpackungen"
+  },
+  "ref_HWDN_L_XLON": {
+   "ticker": "HWDN.L",
+   "name": "HOWDEN JOINERY GROUP PLC",
+   "sic4": "5031",
+   "basis": "ACTIVITY",
+   "note": "Küchenvertrieb für Handwerker"
+  },
+  "ref_HYQ_DE_XETR": {
+   "ticker": "HYQ.DE",
+   "name": "Hypoport SE",
+   "sic4": "6163",
+   "basis": "ACTIVITY",
+   "note": "Kreditplattform und Kreditvermittlung (Europace)"
+  },
+  "ref_IAG_MC_XMAD": {
+   "ticker": "IAG.MC",
+   "name": "INTERNATIONAL CONSOLIDATED AIRLINES GROUP, S.A.",
+   "sic4": "4512",
+   "basis": "ACTIVITY",
+   "note": "Fluggesellschaften"
+  },
+  "ref_IBE_MC_XMAD": {
+   "ticker": "IBE.MC",
+   "name": "IBERDROLA SA",
+   "sic4": "4911",
+   "basis": "ACTIVITY",
+   "note": "Strom (Netze, erneuerbare Erzeugung)"
+  },
+  "ref_IBS_LS_XLIS": {
+   "ticker": "IBS.LS",
+   "name": "IBERSOL, SGPS S.A.",
+   "sic4": "5812",
+   "basis": "ACTIVITY",
+   "note": "Restaurants"
+  },
+  "ref_IBU_DE_XETR": {
+   "ticker": "IBU.DE",
+   "name": "IBU-tec advanced materials AG",
+   "sic4": "2810",
+   "basis": "ACTIVITY",
+   "note": "Materialien und Anlagen für Batterie- und Chemieprozesse"
+  },
+  "ref_ICG_L_XLON": {
+   "ticker": "ICG.L",
+   "name": "ICG PLC",
+   "sic4": "6282",
+   "basis": "ACTIVITY",
+   "note": "Private-Markets-Vermögensverwalter"
+  },
+  "ref_IDR_MC_XMAD": {
+   "ticker": "IDR.MC",
+   "name": "INDRA SISTEMAS, S.A.",
+   "sic4": "7373",
+   "basis": "ACTIVITY",
+   "note": "IT und Verteidigungselektronik; größter Bereich Verteidigung und Verkehr",
+   "largestSegmentRule": true
+  },
+  "ref_IFX_DE_XETR": {
+   "ticker": "IFX.DE",
+   "name": "Infineon Technologies AG",
+   "sic4": "3674",
+   "basis": "ACTIVITY",
+   "note": "Halbleiter"
+  },
+  "ref_IG_MI_XMIL": {
+   "ticker": "IG.MI",
+   "name": "ITALGAS S.P.A.",
+   "sic4": "4924",
+   "basis": "ACTIVITY",
+   "note": "Gasverteilnetz"
+  },
+  "ref_III_L_XLON": {
+   "ticker": "III.L",
+   "name": "3I GROUP PLC",
+   "sic4": "6799",
+   "basis": "ACTIVITY",
+   "note": "Beteiligungsgesellschaft (Private Equity, Infrastruktur)"
+  },
+  "ref_ILM1_DE_XETR": {
+   "ticker": "ILM1.DE",
+   "name": "Medios AG",
+   "sic4": "5122",
+   "basis": "ACTIVITY",
+   "note": "Spezialpharmazie (Großhandel, Herstellung)"
+  },
+  "ref_IMB_L_XLON": {
+   "ticker": "IMB.L",
+   "name": "IMPERIAL BRANDS PLC",
+   "sic4": "2111",
+   "basis": "ACTIVITY",
+   "note": "Tabak"
+  },
+  "ref_IMCD_AS_XAMS": {
+   "ticker": "IMCD.AS",
+   "name": "IMCD N.V.",
+   "sic4": "5160",
+   "basis": "ACTIVITY",
+   "note": "Vertrieb von Spezialchemikalien"
+  },
+  "ref_IMI_L_XLON": {
+   "ticker": "IMI.L",
+   "name": "IMI PLC",
+   "sic4": "3490",
+   "basis": "ACTIVITY",
+   "note": "Ventile und Strömungstechnik"
+  },
+  "ref_INDU_C_ST_XSTO": {
+   "ticker": "INDU-C.ST",
+   "name": "Aktiebolaget Industrivärden",
+   "sic4": "6799",
+   "basis": "ACTIVITY",
+   "note": "Beteiligungsgesellschaft"
+  },
+  "ref_INF_L_XLON": {
+   "ticker": "INF.L",
+   "name": "INFORMA PLC",
+   "sic4": "7389",
+   "basis": "ACTIVITY",
+   "note": "Messen und Fachverlage; größter Bereich Messen",
+   "largestSegmentRule": true
+  },
+  "ref_INGA_AS_XAMS": {
+   "ticker": "INGA.AS",
+   "name": "ING GROEP N.V.",
+   "sic4": "6029",
+   "basis": "SEC",
+   "secTicker": "ING",
+   "note": "SEC-SIC der US-Notierung ING (dieselbe Zuordnung wie die US-Aktie)"
+  },
+  "ref_INH_DE_XETR": {
+   "ticker": "INH.DE",
+   "name": "INDUS Holding Aktiengesellschaft",
+   "sic4": "3490",
+   "basis": "ACTIVITY",
+   "note": "Holding: Mittelstandsbeteiligungen; größter Bereich Engineering und Infrastruktur (Metall)",
+   "largestSegmentRule": true
+  },
+  "ref_INS_DE_XETR": {
+   "ticker": "INS.DE",
+   "name": "Instone Real Estate Group SE",
+   "sic4": "1531",
+   "basis": "ACTIVITY",
+   "note": "Wohnungsbau-Projektentwicklung"
+  },
+  "ref_INVE_B_ST_XSTO": {
+   "ticker": "INVE-B.ST",
+   "name": "Investor Aktiebolag",
+   "sic4": "6799",
+   "basis": "ACTIVITY",
+   "note": "Beteiligungsgesellschaft"
+  },
+  "ref_INVP_L_XLON": {
+   "ticker": "INVP.L",
+   "name": "INVESTEC PLC",
+   "sic4": "6029",
+   "basis": "ACTIVITY",
+   "note": "Bank und Vermögensverwaltung"
+  },
+  "ref_INW_MI_XMIL": {
+   "ticker": "INW.MI",
+   "name": "INFRASTRUTTURE WIRELESS ITALIANE S.P.A. O, IN FORMA ABBREVIATA, INWIT S.P.A.",
+   "sic4": "6798",
+   "basis": "ACTIVITY",
+   "note": "Funkturm-Infrastruktur (wie AMT)"
+  },
+  "ref_IOS_DE_XETR": {
+   "ticker": "IOS.DE",
+   "name": "IONOS Group SE",
+   "sic4": "7374",
+   "basis": "ACTIVITY",
+   "note": "Webhosting und Cloud"
+  },
+  "ref_IPOK_DE_XETR": {
+   "ticker": "IPOK.DE",
+   "name": "SQD.AI Strategies AG",
+   "sic4": "6799",
+   "basis": "ACTIVITY",
+   "note": "Krypto- und KI-Treasury-Gesellschaft (hält SQD-Token)"
+  },
+  "ref_IS7_DE_XETR": {
+   "ticker": "IS7.DE",
+   "name": "InTiCa Systems SE",
+   "sic4": "3677",
+   "basis": "ACTIVITY",
+   "note": "Induktive Bauelemente und Elektronik"
+  },
+  "ref_ISHA_DE_XETR": {
+   "ticker": "ISHA.DE",
+   "name": "INTERSHOP Communications Aktiengesellschaft",
+   "sic4": "7372",
+   "basis": "ACTIVITY",
+   "note": "E-Commerce-Software"
+  },
+  "ref_ISP_MI_XMIL": {
+   "ticker": "ISP.MI",
+   "name": "INTESA SANPAOLO SPA",
+   "sic4": "6029",
+   "basis": "ACTIVITY",
+   "note": "Bank (Privat- und Firmenkunden)"
+  },
+  "ref_ISS_CO_XCSE": {
+   "ticker": "ISS.CO",
+   "name": "ISS A/S",
+   "sic4": "7340",
+   "basis": "ACTIVITY",
+   "note": "Gebäudedienste (Reinigung, Facility Services)"
+  },
+  "ref_ITH_L_XLON": {
+   "ticker": "ITH.L",
+   "name": "ITHACA ENERGY PLC",
+   "sic4": "1311",
+   "basis": "ACTIVITY",
+   "note": "Öl- und Gasförderung"
+  },
+  "ref_ITN_DE_XETR": {
+   "ticker": "ITN.DE",
+   "name": "Intertainment Aktiengesellschaft",
+   "sic4": "6794",
+   "basis": "ACTIVITY",
+   "note": "Filmrechte (Liquidation)"
+  },
+  "ref_ITRK_L_XLON": {
+   "ticker": "ITRK.L",
+   "name": "INTERTEK GROUP PLC",
+   "sic4": "8734",
+   "basis": "ACTIVITY",
+   "note": "Prüfung, Inspektion und Zertifizierung"
+  },
+  "ref_ITX_MC_XMAD": {
+   "ticker": "ITX.MC",
+   "name": "INDUSTRIA DE DISEÑO TEXTIL, S.A.",
+   "sic4": "5651",
+   "basis": "ACTIVITY",
+   "note": "Bekleidungshandel (Zara)"
+  },
+  "ref_IUR_DE_XETR": {
+   "ticker": "IUR.DE",
+   "name": "KAP AG",
+   "sic4": "2200",
+   "basis": "ACTIVITY",
+   "note": "Holding: technische Textilien und Kunststoffe; größter Bereich beschichtete Gewebe",
+   "largestSegmentRule": true
+  },
+  "ref_IVU_DE_XETR": {
+   "ticker": "IVU.DE",
+   "name": "IVU Traffic Technologies AG",
+   "sic4": "7372",
+   "basis": "ACTIVITY",
+   "note": "Software für Verkehrsbetriebe"
+  },
+  "ref_IXX_DE_XETR": {
+   "ticker": "IXX.DE",
+   "name": "init innovation in traffic systems SE",
+   "sic4": "7373",
+   "basis": "ACTIVITY",
+   "note": "Systeme für den öffentlichen Nahverkehr"
+  },
+  "ref_JDC_DE_XETR": {
+   "ticker": "JDC.DE",
+   "name": "JDC Group AG",
+   "sic4": "6411",
+   "basis": "ACTIVITY",
+   "note": "Versicherungsvermittlung und Plattform"
+  },
+  "ref_JD_L_XLON": {
+   "ticker": "JD.L",
+   "name": "JD SPORTS FASHION PLC",
+   "sic4": "5661",
+   "basis": "ACTIVITY",
+   "note": "Sportmode-Handel"
+  },
+  "ref_JEN_DE_XETR": {
+   "ticker": "JEN.DE",
+   "name": "JENOPTIK Aktiengesellschaft",
+   "sic4": "3827",
+   "basis": "ACTIVITY",
+   "note": "Optik und Photonik"
+  },
+  "ref_JMT_LS_XLIS": {
+   "ticker": "JMT.LS",
+   "name": "JERÓNIMO MARTINS SGPS SA",
+   "sic4": "5411",
+   "basis": "ACTIVITY",
+   "note": "Supermärkte (Biedronka)"
+  },
+  "ref_JST_DE_XETR": {
+   "ticker": "JST.DE",
+   "name": "JOST Werke SE",
+   "sic4": "3714",
+   "basis": "ACTIVITY",
+   "note": "Lkw-Komponenten (Sattelkupplungen)"
+  },
+  "ref_JUN3_DE_XETR": {
+   "ticker": "JUN3.DE",
+   "name": "Jungheinrich Aktiengesellschaft",
+   "sic4": "3537",
+   "basis": "ACTIVITY",
+   "note": "Gabelstapler und Lagertechnik"
+  },
+  "ref_JYSK_CO_XCSE": {
+   "ticker": "JYSK.CO",
+   "name": "JYSKE BANK A/S",
+   "sic4": "6029",
+   "basis": "ACTIVITY",
+   "note": "Bank (Privat- und Firmenkunden)"
+  },
+  "ref_KA8_DE_XETR": {
+   "ticker": "KA8.DE",
+   "name": "Klassik Radio AG",
+   "sic4": "4832",
+   "basis": "ACTIVITY",
+   "note": "Radiosender"
+  },
+  "ref_KALMAR_HE_XHEL": {
+   "ticker": "KALMAR.HE",
+   "name": "Kalmar Oyj",
+   "sic4": "3537",
+   "basis": "ACTIVITY",
+   "note": "Hafenausrüstung und Umschlaggeräte"
+  },
+  "ref_KBC_BR_XBRU": {
+   "ticker": "KBC.BR",
+   "name": "KBC GROEP",
+   "sic4": "6029",
+   "basis": "ACTIVITY",
+   "note": "Bank- und Versicherungsgruppe; größter Bereich Bank",
+   "largestSegmentRule": true
+  },
+  "ref_KBX_DE_XETR": {
+   "ticker": "KBX.DE",
+   "name": "Knorr-Bremse Aktiengesellschaft",
+   "sic4": "3743",
+   "basis": "ACTIVITY",
+   "note": "Bremssysteme für Schiene und Lkw; größter Bereich Schiene",
+   "largestSegmentRule": true
+  },
+  "ref_KCR_HE_XHEL": {
+   "ticker": "KCR.HE",
+   "name": "Konecranes Oyj",
+   "sic4": "3530",
+   "basis": "ACTIVITY",
+   "note": "Krane und Hebezeuge"
+  },
+  "ref_KEMIRA_HE_XHEL": {
+   "ticker": "KEMIRA.HE",
+   "name": "Kemira Oyj",
+   "sic4": "2890",
+   "basis": "ACTIVITY",
+   "note": "Chemikalien für Wasser und Papier"
+  },
+  "ref_KER_PA_XPAR": {
+   "ticker": "KER.PA",
+   "name": "KERING",
+   "sic4": "3100",
+   "basis": "ACTIVITY",
+   "note": "Luxusmode und Lederwaren"
+  },
+  "ref_KESKOB_HE_XHEL": {
+   "ticker": "KESKOB.HE",
+   "name": "Kesko Oyj",
+   "sic4": "5211",
+   "basis": "ACTIVITY",
+   "note": "Lebensmittel- und Baumarkthandel; größter Bereich Baumarkt/Technik und Lebensmittel nahezu gleich, Einordnung Handel",
+   "largestSegmentRule": true
+  },
+  "ref_KGF_L_XLON": {
+   "ticker": "KGF.L",
+   "name": "KINGFISHER PLC",
+   "sic4": "5211",
+   "basis": "ACTIVITY",
+   "note": "Baumärkte"
+  },
+  "ref_KGX_DE_XETR": {
+   "ticker": "KGX.DE",
+   "name": "KION GROUP AG",
+   "sic4": "3537",
+   "basis": "ACTIVITY",
+   "note": "Gabelstapler und Lagerautomatisierung"
+  },
+  "ref_KNEBV_HE_XHEL": {
+   "ticker": "KNEBV.HE",
+   "name": "KONE OYJ",
+   "sic4": "3530",
+   "basis": "ACTIVITY",
+   "note": "Aufzüge und Rolltreppen (wie OTIS)"
+  },
+  "ref_KOG_OL_XOSL": {
+   "ticker": "KOG.OL",
+   "name": "KONGSBERG GRUPPEN ASA",
+   "sic4": "3812",
+   "basis": "ACTIVITY",
+   "note": "Verteidigung und maritime Technik"
+  },
+  "ref_KPN_AS_XAMS": {
+   "ticker": "KPN.AS",
+   "name": "Koninklijke KPN N.V.",
+   "sic4": "4813",
+   "basis": "ACTIVITY",
+   "note": "Festnetz und Mobilfunk Niederlande"
+  },
+  "ref_KRN_DE_XETR": {
+   "ticker": "KRN.DE",
+   "name": "KRONES Aktiengesellschaft",
+   "sic4": "3550",
+   "basis": "ACTIVITY",
+   "note": "Abfüll- und Verpackungsanlagen"
+  },
+  "ref_KSB3_DE_XETR": {
+   "ticker": "KSB3.DE",
+   "name": "KSB SE & Co. KGaA",
+   "sic4": "3561",
+   "basis": "ACTIVITY",
+   "note": "Pumpen und Armaturen"
+  },
+  "ref_KSB_DE_XETR": {
+   "ticker": "KSB.DE",
+   "name": "KSB SE & Co. KGaA",
+   "sic4": "3561",
+   "basis": "ACTIVITY",
+   "note": "Pumpen und Armaturen"
+  },
+  "ref_KSC_DE_XETR": {
+   "ticker": "KSC.DE",
+   "name": "KPS AG",
+   "sic4": "8742",
+   "basis": "ACTIVITY",
+   "note": "Unternehmensberatung"
+  },
+  "ref_KTA_DE_XETR": {
+   "ticker": "KTA.DE",
+   "name": "Knaus Tabbert AG",
+   "sic4": "3716",
+   "basis": "ACTIVITY",
+   "note": "Wohnmobile und Caravans"
+  },
+  "ref_KTN_DE_XETR": {
+   "ticker": "KTN.DE",
+   "name": "Kontron AG",
+   "sic4": "7373",
+   "basis": "ACTIVITY",
+   "note": "IoT- und Embedded-Computing, IT-Dienstleistungen"
+  },
+  "ref_KWG_DE_XETR": {
+   "ticker": "KWG.DE",
+   "name": "KHD Humboldt Wedag International AG",
+   "sic4": "3559",
+   "basis": "ACTIVITY",
+   "note": "Anlagen für die Zementindustrie"
+  },
+  "ref_KWS_DE_XETR": {
+   "ticker": "KWS.DE",
+   "name": "KWS SAAT SE & Co. KGaA",
+   "sic4": "0100",
+   "basis": "ACTIVITY",
+   "note": "Saatgut"
+  },
+  "ref_LAND_L_XLON": {
+   "ticker": "LAND.L",
+   "name": "LAND SECURITIES GROUP PLC",
+   "sic4": "6798",
+   "basis": "ACTIVITY",
+   "note": "REIT (Büro, Einzelhandel)"
+  },
+  "ref_LDO_MI_XMIL": {
+   "ticker": "LDO.MI",
+   "name": "LEONARDO - SOCIETA' PER AZIONI",
+   "sic4": "3812",
+   "basis": "ACTIVITY",
+   "note": "Verteidigung und Luftfahrt (Hubschrauber, Elektronik)"
+  },
+  "ref_LEG_DE_XETR": {
+   "ticker": "LEG.DE",
+   "name": "LEG Immobilien SE",
+   "sic4": "6513",
+   "basis": "ACTIVITY",
+   "note": "Wohnimmobilien (Vermietung)"
+  },
+  "ref_LEI_DE_XETR": {
+   "ticker": "LEI.DE",
+   "name": "Leifheit Aktiengesellschaft",
+   "sic4": "3634",
+   "basis": "ACTIVITY",
+   "note": "Haushaltsgeräte und Haushaltswaren"
+  },
+  "ref_LGEN_L_XLON": {
+   "ticker": "LGEN.L",
+   "name": "LEGAL & GENERAL GROUP PLC",
+   "sic4": "6311",
+   "basis": "ACTIVITY",
+   "note": "Lebensversicherung, Pensionen, Vermögensverwaltung"
+  },
+  "ref_LHA_DE_XETR": {
+   "ticker": "LHA.DE",
+   "name": "Deutsche Lufthansa Aktiengesellschaft",
+   "sic4": "4512",
+   "basis": "ACTIVITY",
+   "note": "Fluggesellschaft"
+  },
+  "ref_LIFCO_B_ST_XSTO": {
+   "ticker": "LIFCO-B.ST",
+   "name": "Lifco AB (publ)",
+   "sic4": "3490",
+   "basis": "ACTIVITY",
+   "note": "Holding: Dental, Abbruchtechnik, Systemlösungen; größter Umsatzbereich Systems Solutions (Industrieprodukte)",
+   "largestSegmentRule": true
+  },
+  "ref_LIK_DE_XETR": {
+   "ticker": "LIK.DE",
+   "name": "Limes Schlosskliniken AG",
+   "sic4": "8062",
+   "basis": "ACTIVITY",
+   "note": "Privatkliniken (Psychosomatik)"
+  },
+  "ref_LLOY_L_XLON": {
+   "ticker": "LLOY.L",
+   "name": "LLOYDS BANKING GROUP PLC",
+   "sic4": "6029",
+   "basis": "SEC",
+   "secTicker": "LYG",
+   "note": "SEC-SIC der US-Notierung LYG (dieselbe Zuordnung wie die US-Aktie)"
+  },
+  "ref_LMP_L_XLON": {
+   "ticker": "LMP.L",
+   "name": "LONDONMETRIC PROPERTY PLC",
+   "sic4": "6798",
+   "basis": "ACTIVITY",
+   "note": "REIT (Logistik)"
+  },
+  "ref_LNZ_VI_XWBO": {
+   "ticker": "LNZ.VI",
+   "name": "Lenzing Aktiengesellschaft",
+   "sic4": "2820",
+   "basis": "ACTIVITY",
+   "note": "Zellulosefasern"
+  },
+  "ref_LOGN_SW_XSWX": {
+   "ticker": "LOGN.SW",
+   "name": "LOGITECH INTERNATIONAL S.A.",
+   "sic4": "3577",
+   "basis": "ACTIVITY",
+   "note": "Computerzubehör (SEC-Code 3577)"
+  },
+  "ref_LOG_MC_XMAD": {
+   "ticker": "LOG.MC",
+   "name": "LOGISTA INTEGRAL SA",
+   "sic4": "5190",
+   "basis": "ACTIVITY",
+   "note": "Tabakvertrieb und Logistik"
+  },
+  "ref_LONN_SW_XSWX": {
+   "ticker": "LONN.SW",
+   "name": "LONZA GROUP AG",
+   "sic4": "2836",
+   "basis": "ACTIVITY",
+   "note": "Auftragsfertigung für Biopharma"
+  },
+  "ref_LOTB_BR_XBRU": {
+   "ticker": "LOTB.BR",
+   "name": "LOTUS BAKERIES",
+   "sic4": "2052",
+   "basis": "ACTIVITY",
+   "note": "Kekse und Brotaufstriche"
+  },
+  "ref_LPK_DE_XETR": {
+   "ticker": "LPK.DE",
+   "name": "LPKF Laser & Electronics SE",
+   "sic4": "3690",
+   "basis": "ACTIVITY",
+   "note": "Lasersysteme für Elektronikfertigung"
+  },
+  "ref_LQAG_DE_XETR": {
+   "ticker": "LQAG.DE",
+   "name": "LAIQON AG",
+   "sic4": "6282",
+   "basis": "ACTIVITY",
+   "note": "Vermögensverwaltung und Fonds"
+  },
+  "ref_LR_PA_XPAR": {
+   "ticker": "LR.PA",
+   "name": "LEGRAND",
+   "sic4": "3640",
+   "basis": "ACTIVITY",
+   "note": "Elektroinstallationen und Gebäudetechnik"
+  },
+  "ref_LSEG_L_XLON": {
+   "ticker": "LSEG.L",
+   "name": "LONDON STOCK EXCHANGE GROUP PLC",
+   "sic4": "6200",
+   "basis": "ACTIVITY",
+   "note": "Börse, Finanzdaten (wie ICE)"
+  },
+  "ref_LSX_DE_XETR": {
+   "ticker": "LSX.DE",
+   "name": "LS telcom Aktiengesellschaft",
+   "sic4": "7372",
+   "basis": "ACTIVITY",
+   "note": "Software und Systeme für Funkfrequenzmanagement"
+  },
+  "ref_LTMC_MI_XMIL": {
+   "ticker": "LTMC.MI",
+   "name": "LOTTOMATICA GROUP S.P.A.",
+   "sic4": "7990",
+   "basis": "ACTIVITY",
+   "note": "Lotterie und Sportwetten"
+  },
+  "ref_LUS1_DE_XETR": {
+   "ticker": "LUS1.DE",
+   "name": "Lang & Schwarz Aktiengesellschaft",
+   "sic4": "6211",
+   "basis": "ACTIVITY",
+   "note": "Wertpapierhandel (Market Maker)"
+  },
+  "ref_LXS_DE_XETR": {
+   "ticker": "LXS.DE",
+   "name": "LANXESS Aktiengesellschaft",
+   "sic4": "2800",
+   "basis": "ACTIVITY",
+   "note": "Spezialchemie"
+  },
+  "ref_M12_DE_XETR": {
+   "ticker": "M12.DE",
+   "name": "M1 Kliniken AG",
+   "sic4": "8011",
+   "basis": "ACTIVITY",
+   "note": "Schönheitskliniken"
+  },
+  "ref_M3V_DE_XETR": {
+   "ticker": "M3V.DE",
+   "name": "MeVis Medical Solutions AG",
+   "sic4": "7372",
+   "basis": "ACTIVITY",
+   "note": "Software für medizinische Bildanalyse"
+  },
+  "ref_M5S_DE_XETR": {
+   "ticker": "M5S.DE",
+   "name": "H2 Core AG",
+   "sic4": "3569",
+   "basis": "ACTIVITY",
+   "note": "Wasserstoff-Technik"
+  },
+  "ref_M7U_DE_XETR": {
+   "ticker": "M7U.DE",
+   "name": "Nynomic AG",
+   "sic4": "3826",
+   "basis": "ACTIVITY",
+   "note": "Photonik und Spektroskopie (Messtechnik)"
+  },
+  "ref_MA10_DE_XETR": {
+   "ticker": "MA10.DE",
+   "name": "Binect AG",
+   "sic4": "7374",
+   "basis": "ACTIVITY",
+   "note": "Digitale Briefdienste"
+  },
+  "ref_MAERSK_A_CO_XCSE": {
+   "ticker": "MAERSK-A.CO",
+   "name": "A.P. MØLLER - MÆRSK A/S",
+   "sic4": "4412",
+   "basis": "ACTIVITY",
+   "note": "Containerschifffahrt und Logistik"
+  },
+  "ref_MAERSK_B_CO_XCSE": {
+   "ticker": "MAERSK-B.CO",
+   "name": "A.P. MØLLER - MÆRSK A/S",
+   "sic4": "4412",
+   "basis": "ACTIVITY",
+   "note": "Containerschifffahrt und Logistik"
+  },
+  "ref_MAK_DE_XETR": {
+   "ticker": "MAK.DE",
+   "name": "MATERNUS-Kliniken-Aktiengesellschaft",
+   "sic4": "8051",
+   "basis": "ACTIVITY",
+   "note": "Pflegeheime"
+  },
+  "ref_MAP_MC_XMAD": {
+   "ticker": "MAP.MC",
+   "name": "MAPFRE S.A.",
+   "sic4": "6331",
+   "basis": "ACTIVITY",
+   "note": "Versicherer; größter Bereich Schaden/Unfall",
+   "largestSegmentRule": true
+  },
+  "ref_MBB_DE_XETR": {
+   "ticker": "MBB.DE",
+   "name": "MBB SE",
+   "sic4": "3490",
+   "basis": "ACTIVITY",
+   "note": "Holding: Mittelstandsbeteiligungen; größter Bereich Technologie und Infrastruktur",
+   "largestSegmentRule": true
+  },
+  "ref_MBG_DE_XETR": {
+   "ticker": "MBG.DE",
+   "name": "Mercedes-Benz Group AG",
+   "sic4": "3711",
+   "basis": "ACTIVITY",
+   "note": "Pkw und Transporter"
+  },
+  "ref_MBK_DE_XETR": {
+   "ticker": "MBK.DE",
+   "name": "MERKUR PRIVATBANK KGaA",
+   "sic4": "6029",
+   "basis": "ACTIVITY",
+   "note": "Privatbank"
+  },
+  "ref_MBQ_DE_XETR": {
+   "ticker": "MBQ.DE",
+   "name": "MOBOTIX AG",
+   "sic4": "3669",
+   "basis": "ACTIVITY",
+   "note": "Videosysteme für Sicherheit"
+  },
+  "ref_MB_MI_XMIL": {
+   "ticker": "MB.MI",
+   "name": "MEDIOBANCA - BANCA DI CREDITO FINANZIARIO S.P.A.",
+   "sic4": "6029",
+   "basis": "ACTIVITY",
+   "note": "Investment- und Privatbank, Konsumentenkredite"
+  },
+  "ref_MC_PA_XPAR": {
+   "ticker": "MC.PA",
+   "name": "LVMH MOET HENNESSY LOUIS VUITTON",
+   "sic4": "3100",
+   "basis": "ACTIVITY",
+   "note": "Luxusgüter; größter Bereich Mode und Lederwaren",
+   "largestSegmentRule": true
+  },
+  "ref_MED_DE_XETR": {
+   "ticker": "MED.DE",
+   "name": "MEDICLIN Aktiengesellschaft",
+   "sic4": "8062",
+   "basis": "ACTIVITY",
+   "note": "Rehabilitationskliniken"
+  },
+  "ref_MELE_BR_XBRU": {
+   "ticker": "MELE.BR",
+   "name": "MELEXIS",
+   "sic4": "3674",
+   "basis": "ACTIVITY",
+   "note": "Halbleiter für Autos"
+  },
+  "ref_METSO_HE_XHEL": {
+   "ticker": "METSO.HE",
+   "name": "METSO OYJ",
+   "sic4": "3532",
+   "basis": "ACTIVITY",
+   "note": "Ausrüstung für Bergbau und Zuschlagstoffe"
+  },
+  "ref_MKS_L_XLON": {
+   "ticker": "MKS.L",
+   "name": "MARKS AND SPENCER GROUP P.L.C.",
+   "sic4": "5311",
+   "basis": "ACTIVITY",
+   "note": "Kaufhäuser (Lebensmittel, Bekleidung)"
+  },
+  "ref_MLL_DE_XETR": {
+   "ticker": "MLL.DE",
+   "name": "Müller - Die lila Logistik SE",
+   "sic4": "4731",
+   "basis": "ACTIVITY",
+   "note": "Kontraktlogistik"
+  },
+  "ref_MLP_DE_XETR": {
+   "ticker": "MLP.DE",
+   "name": "MLP SE",
+   "sic4": "6282",
+   "basis": "ACTIVITY",
+   "note": "Finanzberatung und Vermögensverwaltung"
+  },
+  "ref_MNG_L_XLON": {
+   "ticker": "MNG.L",
+   "name": "M&G PLC",
+   "sic4": "6311",
+   "basis": "ACTIVITY",
+   "note": "Vermögensverwaltung und Lebensversicherung; größter Bereich Leben",
+   "largestSegmentRule": true
+  },
+  "ref_MONC_MI_XMIL": {
+   "ticker": "MONC.MI",
+   "name": "MONCLER S.P.A.",
+   "sic4": "2300",
+   "basis": "ACTIVITY",
+   "note": "Luxusmode (Daunenjacken)"
+  },
+  "ref_MONT_BR_XBRU": {
+   "ticker": "MONT.BR",
+   "name": "MONTEA",
+   "sic4": "6798",
+   "basis": "ACTIVITY",
+   "note": "REIT (Logistikimmobilien)"
+  },
+  "ref_MOWI_OL_XOSL": {
+   "ticker": "MOWI.OL",
+   "name": "MOWI ASA",
+   "sic4": "0900",
+   "basis": "ACTIVITY",
+   "note": "Lachszucht"
+  },
+  "ref_MPCC_OL_XOSL": {
+   "ticker": "MPCC.OL",
+   "name": "MPC CONTAINER SHIPS ASA",
+   "sic4": "4412",
+   "basis": "ACTIVITY",
+   "note": "Containerschiffe (Vercharterung)"
+  },
+  "ref_MRK_DE_XETR": {
+   "ticker": "MRK.DE",
+   "name": "MERCK Kommanditgesellschaft auf Aktien",
+   "sic4": "2836",
+   "basis": "ACTIVITY",
+   "note": "Mischkonzern: größter Umsatzbereich Life Science (Bioprozess, Laborprodukte, wie RGEN) vor Healthcare und Electronics",
+   "largestSegmentRule": true
+  },
+  "ref_MRL_MC_XMAD": {
+   "ticker": "MRL.MC",
+   "name": "MERLIN PROPERTIES SOCIMI, S.A.",
+   "sic4": "6798",
+   "basis": "ACTIVITY",
+   "note": "REIT (Büro, Logistik)"
+  },
+  "ref_MRO_L_XLON": {
+   "ticker": "MRO.L",
+   "name": "MELROSE INDUSTRIES PLC",
+   "sic4": "3728",
+   "basis": "ACTIVITY",
+   "note": "Flugzeugteile"
+  },
+  "ref_MRX_DE_XETR": {
+   "ticker": "MRX.DE",
+   "name": "Mister Spex SE",
+   "sic4": "5990",
+   "basis": "ACTIVITY",
+   "note": "Brillen und Kontaktlinsen online"
+  },
+  "ref_MSAG_DE_XETR": {
+   "ticker": "MSAG.DE",
+   "name": "MS Industrie AG",
+   "sic4": "3714",
+   "basis": "ACTIVITY",
+   "note": "Antriebstechnik für Lkw"
+  },
+  "ref_MTX_DE_XETR": {
+   "ticker": "MTX.DE",
+   "name": "MTU Aero Engines AG",
+   "sic4": "3724",
+   "basis": "ACTIVITY",
+   "note": "Flugzeugtriebwerke"
+  },
+  "ref_MUB_DE_XETR": {
+   "ticker": "MUB.DE",
+   "name": "Mühlbauer Holding AG",
+   "sic4": "3559",
+   "basis": "ACTIVITY",
+   "note": "Maschinen für Karten- und Passproduktion"
+  },
+  "ref_MUM_DE_XETR": {
+   "ticker": "MUM.DE",
+   "name": "Mensch und Maschine Software SE",
+   "sic4": "7372",
+   "basis": "ACTIVITY",
+   "note": "CAD-Software und Vertrieb"
+  },
+  "ref_MUV2_DE_XETR": {
+   "ticker": "MUV2.DE",
+   "name": "Münchener Rückversicherungs-Gesellschaft Aktiengesellschaft in München",
+   "sic4": "6331",
+   "basis": "ACTIVITY",
+   "note": "Rückversicherung und Erstversicherung (ERGO); größter Bereich Schaden-Rück",
+   "largestSegmentRule": true
+  },
+  "ref_MUX_DE_XETR": {
+   "ticker": "MUX.DE",
+   "name": "Mutares SE & Co. KGaA",
+   "sic4": "6799",
+   "basis": "ACTIVITY",
+   "note": "Holding: Beteiligungsgesellschaft für Sanierungsfälle",
+   "largestSegmentRule": true
+  },
+  "ref_MVV1_DE_XETR": {
+   "ticker": "MVV1.DE",
+   "name": "MVV Energie AG",
+   "sic4": "4931",
+   "basis": "ACTIVITY",
+   "note": "Energieversorger"
+  },
+  "ref_MXHN_DE_XETR": {
+   "ticker": "MXHN.DE",
+   "name": "MAX Automation SE",
+   "sic4": "3569",
+   "basis": "ACTIVITY",
+   "note": "Holding: Maschinenbau-Beteiligungen",
+   "largestSegmentRule": true
+  },
+  "ref_MZX_DE_XETR": {
+   "ticker": "MZX.DE",
+   "name": "Masterflex SE",
+   "sic4": "3050",
+   "basis": "ACTIVITY",
+   "note": "Schläuche aus Hochleistungskunststoff"
+  },
+  "ref_NA9_DE_XETR": {
+   "ticker": "NA9.DE",
+   "name": "Nagarro SE",
+   "sic4": "7371",
+   "basis": "ACTIVITY",
+   "note": "IT-Dienstleistungen (Software-Entwicklung)"
+  },
+  "ref_NAS_OL_XOSL": {
+   "ticker": "NAS.OL",
+   "name": "NORWEGIAN AIR SHUTTLE ASA",
+   "sic4": "4512",
+   "basis": "ACTIVITY",
+   "note": "Fluggesellschaft"
+  },
+  "ref_NBG6_DE_XETR": {
+   "ticker": "NBG6.DE",
+   "name": "NÜRNBERGER Beteiligungs-AG",
+   "sic4": "6311",
+   "basis": "ACTIVITY",
+   "note": "Lebensversicherung"
+  },
+  "ref_NC5A_DE_XETR": {
+   "ticker": "NC5A.DE",
+   "name": "NorCom Information Technology GmbH & Co. KGaA",
+   "sic4": "7371",
+   "basis": "ACTIVITY",
+   "note": "IT-Dienstleistungen"
+  },
+  "ref_NCH2_DE_XETR": {
+   "ticker": "NCH2.DE",
+   "name": "thyssenkrupp nucera AG & Co. KGaA",
+   "sic4": "3569",
+   "basis": "ACTIVITY",
+   "note": "Elektrolyseanlagen (Chlor-Alkali, Wasserstoff)"
+  },
+  "ref_NDA_DE_XETR": {
+   "ticker": "NDA.DE",
+   "name": "Aurubis AG",
+   "sic4": "3330",
+   "basis": "ACTIVITY",
+   "note": "Kupfer und Metallrecycling"
+  },
+  "ref_NDA_FI_HE_XHEL": {
+   "ticker": "NDA-FI.HE",
+   "name": "Nordea Bank Abp",
+   "sic4": "6029",
+   "basis": "ACTIVITY",
+   "note": "Bank (Privat- und Firmenkunden)"
+  },
+  "ref_NDX1_DE_XETR": {
+   "ticker": "NDX1.DE",
+   "name": "Nordex SE",
+   "sic4": "3510",
+   "basis": "ACTIVITY",
+   "note": "Windturbinen"
+  },
+  "ref_NEM_DE_XETR": {
+   "ticker": "NEM.DE",
+   "name": "Nemetschek SE",
+   "sic4": "7372",
+   "basis": "ACTIVITY",
+   "note": "Software für Architektur und Bau"
+  },
+  "ref_NESN_SW_XSWX": {
+   "ticker": "NESN.SW",
+   "name": "NESTLÉ S.A.",
+   "sic4": "2000",
+   "basis": "ACTIVITY",
+   "note": "Nahrungsmittel"
+  },
+  "ref_NESTE_HE_XHEL": {
+   "ticker": "NESTE.HE",
+   "name": "Neste Oyj",
+   "sic4": "2911",
+   "basis": "ACTIVITY",
+   "note": "Erneuerbare Kraftstoffe und Raffinerie"
+  },
+  "ref_NEXI_MI_XMIL": {
+   "ticker": "NEXI.MI",
+   "name": "NEXI SPA",
+   "sic4": "7374",
+   "basis": "ACTIVITY",
+   "note": "Zahlungsabwicklung",
+   "payments": true
+  },
+  "ref_NF4_DE_XETR": {
+   "ticker": "NF4.DE",
+   "name": "Netfonds AG",
+   "sic4": "6211",
+   "basis": "ACTIVITY",
+   "note": "Finanzdienstleistungsplattform für Vermögensverwalter"
+  },
+  "ref_NFN_DE_XETR": {
+   "ticker": "NFN.DE",
+   "name": "NFON AG",
+   "sic4": "4813",
+   "basis": "ACTIVITY",
+   "note": "Cloud-Telefonie"
+  },
+  "ref_NG_L_XLON": {
+   "ticker": "NG.L",
+   "name": "NATIONAL GRID PLC",
+   "sic4": "4922",
+   "basis": "SEC",
+   "secTicker": "NGG",
+   "note": "SEC-SIC der US-Notierung NGG (dieselbe Zuordnung wie die US-Aktie)"
+  },
+  "ref_NHY_OL_XOSL": {
+   "ticker": "NHY.OL",
+   "name": "Norsk Hydro ASA",
+   "sic4": "3334",
+   "basis": "ACTIVITY",
+   "note": "Aluminium"
+  },
+  "ref_NIBE_B_ST_XSTO": {
+   "ticker": "NIBE-B.ST",
+   "name": "NIBE Industrier AB",
+   "sic4": "3585",
+   "basis": "ACTIVITY",
+   "note": "Wärmepumpen und Heiztechnik"
+  },
+  "ref_NKT_CO_XCSE": {
+   "ticker": "NKT.CO",
+   "name": "NKT A/S",
+   "sic4": "3357",
+   "basis": "ACTIVITY",
+   "note": "Hoch- und Höchstspannungskabel"
+  },
+  "ref_NN6_DE_XETR": {
+   "ticker": "NN6.DE",
+   "name": "NanoRepro AG",
+   "sic4": "2835",
+   "basis": "ACTIVITY",
+   "note": "Schnelltests (Diagnostik)"
+  },
+  "ref_NN_AS_XAMS": {
+   "ticker": "NN.AS",
+   "name": "NN Group N.V.",
+   "sic4": "6311",
+   "basis": "ACTIVITY",
+   "note": "Lebensversicherung und Pensionen"
+  },
+  "ref_NOD_OL_XOSL": {
+   "ticker": "NOD.OL",
+   "name": "NORDIC SEMICONDUCTOR ASA",
+   "sic4": "3674",
+   "basis": "ACTIVITY",
+   "note": "Halbleiter (Funkchips)"
+  },
+  "ref_NOEJ_DE_XETR": {
+   "ticker": "NOEJ.DE",
+   "name": "NORMA Group SE",
+   "sic4": "3490",
+   "basis": "ACTIVITY",
+   "note": "Verbindungstechnik (Schellen)"
+  },
+  "ref_NOKIA_HE_XHEL": {
+   "ticker": "NOKIA.HE",
+   "name": "Nokia Oyj",
+   "sic4": "3663",
+   "basis": "SEC",
+   "secTicker": "NOK",
+   "note": "SEC-SIC der US-Notierung NOK (dieselbe Zuordnung wie die US-Aktie)"
+  },
+  "ref_NOS_LS_XLIS": {
+   "ticker": "NOS.LS",
+   "name": "NOS, SGPS, S.A.",
+   "sic4": "4841",
+   "basis": "ACTIVITY",
+   "note": "Kabelnetz, Mobilfunk, Kinos"
+  },
+  "ref_NOVN_SW_XSWX": {
+   "ticker": "NOVN.SW",
+   "name": "NOVARTIS AG",
+   "sic4": "2834",
+   "basis": "SEC",
+   "secTicker": "NVS",
+   "note": "SEC-SIC der US-Notierung NVS (dieselbe Zuordnung wie die US-Aktie)"
+  },
+  "ref_NOVO_B_CO_XCSE": {
+   "ticker": "NOVO-B.CO",
+   "name": "NOVO NORDISK A/S",
+   "sic4": "2834",
+   "basis": "SEC",
+   "secTicker": "NVO",
+   "note": "SEC-SIC der US-Notierung NVO (dieselbe Zuordnung wie die US-Aktie)"
+  },
+  "ref_NSIS_B_CO_XCSE": {
+   "ticker": "NSIS-B.CO",
+   "name": "NOVOZYMES A/S",
+   "sic4": "2836",
+   "basis": "ACTIVITY",
+   "note": "Enzyme und Mikroorganismen"
+  },
+  "ref_NTGY_MC_XMAD": {
+   "ticker": "NTGY.MC",
+   "name": "NATURGY ENERGY GROUP SA",
+   "sic4": "4931",
+   "basis": "ACTIVITY",
+   "note": "Gas und Strom"
+  },
+  "ref_NTG_DE_XETR": {
+   "ticker": "NTG.DE",
+   "name": "Nabaltec AG",
+   "sic4": "2810",
+   "basis": "ACTIVITY",
+   "note": "Mineralische Spezialchemikalien (Flammschutz)"
+  },
+  "ref_NVG_LS_XLIS": {
+   "ticker": "NVG.LS",
+   "name": "THE NAVIGATOR COMPANY, S.A.",
+   "sic4": "2621",
+   "basis": "ACTIVITY",
+   "note": "Papier und Zellstoff"
+  },
+  "ref_NWG_L_XLON": {
+   "ticker": "NWG.L",
+   "name": "NATWEST GROUP PLC",
+   "sic4": "6029",
+   "basis": "SEC",
+   "secTicker": "NWG",
+   "note": "SEC-SIC der US-Notierung NWG (dieselbe Zuordnung wie die US-Aktie)"
+  },
+  "ref_NXT_L_XLON": {
+   "ticker": "NXT.L",
+   "name": "NEXT PLC",
+   "sic4": "5651",
+   "basis": "ACTIVITY",
+   "note": "Bekleidungshandel (Filialen, online)"
+  },
+  "ref_O4B_DE_XETR": {
+   "ticker": "O4B.DE",
+   "name": "OVB Holding AG",
+   "sic4": "6411",
+   "basis": "ACTIVITY",
+   "note": "Finanzberatung und Versicherungsvermittlung"
+  },
+  "ref_OBCK_DE_XETR": {
+   "ticker": "OBCK.DE",
+   "name": "Ottobock SE & Co. KGaA",
+   "sic4": "3842",
+   "basis": "ACTIVITY",
+   "note": "Prothesen und Orthesen"
+  },
+  "ref_OBS_DE_XETR": {
+   "ticker": "OBS.DE",
+   "name": "ORBIS SE",
+   "sic4": "7373",
+   "basis": "ACTIVITY",
+   "note": "IT-Beratung (SAP)"
+  },
+  "ref_OHB_DE_XETR": {
+   "ticker": "OHB.DE",
+   "name": "OHB SE",
+   "sic4": "3760",
+   "basis": "ACTIVITY",
+   "note": "Satelliten und Raumfahrt"
+  },
+  "ref_OMV_VI_XWBO": {
+   "ticker": "OMV.VI",
+   "name": "OMV AKTIENGESELLSCHAFT",
+   "sic4": "2911",
+   "basis": "ACTIVITY",
+   "note": "Öl, Gas, Chemie (Borealis); größter Umsatzbereich Kraftstoffe und Raffinerie",
+   "largestSegmentRule": true
+  },
+  "ref_ORA_PA_XPAR": {
+   "ticker": "ORA.PA",
+   "name": "ORANGE",
+   "sic4": "4813",
+   "basis": "ACTIVITY",
+   "note": "Telekommunikation"
+  },
+  "ref_ORK_OL_XOSL": {
+   "ticker": "ORK.OL",
+   "name": "ORKLA ASA",
+   "sic4": "2000",
+   "basis": "ACTIVITY",
+   "note": "Markenlebensmittel und Konsumgüter"
+  },
+  "ref_ORNBV_HE_XHEL": {
+   "ticker": "ORNBV.HE",
+   "name": "Orion Oyj",
+   "sic4": "2834",
+   "basis": "ACTIVITY",
+   "note": "Pharma (Arzneimittel)"
+  },
+  "ref_ORSTED_CO_XCSE": {
+   "ticker": "ORSTED.CO",
+   "name": "ØRSTED A/S",
+   "sic4": "4911",
+   "basis": "ACTIVITY",
+   "note": "Offshore-Wind und Stromerzeugung"
+  },
+  "ref_OR_PA_XPAR": {
+   "ticker": "OR.PA",
+   "name": "L'OREAL",
+   "sic4": "2844",
+   "basis": "ACTIVITY",
+   "note": "Kosmetik"
+  },
+  "ref_OUT1V_HE_XHEL": {
+   "ticker": "OUT1V.HE",
+   "name": "Outokumpu Oyj",
+   "sic4": "3312",
+   "basis": "ACTIVITY",
+   "note": "Edelstahl"
+  },
+  "ref_P4O_DE_XETR": {
+   "ticker": "P4O.DE",
+   "name": "PLANOPTIK AG",
+   "sic4": "3827",
+   "basis": "ACTIVITY",
+   "note": "Glas-Mikrostrukturen"
+  },
+  "ref_P911_DE_XETR": {
+   "ticker": "P911.DE",
+   "name": "Dr. Ing. h.c. F. Porsche Aktiengesellschaft",
+   "sic4": "3711",
+   "basis": "ACTIVITY",
+   "note": "Sportwagen"
+  },
+  "ref_PAH3_DE_XETR": {
+   "ticker": "PAH3.DE",
+   "name": "Porsche Automobil Holding SE",
+   "sic4": "6799",
+   "basis": "ACTIVITY",
+   "note": "Holding: Beteiligung an Volkswagen",
+   "largestSegmentRule": true
+  },
+  "ref_PAT_DE_XETR": {
+   "ticker": "PAT.DE",
+   "name": "PATRIZIA SE",
+   "sic4": "6282",
+   "basis": "ACTIVITY",
+   "note": "Immobilien-Investmentmanager"
+  },
+  "ref_PBB_DE_XETR": {
+   "ticker": "PBB.DE",
+   "name": "DEUTSCHE PFANDBRIEFBANK AG",
+   "sic4": "6029",
+   "basis": "ACTIVITY",
+   "note": "Gewerbliche Immobilienfinanzierung"
+  },
+  "ref_PCT_L_XLON": {
+   "ticker": "PCT.L",
+   "name": "POLAR CAPITAL TECHNOLOGY TRUST PLC",
+   "sic4": "6799",
+   "basis": "ACTIVITY",
+   "note": "Investmentgesellschaft (Technologieaktien)"
+  },
+  "ref_PCZ_DE_XETR": {
+   "ticker": "PCZ.DE",
+   "name": "ProCredit Holding AG",
+   "sic4": "6029",
+   "basis": "ACTIVITY",
+   "note": "Bankengruppe Südosteuropa"
+  },
+  "ref_PDA0_DE_XETR": {
+   "ticker": "PDA0.DE",
+   "name": "PRO DV AG",
+   "sic4": "7373",
+   "basis": "ACTIVITY",
+   "note": "IT-Lösungen und Beratung (Sicherheitsmanagement)"
+  },
+  "ref_PFV_DE_XETR": {
+   "ticker": "PFV.DE",
+   "name": "Pfeiffer Vacuum Technology AG",
+   "sic4": "3561",
+   "basis": "ACTIVITY",
+   "note": "Vakuumpumpen"
+  },
+  "ref_PGHN_SW_XSWX": {
+   "ticker": "PGHN.SW",
+   "name": "Partners Group Holding AG",
+   "sic4": "6282",
+   "basis": "ACTIVITY",
+   "note": "Private-Markets-Vermögensverwalter"
+  },
+  "ref_PHIA_AS_XAMS": {
+   "ticker": "PHIA.AS",
+   "name": "Koninklijke Philips N.V.",
+   "sic4": "3844",
+   "basis": "SEC",
+   "secTicker": "PHG",
+   "note": "SEC-SIC der US-Notierung PHG (dieselbe Zuordnung wie die US-Aktie)"
+  },
+  "ref_PIRC_MI_XMIL": {
+   "ticker": "PIRC.MI",
+   "name": "PIRELLI & C. S.P.A.",
+   "sic4": "3011",
+   "basis": "ACTIVITY",
+   "note": "Reifen"
+  },
+  "ref_PNDORA_CO_XCSE": {
+   "ticker": "PNDORA.CO",
+   "name": "Pandora A/S",
+   "sic4": "3911",
+   "basis": "ACTIVITY",
+   "note": "Schmuck (Herstellung und eigene Läden)"
+  },
+  "ref_PNE3_DE_XETR": {
+   "ticker": "PNE3.DE",
+   "name": "PNE AG",
+   "sic4": "4911",
+   "basis": "ACTIVITY",
+   "note": "Wind- und Solarparks (Projektierung, Betrieb)"
+  },
+  "ref_PO1_DE_XETR": {
+   "ticker": "PO1.DE",
+   "name": "POB AG",
+   "sic4": "7370",
+   "basis": "ACTIVITY",
+   "note": "Holding: digitale Dienstleistungen, Digital Health und KI-Anwendungen",
+   "largestSegmentRule": true
+  },
+  "ref_POST_VI_XWBO": {
+   "ticker": "POST.VI",
+   "name": "Österreichische Post Aktiengesellschaft",
+   "sic4": "4210",
+   "basis": "ACTIVITY",
+   "note": "Post und Pakete"
+  },
+  "ref_POS_VI_XWBO": {
+   "ticker": "POS.VI",
+   "name": "PORR AG",
+   "sic4": "1600",
+   "basis": "ACTIVITY",
+   "note": "Bau (Hoch-, Tief- und Infrastrukturbau)"
+  },
+  "ref_PRU_L_XLON": {
+   "ticker": "PRU.L",
+   "name": "Prudential Public Limited Company",
+   "sic4": "6311",
+   "basis": "SEC",
+   "secTicker": "PUK",
+   "note": "SEC-SIC der US-Notierung PUK (dieselbe Zuordnung wie die US-Aktie)"
+  },
+  "ref_PRX_AS_XAMS": {
+   "ticker": "PRX.AS",
+   "name": "Prosus N.V.",
+   "sic4": "7389",
+   "basis": "ACTIVITY",
+   "note": "Holding: größter konsolidierter Umsatz Essenslieferung und Marktplätze (iFood, OLX; wie DASH); Hauptwert Tencent-Beteiligung",
+   "largestSegmentRule": true
+  },
+  "ref_PRY_MI_XMIL": {
+   "ticker": "PRY.MI",
+   "name": "PRYSMIAN S.P.A.",
+   "sic4": "3357",
+   "basis": "ACTIVITY",
+   "note": "Energie- und Telekommunikationskabel"
+  },
+  "ref_PSAN_DE_XETR": {
+   "ticker": "PSAN.DE",
+   "name": "PSI Software SE",
+   "sic4": "7372",
+   "basis": "ACTIVITY",
+   "note": "Software für Energie und Produktion"
+  },
+  "ref_PSM_DE_XETR": {
+   "ticker": "PSM.DE",
+   "name": "ProSiebenSat.1 Media SE",
+   "sic4": "4833",
+   "basis": "ACTIVITY",
+   "note": "Fernsehen und digitale Medien"
+  },
+  "ref_PSON_L_XLON": {
+   "ticker": "PSON.L",
+   "name": "PEARSON PLC",
+   "sic4": "2731",
+   "basis": "SEC",
+   "secTicker": "PSO",
+   "note": "SEC-SIC der US-Notierung PSO (dieselbe Zuordnung wie die US-Aktie)"
+  },
+  "ref_PST_MI_XMIL": {
+   "ticker": "PST.MI",
+   "name": "POSTE ITALIANE - SOCIETA' PER AZIONI",
+   "sic4": "6029",
+   "basis": "ACTIVITY",
+   "note": "Post, Finanzdienste und Versicherung; größter Ergebnisbereich Finanz- und Versicherungsdienste",
+   "largestSegmentRule": true
+  },
+  "ref_PUB_PA_XPAR": {
+   "ticker": "PUB.PA",
+   "name": "PUBLICIS GROUPE SA",
+   "sic4": "7311",
+   "basis": "ACTIVITY",
+   "note": "Werbeagenturen (wie OMC)"
+  },
+  "ref_PUIG_MC_XMAD": {
+   "ticker": "PUIG.MC",
+   "name": "PUIG BRANDS S.A.",
+   "sic4": "2844",
+   "basis": "ACTIVITY",
+   "note": "Parfüm und Kosmetik"
+  },
+  "ref_PUM_DE_XETR": {
+   "ticker": "PUM.DE",
+   "name": "PUMA SE",
+   "sic4": "3021",
+   "basis": "ACTIVITY",
+   "note": "Sportschuhe und Sportbekleidung"
+  },
+  "ref_PWO_DE_XETR": {
+   "ticker": "PWO.DE",
+   "name": "PWO AG",
+   "sic4": "3460",
+   "basis": "ACTIVITY",
+   "note": "Metallkomponenten für Autos"
+  },
+  "ref_PYR_DE_XETR": {
+   "ticker": "PYR.DE",
+   "name": "Pyrum Innovations AG",
+   "sic4": "2911",
+   "basis": "ACTIVITY",
+   "note": "Reifenrecycling (Pyrolyse)"
+  },
+  "ref_PZS_DE_XETR": {
+   "ticker": "PZS.DE",
+   "name": "Scherzer & Co. Aktiengesellschaft",
+   "sic4": "6799",
+   "basis": "ACTIVITY",
+   "note": "Beteiligungsgesellschaft"
+  },
+  "ref_QB7_DE_XETR": {
+   "ticker": "QB7.DE",
+   "name": "Quirin Privatbank AG",
+   "sic4": "6211",
+   "basis": "ACTIVITY",
+   "note": "Anlageberatung und Vermögensverwaltung (Privatbank)"
+  },
+  "ref_QIA_DE_XETR": {
+   "ticker": "QIA.DE",
+   "name": "QIAGEN N.V.",
+   "sic4": "2836",
+   "basis": "SEC",
+   "secTicker": "QGEN",
+   "note": "SEC-SIC der US-Notierung QGEN (dieselbe Zuordnung wie die US-Aktie)"
+  },
+  "ref_QTCOM_HE_XHEL": {
+   "ticker": "QTCOM.HE",
+   "name": "Qt Group Oyj",
+   "sic4": "7372",
+   "basis": "ACTIVITY",
+   "note": "Software-Entwicklungswerkzeuge"
+  },
+  "ref_R1B_DE_XETR": {
+   "ticker": "R1B.DE",
+   "name": "Rubean AG",
+   "sic4": "7374",
+   "basis": "ACTIVITY",
+   "note": "Bezahllösungen für Händler",
+   "payments": true
+  },
+  "ref_R3NK_DE_XETR": {
+   "ticker": "R3NK.DE",
+   "name": "RENK Group AG",
+   "sic4": "3560",
+   "basis": "ACTIVITY",
+   "note": "Getriebe für Panzer, Marine und Industrie"
+  },
+  "ref_RAA_DE_XETR": {
+   "ticker": "RAA.DE",
+   "name": "RATIONAL Aktiengesellschaft",
+   "sic4": "3580",
+   "basis": "ACTIVITY",
+   "note": "Großküchengeräte"
+  },
+  "ref_RACE_MI_XMIL": {
+   "ticker": "RACE.MI",
+   "name": "FERRARI N.V.",
+   "sic4": "3711",
+   "basis": "SEC",
+   "secTicker": "RACE",
+   "note": "SEC-SIC der US-Notierung RACE (dieselbe Zuordnung wie die US-Aktie)"
+  },
+  "ref_RAND_AS_XAMS": {
+   "ticker": "RAND.AS",
+   "name": "Randstad N.V.",
+   "sic4": "7363",
+   "basis": "ACTIVITY",
+   "note": "Zeitarbeit"
+  },
+  "ref_RBI_VI_XWBO": {
+   "ticker": "RBI.VI",
+   "name": "Raiffeisen Bank International AG",
+   "sic4": "6029",
+   "basis": "ACTIVITY",
+   "note": "Bank (Privat- und Firmenkunden)"
+  },
+  "ref_RBREW_CO_XCSE": {
+   "ticker": "RBREW.CO",
+   "name": "ROYAL UNIBREW A/S",
+   "sic4": "2082",
+   "basis": "ACTIVITY",
+   "note": "Bier und Erfrischungsgetränke"
+  },
+  "ref_RCMN_DE_XETR": {
+   "ticker": "RCMN.DE",
+   "name": "RCM Beteiligungs Aktiengesellschaft",
+   "sic4": "6512",
+   "basis": "ACTIVITY",
+   "note": "Gewerbeimmobilien"
+  },
+  "ref_RDC_DE_XETR": {
+   "ticker": "RDC.DE",
+   "name": "Redcare Pharmacy N.V.",
+   "sic4": "5961",
+   "basis": "ACTIVITY",
+   "note": "Online-Apotheke"
+  },
+  "ref_RED_MC_XMAD": {
+   "ticker": "RED.MC",
+   "name": "REDEIA CORPORACION SA",
+   "sic4": "4911",
+   "basis": "ACTIVITY",
+   "note": "Stromübertragungsnetz"
+  },
+  "ref_REL_L_XLON": {
+   "ticker": "REL.L",
+   "name": "RELX PLC",
+   "sic4": "7389",
+   "basis": "SEC",
+   "secTicker": "RELX",
+   "note": "SEC-SIC der US-Notierung RELX (dieselbe Zuordnung wie die US-Aktie)"
+  },
+  "ref_RENE_LS_XLIS": {
+   "ticker": "RENE.LS",
+   "name": "REN - REDES ENERGÉTICAS NACIONAIS, SGPS, S.A.",
+   "sic4": "4911",
+   "basis": "ACTIVITY",
+   "note": "Strom- und Gasnetze; größter Bereich Strom",
+   "largestSegmentRule": true
+  },
+  "ref_REP_MC_XMAD": {
+   "ticker": "REP.MC",
+   "name": "REPSOL SA",
+   "sic4": "2911",
+   "basis": "ACTIVITY",
+   "note": "Öl und Gas, Raffinerie"
+  },
+  "ref_RHK_DE_XETR": {
+   "ticker": "RHK.DE",
+   "name": "RHÖN-KLINIKUM Aktiengesellschaft",
+   "sic4": "8062",
+   "basis": "ACTIVITY",
+   "note": "Krankenhäuser"
+  },
+  "ref_RHM_DE_XETR": {
+   "ticker": "RHM.DE",
+   "name": "Rheinmetall Aktiengesellschaft",
+   "sic4": "3480",
+   "basis": "ACTIVITY",
+   "note": "Verteidigung; größte Bereiche Fahrzeugsysteme sowie Waffen und Munition"
+  },
+  "ref_RIO_L_XLON": {
+   "ticker": "RIO.L",
+   "name": "RIO TINTO PLC",
+   "sic4": "1000",
+   "basis": "SEC",
+   "secTicker": "RIO",
+   "note": "SEC-SIC der US-Notierung RIO (dieselbe Zuordnung wie die US-Aktie)"
+  },
+  "ref_RI_PA_XPAR": {
+   "ticker": "RI.PA",
+   "name": "PERNOD RICARD",
+   "sic4": "2080",
+   "basis": "ACTIVITY",
+   "note": "Spirituosen und Wein"
+  },
+  "ref_RKT_L_XLON": {
+   "ticker": "RKT.L",
+   "name": "RECKITT BENCKISER GROUP PLC",
+   "sic4": "2840",
+   "basis": "ACTIVITY",
+   "note": "Haushalts- und Gesundheitsprodukte"
+  },
+  "ref_RMS_PA_XPAR": {
+   "ticker": "RMS.PA",
+   "name": "HERMES INTERNATIONAL",
+   "sic4": "3100",
+   "basis": "ACTIVITY",
+   "note": "Luxus-Lederwaren"
+  },
+  "ref_RNO_PA_XPAR": {
+   "ticker": "RNO.PA",
+   "name": "RENAULT",
+   "sic4": "3711",
+   "basis": "ACTIVITY",
+   "note": "Pkw"
+  },
+  "ref_ROCK_B_CO_XCSE": {
+   "ticker": "ROCK-B.CO",
+   "name": "ROCKWOOL A/S",
+   "sic4": "3290",
+   "basis": "ACTIVITY",
+   "note": "Steinwolle-Dämmstoffe"
+  },
+  "ref_ROVI_MC_XMAD": {
+   "ticker": "ROVI.MC",
+   "name": "LABORATORIOS FARMACEUTICOS ROVI SA",
+   "sic4": "2834",
+   "basis": "ACTIVITY",
+   "note": "Pharma und Auftragsfertigung"
+  },
+  "ref_RRTL_DE_XETR": {
+   "ticker": "RRTL.DE",
+   "name": "RTL Group S.A.",
+   "sic4": "4833",
+   "basis": "ACTIVITY",
+   "note": "Fernsehen und Produktion (Fremantle)"
+  },
+  "ref_RR_L_XLON": {
+   "ticker": "RR.L",
+   "name": "ROLLS-ROYCE HOLDINGS PLC",
+   "sic4": "3724",
+   "basis": "ACTIVITY",
+   "note": "Flugzeugtriebwerke"
+  },
+  "ref_RSL2_DE_XETR": {
+   "ticker": "RSL2.DE",
+   "name": "R. Stahl Aktiengesellschaft",
+   "sic4": "3613",
+   "basis": "ACTIVITY",
+   "note": "Explosionsgeschützte Elektrotechnik"
+  },
+  "ref_RTC_DE_XETR": {
+   "ticker": "RTC.DE",
+   "name": "REALTECH AG",
+   "sic4": "7371",
+   "basis": "ACTIVITY",
+   "note": "SAP-Beratung und Software; größter Bereich Beratung; Zweitprüfung",
+   "largestSegmentRule": true
+  },
+  "ref_RTO_L_XLON": {
+   "ticker": "RTO.L",
+   "name": "RENTOKIL INITIAL PLC",
+   "sic4": "8741",
+   "basis": "SEC",
+   "secTicker": "RTO",
+   "note": "SEC-SIC der US-Notierung RTO (dieselbe Zuordnung wie die US-Aktie)"
+  },
+  "ref_RTV_DE_XETR": {
+   "ticker": "RTV.DE",
+   "name": "Your Family Entertainment Aktiengesellschaft",
+   "sic4": "4841",
+   "basis": "ACTIVITY",
+   "note": "Kinderfernsehen und Filmrechte"
+  },
+  "ref_RWE_DE_XETR": {
+   "ticker": "RWE.DE",
+   "name": "RWE Aktiengesellschaft",
+   "sic4": "4911",
+   "basis": "ACTIVITY",
+   "note": "Stromerzeugung (Wind, Solar, Gas)"
+  },
+  "ref_S92_DE_XETR": {
+   "ticker": "S92.DE",
+   "name": "SMA Solar Technology AG",
+   "sic4": "3674",
+   "basis": "ACTIVITY",
+   "note": "Wechselrichter (wie ENPH)"
+  },
+  "ref_SAAB_B_ST_XSTO": {
+   "ticker": "SAAB-B.ST",
+   "name": "SAAB Aktiebolag",
+   "sic4": "3812",
+   "basis": "ACTIVITY",
+   "note": "Verteidigung (Flugzeuge, Sensoren)"
+  },
+  "ref_SAB_MC_XMAD": {
+   "ticker": "SAB.MC",
+   "name": "BANCO DE SABADELL S.A.",
+   "sic4": "6029",
+   "basis": "ACTIVITY",
+   "note": "Bank (Privat- und Firmenkunden)"
+  },
+  "ref_SAF_PA_XPAR": {
+   "ticker": "SAF.PA",
+   "name": "SAFRAN",
+   "sic4": "3724",
+   "basis": "ACTIVITY",
+   "note": "Flugzeugtriebwerke und Ausrüstung"
+  },
+  "ref_SALM_OL_XOSL": {
+   "ticker": "SALM.OL",
+   "name": "SALMAR ASA",
+   "sic4": "0900",
+   "basis": "ACTIVITY",
+   "note": "Lachszucht"
+  },
+  "ref_SAMPO_HE_XHEL": {
+   "ticker": "SAMPO.HE",
+   "name": "Sampo Oyj",
+   "sic4": "6331",
+   "basis": "ACTIVITY",
+   "note": "Schaden- und Unfallversicherung"
+  },
+  "ref_SAND_ST_XSTO": {
+   "ticker": "SAND.ST",
+   "name": "Sandvik Aktiebolag",
+   "sic4": "3532",
+   "basis": "ACTIVITY",
+   "note": "Bergbauausrüstung und Werkzeuge"
+  },
+  "ref_SAN_MC_XMAD": {
+   "ticker": "SAN.MC",
+   "name": "BANCO SANTANDER S.A.",
+   "sic4": "6029",
+   "basis": "SEC",
+   "secTicker": "SAN",
+   "note": "SEC-SIC der US-Notierung SAN (dieselbe Zuordnung wie die US-Aktie)"
+  },
+  "ref_SAN_PA_XPAR": {
+   "ticker": "SAN.PA",
+   "name": "SANOFI",
+   "sic4": "2834",
+   "basis": "SEC",
+   "secTicker": "SNY",
+   "note": "SEC-SIC der US-Notierung SNY (dieselbe Zuordnung wie die US-Aktie)"
+  },
+  "ref_SAP_DE_XETR": {
+   "ticker": "SAP.DE",
+   "name": "SAP SE",
+   "sic4": "7372",
+   "basis": "SEC",
+   "secTicker": "SAP",
+   "note": "SEC-SIC der US-Notierung SAP (dieselbe Zuordnung wie die US-Aktie)"
+  },
+  "ref_SAX_DE_XETR": {
+   "ticker": "SAX.DE",
+   "name": "Ströer SE & Co. KGaA",
+   "sic4": "7310",
+   "basis": "ACTIVITY",
+   "note": "Außenwerbung und digitale Werbung"
+  },
+  "ref_SB1_DE_XETR": {
+   "ticker": "SB1.DE",
+   "name": "Smartbroker Holding AG",
+   "sic4": "6211",
+   "basis": "ACTIVITY",
+   "note": "Online-Broker"
+  },
+  "ref_SBO_VI_XWBO": {
+   "ticker": "SBO.VI",
+   "name": "SBO AG",
+   "sic4": "3533",
+   "basis": "ACTIVITY",
+   "note": "Ölfeldausrüstung"
+  },
+  "ref_SBRY_L_XLON": {
+   "ticker": "SBRY.L",
+   "name": "J SAINSBURY PLC",
+   "sic4": "5411",
+   "basis": "ACTIVITY",
+   "note": "Supermärkte"
+  },
+  "ref_SBS_DE_XETR": {
+   "ticker": "SBS.DE",
+   "name": "STRATEC SE",
+   "sic4": "3826",
+   "basis": "ACTIVITY",
+   "note": "Automatisierung für Labordiagnostik"
+  },
+  "ref_SBX_DE_XETR": {
+   "ticker": "SBX.DE",
+   "name": "SYNBIOTIC SE",
+   "sic4": "2833",
+   "basis": "ACTIVITY",
+   "note": "Medizinal-Cannabis"
+  },
+  "ref_SCA_B_ST_XSTO": {
+   "ticker": "SCA-B.ST",
+   "name": "Svenska Cellulosa Aktiebolaget SCA",
+   "sic4": "2421",
+   "basis": "ACTIVITY",
+   "note": "Holz, Zellstoff, Forstwirtschaft"
+  },
+  "ref_SCE_DE_XETR": {
+   "ticker": "SCE.DE",
+   "name": "SCHWEIZER ELECTRONIC AKTIENGESELLSCHAFT",
+   "sic4": "3672",
+   "basis": "ACTIVITY",
+   "note": "Leiterplatten"
+  },
+  "ref_SCR_PA_XPAR": {
+   "ticker": "SCR.PA",
+   "name": "SCOR SE",
+   "sic4": "6331",
+   "basis": "ACTIVITY",
+   "note": "Rückversicherung; größter Bereich Schaden-Rück",
+   "largestSegmentRule": true
+  },
+  "ref_SCYR_MC_XMAD": {
+   "ticker": "SCYR.MC",
+   "name": "SACYR SA",
+   "sic4": "1600",
+   "basis": "ACTIVITY",
+   "note": "Bau und Konzessionen"
+  },
+  "ref_SDF_DE_XETR": {
+   "ticker": "SDF.DE",
+   "name": "K+S Aktiengesellschaft",
+   "sic4": "1400",
+   "basis": "ACTIVITY",
+   "note": "Kali- und Salzbergbau"
+  },
+  "ref_SEB_A_ST_XSTO": {
+   "ticker": "SEB-A.ST",
+   "name": "Skandinaviska Enskilda Banken AB",
+   "sic4": "6029",
+   "basis": "ACTIVITY",
+   "note": "Bank (Privat- und Firmenkunden)"
+  },
+  "ref_SEM_LS_XLIS": {
+   "ticker": "SEM.LS",
+   "name": "SEMAPA - SOCIEDADE DE INVESTIMENTO E GESTÃO, SGPS, S.A.",
+   "sic4": "2621",
+   "basis": "ACTIVITY",
+   "note": "Holding: größter Bereich Papier und Zellstoff (Navigator)",
+   "largestSegmentRule": true
+  },
+  "ref_SF3_DE_XETR": {
+   "ticker": "SF3.DE",
+   "name": "STS Group AG",
+   "sic4": "3089",
+   "basis": "ACTIVITY",
+   "note": "Kunststoffkomponenten für Nutzfahrzeuge"
+  },
+  "ref_SFQ_DE_XETR": {
+   "ticker": "SFQ.DE",
+   "name": "SAF-HOLLAND SE",
+   "sic4": "3714",
+   "basis": "ACTIVITY",
+   "note": "Lkw-Anhänger-Komponenten"
+  },
+  "ref_SGE_L_XLON": {
+   "ticker": "SGE.L",
+   "name": "THE SAGE GROUP PLC.",
+   "sic4": "7372",
+   "basis": "ACTIVITY",
+   "note": "Buchhaltungssoftware"
+  },
+  "ref_SGL_DE_XETR": {
+   "ticker": "SGL.DE",
+   "name": "SGL Carbon SE",
+   "sic4": "3620",
+   "basis": "ACTIVITY",
+   "note": "Spezialgraphit und Verbundwerkstoffe"
+  },
+  "ref_SGO_PA_XPAR": {
+   "ticker": "SGO.PA",
+   "name": "COMPAGNIE DE SAINT-GOBAIN",
+   "sic4": "3290",
+   "basis": "ACTIVITY",
+   "note": "Baustoffe (Glas, Dämmung, Gips)"
+  },
+  "ref_SGRO_L_XLON": {
+   "ticker": "SGRO.L",
+   "name": "SEGRO PUBLIC LIMITED COMPANY",
+   "sic4": "6798",
+   "basis": "ACTIVITY",
+   "note": "REIT (Logistik, Gewerbe)"
+  },
+  "ref_SHA0_DE_XETR": {
+   "ticker": "SHA0.DE",
+   "name": "Schaeffler AG",
+   "sic4": "3714",
+   "basis": "ACTIVITY",
+   "note": "Autozulieferer und Industrielager"
+  },
+  "ref_SHB_A_ST_XSTO": {
+   "ticker": "SHB-A.ST",
+   "name": "Svenska Handelsbanken AB",
+   "sic4": "6029",
+   "basis": "ACTIVITY",
+   "note": "Bank (Privat- und Firmenkunden)"
+  },
+  "ref_SHEL_L_XLON": {
+   "ticker": "SHEL.L",
+   "name": "SHELL PLC",
+   "sic4": "1311",
+   "basis": "SEC",
+   "secTicker": "SHEL",
+   "note": "SEC-SIC der US-Notierung SHEL (dieselbe Zuordnung wie die US-Aktie)"
+  },
+  "ref_SHF_DE_XETR": {
+   "ticker": "SHF.DE",
+   "name": "SNP Schneider-Neureither & Partner SE",
+   "sic4": "7371",
+   "basis": "ACTIVITY",
+   "note": "SAP-Transformationssoftware und Beratung"
+  },
+  "ref_SHL_DE_XETR": {
+   "ticker": "SHL.DE",
+   "name": "Siemens Healthineers AG",
+   "sic4": "3845",
+   "basis": "ACTIVITY",
+   "note": "Medizintechnik (Bildgebung, Diagnostik)"
+  },
+  "ref_SIE_DE_XETR": {
+   "ticker": "SIE.DE",
+   "name": "Siemens Aktiengesellschaft",
+   "sic4": "3600",
+   "basis": "ACTIVITY",
+   "note": "Industriekonzern; größter Bereich Digital Industries/Smart Infrastructure (wie GE, EMR)",
+   "largestSegmentRule": true
+  },
+  "ref_SIKA_SW_XSWX": {
+   "ticker": "SIKA.SW",
+   "name": "Sika AG",
+   "sic4": "2891",
+   "basis": "ACTIVITY",
+   "note": "Bauchemie und Klebstoffe"
+  },
+  "ref_SIS_DE_XETR": {
+   "ticker": "SIS.DE",
+   "name": "First Sensor AG",
+   "sic4": "3674",
+   "basis": "ACTIVITY",
+   "note": "Sensoren"
+  },
+  "ref_SIX2_DE_XETR": {
+   "ticker": "SIX2.DE",
+   "name": "Sixt SE",
+   "sic4": "7510",
+   "basis": "ACTIVITY",
+   "note": "Autovermietung"
+  },
+  "ref_SIX3_DE_XETR": {
+   "ticker": "SIX3.DE",
+   "name": "Sixt SE",
+   "sic4": "7510",
+   "basis": "ACTIVITY",
+   "note": "Autovermietung"
+  },
+  "ref_SJJ_DE_XETR": {
+   "ticker": "SJJ.DE",
+   "name": "Serviceware SE",
+   "sic4": "7372",
+   "basis": "ACTIVITY",
+   "note": "Software für Service-Management"
+  },
+  "ref_SKA_B_ST_XSTO": {
+   "ticker": "SKA-B.ST",
+   "name": "Skanska AB",
+   "sic4": "1600",
+   "basis": "ACTIVITY",
+   "note": "Bau (Hoch-, Tief- und Infrastrukturbau)"
+  },
+  "ref_SKB_DE_XETR": {
+   "ticker": "SKB.DE",
+   "name": "Koenig & Bauer AG",
+   "sic4": "3555",
+   "basis": "ACTIVITY",
+   "note": "Druckmaschinen"
+  },
+  "ref_SKF_B_ST_XSTO": {
+   "ticker": "SKF-B.ST",
+   "name": "Aktiebolaget SKF",
+   "sic4": "3562",
+   "basis": "ACTIVITY",
+   "note": "Wälzlager"
+  },
+  "ref_SLHN_SW_XSWX": {
+   "ticker": "SLHN.SW",
+   "name": "Swiss Life Holding AG",
+   "sic4": "6311",
+   "basis": "ACTIVITY",
+   "note": "Lebensversicherung und Vorsorge"
+  },
+  "ref_SLR_MC_XMAD": {
+   "ticker": "SLR.MC",
+   "name": "SOLARIA ENERGIA Y MEDIO AMBIENTE SA",
+   "sic4": "4911",
+   "basis": "ACTIVITY",
+   "note": "Solarparks"
+  },
+  "ref_SLSA_DE_XETR": {
+   "ticker": "SLSA.DE",
+   "name": "Solutiance AG",
+   "sic4": "7389",
+   "basis": "ACTIVITY",
+   "note": "KI-gestütztes Outsourcing für den Immobilienbetrieb (Prüfpflichten)"
+  },
+  "ref_SMHN_DE_XETR": {
+   "ticker": "SMHN.DE",
+   "name": "SUSS MicroTec SE",
+   "sic4": "3559",
+   "basis": "ACTIVITY",
+   "note": "Anlagen für die Halbleiterfertigung"
+  },
+  "ref_SMIN_L_XLON": {
+   "ticker": "SMIN.L",
+   "name": "SMITHS GROUP PLC",
+   "sic4": "3823",
+   "basis": "ACTIVITY",
+   "note": "Technik (Detektion, Dichtungen, Medizin)"
+  },
+  "ref_SMT_L_XLON": {
+   "ticker": "SMT.L",
+   "name": "SCOTTISH MORTGAGE INVESTMENT TRUST PLC",
+   "sic4": "6799",
+   "basis": "ACTIVITY",
+   "note": "Investmentgesellschaft (Wachstumsaktien)"
+  },
+  "ref_SMWN_DE_XETR": {
+   "ticker": "SMWN.DE",
+   "name": "SM Wirtschaftsberatungs Aktiengesellschaft",
+   "sic4": "6512",
+   "basis": "ACTIVITY",
+   "note": "Vermietung und Verwaltung von Wohn- und Gewerbeimmobilien"
+  },
+  "ref_SNG_DE_XETR": {
+   "ticker": "SNG.DE",
+   "name": "Singulus Technologies Aktiengesellschaft",
+   "sic4": "3559",
+   "basis": "ACTIVITY",
+   "note": "Beschichtungsanlagen (Solar, Optik)"
+  },
+  "ref_SN_L_XLON": {
+   "ticker": "SN.L",
+   "name": "SMITH & NEPHEW PLC",
+   "sic4": "3842",
+   "basis": "SEC",
+   "secTicker": "SNN",
+   "note": "SEC-SIC der US-Notierung SNN (dieselbe Zuordnung wie die US-Aktie)"
+  },
+  "ref_SOF_BR_XBRU": {
+   "ticker": "SOF.BR",
+   "name": "SOFINA",
+   "sic4": "6799",
+   "basis": "ACTIVITY",
+   "note": "Beteiligungsgesellschaft"
+  },
+  "ref_SOI_PA_XPAR": {
+   "ticker": "SOI.PA",
+   "name": "SOITEC",
+   "sic4": "3674",
+   "basis": "ACTIVITY",
+   "note": "Halbleitermaterialien (SOI-Wafer)"
+  },
+  "ref_SOLB_BR_XBRU": {
+   "ticker": "SOLB.BR",
+   "name": "SOLVAY",
+   "sic4": "2810",
+   "basis": "ACTIVITY",
+   "note": "Grundchemie (Soda, Peroxide)"
+  },
+  "ref_SON_LS_XLIS": {
+   "ticker": "SON.LS",
+   "name": "SONAE - SGPS, S.A.",
+   "sic4": "5411",
+   "basis": "ACTIVITY",
+   "note": "Holding: größter Bereich Lebensmittelhandel (MC)",
+   "largestSegmentRule": true
+  },
+  "ref_SPG_DE_XETR": {
+   "ticker": "SPG.DE",
+   "name": "Springer Nature AG & Co. KGaA",
+   "sic4": "2721",
+   "basis": "ACTIVITY",
+   "note": "Wissenschaftsverlag"
+  },
+  "ref_SPM_MI_XMIL": {
+   "ticker": "SPM.MI",
+   "name": "SAIPEM S.P.A.",
+   "sic4": "1389",
+   "basis": "ACTIVITY",
+   "note": "Öl- und Gasfelddienste"
+  },
+  "ref_SPX_L_XLON": {
+   "ticker": "SPX.L",
+   "name": "SPIRAX GROUP PLC",
+   "sic4": "3490",
+   "basis": "ACTIVITY",
+   "note": "Dampf- und Pumpentechnik"
+  },
+  "ref_SREN_SW_XSWX": {
+   "ticker": "SREN.SW",
+   "name": "SWISS RE AG",
+   "sic4": "6331",
+   "basis": "ACTIVITY",
+   "note": "Rückversicherung; größter Bereich Schaden-Rück",
+   "largestSegmentRule": true
+  },
+  "ref_SRG_MI_XMIL": {
+   "ticker": "SRG.MI",
+   "name": "SNAM S.P.A.",
+   "sic4": "4922",
+   "basis": "ACTIVITY",
+   "note": "Gasfernleitungsnetz"
+  },
+  "ref_SRT3_DE_XETR": {
+   "ticker": "SRT3.DE",
+   "name": "Sartorius Aktiengesellschaft",
+   "sic4": "2836",
+   "basis": "ACTIVITY",
+   "note": "Bioprozess-Produkte für die Biopharma-Fertigung (wie RGEN), Laborgeräte"
+  },
+  "ref_SRT_DE_XETR": {
+   "ticker": "SRT.DE",
+   "name": "Sartorius Aktiengesellschaft",
+   "sic4": "2836",
+   "basis": "ACTIVITY",
+   "note": "Bioprozess-Produkte für die Biopharma-Fertigung (wie RGEN), Laborgeräte"
+  },
+  "ref_SSE_L_XLON": {
+   "ticker": "SSE.L",
+   "name": "SSE PLC",
+   "sic4": "4911",
+   "basis": "ACTIVITY",
+   "note": "Strom (Netze, Erzeugung)"
+  },
+  "ref_ST5_DE_XETR": {
+   "ticker": "ST5.DE",
+   "name": "STEICO SE",
+   "sic4": "2430",
+   "basis": "ACTIVITY",
+   "note": "Holzfaser-Dämmstoffe"
+  },
+  "ref_STAN_L_XLON": {
+   "ticker": "STAN.L",
+   "name": "STANDARD CHARTERED PLC",
+   "sic4": "6029",
+   "basis": "ACTIVITY",
+   "note": "Bank (Privat- und Firmenkunden)"
+  },
+  "ref_STB_OL_XOSL": {
+   "ticker": "STB.OL",
+   "name": "STOREBRAND ASA",
+   "sic4": "6311",
+   "basis": "ACTIVITY",
+   "note": "Pensionen und Lebensversicherung"
+  },
+  "ref_STERV_HE_XHEL": {
+   "ticker": "STERV.HE",
+   "name": "Stora Enso Oyj",
+   "sic4": "2650",
+   "basis": "ACTIVITY",
+   "note": "Verpackung, Papier, Holz; größter Bereich inzwischen Verpackung (Packaging Materials/Solutions); Zweitprüfung",
+   "largestSegmentRule": true
+  },
+  "ref_STJ_L_XLON": {
+   "ticker": "STJ.L",
+   "name": "ST. JAMES'S PLACE PLC",
+   "sic4": "6282",
+   "basis": "ACTIVITY",
+   "note": "Vermögensverwaltung und Finanzberatung"
+  },
+  "ref_STLAP_PA_XPAR": {
+   "ticker": "STLAP.PA",
+   "name": "STELLANTIS N.V.",
+   "sic4": "3711",
+   "basis": "SEC",
+   "secTicker": "STLA",
+   "note": "SEC-SIC der US-Notierung STLA (dieselbe Zuordnung wie die US-Aktie)"
+  },
+  "ref_STMPA_PA_XPAR": {
+   "ticker": "STMPA.PA",
+   "name": "STMICROELECTRONICS N.V.",
+   "sic4": "3674",
+   "basis": "SEC",
+   "secTicker": "STM",
+   "note": "SEC-SIC der US-Notierung STM (dieselbe Zuordnung wie die US-Aktie)"
+  },
+  "ref_STM_DE_XETR": {
+   "ticker": "STM.DE",
+   "name": "Stabilus SE",
+   "sic4": "3590",
+   "basis": "ACTIVITY",
+   "note": "Gasfedern und Dämpfer"
+  },
+  "ref_STO3_DE_XETR": {
+   "ticker": "STO3.DE",
+   "name": "Sto SE & Co. KGaA",
+   "sic4": "2851",
+   "basis": "ACTIVITY",
+   "note": "Fassadensysteme und Farben"
+  },
+  "ref_STR_VI_XWBO": {
+   "ticker": "STR.VI",
+   "name": "STRABAG SE",
+   "sic4": "1600",
+   "basis": "ACTIVITY",
+   "note": "Bau (Hoch-, Tief- und Infrastrukturbau)"
+  },
+  "ref_SUBC_OL_XOSL": {
+   "ticker": "SUBC.OL",
+   "name": "SUBSEA 7 S.A.",
+   "sic4": "1389",
+   "basis": "ACTIVITY",
+   "note": "Offshore-Bau für Öl, Gas und Wind"
+  },
+  "ref_SUR_DE_XETR": {
+   "ticker": "SUR.DE",
+   "name": "SURTECO GROUP SE",
+   "sic4": "2670",
+   "basis": "ACTIVITY",
+   "note": "Oberflächen und Kanten für Möbel"
+  },
+  "ref_SU_PA_XPAR": {
+   "ticker": "SU.PA",
+   "name": "SCHNEIDER ELECTRIC SE",
+   "sic4": "3613",
+   "basis": "ACTIVITY",
+   "note": "Energiemanagement und Automatisierung"
+  },
+  "ref_SVE_DE_XETR": {
+   "ticker": "SVE.DE",
+   "name": "Shareholder Value Beteiligungen AG",
+   "sic4": "6799",
+   "basis": "ACTIVITY",
+   "note": "Beteiligungsgesellschaft"
+  },
+  "ref_SVT_L_XLON": {
+   "ticker": "SVT.L",
+   "name": "SEVERN TRENT PLC",
+   "sic4": "4941",
+   "basis": "ACTIVITY",
+   "note": "Wasserversorgung"
+  },
+  "ref_SWA_DE_XETR": {
+   "ticker": "SWA.DE",
+   "name": "Schloss Wachenheim AG",
+   "sic4": "2080",
+   "basis": "ACTIVITY",
+   "note": "Sekt und Wein"
+  },
+  "ref_SWED_A_ST_XSTO": {
+   "ticker": "SWED-A.ST",
+   "name": "Swedbank AB",
+   "sic4": "6029",
+   "basis": "ACTIVITY",
+   "note": "Bank (Privat- und Firmenkunden)"
+  },
+  "ref_SY1_DE_XETR": {
+   "ticker": "SY1.DE",
+   "name": "Symrise AG",
+   "sic4": "2860",
+   "basis": "ACTIVITY",
+   "note": "Duft- und Geschmacksstoffe"
+  },
+  "ref_SYT_DE_XETR": {
+   "ticker": "SYT.DE",
+   "name": "Softing AG",
+   "sic4": "7372",
+   "basis": "ACTIVITY",
+   "note": "Software und Industriekommunikation"
+  },
+  "ref_SYZ_DE_XETR": {
+   "ticker": "SYZ.DE",
+   "name": "Syzygy AG",
+   "sic4": "7311",
+   "basis": "ACTIVITY",
+   "note": "Digitalagentur"
+  },
+  "ref_SZG_DE_XETR": {
+   "ticker": "SZG.DE",
+   "name": "Salzgitter Aktiengesellschaft",
+   "sic4": "3312",
+   "basis": "ACTIVITY",
+   "note": "Stahl"
+  },
+  "ref_SZU_DE_XETR": {
+   "ticker": "SZU.DE",
+   "name": "Südzucker AG",
+   "sic4": "2060",
+   "basis": "ACTIVITY",
+   "note": "Zucker, Frucht, Bioethanol; größter Bereich Zucker",
+   "largestSegmentRule": true
+  },
+  "ref_T3T1_DE_XETR": {
+   "ticker": "T3T1.DE",
+   "name": "SEVEN PRINCIPLES AG",
+   "sic4": "7371",
+   "basis": "ACTIVITY",
+   "note": "IT-Beratung"
+  },
+  "ref_TEF_MC_XMAD": {
+   "ticker": "TEF.MC",
+   "name": "TELEFONICA SA",
+   "sic4": "4813",
+   "basis": "ACTIVITY",
+   "note": "Telekommunikation"
+  },
+  "ref_TEG_DE_XETR": {
+   "ticker": "TEG.DE",
+   "name": "TAG Immobilien AG",
+   "sic4": "6513",
+   "basis": "ACTIVITY",
+   "note": "Wohnimmobilien (Vermietung)"
+  },
+  "ref_TEL2_B_ST_XSTO": {
+   "ticker": "TEL2-B.ST",
+   "name": "TELE2 AB",
+   "sic4": "4812",
+   "basis": "ACTIVITY",
+   "note": "Telekommunikation"
+  },
+  "ref_TELIA_ST_XSTO": {
+   "ticker": "TELIA.ST",
+   "name": "TELIA COMPANY AB",
+   "sic4": "4812",
+   "basis": "ACTIVITY",
+   "note": "Telekommunikation"
+  },
+  "ref_TEL_OL_XOSL": {
+   "ticker": "TEL.OL",
+   "name": "TELENOR ASA",
+   "sic4": "4812",
+   "basis": "ACTIVITY",
+   "note": "Telekommunikation"
+  },
+  "ref_TEN_MI_XMIL": {
+   "ticker": "TEN.MI",
+   "name": "TENARIS S.A.",
+   "sic4": "3312",
+   "basis": "SEC",
+   "secTicker": "TS",
+   "note": "SEC-SIC der US-Notierung TS (dieselbe Zuordnung wie die US-Aktie)"
+  },
+  "ref_TEP_PA_XPAR": {
+   "ticker": "TEP.PA",
+   "name": "TELEPERFORMANCE SE",
+   "sic4": "7389",
+   "basis": "ACTIVITY",
+   "note": "Kundenservice-Outsourcing (Callcenter)"
+  },
+  "ref_TGS_OL_XOSL": {
+   "ticker": "TGS.OL",
+   "name": "TGS ASA",
+   "sic4": "1382",
+   "basis": "ACTIVITY",
+   "note": "Seismische Daten für Öl und Gas"
+  },
+  "ref_TIETO_HE_XHEL": {
+   "ticker": "TIETO.HE",
+   "name": "Tieto Oyj",
+   "sic4": "7371",
+   "basis": "ACTIVITY",
+   "note": "IT-Dienstleistungen und Software"
+  },
+  "ref_TIMA_DE_XETR": {
+   "ticker": "TIMA.DE",
+   "name": "ZEAL Network SE",
+   "sic4": "7990",
+   "basis": "ACTIVITY",
+   "note": "Lotterie-Vermittlung online"
+  },
+  "ref_TIT_MI_XMIL": {
+   "ticker": "TIT.MI",
+   "name": "TELECOM ITALIA SPA O TIM S.P.A.",
+   "sic4": "4813",
+   "basis": "ACTIVITY",
+   "note": "Telekommunikation"
+  },
+  "ref_TKA_DE_XETR": {
+   "ticker": "TKA.DE",
+   "name": "thyssenkrupp AG",
+   "sic4": "5051",
+   "basis": "ACTIVITY",
+   "note": "Holding: Werkstoffhandel, Stahl, Autoteile, Anlagenbau; größter Umsatzbereich Werkstoffhandel (Materials Services)",
+   "largestSegmentRule": true
+  },
+  "ref_TKMS_DE_XETR": {
+   "ticker": "TKMS.DE",
+   "name": "TKMS AG & Co. KGaA",
+   "sic4": "3730",
+   "basis": "ACTIVITY",
+   "note": "U-Boote und Marineschiffe"
+  },
+  "ref_TLX_DE_XETR": {
+   "ticker": "TLX.DE",
+   "name": "Talanx Aktiengesellschaft",
+   "sic4": "6331",
+   "basis": "ACTIVITY",
+   "note": "Versicherer und Rückversicherer; größter Bereich Schaden-Rück",
+   "largestSegmentRule": true
+  },
+  "ref_TMV_DE_XETR": {
+   "ticker": "TMV.DE",
+   "name": "TeamViewer SE",
+   "sic4": "7372",
+   "basis": "ACTIVITY",
+   "note": "Fernzugriffs-Software"
+  },
+  "ref_TNIE_DE_XETR": {
+   "ticker": "TNIE.DE",
+   "name": "TONIES SE",
+   "sic4": "3944",
+   "basis": "ACTIVITY",
+   "note": "Spielzeug (Tonies-Hörfiguren)"
+  },
+  "ref_TOM_OL_XOSL": {
+   "ticker": "TOM.OL",
+   "name": "TOMRA SYSTEMS ASA",
+   "sic4": "3580",
+   "basis": "ACTIVITY",
+   "note": "Rücknahmeautomaten und Sortiertechnik"
+  },
+  "ref_TPE_DE_XETR": {
+   "ticker": "TPE.DE",
+   "name": "PVA TePla AG",
+   "sic4": "3559",
+   "basis": "ACTIVITY",
+   "note": "Anlagen für die Halbleiter- und Materialfertigung"
+  },
+  "ref_TPRO_MI_XMIL": {
+   "ticker": "TPRO.MI",
+   "name": "TECHNOPROBE S.P.A.",
+   "sic4": "3674",
+   "basis": "ACTIVITY",
+   "note": "Prüfkarten für Halbleitertests (FormFactor führt bei der SEC 3674); Zweitprüfung"
+  },
+  "ref_TRN_MI_XMIL": {
+   "ticker": "TRN.MI",
+   "name": "\"TERNA - RETE ELETTRICA NAZIONALE SOCIETA' PER AZIONI\" (IN FORMA ABBREVIATA \"TERNA S.P.A.\")",
+   "sic4": "4911",
+   "basis": "ACTIVITY",
+   "note": "Stromübertragungsnetz"
+  },
+  "ref_TRYG_CO_XCSE": {
+   "ticker": "TRYG.CO",
+   "name": "TRYG A/S",
+   "sic4": "6331",
+   "basis": "ACTIVITY",
+   "note": "Schaden- und Unfallversicherung"
+  },
+  "ref_TSCO_L_XLON": {
+   "ticker": "TSCO.L",
+   "name": "TESCO PLC",
+   "sic4": "5411",
+   "basis": "ACTIVITY",
+   "note": "Supermärkte"
+  },
+  "ref_TTE_PA_XPAR": {
+   "ticker": "TTE.PA",
+   "name": "TotalEnergies SE",
+   "sic4": "2911",
+   "basis": "ACTIVITY",
+   "note": "Integrierter Öl- und Gaskonzern (SEC-Code 2911)"
+  },
+  "ref_TTK_DE_XETR": {
+   "ticker": "TTK.DE",
+   "name": "TAKKT AG",
+   "sic4": "5961",
+   "basis": "ACTIVITY",
+   "note": "Versandhandel für Geschäftsausstattung"
+  },
+  "ref_TTR1_DE_XETR": {
+   "ticker": "TTR1.DE",
+   "name": "technotrans SE",
+   "sic4": "3585",
+   "basis": "ACTIVITY",
+   "note": "Temperiertechnik für Maschinen"
+  },
+  "ref_TUI1_DE_XETR": {
+   "ticker": "TUI1.DE",
+   "name": "TUI AG",
+   "sic4": "4700",
+   "basis": "ACTIVITY",
+   "note": "Reiseveranstalter, Hotels, Kreuzfahrten (wie BKNG, EXPE)"
+  },
+  "ref_TYRES_HE_XHEL": {
+   "ticker": "TYRES.HE",
+   "name": "Nokian Renkaat Oyj",
+   "sic4": "3011",
+   "basis": "ACTIVITY",
+   "note": "Reifen"
+  },
+  "ref_UBI_PA_XPAR": {
+   "ticker": "UBI.PA",
+   "name": "UBISOFT ENTERTAINMENT",
+   "sic4": "7372",
+   "basis": "ACTIVITY",
+   "note": "Videospiele"
+  },
+  "ref_UBK_DE_XETR": {
+   "ticker": "UBK.DE",
+   "name": "UmweltBank Aktiengesellschaft",
+   "sic4": "6029",
+   "basis": "ACTIVITY",
+   "note": "Bank (Privat- und Firmenkunden)"
+  },
+  "ref_UBSG_SW_XSWX": {
+   "ticker": "UBSG.SW",
+   "name": "UBS Group AG",
+   "sic4": "6021",
+   "basis": "SEC",
+   "secTicker": "UBS",
+   "note": "SEC-SIC der US-Notierung UBS (dieselbe Zuordnung wie die US-Aktie)"
+  },
+  "ref_UCB_BR_XBRU": {
+   "ticker": "UCB.BR",
+   "name": "U C B",
+   "sic4": "2834",
+   "basis": "ACTIVITY",
+   "note": "Biopharma (Neurologie, Immunologie)"
+  },
+  "ref_UCG_MI_XMIL": {
+   "ticker": "UCG.MI",
+   "name": "UNICREDIT, SOCIETA' PER AZIONI",
+   "sic4": "6029",
+   "basis": "ACTIVITY",
+   "note": "Bank (Privat- und Firmenkunden)"
+  },
+  "ref_ULC_DE_XETR": {
+   "ticker": "ULC.DE",
+   "name": "United Labels Aktiengesellschaft",
+   "sic4": "5130",
+   "basis": "ACTIVITY",
+   "note": "Lizenzprodukte (Merchandising)"
+  },
+  "ref_ULVR_L_XLON": {
+   "ticker": "ULVR.L",
+   "name": "UNILEVER PLC",
+   "sic4": "2840",
+   "basis": "SEC",
+   "secTicker": "UL",
+   "note": "SEC-SIC der US-Notierung UL (dieselbe Zuordnung wie die US-Aktie)"
+  },
+  "ref_UMG_AS_XAMS": {
+   "ticker": "UMG.AS",
+   "name": "Universal Music Group N.V.",
+   "sic4": "7812",
+   "basis": "ACTIVITY",
+   "note": "Musiklabel und Musikverlag (Aufnahmen, Rechte)"
+  },
+  "ref_UMI_BR_XBRU": {
+   "ticker": "UMI.BR",
+   "name": "UMICORE",
+   "sic4": "3341",
+   "basis": "ACTIVITY",
+   "note": "Edelmetall-Recycling und Katalysatoren; größter Bereich Katalyse",
+   "largestSegmentRule": true
+  },
+  "ref_UN0_DE_XETR": {
+   "ticker": "UN0.DE",
+   "name": "UNIPER SE",
+   "sic4": "4911",
+   "basis": "ACTIVITY",
+   "note": "Stromerzeugung und Energiehandel"
+  },
+  "ref_UNI_MC_XMAD": {
+   "ticker": "UNI.MC",
+   "name": "UNICAJA BANCO SA",
+   "sic4": "6029",
+   "basis": "ACTIVITY",
+   "note": "Bank (Privat- und Firmenkunden)"
+  },
+  "ref_UNI_MI_XMIL": {
+   "ticker": "UNI.MI",
+   "name": "UNIPOL ASSICURAZIONI S.P.A.",
+   "sic4": "6331",
+   "basis": "ACTIVITY",
+   "note": "Versicherer; größter Bereich Schaden/Unfall",
+   "largestSegmentRule": true
+  },
+  "ref_UPM_HE_XHEL": {
+   "ticker": "UPM.HE",
+   "name": "UPM-KYMMENE OYJ",
+   "sic4": "2621",
+   "basis": "ACTIVITY",
+   "note": "Papier, Zellstoff, Holz"
+  },
+  "ref_UQA_VI_XWBO": {
+   "ticker": "UQA.VI",
+   "name": "UNIQA Insurance Group AG",
+   "sic4": "6331",
+   "basis": "ACTIVITY",
+   "note": "Versicherer; größter Bereich Schaden/Unfall",
+   "largestSegmentRule": true
+  },
+  "ref_URW_PA_XPAR": {
+   "ticker": "URW.PA",
+   "name": "UNIBAIL-RODAMCO-WESTFIELD SE",
+   "sic4": "6798",
+   "basis": "ACTIVITY",
+   "note": "Einkaufszentren (REIT)"
+  },
+  "ref_UTDI_DE_XETR": {
+   "ticker": "UTDI.DE",
+   "name": "United Internet AG",
+   "sic4": "4812",
+   "basis": "ACTIVITY",
+   "note": "Holding: größter Bereich Mobilfunk (1&1)",
+   "largestSegmentRule": true
+  },
+  "ref_UUU_DE_XETR": {
+   "ticker": "UUU.DE",
+   "name": "3U Holding AG",
+   "sic4": "4911",
+   "basis": "ACTIVITY",
+   "note": "Holding: Wind- und Solarparks, Technik",
+   "largestSegmentRule": true
+  },
+  "ref_UU_L_XLON": {
+   "ticker": "UU.L",
+   "name": "UNITED UTILITIES GROUP PLC",
+   "sic4": "4941",
+   "basis": "ACTIVITY",
+   "note": "Wasserversorgung"
+  },
+  "ref_UZU_DE_XETR": {
+   "ticker": "UZU.DE",
+   "name": "Uzin Utz SE",
+   "sic4": "2891",
+   "basis": "ACTIVITY",
+   "note": "Bauklebstoffe und Bodensysteme"
+  },
+  "ref_V3V_DE_XETR": {
+   "ticker": "V3V.DE",
+   "name": "FamiCord AG",
+   "sic4": "8071",
+   "basis": "ACTIVITY",
+   "note": "Nabelschnurblut-Banken"
+  },
+  "ref_V6C_DE_XETR": {
+   "ticker": "V6C.DE",
+   "name": "Viscom SE",
+   "sic4": "3829",
+   "basis": "ACTIVITY",
+   "note": "Inspektionssysteme für Elektronik"
+  },
+  "ref_VALMT_HE_XHEL": {
+   "ticker": "VALMT.HE",
+   "name": "VALMET OYJ",
+   "sic4": "3550",
+   "basis": "ACTIVITY",
+   "note": "Maschinen für Zellstoff- und Papierindustrie"
+  },
+  "ref_VAR_OL_XOSL": {
+   "ticker": "VAR.OL",
+   "name": "VÅR ENERGI ASA",
+   "sic4": "1311",
+   "basis": "ACTIVITY",
+   "note": "Öl- und Gasförderung"
+  },
+  "ref_VBK_DE_XETR": {
+   "ticker": "VBK.DE",
+   "name": "Verbio SE",
+   "sic4": "2860",
+   "basis": "ACTIVITY",
+   "note": "Biokraftstoffe"
+  },
+  "ref_VER_VI_XWBO": {
+   "ticker": "VER.VI",
+   "name": "VERBUND AG",
+   "sic4": "4911",
+   "basis": "ACTIVITY",
+   "note": "Stromerzeugung (Wasserkraft)"
+  },
+  "ref_VH2_DE_XETR": {
+   "ticker": "VH2.DE",
+   "name": "Friedrich Vorwerk Group SE",
+   "sic4": "1623",
+   "basis": "ACTIVITY",
+   "note": "Pipeline- und Netzbau"
+  },
+  "ref_VIB3_DE_XETR": {
+   "ticker": "VIB3.DE",
+   "name": "Villeroy & Boch Aktiengesellschaft",
+   "sic4": "3260",
+   "basis": "ACTIVITY",
+   "note": "Keramik (Bad, Tischkultur)"
+  },
+  "ref_VIE_PA_XPAR": {
+   "ticker": "VIE.PA",
+   "name": "VEOLIA ENVIRONNEMENT",
+   "sic4": "4953",
+   "basis": "ACTIVITY",
+   "note": "Wasser, Abfall, Energie; größter Bereich Wasser und Abfall",
+   "largestSegmentRule": true
+  },
+  "ref_VIG_VI_XWBO": {
+   "ticker": "VIG.VI",
+   "name": "VIENNA INSURANCE GROUP AG Wiener Versicherung Gruppe",
+   "sic4": "6331",
+   "basis": "ACTIVITY",
+   "note": "Versicherer; größter Bereich Schaden/Unfall",
+   "largestSegmentRule": true
+  },
+  "ref_VIH1_DE_XETR": {
+   "ticker": "VIH1.DE",
+   "name": "VIB Vermögen AG",
+   "sic4": "6512",
+   "basis": "ACTIVITY",
+   "note": "Gewerbe- und Logistikimmobilien"
+  },
+  "ref_VIV_PA_XPAR": {
+   "ticker": "VIV.PA",
+   "name": "VIVENDI SE",
+   "sic4": "7310",
+   "basis": "ACTIVITY",
+   "note": "Holding: Werbung (Havas) und Medienbeteiligungen",
+   "largestSegmentRule": true
+  },
+  "ref_VLA_PA_XPAR": {
+   "ticker": "VLA.PA",
+   "name": "VALNEVA",
+   "sic4": "2836",
+   "basis": "SEC",
+   "secTicker": "VALN",
+   "note": "SEC-SIC der US-Notierung VALN (dieselbe Zuordnung wie die US-Aktie)"
+  },
+  "ref_VNA_DE_XETR": {
+   "ticker": "VNA.DE",
+   "name": "Vonovia SE",
+   "sic4": "6513",
+   "basis": "ACTIVITY",
+   "note": "Wohnimmobilien (Vermietung)"
+  },
+  "ref_VOD_L_XLON": {
+   "ticker": "VOD.L",
+   "name": "VODAFONE GROUP PUBLIC LIMITED COMPANY",
+   "sic4": "4812",
+   "basis": "SEC",
+   "secTicker": "VOD",
+   "note": "SEC-SIC der US-Notierung VOD (dieselbe Zuordnung wie die US-Aktie)"
+  },
+  "ref_VOE_VI_XWBO": {
+   "ticker": "VOE.VI",
+   "name": "voestalpine AG",
+   "sic4": "3312",
+   "basis": "ACTIVITY",
+   "note": "Stahl und Stahlverarbeitung"
+  },
+  "ref_VOLV_B_ST_XSTO": {
+   "ticker": "VOLV-B.ST",
+   "name": "Aktiebolaget Volvo",
+   "sic4": "3711",
+   "basis": "ACTIVITY",
+   "note": "Lkw, Busse, Baumaschinen"
+  },
+  "ref_VOS_DE_XETR": {
+   "ticker": "VOS.DE",
+   "name": "Vossloh Aktiengesellschaft",
+   "sic4": "3743",
+   "basis": "ACTIVITY",
+   "note": "Bahntechnik (Schienenbefestigung)"
+  },
+  "ref_VOW3_DE_XETR": {
+   "ticker": "VOW3.DE",
+   "name": "VOLKSWAGEN AKTIENGESELLSCHAFT",
+   "sic4": "3711",
+   "basis": "ACTIVITY",
+   "note": "Pkw und Nutzfahrzeuge"
+  },
+  "ref_VOW_DE_XETR": {
+   "ticker": "VOW.DE",
+   "name": "VOLKSWAGEN AKTIENGESELLSCHAFT",
+   "sic4": "3711",
+   "basis": "ACTIVITY",
+   "note": "Pkw und Nutzfahrzeuge"
+  },
+  "ref_VRL_DE_XETR": {
+   "ticker": "VRL.DE",
+   "name": "net digital AG",
+   "sic4": "7374",
+   "basis": "ACTIVITY",
+   "note": "Digitale Zahlungslösungen für digitale Inhalte",
+   "payments": true
+  },
+  "ref_VVV3_DE_XETR": {
+   "ticker": "VVV3.DE",
+   "name": "ÖKOWORLD AG",
+   "sic4": "6282",
+   "basis": "ACTIVITY",
+   "note": "Fondsgesellschaft (nachhaltige Fonds)"
+  },
+  "ref_VWS_CO_XCSE": {
+   "ticker": "VWS.CO",
+   "name": "VESTAS WIND SYSTEMS A/S",
+   "sic4": "3510",
+   "basis": "ACTIVITY",
+   "note": "Windturbinen"
+  },
+  "ref_WAC_DE_XETR": {
+   "ticker": "WAC.DE",
+   "name": "Wacker Neuson SE",
+   "sic4": "3531",
+   "basis": "ACTIVITY",
+   "note": "Baumaschinen"
+  },
+  "ref_WAF_DE_XETR": {
+   "ticker": "WAF.DE",
+   "name": "Siltronic AG",
+   "sic4": "3674",
+   "basis": "ACTIVITY",
+   "note": "Siliziumwafer"
+  },
+  "ref_WAWI_OL_XOSL": {
+   "ticker": "WAWI.OL",
+   "name": "WALLENIUS WILHELMSEN ASA",
+   "sic4": "4412",
+   "basis": "ACTIVITY",
+   "note": "Autotransport per Schiff"
+  },
+  "ref_WCH_DE_XETR": {
+   "ticker": "WCH.DE",
+   "name": "Wacker Chemie AG",
+   "sic4": "2821",
+   "basis": "ACTIVITY",
+   "note": "Silikone, Polymere, Polysilizium"
+  },
+  "ref_WDP_BR_XBRU": {
+   "ticker": "WDP.BR",
+   "name": "WAREHOUSES DE PAUW",
+   "sic4": "6798",
+   "basis": "ACTIVITY",
+   "note": "REIT (Logistikimmobilien)"
+  },
+  "ref_WEIR_L_XLON": {
+   "ticker": "WEIR.L",
+   "name": "WEIR PLC",
+   "sic4": "3532",
+   "basis": "ACTIVITY",
+   "note": "Ausrüstung für Bergbau"
+  },
+  "ref_WEW_DE_XETR": {
+   "ticker": "WEW.DE",
+   "name": "Westwing Group SE",
+   "sic4": "5961",
+   "basis": "ACTIVITY",
+   "note": "Online-Möbelhandel"
+  },
+  "ref_WFA_DE_XETR": {
+   "ticker": "WFA.DE",
+   "name": "Weng Fine Art AG",
+   "sic4": "5990",
+   "basis": "ACTIVITY",
+   "note": "Kunsthandel"
+  },
+  "ref_WIE_VI_XWBO": {
+   "ticker": "WIE.VI",
+   "name": "Wienerberger AG",
+   "sic4": "3250",
+   "basis": "ACTIVITY",
+   "note": "Ziegel, Dachziegel, Rohrsysteme"
+  },
+  "ref_WKL_AS_XAMS": {
+   "ticker": "WKL.AS",
+   "name": "Wolters Kluwer N.V.",
+   "sic4": "2741",
+   "basis": "ACTIVITY",
+   "note": "Fachinformationen und Software (wie Thomson Reuters)"
+  },
+  "ref_WOLF_DE_XETR": {
+   "ticker": "WOLF.DE",
+   "name": "Meta Wolf AG",
+   "sic4": "3250",
+   "basis": "ACTIVITY",
+   "note": "Fliesen und Baustoffhandel; größter Bereich keramische Fliesen (Deutsche Steinzeug, Agrob Buchtal)",
+   "largestSegmentRule": true
+  },
+  "ref_WPP_L_XLON": {
+   "ticker": "WPP.L",
+   "name": "WPP PLC",
+   "sic4": "7311",
+   "basis": "SEC",
+   "secTicker": "WPP",
+   "note": "SEC-SIC der US-Notierung WPP (dieselbe Zuordnung wie die US-Aktie)"
+  },
+  "ref_WRT1V_HE_XHEL": {
+   "ticker": "WRT1V.HE",
+   "name": "Wärtsilä Oyj Abp",
+   "sic4": "3510",
+   "basis": "ACTIVITY",
+   "note": "Schiffsmotoren und Kraftwerke"
+  },
+  "ref_WSU_DE_XETR": {
+   "ticker": "WSU.DE",
+   "name": "WashTec AG",
+   "sic4": "3580",
+   "basis": "ACTIVITY",
+   "note": "Autowaschanlagen"
+  },
+  "ref_WTB_L_XLON": {
+   "ticker": "WTB.L",
+   "name": "WHITBREAD PLC",
+   "sic4": "7011",
+   "basis": "ACTIVITY",
+   "note": "Hotels (Premier Inn)"
+  },
+  "ref_WUW_DE_XETR": {
+   "ticker": "WUW.DE",
+   "name": "Wüstenrot & Württembergische AG",
+   "sic4": "6311",
+   "basis": "ACTIVITY",
+   "note": "Versicherer und Bausparkasse; größter Bereich Personenversicherung",
+   "largestSegmentRule": true
+  },
+  "ref_XTP_DE_XETR": {
+   "ticker": "XTP.DE",
+   "name": "sino Aktiengesellschaft",
+   "sic4": "6211",
+   "basis": "ACTIVITY",
+   "note": "Online-Broker für aktive Anleger"
+  },
+  "ref_YAR_OL_XOSL": {
+   "ticker": "YAR.OL",
+   "name": "YARA INTERNATIONAL ASA",
+   "sic4": "2870",
+   "basis": "ACTIVITY",
+   "note": "Düngemittel"
+  },
+  "ref_YOC_DE_XETR": {
+   "ticker": "YOC.DE",
+   "name": "YOC AG",
+   "sic4": "7370",
+   "basis": "ACTIVITY",
+   "note": "Werbetechnologie (wie TTD)"
+  },
+  "ref_YSN_DE_XETR": {
+   "ticker": "YSN.DE",
+   "name": "secunet Security Networks Aktiengesellschaft",
+   "sic4": "7373",
+   "basis": "ACTIVITY",
+   "note": "IT-Sicherheit für Behörden"
+  },
+  "ref_Z29_DE_XETR": {
+   "ticker": "Z29.DE",
+   "name": "029 Group SE",
+   "sic4": "6799",
+   "basis": "ACTIVITY",
+   "note": "Beteiligungsplattform (Immobilien, Hotellerie, Lifestyle)"
+  },
+  "ref_ZAL_DE_XETR": {
+   "ticker": "ZAL.DE",
+   "name": "Zalando SE",
+   "sic4": "5961",
+   "basis": "ACTIVITY",
+   "note": "Online-Modehandel"
+  },
+  "ref_ZEAL_CO_XCSE": {
+   "ticker": "ZEAL.CO",
+   "name": "ZEALAND PHARMA A/S",
+   "sic4": "2834",
+   "basis": "ACTIVITY",
+   "note": "Peptid-Arzneimittel"
+  },
+  "ref_ZIL2_DE_XETR": {
+   "ticker": "ZIL2.DE",
+   "name": "ElringKlinger AG",
+   "sic4": "3714",
+   "basis": "ACTIVITY",
+   "note": "Autozulieferer (Dichtungen, Batterietechnik)"
+  },
+  "ref_ZURN_SW_XSWX": {
+   "ticker": "ZURN.SW",
+   "name": "Zurich Insurance Group AG",
+   "sic4": "6331",
+   "basis": "ACTIVITY",
+   "note": "Versicherer; größter Bereich Schaden/Unfall",
+   "largestSegmentRule": true
+  }
+ }
+}

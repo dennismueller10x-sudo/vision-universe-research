@@ -69,7 +69,7 @@
       if (!r || !EU_SECURITY_ID.test(r.securityId || '') || !r.ticker || seen[r.ticker] || !(r.price > 0)) return;
       seen[r.ticker] = true;
       var v = { s: r.ticker, n: r.name || r.ticker, ex: r.exchange || r.mic || null, co: r.exchangeCountry || null, cls: 'EQUITY_COMMON',
-        idx: Array.isArray(r.indexes) && r.indexes.length ? r.indexes.slice() : null, price: r.price, chg1d: ratio(r.r1d), perf1m: ratio(r.r1m), perf3m: ratio(r.r3m),
+        idx: Array.isArray(r.indexes) && r.indexes.length ? r.indexes.slice() : null, sec: r.sec || null, sic2: r.sic2 || null, price: r.price, chg1d: ratio(r.r1d), perf1m: ratio(r.r1m), perf3m: ratio(r.r3m),
         perf6m: ratio(r.r6m), perf1y: ratio(r.r1y), dist52wH: ratio(r.fromHigh52w), distSma50: ratio(r.vsSma50),
         rg: 'EUROPE', eu: r.securityId, ei: r.instrumentId || null, cur: r.currency || null, ou: r.originalCurrency || null };
       /* Geschaeftszahlen (Fiscal.ai, products/screener/producer/europe-fundamentals.mjs): dieselben Spalten wie die

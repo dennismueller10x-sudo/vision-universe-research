@@ -76,6 +76,12 @@
       .then(r=>r.ok?r.json():null).then(d=>d&&typeof d==='object'?d:null).catch(()=>null));
     return fundamentalsCache.get(id);
   }
+  /* Sektor und Branche (discover/data/europe/classification.json, Taxonomie wie die US-Aktien), einmal je Sitzung. */
+  let classificationPromise=null;
+  function europeClassification(){
+    classificationPromise=classificationPromise||fetch('/discover/data/europe/classification.json',{credentials:'same-origin'}).then(r=>r.ok?r.json():null).catch(()=>null);
+    return classificationPromise;
+  }
   /* „Ebenfalls im DAX“ (statt „Gleiches Thema“, das für Europa noch keine Themen hat): Karten wie die Europa-Liste, nach dem Kapitelblock. */
   async function indexPeers(root,id,product,detail,active){
     if(typeof product.sameIndex!=='function')return;
@@ -110,8 +116,8 @@
         const box=root.querySelector('p')||root;box.setAttribute&&box.setAttribute('data-withheld',w.reasonClass);document.title=w.name+' — Discover';return;}
       if(result.state!=='AVAILABLE'){message(root,'Aktie derzeit nicht verfügbar','Identität, Datenqualität oder Anzeigerechte sind noch nicht freigegeben.');return;}
       /* Fundamentaldaten je Aktie (discover/data/europe/fundamentals/<securityId>.json, Form wie die US-Aktiendatei), wenn vorhanden. */
-      const fdoc=await europeFundamentals(id);if(!active())return;
-      const E=D.EuropeDetail,detail=E&&fdoc&&result.data.europeDetailVersion?E.enrich(result.data,{fundamentalsDoc:fdoc}):result.data;root.classList.add('dx-detail');
+      const [fdoc,cls]=await Promise.all([europeFundamentals(id),europeClassification()]);if(!active())return;
+      const E=D.EuropeDetail,base=E&&fdoc&&result.data.europeDetailVersion?E.enrich(result.data,{fundamentalsDoc:fdoc}):result.data,detail=E&&E.applyClassification?E.applyClassification(base,cls):base;root.classList.add('dx-detail');
       D.Views.Detail.render(root,detail,Object.assign({},ctx,{universeId:'EUROPE'}));
       /* Lange europaeische Namen ("AKTIENGESELLSCHAFT") umbrechen statt seitlich abzuschneiden - im einheitlichen Aktienkopf (ui/stock-head.js) wie im alten Kopf. */const title=root.querySelector('.vu-shead-name, .dx-dhero-title h1');if(title)title.style.overflowWrap='anywhere';
       /* Owner 19.12.2026 („genauso wie NVIDIA“): keine grauen Platzhalter mehr auf der Seite. Was es zu Quant, Technik und Basiszahlen

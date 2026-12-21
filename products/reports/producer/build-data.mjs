@@ -94,8 +94,9 @@ export function buildReportData({ root, uni, consumerDir, europe = null }) {
 
 /* Europa-Block: dieselben Spalten wie US (gleiche Bedeutung, gleiche Einheiten: Anteile statt Prozent, Beträge roh), dazu
    rg (Region), co (Börsenland), cur (Anzeigewährung der Zeile, EUR), rc (Berichtswährung der Geschäftszahlen), eu (securityId),
-   fr (Grund je fehlender Kennzahl, aus dem Screener-Erzeuger). Was es für Europa nicht gibt, bleibt null und wird im Report
-   als Lücke gezeigt: Sektor, Quant-Faktoren, RSI, relative Stärke, Woche, laufendes Jahr, Dividendenhistorie, Meldetermine.
+   fr (Grund je fehlender Kennzahl, aus dem Screener-Erzeuger). Sektor (sec) wie US aus der SIC-Zuordnung
+   (discover/data/europe/classification.json über build-europe.mjs, row.sec). Was es für Europa nicht gibt, bleibt null und wird im Report
+   als Lücke gezeigt: Quant-Faktoren, RSI, relative Stärke, Woche, laufendes Jahr, Dividendenhistorie, Meldetermine.
    Grenze: Börsenwert ab 300 Mio. € (wie US in Dollar); Zeilen ohne Geschäftszahlen bleiben drin (Lücke statt Auslassung). */
 function daxBlock(b) {
   const r = b && b.id === 'DAX' && b.returns;
@@ -111,7 +112,7 @@ export function buildEuropeReportData({ root, eu, COLS, minMcap, logos = null })
   const pct = (v) => (typeof v === 'number' ? r4(v / 100) : null);
   const F = (r, k) => (r.fund && typeof r.fund[k] === 'number' ? r4(r.fund[k]) : null);
   const MAP = {
-    s: (r) => r.ticker, n: (r) => r.name, ex: (r) => r.exchange || null, sec: () => null, idx: (r) => r.indexes || [], was: () => null,
+    s: (r) => r.ticker, n: (r) => r.name, ex: (r) => r.exchange || null, sec: (r) => r.sec || null, idx: (r) => r.indexes || [], was: () => null,
     price: (r) => r4(r.price), chg1d: (r) => pct(r.r1d), mcap: (r) => F(r, 'mcap'), perf1m: (r) => pct(r.r1m), perf3m: (r) => pct(r.r3m), perf6m: (r) => pct(r.r6m),
     perfYtd: () => null, perf1y: (r) => pct(r.r1y), dist52wH: (r) => pct(r.fromHigh52w), newHigh: () => null, rsi14: () => null, rsPct: () => null, perf1w: () => null,
     fQuality: () => null, fGrowth: () => null, fMomentum: () => null, fValue: () => null, fProfitability: () => null, fRisk: () => null
