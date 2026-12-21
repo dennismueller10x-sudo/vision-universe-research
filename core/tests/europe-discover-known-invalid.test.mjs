@@ -32,6 +32,9 @@ async function base(){return baseline??=await R.loadBaseline(root);}
 // Next date after `iso` with an XETR and an XPAR session, 19:00 UTC (after every Europe close).
 function nextSession(iso,minDays=1){for(let t=Date.parse(iso.slice(0,10))+minDays*86400000;;t+=86400000){const d=new Date(t).toISOString().slice(0,10);if(Calendar.sessions('XETR',d,d).length&&Calendar.sessions('XPAR',d,d).length)return d+'T19:00:00.000Z';}}
 const newest=b=>b.catalog.securities.map(x=>x.listings[0].discoverChart.lastDate).sort().at(-1);
+// Juengster Schluss der Reihen, die der Lauf bei Marketstack abfragt (Auswahl der Testaktien): Fiscal-Preisweg-Reihen haelt er
+// (FISCAL_SOURCE_HOLD), und ihr Schluss kann eine Sitzung weiter sein (Abruf nach Handelsschluss vor dem Abend-Refresh, Daten-Commit 61de0c176f).
+const newestRequested=b=>b.catalog.securities.filter(x=>!R.isFiscalCloseSource(x)).map(x=>x.listings[0].discoverChart.lastDate).sort().at(-1);
 
 /** Synthetic /eod transport over the publication in dataDir. Symbols in
  * `invalid` get Marketstack's real 422 answer; calls are counted per symbol. */
@@ -135,7 +138,7 @@ test('re-acceptance: only an identical provider conflict seen on two run days is
 
 test('chain: an overlap conflict and a jump at the join are held once with evidence, then re-accepted as a new segment without changing published prices',async()=>{
  const b=await base(),tmp=await mkdtemp(join(tmpdir(),'eu-reaccept-')),dir=join(tmp,'discover/data/europe'),outs=[];
- const exempt=unsafeDisplay(b),pick=b.catalog.securities.filter(s=>s.listings[0].mic==='XETR'&&s.listings[0].discoverChart.lastDate===newest(b)&&!exempt.has(s.securityId)).slice(0,2),[cs,js]=pick,conflict=new Set([cs.securityId]),jump=new Set([js.securityId]);
+ const exempt=unsafeDisplay(b),pick=b.catalog.securities.filter(s=>s.listings[0].mic==='XETR'&&s.listings[0].discoverChart.lastDate===newestRequested(b)&&!exempt.has(s.securityId)).slice(0,2),[cs,js]=pick,conflict=new Set([cs.securityId]),jump=new Set([js.securityId]);
  const run=async(opts,label)=>{const out=await mkdtemp(join(tmpdir(),'eu-reaccept-'+label+'-'));outs.push(out);return {out,r:await R.refreshPublication({delistingNoticesPath:null,root,privateDir:join(out+'-private','run'),apiKey:'test-key',sleep:async()=>{},reprobeKnownInvalid:true,...opts,out:opts.out||out})};};
  try{
   await cp(join(root,'discover/data/europe'),dir,{recursive:true});
@@ -168,7 +171,7 @@ test('chain: an overlap conflict and a jump at the join are held once with evide
 
 test('delisting register: official notice plus no close for five sessions; not requested, BLOCKED/DELISTED, not counted against the limit',async()=>{
  const b=await base(),tmp=await mkdtemp(join(tmpdir(),'eu-delisted-')),outs=[];
- const exempt=unsafeDisplay(b),s=b.catalog.securities.find(x=>x.listings[0].mic==='XETR'&&x.listings[0].discoverChart.lastDate===newest(b)&&!exempt.has(x.securityId)),l=s.listings[0];
+ const exempt=unsafeDisplay(b),s=b.catalog.securities.find(x=>x.listings[0].mic==='XETR'&&x.listings[0].discoverChart.lastDate===newestRequested(b)&&!exempt.has(x.securityId)),l=s.listings[0];
  const notices={schema:'vu-europe-delisting-notices-1',policy:{minSessionsWithoutClose:5},notices:[{securityId:s.securityId,isin:s.isin,providerSymbol:l.providerSymbol,mic:l.mic,kind:'DELISTING_OFFER',announcedAt:'x',effectiveDate:null,sources:[{publisher:'issuer',url:'https://example.org/notice'}]}]};
  const last=l.discoverChart.lastDate,horizon=new Date(Date.parse(last)+60*86400000).toISOString().slice(0,10),after=n=>Calendar.sessions(l.mic,last,horizon).filter(x=>x.date>last)[n-1].date+'T19:00:00.000Z';
  assert.equal(R.europeDelistings(notices,b.catalog,after(4))[0].status,'ANNOUNCED');
