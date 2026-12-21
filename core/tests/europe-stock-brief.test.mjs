@@ -146,3 +146,29 @@ test('Börsenwert in der Kurswährung aus der Bewertung (AstraZeneca: Bericht US
   assert.equal(B.fundamentals(doc).marketCapCurrency, 'EUR');
   assert.equal(B.fundamentals({ geschaeftszahlen: { status: 'CALCULATED', einheit: 'pln_m', umsatzTTM: 1 }, fundamentals: { available: true, units: {} } }).revenueTTM, 1e6);
 });
+
+test('Module für die KI: Quant Score oder sein Grund, Technical-Regel des Moduls, Elliott nur bei HIGH/MODERATE', () => {
+  const q = B.quantOf({ asOf: '2026-12-18', factors: { momentum: { score: 80, band: 'STRONG' }, value: { score: 10, band: 'VERY_WEAK' }, quality: { state: 'UNAVAILABLE' } },
+    quantScore: { value: 75.8, place: 7, of: 399, bandLabel: 'Sehr stark' } });
+  assert.deepEqual(q.score, { value: 76, place: 7, of: 399, band: 'Sehr stark' });
+  assert.deepEqual(q.strong, ['Momentum']);
+  assert.deepEqual(q.weak, ['Bewertung']);
+  const noScore = B.quantOf({ factors: { risk: { score: 60, band: 'NEUTRAL' } }, quantScore: null, quantScoreText: 'Quant Score nicht verfügbar: belegt sind 47 % des Gewichts, nötig sind 60 %.' });
+  assert.equal(noScore.score, null);
+  assert.match(noScore.reason, /60 %/);
+  assert.equal(B.quantOf(null), null);
+  const up = Array.from({ length: 260 }, (_, i) => 100 + i), down = up.slice().reverse();
+  assert.equal(B.trendOf(up).word, 'Aufwärtstrend intakt');
+  assert.equal(B.trendOf(down).word, 'Abwärtstrend');
+  assert.equal(B.trendOf(up.slice(0, 150)), null, 'unter 200 Tagen keine Aussage');
+  const ti = { rows: [{ t: 'a', elliott: 'IMPULSE:3', elliottApplicable: 'MODERATE', direction: 'BULLISH', invalidation: 80 }, { t: 'b', elliott: 'WXY:Y', elliottApplicable: 'LOW' }], skipped: [{ t: 'c', text: 'Es fehlen 8 Wochenschlüsse.' }] };
+  assert.equal(B.elliottOf(ti, 'a').countable, true);
+  assert.match(B.elliottOf(ti, 'a').text, /Impuls, Welle 3, nach oben; ungültig unter 80,00 €/);
+  assert.equal(B.elliottOf(ti, 'b').countable, false);
+  assert.match(B.elliottOf(ti, 'c').text, /Wochenschlüsse/);
+  assert.equal(B.elliottOf(ti, 'zz'), null);
+  const s = B.moduleSentences({ name: 'SAP SE' }, { quant: q, technical: B.trendOf(up), elliott: null }).join(' ');
+  assert.match(s, /Quant Score 76 von 100, Platz 7 von 399/);
+  assert.match(s, /Technical: Aufwärtstrend intakt/);
+  assert.match(s, /Elliott: keine Daten/);
+});
