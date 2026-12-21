@@ -53,15 +53,27 @@
  *   - a new MIC gets its exact rule calendar in calendar.json; entries of
  *     MICs already published stay byte-identical.
  * Symbol migration: a published security whose provider symbol the refresh
- * pre-excludes after HTTP 422 (Paris, October 2026: AC.PA, MC.PA, ...) is
- * reloaded under the venue-qualified symbol (MC.XPAR) when /tickers reports
- * the same ISIN and MIC; identity, ticker, logo and index tags stay. */
-import {readFile,writeFile,mkdir,cp} from 'node:fs/promises';
+ * pre-excludes after HTTP 422 (Paris, October 2026: AC.PA, MC.PA, ...) moves
+ * to the venue-qualified symbol (MC.XPAR) when /tickers reports the same ISIN
+ * and MIC; identity, ticker, logo and index tags stay. Append only (run
+ * 50631193370 rebuilt the history from 2010 under the new symbol, replaced the
+ * verified closes and failed the continuity gate): every published point,
+ * segment and display boundary stays byte-identical; the request covers the
+ * last MIGRATION_APPEND.overlapSessions published sessions to the run date; the
+ * own closes on those overlap days must match the new symbol within
+ * MIGRATION_APPEND.closeTolerance, otherwise the migration is rejected with
+ * its reason and nothing of it is written; newer sessions are appended by the
+ * daily refresh's own merge (mergeRefresh). Before any request the whole run
+ * is rehearsed offline (simulated provider answering the published closes):
+ * a migration that would not pass the continuity gate stops the run without
+ * a credit. After the migration the daily refresh requests the new symbol. */
+import {readFile,writeFile,mkdir,cp,mkdtemp,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
 import {join,resolve,dirname} from 'node:path';
 import {createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
 import {evaluateCloseChart} from './europe-discover-chart-quality.mjs';
-import {loadBaseline,collect,micCalendar,displayWindow,publicWindow,usageLedger,QUOTA_POLICY,CALENDAR_SOURCE_SHA256,TIME_BUDGET_REASON,isFiscalCloseSource} from './europe-discover-refresh.mjs';
+import {loadBaseline,collect,micCalendar,displayWindow,publicWindow,usageLedger,mergeRefresh,QUOTA_POLICY,REFRESH_LIMITS,CALENDAR_SOURCE_SHA256,TIME_BUDGET_REASON,isFiscalCloseSource} from './europe-discover-refresh.mjs';
 import {MEMBERS_PATH,INDEXES,SCOPES,germanIssuer} from './europe-index-members.mjs';
 import {BLUE_CHIP_PATH,EUROPE_SCOPE,EUROPE_VENUES,EUROPE_INDEXES,namesAgree,acronymAgrees,REVIEWED_NAMES} from './europe-blue-chip-members.mjs';
 import {estimateEuropeBatch,createEuropeBudget} from './europe-credits.mjs';
@@ -206,6 +218,110 @@ export function migrationCandidates(manifest,catalog,{want=null}={}){
    symbol:base+'.'+l.mic,mic:l.mic,canonicalTicker:s.canonicalTicker,securityId:s.securityId,listingId:l.listingId,companyId:s.companyId,instrumentId:s.instrumentId});
  }
  return out;
+}
+
+/** Append-only symbol migration (21.12.2026, after run 50631193370). */
+export const MIGRATION_APPEND=Object.freeze({overlapSessions:5,minOverlapSessions:3,closeTolerance:0.0005,pages:REFRESH_LIMITS.maxPagesPerListing,kind:'APPEND_ONLY_AFTER_LAST_PUBLISHED_SESSION'});
+// Die Probe ruft keinen Anbieter: der Schluessel ist nur ein Platzhalter fuer den Adapter.
+const REHEARSAL_KEY=['rehearsal','no','provider'].join('-');
+/** Own (not gap-filled) published closes of the overlap window and the request start. */
+export function migrationWindow(long){
+ const fill=new Set(long.provenance?.fill?.dates||[]),own=long.points.filter(p=>!fill.has(p[0])),overlap=own.slice(-MIGRATION_APPEND.overlapSessions);
+ return {from:overlap[0][0],lastDate:long.points.at(-1)[0],overlap};
+}
+/** Overlap check (pure): the new symbol must report the own published close of
+ * every overlap day (the last published day included) within the tolerance. */
+export function overlapVerdict(overlap,observations,tol=MIGRATION_APPEND.closeTolerance){
+ const by=new Map();for(const o of observations){const d=o.normalized?.tradingDate,c=Number(o.raw?.close);if(!d||!(c>0))continue;if(!by.has(d))by.set(d,new Set());by.get(d).add(c);}
+ let matched=0,mismatched=0,missing=0,ambiguous=0,maxRelDiff=0;
+ for(const [d,c] of overlap){const v=by.get(d);if(!v){missing++;continue;}if(v.size!==1){ambiguous++;continue;}const r=Math.abs([...v][0]/c-1);maxRelDiff=Math.max(maxRelDiff,r);if(r<=tol)matched++;else mismatched++;}
+ const lastOk=by.get(overlap.at(-1)[0])?.size===1&&Math.abs([...by.get(overlap.at(-1)[0])][0]/overlap.at(-1)[1]-1)<=tol;
+ const stats={days:overlap.length,matched,mismatched,missing,ambiguous,maxRelDiff:+maxRelDiff.toFixed(6),tolerance:tol};
+ if(mismatched||ambiguous)return {ok:false,reason:'MIGRATION_OVERLAP_CLOSE_MISMATCH',overlap:stats};
+ if(!lastOk)return {ok:false,reason:'MIGRATION_OVERLAP_LAST_PUBLISHED_DAY_MISSING',overlap:stats};
+ if(matched<Math.min(MIGRATION_APPEND.minOverlapSessions,overlap.length))return {ok:false,reason:'MIGRATION_OVERLAP_TOO_SHORT',overlap:stats};
+ return {ok:true,overlap:stats};
+}
+const rank={CHART_BLOCKED:0,CHART_LIMITED:1,CHART_READY:2},same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+/** The continuity gate (discover/tests/europe-continuity-rematerialization.test.mjs)
+ * for one migrated security (pure): published points and segments are an
+ * unchanged prefix, only newer sessions follow, old display boundaries stay
+ * and the long display quality never improves. Returns null or the reason. */
+export function migrationContinuity(before,after){
+ const n=before.long.points.length,last=before.long.points.at(-1)[0];
+ if(!same(after.long.points.slice(0,n),before.long.points)||!after.long.points.slice(n).every(p=>p[0]>last))return 'PUBLISHED_POINTS_CHANGED';
+ const k=before.long.segments.length,a=after.long.segments;
+ if(!same(a.slice(0,k-1),before.long.segments.slice(0,k-1))||!same(a[k-1]?.slice(0,before.long.segments[k-1].length),before.long.segments[k-1])||!a.slice(k).every(g=>g[0][0]>last))return 'PUBLISHED_SEGMENTS_CHANGED';
+ for(const [range,old] of Object.entries(before.display)){if(range==='1Y')continue;const w=after.display[range];
+  if(!w||w.safeHistoryStart!==old.safeHistoryStart||w.truncated!==old.truncated||!same(w.segmentStartDates.slice(0,old.segmentStartDates.length),old.segmentStartDates)||!w.segmentStartDates.slice(old.segmentStartDates.length).every(d=>d>last))return 'DISPLAY_BOUNDARIES_CHANGED:'+range;
+  if(rank[w.chartStatus]>rank[old.chartStatus])return 'DISPLAY_QUALITY_IMPROVED:'+range;}
+ return null;
+}
+/** Builds the symbol migrations as appends to the published history (pure).
+ * items: [{candidate,result}]; returns one built entry of mergeAdmission or
+ * {rejected} per item, in order. */
+export function appendMigrations({items,baseline,now}){
+ const out=new Array(items.length),ready=[];
+ items.forEach(({candidate,result},i)=>{
+  const id=candidate.securityId,existing=candidate.existing,m=candidate.member,symbol=candidate.symbol,mic=candidate.mic;
+  const reject=(reason,extra={})=>{out[i]={rejected:{isin:m.isin,name:m.name,securityId:id,providerSymbol:symbol,indexes:m.indexes,scope:'SYMBOL_MIGRATION',reason,migration:candidate.migration,...extra}};};
+  if(!result?.ok)return reject('PROVIDER_REQUEST_FAILED:'+(result?.reason||'MISSING'));
+  if(!result.complete)return reject('PROVIDER_PAGINATION_INCOMPLETE');
+  const obs=result.observations,l0=existing.listings[0];if(!obs.length)return reject('PROVIDER_NO_HISTORY');
+  const types=[...new Set(obs.map(o=>o.raw.asset_type).filter(Boolean).map(t=>String(t).toUpperCase()))];
+  if(types.some(t=>!ADMISSION_POLICY.providerAssetTypes.includes(t)))return reject('PROVIDER_ASSET_TYPE_NOT_STOCK',{assetTypes:types});
+  const currencies=[...new Set(obs.map(o=>o.raw.price_currency??o.raw.currency).filter(Boolean).map(c=>String(c).toUpperCase()))];
+  if(!currencies.length)return reject('PROVIDER_CURRENCY_NOT_REPORTED');
+  if(currencies.some(c=>c!==l0.currency))return reject('PROVIDER_CURRENCY_NOT_'+l0.currency,{currencies});
+  const long=baseline.long.get(id),win=migrationWindow(long),v=overlapVerdict(win.overlap,obs);
+  if(!v.ok)return reject(v.reason,{overlap:v.overlap});
+  const rawHashes=[...new Set(result.responses.map(r=>r.sha256))].sort();
+  const providerMeta={symbol,mic,names:[...new Set(obs.map(o=>o.raw.name).filter(Boolean))].sort(),assetTypes:types,currencies,rawResponseSha256:rawHashes,...(candidate.bindingCheck?{bindingCheck:candidate.bindingCheck}:{}),migration:candidate.migration,append:{from:win.from,previousLastDate:win.lastDate,overlap:v.overlap}};
+  // The published security under the new provider symbol (prices, history proofs and display boundaries unchanged).
+  const s=structuredClone(existing),l=s.listings[0];
+  l.providerSymbol=symbol;l.aliases=[...new Set([...(l.aliases||[]),symbol])];s.aliases=[...new Set([...(s.aliases||[]),symbol])];
+  const rebind=p=>{if(!p)return;p.providerSymbol=symbol;if(p.quoteBasis){p.quoteBasis={...p.quoteBasis,providerSymbol:symbol};if(p.quoteBasis.kind==='PROVIDER_EXPLICIT_QUOTE_CURRENCY')p.quoteBasis.providerCurrencyObservationSha256=hash({symbol,mic,currencies,rawResponseSha256:rawHashes});}};
+  rebind(l.discoverChart);Object.values(l.discoverChart.ranges||{}).forEach(rebind);
+  const ia=l.identityAdmission;ia.providerSymbol=symbol;ia.evidenceRefs=[{kind:'AUTHENTICATED_PROVIDER_METADATA',sha256:hash(providerMeta),verified:true},...ia.evidenceRefs.filter(e=>e.kind!=='AUTHENTICATED_PROVIDER_METADATA')];
+  ia.symbolMigration={from:candidate.migration.from,to:symbol,basis:ADMISSION_POLICY.symbolMigration.basis,kind:MIGRATION_APPEND.kind,previousLastDate:win.lastDate,migratedAt:now};
+  // Overlap rows are checked above with the tolerance; only newer sessions go to the refresh merge.
+  ready.push({i,candidate,security:s,win,v,result:{...result,observations:obs.filter(o=>o.normalized.tradingDate>win.lastDate)},reject});
+ });
+ if(!ready.length)return out;
+ // Newer sessions: the daily refresh's own append-only merge over the whole
+ // publication (its gates need the full universe); only the migrated
+ // securities are taken from it, every other security stays as published.
+ const swap=new Map(ready.map(r=>[r.candidate.securityId,r.security]));
+ let merged;try{merged=mergeRefresh({baseline:{...baseline,catalog:{...baseline.catalog,securities:baseline.catalog.securities.map(s=>swap.get(s.securityId)??s)}},results:new Map(ready.map(r=>[r.candidate.securityId,r.result])),now,runSummary:{preExcluded:[],delisted:[]}});}
+ catch(e){for(const r of ready)r.reject('MIGRATION_APPEND_FAILED:'+e.message);return out;}
+ const rows=new Map(merged.rows.map(r=>[r.before.securityId,r])),secs=new Map(merged.catalog.securities.map(s=>[s.securityId,s]));
+ for(const r of ready){const c=r.candidate,id=c.securityId,m=c.member,row=rows.get(id),l0=c.existing.listings[0];
+  if(row?.after.status!=='REFRESHED'){r.reject('MIGRATION_APPEND_HELD:'+(row?.after.reason||'UNKNOWN'),{overlap:r.v.overlap});continue;}
+  const sec=structuredClone(secs.get(id)),ml=sec.listings[0];delete ml.discoverPublication;
+  // Proofs bind the published calendar entry of the MIC (admitPublication checks that the current rules reproduce it).
+  const cs=c.calendarSha256??CALENDAR_SOURCE_SHA256,bindCal=p=>{p.calendarSourceSha256=cs;if(p.calendarMigration)p.calendarMigration={...p.calendarMigration,sourceSha256:cs};};
+  bindCal(ml.discoverChart);Object.values(ml.discoverChart.ranges).forEach(bindCal);Object.values(ml.discoverDisplay.ranges).forEach(w=>{w.calendarSha256=cs;});
+  const next=merged.files.long.get(id),why=migrationContinuity({long:baseline.long.get(id),display:l0.discoverDisplay.ranges},{long:next,display:ml.discoverDisplay.ranges});
+  if(why){r.reject('MIGRATION_CONTINUITY_GATE:'+why,{overlap:r.v.overlap});continue;}
+  out[r.i]={security:sec,series:merged.files.series.get(id),long:next,ranges:Object.keys(baseline.manifest.history[id]),migration:c.migration,
+   summary:{securityId:id,isin:m.isin,providerSymbol:c.symbol,mic:c.mic,currency:l0.currency,indexes:m.indexes,scope:'SYMBOL_MIGRATION',migratedFrom:c.migration.from,kind:MIGRATION_APPEND.kind,requestedFrom:r.win.from,previousLastDate:r.win.lastDate,lastDate:ml.discoverChart.lastDate,appended:row.after.appended,overlap:r.v.overlap}};}
+ return out;
+}
+/** Offline rehearsal transport: answers /tickers with the candidate's ISIN and
+ * MIC and /eod with the published own closes, then the last close repeated on
+ * every completed session (in memory only; never written, never published). */
+export function rehearsalTransport({baseline,candidates,now}){
+ const by=new Map(candidates.map(c=>[c.symbol,c]));
+ return async url=>{const u=new URL(url),h={get:()=>null};
+  if(/\/tickers\//.test(u.pathname)){const c=by.get(decodeURIComponent(u.pathname.split('/').pop()));
+   return c?{status:200,headers:h,text:async()=>JSON.stringify({name:c.member.name,symbol:c.symbol,isin:c.member.isin,stock_exchange:{mic:c.mic}})}:{status:404,headers:h,text:async()=>JSON.stringify({error:{code:'not_found'}})};}
+  const c=by.get(u.searchParams.get('symbols')),from=u.searchParams.get('date_from'),to=u.searchParams.get('date_to');
+  if(!c)return {status:422,headers:h,text:async()=>JSON.stringify({error:{code:'no_valid_symbols_provided'}})};
+  const long=baseline.long.get(c.securityId),fill=new Set(long.provenance?.fill?.dates||[]),own=long.points.filter(p=>!fill.has(p[0])&&p[0]>=from&&p[0]<=to),last=long.points.at(-1);
+  const tail=Calendar.sessions(c.mic,shift(last[0],1),to).filter(x=>Date.parse(x.close)<=Date.parse(now)).map(x=>[x.date,last[1]]);
+  const row=([d,close])=>({open:close,high:close,low:close,close,volume:0,name:c.member.name,exchange_code:c.mic,asset_type:'Stock',price_currency:c.existing.listings[0].currency.toLowerCase(),symbol:c.symbol,exchange:c.mic,date:d+'T00:00:00+0000'});
+  const data=[...own,...tail].map(row).reverse();
+  return {status:200,headers:h,text:async()=>JSON.stringify({pagination:{limit:1000,offset:0,count:data.length,total:data.length},data})};};
 }
 
 /** Close coverage of the trailing completed XETR sessions (rule calendar; window ADMISSION_POLICY.continuity.sessions). */
@@ -444,7 +560,7 @@ export async function verifyBindings({candidates,apiKey,fetchImpl,privateDir,max
 
 const addSummary=(a,b)=>({...a,requests:a.requests+(b.requests||0),reservedCredits:a.reservedCredits+(b.reservedCredits||0),actualBilledCredits:typeof a.actualBilledCredits==='number'&&typeof b.actualBilledCredits==='number'?a.actualBilledCredits+b.actualBilledCredits:'UNKNOWN',quota:b.quota?.remaining!=null?b.quota:a.quota});
 
-export async function admitPublication({root=process.cwd(),out,privateDir,now=new Date().toISOString(),apiKey=process.env.MARKETSTACK_API_KEY,fetchImpl,maxCredits=ADMISSION_POLICY.defaultMaxCredits,isins=null,limit=null,dryRun=false,reportPath,sleep,minQuotaRemaining=QUOTA_POLICY.minRemaining,baselineDir,membersPath=join(root,MEMBERS_PATH),blueChipPath=join(root,BLUE_CHIP_PATH),migrate=true,assetTypeExceptions=ASSET_TYPE_EXCEPTIONS,timeBudgetMinutes=null,replaceFiscal=false,clock=Date.now,log=line=>console.log(line)}={}){
+export async function admitPublication({root=process.cwd(),out,privateDir,now=new Date().toISOString(),apiKey=process.env.MARKETSTACK_API_KEY,fetchImpl,maxCredits=ADMISSION_POLICY.defaultMaxCredits,isins=null,limit=null,dryRun=false,reportPath,sleep,minQuotaRemaining=QUOTA_POLICY.minRemaining,baselineDir,membersPath=join(root,MEMBERS_PATH),blueChipPath=join(root,BLUE_CHIP_PATH),migrate=true,assetTypeExceptions=ASSET_TYPE_EXCEPTIONS,timeBudgetMinutes=null,replaceFiscal=false,clock=Date.now,log=line=>console.log(line),rehearsal=false}={}){
  if(!out)throw Error('EXPLICIT_OUTPUT_REQUIRED');
  // Time budget (run 50615258474 hung for the whole job): after it no further
  // history request starts; the remaining candidates are deferred (not rejected,
@@ -459,8 +575,9 @@ export async function admitPublication({root=process.cwd(),out,privateDir,now=ne
  const sel=admissionCandidates(members,baseline0.catalog,{isins,limit:limit?Number(limit):null,knownInvalid:isins?null:knownInvalidCandidates(baseline0.manifest),blue,replaceFiscal:replaceFiscal===true||replaceFiscal==='true'}),{skipped,deferred}=sel;
  const migrations=migrate&&String(migrate)!=='false'?migrationCandidates(baseline0.manifest,baseline0.catalog,{want:isins?new Set(isins):null}):[];
  let candidates=[...migrations,...sel.candidates];
- const today=new Date(now).toISOString().slice(0,10),checked=candidates.filter(c=>venueOf(c).europe);
- const opOf=c=>{const v=venueOf(c);return {securityId:c.securityId,listing:{securityId:c.securityId,listingId:c.listingId,providerTicker:c.symbol,mic:v.mic,currency:v.currency,isin:c.member.isin},from:v.historyFrom,to:today,pages:v.maxPages};};
+ const today=new Date(now).toISOString().slice(0,10);let checked=candidates.filter(c=>venueOf(c).europe);
+ // A symbol migration requests only its overlap window and the newer sessions (append only), never the history.
+ const opOf=c=>{const v=venueOf(c),w=c.migration?migrationWindow(baseline0.long.get(c.securityId)):null;return {securityId:c.securityId,listing:{securityId:c.securityId,listingId:c.listingId,providerTicker:c.symbol,mic:v.mic,currency:v.currency,isin:c.member.isin},from:w?w.from:v.historyFrom,to:today,pages:w?MIGRATION_APPEND.pages:v.maxPages};};
  const worst=estimateEuropeBatch([...checked.map(c=>({endpoint:'/tickers/{symbol}',pages:1,attempts:1})),...candidates.map(c=>{const o=opOf(c);return {endpoint:'/eod',params:{symbols:o.listing.providerTicker},pages:o.pages,attempts:1};})]);
  const plan={candidates:candidates.map(c=>({isin:c.member.isin,securityId:c.securityId,providerSymbol:c.symbol,mic:venueOf(c).mic,indexes:c.member.indexes,...(c.migration?{migratedFrom:c.migration.from}:{})})),skipped,deferred:[...deferred],bindingChecks:checked.length,requestsAtLeast:checked.length+candidates.length,worstCaseCredits:worst.credits,maxCredits};
  if(worst.credits>maxCredits)throw Error('PLANNED_REQUESTS_EXCEED_CREDIT_CAP:'+worst.credits+'>'+maxCredits);
@@ -473,6 +590,25 @@ export async function admitPublication({root=process.cwd(),out,privateDir,now=ne
   if(e.sourceSha256!==CALENDAR_SOURCE_SHA256&&JSON.stringify(micCalendar(mic,e.coverageFrom,e.coverageTo).sessions)!==JSON.stringify(e.sessions))throw Error('CALENDAR_REFRESH_REQUIRED:'+mic);
   calendarSha.set(mic,e.sourceSha256);}
  for(const c of candidates)c.calendarSha256=calendarSha.get(venueOf(c).mic);
+ // Offline rehearsal of every symbol migration (no provider request, no credit):
+ // the same run with a simulated provider that answers the published closes.
+ // A migration the continuity gate or the publication gates would refuse is
+ // not requested; a failing publication stops the run before the first request.
+ const migrationRejected=[];
+ if(!rehearsal&&candidates.some(c=>c.migration)){
+  const migs=candidates.filter(c=>c.migration),tmp=await mkdtemp(join(tmpdir(),'vu-migration-rehearsal-'));let r;
+  try{r=await admitPublication({root,out:join(tmp,'out'),privateDir:join(tmp,'private'),now,apiKey:REHEARSAL_KEY,fetchImpl:rehearsalTransport({baseline:baseline0,candidates:migs,now}),maxCredits:ADMISSION_POLICY.hardCap,isins:migs.map(c=>c.member.isin),sleep:async()=>{},minQuotaRemaining:0,baselineDir:baselineDir??join(root,'discover/data/europe'),membersPath,blueChipPath,migrate:true,assetTypeExceptions,log:()=>{},rehearsal:true});}
+  catch(e){if(reportPath)await writeFile(reportPath,JSON.stringify({plan,failure:'MIGRATION_REHEARSAL_FAILED:'+e.message},null,1)+'\n');throw Error('MIGRATION_REHEARSAL_FAILED:'+e.message);}
+  finally{await rm(tmp,{recursive:true,force:true});}
+  const ok=new Set(r.migrated.map(x=>x.securityId));
+  for(const c of migs)if(!ok.has(c.securityId)){const x=r.rejected.find(y=>y.securityId===c.securityId);migrationRejected.push({isin:c.member.isin,name:c.member.name,securityId:c.securityId,providerSymbol:c.symbol,indexes:c.member.indexes,scope:'SYMBOL_MIGRATION',migration:c.migration,reason:'MIGRATION_REHEARSAL_FAILED:'+(x?.reason||'NOT_MIGRATED'),...(x?.admissionReasons?{admissionReasons:x.admissionReasons}:{})});}
+  plan.rehearsal={migrations:migs.length,passed:ok.size,failed:migrationRejected.map(x=>({securityId:x.securityId,reason:x.reason})),provider:'NONE_SIMULATED_PUBLISHED_CLOSES'};
+  candidates=candidates.filter(c=>!c.migration||ok.has(c.securityId));checked=candidates.filter(c=>venueOf(c).europe);
+  const est=estimateEuropeBatch([...checked.map(()=>({endpoint:'/tickers/{symbol}',pages:1,attempts:1})),...candidates.map(c=>{const o=opOf(c);return {endpoint:'/eod',params:{symbols:o.listing.providerTicker},pages:o.pages,attempts:1};})]);
+  Object.assign(plan,{candidates:plan.candidates.filter(x=>candidates.some(c=>c.securityId===x.securityId)),bindingChecks:checked.length,requestsAtLeast:checked.length+candidates.length,worstCaseCredits:est.credits});
+  log('EUROPE-ADMISSION-PROGRESS migration rehearsal: '+ok.size+' of '+migs.length+' pass the continuity and publication gates offline');
+ }
+ const migrationOnly=candidates.length>0&&candidates.every(c=>c.migration)||!candidates.length&&migrationRejected.length>0;
  if(dryRun){if(reportPath)await writeFile(reportPath,JSON.stringify({plan},null,1)+'\n');return {dryRun:true,plan,requests:0};}
  const {calendar,added:calendarAdded}=extendCalendar(baseline0.calendar,candidates.map(c=>venueOf(c).mic)),baseline={...baseline0,calendar};
  let summary={requests:0,reservedCredits:0,...usageLedger().summary()};const bindingRejected=[];
@@ -508,9 +644,12 @@ export async function admitPublication({root=process.cwd(),out,privateDir,now=ne
  }
  const calendarTo=baseline.calendar.calendars.XETR?.coverageTo;if(!calendarTo)throw Error('XETR_PUBLICATION_CALENDAR_REQUIRED');
  const sourcesOf=m=>blue?hash(blue.sources.filter(x=>(m.indexes||[]).includes(x.index)).map(x=>({index:x.index,url:x.url,sha256:x.sha256,retrievedAt:x.retrievedAt}))):null;
- const built=candidates.map(c=>buildSecurity({candidate:c,result:results.get(c.securityId),now,calendarTo,xetraSha256:members.xetraReference.sha256,asOf:members.asOf,exceptions:assetTypeExceptions,europeAsOf:blue?.asOf??null,indexSourcesSha256:sourcesOf(c.member)}));
+ const migBuilt=appendMigrations({items:candidates.filter(c=>c.migration).map(c=>({candidate:c,result:results.get(c.securityId)})),baseline,now}),migById=new Map(candidates.filter(c=>c.migration).map((c,i)=>[c.securityId,migBuilt[i]]));
+ const built=candidates.map(c=>c.migration?migById.get(c.securityId):buildSecurity({candidate:c,result:results.get(c.securityId),now,calendarTo,xetraSha256:members.xetraReference.sha256,asOf:members.asOf,exceptions:assetTypeExceptions,europeAsOf:blue?.asOf??null,indexSourcesSha256:sourcesOf(c.member)}));
  const merged=mergeAdmission({baseline,members,blue,built,now,runSummary:summary});
- merged.rejected=[...bindingRejected,...merged.rejected];
+ merged.rejected=[...migrationRejected,...bindingRejected,...merged.rejected];
+ // A run of symbol migrations only writes nothing (no commit) when none of them passed.
+ if(!merged.failure&&migrationOnly&&!merged.admitted.length)merged.failure='NO_SYMBOL_MIGRATION_PASSED:'+merged.rejected.filter(x=>x.scope==='SYMBOL_MIGRATION').map(x=>x.securityId+'='+x.reason).join(',');
  deferred.push(...timeDeferred);
  const report={plan,run:summary,calendarAdded,admitted:merged.admitted.filter(b=>!b.migration).map(b=>b.summary),migrated:merged.admitted.filter(b=>b.migration).map(b=>b.summary),rejected:[...skipped,...merged.rejected],deferred,failure:merged.failure,universe:{before:baseline.catalog.securities.length,after:merged.catalog?.securities.length??null},blocked:merged.publication?.blockedCount??null,maxBlocked:merged.publication?.policy.maxBlocked??null};
  if(reportPath)await writeFile(reportPath,JSON.stringify(report,null,1)+'\n');

@@ -49,7 +49,7 @@ import { loadBaseline, isFiscalCloseSource } from "../marketstack/europe-discove
 import { admissionCandidates, buildSecurity, mergeAdmission, writeAdmission, coordinates, ADMISSION_POLICY } from "../marketstack/europe-discover-admission.mjs";
 import { MEMBERS_PATH, SCOPES } from "../marketstack/europe-index-members.mjs";
 import { FISCAL_ENDPOINT } from "../marketstack/europe-discover-chart-quality.mjs";
-import { fiscalBars } from "./europe-close-fill.mjs";
+import { fiscalBars, calendarBinding } from "./europe-close-fill.mjs";
 import { checkRights, KEYS_REL } from "./europe-fundamentals.mjs";
 
 const require = createRequire(import.meta.url);
@@ -148,6 +148,20 @@ export function dueForMarketstack(catalog) {
 
 const lastCompletedSession = (mic, now) => Calendar.sessions(mic, addDays(now.slice(0, 10), -14), now.slice(0, 10)).filter((x) => Date.parse(x.close) <= Date.parse(now)).map((x) => x.date).at(-1) || null;
 
+/** Vorpruefung ohne Anbieter (wie europe-close-fill.mjs#preflight): der XETR-Eintrag des veroeffentlichten Kalenders muss
+ *  an die geltenden Regeln gebunden sein, und die Veroeffentlichung muss das Freigabe-Tor ohne neue Titel bestehen.
+ *  Sonst scheitert der Lauf erst nach dem Abruf (Credits ohne Commit). Nur Zaehlungen, keine Anfrage. */
+export function fiscalPreflight({ baseline, members, now }) {
+  const b = calendarBinding(baseline.calendar).get(ADMISSION_POLICY.mic);
+  if (!b) return { abort: "PREFLIGHT_CALENDAR_ENTRY_MISSING", calendar: "CALENDAR_ENTRY_MISSING" };
+  if (!b.ok) return { abort: "PREFLIGHT_" + b.reason, calendar: b.reason };
+  const calendar = b.viaPublishedEntry ? "PUBLISHED_ENTRY_REPRODUCED" : "CURRENT";
+  let m;
+  try { m = mergeAdmission({ baseline, members, built: [], now, runSummary: { requests: 0, reservedCredits: 0 } }); } catch (e) { m = { failure: String(e.message) }; }
+  if (m.failure) return { abort: "PREFLIGHT_PUBLICATION_GATE:" + m.failure, calendar };
+  return { abort: null, calendar };
+}
+
 /** Lauf. call(companyKey) -> {body}|{error}|{skipped}; ledger {used,budget,fatal}. Bericht nur mit Zaehlungen. */
 export async function run({ root = ROOT, out, mode, call, ledger, now = new Date().toISOString(), monthlyCap = POLICY.monthlyCap, isins = null, dryRun = false, membersPath, log = () => {} }) {
   if (!out) throw Error("EXPLICIT_OUTPUT_REQUIRED");
@@ -178,6 +192,10 @@ export async function run({ root = ROOT, out, mode, call, ledger, now = new Date
   const todo = mode === "refresh" ? pick.candidates.filter((c) => !latest || c.lastDate < latest) : pick.candidates;
   const report = { version: POLICY.version, now, mode, planned: todo.length, upToDate: pick.candidates.length - todo.length, budget: ledger.budget, monthSpentBefore: spent, fetched: 0,
     notFound: [], errors: [], skippedBudget: [], skipped: pick.skipped.map((x) => ({ isin: x.isin, reason: x.reason })), admitted: [], rejected: [], replaced: [] };
+  // 0) Vorpruefung ohne Anbieter, nur wenn Credits anfallen wuerden (kein Abbruch, wenn alles aktuell ist).
+  const pre = todo.length ? fiscalPreflight({ baseline, members, now }) : { abort: null, calendar: null };
+  report.preflight = pre;
+  if (pre.abort) throw Error(pre.abort);
   if (dryRun) { report.plan = todo.map((c) => ({ isin: c.member.isin, securityId: c.securityId, companyKey: c.companyKey })); return report; }
   const built = [];
   for (const c of todo) {
@@ -270,6 +288,7 @@ async function main() {
   const rep = await run({ root, out, mode: cmd, call, ledger, now, monthlyCap, isins, dryRun, log: (s) => console.log(s) });
   if (dryRun) {
     console.log(`Plan: ${rep.planned} Titel (schon aktuell ${rep.upToDate}), hoechstens ${Math.min(rep.planned, rep.budget)} Credits (Budget ${rep.budget}, Monat bisher ${rep.monthSpentBefore}).`);
+    if (rep.preflight.calendar) console.log(`Vorpruefung ohne Anbieter: bestanden (XETR-Kalender ${rep.preflight.calendar}).`);
     for (const t of rep.plan) console.log(`  ${t.isin} ${t.securityId} ${t.companyKey}`);
     for (const t of rep.skipped) console.log(`  nicht angefragt: ${t.isin} ${t.reason}`);
     return;

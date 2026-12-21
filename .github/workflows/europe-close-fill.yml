@@ -108,7 +108,22 @@ jobs:
         with:
           node-version: '22'
       - name: Tests
-        run: node --test scripts/firecrawl/tests/europe-close-fill.test.mjs scripts/firecrawl/tests/europe-fiscal-close-source.test.mjs
+        run: node --test scripts/firecrawl/tests/europe-close-fill.test.mjs scripts/firecrawl/tests/europe-close-fill-preflight.test.mjs scripts/firecrawl/tests/europe-fiscal-close-source.test.mjs
+      # Plan mit Vorpruefung ohne Anbieter (Kalenderbindung, Anzeigefenster, Freigabe-Tore mit Probefuellung im Speicher):
+      # scheitert sie, bricht der Lauf hier ab, vor dem Schluessel und vor dem ersten Credit (Marketstack wie Fiscal).
+      - name: Plan
+        if: env.MODE != 'fiscal-admission'
+        run: |
+          set -euo pipefail
+          node scripts/firecrawl/europe-close-fill.mjs --dry-run --mode="$MODE" --tickers="$TICKERS" --scope="$SCOPE" --budget="$BUDGET" --monthly-cap="$MONTHLY_CAP"
+      # Dasselbe fuer den Fiscal-Preisweg (fiscal-admission und Wochenstand): XETR-Kalenderbindung und Freigabe-Tor der
+      # Veroeffentlichung ohne neue Titel; scheitert es, wuerde der Fiscal-Schritt erst nach dem Abruf scheitern.
+      - name: Plan Fiscal-Preisweg (Vorpruefung ohne Anbieter)
+        if: env.MODE != 'sample'
+        run: |
+          set -euo pipefail
+          if [ "$MODE" = "fiscal-admission" ]; then kind=admission; else kind=refresh; fi
+          node scripts/firecrawl/europe-fiscal-close-source.mjs "$kind" --dry-run --budget=20 --monthly-cap="$MONTHLY_CAP"
       # Marketstack-Pruefung (Owner 20.12.2026): Fiscal-Titel und, bei fiscal-admission, fehlende Indexmitglieder zuerst bei
       # Marketstack anfragen; ein Titel, den Marketstack liefert, wird dort aufgenommen bzw. sofort umgeschaltet.
       - name: Marketstack-Pruefung (Fiscal-Titel, fehlende Indexmitglieder)
@@ -127,11 +142,6 @@ jobs:
       - name: Remove private provider responses
         if: always()
         run: rm -rf -- "${RUNNER_TEMP}/vu-fiscal-ms-private"
-      - name: Plan
-        if: env.MODE != 'fiscal-admission'
-        run: |
-          set -euo pipefail
-          node scripts/firecrawl/europe-close-fill.mjs --dry-run --mode="$MODE" --tickers="$TICKERS" --scope="$SCOPE" --budget="$BUDGET" --monthly-cap="$MONTHLY_CAP"
       - name: Abruf, Umrechnung und Neubau der Veroeffentlichung
         id: lauf
         if: env.DRY_RUN != 'true' && env.MODE != 'fiscal-admission'
@@ -140,7 +150,7 @@ jobs:
         run: |
           set -euo pipefail
           if [ -z "${FIRECRAWL_API_KEY:-}" ]; then echo "::error::FIRECRAWL_API_KEY secret is not configured"; exit 1; fi
-          node scripts/firecrawl/europe-close-fill.mjs --mode="$MODE" --tickers="$TICKERS" --scope="$SCOPE" --budget="$BUDGET" --monthly-cap="$MONTHLY_CAP" --report="$RUNNER_TEMP/europe-close-fill.md"
+          node scripts/firecrawl/europe-close-fill.mjs --mode="$MODE" --tickers="$TICKERS" --scope="$SCOPE" --budget="$BUDGET" --monthly-cap="$MONTHLY_CAP" --report="$RUNNER_TEMP/europe-close-fill.md" --ledger-out="$RUNNER_TEMP/europe-close-fill-ledger.json"
           cat "$RUNNER_TEMP/europe-close-fill.md" >> "$GITHUB_STEP_SUMMARY"
       # Fiscal-Titel: einmalige Historie (fiscal-admission) oder Wochenstand (incremental), gemeinsamer Monatsdeckel.
       - name: Fiscal-Preisweg (Indexmitglieder ohne Marketstack)
@@ -186,6 +196,26 @@ jobs:
           scripts/ci/push-with-retry.sh "${GITHUB_REF_NAME}"
           echo "pushed=true" >> "$GITHUB_OUTPUT"
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      # Monatsdeckel: ein Lauf, der nach Abrufen scheitert (Lauf 50644541690: 277 Credits ohne Commit), bucht seine
+      # Credits trotzdem in manifest.fill.creditsByMonth (Erzeuger --record-failed, nur das Manifest, je Lauf einmal).
+      - name: Credits eines gescheiterten Laufs buchen
+        if: failure() && steps.lauf.outcome == 'failure' && github.ref == 'refs/heads/main'
+        env:
+          PUSH_REGENERATE_PATHS: "discover/data/europe/manifest.json"
+          PUSH_REGENERATE: "node scripts/firecrawl/europe-close-fill.mjs --record-failed=$RUNNER_TEMP/europe-close-fill-ledger.json --run-id=$GITHUB_RUN_ID"
+        run: |
+          set -euo pipefail
+          f="$RUNNER_TEMP/europe-close-fill-ledger.json"
+          if [ ! -f "$f" ]; then echo "Keine Credits verbraucht"; exit 0; fi
+          git checkout -- discover/data/europe
+          git clean -fdq -- discover/data/europe
+          node scripts/firecrawl/europe-close-fill.mjs --record-failed="$f" --run-id="$GITHUB_RUN_ID"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add discover/data/europe/manifest.json
+          if git diff --cached --quiet; then echo "Nichts zu buchen"; exit 0; fi
+          git commit -m "Europa-Kursluecken: Credits des gescheiterten Laufs ${GITHUB_RUN_ID} gebucht"
+          scripts/ci/push-with-retry.sh "${GITHUB_REF_NAME}"
       - name: Live-Release-QA fuer die neue Veroeffentlichung
         if: steps.commit.outputs.pushed == 'true'
         env:

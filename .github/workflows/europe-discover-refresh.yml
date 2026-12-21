@@ -314,7 +314,7 @@ jobs:
         with:
           node-version: '22'
       - name: Admission, isolation and refresh regressions (fake provider)
-        run: node --test scripts/marketstack/tests/europe-discover-admission.test.mjs scripts/marketstack/tests/europe-admission-time-budget.test.mjs core/tests/global-published-contract.test.mjs
+        run: node --test scripts/marketstack/tests/europe-discover-admission.test.mjs scripts/marketstack/tests/europe-admission-time-budget.test.mjs scripts/marketstack/tests/europe-symbol-migration.test.mjs core/tests/global-published-contract.test.mjs
       - name: Request estimate (no provider call)
         run: |
           set -euo pipefail
