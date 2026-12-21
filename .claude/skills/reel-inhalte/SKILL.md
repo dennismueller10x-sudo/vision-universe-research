@@ -123,9 +123,12 @@ Aufbau, Ton und Länge: `aktie/reel-content/AMZN.json`. Regeln: `docs/publishing
 - **Quellen statt SEC:** Geschäftsbericht bzw. Ergebnis-Mitteilung zum Geschäftsjahr (Sparten), jüngste Quartalsmitteilung bzw.
   Halbjahresbericht (Datenstand), Ad-hoc-Mitteilungen seit dem Jahresbericht (für `zuletzt`); alles von der Investor-Relations-Seite.
   `datenstand` = Periodenende des jüngsten gelesenen Berichts (Quartal, Halbjahr oder Geschäftsjahr).
-- **Euro:** `segmente.einheit` „Mrd. €“ oder „Mio. €“, Texte in Euro. Die Sparten-Summe muss zum Konzernumsatz der Europa-Aktiendatei
-  passen (Fiscal.ai, ±6 %); bei Banken und Versicherern (Erträge, Beiträge statt Umsatz) stattdessen `segmente.ohneSummenabgleich`
-  mit einem Satz Grund. Sparten-Gewinn nur, wenn die Firma ihn je Sparte nennt (z. B. bereinigtes EBIT/EBITDA; im Text so benennen).
+- **Vollständig wie US (Owner 21.12.2026):** Europa wird behandelt wie eine neu aufgenommene US-Aktie, ohne Sonderregeln.
+  `geschaeft`, `segmente`, `burggraben` und `zuletzt` sind Pflicht (`--check` meldet fehlende Felder). Liegen nur
+  Neunmonatszahlen vor, nimm für die Sparten das letzte volle Geschäftsjahr.
+- **Währung:** `segmente.einheit` in der Berichtswährung: „Mrd. €“ oder „Mio. €“, bei Dollar-Berichtern (z. B. QIAGEN) „Mrd. $“.
+  Die Sparten-Summe muss zum Konzernumsatz der Europa-Aktiendatei passen (Fiscal.ai, ±2 % wie US); bei Banken und Versicherern
+  (Erträge, Beiträge statt Umsatz) und bei Sparten vor Konsolidierung stattdessen `segmente.ohneSummenabgleich` mit einem Satz Grund. Sparten-Gewinn nur, wenn die Firma ihn je Sparte nennt (z. B. bereinigtes EBIT/EBITDA; im Text so benennen).
 - **Prüfen:** `node products/aktie/producer/reel-europa.mjs --check <Kürzel …>`, dann `--index`, dann
   `node --test products/aktie/tests/reel-europa.test.mjs products/aktie/tests/reel.test.mjs`. Die US-Werkzeuge (`reel-check`,
   `reel-fakten`, `reel-klassen`, `build-reel-index`) gelten für Europa nicht.
