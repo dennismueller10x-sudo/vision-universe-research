@@ -112,7 +112,7 @@ export function buildEuropeReportData({ root, eu, COLS, minMcap, logos = null })
   const pct = (v) => (typeof v === 'number' ? r4(v / 100) : null);
   const F = (r, k) => (r.fund && typeof r.fund[k] === 'number' ? r4(r.fund[k]) : null);
   /* Quant Europa, Technik auf Schlusskursen, relative Staerke gegen den DAX und Sektor aus dem Screener-Erzeuger
-     (build-europe.mjs ueber scripts/market/lib/europe-product-columns.mjs, Owner 21.12.2026). */
+     (build-europe.mjs ueber products/screener/producer/europe-product-columns.mjs, Owner 21.12.2026). */
   const Q = (r, k) => (r.quant && typeof r.quant[k] === 'number' ? r4(r.quant[k]) : null);
   const T = (r, k) => (r.tech && typeof r.tech[k] === 'number' ? r4(r.tech[k]) : null);
   const MAP = {

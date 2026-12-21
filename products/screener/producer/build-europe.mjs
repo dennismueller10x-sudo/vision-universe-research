@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import { ecbEuroLayer, DATA_BRANCH_REF, FX_DIR, fetchDataBranch } from '../../../scripts/market/lib/europe-eur-layer.mjs';
 import { attachFundamentals } from './europe-fundamentals.mjs';
-import * as EuropeColumns from '../../../scripts/market/lib/europe-product-columns.mjs';
+import * as EuropeColumns from './europe-product-columns.mjs';
 import { technicalIntelligenceColumns } from './build-universe.mjs';
 
 const require = createRequire(import.meta.url);
@@ -70,7 +70,7 @@ export async function buildEurope({ root = process.cwd(), fx: fxIn } = {}) {
   let withDax = 0;
   let converted = 0, nativeKept = 0;
   /* Quant, Chartbild, Technik, relative Staerke und Sektor (Owner 21.12.2026: Filter gelten auch fuer Europa), alles aus
-     veroeffentlichten Europa-Daten ueber scripts/market/lib/europe-product-columns.mjs; Spaltennamen wie im US-Universum. */
+     veroeffentlichten Europa-Daten ueber products/screener/producer/europe-product-columns.mjs; Spaltennamen wie im US-Universum. */
   const EQ = EuropeColumns.loadEuropeQuant(root), CB = EuropeColumns.loadEuropeChartbild(root);
   const ti = CB ? technicalIntelligenceColumns(CB.index) : { byTicker: new Map(), meta: null };
   const rsScores = [];

@@ -213,7 +213,7 @@ test('RP-7 · Europa: eigener Block, US unverändert, Euro je Zeile, Region und 
 });
 
 /* Europa (Owner 21.12.2026): Quant-Faktoren, RSI, Woche, laufendes Jahr, relative Stärke gegen den DAX und Sektor aus dem
-   Screener-Erzeuger (build-europe.mjs, scripts/market/lib/europe-product-columns.mjs); fehlt ein Wert, bleibt er null. */
+   Screener-Erzeuger (build-europe.mjs, products/screener/producer/europe-product-columns.mjs); fehlt ein Wert, bleibt er null. */
 test('RP-8 · Europa: Quant, RSI, relative Stärke und Sektor werden durchgereicht, nichts erfunden', () => {
   const base = { ticker: 'SAP.DE', name: 'SAP SE', exchange: 'Xetra', exchangeCountry: 'DE', currency: 'EUR', indexes: ['DAX'], price: 187.2, r1y: -10 };
   const eu = { asOf: '2026-12-18', rows: [

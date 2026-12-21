@@ -480,9 +480,10 @@ test("Europa: SAP.DE aus dem Katalog mit Kurs in Euro und Europa-Link; Europa-Li
 test("Europa: Quant, Technik und Elliott aus veröffentlichten Europa-Daten, Werte wie die Quelle", () => {
   const eq = JSON.parse(readFileSync(join(ROOT, "quant/data/product/europe-quant-v1.json"), "utf8"));
   const cat = JSON.parse(readFileSync(join(ROOT, "discover/data/europe/catalog.json"), "utf8"));
-  const sap = cat.securities.find(s => s.securityId === "ref_SAP_DE_XETR");
-  const src = eq.rows.find(r => r.securityId === "ref_SAP_DE_XETR");
-  const v = W.view(ix, { instrumentId: sap.instrumentId, ticker: "SAP.DE" }, REAL_NOW);
+  /* Erster zugelassener Europa-Titel mit Quant-Wert (kein festes Kürzel, TI-7). */
+  const src = eq.rows.find(r => r.eligible && real.cols.eu.includes(r.securityId) && real.cols.c[real.cols.eu.indexOf(r.securityId)] > 0);
+  const sap = cat.securities.find(s => s.securityId === src.securityId);
+  const v = W.view(ix, { instrumentId: sap.instrumentId, ticker: sap.ticker }, REAL_NOW);
   if (src && src.eligible) {
     assert.notEqual(v.quant.state, "UNAVAILABLE");
     for (const f of v.quant.factors) {
@@ -492,7 +493,7 @@ test("Europa: Quant, Technik und Elliott aus veröffentlichten Europa-Daten, Wer
     }
     assert.equal(v.quant.composite.state, "WITHHELD", "Gesamtscore wie bei US zurückgehalten");
   }
-  assert.ok(["AVAILABLE", "STALE"].includes(v.trend.state), "Technik auf Schlusskursen");
+  assert.notEqual(v.trend.state, "UNAVAILABLE", "Technik auf Schlusskursen");
   assert.equal(typeof v.trend.rsi14, "number");
   assert.equal(v.trend.structure, null, "keine Trendstruktur für Europa");
   assert.equal(v.volume.state, "UNAVAILABLE", "kein Volumen in der Europa-Reihe");

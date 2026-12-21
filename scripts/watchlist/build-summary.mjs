@@ -26,7 +26,7 @@ import {gunzipSync} from 'node:zlib';
 import {createRequire} from 'node:module';
 import {loadTickerReuseQuarantine} from '../market/universe-source.mjs';
 import {ecbEuroLayer} from '../market/lib/europe-eur-layer.mjs';
-import * as EuropeColumns from '../market/lib/europe-product-columns.mjs';
+import * as EuropeColumns from '../../products/screener/producer/europe-product-columns.mjs';
 const {loadEuropeQuant}=EuropeColumns;
 
 const require=createRequire(import.meta.url);
@@ -261,7 +261,7 @@ export function buildSummary(root,{now=new Date()}={}){
  //      (europe-eur-layer.mjs; c/pu in Euro, oc/ou in der Boersenwaehrung, nur wenn umgerechnet). Tagesveraenderung wie
  //      die Europa-Aktienseite (europe-detail.js#lastSession: Schluss gegen den Vortagesschluss derselben Reihe).
  //      Quant, Technik und Elliott (Owner 21.12.2026: „dieselben Daten wie US-Aktien“) aus den veroeffentlichten Europa-Daten
- //      ueber scripts/market/lib/europe-product-columns.mjs: Quant = sieben Faktoren mit Stufe aus europe-quant-v1.json (nur
+ //      ueber products/screener/producer/europe-product-columns.mjs: Quant = sieben Faktoren mit Stufe aus europe-quant-v1.json (nur
  //      eligible, wie die Quant-Europa-Seite; Gesamtscore wie bei US zurueckgehalten), Technik = RSI 14, 200-Tage-Linie und
  //      52-Wochen-Hoch auf den Euro-Schluessen derselben Reihe wie der Screener (kein Volumen, keine Struktur: die Europa-Reihe
  //      traegt keins), Elliott = Hauptlesart der Europa-Chartbild-Datei. Fehlt ein Wert, bleibt der Abschnitt mit Grund leer

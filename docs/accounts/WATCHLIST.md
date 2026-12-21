@@ -176,7 +176,7 @@ erscheinen als Link, sobald der Erzeuger den Titel führt; Supertrader bleibt �
 (`assets/watchlist-button.js#followListing`).
 
 **Europa wie US (Owner 21.12.2026):** Die Übersicht trägt für Europa-Titel dieselben Abschnitte wie für US-Titel, soweit die Daten
-veröffentlicht sind (`scripts/market/lib/europe-product-columns.mjs`): Quant = sieben Faktoren mit Stufe aus
+veröffentlicht sind (`products/screener/producer/europe-product-columns.mjs`): Quant = sieben Faktoren mit Stufe aus
 `quant/data/product/europe-quant-v1.json` (nur `eligible`, Rang im Europa-Universum; Gesamtscore wie bei US zurückgehalten),
 Technik = RSI 14, 200-Tage-Linie und 52-Wochen-Hoch auf den Euro-Schlüssen der Europa-Reihe (kein Volumen, keine Trendstruktur:
 die Reihe trägt beides nicht), Elliott = Hauptlesart der Europa-Chartbild-Datei. SEC-Berichte, 13F und Supertrader führen Europa

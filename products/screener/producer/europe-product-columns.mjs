@@ -29,7 +29,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { createRequire } from 'node:module';
-import { indicators } from '../../../products/screener/producer/build-universe.mjs';
+import { indicators } from './build-universe.mjs';
 
 const require = createRequire(import.meta.url);
 const FE = require('../../../quant/engines/factor-evidence.js');
