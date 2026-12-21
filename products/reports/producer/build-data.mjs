@@ -94,8 +94,9 @@ export function buildReportData({ root, uni, consumerDir, europe = null }) {
 
 /* Europa-Block: dieselben Spalten wie US (gleiche Bedeutung, gleiche Einheiten: Anteile statt Prozent, Beträge roh), dazu
    rg (Region), co (Börsenland), cur (Anzeigewährung der Zeile, EUR), rc (Berichtswährung der Geschäftszahlen), eu (securityId),
-   fr (Grund je fehlender Kennzahl, aus dem Screener-Erzeuger). Was es für Europa nicht gibt, bleibt null und wird im Report
-   als Lücke gezeigt: Sektor, Quant-Faktoren, RSI, relative Stärke, Woche, laufendes Jahr, Dividendenhistorie, Meldetermine.
+   fr (Grund je fehlender Kennzahl, aus dem Screener-Erzeuger). Seit 21.12.2026 auch Quant-Faktoren (Quant Europa), RSI, Woche,
+   laufendes Jahr (Euro-Schlüsse), relative Stärke (Rang gegen den DAX) und Sektor, soweit die Fiscal-Berichtsvorlage ihn nennt.
+   Was es für Europa nicht gibt, bleibt null und wird im Report als Lücke gezeigt: Dividendenhistorie, Meldetermine.
    Grenze: Börsenwert ab 300 Mio. € (wie US in Dollar); Zeilen ohne Geschäftszahlen bleiben drin (Lücke statt Auslassung). */
 function daxBlock(b) {
   const r = b && b.id === 'DAX' && b.returns;
@@ -110,11 +111,17 @@ export function buildEuropeReportData({ root, eu, COLS, minMcap, logos = null })
   const r4 = (v) => (typeof v === 'number' ? Number(v.toPrecision(5)) : v);
   const pct = (v) => (typeof v === 'number' ? r4(v / 100) : null);
   const F = (r, k) => (r.fund && typeof r.fund[k] === 'number' ? r4(r.fund[k]) : null);
+  /* Quant Europa, Technik auf Schlusskursen, relative Staerke gegen den DAX und Sektor aus dem Screener-Erzeuger
+     (build-europe.mjs ueber products/screener/producer/europe-product-columns.mjs, Owner 21.12.2026). */
+  const Q = (r, k) => (r.quant && typeof r.quant[k] === 'number' ? r4(r.quant[k]) : null);
+  const T = (r, k) => (r.tech && typeof r.tech[k] === 'number' ? r4(r.tech[k]) : null);
   const MAP = {
-    s: (r) => r.ticker, n: (r) => r.name, ex: (r) => r.exchange || null, sec: () => null, idx: (r) => r.indexes || [], was: () => null,
+    s: (r) => r.ticker, n: (r) => r.name, ex: (r) => r.exchange || null, sec: (r) => r.sector || null, idx: (r) => r.indexes || [], was: () => null,
     price: (r) => r4(r.price), chg1d: (r) => pct(r.r1d), mcap: (r) => F(r, 'mcap'), perf1m: (r) => pct(r.r1m), perf3m: (r) => pct(r.r3m), perf6m: (r) => pct(r.r6m),
-    perfYtd: () => null, perf1y: (r) => pct(r.r1y), dist52wH: (r) => pct(r.fromHigh52w), newHigh: () => null, rsi14: () => null, rsPct: () => null, perf1w: () => null,
-    fQuality: () => null, fGrowth: () => null, fMomentum: () => null, fValue: () => null, fProfitability: () => null, fRisk: () => null
+    perfYtd: (r) => T(r, 'perfYtd'), perf1y: (r) => pct(r.r1y), dist52wH: (r) => pct(r.fromHigh52w), newHigh: () => null, rsi14: (r) => T(r, 'rsi14'),
+    rsPct: (r) => (typeof r.rsPct === 'number' ? r4(r.rsPct) : null), perf1w: (r) => T(r, 'perf1w'),
+    fQuality: (r) => Q(r, 'fQuality'), fGrowth: (r) => Q(r, 'fGrowth'), fMomentum: (r) => Q(r, 'fMomentum'), fValue: (r) => Q(r, 'fValue'),
+    fProfitability: (r) => Q(r, 'fProfitability'), fRisk: (r) => Q(r, 'fRisk')
   };
   const cols = {};
   for (const k of COLS) cols[k] = keep.map((r) => (MAP[k] ? MAP[k](r) : F(r, k)));
