@@ -110,9 +110,10 @@ test("Dieselbe Seite wie jede Aktie: Europa-Quellen laufen durch VUStockSheet.mo
   assert.equal(v.similar[0].name, "Siemens");
   assert.match(v.modules.quant.href, /ref_SAP_DE_XETR/, "Modul-Adresse aus dem Aktienkontext, nicht die US-Adresse");
   assert.equal(v.what, "", "ohne Kurzbeschreibung nur das Kürzel, wie bei US-Aktien ohne Angabe");
-  assert.equal(v.sector, "", "Vorlage Standard: keine Sektorzeile");
-  const alv = JSON.parse(read("discover/data/europe/fundamentals/ref_ALV_DE_XETR.json"));
-  const va = M.patchView(S.model.summarize(M.sourcesOf({ ...x, fd: alv }, S.model.PROFILE_KEYS)), { ...x, fd: alv, karte: "Versicherer mit Fondshaus" }, S.model);
+  assert.equal(v.sector, "", "ohne Eintrag in der Klassifikation keine Sektorzeile, wie bei US-Aktien ohne Angabe");
+  /* Klassifikation wie discover/data/europe/classification.json (SEC-SIC wie die US-Aktien), hier als Vertragsbeispiel. */
+  const classification = { schema: "vu-europe-classification-1", securities: { [x.id]: { sectorLabel: "Finanzen", industry: "Versicherungen" } } };
+  const va = M.patchView(S.model.summarize(M.sourcesOf(x, S.model.PROFILE_KEYS)), { ...x, classification, karte: "Versicherer mit Fondshaus" }, S.model);
   assert.equal([va.sector, va.industry].join(" · "), "Finanzen · Versicherungen");
   assert.equal(va.what, "Versicherer mit Fondshaus");
   /* Gesperrter Analyse-Eingang: „Keine Aussage zum Trend“ wie eine US-Aktie ohne gültigen Stand. */

@@ -39,6 +39,7 @@
   var PATHS = Object.freeze({
     quant: "/quant/data/product/europe-quant-v1.json",
     ti: "/quant/data/technical-intelligence/v3/europe/index.json",
+    classification: "/discover/data/europe/classification.json",
     reelIndex: "/aktie/reel-content/europa/index.json",
     reel: function (t) { return "/aktie/reel-content/europa/" + encodeURIComponent(t) + ".json"; },
     spark: function (id) { return "/discover/data/europe/series/" + encodeURIComponent(id) + ".json"; },
@@ -139,12 +140,14 @@
    * VUStockSheet.model.summarize die Seite wie bei jeder Aktie.
    * x: {id, ticker, name, venue, fd (Europa-Aktiendatei), row (Quant-Zeile), price {value, date, changePct}, tech (techOf), blocked}
    */
-  /* Sektor und Branche: die Berichtsvorlage der Fiscal-Aktiendatei (fetch.reportingTemplate, dieselbe Angabe, nach der
-     build-europe-quant.mjs die Vorlagen wählt), in den Wörtern der US-Aktiendateien (Allstate: „Finanzen · Versicherungen“).
-     „Standard“ sagt nichts über die Branche: dann keine Zeile, wie bei US-Aktien ohne Angabe. */
-  var SECTOR = Object.freeze({ Insurance: ["Finanzen", "Versicherungen"], Financials: ["Finanzen", "Banken"], "Capital Markets": ["Finanzen", "Wertpapierhandel und Börsen"],
-    "Real Estate": ["Immobilien", ""], Utilities: ["Versorger", "Strom, Gas, Wasser, Entsorgung"] });
-  function sectorOf(fd) { var t = fd && fd.fetch && fd.fetch.reportingTemplate; return SECTOR[t] || null; }
+  /* Sektor und Branche: discover/data/europe/classification.json (scripts/discover/build-europe-classification.mjs), dieselbe
+     Taxonomie wie die US-Aktiendateien (SEC-SIC, Sektor sic.mjs#sectorFromSic, Branche = SIC-Hauptgruppe; VW: „Zyklischer Konsum ·
+     Fahrzeuge und Luftfahrt“). Ohne Eintrag keine Zeile, wie bei US-Aktien ohne Angabe. */
+  function sectorOf(doc, id) {
+    var map = doc && doc.schema === "vu-europe-classification-1" && doc.securities && typeof doc.securities === "object" ? doc.securities : null;
+    var c = map && id ? map[id] : null;
+    return c && typeof c.sectorLabel === "string" && c.sectorLabel ? [c.sectorLabel, typeof c.industry === "string" ? c.industry : ""] : null;
+  }
 
   function sourcesOf(x, keys) {
     var fd = x.fd || null, row = x.row || null, t = x.tech || null, p = x.price || null;
@@ -170,7 +173,7 @@
    */
   function patchView(v, x, M) {
     v.name = x.name; v.short = euShort(x.name, M && M.shortName); v.rest = ""; v.what = x.karte || "";
-    var sec = sectorOf(x.fd); v.sector = sec ? sec[0] : ""; v.industry = sec ? sec[1] : "";
+    var sec = sectorOf(x.classification, x.id); v.sector = sec ? sec[0] : ""; v.industry = sec ? sec[1] : "";
     v.money = x.money || "EUR";
     v.quantUniverse = "Aktien";
     v.eu = { securityId: x.id, venue: x.venue || null, note: x.original ? "umgerechnet aus " + (x.original === "GBX" ? "GBP" : x.original) : null };
@@ -188,7 +191,7 @@
   }
 
   var model = Object.freeze({ resolve: resolve, euShort: euShort, isEuropeRoute: isEuropeRoute, sma: sma, techOf: techOf, quantOf: quantOf, ewDocOf: ewDocOf, peersOf: peersOf,
-    sourcesOf: sourcesOf, patchView: patchView, sectorOf: sectorOf, SECTOR: SECTOR, SUFFIX_MIC: SUFFIX_MIC, VENUE: VENUE, COUNTRY: COUNTRY, PATHS: PATHS });
+    sourcesOf: sourcesOf, patchView: patchView, sectorOf: sectorOf, SUFFIX_MIC: SUFFIX_MIC, VENUE: VENUE, COUNTRY: COUNTRY, PATHS: PATHS });
 
   var doc = root.document, S = root.VUStockSheet;
   if (!doc || !S) return Object.freeze({ VERSION: VERSION, model: model });
@@ -282,7 +285,7 @@
     var id = r.securityId;
     return Promise.all([getJSON(PATHS.quant), getJSON(PATHS.fundamentals(id)), getJSON(PATHS.series(id)), scripts(ANALYSIS),
       getJSON(PATHS.ti), root.VUElliottHome ? true : S.data.script("/elliott/engine/home-model.js"), getJSON(PATHS.spark(id)),
-      root.VUDiscover && root.VUDiscover.EuropeDetail ? true : S.data.script("/discover/engines/europe-detail.js"), getJSON(PATHS.reelIndex)]).then(function (a) {
+      root.VUDiscover && root.VUDiscover.EuropeDetail ? true : S.data.script("/discover/engines/europe-detail.js"), getJSON(PATHS.reelIndex), getJSON(PATHS.classification)]).then(function (a) {
       var q = a[0], fd = a[1], series = a[2] && a[2].securityId === id ? a[2] : null, ti = a[4];
       var row = q && Array.isArray(q.rows) ? q.rows.filter(function (y) { return y && y.securityId === id; })[0] || null : null;
       if (!row && !fd && !series) return null;
@@ -309,7 +312,7 @@
         var day = conv ? daysOf(points, series, a[6]) : { session: null, week: null };
         var ew = ewDocOf(ti, id), elliott = ew && ew.known ? M.elliottOf(ew, id, root.VUElliottHome) : null;
         var peers = q ? peersOf(q.rows, row, 8) : [];
-        var x = { id: id, ticker: ticker, name: name, venue: VENUE[mic] || mic, karte: reel && reel.ticker === ticker && typeof reel.karte === "string" ? reel.karte : null, fd: fd, row: row, price: price, tech: tech, blocked: blocked, original: conv && conv.original,
+        var x = { id: id, ticker: ticker, name: name, venue: VENUE[mic] || mic, karte: reel && reel.ticker === ticker && typeof reel.karte === "string" ? reel.karte : null, classification: a[9], fd: fd, row: row, price: price, tech: tech, blocked: blocked, original: conv && conv.original,
           money: fd && fd.fundamentals && fd.fundamentals.units && fd.fundamentals.units.revenue || "EUR", elliott: elliott, href: hrefOf(id, ticker), compact: S.fmt.compact };
         return Promise.all(peers.map(sparkOf)).then(function (pp) {
           x.peers = pp;
