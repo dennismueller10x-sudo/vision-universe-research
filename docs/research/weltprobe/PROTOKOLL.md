@@ -50,3 +50,35 @@ Wiederholungen); international Block-Bootstrap.
 - Die eigene Formel hat nur eine US-Zelle: Holm-p ≤ 0,05 heißt „belegt für die USA“.
 - Für die Quote wird immer der Markt mit derselben Quote danebengestellt. So ist sichtbar, welcher Teil der Rendite nur aus dem Kredit kommt.
 - Berichtet wird alles, auch schlechte Regionen. Nach dem Prüflauf wird die Auswahl nicht geändert; jede weitere Rechnung heißt „nach Einsicht“.
+
+## 7. Ergebnis Teil 1 (22.12.2026, einmaliger Prüflauf)
+
+**Urteil: nicht belegt.** Gewählt aus 1963–1993: günstig nach Buchwert + profitabel, Band 3–5, Quote fest 100 % (die Lernregel wählte keinen Kredit; Kern und Quote sind
+deshalb dasselbe Depot). Kosten „historisch“, Rendite p. a. gegen den Markt der Region:
+
+| Region | ab | Kern | Markt | Vorsprung | 10-Jahres-Fenster vorn | t |
+|---|---|---|---|---|---|---|
+| USA (Prüfjahre) | 1994 | 12,2 % | 10,9 % | +1,3 Pp | 65 % | 0,77 |
+| Europa | 1990 | 9,3 % | 7,6 % | +1,7 Pp | 95 % | 2,22 |
+| Japan | 1990 | 4,1 % | 3,2 % | +0,9 Pp | 80 % | 0,92 |
+| Asien-Pazifik ohne Japan | 1990 | 9,4 % | 8,5 % | +0,9 Pp | 76 % | 1,02 |
+| Schwellenländer (ohne Urteil) | 1991 | 9,9 % | 8,3 % | +1,6 Pp | 67 % | 2,99 |
+
+- International zusammen +1,1 % p. a., p 0,066, nach Holm 0,27. USA ab 1994 p 0,23, nach Holm 0,50. Der größte Verlust ist überall etwa so groß wie beim Markt (−52 bis −64 %).
+- Eigene Formel (Momentum + Profitabilität + Rückkäufe), USA ab 1994: 11,8 % gegen 10,9 %, p 0,17, nach Holm 0,50. Seit 1963 mit damaligen Kosten 12,0 % gegen 10,8 %, mit heutigen
+  Kosten 13,0 %. Der gesamte Zeitraum enthält Jahre vor der Veröffentlichung der Faktoren und ist kein Beleg.
+- Lesart: Der Vorsprung hat in fünf von fünf Regionen das richtige Vorzeichen, ist aber klein. Aktienauswahl nach bekannten Faktoren liefert 1 bis 2 Punkte im Jahr, keine 20 %.
+
+## 8. Teil 2: Wie viel investieren, und wann? (22.12.2026, vor dem ersten Lauf festgelegt)
+
+Anlass: Der zweite Hebel neben der Auswahl ist die Aktienquote. Code `scripts/research/weltprobe/timing.mjs`, Tagesdaten derselben Quelle.
+
+- **Quote je Tag:** k × (lo + (1 − lo) × Trend) × Schwankung^a + m × Monatswechsel, höchstens 200 %, Handel erst ab 10 Punkten Abweichung.
+  Trend = Anteil der Durchschnitte 100/150/200/250 Tage, über denen der Markt schließt. Schwankung = eigenes Mittel (höchstens 10 Jahre) geteilt durch die aktuelle Schwankung (21/63 Tage), höchstens 4.
+  Monatswechsel = letzter und erste drei Handelstage. Entscheidung zum Schluss, Handel zum Schluss des Folgetags.
+- **Kosten:** 5 bp je gehandelter Quote, Kredit Geldmarkt + 1,5 % p. a.; Kern wie §4.
+- **Raster:** a ∈ {0; 1}, lo ∈ {0; 0,5; 1}, k ∈ {1; 1,5}, m ∈ {0; 0,5; 1}: 35 Regeln ohne den reinen Markt.
+- **Lernen:** nur USA 1926–1993. Zugelassen, wenn der größte Verlust in 1926–1959 und in 1960–1993 nicht schlechter ist als beim Markt; gewählt das höchste Minimum des Vorsprungs beider Hälften.
+- **Prüfen, einmalig nach dem Einfrieren von `auswahl-quote.json`:** USA ab 1994 und Mittel aus Europa, Japan, Asien-Pazifik ab 1990. Vier Zellen (Quote auf den Markt, Quote auf den Kern;
+  jeweils USA und international), Holm über vier, Block-Bootstrap auf Monatswerten. Urteil je Paar wie §6.
+- **Pflichtvergleich:** dieselbe durchschnittliche Quote ohne Zeitwahl. Nur was darüber liegt, ist Können und nicht Kredit.
