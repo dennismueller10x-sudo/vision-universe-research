@@ -204,6 +204,25 @@
     return Object.keys(out).length ? out : null;
   }
 
+  /**
+   * Sektor und Branche aus discover/data/europe/classification.json (scripts/discover/build-europe-classification.mjs): dieselbe
+   * Taxonomie wie die US-Aktien (SEC-SIC, Sektor sic.mjs#sectorFromSic, Branche = SIC-Hauptgruppe). Setzt sectorLabel, industry,
+   * classificationSource, sicSector und sic4 wie die US-Aktiendatei (build-discover-data.mjs#classificationFor), wenn die Seite
+   * sie noch nicht trägt; `sector` (kuratiert, Ranglisten) bleibt unberührt. Ohne Eintrag bleibt die Aktie unverändert.
+   */
+  function applyClassification(stock, doc) {
+    var map = doc && doc.schema === "vu-europe-classification-1" && doc.securities && typeof doc.securities === "object" ? doc.securities : null;
+    var c = map && stock && stock.securityId ? map[stock.securityId] : null;
+    if (!c || typeof c.sectorLabel !== "string" || typeof c.industry !== "string") return stock;
+    var s = Object.assign({}, stock);
+    if (!s.sectorLabel) s.sectorLabel = c.sectorLabel;
+    if (!s.industry) s.industry = c.industry;
+    if (!s.classificationSource) s.classificationSource = c.classificationSource || "VU_SIC_ASSIGNED";
+    s.sicSector = c.sector || null;
+    s.sic4 = c.sic4 || null;
+    return s;
+  }
+
   /* Ergänzte Schlusskurse (europe-close-fill-1): nur Schlusskurs, ohne Hoch und Tief. Gezählt werden nur Tage, die in der Reihe stehen. */
   function closeFill(provenance, points) {
     var f = provenance && provenance.fill;
@@ -342,5 +361,5 @@
   }
 
   return { VERSION: VERSION, metricsFromCloses: metricsFromCloses, benchmarkComparison: benchmarkComparison, performancePath: performancePath, indexMemberships: indexMemberships,
-    fundamentalsFrom: fundamentalsFrom, closeFill: closeFill, repriceValuation: repriceValuation, enrich: enrich, gapJumps: gapJumps, lastSession: lastSession, lastWeek: lastWeek, monthsBack: monthsBack, TOLERANCE_DAYS: TOLERANCE_DAYS };
+    fundamentalsFrom: fundamentalsFrom, applyClassification: applyClassification, closeFill: closeFill, repriceValuation: repriceValuation, enrich: enrich, gapJumps: gapJumps, lastSession: lastSession, lastWeek: lastWeek, monthsBack: monthsBack, TOLERANCE_DAYS: TOLERANCE_DAYS };
 });

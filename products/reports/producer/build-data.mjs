@@ -95,7 +95,8 @@ export function buildReportData({ root, uni, consumerDir, europe = null }) {
 /* Europa-Block: dieselben Spalten wie US (gleiche Bedeutung, gleiche Einheiten: Anteile statt Prozent, Beträge roh), dazu
    rg (Region), co (Börsenland), cur (Anzeigewährung der Zeile, EUR), rc (Berichtswährung der Geschäftszahlen), eu (securityId),
    fr (Grund je fehlender Kennzahl, aus dem Screener-Erzeuger). Seit 21.12.2026 auch Quant-Faktoren (Quant Europa), RSI, Woche,
-   laufendes Jahr (Euro-Schlüsse), relative Stärke (Rang gegen den DAX) und Sektor, soweit die Fiscal-Berichtsvorlage ihn nennt.
+   laufendes Jahr (Euro-Schlüsse), relative Stärke (Rang gegen den DAX) und Sektor wie US aus der SIC-Zuordnung
+   (discover/data/europe/classification.json über build-europe.mjs, row.sector; ohne Eintrag die Fiscal-Berichtsvorlage).
    Was es für Europa nicht gibt, bleibt null und wird im Report als Lücke gezeigt: Dividendenhistorie, Meldetermine.
    Grenze: Börsenwert ab 300 Mio. € (wie US in Dollar); Zeilen ohne Geschäftszahlen bleiben drin (Lücke statt Auslassung). */
 function daxBlock(b) {
