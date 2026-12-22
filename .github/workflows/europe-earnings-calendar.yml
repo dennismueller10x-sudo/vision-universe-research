@@ -77,7 +77,7 @@ jobs:
         id: lauf
         if: env.DRY_RUN != 'true'
         env:
-          FIRECRAWL_API_KEY: ${{ env.MODE == 'abruf' && secrets.FIRECRAWL_API_KEY || '' }}
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
         run: |
           set -euo pipefail
           node scripts/firecrawl/europe-earnings-calendar.mjs --mode="$MODE" --budget="$BUDGET" --monthly-cap="$MONTHLY_CAP" --days="$DAYS" ${COUNTRIES:+--countries="$COUNTRIES"} --report="$RUNNER_TEMP/termine.md"
