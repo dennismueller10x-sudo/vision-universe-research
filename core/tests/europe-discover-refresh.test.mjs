@@ -188,6 +188,9 @@ test('Lauf ohne neue Sitzung: die geprüfte Überlappung trägt nur Eröffnung/H
   const before=await readFile(join(root,'discover/data/europe/series',rhm+'.json'),'utf8'),after=JSON.parse(await readFile(join(out,'series',rhm+'.json'),'utf8')),old=JSON.parse(before);
   assert.equal(JSON.stringify(after.points),JSON.stringify(old.points),'Schlusskurse byte-gleich');
   assert.equal(JSON.stringify(after.segments),JSON.stringify(old.segments));assert.deepEqual(after.provenance,old.provenance);
-  const c=old.points.at(-1)[1];assert.deepEqual(after.ohlc.rows,[[last,+(c*0.995).toFixed(4),+(c*1.01).toFixed(4),+(c*0.98).toFixed(4)]]);
+  // Der Ausgangsstand ist der veröffentlichte Stand: nach dem zweiten Lauf mit europe-ohlc-1 trägt er schon Tageswerte früherer Sitzungen
+ // (Lauf 51010363857: Zeile vom 18.12. neben dem Überlappungstag 21.12.). Diese bleiben unverändert; nur der Überlappungstag kommt aus der Lieferung.
+ const c=old.points.at(-1)[1],closes=new Set(old.points.map(p=>p[0])),kept=(old.ohlc?.rows||[]).filter(r=>r[0]<last&&closes.has(r[0]));
+ assert.deepEqual(after.ohlc.rows,[...kept,[last,+(c*0.995).toFixed(4),+(c*1.01).toFixed(4),+(c*0.98).toFixed(4)]].slice(-R.OHLC_POLICY.maxSessions));
  }finally{await rm(out,{recursive:true,force:true});await rm(priv,{recursive:true,force:true});}
 });
