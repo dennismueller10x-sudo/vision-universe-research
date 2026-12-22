@@ -16,7 +16,7 @@
 #     liefert Marketstack, wird sofort umgeschaltet;
 #   - incremental (woechentlich): danach die Fiscal-Titel aktualisieren (1 Credit je Titel), aus demselben Monatsdeckel
 #     wie die Lueckenfuellung. Kein Tageslauf, keine Nebenwerte.
-# Firecrawl bleibt im Free-Tarif (1.000 Credits/Monat): Geschaeftszahlen 500 + Luecken inkl. dieser Titel 300.
+# Firecrawl bleibt im Free-Tarif (1.000 Credits/Monat): Geschaeftszahlen 500 + Luecken inkl. dieser Titel 250 (seit 22.12.2026, vorher 300; Benzinga-Analysten 180, benzinga-ratings.yml).
 #
 # Marketstack zuerst (Owner 21.12.2026, mode marketstack, nur von Hand): scripts/marketstack/europe-gap-venue-fill.mjs ruft
 # die Heimatlinie fuer die Luecken im Analysefenster erneut ab und nimmt fuer den Rest den Schluss desselben Titels an
@@ -115,7 +115,7 @@ jobs:
       TICKERS: ${{ inputs.tickers }}
       SCOPE: ${{ inputs.zeitplan && 'all' || inputs.scope }}
       BUDGET: ${{ inputs.zeitplan && '100' || inputs.budget }}
-      MONTHLY_CAP: ${{ inputs.zeitplan && '300' || inputs.monthly_cap }}
+      MONTHLY_CAP: ${{ inputs.zeitplan && '250' || inputs.monthly_cap }}
       DRY_RUN: ${{ inputs.dry_run == true }}
       MAX_CREDITS: ${{ inputs.max_credits || '5000' }}
       EXTEND_TICKERS: ${{ inputs.mode == 'rueckverlaengerung' && inputs.tickers != 'SAP.DE,ALV.DE,SIE.DE,BAS.DE,DTE.DE' && inputs.tickers || '' }}
