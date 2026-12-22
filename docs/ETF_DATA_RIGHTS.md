@@ -73,6 +73,13 @@ nicht nur, ob ein Abruf technisch möglich ist, sondern ob **Anzeige (Redisplay)
    je ISIN aus dem Basisinformationsblatt/Factsheet des Anbieters, ersatzweise einzeln aus öffentlichen
    Fondsportalen nachgeschlagen; Quelle je Wert in `products/vorsorge/producer/recherche/etf-recherche.json`.
    Keine Serienabrufe gegen Fondsportale (Datenbankrecht), keine Umgehung von Sperren, nicht finanzfluss.
+   Ergänzung 22.12.2026 (Owner-Auftrag „keine Lücken“): Anbieter, die GitHub-Runner sperren, holt
+   `scripts/vorsorge/etf-ergaenzung.sh` schonend aus einer Claude-Sitzung nach; das Ergebnis (nur Kennzahlen und
+   Bestände, keine NAV-Reihen) liegt auf dem Datenzweig `data/etf-ergaenzung` und wird vom Bau feldweise
+   eingelesen. Hosts mit 403 (derzeit Vanguard, Fidelity, WisdomTree) und Zielgruppen-Sperren (UBS, L&G,
+   First Trust) werden nicht umgangen. Ohne eigene Positionsliste zeigt ein ETF die Bestände des größten
+   physischen ETF auf denselben breiten Index („indexnah“, mit Hinweis), auch über die Schwesterklasse
+   derselben Teilfonds-LEI.
 6. **ESMA FIRDS** (Finanzinstrumente-Referenzdaten, `registers.esma.europa.eu`, Datei FULINS_C): öffentlich
    und frei. Quelle des ETF-Universums der ETF-Welt (`scripts/vorsorge/ucits-universe.mjs`): ISIN, Name,
    CFI, Emittenten-LEI und die Handelsplätze (HAMN = LS Exchange/Trade Republic, MUND = gettex/Scalable,
