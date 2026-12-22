@@ -33,7 +33,8 @@ test('IN-EU · Snapshot und Datenbox für SAP, Allianz (Euro, DAX-Werte) und Nes
   assert.equal(nes.name, 'Nestlé');
 
   const html = datenBox('ALV.DE', a);
-  assert.match(html, /463,10&nbsp;€/);
+  /* Schlusskurs aus dem Snapshot statt fester Zahl: der Europa-Datenlauf aktualisiert die Kurse täglich. */
+  assert.ok(html.includes(alv.kurs.toFixed(2).replace('.', ',') + '&nbsp;€'), 'Schlusskurs Allianz in Euro');
   assert.match(html, dax ? /Gegenüber dem DAX, 12&nbsp;Monate/ : /DAX-Werte im Schnitt, 12&nbsp;Monate/);
   assert.match(html, /Mrd\.&nbsp;€/);
   assert.match(html, /Geschäftszahlen von Fiscal\.ai/);
@@ -41,7 +42,7 @@ test('IN-EU · Snapshot und Datenbox für SAP, Allianz (Euro, DAX-Werte) und Nes
   const n = datenBox('NESN.SW', a);
   /* Euro, wenn der EZB-Kurs des Schlusstags vorliegt (Datenzweig wie die Aktienseite), sonst ehrlich in CHF. */
   if (nes.waehrung === 'EUR') { assert.equal(nes.originalWaehrung, 'CHF'); assert.match(n, /&nbsp;€/); assert.match(n, /umgerechnet aus CHF \(EZB-Referenzkurs je Tag\)/); }
-  else { assert.match(n, /85,09&nbsp;CHF/); assert.match(n, /Umrechnung in Euro derzeit nicht möglich/); }
+  else { assert.ok(n.includes(nes.kurs.toFixed(2).replace('.', ',') + '&nbsp;CHF'), 'Schlusskurs Nestlé in CHF'); assert.match(n, /Umrechnung in Euro derzeit nicht möglich/); }
   /* Ohne Geschäftszahlen schreibt die Datenbox ehrlich, was fehlt. Nicht an einem Datenstand festgemacht (bis 22.12.2026 Nestlé;
      der Fiscal-Lauf 51009159145 hat Nestlé nachgefüllt): dieselbe Nestlé-Zeile mit geleerten Geschäftszahlen. */
   const ohne = { ...nes, umsatzTTM: null, kgv: null, kuv: null, wachstum: null };
