@@ -59,7 +59,7 @@
   var DLIST = {}; D.lists.forEach(function (l) { DLIST[l.id] = l; });
   var LIDS = Object.keys(LISTN).filter(function (id) { return DLIST[id]; });
   var SECS = Object.keys(D.sectors).filter(function (k) { return k !== 'other'; });
-  var WO = [['all', 'Alle US-Aktien', 'dem ganzen US-Markt'], ['SP500', 'S&P 500', 'dem S&P 500'], ['NDX', 'Nasdaq-100', 'dem Nasdaq-100'], ['DJIA', 'Dow Jones', 'dem Dow Jones'], ['wl', 'Meine Watchlist', 'meiner Watchlist']];
+  var WO = [['all', 'Alle Aktien', 'dem ganzen Markt'], ['us', 'Alle US-Aktien', 'dem US-Markt'], ['SP500', 'S&P 500', 'dem S&P 500'], ['NDX', 'Nasdaq-100', 'dem Nasdaq-100'], ['DJIA', 'Dow Jones', 'dem Dow Jones'], ['wl', 'Meine Watchlist', 'meiner Watchlist']];
   var WO_M = WO.length;
   SECS.forEach(function (k) { WO.push(['sec:' + k, D.sectors[k], 'dem Sektor ' + D.sectors[k]]); });
   var WO_S = WO.length;
@@ -140,8 +140,8 @@
   var KURS = ['perf1m', 'perf1w', 'perfYtd', 'perf1y', 'dist52wH', 'mcap'];
   var DAILY = [
     ['Nasdaq-100', 'KGV deutlich gesunken', 'Welche Nasdaq-100-Aktien haben heute ein deutlich niedrigeres KGV als vor einem Jahr?', mk('Nasdaq-100: KGV deutlich gesunken', 'NDX', { dpe: 2 }, 'zeit')],
-    ['Alle US-Aktien', 'Wachstum mit Marge', 'Wer wächst zweistellig und verdient dabei richtig Geld?', mk('Wachstum mit Marge', 'all', { rev: 1, mar: 2, big: 0 }, 'wachstum')],
-    ['Alle US-Aktien', 'Große Namen unter dem Hoch', 'Welche großen Unternehmen stehen weit unter ihrem Hoch?', mk('Große Namen unter dem Hoch', 'all', { big: 1, lo: 1 }, 'kurs')],
+    ['Alle Aktien', 'Wachstum mit Marge', 'Wer wächst zweistellig und verdient dabei richtig Geld?', mk('Wachstum mit Marge', 'all', { rev: 1, mar: 2, big: 0 }, 'wachstum')],
+    ['Alle Aktien', 'Große Namen unter dem Hoch', 'Welche großen Unternehmen stehen weit unter ihrem Hoch?', mk('Große Namen unter dem Hoch', 'all', { big: 1, lo: 1 }, 'kurs')],
     ['S&P 500', 'Qualität, niedriges KGV', 'Welche S&P-500-Aktien haben hohe Qualität und ein niedriges KGV?', mk('S&P 500: Qualität, niedriges KGV', 'SP500', { qq: 0, pe: 1 }, 'qualitaet')]
   ];
   var POP = [lst('fallen-angels'), lst('new-52-week-highs'), mk('Profitables Wachstum', 'all', { rev: 1, mar: 1, big: 0 }, 'wachstum', 50),
@@ -282,15 +282,15 @@
         return '<div class="pod"><span class="nr">' + (n + 1) + '</span><a class="tile tap" href="' + href(i) + '">' + logo(i) + '<div class="nm">' + esc(C.n[i]) + '</div><div class="c">' + spark(i, 100, 36, { fill: .3 }) + '</div>' + val(sf, C[sf][i], i) + '</a></div>';
       }).join('') + '</div>';
       h += '<div class="st3 mt16"><div class="tile"><div class="num">' + rows.length + '</div><div class="xs">im Report' + (all.length > rows.length ? ' von ' + all.length : '') + '</div></div>' + cols.filter(function (k) { return k !== 'mcap'; }).slice(0, 2).map(function (k) {
-        return '<div class="tile"><div class="num">' + V.fmt(k, median(rows.map(function (i) { return C[k][i]; }))).replace(' %', '&#8239;%') + '</div><div class="xs mut">Median ' + esc(F[k].l) + '</div></div>';
+        return '<div class="tile"><div class="num">' + V.fmt(k, median(rows.map(function (i) { return V.val ? V.val(k, i) : C[k][i]; }))).replace(' %', '&#8239;%') + '</div><div class="xs mut">Median ' + esc(F[k].l) + '</div></div>';
       }).join('') + '</div>';
       h += '<div class="sh"><h2>Rangliste</h2><span>Blickwinkel</span></div><div class="tabs2" style="padding-top:0">' + Object.keys(BW).map(function (k) { return '<button class="tab' + (k === bw ? ' on' : '') + '" data-bw="' + k + '">' + BW[k][0] + '</button>'; }).join('') + '</div>';
-      var mx = Math.max.apply(null, rows.map(function (i) { return Math.abs(C[sf][i] || 0); })) || 1, sub = cols.filter(function (k) { return k !== sf; }).slice(0, 2);
+      var vv = function (i) { return (V.val ? V.val(sf, i) : C[sf][i]) || 0; }, mx = Math.max.apply(null, rows.map(function (i) { return Math.abs(vv(i)); })) || 1, sub = cols.filter(function (k) { return k !== sf; }).slice(0, 2);
       h += '<div class="px"><div class="tile rk">' + rows.map(function (i, n) {
         var v = C[sf][i];
-        return '<a class="rr" href="' + href(i) + '"><span class="no">' + (n + 1) + '</span>' + logo(i, 's') + '<span class="f1"><span class="nm" style="display:block">' + esc(C.n[i]) + '</span>' + (C.was[i] ? '<span class="sub wa" style="display:block">' + esc(C.was[i]) + '</span>' : '') + '<span class="sub" style="display:block">' + sub.map(function (k) { return esc(F[k].l) + ' ' + V.fmt(k, C[k][i], i); }).join(' · ') + '</span><span class="mb"><i class="' + (v < 0 ? 'neg' : '') + '" style="width:' + (v == null ? 0 : Math.max(3, Math.abs(v) / mx * 100)).toFixed(1) + '%"></i></span></span><span class="c">' + spark(i, 46, 26, { sw: 1.6, color: '#fff' }) + '</span>' + val(sf, v, i) + '</a>';
+        return '<a class="rr" href="' + href(i) + '"><span class="no">' + (n + 1) + '</span>' + logo(i, 's') + '<span class="f1"><span class="nm" style="display:block">' + esc(C.n[i]) + '</span>' + (C.was[i] ? '<span class="sub wa" style="display:block">' + esc(C.was[i]) + '</span>' : '') + '<span class="sub" style="display:block">' + sub.map(function (k) { return esc(F[k].l) + ' ' + V.fmt(k, C[k][i], i); }).join(' · ') + '</span><span class="mb"><i class="' + (v < 0 ? 'neg' : '') + '" style="width:' + (v == null ? 0 : Math.max(3, Math.abs(vv(i)) / mx * 100)).toFixed(1) + '%"></i></span></span><span class="c">' + spark(i, 46, 26, { sw: 1.6, color: '#fff' }) + '</span>' + val(sf, v, i) + '</a>';
       }).join('') + '</div></div>';
-      var sec = {}; rows.forEach(function (i) { var s = V.secName(i) || 'Sonstige'; sec[s] = (sec[s] || 0) + 1; });
+      var sec = {}; rows.forEach(function (i) { var s = (V.grpName || V.secName)(i) || 'Sonstige'; sec[s] = (sec[s] || 0) + 1; });
       var sl = Object.keys(sec).sort(function (a, b) { return sec[b] - sec[a]; }), top = sl.slice(0, 4), rest = sl.slice(4).reduce(function (a, s) { return a + sec[s]; }, 0), col = ['#c8f531', '#ffffff', '#8f959d', '#5d636b', '#2f3134'];
       var parts = top.map(function (s) { return [s, sec[s]]; }); if (rest) parts.push(['Weitere', rest]);
       h += '<div class="sh"><h2>' + (V.region() === 'EUROPE' ? 'Börsenländer' : 'Sektoren') + '</h2><span>' + sl.length + ' im Report</span></div><div class="px"><div class="tile"><div class="secb">' + parts.map(function (p, k) { return '<i style="flex:' + p[1] + ';background:' + col[k] + '"></i>'; }).join('') + '</div><div class="secl">' + parts.map(function (p, k) { return '<span><i style="background:' + col[k] + '"></i>' + esc(p[0]) + ' ' + p[1] + '</span>'; }).join('') + '</div></div></div>';

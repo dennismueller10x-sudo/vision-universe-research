@@ -51,7 +51,7 @@
     LISTING_INACTIVE: "Listing nicht aktiv (delistet oder ersetzt)", NOT_COVERED: "Keine Abdeckung",
     LISTING_AMBIGUOUS: "Listing nicht eindeutig", CURRENCY_MISMATCH: "Währung passt nicht zum Listing",
     COMPOSITE_WITHHELD: "Gesamtscore nicht freigegeben", STALE: "Datenstand veraltet",
-    EUROPE_NOT_COVERED: "Für europäische Aktien noch nicht verfügbar",
+    EUROPE_NOT_COVERED: "Keine Abdeckung",
     IDENTITY_QUARANTINED: "Unter diesem Kürzel handelt heute ein anderes Wertpapier; die frühere Zuordnung ist gesperrt, bis die Identität geklärt ist."
   };
 

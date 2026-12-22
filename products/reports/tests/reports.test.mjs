@@ -179,7 +179,8 @@ test('RP-7 · Europa: eigener Block, US unverändert, Euro je Zeile, Region und 
     escape, unescape, encodeURIComponent, decodeURIComponent, getComputedStyle: () => ({}), console });
   for (const f of ['quant/engines/fx/currency-registry.js', 'quant/engines/fx/money-format.js', 'reports/core.js']) vm.runInContext(read(f), ctx);
   const V = win.VUR, base = { t: 'T', sub: '', c: ['pe'], s: ['pe', 1], n: 25, k: ['cover'] };
-  assert.deepEqual(Array.from(V.run({ ...base, b: 'all', f: [] }).all, (i) => V.C.s[i]).sort(), ['AAPL', 'NVDA', 'ZZZQ'], 'Alle US-Aktien bleibt US');
+  assert.deepEqual(Array.from(V.run({ ...base, b: 'us', f: [] }).all, (i) => V.C.s[i]).sort(), ['AAPL', 'NVDA', 'ZZZQ'], 'Alle US-Aktien bleibt US');
+  assert.equal(V.run({ ...base, b: 'all', f: [] }).all.length, 16, 'Alle Aktien: US und Europa gemischt');
   assert.equal(V.run({ ...base, b: 'eu', f: [] }).all.length, 13);
   const dax = V.run({ ...base, b: 'DAX', f: [['pe', 'lte', 15]] });
   assert.deepEqual(Array.from(dax.all, (i) => V.C.s[i]), ['AAA.DE'], 'Rezept „DAX-Werte mit KGV unter 15“');
@@ -208,6 +209,60 @@ test('RP-7 · Europa: eigener Block, US unverändert, Euro je Zeile, Region und 
   assert.ok(!fx2.some((t) => /Median der Mitglieder/.test(t)), 'kein Median, wenn der EXS1-Wert vorliegt');
   assert.ok(fx.some((t) => /europäischen Aktien im Datenstand/.test(t)), 'Vergleich innerhalb der Region');
   const core_ = read('reports/core.js');
-  assert.ok(/noch keine Quant-Faktoren/.test(core_) && /EZB-Referenzkursen/.test(core_) && /Fiscal\.ai/.test(core_), 'Methodik nennt Quelle, Umrechnung und Lücken');
+  assert.ok(!/noch keine Quant-Faktoren|europäischen Universum/.test(core_) && /EZB-Referenzkursen/.test(core_) && /Fiscal\.ai/.test(core_), 'Methodik nennt Quelle, Umrechnung und Lücken');
   assert.match(read('reports/app.js'), /DAX-Werte mit KGV unter 15/, 'fertiger Europa-Report');
+});
+
+/* Europa (Owner 21.12.2026): Quant-Faktoren, RSI, Woche, laufendes Jahr, relative Stärke gegen den DAX und Sektor aus dem
+   Screener-Erzeuger (build-europe.mjs, products/screener/producer/europe-product-columns.mjs); fehlt ein Wert, bleibt er null. */
+test('RP-8 · Europa: Quant, RSI, relative Stärke und Sektor werden durchgereicht, nichts erfunden', () => {
+  const base = { ticker: 'SAP.DE', name: 'SAP SE', exchange: 'Xetra', exchangeCountry: 'DE', currency: 'EUR', indexes: ['DAX'], price: 187.2, r1y: -10 };
+  const eu = { asOf: '2026-12-18', rows: [
+    { ...base, securityId: 'ref_SAP_DE_XETR', quant: { fQuality: 54.29, fGrowth: 70.17, fMomentum: 59.24, fValue: 29.92, fProfitability: 76.64, fRevisions: null, fRisk: 21.91, fAvail: 6 },
+      tech: { rsi14: 45.78, perf1w: 0.0223, perfYtd: -0.1015 }, rsPct: 60.65, sector: null },
+    { ...base, ticker: 'ALV.DE', securityId: 'ref_ALV_DE_XETR', quant: null, tech: { rsi14: null }, rsPct: null, sector: 'fin' }] };
+  const out = buildReportData({ root, uni: universe(), consumerDir: join(tmpdir(), 'vu-rp-keine-sec-daten'), europe: eu }).europe.cols;
+  assert.deepEqual([out.fQuality[0], out.fMomentum[0], out.fRisk[0], out.rsi14[0], out.rsPct[0], out.perf1w[0], out.perfYtd[0], out.sec[0]], [54.29, 59.24, 21.91, 45.78, 60.65, 0.0223, -0.1015, null]);
+  assert.deepEqual([out.fQuality[1], out.rsi14[1], out.rsPct[1], out.sec[1]], [null, null, null, 'fin']);
+});
+
+/* Owner 21.12.2026: Europa wie neu aufgenommene US-Aktien. „Alle Aktien“, Sektoren und Watchlist rechnen gemischt; Beträge
+   europäischer Zeilen werden für Grenzen, Sortierung und Mediane mit dem einen EZB-Kurs (currency.compare) in US-Dollar verglichen,
+   angezeigt bleiben sie in Euro. Ohne Vergleichskurs nehmen sie an Beträgen nicht teil. */
+test('RP-9 · Gemischt: eine Basis für Beträge, Anzeige je Zeile, Sektor über beide Regionen, Watchlist mit Europa', () => {
+  const row = (t, mcap, x = {}) => ({ securityId: 'ref_' + t.replace('.', '_') + '_TEST', ticker: t, name: 'Firma ' + t, exchange: 'Xetra', exchangeCountry: 'DE', currency: 'EUR', indexes: [],
+    price: 50, r1y: 10, fund: { mcap, pe: 10 }, reportingCurrency: 'EUR', fundamentalsAsOf: '2026-12-19', ...x });
+  const rows = [row('GRO.DE', 3e12, { sector: 'tech' }), row('MID.DE', 2.75e11), row('SML.DE', 2.6e8)];
+  const eu = (cmp) => ({ asOf: '2026-12-18', rows, currency: { fxSource: 'EZB', ...(cmp ? { compare: { currency: 'USD', perUnit: { EUR: 1.1 }, asOf: '2026-12-18', source: 'ecb' } } : {}) } });
+  const built = buildReportData({ root, uni: universe(), consumerDir: join(tmpdir(), 'vu-rp-keine-sec-daten'), europe: eu(true) });
+  const { europe: E, ...us } = built;
+  assert.equal(JSON.stringify(us), JSON.stringify(data), 'US-Teil des Datenstands unverändert');
+  assert.deepEqual(E.compare, { currency: 'USD', perUnit: { EUR: 1.1 }, asOf: '2026-12-18', source: 'ecb' });
+  assert.equal(E.universe.minMcap, Math.round(3e8 / 1.1), 'Mindestgröße 300 Mio. $ in Euro umgerechnet');
+  assert.deepEqual(E.cols.s, ['GRO.DE', 'MID.DE'], '260 Mio. € sind unter 300 Mio. $ und fallen heraus');
+  const load = (doc, st = {}) => {
+    const win = { VU_REPORT_DATA: JSON.parse(JSON.stringify(doc)), addEventListener() {}, localStorage: { getItem: (k) => (k in st ? st[k] : null), setItem() {} } };
+    const ctx = vm.createContext({ window: win, localStorage: win.localStorage, document: { querySelector: () => null }, btoa: (x) => Buffer.from(x, 'binary').toString('base64'), atob: (x) => Buffer.from(x, 'base64').toString('binary'),
+      escape, unescape, encodeURIComponent, decodeURIComponent, getComputedStyle: () => ({}), console });
+    for (const f of ['quant/engines/fx/currency-registry.js', 'quant/engines/fx/money-format.js', 'reports/core.js']) vm.runInContext(read(f), ctx);
+    return win.VUR;
+  };
+  const V = load(built, { 'vu-discover-watchlist-v1': JSON.stringify(['AAPL']), 'vu.core.europe.watchlist.v1': JSON.stringify({ securityIds: ['ref_MID_DE_TEST', 'ref_FEHLT'] }) });
+  const base = { t: 'T', sub: '', c: ['mcap'], s: ['mcap', -1], n: 25, k: ['cover'] }, sym = (r) => Array.from(r.all, (i) => V.C.s[i]);
+  assert.deepEqual(sym(V.run({ ...base, b: 'all', f: [] })), ['GRO.DE', 'NVDA', 'AAPL', 'MID.DE', 'ZZZQ'], 'Sortierung nach Börsenwert in einer Basis: 3 Bio. € = 3,3 Bio. $');
+  assert.deepEqual(sym(V.run({ ...base, b: 'all', f: [['mcap', 'gte', 3000]] })), ['GRO.DE', 'NVDA'], 'Grenze in Dollar, Europa umgerechnet');
+  assert.deepEqual(sym(V.run({ ...base, b: 'all', f: [['mcap', 'gte', 300], ['mcap', 'lte', 2950]] })), ['AAPL', 'MID.DE'], '275 Mrd. € = 302,5 Mrd. $');
+  assert.deepEqual(sym(V.run({ ...base, b: 'us', f: [] })), ['NVDA', 'AAPL', 'ZZZQ'], 'Alle US-Aktien als Option');
+  assert.deepEqual(sym(V.run({ ...base, b: 'eu', f: [['mcap', 'gte', 2800]] })), ['GRO.DE'], 'Europa-Reiter rechnet weiter in Euro');
+  assert.deepEqual(sym(V.run({ ...base, b: 'sec:tech', f: [] })), ['GRO.DE'], 'Sektor über beide Regionen');
+  assert.deepEqual(sym(V.run({ ...base, b: 'wl', f: [] })), ['AAPL', 'MID.DE'], 'Watchlist mit europäischen Titeln');
+  const g = V.C.s.indexOf('GRO.DE');
+  assert.match(V.fmt('mcap', V.C.mcap[g], g), /Bio\. €$/, 'Anzeige in Euro');
+  assert.match(V.ruleText({ ...base, b: 'all', f: [['mcap', 'gte', 10]] }), /^Alle Aktien · Börsenwert ab 10 Mrd\. \$/, 'Grenzen in der gemeinsamen Basis');
+  V.run({ ...base, b: 'all', f: [] });
+  assert.equal(V.val('mcap', g), 3e12 * 1.1); assert.equal(V.val('pe', g), 10, 'Quoten bleiben unverändert');
+  assert.equal(V.grpName(g), V.D.sectors.tech || '', 'gemischt nach Sektor, nicht nach Land'); assert.notEqual(V.grpName(g), 'Deutschland');
+  const V0 = load(buildReportData({ root, uni: universe(), consumerDir: join(tmpdir(), 'vu-rp-keine-sec-daten'), europe: eu(false) }));
+  assert.deepEqual(Array.from(V0.run({ ...base, b: 'all', f: [['mcap', 'gte', 1]] }).all, (i) => V0.C.s[i]), ['NVDA', 'AAPL', 'ZZZQ'], 'ohne Vergleichskurs keine Beträge für Europa');
+  assert.match(read('reports/core.js'), /EZB-Referenzkurs vom/, 'Methodik nennt den Vergleichskurs');
 });

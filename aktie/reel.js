@@ -149,7 +149,8 @@
     }, icon = function (v, path) { if (!ICONS[v]) e.push(path + ": unbekanntes Icon „" + v + "“"); };
     if (!c || typeof c !== "object") return ["kein Objekt"];
     if (c.schema !== SCHEMA) e.push("schema: erwartet " + SCHEMA);
-    if (!/^[A-Z0-9][A-Z0-9-]{0,11}$/.test(c.ticker || "")) e.push("ticker: ungültig");
+    /* Europa (21.12.2026): Kürzel mit Börsensuffix wie in Insights und der Watchlist (SAP.DE, AIR.PA); Dateien unter reel-content/europa/. */
+    if (!/^[A-Z0-9][A-Z0-9-]{0,11}(\.[A-Z]{1,3})?$/.test(c.ticker || "")) e.push("ticker: ungültig");
     if (!/^\d{4}-\d{2}-\d{2}$/.test(c.stand || "")) e.push("stand: Datum JJJJ-MM-TT fehlt");
     // Datenstand (Owner 09.12.2026): Periodenende des jüngsten berücksichtigten Berichts (10-Q/10-K), nicht nach dem Stand.
     if (c.datenstand !== undefined && (!/^\d{4}-\d{2}-\d{2}$/.test(c.datenstand) || c.datenstand > (c.stand || ""))) e.push("datenstand: Datum JJJJ-MM-TT, nicht nach dem Stand");

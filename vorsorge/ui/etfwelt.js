@@ -41,6 +41,8 @@
     if (!listeP) listeP = get("liste.json").then(function (L) {
       var rows = L.rows.map(function (r) { var o = {}; L.fields.forEach(function (k, i) { o[k] = r[i]; }); if (o.s == null && o.sx != null) { o.s = o.sx; o.sEst = o.sq || "kurs"; } return o; });
       var by = {}; rows.forEach(function (r) { by[r.i] = r; });
+      // Nur vollstaendige ETFs zeigen (Owner 21.12.2026); "by" behaelt alle, damit gespeicherte Mixe und Links nicht brechen.
+      if (L.fields.indexOf("vz") >= 0) rows = rows.filter(function (r) { return r.vz === 1; });
       return { meta: L, rows: rows, by: by };
     });
     return listeP;
