@@ -10,17 +10,17 @@ on:
         required: true
         default: "150"
       modus:
-        description: "stichprobe (Test 1, gemischte Maerkte), deutschland (Test 2, alle XETR-Titel), schema (Kennzahl-Definitionen, 10 Credits) plausibel (Schlusskurse neu aufgenommener oder genannter Titel gegen Fiscal, 1 Credit je Titel) oder schluessel (kennt Fiscal diese companyKeys? 1 Credit je Schluessel, hoechstens 20)"
+        description: "stichprobe (Test 1, gemischte Maerkte), deutschland (Test 2, alle XETR-Titel), schema (Kennzahl-Definitionen, 10 Credits) plausibel (Schlusskurse neu aufgenommener oder genannter Titel gegen Fiscal, 1 Credit je Titel), insider (Insider-Geschaefte je companyKey, 15 Credits je Titel, nur Zaehlungen) oder schluessel (kennt Fiscal diese companyKeys? 1 Credit je Schluessel, hoechstens 20)"
         required: true
         default: stichprobe
         type: choice
-        options: [stichprobe, deutschland, schema, plausibel, schluessel]
+        options: [stichprobe, deutschland, schema, plausibel, schluessel, insider]
       tickers:
         description: "Nur bei plausibel: Ticker mit Komma; leer = alle neu aufgenommenen Titel (manifest.universe.admitted)"
         required: false
         default: ''
       keys:
-        description: "Nur bei schluessel: companyKeys mit optionaler ISIN, z. B. XETR_SHA0:DE000SHA0100,XETR_TKMS"
+        description: "Nur bei schluessel: companyKeys mit optionaler ISIN, z. B. XETR_SHA0:DE000SHA0100,XETR_TKMS; bei insider: companyKeys (leer = SAP, SIE, RHM, ADS, DBK)"
         required: false
         default: ''
 
@@ -60,6 +60,8 @@ jobs:
                     cat "$RUNNER_TEMP/fiscal/summary.md" >> "$GITHUB_STEP_SUMMARY"; exit 0 ;;
             plausibel) node scripts/firecrawl/europe-plausibility.mjs --out="$RUNNER_TEMP/plausi" --budget="$BUDGET" ${TICKERS:+--tickers="$TICKERS"}
                     cat "$RUNNER_TEMP/plausi/summary.md" >> "$GITHUB_STEP_SUMMARY"; exit 0 ;;
+            insider) node scripts/firecrawl/fiscal-insider-probe.mjs --out="$RUNNER_TEMP/insider" --budget="$BUDGET" ${COMPANY_IDS:+--keys="$COMPANY_IDS"}
+                    cat "$RUNNER_TEMP/insider/summary.md" >> "$GITHUB_STEP_SUMMARY"; exit 0 ;;
             schluessel) node scripts/firecrawl/fiscal-key-probe.mjs --out="$RUNNER_TEMP/probe" --budget="$BUDGET" --keys="$COMPANY_IDS"
                     cat "$RUNNER_TEMP/probe/summary.md" >> "$GITHUB_STEP_SUMMARY"; exit 0 ;;
             *) script=scripts/firecrawl/fiscal-sample-test.mjs ;;
