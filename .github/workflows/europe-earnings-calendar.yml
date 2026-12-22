@@ -1,0 +1,106 @@
+# Quartalstermine Europa - Erzeuger scripts/firecrawl/europe-earnings-calendar.mjs, Datenart europeEarningsCalendar
+# (core/registry/domains.json), Ausgabe discover/data/europe/termine.json.
+# schaetzung: 0 Credits, aus den vorhandenen Geschaeftszahlen (Vorjahr + 1 Jahr). abruf: Fiscal-Terminkalender
+# (Firecrawl Alexandria events/calendar, 15 Credits je Seite, nach Land), mit Laufbudget, Monatsdeckel und
+# Guthaben-Untergrenze 1.000 vor jedem Credit. Lizenz core/rights/fiscal-display.json (EARNINGS_CALENDAR): nur Datum,
+# Periode, Status und Quelle werden committet; kein Actions-Artefakt (oeffentliches Repository).
+# Kein Zeitplan: von Hand gestartet (laufender Bedarf: DE, GB, FR fuer 6 Wochen einmal im Monat, ~90 Credits).
+name: Europa-Quartalstermine (Fiscal.ai)
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'schaetzung (0 Credits, nur aus Geschaeftszahlen) oder abruf (Fiscal-Terminkalender)'
+        type: choice
+        options: [schaetzung, abruf]
+        default: schaetzung
+      budget:
+        description: 'Credit-Obergrenze dieses Laufs (1-600, 15 je Seite)'
+        type: string
+        default: '90'
+      monthly_cap:
+        description: 'Credit-Deckel je Kalendermonat (Summe aller Laeufe, termine.json creditsByMonth)'
+        type: string
+        default: '90'
+      countries:
+        description: 'Laender (ISO-2, Komma); leer = alle Laender des Europa-Katalogs'
+        type: string
+        default: 'DE,GB,FR'
+      days:
+        description: 'Zeitfenster ab heute in Tagen (7-200)'
+        type: string
+        default: '45'
+      dry_run:
+        description: 'Nur Plan, kein Abruf, kein Commit'
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: europe-earnings-calendar-${{ github.ref_name }}
+  cancel-in-progress: false
+jobs:
+  termine:
+    if: github.repository == 'dennismueller10x-sudo/vision-universe-research'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      MODE: ${{ inputs.mode }}
+      BUDGET: ${{ inputs.budget }}
+      MONTHLY_CAP: ${{ inputs.monthly_cap }}
+      COUNTRIES: ${{ inputs.countries }}
+      DAYS: ${{ inputs.days }}
+      DRY_RUN: ${{ inputs.dry_run == true }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Tests
+        run: node --test scripts/firecrawl/tests/europe-earnings-calendar.test.mjs scripts/firecrawl/tests/fiscal-insider-probe.test.mjs
+      - name: Plan
+        run: node scripts/firecrawl/europe-earnings-calendar.mjs --dry-run --mode="$MODE" --budget="$BUDGET" --monthly-cap="$MONTHLY_CAP" --days="$DAYS" ${COUNTRIES:+--countries="$COUNTRIES"}
+      # Guthaben vor dem Abruf (0 Credits): Laufbudget plus Untergrenze 1.000 muss gedeckt sein, sonst kein Abruf
+      # (Owner 21.12.2026: nur aus dem vorhandenen Guthaben, nie nachbuchen oder ueberziehen). Das Skript prueft die
+      # Untergrenze zusaetzlich vor jeder Seite.
+      - name: Firecrawl-Guthaben vor dem Abruf
+        if: env.DRY_RUN != 'true' && env.MODE == 'abruf'
+        env:
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "${FIRECRAWL_API_KEY:-}" ]; then echo "::error::FIRECRAWL_API_KEY secret is not configured"; exit 1; fi
+          node scripts/firecrawl/credit-balance.mjs --need="$((BUDGET + 1000))"
+      - name: Termine
+        id: lauf
+        if: env.DRY_RUN != 'true'
+        env:
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+        run: |
+          set -euo pipefail
+          node scripts/firecrawl/europe-earnings-calendar.mjs --mode="$MODE" --budget="$BUDGET" --monthly-cap="$MONTHLY_CAP" --days="$DAYS" ${COUNTRIES:+--countries="$COUNTRIES"} --report="$RUNNER_TEMP/termine.md"
+          cat "$RUNNER_TEMP/termine.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Firecrawl-Guthaben nach dem Abruf
+        if: always() && env.DRY_RUN != 'true' && env.MODE == 'abruf'
+        continue-on-error: true
+        env:
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+        run: node scripts/firecrawl/credit-balance.mjs
+      - name: Commit der Termine
+        if: steps.lauf.outcome == 'success' && github.ref == 'refs/heads/main'
+        # Die Datei dieses Laufs gewinnt (eigene Anbieter-Termine); danach rechnet die Schaetzung (0 Credits) gegen die
+        # zusammengefuehrten Geschaeftszahlen neu (Vertrag RB).
+        env:
+          PUSH_OWNED_PATHS: "discover/data/europe/termine.json"
+          PUSH_REGENERATE_PATHS: "discover/data/europe/termine.json"
+          PUSH_REGENERATE: "node scripts/firecrawl/europe-earnings-calendar.mjs --mode=schaetzung"
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add discover/data/europe/termine.json
+          if git diff --cached --quiet; then echo "Keine Aenderung"; exit 0; fi
+          git commit -m "Europa-Quartalstermine: ${MODE} (Lauf ${GITHUB_RUN_ID})"
+          scripts/ci/push-with-retry.sh "${GITHUB_REF_NAME}"

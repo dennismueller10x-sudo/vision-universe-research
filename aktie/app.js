@@ -409,6 +409,7 @@
     var d = st.src.detail || {}, idx = (d.indexMemberships || []).map(function (x) { return x.shortLabel || x.indexName; }).filter(Boolean);
     var themes = (d.themes || []).filter(function (t) { return t && t.title && t.rowId; }).map(function (t) { return '<a class="ak-an-theme k-tap" href="/discover/#/c/US_REAL/' + encodeURIComponent(t.rowId) + '">' + esc(titleCase(t.title)) + "</a>"; }).join("");
     var rows = anRow("Branche", esc([v.sector, v.industry].filter(Boolean).join(" · "))) + anRow("Börse", esc(d.exchange || "")) + anRow("Indizes", esc(idx.join(" · "))) +
+      anRow("Nächste Zahlen", d.nextReport && d.nextReport.text ? esc(d.nextReport.text) : "") +
       anRow("Themen", themes ? '<span class="ak-an-themes">' + themes + "</span>" : "");
     return rows ? '<dl class="ak-an-box k-px">' + rows + "</dl>" : "";
   }
