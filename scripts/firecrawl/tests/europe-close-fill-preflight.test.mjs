@@ -1,7 +1,7 @@
 // Vorpruefung der Lueckenfuellung ohne Anbieter (Regression zu Lauf 50644541690: 277 Credits, dann
 // BLOCKED_SHARE_LIMIT_EXCEEDED:125>37, weil die Fenster den neuen Kalender-Hash banden, die Nachweise den alten).
 // Veroeffentlichung nur im Speicher veraendert; kein Fiscal-Aufruf (call zaehlt nur); Ausgaben in Temp-Verzeichnisse.
-import test from "node:test";
+import test, { after } from "node:test";
 import assert from "node:assert/strict";
 import { mkdtemp, rm, cp, readFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -11,12 +11,16 @@ import {
   calendarBinding, titleBlocker, probePlan, preflight, mergeFill, selectTitles, run, recordFailedRun, UNRECORDED_FAILED_RUNS,
 } from "../europe-close-fill.mjs";
 import { loadBaseline, micCalendar, CALENDAR_SOURCE_SHA256 } from "../../marketstack/europe-discover-refresh.mjs";
+import { mountEuropeBeforeExtension } from "./fixtures/europe-before-extension/mount.mjs";
 
 const require = createRequire(import.meta.url);
 const Admission = require("../../../core/europe-discover-eligibility.js");
 const ROOT = new URL("../../../", import.meta.url).pathname;
 const OLD = "0".repeat(63) + "1";
 let published; const base = async () => published ??= await loadBaseline(ROOT);
+// Zaehlerstaende (creditsByMonth, runs, recordedFailedRuns) aus dem eingefrorenen Stand vor der Rueckverlaengerung (fixtures/europe-before-extension).
+const FROZEN = mountEuropeBeforeExtension(); after(FROZEN.cleanup);
+let frozenBase; const frozen = async () => frozenBase ??= await loadBaseline(ROOT, FROZEN.dir);
 const nowOf = (b) => new Date(Date.parse(b.manifest.generatedAt) + 60000).toISOString();
 
 /** Lage wie am 20.12.: die Regeln haben einen neuen Hash, Kalendereintraege und Nachweise tragen noch den alten. */
@@ -85,12 +89,12 @@ test("Vorpruefung: nicht gebundene Titel ohne Credit uebersprungen, gescheiterte
 });
 
 test("Monatsdeckel: Credits gescheiterter Laeufe zaehlen (Nachtrag 50644541690, --ledger-out/--record-failed)", async () => {
-  const b = await base(), now = nowOf(b), tmp = await mkdtemp(join(tmpdir(), "eu-fill-ledger-"));
+  const b = await frozen(), now = nowOf(b), tmp = await mkdtemp(join(tmpdir(), "eu-fill-ledger-"));
   try {
     const f = UNRECORDED_FAILED_RUNS.find((x) => x.runId === "50644541690");
     assert.equal(f.credits, 277);
     const before = b.manifest.fill?.creditsByMonth?.["2026-12"] || 0;
-    const dry = await run({ root: ROOT, out: join(ROOT, "discover/data/europe"), baseline: b, call: async () => ({}), ledger: { budget: 1, used: 0, calls: 0, fatal: null }, mode: "sample", tickers: ["SAP.DE"], now: "2026-12-21T22:30:00Z", monthlyCap: 10000, dryRun: true });
+    const dry = await run({ root: ROOT, out: FROZEN.dir, baseline: b, call: async () => ({}), ledger: { budget: 1, used: 0, calls: 0, fatal: null }, mode: "sample", tickers: ["SAP.DE"], now: "2026-12-21T22:30:00Z", monthlyCap: 10000, dryRun: true });
     // Gemeinsamer Monatsdeckel mit dem Fiscal-Preisweg (manifest.fiscalSource.creditsByMonth).
     const fiscalSpent = b.manifest.fiscalSource?.creditsByMonth?.["2026-12"] || 0;
     const open = UNRECORDED_FAILED_RUNS.filter((x) => x.at.startsWith("2026-12") && !(b.manifest.fill?.recordedFailedRuns || []).includes(x.runId)).reduce((n, x) => n + x.credits, 0);
@@ -101,12 +105,12 @@ test("Monatsdeckel: Credits gescheiterter Laeufe zaehlen (Nachtrag 50644541690, 
       (e) => e.ledger.credits === 1 && e.ledger.failure === "SIMULATED_CRASH");
     // Nachtrag nur ueber den Erzeuger, nur im Manifest, je Lauf einmal.
     const out = join(tmp, "discover/data/europe");
-    await cp(join(ROOT, "discover/data/europe"), out, { recursive: true });
+    await cp(FROZEN.dir, out, { recursive: true });
     const r = await recordFailedRun({ root: ROOT, out, entry: { runId: "123", at: "2026-12-22T10:00:00Z", mode: "incremental", credits: 42, failure: "X" } });
     assert.equal(r.recorded, true);
     const m = JSON.parse(await readFile(join(out, "manifest.json"), "utf8"));
     assert.equal(m.fill.creditsByMonth["2026-12"], (b.manifest.fill?.creditsByMonth?.["2026-12"] || 0) + 42);
-    assert.ok(m.fill.recordedFailedRuns.includes("123")); assert.equal(m.fill.runs.at(-1).failure, "X");
+    assert.ok(m.fill.recordedFailedRuns.includes("123")); assert.equal(m.fill.runs.find((x) => x.runId === "123").failure, "X", "nach Zeit einsortiert, nicht zwingend der letzte");
     assert.equal((await recordFailedRun({ root: ROOT, out, entry: { runId: "123", at: "2026-12-22T10:00:00Z", credits: 42 } })).recorded, false, "idempotent");
     const again = await loadBaseline(ROOT, out);
     assert.deepEqual(again.catalog, b.catalog, "only manifest.fill changes");

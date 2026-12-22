@@ -22,7 +22,7 @@
      - Anteilsklassen ohne eigene Anbieterdaten erben Bestaende der Schwesterklasse
        (gleiche Fonds-LEI im ESMA-Register oder gleicher bereinigter Name). */
 import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from "node:fs";
-import { gunzipSync } from "node:zlib";
+import { gunzipSync, gzipSync } from "node:zlib";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
@@ -272,6 +272,13 @@ async function main() {
     const N = ladeJsonOderGz(join(dir, "nav.json"));
     if (N) for (const [isin, n] of Object.entries(N)) if (n?.reihe?.length) navs[isin] = n;
   }
+  // Letzter guter Stand (Owner 22.12.2026, keine Luecken durch den Ausfall eines Anbieters): der zusammengefuehrte
+  // Sammlerstand ohne Wertentwicklung und NAV-Reihen; der naechste Lauf liest ihn als ersten (schwaechsten) Stand ein.
+  if (args["stand-out"]) {
+    const d = resolve(args["stand-out"]); mkdirSync(d, { recursive: true });
+    writeFileSync(join(d, "fonds.json"), JSON.stringify({ fonds: [...fonds.values()].map(({ wertentwicklung, ...f }) => f) }));
+    writeFileSync(join(d, "bestaende.json.gz"), gzipSync(JSON.stringify(best)));
+  }
   const lsx = args.lsx && existsSync(args.lsx) ? J(args.lsx) : {};
   const RECH = ladeRecherche(args.recherche || RECHERCHE_DATEI);
 
@@ -388,6 +395,20 @@ async function main() {
     if (ix && (!ixPhys.has(ix) || ixPhys.get(ix)[1] < vol)) ixPhys.set(ix, [u.isin, vol]);
   }
 
+  /* Index-Bestaende ueber die Schwesterklasse: Klassen, deren Stammdatenname den Index nicht nennt
+     (z. B. "VANGUARD FUNDS PLC (USD) Distributing"), uebernehmen den Index-Bezug einer Klasse mit derselben LEI.
+     Nur kleine LEI-Gruppen (Teilfonds, keine Schirm-LEI). */
+  const leiGroesse = new Map();
+  for (const u of universe) if (u.lei) leiGroesse.set(u.lei, (leiGroesse.get(u.lei) || 0) + 1);
+  const leiProxy = new Map();
+  for (const u of universe) {
+    if (!u.lei || leiGroesse.get(u.lei) > 8 || leiProxy.has(u.lei)) continue;
+    const f = fonds.get(u.isin), nm = pickName(f?.name, u.nurAnbieter ? null : u.name);
+    if (isSynth(f, nm)) continue;
+    const key = T.classify(nm, { index: f?.index }).indexKey, quelle = ixPhys.get(key)?.[0];
+    if (quelle && indexNahErlaubt(key, nm, fonds.get(quelle)?.name)) leiProxy.set(u.lei, quelle);
+  }
+
   // Offizielle Risikoklasse einer Schwester-Anteilsklasse desselben Fonds (gleicher Name ohne Klassen-/Waehrungszusatz).
   const sriKlasse = new Map();
   for (const [, f] of fonds) if (f.sri != null && f.name) { const k = nameKey(f.name); if (k && !sriKlasse.has(k)) sriKlasse.set(k, f.sri); }
@@ -413,6 +434,7 @@ async function main() {
       // Owner 22.12.2026 (keine Luecken bei Positionslisten): ohne eigene Liste und ohne Schwesterklasse die Bestaende
       // des groessten physischen ETF auf denselben Index, gekennzeichnet als „laut Index“.
       if ((!sib || sib === u.isin) && ixPhysIsin && ixPhysIsin !== u.isin && indexNahErlaubt(T.classify(nm0, { index: f?.index }).indexKey, nm0, fonds.get(ixPhysIsin)?.name)) sib = ixProxy = ixPhysIsin;
+      if ((!sib || sib === u.isin) && u.lei && leiProxy.get(u.lei) && leiProxy.get(u.lei) !== u.isin) sib = ixProxy = leiProxy.get(u.lei);
     }
     if (sib === u.isin) sib = null;
     const src = sib && ixSwap === sib ? sib : best[u.isin]?.positionen?.length ? u.isin : sib;
