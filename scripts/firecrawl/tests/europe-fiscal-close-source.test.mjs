@@ -198,7 +198,8 @@ test("Aufnahme ueber Fiscal nur fuer Indexmitglieder mit frischer Marketstack-42
     assert.equal(R.isFiscalCloseSource(bsec), true); assert.deepEqual(day3.manifest.admission.replacedFiscal, ["ref_FSCA_DE_XETR"]);
     assert.equal(JSON.parse(await readFile(join(out, "series-long", "ref_FSCA_DE_XETR.json"), "utf8")).basis, "RAW_UNADJUSTED");
     // Der naechste Fiscal-Lauf vermerkt Wechsel und Pruefergebnis und fragt nur noch Beta an.
-    const l5 = ledger(), calls5 = [], laterStill = new Date(Date.parse(refreshNow) + 3 * 86400000).toISOString();
+    // Eine XETR-Sitzung spaeter statt drei Kalendertage: ueber Feiertage (24.-26.12.) gaebe es sonst keinen neuen Schluss.
+    const l5 = ledger(), calls5 = [], laterStill = new Date(Date.parse(Calendar.sessions("XETR", later.date, "2099-12-31")[1].close) + 3600000).toISOString();
     await F.run({ root, out, mode: "refresh", call: counting(fiscal(laterStill, { jump: new Set(["XETR_FSCB"]), calls: calls5 }), l5), ledger: l5, now: laterStill, membersPath, isins: ISINS, monthlyCap: 100000 });
     assert.deepEqual(calls5, ["XETR_FSCB"]);
     const day4 = await R.loadBaseline(root, out);
