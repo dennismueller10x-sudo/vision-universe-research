@@ -132,21 +132,19 @@ jobs:
           pattern: etf-welt-*
           path: ${{ runner.temp }}/in
       - name: Letzten guten Stand holen
-        # Letzter erfolgreicher Lauf: zusammengefuehrter Sammlerstand (etf-welt-letzter-stand), beim ersten Mal dessen
-        # Emittenten-Artefakt. Fehlt beides, baut der Lauf ohne (kein Fehler).
+        # Juengster erfolgreicher Lauf mit etf-welt-letzter-stand (zusammengefuehrter Sammlerstand); bis es ihn gibt,
+        # die Emittenten-Artefakte der letzten drei erfolgreichen Laeufe. Fehlt alles, baut der Lauf ohne (kein Fehler).
         env:
           GH_TOKEN: ${{ github.token }}
           LAUF: ${{ github.run_id }}
         run: |
           set -uo pipefail
-          V="$RUNNER_TEMP/vorher"; mkdir -p "$V"
-          id=$(gh run list -R "$GITHUB_REPOSITORY" -w vorsorge-etf-welt.yml --status success -L 5 --json databaseId --jq "[.[].databaseId|select(. != $LAUF)][0]" || true)
-          if [ -n "$id" ] && [ "$id" != "null" ]; then
-            gh run download "$id" -R "$GITHUB_REPOSITORY" -n etf-welt-letzter-stand -D "$V" \
-              || gh run download "$id" -R "$GITHUB_REPOSITORY" -n etf-welt-emittenten -D "$V" || true
-            rm -f "$V/nav.json"
-          fi
-          ls -la "$V" || true
+          V="$RUNNER_TEMP/vorher"; mkdir -p "$V"; D=""
+          for id in $(gh run list -R "$GITHUB_REPOSITORY" -w vorsorge-etf-welt.yml --status success -L 4 --json databaseId --jq ".[].databaseId|select(. != $LAUF)" | head -3); do
+            if gh run download "$id" -R "$GITHUB_REPOSITORY" -n etf-welt-letzter-stand -D "$V/s$id" 2>/dev/null; then D="$V/s$id${D:+,$D}"; break; fi
+            gh run download "$id" -R "$GITHUB_REPOSITORY" -n etf-welt-emittenten -D "$V/e$id" 2>/dev/null && { rm -f "$V/e$id/nav.json"; D="$V/e$id${D:+,$D}"; }
+          done
+          echo "Vorher: ${D:-keiner}"; echo "VORHER=$D" >> "$GITHUB_ENV"
       - name: ETF-Welt bauen
         run: |
           set -euo pipefail
@@ -159,7 +157,7 @@ jobs:
             mkdir -p "$RUNNER_TEMP/ergaenzung"; git archive FETCH_HEAD | tar -x -C "$RUNNER_TEMP/ergaenzung"
             if [ -f "$RUNNER_TEMP/ergaenzung/fonds.json" ]; then C="$RUNNER_TEMP/ergaenzung,$C"; echo "Ergaenzung: $(git log -1 --format=%cs FETCH_HEAD)"; fi
           fi
-          if [ -f "$RUNNER_TEMP/vorher/fonds.json" ]; then C="$RUNNER_TEMP/vorher,$C"; fi
+          if [ -n "${VORHER:-}" ]; then C="$VORHER,$C"; fi
           node products/vorsorge/producer/build-ucits.mjs --universe "$I/etf-welt-universum/universe.json" --collector "$C" --lsx "$I/etf-welt-kurse/kurse.json" --out vorsorge/data/ucits --stand-out "$RUNNER_TEMP/stand"
           node -e 'const l=require("./vorsorge/data/ucits/liste.json"); if (!(l.rows.length > 3000)) { console.error("zu wenige ETFs: " + l.rows.length); process.exit(1); }'
       - uses: actions/upload-artifact@v4
