@@ -263,7 +263,7 @@
     var wk = E.lastWeek ? E.lastWeek(points) : null;
     return { session: E.lastSession(points, { fillDates: fill ? fill.dates : [], bar: bar }), week: wk && wk.available ? wk.points : null };
   }
-  /** 1T ohne Kurse im Tagesverlauf: die Tagesspanne (Tief bis Hoch mit Eröffnung, Schluss, Vortag) aus aktie/tagesspanne.js
+  /** 1T ohne Kurse im Tagesverlauf: die Tagesspanne (Tief bis Hoch mit Eröffnung, Schluss, Vortag) aus assets/vu-tagesspanne.js
       (Owner 22.12.2026, statt des einzelnen Tagesbalkens). */
   function drawDay(el, t, size) {
     var T = root.VUAktieTagesspanne;

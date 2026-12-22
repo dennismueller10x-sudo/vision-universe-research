@@ -1,5 +1,5 @@
 /* =========================================================================
-   VISION UNIVERSE — aktie/tagesspanne.js     1T für Aktien ohne Kurse im Tagesverlauf (Europa)
+   VISION UNIVERSE — assets/vu-tagesspanne.js     1T für Aktien ohne Kurse im Tagesverlauf (Europa)
 
    Owner 22.12.2026: Der einzelne Tagesbalken auf 1T sah bei deutschen und europäischen Aktien „kacke“ aus. Für Börsen
    ohne Intraday zeigt 1T stattdessen die Tagesspanne: ein waagrechter Balken von Tief bis Hoch, darauf Eröffnung (Strich),
@@ -9,8 +9,8 @@
    Ohne echten Tagesbalken (nur Schluss, z. B. ergänzter Schlusskurs) spannt der Balken Vortag → Schluss; Eröffnung,
    Hoch und Tief werden dann nie erfunden.
 
-   US-Aktien mit Intraday zeichnen 1T weiter über assets/vu-day-chart.js; diese Datei wird nur aus aktie/europa.js#drawDay
-   gerufen. Eingang t: discover/engines/europe-detail.js#lastSession (date, open, high, low, close, previousClose, ohlc, fill).
+   US-Aktien mit Intraday zeichnen 1T weiter über assets/vu-day-chart.js; diese Datei wird nur für Europa gerufen:
+   aktie/europa.js#drawDay (/aktie/) und discover/ui/detail.js#tagesSpanne (Discover-Detailseite). Eingang t: discover/engines/europe-detail.js#lastSession (date, open, high, low, close, previousClose, ohlc, fill).
 
    UMD: Browser (globalThis.VUAktieTagesspanne), Node (Tests: layout ohne DOM).
    ========================================================================= */
@@ -36,10 +36,10 @@
    * Geometrie ohne DOM (testbar). t: letzter Handelstag, w/h: Größe des Charts.
    * @returns {null|{w,h,x0,x1,trackY,dir,color,fill:{from,to},markers:Array,labels:Array,note:Array<string>,noteY:Array<number>}}
    */
-  function layout(t, w, h, fmt) {
+  function layout(t, w, h, fmt, opt) {
     if (!t || !isNum(t.close)) return null;
     var num = fmt && fmt.num ? function (v) { return fmt.num(v, 2); } : deNum;
-    var money = function (v) { return num(v) + " €"; };
+    var money = opt && opt.money ? opt.money : function (v) { return num(v) + " €"; };
     var ohlc = !!t.ohlc && isNum(t.open) && isNum(t.high) && isNum(t.low);
     var prev = isNum(t.previousClose) ? t.previousClose : null;
     var lo = ohlc ? t.low : Math.min(t.close, prev == null ? t.close : prev);
@@ -123,17 +123,22 @@
       fill: { from: Math.min(X(from), X(t.close)), to: Math.max(X(from), X(t.close)) }, markers: markers, labels: placed, note: note, noteY: noteY };
   }
 
-  /** Zeichnet die Tagesspanne in el. F: VUStockSheet.fmt (num, money, dateShort, pct). @returns {{dispose:function}} */
-  function draw(el, t, size, F) {
+  /**
+   * Zeichnet die Tagesspanne in el. F: VUStockSheet.fmt (num, money, dateShort, pct).
+   * opt: {money(v) -> Text (z. B. Discover in der Anzeigewährung), facts: false ohne die Faktenzeile, className fürs SVG}.
+   * @returns {{dispose:function, svg}}
+   */
+  function draw(el, t, size, F, opt) {
+    var o = opt || {};
     var doc = el.ownerDocument || root.document, ns = "http://www.w3.org/2000/svg";
     var w = Math.max(200, (size && size.w) || el.clientWidth || 360), h = Math.max(160, (size && size.h) || 220);
-    var L = layout(t, w, h, F);
+    var L = layout(t, w, h, F, o);
     var mk = function (name, attrs, text) { var n = doc.createElementNS(ns, name); Object.keys(attrs).forEach(function (k) { n.setAttribute(k, attrs[k]); }); if (text != null) n.textContent = text; return n; };
     var f2 = function (v) { return (Math.round(v * 10) / 10).toString(); };
-    var money = function (v) { return F && F.money ? F.money(v, "EUR") : deNum(v) + " €"; };
+    var money = o.money || function (v) { return F && F.money ? F.money(v, "EUR") : deNum(v) + " €"; };
     var label = L ? (L.ohlc ? "Tagesspanne am " + deDate(t.date) + ": Tief " + money(t.low) + ", Hoch " + money(t.high) + ", Eröffnung " + money(t.open) + ", Schluss " + money(t.close)
       : "Schlusskurs am " + deDate(t.date) + ": " + money(t.close)) + (isNum(t.previousClose) ? ", Vortag " + money(t.previousClose) : "") + ". Kurse im Tagesverlauf gibt es für diese Börse nicht." : "Kein Schlusskurs";
-    var svg = mk("svg", { viewBox: "0 0 " + w + " " + h, width: "100%", height: h, role: "img", "aria-label": label, "data-range": "1T", "data-view": "tagesspanne", class: "ak-tsp" });
+    var svg = mk("svg", { viewBox: "0 0 " + w + " " + h, width: "100%", height: h, role: "img", "aria-label": label, "data-range": "1T", "data-view": "tagesspanne", class: "ak-tsp" + (o.className ? " " + o.className : "") });
     if (L) {
       svg.setAttribute("data-direction", L.dir);
       var ty = L.trackY, top = ty - TRACK_H / 2;
@@ -154,7 +159,7 @@
       var c = L.markers.filter(function (m) { return m.kind === "close"; })[0];
       svg.appendChild(mk("circle", { class: "ak-tsp-close", cx: f2(c.x), cy: f2(ty), r: 8, fill: L.color, stroke: "currentColor", "stroke-width": 2.4 }));
       /* Text mit Hof in Seitenfarbe: eine Hilfslinie, die eine andere Beschriftung kreuzt, verschwindet hinter dem Text. */
-      var halo = "paint-order:stroke;stroke:var(--k-bg,#fff);stroke-width:4px;stroke-linejoin:round";
+      var halo = "paint-order:stroke;stroke:var(--k-bg,var(--vu-bg,#fff));stroke-width:4px;stroke-linejoin:round";
       L.labels.forEach(function (l) {
         svg.appendChild(mk("text", { class: "ak-tsp-name", x: f2(l.ax), y: f2(l.nameY), "text-anchor": l.anchor, "font-size": 11, fill: "currentColor", "fill-opacity": "0.6", style: halo }, l.name));
         svg.appendChild(mk("text", { class: "ak-tsp-value num", x: f2(l.ax), y: f2(l.valueY), "text-anchor": l.anchor, "font-size": 13, "font-weight": l.strong ? 800 : 600, fill: "currentColor", style: halo }, l.value));
@@ -162,12 +167,15 @@
       L.note.forEach(function (s, i) { svg.appendChild(mk("text", { class: "ak-tsp-note", x: 2, y: L.noteY[i], "font-size": NOTE_FS, fill: "currentColor", "fill-opacity": "0.6" }, s)); });
     }
     el.appendChild(svg);
-    /* Darunter klein: dieselbe Zeile wie bisher. */
-    var facts = (L && L.ohlc ? [["Eröffnung", t.open], ["Hoch", t.high], ["Tief", t.low]] : []).concat(L ? [["Schluss", t.close]] : []).concat(L && isNum(t.previousClose) ? [["Vortag", t.previousClose]] : []);
-    var dl = doc.createElement("div"); dl.className = "k-fl k-g8 k-xs k-b7 k-mt4"; dl.style.flexWrap = "wrap";
-    facts.forEach(function (f) { var sp = doc.createElement("span"); sp.className = "k-mut"; sp.textContent = f[0] + " " + money(f[1]); dl.appendChild(sp); });
-    el.appendChild(dl);
-    return { dispose: function () { if (svg.parentNode) svg.parentNode.removeChild(svg); if (dl.parentNode) dl.parentNode.removeChild(dl); } };
+    /* Darunter klein: dieselbe Zeile wie bisher (Discover zeigt eigene Kacheln: facts: false). */
+    var dl = null;
+    if (o.facts !== false) {
+      var facts = (L && L.ohlc ? [["Eröffnung", t.open], ["Hoch", t.high], ["Tief", t.low]] : []).concat(L ? [["Schluss", t.close]] : []).concat(L && isNum(t.previousClose) ? [["Vortag", t.previousClose]] : []);
+      dl = doc.createElement("div"); dl.className = "k-fl k-g8 k-xs k-b7 k-mt4"; dl.style.flexWrap = "wrap";
+      facts.forEach(function (f) { var sp = doc.createElement("span"); sp.className = "k-mut"; sp.textContent = f[0] + " " + money(f[1]); dl.appendChild(sp); });
+      el.appendChild(dl);
+    }
+    return { svg: svg, dispose: function () { if (svg.parentNode) svg.parentNode.removeChild(svg); if (dl && dl.parentNode) dl.parentNode.removeChild(dl); } };
   }
 
   return Object.freeze({ layout: layout, draw: draw, COLORS: Object.freeze({ up: UP, down: DOWN }) });

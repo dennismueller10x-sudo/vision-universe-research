@@ -87,7 +87,7 @@ export function markdown(res) {
     `Zieltitel ${res.matches.length}, Vorschlag ${res.matches.filter((m) => m.proposal).length}, ohne Treffer ${res.matches.filter((m) => !m.candidates.length).length}.`, "",
     "| Titel | ISIN | bisher | Vorschlag | Kandidaten (Schluessel, Grund, Name, Status, Datensaetze) |", "|---|---|---|---|---|"];
   for (const m of res.matches) {
-    const c = m.candidates.slice(0, 4).map((x) => `${x.companyKey} ${x.basis} „${x.name || "–"}“ ${x.status || "–"} ${x.datasets ? x.datasets.length : "–"}`).join("; ");
+    const c = m.candidates.slice(0, 4).map((x) => `${x.companyKey} ${x.basis} „${x.name || "–"}“ ${x.status || "–"} [${x.datasets ? x.datasets.join(", ") : "–"}]`).join("; ");
     L.push(`| ${m.ticker} ${m.name} | ${m.isin || "–"} | ${m.companyKey || "–"} | ${m.proposal || "–"} | ${c || "kein Treffer"} |`);
   }
   L.push("", "Keine Kurse oder Abschluesse; nur Schluessel und Namen der Hauptnotierung.");
