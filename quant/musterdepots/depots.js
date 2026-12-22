@@ -26,8 +26,16 @@
   function dDe(d) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(d || "")); return m ? m[3] + "." + m[2] + "." + m[1] : "–"; }
   function pctW(w) { return typeof w === "number" && isFinite(w) ? U.num(w * 100, 1) + " %" : "–"; }
   /* App-Konzept 2 (Owner 16.11.2026): ein Tipp auf eine Aktie öffnet die Vorschau des Rahmens (data-vu-stock), „Ganz öffnen“ /aktie/#/<T>. */
-  function stockHref(t) { return "/aktie/#/" + encodeURIComponent(t); }
-  function stockAttrs(t) { return ' data-vu-stock="' + esc(t) + '" data-vu-stock-name="' + esc(nameOf(t)) + '"'; }
+  /* Europa-Titel (Owner-Regel 22.12.2026, gleiche Regeln wie US): Adresse über die securityId wie in /portfolios/
+     (Europa-Kürzel sind nicht eindeutig gegen US-Kürzel); Vorschau-Fenster mit Region. */
+  var EU_SECURITY_ID = /^ref_[A-Z0-9_]+_[A-Z0-9]{4}$/;
+  function euId(x) { return x && EU_SECURITY_ID.test(x.securityId || "") && (x.region === "EUROPE" || x.region === undefined) ? x.securityId : null; }
+  function stockHref(t, x) { return "/aktie/#/" + encodeURIComponent(euId(x) || t); }
+  function stockAttrs(t, x) {
+    var id = euId(x);
+    if (id) return ' data-vu-stock="' + esc(id) + '" data-vu-stock-name="' + esc(nameOf(t, x)) + '" data-vu-stock-region="EUROPE" data-vu-stock-logo="' + esc(t) + '"';
+    return ' data-vu-stock="' + esc(t) + '" data-vu-stock-name="' + esc(nameOf(t)) + '"';
+  }
 
   /* ---------------------------------------------------------------- Modell (rein, testbar) */
   function lastChanges(depot) {
@@ -47,7 +55,7 @@
 
   /* ---------------------------------------------------------------- Ansichten (Redesign 2027: VUUI-Bausteine) */
   var NAMES = {};
-  function nameOf(t) { return NAMES[t] || t; }
+  function nameOf(t, x) { return NAMES[t] || (x && x.name) || t; }
   function published(doc) { return !!(doc.performance && doc.performance.state === "PUBLISHED"); }
   /* Veränderung seit Aufnahme: veröffentlichter Schluss heute gegen Aufnahmekurs (beides aus dem Export). Nur mit Freigabe. */
   function sinceEntry(p) { return typeof p.lastPrice === "number" && typeof p.entryPrice === "number" && p.entryPrice > 0 ? (p.lastPrice / p.entryPrice - 1) * 100 : null; }
@@ -91,14 +99,14 @@
   function detail(doc, depot) {
     var c = lastChanges(depot), pub = published(doc);
     var rows = depot.positions.slice().sort(function (a, b) { return b.weight - a.weight; }).map(function (p) {
-      return U.stockRow({ ticker: p.ticker, name: nameOf(p.ticker), href: stockHref(p.ticker), preview: true,
+      return U.stockRow({ ticker: p.ticker, name: nameOf(p.ticker, p), href: stockHref(p.ticker, p), preview: !euId(p),
         sub: p.ticker + " · " + pctW(p.weight) + " · aufgenommen " + dDe(p.since) + " zu " + U.money(p.entryPrice, "USD"),
         noPrice: !pub, price: p.lastPrice, currency: "USD", changePct: pub ? sinceEntry(p) : null });
     });
     var logs = groupedLog(depot).map(function (g) {
       return '<div class="vu-box md-logbox"><h3 class="vu-sm">Umschichtung ' + dDe(g.date) + '</h3><p class="vu-xs vu-mu">' + g.rein.length + " rein · " + g.raus.length + " raus</p>" +
-        (g.rein.length ? '<div class="vu-chips md-chips" aria-label="Rein">' + g.rein.map(function (e) { return '<a class="vu-chip md-chip--in" href="' + esc(stockHref(e.ticker)) + '"' + stockAttrs(e.ticker) + '>+ ' + esc(nameOf(e.ticker)) + " <small>" + pctW(e.weight) + "</small></a>"; }).join("") + "</div>" : "") +
-        (g.raus.length ? '<div class="vu-chips md-chips" aria-label="Raus">' + g.raus.map(function (e) { return '<a class="vu-chip md-chip--out" href="' + esc(stockHref(e.ticker)) + '"' + stockAttrs(e.ticker) + '>− ' + esc(e.ticker) + " <small>seit " + dDe(e.since) + "</small></a>"; }).join("") + "</div>" : "") + "</div>";
+        (g.rein.length ? '<div class="vu-chips md-chips" aria-label="Rein">' + g.rein.map(function (e) { return '<a class="vu-chip md-chip--in" href="' + esc(stockHref(e.ticker, e)) + '"' + stockAttrs(e.ticker, e) + '>+ ' + esc(nameOf(e.ticker, e)) + " <small>" + pctW(e.weight) + "</small></a>"; }).join("") + "</div>" : "") +
+        (g.raus.length ? '<div class="vu-chips md-chips" aria-label="Raus">' + g.raus.map(function (e) { return '<a class="vu-chip md-chip--out" href="' + esc(stockHref(e.ticker, e)) + '"' + stockAttrs(e.ticker, e) + '>− ' + esc(e.ticker) + " <small>seit " + dDe(e.since) + "</small></a>"; }).join("") + "</div>" : "") + "</div>";
     });
     var cap = '<p class="vu-xs vu-mu md-cap">Gewicht im Modell, Aufnahme mit Datum und veröffentlichtem Schlusskurs' + (pub ? "; rechts der Schluss heute und die Veränderung seit Aufnahme" : "") + ".</p>";
     var more = rows.length > ROWS_SHOWN, moreLog = logs.length > 1;
