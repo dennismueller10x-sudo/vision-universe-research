@@ -226,7 +226,7 @@ test("PF-EU · Europa-Position mit securityId: Link auf die Europa-Seite, Euro m
   assert.equal(d.positions[1].securityId, "ref_NESN_SW_XSWX");
   assert.equal(d.positions[2].region, undefined, "ungültige securityId bleibt eine US-Zeile");
   const html = P.render([d], "#/ki/b");
-  assert.match(html, /href="\/discover\/#\/s\/EUROPE\/ref_NESN_SW_XSWX" data-vu-stock="ref_NESN_SW_XSWX"[^>]*data-vu-stock-region="EUROPE"/);
+  assert.match(html, /href="\/aktie\/#\/ref_NESN_SW_XSWX" data-vu-stock="ref_NESN_SW_XSWX"[^>]*data-vu-stock-region="EUROPE"/, "eine Aktienseite für alle Aktien (Owner 21.12.2026)");
   assert.match(html, /umgerechnet aus CHF/);
   assert.match(html, /href="\/aktie\/#\/NVDA" data-vu-stock="NVDA" data-vu-stock-name="NVIDIA"/);
   const usOnly = P.render(P.fromKi({ ...doc, depots: [{ ...doc.depots[0], positions: [pos({ ticker: "NVDA", name: "NVIDIA" })] }] }), "#/ki/b");

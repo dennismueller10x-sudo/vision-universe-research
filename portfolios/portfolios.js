@@ -218,7 +218,7 @@
   /* Aktien-Ziel: Vorschau-Fenster des Rahmens (data-vu-stock), „Ganz öffnen“ führt auf die Aktienseite. */
   function stockHref(t) { return "/aktie/#/" + encodeURIComponent(t); }
   function stockAttrs(p) {
-    if (p.region === "EUROPE") return ' href="' + esc("/discover/#/s/EUROPE/" + encodeURIComponent(p.securityId)) + '" data-vu-stock="' + esc(p.securityId) + '" data-vu-stock-name="' + esc(nameOf(p)) + '" data-vu-stock-region="EUROPE" data-vu-stock-logo="' + esc(p.ticker) + '"';
+    if (p.region === "EUROPE") return ' href="' + esc("/aktie/#/" + encodeURIComponent(p.securityId)) + '" data-vu-stock="' + esc(p.securityId) + '" data-vu-stock-name="' + esc(nameOf(p)) + '" data-vu-stock-region="EUROPE" data-vu-stock-logo="' + esc(p.ticker) + '"';
     return ' href="' + esc(stockHref(p.ticker)) + '" data-vu-stock="' + esc(p.ticker) + '" data-vu-stock-name="' + esc(nameOf(p)) + '"';
   }
   /* Abschnittskopf (Prototyp sh()): h2 22 px, rechts ein Link, ein Knopf (Fenster) oder ein stiller Text. */
