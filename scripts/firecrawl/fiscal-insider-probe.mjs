@@ -83,7 +83,10 @@ async function main() {
     rep.rows.push(r.error ? { companyKey: k, error: String(r.error.code || r.error.status) } : { companyKey: k, summary: summarize(r.body, today) });
     console.log(`${k}: Credits ${ledger.used}`);
   }
-  writeFileSync(join(out, "summary.md"), markdown(rep));
+  /* Bericht auch ins Log: die Zusammenfassung eines Laufs ist ueber die API nicht lesbar (Lauf 51105280016). Nur Zaehlungen. */
+  const md = markdown(rep);
+  writeFileSync(join(out, "summary.md"), md);
+  console.log(md);
   console.log(`Fertig: ${rep.rows.length} Titel, ${ledger.used} Credits.`);
 }
 if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) main().catch((e) => { console.error(String(e.message).slice(0, 200)); process.exit(1); });

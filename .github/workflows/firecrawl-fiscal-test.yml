@@ -43,7 +43,14 @@ jobs:
         with:
           node-version: '22'
       - name: Tests
-        run: node --test "scripts/firecrawl/tests/*.test.mjs"
+        # insider ruft nur fiscal-insider-probe.mjs (eigener Test, Bericht nur mit Zaehlungen); die uebrigen Modi pruefen alle
+        # Fiscal-Tests, deren Rueckverlaengerungs-Tests den Live-Stand der Europa-Reihen lesen.
+        env:
+          MODUS: ${{ inputs.modus }}
+        run: |
+          set -euo pipefail
+          if [ "$MODUS" = "insider" ]; then node --test scripts/firecrawl/tests/fiscal-insider-probe.test.mjs; exit 0; fi
+          node --test "scripts/firecrawl/tests/*.test.mjs"
       - name: Stichprobe abrufen
         env:
           FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
