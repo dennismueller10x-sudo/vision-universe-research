@@ -194,6 +194,9 @@
    * @param {object} o {ticker, eod:[[date,close]], currency, adjusted, splitEvents,
    *                    longPath, loadJSON, onPrice(fn), zoom, fx, overview}
    *   fx: false zeigt immer die Boersenwaehrung und blendet den Waehrungsumschalter aus (nur Technical, Owner 18.11.2026).
+   *   fixedCurrency: true (europaeische Aktie, Owner 22.12.2026: „Europa wird in EUR gezeigt, der USD-Schalter laesst
+   *   Europa in EUR.“): die Reihe kommt schon in o.currency (EUR) und wird nie in die Anzeigewaehrung umgerechnet;
+   *   o.nativeCurrency nennt die Boersenwaehrung, aus der sie umgerechnet wurde (fuer die Zeile unter dem Chart).
    *   zoom: true schaltet Fingerzoom ein (nur Technical, Owner 18.11.2026): zwei Finger zoomen, ein Finger verschiebt
    *   den gezoomten Ausschnitt, Doppeltipp und „Zurücksetzen“ zeigen wieder den ganzen Zeitraum; Knöpfe − und +,
    *   am Rechner Trackpad-Zoom (Strg + Rad). Der Ausschnitt wird neu gezeichnet (Reihe, Skala und Ebenen scharf),
@@ -316,7 +319,7 @@
     function paint(pts, opt) {
       var VC = global.VUChart, CS = st.std;
       /* Tagesverlauf: alle Punkte und der Vortagesschluss mit dem Kurs der Sitzung. */
-      if (CS && opt.intraday && opt.snap) {
+      if (CS && !o.fixedCurrency && opt.intraday && opt.snap) {
         var ds = CS.displaySnapshot(opt.snap, o.currency || "USD");
         st.cur = ds.currency;
         if (ds.converted) { pts = pts.map(function (p) { return [p[0], p[1] * ds.rate]; }); opt = Object.assign({}, opt, { base: isNum(opt.base) ? opt.base * ds.rate : opt.base }); }
@@ -572,7 +575,7 @@
         if (st.zoom && st.zoom.range === r.id && st.zoom.i1 < pts.length) { pts = pts.slice(st.zoom.i0, st.zoom.i1 + 1); zoomed = true; } else st.zoom = null;
         syncZoom();
       }
-      if (st.std) { var shown = st.std.displaySeries(pts, o.currency || "USD"); pts = shown.points; st.cur = shown.currency; }
+      if (st.std && !o.fixedCurrency) { var shown = st.std.displaySeries(pts, o.currency || "USD"); pts = shown.points; st.cur = shown.currency; }
       else st.cur = o.currency || "USD";
       var first = pts[0][1], last = pts[pts.length - 1][1];
       var delta = first > 0 ? (last / first - 1) * 100 : null;
@@ -594,7 +597,7 @@
       capt.push(r.id === "5D" ? "Tagesschlusskurse der letzten Handelstage (5-Minuten-Kurse werden nur für den aktuellen Tag aufbewahrt)"
         : weekly ? "Wochenschlusskurse, letzter Punkt Tagesschluss vom " + dateDe(pts[pts.length - 1][0]) : "Tagesschlusskurse");
       capt.push(o.adjusted ? "splitbereinigt" + (o.splitEvents ? " (" + o.splitEvents + (o.splitEvents === 1 ? " Split" : " Splits") + " herausgerechnet)" : "") : "nicht splitbereinigt – Splits können als Kurssprung erscheinen");
-      capt.push(st.std ? st.std.currencyNote(st.cur, o.currency || "USD", false) : st.cur);
+      capt.push(st.std ? st.std.currencyNote(st.cur, o.nativeCurrency || o.currency || "USD", false) : st.cur);
       if (svg.getAttribute("data-scale") === "log") capt.push("logarithmische Kursachse");
       capt.push("ohne Dividenden");
       note.textContent = capt.join(" · ") + ".";

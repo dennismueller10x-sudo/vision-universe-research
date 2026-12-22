@@ -37,7 +37,7 @@ import { fileURLToPath } from "node:url";
 import { loadBaseline, collect, usageLedger, QUOTA_POLICY, isFiscalCloseSource } from "./europe-discover-refresh.mjs";
 import { createEuropeBudget } from "./europe-credits.mjs";
 import { privateRoot } from "./europe-ingestion.mjs";
-import { sourceGaps, bridgeGap, rebuildSegments, mergeFill, writeFill, preflight, marketstackMissingShare, RULES as FILL_RULES, VERSION as FILL_VERSION, OUT_REL } from "../firecrawl/europe-close-fill.mjs";
+import { sourceGaps, extensionEnd, bridgeGap, rebuildSegments, mergeFill, writeFill, preflight, marketstackMissingShare, RULES as FILL_RULES, VERSION as FILL_VERSION, OUT_REL } from "../firecrawl/europe-close-fill.mjs";
 
 const require = createRequire(import.meta.url);
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -87,7 +87,7 @@ export function selectTargets({ baseline, today, horizonWeeks = POLICY.horizonWe
     if (tickers && !tickers.includes(s.ticker) && !tickers.includes(l.ticker)) continue;
     const long = baseline.long.get(s.securityId);
     if (!long?.points?.length) continue;
-    const missing = missingFrom(long.points, l.mic, from), jumps = jumpsFrom(long, from);
+    const ext = extensionEnd(long), missing = missingFrom(long.points, l.mic, from).filter((d) => !ext || d > ext), jumps = jumpsFrom(long, from);
     if (!missing.length && !jumps.length) continue;
     const dates = [...missing, ...jumps.flatMap((j) => [j.prev, j.date])].sort();
     const before = long.points.filter((p) => p[0] < dates[0]).at(-1)?.[0] || dates[0], after = long.points.find((p) => p[0] > dates.at(-1))?.[0] || dates.at(-1);
@@ -112,7 +112,7 @@ export function barsOf(observations) {
 }
 /** Eine Quelle (Map Datum -> Schluss) ueber die Luecken einer Reihe legen (auch Luecken ohne Quellbruch). */
 export function fillPass(long, mic, closes, ctx = {}) {
-  const gaps = sourceGaps(long.points, long.segments, mic).filter((g) => !ctx.from || g.missing.some((d) => d >= ctx.from));
+  const gaps = sourceGaps(long.points, long.segments, mic, extensionEnd(long)).filter((g) => !ctx.from || g.missing.some((d) => d >= ctx.from));
   const fills = [], refused = {};
   for (const gap of gaps) {
     const r = bridgeGap({ ...gap, sourceBreak: true }, { fiscal: closes, maxGapSessions: POLICY.maxGapSessions, identityProtected: ctx.identityProtected, marketWide: ctx.marketWide, annotated: ctx.annotated });
@@ -254,7 +254,7 @@ export async function run({ root = ROOT, out, privateDir, apiKey = process.env.M
     // Probe ohne Anbieter: geometrischer Mittelweg zwischen den echten Nachbarn (nur Beweiskette, nie committet).
     for (const t of targets) {
       const long = baseline.long.get(t.securityId), closes = new Map(long.points);
-      for (const g of sourceGaps(long.points, long.segments, t.mic)) { const span = g.ib - g.ia; g.missing.forEach((d, k) => closes.set(d, g.a[1] * Math.pow(g.b[1] / g.a[1], (k + 1) / span))); }
+      for (const g of sourceGaps(long.points, long.segments, t.mic, extensionEnd(long))) { const span = g.ib - g.ia; g.missing.forEach((d, k) => closes.set(d, g.a[1] * Math.pow(g.b[1] / g.a[1], (k + 1) / span))); }
       home.set(t.securityId, { venue: t.mic, from: t.from, to: t.to, closes, zero: new Set(), split: new Map() });
     }
   } else {

@@ -120,29 +120,56 @@ function load(a) {
     counts.inPanel++;
   }
 
-  // Schluss für Aufnahme und Bewertung: jüngster veröffentlichter Tagesschluss <= today (split-bereinigt wie die US-Reihe
-  // discover-series, core/europe-price-adjustment.js), in USD mit dem EZB-Kurs desselben Tages. Gesperrte Titel: kein Kurs.
+  const { isEurope, closeOf } = publishedCloses(dataRoot, { manifest, fx });
+  return { state: 'LOADED', securities, byId, counts, isEurope, closeOf };
+}
+
+/**
+ * Veröffentlichte Europa-Tagesschlüsse in USD (für Aufnahme, Bewertung und Kursmarken; auch die KI-Depots nutzen das).
+ * Jüngster veröffentlichter Tagesschluss <= today (split-bereinigt wie die US-Reihe discover-series,
+ * core/europe-price-adjustment.js), in USD mit dem EZB-Kurs desselben Tages. Gesperrte Titel: kein Kurs.
+ * points(id, from, to): alle Schlüsse in (from, to] in USD; null, wenn ein Tag nicht umrechenbar ist (fail closed).
+ */
+function publishedCloses(dataRoot = ROOT, { manifest = null, fx = null } = {}) {
+  const T = tiEurope();
+  const manifestFile = path.join(dataRoot, 'discover/data/europe/manifest.json');
+  const man = manifest || (fs.existsSync(manifestFile) ? readJson(manifestFile) : { series: {} });
+  const layer = fx || usdLayer(dataRoot);
   const Adjust = require(path.join(ROOT, 'core/europe-price-adjustment.js'));
-  const cache = new Map();
+  const docs = new Map(), cache = new Map();
+  function adjusted(id) {
+    if (docs.has(id)) return docs.get(id);
+    let out = null;
+    const binding = man.series && man.series[id];
+    const url = binding && typeof binding.url === 'string' ? binding.url : '';
+    if (!T.EAI.blockedReason(man, id) && url.startsWith('/discover/data/europe/') && !url.includes('..') && fs.existsSync(path.join(dataRoot, url.slice(1)))) {
+      const s = readJson(path.join(dataRoot, url.slice(1)));
+      const unit = String(s.quoteUnit || s.currency || '').toUpperCase();
+      const pts = s.securityId === id && Array.isArray(s.points) ? Adjust.adjust(s.points, null, s.corporateActions).points.filter(p => p[1] > 0) : [];
+      out = { unit, pts };
+    }
+    docs.set(id, out);
+    return out;
+  }
   function closeOf(id, today) {
     const key = id + '|' + today;
     if (cache.has(key)) return cache.get(key);
     let out = null;
-    const binding = manifest.series && manifest.series[id];
-    const url = binding && typeof binding.url === 'string' ? binding.url : '';
-    if (!T.EAI.blockedReason(manifest, id) && url.startsWith('/discover/data/europe/') && !url.includes('..') && fs.existsSync(path.join(dataRoot, url.slice(1)))) {
-      const s = readJson(path.join(dataRoot, url.slice(1)));
-      const unit = String(s.quoteUnit || s.currency || '').toUpperCase();
-      const pts = s.securityId === id && Array.isArray(s.points) ? Adjust.adjust(s.points, null, s.corporateActions).points.filter(p => p[0] <= today && p[1] > 0) : [];
-      const last = pts.at(-1);
-      const usd = last ? toUsd(fx, [last], unit) : null;
-      if (usd && usd[0][1] > 0) out = { close: r6(usd[0][1]), date: last[0], currency: 'USD', local: { close: last[1], unit }, fxRate: r6(usd[0][1] / last[1]) };
-    }
+    const a = adjusted(id);
+    const last = a ? a.pts.filter(p => p[0] <= today).at(-1) : null;
+    const usd = last && layer ? toUsd(layer, [last], a.unit) : null;
+    if (usd && usd[0][1] > 0) out = { close: r6(usd[0][1]), date: last[0], currency: 'USD', local: { close: last[1], unit: a.unit }, fxRate: r6(usd[0][1] / last[1]) };
     cache.set(key, out);
     return out;
   }
-  const isEurope = id => EU_ID.test(id || '') && !!(manifest.series && manifest.series[id]);
-  return { state: 'LOADED', securities, byId, counts, isEurope, closeOf };
+  function points(id, from, to) {
+    const a = adjusted(id);
+    if (!a || !layer) return null;
+    const usd = toUsd(layer, a.pts.filter(p => p[0] > from && p[0] <= to), a.unit);
+    return usd ? usd.map(p => [p[0], r6(p[1])]) : null;
+  }
+  const isEurope = id => EU_ID.test(id || '') && !!(man.series && man.series[id]);
+  return { isEurope, closeOf, points, unitOf: id => { const a = adjusted(id); return a ? a.unit : null; } };
 }
 
-module.exports = { VERSION, EU_ID, SHARE_METRICS, load, usdBundle, toUsd, usdLayer };
+module.exports = { VERSION, EU_ID, SHARE_METRICS, load, publishedCloses, usdBundle, toUsd, usdLayer };

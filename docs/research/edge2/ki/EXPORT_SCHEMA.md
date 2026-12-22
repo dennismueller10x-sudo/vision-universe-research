@@ -19,7 +19,8 @@ Rechenmodell, kein echtes Geld. Erzeuger: `scripts/research/edge2/ki-export.cjs`
     positions: [{ ticker, securityId, name, currency: "USD", targetWeight, currentWeight, since, entryPrice, lastPrice, lastDate,
                   changeSinceEntry,                              // Anteil, z. B. 0.0312 = +3,12 %
                   reason,                                        // ein Satz der KI
-                  news: [{ date, title, source, url }] }],       // nur Depot B, höchstens 3
+                  news: [{ date, title, source, url }],          // nur Depot B, höchstens 3
+                  region?: "EUROPE", mic?, originalCurrency? }], // nur Europa-Titel (Ergänzung 3): Kurse in USD (EZB-Kurs des Tages), Notierungswährung zur Einordnung
     cashWeight,
     pending: null | { decisionDate, entry, count, countReason,   // Entscheidung, deren Einstiegskurs (Schluss nächster Handelstag) noch fehlt
                       positions: [{ ticker, securityId, name, currency: "USD", targetWeight, reason, news[] }] },
@@ -34,3 +35,5 @@ Rechenmodell, kein echtes Geld. Erzeuger: `scripts/research/edge2/ki-export.cjs`
 Wortwahl nach `docs/legal/WORTWAHL.md`: „Bestand laut Methode“, „aufgenommen am“, nicht „Kaufempfehlung“.
 
 `reason` ist die Begründung der KI nach dem Wortwahl-Filter in `ki-export.cjs#neutral`. Handlungs- und Empfehlungsbegriffe werden ersetzt oder gestrichen, `reasonNeutralized: true` zeigt das an. Der Originaltext steht unverändert im Ledger.
+
+Europa-Titel (Ergänzung 3, `KI_ERGAENZUNG_3.json`, ab der nächsten Entscheidung): gleiche Felder wie US-Titel, `ticker` ist das Börsenkürzel der Notierung (z. B. `ABN.AS`), `securityId` die Europa-ID aus Discover Europa. Alle Kurse stehen in USD, umgerechnet mit dem EZB-Referenzkurs des Tages; `originalCurrency` nennt die Notierungswährung. Frühere Einträge bleiben unverändert.
