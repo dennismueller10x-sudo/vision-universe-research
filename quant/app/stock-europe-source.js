@@ -127,18 +127,38 @@
         factors: (d.methodology && d.methodology.factors || ["quality", "growth", "momentum", "value", "profitability", "revisions", "risk"]).map(function (fid) { return factor(fid, r.factors && r.factors[fid], fyParts, scaleUs ? null : cov && cov[fid], all.method, fu.template); }),
         weighted: q && isNum(q.value) ? { state: "AVAILABLE", value: q.value, place: q.place, of: q.of, band: q.band || null } : { state: "UNAVAILABLE", reason: r.quantScoreReason || null },
         template: fu.template && TEMPLATES[fu.template] ? { id: fu.template } : null };
-      /* Kurschart: Tagesschlüsse in Börsenwährung; die Anzeigewährung (Vorgabe Euro) rechnet der Chart über die FX-Schicht.
-         Pence (GBX) kennt die FX-Schicht nicht: dann kein Chart statt einer falschen Achse. */
+      /* Kurschart immer in Euro (Owner 22.12.2026: „Europa wird in EUR gezeigt, der USD-Schalter lässt Europa in EUR.“):
+         Euro-Titel unverändert, andere Börsenwährungen (auch Pence) über die FX-Schicht wie /aktie/ (aktie/europa.js toEuro,
+         VUFx.Bootstrap.regionSeries „EUROPE“). Ohne Umrechnung kein Chart statt einer Achse in fremder Währung. */
       var series = getJSON("/discover/data/europe/series-long/" + encodeURIComponent(id) + ".json").then(function (x) {
         var pts = x && Array.isArray(x.points) ? x.points.filter(function (pt) { return pt && isNum(pt[1]); }) : [];
-        if (!pts.length || !/^[A-Z]{3}$/.test(x.currency || "") || x.currency === "GBX") return;
-        s.chart = { state: "AVAILABLE", adjustmentStatus: x.basis === "SPLIT_ADJUSTED" ? "SPLIT_ADJUSTED" : x.basis || null, currency: x.currency,
-          bars: pts.map(function (pt) { return { date: pt[0], close: pt[1] }; }) };
+        if (!pts.length || !/^[A-Z]{3}$/.test(x.currency || "")) return;
+        return toEuro(pts, x.quoteUnit || x.currency).then(function (conv) {
+          if (!conv) return;
+          s.chart = { state: "AVAILABLE", adjustmentStatus: x.basis === "SPLIT_ADJUSTED" ? "SPLIT_ADJUSTED" : x.basis || null, currency: "EUR", nativeCurrency: conv.from,
+            bars: conv.points.map(function (pt) { return { date: pt[0], close: pt[1] }; }) };
+          var end = conv.points[conv.points.length - 1];
+          if (s.price && s.price.currency !== "EUR" && end && isNum(end[1])) s.price = { value: end[1], currency: "EUR", asOf: end[0] };
+        });
       }).catch(function () { /* ohne Reihe kein Chart, wie bei jeder Aktie ohne veröffentlichte Reihe */ });
       return series.then(function () {
         return { stock: s, factors: factors, row: r, usScale: scaleUs, assumption: ASSUMPTION, regionNote: scaleUs ? REGION_NOTE : null };
       });
     });
+  }
+
+  /** Tagesschlüsse in Euro: [[datum, kurs]] und die Börsenwährung, aus der umgerechnet wurde (Euro: null); ohne Umrechnung null. */
+  function toEuro(pts, quote) {
+    if (quote === "EUR") return Promise.resolve({ points: pts, from: null });
+    var Q = global.VUQuantChart;
+    return Promise.resolve(Q && Q.display ? Q.display() : null).then(function () {
+      var B = global.VUFx && global.VUFx.Bootstrap;
+      if (!B || typeof B.regionSeries !== "function") return null;
+      return B.regionSeries(pts, quote, "EUROPE").then(function (r) {
+        if (!r || r.available !== true || !Array.isArray(r.points) || r.points.length !== pts.length) return null;
+        return { points: r.points.map(function (p) { return [p[0], p[1]]; }), from: quote === "GBX" ? "GBP" : quote };
+      });
+    }).catch(function () { return null; });
   }
 
   global.QXEuropeStock = { stock: stock, load: load, isEuropeId: isEuropeId, PART: PART, ASSUMPTION: ASSUMPTION, REGION_NOTE: REGION_NOTE };
