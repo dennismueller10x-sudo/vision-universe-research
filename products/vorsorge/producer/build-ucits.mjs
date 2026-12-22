@@ -219,9 +219,11 @@ export function mitRecherche(f, rq, isin) {
 }
 /** Vollstaendig = Risikoklasse (offiziell, recherchiert oder berechnet), Kosten, Ertragsverwendung, Wertentwicklung und
  *  (ausser bei Fonds juenger als 18 Monate) und bei Aktien-ETFs die Region. Nur vollstaendige ETFs zeigt die App (Owner 21.12.2026). */
-export function vollstaendig(r) {
-  // Wertentwicklung: junge Fonds (Auflage < 18 Monate) duerfen noch keine haben
-  const jung = !!r.au && Date.now() - Date.parse(r.au) < 548 * 864e5;
+export function vollstaendig(r, auflageNach) {
+  // Wertentwicklung: junge Fonds (Auflage < 18 Monate) duerfen noch keine haben. auflageNach: laut
+  // recherchiertem KID war der Fonds an diesem Datum noch nicht aufgelegt (Auflagedatum selbst unbelegt).
+  const seit = r.au || auflageNach;
+  const jung = !!seit && Date.now() - Date.parse(seit) < 548 * 864e5;
   return (r.s != null || r.sx != null) && r.t != null && !!r.ev && (jung || !!(r.p && Object.values(r.p).some((v) => v != null))) && (r.kl !== "Aktien" || !!r.re);
 }
 
@@ -429,7 +431,7 @@ async function main() {
     r.sx = l[Math.floor(l.length / 2)]; r.sq = "index";
     if (r.av == null && !/\b(2x|3x|leveraged|inverse|short|daily)\b/i.test(r.n || "")) r.av = r.sx <= 5;
   }
-  for (const r of rows) r.vz = vollstaendig(r) && !RECH[r.i]?.aufgeloest ? 1 : 0;
+  for (const r of rows) r.vz = vollstaendig(r, RECH[r.i]?.auflageNach) && !RECH[r.i]?.aufgeloest ? 1 : 0;
 
   /* Gruppen: gleicher Index, Themen */
   const gruppen = {};

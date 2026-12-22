@@ -625,6 +625,31 @@
       ]
     },
     {
+      "id": "europeClassification",
+      "label": "Europe Sektor und Branche (SIC wie US)",
+      "layer": "CORE",
+      "group": "Securities",
+      "critical": false,
+      "artifact": "/discover/data/europe/classification.json",
+      "timestamp": ["asOf"],
+      "records": "counts.entries",
+      "role": "Sektor und Branche je europaeischem Titel (securityId) in derselben Taxonomie wie die US-Aktien: SEC-SIC vierstellig (sic4, sic2, sicDivision wie quant/data/product/sic-peer-taxonomy-v1.json), Sektor nach products/screener/producer/sic.mjs#sectorFromSic (Zahlungsabwickler Finanzen wie PAYMENTS_FIN), Branche = SIC-Hauptgruppe. Gepflegte Quelle discover/config/europe-classification.json (SEC-Code der US-Notierung, sonst Geschaeftstaetigkeit mit Begruendung; Holdings und Mischkonzerne nach groesstem Umsatzbereich).",
+      "producer": "scripts/discover/build-europe-classification.mjs",
+      "workflow": null,
+      "schedule": "manuell bei Aenderung der Quelle (neue Titel im Europa-Katalog: Eintrag in discover/config/europe-classification.json ergaenzen, Erzeuger laufen lassen); Abdeckung pruefen mit node scripts/discover/build-europe-classification.mjs --check",
+      "freshness": {"kind": "none"},
+      "consumers": [
+        "Discover Europe (Aktienseite: Zeile Sektor · Branche, discover/engines/europe-detail.js#applyClassification)",
+        "Screener Europa (products/screener/producer/build-europe.mjs: sec, sic2, sic4)",
+        "Reports (Spalte sec der Europa-Zeilen ueber universe-EUROPE.json)",
+        "Quant Europa (Vergleichsgruppen sic4/sicDivision gegen US-Aktien derselben Branche; Join ueber securityId)"
+      ],
+      "knownGaps": [
+        "Neue Titel aus Europa-Aufnahmen bekommen erst mit einem Quelleintrag eine Zuordnung (--check meldet sie); kein Anbieterabruf.",
+        "Zuordnung nach aktuellem Geschaeftsmodell, keine Historie (wie die US-SIC: snapshotMode CURRENT_ONLY)."
+      ]
+    },
+    {
       "id": "europeQuant",
       "label": "Quant Europa (Kursfaktoren)",
       "layer": "PRODUCT",

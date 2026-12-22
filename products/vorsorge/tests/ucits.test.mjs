@@ -116,3 +116,16 @@ test("LS-Kurse: Vorlauf behaelt Reihen, Abruf beginnt bei Luecken, 'fehlt' erst 
   assert.deepEqual(t, ["E", "D", "A", "B"]);
   assert.deepEqual(abrufReihenfolge(["B"], m, "2026-12-21"), [], "heute schon geholt");
 });
+
+test("Klasse aus eindeutigem Namen schlaegt Aktienkorb synthetischer ETFs; Kanada und Developed haben Region", () => {
+  const aktienKorb = { klassen: { Aktien: 100 } };
+  assert.equal(T.classify("Amundi Smart Overnight Return UCITS ETF Acc", aktienKorb).klasse, "Geldmarkt");
+  assert.equal(T.classify("Invesco EUR AAA CLO UCITS ETF (Acc)", aktienKorb).klasse, "Anleihen");
+  assert.equal(T.classify("UBS CMCI Composite SF UCITS ETF USD acc", aktienKorb).klasse, "Rohstoffe");
+  assert.equal(T.classify("DWS Strategic Balance UCITS ETF C", aktienKorb).klasse, "Multi-Asset");
+  assert.equal(T.classify("Expat Slovenia SBI TOP UCITS ETF", aktienKorb).klasse, "Aktien");
+  assert.equal(T.classify("Pacer Global Cash Cows Dividend UCITS ETF", aktienKorb).klasse, "Aktien");
+  assert.equal(T.classify("VanEck Mortgage REIT Income UCITS ETF").klasse, "Immobilien");
+  assert.equal(T.classify("iShares MSCI Canada UCITS ETF").region, "kanada");
+  assert.equal(T.classify("VanEck Morningstar Developed Markets Dividend Leaders UCITS ETF").region, "welt");
+});

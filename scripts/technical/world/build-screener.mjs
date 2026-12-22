@@ -31,6 +31,7 @@ import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 import { loadIndex as loadCaConfirmations } from "../../market/lib/corporate-action-confirmations.mjs";
 import { loadIdentityQuarantine, QUARANTINE_REASON } from "../lib/identity-quarantine.mjs";
+import { EAI, fxLayer, europeCatalog, europeIds, europeManifest, EU_ID } from "../lib/ti-europe.mjs";
 
 const require = createRequire(import.meta.url);
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
@@ -44,6 +45,9 @@ const Indicators = require(join(root, "quant/engines/technical/indicators.js"));
 const Formations = require(join(root, "quant/engines/technical/formations.js"));
 const Model = require(join(root, "technical/engine/model.js"));
 const StockSummary = require(join(root, "technical/engine/stock-summary.js"));
+const Analysis = require(join(root, "quant/engines/technical/technical-analysis.js"));
+const Product = require(join(root, "quant/engines/technical/product-materialization.js"));
+const Europe = require(join(root, "technical/engine/europe.js"));
 /* Belegte, nicht bereinigte Kapitalmassnahmen der Marktdaten-Domaene (Kennzeichnung "bestaetigt", screen-row 1.13.0). */
 const caConfirmations = loadCaConfirmations(root);
 
@@ -63,6 +67,74 @@ export function seriesOf(ticker, bars) {
   const rows = bars.timestamps.map((d, i) => ({ date: d, open: bars.open[i], high: bars.high[i], low: bars.low[i], close: bars.close[i], volume: bars.volume[i] }));
   return Canonical.fromRows(rows, { instrumentId: ticker, exchange: "US", currency: "USD", timeframe: "1D",
     priceSeriesType: "SPLIT_ADJUSTED", source: "tiingo", sourceRevision: "technical-signals-v1" });
+}
+
+/* Europaeische Aktien (Owner 21.12.2026): eine europaeische Aktie ist eine Aktie wie jede neu aufgenommene US-Aktie. Sie steht mit
+   im Screener, in den Listen und Vorlagen, ohne eigene Seite. Rechnung wie im Chart (#/chart/EUROPE/<securityId>): die veroeffentlichte
+   Europa-Kurshistorie (discover/data/europe, Pruefsumme im Manifest), Splitbereinigung und Tore aus core/europe-analysis-input.js, Euro
+   ueber den zentralen FX-Layer (EZB-Referenzkurs je Tag; fehlt er, faellt nur der Nicht-Euro-Titel mit Grund weg), dann dieselben
+   Engines wie die US-Materialisierung (technical/engine/europe.js#instrument) und dieselbe Zeile (screen-row.js). Schluessel ist die
+   securityId (ref_SAP_DE_XETR), denn Europa-Kuerzel sind nicht eindeutig gegen US-Kuerzel; d = Boersenkuerzel (SAP.DE), cur = EUR.
+   Tagesschluesse ohne echte Spanne (closeOnly): Kennzahlen, die Hoch/Tief brauchen, bleiben leer wie im Chart (keine Scheinwerte). */
+export const EU_NEEDS_HL = ["adx", "supertrendUp", "psarUp", "aboveCloud", "aroonOsc", "stochK", "cci20", "williamsR", "insideBar", "nr7", "vortexBull",
+  "choppiness14", "elderImpulse", "ulcer14", "distChandelierLong", "atrPct", "candleBullish", "candleBearish", "candleNeutral", "candleBullDays", "candleBearDays", "candleWindow"];
+const EU_COUNTRY = { XETR: "DE", XFRA: "DE", XPAR: "FR", XAMS: "NL", XCSE: "DK", XWBO: "AT", XSWX: "CH", XMIL: "IT", XBRU: "BE", XLON: "GB", XMAD: "ES" };
+/* Kursluecken brauchen Eroeffnung und Spanne: auf reinen Schlusskursen waere jede Tagesbewegung eine „Luecke“. */
+const CLOSE_ONLY_NO_FORMATION = new Set(["GAP_UP", "GAP_DOWN"]);
+export function blankCloseOnly(row) {
+  for (const k of Object.keys(row)) {
+    const b = k.split("@")[0];
+    if (EU_NEEDS_HL.includes(b)) row[k] = null;
+    else if (b.startsWith("formation") && Array.isArray(row[k])) row[k] = row[k].filter((x) => !CLOSE_ONLY_NO_FORMATION.has(Array.isArray(x) ? x[0] : x));
+  }
+}
+export function europeRows(base, { benchmark, only, skipped, fx } = {}) {
+  const manifest = europeManifest(base);
+  if (!manifest) return [];
+  const catalog = europeCatalog(base), layer = fx === undefined ? fxLayer(base) : fx, VT = { CanonicalBars: Canonical, Analysis, ProductMaterialization: Product };
+  const out = [], skip = (r) => { const k = "EUROPE_" + r; skipped[k] = (skipped[k] || 0) + 1; };
+  for (const id of europeIds(manifest)) {
+    if (only && !only.has(id)) continue;
+    if (EAI.blockedReason(manifest, id)) { skip("PUBLICATION_BLOCKED"); continue; }
+    const binding = (manifest.history && manifest.history[id] && manifest.history[id].MAX) || manifest.series[id];
+    const url = binding && typeof binding.url === "string" ? binding.url : "";
+    const path = url.startsWith("/discover/data/europe/") && !url.includes("..") ? join(base, url.slice(1)) : null;
+    if (!path || !existsSync(path)) { skip("SERIES_UNAVAILABLE"); continue; }
+    const raw = readJSON(path);
+    if (!raw || raw.securityId !== id || !Array.isArray(raw.points)) { skip("SERIES_INVALID"); continue; }
+    const cur = String(raw.quoteUnit || raw.currency || "").toUpperCase();
+    let series = raw;
+    if (cur !== "EUR") {
+      const conv = layer ? layer.regionSeries(raw.points, cur, "EUROPE") : null;
+      if (!conv || !conv.available || !Array.isArray(conv.points) || conv.points.length !== raw.points.length) { skip("FX_UNAVAILABLE"); continue; }
+      series = Object.assign({}, raw, { points: conv.points, currency: "EUR", quoteUnit: "EUR", ohlc: EAI.convertOhlc(raw, conv.points) });
+    }
+    const input = EAI.daily(series, { securityId: id });
+    if (input.status !== "READY") { skip(input.reason || "NOT_READY"); continue; }
+    const cat = catalog.get(id) || {};
+    const ticker = cat.ticker || (raw.listingId ? String(raw.listingId).split(":").pop() : null) || id;
+    try {
+      const inst = Europe.instrument({ input, entry: { s: id, a: EAI.micOf(id) }, ticker, benchmark: null, original: cur === "EUR" ? null : cur }, VT);
+      if (!inst.bars || !Array.isArray(inst.bars.close) || inst.bars.close.length < 60) { skip("INSUFFICIENT_BARS"); continue; }
+      const wk = EAI.weekly(series, { securityId: id }), bundle = inst.bundle || null;
+      const bars = inst.bars;
+      const row = Row.computeRow({
+        ticker: id, name: cat.name || cat.companyName || raw.name || ticker, securityId: id,
+        bars, series: Canonical.fromRows(bars.timestamps.map((d, i) => ({ date: d, open: bars.open[i], high: bars.high[i], low: bars.low[i], close: bars.close[i], volume: bars.volume[i] })),
+          { instrumentId: id, exchange: EAI.micOf(id) || "EUROPE", currency: "EUR", timeframe: "1D", priceSeriesType: "SPLIT_ADJUSTED", source: "europe", sourceRevision: "technical-europe" }),
+        features: bundle && bundle.featuresAtCutoff || null, structure: bundle && bundle.structure && bundle.structure.state || null,
+        weekly: wk.status === "READY" ? wk.points : null, multiTimeframe: input.closeOnly ? null : bundle && bundle.multiTimeframe || null,
+        chartSeries: bundle && bundle.chartSeries || null, benchmark, universeAsOf: null, caConfirmations: null
+      });
+      if (input.closeOnly) blankCloseOnly(row);
+      if (!bundle) row.noBundle = true;
+      const tail = Staleness.tailRun(bars.timestamps.map((d, i) => [d, bars.close[i]]));
+      row.frozenSince = tail && tail.run >= Staleness.DEFAULTS.dailyMinRun ? tail.since : null;
+      Object.assign(row, { d: ticker, cur: "EUR", rg: "EU", co: EU_COUNTRY[EAI.micOf(id)] || null });
+      out.push(row);
+    } catch (e) { skip("ROW_FAILED"); }
+  }
+  return out;
 }
 
 /** Felder, die bei eingefrorener Reihe leer sind (SCREENER_FRESHNESS.md): alle Abfragefelder ausser Kurs und Datenqualitaet. */
@@ -135,6 +207,7 @@ export function build(options = {}) {
       }
     }
   }
+  if (options.europe !== false && !options.limit && (!only || [...only].some((t) => EU_ID.test(t)))) rows.push(...europeRows(base, { benchmark, only, skipped, fx: options.fx }));
   /* Stichtag des Universums = haeufigster letzter Bar; "fresh" danach setzen (keine Uhrzeit, reproduzierbar). */
   const freq = {};
   rows.forEach((r) => { freq[r.asOf] = (freq[r.asOf] || 0) + 1; });
@@ -166,7 +239,7 @@ export function build(options = {}) {
   rows.forEach((r) => (r.formations || []).forEach(([type, state]) => { const k = type + ":" + state; formationCounts[k] = (formationCounts[k] || 0) + 1; }));
   const meta = {
     schemaVersion: "vu-technical-meta-1.0.0", asOf, generatedFrom, versions,
-    counts: { rows: rows.length, fresh: rows.filter((r) => r.fresh).length, stale: rows.filter((r) => !r.fresh).length,
+    counts: { rows: rows.length, europe: rows.filter((r) => r.rg === "EU").length, fresh: rows.filter((r) => r.fresh).length, stale: rows.filter((r) => !r.fresh).length,
       withVolume: rows.filter((r) => r.hasVolume).length, withWeekly: rows.filter((r) => r.weeks >= 40).length,
       with200Weeks: rows.filter((r) => r.newHigh200w !== null).length, noBundle: rows.filter((r) => r.noBundle).length,
       suspectJump: rows.filter((r) => r.suspectJumpAt).length,
@@ -175,6 +248,7 @@ export function build(options = {}) {
     skipped, formations: formationCounts,
     sources: {
       daily: "quant/data/product/technical-signals-v1 (Materialisierung, SPLIT_ADJUSTED, 270 Tagesbars + Vollhistorien-Features)",
+      europe: "discover/data/europe (manifest.json, series-long; core/europe-analysis-input.js, Euro ueber quant/data/market/fx/ecb), technical/engine/europe.js#instrument",
       weekly: "quant/data/product/technical-signals-v1 bundle.multiTimeframe (Wochen/Monat aus der vollen Tageshistorie, OHLCV); Ersatz: quant/data/market/discover-series-long (Wochenschluesse, SPLIT_ADJUSTED)",
       benchmark: "quant/data/market/discover-series/ref_SPY.json",
       names: "quant/data/product/universe-list-v1.json.gz",
@@ -193,6 +267,13 @@ export function build(options = {}) {
  * @returns {{ shards: number, stocks: number, maxBytes: number, errors: string[] }}
  */
 export function writeStockSummary(out, artifact) {
+  /* Je-Aktie-Stand nur fuer US-Kuerzel (Leser: Identity.shardKey(Kuerzel)); europaeische Zeilen (rg EU) zeigt der Chart selbst. */
+  const eu = artifact.cols.rg ? artifact.cols.rg.map((v) => v === "EU") : null;
+  if (eu && eu.some(Boolean)) {
+    const cols = {};
+    for (const k of Object.keys(artifact.cols)) cols[k] = artifact.cols[k].filter((_, i) => !eu[i]);
+    artifact = { ...artifact, cols, count: cols.s.length };
+  }
   const { shards, count } = StockSummary.build(artifact);
   const errors = [];
   let maxBytes = 0;

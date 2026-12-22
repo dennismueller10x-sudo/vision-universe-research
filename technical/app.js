@@ -118,6 +118,18 @@
     }, function (e) { screenerP = null; delete cache[M.SCREENER_PATH]; throw e; });
     return screenerP;
   }
+  /* Regionsfilter: derselbe Datensatz, nur die Zeilen der Region (Spalten gekuerzt), je Region einmal gebaut. */
+  var regional = {};
+  function regionalData(D, rg) {
+    if (regional[rg] && regional[rg].src === D) return regional[rg].D;
+    var C = D.artifact.cols, keep = [];
+    for (var i = 0; i < C.s.length; i++) if (inRegion({ s: C.s[i], rg: C.rg ? C.rg[i] : null, co: C.co ? C.co[i] : null }, rg)) keep.push(i);
+    var cols = {};
+    Object.keys(C).forEach(function (k) { cols[k] = keep.map(function (i) { return C[k][i]; }); });
+    var art = Object.assign({}, D.artifact, { cols: cols, count: keep.length }), out = { ds: Q.createDataset(art), artifact: art, meta: D.meta };
+    regional[rg] = { src: D, D: out };
+    return out;
+  }
   /* Mini-Kursverlauf der Trefferkarten aus spark-v1.json (eigene Datei seit Vertrag 1.2.0): erst nach dem ersten Bild
      geladen; bis dahin bleibt der reservierte Platz leer. Ohne Datei bleibt die Karte ohne Linie (kein Fehler). */
   var sparkP = null, sparkMap = null;
@@ -192,7 +204,7 @@
       var pts = s && s.status === "CALCULATED" && s.ticker === ticker && s.securityId === id && Array.isArray(s.points) ? s.points.filter(function (p) { return p && typeof p[0] === "string" && isNum(p[1]); }) : [];
       if (!pts.length) return null;
       var last = pts[pts.length - 1], prev = pts.length > 1 ? pts[pts.length - 2] : null;
-      return { value: last[1], date: last[0].slice(0, 10), changePct: prev && prev[1] > 0 ? (last[1] / prev[1] - 1) * 100 : null };
+      return { value: last[1], date: last[0].slice(0, 10), changePct: prev && prev[1] > 0 ? (last[1] / prev[1] - 1) * 100 : null, prevDate: prev ? prev[0].slice(0, 10) : null };
     }).catch(function () { return null; });
   }
   function loadWeekly(ticker) {
@@ -419,10 +431,17 @@
     return el("span", { class: "tc-befund is-" + dir, title: M.hitSentence(row, wanted) }, [dir === "up" ? "▲ " : dir === "down" ? "▼ " : "", text]);
   }
   /** C10 Aktienzeile aus einer Screener-Zeile (Kurs = veroeffentlichter Schluss, Bewegung des letzten Tages). */
+  /* Europaeische Aktien (Owner 21.12.2026) stehen gemischt zwischen US-Aktien: Schluessel s ist die securityId, gezeigt wird das
+     Boersenkuerzel (d, SAP.DE), Kurse in Euro (cur). Ziel ist ihr Chart (M.chartHref kennt #/chart/EUROPE/<securityId>). */
+  function labelOf(row) { return (row && row.d) || (row && row.s) || ""; }
+  function isEURow(row) { return !!(row && M.EU_ID.test(String(row.s || ""))); }
   function rowHtml(row, sub) {
     var sp = sparkMap && sparkMap[row.s];
-    return U.stockRow({ ticker: row.s, name: shortName(row.n) || row.s, sub: sub || row.s, chart: sp && VC ? VC.sparkline(sp) : "", price: row.close, currency: "USD", changePct: isNum(row.chg1d) ? row.chg1d * 100 : null });
+    return U.stockRow({ ticker: labelOf(row), name: shortName(row.n) || labelOf(row), sub: sub || labelOf(row), chart: sp && VC ? VC.sparkline(sp) : "", price: row.close, currency: row.cur || "USD", changePct: isNum(row.chg1d) ? row.chg1d * 100 : null });
   }
+  /* Regionsfilter (Owner 21.12.2026): nur eine Option, Standard „Alle“ (alle Regionen gemischt), Adresse ...&region=usa|europa|deutschland. */
+  var REGIONS = [[null, "Alle"], ["usa", "USA"], ["europa", "Europa"], ["deutschland", "Deutschland"]];
+  function inRegion(row, rg) { if (!rg) return true; var eu = row.rg === "EU" || isEURow(row); return rg === "usa" ? !eu : rg === "europa" ? eu : eu && row.co === "DE"; }
   /** Trefferkarte: Aktienzeile + Befund in Worten + Datenhinweise. */
   function hitRow(row, wanted, href) {
     var flags = [];
@@ -673,12 +692,12 @@
   function paintFresh(host, list, E) {
     host.removeAttribute("aria-busy");
     put(host, list.length ? list.map(function (p) {
-      var f = p.f, row = { s: p.s, n: p.n, chg1d: p.chg1d, formations: [f] }, d = f[1] === "CONFIRMED" && f[4] ? (f[4] === "UP" ? 1 : -1) : patternDir(E, [f[0]]), name = shortName(row.n) || row.s;
+      var f = p.f, row = { s: p.s, n: p.n, d: p.d || null, chg1d: p.chg1d, formations: [f] }, d = f[1] === "CONFIRMED" && f[4] ? (f[4] === "UP" ? 1 : -1) : patternDir(E, [f[0]]), name = shortName(row.n) || row.s;
       var spark = p.sp || sparkMap && sparkMap[row.s];
       var sp = el("span", { class: "tk-nc-sp", "aria-hidden": "true" }); /* C06 Kleinform: Linie mit neongrüner Fläche und Endpunkt (assets/vu-chart.js). */
       sp.innerHTML = spark && VC ? VC.sparkline(spark, { width: 220, height: 80 }) : "";
-      return el("a", { class: "tk-tile tk-tap tk-nc", role: "listitem", href: "/aktie/#/" + encodeURIComponent(row.s), "data-vu-stock": row.s, "data-vu-stock-name": name, title: M.hitSentence(row, [f[0]]) }, [
-        el("span", { class: "tk-nc-h" }, [h(U.logo(row.s)), el("span", { class: "tk-f1" }, [el("b", { class: "tk-b8", text: name }), el("span", { class: "tk-xs tk-mut", text: freshSentence(f) })])]), sp,
+      return el("a", { class: "tk-tile tk-tap tk-nc", role: "listitem", href: "/aktie/#/" + encodeURIComponent(labelOf(row)), "data-vu-stock": isEURow(row) ? null : row.s, "data-vu-stock-name": isEURow(row) ? null : name, title: M.hitSentence(row, [f[0]]) }, [
+        el("span", { class: "tk-nc-h" }, [h(U.logo(labelOf(row))), el("span", { class: "tk-f1" }, [el("b", { class: "tk-b8", text: name }), el("span", { class: "tk-xs tk-mut", text: freshSentence(f) })])]), sp,
         el("span", { class: "tk-nc-f" }, [h(U.chg(isNum(row.chg1d) ? row.chg1d * 100 : null)), el("span", { class: "tk-xs tk-mut", text: M.directionWords(d) })])]);
     }) : [el("p", { class: "tc-note tk-note", text: "In den letzten Tagen haben die Regeln kein neues Chartmuster gefunden." })]);
   }
@@ -860,6 +879,8 @@
       var D = L.D, ds = D.ds, light = L.light, built = preset ? { query: Object.assign({ limit: 200 }, preset.query), dropped: [] }
         : parsed ? { query: Object.assign({}, parsed.query, { limit: 200 }), dropped: [] }
         : tplFrom ? { query: Object.assign({}, tplFrom.query, { limit: 200 }), dropped: [] } : M.queryFromState(st);
+      var rg = p.region === "usa" || p.region === "europa" || p.region === "deutschland" ? p.region : null;
+      if (rg && !light) { D = regionalData(D, rg); ds = D.ds; }
       var res = light ? { count: 0, funnel: [], error: false } : Q.evaluate(ds, built.query);
       if (res.error) { put(body, stateBox("Ungültige Abfrage", res.errors.map(function (e) { return e.code; }).join(", "))); put(results, []); return; }
       var rules = built.query.groups.reduce(function (a, g) { return a + g.filters.length; }, 0);
@@ -975,7 +996,10 @@
       var actions = el("div", { class: "tc-actions2" }, [
         el("button", { type: "button", class: "vu-btn vu-btn--ink tc-save-btn", onclick: function () { saveForm.hidden = !saveForm.hidden; if (!saveForm.hidden) saveName.focus(); } }, [glyph("save"), "Suche speichern"]),
         el("button", { type: "button", class: "vu-btn vu-btn--line", onclick: function () { openPush(); } }, [h(U.glyph("bell", 18)), "Melden"])]);
-      put(results, [el("div", { class: "vu-sect" }, [el("h2", { text: "Treffer" }), sortSel]),
+      var cur = p.region || null, regionRow = el("div", { class: "vu-chips tc-regions", role: "group", "aria-label": "Region filtern" }, REGIONS.map(function (r) {
+        return el("a", { class: "vu-chip", href: withParam("region", r[0]), "aria-pressed": String(cur === r[0]), "aria-current": cur === r[0] ? "page" : null, text: r[1] });
+      }));
+      put(results, [el("div", { class: "vu-sect" }, [el("h2", { text: "Treffer" }), sortSel]), regionRow,
         res.count ? view : stateBox("Keine Treffer", "Keine Aktie erfüllt diese Regeln. Weniger Filter oder „Mindestens eine“ erweitern die Auswahl."),
         table || !res.count ? null : more, res.count > idx.length ? el("p", { class: "tc-note", text: "Gezeigt werden höchstens " + idx.length.toLocaleString("de-DE") + " von " + res.count.toLocaleString("de-DE") + " Treffern." }) : null,
         actions, saveForm, saveMsg, funnel].concat(probier));
@@ -1000,7 +1024,7 @@
         el("div", { class: "tc-table-wrap" }, el("table", { class: "tc-table tc-ptable" }, [
           el("thead", {}, el("tr", {}, [el("th", { scope: "col", text: "Aktie" }), el("th", { scope: "col", text: "Muster" })].concat(use.map(function (id) { return el("th", { scope: "col", class: "num", text: lbl(Q.field(id), tf) }); }), [el("th", { scope: "col", class: "num", text: "Kurs" })]))),
           el("tbody", {}, rows.map(function (x) {
-            return el("tr", {}, [el("th", { scope: "row" }, el("a", { href: M.chartHref(x.r.s), text: x.r.s })), el("td", { class: "tc-pt-muster" + (x.up ? " is-up" : ""), text: x.muster })]
+            return el("tr", {}, [el("th", { scope: "row" }, el("a", { href: M.chartHref(x.r.s), text: labelOf(x.r) })), el("td", { class: "tc-pt-muster" + (x.up ? " is-up" : ""), text: x.muster })]
               .concat(use.map(function (id) { var v = x.r[Q.columnKey(id, tf)]; return el("td", { class: "num", text: isNum(v) ? valueText(id, v) : "–" }); }), [el("td", { class: "num", text: M.price(x.r.close) })]));
           }))])),
         el("p", { class: "tc-note", text: "Profi-Ansicht: Tabelle mit frei wählbaren Spalten. Gezeigt werden die Treffer der aktuellen Suche." }),
@@ -1546,8 +1570,8 @@
       else { var chg = b.close[t] / b.close[t - 1] - 1; head.setPrice({ value: b.close[t], currency: "USD", changePct: isNum(chg) ? chg * 100 : null, changeLabel: "zum Vortag", kind: "close", at: M.dateDe(b.timestamps[t]), date: String(b.timestamps[t]).slice(0, 10) }); }
       if (typeof global.requestAnimationFrame === "function") return new Promise(function (done) { global.requestAnimationFrame(function () { global.requestAnimationFrame(done); }); });
     });
-    Promise.all([instrumentP, loadEngines(), loadIndex().catch(function () { return null; }), loadEvidence(), headP]).then(function (r) {
-      var inst = r[0].inst, D = r[2], name = D ? D.name(T) : null;
+    Promise.all([instrumentP, loadEngines(), loadIndex().catch(function () { return null; }), loadEvidence(), headP, publishedP]).then(function (r) {
+      var inst = r[0].inst, D = r[2], name = D ? D.name(T) : null, pub = r[5];
       var headName = head.el && head.el.querySelector(".vu-shead-name");
       if (name && headName && headName.textContent === T) headName.textContent = shortName(name) || name;
       doc.title = T + " · " + (route.tab === "studio" ? "Chart Studio" : "Chart") + " · Technical · Vision Universe®";
@@ -1566,7 +1590,7 @@
       /* Verlauf der letzten 12 Monate: im Kapitel sofort, im Befund-Sheet erst beim Öffnen (dieselbe Rechnung). */
       var histOf = function () { if (!hist.length && !st.frozenSince) hist = VT.Formations.history(prep, fromIdx, t); return hist; };
       if (route.tab === "signals") return renderSignals(body, { T: T, S: S, analysis: analysis, F: F, levels: levels, hist: histOf(), inst: inst, D: D, st: st, name: name, teil: route.params && route.params.teil });
-      if (route.tab !== "studio") return renderSimple(body, { ideen: ideen, ctx: ctx, head: head, T: T, S: S, cs: cs, analysis: analysis, levels: levels, F: F, inst: inst, D: D, st: st, name: name, histOf: histOf, fromDate: b.timestamps[fromIdx] });
+      if (route.tab !== "studio") return renderSimple(body, { ideen: ideen, ctx: ctx, head: head, T: T, S: S, cs: cs, analysis: analysis, levels: levels, F: F, inst: inst, D: D, st: st, name: name, histOf: histOf, fromDate: b.timestamps[fromIdx], pub: pub });
       var ind = { ema20: VT.Indicators.compute(S, "ema", { period: 20 }).values, ema50: VT.Indicators.compute(S, "ema", { period: 50 }).values, sma150: VT.Indicators.compute(S, "sma", { period: 150 }).values,
         bb: VT.Indicators.compute(S, "bollinger").values, rsi: VT.Indicators.compute(S, "rsi").values, macd: VT.Indicators.compute(S, "macd").values, stoch: VT.Indicators.compute(S, "stochastic").values };
       /* Weitere Katalog-Indikatoren; ohne Volumen liefert compute() einen Fehler und die Schicht bleibt leer. */
@@ -2464,6 +2488,12 @@
     loadChartWidget().then(function (Chart) {
       if (!Chart || !Chart.create) { put(host, stateBox("Chart nicht verfügbar", "Die Chart-Komponente konnte nicht geladen werden.")); return; }
       var eod = H.dates.map(function (d, i) { return [d, H.close[i]]; });
+      /* Eine Vortags-Wahrheit im 1T (ADR-002, scripts/quality/chart-worlds-qa.mjs): Der Kopf zeigt den veroeffentlichten Schluss (loadPublishedClose);
+         hinkt die Analyse ihm eine Sitzung hinterher (Technical-Lauf nach dem Abendlauf), endete die Reihe des Charts am Vortag, und die 1T-Pille
+         rechnete den letzten 5-Minuten-Kurs statt des Schlusses (AFG 21.12.2026: +0,68 % statt +0,72 %). Dann haengt der Chart genau diesen einen
+         veroeffentlichten Schluss an, nur wenn sein Vorgaenger der letzte Analysebalken ist. Die Analyse behaelt ihren Stichtag. */
+      var pubC = X.pub, lastD = eod.length ? String(eod[eod.length - 1][0]).slice(0, 10) : null;
+      if (pubC && isNum(pubC.value) && lastD && pubC.date > lastD && pubC.prevDate === lastD) eod = eod.concat([[pubC.date, pubC.value]]);
       /* Der Strom kommt nur, wenn die gemeinsame Freigabe ihn fuer diesen Ticker erlaubt (sonst bleibt es beim Snapshot). */
       var RT = global.VURealtimeCapability && global.VUDisplayPolicy ? global.VURealtimeCapability.create({ loadJSON: fetchJSON, displayPolicy: global.VUDisplayPolicy }) : null;
       /* Europa: Kurse schon in Euro, kein Live-Strom, lange Reihe aus der Europa-Veroeffentlichung (Wochenschluesse). */

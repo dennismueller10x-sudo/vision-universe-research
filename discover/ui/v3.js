@@ -34,16 +34,17 @@
   function uid(ctx) { return (ctx && ctx.universeId) || 'US_REAL'; }
   /* App-Konzept 2 (Owner 16.11.2026): Ein Tipp auf eine US-Aktie öffnet die Vorschau des Rahmens (data-vu-stock,
      assets/vu-stock-sheet.js), „Ganz öffnen“ die gemeinsame Aktienseite /aktie/#/<T>. Ziel jedes Aktien-Elements ist darum
-     /aktie/#/<T>; die alte Discover-Aktienseite (#/s/US_REAL/<T>) bleibt für Lesezeichen erreichbar. Europa behält #/s/EUROPE/<id>. */
+     /aktie/#/<T>; die alte Discover-Aktienseite (#/s/US_REAL/<T>) bleibt für Lesezeichen erreichbar, ebenso #/s/EUROPE/<id>. */
   function usStock(ctx) { return uid(ctx) === 'US_REAL'; }
-  function stockHref(ctx, s) { return usStock(ctx) ? '/aktie/#/' + encodeURIComponent(s) : '#/s/' + uid(ctx) + '/' + encodeURIComponent(s); }
+  /* Europa-Phase 2 (Owner 21.12.2026): auch Europa-Aktien (securityId) führen auf /aktie/#/<securityId> (aktie/europa.js). */
+  function stockHref(ctx, s) { return usStock(ctx) || uid(ctx) === 'EUROPE' ? '/aktie/#/' + encodeURIComponent(s) : '#/s/' + uid(ctx) + '/' + encodeURIComponent(s); }
   /** Merkmale für die Vorschau des Rahmens (nur US-Aktien): als Text (HTML) oder an ein Element. */
   function stockAttrs(ctx, s, nm) { return usStock(ctx) ? ' data-vu-stock="' + esc(s) + '" data-vu-stock-name="' + esc(nm || s) + '"' : ''; }
   function markStock(a, ctx, s, nm) { if (usStock(ctx)) { a.setAttribute('data-vu-stock', s); a.setAttribute('data-vu-stock-name', nm || s); } return a; }
   /** Vorschau aus Code öffnen (Swipen, Suche): lädt die Vorschau wie der Rahmen; ohne Vorschau folgt es dem Ziel. */
   function openStock(ctx, s, nm) {
     var href = stockHref(ctx, s);
-    if (!usStock(ctx)) { location.hash = href; return; }
+    if (!usStock(ctx)) { if (href.charAt(0) === '#') location.hash = href; else location.assign(href); return; }
     if (D.memory) D.memory.recordView(s, { universeId: uid(ctx), companyName: nm || null }); /* „Zuletzt angesehen“ wie bisher auf der Aktienseite */
     var go = function () { location.assign(href); };
     var run = function () { try { global.VUStockSheet.open(s, { name: nm || s }).then(function (ok) { if (!ok) go(); }, go); } catch (e) { go(); } };

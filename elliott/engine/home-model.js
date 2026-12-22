@@ -1,11 +1,11 @@
 /* VISION UNIVERSE ELLIOTT — engine/home-model.js. Reine Darstellungslogik der Startseite (kein DOM, kein Netz), UMD.
-   Vertrag: elliott-home-1.2.0 (scripts/technical/elliott-home/home.mjs). Die Seite erfindet nichts: Zaehlbar-Liste, Reihen, Rollen und
+   Vertrag: elliott-home-1.3.0 (scripts/technical/elliott-home/home.mjs). Die Seite erfindet nichts: Zaehlbar-Liste, Reihen, Rollen und
    Reihenfolge kommen fertig aus dem Index; hier entstehen nur Worte, Zahlenformate, Filter, Adressen und Suche. */
 (function (global) {
   "use strict";
 
   var VERSION = "elliott-home-model-1.4.0";
-  var SCHEMAS = { "vu-elliott-home-1.0.0": "elliott-home-1.0.0", "vu-elliott-home-1.1.0": "elliott-home-1.1.0", "vu-elliott-home-1.2.0": "elliott-home-1.2.0" };
+  var SCHEMAS = { "vu-elliott-home-1.0.0": "elliott-home-1.0.0", "vu-elliott-home-1.1.0": "elliott-home-1.1.0", "vu-elliott-home-1.2.0": "elliott-home-1.2.0", "vu-elliott-home-1.3.0": "elliott-home-1.3.0" };
   var INDEX_PATH = "/quant/data/technical-intelligence/v3/elliott-home.json";
   var DETAIL_BASE = "/elliott/#/";
   var PAGE = 24;
@@ -135,6 +135,7 @@
     s.zaehlbar = params.get("zaehlbar") === "1";
     s.bilanz = params.get("bilanz") === "1";
     s.q = (params.get("q") || "").slice(0, 60);
+    var rg = params.get("region"); if (REGION_PARAM[rg]) s.rg = rg;
     if (/^[A-Za-z0-9.-]{1,12}$/.test(lead)) { s.ticker = lead.toUpperCase(); s.detailQuery = q >= 0 ? h.slice(q + 1) : ""; }
     else if (/^EUROPE\/ref_[A-Z0-9_]+_[A-Z0-9]{4}$/.test(lead)) { s.ticker = lead.slice(7); s.region = "EUROPE"; s.detailQuery = q >= 0 ? h.slice(q + 1) : ""; }
     return s;
@@ -151,8 +152,43 @@
     if (s.zaehlbar) p.push("zaehlbar=1");
     if (s.bilanz) p.push("bilanz=1");
     if (s.q) p.push("q=" + encodeURIComponent(s.q));
+    if (s.rg && REGION_PARAM[s.rg]) p.push("region=" + s.rg);
     return "#/" + (p.length ? "?" + p.join("&") : "");
   }
+  /* Regionen (Owner 21.12.2026): europaeische Aktien sind Aktien wie neu aufgenommene US-Aktien. Startseite, Listen und Radar zeigen alle
+     Regionen gemischt; „Alle“ ist der Standard und steht nicht in der Adresse. Der Regionsfilter ist nur eine Option (#/?region=usa|europa|
+     deutschland). Kennzeichen kommen aus dem Index (scripts/technical/elliott-home/home.mjs: rg „EU“, co Land); US-Zeilen tragen keins. */
+  var REGIONS = [[null, "Alle"], ["usa", "USA"], ["europa", "Europa"], ["deutschland", "Deutschland"]];
+  var REGION_PARAM = { usa: 1, europa: 1, deutschland: 1 };
+  function inRegion(item, rg) {
+    if (!rg || !item) return true;
+    var eu = item.rg === "EU" || isEuropeId(item.t);
+    if (item.kind === "market" || item.market) return false;
+    if (rg === "usa") return !eu;
+    if (rg === "europa") return eu;
+    return eu && (item.co === "DE" || /_DE_[A-Z0-9]{4}$/.test(String(item.t || "")));
+  }
+  /** Sicht einer Region auf den Index: dieselben Felder, nur die Zeilen der Region. Ohne Region derselbe Index (keine Kopie). */
+  function forRegion(home, rg) {
+    if (!home || !rg || !REGION_PARAM[rg]) return home;
+    var keep = function (x) { return inRegion(x, rg); }, out = Object.assign({}, home);
+    var cards = (home.cards || []).filter(keep), ids = {};
+    cards.forEach(function (c) { ids[c.id] = 1; });
+    out.cards = cards;
+    out.rows = (home.rows || []).map(function (r) { var k = (r.ids || []).filter(function (id) { return ids[id]; }); return Object.assign({}, r, { ids: k, total: cards.filter(function (c) { return k.indexOf(c.id) >= 0; }).length }); }).filter(function (r) { return r.ids.length; });
+    var a = applicableOf(home);
+    if (a) {
+      var rows = a.rows.filter(keep), reg = a.regions || {}, eu = reg.EU || { n: 0, counted: 0 }, part = rg === "usa" ? { n: a.n - eu.n, counted: a.counted - eu.counted } : rg === "europa" ? eu : reg.DE || { n: 0, counted: 0 };
+      out.applicable = Object.assign({}, a, { rows: rows, count: rows.length, high: rows.filter(function (r) { return r.app === "HIGH"; }).length, n: part.n, counted: part.counted });
+    }
+    if (home.radar && Array.isArray(home.radar.rows)) { var rr = home.radar.rows.filter(keep), rx = home.radar.regions, rn = rx ? rx[{ usa: "US", europa: "EU", deutschland: "DE" }[rg]] : null;
+      out.radar = Object.assign({}, home.radar, { rows: rr, count: typeof rn === "number" ? rn : rr.length }); }
+    if (Array.isArray(home.events)) out.events = home.events.filter(keep);
+    out.markets = null;
+    return out;
+  }
+  /** Adresse mit gesetzter Region (null = Alle). */
+  function withRegion(hash, rg) { var s = parseHash(hash); s.rg = rg || null; return buildHash(s); }
   /* Alte Adresse: der Leistenplatz "Welle 3" heisst "Zaehlbar" (Konzept EHV, Entscheidung 2). #/?welle=3 ohne weitere Filter fuehrt auf die Liste. */
   var ZAEHLBAR_HASH = "#/?zaehlbar=1";
   function redirectOf(hash) {
@@ -312,6 +348,7 @@
     pct: pct, range: range, headlineTier: headlineTier, otherTiers: otherTiers, price: price, dateDe: dateDe,
     waveLabel: waveLabel, roleLabel: roleLabel, ariaLabel: ariaLabel, detailHref: detailHref, isEuropeId: isEuropeId,
     parseHash: parseHash, buildHash: buildHash, isFiltered: isFiltered, matches: matches, filterCards: filterCards, chipGroups: chipGroups, withChip: withChip, filterTitle: filterTitle,
+    REGIONS: REGIONS, inRegion: inRegion, forRegion: forRegion, withRegion: withRegion,
     rowHref: rowHref, validate: validate, emptyState: emptyState,
     norm: norm, searchEntries: searchEntries, cardsByTicker: cardsByTicker, searchHint: searchHint,
     PATTERN_DE: PATTERN_DE, STRUCTURE_DE: STRUCTURE_DE, APPLICABLE_DE: APPLICABLE_DE, ZAEHLBAR_HASH: ZAEHLBAR_HASH,
