@@ -61,6 +61,8 @@ export const isSynth = (f, name) => !!(f?.swap === true || /synth|swap/i.test(f?
 /** Quant-Durchschnitt nur, wenn mindestens 50 % des Fondsgewichts einen Quant-Wert haben (Owner 18.12.2026); der ETF bleibt sonst gelistet. */
 export const quantSichtbar = (qw, qc) => qw > 0 && qc >= QUANT_MIN_COVER;
 const MAXPOS = 600;
+/** Recherche darf die Anlageklasse setzen, wenn der Name sie nicht verraet (z. B. "VANGUARD FUNDS PLC GBP Hedged"). */
+const KLASSEN = new Set(["Aktien", "Anleihen", "Immobilien", "Rohstoffe", "Geldmarkt", "Multi-Asset", "Krypto"]);
 
 export const ISSUERS = [
   ["ishares", "iShares", /^(ISHARES|ISH|IS\b|ISHS|ISHSV|ISHSII|ISHSIII|ISHSVII|ISIV|IS2|IS3)/],
@@ -444,7 +446,7 @@ async function main() {
       v: vol ? Math.round(vol / 1e6) : null, ev: evNorm(f?.ertragsverwendung) || evAusName(name),
       sw: f?.swap ?? null, rp: f?.replikation || null, au: f?.auflage || null,
       tr: !!u.lsx, sc: !!(u.gettex || u.xetra), xe: !!u.xetra, tg: !!u.tradegate, us: !EU_SITZ.test(u.isin),
-      ix: tax.indexKey, kl: tax.klasse, re: RECH[u.isin]?.region || tax.region, th: tax.themen, sti: tax.stil,
+      ix: tax.indexKey, kl: KLASSEN.has(RECH[u.isin]?.klasse) ? RECH[u.isin].klasse : tax.klasse, re: RECH[u.isin]?.region || tax.region, th: tax.themen, sti: tax.stil,
       p: Object.fromEntries(K.map((k) => [k, zz[k]?.prozent ?? null])), pa5: zz["5J"]?.proJahr ?? null, ps,
       q: A?.q ?? null, qc: A?.qc ?? null, fc: A?.fc ?? null, hn: A?.n ?? null, kgv: A?.mu?.kgv ?? null, sib: sib || null,
       d: f ? 2 : A || lx ? 1 : 0,
