@@ -3,8 +3,8 @@
  "engineVersion": "vu-setup-1.0.0",
  "mappingVersion": "setup-mapping-1.0.0",
  "methodologyVersion": "setup-state-v1.0.0",
- "generatedAt": "2026-12-19T13:34:00.000Z",
- "asOf": "2026-12-18",
+ "generatedAt": "2026-12-22T00:23:14.000Z",
+ "asOf": "2026-12-21",
  "approval": {
   "state": "APPROVED",
   "approvedBy": "info@visionuniverse.de",
@@ -327,21 +327,21 @@
  "observed": 5325,
  "unavailable": 0,
  "stateCounts": {
-  "NO_SETUP": 4456,
-  "WATCH": 440,
-  "SETUP_FORMING": 410,
-  "CONFIRMED": 19,
+  "NO_SETUP": 4444,
+  "WATCH": 436,
+  "SETUP_FORMING": 429,
+  "CONFIRMED": 16,
   "ACTIVE": 0,
   "RISK_RISING": 0,
   "INVALIDATED": 0,
   "EXIT": 0
  },
  "ruleCounts": {
-  "setup.watch.bullish-trend": 352,
-  "setup.none.fallback": 4456,
-  "setup.forming.complete-setup-awaiting-trigger": 410,
-  "setup.watch.confirmed-structure-near-high": 88,
-  "setup.confirmed.structure-trend-volume": 19
+  "setup.forming.complete-setup-awaiting-trigger": 429,
+  "setup.none.fallback": 4444,
+  "setup.watch.bullish-trend": 351,
+  "setup.watch.confirmed-structure-near-high": 85,
+  "setup.confirmed.structure-trend-volume": 16
  },
  "pathTier": {
   "states": [
@@ -417,7 +417,8 @@
    "2026-12-15",
    "2026-12-16",
    "2026-12-17",
-   "2026-12-18"
+   "2026-12-18",
+   "2026-12-21"
   ],
   "minimumRequired": 2
  },
@@ -1056,32 +1057,20 @@
   "ZY",
   "Z_"
  ],
- "observationDrift": {
-  "asOf": "2026-12-18",
-  "publishedHash": "908a6759106ef50f599f93ce70cc5f4c",
-  "recomputedHash": "455995cea28be517e4d17caf1e07d511",
-  "rowsPublished": 5265,
-  "rowsToday": 5264,
-  "rowsAdded": 0,
-  "rowsChanged": 1,
-  "addedOnly": false,
-  "columnsDiffer": false,
-  "note": "Die veroeffentlichte Beobachtung bleibt unveraendert. Sie wurde an diesem Stichtag veroeffentlicht und wird nicht durch eine heutige Neuberechnung ersetzt - auch nicht durch eine, die nur Zeilen hinzufuegen wuerde."
- },
+ "observationDrift": null,
  "staleBundles": {
-  "count": 61,
-  "cutoff": "2026-12-18",
+  "count": 65,
+  "cutoff": "2026-12-21",
   "rule": "Bundles mit dataCutoff vor dem Stichtag gehen nicht in die Beobachtung dieses Stichtags ein.",
   "byDataCutoff": {
    "2026-12-02": 5,
+   "2026-12-18": 13,
    "2026-12-04": 4,
    "2026-12-08": 2,
-   "2026-12-15": 1,
    "2026-11-13": 2,
    "2026-11-20": 3,
    "2026-11-27": 4,
    "2026-11-17": 2,
-   "2026-12-17": 8,
    "2026-12-01": 1,
    "2026-09-18": 1,
    "2026-12-10": 4,
@@ -1107,6 +1096,10 @@
     "dataCutoff": "2026-12-02"
    },
    {
+    "ticker": "AHT",
+    "dataCutoff": "2026-12-18"
+   },
+   {
     "ticker": "AHT-P-D",
     "dataCutoff": "2026-12-04"
    },
@@ -1127,10 +1120,6 @@
     "dataCutoff": "2026-12-04"
    },
    {
-    "ticker": "ALCYF",
-    "dataCutoff": "2026-12-15"
-   },
-   {
     "ticker": "BKH",
     "dataCutoff": "2026-11-13"
    },
@@ -1147,12 +1136,24 @@
     "dataCutoff": "2026-11-27"
    },
    {
+    "ticker": "CHMI",
+    "dataCutoff": "2026-12-18"
+   },
+   {
+    "ticker": "CHMI-P-A",
+    "dataCutoff": "2026-12-18"
+   },
+   {
+    "ticker": "CHMI-P-B",
+    "dataCutoff": "2026-12-18"
+   },
+   {
     "ticker": "CLGN",
     "dataCutoff": "2026-11-17"
    },
    {
     "ticker": "CNO-P-A",
-    "dataCutoff": "2026-12-17"
+    "dataCutoff": "2026-12-18"
    },
    {
     "ticker": "CRMT",
@@ -1176,23 +1177,23 @@
    },
    {
     "ticker": "F-P-B",
-    "dataCutoff": "2026-12-17"
+    "dataCutoff": "2026-12-18"
    },
    {
     "ticker": "F-P-D",
-    "dataCutoff": "2026-12-17"
+    "dataCutoff": "2026-12-18"
+   },
+   {
+    "ticker": "FEED",
+    "dataCutoff": "2026-12-18"
    },
    {
     "ticker": "FULC",
     "dataCutoff": "2026-12-14"
    },
    {
-    "ticker": "GCTK",
-    "dataCutoff": "2026-12-17"
-   },
-   {
     "ticker": "GL-P-D",
-    "dataCutoff": "2026-12-17"
+    "dataCutoff": "2026-12-18"
    },
    {
     "ticker": "GPMT-P-A",
@@ -1279,28 +1280,16 @@
     "dataCutoff": "2026-11-20"
    },
    {
+    "ticker": "RPID",
+    "dataCutoff": "2026-12-18"
+   },
+   {
     "ticker": "RYET",
     "dataCutoff": "2026-12-14"
    },
    {
     "ticker": "SLE",
     "dataCutoff": "2026-12-02"
-   },
-   {
-    "ticker": "SPKLU",
-    "dataCutoff": "2026-10-13"
-   },
-   {
-    "ticker": "SPKLW",
-    "dataCutoff": "2026-10-13"
-   },
-   {
-    "ticker": "SST",
-    "dataCutoff": "2026-12-02"
-   },
-   {
-    "ticker": "SSTI",
-    "dataCutoff": "2026-11-27"
    }
   ]
  }
