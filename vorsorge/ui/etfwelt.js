@@ -66,7 +66,7 @@
   }
   W.shortName = shortName;
   var THEME_ICON = { ki: "kuenstliche-intelligenz", halbleiter: "halbleiter-chips", cyber: "cybersecurity", cloud: "rechenzentren-cloud", tech: "software-it", ruestung: "defense-aerospace", raumfahrt: "raumfahrt", clean: "erneuerbare-energien", uran: "kernenergie-uran", wasser: "infrastruktur", gesundheit: "gesundheit", finanzen: "banken-fintech", fintech: "banken-fintech", emob: "elektromobilitaet", infra: "infrastruktur", immobilien: "immobilien-reits", rohstoffe: "rohstoffe-bergbau", gaming: "streaming-gaming", konsum: "konsum-marken", energie: "oel-gas", landwirt: "landwirtschaft-agtech" };
-  var REGION = { welt: "Welt", usa: "USA", europa: "Europa", deutschland: "Deutschland", em: "Schwellenländer", japan: "Japan", china: "China", indien: "Indien", asien: "Asien-Pazifik", uk: "Großbritannien", schweiz: "Schweiz" };
+  var REGION = { welt: "Welt", usa: "USA", europa: "Europa", deutschland: "Deutschland", em: "Schwellenländer", japan: "Japan", china: "China", indien: "Indien", asien: "Asien-Pazifik", uk: "Großbritannien", kanada: "Kanada", schweiz: "Schweiz" };
   var KLASSEN = ["Aktien", "Anleihen", "Geldmarkt", "Immobilien", "Rohstoffe", "Multi-Asset", "Krypto"];
   var STIL = (TX && TX.LABELS.stil) || {};
   var THEMEN = (TX && TX.LABELS.themen) || {};

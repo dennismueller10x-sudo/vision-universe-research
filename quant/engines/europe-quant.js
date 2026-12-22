@@ -59,8 +59,9 @@
   var FactorEvidence = isNode ? require("./factor-evidence.js") : global.VUFactorEvidence;
   var Series = isNode ? require("./return-series.js") : global.VUReturnSeries;
   var QuantScore = isNode ? require("./ranking-score.js") : global.VURankingScore;
+  var UsScale = isNode ? require("./europe-us-scale.js") : global.VUEuropeUsScale;
 
-  var VERSION = "europe-quant-1.1.0";
+  var VERSION = "europe-quant-2.0.0";
   var POPULATION = "EUROPE";
   var FACTORS = ["momentum", "risk"];
   var RULES = Object.freeze({
@@ -185,6 +186,26 @@
     return { asOf: f.asOf, values: f.values, fieldStatus: f.fieldStatus, benchmarkStale: !!f.benchmarkStale };
   }
 
+  /* US-Massstab (europe-us-scale.js): Komponente in der US-Verteilung platzieren; Position in der US-Verteilung der Faktorwerte. */
+  function usComponent(usScale, key, raw, direction, division, industry) {
+    var p = UsScale.place(usScale.reference, key, raw, direction, division, industry);
+    return p ? { score: p.score, peerLevel: p.peerLevel } : null;
+  }
+  function setBand(f, position) {
+    f.position = position;
+    var band = FactorEvidence.bandForPosition(position);
+    f.band = band ? band.id : null;
+    f.bandLabel = band ? band.label : null;
+  }
+  function assignPositions(out, pick, scores, usSorted) {
+    var sorted = usSorted ? null : scores.filter(finite).sort(function (a, b) { return a - b; });
+    out.forEach(function (o, index) {
+      var f = pick(o);
+      if (f.state !== "AVAILABLE") return;
+      setBand(f, usSorted ? UsScale.insertedPosition(usSorted, scores[index]) : FactorEvidence.positionOf(sorted, scores[index]));
+    });
+  }
+
   function mandatoryMet(spec, components) {
     return (spec.mandatory || []).every(function (id) {
       return components.some(function (c) { return c.id === id && c.state === "AVAILABLE"; });
@@ -194,8 +215,10 @@
   /**
    * Rangfolge in der Grundgesamtheit EUROPE. rows: [{securityId, factorRow}], contract: quant-v2.json.
    * Ergebnis je Zeile: factors {momentum, risk} mit Komponenten (raw, score), Position und Stufe.
+   * options.usScale {reference, factorScores}: statt in Europa in der US-Verteilung eingestuft (rows[i].division: SIC-Bereich oder null).
    */
-  function rankPopulation(rows, contract) {
+  function rankPopulation(rows, contract, options) {
+    var usScale = options && options.usScale;
     var out = rows.map(function () { return { factors: {} }; });
     var fallback = contract.normalization.peerFallback;
     var minimum = fallback[fallback.length - 1].minimumValidIssuers;
@@ -210,7 +233,8 @@
         var valid = raws.filter(finite).length;
         var bounds = FactorEvidence.winsorBounds(raws);
         var clamped = raws.map(function (v) { return v === null ? null : FactorEvidence.clamp(v, bounds); });
-        var pct = valid >= minimum ? FactorEvidence.midrankPercentiles(clamped, component.direction) : raws.map(function () { return null; });
+        var pct = usScale ? raws.map(function (v, i) { var c = usComponent(usScale, factorId + ":" + component.id, v, component.direction, rows[i].division || null, rows[i].industry || null); return c ? c.score : null; })
+          : valid >= minimum ? FactorEvidence.midrankPercentiles(clamped, component.direction) : raws.map(function () { return null; });
         return { component: component, raws: raws, pct: pct };
       });
       var scores = rows.map(function (row, index) {
@@ -218,7 +242,7 @@
           var raw = pc.raws[index], score = pc.pct[index];
           return { id: pc.component.id, weight: pc.component.weight, direction: pc.component.direction,
             state: finite(score) ? "AVAILABLE" : "UNAVAILABLE",
-            reason: finite(score) ? null : (raw === null ? "INPUT_NOT_MATERIALIZED" : "POPULATION_TOO_SMALL"),
+            reason: finite(score) ? null : (raw === null ? "INPUT_NOT_MATERIALIZED" : usScale ? "US_REFERENCE_MISSING" : "POPULATION_TOO_SMALL"),
             raw: round(raw, 6), score: round(score, 2) };
         });
         var assembled = FactorEvidence.assembleFactor(spec, components);
@@ -229,16 +253,8 @@
           availableWeight: round(assembled.availableWeight, 4), components: components };
         return assembled.state === "AVAILABLE" ? assembled.score : null;
       });
-      /* Stufe aus der Position unter den bewerteten Titeln (factor-band-2.0.0, positionOf wie die US-Seite). */
-      var sorted = scores.filter(finite).sort(function (a, b) { return a - b; });
-      out.forEach(function (o, index) {
-        var f = o.factors[factorId];
-        if (f.state !== "AVAILABLE") return;
-        f.position = FactorEvidence.positionOf(sorted, scores[index]);
-        var band = FactorEvidence.bandForPosition(f.position);
-        f.band = band ? band.id : null;
-        f.bandLabel = band ? band.label : null;
-      });
+      /* Stufe aus der Position (factor-band-2.0.0): unter den bewerteten Titeln oder, im US-Massstab, in der US-Verteilung. */
+      assignPositions(out, function (o) { return o.factors[factorId]; }, scores, usScale ? usScale.factorScores[factorId] : null);
     });
     return out;
   }
@@ -315,7 +331,8 @@
    * records: [{securityId, fundamentals: compute()-Ergebnis oder null, template: Vorlagen-Id oder null}]
    * Ergebnis je Record: {quality, growth, value, profitability, revisions} im Format von rankPopulation.
    */
-  function rankFundamentals(records, contract) {
+  function rankFundamentals(records, contract, options) {
+    var usScale = options && options.usScale;
     var fallback = contract.normalization.peerFallback, minimum = fallback[fallback.length - 1].minimumValidIssuers;
     var cache = {};
     function scoresFor(factorId, component, cohort) {
@@ -328,8 +345,11 @@
         var v = r.fundamentals.raws ? r.fundamentals.raws[component.id] : null;
         return finite(v) ? v : null;
       });
-      var u = universeScores(raws, component.id, component.direction, minimum);
-      cache[key] = { raws: raws, pct: u.pct, valid: u.valid };
+      var u = usScale ? { pct: raws.map(function (v, i) {
+        var c = usComponent(usScale, (cohort === TEMPLATE_COHORT ? UsScale.TEMPLATE_PREFIX : "") + factorId + ":" + component.id, v, component.direction, records[i].division || null, records[i].industry || null);
+        return c ? c.score : null;
+      }) } : universeScores(raws, component.id, component.direction, minimum);
+      cache[key] = { raws: raws, pct: u.pct };
       return cache[key];
     }
     var out = records.map(function () { return {}; });
@@ -341,7 +361,7 @@
           var s = scoresFor(factorId, component, cohort), raw = s.raws[index], score = s.pct[index];
           if (finite(score)) return { id: component.id, weight: component.weight, direction: component.direction, state: "AVAILABLE", reason: null, raw: round(raw, 6), score: round(score, 2) };
           var reason = !r.fundamentals ? "FUNDAMENTALS_UNAVAILABLE"
-            : raw !== null ? "POPULATION_TOO_SMALL"
+            : raw !== null ? (usScale ? "US_REFERENCE_MISSING" : "POPULATION_TOO_SMALL")
             : MARKET_CAP_DEPENDENT.indexOf(component.id) >= 0 && !finite(r.fundamentals.marketCap) ? (r.fundamentals.marketCapReason || "NO_PIT_SHARE_COUNT")
             : "INPUT_NOT_MATERIALIZED";
           return { id: component.id, weight: component.weight, direction: component.direction, state: "UNAVAILABLE", reason: reason, raw: round(raw, 6), score: null };
@@ -357,15 +377,7 @@
           availableWeight: round(assembled.availableWeight, 4), template: spec.template ? r.template : null, components: components };
         return assembled.state === "AVAILABLE" ? assembled.score : null;
       });
-      var sorted = scores.filter(finite).sort(function (a, b) { return a - b; });
-      out.forEach(function (o, index) {
-        var f = o[factorId];
-        if (f.state !== "AVAILABLE") return;
-        f.position = FactorEvidence.positionOf(sorted, scores[index]);
-        var band = FactorEvidence.bandForPosition(f.position);
-        f.band = band ? band.id : null;
-        f.bandLabel = band ? band.label : null;
-      });
+      assignPositions(out, function (o) { return o[factorId]; }, scores, usScale ? usScale.factorScores[factorId] : null);
     });
     out.forEach(function (o) {
       o.revisions = { state: "UNAVAILABLE", reason: "BLOCKED_EXTERNAL", score: null, availableWeight: 0, components: [] };
@@ -375,10 +387,12 @@
 
   /**
    * Quant Score je Titel (ranking-score.js, vu-quant-score-1.0.0): gewichtetes Mittel der vorhandenen Faktorwerte
-   * mit den Gewichten des Vertrags, ab 60 % belegtem Gewicht. Platz und Stufe unter den europaeischen Titeln mit Score.
+   * mit den Gewichten des Vertrags, ab 60 % belegtem Gewicht. Platz X von N unter den europaeischen Titeln mit Score;
+   * Position und Stufe unter ihnen oder, mit options.usScale.weighted (US-Verteilung der Quant Scores), in der US-Verteilung.
    * factorsList: [{momentum: {score|state}, ...}] (score nur, wenn verfuegbar).
    */
-  function quantScores(factorsList, contract) {
+  function quantScores(factorsList, contract, options) {
+    var usWeighted = options && options.usScale ? options.usScale.weighted : null;
     var results = factorsList.map(function (factors) {
       var values = {};
       FACTOR_ORDER.forEach(function (id) {
@@ -398,10 +412,7 @@
       if (r.state !== "AVAILABLE") return;
       r.place = places.places["k" + i];
       r.of = places.total;
-      r.position = FactorEvidence.positionOf(sorted, r.value);
-      var band = FactorEvidence.bandForPosition(r.position);
-      r.band = band ? band.id : null;
-      r.bandLabel = band ? band.label : null;
+      setBand(r, usWeighted ? UsScale.insertedPosition(usWeighted, r.value) : FactorEvidence.positionOf(sorted, r.value));
     });
     return results;
   }

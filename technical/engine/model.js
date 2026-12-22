@@ -610,6 +610,7 @@
     pick.sort(function (a, b) { return a.at < b.at ? 1 : a.at > b.at ? -1 : b.dir - a.dir || b.vol - a.vol; });
     return pick.slice(0, max || 6).map(function (p) {
       var row = ds.row(p.i), o = { s: row.s, n: row.n, chg1d: isNum(row.chg1d) ? row.chg1d : null, f: p.f };
+      if (row.d) o.d = row.d;   /* europaeische Aktie: Boersenkuerzel zur Anzeige (s = securityId) */
       if (sp[row.s]) o.sp = sp[row.s];
       return o;
     });
