@@ -1,44 +1,35 @@
 {
  "schemaVersion": "geldfluss-1.1.0",
  "method": "geldfluss-m1",
- "generatedAt": "2026-12-19T05:01:59Z",
+ "generatedAt": "2026-12-22T05:06:44Z",
  "source": "SEC EDGAR XBRL (10-K, 20-F, 40-F, 10-Q): Rechenstruktur, Werte und Bezeichnungen der Berichte",
  "shardBy": "core/identity.js#shardKey",
  "rows": "rows/<shardKey>.json",
  "counts": {
-  "universe": 5278,
-  "withCik": 5267,
-  "withFlow": 3670,
-  "skipped": 1597,
-  "unchanged": 5028,
-  "rebuilt": 239,
+  "universe": 5274,
+  "withCik": 5264,
+  "withFlow": 3668,
+  "skipped": 1596,
+  "unchanged": 5030,
+  "rebuilt": 234,
   "errors": 0,
   "deferred": 0,
-  "requests": 5422,
-  "labelsWithoutGerman": 623,
-  "latestFilings": 5201,
-  "latestFilingsAnnual": 5039,
-  "latestFilingsQuarter": 4202
+  "requests": 5372,
+  "labelsWithoutGerman": 628,
+  "latestFilings": 5198,
+  "latestFilingsAnnual": 5036,
+  "latestFilingsQuarter": 4199
  },
  "validation": {
   "mode": "SEC-Frames",
-  "referenceValues": 83671,
+  "referenceValues": 83686,
   "tolerance": 0.02,
-  "removed": 1,
-  "mismatches": {
-   "OTLK": {
-    "end": "2025-09-30",
-    "art": "Umsatz",
-    "wert": 46070933,
-    "sec": [
-     1413535
-    ]
-   }
-  }
+  "removed": 0,
+  "mismatches": {}
  },
  "skippedReasons": {
   "keine Jahreswerte nach US-GAAP (z. B. IFRS-Bericht)": 546,
-  "Abgleich mit der SEC: Ergebnis weicht ab": 310,
+  "Abgleich mit der SEC: Ergebnis weicht ab": 309,
   "Abgleich mit der SEC: Umsatz weicht ab": 254,
   "kein Jahresbericht (10-K, 20-F, 40-F)": 228,
   "keine Jahreswerte (kein 10-K nach US-GAAP)": 115,
@@ -8395,14 +8386,6 @@
     "Q": "0001281761-26-000073"
    }
   },
-  "RFIL": {
-   "grund": "Abgleich mit der SEC: Ergebnis weicht ab",
-   "basis": {
-    "K0": "0001437749-26-001268",
-    "K2": "0001437749-24-002469",
-    "Q": "0001437749-26-030230"
-   }
-  },
   "RFL": {
    "grund": "Abgleich mit der SEC: Ergebnis weicht ab",
    "basis": {
@@ -11099,6 +11082,7 @@
   "Automotive Member",
   "B2 B2 CService Member",
   "B2 CService Member",
+  "Bad debt expenses",
   "Bank fees",
   "BankInterestIncome",
   "Betting Technology Content And Services",
@@ -11287,6 +11271,7 @@
   "Guarantor Obligations Provisions",
   "HRRecruitment Services Member",
   "Health And Nutritional Supplements Member",
+  "High Performance Products Segment",
   "Home Rental Services",
   "Hosting And Related Services Cost Of Goods And Services Sold",
   "Hosting And Related Services Revenue",
@@ -11374,6 +11359,7 @@
   "Loss On Private Placement",
   "Loss On Remeasurement Of Contract Asset For Digital Currency Receipt",
   "Loss from bad debt",
+  "Loss from investment disposal",
   "Machining Services Member",
   "Mah Jong And Casino Casual Games",
   "Maintenance, Support, and Learning",
@@ -11402,6 +11388,7 @@
   "New Construction Member",
   "No-Code Platform and Mobile Application",
   "Non Reflective Film Member",
+  "Non-Instrumentation and Other",
   "Non-scrubwear/Lifestyle",
   "Nonoperating Financing Income",
   "Occupancy Depreciation And Amortization",
@@ -11637,6 +11624,7 @@
   "Technology And Communications",
   "Technology Research and Development Expenses",
   "Technology Services Revenues",
+  "Technology Solutions Segment",
   "Telematics Products Costs",
   "Telematics Services Costs",
   "Third Party Sales",
