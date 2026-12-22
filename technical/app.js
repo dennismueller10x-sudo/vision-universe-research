@@ -204,7 +204,7 @@
       var pts = s && s.status === "CALCULATED" && s.ticker === ticker && s.securityId === id && Array.isArray(s.points) ? s.points.filter(function (p) { return p && typeof p[0] === "string" && isNum(p[1]); }) : [];
       if (!pts.length) return null;
       var last = pts[pts.length - 1], prev = pts.length > 1 ? pts[pts.length - 2] : null;
-      return { value: last[1], date: last[0].slice(0, 10), changePct: prev && prev[1] > 0 ? (last[1] / prev[1] - 1) * 100 : null };
+      return { value: last[1], date: last[0].slice(0, 10), changePct: prev && prev[1] > 0 ? (last[1] / prev[1] - 1) * 100 : null, prevDate: prev ? prev[0].slice(0, 10) : null };
     }).catch(function () { return null; });
   }
   function loadWeekly(ticker) {
@@ -1570,8 +1570,8 @@
       else { var chg = b.close[t] / b.close[t - 1] - 1; head.setPrice({ value: b.close[t], currency: "USD", changePct: isNum(chg) ? chg * 100 : null, changeLabel: "zum Vortag", kind: "close", at: M.dateDe(b.timestamps[t]), date: String(b.timestamps[t]).slice(0, 10) }); }
       if (typeof global.requestAnimationFrame === "function") return new Promise(function (done) { global.requestAnimationFrame(function () { global.requestAnimationFrame(done); }); });
     });
-    Promise.all([instrumentP, loadEngines(), loadIndex().catch(function () { return null; }), loadEvidence(), headP]).then(function (r) {
-      var inst = r[0].inst, D = r[2], name = D ? D.name(T) : null;
+    Promise.all([instrumentP, loadEngines(), loadIndex().catch(function () { return null; }), loadEvidence(), headP, publishedP]).then(function (r) {
+      var inst = r[0].inst, D = r[2], name = D ? D.name(T) : null, pub = r[5];
       var headName = head.el && head.el.querySelector(".vu-shead-name");
       if (name && headName && headName.textContent === T) headName.textContent = shortName(name) || name;
       doc.title = T + " · " + (route.tab === "studio" ? "Chart Studio" : "Chart") + " · Technical · Vision Universe®";
@@ -1590,7 +1590,7 @@
       /* Verlauf der letzten 12 Monate: im Kapitel sofort, im Befund-Sheet erst beim Öffnen (dieselbe Rechnung). */
       var histOf = function () { if (!hist.length && !st.frozenSince) hist = VT.Formations.history(prep, fromIdx, t); return hist; };
       if (route.tab === "signals") return renderSignals(body, { T: T, S: S, analysis: analysis, F: F, levels: levels, hist: histOf(), inst: inst, D: D, st: st, name: name, teil: route.params && route.params.teil });
-      if (route.tab !== "studio") return renderSimple(body, { ideen: ideen, ctx: ctx, head: head, T: T, S: S, cs: cs, analysis: analysis, levels: levels, F: F, inst: inst, D: D, st: st, name: name, histOf: histOf, fromDate: b.timestamps[fromIdx] });
+      if (route.tab !== "studio") return renderSimple(body, { ideen: ideen, ctx: ctx, head: head, T: T, S: S, cs: cs, analysis: analysis, levels: levels, F: F, inst: inst, D: D, st: st, name: name, histOf: histOf, fromDate: b.timestamps[fromIdx], pub: pub });
       var ind = { ema20: VT.Indicators.compute(S, "ema", { period: 20 }).values, ema50: VT.Indicators.compute(S, "ema", { period: 50 }).values, sma150: VT.Indicators.compute(S, "sma", { period: 150 }).values,
         bb: VT.Indicators.compute(S, "bollinger").values, rsi: VT.Indicators.compute(S, "rsi").values, macd: VT.Indicators.compute(S, "macd").values, stoch: VT.Indicators.compute(S, "stochastic").values };
       /* Weitere Katalog-Indikatoren; ohne Volumen liefert compute() einen Fehler und die Schicht bleibt leer. */
@@ -2488,6 +2488,12 @@
     loadChartWidget().then(function (Chart) {
       if (!Chart || !Chart.create) { put(host, stateBox("Chart nicht verfügbar", "Die Chart-Komponente konnte nicht geladen werden.")); return; }
       var eod = H.dates.map(function (d, i) { return [d, H.close[i]]; });
+      /* Eine Vortags-Wahrheit im 1T (ADR-002, scripts/quality/chart-worlds-qa.mjs): Der Kopf zeigt den veroeffentlichten Schluss (loadPublishedClose);
+         hinkt die Analyse ihm eine Sitzung hinterher (Technical-Lauf nach dem Abendlauf), endete die Reihe des Charts am Vortag, und die 1T-Pille
+         rechnete den letzten 5-Minuten-Kurs statt des Schlusses (AFG 21.12.2026: +0,68 % statt +0,72 %). Dann haengt der Chart genau diesen einen
+         veroeffentlichten Schluss an, nur wenn sein Vorgaenger der letzte Analysebalken ist. Die Analyse behaelt ihren Stichtag. */
+      var pubC = X.pub, lastD = eod.length ? String(eod[eod.length - 1][0]).slice(0, 10) : null;
+      if (pubC && isNum(pubC.value) && lastD && pubC.date > lastD && pubC.prevDate === lastD) eod = eod.concat([[pubC.date, pubC.value]]);
       /* Der Strom kommt nur, wenn die gemeinsame Freigabe ihn fuer diesen Ticker erlaubt (sonst bleibt es beim Snapshot). */
       var RT = global.VURealtimeCapability && global.VUDisplayPolicy ? global.VURealtimeCapability.create({ loadJSON: fetchJSON, displayPolicy: global.VUDisplayPolicy }) : null;
       /* Europa: Kurse schon in Euro, kein Live-Strom, lange Reihe aus der Europa-Veroeffentlichung (Wochenschluesse). */
