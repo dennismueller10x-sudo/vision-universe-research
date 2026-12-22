@@ -31,7 +31,7 @@
   var state = null;
 
   function isNum(v) { return typeof v === "number" && isFinite(v); }
-  var SHEET_IDS = ["fundamental", "quant", "technical", "supertrader", "hedgefonds", "elliott", "discover", "short"];
+  var SHEET_IDS = ["fundamental", "quant", "technical", "supertrader", "hedgefonds", "elliott", "discover", "short", "analysten"];
   /** Adresse #/<T> oder #/<T>/<modul> → {ticker, mod}; ein unbekanntes Modul zählt nicht (die Aktie öffnet ohne Fenster). */
   function routeOfHash() {
     /* Eine Schreibweise (Owner 29.11.2026): #/brk.b, #/BRK.B und #/BRK%20B meinen BRK-B (VUCore.StockAddress.normalizeTicker). */
@@ -98,7 +98,10 @@
   /* ------------------------------------------------------------- Kacheln */
   /* Leerverkäufe: kein Produkt, darum kein Symbol im Sprite; Kurve nach unten mit Pfeil, gleiche Strichstärke. */
   var SHORT_ICON = '<path d="M3 6.5l6 6 4-4 7.5 7.5"/><path d="M20.5 10.5v5.5H15"/>';
-  function icon(id, s) { return id === "short" ? '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + SHORT_ICON + "</svg>" : D.icon(id, s); }
+  /* Analysten (Benzinga, aktie/analysten.js): Zielscheibe als Symbol. */
+  var AN_ICON = '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>';
+  function icon(id, s) { if (id === "analysten") return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">' + AN_ICON + "</svg>";
+    return id === "short" ? '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + SHORT_ICON + "</svg>" : D.icon(id, s); }
   function mtile(id, name, pill, graphic) {
     return '<button type="button" class="k-tile k-tap" data-ak-sheet="' + id + '" aria-haspopup="dialog" style="padding:13px;min-height:158px;display:flex;flex-direction:column"><div class="k-fl k-g8"><div class="k-hud" style="width:30px;height:30px;border-radius:9px">' + icon(id, 17) + '</div><b class="k-sm">' + name + '</b></div><div class="k-f1 k-fl" style="justify-content:center;padding:6px 0">' + graphic + "</div>" + pill + "</button>";
   }
@@ -261,6 +264,7 @@
         }).join("") + '<p class="k-xs k-mut k-mt12">Platz nach der Regel der Reihe. Die Wörter oben sind Discovers Story. Keine Empfehlung.</p>' : '<p class="k-sm k-sec k-mt12">Anlass, Kurs und Unternehmen im Überblick.</p>') + mfoot(m.href, "Discover");
     },
     short: function (v) { return shortSheet(v); },
+    analysten: function (v) { return root.VUAktieAnalysten.sheet(v, analystState(v), anKit()); },
     hinweise: function (v) {
       var rows = [["Kurse", v.asOf.kurs ? "Schluss " + F.dateShort(v.asOf.kurs) + v.asOf.kurs.slice(0, 4) : null], ["Geschäftszahlen", v.asOf.zahlen ? "Pflichtmeldungen bis " + F.dateShort(v.asOf.zahlen) : null],
         ["Eigenschaften (Quant)", v.asOf.quant ? F.dateShort(v.asOf.quant) + v.asOf.quant.slice(0, 4) : null], ["Leerverkäufe (FINRA)", v.asOf.short ? "Stichtag " + F.dateShort(v.asOf.short) + v.asOf.short.slice(0, 4) : null], ["Methoden", v.asOf.supertrader ? F.dateShort(v.asOf.supertrader) + v.asOf.supertrader.slice(0, 4) : null], ["Investoren", v.asOf.fonds ? "Depots zum " + F.dateShort(v.asOf.fonds) + v.asOf.fonds.slice(0, 4) : null]];
@@ -274,7 +278,7 @@
       kehrt die Adresse auf /aktie/#/<T> zurück – ohne neuen Eintrag im Verlauf und ohne Neuladen. */
   function openSheet(id) {
     var v = state && state.view;
-    if (!v || !SHEETS[id] || (id === "short" ? !v.shortData : id !== "hinweise" && !v.modules[id])) return null;
+    if (!v || !SHEETS[id] || (id === "short" ? !v.shortData : id === "analysten" ? !analystOpenable(v) : id !== "hinweise" && !v.modules[id])) return null;
     /* Erst das leere Fenster, dann der Inhalt: die Grafik des Technical-Fensters richtet sich nach seiner Breite. */
     var el = S.ui.popup("vsk-m", "");
     if (!el) return null;
@@ -296,8 +300,8 @@
     if (!mod || !st.view) return;
     /* Das Reel (/aktie/#/<T>/reel) wartet nur auf seine Inhaltsdatei, nicht auf die Module. */
     if (mod === "reel") { if (st.reelReady) { st.pending = null; if (!openReel()) clearContext(st.ticker); } return; }
-    if (st.view.modules[mod]) { st.pending = null; openSheet(mod); }
-    else if (st.settled) { st.pending = null; clearContext(st.ticker); }
+    if (st.view.modules[mod] || (mod === "analysten" && analystOpenable(st.view))) { st.pending = null; openSheet(mod); }
+    else if (st.settled && !(mod === "analysten" && (analystState(st.view) || {}).status === "loading")) { st.pending = null; clearContext(st.ticker); }
   }
 
   /* ----------------------------------------------------------------- Reel
@@ -511,6 +515,22 @@
     var longest = String(name || "").split(/\s+/).reduce(function (m, w) { return Math.max(m, w.length); }, 0);
     return longest < 8 ? "34px" : "clamp(20px,calc((100vw - 174px) / " + (0.6 * longest).toFixed(2) + "),34px)";
   }
+  /* Analysten-Ratings (Benzinga, nur angemeldet): Zustand aus assets/vu-analysten.js, Darstellung aus aktie/analysten.js.
+     Der Knopf steht unter Discover; kommen die Daten nach dem Zeichnen, wird nur er ersetzt. Europa: kein Knopf. */
+  function analystOn(v) { return !!(v && !v.eu && root.VUAnalysten && root.VUAktieAnalysten && root.VUAnalysten.active()); }
+  function analystState(v) {
+    if (!analystOn(v)) return null;
+    var st = root.VUAnalysten.peek(v.ticker);
+    if (!st) root.VUAnalysten.load(v.ticker).then(function () {
+      var box = doc.getElementById("ak-an"), cur = state && state.view;
+      if (box && cur && cur.ticker === v.ticker) box.outerHTML = analystButton(cur) || "<span hidden></span>";
+      if (state && state.pending === "analysten") openPending();
+    });
+    return st || { status: "loading" };
+  }
+  function analystOpenable(v) { var st = analystState(v); return !!st && (st.status === "ok" || st.status === "signed-out"); }
+  function anKit() { return { esc: esc, money: F.money, pct: F.pct, dateDe: dateDe, mhead: mhead, icon: icon }; }
+  function analystButton(v) { var st = analystState(v); return st ? root.VUAktieAnalysten.button(v, st, anKit()) : ""; }
   function pageHtml(v) {
     var n = moduleCount(v), note = moduleNote(v), partner = v.eu ? null : S.ui.comparePartner(v), d = v.modules.discover;
     return '<header class="k-px k-fl k-g12"' + (v.eu ? "" : ' data-vu-stock="' + esc(v.ticker) + '" data-vu-stock-name="' + esc(v.name) + '"') + ">" + D.logo(v.ticker, "x") + '<div class="k-f1" style="min-width:0"><h1 style="margin:0;font-size:' + nameSize(v.short) + ';line-height:1.02;overflow-wrap:break-word">' + esc(v.short) + '</h1><div class="k-sm k-mut k-mt4">' + esc([v.what || v.rest, v.ticker].filter(Boolean).join(" · ")) + "</div>" + (v.sector || v.industry ? '<div class="k-sm k-mut k-mt4" id="ak-branche">' + esc([v.sector, v.industry].filter(Boolean).join(" · ")) + "</div>" : "") + "</div>" +
@@ -521,6 +541,7 @@
       storyHtml(v) +
       (n ? sh("Analyse aus " + n + " Modulen", "") .replace("</h2>", "</h2>" + (note ? "<span>" + esc(note) + "</span>" : "")) + '<div class="k-px" id="ak-mods" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">' + modulesHtml(v) + "</div>" : "") +
       (d ? '<div class="k-px k-mt8"><button type="button" class="k-tile k-tap k-fl k-g10" data-ak-sheet="discover" aria-haspopup="dialog" style="padding:12px 14px;text-align:left"><div class="k-hud" style="width:30px;height:30px;border-radius:9px">' + D.icon("discover", 17) + '</div><div class="k-f1"><b class="k-sm">Discover</b><div class="k-xs k-mut" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + (d.best ? "Platz " + d.best.rank + " · " + esc(titleCase(d.best.title)) : "Anlass, Kurs und Unternehmen im Überblick") + "</div></div>" + (d.rows ? '<span class="k-pill">' + d.rows + (d.rows === 1 ? " Reihe" : " Reihen") + "</span>" : "") + "</button></div>" : "") +
+      analystButton(v) +
       businessHtml(v) +
       (v.news.length ? '<div class="k-sh"><h2>Aus den News</h2><a class="k-tap" href="/insights/"><span>Alle ›</span></a></div><div class="k-rail">' + v.news.map(function (a) {
         return '<a class="k-cover k-tap" href="' + esc(a.href) + '" style="width:270px;height:170px">' + (a.image ? '<img data-src="' + esc(a.image) + '" alt="" decoding="async">' : "") + '<div class="sc"></div><div class="ct2">' + (a.tag ? '<span class="k-pill sm">' + esc(a.tag) + "</span>" : "") + '<div class="k-b8 k-mt4" style="line-height:1.1">' + esc(a.title) + "</div></div></a>";
