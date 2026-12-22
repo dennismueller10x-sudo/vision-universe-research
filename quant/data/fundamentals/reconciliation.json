@@ -49,14 +49,14 @@
     "acceptedMarketDataState": {
       "status": "CANONICAL_PER_INSTRUMENT",
       "owner": "R2-/Marktdaten-Workstream",
-      "sourceRunId": "50588737889",
+      "sourceRunId": "50991110605",
       "provenance": "quant/data/market/history/CANONICAL_SOURCE.json",
       "accepted": {
-        "PRODUCT_TITLES": 5759,
+        "PRODUCT_TITLES": 5757,
         "R2_SERIES_AVAILABLE": 7833,
-        "HISTORICAL_CHART_AVAILABLE": 5758,
+        "HISTORICAL_CHART_AVAILABLE": 5756,
         "HISTORICAL_CHART_AVAILABLE_PERCENT": 99.96,
-        "TECHNICAL_HISTORY_ELIGIBLE": 5339,
+        "TECHNICAL_HISTORY_ELIGIBLE": 5337,
         "TECHNICAL_HISTORY_ELIGIBLE_PERCENT": 84.42
       },
       "computed": {
@@ -65,25 +65,12 @@
         "PRODUCT_TITLES": 5757
       },
       "delta": {
-        "HISTORICAL_CHART_AVAILABLE": -2,
-        "TECHNICAL_HISTORY_ELIGIBLE": -2
+        "HISTORICAL_CHART_AVAILABLE": 0,
+        "TECHNICAL_HISTORY_ELIGIBLE": 0
       },
       "reconciled": true,
       "explanation": null,
-      "explainedDelta": {
-        "class": "APPROVED_UNIVERSE_EXIT",
-        "count": 2,
-        "members": [
-          "ref_HCAI",
-          "ref_VBNK"
-        ],
-        "additions": [],
-        "reasons": [
-          "CONFIRMED_LISTING_ENDED:SUCCESSOR_ISSUER",
-          "DORMANT_LISTING:PENNY_PRICE"
-        ],
-        "text": "2 belegte Abgaenge seit der Abnahme (CONFIRMED_LISTING_ENDED:SUCCESSOR_ISSUER, DORMANT_LISTING:PENNY_PRICE) automatisch angenommen; die naechste Deckungsmessung (pipeline-weekly, Teil deckung) nimmt den neuen Umfang in den Stand auf."
-      },
+      "explainedDelta": null,
       "note": "R2_SERIES_AVAILABLE (7.802) zaehlt gegen den WERTPAPIERSTAMM (7.803), nicht gegen das Produktuniversum (7.004) - es ist die Ablagedeckung und keine Produktkennzahl. Sie wird hier gefuehrt und NICHT in die Schnittmengen gerechnet.",
       "evidenceSources": [
         {
@@ -416,5 +403,5 @@
       }
     }
   },
-  "generatedAtUtc": "2026-12-22T06:32:38+00:00"
+  "generatedAtUtc": "2026-12-22T07:38:11+00:00"
 }
