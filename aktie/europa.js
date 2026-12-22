@@ -39,6 +39,9 @@
   var PATHS = Object.freeze({
     quant: "/quant/data/product/europe-quant-v1.json",
     ti: "/quant/data/technical-intelligence/v3/europe/index.json",
+    classification: "/discover/data/europe/classification.json",
+    reelIndex: "/aktie/reel-content/europa/index.json",
+    reel: function (t) { return "/aktie/reel-content/europa/" + encodeURIComponent(t) + ".json"; },
     spark: function (id) { return "/discover/data/europe/series/" + encodeURIComponent(id) + ".json"; },
     series: function (id) { return "/discover/data/europe/series-long/" + encodeURIComponent(id) + ".json"; },
     fundamentals: function (id) { return "/discover/data/europe/fundamentals/" + encodeURIComponent(id) + ".json"; }
@@ -137,6 +140,15 @@
    * VUStockSheet.model.summarize die Seite wie bei jeder Aktie.
    * x: {id, ticker, name, venue, fd (Europa-Aktiendatei), row (Quant-Zeile), price {value, date, changePct}, tech (techOf), blocked}
    */
+  /* Sektor und Branche: discover/data/europe/classification.json (scripts/discover/build-europe-classification.mjs), dieselbe
+     Taxonomie wie die US-Aktiendateien (SEC-SIC, Sektor sic.mjs#sectorFromSic, Branche = SIC-Hauptgruppe; VW: „Zyklischer Konsum ·
+     Fahrzeuge und Luftfahrt“). Ohne Eintrag keine Zeile, wie bei US-Aktien ohne Angabe. */
+  function sectorOf(doc, id) {
+    var map = doc && doc.schema === "vu-europe-classification-1" && doc.securities && typeof doc.securities === "object" ? doc.securities : null;
+    var c = map && id ? map[id] : null;
+    return c && typeof c.sectorLabel === "string" && c.sectorLabel ? [c.sectorLabel, typeof c.industry === "string" ? c.industry : ""] : null;
+  }
+
   function sourcesOf(x, keys) {
     var fd = x.fd || null, row = x.row || null, t = x.tech || null, p = x.price || null;
     var detail = { symbol: x.ticker, companyName: x.name, was: "", exchange: x.venue || "", asOf: p ? p.date : null,
@@ -160,9 +172,10 @@
    * Keine eigene Darstellung: nur Felder, die aktie/app.js für jede Aktie liest.
    */
   function patchView(v, x, M) {
-    v.name = x.name; v.short = euShort(x.name, M && M.shortName); v.rest = ""; v.what = x.venue || "";
+    v.name = x.name; v.short = euShort(x.name, M && M.shortName); v.rest = ""; v.what = x.karte || "";
+    var sec = sectorOf(x.classification, x.id); v.sector = sec ? sec[0] : ""; v.industry = sec ? sec[1] : "";
     v.money = x.money || "EUR";
-    v.quantUniverse = "europäischen Aktien";
+    v.quantUniverse = "Aktien";
     v.eu = { securityId: x.id, venue: x.venue || null, note: x.original ? "umgerechnet aus " + (x.original === "GBX" ? "GBP" : x.original) : null };
     var mods = v.modules || {}, href = x.href || function () { return null; };
     delete mods.discover; /* Discover-Fenster: Reihen gibt es nur für US-Aktien */
@@ -178,7 +191,7 @@
   }
 
   var model = Object.freeze({ resolve: resolve, euShort: euShort, isEuropeRoute: isEuropeRoute, sma: sma, techOf: techOf, quantOf: quantOf, ewDocOf: ewDocOf, peersOf: peersOf,
-    sourcesOf: sourcesOf, patchView: patchView, SUFFIX_MIC: SUFFIX_MIC, VENUE: VENUE, COUNTRY: COUNTRY, PATHS: PATHS });
+    sourcesOf: sourcesOf, patchView: patchView, sectorOf: sectorOf, SUFFIX_MIC: SUFFIX_MIC, VENUE: VENUE, COUNTRY: COUNTRY, PATHS: PATHS });
 
   var doc = root.document, S = root.VUStockSheet;
   if (!doc || !S) return Object.freeze({ VERSION: VERSION, model: model });
@@ -220,6 +233,49 @@
   }
 
   /**
+   * 1T und 1W wie die Europa-Seite in Discover (Owner 20.12.2026, discover/engines/europe-detail.js#lastSession/#lastWeek):
+   * 1T = der letzte Handelstag (Schluss gegen Vortagesschluss; Eröffnung/Hoch/Tief nur aus einem echten Tagesbalken, nie an
+   * einem ergänzten Schlusskurs), 1W = die letzten fünf Handelstage plus der Schluss davor. points: Euro, bereinigt.
+   */
+  function daysOf(points, raw, year) {
+    var E = root.VUDiscover && root.VUDiscover.EuropeDetail;
+    if (!E || !E.lastSession || !points.length) return { session: null, week: null };
+    var last = points[points.length - 1], rawLast = raw && Array.isArray(raw.points) ? raw.points.filter(function (p) { return p[0] === last[0]; })[0] : null;
+    var k = rawLast && rawLast[1] > 0 ? last[1] / rawLast[1] : null;
+    var row = year && year.ohlc && Array.isArray(year.ohlc.rows) ? year.ohlc.rows.filter(function (r) { return r[0] === last[0]; })[0] : null;
+    var bar = row && k ? { date: row[0], open: row[1] * k, high: row[2] * k, low: row[3] * k, close: last[1] } : null;
+    var fill = E.closeFill ? E.closeFill(raw && raw.provenance, points) : null;
+    var wk = E.lastWeek ? E.lastWeek(points) : null;
+    return { session: E.lastSession(points, { fillDates: fill ? fill.dates : [], bar: bar }), week: wk && wk.available ? wk.points : null };
+  }
+  /** 1T als eine Tageskerze (mit Tagesbalken) bzw. Säule Vortagesschluss → Schluss, keine erfundene Linie im Tag. */
+  function drawDay(el, t, size) {
+    var ns = "http://www.w3.org/2000/svg", F = S.fmt, w = Math.max(200, (size && size.w) || el.clientWidth || 360), h = Math.max(160, (size && size.h) || 220);
+    var mk = function (name, attrs, text) { var n = doc.createElementNS(ns, name); Object.keys(attrs).forEach(function (k) { n.setAttribute(k, attrs[k]); }); if (text) n.textContent = text; return n; };
+    var vals = [t.close, t.previousClose, t.open, t.high, t.low].filter(isNum), lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals), mid = (lo + hi) / 2, span = Math.max(hi - lo, t.close * 0.04);
+    lo = mid - span / 2 * 1.12; hi = mid + span / 2 * 1.12;
+    var pT = 14, pB = 26, pR = 58, Y = function (v) { return h - pB - (v - lo) / (hi - lo) * (h - pT - pB); };
+    var cx = 2 + (w - pR - 2) / 2, bw = Math.max(18, Math.min(56, (w - pR) * 0.08)), up = t.ohlc ? t.close >= t.open : !(isNum(t.change) && t.change < 0), col = up ? "#c8f531" : "#c4281c";
+    var label = "Letzter Handelstag " + F.dateShort(t.date) + ": Schluss " + F.money(t.close, "EUR") + (isNum(t.previousClose) ? ", Vortag " + F.money(t.previousClose, "EUR") + ", " + F.pct(t.changePct, 2) : "") + ", kein Verlauf im Tag";
+    var svg = mk("svg", { viewBox: "0 0 " + w + " " + h, width: "100%", height: h, role: "img", "aria-label": label, "data-range": "1T" });
+    if (isNum(t.previousClose)) {
+      svg.appendChild(mk("line", { x1: 2, x2: w - pR, y1: Y(t.previousClose).toFixed(1), y2: Y(t.previousClose).toFixed(1), stroke: "currentColor", "stroke-opacity": "0.45", "stroke-dasharray": "4 4" }));
+      svg.appendChild(mk("text", { x: w - pR + 6, y: (Y(t.previousClose) + 4).toFixed(1), "font-size": 12, fill: "currentColor", "fill-opacity": "0.6" }, F.num(t.previousClose, 2)));
+    }
+    if (t.ohlc) svg.appendChild(mk("line", { x1: cx, x2: cx, y1: Y(t.high).toFixed(1), y2: Y(t.low).toFixed(1), stroke: col, "stroke-width": 2 }));
+    var a = t.ohlc ? t.open : isNum(t.previousClose) ? t.previousClose : t.close, top = Math.min(Y(a), Y(t.close)), bot = Math.max(Y(a), Y(t.close));
+    svg.appendChild(mk("rect", { x: (cx - bw / 2).toFixed(1), y: top.toFixed(1), width: bw.toFixed(1), height: Math.max(2, bot - top).toFixed(1), rx: 3, fill: col }));
+    svg.appendChild(mk("text", { x: w - pR + 6, y: (Y(t.close) + 4).toFixed(1), "font-size": 12, "font-weight": 700, fill: "currentColor" }, F.num(t.close, 2)));
+    svg.appendChild(mk("text", { x: 2, y: h - 6, "font-size": 12, fill: "currentColor", "fill-opacity": "0.6" }, "Schlusskurs vom " + F.dateShort(t.date) + String(t.date).slice(0, 4) + " · kein Verlauf im Tag"));
+    el.appendChild(svg);
+    var facts = (t.ohlc ? [["Eröffnung", t.open], ["Hoch", t.high], ["Tief", t.low]] : []).concat([["Schluss", t.close]]).concat(isNum(t.previousClose) ? [["Vortag", t.previousClose]] : []);
+    var dl = doc.createElement("div"); dl.className = "k-fl k-g8 k-xs k-b7 k-mt4"; dl.style.flexWrap = "wrap";
+    facts.forEach(function (f) { var sp = doc.createElement("span"); sp.className = "k-mut"; sp.textContent = f[0] + " " + F.money(f[1], "EUR"); dl.appendChild(sp); });
+    el.appendChild(dl);
+    return { dispose: function () { if (svg.parentNode) svg.parentNode.removeChild(svg); if (dl.parentNode) dl.parentNode.removeChild(dl); } };
+  }
+
+  /**
    * Eine europäische Aktie laden. raw: Kürzel (SAP.DE) oder securityId aus der Adresse.
    * @returns {Promise<null|{securityId, ticker, src, view, points}>}  null: keine Europa-Aktie unter dieser Adresse.
    */
@@ -228,13 +284,16 @@
     if (!r) return Promise.resolve(null);
     var id = r.securityId;
     return Promise.all([getJSON(PATHS.quant), getJSON(PATHS.fundamentals(id)), getJSON(PATHS.series(id)), scripts(ANALYSIS),
-      getJSON(PATHS.ti), root.VUElliottHome ? true : S.data.script("/elliott/engine/home-model.js")]).then(function (a) {
+      getJSON(PATHS.ti), root.VUElliottHome ? true : S.data.script("/elliott/engine/home-model.js"), getJSON(PATHS.spark(id)),
+      root.VUDiscover && root.VUDiscover.EuropeDetail ? true : S.data.script("/discover/engines/europe-detail.js"), getJSON(PATHS.reelIndex), getJSON(PATHS.classification)]).then(function (a) {
       var q = a[0], fd = a[1], series = a[2] && a[2].securityId === id ? a[2] : null, ti = a[4];
       var row = q && Array.isArray(q.rows) ? q.rows.filter(function (y) { return y && y.securityId === id; })[0] || null : null;
       if (!row && !fd && !series) return null;
       var ticker = r.ticker || (row && row.ticker) || (fd && fd.ticker) || null, mic = EU_ID.exec(id)[1];
       var name = (row && row.name) || (fd && fd.name) || ticker || id;
-      return toEuro(series).then(function (conv) {
+      var reelP = a[8] && a[8].tickers && ticker && a[8].tickers[ticker] ? getJSON(PATHS.reel(ticker)) : Promise.resolve(null);
+      return Promise.all([toEuro(series), reelP]).then(function (cr) {
+        var conv = cr[0], reel = cr[1];
         var s = conv ? conv.series : series, points = [], price = null, tech = null, blocked = false;
         if (s && Array.isArray(s.points)) {
           /* Splits nur über core/europe-price-adjustment.js (ADR-002), sonst die veröffentlichte Reihe. */
@@ -250,14 +309,15 @@
           }
         }
         if (!conv) price = null; /* ohne Euro kein Kurs: die Seite zeigt keine fremde Währung als Euro */
+        var day = conv ? daysOf(points, series, a[6]) : { session: null, week: null };
         var ew = ewDocOf(ti, id), elliott = ew && ew.known ? M.elliottOf(ew, id, root.VUElliottHome) : null;
         var peers = q ? peersOf(q.rows, row, 8) : [];
-        var x = { id: id, ticker: ticker, name: name, venue: VENUE[mic] || mic, fd: fd, row: row, price: price, tech: tech, blocked: blocked, original: conv && conv.original,
+        var x = { id: id, ticker: ticker, name: name, venue: VENUE[mic] || mic, karte: reel && reel.ticker === ticker && typeof reel.karte === "string" ? reel.karte : null, classification: a[9], fd: fd, row: row, price: price, tech: tech, blocked: blocked, original: conv && conv.original,
           money: fd && fd.fundamentals && fd.fundamentals.units && fd.fundamentals.units.revenue || "EUR", elliott: elliott, href: hrefOf(id, ticker), compact: S.fmt.compact };
         return Promise.all(peers.map(sparkOf)).then(function (pp) {
           x.peers = pp;
           var src = sourcesOf(x, M.PROFILE_KEYS), view = patchView(M.summarize(src), x, M);
-          return { securityId: id, ticker: ticker || id, src: src, view: view, points: conv ? points : [] };
+          return { securityId: id, ticker: ticker || id, src: src, view: view, points: conv ? points : [], session: day.session, week: day.week };
         });
       });
     });
@@ -287,5 +347,5 @@
     });
   }
 
-  return Object.freeze({ VERSION: VERSION, model: model, load: load, bindHeart: bindHeart, isEuropeRoute: isEuropeRoute, resolve: resolve });
+  return Object.freeze({ VERSION: VERSION, model: model, load: load, bindHeart: bindHeart, drawDay: drawDay, isEuropeRoute: isEuropeRoute, resolve: resolve });
 });

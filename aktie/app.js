@@ -66,7 +66,8 @@
     if (!host || !st || !st.view || host.getAttribute("data-mounted") === st.ticker) return;
     host.setAttribute("data-mounted", st.ticker);
     if (st.chart) st.chart.dispose();
-    S.chart.mount(host, st.ticker, { label: st.view.name, points: st.eu ? st.eu.points : undefined, currency: st.eu ? "EUR" : undefined,
+    S.chart.mount(host, st.ticker, { label: st.view.name, points: st.eu ? st.eu.points : undefined, currency: st.eu ? "EUR" : undefined, week: st.eu ? st.eu.week : undefined,
+      day: st.eu && st.eu.session && root.VUAktieEuropa ? function (el, size) { return root.VUAktieEuropa.drawDay(el, st.eu.session, size); } : undefined,
       extendedReference: function () { var p = st.view && st.view.price; return p && isNum(p.value) && p.date ? { price: p.value, date: String(p.date).slice(0, 10) } : null; },
       onRange: function (r) { if (state !== st) return; st.lastRange = r; paintHead(); } }).then(function (c) { if (state === st) st.chart = c; else if (c) c.dispose(); });
   }

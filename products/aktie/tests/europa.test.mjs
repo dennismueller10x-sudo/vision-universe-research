@@ -109,6 +109,13 @@ test("Dieselbe Seite wie jede Aktie: Europa-Quellen laufen durch VUStockSheet.mo
   assert.match(v.facts[0].value, /€/);
   assert.equal(v.similar[0].name, "Siemens");
   assert.match(v.modules.quant.href, /ref_SAP_DE_XETR/, "Modul-Adresse aus dem Aktienkontext, nicht die US-Adresse");
+  assert.equal(v.what, "", "ohne Kurzbeschreibung nur das Kürzel, wie bei US-Aktien ohne Angabe");
+  assert.equal(v.sector, "", "ohne Eintrag in der Klassifikation keine Sektorzeile, wie bei US-Aktien ohne Angabe");
+  /* Klassifikation wie discover/data/europe/classification.json (SEC-SIC wie die US-Aktien), hier als Vertragsbeispiel. */
+  const classification = { schema: "vu-europe-classification-1", securities: { [x.id]: { sectorLabel: "Finanzen", industry: "Versicherungen" } } };
+  const va = M.patchView(S.model.summarize(M.sourcesOf(x, S.model.PROFILE_KEYS)), { ...x, classification, karte: "Versicherer mit Fondshaus" }, S.model);
+  assert.equal([va.sector, va.industry].join(" · "), "Finanzen · Versicherungen");
+  assert.equal(va.what, "Versicherer mit Fondshaus");
   /* Gesperrter Analyse-Eingang: „Keine Aussage zum Trend“ wie eine US-Aktie ohne gültigen Stand. */
   const b = M.patchView(S.model.summarize(M.sourcesOf({ ...x, tech: null, blocked: true }, S.model.PROFILE_KEYS)), { ...x, tech: null }, S.model);
   assert.equal(b.modules.technical.word, "Keine Aussage zum Trend");
@@ -126,6 +133,8 @@ test("Seite: Europa-Adressen gehen vor der US-Normalisierung; aktie/europa.js ze
   assert.match(app, /if \(euRoute\(\)\) return null;/, "SAP.DE oder VOD.L werden nie zu SAP-DE/VOD-L umgeschrieben");
   assert.match(app, /showEurope\(eu\.raw, eu\.mod\)/);
   assert.match(app, /reel-content\/europa\//, "Reel-Inhalte Europa wie bei US-Aktien");
+  assert.match(app, /VUAktieEuropa\.drawDay\(el, st\.eu\.session, size\)/, "1T = letzter Handelstag (Owner 20.12.2026), nicht grau");
+  assert.match(eu, /lastSession\(points, \{ fillDates/);
   assert.ok(html.indexOf("/aktie/europa.js") > 0 && html.indexOf("/aktie/europa.js") < html.indexOf("/aktie/app.js"), "europa.js vor app.js");
   assert.doesNotMatch(eu, /innerHTML|k-tile|k-sh|<h2/, "keine eigene Darstellung: Kopf, Kacheln und Fenster kommen aus aktie/app.js");
   assert.doesNotMatch(eu + app, /Europa · Übersicht|Zurück zu den europäischen Aktien|"Europäische Aktie/);
