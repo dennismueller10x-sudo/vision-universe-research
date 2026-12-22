@@ -25,6 +25,7 @@ import * as push from './push.mjs';
 import * as searches from './searches.mjs';
 import * as supertrader from './supertrader.mjs';
 import * as alerts from './alerts.mjs';
+import * as analysts from './analysts.mjs';
 import {runScheduled, needsAttention} from './cancellation.mjs';
 import {createBrevo, runBrevo} from './brevo.mjs';
 import * as pages from './public-pages.mjs';
@@ -103,6 +104,12 @@ const ROUTES = [
   ['POST', '/v1/alerts/thresholds', alerts.addThreshold, {csrf: true}],
   ['POST', '/v1/alerts/thresholds/remove', alerts.removeThreshold, {csrf: true}],
   ['POST', '/v1/alerts/thresholds/reactivate', alerts.reactivateThreshold, {csrf: true}],
+  // Analysten-Ratings (Benzinga): Lesen nur angemeldet; Betriebswege mit Bearer VU_ANALYSTS_INGEST_KEY (src/analysts.mjs).
+  ['GET', analysts.PATH, analysts.forTicker],
+  ['GET', '/v1/internal/analysts/state', analysts.state],
+  ['POST', '/v1/internal/analysts/ingest', analysts.ingest],
+  ['POST', '/v1/internal/analysts/record', analysts.record],
+  ['POST', '/v1/internal/analysts/coverage', analysts.coverage],
   ['GET', '/v1/plans', billing.plans],
   ['GET', '/v1/entitlements/check', billing.entitlementCheck],
   ['POST', '/v1/billing/checkout', billing.checkout, {csrf: true}],
@@ -178,9 +185,11 @@ export function createApp({env, fetchImpl = globalThis.fetch.bind(globalThis), n
         return pages.htmlError(e);
       }
     }
-    const route = ROUTES.find(([m, p]) => p === url.pathname && m === request.method);
+    // Pfad als Text oder als Muster (RegExp, z. B. /v1/analysts/<Ticker>).
+    const pathMatches = p => (typeof p === 'string' ? p === url.pathname : p.test(url.pathname));
+    const route = ROUTES.find(([m, p]) => pathMatches(p) && m === request.method);
     if (!route) {
-      const known = ROUTES.some(([, p]) => p === url.pathname);
+      const known = ROUTES.some(([, p]) => pathMatches(p));
       return json(request, cfg, known ? 405 : 404, {state: known ? 'METHOD_NOT_ALLOWED' : 'NOT_FOUND'});
     }
     const [, , handler, opts = {}] = route;
