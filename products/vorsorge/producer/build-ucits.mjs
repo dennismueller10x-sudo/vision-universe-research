@@ -22,7 +22,7 @@
      - Anteilsklassen ohne eigene Anbieterdaten erben Bestaende der Schwesterklasse
        (gleiche Fonds-LEI im ESMA-Register oder gleicher bereinigter Name). */
 import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from "node:fs";
-import { gunzipSync } from "node:zlib";
+import { gunzipSync, gzipSync } from "node:zlib";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
@@ -271,6 +271,13 @@ async function main() {
     if (B) for (const [isin, h] of Object.entries(B)) if (h?.positionen?.length || !best[isin]?.positionen?.length) best[isin] = h;
     const N = ladeJsonOderGz(join(dir, "nav.json"));
     if (N) for (const [isin, n] of Object.entries(N)) if (n?.reihe?.length) navs[isin] = n;
+  }
+  // Letzter guter Stand (Owner 22.12.2026, keine Luecken durch den Ausfall eines Anbieters): der zusammengefuehrte
+  // Sammlerstand ohne Wertentwicklung und NAV-Reihen; der naechste Lauf liest ihn als ersten (schwaechsten) Stand ein.
+  if (args["stand-out"]) {
+    const d = resolve(args["stand-out"]); mkdirSync(d, { recursive: true });
+    writeFileSync(join(d, "fonds.json"), JSON.stringify({ fonds: [...fonds.values()].map(({ wertentwicklung, ...f }) => f) }));
+    writeFileSync(join(d, "bestaende.json.gz"), gzipSync(JSON.stringify(best)));
   }
   const lsx = args.lsx && existsSync(args.lsx) ? J(args.lsx) : {};
   const RECH = ladeRecherche(args.recherche || RECHERCHE_DATEI);
