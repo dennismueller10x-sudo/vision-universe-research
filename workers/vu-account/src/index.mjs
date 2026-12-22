@@ -104,7 +104,7 @@ const ROUTES = [
   ['POST', '/v1/alerts/thresholds', alerts.addThreshold, {csrf: true}],
   ['POST', '/v1/alerts/thresholds/remove', alerts.removeThreshold, {csrf: true}],
   ['POST', '/v1/alerts/thresholds/reactivate', alerts.reactivateThreshold, {csrf: true}],
-  // Analysten-Ratings (Benzinga): Lesen nur angemeldet; Betriebswege mit Bearer VU_ANALYSTS_INGEST_KEY (src/analysts.mjs).
+  // Analysten-Ratings (Benzinga): Lesen nur angemeldet; Betriebswege mit dem Schluessel VU_ANALYSTS_INGEST_KEY als Bearer (src/analysts.mjs).
   ['GET', analysts.PATH, analysts.forTicker],
   ['GET', '/v1/internal/analysts/state', analysts.state],
   ['POST', '/v1/internal/analysts/ingest', analysts.ingest],
