@@ -369,6 +369,10 @@
   "europe-close-fill.yml": {
    "bundle": "pipeline-weekly",
    "ausnahme": "Lueckenfuellung der Europa-Schlusskurse (Fiscal.ai ueber Firecrawl) mit Credit-Obergrenze, Monatsdeckel und eigenem Zeitplan-Schalter (enabled in core/registry/schedule.json); teilt die Concurrency-Gruppe des Tagesrefresh und bleibt einzeln startbar, damit kein Buendel-Lauf Credits ausloest."
+  },
+  "benzinga-ratings.yml": {
+   "bundle": "pipeline-weekly",
+   "ausnahme": "Abgleich der Benzinga-Analysten-Ratings (Firecrawl) in die geschuetzte Supabase-Ablage mit Credit-Obergrenze, hartem Monatsdeckel und eigenem Zeitplan-Schalter (enabled in core/registry/schedule.json); bleibt einzeln startbar, damit kein Buendel-Lauf Credits ausloest."
   }
  },
  "retired": {
