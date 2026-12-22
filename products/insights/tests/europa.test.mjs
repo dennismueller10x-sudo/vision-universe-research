@@ -1,6 +1,6 @@
 // Insights mit deutschen und europäischen Aktien (Owner 20.12.2026: „genau wie die US-Aktien“): ein Artikel mit ALV.DE friert Kurs
 // in Euro, Geschäftszahlen aus Fiscal.ai und den Vergleich mit den DAX-Werten ein; die Datenbox zeigt Euro, nennt Quelle und Rechenweg
-// und schreibt bei fehlenden Daten (Titel ohne Geschäftszahlen, aus dem Datenstand bestimmt) ehrlich, was fehlt. Der Artikel liegt nur in einem Temp-Ordner.
+// und schreibt bei fehlenden Daten (Titel ohne Geschäftszahlen) ehrlich, was fehlt. Der Artikel liegt nur in einem Temp-Ordner.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -10,20 +10,13 @@ import { spawnSync } from 'node:child_process';
 import { datenBox } from '../build.mjs';
 
 const root = path.resolve(import.meta.dirname, '../../..');
-/* Titel ohne Geschäftszahlen aus dem Datenstand bestimmen (nicht fest Nestlé: Fiscal-Läufe füllen nach, z. B. Lauf 51009159145
-   am 22.12.2026 auch Nestlé): ein von Fiscal nicht gefundener Titel mit Kursreihe und ohne Projektion. */
-const fdir = path.join(root, 'discover/data/europe/fundamentals');
-const hatZahlen = (id) => fs.existsSync(path.join(fdir, id + '.json'));
-const ohneZahlen = JSON.parse(fs.readFileSync(path.join(fdir, 'index.json'), 'utf8')).notFound
-  .find((e) => e.ticker && !hatZahlen(e.securityId) && fs.existsSync(path.join(root, 'discover/data/europe/series', e.securityId + '.json')));
 
-test('IN-EU · Snapshot und Datenbox für SAP, Allianz (Euro, DAX-Werte), Nestlé (CHF) und einen Titel ohne Geschäftszahlen', () => {
-  assert.ok(ohneZahlen, 'mindestens ein Europa-Titel mit Kursreihe ohne Geschäftszahlen');
+test('IN-EU · Snapshot und Datenbox für SAP, Allianz (Euro, DAX-Werte) und Nestlé (CHF); Datenbox ohne Geschäftszahlen', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'insights-eu-')), file = path.join(dir, 'artikel.json');
-  fs.writeFileSync(file, JSON.stringify({ slug: 'test-europa', ticker: ['SAP.DE', 'ALV.DE', 'NESN.SW', ohneZahlen.ticker] }));
+  fs.writeFileSync(file, JSON.stringify({ slug: 'test-europa', ticker: ['SAP.DE', 'ALV.DE', 'NESN.SW'] }));
   const r = spawnSync(process.execPath, [path.join(root, 'products/insights/snapshot.mjs'), file], { encoding: 'utf8', cwd: root, env: { ...process.env, VU_FX_OHNE_ABRUF: '1' } });
   assert.equal(r.status, 0, r.stderr);
-  const a = JSON.parse(fs.readFileSync(file, 'utf8')), sap = a.daten.aktien['SAP.DE'], alv = a.daten.aktien['ALV.DE'], nes = a.daten.aktien['NESN.SW'], oz = a.daten.aktien[ohneZahlen.ticker];
+  const a = JSON.parse(fs.readFileSync(file, 'utf8')), sap = a.daten.aktien['SAP.DE'], alv = a.daten.aktien['ALV.DE'], nes = a.daten.aktien['NESN.SW'];
   fs.rmSync(dir, { recursive: true, force: true });
   /* DAX über den ETF-Proxy, sobald der Erzeuger dax.json geschrieben hat (scripts/marketstack/europe-benchmark.mjs); sonst der beschriftete Ersatz. */
   const dax = alv.vergleich.art === 'DAX_ETF_PROXY';
@@ -37,7 +30,6 @@ test('IN-EU · Snapshot und Datenbox für SAP, Allianz (Euro, DAX-Werte), Nestl�
   }
   assert.equal(alv.securityId, 'ref_ALV_DE_XETR');
   assert.equal(nes.vergleich.index, dax ? 'DAX' : 'SMI');
-  assert.equal(oz.umsatzTTM, null, ohneZahlen.ticker);
   assert.equal(nes.name, 'Nestlé');
 
   const html = datenBox('ALV.DE', a);
@@ -50,7 +42,12 @@ test('IN-EU · Snapshot und Datenbox für SAP, Allianz (Euro, DAX-Werte), Nestl�
   /* Euro, wenn der EZB-Kurs des Schlusstags vorliegt (Datenzweig wie die Aktienseite), sonst ehrlich in CHF. */
   if (nes.waehrung === 'EUR') { assert.equal(nes.originalWaehrung, 'CHF'); assert.match(n, /&nbsp;€/); assert.match(n, /umgerechnet aus CHF \(EZB-Referenzkurs je Tag\)/); }
   else { assert.match(n, /85,09&nbsp;CHF/); assert.match(n, /Umrechnung in Euro derzeit nicht möglich/); }
-  assert.match(datenBox(ohneZahlen.ticker, a), /Für Umsatz, Marge und Bewertung liegen keine Geschäftszahlen vor/);
+  /* Ohne Geschäftszahlen schreibt die Datenbox ehrlich, was fehlt. Nicht an einem Datenstand festgemacht (bis 22.12.2026 Nestlé;
+     der Fiscal-Lauf 51009159145 hat Nestlé nachgefüllt): dieselbe Nestlé-Zeile mit geleerten Geschäftszahlen. */
+  const ohne = { ...nes, umsatzTTM: null, kgv: null, kuv: null, wachstum: null };
+  const o = datenBox('NESN.SW', { ...a, daten: { ...a.daten, aktien: { ...a.daten.aktien, 'NESN.SW': ohne } } });
+  assert.match(o, /Für Umsatz, Marge und Bewertung liegen keine Geschäftszahlen vor/);
+  if (nes.umsatzTTM != null) assert.doesNotMatch(n, /liegen keine Geschäftszahlen vor/);
 });
 
 test('IN-EU · Themenkandidaten: Europa nur mit --europa, US-Gruppen unverändert', () => {
