@@ -63,7 +63,7 @@ on:
         required: false
         default: portfolios
         type: choice
-        options: [portfolios, holdout-quant, ema-cluster-dev, ema-cluster-archive, ema-cluster-complete, backtest2-smoke, backtest2, backtest2-survivors, merkmale-smoke, merkmale, merkmale-wf-smoke, merkmale-wf, quant-varianten, quant-monitor, merkmale-trader-smoke, merkmale-trader, merkmale-familie-smoke, merkmale-familie, merkmale-ereignis-smoke, merkmale-ereignis, merkmale-traderwf-smoke, merkmale-traderwf, merkmale-rueckkauf-smoke, merkmale-rueckkauf, merkmale-laufen-smoke, merkmale-laufen, merkmale-laufenwf-smoke, merkmale-laufenwf, merkmale-nachlauf-smoke, merkmale-nachlauf, merkmale-ziel20-smoke, merkmale-ziel20, merkmale-grosssuche-smoke, merkmale-grosssuche, merkmale-konzentriert-smoke, merkmale-konzentriert, merkmale-monatslauf-smoke, merkmale-monatslauf, merkmale-quantstufen-smoke, merkmale-quantstufen, merkmale-mom2-smoke, merkmale-mom2-final, merkmale-ki-smoke, merkmale-ki, merkmale-bausteine, merkmale-universen, merkmale-treffer, merkmale-elliott, elliott-depot, elliott-lernrunde, elliott-ki, elliott-ki2, elliott-ki3]
+        options: [portfolios, holdout-quant, ema-cluster-dev, ema-cluster-archive, ema-cluster-complete, backtest2-smoke, backtest2, backtest2-survivors, merkmale-smoke, merkmale, merkmale-wf-smoke, merkmale-wf, quant-varianten, quant-monitor, merkmale-trader-smoke, merkmale-trader, merkmale-familie-smoke, merkmale-familie, merkmale-ereignis-smoke, merkmale-ereignis, merkmale-traderwf-smoke, merkmale-traderwf, merkmale-rueckkauf-smoke, merkmale-rueckkauf, merkmale-laufen-smoke, merkmale-laufen, merkmale-laufenwf-smoke, merkmale-laufenwf, merkmale-nachlauf-smoke, merkmale-nachlauf, merkmale-ziel20-smoke, merkmale-ziel20, merkmale-grosssuche-smoke, merkmale-grosssuche, merkmale-konzentriert-smoke, merkmale-konzentriert, merkmale-monatslauf-smoke, merkmale-monatslauf, merkmale-quantstufen-smoke, merkmale-quantstufen, merkmale-mom2-smoke, merkmale-mom2-final, merkmale-ki-smoke, merkmale-ki, merkmale-bausteine, merkmale-universen, merkmale-treffer, merkmale-elliott, elliott-depot, elliott-lernrunde, elliott-ki, elliott-ki2, elliott-ki3, elliott-gross, elliott-gross-all]
       ema_archive_metadata: {description: 'EMA-Archiv/Vervollstaendigung: Pruefsummen und verschluesselte Dateischluessel, keine Klartextschluessel', required: false, default: '', type: string}
       reviewer_public_key_b64: {description: 'portfolio: Nur holdout-quant: oeffentlicher RSA-Schluessel (PEM, base64 in einer Zeile) der Steuerung', required: false, default: '', type: string}
       phase: {description: 'labor: dev, test, holdout, qi-smoke oder qi (Studie Qualitaet + Insider)', required: false, default: dev}
@@ -271,7 +271,7 @@ jobs:
             printf '%s' "$REVIEWER_B64" | base64 -d > "$RUNNER_TEMP/holdout/reviewer.pem"
             openssl pkey -pubin -in "$RUNNER_TEMP/holdout/reviewer.pem" -noout || { echo "REVIEWER_KEY_NOT_A_PUBLIC_KEY"; exit 2; }
           fi
-          case "${IN_MODE:-}" in ema-cluster-dev|ema-cluster-archive|ema-cluster-complete|backtest2-smoke|backtest2|backtest2-survivors|merkmale-smoke|merkmale|merkmale-wf-smoke|merkmale-wf|merkmale-trader-smoke|merkmale-trader|merkmale-familie-smoke|merkmale-familie|merkmale-ereignis-smoke|merkmale-ereignis|merkmale-traderwf-smoke|merkmale-traderwf|merkmale-rueckkauf-smoke|merkmale-rueckkauf|merkmale-laufen-smoke|merkmale-laufen|merkmale-laufenwf-smoke|merkmale-laufenwf|merkmale-nachlauf-smoke|merkmale-nachlauf|merkmale-ziel20-smoke|merkmale-ziel20|merkmale-grosssuche-smoke|merkmale-grosssuche|merkmale-konzentriert-smoke|merkmale-konzentriert|merkmale-monatslauf-smoke|merkmale-monatslauf|merkmale-quantstufen-smoke|merkmale-quantstufen|merkmale-mom2-smoke|merkmale-mom2-final|merkmale-ki-smoke|merkmale-ki|merkmale-bausteine|merkmale-universen|merkmale-treffer|merkmale-elliott|elliott-depot|elliott-lernrunde|elliott-ki|elliott-ki2|elliott-ki3) m="$IN_MODE";; esac
+          case "${IN_MODE:-}" in ema-cluster-dev|ema-cluster-archive|ema-cluster-complete|backtest2-smoke|backtest2|backtest2-survivors|merkmale-smoke|merkmale|merkmale-wf-smoke|merkmale-wf|merkmale-trader-smoke|merkmale-trader|merkmale-familie-smoke|merkmale-familie|merkmale-ereignis-smoke|merkmale-ereignis|merkmale-traderwf-smoke|merkmale-traderwf|merkmale-rueckkauf-smoke|merkmale-rueckkauf|merkmale-laufen-smoke|merkmale-laufen|merkmale-laufenwf-smoke|merkmale-laufenwf|merkmale-nachlauf-smoke|merkmale-nachlauf|merkmale-ziel20-smoke|merkmale-ziel20|merkmale-grosssuche-smoke|merkmale-grosssuche|merkmale-konzentriert-smoke|merkmale-konzentriert|merkmale-monatslauf-smoke|merkmale-monatslauf|merkmale-quantstufen-smoke|merkmale-quantstufen|merkmale-mom2-smoke|merkmale-mom2-final|merkmale-ki-smoke|merkmale-ki|merkmale-bausteine|merkmale-universen|merkmale-treffer|merkmale-elliott|elliott-depot|elliott-lernrunde|elliott-ki|elliott-ki2|elliott-ki3|elliott-gross|elliott-gross-all) m="$IN_MODE";; esac
           echo "mode=${m:-portfolios}" >> "$GITHUB_OUTPUT"
           echo "Modus: ${m:-portfolios}"
 
@@ -434,6 +434,23 @@ jobs:
           set -euo pipefail
           X="$RUNNER_TEMP/elliott-depot"; mkdir -p "$X/upload"
           node scripts/technical/elliott-topdown/depot-delisted-export.mjs --delisted-dir "$DELISTED_DIR" --out "$X/delisted"
+          if [ "$MODE" = elliott-gross ] || [ "$MODE" = elliott-gross-all ]; then
+            # Elliott-Großsuche (Owner 22.12.2026), vorab festgelegt in grosssuche.mjs: 46.656 Regeln (Wellenlage × Score × RS × Abstand
+            # vom Allzeithoch × großes Kursziel × Rang × Ausstieg × Haltedauer × Positionen), Suche 2005–2016, Bestätigung bis 52 Wochen vor
+            # Ende, letzte 52 Wochen gesperrt; Vergleich mit dem eigenen Index; Zufalls-Messlatte mit vertauschten Aktien.
+            if [ "$MODE" = elliott-gross ]; then
+              node --max-old-space-size=12288 scripts/technical/elliott-topdown/grosssuche.mjs --out "$X/gs-sp" --universe sp --null 16 --workers "$(nproc)" \
+                --pit scripts/technical/elliott-topdown/data/sp500-pit.csv --extra-dir "$X/delisted" > "$X/gs-sp.log"
+              node --max-old-space-size=12288 scripts/technical/elliott-topdown/grosssuche.mjs --out "$X/gs-ndx" --universe ndx --null 16 --workers "$(nproc)" > "$X/gs-ndx.log"
+              us="sp ndx"
+            else
+              node --max-old-space-size=14336 scripts/technical/elliott-topdown/grosssuche.mjs --out "$X/gs-all" --universe all --null 2 --workers "$(nproc)" \
+                --extra-dir "$X/delisted" > "$X/gs-all.log"
+              us="all"
+            fi
+            for u in $us; do cp "$X/gs-$u/grosssuche.json" "$X/upload/grosssuche-$u.json"; grep '^GROSS ' "$X/gs-$u.log" | sed "s/^GROSS /GROSS $u /"; done
+            rm -rf "$X/delisted" "$RUNNER_TEMP/priv" "$RUNNER_TEMP/canonical-history"; exit 0
+          fi
           if [ "$MODE" = elliott-ki3 ]; then
             # Gegenprobe zur lernenden Elliott-Engine (Owner 21.12.2026), vorab festgelegt. Elliott trägt eigene Information, wenn
             # (a) struktur (nur Elliott ohne Alter und Größe der ersten Welle) im Prüfzeitraum SPY und das gleich gewichtete Universum schlägt
