@@ -38,6 +38,10 @@ const ROOT_DEFAULT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 export const SCHEMA = "vu-europe-quant-1";
 export const FILE = "europe-quant-v1.json";
 
+/* Veroeffentlichte Preiswege, die Quant liest: Marketstack-Rohschluss (Splits ueber core/europe-price-adjustment.js)
+   und der Fiscal-Schluss mit gebundenem Chart-Nachweis derselben Basis (core/europe-market-data.js prueft die Bindung). */
+export const SERIES_BASES = Object.freeze(["RAW_UNADJUSTED", "FISCAL_ADJUSTED_CLOSE"]);
+
 const sha = (bytes) => createHash("sha256").update(bytes).digest("hex");
 
 function boundJson(root, binding) {
@@ -90,6 +94,7 @@ export async function loadEuropeTitles({ root = ROOT_DEFAULT, now = new Date().t
   const SessionProof = require(join(root, "core/europe-session-proof.js"));
   const Calendar = require(join(root, "core/europe-exchange-calendar.js"));
   const EuropeQuant = require(join(root, "quant/engines/europe-quant.js"));
+  const AnalysisInput = require(join(root, "core/europe-analysis-input.js"));
   const base = join(root, "discover/data/europe");
   const manifest = JSON.parse(readFileSync(join(base, "manifest.json"), "utf8"));
   let catalog = boundJson(root, manifest.catalog);
@@ -99,7 +104,7 @@ export async function loadEuropeTitles({ root = ROOT_DEFAULT, now = new Date().t
   const client = Core.create({ catalog, rights: manifest.rights, audience: "public", usClient: {}, now,
     loadSeries: async (request) => {
       const binding = manifest.history?.[request.securityId]?.[request.range];
-      if (!binding || request.basis !== "RAW_UNADJUSTED") throw Error("EUROPE_SERIES_NOT_PUBLISHED");
+      if (!binding || !SERIES_BASES.includes(request.basis)) throw Error("EUROPE_SERIES_NOT_PUBLISHED");
       const data = boundJson(root, binding);
       rawById.set(request.securityId, data);
       return data;
@@ -125,8 +130,11 @@ export async function loadEuropeTitles({ root = ROOT_DEFAULT, now = new Date().t
     const last = points.at(-1)[0];
     const sessions = Calendar.sessions(row.mic, shiftDays(last, -420), now.slice(0, 10))
       .filter((x) => Date.parse(x.close) <= nowMs).map((x) => x.date);
-    const alreadyAdjusted = !!res.data.splitAdjusted;
+    /* Fiscal-Schluss (FISCAL_ADJUSTED_CLOSE) ist beim Anbieter schon bereinigt: kein Splitfaktor obendrauf. */
+    const alreadyAdjusted = !!res.data.splitAdjusted || res.data.basis === "FISCAL_ADJUSTED_CLOSE";
+    /* Kein Handel und bestaetigte Kursbewegungen nach denselben Regeln wie Technical/Elliott (core/europe-analysis-input.js). */
     const verdict = EuropeQuant.assess({ points, sessions, fillDates: raw.provenance?.fill?.dates || [],
+      noTradeDates: AnalysisInput.noTradeDates(raw), confirmedMoveDates: AnalysisInput.confirmedMoveDates(raw),
       corporateActions: raw.corporateActions, alreadyAdjusted });
     Object.assign(title, { points, raw, alreadyAdjusted, sessions, verdict });
     row.metrics = verdict.metrics;

@@ -46,10 +46,17 @@
      kalenders fehlen hoechstens 5 % (quant-v2 minimumValidObservationRatio
      0,95) und nie mehr als MAX_GAP_RUN Sitzungen am Stueck. Gefuellte
      Schluesse (Fiscal, provenance.fill) zaehlen als beobachtet und werden
-     gezaehlt.
+     gezaehlt. Tage ohne Handel an jedem Platz (provenance.noTrade, Nebenwert;
+     seit europe-quant-2.1.0) sind keine Luecke: der letzte Schluss gilt fort,
+     gezaehlt in noTradeInWindow. Die Regel liest der Erzeuger ueber
+     core/europe-analysis-input.js#noTradeDates (dieselbe wie Technical/Elliott).
    - Kein ungeklaerter Kurssprung: ein Tagesverhaeltnis ueber JUMP_RATIO (oder
      unter 1/JUMP_RATIO) im Fenster nach der Splitbereinigung sperrt den Titel,
-     weil er fast immer eine nicht verbuchte Kapitalmassnahme ist.
+     weil er fast immer eine nicht verbuchte Kapitalmassnahme ist. Ausnahme
+     (seit europe-quant-2.1.0): am Ersatzplatz bestaetigte Kursbewegungen
+     (provenance.priceJumps, CONFIRMED_MARKET_MOVE, ueber
+     core/europe-analysis-input.js#confirmedMoveDates) sind kein Datenfehler;
+     sie stehen in metrics.confirmedMoves statt in metrics.jumps.
    - Aktualitaet: hoechstens MAX_LAG_SESSIONS Sitzungen hinter dem Kalender.
    ========================================================================= */
 (function (global) {
@@ -61,7 +68,7 @@
   var QuantScore = isNode ? require("./ranking-score.js") : global.VURankingScore;
   var UsScale = isNode ? require("./europe-us-scale.js") : global.VUEuropeUsScale;
 
-  var VERSION = "europe-quant-2.0.0";
+  var VERSION = "europe-quant-2.1.0";
   var POPULATION = "EUROPE";
   var FACTORS = ["momentum", "risk"];
   var RULES = Object.freeze({
@@ -129,18 +136,21 @@
   /**
    * Eignung eines Titels. input: {points [[date, close]] (Boersenwaehrung, sortiert),
    * sessions [date] (abgeschlossene Sitzungen des Handelsplatzes bis zum Stichtag, sortiert),
-   * fillDates [date], corporateActions, alreadyAdjusted}.
+   * fillDates [date], noTradeDates [date] (kein Handel an jedem Platz, keine Luecke), confirmedMoveDates [date]
+   * (bestaetigte Kursbewegungen, kein ungeklaerter Sprung), corporateActions, alreadyAdjusted}.
    */
   function assess(input) {
     var reasons = [], points = (input && input.points) || [], sessions = (input && input.sessions) || [];
     var metrics = { observations: points.length, windowSessions: 0, windowObserved: 0, missing: 0, missingShare: null,
-      longestGap: 0, filledInWindow: 0, lagSessions: null, jumps: [] };
+      longestGap: 0, filledInWindow: 0, noTradeInWindow: 0, lagSessions: null, jumps: [], confirmedMoves: [] };
     if (!points.length || !sessions.length) {
       return { eligible: false, reasons: [{ code: "SERIES_UNAVAILABLE", text: REASONS.SERIES_UNAVAILABLE }], metrics: metrics };
     }
-    var have = Object.create(null), fill = Object.create(null);
+    var have = Object.create(null), fill = Object.create(null), noTrade = Object.create(null), confirmed = Object.create(null);
     points.forEach(function (p) { have[p[0]] = true; });
     (input.fillDates || []).forEach(function (d) { fill[d] = true; });
+    (input.noTradeDates || []).forEach(function (d) { noTrade[d] = true; });
+    (input.confirmedMoveDates || []).forEach(function (d) { confirmed[d] = true; });
     var last = points[points.length - 1][0];
     metrics.lagSessions = sessions.filter(function (d) { return d > last; }).length;
     var window = sessions.filter(function (d) { return d <= last; }).slice(-RULES.WINDOW_SESSIONS);
@@ -148,6 +158,7 @@
     var run = 0;
     window.forEach(function (d) {
       if (have[d]) { metrics.windowObserved++; run = 0; if (fill[d]) metrics.filledInWindow++; }
+      else if (noTrade[d]) { metrics.windowObserved++; metrics.noTradeInWindow++; run = 0; }
       else { metrics.missing++; run++; if (run > metrics.longestGap) metrics.longestGap = run; }
     });
     metrics.missingShare = window.length ? round(metrics.missing / window.length, 4) : null;
@@ -167,7 +178,7 @@
     for (var i = 1; i < bars.length; i++) {
       if (bars[i].date < from) continue;
       var a = adjusted[i - 1], b = adjusted[i];
-      if (finite(a) && finite(b) && a > 0 && b > 0 && (b / a > RULES.JUMP_RATIO || a / b > RULES.JUMP_RATIO)) metrics.jumps.push(bars[i].date);
+      if (finite(a) && finite(b) && a > 0 && b > 0 && (b / a > RULES.JUMP_RATIO || a / b > RULES.JUMP_RATIO)) (confirmed[bars[i].date] ? metrics.confirmedMoves : metrics.jumps).push(bars[i].date);
     }
     if (metrics.jumps.length) {
       reasons.push({ code: "UNRESOLVED_PRICE_JUMP", text: REASONS.UNRESOLVED_PRICE_JUMP + " am " + german(metrics.jumps[0]) + " (vermutlich eine nicht verbuchte Kapitalmaßnahme)" });
