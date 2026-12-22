@@ -33,7 +33,8 @@ test('IN-EU · Snapshot und Datenbox für SAP, Allianz (Euro, DAX-Werte) und Nes
   assert.equal(nes.name, 'Nestlé');
 
   const html = datenBox('ALV.DE', a);
-  assert.match(html, /463,10&nbsp;€/);
+  // Schlusskurs aus dem Datenstand (nicht fest verdrahtet: jeder Europa-Refresh aendert ihn).
+  assert.ok(html.includes(alv.kurs.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '&nbsp;€'), 'Schlusskurs ALV');
   assert.match(html, dax ? /Gegenüber dem DAX, 12&nbsp;Monate/ : /DAX-Werte im Schnitt, 12&nbsp;Monate/);
   assert.match(html, /Mrd\.&nbsp;€/);
   assert.match(html, /Geschäftszahlen von Fiscal\.ai/);
