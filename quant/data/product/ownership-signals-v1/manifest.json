@@ -1,15 +1,15 @@
 {
  "schemaVersion": "ownership-signals-manifest-1.0.0",
  "engineVersion": "ownership-signals-1.0.0",
- "generatedAt": "2026-12-15T06:05:25.247Z",
- "asOf": "2026-12-15",
+ "generatedAt": "2026-12-22T06:02:57.892Z",
+ "asOf": "2026-12-22",
  "source": "SEC_EDGAR",
  "license": "SEC EDGAR-Daten sind gemeinfrei (public domain); abgeleitete Kennzahlen je Emittent.",
  "access": {
   "userAgent": "SEC_USER_AGENT (Kontaktadresse Pflicht)",
   "ratePerSecondMax": 9,
   "sourceMode": "network",
-  "requests": 9586
+  "requests": 9510
  },
  "sources": {
   "pages": {
@@ -70,37 +70,37 @@
   "months": 131
  },
  "coverage": {
-  "universeTickers": 5774,
-  "universeIssuersWithCik": 5263,
+  "universeTickers": 5759,
+  "universeIssuersWithCik": 5249,
   "cusipMap": {
-   "cusips": 6878,
-   "tickers": 5449,
+   "cusips": 6889,
+   "tickers": 5431,
    "ambiguousSymbols": 5,
-   "rejectedReusedSymbols": 375,
-   "latestObservation": "2026-11-13",
-   "ftdFiles": 298,
-   "ftdMissing": 4
+   "rejectedReusedSymbols": 376,
+   "latestObservation": "2026-11-30",
+   "ftdFiles": 299,
+   "ftdMissing": 3
   },
   "insider": {
    "datasets": 46,
    "missing": [],
    "coverageEnd": "2026-09-30",
-   "accessionsInUniverse": 443180,
-   "transactionsInUniverse": 981452,
-   "purchasesByInsiders": 183694,
+   "accessionsInUniverse": 444315,
+   "transactionsInUniverse": 983817,
+   "purchasesByInsiders": 184195,
    "implausibleValuesNulled": 71,
-   "salesByInsiders": 761811,
-   "issuersWithTransactions": 4377,
+   "salesByInsiders": 763647,
+   "issuersWithTransactions": 4384,
    "amendmentsSkipped": 41329,
    "planColumnSeen": true,
    "form4GapFill": {
-    "needed": 24736,
-    "cached": 15606,
-    "fetched": 9130,
+    "needed": 28291,
+    "cached": 19237,
+    "fetched": 9054,
     "failed": 0,
     "cap": 25000,
     "from": "2026-10-01",
-    "to": "2026-12-15",
+    "to": "2026-12-22",
     "missingFilingDays": 0,
     "complete": true
    }
@@ -108,12 +108,12 @@
   "schedules": {
    "indexQuarters": 47,
    "indexMissing": [],
-   "issuersWithFilings": 5155,
-   "filings": 341195,
-   "resolved": 194048,
-   "ambiguous": 2757,
-   "filerOnly": 10888,
-   "notInUniverse": 133502
+   "issuersWithFilings": 5141,
+   "filings": 341427,
+   "resolved": 194063,
+   "ambiguous": 2764,
+   "filerOnly": 10901,
+   "notInUniverse": 133699
   },
   "thirteenF": {
    "datasets": 47,
@@ -138,7 +138,7 @@
    "duplicateOriginals": 33,
    "duplicateAccessions": 0,
    "infoRows": 110966493,
-   "positions": 44944895,
+   "positions": 44895943,
    "unitThousands": 165395,
    "unitDollars": 124148,
    "unitOverrides": 12132,
@@ -196,13 +196,13 @@
    "periodFallback": false,
    "periodFallbacks": []
   },
-  "sharesBaseIssuers": 4510,
-  "tickersWithAnySignal": 5465,
-  "tickersWithInsiderTx": 4518,
-  "tickersWithSchedule": 5297,
-  "tickersWith13F": 5368,
-  "tickersWithSharesBase": 4510,
-  "historyRows": 523807
+  "sharesBaseIssuers": 4498,
+  "tickersWithAnySignal": 5450,
+  "tickersWithInsiderTx": 4525,
+  "tickersWithSchedule": 5283,
+  "tickersWith13F": 5348,
+  "tickersWithSharesBase": 4498,
+  "historyRows": 523079
  },
  "datasets": {
   "insider": [
@@ -266,7 +266,7 @@
     "name": "2017q1_form345.zip",
     "start": "2017-01-01",
     "end": "2017-03-31",
-    "accessions": 8882,
+    "accessions": 8880,
     "transactions": 28890,
     "planColumn": false
    },
@@ -282,7 +282,7 @@
     "name": "2017q3_form345.zip",
     "start": "2017-07-01",
     "end": "2017-09-30",
-    "accessions": 7356,
+    "accessions": 7352,
     "transactions": 22987,
     "planColumn": false
    },
@@ -290,7 +290,7 @@
     "name": "2017q4_form345.zip",
     "start": "2017-10-01",
     "end": "2017-12-31",
-    "accessions": 8194,
+    "accessions": 8193,
     "transactions": 25536,
     "planColumn": false
    },
@@ -306,7 +306,7 @@
     "name": "2018q2_form345.zip",
     "start": "2018-04-01",
     "end": "2018-06-30",
-    "accessions": 8212,
+    "accessions": 8204,
     "transactions": 26980,
     "planColumn": false
    },
@@ -314,7 +314,7 @@
     "name": "2018q3_form345.zip",
     "start": "2018-07-01",
     "end": "2018-09-30",
-    "accessions": 8462,
+    "accessions": 8458,
     "transactions": 26774,
     "planColumn": false
    },
@@ -322,7 +322,7 @@
     "name": "2018q4_form345.zip",
     "start": "2018-10-01",
     "end": "2018-12-31",
-    "accessions": 9498,
+    "accessions": 9492,
     "transactions": 38762,
     "planColumn": false
    },
@@ -338,7 +338,7 @@
     "name": "2019q2_form345.zip",
     "start": "2019-04-01",
     "end": "2019-06-30",
-    "accessions": 9083,
+    "accessions": 9082,
     "transactions": 29462,
     "planColumn": false
    },
@@ -370,7 +370,7 @@
     "name": "2020q2_form345.zip",
     "start": "2020-04-01",
     "end": "2020-06-30",
-    "accessions": 8731,
+    "accessions": 8730,
     "transactions": 27872,
     "planColumn": false
    },
@@ -378,7 +378,7 @@
     "name": "2020q3_form345.zip",
     "start": "2020-07-01",
     "end": "2020-09-30",
-    "accessions": 9182,
+    "accessions": 9175,
     "transactions": 29468,
     "planColumn": false
    },
@@ -410,7 +410,7 @@
     "name": "2021q3_form345.zip",
     "start": "2021-07-01",
     "end": "2021-09-30",
-    "accessions": 10744,
+    "accessions": 10742,
     "transactions": 38365,
     "planColumn": false
    },
@@ -418,7 +418,7 @@
     "name": "2021q4_form345.zip",
     "start": "2021-10-01",
     "end": "2021-12-31",
-    "accessions": 11117,
+    "accessions": 11116,
     "transactions": 39789,
     "planColumn": false
    },
@@ -458,7 +458,7 @@
     "name": "2023q1_form345.zip",
     "start": "2023-01-01",
     "end": "2023-03-31",
-    "accessions": 10413,
+    "accessions": 10411,
     "transactions": 26259,
     "planColumn": true
    },
@@ -466,7 +466,7 @@
     "name": "2023q2_form345.zip",
     "start": "2023-04-01",
     "end": "2023-06-30",
-    "accessions": 9959,
+    "accessions": 9948,
     "transactions": 23616,
     "planColumn": true
    },
@@ -474,7 +474,7 @@
     "name": "2023q3_form345.zip",
     "start": "2023-07-01",
     "end": "2023-09-30",
-    "accessions": 9300,
+    "accessions": 9297,
     "transactions": 23114,
     "planColumn": true
    },
@@ -482,7 +482,7 @@
     "name": "2023q4_form345.zip",
     "start": "2023-10-01",
     "end": "2023-12-31",
-    "accessions": 9463,
+    "accessions": 9460,
     "transactions": 24973,
     "planColumn": true
    },
@@ -490,7 +490,7 @@
     "name": "2024q1_form345.zip",
     "start": "2024-01-01",
     "end": "2024-03-31",
-    "accessions": 11662,
+    "accessions": 11659,
     "transactions": 32720,
     "planColumn": true
    },
@@ -498,7 +498,7 @@
     "name": "2024q2_form345.zip",
     "start": "2024-04-01",
     "end": "2024-06-30",
-    "accessions": 9932,
+    "accessions": 9926,
     "transactions": 25336,
     "planColumn": true
    },
@@ -506,7 +506,7 @@
     "name": "2024q3_form345.zip",
     "start": "2024-07-01",
     "end": "2024-09-30",
-    "accessions": 10065,
+    "accessions": 10061,
     "transactions": 25828,
     "planColumn": true
    },
@@ -514,7 +514,7 @@
     "name": "2024q4_form345.zip",
     "start": "2024-10-01",
     "end": "2024-12-31",
-    "accessions": 10888,
+    "accessions": 10883,
     "transactions": 30293,
     "planColumn": true
    },
@@ -522,7 +522,7 @@
     "name": "2025q1_form345.zip",
     "start": "2025-01-01",
     "end": "2025-03-31",
-    "accessions": 10611,
+    "accessions": 10610,
     "transactions": 27019,
     "planColumn": true
    },
@@ -530,7 +530,7 @@
     "name": "2025q2_form345.zip",
     "start": "2025-04-01",
     "end": "2025-06-30",
-    "accessions": 9776,
+    "accessions": 9774,
     "transactions": 23274,
     "planColumn": true
    },
@@ -546,7 +546,7 @@
     "name": "2025q4_form345.zip",
     "start": "2025-10-01",
     "end": "2025-12-31",
-    "accessions": 10308,
+    "accessions": 10307,
     "transactions": 27698,
     "planColumn": true
    },
@@ -554,7 +554,7 @@
     "name": "2026q1_form345.zip",
     "start": "2026-01-01",
     "end": "2026-03-31",
-    "accessions": 11547,
+    "accessions": 11541,
     "transactions": 28519,
     "planColumn": true
    },
@@ -562,7 +562,7 @@
     "name": "2026q2_form345.zip",
     "start": "2026-04-01",
     "end": "2026-06-30",
-    "accessions": 12462,
+    "accessions": 12454,
     "transactions": 32616,
     "planColumn": true
    },
@@ -570,7 +570,7 @@
     "name": "2026q3_form345.zip",
     "start": "2026-07-01",
     "end": "2026-09-30",
-    "accessions": 11536,
+    "accessions": 11534,
     "transactions": 30103,
     "planColumn": true
    }
@@ -586,277 +586,277 @@
     "name": "2015q3_form13f.zip",
     "start": "2015-07-01",
     "end": "2015-09-30",
-    "positions": 494323
+    "positions": 493620
    },
    {
     "name": "2015q4_form13f.zip",
     "start": "2015-10-01",
     "end": "2015-12-31",
-    "positions": 498643
+    "positions": 497936
    },
    {
     "name": "2016q1_form13f.zip",
     "start": "2016-01-01",
     "end": "2016-03-31",
-    "positions": 522374
+    "positions": 521634
    },
    {
     "name": "2016q2_form13f.zip",
     "start": "2016-04-01",
     "end": "2016-06-30",
-    "positions": 532673
+    "positions": 531859
    },
    {
     "name": "2016q3_form13f.zip",
     "start": "2016-07-01",
     "end": "2016-09-30",
-    "positions": 550020
+    "positions": 549179
    },
    {
     "name": "2016q4_form13f.zip",
     "start": "2016-10-01",
     "end": "2016-12-31",
-    "positions": 552159
+    "positions": 551347
    },
    {
     "name": "2017q1_form13f.zip",
     "start": "2017-01-01",
     "end": "2017-03-31",
-    "positions": 585220
+    "positions": 584375
    },
    {
     "name": "2017q2_form13f.zip",
     "start": "2017-04-01",
     "end": "2017-06-30",
-    "positions": 595776
+    "positions": 594903
    },
    {
     "name": "2017q3_form13f.zip",
     "start": "2017-07-01",
     "end": "2017-09-30",
-    "positions": 600387
+    "positions": 599539
    },
    {
     "name": "2017q4_form13f.zip",
     "start": "2017-10-01",
     "end": "2017-12-31",
-    "positions": 607417
+    "positions": 606557
    },
    {
     "name": "2018q1_form13f.zip",
     "start": "2018-01-01",
     "end": "2018-03-31",
-    "positions": 660991
+    "positions": 660086
    },
    {
     "name": "2018q2_form13f.zip",
     "start": "2018-04-01",
     "end": "2018-06-30",
-    "positions": 686497
+    "positions": 685569
    },
    {
     "name": "2018q3_form13f.zip",
     "start": "2018-07-01",
     "end": "2018-09-30",
-    "positions": 699734
+    "positions": 698800
    },
    {
     "name": "2018q4_form13f.zip",
     "start": "2018-10-01",
     "end": "2018-12-31",
-    "positions": 716646
+    "positions": 715705
    },
    {
     "name": "2019q1_form13f.zip",
     "start": "2019-01-01",
     "end": "2019-03-31",
-    "positions": 718999
+    "positions": 718003
    },
    {
     "name": "2019q2_form13f.zip",
     "start": "2019-04-01",
     "end": "2019-06-30",
-    "positions": 749254
+    "positions": 748207
    },
    {
     "name": "2019q3_form13f.zip",
     "start": "2019-07-01",
     "end": "2019-09-30",
-    "positions": 751814
+    "positions": 750752
    },
    {
     "name": "2019q4_form13f.zip",
     "start": "2019-10-01",
     "end": "2019-12-31",
-    "positions": 768609
+    "positions": 767534
    },
    {
     "name": "2020q1_form13f.zip",
     "start": "2020-01-01",
     "end": "2020-03-31",
-    "positions": 810373
+    "positions": 809329
    },
    {
     "name": "2020q2_form13f.zip",
     "start": "2020-04-01",
     "end": "2020-06-30",
-    "positions": 779875
+    "positions": 778897
    },
    {
     "name": "2020q3_form13f.zip",
     "start": "2020-07-01",
     "end": "2020-09-30",
-    "positions": 802442
+    "positions": 801422
    },
    {
     "name": "2020q4_form13f.zip",
     "start": "2020-10-01",
     "end": "2020-12-31",
-    "positions": 817315
+    "positions": 816323
    },
    {
     "name": "2021q1_form13f.zip",
     "start": "2021-01-01",
     "end": "2021-03-31",
-    "positions": 902912
+    "positions": 901883
    },
    {
     "name": "2021q2_form13f.zip",
     "start": "2021-04-01",
     "end": "2021-06-30",
-    "positions": 932240
+    "positions": 931199
    },
    {
     "name": "2021q3_form13f.zip",
     "start": "2021-07-01",
     "end": "2021-09-30",
-    "positions": 999077
+    "positions": 997936
    },
    {
     "name": "2021q4_form13f.zip",
     "start": "2021-10-01",
     "end": "2021-12-31",
-    "positions": 977276
+    "positions": 976198
    },
    {
     "name": "2022q1_form13f.zip",
     "start": "2022-01-01",
     "end": "2022-03-31",
-    "positions": 1059988
+    "positions": 1058825
    },
    {
     "name": "2022q2_form13f.zip",
     "start": "2022-04-01",
     "end": "2022-06-30",
-    "positions": 1057957
+    "positions": 1056823
    },
    {
     "name": "2022q3_form13f.zip",
     "start": "2022-07-01",
     "end": "2022-09-30",
-    "positions": 1044582
+    "positions": 1043429
    },
    {
     "name": "2022q4_form13f.zip",
     "start": "2022-10-01",
     "end": "2022-12-31",
-    "positions": 1038645
+    "positions": 1037463
    },
    {
     "name": "2023q1_form13f.zip",
     "start": "2023-01-01",
     "end": "2023-03-31",
-    "positions": 1116217
+    "positions": 1114986
    },
    {
     "name": "2023q2_form13f.zip",
     "start": "2023-04-01",
     "end": "2023-06-30",
-    "positions": 1094013
+    "positions": 1092839
    },
    {
     "name": "2023q3_form13f.zip",
     "start": "2023-07-01",
     "end": "2023-09-30",
-    "positions": 1120866
+    "positions": 1119688
    },
    {
     "name": "2023q4_form13f.zip",
     "start": "2023-10-01",
     "end": "2023-12-31",
-    "positions": 1183250
+    "positions": 1182037
    },
    {
     "name": "01jan2024-29feb2024_form13f.zip",
     "start": "2024-01-01",
     "end": "2024-02-29",
-    "positions": 1223476
+    "positions": 1222255
    },
    {
     "name": "01mar2024-31may2024_form13f.zip",
     "start": "2024-03-01",
     "end": "2024-05-31",
-    "positions": 1269817
+    "positions": 1268585
    },
    {
     "name": "01jun2024-31aug2024_form13f.zip",
     "start": "2024-06-01",
     "end": "2024-08-31",
-    "positions": 1375163
+    "positions": 1373796
    },
    {
     "name": "01sep2024-30nov2024_form13f.zip",
     "start": "2024-09-01",
     "end": "2024-11-30",
-    "positions": 1328761
+    "positions": 1327483
    },
    {
     "name": "01dec2024-28feb2025_form13f.zip",
     "start": "2024-12-01",
     "end": "2025-02-28",
-    "positions": 1421108
+    "positions": 1419938
    },
    {
     "name": "01mar2025-31may2025_form13f.zip",
     "start": "2025-03-01",
     "end": "2025-05-31",
-    "positions": 1421069
+    "positions": 1419853
    },
    {
     "name": "01jun2025-31aug2025_form13f.zip",
     "start": "2025-06-01",
     "end": "2025-08-31",
-    "positions": 1477786
+    "positions": 1476622
    },
    {
     "name": "01sep2025-30nov2025_form13f.zip",
     "start": "2025-09-01",
     "end": "2025-11-30",
-    "positions": 1496318
+    "positions": 1495099
    },
    {
     "name": "01dec2025-28feb2026_form13f.zip",
     "start": "2025-12-01",
     "end": "2026-02-28",
-    "positions": 1606535
+    "positions": 1605214
    },
    {
     "name": "01mar2026-31may2026_form13f.zip",
     "start": "2026-03-01",
     "end": "2026-05-31",
-    "positions": 1675660
+    "positions": 1674295
    },
    {
     "name": "01jun2026-31aug2026_form13f.zip",
     "start": "2026-06-01",
     "end": "2026-08-31",
-    "positions": 1788577
+    "positions": 1787219
    },
    {
     "name": "01sep2026-30nov2026_form13f.zip",
     "start": "2026-09-01",
     "end": "2026-11-30",
-    "positions": 1832061
+    "positions": 1830702
    }
   ],
   "indexQuarters": [
@@ -930,5 +930,5 @@
   "Aktuelle Insider-Daten nach dem letzten Quartalsdatensatz stammen aus einzeln geholten Form-4-Einreichungen; ist die Luecke nicht vollstaendig geholt (coverage.insider.form4GapFill.complete=false), sind betroffene Monatswerte null und der aktuelle Stand traegt insider.complete=false.",
   "Aktienbasis ist eine Jahreszahl (verwaessert, gewichtet), keine taggenaue ausstehende Aktienzahl."
  ],
- "runtimeSeconds": 2445
+ "runtimeSeconds": 2299
 }

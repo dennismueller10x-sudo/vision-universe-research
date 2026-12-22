@@ -152,11 +152,17 @@ test("Adressen · jedes US-Kuerzel aus Quant, Technik und Supertrader ist adress
   const technik = gz("quant/data/technical-intelligence/v3/index.json.gz").rows.map((r) => r.t);
   const sup = json("supertrader/data/build.json").slices.stock;
   assert.ok(quant.length > 1000 && technik.length > 1000 && sup.length > 100);
-  const technical = json("technical/data/screener-v1.json").cols.s;
+  /* Technical-Screener fuehrt seit 21.12.2026 auch Europa-Zeilen (cols.rg === "EU", Kennung = securityId): die muessen
+     ueber den Europa-Kontext adressierbar sein, die US-Zeilen weiter ueber das Kuerzel. */
+  const tcols = json("technical/data/screener-v1.json").cols;
+  const isEu = (i) => !!(tcols.rg && tcols.rg[i] === "EU");
+  const technical = tcols.s.filter((s, i) => !isEu(i));
+  const technicalEu = tcols.s.filter((s, i) => isEu(i));
   assert.ok(technical.length > 1000);
   for (const [p, list] of [["quant", quant], ["technical", technical], ["technik", technik], ["elliott", technik], ["supertrader", sup]]) {
     for (const s of list) assert.equal(SC.parse(SC.href(SC.fromUs(s), p)).ctx.ticker, s, p + " " + s);
   }
+  for (const id of technicalEu) assert.equal(SC.parse(SC.href(SC.fromEurope({ securityId: id }), "technical")).ctx.securityId, id, "technical " + id);
 });
 
 test("Verfuegbarkeit · nur mit Nachweis 'available'; ohne Manifest neutral 'unknown' (auch Fundamental)", () => {
