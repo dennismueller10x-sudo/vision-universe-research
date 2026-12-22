@@ -1,6 +1,6 @@
 {
  "schemaVersion": "vu-vorsorge-failed-ingest-1.0.0",
- "count": 111,
+ "count": 114,
  "failed": [
   {
    "symbol": "158060",
@@ -124,6 +124,22 @@
   },
   {
    "symbol": "589450",
+   "endpoint": "prices",
+   "status": 200,
+   "reason": "NO_PRICES",
+   "retryable": false,
+   "attempts": 1
+  },
+  {
+   "symbol": "589610",
+   "endpoint": "prices",
+   "status": 200,
+   "reason": "NO_PRICES",
+   "retryable": false,
+   "attempts": 1
+  },
+  {
+   "symbol": "589910",
    "endpoint": "prices",
    "status": 200,
    "reason": "NO_PRICES",
@@ -308,6 +324,14 @@
   },
   {
    "symbol": "DIRT",
+   "endpoint": "prices",
+   "status": 200,
+   "reason": "NO_PRICES",
+   "retryable": false,
+   "attempts": 1
+  },
+  {
+   "symbol": "DQDE",
    "endpoint": "prices",
    "status": 200,
    "reason": "NO_PRICES",
