@@ -2,7 +2,7 @@
  "schemaVersion": "vu-ti-api-3.0.0",
  "resultSchema": "vu-technical-analysis-2.0.0",
  "bundle": "ti-bundle-2.0.0",
- "generatedAt": "2026-12-22T05:59:42.299Z",
+ "generatedAt": "2026-12-22T12:36:40.843Z",
  "methodology": "quant/methodology/technical-intelligence-v2.json",
  "elliott": {
   "engine": "v3",
@@ -12,8 +12,8 @@
  },
  "counts": {
   "daily": 5,
-  "weekly": 4792,
-  "skipped": 797,
+  "weekly": 4791,
+  "skipped": 796,
   "shards": 617,
   "identityQuarantined": 13
  },
@@ -46,7 +46,7 @@
   "europe": "/quant/data/technical-intelligence/v3/europe/index.json"
  },
  "migration": "docs/technical-intelligence/API_V3_MIGRATION.md",
- "runtimeSec": 1215,
+ "runtimeSec": 1634,
  "projection": {
   "version": "elliott-projection-1.3.0",
   "store": "vu-elliott-projection-theses-1.0.0",
@@ -55,7 +55,7 @@
    "NO_PROJECTION": 90,
    "AVAILABLE": 31,
    "DATA_INVALID": 192,
-   "WITHHELD": 40,
+   "WITHHELD": 39,
    "UNAVAILABLE": 5
   },
   "consumerVisible": 31,
@@ -146,10 +146,10 @@
      "G2+G3": 1319,
      "G3+G4": 3181,
      "G2+G3+G4+G5": 1896,
-     "G3+G4+G5": 1146,
      "G2+G3+G5": 762,
-     "G2+G3+G4": 4423,
      "G2+G4+G5": 469,
+     "G2+G3+G4": 4423,
+     "G3+G4+G5": 1146,
      "G4": 476,
      "G4+G5": 334,
      "G3": 968,
@@ -176,23 +176,23 @@
     "calendar": "US_EQUITY"
    },
    "reference": "2026-12-21",
-   "titles": 4797,
+   "titles": 4796,
    "states": {
     "FRESH": 4746,
-    "STALE": 39,
+    "STALE": 38,
     "DELAYED": 11,
     "NON_TRADING": 1
    },
    "reasons": {
-    "REFRESH_STOPPED": 50,
+    "REFRESH_STOPPED": 49,
     "SECURITY_INACTIVE": 1
    },
    "reasonsKnown": 1,
    "delayedWithNotice": 11,
    "affected": {
-    "titles": 40,
-    "primary": 33,
-    "alternative": 33,
+    "titles": 39,
+    "primary": 32,
+    "alternative": 32,
     "motiveAlternative": 1,
     "exploreHighlights": 2,
     "exploreCandidates": 65,
@@ -203,7 +203,7 @@
     "11-20": 18,
     "6-10": 10,
     "4-5": 3,
-    "21-40": 7,
+    "21-40": 6,
     ">40": 5
    },
    "withheldTitles": [
@@ -228,9 +228,9 @@
     "MERC",
     "MSGS",
     "NXTC",
-    "OMEX",
     "OGN",
     "OMH",
+    "OMEX",
     "PASG",
     "PCRX",
     "PLCE",
@@ -238,18 +238,17 @@
     "PSNL",
     "RLYB",
     "SLE",
-    "SSTI",
     "SST",
+    "SSTI",
     "TGL",
     "TECH",
-    "VAL",
     "UTZ",
     "UUU",
-    "VBNK",
+    "VAL",
     "WALD"
    ],
    "systemic": {
-    "share": 0.0083,
+    "share": 0.0081,
     "maxShare": 0.2,
     "systemic": false
    }
@@ -262,7 +261,7 @@
   "skipped": 0
  },
  "europe": {
-  "count": 653,
-  "skipped": 106
+  "count": 665,
+  "skipped": 94
  }
 }
