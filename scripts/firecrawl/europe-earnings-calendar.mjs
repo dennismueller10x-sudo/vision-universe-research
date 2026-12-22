@@ -130,6 +130,10 @@ export function catalogIndex(catalog, overrides) {
   for (const sec of catalog.securities || []) {
     const k = companyKeyOf(sec, overrides);
     if (k) byKey.set(k, sec.securityId);
+    /* Der Kalender fuehrt Madrid unter dem MIC (XMAD_SAN), die Abschluesse unter BME_SAN (Lauf 51099213190: 1 von 34
+       spanischen Titeln zugeordnet). Darum zusaetzlich der Schluessel mit dem MIC des Katalogs. */
+    const mic = sec.listings && sec.listings[0] && sec.listings[0].mic;
+    if (k && /^[A-Z]{4}$/.test(String(mic)) && !k.startsWith(mic + "_")) byKey.set(mic + k.slice(k.indexOf("_")), sec.securityId);
     if (typeof sec.isin === "string") byIsin.set(sec.isin, sec.securityId);
     meta.set(sec.securityId, { country: countryOf(sec), ticker: sec.ticker });
   }
