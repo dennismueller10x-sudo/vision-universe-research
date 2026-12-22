@@ -14,11 +14,15 @@ on:
         required: true
         default: stichprobe
         type: choice
-        options: [stichprobe, deutschland, schema, plausibel, schluessel]
+        options: [stichprobe, deutschland, schema, plausibel, schluessel, benzinga]
       tickers:
         description: "Nur bei plausibel: Ticker mit Komma; leer = alle neu aufgenommenen Titel (manifest.universe.admitted)"
         required: false
         default: ''
+      dry_run:
+        description: "Nur bei benzinga: nur Plan, kein Abruf, kein Credit"
+        type: boolean
+        default: false
       keys:
         description: "Nur bei schluessel: companyKeys mit optionaler ISIN, z. B. XETR_SHA0:DE000SHA0100,XETR_TKMS"
         required: false
@@ -43,8 +47,41 @@ jobs:
         with:
           node-version: '22'
       - name: Tests
+        if: inputs.modus != 'benzinga'
         run: node --test "scripts/firecrawl/tests/*.test.mjs"
+      # Benzinga-Ratings-Test (Owner-Freigabe 22.12.2026): Antworten bleiben im Speicher des Laufs; Log, Zusammenfassung
+      # und Artefakt enthalten nur Zaehlungen (Schedule C-1.1.0, oeffentliches Repository). Kein Commit, kein Artefakt.
+      - name: Benzinga-Tests
+        if: inputs.modus == 'benzinga'
+        run: node --test scripts/firecrawl/tests/benzinga-ratings-test.test.mjs
+      - name: Benzinga-Plan
+        if: inputs.modus == 'benzinga'
+        env:
+          BUDGET: ${{ inputs.budget }}
+        run: node scripts/firecrawl/benzinga-ratings-test.mjs --dry-run --budget="$BUDGET"
+      # Firecrawl-Guthaben (0 Credits): nur mit mindestens 1.000 freien Credits (Owner 22.12.2026), nie nachbuchen.
+      - name: Firecrawl-Guthaben vor dem Benzinga-Abruf
+        if: inputs.modus == 'benzinga' && inputs.dry_run != true
+        env:
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+        run: node scripts/firecrawl/credit-balance.mjs --need=1000
+      - name: Benzinga-Abruf (nur Kennzahlen)
+        id: benzinga
+        if: inputs.modus == 'benzinga' && inputs.dry_run != true
+        env:
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+          BUDGET: ${{ inputs.budget }}
+        run: |
+          set -euo pipefail
+          if [ -z "${FIRECRAWL_API_KEY:-}" ]; then echo "::error::FIRECRAWL_API_KEY secret is not configured"; exit 1; fi
+          node scripts/firecrawl/benzinga-ratings-test.mjs --budget="$BUDGET"
+      - name: Firecrawl-Guthaben nach dem Benzinga-Abruf
+        if: always() && inputs.modus == 'benzinga' && steps.benzinga.outcome != 'skipped'
+        env:
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+        run: node scripts/firecrawl/credit-balance.mjs || true
       - name: Stichprobe abrufen
+        if: inputs.modus != 'benzinga'
         env:
           FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
           BUDGET: ${{ inputs.budget }}
@@ -67,7 +104,7 @@ jobs:
           node "$script" --out="$RUNNER_TEMP/fiscal" --budget="$BUDGET"
           cat "$RUNNER_TEMP/fiscal/summary.md" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && inputs.modus != 'benzinga'
         with:
           name: firecrawl-fiscal-stichprobe
           path: ${{ runner.temp }}/fiscal/
