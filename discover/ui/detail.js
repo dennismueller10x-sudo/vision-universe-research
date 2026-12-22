@@ -1545,15 +1545,16 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
 
   /* Europa 1T „Letzter Handelstag“ (Owner 20.12.2026: „Ja, dann setzt das so um für einen Tag, das finde ich gut.“).
      Derselbe Kopf C04 wie jeder Zeitraum: Schluss, Veränderung zum Vortagesschluss als Pille, darunter das Datum mit
-     „kein Verlauf im Tag“. Gezeichnet wird EINE Tageskerze, keine Linie: mit Tagesbalken (Eröffnung, Hoch, Tief) als Kerze,
-     sonst als Säule vom Vortagesschluss zum Schluss. Ein ergänzter Schlusskurs (provenance.fill) zeigt nur Schluss und Veränderung. */
+     „Tagesspanne“. Gezeichnet wird keine Linie, sondern die Tagesspanne aus aktie/tagesspanne.js (Owner 22.12.2026, wie /aktie/):
+     Balken Tief bis Hoch mit Eröffnung, Schluss und Vortag; ohne Tagesbalken Vortag → Schluss. Ein ergänzter Schlusskurs
+     (provenance.fill) zeigt nur Schluss und Veränderung. */
   function zeichneLetzterTag(state, chartBox, paneHost, controls) {
     S.clear(chartBox); S.clear(paneHost); S.clear(controls);
     state.chartKopfLive = null;
     var t = europaLetzterTag(state), waehrung = state.detail.currency;
     if (!t) { chartBox.appendChild(C().emptyState("Kein Schlusskurs", "Für diese Aktie liegt noch kein Schlusskurs vor.")); return; }
     var datum = C().dateShort(t.date), mobil = global.innerWidth < 860;
-    var pct = t.changePct, zeile = "Schlusskurs vom " + datum + " · kein Verlauf im Tag";
+    var pct = t.changePct, zeile = (t.ohlc ? "Tagesspanne vom " : "Schlusskurs vom ") + datum;
     var kopf = el("div", { class: "dx-chart-hero dx-chart-hero--c04", "data-range": "1D" }, [
       el("div", { class: "dx-chart-hero-preis" }, [
         el("b", { class: "num", text: alsAngezeigt(t.close, waehrung) }),
@@ -1570,7 +1571,7 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
     chartPillen(state, (state.dailyPoints || []).filter(function (p) { return p && isNum(p[1]); }), null, waehrung);
     var mass = chartMass(chartBox, mobil);
     kopfMass(mass, chartBox, mobil);
-    var svg = tagesKerze(t, mass, waehrung);
+    var svg = tagesSpanne(t, mass, waehrung);
     var rahmen = el("div", { class: "dx-range-chart-wrap dx-lasttag", "data-range": "1D", "data-grain": "daily",
                              "data-ohlc": String(t.ohlc), "data-fill": String(t.fill),
                              "data-direction": isNum(t.change) ? (t.change > 0 ? "up" : t.change < 0 ? "down" : "flat") : "flat" });
@@ -1586,57 +1587,20 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
       return el("div", { class: "dx-lasttag-fakt" + ton }, [el("dt", { text: f[0] }), el("dd", { class: "num", text: f[1] })]);
     })));
     chartBox.appendChild(el("p", { class: "dx-intraday-note", text: t.fill
-      ? "Ergänzter Schlusskurs: Für den " + datum + " liegt nur der Schluss vor, ohne Eröffnung, Hoch und Tief. Ein Verlauf im Tag liegt für europäische Börsen nicht vor."
-      : t.ohlc ? "Eröffnung, Hoch, Tief und Schluss aus dem Tagesbalken vom " + datum + ". Ein Verlauf im Tag liegt für europäische Börsen nicht vor."
-      : "Für europäische Börsen liegen Tagesschlusskurse vor, kein Verlauf im Tag. Die Säule zeigt den Weg vom Vortagesschluss zum Schluss; Eröffnung, Hoch und Tief enthält die Tagesreihe nicht." }));
+      ? "Ergänzter Schlusskurs: Für den " + datum + " liegt nur der Schluss vor, ohne Eröffnung, Hoch und Tief. Kurse im Tagesverlauf gibt es für europäische Börsen nicht."
+      : t.ohlc ? "Eröffnung, Hoch, Tief und Schluss aus dem Tagesbalken vom " + datum + ". Kurse im Tagesverlauf gibt es für europäische Börsen nicht."
+      : "Für europäische Börsen liegen Tagesschlusskurse vor. Der Balken zeigt den Weg vom Vortagesschluss zum Schluss; Eröffnung, Hoch und Tief enthält die Tagesreihe nicht." }));
   }
-  /* Die eine Tageskerze als SVG in der Geometrie des gemeinsamen Charts (rechte Kursachse 58 px, Vortag als gestrichelte Basis). */
-  function tagesKerze(t, mass, waehrung) {
-    var ns = "http://www.w3.org/2000/svg", w = mass.w, h = mass.h, padTop = 14, padBottom = 26, padR = 58;
-    var mk = function (name, attrs, text) { var n = document.createElementNS(ns, name); Object.keys(attrs).forEach(function (k) { n.setAttribute(k, attrs[k]); }); if (text) n.textContent = text; return n; };
-    var werte = [t.close, t.previousClose, t.open, t.high, t.low].filter(isNum);
-    var lo = Math.min.apply(null, werte), hi = Math.max.apply(null, werte), mitte = (lo + hi) / 2;
-    /* Mindestens 4 % des Kurses als Spanne: eine kleine Bewegung bleibt klein und füllt nicht das ganze Bild. */
-    var spanne = Math.max(hi - lo, t.close * 0.04);
-    lo = mitte - spanne / 2 * 1.12; hi = mitte + spanne / 2 * 1.12;
-    var Y = function (v) { return h - padBottom - (v - lo) / (hi - lo) * (h - padTop - padBottom); };
-    var plotW = w - padR - 2, cx = 2 + plotW / 2, breite = Math.max(18, Math.min(56, plotW * 0.08));
-    var richtung = t.ohlc ? (t.close >= t.open ? "up" : "down") : (isNum(t.change) && t.change < 0 ? "down" : "up");
-    var farbe = richtung === "down" ? "#c4281c" : "#c8f531";
-    var label = "Letzter Handelstag " + C().dateShort(t.date) + ": Schluss " + alsAngezeigt(t.close, waehrung) +
-      (isNum(t.previousClose) ? ", Vortag " + alsAngezeigt(t.previousClose, waehrung) + ", " + prozentTag(t.changePct) : "") + ", kein Verlauf im Tag";
-    var svg = mk("svg", { viewBox: "0 0 " + w + " " + h, role: "img", "aria-label": label, class: "dx-range-chart dx-lasttag-svg", "data-range": "1D", "data-direction": richtung });
-    var marken = [];
-    if (isNum(t.previousClose)) {
-      var yv = Y(t.previousClose);
-      svg.appendChild(mk("line", { class: "vu-chart-base dx-art-base", x1: 2, x2: w - padR, y1: yv.toFixed(1), y2: yv.toFixed(1) }));
-      marken.push({ y: yv, v: t.previousClose, name: "Vortag" });
-    }
-    if (t.ohlc) {
-      svg.appendChild(mk("line", { class: "dx-lasttag-docht", x1: cx.toFixed(1), x2: cx.toFixed(1), y1: Y(t.high).toFixed(1), y2: Y(t.low).toFixed(1), stroke: farbe, "stroke-width": 2 }));
-      var oben = Y(Math.max(t.open, t.close)), unten = Y(Math.min(t.open, t.close));
-      svg.appendChild(mk("rect", { class: "dx-lasttag-koerper", x: (cx - breite / 2).toFixed(1), y: oben.toFixed(1), width: breite.toFixed(1), height: Math.max(2, unten - oben).toFixed(1), rx: 3, fill: farbe }));
-      marken.push({ y: Y(t.high), v: t.high, name: "Hoch" }, { y: Y(t.low), v: t.low, name: "Tief" });
-    } else if (isNum(t.previousClose)) {
-      var a = Y(Math.max(t.previousClose, t.close)), b = Y(Math.min(t.previousClose, t.close));
-      svg.appendChild(mk("rect", { class: "dx-lasttag-koerper dx-lasttag-koerper--schluss", x: (cx - breite / 2).toFixed(1), y: a.toFixed(1), width: breite.toFixed(1), height: Math.max(2, b - a).toFixed(1), rx: 3, fill: farbe, "fill-opacity": ".35" }));
-    }
-    var ys = Y(t.close);
-    svg.appendChild(mk("line", { class: "dx-lasttag-schluss", x1: (cx - breite / 2 - 6).toFixed(1), x2: (cx + breite / 2 + 6).toFixed(1), y1: ys.toFixed(1), y2: ys.toFixed(1), stroke: farbe, "stroke-width": 3, "stroke-linecap": "round" }));
-    svg.appendChild(mk("circle", { class: "vu-chart-dot", cx: cx.toFixed(1), cy: ys.toFixed(1), r: 5 }));
-    var benutzt = [ys];
-    svg.appendChild(mk("text", { class: "vu-chart-axis dx-range-axis", x: w - padR + 8, y: (ys + 4).toFixed(1), "font-weight": "800" }, vuZahl(t.close)));
-    marken.forEach(function (m) {
-      if (benutzt.some(function (u) { return Math.abs(u - m.y) < 14; })) return;
-      benutzt.push(m.y);
-      svg.appendChild(mk("text", { class: "vu-chart-axis dx-range-axis", x: w - padR + 8, y: (m.y + 4).toFixed(1) }, vuZahl(m.v)));
-      svg.appendChild(mk("text", { class: "vu-chart-axis dx-lasttag-marke", x: w - padR - 4, y: (m.y - 6).toFixed(1), "text-anchor": "end" }, m.name));
-    });
-    var tag = new Date(t.date + "T12:00:00Z").toLocaleDateString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit", year: "numeric", timeZone: "UTC" });
-    svg.appendChild(mk("text", { class: "vu-chart-axis dx-range-date", x: cx.toFixed(1), y: h - 6, "text-anchor": "middle" }, tag));
-    return svg;
+  /* Die Tagesspanne als SVG (aktie/tagesspanne.js, dasselbe Modul wie /aktie/) in der Größe des gemeinsamen Charts; die Fakten
+     stehen darunter als eigene Kacheln, darum ohne die Faktenzeile des Moduls. */
+  function tagesSpanne(t, mass, waehrung) {
+    var T = global.VUAktieTagesspanne, box = document.createElement("div");
+    if (!T) return box;
+    var v = T.draw(box, t, { w: mass.w, h: mass.h }, null, { facts: false, className: "dx-range-chart dx-lasttag-svg",
+      money: function (x) { return alsAngezeigt(x, waehrung); } });
+    v.svg.setAttribute("data-range", "1D");
+    return v.svg;
   }
-  function vuZahl(v) { return isNum(v) ? v.toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : ""; }
 
   /* Konzept „Reihe für Reihe“ (Entscheidung 7, Folie AX01): US-Aktien im Überblick mit Kopf C04 in Dollar. */
   function ueberblickUS(state) { return !!(state && state.detail && state.detail.region !== "EUROPE" && D.Overview && D.Reihen); }
