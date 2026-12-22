@@ -1,5 +1,5 @@
 /* =========================================================================
-   VISION UNIVERSE — aktie/tagesspanne.js     1T für Aktien ohne Kurse im Tagesverlauf (Europa)
+   VISION UNIVERSE — assets/vu-tagesspanne.js     1T für Aktien ohne Kurse im Tagesverlauf (Europa)
 
    Owner 22.12.2026: Der einzelne Tagesbalken auf 1T sah bei deutschen und europäischen Aktien „kacke“ aus. Für Börsen
    ohne Intraday zeigt 1T stattdessen die Tagesspanne: ein waagrechter Balken von Tief bis Hoch, darauf Eröffnung (Strich),

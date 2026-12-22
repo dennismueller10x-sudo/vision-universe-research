@@ -83,9 +83,9 @@ test('ELT5 US unverändert: das Intraday-Gate steht weiter vor den Daten, 1T ent
   assert.match(detail,/ohlc: data\.ohlc \|\| null \}/);
   assert.match(detail,/state\.europeOhlc = loaded\.ohlc \|\| null;/);
   assert.match(detail,/var bar = zeile \? \{ date: zeile\[0\], open: zeile\[1\], high: zeile\[2\], low: zeile\[3\], close: letzt\[1\] \} : null;/);
-  // Der Europa-1T zeichnet keine Linie: die Tagesspanne aus aktie/tagesspanne.js (Owner 22.12.2026), kein Pfad im Tag.
+  // Der Europa-1T zeichnet keine Linie: die Tagesspanne aus assets/vu-tagesspanne.js (Owner 22.12.2026), kein Pfad im Tag.
   const spanne=detail.slice(detail.indexOf('function tagesSpanne('),detail.indexOf('function ueberblickUS('));
   assert.match(spanne,/VUAktieTagesspanne/);
-  assert.doesNotMatch(readFileSync(new URL('../../aktie/tagesspanne.js',import.meta.url),'utf8'),/createElementNS\(ns, "path"|mk\("path"/);
+  assert.doesNotMatch(readFileSync(new URL('../../assets/vu-tagesspanne.js',import.meta.url),'utf8'),/createElementNS\(ns, "path"|mk\("path"/);
   assert.doesNotMatch(detail.slice(detail.indexOf('function zeichneLetzterTag('),detail.indexOf('function tagesSpanne(')),/VUDayChart|renderIntraday|gemeinsamerChart/);
 });

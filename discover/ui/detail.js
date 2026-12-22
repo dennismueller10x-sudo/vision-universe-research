@@ -1545,7 +1545,7 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
 
   /* Europa 1T „Letzter Handelstag“ (Owner 20.12.2026: „Ja, dann setzt das so um für einen Tag, das finde ich gut.“).
      Derselbe Kopf C04 wie jeder Zeitraum: Schluss, Veränderung zum Vortagesschluss als Pille, darunter das Datum mit
-     „Tagesspanne“. Gezeichnet wird keine Linie, sondern die Tagesspanne aus aktie/tagesspanne.js (Owner 22.12.2026, wie /aktie/):
+     „Tagesspanne“. Gezeichnet wird keine Linie, sondern die Tagesspanne aus assets/vu-tagesspanne.js (Owner 22.12.2026, wie /aktie/):
      Balken Tief bis Hoch mit Eröffnung, Schluss und Vortag; ohne Tagesbalken Vortag → Schluss. Ein ergänzter Schlusskurs
      (provenance.fill) zeigt nur Schluss und Veränderung. */
   function zeichneLetzterTag(state, chartBox, paneHost, controls) {
@@ -1591,7 +1591,7 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
       : t.ohlc ? "Eröffnung, Hoch, Tief und Schluss aus dem Tagesbalken vom " + datum + ". Kurse im Tagesverlauf gibt es für europäische Börsen nicht."
       : "Für europäische Börsen liegen Tagesschlusskurse vor. Der Balken zeigt den Weg vom Vortagesschluss zum Schluss; Eröffnung, Hoch und Tief enthält die Tagesreihe nicht." }));
   }
-  /* Die Tagesspanne als SVG (aktie/tagesspanne.js, dasselbe Modul wie /aktie/) in der Größe des gemeinsamen Charts; die Fakten
+  /* Die Tagesspanne als SVG (assets/vu-tagesspanne.js, dasselbe Modul wie /aktie/) in der Größe des gemeinsamen Charts; die Fakten
      stehen darunter als eigene Kacheln, darum ohne die Faktenzeile des Moduls. */
   function tagesSpanne(t, mass, waehrung) {
     var T = global.VUAktieTagesspanne, box = document.createElement("div");

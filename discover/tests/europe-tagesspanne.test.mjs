@@ -1,4 +1,4 @@
-/* Discover-Detailseite, Europa 1T: dieselbe Tagesspanne wie /aktie/ (aktie/tagesspanne.js), keine eigene Tageskerze mehr.
+/* Discover-Detailseite, Europa 1T: dieselbe Tagesspanne wie /aktie/ (assets/vu-tagesspanne.js), keine eigene Tageskerze mehr.
    Eingang nur aus der Fixture fixtures/tagesspanne/vow-2026-12-21.json (TI-1: keine Live-Daten). */
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -6,7 +6,7 @@ import {readFileSync} from 'node:fs';
 import {createRequire} from 'node:module';
 
 const require=createRequire(import.meta.url);
-const T=require('../../aktie/tagesspanne.js');
+const T=require('../../assets/vu-tagesspanne.js');
 const t=JSON.parse(readFileSync(new URL('./fixtures/tagesspanne/vow-2026-12-21.json',import.meta.url),'utf8'));
 const detail=readFileSync(new URL('../ui/detail.js',import.meta.url),'utf8');
 const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
@@ -23,7 +23,7 @@ test('DTS-1 · Discover ruft das Modul der Aktienseite, ohne eigene Kerze und oh
   assert.match(detail,/function tagesSpanne\(t, mass, waehrung\) \{[\s\S]{0,200}global\.VUAktieTagesspanne/);
   assert.match(detail,/var svg = tagesSpanne\(t, mass, waehrung\);/);
   assert.doesNotMatch(detail,/function tagesKerze\(|dx-lasttag-koerper|kein Verlauf im Tag/);
-  assert.ok(html.indexOf('/aktie/tagesspanne.js')>0&&html.indexOf('/aktie/tagesspanne.js')<html.indexOf('/discover/ui/detail.js'),'Modul vor detail.js');
+  assert.ok(html.indexOf('/assets/vu-tagesspanne.js')>0&&html.indexOf('/assets/vu-tagesspanne.js')<html.indexOf('/discover/ui/detail.js'),'Modul vor detail.js');
 });
 
 test('DTS-2 · Aufruf wie in Discover: Anzeigewährung, keine Faktenzeile (Discover hat eigene Kacheln), Chartgröße',()=>{
