@@ -107,5 +107,10 @@ test("Alle Europa-Titel mit Geschäftszahlen: Storyboard je Titel in Euro oder e
     else assert.ok((x.result.fehlt || []).length > 0, x.securityId);
   }
   for (const id of ["ref_SAP_DE_XETR", "ref_ALV_DE_XETR"]) assert.equal(all.find((x) => x.securityId === id).result.ok, true, id);
-  assert.ok(!all.some((x) => x.securityId === "ref_NESN_SW_XSWX"), "Nestlé hat keine Geschäftszahlen: kein Reel statt Platzhalter");
+  /* Titel ohne Geschäftszahlen bekommen kein Reel statt eines Platzhalters: allEurope liest nur Titel mit Projektion,
+     loadEurope verweigert ohne sie. Nicht an Nestlé festgemacht (Fiscal-Lauf 51009159145 hat Nestlé am 22.12.2026 nachgefüllt). */
+  const { loadEurope } = await import("../../../studio/reels/tools/stock_storyboard.mjs");
+  const leer = mkdtempSync(join(tmpdir(), "reel-ohne-zahlen-"));
+  assert.throws(() => loadEurope("ref_NESN_SW_XSWX", leer), /KEINE_GESCHAEFTSZAHLEN:ref_NESN_SW_XSWX/);
+  assert.ok(all.every((x) => x.result.ok || (x.result.fehlt || []).length > 0), "kein Platzhalter");
 });
