@@ -19,6 +19,7 @@
 import { appendFileSync, readFileSync } from "node:fs";
 import { resolve, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { createRequire } from "node:module";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 export const COST = 30;
@@ -30,7 +31,9 @@ const FIRECRAWL = "https://api.firecrawl.dev/v2/scrape";
 export const API_ORIGIN = "https://konto.visionuniverse.de";
 const FIELDS = "id,date,time,ticker,exchange,currency,action_pt,action_company,rating_current,pt_current,rating_prior,pt_prior,analyst,firm_id,updated";
 const FATAL = /THIRD_PARTY_DATA_TERMS_REQUIRED|paid_plan_required|unauthori[sz]ed|invalid.?api.?key|insufficient.?credits|payment.?required/i;
-export const US_EXCHANGES = new Set(["NYSE", "NASDAQ", "AMEX", "NYSEARCA", "ARCA", "BATS", "CBOE", "OTC", "OTCBB", "OTCMKTS", "PINK", "NYSEAMERICAN", "NYSEMKT"]);
+/* US-Plaetze aus dem Boersenregister (core/exchanges.js, Test EX-2); Benzinga schreibt NYSE Arca/American ohne Leerzeichen. */
+const EX = createRequire(import.meta.url)("../../core/exchanges.js");
+export const isUsExchange = (x) => { const v = String(x).replace(/^NYSE(?=ARCA$|AMERICAN$|MKT$)/, "NYSE "); return EX.isRegular(v) || EX.isOtc(v); };
 const TICKER = /^[A-Z0-9][A-Z0-9.-]{0,11}$/;
 const s = (x, n) => (typeof x === "string" && x.trim() ? x.trim().slice(0, n) : null);
 
@@ -39,7 +42,7 @@ export function toRow(r) {
   const ticker = s(r?.ticker, 12)?.toUpperCase().replace(/\./g, "-");
   const ex = s(r?.exchange, 16)?.toUpperCase();
   if (!ticker || !TICKER.test(ticker) || !/^\d{4}-\d{2}-\d{2}$/.test(String(r?.date || "")) || !s(String(r?.id ?? ""), 64)) return null;
-  if (ex && !US_EXCHANGES.has(ex)) return null;
+  if (ex && !isUsExchange(ex)) return null;
   const id = String(r.id).replace(/[^A-Za-z0-9_-]/g, "").slice(0, 64);
   if (!id) return null;
   return { id, ticker, exchange: ex, date: r.date, time: /^\d{2}:\d{2}(:\d{2})?$/.test(String(r.time || "")) ? r.time : null,
