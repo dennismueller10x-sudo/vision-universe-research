@@ -106,7 +106,7 @@ test("Monatsdeckel: Credits gescheiterter Laeufe zaehlen (Nachtrag 50644541690, 
     assert.equal(r.recorded, true);
     const m = JSON.parse(await readFile(join(out, "manifest.json"), "utf8"));
     assert.equal(m.fill.creditsByMonth["2026-12"], (b.manifest.fill?.creditsByMonth?.["2026-12"] || 0) + 42);
-    assert.ok(m.fill.recordedFailedRuns.includes("123")); assert.equal(m.fill.runs.at(-1).failure, "X");
+    assert.ok(m.fill.recordedFailedRuns.includes("123")); assert.equal(m.fill.runs.find((x) => x.runId === "123").failure, "X", "nach Zeit einsortiert, nicht zwingend der letzte");
     assert.equal((await recordFailedRun({ root: ROOT, out, entry: { runId: "123", at: "2026-12-22T10:00:00Z", credits: 42 } })).recorded, false, "idempotent");
     const again = await loadBaseline(ROOT, out);
     assert.deepEqual(again.catalog, b.catalog, "only manifest.fill changes");
