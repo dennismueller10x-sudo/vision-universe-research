@@ -166,6 +166,14 @@
   .u-bar > span { display: block; height: 100%; background: var(--black); opacity: .55; }
   .u-num { text-align: right; font-variant-numeric: tabular-nums; }
   .u-note { margin-top: 10px; font-size: 12px; opacity: .8; }
+  #uBz { margin-top: 12px; }
+  .bz-range { position: relative; height: 46px; margin: 12px 4px 4px; }
+  .bz-range .pt-track, .bz-range .pt-fill { top: 22px; }
+  .bz-range .pt-fill { height: 4px; top: 21px; background: var(--black); opacity: .45; }
+  .bz-ch { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 8px 0; border-top: 1px solid var(--border); font-size: 13px; }
+  .bz-ch .r { text-align: right; font-family: var(--mono); }
+  .bz-ch .s { font-size: 12px; opacity: .75; }
+  .u-btn { display: inline-block; margin-top: 10px; padding: 8px 14px; border-radius: 999px; background: var(--black); color: var(--bg, #fff); font-weight: 700; font-size: 13px; text-decoration: none; }
   .u-hist { width: 100%; margin-top: 10px; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }
   .u-hist th, .u-hist td { padding: 3px 4px; text-align: right; border-bottom: 1px solid var(--gray-light); }
   .u-hist th:first-child, .u-hist td:first-child { text-align: left; }
@@ -243,6 +251,7 @@
       <button class="btn-refresh" type="submit">Anzeigen</button>
     </form>
     <div class="rank-card u-result" id="uResult" aria-live="polite"></div>
+    <div class="rank-card u-result" id="uBz" aria-live="polite" hidden></div>
   </section>
 
   <div class="section-label">Ausgewählte Aktien<span class="section-label-note">Dashboard-Auswahl</span></div>
@@ -681,6 +690,7 @@ loadData(false);
 })();
 </script>
 <script src="/core/identity.js"></script>
+<script src="/assets/vu-analysten.js?v=1"></script>
 <script>
 /* Alle Aktien: Einstufungs-Konsens je Titel aus dashboard/data/analysts (Angabe Dritter, unveraendert mit Quelle
    und Stand). Kein eigenes Urteil: gezeigt wird die Zaehlung der Kategorien, kein zusammengefasstes Wort.
@@ -725,8 +735,37 @@ loadData(false);
     try { id=idOf(t); } catch(e){ el("uResult").innerHTML='<div class="u-note">Ungültiger Ticker.</div>'; return; }
     el("uResult").innerHTML='<div class="u-note">Lädt …</div>';
     (cache[k] || (cache[k]=json(BASE+"shards/"+k+".json").catch(function(){ return {entries:{}}; }))).then(function(d){
-      el("uResult").innerHTML=render((d.entries||{})[id], t);
+      var e=(d.entries||{})[id];
+      el("uResult").innerHTML=render(e, t);
+      bz(t, e);
       try { history.replaceState(null,"","#"+encodeURIComponent(t)); } catch(e){}
+    });
+  }
+  /* Einzelmeldungen der Banken (Benzinga, Angabe Dritter): nur angemeldet ueber die Konto-API (assets/vu-analysten.js),
+     nur Titel des US-Universums (dashboard/data/analysts). Europa zeigt weiter nur den Konsens. Spanne und Verteilung rechnet der Konto-Worker aus den Meldungen. */
+  function bz(t, e){
+    var box=el("uBz"), A=window.VUAnalysten;
+    if(!A || !A.active() || !e){ box.hidden=true; box.innerHTML=""; return; }
+    box.hidden=false; box.innerHTML='<div class="u-note">Einzelmeldungen der Banken werden geladen …</div>';
+    A.load(t).then(function(st){
+      if(el("uInput").value.trim().toUpperCase()!==t) return;
+      if(st.status==="signed-out"){ box.innerHTML='<div class="u-head"><span class="u-name">Einzelmeldungen der Banken</span><span class="u-meta">Angabe Dritter · Quelle Benzinga</span></div><a class="u-btn" href="'+esc(A.signInHref())+'">'+esc(A.SIGN_IN_TEXT)+'</a>'; return; }
+      if(st.status!=="ok"){ box.innerHTML=st.status==="empty" ? '<div class="u-note">Für '+esc(t)+' gibt es in den letzten 12 Monaten keine Einzelmeldungen von Banken.</div>' : ""; box.hidden=st.status!=="empty"; return; }
+      var d=st.data, g=d.target, c=d.counts, html='<div class="u-head"><span class="u-name">Einzelmeldungen der Banken · '+esc(t)+'</span><span class="u-meta">Angabe Dritter · Quelle Benzinga · letzte Meldung '+day(d.asOf)+'</span></div>'+
+        '<div class="u-meta" style="margin-top:6px">'+d.ratings+' Meldungen von '+d.firms+' Banken in 12 Monaten</div>';
+      if(g){
+        var lo=g.low*0.94, hi=g.high*1.06, x=function(v){ return ((v-lo)/(hi-lo)*100).toFixed(1); };
+        html+='<div class="bz-range" role="img" aria-label="Kursziele von '+usd(g.low)+' bis '+usd(g.high)+', Mittel '+usd(g.mean)+'"><div class="pt-track"></div><div class="pt-fill" style="left:'+x(g.low)+'%;width:'+(x(g.high)-x(g.low)).toFixed(1)+'%"></div>'+
+          '<div class="pt-label" style="left:'+x(g.low)+'%">Tief '+usd(g.low)+'</div><div class="pt-label" style="left:'+x(g.high)+'%">Hoch '+usd(g.high)+'</div><div class="pt-marker mean" style="left:'+x(g.mean)+'%" title="Mittel '+usd(g.mean)+'"></div></div>'+
+          '<div class="u-note">Kursziel (Angabe Dritter): Mittel '+usd(g.mean)+' · Median '+usd(g.median)+' · Spanne '+usd(g.low)+' – '+usd(g.high)+' aus der jüngsten Meldung von '+g.count+' Banken.</div>';
+      }
+      var n=c.buy+c.hold+c.sell;
+      if(n){ var mx=Math.max(c.buy,c.hold,c.sell)||1; html+=[["buy","Kaufen"],["hold","Halten"],["sell","Verkaufen"]].map(function(l){ return '<div class="u-row"><span>'+l[1]+'</span><span class="u-bar"><span style="width:'+Math.round(c[l[0]]/mx*100)+'%"></span></span><span class="u-num">'+c[l[0]]+'</span></div>'; }).join(""); }
+      html+=(d.changes||[]).map(function(ch){
+        return '<div class="bz-ch"><span><b>'+esc(ch.firm||"–")+'</b></span><span class="r">'+(ch.ptPrior&&ch.ptPrior!==ch.pt?'<s>'+usd(ch.ptPrior)+'</s> ':'')+(ch.pt?usd(ch.pt):'')+'</span>'+
+          '<span class="s">'+esc(ch.action)+(ch.rating?' · '+(ch.ratingPrior&&ch.ratingPrior!==ch.rating?esc(A.word(ch.ratingPrior))+' → ':'')+esc(A.word(ch.rating)):'')+'</span><span class="s r">'+day(ch.date)+'</span></div>';
+      }).join("");
+      box.innerHTML=html+'<div class="u-note">Einstufungen und Kursziele von Analystenhäusern, unverändert mit Quelle und Datum. Keine Einschätzung von Vision Universe, keine Anlageberatung.</div>';
     });
   }
   window.ANU={ show: show };
