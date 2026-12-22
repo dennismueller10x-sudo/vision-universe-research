@@ -11,7 +11,8 @@ const CATALOG = { securities: [
   sec("ref_SIE_DE_XETR", "SIE.DE", "XETR", "DE", "DE0007236101"),
   sec("ref_AZN_L_XLON", "AZN.L", "XLON", "GB", "GB0009895292"),
   sec("ref_MC_PA_XPAR", "MC.PA", "XPAR", "FR", "FR0000121014"),
-  sec("ref_NONE_DE_XETR", "NONE.DE", "XETR", "DE", "DE000NONE001")
+  sec("ref_NONE_DE_XETR", "NONE.DE", "XETR", "DE", "DE000NONE001"),
+  sec("ref_SAN_MC_XMAD", "SAN.MC", "XMAD", "ES", "ES0113900J37")
 ] };
 const rec = (la, lq, filed) => ({ fetch: { latestAnnual: la, latestQuarter: lq }, fundamentals: { latest: { annual: { revenue: { v: 1, end: la, filed } } } } });
 const FUND = new Map([
@@ -52,7 +53,9 @@ test("Zuordnung ueber companyKey, sonst ISIN der Hauptnotierung", () => {
   assert.equal(matchEvent({ companyKey: "XLON_AZN" }, idx), "ref_AZN_L_XLON");
   assert.equal(matchEvent({ companyKey: "XPAR_XYZ", isin: "FR0000121014" }, idx), "ref_MC_PA_XPAR");
   assert.equal(matchEvent({ companyKey: "XNYS_AZN" }, idx), null);
-  assert.deepEqual(countriesOf(CATALOG), ["DE", "FR", "GB"]);
+  assert.equal(matchEvent({ companyKey: "XMAD_SAN" }, idx), "ref_SAN_MC_XMAD");
+  assert.equal(matchEvent({ companyKey: "BME_SAN" }, idx), "ref_SAN_MC_XMAD");
+  assert.deepEqual(countriesOf(CATALOG), ["DE", "ES", "FR", "GB"]);
   assert.deepEqual(countriesOf(CATALOG, ["GB"]), ["GB"]);
 });
 
