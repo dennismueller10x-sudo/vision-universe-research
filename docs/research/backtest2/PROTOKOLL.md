@@ -886,6 +886,22 @@ darunter? Beschreibende Rechnung, keine Suche: eine feste Regel je Merkmal, kein
 - **Lesart vorab:** Der Abstand `heute` minus `damals` ist der Schönungseffekt der Liste. Er sagt nichts darüber, wie TraderFox
   rechnet. Berichtet werden auch die gekappte Rendite (+30 % je Titel und Monat), Teilzeiträume und größte Einzelbeiträge.
 
+**Erster Lauf** (51063335016, 12/2009 bis 02.10.2026, nach Kosten; SPY 14,2 %, max. Verlust auf Monatsbasis −23,9 %):
+
+| 20 Aktien | damals 1.000 größte | damals 1.000 meistgehandelte | heutige Liste (falsch) |
+|---|--:|--:|--:|
+| Momentum | 23,7 % (−38,7 %) | 15,6 % (−52,1 %) | 39,9 % |
+| Quality | 13,4 % (−25,0 %) | 9,3 % (−35,3 %) | 17,7 % |
+| beides | 15,1 % (−27,1 %) | 16,3 % (−39,0 %) | 22,3 % |
+| alle Titel gleich | 12,2 % | 11,5 % | 18,5 % |
+
+Momentum auf der damaligen Größenliste: 2010–2016 16,8 % gegen 12,7 %, 2017–2022 18,4 % gegen 11,3 %, ab 2023 46,9 % gegen 21,5 %;
+mit Kappung 12,7 %. Die ehrliche Näherung trifft damit etwa das TraderFox-Bild (abgelesen 23,2 % und 14,6 %).
+
+**Zweiter Lauf, Gegenproben (nach Einsicht in den ersten Lauf, Regel unverändert):** Umschichtung 5, 10 und 15 Sitzungen nach dem
+Ultimo, Kalenderjahre, p gegen SPY (Block-Bootstrap, nicht für Mehrfachversuche korrigiert), größte Monatsgewinne einzelner Titel,
+Abdeckung der damaligen Liste und Zahl der seither verschwundenen Titel.
+
 ## 5. Ausführung und Veröffentlichung
 
 - Umsetzung: `scripts/research/backtest2/` (Markt, Signale, Depotführung, Suche, Lauf mit Workern). Workflow `research.yml`, Teil

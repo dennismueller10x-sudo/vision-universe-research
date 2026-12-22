@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { allocate, setSecurity, setTerminal, finalize } from './market.mjs';
-import { marketCap, zwanzig, summarize, cagr, maxDd } from './zwanzig.mjs';
+import { marketCap, zwanzig, summarize, cagr, maxDd, years } from './zwanzig.mjs';
 
 const days = (n) => { const out = []; for (let d = Date.UTC(2008, 0, 1); out.length < n; d += 864e5) { const w = new Date(d).getUTCDay(); if (w && w < 6) out.push(new Date(d).toISOString().slice(0, 10)); } return out; };
 const fund = (shares, extra = 1) => { const y = (v) => [2008, 2009, 2010, 2011].map((fy) => [fy, 'FY', `${fy}-12-31`, v, `${fy + 1}-02-20`, 'a' + fy, 0]); return { annual: { revenue: y(100), gross_profit: y(40 * extra), net_income: y(10 * extra), free_cash_flow: y(9 * extra), operating_cash_flow: y(12 * extra), total_assets: y(200), stockholders_equity: y(100), shares_outstanding: y(shares) } }; };
@@ -35,4 +35,10 @@ test('Quality wählt die profitablere Firma; Kennzahlen stimmen', () => {
   assert.deepEqual([...z.books['damals|quality|1'].contrib.keys()], [1]);
   assert.ok(Math.abs(cagr(Array(12).fill(0.01)) - (1.01 ** 12 - 1)) < 1e-12);
   assert.ok(Math.abs(maxDd([0.1, -0.5, 0.2]) + 0.5) < 1e-12);
+});
+
+test('Umschichtungstag verschiebt die Stichtage; Kalenderjahre ordnen den Januar richtig zu', () => {
+  const T = 700, m = market([Array(T).fill(20), Array(T).fill(30)]), a = zwanzig(m, () => fund(10), { top: 2, sizes: [1] }), b = zwanzig(m, () => fund(10), { top: 2, sizes: [1], shift: 5 });
+  assert.equal(b.ends[0], a.ends[0] + 5);
+  assert.deepEqual(years(['2019-12-31', '2020-01-31', '2020-12-31'], [0.1, 0.1, 0.5]), { 2020: 0.21, 2021: 0.5 });
 });
