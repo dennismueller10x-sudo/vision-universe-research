@@ -13,7 +13,13 @@ const root = path.resolve(import.meta.dirname, '../../..');
 
 test('IN-EU · Snapshot und Datenbox für SAP, Allianz (Euro, DAX-Werte) und Nestlé (CHF, keine Geschäftszahlen)', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'insights-eu-')), file = path.join(dir, 'artikel.json');
-  fs.writeFileSync(file, JSON.stringify({ slug: 'test-europa', ticker: ['SAP.DE', 'ALV.DE', 'NESN.SW'] }));
+  /* Datenabhängig (22.12.2026, Fiscal.ai-Lauf 51009159145 lieferte Nestlé Geschäftszahlen): ob ein Titel Geschäftszahlen hat, steht in
+     discover/data/europe/fundamentals/<securityId>.json. Den Fall „ohne Geschäftszahlen“ prüft ein Titel ohne diese Datei aus dem Katalog. */
+  const fundamentals = (id) => fs.existsSync(path.join(root, 'discover/data/europe/fundamentals', id + '.json'));
+  const catalog = JSON.parse(fs.readFileSync(path.join(root, 'discover/data/europe/catalog.json'), 'utf8'));
+  const ohneSec = catalog.securities.filter((s) => s.listings[0].mic === 'XETR' && !fundamentals(s.securityId)).sort((x, y) => (x.securityId < y.securityId ? -1 : 1))[0];
+  const ohne = ohneSec?.listings[0].providerSymbol, nesZahlen = fundamentals('ref_NESN_SW_XSWX');
+  fs.writeFileSync(file, JSON.stringify({ slug: 'test-europa', ticker: ['SAP.DE', 'ALV.DE', 'NESN.SW', ...(ohne ? [ohne] : [])] }));
   const r = spawnSync(process.execPath, [path.join(root, 'products/insights/snapshot.mjs'), file], { encoding: 'utf8', cwd: root, env: { ...process.env, VU_FX_OHNE_ABRUF: '1' } });
   assert.equal(r.status, 0, r.stderr);
   const a = JSON.parse(fs.readFileSync(file, 'utf8')), sap = a.daten.aktien['SAP.DE'], alv = a.daten.aktien['ALV.DE'], nes = a.daten.aktien['NESN.SW'];
@@ -30,8 +36,10 @@ test('IN-EU · Snapshot und Datenbox für SAP, Allianz (Euro, DAX-Werte) und Nes
   }
   assert.equal(alv.securityId, 'ref_ALV_DE_XETR');
   assert.equal(nes.vergleich.index, dax ? 'DAX' : 'SMI');
-  assert.equal(nes.umsatzTTM, null);
+  if (!nesZahlen) assert.equal(nes.umsatzTTM, null); else assert.equal(nes.zahlenQuelle, 'Fiscal.ai');
   assert.equal(nes.name, 'Nestlé');
+  const o = ohne ? a.daten.aktien[ohne] : null;
+  if (o) { assert.equal(o.region, 'EUROPE'); assert.equal(o.securityId, ohneSec.securityId); assert.equal(o.umsatzTTM, null); assert.equal(o.zahlenQuelle, null); }
 
   const html = datenBox('ALV.DE', a);
   assert.match(html, /463,10&nbsp;€/);
@@ -43,7 +51,8 @@ test('IN-EU · Snapshot und Datenbox für SAP, Allianz (Euro, DAX-Werte) und Nes
   /* Euro, wenn der EZB-Kurs des Schlusstags vorliegt (Datenzweig wie die Aktienseite), sonst ehrlich in CHF. */
   if (nes.waehrung === 'EUR') { assert.equal(nes.originalWaehrung, 'CHF'); assert.match(n, /&nbsp;€/); assert.match(n, /umgerechnet aus CHF \(EZB-Referenzkurs je Tag\)/); }
   else { assert.match(n, /85,09&nbsp;CHF/); assert.match(n, /Umrechnung in Euro derzeit nicht möglich/); }
-  assert.match(n, /Für Umsatz, Marge und Bewertung liegen keine Geschäftszahlen vor/);
+  if (nesZahlen) assert.doesNotMatch(n, /liegen keine Geschäftszahlen vor/); else assert.match(n, /Für Umsatz, Marge und Bewertung liegen keine Geschäftszahlen vor/);
+  if (o) assert.match(datenBox(ohne, a), /Für Umsatz, Marge und Bewertung liegen keine Geschäftszahlen vor/);
 });
 
 test('IN-EU · Themenkandidaten: Europa nur mit --europa, US-Gruppen unverändert', () => {

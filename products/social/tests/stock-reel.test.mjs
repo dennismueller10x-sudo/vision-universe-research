@@ -107,5 +107,9 @@ test("Alle Europa-Titel mit Geschäftszahlen: Storyboard je Titel in Euro oder e
     else assert.ok((x.result.fehlt || []).length > 0, x.securityId);
   }
   for (const id of ["ref_SAP_DE_XETR", "ref_ALV_DE_XETR"]) assert.equal(all.find((x) => x.securityId === id).result.ok, true, id);
-  assert.ok(!all.some((x) => x.securityId === "ref_NESN_SW_XSWX"), "Nestlé hat keine Geschäftszahlen: kein Reel statt Platzhalter");
+  // Titel ohne Geschäftszahlen-Datei bekommen kein Reel statt eines Platzhalters (aus den Daten bestimmt: Nestlé hat seit
+  // dem Fiscal.ai-Lauf 51009159145 Geschäftszahlen).
+  const eu = join(import.meta.dirname, "../../../discover/data/europe"), catalog = JSON.parse(readFileSync(join(eu, "catalog.json"), "utf8"));
+  const ohne = catalog.securities.map((s) => s.securityId).filter((id) => !existsSync(join(eu, "fundamentals", id + ".json")));
+  for (const id of ohne) assert.ok(!all.some((x) => x.securityId === id), id + " hat keine Geschäftszahlen: kein Reel statt Platzhalter");
 });
