@@ -80,4 +80,7 @@ test("Recherche fuellt nur Luecken; vollstaendig verlangt Klasse, Kosten, Ertrag
   assert.equal(vollstaendig({ ...r, p: { "1J": null }, au: "2020-01-01" }), false);
   assert.equal(vollstaendig({ ...r, p: { "1J": null }, au: new Date().toISOString().slice(0, 10) }), true, "junger Fonds ohne Wertentwicklung");
   assert.equal(vollstaendig({ ...r, s: null, sx: 5, kl: "Anleihen", re: null }), true);
+  const neu = new Date(Date.now() - 90 * 864e5).toISOString().slice(0, 10);
+  assert.equal(vollstaendig({ ...r, p: { "1J": null }, au: null }, neu), true, "laut KID nach diesem Datum aufgelegt");
+  assert.equal(vollstaendig({ ...r, p: { "1J": null }, au: null }), false);
 });

@@ -57,7 +57,7 @@ test("Identitaet · SAP.DE ist nicht SAP, MRK.DE (Merck KGaA) ist nicht MRK (Mer
   const qe = SC.parse("/quant/#/aktie/ref_SAP_DE_XETR");
   assert.equal(qe.product, "quant"); assert.equal(qe.ctx.region, "EUROPE"); assert.equal(qe.ctx.securityId, "ref_SAP_DE_XETR");
   assert.equal(SC.parse("/quant/europa/#/ref_SAP_DE_XETR").ctx.securityId, "ref_SAP_DE_XETR", "Altadresse bleibt lesbar");
-  assert.equal(SC.VERSION, "core-stock-context-1.5.0");
+  assert.equal(SC.VERSION, "core-stock-context-1.6.0");
 });
 
 test("Identitaet · US-securityId nur ueber core/identity.js, Klassen-Aktien mit Bindestrich", () => {

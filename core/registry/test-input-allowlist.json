@@ -44,6 +44,15 @@
       "harteWerte": 1
     },
     {
+      "file": "products/aktie/tests/europa.test.mjs",
+      "kategorie": "schema-vertrag",
+      "liest": [
+        "quant/data"
+      ],
+      "grund": "21.12.2026: prueft den Vertrag zwischen Europa-Quant-Universum und Adresse der Aktienseite (jede securityId des Live-Universums ist ueber ihr Kuerzel erreichbar); keine festen Datenwerte aus der Live-Datei. Die festen Kuerzel der uebrigen Tests sind Adressregeln und erfundene Zeilen.",
+      "harteWerte": 8
+    },
+    {
       "file": "products/aktie/tests/short-data.test.mjs",
       "kategorie": "scan-fehlalarm",
       "grund": "05.12.2026: SD-7 baut ein Wegwerf-Repository unter tmpdir (discover/data/stock-index darin) und nennt den Pfad nur dort; aus dem echten Repository wird nichts unter */data gelesen, das Netz ist nachgebildet. Die festen Kuerzel und Daten sind die der nachgebildeten Quellen, keine Live-Werte. 06.12.2026: SD-8 (Short-Druck) rechnet auf erfundenen Zeilen A–F, ebenfalls keine Live-Werte.",
@@ -2409,6 +2418,16 @@
       "kategorie": "schema-vertrag",
       "grund": "Vertrag Rechte (20.12.2026): core/rights/marketstack-display.json muss byte-gleich zum SHA-256 im veroeffentlichten Europa-Manifest bleiben, sonst lehnen Browser und Tageslauf Europa ab.",
       "harteWerte": 2
+    },
+    {
+      "file": "discover/tests/europe-classification.test.mjs",
+      "kategorie": "schema-vertrag",
+      "liest": [
+        "discover/data",
+        "quant/data"
+      ],
+      "grund": "21.12.2026: prueft, dass discover/data/europe/classification.json mit dem Erzeuger reproduzierbar ist und SEC-Filer genau den SIC-Code der US-Aktie aus sic-peer-taxonomy-v1.json tragen (Vertrag US-Taxonomie); feste Werte nur fuer die gepflegte Quelle.",
+      "harteWerte": 0
     }
   ]
 }
