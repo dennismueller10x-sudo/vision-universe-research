@@ -1,7 +1,7 @@
 {
  "schemaVersion": "vu-multi-asset-master-1.0.0",
  "catalogId": "vu-multi-asset-catalog-v1",
- "generatedAt": "2026-12-22T18:23:06.557Z",
+ "generatedAt": "2026-12-22T21:24:25.509Z",
  "idNamespace": {
   "provider": "vu-core",
   "exchangeField": "assetClass",
@@ -1517,9 +1517,7 @@
    "quantity": null,
    "tracker": null,
    "segment": "MULTI_ASSET",
-   "findings": [
-    "fetchFailed: terminated"
-   ],
+   "findings": [],
    "carriedForward": null
   },
   {
@@ -1633,7 +1631,9 @@
    "quantity": null,
    "tracker": null,
    "segment": "MULTI_ASSET",
-   "findings": [],
+   "findings": [
+    "fetchFailed: This operation was aborted"
+   ],
    "carriedForward": null
   },
   {
