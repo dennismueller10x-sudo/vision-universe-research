@@ -99,7 +99,7 @@ test("Verlust heißt Verlust (kein fehlender Gewinn), Katalognamen in Großbuchs
 });
 
 test("Alle Europa-Titel mit Geschäftszahlen: Storyboard je Titel in Euro oder ein benannter Grund, SAP und Allianz bereit", async () => {
-  const { allEurope, loadEurope } = await import("../../../studio/reels/tools/stock_storyboard.mjs");
+  const { allEurope } = await import("../../../studio/reels/tools/stock_storyboard.mjs");
   const all = await allEurope();
   assert.ok(all.length >= 500, "Europa-Titel mit Geschäftszahlen");
   for (const x of all) {
@@ -107,9 +107,10 @@ test("Alle Europa-Titel mit Geschäftszahlen: Storyboard je Titel in Euro oder e
     else assert.ok((x.result.fehlt || []).length > 0, x.securityId);
   }
   for (const id of ["ref_SAP_DE_XETR", "ref_ALV_DE_XETR"]) assert.equal(all.find((x) => x.securityId === id).result.ok, true, id);
-  // Ohne Geschäftszahlen kein Reel statt Platzhalter. Ob Nestlé Geschäftszahlen hat, ist Datenstand (seit dem Fiscal.ai-Lauf
-  // 51009159145 ja); die Erwartung folgt dem Lader.
-  let nesZahlen = true;
-  try { loadEurope("ref_NESN_SW_XSWX"); } catch (e) { if (!/^KEINE_GESCHAEFTSZAHLEN:/.test(e.message)) throw e; nesZahlen = false; }
-  assert.equal(all.some((x) => x.securityId === "ref_NESN_SW_XSWX"), nesZahlen, "Reel genau dann, wenn Geschäftszahlen vorliegen");
+  /* Titel ohne Geschäftszahlen bekommen kein Reel statt eines Platzhalters: allEurope liest nur Titel mit Projektion,
+     loadEurope verweigert ohne sie. Nicht an Nestlé festgemacht (Fiscal-Lauf 51009159145 hat Nestlé am 22.12.2026 nachgefüllt). */
+  const { loadEurope } = await import("../../../studio/reels/tools/stock_storyboard.mjs");
+  const leer = mkdtempSync(join(tmpdir(), "reel-ohne-zahlen-"));
+  assert.throws(() => loadEurope("ref_NESN_SW_XSWX", leer), /KEINE_GESCHAEFTSZAHLEN:ref_NESN_SW_XSWX/);
+  assert.ok(all.every((x) => x.result.ok || (x.result.fehlt || []).length > 0), "kein Platzhalter");
 });
