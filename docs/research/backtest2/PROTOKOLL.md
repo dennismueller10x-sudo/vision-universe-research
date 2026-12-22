@@ -867,6 +867,11 @@ Festlegung vor dem Lauf:
 - Der gewichtete Score trennt deutlich stärker als der Durchschnitt (+8,1 gegen +3,4 Pp im breiten Universum), liegt im breiten Universum oben aber ebenfalls unter dem S&P 500. Die 15,8 % aus §4z gelten nur für die 1.000 größten; gegenüber §4z weichen die Zeilen um bis zu 0,2 Pp ab (neuerer Datenstand).
 - Offen (Owner): Ein Schaubild „oben gegen unten“ passt nur zu einer Rangliste nach dem gewichteten Score. Der ist im Produkt nicht freigegeben (`compositeAllowed=false`); die Freigabe wäre ein eigener PR mit Vorher/Nachher.
 
+## 4ac. Verweis: Weltprobe über 100 Jahre und fünf Regionen (22.12.2026)
+
+Die Frage „20 % p. a. über 30 bis 40 Jahre?“ ist mit längeren und fremden Daten geprüft: [../weltprobe/PROTOKOLL.md](../weltprobe/PROTOKOLL.md). Ergebnis: nicht belegt; das beste vorab
+gewählte Depot lag in fünf von fünf Regionen 1 bis 2 Pp vor dem Markt, 20 % erreichte es auch mit bis zu dreifachem Kredit nicht.
+
 ## 5. Ausführung und Veröffentlichung
 
 - Umsetzung: `scripts/research/backtest2/` (Markt, Signale, Depotführung, Suche, Lauf mit Workern). Workflow `research.yml`, Teil

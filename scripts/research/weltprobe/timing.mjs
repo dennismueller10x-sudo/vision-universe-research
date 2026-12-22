@@ -15,7 +15,7 @@ const FILES = {
   ...Object.fromEntries([['Europa', 'Europe'], ['Japan', 'Japan'], ['Asien-Pazifik ohne Japan', 'Asia_Pacific_ex_Japan']].map(([k, r]) => [k, { factors: `${r}_3_Factors_Daily`, VAL: `${r}_25_Portfolios_ME_BE-ME_daily`, OP: `${r}_25_Portfolios_ME_OP_Daily` }])),
 };
 export function parseDaily(text) {
-  const lines = text.split(/\r?\n/), h = lines.findIndex((l) => /^\s*,/.test(l)), cols = lines[h].split(',').slice(1).map((s) => s.trim().replace(/\s+/g, ' ')), out = new Map(cols.map((c) => [c, new Map()]));
+  const lines = text.split(/\r?\n/), h = lines.findIndex((l) => /^\s*,/.test(l)), cols = lines[h].split(',').slice(1).map((s) => s.trim().replace(/\s+/g, ' ').replace(/\bBO(?=\d)|(?<=Lo|Hi)BO\b/, 'OP')), out = new Map(cols.map((c) => [c, new Map()]));
   for (let i = h + 1; i < lines.length; i++) { const p = lines[i].split(',').map((s) => s.trim()); if (!/^\d{8}$/.test(p[0])) break; cols.forEach((c, k) => { const v = Number(p[k + 1]); if (Number.isFinite(v) && v > -99) out.get(c).set(p[0], v / 100); }); }
   return out;
 }
@@ -94,6 +94,7 @@ async function pruefen(dir, out, bp) {
   }
   for (const k of ['quote', 'beides']) { const ms = [...act[k][0].keys()].filter((m) => act[k].every((a) => a.has(m))), d = ms.map((m) => act[k].reduce((s, a) => s + a.get(m), 0) / 3); cells[k + ' international'] = { ueberschussPa: d.reduce((a, b) => a + b, 0) / d.length * 12, t: nwT(d), p: bootP(d) }; }
   const ks = Object.keys(cells), h = holm(ks.map((k) => cells[k].p)); ks.forEach((k, i) => { cells[k].holm = h[i]; }); console.log(cells);
+  fs.writeFileSync(path.join(out, 'reihen-quote.json'), JSON.stringify(reihen));
   fs.writeFileSync(path.join(out, 'ergebnis-quote.json'), JSON.stringify({ schema: 'weltprobe-quote-ergebnis-1.0.0', label: 'Forschung, nicht zertifiziert', bp, regel, zellen: cells, regionen: res }, null, 1));
 }
 if (import.meta.url === `file://${process.argv[1]}`) { const a = {}; for (let i = 2; i < process.argv.length; i += 2) a[process.argv[i].slice(2)] = process.argv[i + 1]; if (!a.data || !a.out) throw new Error('--data --out'); fs.mkdirSync(a.out, { recursive: true }); await (a.phase === 'dev' ? dev : pruefen)(a.data, a.out, Number(a.bp ?? 5)); }

@@ -82,3 +82,46 @@ Anlass: Der zweite Hebel neben der Auswahl ist die Aktienquote. Code `scripts/re
 - **Prüfen, einmalig nach dem Einfrieren von `auswahl-quote.json`:** USA ab 1994 und Mittel aus Europa, Japan, Asien-Pazifik ab 1990. Vier Zellen (Quote auf den Markt, Quote auf den Kern;
   jeweils USA und international), Holm über vier, Block-Bootstrap auf Monatswerten. Urteil je Paar wie §6.
 - **Pflichtvergleich:** dieselbe durchschnittliche Quote ohne Zeitwahl. Nur was darüber liegt, ist Können und nicht Kredit.
+
+## 9. Ergebnis Teil 2 (22.12.2026, einmaliger Prüflauf)
+
+**Urteil: nicht belegt.** Eingefrorene Regel: Quote = 1,5 × Trend, am Monatswechsel plus 1, höchstens 200 %. Ein erster Aufruf brach nach der Region USA ab, weil die Quelle die
+Spalte außerhalb der USA „BO“ statt „OP“ nennt; angeglichen wurde nur der Spaltenname, die Regel blieb gleich.
+
+| Region | ab | Quote auf Markt | Quote auf Kern | Markt | max. Verlust: Quote auf Kern / Markt |
+|---|---|---|---|---|---|
+| *USA Lernjahre 1927–1959* | | *21,5 %* | – | *9,2 %* | *−52,5 % (Quote auf Markt) / −84,1 %* |
+| *USA Lernjahre 1960–1993* | | *16,2 %* | – | *10,4 %* | *−32,4 % (Quote auf Markt) / −48,2 %* |
+| USA (Prüfjahre) | 1994 | 12,4 % | 13,5 % | 10,9 % | −43,2 / −54,6 % |
+| Europa | 1991 | 9,8 % | 13,1 % | 8,2 % | −49,8 / −62,1 % |
+| Japan | 1991 | 3,7 % | 5,2 % | 3,7 % | −65,7 / −59,8 % |
+| Asien-Pazifik ohne Japan | 1991 | 13,6 % | 17,6 % | 8,7 % | −40,8 / −62,5 % |
+
+- p roh / Holm: Quote USA 0,21 / 0,57; Quote international 0,19 / 0,57; Quote auf Kern USA 0,21 / 0,57; Quote auf Kern international 0,03 / 0,12.
+- Pflichtvergleich USA: dieselbe mittlere Quote (120 %) ohne Zeitwahl brachte 11,8 %. Die Zeitwahl selbst trug nur 0,6 Pp.
+- **Schwund:** Der Vorsprung der Quote fällt von 12,3 und 5,8 Pp in den Lernjahren auf 1,5 Pp danach.
+- **Phasen:** Der Vorsprung stammt fast ganz aus 2000–2009 (Quote auf Kern, Log-Vorsprung p. a.: USA +11,0, Europa +17,3, Asien-Pazifik +19,1). 2010–2019 lag die Kombination in
+  allen vier Regionen hinten (−0,3 bis −7,4); seit 2020 USA +0,7, Europa +2,5, Japan −7,2, Asien-Pazifik +0,9.
+- Grenzen: Tageskurse wenig gehandelter Titel hinken nach; das begünstigt Trendregeln, vor allem vor 1990 und in Asien-Pazifik. Rund 24- bis 30-facher Handel der Quote im Jahr, nur mit
+  Futures oder ETFs denkbar, keine Steuern. Bei 2 statt 5 bp Kosten USA 13,2 % (Quote auf Markt).
+- Gegenprobe: Kern (USA, Europa, Japan) sowie Quote und Quote auf Kern (USA) in Python unabhängig nachgerechnet, gleiche Werte auf 0,1 Pp.
+
+## 10. Zusatzrechnungen nach Einsicht (kein Urteil, `zusatz.mjs`)
+
+- **Preis von 20 % p. a.:** Kern mit festem Hebel, USA 1963 bis 10/2026, Kosten „heute“: ohne 13,4 % (max. Verlust −52 %), 1,5-fach 15,9 % (−69 %), 2-fach 17,5 % (−81 %), 2,5-fach 17,9 % (−89 %),
+  3-fach 16,9 % (−94 %). In diesem Raster (bis 3-fach) werden 20 % nicht erreicht; ab etwa 2,5-fach sinkt die Rendite wieder.
+- **Echte Faktor-ETFs gegen SPY** (Gesamtrendite nach Fondskosten, seit Auflage bis 02.10.2026): von zehn US-Momentum-Fonds lagen sechs vorn. SPMO +4,5 Pp, MTUM +1,4, JMOM +1,2, XMMO +1,0,
+  FDMO und VFMO +0,1; PDP −1,3, XSMO −2,1, QMOM −3,1, DWAS −3,4. Qualität: JQUA 0,0, QUAL −0,3, SPHQ −1,2. Nur Fonds, die es in unserem Bestand noch gibt.
+- **TraderFox-Bild** (Beitrag vom 22.12.2026, 20 Aktien, etwa 2010 bis 12/2026, abgelesen): Momentum 23,2 % p. a., Quality 14,6 %, dortige Benchmark 18,2 %. SPY lag 01/2010 bis 10/2026 bei 14,1 %.
+  Die Benchmark liegt also rund 4 Pp über dem S&P 500; Währung und Zusammensetzung sind im Bild nicht genannt. Momentum lief bis Ende 2022 etwa gleichauf mit der Benchmark,
+  Quality liegt am Ende klar darunter. Ob ausgeschiedene Aktien enthalten sind, ist nicht erkennbar; in unserem Vergleich hob die Auswahl der heute größten 1.000 Titel jede Regel im Mittel um
+  etwa 9 Pp ([Supertrader-Übergabe](../../SUPERTRADER_9_HANDOVER.md), TraderFox-Vergleich).
+
+## 11. Schlussfolgerung
+
+1. Keine hier geprüfte Fassung kommt in den US-Prüfjahren ab 1994 auf 20 % p. a., auch der Kern mit festem Kredit nicht. Über 20 % stehen nur in den Lernjahren 1927–1959. Das schließt andere
+   Regeln oder Daten nicht aus, macht 20 bis 30 % über 30 bis 40 Jahre aber zu einer Behauptung, die einen sehr starken Beleg bräuchte. Wer solche Zahlen zeigt, sollte
+   Ausgeschiedene, Kosten, Vergleichsindex und Prüfjahre offenlegen.
+2. Realistisch sind 1 bis 3 Prozentpunkte im Jahr über dem Markt, mit Durststrecken von zehn Jahren und mehr. Das Vorzeichen des Kerns stimmt in fünf von fünf Regionen, der Nachweis fehlt.
+3. Weitere Suche auf denselben Jahren erhöht nur die Zahl der Versuche. Neue Evidenz liefern die laufenden Vorwärtstests (Backtest 2.0 §4e, §4x).
+4. Nichts davon ist nach außen freigegeben. Renditeaussagen brauchen Owner-Freigabe und rechtliche Abnahme; für die Nutzung der French-Daten in Werbung sind die Rechte vorher zu klären.
