@@ -3,7 +3,7 @@
  "engineVersion": "vu-setup-1.0.0",
  "mappingVersion": "setup-mapping-1.0.0",
  "methodologyVersion": "setup-state-v1.0.0",
- "generatedAt": "2026-12-22T00:23:14.000Z",
+ "generatedAt": "2026-12-22T07:13:51.000Z",
  "asOf": "2026-12-21",
  "approval": {
   "state": "APPROVED",
@@ -323,13 +323,13 @@
    "predicateHash": null
   }
  ],
- "universe": 5325,
- "observed": 5325,
+ "universe": 5323,
+ "observed": 5323,
  "unavailable": 0,
  "stateCounts": {
-  "NO_SETUP": 4444,
+  "NO_SETUP": 4443,
   "WATCH": 436,
-  "SETUP_FORMING": 429,
+  "SETUP_FORMING": 428,
   "CONFIRMED": 16,
   "ACTIVE": 0,
   "RISK_RISING": 0,
@@ -337,8 +337,8 @@
   "EXIT": 0
  },
  "ruleCounts": {
-  "setup.forming.complete-setup-awaiting-trigger": 429,
-  "setup.none.fallback": 4444,
+  "setup.forming.complete-setup-awaiting-trigger": 428,
+  "setup.none.fallback": 4443,
   "setup.watch.bullish-trend": 351,
   "setup.watch.confirmed-structure-near-high": 85,
   "setup.confirmed.structure-trend-volume": 16
@@ -425,7 +425,7 @@
  "inputs": {
   "technical": {
    "artifact": "technical-product-artifact-1.0.0",
-   "instruments": 5325
+   "instruments": 5323
   }
  },
  "shards": [
@@ -1057,9 +1057,20 @@
   "ZY",
   "Z_"
  ],
- "observationDrift": null,
+ "observationDrift": {
+  "asOf": "2026-12-21",
+  "publishedHash": "79924a3de3ed772ea1af3b3a2b121fec",
+  "recomputedHash": "1ee7f30cdbf1fccb8a285f8f858b775b",
+  "rowsPublished": 5260,
+  "rowsToday": 5259,
+  "rowsAdded": 0,
+  "rowsChanged": 1,
+  "addedOnly": false,
+  "columnsDiffer": false,
+  "note": "Die veroeffentlichte Beobachtung bleibt unveraendert. Sie wurde an diesem Stichtag veroeffentlicht und wird nicht durch eine heutige Neuberechnung ersetzt - auch nicht durch eine, die nur Zeilen hinzufuegen wuerde."
+ },
  "staleBundles": {
-  "count": 65,
+  "count": 64,
   "cutoff": "2026-12-21",
   "rule": "Bundles mit dataCutoff vor dem Stichtag gehen nicht in die Beobachtung dieses Stichtags ein.",
   "byDataCutoff": {
@@ -1087,7 +1098,6 @@
    "2026-11-24": 1,
    "2026-09-10": 1,
    "2026-10-16": 1,
-   "2026-11-16": 1,
    "2026-10-29": 1
   },
   "sample": [
