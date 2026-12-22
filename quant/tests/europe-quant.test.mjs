@@ -251,7 +251,7 @@ test('EQ-11 Fundamentalfaktoren in der Grundgesamtheit EUROPE: generisch ab 200 
 
 test('EQ-12 · Eine Ansicht (Owner 21.12.2026): Europa in Rangliste und Aktienseite der Quant-App, Vorgabe Alle, US-Massstab genannt', async () => {
   const read = (p) => readFileSync(new URL(p, import.meta.url), 'utf8');
-  const ranking = read('../app/page-ranking.js'), app = read('../app/app.js'), stock = read('../app/page-stock-europe.js');
+  const ranking = read('../app/page-ranking.js'), app = read('../app/app.js'), stock = read('../app/stock-europe-source.js'), page = read('../app/page-stock.js');
   const ASSUMPTION = 'Annahme: Geschäftszahlen gelten 60 Tage nach Quartalsende bzw. 120 Tage nach Geschäftsjahresende als veröffentlicht; nennt Fiscal.ai für ein Geschäftsjahr ein Veröffentlichungsdatum, gilt dieses. Fehlt ein Wert der letzten zwölf Monate, rechnet Quant mit dem letzten veröffentlichten Geschäftsjahr (Geschäftsjahr statt letzte zwölf Monate).';
   // Filter Alle | USA | Europa | Deutschland; ohne Parameter „Alle“ (Owner 21.12.2026: Europa nicht gesondert, gemeinsamer Massstab).
   assert.match(ranking, /\["alle", "Alle"\], \["usa", "USA"\], \["europa", "Europa"\], \["deutschland", "Deutschland"\]/);
@@ -259,9 +259,13 @@ test('EQ-12 · Eine Ansicht (Owner 21.12.2026): Europa in Rangliste und Aktiense
   assert.match(ranking, /function mixPlaces\(\)/);
   for (const src of [ranking, stock]) { assert.ok(src.includes('Eingestuft im Vergleich zu US-Aktien derselben Branche')); assert.ok(src.includes(ASSUMPTION)); }
   assert.doesNotMatch(stock, /der europäischen Aktien"|Rang in Europa/);
-  // Aktienseite: securityId-Adresse in der App, kein eigenes Menue, alte Adresse leitet weiter.
-  assert.match(app, /r\.view = "aktieEu"/);
-  assert.match(app, /page-stock-europe\.js/);
+  // Aktienseite: securityId-Adresse in der App, dieselbe Ansicht wie US (Owner 22.12.2026), Unteradressen leiten weiter.
+  assert.match(app, /r\.view = parts\[2\] \? "euWeiter" : "aktie"/);
+  assert.match(app, /stock-europe-source\.js/);
+  assert.doesNotMatch(app, /aktieEu|page-stock-europe/);
+  assert.equal(existsSync(new URL('../app/page-stock-europe.js', import.meta.url)), false, 'keine eigene Europa-Aktienseite');
+  assert.match(page, /QXEuropeStock/);
+  assert.match(page, /SCX\.fromEurope/);
   assert.equal(existsSync(new URL('../europa/', import.meta.url)), false, 'keine zweite Europa-Seite');
   assert.doesNotMatch(read('../../products/quant/module.json'), /europa/);
   const SC = require('../../core/stock-context.js');
@@ -315,7 +319,7 @@ test('EQ-13 · Geschäftsjahr statt letzte zwölf Monate: Datum filed, Jahresdok
   assert.equal(marketCapFor(null, price(100, 'EUR'), null, 'EUR').reason, 'NO_SHARE_COUNT');
   assert.equal(marketCapFor(null, null, sh, 'EUR').reason, 'NO_PRICE');
   // Kennzeichnung auf der Aktienseite
-  const page = readFileSync(new URL('../app/page-stock-europe.js', import.meta.url), 'utf8');
+  const page = readFileSync(new URL('../app/stock-europe-source.js', import.meta.url), 'utf8');
   assert.match(page, /Geschäftsjahr statt letzte zwölf Monate/);
   assert.match(page, /fiscalYearBasis/);
   // Workflow liest den aktuellen EZB-Stand vom Datenzweig vor dem Bau

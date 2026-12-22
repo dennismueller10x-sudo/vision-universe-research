@@ -60,7 +60,8 @@
     FACTOR_COLS.forEach(function (c) { var f = r.factors && r.factors[c[0]]; o[c[0]] = f && !f.state && typeof f.score === "number" ? f.score : null; });
     return o;
   }
-  function euHref(id) { return "#/aktie/" + encodeURIComponent(id); }
+  /* Europa: dieselbe Aktienseite wie jede Aktie (page-stock.js), Adresse über die gemeinsame Route. */
+  function euHref(id) { return X.routes.aktie(id); }
   function regionOf(hash) { var q = String(hash || "").split("?")[1] || "", v = new URLSearchParams(q).get("region"); return REGIONS.some(function (r) { return r[0] === v; }) ? v : "alle"; }
 
   function esc(v) { return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
