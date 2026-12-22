@@ -313,6 +313,20 @@ const pstat = (curve) => ({ suche: cagr(curve, per.a0, per.a1, cal), bestaetigun
   maxVerlustSuche: maxDD(curve, per.a0, per.a1), maxVerlustBestaetigung: maxDD(curve, per.c0, per.c1) });
 const BS = pstat(benchCurve), EW = pstat(ewCurve);
 
+/* Vorab festgelegte Regeln ohne Suche (--regeln "S,sc,rs,dd,mu,rk,ex,ho,mx;…"): ehrlicher Einzeltest */
+if (arg("regeln", null)) {
+  const simF = makeSim(X), FIx = new Int32Array(nRows); for (let r = 0; r < nRows; r++) FIx[r] = ROWS[r * RS];
+  const RO = new Int32Array(S * M).fill(-1); for (let s = 0; s < S; s++) for (let r = ROFF[s]; r < ROFF[s + 1]; r++) RO[s * M + FIx[r]] = r;
+  const p1 = (x) => (x == null || !isFinite(x) ? null : Math.round(x * 1000) / 10);
+  const rows = arg("regeln").split(";").filter(Boolean).map((t) => { const [S_, sc, rs, dd, mu, rk, ex, ho, mx] = t.split(",").map(Number); const c = { S: S_, sc, rs, dd, mu, rk, ex, ho, mx };
+    const log = []; const { curve, trades } = simF(c, FIx, RO, log);
+    return { regel: cfgName(c), suche: p1(cagr(curve, per.a0, per.a1, cal)), bestaetigung: p1(cagr(curve, per.c0, per.c1, cal)), gesperrt: p1(cagr(curve, per.l0, per.l1, cal)), gesamt: p1(cagr(curve, per.a0, per.l1, cal)),
+      maxVerlust: p1(maxDD(curve, per.a0, per.l1)), trades, tradesUeber300: log.filter((x) => x.r >= 3).length, tradesUeber900: log.filter((x) => x.r >= 9).length, gewinnQuote: p1(log.filter((x) => x.r > 0).length / Math.max(1, log.length)) }; });
+  const r1 = (x) => Object.fromEntries(Object.entries(x).map(([k, v]) => [k, p1(v)]));
+  const out = { universum: UNI, index: benchName, indexWerte: r1(BS), gleichgewicht: r1(EW), regeln: rows };
+  mkdirSync(OUT, { recursive: true }); writeFileSync(join(OUT, "regeln.json"), JSON.stringify(out, null, 1));
+  console.log("REGELN " + JSON.stringify(out)); process.exit(0);
+}
 /* Gitter echt (verteilt) und Zufalls-Messlatte */
 const G = grid(SMALL), NG = G.length;
 const run = (wd) => new Promise((res, rej) => { const w = new Worker(fileURLToPath(import.meta.url), { workerData: Object.assign({ job: "gitter", X, per, cal, small: SMALL }, wd), argv: [] }); w.on("message", res); w.on("error", rej); });
