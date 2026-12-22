@@ -154,6 +154,10 @@
     var pj = series && series.provenance && series.provenance.priceJumps;
     return new Set(pj && Array.isArray(pj.events) ? pj.events.filter(function (e) { return e && e.verdict === "CONFIRMED_MARKET_MOVE"; }).map(function (e) { return e.date; }) : []);
   }
+  /** Dieselben Regeln als sortierte Listen fuer andere Leser der Reihe (Quant Europa, quant/engines/europe-quant.js#assess):
+      eine Regel, kein zweiter Nachbau. */
+  function noTradeDates(series) { return Array.from(noTradeSet(series)).sort(); }
+  function confirmedMoveDates(series) { return Array.from(confirmedMoves(series)).filter(day).sort(); }
   /** Juengster ungeklaerter Sprung im Fenster ohne die bestaetigten Bewegungen. */
   function openJump(dates, close, window, confirmed) {
     if (!confirmed || !confirmed.size) return jumpIn(dates, close, window);
@@ -276,5 +280,6 @@
   }
 
   return Object.freeze({ VERSION: VERSION, RULES: RULES, REASON_TEXT: REASON_TEXT, blockedReason: blockedReason, micOf: micOf,
-    daily: daily, weekly: weekly, convertOhlc: convertOhlc, explain: explain, isoWeek: isoWeek });
+    daily: daily, weekly: weekly, convertOhlc: convertOhlc, explain: explain, isoWeek: isoWeek,
+    noTradeDates: noTradeDates, confirmedMoveDates: confirmedMoveDates });
 });

@@ -445,3 +445,65 @@ test('EQ-16 · US-Referenz aus factor-evidence-v1: rangierbare Titel, Vorlagen i
     assert.deepEqual(out.weighted, [55]);
   } finally { rmSync(root, { recursive: true, force: true }); }
 });
+
+/* ---------------- Bereinigte Kursdaten (europe-quant-2.1.0): kein Handel, bestaetigte Bewegungen, Fiscal-Schluss ---------------- */
+const EAI = require('../../core/europe-analysis-input.js');
+
+test('EQ-17 · Kein Handel an jedem Platz (provenance.noTrade) ist keine Luecke; Regel aus core/europe-analysis-input.js', () => {
+  const sessions = weekdays(300), full = series(sessions);
+  const quiet = [sessions[270], sessions[271], sessions[272], sessions[273], sessions[274], sessions[275], sessions[290]];
+  const points = full.filter(([d]) => !quiet.includes(d));
+  const without = EQ.assess({ points, sessions });
+  assert.deepEqual(without.reasons.map((r) => r.code), ['GAP_TOO_LONG'], 'ohne Nachweis: 6 Sitzungen am Stueck fehlen');
+  const prov = { provenance: { noTrade: { kind: 'NO_TRADE_ANY_VENUE', dates: quiet.slice().reverse().concat(['2026-02-30']) } } };
+  assert.deepEqual(EAI.noTradeDates(prov), quiet, 'sortiert, ungueltige Tage fallen weg');
+  assert.deepEqual(EAI.noTradeDates({ provenance: { noTrade: { kind: 'ANDERS', dates: quiet } } }), [], 'nur NO_TRADE_ANY_VENUE');
+  assert.deepEqual(EAI.noTradeDates({}), []);
+  const v = EQ.assess({ points, sessions, noTradeDates: EAI.noTradeDates(prov) });
+  assert.equal(v.eligible, true, JSON.stringify(v.reasons));
+  assert.equal(v.metrics.missing, 0);
+  assert.equal(v.metrics.longestGap, 0);
+  assert.equal(v.metrics.noTradeInWindow, 7);
+  assert.equal(v.metrics.windowObserved, 253);
+  // Ein Tag mit Schluss bleibt beobachtet, auch wenn er zusaetzlich als kein Handel gefuehrt wird (wie core: !have.has(d)).
+  assert.equal(EQ.assess({ points: full, sessions, noTradeDates: [sessions[280]] }).metrics.noTradeInWindow, 0);
+});
+
+test('EQ-18 · Am Ersatzplatz bestaetigte Bewegung (CONFIRMED_MARKET_MOVE) sperrt nicht; jede andere bleibt UNRESOLVED_PRICE_JUMP', () => {
+  const sessions = weekdays(300), points = series(sessions).map(([d, c], i) => [d, i >= 280 ? Math.round(c * 1.9 * 100) / 100 : c]);
+  const blocked = EQ.assess({ points, sessions });
+  assert.deepEqual(blocked.reasons.map((r) => r.code), ['UNRESOLVED_PRICE_JUMP']);
+  const prov = { provenance: { priceJumps: { events: [{ date: sessions[280], factor: 1.9, verdict: 'CONFIRMED_MARKET_MOVE', venue: 'XFRA' },
+    { date: sessions[100], factor: 2, verdict: 'UNRESOLVED' }] } } };
+  assert.deepEqual(EAI.confirmedMoveDates(prov), [sessions[280]], 'nur CONFIRMED_MARKET_MOVE');
+  const ok = EQ.assess({ points, sessions, confirmedMoveDates: EAI.confirmedMoveDates(prov) });
+  assert.equal(ok.eligible, true, JSON.stringify(ok.reasons));
+  assert.deepEqual(ok.metrics.jumps, []);
+  assert.deepEqual(ok.metrics.confirmedMoves, [sessions[280]]);
+  // Bestaetigung an einem anderen Tag hilft nicht.
+  assert.equal(EQ.assess({ points, sessions, confirmedMoveDates: [sessions[279]] }).reasons[0].code, 'UNRESOLVED_PRICE_JUMP');
+});
+
+test('EQ-19 · Marketstack-Splits (MARKETSTACK_EOD_SPLIT_FACTOR) liest splitFactorByDate wie die Fiscal-Ableitung', () => {
+  const Adj = require('../../core/europe-price-adjustment.js');
+  const sessions = weekdays(300), points = series(sessions).map(([d, c], i) => [d, i >= 280 ? Math.round(c / 4 * 100) / 100 : c]);
+  const actions = { version: Adj.VERSION, method: Adj.MARKETSTACK_METHOD, events: [{ date: sessions[280], kind: 'SPLIT', splitFactor: 4, ratio: '4:1' }] };
+  assert.equal(Adj.MARKETSTACK_METHOD, 'MARKETSTACK_EOD_SPLIT_FACTOR');
+  assert.equal(Adj.valid(actions), true);
+  assert.equal(EQ.barsFrom(points, actions, false)[280].splitFactor, 4);
+  assert.equal(EQ.assess({ points, sessions, corporateActions: actions }).eligible, true);
+  // Bereinigt die Seite schon (europe-market-data, splitAdjusted), kommt kein zweiter Faktor dazu.
+  const adjusted = Adj.adjust(points, null, actions);
+  assert.equal(adjusted.splits, 1);
+  assert.equal(EQ.assess({ points: adjusted.points, sessions, corporateActions: actions, alreadyAdjusted: true }).eligible, true);
+  assert.equal(EQ.barsFrom(adjusted.points, actions, true)[280].splitFactor, 1);
+});
+
+test('EQ-20 · Erzeuger liest den Fiscal-Schluss (FISCAL_ADJUSTED_CLOSE) als schon bereinigt, Regeln aus core', async () => {
+  const { SERIES_BASES } = await import('../../scripts/quant/build-europe-quant.mjs');
+  assert.deepEqual([...SERIES_BASES], ['RAW_UNADJUSTED', 'FISCAL_ADJUSTED_CLOSE']);
+  const src = readFileSync(new URL('../../scripts/quant/build-europe-quant.mjs', import.meta.url), 'utf8');
+  assert.match(src, /alreadyAdjusted = !!res\.data\.splitAdjusted \|\| res\.data\.basis === "FISCAL_ADJUSTED_CLOSE"/);
+  assert.match(src, /noTradeDates: AnalysisInput\.noTradeDates\(raw\), confirmedMoveDates: AnalysisInput\.confirmedMoveDates\(raw\)/);
+  assert.equal(EQ.VERSION, 'europe-quant-2.1.0');
+});
