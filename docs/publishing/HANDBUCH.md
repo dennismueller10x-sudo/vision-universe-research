@@ -444,6 +444,7 @@ Wirtschaftskalender (FMP-Endpunkte geprüft in `scripts/market/probe-free-source
 - Themen Dritter und Termine liest der Build aus `products/news/radar/<sitzung>.json` (im Code-Zweig, weil `news/marktbriefing/` dem Datenzweig gehört) (`items[]` mit title, publisher, source,
   published, url, optional sub, quote, columns, bars, stats; optional `editorial` mit eigenem Titel der Titelkarte).
   Die Engine verwirft, was nicht vom Handelstag ist, nicht aus der Quellenliste kommt oder keine URL hat.
+  `publisher` muss wörtlich in `THIRD_SOURCES` stehen; Portale wie Yahoo Finance, Zacks oder Benzinga zählen nicht (bei Agenturmeldungen den Herausgeber nennen, z. B. Reuters). Test MB-3b prüft jede Radar-Datei ab 21.12.2026, damit keine Karte mehr still verworfen wird (am 18.12.2026 fielen so alle vier Karten weg).
 - Ausblick (Owner 22.11.2026): `agenda[]` in derselben Radar-Datei, je Termin `date`, `kind` (`zahlen`, `daten`, `notenbank`,
   `dividende`, `markt`), `label`, optional `time` (deutsche Zeit) und `sub`, Pflicht `source` und `url` (https; Primärquelle
   bevorzugt: Unternehmen, BEA/BLS/Conference Board, Notenbank). Die Engine nimmt nur Werktage 1 bis 7 Kalendertage nach dem
