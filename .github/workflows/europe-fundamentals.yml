@@ -89,7 +89,12 @@ jobs:
         with:
           node-version: '22'
       - name: Tests
-        run: node --test "scripts/firecrawl/tests/*.test.mjs"
+        # Die Fiscal-Tests laden den ganzen Europa-Stand mehrfach; mit der Standard-Heapgrenze (~2 GB) brachen die Laeufe
+        # 50980454120 und 51000576385 mit „heap out of memory“ in europe-fiscal-close-source.test.mjs ab (wie #3123 beim
+        # Lueckenlauf). Nacheinander mit 6 GB Heap (Runner 16 GB), vor jedem Credit.
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144
+        run: node --test --test-concurrency=1 "scripts/firecrawl/tests/*.test.mjs"
       # EZB-Referenzkurse (Datenart fxReference, BRANCH_ONLY): Bewertung eines Titels, der in einer anderen Waehrung
       # berichtet als er notiert (AstraZeneca USD/GBP), rechnet mit dem Kurs des Bewertungstags. Ohne sie nur der Boersenwert.
       - name: EZB-Kurse aus dem Datenzweig
