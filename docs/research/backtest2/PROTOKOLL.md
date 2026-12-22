@@ -872,6 +872,20 @@ Festlegung vor dem Lauf:
 Die Frage „20 % p. a. über 30 bis 40 Jahre?“ ist mit längeren und fremden Daten geprüft: [../weltprobe/PROTOKOLL.md](../weltprobe/PROTOKOLL.md). Ergebnis: nicht belegt; das beste vorab
 gewählte Depot lag in fünf von fünf Regionen 1 bis 2 Pp vor dem Markt, 20 % erreichte es auch mit bis zu dreifachem Kredit nicht.
 
+## 4ad. Stufe 18: „20 Aktien“ ehrlich und geschönt gerechnet (22.12.2026, vor dem Lauf festgelegt)
+
+Anlass (Owner 22.12.2026): TraderFox zeigt im Bild Momentum und Quality mit 20 Aktien aus „USA 1000“; warum liegen unsere Depots
+darunter? Beschreibende Rechnung, keine Suche: eine feste Regel je Merkmal, kein Gewinner wird ausgewählt, nichts geht nach außen.
+`scripts/research/backtest2/zwanzig.mjs`, Modus `merkmale-zwanzig`.
+- **Regel:** ab Ultimo 12/2009 jeden Monat die 20 besten Titel (Gegenprobe 50), gleich gewichtet, Kauf zur nächsten Eröffnung,
+  Dividenden eingerechnet, nach Kosten. Momentum = 12 Monate ohne den letzten; Quality = Mittel der Ränge aus Bruttogewinn je
+  Bilanzsumme, Eigenkapitalrendite, Free-Cashflow-Marge, Eigenkapitalquote und sauberen Gewinnen (mindestens vier davon);
+  „beides“ = Mittel beider Ränge. Die Formeln von TraderFox sind nicht bekannt, unsere sind eine Näherung.
+- **Drei Listen:** `damals` = die 1.000 nach Börsenwert größten Titel am Stichtag, mit später ausgeschiedenen; `liquide` = die 1.000
+  damals meistgehandelten ab 5 $; `heute` = die 1.000 größten von heute, rückwirkend für alle Jahre (absichtlich falsch).
+- **Lesart vorab:** Der Abstand `heute` minus `damals` ist der Schönungseffekt der Liste. Er sagt nichts darüber, wie TraderFox
+  rechnet. Berichtet werden auch die gekappte Rendite (+30 % je Titel und Monat), Teilzeiträume und größte Einzelbeiträge.
+
 ## 5. Ausführung und Veröffentlichung
 
 - Umsetzung: `scripts/research/backtest2/` (Markt, Signale, Depotführung, Suche, Lauf mit Workern). Workflow `research.yml`, Teil
