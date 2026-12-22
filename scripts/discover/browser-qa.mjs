@@ -515,7 +515,7 @@ await check('direct links to lazy-loaded routes render on every fresh load',asyn
  // unter langsamer Verbindung prueft browser-qa-direct.mjs.
  const loads=engine==='webkit'?25:4,device=engine==='webkit'?playwright.devices['iPhone 13']:{viewport:{width:390,height:844},isMobile:true,hasTouch:true};
  const {defaultBrowserType,...options}=device,failures=[];
- for(const key of ['daten','maerkte','nvda','rheinmetall','einzeln']){
+ for(const key of ['daten','maerkte','nvda','einzeln']){ // Europa: /discover/#/s/EUROPE/<id> leitet auf /aktie/ um (Owner 21.12.2026), Pruefung unten
   for(let i=0;i<loads;i++){
    const context=await browser.newContext(options),page=await context.newPage(),pageErrors=[];page.on('pageerror',e=>pageErrors.push(e.message));
    try{
@@ -528,6 +528,11 @@ await check('direct links to lazy-loaded routes render on every fresh load',asyn
   }
  }
  assert.deepEqual(failures,[]);
+});
+await check('Europa-Direktlink der alten Discover-Adresse fuehrt auf die eine Aktienseite /aktie/ (Owner 21.12.2026)',async()=>{
+ const context=await browser.newContext({viewport:{width:390,height:844}}),page=await context.newPage();
+ try{/* page.goto statt navigate(): die Seite leitet sofort weiter, ein evaluate danach liefe in den abgeloesten Kontext (WebKit) */await page.goto(base+SPECS.rheinmetall.path,{waitUntil:'commit'}).catch(e=>{if(!/interrupted|aborted|cancel/i.test(String(e&&e.message)))throw e;});await page.waitForURL(u=>new URL(u).pathname==='/aktie/',{timeout:15000});assert.match(page.url(),/\/aktie\/#\/ref_RHM_DE_XETR|\/aktie\/#\/RHM\.DE/);}
+ finally{await context.close();}
 });
 await check('no uncaught page errors',async()=>assert.deepEqual(errors.filter(e=>!(engine==='webkit'&&istAbbruchMeldung(e.message,abgebrochen))),[]));
 }catch(e){checks.push({name:'browser suite completion',pass:false,error:e.stack||e.message});}finally{await browser.close();}
