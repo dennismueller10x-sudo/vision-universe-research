@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-22",
+  "pr": 3156,
+  "ownerApproval": "Owner 22.12.2026 (Auftrag dieser Sitzung): „Europäische Aktien werden behandelt, als wäre es eine neue US-Aktie – kein Sonderdesign.“ Die Europa-Aktienseite der Quant-App geht in die normale Aktienseite auf: derselbe Aufbau, dieselben Karten wie bei NVIDIA; US-Darstellung darf sich nicht ändern.",
+  "file": "quant/app/app.js",
+  "from": "122a2681edcfd13ddf5469fb1b71bb1c0fc74861dd0642ce88ca942c47acb896",
+  "to": "6b26d7f93d6fbbf366572b5930886eaa7f96dbdd445f93be9613a0c5fbf82552",
+  "scope": "Router: #/aktie/<securityId> nutzt die Ansicht „aktie“ (page-stock.js) statt aktieEu/page-stock-europe.js und lädt app/stock-europe-source.js nach; Unteradressen eines europäischen Titels leiten auf die Aktienseite weiter. US-Adressen und -Ansichten unverändert."
+}
