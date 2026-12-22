@@ -71,10 +71,11 @@ jobs:
         env:
           FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
           BUDGET: ${{ inputs.budget }}
+          COMPANY_IDS: ${{ inputs.keys }}
         run: |
           set -euo pipefail
           if [ -z "${FIRECRAWL_API_KEY:-}" ]; then echo "::error::FIRECRAWL_API_KEY secret is not configured"; exit 1; fi
-          node scripts/firecrawl/benzinga-ratings-test.mjs --budget="$BUDGET"
+          node scripts/firecrawl/benzinga-ratings-test.mjs --budget="$BUDGET" ${COMPANY_IDS:+--nur="$COMPANY_IDS"}
       - name: Firecrawl-Guthaben nach dem Benzinga-Abruf
         if: always() && inputs.modus == 'benzinga' && steps.benzinga.outcome != 'skipped'
         env:

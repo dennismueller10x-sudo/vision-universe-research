@@ -125,8 +125,10 @@ export function describeConsensus(json) {
 }
 
 /** Plan der Abrufe (ohne Netz). */
-export function plan(now = new Date()) {
+export function plan(now = new Date(), only = null) {
   const today = ymd(now.getTime());
+  // B2: Folgeseite von B (nach Lauf 51073750844 war B mit 998 Meldungen fast voll) - misst, ob eine Woche mehr als eine Seite braucht.
+  if (only === "B2") return [{ id: "B2", label: "alle Titel · Meldungsdatum 7 Tage · Seite 2", capability: "calendar/ratings", options: { fields: FIELDS, pagesize: 1000, page: 1, "parameters[date_from]": ymd(now.getTime() - 7 * dayMs), "parameters[date_to]": today } }];
   return [
     { id: "A", label: "NVDA, AAPL, TSLA · 12 Monate", capability: "calendar/ratings", options: { fields: FIELDS, pagesize: 1000, page: 0, "parameters[tickers]": "NVDA,AAPL,TSLA", "parameters[date_from]": ymd(now.getTime() - 365 * dayMs), "parameters[date_to]": today } },
     { id: "B", label: "alle Titel · Meldungsdatum 7 Tage", capability: "calendar/ratings", options: { fields: FIELDS, pagesize: 1000, page: 0, "parameters[date_from]": ymd(now.getTime() - 7 * dayMs), "parameters[date_to]": today } },
@@ -195,10 +197,10 @@ export function markdown(r) {
   return L.filter((x) => x !== null).join("\n") + "\n";
 }
 
-export async function run({ key, budget, now = new Date(), fetchImpl = fetch, pauseMs = 6500 }) {
+export async function run({ key, budget, now = new Date(), fetchImpl = fetch, pauseMs = 6500, only = null }) {
   const ledger = { budget, used: 0, calls: 0, fatal: null, pauseMs };
   const steps = [];
-  for (const p of plan(now)) {
+  for (const p of plan(now, only)) {
     if (ledger.fatal) { steps.push({ ...p, skipped: "ABBRUCH" }); continue; }
     const r = await callBenzinga(key, p.capability, p.options, ledger, fetchImpl);
     if (r.skipped || r.error) { steps.push({ id: p.id, label: p.label, skipped: r.skipped, error: r.error }); continue; }
@@ -209,7 +211,7 @@ export async function run({ key, budget, now = new Date(), fetchImpl = fetch, pa
       const r2 = await callBenzinga(key, p.capability, { ...p.options, page: 1 }, ledger, fetchImpl);
       if (r2.json) { list = list.concat(ratingsOf(r2.json)); pages = 2; }
     }
-    const step = { id: p.id, label: p.label, pages, saturated: list.length >= 1000 * pages, summary: summarize(list) };
+    const step = { id: p.id, label: p.label, pages, saturated: list.length >= 990 * pages, summary: summarize(list) };
     if (p.id === "A") { step.perTicker = perTicker(list, ["NVDA", "AAPL", "TSLA"]); step.known = checkKnown(list); }
     if (p.id === "D") { const cut = ymd(now.getTime() - 7 * dayMs); step.revisions = list.filter((x) => isStr(x.date) && x.date < cut).length; }
     steps.push(step);
@@ -222,7 +224,8 @@ async function main() {
   const arg = (n, d) => { const a = process.argv.find((x) => x.startsWith(`--${n}=`)); return a ? a.slice(n.length + 3) : d; };
   const budget = Number(arg("budget", "120"));
   if (!(budget >= COST && budget <= HARD_CAP)) throw Error(`--budget zwischen ${COST} und ${HARD_CAP}`);
-  const steps = plan();
+  const only = arg("nur", null);
+  const steps = plan(new Date(), only);
   if (process.argv.includes("--dry-run")) {
     const lines = ["# Benzinga-Ratings-Test: Plan (dry run, kein Abruf)", "", `Budget ${budget} Credits, harter Deckel ${HARD_CAP}.`, "",
       ...steps.map((s) => `- ${s.id} ${s.label}: ${s.capability}, 30 Credits${s.id === "A" ? " (+30, falls die erste Seite mit 1.000 Meldungen voll ist)" : ""}`),
@@ -232,7 +235,7 @@ async function main() {
     return;
   }
   const key = process.env.FIRECRAWL_API_KEY; if (!key) throw Error("FIRECRAWL_API_KEY fehlt");
-  const report = await run({ key, budget, pauseMs: Number(arg("pause-ms", "6500")) });
+  const report = await run({ key, budget, only, pauseMs: Number(arg("pause-ms", "6500")) });
   const md = markdown(report);
   console.log(md);
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, md);
