@@ -266,6 +266,14 @@ test('EQ-12 · Eine Ansicht (Owner 21.12.2026): Europa in Rangliste und Aktiense
   assert.equal(existsSync(new URL('../app/page-stock-europe.js', import.meta.url)), false, 'keine eigene Europa-Aktienseite');
   assert.match(page, /QXEuropeStock/);
   assert.match(page, /SCX\.fromEurope/);
+  // Owner 22.12.2026: „Europa wird in EUR gezeigt, der USD-Schalter lässt Europa in EUR.“ Reihe in Euro wie /aktie/
+  // (VUFx.Bootstrap.regionSeries „EUROPE“), der Chart rechnet sie nicht um, der Kopf zeigt kein „≈ $“.
+  assert.match(stock, /regionSeries\(pts, quote, "EUROPE"\)/);
+  assert.match(page, /currency: eu \? "EUR" : "USD", fixedCurrency: !!eu/);
+  assert.match(page, /if \(!eu\) \{\n      showClose\(\);/);
+  const chart = read('../app/chart.js');
+  assert.match(chart, /if \(st\.std && !o\.fixedCurrency\) \{ var shown = st\.std\.displaySeries/);
+  assert.match(chart, /if \(CS && !o\.fixedCurrency && opt\.intraday && opt\.snap\)/);
   assert.equal(existsSync(new URL('../europa/', import.meta.url)), false, 'keine zweite Europa-Seite');
   assert.doesNotMatch(read('../../products/quant/module.json'), /europa/);
   const SC = require('../../core/stock-context.js');

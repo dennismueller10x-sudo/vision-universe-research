@@ -1204,8 +1204,11 @@
       var day = s.price && (s.price.asOf || (last && last[0]));
       if (closePrice && headApi && headApi.setPrice && day) inAnzeige(function (CS) { if (!liveShown) headApi.setPrice(withEuro(closePrice, CS.displayHead(closePrice, prev, day))); });
     }
-    showClose();
-    inAnzeige(function (CS) { disposers.push(CS.currencyControl(null, function () { if (liveShown) setLive(liveShown); else showClose(); })); });
+    /* Europa (Owner 22.12.2026: „Europa wird in EUR gezeigt, der USD-Schalter lässt Europa in EUR.“): Kurs in Euro, ohne „≈ $“. */
+    if (!eu) {
+      showClose();
+      inAnzeige(function (CS) { disposers.push(CS.currencyControl(null, function () { if (liveShown) setLive(liveShown); else showClose(); })); });
+    }
     var idn = VM.identityNote(s);
     if (idn) heroHost.append(el("div", { class: "vu-alert qx-notice qv-alert", role: "note", dataset: { conflict: idn.kind || "" } }, [
       el("div", {}, [el("b", { text: idn.title }), el("p", { text: idn.shown }), el("p", { class: "qx-small", text: idn.why })])]));
@@ -1243,7 +1246,7 @@
 
     /* ---------------------------------------------------------- Chart */
     var chart = !priceAllowed ? { node: el("section", { class: "qc-chart qv-chart-off", id: "kurs" }, [el("p", { class: "vu-alert qv-alert", text: "Kursverlauf nicht freigegeben. " + VM.reasonText("DISPLAY_NOT_PERMITTED") })]), dispose: function () {} }
-      : global.VUQuantChart.create({ ticker: sym, eod: eod, currency: eu ? s.chart.currency || closePrice && closePrice.currency || "EUR" : "USD",
+      : global.VUQuantChart.create({ ticker: sym, eod: eod, currency: eu ? "EUR" : "USD", fixedCurrency: !!eu, nativeCurrency: eu ? s.chart.nativeCurrency || undefined : undefined,
       /* Zwei Schreibweisen derselben Aussage: "splitAdjusted" (Golden-Rekonstruktion)
          und "SPLIT_ADJUSTED" (veroeffentlichte Reihe, alle anderen Titel). Nur die
          erste zu pruefen hiess: "nicht splitbereinigt" unter fast jedem Chart. */
