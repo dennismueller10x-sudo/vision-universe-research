@@ -902,6 +902,29 @@ mit Kappung 12,7 %. Die ehrliche Näherung trifft damit etwa das TraderFox-Bild 
 Ultimo, Kalenderjahre, p gegen SPY (Block-Bootstrap, nicht für Mehrfachversuche korrigiert), größte Monatsgewinne einzelner Titel,
 Abdeckung der damaligen Liste und Zahl der seither verschwundenen Titel.
 
+**Ergebnis zweiter Lauf** (51068022768, gleicher Datenstand `6cc0b026…`; SPY je nach Umschichtungstag 14,1 bis 14,4 %):
+
+| 20 Aktien, Rendite p. a. (max. Verlust) | Ultimo | +5 Sitzungen | +10 | +15 | p gegen SPY (Ultimo) |
+|---|--:|--:|--:|--:|--:|
+| Momentum, damals größte | 23,7 % (−39 %) | 23,5 % (−50 %) | 20,2 % (−57 %) | 20,1 % (−48 %) | 0,053 |
+| Quality, damals größte | 13,4 % (−25 %) | 12,6 % (−24 %) | 12,1 % (−29 %) | 14,6 % (−30 %) | 0,636 |
+| Momentum, meistgehandelte | 15,6 % (−52 %) | 13,2 % (−60 %) | 14,1 % (−58 %) | 16,2 % (−53 %) | 0,406 |
+
+- Momentum auf der Größenliste liegt an allen vier Umschichtungstagen vor SPY (+5,8 bis +9,5 Pp), in 10 von 17 Jahren vorn, hinten
+  u. a. 2011, 2014 bis 2016, 2018, 2021 und 2023. 2020 brachte +92,8 %. Die p-Werte sind nicht für Mehrfachversuche korrigiert; auch
+  der kleinste verfehlt 0,05.
+- Der größte Monatsgewinn eines Titels ist +161 % (MRNA ab 30.10.2020); 62 Titel-Monate liegen über +50 %. Anders als bei R25 trägt
+  kein einzelner Titel das Ergebnis, wohl aber die Gruppe der Ausreißer: gekappt bei +30 % bleiben 9,6 bis 12,7 %.
+- **Datenlücken:** Die damalige Liste hat Ende 2009 nur 153 und Ende 2010 erst 705 Titel und ist seit Mitte 2011 voll. Von den 1.000
+  Titeln Mitte 2011 sind nach unseren Daten nur 208 verschwunden; das ist für 15 Jahre auffällig wenig, ausgeschiedene Titel
+  fehlen also vermutlich zum Teil. Das kann die Rendite zu hoch ausweisen; der Umfang ist nicht gemessen. Der Durchschnitt
+  der Liste (12,2 %) stimmt mit RSP (12,2 %) überein und zeigt dort keine Schönung.
+- **Lange Geschichte (French, überlebensfrei, breite Körbe, vor Kosten):** stärkstes Momentum-Fünftel der größten Firmen 1986–2026
+  13,4 % gegen 11,4 % Markt, 2010–2019 14,8 gegen 13,6 %, 2020–10/2026 15,4 gegen 14,6 %, 2000–2009 −0,7 gegen −0,4 %.
+- **Lesart:** Unsere Musterdepots liegen wegen ihrer Bauart unter dem TraderFox-Bild, nicht wegen fehlender Daten oder Methoden.
+  Momentum ist der einzige Teil mit Vorsprung; über 40 Jahre waren es bei großen Firmen rund 2 Pp vor Kosten. Der höhere Wert
+  seit 2010 kommt aus 20 konzentrierten Titeln und ist nicht belegt. Quality allein schlägt SPY nicht. Keine Aussage nach außen.
+
 ## 5. Ausführung und Veröffentlichung
 
 - Umsetzung: `scripts/research/backtest2/` (Markt, Signale, Depotführung, Suche, Lauf mit Workern). Workflow `research.yml`, Teil
