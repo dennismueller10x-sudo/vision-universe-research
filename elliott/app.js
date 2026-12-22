@@ -57,7 +57,7 @@
   function ensureHome() {
     if (state.status === "ready" || state.status === "loading") return;
     state.status = "loading";
-    loadHome().then(function (home) { state.home = home; state.status = "ready"; if (state.view === "home") render(); })
+    loadHome().then(function (home) { state.all = state.home = home; state.status = "ready"; if (state.view === "home") render(); })
       .catch(function (e) { if (global.console) console.error("Elliott home", e); state.status = "error"; state.failure = { status: e && e.status, msg: String(e && e.message || ""), at: new Date() }; if (state.view === "home") render(); });
   }
 
@@ -180,9 +180,9 @@
   function card(c, n) {
     var up = c.dir === "UP", inv = c.inv && c.inv.p > 0 ? c.inv : null;
     var spark = sparkOf(c.t);
-    return el("a", { class: "el-card", href: M.detailHref(c.t), "aria-label": M.ariaLabel(c), "data-vu-stock": c.t, "data-vu-stock-name": c.n || c.t, dataset: { id: c.id, symbol: c.t, role: c.role } }, [
+    return el("a", { class: "el-card", href: M.detailHref(c.t), "aria-label": M.ariaLabel(c), "data-vu-stock": vs(c), "data-vu-stock-name": vs(c) ? c.n || c.t : null, dataset: { id: c.id, symbol: c.t, role: c.role } }, [
       el("div", { class: "el-c-top" }, [n ? el("span", { class: "el-c-n num", text: String(n) }) : null,
-        el("span", { class: "el-c-name" }, [el("b", { class: "el-name", text: c.n }), el("span", { class: "el-sub", text: [c.t, M.price(c), ROLE_SHORT[c.role] || M.roleLabel(c.role)].filter(Boolean).join(" · "), title: M.ROLE_NOTE[c.role] })]), spark]),
+        el("span", { class: "el-c-name" }, [el("b", { class: "el-name", text: c.n }), el("span", { class: "el-sub", text: [lab(c), M.price(c), ROLE_SHORT[c.role] || M.roleLabel(c.role)].filter(Boolean).join(" · "), title: M.ROLE_NOTE[c.role] })]), spark]),
       el("div", { class: "el-pills" }, [el("span", { class: "el-pill", text: c.wave ? "Welle " + c.wave : TYPE_SHORT[c.type] || "Lesart" }),
         el("span", { class: "el-pill el-dir " + (up ? "is-up" : "is-down"), text: (up ? "▲ " : "▼ ") + M.DIR_LABEL[c.dir] }),
         el("span", { class: "el-pill el-meta", text: M.STATUS_LABEL[c.st] })]),
@@ -338,8 +338,8 @@
   }
   function countList(rows) { return el("ul", { class: "el-clist vu-box", role: "list" }, rows.map(function (r) {
     var d = M.dirOf(r), inv = M.invalidLine(r);
-    return el("li", {}, [el("a", { class: "el-cr el-hit", href: M.detailHref(r.t), "data-vu-stock": r.t, "data-vu-stock-name": M.shortName(r.n, r.t), dataset: { symbol: r.t }, "aria-label": [r.n + " (" + r.t + ")", M.countLine(r), DIRW[d] || "Richtung offen", inv].filter(Boolean).join(", ") }, [
-      frag(U.logo(r.t)), el("span", { class: "el-cr-t" }, [el("b", { text: M.shortName(r.n, r.t), title: r.n }), el("span", { text: M.countLine(r) })]),
+    return el("li", {}, [el("a", { class: "el-cr el-hit", href: M.detailHref(r.t), "data-vu-stock": vs(r), "data-vu-stock-name": vs(r) ? M.shortName(r.n, r.t) : null, dataset: { symbol: r.t }, "aria-label": [r.n + " (" + lab(r) + ")", M.countLine(r), DIRW[d] || "Richtung offen", inv].filter(Boolean).join(", ") }, [
+      frag(U.logo(lab(r))), el("span", { class: "el-cr-t" }, [el("b", { text: M.shortName(r.n, lab(r)), title: r.n }), el("span", { text: M.countLine(r) })]),
       el("span", { class: "el-cr-r" }, [frag(d === "up" ? U.verdict("strong", "nach oben") : d === "down" ? U.verdict("weak", "nach unten") : U.verdict("none", "Richtung offen")), inv ? el("small", { class: "el-cr-inv num", text: inv }) : null])])]);
   })); }
   var INV_HELP = "Ungültig: Schließt die Woche jenseits dieser Marke, gilt die Zählung nicht mehr. Eine Lesart ist keine Vorhersage und kein Kursziel.";
@@ -411,23 +411,27 @@
     return tile;
   }
   /* Tagesbewegung (Pille) und Kursverlauf einer Aktie, beide erst geladen, wenn die Kachel sichtbar wird (spark.js). */
+  /* Europaeische Aktien (Owner 21.12.2026) stehen gemischt zwischen US-Aktien: Anzeige mit ihrem Boersenkuerzel (SAP.DE), Ziel ist die
+     Aktienseite bzw. ihr Elliott-Bild; die Aktien-Vorschau des Rahmens (data-vu-stock) kennt nur US-Kuerzel und bleibt ihnen vorbehalten. */
+  function lab(x) { return (x && x.d) || (x && x.t) || ""; }
+  function vs(x) { return x && !M.isEuropeId(x.t) ? x.t : null; }
   function moveOf(t) { var n = el("span", { class: "ek-chg", dataset: { t: t } }); if (global.VUElliottSpark && global.VUElliottSpark.move) global.VUElliottSpark.move(n); return n; }
   function invOf(c) { return c.inv && c.inv.p > 0 ? "ungültig " + (c.inv.dir === "above" ? "über " : "unter ") + U.money(c.inv.p, c.cur) : null; }
   function lageOf(c) { return (c.wave ? "Welle " + c.wave : TYPE_SHORT[c.type] || "Lesart") + " " + (c.dir === "UP" ? "aufwärts" : "abwärts"); }
   /* Karte „Heute neu“ (Prototyp #technical „Heute neu im Chart“): Logo, Name, Art der Änderung, Kursverlauf, Tagesbewegung. Ein Tipp
      öffnet die Aktien-Vorschau des Rahmens (data-vu-stock); sie führt mit „Elliott“ auf die Lesart. */
   function newTile(c) {
-    var name = M.shortName(c.n, c.t), inv = invOf(c);
-    return el("a", { class: "ek-tile ek-tap ek-nc", role: "listitem", href: "/aktie/#/" + encodeURIComponent(c.t), "data-vu-stock": c.t, "data-vu-stock-name": name, "aria-label": name + " (" + c.t + "): " + KIND[c.chg.k][0] + ", " + lageOf(c) + (inv ? ", " + inv : "") }, [
-      el("span", { class: "ek-nc-h" }, [frag(U.logo(c.t)), el("span", { class: "ek-f1" }, [el("b", { class: "ek-b8", text: name }), el("span", { class: "ek-xs ek-mut", text: KIND[c.chg.k][0] + " · " + (c.wave ? "Welle " + c.wave : TYPE_SHORT[c.type] || "Lesart") })])]),
+    var name = M.shortName(c.n, lab(c)), inv = invOf(c);
+    return el("a", { class: "ek-tile ek-tap ek-nc", role: "listitem", href: "/aktie/#/" + encodeURIComponent(lab(c)), "data-vu-stock": vs(c), "data-vu-stock-name": vs(c) ? name : null, "aria-label": name + " (" + lab(c) + "): " + KIND[c.chg.k][0] + ", " + lageOf(c) + (inv ? ", " + inv : "") }, [
+      el("span", { class: "ek-nc-h" }, [frag(U.logo(lab(c))), el("span", { class: "ek-f1" }, [el("b", { class: "ek-b8", text: name }), el("span", { class: "ek-xs ek-mut", text: KIND[c.chg.k][0] + " · " + (c.wave ? "Welle " + c.wave : TYPE_SHORT[c.type] || "Lesart") })])]),
       sparkOf(c.t, 1), el("span", { class: "ek-nc-f" }, [moveOf(c.t), el("span", { class: "ek-xs ek-b7", text: (c.dir === "UP" ? "▲ " : "▼ ") + DIR[c.dir] })]), inv ? el("span", { class: "ek-xs ek-mut ek-nc-i", text: inv }) : null]);
   }
   /* Karte „Zählbar heute“: ein Tipp öffnet wie „Heute neu“ die Aktien-Vorschau des Rahmens (App-Konzept 2, Owner 16.11.2026: jeder Tipp
      auf eine Aktie); das Ziel bleibt das Elliott-Bild der Aktie (/elliott/#/<T>) für Strg/Cmd-Klick und Aktien ohne Vorschau. */
   function countTile(r) {
-    var d = M.dirOf(r), inv = M.invalidLine(r), name = M.shortName(r.n, r.t), g = inv ? M.gapOfRow(r) : null;
-    return el("a", { class: "el-cr ek-tile ek-tap ek-nc", role: "listitem", href: M.detailHref(r.t), "data-vu-stock": r.t, "data-vu-stock-name": name, dataset: { symbol: r.t }, "aria-label": [r.n + " (" + r.t + ")", M.countLine(r), DIRW[d] || "Richtung offen", inv, g ? g.short : null].filter(Boolean).join(", ") }, [
-      el("span", { class: "ek-nc-h" }, [frag(U.logo(r.t)), el("span", { class: "ek-f1" }, [el("b", { class: "ek-b8", text: name, title: r.n }), el("span", { class: "ek-xs ek-mut", text: M.countLine(r) })])]),
+    var d = M.dirOf(r), inv = M.invalidLine(r), name = M.shortName(r.n, lab(r)), g = inv ? M.gapOfRow(r) : null;
+    return el("a", { class: "el-cr ek-tile ek-tap ek-nc", role: "listitem", href: M.detailHref(r.t), "data-vu-stock": vs(r), "data-vu-stock-name": vs(r) ? name : null, dataset: { symbol: r.t }, "aria-label": [r.n + " (" + lab(r) + ")", M.countLine(r), DIRW[d] || "Richtung offen", inv, g ? g.short : null].filter(Boolean).join(", ") }, [
+      el("span", { class: "ek-nc-h" }, [frag(U.logo(lab(r))), el("span", { class: "ek-f1" }, [el("b", { class: "ek-b8", text: name, title: r.n }), el("span", { class: "ek-xs ek-mut", text: M.countLine(r) })])]),
       sparkOf(r.t, 1), el("span", { class: "ek-nc-f" }, [moveOf(r.t), el("span", { class: "ek-xs ek-b7", text: (d === "up" ? "▲ " : d === "down" ? "▼ " : "◆ ") + (DIRW[d] || "Richtung offen") })]), inv ? el("span", { class: "ek-xs ek-mut ek-nc-i", text: inv }) : null,
       g ? gapBar(g) : null, g ? el("span", { class: "ek-xs ek-mut ek-nc-i ek-gap-t", text: g.short }) : null]);
   }
@@ -471,20 +475,27 @@
       el("span", { class: "ek-nc-f" }, [el("span", { class: "ek-xs ek-b7", text: (d === "up" ? "▲ " : d === "down" ? "▼ " : "◆ ") + (DIRW[d] || "Richtung offen") })]), inv ? el("span", { class: "ek-xs ek-mut ek-nc-i", text: inv }) : null,
       el("span", { class: "ek-xs ek-mut ek-nc-i", text: r.via })]);
   }
+  /* Regionsfilter (Owner 21.12.2026): nur eine Option, Standard „Alle“ (alle Regionen gemischt). Er bleibt beim Wechsel der Liste erhalten. */
+  function rgh(h) { return state.rg ? h + (h.indexOf("?") >= 0 ? "&" : "?") + "region=" + state.rg : h; }
+  function regionChips() {
+    var cur = global.location.hash;
+    return el("div", { class: "vu-chips el-chips el-regions", role: "group", "aria-label": "Region filtern" }, M.REGIONS.map(function (r) { return chip(r[1], null, M.withRegion(cur, r[0]), (state.rg || null) === r[0]); }));
+  }
   function startBody(host) {
     var mk = M.marketsOf(state.home);
+    host.append(regionChips());
     if (global.VUElliottRadar) global.VUElliottRadar(host, { M: M, el: el, sh: sh, home: state.home });
     if (mk) host.append(sh("Märkte"), el("p", { class: "ek-sub ek-sm ek-mut", text: "Indizes über ETFs, Krypto, Edelmetalle und Energie. Wochenschluss, gleiche Analyse wie bei Aktien." }), el("div", { class: "ek-rail", role: "list", "aria-label": "Märkte" }, mk.map(marketTile)));
     var a = M.applicableOf(state.home), neu = M.filterCards(state.home.cards, { neu: true }), by = {}, seen = {};
     neu.forEach(function (c) { (by[c.chg.k] = by[c.chg.k] || []).push(c); });
     var fresh = [];
     PRIO.forEach(function (k) { (by[k] || []).forEach(function (c) { if (!seen[c.t] && fresh.length < 8) { seen[c.t] = 1; fresh.push(c); } }); });
-    if (fresh.length) host.append(sh("Heute neu", "#/?neu=1", "Alle " + neu.length), el("div", { class: "ek-rail", role: "list", "aria-label": "Heute neu" }, fresh.map(newTile)),
+    if (fresh.length) host.append(sh("Heute neu", rgh("#/?neu=1"), "Alle " + neu.length), el("div", { class: "ek-rail", role: "list", "aria-label": "Heute neu" }, fresh.map(newTile)),
       sh("Was sich geändert hat"), el("div", { class: "ek-rail", role: "list", "aria-label": "Arten der Änderung" }, PRIO.filter(function (k) { return by[k]; }).map(function (k) {
-        return el("a", { class: "ek-tile ek-tap ek-stat", role: "listitem", href: "#/?neu=1&art=" + KIND[k][2] }, [el("span", { class: "ek-num ek-lc", text: String(by[k].length) }), el("b", { class: "ek-xs", text: KIND[k][0] }), el("span", { class: "ek-xs ek-mut", text: KIND[k][1] })]); })));
+        return el("a", { class: "ek-tile ek-tap ek-stat", role: "listitem", href: rgh("#/?neu=1&art=" + KIND[k][2]) }, [el("span", { class: "ek-num ek-lc", text: String(by[k].length) }), el("b", { class: "ek-xs", text: KIND[k][0] }), el("span", { class: "ek-xs ek-mut", text: KIND[k][1] })]); })));
     var lg = lagen();
     if (lg.length) host.append(sh("Wellenlagen", null, null, "ek-lagen"), el("p", { class: "ek-sub ek-sm ek-mut", text: "Bilder: Schema je Lage, keine echten Kurse." }), el("div", { class: "ek-rail", role: "list", "aria-label": "Wellenlagen" }, lg));
-    host.append(sh("Klar zählbar", a && a.count ? M.ZAEHLBAR_HASH : null, a ? "Alle " + a.count : null), el("p", { class: "ek-sub ek-sm ek-mut", text: "Ungültig: Schließt die Woche jenseits der Marke, gilt die Zählung nicht mehr." }),
+    host.append(sh("Klar zählbar", a && a.count ? rgh(M.ZAEHLBAR_HASH) : null, a ? "Alle " + a.count : null), el("p", { class: "ek-sub ek-sm ek-mut", text: "Ungültig: Schließt die Woche jenseits der Marke, gilt die Zählung nicht mehr." }),
       !a || !a.rows.length ? noCountBox(a) : el("div", { class: "ek-rail", role: "list", "aria-label": "Klar zählbar" }, a.rows.slice(0, 8).map(countTile)));
     host.append(el("div", { class: "ek-find" }, [buildSearch("", false)]), sh("Lernen"),
       el("button", { class: "ek-tile ek-tap ek-row1 el-about", type: "button", "aria-haspopup": "dialog", onclick: openAbout }, [el("span", { class: "vu-hud", style: "--vu-hud:40px" }, [frag(U.glyph("book", 20))]),
@@ -507,7 +518,8 @@
   }
   function zaehlbarView(host) {
     var a = M.applicableOf(state.home);
-    host.append(head("Klar zählbar", a ? a.count + " Stammaktien ab 5 $ mit Klarheit A–C, bei denen sich die Wellen laut Engine sauber zählen lassen. Wochencharts, Stand " + M.dateDe(a.asOf) + "." : null));
+    host.append(head("Klar zählbar", a ? a.count + " Stammaktien ab 5 $" + (a.rows.some(function (r) { return r.rg === "EU"; }) ? " (Europa ab 5 €)" : "") + " mit Klarheit A–C, bei denen sich die Wellen laut Engine sauber zählen lassen. Wochencharts, Stand " + M.dateDe(a.asOf) + "." : null));
+    host.append(regionChips());
     if (!a || !a.rows.length) { host.append(noCountBox(a)); return; }
     var shown = Math.min(a.rows.length, state.shown);
     host.append(countList(a.rows.slice(0, shown)));
@@ -577,7 +589,7 @@
     if (s.neu && !s.reihe) { newsView(host, s); host.append(note(EXP)); return host; }
     if (!M.isFiltered(s)) { startBody(host); return host; }
     var list0 = ordered(s, M.filterCards(home.cards, s, home.rows));
-    host.append(head(M.filterTitle(s, home.rows), leadFor(s, list0.length, home.rows)));
+    host.append(head(M.filterTitle(s, home.rows), leadFor(s, list0.length, home.rows)), regionChips());
     if (!s.reihe) chips(s).forEach(function (r) { host.append(r); });
     var empty = M.emptyState(home, s, null, list0.length);
     if (empty) { host.append(emptyBox(empty)); return host; }
@@ -605,6 +617,8 @@
     var to = M.redirectOf(global.location.hash);
     if (to) { try { history.replaceState(null, "", global.location.pathname + global.location.search + to); } catch (e) { global.location.replace(to); return; } }
     var s = M.parseHash(global.location.hash);
+    if (state.all) state.home = s.ticker ? state.all : M.forRegion(state.all, s.rg);
+    state.rg = s.ticker ? null : s.rg || null;
     if (s.ticker) { showDetail(s); return; }
     var returning = state.view === "detail";
     leaveDetail();
