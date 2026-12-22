@@ -152,7 +152,10 @@ test("Adressen · jedes US-Kuerzel aus Quant, Technik und Supertrader ist adress
   const technik = gz("quant/data/technical-intelligence/v3/index.json.gz").rows.map((r) => r.t);
   const sup = json("supertrader/data/build.json").slices.stock;
   assert.ok(quant.length > 1000 && technik.length > 1000 && sup.length > 100);
-  const technical = json("technical/data/screener-v1.json").cols.s;
+  /* Der Technical-Screener fuehrt seit 22.12.2026 auch Europa-Zeilen (rg "EU", Schluessel = securityId); die Aktienadresse
+     dieser Zeilen bildet SC.fromEurope, nicht SC.fromUs. Hier zaehlen nur die US-Kuerzel. */
+  const tcols = json("technical/data/screener-v1.json").cols;
+  const technical = tcols.s.filter((s, i) => !(Array.isArray(tcols.rg) && tcols.rg[i] === "EU"));
   assert.ok(technical.length > 1000);
   for (const [p, list] of [["quant", quant], ["technical", technical], ["technik", technik], ["elliott", technik], ["supertrader", sup]]) {
     for (const s of list) assert.equal(SC.parse(SC.href(SC.fromUs(s), p)).ctx.ticker, s, p + " " + s);
