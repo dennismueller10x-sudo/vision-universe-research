@@ -26,6 +26,7 @@ export const CREDITS = Object.freeze({
   "financials/income-statement": 1,
   "financials/balance-sheet": 1,
   "financials/cash-flow-statement": 1,
+  "company/list": 0, // Verzeichnis (fiscal-key-search.mjs), laut Alexandria-Katalog 0 Credits
 });
 
 // Fehler, nach denen weitere Aufrufe sinnlos sind (Konto, Bedingungen, Tarif).

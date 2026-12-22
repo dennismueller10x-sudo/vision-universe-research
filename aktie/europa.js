@@ -263,31 +263,11 @@
     var wk = E.lastWeek ? E.lastWeek(points) : null;
     return { session: E.lastSession(points, { fillDates: fill ? fill.dates : [], bar: bar }), week: wk && wk.available ? wk.points : null };
   }
-  /** 1T als eine Tageskerze (mit Tagesbalken) bzw. Säule Vortagesschluss → Schluss, keine erfundene Linie im Tag. */
+  /** 1T ohne Kurse im Tagesverlauf: die Tagesspanne (Tief bis Hoch mit Eröffnung, Schluss, Vortag) aus aktie/tagesspanne.js
+      (Owner 22.12.2026, statt des einzelnen Tagesbalkens). */
   function drawDay(el, t, size) {
-    var ns = "http://www.w3.org/2000/svg", F = S.fmt, w = Math.max(200, (size && size.w) || el.clientWidth || 360), h = Math.max(160, (size && size.h) || 220);
-    var mk = function (name, attrs, text) { var n = doc.createElementNS(ns, name); Object.keys(attrs).forEach(function (k) { n.setAttribute(k, attrs[k]); }); if (text) n.textContent = text; return n; };
-    var vals = [t.close, t.previousClose, t.open, t.high, t.low].filter(isNum), lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals), mid = (lo + hi) / 2, span = Math.max(hi - lo, t.close * 0.04);
-    lo = mid - span / 2 * 1.12; hi = mid + span / 2 * 1.12;
-    var pT = 14, pB = 26, pR = 58, Y = function (v) { return h - pB - (v - lo) / (hi - lo) * (h - pT - pB); };
-    var cx = 2 + (w - pR - 2) / 2, bw = Math.max(18, Math.min(56, (w - pR) * 0.08)), up = t.ohlc ? t.close >= t.open : !(isNum(t.change) && t.change < 0), col = up ? "#c8f531" : "#c4281c";
-    var label = "Letzter Handelstag " + F.dateShort(t.date) + ": Schluss " + F.money(t.close, "EUR") + (isNum(t.previousClose) ? ", Vortag " + F.money(t.previousClose, "EUR") + ", " + F.pct(t.changePct, 2) : "") + ", kein Verlauf im Tag";
-    var svg = mk("svg", { viewBox: "0 0 " + w + " " + h, width: "100%", height: h, role: "img", "aria-label": label, "data-range": "1T" });
-    if (isNum(t.previousClose)) {
-      svg.appendChild(mk("line", { x1: 2, x2: w - pR, y1: Y(t.previousClose).toFixed(1), y2: Y(t.previousClose).toFixed(1), stroke: "currentColor", "stroke-opacity": "0.45", "stroke-dasharray": "4 4" }));
-      svg.appendChild(mk("text", { x: w - pR + 6, y: (Y(t.previousClose) + 4).toFixed(1), "font-size": 12, fill: "currentColor", "fill-opacity": "0.6" }, F.num(t.previousClose, 2)));
-    }
-    if (t.ohlc) svg.appendChild(mk("line", { x1: cx, x2: cx, y1: Y(t.high).toFixed(1), y2: Y(t.low).toFixed(1), stroke: col, "stroke-width": 2 }));
-    var a = t.ohlc ? t.open : isNum(t.previousClose) ? t.previousClose : t.close, top = Math.min(Y(a), Y(t.close)), bot = Math.max(Y(a), Y(t.close));
-    svg.appendChild(mk("rect", { x: (cx - bw / 2).toFixed(1), y: top.toFixed(1), width: bw.toFixed(1), height: Math.max(2, bot - top).toFixed(1), rx: 3, fill: col }));
-    svg.appendChild(mk("text", { x: w - pR + 6, y: (Y(t.close) + 4).toFixed(1), "font-size": 12, "font-weight": 700, fill: "currentColor" }, F.num(t.close, 2)));
-    svg.appendChild(mk("text", { x: 2, y: h - 6, "font-size": 12, fill: "currentColor", "fill-opacity": "0.6" }, "Schlusskurs vom " + F.dateShort(t.date) + String(t.date).slice(0, 4) + " · kein Verlauf im Tag"));
-    el.appendChild(svg);
-    var facts = (t.ohlc ? [["Eröffnung", t.open], ["Hoch", t.high], ["Tief", t.low]] : []).concat([["Schluss", t.close]]).concat(isNum(t.previousClose) ? [["Vortag", t.previousClose]] : []);
-    var dl = doc.createElement("div"); dl.className = "k-fl k-g8 k-xs k-b7 k-mt4"; dl.style.flexWrap = "wrap";
-    facts.forEach(function (f) { var sp = doc.createElement("span"); sp.className = "k-mut"; sp.textContent = f[0] + " " + F.money(f[1], "EUR"); dl.appendChild(sp); });
-    el.appendChild(dl);
-    return { dispose: function () { if (svg.parentNode) svg.parentNode.removeChild(svg); if (dl.parentNode) dl.parentNode.removeChild(dl); } };
+    var T = root.VUAktieTagesspanne;
+    return T ? T.draw(el, t, size, S.fmt) : { dispose: function () {} };
   }
 
   /**

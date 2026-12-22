@@ -14,7 +14,7 @@
    von Xtrackers fuer KID-Dokumente wird nicht umgangen. */
 import { xlsxRows } from "./xlsx.mjs";
 
-const UA = "Mozilla/5.0 (compatible; vision-universe-research/1.0; +https://research.visionuniverse.de)";
+const UA = "VisionUniverseResearch/1.0 (+https://research.visionuniverse.de)";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const num = (v) => {
   if (v == null || v === "") return null;
@@ -271,7 +271,9 @@ const spdr = {
       const isin = (docs.match(/isin=([A-Z]{2}[A-Z0-9]{9}\d)/) || docs.match(/\b(IE[A-Z0-9]{9}\d|LU\d{10})\b/) || [])[1];
       const kid = (docs.match(/"path":"([^"]*kids\?[^"]*)"/) || [])[1] || null;
       const aum = aumWert(f.aum);
-      if (isin) out.set(isin, { id: String(f.fundTicker || "").toLowerCase().replace(/\s+/g, "-"), name: f.fundName, ter: f.ter?.[1] ?? null, auflage: f.inceptionDate?.[1] || null, kid, volumen: aum?.wert ?? null, volWaehrung: aum?.waehrung || null });
+      // Dateikennung aus dem Link der Bestandsdatei (z. B. stz-fp), nicht aus dem Boersenkuerzel (SPYZ GY gibt 404).
+      const fileId = (docs.match(/holdings-daily-emea-en-([a-z0-9-]+)\.xlsx/) || docs.match(/navhist-emea-en-([a-z0-9-]+)\.xlsx/) || [])[1];
+      if (isin) out.set(isin, { id: fileId || String(f.fundTicker || "").toLowerCase().replace(/[^a-z0-9 ]/g, "").trim().replace(/\s+/g, "-"), name: f.fundName, ter: f.ter?.[1] ?? null, auflage: f.inceptionDate?.[1] || null, kid, volumen: aum?.wert ?? null, volWaehrung: aum?.waehrung || null });
     }
     return out;
   },
