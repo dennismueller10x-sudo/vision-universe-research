@@ -120,7 +120,7 @@ test("Langes Fenster: gesperrt bleibt gesperrt, die alte Struktur ab dem sichere
 /* ------------------------------------------------------------------ mit der veroeffentlichten Reihe (nur im Speicher) */
 let published; const base = async () => published ??= await loadBaseline(ROOT);
 const nowOf = (b) => new Date(Date.parse(b.manifest.generatedAt) + 60000).toISOString();
-const TICKERS = ["TIT.MI", "LPK.DE", "P4O.DE"];
+const TICKERS = ["FCT.MI", "MAK.DE", "P4O.DE"];
 const monthOf = (b) => nowOf(b).slice(0, 7);
 const spentOf = (b) => (b.manifest.fill?.creditsByMonth?.[monthOf(b)] || 0) + (b.manifest.fiscalSource?.creditsByMonth?.[monthOf(b)] || 0);
 /** Synthetische Fiscal-Antwort: Ueberlappung = Marketstack * 0,8, davor ein glatter Verlauf (nur im Speicher). */
