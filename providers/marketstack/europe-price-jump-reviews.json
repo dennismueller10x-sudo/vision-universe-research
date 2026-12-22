@@ -1,0 +1,129 @@
+{
+  "schema": "vu-europe-price-jump-reviews-1",
+  "purpose": "Geprüfte Kurssprünge der Europa-Reihen (Faktor über 1,8 wie Quant, Technical und Elliott), die der Kurslücken-Lauf (scripts/marketstack/europe-gap-venue-fill.mjs) am Ersatzplatz nicht klären konnte. Eingang von scripts/marketstack/europe-price-jump-review.mjs: nur verdict CONFIRMED_MARKET_MOVE mit öffentlichem Beleg (Unternehmensmeldung, Börsen- oder Kursbericht desselben Tages) wird als provenance.priceJumps-Ereignis in die veröffentlichte Reihe geschrieben; core/europe-analysis-input.js#confirmedMoveDates liest es wie ein am Ersatzplatz bestätigtes Ereignis. Einträge mit verdict UNRESOLVED dokumentieren die Prüfung und ändern nichts: der Sprung bleibt gesperrt. Kapitalmaßnahmen stehen hier nicht; sie gehören in corporateActions (Splitfaktor über core/europe-price-adjustment.js, ADR-002).",
+  "policy": {
+    "factorTolerance": 0.1,
+    "rule": "Angewendet wird ein Eintrag nur, wenn die veröffentlichte Reihe am genannten Tag genau diesen Sprung zeigt (Verhältnis zum Vortagsschluss innerhalb factorTolerance um factor). Ohne Beleg-URL kein Eintrag; Vermutungen bleiben UNRESOLVED."
+  },
+  "reviews": [
+    {
+      "securityId": "ref_BRNK_DE_XETR",
+      "ticker": "BRNK.DE",
+      "date": "2026-10-15",
+      "factor": 1.9952,
+      "verdict": "CONFIRMED_MARKET_MOVE",
+      "kind": "COMPANY_NEWS",
+      "finding": "Restrukturierung: Branicks meldet in der Nacht zum 15.10.2026 die Einigung mit den maßgeblichen Gläubigern und die Erfüllung der wesentlichen Restrukturierungsvoraussetzungen, nachdem die Gesellschaft nach der außerordentlichen Hauptversammlung vom 09.10.2026 vor einer Bestandsgefährdung gewarnt hatte (Kurs von rund 0,40 auf rund 0,21 Euro). Die Aktie hat sich am 15.10. auf das Niveau vor der Warnung erholt; keine Kapitalmaßnahme.",
+      "sources": [
+        { "publisher": "wallstreet-online (wO Newsflash, 15.10.2026)", "url": "https://www.wallstreet-online.de/nachricht/21526957-branicks-secures-creditor-deal-danne-and-conradi-accept-board-seats" },
+        { "publisher": "wallstreet-online (Kursbericht 13.10.2026)", "url": "https://www.wallstreet-online.de/nachricht/21515431-beachtet-branicks-group-aktie-plus-0-2510-13-10-2026" }
+      ],
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "securityId": "ref_CA1_DE_XETR",
+      "ticker": "CA1.DE",
+      "date": "2026-07-16",
+      "factor": 0.5422,
+      "verdict": "CONFIRMED_MARKET_MOVE",
+      "kind": "AD_HOC",
+      "finding": "Ad-hoc-Prognosesenkung (Umsatz 2026 von 44-55 auf 5,2 Mio. Euro, EBITDA-Verlust rund 17 Mio. Euro); die Aktie fiel am 16.07.2026 um rund 45 %. Keine Kapitalmaßnahme.",
+      "sources": [
+        { "publisher": "BÖRSE ONLINE (16.07.2026)", "url": "https://www.boerse-online.de/nachrichten/aktien/katastrophaler-absturz-deutsche-aktie-stuerzt-45-prozent-nach-schocknachricht-20404933.html" },
+        { "publisher": "boerse-express (22.07.2026)", "url": "https://www.boerse-express.com/news/articles/circus-aktie-50-prozent-crash-nach-guidance-kapitel-930874" }
+      ],
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "securityId": "ref_DFTK_DE_XETR",
+      "ticker": "DFTK.DE",
+      "date": "2026-02-18",
+      "factor": 0.5139,
+      "verdict": "CONFIRMED_MARKET_MOVE",
+      "kind": "VENUE_PRICE_REPORT",
+      "finding": "Kurseinbruch am 18.02.2026 an einem zweiten Platz belegt: Tradegate mittags 5,35 Euro (-20,1 %), Tagestief 4,14 Euro nach Eröffnung bei 6,75 Euro; vorausgegangen war ein Anstieg von rund 2,9 auf 7,2 Euro binnen vier Sitzungen. Keine Kapitalmaßnahme (Aktienzahl unverändert, Kurs danach auf dem neuen Niveau).",
+      "sources": [
+        { "publisher": "finanzen.net (18.02.2026, 12:05)", "url": "https://www.finanzen.net/nachricht/aktien/df_deutsche_forfait-aktie-kursbewegung-18-02-2026-15499884" }
+      ],
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "securityId": "ref_GTY_DE_XETR",
+      "ticker": "GTY.DE",
+      "date": "2026-03-10",
+      "factor": 1.9928,
+      "verdict": "CONFIRMED_MARKET_MOVE",
+      "kind": "VENUE_PRICE_REPORT",
+      "finding": "Kurssprung am 10.03.2026 von Kursdatenanbietern belegt: 52-Wochen-Tief am 09.03.2026 (0,23 Euro), 52-Wochen-Hoch am 10.03.2026 (0,88 bzw. 0,90 Euro, Tageshoch); keine Kapitalmaßnahme. Der zweite Sprung am 13.10.2026 (0,38 -> 0,70 -> 0,425 Euro) ist nicht belegt und bleibt gesperrt.",
+      "sources": [
+        { "publisher": "TraderFox (52-Wochen-Hoch 10.03.2026)", "url": "https://aktie.traderfox.com/visualizations/DE000A0JJTG7/EI/gateway-restag-on" },
+        { "publisher": "wallstreet-online (52-Wochen-Hoch 0,90 Euro am 10.03.26)", "url": "https://www.wallstreet-online.de/aktien/gateway-real-estate-aktie" }
+      ],
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "securityId": "ref_GTY_DE_XETR",
+      "ticker": "GTY.DE",
+      "date": "2026-10-13",
+      "factor": 1.8421,
+      "verdict": "UNRESOLVED",
+      "kind": "NO_EVIDENCE",
+      "finding": "Eintägiger Ausschlag 0,38 -> 0,70 -> 0,425 Euro; kein Kurs- oder Unternehmensbericht für den 13.10.2026 gefunden. Bleibt gesperrt.",
+      "sources": [],
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "securityId": "ref_KSC_DE_XETR",
+      "ticker": "KSC.DE",
+      "date": "2026-08-13",
+      "factor": 1.9704,
+      "verdict": "CONFIRMED_MARKET_MOVE",
+      "kind": "VENUE_PRICE_REPORT",
+      "finding": "Erholung nach dem Allzeittief vom 12.08.2026 (0,14-0,15 Euro). Am Ersatzplatz (boerse.de, Börse Frankfurt/Stuttgart) im August Hoch 0,322 und Tief 0,151 Euro, Monatsschluss 0,262 Euro: das Niveau um 0,33 Euro wurde an einem zweiten Platz gehandelt, der Kurs blieb danach dort (keine Kapitalmaßnahme, keine Umstellung der Aktienzahl). Eine Unternehmensmeldung zum Tag liegt nicht vor.",
+      "sources": [
+        { "publisher": "boerse.de (historische Kurse, Monatswerte August 2026)", "url": "https://www.boerse.de/historische-kurse/KPS-Aktie/DE000A1A6V48" },
+        { "publisher": "boerse.de (Allzeittief 12.08.2026)", "url": "https://www.boerse.de/nachrichten/KPS-Aktie/DE000A1A6V48" }
+      ],
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "securityId": "ref_SNG_DE_XETR",
+      "ticker": "SNG.DE",
+      "date": "2026-11-11",
+      "factor": 2.0866,
+      "verdict": "CONFIRMED_MARKET_MOVE",
+      "kind": "COMPANY_NEWS",
+      "finding": "Kooperation und Großauftrag mit SpaceX (Vertrag 10.11.2026); die Aktie hat sich am 11.11.2026 nahezu verdoppelt (Vortagsschluss 12,70 Euro, Xetra-Schluss 26,50 Euro). Keine Kapitalmaßnahme.",
+      "sources": [
+        { "publisher": "onvista (11.11.2026)", "url": "https://www.onvista.de/news/2026/11-11-singulus-aktienkurs-verdoppelt-sich-binnen-eines-tages-41121763-19-26575101" },
+        { "publisher": "finanzen.net (11.11.2026)", "url": "https://www.finanzen.net/nachricht/aktien/singulus-aktie-kursbewegung-11-11-2026-16056816" }
+      ],
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "securityId": "ref_AMI_DE_XETR",
+      "ticker": "AMI.DE",
+      "date": "2026-10-23",
+      "factor": 9.3696,
+      "verdict": "UNRESOLVED",
+      "kind": "CORPORATE_ACTION_DATE_CONFLICT",
+      "finding": "Kapitalmaßnahme belegt: Zusammenlegung 10:1 (HV 10.08.2026), Xetra-ISIN-Wechsel DE0008131350 -> DE000A41YGH1, alte ISIN eingestellt mit Ablauf 23.10.2026, neue ab 26.10.2026. Die Reihe zeigt den Sprung aber schon am 23.10.2026 (letzter Handelstag der alten ISIN); ein Splitfaktor am belegten Tag 26.10. ließe den Sprung am 23.10. stehen. Bleibt gesperrt, bis der Schluss vom 23.10. geklärt ist.",
+      "sources": [
+        { "publisher": "Xetra Newsboard (ISIN Change, 23.10.2026)", "url": "https://www.finanznachrichten.de/nachrichten-2026-10/69922502-xfra-isin-change-029.htm" },
+        { "publisher": "medondo holding AG (Abstimmungsergebnisse HV 2026)", "url": "https://medondo.com/wp-content/uploads/Abstimmungsergebnisse_HV_2026.pdf" }
+      ],
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "securityId": "ref_M5S_DE_XETR",
+      "ticker": "M5S.DE",
+      "date": "2026-09-15",
+      "factor": 1.9375,
+      "verdict": "UNRESOLVED",
+      "kind": "NO_EVIDENCE",
+      "finding": "H2 Core im Insolvenzverfahren (Antrag Juli 2026), Kurs um 0,05-0,18 Euro mit sehr geringem Umsatz; für den 15.09.2026 kein Beleg gefunden. Bleibt gesperrt (der Titel ist zusätzlich wegen kurzer Historie und Lücken ohne Quant-Bewertung).",
+      "sources": [],
+      "checkedAt": "2026-12-22"
+    }
+  ]
+}
