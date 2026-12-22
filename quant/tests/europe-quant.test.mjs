@@ -95,6 +95,14 @@ test('EQ-6 Quant Score wie in den USA (ranking-score.js): ab 60 % belegtem Gewic
   assert.deepEqual(b.missingFactors, ['value', 'profitability', 'revisions']);
   assert.equal(EQ.scoreText(b), 'Quant Score nicht verfügbar: belegt sind 55 % des Gewichts, nötig sind 60 %. Es fehlen Bewertung, Profitabilität, Erwartungstrend.');
   assert.equal(EQ.scoreText(a), null);
+  // MLP/TPE (Dezember 2026): alles ausser Profitabilitaet und Erwartungstrend = 59,5 %. Gerundet zeigte weight 0,6
+  // („60 %“), die Schwelle bleibt aber verfehlt wie in den USA; der Satz nennt den abgerundeten Anteil.
+  const noProfit = { ...full, value: { score: 50 }, profitability: { state: 'UNAVAILABLE' } };
+  const [c] = EQ.quantScores([noProfit], contract);
+  assert.equal(c.state, 'UNAVAILABLE');
+  assert.equal(c.weight, 0.6, 'gerundet wie ranking-score.js');
+  assert.equal(c.share, 0.595);
+  assert.equal(EQ.scoreText(c), 'Quant Score nicht verfügbar: belegt sind 59 % des Gewichts, nötig sind 60 %. Es fehlen Profitabilität, Erwartungstrend.');
   // Stufe des Quant Score erst ab 100 Titeln mit Score (factor-band-2.0.0, Mindestuniversum).
   const many = EQ.quantScores(Array.from({ length: 120 }, (_, k) => ({ ...full, momentum: { score: k / 1.2 } })), contract);
   assert.equal(many.at(-1).band, 'VERY_STRONG');
