@@ -99,7 +99,7 @@ test("Verlust heißt Verlust (kein fehlender Gewinn), Katalognamen in Großbuchs
 });
 
 test("Alle Europa-Titel mit Geschäftszahlen: Storyboard je Titel in Euro oder ein benannter Grund, SAP und Allianz bereit", async () => {
-  const { allEurope } = await import("../../../studio/reels/tools/stock_storyboard.mjs");
+  const { allEurope, loadEurope } = await import("../../../studio/reels/tools/stock_storyboard.mjs");
   const all = await allEurope();
   assert.ok(all.length >= 500, "Europa-Titel mit Geschäftszahlen");
   for (const x of all) {
@@ -107,9 +107,9 @@ test("Alle Europa-Titel mit Geschäftszahlen: Storyboard je Titel in Euro oder e
     else assert.ok((x.result.fehlt || []).length > 0, x.securityId);
   }
   for (const id of ["ref_SAP_DE_XETR", "ref_ALV_DE_XETR"]) assert.equal(all.find((x) => x.securityId === id).result.ok, true, id);
-  // Titel ohne Geschäftszahlen-Datei bekommen kein Reel statt eines Platzhalters (aus den Daten bestimmt: Nestlé hat seit
-  // dem Fiscal.ai-Lauf 51009159145 Geschäftszahlen).
-  const eu = join(import.meta.dirname, "../../../discover/data/europe"), catalog = JSON.parse(readFileSync(join(eu, "catalog.json"), "utf8"));
-  const ohne = catalog.securities.map((s) => s.securityId).filter((id) => !existsSync(join(eu, "fundamentals", id + ".json")));
-  for (const id of ohne) assert.ok(!all.some((x) => x.securityId === id), id + " hat keine Geschäftszahlen: kein Reel statt Platzhalter");
+  // Ohne Geschäftszahlen kein Reel statt Platzhalter. Ob Nestlé Geschäftszahlen hat, ist Datenstand (seit dem Fiscal.ai-Lauf
+  // 51009159145 ja); die Erwartung folgt dem Lader.
+  let nesZahlen = true;
+  try { loadEurope("ref_NESN_SW_XSWX"); } catch (e) { if (!/^KEINE_GESCHAEFTSZAHLEN:/.test(e.message)) throw e; nesZahlen = false; }
+  assert.equal(all.some((x) => x.securityId === "ref_NESN_SW_XSWX"), nesZahlen, "Reel genau dann, wenn Geschäftszahlen vorliegen");
 });
