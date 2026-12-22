@@ -22,6 +22,9 @@
     },route};
   }
   function bindRoute(parts,ctx) {
+    /* Owner 21.12.2026: eine europäische Aktie ist eine Aktie wie jede andere. Die alte Discover-Seite #/s/EUROPE/<id> leitet
+       auf die Aktienseite /aktie/#/<id> um (dort wird die Adresse zum Kürzel, z. B. VOW.DE); Lesezeichen bleiben gültig. */
+    if(parts[0]==='s'&&parts[1]==='EUROPE'&&parts[2]&&global.location&&global.location.replace){global.location.replace('/aktie/#/'+encodeURIComponent(decodeURIComponent(parts[2])));return true;}
     ctx.universeId = ['s','c','u','watchlist'].includes(parts[0]) && parts[1] === 'EUROPE' ? 'EUROPE' : 'US_REAL';
     return false;
   }

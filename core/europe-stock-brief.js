@@ -30,7 +30,7 @@
   root.VUCore.EuropeStockBrief = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';
-  var VERSION = 'europe-stock-brief-1.3.0';  /* 1.3.0: daxReturns (eine DAX-Rendite fuer Reports und Aktienvergleich) */
+  var VERSION = 'europe-stock-brief-1.4.0';  /* 1.4.0: Module (Quant, Technical, Elliott) fuer die KI; 1.3.0: daxReturns */
   var DE_INDEXES = ['DAX', 'MDAX', 'SDAX', 'TecDAX'];
   /* Nationale Leitindizes; deutsche Werte (DAX-Familie oder Sitz DE) vergleichen mit dem DAX. */
   var LEADING = ['DAX', 'SMI', 'CAC 40', 'AEX', 'FTSEMIB', 'FTSE 100', 'IBEX 35', 'BEL 20', 'ATX', 'OMXS30', 'OMXC25', 'OMXH25', 'OBX', 'PSI', 'ISEQ 20', 'EURO STOXX 50'];
@@ -277,6 +277,60 @@
     return out;
   }
 
+
+  /* ------------------------------------------------------------ Module
+     Owner 21.12.2026: die KI kennt bei europäischen Aktien dieselben Module wie die Aktienseite /aktie/ (aktie/europa.js):
+     Quant (quant/data/product/europe-quant-v1.json, build-europe-quant.mjs), Technical (Regel des Moduls: Kurs über/unter der
+     50- und 200-Tage-Linie, auf dem geprüften Analyse-Eingang in Euro) und Elliott (Europa-Index der Technical Intelligence,
+     „zählbar“ bei elliottApplicable HIGH oder MODERATE wie der Wellen-Index). Nichts wird hier neu geschätzt. */
+  var FACTOR_LABEL = { profitability: 'Profitabilität', growth: 'Wachstum', quality: 'Qualität', momentum: 'Momentum', value: 'Bewertung', risk: 'Risiko' };
+  var STRONG_BANDS = ['VERY_STRONG', 'STRONG'], WEAK_BANDS = ['VERY_WEAK', 'WEAK'];
+  /** Quant-Zeile → {score|null, reason|null, strong[], weak[], count, asOf} oder null. */
+  function quantOf(qRow) {
+    if (!qRow || !qRow.factors) return null;
+    var have = Object.keys(FACTOR_LABEL).filter(function (k) { var f = qRow.factors[k]; return f && f.state !== 'UNAVAILABLE' && num(f.score) !== null; });
+    if (!have.length) return null;
+    var pick = function (bands) { return have.filter(function (k) { return bands.indexOf(qRow.factors[k].band) >= 0; }).map(function (k) { return FACTOR_LABEL[k]; }); };
+    var q = qRow.quantScore;
+    return { score: q && num(q.value) !== null ? { value: Math.round(q.value), place: num(q.place), of: num(q.of), band: q.bandLabel || null } : null,
+      reason: q && num(q.value) !== null ? null : (qRow.quantScoreText || 'Quant Score nicht verfügbar.'), strong: pick(STRONG_BANDS), weak: pick(WEAK_BANDS), count: have.length, asOf: qRow.asOf || null };
+  }
+  /** Technical-Urteil aus Tagesschlüssen in Euro (älteste zuerst): dieselben vier Wörter wie das Modul. Unter 200 Tagen null. */
+  function trendOf(closes, asOf) {
+    var c = (closes || []).filter(function (v) { return num(v) !== null && v > 0; });
+    if (c.length < 200) return null;
+    var avg = function (n) { var t = 0; for (var i = c.length - n; i < c.length; i++) t += c[i]; return t / n; };
+    var last = c[c.length - 1], s50 = avg(50), s200 = avg(200), a50 = last > s50, a200 = last > s200;
+    var word = a200 && a50 ? 'Aufwärtstrend intakt' : a200 ? 'Rücksetzer im Aufwärtstrend' : a50 ? 'Erholung im Abwärtstrend' : 'Abwärtstrend';
+    return { word: word, dist200: r2((last / s200 - 1) * 100), asOf: asOf || null };
+  }
+  var ELLIOTT_OK = ['HIGH', 'MODERATE'], KIND_DE = { IMPULSE: 'Impuls', ZIGZAG: 'Zickzack', FLAT: 'Flache Korrektur', TRIANGLE: 'Dreieck', WXY: 'Doppelte Korrektur', DIAGONAL: 'Diagonale' };
+  /** Elliott aus dem Europa-Index → {countable, text} oder null (Aktie nicht im Index). */
+  function elliottOf(tiDoc, securityId) {
+    var rows = tiDoc && Array.isArray(tiDoc.rows) ? tiDoc.rows : [];
+    var r = rows.filter(function (x) { return x && x.t === securityId; })[0];
+    if (!r) {
+      var sk = tiDoc && Array.isArray(tiDoc.skipped) ? tiDoc.skipped.filter(function (x) { return x && x.t === securityId; })[0] : null;
+      return sk ? { countable: false, text: 'Keine Zählung: ' + (sk.text || 'die Kursreihe reicht für das Wellenbild nicht aus.') } : null;
+    }
+    if (ELLIOTT_OK.indexOf(r.elliottApplicable) < 0) return { countable: false, text: 'Keine Zählung: der Chart verläuft zu unruhig für eine belastbare Lesart.', asOf: r.asOf || null };
+    var parts = String(r.elliott || '').split(':'), kind = KIND_DE[parts[0]] || parts[0], wave = parts[1] && parts[1] !== 'done' ? parts[1] : null;
+    return { countable: true, text: 'Zählbar: ' + kind + (wave ? ', Welle ' + wave : ', abgeschlossen') + (r.direction === 'BULLISH' ? ', nach oben' : r.direction === 'BEARISH' ? ', nach unten' : '') +
+      (num(r.invalidation) !== null ? '; ungültig unter ' + de(r.invalidation, 2) + ' € (Wochenschluss)' : '') + '. Experimentelles Strukturmodell.', asOf: r.asOf || null };
+  }
+  /** Sätze zu den Modulen (für Antwort und Vorlesen). m: {quant, technical, elliott}; fehlt ein Modul, steht „keine Daten“. */
+  function moduleSentences(b, m) {
+    var name = shortName(b && b.name), out = [], q = m && m.quant, t = m && m.technical, e = m && m.elliott;
+    if (q) out.push(q.score ? 'Quant Score ' + q.score.value + ' von 100' + (q.score.place && q.score.of ? ', Platz ' + q.score.place + ' von ' + q.score.of + ' bewerteten europäischen Aktien' : '') + (q.score.band ? ' (' + q.score.band + ')' : '') + '.'
+      : q.reason.replace(/\.?$/, '.'));
+    if (q && (q.strong.length || q.weak.length)) out.push('Eigenschaften: ' + [q.strong.length ? 'stark bei ' + q.strong.join(', ') : '', q.weak.length ? 'schwach bei ' + q.weak.join(', ') : ''].filter(Boolean).join('; ') + '.');
+    if (!q) out.push('Quant: ' + MISSING_TEXT + '.');
+    out.push(t ? 'Technical: ' + t.word + ' (' + pp(t.dist200) + ' zur 200-Tage-Linie).' : 'Technical: ' + MISSING_TEXT + ' für ' + name + '.');
+    out.push(e ? 'Elliott: ' + e.text : 'Elliott: ' + MISSING_TEXT + '.');
+    return out;
+  }
+
   return { VERSION: VERSION, MISSING_TEXT: MISSING_TEXT, VENUE: VENUE, venue: venue, LEADING: LEADING, fold: fold, indexRows: indexRows, resolve: resolve, referenceIndex: referenceIndex,
-    reference: reference, daxReturns: daxReturns, daxComparison: daxComparison, daxReference: daxReference, DAX_PROXY: DAX_PROXY, fundamentals: fundamentals, brief: brief, sentences: sentences, money: money, pp: pp, share: share, dateDe: dateDe, shortName: shortName };
+    reference: reference, daxReturns: daxReturns, daxComparison: daxComparison, daxReference: daxReference, DAX_PROXY: DAX_PROXY, fundamentals: fundamentals, brief: brief, sentences: sentences, money: money, pp: pp, share: share, dateDe: dateDe, shortName: shortName,
+    FACTOR_LABEL: FACTOR_LABEL, quantOf: quantOf, trendOf: trendOf, elliottOf: elliottOf, moduleSentences: moduleSentences };
 });

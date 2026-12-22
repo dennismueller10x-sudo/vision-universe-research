@@ -69,6 +69,10 @@ nicht nur, ob ein Abruf technisch möglich ist, sondern ob **Anzeige (Redisplay)
    Schroders EPT, UBS EPT; `scripts/vorsorge/lib/kid-search.mjs`) und der KID-Abruf je ISIN über die
    Emittenten-Links (Amundi, JPMorgan) und publifund. Genutzt werden nur einzelne Werte (SRI, laufende
    Kosten); die Dateien selbst werden nicht weitergegeben. Hosts mit 403 werden nicht umgangen.
+   Einzelrecherche (21.12.2026): fehlende Pflichtangaben (SRI, laufende Kosten, Ertragsverwendung, Auflage)
+   je ISIN aus dem Basisinformationsblatt/Factsheet des Anbieters, ersatzweise einzeln aus öffentlichen
+   Fondsportalen nachgeschlagen; Quelle je Wert in `products/vorsorge/producer/recherche/etf-recherche.json`.
+   Keine Serienabrufe gegen Fondsportale (Datenbankrecht), keine Umgehung von Sperren, nicht finanzfluss.
 6. **ESMA FIRDS** (Finanzinstrumente-Referenzdaten, `registers.esma.europa.eu`, Datei FULINS_C): öffentlich
    und frei. Quelle des ETF-Universums der ETF-Welt (`scripts/vorsorge/ucits-universe.mjs`): ISIN, Name,
    CFI, Emittenten-LEI und die Handelsplätze (HAMN = LS Exchange/Trade Republic, MUND = gettex/Scalable,
