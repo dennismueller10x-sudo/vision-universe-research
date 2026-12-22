@@ -149,7 +149,9 @@
     var nt = series && series.provenance && series.provenance.noTrade;
     return new Set(nt && nt.kind === "NO_TRADE_ANY_VENUE" && Array.isArray(nt.dates) ? nt.dates.filter(day) : []);
   }
-  /** Am Ersatzplatz bestaetigte Kursbewegungen (provenance.priceJumps, verdict CONFIRMED_MARKET_MOVE): kein Datenfehler. */
+  /** Am Ersatzplatz bestaetigte Kursbewegungen (provenance.priceJumps, verdict CONFIRMED_MARKET_MOVE): kein Datenfehler.
+      Dazu zaehlen von Hand gepruefte Spruenge mit oeffentlichem Beleg (providers/marketstack/europe-price-jump-reviews.json,
+      geschrieben von scripts/marketstack/europe-price-jump-review.mjs; Ereignis mit review.sources statt venue). */
   function confirmedMoves(series) {
     var pj = series && series.provenance && series.provenance.priceJumps;
     return new Set(pj && Array.isArray(pj.events) ? pj.events.filter(function (e) { return e && e.verdict === "CONFIRMED_MARKET_MOVE"; }).map(function (e) { return e.date; }) : []);

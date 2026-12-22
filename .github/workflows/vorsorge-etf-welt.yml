@@ -135,7 +135,15 @@ jobs:
         run: |
           set -euo pipefail
           I="$RUNNER_TEMP/in"
-          node products/vorsorge/producer/build-ucits.mjs --universe "$I/etf-welt-universum/universe.json" --collector "$I/etf-welt-emittenten" --lsx "$I/etf-welt-kurse/kurse.json" --out vorsorge/data/ucits
+          # Ergaenzung (scripts/vorsorge/etf-ergaenzung.sh): Anbieterdaten, die von GitHub-Runnern aus gesperrt sind
+          # (Vanguard, Invesco u. a.), woechentlich ausserhalb erhoben. Der Lauf selbst gewinnt feldweise, wo er Werte hat.
+          C="$I/etf-welt-emittenten"
+          if git ls-remote --exit-code --heads origin data/etf-ergaenzung >/dev/null; then
+            git fetch --quiet --depth=1 origin refs/heads/data/etf-ergaenzung
+            mkdir -p "$RUNNER_TEMP/ergaenzung"; git archive FETCH_HEAD | tar -x -C "$RUNNER_TEMP/ergaenzung"
+            if [ -f "$RUNNER_TEMP/ergaenzung/fonds.json" ]; then C="$RUNNER_TEMP/ergaenzung,$C"; echo "Ergaenzung: $(git log -1 --format=%cs FETCH_HEAD)"; fi
+          fi
+          node products/vorsorge/producer/build-ucits.mjs --universe "$I/etf-welt-universum/universe.json" --collector "$C" --lsx "$I/etf-welt-kurse/kurse.json" --out vorsorge/data/ucits
           node -e 'const l=require("./vorsorge/data/ucits/liste.json"); if (!(l.rows.length > 3000)) { console.error("zu wenige ETFs: " + l.rows.length); process.exit(1); }'
       - name: In den Datenzweig schreiben
         run: |

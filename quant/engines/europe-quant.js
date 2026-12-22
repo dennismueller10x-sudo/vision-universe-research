@@ -413,7 +413,17 @@
       });
       var w = QuantScore.score(values, contract.factorWeights);
       var missing = FACTOR_ORDER.filter(function (id) { return values[id] === null; });
-      return { version: QuantScore.VERSION, state: w.state, reason: w.reason, value: w.score, weight: w.weight, count: w.count, missingFactors: missing };
+      /* Belegter Anteil ungerundet fuer den Satz: weight ist auf zwei Stellen gerundet (ranking-score.js, wie US) und zeigte
+         59,5 % als „60 %“, obwohl die Schwelle (60 %) nicht erreicht ist. Die Regel selbst bleibt unveraendert. */
+      var total = 0, used = 0;
+      Object.keys(contract.factorWeights || {}).forEach(function (id) {
+        var fw = contract.factorWeights[id];
+        if (!finite(fw) || fw <= 0) return;
+        total += fw;
+        if (finite(values[id])) used += fw;
+      });
+      var share = total > 0 ? Math.round(used / total * 1e4) / 1e4 : 0;
+      return { version: QuantScore.VERSION, state: w.state, reason: w.reason, value: w.score, weight: w.weight, share: share, count: w.count, missingFactors: missing };
     });
     var byKey = {};
     results.forEach(function (r, i) { if (r.state === "AVAILABLE") byKey["k" + i] = r.value; });
@@ -433,7 +443,8 @@
   function scoreText(result) {
     if (!result) return null;
     if (result.state === "AVAILABLE") return null;
-    return "Quant Score nicht verfügbar: belegt sind " + percent(result.weight || 0) + " % des Gewichts, nötig sind 60 %. Es fehlen " +
+    var share = finite(result.share) ? Math.floor(result.share * 100 + 1e-6) / 100 : (result.weight || 0);
+    return "Quant Score nicht verfügbar: belegt sind " + percent(share) + " % des Gewichts, nötig sind 60 %. Es fehlen " +
       result.missingFactors.map(function (id) { return FACTOR_NAME[id]; }).join(", ") + ".";
   }
 

@@ -61,6 +61,8 @@ export const isSynth = (f, name) => !!(f?.swap === true || /synth|swap/i.test(f?
 /** Quant-Durchschnitt nur, wenn mindestens 50 % des Fondsgewichts einen Quant-Wert haben (Owner 18.12.2026); der ETF bleibt sonst gelistet. */
 export const quantSichtbar = (qw, qc) => qw > 0 && qc >= QUANT_MIN_COVER;
 const MAXPOS = 600;
+/** Recherche darf die Anlageklasse setzen, wenn der Name sie nicht verraet (z. B. "VANGUARD FUNDS PLC GBP Hedged"). */
+const KLASSEN = new Set(["Aktien", "Anleihen", "Immobilien", "Rohstoffe", "Geldmarkt", "Multi-Asset", "Krypto"]);
 
 export const ISSUERS = [
   ["ishares", "iShares", /^(ISHARES|ISH|IS\b|ISHS|ISHSV|ISHSII|ISHSIII|ISHSVII|ISIV|IS2|IS3)/],
@@ -217,6 +219,18 @@ export function mitRecherche(f, rq, isin) {
   g.recherche = { quelle: rq.quelle || null, stand: rq.stand || null };
   return g;
 }
+/** Bestaende „laut Index“ nur fuer eindeutige, breite Indizes (Schluessel exakt; keine Laufzeit-, Sektor- oder Themenkoerbe)
+ *  und nur, wenn der ETF keinen Zusatzfilter (ESG, Dividende, Faktor, Hebel ...) hat, den der Quell-ETF nicht hat. */
+export const INDEXNAH = new Set(["msci-world", "msci-world:h", "msci-acwi", "msci-acwi:h", "msci-em", "msci-emu", "msci-emu:h", "msci-europe", "msci-usa", "msci-usa:h",
+  "msci-japan", "msci-japan:h", "msci-china", "msci-china-a", "msci-india", "msci-em-exchina", "msci-world-exusa", "msci-world-exusa:h", "msci-world-sc", "sp500", "sp500:h",
+  "sp500-ew", "nasdaq100", "nasdaq100:h", "eurostoxx50", "stoxx600", "ftse-allworld", "ftse-devworld", "ftse-em", "ftse100", "mdax", "nikkei225", "topix", "topix:h", "csi300", "russell2000"]);
+const FILTER_RE = /ESG|SRI\b|PAB|CLIMATE|SCREENED|PARIS|ISLAMIC|EQUAL|COVERED|BUFFER|\b[23]X\b|LEVERAGED|SHORT|FACTOR|MOMENTUM|QUALITY|VALUE|DIVIDEND|MIN(IMUM)?\s*VOL|ENHANCED|ACTIVE|SMALL|MID\s*CAP|UNIVERSAL|MEGA|TECH|METAL|ROBOT|LAT\.?\s*AM|\bCLI\b|\bHIG\b|\bSCR\b|\bA\s*50\b|ALL\s*SHARES|STOCK\s*CONNECT|SELECT|SECTOR|INCOME|GROWTH|FILTERED|TILT|SUSTAIN|CTB|\bIMI\b|ISLAM|OPTIM|OPT\s+[A-Z&]+\s+UC|LEVERAG|LEVLER|INVERSE|DAILY|BEAR|BULL|BANKS?\b/i;
+export function indexNahErlaubt(key, name, quelleName) {
+  if (!key || !INDEXNAH.has(key)) return false;
+  const a = String(name || "").match(new RegExp(FILTER_RE.source, "gi")) || [], b = String(quelleName || "").match(new RegExp(FILTER_RE.source, "gi")) || [];
+  const norm = (l) => [...new Set(l.map((x) => x.toUpperCase().replace(/\s+/g, " ")))].sort().join("|");
+  return norm(a) === norm(b);
+}
 /** Vollstaendig = Risikoklasse (offiziell, recherchiert oder berechnet), Kosten, Ertragsverwendung, Wertentwicklung und
  *  (ausser bei Fonds juenger als 18 Monate) und bei Aktien-ETFs die Region. Nur vollstaendige ETFs zeigt die App (Owner 21.12.2026). */
 export function vollstaendig(r, auflageNach) {
@@ -227,14 +241,36 @@ export function vollstaendig(r, auflageNach) {
   return (r.s != null || r.sx != null) && r.t != null && !!r.ev && (jung || !!(r.p && Object.values(r.p).some((v) => v != null))) && (r.kl !== "Aktien" || !!r.re);
 }
 
+/** fonds.json zweier Sammlerstaende feldweise: spaeterer Wert gewinnt, ausser er ist leer. */
+export function mergeFonds(a, b) {
+  if (!a) return b;
+  const o = { ...a };
+  for (const [k, v] of Object.entries(b)) {
+    if (v == null || v === "" || (Array.isArray(v) && !v.length)) continue;
+    if (k === "bestaende" && !(v.anzahl > 0) && a.bestaende?.anzahl > 0) continue;
+    if (k === "wertentwicklung" && !Object.values(v.zeitraeume || {}).some((x) => x?.prozent != null) && a.wertentwicklung) continue;
+    o[k] = v;
+  }
+  return o;
+}
+function ladeJsonOderGz(p) {
+  if (existsSync(p)) return J(p);
+  if (existsSync(p + ".gz")) return JSON.parse(gunzipSync(readFileSync(p + ".gz")).toString("utf8"));
+  return null;
+}
+
 async function main() {
   if (!args.out || !args.universe) throw Error("--universe und --out noetig");
   const uni = J(args.universe);
   const fonds = new Map(), best = {}, navs = {};
+  // Mehrere Sammlerstaende (z. B. Ergaenzung aus data/etf-ergaenzung, dann der Lauf selbst): feldweise zusammenfuehren,
+  // damit ein leerer Wert oder eine leere Bestandsliste des spaeteren Stands keinen vorhandenen Wert verdraengt.
   for (const dir of String(args.collector || "").split(",").filter(Boolean)) {
-    const F = J(join(dir, "fonds.json")); for (const f of Array.isArray(F) ? F : F.fonds) fonds.set(f.isin, f);
-    if (existsSync(join(dir, "bestaende.json"))) Object.assign(best, J(join(dir, "bestaende.json")));
-    if (existsSync(join(dir, "nav.json"))) Object.assign(navs, J(join(dir, "nav.json")));
+    const F = J(join(dir, "fonds.json")); for (const f of Array.isArray(F) ? F : F.fonds) fonds.set(f.isin, mergeFonds(fonds.get(f.isin), f));
+    const B = ladeJsonOderGz(join(dir, "bestaende.json"));
+    if (B) for (const [isin, h] of Object.entries(B)) if (h?.positionen?.length || !best[isin]?.positionen?.length) best[isin] = h;
+    const N = ladeJsonOderGz(join(dir, "nav.json"));
+    if (N) for (const [isin, n] of Object.entries(N)) if (n?.reihe?.length) navs[isin] = n;
   }
   const lsx = args.lsx && existsSync(args.lsx) ? J(args.lsx) : {};
   const RECH = ladeRecherche(args.recherche || RECHERCHE_DATEI);
@@ -368,10 +404,16 @@ async function main() {
       }
     }
     const nm0 = pickName(f?.name, u.nurAnbieter ? null : u.name);
-    const ixSwap = isSynth(f, nm0) ? ixPhys.get(T.classify(nm0, { index: f?.index }).indexKey)?.[0] : null;
-    let sib = null;
+    const ixPhysIsin = ixPhys.get(T.classify(nm0, { index: f?.index }).indexKey)?.[0] || null;
+    const ixSwap = isSynth(f, nm0) ? ixPhysIsin : null;
+    let sib = null, ixProxy = null;
     if (ixSwap && ixSwap !== u.isin) sib = ixSwap;
-    else if (!best[u.isin]?.positionen?.length) sib = (u.lei && byLei.get(u.lei)) || byName.get(nameKey(f?.name || u.name)) || null;
+    else if (!best[u.isin]?.positionen?.length) {
+      sib = (u.lei && byLei.get(u.lei)) || byName.get(nameKey(f?.name || u.name)) || null;
+      // Owner 22.12.2026 (keine Luecken bei Positionslisten): ohne eigene Liste und ohne Schwesterklasse die Bestaende
+      // des groessten physischen ETF auf denselben Index, gekennzeichnet als „laut Index“.
+      if ((!sib || sib === u.isin) && ixPhysIsin && ixPhysIsin !== u.isin && indexNahErlaubt(T.classify(nm0, { index: f?.index }).indexKey, nm0, fonds.get(ixPhysIsin)?.name)) sib = ixProxy = ixPhysIsin;
+    }
     if (sib === u.isin) sib = null;
     const src = sib && ixSwap === sib ? sib : best[u.isin]?.positionen?.length ? u.isin : sib;
     if (src && !analysed.has(src)) analysed.set(src, analyse(src));
@@ -404,7 +446,7 @@ async function main() {
       v: vol ? Math.round(vol / 1e6) : null, ev: evNorm(f?.ertragsverwendung) || evAusName(name),
       sw: f?.swap ?? null, rp: f?.replikation || null, au: f?.auflage || null,
       tr: !!u.lsx, sc: !!(u.gettex || u.xetra), xe: !!u.xetra, tg: !!u.tradegate, us: !EU_SITZ.test(u.isin),
-      ix: tax.indexKey, kl: tax.klasse, re: RECH[u.isin]?.region || tax.region, th: tax.themen, sti: tax.stil,
+      ix: tax.indexKey, kl: KLASSEN.has(RECH[u.isin]?.klasse) ? RECH[u.isin].klasse : tax.klasse, re: RECH[u.isin]?.region || tax.region, th: tax.themen, sti: tax.stil,
       p: Object.fromEntries(K.map((k) => [k, zz[k]?.prozent ?? null])), pa5: zz["5J"]?.proJahr ?? null, ps,
       q: A?.q ?? null, qc: A?.qc ?? null, fc: A?.fc ?? null, hn: A?.n ?? null, kgv: A?.mu?.kgv ?? null, sib: sib || null,
       d: f ? 2 : A || lx ? 1 : 0,
@@ -414,7 +456,7 @@ async function main() {
     (detail[sk] ||= {})[u.isin] = {
       kid: f?.kidUrl || null, kidStand: f?.kidStand || f?.recherche?.stand || null, rq: f?.recherche || null, idx: f?.index || null, halte: f?.haltedauerJahre ?? null,
       perf: zz, pstand: navOk ? f.wertentwicklung.stichtag : lx?.perf?.stichtag || null, phinweis: f?.wertentwicklung?.hinweis || null,
-      serie, ri, h: src === u.isin ? A?.h || null : null, hsrc: src && src !== u.isin ? src : null, hart: src && src !== u.isin ? (src === ixSwap ? "index" : "klasse") : null,
+      serie, ri, h: src === u.isin ? A?.h || null : null, hsrc: src && src !== u.isin ? src : null, hart: src && src !== u.isin ? (src === ixSwap ? "index" : src === ixProxy ? "indexnah" : "klasse") : null,
       hstand: A?.stand || null, rest: A?.rest ?? null, fx: A?.fx || null, mu: A?.mu || null, top10: A?.top10 ?? null, la: A?.la || null, se: A?.se || null, kl: A?.kl || null,
       lsxName: lx?.name || null, esma: u.nurAnbieter ? null : { name: u.name, cfi: u.cfi, lei: u.lei },
     };
