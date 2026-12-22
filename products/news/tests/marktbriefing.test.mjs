@@ -95,6 +95,18 @@ test('MB-1b Redaktion: radar.karten.aus nimmt eigene Karten für einen Tag herau
   assert.ok(Engine.buildBriefing(inputs()).cards.some((c) => c.id === 'valuation'));
 });
 
+test('MB-3b Radar-Dateien: jede Karte ab 21.12.2026 kommt durch die Engine (Quellenliste, Datum, URL, Wortwahl)', () => {
+  // Am 18.12.2026 verwarf die Engine alle vier Karten still (Herausgeber nicht in THIRD_SOURCES); das fängt dieser Test vorher ab.
+  const dir = path.join(here, '..', 'radar');
+  for (const f of fs.readdirSync(dir).filter((n) => /^\d{4}-\d{2}-\d{2}\.json$/.test(n) && n >= '2026-12-21.json')) {
+    const day = f.slice(0, 10);
+    const radar = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
+    const next = new Date(Date.parse(day + 'T12:00:00Z') + 86400000).toISOString().slice(0, 10) + 'T04:00:00Z';
+    const r = Engine.thirdCards(radar, day, next);
+    assert.deepEqual(r.dropped, [], f + ': ' + JSON.stringify(r.dropped));
+  }
+});
+
 test('MB-2 Frische: hängt eine Pflicht-Eingabe hinterher, entsteht kein Briefing', () => {
   const inp = inputs(); inp.series.SPY.points.pop();
   const b = Engine.buildBriefing(inp);
