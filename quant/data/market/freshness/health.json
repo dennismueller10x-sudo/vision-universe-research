@@ -1,96 +1,96 @@
 {
   "schemaVersion": "freshness-health-1.0.0",
   "contractVersion": "freshness-contract-1.0.0",
-  "checkedAt": "2026-12-21T23:31:45.683Z",
+  "checkedAt": "2026-12-22T22:36:16.859Z",
   "target": "repository",
   "market": {
     "state": "AFTER_HOURS",
-    "localDate": "2026-12-21",
-    "localTime": "18:31:45",
-    "lastCompletedSession": "2026-12-21",
-    "currentSession": "2026-12-21",
-    "expectedIntradaySession": "2026-12-21"
+    "localDate": "2026-12-22",
+    "localTime": "17:36:16",
+    "lastCompletedSession": "2026-12-22",
+    "currentSession": "2026-12-22",
+    "expectedIntradaySession": "2026-12-22"
   },
   "intraday": {
-    "indexGeneratedAt": "2026-12-21T21:16:39.261Z",
+    "indexGeneratedAt": "2026-12-22T22:35:53.555Z",
     "indexSchema": "intraday-index-1.1.0",
     "displaySession": {
-      "sessionDate": "2026-12-21",
+      "sessionDate": "2026-12-22",
       "kind": "current",
       "isRunning": false,
       "isComplete": true
     },
     "dataSession": {
-      "sessionDate": "2026-12-21",
-      "asOf": "2026-12-21T21:10:00.000Z",
-      "asOfLocal": "16:10",
+      "sessionDate": "2026-12-22",
+      "asOf": "2026-12-22T21:55:00.000Z",
+      "asOfLocal": "16:55",
       "regularComplete": false,
-      "snapshots": 1815,
+      "snapshots": 4722,
       "fetchedAfterClose": true,
-      "afterCloseSnapshots": 1216,
-      "finalSlotSnapshots": 1176,
-      "universe": false
+      "afterCloseSnapshots": 4722,
+      "finalSlotSnapshots": 4331,
+      "universe": true
     },
     "dataState": "LAST_SESSION",
     "dataReason": "sessionCompleteNoLateTrades",
-    "dataLabel": "Heute · Schluss · letzter Kurs 16:10",
-    "entries": 1826,
+    "dataLabel": "Heute · Schluss · letzter Kurs 16:55",
+    "entries": 1841,
     "byState": {
       "LIVE": 0,
-      "LAST_SESSION": 1216,
-      "STALE": 610,
+      "LAST_SESSION": 1812,
+      "STALE": 29,
       "UNAVAILABLE": 0
     },
     "byReason": {
-      "closeMissing": 599,
-      "lastCompletedSession": 1176,
-      "sessionCompleteNoLateTrades": 40,
-      "lastSessionMissing": 11
+      "lastCompletedSession": 1755,
+      "sessionCompleteNoLateTrades": 57,
+      "lastSessionMissing": 29
     },
     "staleSample": [
-      "A",
-      "AAON",
-      "ABBV",
-      "ABNB",
-      "ABTC",
-      "ACEL",
-      "ACHR",
-      "ACMR",
-      "ACTG",
-      "ADBE",
-      "ADI",
-      "ADP",
-      "ADUS",
-      "AEM",
-      "AEP",
-      "AFL",
-      "AGCC",
-      "AGX",
-      "AIFA",
-      "AIP",
-      "AIRJ",
-      "AIZ",
-      "AKAM",
-      "ALB",
-      "ALGM"
+      "AIRI",
+      "AIRT",
+      "AKO-B",
+      "ATTT",
+      "BANL",
+      "CCEL",
+      "CKX",
+      "CLST",
+      "CRE",
+      "DSS",
+      "DUKR",
+      "EFOI",
+      "GIFT",
+      "GLXG",
+      "INTJ",
+      "IOTR",
+      "JFIN",
+      "KFFB",
+      "MGIH",
+      "MGLD",
+      "NOMA",
+      "NTIP",
+      "ONEG",
+      "PHOE",
+      "SPRU"
     ],
     "universeSessions": [
-      "2026-12-18"
+      "2026-12-21",
+      "2026-12-22"
     ],
-    "universeCoversLastSession": false,
+    "universeCoversLastSession": true,
     "state": "OK"
   },
   "daily": {
     "universeAsOf": "2026-12-21",
-    "generatedAt": "2026-12-21T23:31:41.358Z",
+    "generatedAt": "2026-12-22T07:04:50.900Z",
     "state": "LAST_SESSION",
     "basis": "series",
     "summaryState": "LAST_SESSION",
-    "reason": "lastCompletedSession",
-    "label": "Schluss Heute",
+    "reason": "closePendingWithinGrace",
+    "label": "Schluss Mo., 21.12. · Dienstag folgt",
     "seriesState": "LAST_SESSION",
     "summaryContradictsSeries": false,
-    "expectedSession": "2026-12-21",
+    "expectedSession": "2026-12-22",
     "sample": {
       "sample": 40,
       "byState": {
@@ -100,10 +100,10 @@
         "UNAVAILABLE": 0
       },
       "byReason": {
-        "lastCompletedSession": 40
+        "closePendingWithinGrace": 40
       },
       "staleSample": [],
-      "seriesIndexCount": 5751
+      "seriesIndexCount": 5749
     }
   },
   "overall": "OK",
