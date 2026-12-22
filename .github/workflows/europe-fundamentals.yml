@@ -27,9 +27,9 @@ on:
         options: [dax, indices, xetr, all]
         default: dax
       mode:
-        description: 'incremental (nur faellige), full (alle im Umfang neu), reindex (ohne Abruf)'
+        description: 'incremental (nur faellige), full (alle im Umfang neu), reindex (ohne Abruf), schluesselsuche (company/list, 0 Credits: Fiscal-Schluessel fuer nicht gefundene Titel, nur Bericht)'
         type: choice
-        options: [incremental, full, reindex]
+        options: [incremental, full, reindex, schluesselsuche]
         default: incremental
       dry_run:
         description: 'Nur Plan, kein Abruf, kein Commit'
@@ -101,10 +101,31 @@ jobs:
         if: env.DRY_RUN != 'true'
         run: scripts/ci/seed-data-branch.sh fxReference
       - name: Plan
-        run: node scripts/firecrawl/europe-fundamentals.mjs --dry-run --scope="$SCOPE" --mode="$MODE" --budget="$BUDGET"
+        run: |
+          set -euo pipefail
+          if [ "$MODE" = "schluesselsuche" ]; then node scripts/firecrawl/fiscal-key-search.mjs --dry-run; exit 0; fi
+          node scripts/firecrawl/europe-fundamentals.mjs --dry-run --scope="$SCOPE" --mode="$MODE" --budget="$BUDGET"
+      # Guthaben vor jedem Abruf (0 Credits, scripts/firecrawl/credit-balance.mjs): deckt es das Budget nicht, startet kein
+      # Abruf (Owner 21.12.2026: nur aus dem vorhandenen Guthaben, nie nachbuchen oder ueberziehen). Stand nur im Log.
+      - name: Firecrawl-Guthaben vor dem Abruf
+        if: env.DRY_RUN != 'true' && env.MODE != 'reindex'
+        env:
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+        run: |
+          set -euo pipefail
+          if [ "$MODE" = "schluesselsuche" ]; then need=0; else need="$BUDGET"; fi
+          node scripts/firecrawl/credit-balance.mjs --need="$need"
+      - name: Schluesselsuche (company/list, 0 Credits, nur Bericht)
+        if: env.DRY_RUN != 'true' && env.MODE == 'schluesselsuche'
+        env:
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+        run: |
+          set -euo pipefail
+          node scripts/firecrawl/fiscal-key-search.mjs --report="$RUNNER_TEMP/fiscal-key-search.md"
+          cat "$RUNNER_TEMP/fiscal-key-search.md" >> "$GITHUB_STEP_SUMMARY"
       - name: Abruf und Projektion
         id: lauf
-        if: env.DRY_RUN != 'true'
+        if: env.DRY_RUN != 'true' && env.MODE != 'schluesselsuche'
         env:
           FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
         run: |
@@ -112,6 +133,12 @@ jobs:
           if [ "$MODE" != "reindex" ] && [ -z "${FIRECRAWL_API_KEY:-}" ]; then echo "::error::FIRECRAWL_API_KEY secret is not configured"; exit 1; fi
           node scripts/firecrawl/europe-fundamentals.mjs --scope="$SCOPE" --mode="$MODE" --budget="$BUDGET" --monthly-cap="$MONTHLY_CAP" --report="$RUNNER_TEMP/europe-fundamentals.md"
           cat "$RUNNER_TEMP/europe-fundamentals.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Firecrawl-Guthaben nach dem Abruf
+        if: always() && env.DRY_RUN != 'true' && env.MODE != 'reindex'
+        continue-on-error: true
+        env:
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+        run: node scripts/firecrawl/credit-balance.mjs
       - name: Commit der Anzeige-Projektion
         if: steps.lauf.outcome == 'success' && github.ref == 'refs/heads/main'
         # Je Titel gilt der Stand dieses Laufs (eigene Abrufe); index.json und der Bewertungsvergleich werden nach
