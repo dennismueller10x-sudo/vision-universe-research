@@ -107,5 +107,11 @@ test("Alle Europa-Titel mit Geschäftszahlen: Storyboard je Titel in Euro oder e
     else assert.ok((x.result.fehlt || []).length > 0, x.securityId);
   }
   for (const id of ["ref_SAP_DE_XETR", "ref_ALV_DE_XETR"]) assert.equal(all.find((x) => x.securityId === id).result.ok, true, id);
-  assert.ok(!all.some((x) => x.securityId === "ref_NESN_SW_XSWX"), "Nestlé hat keine Geschäftszahlen: kein Reel statt Platzhalter");
+  /* Titel ohne Geschäftszahlen (von Fiscal nicht gefunden, keine Projektion) bekommen kein Reel statt eines Platzhalters;
+     aus dem Datenstand bestimmt, nicht fest Nestlé (Fiscal-Lauf 51009159145 hat Nestlé am 22.12.2026 nachgefüllt). */
+  const root = join(import.meta.dirname, "..", "..", "..");
+  const ohne = JSON.parse(readFileSync(join(root, "discover/data/europe/fundamentals/index.json"), "utf8")).notFound
+    .map((e) => e.securityId).filter((id) => !existsSync(join(root, "discover/data/europe/fundamentals", id + ".json")));
+  assert.ok(ohne.length > 0, "mindestens ein Europa-Titel ohne Geschäftszahlen");
+  for (const id of ohne) assert.ok(!all.some((x) => x.securityId === id), id + " hat keine Geschäftszahlen: kein Reel statt Platzhalter");
 });
