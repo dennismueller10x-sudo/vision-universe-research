@@ -12,6 +12,7 @@
      /discover/data/europe/series-long/<id>.json   Tagesschlüsse (Erzeuger europe-discover-publication.mjs)
      /discover/data/europe/series/<id>.json        Jahresreihe für „Mehr wie …“
      /discover/data/europe/fundamentals/<id>.json  Geschäftszahlen (gleiche Form wie die US-Aktiendatei)
+     /discover/data/europe/termine.json            nächster Termin für Geschäftszahlen (europe-earnings-calendar.mjs)
      /quant/data/product/europe-quant-v1.json      Eigenschaften (build-europe-quant.mjs)
      /quant/data/technical-intelligence/v3/europe/index.json  Elliott-Lesart je Aktie (ti-europe.mjs)
    Euro: Börsenwährung -> Euro nur über den zentralen FX-Layer (VUFx.Bootstrap.regionSeries); der Dollar-Schalter rechnet
@@ -44,7 +45,8 @@
     reel: function (t) { return "/aktie/reel-content/europa/" + encodeURIComponent(t) + ".json"; },
     spark: function (id) { return "/discover/data/europe/series/" + encodeURIComponent(id) + ".json"; },
     series: function (id) { return "/discover/data/europe/series-long/" + encodeURIComponent(id) + ".json"; },
-    fundamentals: function (id) { return "/discover/data/europe/fundamentals/" + encodeURIComponent(id) + ".json"; }
+    fundamentals: function (id) { return "/discover/data/europe/fundamentals/" + encodeURIComponent(id) + ".json"; },
+    termine: "/discover/data/europe/termine.json"
   });
 
   function isNum(v) { return typeof v === "number" && isFinite(v); }
@@ -149,12 +151,25 @@
     return c && typeof c.sectorLabel === "string" && c.sectorLabel ? [c.sectorLabel, typeof c.industry === "string" ? c.industry : ""] : null;
   }
 
+  /* Nächster Termin für Geschäftszahlen (discover/data/europe/termine.json, Erzeuger scripts/firecrawl/europe-earnings-calendar.mjs):
+     {date, text} für die Zeile „Nächste Zahlen“ der Aktienseite, die jede Aktie mit detail.nextReport zeigt. Vergangene Termine
+     und fremde Formen: null (keine Zeile). Status: bestätigt bzw. erwartet laut Fiscal.ai, sonst eigene Schätzung. */
+  var REPORT_STATUS = { CONFIRMED: "bestätigt (Fiscal.ai)", PROVIDER_ESTIMATE: "erwartet (Fiscal.ai)", ESTIMATE: "geschätzt" };
+  function nextReportOf(doc, id, today) {
+    var e = doc && doc.schema === "vu-europe-earnings-calendar-1" && doc.securities && id ? doc.securities[id] : null;
+    if (!e || !/^\d{4}-\d{2}-\d{2}$/.test(String(e.date)) || !REPORT_STATUS[e.status]) return null;
+    if (today && e.date < today) return null;
+    var p = String(e.period || ""), m = /^GJ (\d{4})$/.exec(p);
+    var art = m ? "Jahreszahlen " + m[1] : /^(Q[1-4]|H[12]) \d{4}$/.test(p) ? "Zahlen " + p : "Zahlen";
+    return { date: e.date, status: e.status, text: e.date.slice(8, 10) + "." + e.date.slice(5, 7) + "." + e.date.slice(0, 4) + " · " + art + " · " + REPORT_STATUS[e.status] };
+  }
+
   function sourcesOf(x, keys) {
     var fd = x.fd || null, row = x.row || null, t = x.tech || null, p = x.price || null;
     var detail = { symbol: x.ticker, companyName: x.name, was: "", exchange: x.venue || "", asOf: p ? p.date : null,
       fundamentals: fd && fd.fundamentals ? fd.fundamentals : null, geschaeftszahlen: fd && fd.geschaeftszahlen ? fd.geschaeftszahlen : null,
       metrics: { distanceTo52wHigh: t && isNum(t.distHigh) ? t.distHigh : null }, rawValues: { distanceToSMA200: t && isNum(t.dist200) ? t.dist200 : null },
-      price: p ? { value: p.value } : null };
+      price: p ? { value: p.value } : null, nextReport: nextReportOf(x.termine, x.id, x.today) };
     var factors = (keys || []).map(function (k) {
       var f = row && row.factors && row.factors[k];
       return f && f.state !== "UNAVAILABLE" && isNum(f.score) ? { id: k, state: "AVAILABLE", score: f.score, band: f.band || null } : { id: k, state: "UNAVAILABLE" };
@@ -191,7 +206,7 @@
   }
 
   var model = Object.freeze({ resolve: resolve, euShort: euShort, isEuropeRoute: isEuropeRoute, sma: sma, techOf: techOf, quantOf: quantOf, ewDocOf: ewDocOf, peersOf: peersOf,
-    sourcesOf: sourcesOf, patchView: patchView, sectorOf: sectorOf, SUFFIX_MIC: SUFFIX_MIC, VENUE: VENUE, COUNTRY: COUNTRY, PATHS: PATHS });
+    sourcesOf: sourcesOf, nextReportOf: nextReportOf, patchView: patchView, sectorOf: sectorOf, SUFFIX_MIC: SUFFIX_MIC, VENUE: VENUE, COUNTRY: COUNTRY, PATHS: PATHS });
 
   var doc = root.document, S = root.VUStockSheet;
   if (!doc || !S) return Object.freeze({ VERSION: VERSION, model: model });
@@ -248,7 +263,7 @@
     var wk = E.lastWeek ? E.lastWeek(points) : null;
     return { session: E.lastSession(points, { fillDates: fill ? fill.dates : [], bar: bar }), week: wk && wk.available ? wk.points : null };
   }
-  /** 1T ohne Kurse im Tagesverlauf: die Tagesspanne (Tief bis Hoch mit Eröffnung, Schluss, Vortag) aus aktie/tagesspanne.js
+  /** 1T ohne Kurse im Tagesverlauf: die Tagesspanne (Tief bis Hoch mit Eröffnung, Schluss, Vortag) aus assets/vu-tagesspanne.js
       (Owner 22.12.2026, statt des einzelnen Tagesbalkens). */
   function drawDay(el, t, size) {
     var T = root.VUAktieTagesspanne;
@@ -265,7 +280,7 @@
     var id = r.securityId;
     return Promise.all([getJSON(PATHS.quant), getJSON(PATHS.fundamentals(id)), getJSON(PATHS.series(id)), scripts(ANALYSIS),
       getJSON(PATHS.ti), root.VUElliottHome ? true : S.data.script("/elliott/engine/home-model.js"), getJSON(PATHS.spark(id)),
-      root.VUDiscover && root.VUDiscover.EuropeDetail ? true : S.data.script("/discover/engines/europe-detail.js"), getJSON(PATHS.reelIndex), getJSON(PATHS.classification)]).then(function (a) {
+      root.VUDiscover && root.VUDiscover.EuropeDetail ? true : S.data.script("/discover/engines/europe-detail.js"), getJSON(PATHS.reelIndex), getJSON(PATHS.classification), getJSON(PATHS.termine)]).then(function (a) {
       var q = a[0], fd = a[1], series = a[2] && a[2].securityId === id ? a[2] : null, ti = a[4];
       var row = q && Array.isArray(q.rows) ? q.rows.filter(function (y) { return y && y.securityId === id; })[0] || null : null;
       if (!row && !fd && !series) return null;
@@ -292,7 +307,7 @@
         var day = conv ? daysOf(points, series, a[6]) : { session: null, week: null };
         var ew = ewDocOf(ti, id), elliott = ew && ew.known ? M.elliottOf(ew, id, root.VUElliottHome) : null;
         var peers = q ? peersOf(q.rows, row, 8) : [];
-        var x = { id: id, ticker: ticker, name: name, venue: VENUE[mic] || mic, karte: reel && reel.ticker === ticker && typeof reel.karte === "string" ? reel.karte : null, classification: a[9], fd: fd, row: row, price: price, tech: tech, blocked: blocked, original: conv && conv.original,
+        var x = { id: id, ticker: ticker, name: name, venue: VENUE[mic] || mic, karte: reel && reel.ticker === ticker && typeof reel.karte === "string" ? reel.karte : null, classification: a[9], termine: a[10], today: new Date().toISOString().slice(0, 10), fd: fd, row: row, price: price, tech: tech, blocked: blocked, original: conv && conv.original,
           money: fd && fd.fundamentals && fd.fundamentals.units && fd.fundamentals.units.revenue || "EUR", elliott: elliott, href: hrefOf(id, ticker), compact: S.fmt.compact };
         return Promise.all(peers.map(sparkOf)).then(function (pp) {
           x.peers = pp;

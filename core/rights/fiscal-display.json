@@ -12,13 +12,15 @@
   "attributionRequired": false,
   "dataPaths": [
     "STANDARDIZED_FINANCIAL_STATEMENTS",
-    "DAILY_CLOSES"
+    "DAILY_CLOSES",
+    "EARNINGS_CALENDAR"
   ],
   "permittedUse": "NORMALIZED_PRODUCT_DISPLAY",
   "rawRedistribution": false,
   "products": [
     "Discover Europe (Aktienseite: Fundamentals, Hook, Geschaeftszahlen, Kennzahlen f_*)",
-    "Discover Europe Schlusskursreihen: Lueckenfuellung (scripts/firecrawl/europe-close-fill.mjs) und Preisquelle der letzten Wahl fuer deutsche Indexmitglieder ohne Marketstack-Linie (scripts/firecrawl/europe-fiscal-close-source.mjs)"
+    "Discover Europe Schlusskursreihen: Lueckenfuellung (scripts/firecrawl/europe-close-fill.mjs) und Preisquelle der letzten Wahl fuer deutsche Indexmitglieder ohne Marketstack-Linie (scripts/firecrawl/europe-fiscal-close-source.mjs)",
+    "Quartalstermine Europa (scripts/firecrawl/europe-earnings-calendar.mjs, discover/data/europe/termine.json): je Titel nur Datum, Periode, Status und Quelle des naechsten Termins; Anzeige auf der Aktienseite (Zeile „Nächste Zahlen“), auch oeffentlich (Schedule D nennt den Terminkalender ausdruecklich)."
   ],
   "scope": "Derived display projection per European security (discover/data/europe/fundamentals/<securityId>.json), produced by scripts/firecrawl/europe-fundamentals.mjs. Provider responses and the intermediate normalized bundle stay in the run's memory; they are never written, committed or uploaded as Actions artifacts (the repository and its artifacts are public).",
   "ownerStatement": "Fiscal.ai ueber Firecrawl Alexandria als Quelle fuer europaeische Fundamentaldaten freigegeben (Owner 19.12.2026); ersetzt fuer diesen Zweck die Regel 'keine weiteren Datenanbieter' vom 05.11.2026.",
@@ -66,6 +68,12 @@
       "topic": "Marketstack- und Fiscal-Daten auch für Quant, Technical, Elliott, Supertrader und Co.",
       "quote": "Und natürlich, dass du Marketing und Fiskaldaten auch für die Quant-Technik, Elliott Supertrader und Co. verwenden, wieso auch nicht. Das ist ja nicht verboten.",
       "note": "„Marketing“ meint Marketstack."
+    },
+    {
+      "date": "2026-12-22",
+      "topic": "Fiscal-Terminkalender (events/calendar) fuer Quartalstermine Europa; Rest-Guthaben fuer Einmal-Befuellungen",
+      "quote": "Ja, mache mal diesen Test [...] Und jetzt, klar, jetzt können wir diese kompletten Credits verballern. Das ist in Ordnung.",
+      "note": "Steuerung 22.12.2026: Idee A (Quartalstermine Europa) und Stichprobe C (Insider-Geschaefte, nur Bericht, keine Anzeige). Insider-Daten sind NICHT Teil von dataPaths; ihre Anzeige braucht eine eigene Entscheidung (Personennamen, Datenschutz)."
     }
   ]
 }

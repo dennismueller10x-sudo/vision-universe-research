@@ -1,6 +1,6 @@
 // Rueckverlaengerung der Europa-Reihen aus Fiscal (scripts/firecrawl/europe-close-extend.mjs). Kein Fiscal-Aufruf: call
 // liefert synthetische Antworten und zaehlt nur; Ausgaben in Temp-Verzeichnisse. Laeuft im Workflow vor jedem Credit.
-import test from "node:test";
+import test, { after } from "node:test";
 import assert from "node:assert/strict";
 import { mkdtemp, rm, cp, readFile } from "node:fs/promises";
 import { existsSync, readFileSync } from "node:fs";
@@ -11,6 +11,7 @@ import { planExtension, probeExtension, selectExtension, historyNeed, run, RULES
 import { extensionWindow, sourceGaps, extensionEnd, calendarBinding, titleBlocker } from "../europe-close-fill.mjs";
 import { loadBaseline, mergeRefresh } from "../../marketstack/europe-discover-refresh.mjs";
 import { companyKeyOf } from "../europe-fundamentals.mjs";
+import { mountEuropeBeforeExtension } from "./fixtures/europe-before-extension/mount.mjs";
 
 const require = createRequire(import.meta.url);
 const Calendar = require("../../../core/europe-exchange-calendar.js");
@@ -117,10 +118,11 @@ test("Langes Fenster: gesperrt bleibt gesperrt, die alte Struktur ab dem sichere
   assert.throws(() => extensionWindow(old, { ...fresh, safeHistoryStart: "2026-04-01" }, [], [], { sessions: [] }, {}, ""), /EXTENSION_CHANGED_SAFE_HISTORY/);
 });
 
-/* ------------------------------------------------------------------ mit der veroeffentlichten Reihe (nur im Speicher) */
-let published; const base = async () => published ??= await loadBaseline(ROOT);
+/* --------------------------------- mit der eingefrorenen Veroeffentlichung vor der Rueckverlaengerung (fixtures/europe-before-extension) */
+const FROZEN = mountEuropeBeforeExtension(); after(FROZEN.cleanup);
+let published; const base = async () => published ??= await loadBaseline(ROOT, FROZEN.dir);
 const nowOf = (b) => new Date(Date.parse(b.manifest.generatedAt) + 60000).toISOString();
-const TICKERS = ["TIT.MI", "LPK.DE", "P4O.DE"];
+const TICKERS = ["TIT.MI", "LPK.DE", "P4O.DE"]; // im eingefrorenen Stand noch zu kurz (fixtures/europe-before-extension)
 const monthOf = (b) => nowOf(b).slice(0, 7);
 const spentOf = (b) => (b.manifest.fill?.creditsByMonth?.[monthOf(b)] || 0) + (b.manifest.fiscalSource?.creditsByMonth?.[monthOf(b)] || 0);
 /** Synthetische Fiscal-Antwort: Ueberlappung = Marketstack * 0,8, davor ein glatter Verlauf (nur im Speicher). */
@@ -204,7 +206,7 @@ test("Nach der Verlaengerung bestehen Tagesrefresh-Tore und Vorpruefung der Luec
   const b = await base(), dir = await mkdtemp(join(tmpdir(), "vu-extend-"));
   try {
     const out = join(dir, "discover/data/europe");
-    await cp(join(ROOT, "discover/data/europe"), out, { recursive: true });
+    await cp(FROZEN.dir, out, { recursive: true });
     const counter = { calls: 0, ledger: { budget: 3, used: 0, calls: 0, fatal: null } };
     const r = await run({ root: ROOT, out, call: fakeCall(b, counter), ledger: counter.ledger, tickers: TICKERS, now: nowOf(b), monthlyCap: spentOf(b) + 100, baseline: b });
     assert.equal(r.extended, 3);

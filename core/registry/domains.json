@@ -625,6 +625,30 @@
       ]
     },
     {
+      "id": "europeEarningsCalendar",
+      "activation": {"state": "ACTIVATING", "decision": "Steuerung 22.12.2026 (Owner-Freigabe Rest-Guthaben): Quartalstermine Europa aus dem Fiscal-Terminkalender (Firecrawl Alexandria events/calendar) und eigener Schaetzung aus den Geschaeftszahlen."},
+      "label": "Europe earnings dates (Fiscal.ai, Schaetzung)",
+      "layer": "CORE",
+      "group": "Securities",
+      "critical": false,
+      "artifact": "/discover/data/europe/termine.json",
+      "timestamp": ["generatedAt"],
+      "records": "counts.withNext",
+      "role": "Naechster Termin fuer Geschaeftszahlen je europaeischem Titel (Datum, Periode, Status CONFIRMED/PROVIDER_ESTIMATE/ESTIMATE, Quelle). Anbieter-Termine aus dem Fiscal-Terminkalender (15 Credits je Seite, nach Land), sonst eigene Schaetzung aus discover/data/europe/fundamentals (Meldedatum Vorjahr + 1 Jahr, Quartalsende + 45 Tage). Keine Rohdaten (core/rights/fiscal-display.json, EARNINGS_CALENDAR).",
+      "producer": "scripts/firecrawl/europe-earnings-calendar.mjs",
+      "workflow": "europe-earnings-calendar.yml",
+      "schedule": "manuell (mode schaetzung 0 Credits; mode abruf: einmal im Monat DE, GB, FR fuer 6 Wochen, ~90 Credits, Monatsdeckel)",
+      "freshness": { "kind": "none" },
+      "consumers": [
+        "Aktienseite Europa (aktie/europa.js, Zeile Naechste Zahlen im Abschnitt Analyse)"
+      ],
+      "knownGaps": [
+        "Schaetzungen sind als geschaetzt gekennzeichnet; Halbjahresmelder werden wie Quartalsmelder geschaetzt.",
+        "Anbieter-Termine nur fuer die zuletzt abgefragten Laender und das Zeitfenster des Laufs; danach gilt die Schaetzung.",
+        "Watchlist, Mein-Dashboard und Kalender lesen die Termine noch nicht (US-Termine sind seit 17.12.2026 mit Company Intelligence abgeschaltet)."
+      ]
+    },
+    {
       "id": "europeClassification",
       "label": "Europe Sektor und Branche (SIC wie US)",
       "layer": "CORE",

@@ -1,4 +1,4 @@
-/* 1T ohne Kurse im Tagesverlauf (Europa): Tagesspanne statt Einzelbalken (aktie/tagesspanne.js, Owner 22.12.2026).
+/* 1T ohne Kurse im Tagesverlauf (Europa): Tagesspanne statt Einzelbalken (assets/vu-tagesspanne.js, Owner 22.12.2026).
    Eingänge nur aus der Fixture fixtures/tagesspanne/sessions.json (TI-1: keine Live-Daten). */
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -6,7 +6,7 @@ import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
-const T = require("../../../aktie/tagesspanne.js");
+const T = require("../../../assets/vu-tagesspanne.js");
 const S = JSON.parse(readFileSync(new URL("./fixtures/tagesspanne/sessions.json", import.meta.url), "utf8"));
 const read = (p) => readFileSync(new URL("../../../" + p, import.meta.url), "utf8");
 const W = 358, H = 220; /* 390-px-Handy: Chartbreite und Höhe wie assets/vu-chart.js#size */
@@ -79,6 +79,6 @@ test("Einbindung: nur Europa-1T ruft die Tagesspanne; US-1T bleibt bei assets/vu
   const eu = read("aktie/europa.js"), html = read("aktie/index.html"), sheet = read("assets/vu-stock-sheet.js");
   assert.match(eu, /VUAktieTagesspanne/);
   assert.doesNotMatch(eu, /Tageskerze|kein Verlauf im Tag/);
-  assert.ok(html.indexOf("/aktie/tagesspanne.js") > 0 && html.indexOf("/aktie/tagesspanne.js") < html.indexOf("/aktie/europa.js"));
+  assert.ok(html.indexOf("/assets/vu-tagesspanne.js") > 0 && html.indexOf("/assets/vu-tagesspanne.js") < html.indexOf("/aktie/europa.js"));
   assert.match(sheet, /DC\.mount\(el, \{ symbol: ticker/, "US-Aktien: 1T unverändert über vu-day-chart.js");
 });
