@@ -88,6 +88,7 @@ test("RL-6 Einbindung: Seite lädt Baustein und Stil, Adresse #/<T>/reel, Texte 
   assert.match(html, /\/aktie\/reel\.css/); assert.match(html, /\/aktie\/reel\.js/);
   assert.ok(html.indexOf("/aktie/reel.js") < html.indexOf("/aktie/app.js"));
   assert.match(app, /m\[2\] === "reel"/); assert.match(app, /data-ak-reel/);
+  assert.match(app, /data-ak-reel="warum"/); assert.match(app, /openReel\(n\.getAttribute\("data-ak-reel"\)\)/); assert.match(app, /start: Math\.max\(0, ab\)/);
   assert.match(js, /keine Anlageberatung und keine Empfehlung/);
   assert.match(read("aktie/reel.css"), /prefers-reduced-motion/);
 });
