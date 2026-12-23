@@ -421,14 +421,8 @@ async function main() {
     });
 
     await check(key + " Formationsfokus", async () => {
-      /* Formationen wechseln mit den Daten: der erste große Titel, der gerade eine Formation hat (vorher fest AAPL; am 23.12.2026 hatte AAPL keine). */
-      let mitFormation = null;
-      for (const t of ["AAPL", "MSFT", "NVDA", "AMZN", "GOOGL", "META", "JPM", "XOM", "JNJ", "WMT", "KO", "PG"]) {
-        await navigate(page,base + "#/chart/" + t + "/signale");
-        await page.waitForSelector(".tc-history", { timeout: 45000 });
-        if (await page.locator(".tc-detail").count()) { mitFormation = t; break; }
-      }
-      assert(mitFormation, "keiner der Testtitel hat eine Formation");
+      await navigate(page,base + "#/chart/AAPL/signale");
+      await page.waitForSelector(".tc-history", { timeout: 45000 });
       assert(await page.locator(".tc-detail dt", { hasText: "Historisch" }).count() >= 1, "Evidenzzeile in der Befundkarte fehlt");
       const href = await page.locator(".tc-detail a[href*='/studio?f=']").first().getAttribute("href");
       assert(href, "kein Fokus-Link in den Befundkarten");
