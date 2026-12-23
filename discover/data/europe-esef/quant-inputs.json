@@ -87,9 +87,12 @@
   "need": 90,
   "downloads": 0,
   "reused": 4,
-  "discovered": 0,
-  "errors": 0,
-  "errorReasons": {}
+  "discovered": 4,
+  "errors": 87,
+  "errorReasons": {
+   "FILINGS_XBRL_ORG:fetch failed": 86,
+   "FILINGS_XBRL_ORG:PACKAGE_TOO_LARGE": 1
+  }
  },
  "securities": [
   {
@@ -800,7 +803,12 @@
      }
     }
    ],
-   "errors": []
+   "errors": [
+    {
+     "kind": "FILINGS_XBRL_ORG",
+     "reason": "fetch failed"
+    }
+   ]
   }
  ]
 }
