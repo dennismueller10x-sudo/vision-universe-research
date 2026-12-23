@@ -21,6 +21,7 @@ function sandbox({ session = true, response = null, search = "?analysten=an" } =
   };
   win.window = win;
   vm.runInNewContext(src("assets/vu-analysten.js"), win);
+  vm.runInNewContext(src("assets/vu-analysten-view.js"), win);
   vm.runInNewContext(src("aktie/analysten.js"), win);
   return { win, calls };
 }
@@ -28,7 +29,10 @@ const FIX = {
   ticker: "TST", ratings: 5, firms: 3, currency: "USD", asOf: "2026-12-01",
   target: { low: 80, high: 140, mean: 110, median: 110, count: 3 },
   counts: { buy: 2, hold: 1, sell: 0 },
-  changes: [{ date: "2026-12-01", firm: "Beispielbank A", action: "Kursziel angehoben", rating: "buy", ratingPrior: "buy", pt: 140, ptPrior: 120 }]
+  changes: [{ date: "2026-12-01", firm: "Beispielbank A", action: "Kursziel angehoben", rating: "buy", ratingPrior: "buy", pt: 140, ptPrior: 120 }],
+  points: [{ date: "2026-03-02", pt: 100 }, { date: "2026-12-01", pt: 140 }],
+  weeks: [{ date: "2025-12-24", low: null, mean: null, high: null }, { date: "2026-06-03", low: 90, mean: 105, high: 120 }, { date: "2026-12-16", low: 80, mean: 110, high: 140 }],
+  consensus: [{ month: "2026-11", buy: 1, hold: 1, sell: 1 }, { month: "2026-12", buy: 2, hold: 1, sell: 0 }]
 };
 const K = {
   esc: (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]),
@@ -36,6 +40,7 @@ const K = {
   mhead: (v, id, t) => "<h2>" + t + "</h2>", icon: () => "<svg></svg>"
 };
 const V = { ticker: "TST", price: { value: 100, currency: "USD" } };
+K.daily = [["2026-01-05", 90], ["2026-06-01", 95], ["2026-12-18", 100]];
 
 test("AN-F1 · Angemeldet: eine Anfrage an /v1/analysts/<T>, Fenster mit Spanne, Verteilung und Kennzeichnung", async () => {
   const { win, calls } = sandbox({ response: { ok: true, status: 200, data: FIX } });
@@ -44,7 +49,10 @@ test("AN-F1 · Angemeldet: eine Anfrage an /v1/analysts/<T>, Fenster mit Spanne,
   assert.deepEqual(calls, ["/v1/analysts/TST"]);
   assert.equal(st.status, "ok");
   const html = win.VUAktieAnalysten.sheet(V, st, K);
-  for (const s of ["$80", "$140", "$110", "2 Kaufen", "1 Halten", "Beispielbank A", "Angabe Dritter", "Quelle Benzinga", "Keine Empfehlung"]) assert.ok(html.includes(s), s);
+  for (const s of ["Tief 80 $", "Hoch 140 $", "+10 %", "Kurs und Kursziele", "Konsens im Zeitverlauf", "33 % → 67 %", "optimistischer", "Beispielbank A", "Kursziel angehoben", "Angabe Dritter", "Quelle Benzinga", "Keine Empfehlung"]) assert.ok(html.includes(s), s);
+  assert.match(html, />Kaufen<\/span><b class="k-num"[^>]*>2<\/b>/); assert.match(html, />Halten<\/span><b class="k-num"[^>]*>1<\/b>/);
+  const ohneKurs = win.VUAktieAnalysten.sheet({ ticker: "TST", price: null }, st, { ...K, daily: [] });
+  assert.doesNotMatch(ohneKurs, /Potenzial/); assert.doesNotMatch(ohneKurs, /Aktienkurs</);
   assert.match(win.VUAktieAnalysten.button(V, st, K), /3 Banken/);
 });
 
@@ -72,6 +80,6 @@ test("AN-F4 · Keine Benzinga-Daten im KI-Assistenten, keine Daten als Datei auf
     assert.doesNotMatch(src(f), /analysts|VUAnalysten|benzinga/i, f);
   }
   for (const f of readdirSync(join(ROOT, "dashboard/data/analysts"))) assert.doesNotMatch(f, /benzinga/i);
-  assert.match(src("analysten/index.html"), /<script src="\/assets\/vu-analysten\.js\?v=\d+"><\/script>/);
-  assert.match(src("aktie/index.html"), /vu-analysten\.js[\s\S]*aktie\/analysten\.js[\s\S]*aktie\/app\.js/);
+  assert.match(src("analysten/index.html"), /<script src="\/assets\/vu-analysten\.js\?v=\d+"><\/script>\n<script src="\/assets\/vu-analysten-view\.js\?v=\d+"><\/script>/);
+  assert.match(src("aktie/index.html"), /vu-analysten\.js[\s\S]*vu-analysten-view\.js[\s\S]*aktie\/analysten\.js[\s\S]*aktie\/app\.js/);
 });

@@ -530,7 +530,7 @@
     return st || { status: "loading" };
   }
   function analystOpenable(v) { var st = analystState(v); return !!st && (st.status === "ok" || st.status === "signed-out"); }
-  function anKit() { return { esc: esc, money: F.money, pct: F.pct, dateDe: dateDe, mhead: mhead, icon: icon }; }
+  function anKit() { return { esc: esc, money: F.money, pct: F.pct, dateDe: dateDe, mhead: mhead, icon: icon, daily: state && state.daily }; }
   function analystButton(v) { var st = analystState(v); return st ? root.VUAktieAnalysten.button(v, st, anKit()) : ""; }
   function pageHtml(v) {
     var n = moduleCount(v), note = moduleNote(v), partner = v.eu ? null : S.ui.comparePartner(v), d = v.modules.discover;
