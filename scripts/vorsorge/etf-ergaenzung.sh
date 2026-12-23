@@ -25,10 +25,12 @@ node scripts/vorsorge/etf-ergaenzung.mjs filtern --lauf "$W/etf-welt-emittenten"
 # Positionslisten hinter der Zielgruppen-Abfrage (UBS, L&G, First Trust; Owner-Freigabe 23.12.2026, Deutschland/Privatanleger)
 node scripts/vorsorge/bestaende-zielgruppe.mjs --universe "$W/etf-welt-universum/universe.json" --out "$W/out" || echo "Zielgruppen-Bestaende: Fehler, Ergaenzung ohne sie"
 
-# Ein Commit ohne Vorgeschichte; der Zweig haelt nur den letzten Stand.
+# Neuer Commit oben auf dem Zweig (data/* erlaubt kein Force-Push); die Dateien ersetzen den alten Stand ganz.
 URL=$(git remote get-url origin)
-git -C "$W/out" init -q -b ergaenzung
-git -C "$W/out" -c user.name="vision-universe-bot" -c user.email="noreply@visionuniverse.de" add -A
-git -C "$W/out" -c user.name="vision-universe-bot" -c user.email="noreply@visionuniverse.de" commit -q -m "ETF-Ergaenzung $(date -u +%F) (Datenlauf $RUN)"
-for i in 1 2 3 4; do git -C "$W/out" push -q --force "$URL" HEAD:refs/heads/data/etf-ergaenzung && break; sleep $((i * 4)); done
+git clone -q --depth 1 --branch data/etf-ergaenzung "$URL" "$W/zweig" 2>/dev/null || { mkdir -p "$W/zweig"; git -C "$W/zweig" init -q -b ergaenzung; }
+find "$W/zweig" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+cp -r "$W/out/." "$W/zweig/"
+git -C "$W/zweig" -c user.name="vision-universe-bot" -c user.email="noreply@visionuniverse.de" add -A
+git -C "$W/zweig" -c user.name="vision-universe-bot" -c user.email="noreply@visionuniverse.de" commit -q -m "ETF-Ergaenzung $(date -u +%F) (Datenlauf $RUN)"
+for i in 1 2 3 4; do git -C "$W/zweig" push -q "$URL" HEAD:refs/heads/data/etf-ergaenzung && break; sleep $((i * 4)); done
 echo "data/etf-ergaenzung geschrieben"
