@@ -213,10 +213,12 @@ jobs:
         env:
           MARKETSTACK_API_KEY: ${{ secrets.MARKETSTACK_API_KEY }}
           FISCAL_DAILY: ${{ steps.fiscalbalance.outputs.ok == 'true' }}
-          FIRECRAWL_API_KEY: ${{ steps.fiscalbalance.outputs.ok == 'true' && secrets.FIRECRAWL_API_KEY || '' }}
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
         run: |
           set -euo pipefail
           if [ -z "${MARKETSTACK_API_KEY:-}" ]; then echo "::error::MARKETSTACK_API_KEY secret is not configured"; exit 1; fi
+          # Den Firecrawl-Schluessel bekommt der Erzeuger nur, wenn Schalter und Guthaben-Vorpruefung ja sagen.
+          if [ "$FISCAL_DAILY" != "true" ]; then unset FIRECRAWL_API_KEY; fi
           node scripts/marketstack/europe-discover-publication.mjs refresh --out discover/data/europe --privateDir "${RUNNER_TEMP}/vu-europe-refresh-private" --maxCredits "$MAX_CREDITS" --minQuotaRemaining "$MIN_QUOTA_REMAINING" --scheduled "$SCHEDULED" --reprobeKnownInvalid "$REPROBE_KNOWN_INVALID" --fiscalDaily "$FISCAL_DAILY" --reportPath "${RUNNER_TEMP}/europe-refresh-report.json"
       - name: Remove private provider responses
         if: always()
