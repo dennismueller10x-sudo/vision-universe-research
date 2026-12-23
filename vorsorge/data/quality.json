@@ -7,44 +7,44 @@
   "report": {
    "schemaVersion": "vu-vorsorge-ingest-report-1.0.0",
    "ingest": "vorsorge-ingest-2.0.0",
-   "activeTickers": 385,
+   "activeTickers": 387,
    "extraEtfs": 271,
    "onlyExtra": true,
    "universeRows": 7574,
-   "keptFromPreviousRuns": 7303,
-   "processedOk": 271,
+   "keptFromPreviousRuns": 7304,
+   "processedOk": 270,
    "notFound": 0,
-   "noPrices": 114,
-   "failed": 114,
+   "noPrices": 117,
+   "failed": 117,
    "pending": 0,
    "complete": true,
    "stoppedBecause": null,
    "thisRun": {
-    "requests": 9,
+    "requests": 7,
     "rateLimited": 0,
     "minutes": 0,
-    "newlyAttempted": 4
+    "newlyAttempted": 3
    }
   },
   "catalog": {
    "schemaVersion": "vu-vorsorge-catalog-stats-1.0.0",
    "source": "https://apimedia.tiingo.com/docs/tiingo/daily/supported_tickers.zip",
-   "catalogRows": 109840,
-   "etfRows": 10312,
+   "catalogRows": 109844,
+   "etfRows": 10315,
    "malformedRows": 220,
-   "activeRows": 7420,
+   "activeRows": 7423,
    "inactiveRows": 2672,
    "rowsWithoutPriceDates": 0,
-   "uniqueTickers": 9862,
+   "uniqueTickers": 9865,
    "tickersWithMultipleRows": 226,
-   "activeUniqueTickers": 7417,
+   "activeUniqueTickers": 7420,
    "byExchange": {
     "SHE": 439,
     "SHG": 450,
     "NYSE": 2957,
     "BATS": 1924,
-    "NYSE ARCA": 1688,
-    "NASDAQ": 1680,
+    "NYSE ARCA": 1690,
+    "NASDAQ": 1681,
     "NYSE MKT": 24,
     "PINK": 552,
     "OTCMKTS": 141,
@@ -58,7 +58,7 @@
     "OTCCE": 1
    },
    "byCurrency": {
-    "USD": 9335,
+    "USD": 9338,
     "CNY": 755,
     "AUD": 2
    },
@@ -67,8 +67,8 @@
     "SHG": 449,
     "NYSE": 2643,
     "BATS": 1575,
-    "NYSE ARCA": 347,
-    "NASDAQ": 1345,
+    "NYSE ARCA": 349,
+    "NASDAQ": 1346,
     "PINK": 454,
     "OTCMKTS": 118,
     "AMEX": 31,
@@ -79,16 +79,16 @@
     "NMFQS": 1
    },
    "otherAssetTypes": {
-    "Stock": 49605,
+    "Stock": 49606,
     "Mutual Fund": 49923
    },
-   "staleBefore": "2026-11-21",
-   "maxEndDate": "2026-12-21"
+   "staleBefore": "2026-11-22",
+   "maxEndDate": "2026-12-22"
   },
-  "failedCount": 114
+  "failedCount": 117
  },
  "layers": {
-  "raw": 10312,
+  "raw": 10315,
   "canonical": 7568,
   "listings": 7585,
   "publicAnalysis": 3967,

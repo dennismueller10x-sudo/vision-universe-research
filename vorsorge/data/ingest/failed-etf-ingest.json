@@ -1,6 +1,6 @@
 {
  "schemaVersion": "vu-vorsorge-failed-ingest-1.0.0",
- "count": 114,
+ "count": 117,
  "failed": [
   {
    "symbol": "158060",
@@ -356,6 +356,14 @@
   },
   {
    "symbol": "DWTS",
+   "endpoint": "prices",
+   "status": 200,
+   "reason": "NO_PRICES",
+   "retryable": false,
+   "attempts": 1
+  },
+  {
+   "symbol": "EGGZ",
    "endpoint": "prices",
    "status": 200,
    "reason": "NO_PRICES",
@@ -788,6 +796,22 @@
   },
   {
    "symbol": "TAIV",
+   "endpoint": "prices",
+   "status": 200,
+   "reason": "NO_PRICES",
+   "retryable": false,
+   "attempts": 1
+  },
+  {
+   "symbol": "TMSD",
+   "endpoint": "prices",
+   "status": 200,
+   "reason": "NO_PRICES",
+   "retryable": false,
+   "attempts": 1
+  },
+  {
+   "symbol": "TMUN",
    "endpoint": "prices",
    "status": 200,
    "reason": "NO_PRICES",
