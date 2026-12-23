@@ -436,7 +436,7 @@ export async function buildEuropeQuant({ root = ROOT_DEFAULT, now = new Date().t
         marketCap: "letzter Schluss x verwaesserte durchschnittliche Aktienzahl des juengsten bekannten Geschaeftsjahres (US: ausstehende Aktien), Berichtswaehrung ueber den FX-Layer",
         fiscalYearFallback: { label: "Geschäftsjahr statt letzte zwölf Monate", components: FY_FILL, filedMinDays: FundamentalDoc.FILED_MIN_DAYS },
         revenueGrowthTtmYoy: "leer: keine Quartalsreihe; kein Ersatz durch Jahreswachstum (das messen revenueCagr3y und revenueGrowthAcceleration schon)",
-        esef: { source: ESEF_FILE, producer: "scripts/official-filings/esef-quant-inputs.mjs", titles: records.filter((r) => r.esef).length,
+        esef: { source: ESEF_FILE, producer: "europe-fundamentals.yml, Job esef (esef-quant-inputs)", titles: records.filter((r) => r.esef).length,
           rule: "Amtliche ESEF-Jahresberichte ergaenzen nur fehlende Jahreswerte (Fiscal.ai hat Vorrang; ohne Fiscal traegt ESEF allein); gleiche Berichtswaehrung; bekannt ab Veroeffentlichung, sonst Geschaeftsjahresende + 120 Tage; Herkunft je Wert in fundamentals.esef" } } },
     benchmark: { id: "DAX", state: benchmark.state, reason: benchmark.reason, proxy: benchmark.proxy ?? null, from: benchmark.from ?? null, to: benchmark.to ?? null },
     asOf,
