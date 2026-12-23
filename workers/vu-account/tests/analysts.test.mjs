@@ -104,3 +104,9 @@ test('AN-4 Betriebswege: ohne Secret 503, falscher Schluessel 401, richtiger Sch
   assert.deepEqual((await call(a, 'POST', '/v1/internal/analysts/coverage', {auth: KEY, body: {tickers: ['NVDA', 'AAPL', 'bad ticker']}})).body, {requested: 2, covered: 1});
   assert.ok(a.calls.filter(c => c[0].startsWith('/rest/v1/rpc/analyst_')).every(c => c[1] === 'service'));
 });
+
+test('AN-5 Secret mit Zeilenumbruch am Rand: Worker und Lauf vergleichen den getrimmten Wert', async () => {
+  const a = app({...ENV, VU_ANALYSTS_INGEST_KEY: KEY + '\n'});
+  assert.deepEqual((await call(a, 'GET', '/v1/internal/analysts/state', {auth: KEY})).body, {monthDelta: 30, rows: 5});
+  assert.equal((await call(a, 'GET', '/v1/internal/analysts/state', {auth: 'falsch'})).status, 401);
+});

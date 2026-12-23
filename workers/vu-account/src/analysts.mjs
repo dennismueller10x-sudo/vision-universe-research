@@ -117,7 +117,7 @@ function requireOps(ctx) {
   const key = ctx.cfg.analysts?.ingestKey || '';
   if (!key) throw new HttpError(503, 'ANALYSTS_INGEST_NOT_CONFIGURED');
   const auth = ctx.request.headers.get('Authorization') || '';
-  if (!auth.startsWith('Bearer ') || !timingSafeEqual(auth.slice(7), key)) throw new HttpError(401, 'NOT_AUTHORIZED');
+  if (!auth.startsWith('Bearer ') || !timingSafeEqual(auth.slice(7).trim(), key)) throw new HttpError(401, 'NOT_AUTHORIZED');
 }
 const ops = (ctx, body) => json(ctx.request, ctx.cfg, 200, body, {headers: NO_STORE});
 

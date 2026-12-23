@@ -144,7 +144,9 @@ async function main() {
       `Budget ${budget} Credits (Deckel: Delta ${DELTA_MONTHLY_CAP} im Monat, Fill ${FILL_TOTAL_CAP} gesamt). Hoechstens ${Math.floor(budget / COST)} Abrufe.`].join("\n"));
     return;
   }
-  const opsKey = process.env.VU_ANALYSTS_INGEST_KEY; if (!opsKey) throw Error("VU_ANALYSTS_INGEST_KEY fehlt");
+  const rawKey = String(process.env.VU_ANALYSTS_INGEST_KEY || ""), opsKey = rawKey.trim(); if (!opsKey) throw Error("VU_ANALYSTS_INGEST_KEY fehlt");
+  /* Nur ein Urteil, nie der Wert: ein Zeilenumbruch am Ende des Secrets machte Worker und Lauf ungleich (401, 23.12.2026). */
+  if (rawKey !== opsKey) console.log("Hinweis: VU_ANALYSTS_INGEST_KEY hat Leerzeichen oder Zeilenumbruch am Rand (wird ignoriert)");
   const origin = process.env.VU_ACCOUNT_API_ORIGIN || API_ORIGIN;
   const io = {
     ops: async (method, path, body) => {
