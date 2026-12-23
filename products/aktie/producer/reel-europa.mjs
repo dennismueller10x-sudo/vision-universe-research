@@ -16,6 +16,7 @@ import { readdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
+import { warumFehler } from "./reel-check.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 const R = createRequire(import.meta.url)(join(ROOT, "aktie", "reel.js"));
@@ -72,6 +73,8 @@ export function check(t, { dir = PATHS.dir, europe = PATHS.europe, kat = katalog
   if (!Array.isArray(c.belege) || c.belege.length < 2) e.push("belege: mindestens zwei");
   /* Owner 21.12.2026: Europa wie eine neu aufgenommene US-Aktie, vollständig: Geschäftsmodell, Sparten, Burggraben, Zuletzt passiert. */
   for (const feld of ["geschaeft", "segmente", "burggraben", "zuletzt"]) if (c[feld] === undefined) e.push(feld + " fehlt (vollständig wie eine US-Datei)");
+  const wf = warumFehler(c);
+  if (wf) e.push(wf);
   const k = kat.get(t);
   if (!k) return e.concat("Aktie nicht im Europa-Universum (discover/data/europe/catalog.json)");
   if (c.securityId !== k.securityId) e.push("securityId: erwartet " + k.securityId);

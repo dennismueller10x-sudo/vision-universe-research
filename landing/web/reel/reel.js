@@ -91,13 +91,16 @@
   var HEALTH = {
     growth: ["up", "Wachstum"], profitability: ["pct", "Profitabilität"], cashflow: ["dollar", "Cashflow"], balance: ["scale", "Bilanz"]
   };
-  var DUR = { cover: 6, satz: 8, geschaeft: 10, stats: 8, guess: 0, karte: 13, verlauf: 11, hundert: 10, quellen: 12, graben: 12, check: 11, list: 11, zuletzt: 9, bewertung: 9, finale: 0 };
+  var DUR = { cover: 6, satz: 8, geschaeft: 10, stats: 8, guess: 0, karte: 13, verlauf: 11, hundert: 10, quellen: 12, graben: 12, check: 11, list: 11, warum: 13, zitat: 8, zuletzt: 9, bewertung: 9, finale: 0 };
   /* Burggraben (Owner 12.12.2026): je Aktie recherchiert, drei Fälle. Feste Arten, damit nichts frei erfunden wird. */
   var GRABEN_FALL = { klar: "Der Burggraben", nische: "Wo sie sich abheben", keiner: "Worauf es ankommt" };
   var GRABEN_ART = { netzwerk: ["users", "Netzwerkeffekt"], wechselkosten: ["lock", "Wechselkosten"], marke: ["star", "Marke"], kosten: ["coin", "Kostenvorteil"], lizenz: ["key", "Lizenz oder Patent"] };
   /* „Zuletzt passiert“: nur wesentliche Ereignisse aus Pflichtmeldungen; ein Eintrag verschwindet nach 183 Tagen von selbst. */
   var ZULETZT_ART = { uebernahme: "building", verkauf: "wallet", chefwechsel: "users", ergebnis: "chart", zulassung: "health", boerse: "down", sonstiges: "cal" };
   var ZULETZT_TAGE = 183;
+  /* „Warum?“ (Owner 23.12.2026): Gründe hinter den jüngsten Zahlen, so wie die Firma sie nennt. Gehört immer zum Datenstand der
+     Datei; ohne neuen Bericht verschwindet die Szene 200 Tage nach dem Periodenende von selbst. */
+  var WARUM_TAGE = 200;
 
   /* ----------------------------------------------------------------- Helfer */
   function isNum(v) { return typeof v === "number" && isFinite(v); }
@@ -138,7 +141,7 @@
   function texts(o, out) {
     if (typeof o === "string") out.push(o);
     else if (Array.isArray(o)) o.forEach(function (x) { texts(x, out); });
-    else if (o && typeof o === "object") Object.keys(o).forEach(function (k) { if (k !== "belege" && k !== "url") texts(o[k], out); });
+    else if (o && typeof o === "object") Object.keys(o).forEach(function (k) { if (k !== "belege" && k !== "url" && k !== "original") texts(o[k], out); });
     return out;
   }
   /** Prüft eine Inhaltsdatei; liefert die Liste der Fehler (leer = gültig). */
@@ -216,6 +219,23 @@
       if (g.begruendung !== undefined) str(g.begruendung, 220, "burggraben.begruendung", 30);
       belegIdx(g.beleg, "burggraben.beleg");
     }
+    if (c.warum !== undefined) {
+      var w0 = c.warum || {}, wz = w0.zitat;
+      if (!c.datenstand || w0.periode !== c.datenstand) e.push("warum.periode: muss dem Datenstand entsprechen (" + (c.datenstand || "fehlt") + "); neuer Bericht = neue Gründe");
+      if (!Array.isArray(w0.punkte) || w0.punkte.length < 1 || w0.punkte.length > 3) e.push("warum.punkte: 1 bis 3");
+      else w0.punkte.forEach(function (x, i) {
+        var p = "warum.punkte[" + i + "]"; icon(x.icon, p + ".icon"); str(x.frage, 48, p + ".frage", 10); str(x.antwort, 150, p + ".antwort", 25); belegIdx(x.beleg, p + ".beleg");
+        if (!/^(Warum|Wieso|Woher|Weshalb) .+\?$/.test(x.frage || "")) e.push(p + ".frage: Frage mit „Warum …?“");
+        if (x.original !== undefined) str(x.original, 420, p + ".original", 15);
+      });
+      if (wz !== undefined) {
+        str(wz && wz.text, 160, "warum.zitat.text", 20); str(wz && wz.sprecher, 40, "warum.zitat.sprecher", 3); str(wz && wz.rolle, 40, "warum.zitat.rolle", 3);
+        if (wz && wz.original !== undefined) str(wz.original, 260, "warum.zitat.original", 20);
+        if (!/^\d{4}-\d{2}-\d{2}$/.test((wz && wz.datum) || "") || wz.datum > (c.stand || "") || wz.datum < (w0.periode || "")) e.push("warum.zitat.datum: Tag der Telefonkonferenz, nach dem Periodenende und nicht nach dem Stand");
+        belegIdx(wz && wz.beleg, "warum.zitat.beleg");
+      }
+    }
+    if (c.warumOffen !== undefined) { str(c.warumOffen, 200, "warumOffen", 20); if (c.warum !== undefined) e.push("warumOffen: nur ohne „warum“"); }
     if (c.zuletzt !== undefined) {
       if (!Array.isArray(c.zuletzt) || c.zuletzt.length < 1 || c.zuletzt.length > 3) e.push("zuletzt: 1 bis 3 Ereignisse");
       else c.zuletzt.forEach(function (z, i) {
@@ -313,6 +333,14 @@
       var rows = [[gp, "box", "nach Herstellkosten"], [oi, "factory", "nach allen Betriebskosten"], [ni, "coin", "unterm Strich"]]
         .filter(function (r) { return isNum(r[0]) && Math.abs(r[0] / rev) <= 1; }).map(function (r) { return { icon: r[1], name: r[2], keep: Math.round(r[0] / rev * 100) }; });
       if (rows.length >= 2) S("hundert", "Was hängen bleibt", { title: "Von 100 $ Umsatz bleiben bei " + short + ":", rows: rows });
+    }
+
+    /* Warum? (recherchiert): Gründe hinter den jüngsten Zahlen und, falls vorhanden, ein Satz aus der Telefonkonferenz */
+    var hd = heute || new Date().toISOString().slice(0, 10), tag = function (x) { return x.slice(8, 10) + "." + x.slice(5, 7) + "." + x.slice(0, 4); };
+    if (c && c.warum && c.warum.periode >= new Date(Date.parse(hd) - WARUM_TAGE * 864e5).toISOString().slice(0, 10)) {
+      var wq = c.warum.zitat;
+      S("warum", "Warum?", { bis: tag(c.warum.periode), items: c.warum.punkte.map(function (x) { return { icon: x.icon, frage: x.frage, antwort: x.antwort }; }) });
+      if (wq) S("zitat", "Aus der Telefonkonferenz", { text: wq.text, sprecher: wq.sprecher, rolle: wq.rolle, datum: tag(wq.datum), uebersetzt: !!wq.original, short: short });
     }
 
     /* Geldquellen (recherchiert) */
@@ -485,6 +513,15 @@
         rows.map(function (k, i) {
           return '<div class="vr-a vr-li vr-li-static" style="--d:' + (0.6 + i * 0.2) + 's">' + circle(k.icon) + "<span><b>" + esc(k.titel) + "</b><span>" + esc(k.text) + "</span></span></div>";
         }).join("");
+    },
+    warum: function (s) {
+      return "<div" + a(0, "vr-kick") + ">Warum? · Zahlen bis " + esc(s.bis) + '</div><p class="vr-a vr-big" style="--d:.1s;font-size:29px">Was hinter den Zahlen steckt</p>' + s.items.map(function (x, i) {
+        return '<div class="vr-a vr-li vr-li-static" style="--d:' + (0.3 + i * 0.25) + 's">' + circle(x.icon, "vr-ic-l") + "<span><b>" + esc(x.frage) + "</b><span>" + esc(x.antwort) + "</span></span></div>";
+      }).join("") + '<p class="vr-xs">Gründe, wie die Firma sie selbst nennt.</p>';
+    },
+    zitat: function (s) {
+      return "<div" + a(0, "vr-kick") + ">Aus der Telefonkonferenz · " + esc(s.datum) + '</div><figure class="vr-a vr-zitat" style="--d:.2s"><blockquote style="font-size:' + sizeBy(s.text.length, [[80, 34], [120, 29], [999, 25]]) + 'px">„' + esc(s.text) + "“</blockquote><figcaption><b>" + esc(s.sprecher) + "</b>" + esc(s.rolle + " von " + s.short) + "</figcaption></figure>" +
+        '<p class="vr-xs">Aussage der Firmenleitung' + (s.uebersetzt ? ", aus dem Englischen übersetzt" : "") + ". Keine Einschätzung von Vision Universe.</p>";
     },
     zuletzt: function (s) {
       return "<div" + a(0, "vr-kick") + '>Zuletzt passiert</div><p class="vr-a vr-big" style="--d:.1s;font-size:31px">Was sich zuletzt getan hat</p>' + s.items.map(function (z, i) {

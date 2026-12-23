@@ -32,6 +32,23 @@ export function grabenFehler(g, umsatz, gewinn) {
   if (g.fall === "klar" && m < 0) return "burggraben: „klar“ bei Verlust im Geschäftsjahr: Beleg prüfen oder burggraben.begruendung angeben";
   return null;
 }
+
+/* „Warum?“ (Owner 23.12.2026): Wer eine Datei ab diesem Stand anfasst, trägt die Gründe hinter den Zahlen des Datenstands ein.
+   Nennt die Firma keine Gründe, steht das in `warumOffen` (ein Satz). Ältere Dateien füllt der Wochenlauf mit dem nächsten Bericht. */
+export const WARUM_AB = "2026-12-26";
+/* Jeder Grund trägt den Wortlaut der Firma (`original`); darin muss ein Wort stehen, das einen Grund nennt. So fällt auf, wenn nur eine
+   Zahl umformuliert oder ein Grund gefolgert wurde. Beträge der Antwort prüft reel-fakten (Liste „offen“). */
+export const GRUNDWORT = /\b(due|driv\w+|drove|primar\w+|reflect\w*|result(ed|ing)|as a result|because|attribut\w+|offset\w*|benefit\w*|impact\w*|thanks|led by|caused?|owing|contribut\w+|relat(ed|es) to|associated with|fuel\w*|stem\w*|help\w*|support(ed|ing))\b|aufgrund|wegen|durch|getrieben|infolge|dank|gestützt|belastet|geprägt|zurückzuführen|beigetragen|trug|resultier/i;
+export function warumFehler(c) {
+  if (c && c.warum && Array.isArray(c.warum.punkte)) {
+    const i = c.warum.punkte.findIndex((x) => !x.original || !GRUNDWORT.test(x.original));
+    if (i >= 0) return "warum.punkte[" + i + "].original: Wortlaut der Firma mit dem Grund fehlt (Skill reel-inhalte 4c)";
+    const f = c.warum.punkte.map((x) => x.frage);
+    if (new Set(f).size !== f.length) return "warum.punkte: Frage doppelt";
+  }
+  if (!c || c.warum || c.warumOffen || String(c.stand || "") < WARUM_AB) return null;
+  return "warum fehlt: Gründe hinter den Zahlen bis " + (c.datenstand || "?") + " eintragen (Skill reel-inhalte 4c) oder warumOffen mit Grund";
+}
 const facts = (d) => {
   const f = d.fundamentals || {}, a = (f.latest && f.latest.annual) || {}, v = (k) => (a[k] && typeof a[k].v === "number" ? a[k].v : null);
   const gj = (f.latest && f.latest.fiscalYear) || null;
@@ -65,6 +82,8 @@ export function check(t) {
   }
   const gf = grabenFehler(c.burggraben, k.umsatz, k.gewinn);
   if (gf) e.push(gf);
+  const wf = warumFehler(c);
+  if (wf) e.push(wf);
   if (c.geldquellen && k.geschaeftsjahr) { const gjF = gjFehler("geldquellen", c.geldquellen.gj, k.geschaeftsjahr); if (gjF) e.push(gjF); }
   /* Faktenprüfung gegen die SEC-Zahlen der Firma (reel-fakten.mjs, Owner 09.12.2026): Widersprüche blockieren. */
   e.push(...pruefe(c, bundle(t)).fehler);

@@ -7,18 +7,52 @@
   "satz": "Apple baut iPhone, Mac, iPad und Uhren und verdient an Diensten wie App Store und iCloud. Seit 1. September 2026 ist John Ternus Chef, Tim Cook Executive Chairman.",
   "karte": "iPhone-Konzern mit Dienste-Geschäft",
   "bausteine": [
-    { "icon": "phone", "name": "iPhone" },
-    { "icon": "chip", "name": "Mac & iPad" },
-    { "icon": "cloud", "name": "Dienste" }
+    {
+      "icon": "phone",
+      "name": "iPhone"
+    },
+    {
+      "icon": "chip",
+      "name": "Mac & iPad"
+    },
+    {
+      "icon": "cloud",
+      "name": "Dienste"
+    }
   ],
   "geldquellen": {
     "gj": 2026,
     "items": [
-      { "name": "iPhone", "icon": "phone", "anteil": 53, "text": "Das wichtigste Produkt: 254,1 Mrd. $ Umsatz im Geschäftsjahr 2026." },
-      { "name": "Dienste", "icon": "cloud", "anteil": 26, "text": "App Store, iCloud, Apple Music, Apple Pay, Werbung und Lizenzen: 123,3 Mrd. $." },
-      { "name": "Mac", "icon": "chip", "anteil": 8, "text": "Laptops und Schreibtischrechner mit eigenen Chips: 37,9 Mrd. $." },
-      { "name": "Wearables & Zubehör", "icon": "clock", "anteil": 7, "text": "Apple Watch, AirPods, Geräte fürs Zuhause und Zubehör: 35,6 Mrd. $." },
-      { "name": "iPad", "icon": "box", "anteil": 6, "text": "Tablets für Freizeit, Schule und Arbeit: 27,9 Mrd. $." }
+      {
+        "name": "iPhone",
+        "icon": "phone",
+        "anteil": 53,
+        "text": "Das wichtigste Produkt: 254,1 Mrd. $ Umsatz im Geschäftsjahr 2026."
+      },
+      {
+        "name": "Dienste",
+        "icon": "cloud",
+        "anteil": 26,
+        "text": "App Store, iCloud, Apple Music, Apple Pay, Werbung und Lizenzen: 123,3 Mrd. $."
+      },
+      {
+        "name": "Mac",
+        "icon": "chip",
+        "anteil": 8,
+        "text": "Laptops und Schreibtischrechner mit eigenen Chips: 37,9 Mrd. $."
+      },
+      {
+        "name": "Wearables & Zubehör",
+        "icon": "clock",
+        "anteil": 7,
+        "text": "Apple Watch, AirPods, Geräte fürs Zuhause und Zubehör: 35,6 Mrd. $."
+      },
+      {
+        "name": "iPad",
+        "icon": "box",
+        "anteil": 6,
+        "text": "Tablets für Freizeit, Schule und Arbeit: 27,9 Mrd. $."
+      }
     ]
   },
   "schaetzfrage": {
@@ -28,39 +62,143 @@
     "text": "123,3 von 478,8 Mrd. $ Umsatz kamen im Geschäftsjahr 2026 aus Diensten, also rund 26 %."
   },
   "staerken": [
-    { "icon": "loop", "titel": "Geräte, die zusammenspielen", "kurz": "87 % der US-Käufer bleiben beim iPhone.", "text": "iPhone, Mac, Uhr und Kopfhörer arbeiten eng zusammen, Fotos und Daten liegen in der iCloud. Im 1. Quartal 2026 kauften laut CIRP 87 % der US-iPhone-Käufer wieder ein iPhone." },
-    { "icon": "cloud", "titel": "Dienste als zweites Standbein", "kurz": "123,3 Mrd. $ Umsatz im Jahr.", "text": "Dienste brachten 2026 mehr Umsatz als Mac, iPad und Wearables zusammen. Sie wuchsen von 109,2 auf 123,3 Mrd. $." },
-    { "icon": "chip", "titel": "Eigene Chips", "kurz": "Hardware und Software aus einer Hand.", "text": "Apple entwirft die Prozessoren für iPhone und Mac selbst. So lassen sich Geräte, Betriebssystem und Dienste genau aufeinander abstimmen." }
+    {
+      "icon": "loop",
+      "titel": "Geräte, die zusammenspielen",
+      "kurz": "87 % der US-Käufer bleiben beim iPhone.",
+      "text": "iPhone, Mac, Uhr und Kopfhörer arbeiten eng zusammen, Fotos und Daten liegen in der iCloud. Im 1. Quartal 2026 kauften laut CIRP 87 % der US-iPhone-Käufer wieder ein iPhone."
+    },
+    {
+      "icon": "cloud",
+      "titel": "Dienste als zweites Standbein",
+      "kurz": "123,3 Mrd. $ Umsatz im Jahr.",
+      "text": "Dienste brachten 2026 mehr Umsatz als Mac, iPad und Wearables zusammen. Sie wuchsen von 109,2 auf 123,3 Mrd. $."
+    },
+    {
+      "icon": "chip",
+      "titel": "Eigene Chips",
+      "kurz": "Hardware und Software aus einer Hand.",
+      "text": "Apple entwirft die Prozessoren für iPhone und Mac selbst. So lassen sich Geräte, Betriebssystem und Dienste genau aufeinander abstimmen."
+    }
   ],
   "risiken": [
-    { "icon": "phone", "titel": "Abhängig vom iPhone", "kurz": "53 % vom Umsatz aus einem Produkt.", "text": "Mehr als die Hälfte des Umsatzes hängt am iPhone. Wechseln Kunden seltener auf ein neues Modell, trifft das den ganzen Konzern." },
-    { "icon": "scale", "titel": "Kartell- und App-Store-Regeln", "kurz": "Behörden prüfen Gebühren und Zugang.", "text": "Das US-Justizministerium hat Apple 2024 wegen seiner Stellung bei Smartphones verklagt, die EU macht Vorgaben für den App Store. Auflagen können das Dienste-Geschäft verändern." },
-    { "icon": "factory", "titel": "Fertigung in Asien", "kurz": "Zölle und Lieferketten als Risiko.", "text": "Die meisten Geräte werden von Auftragsfertigern in Asien gebaut, vor allem in China und Indien. Zölle, Handelsstreit oder Ausfälle können Kosten und Lieferungen treffen." }
+    {
+      "icon": "phone",
+      "titel": "Abhängig vom iPhone",
+      "kurz": "53 % vom Umsatz aus einem Produkt.",
+      "text": "Mehr als die Hälfte des Umsatzes hängt am iPhone. Wechseln Kunden seltener auf ein neues Modell, trifft das den ganzen Konzern."
+    },
+    {
+      "icon": "scale",
+      "titel": "Kartell- und App-Store-Regeln",
+      "kurz": "Behörden prüfen Gebühren und Zugang.",
+      "text": "Das US-Justizministerium hat Apple 2024 wegen seiner Stellung bei Smartphones verklagt, die EU macht Vorgaben für den App Store. Auflagen können das Dienste-Geschäft verändern."
+    },
+    {
+      "icon": "factory",
+      "titel": "Fertigung in Asien",
+      "kurz": "Zölle und Lieferketten als Risiko.",
+      "text": "Die meisten Geräte werden von Auftragsfertigern in Asien gebaut, vor allem in China und Indien. Zölle, Handelsstreit oder Ausfälle können Kosten und Lieferungen treffen."
+    }
   ],
   "quiz": {
     "frage": "Was ist nach dem iPhone Apples zweitgrößte Geldquelle?",
-    "optionen": ["Mac", "Dienste", "iPad"],
+    "optionen": [
+      "Mac",
+      "Dienste",
+      "iPad"
+    ],
     "richtig": 1,
     "text": "Dienste brachten 123,3 Mrd. $, der Mac 37,9 Mrd. $ und das iPad 27,9 Mrd. $."
   },
   "belege": [
-    { "titel": "Apple: Konzernabschluss viertes Quartal Geschäftsjahr 2026 (Umsatz nach Produktgruppen)", "url": "https://www.apple.com/newsroom/pdfs/fy2026q4/FY26_Q4_Consolidated_Financial_Statements.pdf", "abgerufen": "2026-12-06" },
-    { "titel": "Apple Inc.: Form 10-K für das Geschäftsjahr 2026", "url": "https://www.sec.gov/Archives/edgar/data/0000320193/000032019326000026/aapl-20260926.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Apple Newsroom: Tim Cook wird Executive Chairman, John Ternus CEO ab 01.09.2026 (20.04.2026)", "url": "https://www.apple.com/newsroom/2026/04/tim-cook-to-become-apple-executive-chairman-john-ternus-to-become-apple-ceo/", "abgerufen": "2026-12-09" },
-    { "titel": "Apple Inc.: Form 8-K Ergebnisse viertes Quartal Geschäftsjahr 2026 (02.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000024/aapl-20261102.htm", "abgerufen": "2026-12-09" },
-    { "titel": "9to5Mac: Apple reports Q4 2026 earnings", "url": "https://9to5mac.com/2026/11/02/apple-reports-q4-2026-earnings/", "abgerufen": "2026-12-06" },
-    {"titel":"Apple Newsroom: Ergebnisse 1. Quartal 2026, über 2,5 Mrd. aktive Geräte (29.01.2026)","url":"https://www.apple.com/newsroom/2026/01/apple-reports-first-quarter-results/","abgerufen":"2026-12-12"},
-    {"titel":"Counterpoint Research: Weltweite Smartphone-Auslieferungen 2025, Apple 20 %, Samsung 19 %, Xiaomi 13 %","url":"https://counterpointresearch.com/en/insights/global-smartphone-shipments-grew-2-percent-YoY-in-2025.","abgerufen":"2026-12-12"},
-    {"titel":"MacRumors: iPhone-Treuequote 87 % im ersten Quartal 2026 (Erhebung CIRP, 17.07.2026)","url":"https://macrumors.com/2026/07/17/iphone-loyalty-rate-climbs-to-87","abgerufen":"2026-12-12"},
-    {"titel":"RTÉ: Apple führt den Smartphone-Markt 2025 an (Samsung 19 %, Xiaomi 13 %, 12.01.2026)","url":"https://www.rte.ie/news/business/2026/0112/1552622-apple-lead-smartphone-market","abgerufen":"2026-12-12"}
+    {
+      "titel": "Apple: Konzernabschluss viertes Quartal Geschäftsjahr 2026 (Umsatz nach Produktgruppen)",
+      "url": "https://www.apple.com/newsroom/pdfs/fy2026q4/FY26_Q4_Consolidated_Financial_Statements.pdf",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Apple Inc.: Form 10-K für das Geschäftsjahr 2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/0000320193/000032019326000026/aapl-20260926.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Apple Newsroom: Tim Cook wird Executive Chairman, John Ternus CEO ab 01.09.2026 (20.04.2026)",
+      "url": "https://www.apple.com/newsroom/2026/04/tim-cook-to-become-apple-executive-chairman-john-ternus-to-become-apple-ceo/",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Apple Inc.: Form 8-K Ergebnisse viertes Quartal Geschäftsjahr 2026 (02.11.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000024/aapl-20261102.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "9to5Mac: Apple reports Q4 2026 earnings",
+      "url": "https://9to5mac.com/2026/11/02/apple-reports-q4-2026-earnings/",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Apple Newsroom: Ergebnisse 1. Quartal 2026, über 2,5 Mrd. aktive Geräte (29.01.2026)",
+      "url": "https://www.apple.com/newsroom/2026/01/apple-reports-first-quarter-results/",
+      "abgerufen": "2026-12-12"
+    },
+    {
+      "titel": "Counterpoint Research: Weltweite Smartphone-Auslieferungen 2025, Apple 20 %, Samsung 19 %, Xiaomi 13 %",
+      "url": "https://counterpointresearch.com/en/insights/global-smartphone-shipments-grew-2-percent-YoY-in-2025.",
+      "abgerufen": "2026-12-12"
+    },
+    {
+      "titel": "MacRumors: iPhone-Treuequote 87 % im ersten Quartal 2026 (Erhebung CIRP, 17.07.2026)",
+      "url": "https://macrumors.com/2026/07/17/iphone-loyalty-rate-climbs-to-87",
+      "abgerufen": "2026-12-12"
+    },
+    {
+      "titel": "RTÉ: Apple führt den Smartphone-Markt 2025 an (Samsung 19 %, Xiaomi 13 %, 12.01.2026)",
+      "url": "https://www.rte.ie/news/business/2026/0112/1552622-apple-lead-smartphone-market",
+      "abgerufen": "2026-12-12"
+    },
+    {
+      "titel": "Apple: Ergebnisse viertes Quartal Geschäftsjahr 2026 (Pressemitteilung, 02.11.2026)",
+      "url": "https://www.apple.com/newsroom/2026/11/apple-reports-fourth-quarter-results/",
+      "abgerufen": "2026-12-23"
+    },
+    {
+      "titel": "Apple: Jahresbericht Geschäftsjahr 2026 (Form 10-K, Lagebericht)",
+      "url": "https://s2.q4cdn.com/470004039/files/doc_earnings/2026/q4/filing/10K-Q4-2026-as-filed.pdf",
+      "abgerufen": "2026-12-23"
+    },
+    {
+      "titel": "Mitschrift der Apple-Telefonkonferenz vom 02.11.2026 (singjupost)",
+      "url": "https://singjupost.com/apple-aapl-q4-2026-earnings-call-transcript/",
+      "abgerufen": "2026-12-23"
+    },
+    {
+      "titel": "Mitschrift der Apple-Telefonkonferenz vom 02.11.2026 (Webull)",
+      "url": "https://www.webull.com/news/15858006849250304",
+      "abgerufen": "2026-12-23"
+    }
   ],
   "geschaeft": {
     "schritte": [
-      { "icon": "phone", "titel": "Wer zahlt", "text": "Privatleute sowie kleine und mittlere Firmen; rund 60 % des Umsatzes laufen über Händler." },
-      { "icon": "box", "titel": "Wofür", "text": "Geräte (iPhone, Mac, iPad, Uhren) und Dienste wie App Store, iCloud, Werbung und Zahlungen." },
-      { "icon": "loop", "titel": "Wie das Geld fließt", "text": "Geräte: einmal bezahlt. Dienste: laufend. Bei Apps Dritter behält Apple eine Provision." }
+      {
+        "icon": "phone",
+        "titel": "Wer zahlt",
+        "text": "Privatleute sowie kleine und mittlere Firmen; rund 60 % des Umsatzes laufen über Händler."
+      },
+      {
+        "icon": "box",
+        "titel": "Wofür",
+        "text": "Geräte (iPhone, Mac, iPad, Uhren) und Dienste wie App Store, iCloud, Werbung und Zahlungen."
+      },
+      {
+        "icon": "loop",
+        "titel": "Wie das Geld fließt",
+        "text": "Geräte: einmal bezahlt. Dienste: laufend. Bei Apps Dritter behält Apple eine Provision."
+      }
     ],
-    "beleg": [1]
+    "beleg": [
+      1
+    ]
   },
   "burggraben": {
     "fall": "klar",
@@ -91,7 +229,54 @@
       "datum": "2026-11-02",
       "art": "ergebnis",
       "text": "Apple meldet das Geschäftsjahr 2026: 478,8 Mrd. $ Umsatz, davon 123,3 Mrd. $ aus Diensten.",
-      "beleg": [3, 0]
+      "beleg": [
+        3,
+        0
+      ]
     }
-  ]
+  ],
+  "warum": {
+    "periode": "2026-09-26",
+    "punkte": [
+      {
+        "icon": "phone",
+        "frage": "Warum stieg der Umsatz?",
+        "antwort": "Apple nennt starkes Wachstum bei iPhone und Mac: Der Umsatz mit Geräten stieg im vierten Quartal um 12 % auf 82,9 Mrd. $.",
+        "beleg": [
+          11
+        ],
+        "original": "Products revenue was $82.9 billion, up 12% year over year, driven by strong double-digit growth on iPhone and Mac."
+      },
+      {
+        "icon": "pct",
+        "frage": "Warum stieg die Bruttomarge?",
+        "antwort": "Erstattete Zölle brachten rund 1 Prozentpunkt. So wurden es im vierten Quartal 47,9 %, obwohl Speicherchips teurer wurden.",
+        "beleg": [
+          9,
+          11
+        ],
+        "original": "Company gross margin was 47.9 percent, including a favorable impact of approximately 1 percentage point from tariff refunds."
+      },
+      {
+        "icon": "brain",
+        "frage": "Warum kostet die Entwicklung mehr?",
+        "antwort": "Apple nennt Infrastruktur, auch für KI, und mehr Personalkosten: 45,8 Mrd. $ im Geschäftsjahr 2026 nach 34,6 Mrd. $.",
+        "beleg": [
+          10
+        ],
+        "original": "R&D expense increased during 2026 compared to 2025 primarily due to higher infrastructure-related costs, including investments in artificial intelligence, and headcount-related expenses."
+      }
+    ],
+    "zitat": {
+      "text": "Was wir gerade bei den Speicherpreisen sehen, ist beispiellos.",
+      "original": "What we're seeing with memory pricing right now is unprecedented.",
+      "sprecher": "John Ternus",
+      "rolle": "CEO",
+      "datum": "2026-11-02",
+      "beleg": [
+        11,
+        12
+      ]
+    }
+  }
 }

@@ -112,6 +112,8 @@ const md = (p) => {
   L.push("", "## SEC-Kennzahlen (USD)");
   for (const [m, rows] of Object.entries((p.kennzahlen && p.kennzahlen.jahr) || {})) L.push("- " + m + " Jahr: " + rows.map((r) => "GJ" + r.gj + " (bis " + r.ende + ") " + z(r.wert)).join(" · "));
   for (const [m, rows] of Object.entries((p.kennzahlen && p.kennzahlen.quartale) || {})) L.push("- " + m + " Quartale: " + rows.map((r) => r.gj + r.q + " (bis " + r.ende + ") " + z(r.wert)).join(" · "));
+  const w = p.inhalt.warum;
+  L.push("", "## Warum?", w ? "vorhanden zu " + w.periode + "; mit neuem Datenstand die Gründe neu schreiben (Skill 4c)" : p.inhalt.warumOffen ? "offen: " + p.inhalt.warumOffen : "fehlt: Gründe hinter den jüngsten Zahlen eintragen (Skill 4c)");
   L.push("", "## Prüfung", ...p.pruefung.fehler.map((x) => "- FEHLER " + x), ...p.pruefung.offen.map((x) => "- offen (Beleg nötig oder ersetzen) " + x), "", "## Inhalt", "```json", JSON.stringify(p.inhalt), "```");
   return L.join("\n");
 };

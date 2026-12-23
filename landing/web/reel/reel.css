@@ -158,6 +158,11 @@ html.vr-lock{overflow:hidden}
 .vr-arten{display:flex;flex-wrap:wrap;gap:8px}
 .vr-arten .vr-chip{display:inline-flex;align-items:center;gap:6px}
 .vr .vr-li-static{cursor:default}
+/* Warum? (Owner 23.12.2026): Satz aus der Telefonkonferenz */
+.vr-zitat{margin:0;display:flex;flex-direction:column;gap:20px}
+.vr-zitat blockquote{margin:0;font-weight:900;letter-spacing:-.035em;line-height:1.12}
+.vr-zitat figcaption{background:var(--tile);border-radius:22px;padding:13px 16px;font-size:14px}
+.vr-zitat figcaption b{display:block;font-weight:900;font-size:18px;letter-spacing:-.02em}
 
 /* Abschluss: Frage und Firmenkarte */
 .vr .vr-opt{min-height:72px;border-radius:26px;padding:0 16px;display:flex;align-items:center;gap:14px;font-weight:900;font-size:19px;background:var(--tile);width:100%}
@@ -224,3 +229,13 @@ html.vr-lock{overflow:hidden}
 @media (min-width:640px){.ak-rx-hook{font-size:28px}.ak-rx-tiles{transform:scale(1.15);transform-origin:top right}}
 @media(prefers-reduced-motion:reduce){.ak-rx-play::before{animation:none}}
 html[data-theme=light] .vsk .ak-rx{background:radial-gradient(120% 90% at 100% 0%,rgb(200 245 49/.4),rgb(200 245 49/0) 60%),#0f0f12}
+
+/* Zeile „Warum …?“ auf der Aktienseite (Owner 23.12.2026): öffnet das Reel direkt in der Szene */
+.ak .ak-warum{grid-column:1/-1;display:flex;align-items:center;gap:12px;width:100%;min-height:58px;border:0;border-radius:20px;padding:9px 16px 9px 10px;cursor:pointer;text-align:left;font:inherit;background:#c8f531;color:#000}
+.ak-warum-ic{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#000;color:#c8f531}
+.ak-warum-t{flex:1;min-width:0}
+.ak-warum-t b{display:block;font-weight:900;font-size:16px;line-height:1.2;letter-spacing:-.02em}
+.ak-warum-t small{display:block;font-size:12.5px;margin-top:2px}
+.ak-warum>span:last-child{font-size:24px;font-weight:900;line-height:1}
+.ak .ak-an-hw .ak-warum{margin-top:10px}
+.ak .ak-warum:focus-visible{outline:3px solid #000;outline-offset:-6px}

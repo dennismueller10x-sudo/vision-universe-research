@@ -1,0 +1,64 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { paragraphs, mdna, sentences, topicOf, score, pick, verbatim, deepLink } from "../statements.mjs";
+import { latestFilings, exhibits, assemble, folder } from "../build-statements.mjs";
+import { summarize, shape } from "../../firecrawl/fiscal-transcript-probe.mjs";
+
+const REPORT = `<html><head><title>x</title></head><body><ix:header>versteckt due to 5%</ix:header>
+<div>Item 2. Management’s Discussion and Analysis</div><div>12</div><div>Item 3. Quantitative</div>
+<div><span>Item 2. </span><span>Management&#8217;s Discussion and Analysis of Financial Condition</span></div>
+<p>Gross margin increased to 74.8% for the third quarter compared to 73.4% a year ago, due to improved mix from new products. Our results may differ.</p>
+<table><tr><td>Revenue</td><td>115,800</td></tr></table>
+<p>Data Center revenue increased 110% from a year ago, driven by U.S. demand for new systems.</p>
+<p>Margins could decrease 5% as a result of events we cannot predict.</p>
+<div>Item 3. Quantitative and Qualitative Disclosures</div><p>Interest increased 9% due to rates outside the discussion.</p></body></html>`;
+
+test("Lagebericht: Inhaltsverzeichnis zaehlt nicht, das naechste Item beendet ihn", () => {
+  const body = mdna(paragraphs(REPORT));
+  assert.ok(body.some((p) => p.startsWith("Gross margin increased")));
+  assert.ok(!body.some((p) => p.includes("outside the discussion") || p.includes("versteckt")));
+});
+test("nur begruendende Saetze, woertlich, keine Moeglichkeitsform", () => {
+  const paras = paragraphs(REPORT), got = pick(mdna(paras));
+  assert.deepEqual(got.map((s) => s.topic).sort(), ["margin", "revenue"]);
+  for (const s of got) assert.ok(verbatim(s.text, paras));
+  assert.equal(verbatim("Gross margin increased to 75.8%", paras), false);
+});
+test("Satztrennung haelt Abkuerzungen zusammen; Thema folgt dem Satzanfang", () => {
+  assert.equal(sentences("Sales in the U.S. increased 5% due to price. Costs fell.").length, 2);
+  assert.equal(topicOf("Gross margin increased 2% due to higher revenue."), "margin");
+  assert.equal(topicOf("Revenue is expected to be $130 billion, driven by demand."), "outlook");
+  assert.equal(score("This statement contains forward-looking revenue growth of 5% due to demand."), 0);
+});
+test("Fast-Doppel erscheinen einmal, je Thema gilt eine Obergrenze", () => {
+  const a = "Revenue increased 10% from a year ago, driven by strong demand for our cloud services.";
+  assert.equal(pick([a, a.replace("strong", "very strong")]).length, 1);
+  const many = ["Europe software licences", "Asian hardware shops", "advertising clicks", "pharmacy visits", "airline tickets"].map((x, i) => `Revenue rose ${i + 3}%, led by ${x}.`);
+  assert.ok(pick(many, { perTopic: 2 }).length <= 2);
+});
+test("Einreichungen: juengster Bericht, Ergebnismeldung nur mit Item 2.02, Anlagen EX-99", () => {
+  const recent = { form: ["8-K", "10-Q", "8-K", "10-K"], filingDate: ["2026-12-10", "2026-12-09", "2026-11-17", "2026-02-20"], reportDate: ["", "2026-10-25", "2026-11-17", "2026-01-25"],
+    accessionNumber: ["a", "b-1-2", "c", "d"], primaryDocument: ["1", "2", "3", "4"], items: ["5.02", "", "2.02,9.01", ""] };
+  const f = latestFilings({ filings: { recent } });
+  assert.equal(f.report.form + f.report.accession, "10-Qb-1-2"); assert.equal(f.release.accession, "c");
+  assert.equal(folder("0001045810", "1-2-3"), "https://www.sec.gov/Archives/edgar/data/1045810/123/");
+  assert.deepEqual(exhibits('<tr><td>2</td><td><a href="/x/pr.htm">pr.htm</a></td><td>EX-99.1</td></tr><tr><td><a href="/x/y.htm">y</a></td><td>8-K</td></tr>'), [{ type: "EX-99.1", file: "pr.htm" }]);
+});
+test("Ergebnis: jede Aussage hat Dokument und Link auf die Stelle", () => {
+  const r = assemble({ ticker: "T", cik: "1", name: "T", docs: [{ kind: "report", form: "10-Q", period: "p", filed: "f", url: "https://x/y.htm", html: REPORT }] });
+  assert.equal(r.statements.length, 2);
+  for (const s of r.statements) { assert.ok(r.docs[s.doc]); assert.match(s.url, /^https:\/\/x\/y\.htm#:~:text=/); }
+  assert.ok(deepLink("u", "a-b c").endsWith("a%2Db%20c"));
+});
+test("Mitschrift-Stichprobe gibt weder Wortlaut noch Namen aus", () => {
+  const body = { speakers: [{ speaker: 1, name: "Erika Beispiel", speakerType: "management" }, { speaker: 2, name: "Max Frage", speakerType: "analyst" }],
+    transcript: { paragraphs: [{ speaker: 1, text: "Gross margin was 74.9% and exceeded our guidance due to better product mix." }, { speaker: 2, text: "Revenue grew 20% due to strong demand, can you explain that for us?" }] } };
+  const s = summarize(body), out = JSON.stringify(s);
+  assert.equal(s.statements, 1); assert.deepEqual(s.topics, { margin: 1 });
+  assert.ok(!/Erika|Max|74\.9|product mix/.test(out)); assert.match(shape({ "Erika Beispiel": 1 }), /<id>/);
+});
+test("Margen- und Umsatz-Ausblick stehen nebeneinander; P&L. beendet einen Satz", () => {
+  const got = pick(["We expect revenue to grow approximately 75% year-over-year next fiscal year.", "Total revenue is expected to be $130 billion, plus or minus 3 percent.", "Gross margins are expected to be between 71% and 72% in the fourth quarter."], { perTopic: 2 });
+  assert.ok(got.some((s) => /71%/.test(s.text)) && got.some((s) => /revenue/i.test(s.text)));
+  assert.equal(sentences("Now the rest of the P&L. Gross margins were 74.8%.").length, 2);
+});
