@@ -664,7 +664,9 @@
       '<div class="ew-periods" role="group" aria-label="Zeitraum">' + PERIODS.filter(function (p) { return isNum(r.p && r.p[p[0]]); }).map(function (p) { return '<button type="button" data-p="' + p[0] + '" aria-pressed="' + (p[0] === period) + '">' + p[1] + '</button>'; }).join("") + '</div>' +
       '<div class="ew-hero__act"><a class="ew-btn" href="#/etfs/vergleich?i=' + esc(r.i) + '">Vergleichen</a><button type="button" class="ew-rnd" id="ew-merk" aria-pressed="' + merk + '" aria-label="Merken">' + (U ? U.glyph("heart", 18) : "♥") + '</button><a class="ew-rnd" href="#/etfs/mix?add=' + esc(r.i) + '" aria-label="Zu Mein Mix hinzufügen">+</a></div></div></section>';
     var kpis = '<div class="ew-stats ew-stats--4">' + stat(ter(r.t), "Kosten pro Jahr (TER)") + stat(isNum(r.s) ? r.s + " von 7" : "–", r.sEst ? (r.sEst === "klasse" ? "Risikoklasse (Schwesterklasse)" : "Risikoklasse (berechnet)") : "Risikoklasse") + stat(vol(r.v), "Fondsvolumen") + stat(isNum(r.hn) ? nf(r.hn) : "–", "Positionen") + '</div>';
-    var html = hero + glance(r, d, A, H, L) + variants(r, L) + cheaperAlt(r, L) + avdBlock(r) +
+    /* ETF-Reel (Owner 23.12.2026): gleicher Player wie bei Aktien, Szenen aus vorsorge/ui/etf-reel.js. */
+    var ER = globalThis.VUEtfReel, reel = ER && globalThis.VUReel ? ER.compose(r, d, sib, L.rows) : null;
+    var html = hero + (reel ? ER.teaser(reel) : "") + glance(r, d, A, H, L) + variants(r, L) + cheaperAlt(r, L) + avdBlock(r) +
       '<details class="ew-more ew-more--pro"><summary>Ausführlich: Quant, alle Positionen, Länder, Kosten und Risiko im Detail</summary>' + kpis + quantBlock(r, A, F) + valBlock(A) + holdBlock(r, H, A, F) + mixBlock(A) + costBlock(r, d) + riskBlock(r, d) + tradeBlock(r) + '</details>';
     root.querySelector(".ew").innerHTML = html;
     function drawChart() {
@@ -682,6 +684,16 @@
     });
     root.querySelector("#ew-merk").addEventListener("click", function () { var on = W.toggleMerk(r.i); this.setAttribute("aria-pressed", on); });
     root.addEventListener("click", function (ev) { var b = ev.target.closest("[data-allpos]"); if (b) allPositions(r, H, F); });
+    var openReel = function () {
+      if (!reel) return;
+      if (location.hash.slice(-5) !== "/reel") history.replaceState(history.state, "", location.pathname + location.search + "#/etf/" + r.i + "/reel");
+      globalThis.VUReel.open(reel, { onClose: function () {
+        history.replaceState(history.state, "", location.pathname + location.search + "#/etf/" + r.i);
+        var slot = root.querySelector(".er-slot"); if (slot) slot.outerHTML = globalThis.VUEtfReel.teaser(reel);
+      } });
+    };
+    root.addEventListener("click", function (ev) { if (ev.target.closest("[data-er-reel]")) openReel(); });
+    if (reel && /\/reel$/.test(location.hash)) openReel();
     var dm = DM_BASE.concat([["Stand", esc("Anbieterdaten " + (d.pstand || "–") + ", Bestände " + (A && A.hstand || "–") + ", Register ESMA " + (L.meta.esmaStand || "–"))]]);
     if (d.hsrc) dm.push(["Bestände", esc(d.hart === "index" ? "Der ETF bildet den Index per Swap nach; sein Trägerkorb sagt über den Index wenig. Gezeigt werden die Indexbestände des größten physischen ETF desselben Index (" + d.hsrc + ")." : d.hart === "indexnah" ? "Der Anbieter stellt keine frei abrufbare Positionsliste bereit. Gezeigt werden die Bestände des größten physischen ETF auf denselben Index (" + d.hsrc + "); die Gewichte dieses ETF können leicht abweichen." : "Von der Schwester-Anteilsklasse " + d.hsrc + " desselben Fonds übernommen.")]);
     VS.dm(dm, L.meta.generatedAt);
