@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import {navigate} from '../../quality/browser-navigation.mjs';
+import { mountAaplFormation } from "./fixtures/aapl-formation/mount.mjs";
 /* =========================================================================
    VISION UNIVERSE TECHNICAL — browser-qa.mjs
    BROWSER-PRUEFUNG DER PRODUKTWELT /technical/ (Chromium, 360, 390 und 1280 px,
@@ -421,22 +422,30 @@ async function main() {
     });
 
     await check(key + " Formationsfokus", async () => {
-      await navigate(page,base + "#/chart/AAPL/signale");
-      await page.waitForSelector(".tc-history", { timeout: 45000 });
-      assert(await page.locator(".tc-detail dt", { hasText: "Historisch" }).count() >= 1, "Evidenzzeile in der Befundkarte fehlt");
-      const href = await page.locator(".tc-detail a[href*='/studio?f=']").first().getAttribute("href");
-      assert(href, "kein Fokus-Link in den Befundkarten");
-      await navigate(page,base + href);
-      await page.waitForSelector(".tc-focus b", { timeout: 45000 });
-      await page.waitForSelector(".tc-chart svg");
-      /* Das Fenster beginnt am ersten Formationspunkt, also liegt der Erkennungstag darin. */
-      assert(await page.locator(".tc-chart text.tc-badge-text", { hasText: "Erkannt" }).count() === 1, "Erkennungsmarke im Fokus fehlt");
-      const overlap = await page.evaluate(() => {
-        const r = [...document.querySelectorAll(".tc-chart rect.tc-badge")].map((e) => e.getBBox());
-        return r.some((a, i) => r.some((b, j) => j > i && a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height));
-      });
-      assert(!overlap, "Beschriftungen im Chart ueberdecken sich");
-      await clean("Formationsfokus");
+      /* Eingefrorene Vorlage statt Live-Stand (fixtures/aapl-formation/README.md): Ob AAPL heute eine Formation hat, entscheidet der
+         Markt; die Pruefung braucht eine. Die Vorlage gilt nur in dieser Pruefung. Frisches Dokument, damit der Instrument-Cache
+         der App (fetchGz) keinen Live-Stand aus einer frueheren Ansicht liefert. */
+      const fixture = await mountAaplFormation(page);
+      try {
+        await page.goto("about:blank");
+        await navigate(page,base + "#/chart/" + fixture.ticker + "/signale");
+        await page.waitForSelector(".tc-history", { timeout: 45000 });
+        assert(await page.locator("details.tc-signal").count() >= 1, "Vorlage zeigt keine Formation (Befundkarte mit Regeln fehlt)");
+        assert(await page.locator(".tc-detail dt", { hasText: "Historisch" }).count() >= 1, "Evidenzzeile in der Befundkarte fehlt");
+        const href = await page.locator(".tc-detail a[href*='/studio?f=']").first().getAttribute("href");
+        assert(href, "kein Fokus-Link in den Befundkarten");
+        await navigate(page,base + href);
+        await page.waitForSelector(".tc-focus b", { timeout: 45000 });
+        await page.waitForSelector(".tc-chart svg");
+        /* Das Fenster beginnt am ersten Formationspunkt, also liegt der Erkennungstag darin. */
+        assert(await page.locator(".tc-chart text.tc-badge-text", { hasText: "Erkannt" }).count() === 1, "Erkennungsmarke im Fokus fehlt");
+        const overlap = await page.evaluate(() => {
+          const r = [...document.querySelectorAll(".tc-chart rect.tc-badge")].map((e) => e.getBBox());
+          return r.some((a, i) => r.some((b, j) => j > i && a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height));
+        });
+        assert(!overlap, "Beschriftungen im Chart ueberdecken sich");
+        await clean("Formationsfokus");
+      } finally { await fixture.unmount(); await page.goto("about:blank"); /* folgende Pruefungen wieder mit Live-Stand */ }
     });
 
     await check(key + " Signale", async () => {
