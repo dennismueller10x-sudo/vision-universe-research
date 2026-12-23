@@ -519,12 +519,12 @@
           q.optionen.map(function (o, i) { return '<button type="button" class="vr-a vr-opt" data-vr="pick:' + i + '" style="--d:' + (0.25 + i * 0.15) + 's"><span class="vr-ic">' + "ABC".charAt(i) + "</span>" + esc(o) + "</button>"; }).join("");
       var right = q && st.answer === q.richtig, c = s.card, pts = score(st, reel), got = st.card || { nr: 1, punkte: pts };
       return (q ? '<p class="vr-a vr-big" style="--d:0s;font-size:22px">' + (right ? "Richtig, +20 Punkte! " : "Nicht ganz. ") + esc(q.text) + "</p>" : "") +
-        '<div class="vr-card"><div class="vr-burst">' + svg("star", 72) + '</div><div class="vr-kick">Firmenkarte · Nr. ' + got.nr + ' deiner Sammlung</div><div class="vr-card-t" style="font-size:' + sizeBy(c.title.length, [[8, 58], [12, 44], [99, 34]]) + 'px">' + esc(c.title) + "</div>" +
+        '<div class="vr-card"><div class="vr-burst">' + svg("star", 72) + '</div><div class="vr-kick">' + esc(reel.kartenName || "Firmenkarte") + ' · Nr. ' + got.nr + ' deiner Sammlung</div><div class="vr-card-t" style="font-size:' + sizeBy(c.title.length, [[8, 58], [12, 44], [99, 34]]) + 'px">' + esc(c.title) + "</div>" +
         (c.sub ? '<div class="vr-card-s">' + esc(c.sub) + "</div>" : "") +
         '<div class="vr-card-f"><div><b>' + pts + "</b><span>Punkte</span></div><div><b>" + Object.keys(st.seen).length + "/" + reel.scenes.length + "</b><span>Szenen</span></div>" + (c.fact ? "<div><b>" + esc(c.fact.wert) + "</b><span>" + esc(c.fact.label) + "</span></div>" : "") + "</div></div>" +
         '<button type="button" class="vr-a vr-btn vr-btn-fg" data-vr="restart" style="--d:1s">Reel noch einmal ansehen</button>' +
         /* Owner 09.12.2026: kein Quellen-Knopf mehr am Ende; der Pflichthinweis bleibt als eine Zeile. */
-        '<p class="vr-a vr-sm vr-fine" style="--d:1.1s">Zahlen aus Pflichtmeldungen an die US-Börsenaufsicht (SEC)' + (reel.fy ? ", Geschäftsjahr " + reel.fy : "") + ". Beschreibung des Unternehmens, keine Anlageberatung und keine Empfehlung.</p>";
+        '<p class="vr-a vr-sm vr-fine" style="--d:1.1s">' + (reel.fine ? esc(reel.fine) : "Zahlen aus Pflichtmeldungen an die US-Börsenaufsicht (SEC)" + (reel.fy ? ", Geschäftsjahr " + reel.fy : "") + ". Beschreibung des Unternehmens, keine Anlageberatung und keine Empfehlung.") + "</p>";
     }
   };
   function guessVerdict(g, a) {
@@ -546,7 +546,7 @@
     var el = doc.createElement("div"), prevFocus = doc.activeElement, flip = null;
     el.className = "vr"; el.tabIndex = -1; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "Reel: " + reel.name);
     el.innerHTML = '<div class="vr-stage" data-theme="dark"><button type="button" class="vr-zone vr-zone-l" data-vr="prev" aria-label="Vorherige Szene"></button><button type="button" class="vr-zone vr-zone-r" data-vr="next" aria-label="Nächste Szene"></button>' +
-      '<div class="vr-top"><div class="vr-prog">' + reel.scenes.map(function () { return "<i><b></b></i>"; }).join("") + '</div><div class="vr-head"><span class="vr-logo">' + esc(reel.ticker.slice(0, 5)) + '</span><div class="vr-id"><b>' + esc(reel.short) + '</b><span id="vr-scene"></span></div>' +
+      '<div class="vr-top"><div class="vr-prog">' + reel.scenes.map(function () { return "<i><b></b></i>"; }).join("") + '</div><div class="vr-head"><span class="vr-logo">' + esc(reel.logo || reel.ticker.slice(0, 5)) + '</span><div class="vr-id"><b>' + esc(reel.short) + '</b><span id="vr-scene"></span></div>' +
       '<button type="button" class="vr-rnd" data-vr="pause" id="vr-pause" aria-label="Pausieren"></button><button type="button" class="vr-rnd" data-vr="close" aria-label="Reel schließen">' + X + "</button></div></div>" +
       '<div class="vr-body" id="vr-body"></div><div class="vr-foot"><b id="vr-hint"></b></div></div>';
     var stage = el.firstChild, body = el.querySelector("#vr-body"), bars = el.querySelectorAll(".vr-prog i");
@@ -661,5 +661,6 @@
     return { close: close, el: el };
   }
 
-  return { SCHEMA: SCHEMA, ICONS: ICONS, compose: compose, validateContent: validateContent, open: open, cardOf: cardOf, shortName: shortName, usd: usd, svg: svg };
+  /* RENDER: weitere Szenenarten (ETF-Reel, vorsorge/ui/etf-reel.js) haengen sich hier an. */
+  return { SCHEMA: SCHEMA, ICONS: ICONS, RENDER: RENDER, BANNED: BANNED, compose: compose, validateContent: validateContent, open: open, cardOf: cardOf, shortName: shortName, usd: usd, svg: svg };
 });

@@ -20,7 +20,7 @@
   "use strict";
 
   var MON = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
-  var DUR = { cover: 6, weg: 12, jahre: 11, sparplan: 11, guess: 0, hundert: 11, welt: 12, list: 12, kgv: 9, finale: 0 };
+  var DUR = { cover: 6, weg: 12, jahre: 11, kosten: 10, risiko: 10, sparplan: 11, guess: 0, hundert: 11, welt: 12, list: 12, kgv: 9, finale: 0 };
   var LAND_KURZ = { "Vereinigte Staaten": "USA", "Vereinigtes Königreich": "Großbritannien" };
 
   function isNum(v) { return typeof v === "number" && isFinite(v); }
@@ -46,7 +46,7 @@
 
   /** Weg der Wertreihe: Tiefpunkt (groesster Rueckgang vom Hoch) und wie lange es bis zum alten Hoch dauerte. */
   function weg(serie) {
-    var w = serie && serie.w; if (!w || w.length < 104) return null;
+    var w = serie && serie.w; if (!w || w.length < 26) return null;
     var t0 = Date.parse(serie.von), t1 = Date.parse(serie.bis), step = (t1 - t0) / (w.length - 1);
     var peak = 0, best = { dd: 0 }, i;
     for (i = 1; i < w.length; i++) { if (w[i] > w[peak]) peak = i; var dd = w[i] / w[peak] - 1; if (dd < best.dd) best = { dd: dd, peak: peak, tief: i }; }
@@ -60,7 +60,7 @@
   }
   /** Sparplan: am ersten Kurs jedes Monats 100 €. */
   function sparplan(serie, rate) {
-    var w = serie && serie.w; if (!w || w.length < 104) return null;
+    var w = serie && serie.w; if (!w || w.length < 52) return null;
     var t0 = Date.parse(serie.von), step = (Date.parse(serie.bis) - t0) / (w.length - 1), anteile = 0, ein = 0, mon = -1;
     for (var i = 0; i < w.length; i++) { var d = new Date(t0 + i * step), m = d.getUTCFullYear() * 12 + d.getUTCMonth(); if (m !== mon) { mon = m; anteile += rate / w[i]; ein += rate; } }
     return { rate: rate, ein: ein, wert: anteile * w[w.length - 1], monate: ein / rate, ab: t0 };
@@ -104,16 +104,16 @@
     }
 
     /* Der Sparplan zum Nachrechnen */
-    if (sp && sp.monate >= 24) S("sparplan", "Der Sparplan", { sp: sp });
+    if (sp && sp.monate >= 12) S("sparplan", "Der Sparplan", { sp: sp });
 
     /* Schätz mal: Anteil der zehn größten Firmen */
-    var namen = H ? H.slice(0, 3).map(function (h) { return firma(h[0]); }) : [];
-    if (isNum(top10) && top10 >= 3 && top10 <= 97 && r.kl === "Aktien")
-      S("guess", "Schätz mal", { frage: "Wie viel Prozent deines Geldes stecken in den 10 größten Firmen dieses ETF?", antwort: Math.round(top10), anzeige: num(top10, 1), einheit: "%",
+    var namen = H ? H.slice(0, 3).map(function (h) { return firma(h[0]); }) : [], aktien = r.kl === "Aktien";
+    if (isNum(top10) && top10 >= 3 && top10 <= 97 && isNum(r.hn) && r.hn > 10)
+      S("guess", "Schätz mal", { frage: "Wie viel Prozent deines Geldes stecken in den 10 größten " + (aktien ? "Firmen" : "Positionen") + " dieses ETF?", antwort: Math.round(top10), anzeige: num(top10, 1), einheit: "%",
         text: (namen.length ? "Ganz vorne: " + namen.join(", ") + ". " : "") + (isNum(r.hn) ? "Insgesamt hält der ETF " + num(r.hn) + " Positionen." : "") });
 
     /* Von 100 € landen bei */
-    if (H && H.length >= 5 && r.kl === "Aktien") {
+    if (H && H.length >= 5 && H[0][1] > 0 && H[0][1] <= 10000 && (aktien || r.kl === "Immobilien" || H.length >= 10)) {
       var top = H.slice(0, 5).map(function (h) { return { name: firma(h[0]), eur: h[1] / 100 }; });
       S("hundert", "Wohin 100 € fließen", { title: "Von 100 € landen bei", rows: top, rest: isNum(r.hn) && r.hn > 5 ? r.hn - 5 : null });
     }
@@ -125,6 +125,17 @@
       if (se.length >= 2) tracks.push({ label: "Branchen", rows: se.slice(0, 6).map(function (x) { return { name: x[0], pct: x[1] }; }) });
       var t0 = tracks[0].rows[0];
       S("welt", "Die Welt im ETF", { tracks: tracks, title: t0.pct >= 50 ? "Mehr als die Hälfte steckt in " + t0.name : t0.name + " vorne mit " + pct(t0.pct, 0) });
+    }
+
+    /* Was der ETF kostet: 10.000 € gegen die Mitte derselben Anlageklasse */
+    if (isNum(r.t) && r.t >= 0) {
+      var tk = (rows || []).filter(function (x) { return x.vz === 1 && x.kl === r.kl && isNum(x.t); }).map(function (x) { return x.t; }).sort(function (a, b) { return a - b; });
+      S("kosten", "Die Kosten", { t: r.t, median: tk.length >= 20 ? tk[Math.floor(tk.length / 2)] : null, min: tk.length >= 20 ? tk[0] : null, kl: r.kl });
+    }
+    /* Die Risikoklasse 1 bis 7 */
+    if (isNum(r.s) && r.s >= 1 && r.s <= 7) {
+      var sk = (rows || []).filter(function (x) { return x.vz === 1 && x.kl === r.kl && isNum(x.s); }), gleich = sk.filter(function (x) { return x.s === r.s; }).length;
+      S("risiko", "Das Risiko", { s: r.s, est: !!r.sEst, anteil: sk.length >= 20 ? Math.round(gleich / sk.length * 100) : null, kl: r.kl });
     }
 
     /* Was man wissen sollte (aus den Daten, ohne Wertung) */
@@ -141,13 +152,18 @@
     }
     if (r.ev) gw.push({ icon: r.ev === "A" ? "wallet" : "loop", titel: r.ev === "A" ? "Schüttet aus" : "Legt Erträge wieder an", kurz: r.ev === "A" ? "Dividenden landen auf deinem Konto." : "Dividenden arbeiten im ETF weiter.", text: r.ev === "A" ? "Die Erträge werden regelmäßig an dich ausgezahlt." : "Die Erträge fließen automatisch zurück in den Fonds, du musst nichts tun." });
     if (/swap|synth/i.test(r.rp || "")) gw.push({ icon: "loop", titel: "Bildet per Swap nach", kurz: "Der Fonds hält nicht die Indexaktien.", text: "Ein Tauschgeschäft mit einer Bank liefert die Wertentwicklung des Index; der Fonds selbst hält einen anderen Aktienkorb." });
+    if (isNum(r.v) && r.v >= 1000) gw.push({ icon: "bank", titel: "Fondsgröße " + (r.v >= 1000 ? num(r.v / 1000, 1) + " Mrd. €" : num(r.v) + " Mio. €"), kurz: "Viel Geld ist schon investiert.", text: "Große Fonds werden selten geschlossen und lassen sich meist günstig handeln." });
+    else if (isNum(r.v) && r.v < 100) gw.push({ icon: "bank", titel: "Fondsgröße " + num(r.v) + " Mio. €", kurz: "Ein eher kleiner Fonds.", text: "Kleine Fonds werden häufiger geschlossen oder mit anderen zusammengelegt. Dein Geld bleibt dabei erhalten, du bekommst aber Anteile eines anderen Fonds oder den Gegenwert ausgezahlt." });
+    if (r.au && /^\d{4}/.test(r.au)) { var alt = new Date().getUTCFullYear() - Number(String(r.au).slice(0, 4)); gw.push({ icon: "cal", titel: alt >= 1 ? "Seit " + alt + " Jahren am Markt" : "Erst seit kurzem am Markt", kurz: "Aufgelegt " + String(r.au).slice(0, 4) + ".", text: alt >= 5 ? "Der ETF hat schon mehrere Börsenphasen erlebt." : "Für junge ETFs gibt es noch wenig Kursgeschichte." }); }
+    if (r.w && r.w !== "EUR") gw.push({ icon: "dollar", titel: "Fondswährung " + r.w, kurz: "Gerechnet wird nicht in Euro.", text: "Ob der Fonds in " + r.w + " oder Euro rechnet, ändert dein Wechselkursrisiko nicht; entscheidend ist, in welchen Währungen die Wertpapiere im Fonds notieren." });
+    if (/physisch/i.test(r.rp || "") && aktien) gw.push({ icon: "box", titel: "Hält die Wertpapiere selbst", kurz: "Physische Nachbildung.", text: "Der Fonds kauft die Wertpapiere des Index tatsächlich und hält sie für dich." });
     if (gw.length >= 3) S("list", "Gut zu wissen", { kicker: "Gut zu wissen", title: "Was man nicht auf den ersten Blick sieht", items: gw.slice(0, 5) });
 
     /* KGV des ETF neben der Mitte aller Aktien-ETFs */
     var kg = (rows || []).filter(function (x) { return x.vz === 1 && x.kl === "Aktien" && isNum(x.kgv) && x.kgv > 0 && x.kgv < 200; }).map(function (x) { return x.kgv; }).sort(function (a, b) { return a - b; });
     if (isNum(r.kgv) && r.kgv > 0 && r.kgv < 200 && kg.length >= 50) S("kgv", "Die Bewertung", { kgv: r.kgv, median: kg[Math.floor(kg.length / 2)] });
 
-    if (mid.length < 3) return null;
+    if (mid.length < 2) return null;
 
     /* Quiz: Welches Land hat den größten Anteil? (sonst: Kosten) */
     var quiz = null, h = hash(r.i), order = [[0, 1, 2], [1, 0, 2], [1, 2, 0]][h % 3];
@@ -202,6 +218,24 @@
         '<div class="vr-a vr-row2" style="--d:1.3s"><div><div class="vr-num" style="font-size:30px">+' + esc(pct(s.best.r, 0)) + '</div><div class="vr-sub">bestes Jahr, ' + s.best.y + "</div></div>" +
         '<div style="text-align:right"><div class="vr-num" style="font-size:30px">' + (s.worst.r < 0 ? "−" : "+") + esc(pct(Math.abs(s.worst.r), 0)) + '</div><div class="vr-sub">schwächstes Jahr, ' + s.worst.y + "</div></div></div>" +
         (s.lauf ? '<p class="vr-xs">* laufendes Jahr bis heute.</p>' : "");
+    },
+    kosten: function (s) {
+      var e = s.t * 100, max = Math.max(s.t, s.median || 0) || 1, row = function (label, v, me, d) {
+        return '<div class="vr-a" style="--d:' + d + 's"><div class="vr-keep"><span>' + esc(label) + '</span><b class="vr-num">' + esc(eur(v * 100)) + '</b></div><div class="vr-meter' + (me ? "" : " is-dim") + '"><i style="width:' + Math.max(3, Math.round(v / max * 100)) + "%;animation-delay:" + (d + 0.2) + 's"></i></div></div>';
+      };
+      return "<div" + a(0, "vr-kick") + ">Die Kosten</div>" +
+        '<p class="vr-a vr-big" style="--d:.1s;font-size:30px">Bei 10.000 € zahlst du <span class="er-hl">' + esc(eur(e)) + "</span> im Jahr</p>" +
+        row("Dieser ETF (" + pct(s.t, 2) + ")", s.t, true, 0.35) + (s.median != null ? row("Mitte der " + s.kl + "-ETFs (" + pct(s.median, 2) + ")", s.median, false, 0.65) : "") +
+        '<div class="vr-a vr-tile" style="--d:1.1s"><div class="vr-row2"><b style="font-size:16px">In 20 Jahren</b><b class="vr-num" style="font-size:26px">' + esc(eur(e * 20)) + '</b></div><p class="vr-sm" style="margin-top:4px">Laufende Kosten bei gleichbleibend 10.000 €. Der Anbieter zieht sie still aus dem Fondsvermögen ab, du siehst keine Rechnung.</p></div>';
+    },
+    risiko: function (s) {
+      var txt = ["schwankt kaum", "schwankt wenig", "schwankt gering bis mäßig", "schwankt mittel", "schwankt deutlich", "schwankt stark", "schwankt sehr stark"][s.s - 1];
+      return "<div" + a(0, "vr-kick") + ">Das Risiko</div>" +
+        '<p class="vr-a vr-big" style="--d:.1s;font-size:31px">Risikoklasse ' + s.s + " von 7: " + esc(txt) + "</p>" +
+        '<div class="er-sri">' + [1, 2, 3, 4, 5, 6, 7].map(function (k, i) { return '<span class="vr-pop' + (k === s.s ? " is-on" : k < s.s ? " is-low" : "") + '" style="--d:' + (0.25 + i * 0.08) + 's">' + k + "</span>"; }).join("") + '</div><div class="vr-axis" style="margin-top:6px"><span>ruhig</span><span>wild</span></div>' +
+        (s.anteil != null ? '<p class="vr-a vr-sm" style="--d:.9s">' + s.anteil + " % der " + esc(s.kl) + "-ETFs haben dieselbe Klasse.</p>" : "") +
+        '<p class="vr-a vr-sm" style="--d:1.1s">Fürs Altersvorsorgedepot sind nach heutigem Gesetzentwurf Klassen bis 5 zugelassen' + (s.s <= 5 ? ", dieser ETF liegt darin." : ", dieser ETF liegt darüber.") + "</p>" +
+        (s.est ? '<p class="vr-xs">Klasse aus der Kursschwankung berechnet; im Basisinformationsblatt steht keine.</p>' : "");
     },
     sparplan: function (s) {
       var p = s.sp, gew = p.wert - p.ein, max = Math.max(p.wert, p.ein);

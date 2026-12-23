@@ -61,3 +61,12 @@ test("ER-5 ETF-Seite lädt Player und Reel", () => {
   assert.match(html, /aktie\/reel\.css/);
   assert.match(readFileSync(new URL("../../../vorsorge/ui/etfwelt.js", import.meta.url), "utf8"), /VUEtfReel/);
 });
+
+test("ER-6 auch junge ETFs ohne Kursreihe bekommen ein Reel (Kosten, Risiko)", () => {
+  const jung = { i: "DE000TEST001", n: "Junger Fonds UCITS ETF", kl: "Aktien", t: 0.7, s: 4, vz: 1, au: "2026-11-18" };
+  const reel = ER.compose(jung, {}, null, [jung]);
+  assert.deepEqual(reel.scenes.map((s) => s.kind), ["cover", "kosten", "risiko", "finale"]);
+  assert.match(R.RENDER.kosten(reel.scenes[1]), /70 €/);
+  assert.match(R.RENDER.risiko(reel.scenes[2]), /Klassen bis 5/);
+  assert.equal(reel.scenes[3].quiz.optionen[reel.scenes[3].quiz.richtig], "70 €");
+});
