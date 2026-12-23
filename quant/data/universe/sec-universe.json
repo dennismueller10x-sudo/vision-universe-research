@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "generated": true,
-  "generated_at_utc": "2026-12-22T06:31:13.595Z",
+  "generated_at_utc": "2026-12-23T06:29:23.289Z",
   "generator": "scripts/universe/build-sec-universe.mjs",
   "description": "SEC-Universum aus dem kanonischen Company Master. NICHT von Hand pflegen - Aenderungen gehoeren in den Master oder in die CIK-Zuordnung. quant/config/sec-universe.json bleibt der handgepflegte Validierungssatz und steht hier an erster Stelle; eine Regression an diesen fuenf Titeln faellt damit weiterhin zuerst auf. Das Feld `cik` ist wie dort ein Hinweis: die Pipeline loest den Ticker gegen die SEC-Ticker-Map auf. Fuer ein generiertes Universum gehoert `--skip-unresolved` dazu - ein Kuerzel, das die SEC nicht kennt, ist hier der Normalfall und kein Konfigurationsfehler.",
   "sources": {
@@ -27,7 +27,7 @@
     "candidates": 5477,
     "companies": 5478,
     "validationSet": 5,
-    "withDeliveredStockPage": 5177,
+    "withDeliveredStockPage": 5174,
     "excluded": {
       "noCik": 1200,
       "notUs": 0,
@@ -21275,17 +21275,6 @@
       "role": "deliveredStockPage"
     },
     {
-      "ticker": "FULC",
-      "name": "Fulcrum Therapeutics, Inc.",
-      "cik": "0001680581",
-      "instrumentId": "vu_e2d6b83374247c",
-      "exchange": "NASDAQ",
-      "active": true,
-      "cikSource": "sec:company_tickers_exchange",
-      "why": "Traegt heute eine Aktienseite.",
-      "role": "deliveredStockPage"
-    },
-    {
       "ticker": "FULT",
       "name": "Fulton Financial Corp",
       "cik": "0000700564",
@@ -24268,17 +24257,6 @@
       "alsoTickers": [
         "HCACR"
       ],
-      "role": "deliveredStockPage"
-    },
-    {
-      "ticker": "HCAI",
-      "name": "Huachen AI Parking Management Technology Holding Co., Ltd",
-      "cik": "0001958399",
-      "instrumentId": "vu_942c7e4042bdc8",
-      "exchange": "NASDAQ",
-      "active": true,
-      "cikSource": "sec:company_tickers_exchange",
-      "why": "Traegt heute eine Aktienseite.",
       "role": "deliveredStockPage"
     },
     {
@@ -46127,17 +46105,6 @@
       "role": "deliveredStockPage"
     },
     {
-      "ticker": "RYET",
-      "name": "Ruanyun Edai Technology Inc.",
-      "cik": "0001873454",
-      "instrumentId": "vu_ce435b33c36681",
-      "exchange": "NASDAQ",
-      "active": true,
-      "cikSource": "sec:company_tickers_exchange",
-      "why": "Traegt heute eine Aktienseite.",
-      "role": "deliveredStockPage"
-    },
-    {
       "ticker": "RYM",
       "name": "RYTHM, Inc.",
       "cik": "0001800637",
@@ -60483,6 +60450,17 @@
       "role": "universe"
     },
     {
+      "ticker": "FULC",
+      "name": "Fulcrum Therapeutics, Inc.",
+      "cik": "0001680581",
+      "instrumentId": "vu_e2d6b83374247c",
+      "exchange": "NASDAQ",
+      "active": true,
+      "cikSource": "sec:company_tickers_exchange",
+      "why": "Aus dem Company Master; US-Emittent mit CIK.",
+      "role": "universe"
+    },
+    {
       "ticker": "GBTG",
       "name": "Global Business Travel Group Class A",
       "cik": "0001820872",
@@ -60592,6 +60570,17 @@
       "name": "Hain Celestial Group Inc",
       "cik": "0000910406",
       "instrumentId": "vu_9f4c5e2f1b6987",
+      "exchange": "NASDAQ",
+      "active": true,
+      "cikSource": "sec:company_tickers_exchange",
+      "why": "Aus dem Company Master; US-Emittent mit CIK.",
+      "role": "universe"
+    },
+    {
+      "ticker": "HCAI",
+      "name": "Huachen AI Parking Management Technology Holding Co., Ltd",
+      "cik": "0001958399",
+      "instrumentId": "vu_942c7e4042bdc8",
       "exchange": "NASDAQ",
       "active": true,
       "cikSource": "sec:company_tickers_exchange",
@@ -61771,6 +61760,17 @@
       "cik": "0001841610",
       "instrumentId": "vu_7f959ab5186fac",
       "exchange": "NYSE",
+      "active": true,
+      "cikSource": "sec:company_tickers_exchange",
+      "why": "Aus dem Company Master; US-Emittent mit CIK.",
+      "role": "universe"
+    },
+    {
+      "ticker": "RYET",
+      "name": "Ruanyun Edai Technology Inc.",
+      "cik": "0001873454",
+      "instrumentId": "vu_ce435b33c36681",
+      "exchange": "NASDAQ",
       "active": true,
       "cikSource": "sec:company_tickers_exchange",
       "why": "Aus dem Company Master; US-Emittent mit CIK.",
