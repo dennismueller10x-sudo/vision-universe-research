@@ -241,6 +241,27 @@ export function vollstaendig(r, auflageNach) {
   return (r.s != null || r.sx != null) && r.t != null && !!r.ev && (jung || !!(r.p && Object.values(r.p).some((v) => v != null))) && (r.kl !== "Aktien" || !!r.re);
 }
 
+/** ISIN -> {l, s}: haeufigster normierter Land- und Branchenwert ueber alle Bestandslisten. */
+export function stammAusBestaenden(best) {
+  const z = new Map();
+  for (const b of Object.values(best)) for (const p of b?.positionen || []) {
+    if (!p.isin || !/^[A-Z]{2}[A-Z0-9]{10}$/.test(p.isin)) continue;
+    const l = normLand(p.land), s = normSektor(p.sektor); if (!l && !s) continue;
+    let e = z.get(p.isin); if (!e) z.set(p.isin, (e = { l: {}, s: {} }));
+    if (l) e.l[l] = (e.l[l] || 0) + 1; if (s) e.s[s] = (e.s[s] || 0) + 1;
+  }
+  const top = (o) => Object.entries(o).sort((a, b) => b[1] - a[1])[0]?.[0] || null;
+  return new Map([...z].map(([i, e]) => [i, { l: top(e.l), s: top(e.s) }]));
+}
+const KASSE_RE = /\bcash\b|receivable|payable|\bmargin\b|settlement|spot fx|\bforwards?\b|\bfutures?\b|collateral|\bliquidit|\bkasse\b|bankguthaben|\bdeposit/i;
+const SITZ_NICHT_GESCHAEFT = new Set(["KY", "BM", "VG", "JE", "GG", "IM", "PA", "BS", "CW", "MH", "LR", "XS", "EU", "QS"]);
+/** Land aus dem ISIN-Kennzeichen, nur fuer Aktien (bei Anleihen und Fonds sagt es wenig) und nicht fuer Sitzlaender. */
+export function isinLand(isin, klasse) {
+  if (klasse && !/EQUITY|AKTIE|STOCK|SHARE/i.test(klasse)) return null;
+  const c = String(isin || "").slice(0, 2);
+  return /^[A-Z]{2}$/.test(c) && !SITZ_NICHT_GESCHAEFT.has(c) ? normLand(c) : null;
+}
+
 /** fonds.json zweier Sammlerstaende feldweise: spaeterer Wert gewinnt, ausser er ist leer. */
 export function mergeFonds(a, b) {
   if (!a) return b;
@@ -334,7 +355,11 @@ async function main() {
     return f;
   }
 
-  /* Bestaende je ETF auswerten */
+  /* Land und Branche je Wertpapier-ISIN aus allen Bestandslisten (Owner 23.12.2026, keine Luecken): manche Anbieter
+     (z. B. Invesco) liefern ausserhalb der USA weder Land noch Branche; dieselbe ISIN steht meist mit beidem in der
+     Liste eines anderen Anbieters. Mehrheitswert je ISIN; fuer das Land zuletzt das ISIN-Laenderkennzeichen, ausser
+     bei Sitzlaendern, die nicht das Geschaeftsland sind (Kaimaninseln, Bermuda u. a.). */
+  const isinStamm = stammAusBestaenden(best);
   function analyse(isin) {
     const pos = (best[isin]?.positionen || []).filter((p) => p.gewicht > 0).sort((a, b) => b.gewicht - a.gewicht);
     if (!pos.length) return null;
@@ -350,6 +375,9 @@ async function main() {
       if (A?.y) for (const k of Object.keys(ys)) if (A.y[k] != null) { ys[k][0] += A.y[k] * w; ys[k][1] += w; }
       let l = A?.l || normLand(p.land), s = A?.s || normSektor(p.sektor);
       if (!l && p.isin && euByIsin.has(p.isin)) l = normLand(euByIsin.get(p.isin).country);
+      if ((!l || !s) && p.isin) { const st = isinStamm.get(p.isin); l = l || st?.l || isinLand(p.isin, p.klasse); s = s || st?.s || null; }
+      // Kasse, Forderungen, Margin, Devisengeschaefte (z. B. HSBC "Capital Cash Ctrl"): kein Land, aber auch keine Luecke
+      if (!l && !p.isin && KASSE_RE.test(p.name || "")) { l = "Liquidität"; s = s || "Liquidität & Derivate"; }
       land[l || "Ohne Angabe"] = (land[l || "Ohne Angabe"] || 0) + w;
       sektor[s || "Ohne Angabe"] = (sektor[s || "Ohne Angabe"] || 0) + w;
       const k = /EQUITY|AKTIE|STOCK|SHARE/i.test(p.klasse || "") ? "Aktien" : /BOND|FIXED|ANLEIH|RENTEN|DEBT/i.test(p.klasse || "") ? "Anleihen" : /CASH|MONEY|GELD|LIQU/i.test(p.klasse || "") ? "Liquidität" : p.klasse ? "Sonstige" : null;
