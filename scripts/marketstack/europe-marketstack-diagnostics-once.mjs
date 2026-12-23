@@ -109,7 +109,9 @@ export function actionFields(r) {
 }
 const micOfRow = r => normalizeObservation(r, { kind: 'EOD' }).normalized.providerExchange;
 
-/** Stored, already verified history (published display artifacts; read only). */
+/** Stored, already verified history (published display artifacts under <root>/discover/data/europe; read only).
+ * Tests pass the root of a frozen copy (tests/fixtures/europe-before-paris-migration) as dataRoot; the probe plan
+ * is always read from root. */
 export function loadStored(root = ROOT) {
   const catalog = JSON.parse(readFileSync(join(root, 'discover/data/europe/catalog.json'), 'utf8'));
   const bySymbol = new Map();
@@ -138,7 +140,7 @@ function calendarState(mic, date) {
 }
 
 export async function runDiagnostics({ out, publicOut, apiKey = process.env.MARKETSTACK_API_KEY, fetchImpl = globalThis.fetch,
-  root = ROOT, now = Date.now, sleep, minIntervalMs = 400 } = {}) {
+  root = ROOT, dataRoot = root, now = Date.now, sleep, minIntervalMs = 400 } = {}) {
   const privateDir = privateReplayRoot(out);
   check(!existsSync(privateDir), 'PRIVATE_OUTPUT_REENTRY_REFUSED');
   mkdirSync(privateDir, { recursive: true, mode: 0o700 });
@@ -148,7 +150,7 @@ export async function runDiagnostics({ out, publicOut, apiKey = process.env.MARK
   const planned = [...plan.actionProbes.map(r => ({ ...r, group: 'ACTION' })),
     ...plan.clusterProbes.flatMap(c => c.requests.map(r => ({ ...r, group: c.mic + ':' + c.date })))];
   check(planned.length === 45 && planned.length <= LIMITS.ROUTES, 'PROBE_PLAN_SIZE_UNEXPECTED');
-  const stored = loadStored(root);
+  const stored = loadStored(dataRoot);
   const journalPath = join(privateDir, 'journal.jsonl'), bodiesPath = join(privateDir, 'responses.jsonl');
   const publicLedger = [];
   const ledger = createLedger({ journal: entry => appendFileSync(journalPath, JSON.stringify({ phase: 'RESERVED', ...entry }) + '\n', { mode: 0o600 }) });
@@ -402,12 +404,12 @@ export function e9Plan(stored) {
 }
 
 export async function runE9SymbolProbe({ out, publicOut, apiKey = process.env.MARKETSTACK_API_KEY, fetchImpl = globalThis.fetch,
-  root = ROOT, now = Date.now, sleep, minIntervalMs = 400 } = {}) {
+  root = ROOT, dataRoot = root, now = Date.now, sleep, minIntervalMs = 400 } = {}) {
   const privateDir = privateReplayRoot(out);
   check(!existsSync(privateDir), 'PRIVATE_OUTPUT_REENTRY_REFUSED');
   if (!apiKey) throw new Error('MARKETSTACK_API_KEY_NOT_CONFIGURED');
   mkdirSync(privateDir, { recursive: true, mode: 0o700 });
-  const stored = loadStored(root);
+  const stored = loadStored(dataRoot);
   const plan = e9Plan(stored);
   const journalPath = join(privateDir, 'journal.jsonl'), bodiesPath = join(privateDir, 'responses.jsonl');
   const ledger = createLedger({ limits: E9_LIMITS, journal: entry => appendFileSync(journalPath, JSON.stringify({ phase: 'RESERVED', ...entry }) + '\n', { mode: 0o600 }) });

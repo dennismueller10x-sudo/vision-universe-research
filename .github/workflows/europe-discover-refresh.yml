@@ -314,7 +314,7 @@ jobs:
         with:
           node-version: '22'
       - name: Admission, isolation and refresh regressions (fake provider)
-        run: node --test scripts/marketstack/tests/europe-discover-admission.test.mjs scripts/marketstack/tests/europe-admission-time-budget.test.mjs scripts/marketstack/tests/europe-symbol-migration.test.mjs core/tests/global-published-contract.test.mjs
+        run: node --test scripts/marketstack/tests/europe-discover-admission.test.mjs scripts/marketstack/tests/europe-admission-time-budget.test.mjs scripts/marketstack/tests/europe-symbol-migration.test.mjs scripts/marketstack/tests/europe-blue-chip-admission.test.mjs core/tests/global-published-contract.test.mjs
       - name: Request estimate (no provider call)
         run: |
           set -euo pipefail
@@ -444,7 +444,7 @@ jobs:
         with:
           node-version: '22'
       - name: Probe regressions (fake provider)
-        run: node --test scripts/marketstack/tests/europe-marketstack-diagnostics-once.test.mjs
+        run: node --test scripts/marketstack/tests/europe-marketstack-diagnostics-once.test.mjs scripts/marketstack/tests/europe-xpar-identity-offline.test.mjs
       - name: Authenticated E9 symbol probe (<= 64 requests)
         env:
           MARKETSTACK_API_KEY: ${{ secrets.MARKETSTACK_API_KEY }}
