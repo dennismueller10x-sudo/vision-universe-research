@@ -1,9 +1,9 @@
 {
  "schemaVersion": "backtest-signal-intelligence-1.0.0",
- "generatedAt": "2026-12-22T07:33:15.141Z",
- "radarAsOf": "2026-12-21",
+ "generatedAt": "2026-12-23T00:51:58.588Z",
+ "radarAsOf": "2026-12-22",
  "signalAsOf": "2026-12-25",
- "setupAsOf": "2026-12-21",
+ "setupAsOf": "2026-12-22",
  "measures": {
   "SETUP_BACKTEST_READY": {
    "ready": true,
@@ -15,7 +15,7 @@
     "SETUP_OUTCOMES_NOT_CERTIFIED"
    ],
    "replayTitles": 166,
-   "parity": "9112/9112"
+   "parity": "9262/9262"
   },
   "SIGNAL_BACKTEST_READY": {
    "ready": true,
@@ -27,7 +27,7 @@
   },
   "SIGNAL_STUDY_SOURCE": {
    "asOf": "2026-12-25",
-   "generatedAt": "2026-12-22T07:30:39.176Z",
+   "generatedAt": "2026-12-23T00:49:06.967Z",
    "returnType": "TOTAL_RETURN",
    "studySchemaVersion": "signal-backtest-study-2.0.0",
    "studyEngineVersion": "signal-backtest-2.0.0",
@@ -93,9 +93,9 @@
   },
   "SIGNALS_WITH_HISTORICAL_EVIDENCE": 5,
   "SIGNAL_TYPES_TOTAL": 15,
-  "RADAR_EVENTS_WITH_BACKTEST": 399,
-  "RADAR_EVENTS_TOTAL": 2208,
-  "WATCHLIST_EVENTS_TRACKABLE": 5260,
+  "RADAR_EVENTS_WITH_BACKTEST": 341,
+  "RADAR_EVENTS_TOTAL": 1502,
+  "WATCHLIST_EVENTS_TRACKABLE": 5256,
   "ALERT_CONTRACT_READY": "PASS",
   "PIT_PASS": "PASS",
   "LOOKAHEAD_PASS": "PASS",
@@ -160,7 +160,7 @@
    "ticker": "NVDA",
    "state": "NO_SETUP",
    "since": "2026-10-30",
-   "durationDays": 52,
+   "durationDays": 53,
    "invalidation": null,
    "next": "Beobachten (1/1)",
    "evidence": "THIN",
@@ -170,44 +170,43 @@
   },
   {
    "ticker": "AAPL",
-   "state": "WATCH",
-   "since": "2026-12-10",
-   "durationDays": 11,
-   "invalidation": 322,
-   "next": "Setup entsteht (1/4)",
+   "state": "SETUP_FORMING",
+   "since": "2026-12-22",
+   "durationDays": 0,
+   "invalidation": 320,
+   "next": "Setup bestätigt (1/5)",
    "evidence": "BROAD",
-   "events": []
+   "events": [
+    "SETUP_NEW:WITHHELD SETUP_HISTORY_TOO_SHORT"
+   ]
   },
   {
    "ticker": "MSFT",
    "state": "NO_SETUP",
    "since": "2026-12-09",
-   "durationDays": 12,
+   "durationDays": 13,
    "invalidation": null,
    "next": "Beobachten (1/1)",
    "evidence": "BROAD",
    "events": [
-    "PATTERN_MATCH_NEW:WITHHELD PATTERN_MATCH_HISTORY_TOO_SHORT",
-    "EVIDENCE_CHANGED:WITHHELD NOT_A_TRADABLE_EVENT"
+    "PATTERN_MATCH_NEW:WITHHELD PATTERN_MATCH_HISTORY_TOO_SHORT"
    ]
   },
   {
    "ticker": "JPM",
    "state": "NO_SETUP",
    "since": "2026-11-06",
-   "durationDays": 45,
+   "durationDays": 46,
    "invalidation": null,
    "next": "Beobachten (1/1)",
    "evidence": "UNAVAILABLE",
-   "events": [
-    "EVIDENCE_CHANGED:WITHHELD NOT_A_TRADABLE_EVENT"
-   ]
+   "events": []
   },
   {
    "ticker": "GOOG",
    "state": "NO_SETUP",
    "since": "2026-09-10",
-   "durationDays": 102,
+   "durationDays": 103,
    "invalidation": null,
    "next": "Beobachten (1/1)",
    "evidence": "UNAVAILABLE",
@@ -217,7 +216,7 @@
    "ticker": "AMD",
    "state": "NO_SETUP",
    "since": "2026-11-13",
-   "durationDays": 38,
+   "durationDays": 39,
    "invalidation": null,
    "next": "Beobachten (1/1)",
    "evidence": "THIN",
@@ -229,29 +228,29 @@
    "ticker": "META",
    "state": "WATCH",
    "since": "2026-12-16",
-   "durationDays": 5,
+   "durationDays": 6,
    "invalidation": 546,
    "next": "Setup entsteht (1/4)",
    "evidence": "THIN",
-   "events": []
+   "events": [
+    "STRATEGY_MATCH_LOST:WITHHELD MEMBERSHIP_AND_FACTOR_HISTORY_TOO_SHORT"
+   ]
   },
   {
    "ticker": "DXPE",
    "state": "NO_SETUP",
    "since": "2026-10-20",
-   "durationDays": 62,
+   "durationDays": 63,
    "invalidation": null,
    "next": "Beobachten (1/1)",
    "evidence": "BROAD",
-   "events": [
-    "TREND_DOWN:LIMITED n=83986"
-   ]
+   "events": []
   },
   {
    "ticker": "ABCB",
    "state": "NO_SETUP",
    "since": "2026-09-10",
-   "durationDays": 102,
+   "durationDays": 103,
    "invalidation": null,
    "next": "Beobachten (1/1)",
    "evidence": "UNAVAILABLE",
@@ -261,7 +260,7 @@
    "ticker": "O",
    "state": "NO_SETUP",
    "since": "2026-09-10",
-   "durationDays": 102,
+   "durationDays": 103,
    "invalidation": null,
    "next": "Beobachten (1/2)",
    "evidence": "UNAVAILABLE",
@@ -271,7 +270,7 @@
    "ticker": "CRWV",
    "state": "NO_SETUP",
    "since": "2026-09-10",
-   "durationDays": 102,
+   "durationDays": 103,
    "invalidation": null,
    "next": "Beobachten (1/1)",
    "evidence": "NONE",

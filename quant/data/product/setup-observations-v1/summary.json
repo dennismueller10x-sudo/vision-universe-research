@@ -3,8 +3,8 @@
  "engineVersion": "vu-setup-1.0.0",
  "mappingVersion": "setup-mapping-1.0.0",
  "methodologyVersion": "setup-state-v1.0.0",
- "generatedAt": "2026-12-22T07:13:51.000Z",
- "asOf": "2026-12-21",
+ "generatedAt": "2026-12-23T00:30:49.000Z",
+ "asOf": "2026-12-22",
  "approval": {
   "state": "APPROVED",
   "approvedBy": "info@visionuniverse.de",
@@ -323,25 +323,25 @@
    "predicateHash": null
   }
  ],
- "universe": 5323,
- "observed": 5323,
+ "universe": 5324,
+ "observed": 5324,
  "unavailable": 0,
  "stateCounts": {
-  "NO_SETUP": 4443,
-  "WATCH": 436,
-  "SETUP_FORMING": 428,
-  "CONFIRMED": 16,
+  "NO_SETUP": 4445,
+  "WATCH": 426,
+  "SETUP_FORMING": 439,
+  "CONFIRMED": 14,
   "ACTIVE": 0,
   "RISK_RISING": 0,
   "INVALIDATED": 0,
   "EXIT": 0
  },
  "ruleCounts": {
-  "setup.forming.complete-setup-awaiting-trigger": 428,
-  "setup.none.fallback": 4443,
-  "setup.watch.bullish-trend": 351,
+  "setup.forming.complete-setup-awaiting-trigger": 439,
+  "setup.none.fallback": 4445,
+  "setup.watch.bullish-trend": 341,
   "setup.watch.confirmed-structure-near-high": 85,
-  "setup.confirmed.structure-trend-volume": 16
+  "setup.confirmed.structure-trend-volume": 14
  },
  "pathTier": {
   "states": [
@@ -418,14 +418,15 @@
    "2026-12-16",
    "2026-12-17",
    "2026-12-18",
-   "2026-12-21"
+   "2026-12-21",
+   "2026-12-22"
   ],
   "minimumRequired": 2
  },
  "inputs": {
   "technical": {
    "artifact": "technical-product-artifact-1.0.0",
-   "instruments": 5323
+   "instruments": 5324
   }
  },
  "shards": [
@@ -1057,30 +1058,20 @@
   "ZY",
   "Z_"
  ],
- "observationDrift": {
-  "asOf": "2026-12-21",
-  "publishedHash": "79924a3de3ed772ea1af3b3a2b121fec",
-  "recomputedHash": "1ee7f30cdbf1fccb8a285f8f858b775b",
-  "rowsPublished": 5260,
-  "rowsToday": 5259,
-  "rowsAdded": 0,
-  "rowsChanged": 1,
-  "addedOnly": false,
-  "columnsDiffer": false,
-  "note": "Die veroeffentlichte Beobachtung bleibt unveraendert. Sie wurde an diesem Stichtag veroeffentlicht und wird nicht durch eine heutige Neuberechnung ersetzt - auch nicht durch eine, die nur Zeilen hinzufuegen wuerde."
- },
+ "observationDrift": null,
  "staleBundles": {
-  "count": 64,
-  "cutoff": "2026-12-21",
+  "count": 68,
+  "cutoff": "2026-12-22",
   "rule": "Bundles mit dataCutoff vor dem Stichtag gehen nicht in die Beobachtung dieses Stichtags ein.",
   "byDataCutoff": {
    "2026-12-02": 5,
-   "2026-12-18": 13,
+   "2026-12-21": 13,
    "2026-12-04": 4,
    "2026-12-08": 2,
    "2026-11-13": 2,
    "2026-11-20": 3,
    "2026-11-27": 4,
+   "2026-12-18": 4,
    "2026-11-17": 2,
    "2026-12-01": 1,
    "2026-09-18": 1,
@@ -1106,8 +1097,12 @@
     "dataCutoff": "2026-12-02"
    },
    {
+    "ticker": "AFJK",
+    "dataCutoff": "2026-12-21"
+   },
+   {
     "ticker": "AHT",
-    "dataCutoff": "2026-12-18"
+    "dataCutoff": "2026-12-21"
    },
    {
     "ticker": "AHT-P-D",
@@ -1128,6 +1123,10 @@
    {
     "ticker": "AHT-P-I",
     "dataCutoff": "2026-12-04"
+   },
+   {
+    "ticker": "ALCYF",
+    "dataCutoff": "2026-12-21"
    },
    {
     "ticker": "BKH",
@@ -1163,7 +1162,7 @@
    },
    {
     "ticker": "CNO-P-A",
-    "dataCutoff": "2026-12-18"
+    "dataCutoff": "2026-12-21"
    },
    {
     "ticker": "CRMT",
@@ -1187,15 +1186,11 @@
    },
    {
     "ticker": "F-P-B",
-    "dataCutoff": "2026-12-18"
+    "dataCutoff": "2026-12-21"
    },
    {
     "ticker": "F-P-D",
-    "dataCutoff": "2026-12-18"
-   },
-   {
-    "ticker": "FEED",
-    "dataCutoff": "2026-12-18"
+    "dataCutoff": "2026-12-21"
    },
    {
     "ticker": "FULC",
@@ -1203,7 +1198,7 @@
    },
    {
     "ticker": "GL-P-D",
-    "dataCutoff": "2026-12-18"
+    "dataCutoff": "2026-12-21"
    },
    {
     "ticker": "GPMT-P-A",
@@ -1286,20 +1281,16 @@
     "dataCutoff": "2026-11-17"
    },
    {
+    "ticker": "QETA",
+    "dataCutoff": "2026-12-21"
+   },
+   {
     "ticker": "RLYB",
     "dataCutoff": "2026-11-20"
    },
    {
     "ticker": "RPID",
     "dataCutoff": "2026-12-18"
-   },
-   {
-    "ticker": "RYET",
-    "dataCutoff": "2026-12-14"
-   },
-   {
-    "ticker": "SLE",
-    "dataCutoff": "2026-12-02"
    }
   ]
  }

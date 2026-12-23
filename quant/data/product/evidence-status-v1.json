@@ -1,6 +1,6 @@
 {
  "schemaVersion": "evidence-status-1.0.0",
- "generatedAt": "2026-12-22T07:33:13.625Z",
+ "generatedAt": "2026-12-23T00:51:56.890Z",
  "kinds": [
   {
    "id": "HISTORICAL_REPLAY",
@@ -35,7 +35,7 @@
     "outOfSample": "nicht anwendbar - beschreibt, prüft keine Regel"
    },
    "coverage": {
-    "universe": 5323,
+    "universe": 5324,
     "covered": 5037,
     "available": 4061,
     "sufficient": {
@@ -48,7 +48,7 @@
      "m6": 604
     },
     "reasons": {
-     "NOT_COVERED": 286,
+     "NOT_COVERED": 287,
      "NO_PRICE_CONDITION_TODAY": 899,
      "NO_COMPARABLE_CASE": 77
     }
@@ -169,7 +169,7 @@
      "id": "PIT",
      "label": "Stände unverändert (contentHash)",
      "required": "bestanden",
-     "measured": "59 von 59 geprüft",
+     "measured": "60 von 60 geprüft",
      "state": "PASS"
     },
     {
@@ -183,14 +183,14 @@
      "id": "HISTORYDATES",
      "label": "veröffentlichte Stichtage",
      "required": "120",
-     "measured": "59",
+     "measured": "60",
      "state": "FAIL"
     },
     {
      "id": "HISTORYSPAN",
      "label": "Spanne der Historie",
      "required": "180 Tage",
-     "measured": "102 Tage",
+     "measured": "103 Tage",
      "state": "FAIL"
     },
     {
@@ -274,7 +274,7 @@
     {
      "id": "MOMENTUM_DETERIORATED",
      "trust": "LIMITED",
-     "n": 86934,
+     "n": 86935,
      "titles": 4853,
      "displayAllowed": true,
      "failed": [
@@ -337,7 +337,7 @@
    "setupRules": 9
   },
   "HISTORICAL_REPLAY_COVERAGE": {
-   "universe": 5323,
+   "universe": 5324,
    "covered": 5037,
    "available": 4061,
    "sufficient": {
@@ -350,7 +350,7 @@
     "m6": 604
    },
    "reasons": {
-    "NOT_COVERED": 286,
+    "NOT_COVERED": 287,
     "NO_PRICE_CONDITION_TODAY": 899,
     "NO_COMPARABLE_CASE": 77
    }
