@@ -59,7 +59,47 @@ export function summarize(rows, today = new Date().toISOString().slice(0, 10)) {
     counts,
     changes: list.slice(0, 12).map(r => ({date: r.date, firm: r.firm || null, action: actionDe(r.action, r.actionPt),
       ratingPrior: bucket(r.ratingPrior), rating: bucket(r.rating), ptPrior: num(r.ptPrior), pt: num(r.pt)})),
+    ...history(list, today),
   };
+}
+
+const DAY = 864e5;
+/** Verlauf ueber 12 Monate fuer die Anzeige (Variante C, Owner 23.12.2026):
+ *  points     einzelne Kursziele (Datum, Ziel),
+ *  weeks      je Woche Tief/Mittel/Hoch aus der juengsten Meldung je Bank bis zu diesem Tag (ab 3 Banken),
+ *  consensus  je Monat Kaufen/Halten/Verkaufen der juengsten Einstufung je Bank am Monatsende. */
+export function history(rows, today) {
+  const end = Date.parse(today + 'T00:00:00Z'), start = end - 364 * DAY;
+  const asc = rows.filter(r => r.date && Date.parse(r.date) >= start).slice().reverse();
+  const points = asc.filter(r => num(r.pt)).map(r => ({date: r.date, pt: num(r.pt)}));
+  const pt = new Map(), rt = new Map();
+  let i = 0;
+  const upto = t => {
+    for (; i < asc.length && Date.parse(asc[i].date) <= t; i++) {
+      const r = asc[i], k = r.firmId || r.firm;
+      if (!k) continue;
+      if (/^(suspend|terminate)/i.test(String(r.action || ''))) { pt.delete(k); rt.delete(k); continue; }
+      if (num(r.pt)) pt.set(k, num(r.pt));
+      if (bucket(r.rating)) rt.set(k, bucket(r.rating));
+    }
+  };
+  const weeks = [], ends = [];
+  for (let m = 11; m >= 0; m--) { const d = new Date(end); d.setUTCDate(1); d.setUTCMonth(d.getUTCMonth() - m + 1); ends.push(Math.min(end, d.getTime() - DAY)); }
+  const consensus = [];
+  let e = 0;
+  for (let t = start; t <= end; t += 7 * DAY) {
+    for (; e < ends.length && ends[e] < t; e++) { upto(ends[e]); consensus.push(tally(ends[e])); }
+    upto(t);
+    const v = [...pt.values()], date = new Date(t).toISOString().slice(0, 10);
+    weeks.push(v.length >= 3 ? {date, low: Math.min(...v), mean: round2(v.reduce((s, x) => s + x, 0) / v.length), high: Math.max(...v)} : {date, low: null, mean: null, high: null});
+  }
+  for (; e < ends.length; e++) { upto(ends[e]); consensus.push(tally(ends[e])); }
+  function tally(t) {
+    const c = {month: new Date(t).toISOString().slice(0, 7), buy: 0, hold: 0, sell: 0};
+    for (const b of rt.values()) c[b]++;
+    return c;
+  }
+  return {points, weeks, consensus};
 }
 
 // GET /v1/analysts/<Ticker>
