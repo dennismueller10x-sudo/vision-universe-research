@@ -944,6 +944,25 @@ Laufenlassen; Stufe 18 zeigt, dass die Liste nach Börsenwert anders aussieht. `
 - Die Jahre 2016 bis 2026 sind in früheren Stufen schon angesehen worden; auch ein Bestehen wäre nur ein Kandidat für den
   Vorwärtstest.
 
+**Ergebnis Stufe 19 (Lauf 51365836964, 12/2010 bis 02.10.2026, nach Kosten, Datenstand `ab4ab25e…`): keine Auswahlregel besteht.**
+
+- **Im Nachhinein:** 3.002.832 Depots (15,7 Mrd. Positions-Monate). Median 10,9 % p. a., bestes Hundertstel ab 20,4 %, Maximum 46,8 %
+  (max. Verlust −49 %); vor SPY (14,1 %) lagen 20,6 %. Mindestens 20 %: 36.915, 25 %: 3.496, 30 %: 546. Die 15 besten beruhen
+  fast alle auf Kursstärke über 6 bis 12 Monate, 10 bis 20 Titel, nach Börsenwert gewichtet.
+- **Beständigkeit:** die 1.000 Besten aus 2011–2018 (Median 25,2 %, SPY 11,1 %) brachten ab 2019 im Median 15,6 % (SPY 17,3 %, alle Depots
+  11,1 %); 43,6 % von ihnen lagen ab 2019 vor SPY.
+- **Nur aus Vorjahren gewählt, 2016 bis 10/2026 (SPY 14,9 %, max. Verlust −24 %; Schwelle p < 0,0125):** W1 bestes Depot 16,4 %
+  (−77 %, p 0,46); W2 100 beste 17,7 % (−50 %, p 0,37); W3 1.000 beste 18,2 % (−37 %, p 0,28); W4 100 beständigste 14,3 % (−31 %, p 0,59).
+- **Zufallstest für den Besten:** p 0,64 studentisiert (maßgeblich), 0,21 nach Rohvorsprung (+15,3 Pp). So ein bester Wert entsteht bei
+  so vielen Versuchen auch ohne Können.
+- **Feste Faktor-Depots** (SPY 14,2 % bis −32 %, Verluste auf Wochenbasis): Momentum 23,4 % (−50 %), Rückkäufe 15,5 % (−39 %),
+  Quality + Momentum 14,6 % (−34 %), Quality 13,0 % (−32 %), Value 11,2 % (−38 %), alle Faktoren 11,0 % (−36 %), Value + Momentum
+  9,4 % (−44 %), ruhige Aktien 8,2 % (−36 %), Wachstum 6,2 % (−57 %). Kleinstes p: Momentum 0,068.
+- **Lesart:** Kursstärke ist der einzige Baustein, der über Auswahl, Bestenliste und feste Regeln wiederkehrt; der Vorsprung ist groß, aber
+  schwankt stark und ist nicht gesichert. Noch mehr Varianten auf denselben Jahren würden die Bestenliste verbessern, nicht den Beleg.
+- **Seite:** `/portfolios/rueckblick/` zeigt die neun Kurven; Export `scripts/portfolios/rueckblick-export.mjs`. Ohne Owner-Freigabe
+  (`state: PUBLISHED`) bleibt sie zu, das Datenartefakt wird bis dahin nicht committet.
+
 ## 5. Ausführung und Veröffentlichung
 
 - Umsetzung: `scripts/research/backtest2/` (Markt, Signale, Depotführung, Suche, Lauf mit Workern). Workflow `research.yml`, Teil
