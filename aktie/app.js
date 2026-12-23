@@ -531,6 +531,13 @@
   }
   function analystOpenable(v) { var st = analystState(v); return !!st && (st.status === "ok" || st.status === "signed-out"); }
   function anKit() { return { esc: esc, money: F.money, pct: F.pct, dateDe: dateDe, mhead: mhead, icon: icon, daily: state && state.daily }; }
+  /* Kommt die Kursreihe erst nach dem Öffnen (Direktlink #/<T>/analysten), zeichnet das offene Fenster die Kurslinie nach. */
+  function refreshAnalystSheet() {
+    var el = doc.querySelector('[data-ak-open="analysten"]'), v = state && state.view, box = el && !el.hidden && el.querySelector(".vsk");
+    if (!box || !v) return;
+    var panel = el.querySelector(".vu-sheet-ui") || el, top = panel.scrollTop;
+    box.innerHTML = SHEETS.analysten(v); panel.scrollTop = top;
+  }
   function analystButton(v) { var st = analystState(v); return st ? root.VUAktieAnalysten.button(v, st, anKit()) : ""; }
   function pageHtml(v) {
     var n = moduleCount(v), note = moduleNote(v), partner = v.eu ? null : S.ui.comparePartner(v), d = v.modules.discover;
@@ -692,7 +699,7 @@
       loadFlow(st);
       var hedge = hedgeOf(ticker).then(function (h) { if (state !== st || !h) return; st.src.hedge = h; st.view = S.model.summarize(st.src); refreshModules(); });
       /* Das Technical-Fenster zeichnet die Kurslinie: im Modul-Kontext erst öffnen, wenn sie da ist. */
-      var series = S.data.loadSeries(ticker).then(function (p) { if (state !== st) return; st.daily = p; drawChart(); storyLine(); refreshModules(); });
+      var series = S.data.loadSeries(ticker).then(function (p) { if (state !== st) return; st.daily = p; drawChart(); storyLine(); refreshModules(); refreshAnalystSheet(); });
       if (st.pending && st.pending !== "technical" && st.pending !== "hedgefonds" && st.pending !== "reel") openPending();
       Promise.all([hedge, series]).then(function () { if (state !== st) return; st.settled = true; openPending(); }, function () { if (state === st) { st.settled = true; openPending(); } });
       S.data.getJSON("/insights/artikel.json").then(function (a) {
