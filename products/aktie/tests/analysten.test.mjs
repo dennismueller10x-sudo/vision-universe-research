@@ -49,7 +49,7 @@ test("AN-F1 · Angemeldet: eine Anfrage an /v1/analysts/<T>, Fenster mit Spanne,
   assert.deepEqual(calls, ["/v1/analysts/TST"]);
   assert.equal(st.status, "ok");
   const html = win.VUAktieAnalysten.sheet(V, st, K);
-  for (const s of ["Tief 80 $", "Hoch 140 $", "+10 %", "Kurs und Kursziele", "Konsens im Zeitverlauf", "33 % → 67 %", "optimistischer", "Beispielbank A", "Kursziel angehoben", "Angabe Dritter", "Quelle Benzinga", "Keine Empfehlung"]) assert.ok(html.includes(s), s);
+  for (const s of ["Tief 80 $", "Hoch 140 $", "+10,0 %", "Potenzial zum Kurs", "Konsens Kaufen", "Kurs und Kursziele", "Anteil Kaufen", "33 % → 67 %", "optimistischer", "Beispielbank A", "Kursziel angehoben", "Angabe Dritter", "Quelle Benzinga", "Keine Empfehlung"]) assert.ok(html.includes(s), s);
   assert.match(html, />Kaufen<\/span><b class="k-num"[^>]*>2<\/b>/); assert.match(html, />Halten<\/span><b class="k-num"[^>]*>1<\/b>/);
   const ohneKurs = win.VUAktieAnalysten.sheet({ ticker: "TST", price: null }, st, { ...K, daily: [] });
   assert.doesNotMatch(ohneKurs, /Potenzial/); assert.doesNotMatch(ohneKurs, /Aktienkurs</);
