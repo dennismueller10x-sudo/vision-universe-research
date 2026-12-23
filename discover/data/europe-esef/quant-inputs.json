@@ -1,0 +1,804 @@
+{
+ "schema": "vu-europe-esef-quant-1",
+ "version": "europe-esef-quant-inputs-1.0.0",
+ "scope": "CONSOLIDATED_ANNUAL_FACTS_ONLY",
+ "source": "ESEF-Jahresfinanzberichte (gesetzliche Pflichtveroeffentlichung): Website des Emittenten oder filings.xbrl.org; nur Kennzahlen, keine Dokumente",
+ "rights": "core/rights/esef-official-filings.json",
+ "rule": {
+  "minDays": 350,
+  "maxDays": 380,
+  "balanceTolerance": 0.005,
+  "maxProfitToRevenue": 1.5,
+  "minRatio": 0.25,
+  "maxRatio": 4,
+  "maxPackageBytes": 33554432,
+  "maxFilingsPerIssuer": 4,
+  "filedMinDays": 14,
+  "annualLagDays": 120
+ },
+ "concepts": {
+  "duration": {
+   "revenue": [
+    "Revenue",
+    "RevenueFromContractsWithCustomers"
+   ],
+   "net_income": [
+    "ProfitLoss"
+   ],
+   "operating_income": [
+    "ProfitLossFromOperatingActivities"
+   ],
+   "pretax_income": [
+    "ProfitLossBeforeTax"
+   ],
+   "income_tax_expense": [
+    "IncomeTaxExpenseContinuingOperations"
+   ],
+   "gross_profit": [
+    "GrossProfit"
+   ],
+   "operating_cash_flow": [
+    "CashFlowsFromUsedInOperatingActivities"
+   ],
+   "dividends_paid": [
+    "DividendsPaidClassifiedAsFinancingActivities",
+    "DividendsPaidToEquityHoldersOfParentClassifiedAsFinancingActivities",
+    "DividendsPaid"
+   ],
+   "eps_diluted": [
+    "DilutedEarningsLossPerShare"
+   ]
+  },
+  "instant": {
+   "total_assets": [
+    "Assets"
+   ],
+   "cash_and_equivalents": [
+    "CashAndCashEquivalents"
+   ],
+   "stockholders_equity": [
+    "EquityAttributableToOwnersOfParent"
+   ]
+  },
+  "parts": {
+   "capexCombined": "PurchaseOfPropertyPlantAndEquipmentIntangibleAssetsOtherThanGoodwillInvestmentPropertyAndOtherNoncurrentAssets",
+   "capexPpe": "PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities",
+   "capexIntangibles": "PurchaseOfIntangibleAssetsClassifiedAsInvestingActivities",
+   "borrowings": "Borrowings",
+   "debtNoncurrent": [
+    "NoncurrentPortionOfNoncurrentBorrowings",
+    "LongtermBorrowings"
+   ],
+   "debtCurrent": [
+    "CurrentBorrowingsAndCurrentPortionOfNoncurrentBorrowings",
+    "ShorttermBorrowings"
+   ],
+   "debtCurrentPortion": "CurrentPortionOfLongtermBorrowings",
+   "equity": "Equity",
+   "minority": "NoncontrollingInterests",
+   "equityAndLiabilities": "EquityAndLiabilities"
+  }
+ },
+ "counts": {
+  "securities": 1,
+  "withYears": 1,
+  "targets": 90,
+  "need": 90,
+  "downloads": 4,
+  "reused": 0,
+  "discovered": 0,
+  "errors": 0
+ },
+ "securities": [
+  {
+   "securityId": "ref_PAH3_DE_XETR",
+   "ticker": "PAH3.DE",
+   "name": "Porsche Automobil Holding SE",
+   "lei": "52990053Z17ZYM1KFV27",
+   "currency": "EUR",
+   "conflict": null,
+   "years": [
+    {
+     "end": "2021-12-31",
+     "start": "2021-01-01",
+     "metrics": {
+      "net_income": 4566000000,
+      "pretax_income": 4565000000,
+      "income_tax_expense": 3000000,
+      "operating_cash_flow": 733000000,
+      "dividends_paid": 676000000,
+      "total_assets": 42533000000,
+      "cash_and_equivalents": 271000000,
+      "stockholders_equity": 42196000000,
+      "capital_expenditures": 0,
+      "free_cash_flow": 733000000
+     },
+     "concepts": {
+      "net_income": "ifrs-full:ProfitLoss",
+      "pretax_income": "ifrs-full:ProfitLossBeforeTax",
+      "income_tax_expense": "ifrs-full:IncomeTaxExpenseContinuingOperations",
+      "operating_cash_flow": "ifrs-full:CashFlowsFromUsedInOperatingActivities",
+      "dividends_paid": "ifrs-full:DividendsPaidToEquityHoldersOfParentClassifiedAsFinancingActivities",
+      "total_assets": "ifrs-full:Assets",
+      "cash_and_equivalents": "ifrs-full:CashAndCashEquivalents",
+      "stockholders_equity": "ifrs-full:EquityAttributableToOwnersOfParent",
+      "capital_expenditures": "ifrs-full:PurchaseOfPropertyPlantAndEquipmentIntangibleAssetsOtherThanGoodwillInvestmentPropertyAndOtherNoncurrentAssets",
+      "free_cash_flow": "derived:operating_cash_flow-capital_expenditures"
+     },
+     "sources": [
+      {
+       "sha256": "ead5c541ae7652c24f4f47c6713ed38bc2ca2608a9ebc615a09cd07af77b83aa",
+       "fiscalYearEnd": "2022-12-31",
+       "knownFrom": "2023-04-30",
+       "metrics": [
+        "capital_expenditures",
+        "cash_and_equivalents",
+        "dividends_paid",
+        "free_cash_flow",
+        "income_tax_expense",
+        "net_income",
+        "operating_cash_flow",
+        "pretax_income",
+        "stockholders_equity",
+        "total_assets"
+       ]
+      }
+     ]
+    },
+    {
+     "end": "2022-12-31",
+     "start": "2022-01-01",
+     "metrics": {
+      "net_income": 4787000000,
+      "pretax_income": 4634000000,
+      "income_tax_expense": -56000000,
+      "operating_cash_flow": 791000000,
+      "dividends_paid": 783000000,
+      "total_assets": 58786000000,
+      "cash_and_equivalents": 86000000,
+      "stockholders_equity": 51417000000,
+      "capital_expenditures": 0,
+      "free_cash_flow": 791000000,
+      "total_debt": 7093000000
+     },
+     "concepts": {
+      "net_income": "ifrs-full:ProfitLoss",
+      "pretax_income": "ifrs-full:ProfitLossBeforeTax",
+      "income_tax_expense": "ifrs-full:IncomeTaxExpenseContinuingOperations",
+      "operating_cash_flow": "ifrs-full:CashFlowsFromUsedInOperatingActivities",
+      "dividends_paid": "ifrs-full:DividendsPaidToEquityHoldersOfParentClassifiedAsFinancingActivities",
+      "total_assets": "ifrs-full:Assets",
+      "cash_and_equivalents": "ifrs-full:CashAndCashEquivalents",
+      "stockholders_equity": "ifrs-full:EquityAttributableToOwnersOfParent",
+      "capital_expenditures": "ifrs-full:PurchaseOfPropertyPlantAndEquipmentIntangibleAssetsOtherThanGoodwillInvestmentPropertyAndOtherNoncurrentAssets",
+      "free_cash_flow": "derived:operating_cash_flow-capital_expenditures",
+      "total_debt": "derived:LongtermBorrowings+CurrentBorrowingsAndCurrentPortionOfNoncurrentBorrowings"
+     },
+     "sources": [
+      {
+       "sha256": "ead5c541ae7652c24f4f47c6713ed38bc2ca2608a9ebc615a09cd07af77b83aa",
+       "fiscalYearEnd": "2022-12-31",
+       "knownFrom": "2023-04-30",
+       "metrics": [
+        "capital_expenditures",
+        "cash_and_equivalents",
+        "dividends_paid",
+        "free_cash_flow",
+        "income_tax_expense",
+        "net_income",
+        "operating_cash_flow",
+        "pretax_income",
+        "stockholders_equity",
+        "total_assets"
+       ]
+      },
+      {
+       "sha256": "ff5081c38722cc944304fa8b7f94c7c4616dafacb54268e848aa6fcaf1e8ca1a",
+       "fiscalYearEnd": "2023-12-31",
+       "knownFrom": "2024-04-29",
+       "metrics": [
+        "total_debt"
+       ]
+      }
+     ]
+    },
+    {
+     "end": "2023-12-31",
+     "start": "2023-01-01",
+     "metrics": {
+      "net_income": 5096000000,
+      "pretax_income": 5143000000,
+      "income_tax_expense": 48000000,
+      "operating_cash_flow": 1873000000,
+      "dividends_paid": 783000000,
+      "cash_and_equivalents": 494000000,
+      "stockholders_equity": 55326000000,
+      "capital_expenditures": 0,
+      "free_cash_flow": 1873000000,
+      "total_debt": 6725000000,
+      "total_assets": 62126000000
+     },
+     "concepts": {
+      "net_income": "ifrs-full:ProfitLoss",
+      "pretax_income": "ifrs-full:ProfitLossBeforeTax",
+      "income_tax_expense": "ifrs-full:IncomeTaxExpenseContinuingOperations",
+      "operating_cash_flow": "ifrs-full:CashFlowsFromUsedInOperatingActivities",
+      "dividends_paid": "ifrs-full:DividendsPaidToEquityHoldersOfParentClassifiedAsFinancingActivities",
+      "cash_and_equivalents": "ifrs-full:CashAndCashEquivalents",
+      "stockholders_equity": "ifrs-full:Equity",
+      "capital_expenditures": "ifrs-full:PurchaseOfPropertyPlantAndEquipmentIntangibleAssetsOtherThanGoodwillInvestmentPropertyAndOtherNoncurrentAssets",
+      "free_cash_flow": "derived:operating_cash_flow-capital_expenditures",
+      "total_debt": "derived:LongtermBorrowings+CurrentBorrowingsAndCurrentPortionOfNoncurrentBorrowings",
+      "total_assets": "ifrs-full:Assets"
+     },
+     "sources": [
+      {
+       "sha256": "ff5081c38722cc944304fa8b7f94c7c4616dafacb54268e848aa6fcaf1e8ca1a",
+       "fiscalYearEnd": "2023-12-31",
+       "knownFrom": "2024-04-29",
+       "metrics": [
+        "capital_expenditures",
+        "cash_and_equivalents",
+        "dividends_paid",
+        "free_cash_flow",
+        "income_tax_expense",
+        "net_income",
+        "operating_cash_flow",
+        "pretax_income",
+        "stockholders_equity",
+        "total_debt"
+       ]
+      },
+      {
+       "sha256": "07f035ca304dd19066b0d37b007ce1ac9ca1d6d2b1c397e8f45f04eed35e2934",
+       "fiscalYearEnd": "2024-12-31",
+       "knownFrom": "2025-04-30",
+       "metrics": [
+        "total_assets"
+       ]
+      }
+     ]
+    },
+    {
+     "end": "2024-12-31",
+     "start": "2024-01-01",
+     "metrics": {
+      "net_income": -20017000000,
+      "pretax_income": -20150000000,
+      "income_tax_expense": -133000000,
+      "operating_cash_flow": 1431000000,
+      "dividends_paid": 783000000,
+      "total_assets": 42841000000,
+      "cash_and_equivalents": 1686000000,
+      "stockholders_equity": 35108000000,
+      "capital_expenditures": 0,
+      "free_cash_flow": 1431000000,
+      "total_debt": 7561000000
+     },
+     "concepts": {
+      "net_income": "ifrs-full:ProfitLoss",
+      "pretax_income": "ifrs-full:ProfitLossBeforeTax",
+      "income_tax_expense": "ifrs-full:IncomeTaxExpenseContinuingOperations",
+      "operating_cash_flow": "ifrs-full:CashFlowsFromUsedInOperatingActivities",
+      "dividends_paid": "ifrs-full:DividendsPaidToEquityHoldersOfParentClassifiedAsFinancingActivities",
+      "total_assets": "ifrs-full:Assets",
+      "cash_and_equivalents": "ifrs-full:CashAndCashEquivalents",
+      "stockholders_equity": "ifrs-full:Equity",
+      "capital_expenditures": "ifrs-full:PurchaseOfPropertyPlantAndEquipmentIntangibleAssetsOtherThanGoodwillInvestmentPropertyAndOtherNoncurrentAssets",
+      "free_cash_flow": "derived:operating_cash_flow-capital_expenditures",
+      "total_debt": "derived:LongtermBorrowings+CurrentBorrowingsAndCurrentPortionOfNoncurrentBorrowings"
+     },
+     "sources": [
+      {
+       "sha256": "07f035ca304dd19066b0d37b007ce1ac9ca1d6d2b1c397e8f45f04eed35e2934",
+       "fiscalYearEnd": "2024-12-31",
+       "knownFrom": "2025-04-30",
+       "metrics": [
+        "capital_expenditures",
+        "cash_and_equivalents",
+        "dividends_paid",
+        "free_cash_flow",
+        "income_tax_expense",
+        "net_income",
+        "operating_cash_flow",
+        "pretax_income",
+        "stockholders_equity",
+        "total_assets",
+        "total_debt"
+       ]
+      }
+     ]
+    },
+    {
+     "end": "2025-12-31",
+     "start": "2025-01-01",
+     "metrics": {
+      "net_income": 2651000000,
+      "pretax_income": 2646000000,
+      "income_tax_expense": -5000000,
+      "operating_cash_flow": 700000000,
+      "dividends_paid": 584000000,
+      "total_assets": 45019000000,
+      "cash_and_equivalents": 1038000000,
+      "stockholders_equity": 37817000000,
+      "capital_expenditures": 0,
+      "free_cash_flow": 700000000,
+      "total_debt": 7033000000
+     },
+     "concepts": {
+      "net_income": "ifrs-full:ProfitLoss",
+      "pretax_income": "ifrs-full:ProfitLossBeforeTax",
+      "income_tax_expense": "ifrs-full:IncomeTaxExpenseContinuingOperations",
+      "operating_cash_flow": "ifrs-full:CashFlowsFromUsedInOperatingActivities",
+      "dividends_paid": "ifrs-full:DividendsPaidToEquityHoldersOfParentClassifiedAsFinancingActivities",
+      "total_assets": "ifrs-full:Assets",
+      "cash_and_equivalents": "ifrs-full:CashAndCashEquivalents",
+      "stockholders_equity": "ifrs-full:Equity",
+      "capital_expenditures": "ifrs-full:PurchaseOfPropertyPlantAndEquipmentIntangibleAssetsOtherThanGoodwillInvestmentPropertyAndOtherNoncurrentAssets",
+      "free_cash_flow": "derived:operating_cash_flow-capital_expenditures",
+      "total_debt": "derived:LongtermBorrowings+CurrentBorrowingsAndCurrentPortionOfNoncurrentBorrowings"
+     },
+     "sources": [
+      {
+       "sha256": "d6c41e7f979077e6948b7a3f089243cc4e91f3f92017b201ef319c2654450236",
+       "fiscalYearEnd": "2025-12-31",
+       "knownFrom": "2026-04-30",
+       "metrics": [
+        "capital_expenditures",
+        "cash_and_equivalents",
+        "dividends_paid",
+        "free_cash_flow",
+        "income_tax_expense",
+        "net_income",
+        "operating_cash_flow",
+        "pretax_income",
+        "stockholders_equity",
+        "total_assets",
+        "total_debt"
+       ]
+      }
+     ]
+    }
+   ],
+   "packages": [
+    {
+     "kind": "ISSUER_SITE",
+     "url": "https://www.porsche-se.com/fileadmin/downloads/investorrelations/mandatorypublications/annualreport-25/PorscheSE_KLB_KA-2025-12-31-1-de.xbri",
+     "page": "https://www.porsche-se.com/investor-relations/finanzpublikationen",
+     "sha256": "d6c41e7f979077e6948b7a3f089243cc4e91f3f92017b201ef319c2654450236",
+     "fiscalYearEnd": "2025-12-31",
+     "filed": null,
+     "result": {
+      "status": "PLAUSIBLE",
+      "currency": "EUR",
+      "years": {
+       "2024-12-31": {
+        "start": "2024-01-01",
+        "metrics": {
+         "net_income": {
+          "v": -20017000000,
+          "concept": "ifrs-full:ProfitLoss"
+         },
+         "pretax_income": {
+          "v": -20150000000,
+          "concept": "ifrs-full:ProfitLossBeforeTax"
+         },
+         "income_tax_expense": {
+          "v": -133000000,
+          "concept": "ifrs-full:IncomeTaxExpenseContinuingOperations"
+         },
+         "operating_cash_flow": {
+          "v": 1431000000,
+          "concept": "ifrs-full:CashFlowsFromUsedInOperatingActivities"
+         },
+         "dividends_paid": {
+          "v": 783000000,
+          "concept": "ifrs-full:DividendsPaidToEquityHoldersOfParentClassifiedAsFinancingActivities"
+         },
+         "total_assets": {
+          "v": 42841000000,
+          "concept": "ifrs-full:Assets"
+         },
+         "cash_and_equivalents": {
+          "v": 1686000000,
+          "concept": "ifrs-full:CashAndCashEquivalents"
+         },
+         "stockholders_equity": {
+          "v": 35108000000,
+          "concept": "ifrs-full:Equity"
+         },
+         "capital_expenditures": {
+          "v": 0,
+          "concept": "ifrs-full:PurchaseOfPropertyPlantAndEquipmentIntangibleAssetsOtherThanGoodwillInvestmentPropertyAndOtherNoncurrentAssets"
+         },
+         "free_cash_flow": {
+          "v": 1431000000,
+          "concept": "derived:operating_cash_flow-capital_expenditures"
+         },
+         "total_debt": {
+          "v": 7561000000,
+          "concept": "derived:LongtermBorrowings+CurrentBorrowingsAndCurrentPortionOfNoncurrentBorrowings"
+         }
+        }
+       },
+       "2025-12-31": {
+        "start": "2025-01-01",
+        "metrics": {
+         "net_income": {
+          "v": 2651000000,
+          "concept": "ifrs-full:ProfitLoss"
+         },
+         "pretax_income": {
+          "v": 2646000000,
+          "concept": "ifrs-full:ProfitLossBeforeTax"
+         },
+         "income_tax_expense": {
+          "v": -5000000,
+          "concept": "ifrs-full:IncomeTaxExpenseContinuingOperations"
+         },
+         "operating_cash_flow": {
+          "v": 700000000,
+          "concept": "ifrs-full:CashFlowsFromUsedInOperatingActivities"
+         },
+         "dividends_paid": {
+          "v": 584000000,
+          "concept": "ifrs-full:DividendsPaidToEquityHoldersOfParentClassifiedAsFinancingActivities"
+         },
+         "total_assets": {
+          "v": 45019000000,
+          "concept": "ifrs-full:Assets"
+         },
+         "cash_and_equivalents": {
+          "v": 1038000000,
+          "concept": "ifrs-full:CashAndCashEquivalents"
+         },
+         "stockholders_equity": {
+          "v": 37817000000,
+          "concept": "ifrs-full:Equity"
+         },
+         "capital_expenditures": {
+          "v": 0,
+          "concept": "ifrs-full:PurchaseOfPropertyPlantAndEquipmentIntangibleAssetsOtherThanGoodwillInvestmentPropertyAndOtherNoncurrentAssets"
+         },
+         "free_cash_flow": {
+          "v": 700000000,
+          "concept": "derived:operating_cash_flow-capital_expenditures"
+         },
+         "total_debt": {
+          "v": 7033000000,
+          "concept": "derived:LongtermBorrowings+CurrentBorrowingsAndCurrentPortionOfNoncurrentBorrowings"
+         }
+        }
+       }
+      },
+      "held": []
+     }
+    },
+    {
+     "kind": "ISSUER_SITE",
+     "url": "https://www.porsche-se.com/fileadmin/downloads/investorrelations/mandatorypublications/annualreport-24/Porsche_SE_KA_KLB_ESEF-2024-12-31-de.zip",
+     "page": "https://www.porsche-se.com/investor-relations/finanzpublikationen",
+     "sha256": "07f035ca304dd19066b0d37b007ce1ac9ca1d6d2b1c397e8f45f04eed35e2934",
+     "fiscalYearEnd": "2024-12-31",
+     "filed": null,
+     "result": {
+      "status": "PLAUSIBLE",
+      "currency": "EUR",
+      "years": {
+       "2023-12-31": {
+        "start": "2023-01-01",
+        "metrics": {
+         "net_income": {
+          "v": 5074000000,
+          "concept": "ifrs-full:ProfitLoss"
+         },
+         "pretax_income": {
+          "v": 5122000000,
+          "concept": "ifrs-full:ProfitLossBeforeTax"
+         },
+         "income_tax_expense": {
+          "v": 47000000,
+          "concept": "ifrs-full:IncomeTaxExpenseContinuingOperations"
+         },
+         "operating_cash_flow": {
+          "v": 1873000000,
+          "concept": "ifrs-full:CashFlowsFromUsedInOperatingActivities"
+         },
+         "dividends_paid": {
+          "v": 783000000,
+          "concept": "ifrs-full:DividendsPaidToEquityHoldersOfParentClassifiedAsFinancingActivities"
+         },
+         "total_assets": {
+          "v": 62126000000,
+          "concept": "ifrs-full:Assets"
+         },
+         "cash_and_equivalents": {
+          "v": 494000000,
+          "concept": "ifrs-full:CashAndCashEquivalents"
+         },
+         "stockholders_equity": {
+          "v": 55096000000,
+          "concept": "ifrs-full:Equity"
+         },
+         "capital_expenditures": {
+          "v": 0,
+          "concept": "ifrs-full:PurchaseOfPropertyPlantAndEquipmentIntangibleAssetsOtherThanGoodwillInvestmentPropertyAndOtherNoncurrentAssets"
+         },
+         "free_cash_flow": {
+          "v": 1873000000,
+          "concept": "derived:operating_cash_flow-capital_expenditures"
+         },
+         "total_debt": {
+          "v": 6725000000,
+          "concept": "derived:LongtermBorrowings+CurrentBorrowingsAndCurrentPortionOfNoncurrentBorrowings"
+         }
+        }
+       },
+       "2024-12-31": {
+        "start": "2024-01-01",
+        "metrics": {
+         "net_income": {
+          "v": -20017000000,
+          "concept": "ifrs-full:ProfitLoss"
+         },
+         "pretax_income": {
+          "v": -20150000000,
+          "concept": "ifrs-full:ProfitLossBeforeTax"
+         },
+         "income_tax_expense": {
+          "v": -133000000,
+          "concept": "ifrs-full:IncomeTaxExpenseContinuingOperations"
+         },
+         "operating_cash_flow": {
+          "v": 1431000000,
+          "concept": "ifrs-full:CashFlowsFromUsedInOperatingActivities"
+         },
+         "dividends_paid": {
+          "v": 783000000,
+          "concept": "ifrs-full:DividendsPaidToEquityHoldersOfParentClassifiedAsFinancingActivities"
+         },
+         "total_assets": {
+          "v": 42841000000,
+          "concept": "ifrs-full:Assets"
+         },
+         "cash_and_equivalents": {
+          "v": 1686000000,
+          "concept": "ifrs-full:CashAndCashEquivalents"
+         },
+         "stockholders_equity": {
+          "v": 35108000000,
+          "concept": "ifrs-full:Equity"
+         },
+         "capital_expenditures": {
+          "v": 0,
+          "concept": "ifrs-full:PurchaseOfPropertyPlantAndEquipmentIntangibleAssetsOtherThanGoodwillInvestmentPropertyAndOtherNoncurrentAssets"
+         },
+         "free_cash_flow": {
+          "v": 1431000000,
+          "concept": "derived:operating_cash_flow-capital_expenditures"
+         },
+         "total_debt": {
+          "v": 7561000000,
+          "concept": "derived:LongtermBorrowings+CurrentBorrowingsAndCurrentPortionOfNoncurrentBorrowings"
+         }
+        }
+       }
+      },
+      "held": []
+     }
+    },
+    {
+     "kind": "ISSUER_SITE",
+     "url": "https://www.porsche-se.com/fileadmin/downloads/investorrelations/mandatorypublications/annualreport-23/Porsche_SE_KA_KLB_ESEF-2023-12-31-de.zip",
+     "page": "https://www.porsche-se.com/investor-relations/finanzpublikationen",
+     "sha256": "ff5081c38722cc944304fa8b7f94c7c4616dafacb54268e848aa6fcaf1e8ca1a",
+     "fiscalYearEnd": "2023-12-31",
+     "filed": null,
+     "result": {
+      "status": "PLAUSIBLE",
+      "currency": "EUR",
+      "years": {
+       "2022-12-31": {
+        "start": "2022-01-01",
+        "metrics": {
+         "net_income": {
+          "v": 5492000000,
+          "concept": "ifrs-full:ProfitLoss"
+         },
+         "pretax_income": {
+          "v": 5343000000,
+          "concept": "ifrs-full:ProfitLossBeforeTax"
+         },
+         "income_tax_expense": {
+          "v": -53000000,
+          "concept": "ifrs-full:IncomeTaxExpenseContinuingOperations"
+         },
+         "operating_cash_flow": {
+          "v": 791000000,
+          "concept": "ifrs-full:CashFlowsFromUsedInOperatingActivities"
+         },
+         "dividends_paid": {
+          "v": 783000000,
+          "concept": "ifrs-full:DividendsPaidToEquityHoldersOfParentClassifiedAsFinancingActivities"
+         },
+         "cash_and_equivalents": {
+          "v": 86000000,
+          "concept": "ifrs-full:CashAndCashEquivalents"
+         },
+         "stockholders_equity": {
+          "v": 52139000000,
+          "concept": "ifrs-full:Equity"
+         },
+         "capital_expenditures": {
+          "v": 0,
+          "concept": "ifrs-full:PurchaseOfPropertyPlantAndEquipmentIntangibleAssetsOtherThanGoodwillInvestmentPropertyAndOtherNoncurrentAssets"
+         },
+         "free_cash_flow": {
+          "v": 791000000,
+          "concept": "derived:operating_cash_flow-capital_expenditures"
+         },
+         "total_debt": {
+          "v": 7093000000,
+          "concept": "derived:LongtermBorrowings+CurrentBorrowingsAndCurrentPortionOfNoncurrentBorrowings"
+         }
+        }
+       },
+       "2023-12-31": {
+        "start": "2023-01-01",
+        "metrics": {
+         "net_income": {
+          "v": 5096000000,
+          "concept": "ifrs-full:ProfitLoss"
+         },
+         "pretax_income": {
+          "v": 5143000000,
+          "concept": "ifrs-full:ProfitLossBeforeTax"
+         },
+         "income_tax_expense": {
+          "v": 48000000,
+          "concept": "ifrs-full:IncomeTaxExpenseContinuingOperations"
+         },
+         "operating_cash_flow": {
+          "v": 1873000000,
+          "concept": "ifrs-full:CashFlowsFromUsedInOperatingActivities"
+         },
+         "dividends_paid": {
+          "v": 783000000,
+          "concept": "ifrs-full:DividendsPaidToEquityHoldersOfParentClassifiedAsFinancingActivities"
+         },
+         "cash_and_equivalents": {
+          "v": 494000000,
+          "concept": "ifrs-full:CashAndCashEquivalents"
+         },
+         "stockholders_equity": {
+          "v": 55326000000,
+          "concept": "ifrs-full:Equity"
+         },
+         "capital_expenditures": {
+          "v": 0,
+          "concept": "ifrs-full:PurchaseOfPropertyPlantAndEquipmentIntangibleAssetsOtherThanGoodwillInvestmentPropertyAndOtherNoncurrentAssets"
+         },
+         "free_cash_flow": {
+          "v": 1873000000,
+          "concept": "derived:operating_cash_flow-capital_expenditures"
+         },
+         "total_debt": {
+          "v": 6725000000,
+          "concept": "derived:LongtermBorrowings+CurrentBorrowingsAndCurrentPortionOfNoncurrentBorrowings"
+         }
+        }
+       }
+      },
+      "held": []
+     }
+    },
+    {
+     "kind": "ISSUER_SITE",
+     "url": "https://www.porsche-se.com/fileadmin/downloads/investorrelations/mandatorypublications/annualreport-22/Porsche_SE_KA_KLB_ESEF-2022-12-31.zip",
+     "page": "https://www.porsche-se.com/investor-relations/finanzpublikationen",
+     "sha256": "ead5c541ae7652c24f4f47c6713ed38bc2ca2608a9ebc615a09cd07af77b83aa",
+     "fiscalYearEnd": "2022-12-31",
+     "filed": null,
+     "result": {
+      "status": "PLAUSIBLE",
+      "currency": "EUR",
+      "years": {
+       "2021-12-31": {
+        "start": "2021-01-01",
+        "metrics": {
+         "net_income": {
+          "v": 4566000000,
+          "concept": "ifrs-full:ProfitLoss"
+         },
+         "pretax_income": {
+          "v": 4565000000,
+          "concept": "ifrs-full:ProfitLossBeforeTax"
+         },
+         "income_tax_expense": {
+          "v": 3000000,
+          "concept": "ifrs-full:IncomeTaxExpenseContinuingOperations"
+         },
+         "operating_cash_flow": {
+          "v": 733000000,
+          "concept": "ifrs-full:CashFlowsFromUsedInOperatingActivities"
+         },
+         "dividends_paid": {
+          "v": 676000000,
+          "concept": "ifrs-full:DividendsPaidToEquityHoldersOfParentClassifiedAsFinancingActivities"
+         },
+         "total_assets": {
+          "v": 42533000000,
+          "concept": "ifrs-full:Assets"
+         },
+         "cash_and_equivalents": {
+          "v": 271000000,
+          "concept": "ifrs-full:CashAndCashEquivalents"
+         },
+         "stockholders_equity": {
+          "v": 42196000000,
+          "concept": "ifrs-full:EquityAttributableToOwnersOfParent"
+         },
+         "capital_expenditures": {
+          "v": 0,
+          "concept": "ifrs-full:PurchaseOfPropertyPlantAndEquipmentIntangibleAssetsOtherThanGoodwillInvestmentPropertyAndOtherNoncurrentAssets"
+         },
+         "free_cash_flow": {
+          "v": 733000000,
+          "concept": "derived:operating_cash_flow-capital_expenditures"
+         }
+        }
+       },
+       "2022-12-31": {
+        "start": "2022-01-01",
+        "metrics": {
+         "net_income": {
+          "v": 4787000000,
+          "concept": "ifrs-full:ProfitLoss"
+         },
+         "pretax_income": {
+          "v": 4634000000,
+          "concept": "ifrs-full:ProfitLossBeforeTax"
+         },
+         "income_tax_expense": {
+          "v": -56000000,
+          "concept": "ifrs-full:IncomeTaxExpenseContinuingOperations"
+         },
+         "operating_cash_flow": {
+          "v": 791000000,
+          "concept": "ifrs-full:CashFlowsFromUsedInOperatingActivities"
+         },
+         "dividends_paid": {
+          "v": 783000000,
+          "concept": "ifrs-full:DividendsPaidToEquityHoldersOfParentClassifiedAsFinancingActivities"
+         },
+         "total_assets": {
+          "v": 58786000000,
+          "concept": "ifrs-full:Assets"
+         },
+         "cash_and_equivalents": {
+          "v": 86000000,
+          "concept": "ifrs-full:CashAndCashEquivalents"
+         },
+         "stockholders_equity": {
+          "v": 51417000000,
+          "concept": "ifrs-full:EquityAttributableToOwnersOfParent"
+         },
+         "capital_expenditures": {
+          "v": 0,
+          "concept": "ifrs-full:PurchaseOfPropertyPlantAndEquipmentIntangibleAssetsOtherThanGoodwillInvestmentPropertyAndOtherNoncurrentAssets"
+         },
+         "free_cash_flow": {
+          "v": 791000000,
+          "concept": "derived:operating_cash_flow-capital_expenditures"
+         }
+        }
+       }
+      },
+      "held": []
+     }
+    }
+   ],
+   "errors": []
+  }
+ ]
+}

@@ -60,6 +60,21 @@
    - sharesAt: verwaesserte durchschnittliche Aktienzahl des juengsten
      bekannten Geschaeftsjahres; daraus der Boersenwert (Kurs x Aktien).
 
+   NACHTRAG 23.12.2026 (europe-fundamental-doc-1.2.0, Owner: fehlende Geschaeftszahlen
+   aus den amtlichen ESEF-Jahresberichten):
+   - supplementWithEsef: Jahreswerte aus discover/data/europe-esef/quant-inputs.json
+     (Erzeuger scripts/official-filings/esef-quant-inputs.mjs) ergaenzen das Dokument nur
+     dort, wo fuer dieselbe Kennzahl und dasselbe Geschaeftsjahresende nichts steht
+     (Fiscal.ai hat Vorrang). Ohne Fiscal-Projektion traegt ESEF das Dokument allein.
+     Nur bei gleicher Berichtswaehrung und nur, wenn das juengste ESEF-Geschaeftsjahr
+     mindestens so jung ist wie der juengste Jahreswert des Dokuments. Bekannt ab: Veroeffentlichung des Berichts, sonst
+     Geschaeftsjahresende des Berichts + 120 Tage (gleiche Regel wie oben). Jede Zeile
+     traegt ihre Herkunft in der Spalte "accn" ("ESEF:<Hash>"); die Liste der ergaenzten
+     Werte geht an den Erzeuger (Herkunft je Wert im Quant-Stand).
+   - ESEF liefert nur Geschaeftsjahre, keine Quartale: gerechnet wird damit nur, was die
+     Rechnung ohnehin aus Jahreswerten nimmt (Bilanz, Jahresreihen) und ueber
+     toFiscalYearDoc (Geschaeftsjahr statt letzte zwoelf Monate).
+
    BRANCHENVORLAGEN
    Ohne SIC traegt die Vorlage von Fiscal.ai (fetch.reportingTemplate) die
    Zuordnung: "Financials" und "Capital Markets" -> Bilanzbank-Vorlage
@@ -71,7 +86,7 @@
   "use strict";
   var isNode = typeof module !== "undefined" && module.exports;
 
-  var VERSION = "europe-fundamental-doc-1.1.0";
+  var VERSION = "europe-fundamental-doc-1.2.0";
   var SCHEMA = "vu-consumer-fundamentals-1.0.0";
   var LAG = Object.freeze({ QUARTER_DAYS: 60, ANNUAL_DAYS: 120 });
   var TTM_MAX_AGE_DAYS = 400;
@@ -225,7 +240,63 @@
     return { value: r[3], fy: r[0], end: r[2], knownFrom: r[4], basis: "DILUTED_WEIGHTED_AVERAGE_FY" };
   }
 
-  var api = { VERSION: VERSION, SCHEMA: SCHEMA, LAG: LAG, TTM_MAX_AGE_DAYS: TTM_MAX_AGE_DAYS, ASSUMPTION_TEXT: ASSUMPTION_TEXT,
+  /* Kennzahlen, die ESEF ergaenzen darf (Konsumschicht-Namen, nur Jahreswerte). */
+  var ESEF_METRICS = ["revenue", "net_income", "operating_income", "pretax_income", "income_tax_expense", "gross_profit",
+    "operating_cash_flow", "capital_expenditures", "free_cash_flow", "dividends_paid", "eps_diluted", "total_assets",
+    "stockholders_equity", "cash_and_equivalents", "total_debt"];
+
+  /**
+   * doc: Dokument aus toConsumerDoc oder null (keine Fiscal-Projektion). entry: ein Titel aus quant-inputs.json.
+   * Rueckgabe {doc, added: [{metric, end, knownFrom, sha256, concept}], reason}. Das Eingangsdokument bleibt unveraendert.
+   */
+  function supplementWithEsef(doc, entry) {
+    var none = function (reason) { return { doc: doc, added: [], reason: reason }; };
+    if (!entry || !Array.isArray(entry.years) || !entry.years.length) return none("NO_ESEF_YEARS");
+    if (!/^[A-Z]{3}$/.test(String(entry.currency || ""))) return none("NO_ESEF_CURRENCY");
+    if (doc && doc.currency && doc.currency !== entry.currency) return none("REPORTING_CURRENCY_MISMATCH");
+    /* Nur ein aktueller ESEF-Stand: sein juengstes Geschaeftsjahr reicht mindestens bis zum juengsten Jahreswert des
+       Dokuments. Sonst stuenden alte Jahre neben neuen (z. B. eine Wachstumsrate, die zwei Jahre frueher endet). */
+    var esefLatest = entry.years.map(function (y) { return y && y.end; }).filter(isDate).sort().pop();
+    var docLatest = null;
+    if (doc && doc.annual) ["revenue", "net_income", "operating_income"].forEach(function (m) {
+      (doc.annual[m] || []).forEach(function (r) { if (isDate(r[2]) && (!docLatest || r[2] > docLatest)) docLatest = r[2]; });
+    });
+    if (docLatest && (!esefLatest || esefLatest < docLatest)) return none("ESEF_NOT_CURRENT");
+    var out = {};
+    if (doc) Object.keys(doc).forEach(function (k) { out[k] = doc[k]; });
+    else {
+      out = { schema: SCHEMA, version: VERSION, securityIds: [entry.securityId], tickers: entry.ticker ? [entry.ticker] : [], name: entry.name || null,
+        source: { provider: "ESEF", projection: null, mapping: null },
+        availability: "ESEF: Veroeffentlichung des Berichts, sonst Geschaeftsjahresende + " + LAG.ANNUAL_DAYS + " Tage",
+        reportingTemplate: null, currency: entry.currency, units: {},
+        columns: ["fy", "fp", "end", "v", "filed", "accn", "derived"], annual: {}, quarterly: {}, ttm: {} };
+    }
+    var annual = {};
+    Object.keys(out.annual || {}).forEach(function (m) { annual[m] = out.annual[m].slice(); });
+    var added = [];
+    entry.years.forEach(function (y) {
+      if (!y || !isDate(y.end) || !y.metrics) return;
+      ESEF_METRICS.forEach(function (m) {
+        var v = y.metrics[m];
+        if (!finite(v)) return;
+        var rows = annual[m] || [];
+        if (rows.some(function (r) { return r[2] === y.end; })) return;
+        var src = (y.sources || []).filter(function (s) { return s && Array.isArray(s.metrics) && s.metrics.indexOf(m) >= 0; })[0];
+        if (!src || !isDate(src.knownFrom)) return;
+        var concept = y.concepts && y.concepts[m] || null;
+        rows.push([Number(y.end.slice(0, 4)), "FY", y.end, v, src.knownFrom, "ESEF:" + String(src.sha256 || "").slice(0, 12), /^derived:/.test(String(concept)) ? 1 : 0]);
+        rows.sort(function (a, b) { return a[2] < b[2] ? -1 : a[2] > b[2] ? 1 : 0; });
+        annual[m] = rows;
+        added.push({ metric: m, end: y.end, knownFrom: src.knownFrom, sha256: src.sha256, concept: concept });
+      });
+    });
+    if (!added.length) return none("NOTHING_MISSING");
+    out.annual = annual;
+    out.esef = { added: added.length };
+    return { doc: out, added: added, reason: null };
+  }
+
+  var api = { VERSION: VERSION, ESEF_METRICS: ESEF_METRICS, supplementWithEsef: supplementWithEsef, SCHEMA: SCHEMA, LAG: LAG, TTM_MAX_AGE_DAYS: TTM_MAX_AGE_DAYS, ASSUMPTION_TEXT: ASSUMPTION_TEXT,
     TEMPLATE_BY_REPORTING: TEMPLATE_BY_REPORTING, templateFor: templateFor, knownQuarter: knownQuarter, knownAnnual: knownAnnual, knownAnnualFrom: knownAnnualFrom,
     toFiscalYearDoc: toFiscalYearDoc, sharesAt: sharesAt, FILED_MIN_DAYS: FILED_MIN_DAYS,
     toConsumerDoc: toConsumerDoc };

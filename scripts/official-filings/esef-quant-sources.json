@@ -1,0 +1,23 @@
+{
+ "schema": "vu-europe-esef-quant-sources-1",
+ "checkedAt": "2026-12-23",
+ "rule": "Nur ESEF-Konzernpakete (Jahresfinanzbericht mit Konzernabschluss) von der eigenen Website des Emittenten; SHA-256 bindet die Datei. Nicht: Unternehmensregister, Bundesanzeiger, Datenanbieter. Titel ohne Eintrag fragt der Erzeuger zusaetzlich bei filings.xbrl.org ab (esef-quant-inputs.mjs).",
+ "sources": [
+  {"ticker": "PAH3.DE", "lei": "52990053Z17ZYM1KFV27", "name": "Porsche Automobil Holding SE", "fiscalYearEnd": "2025-12-31", "zipUrl": "https://www.porsche-se.com/fileadmin/downloads/investorrelations/mandatorypublications/annualreport-25/PorscheSE_KLB_KA-2025-12-31-1-de.xbri", "pageUrl": "https://www.porsche-se.com/investor-relations/finanzpublikationen", "sha256": "d6c41e7f979077e6948b7a3f089243cc4e91f3f92017b201ef319c2654450236", "bytes": 1903833},
+  {"ticker": "PAH3.DE", "lei": "52990053Z17ZYM1KFV27", "name": "Porsche Automobil Holding SE", "fiscalYearEnd": "2024-12-31", "zipUrl": "https://www.porsche-se.com/fileadmin/downloads/investorrelations/mandatorypublications/annualreport-24/Porsche_SE_KA_KLB_ESEF-2024-12-31-de.zip", "pageUrl": "https://www.porsche-se.com/investor-relations/finanzpublikationen", "sha256": "07f035ca304dd19066b0d37b007ce1ac9ca1d6d2b1c397e8f45f04eed35e2934", "bytes": 3703482},
+  {"ticker": "PAH3.DE", "lei": "52990053Z17ZYM1KFV27", "name": "Porsche Automobil Holding SE", "fiscalYearEnd": "2023-12-31", "zipUrl": "https://www.porsche-se.com/fileadmin/downloads/investorrelations/mandatorypublications/annualreport-23/Porsche_SE_KA_KLB_ESEF-2023-12-31-de.zip", "pageUrl": "https://www.porsche-se.com/investor-relations/finanzpublikationen", "sha256": "ff5081c38722cc944304fa8b7f94c7c4616dafacb54268e848aa6fcaf1e8ca1a", "bytes": 2346439},
+  {"ticker": "PAH3.DE", "lei": "52990053Z17ZYM1KFV27", "name": "Porsche Automobil Holding SE", "fiscalYearEnd": "2022-12-31", "zipUrl": "https://www.porsche-se.com/fileadmin/downloads/investorrelations/mandatorypublications/annualreport-22/Porsche_SE_KA_KLB_ESEF-2022-12-31.zip", "pageUrl": "https://www.porsche-se.com/investor-relations/finanzpublikationen", "sha256": "ead5c541ae7652c24f4f47c6713ed38bc2ca2608a9ebc615a09cd07af77b83aa", "bytes": 969397}
+ ],
+ "notFound": [
+  {"ticker": "LXS.DE", "checkedAt": "2026-12-23", "note": "lanxess.com/de-de/investoren/reporting fuehrt ESEF-Pakete nur bis Geschaeftsjahr 2023 (lanxess-ag-2023-einreichung-wpb-ffm.zip); 2024 und 2025 nur PDF. Aelter als die Fiscal-Jahre, deshalb nicht gelistet."},
+  {"ticker": "BYW6.DE", "checkedAt": "2026-12-23", "note": "baywa.com: kein ESEF-Paket; Konzernabschluss 2025 verschoben (Sanierung), Veroeffentlichung angekuendigt fuer 30.10.2026, auf der Website nicht als ESEF-Paket auffindbar."},
+  {"ticker": "1U1.DE", "checkedAt": "2026-12-23", "note": "1und1.ag/investor-relations/berichte/archiv: nur PDF (GB, JA, Quartale)."},
+  {"ticker": "MLP.DE", "checkedAt": "2026-12-23", "note": "Website ohne ESEF-Paket (Suche ueber zwei Linkebenen)."},
+  {"ticker": "PSM.DE", "checkedAt": "2026-12-23", "note": "Website ohne ESEF-Paket (Suche ueber zwei Linkebenen)."},
+  {"ticker": "SAX.DE", "checkedAt": "2026-12-23", "note": "ir.stroeer.com ohne ESEF-Paket (Suche ueber zwei Linkebenen)."},
+  {"ticker": "SYZ.DE", "checkedAt": "2026-12-23", "note": "Website ohne ESEF-Paket (Suche ueber zwei Linkebenen)."},
+  {"ticker": "NC5A.DE", "checkedAt": "2026-12-23", "note": "norcom.de ohne ESEF-Paket (Suche ueber zwei Linkebenen)."},
+  {"ticker": "GIL.DE", "checkedAt": "2026-12-23", "note": "ir.dmgmori.com ohne ESEF-Paket (Suche ueber zwei Linkebenen)."},
+  {"ticker": "TPE.DE", "checkedAt": "2026-12-23", "note": "pvatepla.com ohne ESEF-Paket (Suche ueber zwei Linkebenen)."}
+ ]
+}
