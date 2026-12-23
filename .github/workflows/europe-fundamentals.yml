@@ -27,9 +27,9 @@ on:
         options: [dax, indices, xetr, all]
         default: dax
       mode:
-        description: 'incremental (nur faellige), full (alle im Umfang neu), reindex (ohne Abruf), schluesselsuche (company/list, 0 Credits: Fiscal-Schluessel fuer nicht gefundene Titel, nur Bericht), esef (nur amtliche ESEF-Jahresberichte, 0 Credits)'
+        description: 'incremental (nur faellige), full (alle im Umfang neu), reindex (ohne Abruf), schluesselsuche (company/list, 0 Credits: Fiscal-Schluessel fuer nicht gefundene Titel, nur Bericht), abdeckung (company/list, 0 Credits: alle Katalogtitel, nur Bericht), esef (nur amtliche ESEF-Jahresberichte, 0 Credits)'
         type: choice
-        options: [incremental, full, reindex, schluesselsuche, esef]
+        options: [incremental, full, reindex, schluesselsuche, abdeckung, esef]
         default: incremental
       dry_run:
         description: 'Nur Plan, kein Abruf, kein Commit'
@@ -104,6 +104,7 @@ jobs:
         run: |
           set -euo pipefail
           if [ "$MODE" = "schluesselsuche" ]; then node scripts/firecrawl/fiscal-key-search.mjs --dry-run; exit 0; fi
+          if [ "$MODE" = "abdeckung" ]; then node scripts/firecrawl/fiscal-key-search.mjs --alle --dry-run; exit 0; fi
           node scripts/firecrawl/europe-fundamentals.mjs --dry-run --scope="$SCOPE" --mode="$MODE" --budget="$BUDGET"
       # Guthaben vor jedem Abruf (0 Credits, scripts/firecrawl/credit-balance.mjs): deckt es das Budget nicht, startet kein
       # Abruf (Owner 21.12.2026: nur aus dem vorhandenen Guthaben, nie nachbuchen oder ueberziehen). Stand nur im Log.
@@ -113,7 +114,7 @@ jobs:
           FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
         run: |
           set -euo pipefail
-          if [ "$MODE" = "schluesselsuche" ]; then need=0; else need="$BUDGET"; fi
+          if [ "$MODE" = "schluesselsuche" ] || [ "$MODE" = "abdeckung" ]; then need=0; else need="$BUDGET"; fi
           node scripts/firecrawl/credit-balance.mjs --need="$need"
       - name: Schluesselsuche (company/list, 0 Credits, nur Bericht)
         if: env.DRY_RUN != 'true' && env.MODE == 'schluesselsuche'
@@ -123,9 +124,18 @@ jobs:
           set -euo pipefail
           node scripts/firecrawl/fiscal-key-search.mjs --report="$RUNNER_TEMP/fiscal-key-search.md"
           cat "$RUNNER_TEMP/fiscal-key-search.md" >> "$GITHUB_STEP_SUMMARY"
+      # Abdeckungspruefung aller Katalogtitel (23.12.2026, Vorbereitung Fiscal-Tageskurse): 0 Credits, nur Schluessel und Status.
+      - name: Abdeckung (company/list, 0 Credits, nur Bericht)
+        if: env.DRY_RUN != 'true' && env.MODE == 'abdeckung'
+        env:
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+        run: |
+          set -euo pipefail
+          node scripts/firecrawl/fiscal-key-search.mjs --alle --report="$RUNNER_TEMP/fiscal-abdeckung.md"
+          cat "$RUNNER_TEMP/fiscal-abdeckung.md" >> "$GITHUB_STEP_SUMMARY"
       - name: Abruf und Projektion
         id: lauf
-        if: env.DRY_RUN != 'true' && env.MODE != 'schluesselsuche'
+        if: env.DRY_RUN != 'true' && env.MODE != 'schluesselsuche' && env.MODE != 'abdeckung'
         env:
           FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
         run: |

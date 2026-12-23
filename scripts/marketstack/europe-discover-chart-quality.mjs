@@ -26,7 +26,10 @@ function calendarState(calendar, listing, now) {
  * Indexmitglieder, die Marketstack nicht liefert, sind Fiscal.ai-Tagesschluesse die Reihenquelle. Die Beobachtungen
  * tragen dieselbe Huelle (raw/normalized/provenance), ihre Antwort-Bindung nennt den Endpunkt FISCAL_ENDPOINT mit
  * Handelsplatz und Symbol der Xetra-Linie. Gilt nur, wenn die Kursbasis des Listings FISCAL_CLOSE ist; die Reihe
- * heisst dann FISCAL_ADJUSTED_CLOSE (von der Quelle bereinigt, nur Schluss). Alle anderen Regeln unveraendert. */
+ * heisst dann FISCAL_ADJUSTED_CLOSE (von der Quelle bereinigt, nur Schluss). Alle anderen Regeln unveraendert.
+ * Variante FISCAL_DAILY (23.12.2026, scripts/firecrawl/europe-fiscal-daily.mjs, Schalter standardmaessig aus): der Refresh
+ * markiert eine Marketstack-Notierung mit closeSourceVariant FISCAL_DAILY, wenn ihre neuen Tage aus Fiscal kommen; dann
+ * ist die Antwort-Bindung FISCAL_ENDPOINT. Kursbasis, Symbol, Handelsplatz und Waehrung muessen weiter exakt passen. */
 export const FISCAL_ENDPOINT = 'fiscal-ai:prices/daily';
 const fiscalListing = listing => listing?.quoteBasis?.kind==='FISCAL_CLOSE'&&listing.quoteBasis.provider==='FISCAL_AI'&&listing.quoteBasis.closeOnly===true;
 function quoteBound(listing) {
@@ -40,7 +43,7 @@ function quoteBound(listing) {
 }
 function sourceBound(row, listing, symbols) {
   const p=row.provenance, r=p?.responses?.find(r=>r.id===p.rawResponseId&&r.sha256===p.rawSha256);
-  return Boolean(SHA(p?.rawSha256)&&SHA(p?.normalizedSha256)&&r&&r.status===200&&(fiscalListing(listing)?r.endpoint===FISCAL_ENDPOINT:['/eod','/eod/latest'].includes(r.endpoint))&&r.params?.exchange===listing.mic&&
+  return Boolean(SHA(p?.rawSha256)&&SHA(p?.normalizedSha256)&&r&&r.status===200&&(fiscalListing(listing)||listing.closeSourceVariant==='FISCAL_DAILY'?r.endpoint===FISCAL_ENDPOINT:['/eod','/eod/latest'].includes(r.endpoint))&&r.params?.exchange===listing.mic&&
     String(r.params?.symbols||'').split(',').includes(row.normalized?.providerTicker??row.raw?.symbol)&&symbols.has(row.normalized?.providerTicker??row.raw?.symbol));
 }
 /** Exclusions are immutable known prior RAW quarantines, including Review rows.
