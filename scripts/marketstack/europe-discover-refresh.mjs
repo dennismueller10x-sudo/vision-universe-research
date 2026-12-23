@@ -179,6 +179,11 @@ function carryEvidence(previous,list,now){
  * quoteBasis.kind FISCAL_CLOSE; the Marketstack refresh never requests them
  * (their symbol is unknown to Marketstack) and leaves prices and proofs
  * unchanged; the unchanged gates still judge their freshness. */
+/** Fiscal-Tageskurse (23.12.2026, scripts/firecrawl/europe-fiscal-daily.mjs, Schalter core/registry/europe-price-source.json):
+ * Toleranz fuer den Ueberlappungsvergleich, wenn der letzte veroeffentlichte Schluss aus Fiscal stammt, und der
+ * Herkunftsblock provenance.closeSource (Tage aus Fiscal). Ohne Fiscal-Tage wirkt beides nicht. */
+export const FISCAL_DAILY_TOLERANCE=0.005;
+export function FISCAL_DAILY_PROVENANCE(prev,dates,now){const all=[...new Set([...(prev?.dates||[]),...dates])].sort();return {kind:'FISCAL_DAILY_CLOSE',version:'europe-fiscal-daily-1',provider:'FISCAL_AI',via:'FIRECRAWL_ALEXANDRIA',rightsRef:'core/rights/fiscal-display.json',basis:'LATEST_CLOSE_UNADJUSTED_AT_FETCH',closeOnly:true,evaluatedAt:now,dates:all};}
 export const isFiscalCloseSource=s=>s?.listings?.[0]?.discoverChart?.quoteBasis?.kind==='FISCAL_CLOSE';
 export const FISCAL_SOURCE_HOLD='FISCAL_CLOSE_SOURCE';
 
@@ -319,6 +324,8 @@ export function fillWindow(provenance,points){
   out={...out,fill};
  }
  if(out.noTrade&&Array.isArray(out.noTrade.dates)&&first)out={...out,noTrade:{...out.noTrade,dates:out.noTrade.dates.filter(d=>d>=first)}};
+ // Fiscal-Tageskurse (scripts/firecrawl/europe-fiscal-daily.mjs): Herkunft je Tag, im 1Y-Fenster nur die enthaltenen Tage.
+ if(out.closeSource&&Array.isArray(out.closeSource.dates))out={...out,closeSource:{...out.closeSource,dates:out.closeSource.dates.filter(d=>keep.has(d))}};
  return out;
 }
 
@@ -352,8 +359,11 @@ export function mergeRefresh({baseline,results,now,runSummary}){
   else if(!r?.ok)hold='PROVIDER_REQUEST_FAILED:'+(r?.reason||'MISSING');
   else if(!r.complete)hold='PROVIDER_PAGINATION_INCOMPLETE';
   if(!hold){
-   const listing={...l,listingKey:l.listingId,securityId:s.securityId,companyId:s.companyId,isin:s.isin,quoteUnit:base.quoteUnit,quoteBasis:base.quoteBasis};
-   const overlap=r.observations.filter(o=>o.normalized.tradingDate===base.lastDate);
+   const listing={...l,listingKey:l.listingId,securityId:s.securityId,companyId:s.companyId,isin:s.isin,quoteUnit:base.quoteUnit,quoteBasis:base.quoteBasis,...(r.fiscalDaily?{closeSourceVariant:'FISCAL_DAILY'}:{})};
+   let overlap=r.observations.filter(o=>o.normalized.tradingDate===base.lastDate);
+   // Stammt der letzte veroeffentlichte Schluss aus Fiscal (provenance.closeSource), vergleicht Marketstack mit Toleranz:
+   // zwei Quellen runden verschieden. Innerhalb der Toleranz bleibt der veroeffentlichte Schluss (kein Halt, kein Sprung).
+   if(FISCAL_DAILY_TOLERANCE&&long.provenance?.closeSource?.dates?.includes(base.lastDate))overlap=overlap.filter(o=>Math.abs(Number(o.raw.close)/one.points.at(-1)[1]-1)>FISCAL_DAILY_TOLERANCE);
    if(overlap.some(o=>Number(o.raw.close)!==one.points.at(-1)[1])){
     // A single revised provider close for the last published date can be
     // re-accepted (REACCEPT_POLICY); several different closes never.
@@ -414,7 +424,7 @@ export function mergeRefresh({baseline,results,now,runSummary}){
   const maxProof={...maxOld,pointsSha256:hash(points),segmentsSha256:hash(segments),lastDate:points.at(-1)[0],observationCount:points.length,spanDays:(Date.parse(points.at(-1)[0])-Date.parse(points[0][0]))/DAY,chartStatus:limited&&maxOld.chartStatus==='CHART_READY'?'CHART_LIMITED':maxOld.chartStatus,
    calendarSource:cal.source,calendarSourceSha256:CALENDAR_SOURCE_SHA256,evaluatedAt:now,sourceEvaluatedAt:now,sourceInputSha256:hash({previous:maxOld.sourceInputSha256,refresh:evaluated.sourceInputSha256}),
    calendarMigration:{previousSha256:maxOld.calendarSourceSha256,sourceSha256:CALENDAR_SOURCE_SHA256,kind:'RULE_CALENDAR_REPRODUCES_PREVIOUS_SCHEDULE'},
-   refresh:{kind:'APPEND_ONLY_AUTHENTICATED_CLOSE',previousLastDate:tailInfo.previousLast,appended:tail.length,missingSessions:tailInfo.missingSessions,rejected:rejected.length,...(truncatedBefore?{unpublishedFrom:truncatedBefore,reason:'UNEXPLAINED_CLOSE_DISCONTINUITY'}:{}),...(accepted.length?{reacceptance:accepted}:{})}};
+   refresh:{kind:'APPEND_ONLY_AUTHENTICATED_CLOSE',previousLastDate:tailInfo.previousLast,appended:tail.length,missingSessions:tailInfo.missingSessions,rejected:rejected.length,...(truncatedBefore?{unpublishedFrom:truncatedBefore,reason:'UNEXPLAINED_CLOSE_DISCONTINUITY'}:{}),...(accepted.length?{reacceptance:accepted}:{}),...(r.fiscalDaily?{source:'FISCAL_DAILY'}:{})}};
   maxProof.status=maxProof.chartStatus;
   maxProof.evidenceRef={verified:true,sha256:hash({previous:maxOld.evidenceRef.sha256,rawResponseSha256:rawHashes,sourceInputSha256:maxProof.sourceInputSha256,pointsSha256:maxProof.pointsSha256,segmentsSha256:maxProof.segmentsSha256,calendarSha256:CALENDAR_SOURCE_SHA256,immutableExclusionsSha256:maxProof.immutableExclusionsSha256})};
   delete maxProof.calendarProof;delete maxProof.sessionEvaluation;
@@ -437,11 +447,13 @@ export function mergeRefresh({baseline,results,now,runSummary}){
   l.discoverDisplay={...l.discoverDisplay,ranges:policies};
   const card={symbol:l.ticker,companyName:s.name,securityId:s.securityId,companyId:s.companyId,listingId:l.listingId,region:'EUROPE',currency:l.currency,asOf:l.latest.date,price:{value:w1._window.points.at(-1)[1]},priceSeries:{points:w1._window.points},visualQualityStatus:w1._q.visualQualityStatus,logoQuality:s.logo?.status==='LOGO_SUSPECT'?'LOGO_FALLBACK':s.logo?.status,performanceComparable:w1._segments.length===1,cardFundamentals:s.cardFundamentals};
   if(s.homeCardQuality)s.homeCardQuality=Home.homeCardQuality(card);
-  const shortProvenance=fillWindow(one.provenance,shortPoints),ohlc=ohlcRows({previous:one.ohlc,points:shortPoints,observations:r.observations,fillDates:shortProvenance?.fill?.dates});
+  // Fiscal-Tageskurse: Herkunft der angehaengten Tage in provenance.closeSource (lange Reihe und 1Y-Fenster).
+  const fdDates=r.fiscalDaily?tail.map(p=>p[0]):[],longProvenance=fdDates.length?{...long.provenance,closeSource:FISCAL_DAILY_PROVENANCE(long.provenance?.closeSource,fdDates,now,null)}:long.provenance;
+  const shortProvenance=fillWindow(fdDates.length?{...one.provenance,closeSource:longProvenance.closeSource}:one.provenance,shortPoints),ohlc=ohlcRows({previous:one.ohlc,points:shortPoints,observations:r.observations,fillDates:shortProvenance?.fill?.dates});
   const {ohlc:_oldOhlc,...oneRest}=one;
   files.series.set(s.securityId,{...oneRest,points:shortPoints,segments:shortSegments,provenance:{...shortProvenance,evidenceRef:shortProof.evidenceRef.sha256,sourceInputSha256:shortProof.sourceInputSha256},...(ohlc?{ohlc}:{})});
-  files.long.set(s.securityId,{...long,points,segments,provenance:{...long.provenance,evidenceRef:maxProof.evidenceRef.sha256,sourceInputSha256:maxProof.sourceInputSha256}});
-  rows.push({before,after:{securityId:s.securityId,lastDate:maxProof.lastDate,lastClose:points.at(-1)[1],observations1Y:shortPoints.length,appended:tail.length,missingSessions:tailInfo.missingSessions,rejected:rejected.length,rawResponseSha256:rawHashes,evidenceRef:maxProof.evidenceRef.sha256,unpublishedFrom:truncatedBefore,criticalIssues,providerAttempts:r.attempts,...(accepted.length?{reaccepted:accepted}:{}),status:'REFRESHED'}});
+  files.long.set(s.securityId,{...long,points,segments,provenance:{...longProvenance,evidenceRef:maxProof.evidenceRef.sha256,sourceInputSha256:maxProof.sourceInputSha256}});
+  rows.push({before,after:{securityId:s.securityId,lastDate:maxProof.lastDate,lastClose:points.at(-1)[1],observations1Y:shortPoints.length,appended:tail.length,missingSessions:tailInfo.missingSessions,rejected:rejected.length,rawResponseSha256:rawHashes,evidenceRef:maxProof.evidenceRef.sha256,unpublishedFrom:truncatedBefore,criticalIssues,providerAttempts:r.attempts,...(r.fiscalDaily?{source:'FISCAL_DAILY'}:{}),...(accepted.length?{reaccepted:accepted}:{}),status:'REFRESHED'}});
   for(const a of accepted)reaccepted.push({securityId:s.securityId,...a});
  }
  const calendar={schema:'europe-exact-mic-display-calendar-1',generatedAt:now,sourceFileSha256:CALENDAR_SOURCE_SHA256,generator:{version:Calendar.VERSION,module:'/core/europe-exchange-calendar.js',window:'DERIVED_FROM_DATA_AND_RUN_DATE'},calendars:{}};
@@ -486,12 +498,15 @@ export async function writeRefresh({root,out,baseline,merged,now}){
  manifest.catalog=await emit('catalog.json',merged.catalog);manifest.calendar=await emit('calendar.json',merged.calendar);
  manifest.generatedAt=now;
  manifest.publication=merged.publication;
- manifest.refresh={kind:'APPEND_ONLY_AUTHENTICATED_CLOSE',evaluatedAt:now,provider:'MARKETSTACK',requests:merged.runSummary.requests,reservedCredits:merged.runSummary.reservedCredits,actualBilledCredits:merged.runSummary.actualBilledCredits??'UNKNOWN',quota:merged.runSummary.quota??null,refreshed:merged.rows.filter(r=>r.after.status==='REFRESHED').length,held:merged.held.map(h=>({securityId:h.before.securityId,reason:h.after.reason,...(h.after.evidence?{evidence:h.after.evidence}:{})})),reaccepted:merged.reaccepted??[],delisted:merged.runSummary.delisted??[],calendarSha256:CALENDAR_SOURCE_SHA256,calendarWindow:merged.window,schedule:merged.runSummary.scheduled===true,preExcluded:merged.runSummary.preExcluded??[],knownInvalidReprobe:merged.runSummary.reprobeKnownInvalid===true};
+ manifest.refresh={kind:'APPEND_ONLY_AUTHENTICATED_CLOSE',evaluatedAt:now,provider:'MARKETSTACK',requests:merged.runSummary.requests,reservedCredits:merged.runSummary.reservedCredits,actualBilledCredits:merged.runSummary.actualBilledCredits??'UNKNOWN',quota:merged.runSummary.quota??null,refreshed:merged.rows.filter(r=>r.after.status==='REFRESHED').length,held:merged.held.map(h=>({securityId:h.before.securityId,reason:h.after.reason,...(h.after.evidence?{evidence:h.after.evidence}:{})})),reaccepted:merged.reaccepted??[],delisted:merged.runSummary.delisted??[],calendarSha256:CALENDAR_SOURCE_SHA256,calendarWindow:merged.window,schedule:merged.runSummary.scheduled===true,preExcluded:merged.runSummary.preExcluded??[],knownInvalidReprobe:merged.runSummary.reprobeKnownInvalid===true,
+  ...(merged.runSummary.fiscalDaily?{fiscalDaily:merged.runSummary.fiscalDaily}:{})};
+ // Fiscal-Tageskurse: Credits je Monat (harter Monatsdeckel) und die letzten Laeufe, nur Zaehlungen.
+ if(merged.runSummary.fiscalDaily)manifest.fiscalDaily=merged.runSummary.fiscalDailyBlock;
  Isolation.verify(manifest,merged.catalog,sha);
  await emit('manifest.json',manifest);return manifest;
 }
 
-export async function refreshPublication({root=process.cwd(),out,privateDir,now=new Date().toISOString(),apiKey=process.env.MARKETSTACK_API_KEY,fetchImpl,maxCredits=REFRESH_LIMITS.defaultMaxCredits,dryRun=false,reportPath,sleep,scheduled=false,minQuotaRemaining=QUOTA_POLICY.minRemaining,reprobeKnownInvalid=false,baselineDir,delistingNoticesPath=join(root,DELISTING_NOTICES)}={}){
+export async function refreshPublication({root=process.cwd(),out,privateDir,now=new Date().toISOString(),apiKey=process.env.MARKETSTACK_API_KEY,fetchImpl,maxCredits=REFRESH_LIMITS.defaultMaxCredits,dryRun=false,reportPath,sleep,scheduled=false,minQuotaRemaining=QUOTA_POLICY.minRemaining,reprobeKnownInvalid=false,baselineDir,delistingNoticesPath=join(root,DELISTING_NOTICES),fiscalDaily=false,fiscalCall=null,fiscalConfig=null,clock=Date.now}={}){
  if(!out)throw Error('EXPLICIT_OUTPUT_REQUIRED');
  maxCredits=Number(maxCredits);if(!Number.isSafeInteger(maxCredits)||maxCredits<1||maxCredits>REFRESH_LIMITS.hardCap)throw Error('INVALID_CREDIT_CAP');
  // baselineDir: tests chain runs over a copied publication (default: the committed one).
@@ -508,7 +523,23 @@ export async function refreshPublication({root=process.cwd(),out,privateDir,now=
  // the workflow preflight is not the only guard against a request).
  const decision=scheduled?scheduleDecision({manifest:baseline.manifest,catalog:baseline.catalog,now,plannedCredits:plan.estimate.credits,minRemaining:minQuotaRemaining}):null;
  if(dryRun||decision&&!decision.run)return {dryRun:dryRun||undefined,skipped:decision&&!decision.run?true:undefined,decision:decision??undefined,plan:plan.estimate,listings:plan.operations.length,preExcluded:known,delisted,reprobeKnownInvalid:reprobeKnownInvalid===true,from:[...new Set(plan.operations.map(o=>o.from))],to:plan.today,requests:0};
- const {results,summary:collected}=await collect({operations:plan.operations,apiKey,fetchImpl,privateDir,maxCredits,sleep,minRemaining:minQuotaRemaining}),summary={...collected,scheduled:scheduled===true,preExcluded:known,delisted,reprobeKnownInvalid:reprobeKnownInvalid===true};
+ // Fiscal-Tageskurse (scripts/firecrawl/europe-fiscal-daily.mjs): nur mit Schalter "enabled" in core/registry/europe-price-source.json
+ // UND --fiscalDaily true (Workflow nach der Guthaben-Vorpruefung). Sonst wird das Modul nicht geladen (heutiges Verhalten).
+ // Was Fiscal nicht sauber liefert, geht im selben Lauf an Marketstack (kein Titel geht verloren).
+ let fd=null,operations=plan.operations;
+ if(fiscalDaily===true||fiscalDaily==='true'){
+  const FD=await import('../firecrawl/europe-fiscal-daily.mjs'),config=fiscalConfig??FD.loadConfig(root);
+  if(config.fiscalDaily.enabled===true){
+   const {readFileSync:rfs,existsSync:ex}=await import('node:fs'),kp=join(root,'scripts/firecrawl/fiscal-company-keys.json'),overrides=ex(kp)?JSON.parse(rfs(kp,'utf8')).keys||{}:{};
+   const ledger={budget:config.fiscalDaily.budget.runCap,used:0,calls:0,fatal:null,pauseMs:config.fiscalDaily.pauseMs};
+   const call=fiscalCall??await FD.firecrawlCall({pauseMs:config.fiscalDaily.pauseMs});
+   fd=await FD.collectFiscalDaily({baseline,operations,config,call,ledger,now,overrides,clock,deadline:clock()+config.fiscalDaily.timeBudgetMinutes*60000,log:m=>console.log(m)});
+   const order=new Map(operations.map((o,i)=>[o.securityId,i]));operations=fd.fallbackOps.sort((a,b)=>order.get(a.securityId)-order.get(b.securityId));
+   fd.block=FD.manifestBlock(baseline.manifest.fiscalDaily,fd.summary,now);
+  }
+ }
+ const {results,summary:collected}=await collect({operations,apiKey,fetchImpl,privateDir,maxCredits,sleep,minRemaining:minQuotaRemaining}),summary={...collected,scheduled:scheduled===true,preExcluded:known,delisted,reprobeKnownInvalid:reprobeKnownInvalid===true,...(fd?{fiscalDaily:fd.summary,fiscalDailyBlock:fd.block}:{})};
+ if(fd)for(const [id,res]of fd.results)results.set(id,res);
  // Pre-excluded listings keep the exact hold reason of their last real request.
  for(const k of known)results.set(k.securityId,{ok:false,reason:KNOWN_INVALID_POLICY.holdReason,attempts:0,preExcluded:true});
  for(const s of baseline.catalog.securities)if(isFiscalCloseSource(s))results.set(s.securityId,{ok:false,reason:FISCAL_SOURCE_HOLD,attempts:0,fiscalSource:true});
@@ -516,6 +547,8 @@ export async function refreshPublication({root=process.cwd(),out,privateDir,now=
  if(summary.terminalReason){if(reportPath)await writeFile(reportPath,JSON.stringify({plan:plan.estimate,run:summary,failure:'PROVIDER_RUN_STOPPED:'+summary.terminalReason},null,1)+'\n');throw Error('PROVIDER_RUN_STOPPED:'+summary.terminalReason);}
  const merged=mergeRefresh({baseline,results,now,runSummary:summary});
  const report={plan:plan.estimate,run:summary,preExcluded:known,delisted,reaccepted:merged.reaccepted,window:merged.window,refreshed:merged.rows.filter(r=>r.after.status==='REFRESHED').length,held:merged.held.map(h=>({securityId:h.before.securityId,reason:h.after.reason,criticalIssues:h.after.criticalIssues})),ineligible:merged.ineligible,universe:baseline.catalog.securities.length,admitted:baseline.catalog.securities.length-merged.blocked.length,blocked:merged.blocked,countedBlocked:merged.publication?.policy.countedBlocked??null,maxBlocked:Isolation.maxBlockedFor(baseline.catalog.securities.length),failure:merged.failure,rows:merged.rows};
+ // Lizenz Fiscal (core/rights/fiscal-display.json): keine Fiscal-Kurse im Actions-Artefakt; Zeilen aus Fiscal ohne Schlusswert.
+ if(fd)report.rows=merged.rows.map(r=>fd.results.has(r.before.securityId)?{before:{...r.before,lastClose:undefined},after:{...r.after,lastClose:undefined}}:r);
  if(reportPath)await writeFile(reportPath,JSON.stringify(report,null,1)+'\n');
  if(merged.failure)throw Error(merged.failure);
  await writeRefresh({root,out,baseline,merged,now});
