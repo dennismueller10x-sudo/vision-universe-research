@@ -925,6 +925,25 @@ Abdeckung der damaligen Liste und Zahl der seither verschwundenen Titel.
   Momentum ist der einzige Teil mit Vorsprung; über 40 Jahre waren es bei großen Firmen rund 2 Pp vor Kosten. Der höhere Wert
   seit 2010 kommt aus 20 konzentrierten Titeln und ist nicht belegt. Quality allein schlägt SPY nicht. Keine Aussage nach außen.
 
+## 4ae. Stufe 19: Breitsuche über die 1.000 größten Titel, Kurven fester Faktor-Depots (23.12.2026, vor dem Lauf festgelegt)
+
+Anlass (Owner 23.12.2026): Sind wirklich alle Varianten geprüft? Die Großsuche (§4p) lief über die meistgehandelten Titel mit
+Laufenlassen; Stufe 18 zeigt, dass die Liste nach Börsenwert anders aussieht. `scripts/research/backtest2/breitsuche.mjs`, Modus
+`merkmale-breit-smoke` / `merkmale-breit`.
+- **Suchraum, 3.002.832 Depots:** jede Auswahl von 1 bis 4 aus 27 Merkmalen (20.853; die 22 bekannten und Momentum 9 und 6 Monate,
+  Momentum je Schwankung, stetiger Anstieg, kein Extremtag) × 250/500/1.000 größte × 10/20/30/50 Titel × gleich/Börsenwert/
+  Schwankung × ohne/mit Haltepuffer × immer/nur bei SPY über der 200-Tage-Linie. Monatlich ab Ultimo 12/2010 (davor ist die Liste
+  zu kurz), nächste Eröffnung, nach Kosten, mit später ausgeschiedenen Titeln.
+- **Im Nachhinein (kein Beleg):** Verteilung, Bestenliste, Beständigkeit der 1.000 Besten aus 2011–2018 in 2019–2026.
+- **Maßgeblich, nur aus Vorjahren gewählt, Prüfjahre 2016 bis 2026:** W1 bestes Depot, W2 Mischung der 100 besten, W3 Mischung der
+  1.000 besten, W4 Mischung der 100 beständigsten (meiste Jahre vor SPY). Bestanden nur mit Vorsprung und p < 0,0125 (0,05 durch 4).
+- **Zufallstest für den Besten** (250.236 Depots: gleich gewichtet, ohne Puffer, ohne Marktphase): Wie oft wäre der beste Vorsprung
+  auch ohne jedes Können so groß? Maximum über alle, Block-Bootstrap, 500 Ziehungen; maßgeblich ist die studentisierte Fassung.
+- **Neun feste Faktor-Depots** (20 Titel, 1.000 größte) als Wochenkurven für die Charts, alle, auch die schwachen: Momentum, Quality,
+  Value, Wachstum, ruhige Aktien, Rückkäufe, Quality + Momentum, Value + Momentum, alle Faktoren.
+- Die Jahre 2016 bis 2026 sind in früheren Stufen schon angesehen worden; auch ein Bestehen wäre nur ein Kandidat für den
+  Vorwärtstest.
+
 ## 5. Ausführung und Veröffentlichung
 
 - Umsetzung: `scripts/research/backtest2/` (Markt, Signale, Depotführung, Suche, Lauf mit Workern). Workflow `research.yml`, Teil
