@@ -1,6 +1,6 @@
 ---
 name: reel-inhalte
-description: Recherchiert und schreibt die Inhaltsdateien für das Unternehmens-Reel der Aktienseite (aktie/reel-content/<T>.json: Hook, Satz, Geschäftsmodell, Sparten, Geldquellen, Burggraben, Stärken, Risiken, Zuletzt passiert, Fragen, Belege). Nutzen im geplanten Lauf oder wenn der Owner "Reel für <Aktie>" oder "weitere Reels" möchte.
+description: Recherchiert und schreibt die Inhaltsdateien für das Unternehmens-Reel der Aktienseite (aktie/reel-content/<T>.json: Hook, Satz, Geschäftsmodell, Sparten, Geldquellen, Burggraben, Stärken, Risiken, Warum?, Zuletzt passiert, Fragen, Belege). Nutzen im geplanten Lauf oder wenn der Owner "Reel für <Aktie>" oder "weitere Reels" möchte.
 ---
 
 # Reel-Inhalte
@@ -27,7 +27,7 @@ Aufbau, Ton und Länge: `aktie/reel-content/AMZN.json`. Regeln: `docs/publishing
    Gattungen derselben Firma. Dann nur lesen, was das Paket nennt: die Ergebnis-Mitteilung zum neuen Bericht (8-K Item 2.02,
    Anlage 99.1) und jede wesentliche Meldung; den 10-Q/10-K nur für eine Zahl, die dort allein steht. Nur die Sätze ändern,
    die der neue Stand berührt (Zahlen mit Zeitraum, Ereignisse, Zeitform); was stimmt, bleibt. `datenstand` auf das Periodenende
-   des neuen Berichts. Bei mehreren Gattungen nur die Hauptdatei schreiben, dann `node products/aktie/producer/reel-klassen.mjs --sync`.
+   des neuen Berichts. Dazu immer `warum` zum neuen Datenstand schreiben (Schritt 4c); die Gründe des alten Quartals fliegen raus. Bei mehreren Gattungen nur die Hauptdatei schreiben, dann `node products/aktie/producer/reel-klassen.mjs --sync`.
    Geschäftsjahr neu (10-K): Sparten und Geldquellen auf das neue Jahr bringen, dann wie eine neue Datei prüfen.
    Ein Betrag unter „offen“ in Hook, Schätzfrage oder Quiz braucht einen Beleg, der ihn wörtlich nennt; sonst ersetzen oder streichen.
    Anlage 99.1 über den Index der Meldung öffnen (Paket nennt ihn: `…/<accn>-index.htm`), nicht über die Hauptdatei der 8-K.
@@ -102,6 +102,28 @@ Aufbau, Ton und Länge: `aktie/reel-content/AMZN.json`. Regeln: `docs/publishing
      „Abnehmer“, „Anbieter“, „Absatz“ nehmen.
    - **Gegenprüfung:** Jede Datei mit `fall: "klar"` liest ein zweiter Unteragent gegen ihre Belege (Fall, Arten, Wettbewerber,
      Zahl im Satz). Hält etwas nicht, wird der Fall herabgestuft oder die Aussage gestrichen.
+4c. **Warum? (Owner 23.12.2026: für alle Aktien, immer zum jüngsten Bericht).** Pflicht bei jeder Datei, die angefasst wird
+   (`reel-check` und `reel-europa --check` melden es ab Stand 26.12.2026). Erklärt, *warum* sich die jüngsten Zahlen verändert haben.
+   - **`warum.periode`** = `datenstand`. Neuer Bericht heißt neue Gründe; die Prüfung lehnt alte ab. Das Reel blendet die Szene
+     200 Tage nach dem Periodenende selbst aus.
+   - **`warum.punkte`** (1–3, `{icon, frage, antwort, beleg}`): Frage mit „Warum …?“ (höchstens 48 Zeichen) zu dem, was sich am
+     stärksten verändert hat (Umsatz, Marge, Gewinn oder Verlust, Investitionen, Schulden). Antwort (höchstens 150 Zeichen) mit dem
+     Grund **der Firma** und, wenn Platz ist, einer Zahl mit Vergleich. Beispiel: „Warum stieg die Bruttomarge?“ → „Mehr teure
+     KI-Systeme im Verkaufsmix: 74,8 % nach 73,4 % im Vorjahresquartal.“
+   - **Quelle des Grunds:** Lagebericht (MD&A) im 10-Q/10-K, Ergebnis-Mitteilung, Aktionärsbrief, Quartalsmitteilung. Nur Gründe, die
+     dort wörtlich stehen („due to“, „driven by“, „primarily“). Nie selbst folgern, nie eine Analystenmeinung, keine Kursbewegung.
+     Nennt die Firma nur Zahlen ohne Grund, die Frage weglassen. Gibt es gar keinen Grund: `warumOffen` mit einem Satz statt `warum`.
+   - **`warum.zitat`** (freiwillig, höchstens eins; `{text, original, sprecher, rolle, datum, beleg}`): ein Satz der Firmenleitung aus der
+     Telefonkonferenz, der etwas erklärt. Im Netz recherchieren, **ohne Firecrawl**: Mitschrift oder Redetext auf der
+     Investor-Relations-Seite, sonst ein frei lesbares großes Medium oder zwei unabhängige
+     Mitschriften mit gleichem Wortlaut. `text` = deutsche Übersetzung
+     (höchstens 160 Zeichen), `original` = Wortlaut (höchstens 260). Nur ein Satz, nie ganze Passagen (die Mitschriften sind geschützt).
+     Nur gelesene Seiten, keine Suchtreffer-Vorschau; keine Sperren oder Bezahlschranken umgehen. Nichts gefunden: Feld weglassen.
+     Prognosen der Firma nur mit „Nvidia erwartet …“, nie als unsere Aussage.
+   - **Nachholen:** Ohne Auftrag kommt `warum` mit dem nächsten Bericht jeder Firma dazu. Auftrag „Warum nachholen“:
+     `node products/aktie/producer/reel-queue.mjs --ohne-warum --n <Anzahl>`; nur dieses Feld und seine Belege ergänzen. `stand` und
+     `datenstand` bleiben (sonst übersieht `--ereignisse` Meldungen dazwischen); gibt es schon einen neueren Bericht, Schritt 3 nehmen.
+   - **Rolle** kurz und neutral: „CEO“, „CFO“. Beispiele: NVDA (mit Zitat), TSLA (ohne).
 5. **Schreiben.** Felder wie in der Vorlage. Der Hook ist ein Satz, der überrascht und stimmt (höchstens 90 Zeichen, ein Wort
    darf mit `*Sternen*` hervorgehoben sein). Die Schätzfrage fragt nach einer Zahl von 0 bis 100, die überrascht. Icons nur aus
    `VUReel.ICONS`. Ton: einfach, konkret, kein Hype. Keine Empfehlung, kein Kursziel, keine Aussage über den künftigen Kurs.
@@ -124,7 +146,7 @@ Aufbau, Ton und Länge: `aktie/reel-content/AMZN.json`. Regeln: `docs/publishing
   Halbjahresbericht (Datenstand), Ad-hoc-Mitteilungen seit dem Jahresbericht (für `zuletzt`); alles von der Investor-Relations-Seite.
   `datenstand` = Periodenende des jüngsten gelesenen Berichts (Quartal, Halbjahr oder Geschäftsjahr).
 - **Vollständig wie US (Owner 21.12.2026):** Europa wird behandelt wie eine neu aufgenommene US-Aktie, ohne Sonderregeln.
-  `geschaeft`, `segmente`, `burggraben` und `zuletzt` sind Pflicht (`--check` meldet fehlende Felder). Liegen nur
+  `geschaeft`, `segmente`, `burggraben`, `zuletzt` und `warum` (Schritt 4c) sind Pflicht (`--check` meldet fehlende Felder). Liegen nur
   Neunmonatszahlen vor, nimm für die Sparten das letzte volle Geschäftsjahr.
 - **Währung:** `segmente.einheit` in der Berichtswährung: „Mrd. €“ oder „Mio. €“, bei Dollar-Berichtern (z. B. QIAGEN) „Mrd. $“.
   Die Sparten-Summe muss zum Konzernumsatz der Europa-Aktiendatei passen (Fiscal.ai, ±2 % wie US); bei Banken und Versicherern

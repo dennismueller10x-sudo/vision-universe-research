@@ -297,6 +297,34 @@ test("RL-16 Burggraben gegen die Zahlen: „keiner“ bei hoher Marge und „kla
   assert.equal(grabenFehler(undefined, 100, 25), null);
 });
 
+test("RL-17 Warum?: Gründe gehören zum Datenstand, Zitat mit Sprecher und Datum, Szene verschwindet nach 200 Tagen", async () => {
+  const { warumFehler } = await import("../producer/reel-check.mjs");
+  const { ohneWarum } = await import("../producer/reel-queue.mjs");
+  const base = () => { const c = Object.assign(content(), { stand: "2026-12-10", datenstand: "2026-09-30" }); delete c.warum; delete c.warumOffen; return c; };
+  const punkt = { icon: "pct", frage: "Warum stieg die Bruttomarge?", antwort: "Mehr Software im Verkaufsmix: 40 % nach 38 % im Vorjahresquartal.", beleg: [0] };
+  const zitat = { text: "Die Nachfrage nach unserer Software trug das Quartal.", original: "There is a chance demand for software carried the quarter.", sprecher: "Erika Muster", rolle: "Finanzchefin", datum: "2026-10-28", beleg: [1] };
+  const gut = Object.assign(base(), { warum: { periode: "2026-09-30", punkte: [punkt], zitat } });
+  assert.deepEqual(R.validateContent(gut), [], "Wortwahl prüft die Übersetzung, nicht den englischen Wortlaut");
+  const s = R.compose(detail(), gut, "2026-12-12").scenes.find((x) => x.kind === "warum");
+  const z = R.compose(detail(), gut, "2026-12-12").scenes.find((x) => x.kind === "zitat");
+  assert.equal(s.bis, "30.09.2026"); assert.equal(z.datum, "28.10.2026"); assert.equal(z.uebersetzt, true);
+  assert.equal(JSON.stringify(z).includes("chance"), false, "Wortlaut bleibt in der Datei");
+  const da = (heute) => R.compose(detail(), gut, heute).scenes.some((x) => x.kind === "warum");
+  assert.equal(da("2027-04-18"), true); assert.equal(da("2027-04-19"), false, "201 Tage nach dem Periodenende");
+  const fehler = (w) => R.validateContent(Object.assign(base(), { warum: { ...gut.warum, ...w } })).join(" | ");
+  assert.match(fehler({ periode: "2026-06-30" }), /muss dem Datenstand entsprechen/);
+  assert.match(fehler({ punkte: [] }), /1 bis 3/);
+  assert.match(fehler({ punkte: [{ ...punkt, frage: "Die Bruttomarge stieg" }] }), /Warum …/);
+  assert.match(fehler({ punkte: [{ ...punkt, beleg: undefined }] }), /Nummer des Belegs/);
+  assert.match(fehler({ zitat: { ...zitat, datum: "2026-09-01" } }), /Telefonkonferenz/);
+  assert.match(fehler({ zitat: { ...zitat, sprecher: "" } }), /sprecher/);
+  assert.match(warumFehler({ stand: "2026-12-27", datenstand: "2026-09-30" }), /warum fehlt/);
+  assert.equal(warumFehler({ stand: "2026-12-13" }), null, "Bestand füllt sich mit dem nächsten Bericht");
+  assert.equal(warumFehler({ stand: "2026-12-27", warumOffen: "Der Bericht nennt nur Zahlen, keine Gründe." }), null);
+  const offen = ohneWarum().slice(0, 50);
+  for (let i = 1; i < offen.length; i++) assert.ok(offen[i - 1].marketCap >= offen[i].marketCap, "größter Börsenwert zuerst");
+});
+
 test("RL-10 Europa in der Warteschlange: Titel mit Geschäftszahlen nach Börsenwert, bereit zuerst, Grund bei den übrigen", async () => {
   const { europa } = await import("../producer/reel-queue.mjs");
   const all = await europa();
