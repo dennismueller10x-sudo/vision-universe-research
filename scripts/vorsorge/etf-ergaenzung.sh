@@ -22,6 +22,8 @@ ISSUERS=$(node -e 'Promise.all([import("./scripts/vorsorge/lib/issuers.mjs"), im
 node scripts/vorsorge/etf-collector.mjs --scope all --universe "$W/etf-welt-universum/universe.json" --issuers "$ISSUERS" \
   --isins "$(cat "$W/ziele.txt")" --private "$W/neu" --report "$W/bericht.json"
 node scripts/vorsorge/etf-ergaenzung.mjs filtern --lauf "$W/etf-welt-emittenten" --neu "$W/neu" --out "$W/out"
+# Positionslisten hinter der Zielgruppen-Abfrage (UBS, L&G, First Trust; Owner-Freigabe 23.12.2026, Deutschland/Privatanleger)
+node scripts/vorsorge/bestaende-zielgruppe.mjs --universe "$W/etf-welt-universum/universe.json" --out "$W/out" || echo "Zielgruppen-Bestaende: Fehler, Ergaenzung ohne sie"
 
 # Ein Commit ohne Vorgeschichte; der Zweig haelt nur den letzten Stand.
 URL=$(git remote get-url origin)

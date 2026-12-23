@@ -96,3 +96,7 @@ nicht nur, ob ein Abruf technisch möglich ist, sondern ob **Anzeige (Redisplay)
 9. **Quant-Durchschnitt je ETF**: gewichteter Mittelwert des Quant-Gesamtwerts nur über die Positionen
    mit Wert; ausgewiesen erst ab 50 % Abdeckung des Fondsgewichts (Owner 18.12.2026), die Abdeckung
    steht daneben. ETFs darunter bleiben gelistet, nur ohne Quant-Wert.
+
+### Zielgruppen-Abfrage (Owner-Freigabe 23.12.2026)
+
+UBS, L&G und First Trust zeigen Positionslisten erst nach der Abfrage „Land / Anlegertyp“. Mit Freigabe des Owners bestätigt `scripts/vorsorge/bestaende-zielgruppe.mjs` dort „Deutschland / Privatanleger“ (nie „professionell“) und liest dieselben Listen, die Privatanleger auf der Fondsseite herunterladen: UBS über die Schnittstelle der ETF-Seite, L&G die verlinkte `Fundholdings.csv`, First Trust das Bestands-JSON. Kein Captcha, kein Login, keine 403-Umgehung, ehrlicher User-Agent, eine Anfrage nach der anderen mit 3 s Pause. Der Abruf läuft mit der wöchentlichen Ergänzung (`etf-ergaenzung.sh`) und landet in `data/etf-ergaenzung`. Buffer- und Optionsfonds (unter 50 % Aktien) bekommen keine Positionsliste. Land und Branche je Wertpapier ergänzt der Bau über die ISIN aus den Listen anderer Anbieter (`stammAusBestaenden`).
