@@ -51,7 +51,7 @@ export function mdna(paras) {
   return best;
 }
 
-const ABBR = /(?:\b(?:Inc|Corp|Co|Ltd|vs|No|approx|U\.S|U\.K|e\.g|i\.e|Dr|Mr|Ms|St|Jan|Feb|Aug|Sept|Oct|Nov|Dec)|\b[A-Z])\.$/;
+const ABBR = /(?:\b(?:Inc|Corp|Co|Ltd|vs|No|approx|U\.S|U\.K|e\.g|i\.e|Dr|Mr|Ms|St|Jan|Feb|Aug|Sept|Oct|Nov|Dec)|(?<!&)\b[A-Z])\.$/;
 export function sentences(paragraph) {
   const out = []; let cur = "";
   for (const part of squash(paragraph).split(/(?<=[.!?][”"’)]?)\s+(?=[A-Z“"$•])/)) {
@@ -76,13 +76,20 @@ export function topicOf(sentence) {
   return null;
 }
 
+/* Worum geht es beim Ausblick? Ein Umsatz- und ein Margen-Ausblick verdraengen sich nicht gegenseitig. */
+export function subjectOf(sentence) {
+  let hit = null, at = Infinity;
+  for (const t of ORDER) { if (t === "outlook") continue; const i = sentence.search(TOPICS[t].re); if (i >= 0 && i < at) { at = i; hit = t; } }
+  return hit;
+}
+
 export function score(sentence) {
   const s = squash(sentence);
   if (s.length < 50 || s.length > 480 || !/[.!?][”"’)]?$/.test(s) || !/^[A-Z“"$]/.test(s) || BOILERPLATE.test(s)) return 0;
   const cause = CAUSE.test(s), number = NUMBER.test(s), move = MOVE.test(s), outlook = TOPICS.outlook.re.test(s);
   if (!cause && !(outlook && number)) return 0;
-  if (!number && !move) return 0;
-  let n = (cause ? 3 : 0) + (number ? 2 : 0) + (move ? 1 : 0) + (outlook ? 1 : 0);
+  if ((!number && !move) || !subjectOf(s)) return 0;
+  let n = (cause ? 3 : 0) + (number ? 2 : 0) + (move ? 1 : 0) + (outlook ? (number ? 2 : 1) : 0);
   if (HYPOTHETICAL.test(s)) n -= 3;
   if (s.length > 320) n -= 1;
   return Math.max(0, n);
@@ -100,11 +107,12 @@ export function pick(paras, { perTopic = 4, max = 24, min = 4, extra = {} } = {}
     if (topic) found.push({ topic, text, score: n, at: i, ...extra });
   }));
   found.sort((a, b) => b.score - a.score || a.at - b.at);
-  const out = [], count = {};
+  const out = [], count = {}, cap = (f) => (f.topic === "outlook" ? Math.ceil(perTopic / 2) : perTopic);
   for (const f of found) {
     if (out.length >= max) break;
-    if ((count[f.topic] || 0) >= perTopic || out.some((o) => similar(o.text, f.text) > 0.8)) continue;
-    count[f.topic] = (count[f.topic] || 0) + 1; out.push(f);
+    const slot = f.topic === "outlook" ? "outlook:" + subjectOf(f.text) : f.topic;
+    if ((count[slot] || 0) >= cap(f) || out.some((o) => similar(o.text, f.text) > 0.7)) continue;
+    count[slot] = (count[slot] || 0) + 1; out.push(f);
   }
   return out;
 }

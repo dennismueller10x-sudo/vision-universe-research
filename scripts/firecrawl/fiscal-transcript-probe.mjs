@@ -33,10 +33,13 @@ export function texts(v, path = "") {
 export function summarize(body) {
   const all = texts(body), byPath = {};
   for (const t of all) { const p = (byPath[t.path] ||= { parts: 0, chars: 0 }); p.parts++; p.chars += t.text.length; }
-  const main = Object.entries(byPath).sort((a, b) => b[1].chars - a[1].chars)[0]?.[0];
-  const chosen = pick(all.filter((t) => t.path === main).map((t) => t.text), { max: 20 }), topics = {};
+  /* Nur die Unternehmensleitung: Fragen der Analysten sind keine Aussagen des Unternehmens. */
+  const role = new Map((body?.speakers || []).map((x) => [x.speaker, String(x.speakerType || "")])), roles = {};
+  const paras = (body?.transcript?.paragraphs || []).filter((p) => typeof p?.text === "string");
+  for (const p of paras) { const r = role.get(p.speaker) || "unbekannt"; roles[r] = (roles[r] || 0) + 1; }
+  const chosen = pick(paras.filter((p) => !/analyst|operator/i.test(role.get(p.speaker) || "")).map((p) => p.text)), topics = {};
   for (const c of chosen) topics[c.topic] = (topics[c.topic] || 0) + 1;
-  return { shape: shape(body), textPaths: byPath, statements: chosen.length, topics };
+  return { shape: shape(body), textPaths: byPath, roles, sections: (body?.sections || []).map?.((x) => x.sectionType) ?? null, statements: chosen.length, topics };
 }
 
 async function main() {

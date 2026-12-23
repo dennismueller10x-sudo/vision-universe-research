@@ -51,8 +51,14 @@ test("Ergebnis: jede Aussage hat Dokument und Link auf die Stelle", () => {
   assert.ok(deepLink("u", "a-b c").endsWith("a%2Db%20c"));
 });
 test("Mitschrift-Stichprobe gibt weder Wortlaut noch Namen aus", () => {
-  const body = { speakers: [{ name: "Erika Beispiel" }], transcript: { "Erika Beispiel": [{ text: "Gross margin was 74.9% and exceeded our guidance due to better product mix." }] } };
+  const body = { speakers: [{ speaker: 1, name: "Erika Beispiel", speakerType: "management" }, { speaker: 2, name: "Max Frage", speakerType: "analyst" }],
+    transcript: { paragraphs: [{ speaker: 1, text: "Gross margin was 74.9% and exceeded our guidance due to better product mix." }, { speaker: 2, text: "Revenue grew 20% due to strong demand, can you explain that for us?" }] } };
   const s = summarize(body), out = JSON.stringify(s);
   assert.equal(s.statements, 1); assert.deepEqual(s.topics, { margin: 1 });
-  assert.ok(!/Erika|74\.9|product mix/.test(out)); assert.match(shape(body), /<id>/);
+  assert.ok(!/Erika|Max|74\.9|product mix/.test(out)); assert.match(shape({ "Erika Beispiel": 1 }), /<id>/);
+});
+test("Margen- und Umsatz-Ausblick stehen nebeneinander; P&L. beendet einen Satz", () => {
+  const got = pick(["We expect revenue to grow approximately 75% year-over-year next fiscal year.", "Total revenue is expected to be $130 billion, plus or minus 3 percent.", "Gross margins are expected to be between 71% and 72% in the fourth quarter."], { perTopic: 2 });
+  assert.ok(got.some((s) => /71%/.test(s.text)) && got.some((s) => /revenue/i.test(s.text)));
+  assert.equal(sentences("Now the rest of the P&L. Gross margins were 74.8%.").length, 2);
 });
