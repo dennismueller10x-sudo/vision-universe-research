@@ -196,6 +196,26 @@ export function marketCapFor(fx, price, shares, reportingCurrency) {
     sharesEnd: shares.end, sharesBasis: shares.basis };
 }
 
+/* ESEF-Jahreswerte (discover/data/europe-esef/quant-inputs.json, scripts/official-filings/esef-quant-inputs.mjs):
+   Map securityId -> Titel. Ohne Datei oder mit fremdem Schema leer. */
+export const ESEF_FILE = "discover/data/europe-esef/quant-inputs.json";
+export function loadEsef(root) {
+  const path = join(root, ESEF_FILE);
+  if (!existsSync(path)) return new Map();
+  const doc = JSON.parse(readFileSync(path, "utf8"));
+  if (!doc || doc.schema !== "vu-europe-esef-quant-1" || !Array.isArray(doc.securities)) return new Map();
+  return new Map(doc.securities.filter((t) => t && t.securityId && Array.isArray(t.years) && t.years.length).map((t) => [t.securityId, t]));
+}
+
+/* Herkunft je ergaenztem Wert fuer die Seite: Quelle ESEF, Geschaeftsjahr, Kennzahl, Paket (Hash-Anfang), bekannt ab. */
+export function esefProvenance(added, role) {
+  if (!added || !added.length) return null;
+  const years = {};
+  for (const a of added) (years[a.end] ||= { fiscalYearEnd: a.end, knownFrom: a.knownFrom, package: String(a.sha256 || "").slice(0, 12), metrics: [] }).metrics.push(a.metric);
+  return { source: "ESEF", role, values: added.length,
+    years: Object.values(years).sort((a, b) => a.fiscalYearEnd.localeCompare(b.fiscalYearEnd)).map((y) => ({ ...y, metrics: y.metrics.sort() })) };
+}
+
 /* US-Referenz fuer den US-Massstab (quant/engines/europe-us-scale.js), nur lesend aus factor-evidence-v1. Je Schluessel die
    Rohwerte der rangierbaren US-Titel genau in der US-Grundgesamtheit dieser Komponente (build-factor-evidence.mjs):
      <faktor>:<komponente> fuer Kurs- (Momentum, Risiko) und Wachstumskomponenten: alle rangierbaren Titel;
@@ -303,11 +323,13 @@ export async function buildEuropeQuant({ root = ROOT_DEFAULT, now = new Date().t
      Fiscal-Vorlage (FundamentalDoc.templateFor, UsScale.divisionFor). */
   const classification = loadClassification(root);
   const fundDir = join(root, "discover/data/europe/fundamentals");
+  /* Amtliche ESEF-Jahreswerte ergaenzen fehlende Kennzahlen (Fiscal hat Vorrang), Herkunft je Wert (loadEsef). */
+  const esef = loadEsef(root);
   const records = titles.map((t) => {
     const path = join(fundDir, t.security.securityId + ".json");
-    if (!existsSync(path)) return { securityId: t.security.securityId, fundamentals: null, template: null, reportingTemplate: null };
-    const file = JSON.parse(readFileSync(path, "utf8"));
-    const doc = FundamentalDoc.toConsumerDoc(file, cutoff);
+    const file = existsSync(path) ? JSON.parse(readFileSync(path, "utf8")) : null;
+    const supplement = FundamentalDoc.supplementWithEsef(file ? FundamentalDoc.toConsumerDoc(file, cutoff) : null, esef.get(t.security.securityId));
+    const doc = supplement.doc;
     if (!doc) return { securityId: t.security.securityId, fundamentals: null, template: null, reportingTemplate: null };
     const cap = marketCapFor(fx, t.row.price, FundamentalDoc.sharesAt(doc, cutoff), doc.currency);
     const computed = FundamentalInputs.compute(doc, cutoff, cap.value);
@@ -324,7 +346,7 @@ export async function buildEuropeQuant({ root = ROOT_DEFAULT, now = new Date().t
       }
     }
     return { securityId: t.security.securityId, fundamentals: computed, fyBasis, template: FundamentalDoc.templateFor(doc.reportingTemplate),
-      reportingTemplate: doc.reportingTemplate };
+      reportingTemplate: doc.reportingTemplate, esef: esefProvenance(supplement.added, file ? "SUPPLEMENT" : "ONLY_SOURCE") };
   });
   for (const rec of records) {
     const cls = classification ? classification.get(rec.securityId) : null;
@@ -357,7 +379,7 @@ export async function buildEuropeQuant({ root = ROOT_DEFAULT, now = new Date().t
       reportingTemplate: rec.reportingTemplate, division: rec.division || null, sic4: rec.industry ?? null, fiscalYearBasis: rec.fyBasis,
       marketCap: f.marketCapInfo && f.marketCapInfo.value ? { value: Math.round(f.marketCapInfo.value), currency: f.marketCapInfo.currency,
         shares: f.marketCapInfo.shares, sharesFy: f.marketCapInfo.sharesFy, sharesEnd: f.marketCapInfo.sharesEnd, sharesBasis: f.marketCapInfo.sharesBasis } : null,
-      marketCapReason: f.marketCapReason || null } : null;
+      marketCapReason: f.marketCapReason || null, ...(rec.esef ? { esef: rec.esef } : {}) } : null;
   });
   const scores = EuropeQuant.quantScores(rows.map((r) => r.factors), contract, { usScale });
   rows.forEach((r, i) => {
@@ -413,7 +435,9 @@ export async function buildEuropeQuant({ root = ROOT_DEFAULT, now = new Date().t
         templates: FundamentalDoc.TEMPLATE_BY_REPORTING,
         marketCap: "letzter Schluss x verwaesserte durchschnittliche Aktienzahl des juengsten bekannten Geschaeftsjahres (US: ausstehende Aktien), Berichtswaehrung ueber den FX-Layer",
         fiscalYearFallback: { label: "Geschäftsjahr statt letzte zwölf Monate", components: FY_FILL, filedMinDays: FundamentalDoc.FILED_MIN_DAYS },
-        revenueGrowthTtmYoy: "leer: keine Quartalsreihe; kein Ersatz durch Jahreswachstum (das messen revenueCagr3y und revenueGrowthAcceleration schon)" } },
+        revenueGrowthTtmYoy: "leer: keine Quartalsreihe; kein Ersatz durch Jahreswachstum (das messen revenueCagr3y und revenueGrowthAcceleration schon)",
+        esef: { source: ESEF_FILE, producer: "europe-fundamentals.yml, Job esef (esef-quant-inputs)", titles: records.filter((r) => r.esef).length,
+          rule: "Amtliche ESEF-Jahresberichte ergaenzen nur fehlende Jahreswerte (Fiscal.ai hat Vorrang; ohne Fiscal traegt ESEF allein); gleiche Berichtswaehrung; bekannt ab Veroeffentlichung, sonst Geschaeftsjahresende + 120 Tage; Herkunft je Wert in fundamentals.esef" } } },
     benchmark: { id: "DAX", state: benchmark.state, reason: benchmark.reason, proxy: benchmark.proxy ?? null, from: benchmark.from ?? null, to: benchmark.to ?? null },
     asOf,
     counts: { universe: rows.length, eligible: rows.filter((r) => r.eligible).length, withFundamentals: rows.filter((r) => r.fundamentals).length,
