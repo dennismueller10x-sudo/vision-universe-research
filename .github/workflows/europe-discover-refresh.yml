@@ -186,6 +186,24 @@ jobs:
       - name: Calendar, session-proof, eligibility, schedule and refresh regressions
         if: steps.preflight.outputs.go == 'true'
         run: node --test core/tests/europe-discover-refresh.test.mjs core/tests/europe-discover-schedule.test.mjs core/tests/europe-discover-known-invalid.test.mjs core/tests/europe-session-proof.test.mjs core/tests/europe-discover-contract.test.mjs
+      # Fiscal-Tageskurse (23.12.2026, scripts/firecrawl/europe-fiscal-daily.mjs): EIN Schalter, Feld fiscalDaily.enabled in
+      # core/registry/europe-price-source.json (Standard false = alles wie bisher ueber Marketstack). Ist er an, prueft der
+      # Lauf vorher das Firecrawl-Guthaben (mindestens minBalance, 0 Credits); reicht es nicht, laeuft der Tag komplett ueber
+      # Marketstack (kein Titel geht verloren). Harte Deckel je Lauf und Monat stehen im Code.
+      - name: Fiscal-Tageskurse - Schalter (ohne Anbieter)
+        id: fiscal
+        if: steps.preflight.outputs.go == 'true' && env.DRY_RUN != 'true'
+        run: node scripts/firecrawl/europe-fiscal-daily.mjs schalter
+      - name: Fiscal-Tageskurse - Guthaben-Vorpruefung (0 Credits)
+        id: fiscalbalance
+        if: steps.fiscal.outputs.an == 'true'
+        env:
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+          NEED: ${{ steps.fiscal.outputs.need }}
+        run: |
+          set -uo pipefail
+          if [ -z "${FIRECRAWL_API_KEY:-}" ]; then echo "::warning::FIRECRAWL_API_KEY fehlt, heute nur Marketstack"; echo "ok=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if node scripts/firecrawl/credit-balance.mjs --need="$NEED"; then echo "ok=true" >> "$GITHUB_OUTPUT"; else echo "::warning::Firecrawl-Guthaben unter $NEED, heute nur Marketstack"; echo "ok=false" >> "$GITHUB_OUTPUT"; fi
       - name: Request estimate (no provider call)
         if: steps.preflight.outputs.go == 'true'
         run: node scripts/marketstack/europe-discover-publication.mjs refresh --out discover/data/europe --maxCredits "$MAX_CREDITS" --reprobeKnownInvalid "$REPROBE_KNOWN_INVALID" --dryRun true
@@ -194,20 +212,30 @@ jobs:
         if: steps.preflight.outputs.go == 'true' && env.DRY_RUN != 'true'
         env:
           MARKETSTACK_API_KEY: ${{ secrets.MARKETSTACK_API_KEY }}
+          FISCAL_DAILY: ${{ steps.fiscalbalance.outputs.ok == 'true' }}
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
         run: |
           set -euo pipefail
           if [ -z "${MARKETSTACK_API_KEY:-}" ]; then echo "::error::MARKETSTACK_API_KEY secret is not configured"; exit 1; fi
-          node scripts/marketstack/europe-discover-publication.mjs refresh --out discover/data/europe --privateDir "${RUNNER_TEMP}/vu-europe-refresh-private" --maxCredits "$MAX_CREDITS" --minQuotaRemaining "$MIN_QUOTA_REMAINING" --scheduled "$SCHEDULED" --reprobeKnownInvalid "$REPROBE_KNOWN_INVALID" --reportPath "${RUNNER_TEMP}/europe-refresh-report.json"
+          # Den Firecrawl-Schluessel bekommt der Erzeuger nur, wenn Schalter und Guthaben-Vorpruefung ja sagen.
+          if [ "$FISCAL_DAILY" != "true" ]; then unset FIRECRAWL_API_KEY; fi
+          node scripts/marketstack/europe-discover-publication.mjs refresh --out discover/data/europe --privateDir "${RUNNER_TEMP}/vu-europe-refresh-private" --maxCredits "$MAX_CREDITS" --minQuotaRemaining "$MIN_QUOTA_REMAINING" --scheduled "$SCHEDULED" --reprobeKnownInvalid "$REPROBE_KNOWN_INVALID" --fiscalDaily "$FISCAL_DAILY" --reportPath "${RUNNER_TEMP}/europe-refresh-report.json"
       - name: Remove private provider responses
         if: always()
         run: rm -rf -- "${RUNNER_TEMP}/vu-europe-refresh-private"
+      - name: Fiscal-Tageskurse - Guthaben nach dem Lauf
+        if: always() && steps.fiscalbalance.outputs.ok == 'true'
+        continue-on-error: true
+        env:
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+        run: node scripts/firecrawl/credit-balance.mjs
       - name: Marketstack billing of this run (from the provider headers)
         if: always() && steps.refresh.outcome != 'skipped'
         run: |
           set -euo pipefail
           f="${RUNNER_TEMP}/europe-refresh-report.json"
           if [ ! -f "$f" ]; then echo "no run report"; exit 0; fi
-          node -e 'const r=require(process.argv[1]).run||{};const q=r.quota||{};const line="Marketstack: "+r.requests+" Requests, abgerechnet "+r.actualBilledCredits+" Credits, Kontingent "+q.remaining+" / "+q.limit+" (Stand "+q.observedAt+"), ohne Anfrage gesperrt (bekannt ungueltig): "+((r.preExcluded||[]).length);console.log(line);require("fs").appendFileSync(process.env.GITHUB_STEP_SUMMARY,"### Europe-Refresh\n\n"+line+"\n");' "$f"
+          node -e 'const r=require(process.argv[1]).run||{};const q=r.quota||{},f=r.fiscalDaily;const line="Marketstack: "+r.requests+" Requests, abgerechnet "+r.actualBilledCredits+" Credits, Kontingent "+q.remaining+" / "+q.limit+" (Stand "+q.observedAt+"), ohne Anfrage gesperrt (bekannt ungueltig): "+((r.preExcluded||[]).length)+(f?"; Fiscal: "+f.fiscal+" von "+f.planned+" Titeln, "+f.credits+" Credits, Rueckfall "+JSON.stringify(f.fallback):"");console.log(line);require("fs").appendFileSync(process.env.GITHUB_STEP_SUMMARY,"### Europe-Refresh\n\n"+line+"\n");' "$f"
       # Zweiter Preisweg: liefert Marketstack einen Fiscal-Titel inzwischen, sofort umschalten (Owner 20.12.2026).
       - name: Marketstack-Pruefung der Fiscal-Titel
         if: steps.refresh.outcome == 'success'
