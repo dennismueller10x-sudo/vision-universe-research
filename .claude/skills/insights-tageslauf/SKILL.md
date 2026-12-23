@@ -150,6 +150,16 @@ den Stand nennen („Schlusskurs vom …“) und die nächsten Termine. Grundlag
 
 ## Wann nichts veröffentlicht wird
 
-Lieber kein Artikel als ein schlechter. Abbrechen ohne Veröffentlichung, wenn: nach sechs geprüften Kandidaten keiner mit drei Quellen trägt, ein
+**„Kein Thema“ ist kein Abbruchgrund (Owner 23.12.2026):** „Es gibt genug Themen … wenn es mal keine reinen
+Aktien-News gibt, dann kann man auch ein bisschen abseits gehen.“ Jeder Lauf (Früh, Mittag und die Zusatzläufe)
+veröffentlicht einen Artikel. Findet sich keine Firmennachricht, in dieser Reihenfolge weitersuchen: (1) die
+meistbeachtete Wirtschafts- oder Tech-Nachricht des Tages mit börsennotierten Bezugswerten, auch wenn die Firma selbst
+nicht börsennotiert ist (SpaceX-Start oder SpaceX-Chipkauf mit Nvidia/Tesla, Tesla, Politik, Raumfahrt, KI);
+(2) Branchen- oder Markttrend des Tages (Sektorbewegung, Konjunkturdaten, Rohstoffe) mit 1–4 großen Werten. Eine feste
+Rotation Europa/USA gibt es nicht: Europa nur, wenn dort das stärkste Thema liegt. Medienberichte (NYT, Reuters,
+Bloomberg) dürfen das Thema sein, wenn sie klar zugeordnet sind („laut New York Times“) und der Text sagt, ob die Firmen
+sie bestätigt haben. Eine Aktie, die heute schon Thema war, darf Bezugswert sein, wenn das Ereignis ein anderes ist.
+
+Abbrechen ohne Veröffentlichung nur bei Fehlern: wenn nach sechs geprüften Kandidaten aller drei Stufen keiner mit drei Quellen trägt, ein
 Test rot bleibt, die Daten von gestern fehlen (`kursStand` älter als drei Handelstage) oder das Thema heikel ist
 (Strafverfahren gegen Personen, Gesundheitsangaben, Kriegsereignisse). Dann nur melden.
