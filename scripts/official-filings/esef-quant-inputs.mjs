@@ -72,7 +72,7 @@ export const PARTS = Object.freeze({
 /** Plausibilitaet: Geschaeftsjahr 350-380 Tage; Bilanzsumme = Summe Passiva (0,5 %); Umsatz positiv; Ergebnis hoechstens
  *  das 1,5-fache des Umsatzes; Umsatz zum Vorjahr zwischen x0,25 und x4; eine Waehrung je Paket. */
 export const RULE = Object.freeze({ minDays: 350, maxDays: 380, balanceTolerance: 0.005, maxProfitToRevenue: 1.5, minRatio: 0.25, maxRatio: 4,
-  maxPackageBytes: 32 * 1024 * 1024, maxFilingsPerIssuer: 4, filedMinDays: 14, annualLagDays: 120 });
+  maxPackageBytes: 32 * 1024 * 1024, maxFilingsPerIssuer: 4, timeoutMs: 60000, filedMinDays: 14, annualLagDays: 120 });
 
 const sha = (b) => createHash('sha256').update(b).digest('hex');
 const days = (a, b) => (Date.parse(b) - Date.parse(a)) / 86400000;
@@ -236,7 +236,7 @@ export function needList(quant, catalog) {
 }
 
 async function fetchBytes(url, fetchImpl, max = RULE.maxPackageBytes) {
-  const r = await fetchImpl(url, { headers: { 'user-agent': 'VisionUniverseResearch (ESEF-Kennzahlen)' }, redirect: 'follow' });
+  const r = await fetchImpl(url, { headers: { 'user-agent': 'VisionUniverseResearch (ESEF-Kennzahlen)' }, redirect: 'follow', signal: AbortSignal.timeout(RULE.timeoutMs) });
   if (!r.ok) throw Error('HTTP_' + r.status);
   const b = Buffer.from(await r.arrayBuffer());
   if (b.length > max) throw Error('PACKAGE_TOO_LARGE');
@@ -245,7 +245,7 @@ async function fetchBytes(url, fetchImpl, max = RULE.maxPackageBytes) {
 
 /** Jahresberichte einer LEI bei filings.xbrl.org (JSON:API). Rueckgabe [{url, fiscalYearEnd, filed}], juengste zuerst. */
 export async function xbrlOrgFilings(lei, fetchImpl) {
-  const r = await fetchImpl(`${XBRL_ORG}/api/entities/${lei}/filings?page[size]=50`, { headers: { accept: 'application/vnd.api+json', 'user-agent': 'VisionUniverseResearch (ESEF-Kennzahlen)' } });
+  const r = await fetchImpl(`${XBRL_ORG}/api/entities/${lei}/filings?page[size]=50`, { headers: { accept: 'application/vnd.api+json', 'user-agent': 'VisionUniverseResearch (ESEF-Kennzahlen)' }, signal: AbortSignal.timeout(RULE.timeoutMs) });
   if (r.status === 404) return [];
   if (!r.ok) throw Error('HTTP_' + r.status);
   const body = await r.json();
@@ -323,11 +323,14 @@ export async function buildEsefQuantInputs({ root = process.cwd(), sources = nul
         result: { status: p.result.status, currency: p.result.currency, years: p.result.years, held: p.result.held } })).sort((a, b) => b.fiscalYearEnd.localeCompare(a.fiscalYearEnd)),
       errors });
   }
-  const securities = out.filter((t) => t.packages.length || t.errors.length);
+  /* Nur Titel mit gelesenen Paketen; Abruffehler stehen gezaehlt in counts.errorReasons (sie wechseln von Lauf zu Lauf). */
+  const securities = out.filter((t) => t.packages.length);
+  const errorReasons = {};
+  for (const t of out) for (const e of t.errors) errorReasons[e.kind + ':' + e.reason] = (errorReasons[e.kind + ':' + e.reason] || 0) + 1;
   return { schema: SCHEMA, version: VERSION, scope: 'CONSOLIDATED_ANNUAL_FACTS_ONLY',
     source: 'ESEF-Jahresfinanzberichte (gesetzliche Pflichtveroeffentlichung): Website des Emittenten oder filings.xbrl.org; nur Kennzahlen, keine Dokumente',
     rights: 'core/rights/esef-official-filings.json', rule: RULE, concepts: { duration: DURATION, instant: INSTANT, parts: PARTS },
-    counts: { securities: securities.length, withYears: securities.filter((t) => t.years.length).length, ...stats },
+    counts: { securities: securities.length, withYears: securities.filter((t) => t.years.length).length, ...stats, errorReasons },
     securities };
 }
 
