@@ -302,7 +302,7 @@ test("RL-17 Warum?: Gründe gehören zum Datenstand, Zitat mit Sprecher und Datu
   const { warumFehler } = await import("../producer/reel-check.mjs");
   const { ohneWarum } = await import("../producer/reel-queue.mjs");
   const base = () => { const c = Object.assign(content(), { stand: "2026-12-10", datenstand: "2026-09-30" }); delete c.warum; delete c.warumOffen; return c; };
-  const punkt = { icon: "pct", frage: "Warum stieg die Bruttomarge?", antwort: "Mehr Software im Verkaufsmix: 40 % nach 38 % im Vorjahresquartal.", beleg: [0] };
+  const punkt = { icon: "pct", frage: "Warum stieg die Bruttomarge?", antwort: "Mehr Software im Verkaufsmix: 40 % nach 38 % im Vorjahresquartal.", original: "Gross margin increased primarily due to a chance shift to software.", beleg: [0] };
   const zitat = { text: "Die Nachfrage nach unserer Software trug das Quartal.", original: "There is a chance demand for software carried the quarter.", sprecher: "Erika Muster", rolle: "Finanzchefin", datum: "2026-10-28", beleg: [1] };
   const gut = Object.assign(base(), { warum: { periode: "2026-09-30", punkte: [punkt], zitat } });
   assert.deepEqual(R.validateContent(gut), [], "Wortwahl prüft die Übersetzung, nicht den englischen Wortlaut");
@@ -319,6 +319,10 @@ test("RL-17 Warum?: Gründe gehören zum Datenstand, Zitat mit Sprecher und Datu
   assert.match(fehler({ punkte: [{ ...punkt, beleg: undefined }] }), /Nummer des Belegs/);
   assert.match(fehler({ zitat: { ...zitat, datum: "2026-09-01" } }), /Telefonkonferenz/);
   assert.match(fehler({ zitat: { ...zitat, sprecher: "" } }), /sprecher/);
+  assert.equal(warumFehler(gut), null);
+  assert.match(warumFehler({ warum: { punkte: [{ ...punkt, original: undefined }] } }), /Wortlaut der Firma/);
+  assert.match(warumFehler({ warum: { punkte: [{ ...punkt, original: "Gross margin was 40 percent." }] } }), /Wortlaut der Firma/);
+  assert.match(warumFehler({ warum: { punkte: [punkt, punkt] } }), /doppelt/);
   assert.match(warumFehler({ stand: "2026-12-27", datenstand: "2026-09-30" }), /warum fehlt/);
   assert.equal(warumFehler({ stand: "2026-12-13" }), null, "Bestand füllt sich mit dem nächsten Bericht");
   assert.equal(warumFehler({ stand: "2026-12-27", warumOffen: "Der Bericht nennt nur Zahlen, keine Gründe." }), null);

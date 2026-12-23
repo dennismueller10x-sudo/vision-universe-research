@@ -226,6 +226,7 @@
       else w0.punkte.forEach(function (x, i) {
         var p = "warum.punkte[" + i + "]"; icon(x.icon, p + ".icon"); str(x.frage, 48, p + ".frage", 10); str(x.antwort, 150, p + ".antwort", 25); belegIdx(x.beleg, p + ".beleg");
         if (!/^(Warum|Wieso|Woher|Weshalb) .+\?$/.test(x.frage || "")) e.push(p + ".frage: Frage mit „Warum …?“");
+        if (x.original !== undefined) str(x.original, 420, p + ".original", 15);
       });
       if (wz !== undefined) {
         str(wz && wz.text, 160, "warum.zitat.text", 20); str(wz && wz.sprecher, 40, "warum.zitat.sprecher", 3); str(wz && wz.rolle, 40, "warum.zitat.rolle", 3);

@@ -36,7 +36,16 @@ export function grabenFehler(g, umsatz, gewinn) {
 /* „Warum?“ (Owner 23.12.2026): Wer eine Datei ab diesem Stand anfasst, trägt die Gründe hinter den Zahlen des Datenstands ein.
    Nennt die Firma keine Gründe, steht das in `warumOffen` (ein Satz). Ältere Dateien füllt der Wochenlauf mit dem nächsten Bericht. */
 export const WARUM_AB = "2026-12-26";
+/* Jeder Grund trägt den Wortlaut der Firma (`original`); darin muss ein Wort stehen, das einen Grund nennt. So fällt auf, wenn nur eine
+   Zahl umformuliert oder ein Grund gefolgert wurde. Beträge der Antwort prüft reel-fakten (Liste „offen“). */
+export const GRUNDWORT = /\b(due|driv\w+|drove|primar\w+|reflect\w*|result(ed|ing)|as a result|because|attribut\w+|offset\w*|benefit\w*|impact\w*|thanks|led by|caused?|owing|contribut\w+|relat(ed|es) to|associated with|fuel\w*|stem\w*|help\w*|support(ed|ing))\b|aufgrund|wegen|durch|getrieben|infolge|dank|gestützt|belastet|geprägt|zurückzuführen|beigetragen|trug|resultier/i;
 export function warumFehler(c) {
+  if (c && c.warum && Array.isArray(c.warum.punkte)) {
+    const i = c.warum.punkte.findIndex((x) => !x.original || !GRUNDWORT.test(x.original));
+    if (i >= 0) return "warum.punkte[" + i + "].original: Wortlaut der Firma mit dem Grund fehlt (Skill reel-inhalte 4c)";
+    const f = c.warum.punkte.map((x) => x.frage);
+    if (new Set(f).size !== f.length) return "warum.punkte: Frage doppelt";
+  }
   if (!c || c.warum || c.warumOffen || String(c.stand || "") < WARUM_AB) return null;
   return "warum fehlt: Gründe hinter den Zahlen bis " + (c.datenstand || "?") + " eintragen (Skill reel-inhalte 4c) oder warumOffen mit Grund";
 }
