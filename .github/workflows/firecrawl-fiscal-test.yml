@@ -14,7 +14,7 @@ on:
         required: true
         default: stichprobe
         type: choice
-        options: [stichprobe, deutschland, schema, plausibel, schluessel, insider]
+        options: [stichprobe, deutschland, schema, plausibel, schluessel, insider, mitschrift, berichte]
       tickers:
         description: "Nur bei plausibel: Ticker mit Komma; leer = alle neu aufgenommenen Titel (manifest.universe.admitted)"
         required: false
@@ -49,6 +49,7 @@ jobs:
           MODUS: ${{ inputs.modus }}
         run: |
           set -euo pipefail
+          if [ "$MODUS" = "mitschrift" ] || [ "$MODUS" = "berichte" ]; then node --test "scripts/filings/tests/*.test.mjs"; exit 0; fi
           if [ "$MODUS" = "insider" ]; then node --test scripts/firecrawl/tests/fiscal-insider-probe.test.mjs; exit 0; fi
           node --test "scripts/firecrawl/tests/*.test.mjs"
       - name: Stichprobe abrufen
@@ -58,8 +59,11 @@ jobs:
           MODUS: ${{ inputs.modus }}
           TICKERS: ${{ inputs.tickers }}
           COMPANY_IDS: ${{ inputs.keys }}
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
         run: |
           set -euo pipefail
+          # berichte: Aussagen aus SEC-Berichten (oeffentliche Dokumente, 0 Credits, kein Firecrawl)
+          if [ "$MODUS" = "berichte" ]; then node scripts/filings/build-statements.mjs --out="$RUNNER_TEMP/fiscal" --tickers="${TICKERS:-NVDA}" --print; exit 0; fi
           if [ -z "${FIRECRAWL_API_KEY:-}" ]; then echo "::error::FIRECRAWL_API_KEY secret is not configured"; exit 1; fi
           case "$MODUS" in
             deutschland) script=scripts/firecrawl/fiscal-germany-coverage.mjs ;;
@@ -69,6 +73,8 @@ jobs:
                     cat "$RUNNER_TEMP/plausi/summary.md" >> "$GITHUB_STEP_SUMMARY"; exit 0 ;;
             insider) node scripts/firecrawl/fiscal-insider-probe.mjs --out="$RUNNER_TEMP/insider" --budget="$BUDGET" ${COMPANY_IDS:+--keys="$COMPANY_IDS"}
                     cat "$RUNNER_TEMP/insider/summary.md" >> "$GITHUB_STEP_SUMMARY"; exit 0 ;;
+            mitschrift) node scripts/firecrawl/fiscal-transcript-probe.mjs --out="$RUNNER_TEMP/mitschrift" --budget="$BUDGET" ${COMPANY_IDS:+--keys="$COMPANY_IDS"}
+                    cat "$RUNNER_TEMP/mitschrift/summary.md" >> "$GITHUB_STEP_SUMMARY"; exit 0 ;;
             schluessel) node scripts/firecrawl/fiscal-key-probe.mjs --out="$RUNNER_TEMP/probe" --budget="$BUDGET" --keys="$COMPANY_IDS"
                     cat "$RUNNER_TEMP/probe/summary.md" >> "$GITHUB_STEP_SUMMARY"; exit 0 ;;
             *) script=scripts/firecrawl/fiscal-sample-test.mjs ;;

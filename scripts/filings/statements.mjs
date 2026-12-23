@@ -1,0 +1,119 @@
+/* Aussagen aus Unternehmensberichten: woertliche Saetze, die einen GRUND nennen ("due to", "driven by" ...), nach Thema geordnet.
+ *
+ * Grundsatz: Hier wird nichts formuliert und nichts zusammengefasst. Jede Aussage ist ein Satz, der genau so im Dokument steht
+ * (nur Leerraum vereinheitlicht); `verbatim()` prueft das. Kein Netz, keine Uhr, kein Sprachmodell - reine Funktionen.
+ * Abruf: build-statements.mjs (SEC). Mitschriften: scripts/firecrawl/fiscal-transcript-probe.mjs nutzt `pick()`. */
+
+export const TOPICS = Object.freeze({
+  margin: { label: "Marge", re: /\b(gross margins?|operating margins?|margin rate|cost of (?:revenues?|sales|goods sold)|cost of supply)\b/i },
+  revenue: { label: "Umsatz", re: /\b(revenues?|net sales|sales|bookings|backlog|shipments|deliveries)\b/i },
+  costs: { label: "Kosten", re: /\b(operating expenses?|research and development|R&D|selling, general|SG&A|general and administrative|marketing expenses?|headcount|compensation expenses?|restructuring)\b/i },
+  profit: { label: "Gewinn", re: /\b(net income|operating income|earnings per share|EPS|net loss|operating loss|tax rate|provision for credit losses|net interest income)\b/i },
+  cash: { label: "Geldfluss", re: /\b(cash flows?|(?:provided by|used in) (?:operating|investing|financing) activities|capital expenditures?|share repurchases?|repurchased|dividends?|purchase commitments?|inventor(?:y|ies))\b/i },
+  customers: { label: "Kunden", re: /\b(customers? (?:accounted for|represented)|direct customers?|indirect customers?|customer concentration|hyperscale\w*)\b/i },
+  outlook: { label: "Ausblick", re: /\b(outlook (?:for|considers|assumes|is)|(?:is|are) expected to|we (?:continue to |now )?expect|we anticipate|rais(?:e|ed|ing) our [\w ]{0,30}(?:outlook|guidance))\b/i },
+  regulation: { label: "Regeln und Zölle", re: /\b(export controls?|tariffs?|licen[sc]e requirements?|China)\b/i },
+});
+const ORDER = ["outlook", "margin", "customers", "costs", "profit", "cash", "regulation", "revenue"];
+
+const CAUSE = /\b(due (?:primarily |mainly |largely |in part )?to|driven (?:primarily |mainly |largely |in part )?by|primarily (?:from|reflect\w*|related to|attributable to)|attributable to|as a result of|resulting from|reflect(?:s|ed|ing)|because(?: of)?|led by|offset by|benefit(?:ed|ing)? from|impacted by|thanks to|caused by|stemm(?:ed|ing) from)\b/i;
+const MOVE = /\b(increase[ds]?|decrease[ds]?|grew|growth|declin\w+|rose|fell|higher|lower|improv\w+|down|up|exceeded|doubled|tripled)\b/i;
+const NUMBER = /\d[\d.,]*\s?(?:%|percent|basis points|million|billion|thousand)|\$\s?\d/i;
+/* Pflichttexte, die in jedem Bericht gleich klingen und nichts erklaeren. */
+const BOILERPLATE = /forward-looking|safe harbor|undertake no obligation|incorporated by reference|critical accounting|recently issued accounting|table of contents|see note|refer to|in accordance with|GAAP financial measures?|reconciliation of|webcast|conference call|risks and uncertainties|not necessarily indicative|constant currency (?:is|information)|fiscal year (?:is|ends)/i;
+const HYPOTHETICAL = /\b(could|may|might|would|if we|no assurance|cannot (?:predict|assure))\b/i;
+
+const ENT = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", ndash: "–", mdash: "—", rsquo: "’", lsquo: "‘", rdquo: "”", ldquo: "“", bull: "•", reg: "®", trade: "™", sect: "§", hellip: "…" };
+const decode = (s) => s.replace(/&(#x[0-9a-f]+|#\d+|\w+);/gi, (m, e) => {
+  if (e[0] !== "#") return ENT[e.toLowerCase()] ?? m;
+  const n = /^#x/i.test(e) ? parseInt(e.slice(2), 16) : Number(e.slice(1));
+  return Number.isInteger(n) && n > 0 && n <= 0x10ffff ? String.fromCodePoint(n) : " ";
+});
+export const squash = (s) => String(s).replace(/[\s\u00a0\u200b]+/g, " ").trim();
+
+/** HTML -> Absaetze. Zahlentabellen fallen weg; Text in Layout-Tabellen (Aufzaehlungen) bleibt. */
+export function paragraphs(html) {
+  const s = String(html).replace(/<!--[\s\S]*?-->/g, "").replace(/<(script|style|head|ix:header)\b[\s\S]*?<\/\1>/gi, "")
+    .replace(/<\/(p|div|tr|td|li|h[1-6]|table)>|<br\s*\/?>/gi, "\n").replace(/<[^>]+>/g, "");
+  return decode(s).split("\n").map(squash).filter(Boolean);
+}
+
+const NEXT_ITEM = /^(?:part ii\b|item\s*(?:3|4|7a|8)\s*[.:])/i;
+/** Lagebericht (MD&A): vom Kopf "Item 2/7 Management's Discussion" bis zum naechsten Item; das laengste Stueck gewinnt (Inhaltsverzeichnis). */
+export function mdna(paras) {
+  let best = [];
+  paras.forEach((p, i) => {
+    const near = squash(p + " " + (paras[i + 1] || "")).slice(0, 160);
+    if (!/^item\s*(?:2|7)\s*[.:]?\s*management.s discussion/i.test(near)) return;
+    let j = i + 1; while (j < paras.length && !NEXT_ITEM.test(paras[j])) j++;
+    if (j - i > best.length) best = paras.slice(i + 1, j);
+  });
+  return best;
+}
+
+const ABBR = /(?:\b(?:Inc|Corp|Co|Ltd|vs|No|approx|U\.S|U\.K|e\.g|i\.e|Dr|Mr|Ms|St|Jan|Feb|Aug|Sept|Oct|Nov|Dec)|\b[A-Z])\.$/;
+export function sentences(paragraph) {
+  const out = []; let cur = "";
+  for (const part of squash(paragraph).split(/(?<=[.!?][”"’)]?)\s+(?=[A-Z“"$•])/)) {
+    cur = cur ? cur + " " + part : part;
+    if (ABBR.test(cur)) continue;
+    out.push(cur); cur = "";
+  }
+  if (cur) out.push(cur);
+  return out.map((s) => s.replace(/^[•●▪–—\-*]\s*/, ""));
+}
+
+/* Das Thema nennt der Satzanfang (worum geht es), nicht die Begruendung dahinter:
+   "Gross margin increased due to higher revenue" ist Marge, nicht Umsatz. */
+export function topicOf(sentence) {
+  const cause = sentence.search(CAUSE), head = cause > 15 ? sentence.slice(0, cause) : sentence;
+  for (const part of [head, sentence]) {
+    if (TOPICS.outlook.re.test(part)) return "outlook";
+    let hit = null, at = Infinity;
+    for (const t of ORDER) { const i = part.search(TOPICS[t].re); if (i >= 0 && i < at) { at = i; hit = t; } }
+    if (hit) return hit;
+  }
+  return null;
+}
+
+export function score(sentence) {
+  const s = squash(sentence);
+  if (s.length < 50 || s.length > 480 || !/[.!?][”"’)]?$/.test(s) || !/^[A-Z“"$]/.test(s) || BOILERPLATE.test(s)) return 0;
+  const cause = CAUSE.test(s), number = NUMBER.test(s), move = MOVE.test(s), outlook = TOPICS.outlook.re.test(s);
+  if (!cause && !(outlook && number)) return 0;
+  if (!number && !move) return 0;
+  let n = (cause ? 3 : 0) + (number ? 2 : 0) + (move ? 1 : 0) + (outlook ? 1 : 0);
+  if (HYPOTHETICAL.test(s)) n -= 3;
+  if (s.length > 320) n -= 1;
+  return Math.max(0, n);
+}
+
+const key = (s) => s.toLowerCase().replace(/[^a-z0-9%$]+/g, " ").trim();
+const tokens = (s) => new Set(key(s).split(" ").filter((w) => w.length > 3));
+function similar(a, b) { const x = tokens(a), y = tokens(b); let n = 0; for (const w of x) if (y.has(w)) n++; return n / Math.max(1, Math.min(x.size, y.size)); }
+
+/** Die besten Aussagen aus Absaetzen. Hoechstens `perTopic` je Thema, keine Fast-Doppel. Reihenfolge: Punktzahl, dann Fundstelle. */
+export function pick(paras, { perTopic = 4, max = 24, min = 4, extra = {} } = {}) {
+  const found = [];
+  paras.forEach((p, i) => sentences(p).forEach((text) => {
+    const n = score(text), topic = n >= min ? topicOf(text) : null;
+    if (topic) found.push({ topic, text, score: n, at: i, ...extra });
+  }));
+  found.sort((a, b) => b.score - a.score || a.at - b.at);
+  const out = [], count = {};
+  for (const f of found) {
+    if (out.length >= max) break;
+    if ((count[f.topic] || 0) >= perTopic || out.some((o) => similar(o.text, f.text) > 0.8)) continue;
+    count[f.topic] = (count[f.topic] || 0) + 1; out.push(f);
+  }
+  return out;
+}
+
+/** Steht der Satz woertlich im Dokument? */
+export function verbatim(text, paras) { const t = squash(text); return paras.some((p) => p.includes(t)); }
+
+/** Link direkt auf die Stelle im Original (Text-Fragment; Browser ohne Unterstuetzung oeffnen das Dokument oben). */
+export function deepLink(url, text) {
+  const w = squash(text).split(" "), enc = (a) => encodeURIComponent(a.join(" ")).replace(/-/g, "%2D");
+  return url + "#:~:text=" + (w.length <= 10 ? enc(w) : enc(w.slice(0, 5)) + "," + enc(w.slice(-5)));
+}
