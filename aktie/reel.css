@@ -8,6 +8,27 @@ html.vr-lock{overflow:hidden}
   position:relative;width:100%;max-width:430px;height:100vh;height:100dvh;max-height:932px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg);color:var(--fg);font-size:15px;line-height:1.35;transition:background .35s,color .35s}
 .vr-stage[data-theme=lime]{--bg:#c8f531;--fg:#000;--tile:rgba(0,0,0,.1);--acc:#000;--accfg:#c8f531;--track:rgba(0,0,0,.22);--mid:rgba(0,0,0,.16);--midfg:#000}
 .vr-stage[data-theme=white]{--bg:#fff;--fg:#000;--tile:#f1f1f1;--acc:#000;--accfg:#c8f531;--track:rgba(0,0,0,.18);--mid:#e3e3e3;--midfg:#000}
+/* Helles App-Schema (Owner 24.12.2026): die Standard-Bühne ist dann hell statt dunkel, Limette bleibt Fläche mit schwarzer Schrift.
+   Die Szenenflächen lime und white bleiben wie sie sind; im Dunklen ändert sich nichts. */
+html[data-theme=light] .vr{background:#f4f4f4}
+html[data-theme=light] .vr-stage[data-theme=dark]{--bg:#fff;--fg:#000;--tile:#f1f1f1;--acc:#c8f531;--accfg:#000;--track:rgba(0,0,0,.18);--mid:#e3e3e3;--midfg:#000}
+html[data-theme=light] .vr-stage[data-theme=dark] :is(button,a,input):focus-visible{outline-color:#000}
+html[data-theme=light] .vr-stage[data-theme=dark] :is(.vr-acc,.vr-src a){color:#000}
+html[data-theme=light] .vr-stage[data-theme=dark] input[type=range]{accent-color:#000}
+html[data-theme=light] .vr-stage[data-theme=dark] .vr-bars i.is-last{background:#000}
+/* ETF-Reel (vorsorge/ui/etf-reel.css) zeichnet seine Kurslinie in --acc: als Linie auf Weiß schwarz statt Limette. */
+html[data-theme=light] .vr-stage[data-theme=dark] .er-stroke{stroke:#000}
+html[data-theme=light] .vr-stage[data-theme=dark] .er-area{fill:#000}
+html[data-theme=light] .vr-stage[data-theme=dark] :is(.vr-c-fg,.vr-btn-fg){background:#fff;color:#000;box-shadow:inset 0 0 0 2px #000}
+html[data-theme=light] .vr-stage[data-theme=dark] .vr-c-tile{background:#e3e3e3;color:#000}
+html[data-theme=light] .vr-stage[data-theme=dark] .vr-seg[aria-pressed=true]{box-shadow:inset 0 0 0 4px #000}
+html[data-theme=light] .vr-stage[data-theme=dark] .vr-bub button[aria-pressed=true]{box-shadow:0 0 0 4px #fff,0 0 0 7px #000}
+html[data-theme=light] .vr-stage[data-theme=dark] .vr-burst{color:#000}
+html[data-theme=light] .vr-stage[data-theme=white] .vr-btn{background:#c8f531;color:#000}
+/* Dunkles App-Schema (Owner 24.12.2026: „wenn einer es dunkel möchte, bekommt er alles dunkel“, ausdrücklich auch in der Story):
+   die weißen Szenen sind dann dunkle Szenen (eine Stufe heller als die Standard-Bühne, damit der Szenenwechsel sichtbar bleibt).
+   Neongrüne Szenen bleiben Akzent. Ohne <html data-theme> (www, landing/web/reel) bleibt alles wie bisher. */
+html[data-theme=dark] .vr-stage[data-theme=white]{--bg:#151515;--fg:#fff;--tile:#262626;--acc:#c8f531;--accfg:#000;--track:rgba(255,255,255,.28);--mid:#34343a;--midfg:#fff}
 @media(min-width:431px){.vr-stage{border-radius:30px}}
 .vr button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;text-align:left}
 .vr button:focus-visible,.vr a:focus-visible,.vr input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
@@ -223,4 +244,12 @@ html.vr-lock{overflow:hidden}
 @keyframes ak-rx-pulse{0%{transform:scale(1);opacity:1}70%{transform:scale(1.519);opacity:0}100%{transform:scale(1.519);opacity:0}}
 @media (min-width:640px){.ak-rx-hook{font-size:28px}.ak-rx-tiles{transform:scale(1.15);transform-origin:top right}}
 @media(prefers-reduced-motion:reduce){.ak-rx-play::before{animation:none}}
-html[data-theme=light] .vsk .ak-rx{background:radial-gradient(120% 90% at 100% 0%,rgb(200 245 49/.4),rgb(200 245 49/0) 60%),#0f0f12}
+/* Helles Schema: keine dunkle Fläche; Limette als Verlauf und Fläche, Schrift schwarz. */
+html[data-theme=light] .vsk .ak-rx{background:radial-gradient(120% 90% at 100% 0%,rgb(200 245 49/.75),rgb(200 245 49/0) 62%),#f4f4f4;color:#000;box-shadow:inset 0 0 0 1.5px #dcdcdc}
+html[data-theme=light] .vsk .ak-rx:hover{box-shadow:inset 0 0 0 2px #000}
+html[data-theme=light] .ak-rx-kick{color:#000}
+html[data-theme=light] .ak-rx-dot{background:#000;box-shadow:0 0 0 4px rgb(0 0 0/.12)}
+html[data-theme=light] .ak-rx-meta{color:#4a4a4a}
+html[data-theme=light] .ak-rx-t1{background:#fff}
+html[data-theme=light] .ak-rx-t2{background:#000;color:#fff}
+html[data-theme=light] .ak-rx-badge{background:#000;color:#fff}

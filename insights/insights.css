@@ -467,3 +467,5 @@ html[data-vu-bleed] .in-body{padding-top:0!important}
   .in-news .in-held:has(img.in-held-bild) .in-held-schatten{inset:0 0 auto 0;height:56.25vw;background:linear-gradient(rgb(0 0 0/.45),rgb(0 0 0/0) 32%,rgb(0 0 0/0) 58%,#000)}
   .in-news .in-held:has(img.in-held-bild) .in-held-text{padding-top:calc(56.25vw - 28px)}
 }
+/* Dunkel ist vollständig dunkel (Owner 24.12.2026): Bildnachweis als dunkle Pille. */
+[data-theme=dark] .in-bild figcaption{background:rgb(0 0 0/.78);color:#fff}

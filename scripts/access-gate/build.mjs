@@ -62,11 +62,26 @@ export function socialMeta(html) {
 // als Fehler der Seite (jeder Link /discover/ -> /aktie/). Dieselbe Anmeldung wie die Seiten, keine eigene Animation.
 export const VIEW_TRANSITION_OPT_IN = '@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}';
 
+// Seitenwechsel ohne Umweg und ohne Blitz (Owner 24.12.2026, Ladezeit und Hell/Dunkel):
+// 1. EARLY_OPEN laeuft synchron im <head>, bevor etwas gezeichnet ist. Liegt eine nicht abgelaufene Freigabe im Speicher
+//    (geprueft wird sie weiter in access.js), bekommt <html> die Klasse vu-open: die Maske bleibt unsichtbar und der
+//    Hintergrund traegt das gewaehlte Farbschema der App (Schluessel vu-discover-theme-v1; Standard dunkel, oeffentliche
+//    Startseite wie ihr eigenes Kopf-Skript). Vorher blitzte bei jedem Seitenwechsel kurz die dunkle Passwortmaske auf,
+//    auch fuer Nutzer mit hellem Schema. Ohne Freigabe aendert sich nichts: die Maske erscheint wie bisher.
+// 2. contentPreload nennt dem Kopf-Skript die Adresse des Originaldokuments (<meta name="vu-content">). Nur mit einer
+//    Freigabe im Speicher setzt EARLY_OPEN daraus ein Preload: der Browser holt das Dokument parallel zu access.js statt
+//    erst nach dessen Pruefung (ein Roundtrip weniger je Seitenwechsel). Ohne Freigabe wird weiterhin nichts von der App
+//    angefragt (scripts/access-gate/browser-qa.mjs); ausgefuehrt wird das Dokument weiter erst nach der Freigabe.
+export const EARLY_OPEN = `<script>(function(){try{var d=document.documentElement,s=JSON.parse(localStorage.getItem(${JSON.stringify(STORAGE_KEY)})||"null");if(!s||!(s.expiresAt>Date.now()))return;var t=localStorage.getItem("vu-discover-theme-v1"),p=location.pathname;if(t!=="light"&&t!=="dark")t=(p==="/"||p==="/index.html")&&!matchMedia("(prefers-color-scheme: dark)").matches?"light":"dark";d.className="vu-open";d.setAttribute("data-theme",t);var m=document.querySelector("meta[name=vu-content]");if(m){var l=document.createElement("link");l.rel="preload";l.as="fetch";l.crossOrigin="anonymous";l.href=m.content;document.head.appendChild(l);}}catch(e){}})();</script>`;
+export const EARLY_OPEN_STYLE = 'html.vu-open{color-scheme:dark}html.vu-open body{background:#000}html.vu-open[data-theme=light]{color-scheme:light}html.vu-open[data-theme=light] body{background:#fff}html.vu-open main{visibility:hidden}';
+export const contentPreload = content => content ? `<meta name="vu-content" content="${escape(content)}">` : '';
+
 // Reuses the minimal Vision Universe password-mask design from the retired Worker.
 export function gatePage(config, content, runtimeVersion, social = '') {
   const settings = JSON.stringify(config).replace(/</g, '\\u003c');
   return `<!doctype html><html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">${social ? '\n' + social : ''}
+${contentPreload(content)}${EARLY_OPEN}
 <title>VISION UNIVERSE · Research</title><style>
 :root{color-scheme:dark;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100svh;background:#090b10;color:#f4f4f5;display:grid;place-items:center;padding:24px}
@@ -76,6 +91,7 @@ input,button{font:inherit;min-height:48px;width:100%;border-radius:8px}input{fon
 button{margin-top:16px;border:1px solid #d53240;background:#bd2836;color:white;font-weight:600;cursor:pointer;padding:12px}
 button:disabled{opacity:.65;cursor:wait}input:focus-visible,button:focus-visible{outline:2px solid #ed6571;outline-offset:3px}.error{color:#ff9aa3;margin-bottom:0}
 [hidden]{display:none!important}
+${EARLY_OPEN_STYLE}
 ${VIEW_TRANSITION_OPT_IN}
 </style></head><body><main id="research-access-gate"><h1>VISION UNIVERSE</h1><h2>Research</h2>
 <p>Dieser Bereich befindet sich derzeit in Entwicklung.</p>

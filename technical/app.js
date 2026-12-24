@@ -235,7 +235,7 @@
     "/quant/engines/technical/fibonacci.js", "/quant/engines/technical/scenario-engine.js", "/quant/engines/technical/trade-setup.js", "/quant/engines/technical/confluence.js",
     "/quant/engines/technical/technical-score.js", "/quant/engines/technical/annotations.js", "/quant/engines/technical/technical-analysis.js", "/quant/engines/technical/product-materialization.js"];
   function loadScripts(list) {
-    return Promise.all(list.filter(function (src) { return !doc.querySelector('script[src="' + src + '"]'); }).map(function (src) {
+    return Promise.all(list.filter(function (src) { return !doc.querySelector('script[src="' + src + '"],script[src^="' + src + '?"]'); }).map(function (src) {
       return new Promise(function (ok) { var sc = doc.createElement("script"); sc.src = src; sc.async = false; sc.onload = sc.onerror = ok; doc.head.appendChild(sc); });
     }));
   }
@@ -294,7 +294,7 @@
   var chartWidgetReady = null;
   function loadChartWidget() {
     if (chartWidgetReady) return chartWidgetReady;
-    chartWidgetReady = Promise.all(CHART_WIDGET_SCRIPTS.filter(function (src) { return !doc.querySelector('script[src="' + src + '"]'); }).map(function (src) {
+    chartWidgetReady = Promise.all(CHART_WIDGET_SCRIPTS.filter(function (src) { return !doc.querySelector('script[src="' + src + '"],script[src^="' + src + '?"]'); }).map(function (src) {
       return new Promise(function (ok) { var sc = doc.createElement("script"); sc.src = src; sc.async = false; sc.onload = sc.onerror = ok; doc.head.appendChild(sc); });
     })).then(function () {
       /* Derselbe Hub wie Discover und Quant (quant/app/app.js#hubReady): ohne Konfiguration kein Tagesverlauf und kein 1T. */

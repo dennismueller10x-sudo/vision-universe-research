@@ -41,9 +41,54 @@
         list.reduce((p, u) => p.then(() => fetch(u, {credentials: 'same-origin', priority: 'low'}).then(r => r.ok && r.arrayBuffer()).catch(() => {})), Promise.resolve());
       }
     };
+    /* Programmcode der Produkte vorwaermen (Owner 24.12.2026, Seitenwechsel): Der erste Besuch eines Produkts wartete auf dessen
+       Skripte und Stile. Nach Ruhe holt die Seite je Produkt die Maskenseite, das Originaldokument und dessen JS/CSS mit
+       niedriger Prioritaet, nacheinander. Mit Service Worker bleiben gestempelte Dateien (?v=<Inhaltshash>) dauerhaft im
+       Programmcache (sw.js), sonst im HTTP-Cache. Keine Daten, kein Konto; hoechstens einmal je 30 Minuten; nie bei
+       Datensparen, 2G oder 3G. shell(): Seite samt Originaldokument (auch fuer das Vorladen beim Antippen). */
+    const quiet = u => fetch(u, {credentials: 'same-origin', priority: 'low'});
+    /* Nur in einer Auslieferung (diese Datei traegt dort ?v=<Inhaltshash>): dort ist jede genannte Datei vorhanden. Ein
+       Arbeitsstand oder Testserver ohne Stempel waermt nichts vor und erzeugt so keine 404-Anfragen. */
+    const stamped = /[?&]v=[0-9a-f]{16}/.test((document.currentScript && document.currentScript.src) || '');
+    const shells = new Map();
+    const shell = path => {
+      if (!shells.has(path)) shells.set(path, quiet(path).then(r => r.ok ? r.text() : '').then(html => {
+        const m = html.match(/<script[^>]+data-content="([^"]+)"/);
+        return m ? quiet(m[1].replace(/&amp;/g, '&')).then(r => r.ok ? r.text() : '') : html;
+      }).catch(() => ''));
+      return shells.get(path);
+    };
+    const WARM_KEY = 'vu-warm-code-v1', WARM_EVERY = 1800000;
+    const WARM_PAGES = ['/willkommen/', '/discover/', '/aktie/', '/quant/', '/technical/', '/fundamental/', '/supertrader/', '/hedgefonds/', '/elliott/', '/screener/', '/vorsorge/', '/portfolios/', '/insights/', '/reports/', '/news/', '/mein-dashboard/'];
+    const warmCode = async () => {
+      const c = navigator.connection;
+      if (!stamped || (c && (c.saveData || /(^|-)[23]g$/.test(c.effectiveType || '')))) return;
+      try { if (Date.now() - Number(localStorage.getItem(WARM_KEY) || 0) < WARM_EVERY) return; localStorage.setItem(WARM_KEY, String(Date.now())); } catch (_) { return; }
+      const seen = new Set(Array.from(document.querySelectorAll('script[src],link[rel="stylesheet"][href]')).map(n => n.getAttribute('src') || n.getAttribute('href')));
+      for (const page of WARM_PAGES) {
+        if (page === location.pathname || document.visibilityState === 'hidden') continue;
+        const html = await shell(page);
+        const refs = Array.from(html.matchAll(/\b(?:src|href)="(\/[^"#?]+\.(?:js|css)\?v=[0-9a-f]{16,})"/g)).map(m => m[1]).filter(u => !seen.has(u));
+        refs.forEach(u => seen.add(u));
+        for (let i = 0; i < refs.length; i += 3) await Promise.all(refs.slice(i, i + 3).map(u => quiet(u).then(r => r.ok && r.arrayBuffer()).catch(() => {})));
+      }
+    };
+    /* Antippen laedt vor (Browser ohne Speculation Rules, z. B. Safari): beim Beruehren eines Links der eigenen Herkunft holt die
+       Seite schon Maskenseite und Originaldokument; die Navigation findet beide im Cache. */
+    if (stamped && !(globalThis.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules'))) {
+      const ahead = e => {
+        const a = (e.composedPath ? e.composedPath() : [e.target]).find(n => n && n.tagName === 'A' && n.getAttribute && n.getAttribute('href'));
+        if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
+        const c = navigator.connection; if (c && c.saveData) return;
+        try { const u = new URL(a.href, location.href); if (u.origin === location.origin && u.pathname !== location.pathname && !/^\/(konto|__research)\//.test(u.pathname) && !/\.[a-z0-9]{2,5}$/i.test(u.pathname)) shell(u.pathname); } catch (_) { /* ungueltig */ }
+      };
+      addEventListener('touchstart', ahead, {passive: true, capture: true});
+      addEventListener('mousedown', ahead, {passive: true, capture: true});
+    }
     const idle = globalThis.requestIdleCallback || (fn => setTimeout(fn, 1));
     const later = () => setTimeout(() => idle(warm, {timeout: 4000}), 3000);
-    if (document.readyState === 'complete') later(); else addEventListener('load', later, {once: true});
+    const laterCode = () => setTimeout(() => idle(warmCode, {timeout: 8000}), 6000);
+    if (document.readyState === 'complete') { later(); laterCode(); } else addEventListener('load', () => { later(); laterCode(); }, {once: true});
   }
   // Idempotent: im Gastbetrieb (/elliott/#/<T>) laedt das Quant-Buendel des Release die Shell ein zweites Mal mit.
   if (customElements.get && customElements.get('vu-navigation')) return;

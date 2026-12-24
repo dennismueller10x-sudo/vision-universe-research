@@ -560,3 +560,7 @@ a.dr-reel__card:hover,a.dr-reel__card:focus-visible{box-shadow:inset 0 0 0 2px #
 @keyframes dr-reel-pulse{0%{transform:scale(1);opacity:1}70%{transform:scale(1.538);opacity:0}100%{transform:scale(1.538);opacity:0}}
 @media(min-width:768px){.dr-reel__hook{font-size:32px}}
 @media(prefers-reduced-motion:reduce){.dr-reel__play::before{animation:none}}
+/* Hell ist vollständig hell (Owner 24.12.2026): Reel-Karte als helle Karte, Lime nur als Fläche. */
+:root:not([data-theme=dark]) a.dr-reel__card{color:#000;background:radial-gradient(120% 90% at 100% 0%,rgb(200 245 49/.6),rgb(200 245 49/0) 60%),#f4f4f4;box-shadow:inset 0 0 0 1.5px #c8f531}
+:root:not([data-theme=dark]) .dr-reel__kick{color:#000}
+:root:not([data-theme=dark]) .dr-reel__sub{color:#4a4d52}
