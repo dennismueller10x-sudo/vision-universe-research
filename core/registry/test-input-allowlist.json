@@ -184,6 +184,16 @@
       "harteWerte": 0
     },
     {
+      "file": "core/tests/state/reel-fakten.test.mjs",
+      "kategorie": "schema-vertrag",
+      "liest": [
+        "quant/data",
+        "discover/data"
+      ],
+      "grund": "24.12.2026: Zustandstest (state-gate, nicht jeder PR): jede Reel-Inhaltsdatei gegen die committeten SEC-Buendel ueber die CIK der Aktiendatei. Muss den Live-Stand lesen, sonst prueft er nichts; vorher in RL-10 (reel.test.mjs), wo ein nachgereichter 10-Q (AIAI) jeden PR rot machte. Keine festen Datenwerte.",
+      "harteWerte": 0
+    },
+    {
       "file": "core/tests/state/supertrader-discover.test.mjs",
       "kategorie": "schema-vertrag",
       "grund": "Altbestand 10.11.2026 (Inventur Strang S): liest Live-Artefakte fuer Struktur-/Vertragspruefung; heuristisch ohne feste Datenwerte.",
