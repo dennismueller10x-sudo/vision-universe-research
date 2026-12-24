@@ -17,6 +17,12 @@ Warum: Lauf 50713021473 (a991bfed181, 21.12.2026) hat die 13 Titel auf `X.XPAR` 
 genommen; seit Lauf 50546455032 sind die E9-Luecken von SAP.DE, SIE.DE, OR.PA, BNP.PA und TTE.PA gefuellt. Danach
 stimmte der Live-Stand fuer keinen der vier Tests mehr.
 
+Mitgenutzt seit 24.12.2026 von `core/tests/europe-discover-refresh.test.mjs`, Test „more than 5 % blocked securities …“
+(Abbruchregel `Isolation.maxBlockedFor`): Er braucht einen Stand, bei dem zum Testdatum `runDate` (letzter Schluss plus
+10 Tage) jeder der L+1 Konflikt-Titel mehr als 3 Sitzungen alt ist; nur dann sperrt das unveraenderte Frischetor die
+gehaltenen Titel. Auf dem Live-Stand vom 23.12.2026 waren es an XETR, XCSE, XSTO und XSWX wegen der Feiertage nur
+3 Sitzungen (Lauf 51445783669, „Missing expected rejection“). Der Test prueft diese Vorbedingung selbst.
+
 ## Inhalt
 
 `publication.json.br` (Brotli-JSON `{ meta, files }`; entpackt rund 87 MB): Manifest, Katalog, Kalender sowie
