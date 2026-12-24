@@ -14,6 +14,12 @@
 - **Teilen:** Jede Story-Seite hat ein eigenes Vorschaubild (`assets/share/<seite>.jpg`, 1200 × 630), eine eigene Beschreibung und `og:url`. Neu bauen nach neuen Inhalten (z. B. neues Heft oder neuer Report): `CHROMIUM_PATH=… node scripts/share-images.mjs`. Test: `tests/module-preview.test.mjs`.
 - **Newsletter-Fenster:** nach der Cookie-Auswahl einmal je Besuch auf der Startseite (nach 9 s oder einem Viertel Scrollen, nicht wenn die Anmeldung schon im Bild war). Es zeigt dasselbe `#newsletter-form` (verschoben, nicht kopiert) und gibt es beim Schließen zurück. Browser-Prüfung: `tests/consent-checks.mjs`.
 
+## Hell und Dunkel (Owner 24.12.2026)
+
+Jede Seite gibt es hell und dunkel. Die Wahl trifft der Schalter im Menü (breite Fenster: in der Menüzeile; Handy: im aufgeklappten Menü; Seiten ohne Menü: in der Kopfzeile). Sie steht als `vu-theme-v1` im Speicher des Browsers; ohne Wahl gilt die Einstellung des Geräts. `web/theme.js` läuft als erstes Skript im `<head>` (der Build setzt es in jede erzeugte Seite), setzt `<html data-theme>` und den Schalter.
+
+Farben stehen in den Stildateien als `light-dark(hell, dunkel)`, davor die frühere feste Farbe für ältere Browser. Welche Seite gilt, legt `color-scheme` fest und vererbt sich: die Seite trägt die Wahl (`--pg`), Knöpfe das Gegenteil (`--inv`), Lime-Flächen sind immer hell, Geräte, Fotos und Filme immer dunkel. Neue Regeln schreiben Farben genauso; eine neue Fläche mit eigener Hintergrundfarbe setzt `color-scheme` passend (`var(--pg)`, `var(--inv)`, `light` oder `dark`) und eine Schriftfarbe dazu. Die Rechts-, Partner- und Instagram-Seiten haben ihre Fassung am Ende von `legal.css`, `partner/partner.css` und `instagram/instagram.css`. Zwei Seiten bleiben bewusst ohne Skript (Newsletter-Bestätigung, Teilnahmebedingungen) und folgen nur dem Gerät.
+
 ## Frühere Fassung: Coming soon
 
 Newsletter öffentlich seit 16.10.2026: konkrete Datenschutzfassung freigegeben, DOI und deutsche Abmeldung tatsächlich abgenommen. [Erfolgreiche öffentliche Freischaltung](https://github.com/dennismueller10x-sudo/vision-universe-research/actions/runs/38903721680), anschließend Hauptdomain ohne Testlink geprüft. Tracking **Ja / unbekannte Zustimmung Nein**; Aufbewahrung und Vorschauenspeicherung ohne erfundene Zusagen dokumentiert. Kein Newsletter an den Bestand.

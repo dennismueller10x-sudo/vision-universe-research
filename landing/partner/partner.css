@@ -124,3 +124,32 @@ img,video{display:block;max-width:100%}
   .reveal{opacity:1;transform:none;transition:none}
   .btn,.steps a{transition:none}
 }
+
+/* Hell und Dunkel (Owner 24.12.2026). Die Wahl steht in <html data-theme> (web/theme.js); ohne Wahl gilt die Einstellung des
+   Geräts. Lime ist im Hellen nur Fläche, als Schrift wird es schwarz (--lime-t). Geräte und Filme bleiben dunkel. */
+:root{--lime-t:var(--lime)}
+@supports(color:light-dark(#000,#fff)){
+:root{color-scheme:light;--bg:light-dark(#fff,#08080a);--bg-soft:light-dark(#f4f4f4,#0e1013);--card:light-dark(#f4f4f4,#121519);--line:light-dark(#e3e3e3,#23282f);--ink:light-dark(#000,#f4f5f1);--ink-2:light-dark(#333,#c3c7cc);--muted:light-dark(#6e6e6e,#8b919a);--lime-t:light-dark(#000,#c8f531)}
+:root[data-theme=dark]{color-scheme:dark}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark}}
+.bar{background:light-dark(rgba(255,255,255,.82),rgba(8,8,10,.72))}
+.bar-logo img{filter:invert(1)}
+:root[data-theme=dark] .bar-logo img{filter:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .bar-logo img{filter:none}}
+.btn-ghost{border-color:light-dark(rgba(0,0,0,.25),rgba(255,255,255,.22))}
+.slide.glow{background:radial-gradient(circle at 78% 38%,light-dark(#eaf6c4,#24320a) 0%,light-dark(#f7f9f0,#0e1013) 38%,light-dark(#fff,#08080a) 72%)}
+.slide.end.glow{background:radial-gradient(circle at 20% 30%,light-dark(#eaf6c4,#24320a) 0%,light-dark(#f7f9f0,#0e1013) 40%,light-dark(#fff,#08080a) 72%)}
+.eyebrow,.display em,.title em,.num,.big,.steps span,.contact .label,.soon,.lists .tag,.stocks .head::before,.stocks .role{color:var(--lime-t)}
+.lime .eyebrow,.lime .soon{color:var(--on-lime)}
+.soon{border-color:light-dark(rgba(0,0,0,.45),rgba(200,245,49,.6))}
+.stocks .role{background:light-dark(#c8f531,rgba(200,245,49,.12))}
+.sound{color-scheme:dark;color:#f4f5f1}
+.thsw{display:inline-grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;color:light-dark(#000,#fff);background:light-dark(#fff,#151515);box-shadow:inset 0 0 0 1.5px light-dark(#e2e6e8,#2a2a2a);cursor:pointer;flex:none}
+.thsw--float{position:fixed;z-index:60;right:12px;bottom:12px}
+@media(max-width:480px){.thsw{width:38px;height:38px}.bar{gap:10px}.bar .btn,.bar .soon{white-space:nowrap}.bar-logo img{width:min(150px,34vw)}}
+
+.thsw svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.thsw .thsw-sun{display:none}
+:root[data-theme=dark] .thsw .thsw-sun{display:block}:root[data-theme=dark] .thsw .thsw-moon{display:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .thsw .thsw-sun{display:block}:root:not([data-theme=light]) .thsw .thsw-moon{display:none}}
+}
