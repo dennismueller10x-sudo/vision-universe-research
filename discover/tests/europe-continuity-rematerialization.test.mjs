@@ -3,6 +3,7 @@ import test from 'node:test';import assert from 'node:assert/strict';import {rea
 import '../../scripts/discover/tests/europe-chart-continuity.test.mjs';
 import '../../scripts/discover/tests/europe-continuity-live-qa.test.mjs';
 import '../../scripts/discover/tests/resolve-europe-live-release.test.mjs';
+import '../../scripts/discover/tests/aktie-page-qa.test.mjs';
 // The reviewed 449 (report of 12.10.2026) keep their original approved closes as prefix. Securities added later by the
 // admission producer (manifest.universe.admitted, owner 19.12.2026) are not in that report; their proof is their own admission record.
 const admittedIds=m=>new Set((m.universe?.admitted||[]).map(a=>a.securityId));
