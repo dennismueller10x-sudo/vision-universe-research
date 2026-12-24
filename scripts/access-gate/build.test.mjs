@@ -4,7 +4,7 @@ import {mkdtemp, mkdir, writeFile, readFile, rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {randomBytes, pbkdf2Sync} from 'node:crypto';
-import {protectRelease, socialMeta, verificationFor, accessKeyFor, verifierForKey, accessStateFor, KEY_CONTEXT, DURATION_MS, VIEW_TRANSITION_ABORT_GUARD} from './build.mjs';
+import {protectRelease, socialMeta, verificationFor, accessKeyFor, verifierForKey, accessStateFor, KEY_CONTEXT, DURATION_MS, VIEW_TRANSITION_OPT_IN} from './build.mjs';
 import {createHash} from 'node:crypto';
 
 test('only a hash of the salted PBKDF2 key is emitted; updates keep 30-day grants and password rotation invalidates them', () => {
@@ -50,8 +50,9 @@ test('central build wraps every HTML page and fallback without app markup; prese
       assert.match(wrapper, /research-access-gate/);
       assert.match(wrapper, /type="password" autocomplete="current-password"/);
       assert.match(wrapper, /\/__research\/access.js/);
-      // Abgebrochener Seitenwechsel-Uebergang (Maske ohne @view-transition): nur diese Ablehnung gilt als behandelt.
-      assert.ok(wrapper.indexOf('<script>' + VIEW_TRANSITION_ABORT_GUARD + '</script></head>') > 0);
+      // Seitenwechsel-Uebergang: die Maske meldet sich wie die Seiten an (sonst bricht der Browser ihn mit Seitenfehler ab).
+      assert.ok(wrapper.indexOf(VIEW_TRANSITION_OPT_IN + '\n</style></head>') > 0);
+      assert.equal((wrapper.match(/<script/g) || []).length, 2, 'nur Einstellungen und access.js');
       assert.match(await readFile(join(output, '__research/content', path), 'utf8'), /PRIVATE_APP_MARKER/);
     }
     assert.equal(await readFile(join(output, 'asset.js'), 'utf8'), 'const original = true;');

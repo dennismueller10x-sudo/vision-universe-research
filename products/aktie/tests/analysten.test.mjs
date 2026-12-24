@@ -37,7 +37,9 @@ const FIX = {
 const K = {
   esc: (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]),
   money: (v) => "$" + Number(v).toFixed(2), pct: (v) => v.toFixed(0) + " %", dateDe: (d) => d,
-  mhead: (v, id, t) => "<h2>" + t + "</h2>", icon: () => "<svg></svg>"
+  mhead: (v, id, t) => "<h2>" + t + "</h2>", icon: () => "<svg></svg>",
+  tonePill: (w, tone) => '<span class="k-pill" data-tone="' + tone + '">' + w + "</span>",
+  mtile: (id, name, pill, g) => '<button type="button" data-ak-sheet="' + id + '"><b>' + name + "</b>" + g + pill + "</button>"
 };
 const V = { ticker: "TST", price: { value: 100, currency: "USD" } };
 K.daily = [["2026-01-05", 90], ["2026-06-01", 95], ["2026-12-18", 100]];
@@ -53,7 +55,9 @@ test("AN-F1 · Angemeldet: eine Anfrage an /v1/analysts/<T>, Fenster mit Spanne,
   assert.match(html, />Kaufen<\/span><b class="k-num"[^>]*>2<\/b>/); assert.match(html, />Halten<\/span><b class="k-num"[^>]*>1<\/b>/);
   const ohneKurs = win.VUAktieAnalysten.sheet({ ticker: "TST", price: null }, st, { ...K, daily: [] });
   assert.doesNotMatch(ohneKurs, /Potenzial/); assert.doesNotMatch(ohneKurs, /Aktienkurs</);
-  assert.match(win.VUAktieAnalysten.button(V, st, K), /3 Banken/);
+  const tile = win.VUAktieAnalysten.tile(V, st, K);
+  assert.match(tile, /id="ak-rat"/); assert.match(tile, /data-ak-sheet="analysten"/); assert.match(tile, /Analysten-Rating/);
+  assert.match(tile, />\+?10 %</); assert.match(tile, /data-tone="strong">Kaufen/); assert.match(tile, /Angabe Dritter/);
 });
 
 test("AN-F2 · Ohne Anmeldung: keine Anfrage, nur „Anmelden, um Ratings zu sehen“", async () => {
@@ -62,17 +66,46 @@ test("AN-F2 · Ohne Anmeldung: keine Anfrage, nur „Anmelden, um Ratings zu seh
   assert.equal(st.status, "signed-out");
   assert.deepEqual(calls, []);
   assert.match(win.VUAktieAnalysten.sheet(V, st, K), /Anmelden, um Ratings zu sehen/);
-  assert.match(win.VUAktieAnalysten.button(V, st, K), /Anmelden, um Ratings zu sehen/);
+  const tile = win.VUAktieAnalysten.tile(V, st, K);
+  assert.match(tile, />Anmelden</); assert.doesNotMatch(tile, /\d %|Kaufen|Halten|Verkaufen|Banken/);
   const expired = sandbox({ response: { ok: false, status: 401, data: null } });
   assert.equal((await expired.win.VUAnalysten.load("TST")).status, "signed-out");
 });
 
-test("AN-F3 · Schalter: ohne LIVE und ohne ?analysten=an kein Knopf; leere Antwort zeigt keinen Knopf", async () => {
+test("AN-F3 · Schalter: ohne LIVE und ohne ?analysten=an keine Kachel; leere Antwort zeigt Kachel und Fenster „Keine Meldungen“", async () => {
   assert.equal(sandbox({ search: "" }).win.VUAnalysten.active(), false);
+  assert.match(src("assets/vu-analysten.js"), /var LIVE = false;/);
   const { win } = sandbox({ response: { ok: true, status: 200, data: { ticker: "TST", ratings: 0 } } });
   const st = await win.VUAnalysten.load("TST");
   assert.equal(st.status, "empty");
-  assert.equal(win.VUAktieAnalysten.button(V, st, K), "");
+  assert.match(win.VUAktieAnalysten.tile(V, st, K), /Keine Meldungen/);
+  assert.match(win.VUAktieAnalysten.sheet(V, st, K), /keine Einzelmeldungen von Banken/);
+  assert.equal(win.VUAktieAnalysten.tile(V, { status: "off" }, K), "");
+});
+
+test("AN-F5 · Europa (ALV.DE, ref_…): keine Anfrage beim Worker; angemeldet „Keine Meldungen“, abgemeldet „Anmelden“", async () => {
+  const EU = { ticker: "ALV.DE", short: "Allianz", eu: true, price: { value: 300, currency: "EUR" } };
+  const on = sandbox({ response: { ok: true, status: 200, data: FIX } });
+  const st = await on.win.VUAnalysten.load("ALV.DE", { eu: true });
+  assert.deepEqual(on.calls, []);
+  assert.equal(st.status, "empty"); assert.equal(st.eu, true);
+  assert.equal(on.win.VUAnalysten.peek("ALV.DE", { eu: true }).status, "empty");
+  assert.equal(on.win.VUAnalysten.peek("ALV.DE"), null);
+  assert.match(on.win.VUAktieAnalysten.tile(EU, st, K), /Nur US-Börsen/);
+  assert.match(on.win.VUAktieAnalysten.sheet(EU, st, K), /nur für Aktien an US-Börsen/);
+  assert.equal((await on.win.VUAnalysten.load("ref_ALV_DE_XETR", { eu: true })).status, "empty");
+  const off = sandbox({ session: false });
+  assert.equal((await off.win.VUAnalysten.load("ALV.DE", { eu: true })).status, "signed-out");
+  assert.deepEqual(off.calls, []);
+});
+
+test("AN-F6 · Aktienseite: Kachel „Analysten-Rating“ im Modul-Raster mit eigenem Symbol, USA und Europa, kein breiter Knopf mehr", () => {
+  const app = src("aktie/app.js");
+  assert.match(app, /var an = analystTile\(v\);\n    if \(an\) t\.push\(an\);/);
+  assert.doesNotMatch(app, /analystButton|!v\.eu && root\.VUAnalysten/);
+  assert.match(app, /function analystOpt\(v\) \{ return v\.eu \? \{ eu: true \} : undefined; \}/);
+  assert.match(app, /if \(id === "analysten"\) return '<svg[^\n]*stroke-width="1\.7"[^\n]*AN_ICON/);
+  assert.doesNotMatch(app, /M12 2v4M12 18v4M2 12h4M18 12h4/); // altes Zielscheiben-Symbol
 });
 
 test("AN-F4 · Keine Benzinga-Daten im KI-Assistenten, keine Daten als Datei auf der Seite", () => {

@@ -98,9 +98,11 @@
   /* ------------------------------------------------------------- Kacheln */
   /* Leerverkäufe: kein Produkt, darum kein Symbol im Sprite; Kurve nach unten mit Pfeil, gleiche Strichstärke. */
   var SHORT_ICON = '<path d="M3 6.5l6 6 4-4 7.5 7.5"/><path d="M20.5 10.5v5.5H15"/>';
-  /* Analysten (Benzinga, aktie/analysten.js): Zielscheibe als Symbol. */
-  var AN_ICON = '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>';
-  function icon(id, s) { if (id === "analysten") return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">' + AN_ICON + "</svg>";
+  /* Analysten-Rating (Benzinga, aktie/analysten.js), eigenes Symbol (Owner 24.12.2026): Pfeil im Ziel, rechts unten drei
+     gedimmte Stufen-Balken; Strich 1.7 und gedimmte Teile wie die Modul-Symbole in assets/product-icons.svg. */
+  var AN_ICON = '<circle cx="14" cy="10" r="7"/><circle cx="14" cy="10" r="3"/><circle fill="currentColor" stroke="none" cx="14" cy="10" r="1.1"/>' +
+    '<path d="M3 21 12.4 11.6"/><path d="M5.1 21.2 5.5 18.5 2.8 18.9M6.6 19.7 7 17 4.3 17.4"/><path opacity=".45" d="M17 21.5v-2M19.5 21.5v-3.5M22 21.5v-2.5"/>';
+  function icon(id, s) { if (id === "analysten") return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + AN_ICON + "</svg>";
     return id === "short" ? '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + SHORT_ICON + "</svg>" : D.icon(id, s); }
   function mtile(id, name, pill, graphic) {
     return '<button type="button" class="k-tile k-tap" data-ak-sheet="' + id + '" aria-haspopup="dialog" style="padding:13px;min-height:158px;display:flex;flex-direction:column"><div class="k-fl k-g8"><div class="k-hud" style="width:30px;height:30px;border-radius:9px">' + icon(id, 17) + '</div><b class="k-sm">' + name + '</b></div><div class="k-f1 k-fl" style="justify-content:center;padding:6px 0">' + graphic + "</div>" + pill + "</button>";
@@ -124,9 +126,11 @@
     if (m.elliott) t.push(mtile("elliott", "Elliott", tonePill(m.elliott.word, m.elliott.countable ? "mid" : "none"),
       m.elliott.countable ? '<div style="text-align:center"><div class="k-num k-lc" style="font-size:40px">' + esc(m.elliott.wave || "✓") + '</div><div class="k-xs k-mut k-b7 k-mt4">' + esc(m.elliott.pattern) + "</div></div>"
         : '<svg width="120" height="54" aria-hidden="true"><path class="ak-ew-none" d="M4 44 28 20 44 32 70 8 86 24 116 14" fill="none" stroke-width="2.2" stroke-dasharray="4 5" stroke-linejoin="round"/></svg>'));
+    var an = analystTile(v);
+    if (an) t.push(an);
     return t.join("");
   }
-  function moduleCount(v) { return Object.keys(v.modules).length + (analyseReady() ? 1 : 0) + (v.shortData ? 1 : 0); }
+  function moduleCount(v) { return Object.keys(v.modules).length + (analyseReady() ? 1 : 0) + (v.shortData ? 1 : 0) + (analystOn(v) ? 1 : 0); }
   function moduleNote(v) {
     var tones = ["fundamental", "technical", "hedgefonds"].map(function (k) { return v.modules[k] && v.modules[k].word ? v.modules[k].tone : null; });
     var s = tones.filter(function (x) { return x === "strong"; }).length, w = tones.filter(function (x) { return x === "weak"; }).length;
@@ -140,7 +144,7 @@
   function xbtn() { return '<button type="button" class="k-rnd k-x k-tap" data-ak-close aria-label="Schließen">' + XICON + "</button>"; }
   function mhead(v, id, name, word, tone) {
     return '<div class="k-fl k-g10"><div class="k-hud">' + icon(id, 22) + '</div><div style="flex:none"><div class="k-xs k-mut k-b7">' + esc(v.short) + ' in</div><h2 style="font-size:24px;white-space:nowrap">' + name + "</h2></div>" +
-      (word ? tonePill(word, tone, ";align-self:center;flex:0 1 auto;margin-left:auto;min-width:0;white-space:normal;height:auto;min-height:26px;padding-block:4px;line-height:1.15") : "") + xbtn() + "</div>";
+      (word ? tonePill(word, tone, ";align-self:center;flex:0 1 auto;margin-left:auto;min-width:0;white-space:normal;height:auto;min-height:26px;padding-block:4px;line-height:1.15") : '<span class="k-f1"></span>') + xbtn() + "</div>";
   }
   function mfoot(href, name) { if (!href) return ""; return '<a class="k-btn k-mt16 k-tap" style="width:100%" href="' + esc(href) + '">Im Modul ' + name + " öffnen</a>"; }
   function dateDe(iso) { return iso ? F.dateShort(iso) + String(iso).slice(0, 4) : ""; }
@@ -516,21 +520,24 @@
     var longest = String(name || "").split(/\s+/).reduce(function (m, w) { return Math.max(m, w.length); }, 0);
     return longest < 8 ? "34px" : "clamp(20px,calc((100vw - 174px) / " + (0.6 * longest).toFixed(2) + "),34px)";
   }
-  /* Analysten-Ratings (Benzinga, nur angemeldet): Zustand aus assets/vu-analysten.js, Darstellung aus aktie/analysten.js.
-     Der Knopf steht unter Discover; kommen die Daten nach dem Zeichnen, wird nur er ersetzt. Europa: kein Knopf. */
-  function analystOn(v) { return !!(v && !v.eu && root.VUAnalysten && root.VUAktieAnalysten && root.VUAnalysten.active()); }
+  /* Analysten-Rating (Benzinga, nur angemeldet): Zustand aus assets/vu-analysten.js, Darstellung aus aktie/analysten.js.
+     Kachel im Modul-Raster für jede Aktie (USA und Europa); kommen die Daten nach dem Zeichnen, wird nur sie ersetzt.
+     Europa: keine Anfrage beim Worker (Benzinga nur US-Börsen), angemeldet „Keine Meldungen“, abgemeldet „Anmelden“.
+     Schalter: VUAnalysten.active() (LIVE oder Vorschau ?analysten=an). */
+  function analystOn(v) { return !!(v && root.VUAnalysten && root.VUAktieAnalysten && root.VUAnalysten.active()); }
+  function analystOpt(v) { return v.eu ? { eu: true } : undefined; }
   function analystState(v) {
     if (!analystOn(v)) return null;
-    var st = root.VUAnalysten.peek(v.ticker);
-    if (!st) root.VUAnalysten.load(v.ticker).then(function () {
-      var box = doc.getElementById("ak-an"), cur = state && state.view;
-      if (box && cur && cur.ticker === v.ticker) box.outerHTML = analystButton(cur) || "<span hidden></span>";
+    var st = root.VUAnalysten.peek(v.ticker, analystOpt(v));
+    if (!st) root.VUAnalysten.load(v.ticker, analystOpt(v)).then(function () {
+      var box = doc.getElementById("ak-rat"), cur = state && state.view;
+      if (box && cur && cur.ticker === v.ticker) box.outerHTML = analystTile(cur) || "<span hidden></span>";
       if (state && state.pending === "analysten") openPending();
     });
     return st || { status: "loading" };
   }
-  function analystOpenable(v) { var st = analystState(v); return !!st && (st.status === "ok" || st.status === "signed-out"); }
-  function anKit() { return { esc: esc, money: F.money, pct: F.pct, dateDe: dateDe, mhead: mhead, icon: icon, daily: state && state.daily }; }
+  function analystOpenable(v) { var st = analystState(v); return !!st && st.status !== "loading" && st.status !== "off"; }
+  function anKit() { return { esc: esc, money: F.money, pct: F.pct, dateDe: dateDe, mhead: mhead, icon: icon, mtile: mtile, tonePill: tonePill, daily: state && state.daily }; }
   /* Kommt die Kursreihe erst nach dem Öffnen (Direktlink #/<T>/analysten), zeichnet das offene Fenster die Kurslinie nach. */
   function refreshAnalystSheet() {
     var el = doc.querySelector('[data-ak-open="analysten"]'), v = state && state.view, box = el && !el.hidden && el.querySelector(".vsk");
@@ -538,7 +545,7 @@
     var panel = el.querySelector(".vu-sheet-ui") || el, top = panel.scrollTop;
     box.innerHTML = SHEETS.analysten(v); panel.scrollTop = top;
   }
-  function analystButton(v) { var st = analystState(v); return st ? root.VUAktieAnalysten.button(v, st, anKit()) : ""; }
+  function analystTile(v) { var st = analystState(v); return st ? root.VUAktieAnalysten.tile(v, st, anKit()) : ""; }
   function pageHtml(v) {
     var n = moduleCount(v), note = moduleNote(v), partner = v.eu ? null : S.ui.comparePartner(v), d = v.modules.discover;
     return '<header class="k-px k-fl k-g12"' + (v.eu ? "" : ' data-vu-stock="' + esc(v.ticker) + '" data-vu-stock-name="' + esc(v.name) + '"') + ">" + D.logo(v.ticker, "x") + '<div class="k-f1" style="min-width:0"><h1 style="margin:0;font-size:' + nameSize(v.short) + ';line-height:1.02;overflow-wrap:break-word">' + esc(v.short) + '</h1><div class="k-sm k-mut k-mt4">' + esc([v.what || v.rest, v.ticker].filter(Boolean).join(" · ")) + "</div>" + (v.sector || v.industry ? '<div class="k-sm k-mut k-mt4" id="ak-branche">' + esc([v.sector, v.industry].filter(Boolean).join(" · ")) + "</div>" : "") + "</div>" +
@@ -549,7 +556,6 @@
       storyHtml(v) +
       (n ? sh("Analyse aus " + n + " Modulen", "") .replace("</h2>", "</h2>" + (note ? "<span>" + esc(note) + "</span>" : "")) + '<div class="k-px" id="ak-mods" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">' + modulesHtml(v) + "</div>" : "") +
       (d ? '<div class="k-px k-mt8"><button type="button" class="k-tile k-tap k-fl k-g10" data-ak-sheet="discover" aria-haspopup="dialog" style="padding:12px 14px;text-align:left"><div class="k-hud" style="width:30px;height:30px;border-radius:9px">' + D.icon("discover", 17) + '</div><div class="k-f1"><b class="k-sm">Discover</b><div class="k-xs k-mut" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + (d.best ? "Platz " + d.best.rank + " · " + esc(titleCase(d.best.title)) : "Anlass, Kurs und Unternehmen im Überblick") + "</div></div>" + (d.rows ? '<span class="k-pill">' + d.rows + (d.rows === 1 ? " Reihe" : " Reihen") + "</span>" : "") + "</button></div>" : "") +
-      analystButton(v) +
       businessHtml(v) +
       (v.news.length ? '<div class="k-sh"><h2>Aus den News</h2><a class="k-tap" href="/insights/"><span>Alle ›</span></a></div><div class="k-rail">' + v.news.map(function (a) {
         return '<a class="k-cover k-tap" href="' + esc(a.href) + '" style="width:270px;height:170px">' + (a.image ? '<img data-src="' + esc(a.image) + '" alt="" decoding="async">' : "") + '<div class="sc"></div><div class="ct2">' + (a.tag ? '<span class="k-pill sm">' + esc(a.tag) + "</span>" : "") + '<div class="k-b8 k-mt4" style="line-height:1.1">' + esc(a.title) + "</div></div></a>";
