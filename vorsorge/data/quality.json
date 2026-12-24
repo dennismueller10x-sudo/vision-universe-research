@@ -1,46 +1,46 @@
 {
  "schemaVersion": "vu-vorsorge-data-qa-2.0.0",
- "asOf": "2026-12-21",
+ "asOf": "2026-12-24",
  "scope": "TIINGO_ETF_INGEST",
  "ingest": {
   "status": "COMPLETE",
   "report": {
    "schemaVersion": "vu-vorsorge-ingest-report-1.0.0",
    "ingest": "vorsorge-ingest-2.0.0",
-   "activeTickers": 393,
-   "extraEtfs": 271,
-   "onlyExtra": true,
-   "universeRows": 7574,
-   "keptFromPreviousRuns": 7304,
-   "processedOk": 270,
+   "activeTickers": 7703,
+   "extraEtfs": 272,
+   "onlyExtra": false,
+   "universeRows": 7573,
+   "keptFromPreviousRuns": 4,
+   "processedOk": 7569,
    "notFound": 0,
-   "noPrices": 123,
-   "failed": 123,
+   "noPrices": 134,
+   "failed": 134,
    "pending": 0,
    "complete": true,
    "stoppedBecause": null,
    "thisRun": {
-    "requests": 13,
+    "requests": 14183,
     "rateLimited": 0,
-    "minutes": 0,
-    "newlyAttempted": 6
+    "minutes": 189,
+    "newlyAttempted": 7091
    }
   },
   "catalog": {
    "schemaVersion": "vu-vorsorge-catalog-stats-1.0.0",
    "source": "https://apimedia.tiingo.com/docs/tiingo/daily/supported_tickers.zip",
-   "catalogRows": 109856,
-   "etfRows": 10322,
+   "catalogRows": 109862,
+   "etfRows": 10329,
    "malformedRows": 221,
-   "activeRows": 7429,
-   "inactiveRows": 2672,
+   "activeRows": 7434,
+   "inactiveRows": 2674,
    "rowsWithoutPriceDates": 0,
-   "uniqueTickers": 9870,
+   "uniqueTickers": 9877,
    "tickersWithMultipleRows": 226,
-   "activeUniqueTickers": 7426,
+   "activeUniqueTickers": 7431,
    "byExchange": {
-    "SHE": 439,
-    "SHG": 450,
+    "SHE": 442,
+    "SHG": 453,
     "NYSE": 2957,
     "BATS": 1924,
     "NYSE ARCA": 1693,
@@ -50,7 +50,7 @@
     "OTCMKTS": 141,
     "AMEX": 50,
     "OTCQB": 8,
-    "OTCGREY": 129,
+    "OTCGREY": 130,
     "NMFQS": 14,
     "OTCBB": 8,
     "EXPM": 22,
@@ -58,72 +58,72 @@
     "OTCCE": 1
    },
    "byCurrency": {
-    "USD": 9344,
+    "USD": 9351,
     "CNY": 755,
     "AUD": 2
    },
    "activeByExchange": {
-    "SHE": 411,
-    "SHG": 449,
+    "SHE": 414,
+    "SHG": 451,
     "NYSE": 2643,
-    "BATS": 1575,
+    "BATS": 1574,
     "NYSE ARCA": 352,
     "NASDAQ": 1349,
     "PINK": 454,
     "OTCMKTS": 118,
     "AMEX": 31,
     "OTCQB": 7,
-    "OTCGREY": 30,
+    "OTCGREY": 31,
     "OTCD": 2,
     "EXPM": 7,
     "NMFQS": 1
    },
    "otherAssetTypes": {
-    "Stock": 49611,
+    "Stock": 49610,
     "Mutual Fund": 49923
    },
-   "staleBefore": "2026-11-23",
-   "maxEndDate": "2026-12-23"
+   "staleBefore": "2026-11-24",
+   "maxEndDate": "2026-12-24"
   },
-  "failedCount": 123
+  "failedCount": 134
  },
  "layers": {
-  "raw": 10322,
-  "canonical": 7568,
-  "listings": 7585,
-  "publicAnalysis": 3967,
-  "complex": 2137,
+  "raw": 10329,
+  "canonical": 7571,
+  "listings": 7584,
+  "publicAnalysis": 3970,
+  "complex": 2132,
   "archive": 9,
-  "review": 1472
+  "review": 1473
  },
  "counts": {
-  "rowsRead": 15561,
-  "listings": 7585,
-  "canonicalFunds": 7568,
-  "shareClasses": 7568,
-  "uniqueTickers": 7584,
-  "publicAnalysis": 3967,
-  "complex": 2137,
+  "rowsRead": 15560,
+  "listings": 7584,
+  "canonicalFunds": 7571,
+  "shareClasses": 7571,
+  "uniqueTickers": 7583,
+  "publicAnalysis": 3970,
+  "complex": 2132,
   "archive": 9,
-  "review": 1472,
-  "consumerVisible": 6104,
-  "withPriceHistory": 7575,
-  "withHistory1Y": 5106,
-  "withHistory3Y": 3452,
-  "withHistory5Y": 2727,
-  "withHistory10Y": 1609,
-  "withTotalReturn": 7189,
-  "leveragedOrInverse": 841,
+  "review": 1473,
+  "consumerVisible": 6102,
+  "withPriceHistory": 7574,
+  "withHistory1Y": 5377,
+  "withHistory3Y": 3622,
+  "withHistory5Y": 2804,
+  "withHistory10Y": 1640,
+  "withTotalReturn": 7202,
+  "leveragedOrInverse": 840,
   "inactive": 9
  },
  "priceCoverage": {
-  "withAnyHistory": 7575,
-  "ratio": 0.998681608437706,
-  "y1": 5106,
-  "y3": 3452,
-  "y5": 2727,
-  "y10": 1609,
-  "totalReturn": 7189
+  "withAnyHistory": 7574,
+  "ratio": 0.9986814345991561,
+  "y1": 5377,
+  "y3": 3622,
+  "y5": 2804,
+  "y10": 1640,
+  "totalReturn": 7202
  },
  "metadataCoverage": {
   "symbol": 1,
@@ -131,16 +131,16 @@
   "exchange": 1,
   "currency": 1,
   "country": 1,
-  "assetClass": 0.882,
-  "issuer": 0.566,
+  "assetClass": 0.881,
+  "issuer": 0.565,
   "index": 0.148,
   "category": 1,
   "region": 0.448,
   "sector": 0,
-  "theme": 0.207,
+  "theme": 0.206,
   "leverage": 1,
   "inverse": 1,
-  "distributionPolicy": 0.646,
+  "distributionPolicy": 0.671,
   "replicationMethod": 0,
   "ter": 0,
   "fundSize": 0,
@@ -153,21 +153,21 @@
   "priceHistoryAvailable": 1
  },
  "missingMetadata": {
-  "issuer": 3295,
-  "sector": 7585,
-  "theme": 6016,
-  "distributionPolicy": 2682,
-  "replicationMethod": 7585,
-  "ter": 7585,
-  "fundSize": 7585,
-  "inceptionDate": 7585,
-  "holdingsCount": 7585,
-  "isin": 7585,
-  "wkn": 7585,
-  "index": 6466,
-  "benchmark": 6466,
-  "assetClass": 898,
-  "region": 4190,
+  "issuer": 3300,
+  "sector": 7584,
+  "theme": 6021,
+  "distributionPolicy": 2496,
+  "replicationMethod": 7584,
+  "ter": 7584,
+  "fundSize": 7584,
+  "inceptionDate": 7584,
+  "holdingsCount": 7584,
+  "isin": 7584,
+  "wkn": 7584,
+  "index": 6463,
+  "benchmark": 6463,
+  "assetClass": 903,
+  "region": 4188,
   "name": 12
  },
  "missingName": 12,
@@ -194,21 +194,12 @@
   ],
   "multiListingFunds": [
    {
-    "canonicalETFId": "vu-etf-f9e23bba",
-    "symbols": [
-     "ACWEF",
-     "SGACF"
-    ]
-   },
-   {
     "canonicalETFId": "vu-etf-7c85e38b",
     "symbols": [
      "AMUB",
      "FIEE",
      "MLPB",
-     "SLVO",
-     "SMHB",
-     "UCIB"
+     "SLVO"
     ]
    },
    {
@@ -255,13 +246,6 @@
     ]
    },
    {
-    "canonicalETFId": "vu-etf-b78ad6f2",
-    "symbols": [
-     "ISVUF",
-     "IUVDF"
-    ]
-   },
-   {
     "canonicalETFId": "vu-etf-542c3ae4",
     "symbols": [
      "NMI",
@@ -285,6 +269,14 @@
   ]
  },
  "conflicts": [
+  {
+   "symbol": "159270",
+   "exchange": "SHE",
+   "conflict": "NAME_WITHOUT_FUND_EVIDENCE",
+   "names": [
+    "China Southern ChiNext 200 Index"
+   ]
+  },
   {
    "symbol": "ABLLL",
    "exchange": "NASDAQ",
@@ -523,14 +515,6 @@
    "conflict": "NAME_WITHOUT_FUND_EVIDENCE",
    "names": [
     "BNY Mellon Core Plus"
-   ]
-  },
-  {
-   "symbol": "BDCZ",
-   "exchange": "NYSE",
-   "conflict": "NAME_WITHOUT_FUND_EVIDENCE",
-   "names": [
-    "BDCZ"
    ]
   },
   {
@@ -2259,6 +2243,14 @@
    ]
   },
   {
+   "symbol": "OPPJ",
+   "exchange": "NASDAQ",
+   "conflict": "NAME_SUGGESTS_OPERATING_COMPANY",
+   "names": [
+    "WisdomTree Japan Opportunities Fund"
+   ]
+  },
+  {
    "symbol": "OXLC",
    "exchange": "NASDAQ",
    "conflict": "NAME_WITHOUT_FUND_EVIDENCE",
@@ -2603,14 +2595,6 @@
    ]
   },
   {
-   "symbol": "SMHB",
-   "exchange": "NYSE",
-   "conflict": "NAME_WITHOUT_FUND_EVIDENCE",
-   "names": [
-    "UBS AG London Branch"
-   ]
-  },
-  {
    "symbol": "SMRF",
    "exchange": "NYSE",
    "conflict": "NAME_WITHOUT_FUND_EVIDENCE",
@@ -2907,14 +2891,6 @@
    ]
   },
   {
-   "symbol": "UCIB",
-   "exchange": "NYSE",
-   "conflict": "NAME_WITHOUT_FUND_EVIDENCE",
-   "names": [
-    "UBS AG London Branch"
-   ]
-  },
-  {
    "symbol": "USMD",
    "exchange": "NYSE",
    "conflict": "NAME_WITHOUT_FUND_EVIDENCE",
@@ -3063,6 +3039,7 @@
  "tickerReuseSuspected": [
   "AAAP",
   "ABI",
+  "ABLLL",
   "ACII",
   "ADX",
   "AMSPF",
@@ -3075,7 +3052,6 @@
   "ASA",
   "ASG",
   "ATC",
-  "AVGG",
   "BBAGF",
   "BCV",
   "BECBF",
@@ -3090,7 +3066,10 @@
   "BMQWF",
   "BNKD",
   "BNKU",
+  "BPH",
+  "BPI",
   "BREW",
+  "BTA",
   "BVAL",
   "CAM",
   "CAS",
@@ -3110,10 +3089,10 @@
   "CLUB",
   "CLYAF",
   "COOL",
-  "CPAI",
   "CPSN",
   "CPSR",
   "CPTFF",
+  "CRAQU",
   "CRCO",
   "CRF",
   "CRTC",
@@ -3128,6 +3107,7 @@
   "DJXSF",
   "DNP",
   "DRGN",
+  "DSPC",
   "DULL",
   "DWCR",
   "DXMEF",
@@ -3145,6 +3125,7 @@
   "ESEFF",
   "ESGX",
   "ETSLF",
+  "EVNT",
   "FAX",
   "FIEE",
   "FIEGF",
@@ -3152,6 +3133,7 @@
   "FLXI",
   "FLYT",
   "FSSTF",
+  "FTDVF",
   "GAB",
   "GAM",
   "GERM",
@@ -3165,13 +3147,16 @@
   "GRW",
   "GSOL",
   "GTIP",
+  "GXHGF",
   "HAPR",
   "HBCGF",
+  "HBNNF",
   "HOLD",
   "HQH",
   "HRZSF",
   "HSXUF",
   "HYCBF",
+  "HYKE",
   "HZBBF",
   "HZBRF",
   "HZMXF",
@@ -3182,6 +3167,7 @@
   "ICDZF",
   "IDJEF",
   "IDSEF",
+  "IDTEF",
   "IEDGF",
   "IERNF",
   "IG",
@@ -3198,15 +3184,19 @@
   "ISCKF",
   "ISHAF",
   "ISHHF",
+  "ISHNF",
   "ISHQF",
   "ISHRF",
   "ISHZF",
   "ISMVF",
+  "ISRL",
   "ISRNF",
   "ISRPF",
   "ISRRF",
   "ISRWF",
+  "ISRXF",
   "ISSSF",
+  "ISSXF",
   "ISTIF",
   "ISXAF",
   "ISXOF",
@@ -3219,20 +3209,25 @@
   "IVTRF",
   "IWTSF",
   "IXLCF",
+  "IXUAF",
   "JHDG",
   "JHI",
   "JHS",
   "JUSA",
   "KF",
+  "LAZR",
   "LDER",
   "LDRI",
   "LDRR",
   "LFBD",
   "LIAY",
   "LOGO",
+  "LRNZ",
   "LWLDF",
   "LYXRF",
   "LYYXF",
+  "MAGA",
+  "MBCC",
   "MCI",
   "MCVT",
   "MFM",
@@ -3260,6 +3255,7 @@
   "PCS",
   "PEO",
   "PIM",
+  "PINC",
   "PLCQF",
   "PMFXF",
   "PMMDF",
@@ -3267,9 +3263,12 @@
   "PPI",
   "PPT",
   "PRXG",
+  "PSNAF",
   "PTLC",
+  "PTNT",
   "REFA",
   "REMG",
+  "RSLGF",
   "RVT",
   "SABA",
   "SCA",
@@ -3278,6 +3277,7 @@
   "SGGSF",
   "SIRLF",
   "SIXD",
+  "SMCC",
   "SMCP",
   "SMRZF",
   "SOR",
@@ -3294,12 +3294,14 @@
   "SWOOF",
   "SWZ",
   "SXERF",
+  "TACK",
   "TAPR",
   "TDSA",
   "TEUUF",
   "TEXX",
   "TIER",
   "TIPD",
+  "TMB",
   "TMED",
   "TMH",
   "TSI",
@@ -3308,7 +3310,9 @@
   "USA",
   "USMD",
   "USUTF",
+  "VEXNF",
   "VGDVF",
+  "VGFNF",
   "VLGDF",
   "VNFTF",
   "VNRDF",
@@ -3316,7 +3320,7 @@
   "VTA",
   "VTG",
   "VUKEF",
-  "WINC",
+  "WAR",
   "WMTEF",
   "WR",
   "WSDDF",
@@ -3326,6 +3330,7 @@
   "XDAP",
   "XMMEF",
   "XMTCF",
+  "XRPFF",
   "XTNAF",
   "XXV",
   "ZKPLF",
@@ -3399,21 +3404,21 @@
   }
  ],
  "productTypes": {
-  "ETF": 7483,
-  "ETN": 24,
-  "CEF": 37,
+  "ETF": 7478,
+  "ETN": 27,
+  "CEF": 38,
   "ETP": 33,
   "ETC": 8
  },
  "strategies": {
-  "EQUITY": 3078,
-  "THEMATIC": 512,
+  "EQUITY": 3074,
+  "THEMATIC": 513,
   "MULTI_ASSET": 68,
-  "BOND": 1154,
+  "BOND": 1152,
   "COMMODITY": 140,
-  "UNKNOWN": 777,
+  "UNKNOWN": 782,
   "ALTERNATIVE": 153,
-  "LEVERAGED": 636,
+  "LEVERAGED": 635,
   "LEVERAGED_INVERSE": 158,
   "INVERSE": 47,
   "SINGLE_STOCK": 77,
@@ -3425,67 +3430,66 @@
   "MONEY_MARKET": 28
  },
  "retirementClasses": {
-  "STANDARD": 4595,
-  "KOMPLEX": 1383,
+  "STANDARD": 4599,
+  "KOMPLEX": 1379,
   "NICHT_EINORDENBAR": 689,
-  "SEHR_KOMPLEX": 918
+  "SEHR_KOMPLEX": 917
  },
- "leveragedInverse": 841,
+ "leveragedInverse": 840,
  "singleStock": 441,
  "currencies": {
   "USD": 6857,
-  "CNY": 726,
+  "CNY": 725,
   "AUD": 2
  },
  "exchanges": {
   "SHE": 408,
-  "SHG": 434,
-  "NYSE": 2800,
+  "SHG": 433,
+  "NYSE": 2735,
   "BATS": 1679,
-  "NYSE ARCA": 263,
-  "NASDAQ": 1358,
-  "PINK": 493,
-  "OTCMKTS": 70,
+  "NYSE ARCA": 331,
+  "NASDAQ": 1356,
+  "PINK": 454,
+  "OTCMKTS": 112,
   "AMEX": 31,
   "OTCQB": 7,
-  "OTCGREY": 31,
+  "OTCGREY": 29,
   "OTCD": 2,
-  "EXPM": 7,
-  "OTCBB": 1,
+  "EXPM": 6,
   "NMFQS": 1
  },
  "countries": {
-  "CN": 842,
+  "CN": 841,
   "US": 6743
  },
  "assetClasses": {
-  "EQUITY": 4706,
+  "EQUITY": 4702,
   "MULTI_ASSET": 293,
-  "BOND": 1204,
+  "BOND": 1202,
   "COMMODITY": 173,
-  "UNKNOWN": 898,
+  "UNKNOWN": 903,
   "REAL_ESTATE": 73,
   "CRYPTO": 185,
   "MONEY_MARKET": 53
  },
  "regions": {
-  "CHINA": 894,
+  "CHINA": 893,
   "GERMANY": 6,
-  "USA": 1463,
-  "UNKNOWN": 4190,
-  "GLOBAL": 424,
+  "USA": 1467,
+  "UNKNOWN": 4188,
+  "GLOBAL": 423,
   "JAPAN": 42,
   "INTERNATIONAL": 221,
   "EMERGING_MARKETS": 171,
-  "EUROPE": 76,
+  "EUROPE": 75,
   "INDIA": 23,
   "DEVELOPED_EX_US": 73,
   "VIETNAM": 2
  },
  "issuers": {
-  "UNKNOWN": 3295,
+  "UNKNOWN": 3300,
   "Invesco": 313,
-  "UBS": 16,
+  "UBS": 13,
   "Corgi": 205,
   "Columbia Threadneedle": 26,
   "PGIM": 70,
@@ -3493,10 +3497,10 @@
   "Goldman Sachs": 49,
   "Leverage Shares": 112,
   "Tradr": 86,
-  "GraniteShares": 88,
+  "GraniteShares": 91,
   "Direxion": 143,
   "Innovator": 181,
-  "REX Shares (T-Rex)": 45,
+  "REX Shares (T-Rex)": 43,
   "Tema": 16,
   "BlackRock (iShares)": 735,
   "VictoryShares": 27,
@@ -3510,7 +3514,7 @@
   "WisdomTree": 114,
   "SoFi": 5,
   "KraneShares": 35,
-  "Defiance": 99,
+  "Defiance": 98,
   "Amundi": 11,
   "Alger": 5,
   "ARK": 12,
@@ -3529,7 +3533,7 @@
   "21Shares": 16,
   "VegaShares": 7,
   "Cohen & Steers": 13,
-  "Dimensional": 39,
+  "Dimensional": 36,
   "Touchstone": 10,
   "Fidelity": 77,
   "Schwab": 34,
@@ -3540,32 +3544,32 @@
  },
  "statuses": {
   "ACTIVE": 7234,
-  "REVIEW": 342,
+  "REVIEW": 341,
   "INACTIVE": 9
  },
- "unknownClassification": 898,
+ "unknownClassification": 903,
  "intelligence": {
-  "publicUniverse": 6104,
+  "publicUniverse": 6102,
   "coverage": {
    "costs": {
-    "count": 3922,
-    "ratio": 0.6425
+    "count": 3920,
+    "ratio": 0.6424
    },
    "aum": {
-    "count": 4080,
-    "ratio": 0.6684
+    "count": 4077,
+    "ratio": 0.6681
    },
    "holdings": {
-    "count": 4080,
-    "ratio": 0.6684
+    "count": 4077,
+    "ratio": 0.6681
    },
    "domicile": {
-    "count": 4080,
-    "ratio": 0.6684
+    "count": 4077,
+    "ratio": 0.6681
    },
    "ucitsStatus": {
-    "count": 4080,
-    "ratio": 0.6684
+    "count": 4077,
+    "ratio": 0.6681
    },
    "isin": {
     "count": 0,
@@ -3675,8 +3679,8 @@
     "id": "TIINGO",
     "type": "MARKET_DATA_PROVIDER",
     "status": "HEALTHY",
-    "lastSuccessfulFetch": "2026-12-21",
-    "items": 7575,
+    "lastSuccessfulFetch": "2026-12-24",
+    "items": 7574,
     "fields": "Kurse, Ausschüttungen, Splits, Namen"
    },
    {
