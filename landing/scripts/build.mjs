@@ -246,11 +246,15 @@ export async function build({output = resolve(root,'dist'), config = {}, product
   // Bild, setzt die gemerkte Wahl und den Schalter im Menü). Ein Durchgang über alle erzeugten Seiten, damit keine fehlt.
   // Zwei Seiten sind bewusst ohne jedes Skript (Newsletter-Bestätigung, Teilnahmebedingungen; build.test.mjs) und bleiben so: sie folgen
   // allein der Einstellung des Geräts (prefers-color-scheme in legal.css).
+  const JAHR=Math.max(2026,new Date().getUTCFullYear()),RECHT_PFADE=['/impressum/','/datenschutz/','/policies/','/newsletter/','/teilnahmebedingungen/'];
   const OHNE_SKRIPT=['/newsletter/bestaetigt/index.html','/instagram/teilnahmebedingungen/index.html'];
   const themeV=createHash('sha256').update(await readFile(resolve(output,'web/theme.js'))).digest('hex').slice(0,16);
   const alleSeiten=async dir=>{for(const e of await readdir(dir,{withFileTypes:true})){const p=resolve(dir,e.name);
     if(e.isDirectory())await alleSeiten(p);
-    else if(e.name.endsWith('.html')){const t=await readFile(p,'utf8');if(!t.includes('/web/theme.js')&&!OHNE_SKRIPT.some(o=>p.replaceAll('\\','/').endsWith(o)))await writeFile(p,t.replace(/<head>(\s*<meta http-equiv="Content-Security-Policy"[^>]*>)?/,m=>m+`\n  <script src="/web/theme.js?v=${themeV}"></script>`));}}};
+    else if(e.name.endsWith('.html')){let t=await readFile(p,'utf8');const pfad=p.replaceAll('\\','/');
+      // Jahr im Fuß: der Build setzt das laufende Jahr, damit zum Jahreswechsel nichts von Hand nachzuziehen ist. Rechtsseiten bleiben wie freigegeben.
+      if(!RECHT_PFADE.some(r=>pfad.includes(r))){const neu=t.replaceAll('© 2026 Vision Universe',`© ${JAHR} Vision Universe`);if(neu!==t){t=neu;await writeFile(p,t);}}
+      if(!t.includes('/web/theme.js')&&!OHNE_SKRIPT.some(o=>p.replaceAll('\\','/').endsWith(o)))await writeFile(p,t.replace(/<head>(\s*<meta http-equiv="Content-Security-Policy"[^>]*>)?/,m=>m+`\n  <script src="/web/theme.js?v=${themeV}"></script>`));}}};
   await alleSeiten(output);
   await writeFile(resolve(output,'.nojekyll'),'');
   // Suche (docs/publishing/HANDBUCH.md §9): llms.txt für KI-Suchen, IndexNow-Schlüssel (derselbe wie auf research, IndexNow
