@@ -56,6 +56,13 @@ export function socialMeta(html) {
   return tags.join('\n');
 }
 
+// Seitenwechsel gleiten als View Transition zwischen Dokumenten (assets/site-navigation.css, @view-transition). Die Maske selbst
+// meldet sich dafuer nicht an; der Browser bricht den Uebergang beim Eintreffen ab und lehnt dessen Versprechen ab
+// (InvalidStateError "Transition was aborted ..."). Ohne Handler meldet er das als Fehler jeder geschuetzten Seite, auf die
+// ein Link fuehrt (/discover/ -> /aktie/). Nur genau diese Ablehnung gilt als behandelt; jeder andere Fehler bleibt sichtbar.
+export const VIEW_TRANSITION_ABORT_GUARD = "addEventListener('unhandledrejection',function(e){var r=e.reason;" +
+  "if(r&&r.name==='InvalidStateError'&&/^Transition was aborted/.test(r.message||''))e.preventDefault();});";
+
 // Reuses the minimal Vision Universe password-mask design from the retired Worker.
 export function gatePage(config, content, runtimeVersion, social = '') {
   const settings = JSON.stringify(config).replace(/</g, '\\u003c');
@@ -70,7 +77,8 @@ input,button{font:inherit;min-height:48px;width:100%;border-radius:8px}input{fon
 button{margin-top:16px;border:1px solid #d53240;background:#bd2836;color:white;font-weight:600;cursor:pointer;padding:12px}
 button:disabled{opacity:.65;cursor:wait}input:focus-visible,button:focus-visible{outline:2px solid #ed6571;outline-offset:3px}.error{color:#ff9aa3;margin-bottom:0}
 [hidden]{display:none!important}
-</style></head><body><main id="research-access-gate"><h1>VISION UNIVERSE</h1><h2>Research</h2>
+</style>
+<script>${VIEW_TRANSITION_ABORT_GUARD}</script></head><body><main id="research-access-gate"><h1>VISION UNIVERSE</h1><h2>Research</h2>
 <p>Dieser Bereich befindet sich derzeit in Entwicklung.</p>
 <form id="research-access-form" method="post"><label for="research-password">Passwort</label>
 <input id="research-password" name="password" type="password" autocomplete="current-password" required>
