@@ -84,8 +84,11 @@ test("Veraltete Daten werden ausgewiesen und nicht mitgezaehlt", () => {
   assert.equal(W.aggregate(old).newHighs, 0);
   assert.equal(W.aggregate(old).stale, ids.length);
   // Ein Tag Verzug ist "verzoegert", noch nicht veraltet.
+  // Gemessen an einem Titel, dessen Kurs auf dem Quellstand liegt: europaeische Titel koennen einen Tag aelter sein.
   const s1 = real.calendar.sessions.find(s => s > real.sources.price.asOf);   // erste Sitzung nach dem Kursstand
-  assert.equal(W.view(ix, { instrumentId: ids[0] }, new Date(Date.parse(s1 + "T00:00:00Z") + 31 * HOUR)).price.freshness.state, "WARN");
+  const amStand = real.cols.i.find(id => W.view(ix, { instrumentId: id }, REAL_NOW).price.date === real.sources.price.asOf);
+  assert.ok(amStand, "ein Titel liegt auf dem Kursstand");
+  assert.equal(W.view(ix, { instrumentId: amStand }, new Date(Date.parse(s1 + "T00:00:00Z") + 31 * HOUR)).price.freshness.state, "WARN");
 });
 
 test("Zwei Listings desselben Tickers: Daten nur am aktiven Listing (BGC)", () => {
