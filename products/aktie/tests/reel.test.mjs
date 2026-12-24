@@ -312,3 +312,41 @@ test("RL-10 Europa in der Warteschlange: Titel mit Geschäftszahlen nach Börsen
   assert.equal(sap.bereit, true);
   assert.equal(sap.href, "/discover/#/s/EUROPE/ref_SAP_DE_XETR");
 });
+
+test("RL-K Kurs-Szenen (Owner 24.12.2026): Zeitreise, Jahr für Jahr, Sparplan aus der Kursreihe, höchstens 20 Jahre", () => {
+  // Wochenschlüsse 2000 bis 2026, danach Tagesschlüsse; +10 % je Jahr, Einbruch 2008.
+  const pts = [];
+  let v = 10, t = Date.parse("2000-01-07");
+  while (t < Date.parse("2026-01-01")) { const y = new Date(t).getUTCFullYear(); v *= y === 2008 ? 0.99 : 1.0018; pts.push([new Date(t).toISOString().slice(0, 10), +v.toFixed(4)]); t += 7 * 864e5; }
+  for (t = Date.parse("2026-01-02"); t <= Date.parse("2026-12-18"); t += 864e5) { v *= 1.0003; pts.push([new Date(t).toISOString().slice(0, 10), +v.toFixed(4)]); }
+  const r = R.compose(detail(), null, "2026-12-24", { points: pts, cur: "$" });
+  const kinds = r.scenes.map((s) => s.kind);
+  assert.deepEqual(kinds.slice(kinds.indexOf("verlauf"), kinds.indexOf("verlauf") + 4), ["verlauf", "weg", "jahre", "sparplan"]);
+  assert.equal(r.scenes.find((s) => s.kind === "verlauf").name, "Umsatz und Gewinn", "nur eine „Zeitreise“ im Reel");
+  const w = r.scenes.find((s) => s.kind === "weg");
+  assert.equal(w.name, "Die Zeitreise");
+  assert.equal(w.theme, "dark");
+  assert.ok(w.w.von >= Date.parse("2006-12-17"), "höchstens 20 Jahre");
+  assert.ok(w.w.tief && w.w.tief.pct < -30, "Einbruch 2008 erkannt");
+  assert.ok(w.w.punkte.length < 1100, "Tagesschlüsse auf Wochen verdichtet");
+  const html = R.RENDER.weg(w, {});
+  assert.match(html, /Aus 10\.000 \$ wurden/);
+  assert.match(html, /US-Dollar gerechnet, nur Kursentwicklung ohne Dividenden/);
+  const j = r.scenes.find((s) => s.kind === "jahre");
+  assert.equal(j.lauf, true, "Kurse bis 18.12.: 2026 läuft noch und zählt nicht als volles Jahr");
+  assert.equal(j.n, 19, "volle Jahre 2007 bis 2025");
+  assert.match(R.RENDER.jahre(j, {}), /laufendes Jahr bis heute/);
+  assert.equal(j.worst.y, 2008);
+  const sp = r.scenes.find((s) => s.kind === "sparplan").sp;
+  assert.equal(sp.ein, sp.monate * 100);
+  assert.match(R.RENDER.sparplan(r.scenes.find((s) => s.kind === "sparplan"), {}), /100 \$ jeden Monat/);
+  assert.equal(r.kurs, true);
+  assert.match(R.RENDER.finale(r.scenes.at(-1), { seen: {}, answer: 0 }, r), /kein verlässlicher Hinweis auf die Zukunft/);
+  for (const s of r.scenes) { const m = R.BANNED.exec(JSON.stringify(s)); assert.equal(m, null, s.kind + ": " + (m && m[0])); }
+  // Euro-Reihe (Europa) und ohne Reihe
+  const eu = R.compose(detail(), null, "2026-12-24", { points: pts, cur: "€" });
+  assert.match(R.RENDER.weg(eu.scenes.find((s) => s.kind === "weg"), {}), /Aus 10\.000 € wurden/);
+  assert.ok(!R.compose(detail(), null).scenes.some((s) => s.kind === "weg"));
+  // zu kurze Reihe: keine Kurs-Szenen
+  assert.ok(!R.compose(detail(), null, null, { points: pts.slice(-60), cur: "$" }).scenes.some((s) => s.kind === "weg"));
+});
