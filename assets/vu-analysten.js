@@ -9,7 +9,9 @@
    „Angabe Dritter“, Quelle und Datum; keine Empfehlung.
 
    Schalter LIVE: aus, bis der Owner Bilder mit echten Daten gesehen hat. Vorschau: ?analysten=an in der Adresse.
-   Nur USA (Europa zeigt weiter den bestehenden Konsens auf /analysten/).
+   Benzinga-Meldungen gibt es nur für US-Börsen (scripts/firecrawl/benzinga-ratings-sync.mjs#toRow: andere Plätze werden
+   verworfen, Punkte im Kürzel werden zu Bindestrichen, BRK.B -> BRK-B wie auf der Aktienseite). Europäische Titel (ALV.DE,
+   ref_…) fragen deshalb nicht beim Worker an: angemeldet „empty“ mit eu: true, abgemeldet „signed-out“.
    ========================================================================= */
 (function (root) {
   "use strict";
@@ -38,8 +40,17 @@
     });
   }
   /** Zustand je Ticker: {status: loading|off|signed-out|ok|empty|error, data}. */
-  function load(ticker) {
-    var t = String(ticker || "").toUpperCase();
+  function key(ticker, opt) { return (opt && opt.eu ? "EU:" : "") + String(ticker || "").toUpperCase(); }
+  function load(ticker, opt) {
+    var t = String(ticker || "").toUpperCase(), eu = !!(opt && opt.eu), k = key(t, opt);
+    if (eu) {
+      if (!t) return Promise.resolve({ status: "off" });
+      if (cache[k]) return cache[k].promise;
+      var e = cache[k] = { state: { status: "loading" } };
+      e.promise = account().then(function (A) { return !A ? { status: "off" } : session() ? { status: "empty", eu: true } : { status: "signed-out" }; },
+        function () { return { status: "error" }; }).then(function (st) { e.state = st; return st; });
+      return e.promise;
+    }
     if (!TICKER.test(t)) return Promise.resolve({ status: "off" });
     if (cache[t]) return cache[t].promise;
     var entry = cache[t] = { state: { status: "loading" } };
@@ -54,7 +65,7 @@
     }, function () { return { status: "error" }; }).then(function (st) { entry.state = st; return st; });
     return entry.promise;
   }
-  function peek(ticker) { var e = cache[String(ticker || "").toUpperCase()]; return e ? e.state : null; }
+  function peek(ticker, opt) { var e = cache[key(ticker, opt)]; return e ? e.state : null; }
   function signInHref() {
     var loc = root.location, next = loc ? loc.pathname + loc.search + loc.hash : "/";
     return "/konto/anmelden/?next=" + encodeURIComponent(next);

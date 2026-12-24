@@ -208,5 +208,5 @@
     if (doc && doc.getElementById && root.setTimeout) root.setTimeout(function () { animate(doc.getElementById(my)); }, 0);
     return '<div class="vua' + (wide ? " wide" : "") + '" id="' + my + '">' + parts.join("") + "</div>" + note;
   }
-  root.VUAnalystenView = { render: render, animate: animate, CSS: CSS };
+  root.VUAnalystenView = { render: render, animate: animate, consensusWord: consensusWord, CSS: CSS };
 })(typeof window !== "undefined" ? window : globalThis);
