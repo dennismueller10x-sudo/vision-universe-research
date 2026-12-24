@@ -1,37 +1,72 @@
 {
  "schemaVersion": "geldfluss-1.1.0",
  "method": "geldfluss-m1",
- "generatedAt": "2026-12-23T05:02:12Z",
+ "generatedAt": "2026-12-24T05:02:18Z",
  "source": "SEC EDGAR XBRL (10-K, 20-F, 40-F, 10-Q): Rechenstruktur, Werte und Bezeichnungen der Berichte",
  "shardBy": "core/identity.js#shardKey",
  "rows": "rows/<shardKey>.json",
  "counts": {
-  "universe": 5271,
-  "withCik": 5261,
-  "withFlow": 3666,
+  "universe": 5268,
+  "withCik": 5252,
+  "withFlow": 3657,
   "skipped": 1595,
-  "unchanged": 5028,
-  "rebuilt": 233,
+  "unchanged": 5016,
+  "rebuilt": 236,
   "errors": 0,
   "deferred": 0,
-  "requests": 5365,
-  "labelsWithoutGerman": 629,
-  "latestFilings": 5195,
-  "latestFilingsAnnual": 5033,
-  "latestFilingsQuarter": 4198
+  "requests": 5378,
+  "labelsWithoutGerman": 628,
+  "latestFilings": 5186,
+  "latestFilingsAnnual": 5025,
+  "latestFilingsQuarter": 4191
  },
  "validation": {
   "mode": "SEC-Frames",
-  "referenceValues": 83697,
+  "referenceValues": 83713,
   "tolerance": 0.02,
-  "removed": 1,
-  "mismatches": {}
+  "removed": 4,
+  "mismatches": {
+   "AREC": {
+    "end": "2025-12-31",
+    "art": "Umsatz",
+    "wert": 73797233,
+    "sec": [
+     0
+    ]
+   },
+   "CCM": {
+    "end": "2025-12-31",
+    "art": "Ergebnis",
+    "wert": -13271000,
+    "sec": [
+     -219177000,
+     -219160000
+    ]
+   },
+   "GFF": {
+    "end": "2022-09-30",
+    "art": "Ergebnis",
+    "wert": -191558000,
+    "sec": [
+     -191.56
+    ]
+   },
+   "GSHD": {
+    "end": "2023-12-31",
+    "art": "Umsatz",
+    "wert": 261276000,
+    "sec": [
+     0,
+     274287000
+    ]
+   }
+  }
  },
  "skippedReasons": {
   "keine Jahreswerte nach US-GAAP (z. B. IFRS-Bericht)": 545,
-  "Abgleich mit der SEC: Ergebnis weicht ab": 309,
-  "Abgleich mit der SEC: Umsatz weicht ab": 253,
-  "kein Jahresbericht (10-K, 20-F, 40-F)": 228,
+  "Abgleich mit der SEC: Ergebnis weicht ab": 311,
+  "Abgleich mit der SEC: Umsatz weicht ab": 252,
+  "kein Jahresbericht (10-K, 20-F, 40-F)": 227,
   "keine Jahreswerte (kein 10-K nach US-GAAP)": 115,
   "keine Berechnungsstruktur im Bericht": 78,
   "Einnahmenseite nur als Zwischensumme berichtet": 51,
@@ -815,7 +850,7 @@
    "basis": {
     "K0": "0001477932-26-003317",
     "K2": "0001477932-24-002122",
-    "Q": "0001477932-26-007420"
+    "Q": "0001477932-26-007697"
    }
   },
   "ARES": {
@@ -2007,6 +2042,13 @@
     "Q": "0001493152-26-050254"
    }
   },
+  "CCM": {
+   "grund": "Abgleich mit der SEC: Ergebnis weicht ab",
+   "basis": {
+    "K0": "0001104659-26-050692",
+    "K2": "0001104659-24-049117"
+   }
+  },
   "CCSI": {
    "grund": "Abgleich mit der SEC: Ergebnis weicht ab",
    "basis": {
@@ -2621,14 +2663,6 @@
     "Q": "0001628280-26-069515"
    }
   },
-  "CTXR": {
-   "grund": "Abgleich mit der SEC: Umsatz weicht ab",
-   "basis": {
-    "K0": "0001213900-25-125333",
-    "K2": "0001213900-23-099889",
-    "Q": "0001213900-26-090185"
-   }
-  },
   "CULP": {
    "grund": "Abgleich mit der SEC: Ergebnis weicht ab",
    "basis": {
@@ -2862,14 +2896,6 @@
    "basis": {
     "K0": "0001140361-26-010407",
     "K2": "0001140361-24-014358"
-   }
-  },
-  "DJCO": {
-   "grund": "Abgleich mit der SEC: Umsatz weicht ab",
-   "basis": {
-    "K0": "0001437749-25-038836",
-    "K2": "0001437749-23-035452",
-    "Q": "0001437749-26-027344"
    }
   },
   "DKL": {
@@ -4109,6 +4135,13 @@
     "K2": "0001213900-24-037145"
    }
   },
+  "GFF": {
+   "grund": "Abgleich mit der SEC: Ergebnis weicht ab",
+   "basis": {
+    "K0": "0001628280-26-074580",
+    "K2": "0000050725-24-000152"
+   }
+  },
   "GFI": {
    "grund": "keine Jahreswerte nach US-GAAP (z. B. IFRS-Bericht)",
    "basis": {
@@ -4459,6 +4492,14 @@
    "basis": {
     "K0": "0001628280-26-026985",
     "K2": "0001628280-24-018421"
+   }
+  },
+  "GSHD": {
+   "grund": "Abgleich mit der SEC: Umsatz weicht ab",
+   "basis": {
+    "K0": "0001726978-26-000010",
+    "K2": "0001726978-24-000018",
+    "Q": "0001726978-26-000101"
    }
   },
   "GSK": {
@@ -5328,10 +5369,6 @@
    }
   },
   "JAN": {
-   "grund": "kein Jahresbericht (10-K, 20-F, 40-F)",
-   "basis": {}
-  },
-  "JATT": {
    "grund": "kein Jahresbericht (10-K, 20-F, 40-F)",
    "basis": {}
   },
@@ -9382,7 +9419,7 @@
   "STKE": {
    "grund": "keine Jahreswerte nach US-GAAP (z. B. IFRS-Bericht)",
    "basis": {
-    "K0": "0001104659-25-125666"
+    "K0": "0001104659-26-140239"
    }
   },
   "STLA": {
@@ -11142,6 +11179,7 @@
   "Course Materials Supplying Member",
   "Creative Subscription",
   "Credit Facilitation Service Income",
+  "Credit card merchant discount fees",
   "CreditLossesForQualityAssuranceCommitment",
   "Cross Industry Business Member",
   "Crypto Asset, Unrealized Gain (Loss), Nonoperating",
@@ -11176,7 +11214,6 @@
   "Education Support Services Member",
   "Electronic components",
   "Employee Salaries And Benefits Sales And Marketing Expenses",
-  "EmployeeBenefitsExpenses",
   "Employment Services Member",
   "Engineering Products and Services",
   "Engineering Solution Services",
@@ -11241,9 +11278,9 @@
   "Gain (loss) on sale of vessels, net",
   "Gain From Derecognition Of Subsidiaries",
   "Gain Loss on Fair Value of Derivative",
+  "Gain On Sale Of New Jersey Net Operating Losses",
   "Gain from disposal of financing receivables",
   "Gain on revaluation of financial asset",
-  "Gains (loss) on foreign exchange",
   "Gains Loss On Sale Of Notes Receivable",
   "Gains Losses On Financial Instruments",
   "Games Services",
@@ -11257,7 +11294,6 @@
   "Government Assistance, Nonoperating Expense, Decrease (Increase)",
   "Government Grants.",
   "Government Subsidies",
-  "Government grants",
   "Group Chatting Services",
   "Guarantee Income",
   "Guarantor Obligations Provisions",
@@ -11321,7 +11357,6 @@
   "Interest on finance lease liability",
   "International Data Connectivity Services Member",
   "Internet Of Things",
-  "Inventory written off",
   "Inverters Member",
   "Investment (loss)/income",
   "Investment Income, Interest",
@@ -11352,6 +11387,8 @@
   "Loss On Remeasurement Of Contract Asset For Digital Currency Receipt",
   "Loss from bad debt",
   "Loss from investment disposal",
+  "Loss on extinguishment of liabilities",
+  "Loss on issuance of preferred shares and liability-classified warrants",
   "Machining Services Member",
   "Mah Jong And Casino Casual Games",
   "Maintenance, Support, and Learning",
@@ -11375,6 +11412,7 @@
   "Nanox ARCMember",
   "Net Interest Income [Member",
   "Net Loss From Fair Value Change",
+  "Net unrealized gains (losses) on marketable securities",
   "Network Infrastructure And Services",
   "Networking Smart Home Member",
   "New Construction Member",
@@ -11457,7 +11495,6 @@
   "Professional Consultancy Services Member",
   "Professional Fee General And Administrative Expenses",
   "Professional Fees Sales And Marketing Expenses",
-  "Professional Service Revenue",
   "Profit From Sale of Vessel",
   "Project Revenues",
   "Projects",
@@ -11556,7 +11593,6 @@
   "Sales Of Terminals Member",
   "Sales Type Lease Revenue",
   "Sales of Equipment and Materials of Intelligent Systems",
-  "Sales of Goods",
   "Sales of food and agricultural products",
   "Sales revenue",
   "Sample Technologies",
