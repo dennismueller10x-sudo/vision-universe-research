@@ -6,6 +6,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
 <meta content="#050505" name="theme-color"/>
+<script>(function(){var w="dark";try{var v=localStorage.getItem("vu-discover-theme-v1");if(v==="dark"||v==="light")w=v;}catch(e){}var h=document.documentElement;h.setAttribute("data-theme",w);h.setAttribute("data-theme-mode",w);var t=document.querySelector('meta[name="theme-color"]');if(t)t.setAttribute("content",w==="dark"?"#08080a":"#ffffff");})();</script>
 <title>VISION UNIVERSE® Aktienreport — Die nächste Mobilitätsplattform</title>
 <style>
 :root{
@@ -702,9 +703,72 @@ h1, h2, h3, .lead, .mag, .copy, .pull {
   }
 }
 
+
+/* VU-THEME-START */
+/* ===== App-Schema (Owner 24.12.2026): der Report folgt <html data-theme>. Hell bleibt das weiße Heft; dunkle Kästen werden hell.
+   Dunkel: Seiten, Karten, Inhaltsverzeichnis und Grafiken dunkel. Das Titelbild bleibt in beiden Schemata ein Bild. ===== */
+:root{color-scheme:light}
+/* Der Seitenrahmen (site-navigation.css) setzt --vu-accent auf Limette; im Report gilt die Heftfarbe Orange. */
+.report,.toc,.page-indicator{--vu-accent:#f04b23}
+html[data-theme=dark]{color-scheme:dark}
+html[data-theme=dark] :is(.report,.toc,.page-indicator){--ink:#f2f2f2;--paper:#000;--white:#0d0d0d;--line:#2a2a2a;--muted:#a3a6ab;--soft:#151515;--orange-soft:#2a140d;--red:#ff7979;--green:#4add88;
+  --vu-bg:#000;--vu-text:#f2f2f2;--vu-muted:#a3a6ab;--vu-line:#2a2a2a;--vu-soft:#151515;--vu-accent:#ff5a30}
+html[data-theme=dark],html[data-theme=dark] body,html[data-theme=dark] .report{background:#000!important;color:#f2f2f2!important}
+html[data-theme=dark] .page,html[data-theme=dark] .page.dark,html[data-theme=dark] .page.orange,html[data-theme=dark] .page.blue,html[data-theme=dark] .page.white,html[data-theme=dark] .upside-page,html[data-theme=dark] .vu-upside-premium{background:#000!important;color:#f2f2f2!important;border-bottom-color:#1f1f1f!important}
+html[data-theme=dark] .page.dark .mag,html[data-theme=dark] .page.dark .copy,html[data-theme=dark] .page.blue .mag,html[data-theme=dark] .page.orange .mag{color:#f2f2f2!important}
+html[data-theme=dark] .page .copy,html[data-theme=dark] .page .storybox p,html[data-theme=dark] .page .metric small,html[data-theme=dark] .page .metric p{color:#a3a6ab!important}
+html[data-theme=dark] .top{color:#ddd!important;border-bottom-color:#2a2a2a!important}
+html[data-theme=dark] .page .metric{background:#0d0d0d!important}
+html[data-theme=dark] .metric-grid{background:#2a2a2a!important}
+html[data-theme=dark] .page .track,html[data-theme=dark] .bridge-line{background:#2a2a2a!important}
+html[data-theme=dark] .review{background:#2b2610!important;border-color:#5c5320!important;color:#f3e9b8}
+html[data-theme=dark] .image-card{background:#151515!important;border-color:#2a2a2a!important}
+html[data-theme=dark] .toc summary,html[data-theme=dark] .page-indicator{background:#151515!important;border-color:#3a3a3a!important}
+html[data-theme=dark] .toc-panel{background:#111!important;color:#f2f2f2!important;border-color:#2c2c2c!important}
+html[data-theme=dark] .toc-panel a{color:#ddd!important;border-top-color:#262626!important}
+html[data-theme=dark] .toc-panel a.active{background:#2a140d!important;color:#fff!important}
+html[data-theme=dark] .quickfacts,html[data-theme=dark] .quickfacts-master{background:#0d0d0d!important;border-color:#2a2a2a}
+html[data-theme=dark] :is(.qf-item,.quickfact,.upside-side,.upside-side .mini div,.upside-analysis,.upside-assumptions,.upside-assumptions>div,.consensus-note,.chart-meta){border-color:#2a2a2a!important}
+html[data-theme=dark] :is(.qf-icon,.quick-icon,.stat-icon){background:#f2f2f2!important;color:#000!important}
+html[data-theme=dark] .quick-icon svg{fill:#000}
+html[data-theme=dark] :is(.qf-item p,.quickfact p,.source-note,.upside-box small,.upside-box p,.upside-side .mini small,.consensus-note p,.price-point span,.price-point small,.upside-analysis p,.check-title,.check-pct,.upside-check p,.upside-assumptions p,.legendline,.chart-meta span){color:#a3a6ab!important}
+html[data-theme=dark] :is(.upside-box,.valuation-note,.upside-stage,.upside-check){border-color:#f2f2f2}
+html[data-theme=dark] .pull[style*="border-color:#111"]{border-color:#f2f2f2!important}
+html[data-theme=dark] :is(.chart-card,.upside-stage,.upside-bridge){background:#0d0d0d!important}
+html[data-theme=dark] .chart-card{border-color:#2a2a2a!important}
+html[data-theme=dark] :is(.upside-primary,.valuation-big,.hero-upside){background:#151515}
+html[data-theme=dark] .upside-check{background:#111}
+html[data-theme=dark] :is(.research-update,.upside-footnote){background:#2a140d;color:#d6d6d6}
+html[data-theme=dark] .metric-icon{background:#151515;border-color:#333;color:#f2f2f2}
+html[data-theme=dark] :is(.metric-icon.accent,.section-icon){background:#2a140d;border-color:#5a2415;color:#ff6a45}
+html[data-theme=dark] .scenario[style*="background:#111"]{background:#1a1a1a!important}
+html[data-theme=dark] .pct[style*="#8d211d"]{color:#ff7979!important}
+html[data-theme=dark] .pct[style*="#16844c"]{color:#4add88!important}
+html[data-theme=dark] .report svg :is([fill="#111"],[fill="#111"] *){fill:#f2f2f2}
+html[data-theme=dark] .report svg :is([stroke="#111"],[stroke="#111"] *){stroke:#f2f2f2}
+html[data-theme=dark] .report svg :is([stroke="#ddd7cd"],[stroke="#e1e1e1"]){stroke:#2a2a2e}
+html[data-theme=dark] .report svg :is([fill="#666"],[fill="#777"],[fill="#888"]){fill:#a3a6ab}
+/* Hell: keine dunklen Kästen; Zahlenfarben mit genug Kontrast auf Weiß. */
+html[data-theme=light] :is(.upside-primary,.valuation-big,.hero-upside){background:#f4f4f4;color:#111;border-color:#ddd}
+html[data-theme=light] :is(.upside-primary .eyebrow,.upside-primary p,.valuation-big small,.valuation-big p,.hero-upside small,.hero-upside p){color:#555}
+html[data-theme=light] .scenario[style*="background:#111"]{background:#f4f4f4!important;color:#111!important;border:2px solid #111!important}
+html[data-theme=light] .pct[style*="#38d47c"]{color:#16844c!important}
+html[data-theme=light] .bigstat[style*="#ff7979"]{color:#bd3d3d!important}
+html[data-theme=light] .bigstat[style*="#73e49a"]{color:#15985a!important}
+html[data-theme=light] .report svg [stroke="#2a2a2e"]{stroke:#e1e1e1}
+html[data-theme=light] .toc summary{background:#fff!important;border-color:#d0d0d0!important}
+html[data-theme=light] .toc .hamb i{background:#111}
+html[data-theme=light] .page-indicator{background:#fff;color:#111;border-color:#d0d0d0}
+/* Inhaltsverzeichnis und Seitenzähler liegen unter dem App-Kopf statt auf ihm (sie verdeckten Titel und Menüknopf). */
+html .toc{top:calc(var(--vu-navigation-height,56px) + 10px)!important}
+html .page-indicator{top:calc(var(--vu-navigation-height,56px) + 12px)!important}
+/* Weiße Wortmarke außerhalb des Titelbilds: auf weißem Papier sonst unsichtbar. */
+html[data-theme=light] .page:not(.cover) img[alt="Vision Universe"]{filter:invert(1)}
+/* VU-THEME-END */
+@media(max-width:700px){.cover-top{padding-left:54px!important}}
 </style>
 <link rel="stylesheet" href="/assets/site-navigation.css"></head>
-<body><vu-navigation></vu-navigation><script src="/assets/site-navigation.js"></script>
+<body><vu-navigation theme="dark" theme-switch></vu-navigation><script>document.querySelector("vu-navigation").setAttribute("theme",document.documentElement.getAttribute("data-theme")||"dark");</script><script src="/assets/site-navigation.js"></script>
 <!-- VISION UNIVERSE AKTIENREPORT MASTER V1
 Reusable slots: COMPANY_NAME, TICKER, REPORT_DATE, COVER_IMAGE, STORY_HEADLINE, STORY_SUBLINE, EDITORIAL, QUICK_FACTS, CURRENT_PRICE, BASE_TARGET, UPSIDE_PERCENT, COUNTERCHECK_RANGE, COMPANY_DESCRIPTION, MARKET_ANALYSIS, PRODUCTS, TECHNOLOGY, COMPETITION, FINANCIAL_DATA, STOCK_CHART, REVENUE_CHART, GROWTH_CHART, MARGIN_CHART, CASHFLOW_CHART, PEER_CHART, VALUATION_CHART, BULL_CASE, BASE_CASE, BEAR_CASE, CATALYSTS, RISKS, ATLAS_CONCLUSION.
 Design invariants: white pages; orange accent; long-form editorial text; no valuation on cover.

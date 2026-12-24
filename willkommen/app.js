@@ -795,7 +795,10 @@
   function insightCard(a, big) {
     var card = h('a', 'wk-cover wk-tap' + (big ? '' : ' wk-cover--s')), img = h('span', 'wk-cover-img'), copy = h('span', 'wk-cover-ct'), meta = h('span', 'wk-cover-meta');
     card.href = a.href;
-    if (internal(a.bild)) img.style.backgroundImage = 'url("' + encodeURI(a.bild) + '")';
+    /* Ladezeit (24.12.2026): die Karte ist höchstens 362 px breit; die 800-px-Verkleinerung (bildMittel, products/insights/build.mjs)
+       wiegt ein Viertel des 1600-px-Originals. Fehlt sie, bleibt es beim Original. */
+    var src = internal(a.bildMittel) ? a.bildMittel : a.bild;
+    if (internal(src)) img.style.backgroundImage = 'url("' + encodeURI(src) + '")';
     img.setAttribute('aria-hidden', 'true');
     var time = h('time', '', formatDate(a.datum)); time.dateTime = a.datum;
     if (global.VUUI && a.ticker && a.ticker[0]) { var lg = h('span', 'wk-cover-logo'); lg.innerHTML = global.VUUI.logo(a.ticker[0]); meta.appendChild(lg.firstChild); /* nur VUUI-Markup */ }

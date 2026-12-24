@@ -1362,3 +1362,7 @@ body.vs .vs-st-a{display:flex;flex-direction:column;gap:2px;padding:10px 12px;bo
 .vs-st-a small{font-size:11.5px;font-weight:700;color:var(--vsp-mut)}
 .vs-st-a b{font-size:15px;font-weight:900;white-space:nowrap}
 .vs-st-a small{color:var(--vsp-sec)}
+/* Hell ist vollständig hell (Owner 16.11. und 24.12.2026: „wenn jemand es hell möchte, dann bekommt er alles hell“): die Kopfkachel
+   der Fondsseite war im Hellen die letzte dunkle Fläche. Hell = helle Karte mit schwarzer Schrift; dunkel unverändert. */
+html:not([data-theme=dark]) body.vs .vs-etfhead,html:not([data-theme=dark]) body.vs .vsp .vs-etfhead{background:#f4f4f4;color:#000;--vu-ink:#000;--vu-inv:#fff;--vu-card:#fff;--vu-hair:#dcdcdc;--vu-mute:#5d636b;--vu-focus-ring:#000}
+html:not([data-theme=dark]) body.vs .vs-etfhead .vu-stockhead__name h1.vs-etf-h1{color:#000}

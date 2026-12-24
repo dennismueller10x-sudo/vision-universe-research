@@ -62,13 +62,40 @@ const REF=/(\b(?:src|href)\s*=\s*["'])(\/[^"'#?]+\.(?:js|css))(?:\?[^"']*)?(["']
 /** Seite ohne Stempel und Meta-Tag: die Grundlage des Hashes (damit Stempeln wiederholbar ist). */
 export const plain=html=>stripMeta(html).replace(REF,'$1$2$3');
 /** Setzt ?v=<Hash der Datei> an jedes lokale JS-/CSS-Asset der Seite. */
-export async function stampAssets(html,site,digests=new Map()){   // digests: optionaler Cache ueber viele Seiten
+export async function stampAssets(html,site,digests=new Map(),{tolerant=false}={}){   // digests: optionaler Cache ueber viele Seiten
  for(const m of html.matchAll(REF)){
   const rel=m[2].slice(1);if(digests.has(rel))continue;
-  let bytes;try{bytes=await readFile(resolve(site,rel));}catch{throw Error('RELEASE_ID_ASSET_MISSING:'+rel);}
+  let bytes;try{bytes=await readFile(resolve(site,rel));}catch{if(tolerant){digests.set(rel,null);continue;}throw Error('RELEASE_ID_ASSET_MISSING:'+rel);}
   digests.set(rel,sha(bytes).slice(0,16));
  }
- return html.replace(REF,(_,before,path,after)=>before+path+'?v='+digests.get(path.slice(1))+after);
+ // tolerant: ein Verweis auf eine Datei, die es im Release nicht gibt, bleibt wie er ist (kein Stempel, kein Abbruch).
+ return html.replace(REF,(all,before,path,after)=>digests.get(path.slice(1))?before+path+'?v='+digests.get(path.slice(1))+after:all);
+}
+/* Alle uebrigen Seiten (Owner 24.12.2026, Seitenwechsel): jede HTML-Seite des Release bekommt ?v=<Hash> an ihren lokalen
+   JS-/CSS-Verweisen, damit der Service Worker (sw.js, Programmcache) den Code jedes Produkts dauerhaft cache-first haelt und ein
+   Seitenwechsel nach 10 Minuten nicht jede Datei neu anfragt. Tolerant: ein fehlendes Asset laesst den Verweis unveraendert und
+   bricht keinen Release ab. Nicht betreten werden Datenverzeichnisse und die Baeume, die schon gestempelt sind. */
+export const SHELL_SKIP=/^(?:__research|landing)$|^data$/;
+export async function stampShell(site,done=STAMP_ONLY){
+ site=resolve(site);
+ const digests=new Map(),list=[];let changed=0;
+ async function collect(rel){
+  let entries;try{entries=await readdir(resolve(site,rel||'.'),{withFileTypes:true});}catch{return;}
+  for(const e of entries){
+   const path=rel?rel+'/'+e.name:e.name;
+   if(e.isDirectory()){if(!SHELL_SKIP.test(e.name)&&!(rel===''&&done.includes(e.name)))await collect(path);}
+   else if(e.isFile()&&/\.html$/i.test(e.name))list.push(path);
+  }
+ }
+ await collect('');
+ const guarded=new Set(Object.values(PRODUCTS).map(p=>p.page));
+ for(const page of list.sort()){
+  if(guarded.has(page))continue;   // Produktseiten mit Waechter stempelt stampRelease selbst (streng)
+  const file=resolve(site,page),html=await readFile(file,'utf8');
+  const next=await stampAssets(html,site,digests,{tolerant:true});
+  if(next!==html){await writeFile(file,next);changed++;}
+ }
+ return {pages:list.length,changed};
 }
 
 async function htmlPages(root,rel,out){
@@ -133,6 +160,7 @@ export async function stampRelease(site,{commit}={}){
   await writeFile(page,withMeta(await stampAssets(await readFile(page,'utf8'),site),key,id));
  }
  await stampTrees(site);
+ await stampShell(site);
  let sourceCommit=commit;
  if(!sourceCommit){try{sourceCommit=JSON.parse(await readFile(join(site,'release-delivery.json'),'utf8')).sourceCommit;}catch{/* ohne Angabe */}}
  const report={schema:SCHEMA,commit:typeof sourceCommit==='string'?sourceCommit:null,products};

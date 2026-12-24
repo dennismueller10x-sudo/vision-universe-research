@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found]){display:none!important}</style><link rel="stylesheet" href="/assets/site-navigation.css"></head><body><vu-navigation></vu-navigation><script src="/assets/site-navigation.js"></script>
+<!doctype html><html lang="de"><head><meta charset=utf8><meta name="theme-color" content="#08080a"><script>(function(){var w="dark";try{var v=localStorage.getItem("vu-discover-theme-v1");if(v==="dark"||v==="light")w=v;}catch(e){}var h=document.documentElement;h.setAttribute("data-theme",w);h.setAttribute("data-theme-mode",w);var t=document.querySelector('meta[name="theme-color"]');if(t)t.setAttribute("content",w==="dark"?"#08080a":"#ffffff");})();</script><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light;--e-bg:#fff;--e-ink:#000;--e-card:#f4f4f4;--e-card-on:#fff;--e-line:#e9e9e9;--e-edge:#d6d6d6;--e-track:#e0e0e0;--e-mut:#6e6e6e;--e-bar:rgba(255,255,255,.96);--e-neg:#c40000;--e-up:#15803d;--e-warn:#9a5b00;--e-gr:#eaf6ea;--e-gr2:#c9efd9;--e-inv-mut:#c8c8c8;--e-shade:rgba(0,0,0,.08)}:root[data-theme=dark]{color-scheme:dark;--e-bg:#000;--e-ink:#fff;--e-card:#151515;--e-card-on:#2c2c2c;--e-line:#262626;--e-edge:#3a3a3a;--e-track:#333;--e-mut:#9b9b9b;--e-bar:rgba(0,0,0,.92);--e-neg:#ff6b6b;--e-up:#4ade80;--e-warn:#f5a524;--e-gr:#0f2413;--e-gr2:#173d27;--e-inv-mut:#555;--e-shade:rgba(0,0,0,.5)}html{background:var(--e-bg)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:var(--e-bg);color:var(--e-ink)}img{max-width:100%}[hidden]:not([hidden=until-found]){display:none!important}</style><link rel="stylesheet" href="/assets/site-navigation.css"></head><body><vu-navigation theme-switch></vu-navigation><script>document.querySelector("vu-navigation").setAttribute("theme",document.documentElement.getAttribute("data-theme")||"dark");</script><script src="/assets/site-navigation.js"></script>
 <title>ETF Dashboard</title>
 <style>
 /* Hide all Shopify theme elements on this page */
@@ -15,60 +15,60 @@ body { margin: 0; padding: 0; overflow: hidden; }
   position: fixed;
   inset: 0;
   z-index: 99999;
-  background: #fff;
+  background: var(--e-bg);
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
 }
 
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:-apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#1a1a1a;overscroll-behavior:none}
+body{font-family:-apple-system,BlinkMacSystemFont,sans-serif;background:var(--e-bg);color:var(--e-ink);overscroll-behavior:none}
 ::-webkit-scrollbar{display:none}
 button{font-family:inherit;cursor:pointer}
 input{font-family:inherit}
 #app{display:block;max-width:600px;margin:0 auto;padding-bottom:80px;min-height:100vh}
-.topbar{position:sticky;top:0;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);z-index:100;display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid #f0f0f0}
-.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:600px;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-top:1px solid #f0f0f0;display:flex;z-index:200}
+.topbar{position:sticky;top:0;background:var(--e-bar);backdrop-filter:blur(10px);z-index:100;display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--e-line)}
+.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:600px;background:var(--e-bar);backdrop-filter:blur(12px);border-top:1px solid var(--e-line);display:flex;z-index:200}
 .tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px));border:none;background:none;cursor:pointer}
 .page{display:none;padding:20px 20px 0}
 .page.active{display:block}
-.inp{width:100%;padding:13px 16px;border:1.5px solid #e8e8e8;border-radius:14px;font-size:15px;background:#fff;outline:none;transition:border .15s}
-.inp:focus{border-color:#1a1a1a;box-shadow:0 0 0 3px rgba(0,0,0,.06)}
-.pbar{display:flex;background:#f2f2f2;border-radius:12px;padding:3px;gap:2px;margin-bottom:16px}
-.pb{flex:1;padding:8px 0;border-radius:9px;border:none;font-size:13px;cursor:pointer;background:transparent;color:#aaa;font-weight:400}
-.pb.on{background:#fff;color:#1a1a1a;font-weight:700;box-shadow:0 1px 4px rgba(0,0,0,.08)}
-.fbox{border:1px solid #f0f0f0;border-radius:16px;overflow:hidden;margin-bottom:12px}
-.fhead{width:100%;padding:14px 20px;background:#fff;border:none;border-bottom:1px solid #f5f5f5;cursor:pointer;display:flex;align-items:center;justify-content:space-between}
-.fchips{display:flex;flex-wrap:wrap;gap:6px;padding:12px 16px;border-bottom:1px solid #f5f5f5;display:none}
-.chip{padding:6px 14px;border-radius:20px;border:1.5px solid #e8e8e8;background:#fff;color:#555;font-size:12px;font-weight:600;cursor:pointer}
-.chip.on{border-color:#1a1a1a;background:#1a1a1a;color:#fff}
+.inp{color:var(--e-ink);width:100%;padding:13px 16px;border:1.5px solid var(--e-edge);border-radius:14px;font-size:15px;background:var(--e-bg);outline:none;transition:border .15s}
+.inp:focus{border-color:var(--e-ink);box-shadow:0 0 0 3px var(--e-shade)}
+.pbar{display:flex;background:var(--e-card);border-radius:12px;padding:3px;gap:2px;margin-bottom:16px}
+.pb{flex:1;padding:8px 0;border-radius:9px;border:none;font-size:13px;cursor:pointer;background:transparent;color:var(--e-mut);font-weight:400}
+.pb.on{background:var(--e-card-on);color:var(--e-ink);font-weight:700;box-shadow:0 1px 4px var(--e-shade)}
+.fbox{border:1px solid var(--e-line);border-radius:16px;overflow:hidden;margin-bottom:12px}
+.fhead{width:100%;padding:14px 20px;background:var(--e-bg);border:none;border-bottom:1px solid var(--e-line);cursor:pointer;display:flex;align-items:center;justify-content:space-between}
+.fchips{display:flex;flex-wrap:wrap;gap:6px;padding:12px 16px;border-bottom:1px solid var(--e-line);display:none}
+.chip{padding:6px 14px;border-radius:20px;border:1.5px solid var(--e-edge);background:var(--e-bg);color:var(--e-mut);font-size:12px;font-weight:600;cursor:pointer}
+.chip.on{border-color:var(--e-ink);background:var(--e-ink);color:var(--e-bg)}
 .sbar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;align-items:center}
-.sb{padding:6px 14px;border-radius:20px;border:1.5px solid #e8e8e8;background:#fff;color:#666;font-size:12px;font-weight:600;cursor:pointer}
-.sb.on{border-color:#1a1a1a;background:#1a1a1a;color:#fff}
-.elist{border:1px solid #f0f0f0;border-radius:16px;overflow:hidden;margin-bottom:12px}
-.erow{display:flex;align-items:center;padding:14px 16px;border-bottom:1px solid #f5f5f5;cursor:pointer}
-.erow:active{background:#fafafa}
+.sb{padding:6px 14px;border-radius:20px;border:1.5px solid var(--e-edge);background:var(--e-bg);color:var(--e-mut);font-size:12px;font-weight:600;cursor:pointer}
+.sb.on{border-color:var(--e-ink);background:var(--e-ink);color:var(--e-bg)}
+.elist{border:1px solid var(--e-line);border-radius:16px;overflow:hidden;margin-bottom:12px}
+.erow{display:flex;align-items:center;padding:14px 16px;border-bottom:1px solid var(--e-line);cursor:pointer}
+.erow:active{background:var(--e-card)}
 .erow:last-child{border-bottom:none}
 .eic{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-right:14px;font-size:8px;font-weight:800;text-align:center;line-height:1.1}
-.dark{background:#1a1a1a;border-radius:20px;padding:22px;margin-bottom:16px;color:#fff}
-.grey{background:#f8f8f8;border-radius:16px;padding:16px;margin-bottom:16px}
-.rowl{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #f0f0f0}
+.dark{background:var(--e-card);border-radius:20px;padding:22px;margin-bottom:16px;color:var(--e-ink)}
+.grey{background:var(--e-card);border-radius:16px;padding:16px;margin-bottom:16px}
+.rowl{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--e-line)}
 .rowl:last-child{border-bottom:none}
-.detail{display:none;position:fixed;inset:0;background:#fff;z-index:300;max-width:600px;margin:0 auto;overflow-y:auto}
+.detail{display:none;position:fixed;inset:0;background:var(--e-bg);z-index:300;max-width:600px;margin:0 auto;overflow-y:auto}
 .detail.open{display:block}
-.dtop{display:flex;align-items:center;padding:16px 20px;border-bottom:1px solid #f5f5f5;position:sticky;top:0;background:#fff;z-index:10}
-.cta-gr{background:#f0faf0;border-radius:14px;padding:13px 16px;display:flex;gap:10px;align-items:center;margin-bottom:8px}
-.cta-dk{background:#1a1a1a;border-radius:14px;padding:13px 16px;display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
-input[type=range]{-webkit-appearance:none;appearance:none;height:3px;background:#e0e0e0;border-radius:3px;outline:none;width:100%}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#1a1a1a;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.dtop{display:flex;align-items:center;padding:16px 20px;border-bottom:1px solid var(--e-line);position:sticky;top:0;background:var(--e-bg);z-index:10}
+.cta-gr{background:var(--e-gr);border-radius:14px;padding:13px 16px;display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.cta-dk{background:var(--e-card);border-radius:14px;padding:13px 16px;display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+input[type=range]{-webkit-appearance:none;appearance:none;height:3px;background:var(--e-track);border-radius:3px;outline:none;width:100%}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--e-ink);cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2)}
 .bar-container{margin-bottom:8px;display:flex;align-items:center;gap:8px}
-.bar-label{font-size:10px;color:#aaa;width:110px;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex-shrink:0}
-.bar-track{flex:1;background:#f0f0f0;border-radius:4px;height:22px;overflow:hidden;display:flex;align-items:center}
+.bar-label{font-size:10px;color:var(--e-mut);width:110px;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex-shrink:0}
+.bar-track{flex:1;background:var(--e-track);border-radius:4px;height:22px;overflow:hidden;display:flex;align-items:center}
 .bar-fill{height:100%;border-radius:4px;min-width:2px;display:flex;align-items:center;padding-left:6px}
 
 /* iPad und Desktop (22.11.2026): unter 761 px unverändert */
 @media (min-width:761px){
 #app,.tabs{max-width:880px}
-.detail{max-width:760px;box-shadow:0 0 0 100vmax rgba(0,0,0,.35)}
+.detail{max-width:760px;box-shadow:0 0 0 100vmax rgba(0,0,0,.55);border-left:1px solid var(--e-line);border-right:1px solid var(--e-line)}
 .page{padding:28px 24px 0}
 }
 @media (min-width:1024px){
@@ -84,6 +84,8 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
 #page-rechner>#rc-bonus{grid-column:1;grid-row:4}
 #page-rechner>#rc-sliders{grid-column:2;grid-row:3/span 3}
 }
+.inp::placeholder{color:var(--e-mut);opacity:1}
+button{color:var(--e-ink)}
 </style>
 
 <div id="etf-wrapper">
@@ -93,60 +95,60 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
   <!-- ETFs page -->
   <div id="page-etfs" class="page active">
     <div style="font-size:28px;font-weight:800;letter-spacing:-.02em;margin-bottom:4px">ETF Dashboard</div>
-    <div style="font-size:14px;color:#aaa;margin-bottom:16px">91 kuratierte ETFs · 14 Anbieter</div>
+    <div style="font-size:14px;color:var(--e-mut);margin-bottom:16px">91 kuratierte ETFs · 14 Anbieter</div>
     <div style="position:relative;margin-bottom:14px">
-      <span style="position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:16px;color:#ccc;pointer-events:none">🔍</span>
+      <span style="position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:16px;color:var(--e-mut);pointer-events:none">🔍</span>
       <input class="inp" id="esearch" placeholder="ETF, Ticker oder Anbieter suchen..." style="padding-left:42px" oninput="renderList()">
     </div>
     <div class="pbar" id="pbar"></div>
     <div class="fbox">
       <button class="fhead" onclick="toggleFilter('cat')">
         <span style="font-size:14px;font-weight:600">Kategorie <span id="cat-badge"></span></span>
-        <span id="cat-arrow" style="color:#ccc;font-size:11px">▼</span>
+        <span id="cat-arrow" style="color:var(--e-mut);font-size:11px">▼</span>
       </button>
       <div class="fchips" id="cat-chips"></div>
       <button class="fhead" onclick="toggleFilter('brand')">
         <span style="font-size:14px;font-weight:600">Anbieter <span id="brand-badge"></span></span>
-        <span id="brand-arrow" style="color:#ccc;font-size:11px">▼</span>
+        <span id="brand-arrow" style="color:var(--e-mut);font-size:11px">▼</span>
       </button>
       <div class="fchips" id="brand-chips"></div>
       <button class="fhead" onclick="toggleFilter('grp')" style="border-bottom:none">
         <span style="font-size:14px;font-weight:600">Thema <span id="grp-badge"></span></span>
-        <span id="grp-arrow" style="color:#ccc;font-size:11px">▼</span>
+        <span id="grp-arrow" style="color:var(--e-mut);font-size:11px">▼</span>
       </button>
       <div class="fchips" id="grp-chips"></div>
     </div>
     <div class="sbar" id="sbar"></div>
     <div id="elist"></div>
     <div class="cta-gr" style="margin-top:8px">
-      <div style="flex:1"><div style="font-size:13px;font-weight:700;color:#101318;margin-bottom:2px">Altersvorsorgedepot 2027</div><div style="font-size:12px;color:#666">Bis 540€ Staatszulage/Jahr</div></div>
-      <button onclick="goTab('rechner')" style="padding:8px 14px;border-radius:20px;background:#101318;border:none;color:#fff;font-size:12px;font-weight:700">Rechner →</button>
+      <div style="flex:1"><div style="font-size:13px;font-weight:700;color:var(--e-ink);margin-bottom:2px">Altersvorsorgedepot 2027</div><div style="font-size:12px;color:var(--e-mut)">Bis 540€ Staatszulage/Jahr</div></div>
+      <button onclick="goTab('rechner')" style="padding:8px 14px;border-radius:20px;background:var(--e-ink);border:none;color:var(--e-bg);font-size:12px;font-weight:700">Rechner →</button>
     </div>
     <div class="cta-dk">
-      <div><div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:1px">Aktienreports</div><div style="font-size:11px;color:#555">KI-Analysen · Ab 29€</div></div>
-      <a href="https://www.visionuniverse.de/collections/all" target="_blank" style="padding:8px 14px;background:#fff;color:#1a1a1a;border-radius:20px;font-size:12px;font-weight:700;text-decoration:none">Ansehen →</a>
+      <div><div style="font-size:13px;font-weight:700;color:var(--e-ink);margin-bottom:1px">Aktienreports</div><div style="font-size:11px;color:var(--e-mut)">KI-Analysen · Ab 29€</div></div>
+      <a href="https://www.visionuniverse.de/collections/all" target="_blank" style="padding:8px 14px;background:var(--e-bg);color:var(--e-ink);border-radius:20px;font-size:12px;font-weight:700;text-decoration:none">Ansehen →</a>
     </div>
   </div>
 
   <!-- Portfolio page -->
   <div id="page-portfolio" class="page">
     <div style="font-size:28px;font-weight:800;letter-spacing:-.02em;margin-bottom:4px">Portfolio</div>
-    <div style="font-size:14px;color:#aaa;margin-bottom:16px">Überschneidungen & Gewichtung</div>
+    <div style="font-size:14px;color:var(--e-mut);margin-bottom:16px">Überschneidungen & Gewichtung</div>
     <div id="pf-content"></div>
   </div>
 
   <!-- Charts page -->
   <div id="page-charts" class="page">
     <div style="font-size:28px;font-weight:800;letter-spacing:-.02em;margin-bottom:4px">Charts</div>
-    <div id="chart-sub" style="font-size:14px;color:#aaa;margin-bottom:16px">Top ETFs im Überblick</div>
+    <div id="chart-sub" style="font-size:14px;color:var(--e-mut);margin-bottom:16px">Top ETFs im Überblick</div>
     <div id="chart-content"></div>
   </div>
 
   <!-- Vergleich page -->
   <div id="page-vergleich" class="page">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
-      <div><div style="font-size:28px;font-weight:800;letter-spacing:-.02em">Vergleich</div><div id="vg-sub" style="font-size:14px;color:#aaa">0 ETFs</div></div>
-      <button onclick="clearCmp()" style="padding:7px 16px;border-radius:20px;border:1.5px solid #e8e8e8;background:#fff;color:#aaa;font-size:13px;font-weight:600">Leeren</button>
+      <div><div style="font-size:28px;font-weight:800;letter-spacing:-.02em">Vergleich</div><div id="vg-sub" style="font-size:14px;color:var(--e-mut)">0 ETFs</div></div>
+      <button onclick="clearCmp()" style="padding:7px 16px;border-radius:20px;border:1.5px solid var(--e-edge);background:var(--e-bg);color:var(--e-mut);font-size:13px;font-weight:600">Leeren</button>
     </div>
     <div id="vg-content"></div>
   </div>
@@ -154,10 +156,10 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
   <!-- Rechner page -->
   <div id="page-rechner" class="page">
     <div style="font-size:28px;font-weight:800;letter-spacing:-.02em;margin-bottom:4px">Rentenrechner</div>
-    <div style="font-size:14px;color:#aaa;margin-bottom:20px">Inkl. Altersvorsorgedepot 2027</div>
+    <div style="font-size:14px;color:var(--e-mut);margin-bottom:20px">Inkl. Altersvorsorgedepot 2027</div>
     <div id="rc-result" class="dark"></div>
     <div id="rc-sliders" class="grey"></div>
-    <div id="rc-bonus" style="background:#f0faf0;border-radius:16px;padding:16px;margin-bottom:16px"></div>
+    <div id="rc-bonus" style="background:var(--e-gr);border-radius:16px;padding:16px;margin-bottom:16px"></div>
   </div>
 
   <!-- Detail overlay -->
@@ -265,13 +267,13 @@ const ETF=[
 const CATS=["Alle","Global","USA","Europa","Asien","Emerging Markets","Dividende","Themen","Anleihen","Rohstoffe","ESG"];
 const BRANDS=["Alle","iShares","Vanguard","Xtrackers","Invesco","VanEck","Global X","Amundi","SPDR","L&G","WisdomTree","HANetf","21Shares","Fidelity","JPMorgan"];
 const GRPS=["Alle","Broad Market","Factor","Small Cap","Dividende","KI & Robotik","Halbleiter","Cybersecurity","Clean Energy","Defense","Biotech","Wasser","Digitalisierung","Elektromobilität","Longevity","Rohstoffe","Anleihen","ESG","FinTech","Sektoren","Länder","Immobilien","Uran & Kernenergie","Krypto","Luxusgüter","Infrastruktur","Gaming"];
-const GC={"Broad Market":"#1a1a1a","Factor":"#4f46e5","Small Cap":"#7c3aed","Dividende":"#101318","KI & Robotik":"#6366f1","Halbleiter":"#f59e0b","Cybersecurity":"#ef4444","Clean Energy":"#10b981","Defense":"#64748b","Biotech":"#ec4899","Wasser":"#0284c7","Digitalisierung":"#06b6d4","Elektromobilität":"#0ea5e9","Longevity":"#14b8a6","Rohstoffe":"#d97706","Anleihen":"#78716c","ESG":"#22c55e","FinTech":"#8b5cf6","Sektoren":"#84cc16","Länder":"#e11d48","Immobilien":"#a855f7","Uran & Kernenergie":"#f97316","Krypto":"#eab308","Luxusgüter":"#db2777","Infrastruktur":"#0891b2","Gaming":"#8b5cf6"};
+const GC={"Broad Market":"#808080","Factor":"#4f46e5","Small Cap":"#7c3aed","Dividende":"#6b8e23","KI & Robotik":"#6366f1","Halbleiter":"#f59e0b","Cybersecurity":"#ef4444","Clean Energy":"#10b981","Defense":"#64748b","Biotech":"#ec4899","Wasser":"#0284c7","Digitalisierung":"#06b6d4","Elektromobilität":"#0ea5e9","Longevity":"#14b8a6","Rohstoffe":"#d97706","Anleihen":"#78716c","ESG":"#22c55e","FinTech":"#8b5cf6","Sektoren":"#84cc16","Länder":"#e11d48","Immobilien":"#a855f7","Uran & Kernenergie":"#f97316","Krypto":"#eab308","Luxusgüter":"#db2777","Infrastruktur":"#0891b2","Gaming":"#8b5cf6"};
 const PL={ytd:"YTD",y1:"1J",y3:"3J",y5:"5J",y10:"10J"};
 const PLF={ytd:"YTD 2026",y1:"1 Jahr",y3:"3 Jahre",y5:"5 Jahre",y10:"10 Jahre"};
 
 function pf(v){return v==null?"–":(v>0?"+":"")+v+"%";}
-function pc(v){return v==null?"#aaa":v>0?"#101318":"#e00";}
-function gc(g){return GC[g]||"#1a1a1a";}
+function pc(v){return v==null?"var(--e-mut)":v>0?"var(--e-ink)":"var(--e-neg)";}
+function gc(g){return GC[g]||"#808080";}
 function eu(n){return n.toLocaleString("de-DE")+" €";}
 function h(tag,attrs,children){
   const el=document.createElement(tag);
@@ -311,7 +313,7 @@ function renderTabs(){
     const on=S.tab===t.id;
     const btn=h("button",{
       class:"tab",
-      style:{color:on?"#1a1a1a":"#ccc"},
+      style:{color:on?"var(--e-ink)":"var(--e-mut)"},
       onclick:()=>goTab(t.id)
     },[
       h("span",{style:{fontSize:"20px",opacity:on?1:.45}},t.ic),
@@ -372,7 +374,7 @@ function renderFilters(){
     }
     if(badge){
       if(f.val!=="Alle"){
-        badge.innerHTML=`<span style="background:#1a1a1a;color:#fff;font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;margin-left:6px">${f.val}</span>`;
+        badge.innerHTML=`<span style="background:var(--e-ink);color:var(--e-bg);font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;margin-left:6px">${f.val}</span>`;
       }else{
         badge.innerHTML="";
       }
@@ -403,7 +405,7 @@ function renderSbar(){
       }
     },l+(on?(S.dir?"↓":"↑"):"") ));
   });
-  el.appendChild(h("span",{id:"ecnt",style:{marginLeft:"auto",fontSize:"12px",color:"#ccc"}},""));
+  el.appendChild(h("span",{id:"ecnt",style:{marginLeft:"auto",fontSize:"12px",color:"var(--e-mut)"}},""));
 }
 
 // ETF LIST
@@ -434,30 +436,30 @@ function renderList(){
   wrap.innerHTML="";
   const list=h("div",{class:"elist"});
   if(!d.length){
-    list.appendChild(h("div",{style:{padding:"32px",textAlign:"center",color:"#ccc",fontSize:"14px"}},"Keine ETFs gefunden"));
+    list.appendChild(h("div",{style:{padding:"32px",textAlign:"center",color:"var(--e-mut)",fontSize:"14px"}},"Keine ETFs gefunden"));
   }else{
     d.forEach(etf=>{
       const col=gc(etf.grp);
       const row=h("div",{class:"erow",onclick:()=>openDetail(etf)});
       // Icon
-      row.appendChild(h("div",{class:"eic",style:{background:col+"20",color:col}},etf.tk));
+      row.appendChild(h("div",{class:"eic",style:{background:col+"33",color:"var(--e-ink)"}},etf.tk));
       // Info
       const info=h("div",{style:{flex:"1",minWidth:"0"}});
       info.appendChild(h("div",{style:{fontSize:"14px",fontWeight:"600",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}},etf.name));
-      info.appendChild(h("div",{style:{fontSize:"11px",color:"#bbb",marginTop:"1px"}},etf.brand+" · "+etf.grp));
+      info.appendChild(h("div",{style:{fontSize:"11px",color:"var(--e-mut)",marginTop:"1px"}},etf.brand+" · "+etf.grp));
       row.appendChild(info);
       // Right value
       const rv=h("div",{style:{textAlign:"right",flexShrink:"0",marginLeft:"12px"}});
       if(S.sort==="ter"){
-        rv.appendChild(h("div",{style:{fontSize:"16px",fontWeight:"700",color:"#1a1a1a"}},etf.ter.toFixed(2)+"%"));
-        rv.appendChild(h("div",{style:{fontSize:"10px",color:"#ccc"}},"TER"));
+        rv.appendChild(h("div",{style:{fontSize:"16px",fontWeight:"700",color:"var(--e-ink)"}},etf.ter.toFixed(2)+"%"));
+        rv.appendChild(h("div",{style:{fontSize:"10px",color:"var(--e-mut)"}},"TER"));
       }else if(S.sort==="div"){
-        rv.appendChild(h("div",{style:{fontSize:"16px",fontWeight:"700",color:etf.div>0?"#101318":"#aaa"}},etf.div>0?etf.div+"%":"–"));
-        rv.appendChild(h("div",{style:{fontSize:"10px",color:"#ccc"}},"Div."));
+        rv.appendChild(h("div",{style:{fontSize:"16px",fontWeight:"700",color:etf.div>0?"var(--e-ink)":"var(--e-mut)"}},etf.div>0?etf.div+"%":"–"));
+        rv.appendChild(h("div",{style:{fontSize:"10px",color:"var(--e-mut)"}},"Div."));
       }else{
         const pv=S.per==="ytd"?etf.ytd:etf.p[S.per];
         rv.appendChild(h("div",{style:{fontSize:"16px",fontWeight:"700",color:pc(pv)}},pf(pv)));
-        rv.appendChild(h("div",{style:{fontSize:"10px",color:"#ccc"}},PL[S.per]));
+        rv.appendChild(h("div",{style:{fontSize:"10px",color:"var(--e-mut)"}},PL[S.per]));
       }
       row.appendChild(rv);
       list.appendChild(row);
@@ -475,31 +477,31 @@ function openDetail(etf){
     const v=per==="ytd"?etf.ytd:etf.p[per];
     det.innerHTML=`
       <div class="dtop">
-        <button onclick="closeDetail()" style="font-size:24px;border:none;background:none;cursor:pointer;margin-right:12px;color:#1a1a1a">←</button>
+        <button onclick="closeDetail()" style="font-size:24px;border:none;background:none;cursor:pointer;margin-right:12px;color:var(--e-ink)">←</button>
         <div style="flex:1;min-width:0">
-          <div style="font-size:11px;font-weight:700;color:#bbb;letter-spacing:.06em">${etf.brand} · ${etf.tk}</div>
+          <div style="font-size:11px;font-weight:700;color:var(--e-mut);letter-spacing:.06em">${etf.brand} · ${etf.tk}</div>
           <div style="font-size:15px;font-weight:700;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${etf.name}</div>
         </div>
-        <button id="cmpbtn" onclick="toggleCmp(${etf.id})" style="padding:8px 14px;border-radius:20px;border:1.5px solid;border-color:${S.cmp.includes(etf.id)?"#1a1a1a":"#e8e8e8"};background:${S.cmp.includes(etf.id)?"#1a1a1a":"#fff"};color:${S.cmp.includes(etf.id)?"#fff":"#555"};font-size:12px;font-weight:600;cursor:pointer;flex-shrink:0;margin-left:8px">${S.cmp.includes(etf.id)?"✓ Verglichen":"+ Vergleich"}</button>
+        <button id="cmpbtn" onclick="toggleCmp(${etf.id})" style="padding:8px 14px;border-radius:20px;border:1.5px solid;border-color:${S.cmp.includes(etf.id)?"var(--e-ink)":"var(--e-edge)"};background:${S.cmp.includes(etf.id)?"var(--e-ink)":"var(--e-bg)"};color:${S.cmp.includes(etf.id)?"var(--e-bg)":"var(--e-mut)"};font-size:12px;font-weight:600;cursor:pointer;flex-shrink:0;margin-left:8px">${S.cmp.includes(etf.id)?"✓ Verglichen":"+ Vergleich"}</button>
       </div>
       <div style="padding:24px 20px 40px">
         <div style="font-size:50px;font-weight:800;color:${pc(v)};letter-spacing:-.03em;line-height:1">${pf(v)}</div>
-        <div style="font-size:13px;color:#bbb;margin-top:4px;margin-bottom:16px">${PLF[per]}${["y3","y5","y10"].includes(per)?" · Gesamtrendite":""}</div>
-        <div style="display:flex;background:#f2f2f2;border-radius:12px;padding:3px;gap:2px;margin-bottom:24px">
-          ${Object.entries(PL).map(([k,l])=>`<button onclick="setDetPer('${k}',${etf.id})" style="flex:1;padding:8px 0;border-radius:9px;border:none;font-size:13px;cursor:pointer;background:${per===k?"#fff":"transparent"};color:${per===k?"#1a1a1a":"#aaa"};font-weight:${per===k?700:400}">${l}</button>`).join("")}
+        <div style="font-size:13px;color:var(--e-mut);margin-top:4px;margin-bottom:16px">${PLF[per]}${["y3","y5","y10"].includes(per)?" · Gesamtrendite":""}</div>
+        <div style="display:flex;background:var(--e-card);border-radius:12px;padding:3px;gap:2px;margin-bottom:24px">
+          ${Object.entries(PL).map(([k,l])=>`<button onclick="setDetPer('${k}',${etf.id})" style="flex:1;padding:8px 0;border-radius:9px;border:none;font-size:13px;cursor:pointer;background:${per===k?"var(--e-card-on)":"transparent"};color:${per===k?"var(--e-ink)":"var(--e-mut)"};font-weight:${per===k?700:400}">${l}</button>`).join("")}
         </div>
-        <div style="display:grid;grid-template-columns:repeat(5,1fr);background:#f8f8f8;border-radius:14px;padding:14px 0;margin-bottom:24px">
-          ${Object.entries(PL).map(([k,l])=>{const val=k==="ytd"?etf.ytd:etf.p[k];return`<div style="text-align:center;border-right:${k!=="y10"?"1px solid #efefef":"none"}"><div style="font-size:10px;color:#bbb;font-weight:600;margin-bottom:4px">${l}</div><div style="font-size:13px;font-weight:700;color:${pc(val)}">${pf(val)}</div></div>`;}).join("")}
+        <div style="display:grid;grid-template-columns:repeat(5,1fr);background:var(--e-card);border-radius:14px;padding:14px 0;margin-bottom:24px">
+          ${Object.entries(PL).map(([k,l])=>{const val=k==="ytd"?etf.ytd:etf.p[k];return`<div style="text-align:center;border-right:${k!=="y10"?"1px solid var(--e-line)":"none"}"><div style="font-size:10px;color:var(--e-mut);font-weight:600;margin-bottom:4px">${l}</div><div style="font-size:13px;font-weight:700;color:${pc(val)}">${pf(val)}</div></div>`;}).join("")}
         </div>
-        <div style="font-size:12px;font-weight:700;color:#bbb;letter-spacing:.06em;margin-bottom:12px">KENNZAHLEN</div>
-        <div style="background:#f8f8f8;border-radius:16px;padding:4px 16px;margin-bottom:24px">
-          ${[["TER",etf.ter.toFixed(2)+"%"],["Dividende",etf.div+"%"],["Ausschüttung",etf.dt],["Volumen",etf.aum],["Kategorie",etf.cat],["Anbieter",etf.brand]].map(([l,v])=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #f0f0f0"><span style="font-size:14px;color:#888">${l}</span><span style="font-size:14px;font-weight:600">${v}</span></div>`).join("")}
+        <div style="font-size:12px;font-weight:700;color:var(--e-mut);letter-spacing:.06em;margin-bottom:12px">KENNZAHLEN</div>
+        <div style="background:var(--e-card);border-radius:16px;padding:4px 16px;margin-bottom:24px">
+          ${[["TER",etf.ter.toFixed(2)+"%"],["Dividende",etf.div+"%"],["Ausschüttung",etf.dt],["Volumen",etf.aum],["Kategorie",etf.cat],["Anbieter",etf.brand]].map(([l,v])=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--e-line)"><span style="font-size:14px;color:var(--e-mut)">${l}</span><span style="font-size:14px;font-weight:600">${v}</span></div>`).join("")}
         </div>
-        <div style="font-size:12px;font-weight:700;color:#bbb;letter-spacing:.06em;margin-bottom:12px">TOP POSITIONEN</div>
-        <div style="background:#f8f8f8;border-radius:16px;padding:4px 16px">
-          ${etf.h.filter(h=>h[0]).map(([n,p],i)=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:${i<9?"1px solid #f0f0f0":"none"}"><span style="font-size:14px">${n}</span><div style="display:flex;align-items:center;gap:10px"><div style="width:56px;height:3px;background:#e0e0e0;border-radius:3px"><div style="width:${Math.min(parseFloat(p)*8,100)}%;height:100%;background:${col};border-radius:3px"></div></div><span style="font-size:14px;font-weight:600;min-width:36px;text-align:right">${p}</span></div></div>`).join("")}
+        <div style="font-size:12px;font-weight:700;color:var(--e-mut);letter-spacing:.06em;margin-bottom:12px">TOP POSITIONEN</div>
+        <div style="background:var(--e-card);border-radius:16px;padding:4px 16px">
+          ${etf.h.filter(h=>h[0]).map(([n,p],i)=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:${i<9?"1px solid var(--e-line)":"none"}"><span style="font-size:14px">${n}</span><div style="display:flex;align-items:center;gap:10px"><div style="width:56px;height:3px;background:var(--e-track);border-radius:3px"><div style="width:${Math.min(parseFloat(p)*8,100)}%;height:100%;background:${col};border-radius:3px"></div></div><span style="font-size:14px;font-weight:600;min-width:36px;text-align:right">${p}</span></div></div>`).join("")}
         </div>
-        <div style="margin-top:10px;font-size:11px;color:#ccc;text-align:center">Kein Anlagerating</div>
+        <div style="margin-top:10px;font-size:11px;color:var(--e-mut);text-align:center">Kein Anlagerating</div>
       </div>`;
     det.classList.add("open");
   }
@@ -515,9 +517,9 @@ function toggleCmp(id){
   // Re-render detail if open
   const btn=q("#cmpbtn");
   if(btn){
-    btn.style.borderColor=S.cmp.includes(id)?"#1a1a1a":"#e8e8e8";
-    btn.style.background=S.cmp.includes(id)?"#1a1a1a":"#fff";
-    btn.style.color=S.cmp.includes(id)?"#fff":"#555";
+    btn.style.borderColor=S.cmp.includes(id)?"var(--e-ink)":"var(--e-edge)";
+    btn.style.background=S.cmp.includes(id)?"var(--e-ink)":"var(--e-bg)";
+    btn.style.color=S.cmp.includes(id)?"var(--e-bg)":"var(--e-mut)";
     btn.textContent=S.cmp.includes(id)?"✓ Verglichen":"+ Vergleich";
   }
 }
@@ -529,7 +531,7 @@ function renderVergleich(){
   const sel=ETF.filter(e=>S.cmp.includes(e.id));
   const wrap=q("#vg-content");
   if(!sel.length){
-    wrap.innerHTML=`<div style="text-align:center;padding:48px 0"><div style="font-size:48px;margin-bottom:16px">⚖️</div><div style="font-size:16px;font-weight:700;margin-bottom:8px">ETF-Vergleich</div><div style="font-size:14px;color:#aaa;line-height:1.7">Öffne einen ETF und tippe<br/>auf "+ Vergleich" (max. 4)</div></div>`;
+    wrap.innerHTML=`<div style="text-align:center;padding:48px 0"><div style="font-size:48px;margin-bottom:16px">⚖️</div><div style="font-size:16px;font-weight:700;margin-bottom:8px">ETF-Vergleich</div><div style="font-size:14px;color:var(--e-mut);line-height:1.7">Öffne einen ETF und tippe<br/>auf "+ Vergleich" (max. 4)</div></div>`;
     return;
   }
   const rows=[
@@ -543,10 +545,10 @@ function renderVergleich(){
   ];
   let html=`<div style="display:flex;gap:8px;margin-bottom:16px;overflow-x:auto">`;
   sel.forEach(e=>{
-    html+=`<div style="flex-shrink:0;background:#f5f5f5;border-radius:14px;padding:10px 14px;min-width:110px;position:relative">
-      <button onclick="S.cmp.splice(S.cmp.indexOf(${e.id}),1);renderTabs();renderVergleich();" style="position:absolute;top:6px;right:8px;border:none;background:none;cursor:pointer;font-size:14px;color:#ccc">✕</button>
+    html+=`<div style="flex-shrink:0;background:var(--e-card);border-radius:14px;padding:10px 14px;min-width:110px;position:relative">
+      <button onclick="S.cmp.splice(S.cmp.indexOf(${e.id}),1);renderTabs();renderVergleich();" style="position:absolute;top:6px;right:8px;border:none;background:none;cursor:pointer;font-size:14px;color:var(--e-mut)">✕</button>
       <div style="font-size:12px;font-weight:800;margin-bottom:2px">${e.tk}</div>
-      <div style="font-size:10px;color:#aaa;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:90px">${e.name}</div>
+      <div style="font-size:10px;color:var(--e-mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:90px">${e.name}</div>
     </div>`;
   });
   html+="</div>";
@@ -554,15 +556,15 @@ function renderVergleich(){
     const vals=sel.map(e=>row.g(e));
     const nums=vals.filter(v=>typeof v==="number"&&v!=null);
     const best=nums.length?(row.b==="max"?Math.max(...nums):row.b==="min"?Math.min(...nums):null):null;
-    html+=`<div style="margin-bottom:12px"><div style="font-size:11px;font-weight:700;color:#bbb;letter-spacing:.06em;margin-bottom:8px">${row.l.toUpperCase()}</div>`;
+    html+=`<div style="margin-bottom:12px"><div style="font-size:11px;font-weight:700;color:var(--e-mut);letter-spacing:.06em;margin-bottom:8px">${row.l.toUpperCase()}</div>`;
     html+=`<div style="display:grid;grid-template-columns:repeat(${sel.length},1fr);gap:8px">`;
     sel.forEach(e=>{
       const v=row.g(e);
       const isBest=best!=null&&v===best&&v!=null;
       const disp=row.f?(row.f.length===2?row.f(v,e):row.f(v)):pf(v);
-      html+=`<div style="background:${isBest?"#1a1a1a":"#f5f5f5"};border-radius:12px;padding:12px;text-align:center">
-        <div style="font-size:15px;font-weight:800;color:${isBest?"#fff":row.ren?pc(v):"#1a1a1a"};line-height:1">${disp}</div>
-        ${isBest?'<div style="font-size:9px;color:#555;margin-top:4px;font-weight:700">BEST</div>':""}
+      html+=`<div style="background:${isBest?"#c8f531":"var(--e-card)"};border-radius:12px;padding:12px;text-align:center">
+        <div style="font-size:15px;font-weight:800;color:${isBest?"#0b0b0b":row.ren?pc(v):"var(--e-ink)"};line-height:1">${disp}</div>
+        ${isBest?'<div style="font-size:9px;color:#0b0b0b;margin-top:4px;font-weight:700">BEST</div>':""}
       </div>`;
     });
     html+="</div></div>";
@@ -582,30 +584,30 @@ function renderCharts(){
   const short=n=>n.replace(/iShares |UCITS ETF|UCITS |Xtrackers |Vanguard |Amundi |Invesco |Global X |VanEck |SPDR |L&G |WisdomTree /g,"").trim().slice(0,22);
   let html=`<div style="display:flex;gap:6px;margin-bottom:12px;overflow-x:auto;padding-bottom:4px">`;
   Object.entries(PL).forEach(([k,l])=>{
-    html+=`<button onclick="S.cp='${k}';renderCharts();" style="padding:6px 14px;border-radius:20px;border:1.5px solid;border-color:${S.cp===k?"#1a1a1a":"#e8e8e8"};background:${S.cp===k?"#1a1a1a":"#fff"};color:${S.cp===k?"#fff":"#666"};font-size:12px;font-weight:600;cursor:pointer;flex-shrink:0">${l}</button>`;
+    html+=`<button onclick="S.cp='${k}';renderCharts();" style="padding:6px 14px;border-radius:20px;border:1.5px solid;border-color:${S.cp===k?"var(--e-ink)":"var(--e-edge)"};background:${S.cp===k?"var(--e-ink)":"var(--e-bg)"};color:${S.cp===k?"var(--e-bg)":"var(--e-mut)"};font-size:12px;font-weight:600;cursor:pointer;flex-shrink:0">${l}</button>`;
   });
   html+="</div>";
-  if(["y3","y5","y10"].includes(p))html+=`<div style="font-size:11px;color:#bbb;margin-bottom:8px">Gesamtrendite ${PL[p]}</div>`;
+  if(["y3","y5","y10"].includes(p))html+=`<div style="font-size:11px;color:var(--e-mut);margin-bottom:8px">Gesamtrendite ${PL[p]}</div>`;
   data.forEach(d=>{
     const w=Math.abs(d.v)/maxAbs*100;
     const pos=d.v>=0;
     html+=`<div class="bar-container">
       <div class="bar-label">${short(d.name)}</div>
       <div class="bar-track">
-        ${pos?`<div class="bar-fill" style="width:${w}%;background:#1a1a1a"><span style="font-size:11px;font-weight:700;color:#fff;white-space:nowrap">${pf(d.v)}</span></div>`:`<span style="font-size:11px;font-weight:700;color:#e00;padding-left:8px">${pf(d.v)}</span>`}
+        ${pos?`<div class="bar-fill" style="width:${w}%;background:var(--e-ink)"><span style="font-size:11px;font-weight:700;color:var(--e-bg);white-space:nowrap">${pf(d.v)}</span></div>`:`<span style="font-size:11px;font-weight:700;color:var(--e-neg);padding-left:8px">${pf(d.v)}</span>`}
       </div>
     </div>`;
   });
-  html+=`<div style="font-size:12px;font-weight:700;color:#bbb;letter-spacing:.06em;margin:16px 0 12px">RANGLISTE ${PL[p]}</div>`;
-  html+=`<div style="background:#f8f8f8;border-radius:16px;padding:0 16px">`;
+  html+=`<div style="font-size:12px;font-weight:700;color:var(--e-mut);letter-spacing:.06em;margin:16px 0 12px">RANGLISTE ${PL[p]}</div>`;
+  html+=`<div style="background:var(--e-card);border-radius:16px;padding:0 16px">`;
   data.forEach((d,i)=>{
-    html+=`<div style="display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:${i<data.length-1?"1px solid #f0f0f0":"none"}">
-      <span style="font-size:13px;font-weight:700;color:#ccc;min-width:24px">#${i+1}</span>
+    html+=`<div style="display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:${i<data.length-1?"1px solid var(--e-line)":"none"}">
+      <span style="font-size:13px;font-weight:700;color:var(--e-mut);min-width:24px">#${i+1}</span>
       <div style="flex:1;min-width:0">
-        <div style="font-size:11px;font-weight:700;color:#aaa">${d.tk}</div>
+        <div style="font-size:11px;font-weight:700;color:var(--e-mut)">${d.tk}</div>
         <div style="font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${d.name}</div>
       </div>
-      <span style="font-size:16px;font-weight:800;color:${d.v>0?"#101318":"#e00"};flex-shrink:0">${pf(d.v)}</span>
+      <span style="font-size:16px;font-weight:800;color:${d.v>0?"var(--e-ink)":"var(--e-neg)"};flex-shrink:0">${pf(d.v)}</span>
     </div>`;
   });
   html+="</div>";
@@ -640,25 +642,25 @@ function renderPortfolio(){
   const qv=(q("#pf-q")||{value:""}).value||"";
   const res=ETF.filter(e=>!picks.find(p=>p.id===e.id)&&(e.name.toLowerCase().includes(qv.toLowerCase())||e.tk.toLowerCase().includes(qv.toLowerCase()))).slice(0,8);
   let html=`
-    <button onclick="q('#pf-search').style.display=q('#pf-search').style.display==='none'?'block':'none'" style="width:100%;padding:14px;background:#f5f5f5;border:none;border-radius:14px;font-size:15px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:16px"><span style="font-size:20px">+</span> ETF hinzufügen</button>
-    <div id="pf-search" style="display:none;background:#f8f8f8;border-radius:16px;padding:12px;margin-bottom:16px">
-      <input id="pf-q" class="inp" placeholder="ETF suchen..." oninput="renderPortfolio()" style="margin-bottom:8px;background:#fff">
+    <button onclick="q('#pf-search').style.display=q('#pf-search').style.display==='none'?'block':'none'" style="width:100%;padding:14px;background:var(--e-card);border:none;border-radius:14px;font-size:15px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:16px"><span style="font-size:20px">+</span> ETF hinzufügen</button>
+    <div id="pf-search" style="display:none;background:var(--e-card);border-radius:16px;padding:12px;margin-bottom:16px">
+      <input id="pf-q" class="inp" placeholder="ETF suchen..." oninput="renderPortfolio()" style="margin-bottom:8px;background:var(--e-card-on)">
       <div id="pf-res">
-        ${res.map(e=>`<div onclick="pfAdd(${e.id})" style="display:flex;align-items:center;gap:12px;padding:11px 14px;background:#fff;border-radius:10px;cursor:pointer;margin-bottom:6px">
-          <div style="width:36px;height:36px;border-radius:10px;background:${gc(e.grp)}20;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:8px;font-weight:800;color:${gc(e.grp)}">${e.tk}</div>
-          <div><div style="font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:220px">${e.name}</div><div style="font-size:11px;color:#bbb">${e.brand} · ${e.grp}</div></div>
+        ${res.map(e=>`<div onclick="pfAdd(${e.id})" style="display:flex;align-items:center;gap:12px;padding:11px 14px;background:var(--e-card-on);border-radius:10px;cursor:pointer;margin-bottom:6px">
+          <div style="width:36px;height:36px;border-radius:10px;background:${gc(e.grp)}33;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:8px;font-weight:800;color:var(--e-ink)">${e.tk}</div>
+          <div><div style="font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:220px">${e.name}</div><div style="font-size:11px;color:var(--e-mut)">${e.brand} · ${e.grp}</div></div>
         </div>`).join("")}
-        ${!res.length?'<div style="text-align:center;padding:12px;font-size:13px;color:#ccc">Nichts gefunden</div>':""}
+        ${!res.length?'<div style="text-align:center;padding:12px;font-size:13px;color:var(--e-mut)">Nichts gefunden</div>':""}
       </div>
-      <button onclick="q('#pf-search').style.display='none'" style="width:100%;margin-top:8px;padding:10px;background:none;border:1.5px solid #e8e8e8;border-radius:10px;font-size:13px;color:#aaa;cursor:pointer">Abbrechen</button>
+      <button onclick="q('#pf-search').style.display='none'" style="width:100%;margin-top:8px;padding:10px;background:none;border:1.5px solid var(--e-edge);border-radius:10px;font-size:13px;color:var(--e-mut);cursor:pointer">Abbrechen</button>
     </div>`;
   if(!picks.length){
-    html+=`<div style="text-align:center;padding:48px 0;color:#ccc"><div style="font-size:52px;margin-bottom:12px">📦</div><div style="font-size:16px;font-weight:700;color:#bbb;margin-bottom:6px">Noch leer</div><div style="font-size:14px;line-height:1.6">Füge ETFs hinzu und sieh welche<br/>Aktien mehrfach enthalten sind</div></div>`;
+    html+=`<div style="text-align:center;padding:48px 0;color:var(--e-mut)"><div style="font-size:52px;margin-bottom:12px">📦</div><div style="font-size:16px;font-weight:700;color:var(--e-mut);margin-bottom:6px">Noch leer</div><div style="font-size:14px;line-height:1.6">Füge ETFs hinzu und sieh welche<br/>Aktien mehrfach enthalten sind</div></div>`;
   }else{
-    html+=`<div style="background:#f8f8f8;border-radius:16px;padding:16px;margin-bottom:16px">
+    html+=`<div style="background:var(--e-card);border-radius:16px;padding:16px;margin-bottom:16px">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
         <div style="font-size:13px;font-weight:700">Gewichtung</div>
-        <div style="font-size:13px;font-weight:700;color:${total===100?"#101318":total>100?"#ef4444":"#f59e0b"}">${total}% ${total===100?"✓":""}</div>
+        <div style="font-size:13px;font-weight:700;color:${total===100?"var(--e-ink)":total>100?"var(--e-neg)":"var(--e-warn)"}">${total}% ${total===100?"✓":""}</div>
       </div>`;
     picks.forEach(etf=>{
       const w=wts[etf.id]||0;
@@ -667,35 +669,35 @@ function renderPortfolio(){
           <div style="display:flex;align-items:center;gap:8px">
             <div style="width:10px;height:10px;border-radius:3px;background:${gc(etf.grp)}"></div>
             <span style="font-size:13px;font-weight:700">${etf.tk}</span>
-            <span style="font-size:11px;color:#bbb;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:150px">${etf.name}</span>
+            <span style="font-size:11px;color:var(--e-mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:150px">${etf.name}</span>
           </div>
           <div style="display:flex;align-items:center;gap:8px">
             <span style="font-size:15px;font-weight:800;min-width:38px;text-align:right">${w}%</span>
-            <button onclick="pfRemove(${etf.id})" style="border:none;background:none;cursor:pointer;font-size:18px;color:#ddd">✕</button>
+            <button onclick="pfRemove(${etf.id})" style="border:none;background:none;cursor:pointer;font-size:18px;color:var(--e-mut)">✕</button>
           </div>
         </div>
         <input type="range" min="0" max="100" step="5" value="${w}" oninput="pfSetW(${etf.id},this.value)" style="width:100%">
       </div>`;
     });
-    html+=`<button onclick="pfEqual()" style="width:100%;padding:10px;background:#fff;border:1.5px solid #e8e8e8;border-radius:10px;font-size:12px;font-weight:600;color:#666;cursor:pointer">Gleichmäßig verteilen</button></div>`;
+    html+=`<button onclick="pfEqual()" style="width:100%;padding:10px;background:var(--e-card-on);border:1.5px solid var(--e-edge);border-radius:10px;font-size:12px;font-weight:600;color:var(--e-mut);cursor:pointer">Gleichmäßig verteilen</button></div>`;
     if(total>0){
-      html+=`<div style="background:#1a1a1a;border-radius:16px;padding:16px;margin-bottom:16px">
-        <div style="font-size:11px;font-weight:700;color:#555;letter-spacing:.06em;margin-bottom:12px">PORTFOLIO PERFORMANCE</div>
+      html+=`<div style="background:var(--e-card);border-radius:16px;padding:16px;margin-bottom:16px">
+        <div style="font-size:11px;font-weight:700;color:var(--e-mut);letter-spacing:.06em;margin-bottom:12px">PORTFOLIO PERFORMANCE</div>
         <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:4px">
-          ${Object.entries(PL).map(([k,l])=>`<div style="text-align:center"><div style="font-size:10px;color:#555;margin-bottom:4px">${l}</div><div style="font-size:15px;font-weight:800;color:${perf[k]==null?"#333":perf[k]>0?"#4ade80":"#f87171"}">${perf[k]==null?"–":(perf[k]>0?"+":"")+perf[k]+"%"}</div></div>`).join("")}
+          ${Object.entries(PL).map(([k,l])=>`<div style="text-align:center"><div style="font-size:10px;color:var(--e-mut);margin-bottom:4px">${l}</div><div style="font-size:15px;font-weight:800;color:${perf[k]==null?"var(--e-mut)":perf[k]>0?"var(--e-up)":"var(--e-neg)"}">${perf[k]==null?"–":(perf[k]>0?"+":"")+perf[k]+"%"}</div></div>`).join("")}
         </div></div>`;
     }
     if(agg.length&&total>0){
-      html+=`<div style="background:#f8f8f8;border-radius:16px;padding:16px">
-        <div style="font-size:12px;font-weight:700;color:#bbb;letter-spacing:.06em;margin-bottom:4px">POSITIONEN IM PORTFOLIO</div>
-        <div style="font-size:11px;color:#ccc;margin-bottom:14px">Aggregiert · Überschneidungen sichtbar</div>`;
+      html+=`<div style="background:var(--e-card);border-radius:16px;padding:16px">
+        <div style="font-size:12px;font-weight:700;color:var(--e-mut);letter-spacing:.06em;margin-bottom:4px">POSITIONEN IM PORTFOLIO</div>
+        <div style="font-size:11px;color:var(--e-mut);margin-bottom:14px">Aggregiert · Überschneidungen sichtbar</div>`;
       agg.forEach(([name,val],i)=>{
         html+=`<div style="margin-bottom:12px">
           <div style="display:flex;justify-content:space-between;margin-bottom:4px">
             <span style="font-size:13px;font-weight:${i<5?700:400}">${i===0?"🔴 ":i===1?"🟠 ":i===2?"🟡 ":""}${name}</span>
             <span style="font-size:13px;font-weight:700">${val.toFixed(2)}%</span>
           </div>
-          <div style="background:#e0e0e0;border-radius:3px;height:4px"><div style="width:${Math.round(val/agg[0][1]*100)}%;height:100%;background:${i===0?"#ef4444":i===1?"#f59e0b":i===2?"#3b82f6":"#1a1a1a"};border-radius:3px"></div></div>
+          <div style="background:var(--e-track);border-radius:3px;height:4px"><div style="width:${Math.round(val/agg[0][1]*100)}%;height:100%;background:${i===0?"#ef4444":i===1?"#f59e0b":i===2?"#3b82f6":"var(--e-ink)"};border-radius:3px"></div></div>
         </div>`;
       });
       html+="</div>";
@@ -711,11 +713,11 @@ function renderRechner(){
   for(let i=0;i<rc.j;i++){k=(k+rc.s*12+rc.z)*(1+eff);k0=(k0+rc.s*12)*(1+eff);}
   const res={k:Math.round(k),mo:Math.round(k/(rc.rj*12)),ein:Math.round(rc.s*12*rc.j),gew:Math.round(k-rc.s*12*rc.j-rc.z*rc.j),k0:Math.round(k0),vt:Math.round(k-k0)};
   q("#rc-result").innerHTML=`
-    <div style="font-size:11px;font-weight:600;color:#555;letter-spacing:.06em;margin-bottom:4px">ENDKAPITAL</div>
-    <div style="font-size:44px;font-weight:800;color:#fff;letter-spacing:-.03em;line-height:1;margin-bottom:2px">${eu(res.k)}</div>
-    <div style="font-size:13px;color:#555;margin-bottom:20px">nach ${rc.j} Jahren · eff. ${(rc.r-rc.te).toFixed(2)}% p.a.</div>
-    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;padding-top:16px;border-top:1px solid #2a2a2a">
-      ${[["Rente/Mo.",eu(res.mo)],["Einzahlungen",eu(res.ein)],["Kursgewinne",eu(res.gew)]].map(([l,v])=>`<div><div style="font-size:10px;color:#555;margin-bottom:3px">${l}</div><div style="font-size:13px;font-weight:700;color:#fff">${v}</div></div>`).join("")}
+    <div style="font-size:11px;font-weight:600;color:var(--e-mut);letter-spacing:.06em;margin-bottom:4px">ENDKAPITAL</div>
+    <div style="font-size:44px;font-weight:800;color:var(--e-ink);letter-spacing:-.03em;line-height:1;margin-bottom:2px">${eu(res.k)}</div>
+    <div style="font-size:13px;color:var(--e-mut);margin-bottom:20px">nach ${rc.j} Jahren · eff. ${(rc.r-rc.te).toFixed(2)}% p.a.</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;padding-top:16px;border-top:1px solid var(--e-line)">
+      ${[["Rente/Mo.",eu(res.mo)],["Einzahlungen",eu(res.ein)],["Kursgewinne",eu(res.gew)]].map(([l,v])=>`<div><div style="font-size:10px;color:var(--e-mut);margin-bottom:3px">${l}</div><div style="font-size:13px;font-weight:700;color:var(--e-ink)">${v}</div></div>`).join("")}
     </div>`;
   const sls=[
     {k:"s",l:"Sparrate / Monat",min:25,max:1500,step:25,u:" €",h:"Faustregel: 10–15 % des Nettoeinkommens"},
@@ -729,20 +731,20 @@ function renderRechner(){
     const v=rc[sl.k],d=typeof v==="number"&&v%1!==0?v.toFixed(2):v;
     return`<div style="margin-bottom:20px">
       <div style="display:flex;justify-content:space-between;margin-bottom:8px">
-        <span style="font-size:14px;color:#aaa">${sl.l}</span>
+        <span style="font-size:14px;color:var(--e-mut)">${sl.l}</span>
         <span style="font-size:17px;font-weight:700">${d}${sl.u}</span>
       </div>
       <input type="range" min="${sl.min}" max="${sl.max}" step="${sl.step}" value="${v}" oninput="S.rc['${sl.k}']=parseFloat(this.value);renderRechner()">
-      ${sl.h?`<div style="font-size:11px;color:#ccc;margin-top:4px">${sl.h}</div>`:""}
+      ${sl.h?`<div style="font-size:11px;color:var(--e-mut);margin-top:4px">${sl.h}</div>`:""}
     </div>`;
   }).join("");
   q("#rc-bonus").innerHTML=`
-    <div style="font-size:12px;font-weight:700;color:#101318;letter-spacing:.04em;margin-bottom:10px">VORTEIL STAATSZULAGE 2027</div>
-    <div style="display:flex;justify-content:space-between;margin-bottom:8px"><span style="font-size:14px;color:#666">Ohne Förderung</span><span style="font-size:16px;font-weight:700;color:#aaa">${eu(res.k0)}</span></div>
-    <div style="display:flex;justify-content:space-between;margin-bottom:12px"><span style="font-size:14px;color:#666">Mit Förderung</span><span style="font-size:16px;font-weight:700;color:#101318">${eu(res.k)}</span></div>
-    <div style="background:#d1fae5;border-radius:10px;padding:10px 14px;display:flex;justify-content:space-between">
-      <span style="font-size:13px;font-weight:600;color:#101318">Vorteil</span>
-      <span style="font-size:18px;font-weight:800;color:#101318">+${eu(res.vt)}</span>
+    <div style="font-size:12px;font-weight:700;color:var(--e-ink);letter-spacing:.04em;margin-bottom:10px">VORTEIL STAATSZULAGE 2027</div>
+    <div style="display:flex;justify-content:space-between;margin-bottom:8px"><span style="font-size:14px;color:var(--e-mut)">Ohne Förderung</span><span style="font-size:16px;font-weight:700;color:var(--e-mut)">${eu(res.k0)}</span></div>
+    <div style="display:flex;justify-content:space-between;margin-bottom:12px"><span style="font-size:14px;color:var(--e-mut)">Mit Förderung</span><span style="font-size:16px;font-weight:700;color:var(--e-ink)">${eu(res.k)}</span></div>
+    <div style="background:var(--e-gr2);border-radius:10px;padding:10px 14px;display:flex;justify-content:space-between">
+      <span style="font-size:13px;font-weight:600;color:var(--e-ink)">Vorteil</span>
+      <span style="font-size:18px;font-weight:800;color:var(--e-ink)">+${eu(res.vt)}</span>
     </div>`;
 }
 

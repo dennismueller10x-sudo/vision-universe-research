@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex">
+<script>(function(){var w="dark";try{var v=localStorage.getItem("vu-discover-theme-v1");if(v==="dark"||v==="light")w=v;}catch(e){}var h=document.documentElement;h.setAttribute("data-theme",w);h.setAttribute("data-theme-mode",w);var t=document.querySelector('meta[name="theme-color"]');if(t)t.setAttribute("content",w==="dark"?"#08080a":"#ffffff");})();</script>
 <title>Offline — Vision Universe®</title>
 <style>
-:root{--bg:#ffffff;--fg:#0b0b0d;--muted:#5b5b66;--line:#e4e4ea}
-@media (prefers-color-scheme:dark){:root{--bg:#08080a;--fg:#f4f4f6;--muted:#a0a0ab;--line:#26262c}}
+:root{color-scheme:light;--bg:#fff;--fg:#000;--muted:#6e6e6e;--line:#e9e9e9}
+:root[data-theme=dark]{color-scheme:dark;--bg:#000;--fg:#fff;--muted:#9b9b9b;--line:#262626}
 html,body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
 main{max-width:32rem;margin:0 auto;padding:18vh 16px 32px}
 h1{font-size:1.5rem;margin:0 0 .5rem}
@@ -16,7 +17,7 @@ p{color:var(--muted);margin:0 0 1.5rem}
 button{font:inherit;padding:.6rem 1.1rem;border-radius:999px;border:1px solid var(--line);background:var(--fg);color:var(--bg);cursor:pointer}
 </style>
 <link rel="stylesheet" href="/assets/site-navigation.css"></head>
-<body><vu-navigation></vu-navigation><script src="/assets/site-navigation.js"></script>
+<body><vu-navigation theme-switch></vu-navigation><script>document.querySelector("vu-navigation").setAttribute("theme",document.documentElement.getAttribute("data-theme")||"dark");</script><script src="/assets/site-navigation.js"></script>
 <main>
 <h1>Keine Verbindung</h1>
 <p>Vision Universe zeigt Kurse und Kennzahlen nur mit aktuellem Stand. Ohne Internetverbindung kann die Seite nicht geladen werden.</p>
