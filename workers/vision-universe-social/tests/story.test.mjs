@@ -23,6 +23,7 @@ const bild = (n) => jpegBytes({ width: 1080, height: 1920, fuellung: n });
 /** Nur die Graph API; Story-Bilder beantwortet der Worker selbst aus dem Speicher. */
 function welt(options = {}) {
   const aufrufe = [];
+  const gescheitert = new Set();
   let n = 0;
   const fetchImpl = async (rawUrl, init = {}) => {
     const url = new URL(rawUrl);
@@ -40,9 +41,18 @@ function welt(options = {}) {
       }
       return json({ id: "story_container_" + n });
     }
-    if (pfad.startsWith("story_container_")) return json({ status_code: "FINISHED", status: "FINISHED" });
+    if (pfad.startsWith("story_container_")) {
+      const st = gescheitert.has(pfad) ? options.statusNachFehler : "FINISHED";
+      return json({ status_code: st, status: st });
+    }
     if (pfad === `${IG}/media_publish` && methode === "POST") {
       const c = (body.match(/creation_id=([^&]+)/) || url.search.match(/creation_id=([^&]+)/) || [])[1] || "x";
+      /* Meta antwortet mit Fehler (einmal, oder bei jedem Versuch). */
+      if (options.publishFehlerBei && c === "story_container_" + options.publishFehlerBei
+        && (options.publishFehlerImmer || !gescheitert.has(c))) {
+        gescheitert.add(c);
+        return json({ error: { message: "An unknown error occurred", code: 1, is_transient: true } }, 500);
+      }
       return json({ id: "story_media_" + String(c).split("_").pop() });
     }
     if (pfad.startsWith("story_media_")) {
@@ -340,4 +350,44 @@ test("S16 · posted: nur veroeffentlichte Storys, mit Titel und Quelle", async (
   const p = (await liste()).posted;
   assert.deepEqual(p.map((x) => [x.titel, x.quelle]), [["News 1", "https://www.visionuniverse.de/news/artikel-1/"],
     ["News 2", "https://www.visionuniverse.de/news/artikel-2/"]]);
+});
+
+test("S17 · Meta meldet Fehler, das Bild steht aber schon (Container PUBLISHED): kein zweiter Versand, Story gilt als veroeffentlicht", async () => {
+  const { env, g } = await aufbau({ publishFehlerBei: 3, statusNachFehler: "PUBLISHED" });
+  const { prep } = await vorbereitet(env);
+  const r = await chat(env, { candidateId: prep.candidateId, contentHash: prep.contentHash });
+  const e = await r.json();
+  assert.equal(e.published, true, JSON.stringify(e));
+  assert.equal(freigaben(g).length, 3, "Bild 3 wird nicht ein zweites Mal gesendet");
+  const c = await readClaim(env, INHALT);
+  assert.equal(c.state, "PUBLISHED");
+  assert.equal(c.storyFrames.length, 3);
+});
+
+test("S18 · Meta meldet Fehler, Container noch FINISHED: genau ein zweiter Versuch", async () => {
+  const { env, g } = await aufbau({ publishFehlerBei: 2, statusNachFehler: "FINISHED" });
+  const { prep } = await vorbereitet(env);
+  const r = await chat(env, { candidateId: prep.candidateId, contentHash: prep.contentHash });
+  const e = await r.json();
+  assert.equal(e.published, true, JSON.stringify(e));
+  assert.equal(freigaben(g).length, 4);
+});
+
+test("S19 · Scheitert auch der zweite Versuch, bleibt es unklar und es wird nicht weiter gesendet", async () => {
+  const { env, g } = await aufbau({ publishFehlerBei: 2, statusNachFehler: "FINISHED", publishFehlerImmer: true });
+  const { prep } = await vorbereitet(env);
+  const r = await chat(env, { candidateId: prep.candidateId, contentHash: prep.contentHash });
+  const e = await r.json();
+  assert.equal(e.published, false);
+  assert.equal(e.error, "PUBLISH_UNCERTAIN");
+  assert.equal(freigaben(g).length, 3, "Bild 1, Bild 2 zweimal, Bild 3 nie");
+});
+
+test("S20 · Container in unbekanntem Zustand: kein zweiter Versuch, PUBLISH_UNCERTAIN", async () => {
+  const { env, g } = await aufbau({ publishFehlerBei: 1, statusNachFehler: "IN_PROGRESS" });
+  const { prep } = await vorbereitet(env);
+  const r = await chat(env, { candidateId: prep.candidateId, contentHash: prep.contentHash });
+  const e = await r.json();
+  assert.equal(e.error, "PUBLISH_UNCERTAIN");
+  assert.equal(freigaben(g).length, 1);
 });
