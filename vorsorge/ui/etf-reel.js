@@ -187,38 +187,8 @@
 
   /* ----------------------------------------------------- Szenen (Player) */
   function a(delay, cls) { return ' class="vr-a' + (cls ? " " + cls : "") + '" style="--d:' + delay + 's"'; }
-  function line(p, w, h) {
-    var n = p.length, k = Math.max(1, Math.ceil(n / 140)), pts = [], min = Infinity, max = -Infinity, i;
-    for (i = 0; i < n; i += k) pts.push([i, p[i]]); if (pts[pts.length - 1][0] !== n - 1) pts.push([n - 1, p[n - 1]]);
-    pts.forEach(function (q) { min = Math.min(min, q[1]); max = Math.max(max, q[1]); });
-    var X = function (i) { return (i / (n - 1) * w).toFixed(1); }, Y = function (v) { return (h - 8 - (v - min) / (max - min || 1) * (h - 16)).toFixed(1); };
-    return { d: pts.map(function (q, j) { return (j ? "L" : "M") + X(q[0]) + " " + Y(q[1]); }).join(""), X: X, Y: Y };
-  }
+  /* Zeitreise, Jahr für Jahr und Sparplan zeichnet der gemeinsame Player (aktie/reel.js), hier nur die ETF-Szenen. */
   var RENDER = {
-    weg: function (s) {
-      var W = s.w, L = line(W.punkte, 320, 170), up = W.ende >= W.start, t = W.tief;
-      var dot = t ? '<circle class="er-dot" cx="' + L.X(t.i) + '" cy="' + L.Y(W.punkte[t.i]) + '" r="6"/>' : "";
-      return "<div" + a(0, "vr-kick vr-acc") + ">Die Zeitreise · seit " + esc(monat(W.von)) + "</div>" +
-        '<p class="vr-a vr-big" style="--d:.1s;font-size:31px">Aus 10.000 € wurden <span class="vr-acc">' + esc(eur(W.ende)) + "</span></p>" +
-        '<svg class="er-line" viewBox="0 0 320 170" preserveAspectRatio="none" role="img" aria-label="' + esc("Wert von 10.000 Euro von " + monat(W.von) + " bis " + monat(W.bis)) + '"><path class="er-area" d="' + L.d + 'L320 170L0 170Z"/><path class="er-stroke" pathLength="1" d="' + L.d + '"/>' + dot + "</svg>" +
-        '<div class="vr-axis"><span>' + esc(monat(W.von)) + "</span><span>" + esc(monat(W.bis)) + "</span></div>" +
-        '<div class="vr-a vr-row2" style="--d:1.6s"><div><div class="vr-num" style="font-size:38px">' + (up ? "+" : "−") + esc(pct(Math.abs((W.ende / W.start - 1) * 100), 0)) + '</div><div class="vr-sub">in ' + esc(num((W.bis - W.von) / (365.25 * 864e5), 1)) + " Jahren</div></div>" +
-        (t ? '<div class="er-tief"><b>' + esc(pct(t.pct, 0)) + "</b><span>tiefster Punkt, " + esc(monat(t.wann)) + "</span></div>" : "") + "</div>" +
-        (t ? '<p class="vr-a vr-sm" style="--d:2s">' + (t.monate ? "Nach " + t.monate + " Monaten war das alte Hoch wieder erreicht." : "Das alte Hoch ist seitdem noch nicht wieder erreicht.") + "</p>" : "") +
-        (s.ohneAus ? '<p class="vr-xs">Kursverlauf ohne Ausschüttungen.</p>' : "");
-    },
-    jahre: function (s) {
-      var max = Math.max.apply(null, s.rows.map(function (x) { return Math.abs(x.r); })) || 1;
-      return "<div" + a(0, "vr-kick") + ">Jahr für Jahr</div>" +
-        '<p class="vr-a vr-big" style="--d:.1s;font-size:31px">In ' + s.plus + " von " + s.n + " Jahren im Plus</p>" +
-        '<div class="er-jahre" role="img" aria-label="' + esc("Wertentwicklung je Kalenderjahr") + '">' + s.rows.map(function (x, i) {
-          var h = Math.max(3, Math.round(Math.abs(x.r) / max * 100));
-          return '<div class="' + (x.r < 0 ? "is-neg" : "") + '"><span class="er-j-up">' + (x.r >= 0 ? '<i style="height:' + h + "%;animation-delay:" + (0.25 + i * 0.07) + 's"></i>' : "") + '</span><span class="er-j-dn">' + (x.r < 0 ? '<i style="height:' + h + "%;animation-delay:" + (0.25 + i * 0.07) + 's"></i>' : "") + "</span><small>" + String(x.y).slice(2) + (s.lauf && i === s.rows.length - 1 ? "*" : "") + "</small></div>";
-        }).join("") + "</div>" +
-        '<div class="vr-a vr-row2" style="--d:1.3s"><div><div class="vr-num" style="font-size:30px">+' + esc(pct(s.best.r, 0)) + '</div><div class="vr-sub">bestes Jahr, ' + s.best.y + "</div></div>" +
-        '<div style="text-align:right"><div class="vr-num" style="font-size:30px">' + (s.worst.r < 0 ? "−" : "+") + esc(pct(Math.abs(s.worst.r), 0)) + '</div><div class="vr-sub">schwächstes Jahr, ' + s.worst.y + "</div></div></div>" +
-        (s.lauf ? '<p class="vr-xs">* laufendes Jahr bis heute.</p>' : "");
-    },
     kosten: function (s) {
       var e = s.t * 100, max = Math.max(s.t, s.median || 0) || 1, row = function (label, v, me, d) {
         return '<div class="vr-a" style="--d:' + d + 's"><div class="vr-keep"><span>' + esc(label) + '</span><b class="vr-num">' + esc(eur(v * 100)) + '</b></div><div class="vr-meter' + (me ? "" : " is-dim") + '"><i style="width:' + Math.max(3, Math.round(v / max * 100)) + "%;animation-delay:" + (d + 0.2) + 's"></i></div></div>';
@@ -236,15 +206,6 @@
         (s.anteil != null ? '<p class="vr-a vr-sm" style="--d:.9s">' + s.anteil + " % der " + esc(s.kl) + "-ETFs haben dieselbe Klasse.</p>" : "") +
         '<p class="vr-a vr-sm" style="--d:1.1s">Fürs Altersvorsorgedepot sind nach heutigem Gesetzentwurf Klassen bis 5 zugelassen' + (s.s <= 5 ? ", dieser ETF liegt darin." : ", dieser ETF liegt darüber.") + "</p>" +
         (s.est ? '<p class="vr-xs">Klasse aus der Kursschwankung berechnet; im Basisinformationsblatt steht keine.</p>' : "");
-    },
-    sparplan: function (s) {
-      var p = s.sp, gew = p.wert - p.ein, max = Math.max(p.wert, p.ein);
-      return "<div" + a(0, "vr-kick") + ">Der Sparplan</div>" +
-        '<p class="vr-a vr-big" style="--d:.1s;font-size:30px">100 € jeden Monat seit ' + esc(monat(p.ab)) + "</p>" +
-        '<div class="er-saeulen">' +
-        '<div class="vr-a" style="--d:.4s"><i class="er-s er-s-ein" style="height:' + Math.round(p.ein / max * 100) + '%"></i><b class="vr-num">' + esc(eur(p.ein)) + "</b><span>eingezahlt</span></div>" +
-        '<div class="vr-a" style="--d:.8s"><i class="er-s er-s-wert" style="height:' + Math.round(p.wert / max * 100) + '%"></i><b class="vr-num">' + esc(eur(p.wert)) + "</b><span>heute wert</span></div></div>" +
-        '<div class="vr-a vr-tile" style="--d:1.3s"><div class="vr-row2"><b style="font-size:17px">' + (gew >= 0 ? "Gewinn" : "Verlust") + '</b><b class="vr-num" style="font-size:26px">' + (gew >= 0 ? "+" : "−") + esc(eur(Math.abs(gew))) + '</b></div><p class="vr-sm" style="margin-top:4px">' + p.monate + " Raten zu je 100 €, gekauft jeweils zum ersten Kurs des Monats, ohne Kaufkosten und Steuern.</p></div>";
     },
     hundert: function (s) {
       var max = s.rows[0].eur || 1;
