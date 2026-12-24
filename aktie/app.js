@@ -312,7 +312,18 @@
      Das Unternehmens-Reel (aktie/reel.js, Owner 06.12.2026): Szenen aus der Aktiendatei, vertieft durch die recherchierte
      Inhaltsdatei aktie/reel-content/<T>.json, wenn es sie gibt (Verzeichnis: reel-content/index.json). */
   var R = root.VUReel;
-  function reelOf(st) { return R && st && st.src && st.src.detail ? R.compose(st.src.detail, st.reelContent || null) : null; }
+  function reelOf(st) { return R && st && st.src && st.src.detail ? R.compose(st.src.detail, st.reelContent || null, null, st.reelKurse || null) : null; }
+  /* Kurs-Szenen im Reel (Owner 24.12.2026): Wochenschlüsse seit Beginn (discover-series-long) und die jüngeren Tagesschlüsse
+     dahinter, wie der Max-Bereich des Kurscharts; Europa: die Euro-Reihe der Seite. Fehlt die Reihe, bleibt das Reel ohne sie. */
+  function loadReelKurse(st) {
+    if (st.eu) return Promise.resolve(st.eu.points && st.eu.points.length > 1 ? { points: st.eu.points, cur: "€" } : null);
+    if (!S.data.loadSeries) return Promise.resolve(null);
+    return Promise.all([S.data.loadSeries(st.ticker, true), S.data.loadSeries(st.ticker)]).then(function (r) {
+      var lp = r[0] || [], daily = r[1] || [], last = lp.length ? lp[lp.length - 1][0] : "";
+      var pts = lp.concat(daily.filter(function (p) { return p[0] > last; }));
+      return pts.length > 1 ? { points: pts, cur: "$" } : null;
+    }, function () { return null; });
+  }
   function reelTeaser() {
     var st = state, slot = doc.getElementById("ak-reel-slot"), reel = reelOf(st);
     if (!slot) return;
@@ -352,9 +363,10 @@
     if (!R) { st.reelReady = true; return; }
     /* Europa: eigene Ablage reel-content/europa/<Kürzel>.json (Erzeuger products/aktie/producer/reel-europa.mjs), sonst gleich. */
     var dir = st.eu ? "/aktie/reel-content/europa/" : "/aktie/reel-content/";
+    var kursP = loadReelKurse(st);
     S.data.getJSON(dir + "index.json").then(function (ix) {
       return ix && ix.tickers && ix.tickers[st.ticker] ? S.data.getJSON(dir + encodeURIComponent(st.ticker) + ".json") : null;
-    }).then(function (c) {
+    }).then(function (c) { return kursP.then(function (k) { st.reelKurse = k; return c; }); }).then(function (c) {
       if (state !== st) return;
       st.reelContent = c && !R.validateContent(c).length && c.ticker === st.ticker && (!st.eu || !c.securityId || c.securityId === st.eu.securityId) ? c : null;
       st.reelReady = true; if (st.mode === "analyse") fillAnalyse(); else { reelTeaser(); refreshModules(); } openPending();
