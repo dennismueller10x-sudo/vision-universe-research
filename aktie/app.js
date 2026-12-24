@@ -662,6 +662,8 @@
     root.VUAktieEuropa.load(raw).then(function (res) {
       if (state !== st) return;
       if (!res) { st.pending = null; blank("Keine Daten zu " + raw, "Für dieses Kürzel liegt keine Aktie vor."); return; }
+      /* Nicht freigegeben (manifest.publication.blocked): Name und Grund wie in der Europa-Liste, kein Kurs, kein Chart. */
+      if (res.blocked) { st.pending = null; blank(res.blocked.name, res.blocked.message + " " + res.blocked.reason); return; }
       st.ticker = res.ticker; st.eu = res; st.src = res.src; st.view = res.view; st.daily = res.points.length > 1 ? res.points.slice(-253) : null; st.settled = true;
       if (root.history && root.history.replaceState && raw !== res.ticker) root.history.replaceState(root.history.state, "", root.location.pathname + root.location.search + "#/" + res.ticker + (mod ? "/" + mod : ""));
       fill();
