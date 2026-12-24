@@ -161,8 +161,8 @@ test("RL-9 eine Firma, ein Inhalt: Aktiengattungen derselben Firma (gleiche CIK)
   assert.deepEqual(ab.map((g) => g.haupt + "→" + g.abweichend.join(",")), [], "node products/aktie/producer/reel-klassen.mjs --sync");
 });
 
-test("RL-10 Faktenprüfung: Beträge, Datenstand, Geldquellen-Anteile und Margen-Schätzfrage gegen die SEC-Zahlen", async () => {
-  const { pruefe, zahlen, pruefeTicker } = await import("../producer/reel-fakten.mjs");
+test("RL-10 Faktenprüfung: Beträge, Datenstand, Geldquellen-Anteile und Margen-Schätzfrage gegen die SEC-Zahlen (feste Bündel)", async () => {
+  const { pruefe, zahlen } = await import("../producer/reel-fakten.mjs");
   assert.deepEqual(zahlen("193,7 Mrd. $ und 1.234 Mio. $").map((z) => z.v), [193.7e9, 1234e6]);
   const b = { units: { revenue: "USD", gross_profit: "USD" },
     annual: { revenue: [[2025, "FY", "2025-12-31", 1000e6, "2026-02-20", "a", 0]], gross_profit: [[2025, "FY", "2025-12-31", 400e6, "2026-02-20", "a", 0]] },
@@ -183,8 +183,10 @@ test("RL-10 Faktenprüfung: Beträge, Datenstand, Geldquellen-Anteile und Margen
   const b3 = { ...b, annual: { ...b.annual, assets: [[2026, "FY", "2026-12-31", 9e9, "2027-02-20", "e", 0]] },
     quarterly: { revenue: [...b.quarterly.revenue, [2027, "Q1", "2027-03-31", 210e6, "2027-05-01", "f", 0]] } };
   assert.deepEqual(pruefe({ ...c, stand: "2027-04-01", datenstand: "2026-12-31" }, b3).fehler, []);
-  const alle = readdirSync(DIR).filter((f) => f.endsWith(".json") && f !== "index.json").map((f) => pruefeTicker(f.slice(0, -5))).filter((r) => r.fehler.length);
-  assert.deepEqual(alle.map((r) => r.ticker + ": " + r.fehler.join("; ")), []);
+  /* Der Bestand (jede Datei unter aktie/reel-content gegen die committeten SEC-Bündel) ist ein Querschnitt über erzeugte Daten:
+     ein nachgereichter 10-Q im SEC-Lauf machte ihn rot und damit jeden fremden PR (AIAI, 23.12.2026, #3227). Dieselbe Prüfung,
+     unverändert, steht in core/tests/state/reel-fakten.test.mjs: streng auf main, im Zeitplan (Alarm-Issue) und in jedem PR,
+     der Reel-Inhalte, die Prüfung oder ihre Eingangsdaten berührt (scripts/ci/state-gate.mjs). */
 });
 
 test("RL-11 Aktualisierungs-Paket: Meldungen seit dem Datenstand, wesentliche markiert", async () => {

@@ -229,6 +229,10 @@ jobs:
     if: (inputs.zeitplan != '') || (github.event_name == 'workflow_dispatch' && !inputs.zeitplan)
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+      actions: read
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -244,7 +248,9 @@ jobs:
       - name: Zustandstests der Querverträge (streng)
         id: state
         continue-on-error: true
-        run: node scripts/ci/state-gate.mjs --strict
+        run: |
+          set -o pipefail
+          node scripts/ci/state-gate.mjs --strict | tee "$RUNNER_TEMP/state.txt"
       - name: Systemzustand der ausgelieferten Seite (streng)
         id: health
         continue-on-error: true
@@ -258,6 +264,17 @@ jobs:
         run: |
           node --max-old-space-size=4096 scripts/quality/chart-parity.mjs > "$RUNNER_TEMP/parity.txt"
           { echo '### Chart-Paritaet'; echo '```'; cat "$RUNNER_TEMP/parity.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      # Veraltete Daten loesen einen Alarm aus (CLAUDE.md): ein roter Zustandstest (z. B. Reel-Inhalt aelter als der juengste
+      # SEC-Bericht, core/tests/state/reel-fakten.test.mjs) wird ein Issue mit Label pipeline-alarm; ein gruener Lauf schliesst es.
+      - name: Alarm bei rotem Zustandstest (Issue)
+        if: always() && github.ref == 'refs/heads/main'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ALARM_SOURCE: zustandstests
+          ALARM_TITLE: Erzeugte Daten zweier Produkte passen nicht zueinander (Zustandstests)
+          ALARM_DETAIL_FILE: ${{ runner.temp }}/state.txt
+          RESULT_ZUSTAND: ${{ steps.state.outcome }}
+        run: node scripts/ci/pipeline-alarm.mjs
       - name: Ergebnis
         if: steps.dq.outcome == 'failure' || steps.state.outcome == 'failure' || steps.health.outcome == 'failure'
         run: |

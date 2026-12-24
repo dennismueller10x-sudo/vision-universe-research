@@ -659,7 +659,10 @@ Regeln für recherchierte Inhalte: Zahlen nur aus Bericht oder Mitteilung des Un
 und Abrufdatum, Wortwahl nach `docs/legal/WORTWAHL.md` (die Prüfung in `VUReel.validateContent` lehnt Empfehlungsworte ab).
 Eine ungültige Datei wird nicht gezeigt; die Seite fällt auf das automatische Reel zurück. Nach jeder Änderung:
 `node products/aktie/producer/build-reel-index.mjs` (Verzeichnis `aktie/reel-content/index.json`) und
-`node --test products/aktie/tests/reel.test.mjs`. Ablauf für neue Inhalte: Skill `reel-inhalte`.
+`node --test products/aktie/tests/reel.test.mjs core/tests/state/reel-fakten.test.mjs`. Ablauf für neue Inhalte: Skill `reel-inhalte`.
+Die Faktenprüfung des ganzen Bestands gegen die SEC-Zahlen ist ein Zustandstest (24.12.2026, nach AIAI): Kommt ein Bericht mit dem
+SEC-Lauf nach, blockiert er nur PRs, die Reel-Inhalte oder ihre Eingänge berühren; im Zeitplan (Core-CI, Job `live`) öffnet er ein
+Issue `pipeline-alarm`, bis die Datei mit dem Skill nachgezogen ist.
 
 Produktbereich `/reels/` (Owner 07.12.2026, Modul `reels`, Menü „Entdecken“): Musterbeispiele Amazon, Tesla, NVIDIA, Apple,
 Kürzelsuche und Zähler aus `index.json`; abgespielt wird immer auf der Aktienseite. Die Startseite zeigt Amazon und Tesla
