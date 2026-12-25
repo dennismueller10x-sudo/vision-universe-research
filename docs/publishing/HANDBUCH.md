@@ -650,7 +650,7 @@ Kürzel mit Börsensuffix wie in Insights und der Watchlist (`SAP.DE`, `AIR.PA`)
 SEC-Werkzeuge (`reel-queue --veraltet`, `reel-check`, `reel-fakten`, `reel-klassen`) die Dateien nicht als „ohne Aktie“ aufräumen.
 Europa-Dateien sind so vollständig wie US-Dateien (Owner 21.12.2026: Europa wie eine neu aufgenommene US-Aktie, ohne Sonderregeln):
 `geschaeft`, `segmente`, `burggraben` und `zuletzt` sind Pflicht; liegen nur Neunmonatszahlen vor, kommen die Sparten aus dem letzten
-vollen Geschäftsjahr. Beträge in der Berichtswährung (`segmente.einheit` „Mrd. €“/„Mio. €“, bei Dollar-Berichtern wie QIAGEN „Mrd. $“),
+vollen Geschäftsjahr. Beträge in der Berichtswährung (`segmente.einheit` „Mrd. €“/„Mio. €“, bei Dollar-Berichtern wie QIAGEN „Mrd. $“, sonst £, CHF, SEK, DKK, NOK; fehlende Sparten oder Ereignisse nur mit Grund in `ohneFelder`, bewusst ausgelassene Aktien in `reel-ausgelassen-europa.json`),
 Prüfung gegen die Fiscal.ai-Zahlen der Europa-Aktiendatei (`node products/aktie/producer/reel-europa.mjs --check`, Sparten-Summe ±2 %
 wie US; Banken, Versicherer und Sparten vor Konsolidierung nennen den Grund in `segmente.ohneSummenabgleich`), Warteschlange `--plan` (DAX, dann MDAX, TecDAX, SDAX, EURO STOXX 50, je Gruppe
 nach Börsenwert), Aktualität `--veraltet` (neues Geschäftsjahr, Quartal seit 60 Tagen, älter als 4 Monate; läuft in

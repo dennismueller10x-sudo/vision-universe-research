@@ -1,0 +1,78 @@
+{
+ "schema": "vu-reel-content-1",
+ "ticker": "BESI.AS",
+ "securityId": "ref_BESI_AS_XAMS",
+ "stand": "2026-12-25",
+ "datenstand": "2026-09-30",
+ "hook": "Bei hochpräziser Chip-Montage hatte Besi 2024 *82 %* Marktanteil.",
+ "satz": "Niederländischer Maschinenbauer: baut Anlagen, mit denen Chipfirmen ihre Chips platzieren, verbinden und verpacken, auch für KI-Anwendungen.",
+ "karte": "Maschinen, die Chips montieren",
+ "bausteine": [
+  {"icon": "chip", "name": "Chip-Montage"},
+  {"icon": "box", "name": "Verpacken"},
+  {"icon": "gear", "name": "Service"}
+ ],
+ "segmente": {
+  "gj": 2025,
+  "einheit": "Mio. €",
+  "items": [
+   {"name": "Die Attach", "icon": "chip", "umsatz": 474, "text": "Maschinen, die Chips auf Träger oder Wafer setzen: rund 80 % von 591,3 Mio. € Umsatz 2025."},
+   {"name": "Packaging", "icon": "box", "umsatz": 99, "text": "Anlagen, die Chips eingießen, trennen und in Form bringen: rund 17 % des Umsatzes."},
+   {"name": "Plating", "icon": "drop", "umsatz": 18, "text": "Beschichtungsanlagen, etwa für Zinn, Kupfer und Edelmetalle: rund 3 % des Umsatzes."}
+  ]
+ },
+ "geschaeft": {
+  "schritte": [
+   {"icon": "factory", "titel": "Wer zahlt", "text": "Chiphersteller, Auftragsfertiger und Montagebetriebe, etwa TSMC, Intel oder Amkor."},
+   {"icon": "gear", "titel": "Wofür", "text": "Montage-, Verpackungs- und Beschichtungsanlagen samt Ersatzteilen und Service."},
+   {"icon": "loop", "titel": "Wie das Geld fließt", "text": "Vor allem Verkauf von Maschinen; 2025 kamen 15 % aus Ersatzteilen und Service."}
+  ],
+  "beleg": [0]
+ },
+ "burggraben": {
+  "fall": "klar",
+  "arten": ["wechselkosten"],
+  "satz": "Chipfirmen bleiben laut Besi oft beim eingebauten Anbieter. Besis Die-Attach-Anteil (ohne TC- und Drahtbonden) stieg laut TechInsights von 37 % (2020) auf 50 % (2024).",
+  "vergleich": [
+   {"name": "ASMPT", "text": "Laut Bits&Chips (2024) mehr als doppelt so groß wie Besi und ebenfalls mit Maschinen für Hybrid Bonding am Markt."},
+   {"name": "Hanmi", "text": "Stark beim Thermo-Compression-Bonding, vor allem für HBM-Speicher."},
+   {"name": "Kulicke & Soffa", "text": "Kommt vom Drahtbonden und Die Bonding und baut in neuere Verbindungstechnik aus."}
+  ],
+  "beleg": [0, 4, 5]
+ },
+ "zuletzt": [
+  {"datum": "2026-10-27", "art": "sonstiges", "text": "Applied Materials hat laut eigener Mitteilung seinen Anteil an Besi auf rund 20 % erhöht.", "beleg": [3]},
+  {"datum": "2026-10-22", "art": "ergebnis", "text": "3. Quartal 2026: Umsatz 283,4 Mio. €, Gewinn 107,2 Mio. €, Aufträge 342,6 Mio. €.", "beleg": [1]},
+  {"datum": "2026-07-23", "art": "ergebnis", "text": "2. Quartal 2026: Umsatz 249,9 Mio. €, plus 69 % zum Vorjahresquartal.", "beleg": [2]}
+ ],
+ "schaetzfrage": {
+  "frage": "Wie viel Prozent vom Umsatz blieben Besi 2025 als Bruttogewinn?",
+  "antwort": 63,
+  "einheit": "%",
+  "text": "Die Bruttomarge lag 2025 bei 63,3 %, nach 65,2 % im Jahr 2024."
+ },
+ "staerken": [
+  {"icon": "star", "titel": "Marktführer im Präzisen", "kurz": "82 % Anteil unter 7 Mikrometern.", "text": "Bei der Chip-Platzierung genauer als 7 Mikrometer hatte Besi 2024 laut TechInsights 82 % Marktanteil."},
+  {"icon": "pct", "titel": "Hohe Margen", "kurz": "65,2 % Bruttomarge im 3. Quartal.", "text": "Von 2021 bis 2025 lag die Bruttomarge zwischen rund 60 und 65 %, im 3. Quartal 2026 bei 65,2 %."},
+  {"icon": "chip", "titel": "Aufträge ziehen an", "kurz": "Plus 108 % bis September 2026.", "text": "Die Aufträge stiegen in den ersten neun Monaten 2026 auf 905,2 Mio. €, vor allem durch Hybrid Bonding, Photonik und Rechenzentren."}
+ ],
+ "risiken": [
+  {"icon": "loop", "titel": "Starke Schwankungen", "kurz": "Chipfirmen bestellen in Wellen.", "text": "Die Nachfrage hängt an den Investitionen der Chipindustrie, die stark schwanken; 2025 sank der Umsatz um 2,7 %."},
+  {"icon": "users", "titel": "Rivalen holen auf", "kurz": "ASMPT will beim Hybrid Bonding mithalten.", "text": "Beim Hybrid Bonding, das Chips direkt über Kupfer verbindet, meldete Rivale ASMPT laut Bits&Chips schon 2024 erste Aufträge."},
+  {"icon": "globe", "titel": "Abhängig von Asien", "kurz": "76 % des Umsatzes aus Asien.", "text": "2025 kamen rund 76 % des Umsatzes von Kunden in Asien; Zölle und Handelsstreit nennt Besi als Risiko."}
+ ],
+ "quiz": {
+  "frage": "Welcher Konzern hält laut Mitteilung rund 20 % an Besi?",
+  "optionen": ["Applied Materials", "ASML", "Intel"],
+  "richtig": 0,
+  "text": "Applied Materials gab am 26.10.2026 bekannt, seinen Anteil auf rund 20 % erhöht zu haben."
+ },
+ "belege": [
+  {"titel": "Besi: Annual Report 2025 (über Euronext)", "url": "https://live.euronext.com/sites/default/files/esg_document_files/2026-03/062133_Annual_Report_2025_2026-03-16_15%3A55.pdf", "abgerufen": "2026-12-25"},
+  {"titel": "Besi: Announces Q3-2026 Results (22.10.2026)", "url": "https://www.besi.com/investor-relations/press-releases/details/be-semiconductor-industries-nv-announces-q3-2026-results/", "abgerufen": "2026-12-25"},
+  {"titel": "Besi: Press Releases (Übersicht, u. a. Q2-26 vom 23.07.2026)", "url": "https://www.besi.com/investor-relations/press-releases/", "abgerufen": "2026-12-25"},
+  {"titel": "Besi: Applied Materials to Increase its Strategic Investment (27.10.2026)", "url": "https://www.besi.com/investor-relations/press-releases/details/applied-materials-to-increase-its-strategic-investment-in-be-semiconductor-industries/", "abgerufen": "2026-12-25"},
+  {"titel": "3D InCites (Yole): BESI at the center of the packaging power shift", "url": "https://www.3dincites.com/2026/03/besi-at-the-center-of-the-packaging-power-shift/", "abgerufen": "2026-12-25"},
+  {"titel": "Bits&Chips: Hybrid bonding market thrown wide open by ASMPT catch-up (18.03.2024, Anriss)", "url": "https://bits-chips.com/article/hybrid-bonding-market-has-been-thrown-wide-open-by-asmpt-catch-up/", "abgerufen": "2026-12-25"}
+ ]
+}

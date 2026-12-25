@@ -1,5 +1,5 @@
-/* Hell und Dunkel für www.visionuniverse.de (Owner 24.12.2026). Läuft im <head> vor dem ersten Bild: setzt die gemerkte Wahl
-   als <html data-theme>. Ohne Wahl bleibt das Attribut weg und die Seite ist hell (Owner 25.12.2026: Hell ist der Standard, Dunkel nur über den Schalter). Danach setzt das
+/* Hell und Dunkel für www.visionuniverse.de (Owner 24.12.2026). Die gemerkte Wahl setzt schon der Inline-Start im <head>
+   (THEME_BOOT in scripts/build.mjs, vor dem ersten Bild); dieses Skript kommt mit defer und setzt sie erneut als <html data-theme>. Ohne Wahl bleibt das Attribut weg und die Seite ist hell (Owner 25.12.2026: Hell ist der Standard, Dunkel nur über den Schalter). Danach setzt das
    Skript den Schalter ins Menü. Kein Cookie, kein Abruf: nur ein Eintrag im Speicher dieses Browsers. */
 (function () {
   var KEY = 'vu-theme-v1', root = document.documentElement;

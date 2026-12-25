@@ -1,0 +1,75 @@
+{
+ "schema": "vu-reel-content-1",
+ "ticker": "SCR.PA",
+ "securityId": "ref_SCR_PA_XPAR",
+ "stand": "2026-12-25",
+ "datenstand": "2026-09-30",
+ "hook": "2024 blieben SCOR nur 4 Mio. € Gewinn, 2025 dann *851 Mio. €*.",
+ "satz": "Französischer Rückversicherer: übernimmt Risiken von Versicherern, etwa bei Naturkatastrophen und in der Lebensversicherung, für Kunden in über 150 Ländern.",
+ "karte": "Versicherer der Versicherer",
+ "bausteine": [
+  {"icon": "shield", "name": "Sach & Unfall"},
+  {"icon": "heart", "name": "Leben"},
+  {"icon": "coin", "name": "Kapitalanlage"}
+ ],
+ "segmente": {
+  "gj": 2025,
+  "einheit": "Mrd. €",
+  "ohneSummenabgleich": "Versicherungsumsatz nach IFRS 17 vor Abzug der Rückversicherung, eine andere Abgrenzung als beim Konzernumsatz.",
+  "items": [
+   {"name": "Leben & Gesundheit", "icon": "heart", "umsatz": 8.08, "gewinn": 0.45, "text": "Absicherung von Personenrisiken, Langlebigkeit und Finanzlösungen: 8,1 Mrd. € Umsatz, 450 Mio. € Ergebnis."},
+   {"name": "Sach & Unfall", "icon": "shield", "umsatz": 7.30, "gewinn": 0.96, "text": "Sach- und Unfallrisiken, auch Spezialsparten: 7,3 Mrd. € Umsatz, 957 Mio. € Ergebnis."}
+  ]
+ },
+ "geschaeft": {
+  "schritte": [
+   {"icon": "building", "titel": "Wer zahlt", "text": "Vor allem Versicherer, die einen Teil ihrer Risiken an SCOR weitergeben."},
+   {"icon": "shield", "titel": "Wofür", "text": "Damit SCOR bei großen Schäden oder vielen Leistungsfällen mitzahlt."},
+   {"icon": "coin", "titel": "Wie das Geld fließt", "text": "Versicherer zahlen Beiträge; SCOR legt Geld an und erzielte damit 2025 835 Mio. € Ertrag."}
+  ],
+  "beleg": [0, 3]
+ },
+ "burggraben": {
+  "fall": "keiner",
+  "arten": [],
+  "satz": "Verträge werden regelmäßig neu vergeben, und SCOR beschreibt mehr Wettbewerb. Wie dünn es werden kann, zeigt 2024: nur 4 Mio. € Gewinn.",
+  "worauf": [
+   {"icon": "scale", "titel": "Preise bei der Erneuerung", "text": "Verträge werden regelmäßig neu verhandelt; in Sachversicherung wächst der Wettbewerb."},
+   {"icon": "bolt", "titel": "Große Schäden", "text": "Naturkatastrophen verschieben das Ergebnis: Im 3. Quartal 2026 lag ihre Quote bei 9,1 %."},
+   {"icon": "shield", "titel": "Genug Kapital", "text": "Die Solvenzquote lag Ende September 2026 bei 221 %, das Ziel ist über 200 %."}
+  ],
+  "beleg": [0, 1, 2]
+ },
+ "zuletzt": [
+  {"datum": "2026-10-30", "art": "ergebnis", "text": "3. Quartal 2026: 206 Mio. € Gewinn, Schaden-Kosten-Quote in Sach & Unfall 84,1 %.", "beleg": [1]},
+  {"datum": "2026-12-03", "art": "sonstiges", "text": "Neuer Plan bis 2029: Eigenkapitalrendite über 14 % als Ziel und 8 % mehr Dividende pro Jahr.", "beleg": [2]}
+ ],
+ "schaetzfrage": {
+  "frage": "Wie hoch war SCORs Schaden-Kosten-Quote in Sach & Unfall 2025, in Prozent?",
+  "antwort": 82.3,
+  "einheit": "%",
+  "text": "Von 100 € Nettoumsatz gingen rund 82 € für Schäden, Provisionen und zurechenbare Kosten drauf."
+ },
+ "staerken": [
+  {"icon": "shield", "titel": "Kapitalpolster", "kurz": "Solvenzquote 221 %.", "text": "Ende September 2026 lag die geschätzte Solvenzquote bei 221 %, über dem bisherigen Zielbereich von 185 bis 220 %."},
+  {"icon": "gear", "titel": "Kosten gesenkt", "kurz": "200 Mio. € dauerhaft gespart.", "text": "Bis zum 3. Quartal 2026 sparte SCOR dauerhaft 200 Mio. € Kosten, mehr als die geplanten 150 Mio. €."},
+  {"icon": "scale", "titel": "Zwei Standbeine", "kurz": "Leben und Sach fast gleich groß.", "text": "2025 kamen 8,1 Mrd. € aus Leben und Gesundheit und 7,3 Mrd. € aus Sach und Unfall; die Risiken sind sehr verschieden."}
+ ],
+ "risiken": [
+  {"icon": "bolt", "titel": "Naturkatastrophen", "kurz": "Schwere Ereignisse treffen direkt.", "text": "Im 3. Quartal 2026 belasteten unter anderem ein Erdbeben in Kolumbien und mehrere kleinere Ereignisse das Ergebnis."},
+  {"icon": "heart", "titel": "Annahmen bei Leben", "kurz": "2024 hoher Verlust in der Sparte.", "text": "Leben und Gesundheit hatte 2024 ein Versicherungsergebnis von minus 348 Mio. €; 2025 waren es plus 450 Mio. €."},
+  {"icon": "down", "titel": "Weicherer Markt", "kurz": "Mehr Wettbewerb um Verträge.", "text": "SCOR rechnet mit mehr Wettbewerb. Im 4. Quartal 2025 sank der Umsatz in Sach und Unfall, auch wegen mehr Konkurrenz im Sachgeschäft."}
+ ],
+ "quiz": {
+  "frage": "Welche Sparte brachte SCOR 2025 den größeren Umsatz?",
+  "optionen": ["Leben & Gesundheit", "Sach & Unfall", "Kapitalanlagen"],
+  "richtig": 0,
+  "text": "Leben und Gesundheit kam 2025 auf 8,1 Mrd. € Versicherungsumsatz, Sach und Unfall auf 7,3 Mrd. €."
+ },
+ "belege": [
+  {"titel": "SCOR SE: Fourth quarter 2025 results (4 March 2026)", "url": "https://www.scor.com/en/m/8c89838b-e7eb-4a46-a1a6-2be9e0790401", "abgerufen": "2026-12-25"},
+  {"titel": "SCOR SE: Third quarter 2026 results (30 October 2026)", "url": "https://www.scor.com/en/m/ac2c5400-9ac1-4d6a-a8ea-fb93a6a4d7e4", "abgerufen": "2026-12-25"},
+  {"titel": "SCOR launches its new strategic plan Uplift 2029 (3 December 2026)", "url": "https://www.scor.com/en/press-release/scor-launches-its-new-strategic-plan-uplift-2029-and-raises-its-financial-targets", "abgerufen": "2026-12-25"},
+  {"titel": "SCOR: Facts and figures (Kunden in über 150 Ländern)", "url": "https://www.scor.com/en/facts-and-figures", "abgerufen": "2026-12-25"}
+ ]
+}

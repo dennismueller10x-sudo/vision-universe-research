@@ -1,0 +1,76 @@
+{
+ "schema": "vu-reel-content-1",
+ "ticker": "BOL.ST",
+ "securityId": "ref_BOL_ST_XSTO",
+ "stand": "2026-12-25",
+ "datenstand": "2026-09-30",
+ "hook": "Bolidens Minen setzten 2025 viel weniger um als die Hütten, verdienten aber *mehr*.",
+ "satz": "Schwedischer Metallkonzern: fördert Erz in eigenen Minen und macht in Hütten daraus Zink, Kupfer, Nickel, Blei und Edelmetalle, auch aus Schrott.",
+ "karte": "Metalle aus Minen und Hütten",
+ "bausteine": [
+  {"icon": "gem", "name": "Minen"},
+  {"icon": "factory", "name": "Hütten"},
+  {"icon": "loop", "name": "Recycling"}
+ ],
+ "segmente": {
+  "gj": 2025,
+  "einheit": "Mrd. SEK",
+  "ohneSummenabgleich": "Umsätze je Bereich vor Konsolidierung: Die Minen liefern vor allem an die eigenen Hütten.",
+  "items": [
+   {"name": "Hütten", "icon": "factory", "umsatz": 87.35, "gewinn": 6.16, "text": "Kupfer-, Zink-, Nickel- und Bleihütten: 87,3 Mrd. SEK Umsatz 2025, 6,2 Mrd. SEK Betriebsgewinn."},
+   {"name": "Minen", "icon": "gem", "umsatz": 30.76, "gewinn": 7.98, "text": "Erzkonzentrate aus Gruben in Schweden, Finnland, Irland und Portugal: 30,8 Mrd. SEK Umsatz, 8,0 Mrd. SEK Betriebsgewinn."}
+  ]
+ },
+ "geschaeft": {
+  "schritte": [
+   {"icon": "factory", "titel": "Wer zahlt", "text": "Vor allem Industriekunden, dazu Metallhändler und Lagerhäuser wie die der Londoner Metallbörse."},
+   {"icon": "gem", "titel": "Wofür", "text": "Metalle und Nebenprodukte wie Schwefelsäure aus eigenem und zugekauftem Konzentrat."},
+   {"icon": "coin", "titel": "Wie das Geld fließt", "text": "Metallpreise folgen der Börse in London; Hütten erhalten auch Schmelzlöhne und Aufschläge."}
+  ],
+  "beleg": [0]
+ },
+ "burggraben": {
+  "fall": "keiner",
+  "arten": [],
+  "satz": "Zink und Kupfer sind austauschbare Waren mit Preisen von der Börse. Eigenes Erz hilft Boliden, doch das Ergebnis hängt stark an Preisen und Dollarkurs.",
+  "worauf": [
+   {"icon": "chart", "titel": "Metallpreise", "text": "10 % mehr beim Kupferpreis brächten laut Bericht rund 1,9 Mrd. SEK mehr Betriebsgewinn im Jahr."},
+   {"icon": "dollar", "titel": "Dollarkurs", "text": "10 % mehr beim Dollar gegenüber der Krone wären laut Bericht rund 3,1 Mrd. SEK Betriebsgewinn."},
+   {"icon": "gear", "titel": "Störungsfreie Förderung", "text": "Nach seismischen Ereignissen im März 2026 förderte die Grube Garpenberg deutlich langsamer."}
+  ],
+  "beleg": [0, 1]
+ },
+ "zuletzt": [
+  {"datum": "2026-12-08", "art": "sonstiges", "text": "Ausblick 2027: mehr verarbeitetes Erz in den Minen, etwas höhere Basismetallgehalte und 15,5 Mrd. SEK Investitionen.", "beleg": [3]},
+  {"datum": "2026-11-23", "art": "uebernahme", "text": "Aktionäre ermöglichen neue Aktien für 64,68 % am Zinkproduzenten Nexa; Abschluss wird im 1. Quartal 2027 erwartet.", "beleg": [2]},
+  {"datum": "2026-10-29", "art": "ergebnis", "text": "3. Quartal 2026: Umsatz 30,4 Mrd. SEK (Vorjahr 22,0), Betriebsgewinn 5,4 Mrd. SEK (Vorjahr 3,2).", "beleg": [1]}
+ ],
+ "schaetzfrage": {
+  "frage": "Wie viele Kronen von 100 Kronen Minenumsatz blieben 2025 als Betriebsgewinn?",
+  "antwort": 26,
+  "einheit": "SEK",
+  "text": "Die Minen kamen 2025 auf 8,0 Mrd. SEK Betriebsgewinn bei 30,8 Mrd. SEK Umsatz, also rund 26 von 100."
+ },
+ "staerken": [
+  {"icon": "gem", "titel": "Groß beim Zink", "kurz": "Nummer 4 der Zinkminen-Konzerne.", "text": "Laut Wood Mackenzie, im Geschäftsbericht zitiert, ist Boliden gemessen an der Produktion 2025 der viertgrößte Zinkbergbaukonzern der Welt."},
+  {"icon": "loop", "titel": "Mine und Hütte", "kurz": "Eigenes Erz für eigene Hütten.", "text": "Boliden fördert selbst Konzentrat und verarbeitet es in eigenen Hütten; diese beziehen zusätzlich Material von außen, auch Schrott."},
+  {"icon": "up", "titel": "Starkes 3. Quartal", "kurz": "Betriebsgewinn 5,4 Mrd. SEK.", "text": "Höhere Metallpreise halfen: Im 3. Quartal 2026 stieg der Betriebsgewinn von 3,2 auf 5,4 Mrd. SEK."}
+ ],
+ "risiken": [
+  {"icon": "down", "titel": "Preise schwanken", "kurz": "Kupfer, Zink, Gold und Silber.", "text": "Fallen Metallpreise oder der Dollar, sinkt das Ergebnis; die Preise bildet der Weltmarkt, nicht Boliden."},
+  {"icon": "gear", "titel": "Störungen in Gruben", "kurz": "Garpenberg nach Beben gebremst.", "text": "Nach den seismischen Ereignissen vom März 2026 lief Garpenberg deutlich langsamer; bei Aitik senkte Boliden die Vorgabe zum Kupfergehalt 2026."},
+  {"icon": "box", "titel": "Großer Zukauf offen", "kurz": "Nexa braucht noch Genehmigungen.", "text": "Die Übernahme der Mehrheit an Nexa mit Minen und Hütten in Brasilien und Peru steht noch unter dem Vorbehalt behördlicher Genehmigungen."}
+ ],
+ "quiz": {
+  "frage": "Welches Metall brachte den Minen 2025 den größten Umsatzanteil?",
+  "optionen": ["Kupfer", "Gold", "Zink"],
+  "richtig": 0,
+  "text": "Kupfer stand für 32 % des Minenumsatzes, vor Zink mit 25 % und Gold mit 17 %."
+ },
+ "belege": [
+  {"titel": "Boliden: Annual and Sustainability Report 2025", "url": "https://investors.boliden.com/sites/boliden-ir/files/pr/202603040118-1.pdf", "abgerufen": "2026-12-25"},
+  {"titel": "Boliden: Interim Report Q3 2026 (29.10.2026)", "url": "https://mb.cision.com/Main/997/4417242/4345878.pdf", "abgerufen": "2026-12-25"},
+  {"titel": "Boliden: Extraordinary General Meeting (23.11.2026)", "url": "https://www.placera.se/pressmeddelanden/boliden-extraordinary-general-meeting-in-boliden-ab-publ-20261123", "abgerufen": "2026-12-25"},
+  {"titel": "Boliden guidance 2027 (08.12.2026)", "url": "https://investors.boliden.com/en/press/boliden-guidance-2027-2503386", "abgerufen": "2026-12-25"}
+ ]
+}

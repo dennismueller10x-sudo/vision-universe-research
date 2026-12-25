@@ -5,6 +5,20 @@ import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 import {mitStrukturiertenDaten, llmsTxt} from './seo.mjs';
 import {ratgeberSeiten} from './ratgeber.mjs';
+// Hell und Dunkel ohne Wartezeit (Ladezeit-Monitor 25.12.2026: das blockierende <script src="/web/theme.js"> im <head> kostete
+// www/ +210 ms und www/news/ +220 ms LCP). Vor dem ersten Bild läuft nur dieser Einzeiler inline (gemerkte Wahl als data-theme);
+// die CSP erlaubt genau ihn über seinen Hash. Schalter und Menü setzt web/theme.js danach mit defer.
+/** CSS ohne Kommentare; Zeichenketten ('…', "…") bleiben unberührt. Leerzeilen, die ein Kommentar hinterlässt, fallen weg. */
+export function ohneCssKommentare(css){
+  let out='',i=0;
+  while(i<css.length){const ch=css[i];
+    if(ch==='"'||ch==="'"){let j=i+1;while(j<css.length&&css[j]!==ch){if(css[j]==='\\')j++;j++;}out+=css.slice(i,j+1);i=j+1;continue;}
+    if(ch==='/'&&css[i+1]==='*'){const e=css.indexOf('*/',i+2);i=e<0?css.length:e+2;continue;}
+    out+=ch;i++;}
+  return out.replace(/\n[ \t]*(?=\n)/g,'').replace(/^\n+/,'');
+}
+export const THEME_BOOT="(function(){try{var t=localStorage.getItem('vu-theme-v1');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}})()";
+export const THEME_BOOT_HASH="'sha256-"+createHash('sha256').update(THEME_BOOT).digest('base64')+"'";
 import {reportSeiten} from './report-mag7.mjs';
 import {kiReport} from './report-ki2027.mjs';
 import {ueberUnsSeite, vergleichHtml, uspHtml} from './ueber-uns.mjs';
@@ -98,6 +112,9 @@ export async function build({output = resolve(root,'dist'), config = {}, product
   const newsPages = await newsArtikelPages();
   for (const path of newsPages) { await mkdir(dirname(resolve(output,path)),{recursive:true}); await cp(resolve(root,path),resolve(output,path)); }
   await cp(resolve(root,'web'),resolve(output,'web'),{recursive:true});
+  // Ladezeit (25.12.2026): die Stildateien tragen lange Erklärkommentare (site.css 4 KB gz). Auf dem Handy-Profil teilen sich CSS,
+  // Schrift und LCP-Bild die Leitung, jedes Byte vor dem ersten Bild zählt. Ausgeliefert wird ohne Kommentare; die Quelle bleibt.
+  for(const f of await readdir(resolve(output,'web'),{recursive:true}))if(f.endsWith('.css')){const p=resolve(output,'web',f);await writeFile(p,ohneCssKommentare(await readFile(p,'utf8')));}
   await cp(resolve(root,'assets'),resolve(output,'assets'),{recursive:true});
   await cp(resolve(root,'partner/media'),resolve(output,'partner/media'),{recursive:true});
   if (config.privacyHtmlPath) {
@@ -134,7 +151,7 @@ export async function build({output = resolve(root,'dist'), config = {}, product
   if (production) html = html.replace('content="noindex, nofollow"','content="index, follow"');
   const formPolicy=ready?"'self'":"'none'";
   const gaHosts = ga ? {script:' https://www.googletagmanager.com', img:' https://*.google-analytics.com https://*.googletagmanager.com', connect:' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com'} : {script:'',img:'',connect:''};
-  const csp = `default-src 'none'; script-src 'self'${gaHosts.script}; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self'${gaHosts.img}; media-src 'self'; font-src 'self'; connect-src 'self'${gaHosts.connect}; form-action ${formPolicy}; frame-src 'none'; base-uri 'none'; object-src 'none'`;
+  const csp = `default-src 'none'; script-src 'self' ${THEME_BOOT_HASH}${gaHosts.script}; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self'${gaHosts.img}; media-src 'self'; font-src 'self'; connect-src 'self'${gaHosts.connect}; form-action ${formPolicy}; frame-src 'none'; base-uri 'none'; object-src 'none'`;
   // GitHub Pages does not apply _headers. Enforce supported CSP in HTML too.
   html=html.replace('<head>','<head>\n  <meta http-equiv="Content-Security-Policy" content="'+esc(csp)+'">\n  <meta name="referrer" content="no-referrer">');
   // Returning browsers must not combine new preview markup with old cached
@@ -242,8 +259,8 @@ export async function build({output = resolve(root,'dist'), config = {}, product
     const legal=await readFile(resolve(output,target,'index.html'),'utf8');
     await writeFile(resolve(output,'policies',alias,'index.html'),legal.replaceAll('href="../','href="../../').replaceAll('src="../','src="../../'));
   }
-  // Hell und Dunkel (Owner 24.12.2026): web/theme.js steht auf jeder Seite als erstes Skript im <head> (läuft vor dem ersten
-  // Bild, setzt die gemerkte Wahl und den Schalter im Menü). Ein Durchgang über alle erzeugten Seiten, damit keine fehlt.
+  // Hell und Dunkel (Owner 24.12.2026): auf jeder Seite zuerst im <head> der Inline-Start THEME_BOOT (gemerkte Wahl vor dem ersten
+  // Bild, ohne Abruf), dann web/theme.js mit defer (Schalter im Menü, blockiert das erste Bild nicht). Ein Durchgang über alle erzeugten Seiten, damit keine fehlt.
   // Zwei Seiten sind bewusst ohne jedes Skript (Newsletter-Bestätigung, Teilnahmebedingungen; build.test.mjs) und bleiben so: sie sind
   // immer hell (Hell ist der Standard, Owner 25.12.2026).
   const JAHR=Math.max(2026,new Date().getUTCFullYear()),RECHT_PFADE=['/impressum/','/datenschutz/','/policies/','/newsletter/','/teilnahmebedingungen/'];
@@ -254,7 +271,7 @@ export async function build({output = resolve(root,'dist'), config = {}, product
     else if(e.name.endsWith('.html')){let t=await readFile(p,'utf8');const pfad=p.replaceAll('\\','/');
       // Jahr im Fuß: der Build setzt das laufende Jahr, damit zum Jahreswechsel nichts von Hand nachzuziehen ist. Rechtsseiten bleiben wie freigegeben.
       if(!RECHT_PFADE.some(r=>pfad.includes(r))){const neu=t.replaceAll('© 2026 Vision Universe',`© ${JAHR} Vision Universe`);if(neu!==t){t=neu;await writeFile(p,t);}}
-      if(!t.includes('/web/theme.js')&&!OHNE_SKRIPT.some(o=>p.replaceAll('\\','/').endsWith(o)))await writeFile(p,t.replace(/<head>(\s*<meta http-equiv="Content-Security-Policy"[^>]*>)?/,m=>m+`\n  <script src="/web/theme.js?v=${themeV}"></script>`));}}};
+      if(!t.includes('/web/theme.js')&&!OHNE_SKRIPT.some(o=>p.replaceAll('\\','/').endsWith(o)))await writeFile(p,t.replace(/<head>(\s*<meta http-equiv="Content-Security-Policy"[^>]*>)?/,m=>m+`\n  <script>${THEME_BOOT}</script>\n  <script src="/web/theme.js?v=${themeV}" defer></script>`));}}};
   await alleSeiten(output);
   await writeFile(resolve(output,'.nojekyll'),'');
   // Suche (docs/publishing/HANDBUCH.md §9): llms.txt für KI-Suchen, IndexNow-Schlüssel (derselbe wie auf research, IndexNow

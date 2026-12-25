@@ -338,3 +338,13 @@ Laborwerte, keine Gerätemessung; live misst die Monitor-Auswahl `ladezeit` (RUN
 ## Hell und Dunkel auf jeder Seite (24.12.2026)
 
 Auftrag Owner 24.12.2026: jede Seite in beiden Designs, umschaltbar über das Menü, auch in Stories und Reels. Nachgezogen wurden alle Seiten ohne Umschaltung (Reels, Reports, News, Status, Social, Academy-Erlebnis, Magazin-Hefte, 404, Offline, alte Weiterleitungs- und Archivseiten) und die Fehlfarben in den Produkten. Regel bleibt `assets/vu-ui.css`: Hell ist vollständig hell, Dunkel vollständig dunkel, Lime im Hellen nur als Fläche. Unverändert bleiben nur Bildinhalte (Fotos, Titelbilder, laufende Videos), die Umkehr-Akzente des Baukastens (`vu-box--ink`, `vu-btn--ink`), die öffentliche Startseite `/` mit ihrer Nacht-Bühne (frühere Owner-Entscheidung) und der Marketing-Entwurf `/website2/`. Standard ohne gespeicherte Wahl ist seit 25.12.2026 auf jeder App-Seite Hell (Owner: „Die App bitte auch standardmäßig auf hell umstellen“), unabhängig vom Gerät; Dunkel nur über den Schalter im Menü, die Wahl bleibt gespeichert (`assets/site-navigation.js#themeWanted`, einmalige Umstellung `vu-theme-default-v3`).
+
+## www: Hell/Dunkel ohne Ladezeit-Verlust (25.12.2026)
+
+Der Ladezeit-Monitor wurde am 25.12. rot (Lauf 51723199746, CPU 4x): www/ LCP 1940 ms (Ziel 1900), www/news/ 1732 ms (Ziel 1550). Am Vortag waren es 1732 und 1516 ms. Die Ursache war #3236: der Build setzte `<script src="/web/theme.js">` ohne `defer` als erstes Skript in den `<head>` jeder www-Seite. Das erste Bild wartete dadurch auf einen zusätzlichen Abruf (+1 Request). Dazu kam das um 2–4 KB gz größere CSS, das sich auf dem Handy-Profil die Leitung mit Schrift und LCP-Bild teilt. Die Behebung ändert das Design nicht:
+
+- Vor dem ersten Bild läuft nur ein Einzeiler inline (`THEME_BOOT` in `landing/scripts/build.mjs`, gemerkte Wahl als `data-theme`). Die CSP erlaubt genau diesen Einzeiler über seinen `sha256`-Hash.
+- `web/theme.js` (Schalter im Menü) kommt mit `defer`.
+- Der Build liefert die Stildateien unter `web/` ohne Kommentare aus (`ohneCssKommentare`). Bei /news/ sind das 6,7 KB gz weniger im kritischen Pfad, weniger als vor #3236. Die Pixelvergleiche hell und dunkel sind gleich.
+
+Die Ziele bleiben unverändert. Die CLS von 0,095 auf www/magazin/ (MAIN#inhalt bei rund 2,4 s) besteht live unverändert seit mindestens 21.12. und kommt nicht aus #3232 oder #3236. Lokal tritt sie nicht auf.
