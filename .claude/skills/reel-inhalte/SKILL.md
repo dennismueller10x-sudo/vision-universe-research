@@ -128,7 +128,12 @@ Aufbau, Ton und Länge: `aktie/reel-content/AMZN.json`. Regeln: `docs/publishing
 - **Vollständig wie US (Owner 21.12.2026):** Europa wird behandelt wie eine neu aufgenommene US-Aktie, ohne Sonderregeln.
   `geschaeft`, `segmente`, `burggraben` und `zuletzt` sind Pflicht (`--check` meldet fehlende Felder). Liegen nur
   Neunmonatszahlen vor, nimm für die Sparten das letzte volle Geschäftsjahr.
-- **Währung:** `segmente.einheit` in der Berichtswährung: „Mrd. €“ oder „Mio. €“, bei Dollar-Berichtern (z. B. QIAGEN) „Mrd. $“.
+- **Nur ein Segment:** Dann die berichtete Aufteilung nach Produkten, Erlösarten oder Regionen nehmen; gibt es auch die nicht,
+  `"ohneFelder": {"segmente": "<Grund in einem Satz>"}` (ebenso `zuletzt`, wenn in sechs Monaten nichts gemeldet wurde).
+- **Auslassen:** Mantel, Fonds, insolvent ohne Geschäft, nicht mehr gehandelt → Eintrag mit Grund in
+  `products/aktie/producer/reel-ausgelassen-europa.json` statt Datei; `--plan` überspringt ihn.
+- **Zwei Gattungen** (Stamm/Vorzug, A/B): eine Recherche, gleicher Inhalt in beiden Dateien, nur `ticker` und `securityId` je Gattung.
+- **Währung:** `segmente.einheit` in der Berichtswährung: „Mrd. €“ oder „Mio. €“, bei Dollar-Berichtern (z. B. QIAGEN) „Mrd. $“, sonst „Mrd. £“, „Mrd. CHF“, „Mrd. SEK“, „Mrd. DKK“, „Mrd. NOK“ (Zahl wie im Bericht, nicht umrechnen).
   Die Sparten-Summe muss zum Konzernumsatz der Europa-Aktiendatei passen (Fiscal.ai, ±2 % wie US); bei Banken und Versicherern
   (Erträge, Beiträge statt Umsatz) und bei Sparten vor Konsolidierung stattdessen `segmente.ohneSummenabgleich` mit einem Satz Grund. Sparten-Gewinn nur, wenn die Firma ihn je Sparte nennt (z. B. bereinigtes EBIT/EBITDA; im Text so benennen).
 - **Prüfen:** `node products/aktie/producer/reel-europa.mjs --check <Kürzel …>`, dann `--index`, dann
