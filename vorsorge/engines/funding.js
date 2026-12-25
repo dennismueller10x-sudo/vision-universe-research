@@ -76,7 +76,8 @@
   /**
    * Gefoerdertes Altersvorsorgedepot.
    * input: ownContribution (Jahr), children [{ age, hasChildBenefit, contribution }],
-   *        age (bei Vertragsbeginn), firstContract (bool)
+   *        indirectSpouse (nur mittelbar berechtigt, § 79 Satz 2: ownContribution sind dann die gefoerderten Beitraege des Ehegatten),
+   *        age (vollendete Lebensjahre zu Beginn des Beitragsjahres), firstContract (bool)
    */
   function altersvorsorgedepot(rules, input) {
     input = input || {};
@@ -102,11 +103,45 @@
       return { allowance: Math.min(n(cRule.maximum), contrib * n(cRule.rate)) };
     });
     out.childAllowance = out.children.reduce(function (a, c) { return a + c.allowance; }, 0);
+    /* § 84 Satz 2 EStG n. F.: nur unmittelbar Berechtigte nach § 79 Satz 1, nicht der mittelbar berechtigte Ehegatte. */
     var bonus = (rules.bonusRules || {}).careerStarter;
-    out.careerStarterBonus = bonus && input.firstContract && n(input.age) > 0 && n(input.age) < n(bonus.maxAgeExclusive) ? n(bonus.amount) : 0;
+    out.careerStarterBonus = bonus && input.firstContract && !input.indirectSpouse && n(input.age) > 0 && n(input.age) < n(bonus.maxAgeExclusive) ? n(bonus.amount) : 0;
     out.total = out.basicAllowance + out.childAllowance + out.careerStarterBonus;
     out.fundingRate = own > 0 ? (out.basicAllowance + out.childAllowance) / own : 0;
     return out;
+  }
+
+  /* Dauer der Kinderzulage: je Beitragsjahr, in dem Kindergeld festgesetzt wird. Ohne Angabe bis einschliesslich dem Jahr des
+     18. Geburtstags; mit der Angabe, dass Kindergeld weiter gezahlt wird, laengstens bis zum Jahr des 25. Geburtstags. */
+  var CHILD_LAST_AGE = 18, CHILD_LAST_AGE_EXTENDED = 25;
+  /* Annahme, wo eine Ansicht nur die Zahl der Kinder kennt: so viele Jahre laeuft das Kindergeld noch (dort aenderbar). */
+  var DEFAULT_CHILD_YEARS = 10;
+  /** Beitragsjahre mit Kinderzulage ab jetzt. ageInYear = Alter, das das Kind im ersten Beitragsjahr erreicht. */
+  function childYearsLeft(ageInYear, childBenefit) {
+    var a = Number(ageInYear);
+    if (!Number.isFinite(a) || a < 0 || childBenefit === false) return 0;
+    return Math.max(0, (childBenefit === true ? CHILD_LAST_AGE_EXTENDED : CHILD_LAST_AGE) - Math.round(a) + 1);
+  }
+  /**
+   * Zulagen je Beitragsjahr ueber die Laufzeit. children[].years = Jahre mit Kindergeld (fehlt sie: DEFAULT_CHILD_YEARS).
+   * perYear ohne Einsteigerbonus; der faellt einmal an (bonus).
+   */
+  function allowanceSchedule(rules, input, years) {
+    input = input || {};
+    var first = null, perYear = [];
+    for (var y = 0; y < Math.max(0, Math.round(n(years))); y++) {
+      var kids = (input.children || []).filter(function (c) { return c.hasChildBenefit !== false && y < (c.years === undefined ? DEFAULT_CHILD_YEARS : n(c.years)); });
+      var r = altersvorsorgedepot(rules, Object.assign({}, input, { children: kids }));
+      if (!first) first = r;
+      perYear.push(r.basicAllowance + r.childAllowance);
+    }
+    if (!first) first = altersvorsorgedepot(rules, input);
+    return { first: first, perYear: perYear, bonus: first.careerStarterBonus, total: perYear.reduce(function (a, b) { return a + b; }, 0) + first.careerStarterBonus };
+  }
+  /** Monatsbeitrag aufgeteilt: je Vertrag hoechstens contributionRules.maximumAnnualContribution im Jahr (§ 1 Abs. 1 Nr. 5 AltZertG n. F.). */
+  function contractSplit(rules, monthly) {
+    var m = pos(monthly), max = n(((rules || {}).contributionRules || {}).maximumAnnualContribution) / 12 || null;
+    return { maxMonthly: max, inside: max === null ? m : Math.min(m, max), outside: max === null ? 0 : Math.max(0, m - max) };
   }
 
   /**
@@ -157,6 +192,30 @@
   }
 
   /**
+   * Zulagen beim Riester-Vergleich. Behalten: altes Recht des Bestandsvertrags. Neuausrichtung ab 2027: Ein nach dem 31.12.2026
+   * abgeschlossener zertifizierter Vertrag bringt alle Vertraege einheitlich ins neue Recht (§ 52 Abs. 50a Satz 6 EStG).
+   * Dritter Weg (Satz 4): den Vertrag behalten und unwiderruflich die neue Foerderung waehlen; dieselben Zulagen wie bei der Neuausrichtung.
+   * input: ownContribution (Jahr), previousYearIncome, childCount (Kinder mit Kindergeld, ab Jg. 2008), childYears (Kindergeld laeuft noch),
+   *        olderChildCount (Kinder vor Jg. 2008 mit Kindergeld; laengstens bis zum 25. Geburtstag), referenceYear, years (Laufzeit)
+   * keepPerYear / realignPerYear: Zulagen je Beitragsjahr; *Yearly: erstes Jahr.
+   */
+  function riesterSwitch(oldRules, newRules, input) {
+    input = input || {};
+    var ref = Math.round(n(input.referenceYear) || 2027), cy = input.childYears === undefined ? DEFAULT_CHILD_YEARS : pos(input.childYears);
+    var kids = [], i;
+    for (i = 0; i < Math.round(pos(input.childCount)); i++) kids.push({ bornYear: 2012, years: cy });
+    for (i = 0; i < Math.round(pos(input.olderChildCount)); i++) kids.push({ bornYear: 2007, years: Math.min(cy, childYearsLeft(ref - 2007, true)) });
+    var years = Math.max(1, Math.round(n(input.years) || 1)), first = null, keep = [];
+    for (var y = 0; y < years; y++) {
+      var a = riester(oldRules, { ownContribution: input.ownContribution, previousYearIncome: input.previousYearIncome, children: kids.filter(function (c) { return y < c.years; }) });
+      if (!first) first = a;
+      keep.push(a.basicAllowance + a.childAllowance);
+    }
+    var s = allowanceSchedule(newRules, { ownContribution: input.ownContribution, children: kids }, years);
+    return { keep: first, realign: s.first, keepYearly: keep[0], realignYearly: s.perYear[0], keepPerYear: keep, realignPerYear: s.perYear };
+  }
+
+  /**
    * Fruehstart: staatlicher Monatsbeitrag ab fromAge bis untilAgeExclusive.
    * Liefert die Jahre und Summen fuer ein Kind eines bestimmten Alters.
    */
@@ -204,7 +263,7 @@
   }
 
   var api = { VERSION: VERSION, ruleHash: ruleHash, validateRules: validateRules, selectRule: selectRule, tiered: tiered,
-    altersvorsorgedepot: altersvorsorgedepot, ownShare: ownShare, riester: riester, fruehstart: fruehstart, childWealthPath: childWealthPath };
+    altersvorsorgedepot: altersvorsorgedepot, ownShare: ownShare, childYearsLeft: childYearsLeft, allowanceSchedule: allowanceSchedule, contractSplit: contractSplit, DEFAULT_CHILD_YEARS: DEFAULT_CHILD_YEARS, riester: riester, riesterSwitch: riesterSwitch, fruehstart: fruehstart, childWealthPath: childWealthPath };
   if (isNode) module.exports = api;
   else { global.VUVorsorge = global.VUVorsorge || {}; global.VUVorsorge.Funding = api; }
 })(typeof window !== "undefined" ? window : globalThis);

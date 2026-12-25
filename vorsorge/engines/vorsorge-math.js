@@ -58,6 +58,20 @@
     return { nominal: fv, invested: invested, gain: fv - invested, months: n, monthlyRate: m };
   }
 
+  /**
+   * Wie futureValue, dazu je Jahr ein eigener Zusatzbetrag (z. B. Zulagen, die mit dem Kindergeld enden), gleichmaessig auf die
+   * Monate verteilt: perYear[0] im ersten Jahr usw.
+   */
+  function futureValueVarying(p, perYear) {
+    p = p || {};
+    var years = Math.round(pos(p.years)), v = pos(p.start) + pos(p.lumpSum), invested = v;
+    for (var y = 0; y < years; y++) {
+      var r = futureValue({ start: v, monthly: pos(p.monthly) + pos((perYear || [])[y]) / 12, years: 1, annualReturn: p.annualReturn, annualCost: p.annualCost });
+      invested += r.invested - v; v = r.nominal;
+    }
+    return { nominal: v, invested: invested, gain: v - invested, months: years * 12 };
+  }
+
   /** Kaufkraft eines Betrags in `years` Jahren, ausgedrueckt in heutigen Euro. */
   function inflationAdjustedValue(value, years, inflation) {
     return num(value) / Math.pow(1 + num(inflation), pos(years));
@@ -177,7 +191,7 @@
      Grenzen der Planer-Angaben. Werte ausserhalb (auch schon gespeicherte)
      wuerden zu NaN, Unendlich oder Milliardenbetraegen fuehren. */
   var PLAN_LIMITS = { age: [0, 100], targetAge: [1, 100], start: [0, 1e7], lumpSum: [0, 1e7], monthly: [0, 1e5], cost: [0, 0.05], inflation: [-0.02, 0.1],
-    desiredIncome: [0, 1e5], existingIncome: [0, 1e5], payoutYears: [1, 50], kids: [0, 3] };
+    desiredIncome: [0, 1e5], existingIncome: [0, 1e5], payoutYears: [1, 50], kids: [0, 3], kidYears: [1, 25] };
   var RETURN_LIMITS = [-0.2, 0.2];
   /** Eingabe -> Zahl: leer oder unlesbar ergibt den Ersatzwert; beides in der Einheit des Feldes, danach begrenzt und skaliert. */
   function inputNumber(raw, o) {
@@ -361,16 +375,16 @@
    * Schwankung p. a. Die Bandbreite der durchschnittlichen Jahresrendite ueber `years` Jahre schrumpft mit
    * der Wurzel der Laufzeit (sigma / sqrt(T)); 10 % / 50 % / 90 %-Szenario. Zulagen werden jaehrlich zum
    * Jahresende eingezahlt und mitverzinst; ein Einmalbonus zu Beginn. Modellrechnung, keine Prognose.
-   * @param {object} p  cagr, vol, years, monthly, start, annualSubsidy, bonus
+   * @param {object} p  cagr, vol, years, monthly, start, annualSubsidy (Zahl oder Liste je Jahr), bonus
    */
   function historicalScenarios(p) {
     p = p || {};
     var T = Math.max(1, Math.round(pos(p.years))), mu = num(p.cagr), sd = pos(p.vol) / Math.sqrt(T), z = 1.2816;
-    var monthly = pos(p.monthly), start = pos(p.start), sub = pos(p.annualSubsidy), bonus = pos(p.bonus);
+    var monthly = pos(p.monthly), start = pos(p.start), subs = p.annualSubsidy, sub = function (k) { return pos(Array.isArray(subs) ? subs[k - 1] : subs); }, bonus = pos(p.bonus);
     function grow(r, years) {
       var fv = futureValue({ start: start + bonus, monthly: monthly, years: years, annualReturn: r }).nominal;
       var g = 1 + r, s = 0;
-      for (var k = 1; k <= years; k++) s += sub * Math.pow(g, years - k);
+      for (var k = 1; k <= years; k++) s += sub(k) * Math.pow(g, years - k);
       return fv + s;
     }
     var rs = { pessimistisch: Math.max(-0.99, mu - z * sd), basis: mu, optimistisch: mu + z * sd };
@@ -380,14 +394,15 @@
       var sdy = y ? pos(p.vol) / Math.sqrt(y) : 0;
       path.push([y, grow(Math.max(-0.99, mu - z * sdy), y), grow(mu, y), grow(mu + z * sdy, y)]);
     }
-    var own = start + monthly * 12 * T, subsidies = sub * T + bonus;
+    var own = start + monthly * 12 * T, subsidies = bonus;
+    for (var q = 1; q <= T; q++) subsidies += sub(q);
     return { years: T, ownContributions: own, subsidies: subsidies, invested: own + subsidies, scenarios: scenarios, path: path };
   }
 
   var api = {
     VERSION: VERSION, DEFAULT_SCENARIOS: DEFAULT_SCENARIOS,
     netAnnualReturn: netAnnualReturn, monthlyRate: monthlyRate,
-    futureValue: futureValue, realFutureValue: realFutureValue, historicalScenarios: historicalScenarios,
+    futureValue: futureValue, futureValueVarying: futureValueVarying, realFutureValue: realFutureValue, historicalScenarios: historicalScenarios,
     PLAN_LIMITS: PLAN_LIMITS, RETURN_LIMITS: RETURN_LIMITS, inputNumber: inputNumber, cleanPlan: cleanPlan,
     inflationAdjustedValue: inflationAdjustedValue, inflate: inflate,
     requiredSavingsRate: requiredSavingsRate, requiredCapital: requiredCapital,
