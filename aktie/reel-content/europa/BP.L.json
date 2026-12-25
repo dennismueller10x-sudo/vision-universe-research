@@ -1,0 +1,243 @@
+{
+ "schema": "vu-reel-content-1",
+ "ticker": "BP.L",
+ "securityId": "ref_BP_L_XLON",
+ "stand": "2026-12-25",
+ "datenstand": "2026-09-30",
+ "hook": "Ölförderung: 2025 kaum Umsatz, aber der *größte* Gewinn der Sparten.",
+ "satz": "BP fördert Öl und Gas, handelt mit Gas und Strom, betreibt Raffinerien und verkauft Kraftstoffe.",
+ "karte": "Ölkonzern mit Tankstellennetz",
+ "bausteine": [
+  {
+   "icon": "drop",
+   "name": "Öl-Förderung"
+  },
+  {
+   "icon": "bolt",
+   "name": "Gas und Strom"
+  },
+  {
+   "icon": "car",
+   "name": "Tankstellen"
+  }
+ ],
+ "segmente": {
+  "gj": 2025,
+  "einheit": "Mrd. $",
+  "items": [
+   {
+    "name": "Kunden und Produkte",
+    "icon": "car",
+    "umsatz": 148.7,
+    "gewinn": 4.1,
+    "text": "Raffinerien, Tankstellen, Schmierstoffe und Ölhandel. Größte Sparte nach Außenumsatz; Gewinn vor Zinsen und Steuern."
+   },
+   {
+    "name": "Gas und Low Carbon",
+    "icon": "bolt",
+    "umsatz": 38.5,
+    "gewinn": 1.3,
+    "text": "Gas, Flüssiggas, Handel und Energiewende-Projekte. Gewinn vor Zinsen und Steuern 2025 nach Abschreibungen."
+   },
+   {
+    "name": "Ölförderung",
+    "icon": "drop",
+    "umsatz": 1.7,
+    "gewinn": 8.6,
+    "text": "Fördert Öl, das meist an andere BP-Sparten geht. Kaum Außenumsatz, aber der größte Sparten-Gewinn."
+   }
+  ]
+ },
+ "geldquellen": {
+  "gj": 2025,
+  "items": [
+   {
+    "name": "Ölprodukte",
+    "icon": "car",
+    "anteil": 60,
+    "text": "Kraftstoffe und andere Produkte aus Öl."
+   },
+   {
+    "name": "Handelsgeschäfte",
+    "icon": "chart",
+    "anteil": 16,
+    "text": "Sonstige betriebliche Erlöse, vor allem aus Derivategeschäften mit Rohstoffen."
+   },
+   {
+    "name": "Gas und Flüssiggas",
+    "icon": "bolt",
+    "anteil": 15,
+    "text": "Erdgas, verflüssigtes Erdgas (LNG) und Flüssiggase."
+   },
+   {
+    "name": "Ohne Öl und Sonstiges",
+    "icon": "store",
+    "anteil": 8,
+    "text": "Produkte ohne Öl und übrige Erlöse aus Kundenverträgen."
+   },
+   {
+    "name": "Rohöl",
+    "icon": "drop",
+    "anteil": 1,
+    "text": "Direkte Lieferungen von Rohöl an Kunden."
+   }
+  ]
+ },
+ "geschaeft": {
+  "schritte": [
+   {
+    "icon": "users",
+    "titel": "Wer zahlt",
+    "text": "Autofahrer, Firmenkunden und Großabnehmer von Öl, Gas und Strom."
+   },
+   {
+    "icon": "drop",
+    "titel": "Wofür",
+    "text": "Kraftstoffe und andere Ölprodukte, Rohöl, Erdgas, Flüssiggas und Handelsleistungen."
+   },
+   {
+    "icon": "coin",
+    "titel": "Wie das Geld fließt",
+    "text": "Geld je verkaufter Menge zu Marktpreisen, dazu Ergebnisse aus dem Rohstoffhandel."
+   }
+  ],
+  "beleg": [
+   0
+  ]
+ },
+ "burggraben": {
+  "fall": "keiner",
+  "arten": [],
+  "satz": "Öl und Gas sind Weltmarktware: Preise und Raffineriemargen bestimmen den Gewinn. Im 3. Quartal 2026 waren es bereinigt 8,5 Mrd. $, ein Jahr zuvor 2,2 Mrd. $.",
+  "worauf": [
+   {
+    "icon": "drop",
+    "titel": "Öl- und Gaspreise",
+    "text": "BP plant mit 70 $ je Fass Brent und 2,8 $ für US-Gas, gerechnet in Preisen von 2025."
+   },
+   {
+    "icon": "factory",
+    "titel": "Raffineriemarge",
+    "text": "Höhere Margen halfen im 3. Quartal 2026 deutlich; der Plan rechnet mit 15 $ je Fass."
+   },
+   {
+    "icon": "bank",
+    "titel": "Schuldenabbau",
+    "text": "Nettoschulden Ende September 2026: 13,9 Mrd. $, nach 22,2 Mrd. $ Ende 2025."
+   }
+  ],
+  "beleg": [
+   1,
+   2
+  ]
+ },
+ "zuletzt": [
+  {
+   "datum": "2026-12-15",
+   "art": "sonstiges",
+   "text": "Neue Strategie: BP erwartet, die Kostenbasis bis 2030 um rund 30 % auf etwa 16 Mrd. $ zu senken.",
+   "beleg": [
+    2
+   ]
+  },
+  {
+   "datum": "2026-11-02",
+   "art": "verkauf",
+   "text": "BP meldet den Abschluss: 65 % der Schmierstofftochter Castrol gehen an Stonepeak, 35 % bleiben bei BP.",
+   "beleg": [
+    4
+   ]
+  },
+  {
+   "datum": "2026-10-30",
+   "art": "ergebnis",
+   "text": "3. Quartal 2026: bereinigter Gewinn 8,5 Mrd. $, Mittelzufluss aus dem Geschäft 14,8 Mrd. $.",
+   "beleg": [
+    1
+   ]
+  }
+ ],
+ "schaetzfrage": {
+  "frage": "Die Ölförderung bringt 1 % des Außenumsatzes. Wie viel Prozent vom Gewinn der Sparten?",
+  "antwort": 61,
+  "einheit": "%",
+  "text": "8,6 von 14,0 Mrd. $ Gewinn vor Zinsen und Steuern der drei Sparten kamen 2025 aus der Ölförderung."
+ },
+ "staerken": [
+  {
+   "icon": "gear",
+   "titel": "Verlässliche Anlagen",
+   "kurz": "Förderung und Raffinerien liefen rund.",
+   "text": "2025 erreichten die Förderanlagen eine Zuverlässigkeit von 96,1 % und die Raffinerien eine Verfügbarkeit von 96,3 %, laut BP jeweils Rekordwerte."
+  },
+  {
+   "icon": "globe",
+   "titel": "Kette in einer Hand",
+   "kurz": "Fördern, verarbeiten, handeln.",
+   "text": "Laut BP brachte das Zusammenspiel der Sparten in jedem der letzten fünf Jahre mindestens 20 % Mehrwert gegenüber einzeln geführten Geschäften."
+  },
+  {
+   "icon": "dollar",
+   "titel": "Hoher Mittelzufluss",
+   "kurz": "24,5 Mrd. $ aus dem Geschäft 2025.",
+   "text": "2025 flossen 24,5 Mrd. $ aus dem laufenden Geschäft zu, in den ersten neun Monaten 2026 bereits 28,5 Mrd. $."
+  }
+ ],
+ "risiken": [
+  {
+   "icon": "down",
+   "titel": "Abhängig von Preisen",
+   "kurz": "Öl, Gas und Margen schwanken.",
+   "text": "Der bereinigte Gewinn lag im 3. Quartal 2026 bei 8,5 Mrd. $ nach 2,2 Mrd. $ ein Jahr zuvor. Die Schwankung kann auch in die andere Richtung gehen."
+  },
+  {
+   "icon": "leaf",
+   "titel": "Teurer Strategiewechsel",
+   "kurz": "Milliarden-Abschreibungen.",
+   "text": "Rund 4 Mrd. $ Wertminderungen nach Steuern im 4. Quartal 2025 und erneut im 3. Quartal 2026, vor allem bei Energiewende-Geschäften."
+  },
+  {
+   "icon": "bank",
+   "titel": "Hohe Verpflichtungen",
+   "kurz": "Schulden sollen weiter sinken.",
+   "text": "Schulden, Hybridanleihen, Leasing und Ölpest-Zahlungen: 57,8 Mrd. $ Ende 2025; BP erwartet rund 34 bis 36 Mrd. $ Ende 2026."
+  }
+ ],
+ "quiz": {
+  "frage": "Bei welcher Marke gab BP 2026 die Mehrheit an Stonepeak ab?",
+  "optionen": [
+   "Aral",
+   "Castrol",
+   "Amoco"
+  ],
+  "richtig": 1,
+  "text": "65 % an Castrol gingen an Stonepeak, abgeschlossen laut Mitteilung am 2. November 2026; BP behält 35 %."
+ },
+ "belege": [
+  {
+   "titel": "BP: Ergebnisse 4. Quartal und Gesamtjahr 2025 (RNS)",
+   "url": "https://www.rns-pdf.londonstockexchange.com/rns/3210S_1-2026-2-9.pdf",
+   "abgerufen": "2026-12-25"
+  },
+  {
+   "titel": "BP: Ergebnisse 3. Quartal 2026 (RNS, 30.10.2026)",
+   "url": "https://www.investegate.co.uk/announcement/rns/bp--bp./3q26-bp-plc-part-1-of-1/9849203",
+   "abgerufen": "2026-12-25"
+  },
+  {
+   "titel": "BP: Strategy and Outlook Update (RNS, 15.12.2026)",
+   "url": "https://www.investegate.co.uk/announcement/rns/bp--bp./bp-strategy-and-outlook-update-2026-/9926874",
+   "abgerufen": "2026-12-25"
+  },
+  {
+   "titel": "BP: Treuhandfonds für Deepwater-Horizon-Zahlungen (RNS, 03.12.2026)",
+   "url": "https://www.investegate.co.uk/announcement/rns/bp--bp./bp-confirms-plans-for-remaining-dwh-payments-/9907800",
+   "abgerufen": "2026-12-25"
+  },
+  {
+   "titel": "F&L Asia: bp meldet Abschluss des Castrol-Geschäfts mit Stonepeak",
+   "url": "https://www.fuelsandlubes.com/bp-completes-castrol-sale-to-stonepeak-for-usd-6-billion/",
+   "abgerufen": "2026-12-25"
+  }
+ ]
+}

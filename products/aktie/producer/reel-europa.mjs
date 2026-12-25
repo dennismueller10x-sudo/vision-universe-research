@@ -6,7 +6,7 @@
    Verzeichnis aktie/reel-content/europa/index.json: tickers (Kürzel → Stand) wie das US-Verzeichnis, dazu securityIds (securityId → Kürzel),
    damit die Aktienseite eine Europa-Aktie über das Kürzel oder die securityId findet.
    Prüfung gegen die Fiscal.ai-Zahlen der Europa-Aktiendatei (discover/data/europe/fundamentals/<securityId>.json) statt gegen die SEC:
-   Sparten-Summe ±2 % (wie US) zum Konzernumsatz desselben Geschäftsjahrs, Einheit in der Berichtswährung (Euro, bei Dollar-Berichtern Dollar), Datenstand nicht nach dem jüngsten Quartal.
+   Sparten-Summe ±2 % (wie US) zum Konzernumsatz desselben Geschäftsjahrs, Einheit in der Berichtswährung (€, $, £, CHF, SEK, DKK, NOK), Datenstand nicht nach dem jüngsten Quartal.
    Aufrufe:
      node products/aktie/producer/reel-europa.mjs --plan [--n 40] [--json]   Warteschlange: DAX, dann MDAX, TecDAX, Leitindizes, Rest; je Gruppe Börsenwert
      node products/aktie/producer/reel-europa.mjs --check [<Kürzel> …]       prüft die Dateien (ohne Kürzel: alle)
@@ -19,10 +19,14 @@ import { createRequire } from "node:module";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 const R = createRequire(import.meta.url)(join(ROOT, "aktie", "reel.js"));
-export const PATHS = { dir: join(ROOT, "aktie", "reel-content", "europa"), europe: join(ROOT, "discover", "data", "europe") };
-/* Einheit der Sparten in der Berichtswährung des Unternehmens (Fiscal.ai `fetch.currency`): Euro, bei Dollar-Berichtern (QIAGEN) Dollar. */
-export const UNIT = { "Mrd. €": 1e9, "Mio. €": 1e6, "Mrd. $": 1e9, "Mio. $": 1e6 };
-const WAEHRUNG = { EUR: "€", USD: "$" };
+export const PATHS = { dir: join(ROOT, "aktie", "reel-content", "europa"), europe: join(ROOT, "discover", "data", "europe"),
+  ausgelassen: join(ROOT, "products", "aktie", "producer", "reel-ausgelassen-europa.json") };
+/* Einheit der Sparten in der Berichtswährung des Unternehmens (Fiscal.ai `fetch.currency`): Euro, bei Dollar-Berichtern (QIAGEN) Dollar,
+   sonst Pfund, Franken, Kronen (London, Zürich, Stockholm, Kopenhagen, Oslo): die Zahl steht so im Bericht und wird nicht umgerechnet. */
+export const WAEHRUNG = { EUR: "€", USD: "$", GBP: "£", CHF: "CHF", SEK: "SEK", DKK: "DKK", NOK: "NOK", GEL: "GEL" };
+export const UNIT = Object.fromEntries(Object.values(WAEHRUNG).flatMap((w) => [["Mrd. " + w, 1e9], ["Mio. " + w, 1e6]]));
+/* Felder, die fehlen dürfen, wenn die Firma nichts dazu veröffentlicht: `ohneFelder: { segmente: "Grund in einem Satz" }`. */
+const ENTBEHRLICH = ["segmente", "zuletzt"];
 const MAX_ALTER_TAGE = 120, BERICHT_TAGE = 60;
 /* Reihenfolge der Indizes (Auftrag 21.12.2026: DAX und MDAX bevorzugt). */
 export const INDEX_RANG = ["DAX", "MDAX", "TecDAX", "SDAX", "EURO STOXX 50"];
@@ -50,8 +54,10 @@ const rang = (idx) => { const r = INDEX_RANG.findIndex((i) => idx.includes(i)); 
 const dateien = (dir) => existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith(".json") && f !== "index.json").sort() : [];
 
 /* Warteschlange: Europa-Aktien mit Geschäftszahlen ohne Datei; DAX zuerst, dann MDAX, TecDAX, SDAX, EURO STOXX 50, Rest; je Gruppe größter Börsenwert. */
-export function plan({ dir = PATHS.dir, europe = PATHS.europe } = {}) {
+export function plan({ dir = PATHS.dir, europe = PATHS.europe, ausgelassen = PATHS.ausgelassen } = {}) {
   const done = new Set(dateien(dir).map((f) => f.slice(0, -5))), rows = [];
+  /* Mit Absicht ohne Datei (Mantel, Fonds, nicht mehr gehandelt), je Kürzel ein Grund. */
+  if (existsSync(ausgelassen)) for (const t of Object.keys(J(ausgelassen).aktien || {})) done.add(t);
   for (const k of katalog(europe).values()) {
     if (done.has(k.ticker)) continue;
     const f = fundamentals(k.securityId, europe);
@@ -71,7 +77,11 @@ export function check(t, { dir = PATHS.dir, europe = PATHS.europe, kat = katalog
   if (!c.datenstand) e.push("datenstand fehlt: Periodenende des jüngsten gelesenen Jahres- oder Quartalsberichts (JJJJ-MM-TT)");
   if (!Array.isArray(c.belege) || c.belege.length < 2) e.push("belege: mindestens zwei");
   /* Owner 21.12.2026: Europa wie eine neu aufgenommene US-Aktie, vollständig: Geschäftsmodell, Sparten, Burggraben, Zuletzt passiert. */
-  for (const feld of ["geschaeft", "segmente", "burggraben", "zuletzt"]) if (c[feld] === undefined) e.push(feld + " fehlt (vollständig wie eine US-Datei)");
+  for (const feld of ["geschaeft", "segmente", "burggraben", "zuletzt"]) {
+    const grund = c.ohneFelder && c.ohneFelder[feld];
+    if (c[feld] === undefined && !(ENTBEHRLICH.includes(feld) && typeof grund === "string" && grund.length >= 20)) e.push(feld + " fehlt (vollständig wie eine US-Datei)" + (ENTBEHRLICH.includes(feld) ? "; veröffentlicht die Firma nichts dazu: ohneFelder." + feld + " mit Grund in einem Satz" : ""));
+    if (c[feld] !== undefined && grund !== undefined) e.push("ohneFelder." + feld + ": Feld ist vorhanden, Eintrag streichen");
+  }
   const k = kat.get(t);
   if (!k) return e.concat("Aktie nicht im Europa-Universum (discover/data/europe/catalog.json)");
   if (c.securityId !== k.securityId) e.push("securityId: erwartet " + k.securityId);
@@ -85,11 +95,11 @@ export function check(t, { dir = PATHS.dir, europe = PATHS.europe, kat = katalog
   }
   if (c.segmente && Array.isArray(c.segmente.items)) {
     const u = UNIT[c.segmente.einheit];
-    const w = WAEHRUNG[f.waehrung] || "€";
+    const w = WAEHRUNG[f.waehrung] || f.waehrung;
     if (!u || !c.segmente.einheit.endsWith(w)) e.push("segmente.einheit: „Mrd. " + w + "“ oder „Mio. " + w + "“ (Berichtswährung " + f.waehrung + ")");
     else if (f.umsatz && c.segmente.gj === f.geschaeftsjahr && !c.segmente.ohneSummenabgleich) {
       const sum = c.segmente.items.reduce((a, s) => a + (s.umsatz || 0), 0) * u, dev = sum / f.umsatz - 1;
-      if (Math.abs(dev) > 0.02) e.push("Sparten-Umsätze ergeben " + (sum / 1e9).toFixed(2) + " Mrd. €, Konzernumsatz laut Aktiendatei " + (f.umsatz / 1e9).toFixed(2) + " Mrd. € (" + (dev * 100).toFixed(1) + " %); weicht die Abgrenzung ab (Banken, Versicherer), segmente.ohneSummenabgleich mit Grund");
+      if (Math.abs(dev) > 0.02) e.push("Sparten-Umsätze ergeben " + (sum / 1e9).toFixed(2) + " Mrd. " + w + ", Konzernumsatz laut Aktiendatei " + (f.umsatz / 1e9).toFixed(2) + " Mrd. " + w + " (" + (dev * 100).toFixed(1) + " %); weicht die Abgrenzung ab (Banken, Versicherer), segmente.ohneSummenabgleich mit Grund");
     }
     if (c.segmente.ohneSummenabgleich !== undefined && (typeof c.segmente.ohneSummenabgleich !== "string" || c.segmente.ohneSummenabgleich.length < 20)) e.push("segmente.ohneSummenabgleich: Grund in einem Satz");
   }
