@@ -1,18 +1,18 @@
 {
   "schemaVersion": "freshness-health-1.0.0",
   "contractVersion": "freshness-contract-1.0.0",
-  "checkedAt": "2026-12-25T22:35:57.834Z",
+  "checkedAt": "2026-12-25T23:32:05.557Z",
   "target": "repository",
   "market": {
     "state": "HOLIDAY",
     "localDate": "2026-12-25",
-    "localTime": "17:35:57",
+    "localTime": "18:32:05",
     "lastCompletedSession": "2026-12-24",
     "currentSession": null,
     "expectedIntradaySession": "2026-12-24"
   },
   "intraday": {
-    "indexGeneratedAt": "2026-12-25T22:35:40.736Z",
+    "indexGeneratedAt": "2026-12-25T06:22:07.260Z",
     "indexSchema": "intraday-index-1.1.0",
     "displaySession": {
       "sessionDate": "2026-12-24",
@@ -34,15 +34,15 @@
     "dataState": "LAST_SESSION",
     "dataReason": "sessionCompleteNoLateTrades",
     "dataLabel": "Letzter Handelstag · Donnerstag",
-    "entries": 1828,
+    "entries": 1826,
     "byState": {
       "LIVE": 0,
-      "LAST_SESSION": 1801,
+      "LAST_SESSION": 1799,
       "STALE": 27,
       "UNAVAILABLE": 0
     },
     "byReason": {
-      "lastCompletedSession": 1743,
+      "lastCompletedSession": 1741,
       "sessionCompleteNoLateTrades": 58,
       "lastSessionMissing": 27
     },
@@ -81,13 +81,13 @@
     "state": "OK"
   },
   "daily": {
-    "universeAsOf": "2026-12-24",
-    "generatedAt": "2026-12-25T17:00:52.614Z",
+    "universeAsOf": "2026-12-25",
+    "generatedAt": "2026-12-25T23:32:00.065Z",
     "state": "LAST_SESSION",
     "basis": "series",
     "summaryState": "LAST_SESSION",
-    "reason": "lastCompletedSession",
-    "label": "Schluss Donnerstag",
+    "reason": "aheadOfClock",
+    "label": "Schluss Heute",
     "seriesState": "LAST_SESSION",
     "summaryContradictsSeries": false,
     "expectedSession": "2026-12-24",
@@ -100,7 +100,7 @@
         "UNAVAILABLE": 0
       },
       "byReason": {
-        "lastCompletedSession": 40
+        "aheadOfClock": 40
       },
       "staleSample": [],
       "seriesIndexCount": 5745
