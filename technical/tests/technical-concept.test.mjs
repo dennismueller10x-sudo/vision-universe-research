@@ -55,7 +55,7 @@ test("TX02 Chart-Seite: Urteil, Zonen, drei Sätze, Zonen-Kacheln, Befunde heute
 
 test("Klickentwurf Modul-Aktienseiten (#modul-technical, Owner 17.11.2026): Reihenfolge der Chart-Seite, Karussell, Zonen-Karte, Verlauf, Kapitel-Liste, Pillen vor der Fußzeile", () => {
   const simple = app.slice(app.indexOf("  function renderSimple(body, X) {"), app.indexOf("  function zoneCard(lv, close, sh) {"));
-  const order = ["tk-say", "explainBtn, sh(\"Kursverlauf\")", "host, guideHost, legend, togs", "sh(\"Der Chart in drei Sätzen\", [storyInfo]), story", "zoneCard(lv, S.close[t], sh)", "bh[0], bh[1], verlauf", "sh(\"Kapitel\"), chapters, foot"].map((x) => simple.indexOf(x));
+  const order = ["tk-say", "explainBtn, sh(\"Kursverlauf\"", "storyBar, host, guideHost, legend, togs", "sh(\"Der Chart in drei Sätzen\", [storyInfo]), story", "zoneCard(lv, S.close[t], sh)", "bh[0], bh[1], verlauf", "sh(\"Kapitel\"), chapters, foot"].map((x) => simple.indexOf(x));
   assert.ok(order.every((x, i) => x > 0 && (!i || x > order[i - 1])), "Reihenfolge: " + order.join(","));
   assert.match(simple, /class: "tk-rail tk-story", role: "list"/, "drei Sätze als Karussell");
   assert.match(simple, /U\.ring\(g\.value, \{ size: 54/, "Schwung mit Ring");
