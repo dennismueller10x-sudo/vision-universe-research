@@ -33,15 +33,13 @@ img{display:block;max-width:100%;height:auto}
 @media(max-width:380px){.brand{width:155px}.header-link{font-size:10px}}
 
 /* Hell und Dunkel (Owner 24.12.2026): nur Darstellung, Texte unverändert. Die Wahl steht in <html data-theme> (web/theme.js);
-   ohne Wahl gilt die Einstellung des Geräts. Ältere Browser ohne light-dark() behalten die dunkle Fassung von oben. */
+   ohne Wahl ist die Seite hell. Ältere Browser ohne light-dark() behalten die dunkle Fassung von oben. */
 @supports(color:light-dark(#000,#fff)){
 :root{color-scheme:light;--ink:light-dark(#000,#f4f5f1);--muted:light-dark(#55606a,#b0bac2);--line:light-dark(#e2e6e8,#283034);background:light-dark(#fff,#080a0c)}
 :root[data-theme=dark]{color-scheme:dark}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark}}
 body{background:light-dark(#fff,#080a0c)}
 .brand img{filter:none}
 :root[data-theme=dark] .brand img{filter:invert(1) brightness(1.08)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .brand img{filter:invert(1) brightness(1.08)}}
 .header-link{color:light-dark(#3d464d,#c5cdd2)}
 .legal h2{color:light-dark(#000,#f4f5f1)}
 .legal p,.legal address,.legal li{color:light-dark(#2a3035,#c0c9cf)}
@@ -58,5 +56,4 @@ body{background:light-dark(#fff,#080a0c)}
 .thsw svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .thsw .thsw-sun{display:none}
 :root[data-theme=dark] .thsw .thsw-sun{display:block}:root[data-theme=dark] .thsw .thsw-moon{display:none}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .thsw .thsw-sun{display:block}:root:not([data-theme=light]) .thsw .thsw-moon{display:none}}
 }

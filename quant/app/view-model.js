@@ -521,8 +521,8 @@
   var FIELD_WORD = {
     technicalTrend: "Trend", technicalSetupStatus: "Aufbau des Setups", technicalMomentum: "Kursdynamik",
     technicalVolatility: "Schwankung", technicalVolume: "Handelsvolumen", technicalTrigger: "Auslöser",
-    technicalConfluence: "Übereinstimmung der Signale", technicalOpportunity: "Chance-Risiko-Lage",
-    technicalStructure: "Kursstruktur", technicalRiskReward: "Chance-Risiko-Verhältnis"
+    technicalConfluence: "Übereinstimmung der Signale", technicalOpportunity: "Lage laut Methode",
+    technicalStructure: "Kursstruktur", technicalRiskReward: "Abstand zu Marken laut Methode"
   };
   var VALUE_WORD = {
     BULLISH: "aufwärts", BEARISH: "abwärts", NEUTRAL: "seitwärts", COMPLETE: "vollständig", PARTIAL: "teilweise",
