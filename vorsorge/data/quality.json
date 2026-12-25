@@ -7,29 +7,29 @@
   "report": {
    "schemaVersion": "vu-vorsorge-ingest-report-1.0.0",
    "ingest": "vorsorge-ingest-2.0.0",
-   "activeTickers": 7703,
+   "activeTickers": 401,
    "extraEtfs": 272,
-   "onlyExtra": false,
+   "onlyExtra": true,
    "universeRows": 7573,
-   "keptFromPreviousRuns": 4,
-   "processedOk": 7569,
+   "keptFromPreviousRuns": 7302,
+   "processedOk": 271,
    "notFound": 0,
-   "noPrices": 134,
+   "noPrices": 130,
    "failed": 134,
    "pending": 0,
    "complete": true,
    "stoppedBecause": null,
    "thisRun": {
-    "requests": 14183,
+    "requests": 1,
     "rateLimited": 0,
-    "minutes": 189,
-    "newlyAttempted": 7091
+    "minutes": 0,
+    "newlyAttempted": 0
    }
   },
   "catalog": {
    "schemaVersion": "vu-vorsorge-catalog-stats-1.0.0",
    "source": "https://apimedia.tiingo.com/docs/tiingo/daily/supported_tickers.zip",
-   "catalogRows": 109862,
+   "catalogRows": 109871,
    "etfRows": 10329,
    "malformedRows": 221,
    "activeRows": 7434,
@@ -79,7 +79,7 @@
     "NMFQS": 1
    },
    "otherAssetTypes": {
-    "Stock": 49610,
+    "Stock": 49619,
     "Mutual Fund": 49923
    },
    "staleBefore": "2026-11-24",
