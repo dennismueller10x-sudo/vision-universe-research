@@ -154,6 +154,16 @@ Europäische Aktien mit Fiscal-Geschäftszahlen (`discover/data/europe/fundament
 - **Was es für Europa nicht gibt** (ausgeblendet, kein Platzhalter): Quartale, Branche und Branchenvergleich, Analysten, Checklisten, „Zahlen in Quant“, Dividendenjahre in Folge. Der Bewertungsmaßstab ist der Median europäischer Aktien (`index.json#valuationContext`, `EUROPE_FISCAL`). Leere Werte nennen „nicht in den Geschäftszahlen (Fiscal.ai)“ statt der SEC.
 - **US unverändert:** NVDA und AAPL (Übersicht, Bewertung, Dividende, Finanzen, Kennzahlen, Kennzahl) sind vor und nach der Änderung pixel- und textgleich.
 
+## Europa: Abgleich mit amtlichen Jahresberichten (Stand 25.12.2026)
+
+Die Europa-Geschäftszahlen (Fiscal.ai) werden je Titel gegen den jüngsten amtlichen Konzernabschluss (iXBRL/ESEF) geprüft: Umsatz, operatives Ergebnis, Konzernergebnis der Anteilseigner, Gewinn je Aktie, Bilanzsumme, Eigenkapital, operativer Cashflow, jeweils letztes Geschäftsjahr und Vorjahr.
+
+- **Quelle:** `scripts/official-filings/europe-official-facts.mjs` → `discover/data/europe-esef/official-facts.json`, aus den amtlichen Registern (FR, GB, ES, SE, NL, NO, DK/FI), `filings.xbrl.org` und gelisteten Paketen der Emittenten. Lauf: Job `esef` in `europe-fundamentals.yml`, wöchentlich, ohne Credits. Fällt eine Quelle aus, bleibt der gespeicherte Stand. Die Pakete der Emittenten stehen in `scripts/official-filings/europe-official-sources.json` (Suche auf den Firmenseiten am 25.12.2026: 28 Emittenten; dort auch, wo nichts verlinkt oder der Abruf gesperrt ist).
+- **Regel** (`core/europe-official-check.js`): bis 1 % Abweichung stimmt der Wert (Gewinn je Aktie zusätzlich 1,5 Cent). Entspricht er einer anderen Zeile desselben Berichts (fortgeführte Geschäfte, sonstige Erträge, Erträge von Banken und Versicherern), wird das nur gekennzeichnet. Sonst gilt der amtliche Wert mit Quelle, Datum und Tag (`official` am Datensatz); ist er nicht eindeutig, wird der Anbieterwert zurückgehalten.
+- **Anwendung:** `scripts/firecrawl/europe-official.mjs` bei jedem Abruf und Reindex, ohne Netz. Der Anbieterwert bleibt umkehrbar gespeichert, damit ein neuer Bericht immer gegen ihn rechnet.
+- **Ohne maschinenlesbaren Bericht** (Schweiz, viele deutsche Titel, Freiverkehr) bleibt der Anbieterwert. Belegte grobe Abweichungen stehen mit Geschäftsbericht in `scripts/official-filings/europe-official-overrides.json`; sie halten zurück und setzen nie eine Zahl ein.
+- **Fehlerquote:** Laufbericht und `index.json#officialCheck`.
+
 ## Grenzen
 
 - **Segmentdaten** stehen nicht in den SEC-Companyfacts; nicht enthalten.

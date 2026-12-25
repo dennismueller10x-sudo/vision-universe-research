@@ -134,7 +134,7 @@ function projection({ fyEnds = ['2021-12-31', '2022-12-31', '2023-12-31', '2024-
   const last = fyEnds.length - 1;
   return {
     schema: 'vu-europe-fundamentals-1', securityId: 'ref_TEST_DE_XETR', ticker: 'TEST.DE', name: 'Test AG',
-    source: { mapping: 'fiscal-fundamentals-1.2.0', projection: 'fundamental-projection-1.0.0' },
+    source: { mapping: 'fiscal-fundamentals-1.3.0', projection: 'fundamental-projection-1.0.0' },
     fetch: { reportingTemplate: template, currency: 'EUR' },
     fundamentals: {
       available: true, units: { revenue: 'EUR' },
@@ -526,4 +526,14 @@ test('EQ-20 · Erzeuger liest den Fiscal-Schluss (FISCAL_ADJUSTED_CLOSE) als sch
   assert.match(src, /alreadyAdjusted = !!res\.data\.splitAdjusted \|\| res\.data\.basis === "FISCAL_ADJUSTED_CLOSE"/);
   assert.match(src, /noTradeDates: AnalysisInput\.noTradeDates\(raw\), confirmedMoveDates: AnalysisInput\.confirmedMoveDates\(raw\)/);
   assert.equal(EQ.VERSION, 'europe-quant-2.1.0');
+});
+
+test("Rangliste „Alle“: neben dem gemeinsamen Platz steht der Platz der eigenen Region (wie auf der Aktienseite)", () => {
+  const src = readFileSync(new URL("../app/page-ranking.js", import.meta.url), "utf8");
+  const body = /function regionPlace\(tag, region, r\) \{[^\n]*\}/.exec(src);
+  assert.ok(body, "regionPlace fehlt");
+  const f = new Function("esc", "de", "europe", body[0] + "; return regionPlace;")(String, (n) => n.toLocaleString("de-DE"), {});
+  assert.equal(f("USA", "USA", { place: 470 }), "USA · Platz 470");
+  assert.equal(f("DE", "Europa", { place: 225 }), "DE · Platz 225 in Europa");
+  assert.equal(f("DE", "Europa", { place: null }), "DE");
 });

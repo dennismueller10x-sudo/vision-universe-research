@@ -8,6 +8,7 @@
        acct: Konto, in das die Gerätewahl schon übernommen wurde (adopt, einmal je Konto).
        GOAL: "vorsorge" | "aktie" | "ideen" | "signale"
        MODE: "beginner" (Einsteiger) | "advanced" (Fortgeschritten) | "pro" (Profi)
+     localStorage "vu-discover-watchlist-v1" = ["NVDA",…]: ohne Anmeldung kommen die gewählten Aktien dazu (watchLocal)
      localStorage "vu-start-path" (Startseite, nur Vorauswahl): "anfaenger" | "verstehen" | "profi"
    Ohne Anmeldung bleibt die Wahl auf dem Gerät; nach der Anmeldung übernimmt adopt() sie einmal ins Konto,
    solange das Konto den ersten Start noch nicht kennt (settings.onboardedAt leer). Danach gilt das Konto.
@@ -65,6 +66,18 @@
     try { if (s) s.setItem(KEY, JSON.stringify(next)); } catch (e) { /* privater Modus: Wahl gilt nur für diese Seite */ }
     return next;
   }
+  /* Ohne Konto: gewählte Aktien auf die Watchlist dieses Geräts (Schlüssel und Regeln wie discover/app.js#saveWatchlist). Vorhandene bleiben. */
+  var WATCH_KEY = 'vu-discover-watchlist-v1';
+  function watchLocal(tickers, ls) {
+    var s = store(ls), list = [];
+    try { list = JSON.parse((s && s.getItem(WATCH_KEY)) || '[]'); } catch (e) { list = []; }
+    if (!Array.isArray(list)) list = [];
+    var fresh = clean({ tickers: tickers }).tickers.filter(function (t, i, a) { return list.indexOf(t) < 0 && a.indexOf(t) === i; });
+    if (!fresh.length) return list;
+    list = fresh.concat(list).slice(0, 100);
+    try { if (s) s.setItem(WATCH_KEY, JSON.stringify(list)); } catch (e) { /* privater Modus: nichts gemerkt */ }
+    return list;
+  }
   /* Konto (Z1, workers/vu-account): settings.goal vorsorge|aktie|ideen|strategien, settings.experienceLevel beginner|advanced|pro,
      settings.onboardedAt (PATCH true, der Server setzt die Zeit). Auf dem Gerät heißt das Ziel „signale“. */
   var GOAL_TO_ACCOUNT = { vorsorge: 'vorsorge', aktie: 'aktie', ideen: 'ideen', signale: 'strategien' };
@@ -105,5 +118,5 @@
   }
   function goalCard(goal) { return GOALS[goal] || NO_GOAL; }
   return Object.freeze({ KEY: KEY, PATH_KEY: PATH_KEY, GOALS: GOALS, GOAL_ORDER: GOAL_ORDER, MODES: MODES, MODE_ORDER: MODE_ORDER, FROM_PATH: FROM_PATH,
-    POPULAR: POPULAR, NO_GOAL: NO_GOAL, read: read, write: write, effective: effective, toAccount: toAccount, adoptPatch: adoptPatch, adopt: adopt, goalCard: goalCard });
+    POPULAR: POPULAR, NO_GOAL: NO_GOAL, read: read, write: write, effective: effective, toAccount: toAccount, watchLocal: watchLocal, adoptPatch: adoptPatch, adopt: adopt, goalCard: goalCard });
 });

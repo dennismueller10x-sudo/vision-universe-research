@@ -68,6 +68,10 @@ on:
       - 'scripts/supertrader/build.mjs'
       - 'products/vorsorge/**'
       - 'scripts/vorsorge/**'
+      - '.github/workflows/vorsorge-etf-welt.yml'
+      - 'scripts/ci/overlay-data-branch.mjs'
+      - 'core/health.js'
+      - 'core/registry/schedule.json'
       - 'core/identity.js'
       - 'index.html'
       - 'konto/push-settings.js'
@@ -637,6 +641,8 @@ jobs:
 
       - name: Run fetch-script logic unit tests (no network)
         run: python3 -m unittest products/hedgefonds/tests/test_fetch_edgar_data.py -v
+      - name: Publikationssperre und CIK-Zuordnung
+        run: python3 -m unittest products/hedgefonds/tests/test_publication_and_meta.py -v
 
   # --- landing: vormals landing-ci.yml
   landing:

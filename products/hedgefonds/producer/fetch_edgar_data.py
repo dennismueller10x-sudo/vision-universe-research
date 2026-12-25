@@ -83,7 +83,10 @@ INDEX_TOP = 10               # Top-Positionen je Fonds in der Übersicht
 HISTORY_QUARTERS = 8
 BULK_EXTRA = 40              # "Weitere Institutionen"
 BULK_DETAIL_HOLDINGS = 100
-REQUEST_DELAY = 0.15         # SEC erlaubt ~10 Anfragen/s
+BULK_LOOKBACK_QUARTERS = 4   # so viele Quartale zurück wird ein Sammeldatensatz gesucht
+BULK_INDEX_URL = "https://www.sec.gov/data-research/sec-markets-data/form-13f-data-sets"
+MAX_CURATED_ERRORS = 3       # mehr nicht ladbare Investoren -> Lauf endet rot, nichts wird geschrieben
+REQUEST_DELAY = 0.15        # SEC erlaubt ~10 Anfragen/s
 MAX_RETRIES = 3
 BULK_VALUE_TOLERANCE = 0.15
 UNCHANGED_PCT = 0.5          # Stückzahländerung darunter gilt als unverändert
@@ -542,15 +545,51 @@ def bulk_window_for_report_period(report_date):
     return f"01{_MONTH_ABBR[start_month]}{start_year}-{last_day:02d}{_MONTH_ABBR[deadline_month]}{deadline_year}"
 
 
-def bulk_zip_url_for_period(report_date):
+# Ablageorte der Sammeldateien bei der SEC, neuester zuerst. Dateien ab dem Fenster Juni 2026 liegen unter
+# datastandardsinnovation, ältere unter structureddata; mit nur dem alten Pfad fielen ab 07.12.2026 über 900 Fonds aus.
+BULK_DIRS = ("datastandardsinnovation", "structureddata")
+
+
+def bulk_zip_urls_for_period(report_date):
     window = bulk_window_for_report_period(report_date)
-    return f"https://www.sec.gov/files/structureddata/data/form-13f-data-sets/{window}_form13f.zip"
+    return [f"https://www.sec.gov/files/{d}/data/form-13f-data-sets/{window}_form13f.zip" for d in BULK_DIRS]
+
+
+def bulk_zip_url_for_period(report_date):
+    return bulk_zip_urls_for_period(report_date)[-1]
+
+
+def download_bulk_url(url):
+    time.sleep(REQUEST_DELAY)
+    return zipfile.ZipFile(io.BytesIO(http_get(url, timeout=300)))
 
 
 def download_bulk_zip(report_date):
-    time.sleep(REQUEST_DELAY)
-    data = http_get(bulk_zip_url_for_period(report_date), timeout=300)
-    return zipfile.ZipFile(io.BytesIO(data))
+    failures = []
+    for url in bulk_zip_urls_for_period(report_date):
+        try:
+            return download_bulk_url(url)
+        except (RuntimeError, zipfile.BadZipFile) as exc:
+            failures.append(f"{url}: {exc}")
+    raise RuntimeError("; ".join(failures))
+
+
+def bulk_links_from_index(page):
+    """ZIP-Links der SEC-Verzeichnisseite der 13F-Datensätze, in Seitenreihenfolge
+    (jüngster zuerst). Fängt ab, dass die SEC einen Datensatz unter einem
+    anderen Namen ablegt, als bulk_window_for_report_period ihn errechnet."""
+    out = []
+    for href in re.findall(r'href="([^"]*form13f[^"]*\.zip)"', page, flags=re.I):
+        url = urllib.parse.urljoin(BULK_INDEX_URL, html.unescape(href))
+        if url not in out:
+            out.append(url)
+    return out
+
+
+def bulk_period_from_data(data):
+    """Häufigstes Berichtsdatum im Datensatz = sein Quartal."""
+    periods = Counter(f["reportDate"] for f in data.values() if f.get("reportDate"))
+    return periods.most_common(1)[0][0] if periods else None
 
 
 def previous_report_period(report_date):
@@ -822,16 +861,42 @@ def classify_bulk_fund(name):
 
 
 def load_latest_bulk(today):
-    """Lädt den jüngsten veröffentlichten Bulk-Datensatz (max. 2 Versuche)."""
-    period = latest_closed_report_period(today)
-    for candidate in (period, previous_report_period(period)):
-        print(f"Bulk: lade {bulk_zip_url_for_period(candidate)}", file=sys.stderr)
+    """Lädt den jüngsten veröffentlichten Bulk-Datensatz.
+
+    Die SEC veröffentlicht die Datensätze mit Verzug und nicht immer unter dem
+    errechneten Namen (01jun2026-31aug2026 gab es bis Dezember 2026 nicht).
+    Darum BULK_LOOKBACK_QUARTERS Quartale zurückgehen statt nur zwei; fehlen
+    die beiden jüngsten, zusätzlich die Verzeichnisseite der SEC lesen."""
+    periods = [latest_closed_report_period(today)]
+    while len(periods) < BULK_LOOKBACK_QUARTERS:
+        periods.append(previous_report_period(periods[-1]))
+    computed = [u for p in periods for u in bulk_zip_urls_for_period(p)]
+    for i, candidate in enumerate(periods):
+        print(f"Bulk: lade Sammeldatensatz {bulk_window_for_report_period(candidate)}", file=sys.stderr)
         try:
             data = parse_bulk_quarter(download_bulk_zip(candidate))
             print(f"  OK: {len(data)} Filer", file=sys.stderr)
             return candidate, data
         except Exception as exc:  # noqa: BLE001
             print(f"  nicht ladbar: {exc}", file=sys.stderr)
+        if i != 1:
+            continue
+        try:
+            listed = bulk_links_from_index(http_get(BULK_INDEX_URL).decode("utf-8", "replace"))
+        except Exception as exc:  # noqa: BLE001
+            print(f"Bulk: Verzeichnisseite nicht lesbar: {exc}", file=sys.stderr)
+            continue
+        for url in [u for u in listed if u not in computed][:2]:
+            print(f"Bulk: lade {url} (von der Verzeichnisseite)", file=sys.stderr)
+            try:
+                data = parse_bulk_quarter(download_bulk_url(url))
+                found = bulk_period_from_data(data)
+                if found and found >= periods[-1]:
+                    print(f"  OK: {len(data)} Filer, Quartal {found}", file=sys.stderr)
+                    return found, data
+                print(f"  zu alt ({found}) – verworfen", file=sys.stderr)
+            except Exception as exc:  # noqa: BLE001
+                print(f"  nicht ladbar: {exc}", file=sys.stderr)
     return None, {}
 
 
@@ -897,7 +962,33 @@ def resolve_fund(meta, bulk, bulk_period=None, exclude=()):
             return cik, sub, filings
     if fallback:
         return fallback
+    # Letzter Weg ohne Sammeldatensatz: Namenssuche in der EDGAR-Volltextsuche.
+    since = bulk_period or previous_report_period(latest_closed_report_period(date.today()))
+    for cik, name, _period in fts_newer_ciks(meta, since, tried):
+        try:
+            sub, filings = load_submissions(cik)
+        except Exception as exc:  # noqa: BLE001
+            print(f"  Kandidat {cik} nicht ladbar: {exc}", file=sys.stderr)
+            continue
+        if latest_13f_period(filings):
+            print(f"  Auflösung über Volltextsuche: {name} -> CIK {cik}", file=sys.stderr)
+            return cik, sub, filings
     raise RuntimeError(f"Keine passende CIK für {patterns} gefunden")
+
+
+def run_alarms(bulk, errors, old_universe_count, allow_no_bulk=False):
+    """Gründe, den Lauf rot enden zu lassen, statt alte Daten still stehen zu
+    lassen (Lauf vom 21.12.2026: grün, aber 25 von 76 Investoren nicht
+    aktualisiert und die weiteren Hedgefonds von 920 auf 0 gelöscht)."""
+    out = []
+    if not bulk and not allow_no_bulk:
+        out.append(f"SEC-Sammeldatensatz nicht ladbar – ohne ihn würden die weiteren Hedgefonds "
+                   f"(bisher {old_universe_count}) entfernt. Bewusst ohne ihn laufen: "
+                   f"HEDGEFONDS_ALLOW_NO_BULK=1")
+    if len(errors) > MAX_CURATED_ERRORS:
+        out.append(f"{len(errors)} Investoren nicht ladbar (erlaubt: {MAX_CURATED_ERRORS}): "
+                   + ", ".join(e["slug"] for e in errors))
+    return out
 
 
 def fts_newer_ciks(meta, min_period, exclude):
@@ -908,7 +999,9 @@ def fts_newer_ciks(meta, min_period, exclude):
     for pattern in [meta["match"]] + list(meta.get("altMatch") or []):
         q = urllib.parse.quote(f'"{pattern.title()}"')
         try:
-            res = sec_get_json(f"https://efts.sec.gov/LATEST/search-index?q={q}&forms=13F-HR,13F-HR/A"
+            # forms=13F-HR schließt Änderungsmeldungen ein (Stammformular); mit
+            # "13F-HR,13F-HR/A" liefert die Suche keinen einzigen Treffer.
+            res = sec_get_json(f"https://efts.sec.gov/LATEST/search-index?q={q}&forms=13F-HR"
                                f"&dateRange=custom&startdt={min_period}&enddt={date.today().isoformat()}")
         except Exception as exc:  # noqa: BLE001
             print(f"  Volltextsuche nicht möglich: {exc}", file=sys.stderr)
@@ -1859,6 +1952,15 @@ def main():
 
     if not curated:
         print("Kein einziger Fonds geladen – Abbruch ohne Schreiben.", file=sys.stderr)
+        sys.exit(1)
+    alarms = run_alarms(bulk, errors, load_json(OUTPUT_PATH, {}).get("universeCount") or 0,
+                        allow_no_bulk=os.environ.get("HEDGEFONDS_ALLOW_NO_BULK") == "1")
+    if alarms:
+        for a in alarms:
+            print(f"ALARM: {a}", file=sys.stderr)
+        for e in errors:
+            print(f"  Fehler {e['slug']}: {e['error']}", file=sys.stderr)
+        print("Abbruch ohne Schreiben – die bisherigen Daten bleiben unverändert.", file=sys.stderr)
         sys.exit(1)
 
     # Zweiter Durchgang: Fonds ohne Meldung zum aktuellen Quartal über die

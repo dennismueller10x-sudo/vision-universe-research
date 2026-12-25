@@ -734,7 +734,7 @@ body.sc .sc-ideas{--vu-cols:2}
 .sc-idea-n small{font-size:12px;font-weight:700;color:var(--vu-mute)}
 
 /* Perspektiven-Liste */
-.sc-plist{display:grid}
+.sc-plist{display:grid;grid-template-columns:minmax(0,1fr)}
 body.sc .sc-prow{display:flex;align-items:center;gap:12px;width:100%;padding:11px 0;border:0;border-top:1px solid var(--vu-hair);background:none;text-align:left;font:inherit;color:inherit;cursor:pointer;min-height:62px;border-radius:0}
 .sc-prow-main{flex:1;min-width:0}
 .sc-prow-main b{display:block;font-weight:800;font-size:15.5px}
@@ -846,7 +846,8 @@ body.sc .sc-spark-slot{display:block;width:74px;height:30px;color:var(--vu-ink);
 body.sc .sc-spark-slot svg{display:block;width:74px;height:30px;overflow:visible}
 body.sc .sc-metrics.is-row{display:grid;gap:6px;padding:6px 0 0 52px;border-top:0}
 body.sc .sc-metrics.is-row .sc-metric span{font-size:10.5px;font-weight:700;color:var(--vu-mute);min-height:0;-webkit-line-clamp:1}
-body.sc .sc-metrics.is-row .sc-metric b{font-size:14px;font-weight:800}
+body.sc .sc-metrics.is-row .sc-metric b{font-size:14px;font-weight:800;white-space:nowrap}
+@media (max-width:480px){body.sc .sc-metrics.is-row{padding-left:0;gap:10px}body.sc .sc-metrics.is-row .sc-metric b{font-size:13px}}
 body.sc .sc-metric.is-on b{background:var(--vu-lime);color:#000;border-radius:6px;padding:0 5px;display:inline-block}
 body.sc .sc-rc .sc-check{margin:0}
 body.sc .sc-compact{display:grid}
@@ -1269,7 +1270,7 @@ body.sc .sc-sheet:focus-visible{outline:0}
    Werte aus docs/design/app-konzept-2-2026-11/prototyp/quelle (shell.js, kit.js, p2.js V.screener):
    tabs2/tab, tile (#202022, Radius 22), eb, Satz 25 px/800 mit Lücken (#c8f531, Radius 9), Trefferzahl 64 px,
    pill.dk, row, btn/btn.ol 52 px, sh 22 px, rail mit Kacheln 180 px, hud 36 px, end/lk.
-   Dunkel ist Standard; Hell nimmt dieselben Maße mit hellen Flächen.
+   Hell ist Standard (Owner 25.12.2026); Dunkel nimmt dieselben Maße mit dunklen Flächen.
    ========================================================================= */
 body.sc .sc-app.sc-ak{--ak-tile:#202022;--ak-tab:#151516;--ak-dk:#232325;--ak-ink:#f4f5f1;--ak-mut:#a1a7af;--ak-line:rgba(255,255,255,.09);--ak-ol:rgba(255,255,255,.28);--ak-lc:#c8f531;--ak-bg:var(--sc-bg);
   max-width:none;padding:0 0 120px;color:var(--ak-ink);font-weight:500}

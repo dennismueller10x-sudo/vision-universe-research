@@ -27,7 +27,7 @@ on:
         options: [dax, indices, xetr, all]
         default: dax
       mode:
-        description: 'incremental (nur faellige), full (alle im Umfang neu), reindex (ohne Abruf), schluesselsuche (company/list, 0 Credits: Fiscal-Schluessel fuer nicht gefundene Titel, nur Bericht), abdeckung (company/list, 0 Credits: alle Katalogtitel, nur Bericht), esef (nur amtliche ESEF-Jahresberichte, 0 Credits)'
+        description: 'incremental (nur faellige), full (alle im Umfang neu), reindex (ohne Abruf), schluesselsuche (company/list, 0 Credits: Fiscal-Schluessel fuer nicht gefundene Titel, nur Bericht), abdeckung (company/list, 0 Credits: alle Katalogtitel, nur Bericht), esef (nur amtliche Jahresberichte holen und abgleichen, 0 Credits)'
         type: choice
         options: [incremental, full, reindex, schluesselsuche, abdeckung, esef]
         default: incremental
@@ -173,6 +173,13 @@ jobs:
   # ohne Handarbeit nachgezogen; bekannte Pakete werden nicht erneut geladen. Pakete bleiben im Runner (kein Artefakt),
   # committet wird nur discover/data/europe-esef/quant-inputs.json (Kennzahlen). Rechte: core/rights/esef-official-filings.json.
   # Quant Europa (quant-europe.yml) startet nach Abschluss dieses Workflows und liest die Datei.
+  #
+  # ABGLEICH ALLER TITEL (25.12.2026, Owner: alle Europa-Geschaeftszahlen komplett pruefen und korrigieren): Schritt
+  # "Amtlicher Faktenstand" sieht je Titel im amtlichen Register seines Landes nach (Info-financiere, FCA NSM, CNMV,
+  # Finansinspektionen, AFM, Oslo NewsWeb, Nasdaq Nordic, sonst filings.xbrl.org) und liest nur neue Berichte; bekannte
+  # Berichte werden nicht erneut geladen, ein Ausfall laesst den gespeicherten Stand stehen. Danach rechnet der Reindex die
+  # Projektionen ohne Netz neu: klare Abweichungen ersetzt der amtliche Wert, uneindeutige werden zurueckgehalten
+  # (scripts/firecrawl/europe-official.mjs). Abrufe und Fehlerquote je Quelle und das Ergebnis des Abgleichs stehen im Laufbericht.
   esef:
     needs: [zeitplan-schalter, fundamentals]
     if: >-
@@ -182,7 +189,7 @@ jobs:
        ((inputs.zeitplan != '') && needs.zeitplan-schalter.outputs.an == 'true' &&
         github.ref == 'refs/heads/main' && github.run_attempt == 1))
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
         with:
@@ -191,25 +198,38 @@ jobs:
         with:
           node-version: '22'
       - name: Tests (synthetische Pakete, kein Netz)
-        run: node --test scripts/official-filings/tests/*.test.mjs quant/tests/europe-esef-supplement.test.mjs
+        run: node --test scripts/official-filings/tests/*.test.mjs scripts/firecrawl/tests/europe-official.test.mjs quant/tests/europe-esef-supplement.test.mjs
+      - name: EZB-Kurse aus dem Datenzweig
+        run: scripts/ci/seed-data-branch.sh fxReference
+      - name: Amtlicher Faktenstand (alle Titel, nur neue Berichte)
+        run: |
+          set -euo pipefail
+          node --max-old-space-size=8192 scripts/official-filings/europe-official-facts.mjs --max-minutes=75 --report="$RUNNER_TEMP/official-facts.md"
+          cat "$RUNNER_TEMP/official-facts.md" >> "$GITHUB_STEP_SUMMARY"
       - name: ESEF-Jahreswerte
         run: |
           set -euo pipefail
           node scripts/official-filings/esef-quant-inputs.mjs | tee "$RUNNER_TEMP/esef-quant.json"
           { echo "### Europa ESEF (Quant-Eingaben)"; cat "$RUNNER_TEMP/esef-quant.json"; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Abgleich und Korrektur der Geschaeftszahlen (ohne Abruf)
+        run: |
+          set -euo pipefail
+          node scripts/firecrawl/europe-fundamentals.mjs --mode=reindex --report="$RUNNER_TEMP/abgleich.md"
+          cat "$RUNNER_TEMP/abgleich.md" >> "$GITHUB_STEP_SUMMARY"
       - name: Commit der Kennzahlen
-        # main: Teil des automatischen Laufs; claude/**-Zweige: Probelauf eines PR (nur die eigene Kennzahlendatei).
+        # main: Teil des automatischen Laufs; claude/**-Zweige: Probelauf eines PR (nur die eigenen Kennzahlendateien).
         if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/claude/')
         env:
-          PUSH_OWNED_PATHS: "discover/data/europe-esef/quant-inputs.json"
-          # Neubau nach dem Rebase (Vertrag RB): ohne Abruf aus den gelesenen Paketen dieses Laufs und dem neuen Quant-Stand.
-          PUSH_REGENERATE_PATHS: "discover/data/europe-esef/quant-inputs.json"
-          PUSH_REGENERATE: "node scripts/official-filings/esef-quant-inputs.mjs --offline"
+          PUSH_OWNED_PATHS: "discover/data/europe-esef/official-facts.json"
+          # Neubau nach dem Rebase (Vertrag RB): ohne Abruf aus dem Faktenstand dieses Laufs, dem neuen Quant-Stand und den
+          # Projektionen von main (europe-official.mjs stellt den Anbieterwert zuerst wieder her und rechnet neu).
+          PUSH_REGENERATE_PATHS: "discover/data/europe-esef/quant-inputs.json discover/data/europe/fundamentals/"
+          PUSH_REGENERATE: "node scripts/official-filings/esef-quant-inputs.mjs --offline && node scripts/firecrawl/europe-fundamentals.mjs --mode=reindex"
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add discover/data/europe-esef/quant-inputs.json
+          git add discover/data/europe-esef/official-facts.json discover/data/europe-esef/quant-inputs.json discover/data/europe/fundamentals
           if git diff --cached --quiet; then echo "Keine Aenderung"; exit 0; fi
-          git commit -m "Europa ESEF: Jahreswerte fuer Quant Europa (Lauf ${GITHUB_RUN_ID})"
+          git commit -m "Europa: Abgleich mit amtlichen Jahresberichten (Lauf ${GITHUB_RUN_ID})"
           scripts/ci/push-with-retry.sh "${GITHUB_REF_NAME}"

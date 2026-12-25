@@ -74,6 +74,8 @@ test("Elliott: zählbar nur mit Einstufung HIGH/MODERATE des Europa-Index, sonst
   const a = S.model.elliottOf(M.ewDocOf(ti, "ref_A_DE_XETR"), "ref_A_DE_XETR", null);
   assert.equal(a.countable, true);
   assert.equal(a.wave, "3");
+  assert.equal(a.direction, null, "Richtung des Szenario-Modells steht nicht als Zählung da");
+  assert.equal(M.ewDocOf(ti, "ref_A_DE_XETR").applicable.rows[0].inv, null);
   assert.equal(a.share.count, 1);
   assert.equal(S.model.elliottOf(M.ewDocOf(ti, "ref_B_DE_XETR"), "ref_B_DE_XETR", null).countable, false);
   const c = M.ewDocOf(ti, "ref_C_DE_XETR");

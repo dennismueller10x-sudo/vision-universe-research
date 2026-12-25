@@ -33,8 +33,8 @@
     EST_EBIT_FROM_PRETAX: 'geschätzt: Vorsteuerergebnis + Zinsen', EST_PRETAX_MARGIN: 'geschätzt: Vorsteuermarge' };
   /* Gruende leerer Bewertungsspalten europaeischer Zeilen (core/europe-fundamentals.js#valuation, Spalte fr). */
   var EU_HINT = { LOSS: 'Verlust', NEG_EQUITY: 'Eigenkapital negativ', NEG_EBITDA: 'EBITDA negativ', NEG_FCF: 'FCF negativ', FIN_NA: 'für Banken und Versicherer nicht definiert',
-    NO_DEBT_REPORTED: 'keine Schulden gemeldet', NO_DIVIDEND: 'keine Dividende gemeldet', FX_UNAVAILABLE: 'kein EZB-Kurs für die Berichtswährung',
-    NO_CURRENT_SHARE_COUNT: 'keine aktuelle Aktienzahl', IMPLAUSIBLE_SHARE_BASIS: 'Aktienzahl nicht plausibel', NO_EUR_PRICE: 'kein Kurs in Euro' };
+    NO_DEBT_REPORTED: 'keine Schulden gemeldet', NO_DIVIDEND: 'keine Dividende gemeldet', DIVIDEND_PERIOD_STALE: 'jüngste Dividende noch nicht in den Daten', FX_UNAVAILABLE: 'kein EZB-Kurs für die Berichtswährung',
+    NO_CURRENT_SHARE_COUNT: 'keine aktuelle Aktienzahl', IMPLAUSIBLE_SHARE_BASIS: 'Aktienzahl nicht plausibel', EPS_BASIS_UNCLEAR: 'Gewinn je Aktie nicht plausibel', NO_EUR_PRICE: 'kein Kurs in Euro' };
   /* Zurueckgehaltene Bewertung (Spalte vq, products/screener/producer/build-universe.mjs#SHARE_BASIS_COLUMNS). */
   var VQ_WITHHELD = ['mcap', 'ev', 'pe', 'peg', 'ps', 'pb', 'evSales', 'evEbitda', 'pFcf', 'fcfYield', 'eps'];
   var VQ_HINT = { FOREIGN_FILER: 'zurückgehalten: ausländischer Emittent', NON_USD_REPORTING: 'zurückgehalten: Meldung nicht in US-Dollar', IMPLAUSIBLE_SHARE_BASIS: 'zurückgehalten: Aktienzahl nicht plausibel' };

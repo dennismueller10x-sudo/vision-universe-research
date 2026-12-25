@@ -57,16 +57,24 @@
   var MONTHS = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
   function monthYear(iso) { return MONTHS[+iso.slice(5, 7) - 1] + " " + iso.slice(0, 4); }
 
-  /* Reihe (Multi-Asset) bis einschließlich Sitzung; Tages- und 5-Tages-Änderung. */
+  /* Reihe (Multi-Asset) bis einschließlich Sitzung; Tages- und Wochenänderung. */
   function seriesUpTo(points, session) {
     var out = [];
     for (var i = 0; i < (points || []).length; i++) { var p = pt(points[i]); if (isDate(p[0]) && p[0] <= session && typeof p[1] === "number") out.push(p); }
     return out;
   }
+  function weekStart(session) {
+    var t = Date.parse(session + "T00:00:00Z"), wd = (new Date(t).getUTCDay() + 6) % 7;
+    return new Date(t - wd * 864e5).toISOString().slice(0, 10);
+  }
   function move(points, session) {
     var s = seriesUpTo(points, session), n = s.length;
     if (n < 6 || s[n - 1][0] !== session) return null;
-    return { date: session, close: s[n - 1][1], d1: (s[n - 1][1] / s[n - 2][1] - 1) * 100, d5: (s[n - 1][1] / s[n - 6][1] - 1) * 100 };
+    /* „Woche“ heißt seit dem letzten Schluss vor dem Montag der Sitzungswoche (Fehlercheck 25.12.2026: Vorher zählten fünf Handelstage
+       zurück; in der Weihnachtswoche stand dort die Veränderung seit Mittwoch der Vorwoche). */
+    var mo = weekStart(session), k = n - 1;
+    while (k > 0 && s[k][0] >= mo) k--;
+    return { date: session, close: s[n - 1][1], d1: (s[n - 1][1] / s[n - 2][1] - 1) * 100, week: (s[n - 1][1] / s[k][1] - 1) * 100, weekFrom: s[k][0] };
   }
   function bpMove(points, session) {
     var s = seriesUpTo(points, session), n = s.length;
@@ -128,7 +136,7 @@
     if (third[0]) out.push(third[0].title + (third[0].title.indexOf(third[0].publisher) >= 0 ? "." : " (" + third[0].publisher + ")."));
     if (C.megacaps) { var m = C.megacaps.bars.rows[0]; out.push("Größte Bewegung unter den Schwergewichten: " + m.label + " " + fmtPct(m.value) + "."); }
     if (C.breadth) { var p = C.breadth.pairs[0], q = C.breadth.pairs[1], t = p.total || (p.a + p.b);
-      out.push(Math.round(p.b / t * 100) + " % von " + thousands(t) + " US-Aktien schlossen im Minus; " + q.b + " neuen 52-Wochen-Tiefs standen " + q.a + " Hochs gegenüber."); }
+      out.push(Math.round(p.b / t * 100) + " % von " + thousands(t) + " US-Aktien schlossen im Minus; " + q.b + (q.b === 1 ? " Aktie schloss" : " Aktien schlossen") + " auf einem 52-Wochen-Tief, " + q.a + " auf einem 52-Wochen-Hoch."); }
     if (C.context) out.push(C.context.title + ".");
     var th = b.cards.filter(function (c) { return c.topic; })[0];
     if (th) out.push(th.title + ".");
@@ -202,8 +210,8 @@
       title: (editorial && editorial.title) || headline(spy, qqq, ix.DIA),
       sub: (editorial && editorial.sub) || null,
       stats: [
-        { label: "Nasdaq 100", value: round(qqq.d1, 2), unit: "%", sub: "Woche " + fmtPct(qqq.d5) },
-        { label: "S&P 500", value: round(spy.d1, 2), unit: "%", sub: "Woche " + fmtPct(spy.d5) },
+        { label: "Nasdaq 100", value: round(qqq.d1, 2), unit: "%", sub: "Woche " + fmtPct(qqq.week) },
+        { label: "S&P 500", value: round(spy.d1, 2), unit: "%", sub: "Woche " + fmtPct(spy.week) },
         third
       ].filter(Boolean),
       chart: base && intra.length > 10 ? { kind: "intraday", label: "Nasdaq 100 im Tagesverlauf, gegen Vortagesschluss",
@@ -215,7 +223,7 @@
 
   function cardIndices(ix) {
     var rows = INDICES.filter(function (x) { return ix[x[0]]; }).map(function (x) {
-      return { label: x[1], value: round(ix[x[0]].d1, 2), sub: "Woche " + fmtPct(ix[x[0]].d5) };
+      return { label: x[1], value: round(ix[x[0]].d1, 2), sub: "Woche " + fmtPct(ix[x[0]].week) };
     });
     var sorted = rows.slice().sort(function (a, b) { return a.value - b.value; });
     var up = rows.filter(function (r) { return r.value > 0; }).length;
@@ -266,7 +274,7 @@
   function statWeek(name, w) {
     var verb = w.today < 0 ? "schwächste" : "stärkste";
     return { label: name + " in 5 Tagen", value: round(w.today, 2), unit: "%",
-      sub: w.date ? verb + " Woche seit " + monthYear(w.date) : verb + " Woche seit Beginn der Reihe" };
+      sub: w.date ? verb + " fünf Handelstage seit " + monthYear(w.date) : verb + " fünf Handelstage seit Beginn der Reihe" };
   }
 
   function cardStocks(inp, session) {
@@ -297,14 +305,14 @@
     var title = share >= 0.75 ? "Fast alles fiel: " + Math.round(share * 100) + " % der Aktien im Minus"
       : upShare >= 0.75 ? "Breiter Anstieg: " + Math.round(upShare * 100) + " % der Aktien im Plus"
       : ad.decliners > ad.advancers ? "Mehr Aktien im Minus als im Plus" : "Mehr Aktien im Plus als im Minus";
-    var hlNote = last.newLows > maxLows ? "meiste neue Tiefs seit Messbeginn am " + deDate(bl[0].asOf)
-      : last.newHighs > maxHighs ? "meiste neue Hochs seit Messbeginn am " + deDate(bl[0].asOf)
+    var hlNote = last.newLows > maxLows ? "meiste Tiefs seit Messbeginn am " + deDate(bl[0].asOf)
+      : last.newHighs > maxHighs ? "meiste Hochs seit Messbeginn am " + deDate(bl[0].asOf)
       : "Vortag " + (prev ? prev.newHighs + " / " + prev.newLows : "–");
     var series = bl.slice(-40).map(function (x) { return [x.asOf, x.above50Pct]; });
     return { id: "breadth", type: "OWN", kicker: "Marktbreite", title: title,
       pairs: [
         { label: "Gestiegen / gefallen", a: ad.advancers, b: ad.decliners, total: ad.evaluated, sub: Math.round(share * 100) + " % von " + thousands(ad.evaluated) + " US-Aktien im Minus" },
-        { label: "52-Wochen-Hochs / -Tiefs", a: last.newHighs, b: last.newLows, sub: hlNote }
+        { label: "Schluss auf 52-Wochen-Hoch / -Tief", a: last.newHighs, b: last.newLows, sub: hlNote }
       ],
       line: { label: "Anteil der Aktien über ihrer 50-Tage-Linie", unit: "%", points: series },
       source: "Vision Universe Marktbreite · US-Aktienuniversum · Tagesschluss" };
@@ -314,7 +322,7 @@
     var rows = [];
     YIELDS.forEach(function (y) { var m = inp.series[y[0]] && bpMove(inp.series[y[0]].points, session); if (m) rows.push({ label: y[1], value: m.bp, sub: String(m.level).replace(".", ",") + " %", kind: "bp" }); });
     var assets = [];
-    ASSETS.forEach(function (a) { var m = inp.series[a[0]] && move(inp.series[a[0]].points, session); if (m) assets.push({ label: a[1], value: round(m.d1, 2), sub: "Woche " + fmtPct(m.d5) }); });
+    ASSETS.forEach(function (a) { var m = inp.series[a[0]] && move(inp.series[a[0]].points, session); if (m) assets.push({ label: a[1], value: round(m.d1, 2), sub: "Woche " + fmtPct(m.week) }); });
     if (!rows.length) return null;
     var us10 = rows.filter(function (r) { return r.label === "US 10 Jahre"; })[0];
     var gold = assets.filter(function (r) { return r.label === "Gold"; })[0];
@@ -535,7 +543,7 @@
 
   var api = { SCHEMA: SCHEMA, METHOD: METHOD, THIRD_SOURCES: THIRD_SOURCES, MAX_PER_SOURCE: MAX_PER_SOURCE,
     buildBriefing: buildBriefing, checkFresh: checkFresh, summary: summary, episodes: episodes, lastComparable: lastComparable, thirdCards: thirdCards, cardAgenda: cardAgenda, AGENDA_KINDS: AGENDA_KINDS,
-    fmtPct: fmtPct, headline: headline };
+    fmtPct: fmtPct, headline: headline, move: move };
   if (isNode) module.exports = api;
   else global.VUMarketBriefing = api;
 })(typeof window !== "undefined" ? window : globalThis);

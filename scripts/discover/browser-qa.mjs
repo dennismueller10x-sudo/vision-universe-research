@@ -139,12 +139,12 @@ for(const width of (engine==='webkit'?[390]:[320,390,1440]))for(const colorSchem
  const entryStarted=Date.now();await navigate(page,base+'/discover/',{waitUntil:'domcontentloaded'});await page.locator('.v2-hero-track [data-symbol]').first().waitFor({state:'visible'});
  // Measure the cold Home entry before unrelated settings, theme and reload checks.
  await check(key+' five-second entry heuristic',async()=>{const text=await page.locator('body').innerText();assert(/Aktien/.test(text)&&/Nr\. 1 heute/i.test(text),'Entry does not explain the purpose');const viewport=page.viewportSize();/* App-Konzept 2: der erste Bildschirm ist die Aktie des Tages mit „Ansehen“ und den Reitern im Inhalt (die Suche steht im Kopf des Rahmens). */const targets=[['purpose',page.locator('.v2-hero-track .dp-hero__id h2').first()],['open',page.locator('.v2-hero-track .dp-btn').first()],['areas',page.locator('vu-navigation').locator('button.world')]];const bounds=[];for(const [label,target] of targets){const box=await target.boundingBox();assert(box&&box.width>0&&box.height>0,label+' missing');assert(box.x>=0&&box.y>=(label==='areas'?0:70)&&box.x+box.width<=viewport.width+1&&box.y+box.height<=viewport.height-75,label+' outside unobstructed first viewport');bounds.push({label,...box});}const milliseconds=Date.now()-entryStarted;firstScreenEvidence.push({key,milliseconds,bounds});assert(milliseconds<=5000,'First-screen content took '+milliseconds+' ms locally');});
- /* App-Konzept 2 (Owner 15.11.2026): Standard ist dunkel, unabhaengig vom Geraeteschema; Hell bleibt waehlbar (naechste Pruefung). */
- await check(key+' fresh visit starts dark regardless of device scheme',async()=>{
-  assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
-  assert.equal(await page.locator('html').getAttribute('data-theme-mode'),'dark');
-  assert.equal(await page.locator('vu-navigation').getAttribute('theme'),'dark');
-  assert.equal(await page.locator('meta[name="theme-color"]').getAttribute('content'),'#08080a');
+ /* Owner 25.12.2026: Standard ist hell, unabhaengig vom Geraeteschema; Dunkel bleibt waehlbar und gespeichert (naechste Pruefung). */
+ await check(key+' fresh visit starts light regardless of device scheme',async()=>{
+  assert.equal(await page.locator('html').getAttribute('data-theme'),'light');
+  assert.equal(await page.locator('html').getAttribute('data-theme-mode'),'light');
+  assert.equal(await page.locator('vu-navigation').getAttribute('theme'),'light');
+  assert.equal(await page.locator('meta[name="theme-color"]').getAttribute('content'),'#ffffff');
  });
  if(width===390)await check(key+' dark setting is explicit and persists',async()=>{
   await navigate(page,base+'/discover/#/settings',{waitUntil:'domcontentloaded'});

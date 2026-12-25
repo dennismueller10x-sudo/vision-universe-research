@@ -264,14 +264,27 @@
   function institutions() { return S.data.funds.filter(function (f) { return f.category === "Institutionen"; }); }
   function dbAll() { return investors().concat(S.universe); }
   function isHF(f) { return f.category === "Investoren" || f.style === "Hedgefonds"; }
+  /* Viele/Einige/Wenige nach dem Anteil an den erfassten Hedgefonds (ab 15 % viele, ab 5 % einige), nicht nach festen Stückzahlen:
+     bei 76 erfassten Fonds hieße „ab 100“ nie „viele“. */
+  function manyWord(n, total) { var p = total > 0 ? n / total : 0; return p >= 0.15 ? ["mid", "Viele"] : p >= 0.05 ? ["mid", "Einige"] : ["none", "Wenige"]; }
+  /* Ausgestiegen: rechts der Wert dieser Aktie im Vorquartal, nicht das ganze Depot des Fonds. */
+  function soldRow(h) {
+    var f = S.bySlug[h.s];
+    return invRow(f, { sub: (f.manager ? fundName(f.name) : (f.city || f.style || "")) + " · Wert im Vorquartal", val: usd(h.v), chg: U.verdict("weak", "Verkauft") });
+  }
   function hfCount() { return S.uniReady ? dbAll().filter(isHF).length : S.data.hedgefondsCount; }
 
   /* ----------------------------------------------------- Meldefristen */
-  function nextDeadline() {
-    var now = new Date(), y = now.getFullYear();
-    var list = [[y, 1, 14], [y, 4, 15], [y, 7, 14], [y, 10, 14], [y + 1, 1, 14]].map(function (a) {
-      return new Date(a[0], a[1], a[2], 23, 59);
-    });
+  /* 45 Tage nach Quartalsende; fällt der Tag auf Wochenende oder US-Feiertag (nur Presidents' Day, dritter Montag im Februar, kann hier
+     treffen), gilt der nächste Werktag (SEC, Rule 0-3). */
+  function filingDay(y, m, d) {
+    var t = new Date(y, m, d, 23, 59);
+    while (t.getDay() === 0 || t.getDay() === 6 || (t.getMonth() === 1 && t.getDay() === 1 && t.getDate() >= 15 && t.getDate() <= 21)) t.setDate(t.getDate() + 1);
+    return t;
+  }
+  function nextDeadline(at) {
+    var now = at || new Date(), y = now.getFullYear();
+    var list = [[y, 1, 14], [y, 4, 15], [y, 7, 14], [y, 10, 14], [y + 1, 1, 14]].map(function (a) { return filingDay(a[0], a[1], a[2]); });
     for (var i = 0; i < list.length; i++) if (list[i] > now) return list[i];
     return list[list.length - 1];
   }
@@ -283,14 +296,14 @@
   /* Quartalsband (Konzept EHV, Entscheidung 6): gezeigt (Quartal, Depots am …), gemeldet bis, nächste Meldungen. */
   function periodDeadline(iso) {
     var y = +iso.slice(0, 4), m = +iso.slice(5, 7);
-    return m === 3 ? new Date(y, 4, 15) : m === 6 ? new Date(y, 7, 14) : m === 9 ? new Date(y, 10, 14) : new Date(y + 1, 1, 14);
+    return m === 3 ? filingDay(y, 4, 15) : m === 6 ? filingDay(y, 7, 14) : m === 9 ? filingDay(y, 10, 14) : filingDay(y + 1, 1, 14);
   }
   function qband(period) {
     var p = period || S.data.latestPeriod, dl = nextDeadline(), due = p ? periodDeadline(p) : null;
     var dd = function (d) { return ("0" + d.getDate()).slice(-2) + "." + ("0" + (d.getMonth() + 1)).slice(-2) + "."; };
     var col = function (k, v, sub, on) { return '<div class="' + (on ? "is-on" : "is-next") + '"><i class="hf-qb-dot" aria-hidden="true"></i><span class="vu-ltag">' + k + "</span><b>" + v + "</b><span>" + sub + "</span></div>"; };
     return '<div class="hf-qb" role="group" aria-label="Quartal der Meldungen">' + col("Gezeigt", p ? quarter(p) : "–", p ? "Depots am " + dateDE(p) : "", !!p) +
-      col("Gemeldet bis", due ? dd(due) : "–", "45 Tage später", !!due && due <= new Date()) + col("Nächste Meldungen", dd(dl), "für " + deadlineQuarter(dl), false) + "</div>";
+      col("Gemeldet bis", due ? dd(due) : "–", "Ende der Meldefrist", !!due && due <= new Date()) + col("Nächste Meldungen", dd(dl), "für " + deadlineQuarter(dl), false) + "</div>";
   }
   /* Eine Karte, die ein anderes Quartal zeigt als das Band, sagt es. */
   function otherQ(f) { return S.data.latestPeriod && f.reportDate && f.reportDate !== S.data.latestPeriod ? "Stand " + quarter(f.reportDate) : ""; }
@@ -1099,7 +1112,7 @@
         var f = S.bySlug[h.s];
         return invRow(f, { sub: (f.manager ? fundName(f.name) : (f.city || f.style || "")) + " · " + pct(h.w) + " Anteil", val: usd(h.v), chg: move(h) });
       };
-      var many = holders.length >= 100 ? ["mid", "Viele"] : holders.length >= 20 ? ["mid", "Einige"] : ["none", "Wenige"];
+      var nFonds = hfCount(), many = manyWord(holders.length, nFonds);
       var instNote = "Angabe Dritter (13F, Form 4). Stand der Depots " + dateDE(d.latestPeriod) + '<span id="hf-insasof"></span>.';
       /* Aufbau nach dem Klickentwurf (Owner 17.11.2026): Meldezeitraum, „Investoren in drei Sätzen“ (vier Zahlen, Schiene mit
          Fonds · Bewegung · Insider), Star-Investoren, komplett ausgestiegene Fonds, „Mehr dazu“ (Kapitel), Daten & Methodik,
@@ -1113,12 +1126,12 @@
         k2Sh("Investoren in drei Sätzen", esc(d.latestPeriodLabel || "")) +
         U.stats([{ value: nf0.format(holders.length), label: "Hedgefonds", tone: "lime" }, { value: nf0.format(stars.length), label: "Star-Investoren" }, { value: nf0.format(nNew), label: "neu" }, { value: nf0.format(sellers.length), label: "ganz raus" }], { label: "Halter von " + name }) +
         U.rail([
-          threeCard("Fonds", U.verdict(many[0], many[1]), nf0.format(holders.length) + " Hedgefonds halten " + esc(name) + ", darunter " + stars.length + " Star-Investoren."),
+          threeCard("Fonds", U.verdict(many[0], many[1]), nf0.format(holders.length) + " von " + nf0.format(nFonds) + " erfassten Hedgefonds halten " + esc(name) + ", darunter " + stars.length + " Star-Investoren."),
           threeCard("Bewegung", U.verdict(vd.kind, vd.text), split(buyers.length, nSell, "aufgestockt", "verkauft") || '<p class="hf-k2-t">' + buyers.length + " haben aufgestockt, " + nSell + " verkauft.</p>", vd.help),
           threeCard("Insider", U.verdict("none", "Offen"), a.ticker ? "Insider-Daten werden geladen …" : "Ohne Kürzel keine Insider-Daten.", null, "hf-insrow")], { label: "Investoren in drei Sätzen" }) +
         sectBtn("Star-Investoren", "hf-hall", "Alle " + stars.length) +
         '<div class="vu-box hf-mvl" id="hf-starrows">' + (starsByValue.slice(0, 6).map(starHolderRow).join("") || '<p class="hf-none">Kein Star-Investor hält ' + esc(name) + ".</p>") + "</div>" +
-        (sellers.length ? k2Sh(sellers.length + " komplett ausgestiegen") + '<div class="vu-box hf-mvl hf-k2-out">' + sellers.map(function (h) { var f = S.bySlug[h.s]; return invRow(f, { sub: "zuvor " + usd(h.v), val: usd(f.totalValueUSD), chg: U.verdict("weak", "Verkauft") }); }).join("") + "</div>" +
+        (sellers.length ? k2Sh(sellers.length + " komplett ausgestiegen") + '<div class="vu-box hf-mvl hf-k2-out">' + sellers.map(soldRow).join("") + "</div>" +
           '<p class="hf-k2-note">Rechts die Veränderung der Stückzahl zum Vorquartal. Anteil: Gewicht von ' + esc(name) + " im Depot des Fonds.</p>" : "") +
         k2Sh("Mehr dazu") +
         '<div class="hf-eps hf-k2-list">' + chapter(1, "table", "Alle " + nf0.format(holders.length) + " Hedgefonds", "neu " + nNew + " · ganz raus " + sellers.length, "hf-allacc") +
@@ -1129,7 +1142,7 @@
       onChapter("hf-allacc", function (body) {
         body.innerHTML = seg([{ id: "all", label: "Alle " + holders.length }, { id: "star", label: "Stars " + stars.length }], hMode, 'id="hf-hmode" role="group" aria-label="Fonds-Auswahl"') +
           '<div id="hf-hlist"></div>' + moreBtn("hf-hmore") +
-          (sellers.length ? '<h3 class="hf-flowh">' + sellers.length + " komplett ausgestiegen</h3>" + sellers.map(function (h) { var f = S.bySlug[h.s]; return invRow(f, { sub: "zuvor " + usd(h.v), val: usd(f.totalValueUSD), chg: U.verdict("weak", "Verkauft") }); }).join("") : "") +
+          (sellers.length ? '<h3 class="hf-flowh">' + sellers.length + " komplett ausgestiegen</h3>" + sellers.map(soldRow).join("") : "") +
           '<div class="hf-gap">' + U.help("Rechts die Veränderung der Stückzahl zum Vorquartal. Anteil: Gewicht von " + name + " im Depot des Fonds.") + "</div>";
         draw();
         bindSeg(document.getElementById("hf-hmode"), function (v) { hMode = v; hShown = 15; draw(); });

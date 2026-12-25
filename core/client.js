@@ -13,7 +13,6 @@
      getCorporateActions(ticker)  was heute ueber Splits/Dividenden ausgeliefert ist
      getQuantData(ticker)         Faehigkeiten (Quant/Discover) des Titels
      getIntraday(ticker)          Intraday-Eintrag (Sitzung, Stand, Vollstaendigkeit)
-     getNews({ ticker })          Meldungen, optional je Ticker
 
    Jede Antwort ist ein Umschlag:
      { state: "AVAILABLE" | "UNAVAILABLE", reason, source, asOf, data }
@@ -52,8 +51,7 @@
     shortSeries: function (id) { return "/quant/data/market/discover-series-kurz/" + id + ".json"; },
     stockPage: function (u, t) { return "/discover/data/stocks/" + u + "/" + t + ".json"; },
     capabilities: function () { return "/quant/data/product/capabilities-v1.json"; },
-    intradayIndex: function () { return "/quant/data/market/intraday/index.json"; },
-    news: function () { return "/dashboard/data/news_feed.json"; }
+    intradayIndex: function () { return "/quant/data/market/intraday/index.json"; }
   };
 
   function available(source, asOf, data) { return { state: "AVAILABLE", reason: null, source: source, asOf: asOf || null, data: data }; }
@@ -194,15 +192,6 @@
         path: e.path || null, storedFreshness: e.freshnessState || null });
     }
 
-    async function getNews(o) {
-      var src = PATHS.news(), n = await tryLoad(src);
-      if (!n.ok) return unavailable("SOURCE_MISSING", src);
-      var t = o && o.ticker ? Identity.normalizeTicker(o.ticker) : null;
-      var items = (n.data.items || []).filter(function (i) { return !t || i.symbol === t; });
-      return available(src, n.data.updated_at || null, { updatedAt: n.data.updated_at || null, maxAgeHours: n.data.freshness_hours || null,
-        sources: Array.isArray(n.data.sources) ? n.data.sources : [], items: items });
-    }
-
     function globalUniverse() { return typeof module === 'object' && module.exports ? require('./discover-universe.js') : root.VUCore.DiscoverUniverse; }
     async function getDiscoverSearch(query, options) {
       var o=options||{},result=await tryLoad(PATHS.globalDiscoverSearch());
@@ -225,7 +214,7 @@
     return { CONTRACT_VERSION: CONTRACT_VERSION, universeId: universe, getSecurity: getSecurity, getPriceSeries: getPriceSeries,
       getDiscoverSearch: getDiscoverSearch, getDiscoverHome: getDiscoverHome, getDiscoverUniverse: getDiscoverUniverse,
       getLatestPrice: getLatestPrice, getFundamentals: getFundamentals, getCorporateActions: getCorporateActions,
-      getQuantData: getQuantData, getIntraday: getIntraday, getNews: getNews, stockPage: stockPage, discoverIndex: function () { return tryLoad(PATHS.discoverIndex(universe)); } };
+      getQuantData: getQuantData, getIntraday: getIntraday, stockPage: stockPage, discoverIndex: function () { return tryLoad(PATHS.discoverIndex(universe)); } };
   }
 
   return { CONTRACT_VERSION: CONTRACT_VERSION, PATHS: PATHS, create: create };

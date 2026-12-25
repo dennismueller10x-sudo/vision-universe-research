@@ -220,7 +220,7 @@
     if (EUR.length) h += shead('sec-europa', 'Europa', 'Kurse und Zahlen in Euro') + rail(EUR);
     h += shead('sec-beliebt', 'Beliebte Reports', 'Trefferzahl von heute') + rail(POP);
     h += shead('sec-discover', 'Aus Discover', LIDS.length + ' Listen') + rail(LIDS.map(function (id) { return lst(id); }));
-    h += shead('sec-themen', 'Themen als Report', THEMES.length + ' Themen · 1 Jahr') + '<div class="rail">' + FEAT.filter(function (t) { return DLIST['thema-' + t[0]]; }).map(themeTile).join('') +
+    h += shead('sec-themen', 'Themen als Report', THEMES.length + ' Themen · 1 Jahr · ab ' + V.usd(3e8, 0, 'USD') + ' Börsenwert') + '<div class="rail">' + FEAT.filter(function (t) { return DLIST['thema-' + t[0]]; }).map(themeTile).join('') +
       '<a class="tile tap tm all" href="#/alle-themen"><span class="ti">' + sv(I.grid, 26) + '</span><b>Alle ' + THEMES.length + ' Themen</b><span class="xs mut">von Bau bis Wasserstoff</span></a></div>';
     h += shead('sec-rueck', 'Rückblick', 'Woche, Monat, Jahr') + rail(BACK);
     h += shead('sec-div', 'Dividende', 'aus den Unternehmensberichten') + rail(DIV);
@@ -251,7 +251,7 @@
   function editions() { var a = store.get('vu-rs-ed', []); return Array.isArray(a) ? a : []; }
   function keepEdition(t) {
     var html = V.html(); if (!html) return toast('Nichts zum Ablegen');
-    var a = editions().filter(function (e) { return !(e.t === t && e.a === D.asOf); }); a.unshift({ t: t, a: D.asOf, h: html });
+    var a = editions().filter(function (e) { return !(e.t === t && e.a === D.asOf); }); a.unshift({ t: t, a: D.asOf, st: R && R.rows ? V.stand(R.rows) : null, h: html });
     a = a.slice(0, 12);
     while (a.length) { try { localStorage.setItem('vu-rs-ed', JSON.stringify(a)); break; } catch (e) { a.pop(); } }
     buzz(20); toast('Abgelegt unter „Meine Ausgaben“');
@@ -272,8 +272,8 @@
     document.body.className = ''; view = 'r';
     var rc = recipe(S); R = V.pdf(rc);
     var rows = R.rows, all = R.all, bw = bwOf(S), cols = BW[bw][1], sf = rc.s[0], saved = isSaved();
-    var h = '<section class="rtop">' + back('#/', 'Reports') + '<div class="kick2"><span class="pill up">Report</span><span>' + esc(woLabel(S.wo)) + '</span></div><h1 contenteditable="true" spellcheck="false" id="title">' + esc(rc.t) + '</h1><p class="sm mut">' + esc(V.ruleText(rc)) + '.</p>' +
-      '<div class="cnt"><div class="num" id="cnt">' + all.length + '</div><div class="l">' + (all.length === 1 ? 'Aktie' : 'Aktien') + '<small>von ' + nf(R.base, 0) + ' · Stand ' + V.dateDe(V.region() === 'EUROPE' && D.europe ? D.europe.asOf : D.asOf) + '</small></div></div></section>';
+    var h = '<section class="rtop">' + back('#/', 'Reports') + '<div class="kick2"><span class="pill up">Report</span><span>' + esc(woLabel(S.wo)) + '</span></div><h1 contenteditable="true" spellcheck="false" id="title">' + esc(rc.t) + '</h1><p class="sm mut">' + esc(V.ruleText(rc)) + '.</p>' + (V.listNote(rc.b) ? '<p class="xs mut">' + esc(V.listNote(rc.b)) + '</p>' : '') +
+      '<div class="cnt"><div class="num" id="cnt">' + nf(all.length, 0) + '</div><div class="l">' + (all.length === 1 ? 'Aktie' : 'Aktien') + '<small>von ' + nf(R.base, 0) + ' · Stand ' + V.stand(rows) + '</small></div></div></section>';
     var fx = V.facts(rc, R), sn = seenNew(all); if (sn) fx.unshift(sn);
     if (fx.length) h += '<div class="sh"><h2>Was auffällt</h2><span>aus den Zahlen</span></div><div class="px"><ol class="tile fxl">' + fx.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ol></div>';
     if (!all.length) h += '<div class="zero">Keine Aktie erfüllt alle Bedingungen. Nimm eine Bedingung heraus oder stelle sie lockerer.</div>';
@@ -281,11 +281,11 @@
       h += '<div class="sh"><h2>Die ersten drei</h2><span>nach ' + esc(F[sf].l) + '</span></div><div class="rail" style="gap:4px">' + rows.slice(0, 3).map(function (i, n) {
         return '<div class="pod"><span class="nr">' + (n + 1) + '</span><a class="tile tap" href="' + href(i) + '">' + logo(i) + '<div class="nm">' + esc(C.n[i]) + '</div><div class="c">' + spark(i, 100, 36, { fill: .3 }) + '</div>' + val(sf, C[sf][i], i) + '</a></div>';
       }).join('') + '</div>';
-      h += '<div class="st3 mt16"><div class="tile"><div class="num">' + rows.length + '</div><div class="xs">im Report' + (all.length > rows.length ? ' von ' + all.length : '') + '</div></div>' + cols.filter(function (k) { return k !== 'mcap'; }).slice(0, 2).map(function (k) {
+      h += '<div class="st3 mt16"><div class="tile"><div class="num">' + rows.length + '</div><div class="xs">im Report' + (all.length > rows.length ? ' von ' + nf(all.length, 0) : '') + '</div></div>' + V.withValue(cols, rows).filter(function (k) { return k !== 'mcap'; }).slice(0, 2).map(function (k) {
         return '<div class="tile"><div class="num">' + V.fmt(k, median(rows.map(function (i) { return V.val ? V.val(k, i) : C[k][i]; }))).replace(' %', '&#8239;%') + '</div><div class="xs mut">Median ' + esc(F[k].l) + '</div></div>';
       }).join('') + '</div>';
       h += '<div class="sh"><h2>Rangliste</h2><span>Blickwinkel</span></div><div class="tabs2" style="padding-top:0">' + Object.keys(BW).map(function (k) { return '<button class="tab' + (k === bw ? ' on' : '') + '" data-bw="' + k + '">' + BW[k][0] + '</button>'; }).join('') + '</div>';
-      var vv = function (i) { return (V.val ? V.val(sf, i) : C[sf][i]) || 0; }, mx = Math.max.apply(null, rows.map(function (i) { return Math.abs(vv(i)); })) || 1, sub = cols.filter(function (k) { return k !== sf; }).slice(0, 2);
+      var vv = function (i) { return (V.val ? V.val(sf, i) : C[sf][i]) || 0; }, mx = Math.max.apply(null, rows.map(function (i) { return Math.abs(vv(i)); })) || 1, sub = V.withValue(cols, rows).filter(function (k) { return k !== sf; }).slice(0, 2);
       h += '<div class="px"><div class="tile rk">' + rows.map(function (i, n) {
         var v = C[sf][i];
         return '<a class="rr" href="' + href(i) + '"><span class="no">' + (n + 1) + '</span>' + logo(i, 's') + '<span class="f1"><span class="nm" style="display:block">' + esc(C.n[i]) + '</span>' + (C.was[i] ? '<span class="sub wa" style="display:block">' + esc(C.was[i]) + '</span>' : '') + '<span class="sub" style="display:block">' + sub.map(function (k) { return esc(F[k].l) + ' ' + V.fmt(k, C[k][i], i); }).join(' · ') + '</span><span class="mb"><i class="' + (v < 0 ? 'neg' : '') + '" style="width:' + (v == null ? 0 : Math.max(3, Math.abs(vv(i)) / mx * 100)).toFixed(1) + '%"></i></span></span><span class="c">' + spark(i, 46, 26, { sw: 1.6, color: 'var(--rp-fg,#fff)' }) + '</span>' + val(sf, v, i) + '</a>';
@@ -293,7 +293,7 @@
       var sec = {}; rows.forEach(function (i) { var s = (V.grpName || V.secName)(i) || 'Sonstige'; sec[s] = (sec[s] || 0) + 1; });
       var sl = Object.keys(sec).sort(function (a, b) { return sec[b] - sec[a]; }), top = sl.slice(0, 4), rest = sl.slice(4).reduce(function (a, s) { return a + sec[s]; }, 0), col = ['var(--rp-c0)', 'var(--rp-c1)', 'var(--rp-c2)', 'var(--rp-c3)', 'var(--rp-c4)'];
       var parts = top.map(function (s) { return [s, sec[s]]; }); if (rest) parts.push(['Weitere', rest]);
-      h += '<div class="sh"><h2>' + (V.region() === 'EUROPE' && !rows.some(function (i) { return V.C.sec[i]; }) ? 'Börsenländer' : 'Sektoren') + '</h2><span>' + sl.length + ' im Report</span></div><div class="px"><div class="tile"><div class="secb">' + parts.map(function (p, k) { return '<i style="flex:' + p[1] + ';background:' + col[k] + '"></i>'; }).join('') + '</div><div class="secl">' + parts.map(function (p, k) { return '<span><i style="background:' + col[k] + '"></i>' + esc(p[0]) + ' ' + p[1] + '</span>'; }).join('') + '</div></div></div>';
+      h += '<div class="sh"><h2>' + (V.region() === 'EUROPE' ? 'Börsenländer' : 'Sektoren') + '</h2><span>' + sl.length + ' im Report</span></div><div class="px"><div class="tile"><div class="secb">' + parts.map(function (p, k) { return '<i style="flex:' + p[1] + ';background:' + col[k] + '"></i>'; }).join('') + '</div><div class="secl">' + parts.map(function (p, k) { return '<span><i style="background:' + col[k] + '"></i>' + esc(p[0]) + ' ' + p[1] + '</span>'; }).join('') + '</div></div></div>';
       h += '<div class="px mt16"><div class="tile"><b style="display:block">Wie viele im Report?</b><span class="sm mut">Die Rangliste und das PDF zeigen die ersten ' + rows.length + '.</span><div class="fl g8 mt12" role="group" aria-label="Anzahl im Report">' + [10, 25, 50].map(function (n) { return '<button class="tab' + ((S.n || 25) === n ? ' on' : '') + '" data-n="' + n + '" aria-pressed="' + ((S.n || 25) === n) + '">' + n + '</button>'; }).join('') + '</div></div></div>';
     }
     h += '<p class="legal">Trefferliste nach den eingestellten Regeln. Keine Anlageberatung, keine Empfehlung. Kurslinien zeigen den Verlauf über ein Jahr.</p>';
@@ -317,7 +317,7 @@
       var lv = S.L[k];
       return '<button class="tab" data-cycle="' + k + '">' + esc(LENS[k].l) + ' <em>' + STR[lv] + '</em><i>' + [0, 1, 2].map(function (j) { return '<b class="' + (j <= lv ? 'on' : '') + '"></b>'; }).join('') + '</i></button>';
     }).join('') + '</div>';
-    h += '<div class="hitz"><div class="num' + (all.length > 999 ? ' w' : '') + '" id="cnt">' + last + '</div><div class="l">Treffer<small>von ' + nf(R.base, 0) + ' · ' + esc(woLabel(S.wo)) + '</small></div>' + stack(all, 'k', 3) + '</div>';
+    h += '<div class="hitz"><div class="num' + (all.length > 999 ? ' w' : '') + '" id="cnt">' + nf(last, 0) + '</div><div class="l">Treffer<small>von ' + nf(R.base, 0) + ' · ' + esc(woLabel(S.wo)) + '</small></div>' + stack(all, 'k', 3) + '</div>';
     if (!all.length) h += '<div class="zero">Keine Aktie erfüllt alle Bedingungen. Tippe eine Bedingung an und stelle sie lockerer.</div>';
     else {
       var sf = rc.s[0];
@@ -326,15 +326,15 @@
       }).join('') + '</div></div>';
     }
     h += '<p class="legal">Jede Bedingung hat drei Stärken: locker, mittel, streng. Ein Tipp auf das grüne Wort ändert sie.</p>';
-    var act = '<div class="act"><a class="btn tap" href="' + link('r', S) + '">Report ansehen · ' + all.length + '</a><button class="btn ol tap" id="dice2" style="flex:none;width:52px;padding:0" aria-label="Überrasch mich">' + sv(I.dice, 20) + '</button></div>';
+    var act = '<div class="act"><a class="btn tap" href="' + link('r', S) + '">Report ansehen · ' + nf(all.length, 0) + '</a><button class="btn ol tap" id="dice2" style="flex:none;width:52px;padding:0" aria-label="Überrasch mich">' + sv(I.dice, 20) + '</button></div>';
     paint('acts', hdr('Bauen'), h, act, keep);
     tick(all.length);
   }
   function tick(to) {
-    var e = $('#cnt'), from = last; last = to; if (!e) return; if (from === to) { e.textContent = to; return; }
-    if (window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches) { e.textContent = to; return; }
+    var e = $('#cnt'), from = last; last = to; if (!e) return; if (from === to) { e.textContent = nf(to, 0); return; }
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches) { e.textContent = nf(to, 0); return; }
     var t0 = performance.now(); buzz(12);
-    (function f(t) { var p = Math.min(1, (t - t0) / 420), q = 1 - Math.pow(1 - p, 3); e.textContent = Math.round(from + (to - from) * q); if (p < 1) requestAnimationFrame(f); })(t0);
+    (function f(t) { var p = Math.min(1, (t - t0) / 420), q = 1 - Math.pow(1 - p, 3); e.textContent = nf(from + (to - from) * q, 0); if (p < 1) requestAnimationFrame(f); })(t0);
   }
 
   /* ---------- Fenster ---------- */
@@ -372,7 +372,7 @@
     paint('pvs', hdr('PDF'), '', '', false);
     document.body.className = 'pv';
     $('#pdf').innerHTML = '<div class="rd-wait">Profile der Unternehmen werden geladen …</div>';
-    V.loadProfiles(rc).then(function () { if (location.hash !== at || view !== 'p') return; R = V.pdf(rc); reader(rc, D.asOf, true); });
+    V.loadProfiles(rc).then(function () { if (location.hash !== at || view !== 'p') return; R = V.pdf(rc); reader(rc, V.stand(R.rows), true); });
   }
   function edView(k) {
     var e = editions()[k]; if (!e) return nav('#/meine');
@@ -380,7 +380,7 @@
     paint('pvs', hdr('PDF'), '', '', false);
     $('#pdf').innerHTML = e.h; V.number();
     document.body.className = 'pv';
-    reader({ t: e.t }, e.a, false);
+    reader({ t: e.t }, e.st || V.dateDe(e.a), false);
   }
   function reader(rc, asOf, canKeep) {
     var box = $('#pdf'), sh = $('#pdf .sheets'); if (!sh) return;
@@ -391,7 +391,7 @@
     var fs = document.fullscreenEnabled || document.webkitFullscreenEnabled;
     box.insertAdjacentHTML('afterbegin',
       '<div class="rd-top"><button class="rd-b" id="rdx" aria-label="PDF schließen">' + sv(I.x, 20) + '</button>' +
-      '<div class="rd-t"><b>' + esc(rc.t) + '</b><span>' + (canKeep ? 'Vision Universe Report' : 'Ausgabe') + ' · Stand ' + V.dateDe(asOf) + '</span></div>' +
+      '<div class="rd-t"><b>' + esc(rc.t) + '</b><span>' + (canKeep ? 'Report' : 'Ausgabe') + ' · Stand ' + esc(asOf) + '</span></div>' +
       (canKeep ? '<button class="rd-b" id="rdkeep" aria-label="Ausgabe ablegen" title="Ausgabe ablegen">' + sv(I.shelf, 19) + '</button>' : '') +
       (fs ? '<button class="rd-b" id="rdfs" aria-label="Ganzer Bildschirm">' + sv(I.full, 19) + '</button>' : '<span class="rd-sp"></span>') + '</div>' +
       '<button class="rd-nav prev" id="rdp" aria-label="Vorherige Seite">' + sv(I.prev, 22, 2.4) + '</button>' +

@@ -232,3 +232,24 @@ test("PF-EU · Europa-Position mit securityId: Link auf die Europa-Seite, Euro m
   const usOnly = P.render(P.fromKi({ ...doc, depots: [{ ...doc.depots[0], positions: [pos({ ticker: "NVDA", name: "NVIDIA" })] }] }), "#/ki/b");
   assert.doesNotMatch(usOnly, /EUROPE|umgerechnet/);
 });
+
+test("PF · Ausgefallene Monatsentscheidung der KI-Depots wird genannt, laufender Monat erst ab dem Entscheidungsfenster", () => {
+  assert.deepEqual(P.missedMonths("2026-11-05", "2026-12-24"), ["Dezember 2026"]);
+  assert.deepEqual(P.missedMonths("2026-11-05", "2026-12-04"), [], "vor dem Fenster fehlt noch nichts");
+  assert.deepEqual(P.missedMonths("2026-11-30", "2026-12-24"), [], "Datentag Monatsende gehört zur Entscheidung des Folgemonats");
+  assert.deepEqual(P.missedMonths("2026-10-31", "2027-01-20"), ["Dezember 2026", "Januar 2027"]);
+  assert.deepEqual(P.missedMonths(null, "2026-12-24"), []);
+  const ki = read(F + "ki-depots-v1.json"); ki.asOf = "2027-02-20";
+  const all = P.collect({ ...src(), ki }), d = all.find((x) => x.group === "ki" && !x.pending);
+  assert.ok(d.missed.length > 0);
+  assert.match(P.render(all, "#/ki/" + d.id), /Keine Entscheidung im [^<]*Februar 2027/);
+});
+
+test("PF · Hausstrategie ohne Kurse: keine leeren Veränderungs-Pillen, Stichtag heißt Entscheidung", () => {
+  const all = P.collect(src()), h = all.find((d) => d.id === "hausstrategie");
+  assert.equal(h.noPrices, true);
+  const html = P.render(all, "#/supertrader/hausstrategie");
+  assert.doesNotMatch(html, /class="vu-chg[^"]*"[^>]*>\s*–/);
+  assert.match(html, /Im Modell seit/);
+  assert.doesNotMatch(html, />Seit Aufnahme</);
+});

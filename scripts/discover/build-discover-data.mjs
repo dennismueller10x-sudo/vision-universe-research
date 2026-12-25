@@ -61,6 +61,7 @@ const Projection = require(join(root, "discover", "engines", "fundamental-projec
 const Relevance = require(join(root, "discover", "engines", "relevance.js"));
 const DiscoveryEligibility = require(join(root, "discover", "engines", "discovery-eligibility.js"));
 const ImBlick = require(join(root, "discover", "engines", "im-blick.js"));
+const Reihen = require(join(root, "discover", "engines", "reihen.js"));
 const Kurzhistorie = require(join(root, "discover", "engines", "kurzhistorie.js"));
 
 const OUT = join(root, "discover", "data");
@@ -739,8 +740,13 @@ function attachFundamentals(stock, model) {
      null - mit Grund (fundamentalOmitted). */
   const preis = Contract.valueOf(stock.price);
   const vol = stock.rawValues && isNum(stock.rawValues.avgVolume20d) ? stock.rawValues.avgVolume20d : null;
+  /* Gewinn je Aktie der letzten zwoelf Monate gegen Splits im Fenster pruefen (fundamental-projection.js#epsTtm); gilt
+     danach fuer Bewertung, Geschaeftszahlen und die Aktienseite. */
+  const splits = splitsFuer(stock.securityId);
+  model = stock.fundamentalModel = Projection.mitGeprueftemEps(model, splits);
+  stock.aktienBasis = Projection.aktienBasis(model, preis, isNum(vol) && isNum(preis) ? vol * preis : null, splits);
   const p = Projection.project(model, { sector: stock.sector || null, price: preis, priceStatus: Contract.statusOf(stock.price),
-    finanz: istFinanzfirma(stock.symbol), avgDollarVolume: isNum(vol) && isNum(preis) ? vol * preis : null, splits: splitsFuer(stock.securityId) });
+    finanz: istFinanzfirma(stock.symbol), avgDollarVolume: isNum(vol) && isNum(preis) ? vol * preis : null, splits });
   if (p.stale) {
     stock.fundamentalStale = p.stale;
     stock.fundamentalOmitted = p.omitted;
@@ -1258,9 +1264,7 @@ function buildRow(universe, config) {
       matchedBeforeCompanyDedupe: pool.length,
       returned: cards.length,
       notEvaluable,
-      note: notEvaluable > 0
-        ? notEvaluable + " Titel sind für diese Zeile nicht entscheidbar (fehlende Kennzahl)."
-        : null
+      note: Reihen.coverageNote(config.id, notEvaluable)
     },
     filters: filterOptions(pool),
     cards
@@ -1358,9 +1362,12 @@ function buildNextDiscovery(universe, stock, anzahl) {
   const sektor = stock.sectorStatus === "CURATED" && stock.sector ? stock.sector : null;
   const out = { basis: [] };
 
-  /* Aehnliche Aktien: kleinster Abstand, Sektor zuerst. */
+  /* Aehnliche Aktien: gleicher Sektor zuerst, darin kleinster Abstand. Kuratierte Titel (rund 100, die grossen Werte) stehen zuerst
+     neben ihresgleichen, danach zaehlt der angezeigte Sektor (sectorLabel: kuratiert, sonst aus dem SEC-SIC); ohne Sektor nur der
+     Abstand. Vorher zaehlte nur der kuratierte Sektor: bei allen anderen war er null, und Titel ohne Sektor rueckten nach vorn. */
+  const naehe = (o) => (sektor && o.sector === sektor ? 0 : stock.sectorLabel && o.sectorLabel === stock.sectorLabel ? 1 : 2);
   const mitAbstand = pool.map((o) => ({ o, d: similarityDistance(stock, o) })).filter((x) => x.d !== null);
-  const sortiert = mitAbstand.sort((x, y) => (x.o.sector === sektor ? 0 : 1) - (y.o.sector === sektor ? 0 : 1) || x.d - y.d || (x.o.symbol < y.o.symbol ? -1 : 1));
+  const sortiert = mitAbstand.sort((x, y) => naehe(x.o) - naehe(y.o) || x.d - y.d || (x.o.symbol < y.o.symbol ? -1 : 1));
   out.similar = { title: "Ähnliche Aktien", rule: "kleinster Abstand über Kursverhalten, Wachstum, Marge und Bewertung; gleicher Sektor zuerst",
                   cards: sortiert.slice(0, n).map((x) => mini(x.o)) };
 
@@ -1727,11 +1734,11 @@ function consumerWithoutCik() {
 }
 
 function geschaeftszahlen(stock, secFakten, fundamentalsByTicker) {
-  const model = fundamentalsByTicker && fundamentalsByTicker.get(stock.symbol);
+  const model = stock.fundamentalModel || (fundamentalsByTicker && fundamentalsByTicker.get(stock.symbol));
   if (model) {
     return Unternehmen.ausConsumerBundle(model, {
       preis: Contract.valueOf(stock.price), preisStatus: Contract.statusOf(stock.price), veraltet: Fundamentals.staleness(model),
-      finanz: istFinanzfirma(stock.symbol)
+      finanz: istFinanzfirma(stock.symbol), aktienBasis: stock.aktienBasis
     });
   }
   const fakten = secFakten.get(stock.symbol);
@@ -2107,6 +2114,8 @@ for (const universe of universes) {
     rowsById.set(config.id, Object.assign({}, row, { config }));
     rows.push({ rowId: row.rowId, title: row.title, subtitle: row.subtitle,
                 returned: row.coverage.returned, matched: row.coverage.matched,
+                /* Platz 1 der Reihe selbst („Nr. 1“ auf #/strategien); die Startseiten-Flaechen sind entdoppelt. */
+                first: row.cards[0] ? row.cards[0].symbol : null,
                 theme: config.theme || null, ...(row.themeMembers ? { themeMembers: row.themeMembers } : {}),
                 /* Karten, die mit dem letzten Handelstag neu in der Reihe stehen (Regel 3 der Startseite). */
                 neu: row.cards.filter((c) => c.firstSeen && c.firstSeen === universe.asOf).length });

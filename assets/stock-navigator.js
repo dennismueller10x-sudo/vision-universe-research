@@ -201,14 +201,14 @@
   var GENERIC = /\s+(Interactive|Software|Technologies|Technology|Platforms|Systems|International|Enterprises|Industries)$/i;
   function shortName(name) {
     var s = String(name || "").replace(/\s+/g, " ").trim(), prev;
-    do { prev = s; s = s.replace(LEGAL, "").trim(); } while (s !== prev && s);
+    do { prev = s; s = s.replace(LEGAL, "").replace(/[\s,&-]+$/, ""); } while (s !== prev && s);
     do { prev = s; if (s.indexOf(" ") > 0) s = s.replace(GENERIC, "").trim(); } while (s !== prev && s.indexOf(" ") > 0);
     return s || String(name || "").trim();
   }
   /** Zeile unter der Überschrift: der Rest des vollen Namens (ohne Rechtsform) · Kürzel · Börse. */
   function subLine(full, short, ticker, exchange) {
     var f = String(full || "").replace(/\s+/g, " ").trim(), prev;
-    do { prev = f; f = f.replace(LEGAL, "").trim(); } while (f !== prev && f);
+    do { prev = f; f = f.replace(LEGAL, "").replace(/[\s,&-]+$/, ""); } while (f !== prev && f);
     var rest = f && f !== short ? (f.indexOf(short + " ") === 0 ? f.slice(short.length + 1) : f) : "";
     return [rest, ticker, exchange].filter(Boolean);
   }

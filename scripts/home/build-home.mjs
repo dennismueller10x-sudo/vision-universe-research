@@ -146,7 +146,9 @@ const REEL_TILES = [['AMZN', 'Amazon'], ['TSLA', 'Tesla']].filter(([t]) => reelI
 }).join('\n    ') + `\n    <a class="vu-tap vu-tap--lime path" href="/reels/">${reelPlay}<span class="path-t"><b>Alle Reels</b><small>${Object.keys(reelIndex).length.toLocaleString('de-DE')} Firmen: Geschäft, Geldquellen, Stärken, Kehrseite und Quiz.</small><em>→ Reels</em></span></a>`;
 
 // ---------- Zahlenreihe der Kopfkachel und „Weiter“-Karte am Seitenende (Texte wie bisher, nur die Form ist neu) ----------
-const BAND = VUUI.stats([['6.000+', 'US-Aktien'], ['9', 'Welten in einer App'], ['12 J.', 'Zahlen je Aktie aus Unternehmens\u00adberichten'], ['7.000+', 'ETFs für deine Vorsorge']]
+// Die Aktienzahl kommt aus dem Suchverzeichnis von Discover (USA und Europa), auf volle Hundert abgerundet.
+const stockCount = Math.floor(dataJson('discover/data/search/GLOBAL.json').count / 100) * 100;
+const BAND = VUUI.stats([[stockCount.toLocaleString('de-DE') + '+', 'Aktien aus USA und Europa'], ['9', 'Welten in einer App'], ['12 J.', 'Zahlen je Aktie aus Unternehmens\u00adberichten'], ['7.000+', 'ETFs für deine Vorsorge']]
   .map(([value, label]) => ({ value, label, tone: 'lime' })), { label: 'Vision Universe in Zahlen' });
 const NEXT = VUUI.next({ eyebrow: 'Bereit für deinen Start?', title: 'Kostenlos starten', sub: 'In zwei Minuten eingerichtet.', href: '/konto/registrieren/?plan=free' });
 

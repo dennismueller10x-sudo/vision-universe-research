@@ -112,12 +112,14 @@ try{
       await page.goto(base+'/after/'+path,{waitUntil:'networkidle'});
       const afterText=await page.locator('body').innerText(),afterLinks=await page.locator('a').evaluateAll(es=>es.map(e=>e.getAttribute('href')));
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width,`${name}: legal overflow`);
-      // Hell und Dunkel (Owner 24.12.2026): ohne Wahl folgt die Seite dem Gerät; beide Fassungen müssen stimmen.
+      // Hell und Dunkel (Owner 24.12.2026): ohne Wahl ist die Seite hell (Standard); beide Fassungen müssen stimmen.
       assert.equal(await page.locator('body').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(255, 255, 255)');
       await page.emulateMedia({colorScheme:'dark'});
+      assert.equal(await page.locator('body').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(255, 255, 255)','Hell ist der Standard, auch auf dunkel eingestellten Geräten');
+      await page.evaluate(()=>document.documentElement.setAttribute('data-theme','dark'));
       assert.equal(await page.locator('body').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(8, 10, 12)');
       const axeDunkel=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();assert.deepEqual(axeDunkel.violations.map(v=>({id:v.id,target:v.nodes.map(n=>n.target)})),[],`${name}: ${path} accessibility (dunkel)`);
-      await page.emulateMedia({colorScheme:'light'});
+      await page.emulateMedia({colorScheme:'light'});await page.evaluate(()=>document.documentElement.removeAttribute('data-theme'));
       const axe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();assert.deepEqual(axe.violations.map(v=>({id:v.id,target:v.nodes.map(n=>n.target)})),[],`${name}: ${path} accessibility`);
       assert.match(await page.locator('link[rel=stylesheet]').getAttribute('href'),/legal\.css\?v=[a-f0-9]{16}$/,'Legal styles bypass stale browser caches');
       if(['desktop','iphone'].includes(name)&&['impressum/','datenschutz/','newsletter/bestaetigen/'].includes(path))await page.screenshot({path:resolve(review,'after-'+path.split('/')[0]+'-'+name+'.png'),fullPage:path==='impressum/'});

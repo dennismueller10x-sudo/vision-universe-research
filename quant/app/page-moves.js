@@ -11,7 +11,7 @@
   "use strict";
   var X = global.QX, el = X.el, VM = global.VUQuantViewModel;
   var URL = "/core/data/factor-moves-v1/feed.json", SCHEMA = "factor-moves-1.0.0";
-  var BAND = { VERY_STRONG: "Sehr stark", STRONG: "Stark", NEUTRAL: "Durchschnittlich", WEAK: "Schwach", VERY_WEAK: "Sehr schwach" };
+  var BAND = { VERY_STRONG: "Sehr stark", STRONG: "Stark", NEUTRAL: "Mittel", WEAK: "Schwach", VERY_WEAK: "Sehr schwach" };
   var TOP = { STRONG: 1, VERY_STRONG: 1 };
   var RULE = "Ein Wechsel zählt, wenn eine Aktie drei Tagesstände in Folge in einer anderen Stufe liegt; kurzes Pendeln an einer Grenze zählt nicht. Datum = erster Tag in der neuen Stufe. Stufe nach dem Rang unter den bewerteten US-Aktien (Stark ab 75 %, Sehr stark ab 90 %). Beschreibung, keine Empfehlung.";
   var feedP = null;

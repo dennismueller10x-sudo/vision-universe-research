@@ -75,7 +75,7 @@ test('RP-2 · Rechenkern: Rezept filtert und sortiert, Link trägt das Rezept, W
 
 test('RP-3 · Seite: Rahmen, Skript-Reihenfolge, PDF-Regeln nur in #pdf, Release-Bau schreibt den Datenstand', () => {
   const html = read('reports/index.html');
-  assert.match(html, /<vu-navigation theme="dark" theme-switch no-preview><\/vu-navigation><script>[^<]*data-theme[^<]*<\/script><script src="\/assets\/site-navigation\.js"><\/script>/);
+  assert.match(html, /<vu-navigation theme="light" theme-switch no-preview><\/vu-navigation><script>[^<]*data-theme[^<]*<\/script><script src="\/assets\/site-navigation\.js"><\/script>/);
   const order = ['/reports/data/data.js', '/reports/core.js', '/reports/app.js'].map((p) => html.indexOf('src="' + p));
   assert.ok(order[0] > 0 && order[0] < order[1] && order[1] < order[2]);
   assert.match(read('reports/app.js'), /if \(!V\) \{[^}]*Reports sind gerade nicht erreichbar/, 'ohne Datenstand eine Meldung, kein Fehler');
@@ -265,4 +265,35 @@ test('RP-9 · Gemischt: eine Basis für Beträge, Anzeige je Zeile, Sektor über
   const V0 = load(buildReportData({ root, uni: universe(), consumerDir: join(tmpdir(), 'vu-rp-keine-sec-daten'), europe: eu(false) }));
   assert.deepEqual(Array.from(V0.run({ ...base, b: 'all', f: [['mcap', 'gte', 1]] }).all, (i) => V0.C.s[i]), ['NVDA', 'AAPL', 'ZZZQ'], 'ohne Vergleichskurs keine Beträge für Europa');
   assert.match(read('reports/core.js'), /EZB-Referenzkurs vom/, 'Methodik nennt den Vergleichskurs');
+});
+
+/* Fehlercheck 25.12.2026: Xetra schloss am 23.12., Paris am 24.12.; „Stand 24.12.“ galt für beide. */
+test('RP-10 · Stand je Auswahl, Hinweis auf gekürzte Discover-Listen, keine Spalte nur aus Strichen, Plus nur bei Veränderungen', () => {
+  const row = (t, asOf, x = {}) => ({ securityId: 'ref_' + t.replace('.', '_') + '_TEST', ticker: t, name: 'Firma ' + t, exchange: 'Xetra', exchangeCountry: t.endsWith('.PA') ? 'FR' : 'DE', currency: 'EUR', indexes: t.endsWith('.DE') ? ['DAX'] : ['CAC 40'],
+    price: 50, r1y: 10, asOf, fund: { mcap: 5e10, pe: 12, divYld: 0.03 }, reportingCurrency: 'EUR', ...x });
+  const built = buildReportData({ root, uni: universe(), consumerDir: join(tmpdir(), 'vu-rp-keine-sec-daten'), europe: { asOf: '2026-12-24', rows: [row('AAA.DE', '2026-12-23'), row('CCC.PA', '2026-12-24')], currency: {} } });
+  assert.deepEqual(built.europe.closes, ['2026-12-23', '2026-12-24']);
+  const load = (doc) => {
+    const win = { VU_REPORT_DATA: JSON.parse(JSON.stringify(doc)), addEventListener() {}, localStorage: { getItem: () => null, setItem() {} } };
+    const ctx = vm.createContext({ window: win, localStorage: win.localStorage, document: { querySelector: () => null }, btoa: (x) => Buffer.from(x, 'binary').toString('base64'), atob: (x) => Buffer.from(x, 'base64').toString('binary'),
+      escape, unescape, encodeURIComponent, decodeURIComponent, getComputedStyle: () => ({}), console });
+    for (const f of ['quant/engines/fx/currency-registry.js', 'quant/engines/fx/money-format.js', 'reports/core.js']) vm.runInContext(read(f), ctx);
+    return win.VUR;
+  };
+  const V = load({ ...built, lists: [{ id: 'hochs', title: 'Neue Jahreshochs', matched: 1259, symbols: ['NVDA', 'AAPL'] }, { id: 'ganz', title: 'Ganz', matched: 2, symbols: ['NVDA', 'AAPL'] }] });
+  const base = { t: 'T', sub: '', c: ['pe', 'divGr'], s: ['pe', 1], n: 25, k: ['cover'], f: [] };
+  assert.equal(V.stand(V.run({ ...base, b: 'DAX' }).rows), '23.12.2026');
+  assert.equal(V.stand(V.run({ ...base, b: 'eu' }).rows), '23.12. bis 24.12.2026');
+  const alt = JSON.parse(JSON.stringify(built)); delete alt.europe.closes;
+  const A = load(alt);
+  assert.equal(A.stand(A.run({ ...base, b: 'DAX' }).rows), '24.12.2026', 'älterer Datenstand ohne closes: ein Datum wie bisher');
+  assert.match(V.listNote('list:hochs'), /^Grundlage: 2 Aktien .* nicht alle 1\.259 Aktien der Reihe\.$/);
+  assert.equal(V.listNote('list:ganz'), ''); assert.equal(V.listNote('all'), '');
+  const dax = V.run({ ...base, b: 'DAX' }).rows;
+  assert.deepEqual(Array.from(V.withValue(['pe', 'divGr', 'divYield'], dax)), ['pe', 'divYield']);
+  assert.equal(V.fmt('divYield', 0.049).replace(/\s/g, ' '), '4,9 %', 'eine Rendite ist ein Stand, keine Veränderung');
+  assert.equal(V.fmt('perf1y', 0.049).replace(/\s/g, ' '), '+4,9 %');
+  const js = read('reports/core.js') + read('reports/app.js');
+  assert.doesNotMatch(js, /bisher nur bei Banken, Versicherern/, 'Sektoren liegen für alle Europa-Aktien vor');
+  assert.match(read('reports/pdf.css'), /\.pod3\{[^}]*minmax\(0,1fr\)/, 'lange Namen schieben die dritte Kachel nicht aus der Seite');
 });

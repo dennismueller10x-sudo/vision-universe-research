@@ -44,7 +44,7 @@ test('Finanz-Chart: Umsatz · Gewinn · Cashflow · Marge, Jahre und Quartale', 
 
 test('Kapitel: acht Zeilen, jede öffnet eine bestehende Ansicht unter ihrer alten Adresse', () => {
   const ch = arr('CHAPTERS');
-  assert.deepEqual(ch.map((c) => c[1]), ['Bilanz und Schulden', 'Cashflow', 'Bewertung', 'In der Branche', 'Analysten', 'Dividende', 'Alle 60 Kennzahlen', 'Quellen']);
+  assert.deepEqual(ch.map((c) => c[1]), ['Bilanz und Schulden', 'Cashflow', 'Bewertung', 'In der Branche', 'Analysten', 'Dividende', 'Alle Kennzahlen', 'Quellen']);
   const target = { bilanz: 'finanzen', cashflow: 'finanzen', branche: 'vergleich' };
   const views = ['kennzahlen', 'kennzahl', 'vergleich', 'finanzen', 'mehr'];
   const areas = Object.keys(Function('return ' + APP.match(/var AREAS = (\{[^}]*\});/)[1])());
@@ -78,4 +78,8 @@ test('jede Lücke in Bilanz, GuV und Cashflow trägt ihren Grund als Fußnote (O
   assert.match(stmt, /title: C\.reason\(x && x\.reason \|\| null\) \}, gap\(x\)/, 'Lücke ohne Grund im Tooltip und Fußnotenbuchstaben');
   assert.match(stmt, /el\('ul', \{ class: 'fu-gapnotes' \}/, 'Fußnotenliste unter der Tabelle fehlt');
   assert.doesNotMatch(stmt, /compactVal\(d, x\.v, cu\)\) : '–'/, 'nacktes „–“ ohne Grund');
+});
+
+test('Checkliste zählt US-Aktien: der Link in den Screener bleibt auf die USA begrenzt', () => {
+  assert.match(APP, /CK\.screenerHref\(list, 'USA'\)/);
 });

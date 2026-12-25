@@ -223,12 +223,12 @@
     var score = Math.round(x.score), place = x.place && x.of;
     /* Erklärung nur im Hilfe-Knopf (Owner 19.12.2026: kein Fließtext unter der Kachel). */
     var text = w
-      ? "Der Quant Score ist der gewichtete Durchschnitt der Profilwerte (0–100). Am stärksten zählen „Kurs lief gut“ und „Verdient gut“." + (place ? " Der Platz zählt die " + x.of.toLocaleString("de-DE") + " Aktien mit Quant Score, dieselbe Reihenfolge wie in der Rangliste." : "") + " Rückwärts geprüft: Aktien mit hohem Quant Score lagen früher nicht über dem S&P 500 – er beschreibt das Profil, er sagt nichts über künftige Kurse. Keine Anlageempfehlung."
+      ? "Der Quant Score ist der gewichtete Durchschnitt der Profilwerte (0–100). Am stärksten zählen „Kurs lief gut“ und „Verdient gut“." + (place ? " Der Platz zählt die " + x.of.toLocaleString("de-DE") + (vm.rankHref ? " europäischen" : " US-") + (vm.rankHref ? " Aktien" : "Aktien") + " mit Quant Score, dieselbe Reihenfolge wie in der Rangliste dieser Region." : "") + " Rückwärts geprüft: Aktien mit hohem Quant Score lagen früher nicht über dem S&P 500 – er beschreibt das Profil, er sagt nichts über künftige Kurse. Keine Anlageempfehlung."
       : "Durchschnitt der Profilwerte" + (place ? ", Platz unter den " + m.of.toLocaleString("de-DE") + " Aktien mit genug gemessenen Eigenschaften für einen Durchschnitt" + (perFactor ? " (der Rang je Eigenschaft im Profil zählt dagegen jede Aktie mit diesem einen Wert, bis zu " + perFactor.toLocaleString("de-DE") + ")" : "") : "") + ". Für einen Quant Score fehlen dieser Aktie zu viele Bereiche. Rückwärts geprüft: Aktien mit hohem Gesamtwert lagen früher nicht besser als der Markt – er beschreibt das Profil, er sagt nichts über künftige Kurse.";
     var help = U.q && U.bindHelp ? U.q(text, w ? "Was der Quant Score sagt" : "Was der Gesamtwert sagt") : "";
     return '<div class="qk-mean" data-profile-mean><div class="qk-mean-tile">' + U.ring(score, { size: 86, stroke: 10, label: w ? "Quant Score" : "Gesamtwert", text: String(score) }) +
       '<div class="qk-mean-t"><span class="vu-ltag">' + label + "</span>" +
-      (place ? '<a class="qk-mean-place" href="' + U.esc(vm.rankHref || "#/aktien/rangliste") + '"><b class="vu-num">Platz ' + x.place.toLocaleString("de-DE") + '</b><span>von ' + x.of.toLocaleString("de-DE") + "</span></a>" : '<b class="vu-num qk-mean-place">' + U.esc(String(score)) + "</b>") + "</div>" +
+      (place ? '<a class="qk-mean-place" href="' + U.esc(vm.rankHref || "#/aktien/rangliste?region=usa") + '"><b class="vu-num">Platz ' + x.place.toLocaleString("de-DE") + '</b><span>von ' + x.of.toLocaleString("de-DE") + "</span></a>" : '<b class="vu-num qk-mean-place">' + U.esc(String(score)) + "</b>") + "</div>" +
       (help ? '<span class="qk-mean-q">' + help + "</span>" : "") + "</div>" + (help ? "" : '<p class="qk-mean-note">' + U.esc(text) + "</p>") + "</div>";
   }
   /* Das Profil (Entwurf): Netz und Balken nebeneinander (Balken nach Wert absteigend), darunter die Stufen als Pillen und die Erklärung. */
@@ -247,7 +247,7 @@
     var sorted = keys.slice().sort(function (a, b) { var x = val(a), y = val(b); return (y == null ? -1 : y) - (x == null ? -1 : x); });
     var name = String(displayName || ticker).replace(/,?\s+(Inc\.?|Corp(oration)?\.?|Ltd\.?|plc|Co\.?)$/i, "");
     var card = el("div", { class: "qv3-profile qk-profile" });
-    card.innerHTML = '<div class="qk-sh qv3-profile-h"><h2>Das Profil</h2><span>0–100' + (total ? " · Rang je Eigenschaft unter bis zu " + total.toLocaleString("de-DE") : "") + (vm.regionNote ? " · " + U.esc(vm.regionNote) : "") + "</span></div>" +
+    card.innerHTML = '<div class="qk-sh qv3-profile-h"><h2>Das Profil</h2><span>0–100' + (total ? " · Stufe nach Rang unter bis zu " + total.toLocaleString("de-DE") : "") + (vm.regionNote ? " · " + U.esc(vm.regionNote) : "") + "</span></div>" +
       '<div class="qk-tile qk-prof"><div class="qk-prof-top">' +
       U.radar(keys.map(val), { size: 150, names: keys.map(function (k) { return U.PROFILE.label[k]; }), label: "Das Profil von " + name }) +
       '<div class="qk-pbars" role="list">' + sorted.map(function (k) {
@@ -281,7 +281,7 @@
       el("p", { class: "vu-ltag", text: "Schwächen laut Kennzahlen" }), con.length ? el("div", {}, con.map(function (i) { return row(i, false); })) : el("p", { class: "qk-sw-none", text: "Keine der gemessenen Eigenschaften ist schwach." }),
       mid.length ? el("p", { class: "vu-ltag", text: "Im Mittelfeld" }) : null,
       mid.length ? el("div", { class: "qk-pills" }, mid.map(function (i) { return el("span", { class: "qk-pill qk-pill--mid", text: (U.PROFILE.label[i.factorId] || i.title) + " · " + Math.round(i.score) }); })) : null,
-      el("p", { class: "qk-sw-foot", text: "Stark heißt hier: " + stageRule() + " (Rang, nicht der Wert selbst). Eine gewichtete Gesamtnote gibt es bewusst nicht: Sie würde Zielkonflikte verbergen, etwa hohe Qualität bei hoher Bewertung." })]);
+      el("p", { class: "qk-sw-foot", text: "Stark heißt hier: " + stageRule() + " (Rang, nicht der Wert selbst)." })]);
     return el("section", { class: "qk-block qk-sw-block", "aria-label": "Stärken und Schwächen" }, [shead("Stärken und Schwächen", pro.length + " · " + con.length + " · " + mid.length), tile]);
   }
   function keyTiles(vm) {
@@ -364,7 +364,7 @@
     }
     var kids = [el("div", { class: "dx-waage qv2-waage" }, [
       col("Stärken laut Kennzahlen", "good", pc.pro, "Keine der gemessenen Eigenschaften ist stark.", pc.pro.length ? "Top " + Math.min(3, pc.pro.length) + " Stärken" : "Stärken"),
-      col("Schwächen laut Kennzahlen", "bad", pc.con, "Keine der gemessenen Eigenschaften ist schwach.", "Haupt-Risiken")
+      col("Schwächen laut Kennzahlen", "bad", pc.con, "Keine der gemessenen Eigenschaften ist schwach.", "Größte Schwächen")
     ])];
     if (pc.middle.length) kids.push(el("div", { class: "qx-middle qv2-panel tone-neutral" }, [el("div", { class: "qv2-panel-h" }, [el("span", { class: "qv2-panel-ico", "aria-hidden": "true" }, [ico("flat")]),
       el("h3", { text: "Im Mittelfeld" })]), el("ul", {}, pc.middle.map(function (m) { return punkt({ factorId: m.factorId, title: m.title.replace(/: [^:]+$/, ""), score: m.score, text: String(m.label || "durchschnittlich").replace(/\s*\(\d+\)$/, "") + " – weder Stärke noch Schwäche" }, "middle"); }))]));
@@ -412,7 +412,7 @@
     var U = global.VUUI, s = vm.setup, st = vm.strategy, kids = [];
     if (s.state !== "UNAVAILABLE") {
       var n = s.stages.length, at = Math.max(0, s.stageIndex + 1);
-      var since = (s.asOf ? "Seit " + X.dateDe(s.asOf).replace(/\.\d{4}$/, ".") : "") + (s.previous && s.previous.label ? " (vorher: " + s.previous.label + ")" : "") + (s.asOf ? ". " : "");
+      var since = (s.asOf ? "Stand " + X.dateDe(s.asOf).replace(/\.\d{4}$/, ".") : "") + (s.previous && s.previous.label && s.previous.label !== s.label ? " (vorher: " + s.previous.label + ")." : "") + (s.asOf ? " " : "");
       kids.push(el("div", { class: "vu-box qv3-setup" }, [
         el("div", { class: "qv3-setup-h" }, [el("b", { text: "Setup im Chart" }), el("span", { class: "vu-chip qv3-chip-o", text: "○ " + (s.label || "Kein Setup") })]),
         el("p", { class: "vu-xs vu-mu", text: since + (s.next && s.next.text ? s.next.text : "") }),
@@ -633,6 +633,7 @@
       (fail.length > 1 ? " Dazu " + (fail.length - 1) + " weitere Bedingung" + (fail.length > 2 ? "en" : "") + "." : "");
   }
   function sameStockDetails(lv, main) {
+    var nach = function (label) { return "nach " + String(label || "").replace(/Monate$/, "Monaten"); };
     var out = [el("ol", { class: "q-timeline", "aria-label": "Ausgang nach Zeitfenster" }, [el("li", { class: "is-now" }, [el("b", { text: "Heute" }), el("small", { text: "Ausgangslage" })])].concat((lv.horizons || []).map(function (h) {
       return el("li", { class: h.sufficient ? (h.medianRaw > 0 ? "up" : h.medianRaw < 0 ? "down" : "") : "is-off" }, [el("b", { class: "num", text: h.sufficient ? h.median : "–" }),
         el("small", { text: h.label + (h.sufficient ? " · " + h.positivePct + " höher · typ. Rückgang " + (h.drawdown || "–") : " · zu wenige Fälle") })]);
@@ -640,9 +641,9 @@
     var dist = main && main.distribution;
     if (dist) {
       var most = Math.max.apply(null, dist.map(function (d) { return d.count; })) || 1;
-      out.push(el("div", { class: "q-dist", role: "img", "aria-label": "Verteilung der Ausgänge nach " + main.label + ": " + dist.map(function (d) { return bucketLabel(d) + " " + d.count; }).join(", ") }, dist.map(function (d) {
+      out.push(el("div", { class: "q-dist", role: "img", "aria-label": "Verteilung der Ausgänge " + nach(main.label) + ": " + dist.map(function (d) { return bucketLabel(d) + " " + d.count; }).join(", ") }, dist.map(function (d) {
         return el("div", { class: "q-dist-bar " + (d.to !== null && d.to <= 0 ? "down" : "up") }, [el("i", { style: "--h:" + Math.round(d.count / most * 100) + "%" }), el("b", { class: "num", text: String(d.count) }), el("small", { text: bucketLabel(d) })]);
-      })), el("p", { class: "qx-small", text: "Verteilung der " + main.completed + " abgeschlossenen Fälle nach " + main.label + " (Kursveränderung)." }));
+      })), el("p", { class: "qx-small", text: "Verteilung der " + main.completed + " abgeschlossenen Fälle " + nach(main.label) + " (Kursveränderung)." }));
     }
     if (main && main.chanceRisk !== null && main.chanceRisk !== undefined) out.push(el("p", { class: "qx-small", text: "Typischer größter Anstieg geteilt durch typischen größten Rückgang: " + main.chanceRisk.toLocaleString("de-DE", { maximumFractionDigits: 1 }) + " (über 1 heißt: der typische Anstieg war größer als der typische Rückgang)." }));
     var lastCase = (lv.horizons || []).map(function (h) { return h.lastCase; }).filter(Boolean).sort().pop();

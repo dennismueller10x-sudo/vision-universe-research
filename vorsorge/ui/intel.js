@@ -254,7 +254,7 @@
     var st = VS.state.plan, st0 = { monthly: 100, years: Math.max(5, Math.min(45, (st.targetAge || 67) - (st.age || 35))) };
     if (!VS.state.planDone) st0.years = 20;
     /* Redesign 2027 (Folie V04, Sheet v04-c): zwei Regler, vier Zeilen (eingezahlt, Zulagen, wie bisher, schwächer), ein Satz, ein Knopf.
-       Zulagen-Angaben und Annahmen stehen unter „Mehr Angaben“; gerechnet wird unverändert mit V.Math.historicalScenarios und V.Funding. */
+       Zulagen-Angaben und Annahmen stehen unter „Mehr Angaben“; gerechnet wird mit V.Math.historicalScenarios und V.Funding. */
     var slider = function (id, label, unit, min, max, step, val) {
       return '<label class="vs-pl-in" for="' + id + '"><span class="vs-pl-h"><b class="vu-sm">' + label + '</b><span class="vs-pl-v"><b class="vu-num" id="' + id + 'v"></b> <span class="vu-sm vu-mu">' + unit + '</span></span></span>' +
         '<input id="' + id + '" type="range" min="' + min + '" max="' + max + '" step="' + step + '" value="' + val + '"></label>';
@@ -264,7 +264,7 @@
       '<div style="margin-top:8px">' + VS.U.help("Rechnet mit der Vergangenheit seit " + (ctx.since || "Beginn der Kurshistorie") + ". Die Zukunft kann deutlich schlechter ausfallen.") + '</div>' +
       '<details class="vu-more vs-pl-more"><summary>Mehr Angaben</summary><div class="vu-more-body">' +
       '<label class="vs-toggle"><span>Staatliche Zulage (Altersvorsorgedepot ab 2027)</span><input id="pl-z" type="checkbox" checked></label>' +
-      '<div id="pl-zx">' + slider("pl-k", "Kinder mit Kindergeld", "", 0, 4, 1, 0) + '<label class="vs-toggle"><span>Unter 25, erster Vertrag (Einsteigerbonus)</span><input id="pl-s" type="checkbox"></label></div>' +
+      '<div id="pl-zx">' + slider("pl-k", "Kinder mit Kindergeld", "", 0, 4, 1, 0) + '<div id="pl-kyx" hidden>' + slider("pl-ky", "Kindergeld läuft noch (Annahme)", "Jahre", 1, 25, 1, V.Funding ? V.Funding.DEFAULT_CHILD_YEARS : 10) + '</div>' + '<label class="vs-toggle"><span>Unter 25, erster Vertrag (Einsteigerbonus)</span><input id="pl-s" type="checkbox"></label></div>' +
       '<p class="vu-xs vu-mu" style="margin-top:10px">Basis: bisherige Gesamtrendite pro Jahr nach Fondskosten (' + esc(ctx.basis || "Kursdaten") + '). „Schwächer“ ist das untere Ende der Bandbreite (10 %), aus der Schwankung über die Laufzeit. ' +
       (ctx.us ? 'In US-Dollar gemessen, Wechselkurs nicht berücksichtigt. US-ETFs selbst sind im Altersvorsorgedepot nicht zulässig; die Rechnung zeigt, was die bisherige Entwicklung dieses Index bedeutet hätte, etwa über einen UCITS-ETF. ' : '') +
       'Zulagen nach den Regeln ab 2027 (Grundzulage 50 % auf die ersten 360 €, 25 % bis 1.800 € Eigenbeitrag im Jahr; Kinderzulage bis 300 € je Kind). Steuern und Inflation sind nicht berücksichtigt. <a href="#/foerderung">So funktioniert die Zulage</a></p></div></details>' +
@@ -276,13 +276,15 @@
       var m = Number(form.querySelector("#pl-m").value), y = Number(form.querySelector("#pl-y").value), z = form.querySelector("#pl-z").checked;
       var kids = Number(form.querySelector("#pl-k").value), starter = form.querySelector("#pl-s").checked;
       el.querySelector("#pl-mv").textContent = m.toLocaleString("de-DE"); el.querySelector("#pl-yv").textContent = String(y); el.querySelector("#pl-kv").textContent = String(kids);
-      [["pl-m", 25, 1000], ["pl-y", 5, 45], ["pl-k", 0, 4]].forEach(function (x) { var i = form.querySelector("#" + x[0]); i.style.setProperty("--p", ((Number(i.value) - x[1]) / (x[2] - x[1]) * 100).toFixed(1) + "%"); });
-      el.querySelector("#pl-zx").hidden = !z;
+      [["pl-m", 25, 1000], ["pl-y", 5, 45], ["pl-k", 0, 4], ["pl-ky", 1, 25]].forEach(function (x) { var i = form.querySelector("#" + x[0]); i.style.setProperty("--p", ((Number(i.value) - x[1]) / (x[2] - x[1]) * 100).toFixed(1) + "%"); });
+      var ky = Number(form.querySelector("#pl-ky").value); el.querySelector("#pl-kyv").textContent = String(ky);
+      el.querySelector("#pl-zx").hidden = !z; el.querySelector("#pl-kyx").hidden = !kids;
+      var split = z && rules && V.Funding ? V.Funding.contractSplit(rules, m) : null;
       var sub = 0, bonus = 0;
       if (z && rules && V.Funding) {
-        var ch = []; for (var i = 0; i < kids; i++) ch.push({ hasChildBenefit: true });
-        var f = V.Funding.altersvorsorgedepot(rules, { ownContribution: m * 12, children: ch, firstContract: starter, age: starter ? 20 : 30 });
-        sub = f.eligible ? f.basicAllowance + f.childAllowance : 0; bonus = f.eligible ? f.careerStarterBonus : 0;
+        var ch = []; for (var i = 0; i < kids; i++) ch.push({ hasChildBenefit: true, years: ky });
+        var f = V.Funding.allowanceSchedule(rules, { ownContribution: m * 12, children: ch, firstContract: starter, age: starter ? 20 : 30 }, y);
+        sub = f.perYear; bonus = f.bonus;
       }
       var r = V.Math.historicalScenarios({ cagr: ctx.cagr, vol: ctx.vol, years: y, monthly: m, annualSubsidy: sub, bonus: bonus });
       last = r;
@@ -290,7 +292,9 @@
       el.querySelector("#pl-res").innerHTML = row("Selbst eingezahlt", F.eur(r.ownContributions)) +
         (z ? row("Staatliche Zulagen (ab 2027)", F.eur(r.subsidies)) : "") +
         row("Wie bisher · " + F.pct(r.scenarios[1].annualReturn, 1) + " pro Jahr", F.eur(r.scenarios[1].nominal), true) +
-        row("Schwächer · " + F.pct(r.scenarios[0].annualReturn, 1) + " pro Jahr", F.eur(r.scenarios[0].nominal));
+        row("Schwächer · " + F.pct(r.scenarios[0].annualReturn, 1) + " pro Jahr", F.eur(r.scenarios[0].nominal)) +
+        (split && split.outside > 0 ? '<p class="vu-xs" data-split style="margin-top:8px">Je Vertrag passen höchstens ' + F.eur(split.maxMonthly) + ' im Monat ins Altersvorsorgedepot. ' + F.eur(split.outside) + ' von ' + F.eur(m) + ' rechnen wir im freien Depot, ohne Zulage.</p>' : "") +
+        (z && kids ? '<p class="vu-xs vu-mu" style="margin-top:8px">Kinderzulage nur solange Kindergeld läuft: ' + ky + (ky === 1 ? " Jahr" : " Jahre") + ' angenommen.</p>' : "");
     }
     form.addEventListener("input", draw);
     el.querySelector("#pl-apply").onclick = function () {

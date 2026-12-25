@@ -15,7 +15,8 @@
      d/NNN.json   je ETF: Details, Bestaende, Wochenkurve (128 Schards nach ISIN)
 
    Regeln
-     - Wertentwicklung: NAV-Reihe des Anbieters (Gesamtrendite) vor Kursreihe der LS Exchange.
+     - Wertentwicklung: NAV-Reihe des Anbieters (Gesamtrendite) vor Kursreihe der LS Exchange; ein NAV, der mehr als zehn
+       Handelstage alt ist, weicht der juengeren Kursreihe. st = Datum des letzten Kurses; meta.frische = Anteil aktueller Kurse.
      - Quant-Gesamtwert eines ETFs: gewichteter Mittelwert ueber die Aktien mit Quant-Wert;
        angezeigt nur, wenn mindestens 50 % des Fonds einen Quant-Wert haben (Owner 18.12.2026).
      - Keine Xetra-Stammdaten (Kuerzel, Erstnotiz) in der Ausgabe (Owner 06.10.2026).
@@ -29,13 +30,18 @@ import { createRequire } from "node:module";
 import { land as normLand, sektor as normSektor } from "./lib/ucits-norm.mjs";
 import { splitBereinigt, lsxLookup, lsxHistory } from "../../../scripts/vorsorge/lsx-prices.mjs";
 import { makeHttp } from "../../../scripts/vorsorge/lib/issuers.mjs";
-import { performance as perfOf } from "../../../scripts/vorsorge/lib/performance.mjs";
+import { perfFromNav } from "../../../scripts/vorsorge/etf-collector.mjs";
+import { letzterSchluss, alter, ehrlichesEnde, kennzahl, NAV_ALT_TAGE, ERLOSCHEN_TAGE } from "../../../scripts/vorsorge/lib/frische.mjs";
+import { performance as perfOf, parseEcbHist } from "../../../scripts/vorsorge/lib/performance.mjs";
+import { packWeekly, navInEuro, gepruefteReihe, tickerZuordnung } from "./lib/ucits-serie.mjs";
+export { packWeekly };
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
 const require = createRequire(import.meta.url);
 const T = require(join(ROOT, "vorsorge/engines/ucits-taxonomy.js"));
 const PC = require(join(ROOT, "quant/engines/published-close.js"));
 const ID = require(join(ROOT, "core/identity.js"));
+const { matchKey } = ID;
 const args = Object.fromEntries(process.argv.slice(2).reduce((a, x, i, all) => (x.startsWith("--") ? [...a, [x.slice(2), all[i + 1]]] : a), []));
 const J = (p) => JSON.parse(readFileSync(p, "utf8"));
 const r2 = (v) => (v == null || !Number.isFinite(v) ? null : Math.round(v * 100) / 100);
@@ -77,18 +83,6 @@ export function inEuro(k, cur, fx) {
   const f0 = at(k.von), f1 = at(k.bis); if (!(f0 > 0 && f1 > 0)) return null;
   const r = Math.round(((1 + k.r1 / 100) * (f0 / f1) - 1) * 1e4) / 100;
   return Number.isFinite(r) ? r : null;
-}
-/** EZB-Datenschnittstelle (frei, ohne Schlüssel): Tageskurse je Euro seit 400 Tagen, { USD: [[datum, kurs], ...], ... }. */
-export async function ecbJahr(curs) {
-  try {
-    const ab = new Date(Date.now() - 400 * 864e5).toISOString().slice(0, 10);
-    const csv = await fetch(`https://data-api.ecb.europa.eu/service/data/EXR/D.${curs.join("+")}.EUR.SP00.A?startPeriod=${ab}&format=csvdata`, { signal: AbortSignal.timeout(60000) }).then((r) => (r.ok ? r.text() : ""));
-    const lines = csv.trim().split("\n"), head = (lines.shift() || "").split(","), ic = head.indexOf("CURRENCY"), it = head.indexOf("TIME_PERIOD"), iv = head.indexOf("OBS_VALUE");
-    const out = {};
-    for (const l of lines) { const c = l.split(","), v = Number(c[iv]); if (c[ic] && /^\d{4}-\d{2}-\d{2}$/.test(c[it]) && v > 0) (out[c[ic]] ||= []).push([c[it], v]); }
-    for (const k of Object.keys(out)) out[k].sort((a, b) => (a[0] < b[0] ? -1 : 1));
-    return out;
-  } catch { return {}; }
 }
 /** Zweite Quelle für einen Sprung: Kursveränderung derselben Aktie an der LS Exchange (Euro, Mittelkurs) über dieselben Tage.
  *  Bestätigt, wenn beide Werte weniger als 20 % auseinanderliegen (als Faktor gemessen). */
@@ -204,22 +198,9 @@ export function pickName(collectorName, esmaName) {
 /** Kurzname fuer Karten: ohne "UCITS ETF", Anteilsklasse und Waehrungszusatz. */
 export function shortName(n) {
   return String(n || "").replace(/&amp;/g, "&").replace(/[®™]/g, "").replace(/\bUCITS\s*ETF\b/gi, "").replace(/\bETF\b/g, "").replace(/\((USD|EUR|GBP|CHF)\)/g, "")
-    .replace(/\b(Acc|Dist|Accumulating|Distributing|USD|EUR)\b/gi, "").replace(/\s*\[.*?\]/g, "").replace(/\(\s*\)/g, "").replace(/\s+\d[CD]\b/g, "").replace(/\s*-\s*$/, "").replace(/\s+/g, " ").trim();
+    .replace(/\b(Acc|Dist|Accumulating|Distributing|USD|EUR)\b/gi, "").replace(/\s*\[.*?\]/g, "").replace(/\(\s*\)/g, "").replace(/\s+\d[CD]\b/g, "").replace(/\s*[[(][^\])]*$/, "").replace(/\s*[-–]\s*$/, "").replace(/\s+/g, " ").trim();
 }
 const nameKey = (n) => cleanName(n).toUpperCase().replace(/\b(ACC|DIST|DIS|ACCUMULATING|DISTRIBUTING|USD|EUR|GBP|CHF|HEDGED|HDG|1C|1D|2C|C|D|A|B)\b/g, "").replace(/[^A-Z0-9]/g, "");
-
-/* Wochenkurve kompakt: [startDatum, [werte x 100 relativ zum ersten Wert = 10000]] */
-export function packWeekly(series) {
-  const s = series.filter(([d, v]) => d && v > 0);
-  if (s.length < 2) return null;
-  const out = []; let lastWk = null;
-  for (const [d, v] of s) {
-    const wk = Math.floor((Date.parse(d + "T00:00:00Z") / 864e5 + 3) / 7);
-    if (wk === lastWk) out[out.length - 1] = [d, v]; else { out.push([d, v]); lastWk = wk; }
-  }
-  const base = out[0][1];
-  return { von: out[0][0], bis: out.at(-1)[0], w: out.map(([, v]) => Math.round((v / base) * 10000)) };
-}
 
 function risiko(series) {
   if (!series?.length) return null;
@@ -345,21 +326,28 @@ async function main() {
   if (!args.out || !args.universe) throw Error("--universe und --out noetig");
   const uni = J(args.universe);
   const fonds = new Map(), best = {}, navs = {};
+  const HEUTE = new Date().toISOString().slice(0, 10), STICHTAG = args.stichtag || letzterSchluss();
   // Mehrere Sammlerstaende (z. B. Ergaenzung aus data/etf-ergaenzung, dann der Lauf selbst): feldweise zusammenfuehren,
   // damit ein leerer Wert oder eine leere Bestandsliste des spaeteren Stands keinen vorhandenen Wert verdraengt.
   for (const dir of String(args.collector || "").split(",").filter(Boolean)) {
-    const F = J(join(dir, "fonds.json")); for (const f of Array.isArray(F) ? F : F.fonds) fonds.set(f.isin, mergeFonds(fonds.get(f.isin), f));
+    const F = ladeJsonOderGz(join(dir, "fonds.json")) || []; for (const f of Array.isArray(F) ? F : F.fonds) fonds.set(f.isin, mergeFonds(fonds.get(f.isin), f));
     const B = ladeJsonOderGz(join(dir, "bestaende.json"));
     if (B) for (const [isin, h] of Object.entries(B)) if (h?.positionen?.length || !best[isin]?.positionen?.length) best[isin] = h;
     const N = ladeJsonOderGz(join(dir, "nav.json"));
-    if (N) for (const [isin, n] of Object.entries(N)) if (n?.reihe?.length) navs[isin] = n;
+    if (N) for (const [isin, n] of Object.entries(N)) {
+      // Je Fonds gewinnt die Reihe mit dem juengsten Anteilswert; faellt ein Anbieter aus, bleibt der letzte Stand mit seinem Datum.
+      const reihe = ehrlichesEnde(n?.reihe, HEUTE);
+      if (reihe.length && !(navs[isin]?.reihe.at(-1)[0] > reihe.at(-1)[0])) navs[isin] = { ...n, reihe };
+    }
   }
   // Letzter guter Stand (Owner 22.12.2026, keine Luecken durch den Ausfall eines Anbieters): der zusammengefuehrte
-  // Sammlerstand ohne Wertentwicklung und NAV-Reihen; der naechste Lauf liest ihn als ersten (schwaechsten) Stand ein.
+  // Sammlerstand mit NAV-Reihen (Grundlage des taeglichen Kurslaufs); der naechste Lauf liest ihn als ersten
+  // (schwaechsten) Stand ein. Die Wertentwicklung fehlt darin: sie wird unten immer aus der Reihe gerechnet.
   if (args["stand-out"]) {
     const d = resolve(args["stand-out"]); mkdirSync(d, { recursive: true });
     writeFileSync(join(d, "fonds.json"), JSON.stringify({ fonds: [...fonds.values()].map(({ wertentwicklung, ...f }) => f) }));
     writeFileSync(join(d, "bestaende.json.gz"), gzipSync(JSON.stringify(best)));
+    writeFileSync(join(d, "nav.json.gz"), gzipSync(JSON.stringify(navs)));
   }
   const lsx = args.lsx && existsSync(args.lsx) ? J(args.lsx) : {};
   const RECH = ladeRecherche(args.recherche || RECHERCHE_DATEI);
@@ -371,9 +359,22 @@ async function main() {
     FX = Object.fromEntries([...ecb.matchAll(/currency='([A-Z]{3})' rate='([\d.]+)'/g)].map((m) => [m[1], Number(m[2])])); FX.EUR = 1; FX.GBX = FX.GBP * 100;
   } catch { /* ohne Kurse kein Volumen in Fremdwaehrung */ }
   const eur = (v, w) => (v == null || !FX[w || "EUR"] ? null : v / FX[w || "EUR"]);
-  /* EZB-Referenzkurse der letzten gut 13 Monate für die Jahres-Kursveränderung der Aktien in Euro (ETF-Reel). Ohne sie
+
+  /* EZB-Reihen je Tag fuer Kursreihen in Euro (dieselbe Quelle wie die Wertentwicklung im Sammler); --ecb: lokale Datei. */
+  let ecb = null;
+  try {
+    ecb = parseEcbHist(args.ecb ? readFileSync(args.ecb, "utf8") : await fetch("https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.xml").then((r) => { if (!r.ok) throw Error("HTTP " + r.status); return r.text(); }));
+  } catch (e) { console.warn("EZB-Reihen nicht geladen: " + e.message + " (Reihen in Fremdwaehrung entfallen)"); }
+  /* Dieselben EZB-Reihen für die Jahres-Kursveränderung der Aktien in Euro (ETF-Reel „Die Firmen dahinter“). Ohne sie
      bekommt keine Aktie in Fremdwährung einen Jahreswert (kein Mischen von Dollar und Euro). */
-  const FXJ = args["fx-jahr"] && existsSync(args["fx-jahr"]) ? J(args["fx-jahr"]) : await ecbJahr(["USD", "GBP", "CHF", "SEK", "NOK", "DKK"]);
+  const FXJ = Object.fromEntries([...(ecb || new Map())].map(([c, r]) => [c, r.slice().sort((a, b) => (a[0] < b[0] ? -1 : 1))]));
+
+  /* Wertentwicklung aus der NAV-Reihe (dieselbe Funktion wie im Sammler), damit sie immer zum gezeigten Stand gehoert. */
+  for (const [isin, nav] of Object.entries(navs)) {
+    const f = fonds.get(isin), cur = nav.waehrung || f?.waehrung || null;
+    if (!f || (cur && cur !== "EUR" && !ecb?.get(cur))) continue; // ohne EZB-Reihe: Wert des Sammlers, falls vorhanden
+    fonds.set(isin, { ...f, wertentwicklung: perfFromNav({ nav, fakten: f }, ecb, f.emittent) });
+  }
 
   /* Aktienstamm: CUSIP -> Ticker, Quant-Faktoren, Geschaeftszahlen */
   const cusip = existsSync(join(ROOT, "hedgefonds/data/cusip-map.json")) ? J(join(ROOT, "hedgefonds/data/cusip-map.json")) : {};
@@ -390,11 +391,7 @@ async function main() {
   const FACT = ["quality", "growth", "momentum", "value", "profitability", "revisions", "risk"];
   const comp = (rec, f, id) => rec?.factors?.[f]?.components?.find((c) => c.id === id)?.raw ?? null;
   const stockFile = (t) => { const p = join(ROOT, `discover/data/stocks/US_REAL/${t}.json`); if (!existsSync(p)) return null; try { return J(p); } catch { return null; } };
-  const tickerFor = (p) => {
-    if (p.isin?.startsWith("US") && cusip[p.isin.slice(2, 11)]) return cusip[p.isin.slice(2, 11)].ticker;
-    if (p.ticker && (!p.isin || p.isin.startsWith("US"))) { const t = String(p.ticker).split(/\s/)[0].toUpperCase(); if (usByTicker.has(t)) return t; }
-    return null;
-  };
+  const tickerFor = tickerZuordnung({ stamm: usByTicker, cusip, matchKey, heim: new Set(euByIsin.keys()), best });
   /* Kursveränderung über ein Jahr je Aktie (ETF-Reel „Die Firmen dahinter“, 25.12.2026): aus der veröffentlichten
      split-bereinigten Tagesreihe (discover-series); letzter Punkt über published-close.js (ADR-002). */
   const heute = new Date().toISOString().slice(0, 10), kursBis = new Map();
@@ -464,7 +461,7 @@ async function main() {
       if (A?.q != null) { qw += w; qs += A.q * w; A.fx?.forEach((v, k) => { if (v != null) { fx[k][0] += v * w; fx[k][1] += w; } }); }
       if (A && (A.kgv != null || A.y)) fw += w;
       if (A?.y) for (const k of Object.keys(ys)) if (A.y[k] != null) { ys[k][0] += A.y[k] * w; ys[k][1] += w; }
-      let l = A?.l || normLand(p.land), s = A?.s || normSektor(p.sektor);
+      let l = (p.isin && !p.isin.startsWith("US") ? normLand(p.land) : null) || A?.l || normLand(p.land), s = A?.s || normSektor(p.sektor);
       if (!l && p.isin && euByIsin.has(p.isin)) l = normLand(euByIsin.get(p.isin).country);
       if ((!l || !s) && p.isin) { const st = isinStamm.get(p.isin); l = l || st?.l || isinLand(p.isin, p.klasse); s = s || st?.s || null; }
       // Kasse, Forderungen, Margin, Devisengeschaefte (z. B. HSBC "Capital Cash Ctrl"): kein Land, aber auch keine Luecke
@@ -498,7 +495,7 @@ async function main() {
   for (const r of uni.rows) if (fonds.has(r.isin) && best[r.isin]?.positionen?.length) { if (r.lei) byLei.set(r.lei, r.isin); byName.set(nameKey(fonds.get(r.isin).name), r.isin); }
 
   const K = ["1T", "1W", "1M", "6M", "1J", "3J", "5J", "10J"];
-  const rows = [], detail = {}, analysed = new Map();
+  const rows = [], detail = {}, analysed = new Map(), reihen0 = { nav: 0, kurs: 0, verworfen: 0 };
   const universe = uni.rows.filter((r) => !r.isin.startsWith("US") || r.lsx);
   // ETFs mit Anbieterdaten, die ESMA (noch) nicht als ETF fuehrt, kommen dazu.
   const known = new Set(universe.map((r) => r.isin));
@@ -565,11 +562,21 @@ async function main() {
     const tax = T.classify(name, { index: f?.index, klassen: A?.kl });
     // Wertentwicklung: Anbieter-NAV vor LS-Kurs
     const z = f?.wertentwicklung?.zeitraeume;
-    const navOk = z && Object.values(z).some((x) => x?.prozent != null);
-    const zz = navOk ? z : lx?.perf?.zeitraeume || {};
-    const ps = navOk ? "nav" : lx ? "kurs" : null;
-    const serie = navOk && navs[u.isin]?.reihe?.length ? packWeekly(navs[u.isin].reihe) : lx?.reihe?.length ? packWeekly(lx.reihe) : null;
-    const ri = navOk ? risiko(navs[u.isin]?.reihe) : null;
+    const navTag = f?.wertentwicklung?.stichtag || null, lxTag = lx?.perf?.stichtag || null;
+    // Ein NAV, der mehr als zehn Handelstage alt ist (Monatswerte, eingestellte Veroeffentlichung), weicht einer juengeren Boersenreihe.
+    const navAlt = navTag && alter(navTag, STICHTAG) > NAV_ALT_TAGE && lxTag > navTag;
+    const navOk = !navAlt && z && Object.values(z).some((x) => x?.prozent != null);
+    const pstand = navOk ? navTag : lxTag || navTag;
+    // Aelter als rund drei Monate: keine Wertentwicklung und keine Kurve, nur das Datum des letzten Kurses.
+    const erloschen = alter(pstand, STICHTAG) > ERLOSCHEN_TAGE;
+    const zz = erloschen ? {} : navOk ? z : lx?.perf?.zeitraeume || {};
+    const ps = erloschen ? null : navOk ? "nav" : lx ? "kurs" : null;
+    // Nur gepruefte Reihen in Euro (lib/ucits-serie.mjs); LS Exchange notiert in Euro und springt ein, wenn sie zum NAV passt.
+    const navE = navOk ? navInEuro(navs[u.isin], { waehrung: f?.waehrung || u.waehrung, name: f?.name || u.name, ecb }) : null;
+    const reihe = erloschen ? null : gepruefteReihe([navE, lx?.reihe], zz);
+    if ((navOk && navs[u.isin]?.reihe?.length) || lx?.reihe?.length) reihen0[reihe ? (reihe === navE ? "nav" : "kurs") : "verworfen"]++;
+    const serie = reihe ? packWeekly(reihe, "EUR") : null;
+    const ri = navOk && reihe ? risiko(reihe) : null;
     const vol = f ? eur(f.fondsvolumen, f.volWaehrung || f.waehrung) : null;
     // Risikoklasse: offiziell (KID/EPT) > Schwester-Anteilsklasse (offiziell) > berechnet nach PRIIPs aus dem Kursverlauf.
     let sx = null, sq = null, avx = null;
@@ -589,7 +596,7 @@ async function main() {
       sw: f?.swap ?? null, rp: f?.replikation || null, au: f?.auflage || null,
       tr: !!u.lsx, sc: !!(u.gettex || u.xetra), xe: !!u.xetra, tg: !!u.tradegate, us: !EU_SITZ.test(u.isin),
       ix: tax.indexKey, kl: KLASSEN.has(RECH[u.isin]?.klasse) ? RECH[u.isin].klasse : tax.klasse, re: RECH[u.isin]?.region || tax.region, th: tax.themen, sti: tax.stil,
-      p: Object.fromEntries(K.map((k) => [k, zz[k]?.prozent ?? null])), pa5: zz["5J"]?.proJahr ?? null, ps,
+      p: Object.fromEntries(K.map((k) => [k, zz[k]?.prozent ?? null])), pa5: zz["5J"]?.proJahr ?? null, ps, st: pstand,
       q: A?.q ?? null, qc: A?.qc ?? null, fc: A?.fc ?? null, hn: A?.n ?? null, kgv: A?.mu?.kgv ?? null, sib: sib || null,
       d: f ? 2 : A || lx ? 1 : 0,
     };
@@ -597,7 +604,7 @@ async function main() {
     const sk = shardOf(u.isin);
     (detail[sk] ||= {})[u.isin] = {
       kid: f?.kidUrl || null, kidStand: f?.kidStand || f?.recherche?.stand || null, rq: f?.recherche || null, idx: f?.index || null, halte: f?.haltedauerJahre ?? null,
-      perf: zz, pstand: navOk ? f.wertentwicklung.stichtag : lx?.perf?.stichtag || null, phinweis: f?.wertentwicklung?.hinweis || null,
+      perf: zz, pstand, phinweis: (navOk && f?.wertentwicklung?.hinweis) || null,
       serie, ri, h: src === u.isin ? A?.h || null : null, hsrc: src && src !== u.isin ? src : null, hart: src && src !== u.isin ? (src === ixSwap ? "index" : src === ixProxy ? "indexnah" : "klasse") : null,
       hstand: A?.stand || null, rest: A?.rest ?? null, fx: A?.fx || null, mu: A?.mu || null, top10: A?.top10 ?? null, la: A?.la || null, se: A?.se || null, kl: A?.kl || null,
       lsxName: lx?.name || null, esma: u.nurAnbieter ? null : { name: u.name, cfi: u.cfi, lei: u.lei },
@@ -673,13 +680,14 @@ async function main() {
   const out = resolve(args.out);
   if (existsSync(join(out, "d"))) rmSync(join(out, "d"), { recursive: true });
   mkdirSync(join(out, "d"), { recursive: true });
-  const FIELDS = ["i", "wkn", "n", "e", "el", "w", "t", "lk", "tk", "s", "av", "sx", "sq", "v", "ev", "sw", "rp", "au", "tr", "sc", "xe", "tg", "us", "ix", "kl", "re", "th", "sti", "p", "pa5", "ps", "q", "qc", "fc", "hn", "kgv", "sib", "d", "vz"];
+  const FIELDS = ["i", "wkn", "n", "e", "el", "w", "t", "lk", "tk", "s", "av", "sx", "sq", "v", "ev", "sw", "rp", "au", "tr", "sc", "xe", "tg", "us", "ix", "kl", "re", "th", "sti", "p", "pa5", "ps", "st", "q", "qc", "fc", "hn", "kgv", "sib", "d", "vz"];
   const stand = uni.stand;
   const count = (fn) => rows.filter(fn).length;
   const meta = {
     schema: "vu-vorsorge-ucits-liste-1.0.0", generatedAt: new Date().toISOString().slice(0, 10), esmaStand: stand,
     quellen: { universum: "ESMA FIRDS", anbieter: "Anbieter-Webseiten und Basisinformationsblaetter", kurse: "LS Exchange (Kurs, ohne Ausschuettungen)", quant: "Vision Universe Quant" },
     regeln: { quantMinAbdeckung: QUANT_MIN_COVER },
+    frische: kennzahl(rows, STICHTAG),
     anzahl: { alle: rows.length, tradeRepublic: count((r) => r.tr), scalable: count((r) => r.sc), mitAnbieterdaten: count((r) => r.d === 2), mitBestaenden: count((r) => r.hn), mitWertentwicklung: count((r) => r.ps), mitQuant: count((r) => r.q != null), avd: count((r) => r.av === true), us: count((r) => r.us) },
   };
   writeFileSync(join(out, "liste.json"), JSON.stringify({ ...meta, fields: FIELDS, rows: rows.map((r) => FIELDS.map((k) => r[k] ?? null)) }));
@@ -699,6 +707,7 @@ async function main() {
   writeFileSync(join(out, "firmen.json"), JSON.stringify({ schema: "vu-vorsorge-ucits-firmen-1.0.0", faktoren: FACT, kurs1j: [...kursBis].sort((a, b) => b[1] - a[1])[0]?.[0] || null, r1Waehrung: "EUR",
     firmen: Object.fromEntries([...firmen].map(([t, f]) => [t, f])), eu: Object.fromEntries([...firmenEU].filter(([, f]) => f.r1 != null)) }));
   for (const [k, v] of Object.entries(detail)) writeFileSync(join(out, "d", k + ".json"), JSON.stringify(v));
-  console.log(JSON.stringify(meta.anzahl), "Indexgruppen", idx.length, "Aktien", firmen.size);
+  console.log(JSON.stringify(meta.anzahl), "Kursreihen", JSON.stringify(reihen0), "Indexgruppen", idx.length, "Aktien", firmen.size);
+  console.log("Frische", JSON.stringify(meta.frische));
 }
 if (import.meta.url === `file://${process.argv[1]}`) main().catch((e) => { console.error(e); process.exit(1); });

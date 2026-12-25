@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#08080a">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:,">
 <title>Aktie — Vision Universe®</title>
 <meta name="robots" content="noindex">
@@ -24,11 +24,11 @@
   })();
 </script>
 <link rel="stylesheet" href="/assets/site-navigation.css">
-<!-- Farbschema vor dem ersten Bild: dieselbe gemerkte Wahl wie die ganze Plattform; ohne Wahl dunkel (App-Konzept 2). -->
-<script>(function(){var w="dark";try{var v=localStorage.getItem("vu-discover-theme-v1");if(v==="light"||v==="dark")w=v;}catch(e){}var h=document.documentElement;h.setAttribute("data-theme",w);h.setAttribute("data-theme-mode",w);var t=document.querySelector('meta[name="theme-color"]');if(t)t.setAttribute("content",w==="dark"?"#08080a":"#ffffff");})();</script>
+<!-- Farbschema vor dem ersten Bild: dieselbe gemerkte Wahl wie die ganze Plattform; ohne Wahl hell (Owner 25.12.2026). -->
+<script>(function(){var w="light";try{var v=localStorage.getItem("vu-discover-theme-v1");if(v==="light"||v==="dark")w=v;}catch(e){}var h=document.documentElement;h.setAttribute("data-theme",w);h.setAttribute("data-theme-mode",w);var t=document.querySelector('meta[name="theme-color"]');if(t)t.setAttribute("content",w==="dark"?"#08080a":"#ffffff");})();</script>
 <link rel="stylesheet" href="/assets/vu-ui.css?v=vu-ui-1.4.0">
 <link rel="stylesheet" href="/assets/vu-stock-sheet.css?v=1">
-<link rel="stylesheet" href="/aktie/app.css?v=8">
+<link rel="stylesheet" href="/aktie/app.css?v=9">
 <link rel="stylesheet" href="/aktie/reel.css?v=5">
 <link rel="stylesheet" href="/aktie/geldfluss.css?v=1">
 <style>
@@ -40,7 +40,7 @@
   #ak-none a.b{display:inline-block;padding:12px 18px;border-radius:999px;background:#c8f531;color:#000;text-decoration:none;font-weight:700}
 </style>
 </head>
-<body class="ak-body"><vu-navigation theme="dark" theme-switch no-preview></vu-navigation><script>document.querySelector("vu-navigation").setAttribute("theme",document.documentElement.getAttribute("data-theme")||"dark");</script><script src="/assets/site-navigation.js"></script>
+<body class="ak-body"><vu-navigation theme="light" theme-switch no-preview></vu-navigation><script>document.querySelector("vu-navigation").setAttribute("theme",document.documentElement.getAttribute("data-theme")||"light");</script><script src="/assets/site-navigation.js"></script>
 <a class="ak-skip" href="#ak-main">Zum Inhalt</a>
 <main id="ak-main" class="vsk ak" tabindex="-1" aria-busy="true"></main>
 <div id="ak-none">
@@ -52,8 +52,8 @@
 <script src="/core/watchlist-view.js"></script>
 <script src="/assets/watchlist-button.js" defer></script>
 <script src="/assets/vu-ui.js?v=vu-ui-1.4.0"></script>
-<script src="/assets/vu-stock-sheet.js?v=3"></script>
-<script src="/aktie/reel.js?v=5"></script>
+<script src="/assets/vu-stock-sheet.js?v=4"></script>
+<script src="/aktie/reel.js?v=6"></script>
 <script src="/aktie/geldfluss.js?v=3"></script>
 <!-- 1T „Variante G“ (Owner 12.12.2026): Regel, Phasen und Zeichnung des 1-Tages-Charts, Box Vor-/Nachbörse (nur Anzeige). -->
 <script src="/quant/engines/realtime/market-hours.js"></script>
@@ -61,10 +61,10 @@
 <script src="/assets/vu-day-chart.js"></script>
 <script src="/aktie/unternehmen.js?v=6"></script>
 <script src="/assets/vu-tagesspanne.js?v=2"></script>
-<script src="/aktie/europa.js?v=5"></script>
+<script src="/aktie/europa.js?v=6"></script>
 <script src="/assets/vu-analysten.js?v=2"></script>
 <script src="/assets/vu-analysten-view.js?v=3"></script>
 <script src="/aktie/analysten.js?v=3"></script>
-<script src="/aktie/app.js?v=22"></script>
+<script src="/aktie/app.js?v=23"></script>
 </body>
 </html>

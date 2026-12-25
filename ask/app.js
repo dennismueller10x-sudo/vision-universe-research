@@ -185,7 +185,7 @@
     ]),
     /* Die Grenzen in einem „?“ (L6, Datenschutz, Beta, Spracheingabe) */
     h('div', { class: 'vu-help ak-limits' }, [h('i', { 'aria-hidden': 'true', text: '?' }), h('span', {}, ['Die KI rechnet nicht selbst und gibt keine Anlageberatung. Grenzen und Datenschutz: ',
-      markup(U.q('Die KI sagt nicht, ob du kaufen oder verkaufen sollst, und beantwortet keine Fragen zu deiner persönlichen Lage. Beta: Neue Fragen pro Tag sind begrenzt; bereits gestellte Fragen kommen kostenlos aus dem Archiv. Fragen werden ohne Personenbezug gespeichert, damit wir fehlende Daten nachbauen können – bitte keine persönlichen Angaben eingeben. Die AI übersetzt nur; sie rechnet nicht und gibt keine Anlageberatung.' + (Speech ? ' Die Spracheingabe nutzt die Spracherkennung deines Browsers (in Chrome über Google-Server).' : ''), 'Grenzen und Datenschutz'))])]),
+      markup(U.q('Die KI sagt nicht, ob du kaufen oder verkaufen sollst, und beantwortet keine Fragen zu deiner persönlichen Lage. Beta: Neue Fragen pro Tag sind begrenzt; bereits gestellte Fragen kommen kostenlos aus dem Archiv. Fragen gehen an einen KI-Dienst in den USA und werden ohne Konto und IP-Adresse gespeichert, damit wir fehlende Daten nachbauen können – bitte keine persönlichen Angaben eingeben. Die AI übersetzt nur; sie rechnet nicht und gibt keine Anlageberatung.' + (Speech ? ' Die Spracheingabe nutzt die Spracherkennung deines Browsers (in Chrome über Google-Server).' : ''), 'Grenzen und Datenschutz'))])]),
     /* Seitenende: weiter zum Screener (Name und Satz aus products/screener/module.json); dorthin führt auch „Finden“. */
     markup(U.next({ title: 'Screener', sub: 'Eigene Filter', href: '/screener/' }))
   ]);
@@ -642,7 +642,8 @@
     var spoken = found.map(function (x) { return (x.name || x.symbol) + ': ' + st.columns.slice(0, 3).map(function (c) { return header(c) + ' ' + Fields.format(c, x.values[c]); }).join(', '); }).join('. ') + '.' + gapText;
     if (found.length > 1) { mount.appendChild(stockBlock(st)); tail(); return Promise.resolve(spoken); }
     /* Eine Aktie: die Zahl, und wenn die Kennzahl eine Jahresreihe in den SEC-Berichten hat, Balken und Rechenweg. */
-    var x = found[0], c0 = st.columns[0], track = Ask.secTrack(st.columns);
+    var x = found[0], c0 = st.columns[0], track = Ask.secTrack(st.columns), miss = Ask.notFoundText(st);
+    if (miss) { mount.appendChild(h('p', { class: 'ak-fine', text: miss })); gapText = ' ' + miss + gapText; spoken += ' ' + miss; }
     var ans = h('div', { class: 'ak-ans' }, [h('span', { class: 'vu-ltag', text: 'Antwort' })]);
     mount.appendChild(ans);
     function plain() {

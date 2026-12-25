@@ -106,15 +106,15 @@ test("UC-7 · Kursreihen: Splits werden herausgerechnet, echte Schwankungen nich
 });
 
 test("LS-Kurse: Vorlauf behaelt Reihen, Abruf beginnt bei Luecken, 'fehlt' erst nach 28 Tagen erneut", async () => {
-  const { mergeVorlauf, abrufReihenfolge } = await import("../../../scripts/vorsorge/lsx-prices.mjs");
+  const { mergeVorlauf, abrufPlan } = await import("../../../scripts/vorsorge/lsx-prices.mjs");
   const neu = { A: { fehler: "HTTP_403" }, B: { id: 2, reihe: [["2026-12-20", 1]], stand: "2026-12-21" } };
   const alt = { A: { id: 1, reihe: [["2026-12-10", 1]], stand: "2026-12-14" }, B: { id: 2, reihe: [["2026-12-01", 1]], stand: "2026-12-07" }, C: { fehlt: true, stand: "2026-12-20" }, D: { fehlt: true, stand: "2026-10-01" } };
   const m = mergeVorlauf([neu, alt]);
   assert.equal(m.A.stand, "2026-12-14", "Fehler ueberschreibt keine vorhandene Reihe");
   assert.equal(m.B.stand, "2026-12-21");
-  const t = abrufReihenfolge(["A", "B", "C", "D", "E"], m, "2026-12-28");
-  assert.deepEqual(t, ["E", "D", "A", "B"]);
-  assert.deepEqual(abrufReihenfolge(["B"], m, "2026-12-21"), [], "heute schon geholt");
+  const plan = (isins, o) => abrufPlan({ isins, out: o, schluss: "2026-12-28", heute: "2026-12-29" }).todo;
+  assert.deepEqual(plan(["A", "B", "C", "D", "E"], m), ["D", "E", "A", "B"]);
+  assert.deepEqual(plan(["B"], { B: { ...m.B, abruf: "2026-12-28T22:20:00Z" } }), [], "Schlusskurs liegt schon vor");
 });
 
 test("Klasse aus eindeutigem Namen schlaegt Aktienkorb synthetischer ETFs; Kanada und Developed haben Region", () => {

@@ -26,6 +26,7 @@
   function fmt(v) {
     if (!isNum(v)) return "–";
     var d = Math.abs(v) >= 1000 ? 0 : Math.abs(v) >= 1 ? 2 : 4;
+    if (Math.abs(v) < 0.5 * Math.pow(10, -d)) v = 0;   // kein „-0,0000“
     return v.toLocaleString("de-DE", { minimumFractionDigits: d, maximumFractionDigits: d });
   }
   function fmtVol(v) { return !isNum(v) ? "–" : v >= 1e9 ? fmt(v / 1e9) + " Mrd." : v >= 1e6 ? fmt(v / 1e6) + " Mio." : Math.round(v).toLocaleString("de-DE"); }
@@ -90,12 +91,13 @@
       /* Zeitachse: Monatswechsel, ausgeduennt */
       var lastM = null, labels = [], bottomY = H - 6;
       for (var m = from; m < n; m++) { var mk = d.dates[m].slice(0, 7); if (mk !== lastM) { if (lastM !== null) labels.push(m); lastM = mk; } }
+      var long = labels.length > 14;   // mehr als ein gutes Jahr: jede Marke mit Jahr, sonst ist „Jul“ mehrdeutig
       var every = Math.max(1, Math.ceil(labels.length / Math.max(2, Math.floor(plotW / 70))));
       labels.forEach(function (li, k) {
         if (k % every) return;
         node("line", { x1: X(li), x2: X(li), y1: y0, y2: H - xAxisH, class: "tc-vgrid" }, grid);
         var tt = node("text", { x: Math.max(18, Math.min(4 + plotW - 18, X(li))), y: bottomY, "text-anchor": "middle", class: "tc-axis" }, grid);
-        tt.textContent = dateLabel(d.dates[li], d.dates[li].slice(5, 7) === "01" || k === 0);
+        tt.textContent = dateLabel(d.dates[li], d.dates[li].slice(5, 7) === "01" || k === 0 || long);
       });
 
       var clip = "tc-clip-" + Math.random().toString(36).slice(2, 8);

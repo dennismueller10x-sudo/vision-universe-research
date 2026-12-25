@@ -47,6 +47,11 @@
   /* Die Waehrung, die fast jede Seite braucht. Sie wird sofort geholt,
      damit der Umschalter nicht erst nach dem ersten Klick etwas tut. */
   var EAGER = ["USD"];
+  /* Vorgabe der Anzeigewaehrung auf jeder Seite ohne eigene Wahl. Muss gleich
+     core/chart-standard.js#DEFAULT_DISPLAY sein (13.11.2026: Dollar), sonst nennt
+     der Umschalter eine andere Waehrung als die Charts zeigen. Test:
+     quant/tests/fx-page-default.test.mjs. */
+  var PAGE_DEFAULT = "USD";
 
   var state = {
     booted: false,
@@ -231,7 +236,7 @@
     state.layer = VUFx.Contract.createLayer({
       store: state.store,
       storage: options.storage !== undefined ? options.storage : global.localStorage,
-      defaultCurrency: options.defaultCurrency || null
+      defaultCurrency: options.defaultCurrency || PAGE_DEFAULT
     });
     VUFx.layer = state.layer;
     VUFx.store = state.store;

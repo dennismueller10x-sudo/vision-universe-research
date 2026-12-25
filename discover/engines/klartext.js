@@ -423,13 +423,16 @@
                isNum(s.metrics.distanceTo52wHigh);
       },
       text: function (s) {
+        /* US-Abstände messen gegen das höchste TAGESHOCH, Europa (rawValues.basis "close") gegen den höchsten Schluss. Ohne den Zusatz
+           widerspräche „1,9 % unter dem Jahreshoch“ der Zeile daneben („Schlusskurs höchster seit 52 Wochen“). */
+        var schluss = !!(s.rawValues && s.rawValues.basis === "close");
         /* Unter einem halben Prozent ist "nur 0,2 % darunter" keine
            Information mehr, sondern Rauschen - dort zählt die Lage, nicht
            die Nachkommastelle. */
         return Math.abs(s.metrics.distanceTo52wHigh) < 0.005
           ? "Direkt am Jahreshoch"
           : "Nur " + prozent(Math.abs(s.metrics.distanceTo52wHigh), false) +
-            " unter dem Jahreshoch";
+            " unter dem Jahreshoch" + (schluss ? "" : " (Tageshoch)");
       }
     },
     {

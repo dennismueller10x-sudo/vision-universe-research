@@ -13,13 +13,15 @@ import { vergleiche } from "../../scripts/ci/assert-data-branch-equal.mjs";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const MANIFEST = JSON.parse(readFileSync(join(ROOT, "core/registry/data-branch.json"), "utf8"));
 const DOMAINS = JSON.parse(readFileSync(join(ROOT, "core/registry/domains.json"), "utf8"));
+// Beispieldatenart fuer die Mechanik (Pfad und Vertrag des 2026-12-25 abgeschalteten Newstickers); die Registry-Pruefungen nutzen DOMAINS.
 const NEWS = "dashboard/data/news_feed.json";
+const BEISPIEL = { ...DOMAINS, domains: [...DOMAINS.domains, { id: "news", critical: false, artifact: "/" + NEWS, timestamp: ["updated_at"], records: "items", minRecords: 3 }] };
 const feed = (ts, n = 5) => JSON.stringify({ updated_at: ts, items: Array.from({ length: n }, (_, i) => ({ id: i })) });
 const put = (dir, p, s) => { mkdirSync(dirname(join(dir, p)), { recursive: true }); writeFileSync(join(dir, p), s); };
 function world({ main, branch, site }) {
   const root = mkdtempSync(join(tmpdir(), "db-root-")), data = mkdtempSync(join(tmpdir(), "db-data-")), out = mkdtempSync(join(tmpdir(), "db-site-"));
   if (main != null) put(root, NEWS, main); if (branch != null) put(data, NEWS, branch); if (site != null) put(out, NEWS, site);
-  return { root, dataDir: data, siteDir: out, manifest: { branch: "data/live", domains: [{ id: "news", phase: "DUAL_WRITE", paths: [NEWS] }] }, domains: DOMAINS };
+  return { root, dataDir: data, siteDir: out, manifest: { branch: "data/live", domains: [{ id: "news", phase: "DUAL_WRITE", paths: [NEWS] }] }, domains: BEISPIEL };
 }
 
 test("DB-1 · Steckbrief: jede Datenart ist registriert, ihr Pfad gehoert genau dieser Datenart, Zweig ist nie main", () => {
@@ -191,7 +193,7 @@ test("DB-12 · eingespielte Datenzweig-Dateien sind fuer Git unsichtbar: git add
   git("add", "."); git("commit", "-qm", "c");
   put(data, NEWS, feed("2026-11-04T16:00:00Z")); put(data, SH + "A.json", "2"); put(data, SH + "NEU.json", "3");
   const manifest = { branch: "data/live", domains: [{ id: "news", phase: "BRANCH_ONLY", paths: [NEWS], prefixes: [SH] }] };
-  const rep = overlay({ root: work, dataDir: data, siteDir: work, manifest, domains: DOMAINS, mirror: false });
+  const rep = overlay({ root: work, dataDir: data, siteDir: work, manifest, domains: BEISPIEL, mirror: false });
   assert.equal(rep.complete, true);
   const r = hide(rep.rows, work, env);
   assert.deepEqual(r, { hidden: 2, excluded: 1 });
@@ -212,7 +214,7 @@ test("DB-12b · seed-hide in einem Git-Worktree: die Ausschluesse landen im geme
   git(main, "worktree", "add", "-q", "-b", "arbeit", work);
   put(data, NEWS, feed("2026-11-04T16:00:00Z")); put(data, SH + "A.json", "2"); put(data, SH + "NEU.json", "3");
   const manifest = { branch: "data/live", domains: [{ id: "news", phase: "BRANCH_ONLY", paths: [NEWS], prefixes: [SH] }] };
-  const rep = overlay({ root: work, dataDir: data, siteDir: work, manifest, domains: DOMAINS, mirror: false });
+  const rep = overlay({ root: work, dataDir: data, siteDir: work, manifest, domains: BEISPIEL, mirror: false });
   assert.deepEqual(hide(rep.rows, work, env), { hidden: 2, excluded: 1 });
   assert.equal(git(work, "status", "--porcelain").trim(), "", "weder die neue Datei noch ein angelegter Pfad im Arbeitsbaum ist sichtbar");
   assert.ok(!existsSync(join(work, base.replace(/^\/+/, "").split("/")[0])), "kein <worktree>/<absoluter Pfad>/.git/info/exclude");
