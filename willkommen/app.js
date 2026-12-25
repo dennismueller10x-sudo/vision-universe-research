@@ -309,7 +309,7 @@
     }).join('') + '</svg>';
   }
   function productTile(p, fact) {
-    return '<li><a class="wk-product wk-tap" href="' + esc(p.href) + '" data-product="' + esc(p.id) + '"><span class="wk-product-top">' + U().hud(p.id, 36, 11) +
+    return '<li><a class="wk-product wk-tap" href="' + esc(p.href) + '" data-product="' + esc(p.id) + '"><span class="wk-product-top">' + U().hud(p.id, 28, 9) +
       '<span class="wk-product-go">' + CHEVRON + '</span></span><strong class="wk-product-name">' + esc(p.name) + '</strong><span class="wk-product-row"><span>' +
       (fact ? '<b class="wk-product-n wk-num">' + esc(fact.value) + '</b>' : '') + '<span class="wk-product-text">' + esc(fact ? fact.label : p.text) + '</span></span>' +
       (fact ? miniBars(fact.bars, fact.barsLabel) : '') + '</span></a></li>';
@@ -360,8 +360,8 @@
      (quant/data/market/intelligence/market-pulse.json) und die Tagesänderung der vier Markt-Tracker aus dem Multi-Asset-Snapshot –
      dieselben Dateien wie Discover › Märkte. Ein Tipp öffnet das Fenster (sh-markt). */
   function gaugeSvg(pct, w) {
-    var r = w / 2 - 12, c = Math.PI * r, d = 'M12 ' + w / 2 + 'A' + r + ' ' + r + ' 0 0 1 ' + (w - 12) + ' ' + w / 2;
-    return '<svg width="' + w + '" height="' + (w / 2 + 8) + '" viewBox="0 0 ' + w + ' ' + (w / 2 + 8) + '" aria-hidden="true"><path d="' + d + '" stroke-width="14"/><path class="is-on" d="' + d + '" stroke-width="14" stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + (c * (1 - Math.max(0, Math.min(100, pct)) / 100)).toFixed(1) + '"/></svg>';
+    var sw = w < 140 ? 11 : 14, r = w / 2 - 12, c = Math.PI * r, d = 'M12 ' + w / 2 + 'A' + r + ' ' + r + ' 0 0 1 ' + (w - 12) + ' ' + w / 2;
+    return '<svg width="' + w + '" height="' + (w / 2 + 8) + '" viewBox="0 0 ' + w + ' ' + (w / 2 + 8) + '" aria-hidden="true"><path d="' + d + '" stroke-width="' + sw + '"/><path class="is-on" d="' + d + '" stroke-width="' + sw + '" stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + (c * (1 - Math.max(0, Math.min(100, pct)) / 100)).toFixed(1) + '"/></svg>';
   }
   function gauge(pct, w) { return '<span class="wk-gauge" role="img" aria-label="' + esc(pct + ' von 100') + '">' + gaugeSvg(pct, w) + '<b class="wk-num">' + esc(pct + ' %') + '</b></span>'; }
   var market = null;
@@ -369,7 +369,7 @@
     var box = doc.getElementById('wk-markt'), host = doc.getElementById('wk-markt-box'), m = marketView(pulse);
     if (!box || !host || !m || !U()) return;
     market = m;
-    host.innerHTML = '<button class="wk-tile wk-tap" id="wk-markt-open" type="button" aria-haspopup="dialog"><span class="wk-mk-row">' + gauge(m.share, 150) +
+    host.innerHTML = '<button class="wk-tile wk-tap" id="wk-markt-open" type="button" aria-haspopup="dialog"><span class="wk-mk-row">' + gauge(m.share, 118) +
       '<span class="wk-mk-copy"><span class="wk-pill wk-pill--wh">' + esc(m.label) + '</span><span class="wk-mk-say">' + esc(m.say) + '</span></span></span><span class="wk-mk-ix" id="wk-mk-ix" hidden></span></button>'; /* nur maskierte Werte */
     doc.getElementById('wk-markt-open').onclick = openMarket;
     box.hidden = false;

@@ -593,7 +593,7 @@
           (shown.length ? VS.sect("Länder") + shown.map(function (k, i) { return VS.wbar(VS.countryName(k.key), F.pct(k.weight, 1), k.weight / cmx * 100, i === 0); }).join("") + (rest > 0.0005 ? VS.wbar("Weitere", F.pct(rest, 1), rest / cmx * 100) : "") : "");
       });
       if (isUS && e.index && !e.complex) VS.ucitsExamples(e.index, 4).then(function (list) {
-        el.querySelector("#vs-ov-bank").innerHTML = '<div class="vu-box vu-box--ink vs-bank"><span class="vu-ltag">Bei deiner Bank</span><p class="vu-mt" style="font-size:17px">Such nach einem UCITS-ETF auf den „' + esc(e.index) + '“.</p>' +
+        el.querySelector("#vs-ov-bank").innerHTML = '<div class="vu-box vu-box--ink vs-bank"><span class="vu-ltag">Bei deiner Bank</span><p class="vu-mt" style="font-size:15.5px">Such nach einem UCITS-ETF auf den „' + esc(e.index) + '“.</p>' +
           '<p class="vu-sm" style="opacity:.7">Das ist dieselbe Idee als europäisches Produkt. ' + (list.length ? "Beispiele aus dem ESMA-Register, keine Empfehlung:" : "Im ESMA-Register haben wir keine passende Anteilklasse mit diesem Indexnamen gefunden.") + '</p>' +
           (list.length ? '<p class="vs-mono" style="margin-top:8px">' + list.map(function (x) { return '<a href="#/europa/' + esc(x.isin) + '" style="color:inherit">' + esc(x.isin) + '</a>'; }).join(" · ") + '</p>' : "") + '</div>';
       });
@@ -622,8 +622,8 @@
         var since = (max.from || mt.firstDate || "").slice(0, 4);
         el.innerHTML = '<section class="vs-section"><div class="vs-grid g2">' +
           '<div class="vs-card app"><p class="vs-label">' + (mode === "total" ? "Gesamtrendite seit " : "Kursentwicklung seit ") + esc(since) + '</p>' +
-          '<p class="vs-kpi" style="margin-top:8px">' + F.pct(max.annualized, 1) + ' <span style="font-size:16px;color:var(--app-muted)">pro Jahr</span></p>' +
-          (Number.isFinite(max.value) ? '<p style="margin-top:10px;font-size:16px">Aus <b>1.000 €</b> wurden <b style="color:var(--accent)">' + F.eur(1000 * (1 + max.value)) + '</b>.</p>' : "") +
+          '<p class="vs-kpi" style="margin-top:8px">' + F.pct(max.annualized, 1) + ' <span style="font-size:15px;color:var(--app-muted)">pro Jahr</span></p>' +
+          (Number.isFinite(max.value) ? '<p style="margin-top:10px;font-size:15px">Aus <b>1.000 €</b> wurden <b style="color:var(--accent)">' + F.eur(1000 * (1 + max.value)) + '</b>.</p>' : "") +
           '<p class="vs-fine" style="margin-top:10px">' + (mode === "total" ? "Ausschüttungen reinvestiert, nach Fondskosten" : "ohne Ausschüttungen") + ' · in ' + esc(d.currency || "USD") + ' · vergangene Entwicklung, keine Prognose</p></div>' +
           '<div class="vs-card"><div class="vs-section-head" style="margin:0"><p class="vs-label">Rendite je Zeitraum</p>' + (tr ? '<div class="vs-seg" id="vs-pm"><button data-m="total" aria-pressed="' + (mode === "total") + '">mit Ausschüttungen</button><button data-m="price" aria-pressed="' + (mode === "price") + '">nur Kurs</button></div>' : "") + '</div>' +
           '<div class="vs-hbars">' + items.map(function (x) {
@@ -790,7 +790,7 @@
       if (!list.length && euItems.length) { host.innerHTML = euBlock; return; }
       if (!list.length) { host.innerHTML = '<div class="vs-card soft vs-empty">Noch keine ETFs beobachtet. Öffne einen ETF und tippe auf „♡ Beobachten“.<div class="vs-tabs" style="justify-content:center"><a class="vs-pill primary" href="#/etfs">ETFs entdecken</a></div></div>'; return; }
       var changed = list.filter(function (e) { return e.holdingsChanges > 0; });
-      host.innerHTML = '<div class="vs-card app"><p class="vs-label">Seit dem letzten Holdings-Update</p><p style="margin-top:6px;color:var(--app-ink);font-size:17px">' +
+      host.innerHTML = '<div class="vs-card app"><p class="vs-label">Seit dem letzten Holdings-Update</p><p style="margin-top:6px;color:var(--app-ink);font-size:15.5px">' +
         (changed.length ? changed.length + " von " + list.length + " beobachteten ETFs mit relevanten Änderungen im Bestand." : "Keine relevanten Bestandsänderungen bei deinen beobachteten ETFs.") + '</p><p class="vs-fine" style="color:var(--app-muted)">Bestände aus Quartalsmeldungen (quartalsweise, rund 60 Tage verzögert). Für Fonds ohne Quartalsmeldung gibt es keine Bestandsänderungen.</p></div>' +
         '<div class="vs-table-wrap" style="margin-top:14px"><table class="vs-table"><thead><tr><th>ETF</th><th>Kurs</th><th>1 Tag</th><th>1J</th><th>Schwankung</th><th>Status</th><th>Kostenquote</th><th>Fondsvermögen (Fonds)</th><th>Bestand</th></tr></thead><tbody>' + list.map(function (e) {
         var evs = ch.events.filter(function (x) { return x.symbol === e.symbol; });

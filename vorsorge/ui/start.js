@@ -82,7 +82,7 @@
           var avd = rules.filter(function (x) { return x.ruleId === "DE-ALTERSVORSORGEDEPOT"; })[0]; if (!avd) return;
           var min = avd.contributionRules.minimumAnnualOwnContribution, z = V.Funding.altersvorsorgedepot(avd, { ownContribution: p.amount * 12 });
           root.querySelector("#vs-zul").innerHTML = z.eligible
-            ? '<span class="vs-big num" style="font-size:26px;margin:0;color:var(--accent);white-space:nowrap">+' + F.eur(z.basicAllowance).replace(" ", "&nbsp;") + '</span><span class="vu-sm">Ab 2027 legt der Staat im Jahr dazu (Grundzulage im Altersvorsorgedepot). ' + (p.amount * 12 === min ? F.eur(min / 12) + " im Monat sind genau der Mindestbeitrag." : "Mindestbeitrag: " + F.eur(min) + " im Jahr.") + '</span>'
+            ? '<span class="vs-big num" style="font-size:21px;margin:0;color:var(--accent);white-space:nowrap">+' + F.eur(z.basicAllowance).replace(" ", "&nbsp;") + '</span><span class="vu-sm">Ab 2027 legt der Staat im Jahr dazu (Grundzulage im Altersvorsorgedepot). ' + (p.amount * 12 === min ? F.eur(min / 12) + " im Monat sind genau der Mindestbeitrag." : "Mindestbeitrag: " + F.eur(min) + " im Jahr.") + '</span>'
             : '<span class="vu-sm">Für die Zulage im Altersvorsorgedepot braucht es mindestens ' + F.eur(min) + ' im Jahr (' + F.eur(min / 12) + ' im Monat).</span>';
         }).catch(function () { root.querySelector("#vs-zul").innerHTML = '<span class="vu-sm">Die Förderregeln sind gerade nicht erreichbar.</span>'; });
       };
@@ -105,7 +105,7 @@
     }
     if (k === 3) {
       var root3 = page(3, '<h1 class="vu-lt" id="vs-flow-t">Ein Korb mit vielen Firmen.</h1>' +
-        '<p style="margin-top:10px;font-size:16.5px;font-weight:600;line-height:1.4">Mit jeder Rate kaufst du ein kleines Stück von allen. Geht es einer Firma schlecht, tragen die anderen.</p>' +
+        '<p style="margin-top:10px;font-size:15.5px;font-weight:600;line-height:1.4">Mit jeder Rate kaufst du ein kleines Stück von allen. Geht es einer Firma schlecht, tragen die anderen.</p>' +
         '<div class="vu-box" style="margin-top:14px"><div class="vs-dots" aria-hidden="true">' + Array.apply(null, { length: 60 }).map(function (_, i) { return '<i class="' + (i === 0 ? "me" : i % 7 === 3 ? "e" : "") + '"></i>'; }).join("") + '</div>' +
         '<p class="vu-xs vu-mu" style="margin-top:8px"><b id="vs-dots-t">Jeder Punkt: eine Firma.</b></p></div><div id="vs-three"></div>',
         cta("#/start/4", "Weiter"));

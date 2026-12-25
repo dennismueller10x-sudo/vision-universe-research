@@ -414,11 +414,11 @@
     var m = N ? N.method(s.candidateId) : null, meta = methodMeta(s), by = s.counts.byStage || {}, th = N ? N.think(s.candidateId) : null;
     var sfHref = '/supertrader/strategies/?sf=' + encodeURIComponent(s.candidateId), own = N ? N.href(s.candidateId) : sfHref, st = m && m.depot && SEATS && SEATS[m.depot];
     var parts = [[by.CHART_CANDIDATE || 0, STAGE_TXT.CHART_CANDIDATE, 'k'], [by.CONFIRMED_RESEARCH_SETUP || 0, STAGE_TXT.CONFIRMED_RESEARCH_SETUP, 'm'], [by.MODELED_TRADE_PLAN || 0, STAGE_TXT.MODELED_TRADE_PLAN, 'l']];
-    pop('', '<div class="stp-sheet"><div class="stp-fl stp-g12">' + avatar(meta.trader, true) + '<div class="stp-f1"><h2 class="stp-sh-t" style="font-size:26px">' + esc(cn(s)) + '</h2><div class="stp-sm stp-mut">' + esc(meta.trader + ' · ' + meta.style) + '</div></div>' + (m && m.depot ? '<span class="stp-pill stp-pill--sm">Depot</span>' : '') + '</div>' +
+    pop('', '<div class="stp-sheet"><div class="stp-fl stp-g12">' + avatar(meta.trader, true) + '<div class="stp-f1"><h2 class="stp-sh-t" style="font-size:21px">' + esc(cn(s)) + '</h2><div class="stp-sm stp-mut">' + esc(meta.trader + ' · ' + meta.style) + '</div></div>' + (m && m.depot ? '<span class="stp-pill stp-pill--sm">Depot</span>' : '') + '</div>' +
       '<p class="stp-md stp-sec stp-mt12">' + esc(meta.plain) + '</p>' + sketch(s.candidateId) +
       (th ? '<div class="stp-fl stp-g6 stp-mt8 stp-th">' + th.map(function (t, i) { return '<div class="stp-f1 stp-card"><span class="stp-q">' + (i + 1) + '</span><div class="stp-sm stp-b8 stp-mt8">' + esc(t[0]) + '</div><div class="stp-xs stp-mut">' + esc(t[1]) + '</div></div>'; }).join('') + '</div>' : '') +
-      '<div class="stp-fl stp-g8 stp-mt12"><div class="stp-f1 stp-card"><div class="stp-num stp-lc" style="font-size:30px">' + n0(s.counts.published) + '</div><div class="stp-xs stp-mut stp-b7">Muster heute</div></div>' +
-      (st ? '<div class="stp-f1 stp-card"><div class="stp-num" style="font-size:30px">' + n0(st[0]) + ' / ' + n0(st[1]) + '</div><div class="stp-xs stp-mut stp-b7">Plätze im Musterdepot</div></div>' : '<div class="stp-f1 stp-card"><div class="stp-num" style="font-size:30px">' + n0(by.MODELED_TRADE_PLAN || 0) + '</div><div class="stp-xs stp-mut stp-b7">Plan fertig</div></div>') + '</div>' +
+      '<div class="stp-fl stp-g8 stp-mt12"><div class="stp-f1 stp-card"><div class="stp-num stp-lc" style="font-size:23px">' + n0(s.counts.published) + '</div><div class="stp-xs stp-mut stp-b7">Muster heute</div></div>' +
+      (st ? '<div class="stp-f1 stp-card"><div class="stp-num" style="font-size:23px">' + n0(st[0]) + ' / ' + n0(st[1]) + '</div><div class="stp-xs stp-mut stp-b7">Plätze im Musterdepot</div></div>' : '<div class="stp-f1 stp-card"><div class="stp-num" style="font-size:23px">' + n0(by.MODELED_TRADE_PLAN || 0) + '</div><div class="stp-xs stp-mut stp-b7">Plan fertig</div></div>') + '</div>' +
       (s.counts.published ? '<div class="stp-card stp-mt8 stp-stages">' + segs(parts, 'Stufen') + segLegend(parts) + '</div>' : '') +
       (s.marketGate && s.marketGate.on === false ? '<p class="stp-sm stp-mut stp-mt8" data-market-gate="off">' + esc(MARKET_GATE_TXT[s.marketGate.rule] || 'Die Marktregel der Quelle ist heute nicht erfüllt.') + ' Deshalb zeigt die Methode heute keine Muster.</p>' : '') +
       (s.direction === 'SHORT_RESEARCH_ONLY' ? '<div class="stp-mt8">' + U.verdict('none', 'Nur Forschung') + '</div>' : '') +
@@ -435,7 +435,7 @@
     return '<a class="stp-tile stp-tap stp-trader" href="' + esc(N ? N.href(s.candidateId) : '/supertrader/strategies/?sf=' + s.candidateId) + '" data-k-method="' + esc(s.candidateId) + '" aria-haspopup="dialog">' +
       '<span class="stp-fl stp-sb stp-top">' + avatar(meta.trader) + (m && m.depot ? '<span class="stp-pill stp-pill--sm">Depot</span>' : '') + '</span>' +
       '<b class="stp-b8 stp-mt12 stp-tr-n">' + esc(m && /,/.test(meta.trader) ? m.trader : meta.trader) + '</b><span class="stp-xs stp-mut stp-ell">' + esc(pat + ' · ' + meta.style) + '</span>' +
-      '<b class="stp-num stp-lc stp-mt12" style="font-size:38px">' + n0(s.counts.published) + '</b><span class="stp-xs stp-mut stp-b7">Muster heute</span></a>';
+      '<b class="stp-num stp-lc stp-mt12" style="font-size:27px">' + n0(s.counts.published) + '</b><span class="stp-xs stp-mut stp-b7">Muster heute</span></a>';
   }
   /* Lage des Schlusses auf dem Weg zur Zone (Prototyp plan(): Breite 100 − Abstand × 12 %, Zone als Kasten rechts). */
   function zoneW(pd) { return isNum(pd) ? (pd >= 0 ? 100 : Math.max(4, 100 - Math.abs(pd) * 100 * 12)) : null; }
@@ -548,7 +548,7 @@
     });
     /* Wie belastbar? (Prototyp: Zahl 40 px, Balken 18 px, Zeile darunter, ein Satz). */
     forHost.innerHTML = stpSh('Wie belastbar?', { id: 'stp-for', right: 'Forschung, nicht zertifiziert' }) +
-      '<div class="stp-px"><a class="stp-tile stp-tap stp-bel" href="/supertrader/forschung/"><span data-bt><b class="stp-num" style="font-size:40px">…</b></span><span class="stp-sm stp-sec stp-mt8 stp-blk">Supertrader zeigt, wie Profis denken und wo ihre Regeln heute greifen. Ein Renditeversprechen ist es nicht.</span></a></div>';
+      '<div class="stp-px"><a class="stp-tile stp-tap stp-bel" href="/supertrader/forschung/"><span data-bt><b class="stp-num" style="font-size:28.5px">…</b></span><span class="stp-sm stp-sec stp-mt8 stp-blk">Supertrader zeigt, wie Profis denken und wo ihre Regeln heute greifen. Ein Renditeversprechen ist es nicht.</span></a></div>';
     /* Weitere Blöcke der bisherigen Startseite im selben Design; danach „Weiter“ und „Daten & Hinweise“ wie im Prototyp. */
     navHost.innerHTML = stpSh('Eigene Strategie') +
       '<div class="stp-px"><a class="stp-tile stp-tap stp-fl stp-g12" href="/supertrader/hausstrategie/">' + U.hud('supertrader', 40) + '<span class="stp-f1 stp-col"><b class="stp-b8">VU Hausstrategie</b><span class="stp-xs stp-mut">20 Aktien, je 5 %, eigene Regeln, Vorwärtslauf</span></span>' + U.glyph('next', 18) + '</a>' +
@@ -583,8 +583,8 @@
       var ch = sum.changes;
       if (ch && ch.status === 'COMPARED' && Array.isArray(ch.added) && Array.isArray(ch.removed)) {
         var a = ch.added.length, rm = ch.removed.length, tot = a + rm || 1;
-        newHost.innerHTML = stpSh('Neu heute') + '<div class="stp-px"><button type="button" class="stp-tile stp-tap stp-new" data-stp-new aria-haspopup="dialog"><span class="stp-fl stp-sb"><span class="stp-col"><b class="stp-num stp-lc" style="font-size:40px">+' + n0(a) + '</b><span class="stp-xs stp-mut stp-b7">neu erkannt</span></span>' +
-          '<span class="stp-col stp-r"><b class="stp-num" style="font-size:40px">−' + n0(rm) + '</b><span class="stp-xs stp-mut stp-b7">nicht mehr erkannt</span></span></span>' +
+        newHost.innerHTML = stpSh('Neu heute') + '<div class="stp-px"><button type="button" class="stp-tile stp-tap stp-new" data-stp-new aria-haspopup="dialog"><span class="stp-fl stp-sb"><span class="stp-col"><b class="stp-num stp-lc" style="font-size:28.5px">+' + n0(a) + '</b><span class="stp-xs stp-mut stp-b7">neu erkannt</span></span>' +
+          '<span class="stp-col stp-r"><b class="stp-num" style="font-size:28.5px">−' + n0(rm) + '</b><span class="stp-xs stp-mut stp-b7">nicht mehr erkannt</span></span></span>' +
           '<span class="stp-seg stp-mt12" role="img" aria-label="' + esc(n0(a) + ' neu erkannt, ' + n0(rm) + ' nicht mehr erkannt') + '"><i class="stp-l" style="width:' + (a / tot * 100).toFixed(1) + '%"></i><i class="stp-w" style="width:' + (rm / tot * 100).toFixed(1) + '%"></i></span></button></div>';
         onTap(newHost, 'data-stp-new', function () {
           pop('Neu heute', '<div class="stp-sheet"><p class="stp-sm stp-sec">' + esc('Gegenüber dem ' + dDe(ch.previousAsOf) + ': ' + n0(a) + ' Einträge neu erkannt, ' + n0(rm) + ' nicht mehr erkannt.' + (Array.isArray(ch.restaged) && ch.restaged.length ? ' ' + n0(ch.restaged.length) + ' mit neuer Stufe.' : '')) + '</p><p class="stp-xs stp-mut stp-mt8">Gezählt je Methode und Aktie.</p></div>', 'st-k-new');
@@ -606,7 +606,7 @@
       if (!runs.length) { if (t) t.innerHTML = '<b class="stp-b8">Wie belastbar ist welche Methode?</b>'; return; }
       var cnt = function (lab) { return runs.filter(function (r) { return (STATUS[r.status] || ['In Prüfung'])[0] === lab; }).length; };
       var pr = cnt('In Prüfung'), df = cnt('Daten fehlen'), rest = Math.max(0, runs.length - pr - df), tot = runs.length;
-      if (t) t.innerHTML = '<b class="stp-num stp-blk" style="font-size:40px">' + proven + ' von ' + tot + '</b><span class="stp-sm stp-mut stp-b7 stp-blk">Regelversionen mit belegtem Vorteil</span>' +
+      if (t) t.innerHTML = '<b class="stp-num stp-blk" style="font-size:28.5px">' + proven + ' von ' + tot + '</b><span class="stp-sm stp-mut stp-b7 stp-blk">Regelversionen mit belegtem Vorteil</span>' +
         '<span class="stp-seg stp-mt12" role="img" aria-label="' + esc(pr + ' in Prüfung, ' + df + ' Daten fehlen' + (rest ? ', ' + rest + ' bereit zum Test' : '')) + '"><i class="stp-w" style="width:' + (pr / tot * 100).toFixed(1) + '%"></i>' + (rest ? '<i class="stp-l" style="width:' + (rest / tot * 100).toFixed(1) + '%"></i>' : '') + '<i class="stp-g" style="width:' + (df / tot * 100).toFixed(1) + '%"></i></span>' +
         '<span class="stp-fl stp-sb stp-xs stp-b7 stp-mt8"><span>' + pr + ' in Prüfung</span>' + (rest ? '<span>' + rest + ' bereit zum Test</span>' : '') + '<span class="stp-mut">' + df + ' Daten fehlen</span></span>';
     }).catch(function () { var t = forHost.querySelector('[data-bt]'); if (t) t.innerHTML = '<b class="stp-b8">Wie belastbar ist welche Methode?</b>'; });

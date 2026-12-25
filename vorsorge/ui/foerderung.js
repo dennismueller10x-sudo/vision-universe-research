@@ -65,7 +65,7 @@
         var per = [cr.minimumAnnualOwnContribution, 360, 600, 1200, cr.maximumSubsidizedOwnContribution].map(function (b) { return [b, calc(b, 0, false, false).basicAllowance]; });
         var mx = per[per.length - 1][1] || 1;
         var head = root.querySelector("#vs-fd-head");
-        if (head) head.innerHTML = VS.ring(z.eligible ? z.fundingRate * 100 : 0, 150, 14, '<span class="vsp-eb vsp-lc">Zulage pro Jahr</span><span class="vsp-num" style="font-size:30px">' + F.eur(yearly) + '</span>') +
+        if (head) head.innerHTML = VS.ring(z.eligible ? z.fundingRate * 100 : 0, 150, 14, '<span class="vsp-eb vsp-lc">Zulage pro Jahr</span><span class="vsp-num" style="font-size:23px">' + F.eur(yearly) + '</span>') +
           '<p class="vsp-sm vsp-mut vsp-b7 vsp-mt8">' + (z.eligible ? "Das sind " + F.pct(z.fundingRate, 0) + " auf deinen Beitrag." : esc(z.reason)) + (z.careerStarterBonus ? " Dazu einmalig " + F.eur(z.careerStarterBonus) + " Bonus." : "") + '</p>';
         host.querySelector("#vs-fd-out").innerHTML =
           VS.sect("So wird gerechnet") + '<div class="vu-box vs-kvbox">' +
@@ -87,7 +87,7 @@
     var cases = [[cr.minimumAnnualOwnContribution / 12, 0], [50, 0], [mo, 0], [mo, 2]].map(function (c, i) {
       var z = calc(c[0] * 12, c[1], false, false), y = z.basicAllowance + z.childAllowance;
       return '<div class="vu-box' + (i === 0 ? " vu-box--ink" : "") + ' vs-row-sb" style="flex-wrap:nowrap"><span><b>' + F.eur(c[0]) + ' im Monat' + (c[1] ? " + " + c[1] + " Kinder" : "") + '</b><span class="vu-xs" style="display:block;opacity:.65">' + F.eur(c[0] * 12) + ' Beitrag</span></span>' +
-        '<span style="text-align:right"><b class="num" style="font-size:20px' + (i === 0 ? ";color:var(--accent)" : "") + '">+' + F.eur(y) + '</b><span class="vu-xs" style="display:block;opacity:.65">' + F.pct(z.fundingRate, 0) + ' Förderquote</span></span></div>';
+        '<span style="text-align:right"><b class="num" style="font-size:17.5px' + (i === 0 ? ";color:var(--accent)" : "") + '">+' + F.eur(y) + '</b><span class="vu-xs" style="display:block;opacity:.65">' + F.pct(z.fundingRate, 0) + ' Förderquote</span></span></div>';
     });
     host.innerHTML = '<p class="vu-ltag" style="margin-top:14px">Förderung</p><h2 class="vu-mt" style="margin-top:4px">Für wen lohnt es sich?</h2><div class="vu-stack" style="margin-top:14px">' + cases.join("") + '</div>' +
       VS.help("Förderquote: Zulage geteilt durch deinen Beitrag. Kleine Beiträge werden prozentual am stärksten gefördert.") +
@@ -241,11 +241,11 @@
     var pl = VS.state.plan, years = Math.max(1, pl.targetAge - pl.age);
     var fee = M.feeImpact({ start: pl.start, monthly: pl.monthly, years: years, annualReturn: pl.returns.basis, costA: 0.002, costB: 0.015 });
     VS.analytics.track("cost_simulation", { years: years });
-    VS.render('<header class="vs-intro"><p class="vu-ltag">Vergleichen</p><h1 class="vu-mt" style="font-size:24px">Was Kosten ausmachen</h1></header><div class="vs-chipline" style="margin-top:8px">' + VS.bsp() + '</div>' +
+    VS.render('<header class="vs-intro"><p class="vu-ltag">Vergleichen</p><h1 class="vu-mt" style="font-size:20px">Was Kosten ausmachen</h1></header><div class="vs-chipline" style="margin-top:8px">' + VS.bsp() + '</div>' +
       '<p class="vu-sm vu-mu" style="margin-top:4px">' + F.eur(pl.monthly) + ' im Monat, ' + (pl.start ? F.eur(pl.start) + ' Start, ' : "") + years + ' Jahre, ' + F.pct(pl.returns.basis, 0) + ' pro Jahr vor Kosten.</p>' +
       '<div class="vu-box" style="margin-top:10px;padding:6px 14px 12px">' + VS.wbar("0,2 % laufende Kosten", F.eurK(fee.a.endValue), 100, true) + VS.wbar("1,5 % laufende Kosten", F.eurK(fee.b.endValue), fee.b.endValue / Math.max(1, fee.a.endValue) * 100) + '</div>' +
       '<div class="vu-grid" style="margin-top:10px">' + VS.tile("0,2 % Kosten", F.eurK(fee.a.endValue), "mit " + pl.targetAge) + VS.tile("1,5 % Kosten", F.eurK(fee.b.endValue), "mit " + pl.targetAge) + '</div>' +
-      '<div class="vu-box vu-box--lime" style="margin-top:12px"><p class="vs-big num" style="font-size:30px;margin-top:0">' + F.eurK(fee.difference) + '</p><p class="vu-sm"><b>weniger, nur wegen höherer Kosten.</b></p></div>' +
+      '<div class="vu-box vu-box--lime" style="margin-top:12px"><p class="vs-big num" style="font-size:23px;margin-top:0">' + F.eurK(fee.difference) + '</p><p class="vu-sm"><b>weniger, nur wegen höherer Kosten.</b></p></div>' +
       VS.help("Laufende Kosten werden jedes Jahr vom Vermögen abgezogen. Über Jahrzehnte summiert sich das.") +
       '<a class="vu-btn vu-btn--line vu-btn--block" style="margin-top:14px" href="#/kosten">Mit eigenen Zahlen rechnen</a>', { dm: [["Annahmen", "Planer-Angaben (" + (VS.state.planDone ? "dein gespeicherter Plan" : "Standardannahmen") + "), Kosten als laufender Abzug, monatliche Verzinsung. Keine Prognose."]] });
   }
@@ -288,7 +288,7 @@
     root.querySelector("#vs-terms").addEventListener("click", function (ev) {
       var b = ev.target.closest("[data-t]"); if (!b) return;
       var g = GLOSSARY[b.dataset.t];
-      var el = VS.sheet("vs-term-s", g[0], '<p class="vu-ltag">Begriff</p><p style="margin-top:8px;font-size:16px;font-weight:600;line-height:1.4">' + esc(g[1]) + '</p><p class="vu-sm vu-mu" style="margin-top:8px">' + esc(g[2]) + '</p>' +
+      var el = VS.sheet("vs-term-s", g[0], '<p class="vu-ltag">Begriff</p><p style="margin-top:8px;font-size:15px;font-weight:600;line-height:1.4">' + esc(g[1]) + '</p><p class="vu-sm vu-mu" style="margin-top:8px">' + esc(g[2]) + '</p>' +
         (g[4] ? '<div id="vs-term-ex"><div class="vs-loading">Beispiel wird geladen …</div></div>' : "") + '<p class="vu-xs vu-mu" style="margin-top:12px">Fachbegriff: ' + esc(g[3]) + '</p>');
       if (!g[4] || !el) return;
       Promise.all([VS.masterFor(["URTH"]), VS.weekly("URTH")]).then(function (res) {

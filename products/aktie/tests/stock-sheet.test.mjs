@@ -143,7 +143,7 @@ test("AK-5 · Vergleich: nur Eigenschaften, die beide tragen; keine Gesamtnote",
 test("AK-6 · Vorschau wie im Prototyp: Kopf, Herz, Chartfläche, drei Urteile, Pillen, „Ganz öffnen“; „Vergleichen“ nur mit Partner", () => {
   const v = M.summarize({ ticker: "TEST", detail: detail(), watch: watch(), tech: tech(), sf: sf(), stNames: NAMES });
   const html = S.html.preview(v, { saved: true, compare: true, values: [1, 2, 3] });
-  for (const re of [/class="k-lg b"/, /<h2 class="k-h2" style="font-size:24px">Test AG<\/h2>/, /data-vsk-heart="TEST" aria-pressed="true"/, /data-vsk-chart/, /In diesen Modulen/, /href="\/aktie\/#\/TEST" data-vsk-open>Ganz öffnen/, /data-vsk-compare>Vergleichen/]) assert.match(html, re);
+  for (const re of [/class="k-lg b"/, /<h2 class="k-h2" style="font-size:20px">Test AG<\/h2>/, /data-vsk-heart="TEST" aria-pressed="true"/, /data-vsk-chart/, /In diesen Modulen/, /href="\/aktie\/#\/TEST" data-vsk-open>Ganz öffnen/, /data-vsk-compare>Vergleichen/]) assert.match(html, re);
   assert.equal((html.match(/class="k-f1 k-card"/g) || []).length, 3);
   assert.equal((html.match(/class="k-pill dk k-tap"/g) || []).length, 4);
   assert.doesNotMatch(S.html.preview(v, {}), /data-vsk-compare/);

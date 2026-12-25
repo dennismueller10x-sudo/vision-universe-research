@@ -437,10 +437,10 @@
     if (v.chart) cards.push(["Chart", v.chart]);
     if (v.valuation) cards.push(["Bewertung", v.valuation]);
     if (v.shortData && isNum(v.shortData.pct)) cards.push(["Short-Quote", { word: num(v.shortData.pct, 1) + " %", tone: "mid" }]);
-    return '<div class="k-fl k-g12">' + logo(v.ticker, "b") + '<div class="k-f1"><h2 class="k-h2" style="font-size:24px">' + esc(v.name) + '</h2><div class="k-sm k-mut">' + esc(v.ticker) + "</div></div>" +
+    return '<div class="k-fl k-g12">' + logo(v.ticker, "b") + '<div class="k-f1"><h2 class="k-h2" style="font-size:20px">' + esc(v.name) + '</h2><div class="k-sm k-mut">' + esc(v.ticker) + "</div></div>" +
       '<button type="button" class="k-rnd k-tap k-heart" data-vsk-heart="' + esc(v.ticker) + '" aria-pressed="' + (opt.saved ? "true" : "false") + '" aria-label="' + esc(v.ticker) + ' merken" style="width:44px;height:44px">' + HEART + "</button></div>" +
       /* Owner 18.11.2026: Kurs mit Pille über dem Chart; die Pille folgt dem Zeitraum der Leiste darunter. */
-      (v.price && isNum(v.price.value) ? '<div class="k-fl k-g8 k-mt12" style="align-items:center;flex-wrap:wrap"><span class="k-num" style="font-size:26px" data-vsk-price>' + esc(money(v.price.value, v.price.currency)) + '</span><span data-vsk-move>' + move(v.price.changePct) + '</span></div><div class="k-xs k-mut k-b7 k-mt4" data-vsk-since hidden></div>' : "") +
+      (v.price && isNum(v.price.value) ? '<div class="k-fl k-g8 k-mt12" style="align-items:center;flex-wrap:wrap"><span class="k-num" style="font-size:21px" data-vsk-price>' + esc(money(v.price.value, v.price.currency)) + '</span><span data-vsk-move>' + move(v.price.changePct) + '</span></div><div class="k-xs k-mut k-b7 k-mt4" data-vsk-since hidden></div>' : "") +
       '<div data-vsk-chart style="margin-top:8px">' + (opt.values ? line(opt.values, opt.width || 430, 130, { fill: true, base: true, sw: 2.2 }) : "") + "</div>" +
       (cards.length ? '<div class="k-fl k-g6 k-mt12" style="align-items:stretch">' + cards.map(function (c) {
         return '<div class="k-f1 k-card" style="padding:10px;border-radius:16px"><div class="k-xs k-mut k-b7">' + c[0] + '</div><div class="k-sm k-b8 k-mt4' + (c[1].tone === "strong" ? " k-lc" : "") + '" style="line-height:1.1">' + esc(c[1].word) + "</div></div>";
@@ -453,7 +453,7 @@
       (v.price && v.price.date ? '<p class="k-xs k-mut k-mt8" style="text-align:center">Schluss ' + esc(dateShort(v.price.date)) + " · keine Empfehlung</p>" : "");
   }
   function compareHtml(a, b, c) {
-    return '<div class="k-fl k-sb" style="align-items:flex-start"><div class="k-col k-g6" style="align-items:center;width:120px">' + logo(a.ticker, "b") + '<b style="text-align:center">' + esc(a.name) + '</b></div><div class="k-num k-mut" style="font-size:22px;margin-top:18px">VS</div><div class="k-col k-g6" style="align-items:center;width:120px">' + logo(b.ticker, "b") + '<b style="text-align:center">' + esc(b.name) + "</b></div></div>" +
+    return '<div class="k-fl k-sb" style="align-items:flex-start"><div class="k-col k-g6" style="align-items:center;width:120px">' + logo(a.ticker, "b") + '<b style="text-align:center">' + esc(a.name) + '</b></div><div class="k-num k-mut" style="font-size:19px;margin-top:18px">VS</div><div class="k-col k-g6" style="align-items:center;width:120px">' + logo(b.ticker, "b") + '<b style="text-align:center">' + esc(b.name) + "</b></div></div>" +
       c.rows.map(function (r) {
         return '<div style="padding:7px 0"><div class="k-fl k-sb k-xs k-b7 k-mut"><span class="' + (r.a > r.b ? "k-lc" : "") + '">' + r.a + "</span><span>" + esc(r.label) + '</span><span class="' + (r.b > r.a ? "k-lc" : "") + '">' + r.b + "</span></div>" +
           '<div class="k-fl k-g4 k-mt4"><div class="k-bar ' + (r.a > r.b ? "l " : "") + 'k-f1" style="transform:scaleX(-1)"><i style="width:' + r.a + '%"></i></div><div class="k-bar ' + (r.b > r.a ? "l " : "") + 'k-f1"><i style="width:' + r.b + '%"></i></div></div></div>';
@@ -821,8 +821,8 @@
   function loadEuropeAvail(id) { var SC = root.VUCore && root.VUCore.StockContext; try { return SC ? getJSON(SC.availabilityUrl(SC.fromEurope({ securityId: id }))) : Promise.resolve(null); } catch (e) { return Promise.resolve(null); } }
   function europeHtml(v) {
     var sub = [v.ticker, v.exchange, v.price && v.price.currency].filter(Boolean).join(" · ");
-    return '<div class="k-fl k-g12">' + logo(v.logoKey || v.short || "", "b") + '<div class="k-f1"><h2 class="k-h2" style="font-size:24px">' + esc(v.name) + '</h2><div class="k-sm k-mut">' + esc(sub) + "</div></div></div>" +
-      (v.price && isNum(v.price.value) ? '<div class="k-fl k-g8 k-mt12" style="align-items:center;flex-wrap:wrap"><span class="k-num" style="font-size:26px" data-vsk-price>' + esc(money(v.price.value, v.price.currency)) + '</span><span data-vsk-move>' + (v.change ? move(v.change.pct) : "") + "</span></div>" +
+    return '<div class="k-fl k-g12">' + logo(v.logoKey || v.short || "", "b") + '<div class="k-f1"><h2 class="k-h2" style="font-size:20px">' + esc(v.name) + '</h2><div class="k-sm k-mut">' + esc(sub) + "</div></div></div>" +
+      (v.price && isNum(v.price.value) ? '<div class="k-fl k-g8 k-mt12" style="align-items:center;flex-wrap:wrap"><span class="k-num" style="font-size:21px" data-vsk-price>' + esc(money(v.price.value, v.price.currency)) + '</span><span data-vsk-move>' + (v.change ? move(v.change.pct) : "") + "</span></div>" +
         (v.change ? '<div class="k-xs k-mut k-b7 k-mt4" data-vsk-since>' + esc(v.change.label) + "</div>" : "") : "") +
       '<div data-vsk-chart style="margin-top:8px">' + (v.points.length > 1 ? line(v.points.map(function (p) { return p[1]; }), 430, 130, { fill: true, base: true, sw: 2.2 }) : "") + "</div>" +
       (v.pills && v.pills.length ? '<div class="k-eb k-mt16">In diesen Modulen</div><div class="k-fl k-g6 k-wr k-mt8" data-vsk-modules>' + v.pills.map(function (p) {

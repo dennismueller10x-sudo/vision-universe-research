@@ -138,20 +138,20 @@
     var head = '<header class="vs-intro vsp-head"><div class="vsp-tile vsp-markt vs-st">' +
       '<span class="vsp-eb">Altersvorsorgedepot</span>' +
       '<span class="vs-st-in" id="vs-home-nh">' + VS.startHero(null) + '</span>' +
-      '<span class="vsp-mline">' + VS.area(path, 402, 56) + '</span></div>' +
+      '<span class="vsp-mline">' + VS.area(path, 402, 38) + '</span></div>' +
       '<p class="vsp-cap">' + VS.bsp("Beispielrechnung") + ' <span>Rechnen, verstehen, anfangen. Ohne Produktverkauf, mit amtlichen Regeln.</span></p></header>';
     /* Beispielrechnung: drei Kacheln wie „Heute im Markt“ (Zahl 34 px, Säulen; die Basis neongrün). */
     var reals = p.scenarios.map(function (s) { return s.real; });
     var calc = VS.sh(done ? "Dein Plan" : "Beispielrechnung", "#/plan", "Selbst rechnen") +
       '<div class="vsp-px vsp-today">' + p.scenarios.map(function (s, i) {
-        return '<a class="vsp-tile vsp-tap vsp-stat" href="#/plan"><span class="vsp-num' + (s.id === "basis" ? " vsp-lc" : "") + '" style="font-size:30px">' + F.eurK(s.real).replace(" Tsd. €", "").replace(" Mio. €", " Mio.").replace(" €", "") + '</span>' +
+        return '<a class="vsp-tile vsp-tap vsp-stat" href="#/plan"><span class="vsp-num' + (s.id === "basis" ? " vsp-lc" : "") + '" style="font-size:23px">' + F.eurK(s.real).replace(" Tsd. €", "").replace(" Mio. €", " Mio.").replace(" €", "") + '</span>' +
           '<span class="vsp-xs vsp-mut vsp-b7">' + (/Mio/.test(F.eurK(s.real)) ? "Mio. €" : /Tsd/.test(F.eurK(s.real)) ? "Tsd. €" : "€") + ' bei ' + F.pct(s.annualReturn, 0) + ' pro Jahr</span><span class="vsp-stat-b">' + VS.colBars(reals, 86, 34, i) + '</span></a>';
       }).join("") + '</div>' +
       '<p class="vsp-px vsp-xs vsp-mut vsp-b7 vsp-mt8">' + F.eur(pl.monthly) + ' im Monat · ' + p.input.age + ' → ' + p.input.targetAge + ' Jahre · Vermögen in heutiger Kaufkraft' + (done ? "" : " · Standardannahmen") + '</p>' +
       (done ? '<div class="vsp-px vsp-mt8">' + VS.trackVerdict(V.Monitor.onTrack(base.goalAttainment)) + '</div>' : "");
     /* Der Weg: Schiene aus drei Kacheln (Prototyp stil(): Zahl 46 px neongrün, Titel, Satz, Bereiche als Pillen). */
     var way = '<nav aria-label="Dein Weg in drei Schritten">' + VS.sh("Dein Weg in drei Schritten") + '<div class="vsp-rail">' + VS.WAY.map(function (w, i) {
-      return '<a class="vsp-tile vsp-tap vsp-step' + (i + 1 === cur ? " is-on" : "") + '" href="' + w[1] + '"' + (i + 1 === cur ? ' aria-current="step"' : "") + '><span class="vsp-num vsp-lc" style="font-size:46px">' + (i + 1) + '</span><b class="vsp-b8">' + VS.esc(w[0]) + '</b><span class="vsp-xs vsp-mut">' + VS.esc(w[2]) + '</span>' +
+      return '<a class="vsp-tile vsp-tap vsp-step' + (i + 1 === cur ? " is-on" : "") + '" href="' + w[1] + '"' + (i + 1 === cur ? ' aria-current="step"' : "") + '><span class="vsp-num vsp-lc" style="font-size:31.5px">' + (i + 1) + '</span><b class="vsp-b8">' + VS.esc(w[0]) + '</b><span class="vsp-xs vsp-mut">' + VS.esc(w[2]) + '</span>' +
         '<span class="vsp-pills">' + w[3].map(function (n) { return '<span class="vsp-pill vsp-pill--dk">' + VS.esc(n[2]) + '</span>'; }).join("") + '</span></a>';
     }).join("") + '</div></nav>';
     /* 10-Euro-Sparplan: neongrüne Kachel mit schwarzem Knopf (Prototyp #ich „Deine Woche“). */
@@ -164,7 +164,7 @@
 
     VS.rules().then(function (rules) {
       var avd = rules.filter(function (x) { return x.ruleId === "DE-ALTERSVORSORGEDEPOT"; })[0] || rules[0], mf = avd.maximumFunding || {};
-      var kt = function (v, l, lime) { return '<a class="vsp-tile vsp-tap vsp-stat" href="#/foerderung"><span class="vsp-num' + (lime ? " vsp-lc" : "") + '" style="font-size:30px">' + VS.esc(F.eur(v).replace(" €", "")) + '</span><span class="vsp-xs vsp-mut vsp-b7">€ ' + VS.esc(l) + '</span></a>'; };
+      var kt = function (v, l, lime) { return '<a class="vsp-tile vsp-tap vsp-stat" href="#/foerderung"><span class="vsp-num' + (lime ? " vsp-lc" : "") + '" style="font-size:23px">' + VS.esc(F.eur(v).replace(" €", "")) + '</span><span class="vsp-xs vsp-mut vsp-b7">€ ' + VS.esc(l) + '</span></a>'; };
       root.querySelector("#vs-home-fd").innerHTML = VS.sh("Was der Staat ab 2027 dazulegt", "#/foerderung", "Förderung") + '<div class="vsp-px vsp-today vs-kt3--fd">' + kt(mf.basicAllowancePerYear, "Grundzulage im Jahr", true) +
         kt(mf.childAllowancePerChildPerYear, "je Kind im Jahr") + kt(mf.careerStarterOneTime, "einmalig unter 25") + '</div>';
     }).catch(function () { root.querySelector("#vs-home-fd").innerHTML = VS.sh("Was der Staat ab 2027 dazulegt") + '<div class="vsp-px">' + U.blank("Die Förderregeln konnten nicht geladen werden.") + '</div>'; });
@@ -285,7 +285,7 @@
       return '<div class="vs-zl-r' + (on ? " is-on" : "") + '"><span>' + F.eur(m) + ' im Monat</span><span class="num">' + (x.eligible ? F.eur(x.total) : "–") + '</span><span class="num vsp-mut">' + (x.eligible ? "+" + F.pct(x.fundingRate, 0) : "zu wenig") + '</span></div>'; };
     el.innerHTML = VS.sh("Staatliche Zulage", "#/foerderung", "Förderung") +
       '<div class="vsp-tile vs-zl">' +
-      '<div class="vs-zl-top"><span class="vsp-num vsp-lc" style="font-size:40px">' + F.eur(z.total) + '</span><span class="vsp-sm vsp-b7">Zulage im Jahr bei ' + F.eur(pl.monthly) + ' im Monat</span></div>' +
+      '<div class="vs-zl-top"><span class="vsp-num vsp-lc" style="font-size:28.5px">' + F.eur(z.total) + '</span><span class="vsp-sm vsp-b7">Zulage im Jahr bei ' + F.eur(pl.monthly) + ' im Monat</span></div>' +
       (z.eligible ? '<div class="vs-zl-kv"><span>Grundzulage</span><b class="num">' + F.eur(z.basicAllowance) + '</b></div>' + (kids ? '<div class="vs-zl-kv"><span>Kinderzulage (' + kids + (kids === 1 ? " Kind" : " Kinder") + ')</span><b class="num">' + F.eur(z.childAllowance) + '</b></div>' : "") +
         '<div class="vs-zl-kv"><span>Auf jeden eigenen Euro</span><b class="num">+' + F.pct(z.fundingRate, 0) + '</b></div>' +
         '<div class="vs-zl-kv"><span>Mehr Vermögen mit ' + p.input.targetAge + '</span><b class="num">+' + F.eurK(extra) + '</b></div>'
@@ -319,18 +319,18 @@
     if (head) {
       head.querySelector("#vs-plan-g").innerHTML = VS.needHero(p, base);
       if (!heroRule) VS.heroRules().then(function (rl) { if (rl && document.getElementById("vs-plan-g")) document.getElementById("vs-plan-g").innerHTML = VS.needHero(VS.currentPlan(), VS.currentPlan().scenarios[1]); });
-      head.querySelector("#vs-plan-gl").innerHTML = VS.area(paths[0].points.map(function (q) { return q[1]; }), 402, 56);
+      head.querySelector("#vs-plan-gl").innerHTML = VS.area(paths[0].points.map(function (q) { return q[1]; }), 402, 38);
     }
     /* Ergebnis: Urteil und zwei Kacheln mit Zahl (Prototyp „Heute im Markt“). */
     out.innerHTML =
       '<div class="vs-result">' + VS.sh("Dein Ergebnis") + '<div class="vsp-cap" style="margin:0 0 10px">' + VS.trackVerdict(track) + ' <span>' + F.pct(base.goalAttainment, 0) + ' deines Ziels erreichst du bei ' + F.pct(base.annualReturn, 0) + ' pro Jahr.</span></div>' +
-      '<div class="vsp-today"><div class="vsp-tile vsp-stat"><span class="vsp-num" style="font-size:34px">' + num(base.gapMonthlyReal).replace(/^0$/, "0") + '</span><span class="vsp-xs vsp-mut vsp-b7">' + unit(base.gapMonthlyReal) + ' Lücke im Monat</span></div>' +
-      '<div class="vsp-tile vsp-stat"><span class="vsp-num vsp-lc" style="font-size:34px">' + num(base.real) + '</span><span class="vsp-xs vsp-mut vsp-b7">' + unit(base.real) + ' Vermögen mit ' + p.input.targetAge + '</span></div></div></div>' +
+      '<div class="vsp-today"><div class="vsp-tile vsp-stat"><span class="vsp-num" style="font-size:25px">' + num(base.gapMonthlyReal).replace(/^0$/, "0") + '</span><span class="vsp-xs vsp-mut vsp-b7">' + unit(base.gapMonthlyReal) + ' Lücke im Monat</span></div>' +
+      '<div class="vsp-tile vsp-stat"><span class="vsp-num vsp-lc" style="font-size:25px">' + num(base.real) + '</span><span class="vsp-xs vsp-mut vsp-b7">' + unit(base.real) + ' Vermögen mit ' + p.input.targetAge + '</span></div></div></div>' +
       VS.sect("Dein Vermögen bis " + p.input.targetAge) +
       '<div class="vs-chipline">' + VS.bsp("Beispiel") + '<span class="vu-chip">Linie: ' + F.pct(base.annualReturn, 0) + '</span><span class="vu-chip">gestrichelt: ' + F.pct(p.scenarios[0].annualReturn, 0) + ' und ' + F.pct(p.scenarios[2].annualReturn, 0) + '</span></div>' +
       '<div class="vsp-tile" id="vs-plan-chart"></div>' +
       '<div class="vsp-today vsp-mt8">' + p.scenarios.map(function (s, i) {
-        return '<div class="vsp-tile vsp-stat"><span class="vsp-num' + (s.id === "basis" ? " vsp-lc" : "") + '" style="font-size:30px">' + num(s.real) + '</span><span class="vsp-xs vsp-mut vsp-b7 vs-sc-l"><span>' + unit(s.real) + ' · ' + F.pct(s.annualReturn, 0) + '</span><span>' + F.pct(s.goalAttainment, 0) + ' gedeckt</span></span><span class="vsp-stat-b">' + VS.colBars(p.scenarios.map(function (x) { return x.real; }), 86, 34, i) + '</span></div>';
+        return '<div class="vsp-tile vsp-stat"><span class="vsp-num' + (s.id === "basis" ? " vsp-lc" : "") + '" style="font-size:23px">' + num(s.real) + '</span><span class="vsp-xs vsp-mut vsp-b7 vs-sc-l"><span>' + unit(s.real) + ' · ' + F.pct(s.annualReturn, 0) + '</span><span>' + F.pct(s.goalAttainment, 0) + ' gedeckt</span></span><span class="vsp-stat-b">' + VS.colBars(p.scenarios.map(function (x) { return x.real; }), 86, 34, i) + '</span></div>';
       }).join("") + '</div>' +
       VS.help(F.pct(base.goalAttainment, 0) + " gedeckt: So viel der Lücke zwischen Rente und Wunsch deckt dein Vermögen für " + p.input.payoutYears + " Jahre. In heutiger Kaufkraft.") +
       VS.sect("Was am meisten bewirkt") + '<div class="vsp-tile vs-kvbox"><div class="vsp-xs vsp-mut vsp-b7">Veränderung der Zielerreichung, in Prozentpunkten</div><div class="vsp-mt8' + (levers.every(function (l) { return l.delta >= 0; }) ? " vs-fb-pos" : "") + '">' + (function () {
@@ -342,7 +342,7 @@
         }).join("");
       })() + '</div></div>' +
       '<p class="vu-xs vu-mu" style="margin-top:6px">Veränderung der Zielerreichung im Beispiel mit ' + F.pct(pl.returns.basis, 0) + '.</p>' +
-      VS.sect("Kosten über " + (p.years === 1 ? "ein Jahr" : p.years + " Jahre")) + '<div class="vu-box"><p class="vsp-num" style="font-size:34px;margin-top:0">' + F.eurK(fee.difference) + '</p><p class="vu-sm vu-mu">Unterschied zwischen 0,2 % und 1,5 % laufenden Kosten</p>' +
+      VS.sect("Kosten über " + (p.years === 1 ? "ein Jahr" : p.years + " Jahre")) + '<div class="vu-box"><p class="vsp-num" style="font-size:25px;margin-top:0">' + F.eurK(fee.difference) + '</p><p class="vu-sm vu-mu">Unterschied zwischen 0,2 % und 1,5 % laufenden Kosten</p>' +
       '<div class="vs-wbars">' + VS.wbar("0,2 % Kosten", F.eurK(fee.a.endValue), 100, true) + VS.wbar("1,5 % Kosten", F.eurK(fee.b.endValue), fee.b.endValue / Math.max(1, fee.a.endValue) * 100) + '</div>' +
       '<a class="vu-xs vs-link" href="#/kosten">Kosten selbst durchrechnen</a></div>' +
       '<div class="vs-btnrow vsp-btnrow"><button type="button" class="vsp-btn" data-save>Plan speichern</button><button type="button" class="vsp-btn vsp-btn--ol" data-open="annahmen">Annahmen</button></div>' +
@@ -353,9 +353,9 @@
         ["Nötige Sparrate", function (s) { return s.requiredMonthly === null ? "–" : F.eur(s.requiredMonthly); }]].map(function (rw) {
         return '<div class="vs-tbl"><b>' + esc(rw[0]) + '</b>' + p.scenarios.map(function (s) { return '<span class="num' + (s.id === "basis" ? " is-hi" : "") + '">' + rw[1](s) + '</span>'; }).join("") + '</div>'; }).join("") +
       '<p class="vu-xs vu-mu" style="margin-top:6px">Vermögen in Tsd. € mit ' + p.input.targetAge + ' · nötige Sparrate für 100 % Ziel · Beispielrechnung</p>' +
-      '<h3 class="vu-mt" style="font-size:16px;margin-top:16px">Welche Annahmen bestimmen das Ziel?</h3><div class="vs-row-sb" style="margin-top:8px;justify-content:flex-start">' + VS.verdict("none") + '<span class="vu-sm">Wir rechnen feste Szenarien, keine Wahrscheinlichkeiten.</span></div>' +
+      '<h3 class="vu-mt" style="font-size:15px;margin-top:16px">Welche Annahmen bestimmen das Ziel?</h3><div class="vs-row-sb" style="margin-top:8px;justify-content:flex-start">' + VS.verdict("none") + '<span class="vu-sm">Wir rechnen feste Szenarien, keine Wahrscheinlichkeiten.</span></div>' +
       '<p class="vu-xs vu-mu" style="margin-top:8px">Zur Einordnung der Schwankung: In ' + prob.paths.toLocaleString("de-DE") + ' simulierten Verläufen mit 15 % Schwankung lag das Endvermögen (nominal) zwischen ' + F.eurK(prob.percentiles ? prob.percentiles.p10 : null) + ' und ' + F.eurK(prob.percentiles ? prob.percentiles.p90 : null) + ' (10.–90. Perzentil, feste Saat). Das ist eine Spanne, keine Wahrscheinlichkeit für dein Ziel.</p>' +
-      '<h3 class="vu-mt" style="font-size:16px;margin-top:16px">Formel</h3><div class="vu-box vs-mono" style="margin-top:8px">V(t+1) = V(t) · (1 + r − k) + 12 · Rate<br>Kaufkraft = V / (1 + i)^t</div>' +
+      '<h3 class="vu-mt" style="font-size:15px;margin-top:16px">Formel</h3><div class="vu-box vs-mono" style="margin-top:8px">V(t+1) = V(t) · (1 + r − k) + 12 · Rate<br>Kaufkraft = V / (1 + i)^t</div>' +
       '<p class="vu-xs vu-mu" style="margin-top:8px">Monatliche Verzinsung, Sparrate am Monatsende, Kosten als laufender Abzug. Entnahme mit gleichbleibender Kaufkraft über ' + p.input.payoutYears + ' Jahre; modellierte Entnahme, keine garantierte Rente. Steuern und Sozialabgaben nicht berücksichtigt.</p></div></details>';
     VS.lineChart(out.querySelector("#vs-plan-chart"), paths, { height: 180, padL: 64, label: "Vermögensverlauf je Szenario in heutiger Kaufkraft", zero: true, fmtY: function (v) { return F.eurK(v); }, fmtX: function (v) { return Math.round(v) + " J."; }, fmtTipX: function (v) { return "Alter " + Math.round(v); } });
   }

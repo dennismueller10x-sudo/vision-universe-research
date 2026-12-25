@@ -56,7 +56,7 @@
     if (!host || !st || !st.view || host.getAttribute("data-mounted") === st.ticker) return;
     host.setAttribute("data-mounted", st.ticker);
     if (st.chart) st.chart.dispose();
-    S.chart.mount(host, st.ticker, { label: st.view.name,
+    S.chart.mount(host, st.ticker, { label: st.view.name, height: (host.clientWidth || root.innerWidth) < 560 ? 178 : undefined,
       extendedReference: function () { var p = st.view && st.view.price; return p && isNum(p.value) && p.date ? { price: p.value, date: String(p.date).slice(0, 10) } : null; },
       onRange: function (r) { if (state !== st) return; st.lastRange = r; paintHead(); } }).then(function (c) { if (state === st) st.chart = c; else if (c) c.dispose(); });
   }
@@ -89,7 +89,7 @@
   var SHORT_ICON = '<path d="M3 6.5l6 6 4-4 7.5 7.5"/><path d="M20.5 10.5v5.5H15"/>';
   function icon(id, s) { return id === "short" ? '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + SHORT_ICON + "</svg>" : D.icon(id, s); }
   function mtile(id, name, pill, graphic) {
-    return '<button type="button" class="k-tile k-tap" data-ak-sheet="' + id + '" aria-haspopup="dialog" style="padding:13px;min-height:158px;display:flex;flex-direction:column"><div class="k-fl k-g8"><div class="k-hud" style="width:30px;height:30px;border-radius:9px">' + icon(id, 17) + '</div><b class="k-sm">' + name + '</b></div><div class="k-f1 k-fl" style="justify-content:center;padding:6px 0">' + graphic + "</div>" + pill + "</button>";
+    return '<button type="button" class="k-tile k-tap" data-ak-sheet="' + id + '" aria-haspopup="dialog" style="padding:13px;min-height:128px;display:flex;flex-direction:column"><div class="k-fl k-g8"><div class="k-hud" style="width:30px;height:30px;border-radius:9px">' + icon(id, 17) + '</div><b class="k-sm">' + name + '</b></div><div class="k-f1 k-fl" style="justify-content:center;padding:2px 0">' + graphic + "</div>" + pill + "</button>";
   }
   function seg2(m, h) {
     var n = m.buyers + m.sellers, a = n ? Math.round(m.buyers / n * 100) : 50;
@@ -98,17 +98,17 @@
   function modulesHtml(v) {
     var m = v.modules, t = [];
     if (analyseReady()) t.push(analyseTile());
-    if (m.fundamental) t.push(mtile("fundamental", "Fundamental", tonePill(m.fundamental.word, m.fundamental.tone), D.bars(m.fundamental.series, 130, 62)));
-    if (m.quant) t.push(mtile("quant", "Quant", tonePill(m.quant.word, "mid"), D.radar(S.model.PROFILE_KEYS.map(function (k) { return m.quant.profile[k]; }), 96)));
+    if (m.fundamental) t.push(mtile("fundamental", "Fundamental", tonePill(m.fundamental.word, m.fundamental.tone), D.bars(m.fundamental.series, 130, 50)));
+    if (m.quant) t.push(mtile("quant", "Quant", tonePill(m.quant.word, "mid"), D.radar(S.model.PROFILE_KEYS.map(function (k) { return m.quant.profile[k]; }), 80)));
     if (m.technical) t.push(mtile("technical", "Technical", tonePill(m.technical.word, m.technical.tone),
-      state.daily && state.daily.length > 1 ? D.line(state.daily.map(function (p) { return p[1]; }), 130, 62, { sw: 2.2, zones: [m.technical.support, m.technical.resistance] }) : ""));
-    if (m.supertrader) t.push(mtile("supertrader", "Supertrader", tonePill(m.supertrader.word, "none"), D.ring(m.supertrader.total ? m.supertrader.count / m.supertrader.total * 100 : 0, 66, 8, m.supertrader.total ? m.supertrader.count + "/" + m.supertrader.total : String(m.supertrader.count))));
+      state.daily && state.daily.length > 1 ? D.line(state.daily.map(function (p) { return p[1]; }), 130, 50, { sw: 2.2, zones: [m.technical.support, m.technical.resistance] }) : ""));
+    if (m.supertrader) t.push(mtile("supertrader", "Supertrader", tonePill(m.supertrader.word, "none"), D.ring(m.supertrader.total ? m.supertrader.count / m.supertrader.total * 100 : 0, 54, 7, m.supertrader.total ? m.supertrader.count + "/" + m.supertrader.total : String(m.supertrader.count))));
     if (m.hedgefonds) t.push(mtile("hedgefonds", "Hedgefonds", tonePill(m.hedgefonds.word || num(m.hedgefonds.funds, 0) + " Fonds", m.hedgefonds.word ? m.hedgefonds.tone : "none"),
       m.hedgefonds.buyers != null && m.hedgefonds.sellers != null ? '<div style="width:100%">' + seg2(m.hedgefonds) + '<div class="k-fl k-sb k-xs k-b7 k-mt8"><span class="k-lc">' + num(m.hedgefonds.buyers, 0) + " auf</span><span>" + num(m.hedgefonds.sellers, 0) + " ab</span></div></div>"
-        : '<div class="k-num" style="font-size:34px">' + num(m.hedgefonds.funds, 0) + "</div>"));
+        : '<div class="k-num" style="font-size:25px">' + num(m.hedgefonds.funds, 0) + "</div>"));
     if (v.shortData) t.push(shortTile(v.shortData));
     if (m.elliott) t.push(mtile("elliott", "Elliott", tonePill(m.elliott.word, m.elliott.countable ? "mid" : "none"),
-      m.elliott.countable ? '<div style="text-align:center"><div class="k-num k-lc" style="font-size:40px">' + esc(m.elliott.wave || "✓") + '</div><div class="k-xs k-mut k-b7 k-mt4">' + esc(m.elliott.pattern) + "</div></div>"
+      m.elliott.countable ? '<div style="text-align:center"><div class="k-num k-lc" style="font-size:28.5px">' + esc(m.elliott.wave || "✓") + '</div><div class="k-xs k-mut k-b7 k-mt4">' + esc(m.elliott.pattern) + "</div></div>"
         : '<svg width="120" height="54" aria-hidden="true"><path class="ak-ew-none" d="M4 44 28 20 44 32 70 8 86 24 116 14" fill="none" stroke-width="2.2" stroke-dasharray="4 5" stroke-linejoin="round"/></svg>'));
     return t.join("");
   }
@@ -125,7 +125,7 @@
   var XICON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   function xbtn() { return '<button type="button" class="k-rnd k-x k-tap" data-ak-close aria-label="Schließen">' + XICON + "</button>"; }
   function mhead(v, id, name, word, tone) {
-    return '<div class="k-fl k-g10"><div class="k-hud">' + icon(id, 22) + '</div><div style="flex:none"><div class="k-xs k-mut k-b7">' + esc(v.short) + ' in</div><h2 style="font-size:24px;white-space:nowrap">' + name + "</h2></div>" +
+    return '<div class="k-fl k-g10"><div class="k-hud">' + icon(id, 22) + '</div><div style="flex:none"><div class="k-xs k-mut k-b7">' + esc(v.short) + ' in</div><h2 style="font-size:20px;white-space:nowrap">' + name + "</h2></div>" +
       (word ? tonePill(word, tone, ";align-self:center;flex:0 1 auto;margin-left:auto;min-width:0;white-space:normal;height:auto;min-height:26px;padding-block:4px;line-height:1.15") : "") + xbtn() + "</div>";
   }
   function mfoot(href, name) { return '<a class="k-btn k-mt16 k-tap" style="width:100%" href="' + esc(href) + '">Im Modul ' + name + " öffnen</a>"; }
@@ -144,11 +144,11 @@
   function shortTile(sd) {
     var p = sd.pressure;
     return mtile("short", "Leerverkäufe", sd.pct != null && sd.level ? tonePill(sd.level.word, "mid") : p ? tonePill("Druck " + p.word, "mid") : tonePill("Ohne Quote", "none"),
-      sd.pct != null ? '<div style="width:100%"><div class="k-num" style="font-size:34px">' + num(sd.pct, 1) + ' %</div><div class="k-mt8">' + quoteScale(sd.pct, false) + "</div></div>"
-        : '<div style="text-align:center"><div class="k-num" style="font-size:34px">' + (sd.daysToCover != null ? num(sd.daysToCover, 1) : "–") + '</div><div class="k-xs k-mut k-b7 k-mt4">Days to Cover</div></div>');
+      sd.pct != null ? '<div style="width:100%"><div class="k-num" style="font-size:25px">' + num(sd.pct, 1) + ' %</div><div class="k-mt8">' + quoteScale(sd.pct, false) + "</div></div>"
+        : '<div style="text-align:center"><div class="k-num" style="font-size:25px">' + (sd.daysToCover != null ? num(sd.daysToCover, 1) : "–") + '</div><div class="k-xs k-mut k-b7 k-mt4">Days to Cover</div></div>');
   }
   function stat(label, value, sub) {
-    return '<div class="k-card" style="border-radius:16px;padding:12px 10px;text-align:center"><div class="k-num" style="font-size:24px">' + esc(value) + '</div><div class="k-xs k-b7 k-mt4">' + label + "</div>" + (sub ? '<div class="k-xs k-mut">' + esc(sub) + "</div>" : "") + "</div>";
+    return '<div class="k-card" style="border-radius:16px;padding:12px 10px;text-align:center"><div class="k-num" style="font-size:20px">' + esc(value) + '</div><div class="k-xs k-b7 k-mt4">' + label + "</div>" + (sub ? '<div class="k-xs k-mut">' + esc(sub) + "</div>" : "") + "</div>";
   }
   function shortSheet(v) {
     var sd = v.shortData, p = sd.pressure, stats = [];
@@ -157,9 +157,9 @@
     if (sd.volume) stats.push(stat("Umsatzanteil", num(sd.volume.avg20 != null && sd.volume.days > 1 ? sd.volume.avg20 : sd.volume.ratio, 0) + " %", "üblich 40–50 %"));
     return mhead(v, "short", "Leerverkäufe", sd.pct != null && sd.level ? sd.level.word : "", "mid") +
       (sd.pct != null
-        ? '<div class="k-num k-mt12" style="font-size:52px">' + num(sd.pct, 1) + ' %</div><p class="k-sm k-mut k-b7">der Aktien sind leer verkauft</p><div class="k-mt12">' + quoteScale(sd.pct, true) + "</div>"
+        ? '<div class="k-num k-mt12" style="font-size:35px">' + num(sd.pct, 1) + ' %</div><p class="k-sm k-mut k-b7">der Aktien sind leer verkauft</p><div class="k-mt12">' + quoteScale(sd.pct, true) + "</div>"
         : '<p class="k-md k-sec k-mt12">Keine Short-Quote: ' + (sd.quoteReason === "SPLIT_AFTER_SHARE_COUNT" ? "Split nach der gemeldeten Aktienzahl." : "keine geprüfte Aktienzahl.") + "</p>") +
-      (p ? '<div class="k-card k-mt16" style="border-radius:18px"><div class="k-fl k-g8" style="align-items:center"><b class="k-sm k-f1">Short-Druck</b>' + tonePill(p.word, "mid", ";align-self:center") + '</div><div class="k-fl k-g10 k-mt4" style="align-items:center"><span class="k-num" style="font-size:40px">' + p.score + '</span><div class="k-f1"><div class="k-bar l" style="height:10px"><i style="width:' + Math.max(2, p.score) + '%"></i></div><div class="k-xs k-mut k-mt4">höher als bei ' + p.score + " % der US-Aktien</div></div></div></div>" : "") +
+      (p ? '<div class="k-card k-mt16" style="border-radius:18px"><div class="k-fl k-g8" style="align-items:center"><b class="k-sm k-f1">Short-Druck</b>' + tonePill(p.word, "mid", ";align-self:center") + '</div><div class="k-fl k-g10 k-mt4" style="align-items:center"><span class="k-num" style="font-size:28.5px">' + p.score + '</span><div class="k-f1"><div class="k-bar l" style="height:10px"><i style="width:' + Math.max(2, p.score) + '%"></i></div><div class="k-xs k-mut k-mt4">höher als bei ' + p.score + " % der US-Aktien</div></div></div></div>" : "") +
       (stats.length ? '<div class="k-mt12" style="display:grid;grid-template-columns:repeat(' + stats.length + ',1fr);gap:8px">' + stats.join("") + "</div>" : "") +
       (sd.history.length > 1 ? '<div class="k-eb k-mt16">Leer verkaufte Aktien</div><div class="k-mt8 ak-bars">' + D.bars(sd.history.map(function (x) { return x[1]; }), 358, 100) + '</div><div class="k-fl k-sb k-xs k-mut k-b7 k-mt4"><span>' + esc(F.dateShort(sd.history[0][0])) + "</span><span>" + (sd.shares != null ? esc(mio(sd.shares)) + " · " : "") + esc(F.dateShort(sd.history[sd.history.length - 1][0])) + "</span></div>" : "") +
       (sd.threshold && sd.threshold.on ? '<div class="k-mt12">' + tonePill("Auf der Reg-SHO-Liste seit " + sd.threshold.days + (sd.threshold.days === 1 ? " Tag" : " Tagen"), "weak") + "</div>" : "") +
@@ -181,7 +181,7 @@
       var m = v.modules.fundamental, tr = v.tracks[0];
       return mhead(v, "fundamental", "Fundamental", m.word, m.tone) +
         (m.text ? '<p class="k-md k-b8 k-mt12">' + esc(m.text) + ".</p>" : '<p class="k-md k-sec k-mt12">Für ' + esc(v.short) + " fehlen Wachstum oder Marge über mehrere Jahre. Die Zahlen gelten trotzdem.</p>") +
-        (tr ? '<div class="k-fl k-g10 k-mt8" style="align-items:flex-end;flex-wrap:wrap"><span class="k-num" style="font-size:40px">' + esc(F.compact(tr.value, "USD")) + "</span>" + chg(tr.growthPct, 1) + '</div><div class="k-xs k-mut k-b7">Umsatz GJ ' + tr.fy + '</div><div class="k-mt8 ak-bars">' + D.bars(tr.points.map(function (p) { return p.v; }), 358, 110) + "</div>" : "") +
+        (tr ? '<div class="k-fl k-g10 k-mt8" style="align-items:flex-end;flex-wrap:wrap"><span class="k-num" style="font-size:28.5px">' + esc(F.compact(tr.value, "USD")) + "</span>" + chg(tr.growthPct, 1) + '</div><div class="k-xs k-mut k-b7">Umsatz GJ ' + tr.fy + '</div><div class="k-mt8 ak-bars">' + D.bars(tr.points.map(function (p) { return p.v; }), 358, 110) + "</div>" : "") +
         v.facts.map(function (f) { return '<div class="k-fl k-g8 k-mt8"><span class="k-sm k-f1">' + esc(f.label) + '</span><b class="k-sm" style="text-align:right">' + esc(f.value) + "</b>" + (f.grade ? '<span class="k-pill sm ' + (f.tone === "strong" ? "" : f.tone === "weak" ? "wh" : "dk") + '" style="text-transform:none;letter-spacing:0">' + esc(f.grade) + "</span>" : "") + "</div>"; }).join("") +
         '<p class="k-xs k-mut k-mt8">' + (tr ? "Umsatz je Geschäftsjahr " + tr.from + " bis " + tr.fy + ". " : "") + "Urteil wie im Modul: die schwächere Stufe aus Umsatzwachstum und Nettomarge. Quelle: Pflichtmeldungen" + (v.asOf.zahlen ? ", Stand " + dateDe(v.asOf.zahlen) : "") + ".</p>" + mfoot(m.href, "Fundamental");
     },
@@ -226,7 +226,7 @@
     hedgefonds: function (v) {
       var m = v.modules.hedgefonds, q = m.period ? "Q" + Math.ceil(+m.period.slice(5, 7) / 3) + " " + m.period.slice(0, 4) : "";
       return mhead(v, "hedgefonds", "Hedgefonds", m.word || num(m.funds, 0) + " Fonds", m.word ? m.tone : "none") +
-        '<div class="k-num k-mt12" style="font-size:44px">' + num(m.funds, 0) + ' Fonds</div><p class="k-sm k-mut k-b7">halten ' + esc(v.short) + (m.stars != null ? ", darunter " + num(m.stars, 0) + " Star-Investoren" : "") + "</p>" +
+        '<div class="k-num k-mt12" style="font-size:30.5px">' + num(m.funds, 0) + ' Fonds</div><p class="k-sm k-mut k-b7">halten ' + esc(v.short) + (m.stars != null ? ", darunter " + num(m.stars, 0) + " Star-Investoren" : "") + "</p>" +
         (m.buyers != null && m.sellers != null ? '<div class="k-mt12">' + seg2(m, 20) + '</div><div class="k-fl k-sb k-sm k-b8 k-mt8"><span class="k-lc">' + num(m.buyers, 0) + " aufgestockt</span><span>" + num(m.sellers, 0) + " verkauft</span></div>" : "") +
         (m.fresh ? '<div class="k-row"><b class="k-f1">Neue Positionen großer Fonds</b><span class="k-sm k-b8 k-lc">' + m.fresh + "</span></div>" : "") +
         '<p class="k-xs k-mut k-mt8">' + (q ? "Stand " + q + ". " : "") + "Angabe Dritter aus Pflichtmeldungen (13F).</p>" + mfoot(m.href, "Hedgefonds");
@@ -234,19 +234,19 @@
     elliott: function (v) {
       var m = v.modules.elliott, DIR = { UP: "nach oben", DOWN: "nach unten" }, sh = m.share;
       return mhead(v, "elliott", "Elliott", m.word, m.countable ? "mid" : "none") +
-        (m.countable ? '<p class="k-md k-sec k-mt12">Das Modell zählt bei ' + esc(v.short) + " gerade eine Struktur" + (DIR[m.direction] ? " " + DIR[m.direction] : "") + '.</p><div class="k-card k-mt12 k-fl k-g12" style="border-radius:18px"><span class="k-num k-lc" style="font-size:44px">' + esc(m.wave || "✓") + '</span><b class="k-sm">' + esc(m.line) + ". Experimentelles Strukturmodell.</b></div>" +
+        (m.countable ? '<p class="k-md k-sec k-mt12">Das Modell zählt bei ' + esc(v.short) + " gerade eine Struktur" + (DIR[m.direction] ? " " + DIR[m.direction] : "") + '.</p><div class="k-card k-mt12 k-fl k-g12" style="border-radius:18px"><span class="k-num k-lc" style="font-size:30.5px">' + esc(m.wave || "✓") + '</span><b class="k-sm">' + esc(m.line) + ". Experimentelles Strukturmodell.</b></div>" +
             (m.invalid ? '<p class="k-sm k-sec k-mt8">Die Lesart ist ' + esc(m.invalid) + " (Wochenschluss).</p>" : "")
           : '<p class="k-md k-sec k-mt12">Bei ' + esc(v.short) + " lassen sich gerade keine Wellen sauber zählen. Der Chart verläuft zu unruhig für eine belastbare Lesart.</p>" +
-            (sh && isNum(sh.count) && isNum(sh.n) ? '<div class="k-card k-mt12 k-fl k-g12" style="border-radius:18px"><span class="k-num k-lc" style="font-size:44px">' + num(sh.count, 0) + '</span><b class="k-sm">von ' + num(sh.n, 0) + " Aktien sind heute zählbar. Das ist der Normalfall.</b></div>" : "")) +
+            (sh && isNum(sh.count) && isNum(sh.n) ? '<div class="k-card k-mt12 k-fl k-g12" style="border-radius:18px"><span class="k-num k-lc" style="font-size:30.5px">' + num(sh.count, 0) + '</span><b class="k-sm">von ' + num(sh.n, 0) + " Aktien sind heute zählbar. Das ist der Normalfall.</b></div>" : "")) +
         mfoot(m.href, "Elliott");
     },
     discover: function (v) {
       var m = v.modules.discover, st = m.story || {}, best = m.best;
-      var col = function (eb, x) { return x ? '<div class="k-f1" style="min-width:0"><div class="k-eb">' + eb + '</div><div class="k-num k-mt4" style="font-size:26px">' + esc(x.word) + '</div><p class="k-xs k-sec k-mt4">' + esc(x.text) + "</p></div>" : ""; };
+      var col = function (eb, x) { return x ? '<div class="k-f1" style="min-width:0"><div class="k-eb">' + eb + '</div><div class="k-num k-mt4" style="font-size:21px">' + esc(x.word) + '</div><p class="k-xs k-sec k-mt4">' + esc(x.text) + "</p></div>" : ""; };
       return mhead(v, "discover", "Discover", best ? "Platz " + best.rank : "", "plain") +
         (st.business || st.price ? '<div class="k-fl k-g12 k-mt12" style="align-items:flex-start">' + col("Geschäft", st.business) + col("Kurs", st.price) + "</div>" : "") +
         (m.ranks.length ? '<div class="k-eb k-mt16">Steht in ' + (m.rows === 1 ? "einer Reihe" : m.rows + " Reihen") + "</div>" + m.ranks.map(function (r) {
-          return '<div class="k-fl k-g10 k-mt8"><span class="k-num k-lc" style="font-size:28px;width:56px">' + r.rank + '.</span><div class="k-f1" style="min-width:0"><b class="k-sm">' + esc(titleCase(r.title)) + '</b><div class="k-bar l k-mt4" style="height:6px"><i style="width:' + Math.max(3, Math.round((1 - (r.rank - 1) / r.of) * 100)) + '%"></i></div></div><span class="k-xs k-mut">von ' + num(r.of, 0) + "</span></div>";
+          return '<div class="k-fl k-g10 k-mt8"><span class="k-num k-lc" style="font-size:22px;width:56px">' + r.rank + '.</span><div class="k-f1" style="min-width:0"><b class="k-sm">' + esc(titleCase(r.title)) + '</b><div class="k-bar l k-mt4" style="height:6px"><i style="width:' + Math.max(3, Math.round((1 - (r.rank - 1) / r.of) * 100)) + '%"></i></div></div><span class="k-xs k-mut">von ' + num(r.of, 0) + "</span></div>";
         }).join("") + '<p class="k-xs k-mut k-mt12">Platz nach der Regel der Reihe. Die Wörter oben sind Discovers Story. Keine Empfehlung.</p>' : '<p class="k-sm k-sec k-mt12">Anlass, Kurs und Unternehmen im Überblick.</p>') + mfoot(m.href, "Discover");
     },
     short: function (v) { return shortSheet(v); },
@@ -254,7 +254,7 @@
       var rows = [["Kurse", v.asOf.kurs ? "Schluss " + F.dateShort(v.asOf.kurs) + v.asOf.kurs.slice(0, 4) : null], ["Geschäftszahlen", v.asOf.zahlen ? "Pflichtmeldungen bis " + F.dateShort(v.asOf.zahlen) : null],
         ["Eigenschaften (Quant)", v.asOf.quant ? F.dateShort(v.asOf.quant) + v.asOf.quant.slice(0, 4) : null], ["Leerverkäufe (FINRA)", v.asOf.short ? "Stichtag " + F.dateShort(v.asOf.short) + v.asOf.short.slice(0, 4) : null], ["Methoden", v.asOf.supertrader ? F.dateShort(v.asOf.supertrader) + v.asOf.supertrader.slice(0, 4) : null], ["Investoren", v.asOf.fonds ? "Depots zum " + F.dateShort(v.asOf.fonds) + v.asOf.fonds.slice(0, 4) : null]];
       var N = root.VUUI && root.VUUI.legalNotice && root.VUUI.legalNotice("stock");
-      return '<div class="k-fl k-g10"><h2 class="k-f1" style="font-size:24px">Daten &amp; Hinweise</h2>' + xbtn() + "</div>" + (N ? '<p class="k-sm k-sec k-mt8">' + esc(N.text) + "</p>" : "") +
+      return '<div class="k-fl k-g10"><h2 class="k-f1" style="font-size:20px">Daten &amp; Hinweise</h2>' + xbtn() + "</div>" + (N ? '<p class="k-sm k-sec k-mt8">' + esc(N.text) + "</p>" : "") +
         rows.filter(function (r) { return r[1]; }).map(function (r) { return '<div class="k-row"><div style="width:8px;height:8px;border-radius:9px;background:#c8f531;flex:none"></div><b class="k-f1">' + r[0] + '</b><span class="k-sm k-mut">' + esc(r[1]) + "</span></div>"; }).join("") +
         [["Quellen und Methodik", "/infos/#quellen"], ["Rechtliches und Infos", "/infos/"]].map(function (l) { return '<a class="k-row k-tap" style="width:100%" href="' + l[1] + '"><b class="k-f1">' + l[0] + '</b><span class="k-mut">' + D.CHEV + "</span></a>"; }).join("");
     }
@@ -350,15 +350,15 @@
   function analyseTile() {
     var st = state, parts = (reelOf(st) ? ["Reel"] : []).concat(st.flow ? ["Geldfluss"] : []);
     if (parts.length < 2) parts.push("Steckbrief");
-    var g = '<svg class="ak-an-reelart" aria-hidden="true" width="120" height="76" viewBox="0 0 120 76">' +
+    var g = '<svg class="ak-an-reelart" aria-hidden="true" width="88" height="56" viewBox="0 0 120 76">' +
       '<rect class="ak-an-ra3" x="14" y="10" width="36" height="58" rx="8" transform="rotate(-10 32 39)"/>' +
       '<rect class="ak-an-ra3" x="70" y="10" width="36" height="58" rx="8" transform="rotate(10 88 39)"/>' +
       '<rect class="ak-an-ra1" x="38" y="2" width="44" height="72" rx="9"/>' +
       '<circle class="ak-an-ra2" cx="60" cy="34" r="12"/><path class="ak-an-ra4" d="M56 28.5v11l9-5.5z"/>' +
       '<rect class="ak-an-ra5" x="44" y="64" width="32" height="3" rx="1.5"/><rect class="ak-an-ra2" x="44" y="64" width="13" height="3" rx="1.5"/></svg>';
-    return '<a class="k-tile k-tap ak-an-tile" href="#/' + encodeURIComponent(st.ticker) + '/analyse" style="padding:13px;min-height:158px;display:flex;flex-direction:column;text-decoration:none;color:inherit">' +
+    return '<a class="k-tile k-tap ak-an-tile" href="#/' + encodeURIComponent(st.ticker) + '/analyse" style="padding:13px;min-height:128px;display:flex;flex-direction:column;text-decoration:none;color:inherit">' +
       '<div class="k-fl k-g8"><div class="k-hud" style="width:30px;height:30px;border-radius:9px">' + (R ? R.svg("play", 17) : D.icon("fundamental", 17)) + '</div><b class="k-sm">Aktienanalyse</b></div>' +
-      '<div class="k-f1 k-fl" style="justify-content:center;padding:6px 0">' + g + "</div>" + tonePill(parts.join(" · "), "plain") + "</a>";
+      '<div class="k-f1 k-fl" style="justify-content:center;padding:2px 0">' + g + "</div>" + tonePill(parts.join(" · "), "plain") + "</a>";
   }
   function anMark(s) { return esc(s).replace(/\*([^*]{2,60})\*/g, "<mark>$1</mark>"); }
   /* Held: das Reel. Titel ist die Schätzfrage des Reels (die Frage in Grün), sonst der Hook. */
@@ -465,13 +465,13 @@
   /* ---------------------------------------------------------------- Seite */
   function storyHtml(v) {
     var t = [];
-    if (v.business) t.push('<div class="k-tile' + (v.business.tone === "strong" ? " ak-lime" : "") + '" style="width:250px"><div class="k-eb">Geschäft</div><div class="k-num k-mt4" style="font-size:30px">' + esc(v.business.word) + '</div><div class="k-mt8">' + D.bars(v.business.series, 220, 64) + '</div><p class="k-sm k-b7 k-mt8">' + esc(v.business.sentence) + "</p></div>");
-    if (v.chart) t.push('<div class="k-tile" style="width:250px"><div class="k-eb">Kurs</div><div class="k-num k-mt4" style="font-size:30px">' + esc(v.chart.word) + '</div><div class="k-mt8" id="ak-story-line"></div><p class="k-sm k-sec k-b7 k-mt8">' + esc(v.chart.sentence) + "</p></div>");
+    if (v.business) t.push('<div class="k-tile' + (v.business.tone === "strong" ? " ak-lime" : "") + '" style="width:250px"><div class="k-eb">Geschäft</div><div class="k-num k-mt4" style="font-size:23px">' + esc(v.business.word) + '</div><div class="k-mt8">' + D.bars(v.business.series, 220, 44) + '</div><p class="k-sm k-b7 k-mt8">' + esc(v.business.sentence) + "</p></div>");
+    if (v.chart) t.push('<div class="k-tile" style="width:250px"><div class="k-eb">Kurs</div><div class="k-num k-mt4" style="font-size:23px">' + esc(v.chart.word) + '</div><div class="k-mt8" id="ak-story-line"></div><p class="k-sm k-sec k-b7 k-mt8">' + esc(v.chart.sentence) + "</p></div>");
     if (v.valuation) {
       var mx = Math.max(v.valuation.pe, v.valuation.median || 0) || 1, row = function (label, x, me) {
         return '<div class="k-fl k-g8 k-sm k-b8' + (me ? "" : " k-mt8") + '"><span style="width:60px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"' + (me ? "" : ' class="k-mut"') + ">" + esc(label) + '</span><div class="k-bar ' + (me ? "l " : "") + 'k-f1" style="height:14px"><i style="width:' + Math.max(3, Math.round(x / mx * 100)) + "%" + (me ? "" : ";background:#55595f") + '"></i></div><span' + (me ? "" : ' class="k-mut"') + ">" + num(x, 1) + "</span></div>";
       };
-      t.push('<div class="k-tile" style="width:250px"><div class="k-eb">Bewertung</div><div class="k-num k-mt4" style="font-size:30px">' + esc(v.valuation.word.replace(" als der Markt", "")) + '</div><div class="k-mt12">' + row(v.ticker, v.valuation.pe, true) + (v.valuation.median != null ? row("Markt", v.valuation.median, false) : "") + '</div><p class="k-sm k-sec k-b7 k-mt8">' + esc(v.valuation.sentence) + "</p></div>");
+      t.push('<div class="k-tile" style="width:250px"><div class="k-eb">Bewertung</div><div class="k-num k-mt4" style="font-size:23px">' + esc(v.valuation.word.replace(" als der Markt", "")) + '</div><div class="k-mt12">' + row(v.ticker, v.valuation.pe, true) + (v.valuation.median != null ? row("Markt", v.valuation.median, false) : "") + '</div><p class="k-sm k-sec k-b7 k-mt8">' + esc(v.valuation.sentence) + "</p></div>");
     }
     return t.length ? sh("In " + (t.length === 3 ? "drei" : t.length === 2 ? "zwei" : "einem") + (t.length === 1 ? " Satz" : " Sätzen")) + '<div class="k-rail" role="group" tabindex="0" aria-label="Kennzahlen in Sätzen">' + t.join("") + "</div>" : "";
   }
@@ -481,7 +481,7 @@
       return '<button type="button" class="k-tab" data-ak-track="' + tr.id + '" aria-pressed="' + (i === 0) + '" style="height:32px' + (i ? ";background:var(--k-dk)" : "") + '">' + tr.label + "</button>";
     }).join("") + "</div>" + v.tracks.map(function (tr, i) {
       var p = tr.points, mid = p[Math.floor((p.length - 1) / 3)], mid2 = p[Math.floor((p.length - 1) * 2 / 3)];
-      return '<div data-ak-pane="' + tr.id + '"' + (i ? " hidden" : "") + '><div class="k-fl k-g10 k-mt12" style="align-items:flex-end"><span class="k-num" style="font-size:38px">' + esc(F.compact(tr.value, "USD")) + "</span>" + chg(tr.growthPct) + '</div><div class="k-mt12 ak-bars">' + D.bars(p.map(function (x) { return x.v; }), 374, 130) + '</div><div class="k-fl k-sb k-xs k-mut k-b7 k-mt4"><span>' + p[0].fy + "</span>" + (p.length > 3 ? "<span>" + mid.fy + "</span><span>" + mid2.fy + "</span>" : "") + "<span>" + tr.fy + "</span></div></div>";
+      return '<div data-ak-pane="' + tr.id + '"' + (i ? " hidden" : "") + '><div class="k-fl k-g10 k-mt12" style="align-items:flex-end"><span class="k-num" style="font-size:27px">' + esc(F.compact(tr.value, "USD")) + "</span>" + chg(tr.growthPct) + '</div><div class="k-mt12 ak-bars">' + D.bars(p.map(function (x) { return x.v; }), 374, 130) + '</div><div class="k-fl k-sb k-xs k-mut k-b7 k-mt4"><span>' + p[0].fy + "</span>" + (p.length > 3 ? "<span>" + mid.fy + "</span><span>" + mid2.fy + "</span>" : "") + "<span>" + tr.fy + "</span></div></div>";
     }).join("") + "</div></div>";
   }
   function poster(c) {
@@ -498,9 +498,9 @@
     var n = moduleCount(v), note = moduleNote(v), partner = S.ui.comparePartner(v), d = v.modules.discover;
     return '<header class="k-px k-fl k-g12" data-vu-stock="' + esc(v.ticker) + '" data-vu-stock-name="' + esc(v.name) + '">' + D.logo(v.ticker, "x") + '<div class="k-f1" style="min-width:0"><h1 style="margin:0;font-size:' + nameSize(v.short) + ';line-height:1.02;overflow-wrap:break-word">' + esc(v.short) + '</h1><div class="k-sm k-mut k-mt4">' + esc([v.what || v.rest, v.ticker].filter(Boolean).join(" · ")) + "</div>" + (v.sector || v.industry ? '<div class="k-sm k-mut k-mt4" id="ak-branche">' + esc([v.sector, v.industry].filter(Boolean).join(" · ")) + "</div>" : "") + "</div>" +
       '<button type="button" class="k-rnd k-tap k-heart" data-vsk-heart="' + esc(v.ticker) + '" aria-pressed="false" style="width:46px;height:46px">' + D.HEART + "</button></header>" +
-      (v.price ? '<div class="k-px k-fl k-g10 k-mt12" style="align-items:flex-end;flex-wrap:wrap"><span class="k-num" style="font-size:52px" id="ak-price">' + esc(F.money(v.price.value, v.price.currency)) + '</span><div style="padding-bottom:4px" id="ak-move">' + D.move(v.price.changePct, true) + "</div></div>" +
+      (v.price ? '<div class="k-px k-fl k-g10 k-mt12" style="align-items:flex-end;flex-wrap:wrap"><span class="k-num" style="font-size:35px" id="ak-price">' + esc(F.money(v.price.value, v.price.currency)) + '</span><div style="padding-bottom:4px" id="ak-move">' + D.move(v.price.changePct, true) + "</div></div>" +
         '<div class="k-px k-xs k-b7 k-mut k-mt4" id="ak-since" hidden></div>' : "") +
-      '<div id="ak-chart" class="k-px" style="margin-top:6px;position:relative;min-height:230px"></div><span id="ak-chart-note" class="ak-sr" aria-live="polite"></span>' +
+      '<div id="ak-chart" class="k-px" style="margin-top:6px;position:relative;min-height:188px"></div><span id="ak-chart-note" class="ak-sr" aria-live="polite"></span>' +
       storyHtml(v) +
       (n ? sh("Analyse aus " + n + " Modulen", "") .replace("</h2>", "</h2>" + (note ? "<span>" + esc(note) + "</span>" : "")) + '<div class="k-px" id="ak-mods" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">' + modulesHtml(v) + "</div>" : "") +
       (d ? '<div class="k-px k-mt8"><button type="button" class="k-tile k-tap k-fl k-g10" data-ak-sheet="discover" aria-haspopup="dialog" style="padding:12px 14px;text-align:left"><div class="k-hud" style="width:30px;height:30px;border-radius:9px">' + D.icon("discover", 17) + '</div><div class="k-f1"><b class="k-sm">Discover</b><div class="k-xs k-mut" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + (d.best ? "Platz " + d.best.rank + " · " + esc(titleCase(d.best.title)) : "Anlass, Kurs und Unternehmen im Überblick") + "</div></div>" + (d.rows ? '<span class="k-pill">' + d.rows + (d.rows === 1 ? " Reihe" : " Reihen") + "</span>" : "") + "</button></div>" : "") +
@@ -589,7 +589,7 @@
   }
   function storyLine() {
     var host = doc.getElementById("ak-story-line"), st = state;
-    if (host && st.daily && st.daily.length > 1) host.innerHTML = D.line(st.daily.map(function (p) { return p[1]; }), 220, 64, { sw: 2.2 });
+    if (host && st.daily && st.daily.length > 1) host.innerHTML = D.line(st.daily.map(function (p) { return p[1]; }), 220, 44, { sw: 2.2 });
   }
   function refreshModules() {
     var st = state, host = doc.getElementById("ak-mods");
@@ -597,7 +597,7 @@
   }
   function blank(title, text) {
     main.setAttribute("aria-busy", "false");
-    main.innerHTML = '<div class="k-px" style="padding-top:40px"><h1 style="font-size:28px">' + esc(title) + '</h1><p class="k-md k-mut k-mt8">' + esc(text) + '</p><a class="k-btn k-mt16 k-tap" href="/discover/#/suche">Aktie suchen</a></div>';
+    main.innerHTML = '<div class="k-px" style="padding-top:40px"><h1 style="font-size:22px">' + esc(title) + '</h1><p class="k-md k-mut k-mt8">' + esc(text) + '</p><a class="k-btn k-mt16 k-tap" href="/discover/#/suche">Aktie suchen</a></div>';
   }
   function hedgeOf(ticker) {
     return S.data.getJSON("/hedgefonds/data/stocks/index.json").then(function (ix) {
