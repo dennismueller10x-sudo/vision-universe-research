@@ -267,7 +267,7 @@ for (const [vpName, width, height] of VIEWPORTS) {
       if (k.cut || k.toolsOver > 1 || (k.profile && k.profile.r > k.vw) || (k.world && k.world.x < 0)) fail(where, 'Kopf läuft über oder Name abgeschnitten: ' + JSON.stringify(k));
       checks.push({ where, kopf: k, pass: !findings.some((f) => f.where === where) });
     } catch (e) { fail(where, 'Abbruch: ' + e.message.split('\n')[0]); }
-    // Die Wahl des Schemas gilt im ganzen Kontext: danach wieder ohne gespeicherte Wahl (Standard dunkel) fuer die folgenden Pruefungen.
+    // Die Wahl des Schemas gilt im ganzen Kontext: danach wieder ohne gespeicherte Wahl (Standard hell) fuer die folgenden Pruefungen.
     await page.evaluate(() => { try { localStorage.removeItem('vu-discover-theme-v1'); } catch {} }).catch(() => {});
   }
   // KI-Knopf: /ask/?fokus=1 setzt den Fokus auf die Eingabe.
@@ -313,7 +313,7 @@ for (const [vpName, width, height] of VIEWPORTS) {
     } catch (e) { fail(where, 'Abbruch: ' + e.message.split('\n')[0]); }
   }
   // Vision Universe KI (/ask/, frueher Atlas) nach App-Konzept 2 (Owner 16.11.2026; Vorlage Fenster „suche“ des Prototyps): Rahmen wie jede Seite (Kopf des
-  // Rahmens, kein eigener Kopf), dunkel als Standard (theme-color #08080a), genau eine h1, Eingabe mit mindestens 16 px Schrift
+  // Rahmens, kein eigener Kopf), hell als Standard (Owner 25.12.2026; theme-color #ffffff), genau eine h1, Eingabe mit mindestens 16 px Schrift
   // (kein Zoom beim Antippen), jede Tippfläche im Inhalt mindestens 44 px, „Daten & Hinweise“ öffnet das Fenster des Rahmens.
   {
     const where = `atlas /ask/ @${vpName}`;
@@ -331,7 +331,7 @@ for (const [vpName, width, height] of VIEWPORTS) {
           overflow: document.documentElement.scrollWidth - innerWidth };
       });
       if (a.h1 !== 1) fail(where, 'genau eine h1 erwartet, gefunden ' + a.h1);
-      if (a.theme !== '#08080a') fail(where, 'theme-color nicht dunkel: ' + a.theme);
+      if (a.theme !== '#ffffff') fail(where, 'theme-color nicht hell: ' + a.theme);
       if (a.own || !a.head) fail(where, 'Die KI-Seite trägt nicht den Kopf des Rahmens');
       if (!a.bar || a.font < 16) fail(where, 'Eingabe fehlt oder Schrift unter 16 px: ' + a.font);
       if (a.can !== 3 || a.often !== 3) fail(where, 'Start unvollständig („Was die KI kann“ ' + a.can + ', „Oft gefragt“ ' + a.often + ')');
@@ -623,7 +623,7 @@ for (const [vpName, width, height] of VIEWPORTS) {
         const dock = document.getElementById('vu-dock'), d = dock.shadowRoot.querySelector('nav').getBoundingClientRect();
         const top = document.elementFromPoint(innerWidth - 20, d.top + d.height / 2);
         const kiTile = root.querySelector('.tile[data-group=atlas]'), kiRow = kiTile && [...kiTile.parentElement.children], kiH = kiTile && kiTile.getBoundingClientRect().height;
-        return { groups: [...root.querySelectorAll('.tile b')].map((h) => h.textContent),
+        return { theme: document.documentElement.getAttribute('data-theme'), groups: [...root.querySelectorAll('.tile b')].map((h) => h.textContent),
           kiTile: kiTile && { kicker: kiTile.querySelector('.kicker')?.textContent, h: Math.round(kiH), others: kiRow.filter((n) => n !== kiTile).map((n) => Math.round(n.getBoundingClientRect().height)), cut: [...kiTile.querySelectorAll('b, small, .kicker')].some((n) => n.scrollWidth > n.clientWidth + 1 || n.getBoundingClientRect().right > kiTile.getBoundingClientRect().right + 1) }, links: root.querySelectorAll('.more-links a').length + root.querySelectorAll('.mine a').length,
           locked: document.documentElement.classList.contains('vu-menu-open') && getComputedStyle(document.documentElement).overflow === 'hidden',
           dockInert: dock.inert, dockCovered: top !== dock, scrollable: panel.scrollHeight <= panel.clientHeight || getComputedStyle(panel).overflowY === 'auto',
@@ -646,7 +646,17 @@ for (const [vpName, width, height] of VIEWPORTS) {
       if(m.legal<5||!m.note||m.settings!==4) fail(where,'Rechtliches oder Einstellungen fehlen im Menü: '+JSON.stringify({legal:m.legal,note:m.note,settings:m.settings}));
       // Bis 760 px ein Sheet von unten (Griff, runde Ecken, hoechstens 90 % hoch, volle Breite), darueber die Seitenleiste rechts.
       if(m.vw<=760?(m.panelTop<m.vh*0.1-1||m.radius!=='30px'||!m.grab||m.panelLeft>1||m.panelRight<m.vw-1):(m.panelTop>1||m.radius!=='0px'||m.grab||m.panelRight<m.vw-1||m.panelLeft<m.vw-441)) fail(where,'Menü hat nicht die Form für diese Breite: '+JSON.stringify({top:m.panelTop,left:m.panelLeft,right:m.panelRight,radius:m.radius,grab:m.grab,vw:m.vw,vh:m.vh}));
-      if(m.panelBg!=='rgb(21, 21, 22)') fail(where,'Menü trägt nicht den Bogen des Prototyps (#151516): '+m.panelBg);
+      /* Fläche des Menüs je Design (assets/site-navigation.js THEMES.*.panel): hell #fff (Standard seit Owner 25.12.2026; „im Hellen ist alles hell“,
+         Owner 16.11.2026), dunkel der Bogen des Prototyps #151516. Beide werden geprüft: der Standard wie geladen, Dunkel über die gespeicherte Wahl. */
+      const panelBg = () => page.evaluate(() => getComputedStyle(document.querySelector('vu-navigation').shadowRoot.querySelector('.panel')).backgroundColor);
+      if (m.theme !== 'light') fail(where, 'ohne gespeicherte Wahl nicht hell: ' + m.theme);
+      if (m.panelBg !== 'rgb(255, 255, 255)') fail(where, 'Menü ist im Hellen nicht weiß (THEMES.light.panel #fff): ' + m.panelBg);
+      await page.evaluate(() => window.VUTheme.set('dark'));
+      await page.waitForFunction(() => document.documentElement.getAttribute('data-theme') === 'dark' && document.querySelector('vu-navigation').getAttribute('theme') === 'dark', null, { timeout: 3000 }).catch(() => fail(where, 'gespeicherte Wahl Dunkel stellt nicht um'));
+      const darkBg = await panelBg(), darkStored = await page.evaluate(() => localStorage.getItem('vu-discover-theme-v1'));
+      if (darkBg !== 'rgb(21, 21, 22)' || darkStored !== 'dark') fail(where, 'Menü trägt im Dunklen nicht den Bogen des Prototyps (#151516): ' + darkBg + ', gespeichert ' + darkStored);
+      await page.evaluate(() => { window.VUTheme.set('light'); try { localStorage.removeItem('vu-discover-theme-v1'); } catch {} });
+      await page.waitForFunction(() => document.documentElement.getAttribute('data-theme') === 'light', null, { timeout: 3000 }).catch(() => fail(where, 'zurück auf Hell stellt nicht um'));
       if(m.icons.length!==14||m.icons.some(href=>!href.startsWith('/assets/product-icons.svg#'))) fail(where,'Original Produkticons fehlen');
       await menuOpen(page, where);
       const menuSmall = await smallTargets(page);
