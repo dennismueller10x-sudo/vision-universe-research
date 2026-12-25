@@ -32,13 +32,24 @@
   function isNum(v) { return typeof v === "number" && Number.isFinite(v); }
 
   // ------------------------------------------------------------ Primitive
+  /* Laufende Fenstersumme mit Neumaier-Ausgleich (25.12.2026). Eine einfache Summe (sum += neu; sum -= alt) behaelt den
+     Rundungsfehler der groessten Werte, die je im Fenster standen: bei TOPS (14 Reverse-Splits seit 2004, split-bereinigte
+     Altkurse in der Groessenordnung 1e17) lag die SMA 50 dauerhaft 2,99 unter dem wahren Wert und wurde negativ
+     (Lauf 51696396362, Vertrag technical-screener-contract RANGE distSma50). Der Ausgleich fuehrt die verlorenen Stellen
+     mit; fuer gewoehnliche Reihen aendert sich nur die letzte Binaerstelle. */
+  function windowSum() {
+    var s = 0, c = 0;
+    function add(v) { var t = s + v; c += Math.abs(s) >= Math.abs(v) ? (s - t) + v : (v - t) + s; s = t; }
+    return { add: add, value: function () { return s + c; } };
+  }
+
   function sma(values, period) {
-    var n = values.length, out = arr(n), sum = 0, count = 0;
+    var n = values.length, out = arr(n), sum = windowSum(), count = 0;
     for (var i = 0; i < n; i++) {
       var v = values[i];
-      if (isNum(v)) { sum += v; count++; }
-      if (i >= period) { var old = values[i - period]; if (isNum(old)) { sum -= old; count--; } }
-      if (i >= period - 1 && count === period) out[i] = sum / period;
+      if (isNum(v)) { sum.add(v); count++; }
+      if (i >= period) { var old = values[i - period]; if (isNum(old)) { sum.add(-old); count--; } }
+      if (i >= period - 1 && count === period) out[i] = sum.value() / period;
     }
     return out;
   }
@@ -174,13 +185,18 @@
 
   function rollingStd(values, w) {
     var n = values.length, out = arr(n);
-    var sum = 0, sq = 0, count = 0;
+    var sum = windowSum(), sq = windowSum(), count = 0;
     for (var i = 0; i < n; i++) {
       var v = values[i];
-      if (isNum(v)) { sum += v; sq += v * v; count++; }
-      if (i >= w) { var o = values[i - w]; if (isNum(o)) { sum -= o; sq -= o * o; count--; } }
+      if (isNum(v)) { sum.add(v); sq.add(v * v); count++; }
+      if (i >= w) { var o = values[i - w]; if (isNum(o)) { sum.add(-o); sq.add(-o * o); count--; } }
+      /* Quadrate alter Riesenwerte (1e34) sprengen auch den Ausgleich: alle w Schritte die Summen exakt aus dem Fenster neu. */
+      if (i >= w - 1 && i % w === 0) {
+        sum = windowSum(); sq = windowSum();
+        for (var j = i - w + 1; j <= i; j++) if (isNum(values[j])) { sum.add(values[j]); sq.add(values[j] * values[j]); }
+      }
       if (i >= w - 1 && count === w) {
-        var mean = sum / w, varc = Math.max(0, sq / w - mean * mean);
+        var mean = sum.value() / w, varc = Math.max(0, sq.value() / w - mean * mean);
         out[i] = Math.sqrt(varc);
       }
     }
