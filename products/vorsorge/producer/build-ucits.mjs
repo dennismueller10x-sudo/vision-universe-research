@@ -33,10 +33,28 @@ import { performance as perfOf } from "../../../scripts/vorsorge/lib/performance
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
 const require = createRequire(import.meta.url);
 const T = require(join(ROOT, "vorsorge/engines/ucits-taxonomy.js"));
+const PC = require(join(ROOT, "quant/engines/published-close.js"));
+const ID = require(join(ROOT, "core/identity.js"));
 const args = Object.fromEntries(process.argv.slice(2).reduce((a, x, i, all) => (x.startsWith("--") ? [...a, [x.slice(2), all[i + 1]]] : a), []));
 const J = (p) => JSON.parse(readFileSync(p, "utf8"));
 const r2 = (v) => (v == null || !Number.isFinite(v) ? null : Math.round(v * 100) / 100);
 export const SHARDS = 128;
+
+/** Kursveränderung in Prozent über die letzten 365 Tage einer split-bereinigten Tagesreihe (Kurs, ohne Dividenden).
+ *  null, wenn die Reihe ihren Vertrag nicht erfüllt, das Jahr nicht abdeckt (Anfang später als 10 Tage nach dem Stichtag)
+ *  oder im Jahr einen Tagessprung auf mehr als das Doppelte oder unter die Hälfte hat: das kann eine fehlende
+ *  Split-Bereinigung sein, die wir nicht nachprüfen können (gemessen 25.12.2026: 424 von 5.745 Reihen, u. a. MRNA). */
+export function kursJahr(series, today, pc) {
+  const last = pc.lastPoint(series, today); if (!last) return null;
+  const ab = new Date(Date.parse(last.date) - 365 * 864e5).toISOString().slice(0, 10);
+  const spaet = new Date(Date.parse(ab) + 10 * 864e5).toISOString().slice(0, 10);
+  const start = series.points.find((x) => Array.isArray(x) && x[0] >= ab);
+  if (!start || start[0] > spaet || !(start[1] > 0)) return null;
+  const jahr = series.points.filter((x) => Array.isArray(x) && x[0] >= start[0] && x[0] <= last.date);
+  for (let i = 1; i < jahr.length; i++) { const q = jahr[i][1] / jahr[i - 1][1]; if (!(q > 0.5 && q < 2)) return null; }
+  const r1 = Math.round((last.close / start[1] - 1) * 1e4) / 100;
+  return Number.isFinite(r1) ? { r1, von: start[0], bis: last.date } : null;
+}
 export const shardOf = (isin) => { let h = 0; for (const c of isin) h = (h * 31 + c.charCodeAt(0)) >>> 0; return String(h % SHARDS).padStart(3, "0"); };
 export const QUANT_MIN_COVER = 50;
 /** Ertragsverwendung aus dem Namen, wenn der Anbieter sie nicht liefert ("(Acc)", "Distributing", "1C", "1D"). */
@@ -331,6 +349,16 @@ async function main() {
     if (p.ticker && (!p.isin || p.isin.startsWith("US"))) { const t = String(p.ticker).split(/\s/)[0].toUpperCase(); if (usByTicker.has(t)) return t; }
     return null;
   };
+  /* Kursveränderung über ein Jahr je Aktie (ETF-Reel „Die Firmen dahinter“, 25.12.2026): aus der veröffentlichten
+     split-bereinigten Tagesreihe (discover-series); letzter Punkt über published-close.js (ADR-002). */
+  const heute = new Date().toISOString().slice(0, 10), kursBis = new Map();
+  const seriesDir = args.series || join(ROOT, "quant/data/market/discover-series");
+  const einJahr = (t) => {
+    let sid; try { sid = ID.securityIdForTicker(t); } catch { return null; }
+    const p = join(seriesDir, sid + ".json"); if (!existsSync(p)) return null;
+    let s; try { s = J(p); } catch { return null; }
+    return kursJahr(s, heute, PC);
+  };
   const firmen = new Map(); // ticker -> Aktie mit Kennzahlen
   function aktie(t, p) {
     if (firmen.has(t)) return firmen.get(t);
@@ -351,6 +379,8 @@ async function main() {
       f.s = normSektor(sf.sectorLabel || sf.sector) || f.s;
       const g = sf.geschaeftszahlen; if (g) { if (g.kgvStatus === "CALCULATED" && g.kgv) f.kgv = r2(g.kgv); f.dr = g.dividendenRendite != null ? r2(g.dividendenRendite * 100) : null; }
     }
+    const k1 = einJahr(t);
+    if (k1) { f.r1 = k1.r1; kursBis.set(k1.bis, (kursBis.get(k1.bis) || 0) + 1); }
     firmen.set(t, f);
     return f;
   }
@@ -593,7 +623,7 @@ async function main() {
   writeFileSync(join(out, "liste.json"), JSON.stringify({ ...meta, fields: FIELDS, rows: rows.map((r) => FIELDS.map((k) => r[k] ?? null)) }));
   writeFileSync(join(out, "start.json"), JSON.stringify(start));
   writeFileSync(join(out, "gruppen.json"), JSON.stringify({ schema: "vu-vorsorge-ucits-gruppen-1.0.0", index: idx, labels: T.LABELS }));
-  writeFileSync(join(out, "firmen.json"), JSON.stringify({ schema: "vu-vorsorge-ucits-firmen-1.0.0", faktoren: FACT, firmen: Object.fromEntries([...firmen].map(([t, f]) => [t, f])) }));
+  writeFileSync(join(out, "firmen.json"), JSON.stringify({ schema: "vu-vorsorge-ucits-firmen-1.0.0", faktoren: FACT, kurs1j: [...kursBis].sort((a, b) => b[1] - a[1])[0]?.[0] || null, firmen: Object.fromEntries([...firmen].map(([t, f]) => [t, f])) }));
   for (const [k, v] of Object.entries(detail)) writeFileSync(join(out, "d", k + ".json"), JSON.stringify(v));
   console.log(JSON.stringify(meta.anzahl), "Indexgruppen", idx.length, "Aktien", firmen.size);
 }

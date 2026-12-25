@@ -665,7 +665,7 @@
       '<div class="ew-hero__act"><a class="ew-btn" href="#/etfs/vergleich?i=' + esc(r.i) + '">Vergleichen</a><button type="button" class="ew-rnd" id="ew-merk" aria-pressed="' + merk + '" aria-label="Merken">' + (U ? U.glyph("heart", 18) : "♥") + '</button><a class="ew-rnd" href="#/etfs/mix?add=' + esc(r.i) + '" aria-label="Zu Mein Mix hinzufügen">+</a></div></div></section>';
     var kpis = '<div class="ew-stats ew-stats--4">' + stat(ter(r.t), "Kosten pro Jahr (TER)") + stat(isNum(r.s) ? r.s + " von 7" : "–", r.sEst ? (r.sEst === "klasse" ? "Risikoklasse (Schwesterklasse)" : "Risikoklasse (berechnet)") : "Risikoklasse") + stat(vol(r.v), "Fondsvolumen") + stat(isNum(r.hn) ? nf(r.hn) : "–", "Positionen") + '</div>';
     /* ETF-Reel (Owner 23.12.2026): gleicher Player wie bei Aktien, Szenen aus vorsorge/ui/etf-reel.js. */
-    var ER = globalThis.VUEtfReel, reel = ER && globalThis.VUReel ? ER.compose(r, d, sib, L.rows) : null;
+    var ER = globalThis.VUEtfReel, reel = ER && globalThis.VUReel ? ER.compose(r, d, sib, L.rows, F) : null;
     var html = hero + (reel ? ER.teaser(reel) : "") + glance(r, d, A, H, L) + variants(r, L) + cheaperAlt(r, L) + avdBlock(r) +
       '<details class="ew-more ew-more--pro"><summary>Ausführlich: Quant, alle Positionen, Länder, Kosten und Risiko im Detail</summary>' + kpis + quantBlock(r, A, F) + valBlock(A) + holdBlock(r, H, A, F) + mixBlock(A) + costBlock(r, d) + riskBlock(r, d) + tradeBlock(r) + '</details>';
     root.querySelector(".ew").innerHTML = html;

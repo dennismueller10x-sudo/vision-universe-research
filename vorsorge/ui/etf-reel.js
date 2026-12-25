@@ -20,7 +20,7 @@
   "use strict";
 
   var MON = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
-  var DUR = { cover: 6, weg: 12, jahre: 11, kosten: 10, risiko: 10, sparplan: 11, guess: 0, hundert: 11, welt: 12, list: 12, kgv: 9, finale: 0 };
+  var DUR = { cover: 6, weg: 12, jahre: 11, kosten: 10, risiko: 10, sparplan: 11, guess: 0, hundert: 11, firmen: 12, welt: 12, list: 12, kgv: 9, finale: 0 };
   var LAND_KURZ = { "Vereinigte Staaten": "USA", "Vereinigtes Königreich": "Großbritannien" };
 
   function isNum(v) { return typeof v === "number" && isFinite(v); }
@@ -82,7 +82,39 @@
    * r: Zeile aus liste.json (Felder ausgeschrieben), d: Detaildatei, sib: Detail der Bestandsquelle (hsrc), rows: alle Zeilen.
    * Liefert ein Reel fuer VUReel.open oder null, wenn zu wenig da ist.
    */
-  function compose(r, d, sib, rows) {
+  var FAKTOR = ["Qualität", "Wachstum", "Momentum", "Bewertung", "Profitabilität", "Analystenrevisionen", "Risiko"];
+
+  /**
+   * Die Firmen dahinter (25.12.2026): welche Aktien das letzte Jahr getragen haben, Anteil im ETF × Kursveränderung
+   * der Aktie über ein Jahr (firmen.json, Feld r1, in US-Dollar). Nur, wenn mindestens 30 % des Fonds und acht
+   * Positionen eine Jahresreihe haben. Dazu der Quant-Gesamtwert des ETF mit seiner stärksten Seite.
+   */
+  function firmenSzene(r, H, A, F) {
+    var FM = F && F.firmen; if (!H || !FM) return null;
+    var cov = 0, sum = 0, list = [];
+    H.forEach(function (h) {
+      var f = h[2] && FM[h[2]]; if (!f || !isNum(f.r1) || !isNum(h[1])) return;
+      var w = h[1] / 100, b = w * f.r1 / 100; cov += w; sum += b;
+      list.push({ name: firma(f.n || h[0]), w: w, r1: f.r1, b: b });
+    });
+    if (cov < 30 || list.length < 8) return null;
+    var plus = sum > 0, top = list.slice().sort(function (x, y) { return plus ? y.b - x.b : x.b - y.b; }).filter(function (x) { return plus ? x.b > 0 : x.b < 0; }).slice(0, 5);
+    if (top.length < 3) return null;
+    var fuenf = top.reduce(function (a, x) { return a + x.b; }, 0), anteil = fuenf / sum * 100;
+    var bremse = plus ? list.slice().sort(function (x, y) { return x.b - y.b; })[0] : null;
+    var title = !plus ? top.length + " Firmen haben das letzte Jahr am stärksten gebremst"
+      : anteil >= 100 ? top.length + " Firmen brachten mehr als das ganze Plus"
+      : anteil >= 25 ? (anteil >= 50 ? "Mehr als die Hälfte" : pct(anteil, 0)) + " des Plus kam von nur " + top.length + " Firmen"
+      : "Diese " + top.length + " Firmen haben am meisten beigetragen";
+    var quant = null, fx = A && A.fx;
+    if (isNum(r.q)) {
+      var st = -1; if (fx) fx.forEach(function (v, i) { if (i !== 6 && isNum(v) && (st < 0 || v > fx[st])) st = i; });
+      quant = { q: r.q, staerke: st >= 0 && fx[st] >= 55 ? FAKTOR[st] : null };
+    }
+    return { title: title, rows: top, sum: sum, cov: cov, plus: plus, bremse: bremse && bremse.b < 0 ? bremse : null, quant: quant, bis: F.kurs1j || null };
+  }
+
+  function compose(r, d, sib, rows, F) {
     if (!r) return null;
     d = d || {};
     var short = shortName(r.n), mid = [], S = function (kind, name, o) { o.kind = kind; o.name = name; o.dur = DUR[kind]; mid.push(o); };
@@ -126,6 +158,10 @@
       var t0 = tracks[0].rows[0];
       S("welt", "Die Welt im ETF", { tracks: tracks, title: t0.pct >= 50 ? "Mehr als die Hälfte steckt in " + t0.name : t0.name + " vorne mit " + pct(t0.pct, 0) });
     }
+
+    /* Die Firmen dahinter: Zugpferde des letzten Jahres und Quant-Wert */
+    var FS = aktien ? firmenSzene(r, H, d.h ? d : sib || d, F) : null;
+    if (FS) S("firmen", "Die Firmen dahinter", FS);
 
     /* Was der ETF kostet: 10.000 € gegen die Mitte derselben Anlageklasse */
     if (isNum(r.t) && r.t >= 0) {
@@ -222,6 +258,19 @@
         t.rows.map(function (m, i) {
           return '<div class="vr-a" style="--d:' + (0.25 + i * 0.15) + 's"><div class="vr-keep"><span>' + esc(m.name) + '</span><b class="vr-num">' + esc(pct(m.pct)) + '</b></div><div class="vr-meter"><i style="width:' + Math.max(3, Math.round(m.pct / max * 100)) + "%;animation-delay:" + (0.35 + i * 0.15) + 's"></i></div></div>';
         }).join("");
+    },
+    firmen: function (s) {
+      var max = Math.max.apply(null, s.rows.map(function (m) { return Math.abs(m.b); })) || 1, sg = function (v, d) { return (v >= 0 ? "+" : "−") + num(Math.abs(v), d); };
+      var bis = s.bis ? new Date(Date.parse(s.bis) - 365 * 864e5) : null;
+      return "<div" + a(0, "vr-kick") + ">Die Firmen dahinter</div>" +
+        '<p class="vr-a vr-big" style="--d:.1s;font-size:' + (s.title.length > 44 ? 26 : 29) + 'px">' + esc(s.title) + "</p>" +
+        '<p class="vr-a vr-sm" style="--d:.2s">Beitrag zur Wertentwicklung im letzten Jahr, in Prozentpunkten</p>' +
+        s.rows.map(function (m, i) {
+          return '<div class="vr-a" style="--d:' + (0.3 + i * 0.2) + 's"><div class="vr-keep"><span>' + esc(m.name) + ' <small class="er-r1">Aktie ' + esc(sg(m.r1, 0)) + ' %</small></span><b class="vr-num er-pkt">' + esc(sg(m.b, 2)) + ' <small>Pkt.</small></b></div><div class="vr-meter' + (m.b < 0 ? " is-neg" : "") + '"><i style="width:' + Math.max(3, Math.round(Math.abs(m.b) / max * 100)) + "%;animation-delay:" + (0.45 + i * 0.2) + 's"></i></div></div>';
+        }).join("") +
+        (s.bremse ? '<p class="vr-a vr-sm" style="--d:1.4s">Am stärksten gebremst hat ' + esc(s.bremse.name) + " (Aktie " + esc(sg(s.bremse.r1, 0)) + " %).</p>" : "") +
+        (s.quant ? '<div class="vr-a vr-tile" style="--d:1.6s"><div class="vr-row2"><b style="font-size:16px">Quant-Gesamtwert der Aktien</b><b class="vr-num er-pkt" style="font-size:26px">' + esc(num(s.quant.q, 0)) + ' <small>von 100</small></b></div>' + (s.quant.staerke ? '<p class="vr-sm" style="margin-top:4px">Stärkste Seite: ' + esc(s.quant.staerke) + ".</p>" : "") + "</div>" : "") +
+        '<p class="vr-xs">Beitrag in Prozentpunkten: Anteil im ETF mal Kursveränderung der Aktie' + (bis ? " seit " + esc(monat(bis.getTime())) : " über ein Jahr") + ", in US-Dollar, ohne Dividenden. Gemessen an " + esc(pct(s.cov, 0)) + " des Fonds (US-Aktien mit Kursreihe).</p>";
     },
     kgv: function (s) {
       var max = Math.max(s.kgv, s.median), row = function (label, v, me, d) {

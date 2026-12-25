@@ -70,3 +70,45 @@ test("ER-6 auch junge ETFs ohne Kursreihe bekommen ein Reel (Kosten, Risiko)", (
   assert.match(R.RENDER.risiko(reel.scenes[2]), /Klassen bis 5/);
   assert.equal(reel.scenes[3].quiz.optionen[reel.scenes[3].quiz.richtig], "70 €");
 });
+
+test("ER-F Die Firmen dahinter: Beitrag = Anteil × Kursveränderung, Quant-Wert, ohne Firmendaten keine Szene", async () => {
+  const H = [["Apple", 580, "AAPL"], ["Nvidia", 500, "NVDA"], ["Microsoft", 450, "MSFT"], ["Amazon", 300, "AMZN"], ["Broadcom", 250, "AVGO"],
+    ["Meta", 240, "META"], ["Alphabet", 230, "GOOGL"], ["Tesla", 200, "TSLA"], ["JPMorgan", 150, "JPM"]].concat(Array.from({ length: 40 }, (_, k) => ["F" + k, 52, "T" + k]));
+  const firmen = { AAPL: { n: "Apple", r1: 30 }, NVDA: { n: "NVIDIA", r1: -20 }, MSFT: { n: "Microsoft", r1: 10 }, AMZN: { n: "Amazon.com", r1: 40 },
+    AVGO: { n: "Broadcom", r1: 60 }, META: { n: "Meta", r1: 5 }, GOOGL: { n: "Alphabet", r1: 50 }, TSLA: { n: "Tesla", r1: 0 }, JPM: { n: "JPMorgan", r1: 20 } };
+  for (let k = 0; k < 40; k++) firmen["T" + k] = { n: "F" + k, r1: 2 };
+  const F = { kurs1j: "2026-12-24", firmen };
+  const rq = { ...r, q: 64.9 }, dq = { ...d, h: H, fx: [58, 61, 69, 49, 74, null, 77] };
+  const reel = ER.compose(rq, dq, null, rows, F);
+  const s = reel.scenes.find((x) => x.kind === "firmen");
+  assert.ok(s, "Szene fehlt");
+  assert.equal(s.rows[0].name, "Apple"); // 5,8 % × 30 % = 1,74 Punkte
+  assert.ok(Math.abs(s.rows[0].b - 1.74) < 1e-9);
+  assert.deepEqual(s.rows.map((x) => x.name), ["Apple", "Broadcom", "Amazon.com", "Alphabet", "Microsoft"]);
+  assert.equal(s.bremse.name, "Nvidia");
+  assert.equal(s.quant.staerke, "Profitabilität");
+  assert.ok(s.cov > 30);
+  const kinds = reel.scenes.map((x) => x.kind);
+  assert.ok(kinds.indexOf("firmen") > kinds.indexOf("welt") && kinds.indexOf("firmen") < kinds.indexOf("kosten"));
+  ER.register(R);
+  const html = R.RENDER.firmen(s, {});
+  assert.doesNotMatch(html, /undefined|NaN/);
+  assert.match(html, /in US-Dollar, ohne Dividenden/);
+  assert.match(html, /seit Dezember 2025/);
+  assert.equal(R.BANNED.test(html.replace(/<[^>]+>/g, " ")), false);
+  // ohne Firmendaten, zu wenig Abdeckung oder kein Aktien-ETF: keine Szene
+  assert.equal(ER.compose(rq, dq, null, rows).scenes.some((x) => x.kind === "firmen"), false);
+  assert.equal(ER.compose(rq, { ...dq, h: H.slice(0, 3) }, null, rows, F).scenes.some((x) => x.kind === "firmen"), false);
+  assert.equal(ER.compose({ ...rq, kl: "Anleihen" }, dq, null, rows, F).scenes.some((x) => x.kind === "firmen"), false);
+  // Kursveränderung im Erzeuger: ein Jahr, Tagessprung > Faktor 2 zählt nicht
+  const { kursJahr } = await import("../producer/build-ucits.mjs");
+  const PC = require("../../../quant/engines/published-close.js");
+  const pts = []; for (let t = Date.parse("2025-12-01"); t <= Date.parse("2026-12-24"); t += 864e5) pts.push([new Date(t).toISOString().slice(0, 10), 100 + (t - Date.parse("2025-12-01")) / 864e5 / 10]);
+  const ser = { schemaVersion: "discover-series-1.1.0", dataMode: "real", source: "tiingo", provider: "tiingo", status: "CALCULATED", priceSeriesType: "SPLIT_ADJUSTED", grain: "daily", publishBasis: "x", currency: "USD", asOf: "2026-12-24", points: pts };
+  const k = kursJahr(ser, "2026-12-25", PC);
+  assert.equal(k.von, "2025-12-24"); assert.equal(k.bis, "2026-12-24");
+  assert.ok(k.r1 > 35 && k.r1 < 36, String(k.r1)); // 102,3 -> 138,8
+  const sprung = { ...ser, points: pts.map((x, i) => (i > 300 ? [x[0], x[1] * 3] : x)) };
+  assert.equal(kursJahr(sprung, "2026-12-25", PC), null);
+  assert.equal(kursJahr({ ...ser, points: pts.slice(200) }, "2026-12-25", PC), null); // deckt das Jahr nicht ab
+});
