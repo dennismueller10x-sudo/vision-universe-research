@@ -39,7 +39,7 @@
       host.innerHTML = '<form class="vu-box vs-sliders" id="vs-fd-form" style="margin-top:14px">' + VS.slider("own", "Du zahlst ein", 1200, { unit: "€ / Jahr", min: 0, max: 3600, step: 60, fmt: nf }) + VS.slider("kids", "Kinder mit Kindergeld", 0, { unit: "", min: 0, max: 6, step: 1, fmt: nf }) + '</form>' +
         '<div class="vs-kv"><span class="vu-sm"><b>Jünger als ' + bonus.maxAgeExclusive + ', erster Vertrag</b></span>' + U.toggle(false, "", "young") + '</div>' +
         '<details class="vu-more" style="margin-top:0"><summary>Mehr Angaben</summary><div class="vu-more-body"><div class="vs-kv"><span class="vu-sm">Nur mittelbar zulageberechtigt (Ehegatte, § 79 Satz 2 EStG)</span>' + U.toggle(false, "", "spouse") + '</div>' +
-        VS.field("years", "Einzahljahre", Math.max(1, VS.state.plan.targetAge - VS.state.plan.age), { min: 1, max: 60, unit: "Jahre" }) + VS.field("ret", "Rendite vor Kosten", (VS.state.plan.returns.basis * 100).toFixed(1), { min: -20, max: 20, step: 0.5, unit: "% pro Jahr" }) + VS.field("cost", "Produktkosten", "0.50", { min: 0, max: 10, step: 0.05, unit: "% pro Jahr" }) + '</div></details>' +
+        VS.field("ky", "Kindergeld läuft noch (Annahme)", VS.state.plan.kidYears || Fd.DEFAULT_CHILD_YEARS, { min: 1, max: 25, step: 1, unit: "Jahre, bis zum 18. Geburtstag, mit Kindergeld längstens bis 25" }) + VS.field("years", "Einzahljahre", Math.max(1, VS.state.plan.targetAge - VS.state.plan.age), { min: 1, max: 60, unit: "Jahre" }) + VS.field("ret", "Rendite vor Kosten", (VS.state.plan.returns.basis * 100).toFixed(1), { min: -20, max: 20, step: 0.5, unit: "% pro Jahr" }) + VS.field("cost", "Produktkosten", "0.50", { min: 0, max: 10, step: 0.05, unit: "% pro Jahr" }) + '</div></details>' +
         '<div id="vs-fd-out"></div>' +
         VS.sect("Gut zu wissen") + '<div class="vu-box vs-kvbox">' + [["Auszahlung", "frühestens mit " + avd.payoutRules.earliestAge], ["Erlaubt", "UCITS-Fonds u. a., bis Risikoklasse " + avd.productRules.maxRiskClass], ["Kostendeckel Standarddepot", F.pct(avd.productRules.standardDepotCostCap, 0) + " pro Jahr"], ["Alte Riester-Verträge", "behalten altes Recht"]].map(function (x) {
           return '<div class="vs-kv"><span class="vu-sm"><b>' + esc(x[0]) + '</b></span><span class="vu-sm" style="text-align:right">' + esc(x[1]) + '</span></div>'; }).join("") + '</div>' +
@@ -59,23 +59,27 @@
         var young = host.querySelector('input[name="young"]').checked, spouse = host.querySelector('input[name="spouse"]').checked;
         var z = calc(own, kids, young, spouse), yearly = z.basicAllowance + z.childAllowance;
         var n = function (id, f, s) { return VS.readNum(host, id, f, s); }, years = Math.round(n("years", 32)), ret = n("ret", 5, 0.01), cost = n("cost", 0.5, 0.01);
-        var withF = M.futureValue({ start: z.careerStarterBonus || 0, monthly: (own + yearly) / 12, years: years, annualReturn: ret, annualCost: cost }).nominal;
+        var ky = Math.round(n("ky", Fd.DEFAULT_CHILD_YEARS)), sched = Fd.allowanceSchedule(avd, { ownContribution: own, children: Array.from({ length: kids }, function () { return { hasChildBenefit: true, years: ky }; }) }, years);
+        var withF = M.futureValueVarying({ start: z.careerStarterBonus || 0, monthly: own / 12, years: years, annualReturn: ret, annualCost: cost }, sched.perYear).nominal;
+        var who = spouse ? "den Beitrag deines Ehepartners" : "deinen Beitrag";
+        host.querySelector('label[for="own"] > span').textContent = spouse ? "Dein Ehepartner zahlt ein" : "Du zahlst ein";
         var without = M.futureValue({ monthly: own / 12, years: years, annualReturn: ret, annualCost: cost }).nominal;
         var t1 = Math.min(own, tiers[0].to) * tiers[0].rate, t2 = Math.max(0, Math.min(own, tiers[1].to) - tiers[0].to) * tiers[1].rate;
         var per = [cr.minimumAnnualOwnContribution, 360, 600, 1200, cr.maximumSubsidizedOwnContribution].map(function (b) { return [b, calc(b, 0, false, false).basicAllowance]; });
         var mx = per[per.length - 1][1] || 1;
         var head = root.querySelector("#vs-fd-head");
         if (head) head.innerHTML = VS.ring(z.eligible ? z.fundingRate * 100 : 0, 150, 14, '<span class="vsp-eb vsp-lc">Zulage pro Jahr</span><span class="vsp-num" style="font-size:30px">' + F.eur(yearly) + '</span>') +
-          '<p class="vsp-sm vsp-mut vsp-b7 vsp-mt8">' + (z.eligible ? "Das sind " + F.pct(z.fundingRate, 0) + " auf deinen Beitrag." : esc(z.reason)) + (z.careerStarterBonus ? " Dazu einmalig " + F.eur(z.careerStarterBonus) + " Bonus." : "") + '</p>';
+          '<p class="vsp-sm vsp-mut vsp-b7 vsp-mt8">' + (z.eligible ? "Das sind " + F.pct(z.fundingRate, 0) + " auf " + who + "." : esc(z.reason)) + (z.careerStarterBonus ? " Dazu einmalig " + F.eur(z.careerStarterBonus) + " Bonus." : "") + '</p>';
         host.querySelector("#vs-fd-out").innerHTML =
+          (spouse ? '<div class="vs-note" data-spouse style="margin-top:14px">Du bist nur über deinen Ehepartner zulageberechtigt: Für deine Zulage zählen seine geförderten Beiträge, nicht deine. Die Grundzulage beträgt höchstens ' + F.eur(avd.incomeRules.indirectSpouseMaximum) + '. In deinen eigenen Vertrag musst du trotzdem mindestens ' + F.eur(cr.minimumAnnualOwnContribution) + ' im Jahr einzahlen. Den Einsteigerbonus gibt es nur für unmittelbar Berechtigte. Einen Vermögensverlauf zeigen wir hier nicht, weil dein eigener Beitrag nicht abgefragt wird.</div>' : "") +
           VS.sect("So wird gerechnet") + '<div class="vu-box vs-kvbox">' +
           [["Auf die ersten " + F.eur(tiers[0].to), F.pct(tiers[0].rate, 0), z.eligible ? F.eur(spouse ? Math.min(t1, yearly) : t1) : "0 €"], ["Auf weitere bis " + F.eur(tiers[1].to), F.pct(tiers[1].rate, 0), z.eligible && !spouse ? F.eur(t2) : "–"],
-            ["Je Kind (auf bis " + F.eur(kid.contributionBase) + ")", F.pct(kid.rate, 0), kids ? F.eur(z.childAllowance) : "bis " + F.eur(kid.maximum)], ["Unter " + bonus.maxAgeExclusive + ", einmalig", "", F.eur(bonus.amount)]].map(function (x) {
+            ["Je Kind (auf bis " + F.eur(kid.contributionBase) + ")", F.pct(kid.rate, 0), kids ? F.eur(z.childAllowance) : "bis " + F.eur(kid.maximum)], ["Unter " + bonus.maxAgeExclusive + ", einmalig", "", spouse ? "–" : F.eur(bonus.amount)]].map(function (x) {
             return '<div class="vs-kv"><span class="vu-sm"><b>' + esc(x[0]) + '</b>' + (x[1] ? ' <span class="vu-mu">· ' + esc(x[1]) + '</span>' : "") + '</span><b class="num">' + esc(x[2]) + '</b></div>'; }).join("") + '</div>' +
-          VS.sect("Zulage je Beitrag") + '<div class="vs-wbars">' + per.map(function (x) { return VS.wbar(F.eur(x[0]) + " im Jahr", F.eur(x[1]), x[1] / mx * 100, x[0] === cr.minimumAnnualOwnContribution); }).join("") + '</div>' +
+          (spouse ? "" : VS.sect("Zulage je Beitrag") + '<div class="vs-wbars">' + per.map(function (x) { return VS.wbar(F.eur(x[0]) + " im Jahr", F.eur(x[1]), x[1] / mx * 100, x[0] === cr.minimumAnnualOwnContribution); }).join("") + '</div>' +
           VS.help("Schon " + F.eur(cr.minimumAnnualOwnContribution / 12) + " im Monat (" + F.eur(cr.minimumAnnualOwnContribution) + " im Jahr) reichen für die Zulage: Der Staat legt " + F.eur(per[0][1]) + " dazu. Darunter gibt es nichts.") +
           VS.sect("Nach " + years + " Jahren") + '<div class="vs-chipline">' + VS.bsp("Modellrechnung") + '</div>' + VS.wbar("Mit Zulagen", F.eurK(withF), 100, true) + VS.wbar("Ohne Zulagen", F.eurK(without), without / Math.max(1, withF) * 100) +
-          '<p class="vu-xs vu-mu" style="margin-top:6px">' + F.eur(own) + ' im Jahr, ' + F.pct(ret, 1) + ' vor Kosten, ' + F.pct(cost, 2) + ' Produktkosten, Regeln über die Laufzeit konstant. Steuern nicht modelliert, keine Steuerberatung.</p>';
+          '<p class="vu-xs vu-mu" style="margin-top:6px">' + F.eur(own) + ' im Jahr, ' + F.pct(ret, 1) + ' vor Kosten, ' + F.pct(cost, 2) + ' Produktkosten, Regeln über die Laufzeit konstant' + (kids ? ', Kinderzulage ' + Math.min(ky, years) + ' Jahre (Annahme, unter „Mehr Angaben“ änderbar)' : "") + '. Steuern nicht modelliert, keine Steuerberatung.</p>');
       }
       host.addEventListener("input", draw); host.addEventListener("change", draw); draw();
     }).catch(function (e) { root.querySelector("#vs-fd").innerHTML = VS.U.blank("Das Regelwerk ist nicht erreichbar: " + String(e.message || e)); });
@@ -125,9 +129,10 @@
 
   /* =============================================================== RIESTER */
   VS.views.riester = function () {
-    var root = VS.render('<section class="vs-hero"><p class="vs-eyebrow">Riester-Analyse</p><h1>Behalten oder<br>neu ausrichten?</h1><p class="vs-lead">Zwei Szenarien mit deinen Vertragsdaten. Wir geben keine Wechsel-Empfehlung – wir zeigen, wovon die Antwort abhängt.</p></section><section class="vs-section" id="vs-ri"><div class="vs-loading">…</div></section>');
+    var root = VS.render('<section class="vs-hero"><p class="vs-eyebrow">Riester-Analyse</p><h1>Behalten oder<br>neu ausrichten?</h1><p class="vs-lead">Drei Szenarien mit deinen Vertragsdaten. Wir geben keine Wechsel-Empfehlung – wir zeigen, wovon die Antwort abhängt.</p></section><section class="vs-section" id="vs-ri"><div class="vs-loading">…</div></section>');
     VS.rules().then(function (rules) {
-      var ri = rules.filter(function (r) { return r.ruleId === "DE-RIESTER"; })[0];
+      var ri = rules.filter(function (r) { return r.ruleId === "DE-RIESTER"; })[0], day = new Date().toISOString().slice(0, 10);
+      var avd = Fd.selectRule(rules, "DE-ALTERSVORSORGEDEPOT", day < "2027-01-01" ? "2027-01-01" : day);
       var host = root.querySelector("#vs-ri");
       host.innerHTML = '<div class="vs-grid side"><form class="vs-card app" id="vs-ri-form"><p class="vs-label">Dein Vertrag (aus der jährlichen Standmitteilung)</p><div class="vs-form" style="margin-top:12px">' +
         VS.field("value", "Vertragswert heute", 15000, { min: 0, max: 10000000, unit: "€" }) + VS.field("own", "Eigenbeitrag", 100, { min: 0, max: 100000, unit: "€ / Monat" }) +
@@ -135,22 +140,28 @@
         VS.field("kr", "Rendite Fonds/Vertrag", "2.0", { min: -20, max: 20, step: 0.5, unit: "% p.a. vor Kosten" }) + VS.field("kc", "Kosten Vertrag", "1.50", { min: 0, max: 10, step: 0.05, unit: "% p.a. Effektivkosten" }) +
         VS.field("nr", "Rendite Neuausrichtung", (VS.state.plan.returns.basis * 100).toFixed(1), { min: -20, max: 20, step: 0.5, unit: "% p.a. vor Kosten" }) + VS.field("nc", "Kosten Neuausrichtung", "0.50", { min: 0, max: 10, step: 0.05, unit: "% p.a." }) +
         VS.field("sw", "Wechselkosten", 300, { min: 0, max: 100000, unit: "€ einmalig" }) + VS.field("income", "Einkommen Vorjahr (brutto)", 40000, { min: 0, max: 10000000, unit: "€ – für Mindestbeitrag" }) +
-        VS.field("kids", "Kinder ab Jg. 2008", 0, { min: 0, max: 10, unit: "Anzahl" }) + '</div></form><div id="vs-ri-out"></div></div>' +
+        VS.field("kids", "Kinder ab Jg. 2008", 0, { min: 0, max: 10, step: 1, unit: "Anzahl mit Kindergeld" }) + VS.field("kids0", "Kinder vor Jg. 2008", 0, { min: 0, max: 10, step: 1, unit: "Anzahl, noch mit Kindergeld" }) +
+        VS.field("ky", "Kindergeld läuft noch (Annahme)", Fd.DEFAULT_CHILD_YEARS, { min: 1, max: 25, step: 1, unit: "Jahre" }) + '</div></form><div id="vs-ri-out"></div></div>' +
         '<div class="vs-note" style="margin-top:14px"><b>Übergang ab 2027:</b> ' + esc(ri.validUntilNote) + '</div><div style="margin-top:14px">' + ruleBox(ri) + '</div>';
       var form = host.querySelector("#vs-ri-form");
       function draw() {
         var n = function (id, f, s) { return VS.readNum(form, id, f, s); };
-        var kids = []; for (var i = 0; i < Math.round(n("kids", 0)); i++) kids.push({ bornYear: 2012 });
-        var z = Fd.riester(ri, { ownContribution: n("own", 0) * 12, previousYearIncome: n("income", 0), children: kids });
-        var c = V.Monitor.riesterComparison({ contractValue: n("value", 0), ownMonthly: n("own", 0), allowanceYearly: z.basicAllowance + z.childAllowance, years: n("years", 20),
-          keepReturn: n("kr", 2, 0.01), keepCost: n("kc", 1.5, 0.01), newReturn: n("nr", 5, 0.01), newCost: n("nc", 0.5, 0.01), newAllowanceYearly: z.basicAllowance + z.childAllowance,
+        var sw = Fd.riesterSwitch(ri, avd, { ownContribution: n("own", 0) * 12, previousYearIncome: n("income", 0), childCount: n("kids", 0), olderChildCount: n("kids0", 0), childYears: Math.round(n("ky", Fd.DEFAULT_CHILD_YEARS)), referenceYear: Math.max(2027, new Date().getFullYear()), years: Math.round(n("years", 20)) }), z = sw.keep;
+        var c = V.Monitor.riesterComparison({ contractValue: n("value", 0), ownMonthly: n("own", 0), allowanceYearly: sw.keepPerYear, years: Math.round(n("years", 20)),
+          keepReturn: n("kr", 2, 0.01), keepCost: n("kc", 1.5, 0.01), newReturn: n("nr", 5, 0.01), newCost: n("nc", 0.5, 0.01), newAllowanceYearly: sw.realignPerYear,
           switchCost: n("sw", 0), guaranteedValue: n("guar", 0) }, M);
-        host.querySelector("#vs-ri-out").innerHTML = '<div class="vs-card"><div class="vs-grid g2">' + [c.keep, c.realign].map(function (s, i) {
+        host.querySelector("#vs-ri-out").innerHTML = '<div class="vs-card"><div class="vs-grid g3">' + [c.keep, c.keepNewLaw, c.realign].map(function (s, i) {
           return '<div class="vs-card ' + (i ? "soft" : "app") + '"><p class="vs-label">' + esc(s.label) + '</p><p class="vs-kpi">' + F.eurK(s.endValue) + '</p><p class="vs-fine">eingezahlt inkl. Zulagen ' + F.eurK(s.invested) + (s.guaranteeFloor ? " · Garantie " + F.eurK(s.guaranteeFloor) : "") + '</p></div>';
-        }).join("") + '</div><div class="vs-row" style="margin-top:12px"><span>Unterschied (Neuausrichtung − Behalten)</span><span class="num ' + F.cls(c.difference) + '">' + F.spct(c.difference / Math.max(1, c.keep.endValue)) + ' · ' + F.eur(c.difference) + '</span></div>' +
-          '<div class="vs-row"><span>Zulagen pro Jahr (aktuelle Regel)</span><span class="num">' + F.eur(z.basicAllowance + z.childAllowance) + '</span></div>' +
-          (z.reducedBecause ? '<div class="vs-warnbox" style="margin-top:10px">' + esc(z.reducedBecause) + '</div>' : "") +
+        }).join("") + '</div><div class="vs-row" style="margin-top:12px"><span>Davon durch die neue Förderung (auch ohne Vertragswechsel)</span><span class="num ' + F.cls(c.lawDifference) + '" style="white-space:nowrap;flex:none">' + F.eur(c.lawDifference) + '</span></div>' +
+          '<div class="vs-row"><span>Davon durch Rendite, Kosten und Wechselkosten des neuen Vertrags</span><span class="num ' + F.cls(c.contractDifference) + '" style="white-space:nowrap;flex:none">' + F.eur(c.contractDifference) + '</span></div>' +
+          '<div class="vs-row"><span>Unterschied insgesamt (Neuausrichtung − Behalten)</span><span class="num ' + F.cls(c.difference) + '">' + F.spct(c.difference / Math.max(1, c.keep.endValue)) + ' · ' + F.eur(c.difference) + '</span></div>' +
+          '<div class="vs-row"><span>Zulagen pro Jahr, Behalten (Recht bis 2026)</span><span class="num">' + F.eur(sw.keepYearly) + '</span></div>' +
+          '<div class="vs-row"><span>Zulagen pro Jahr, neue Förderung (Recht ab 2027)</span><span class="num">' + F.eur(sw.realignYearly) + '</span></div>' +
+          (sw.realign.eligible ? "" : '<div class="vs-warnbox" style="margin-top:10px">Neue Förderung: ' + esc(sw.realign.reason) + '</div>') +
+          (Fd.contractSplit(avd, n("own", 0)).outside > 0 ? '<div class="vs-warnbox" style="margin-top:10px">Je Vertrag passen höchstens ' + F.eur(Fd.contractSplit(avd, 0).maxMonthly) + ' im Monat ins geförderte Depot. Was darüber liegt, wäre ein freies Depot ohne Zulage.</div>' : "") +
+          (z.reducedBecause ? '<div class="vs-warnbox" style="margin-top:10px">Behalten: ' + esc(z.reducedBecause) + '</div>' : "") +
           (c.breakEvenNote ? '<div class="vs-note" style="margin-top:10px">' + esc(c.breakEvenNote) + '</div>' : "") +
+          '<p class="vs-fine" style="margin-top:10px">Neue Förderung ohne Vertragswechsel: Du kannst deinem Anbieter unwiderruflich erklären, dass für alle deine Bestandsverträge das neue Recht gilt (§ 52 Abs. 50a Satz 4 EStG).' + (n("kids", 0) + n("kids0", 0) > 0 ? ' Kinderzulage in allen drei Rechnungen nur, solange Kindergeld läuft: ' + Math.round(n("ky", 10)) + ' Jahre angenommen, vor 2008 geborene Kinder längstens bis zum 25. Geburtstag.' : "") + '</p>' +
           '<h3 style="margin-top:16px">Worauf es ankommt</h3>' + c.caveats.map(function (t) { return '<div class="vs-row"><span>• ' + esc(t) + '</span></div>'; }).join("") + '</div>';
       }
       form.addEventListener("input", draw); form.addEventListener("submit", function (e) { e.preventDefault(); }); draw();

@@ -103,7 +103,7 @@
       '<h1 class="vsp-lage vs-nh-h">im Monat für deinen Wunsch</h1>' +
       '<span class="vs-nh-bars">' + bar("Nötig", req, true) + bar("Du sparst", cur, false) + '</span>' +
       '<span class="vsp-sm vsp-b7 vs-nh-s">' + (ok ? "Deine Sparrate reicht, " + eurN(cur - req) + " Puffer im Monat." : "Es fehlen " + eurN(req - cur) + " im Monat.") + '</span>' +
-      (own && own.monthly === null ? '<span class="vs-nh-z"><b>Ins Altersvorsorgedepot passen höchstens ' + eurN(own.maxMonthly) + ' im Monat</b><span>Den Rest musst du außerhalb sparen, ohne Zulage</span></span>' :
+      (own && own.monthly === null ? '<span class="vs-nh-z"><b>Ins Altersvorsorgedepot passen höchstens ' + eurN(own.maxMonthly) + ' im Monat je Vertrag</b><span>Den Rest musst du außerhalb sparen, ohne Zulage</span></span>' :
         own && own.monthly < req ? '<span class="vs-nh-z"><b>Im Altersvorsorgedepot: ' + eurN(own.monthly) + ' Eigenanteil</b><span>den Rest legt der Staat als Zulage dazu</span></span>' : "") +
       foot;
   };
@@ -220,8 +220,8 @@
     }
     function draw() { drawZulage(root.querySelector("#vs-plan-zl")); drawPlan(root.querySelector("#vs-plan-out")); drawGap(root.querySelector("#vs-gap-out")); }
     root.querySelector("#vs-plan-zl").addEventListener("click", function (ev) {
-      var k = ev.target.closest && ev.target.closest("[data-kids]"); if (!k) return;
-      VS.state.plan.kids = Number(k.getAttribute("data-kids")); VS.save(); drawZulage(root.querySelector("#vs-plan-zl"));
+      var k = ev.target.closest && ev.target.closest("[data-kids],[data-ky]"); if (!k) return;
+      if (k.hasAttribute("data-ky")) VS.state.plan.kidYears = Number(k.getAttribute("data-ky")); else VS.state.plan.kids = Number(k.getAttribute("data-kids")); VS.save(); drawZulage(root.querySelector("#vs-plan-zl"));
     });
     form.addEventListener("input", function () { if (!started) { VS.analytics.track("planner_start", {}); started = true; } read(); draw(); });
     var take = root.querySelector("#vs-take-sp");
@@ -273,9 +273,10 @@
     if (zlRule === false) { el.innerHTML = ""; return; }
     var pl = VS.state.plan, p = VS.currentPlan(), base = p.scenarios[1], kids = Math.max(0, Math.min(3, pl.kids || 0));
     var calc = function (m) { return Fd.altersvorsorgedepot(zlRule, { ownContribution: m * 12, children: Array.from({ length: kids }, function () { return { hasChildBenefit: true }; }) }); };
+    var ky = pl.kidYears || Fd.DEFAULT_CHILD_YEARS, split = Fd.contractSplit(zlRule, pl.monthly);
     var z = calc(pl.monthly), cr = zlRule.contributionRules || {}, capM = cr.maximumSubsidizedOwnContribution ? cr.maximumSubsidizedOwnContribution / 12 : null;
-    var fvR = function (mo) { return M.inflationAdjustedValue(M.futureValue({ start: 0, lumpSum: 0, monthly: mo, years: p.years, annualReturn: base.annualReturn, annualCost: pl.cost }).nominal, p.years, pl.inflation); };
-    var extra = z.total > 0 ? fvR(z.total / 12) : 0;
+    var sched = Fd.allowanceSchedule(zlRule, { ownContribution: pl.monthly * 12, children: Array.from({ length: kids }, function () { return { hasChildBenefit: true, years: ky }; }) }, p.years);
+    var extra = M.inflationAdjustedValue(M.futureValueVarying({ years: p.years, annualReturn: base.annualReturn, annualCost: pl.cost }, sched.perYear).nominal, p.years, pl.inflation);
     var steps = [25, 50, 100, 150, 200, 300].filter(function (m) { return m !== pl.monthly; }).concat([pl.monthly]).sort(function (a, b) { return a - b; });
     var row = function (m) { var x = calc(m), on = m === pl.monthly;
       return '<div class="vs-zl-r' + (on ? " is-on" : "") + '"><span>' + F.eur(m) + ' im Monat</span><span class="num">' + (x.eligible ? F.eur(x.total) : "–") + '</span><span class="num vsp-mut">' + (x.eligible ? "+" + F.pct(x.fundingRate, 0) : "zu wenig") + '</span></div>'; };
@@ -287,9 +288,11 @@
         '<div class="vs-zl-kv"><span>Mehr Vermögen mit ' + p.input.targetAge + '</span><b class="num">+' + F.eurK(extra) + '</b></div>'
         : '<p class="vsp-sm vsp-mut">' + esc(z.reason || "Keine Zulage.") + '</p>') +
       '<div class="vs-zl-kids"><span class="vsp-xs vsp-mut vsp-b7">Kinder mit Kindergeld</span><span class="vs-zl-seg">' + [0, 1, 2, 3].map(function (k) { return '<button type="button" data-kids="' + k + '"' + (k === kids ? ' class="is-on" aria-pressed="true"' : ' aria-pressed="false"') + '>' + (k === 3 ? "3+" : k) + '</button>'; }).join("") + '</span></div>' +
+      (kids ? '<div class="vs-zl-kids"><span class="vsp-xs vsp-mut vsp-b7">Kindergeld läuft noch (Annahme)</span><span class="vs-zl-seg"><button type="button" data-ky="' + Math.max(1, ky - 1) + '" aria-label="Ein Jahr weniger">−</button><span class="vs-zl-yr">' + ky + (ky === 1 ? " Jahr" : " Jahre") + '</span><button type="button" data-ky="' + Math.min(25, ky + 1) + '" aria-label="Ein Jahr mehr">+</button></span></div>' : "") +
+      (split.outside > 0 ? '<p class="vsp-sm vsp-b7" data-split>Je Vertrag passen höchstens ' + F.eur(split.maxMonthly) + ' im Monat (' + F.eur(split.maxMonthly * 12) + ' im Jahr) ins Altersvorsorgedepot. ' + F.eur(split.outside) + ' von deinen ' + F.eur(pl.monthly) + ' liegen daneben im freien Depot, ohne Zulage.</p>' : "") +
       '<div class="vsp-xs vsp-mut vsp-b7 vsp-mt8">So ändert sich die Zulage mit der Sparrate</div><div class="vs-zl-tbl">' + steps.map(row).join("") + '</div>' +
       '<p class="vsp-xs vsp-mut vsp-mt8">Altersvorsorgedepot ab 2027. ' + (capM ? 'Gefördert wird der Eigenbeitrag bis ' + F.eur(capM) + ' im Monat; darüber steigt die Zulage nicht. ' : "") +
-      'Mehr Vermögen: Zulage jedes Jahr mit angelegt, ' + F.pct(base.annualReturn, 0) + ' pro Jahr, heutige Kaufkraft. Beispielrechnung, ohne Steuern.</p></div>';
+      'Mehr Vermögen: Zulage jedes Jahr mit angelegt' + (kids ? ', Kinderzulage nur solange Kindergeld läuft (' + ky + (ky === 1 ? ' Jahr' : ' Jahre') + ' angenommen)' : '') + ', ' + F.pct(base.annualReturn, 0) + ' pro Jahr, heutige Kaufkraft. Beispielrechnung, ohne Steuern.</p></div>';
   }
 
   function drawPlan(out) {

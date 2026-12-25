@@ -134,23 +134,26 @@
   }
 
   /**
-   * Riester-Analyse: BEHALTEN vs. NEUAUSRICHTUNG als zwei Szenarien.
+   * Riester-Analyse: BEHALTEN, VERTRAG BEHALTEN MIT NEUER FOERDERUNG (§ 52 Abs. 50a Satz 4 EStG) und NEUAUSRICHTUNG.
+   * allowanceYearly / newAllowanceYearly: Zahl oder Liste je Jahr.
    * Keine Empfehlung - nur die Rechnung mit den eingegebenen Annahmen.
    */
   function riesterComparison(input, M) {
     input = input || {};
     var years = Math.max(0, Number(input.years) || 0);
-    var keep = M.futureValue({ start: input.contractValue, monthly: (Number(input.ownMonthly) || 0) + (Number(input.allowanceYearly) || 0) / 12,
-      years: years, annualReturn: input.keepReturn, annualCost: input.keepCost });
+    var list = function (x) { return Array.isArray(x) ? x : Array.from({ length: Math.round(years) }, function () { return Number(x) || 0; }); };
+    var run = function (start, allow, ret, cost) { return M.futureValueVarying({ start: start, monthly: input.ownMonthly, years: years, annualReturn: ret, annualCost: cost }, list(allow)); };
+    var keep = run(input.contractValue, input.allowanceYearly, input.keepReturn, input.keepCost);
+    var law = run(input.contractValue, input.newAllowanceYearly, input.keepReturn, input.keepCost);
     var switchStart = Math.max(0, (Number(input.contractValue) || 0) - (Number(input.switchCost) || 0));
-    var sw = M.futureValue({ start: switchStart, monthly: (Number(input.ownMonthly) || 0) + (Number(input.newAllowanceYearly) || 0) / 12,
-      years: years, annualReturn: input.newReturn, annualCost: input.newCost });
+    var sw = run(switchStart, input.newAllowanceYearly, input.newReturn, input.newCost);
     var guarantee = Number(input.guaranteedValue) || 0;
     return {
       version: VERSION,
       keep: { label: "Behalten", endValue: keep.nominal, invested: keep.invested, guaranteeFloor: guarantee || null },
+      keepNewLaw: { label: "Vertrag behalten, neue Förderung", endValue: law.nominal, invested: law.invested, guaranteeFloor: guarantee || null },
       realign: { label: "Wechsel / Neuausrichtung", endValue: sw.nominal, invested: sw.invested, startAfterCosts: switchStart, guaranteeFloor: null },
-      difference: sw.nominal - keep.nominal,
+      difference: sw.nominal - keep.nominal, lawDifference: law.nominal - keep.nominal, contractDifference: sw.nominal - law.nominal,
       breakEvenNote: guarantee > 0 ? "Der Bestandsvertrag garantiert " + Math.round(guarantee).toLocaleString("de-DE") + " € zum Rentenbeginn. Die Neuausrichtung hat keine solche Garantie." : null,
       caveats: ["Förderung kann bei einem Wechsel anders ausfallen oder zurückgefordert werden (förderschädliche Verwendung prüfen).",
         "Abschluss- und Vertriebskosten eines neuen Vertrags sind in den Wechselkosten anzugeben.",

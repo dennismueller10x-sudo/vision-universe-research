@@ -15,7 +15,7 @@
 
   function wiz() {
     var w = VS.state.rechner || {};
-    return (VS.state.rechner = { birthYear: w.birthYear || null, band: w.band || null, kids: Array.isArray(w.kids) ? w.kids : null, monthly: w.monthly || 150, confirmed: !!w.confirmed });
+    return (VS.state.rechner = { birthYear: w.birthYear || null, band: w.band || null, kids: Array.isArray(w.kids) ? w.kids : null, kidsKg: Array.isArray(w.kidsKg) ? w.kidsKg : [], monthly: w.monthly || 150, confirmed: !!w.confirmed });
   }
   var loaded = null;
   function load() {
@@ -30,7 +30,7 @@
   }
   function calc(d) {
     var w = wiz();
-    return R.calculate({ birthYear: w.birthYear, band: w.band, children: (w.kids || []).map(function (y) { return { birthYear: y }; }), monthly: w.monthly },
+    return R.calculate({ birthYear: w.birthYear, band: w.band, children: (w.kids || []).map(function (y, i) { return { birthYear: y, childBenefit: typeof w.kidsKg[i] === "boolean" ? w.kidsKg[i] : undefined }; }), monthly: w.monthly },
       { rules: d.rules, assumptions: d.assumptions, plan: VS.state.plan, referenceYear: REF_YEAR, targetAge: VS.state.plan.targetAge });
   }
 
@@ -101,7 +101,7 @@
       function set(count) {
         count = Math.max(0, Math.min(10, count));
         var kids = (wiz().kids || []).slice(0, count); while (kids.length < count) kids.push(null);
-        wiz().kids = kids; VS.save(); VS.analytics.track("rechner_step", { step: "kinder" });
+        wiz().kids = kids; wiz().kidsKg = wiz().kidsKg.slice(0, count); VS.save(); VS.analytics.track("rechner_step", { step: "kinder" });
         go(count ? "kinder/1" : "sparen");
       }
       root.querySelector(".vgr-opts").addEventListener("click", function (e) {
@@ -164,15 +164,15 @@
           '<p class="vgr-mid">' + F.eur(c.allowance) + '</p><p class="vgr-cap">Förderung' + (c.careerStarterBonus ? ' <span class="vs-fine">(zzgl. ' + F.eur(c.careerStarterBonus) + ' Berufseinsteigerbonus einmalig)</span>' : "") + '</p>' +
           '<p class="vgr-mid">' + (c.taxBenefit === null ? "–" : F.eur(c.taxBenefit)) + '</p><p class="vgr-cap">Möglicher Steuervorteil</p>' +
           (c.taxBenefit === 0 ? '<p class="vs-fine">Bei deinem Steuersatz ist die Zulage günstiger als der Steuerabzug – dann bleibt es bei der Zulage (Günstigerprüfung).</p>' : "") +
-          (kidsInfo ? '<p class="vs-fine">' + kidsInfo + (kidsInfo === 1 ? " Kind" : " Kinder") + " ohne Kindergeldanspruch am 1.1." + REF_YEAR + " (volljährig) " + (kidsInfo === 1 ? "bekommt" : "bekommen") + " keine Kinderzulage.</p>" : "") +
+          (kidsInfo ? '<p class="vs-fine">' + kidsInfo + (kidsInfo === 1 ? " Kind" : " Kinder") + " ohne Kindergeld in " + REF_YEAR + " " + (kidsInfo === 1 ? "bekommt" : "bekommen") + " keine Kinderzulage.</p>" : "") +
           '<div class="vgr-card"><p class="vs-label">Bei ' + F.eur(c.monthly) + ' im Monat bis ' + c.targetAge + '</p><p class="vgr-big">' + F.eur(c.wealth) + '</p>' +
           '<p class="vs-sub">Beispielspanne von ' + F.eur(c.wealthRange[0]) + ' bis ' + F.eur(c.wealthRange[1]) + ' · in heutiger Kaufkraft ca. ' + F.eur(c.scenarios[1].real) + '</p>' +
-          '<p class="vs-fine">Eingezahlt: ' + F.eur(c.monthly * 12 * c.years) + ' von dir, ' + F.eur(c.allowance * c.years) + ' Zulagen (konstant gerechnet). Der Steuervorteil ist nicht angelegt.</p></div>' +
+          '<p class="vs-fine">Eingezahlt: ' + F.eur(c.monthly * 12 * c.years) + ' von dir, ' + F.eur(c.allowanceTotal) + ' Zulagen über die Laufzeit.' + (c.childAllowance ? ' Kinderzulage gerechnet bis einschließlich ' + (REF_YEAR - 1 + Math.min(c.years, Math.max.apply(null, c.children.map(function (k) { return k.years; })))) + ': je Kind bis zum Jahr des 18. Geburtstags, mit weiterem Kindergeld längstens bis zum 25.' : '') + ' Der Steuervorteil ist nicht angelegt.</p></div>' +
           '<div class="vgr-actions"><button type="button" class="vs-pill primary vgr-go" id="vgr-save">In meinen Plan übernehmen</button><a class="vs-pill" href="#/rechner/sparen">Sparrate ändern</a></div>' +
           '<div class="vgr-links"><a href="#/foerderung">Förderregeln & Quellen</a><a href="#/kosten">Kosten vergleichen</a><a href="#/anbieter">Anbieter vergleichen</a><a href="#/rechner">Neu berechnen</a></div>' +
           '<p class="vs-fine vgr-fine">Steuervorteil: Näherung mit ' + F.pct(c.tax ? c.tax.rate : 0, 0) + ' Grenzsteuersatz für deine Einkommensspanne (Annahme, keine Steuerberatung; Günstigerprüfung und nachgelagerte Besteuerung nicht modelliert). Regelstand: ' + esc(c.rule.ruleId) + ' ' + esc(c.rule.ruleVersion) + '.</p>' + useDisclaimer();
         root.querySelector("#vgr-save").addEventListener("click", function (ev) {
-          var pl = VS.state.plan; pl.age = c.age; pl.monthly = c.monthly; pl.kids = Math.min(3, c.children.filter(function (k) { return k.hasChildBenefit; }).length); VS.state.planDone = true; VS.save();
+          var pl = VS.state.plan; pl.age = c.age; pl.monthly = c.monthly; var kg = c.children.filter(function (k) { return k.hasChildBenefit; }); pl.kids = Math.min(3, kg.length); if (kg.length) pl.kidYears = Math.max(1, Math.round(kg.reduce(function (a, k) { return a + k.years; }, 0) / kg.length)); VS.state.planDone = true; VS.save();
           ev.currentTarget.textContent = "✓ Übernommen – Planer und Monitor rechnen damit"; VS.analytics.track("rechner_complete", { monthly: c.monthly });
         });
       }).catch(function (e) { root.querySelector(".vs-loading").outerHTML = VS.pending("Regelwerk nicht erreichbar", String(e.message || e)); });
@@ -182,13 +182,18 @@
   function kidYear(idx) {
     var w = wiz(), kids = w.kids, cur = kids[idx - 1];
     var root = shell("kinder", kids.length > 1 ? "Wann wurde dein " + idx + ". Kind geboren?" : "Wann wurde dein Kind geboren?",
-      '<form class="vgr-form" novalidate><input id="vgr-ky" class="vgr-input" type="text" inputmode="numeric" maxlength="4" placeholder="2015" value="' + esc(cur || "") + '" aria-label="Geburtsjahr des Kindes"><p class="vgr-err" id="vgr-err" role="alert" hidden></p><button class="vs-pill primary vgr-go" type="submit">Weiter →</button></form>');
+      '<form class="vgr-form" novalidate><input id="vgr-ky" class="vgr-input" type="text" inputmode="numeric" maxlength="4" placeholder="2015" value="' + esc(cur || "") + '" aria-label="Geburtsjahr des Kindes">' +
+      '<label class="vs-check" id="vgr-kg" hidden><input type="checkbox" id="vgr-kgc"' + (w.kidsKg[idx - 1] === true ? " checked" : "") + '> Für dieses Kind bekomme ich ' + REF_YEAR + ' noch Kindergeld (zum Beispiel Ausbildung oder Studium, längstens bis zum 25. Geburtstag)</label><p class="vgr-err" id="vgr-err" role="alert" hidden></p><button class="vs-pill primary vgr-go" type="submit">Weiter →</button></form>');
+    /* Volljährige Kinder: Kindergeld gibt es nur in bestimmten Fällen, deshalb fragen statt pauschal ausschließen. */
+    var adult = function () { var y = parseInt(root.querySelector("#vgr-ky").value, 10); return y >= 1990 && REF_YEAR - y > 18 && REF_YEAR - y <= 25; };
+    var toggle = function () { root.querySelector("#vgr-kg").hidden = !adult(); };
+    root.querySelector("#vgr-ky").addEventListener("input", toggle); toggle();
     root.querySelector("#vgr-ky").focus();
     root.querySelector("form").addEventListener("submit", function (e) {
       e.preventDefault();
       var y = parseInt(root.querySelector("#vgr-ky").value, 10), err = root.querySelector("#vgr-err");
       if (!(y >= 1990 && y <= THIS_YEAR)) { err.textContent = "Bitte gib ein Geburtsjahr zwischen 1990 und " + THIS_YEAR + " ein."; err.hidden = false; return; }
-      kids[idx - 1] = y; VS.save();
+      kids[idx - 1] = y; w.kidsKg[idx - 1] = adult() ? root.querySelector("#vgr-kgc").checked : null; VS.save();
       go(idx < kids.length ? "kinder/" + (idx + 1) : "sparen");
     });
   }
