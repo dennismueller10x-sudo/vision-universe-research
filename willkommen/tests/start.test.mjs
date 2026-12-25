@@ -20,6 +20,16 @@ test('vu-start-v1: lesen, schreiben, nur bekannte Werte', () => {
   assert.equal(S.read(ls).goal, null); assert.equal(S.read(ls).mode, null);
 });
 
+test('ohne Konto: gewählte Aktien kommen auf die Watchlist dieses Geräts, vorhandene bleiben', () => {
+  const K = 'vu-discover-watchlist-v1', ls = mem({[K]: JSON.stringify(['MSFT', 'KO'])});
+  S.watchLocal(['NVDA', 'KO', 'NVDA', '<x>'], ls);
+  assert.deepEqual(JSON.parse(ls.m[K]), ['NVDA', 'MSFT', 'KO']);
+  const leer = mem(); S.watchLocal([], leer); assert.equal(leer.m[K], undefined, 'nichts gewählt: nichts schreiben');
+  const kaputt = mem({[K]: '{'}); S.watchLocal(['SAP.DE'], kaputt); assert.deepEqual(JSON.parse(kaputt.m[K]), ['SAP.DE']);
+  assert.match(read('discover/app.js'), /WATCH_KEY='vu-discover-watchlist-v1'/, 'derselbe Schlüssel wie Discover');
+  assert.match(read('willkommen/start/start.js'), /if \(!signedIn\) \{ S\.watchLocal\(picked\); return go\(\); \}/);
+});
+
 test('„Wo stehst du?“ der Startseite wählt vor, das Konto geht vor dem Gerät', () => {
   const ls = mem({'vu-start-path': 'profi'});
   const r = S.read(ls);

@@ -29,6 +29,23 @@ test('Neuigkeiten: Konfiguration gueltig, Sortierung angeheftet und neueste zuer
   assert.equal(W.formatDate('2026-10-05'),'5. Oktober 2026');
 });
 
+test('Zurück-Taste schließt das oberste Fenster und verlässt die Seite nicht',()=>{
+  let stack=[null],b,leaving=false;
+  const hist={get state(){return stack.at(-1);},pushState(s){stack.push(s);},back(){stack.pop();b.back();}};
+  b=W.backStack(hist,()=>leaving);
+  const closed=[];const open=n=>{const done=b.open(()=>{closed.push(n);done();});return done;};
+  open('a');open('b');assert.equal(stack.length,3);
+  hist.back();assert.deepEqual(closed,['b']);hist.back();assert.deepEqual(closed,['b','a']);assert.equal(stack.length,1);
+  const done=open('c');done();done();assert.equal(stack.length,1,'mit Knopf geschlossen: Eintrag weg');assert.deepEqual(closed,['b','a']);
+  open('d');hist.back();assert.equal(closed.at(-1),'d','danach zählt Zurück wieder');
+  const link=open('e');leaving=true;link();assert.equal(stack.length,2,'ein Link verlässt die Seite: nicht dazwischen zurückgehen');
+  assert(!/U\(\)\.popup\(\{/.test(read('willkommen/app.js')),'jedes Fenster geht über pop()');
+});
+
+test('Erklärvideo wird nicht beschnitten (9:16 auf schmaleren Bildschirmen)',()=>{
+  assert.match(read('willkommen/app.css'),/\.wk-story-video\{[^}]*object-fit:contain/);
+});
+
 test('Gruss nach Tageszeit',()=>{
   assert.deepEqual([3,8,14,20].map(W.greeting),['Gute Nacht','Guten Morgen','Guten Tag','Guten Abend']);
 });
@@ -78,7 +95,7 @@ test('Home: Aufbau des Prototyps, Bausteine und alles Bisherige erreichbar',()=>
   assert(!/style="/.test(main)&&!/\son[a-z]+=/.test(main),'keine Inline-Styles und -Handler im Inhalt');
   assert(!html.includes('data-vu-bleed'),'#v-home ist im Prototyp keine bleed-Ansicht');
   // gemeinsame Bausteine statt eigener: Fenster, Logo, Kursbewegung, Hinweis, Weiter
-  for(const part of ['.VUUI.popup(','U().popup(','U().closeSheet(','U().logo(','U().chg(','U().legal(','.VUUI.next('])assert(code.includes(part),part);
+  for(const part of ['U().popup(','pop({','U().closeSheet(','U().logo(','U().chg(','U().legal(','.VUUI.next('])assert(code.includes(part),part);
   assert(!/wk-sheet-panel|wk-sheet-close/.test(code),'kein eigenes Blatt mehr');
   // Aktien tragen data-vu-stock (Vorschau-Fenster des Rahmens) und einen normalen Link
   assert(code.includes('data-vu-stock="')&&code.includes('data-vu-stock-name="')&&code.includes('class="wk-st wk-tap" href="'));

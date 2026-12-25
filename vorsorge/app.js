@@ -46,8 +46,10 @@
     watchlist: [],
     snapshot: null
   };
+  /* Bereinigt gespeicherte Angaben (Grenzen in engines/vorsorge-math.js); fehlt die Engine-Fassung im Browser-Cache noch, bleiben sie unveraendert. */
+  function cleanPlan(pl) { var E = global.VUVorsorge && global.VUVorsorge.Math; return E && E.cleanPlan ? E.cleanPlan(pl, defaults.plan) : Object.assign({}, defaults.plan, pl || {}); }
   function load() {
-    try { var raw = localStorage.getItem(KEY); if (raw) { var s = JSON.parse(raw); return Object.assign({}, defaults, s, { plan: Object.assign({}, defaults.plan, s.plan || {}) }); } }
+    try { var raw = localStorage.getItem(KEY); if (raw) { var s = JSON.parse(raw); return Object.assign({}, defaults, s, { plan: cleanPlan(s.plan) }); } }
     catch (e) { /* privater Modus */ }
     return JSON.parse(JSON.stringify(defaults));
   }
@@ -605,9 +607,14 @@
   };
   VS.readNum = function (form, id, fallback, scale) {
     var el = form.querySelector("#" + id); if (!el) return fallback;
-    var v = parseFloat(String(el.value).replace(",", "."));
-    return isFinite(v) ? v * (scale || 1) : fallback;
+    return global.VUVorsorge.Math.inputNumber(el.value, { fallback: fallback, scale: scale, min: el.min, max: el.max });
   };
+  /* Zahlenfelder zeigen nach dem Verlassen den Wert, mit dem gerechnet wird (Grenzen stehen am Feld). */
+  if (typeof document !== "undefined" && document.addEventListener) document.addEventListener("change", function (ev) {
+    var el = ev.target; if (!el || !el.matches || !el.matches(".vs-field input[type=number]") || el.value === "") return;
+    var v = global.VUVorsorge.Math.inputNumber(el.value, { min: el.min, max: el.max });
+    if (Number.isFinite(v) && v !== Number(el.value)) { el.value = String(v); el.dispatchEvent(new Event("input", { bubbles: true })); }
+  }, true);
 
   /* Theme: Hell/Dunkel schaltet der Knopf im gemeinsamen Kopf (theme-switch,
      dieselbe gemerkte Wahl vu-discover-theme-v1 wie alle Produkte). */

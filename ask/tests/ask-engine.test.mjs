@@ -206,3 +206,9 @@ test("Chartbild: eine Pflichtzeile aus legal-notices.json (Methode, Regelversion
   const src = fs.readFileSync(new URL("../app.js", import.meta.url), "utf8");
   assert.ok(!/Zielzone/.test(src), "kein „Zielzone“ in der Atlas-Oberfläche");
 });
+
+test('Nicht gefundene Aktien werden genannt, auch wenn eine andere gefunden wurde (Prüfung 25.12.2026)', () => {
+  assert.equal(Ask.notFoundText({ stocks: [{ symbol: 'NVDA', found: true }, { symbol: 'XYZQ', found: false }] }), 'XYZQ gehört nicht zum Vision-Universe-Aktienuniversum (US-Börsen).');
+  assert.match(Ask.notFoundText({ stocks: [{ symbol: 'A1', found: false }, { symbol: 'B2', found: false }] }), /^A1, B2 gehören/);
+  assert.equal(Ask.notFoundText({ stocks: [{ symbol: 'NVDA', found: true }] }), '');
+});

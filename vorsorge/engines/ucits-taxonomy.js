@@ -133,7 +133,7 @@
     ["momentum", "Momentum", /MOMENTUM/],
     ["quality", "Qualität", /QUALITY/],
     ["minvol", "Schwankungsarm", /MIN(IMUM)?\s*VOL|LOW\s*VOL/],
-    ["hedged", "Währungsgesichert", /HEDGED|EOH\b|\bHEUR\b|\bHCHF\b|\bHGBP\b|PFHDG|\bHDG\b|\bH\b\s*(EUR|CHF|GBP)|(EUR|CHF|GBP)\s*H\b|\bHD\b/],
+    ["hedged", "Währungsgesichert", /HEDGED|EOH\b|\bHEUR\b|\bHCHF\b|\bHGBP\b|PFHDG|\bHDG\b|\bHGD\b|\bH\b\s*(EUR|CHF|GBP)|(EUR|CHF|GBP)\s*H\b|\bHD\b/],
     ["aktiv", "Aktiv gemanagt", /ACTIVE|ENHANCED|RESEARCH\s*ENHANCED/],
     ["covered", "Optionsstrategie", /COVERED\s*CALL|PREMIUM\s*INCOME|BUYWRITE|YIELDMAX/],
   ];

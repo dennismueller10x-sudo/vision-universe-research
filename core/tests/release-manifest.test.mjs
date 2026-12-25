@@ -13,10 +13,10 @@ import { buildManifest, writeManifest, comparePayload, payloadDigest, dataTypes,
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const DOMAINS = JSON.parse(readFileSync(join(ROOT, "core/registry/domains.json"), "utf8"));
 const BRANCH = JSON.parse(readFileSync(join(ROOT, "core/registry/data-branch.json"), "utf8"));
-const NEWS = "dashboard/data/news_feed.json";
+const RATINGS = "dashboard/data/analyst_ratings.json";
 const put = (dir, p, s) => { mkdirSync(dirname(join(dir, p)), { recursive: true }); writeFileSync(join(dir, p), s); };
 const tmp = (n) => mkdtempSync(join(tmpdir(), "rm-" + n + "-"));
-const feed = (ts, n) => JSON.stringify({ updated_at: ts, generatedAt: ts, items: Array.from({ length: n }, (_, i) => ({ id: i })) });
+const feed = (ts, n) => JSON.stringify({ generated_at_utc: ts, symbols: Array.from({ length: n }, (_, i) => ({ id: i })) });
 const sha = "a".repeat(40), dsha = "b".repeat(40);
 const opts = (site, extra = {}) => ({ root: ROOT, site, dataBranchSha: dsha, builtAt: "2026-01-01T00:00:00Z", ...extra });
 const withCode = (f) => { process.env.VU_CODE_SHA = sha; try { return f(); } finally { delete process.env.VU_CODE_SHA; } };
@@ -25,24 +25,24 @@ const only = (m, id) => m.dataTypes.find((e) => e.id === id);
 /* Eine Welt: main haelt den alten Stand, der Datenzweig den neuen. */
 function world() {
   const main = tmp("main"), data = tmp("data");
-  put(main, NEWS, feed("2026-11-09T00:00:00Z", 5));
-  put(data, NEWS, feed("2026-11-10T00:00:00Z", 6));
+  put(main, RATINGS, feed("2026-11-09T00:00:00Z", 5));
+  put(data, RATINGS, feed("2026-11-10T00:00:00Z", 6));
   return { main, data };
 }
-const manifest = { branch: "data/live", domains: [{ id: "news", phase: "BRANCH_ONLY", paths: [NEWS] }] };
+const manifest = { branch: "data/live", domains: [{ id: "analystRatings", phase: "BRANCH_ONLY", paths: [RATINGS] }] };
 const run = (o) => overlay({ ...o, manifest, domains: DOMAINS });
 
 /* Pages: bauen aus main, danach Datenzweig ueber die Auslieferung. */
 function pagesSite({ main, data }) {
-  const site = tmp("pages"); copyFileSync(join(main, NEWS), (mkdirSync(dirname(join(site, NEWS)), { recursive: true }), join(site, NEWS)));
+  const site = tmp("pages"); copyFileSync(join(main, RATINGS), (mkdirSync(dirname(join(site, RATINGS)), { recursive: true }), join(site, RATINGS)));
   run({ root: main, dataDir: data, siteDir: site });
   return site;
 }
 /* CI: Datenzweig in den Arbeitsbaum (seed-data-branch.sh, mirror false), dann bauen = Arbeitsbaum kopieren. */
 function ciSite({ main, data }, { seed = true } = {}) {
-  const work = tmp("work"); copyFileSync(join(main, NEWS), (mkdirSync(dirname(join(work, NEWS)), { recursive: true }), join(work, NEWS)));
+  const work = tmp("work"); copyFileSync(join(main, RATINGS), (mkdirSync(dirname(join(work, RATINGS)), { recursive: true }), join(work, RATINGS)));
   if (seed) run({ root: work, dataDir: data, siteDir: work, mirror: false });
-  const site = tmp("ci"); mkdirSync(dirname(join(site, NEWS)), { recursive: true }); copyFileSync(join(work, NEWS), join(site, NEWS));
+  const site = tmp("ci"); mkdirSync(dirname(join(site, RATINGS)), { recursive: true }); copyFileSync(join(work, RATINGS), join(site, RATINGS));
   return site;
 }
 
@@ -51,7 +51,7 @@ test("RM-1 · Schema: Code-SHA, Datenzweig-SHA, je Datenart Pfad + Hash, Generat
   assert.equal(m.schema, SCHEMA); assert.equal(m.code.sha, sha); assert.equal(m.dataBranch.sha, dsha); assert.equal(m.dataBranch.name, BRANCH.branch);
   assert.match(m.payloadHash, /^[0-9a-f]{64}$/);
   assert.deepEqual(m.volatile.keys, VOLATILE_KEYS); assert.match(m.volatile.note, /Nicht im payloadHash/);
-  const n = only(m, "news") || m.dataTypes.find((e) => e.path === NEWS);
+  const n = only(m, "analystRatings") || m.dataTypes.find((e) => e.path === RATINGS);
   assert.equal(n.state, "PRESENT"); assert.match(n.payloadSha256, /^[0-9a-f]{64}$/);
   assert.ok(!("companyIntelligenceGeneration" in m) && "securityMasterGeneration" in m, "Company Intelligence abgeschaltet (17.12.2026)");
   assert.ok(m.dataTypes.length >= DOMAINS.domains.filter((d) => d.artifact).length, "jede Datenart mit Artefakt steht im Manifest");
@@ -60,9 +60,9 @@ test("RM-1 · Schema: Code-SHA, Datenzweig-SHA, je Datenart Pfad + Hash, Generat
 test("RM-2 · Gleiche Eingaben, gleicher Hash - Zeitstempel und Bauzeit zaehlen nicht", () => withCode(() => {
   const w = world(), a = buildManifest(opts(pagesSite(w))), b = buildManifest(opts(pagesSite(w), { builtAt: "2030-05-05T05:05:05Z" }));
   assert.equal(a.payloadHash, b.payloadHash);
-  const s1 = tmp("v1"), s2 = tmp("v2"); put(s1, NEWS, feed("2026-11-10T00:00:00Z", 6)); put(s2, NEWS, feed("2099-01-01T00:00:00Z", 6));
+  const s1 = tmp("v1"), s2 = tmp("v2"); put(s1, RATINGS, feed("2026-11-10T00:00:00Z", 6)); put(s2, RATINGS, feed("2099-01-01T00:00:00Z", 6));
   assert.equal(buildManifest(opts(s1)).payloadHash, buildManifest(opts(s2)).payloadHash, "nur generatedAt/updated... unterscheidet sich");
-  assert.notEqual(only(buildManifest(opts(s1)), "news:" + NEWS)?.bytesSha256 ?? "x", only(buildManifest(opts(s2)), "news:" + NEWS)?.bytesSha256 ?? "y", "roher Stand bleibt sichtbar");
+  assert.notEqual(only(buildManifest(opts(s1)), "analystRatings:" + RATINGS)?.bytesSha256 ?? "x", only(buildManifest(opts(s2)), "analystRatings:" + RATINGS)?.bytesSha256 ?? "y", "roher Stand bleibt sichtbar");
 }));
 
 test("RM-3 · CI (Datenzweig vor dem Bau) und Pages (Overlay nach dem Bau) ergeben denselben Nutzdatenhash", () => withCode(() => {
@@ -74,12 +74,12 @@ test("RM-3b · Gegenprobe: ein CI-Bau OHNE Datenzweig (der Fehler vom 10.11.) we
   const w = world(), ci = buildManifest(opts(ciSite(w, { seed: false }))), pages = buildManifest(opts(pagesSite(w)));
   const r = comparePayload(ci, pages);
   assert.notEqual(ci.payloadHash, pages.payloadHash); assert.equal(r.equal, false);
-  assert.ok(r.diff.some((d) => d.reason === "CONTENT_DIFFERS" && d.id.includes("news") || d.id === "news"), JSON.stringify(r.diff));
+  assert.ok(r.diff.some((d) => d.reason === "CONTENT_DIFFERS" && d.id.includes("analystRatings") || d.id === "analystRatings"), JSON.stringify(r.diff));
 }));
 
 test("RM-4 · Gegenprobe: veraenderter Inhalt aendert den Hash", () => withCode(() => {
   const w = world(), site = pagesSite(w), before = buildManifest(opts(site));
-  put(site, NEWS, feed("2026-11-10T00:00:00Z", 7));
+  put(site, RATINGS, feed("2026-11-10T00:00:00Z", 7));
   const after = buildManifest(opts(site)); assert.notEqual(before.payloadHash, after.payloadHash);
   assert.ok(comparePayload(before, after).diff.some((d) => d.reason === "CONTENT_DIFFERS"));
 }));
@@ -95,9 +95,9 @@ test("RM-5 · Gegenprobe: vertauschte Datenreferenz (zwei Datenarten tauschen ih
 
 test("RM-6 · Gegenprobe: fehlende Datenart wird als ABSENT gefuehrt und aendert den Hash", () => withCode(() => {
   const w = world(), site = pagesSite(w), full = buildManifest(opts(site));
-  const t = dataTypes(ROOT).find((e) => e.path === NEWS), gone = tmp("gone");
+  const t = dataTypes(ROOT).find((e) => e.path === RATINGS), gone = tmp("gone");
   assert.ok(t); const m = buildManifest(opts(gone));
-  assert.equal(m.dataTypes.find((e) => e.path === NEWS).state, "ABSENT"); assert.notEqual(m.payloadHash, full.payloadHash);
+  assert.equal(m.dataTypes.find((e) => e.path === RATINGS).state, "ABSENT"); assert.notEqual(m.payloadHash, full.payloadHash);
   assert.ok(comparePayload(full, m).diff.some((d) => d.reason === "STATE_DIFFERS"));
 }));
 

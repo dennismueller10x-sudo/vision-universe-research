@@ -151,7 +151,7 @@
       keep: { label: "Behalten", endValue: keep.nominal, invested: keep.invested, guaranteeFloor: guarantee || null },
       realign: { label: "Wechsel / Neuausrichtung", endValue: sw.nominal, invested: sw.invested, startAfterCosts: switchStart, guaranteeFloor: null },
       difference: sw.nominal - keep.nominal,
-      breakEvenNote: guarantee > 0 ? "Der Bestandsvertrag garantiert " + Math.round(guarantee) + " € zum Rentenbeginn. Die Neuausrichtung hat keine solche Garantie." : null,
+      breakEvenNote: guarantee > 0 ? "Der Bestandsvertrag garantiert " + Math.round(guarantee).toLocaleString("de-DE") + " € zum Rentenbeginn. Die Neuausrichtung hat keine solche Garantie." : null,
       caveats: ["Förderung kann bei einem Wechsel anders ausfallen oder zurückgefordert werden (förderschädliche Verwendung prüfen).",
         "Abschluss- und Vertriebskosten eines neuen Vertrags sind in den Wechselkosten anzugeben.",
         "Szenarien, keine Empfehlung."]

@@ -204,7 +204,7 @@
         '<p class="vr-a vr-big" style="--d:.1s;font-size:31px">Risikoklasse ' + s.s + " von 7: " + esc(txt) + "</p>" +
         '<div class="er-sri">' + [1, 2, 3, 4, 5, 6, 7].map(function (k, i) { return '<span class="vr-pop' + (k === s.s ? " is-on" : k < s.s ? " is-low" : "") + '" style="--d:' + (0.25 + i * 0.08) + 's">' + k + "</span>"; }).join("") + '</div><div class="vr-axis" style="margin-top:6px"><span>ruhig</span><span>wild</span></div>' +
         (s.anteil != null ? '<p class="vr-a vr-sm" style="--d:.9s">' + s.anteil + " % der " + esc(s.kl) + "-ETFs haben dieselbe Klasse.</p>" : "") +
-        '<p class="vr-a vr-sm" style="--d:1.1s">Fürs Altersvorsorgedepot sind nach heutigem Gesetzentwurf Klassen bis 5 zugelassen' + (s.s <= 5 ? ", dieser ETF liegt darin." : ", dieser ETF liegt darüber.") + "</p>" +
+        '<p class="vr-a vr-sm" style="--d:1.1s">Fürs Altersvorsorgedepot sind laut Gesetz Klassen bis 5 zugelassen' + (s.s <= 5 ? ", dieser ETF liegt darin." : ", dieser ETF liegt darüber.") + "</p>" +
         (s.est ? '<p class="vr-xs">Klasse aus der Kursschwankung berechnet; im Basisinformationsblatt steht keine.</p>' : "");
     },
     hundert: function (s) {

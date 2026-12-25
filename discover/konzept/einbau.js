@@ -72,7 +72,7 @@
   function row(id) {
     if (!rowCache[id]) rowCache[id] = getJSON("/discover/data/rows/US_REAL/" + id + ".json").then(function (r) {
       var by = {}; (r.cards || []).forEach(function (c) { by[c.symbol] = c; });
-      return { id: id, title: titleOf(id) || r.title, subtitle: r.subtitle, asOf: r.asOf, matched: r.coverage && r.coverage.matched, cards: r.cards || [], by: by };
+      return { id: id, title: titleOf(id) || r.title, subtitle: r.subtitle, asOf: r.asOf, matched: r.coverage && r.coverage.matched, all: !!(r.coverage && r.qualification && r.coverage.matched >= r.qualification.qualified * 0.9), cards: r.cards || [], by: by };
     }).catch(function () { return null; });
     return rowCache[id];
   }
@@ -122,7 +122,7 @@
     q.setAttribute("aria-expanded", "true");
     row(id).then(function (r) {
       box.innerHTML =
-        "<dl><div><dt>Was die Reihe zeigt</dt><dd>" + esc(r && r.subtitle ? r.subtitle : "Aktien, die die Regel dieser Reihe erfüllen.") + (r && num(r.matched) ? " Heute erfüllen " + fmt(r.matched, 0) + " Aktien die Regel." : "") + "</dd></div>" +
+        "<dl><div><dt>Was die Reihe zeigt</dt><dd>" + esc(r && r.subtitle ? r.subtitle : "Aktien, die die Regel dieser Reihe erfüllen.") + (r && num(r.matched) ? r.all ? " Die Rangliste ordnet " + fmt(r.matched, 0) + " geprüfte Aktien." : r.matched === 1 ? " Heute erfüllt 1 Aktie die Regel." : " Heute erfüllen " + fmt(r.matched, 0) + " Aktien die Regel." : "") + "</dd></div>" +
         "<div><dt>Was die Forschung sagt</dt><dd>" + esc(cfg.forschung) + "</dd></div>" +
         "<div><dt>Wo die Grenze liegt</dt><dd>" + esc(cfg.grenze) + "</dd></div></dl>" +
         '<p class="ek-note">Eine Reihe ist eine Regel, keine Empfehlung.</p>';

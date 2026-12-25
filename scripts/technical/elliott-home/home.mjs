@@ -22,10 +22,13 @@
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { gunzipSync } from "node:zlib";
+import { createRequire } from "node:module";
 import { displayedTheses } from "../lib/ti-projection.mjs";
 
-export const HOME_VERSION = "elliott-home-1.3.0";
-export const HOME_SCHEMA = "vu-elliott-home-1.3.0";
+const { planOf } = createRequire(import.meta.url)("../../../elliott/engine/plan.js");
+
+export const HOME_VERSION = "elliott-home-1.4.0";
+export const HOME_SCHEMA = "vu-elliott-home-1.4.0";
 export const HOME_PATH = "quant/data/technical-intelligence/v3/elliott-home.json";
 
 /** Rollen in Anzeigereihenfolge (klein = vorn). Rolle und Kennzeichnung bleiben im Kartenfeld role. */
@@ -204,7 +207,14 @@ function listable(r, names) {
   if (names && names.size && (!e || e.t !== "COMMON_STOCK" || e.ic)) return false;
   return num(r.close) !== null && r.close >= MIN_PRICE;
 }
-export function applicableOf(rows, names) {
+/** Richtung und Ungueltig-Marke einer Zeile aus der Zaehlung selbst (elliott/engine/plan.js, Owner 23.11.2026: dieselbe Quelle wie das
+    Elliott-Bild der Aktie), nicht aus dem Szenario-Modell (Indexfelder direction, invalidation). plans: Map Kennung -> planOf(Dokument);
+    ohne Plan bleiben Richtung und Marke offen. */
+export function countOf(plan) {
+  const inv = plan && plan.invalidation;
+  return { dir: plan && plan.dir === "UP" ? "BULLISH" : plan && plan.dir === "DOWN" ? "BEARISH" : null, inv: inv ? num(inv.price) : null, side: inv ? inv.direction || null : null };
+}
+export function applicableOf(rows, names, plans) {
   const pick = (rows || []).filter((r) => r && APPLICABLE.has(r.elliottApplicable) && listable(r, names));
   pick.sort((a, b) => lvl(a.elliottApplicable) - lvl(b.elliottApplicable) || lvl(a.elliottClarity) - lvl(b.elliottClarity)
     || lvl(a.relabelRisk) - lvl(b.relabelRisk) || (a.t < b.t ? -1 : a.t > b.t ? 1 : 0));
@@ -218,7 +228,7 @@ export function applicableOf(rows, names) {
     rows: pick.map((r) => {
       const e = names && names.get(r.t);
       return { t: r.t, n: (e && e.n) || r.t, cur: (e && e.u) || null, ...regionOf(e), tf: r.tf || null, asOf: r.asOf || null, close: num(r.close),
-        el: r.elliott || null, st: r.structure || null, dir: r.direction || null, inv: num(r.invalidation),
+        el: r.elliott || null, st: r.structure || null, ...countOf(plans && plans.get(r.t)),
         app: r.elliottApplicable, cl: r.elliottClarity || null, rr: r.relabelRisk || null };
     })
   };
@@ -266,10 +276,10 @@ export function gradeOf(applicable, clarity) {
 }
 /** Leitmaerkte (Elliott-Neustart Schritt 2): Zeilen aus v3/markets/index.json, Reihenfolge der Ablage (ti-markets.mjs#MARKETS).
     Zurueckgehaltene Maerkte (veraltete Reihe) stehen nicht auf der Startseite. */
-export function marketsOf(doc) {
+export function marketsOf(doc, plans) {
   if (!doc || !Array.isArray(doc.rows)) return null;
   const rows = doc.rows.filter((r) => r && !r.withheld && r.elliott).map((r) => ({ t: r.t, n: r.n || r.t, via: r.via || null, group: r.group || null, tf: r.tf || null, asOf: r.asOf || null,
-    close: num(r.close), el: r.elliott, st: r.structure || null, dir: r.direction || null, inv: num(r.invalidation), app: r.elliottApplicable || null, cl: r.elliottClarity || null,
+    close: num(r.close), el: r.elliott, st: r.structure || null, ...countOf(plans && plans.get(r.t)), app: r.elliottApplicable || null, cl: r.elliottClarity || null,
     grade: gradeOf(r.elliottApplicable, r.elliottClarity), fr: r.fr ? r.fr.st : null }));
   return { version: doc.version || null, rows };
 }
@@ -368,7 +378,7 @@ export function buildHomeFromDir(root, dir = join(root, "quant/data/technical-in
   for (const [k, v] of euNames) if (!names.has(k)) names.set(k, v);
   const rows = index.rows.concat(((euIndex && euIndex.rows) || []).filter((r) => r && euNames.has(r.t)));
   const product = new Set(index.rows.map((r) => r.t));     // Produktuniversum des Builds (ausgeschlossene Papiere haben keine Zeile)
-  const cards = [];
+  const cards = [], plans = new Map(), marketPlans = new Map();
   let dataAsOf = null;
   for (const f of readdirSync(join(dir, "shards")).filter((x) => x.endsWith(".json.gz")).sort()) {
     const instruments = readGz(join(dir, "shards", f)).instruments || {};
@@ -376,6 +386,7 @@ export function buildHomeFromDir(root, dir = join(root, "quant/data/technical-in
       if (!product.has(symbol)) continue;
       const doc = instruments[symbol];
       if (doc && doc.asOf && (!dataAsOf || doc.asOf > dataAsOf)) dataAsOf = doc.asOf;
+      plans.set(symbol, planOf(doc));
       cards.push(...cardsOfDocument(symbol, doc, names));
     }
   }
@@ -384,6 +395,7 @@ export function buildHomeFromDir(root, dir = join(root, "quant/data/technical-in
     if (!existsSync(f)) continue;
     const doc = (readGz(f).instruments || {})[id];
     if (doc && doc.asOf && (!dataAsOf || doc.asOf > dataAsOf)) dataAsOf = doc.asOf;
+    plans.set(id, planOf(doc));
     cards.push(...cardsOfDocument(id, doc, names));
   }
   const mf = join(dir, "markets", "index.json");
@@ -393,6 +405,10 @@ export function buildHomeFromDir(root, dir = join(root, "quant/data/technical-in
   const cf = join(root, "elliott/config/bilanz.json");
   const bilanz = existsSync(rf) && existsSync(hf) ? bilanzOf({ report: readJson(rf), head: readJson(hf), since, config: existsSync(cf) ? readJson(cf) : null }) : null;
   const mdoc = existsSync(mf) ? readJson(mf) : null, ef = join(dir, "elliott-events.json");
-  return assembleHome({ cards, meta, indexGeneratedAt: index.generatedAt, dataAsOf, applicable: applicableOf(rows, names), markets: mdoc ? marketsOf(mdoc) : null, bilanz,
+  for (const r of (mdoc && mdoc.rows) || []) {
+    const f = join(dir, "markets", r.t + ".json.gz");
+    if (existsSync(f)) marketPlans.set(r.t, planOf((readGz(f).instruments || {})[r.t]));
+  }
+  return assembleHome({ cards, meta, indexGeneratedAt: index.generatedAt, dataAsOf, applicable: applicableOf(rows, names, plans), markets: mdoc ? marketsOf(mdoc, marketPlans) : null, bilanz,
     radar: radarOf(rows, names, mdoc), events: eventsOf(existsSync(ef) ? readJson(ef) : null, mdoc, names) });
 }

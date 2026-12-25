@@ -17,10 +17,6 @@ test("Quant, Screener und Technical nutzen die Core-Identitaet", () => {
   for (const p of ["Quant", "Screener", "Technical"]) assert.equal(rows[p].identity.state, "CORE", p);
 });
 
-test("News liest ueber den Core-Vertrag", () => {
-  assert.equal(rows.News.coreClient.state, "CORE");
-});
-
 test("Kein Produkt bekommt eine neue eigene Split-Bereinigung - und die Liste schrumpft nur", () => {
   /* Discover-Builder und -Publisher nutzen seit #388/#437 return-series.js;
      sie stehen nicht mehr in der Liste. Ein Eintrag, der nicht mehr

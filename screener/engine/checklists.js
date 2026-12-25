@@ -75,9 +75,10 @@
     });
     return out;
   }
-  /** Adresse der Checkliste im Screener (Treffer). */
-  function screenerHref(list) {
-    return '/screener/?' + filters(list).map(function (f) { return 'f=' + f.field + ':' + f.op + ':' + f.value + (f.op === 'between' ? ':' + f.value2 : ''); }).join('&') + '&view=results';
+  /** Adresse der Checkliste im Screener (Treffer). region 'USA': nur US-Aktien, damit die Trefferzahl zur Seite passt,
+      die nur US-Aktien zählt (Fundamental, 4.980 statt 5.736 Aktien). */
+  function screenerHref(list, region) {
+    return '/screener/?' + (region === 'USA' ? 'f=country:in:US&' : '') + filters(list).map(function (f) { return 'f=' + f.field + ':' + f.op + ':' + f.value + (f.op === 'between' ? ':' + f.value2 : ''); }).join('&') + '&view=results';
   }
   function byId(id) { return CHECKLISTS.filter(function (c) { return c.id === id; })[0] || null; }
   /** Wert eines Punkts als Text (de-DE). */

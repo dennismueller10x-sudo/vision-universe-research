@@ -9,7 +9,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
 import zlib from "node:zlib";
-import { VERSION, RULE, fundamentals, momentum, select, zones, techCheck, pctRank } from "./lib.mjs";
+import { VERSION, RULE, fundamentals, momentum, select, zones, techCheck, pctRank, lage } from "./lib.mjs";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../../..");
 const require = createRequire(import.meta.url);
@@ -68,7 +68,7 @@ const ideas = [];
 for (const p of sel.picks) {
   const P = series.get(p.t); if (!P) { ideas.push({ t: p.t, name: names[p.t] || p.t, regel: p, fehlt: "keine aktuelle Kursreihe" }); continue; }
   const z = zones(P), tech = techCheck(colOf(p.t), z); delete z.wochen;
-  ideas.push({ t: p.t, name: names[p.t] || p.t, close: P.at(-1)[1], asOf: P.at(-1)[0], regel: p, ...z, tpl: z.inZone ? "in der Einstiegszone" : "über der Zone · Rücksetzer abwarten", tech, ev: chartbild(p.t) });
+  ideas.push({ t: p.t, name: names[p.t] || p.t, close: P.at(-1)[1], asOf: P.at(-1)[0], regel: p, ...z, tpl: lage({ ...z, close: P.at(-1)[1] }), tech, ev: chartbild(p.t) });
 }
 
 /* Vorwärtstest: Ideen je Archiv-Monat vom Auswahlkurs bis heute bzw. bis zur nächsten Auswahl, gegen SPY */

@@ -66,13 +66,13 @@
   function loadStack() {
     if (!stackPromise) {
       global.QX_HOST = "elliott";     // vor dem Buendel: app.js startet dann keinen eigenen Router
-      document.head.append(el("script", { src: "/elliott/aktie.js?v=ek-n14" }));   // Aktienbild, App-Konzept 2
+      document.head.append(el("script", { src: "/elliott/aktie.js?v=ek-qa1" }));   // Aktienbild, App-Konzept 2
       stackPromise = fetchRes("/quant/index.html").then(function (r) { return r.text(); }).then(function (html) {
         var gate = new DOMParser().parseFromString(html, "text/html").querySelector("script[data-content]");
         return gate ? fetchRes(gate.getAttribute("data-content")).then(function (r) { return r.text(); }) : html;
       }).then(function (html) {
         var doc = new DOMParser().parseFromString(html, "text/html"), loads = [];
-        Array.prototype.slice.call(doc.querySelectorAll('link[rel="stylesheet"]')).concat([{ getAttribute: function () { return "/elliott/wellen.css?v=ek-n14"; } }]).forEach(function (l) {
+        Array.prototype.slice.call(doc.querySelectorAll('link[rel="stylesheet"]')).concat([{ getAttribute: function () { return "/elliott/wellen.css?v=ek-qa1"; } }]).forEach(function (l) {
           var href = l.getAttribute("href");
           if (!href || /site-navigation\.css/.test(href)) return;
           var link = el("link", { rel: "stylesheet", href: href, media: "not all", dataset: { qxHost: "1" } });
@@ -125,7 +125,8 @@
     state.view = "detail"; tabsMode(!/ansicht=profi/.test(s.detailQuery || ""));
     root.hidden = true; detail.hidden = false;
     var q = new URLSearchParams(s.detailQuery || "");
-    document.title = s.ticker + " · Elliott · Vision Universe®";
+    var tt = M.isEuropeId(s.ticker) ? "" : s.ticker + " · ";   // Europa: der Name genügt, die Kennung ist kein Kürzel
+    document.title = tt + "Elliott · Vision Universe®";
     detailRoot.replaceChildren(el("main", { class: "qx-main", "aria-busy": "true" }, [el("div", { class: "el-skel-row el-skel-detail", "aria-hidden": "true" }), el("p", { class: "el-sr", role: "status", text: "Elliott-Analyse wird geladen …" })]));
     global.scrollTo(0, 0);
     var mine = s.ticker + "?" + s.detailQuery;
@@ -134,7 +135,7 @@
       if (state.view !== "detail" || state.detailKey !== mine) return;
       stackStyles(true); setBodyMode("detail");
       return global.QXApp.mountElliott(detailRoot, s.ticker, q);
-    }).then(function (m) { if (m && state.detailKey === mine) { var h = m.querySelector("h1"); if (h) { h.setAttribute("tabindex", "-1"); try { h.focus({ preventScroll: true }); } catch (e) { /* ohne Fokus */ } } if (h && h.textContent) document.title = (h.textContent.length < 60 ? h.textContent + " · " : "") + s.ticker + " · Elliott · Vision Universe®"; } })
+    }).then(function (m) { if (m && state.detailKey === mine) { var h = m.querySelector("h1"); if (h) { h.setAttribute("tabindex", "-1"); try { h.focus({ preventScroll: true }); } catch (e) { /* ohne Fokus */ } } if (h && h.textContent) document.title = (h.textContent.length < 60 ? h.textContent + " · " : "") + tt + "Elliott · Vision Universe®"; } })
       .catch(function (e) {
         if (global.console) console.error("Elliott detail", e);
         if (state.detailKey !== mine) return;
@@ -333,7 +334,7 @@
   /* Suche (#/?suche=1): Frage als Titel, das Suchfeld. */
   function hero(s) {
     var out = [head("Wo lassen sich Wellen zählen?", "Elliott ist ein experimentelles Strukturmodell. Jede Aktie bekommt die beste regelkonforme Wellen-Lesart mit Klarheit A bis D; klar zählbar ist nur ein kleiner Teil.", el("p", { class: "el-tag" }, [el("span", { class: "vu-ltag", text: "Elliott" })])), buildSearch(s.q, s.suche)];
-    out.push(el("p", { class: "el-suche-hint" }, ["Name oder Kürzel eingeben – jede abgedeckte US-Aktie öffnet ihr Elliott-Bild. ", el("a", { href: "#/", text: "Zur Übersicht" })]));
+    out.push(el("p", { class: "el-suche-hint" }, ["Name oder Kürzel eingeben – jede abgedeckte Aktie öffnet ihr Elliott-Bild. ", el("a", { href: "#/", text: "Zur Übersicht" })]));
     return out;
   }
   function countList(rows) { return el("ul", { class: "el-clist vu-box", role: "list" }, rows.map(function (r) {
@@ -375,7 +376,6 @@
     return nav;
   }
   function sh(title, href, more, id) { return el("div", { class: "ek-sh", id: id || null }, [el("h2", { text: title }), href ? el("a", { class: "ek-more", href: href }, [more, " ›"]) : null]); }
-  function pct1(x) { return x.toLocaleString("de-DE", { maximumFractionDigits: x < 10 ? 1 : 0 }) + " %"; }
   /* Fenster (Prototyp .sheet) aus Knoten; ein offenes desselben Namens wird ersetzt. */
   function pop(id, title, kids) {
     var old = document.getElementById(id); if (old) old.remove();
@@ -547,7 +547,7 @@
     var art = artOf(), base = M.filterCards(state.home.cards, s), by = {};
     base.forEach(function (c) { (by[c.chg.k] = by[c.chg.k] || []).push(c); });
     var dates = {}; base.forEach(function (c) { dates[c.chg.d] = 1; });
-    host.append(head("Neu und verändert", "Was sich in den letzten " + (Object.keys(dates).length || 2) + " Handelstagen getan hat."));
+    host.append(head("Neu und verändert", "Was sich " + (Object.keys(dates).length === 1 ? "am letzten Handelstag" : "in den letzten " + (Object.keys(dates).length || 2) + " Handelstagen") + " getan hat."));
     var kinds = PRIO.filter(function (k) { return by[k]; }).sort(function (a, b) { return ["NEW", "CONFIRMED", "REVISED", "ZONE", "ROLE"].indexOf(a) - ["NEW", "CONFIRMED", "REVISED", "ZONE", "ROLE"].indexOf(b); });
     var hrefArt = function (k) { return M.buildHash(s) + (k ? "&art=" + KIND[k][2] : ""); };
     host.append(kindNav(by, kinds, hrefArt, "vu-grid el-tiles"));

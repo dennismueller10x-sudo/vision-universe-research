@@ -136,7 +136,7 @@
     var s = tones.filter(function (x) { return x === "strong"; }).length, w = tones.filter(function (x) { return x === "weak"; }).length;
     return [s ? s + " stark" : "", w ? w + " schwach" : ""].filter(Boolean).join(" · ");
   }
-  function titleCase(s) { return String(s || "").toLocaleLowerCase("de-DE").replace(/(^|[\s+\-/])(\p{L})/gu, function (m, a, b) { return a + b.toLocaleUpperCase("de-DE"); }).replace(/\b(Im|In|Und|Mit|Von|Der|Die|Das|Für|Am|An|Auf|Zum|Zur)\b/g, function (x, w, i) { return i ? x.toLowerCase() : x; }); }
+  function titleCase(s) { return String(s || "").toLocaleLowerCase("de-DE").replace(/(^|[\s+\-/])(\p{L})/gu, function (m, a, b) { return a + b.toLocaleUpperCase("de-DE"); }).replace(/\b(Im|In|Und|Mit|Von|Der|Die|Das|Für|Am|An|Auf|Zum|Zur)\b/g, function (x, w, i) { return i ? x.toLowerCase() : x; }).replace(/S&p\b/g, "S&P").replace(/\b(Nasdaq|Ki|Etf|Us|Usa|It|Ai)\b/g, function (x) { return x.toUpperCase(); }); }
 
   /* --------------------------------------------------------------- Fenster
      Klickentwurf (Fenster m-*): Modul-Symbol, „<Name> in“, Modulname, Urteil als Pille, X; unten „Im Modul … öffnen“. */
@@ -199,7 +199,7 @@
       var m = v.modules.fundamental, tr = v.tracks[0];
       return mhead(v, "fundamental", "Fundamental", m.word, m.tone) +
         (m.text ? '<p class="k-md k-b8 k-mt12">' + esc(m.text) + ".</p>" : '<p class="k-md k-sec k-mt12">Für ' + esc(v.short) + " fehlen Wachstum oder Marge über mehrere Jahre. Die Zahlen gelten trotzdem.</p>") +
-        (tr ? '<div class="k-fl k-g10 k-mt8" style="align-items:flex-end;flex-wrap:wrap"><span class="k-num" style="font-size:40px">' + esc(F.compact(tr.value, v.money || "USD")) + "</span>" + chg(tr.growthPct, 1) + '</div><div class="k-xs k-mut k-b7">Umsatz GJ ' + tr.fy + '</div><div class="k-mt8 ak-bars">' + D.bars(tr.points.map(function (p) { return p.v; }), 358, 110) + "</div>" : "") +
+        (tr ? '<div class="k-fl k-g10 k-mt8" style="align-items:flex-end;flex-wrap:wrap"><span class="k-num" style="font-size:40px">' + esc(F.compact(tr.value, tr.money || v.money || "USD")) + "</span>" + chg(tr.growthPct, 1) + '</div><div class="k-xs k-mut k-b7">Umsatz GJ ' + tr.fy + '</div><div class="k-mt8 ak-bars">' + D.bars(tr.points.map(function (p) { return p.v; }), 358, 110) + "</div>" : "") +
         v.facts.map(function (f) { return '<div class="k-fl k-g8 k-mt8"><span class="k-sm k-f1">' + esc(f.label) + '</span><b class="k-sm" style="text-align:right">' + esc(f.value) + "</b>" + (f.grade ? '<span class="k-pill sm ' + (f.tone === "strong" ? "" : f.tone === "weak" ? "wh" : "dk") + '" style="text-transform:none;letter-spacing:0">' + esc(f.grade) + "</span>" : "") + "</div>"; }).join("") +
         '<p class="k-xs k-mut k-mt8">' + (tr ? "Umsatz je Geschäftsjahr " + tr.from + " bis " + tr.fy + ". " : "") + "Urteil wie im Modul: die schwächere Stufe aus Umsatzwachstum und Nettomarge. Quelle: Pflichtmeldungen" + (v.asOf.zahlen ? ", Stand " + dateDe(v.asOf.zahlen) : "") + ".</p>" + mfoot(m.href, "Fundamental");
     },
@@ -216,15 +216,14 @@
       var zl = function (z) { return num(z.lo, 0) + "–" + num(z.hi, 0) + (v.eu ? " €" : " $"); };
       if (isNum(m.sma200)) rows.push(["Trend", num(Math.abs(m.sma200) * 100, 1) + " % " + (m.sma200 >= 0 ? "über" : "unter") + " der 200-Tage-Linie"]);
       if (isNum(m.rsi)) rows.push(["Schwung", "RSI " + num(m.rsi, 1) + " (Skala 0 bis 100)"]);
-      if (m.support && isNum(p) && p > m.support.hi) rows.push(["Nächste Zone", "Unterstützung, " + num((p - m.support.hi) / p * 100, 0) + " % entfernt"]);
-      else if (m.resistance && isNum(p) && p < m.resistance.lo) rows.push(["Nächste Zone", "Widerstand, " + num((m.resistance.lo - p) / p * 100, 0) + " % entfernt"]);
-      else if (m.support && isNum(p)) rows.push(["Nächste Zone", "Kurs liegt in der Unterstützung " + zl(m.support)]);
+      var nz = S.model.nearestZone(m, p);
+      if (nz) rows.push(["Nächste Zone", nz.inside ? "Kurs liegt in der Zone " + nz.inside + " " + zl(nz.zone) : nz.word + ", " + num(nz.pct, nz.pct < 10 ? 1 : 0) + " % entfernt"]);
       var w = Math.round((doc.querySelector("#vsk-m .vu-sheet-ui") || main).clientWidth || 390);
       return mhead(v, "technical", "Technical", m.word, m.tone) +
         (vals.length > 1 ? '<div class="k-bleed" style="margin-top:12px;position:relative">' + D.line(vals, w, 170, { sw: 2.2, zones: [m.support, m.resistance], fit: true }) + "</div>" : "") +
         '<div class="k-fl k-g6 k-wr k-mt8">' + (m.resistance ? '<span class="k-pill sm wh">Widerstand ' + zl(m.resistance) + "</span>" : "") + (m.support ? '<span class="k-pill sm">Unterstützung ' + zl(m.support) + "</span>" : "") + "</div>" +
         rows.map(function (r) { return '<div class="k-row"><b style="width:104px">' + r[0] + '</b><span class="k-sm k-sec k-f1">' + esc(r[1]) + "</span></div>"; }).join("") +
-        '<p class="k-xs k-mut k-mt8">Urteil wie im Modul: Kurs über oder unter der 50- und der 200-Tage-Linie' + (m.asOf ? ", Stand " + dateDe(m.asOf) : "") + ". Keine Prognose.</p>" + mfoot(m.href, "Technical");
+        '<p class="k-xs k-mut k-mt8">Trend-Urteil wie im Modul: Kurs über oder unter der 50- und der 200-Tage-Linie' + (m.asOf ? ", Stand " + dateDe(m.asOf) : "") + ". " + (m.support || m.resistance ? "Zonen aus der Strukturanalyse von Discover" + (m.zonesAsOf ? ", Stand " + dateDe(m.zonesAsOf) : "") + "; das Modul berechnet eigene. " : "") + "Keine Prognose.</p>" + mfoot(m.href, "Technical");
     },
     supertrader: function (v) {
       var m = v.modules.supertrader, names = m.entries.map(function (e) { return e.name; }), ST = root.STNames;
@@ -244,7 +243,7 @@
     hedgefonds: function (v) {
       var m = v.modules.hedgefonds, q = m.period ? "Q" + Math.ceil(+m.period.slice(5, 7) / 3) + " " + m.period.slice(0, 4) : "";
       return mhead(v, "hedgefonds", "Hedgefonds", m.word || num(m.funds, 0) + " Fonds", m.word ? m.tone : "none") +
-        '<div class="k-num k-mt12" style="font-size:44px">' + num(m.funds, 0) + ' Fonds</div><p class="k-sm k-mut k-b7">halten ' + esc(v.short) + (m.stars != null ? ", darunter " + num(m.stars, 0) + " Star-Investoren" : "") + "</p>" +
+        '<div class="k-num k-mt12" style="font-size:44px">' + num(m.funds, 0) + ' Fonds</div><p class="k-sm k-mut k-b7">' + (m.funds === 1 ? "der beobachteten Fonds hält " : "der beobachteten Fonds halten ") + esc(v.short) + (m.stars ? ", darunter " + num(m.stars, 0) + (m.stars === 1 ? " Star-Investor" : " Star-Investoren") : "") + "</p>" +
         (m.buyers != null && m.sellers != null ? '<div class="k-mt12">' + seg2(m, 20) + '</div><div class="k-fl k-sb k-sm k-b8 k-mt8"><span class="k-lc">' + num(m.buyers, 0) + " aufgestockt</span><span>" + num(m.sellers, 0) + " verkauft</span></div>" : "") +
         (m.fresh ? '<div class="k-row"><b class="k-f1">Neue Positionen großer Fonds</b><span class="k-sm k-b8 k-lc">' + m.fresh + "</span></div>" : "") +
         '<p class="k-xs k-mut k-mt8">' + (q ? "Stand " + q + ". " : "") + "Angabe Dritter aus Pflichtmeldungen (13F).</p>" + mfoot(m.href, "Hedgefonds");
@@ -289,9 +288,20 @@
     el.setAttribute("data-ak-open", id);
     el.querySelector(".vsk").innerHTML = SHEETS[id](v);
     el.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("[data-ak-close]") && root.VUUI) root.VUUI.closeSheet(el); });
-    el.addEventListener("vu-sheet-close", function () { clearContext(v.ticker); });
+    /* Zurück schließt das Fenster statt der Seite: ein Verlaufseintrag je Fenster, mit derselben Adresse. Nennt die Adresse das Modul
+       schon (Direktlink), bleibt es bei ihr. Kommt man über Zurück aus dem Modul wieder, trägt der Eintrag das Fenster (start()). */
+    var H = root.history, r0 = euRoute() || routeOfHash();
+    if (H && H.pushState && !(r0 && r0.mod) && !(H.state && H.state.akSheet)) H.pushState({ akSheet: id }, "");
+    el.addEventListener("vu-sheet-close", function () {
+      if (H && H.state && H.state.akSheet) H.back(); else clearContext(v.ticker);
+    });
     return el;
   }
+  root.addEventListener("popstate", function (e) {
+    var el = doc.querySelector("#vsk-m[data-ak-open]"), want = e.state && e.state.akSheet;
+    if (!want && el && root.VUUI && !(euRoute() || routeOfHash() || {}).mod) root.VUUI.closeSheet(el);
+    else if (want && !el && state && state.view) { state.pending = want; openPending(); }
+  });
   function clearContext(ticker) {
     var eu = euRoute();
     if (eu) { if (eu.mod && state && state.eu && state.eu.securityId === eu.securityId && root.history && root.history.replaceState) root.history.replaceState(root.history.state, "", root.location.pathname + root.location.search + "#/" + state.ticker); return; }
@@ -304,7 +314,9 @@
     if (!mod || !st.view) return;
     /* Das Reel (/aktie/#/<T>/reel) wartet nur auf seine Inhaltsdatei, nicht auf die Module. */
     if (mod === "reel") { if (st.reelReady) { st.pending = null; if (!openReel()) clearContext(st.ticker); } return; }
-    if (st.view.modules[mod] || (mod === "analysten" && analystOpenable(st.view))) { st.pending = null; openSheet(mod); }
+    /* Hedgefonds und Technical brauchen Dateien, die nach der Aktiendatei kommen (Käufe/Verkäufe, Kurslinie): erst mit allen Quellen. */
+    if (!st.settled && (mod === "hedgefonds" || mod === "technical")) return;
+    if (st.view.modules[mod] || (mod === "short" && st.view.shortData) || (mod === "analysten" && analystOpenable(st.view))) { st.pending = null; openSheet(mod); }
     else if (st.settled && !(mod === "analysten" && (analystState(st.view) || {}).status === "loading")) { st.pending = null; clearContext(st.ticker); }
   }
 
@@ -417,10 +429,10 @@
   function anFacts(d) {
     var z = d && d.geschaeftszahlen;
     if (!z || z.status !== "CALCULATED" || !isNum(z.umsatzTTM)) return "";
-    /* Einheit der Aktiendatei (usd_m; Europa eur_m, gbp_m …). */
-    var cur = /^[a-z]{3}_m$/.test(z.einheit || "") ? z.einheit.slice(0, 3).toUpperCase() : "USD";
-    var f = [[F.compact(z.umsatzTTM * 1e6, cur), "Umsatz, 12 Monate"]];
-    if (isNum(z.umsatzWachstum)) f.push([F.pct(z.umsatzWachstum * 100, 0), "Wachstum"]);
+    /* Berichtswährung (assets/vu-stock-sheet.js#reportCur): „usd_m“ heißt in der US-Aktiendatei nur „in Millionen“. */
+    var cur = S.model.reportCur(d);
+    var f = [[F.compact(z.umsatzTTM * 1e6, cur), S.model.revenueLabel(z).replace("Umsatz 12 Monate", "Umsatz, 12 Monate")]], gr = S.model.recentGrowth(d);
+    if (isNum(gr)) f.push([F.pct(gr * 100, 0), "Wachstum"]);
     if (isNum(z.marge)) f.push([num(z.marge * 100, 0) + " %", "Nettomarge"]);
     return '<div class="ak-an-facts k-px"><div>' + f.map(function (x) { return "<p><b>" + esc(x[0]).replace(/ (Mrd\.|Mio\.|Bio\.) /, " $1 ") + "</b><span>" + esc(x[1]) + "</span></p>"; }).join("") + "</div></div>";
   }
@@ -433,8 +445,9 @@
       anRow("Themen", themes ? '<span class="ak-an-themes">' + themes + "</span>" : "");
     return rows ? '<dl class="ak-an-box k-px">' + rows + "</dl>" : "";
   }
-  function anSec(id, no, label, h2, body) {
-    return '<section id="' + id + '" class="ak-an-s k-px"><div class="ak-an-no">' + no + " · " + esc(label) + "</div>" + (h2 ? '<h2 class="ak-an-h2">' + h2 + "</h2>" : "") + body + "</section>";
+  /* Die Nummer („01 · “) setzt analyseHtml durchlaufend: fehlt ein Kapitel, springt die Zählung nicht. */
+  function anSec(id, label, h2, body) {
+    return '<section id="' + id + '" class="ak-an-s k-px"><div class="ak-an-no">' + "%NR% · " + esc(label) + "</div>" + (h2 ? '<h2 class="ak-an-h2">' + h2 + "</h2>" : "") + body + "</section>";
   }
   var AN_COL = ["#7cc4f4", "#a9b6ff", "#c8f531", "#f0abfc", "#fdba74", "#5eead4"];
   function anSparten(st, v) {
@@ -449,10 +462,14 @@
       return '<div class="ak-an-bar">' + it.map(function (x, i) { var p = x[key] / sum; return '<span style="flex:' + Math.max(p, 0.004).toFixed(4) + ";background:" + AN_COL[i % AN_COL.length] + '">' + (p >= 0.1 ? Math.round(p * 100) + " %" : "") + "</span>"; }).join("") + "</div>";
     }
     var unit = s.einheit || "";
-    var body = '<div class="ak-an-lab"><span>Umsatz ' + esc(s.gj || "") + "</span><span>" + esc(num(su, su >= 100 ? 0 : 1) + " " + unit) + "</span></div>" + bar("umsatz", su) +
+    /* Versicherer nennen je Sparte oft das Geschäftsvolumen (Beiträge und Erlöse), nicht den Umsatz: dann heißt es auch so. */
+    var volumen = /Geschäftsvolumen/.test(String(s.ohneSummenabgleich || "")), praemien = !volumen && /Bruttoprämien/.test(String(s.ohneSummenabgleich || ""));
+    var wort = volumen ? "Geschäftsvolumen" : praemien ? "Gebuchte Prämien" : "Umsatz";
+    if (volumen || praemien) h = h.replace("den meisten Umsatz", volumen ? "das meiste Geschäftsvolumen" : "die meisten Prämien").replace("Woher der Umsatz von", volumen ? "Woher das Geschäft von" : "Woher die Prämien von").replace(/^(Woher die Prämien .*)kommt\./, "$1kommen.");
+    var body = '<div class="ak-an-lab"><span>' + wort + " " + esc(s.gj || "") + "</span><span>" + esc(num(su, su >= 100 ? 0 : 1) + " " + unit) + "</span></div>" + bar("umsatz", su) +
       (prof ? '<div class="ak-an-lab"><span>Gewinn der Sparten</span><span>' + esc(num(sg, sg >= 100 ? 0 : 1) + " " + unit) + "</span></div>" + bar("gewinn", sg) : "") +
       '<div class="ak-an-leg">' + it.map(function (x, i) { return '<span><i style="background:' + AN_COL[i % AN_COL.length] + '"></i>' + esc(x.name) + "</span>"; }).join("") + "</div>";
-    return anSec("ak-an-gesch", "01", "Geschäft", h, body);
+    return anSec("ak-an-gesch", "Geschäft", h, body);
   }
   function anList(items, cls, sign) {
     return items.map(function (x) { return '<div class="ak-an-it"><i class="' + cls + '" aria-hidden="true">' + sign + "</i><div><b>" + esc(x.titel) + "</b>" + (x.kurz ? "<span>" + esc(x.kurz) + "</span>" : "") + "</div></div>"; }).join("");
@@ -460,7 +477,7 @@
   function anFall(c, v) {
     var s = (c && c.staerken) || [], r = (c && c.risiken) || [];
     if (!s.length && !r.length) return "";
-    return anSec("ak-an-sr", "03", "Stärken und Risiken", "Was " + esc(v.short) + " stark macht – <mark>und was bremst.</mark>", '<div class="ak-an-list">' + anList(s.slice(0, 4), "p", "+") + anList(r.slice(0, 4), "m", "−") + "</div>");
+    return anSec("ak-an-sr", "Stärken und Risiken", "Was " + esc(v.short) + " stark macht – <mark>und was bremst.</mark>", '<div class="ak-an-list">' + anList(s.slice(0, 4), "p", "+") + anList(r.slice(0, 4), "m", "−") + "</div>");
   }
   /* Berichte und Quellen (Owner 17.12.2026, ohne Company Intelligence): letzter Jahres- und Quartalsbericht aus den
      Geldfluss-Zeilen (Accession, Datum, Formular), alle Meldungen bei der SEC, dazu die Quellen des Reels. */
@@ -474,13 +491,14 @@
     if (!rows.length && !bel.length) return "";
     var body = rows.map(function (r) { return '<a class="ak-an-doc k-tap" href="' + esc(r[3]) + '" target="_blank" rel="noopener noreferrer"><em>' + esc(r[0]) + "</em><b>" + esc(r[1]) + "</b><span>" + esc(r[2]) + " ↗</span></a>"; }).join("") +
       (bel.length ? '<details class="ak-an-bel"><summary>Quellen des Reels · ' + bel.length + "</summary>" + bel.map(function (b) { return '<a href="' + esc(b.url) + '" target="_blank" rel="noopener noreferrer">' + esc(b.titel || b.url) + " ↗</a>"; }).join("") + "</details>" : "");
-    return anSec("ak-an-docs", "04", "Quellen", "Berichte und <mark>Quellen.</mark>", body);
+    return anSec("ak-an-docs", "Quellen", "Berichte und <mark>Quellen.</mark>", body);
   }
   function analyseHtml(v) {
     var st = state, c = st.reelContent, t = encodeURIComponent(v.ticker);
     var lead = (c && c.satz) || v.what || "", hero = anHero(st, v);
-    var geld = st.flow ? '<section id="ak-an-geld" class="ak-an-s"><div class="ak-an-no k-px">02 · Geldfluss</div><div id="ak-gf-slot" hidden></div></section>' : "";
-    var secs = [anSparten(st, v), geld, anFall(c, v), anDocs(st)];
+    var geld = st.flow ? '<section id="ak-an-geld" class="ak-an-s"><div class="ak-an-no k-px">%NR% · Geldfluss</div><div id="ak-gf-slot" hidden></div></section>' : "";
+    var secs = [anSparten(st, v), geld, anFall(c, v), anDocs(st)], nr = 0;
+    secs = secs.map(function (x) { return x ? x.replace("%NR%", "0" + (++nr)) : x; });
     var NAV = [["ak-an-gesch", "Geschäft"], ["ak-an-geld", "Geld"], ["ak-an-sr", "Stärken"], ["ak-an-docs", "Quellen"]];
     var nav = NAV.filter(function (x, i) { return secs[i]; }).map(function (x) { return '<a class="k-tap" href="#' + x[0] + '" data-ak-an-go="' + x[0] + '">' + x[1] + "</a>"; }).join("");
     return '<div class="ak-an">' +
@@ -519,7 +537,7 @@
       return '<button type="button" class="k-tab" data-ak-track="' + tr.id + '" aria-pressed="' + (i === 0) + '" style="height:32px' + (i ? ";background:var(--k-dk)" : "") + '">' + tr.label + "</button>";
     }).join("") + "</div>" + v.tracks.map(function (tr, i) {
       var p = tr.points, mid = p[Math.floor((p.length - 1) / 3)], mid2 = p[Math.floor((p.length - 1) * 2 / 3)];
-      return '<div data-ak-pane="' + tr.id + '"' + (i ? " hidden" : "") + '><div class="k-fl k-g10 k-mt12" style="align-items:flex-end"><span class="k-num" style="font-size:38px">' + esc(F.compact(tr.value, v.money || "USD")) + "</span>" + chg(tr.growthPct) + '</div><div class="k-mt12 ak-bars">' + D.bars(p.map(function (x) { return x.v; }), 374, 130) + '</div><div class="k-fl k-sb k-xs k-mut k-b7 k-mt4"><span>' + p[0].fy + "</span>" + (p.length > 3 ? "<span>" + mid.fy + "</span><span>" + mid2.fy + "</span>" : "") + "<span>" + tr.fy + "</span></div></div>";
+      return '<div data-ak-pane="' + tr.id + '"' + (i ? " hidden" : "") + '><div class="k-fl k-g10 k-mt12" style="align-items:flex-end"><span class="k-num" style="font-size:' + (F.compact(tr.value, tr.money || v.money || "USD").length > 12 ? 28 : 38) + 'px">' + esc(F.compact(tr.value, tr.money || v.money || "USD")) + "</span>" + chg(tr.growthPct) + '</div><div class="k-mt12 ak-bars">' + D.bars(p.map(function (x) { return x.v; }), 374, 130) + '</div><div class="k-fl k-sb k-xs k-mut k-b7 k-mt4"><span>' + p[0].fy + "</span>" + (p.length > 3 ? "<span>" + mid.fy + "</span><span>" + mid2.fy + "</span>" : "") + "<span>" + tr.fy + "</span></div></div>";
     }).join("") + "</div></div>";
   }
   function poster(c) {
@@ -566,7 +584,7 @@
         '<div class="k-px k-xs k-b7 k-mut k-mt4" id="ak-since" hidden></div>' : "") +
       '<div id="ak-chart" class="k-px" style="margin-top:6px;position:relative;min-height:230px"></div><span id="ak-chart-note" class="ak-sr" aria-live="polite"></span>' +
       storyHtml(v) +
-      (n ? sh("Analyse aus " + n + " Modulen", "") .replace("</h2>", "</h2>" + (note ? "<span>" + esc(note) + "</span>" : "")) + '<div class="k-px" id="ak-mods" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">' + modulesHtml(v) + "</div>" : "") +
+      (n ? sh("Analyse aus " + n + " Modulen", "") .replace("</h2>", "</h2>" + (note ? '<span style="flex:none;margin-left:10px;white-space:nowrap">' + esc(note) + "</span>" : "")) + '<div class="k-px" id="ak-mods" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">' + modulesHtml(v) + "</div>" : "") +
       (d ? '<div class="k-px k-mt8"><button type="button" class="k-tile k-tap k-fl k-g10" data-ak-sheet="discover" aria-haspopup="dialog" style="padding:12px 14px;text-align:left"><div class="k-hud" style="width:30px;height:30px;border-radius:9px">' + D.icon("discover", 17) + '</div><div class="k-f1"><b class="k-sm">Discover</b><div class="k-xs k-mut" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + (d.best ? "Platz " + d.best.rank + " · " + esc(titleCase(d.best.title)) : "Anlass, Kurs und Unternehmen im Überblick") + "</div></div>" + (d.rows ? '<span class="k-pill">' + d.rows + (d.rows === 1 ? " Reihe" : " Reihen") + "</span>" : "") + "</button></div>" : "") +
       businessHtml(v) +
       (v.news.length ? '<div class="k-sh"><h2>Aus den News</h2><a class="k-tap" href="/insights/"><span>Alle ›</span></a></div><div class="k-rail">' + v.news.map(function (a) {
@@ -699,7 +717,7 @@
     if (state && state.dayHead) state.dayHead.dispose();
     if (state && state.liveStop) { state.liveStop(); state.liveStop = null; }
     if (state && state.chart) { state.chart.dispose(); state.chart = null; }
-    var st = state = { ticker: ticker, range: "1J", daily: null, long: null, src: null, view: null, mode: mod === "analyse" ? "analyse" : "page", pending: mod && mod !== "analyse" ? mod : null, settled: false };
+    var st = state = { ticker: ticker, range: "1J", daily: null, long: null, src: null, view: null, mode: mod === "analyse" ? "analyse" : "page", pending: mod && mod !== "analyse" ? mod : !mod && root.history && root.history.state && root.history.state.akSheet || null, settled: false };
     main.setAttribute("aria-busy", "true");
     root.scrollTo(0, 0);
     return st;

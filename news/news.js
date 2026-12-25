@@ -1,50 +1,74 @@
-(async function () {
-  const app = document.querySelector('#app');
-  const esc = (value) => String(value == null ? '' : value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
-  const date = (value) => new Date(value).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
-  /* Nur http(s)-Links und eigene Pfade: der Feed kommt aus externen
-     Quellen, ein javascript:-Link waere trotz Escaping ausfuehrbar. */
-  const safeUrl = (value, allowPath) => {
-    const v = String(value == null ? '' : value).trim();
-    if (allowPath && /^\/(?!\/)/.test(v)) return v;
-    return /^https?:\/\//i.test(v) ? v : '';
-  };
-  /* Wie alt ist der Stand wirklich? Die Seite behauptete "Maximal 24
-     Stunden alt", waehrend der Feed zwoelf Tage stand (Audit 03.10.2026). */
-  const ageText = (iso) => {
-    const h = (Date.now() - new Date(iso).getTime()) / 3600000;
-    if (!Number.isFinite(h)) return null;
-    if (h < 1) return 'vor weniger als einer Stunde';
-    if (h < 48) return `vor ${Math.round(h)} Stunden`;
-    return `vor ${Math.round(h / 24)} Tagen`;
-  };
-  const fallback = (item) => item.market === 'Deutschland' ? '/dashboard/assets/news-dax.jpg' : item.market === 'Weltmärkte' ? '/dashboard/assets/news-small-caps.jpg' : '/dashboard/assets/news-us-tech.jpg';
-  try {
-    /* Der Feed kommt ueber den Core-Vertrag (core/client.js#getNews):
-       ein Umschlag {state, reason, data} statt eines eigenen fetch. */
-    const client = window.VUCore.Client.create({ load: (path) => fetch(path, { cache: 'no-store' })
-      .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }) });
-    const news = await client.getNews();
-    if (news.state !== 'AVAILABLE') throw new Error(news.reason || 'Feed nicht erreichbar');
-    const feed = { updated_at: news.data.updatedAt, sources: news.data.sources };
-    const items = Array.isArray(news.data.items) ? news.data.items : [];
-    const maxAge = Number(news.data.maxAgeHours) || 24;
-    const ageH = (Date.now() - new Date(feed.updated_at).getTime()) / 3600000;
-    const stale = !Number.isFinite(ageH) || ageH > maxAge;
-    const TAG_ORDER = ['US-Märkte', 'Deutschland', 'Tech', 'Weltmärkte'];
-    const presentTags = new Set(items.flatMap((item) => item.tags || [item.market]).filter(Boolean));
-    const tags = ['Alle', ...TAG_ORDER.filter((t) => presentTags.has(t)), ...[...presentTags].filter((t) => !TAG_ORDER.includes(t))];
-    app.innerHTML = `<section class="news-header"><div class="kicker">VISION UNIVERSE NEWS</div><h1 class="heading">Was die Märkte heute bewegt.</h1><p class="intro">Von Vision Universe eigenständig formulierte Kurzartikel zu wirklich relevanten, aktuellen Marktthemen.</p><div class="news-meta"><span>Aktualisiert: ${esc(date(feed.updated_at))} Uhr${ageText(feed.updated_at) ? ' (' + esc(ageText(feed.updated_at)) + ')' : ''}</span><span>Recherchequellen: ${esc((feed.sources || []).join(' · ') || 'derzeit keine')}</span></div>${stale ? `<p class="news-stale" role="status">Diese Meldungen sind älter als ${esc(maxAge)} Stunden und werden derzeit nicht aktualisiert. Für aktuelle Kurse und Ereignisse siehe <a href="/discover/">Discover</a>.</p>` : ''}</section><div class="news-filters">${tags.map((t, index) => `<button class="news-filter ${index === 0 ? 'on' : ''}" data-tag="${esc(t)}">${esc(t)}</button>`).join('')}</div><section id="newsList"></section><p class="news-disclaimer">Vision-Universe-Redaktion auf Basis der jeweils verlinkten Recherchequelle. Fakten werden automatisiert ausgewählt und redaktionell neu formuliert. Keine Anlageberatung.</p>`;
-    const list = document.querySelector('#newsList');
-    const render = (tag = 'Alle') => {
-      const visible = items.filter((item) => tag === 'Alle' || (item.tags || [item.market]).includes(tag));
-      if (!visible.length) { list.innerHTML = '<div class="news-empty">Für diesen Filter liegen derzeit keine ausreichend relevanten aktuellen Meldungen vor.</div>'; return; }
-      const card = (item, feature) => `<article class="${feature ? 'news-feature' : 'news-card'}"><img src="${esc(safeUrl(item.image_url, true) || fallback(item))}" alt="" loading="${feature ? 'eager' : 'lazy'}" onerror="this.onerror=null;this.src='${fallback(item)}'"><div class="${feature ? 'news-copy' : 'news-card-copy'}"><span class="news-eyebrow">${esc(item.market)} · ${esc(item.symbol || item.category)}</span><${feature ? 'h2' : 'h3'}>${esc(item.title)}</${feature ? 'h2' : 'h3'}><p>${esc(item.summary)}</p><span class="news-source">${esc(item.editorial || 'Vision Universe Redaktion')} · ${esc(date(item.published_at))} Uhr<br>${safeUrl(item.source_url) ? `Recherche: <a href="${esc(safeUrl(item.source_url))}" target="_blank" rel="noopener noreferrer">${esc(item.source)} ↗</a>` : `Recherche: ${esc(item.source)}`}</span></div></article>`;
-      list.innerHTML = card(visible[0], true) + (visible.length > 1 ? `<div class="news-grid">${visible.slice(1).map((item) => card(item, false)).join('')}</div>` : '');
-    };
-    document.querySelector('.news-filters').onclick = (event) => { const button = event.target.closest('button'); if (!button) return; document.querySelectorAll('.news-filter').forEach((item) => item.classList.toggle('on', item === button)); render(button.dataset.tag); };
-    render();
-  } catch (error) {
-    app.innerHTML = '<section class="news-header"><div class="kicker">VISION UNIVERSE NEWS</div><h1 class="heading">News werden aktualisiert.</h1><p class="intro">Der Datenbestand wird gerade neu aufgebaut. Bitte in wenigen Minuten erneut öffnen.</p></section>';
+/* =========================================================================
+   VISION UNIVERSE - /news/ (Owner 25.12.2026)
+   Nur eigene Texte: die Insights-Artikel (/insights/artikel.json, Erzeuger
+   products/insights/build.mjs) und die auf www veroeffentlichte Ausgabe des
+   Marktbriefings (/willkommen/config/marktbriefing.json, dieselbe wie auf
+   Home). Keine Meldungen fremder Anbieter. Karten und Chips kommen aus
+   insights/insights.css und assets/vu-ui.css.
+   ========================================================================= */
+(function (root, factory) {
+  'use strict';
+  var api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else if (root.document) api.start(root);
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+  var LIMIT = 24, BRIEFING_BASE = 'https://www.visionuniverse.de/marktbriefing/';
+  function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function tag(iso) { return iso.slice(8, 10) + '.' + iso.slice(5, 7) + '.' + iso.slice(0, 4); }
+  var ISO = /^\d{4}-\d{2}-\d{2}$/;
+
+  /** Eigene Artikel, neueste zuerst; nur Eintraege mit eigener Adresse, Titel und Datum. */
+  function articles(doc) {
+    return ((doc && Array.isArray(doc.artikel)) ? doc.artikel : []).filter(function (a) {
+      return a && /^\/insights\/[a-z0-9-]+\/$/.test(a.href || '') && a.titel && ISO.test(a.datum || '');
+    }).sort(function (a, b) { return a.datum < b.datum ? 1 : a.datum > b.datum ? -1 : 0; });
   }
-})();
+  /** Rubriken, die es in den Artikeln gibt, haeufigste zuerst. */
+  function rubrics(list) {
+    var n = {};
+    list.forEach(function (a) { if (a.rubrik) n[a.rubrik] = (n[a.rubrik] || 0) + 1; });
+    return Object.keys(n).sort(function (a, b) { return n[b] - n[a] || (a < b ? -1 : 1); });
+  }
+  function card(a) {
+    var bild = /^\/insights\//.test(a.bildMittel || '') ? a.bildMittel : /^\/insights\//.test(a.bild || '') ? a.bild : '';
+    return '<a class="in-karte" href="' + esc(a.href) + '"><span class="in-karte-bild">' + (bild ? '<img src="' + esc(bild) + '" alt="" loading="lazy" width="800" height="450">' : '') + '</span>' +
+      '<span class="in-karte-text"><span class="in-zeit">' + (a.rubrik ? esc(a.rubrik) + ' · ' : '') + '<time datetime="' + a.datum + '">' + tag(a.datum) + '</time></span><b>' + esc(a.titel) + '</b>' +
+      (a.teaser ? '<span class="in-karte-teaser">' + esc(a.teaser) + '</span>' : '') + '</span></a>';
+  }
+  /** Marktbriefing: nur eine veroeffentlichte Ausgabe mit Datum und Adresse auf www. */
+  function briefing(b) {
+    if (!b || !ISO.test(b.session || '') || !b.title || String(b.url || '').indexOf(BRIEFING_BASE) !== 0) return '';
+    return '<a class="in-report vu-night" href="' + esc(b.url) + '"><span class="in-report-kopf"><span class="in-pill">Marktbriefing</span><time datetime="' + b.session + '">Börsentag ' + tag(b.session) + '</time></span><b>' + esc(b.title) + '</b><em>Ausgabe lesen</em></a>';
+  }
+  function grid(list, rubrik) {
+    var hit = list.filter(function (a) { return !rubrik || a.rubrik === rubrik; });
+    return hit.length ? '<div class="in-raster">' + hit.slice(0, LIMIT).map(card).join('') + '</div>' : '<p class="in-lead">In dieser Rubrik gibt es noch keinen Artikel.</p>';
+  }
+  function page(list, brief, failed) {
+    var kopf = '<header class="in-hub"><span class="in-kicker">News</span><h1>Was die Börse bewegt.</h1><p class="in-lead">Eigene Artikel von Vision Universe, recherchiert und mit unseren Daten eingeordnet. Dazu das Marktbriefing.</p></header>';
+    if (failed || !list.length) {
+      return kopf + brief + '<p class="in-lead" role="status">' + (failed ? 'Die Artikel ließen sich gerade nicht laden. Bitte lade die Seite neu.' : 'Es gibt noch keine Artikel.') + '</p><p class="in-links"><a class="vu-btn vu-btn--sm" href="/insights/">Alle Artikel</a></p>';
+    }
+    var r = rubrics(list);
+    return kopf + brief +
+      (r.length > 1 ? '<div class="vu-chips" role="group" aria-label="Rubrik">' + [''].concat(r).map(function (x) { return '<button class="vu-chip" type="button" aria-pressed="' + (x === '') + '" data-rubrik="' + esc(x) + '">' + esc(x || 'Alle') + '</button>'; }).join('') + '</div>' : '') +
+      '<section id="news-liste" aria-live="polite">' + grid(list, '') + '</section>' +
+      '<p class="in-links"><a class="vu-btn vu-btn--sm" href="/insights/">Alle Artikel</a></p><p class="in-klein">Keine Anlageberatung. Jeder Artikel nennt seine Quellen.</p>';
+  }
+  function start(win) {
+    var app = win.document.querySelector('#app');
+    function json(p) { return win.fetch(p, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }); }
+    return Promise.all([json('/insights/artikel.json').catch(function () { return null; }), json('/willkommen/config/marktbriefing.json').catch(function () { return null; })]).then(function (d) {
+      var list = articles(d[0]);
+      app.innerHTML = page(list, briefing(d[1]), !d[0]);
+      var chips = app.querySelector('.vu-chips'), liste = app.querySelector('#news-liste');
+      if (chips) chips.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-rubrik]'); if (!b) return;
+        [].forEach.call(chips.children, function (c) { c.setAttribute('aria-pressed', String(c === b)); });
+        liste.innerHTML = grid(list, b.getAttribute('data-rubrik'));
+      });
+    });
+  }
+  return { articles: articles, rubrics: rubrics, briefing: briefing, grid: grid, page: page, start: start };
+});
