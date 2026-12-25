@@ -202,6 +202,11 @@
       out.status = worse(out.status, "DEGRADED");
       out.warnings.push("Nur " + out.records + " Datensaetze (Soll mindestens " + domain.minRecords + ").");
     }
+    /* minCoverage: Mindestanteil records/expectedRecords (z. B. ETFs mit aktuellem Kurs). Darunter eingeschraenkt, kein Ausfall. */
+    if (domain.minCoverage && out.coverage !== null && out.coverage < domain.minCoverage) {
+      out.status = worse(out.status, "DEGRADED");
+      out.warnings.push("Nur " + Math.round(out.coverage * 1000) / 10 + " % (" + out.records + " von " + out.expectedRecords + "), Soll mindestens " + domain.minCoverage * 100 + " %.");
+    }
     if (domain.records && out.records === 0) {
       out.status = worse(out.status, "DEGRADED");
       out.warnings.push("Artefakt ohne Datensaetze.");

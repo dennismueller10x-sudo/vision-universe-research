@@ -1,12 +1,17 @@
 # Vorsorge · ETF-Welt: alle in Deutschland handelbaren ETFs (Trade Republic, Scalable, Xetra, Tradegate).
-# Ablauf (woechentlich, kein Anbieter mit Kosten):
+# Zwei Umfaenge (kein Anbieter mit Kosten):
+#   kurse  Mo-Fr 22:17 UTC, nach Schluss der LS Exchange (23 Uhr Berlin): nur Kurse.
+#          universum -> nav + kurse -> bau. NAV schlank (scripts/vorsorge/etf-nav-tag.mjs), LS-Reihen nach Bedarf.
+#          Stammdaten und Bestaende kommen aus dem letzten guten Stand (Artefakt etf-welt-letzter-stand).
+#   voll   Sa 01:17 UTC: zusaetzlich Kosten, SRI, Bestaende, ganze NAV-Reihen.
 #   1. universum  ESMA FIRDS (FULINS_C, oeffentlich): ETF-Liste je Handelsplatz (HAMN = LS Exchange/Trade Republic,
 #                 MUND = gettex/Scalable, XETA/XETU = Xetra, XGAT = Tradegate). scripts/vorsorge/ucits-universe.mjs
-#   2a. emittenten Emittenten-Seiten und Basisinformationsblaetter (Kosten, SRI, Bestaende, NAV-Wertentwicklung).
-#                 scripts/vorsorge/etf-collector.mjs --scope all --universe
-#   2b. kurse     LS-Exchange-Kursreihen (EUR, Preisrendite) fuer ETFs ohne Emittenten-NAV. scripts/vorsorge/lsx-prices.mjs
+#   2a. emittenten (voll)  Emittenten-Seiten und Basisinformationsblaetter. scripts/vorsorge/etf-collector.mjs
+#   2b. nav (kurse)        neue Anteilswerte, Sammelabrufe wo moeglich. scripts/vorsorge/etf-nav-tag.mjs
+#   2c. kurse     LS-Exchange-Kursreihen (EUR, Preisrendite), hoechstens 600 Anfragen je Tag. scripts/vorsorge/lsx-prices.mjs
 #   3. bau        products/vorsorge/producer/build-ucits.mjs -> vorsorge/data/ucits (nur Datenzweig data/live).
-# Rohdaten bleiben in Runner-Artefakten (1 Tag); Xetra-Referenzdaten werden nicht veroeffentlicht (docs/ETF_DATA_RIGHTS.md).
+#   4. alarm      Kennzahl "Kurs hoechstens 3 Handelstage alt" unter 95 % oder ein roter Job -> Issue (pipeline-alarm).
+# Rohdaten bleiben in Runner-Artefakten; Xetra-Referenzdaten werden nicht veroeffentlicht (docs/ETF_DATA_RIGHTS.md).
 # Zeitplan: core/registry/schedule.json (Cloudflare-Wecker, RUNBOOK §10).
 run-name: ${{ inputs.zeitplan && format('{0} · Takt {1}', github.workflow, inputs.zeitplan) || '' }}
 on:
@@ -16,6 +21,13 @@ on:
         description: 'Vom Cloudflare-Wecker gesetzt (Cron des Termins, core/registry/schedule.json); manuell leer lassen'
         type: string
         default: ''
+      umfang:
+        description: 'voll = Stammdaten, Bestaende und Kurse (woechentlich); kurse = nur Kurse auffrischen (werktags)'
+        type: choice
+        default: voll
+        options:
+          - voll
+          - kurse
 permissions:
   contents: write
   actions: read
@@ -43,10 +55,11 @@ jobs:
         with:
           name: etf-welt-universum
           path: ${{ runner.temp }}/u/universe.json
-          retention-days: 1
+          retention-days: 9 # die woechentliche Ergaenzung (etf-ergaenzung.sh) liest den letzten Vollauf
 
   emittenten:
     needs: universum
+    if: inputs.umfang != 'kurse'
     runs-on: ubuntu-latest
     # Eine Abfrage-Welle je Anbieter: parallel zur ETF-Probe (Stufe 3) antwortete Vanguard am 19.12.2026 mit HTTP 403.
     concurrency:
@@ -74,12 +87,49 @@ jobs:
         with:
           name: etf-welt-emittenten
           path: ${{ runner.temp }}/c
-          retention-days: 1
+          retention-days: 9 # die woechentliche Ergaenzung (etf-ergaenzung.sh) liest den letzten Vollauf
+
+  nav:
+    needs: universum
+    if: inputs.umfang == 'kurse'
+    runs-on: ubuntu-latest
+    # Dieselbe Gruppe wie der Vollauf: nie zwei Wellen gegen denselben Anbieter.
+    concurrency:
+      group: vorsorge-emittenten-${{ github.ref_name }}
+      cancel-in-progress: false
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Letzten Stand mit NAV-Reihen holen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -uo pipefail
+          STAND=""
+          for id in $(gh run list -R "$GITHUB_REPOSITORY" -w vorsorge-etf-welt.yml --status success -L 10 --json databaseId --jq ".[].databaseId"); do
+            if gh run download "$id" -R "$GITHUB_REPOSITORY" -n etf-welt-letzter-stand -D "$RUNNER_TEMP/s$id" 2>/dev/null && [ -f "$RUNNER_TEMP/s$id/nav.json.gz" ]; then STAND="$RUNNER_TEMP/s$id"; echo "Stand aus Lauf $id"; break; fi
+          done
+          [ -n "$STAND" ] || { echo "::error::Kein Stand mit NAV-Reihen: zuerst einen Lauf mit umfang=voll fahren."; exit 1; }
+          echo "STAND=$STAND" >> "$GITHUB_ENV"
+      - name: Neue Anteilswerte der Anbieter
+        run: |
+          set -euo pipefail
+          node scripts/vorsorge/etf-nav-tag.mjs --stand "$STAND" --out "$RUNNER_TEMP/n" --max-minutes 45
+      - uses: actions/upload-artifact@v4
+        with:
+          name: etf-welt-nav
+          path: ${{ runner.temp }}/n
+          retention-days: 3
 
   kurse:
     needs: universum
     runs-on: ubuntu-latest
-    timeout-minutes: 340
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
@@ -102,22 +152,33 @@ jobs:
             gh run download "$id" -R "$GITHUB_REPOSITORY" -n etf-welt-kurse -D "$RUNNER_TEMP/v/$n" && n=$((n+1)) || echo "Lauf $id ohne Kursreihen"
             [ "$n" -ge 3 ] && break
           done
+          # Welche ETFs die LS-Reihe brauchen und wie sichtbar sie sind, steht in der ausgelieferten Liste.
+          if git fetch --quiet --depth=1 origin refs/heads/data/live; then
+            for f in liste start; do
+              if git show "FETCH_HEAD:vorsorge/data/ucits/$f.json" > "$RUNNER_TEMP/$f.neu"; then mv "$RUNNER_TEMP/$f.neu" "$RUNNER_TEMP/$f.json"; fi
+            done
+          fi
           echo "VORLAUF=$(ls "$RUNNER_TEMP"/v/*/kurse.json 2>/dev/null | paste -sd, -)" >> "$GITHUB_ENV"
       - name: LS-Exchange-Kursreihen
         run: |
           set -euo pipefail
-          node scripts/vorsorge/lsx-prices.mjs --universe "$RUNNER_TEMP/u/universe.json" --out "$RUNNER_TEMP/l" --cache "${VORLAUF:-}" --spacing-ms 1200 --workers 1 --max-minutes 280
+          node scripts/vorsorge/lsx-prices.mjs --universe "$RUNNER_TEMP/u/universe.json" --out "$RUNNER_TEMP/l" --cache "${VORLAUF:-}" --liste "$RUNNER_TEMP/liste.json" --start "$RUNNER_TEMP/start.json" --budget 600 --spacing-ms 1200 --max-minutes 45
       - uses: actions/upload-artifact@v4
         with:
           name: etf-welt-kurse
-          path: ${{ runner.temp }}/l/kurse.json
-          # Vorlauf fuer den naechsten Wochenlauf (der naechste Lauf holt nur, was fehlt oder am aeltesten ist)
+          path: ${{ runner.temp }}/l
+          # Vorlauf fuer den naechsten Lauf (Reihen, LS-IDs, Zeitpunkt der Abrufe und einer Sperre)
           retention-days: 35
 
   bau:
-    needs: [universum, emittenten, kurse]
+    needs: [universum, emittenten, nav, kurse]
+    # Im Kurslauf ist emittenten uebersprungen. Faellt nav aus, wird mit dem letzten NAV-Stand gebaut (Datum bleibt ehrlich).
+    if: ${{ !cancelled() && needs.universum.result == 'success' && needs.kurse.result == 'success' && (needs.emittenten.result == 'success' || inputs.umfang == 'kurse') }}
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    outputs:
+      frische: ${{ steps.frische.outcome }}
+      text: ${{ steps.frische.outputs.text }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -140,25 +201,35 @@ jobs:
         run: |
           set -uo pipefail
           V="$RUNNER_TEMP/vorher"; mkdir -p "$V"; D=""
-          for id in $(gh run list -R "$GITHUB_REPOSITORY" -w vorsorge-etf-welt.yml --status success -L 4 --json databaseId --jq ".[].databaseId|select(. != $LAUF)" | head -3); do
+          for id in $(gh run list -R "$GITHUB_REPOSITORY" -w vorsorge-etf-welt.yml --status success -L 10 --json databaseId --jq ".[].databaseId|select(. != $LAUF)"); do
             if gh run download "$id" -R "$GITHUB_REPOSITORY" -n etf-welt-letzter-stand -D "$V/s$id" 2>/dev/null; then D="$V/s$id${D:+,$D}"; break; fi
             gh run download "$id" -R "$GITHUB_REPOSITORY" -n etf-welt-emittenten -D "$V/e$id" 2>/dev/null && { rm -f "$V/e$id/nav.json"; D="$V/e$id${D:+,$D}"; }
           done
           echo "Vorher: ${D:-keiner}"; echo "VORHER=$D" >> "$GITHUB_ENV"
       - name: ETF-Welt bauen
+        env:
+          UMFANG: ${{ inputs.umfang }}
         run: |
           set -euo pipefail
           I="$RUNNER_TEMP/in"
           # Ergaenzung (scripts/vorsorge/etf-ergaenzung.sh): Anbieterdaten, die von GitHub-Runnern aus gesperrt sind
           # (Vanguard, Invesco u. a.), woechentlich ausserhalb erhoben. Der Lauf selbst gewinnt feldweise, wo er Werte hat.
-          C="$I/etf-welt-emittenten"
+          C="$I/etf-welt-emittenten"; E=""
           if git ls-remote --exit-code --heads origin data/etf-ergaenzung >/dev/null; then
             git fetch --quiet --depth=1 origin refs/heads/data/etf-ergaenzung
             mkdir -p "$RUNNER_TEMP/ergaenzung"; git archive FETCH_HEAD | tar -x -C "$RUNNER_TEMP/ergaenzung"
-            if [ -f "$RUNNER_TEMP/ergaenzung/fonds.json" ]; then C="$RUNNER_TEMP/ergaenzung,$C"; echo "Ergaenzung: $(git log -1 --format=%cs FETCH_HEAD)"; fi
+            if [ -f "$RUNNER_TEMP/ergaenzung/fonds.json" ]; then E="$RUNNER_TEMP/ergaenzung"; echo "Ergaenzung: $(git log -1 --format=%cs FETCH_HEAD)"; fi
           fi
-          if [ -n "${VORHER:-}" ]; then C="$VORHER,$C"; fi
+          if [ "$UMFANG" = kurse ]; then
+            # Kurslauf: der letzte Stand enthaelt Ergaenzung und Vollauf schon zusammengefuehrt und gewinnt; neu sind nur die Anteilswerte.
+            [ -f "${VORHER:-/keiner}/nav.json.gz" ] || { echo "::error::Kein Stand mit NAV-Reihen: zuerst einen Lauf mit umfang=voll fahren."; exit 1; }
+            C="${E:+$E,}$VORHER"; if [ -f "$I/etf-welt-nav/nav.json" ]; then C="$C,$I/etf-welt-nav"; fi
+          else
+            C="${VORHER:+$VORHER,}${E:+$E,}$C"
+          fi
           node products/vorsorge/producer/build-ucits.mjs --universe "$I/etf-welt-universum/universe.json" --collector "$C" --lsx "$I/etf-welt-kurse/kurse.json" --out vorsorge/data/ucits --stand-out "$RUNNER_TEMP/stand"
+          if git fetch --quiet --depth=1 origin refs/heads/data/live && git show FETCH_HEAD:vorsorge/data/ucits/liste.json > "$RUNNER_TEMP/vorher.neu"; then mv "$RUNNER_TEMP/vorher.neu" "$RUNNER_TEMP/vorher.json"; fi
+          node scripts/vorsorge/etf-frische-pruefen.mjs --liste vorsorge/data/ucits/liste.json --vorher "$RUNNER_TEMP/vorher.json"
           node -e 'const l=require("./vorsorge/data/ucits/liste.json"); if (!(l.rows.length > 3000)) { console.error("zu wenige ETFs: " + l.rows.length); process.exit(1); }'
       - uses: actions/upload-artifact@v4
         with:
@@ -171,3 +242,48 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           scripts/ci/push-data-branch.sh data/live vorsorge/data/ucits
+      # Alarm statt Gate: der neue Stand ist geschrieben; zu viele alte Kurse oeffnen ein Issue (Job alarm).
+      - name: Frische-Kennzahl
+        id: frische
+        continue-on-error: true
+        run: |
+          set -uo pipefail
+          rc=0; node scripts/vorsorge/etf-frische-pruefen.mjs --liste vorsorge/data/ucits/liste.json --alarm true --text "$RUNNER_TEMP/frische.txt" || rc=$?
+          P="$RUNNER_TEMP/in/etf-welt-kurse/lauf.json"; if [ -f "$P" ]; then { printf 'LS Exchange: '; cat "$P"; echo; } >> "$RUNNER_TEMP/frische.txt"; fi
+          { echo 'text<<FRISCHE_ENDE'; cat "$RUNNER_TEMP/frische.txt"; echo 'FRISCHE_ENDE'; } >> "$GITHUB_OUTPUT"
+          { echo '### Frische der ETF-Kurse'; echo '```'; cat "$RUNNER_TEMP/frische.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit "$rc"
+
+  # Rot (Job oder Kennzahl) oeffnet ein Issue mit Label pipeline-alarm, ein gruener Lauf schliesst es.
+  alarm:
+    needs: [universum, emittenten, nav, kurse, bau]
+    if: ${{ always() && github.ref == 'refs/heads/main' && github.repository == 'dennismueller10x-sudo/vision-universe-research' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Alarm oeffnen oder schliessen
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ALARM_SOURCE: vorsorge-etf-kurse
+          ALARM_TITLE: ETF-Kurse unter /vorsorge/ sind nicht aktuell
+          RESULT_UNIVERSUM: ${{ needs.universum.result }}
+          RESULT_EMITTENTEN: ${{ needs.emittenten.result }}
+          RESULT_NAV: ${{ needs.nav.result }}
+          RESULT_KURSE: ${{ needs.kurse.result }}
+          RESULT_BAU: ${{ needs.bau.result }}
+          RESULT_FRISCHE: ${{ needs.bau.outputs.frische }}
+          FRISCHE_TEXT: ${{ needs.bau.outputs.text }}
+        run: |
+          set -euo pipefail
+          printf '%s\n' "$FRISCHE_TEXT" > "$RUNNER_TEMP/detail.txt"
+          ALARM_DETAIL_FILE="$RUNNER_TEMP/detail.txt" node scripts/ci/pipeline-alarm.mjs
