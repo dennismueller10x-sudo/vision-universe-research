@@ -247,6 +247,17 @@
       outlook: null
     },
     {
+      /* Europa: die Geschäftszahlen gibt es, aber nicht als Kennzahlen-Block dieser Seite. „Noch nicht veröffentlicht“ wäre falsch. */
+      id: "FIGURES_IN_FUNDAMENTAL",
+      codes: ["FIGURES_IN_FUNDAMENTAL"],
+      headline: "Die Geschäftszahlen stehen in Fundamental",
+      sentence: function () {
+        return "Für europäische Aktien listet Quant die Geschäftszahlen nicht einzeln auf. " +
+          "Umsatz, Gewinn, Bilanz und Cashflow stehen in der Ansicht Fundamental dieser Aktie, soweit gemeldet.";
+      },
+      outlook: null
+    },
+    {
       id: "NO_FIGURES",
       codes: ["NOT_COVERED_BY_FACTOR_EVIDENCE", "NO_EVIDENCE", "INPUT_NOT_MATERIALIZED",
               "NO_COMPARABLE_OBSERVATION", "NO_MEASURABLE_FEATURES"],
@@ -470,7 +481,7 @@
         if (metriken[mi].state !== "AVAILABLE" && metriken[mi].reason) { ersterGrund = metriken[mi].reason; break; }
       }
       out.business = { substantive: daMetriken.length > 0,
-        reason: ersterGrund || (s.quant && s.quant.reason) || "INPUT_NOT_MATERIALIZED",
+        reason: ersterGrund || (s.quant && s.quant.reason) || (s.region === "EUROPE" ? "FIGURES_IN_FUNDAMENTAL" : "INPUT_NOT_MATERIALIZED"),
         detail: { available: daMetriken.length, total: metriken.length } };
     }
     if (hat("evidenceRow")) {
@@ -494,7 +505,8 @@
     if (hat("factors")) {
       var fe = src.factors || {}, items = (fe.change && fe.change.items) || [];
       var vergleichbar = items.filter(function (i) { return i.state === "AVAILABLE"; });
-      out.change = { substantive: vergleichbar.length > 0,
+      /* Für Europa wird keine Faktor-Veränderung erzeugt (wie Setup und Marktmuster): keine Station statt „noch nicht veröffentlicht“. */
+      if (fe.change || !(src.stock && src.stock.region === "EUROPE")) out.change = { substantive: vergleichbar.length > 0,
         reason: fe.state === "AVAILABLE" ? "NO_COMPARABLE_OBSERVATION" : (fe.reason || "NO_COMPARABLE_OBSERVATION"),
         detail: items.length ? { available: vergleichbar.length, total: items.length } : {} };
       /* Die Quant-Ansicht hat keine Screening-Zeile in der Hand, sondern die

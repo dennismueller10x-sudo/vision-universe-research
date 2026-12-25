@@ -165,8 +165,39 @@
         lostCompounding: costsAbs - r.directFees
       };
     }
-    var a = side(p.costA), b = side(p.costB);
-    return { withoutCosts: free.value, a: a, b: b, difference: a.endValue - b.endValue };
+    var a = side(p.costA), b = side(p.costB), real = null;
+    if (p.inflation !== undefined && p.inflation !== null) { // dieselben Endwerte in heutiger Kaufkraft
+      var rl = function (v) { return inflationAdjustedValue(v, p.years, p.inflation); };
+      real = { a: rl(a.endValue), b: rl(b.endValue), difference: rl(a.endValue - b.endValue) };
+    }
+    return { withoutCosts: free.value, a: a, b: b, difference: a.endValue - b.endValue, real: real };
+  }
+
+  /* ------------------------------------------------- Eingaben pruefen
+     Grenzen der Planer-Angaben. Werte ausserhalb (auch schon gespeicherte)
+     wuerden zu NaN, Unendlich oder Milliardenbetraegen fuehren. */
+  var PLAN_LIMITS = { age: [0, 100], targetAge: [1, 100], start: [0, 1e7], lumpSum: [0, 1e7], monthly: [0, 1e5], cost: [0, 0.05], inflation: [-0.02, 0.1],
+    desiredIncome: [0, 1e5], existingIncome: [0, 1e5], payoutYears: [1, 50], kids: [0, 3] };
+  var RETURN_LIMITS = [-0.2, 0.2];
+  /** Eingabe -> Zahl: leer oder unlesbar ergibt den Ersatzwert; beides in der Einheit des Feldes, danach begrenzt und skaliert. */
+  function inputNumber(raw, o) {
+    o = o || {};
+    var v = parseFloat(String(raw === undefined || raw === null ? "" : raw).replace(",", "."));
+    if (!Number.isFinite(v)) v = o.fallback;
+    if (!Number.isFinite(v)) return o.fallback;
+    var lim = function (x) { return x === undefined || x === null || x === "" || !Number.isFinite(Number(x)) ? null : Number(x); };
+    if (lim(o.min) !== null) v = Math.max(lim(o.min), v);
+    if (lim(o.max) !== null) v = Math.min(lim(o.max), v);
+    return v * (o.scale || 1);
+  }
+  /** Gespeicherten Plan bereinigen: unlesbare Werte durch die Vorgabe ersetzen, unsinnige begrenzen. */
+  function cleanPlan(pl, defaults) {
+    var out = Object.assign({}, defaults, pl || {}), dr = (defaults && defaults.returns) || {}, r = out.returns || {};
+    var one = function (v, d, l) { return typeof v === "number" && Number.isFinite(v) ? Math.min(l[1], Math.max(l[0], v)) : d; };
+    Object.keys(PLAN_LIMITS).forEach(function (k) { if (out[k] !== undefined) { out[k] = one(out[k], defaults && defaults[k], PLAN_LIMITS[k]); if (out[k] === undefined) delete out[k]; } });
+    out.returns = {};
+    ["konservativ", "basis", "optimistisch"].forEach(function (k) { out.returns[k] = one(r[k], dr[k], RETURN_LIMITS); });
+    return out;
   }
 
   /* --------------------------------------------- Zielwahrscheinlichkeit
@@ -357,6 +388,7 @@
     VERSION: VERSION, DEFAULT_SCENARIOS: DEFAULT_SCENARIOS,
     netAnnualReturn: netAnnualReturn, monthlyRate: monthlyRate,
     futureValue: futureValue, realFutureValue: realFutureValue, historicalScenarios: historicalScenarios,
+    PLAN_LIMITS: PLAN_LIMITS, RETURN_LIMITS: RETURN_LIMITS, inputNumber: inputNumber, cleanPlan: cleanPlan,
     inflationAdjustedValue: inflationAdjustedValue, inflate: inflate,
     requiredSavingsRate: requiredSavingsRate, requiredCapital: requiredCapital,
     retirementIncome: retirementIncome, withdrawalScenario: withdrawalScenario,

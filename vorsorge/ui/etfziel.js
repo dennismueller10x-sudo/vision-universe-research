@@ -442,7 +442,7 @@
           clearTimeout(s._t); s._t = setTimeout(body, 350); return;
         }
         var id = e.target.id;
-        if (id === "ez-rate" || id === "ez-start" || id === "ez-jahre") { var v = Math.max(0, +e.target.value || 0); p[id.slice(3)] = id === "ez-jahre" ? Math.min(50, Math.max(1, Math.round(v) || 1)) : v; save(); proj(); }
+        if (id === "ez-rate" || id === "ez-start" || id === "ez-jahre") { var v = Math.min(id === "ez-rate" ? 1e5 : 1e7, Math.max(0, +e.target.value || 0)); p[id.slice(3)] = id === "ez-jahre" ? Math.min(50, Math.max(1, Math.round(v) || 1)) : v; save(); proj(); }
       });
       root.addEventListener("click", function (e) {
         var b = e.target.closest("button,a"); if (!b) return;

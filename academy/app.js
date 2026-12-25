@@ -39,7 +39,7 @@
         Shell.el("p", { class: "vu-a-body", html: "<strong>" + featured.editorialHook + "</strong>" }),
         Shell.el("p", { class: "vu-a-body", text: featured.shortDescription })
       ]),
-      Shell.el("a", { class: "vu-a-pilot-cta", href: featured.path, text: "Experience öffnen →" })
+      Shell.el("a", { class: "vu-a-pilot-cta", href: featured.path, text: "Jetzt ausprobieren →" })
     ]));
   }
 

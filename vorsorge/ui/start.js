@@ -95,7 +95,7 @@
         '<div id="vs-ten" style="margin-top:12px"></div>' +
         '<div class="vu-grid" style="margin-top:10px">' + VS.tile("Du zahlst ein", F.eur(p.amount * 12 * YEARS), YEARS + " × " + F.eur(p.amount * 12)) + VS.tile("Bei 5 % pro Jahr", "≈ " + F.eur(round100(vals[1])), "Linie im Chart") + '</div>' +
         '<div class="vs-kv" style="border-top:1px solid var(--line);margin-top:6px"><span class="vu-sm"><b>Spanne bei 3–7 % (gestrichelt)</b></span><b class="num">' + F.eur(round100(vals[0])).replace(" €", "") + '–' + F.eur(round100(vals[2])) + '</b></div>' +
-        '<div class="vu-box vu-box--ink" style="margin-top:10px"><span class="vu-sm"><b style="color:var(--accent)">Keine Prognose.</b> Gerechnet vor Kosten, Steuern und Inflation. Es kann auch weniger werden, zwischendurch auch Verlust.</span></div>' +
+        '<div class="vu-box vu-box--ink" style="margin-top:10px"><span class="vu-sm"><b>Keine Prognose.</b> Gerechnet vor Kosten, Steuern und Inflation. Es kann auch weniger werden, zwischendurch auch Verlust.</span></div>' +
         '<details class="vu-more" style="margin-top:10px"><summary>So ist gerechnet</summary><div class="vu-more-body">Rechenbeispiel mit Annahme: ' + F.eur(p.amount) + ' am Ende jedes Monats, ' + YEARS + ' Jahre, gleichbleibend 3 %, 5 % oder 7 % pro Jahr vor Kosten, monatlich verzinst (Planer-Formel: V(t+1) = V(t) · (1 + r) + Rate). Keine Kosten, Steuern, Inflation oder Zulagen eingerechnet.</div></details>',
         cta("#/start/3", "Verstanden, weiter"));
       var pts = function (x) { var a = []; for (var y = 0; y <= YEARS; y++) a.push([y, fv(p.amount, y, x)]); return a; };

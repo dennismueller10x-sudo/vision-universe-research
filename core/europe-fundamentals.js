@@ -43,19 +43,23 @@
                       nur bei Gewinn
         KUV           Boersenwert / Umsatz (TTM, sonst Geschaeftsjahr)
         FCF-Rendite   Free Cashflow (TTM, sonst GJ) / Boersenwert
-        Dividenden-   gezahlte Dividende (GJ) / (Kurs x Aktien) wie
-        rendite       discover/engines/unternehmen.js
+        Dividenden-   gezahlte Dividende (zwoelf Monate, sonst GJ) /
+        rendite       (Kurs x Aktien) wie discover/engines/unternehmen.js;
+                      auch dessen Regel dividendePeriodeVeraltet: ist nach
+                      dem Geschaeftsjahr schon die naechste Saison vorbei,
+                      steht keine Rendite da (DIVIDEND_PERIOD_STALE) und der
+                      alte Wert nur mit Zeitraum in dividendYieldStale
         KBV, EV, EV/Umsatz, EV/EBITDA, Kurs/FCF wie build-universe.mjs.
 
    UMD: Browser (globalThis.VUCore.EuropeFundamentals), Node (require).
    ========================================================================= */
 (function (root, factory) {
   "use strict";
-  var api = factory();
+  var api = factory(root);
   if (typeof module === "object" && module.exports) module.exports = api;
   root.VUCore = root.VUCore || {};
   root.VUCore.EuropeFundamentals = api;
-})(typeof globalThis !== "undefined" ? globalThis : this, function () {
+})(typeof globalThis !== "undefined" ? globalThis : this, function (root) {
   "use strict";
 
   var VERSION = "europe-fundamentals-eur-1.0.0";
@@ -198,6 +202,14 @@
     return a && isNum(a.v) && a.v > 0 ? a.v : null;
   }
 
+  /* Eine Regel fuer die veraltete Ausschuettung: discover/engines/unternehmen.js#dividendePeriodeVeraltet (im Browser vorher geladen,
+     fundamental/app.js#EU_SCRIPTS). Ohne die Regel gilt der Jahreswert als veraltet: lieber keine Rendite als eine alte. */
+  function dividendStale(fyEnd, priceDate) {
+    var U = root && root.VUDiscover && root.VUDiscover.Unternehmen;
+    if (!U && typeof module === "object" && module.exports && typeof require === "function") U = require("../discover/engines/unternehmen.js");
+    return U && U.dividendePeriodeVeraltet ? U.dividendePeriodeVeraltet(fyEnd, priceDate) : true;
+  }
+
   /**
    * Bewertung in Euro.
    *   p      Projektion (Originalwaehrung)
@@ -233,8 +245,13 @@
     var fcf = ttmOf(f, "free_cash_flow") || annualOf(f, "free_cash_flow");
     if (mcap !== null && fcf && isNum(fcf.v)) out.fcfYield = fcf.v / mcap; else why("fcfYield", mcap === null ? out.reasons.marketCap : "SOURCE_MISSING", "free_cash_flow");
     if (mcap !== null && fcf && isNum(fcf.v) && fcf.v > 0) out.pFcf = mcap / fcf.v; else why("pFcf", mcap === null ? out.reasons.marketCap : fcf && fcf.v <= 0 ? "NEG_FCF" : "SOURCE_MISSING", "free_cash_flow");
-    var div = annualOf(f, "dividends_paid"), dsh = dividendShares(f);
-    if (div && isNum(div.v) && dsh) out.dividendYield = Math.abs(div.v) / (quote.price * dsh);
+    var divTtm = ttmOf(f, "dividends_paid"), div = divTtm || annualOf(f, "dividends_paid"), dsh = dividendShares(f);
+    if (div && isNum(div.v) && dsh) {
+      var dy = Math.abs(div.v) / (quote.price * dsh), stale = divTtm ? false : dividendStale(div.end, quote.date);
+      out.dividendPeriod = divTtm ? { art: "TTM", bis: div.end || null } : { art: "GJ", fy: div.fy || null, bis: div.end || null };
+      if (stale) { out.dividendYieldStale = dy; why("dividendYield", "DIVIDEND_PERIOD_STALE"); }
+      else out.dividendYield = dy;
+    }
     else why("dividendYield", "NO_DIVIDEND", "dividends_paid");
     var eq = annualOf(f, "stockholders_equity");
     if (mcap !== null && eq && eq.v > 0) out.pb = mcap / eq.v; else why("pb", mcap === null ? out.reasons.marketCap : eq && eq.v < 0 ? "NEG_EQUITY" : "SOURCE_MISSING", "stockholders_equity");

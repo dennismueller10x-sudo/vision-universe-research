@@ -481,14 +481,14 @@
       '<section class="vu-box vs-ixeu" id="vs-ix-eu" aria-label="In der EU kaufbar"><div class="vs-row-sb"><span class="vu-ltag">In der EU kaufbar</span>' + VS.verdict("strong", "UCITS") + '</div><p class="vu-sm" style="margin-top:6px">EU-Fondsregister wird geladen …</p></section>' +
       VS.sect("Marktabbild", "#/etf/" + encodeURIComponent(sym) + "?fonds=1", "US-Fonds " + sym) + '<div class="vu-box"><div id="vs-ix-chart"></div><p class="vu-xs vu-mu" id="vs-ix-chartnote" style="margin-top:6px"></p></div>' +
       '<div class="vs-kt2" id="vs-ix-kt"></div><div class="vs-eps" id="vs-ix-eps"></div>',
-      { dm: [["Index-Seite", "Kennzahlen, Chart, Bestände und Kosten vom US-Fonds " + esc(sym) + " als Marktabbild des Index. Kaufbar in der EU sind UCITS-ETFs auf denselben Index; deren Kurse und Kosten liegen noch nicht vor."]] });
+      { dm: [["Index-Seite", "Kennzahlen, Chart, Bestände und Kosten vom US-Fonds " + esc(sym) + " als Marktabbild des Index. Kaufbar in der EU sind UCITS-ETFs auf denselben Index; deren Kurse und Kosten stehen in der ETF-Welt."]] });
     root.querySelector("[data-vu-watch]").onclick = function () { var on = watchToggle(sym); this.setAttribute("aria-pressed", String(on)); };
     VS.ucitsRegister().then(function (reg) {
       var u = VS.ucitsOnIndex(reg, ix), box = root.querySelector("#vs-ix-eu");
       box.innerHTML = '<div class="vs-row-sb"><span class="vu-ltag">In der EU kaufbar</span>' + VS.verdict("strong", "UCITS") + '</div>' +
-        '<p class="vu-sm" style="margin-top:6px"><b>' + u.count.toLocaleString("de-DE") + ' UCITS-ETFs</b> auf ' + esc(ix.name.replace(/ /g, "-")) + '-Indizes stehen im EU-Fondsregister' + (u.examples.length ? ", zum Beispiel:" : ".") + '</p>' +
+        '<p class="vu-sm" style="margin-top:6px"><b>' + u.count.toLocaleString("de-DE") + ' Anteilklassen von UCITS-ETFs</b> auf ' + esc(ix.name.replace(/ /g, "-")) + '-Indizes stehen im EU-Fondsregister' + (u.examples.length ? ", zum Beispiel:" : ".") + '</p>' +
         u.examples.map(function (x) { return '<div class="vs-kv"><span class="vu-sm"><b>' + esc(x.fundName) + '</b></span><span class="vu-xs vu-mu vs-mono"><b>' + esc(x.isin) + '</b></span></div>'; }).join("") +
-        '<p class="vu-xs vu-mu" style="margin-top:6px">ESMA-Register, Stand ' + F.date(reg.runDate) + '. ' + VS.UCITS_EXAMPLE_LABEL + '. Kurse und Kosten folgen, sobald EU-Kurse vorliegen.</p>';
+        '<p class="vu-xs vu-mu" style="margin-top:6px">ESMA-Register, Stand ' + F.date(reg.runDate) + '. ' + VS.UCITS_EXAMPLE_LABEL + '. <a href="#/etfs?q=' + encodeURIComponent(ix.name) + '">Kosten und Wertentwicklung in der ETF-Welt</a></p>';
     }).catch(function () { root.querySelector("#vs-ix-eu").innerHTML = '<span class="vu-ltag">In der EU kaufbar</span><p class="vu-sm" style="margin-top:6px">Das EU-Fondsregister ist gerade nicht erreichbar. UCITS-ETFs auf den ' + esc(ix.name) + ' sind bei Banken und Brokern in der EU erhältlich.</p>'; });
     VS.master().then(function (m) { return Promise.all([m, VS.etf(sym)]); }).then(function (res) {
       var m = res[0], d = res[1], e = m.find(sym), mt = d.metrics;
@@ -786,7 +786,7 @@
       var host = root.querySelector("#vs-wl");
       var euBlock = euItems.length ? '<div class="vs-card" style="margin-top:14px"><p class="vs-label">Europäische Anteilklassen</p>' + euItems.map(function (x) {
         return '<div class="vs-row"><span><a href="#/europa/' + esc(x.isin) + '"><b>' + esc(x.isin) + '</b></a> ' + esc(x.name) + '</span><span class="vs-fine" style="text-align:right">' + (x.reg ? "UCITS-Zuordnung über ESMA-Register" + (x.reg.hosts.indexOf("DE") >= 0 ? " · Vertrieb in Deutschland gemeldet" : "") : "kein Registertreffer") + '</span></div>'; }).join("") +
-        '<p class="vs-fine" style="margin-top:6px">Für europäische Anteilklassen sind Kurse, Holdings und Kosten noch nicht verfügbar.</p></div>' : "";
+        '<p class="vs-fine" style="margin-top:6px">Kurse, Bestände und Kosten europäischer Anteilklassen: <a href="#/etfs">ETF-Welt</a>.</p></div>' : "";
       if (!list.length && euItems.length) { host.innerHTML = euBlock; return; }
       if (!list.length) { host.innerHTML = '<div class="vs-card soft vs-empty">Noch keine ETFs beobachtet. Öffne einen ETF und tippe auf „♡ Beobachten“.<div class="vs-tabs" style="justify-content:center"><a class="vs-pill primary" href="#/etfs">ETFs entdecken</a></div></div>'; return; }
       var changed = list.filter(function (e) { return e.holdingsChanges > 0; });

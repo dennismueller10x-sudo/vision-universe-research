@@ -613,9 +613,9 @@
     var satz = richtung === "UP"
       ? "Ähnliche Situationen hatten historisch mehr Aufwärts- als Abwärtsasymmetrie."
       : richtung === "DOWN"
-        ? "Historisch war das Chance-Risiko-Verhältnis in ähnlichen Situationen ungünstig."
+        ? "Ähnliche Situationen hatten historisch mehr Abwärts- als Aufwärtsasymmetrie."
         : richtung === "BALANCED"
-          ? "Historisch hielten sich Chance und Risiko in ähnlichen Situationen die Waage."
+          ? "Aufwärts- und Abwärtsasymmetrie hielten sich in ähnlichen Situationen historisch die Waage."
           : null;
 
     return {

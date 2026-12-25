@@ -24,10 +24,10 @@
     WATCH: ['Auf Beobachtung', 'Könnte ein Muster bilden.', 'none'],
     SETUP: ['Wartet', 'Kurs noch unter der Zone laut Methode.', 'none'],
     ENTRY_READY: ['Plan fertig', 'Zone und Ungültig-Marke laut Methode stehen fest.', 'mid'],
-    TRIGGERED: ['Aufgenommen', 'Das Musterdepot nimmt die Aktie auf.', 'mid'],
-    ACTIVE: ['Im Musterdepot', 'Läuft nach Regel weiter.', 'mid'],
+    TRIGGERED: ['Aufgenommen', 'Der Kurs erreicht die Zone; die Regel beginnt.', 'mid'],
+    ACTIVE: ['Regel läuft', 'Läuft nach Regel weiter.', 'mid'],
     WARNING: ['Warnzeichen laut Methode', 'Eine Regel meldet Schwäche.', 'weak'],
-    EXIT: ['Abgegeben', 'Musterdepot gibt ab: Regel sagt raus.', 'none'],
+    EXIT: ['Wird abgegeben', 'Regel sagt raus.', 'none'],
     CLOSED: ['Abgegeben', 'Regel sagt raus; Ergebnis im Protokoll.', 'none'],
     INVALIDATED: ['Muster zerfallen', 'Der Kurs fiel unter die Ungültig-Marke laut Methode.', 'weak'],
     RETIRED_BY_RULE_VERSION: ['Durch neue Regel ersetzt', 'Eine neue Regelversion hat den Eintrag abgelöst.', 'none'],
@@ -97,10 +97,10 @@
   }
   function bindPage(main) {
     U.bindHelp(main);
-    U.bindPops(main);
+    U.bindPops(main, { back: true });
     main.addEventListener('click', function (e) {
       var b = e.target.closest && e.target.closest('[data-sheet]');
-      if (b) { e.preventDefault(); U.openSheet(document.getElementById(b.getAttribute('data-sheet'))); }
+      if (b) { e.preventDefault(); var sh0 = document.getElementById(b.getAttribute('data-sheet')); U.openSheet(sh0); if (U.sheetBack) U.sheetBack(sh0); }
     });
     document.addEventListener('click', function (e) {
       var c = e.target.closest && e.target.closest('[data-close]');
@@ -144,7 +144,7 @@
     if (!F) return '';
     var part = function (title, sub, labels, bar) { return '<div class="st-r-flowx"><b>' + esc(title) + '</b><span class="vu-sm vu-mu">' + esc(sub) + '</span>' + bar + labels.map(function (l) { return '<p class="vu-sm"><b>' + esc(l[0]) + ':</b> ' + esc(l[1]) + '</p>'; }).join('') + '</div>'; };
     return part('Erkennen: zeigt die Aktie das Muster?', 'Für alle 13 Methoden, jeden Tag, über alle US-Aktien. Drei Stufen.', F.ERK, F.erk(2)) +
-      part('Musterdepot: was würde die Regel tun?', 'Für die fünf Methoden mit Musterdepot. Vier Schritte, ohne echtes Geld.', F.DEP.concat([F.BROKEN]), F.dep(2));
+      part('Ablauf: was würde die Regel tun?', 'Für die fünf Methoden mit Musterdepot. Vier Schritte, ohne echtes Geld. Ein Platz im Musterdepot ist begrenzt: nicht jede Aktie, bei der die Regel läuft, belegt einen.', F.DEP.concat([F.BROKEN]), F.dep(2));
   }
   /* Stufen-Balken je Methode (schwarz / grau / neongrün) */
   function sbar(by, mx) {
@@ -272,7 +272,7 @@
     return '<header class="st-k-top">' + (x.back ? '<a class="st-k-back" href="' + esc(x.back[0]) + '" aria-label="' + esc(x.back[1]) + '">' + U.glyph('back', 18) + '</a>' : '') +
       '<div class="st-k-top-t">' + (x.eyebrow ? '<div class="vu-ltag">' + esc(x.eyebrow) + '</div>' : '') + '<h1 class="' + esc(x.cls || 'st-x-lt') + ' st-k-h1">' + esc(title) + '</h1></div>' + (x.right || '') + '</header>';
   }
-  function pop(title, body, id) { return U.popup({ id: id || 'st-k-pop', title: title, body: body, cls: 'st-k-sheet' }); }
+  function pop(title, body, id) { return U.popup({ id: id || 'st-k-pop', title: title, body: body, cls: 'st-k-sheet', back: true }); }
   /* Monogramm des Urhebers einer Methode (zwei Buchstaben aus dem Namen; kein Foto, keine erfundene Person). */
   function mono(author) {
     var a = String(author || '').split(/\s*,\s*/).filter(Boolean), w;
@@ -308,7 +308,7 @@
       '<span class="st-x-zbl' + (sm ? ' st-x-zbl--xs st-r-sfoot' : '') + '">' + (o && o.key ? pts.slice().sort(function (a, b) { return (isNum(a.v) ? a.v : Infinity) - (isNum(b.v) ? b.v : Infinity); }) : pts).map(function (p) { return '<span>' + (o && o.key ? '<i class="st-x-dot' + (p.cls ? ' st-x-dot--' + esc(p.cls) : '') + '"></i> ' : '') + esc(p.label) + (sm ? ' ' : '<br>') + '<b class="vu-num">' + fmt(p.v) + '</b>' + (p.sub ? '<small>' + esc(p.sub) + '</small>' : '') + '</span>'; }).join('') + '</span>';
   }
   /* Protokoll als Zeitleiste: list [{date, st, methods[], price, res[], inn}] */
-  var EVW = { SETUP: 'Wartet', ENTRY_READY: 'Plan fertig', ACTIVE: 'Musterdepot nimmt auf', ACTIVE_AGAIN: 'Warnzeichen vorbei', WARNING: 'Warnzeichen laut Methode', CLOSED: 'Musterdepot gibt ab', INVALIDATED: 'Muster zerfallen' };
+  var EVW = { SETUP: 'Wartet', ENTRY_READY: 'Plan fertig', ACTIVE: 'Regel nimmt auf', ACTIVE_AGAIN: 'Warnzeichen vorbei', WARNING: 'Warnzeichen laut Methode', CLOSED: 'Regel gibt ab', INVALIDATED: 'Muster zerfallen' };
   var JOIN = { TRIGGERED: 'ACTIVE', EXIT: 'CLOSED' };
   function eventsOf(entries, S) {
     var ev = {};
@@ -354,10 +354,11 @@
   }
 
   /* Belegte Plätze der Musterdepots (portfolio.json; wird nach dem ersten Bild nachgeladen und blockiert nichts). */
-  var SEATS = null;
+  var SEATS = null, HELD = null;
+  function inDepot(id, x) { return !!(F && F.inDepot && F.inDepot(HELD, id, x)); }
   function loadSeats(X) {
     return X.getJSON('portfolio.json').then(function (pf) {
-      SEATS = {};
+      SEATS = {}; HELD = F && F.depotOf ? F.depotOf(pf) : null;
       Object.keys((pf && pf.strategies) || {}).forEach(function (id) { var p = pf.strategies[id], mx = p.config && p.config.maxPositions; if (isNum(mx) && mx > 0) SEATS[id] = [p.openCount || 0, mx]; });
       return SEATS;
     });
@@ -505,14 +506,14 @@
   }
   function home(D, X) {
     var sig = D.signals, c = sig.counts || {}, main = page(X.main, X), rg = D.market && D.market.regime;
-    var prep = (c.SETUP || 0) + (c.ENTRY_READY || 0), held = (c.ACTIVE || 0) + (c.WARNING || 0) + (c.EXIT || 0);
+    var prep = (c.SETUP || 0) + (c.ENTRY_READY || 0), held = (c.TRIGGERED || 0) + (c.ACTIVE || 0) + (c.WARNING || 0);
     var ABOUT = 'Methoden der Profis';
     main.classList.add('stp');
     if (window.VUNavigation && window.VUNavigation.rahmen) window.VUNavigation.rahmen({ tabs: 'inhalt' });
     append(main, '<h1 class="st-x-lt vu-visually-hidden">Supertrader: ' + ABOUT + '</h1>' +
       tpl('st-k-about', (window.VUInfo && window.VUInfo.steckbrief ? window.VUInfo.steckbrief({ lead: '', tags: [['leute', '13 Profi-Methoden'], ['neu', 'Jeden Morgen'], ['amt', 'Alle US-Aktien'], ['buch', 'Musterdepot']],
         bild: { h: 'Vom Markt zum Plan', svg: stFunnel() },
-        ablauf: { h: 'Musterdepot in 5 Schritten', steps: ['Wartet', 'Aufgenommen', 'Im Depot', 'Abgegeben', 'Zerfallen'] },
+        ablauf: { h: 'Die Regel in 5 Schritten', steps: ['Wartet', 'Aufgenommen', 'Regel läuft', 'Abgegeben', 'Zerfallen'] },
         features: { h: 'Was du bekommst', items: window.VUInfo.TEXT.supertrader } }) : '<p class="st-k-plain">13 Trader-Methoden als feste Regeln, jeden Tag auf alle US-Aktien.</p>' + flowExplain()) + '<p class="st-k-fine">' + LEGAL_LINE + '</p>'));
     stpTabs(main);
     /* Heute: Trichter der drei Stufen (Prototyp: Kachel p16, Balken 100 / 62 / 38 %, Zahl 34 px) und die Marktlage in einer Zeile. */
@@ -537,13 +538,15 @@
     var exHost = document.createElement('div'); main.appendChild(exHost);
     var navHost = document.createElement('div'); main.appendChild(navHost);
     railHost.innerHTML = stpSh('Die Trader', { id: 'stp-tr' }) + '<div class="stp-px">' + U.skeleton('rows') + '</div>';
-    /* Musterdepots (Prototyp: eine Kachel mit belegten Plätzen je Depot). Die Zählung des Ablaufs steht im Fenster der Kachel. */
-    var depStats = U.stats([{ value: n0(prep), label: 'warten' }, { value: n0(c.TRIGGERED || 0), label: 'heute aufgenommen' }, { value: n0(held), label: 'im Musterdepot', tone: 'lime' }, { value: n0(c.CLOSED || 0), label: 'abgegeben' }], { label: 'Musterdepots, ohne echtes Geld' });
+    /* Musterdepots (Prototyp: eine Kachel mit belegten Plätzen je Depot). Die Zählung des Ablaufs steht im Fenster der Kachel: sie zählt
+       Einträge der fünf Methoden (Methode × Aktie, wie die Treffer), nicht die Plätze im Depot. */
+    var depStats = U.stats([{ value: n0(prep), label: 'warten' }, { value: n0(held), label: 'Regel läuft', tone: 'lime' }, { value: n0(c.CLOSED || 0), label: 'seit Beginn abgegeben' }], { label: 'Einträge der fünf Methoden, ohne echtes Geld' });
     depHost.innerHTML = stpSh('Musterdepots', { id: 'stp-dep', href: '/supertrader/treffer/', link: 'Rechenmodell, kein echtes Geld' }) + '<div class="stp-px"><button type="button" class="stp-tile stp-tap stp-dep" data-stp-dep aria-haspopup="dialog"><span data-seats>' + depStats + '</span><span class="stp-vh">, Musterdepots: belegte Plätze und Ablauf öffnen</span></button></div>';
     var depRows = '';
     onTap(depHost, 'data-stp-dep', function () {
-      pop('Musterdepots', '<div class="stp-sheet"><p class="stp-sm stp-sec">Fünf Methoden haben ein Musterdepot. Es zeigt, was die Regel tun würde. Rechenmodell, kein echtes Geld.</p><div class="stp-card stp-mt12">' + depStats + '</div>' +
-        (depRows ? '<div class="stp-card stp-mt8">' + depRows + '</div>' : '') +
+      pop('Musterdepots', '<div class="stp-sheet"><p class="stp-sm stp-sec">Fünf Methoden haben ein Musterdepot. Es zeigt, was die Regel tun würde. Rechenmodell, kein echtes Geld.</p>' +
+        (depRows ? '<div class="stp-eb stp-mt12">Belegte Plätze</div><div class="stp-card stp-mt8">' + depRows + '</div>' : '') +
+        '<div class="stp-eb stp-mt12">Einträge im Ablauf</div><div class="stp-card stp-mt8">' + depStats + '</div><p class="stp-xs stp-mut stp-mt8">Gezählt je Methode und Aktie. Die Regel läuft bei mehr Aktien, als ein Musterdepot Plätze hat.</p>' +
         '<a class="stp-btn stp-mt16" href="/supertrader/treffer/">Alle Treffer zeigen</a></div>', 'st-k-dep');
     });
     /* Wie belastbar? (Prototyp: Zahl 40 px, Balken 18 px, Zeile darunter, ein Satz). */
@@ -576,8 +579,16 @@
       var rows = []; Object.keys(sum.top || {}).forEach(function (k) { (sum.top[k] || []).forEach(function (r) { if (r.s === 'MODELED_TRADE_PLAN') rows.push(r); }); });
       var seen = {}; rows = rows.sort(function (a, b) { return Math.abs(isNum(a.pd) ? a.pd : 9) - Math.abs(isNum(b.pd) ? b.pd : 9); }).filter(function (r) { if (seen[r.t]) return false; seen[r.t] = 1; return true; });
       var nPlan = by.MODELED_TRADE_PLAN || rows.length, shown = rows.slice(0, 3);
-      planHost.innerHTML = stpSh('Plan fertig heute', { id: 'stp-plan', href: '/supertrader/treffer/?schritt=plan', link: 'Alle ' + n0(nPlan) }) +
+      /* „Alle“ führt zu genau diesen Plänen (13 Methoden, summary.json), nicht zu den Treffern der fünf Musterdepots (signals.json):
+         eine Methode → ihre Liste mit der Stufe „Plan fertig“, mehrere → Fenster mit je einer Zeile. */
+      var planBy = list.filter(function (s) { return ((s.counts.byStage || s.counts || {}).MODELED_TRADE_PLAN || 0) > 0; }), planUrl = function (s) { return '/supertrader/strategies/?sf=' + s.candidateId + '&stufe=plan'; };
+      planHost.innerHTML = stpSh('Plan fertig heute', nPlan && planBy.length ? { id: 'stp-plan', href: planBy.length === 1 ? planUrl(planBy[0]) : '#alle-plaene', link: 'Alle ' + n0(nPlan) } : { id: 'stp-plan' }) +
         '<div class="stp-px stp-plans">' + (shown.length ? shown.map(function (r) { return planTile(r, S); }).join('') : U.blank('Heute hat keine Aktie einen fertigen Plan.')) + '</div>';
+      var allPlans = planHost.querySelector('a[href="#alle-plaene"]');
+      if (allPlans) allPlans.addEventListener('click', function (e) {
+        e.preventDefault();
+        pop('Plan fertig heute', '<div class="stp-sheet"><p class="stp-sm stp-sec">Zone und Ungültig-Marke stehen fest. Gezählt je Methode und Aktie.</p><div class="stp-card stp-mt12">' + planBy.map(function (s) { return '<a class="stp-dlink" href="' + esc(planUrl(s)) + '"><span class="stp-fl stp-sb"><b class="stp-sm stp-b8">' + esc(cn(s)) + '</b><span class="stp-sm stp-b8">' + n0((s.counts.byStage || s.counts).MODELED_TRADE_PLAN) + '</span></span></a>'; }).join('') + '</div></div>', 'st-k-plans');
+      });
       onTap(planHost, 'data-k-plan', function (key) { var r = rows.filter(function (x) { return x.c + '|' + x.t === key; })[0]; if (r) planSheet(r, S, X); });
       /* Neu heute: Einträge (Methode × Aktie), die gegenüber dem Vortag dazugekommen oder weggefallen sind (summary.json#changes). */
       var ch = sum.changes;
@@ -697,7 +708,7 @@
       '<div class="st-k-mhero-id">' + monoHtml(author, 'st-k-mono--xl') + '<h1 class="vu-lt">' + esc(trader) + '<span>' + esc(pattern) + '</span></h1></div>' +
       '<p>' + esc((m ? m.plain : s.tagline || '') + ' Nach ' + author + ', als feste Regel umgesetzt.') + '</p>' +
       '<div class="st-x-g2">' + (cid ? '<a class="st-x-mini st-k-mini" href="/supertrader/strategies/?sf=' + esc(cid) + '">' : '<div class="st-x-mini st-k-mini">') + '<b class="st-k-big vu-num" data-today>…</b><small>Heute erkannt</small>' + (cid ? '<span class="st-k-go">' + U.glyph('next', 14) + '</span></a>' : '</div>') +
-      '<div class="st-x-mini st-k-mini" data-depot><b class="st-k-big vu-num">' + (hasSeats ? n0(mp.openCount || 0) + ' von ' + n0(cfg.maxPositions) : n0(nHeld)) + '</b><small>' + (hasSeats ? 'Plätzen im Musterdepot' : 'im Musterdepot') + '</small>' + (hasSeats ? seats(mp.openCount || 0, cfg.maxPositions) : '') + '</div></div></header>');
+      '<div class="st-x-mini st-k-mini" data-depot><b class="st-k-big vu-num">' + (hasSeats ? n0(mp.openCount || 0) + ' von ' + n0(cfg.maxPositions) : n0(nHeld)) + '</b><small>' + (hasSeats ? 'Plätzen im Musterdepot' : 'Aktien, bei denen die Regel läuft') + '</small>' + (hasSeats ? seats(mp.openCount || 0, cfg.maxPositions) : '') + '</div></div></header>');
     if (cid) X.getJSON('sf-candidates/summary.json').then(function (sum) {
       var q = sum.strategies.filter(function (x) { return x.candidateId === cid; })[0], b = main.querySelector('[data-today]');
       b.textContent = q ? n0(q.counts.published) + (q.counts.published === 1 ? ' Aktie' : ' Aktien') : '–';
@@ -706,15 +717,17 @@
     var th = N && cid ? N.think(cid) : null;
     if (th) append(main, sh('So denkt die Methode') + '<div class="st-x-g3 st-k-think">' + th.map(function (t, i) { return '<div class="st-x-card st-x-think"><span class="st-x-stepn">' + (i + 1) + '</span><b>' + esc(t[0]) + '</b><span>' + esc(t[1]) + '</span></div>'; }).join('') + '</div>');
 
-    /* Im Musterdepot gerade: der Eintrag, der der Zone am nächsten ist (sonst die jüngste Aufnahme) */
+    /* Zuerst eine Aktie, die einen Platz im Musterdepot belegt (jüngste Aufnahme); sonst die, die der Zone am nächsten ist; sonst die
+       jüngste, bei der die Regel läuft. Die Überschrift sagt, was davon es ist. */
+    if (F && F.depotOf && D.portfolio) HELD = F.depotOf(D.portfolio);
     var near = st.open.filter(function (x) { return !x.entry && (x.state === 'ENTRY_READY' || x.state === 'SETUP'); }).sort(function (a, b) { return (a.state === 'ENTRY_READY' ? 0 : 1) - (b.state === 'ENTRY_READY' ? 0 : 1) || X.dist(a) - X.dist(b); });
     var held = st.open.filter(function (x) { return x.entry; }).sort(function (a, b) { return String(b.entry.date || '').localeCompare(String(a.entry.date || '')); });
-    var first = near[0] || held[0];
-    append(main, sh('Im Musterdepot gerade'));
+    var seated = held.filter(function (x) { return inDepot(id, x); })[0], first = seated || near[0] || held[0];
+    append(main, sh(seated ? 'Im Musterdepot gerade' : near[0] ? 'Als Nächstes an der Zone' : 'Regel läuft gerade'));
     var pos = document.createElement('div'); main.appendChild(pos);
     if (first) {
       var lv = first.levels || {}, close = first.lastPrice, step = F ? F.stepOfState(first.state) : 0, dist = isNum(lv.trigger) && isNum(close) && close > 0 ? lv.trigger / close - 1 : null;
-      var sub = first.entry ? (F ? F.wordOfState(first.state) : '') + ' seit ' + dShort(first.entry.date) : 'Plan fertig · ' + (isNum(dist) ? U.num(Math.max(0, dist) * 100, 1) + ' % bis zur Zone' : 'Zone laut Methode');
+      var sub = first.entry ? (seated ? 'Im Musterdepot' : F ? F.wordOfState(first.state) : '') + ' seit ' + dShort(first.entry.date) : (F ? F.wordOfState(first.state) : 'Wartet') + ' · ' + (isNum(dist) ? U.num(Math.max(0, dist) * 100, 1) + ' % bis zur Zone' : 'Zone laut Methode');
       var right = first.entry ? U.chg(isNum(close) ? (close / first.entry.price - 1) * 100 : null) : U.verdict('mid', isNum(dist) ? 'noch ' + U.num(Math.max(0, dist) * 100, 1) + ' %' : 'Wartet');
       var zb = first.entry ? zoneBar([{ v: stopOf(first), label: 'Ungültig laut Methode' }, { v: first.entry.price, label: 'Aufnahme', cls: 'z' }, { v: close, label: 'Schluss', cls: 'me' }]) : zoneBar([{ v: lv.invalidation, label: 'Ungültig laut Methode' }, { v: close, label: 'Schluss', cls: 'me' }, { v: lv.trigger, label: 'Zone laut Methode', cls: 'z' }]);
       pos.innerHTML = '<a class="vu-tap st-x-pos" href="' + esc(stockHref(first.symbol)) + '"><span class="st-x-pos-h">' + U.logo(first.symbol) + '<span class="st-k-nm st-k-nm--wrap"><b>' + esc(nameOf(first)) + '</b><span>' + esc(sub) + '</span></span>' + right + '</span>' +
@@ -726,7 +739,7 @@
         if (first.entry && isNum(stopOf(first))) levels.push({ value: stopOf(first), label: 'Ungültig', tone: 'grey' });
         drawChart(pos.querySelector('[data-chart]'), lastMonths(ser.points, 3), { levels: levels, label: first.symbol, height: 130 });
       }).catch(function () { pos.querySelector('[data-chart]').innerHTML = UNAVAILABLE[first.symbol] ? U.blank(NO_SERIES_TEXT) : ''; });
-    } else pos.innerHTML = U.blank('Heute wartet keine Aktie auf die Aufnahme, und das Musterdepot hält gerade keine.');
+    } else pos.innerHTML = U.blank('Heute wartet keine Aktie auf die Aufnahme, und die Regel läuft gerade bei keiner.');
     append(main, '<a class="vu-tap st-k-gap st-k-prot" href="/supertrader/treffer/?method=' + esc(id) + '"><span class="st-k-row"><span class="vu-ltag">Protokoll seit ' + dShort(st.liveSince) + '</span><span class="st-k-go">' + U.glyph('next', 14) + '</span></span>' + U.stats([{ value: n0(X.closedCount(st)), label: 'abgegeben' }, { value: n0(st.invalidatedTotal || 0), label: 'Muster zerfallen' }, { value: n0(st.retiredTotal || 0), label: 'Regel geändert' }], { label: 'Protokoll seit ' + dDe(st.liveSince) }) + '</a>');
     if (mp) {
       var inv = Math.round((mp.investedPct || 0) * 100), cash = Math.round((mp.cashPct == null ? 1 : mp.cashPct) * 100), parts = [[inv, '% investiert', 'l'], [cash, '% Bargeld', 'h']];
@@ -762,7 +775,7 @@
     chapters(main, [
       { id: 'st-rulecard', title: 'Die Regeln im Detail', sub: c ? c.sections.length + ' Abschnitte' : 'Regeln der Version ' + s.strategy_version, glyph: 'list', node: rc },
       { id: 'st-origin', title: 'Was stammt vom Trader?', sub: 'Quellen je Regelteil', glyph: 'book', node: og },
-      { id: 'st-gaps', title: 'Lücken und fehlende Daten', sub: miss.length ? miss.length + (miss.length === 1 ? ' Regelteil fehlt' : ' Regelteile fehlen') : 'Grenzfälle und Konflikte', glyph: 'filter', node: gp }]);
+      { id: 'st-gaps', title: 'Lücken und fehlende Daten', sub: miss.length ? miss.length + (miss.length === 1 ? ' Lücke beschrieben' : ' Lücken beschrieben') : 'Grenzfälle und Konflikte', glyph: 'filter', node: gp }]);
     append(main, U.next({ title: 'Treffer dieser Methode', sub: 'Wo steht welche Aktie im Ablauf?', href: '/supertrader/treffer/?method=' + id }));
     foot(main, X, sig);
   }
@@ -845,7 +858,7 @@
   }
 
   /* ============================================================ SX04 Treffer */
-  var STEPS = [['depot', 'Im Musterdepot', 2], ['plan', 'Plan fertig', 0], ['ab', 'Abgegeben', 3]];
+  var STEPS = [['depot', 'Regel läuft', 2], ['plan', 'Plan fertig', 0], ['ab', 'Wird abgegeben', 3]];
   var OLD_PHASE = { held: 'depot', pos: 'depot', conf: 'depot', prep: 'plan', exit: 'ab', closed: 'ab' };
   function stepOf(x) { return x.state === 'ACTIVE' || x.state === 'WARNING' || x.state === 'TRIGGERED' ? 'depot' : x.state === 'ENTRY_READY' ? 'plan' : x.state === 'EXIT' ? 'ab' : null; }
   function zonePts(x, long) {
@@ -860,8 +873,8 @@
     return U.verdict('mid', isNum(dist) ? 'noch ' + U.num(Math.max(0, dist) * 100, 1) + ' %' : 'Plan fertig');
   }
   /* Eine Kachel: Logo, Name, Methode · Schritt, Pille; darunter die Zonenleiste mit Legende. Antippen öffnet den Ablauf im Fenster. */
-  function trefferRow(x, mName, step, key) {
-    var word = step === 'depot' ? 'im Musterdepot' : step === 'plan' ? 'Plan fertig' : 'abgegeben';
+  function trefferRow(x, mName, step, key, seated) {
+    var word = seated ? 'im Musterdepot' : step === 'depot' ? 'Regel läuft' : step === 'plan' ? 'Plan fertig' : 'wird abgegeben';
     return '<a class="vu-tap st-x-trr st-r-sig" href="' + esc(stockHref(x.symbol)) + '" aria-haspopup="dialog" data-k-row="' + esc(key) + '"><span class="st-x-trr-h">' + U.logo(x.symbol) + '<span class="st-k-nm st-k-nm--wrap"><b>' + esc(nameOf(x)) + '</b><span>' + esc(mName + ' · ' + word) + '</span></span><span class="vu-visually-hidden">' + U.verdict('none', stateName(x.state)) + '</span>' + trefferPill(x) + '</span><span class="st-r-trk">' + zoneBar(zonePts(x), { sm: true }) + '</span></a>';
   }
   /* Ablauf einer Aktie im Fenster: Schritt, Marken, Protokoll dieses Eintrags, Wege zur Aktie und zur Methode. */
@@ -874,7 +887,7 @@
       (isNum(luft) ? '<p class="st-k-fine"><b class="vu-num">' + U.num(luft * 100, 1) + ' %</b> Abstand zur Ungültig-Marke</p>' : '') + '</div>' +
       (evs.length ? '<div class="st-k-sh"><h2>Protokoll</h2></div>' + timeline(evs) : '') +
       '<div class="st-k-btns"><a class="vu-btn vu-btn--block" href="' + esc(stockHref(x.symbol)) + '">Aktie öffnen</a>' + (S[id] ? '<a class="vu-btn vu-btn--line vu-btn--block" href="' + esc(X.stratUrl(S[id])) + '">Methode öffnen</a>' : '') + '</div>' +
-      '<p class="st-k-fine">Rechenmodell, kein echtes Geld. Ungültig-Marke laut Methode: fällt der Schluss darunter, gibt das Musterdepot die Aktie ab.</p>', 'st-k-treffer');
+      '<p class="st-k-fine">Rechenmodell, kein echtes Geld. Ungültig-Marke laut Methode: fällt der Schluss darunter, gibt die Regel die Aktie ab.</p>', 'st-k-treffer');
   }
   function signals(D, X) {
     var reg = D.registry, sig = D.signals, S = X.stratMap(reg), main = page(X.main, X);
@@ -885,7 +898,7 @@
     var partial = ['CANSLIM', 'PIOTROSKI_F'].filter(function (id) { return sig.partialChecks && sig.partialChecks[id]; });
     var rows = [], byKey = {};
     Object.keys(sig.strategies).forEach(function (id) { sig.strategies[id].open.forEach(function (x) { var st = stepOf(x); if (!st) return; if (st === 'plan' && x.quality && x.quality.tier === 'B' && f.method !== id) return; var r = { s: x, id: id, step: st, key: id + '|' + x.symbol + '|' + (x.createdAt || '') }; rows.push(r); byKey[r.key] = r; }); });
-    var HELP = 'Ungültig-Marke laut Methode: fällt der Schluss darunter, gibt das Musterdepot die Aktie ab. Rechenmodell, keine Order.';
+    var HELP = 'Ungültig-Marke laut Methode: fällt der Schluss darunter, gibt die Regel die Aktie ab. Rechenmodell, keine Order.';
     append(main, top('Wo steht welche Aktie im Ablauf?', { right: infoBtn('st-k-tinfo', 'Treffer') }) +
       tpl('st-k-tinfo', '<div>' + forschTag() + '</div><div class="st-k-gap">' + U.help(HELP) + '</div>' + flowExplain()) +
       '<div class="st-k-steps st-r-chips" role="group" aria-label="Schritt" data-steps></div>' +
@@ -917,8 +930,11 @@
       var shown = base().filter(function (r) { return r.step === f.step; });
       if (f.step === 'plan') { shown.sort(function (a, b) { return X.dist(a.s) - X.dist(b.s); }); sortL.textContent = 'sortiert nach Abstand zur Zone'; }
       else { shown.sort(function (a, b) { return String((b.s.entry && b.s.entry.date) || '').localeCompare(String((a.s.entry && a.s.entry.date) || '')) || a.s.symbol.localeCompare(b.s.symbol); }); sortL.textContent = 'sortiert seit Aufnahme'; }
-      count.textContent = n0(shown.length) + ' ' + (f.step === 'depot' ? 'im Musterdepot' : f.step === 'plan' ? 'mit Plan fertig' : 'abgegeben');
-      list.innerHTML = shown.length ? shown.slice(0, limit).map(function (r) { return trefferRow(r.s, nm(S, r.id), r.step, r.key); }).join('') : U.blank('Für diesen Schritt gibt es heute keinen Eintrag.');
+      count.textContent = n0(shown.length) + ' ' + (f.step === 'plan' ? 'mit Plan fertig' : 'werden abgegeben');
+      /* Belegte Plätze zählt portfolio.json; bis es da ist (oder ohne es) steht nur die Zahl der laufenden Einträge. */
+      var nSeat = f.step === 'depot' && HELD ? shown.filter(function (r) { return inDepot(r.id, r.s); }).length : null;
+      if (f.step === 'depot') count.textContent = n0(shown.length) + (nSeat === null ? ' Regel läuft' : ' · ' + n0(nSeat) + ' im Musterdepot');
+      list.innerHTML = shown.length ? shown.slice(0, limit).map(function (r) { return trefferRow(r.s, nm(S, r.id), r.step, r.key, inDepot(r.id, r.s)); }).join('') : U.blank('Für diesen Schritt gibt es heute keinen Eintrag.');
       more.hidden = shown.length <= limit;
     }
     function update() {
@@ -931,6 +947,7 @@
     more.addEventListener('click', function () { limit += 25; draw(); });
     onTap(list, 'data-k-row', function (key) { var r = byKey[key]; if (r) trefferSheet(r.s, r.id, S, X); });
     update();
+    loadSeats(X).then(function () { if (main.isConnected && f.step === 'depot') draw(); }).catch(function () {});
     foot(main, X, sig);
   }
 
@@ -1210,10 +1227,11 @@
       return ((sum.tickerShards || []).indexOf(shard) >= 0 ? X.getJSON('sf-candidates/ticker/' + shard + '.json') : Promise.resolve({ views: [] })).then(function (t) { return { sum: sum, views: (t.views || []).filter(function (v) { return v.ticker === sym; }) }; });
     });
     var label = name || sym;
-    /* Offene Position im Musterdepot zuerst (Owner-Wunsch 07.11.2026: Leiste ohne Scrollen sichtbar) */
-    var held = open.filter(function (e) { return e.s.entry; }), waiting = open.filter(function (e) { return !e.s.entry; });
-    if (held.length) append(main, sh('Im Musterdepot') + held.map(function (e) { return sigCard(e.s, nm(S, e.id)); }).join(''));
-    if (waiting.length) append(main, sh('Wartet im Musterdepot') + waiting.map(function (e) { return sigCard(e.s, nm(S, e.id)); }).join(''));
+    /* Laufende Regel zuerst (Owner-Wunsch 07.11.2026: Leiste ohne Scrollen sichtbar). Ob die Aktie einen Platz im Musterdepot belegt, sagt
+       portfolio.json; es lädt nur, wenn eine Regel läuft, und hält den Kurs im Kopf nicht auf. */
+    var held = open.filter(function (e) { return e.s.entry; }), seatsP = held.length ? loadSeats(X).then(function () { return true; }).catch(function () { return false; }) : Promise.resolve(false), waiting = open.filter(function (e) { return !e.s.entry; });
+    if (held.length) append(main, sh('Regel läuft') + held.map(function (e) { return sigCard(e.s, nm(S, e.id)); }).join(''));
+    if (waiting.length) append(main, sh('Wartet auf die Zone') + waiting.map(function (e) { return sigCard(e.s, nm(S, e.id)); }).join(''));
     main.appendChild(answer);
     answer.innerHTML = '<span class="vu-visually-hidden">Die 13 Methoden werden geprüft …</span>' + U.skeleton('card');
     var rest = document.createElement('div'); main.appendChild(rest);
@@ -1242,8 +1260,9 @@
     if (legal) legal.parentNode.insertBefore(othersSlot, legal); else rest.appendChild(othersSlot);
 
     var MON = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
-    var NUM = ['keinem', 'einem', 'zwei', 'drei', 'vier', 'fünf'];
-    sfP.then(function (r) {
+    var NUM = ['keiner', 'einer', 'zwei', 'drei', 'vier', 'fünf'], meth = function (n) { return (NUM[n] || n) + (n === 1 ? ' Methode' : ' Methoden'); };
+    Promise.all([sfP, seatsP]).then(function (all) {
+      var r = all[0], seated = all[1] ? held.filter(function (e) { return inDepot(e.id, e.s); }) : [];
       answer.classList.remove('st-r-pending-answer'); answer.setAttribute('aria-busy', 'false');
       var sum = r.sum, vs = r.views, hit = {};
       vs.forEach(function (v) { if (!hit[v.candidateId] || STAGES.indexOf(v.stage) > STAGES.indexOf(hit[v.candidateId])) hit[v.candidateId] = v.stage; });
@@ -1251,17 +1270,18 @@
       var top1 = STAGES.filter(function (k) { return vs.some(function (v) { return v.stage === k; }); }).pop();
       var names = hitIds.map(function (c) { return cnId(SM, c); });
       var today = nHit ? nHit + ' von ' + nAll + ' Methoden ' + (nHit === 1 ? 'erkennt ' : 'erkennen ') + label + ': ' + (names.length <= 2 ? names.join(' und ') : names.slice(0, 2).join(', ') + ' und ' + (names.length - 2) + ' weitere') + '.' : 'Keine der ' + nAll + ' Methoden erkennt ' + label + ' gerade.';
-      var depT, depV;
-      if (held.length) { depT = (held.length === 1 ? 'Das Musterdepot ' + nm(S, held[0].id) + ' hält ' : held.length + ' Musterdepots halten ') + label + '.'; depV = U.verdict('strong', 'Im Musterdepot'); }
-      else if (waiting.length) { depT = label + ' wartet in ' + (NUM[waiting.length] || waiting.length) + ' Musterdepot' + (waiting.length === 1 ? '' : 's') + ' auf die Zone laut Methode.'; depV = U.verdict('mid', F ? F.wordOfState(waiting[0].s.state) : 'Wartet'); }
-      else { depT = 'Kein Musterdepot hält ' + label + ' gerade.'; depV = U.verdict('none', 'Nicht dabei'); }
+      var depT;
+      if (seated.length) depT = (seated.length === 1 ? 'Das Musterdepot ' + nm(S, seated[0].id) + ' hält ' : seated.length + ' Musterdepots halten ') + label + '.';
+      else if (held.length) depT = 'Die Regel läuft bei ' + meth(held.length) + '.' + (all[1] ? ' Einen Platz im Musterdepot belegt ' + label + ' nicht.' : '');
+      else if (waiting.length) { depT = label + ' wartet bei ' + meth(waiting.length) + ' auf die Zone laut Methode.'; }
+      else { depT = 'Kein Musterdepot hält ' + label + ' gerade.'; }
       var lastT, lastV = '';
       if (cyc) {
         var d = Math.round((Date.parse(cyc.out.date) - Date.parse(cyc.inn.date)) / 864e5), mo = MON[+String(cyc.inn.date).slice(5, 7) - 1];
-        lastT = 'Im ' + mo + ' ' + d + ' Tage in ' + (NUM[cycIds.length] || cycIds.length) + ' Musterdepot' + (cycIds.length === 1 ? '' : 's') + ', dann abgegeben.';
+        lastT = 'Im ' + mo + ' ' + d + ' Tage nach der Regel von ' + meth(cycIds.length) + ', dann abgegeben.';
         var lastRes = null; entries.forEach(function (e) { var c = cycle(e.s); if (c && c.out && c.out.date === cyc.out.date) { var rr = tradeRes(e.s); if (isNum(rr)) lastRes = rr; } });
         lastV = isNum(lastRes) ? U.chg(lastRes * 100) : '';
-      } else lastT = 'Noch kein abgeschlossener Durchgang in einem Musterdepot.';
+      } else lastT = 'Noch kein abgeschlossener Durchgang.';
       /* Klickentwurf (Owner 17.11.2026): Ring-Karte, „Supertrader in drei Sätzen“ als Schiene, je erkannter Methode eine Karte
          mit Haken, „Alle 13 Methoden“ als Zeilen. Wortwahl nur „Regel erfüllt laut Methode“; die Stufe der Methode steht sachlich
          als „Stand im Ablauf“ (Stufenname aus summary.json), nie als Urteil. */
@@ -1269,7 +1289,7 @@
       var ringT = nHit ? nHit + ' von ' + nAll + ' Methoden' : 'Keine der ' + nAll + ' Methoden';
       var heute = nHit ? nHit + ' von ' + nAll + ' Methoden ' + (nHit === 1 ? 'erkennt ' : 'erkennen ') + label + ': ' + (names.length <= 2 ? names.join(' und ') : names.slice(0, 2).join(', ') + ' und ' + (names.length - 2) + ' weitere') + ' (' + RULE + ').' : today;
       var card3 = function (tag, big, text, cls) { return '<div class="st-k2-c3' + (cls ? ' ' + cls : '') + '"><span class="vu-ltag">' + esc(tag) + '</span><b class="st-k2-big">' + big + '</b><p>' + esc(text) + '</p></div>'; };
-      var depWord = held.length ? 'Im Musterdepot' : waiting.length ? (F ? F.wordOfState(waiting[0].s.state) : 'Wartet') : '○ Nicht dabei';
+      var depWord = seated.length ? 'Im Musterdepot' : held.length ? 'Regel läuft' : waiting.length ? (F ? F.wordOfState(waiting[0].s.state) : 'Wartet') : '○ Nicht dabei';
       answer.innerHTML = '<div class="st-k2-ringcard st-r-answer">' + U.ring(nHit ? nHit / nAll * 100 : null, { size: 96, stroke: 11, text: nHit + '/' + nAll, label: nHit + ' von ' + nAll + ' Methoden: ' + RULE }) +
         '<div><div class="vu-ltag">Supertrader · ' + dShort(sum.asOf) + '</div><b>' + esc(ringT) + '</b><p>' + esc(nHit ? RULE + ' bei ' + names.join(', ') : 'Heute ist bei keiner Methode eine Regel erfüllt.') + '</p></div></div>' +
         sh('Supertrader in drei Sätzen') +

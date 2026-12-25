@@ -97,6 +97,7 @@ svg{display:block;width:100%}
 :root:not([data-theme=dark]) .st svg [fill="#fff"],:root:not([data-theme=dark]) .st svg [fill="#ffffff"]{fill:#000}
 :root:not([data-theme=dark]) .st svg circle[fill="#000"]{fill:#fff}
 :root:not([data-theme=dark]) .st svg circle[fill="#fff"][stroke="#000"]{fill:#000;stroke:#fff}
+:root:not([data-theme=dark]) .src svg [stroke="#ffffff"]{stroke:#000}
 :root:not([data-theme=dark]) .st svg [stroke="#c8f531"]{stroke:#4f8a00}
 :root:not([data-theme=dark]) .st svg [fill="#c8f531"]{fill:#4f8a00}
 :root:not([data-theme=dark]) .st svg [stroke="#333"],:root:not([data-theme=dark]) .st svg [stroke="#2e2e2e"]{stroke:#d0d0d0}
@@ -113,11 +114,11 @@ svg{display:block;width:100%}
 :root:not([data-theme=dark]) .st-chart{background:#ececec;color:#000}
 .st-story:focus-visible,.st-chart:focus-visible{outline:2px solid #c8f531;outline-offset:3px}
 </style></head><body class="tc-body"><vu-navigation theme="dark" theme-switch no-preview no-dock></vu-navigation><script>document.querySelector("vu-navigation").setAttribute("theme",document.documentElement.getAttribute("data-theme")||"dark");</script><script src="/assets/site-navigation.js"></script><div class="app vu-ui">
-<div class="draft">Forschung, nicht zertifiziert · Kurse vom <span id="asof"></span> · Firmenzahlen SEC · Auswahl vom <span id="sel"></span></div>
+<div class="draft">Forschung, nicht zertifiziert · <span id="asof"></span> · Firmenzahlen SEC · Auswahl vom <span id="sel"></span></div>
 <nav class="tabs"><a href="/technical/">Heute</a><a class="on" href="/technical/ideen/">Ideen</a><a href="/technical/#/muster">Muster</a><a href="/technical/#/screener">Screener</a><a href="/technical/#/chart">Chart</a><a href="/technical/#/lernen">Lernen</a></nav>
 <div class="sec" style="padding-top:0;padding-bottom:0"><h2 class="h2" style="margin-bottom:2px">Ideen des Monats</h2><div style="color:#8c8c8c;font-size:13px;font-weight:600;line-height:1.35">Starker Trend, hohe Profitabilität, Aktienrückkäufe.</div>
 <div class="ix">
-<details class="ix-d"><summary><span class="ix-i"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ix-t">Jeden Börsentag neu berechnet</span><svg class="ix-c" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="ix-b"><p>Nach jedem US-Handelstag rechnet die Engine Kurse, Rang, Zonen und Technik für alle Aktien unseres Universums neu. Die 20 Ideen stammen aus den 1.000 größten US-Werten, werden einmal im Monat ausgewählt und bleiben bis zur nächsten Auswahl gleich.</p></div></details>
+<details class="ix-d"><summary><span class="ix-i"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ix-t">Technik täglich, Zonen aus Wochenkursen</span><svg class="ix-c" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="ix-b"><p>Nach jedem US-Handelstag rechnet die Engine Rang und Technik-Check für alle Aktien unseres Universums neu. Kurs, Zonen und Marken stammen aus der Wochenreihe; ihr letzter Stand steht oben je Aktie. Die 20 Ideen stammen aus den 1.000 größten US-Werten, werden einmal im Monat ausgewählt und bleiben bis zur nächsten Auswahl gleich.</p></div></details>
 <details class="ix-d"><summary><span class="ix-i"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ix-t">Rückwärtstest 2014–2026: <b>rund 20–23 % pro Jahr</b> <span class="ix-m">· S&amp;P 500 rund 14 %</span></span><svg class="ix-c" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="ix-b"><p>Zwischenzeitlich lag das Depot bis zu 43 % im Minus.</p><p class="ix-s">Forschung, nicht zertifiziert. Gerechnet mit Handelskosten bei jedem Kauf und Verkauf, einschließlich später von der Börse genommener Aktien, ohne Dividenden. Frühere und simulierte Wertentwicklungen sind kein verlässlicher Indikator für künftige Ergebnisse und keine Garantie für die Zukunft.</p></div></details>
 </div></div>
 <div class="strip" id="strip" style="padding-top:12px"></div>
@@ -133,8 +134,10 @@ svg{display:block;width:100%}
 fetch("/technical/data/ideen-v1.json",{cache:"no-cache"}).then(r=>r.json()).then(start).catch((e)=>{console.error(e);document.getElementById("st").innerHTML='<p class="legal">Die Ideen sind gerade nicht verfügbar.</p>'});
 function start(Z0){window.ZB={n:Z0.universum,ideas:Z0.ideas.filter(x=>x.P),raw:Z0};
 
-const Z=window.ZB,num=v=>v>=1000?Math.round(v).toLocaleString("de-DE"):v>=100?v.toFixed(0):v>=10?v.toFixed(1).replace(".",","):v.toFixed(2).replace(".",","),pc=(a,b)=>{const p=(a/b-1)*100;return(p>0?"+":"−")+Math.abs(p).toFixed(1).replace(".",",")+" %"},de=s=>s.split("-").reverse().join(".");
-document.getElementById("asof").textContent=de(Z.raw.asOf);document.getElementById("sel").textContent=de(Z.raw.auswahlAm);
+const Z=window.ZB,num=v=>v>=1000?Math.round(v).toLocaleString("de-DE"):v>=100?v.toFixed(0):v>=10?v.toFixed(1).replace(".",","):v.toFixed(2).replace(".",","),pc=(a,b)=>{const p=Math.round((a/b-1)*1000)/10;return(p>0?"+":p<0?"−":"")+Math.abs(p).toFixed(1).replace(".",",")+" %"},de=s=>s.split("-").reverse().join(".");
+const lage=x=>window.VUIdeen.lage(x),kursStand=d=>{const w=new Date(d+"T12:00:00Z").getUTCDay();return(w===5?"Wochenschluss ":"Kurs vom ")+de(d)};
+Z.ideas.forEach(x=>{(x.layers||[]).forEach(l=>{if(l.id==="sup"&&l.pts){const m=/(\d+) Tiefs?, (\d+) früher/.exec(l.how);if(m)l.how=window.VUIdeen.touchText(+m[1],+m[2])}})});
+document.getElementById("sel").textContent=de(Z.raw.auswahlAm);
 const STY={sup:{c:"#ffffff",d:""},ma40:{c:"#9b9b9b",d:""},ma10:{c:"#6e6e6e",d:"2 3"},ma30:{c:"#c8f531",d:"7 3"},brk:{c:"#ffffff",d:"7 4"},pat:{c:"#c8f531",d:"1 3"},rnd:{c:"#bdbdbd",d:"1 5"},fib:{c:"#7a7a7a",d:"3 3"}};
 let cur=0,show={},story=-1,paused=false,timer=null;
 function strip(){document.getElementById("strip").innerHTML=Z.ideas.map((x,i)=>`<button class="${i===cur?"on":""}${x.single?" single":""}" data-i="${i}">${x.t}<small>${x.single?(x.regel.idee?"Idee":"geprüft"):"Rang "+x.regel.rang}</small></button>`).join("");document.querySelectorAll("#strip button").forEach(b=>b.onclick=()=>{cur=+b.dataset.i;show={};stop(true);render()})}
@@ -191,7 +194,7 @@ function techCheck(x){const lt=document.documentElement.getAttribute("data-theme
   +row(vc,"Volumen",V.hat===false?"keine Volumendaten":"Relativ zum Schnitt "+f(vr)+"× · "+(V.ueberSchnitt?"über":"unter")+" Durchschnitt · OBV "+(V.obv?"steigt":"fällt")+" · Geldfluss (CMF) "+f(V.cmf)+" · MFI "+f(V.mfi),V.hat===false?"–":f(vr)+"×")
   +row(Tr.adx>=25?G:Tr.adx>=18?Y:R,"Trendstärke und relative Stärke","ADX "+f(Tr.adx)+" · Rang Relative Stärke "+f(Tr.rsRang)+" · "+f(Tr.abstandHoch52==null?null:Tr.abstandHoch52*(Math.abs(Tr.abstandHoch52)<1?100:1))+" % vom 52-Wochen-Hoch · MACD "+(Tr.macd?"positiv":"negativ"),"ADX "+f(Tr.adx));
 }
-function render(){strip();stage();side()}
+function render(){document.getElementById("asof").textContent=kursStand(Z.ideas[cur].asOf||Z.raw.asOf);strip();stage();side()}
 render();
 const ID=window.VUCore&&window.VUCore.Identity,E=window.VUIdeen,msg=t=>{const m=document.getElementById("findmsg");m.hidden=!t;m.textContent=t||"";};
 async function loadStock(T){
@@ -200,7 +203,7 @@ async function loadStock(T){
  try{const k=ID.shardKey(T),sh=await (await fetch("/technical/data/ideen/"+k+".json",{cache:"no-cache"})).json(),a=sh.aktien[T];
   if(!a){msg("Für "+T+" liegen keine Daten vor (keine aktuelle Kursreihe von mindestens 60 Wochen).");return;}
   const se=await (await fetch("/quant/data/market/discover-series-long/"+ID.securityIdForTicker(T)+".json")).json(),z=E.zones(se.points);
-  const x={t:T,name:a.n,close:a.close,asOf:a.asOf,single:true,regel:a.regel,...z,tpl:z.inZone?"in der Einstiegszone":"über der Zone · Rücksetzer abwarten",tech:{...a.tech,rsi:{...a.tech.rsi,woche:z.rsiW.at(-1)}},ev:[]};
+  const x={t:T,name:a.n,close:a.close,asOf:a.asOf,single:true,regel:a.regel,...z,tech:{...a.tech,rsi:{...a.tech.rsi,woche:z.rsiW.at(-1)}},ev:[]};
   Z.ideas=Z.ideas.filter(y=>!y.single);Z.ideas.unshift(x);cur=0;show={};stop(true);render();history.replaceState(null,"","#/"+T);
   document.getElementById("st").scrollIntoView({behavior:"smooth"});
  }catch(e){console.error(e);msg("Für "+T+" konnten die Daten nicht geladen werden.");}

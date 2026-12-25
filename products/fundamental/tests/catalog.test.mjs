@@ -500,3 +500,11 @@ test('Rule of 40: Umsatzwachstum + FCF-Marge je Geschaeftsjahr; ohne Vorjahr kei
   assert.ok(Math.abs(at(2023) - (0.2 + 0.2)) < 1e-12, '20 % Wachstum + 20 % FCF-Marge');
   assert.ok(Math.abs(at(2024) - (0.25 + 0.2)) < 1e-12, '25 % Wachstum + 20 % FCF-Marge');
 });
+
+test('Rangliste Nettokasse: Banken, Broker und Versicherer bleiben draußen (Kundengelder sind keine Kasse)', () => {
+  const r = C.RANKINGS.find((x) => x.id === 'bilanz');
+  for (const sic2 of ['60', '61', '62', '63']) assert.equal(r.filter({ sic2, netCash: 5 }), false, sic2);
+  assert.equal(r.filter({ sic2: '36', netCash: 5 }), true);
+  assert.equal(r.filter({ sic2: '36', netCash: -5 }), false);
+  assert.match(r.rule, /ohne Banken, Broker und Versicherer/);
+});

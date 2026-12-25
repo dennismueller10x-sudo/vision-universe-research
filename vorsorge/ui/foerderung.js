@@ -39,14 +39,14 @@
       host.innerHTML = '<form class="vu-box vs-sliders" id="vs-fd-form" style="margin-top:14px">' + VS.slider("own", "Du zahlst ein", 1200, { unit: "€ / Jahr", min: 0, max: 3600, step: 60, fmt: nf }) + VS.slider("kids", "Kinder mit Kindergeld", 0, { unit: "", min: 0, max: 6, step: 1, fmt: nf }) + '</form>' +
         '<div class="vs-kv"><span class="vu-sm"><b>Jünger als ' + bonus.maxAgeExclusive + ', erster Vertrag</b></span>' + U.toggle(false, "", "young") + '</div>' +
         '<details class="vu-more" style="margin-top:0"><summary>Mehr Angaben</summary><div class="vu-more-body"><div class="vs-kv"><span class="vu-sm">Nur mittelbar zulageberechtigt (Ehegatte, § 79 Satz 2 EStG)</span>' + U.toggle(false, "", "spouse") + '</div>' +
-        VS.field("years", "Einzahljahre", Math.max(1, VS.state.plan.targetAge - VS.state.plan.age), { min: 1, max: 60, unit: "Jahre" }) + VS.field("ret", "Rendite vor Kosten", (VS.state.plan.returns.basis * 100).toFixed(1), { step: 0.5, unit: "% pro Jahr" }) + VS.field("cost", "Produktkosten", "0.50", { step: 0.05, unit: "% pro Jahr" }) + '</div></details>' +
+        VS.field("years", "Einzahljahre", Math.max(1, VS.state.plan.targetAge - VS.state.plan.age), { min: 1, max: 60, unit: "Jahre" }) + VS.field("ret", "Rendite vor Kosten", (VS.state.plan.returns.basis * 100).toFixed(1), { min: -20, max: 20, step: 0.5, unit: "% pro Jahr" }) + VS.field("cost", "Produktkosten", "0.50", { min: 0, max: 10, step: 0.05, unit: "% pro Jahr" }) + '</div></details>' +
         '<div id="vs-fd-out"></div>' +
         VS.sect("Gut zu wissen") + '<div class="vu-box vs-kvbox">' + [["Auszahlung", "frühestens mit " + avd.payoutRules.earliestAge], ["Erlaubt", "UCITS-Fonds u. a., bis Risikoklasse " + avd.productRules.maxRiskClass], ["Kostendeckel Standarddepot", F.pct(avd.productRules.standardDepotCostCap, 0) + " pro Jahr"], ["Alte Riester-Verträge", "behalten altes Recht"]].map(function (x) {
           return '<div class="vs-kv"><span class="vu-sm"><b>' + esc(x[0]) + '</b></span><span class="vu-sm" style="text-align:right">' + esc(x[1]) + '</span></div>'; }).join("") + '</div>' +
         '<button type="button" class="vu-box vu-box--lime vs-srcline" id="vs-fd-src"><span class="vu-sm"><b>Quelle:</b> ' + esc(avd.primarySource ? avd.primarySource.title : avd.ruleId) + (avd.verification && avd.verification.primaryVerified ? ". Werte wörtlich geprüft am " + F.date(avd.verification.verifiedAt) + "." : ". Noch nicht primär geprüft.") + '</span>' + U.glyph("next", 16) + '</button>' +
         VS.sect("Für wen lohnt es sich?") + VS.navcard({ href: "#/foerderung/faelle", glyph: "star", title: "Vier Beispielfälle", sub: "Zulage und Förderquote auf einen Blick" }) +
         VS.sect("Mehr zur Förderung") + '<div class="vu-stack">' + VS.navcard({ href: "#/fruehstart", glyph: "spark", title: "Frühstart für Kinder", sub: "Staatlicher Beitrag je Kind" }) + VS.navcard({ href: "#/riester", glyph: "book", title: "Riester-Vertrag prüfen", sub: "Behalten oder neu ausrichten" }) +
-        VS.navcard({ href: "#/anbieter", glyph: "grid", title: "Anbieter vergleichen", sub: "Depotgebühr, Auswahl, Effektivkosten" }) + VS.navcard({ href: "#/rechner", glyph: "target", title: "Geführter Rechner", sub: "Rente und Zulagen in fünf Fragen" }) + '</div>';
+        VS.navcard({ href: "#/anbieter", glyph: "grid", title: "Anbieter vergleichen", sub: "Depotgebühr, Auswahl, Effektivkosten" }) + VS.navcard({ href: "#/rechner", glyph: "target", title: "Geführter Rechner", sub: "Rente und Zulagen in vier Fragen" }) + '</div>';
       root.querySelector("#vs-fd-src").onclick = function () {
         VS.sheet("vs-fd-rule", "Regeln und Quelle", '<p class="vu-sm">' + esc(avd.legalStatusNote || "") + '</p><p class="vu-ltag" style="margin-top:12px">Was darf ins Depot?</p><p class="vu-sm" style="margin-top:4px">' + esc(cr.eligibleAssets) + '</p>' +
           '<p class="vu-ltag" style="margin-top:12px">Standarddepot</p><p class="vu-sm" style="margin-top:4px">' + esc(avd.productRules.standardDepot) + '</p><div style="margin-top:12px">' + ruleBox(avd) + '</div>');
@@ -58,7 +58,7 @@
         form.querySelector("#own-out").textContent = nf(own); form.querySelector("#kids-out").textContent = nf(kids); form.querySelectorAll("input[type=range]").forEach(fillRange);
         var young = host.querySelector('input[name="young"]').checked, spouse = host.querySelector('input[name="spouse"]').checked;
         var z = calc(own, kids, young, spouse), yearly = z.basicAllowance + z.childAllowance;
-        var n = function (id, f, s) { return VS.readNum(host, id, f, s); }, years = n("years", 32), ret = n("ret", 5, 0.01), cost = n("cost", 0.5, 0.01);
+        var n = function (id, f, s) { return VS.readNum(host, id, f, s); }, years = Math.round(n("years", 32)), ret = n("ret", 5, 0.01), cost = n("cost", 0.5, 0.01);
         var withF = M.futureValue({ start: z.careerStarterBonus || 0, monthly: (own + yearly) / 12, years: years, annualReturn: ret, annualCost: cost }).nominal;
         var without = M.futureValue({ monthly: own / 12, years: years, annualReturn: ret, annualCost: cost }).nominal;
         var t1 = Math.min(own, tiers[0].to) * tiers[0].rate, t2 = Math.max(0, Math.min(own, tiers[1].to) - tiers[0].to) * tiers[1].rate;
@@ -102,8 +102,8 @@
       var fr = rules.filter(function (r) { return r.ruleId === "DE-FRUEHSTART"; })[0];
       var host = root.querySelector("#vs-fs");
       host.innerHTML = '<div class="vs-grid side"><form class="vs-card app" id="vs-fs-form"><p class="vs-label">Angaben</p><div class="vs-form" style="margin-top:12px">' +
-        VS.field("age", "Alter des Kindes", 2, { min: 0, max: 17, unit: "Jahre" }) + VS.field("parent", "Elternbeitrag", 25, { min: 0, unit: "€ / Monat bis 18" }) +
-        VS.field("ret", "Rendite vor Kosten", "5.0", { step: 0.5, unit: "% p.a." }) + VS.field("cost", "Kosten", "0.30", { step: 0.05, unit: "% p.a." }) +
+        VS.field("age", "Alter des Kindes", 2, { min: 0, max: 17, step: 1, unit: "Jahre" }) + VS.field("parent", "Elternbeitrag", 25, { min: 0, max: 100000, unit: "€ / Monat bis 18" }) +
+        VS.field("ret", "Rendite vor Kosten", "5.0", { min: -20, max: 20, step: 0.5, unit: "% p.a." }) + VS.field("cost", "Kosten", "0.30", { min: 0, max: 10, step: 0.05, unit: "% p.a." }) +
         '<label class="vs-check vs-field full"><input type="checkbox" id="state" checked> Staatlichen Beitrag einrechnen (' + F.eur(fr.childRules.stateContributionMonthly) + ' / Monat, ' + fr.childRules.fromAge + '–' + (fr.childRules.untilAgeExclusive - 1) + ' Jahre)</label></div></form><div id="vs-fs-out"></div></div>' +
         '<div style="margin-top:14px">' + ruleBox(fr) + '</div><div class="vs-warnbox" style="margin-top:14px">' + esc(fr.legalStatusNote) + '</div>';
       var form = host.querySelector("#vs-fs-form");
@@ -111,8 +111,8 @@
         var n = function (id, f, s) { return VS.readNum(form, id, f, s); };
         var useState = form.querySelector("#state").checked;
         var refYear = Math.max(2027, new Date().getFullYear());
-        var res = Fd.childWealthPath(useState ? fr : null, { childAge: n("age", 0), referenceYear: refYear, parentMonthly: n("parent", 0), annualReturn: n("ret", 5, 0.01), annualCost: n("cost", 0.3, 0.01) });
-        var fs = Fd.fruehstart(fr, { childAge: n("age", 0), referenceYear: refYear });
+        var res = Fd.childWealthPath(useState ? fr : null, { childAge: Math.floor(n("age", 0)), referenceYear: refYear, parentMonthly: n("parent", 0), annualReturn: n("ret", 5, 0.01), annualCost: n("cost", 0.3, 0.01) });
+        var fs = Fd.fruehstart(fr, { childAge: Math.floor(n("age", 0)), referenceYear: refYear });
         host.querySelector("#vs-fs-out").innerHTML = '<div class="vs-card"><div class="vs-grid g4">' + res.targets.map(function (t) {
           var p = res.path[t];
           return '<div class="vs-card soft"><p class="vs-label">Mit ' + t + '</p><p class="vs-kpi small">' + F.eurK(p.value) + '</p><p class="vs-fine">eingezahlt: Staat ' + F.eur(p.state) + ' · Eltern ' + F.eur(p.parent) + '</p></div>';
@@ -130,11 +130,11 @@
       var ri = rules.filter(function (r) { return r.ruleId === "DE-RIESTER"; })[0];
       var host = root.querySelector("#vs-ri");
       host.innerHTML = '<div class="vs-grid side"><form class="vs-card app" id="vs-ri-form"><p class="vs-label">Dein Vertrag (aus der jährlichen Standmitteilung)</p><div class="vs-form" style="margin-top:12px">' +
-        VS.field("value", "Vertragswert heute", 15000, { min: 0, unit: "€" }) + VS.field("own", "Eigenbeitrag", 100, { min: 0, unit: "€ / Monat" }) +
-        VS.field("years", "Restlaufzeit", Math.max(1, VS.state.plan.targetAge - VS.state.plan.age), { min: 1, unit: "Jahre" }) + VS.field("guar", "Garantiertes Kapital", 0, { min: 0, unit: "€ zum Rentenbeginn" }) +
-        VS.field("kr", "Rendite Fonds/Vertrag", "2.0", { step: 0.5, unit: "% p.a. vor Kosten" }) + VS.field("kc", "Kosten Vertrag", "1.50", { step: 0.05, unit: "% p.a. Effektivkosten" }) +
-        VS.field("nr", "Rendite Neuausrichtung", (VS.state.plan.returns.basis * 100).toFixed(1), { step: 0.5, unit: "% p.a. vor Kosten" }) + VS.field("nc", "Kosten Neuausrichtung", "0.50", { step: 0.05, unit: "% p.a." }) +
-        VS.field("sw", "Wechselkosten", 300, { min: 0, unit: "€ einmalig" }) + VS.field("income", "Einkommen Vorjahr (brutto)", 40000, { min: 0, unit: "€ – für Mindestbeitrag" }) +
+        VS.field("value", "Vertragswert heute", 15000, { min: 0, max: 10000000, unit: "€" }) + VS.field("own", "Eigenbeitrag", 100, { min: 0, max: 100000, unit: "€ / Monat" }) +
+        VS.field("years", "Restlaufzeit", Math.max(1, VS.state.plan.targetAge - VS.state.plan.age), { min: 1, max: 60, unit: "Jahre" }) + VS.field("guar", "Garantiertes Kapital", 0, { min: 0, max: 10000000, unit: "€ zum Rentenbeginn" }) +
+        VS.field("kr", "Rendite Fonds/Vertrag", "2.0", { min: -20, max: 20, step: 0.5, unit: "% p.a. vor Kosten" }) + VS.field("kc", "Kosten Vertrag", "1.50", { min: 0, max: 10, step: 0.05, unit: "% p.a. Effektivkosten" }) +
+        VS.field("nr", "Rendite Neuausrichtung", (VS.state.plan.returns.basis * 100).toFixed(1), { min: -20, max: 20, step: 0.5, unit: "% p.a. vor Kosten" }) + VS.field("nc", "Kosten Neuausrichtung", "0.50", { min: 0, max: 10, step: 0.05, unit: "% p.a." }) +
+        VS.field("sw", "Wechselkosten", 300, { min: 0, max: 100000, unit: "€ einmalig" }) + VS.field("income", "Einkommen Vorjahr (brutto)", 40000, { min: 0, max: 10000000, unit: "€ – für Mindestbeitrag" }) +
         VS.field("kids", "Kinder ab Jg. 2008", 0, { min: 0, max: 10, unit: "Anzahl" }) + '</div></form><div id="vs-ri-out"></div></div>' +
         '<div class="vs-note" style="margin-top:14px"><b>Übergang ab 2027:</b> ' + esc(ri.validUntilNote) + '</div><div style="margin-top:14px">' + ruleBox(ri) + '</div>';
       var form = host.querySelector("#vs-ri-form");
@@ -319,7 +319,7 @@
         '<div class="vs-row"><span>an deutschen Börsen gelistet</span><span class="num">' + n(eu.listedInGermany) + '</span></div><div class="vs-row"><span>Listings (Anteilklasse × Handelsplatz)</span><span class="num">' + n(eu.venues) + '</span></div>' +
         (eu.ucitsRegister ? '<div class="vs-row"><span>UCITS-Zuordnung über ESMA-Register (Konfidenz mittel)</span><span class="num">' + n(eu.ucitsRegister) + '</span></div><div class="vs-row"><span>davon Vertrieb in Deutschland im Register gemeldet (ältere Meldungen fehlen teils)</span><span class="num">' + n(eu.notifiedInGermany) + '</span></div>' : "") +
         (eu.domicileFromIsin ? '<div class="vs-row"><span>Domizil aus dem ISIN-Präfix abgeleitet (keine Fonds-LEI)</span><span class="num">' + n(eu.domicileFromIsin) + '</span></div>' : "") +
-        '<div class="vs-row"><span>mit Kursanalyse · Holdings · Kosten</span><span class="num">nicht verfügbar</span></div>' +
+        '<div class="vs-row"><span>Kurse, Kosten und Bestände</span><span style="text-align:right">in der <a href="#/etfs">ETF-Welt</a>, wo Anbieter sie liefern</span></div>' +
         '<a class="vs-pill small" style="margin-top:8px" href="#/europa">Europäische ETFs ansehen</a></div>' : "") +
       '<div class="vs-card soft" style="margin-top:14px"><p class="vs-label">Quellen-Status</p><div class="vs-table-wrap"><table class="vs-table" style="min-width:560px"><thead><tr><th>Quelle</th><th>Art</th><th>Status</th><th>Stand</th><th>Einträge</th><th>Felder</th></tr></thead><tbody>' +
       it.providers.map(function (p) { var st = ST[p.status] || ["", p.status]; return '<tr><td>' + esc(p.id) + '</td><td>' + esc({ PRIMARY_ISSUER: "Emittent", REGULATORY: "Regulierung", MARKET_DATA_PROVIDER: "Kursanbieter" }[p.type] || p.type) + '</td><td><span class="vs-badge ' + st[0] + '">' + esc(st[1]) + '</span></td><td>' + F.date(p.lastSuccessfulFetch) + '</td><td class="num">' + n(p.items) + '</td><td style="text-align:left;white-space:normal" class="vs-fine">' + esc(p.fields) + '</td></tr>'; }).join("") +
@@ -352,7 +352,7 @@
         '<div class="vs-card"><p class="vs-label">Europa · UCITS-Anteilklassen (ESMA)</p>' +
         row("Anteilklassen", n(eu.shareClasses)) + row("UCITS-Zuordnung über ESMA-Register", n(eu.ucitsRegister) + (eu.shareClasses ? " · " + F.pct(eu.ucitsRegister / eu.shareClasses, 0) : "")) +
         row("Vertrieb in Deutschland gemeldet", n(eu.notifiedInGermany)) + row("Kursanalyse", na) + row("Holdings", na) + row("Kosten (TER / laufende Kosten)", na) +
-        '<p class="vs-fine" style="margin-top:6px">Für europäische Anteilklassen ist keine frei nutzbare Kurs-, Holdings- oder Kostenquelle angebunden. <a href="#/europa">Europäische ETFs</a></p></div></div>';
+        '<p class="vs-fine" style="margin-top:6px">In diesem Register stehen nur Stammdaten. Kurse, Kosten und Bestände zeigt die <a href="#/etfs">ETF-Welt</a>, wo Anbieter sie liefern. <a href="#/europa">Europäische ETFs</a></p></div></div>';
       host.innerHTML =
         '<h2 style="margin-bottom:10px">Datenabdeckung auf einen Blick</h2>' + glance +
         '<div class="vs-grid g4" style="margin-top:14px">' +

@@ -110,6 +110,21 @@
   }
 
   /**
+   * Eigenanteil im Altersvorsorgedepot: kleinster ganzer Monatsbeitrag, der zusammen mit der laufenden Zulage die
+   * benoetigte Monatsrate erreicht. In einen Vertrag passt im Jahr hoechstens contributionRules.maximumAnnualContribution
+   * (die Zulage zaehlt dabei nicht mit); reicht das nicht, ist monthly null.
+   */
+  function ownShare(rules, neededMonthly, input) {
+    var need = pos(neededMonthly), max = n((rules.contributionRules || {}).maximumAnnualContribution) / 12 || null;
+    var total = function (m) { var r = altersvorsorgedepot(rules, Object.assign({}, input, { ownContribution: m * 12 })); return m + (r.basicAllowance + r.childAllowance) / 12; };
+    var lo = 0, hi = Math.ceil(need);
+    if (max !== null) hi = Math.min(hi, Math.floor(max));
+    if (total(hi) < need) return { monthly: null, maxMonthly: max };
+    while (hi - lo > 1) { var mid = Math.floor((lo + hi) / 2); if (total(mid) >= need) hi = mid; else lo = mid; }
+    return { monthly: hi, maxMonthly: max };
+  }
+
+  /**
    * Riester (Bestandslogik).
    * input: ownContribution, previousYearIncome, children [{ bornYear }], marginalTaxRate, age, firstContract
    */
@@ -138,7 +153,7 @@
       allowanceRatio: ratio, basicAllowance: basic * ratio, childAllowance: childSum * ratio, children: kids,
       careerStarterBonus: starter, additionalTaxBenefit: tax,
       total: allowances + starter + (tax || 0),
-      reducedBecause: ratio < 1 ? "Mindesteigenbeitrag von " + Math.round(required) + " € nicht erreicht – Zulagen werden anteilig gekürzt." : null };
+      reducedBecause: ratio < 1 ? "Mindesteigenbeitrag von " + Math.round(required).toLocaleString("de-DE") + " € nicht erreicht – Zulagen werden anteilig gekürzt." : null };
   }
 
   /**
@@ -189,7 +204,7 @@
   }
 
   var api = { VERSION: VERSION, ruleHash: ruleHash, validateRules: validateRules, selectRule: selectRule, tiered: tiered,
-    altersvorsorgedepot: altersvorsorgedepot, riester: riester, fruehstart: fruehstart, childWealthPath: childWealthPath };
+    altersvorsorgedepot: altersvorsorgedepot, ownShare: ownShare, riester: riester, fruehstart: fruehstart, childWealthPath: childWealthPath };
   if (isNode) module.exports = api;
   else { global.VUVorsorge = global.VUVorsorge || {}; global.VUVorsorge.Funding = api; }
 })(typeof window !== "undefined" ? window : globalThis);

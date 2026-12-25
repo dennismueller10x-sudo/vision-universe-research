@@ -497,3 +497,29 @@ test("MB-0 Vorzeichen folgt dem gerundeten Wert: kein „−0,0 %“", async () 
   assert.equal(E.fmtPct(-0.06), "−0,1 %");
   assert.equal(E.fmtPct(1.25, 2), "+1,25 %");
 });
+
+test('MB-22 „Woche“ zählt ab dem letzten Schluss vor dem Montag der Sitzungswoche, auch mit Feiertag', () => {
+  // SPY um Weihnachten 2026: letzter Schluss der Vorwoche 18.12.; fünf Handelstage zurück wäre der 17.12.
+  const pts = [['2026-12-15', 676], ['2026-12-16', 672], ['2026-12-17', 678], ['2026-12-18', 680], ['2026-12-21', 684], ['2026-12-22', 685], ['2026-12-23', 690], ['2026-12-24', 692.04]];
+  const m = Engine.move(pts, '2026-12-24');
+  assert.equal(m.weekFrom, '2026-12-18');
+  assert.equal(Math.round(m.week * 100) / 100, 1.77);
+  const mo = Engine.move([['2026-12-11', 670], ...pts.slice(0, 5)], '2026-12-21');
+  assert.equal(mo.weekFrom, '2026-12-18', 'am Montag ist die Woche der Tag');
+  assert.equal(mo.week, mo.d1);
+});
+
+test('MB-23 Marktbreite: Zahl der Schlusskurse auf dem 52-Wochen-Extrem, nicht „neue“ Hochs und Tiefs', () => {
+  const b = Engine.buildBriefing(inputs());
+  const c = b.cards.find((x) => x.id === 'breadth');
+  assert.equal(c.pairs[1].label, 'Schluss auf 52-Wochen-Hoch / -Tief');
+  assert.doesNotMatch(JSON.stringify([c, Engine.summary(b)]), /neue[nrs]? (52-Wochen-)?(Hochs?|Tiefs?)/);
+});
+
+test('MB-24 Kartenzahl: die Aufzählung ergibt die Summe, der Ausblick zählt mit', () => {
+  const b = Engine.buildBriefing(inputs()), kopf = (x) => Render.page(x).match(/<p>\d+ Karten:[^<]*/)[0];
+  const n = b.cards.length + 1;
+  const mit = { ...b, cards: b.cards.concat([{ id: 'agenda', type: 'AGENDA', kicker: 'Ausblick', title: 'Die nächsten Tage', agenda: { days: [], counts: {} }, source: 'x' }]) };
+  assert.ok(kopf(mit).startsWith('<p>' + n + ' Karten: ') && kopf(mit).includes(' und der Ausblick. Indizes'), kopf(mit));
+  assert.doesNotMatch(kopf(b), /Ausblick/);
+});

@@ -90,14 +90,14 @@
   /* Kurs gegen Ungültig-Marke (Prototyp „App-Konzept 2“, Fenster „ablauf“: Balken mit Ungültig-Marke und Schluss; Owner 16.11.2026:
      gemessen gegen den Wochenschluss). Die Zahlen rechnet VUElliottHome.gapOfAnalysis aus der Analyse, die das Aktienbild schon
      geladen hat (VUTechnicalIntelligence.getAnalysis liefert sie aus seinem Speicher, keine zweite Anfrage): Marke der Zeile „Grenze“
-     (Hauptlesart) und Schluss der letzten Wochenkerze. Nur mit Zählung (Kachel „Die Lesart in drei Sätzen“); fehlt eine Zahl, kein Balken. */
+     (Zählung, plan.js) und Schluss der letzten Wochenkerze. Nur mit Zählung (Kachel „Die Lesart in drei Sätzen“); fehlt eine Zahl, kein Balken. */
   function gapCard(g) {
     var sec = make("section", "ew-gap is-" + g.side), bar = make("div", "ew-gap-bar"), fill = make("i", "ew-gap-fill");
     sec.setAttribute("aria-label", "Kurs gegen Ungültig-Marke");
     sec.appendChild(make("p", "vu-ltag ew-gap-k", "Kurs gegen Ungültig-Marke"));
     var h = sec.appendChild(make("p", "ew-gap-h"));
     if (g.beyond) h.appendChild(make("span", "ew-gap-t", g.line));
-    else { h.appendChild(make("b", "ew-gap-n num", g.pctText)); h.appendChild(make("span", "ew-gap-t", "Abstand zur Ungültig-Marke (Wochenschluss " + g.dateText + ")")); }
+    else { h.appendChild(make("b", "ew-gap-n num", g.pctText)); h.appendChild(make("span", "ew-gap-t", "Abstand zur Ungültig-Marke (" + g.closeLabel + ")")); }
     bar.setAttribute("role", "img"); bar.setAttribute("aria-label", g.aria);
     bar.style.setProperty("--p", (g.pos * 100).toFixed(1));
     bar.appendChild(make("span", "ew-gap-tr")).appendChild(fill);

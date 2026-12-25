@@ -259,6 +259,7 @@
     try { state.query = Q.fromParams(p); }
     catch (e) { state.query = Q.empty(); state.invalidLink = String(e.message || e); }
     var v = p.get('view');
+    if (v === 'results' && p.get('ansicht') === 'tabelle') state.query.view = 'table';
     state.view = VIEWS.indexOf(v) >= 0 ? v : (Q.count(state.query) || state.query.mode === 'pro' ? 'build' : 'start');
     state.tab = p.get('tab') === 'watchlist' || state.view === 'watchlist' ? 'watchlist' : 'screens';
     if (state.view === 'watchlist') state.view = 'saved';
@@ -273,6 +274,7 @@
     var q = over.query || state.query, view = over.view || state.view;
     var p = Q.toParams(q);
     if (view !== (Q.count(q) || q.mode === 'pro' ? 'build' : 'start')) p.set('view', view);
+    if (view === 'results' && q.view === 'table') p.set('ansicht', 'tabelle'); /* view nennt die Seite, nicht die Darstellung der Treffer */
     var sid = over.screenId !== undefined ? over.screenId : state.screenId;
     if (sid) p.set('screen', sid);
     var cmp = over.cmp || state.cmp;
@@ -541,12 +543,12 @@
       var seen = {}, top = [];
       for (var k = 0; k < r.order.length && top.length < 5; k++) { var nm = shortName(ds().name(r.order[k])); if (!seen[nm]) { seen[nm] = 1; top.push(r.order[k]); } }
       if (r.total) list.append(h('div', { class: 'sc-ak-tile sc-ak-list' }, top.map(akRow)));
-      else list.append(h('div', { class: 'sc-ak-tile sc-ak-none' }, [h('b', { text: 'Keine Treffer' }), h('span', { text: 'Diese Mischung hat heute keine US-Aktie. Tippe eine Lücke an, um sie zu ändern.' })]));
+      else list.append(h('div', { class: 'sc-ak-tile sc-ak-none' }, [h('b', { text: 'Keine Treffer' }), h('span', { text: 'Diese Mischung hat heute keine Aktie. Tippe eine Lücke an, um sie zu ändern.' })]));
     }
     main.append(list);
     main.append(h('div', { class: 'sc-ak-px sc-ak-acts' }, [
       h('button', { class: 'sc-ak-btn', type: 'button', onclick: needsData(function () { var r = result(); if (r.total) openPeek(ds().symbol(r.order[0]), { swipe: true }); else toast('Keine Treffer'); }) }, 'Treffer swipen'),
-      h('a', { class: 'sc-ak-btn is-ol', href: buildURL({ view: 'results' }), onclick: function (e) { e.preventDefault(); asTable(); } }, 'Als Tabelle')]));
+      h('a', { class: 'sc-ak-btn is-ol', href: buildURL({ view: 'results', query: Object.assign(Q.clone(q), { view: 'table' }) }), onclick: function (e) { e.preventDefault(); asTable(); } }, 'Als Tabelle')]));
     main.append(h('div', { class: 'sc-ak-sh', id: 'sc-f' }, [h('h2', { text: 'Fertige Suchen' }), h('span', { text: 'aus allen Modulen ›' })]),
       h('div', { class: 'sc-ak-rail', role: 'list', 'aria-label': 'Fertige Suchen' }, IDEAS.map(function (it) { var b = fsTile(it); b.setAttribute('role', 'listitem'); return b; })));
     /* Was die frühere Startseite zusätzlich zeigte: eigener Screen (Gruppen, Gewichte, Ranking) und Europa – als Zeilen im Design des Prototyps. */
@@ -582,7 +584,7 @@
     if (opts.add) kids.push(h('span', { class: 'sc-rchip-add', role: 'listitem' }, h('button', { class: 'sc-mini-chip is-add', type: 'button', onclick: function () { openLibrary(); }, 'aria-label': 'Filter hinzufügen' }, '+ Filter')));
     return h('div', { class: 'sc-filterline', role: 'list', 'aria-label': 'Aktive Filter' }, kids);
   }
-  function lockShort(f) { return f.id === 'quantScore' ? 'noch nicht freigegeben' : f.source === 'estimates' ? 'keine lizenzierte Quelle' : f.source === 'factor' ? 'keine Methodik' : 'Daten folgen'; }
+  function lockShort(f) { return f.id === 'quantScore' ? 'hier noch kein Filter' : f.source === 'estimates' ? 'keine lizenzierte Quelle' : f.source === 'factor' ? 'keine Methodik' : 'Daten folgen'; }
   function lockedCard() {
     var ids = ['quantScore', 'analystConsensus', 'forwardPe'];
     return h('div', { class: 'vu-box sc-locked-card' }, ids.map(function (id) { var f = F.field(id); return h('div', { class: 'sc-kvrow' }, [h('b', { text: f.label }), verdictEl('none', lockShort(f))]); }));
@@ -829,6 +831,7 @@
   // ------------------------------------------------------------ RESULTS
   function viewResults(main) {
     var r = result();
+    if (state.invalidLink) main.append(invalidNotice());
     resultsBody(main, r);
     rememberRun(r);
   }
@@ -839,8 +842,8 @@
     var q = state.query, d = ds(), fs = Q.filters(q);
     var desk = mqDesk.matches, saved = state.screenId && store.get(state.screenId);
     var head = desk ? null : h('div', { class: 'sc-hero2-top' }, h('h1', { class: 'vu-ltag', text: 'Treffer' + (saved ? ' · ' + saved.name : '') }));
-    if (!fs.length && !desk) {
-      /* Ohne Regel keine ungefilterte Liste aller Aktien: „Treffer“ fuehrt zum Satz-Bauer. */
+    if (!fs.length && !desk && q.view !== 'table') {
+      /* Ohne Regel keine ungefilterte Liste aller Aktien: „Treffer“ fuehrt zum Satz-Bauer. Ausnahme: „Als Tabelle“ auf dem Start (dort stehen dieselben Aktien schon als Liste). */
       main.append(h('section', { class: 'vu-night sc-hero2 sc-reshead' }, [head, sentence(q, { small: true }), h('p', { class: 'sc-reshead-n' }, [h('span', { class: 'sc-count sc-num', text: '0 Regeln' })])]),
         h('div', { class: 'vu-blank sc-gap-m' }, [verdictEl('none', 'Noch keine Regel'), h('span', { text: 'Sag zuerst, was dir wichtig ist. Dann zeigen wir die passenden Aktien.' })]),
         h('button', { class: 'vu-btn vu-btn--block sc-gap-m', type: 'button', onclick: function () { go({ view: 'build' }); window.scrollTo(0, 0); } }, [icon('plus'), 'Satz bauen']),
@@ -857,6 +860,7 @@
         h('button', { class: 'sc-heropill', type: 'button', 'aria-label': 'Link zu diesem Screen teilen', onclick: share_ }, [icon('share'), 'Teilen']),
         saved ? h('button', { class: 'sc-heropill', type: 'button', 'aria-haspopup': 'dialog', onclick: function () { var sh = openSheet({ title: saved.name }); sh.body.append(notifyCard(store.get(saved.id) || saved)); } }, [icon('bell'), 'Benachrichtigen']) : null]) : null]));
     if (fs.length) main.append(ruleChips(fs, { add: true }));
+    var euOnly = europeOnlyNote(fs.map(function (f) { return f.field; })); if (euOnly) main.append(euOnly);
     /* Ansicht (Liste/Karten), Vergleich und Sortierung in einer Zeile; die Sortierung steht im Knopf. */
     main.append(h('div', { class: 'sc-toolbar' }, [
       desk ? null : h('div', { class: 'sc-viewtog', role: 'group', 'aria-label': 'Ansicht' }, [['cards', 'list', 'Liste'], ['grid', 'hits', 'Karten']].map(function (v) {
@@ -881,15 +885,17 @@
       var table = q.view === 'table';
       main.append(h('div', { class: 'sc-resact' }, [h('button', { class: 'vu-btn sc-swipe', type: 'button', onclick: function () { openPeek(d.symbol(r.order[0]), { swipe: true }); } }, [icon('cards'), 'Treffer swipen']),
         h('button', { class: 'vu-btn vu-btn--line sc-astable', type: 'button', onclick: function () { var nq = Q.clone(state.query); nq.view = table ? 'cards' : 'table'; go({ query: nq }, { replace: true, keepScroll: true }); } }, [icon(table ? 'list' : 'table'), table ? 'Als Liste' : 'Als Tabelle'])]),
-        nextCard({ href: '/vu2/?view=strategies', title: 'Diesen Screen in Quant testen', sub: 'Wie hätte er sich früher geschlagen?' }));
+        nextCard({ href: '/quant/#/stile', title: 'Anlagestile in Quant', sub: 'Feste Regeln, die Quant jeden Tag prüft. Dein Screen wird nicht übernommen.' }));
     }
     lazySparks(main);
   }
+  function isMove(f) { return f.group === 'growth' || f.group === 'momentum' || f.id === 'dividendGrowth' || /^roc\d/.test(f.id); }
   /** Gesuchte Zahl als Pille: Prozentwerte mit Richtung (Plus neongruen, Minus schwarz), sonst die Zahl. */
   function valuePill(fieldId, i) {
     var f = F.field(fieldId), v = ds().value(fieldId, i);
     if (v === null || v === undefined) return h('span', { class: 'sc-vpill is-none', text: '–' });
-    if (f && f.unit === 'pct' && typeof v === 'number') return h('span', { class: 'vu-chg' + (v < 0 ? ' vu-chg--down' : '') }, [h('span', { 'aria-hidden': 'true', text: v < 0 ? '▼' : '▲' }), ' ' + F.format(f, Math.abs(v), { signed: false }).replace(/,0 %$/, ' %')]);
+    /* Pfeil nur bei Veränderungen; eine Nettomarge von 33 % ist ein Bestandswert und keine Bewegung. */
+    if (f && f.unit === 'pct' && typeof v === 'number' && isMove(f)) return h('span', { class: 'vu-chg' + (v < 0 ? ' vu-chg--down' : '') }, [h('span', { 'aria-hidden': 'true', text: v < 0 ? '▼' : '▲' }), ' ' + F.format(f, Math.abs(v), { signed: false }).replace(/,0 %$/, ' %')]);
     return h('span', { class: 'sc-vpill', text: fieldId === 'price' ? priceText(i) : f && f.unit === 'usd' ? ds().text(fieldId, i) : F.format(f, v) });
   }
   /** Trefferzeile (FX05): Logo, Name, was die Firma macht, die gesuchte Zahl als Pille. */
@@ -915,7 +921,7 @@
       var chart = h('div', { class: 'sc-peek-chart sc-skel', style: { height: '120px' } });
       var next = pos >= 0 && pos < r.order.length - 1 ? d.symbol(r.order[pos + 1]) : null, prev = pos > 0 ? d.symbol(r.order[pos - 1]) : null;
       var nm = d.value('netMargin', i);
-      s.body.replaceChildren(
+      s.body.replaceChildren.apply(s.body, [
         h('div', { class: 'sc-peek-head' }, [logo(cur, true), h('div', { class: 'sc-peek-id' }, [h('b', { text: shortName(d.name(i)) }), h('span', { text: cur + (d.cols.was && d.cols.was[i] ? ' · ' + d.cols.was[i] : '') })]),
           h('div', { class: 'sc-peek-px' }, [h('b', { class: 'sc-num', text: priceText(i) }), chgEl(d.value('perf1d', i))])]),
         items.length ? h('section', { class: 'sc-peek-why', 'aria-label': 'Erfüllt deinen Filter' }, [h('p', { class: 'vu-ltag', text: 'Erfüllt deinen Filter' + (pos >= 0 ? ' · Treffer ' + nf(pos + 1) + ' von ' + nf(r.total) : '') })].concat(items.map(function (x) {
@@ -928,7 +934,7 @@
         })),
         h('div', { class: 'sc-peek-act' }, [h('a', { class: 'vu-btn vu-btn--ink sc-peek-open', href: euRow(cur) >= 0 ? stockHref(cur) : '/aktie/?t=' + encodeURIComponent(cur) }, 'Aktie öffnen'), watchBtn(cur),
           h('button', { class: 'vu-round sc-peek-next', type: 'button', disabled: next ? null : true, 'aria-label': next ? 'Nächster Treffer: ' + next : 'Kein weiterer Treffer', onclick: function () { if (next) paint(next); } }, icon('next'))]),
-        h('button', { class: 'sc-link sc-peek-more', type: 'button', onclick: function () { closeTop().then(function () { openQuick(cur); }); } }, 'Alle Zahlen und Kennzahlen im Überblick'));
+        h('button', { class: 'sc-link sc-peek-more', type: 'button', onclick: function () { closeTop().then(function () { openQuick(cur); }); } }, 'Alle Zahlen und Kennzahlen im Überblick')].filter(Boolean)); /* natives replaceChildren schreibt null als Wort „null“ */
       s.body.dataset.prev = prev || ''; s.body.dataset.next = next || '';
       adapter.sparkSeries(cur).then(function (pts) {
         if (!pts || pts.length < 2 || !window.VUChart) { chart.remove(); return; }
@@ -982,11 +988,16 @@
     state.shown += PAGE; render({ keepScroll: true });
   }
   /** Leerzustand (S03): 0 Treffer + je Regel „ohne diese Regel: N Treffer“. */
+  /** Kriterien, die es heute nur für europäische Aktien gibt (fields.js europeOnly): sichtbarer Hinweis statt stiller Lücke. */
+  function europeOnlyNote(ids) {
+    var names = ids.map(function (id) { return F.field(id); }).filter(function (f, k, a) { return f && f.europeOnly && a.indexOf(f) === k; }).map(function (f) { return f.label; });
+    return names.length ? h('p', { class: 'sc-note sc-eu-only', 'data-europe-only': '', text: names.join(', ') + ': im Screener heute nur für europäische Aktien. US-Aktien haben hier keinen Wert und fallen heraus.' }) : null;
+  }
   function emptyResults(r) {
     var q = state.query, fs = Q.filters(q);
     var loose = fs.map(function (f) { var n; try { n = countOf(Q.removeFilter(q, f.id)); } catch (e) { n = null; } return { f: f, n: n }; })
       .filter(function (x) { return x.n !== null; }).sort(function (a, b) { return b.n - a.n; });
-    var box = h('div', { class: 'sc-empty' }, [h('div', { class: 'vu-blank' }, [verdictEl('none', 'Keine Treffer'), h('span', { text: 'Diese Mischung hat heute keine US-Aktie.' })])]);
+    var box = h('div', { class: 'sc-empty' }, [h('div', { class: 'vu-blank' }, [verdictEl('none', 'Keine Treffer'), h('span', { text: 'Diese Mischung hat heute keine Aktie.' })])]);
     if (loose.length) {
       box.append(sectEl('Lockere eine Regel'));
       loose.slice(0, 4).forEach(function (x) {
@@ -1051,7 +1062,7 @@
         h('div', { class: 'sc-rc-id' }, [h('b', { text: d.name(i) }), h('span', { text: subLine(i) })]),
         h('span', { class: 'sc-spark-slot sc-rc-spark', 'data-sym': sym }),
         h('div', { class: 'sc-rc-price' }, [h('span', { class: 'sc-num', text: priceText(i) }), chgEl(d.value('perf1d', i))])]),
-      h('div', { class: 'sc-metrics is-row', style: { gridTemplateColumns: 'repeat(' + cols.length + ',minmax(0,1fr))' } }, cols)]);
+      h('div', { class: 'sc-metrics is-row', style: { gridTemplateColumns: 'repeat(' + cols.length + ',minmax(min-content,1fr))' } }, cols)]);
   }
   function compactRow(i, metrics) {
     var d = ds(), sym = d.symbol(i);
@@ -1122,7 +1133,7 @@
       var cov = x[0] === 'match' || x[0] === 'name' ? null : ds().coverage(x[0]);
       list.append(h('label', {}, [h('input', { type: 'radio', name: 'sc-sort', value: x[0], checked: field === x[0] ? true : null, onchange: function () { field = x[0]; } }), h('span', { text: x[1] }), cov !== null ? h('small', { text: nf(cov) + ' Werte' }) : null]));
     });
-    s.body.append(list, h('p', { class: 'sc-label', text: 'Reihenfolge' }), dirSeg, h('p', { class: 'sc-note', text: 'Aktien ohne Wert stehen immer am Ende. Der Quant-Gesamtscore ist noch nicht freigegeben und daher nicht sortierbar – „Übereinstimmung“ erscheint, sobald du in „Screen bauen“ ein Ranking aktivierst.' }));
+    s.body.append(list, h('p', { class: 'sc-label', text: 'Reihenfolge' }), dirSeg, h('p', { class: 'sc-note', text: 'Aktien ohne Wert stehen immer am Ende. Nach dem Quant Score sortiert die Quant-Rangliste, der Screener noch nicht. „Übereinstimmung“ erscheint, sobald du in „Screen bauen“ ein Ranking aktivierst.' }));
     s.foot.append(h('button', { class: 'sc-btn sc-btn-primary', type: 'button', onclick: function () { var n = Q.clone(state.query); n.sort = { field: field, dir: dir }; n.view = view; go({ query: n }, { replace: true }); } }, 'Übernehmen'));
   }
 
@@ -1142,7 +1153,7 @@
       var g = F.group(f.group);
       return h('button', { class: 'sc-libitem' + (usable ? '' : ' is-off') + (active[f.id] ? ' is-active' : ''), type: 'button', onclick: function () { openDetail(f.id, { filter: active[f.id] || null, fromLibrary: true }); } }, [
         h('span', { class: 'sc-libicon', 'aria-hidden': 'true' }, icon(g.icon)),
-        h('div', {}, [h('b', { text: f.label }), h('span', { text: usable ? f.sub : (f.available ? 'Aktuell keine Werte im Universum' : f.reason || 'Daten folgen') })]),
+        h('div', {}, [h('b', { text: f.label }), h('span', { text: usable ? (f.europeOnly ? 'Nur europäische Aktien · ' : '') + f.sub : (f.available ? 'Aktuell keine Werte im Universum' : f.reason || 'Daten folgen') })]),
         usable ? null : verdictEl('none', f.available ? 'keine Werte' : lockShort(f)),
         h('span', { class: 'sc-libadd', 'aria-hidden': 'true' }, icon(active[f.id] ? 'edit' : 'plus'))]);
     }
@@ -1253,7 +1264,7 @@
       if (filterInput) { filterInput.addEventListener('input', paintEnum); s.body.append(h('div', { class: 'sc-search' }, h('label', {}, [icon('search'), filterInput]))); }
       paintEnum();
       var missing = d.size - opt.reduce(function (a, o) { return f.multi ? a : a + o.count; }, 0);
-      s.body.append(h('p', { class: 'sc-label', text: 'Auswahl (mehrere möglich)' }), box, !f.multi && missing ? h('p', { class: 'sc-note', text: nf(missing) + ' Aktien ohne Zuordnung werden durch diesen Filter ausgeschlossen.' }) : null);
+      s.body.append(h('p', { class: 'sc-label', text: 'Auswahl (mehrere möglich)' }), box, !f.multi && missing ? h('p', { class: 'sc-note', text: nf(missing) + ' Aktien ohne Zuordnung werden durch diesen Filter ausgeschlossen.' }) : '');
       if (f.id === 'country' || f.id === 'region' || f.id === 'companyType') s.body.append(h('p', { class: 'sc-note', text: 'Das aktuelle Universum umfasst US-Stammaktien an ihrer Primärbörse. Weitere Länder und Wertpapierarten folgen mit neuen Datenquellen.' }));
     } else if (f.kind === 'bool') {
       draft = draft || { field: f.id, op: 'is', value: true };
@@ -1379,6 +1390,7 @@
       var hintSlot = h('div', {});
       /* Konzept FX05: grosse Schwelle, Verteilung des Universums mit Regler direkt darunter, Stufen mit Trefferzahl.
          Bedingung, Eingabefeld, Zahlen und Herkunft stehen zugeklappt unter „Genau einstellen“. */
+      var euNote = europeOnlyNote([f.id]); if (euNote) s.body.append(euNote);
       s.body.append(h('div', { class: 'sc-bigthr' }, readout), histSlot, sliderWrap);
       if (f.presets && f.presets.length) s.body.append(presets);
       s.body.append(h('div', { class: 'sc-gap-s' }, helpLine('Jede Säule: wie viele der ' + nf(d.size) + ' Aktien diesen Wert haben. Neongrün: deine Auswahl.')));
@@ -1549,7 +1561,7 @@
         h('div', { class: 'sc-step-bar', style: { marginTop: '6px' } }, h('i', { style: { width: (v || 0) + '%', background: 'var(--sc-accent)' } }))]));
     });
     panel.append(h('p', { class: 'sc-label', text: 'Quant V2 · Faktorevidenz' }), any ? facBox : h('p', { class: 'sc-note', text: 'Für diese Aktie liegt keine Faktorevidenz vor.' }),
-      h('p', { class: 'sc-note', text: 'Einzelfaktoren 0–100 im Branchenvergleich. Der Quant-Gesamtscore ist noch nicht freigegeben und wird deshalb nicht angezeigt.' }));
+      h('p', { class: 'sc-note', text: 'Einzelfaktoren 0–100 im Branchenvergleich. Den Quant Score zeigen die Aktienseite in Quant und die Quant-Rangliste.' }));
     // Unternehmen
     var was = d.cols.was[i];
     panel.append(h('p', { class: 'sc-label', text: 'Unternehmen' }),
@@ -1781,7 +1793,7 @@
   }
 
   // ------------------------------------------------------------ COMPARE
-  var CMP_ROWS = [['marketCap', 'Market Cap'], ['price', 'Kurs'], ['perf1d', '1 Tag'], ['pe', 'KGV'], ['revenueGrowth', 'Umsatzwachstum'], ['grossMargin', 'Bruttomarge'], ['freeCashFlow', 'Free Cashflow'], ['fcfMargin', 'FCF-Marge'],
+  var CMP_ROWS = [['marketCap', 'Börsenwert'], ['price', 'Kurs'], ['perf1d', '1 Tag'], ['pe', 'KGV'], ['revenueGrowth', 'Umsatzwachstum'], ['grossMargin', 'Bruttomarge'], ['freeCashFlow', 'Free Cashflow'], ['fcfMargin', 'FCF-Marge'],
     ['eps', 'EPS (verw.)'], ['roic', 'ROIC'], ['distance52wHigh', '52W-Hoch Abstand'], ['perf6m', 'Performance 6M'], ['qualityFactor', 'Faktor Qualität'], ['momentumFactor', 'Faktor Momentum'], ['quantScore', 'Quant Score']];
   function viewCompare(main) {
     var d = ds();
@@ -1798,7 +1810,7 @@
     })));
     var body = h('tbody', {}, CMP_ROWS.map(function (row) {
       var f = F.field(row[0]);
-      if (!f.available) return h('tr', {}, [h('td', {}, [row[1], h('div', { style: { fontSize: '10.5px' }, text: 'noch nicht freigegeben' })])].concat(syms.map(function () { return h('td', { class: 'sc-muted', text: '–' }); })));
+      if (!f.available) return h('tr', {}, [h('td', {}, [row[1], h('div', { style: { fontSize: '10.5px' }, text: 'steht in Quant auf der Aktienseite' })])].concat(syms.map(function () { return h('td', { class: 'sc-muted', text: '–' }); })));
       var vals = syms.map(function (s) { return d.value(row[0], d.indexOf(s)); });
       var best = null;
       if (f.better && syms.length > 1) { var cand = vals.filter(function (v) { return v !== null && (f.id !== 'pe' || v > 0); }); if (cand.length > 1) best = f.better > 0 ? Math.max.apply(null, cand) : Math.min.apply(null, cand); }

@@ -57,6 +57,23 @@
   var MONTHS = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
   function dayLine(d) { return DAYS[d.getDay()] + ', ' + d.getDate() + '. ' + MONTHS[d.getMonth()]; }
 
+  /** Zurück-Taste schließt das oberste Fenster: open(close) legt einen Verlaufseintrag an und liefert done() für das Schließen auf anderem
+      Weg (Knopf, Escape, Wischen), das ihn wieder abräumt. back() gehört an popstate. leaving(): ein Link verlässt gerade die Seite. */
+  function backStack(hist, leaving) {
+    var open = [], skip = 0;
+    return {
+      open: function (close) {
+        open.push(close); hist.pushState({ wkFenster: open.length }, '');
+        return function () {
+          var i = open.indexOf(close); if (i < 0) return;
+          open.splice(i, 1);
+          if (!leaving() && hist.state && hist.state.wkFenster) { skip++; hist.back(); }
+        };
+      },
+      back: function () { if (skip) { skip--; return; } var close = open.pop(); if (close) close(); }
+    };
+  }
+
   function storyDuration(story) {
     return (story.slides || []).reduce(function (sum, slide) { return sum + (Number(slide.duration) || 0); }, 0);
   }
@@ -213,7 +230,7 @@
     return out;
   }
 
-  var api = { PRODUCTS: PRODUCTS, GOALS: GOALS, goalFor: goalFor, goalCard: goalCard, dayLine: dayLine, validateStories: validateStories, validateNews: validateNews, sortNews: sortNews, storyDuration: storyDuration, greeting: greeting, formatDate: formatDate, MIN_S: MIN_S, MAX_S: MAX_S,
+  var api = { PRODUCTS: PRODUCTS, GOALS: GOALS, goalFor: goalFor, goalCard: goalCard, dayLine: dayLine, validateStories: validateStories, validateNews: validateNews, sortNews: sortNews, storyDuration: storyDuration, backStack: backStack, greeting: greeting, formatDate: formatDate, MIN_S: MIN_S, MAX_S: MAX_S,
     HOME_MODULES: HOME_MODULES, THEMES: THEMES, marketView: marketView, indexChips: indexChips, moduleFacts: moduleFacts, themeStats: themeStats, storyList: storyList, validBriefing: validBriefing, signed: signed, formatShort: formatShort };
   if (typeof module === 'object' && module.exports) module.exports = api;
   global.VUWelcome = api;
@@ -264,6 +281,24 @@
     });
   }
   function U() { return global.VUUI; }
+  /* Fenster und Erklärvideos dieser Seite: die Zurück-Taste schließt sie, statt die Seite zu verlassen. */
+  var leaving = false, backs = null;
+  function closesOnBack(close) {
+    if (!backs) {
+      backs = backStack(global.history, function () { return leaving; });
+      global.addEventListener('popstate', backs.back);
+      doc.addEventListener('click', function (e) {
+        if (!(e.target.closest && e.target.closest('a[href]'))) return;
+        leaving = true; setTimeout(function () { leaving = false; }, 0);
+      }, true);
+    }
+    return backs.open(close);
+  }
+  function pop(o) {
+    var done = null, el = U().popup(Object.assign({}, o, { onClose: function () { if (done) done(); } }));
+    if (el) done = closesOnBack(function () { U().closeSheet(el); });
+    return el;
+  }
   function esc(s) { return U().esc(s); }
 
   /* „Kurz erklärt“ (zusätzlicher Block im Design des Prototyps): Start-Video als Bildkarte, die weiteren Erklärvideos als Schiene. */
@@ -321,7 +356,7 @@
     if (all) all.onclick = function () {
       var nav = doc.querySelector('vu-navigation');
       if (nav && nav.openMenu) { nav.openMenu(all); return; }
-      U().popup({ id: 'wk-all-pop', cls: 'wk-pop', title: 'Alle Module', body: '<ul class="wk-all">' + PRODUCTS.map(function (p) {
+      pop({ id: 'wk-all-pop', cls: 'wk-pop', title: 'Alle Module', body: '<ul class="wk-all">' + PRODUCTS.map(function (p) {
         return '<li><a href="' + esc(p.href) + '">' + (p.id === 'atlas' ? '<span class="vu-hud">' + U().glyph('spark', 20) + '</span>' : U().hud(p.id, 40)) + '<span><b>' + esc(p.name) + '</b><small>' + esc(p.text) + '</small></span></a></li>';
       }).join('') + '</ul>' });
     };
@@ -353,7 +388,7 @@
   function openNewsSheet(items) {
     var list = h('ol', 'wk-sheet-list');
     items.forEach(function (item) { list.appendChild(newsItem(item)); });
-    if (global.VUUI && global.VUUI.popup) global.VUUI.popup({ id: 'wk-news-pop', title: 'Alle Neuigkeiten', body: list });
+    if (global.VUUI && global.VUUI.popup) pop({ id: 'wk-news-pop', title: 'Alle Neuigkeiten', body: list });
   }
 
   /* „Markt heute“ (Prototyp: Bogen 150 px, Lage als Pille, ein Satz, vier Märkte). Quelle: der veröffentlichte Market Pulse
@@ -383,7 +418,7 @@
   function openMarket() {
     var m = market;
     if (!m) return;
-    U().popup({ id: 'wk-markt-pop', cls: 'wk-pop', title: '', body: '<h2 class="wk-m-h">' + esc(m.label) + '</h2><p class="wk-m-sub">' + esc('Lage ' + m.level + ' von ' + m.levels + (m.asOf ? ' · Schluss ' + formatShort(m.asOf) : '')) + '</p>' +
+    pop({ id: 'wk-markt-pop', cls: 'wk-pop', title: '', body: '<h2 class="wk-m-h">' + esc(m.label) + '</h2><p class="wk-m-sub">' + esc('Lage ' + m.level + ' von ' + m.levels + (m.asOf ? ' · Schluss ' + formatShort(m.asOf) : '')) + '</p>' +
       '<div class="wk-m-g">' + gauge(m.share, 280) + '</div><p class="wk-m-c">der beobachteten US-Aktien liegen über ihrer 200-Tage-Linie</p>' +
       m.rows.map(function (r) { return '<div class="wk-m-row"><div><b>' + esc(r.label) + '</b><b>' + esc(r.text) + '</b></div><div class="wk-bar"><i style="width:' + r.pct + '%"></i></div></div>'; }).join('') +
       (m.statement ? '<div class="wk-m-card"><div class="wk-eb">Was dahinter steht</div><p>' + esc(m.statement) + '</p>' + (m.disclaimer ? '<small>' + esc(m.disclaimer) + '</small>' : '') + '</div>' : '') +
@@ -515,7 +550,7 @@
         };
       });
     }
-    el = U().popup({ id: 'wk-story-pop', cls: 'wk-pop', title: '', body: '<div class="wk-s"></div>' });
+    el = pop({ id: 'wk-story-pop', cls: 'wk-pop', title: '', body: '<div class="wk-s"></div>' });
     el.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') next(); else if (e.key === 'ArrowLeft') prev(); });
     /* Nach unten ziehen schließt die Story, wie bei Instagram (Owner 13.12.2026: das Blatt ließ sich beim Briefing nicht zuklappen,
        weil nur der schmale Griff oben zog). Greift überall im Blatt, solange es ganz oben steht; nach oben wischen scrollt weiter. */
@@ -549,7 +584,7 @@
   }
   /* „Daten & Hinweise“ am Seitenende: der freigegebene Hinweis aus assets/legal-notices.json (VUUI.legal), unverändert. */
   function openNotes() {
-    U().popup({ id: 'wk-notes-pop', cls: 'wk-pop', title: 'Daten & Hinweise', body: U().legal('footer') + '<a class="wk-btn wk-btn--ol wk-tap" href="/infos/#quellen">Datenquellen und Methodik</a>' });
+    pop({ id: 'wk-notes-pop', cls: 'wk-pop', title: 'Daten & Hinweise', body: U().legal('footer') + '<a class="wk-btn wk-btn--ol wk-tap" href="/infos/#quellen">Datenquellen und Methodik</a>' });
   }
 
   /* ---------- Vollbild-Ansicht der Highlights ---------- */
@@ -577,7 +612,7 @@
     stage.append(bars, head, body, prevZone, nextZone, live); root.appendChild(stage); doc.body.appendChild(root);
 
     var state = { story: 0, slide: 0, t: 0, duration: 0, paused: false, muted: false, video: null, raf: 0, last: 0, holdTimer: 0, held: false, skip: false, startX: 0, startY: 0 };
-    var api = { opener: null, show: show };
+    var api = { opener: null, show: show }, done = null;
     function all() { return stories.stories; }
     function current() { return all()[state.story]; }
     function fills() { return bars.querySelectorAll('.wk-story-fill'); }
@@ -586,7 +621,7 @@
       var wasHidden = root.hidden, story;
       state.story = storyIndex; state.slide = slideIndex; story = current();
       if (wasHidden) {
-        root.hidden = false; doc.documentElement.classList.add('wk-story-open');
+        root.hidden = false; doc.documentElement.classList.add('wk-story-open'); done = closesOnBack(close);
         doc.addEventListener('keydown', onKey, true);
         closeBtn.focus({ preventScroll: true });
       }
@@ -655,6 +690,7 @@
     function close() {
       if (root.hidden) return;
       stop(); body.replaceChildren(); root.hidden = true;
+      if (done) { done(); done = null; }
       doc.documentElement.classList.remove('wk-story-open');
       doc.removeEventListener('keydown', onKey, true);
       var o = api.opener; api.opener = null;

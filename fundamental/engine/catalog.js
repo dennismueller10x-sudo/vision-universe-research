@@ -481,7 +481,7 @@
     if (urow && !isNum(out.mcap) && isNum(urow.mcap)) out.mcap = urow.mcap;
     out.earningsYield = isNum(out.pe) && out.pe > 0 ? 1 / out.pe : null;
     out.dividendYield = gz && gz.dividendenRenditeStatus === 'CALCULATED' && isNum(gz.dividendenRendite) ? gz.dividendenRendite : null;
-    if (gz && !isNum(out.dividendYield)) out.reasons.dividendYield = 'NO_DIVIDEND';
+    if (gz && !isNum(out.dividendYield)) out.reasons.dividendYield = gz.dividendenRenditeStatus === 'DIVIDEND_PERIOD_STALE' || gz.dividendenRenditeStatus === 'FX_UNAVAILABLE' ? gz.dividendenRenditeStatus : 'NO_DIVIDEND';
     if (!urow) ['pb', 'ev', 'evSales', 'evEbitda', 'pFcf', 'peg'].forEach(function (k) { out.reasons[k] = 'UNIVERSE_MISSING'; });
     // Leere Bewertung: rechnerischer Wert mit Grund aus der Screener-Spalte nv (negativer Nenner, geschaetzte Schulden; Owner 05.12.2026).
     out.neg = {};
@@ -823,13 +823,14 @@
 
   /* ------------------------------------------------------------------ Ranglisten der Startseite
    * Offene Regeln statt stiller Korrektur: Groessenuntergrenze und Plausibilitaetsgrenzen stehen an jeder Liste. */
+  var FINANCE_SIC2 = ['60', '61', '62', '63']; // Banken, Kreditgeber, Broker, Versicherer (SIC-Hauptgruppen)
   var RANKINGS = [
     { id: 'bewertung', title: 'Niedrigste Bewertung (KGV)', sub: 'KGV aufsteigend', col: 'pe', dir: 'asc', kind: 'multiple', rule: 'KGV zwischen 5 und 60, Nettomarge positiv, Free-Cashflow-Rendite bis 25 %', filter: function (r) { return r.pe >= 5 && r.pe <= 60 && r.netMargin > 0 && (r.fcfYield == null || r.fcfYield <= 0.25); }, also: ['netMargin', 'revCagr3'] },
     { id: 'profitabel', title: 'Profitable Unternehmen', sub: 'Höchste Kapitalrendite (ROIC)', col: 'roic', dir: 'desc', kind: 'ratio', rule: 'ROIC bis 200 % (darüber ist die Kapitalbasis zu klein für einen aussagekräftigen Wert), Nettomarge positiv', filter: function (r) { return r.roic <= 2 && r.netMargin > 0 && r.netMargin <= 1; }, also: ['netMargin', 'pe'] },
     { id: 'wachstum', title: 'Wachstumsführer', sub: 'Umsatz pro Jahr über 3 Jahre', col: 'revCagr3', dir: 'desc', kind: 'growth', rule: 'Umsatz mindestens 250 Mio. $, Wachstum bis 300 % pro Jahr', filter: function (r) { return r.revCagr3 <= 3 && r.revenue >= 2.5e8; }, also: ['revGrowth', 'netMargin'] },
     { id: 'cashflow', title: 'Cashflow-Stärke', sub: 'Höchste Free-Cashflow-Rendite', col: 'fcfYield', dir: 'desc', kind: 'ratio', rule: 'Free-Cashflow-Rendite bis 25 %, Free-Cashflow-Marge bis 100 %, KGV ab 5 (falls vorhanden)', filter: function (r) { return r.fcfYield > 0 && r.fcfYield <= 0.25 && (r.fcfMargin == null || r.fcfMargin <= 1) && (r.pe == null || r.pe >= 5); }, also: ['fcfMargin', 'pe'] },
     { id: 'margen', title: 'Höchste Margen', sub: 'Nettomarge', col: 'netMargin', dir: 'desc', kind: 'ratio', rule: 'Nettomarge bis 100 % des Umsatzes, Umsatz mindestens 250 Mio. $', filter: function (r) { return r.netMargin <= 1 && r.revenue >= 2.5e8; }, also: ['opMargin', 'roic'] },
-    { id: 'bilanz', title: 'Solide Bilanzen', sub: 'Größte Nettokasse', col: 'netCash', dir: 'desc', kind: 'money', rule: 'Nettokasse = Kasse − Finanzschulden, nur positive Werte', filter: function (r) { return r.netCash > 0; }, also: ['debtToEquity', 'mcap'] }
+    { id: 'bilanz', title: 'Solide Bilanzen', sub: 'Größte Nettokasse', col: 'netCash', dir: 'desc', kind: 'money', rule: 'Nettokasse = Kasse − Finanzschulden, nur positive Werte; ohne Banken, Broker und Versicherer (dort gehören Kundengelder zum Geschäft)', filter: function (r) { return r.netCash > 0 && FINANCE_SIC2.indexOf(String(r.sic2)) < 0; }, also: ['debtToEquity', 'mcap'] }
   ];
   var SIZES = [{ id: '2', label: 'ab 2 Mrd. $', min: 2e9 }, { id: '10', label: 'ab 10 Mrd. $', min: 1e10 }, { id: '100', label: 'ab 100 Mrd. $', min: 1e11 }];
   function ranking(U, id, sizeId, n) {
@@ -913,7 +914,7 @@
     return (c.pct >= 0 ? '+' : '−') + num(Math.abs(c.pct) * 100, Math.abs(c.pct) >= 10 ? 0 : 1) + ' %';
   }
   var REASON = { LOSS: 'Verlust in den letzten 12 Monaten', SOURCE_MISSING: 'nicht berechenbar', NON_USD_REPORTING: 'Meldung nicht in US-Dollar', FOREIGN_FILER: 'ausländischer Emittent',
-    IMPLAUSIBLE_SHARE_BASIS: 'Aktienanzahl nicht plausibel', NO_CURRENT_SHARE_COUNT: 'keine aktuelle Aktienanzahl', UNIVERSE_MISSING: 'Vergleichsdaten gerade nicht geladen', NO_DIVIDEND: 'keine Dividende',
+    IMPLAUSIBLE_SHARE_BASIS: 'Aktienanzahl nicht plausibel', NO_CURRENT_SHARE_COUNT: 'keine aktuelle Aktienanzahl', UNIVERSE_MISSING: 'Vergleichsdaten gerade nicht geladen', NO_DIVIDEND: 'keine Dividende', DIVIDEND_PERIOD_STALE: 'jüngste Dividende noch nicht in den Daten', FX_UNAVAILABLE: 'kein EZB-Kurs für die Berichtswährung',
     SPLIT: 'Aktiensplit ohne Rückrechnung', CHECK_FAILED: 'Gegenprobe nicht bestanden', QUARTER_MISMATCH: 'Quartale ergeben nicht den Jahreswert', SHARE_BASIS_JUMP: 'Aktienbasis springt', NO_PRICE: 'kein Kurs nach dem Jahresbericht', NO_CHECK: 'keine Gegenprobe möglich', NO_SPLIT_EVIDENCE: 'kein Split-Beleg', NO_EPS: 'kein Gewinn je Aktie', NO_VERIFIED_YEAR: 'kein geprüftes Jahr', NOT_POSITIVE: 'Vorwert ≤ 0', TOO_SHORT: 'zu kurze Reihe', NO_DATA: 'keine Angabe',
     NO_SHARES: 'keine Aktienzahl', SHARE_CHECK_FAILED: 'Aktienzahl-Gegenprobe nicht bestanden', NO_DEBT_DATA: 'Schulden oder Kasse fehlen', NO_DEBT_REPORTED: 'keine Schulden gemeldet', NEGATIVE_EV: 'Unternehmenswert ≤ 0',
     NO_PUBLICATION_DATE: 'kein Datum des Jahresberichts', DERIVED_PER_SHARE: 'nur als Jahres- minus Neunmonatswert, je Aktie nicht exakt',

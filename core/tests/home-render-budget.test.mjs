@@ -93,7 +93,7 @@ test('Seitenende: „Weiter“-Karte (K09) führt zur Registrierung, Kopfkachel 
   assert.match(html, /<a class="vu-next" href="\/konto\/registrieren\/\?plan=free"><span class="vu-next__t"><span class="vu-ltag">Bereit für deinen Start\?<\/span><b>Kostenlos starten<\/b><span>In zwei Minuten eingerichtet\.<\/span>/);
   const band = html.match(/<div class="vu-stats" role="list" aria-label="Vision Universe in Zahlen">([\s\S]*?)<\/div><\/div>/);
   assert.deepEqual([...band[1].matchAll(/<b class="vu-num">([^<]+)<\/b><span>([^<]+)<\/span>/g)].map(m => (m[1] + ' ' + m[2]).replace(/\u00ad/g, '')), // ohne weiche Trennzeichen
-    ['6.000+ US-Aktien', '9 Welten in einer App', '12 J. Zahlen je Aktie aus Unternehmensberichten', '7.000+ ETFs für deine Vorsorge']);
+    ['6.000+ Aktien aus USA und Europa', '9 Welten in einer App', '12 J. Zahlen je Aktie aus Unternehmensberichten', '7.000+ ETFs für deine Vorsorge']);
 });
 
 test('Urteile sind die drei Formen aus C08, ein Chart, Preis nie fest im Code', () => {
