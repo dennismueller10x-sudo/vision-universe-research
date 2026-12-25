@@ -1,0 +1,76 @@
+{
+ "schema": "vu-reel-content-1",
+ "ticker": "PBB.DE",
+ "securityId": "ref_PBB_DE_XETR",
+ "stand": "2026-12-25",
+ "datenstand": "2026-09-30",
+ "hook": "2025 stand bei dieser Bank vor Steuern ein Minus von *250 Mio. €*.",
+ "satz": "Spezialbank aus Garching: Die pbb leiht Geld für Gewerbeimmobilien wie Büros, Logistik oder Hotels und verwaltet seit 2026 auch Immobilienvermögen.",
+ "karte": "Kredite für Gewerbeimmobilien",
+ "bausteine": [
+  {"icon": "building", "name": "Immo-Kredite"},
+  {"icon": "bank", "name": "Pfandbriefe"},
+  {"icon": "chart", "name": "Investment"}
+ ],
+ "segmente": {
+  "gj": 2025,
+  "einheit": "Mio. €",
+  "ohneSummenabgleich": "Operative Erträge einer Bank laut Geschäftsbericht; die Umsatzgröße der Aktiendatei ist damit nicht vergleichbar.",
+  "items": [
+   {"name": "Immobilienfinanzierung", "icon": "building", "umsatz": 393, "gewinn": -262, "text": "Kredite für Gewerbeimmobilien: 393 Mio. € operative Erträge 2025, Ergebnis vor Steuern -262 Mio. €."},
+   {"name": "Non-Core", "icon": "box", "umsatz": 29, "gewinn": 12, "text": "Altbestand ohne Neugeschäft, etwa öffentliche Hand: 29 Mio. € Erträge, 12 Mio. € Ergebnis vor Steuern."}
+  ]
+ },
+ "geschaeft": {
+  "schritte": [
+   {"icon": "building", "titel": "Wer zahlt", "text": "Investoren, die gewerbliche Immobilien finanzieren, sowie Fondsanleger der Tochter."},
+   {"icon": "bank", "titel": "Wofür", "text": "Vor allem erstrangig besicherte Darlehen für Büros, Logistik, Wohnen, Handel und Hotels."},
+   {"icon": "loop", "titel": "Wie das Geld fließt", "text": "Zinsen über die Laufzeit, refinanziert mit Pfandbriefen und Einlagen; dazu Provisionen."}
+  ],
+  "beleg": [0, 1]
+ },
+ "burggraben": {
+  "fall": "keiner",
+  "arten": [],
+  "satz": "Laut Bericht hängen die Zinsmargen auch davon ab, wie hart der Wettbewerb ist. 2025 stand vor Steuern ein Minus von 250 Mio. €, nach 104 Mio. € Gewinn 2024.",
+  "worauf": [
+   {"icon": "building", "titel": "Büroimmobilien", "text": "13,0 von 27,3 Mrd. € Kreditrisikovolumen entfielen Mitte 2026 auf Bürogebäude."},
+   {"icon": "shield", "titel": "Risikovorsorge", "text": "2025 kostete sie 410 Mio. €, in den ersten neun Monaten 2026 noch 32 Mio. €."},
+   {"icon": "bank", "titel": "Refinanzierung", "text": "Die Kredite werden großteils über Pfandbriefe finanziert, dazu Einlagen von Privatkunden."}
+  ],
+  "beleg": [0, 1, 2]
+ },
+ "zuletzt": [
+  {"datum": "2026-11-12", "art": "ergebnis", "text": "Neun Monate 2026: 28 Mio. € Gewinn vor Steuern; für das Jahr erwartet die Bank das untere Ende der Prognose.", "beleg": [2]},
+  {"datum": "2026-11-11", "art": "chefwechsel", "text": "Vorständin Barkha Mehmedagic übernimmt ab 17. Januar 2027 zusätzlich das Investmentgeschäft von Pamela Hoerr.", "beleg": [3]}
+ ],
+ "schaetzfrage": {
+  "frage": "Wie viel Prozent des Kreditrisikovolumens der pbb im Immobiliengeschäft waren Mitte 2026 Bürogebäude?",
+  "antwort": 48,
+  "einheit": "%",
+  "text": "13,0 von 27,3 Mrd. € entfielen am 30.06.2026 auf Bürogebäude."
+ },
+ "staerken": [
+  {"icon": "up", "titel": "Neugeschäft wächst", "kurz": "Plus 14 % bis September 2026.", "text": "Von Januar bis September 2026 stieg das Neugeschäft in der Immobilienfinanzierung auf 4,5 Mrd. €, nach 4,0 Mrd. € im Vorjahreszeitraum."},
+  {"icon": "shield", "titel": "Weniger Risikovorsorge", "kurz": "32 statt 356 Mio. € in neun Monaten.", "text": "Die Risikovorsorge sank in den ersten neun Monaten 2026 auf 32 Mio. €; im Vorjahreszeitraum waren es 356 Mio. €, vor allem wegen des US-Geschäfts."},
+  {"icon": "bank", "titel": "Pfandbrief als Geldquelle", "kurz": "Moody's-Note Aa1 für Pfandbriefe.", "text": "Die Hypothekenpfandbriefe der pbb tragen von Moody's die Note Aa1. Bis September 2026 war der erwartete Refinanzierungsbedarf des Jahres gedeckt."}
+ ],
+ "risiken": [
+  {"icon": "building", "titel": "Viele Büros", "kurz": "13,0 von 27,3 Mrd. € Mitte 2026.", "text": "Bürogebäude sind die größte Objektart im Kreditbestand. Neue Risikovorsorge entfiel 2026 in Deutschland und Frankreich überwiegend auf Büros."},
+  {"icon": "down", "titel": "Weniger Zinsergebnis", "kurz": "245 statt 310 Mio. € in neun Monaten.", "text": "Das Zinsergebnis sank bis September 2026 deutlich, unter anderem durch Kosten für die Absicherung des US-Buchs und weniger Kreditvolumen."},
+  {"icon": "home", "titel": "Zäher Immobilienmarkt", "kurz": "Erholung langsamer als erwartet.", "text": "Die Bank meldete im November 2026, dass sich die Immobilienmärkte langsamer erholen und viele Teilnehmer Entscheidungen verschieben."}
+ ],
+ "quiz": {
+  "frage": "Aus welchem Immobilienmarkt zieht sich die pbb vollständig zurück?",
+  "optionen": ["USA", "Frankreich", "Deutschland"],
+  "richtig": 0,
+  "text": "2025 gab die Bank den Rückzug aus den USA bekannt; das US-Buch lag Ende September 2026 noch bei 2,2 Mrd. €."
+ },
+ "belege": [
+  {"titel": "Deutsche Pfandbriefbank: Geschäftsbericht 2025", "url": "https://www.pfandbriefbank.com/fileadmin/user_upload/Geschaeftsbericht_2025/Geschaeftsbericht_2025.pdf", "abgerufen": "2026-12-25"},
+  {"titel": "Deutsche Pfandbriefbank: Halbjahresfinanzbericht zum 30. Juni 2026", "url": "https://www.pfandbriefbank.com/fileadmin/user_upload/downloads/investor_relations/reports/Halbjahresfinanzbericht_2026.pdf", "abgerufen": "2026-12-25"},
+  {"titel": "pbb: Pressemitteilung zu neun Monaten 2026 (12.11.2026)", "url": "https://www.pfandbriefbank.com/medien/pressemitteilungen/detail/pbb-legt-im-neugeschaeft-zu-mehr-als-zwei-drittel-aller-abschluesse-sind-neuzusagen/", "abgerufen": "2026-12-25"},
+  {"titel": "pbb: Barkha Mehmedagic übernimmt Real Estate Investment Solutions (11.11.2026)", "url": "https://www.pfandbriefbank.com/medien/pressemitteilungen/detail/barkha-mehmedagic-uebernimmt-geschaeftsbereich-real-estate-investment-solutions-der-pbb-zum-17-januar-2027/", "abgerufen": "2026-12-25"},
+  {"titel": "pbb: Quartalsmitteilung zum 30. September 2026", "url": "https://www.pfandbriefbank.com/fileadmin/user_upload/downloads/investor_relations/Quartalsmitteilung/Quartalsmitteilung_30._September_2026.pdf", "abgerufen": "2026-12-25"}
+ ]
+}
