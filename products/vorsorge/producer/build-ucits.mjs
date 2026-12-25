@@ -15,7 +15,8 @@
      d/NNN.json   je ETF: Details, Bestaende, Wochenkurve (128 Schards nach ISIN)
 
    Regeln
-     - Wertentwicklung: NAV-Reihe des Anbieters (Gesamtrendite) vor Kursreihe der LS Exchange.
+     - Wertentwicklung: NAV-Reihe des Anbieters (Gesamtrendite) vor Kursreihe der LS Exchange; ein NAV, der mehr als zehn
+       Handelstage alt ist, weicht der juengeren Kursreihe. st = Datum des letzten Kurses; meta.frische = Anteil aktueller Kurse.
      - Quant-Gesamtwert eines ETFs: gewichteter Mittelwert ueber die Aktien mit Quant-Wert;
        angezeigt nur, wenn mindestens 50 % des Fonds einen Quant-Wert haben (Owner 18.12.2026).
      - Keine Xetra-Stammdaten (Kuerzel, Erstnotiz) in der Ausgabe (Owner 06.10.2026).
@@ -28,6 +29,8 @@ import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 import { land as normLand, sektor as normSektor } from "./lib/ucits-norm.mjs";
 import { splitBereinigt } from "../../../scripts/vorsorge/lsx-prices.mjs";
+import { perfFromNav } from "../../../scripts/vorsorge/etf-collector.mjs";
+import { letzterSchluss, alter, ehrlichesEnde, kennzahl, NAV_ALT_TAGE, ERLOSCHEN_TAGE } from "../../../scripts/vorsorge/lib/frische.mjs";
 import { performance as perfOf, parseEcbHist } from "../../../scripts/vorsorge/lib/performance.mjs";
 import { packWeekly, navInEuro, gepruefteReihe, tickerZuordnung } from "./lib/ucits-serie.mjs";
 export { packWeekly };
@@ -274,21 +277,28 @@ async function main() {
   if (!args.out || !args.universe) throw Error("--universe und --out noetig");
   const uni = J(args.universe);
   const fonds = new Map(), best = {}, navs = {};
+  const HEUTE = new Date().toISOString().slice(0, 10), STICHTAG = args.stichtag || letzterSchluss();
   // Mehrere Sammlerstaende (z. B. Ergaenzung aus data/etf-ergaenzung, dann der Lauf selbst): feldweise zusammenfuehren,
   // damit ein leerer Wert oder eine leere Bestandsliste des spaeteren Stands keinen vorhandenen Wert verdraengt.
   for (const dir of String(args.collector || "").split(",").filter(Boolean)) {
-    const F = J(join(dir, "fonds.json")); for (const f of Array.isArray(F) ? F : F.fonds) fonds.set(f.isin, mergeFonds(fonds.get(f.isin), f));
+    const F = ladeJsonOderGz(join(dir, "fonds.json")) || []; for (const f of Array.isArray(F) ? F : F.fonds) fonds.set(f.isin, mergeFonds(fonds.get(f.isin), f));
     const B = ladeJsonOderGz(join(dir, "bestaende.json"));
     if (B) for (const [isin, h] of Object.entries(B)) if (h?.positionen?.length || !best[isin]?.positionen?.length) best[isin] = h;
     const N = ladeJsonOderGz(join(dir, "nav.json"));
-    if (N) for (const [isin, n] of Object.entries(N)) if (n?.reihe?.length) navs[isin] = n;
+    if (N) for (const [isin, n] of Object.entries(N)) {
+      // Je Fonds gewinnt die Reihe mit dem juengsten Anteilswert; faellt ein Anbieter aus, bleibt der letzte Stand mit seinem Datum.
+      const reihe = ehrlichesEnde(n?.reihe, HEUTE);
+      if (reihe.length && !(navs[isin]?.reihe.at(-1)[0] > reihe.at(-1)[0])) navs[isin] = { ...n, reihe };
+    }
   }
   // Letzter guter Stand (Owner 22.12.2026, keine Luecken durch den Ausfall eines Anbieters): der zusammengefuehrte
-  // Sammlerstand ohne Wertentwicklung und NAV-Reihen; der naechste Lauf liest ihn als ersten (schwaechsten) Stand ein.
+  // Sammlerstand mit NAV-Reihen (Grundlage des taeglichen Kurslaufs); der naechste Lauf liest ihn als ersten
+  // (schwaechsten) Stand ein. Die Wertentwicklung fehlt darin: sie wird unten immer aus der Reihe gerechnet.
   if (args["stand-out"]) {
     const d = resolve(args["stand-out"]); mkdirSync(d, { recursive: true });
     writeFileSync(join(d, "fonds.json"), JSON.stringify({ fonds: [...fonds.values()].map(({ wertentwicklung, ...f }) => f) }));
     writeFileSync(join(d, "bestaende.json.gz"), gzipSync(JSON.stringify(best)));
+    writeFileSync(join(d, "nav.json.gz"), gzipSync(JSON.stringify(navs)));
   }
   const lsx = args.lsx && existsSync(args.lsx) ? J(args.lsx) : {};
   const RECH = ladeRecherche(args.recherche || RECHERCHE_DATEI);
@@ -306,6 +316,13 @@ async function main() {
   try {
     ecb = parseEcbHist(args.ecb ? readFileSync(args.ecb, "utf8") : await fetch("https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.xml").then((r) => { if (!r.ok) throw Error("HTTP " + r.status); return r.text(); }));
   } catch (e) { console.warn("EZB-Reihen nicht geladen: " + e.message + " (Reihen in Fremdwaehrung entfallen)"); }
+
+  /* Wertentwicklung aus der NAV-Reihe (dieselbe Funktion wie im Sammler), damit sie immer zum gezeigten Stand gehoert. */
+  for (const [isin, nav] of Object.entries(navs)) {
+    const f = fonds.get(isin), cur = nav.waehrung || f?.waehrung || null;
+    if (!f || (cur && cur !== "EUR" && !ecb?.get(cur))) continue; // ohne EZB-Reihe: Wert des Sammlers, falls vorhanden
+    fonds.set(isin, { ...f, wertentwicklung: perfFromNav({ nav, fakten: f }, ecb, f.emittent) });
+  }
 
   /* Aktienstamm: CUSIP -> Ticker, Quant-Faktoren, Geschaeftszahlen */
   const cusip = existsSync(join(ROOT, "hedgefonds/data/cusip-map.json")) ? J(join(ROOT, "hedgefonds/data/cusip-map.json")) : {};
@@ -465,12 +482,18 @@ async function main() {
     const tax = T.classify(name, { index: f?.index, klassen: A?.kl });
     // Wertentwicklung: Anbieter-NAV vor LS-Kurs
     const z = f?.wertentwicklung?.zeitraeume;
-    const navOk = z && Object.values(z).some((x) => x?.prozent != null);
-    const zz = navOk ? z : lx?.perf?.zeitraeume || {};
-    const ps = navOk ? "nav" : lx ? "kurs" : null;
+    const navTag = f?.wertentwicklung?.stichtag || null, lxTag = lx?.perf?.stichtag || null;
+    // Ein NAV, der mehr als zehn Handelstage alt ist (Monatswerte, eingestellte Veroeffentlichung), weicht einer juengeren Boersenreihe.
+    const navAlt = navTag && alter(navTag, STICHTAG) > NAV_ALT_TAGE && lxTag > navTag;
+    const navOk = !navAlt && z && Object.values(z).some((x) => x?.prozent != null);
+    const pstand = navOk ? navTag : lxTag || navTag;
+    // Aelter als rund drei Monate: keine Wertentwicklung und keine Kurve, nur das Datum des letzten Kurses.
+    const erloschen = alter(pstand, STICHTAG) > ERLOSCHEN_TAGE;
+    const zz = erloschen ? {} : navOk ? z : lx?.perf?.zeitraeume || {};
+    const ps = erloschen ? null : navOk ? "nav" : lx ? "kurs" : null;
     // Nur gepruefte Reihen in Euro (lib/ucits-serie.mjs); LS Exchange notiert in Euro und springt ein, wenn sie zum NAV passt.
     const navE = navOk ? navInEuro(navs[u.isin], { waehrung: f?.waehrung || u.waehrung, name: f?.name || u.name, ecb }) : null;
-    const reihe = gepruefteReihe([navE, lx?.reihe], zz);
+    const reihe = erloschen ? null : gepruefteReihe([navE, lx?.reihe], zz);
     if ((navOk && navs[u.isin]?.reihe?.length) || lx?.reihe?.length) reihen0[reihe ? (reihe === navE ? "nav" : "kurs") : "verworfen"]++;
     const serie = reihe ? packWeekly(reihe, "EUR") : null;
     const ri = navOk && reihe ? risiko(reihe) : null;
@@ -493,7 +516,7 @@ async function main() {
       sw: f?.swap ?? null, rp: f?.replikation || null, au: f?.auflage || null,
       tr: !!u.lsx, sc: !!(u.gettex || u.xetra), xe: !!u.xetra, tg: !!u.tradegate, us: !EU_SITZ.test(u.isin),
       ix: tax.indexKey, kl: KLASSEN.has(RECH[u.isin]?.klasse) ? RECH[u.isin].klasse : tax.klasse, re: RECH[u.isin]?.region || tax.region, th: tax.themen, sti: tax.stil,
-      p: Object.fromEntries(K.map((k) => [k, zz[k]?.prozent ?? null])), pa5: zz["5J"]?.proJahr ?? null, ps,
+      p: Object.fromEntries(K.map((k) => [k, zz[k]?.prozent ?? null])), pa5: zz["5J"]?.proJahr ?? null, ps, st: pstand,
       q: A?.q ?? null, qc: A?.qc ?? null, fc: A?.fc ?? null, hn: A?.n ?? null, kgv: A?.mu?.kgv ?? null, sib: sib || null,
       d: f ? 2 : A || lx ? 1 : 0,
     };
@@ -501,7 +524,7 @@ async function main() {
     const sk = shardOf(u.isin);
     (detail[sk] ||= {})[u.isin] = {
       kid: f?.kidUrl || null, kidStand: f?.kidStand || f?.recherche?.stand || null, rq: f?.recherche || null, idx: f?.index || null, halte: f?.haltedauerJahre ?? null,
-      perf: zz, pstand: navOk ? f.wertentwicklung.stichtag : lx?.perf?.stichtag || null, phinweis: f?.wertentwicklung?.hinweis || null,
+      perf: zz, pstand, phinweis: (navOk && f?.wertentwicklung?.hinweis) || null,
       serie, ri, h: src === u.isin ? A?.h || null : null, hsrc: src && src !== u.isin ? src : null, hart: src && src !== u.isin ? (src === ixSwap ? "index" : src === ixProxy ? "indexnah" : "klasse") : null,
       hstand: A?.stand || null, rest: A?.rest ?? null, fx: A?.fx || null, mu: A?.mu || null, top10: A?.top10 ?? null, la: A?.la || null, se: A?.se || null, kl: A?.kl || null,
       lsxName: lx?.name || null, esma: u.nurAnbieter ? null : { name: u.name, cfi: u.cfi, lei: u.lei },
@@ -577,13 +600,14 @@ async function main() {
   const out = resolve(args.out);
   if (existsSync(join(out, "d"))) rmSync(join(out, "d"), { recursive: true });
   mkdirSync(join(out, "d"), { recursive: true });
-  const FIELDS = ["i", "wkn", "n", "e", "el", "w", "t", "lk", "tk", "s", "av", "sx", "sq", "v", "ev", "sw", "rp", "au", "tr", "sc", "xe", "tg", "us", "ix", "kl", "re", "th", "sti", "p", "pa5", "ps", "q", "qc", "fc", "hn", "kgv", "sib", "d", "vz"];
+  const FIELDS = ["i", "wkn", "n", "e", "el", "w", "t", "lk", "tk", "s", "av", "sx", "sq", "v", "ev", "sw", "rp", "au", "tr", "sc", "xe", "tg", "us", "ix", "kl", "re", "th", "sti", "p", "pa5", "ps", "st", "q", "qc", "fc", "hn", "kgv", "sib", "d", "vz"];
   const stand = uni.stand;
   const count = (fn) => rows.filter(fn).length;
   const meta = {
     schema: "vu-vorsorge-ucits-liste-1.0.0", generatedAt: new Date().toISOString().slice(0, 10), esmaStand: stand,
     quellen: { universum: "ESMA FIRDS", anbieter: "Anbieter-Webseiten und Basisinformationsblaetter", kurse: "LS Exchange (Kurs, ohne Ausschuettungen)", quant: "Vision Universe Quant" },
     regeln: { quantMinAbdeckung: QUANT_MIN_COVER },
+    frische: kennzahl(rows, STICHTAG),
     anzahl: { alle: rows.length, tradeRepublic: count((r) => r.tr), scalable: count((r) => r.sc), mitAnbieterdaten: count((r) => r.d === 2), mitBestaenden: count((r) => r.hn), mitWertentwicklung: count((r) => r.ps), mitQuant: count((r) => r.q != null), avd: count((r) => r.av === true), us: count((r) => r.us) },
   };
   writeFileSync(join(out, "liste.json"), JSON.stringify({ ...meta, fields: FIELDS, rows: rows.map((r) => FIELDS.map((k) => r[k] ?? null)) }));
@@ -592,5 +616,6 @@ async function main() {
   writeFileSync(join(out, "firmen.json"), JSON.stringify({ schema: "vu-vorsorge-ucits-firmen-1.0.0", faktoren: FACT, firmen: Object.fromEntries([...firmen].map(([t, f]) => [t, f])) }));
   for (const [k, v] of Object.entries(detail)) writeFileSync(join(out, "d", k + ".json"), JSON.stringify(v));
   console.log(JSON.stringify(meta.anzahl), "Kursreihen", JSON.stringify(reihen0), "Indexgruppen", idx.length, "Aktien", firmen.size);
+  console.log("Frische", JSON.stringify(meta.frische));
 }
 if (import.meta.url === `file://${process.argv[1]}`) main().catch((e) => { console.error(e); process.exit(1); });

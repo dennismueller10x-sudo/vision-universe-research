@@ -32,7 +32,7 @@
   "use strict";
 
   var isNode = (typeof module !== "undefined" && module.exports);
-  var VERSION = "fiscal-fundamentals-1.2.0";
+  var VERSION = "fiscal-fundamentals-1.3.0";
   var SCHEMA = "vu-consumer-fundamentals-1.0.0";
   var SOURCE = "fiscal_ai:firecrawl_alexandria";
   var COLUMNS = ["fy", "fp", "end", "v", "filed", "accn", "derived"];
@@ -174,13 +174,31 @@
      daraus "Verlust 119 Mio." in den Geschaeftszahlen und ein negatives KGV. Ein Einmalergebnis aus einem verkauften
      Bereich beschreibt nicht das Geschaeft, das man mit der Aktie kauft. Deshalb, je Periode:
        1. Fuehrt Fiscal eine Zeile "aufgegebene Geschaeftsbereiche" (Kennzahl-Id mit discontinued_operations), gilt
-          Nettogewinn minus diese Zeile; Gewinn je Aktie aus der Zeile "fortgefuehrt, verwaessert", sonst Gewinn / Aktien.
+          Nettogewinn minus diese Zeile - ausser der Nettogewinn ist nachweislich schon fortgefuehrt (Regel unten);
+          Gewinn je Aktie aus der Zeile "fortgefuehrt, verwaessert", sonst Gewinn / Aktien.
        2. Ohne diese Zeile nur im eindeutigen Fall: der Nettogewinn hat ein anderes Vorzeichen als der Gewinn nach
           Steuern (Vorsteuergewinn -/+ Steuern, beide Vorzeichen-Konventionen) und weicht um mehr als 10 % des Umsatzes
           ab. Dann gilt der Gewinn nach Steuern (Vorsteuergewinn - |Steuern|), als abgeleitet markiert.
-     Alles andere bleibt, wie Fiscal es liefert. Gezaehlt in bundle.adjustments. */
+     Alles andere bleibt, wie Fiscal es liefert. Gezaehlt in bundle.adjustments.
+
+     NACHWEIS (fiscal-fundamentals-1.3.0, 25.12.2026). Fiscal liefert den Nettogewinn nicht einheitlich. Friwo (CEA.DE, 2025):
+     Nettogewinn -5,06 Mio. = Vorsteuer - Steuern, also schon fortgefuehrt; Zeile +19,0 Mio.; Gewinn je Aktie 1,63 x Aktien =
+     13,9 Mio. = Gesamtergebnis. 1.2.0 zog noch einmal ab: -24,1 Mio. statt -5,1. DSM-Firmenich (2025): Nettogewinn -2.488,
+     Zeile -1.381, Gewinn je Aktie x Aktien -1.107: Fiscal selbst hat die Zeile doppelt eingerechnet. Deshalb, mit
+     G = Gewinn je Aktie x Aktien (Gesamtergebnis) und S = Vorsteuer - |Steuern| (fortgefuehrt):
+       Nettogewinn = S (1 %), Zeile > 10 %  -> schon fortgefuehrt, bleibt
+       Nettogewinn = G                      -> enthaelt die Zeile, abziehen
+       Nettogewinn + Zeile = G              -> schon fortgefuehrt, bleibt
+       Nettogewinn - Zeile = G              -> doppelt enthalten, zweimal abziehen
+       G - Zeile = S                        -> zwei Belege gegen den Nettogewinn: S-Lesart, G - Zeile
+       Nettogewinn - Zeile = S              -> enthaelt die Zeile, abziehen
+       sonst                                -> abziehen wie bisher, gezaehlt als "unverified".
+     Der letzte Fall ist die Regelform von Fiscal: in 23 von 25 amtlich belegten Faellen enthaelt der Nettogewinn die Zeile. Der
+     Abgleich scheitert dort nur an Ausschuettungen auf Hybridkapital oder Vorzugsaktien (Telefonica, Santander, Orange, Veolia);
+     nicht abzuziehen machte diese amtlich stimmigen Werte falsch.
+     Zeilen "einschliesslich/ohne aufgegebene Bereiche" sind Summen, nicht der aufgegebene Bereich. */
   var DISC_RE = /discontinued_operations/;
-  var DISC_SKIP_RE = /per_share|_eps|eps_|before_tax|pre_tax|pretax|tax_on|assets|liabilities/;
+  var DISC_SKIP_RE = /including|excluding|before_disc|per_share|_eps|eps_|before_tax|pre_tax|pretax|tax_on|assets|liabilities/;
   var CONT_EPS_RE = /continuing_operations/;
   function incomeIds(mv) {
     if (!mv) return [];
@@ -202,12 +220,33 @@
     return null;
   }
   function sign(x) { return x > 0 ? 1 : x < 0 ? -1 : 0; }
+  /* Enthaelt der gelieferte Nettogewinn die aufgegebenen Bereiche? Rueckgabe { v: fortgefuehrter Gewinn, kept } oder null. */
+  function containsDiscontinued(ni, d, vals) {
+    var num = function (m) { return vals[m] && isNum(vals[m].v) ? vals[m].v : null; };
+    var e = num("eps_diluted"), sh = num("diluted_weighted_average_shares"), p = num("pretax_income"), t = num("income_tax_expense");
+    var S = p !== null && t !== null ? p - Math.abs(t) : null, G = e !== null && sh > 0 ? e * sh : null;
+    var isS = function (x) { return S !== null && Math.abs(x - S) <= 0.01 * Math.abs(S); };
+    /* G ist auf den halben Cent je Aktie genau; Vorzugs- und Hybridausschuettungen kommen dazu (hoechstens ein Viertel der Zeile). */
+    var isG = function (x) { return G !== null && Math.abs(x - G) <= Math.min(Math.max(0.0051 * sh, 0.02 * Math.abs(G)), 0.25 * Math.abs(d)); };
+    if (isS(ni) && !isS(ni - d) && Math.abs(d) > 0.1 * Math.abs(ni)) return { v: ni, kept: true };
+    if (isG(ni)) return { v: ni - d };
+    if (isG(ni + d)) return { v: ni, kept: true };
+    if (isG(ni - d)) return { v: ni - 2 * d };
+    if (G !== null && isS(G - d)) return { v: G - d };
+    if (isS(ni - d)) return { v: ni - d };
+    return null;
+  }
   function continuingOperations(row, vals, unitsSeen, adj) {
     var ni = vals.net_income;
     if (!ni || !isNum(ni.v)) return;
     var cont = null, how = null;
     var disc = discontinuedLine(row, unitsSeen);
-    if (disc && disc.v !== 0) { cont = ni.v - disc.v; how = "explicit"; }
+    if (disc && disc.v !== 0) {
+      var proof = containsDiscontinued(ni.v, disc.v, vals);
+      if (proof === null) { proof = { v: ni.v - disc.v }; adj.unverified = (adj.unverified || 0) + 1; }
+      if (proof.kept) adj.already = (adj.already || 0) + 1;
+      cont = proof.v; how = proof.kept ? null : "explicit";
+    }
     else {
       var p = vals.pretax_income, t = vals.income_tax_expense, r = vals.revenue;
       if (p && t && r && isNum(p.v) && isNum(t.v) && isNum(r.v) && r.v !== 0) {
@@ -218,7 +257,7 @@
     }
     if (cont === null) return;
     vals.net_income = { v: cont, currency: ni.currency, derived: true };
-    adj[how] = (adj[how] || 0) + 1;
+    if (how) adj[how] = (adj[how] || 0) + 1;
     var ce = continuingEps(row, unitsSeen), sh = vals.diluted_weighted_average_shares;
     if (ce) vals.eps_diluted = { v: ce.v, currency: ce.currency };
     else if (sh && isNum(sh.v) && sh.v > 0) vals.eps_diluted = { v: cont / sh.v, currency: ni.currency, derived: true };
@@ -295,7 +334,7 @@
       units: units,
       currency: currency,
       unitsSeen: unitsSeen,
-      adjustments: { continuingOperations: { explicit: adj.explicit || 0, estimated: adj.estimated || 0 } },
+      adjustments: { continuingOperations: { explicit: adj.explicit || 0, estimated: adj.estimated || 0, already: adj.already || 0, unverified: adj.unverified || 0 } },
       coverage: { annualYears: years, annualMetrics: annualMetrics, quarterlyMetrics: quarterlyMetrics, ttmMetrics: Object.keys(ttm).sort(),
                   ttmThrough: ttm.revenue ? ttm.revenue.through : null, horizons: horizons,
                   latestAnnual: lastA ? { fy: lastA[0], end: lastA[2], filed: lastA[4] } : null,
@@ -361,7 +400,18 @@
     });
   }
 
-  var api = { VERSION: VERSION, SCHEMA: SCHEMA, SOURCE: SOURCE, MAP: MAP, DERIVED: DERIVED, scaleOf: scaleOf, netIncomeSuspect: netIncomeSuspect,
+  /* Stand aus 1.2.0, bei dem der Bereich doppelt abgezogen sein kann: der Gewinn je Aktie ist aus dem Nettogewinn gerechnet (dort lief
+     die Regel), und der Nettogewinn passt nicht zu Vorsteuer minus Steuern. Solche Titel holt der Lauf einmal neu. */
+  function doubleDeductionSuspect(latest) {
+    var a = latest && latest.annual, g = function (k) { return a && a[k] && isNum(a[k].v) ? a[k].v : null; };
+    var ni = g("net_income"), e = g("eps_diluted"), sh = g("diluted_weighted_average_shares"), p = g("pretax_income"), t = g("income_tax_expense");
+    if (ni === null || e === null || !(sh > 0) || Math.abs(ni / sh - e) > 2e-6) return false;
+    if (p === null || t === null) return true;
+    var S = p - Math.abs(t);
+    return Math.abs(ni - S) > 0.25 * Math.abs(S);
+  }
+
+  var api = { VERSION: VERSION, SCHEMA: SCHEMA, SOURCE: SOURCE, MAP: MAP, DERIVED: DERIVED, scaleOf: scaleOf, netIncomeSuspect: netIncomeSuspect, doubleDeductionSuspect: doubleDeductionSuspect,
               mergePeriods: mergePeriods, toConsumerBundle: toConsumerBundle, nextReportDue: nextReportDue };
   if (isNode) module.exports = api;
   else {

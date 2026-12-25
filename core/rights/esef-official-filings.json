@@ -17,9 +17,24 @@
       "evidenceLimit": "Die Aussage stammt aus dem veroeffentlichten Text der Seite, nicht aus einer Vereinbarung. Aendert XBRL International die Bedingungen, gilt die neue Fassung; der Erzeuger ruft nur je LEI die Liste der Berichte und die Pakete ab."
     }
   ],
-  "permittedUse": "Kennzahlen (Fakten) aus Pflichtveroeffentlichungen in der eigenen Anwendung: Quant Europa (Faktoren, Quant Score) und Anzeige der Herkunft je Wert.",
+  "registers": {
+    "recordedAt": "2026-12-25",
+    "basis": "Gesetzlich vorgeschriebene Speichersysteme (OAM, Transparenzrichtlinie Art. 21) und Boersen-Meldestellen; oeffentlicher Abruf ohne Konto. Gelesen wird je Emittent die Trefferliste und ein Bericht, mit Abstand zwischen den Aufrufen und Abbruch bei Ausfall.",
+    "list": [
+      "FR_INFO_FINANCIERE: info-financiere.gouv.fr (DILA, offene Daten)",
+      "GB_FCA_NSM: National Storage Mechanism der FCA",
+      "ES_CNMV: Jahresfinanzberichte der CNMV",
+      "SE_FI: Finanscentralen der Finansinspektionen",
+      "NL_AFM: Register Finanzberichterstattung der AFM",
+      "NO_NEWSWEB: NewsWeb der Oslo Boers (norwegisches Speichersystem)",
+      "NASDAQ_NORDIC: Meldungen der Nasdaq Nordic (daenisches und finnisches Speichersystem beziehen dieselben Meldungen)"
+    ],
+    "identity": "api.gleif.org (CC0) fuer die Registernummer je LEI; Ergaenzungen scripts/official-filings/register-ids.json"
+  },
+  "permittedUse": "Kennzahlen (Fakten) aus Pflichtveroeffentlichungen in der eigenen Anwendung: Abgleich und Korrektur der angezeigten Geschaeftszahlen, Quant Europa (Faktoren, Quant Score) und Anzeige der Herkunft je Wert.",
   "notCovered": "Die IFRS-Taxonomie selbst (IFRS Foundation) wird weder kopiert noch verbreitet; gelesen werden nur die Konzeptnamen der Fakten.",
   "published": [
+    "discover/data/europe-esef/official-facts.json (je Titel die Konzern-Kennzahlen des juengsten Jahresberichts und seines Vorjahrs, Quelle, Meldedatum, Paket-Hash)",
     "discover/data/europe-esef/quant-inputs.json (je Titel und Geschaeftsjahr nur Kennzahlen, Konzeptname, Paket-Hash, Quelle und bekannt ab)",
     "discover/data/europe-esef/facts.json (drei Konzern-Kennzahlen, Strang M5)"
   ],
@@ -29,6 +44,7 @@
     "Unternehmensregister und Bundesanzeiger (automatisierter Abruf dort nicht erlaubt)"
   ],
   "producers": [
+    "scripts/official-filings/europe-official-facts.mjs",
     "scripts/official-filings/esef-quant-inputs.mjs",
     "scripts/official-filings/de-esef-facts.mjs"
   ],
