@@ -1,0 +1,666 @@
+{
+ "schema": "vu-europe-official-overrides-1",
+ "checkedAt": "2026-12-25",
+ "rule": "Gepflegte Ausnahmen zum Abgleich mit den amtlichen Jahresberichten (core/europe-official-check.js, scripts/firecrawl/europe-official.mjs). Diese Datei setzt nie eine Zahl ein. otherStatement: der Emittent veroeffentlicht zwei amtliche Abschluesse, die Quelle fuehrt den anderen; keine Korrektur. withhold: Titel ohne lesbaren ESEF-Bericht (oder Kennzahlen, die der Bericht nicht fuehrt), bei denen der Wert der Quelle mehr als 10 % (Umsatz) oder grob (Ergebnis: Vorzeichen, Vielfaches) vom veroeffentlichten Geschaeftsbericht abweicht; der Wert wird zurueckgehalten, solange die Quelle genau diesen Wert (provider) noch fuehrt. reportedMillions (Mio. in Berichtswaehrung; null: die Quelle fuehrt den Einzelabschluss statt des Konzerns) und line belegen die Abweichung, url ist der Geschaeftsbericht des Unternehmens. Fuehrt der amtliche Faktenstand die Kennzahl, gilt er und nicht dieser Eintrag. Pflege: neuer Eintrag nur mit Geschaeftsbericht des Emittenten, in dem reportedMillions steht; nicht aus Pressetexten oder Datenportalen.",
+ "otherStatements": [
+  {
+   "ticker": "ASML.AS",
+   "lei": "724500Y6DUVHQD6OXN27",
+   "reason": "Die Quelle führt den ebenfalls amtlichen Abschluss nach US-GAAP (Form 20-F, SEC); der ESEF-Bericht ist nach IFRS.",
+   "checked": "2026-12-25"
+  },
+  {
+   "ticker": "STMPA.PA",
+   "lei": "213800Z8NOHIKRI42W10",
+   "reason": "Die Quelle führt den ebenfalls amtlichen Abschluss nach US-GAAP (Form 20-F, SEC); der ESEF-Bericht ist nach IFRS.",
+   "checked": "2026-12-25"
+  },
+  {
+   "ticker": "QIA.DE",
+   "lei": "54930036WK3GMCN17Z57",
+   "reason": "Die Quelle führt den ebenfalls amtlichen Abschluss nach US-GAAP (Form 20-F, SEC); der ESEF-Bericht ist nach IFRS.",
+   "checked": "2026-12-25"
+  },
+  {
+   "ticker": "DBK.DE",
+   "lei": "7LTWFZYICNSX8D621K86",
+   "reason": "Die Quelle führt den ebenfalls amtlichen Abschluss nach IFRS des IASB (Form 20-F, SEC); der ESEF-Bericht wendet die EU-Ausnahme für Sicherungsgeschäfte (Carve-out) an.",
+   "checked": "2026-12-25"
+  },
+  {
+   "ticker": "INVP.L",
+   "lei": "2138007Z3U5GWDN3MY22",
+   "reason": "Die Quelle führt den gemeinsamen Abschluss der doppelt notierten Gesellschaft (Investec plc und Investec Limited); der ESEF-Bericht umfasst nur Investec plc.",
+   "checked": "2026-12-25"
+  }
+ ],
+ "withhold": [
+  {
+   "ticker": "7V0.DE",
+   "lei": "391200XJOD6U0EW7OE14",
+   "title": "Darwin AG (jetzt Novogenia): Konzernabschluss 2025 (PDF)",
+   "url": "https://novodaily.com/media/c1/38/d8/1787756509/Consolidated%20Financial%20Statements%202025.pdf?ts=1787756509",
+   "checked": "2026-12-25",
+   "items": [
+    {
+     "metric": "revenue",
+     "fy": 2025,
+     "end": "2025-12-31",
+     "provider": 61040020,
+     "reportedMillions": 54.3,
+     "line": "Umsatzerlöse (Konzern)"
+    }
+   ]
+  },
+  {
+   "ticker": "AEIN.DE",
+   "lei": "529900IQAYRZIGKOJL63",
+   "title": "Allgeier SE: Geschäftsbericht 2025 (englisch)",
+   "url": "https://allgeier.com/en/download/80/annual-reports/921500/annual-report-2025.pdf",
+   "checked": "2026-12-25",
+   "items": [
+    {
+     "metric": "revenue",
+     "fy": 2025,
+     "end": "2025-12-31",
+     "provider": 392439000,
+     "reportedMillions": 327.6,
+     "line": "Umsatzerlöse"
+    }
+   ]
+  },
+  {
+   "ticker": "ALG.DE",
+   "lei": "391200M6IPHYFEVUUC36",
+   "title": "ALBIS Leasing: Geschäftsbericht 2025",
+   "url": "https://xozalbisassets.blob.core.windows.net/live/file/0001/05/2d0ba63661bd2f77d0f0f8a818112ef6bb0439b0.pdf",
+   "checked": "2026-12-25",
+   "items": [
+    {
+     "metric": "revenue",
+     "fy": 2025,
+     "end": "2025-12-31",
+     "provider": 25864000,
+     "reportedMillions": 23.3,
+     "line": "Operative Erträge"
+    }
+   ]
+  },
+  {
+   "ticker": "AMI.DE",
+   "lei": "529900NZYUC5IBOIDC88",
+   "title": "medondo holding AG: Geschäftsbericht 2025 (Konzern)",
+   "url": "https://www.hauptversammlung.de/fileadmin/public/user_upload/Medondo_GB25.pdf",
+   "checked": "2026-12-25",
+   "items": [
+    {
+     "metric": "revenue",
+     "fy": 2025,
+     "end": "2025-12-31",
+     "provider": 2244539,
+     "reportedMillions": 1,
+     "line": "Umsatzerlöse"
+    }
+   ]
+  },
+  {
+   "ticker": "AMM.DE",
+   "lei": "391200VUYVDCPMZG1134",
+   "title": "The Grounds: Geschäftsbericht 2025",
+   "url": "https://www.thegroundsag.com/wp-content/uploads/2026/10/The-Grounds-GB-2025_key.pdf",
+   "checked": "2026-12-25",
+   "items": [
+    {
+     "metric": "revenue",
+     "fy": 2025,
+     "end": "2025-12-31",
+     "provider": 11612000,
+     "reportedMillions": 10,
+     "line": "Umsatzerlöse"
+    }
+   ]
+  },
+  {
+   "ticker": "AT1.DE",
+   "lei": "529900H4DWG3KWMBMQ39",
+   "title": "Aroundtown: Annual Report 2025",
+   "url": "https://ir-api.eqs.com/storage/ir/0f8a88/documents/cf9df543-7cef-4a76-a617-9399b6361b5f/LU1673108939-JA-2025-EQ-E-00.pdf",
+   "checked": "2026-12-25",
+   "items": [
+    {
+     "metric": "revenue",
+     "fy": 2025,
+     "end": "2025-12-31",
+     "provider": 1928700000,
+     "reportedMillions": 1543.1,
+     "line": "Umsatzerlöse ohne Bewertungsgewinne"
+    }
+   ]
+  },
+  {
+   "ticker": "BPE.MI",
+   "lei": "N747OI7JINV7RUUH6190",
+   "title": "BPER: Consolidated results as at 31 December 2025",
+   "url": "https://group.bper.it/documents/133577364/2799448628/26.02.05+BPER+Risultati+2025+EN.pdf/83773efa-185c-c6d8-31a4-98aab75c7dfc?t=1770269357135",
+   "checked": "2026-12-25",
+   "items": [
+    {
+     "metric": "revenue",
+     "fy": 2025,
+     "end": "2025-12-31",
+     "provider": 14725314000,
+     "reportedMillions": 6589,
+     "line": "Operative Erträge (Operating income)"
+    }
+   ]
+  },
+  {
+   "ticker": "BVB.DE",
+   "lei": "529900XO0YTOOKCLQB44",
+   "title": "Borussia Dortmund: Zusammengefasster Lagebericht 2025/2026",
+   "url": "https://bericht.bvb.de/geschaeftsbericht/2025-2026/_assets/downloads/mgr-konzernlagebericht-bvb-gb2526.pdf",
+   "checked": "2026-12-25",
+   "items": [
+    {
+     "metric": "revenue",
+     "fy": 2026,
+     "end": "2026-06-30",
+     "provider": 527781000,
+     "reportedMillions": 460.5,
+     "line": "Konzernumsatzerlöse"
+    }
+   ]
+  },
+  {
+   "ticker": "CDZ0.DE",
+   "lei": "529900KYBHHI9AVDB924",
+   "title": "MHP Hotel AG: Konzernabschluss zum 31.12.2025 mit Lagebericht",
+   "url": "https://www.mhphotels.com/download/mhp-hotel-ag_konzernabschluss-zum-31-12-2025-2/?wpdmdl=14165",
+   "checked": "2026-12-25",
+   "items": [
+    {
+     "metric": "operating_income",
+     "fy": 2025,
+     "end": "2025-12-31",
+     "provider": 52188003,
+     "reportedMillions": 14.041,
+     "line": "EBITDA; ein operatives Ergebnis darüber ist nicht möglich"
+    }
+   ]
+  },
+  {
+   "ticker": "CEA.DE",
+   "lei": "529900I73VUGSTE6DR27",
+   "title": "FRIWO: Geschäftsbericht des FRIWO-Konzerns 2025",
+   "url": "https://www.friwo.com/wp-content/uploads/FRIWO_Geschaeftsbericht_des_FRIWO_Konzerns_2025.pdf",
+   "checked": "2026-12-25",
+   "items": [
+    {
+     "metric": "net_income",
+     "fy": 2025,
+     "end": "2025-12-31",
+     "provider": -24053000,
+     "reportedMillions": 13.9,
+     "line": "Konzernergebnis; aus fortgeführten Aktivitäten -5,1 Mio. Euro, beides nicht der Wert der Quelle"
+    }
+   ]
+  },
+  {
+   "ticker": "CGX.DE",
+   "lei": "391200QSJ0WT5HLGGW60",
+   "title": "CGRE AG: Jahresabschluss zum 31. Dezember 2025 (Testatsexemplar)",
+   "url": "https://cgre.ag/wp-content/uploads/2026/07/CGRE_AG_Testat_JA_2025.pdf",
+   "checked": "2026-12-25",
+   "items": [
+    {
+     "metric": "revenue",
+     "fy": 2025,
+     "end": "2025-12-31",
+     "provider": 5784670,
+     "reportedMillions": 0.17,
+     "line": "Umsatzerlöse"
+    }
+   ]
+  },
+  {
+   "ticker": "CLIQ.DE",
+   "lei": "5299000KAU5HBSUPV421",
+   "title": "CLIQ Digital AG: Geschäftsbericht 2025",
+   "url": "https://static.cliqdigital.com/files/March2026/CLIQ_Geschaftsbericht_2025_online.pdf",
+   "checked": "2026-12-25",
+   "items": [
+    {
+     "metric": "operating_income",
+     "fy": 2025,
+     "end": "2025-12-31",
+     "provider": -41727000,
+     "reportedMillions": -13.7,
+     "line": "EBIT"
+    }
+   ]
+  },
+  {
+   "ticker": "D77.DE",
+   "lei": "967600NNIKM0F3MUWP36",
+   "title": "DN Group AG: EU-Wachstumsprospekt Anleihe 2026/2033 (06.07.2026)",
+   "url": "https://dn-ag.com/assets/documents/anleihe202631/DN_Group_Prospekt_gebilligt.pdf",
+   "checked": "2026-12-25",
+   "items": [
+    {
+     "metric": "revenue",
+     "fy": 2025,
+     "end": "2025-12-31",
+     "provider": 47520078,
+     "reportedMillions": 2.5,
+     "line": "Umsatzerlöse; die Quelle zählt Erträge aus Beteiligungsverkäufen mit"
+    }
+   ]
+  },
+  {
+   "ticker": "DWS.DE",
+   "lei": "529900VM3464806ERS69",
+   "title": "DWS Annual Report 2025",
+   "url": "https://download.dws.com/download/asset/8560611e-a5f4-4d6e-a687-455513c33ab1",
+   "checked": "2026-12-25",
+   "items": [
+    {
+     "metric": "operating_income",
+     "fy": 2025,
+     "end": "2025-12-31",
+     "provider": -97000000,
+     "reportedMillions": 1324,
+     "line": "Ergebnis vor Steuern; das operative Ergebnis der Quelle ist negativ"
+    }
+   ]
+  },
+  {
+   "ticker": "EKT.DE",
+   "lei": "529900MCVP6QF0PTPQ72",
+   "title": "Energiekontor AG: Geschäftsbericht 2025",
+   "url": "https://www.energiekontor.de/fileadmin/user_upload/IR/berichte/finanzberichte/2025/2025-GJ_Energiekontor_AG_Geschaeftsbericht_s.pdf",
+   "checked": "2026-12-25",
+   "items": [
+    {
+     "metric": "revenue",
+     "fy": 2025,
+     "end": "2025-12-31",
+     "provider": 344670000,
+     "reportedMillions": 167.9,
+     "line": "Umsatzerlöse; die Quelle zählt Bestandsveränderungen mit"
+    }
+   ]
+  },
+  {
+   "ticker": "GME.DE",
+   "lei": "391200RRY20H0XD6QC53",
+   "title": "Geratherm Medical AG: Geschäftsbericht 2025",
+   "url": "https://www.geratherm.com/fileadmin/Images_Downloads/Investor-Relations/Veroeffentlichungen/Geschaeftsbericht_Geratherm_2025.pdf",
+   "checked": "2026-12-25",
+   "items": [
+    {
+     "metric": "operating_income",
+     "fy": 2025,
+     "end": "2025-12-31",
+     "provider": 1229483,
+     "reportedMillions": -0.9,
+     "line": "EBIT"
+    }
+   ]
+  },
+  {
+   "ticker": "GTY.DE",
+   "lei": "529900419S8ZX9H95G64",
+   "title": "Gateway Real Estate: Geschäftsbericht 2025 (PDF)",
+   "url": "https://ir-api.eqs.com//media/document/926fa3f2-0188-47e7-bfd3-d58230c6d5d0/assets/DE000A0JJTG7-JA-2025-EQ-D-00.pdf",
+   "checked": "2026-12-25",
+   "items": [
+    {
+     "metric": "revenue",
+     "fy": 2025,
+     "end": "2025-12-31",
+     "provider": 123089000,
+     "reportedMillions": 43.5,
+     "line": "Umsatzerlöse; die Quelle zählt Bestandsveränderungen und Bewertungsgewinne mit"
+    }
+   ]
+  },
+  {
+   "ticker": "GYC.DE",
+   "lei": "5299002QLUYKK2WBMB18",
+   "title": "Grand City Properties: Konzern-Geschäftsbericht 2025",
+   "url": "https://www.grandcityproperties.com/grandcityproperties.com/Data_Objects/Downloads/Financial_Reports/FY_2025_Financials/GCP_FY_2025.pdf",
+   "checked": "2026-12-25",
+   "items": [
+    {
+     "metric": "revenue",
+     "fy": 2025,
+     "end": "2025-12-31",
+     "provider": 873975000,
+     "reportedMillions": 601.5,
+     "line": "Umsatzerlöse ohne Bewertungsgewinne"
+    }
+   ]
+  },
+  {
+   "ticker": "HIGH.DE",
+   "lei": "3912003NCTLO6YHA9V48",
+   "title": "Cantourage Group SE: auditierter Jahresabschluss 2025 (Einzelabschluss)",
+   "url": "https://cdn.prod.website-files.com/6640f5c21aec76e6d2026142/6a04211c3da89577aee15c71_CAN%20Group_JA2025_Testat_mitSchutz.pdf",
+   "checked": "2026-12-25",
+   "items": [
+    {
+     "metric": "revenue",
+     "fy": 2025,
+     "end": "2025-12-31",
+     "provider": 3907033,
+     "reportedMillions": null,
+     "line": "Die Quelle führt den Einzelabschluss der Holding (Umsatzerlöse aus verbundenen Unternehmen 3.907.032,70 €), keinen Konzernabschluss"
+    },
+    {
+     "metric": "net_income",
+     "fy": 2025,
+     "end": "2025-12-31",
+     "provider": 126457,
+     "reportedMillions": null,
+     "line": "Die Quelle führt den Einzelabschluss der Holding (Umsatzerlöse aus verbundenen Unternehmen 3.907.032,70 €), keinen Konzernabschluss"
+    },
+    {
+     "metric": "operating_income",
+     "fy": 2025,
+     "end": "2025-12-31",
+     "provider": 186106,
+     "reportedMillions": null,
+     "line": "Die Quelle führt den Einzelabschluss der Holding (Umsatzerlöse aus verbundenen Unternehmen 3.907.032,70 €), keinen Konzernabschluss"
+    }
+   ]
+  },
+  {
+   "ticker": "HRPK.DE",
+   "lei": "529900SUURYOXKCQ6Z90",
+   "title": "7C Solarparken: Konzernabschluss und Lagebericht 2025",
+   "url": "https://www.solarparken.com/Finanzberichte/3112025%20KONZERN%202025.pdf",
+   "checked": "2026-12-25",
+   "items": [
+    {
+     "metric": "revenue",
+     "fy": 2025,
+     "end": "2025-12-31",
+     "provider": 75278000,
+     "reportedMillions": 65.7,
+     "line": "Umsatzerlöse"
+    }
+   ]
+  },
+  {
+   "ticker": "INS.DE",
+   "lei": "391200DINUIRPDZQHX03",
+   "title": "Instone Group: Geschäftsbericht 2025",
+   "url": "https://ir.de.instone.de/media/document/325d06d0-9d74-4d42-a4be-398453362657/assets/Instone_Geschaftsbericht_2025_DE.pdf",
+   "checked": "2026-12-25",
+   "items": [
+    {
+     "metric": "revenue",
+     "fy": 2025,
+     "end": "2025-12-31",
+     "provider": 557553000,
+     "reportedMillions": 405.9,
+     "line": "Umsatzerlöse"
+    }
+   ]
+  },
+  {
+   "ticker": "IS7.DE",
+   "lei": "391200OHW2F5WI2XCQ46",
+   "title": "InTiCa Systems SE: Geschäftsbericht 2025",
+   "url": "https://www.hauptversammlung.de/fileadmin/public/user_upload/InTiCa_GB25.pdf",
+   "checked": "2026-12-25",
+   "items": [
+    {
+     "metric": "operating_income",
+     "fy": 2025,
+     "end": "2025-12-31",
+     "provider": -44176000,
+     "reportedMillions": -1.5,
+     "line": "EBIT"
+    }
+   ]
+  },
+  {
+   "ticker": "KTA.DE",
+   "lei": "391200V57NOSGK8UVW09",
+   "title": "Knaus Tabbert: Geschäftsbericht 2025 (englisch)",
+   "url": "https://www.knaustabbert.de/fileadmin/media/investor-relations/geschaeftsbericht/2025/Geschaeftsbericht-2025-EN.pdf",
+   "checked": "2026-12-25",
+   "items": [
+    {
+     "metric": "operating_income",
+     "fy": 2025,
+     "end": "2025-12-31",
+     "provider": 70308000,
+     "reportedMillions": -13.2,
+     "line": "EBIT"
+    }
+   ]
+  },
+  {
+   "ticker": "LSX.DE",
+   "lei": "52990083R241IFH91Z77",
+   "title": "LS telcom AG: Geschäftsbericht 2025/2026",
+   "url": "https://www.lstelcom.com/fileadmin/content/lst/company/investor_relations/finanzbericht/gb_2025_2026_.pdf",
+   "checked": "2026-12-25",
+   "items": [
+    {
+     "metric": "revenue",
+     "fy": 2025,
+     "end": "2025-09-30",
+     "provider": 40822000,
+     "reportedMillions": 36.6,
+     "line": "Umsatzerlöse des Geschäftsjahres 2024/2025 (Vorjahresspalte des Berichts 2025/2026)"
+    }
+   ]
+  },
+  {
+   "ticker": "M3V.DE",
+   "lei": "529900Z8B6L1WCLNHW14",
+   "title": "MeVis Medical Solutions AG: Jahresfinanzbericht 2024/2025",
+   "url": "https://www.mevis.de/fileadmin/files/Finanzberichte/MMS_JA_2025_de.pdf",
+   "checked": "2026-12-25",
+   "items": [
+    {
+     "metric": "operating_income",
+     "fy": 2025,
+     "end": "2025-09-30",
+     "provider": 7620256,
+     "reportedMillions": 2.1,
+     "line": "EBIT"
+    },
+    {
+     "metric": "net_income",
+     "fy": 2025,
+     "end": "2025-09-30",
+     "provider": 8649327,
+     "reportedMillions": 3.17,
+     "line": "Jahresergebnis vor Gewinnabführung"
+    }
+   ]
+  },
+  {
+   "ticker": "MAP.MC",
+   "lei": "95980020140005693107",
+   "title": "Mapfre: Consolidated Annual Accounts and Management Report 2025",
+   "url": "https://www.mapfre.com/media/2026/02/consolidated-annual-accounts-management-report-2025.pdf",
+   "checked": "2026-12-25",
+   "items": [
+    {
+     "metric": "revenue",
+     "fy": 2025,
+     "end": "2025-12-31",
+     "provider": 55523200000,
+     "reportedMillions": 34073.8,
+     "line": "Konzernerträge (Total consolidated revenue)"
+    },
+    {
+     "metric": "operating_income",
+     "fy": 2025,
+     "end": "2025-12-31",
+     "provider": 29074300000,
+     "reportedMillions": 2524.8,
+     "line": "Ergebnis vor Steuern aus fortgeführten Geschäften; das operative Ergebnis der Quelle ist das Elffache"
+    }
+   ]
+  },
+  {
+   "ticker": "MVV1.DE",
+   "lei": "529900ISR2VNZV1C0T93",
+   "title": "MVV Energie: Geschäftsbericht 2026 (1.10.2025 bis 30.9.2026)",
+   "url": "https://www.mvv.de/fileadmin/user_upload/Investoren/de/geschaeftsjahr_2026/Geschaeftsbericht/MVV_Geschaeftsbericht_GJ_2026_dt.pdf",
+   "checked": "2026-12-25",
+   "items": [
+    {
+     "metric": "revenue",
+     "fy": 2026,
+     "end": "2026-09-30",
+     "provider": 6945449000,
+     "reportedMillions": 5753,
+     "line": "Umsatzerlöse ohne Energiesteuern"
+    }
+   ]
+  },
+  {
+   "ticker": "O4B.DE",
+   "lei": "391200YVRGI53NXMSV66",
+   "title": "OVB Holding AG: Geschäftsbericht 2025",
+   "url": "https://www.ovb.eu/fileadmin/assets/Dokumente/ovb_holding/geschaeftsberichte/ovb_geschaeftsbericht_2025.pdf",
+   "checked": "2026-12-25",
+   "items": [
+    {
+     "metric": "operating_income",
+     "fy": 2025,
+     "end": "2025-12-31",
+     "provider": 27587000,
+     "reportedMillions": 10.6,
+     "line": "Operatives Ergebnis (EBIT)"
+    }
+   ]
+  },
+  {
+   "ticker": "PBB.DE",
+   "lei": "DZZ47B9A52ZJ6LT6VV95",
+   "title": "Deutsche Pfandbriefbank: Geschäftsbericht 2025",
+   "url": "https://www.pfandbriefbank.com/fileadmin/user_upload/Geschaeftsbericht_2025/Geschaeftsbericht_2025.pdf",
+   "checked": "2026-12-25",
+   "items": [
+    {
+     "metric": "revenue",
+     "fy": 2025,
+     "end": "2025-12-31",
+     "provider": -9000000,
+     "reportedMillions": 422,
+     "line": "Operative Erträge"
+    }
+   ]
+  },
+  {
+   "ticker": "PYR.DE",
+   "lei": "39120067WWD5WF229E72",
+   "title": "Pyrum Innovations AG: Geschäftsbericht 2025",
+   "url": "https://www.pyrum.net/wp-content/uploads/2026/08/2026-05-08-de-pyrum-geschaeftsbericht-2025.pdf",
+   "checked": "2026-12-25",
+   "items": [
+    {
+     "metric": "revenue",
+     "fy": 2025,
+     "end": "2025-12-31",
+     "provider": 11140587,
+     "reportedMillions": 4.1,
+     "line": "Umsatzerlöse; die Quelle zählt andere aktivierte Eigenleistungen und sonstige Erträge mit"
+    }
+   ]
+  },
+  {
+   "ticker": "TPE.DE",
+   "lei": "5299002Y7DARXV2Y4R82",
+   "title": "PVA TePla: Geschäftsbericht 2025",
+   "url": "https://ir-api.eqs.com/media/document/915595ad-16bc-4c03-a554-4dcd7866163f/assets/DE0007461006-JA-2025-EQ-D-00.pdf",
+   "checked": "2026-12-25",
+   "items": [
+    {
+     "metric": "operating_income",
+     "fy": 2025,
+     "end": "2025-12-31",
+     "provider": 1636000,
+     "reportedMillions": 15.1,
+     "line": "Betriebsergebnis (EBIT)"
+    }
+   ]
+  },
+  {
+   "ticker": "UBK.DE",
+   "lei": "529900POEO7KMKWM0A53",
+   "title": "UmweltBank: Geschäftsbericht 2025 (englisch)",
+   "url": "https://www.umweltbank.de/download/14330-Annual-Report-Sustainability-Report_Gesch%C3%A4ftsbericht_2025_EN.pdf",
+   "checked": "2026-12-25",
+   "items": [
+    {
+     "metric": "net_income",
+     "fy": 2025,
+     "end": "2025-12-31",
+     "provider": 343278286,
+     "reportedMillions": 14.3,
+     "line": "Jahresüberschuss"
+    }
+   ]
+  },
+  {
+   "ticker": "UN0.DE",
+   "lei": "549300UXRTWGIBZQ4J67",
+   "title": "Uniper SE: Annual Report 2025 (Geschäftsbericht, Sparten, Erzeugung, Gas, Risiken)",
+   "url": "https://ir-api.eqs.com/storage/ir/e60f3b/documents/68598d82-485e-4084-b17b-213765249500/DE000UNSE026-JA-2025-EQ-E-00.pdf",
+   "checked": "2026-12-25",
+   "items": [
+    {
+     "metric": "revenue",
+     "fy": 2025,
+     "end": "2025-12-31",
+     "provider": 72793000000,
+     "reportedMillions": 60955,
+     "line": "Umsatzerlöse (Sales)"
+    }
+   ]
+  },
+  {
+   "ticker": "WOLF.DE",
+   "lei": "391200XVGFRTWOC6XX47",
+   "title": "Meta Wolf: Konzernabschluss und Konzernlagebericht 2025",
+   "url": "https://www.metawolf.com/_files/ugd/9a4c9f_d1576aa5e33c46deb2ef0f6031f969e8.pdf",
+   "checked": "2026-12-25",
+   "items": [
+    {
+     "metric": "revenue",
+     "fy": 2025,
+     "end": "2025-12-31",
+     "provider": 167652100,
+     "reportedMillions": 136.4,
+     "line": "Umsatzerlöse"
+    }
+   ]
+  },
+  {
+   "ticker": "ZIL2.DE",
+   "lei": "529900QDISXXZ2D1Q489",
+   "title": "ElringKlinger: Geschäftsbericht 2025",
+   "url": "https://elringklinger.de/fileadmin/user_upload/elringklinger-gb-2025-de-geschuetzt_rgb__2_.pdf",
+   "checked": "2026-12-25",
+   "items": [
+    {
+     "metric": "revenue",
+     "fy": 2025,
+     "end": "2025-12-31",
+     "provider": 913519000,
+     "reportedMillions": 1640.9,
+     "line": "Konzernumsatz"
+    }
+   ]
+  }
+ ]
+}

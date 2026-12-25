@@ -40,7 +40,7 @@ export function zipEntries(b) {
     const method = b.readUInt16LE(off + 10), csize = b.readUInt32LE(off + 20), size = b.readUInt32LE(off + 24), nl = b.readUInt16LE(off + 28), el = b.readUInt16LE(off + 30), cl = b.readUInt16LE(off + 32), local = b.readUInt32LE(off + 42);
     const name = b.subarray(off + 46, off + 46 + nl).toString('utf8'); off += 46 + nl + el + cl;
     out.push({ name, method, csize, size, read() { const start = local + 30 + b.readUInt16LE(local + 26) + b.readUInt16LE(local + 28), d = b.subarray(start, start + csize);
-      const x = method === 0 ? d : method === 8 ? inflateRawSync(d, { maxOutputLength: 128 * 1024 * 1024 }) : null; if (!x || x.length !== size) throw Error('ZIP_ENTRY'); return x; } });
+      const x = method === 0 ? d : method === 8 ? inflateRawSync(d, { maxOutputLength: 420 * 1024 * 1024 }) : null; if (!x || x.length !== size) throw Error('ZIP_ENTRY'); return x; } });
   }
   return out;
 }
@@ -106,7 +106,7 @@ export function extractFacts(rawBytes, { lei, fiscalYearEnd }) {
 }
 
 async function fetchBytes(url, fetchImpl) {
-  const r = await fetchImpl(url, { headers: { 'user-agent': 'VisionUniverseResearch (ESEF-Kennzahlen; Kontakt über visionuniverse.de)' }, redirect: 'follow' });
+  const r = await fetchImpl(url, { headers: { 'user-agent': 'research-client/1.0 (annual report facts)' }, redirect: 'follow' });
   if (!r.ok) throw Error('HTTP_' + r.status);
   const b = Buffer.from(await r.arrayBuffer());
   if (b.length > 32 * 1024 * 1024) throw Error('PACKAGE_TOO_LARGE');
