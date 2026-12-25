@@ -66,6 +66,7 @@
   var FactorEvidence = isNode ? require("./factor-evidence.js") : global.VUFactorEvidence;
   var Series = isNode ? require("./return-series.js") : global.VUReturnSeries;
   var QuantScore = isNode ? require("./ranking-score.js") : global.VURankingScore;
+  var Staleness = isNode ? require("../../core/listing-staleness.js") : global.VUCore && global.VUCore.ListingStaleness;
   var UsScale = isNode ? require("./europe-us-scale.js") : global.VUEuropeUsScale;
 
   var VERSION = "europe-quant-2.1.0";
@@ -88,6 +89,7 @@
     GAP_TOO_LONG: "Zu lange Kurslücke",
     UNRESOLVED_PRICE_JUMP: "Ungeklärter Kurssprung",
     STALE_PRICES: "Kurse nicht aktuell",
+    NO_RECENT_TRADING: "Kein aktueller Handel",
     FACTOR_ROW_UNAVAILABLE: "Faktorzeile nicht berechenbar",
     POPULATION_TOO_SMALL: "Zu wenige geeignete Titel für einen Vergleich"
   };
@@ -186,6 +188,10 @@
     if (metrics.lagSessions > RULES.MAX_LAG_SESSIONS) {
       reasons.push({ code: "STALE_PRICES", text: REASONS.STALE_PRICES + ": letzter Schluss " + german(last) + ", " + metrics.lagSessions + " Handelstage zurück" });
     }
+    /* Der Anbieter schreibt nach einem Handelsende den letzten Kurs fort (HHLA seit 25.11.2026): Momentum und Risiko daraus
+       waeren erfunden. Dieselbe Regel wie ueberall: core/listing-staleness.js#noRecentTrading. */
+    var still = Staleness ? Staleness.noRecentTrading(points, null) : null;
+    if (still) reasons.push({ code: "NO_RECENT_TRADING", text: still.text });
     return { eligible: reasons.length === 0, reasons: reasons, metrics: metrics };
   }
 

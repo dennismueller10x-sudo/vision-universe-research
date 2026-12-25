@@ -138,6 +138,7 @@ export function priceOf(root, securityId) {
 }
 
 /* -------------------------------------------------------------- Waehrung des Kurses, Wechselkurs */
+const Plausibility = require(join(ROOT, "core/europe-plausibility.js"));
 const Registry = require(join(ROOT, "quant/engines/fx/currency-registry.js"));
 const FxRates = require(join(ROOT, "quant/engines/fx/fx-rates.js"));
 const FxProviders = require(join(ROOT, "quant/engines/fx/fx-provider-registry.js"));
@@ -242,8 +243,10 @@ export function project({ statements, sec, companyKey, price, today, generatedAt
     hook = Projection.fundamentalHook(model, p.sig);
   }
   const fundamentals = Projection.detail(model, { capabilities, priceRange: price.range, context: null, valuation });
-  return Object.assign(base, { fundamentals, hook, geschaeftszahlen, metrics, metricStatus, signals,
+  const p1 = Object.assign(base, { fundamentals, hook, geschaeftszahlen, metrics, metricStatus, signals,
     fundamentalOmitted: omitted, fundamentalStale: stale, fetch: fetchMeta(bundle, companyKey, today, template) });
+  Plausibility.apply(p1);
+  return p1;
 }
 
 function fetchMeta(bundle, companyKey, today, template) {
@@ -332,7 +335,12 @@ export function revalue(r, fxStore) {
   const berichtet = reportingCurrencyOf(f.units);
   const fx = berichtet && berichtet !== pc.currency ? fxFor(fxStore, berichtet, pc.currency, r.price && r.price.date) : null;
   const neu = Projection.valuationOf(miniModel(f), g, pc.value, null, [], { priceCurrency: pc.currency, foreignCheck: false, fx });
-  if (!neu.marketCap) return false;
+  if (!neu.marketCap) {
+    /* Aktienzahl nicht plausibel (BP: Zaehlung je ADS zu sechs Aktien, Kurs je Aktie): den Grund festhalten, sonst nimmt
+       core/europe-fundamentals.js die gemeldete Zahl. */
+    if (neu.marketCapReason === "IMPLAUSIBLE_SHARE_BASIS") { v.marketCapReason = neu.marketCapReason; return true; }
+    return false;
+  }
   f.valuation = Object.assign(neu, { context: v.context || null });
   kompaktAngleichen(g, neu);
   if (g.berichtswaehrung === undefined && berichtet && g.status === "CALCULATED") g.berichtswaehrung = berichtet;
@@ -374,7 +382,7 @@ export function reindex(out, { today, run = null, notFound = null, root = ROOT }
   const list = [...records.values()].sort((a, b) => a.securityId.localeCompare(b.securityId));
   const before0 = new Map(list.map((r) => [r.securityId, serialize(r)]));
   const fxStore = loadFxStore(root);
-  for (const r of list) { revalue(r, fxStore); berichtswaehrungNachtragen(r); dividendePruefen(r); }
+  for (const r of list) { revalue(r, fxStore); berichtswaehrungNachtragen(r); dividendePruefen(r); Plausibility.apply(r); }
   const context = Object.assign(Projection.valuationContext(list.map((r) => r.metrics && r.metrics.f_pe), list.map((r) => r.metrics && r.metrics.f_ps)),
     { universe: "EUROPE_FISCAL", note: "Median der europaeischen Titel mit Geschaeftszahlen aus Fiscal.ai (KGV, KUV zwischen 0 und 500)" });
   for (const r of list) {
@@ -401,7 +409,8 @@ export function reindex(out, { today, run = null, notFound = null, root = ROOT }
     entries: list.map((r) => ({ securityId: r.securityId, ticker: r.ticker, name: r.name, companyKey: r.companyKey,
       available: !!(r.fundamentals && r.fundamentals.available), latestFiscalYear: r.fundamentals ? r.fundamentals.latestFiscalYear || null : null,
       ttmThrough: r.fundamentals ? r.fundamentals.ttmThrough || null : null, hasValuation: !!(r.fundamentals && r.fundamentals.valuation && r.fundamentals.valuation.available),
-      fetchedAt: r.fetch ? r.fetch.fetchedAt : null, nextCheck: r.fetch ? r.fetch.nextCheck : null })),
+      fetchedAt: r.fetch ? r.fetch.fetchedAt : null, nextCheck: r.fetch ? r.fetch.nextCheck : null,
+      ...(r.fundamentals && r.fundamentals.reason === "WITHHELD_IMPLAUSIBLE" ? { withheld: true } : {}) })),
     notFound: nf,
     creditsByMonth: months,
     lastRun: run || prev.lastRun || null

@@ -740,8 +740,13 @@ function attachFundamentals(stock, model) {
      null - mit Grund (fundamentalOmitted). */
   const preis = Contract.valueOf(stock.price);
   const vol = stock.rawValues && isNum(stock.rawValues.avgVolume20d) ? stock.rawValues.avgVolume20d : null;
+  /* Gewinn je Aktie der letzten zwoelf Monate gegen Splits im Fenster pruefen (fundamental-projection.js#epsTtm); gilt
+     danach fuer Bewertung, Geschaeftszahlen und die Aktienseite. */
+  const splits = splitsFuer(stock.securityId);
+  model = stock.fundamentalModel = Projection.mitGeprueftemEps(model, splits);
+  stock.aktienBasis = Projection.aktienBasis(model, preis, isNum(vol) && isNum(preis) ? vol * preis : null, splits);
   const p = Projection.project(model, { sector: stock.sector || null, price: preis, priceStatus: Contract.statusOf(stock.price),
-    finanz: istFinanzfirma(stock.symbol), avgDollarVolume: isNum(vol) && isNum(preis) ? vol * preis : null, splits: splitsFuer(stock.securityId) });
+    finanz: istFinanzfirma(stock.symbol), avgDollarVolume: isNum(vol) && isNum(preis) ? vol * preis : null, splits });
   if (p.stale) {
     stock.fundamentalStale = p.stale;
     stock.fundamentalOmitted = p.omitted;
@@ -1729,11 +1734,11 @@ function consumerWithoutCik() {
 }
 
 function geschaeftszahlen(stock, secFakten, fundamentalsByTicker) {
-  const model = fundamentalsByTicker && fundamentalsByTicker.get(stock.symbol);
+  const model = stock.fundamentalModel || (fundamentalsByTicker && fundamentalsByTicker.get(stock.symbol));
   if (model) {
     return Unternehmen.ausConsumerBundle(model, {
       preis: Contract.valueOf(stock.price), preisStatus: Contract.statusOf(stock.price), veraltet: Fundamentals.staleness(model),
-      finanz: istFinanzfirma(stock.symbol)
+      finanz: istFinanzfirma(stock.symbol), aktienBasis: stock.aktienBasis
     });
   }
   const fakten = secFakten.get(stock.symbol);

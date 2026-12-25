@@ -542,15 +542,29 @@ def bulk_window_for_report_period(report_date):
     return f"01{_MONTH_ABBR[start_month]}{start_year}-{last_day:02d}{_MONTH_ABBR[deadline_month]}{deadline_year}"
 
 
-def bulk_zip_url_for_period(report_date):
+# Ablageorte der Sammeldateien bei der SEC, neuester zuerst. Dateien ab dem Fenster Juni 2026 liegen unter
+# datastandardsinnovation, ältere unter structureddata; mit nur dem alten Pfad fielen ab 07.12.2026 über 900 Fonds aus.
+BULK_DIRS = ("datastandardsinnovation", "structureddata")
+
+
+def bulk_zip_urls_for_period(report_date):
     window = bulk_window_for_report_period(report_date)
-    return f"https://www.sec.gov/files/structureddata/data/form-13f-data-sets/{window}_form13f.zip"
+    return [f"https://www.sec.gov/files/{d}/data/form-13f-data-sets/{window}_form13f.zip" for d in BULK_DIRS]
+
+
+def bulk_zip_url_for_period(report_date):
+    return bulk_zip_urls_for_period(report_date)[-1]
 
 
 def download_bulk_zip(report_date):
-    time.sleep(REQUEST_DELAY)
-    data = http_get(bulk_zip_url_for_period(report_date), timeout=300)
-    return zipfile.ZipFile(io.BytesIO(data))
+    failures = []
+    for url in bulk_zip_urls_for_period(report_date):
+        time.sleep(REQUEST_DELAY)
+        try:
+            return zipfile.ZipFile(io.BytesIO(http_get(url, timeout=300)))
+        except (RuntimeError, zipfile.BadZipFile) as exc:
+            failures.append(f"{url}: {exc}")
+    raise RuntimeError("; ".join(failures))
 
 
 def previous_report_period(report_date):
@@ -825,7 +839,7 @@ def load_latest_bulk(today):
     """Lädt den jüngsten veröffentlichten Bulk-Datensatz (max. 2 Versuche)."""
     period = latest_closed_report_period(today)
     for candidate in (period, previous_report_period(period)):
-        print(f"Bulk: lade {bulk_zip_url_for_period(candidate)}", file=sys.stderr)
+        print(f"Bulk: lade Sammeldatensatz {bulk_window_for_report_period(candidate)}", file=sys.stderr)
         try:
             data = parse_bulk_quarter(download_bulk_zip(candidate))
             print(f"  OK: {len(data)} Filer", file=sys.stderr)
