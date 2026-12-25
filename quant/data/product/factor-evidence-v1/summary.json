@@ -3,7 +3,7 @@
  "methodologyVersion": "vu-factor-evidence-2.0.0",
  "derivedFrom": "quant-v2.5.0",
  "changeMethodologyVersion": "vu-change-1.0.0",
- "generatedAt": "2026-12-25T07:05:16.000Z",
+ "generatedAt": "2026-12-25T17:48:17.000Z",
  "asOf": "2026-12-24",
  "publication": {
   "compositeAllowed": false,
@@ -36,7 +36,7 @@
    "quality": 3955,
    "growth": 3213,
    "momentum": 4753,
-   "value": 2728,
+   "value": 2731,
    "profitability": 2403,
    "revisions": 0,
    "risk": 4753
@@ -46,7 +46,7 @@
     "VERY_STRONG": 66.82,
     "STRONG": 59.48,
     "NEUTRAL": 49.35,
-    "WEAK": 41.78
+    "WEAK": 41.74
    },
    "growth": {
     "VERY_STRONG": 75.33,
@@ -62,8 +62,8 @@
    },
    "value": {
     "VERY_STRONG": 77.18,
-    "STRONG": 66.08,
-    "NEUTRAL": 48.75,
+    "STRONG": 66.04,
+    "NEUTRAL": 48.73,
     "WEAK": 37.51
    },
    "profitability": {
@@ -824,7 +824,14 @@
   "velocityWindowDays": 30,
   "velocityToleranceDays": 10,
   "scoreMomentumOpen": true,
-  "recomputationDrift": null
+  "recomputationDrift": {
+   "asOf": "2026-12-24",
+   "publishedHash": "cbe41bccb1c2cabc",
+   "recomputedHash": "4e200fa30db59015",
+   "rowsDiffering": 428,
+   "rowsTotal": 5667,
+   "note": "Die veroeffentlichte Beobachtung bleibt unveraendert. Sie wurde an diesem Stichtag veroeffentlicht und wird nicht durch eine heutige Neuberechnung ersetzt."
+  }
  },
  "scope": "CANONICAL_PRODUCT_UNIVERSE",
  "source": {
@@ -910,8 +917,8 @@
    "NOT_APPLICABLE": 672
   },
   "value": {
-   "AVAILABLE": 2728,
-   "UNAVAILABLE": 2267,
+   "AVAILABLE": 2731,
+   "UNAVAILABLE": 2264,
    "NOT_APPLICABLE": 672
   },
   "profitability": {
@@ -932,7 +939,7 @@
  },
  "reasonCounts": {
   "BLOCKED_EXTERNAL": 5667,
-  "INSUFFICIENT_COMPONENTS": 3135,
+  "INSUFFICIENT_COMPONENTS": 3132,
   "INSUFFICIENT_WEIGHTED_COVERAGE": 1675,
   "REPORTING_CURRENCY_NOT_LISTING_CURRENCY": 355,
   "INPUT_NOT_MATERIALIZED": 2849,
@@ -976,11 +983,11 @@
   "INDUSTRY:quality:equityToAssets": 724,
   "INDUSTRY:quality:roaStability5y": 679,
   "INDUSTRY:quality:positiveEarningsYears": 685,
-  "INDUSTRY:quality:dividendCoverageByOcf": 390,
+  "INDUSTRY:quality:dividendCoverageByOcf": 412,
   "INDUSTRY:value:bookToMarket": 564,
   "INDUSTRY:value:earningsYield": 534,
   "INDUSTRY:value:pretaxEarningsYield": 406,
-  "INDUSTRY:value:dividendYield": 377,
+  "INDUSTRY:value:dividendYield": 396,
   "INDUSTRY:profitability:roaTtm": 614,
   "INDUSTRY:profitability:roeTtm": 497,
   "INDUSTRY:profitability:netMarginTtm": 97,
@@ -1015,9 +1022,9 @@
     "INDUSTRY:profitability:ocfMarginTtm (87)",
     "INDUSTRY:profitability:pretaxRoaTtm (382)",
     "INDUSTRY:profitability:roeTtm (497)",
-    "INDUSTRY:quality:dividendCoverageByOcf (390)",
+    "INDUSTRY:quality:dividendCoverageByOcf (412)",
     "INDUSTRY:value:cashFlowYield (96)",
-    "INDUSTRY:value:dividendYield (377)",
+    "INDUSTRY:value:dividendYield (396)",
     "INDUSTRY:value:pretaxEarningsYield (406)"
    ],
    "owner": "the artifact that feeds the component",
@@ -1056,6 +1063,6 @@
   "SHARE_COUNT_SCALE_SUSPECT": 4,
   "NOT_AN_EQUITY_LISTING:PREFERRED": 3
  },
- "runtimeMs": 27287,
- "contentHash": "d5f7cc9fc7c5e102"
+ "runtimeMs": 27771,
+ "contentHash": "862f6b8603fe31b0"
 }
