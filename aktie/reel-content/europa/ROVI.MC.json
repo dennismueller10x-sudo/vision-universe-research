@@ -1,0 +1,71 @@
+{
+ "schema": "vu-reel-content-1",
+ "ticker": "ROVI.MC",
+ "securityId": "ref_ROVI_MC_XMAD",
+ "stand": "2026-12-25",
+ "datenstand": "2026-09-30",
+ "hook": "Neben eigenen Arzneien füllt ROVI Spritzen für *andere* Pharmafirmen ab.",
+ "satz": "Spanisches Pharmaunternehmen: ROVI vertreibt eigene und lizenzierte Arzneien wie Heparine und fertigt Injektionen im Auftrag anderer Pharmafirmen.",
+ "karte": "Arzneien und Auftragsfertigung",
+ "bausteine": [
+  {"icon": "drop", "name": "Heparine"},
+  {"icon": "factory", "name": "Abfüllung"},
+  {"icon": "health", "name": "Okedi"}
+ ],
+ "segmente": {
+  "gj": 2025,
+  "einheit": "Mio. €",
+  "items": [
+   {"name": "Auftragsfertigung", "icon": "factory", "umsatz": 269.5, "text": "Abfüllen und Herstellen für andere Pharmafirmen (CDMO): 269,5 Mio. € 2025, 20 % weniger als 2024."},
+   {"name": "Niedermol. Heparine", "icon": "drop", "umsatz": 258.1, "text": "Blutverdünner: Nachahmer-Enoxaparin 157,7 Mio. € und Bemiparin 100,3 Mio. €."},
+   {"name": "Okedi", "icon": "health", "umsatz": 56.7, "text": "Eigene Depotspritze gegen Schizophrenie: 56,7 Mio. €, 97 % mehr als 2024."},
+   {"name": "Neparvis", "icon": "heart", "umsatz": 56.7, "text": "Herzmittel von Novartis, das ROVI in Spanien vertreibt: 56,7 Mio. €."},
+   {"name": "Sonstiges", "icon": "dots", "umsatz": 102.5, "text": "Weitere Arzneien, Kontrastmittel und Klinikprodukte, nach Abzug von Rabatten: rund 102,5 Mio. €."}
+  ]
+ },
+ "geschaeft": {
+  "schritte": [
+   {"icon": "users", "titel": "Wer zahlt", "text": "Gesundheitssystem und Kliniken, Vertriebspartner im Ausland und Pharmafirmen als Auftraggeber."},
+   {"icon": "flask", "titel": "Wofür", "text": "Für Arzneien, vor allem Heparine, und für das sterile Abfüllen von Injektionen."},
+   {"icon": "wallet", "titel": "Wie das Geld fließt", "text": "Je verkaufter Packung oder Bestellung; in der Fertigung teils über mehrjährige Verträge."}
+  ],
+  "beleg": [0]
+ },
+ "burggraben": {
+  "fall": "nische",
+  "arten": [],
+  "satz": "Sterile Spritzen abzufüllen braucht behördlich geprüfte Werke. Für das Werk in Phoenix gilt ein Fertigungsvertrag mit BMS: fünf Jahre, mindestens 50 Mio. $ je Jahr.",
+  "beleg": [0, 1]
+ },
+ "zuletzt": [
+  {"datum": "2026-11-05", "art": "ergebnis", "text": "Neun Monate 2026: 610,2 Mio. € Umsatz (plus 16 %); 162,8 Mio. € Gewinn, davon 62,4 Mio. € Sonderertrag.", "beleg": [1]},
+  {"datum": "2026-11-05", "art": "sonstiges", "text": "Mit Novartis neu vereinbart: ROVI vertreibt das Herzmittel Neparvis weitere fünf Jahre in Spanien.", "beleg": [1]},
+  {"datum": "2026-11-05", "art": "sonstiges", "text": "ROVI hebt die Jahresprognose an: Umsatz 2026 soll im mittleren bis hohen einstelligen Prozentbereich wachsen.", "beleg": [1]}
+ ],
+ "schaetzfrage": {
+  "frage": "Wie viel Prozent des Umsatzes erzielte ROVI 2025 außerhalb Spaniens?",
+  "antwort": 62,
+  "einheit": "%",
+  "text": "458,1 von 743,5 Mio. € kamen 2025 aus dem Ausland."
+ },
+ "staerken": [
+  {"icon": "rocket", "titel": "Okedi wächst", "kurz": "Plus 29 % in neun Monaten 2026.", "text": "Die eigene Depotspritze gegen Schizophrenie brachte in neun Monaten 2026 53,0 Mio. € nach 41,0 Mio. € im Vorjahr."},
+  {"icon": "factory", "titel": "Fertigung legt zu", "kurz": "Plus 45 % in neun Monaten 2026.", "text": "Die Auftragsfertigung stieg auf 263,9 Mio. €, mit dem neuen Werk in Phoenix; 2025 war das Madrider Werk zeitweise für Umbauten geschlossen."},
+  {"icon": "scale", "titel": "Kaum Schulden", "kurz": "Netto 27,9 Mio. € Ende September.", "text": "Ende September 2026 lag die Nettoschuld bei nur 27,9 Mio. €, bei 610,2 Mio. € Umsatz in neun Monaten."}
+ ],
+ "risiken": [
+  {"icon": "down", "titel": "Heparine unter Druck", "kurz": "Minus 5 % in neun Monaten 2026.", "text": "Volle Lager bei Partnern und Preisdruck: ROVI erwartet 2026 einen Rückgang der niedermolekularen Heparine im mittleren einstelligen Prozentbereich."},
+  {"icon": "pct", "titel": "Preisregeln", "kurz": "Okedi in Deutschland günstiger.", "text": "Seit Oktober 2026 gilt in Deutschland ein Festbetrag für Okedi, der Preis sinkt. Auf Deutschland entfielen rund 25 % des Okedi-Umsatzes."},
+  {"icon": "users", "titel": "Abhängig von Auftraggebern", "kurz": "Fertigung 2025 minus 20 %.", "text": "2025 sank die Auftragsfertigung um 66,7 Mio. €, vor allem weil die Arbeit für Moderna weniger Umsatz brachte."}
+ ],
+ "quiz": {
+  "frage": "Was brachte ROVI 2025 den größten Umsatz?",
+  "optionen": ["Auftragsfertigung", "Okedi", "Neparvis"],
+  "richtig": 0,
+  "text": "Die Auftragsfertigung brachte 269,5 Mio. €, Okedi und Neparvis je 56,7 Mio. €."
+ },
+ "belege": [
+  {"titel": "ROVI: Financial Results for the full year 2025 (25.02.2026)", "url": "https://www.rovi.es/sites/default/files/rovi_results_press_release_vdef_3.pdf", "abgerufen": "2026-12-25"},
+  {"titel": "ROVI: Financial Results for the first nine months of 2026 (05.11.2026)", "url": "https://rovi.es/sites/default/files/9m_2026_results_press_release_1.pdf", "abgerufen": "2026-12-25"}
+ ]
+}
