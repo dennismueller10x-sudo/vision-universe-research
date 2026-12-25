@@ -27,7 +27,7 @@
       { label: 'Nettomarge ≥ 10 %', field: 'netMargin', col: 'netMargin', op: 'gte', value: 0.10, fmt: 'pct' },
       { label: 'Free-Cashflow-Marge ≥ 10 %', field: 'fcfMargin', col: 'fcfMargin', op: 'gte', value: 0.10, fmt: 'pct' },
       { label: 'Kapitalrendite (ROIC) ≥ 15 %', field: 'roic', col: 'roic', op: 'gte', value: 0.15, fmt: 'pct' },
-      { label: 'Mehr Kasse als Schulden', field: 'netCash', col: 'netCash', op: 'gt', value: 0, fmt: 'usd' },
+      { label: 'Mehr Kasse als Schulden (ohne kurzfristige Anlagen)', field: 'netCash', col: 'netCash', op: 'gt', value: 0, fmt: 'usd' },
       { label: 'Gewinn zu ≥ 80 % durch Zahlungsfluss gedeckt', field: 'cashConversion', col: 'cashConversion', op: 'gte', value: 0.8, fmt: 'share' },
       { label: 'Operative Marge in 3 Jahren gestiegen', field: 'marginExpansion', col: 'marginExp3y', op: 'gte', value: 0, fmt: 'pp' },
       { label: 'Gewinn je Aktie wächst 3 Jahre je ≥ 10 %', field: 'epsCagr3', col: 'epsCagr3', op: 'gte', value: 0.10, fmt: 'pct', pa: true }] },

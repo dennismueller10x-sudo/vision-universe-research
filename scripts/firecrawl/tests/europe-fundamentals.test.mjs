@@ -479,3 +479,20 @@ test("EF-17 · Dividendenrendite: Reindex schreibt den Zeitraum dazu und kennzei
   assert.equal(ttm.geschaeftszahlen.dividendenRenditeStatus, "CALCULATED");
   assert.equal(ttm.geschaeftszahlen.dividendenZeitraum.art, "TTM");
 });
+
+test("Reindex haelt unplausible Werte zurueck, nennt den Grund und bleibt beim zweiten Lauf gleich", () => {
+  const out = mkdtempSync(join(tmpdir(), "vu-eu-plausibel-"));
+  const src = join(ROOT, "discover/data/europe/fundamentals");
+  const f = readdirSync(src).find((x) => x.startsWith("ref_SAP_DE"));
+  const p = JSON.parse(readFileSync(join(src, f), "utf8"));
+  const a = p.fundamentals.latest.annual;
+  a.gross_profit.v = a.revenue.v * 25; a.cost_of_revenue = { ...a.revenue, v: a.revenue.v * 40 };
+  writeFileSync(join(out, f), JSON.stringify(p));
+  reindex(out, { today: "2026-12-25" });
+  const eins = readFileSync(join(out, f), "utf8"), r = JSON.parse(eins);
+  assert.deepEqual(r.plausibility.withheld.map((x) => x.rule), ["REVENUE_COMPONENTS"]);
+  assert.equal(r.fundamentals.latest.annual.revenue, undefined);
+  assert.equal(r.geschaeftszahlen.umsatzTTM, null);
+  reindex(out, { today: "2026-12-26" });
+  assert.equal(readFileSync(join(out, f), "utf8"), eins);
+});

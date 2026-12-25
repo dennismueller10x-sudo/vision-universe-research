@@ -234,7 +234,8 @@ class BulkLookup(_Patched):
         period, data = m.load_latest_bulk(date(2026, 12, 21))
         self.assertEqual(period, "2026-03-31")
         self.assertEqual(len(data), 1)
-        self.assertEqual(len(tried), 3)
+        # zwei fehlende Quartale je zwei Ablageorte, dann der erste Ablageort des dritten
+        self.assertEqual(len(tried), 5)
 
     def test_uses_renamed_dataset_from_index_page(self):
         page = (b'<a href="/files/structureddata/data/form-13f-data-sets/2026q3_form13f.zip">Q3</a>'

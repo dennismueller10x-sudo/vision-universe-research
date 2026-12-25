@@ -7,6 +7,11 @@ Alles hier ist KEINE SEC-Angabe, sondern redaktionell gepflegt:
            SEC-Sammeldatensatz (COVERPAGE.tsv) per Namensabgleich neu auf.
   match    Großgeschriebener Namensbestandteil, der im SEC-Filernamen
            vorkommen muss.
+           Am 25.12.2026 an data.sec.gov geprüft: Pershing Square meldet
+           über Pershing Square Inc., Greenlight über DME Capital
+           Management, Jana über JANA Partners Management. Jeder Fonds mit
+           13F trägt eine CIK, damit ein fehlender Sammeldatensatz keinen
+           Fonds aus der Liste wirft.
   altMatch weitere Namen, unter denen der Fonds heute melden kann
            (z.B. Greenlight Capital -> DME Capital Management).
   manager  bekannteste Person hinter dem Fonds (Gründer/CIO).
@@ -27,7 +32,7 @@ Stand der Personalangaben: Oktober 2026.
 
 FUND_META = [
     # --- Star-Investoren / konzentrierte Portfolios --------------------------
-    {"slug": "pershing-square", "cik": "0001336528", "match": "PERSHING SQUARE",
+    {"slug": "pershing-square", "cik": "0002026053", "match": "PERSHING SQUARE",
      "name": "Pershing Square Capital Management", "manager": "Bill Ackman", "role": "Gründer & CEO",
      "wiki": "Bill_Ackman", "style": "Aktivist",
      "bio": "Aktivistischer Investor mit wenigen, sehr konzentrierten Positionen."},
@@ -56,7 +61,7 @@ FUND_META = [
      "name": "Third Point", "manager": "Daniel Loeb", "role": "Gründer & CEO",
      "wiki": "Daniel_S._Loeb", "style": "Aktivist",
      "bio": "Event-Driven und Aktivismus, oft mit offenen Briefen an Vorstände."},
-    {"slug": "greenlight", "cik": "0001079114", "match": "GREENLIGHT CAPITAL", "altMatch": ["DME CAPITAL"],
+    {"slug": "greenlight", "cik": "0001489933", "match": "GREENLIGHT CAPITAL", "altMatch": ["DME CAPITAL"],
      "name": "Greenlight Capital", "manager": "David Einhorn", "role": "Gründer & Präsident",
      "wiki": "David_Einhorn_(hedge_fund_manager)", "style": "Value",
      "bio": "Value-Investor, bekannt für Short-Thesen wie Lehman Brothers."},
@@ -103,6 +108,7 @@ FUND_META = [
     {"slug": "oaktree", "cik": "0000949509", "match": "OAKTREE CAPITAL",
      "name": "Oaktree Capital Management", "manager": "Howard Marks", "role": "Co-Chairman",
      "wiki": "Howard_Marks_(investor)", "style": "Distressed",
+     "note": "Oaktree meldet seit dem dritten Quartal 2026 keine eigenen Bestände mehr; sie stehen in der Sammelmeldung von Brookfield.",
      "bio": "Spezialist für Krisen- und Kreditinvestments, bekannt für seine Memos."},
     {"slug": "fairholme", "cik": "0001056831", "match": "FAIRHOLME",
      "name": "Fairholme Capital Management", "manager": "Bruce Berkowitz", "role": "Gründer & CIO",
@@ -120,7 +126,7 @@ FUND_META = [
      "name": "Elliott Investment Management", "manager": "Paul Singer", "role": "Gründer & Co-CEO",
      "wiki": "Paul_Singer_(businessman)", "style": "Aktivist",
      "bio": "Größter aktivistischer Hedgefonds der Welt."},
-    {"slug": "jana", "cik": "0001159159", "match": "JANA PARTNERS",
+    {"slug": "jana", "cik": "0001998597", "match": "JANA PARTNERS",
      "name": "Jana Partners", "manager": "Barry Rosenstein", "role": "Gründer",
      "wiki": "Barry_Rosenstein", "style": "Aktivist",
      "bio": "Aktivistischer Fonds mit Fokus auf Mid Caps."},

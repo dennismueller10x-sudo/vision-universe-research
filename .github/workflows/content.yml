@@ -271,6 +271,8 @@ jobs:
           print("OK:", len(inv), "Investoren,", len(u["funds"]), "weitere Hedgefonds,", d["latestPeriodLabel"],
                 "| Fehler:", len(d["errors"]))
           PY
+          # Starker Rückgang gegenüber dem committeten Stand: rot, nichts wird veröffentlicht (07.12.2026: 920 Fonds still verschwunden).
+          python3 products/hedgefonds/producer/check_publication.py
 
       - name: Commit generated data
         shell: bash
