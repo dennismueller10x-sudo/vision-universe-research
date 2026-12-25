@@ -1,0 +1,75 @@
+{
+ "schema": "vu-reel-content-1",
+ "ticker": "GBLB.BR",
+ "securityId": "ref_GBLB_BR_XBRU",
+ "stand": "2026-12-25",
+ "datenstand": "2026-09-30",
+ "hook": "Ende September kostete GBL an der Börse *28 %* weniger als sein Nettovermögen.",
+ "satz": "Belgische Beteiligungsholding mit Anteilen an Börsenfirmen wie SGS und Pernod Ricard und direkten Beteiligungen wie Affidea und Sanoptis.",
+ "karte": "Holding mit vielen Beteiligungen",
+ "bausteine": [
+  {"icon": "chart", "name": "Börsenwerte"},
+  {"icon": "health", "name": "Gesundheit"},
+  {"icon": "factory", "name": "Industrie"}
+ ],
+ "segmente": {
+  "gj": 2025,
+  "einheit": "Mio. €",
+  "items": [
+   {"name": "Imerys", "icon": "factory", "umsatz": 3384, "text": "Industrieminerale für Spezialanwendungen: 3.384 Mio. € Umsatz 2025 im Konzernabschluss."},
+   {"name": "Affidea", "icon": "health", "umsatz": 1248, "text": "Diagnostik, ambulante Medizin und Krebstherapie in Europa: 1.248 Mio. € Umsatz."},
+   {"name": "Sanoptis", "icon": "eye", "umsatz": 773, "text": "Augenmedizin mit Praxen und Kliniken in Europa: 773 Mio. € Umsatz."},
+   {"name": "Canyon", "icon": "gear", "umsatz": 772, "text": "Hochwertige Fahrräder im Direktvertrieb: 772 Mio. € Umsatz."}
+  ]
+ },
+ "geschaeft": {
+  "schritte": [
+   {"icon": "coin", "titel": "Woher Erträge kommen", "text": "Dividenden der Beteiligungen und Wertveränderungen bei Verkauf oder Neubewertung."},
+   {"icon": "building", "titel": "Was im Umsatz steht", "text": "Die Erlöse vollkonsolidierter Firmen wie Imerys, Affidea, Sanoptis und Canyon."},
+   {"icon": "loop", "titel": "Wie GBL arbeitet", "text": "GBL legt langfristig Geld in Firmen an, baut Anteile um und gibt Teile an Aktionäre zurück."}
+  ],
+  "beleg": [0, 1]
+ },
+ "burggraben": {
+  "fall": "keiner",
+  "arten": [],
+  "satz": "GBL hat selbst kein Produkt; der Wert hängt an den Beteiligungen. Das Nettovermögen lag Ende September 2026 bei 12,9 Mrd. €, 8,2 % unter Ende 2025.",
+  "beleg": [0],
+  "worauf": [
+   {"icon": "chart", "titel": "Börsenkurse", "text": "Die Hälfte des Portfolios sind börsennotierte Werte wie SGS, Imerys, Pernod Ricard und adidas."},
+   {"icon": "search", "titel": "Bewertungen", "text": "42 % sind direkte Beteiligungen ohne Börsenkurs, deren Wert geschätzt wird."},
+   {"icon": "coin", "titel": "Dividenden", "text": "Bis September 2026 flossen 285 Mio. € Dividenden aus den Beteiligungen zu."}
+  ]
+ },
+ "zuletzt": [
+  {"datum": "2026-11-24", "art": "uebernahme", "text": "GBL und CVC haben die Übernahme des Pharmaherstellers Recordati abgeschlossen; GBL legte 1,4 Mrd. € Eigenkapital an.", "beleg": [2]},
+  {"datum": "2026-11-05", "art": "ergebnis", "text": "Neun Monate 2026: Konzerngewinn 29 Mio. € nach 209 Mio. € Verlust; Nettovermögen je Aktie 99,21 €.", "beleg": [0]}
+ ],
+ "schaetzfrage": {
+  "frage": "Wie viel Prozent lag der Börsenkurs Ende September 2026 unter dem Nettovermögen je Aktie?",
+  "antwort": 28,
+  "einheit": "%",
+  "text": "Kurs 71,10 €, Nettovermögen je Aktie 99,21 €: ein Abschlag von 28,3 %."
+ },
+ "staerken": [
+  {"icon": "bank", "titel": "Wenig Schulden", "kurz": "Verschuldungsquote 4,1 %.", "text": "Ende September 2026 lag die Schuldenquote zum Portfoliowert bei 4,1 %, die verfügbaren Mittel bei 4,5 Mrd. €; große Fälligkeiten erst ab 2029."},
+  {"icon": "health", "titel": "Gesundheit legt zu", "kurz": "Wertplus bei Sanoptis und Affidea.", "text": "Die direkten Beteiligungen schufen bis September 2026 190 Mio. € Wert, getragen von Sanoptis (+159 Mio. €) und Affidea (+32 Mio. €)."},
+  {"icon": "users", "titel": "Stabiler Großaktionär", "kurz": "Frère-Gruppe und Power Corp.", "text": "Pargesa, getragen von der Frère-Gruppe und Power Corporation of Canada, hielt Ende 2025 34,2 % der Aktien und 47,8 % der Stimmrechte."}
+ ],
+ "risiken": [
+  {"icon": "down", "titel": "Nettovermögen sank", "kurz": "Minus 8,2 % seit Ende 2025.", "text": "Das Nettovermögen sank von 14,0 auf 12,9 Mrd. €; die börsennotierten Beteiligungen verloren in neun Monaten 523 Mio. € an Wert."},
+  {"icon": "pct", "titel": "Abschlag an der Börse", "kurz": "28,3 % unter Nettovermögen.", "text": "Die Börse bewertete die Aktie Ende September 2026 mit 28,3 % Abschlag auf das Nettovermögen je Aktie."},
+  {"icon": "chart", "titel": "Großer Einzelwert", "kurz": "SGS ist der größte Posten.", "text": "Allein der Anteil an SGS stand Ende September 2026 mit 2,8 Mrd. € in den Büchern, von 6,3 Mrd. € bei den Börsenwerten."}
+ ],
+ "quiz": {
+  "frage": "Welche Börsenbeteiligung war Ende September 2026 am meisten wert?",
+  "optionen": ["adidas", "SGS", "Pernod Ricard"],
+  "richtig": 1,
+  "text": "SGS stand mit 2,85 Mrd. €, Pernod Ricard mit 1,05 Mrd. € und adidas mit 0,92 Mrd. € im Nettovermögen."
+ },
+ "belege": [
+  {"titel": "GBL: Results as at September 30, 2026", "url": "https://www.gbl.com/en/media/4401/results-sept-2026-en.pdf", "abgerufen": "2026-12-25"},
+  {"titel": "GBL: Annual Report 2025", "url": "https://www.gbl.com/en/media/4293/annual_report_2025.pdf", "abgerufen": "2026-12-25"},
+  {"titel": "GBL: completes co-controlled investment in Recordati (24.11.2026)", "url": "https://www.gbl.com/en/media/4406/20261124%20-%20Recordati%20closing%20-%20EN.pdf", "abgerufen": "2026-12-25"}
+ ]
+}
