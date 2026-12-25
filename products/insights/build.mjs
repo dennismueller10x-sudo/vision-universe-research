@@ -354,7 +354,7 @@ function uebersicht(artikel, reports) {
   const mitSeiten = reports.filter((r) => r.seiten), ohneSeiten = reports.filter((r) => !r.seiten);
   // Erklärvideos der Module in der Reihenfolge von stories.json; der allgemeine Einblick („start“) steht am Ende
   const videos = [...STORIES.filter((s) => s.id !== 'start'), ...STORIES.filter((s) => s.id === 'start')].map(video).filter(Boolean);
-  return head({ title: 'Insights · Tagesthemen, Aktienmagazin und Reports · Vision Universe', description: 'Tagesthemen von der Börse, recherchiert und mit den Daten von Vision Universe eingeordnet: Kurse, Geschäftszahlen, Charttechnik und große Fonds. Dazu jede Woche das Aktienmagazin.', canonical: '/insights/', kanonisch: WWW_NEWS, image: TEILBILD, bleed: !!erst }) + `<main id="in-main" class="in-news">
+  return head({ title: 'Insights · Tagesthemen, Aktienmagazin und Reports · Vision Universe', description: 'Tagesthemen von der Börse, recherchiert und mit den Daten von Vision Universe eingeordnet: Kurse, Geschäftszahlen, Charttechnik und große Fonds. Dazu das Aktienmagazin.', canonical: '/insights/', kanonisch: WWW_NEWS, image: TEILBILD, bleed: !!erst }) + `<main id="in-main" class="in-news">
 ${erst ? held(erst) : '<h1 class="in-px">Insights</h1><p class="in-px">Noch keine Artikel.</p>'}
 ${tabs('heute', true)}
 <section id="heute" class="in-px" aria-label="Heute">${heute.map(zeile).join('')}</section>
@@ -416,9 +416,9 @@ const heftFakten = (h) => [{ value: h.seiten, label: 'Seiten', tone: 'lime' }, {
 const magazinTeaser = (h, breit = false) => (h ? buehne({ ton: 'nacht', breit, href: heftUrl(h), lesen: 'Online lesen', cover: `${heftUrl(h)}cover.jpg`, alt: `Titelseite Aktienmagazin Nr. ${h.nr}`, kicker: `Aktienmagazin · Nr. ${h.nr}`, titel: h.titel, text: h.unterzeile, fakten: heftFakten(h), pdf: heftPdf(h), pdfMB: h.pdfMB }) : '');
 
 function magazinUebersicht(hefte) {
-  return head({ title: 'Aktienmagazin · Vision Universe', description: 'Das Vision Universe Aktienmagazin: jede Woche die wichtigsten Börsenthemen, eingeordnet mit Kursen, Geschäftszahlen und Fondsdaten. Online lesen oder als PDF laden.', canonical: '/insights/magazin/', image: hefte[0] ? heftUrl(hefte[0]) + 'cover.jpg' : null }) + `<main id="in-main" class="in-wrap">
+  return head({ title: 'Aktienmagazin · Vision Universe', description: 'Das Vision Universe Aktienmagazin: die wichtigsten Börsenthemen, eingeordnet mit Kursen, Geschäftszahlen und Fondsdaten. Online lesen oder als PDF laden.', canonical: '/insights/magazin/', image: hefte[0] ? heftUrl(hefte[0]) + 'cover.jpg' : null }) + `<main id="in-main" class="in-wrap">
 ${tabs('magazin')}
-<header class="in-hub"><span class="in-kicker">Aktienmagazin</span><h1>Jede Woche das Heft zur Börse.</h1><p class="in-lead">Titelthema, Einzelanalysen, Berichtssaison, Hedgefonds, Charts und Termine: recherchiert und mit den Daten von Vision Universe unterlegt. Online lesen oder als PDF laden.</p></header>
+<header class="in-hub"><span class="in-kicker">Aktienmagazin</span><h1>Das Heft zur Börse.</h1><p class="in-lead">Titelthema, Einzelanalysen, Berichtssaison, Hedgefonds, Charts und Termine: recherchiert und mit den Daten von Vision Universe unterlegt. Online lesen oder als PDF laden.</p></header>
 ${magazinTeaser(hefte[0], true)}
 ${hefte.length > 1 ? `<section><h2 class="in-h2">Frühere Ausgaben</h2><div class="in-hefte">${hefte.slice(1).map((h) => `<a href="${heftUrl(h)}"><img src="${heftUrl(h)}cover.jpg" alt="" loading="lazy" width="560" height="792"><b>Nr. ${h.nr} · ${esc(h.titel)}</b><span>${datumDE(h.datum)}</span></a>`).join('')}</div></section>` : ''}
 ${weiterReport()}

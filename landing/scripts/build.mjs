@@ -244,8 +244,8 @@ export async function build({output = resolve(root,'dist'), config = {}, product
   }
   // Hell und Dunkel (Owner 24.12.2026): web/theme.js steht auf jeder Seite als erstes Skript im <head> (läuft vor dem ersten
   // Bild, setzt die gemerkte Wahl und den Schalter im Menü). Ein Durchgang über alle erzeugten Seiten, damit keine fehlt.
-  // Zwei Seiten sind bewusst ohne jedes Skript (Newsletter-Bestätigung, Teilnahmebedingungen; build.test.mjs) und bleiben so: sie folgen
-  // allein der Einstellung des Geräts (prefers-color-scheme in legal.css).
+  // Zwei Seiten sind bewusst ohne jedes Skript (Newsletter-Bestätigung, Teilnahmebedingungen; build.test.mjs) und bleiben so: sie sind
+  // immer hell (Hell ist der Standard, Owner 25.12.2026).
   const JAHR=Math.max(2026,new Date().getUTCFullYear()),RECHT_PFADE=['/impressum/','/datenschutz/','/policies/','/newsletter/','/teilnahmebedingungen/'];
   const OHNE_SKRIPT=['/newsletter/bestaetigt/index.html','/instagram/teilnahmebedingungen/index.html'];
   const themeV=createHash('sha256').update(await readFile(resolve(output,'web/theme.js'))).digest('hex').slice(0,16);

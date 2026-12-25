@@ -16,6 +16,7 @@ Reports unter `/reports/` (Abschnitt 8).
 Heft: Stand 09.11.2026, nach dem Umbau gemäß Codex-Prüfung ([Prüfbericht](ausgaben/2026-11-09-nr01/PRUEFBERICHT_CODEX.md)).
 Ziel: jede Woche eine neue Ausgabe, ohne Vorlagen, CSS oder Werkzeuge anzufassen. Je Ausgabe neu sind nur Daten,
 Texte, Quellen und Bilder.
+**Rhythmus (Owner 25.12.2026):** Das Heft erscheint derzeit nicht jede Woche (bisher Nr. 01, KW 46); das kann sich ändern. Öffentliche Texte (www, `/insights/`) nennen deshalb keinen Rhythmus, nur die Ausgabe.
 
 ## 1. Aufbau
 

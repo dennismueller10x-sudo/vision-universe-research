@@ -1,10 +1,10 @@
 /* Hell und Dunkel für www.visionuniverse.de (Owner 24.12.2026). Läuft im <head> vor dem ersten Bild: setzt die gemerkte Wahl
-   als <html data-theme>. Ohne Wahl bleibt das Attribut weg und die Seite folgt dem Gerät (web/site.css). Danach setzt das
+   als <html data-theme>. Ohne Wahl bleibt das Attribut weg und die Seite ist hell (Owner 25.12.2026: Hell ist der Standard, Dunkel nur über den Schalter). Danach setzt das
    Skript den Schalter ins Menü. Kein Cookie, kein Abruf: nur ein Eintrag im Speicher dieses Browsers. */
 (function () {
-  var KEY = 'vu-theme-v1', root = document.documentElement, mq = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
+  var KEY = 'vu-theme-v1', root = document.documentElement;
   function saved() { try { var t = localStorage.getItem(KEY); return t === 'light' || t === 'dark' ? t : ''; } catch (e) { return ''; } }
-  function current() { return root.getAttribute('data-theme') || (mq && mq.matches ? 'dark' : 'light'); }
+  function current() { return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'; }
   function meta() { var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', current() === 'dark' ? '#000000' : '#ffffff'); }
   function apply(t) { if (t) root.setAttribute('data-theme', t); else root.removeAttribute('data-theme'); meta(); label(); }
   var buttons = [];
@@ -41,6 +41,5 @@
     label();
   }
   apply(saved());
-  if (mq) { var on = function () { if (!saved()) { meta(); label(); } }; if (mq.addEventListener) mq.addEventListener('change', on); else if (mq.addListener) mq.addListener(on); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
 })();

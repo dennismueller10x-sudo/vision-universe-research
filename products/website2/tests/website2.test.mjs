@@ -307,7 +307,7 @@ test("W2-15 · Aktienreport und Aktienmagazin haben je eine eigene Bühne; der G
     const stages = news.match(/<div class="stages">[\s\S]*?<\/article><\/div>/)?.[0] || "";
     assert.equal((stages.match(/<article class="stage /g) || []).length, 2, `${name}: zwei Bühnen`);
     assert.ok(news.indexOf('class="stages"') < news.indexOf('id="artikel"'), `${name}: Bühnen stehen vor den Artikeln`);
-    assert.match(stages, /<article class="stage c-ink rv"[^>]*>[\s\S]*Aktienmagazin · jede Woche[\s\S]*Heft ansehen[\s\S]*>PDF<\/a>[\s\S]*<div class="cov">/, `${name}: Bühne Aktienmagazin`);
+    assert.match(stages, /<article class="stage c-ink rv"[^>]*>[\s\S]*Aktienmagazin<\/span>[\s\S]*Heft ansehen[\s\S]*>PDF<\/a>[\s\S]*<div class="cov">/, `${name}: Bühne Aktienmagazin`);
     assert.match(stages, /<article class="stage c-lime rv" id="reports"[\s\S]*Aktienreport · Nr\. \d+ · \d\d\.\d\d\.\d{4}[\s\S]*Report lesen[\s\S]*>PDF<\/a>[\s\S]*<div class="cov r">/, `${name}: Bühne Aktienreport`);
     assert.ok(stages.includes("Seiten</li>") && stages.includes("<b>0 €</b> zum Start"), `${name}: Seitenzahl und „0 € zum Start“`);
     assert.match(news, /id="report-blick"[\s\S]*Blick in den Report[\s\S]*class="rail mid"/, `${name}: Blick in den Report`);

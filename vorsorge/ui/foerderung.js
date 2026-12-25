@@ -26,7 +26,7 @@
   VS.views.foerderung = function (r) {
     var U = VS.U;
     /* App-Konzept 2: das Ergebnis (Zulage im Jahr, Förderquote als Ring) steht in der Kopfkachel (Prototyp #ich: Ring 150 px). */
-    var root = VS.render(VS.intro("Was legt der Staat dazu?", "Ab 1. Januar 2027 gibt es das geförderte Altersvorsorgedepot.", "Förderung", r.args[0] === "faelle" ? "" : '<div class="vsp-fdhead" id="vs-fd-head" aria-live="polite"></div>') + '<section id="vs-fd"><div class="vs-loading">Regelwerk wird geladen …</div></section>');
+    var root = VS.render(VS.intro("Was legt der Staat dazu?", "Das geförderte Altersvorsorgedepot: Start 1. Januar 2027.", "Förderung", r.args[0] === "faelle" ? "" : '<div class="vsp-fdhead" id="vs-fd-head" aria-live="polite"></div>') + '<section id="vs-fd"><div class="vs-loading">Regelwerk wird geladen …</div></section>');
     VS.rules().then(function (rules) {
       var today = new Date().toISOString().slice(0, 10);
       var avd = Fd.selectRule(rules, "DE-ALTERSVORSORGEDEPOT", today < "2027-01-01" ? "2027-01-01" : today);
