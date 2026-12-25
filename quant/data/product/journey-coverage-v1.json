@@ -1,10 +1,10 @@
 {
  "schemaVersion": "journey-coverage-1.1.0",
- "generatedAt": "2026-12-24T07:34:55.000Z",
+ "generatedAt": "2026-12-25T00:43:17.000Z",
  "universe": 5753,
  "sample": 500,
  "sampling": "jeder 11. Titel der alphabetisch sortierten Liste - deterministisch, damit zwei Laeufe vergleichbar sind",
- "evidenceAsOf": "2026-12-23",
+ "evidenceAsOf": "2026-12-24",
  "evidenceMethodologyVersion": "vu-factor-evidence-2.0.0",
  "stations": [
   {
@@ -54,26 +54,26 @@
   {
    "id": "setup",
    "label": "Baut sich eine Situation auf",
-   "answered": 461,
+   "answered": 462,
    "findings": 0,
    "findingReasons": {},
-   "withheld": 39,
-   "share": 0.922,
+   "withheld": 38,
+   "share": 0.924,
    "reasons": {
-    "INSUFFICIENT_HISTORY": 38,
+    "INSUFFICIENT_HISTORY": 37,
     "TECHNICAL_WINDOW_OUTSIDE_CALENDAR": 1
    }
   },
   {
    "id": "setupChange",
    "label": "Was diesen Zustand aendern wuerde",
-   "answered": 461,
+   "answered": 462,
    "findings": 0,
    "findingReasons": {},
-   "withheld": 39,
-   "share": 0.922,
+   "withheld": 38,
+   "share": 0.924,
    "reasons": {
-    "INSUFFICIENT_HISTORY": 38,
+    "INSUFFICIENT_HISTORY": 37,
     "TECHNICAL_WINDOW_OUTSIDE_CALENDAR": 1
    }
   },
@@ -95,9 +95,9 @@
    "id": "strategy",
    "label": "Welcher Anlagestil passt",
    "answered": 401,
-   "findings": 127,
+   "findings": 128,
    "findingReasons": {
-    "NO_PROFILE_FITS_WELL": 127
+    "NO_PROFILE_FITS_WELL": 128
    },
    "withheld": 99,
    "share": 0.802,
@@ -110,9 +110,9 @@
    "id": "assignmentChange",
    "label": "Hat sich die Zuordnung geaendert",
    "answered": 500,
-   "findings": 498,
+   "findings": 497,
    "findingReasons": {
-    "NO_ASSIGNMENT_CHANGE": 498
+    "NO_ASSIGNMENT_CHANGE": 497
    },
    "withheld": 0,
    "share": 1,
@@ -121,13 +121,13 @@
   {
    "id": "technical",
    "label": "Kursstruktur",
-   "answered": 461,
+   "answered": 462,
    "findings": 0,
    "findingReasons": {},
-   "withheld": 39,
-   "share": 0.922,
+   "withheld": 38,
+   "share": 0.924,
    "reasons": {
-    "INSUFFICIENT_HISTORY": 38,
+    "INSUFFICIENT_HISTORY": 37,
     "TECHNICAL_WINDOW_OUTSIDE_CALENDAR": 1
    }
   },
@@ -145,31 +145,31 @@
  "answeredStationsPerTitle": {
   "4": 1,
   "6": 29,
-  "7": 10,
+  "7": 9,
   "8": 6,
   "9": 6,
-  "10": 70,
+  "10": 71,
   "11": 378
  },
  "shapes": {
-  "full": 448,
-  "reduced": 52,
+  "full": 449,
+  "reduced": 51,
   "minimal": 0,
-  "noticeBoxesBefore": 398,
+  "noticeBoxesBefore": 395,
   "noticeBoxesAfter": 229,
   "worstPageNoticeBoxes": 3,
-  "dataPoorPages": 52,
-  "dataPoorNoticeBoxesBefore": 272,
-  "dataPoorNoticeBoxesAfter": 103,
+  "dataPoorPages": 51,
+  "dataPoorNoticeBoxesBefore": 268,
+  "dataPoorNoticeBoxesAfter": 102,
   "substantiveStationsPerTitle": {
    "3": 1,
    "4": 6,
    "5": 23,
    "6": 2,
-   "7": 14,
+   "7": 13,
    "8": 6,
    "9": 56,
-   "10": 14,
+   "10": 15,
    "11": 378
   },
   "causes": {
