@@ -45,7 +45,7 @@
   const quellNummern = (s) => [...new Set((s.quellen || []).map((id) => QNR[id]))].sort((a, b) => a - b).join(', ');
   function quellenListe() {
     const Q = A.quellen || {};
-    return Object.entries(QNR).sort((a, b) => a[1] - b[1]).map(([id, n]) => { const q = Q[id]; const t = `${q.medium}, ${q.datum}${q.status === 'offen' ? ' (Fundstelle offen)' : ''}`; return `<div class="qz"><b>${n}</b><span>${q.url ? `<a href="${q.url}">${t}</a>` : t}</span></div>`; }).join('');
+    return Object.entries(QNR).sort((a, b) => a[1] - b[1]).map(([id, n]) => { const q = Q[id]; const t = q.kurz || `${q.medium}, ${q.datum}${q.status === 'offen' ? ' (Fundstelle offen)' : ''}`; return `<div class="qz"><b>${n}</b><span>${q.url ? `<a href="${q.url}">${t}</a>` : t}</span></div>`; }).join('');
   }
   // Inhaltsverzeichnis aus ausgabe.json (Einträge mit "toc")
   function inhalt() {
@@ -59,7 +59,7 @@
       const n = Number(p.dataset.nr);
       p.querySelectorAll('[data-run]').forEach((el) => {
         el.className = 'run';
-        el.innerHTML = `<span class="wm"><img class="logo" src="${ROOT}docs/design/redesign-2027/img/vu-logo.png" style="height:2.6mm;${p.classList.contains('dark') || p.classList.contains('imgtop') ? 'filter:invert(1)' : ''}"><span style="margin-left:2mm">${A.reihe || 'Aktienmagazin'} · Nr. ${nr2(A.nummer)}</span></span><span>${el.dataset.run}</span>`;
+        el.innerHTML = `<span class="wm"><img class="logo" src="${ROOT}docs/design/redesign-2027/img/vu-logo.png" style="height:2.6mm;${p.classList.contains('dark') || p.classList.contains('imgtop') ? 'filter:invert(1)' : ''}"><span style="margin-left:2mm">${A.reihe || 'Aktienmagazin'}${A.ohneNr ? '' : ' · Nr. ' + nr2(A.nummer)}</span></span><span>${el.dataset.run}</span>`;
       });
       p.querySelectorAll('[data-foot]').forEach((el) => {
         el.className = 'foot';

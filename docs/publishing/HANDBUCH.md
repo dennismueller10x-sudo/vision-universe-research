@@ -7,6 +7,7 @@ Reports unter `/reports/` (Abschnitt 8).
 |---|---|
 | Heft-System (Build, Prüftor, Vorlagen, Design) | `docs/publishing/system/` |
 | Ausgabe Nr. 01 vom 09.11.2026 (30 Seiten), eingefroren | `docs/publishing/ausgaben/2026-11-09-nr01/` (PDF in `pdf/`, Vorschau `vorschau/index.html`, Prüfbericht Codex) |
+| Jahresausgabe „Aktienjahr 2027“ (120 Seiten, Titel „Die Roboter kommen“; erster vollständiger Stand 25.12.2026, Prüftor bestanden, wartet auf Owner-Durchsicht; vor dem Druck Marktwerte und Listen auf 30./31.12. auffrischen) | `docs/publishing/ausgaben/2027-jahresausgabe/`: Inhalte in `bauen/`, bauen mit `node …/bauen/bauen.mjs`, dann `system/build.mjs`; Listen mit `bauen/listen-daten.mjs` |
 | Jahresausgabe „Aktienjahr 2027“: Konzept v2 (17 Seiten mit Cover-Varianten und Musterseiten, Heftplan über 120 Seiten; wartet auf Owner-Freigabe) | `docs/publishing/ausgaben/2027-jahresausgabe-konzept/` (Daten mit `daten.mjs`, Seitenfolge in `heftplan.js`) |
 | Erstes Konzept (5 Seiten Magazin, 5 Seiten Aktienreport AMD), eingefroren | `docs/publishing/konzept-2026-11/` |
 | Insights: Artikel, Build, Tests | `products/insights/`, Seiten unter `insights/` und `reports/` |
