@@ -1,0 +1,13 @@
+<section class="page ">
+<div data-run="Seitenplan"></div>
+<div class="pad" style="top:16mm;bottom:17mm;display:flex;flex-direction:column;justify-content:space-between">
+<div><span class="ressort">Seitenplan</span><div class="hx" style="margin-top:2.5mm">Was auf welcher<br>Seite steht</div><div class="sub" style="margin-top:3mm;max-width:172mm">Arbeitstitel. Das Zeichen hinter jedem Titel zeigt, wie lange die Seite hält.</div></div>
+<div data-k="stufen" style="margin-top:4mm"></div><div data-k="seitenplan" style="margin-top:4mm;column-count:2;column-gap:8mm"></div>
+</div>
+<div data-foot></div>
+</section>
+<script>(function(){const P=window.VU_PLAN,Z={Z:['bleibt','#c8f531','#000'],J:['Jahresbild','#e6e6e6','#000'],A:['auffrischen','#000','#fff'],W:['App','#fff','#000']};
+const z=(s)=>`<span style="background:${Z[s][1]};color:${Z[s][2]};border:1px solid #000;border-radius:999px;font-size:7pt;font-weight:800;padding:0 1.6mm;white-space:nowrap">${Z[s][0]}</span>`;
+const sum={};P.forEach((k)=>k.s.forEach((s)=>sum[s[3]]=(sum[s[3]]||0)+s[1]-s[0]+1));
+VUM.k('stufen',()=>'<div style="display:flex;gap:6mm;font-size:8pt;font-weight:700">'+['Z','J','A','W'].map((s)=>`<span>${z(s)} ${sum[s]} Seiten</span>`).join('')+'</div>');
+VUM.k('seitenplan',()=>P.map((k)=>`<div style="break-inside:avoid;margin-bottom:3mm"><div style="background:${k.f};color:${k.t};border:1px solid #000;font-weight:900;font-size:9pt;padding:.7mm 2mm;border-radius:1mm">${k.k}</div>${k.s.map((s)=>`<div style="display:grid;grid-template-columns:13mm 1fr auto;gap:1.5mm;font-size:7.7pt;line-height:1.25;padding:.62mm 0;border-bottom:1px solid #e6e6e6;align-items:center"><b>${s[0]===s[1]?s[0]:s[0]+'–'+s[1]}</b><span>${s[2]}</span>${z(s[3])}</div>`).join('')}</div>`).join(''));})();</script>

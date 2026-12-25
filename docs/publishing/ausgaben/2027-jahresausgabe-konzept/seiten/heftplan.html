@@ -1,0 +1,11 @@
+<section class="page ">
+<div data-run="Heftplan"></div>
+<div class="pad" style="top:16mm;bottom:17mm;display:flex;flex-direction:column;justify-content:space-between">
+<div><span class="ressort">Heftplan</span><div class="hx" style="margin-top:2.5mm">120 Seiten auf<br>einen Blick</div><div class="sub" style="margin-top:3mm;max-width:172mm">Jedes Kästchen ist eine Seite. Die Farbe zeigt das Kapitel, das App-Zeichen unsere sieben Werbeseiten.</div></div>
+<div data-k="plan" style="margin-top:6mm"></div><div data-k="legende" style="margin-top:5mm"></div>
+</div>
+<div data-foot></div>
+</section>
+<script>(function(){const P=window.VU_PLAN,S=[];P.forEach((k)=>k.s.forEach((s)=>{for(let n=s[0];n<=s[1];n++)S[n]={k,s}}));
+VUM.k('plan',()=>'<div style="display:grid;grid-template-columns:repeat(15,1fr);gap:2.2mm 1.6mm">'+S.map((x,n)=>{const w=x.s[3]==='W';return `<div style="height:20.5mm;border-radius:1mm;border:1px solid #000;background:${w?'#fff':x.k.f};color:${w?'#000':x.k.t};position:relative;padding:1mm"><b style="font-size:7.5pt">${n}</b>${w?'<span style="position:absolute;left:1mm;right:1mm;bottom:1mm;background:#000;color:#c8f531;font-size:7pt;font-weight:900;text-align:center;border-radius:.6mm">APP</span>':''}</div>`}).join('')+'</div>');
+VUM.k('legende',()=>'<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2.5mm 6mm">'+P.map((k)=>{const a=k.s[0][0],b=k.s[k.s.length-1][1];return `<div style="display:grid;grid-template-columns:6mm 1fr auto;gap:2mm;align-items:center;font-size:9pt;font-weight:800;border-bottom:1px solid #e6e6e6;padding-bottom:1.5mm"><i style="width:6mm;height:4mm;border:1px solid #000;background:${k.f}"></i><span>${k.k}</span><span class="mu">${b-a+1} S.</span></div>`}).join('')+'</div>');})();</script>
