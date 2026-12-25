@@ -108,7 +108,7 @@
    * Skripte (FX-Layer, Europa-Rechnung) laden erst hier: US-Seiten laden nichts davon. */
   var EU_BASE = '/discover/data/europe/', EU_SCRIPTS = ['/quant/engines/fx/fx-provider-registry.js', '/quant/engines/fx/fx-rates.js', '/quant/engines/fx/fx-freshness.js',
     '/quant/engines/fx/currency-class.js', '/quant/engines/fx/currency-engine.js', '/quant/engines/fx/currency-preference.js', '/quant/engines/fx/currency-contract.js',
-    '/quant/engines/fx/bootstrap.js', '/discover/engines/unternehmen.js', '/core/europe-fundamentals.js'];
+    '/quant/engines/fx/bootstrap.js', '/discover/engines/unternehmen.js', '/core/europe-fundamentals.js', '/core/europe-plausibility.js', '/core/listing-staleness.js'];
   function loadScript(src) {
     return new Promise(function (ok, fail) { var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = function () { fail(new Error('SCRIPT ' + src)); }; document.head.append(s); });
   }
@@ -121,11 +121,11 @@
       return by;
     });
   }
-  function euNotFound(t) { var e = new Error('EUROPE_NO_FUNDAMENTALS'); e.status = 404; e.europe = t; return e; }
+  function euNotFound(t, withheld) { var e = new Error('EUROPE_NO_FUNDAMENTALS'); e.status = 404; e.europe = t; e.withheld = !!withheld; return e; }
   function loadEuropeCompany(t) {
     return Promise.all([loadEuropeIndex(), loadEuropeScripts()]).then(function (r) {
       var entry = r[0][t];
-      if (!entry || !entry.available) throw euNotFound(t);
+      if (!entry || !entry.available) throw euNotFound(t, entry && entry.withheld);
       var id = entry.securityId, Bt = global.VUFx && global.VUFx.Bootstrap;
       return Promise.all([fetchJson(EU_BASE + 'fundamentals/' + encodeURIComponent(id) + '.json'),
         fetchJson(EU_BASE + 'series/' + encodeURIComponent(id) + '.json').catch(function () { return null; }), Bt ? Bt.boot({}) : null]).then(function (parts) {
@@ -149,10 +149,13 @@
           var chg = last && prev && isNum(prev[1]) && prev[1] > 0 ? (last[1] / prev[1] - 1) * 100 : null;
           /* Werte, die das US-Universum je Zeile traegt (KBV, EV, EV/Umsatz, EV/EBITDA, Kurs/FCF): hier aus derselben Euro-Rechnung. */
           var urow = { pb: v.pb, ev: v.ev, evSales: v.evSales, evEbitda: v.evEbitda, pFcf: v.pFcf, peg: null, mcap: v.marketCap, totalDebt: (f.latest && f.latest.annual && f.latest.annual.total_debt) ? f.latest.annual.total_debt.v : null, nv: [] };
+          /* Eingestellter Handel (core/listing-staleness.js#noRecentTrading, Boersenwaehrung): kein „zum Vortag“, der Kurs ist kein aktueller. */
+          var still = series && global.VUCore.ListingStaleness ? global.VUCore.ListingStaleness.noRecentTrading(series.points, { today: new Date().toISOString() }) : null;
+          if (still) chg = null;
           var ctx = null; try { ctx = global.VUCore.StockContext.fromEurope({ securityId: id, ticker: entry.ticker, name: p.name }); } catch (e) { ctx = null; }
           return { t: t, raw: raw, f: M.fromStock(raw), book: book, historyState: 'EUROPE', name: p.name || entry.ticker || t, region: 'EUROPE', securityId: id, ticker: entry.ticker || null,
-            ctx: ctx, urow: urow, valuationEur: v, reportingCurrency: eur.reportingCurrency, fxConverted: eur.converted, fxMissing: eur.missing || 0, fiscalAsOf: p.asOf || null,
-            quote: quote ? { value: quote.price, currency: 'EUR', changePct: chg, changeLabel: chg == null ? null : 'zum Vortag', kind: 'close', at: M.dateDe(quote.date), date: quote.date } : null,
+            ctx: ctx, urow: urow, valuationEur: v, reportingCurrency: eur.reportingCurrency, fxConverted: eur.converted, fxMissing: eur.missing || 0, fiscalAsOf: p.asOf || null, withheld: global.VUCore.EuropePlausibility ? global.VUCore.EuropePlausibility.notes(p) : [],
+            quote: quote ? { value: quote.price, currency: 'EUR', changePct: chg, changeLabel: chg == null ? null : 'zum Vortag', kind: 'close', still: still ? still.text : null, at: M.dateDe(quote.date), date: quote.date } : null,
             exchange: (series && series.mic) || id.slice(id.lastIndexOf('_') + 1) };
         });
       });
@@ -163,6 +166,8 @@
     var rc = co.reportingCurrency, parts = ['Geschäftszahlen aus Fiscal.ai (Geschäftsberichte des Unternehmens)' + (co.fiscalAsOf ? ', Stand ' + M.dateDe(co.fiscalAsOf) : '')];
     parts.push(rc && rc !== 'EUR' ? 'Beträge in Euro, umgerechnet aus der Berichtswährung ' + rc + ' mit EZB-Referenzkursen (Durchschnitt des Geschäftsjahres, Bilanzwerte zum Stichtag); Wachstumsraten in Euro enthalten den Wechselkurseffekt' + (co.fxMissing ? '; ' + co.fxMissing + ' Werte ohne EZB-Kurs bleiben leer' : '') : 'Beträge in Euro, wie berichtet');
     parts.push('Bewertung zum Schlusskurs in Euro' + (co.quote ? ' vom ' + co.quote.at : '') + '; Jahreswerte ohne Quartale, keine Branchenvergleiche mit US-Unternehmen');
+    /* Zurueckgehaltene Werte mit Grund (core/europe-plausibility.js), damit eine Luecke nicht wie „nicht gemeldet“ aussieht. */
+    if (co.withheld && co.withheld.length) return el('div', { class: 'fu-note fu-fallback', role: 'note', 'data-fu-fallback': 'EUROPE', 'data-fu-reporting-currency': rc || '', 'data-fu-withheld': String(co.withheld.length) }, [el('p', { text: co.withheld.join(' ') }), el('p', { text: parts.join(' · ') + '.' })]);
     return el('p', { class: 'fu-note fu-fallback', role: 'note', 'data-fu-fallback': 'EUROPE', 'data-fu-reporting-currency': rc || '' }, [parts.join(' · ') + '.']);
   }
   /* Ein Unternehmen: Discover-Aktiendatei (Pflicht) + SEC-Historie (wenn ausgeliefert). */
@@ -1187,7 +1192,7 @@
       /* Variante G (Owner 12.12.2026): dazu die Box Vorbörse/Nachbörse unter dem Kurs (assets/vu-day-chart.js#attachHead). */
       var DC = global.VUDayChart, q = co && co.quote;
       /* Europa: Tagesschluss der Europa-Reihe in Euro; Vor-/Nachboerse und Sitzungskurs gibt es nur fuer US-Aktien. */
-      if (co && co.region === 'EUROPE') return host;
+      if (co && co.region === 'EUROPE') { if (co.quote && co.quote.still) host.append(el('p', { class: 'fu-note', role: 'note', 'data-fu-still': '1', text: co.quote.still + '.' })); return host; }
       if (DC && DC.attachHead && q) DC.attachHead(hd, t, typeof q.value === 'number' && /^\d{4}-\d{2}-\d{2}/.test(String(q.date || '')) ? { value: q.value, date: String(q.date).slice(0, 10) } : null, q, { range: '1T' });
       else if (SQ && q) SQ.attach(hd, t, q);
       return host;
@@ -1245,7 +1250,7 @@
       var notFound = e && e.status === 404, eu = e && e.europe;
       put(main, el('header', { class: 'fu-chead' }, [backLink('#/', 'Fundamental'), el('h1', { class: 'fu-h1', text: t })]),
         el('p', { class: 'vu-empty' }, [el('b', { text: eu ? 'Für diese europäische Aktie liegen keine Geschäftszahlen vor.' : notFound ? 'Diese Aktie ist nicht im US-Universum.' : 'Die Daten konnten gerade nicht geladen werden.' }),
-          eu ? 'Fiscal.ai führt für dieses Listing keine Geschäftsberichte. Kurs und Chart stehen in Discover.' : notFound ? 'Fundamental zeigt US-Unternehmen mit Pflichtmeldungen.' : 'Bitte später erneut versuchen.',
+          eu && e.withheld ? 'Die Zahlen der Quelle passen nicht zueinander und werden deshalb zurückgehalten. Kurs und Chart stehen in Discover.' : eu ? 'Fiscal.ai führt für dieses Listing keine Geschäftsberichte. Kurs und Chart stehen in Discover.' : notFound ? 'Fundamental zeigt US-Unternehmen mit Pflichtmeldungen.' : 'Bitte später erneut versuchen.',
           eu ? el('a', { class: 'fu-sec-link', href: '/discover/#/c/EUROPE/all' }, ['Europäische Aktien in Discover']) : null]),
         notFound ? el('div', { class: 'fu-retry' }, [searchBox(), exampleChips()]) : null);
       done();
@@ -1374,7 +1379,7 @@
   }
   function chapterSub(co, id, ctx) {
     var b = co.book, cu = cur(co), last = function (mid) { var h = C.seriesOf(b, C.BY_ID[mid], 'annual').filter(function (x) { return isNum(x.v); }); return h[h.length - 1] || null; };
-    if (id === 'bilanz') { var nd = last('net_debt'); return nd ? (nd.v < 0 ? 'Mehr Kasse als Schulden' : 'Nettoschulden ' + moneyOr(C.BY_ID.net_debt, nd.v, cu)) + ' (GJ ' + nd.fy + ')' : 'Vermögen, Schulden, Eigenkapital'; }
+    if (id === 'bilanz') { var nd = last('net_debt'); return nd ? (nd.v < 0 ? (EU_NOW ? 'Mehr Kasse als Schulden' : 'Nettokasse inkl. kurzfristiger Anlagen') : 'Nettoschulden ' + moneyOr(C.BY_ID.net_debt, nd.v, cu)) + ' (GJ ' + nd.fy + ')' : 'Vermögen, Schulden, Eigenkapital'; }
     if (id === 'cashflow') { var f = last('free_cash_flow'); return f ? 'Free Cashflow ' + moneyOr(C.BY_ID.free_cash_flow, f.v, cu) + ' (GJ ' + f.fy + ')' : 'Operativer und freier Cashflow'; }
     if (id === 'bewertung') return isNum(ctx.snap.pe) ? 'KGV ' + C.fmt({ kind: 'multiple' }, ctx.snap.pe) + (isNum(ctx.snap.peMedian) ? ' · Markt ' + C.fmt({ kind: 'multiple' }, ctx.snap.peMedian) : '') : 'KGV, KUV, KBV, EV/EBITDA';
     if (id === 'branche') return 'Vergleich mit Unternehmen derselben Branche';

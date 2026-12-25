@@ -231,7 +231,7 @@
     if (mcap !== null && mcap > MAX_MARKET_CAP) { mcap = null; out.reasons.marketCap = "IMPLAUSIBLE_SHARE_BASIS"; }
     out.shares = sh ? sh.v : null; out.sharesBasis = sh ? sh.basis : null;
     out.marketCap = mcap;
-    if (mcap === null && !out.reasons.marketCap) out.reasons.marketCap = "NO_CURRENT_SHARE_COUNT";
+    if (mcap === null && !out.reasons.marketCap) out.reasons.marketCap = f.valuation && f.valuation.marketCapReason === "IMPLAUSIBLE_SHARE_BASIS" ? "IMPLAUSIBLE_SHARE_BASIS" : "NO_CURRENT_SHARE_COUNT";
     /* Gewinn je Aktie: TTM, sonst Geschaeftsjahr (wie unternehmen.js); in Euro mit dem Durchschnittskurs des Zeitraums. */
     var epsRow = ttmOf(f, "eps_diluted") || annualOf(f, "eps_diluted");
     var eps = epsRow ? epsRow.v : null;
@@ -261,6 +261,8 @@
     var revEv = ttmOf(f, "revenue") || annualOf(f, "revenue"), ebitda = ttmOf(f, "ebitda") || annualOf(f, "ebitda");
     if (out.ev !== null && revEv && revEv.v > 0) out.evSales = out.ev / revEv.v; else why("evSales", out.reasons.ev || "SOURCE_MISSING");
     if (out.ev !== null && ebitda && ebitda.v > 0) out.evEbitda = out.ev / ebitda.v; else why("evEbitda", out.reasons.ev || (ebitda && ebitda.v <= 0 ? "NEG_EBITDA" : "SOURCE_MISSING"));
+    /* Zurueckgehaltene Aktienzahl (core/europe-plausibility.js) ist nicht „keine Dividende“. */
+    if (div && !dsh && out.reasons.marketCap === "IMPLAUSIBLE_SHARE_BASIS") out.reasons.dividendYield = "IMPLAUSIBLE_SHARE_BASIS";
     out.available = isNum(out.marketCap) || isNum(out.pe);
     return out;
   }

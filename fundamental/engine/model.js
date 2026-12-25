@@ -115,7 +115,8 @@
     };
   }
   var VAL_REASON = { SOURCE_MISSING: 'nicht berechenbar', NON_USD_REPORTING: 'Meldung nicht in US-Dollar', FOREIGN_FILER: 'ausländischer Emittent',
-    IMPLAUSIBLE_SHARE_BASIS: 'Aktienanzahl nicht plausibel', NO_CURRENT_SHARE_COUNT: 'keine aktuelle Aktienanzahl', LOSS: 'Verlust in den letzten 12 Monaten' };
+    IMPLAUSIBLE_SHARE_BASIS: 'Aktienanzahl nicht plausibel', NO_CURRENT_SHARE_COUNT: 'keine aktuelle Aktienanzahl', LOSS: 'Verlust in den letzten 12 Monaten',
+    EPS_BASIS_UNCLEAR: 'Gewinn je Aktie nicht plausibel, deshalb kein KGV' };
   function valuation(v, ttm) {
     if (!v || !v.available) return null;
     var ctx = v.context || {}, rel = v.relative || {};
