@@ -24,9 +24,13 @@ const LISTEN = [
   ['Ruhige Werte', 'Schwankung unter 25 %, Kurs über 10 % im Plus, profitabel', (o) => m(o).volatility252d < 0.25 && m(o).return12M > 0.1 && m(o).f_netMargin > 0.05],
   ['Relative Stärke mit Wachstum', 'stärkste 5 % im Kursvergleich, Umsatz über 20 %', (o) => m(o).relativeStrengthPercentile > 95 && m(o).f_revenueGrowthTTM > 0.2],
 ];
+// Umsatzreihen aus den Pflichtberichten (Geschäftsjahre) für die Schaubilder. mal5 = letztes Jahr geteilt durch das Jahr fünf davor.
+const REIHEN = 'NVDA AVGO MU ANET VRT MSFT TSLA ISRG SYM TER ROK DE CGNX NOVT'.split(' ');
+const reihe = (t) => { const j = by[t].fundamentals.journey.tracks, u = j.revenue.map((x) => [x.fy, x.v]), l = u[u.length - 1], a = u.find((x) => x[0] === l[0] - 5); return { t, n: NAMEN[t] || by[t].companyName, u, fcf: (j.free_cash_flow || []).map((x) => [x.fy, x.v]), g: (j.net_income || []).map((x) => [x.fy, x.v]), mal5: a ? l[1] / a[1] : null }; };
 const asOf = by.NVDA.priceSeries.asOf;
 const out = { snapshot: { kurse: asOf }, cards: {}, anzahl: alle.length,
   koerbe: Object.fromEntries(Object.entries(KOERBE).map(([k, v]) => [k, v.split(' ').map(zeile)])),
+  reihen: Object.fromEntries(REIHEN.map((t) => [t, reihe(t)])),
   listen: LISTEN.map(([n, r, f]) => ({ n, r, z: alle.filter(f).length })) };
 fs.writeFileSync(path.join(hier, 'data.js'), 'window.VU_DATA=' + JSON.stringify(out, null, 1) + ';\n' + fs.readFileSync(path.join(hier, 'heftplan.js'), 'utf8'));
 console.log(asOf, alle.length, JSON.stringify(out.listen.map((l) => l.z)));
