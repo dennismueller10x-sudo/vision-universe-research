@@ -124,7 +124,7 @@ test("Einbau · Quant laedt Navigator nach identity/stock-context und Stil; Menu
   assert.ok(pos('src="/core/stock-context.js"') < pos('src="/assets/stock-navigator.js"'));
   assert.ok(pos('src="/assets/stock-navigator.js"') < pos('src="/quant/app/page-stock.js"'));
   assert.ok(pos('href="/assets/stock-navigator.css"') > 0);
-  assert.match(html, /<vu-navigation theme="dark" theme-switch no-preview><\/vu-navigation>/);
+  assert.match(html, /<vu-navigation theme="light" theme-switch no-preview><\/vu-navigation>/);
   const sprite = readFileSync(join(ROOT, "assets", "product-icons.svg"), "utf8");
   for (const m of Object.values(NAV.MODULES)) assert.match(sprite, new RegExp('id="' + m.icon + '"'), m.icon);
 });

@@ -99,3 +99,23 @@ test('Jedes Stylesheet und Skript unter web/ hat auf jeder Seite einen Versionss
     for(const m of html.matchAll(/(?:src|href)="((?:\.\.\/|\.\/)*web\/[^"]+\.(?:css|js))(\?v=[0-9a-f]{16})?"/g))assert.ok(m[2],`${page}: ${m[1]} ohne Versionsstempel (Liste stamp in landing/scripts/build.mjs)`);
   }
 });
+test('Cookie-Einstellungen: was Datenschutz Abschnitt 8 zusagt, stimmt auf jeder gebauten Seite (LR-4)',async()=>{
+  // Abschnitt 8: Widerruf im Fuß jeder Seite mit Cookie-Hinweis, als Link am Ende von Datenschutz und Impressum; Seiten ohne
+  // Cookie-Hinweis laden Google Analytics nicht (Analytics lädt nur web/consent.js, das auch den Hinweis zeigt).
+  const {build}=await import('../scripts/build.mjs');const {readdir}=await import('node:fs/promises');
+  const output=resolve(root,'tests/output/cookie-link');await build({output,gaId:'G-TEST1234'});
+  const seiten=[];const lauf=async dir=>{for(const e of await readdir(dir,{withFileTypes:true})){const p=resolve(dir,e.name);if(e.isDirectory())await lauf(p);else if(e.name.endsWith('.html'))seiten.push(p);}};await lauf(output);
+  let mit=0;
+  for(const p of seiten){
+    const html=await readFile(p,'utf8'),name=p.slice(output.length+1);
+    if(/web\/consent\.js/.test(html)){mit++;assert.match(html,/data-consent-open/,`${name}: Cookie-Hinweis ohne „Cookie-Einstellungen“ im Fuß`);}
+    else assert.doesNotMatch(html.replace(/<meta http-equiv="Content-Security-Policy"[^>]*>/,''),/googletagmanager|google-analytics|gtag\(/,`${name}: Analytics ohne Cookie-Hinweis`);
+  }
+  assert.ok(mit>20);
+  for(const [seite,ziel] of [['impressum/index.html','../#cookie-einstellungen'],['datenschutz/index.html','../#cookie-einstellungen'],['policies/legal-notice/index.html','../../#cookie-einstellungen'],['policies/privacy-policy/index.html','../../#cookie-einstellungen']])
+    assert.ok((await readFile(resolve(output,seite),'utf8')).includes(`<a href="${ziel}">Cookie-Einstellungen</a>`),`${seite}: Link „Cookie-Einstellungen“ fehlt`);
+  assert.match(await readFile(resolve(output,'index.html'),'utf8'),/data-consent-open/);
+  assert.match(await readFile(resolve(output,'web/consent.js'),'utf8'),/location\.hash === "#cookie-einstellungen"/);
+  for(const seite of ['datenschutz/index.html','../legal-drafts/newsletter-public-2026-10-16.html'])assert.match(await readFile(resolve(root,seite.startsWith('..')?seite.slice(3):seite),'utf8'),/vu-reel-karten-v1/);
+  assert.match(await readFile(resolve(root,'web/reel/reel.js'),'utf8'),/CARDS_KEY = "vu-reel-karten-v1"/);
+});

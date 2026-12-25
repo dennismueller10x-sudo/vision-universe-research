@@ -27,8 +27,9 @@ test('Seitenhüllen: jede ausgelieferte Aktienseite entspricht der Vorlage des E
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 });
 
-test('Seitenhüllen: alle tragen das dunkle Standard-Theme (data-theme per Skript, Vorgabe dark)', () => {
-  const hell = fs.readdirSync(STOCK, { withFileTypes: true }).filter((e) => e.isDirectory())
-    .filter((e) => /var w="light"/.test(fs.readFileSync(path.join(STOCK, e.name, 'index.html'), 'utf8'))).map((e) => e.name);
-  assert.deepEqual(hell.slice(0, 20), [], hell.length + ' Hüllen mit hellem Standard-Theme');
+test('Seitenhüllen: alle tragen das helle Standard-Theme (Owner 25.12.2026; data-theme per Skript, Vorgabe light, gespeicherte Wahl gilt)', () => {
+  const ok = 'var w="light";try{var v=localStorage.getItem("vu-discover-theme-v1");if(v==="dark"||v==="light")w=v;}';
+  const dunkel = fs.readdirSync(STOCK, { withFileTypes: true }).filter((e) => e.isDirectory())
+    .filter((e) => !fs.readFileSync(path.join(STOCK, e.name, 'index.html'), 'utf8').includes(ok)).map((e) => e.name);
+  assert.deepEqual(dunkel.slice(0, 20), [], dunkel.length + ' Hüllen ohne hellen Standard (oder ohne gespeicherte Wahl)');
 });

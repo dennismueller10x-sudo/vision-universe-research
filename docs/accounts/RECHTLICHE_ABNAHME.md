@@ -8,7 +8,7 @@ ist Fassung 4 aus #1449, ergänzt um die Owner-Angaben vom 06.11. (USt-IdNr., Ko
 Datenschutzbeauftragter). Die früheren **[[PRÜFEN: …]]**-Marken stehen nicht mehr im Text; jede Frage steht unverändert in
 [../legal/ANWALTSMAPPE.md](../legal/ANWALTSMAPPE.md), Abschnitt „Offen nach Freischaltung 06.11.“. **Die Anwaltsprüfung ist
 offen.** Die Freischaltung öffnet keine Zahlungen: Der Checkout bleibt `testers`, öffentliches Pro ist eine eigene
-Owner-Freigabe (Geld). Das Kontaktformular ist zusätzlich im Seitenfuß von research.visionuniverse.de (`legal-notices.json` → `footer`) und im Fuß der Startseite von visionuniverse.de verlinkt. **Offen:** Impressum und Datenschutz der Landingpage (`landing/impressum/`, `landing/datenschutz/`) sind durch die Designprüfung (`landing/scripts/compare-research.mjs`, eingefrorene Basis) gesperrt und nennen USt-IdNr. und Kontaktformular noch nicht; das braucht einen eigenen PR, der die Basis bewusst fortschreibt. Ersetzt die Liste in
+Owner-Freigabe (Geld). Das Kontaktformular ist zusätzlich im Seitenfuß von research.visionuniverse.de (`legal-notices.json` → `footer`) und im Fuß der Startseite von visionuniverse.de verlinkt. **Offen:** Impressum und Datenschutz der Landingpage (`landing/impressum/`, `landing/datenschutz/`) sind durch die Designprüfung (`landing/scripts/compare-research.mjs`, eingefrorene Basis) gesperrt und nennen USt-IdNr. und Kontaktformular noch nicht; das braucht einen eigenen PR, der die Basis bewusst fortschreibt (erledigt: USt-IdNr. und Kontaktformular stehen seit LR-1 dort). **Änderungsweg Landingpage:** Jede Änderung an `landing/impressum/`, `landing/datenschutz/` und den beiden ausgelieferten Fassungen unter `landing/legal-drafts/newsletter-*.html` braucht eine neue Revision in `landing/review/legal-revisions.json` (Owner-Freigabe im Feld `approval`, SHA-256 je Datei); zuletzt LR-3 vom 25.12.2026 (Tatsachenkorrekturen: Speicher-Eintrag `vu-theme-v1` für Hell/Dunkel, Links, Aktienreports online und als PDF, Stand-Datum). Danach LR-4 vom 25.12.2026 (Gesamtprüfung aller Rechtstexte): Datenschutz Abschnitt 8 nennt, wo „Cookie-Einstellungen“ tatsächlich steht (Fuß der Seiten mit Cookie-Hinweis; neuer Link im Fuß von Datenschutz und Impressum, der die Auswahl auf der Startseite öffnet), Abschnitt 10 nennt den Eintrag `vu-reel-karten-v1` des Reel-Players; die Lesefassungen `landing/legal-drafts/newsletter-*.txt` sind wieder wortgleich mit der ausgelieferten Fassung. LR-4 enthält außerdem (Owner-Vorgabe vom selben Tag: so knapp wie möglich, nur in den Rechtstexten) im Impressum einen Satz zur KI-Unterstützung und die Erklärung zur Verbraucherschlichtung wortgleich mit dem Konto-Impressum. Die Texte unter `konto.visionuniverse.de/rechtliches/` tragen seit 25.12.2026 die Fassung `vu-recht-2026-12-25-1` (siehe unten). Ersetzt die Liste in
 [RECHTLICHE_PRUEFUNG_CHECKOUT.md](../archiv/accounts/RECHTLICHE_PRUEFUNG_CHECKOUT.md).
 
 ## Einordnung der offenen Punkte (Stand 02.11.2026)
@@ -134,3 +134,29 @@ Kontrolle: `GET /v1/health` → `checkout: "public"`, `legalApproved: true`; `/p
 Zurück: `VU_CHECKOUT_ACCESS = "testers"` (eigener PR, rollt ohne Freigabe aus) – bestehende Abos laufen bei Stripe weiter.
 Bestehende Free-Konten werden nie automatisch kostenpflichtig: ein Abo entsteht nur durch einen eigenen Checkout mit
 Bestätigung und Zahlung.
+
+## Fassung `vu-recht-2026-12-25-1` der Konto-Texte (Gesamtprüfung 25.12.2026)
+
+Owner-Auftrag 25.12.2026: Rechtstexte an den Stand des Produkts anpassen, so knapp wie möglich, keine Hinweise in
+Produktoberflächen, Reels oder Artikeln, Lieferanten nicht einzeln aufzählen. Geändert ist nur Text und Versionsnummer
+(`go-live-config.mjs --legal-version=vu-recht-2026-12-25-1 --tax=automatic --checkout=testers`); Checkout bleibt `testers`,
+Steuer `automatic`, kein weiterer Schalter.
+
+| Text | Änderung | Beleg |
+|---|---|---|
+| Datenschutz 2 | „… was Konto, Vertrag, Sicherheit und die von dir genutzten Funktionen erfordern …“ | KI-Frage, Suchen, Kursschwellen |
+| Datenschutz 3 | Cloudflare auch für „unsere Datendienste“; neuer Satz zur Vision Universe KI: Fragetext an einen KI-Dienstleister in den USA, Speicherung ohne Konto und ohne IP-Adresse (Rechtsgrundlage wie beim Kontaktformular formuliert) | `workers/vu-daten`, `workers/vu-ask` (Protokoll speichert nur Frage, Status, Ergebnis) |
+| Datenschutz 4 | „deine gespeicherten Suchen und Kursschwellen“ | `src/searches.mjs`, `src/alerts.mjs` |
+| Datenschutz 6, Newsletter | Brevo als „Brevo GmbH, Deutschland“ wie in der vom Owner abgenommenen www-Fassung (dort: Standardbedingungen für Kunden in Deutschland); das Repository belegt keinen anderen Vertragspartner | `landing/datenschutz/` Abschnitt 7 |
+| Newsletter | „Öffnungen und Klicks messen wir ohne gesonderte Einwilligung nicht personenbezogen.“ (vorher „ausgeschaltet“) | `contactPixelTrackingConsent: false` in `src/brevo.mjs` und `landing/server/newsletter.mjs`; Brevo zählt anonym in Summen (`landing/NEWSLETTER.md`) |
+| Datenschutz 10 | KI-Dienstleister in der Liste der US-Dienstleister | wie oben |
+| Risikohinweise 3 | „Texte, Bilder und Stimmen in unseren Inhalten entstehen teilweise mit KI-Unterstützung und werden redaktionell verantwortet.“ | Owner-Entscheidung 10.11.2026 (kein Hinweis am Artikel), `docs/publishing/HANDBUCH.md` |
+
+**Was die neue Fassung auslöst:** Neue Registrierungen speichern `terms_version = vu-recht-2026-12-25-1`
+(`src/auth.mjs`), die Vertragsbestätigung nennt sie (`src/mail.mjs`), die öffentlichen Seiten zeigen den neuen Text.
+Bestehende Konten müssen nicht neu zustimmen; eine solche Abfrage gibt es im Code nicht. Registrierung, Checkout
+(`testers`) und Steuer ändern sich nicht. Nach dem Merge rollt „Konten — Produktion automatisch“ aus; Kontrolle
+`GET /v1/health` → `legalApproved: true`.
+
+**Nicht aufgenommen:** App-Mitteilungen (Geräte-Token, Versand über Google/Apple): nur in der App für iOS/Android erreichbar,
+die noch nicht in den Stores ist; vor dem App-Start ergänzen (N11). ManyChat: nicht im Einsatz (Owner 25.12.2026).

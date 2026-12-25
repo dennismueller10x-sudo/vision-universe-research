@@ -570,32 +570,30 @@
      schaltet sie; sonst setzt der Kopf <html data-theme> selbst und meldet
      den Wechsel mit dem Ereignis vu-theme-change.
 
-     DUNKEL IST DER STANDARD (Owner 15.11.2026, App-Konzept 2). Die Regel steht an EINER Stelle, themeWanted():
-       - gespeicherte Wahl "light" oder "dark": gilt.
-       - nichts gespeichert (erster Besuch, kein Speicher): dunkel; die Wahl wird gespeichert, damit das Inline-Skript
-         jeder weiteren Seite sie vor dem ersten Zeichnen liest.
+     HELL IST DER STANDARD (Owner 25.12.2026: „Die App bitte auch standardmäßig auf hell umstellen“; vorher dunkel seit
+     15.11.2026). Die Regel steht an EINER Stelle, themeWanted():
+       - gespeicherte Wahl "dark" (Schalter im Menue): gilt. Gespeichertes "light" ebenso.
+       - nichts gespeichert (erster Besuch, kein Speicher): hell, unabhaengig vom Geraeteschema. Gespeichert wird nichts:
+         ein Eintrag belegt kuenftig eine Wahl; die Inline-Skripte der Seiten starten ohne Eintrag ebenfalls hell.
        - „Wie Gerät“ (Konto → Einstellungen, VUTheme.set('system')): Merker THEME_SYSTEM; das Schema folgt dem Geraet,
          der Schluessel traegt weiter "light"/"dark" (so lesen ihn alle Inline-Skripte und die Discover-Engine).
-       - Einmalige Umstellung (Merker THEME_DEFAULT): Bis 15.11.2026 hielt die erste besuchte Welt ihr Schema fest (VU3),
-         auch ohne Wahl; ein gespeichertes "light" belegt deshalb keine Wahl. Beim ersten Laden nach der Umstellung gilt
-         einmal dunkel; wer danach Hell waehlt, behaelt Hell. Automatisierte Pruefungen (navigator.webdriver) setzen das
-         Schema vor dem Laden selbst und bleiben davon ausgenommen.
-     Kein heller Blitz: dieses Skript steht auf jeder Seite synchron am Anfang von <body> und stellt um, bevor Inhalt
-     gezeichnet ist; die Inline-Skripte der Seiten starten ebenfalls dunkel. */
+       - Einmalige Umstellung (Merker THEME_DEFAULT, jetzt v3): Vom 15.11. bis 25.12.2026 schrieb der Rahmen beim ersten
+         Besuch "dark" in den Speicher, auch ohne Wahl; ein gespeichertes "dark" belegt deshalb keine Wahl. Beim ersten
+         Laden nach der Umstellung wird der Eintrag einmal entfernt (hell); wer danach Dunkel waehlt, behaelt Dunkel.
+         Automatisierte Pruefungen (navigator.webdriver) setzen das Schema vor dem Laden selbst und bleiben ausgenommen.
+     Kein dunkler Blitz: dieses Skript steht auf jeder Seite synchron am Anfang von <body> und stellt um, bevor Inhalt
+     gezeichnet ist; die Inline-Skripte der Seiten starten ebenfalls hell. */
   const THEME_KEY = 'vu-discover-theme-v1';
-  const THEME_SYSTEM = 'vu-theme-system-v1', THEME_DEFAULT = 'vu-theme-default-v2';
+  const THEME_SYSTEM = 'vu-theme-system-v1', THEME_DEFAULT = 'vu-theme-default-v3';
   const BAR = {light: '#ffffff', dark: '#08080a'};
   /* Reine Regel (Tests): store = {get(k), set(k, v|null)}, device = "light"|"dark", automated = navigator.webdriver. */
   const themeWanted = (store, device, automated) => {
     if (store.get(THEME_DEFAULT) !== '1') {
       store.set(THEME_DEFAULT, '1');
-      if (!automated && store.get(THEME_SYSTEM) !== '1') store.set(THEME_KEY, 'dark');
+      if (!automated && store.get(THEME_SYSTEM) !== '1') store.set(THEME_KEY, null);
     }
     if (store.get(THEME_SYSTEM) === '1') { if (store.get(THEME_KEY) !== device) store.set(THEME_KEY, device); return device; }
-    const v = store.get(THEME_KEY);
-    if (v === 'light' || v === 'dark') return v;
-    store.set(THEME_KEY, 'dark');
-    return 'dark';
+    return store.get(THEME_KEY) === 'dark' ? 'dark' : 'light';
   };
   const themeStore = {get: k => { try { return localStorage.getItem(k); } catch (_) { return null; } },
     set: (k, v) => { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (_) { /* ohne Speicher: je Seite */ } }};
@@ -622,8 +620,8 @@
     try { const engine = window.VUDiscover && window.VUDiscover.theme; if (engine) engine.set(d); else if (d !== currentTheme()) applyTheme(d, false); } finally { themeFollows = false; }
   };
   const themed = () => typeof document !== 'undefined' && !!document.querySelector('vu-navigation[theme-switch]');
-  /* Die oeffentliche Startseite (/, /website2/) gehoert nicht zur App: sie behaelt ihren eigenen Standard und liest nur eine
-     vorhandene Wahl (ihr Inline-Skript). */
+  /* Die oeffentliche Startseite (/, /website2/) gehoert nicht zur App: sie liest nur eine vorhandene Wahl (ihr Inline-Skript,
+     ohne Wahl ebenfalls hell) und nimmt an der einmaligen Umstellung nicht teil. */
   const publicPage = () => { const p = location.pathname; return p === '/' || p === '/index.html' || p.startsWith('/website2/'); };
   if (typeof window !== 'undefined' && themed() && !publicPage()) {
     const want = themeWanted(themeStore, deviceTheme(), !!navigator.webdriver);
@@ -638,7 +636,7 @@
     window.VUTheme = {key: THEME_KEY, mode: currentTheme,
       /* choice(): "system", solange „Wie Gerät“ gilt, sonst das gezeichnete Schema. */
       choice: () => themeStore.get(THEME_SYSTEM) === '1' ? 'system' : currentTheme(),
-      set: m => { if (m === 'system') { themeStore.set(THEME_SYSTEM, '1'); followDevice(); } else applyTheme(m === 'light' ? 'light' : 'dark', true); },
+      set: m => { if (m === 'system') { themeStore.set(THEME_SYSTEM, '1'); followDevice(); } else applyTheme(m === 'dark' ? 'dark' : 'light', true); },
       toggle: () => applyTheme(currentTheme() === 'dark' ? 'light' : 'dark', true)};
     /* Eine Wahl in Discover (eigene Einstellungen, VUDiscover.theme.set) beendet „Wie Gerät“. */
     document.addEventListener('vu-theme-change', () => { if (!themeFollows && themeStore.get(THEME_SYSTEM) === '1' && currentTheme() !== deviceTheme()) themeStore.set(THEME_SYSTEM, null); });
@@ -646,7 +644,7 @@
     // Wahl aus einem anderen Tab uebernehmen
     window.addEventListener('storage', e => {
       if (e.key !== THEME_KEY || !themed()) return;
-      const mode = e.newValue === 'light' ? 'light' : 'dark';
+      const mode = e.newValue === 'dark' ? 'dark' : 'light';
       if (mode !== currentTheme()) applyTheme(mode, false);
     });
   }
