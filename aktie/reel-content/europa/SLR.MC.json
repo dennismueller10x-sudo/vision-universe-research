@@ -1,0 +1,69 @@
+{
+ "schema": "vu-reel-content-1",
+ "ticker": "SLR.MC",
+ "securityId": "ref_SLR_MC_XMAD",
+ "stand": "2026-12-25",
+ "datenstand": "2025-12-31",
+ "hook": "Mehr als ein Drittel des Umsatzes 2025 kam nicht aus Strom, sondern aus *Infrastruktur*.",
+ "satz": "Solaria aus Spanien betreibt Solarparks mit ersten Großbatterien und vermarktet Flächen und Netzanschlüsse an Betreiber von Rechenzentren.",
+ "karte": "Solarstrom und Rechenzentren",
+ "bausteine": [
+  {"icon": "bolt", "name": "Solarstrom"},
+  {"icon": "chip", "name": "Rechenzentren"},
+  {"icon": "pin", "name": "Flächen"}
+ ],
+ "segmente": {
+  "gj": 2025,
+  "einheit": "Mio. €",
+  "items": [
+   {"name": "Stromverkauf", "icon": "bolt", "umsatz": 123.3, "text": "Erlöse aus Strom: 123,3 Mio. € 2025, 9 % weniger als im Vorjahr."},
+   {"name": "Infrastruktur", "icon": "chip", "umsatz": 74.1, "text": "Leistungen rund um Infrastruktur, etwa für Rechenzentren: 74,1 Mio. €, plus 76 %."}
+  ]
+ },
+ "geschaeft": {
+  "schritte": [
+   {"icon": "building", "titel": "Wer zahlt", "text": "Stromabnehmer mit und ohne Langfristvertrag sowie Betreiber von Rechenzentren."},
+   {"icon": "bolt", "titel": "Wofür", "text": "Solarstrom aus eigenen Parks und Flächen mit Netzanschluss für Rechenzentren."},
+   {"icon": "loop", "titel": "Wie das Geld fließt", "text": "Strom laufend nach Menge und Preis; Infrastruktur bisher oft als einzelne Meilenstein-Zahlungen."}
+  ],
+  "beleg": [0, 1, 2]
+ },
+ "burggraben": {
+  "fall": "nische",
+  "arten": ["lizenz"],
+  "satz": "Strom ist austauschbar, Genehmigungen und Netzanschlüsse sind knapp: Ende September 2026 liefen 3,25 GW Parks und Batterien von Solaria.",
+  "beleg": [0, 2]
+ },
+ "zuletzt": [
+  {"datum": "2026-11-19", "art": "ergebnis", "text": "Neun Monate 2026: Nettoumsatz 260 Mio. € statt 130 Mio. €, Gewinn 178 Mio. €; dazu neue Pläne für Batterien und Rechenzentren.", "beleg": [2]},
+  {"datum": "2026-10-14", "art": "sonstiges", "text": "Abkommen mit der Regierung von Uruguay über einen Rechenzentrums-Campus mit bis zu 500 MW, geplant von 2028 bis 2032.", "beleg": [2]},
+  {"datum": "2026-09-24", "art": "ergebnis", "text": "Halbjahr 2026: Gewinn 124,9 Mio. €, plus 52 %; die Stromerzeugung stieg um 51 %.", "beleg": [1]}
+ ],
+ "schaetzfrage": {
+  "frage": "Wie viel Prozent vom Nettoumsatz 2025 brachte bei Solaria das Geschäft mit Infrastruktur?",
+  "antwort": 38,
+  "einheit": "%",
+  "text": "74,1 von 197,4 Mio. € kamen aus Infrastruktur-Leistungen, der Rest aus Strom."
+ },
+ "staerken": [
+  {"icon": "up", "titel": "Viele neue Anlagen", "kurz": "Erzeugung plus 56 % in neun Monaten.", "text": "In den ersten neun Monaten 2026 erzeugte Solaria 3.143 GWh Strom, 56 % mehr als ein Jahr zuvor."},
+  {"icon": "gear", "titel": "Schlanke Organisation", "kurz": "148 Beschäftigte.", "text": "In den ersten neun Monaten 2026 standen 299 Mio. € EBITDA Kosten von 24,1 Mio. € gegenüber; das Unternehmen hatte 148 Beschäftigte."},
+  {"icon": "chip", "titel": "Zweites Standbein", "kurz": "Netzanschlüsse für Rechenzentren.", "text": "Mit Infrastruktur für Rechenzentren erlöste Solaria in den ersten neun Monaten 2026 rund 115 Mio. € (Vorjahr 34 Mio. €)."}
+ ],
+ "risiken": [
+  {"icon": "pct", "titel": "Schwankende Strompreise", "kurz": "Halbjahr 2026: minus 22 %.", "text": "Der erzielte Durchschnittspreis fiel im 1. Halbjahr 2026 von 50 auf 39 € je MWh; rund 35 % des Stroms waren ohne festen Preis."},
+  {"icon": "dollar", "titel": "Hohe Schulden", "kurz": "4,2-faches EBITDA.", "text": "Ende September 2026 lag die Nettofinanzschuld ohne Leasing bei 1.219 Mio. €; einschließlich Leasing war sie 4,2-mal so hoch wie das EBITDA der letzten zwölf Monate."},
+  {"icon": "cal", "titel": "Ausbau hinter Plan", "kurz": "3,6 statt 4,3 GW für Ende 2026.", "text": "Geplant waren 4,3 GW Leistung bis Ende 2026; im September 2026 erwartete Solaria nur noch rund 3,6 GW."}
+ ],
+ "quiz": {
+  "frage": "Wie entwickelte sich Solarias Stromerzeugung im Jahr 2025?",
+  "optionen": ["Plus 40 %", "Minus 4 %", "Unverändert"],
+  "richtig": 1,
+  "text": "2.434 GWh statt 2.543 GWh, vor allem wegen weniger Sonne und niedrigerer Preise."
+ },
+ "belege": [
+  {"titel": "Solaria: FY 2025 Results Presentation (26.02.2026)", "url": "https://solariaenergia.com/wp-content/uploads/2025-FY-Results-ppt-26-02.pdf", "abgerufen": "2026-12-25"},
+  {"titel": "Solaria: H1 2026 Results Presentation (24.09.2026)", "url": "https://solariaenergia.com/wp-content/uploads/H1-2026-Presentation.pdf", "abgerufen": "2026-12-25"},
+  {"titel": "Solaria: 9M 2026 Results und Capital Markets Day (19.11.2026)", "url": "https://solariaenergia.com/assets/4255f6373c23dab1d9990c7a9a7d4c52b9098af185893806a6b787e531cc89b4/Solaria-Capital-Markets-Day-Noviembre-2026.pdf", "abgerufen": "2026-12-25"}
+ ]
+}
