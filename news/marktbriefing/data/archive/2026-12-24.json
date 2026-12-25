@@ -3,7 +3,7 @@
  "method": "market-briefing-1.0.0",
  "kind": "CLOSE",
  "session": "2026-12-24",
- "generatedAt": "2026-12-25T02:21:50.914Z",
+ "generatedAt": "2026-12-25T05:21:42.131Z",
  "fresh": {
   "ok": true,
   "session": "2026-12-24",
@@ -14,8 +14,8 @@
    "id": "overview",
    "type": "MARKET",
    "kicker": "Wall Street am Donnerstag",
-   "title": "Wall Street kaum verändert",
-   "sub": null,
+   "title": "Die Weihnachtsrally ist da",
+   "sub": "Der S&P 500 stieg am verkürzten Handelstag um 0,8 % und schloss so hoch wie seit Mitte November nicht mehr. In sieben Handelstagen hat er 7,8 % gewonnen. Die Angst, die den Markt im Dezember drückte, ist schnell gewichen.",
    "stats": [
     {
      "label": "Nasdaq 100",
@@ -605,6 +605,43 @@
    "source": "Indizes über ETF-Proxies (QQQ, SPY) · Tagesverlauf in 5-Minuten-Schritten, verzögert"
   },
   {
+   "id": "third-1",
+   "type": "THIRD",
+   "kicker": "Erholung",
+   "title": "+7,8 % in sieben Tagen",
+   "sub": "Nach einer Korrektur von 12 % bildete der S&P 500 am 20. November und am 15. Dezember zweimal einen Boden. Seitdem ist er um 7,8 % gestiegen und hat mehr als die Hälfte des Verlusts zurückgeholt. Er liegt jetzt über dem Zwischenhoch vom 2. Dezember. Für Anleger heißt das: Charttechnisch ist der Abwärtstrend gebrochen, die Bestätigung kommt erst, wenn die Gewinne nach den Feiertagen halten.",
+   "columns": null,
+   "bars": null,
+   "quote": null,
+   "stats": [
+    {
+     "label": "S&P 500 in 7 Handelstagen",
+     "value": 7.8,
+     "unit": "%",
+     "sub": "seit dem Tief am 15.12."
+    },
+    {
+     "label": "Korrektur davor",
+     "value": -12,
+     "unit": "%",
+     "sub": "Doppelboden 20.11. und 15.12."
+    },
+    {
+     "label": "S&P 500 am 24.12.",
+     "value": 0.79,
+     "unit": "%",
+     "sub": "verkürzter Handelstag"
+    }
+   ],
+   "line": null,
+   "compare": null,
+   "speaker": null,
+   "lead": true,
+   "source": "X · @biancoresearch, bestätigt über @MikeZaccardi und eigene Kursdaten · 24.12.2026",
+   "url": "https://x.com/biancoresearch/status/2136189028860940567",
+   "publisher": "X"
+  },
+  {
    "id": "indices",
    "type": "MARKET",
    "kicker": "Indizes",
@@ -706,69 +743,22 @@
    "source": "Tagesschlüsse · Hoch = höchster Schluss in 12 Monaten"
   },
   {
-   "id": "valuation",
-   "type": "OWN",
-   "kicker": "Bewertung",
-   "title": "NVDA: KGV seit dem Kurshoch um 41 % gesunken",
-   "sub": "Kurs geteilt durch den Gewinn je Aktie der letzten vier gemeldeten Quartale. Am jeweiligen 12-Monats-Hoch und am 24.12. (NVDA: Hoch vor 11 Wochen).",
-   "columns": {
-    "legend": [
-     "am Kurshoch",
-     "24.12.2026"
-    ],
-    "rows": [
-     {
-      "label": "NVDA",
-      "values": [
-       25.7,
-       15.2
-      ]
-     },
-     {
-      "label": "GOOGL",
-      "values": [
-       21,
-       15.3
-      ]
-     },
-     {
-      "label": "AVGO",
-      "values": [
-       51.7,
-       42.8
-      ]
-     },
-     {
-      "label": "MSFT",
-      "values": [
-       29,
-       24.4
-      ]
-     },
-     {
-      "label": "META",
-      "values": [
-       26.5,
-       25.1
-      ]
-     },
-     {
-      "label": "AAPL",
-      "values": [
-       40,
-       38.5
-      ]
-     },
-     {
-      "label": "AMZN",
-      "values": [
-       23,
-       22.2
-      ]
-     }
-    ]
-   },
-   "source": "SEC EDGAR (Gewinn je Aktie, verwässert) · eigene Rechnung"
+   "id": "third-2",
+   "type": "THIRD",
+   "kicker": "Stimme",
+   "title": "„Der größte Volatilitätseinbruch der Geschichte“",
+   "sub": "Charlie Bilello, Stratege bei Creative Planning, sieht im Absturz des Angstbarometers VIX ein gutes Zeichen für das kommende Jahr. Der VIX misst, wie stark Anleger Kursschwankungen erwarten. Fällt er so schnell, kehren Käufer zurück, die zuvor abgesichert oder ausgestiegen waren. Eine Garantie ist die Statistik nicht, sie beruht auf 23 Fällen.",
+   "columns": null,
+   "bars": null,
+   "quote": "Der Rückgang des VIX um 59 % in den letzten fünf Wochen ist der größte Volatilitätseinbruch der Geschichte. In allen 23 vergleichbaren Fällen stieg der S&P 500 im folgenden Jahr, im Schnitt um 23 %.",
+   "stats": null,
+   "line": null,
+   "compare": null,
+   "speaker": "Charlie Bilello (übersetzt)",
+   "lead": false,
+   "source": "X · @charliebilello · 24.12.2026",
+   "url": "https://x.com/charliebilello/status/2136194240736637220",
+   "publisher": "X"
   },
   {
    "id": "breadth",
@@ -959,6 +949,24 @@
    "source": "Vision Universe Marktbreite · US-Aktienuniversum · Tagesschluss"
   },
   {
+   "id": "third-3",
+   "type": "THIRD",
+   "kicker": "Tradition",
+   "title": "Sieben Jahre in Folge: Plus vor Weihnachten",
+   "sub": "Der S&P 500 schloss auch in diesem Jahr am letzten Handelstag vor Weihnachten im Plus. Laut Bespoke ist das das siebte Jahr in Folge, so eine Serie gab es zuletzt bis 1982. Der Zeitraum von den letzten fünf Handelstagen des Jahres bis zu den ersten zwei des neuen Jahres heißt an der Börse Weihnachtsrally. Laut LPL Financial brachte er dem S&P 500 im Schnitt 1,3 %, eine normale Woche nur 0,2 %.",
+   "columns": null,
+   "bars": null,
+   "quote": null,
+   "stats": null,
+   "line": null,
+   "compare": null,
+   "speaker": null,
+   "lead": false,
+   "source": "X · @bespokeinvest, bestätigt über eigene Kursdaten · 24.12.2026",
+   "url": "https://x.com/bespokeinvest/status/2136107933326778860",
+   "publisher": "X"
+  },
+  {
    "id": "rates",
    "type": "MARKET",
    "kicker": "Zinsen und Sachwerte",
@@ -1008,7 +1016,7 @@
      },
      {
       "label": "Bitcoin",
-      "value": 4.63,
+      "value": 4.64,
       "sub": "Woche +4,5 %"
      }
     ]
@@ -1070,6 +1078,24 @@
    "source": "Liquide US-Aktien (≥ 20 Mio. USD Umsatz, ≥ 5 USD) · Tagesschluss"
   },
   {
+   "id": "third-4",
+   "type": "THIRD",
+   "kicker": "Inflation",
+   "title": "Goldman: KI treibt die Inflation – teils nur scheinbar",
+   "sub": "Die Kerninflation PCE, die die US-Notenbank am stärksten beachtet, liegt höher, als ihr lieb ist. Goldman Sachs schätzt, dass KI-bedingte Preise sie um knapp 0,5 Prozentpunkte erhöhen. Davon seien 0,3 Punkte echt und 0,2 Punkte ein Messfehler. Für Anleger zählt: Wenn die Notenbank das ähnlich sieht, muss sie weniger hart reagieren.",
+   "columns": null,
+   "bars": null,
+   "quote": "Wir schätzen, dass KI-bedingter Preisdruck die Kerninflation PCE im Jahresvergleich um knapp 0,5 Prozentpunkte erhöht. Davon sind 0,3 Punkte echt, 0,2 Punkte sind ein Messfehler.",
+   "stats": null,
+   "line": null,
+   "compare": null,
+   "speaker": "Goldman Sachs (übersetzt)",
+   "lead": false,
+   "source": "X · @MikeZaccardi, Notiz von Goldman Sachs · 24.12.2026",
+   "url": "https://x.com/MikeZaccardi/status/2136078437743726761",
+   "publisher": "X"
+  },
+  {
    "id": "picture",
    "type": "OWN",
    "kicker": "Unser Marktbild",
@@ -1118,9 +1144,72 @@
    ],
    "note": "Das Marktbild beschreibt den beobachteten Zustand aus festen Regeln. Es ist keine Prognose und keine Anlageberatung.",
    "source": "Vision Universe Market Pulse · Tagesschluss"
+  },
+  {
+   "id": "agenda",
+   "type": "AGENDA",
+   "kicker": "Ausblick",
+   "title": "Die nächsten Tage",
+   "sub": null,
+   "agenda": {
+    "days": [
+     {
+      "date": "2026-12-25",
+      "weekday": "Freitag",
+      "items": [
+       {
+        "kind": "markt",
+        "kindLabel": "Börsenkalender",
+        "label": "US-Börsen geschlossen (Weihnachten)",
+        "time": null,
+        "sub": null,
+        "source": "NYSE",
+        "url": "https://www.nyse.com/markets/hours-calendars"
+       }
+      ]
+     },
+     {
+      "date": "2026-12-28",
+      "weekday": "Montag",
+      "items": [
+       {
+        "kind": "markt",
+        "kindLabel": "Börsenkalender",
+        "label": "US-Börsen öffnen wieder regulär",
+        "time": null,
+        "sub": null,
+        "source": "NYSE",
+        "url": "https://www.nyse.com/markets/hours-calendars"
+       }
+      ]
+     }
+    ],
+    "counts": {
+     "markt": 2
+    }
+   },
+   "source": "Termine laut NYSE",
+   "sources": [
+    {
+     "label": "US-Börsen geschlossen (Weihnachten)",
+     "source": "NYSE",
+     "url": "https://www.nyse.com/markets/hours-calendars"
+    },
+    {
+     "label": "US-Börsen öffnen wieder regulär",
+     "source": "NYSE",
+     "url": "https://www.nyse.com/markets/hours-calendars"
+    }
+   ]
   }
  ],
- "dropped": [],
+ "dropped": [
+  {
+   "id": "valuation",
+   "title": "NVDA: KGV seit dem Kurshoch um 41 % gesunken",
+   "reason": "Redaktion: heute nicht im Heft"
+  }
+ ],
  "notes": {
   "forecast": "Beschreibung des beobachteten Zustands, keine Prognose, keine Anlageberatung.",
   "indices": "Indizes über ETF-Proxies; echte Indexstände sind eine Datenlücke (CAPABILITY_GAP)."
@@ -1136,12 +1225,13 @@
  },
  "counts": {
   "MARKET": 5,
-  "OWN": 3,
-  "THIRD": 0,
-  "AGENDA": 0
+  "OWN": 2,
+  "THIRD": 4,
+  "AGENDA": 1
  },
  "summary": [
   "Am Donnerstag, 24. Dezember 2026 gewannen der Nasdaq 100 0,5 %, der S&P 500 0,8 % und der Dow Jones 0,9 %.",
+  "+7,8 % in sieben Tagen (X).",
   "Größte Bewegung unter den Schwergewichten: MSFT +1,4 %.",
   "29 % von 5.021 US-Aktien schlossen im Minus; 4 neuen 52-Wochen-Tiefs standen 9 Hochs gegenüber.",
   "Die Rendite zehnjähriger US-Staatsanleihen stieg um 1 Basispunkte auf 5,04 %."
