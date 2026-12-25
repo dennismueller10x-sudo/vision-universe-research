@@ -195,9 +195,9 @@ export function regions(state) {
   return {
     "index.html": { pubs: pubs("./"), tv: tv("./") },
     "magazin/index.html": { page: preview("../", { kicker: `Aktienmagazin · Nr. ${heft.nr} · KW ${heft.kw}`, h1: "Das <mark>Aktienmagazin.</mark>",
-      lead: `Das Heft zur Börse: was los war, einfach erklärt. ${heft.seiten} Seiten zum Durchblättern.`,
-      about: "Das Aktienmagazin ist unser Wochenheft. Es fasst die Börsenwoche zusammen und erklärt die wichtigsten Aktien in einfachen Sätzen, mit Bildern und Charts.",
-      what: ["Das Titelthema der Woche, ausführlich erklärt", "Aktien, die besonders stark gestiegen oder gefallen sind", "Was die großen Anleger gekauft und verkauft haben", "Chart der Woche, Termine und Quick-Check"],
+      lead: `Was an der Börse los war, einfach erklärt. ${heft.seiten} Seiten zum Durchblättern.`,
+      about: "Das Aktienmagazin ist unser Heft zur Börse. Es fasst zusammen, was an der Börse los war, und erklärt die wichtigsten Aktien in einfachen Sätzen, mit Bildern und Charts.",
+      what: ["Das Titelthema, ausführlich erklärt", "Aktien, die besonders stark gestiegen oder gefallen sind", "Was die großen Anleger gekauft und verkauft haben", "Chart der Woche, Termine und Quick-Check"],
       titel: heft.titel, unterzeile: heft.unterzeile, cover: heft.cover, coverAlt: "das ganze Heft", pages: heft.preview, inhalt: heft.inhalt }) },
     ...(report ? { "report/index.html": { page: preview("../", { kicker: `${report.art} · Nr. ${report.nr}${report.seiten ? ` · ${report.seiten} Seiten` : ""}`, h1: "Der <mark>Aktienreport.</mark>",
       lead: `Eine Aktie, ganz genau: ${report.seiten || "Viele"} Seiten über eine Firma, ihr Geschäft und ihre Zahlen.`,

@@ -24,27 +24,36 @@ function fakeDocument() {
   };
 }
 
-/* Owner 15.11.2026 (App-Konzept 2): Dunkel ist der Standard, Hell bleibt waehlbar. */
-test("TH-1 Standard ist Dunkel auch auf einem hellen Geraet", () => {
+/* Owner 25.12.2026: Hell ist der Standard, Dunkel bleibt waehlbar (vorher dunkel seit 15.11.2026). */
+test("TH-1 Standard ist Hell auch auf einem dunklen Geraet", () => {
   const doc = fakeDocument();
-  const t = T.create({ storage: fakeStorage(), matchMedia: fakeMedia(true).mm, document: doc });
-  assert.equal(t.mode(), "dark");
-  assert.equal(t.resolved(), "dark");
-  assert.equal(doc.attrs["data-theme"], "dark");
-  assert.equal(doc.attrs["data-theme-mode"], "dark");
-  assert.equal(doc.nav.theme, "dark");
+  const t = T.create({ storage: fakeStorage(), matchMedia: fakeMedia(false).mm, document: doc });
+  assert.equal(t.mode(), "light");
+  assert.equal(t.resolved(), "light");
+  assert.equal(doc.attrs["data-theme"], "light");
+  assert.equal(doc.attrs["data-theme-mode"], "light");
+  assert.equal(doc.nav.theme, "light");
 });
 
 test("TH-2 ein Wechsel des Geraetes schaltet Discover nicht um", () => {
   const doc = fakeDocument();
   const m = fakeMedia(false);
   const t = T.create({ storage: fakeStorage(), matchMedia: m.mm, document: doc });
-  assert.equal(t.resolved(), "dark");
-  assert.equal(t.mode(), "dark");
-  assert.equal(doc.attrs["data-theme"], "dark");
-  assert.equal(doc.meta.content, T.BAR.dark);
+  assert.equal(t.resolved(), "light");
+  assert.equal(t.mode(), "light");
+  assert.equal(doc.attrs["data-theme"], "light");
+  assert.equal(doc.meta.content, T.BAR.light);
   m.q.matches = true;
   m.q.listeners.forEach((fn) => fn());
+  assert.equal(doc.attrs["data-theme"], "light");
+  assert.equal(doc.meta.content, T.BAR.light);
+});
+
+test("TH-2a eine gespeicherte dunkle Wahl bleibt dunkel", () => {
+  const store = fakeStorage(); store.setItem(T.KEY, "dark");
+  const doc = fakeDocument();
+  const t = T.create({ storage: store, matchMedia: fakeMedia(true).mm, document: doc });
+  assert.equal(t.mode(), "dark");
   assert.equal(doc.attrs["data-theme"], "dark");
   assert.equal(doc.meta.content, T.BAR.dark);
 });
@@ -91,35 +100,35 @@ test("TH-5 zurueck zu Hell speichert die ausdrueckliche Wahl", () => {
 
 test("TH-6 cycle wechselt Hell und Dunkel; System und Unbekanntes werden abgelehnt", () => {
   const t = T.create({ storage: fakeStorage(), matchMedia: fakeMedia(false).mm, document: fakeDocument() });
-  assert.equal(t.cycle(), "light");
   assert.equal(t.cycle(), "dark");
+  assert.equal(t.cycle(), "light");
   assert.equal(t.set("system"), false);
   assert.equal(t.set("sepia"), false);
-  assert.equal(t.mode(), "dark");
+  assert.equal(t.mode(), "light");
 });
 
-test("TH-7 ohne Speicher und ohne Medienabfrage: dunkel, ohne Fehler", () => {
+test("TH-7 ohne Speicher und ohne Medienabfrage: hell, ohne Fehler", () => {
   const t = T.create({});
-  assert.equal(t.mode(), "dark");
-  assert.equal(t.resolved(), "dark");
-  assert.equal(t.set("light"), true);
+  assert.equal(t.mode(), "light");
   assert.equal(t.resolved(), "light");
+  assert.equal(t.set("dark"), true);
+  assert.equal(t.resolved(), "dark");
 });
 
 test("TH-8 ein kaputter Speicher kippt nichts", () => {
   const store = { getItem() { throw new Error("gesperrt"); }, setItem() { throw new Error("gesperrt"); }, removeItem() { throw new Error("gesperrt"); } };
-  const t = T.create({ storage: store, matchMedia: fakeMedia(true).mm, document: fakeDocument() });
-  assert.equal(t.mode(), "dark");
-  assert.equal(t.set("light"), true);
-  assert.equal(t.resolved(), "light");
+  const t = T.create({ storage: store, matchMedia: fakeMedia(false).mm, document: fakeDocument() });
+  assert.equal(t.mode(), "light");
+  assert.equal(t.set("dark"), true);
+  assert.equal(t.resolved(), "dark");
 });
 
 test("TH-9 Zuhoerer bekommen Modus und Ergebnis", () => {
   const t = T.create({ storage: fakeStorage(), matchMedia: fakeMedia(false).mm, document: fakeDocument() });
   const seen = [];
   t.onChange((e) => seen.push(e));
-  t.set("light");
-  assert.deepEqual(seen, [{ mode: "light", resolved: "light" }]);
+  t.set("dark");
+  assert.deepEqual(seen, [{ mode: "dark", resolved: "dark" }]);
   assert.deepEqual(T.MODES, ["light", "dark"]);
   assert.equal(T.label("light"), "Hell");
   assert.equal(T.label("dark"), "Dunkel");

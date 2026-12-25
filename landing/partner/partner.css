@@ -125,17 +125,14 @@ img,video{display:block;max-width:100%}
   .btn,.steps a{transition:none}
 }
 
-/* Hell und Dunkel (Owner 24.12.2026). Die Wahl steht in <html data-theme> (web/theme.js); ohne Wahl gilt die Einstellung des
-   Geräts. Lime ist im Hellen nur Fläche, als Schrift wird es schwarz (--lime-t). Geräte und Filme bleiben dunkel. */
+/* Hell und Dunkel (Owner 24.12.2026). Die Wahl steht in <html data-theme> (web/theme.js); ohne Wahl ist die Seite hell. Lime ist im Hellen nur Fläche, als Schrift wird es schwarz (--lime-t). Geräte und Filme bleiben dunkel. */
 :root{--lime-t:var(--lime)}
 @supports(color:light-dark(#000,#fff)){
 :root{color-scheme:light;--bg:light-dark(#fff,#08080a);--bg-soft:light-dark(#f4f4f4,#0e1013);--card:light-dark(#f4f4f4,#121519);--line:light-dark(#e3e3e3,#23282f);--ink:light-dark(#000,#f4f5f1);--ink-2:light-dark(#333,#c3c7cc);--muted:light-dark(#6e6e6e,#8b919a);--lime-t:light-dark(#000,#c8f531)}
 :root[data-theme=dark]{color-scheme:dark}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark}}
 .bar{background:light-dark(rgba(255,255,255,.82),rgba(8,8,10,.72))}
 .bar-logo img{filter:invert(1)}
 :root[data-theme=dark] .bar-logo img{filter:none}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .bar-logo img{filter:none}}
 .btn-ghost{border-color:light-dark(rgba(0,0,0,.25),rgba(255,255,255,.22))}
 .slide.glow{background:radial-gradient(circle at 78% 38%,light-dark(#eaf6c4,#24320a) 0%,light-dark(#f7f9f0,#0e1013) 38%,light-dark(#fff,#08080a) 72%)}
 .slide.end.glow{background:radial-gradient(circle at 20% 30%,light-dark(#eaf6c4,#24320a) 0%,light-dark(#f7f9f0,#0e1013) 40%,light-dark(#fff,#08080a) 72%)}
@@ -151,5 +148,4 @@ img,video{display:block;max-width:100%}
 .thsw svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .thsw .thsw-sun{display:none}
 :root[data-theme=dark] .thsw .thsw-sun{display:block}:root[data-theme=dark] .thsw .thsw-moon{display:none}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .thsw .thsw-sun{display:block}:root:not([data-theme=light]) .thsw .thsw-moon{display:none}}
 }

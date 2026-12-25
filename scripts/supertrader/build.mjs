@@ -935,7 +935,7 @@ function mapVariant(v) {
 }
 
 /* ----------------------------------------------- statische Routen */
-// Farbschema: Standard dunkel (Supertrader-Identitaet). Das Inline-Skript im
+// Farbschema: Standard hell wie die ganze App (Owner 25.12.2026). Das Inline-Skript im
 // <head> uebernimmt vor dem ersten Zeichnen die gespeicherte Wahl des
 // plattformweiten Hell/Dunkel-Schalters (localStorage "vu-discover-theme-v1"),
 // damit nichts aufblitzt; die Navigation zeigt den Schalter (theme-switch).
@@ -967,22 +967,22 @@ export const HOME_HEAD = ['<link rel="stylesheet" href="/assets/vu-ui.css?v=vu-u
 
 function pageShell({ title, description, page, depth, attrs = '', head = '', font = false }) {
   const up = '../'.repeat(depth);
-  /* App-Konzept 2 (Owner 15.11.2026): die Startseite trägt ihre Reiter im Inhalt (Prototyp #supertrader) und ist dunkel wie der Rahmen (#08080a). */
+  /* App-Konzept 2 (Owner 15.11.2026): die Startseite trägt ihre Reiter im Inhalt (Prototyp #supertrader) ; im dunklen Schema trägt sie die Farbe des Rahmens (#08080a). Ohne Wahl ist jede Seite hell (Owner 25.12.2026). */
   const home = page === 'home', bar = home ? '#08080a' : '#000000';
   return `<!DOCTYPE html>
 <html lang="de"${home ? ' data-vu-tabs="inhalt"' : ''}>
 <head>
 <meta charset="utf-8">${font ? '\n' + HOME_FONT : ''}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="${home ? bar : '#ffffff'}">
-<script>(function(){var w="dark";try{var v=localStorage.getItem("vu-discover-theme-v1");if(v==="dark"||v==="light")w=v;}catch(e){}var h=document.documentElement;h.setAttribute("data-theme",w);h.setAttribute("data-theme-mode",w);var t=document.querySelector('meta[name="theme-color"]');if(t)t.setAttribute("content",w==="dark"?"${bar}":"#ffffff");})();</script>
+<meta name="theme-color" content="#ffffff">
+<script>(function(){var w="light";try{var v=localStorage.getItem("vu-discover-theme-v1");if(v==="dark"||v==="light")w=v;}catch(e){}var h=document.documentElement;h.setAttribute("data-theme",w);h.setAttribute("data-theme-mode",w);var t=document.querySelector('meta[name="theme-color"]');if(t)t.setAttribute("content",w==="dark"?"${bar}":"#ffffff");})();</script>
 <title>${title}</title>
 <meta name="description" content="${description}">
 <link rel="stylesheet" href="/assets/site-navigation.css">
 <link rel="stylesheet" href="/supertrader/assets/supertrader.css">${head ? '\n' + head : ''}
 </head>
 <body class="st" data-page="${page}"${attrs}>
-<vu-navigation theme="dark" theme-switch no-preview></vu-navigation><script>document.querySelector("vu-navigation").setAttribute("theme",document.documentElement.getAttribute("data-theme")||"dark");</script>
+<vu-navigation theme="light" theme-switch no-preview></vu-navigation><script>document.querySelector("vu-navigation").setAttribute("theme",document.documentElement.getAttribute("data-theme")||"light");</script>
 <script src="/assets/site-navigation.js"></script>
 <a class="st-skip" href="#st-main">Zum Inhalt</a>
 <main id="st-main" class="st-main" tabindex="-1"><div class="st-boot" aria-live="polite">Supertrader lädt …</div></main>
@@ -1035,15 +1035,15 @@ export function redirectShell(to) {
 <meta name="robots" content="noindex">
 <title>Weiterleitung — Supertrader — Vision Universe®</title>
 <link rel="canonical" href="${to}">
-<meta name="theme-color" content="#08080a">
-<script>(function(){var w="dark";try{var v=localStorage.getItem("vu-discover-theme-v1");if(v==="dark"||v==="light")w=v;}catch(e){}var h=document.documentElement;h.setAttribute("data-theme",w);h.setAttribute("data-theme-mode",w);var t=document.querySelector('meta[name="theme-color"]');if(t)t.setAttribute("content",w==="dark"?"#08080a":"#ffffff");})();</script>
+<meta name="theme-color" content="#ffffff">
+<script>(function(){var w="light";try{var v=localStorage.getItem("vu-discover-theme-v1");if(v==="dark"||v==="light")w=v;}catch(e){}var h=document.documentElement;h.setAttribute("data-theme",w);h.setAttribute("data-theme-mode",w);var t=document.querySelector('meta[name="theme-color"]');if(t)t.setAttribute("content",w==="dark"?"#08080a":"#ffffff");})();</script>
 <style>:root{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}html,body{background:#fff;color:#000}:root[data-theme=dark],:root[data-theme=dark] body{background:#000;color:#fff}a{color:inherit}</style>
 <link rel="stylesheet" href="/assets/site-navigation.css">
 <script>location.replace(${JSON.stringify(to)} + location.search + location.hash);</script>
 <noscript><meta http-equiv="refresh" content="0; url=${to}"></noscript>
 </head>
 <body>
-<vu-navigation theme-switch no-preview></vu-navigation><script>document.querySelector("vu-navigation").setAttribute("theme",document.documentElement.getAttribute("data-theme")||"dark");</script>
+<vu-navigation theme-switch no-preview></vu-navigation><script>document.querySelector("vu-navigation").setAttribute("theme",document.documentElement.getAttribute("data-theme")||"light");</script>
 <script src="/assets/site-navigation.js"></script>
 <p>Diese Seite heißt jetzt <a href="${to}">${to === REDIRECTS.signals ? 'Treffer' : 'Forschung'}</a>.</p>
 </body>
