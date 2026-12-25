@@ -8,39 +8,113 @@
  "satz": "Französischer Konzern, der baut und Energietechnik installiert und dazu Autobahnen wie das APRR-Netz als Konzession betreibt.",
  "karte": "Bauen und Autobahnen betreiben",
  "bausteine": [
-  {"icon": "building", "name": "Bau"},
-  {"icon": "bolt", "name": "Energietechnik"},
-  {"icon": "car", "name": "Autobahnen"}
+  {
+   "icon": "building",
+   "name": "Bau"
+  },
+  {
+   "icon": "bolt",
+   "name": "Energietechnik"
+  },
+  {
+   "icon": "car",
+   "name": "Autobahnen"
+  }
  ],
  "segmente": {
   "gj": 2025,
   "einheit": "Mrd. €",
-  "ohneSummenabgleich": "Die Aktiendatei führt die Betriebserträge der Gewinnrechnung (26,1 Mrd. €) mit IFRIC-12-Bauleistungen, die Sparten den berichteten Umsatz.",
+  "ohneSummenabgleich": "Die Aktiendatei führt die gesamten Betriebserträge (26,1 Mrd. €) samt Nebentätigkeiten und IFRIC-12-Bauleistungen, die Sparten den berichteten Umsatz.",
   "items": [
-   {"name": "Infrastruktur", "icon": "gear", "umsatz": 9.19, "gewinn": 0.32, "text": "Straßen, Tiefbau, Stahlbau: 9,2 Mrd. € Umsatz 2025, 0,32 Mrd. € laufendes Betriebsergebnis."},
-   {"name": "Energiesysteme", "icon": "bolt", "umsatz": 8.06, "gewinn": 0.5, "text": "Elektro- und Energietechnik: 8,1 Mrd. € Umsatz 2025, 0,50 Mrd. € laufendes Betriebsergebnis."},
-   {"name": "Hochbau", "icon": "building", "umsatz": 4.09, "gewinn": 0.15, "text": "Gebäude und Immobilienentwicklung: 4,1 Mrd. € Umsatz 2025, 0,15 Mrd. € laufendes Betriebsergebnis."},
-   {"name": "Konzessionen", "icon": "car", "umsatz": 3.98, "gewinn": 1.71, "text": "Mautautobahnen, Flughäfen, Partnerschaftsprojekte: 4,0 Mrd. € Umsatz, 1,71 Mrd. € Betriebsergebnis."}
+   {
+    "name": "Infrastruktur",
+    "icon": "gear",
+    "umsatz": 9.19,
+    "gewinn": 0.32,
+    "text": "Straßen, Tiefbau, Stahlbau: 9,2 Mrd. € Umsatz 2025, 0,32 Mrd. € laufendes Betriebsergebnis."
+   },
+   {
+    "name": "Energiesysteme",
+    "icon": "bolt",
+    "umsatz": 8.06,
+    "gewinn": 0.5,
+    "text": "Elektro- und Energietechnik: 8,1 Mrd. € Umsatz 2025, 0,50 Mrd. € laufendes Betriebsergebnis."
+   },
+   {
+    "name": "Hochbau",
+    "icon": "building",
+    "umsatz": 4.09,
+    "gewinn": 0.15,
+    "text": "Gebäude und Immobilienentwicklung: 4,1 Mrd. € Umsatz 2025, 0,15 Mrd. € laufendes Betriebsergebnis."
+   },
+   {
+    "name": "Konzessionen",
+    "icon": "car",
+    "umsatz": 3.98,
+    "gewinn": 1.71,
+    "text": "Mautautobahnen, Flughäfen, Partnerschaftsprojekte: 4,0 Mrd. € Umsatz, 1,71 Mrd. € Betriebsergebnis."
+   }
   ]
  },
  "geschaeft": {
   "schritte": [
-   {"icon": "building", "titel": "Wer zahlt", "text": "Öffentliche und private Auftraggeber für Bauprojekte, dazu die Nutzer der Mautstraßen."},
-   {"icon": "gear", "titel": "Wofür", "text": "Gebäude, Straßen, Stahlbau, Energietechnik und die Fahrt auf Autobahnen wie APRR und AREA."},
-   {"icon": "loop", "titel": "Wie das Geld fließt", "text": "Bauaufträge aus einem großen Auftragsbuch, Maut je Fahrt über lange Konzessionslaufzeiten."}
+   {
+    "icon": "building",
+    "titel": "Wer zahlt",
+    "text": "Öffentliche und private Auftraggeber für Bauprojekte, dazu die Nutzer der Mautstraßen."
+   },
+   {
+    "icon": "gear",
+    "titel": "Wofür",
+    "text": "Gebäude, Straßen, Stahlbau, Energietechnik und die Fahrt auf Autobahnen wie APRR und AREA."
+   },
+   {
+    "icon": "loop",
+    "titel": "Wie das Geld fließt",
+    "text": "Bauaufträge aus einem großen Auftragsbuch, Maut je Fahrt über lange Konzessionslaufzeiten."
+   }
   ],
-  "beleg": [0, 2]
+  "beleg": [
+   0,
+   2
+  ]
  },
  "burggraben": {
   "fall": "nische",
-  "arten": ["lizenz"],
+  "arten": [
+   "lizenz"
+  ],
   "satz": "Die Netze APRR und AREA betreibt Eiffage per Konzession, laut Vertrag bis 2035 und 2036; die Sparte erzielte 2025 rund 43 % Betriebsmarge.",
-  "beleg": [0, 1]
+  "beleg": [
+   0,
+   1
+  ]
  },
  "zuletzt": [
-  {"datum": "2026-12-18", "art": "uebernahme", "text": "Eiffage übernimmt mindestens 95 % an Baas Verkley in den Niederlanden: 850 Beschäftigte, 300 Mio. € Umsatz 2025.", "beleg": [4]},
-  {"datum": "2026-11-12", "art": "ergebnis", "text": "Neun Monate 2026: Umsatz plus 2,6 % auf 18,8 Mrd. €, Verkehr auf den Netzen APRR und AREA minus 2,9 %.", "beleg": [3]},
-  {"datum": "2026-07-06", "art": "uebernahme", "text": "Eiffage übernimmt 80 % der Baatz-Gruppe in Luxemburg mit deren Baufirmen.", "beleg": [5]}
+  {
+   "datum": "2026-12-18",
+   "art": "ergebnis",
+   "text": "Eiffage erwartet 2026 weniger Gewinn: Das neue Haushaltsgesetz kostet rund 140 Mio. € Nettogewinn.",
+   "beleg": [
+    5
+   ]
+  },
+  {
+   "datum": "2026-12-18",
+   "art": "uebernahme",
+   "text": "Eiffage vereinbart mindestens 95 % an Baas Verkley (Niederlande), 300 Mio. € Umsatz 2025; die Kartellfreigabe steht noch aus.",
+   "beleg": [
+    4
+   ]
+  },
+  {
+   "datum": "2026-11-12",
+   "art": "ergebnis",
+   "text": "Neun Monate 2026: Umsatz plus 2,6 % auf 18,8 Mrd. €, Verkehr auf den Netzen APRR und AREA minus 2,9 %.",
+   "beleg": [
+    3
+   ]
+  }
  ],
  "schaetzfrage": {
   "frage": "Wie viel Prozent vom laufenden Betriebsergebnis brachten 2025 die Konzessionen?",
@@ -49,27 +123,85 @@
   "text": "1.712 von 2.603 Mio. € kamen aus Konzessionen, obwohl die Sparte nur rund 16 % des Umsatzes stellte."
  },
  "staerken": [
-  {"icon": "car", "titel": "Ertragreiche Konzessionen", "kurz": "43 % Betriebsmarge 2025.", "text": "Die Konzessionen erzielten 2025 bei 4,0 Mrd. € Umsatz 1,7 Mrd. € laufendes Betriebsergebnis, eine Marge von 43 %."},
-  {"icon": "clock", "titel": "Volles Auftragsbuch", "kurz": "31,4 Mrd. € Ende September 2026.", "text": "Der Auftragsbestand im Baugeschäft lag am 30.09.2026 bei 31,4 Mrd. €; das entspricht 17,3 Monaten Arbeit."},
-  {"icon": "bolt", "titel": "Energietechnik legt zu", "kurz": "Marge von 5,4 auf 6,2 %.", "text": "Die Betriebsmarge der Energiesysteme stieg von 5,4 % (2023) über 5,8 % (2024) auf 6,2 % (2025)."}
+  {
+   "icon": "car",
+   "titel": "Ertragreiche Konzessionen",
+   "kurz": "43 % Betriebsmarge 2025.",
+   "text": "Die Konzessionen erzielten 2025 bei 4,0 Mrd. € Umsatz 1,7 Mrd. € laufendes Betriebsergebnis, eine Marge von 43 %."
+  },
+  {
+   "icon": "clock",
+   "titel": "Volles Auftragsbuch",
+   "kurz": "31,4 Mrd. € Ende September 2026.",
+   "text": "Der Auftragsbestand im Baugeschäft lag am 30.09.2026 bei 31,4 Mrd. €; das entspricht 17,3 Monaten Arbeit."
+  },
+  {
+   "icon": "bolt",
+   "titel": "Energietechnik legt zu",
+   "kurz": "Marge von 5,4 auf 6,2 %.",
+   "text": "Die Betriebsmarge der Energiesysteme stieg von 5,4 % (2023) über 5,8 % (2024) auf 6,2 % (2025)."
+  }
  ],
  "risiken": [
-  {"icon": "clock", "titel": "Konzessionen laufen aus", "kurz": "APRR 2035, AREA 2036.", "text": "Laut Geschäftsbericht endet APRR im November 2035 und AREA im September 2036; die Netze gehen dann ohne Entgelt an den Konzessionsgeber zurück."},
-  {"icon": "bank", "titel": "Höhere Autobahnsteuer", "kurz": "Entwurf im Parlament.", "text": "Ein Gesetzentwurf für 2027 könnte die Steuer für APRR und AREA erhöhen; Eiffage beziffert den Effekt auf 2026 mit rund 210 Mio. € Betriebsergebnis."},
-  {"icon": "down", "titel": "Weniger Verkehr", "kurz": "Minus 2,9 % bis September 2026.", "text": "Auf den Netzen APRR und AREA sank der Verkehr in den ersten neun Monaten 2026, bei leichten Fahrzeugen um 3,7 %; Eiffage nennt hohe Spritpreise."}
+  {
+   "icon": "clock",
+   "titel": "Konzessionen laufen aus",
+   "kurz": "APRR 2035, AREA 2036.",
+   "text": "Laut Geschäftsbericht endet APRR im November 2035 und AREA im September 2036; die Netze gehen dann ohne Entgelt an den Konzessionsgeber zurück."
+  },
+  {
+   "icon": "bank",
+   "titel": "Höhere Autobahnsteuer",
+   "kurz": "Beschlossen am 18.12.2026.",
+   "text": "Frankreichs Haushaltsgesetz 2027 erhöht die Steuer auf Autobahnen: Das kostet laut Eiffage 2026 rund 210 Mio. € Betriebsergebnis. Der Konzern will rechtlich dagegen vorgehen."
+  },
+  {
+   "icon": "down",
+   "titel": "Weniger Verkehr",
+   "kurz": "Minus 2,9 % bis September 2026.",
+   "text": "Auf den Netzen APRR und AREA sank der Verkehr in den ersten neun Monaten 2026, bei leichten Fahrzeugen um 3,7 %; Eiffage nennt hohe Spritpreise."
+  }
  ],
  "quiz": {
   "frage": "Bis wann läuft laut Geschäftsbericht die Konzession für das Netz APRR?",
-  "optionen": ["2030", "2035", "2050"],
+  "optionen": [
+   "2030",
+   "2035",
+   "2050"
+  ],
   "richtig": 1,
   "text": "APRR endet im November 2035, AREA im September 2036."
  },
  "belege": [
-  {"titel": "Eiffage: Universal Registration Document 2025", "url": "https://www.eiffage.com/files/live/sites/eiffagev2/files/Finance/Rapport%20Annuel/Anglais/EIF_2025_URD_GB_MEL-VersionAccessible.pdf", "abgerufen": "2026-12-25"},
-  {"titel": "Eiffage: 2025 annual results (25.02.2026)", "url": "https://app.eiffage.com/system/files/communiques_presse/Eiffage%20-%20Press%20release%202025%20results.pdf", "abgerufen": "2026-12-25"},
-  {"titel": "Eiffage: First half 2026 results (26.08.2026)", "url": "https://files.webdisclosure.com/1429927/2026_08_26_PR_Eiffage_Q1_2026.pdf", "abgerufen": "2026-12-25"},
-  {"titel": "Eiffage: Financial information for the period ended 30 September 2026", "url": "https://app.eiffage.com/system/files/communiques_presse/PR%20Eiffage%20Q3%202026.pdf", "abgerufen": "2026-12-25"},
-  {"titel": "Eiffage: acquisition of Baas Verkley (18.12.2026)", "url": "https://app.eiffage.com/system/files/communiques_presse/26_12_18%20PR_Acquisition%20Baas%20Verkley.pdf", "abgerufen": "2026-12-25"},
-  {"titel": "Eiffage: acquisition of the Baatz group contracting entities (06.07.2026)", "url": "https://app.eiffage.com/system/files/communiques_presse/PR_Eiffage_Baatz%20acquisition_06072026.pdf", "abgerufen": "2026-12-25"}
+  {
+   "titel": "Eiffage: Universal Registration Document 2025",
+   "url": "https://www.eiffage.com/files/live/sites/eiffagev2/files/Finance/Rapport%20Annuel/Anglais/EIF_2025_URD_GB_MEL-VersionAccessible.pdf",
+   "abgerufen": "2026-12-25"
+  },
+  {
+   "titel": "Eiffage: 2025 annual results (25.02.2026)",
+   "url": "https://app.eiffage.com/system/files/communiques_presse/Eiffage%20-%20Press%20release%202025%20results.pdf",
+   "abgerufen": "2026-12-25"
+  },
+  {
+   "titel": "Eiffage: First half 2026 results (26.08.2026)",
+   "url": "https://files.webdisclosure.com/1429927/2026_08_26_PR_Eiffage_Q1_2026.pdf",
+   "abgerufen": "2026-12-25"
+  },
+  {
+   "titel": "Eiffage: Financial information for the period ended 30 September 2026",
+   "url": "https://app.eiffage.com/system/files/communiques_presse/PR%20Eiffage%20Q3%202026.pdf",
+   "abgerufen": "2026-12-25"
+  },
+  {
+   "titel": "Eiffage: acquisition of Baas Verkley (18.12.2026)",
+   "url": "https://app.eiffage.com/system/files/communiques_presse/26_12_18%20PR_Acquisition%20Baas%20Verkley.pdf",
+   "abgerufen": "2026-12-25"
+  },
+  {
+   "titel": "Eiffage: Consequences of the 2027 finance law on the Group 2026 results (18.12.2026)",
+   "url": "https://www.webdisclosure.com/press-release/eiffage-epa-fgr-consequences-of-the-2027-finance-law-on-the-group-2026-results-D1XXPARtjMK",
+   "abgerufen": "2026-12-25"
+  }
  ]
 }
