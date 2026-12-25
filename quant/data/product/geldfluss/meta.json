@@ -1,66 +1,31 @@
 {
  "schemaVersion": "geldfluss-1.1.0",
  "method": "geldfluss-m1",
- "generatedAt": "2026-12-24T05:02:18Z",
+ "generatedAt": "2026-12-25T05:01:51Z",
  "source": "SEC EDGAR XBRL (10-K, 20-F, 40-F, 10-Q): Rechenstruktur, Werte und Bezeichnungen der Berichte",
  "shardBy": "core/identity.js#shardKey",
  "rows": "rows/<shardKey>.json",
  "counts": {
-  "universe": 5268,
-  "withCik": 5252,
-  "withFlow": 3657,
+  "universe": 5267,
+  "withCik": 5251,
+  "withFlow": 3656,
   "skipped": 1595,
-  "unchanged": 5016,
-  "rebuilt": 236,
+  "unchanged": 5024,
+  "rebuilt": 227,
   "errors": 0,
   "deferred": 0,
-  "requests": 5378,
+  "requests": 5311,
   "labelsWithoutGerman": 628,
-  "latestFilings": 5186,
-  "latestFilingsAnnual": 5025,
-  "latestFilingsQuarter": 4191
+  "latestFilings": 5185,
+  "latestFilingsAnnual": 5024,
+  "latestFilingsQuarter": 4190
  },
  "validation": {
   "mode": "SEC-Frames",
   "referenceValues": 83713,
   "tolerance": 0.02,
-  "removed": 4,
-  "mismatches": {
-   "AREC": {
-    "end": "2025-12-31",
-    "art": "Umsatz",
-    "wert": 73797233,
-    "sec": [
-     0
-    ]
-   },
-   "CCM": {
-    "end": "2025-12-31",
-    "art": "Ergebnis",
-    "wert": -13271000,
-    "sec": [
-     -219177000,
-     -219160000
-    ]
-   },
-   "GFF": {
-    "end": "2022-09-30",
-    "art": "Ergebnis",
-    "wert": -191558000,
-    "sec": [
-     -191.56
-    ]
-   },
-   "GSHD": {
-    "end": "2023-12-31",
-    "art": "Umsatz",
-    "wert": 261276000,
-    "sec": [
-     0,
-     274287000
-    ]
-   }
-  }
+  "removed": 0,
+  "mismatches": {}
  },
  "skippedReasons": {
   "keine Jahreswerte nach US-GAAP (z. B. IFRS-Bericht)": 545,
