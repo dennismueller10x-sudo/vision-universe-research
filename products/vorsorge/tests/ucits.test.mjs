@@ -81,7 +81,7 @@ test("UC-6 · Erzeuger: ETF ohne Anbieterdaten bleibt gelistet (Basisstufe), Qua
   try {
     const uni = { schema: "vu-vorsorge-ucits-universe-1.0.0", stand: "2026-12-17", rows: toUniverse(parseFirds(XML)) };
     writeFileSync(join(dir, "u.json"), JSON.stringify(uni));
-    execFileSync(process.execPath, [join(ROOT, "products/vorsorge/producer/build-ucits.mjs"), "--universe", join(dir, "u.json"), "--out", join(dir, "out")], { stdio: "pipe" });
+    execFileSync(process.execPath, [join(ROOT, "products/vorsorge/producer/build-ucits.mjs"), "--universe", join(dir, "u.json"), "--out", join(dir, "out"), "--sprung-pruefen", "false"], { stdio: "pipe" });
     const L = JSON.parse(readFileSync(join(dir, "out/liste.json"), "utf8"));
     const rows = L.rows.map((r) => Object.fromEntries(L.fields.map((k, i) => [k, r[i]])));
     assert.deepEqual(rows.map((r) => r.i).sort(), ["IE00B53SZB19", "IE00B5BMR087", "IE00BFMXXD54"]);

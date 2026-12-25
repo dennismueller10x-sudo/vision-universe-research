@@ -28,7 +28,8 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 import { land as normLand, sektor as normSektor } from "./lib/ucits-norm.mjs";
-import { splitBereinigt } from "../../../scripts/vorsorge/lsx-prices.mjs";
+import { splitBereinigt, lsxLookup, lsxHistory } from "../../../scripts/vorsorge/lsx-prices.mjs";
+import { makeHttp } from "../../../scripts/vorsorge/lib/issuers.mjs";
 import { perfFromNav } from "../../../scripts/vorsorge/etf-collector.mjs";
 import { letzterSchluss, alter, ehrlichesEnde, kennzahl, NAV_ALT_TAGE, ERLOSCHEN_TAGE } from "../../../scripts/vorsorge/lib/frische.mjs";
 import { performance as perfOf, parseEcbHist } from "../../../scripts/vorsorge/lib/performance.mjs";
@@ -38,11 +39,59 @@ export { packWeekly };
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
 const require = createRequire(import.meta.url);
 const T = require(join(ROOT, "vorsorge/engines/ucits-taxonomy.js"));
-const { matchKey } = require(join(ROOT, "core/identity.js"));
+const PC = require(join(ROOT, "quant/engines/published-close.js"));
+const ID = require(join(ROOT, "core/identity.js"));
+const { matchKey } = ID;
 const args = Object.fromEntries(process.argv.slice(2).reduce((a, x, i, all) => (x.startsWith("--") ? [...a, [x.slice(2), all[i + 1]]] : a), []));
 const J = (p) => JSON.parse(readFileSync(p, "utf8"));
 const r2 = (v) => (v == null || !Number.isFinite(v) ? null : Math.round(v * 100) / 100);
 export const SHARDS = 128;
+
+/** Kursveränderung in Prozent über die letzten 365 Tage einer Tagesreihe [[datum, kurs], ...] bis zum Punkt `bis`
+ *  (Kurs, ohne Dividenden, in der Währung der Reihe). null, wenn die Reihe das Jahr nicht abdeckt (Anfang später als
+ *  10 Tage nach dem Stichtag). `sprung`: im Jahr ein Tagessprung auf mehr als das Doppelte oder unter die Hälfte; das
+ *  kann echt sein (MRNA 19.08.2026, an der LS Exchange bestätigt) oder eine fehlende Split-Bereinigung und wird darum
+ *  gegen eine zweite Quelle geprüft (pruefeSprung). */
+export function jahrAusPunkten(points, bis, close) {
+  const ab = new Date(Date.parse(bis) - 365 * 864e5).toISOString().slice(0, 10);
+  const spaet = new Date(Date.parse(ab) + 10 * 864e5).toISOString().slice(0, 10);
+  const jahr = points.filter((x) => Array.isArray(x) && x[0] >= ab && x[0] <= bis && x[1] > 0);
+  if (!jahr.length || jahr[0][0] > spaet) return null;
+  let sprung = false;
+  for (let i = 1; i < jahr.length; i++) { const q = jahr[i][1] / jahr[i - 1][1]; if (!(q > 0.5 && q < 2)) sprung = true; }
+  const r1 = Math.round((close / jahr[0][1] - 1) * 1e4) / 100;
+  return Number.isFinite(r1) ? { r1, von: jahr[0][0], bis, sprung } : null;
+}
+/** US-Aktie: veröffentlichte split-bereinigte Reihe (discover-series), letzter Punkt über published-close.js (ADR-002). */
+export function kursJahr(series, today, pc) {
+  const last = pc.lastPoint(series, today); if (!last) return null;
+  return jahrAusPunkten(series.points, last.date, last.close);
+}
+/** Europäische Aktie: veröffentlichte Jahresreihe (discover/data/europe/series, Erzeuger europe-discover-publication.mjs). */
+export function kursJahrEuropa(series, today) {
+  const p = series?.points; if (!Array.isArray(p) || !p.length || !series.currency) return null;
+  const last = p[p.length - 1]; if (!(last[1] > 0) || last[0] > today) return null;
+  return jahrAusPunkten(p, last[0], last[1]);
+}
+/** In Euro umrechnen: fx = Kurs je Euro (EZB-Referenzkurse) als Map datum -> wert; GBX wie GBP (das Verhältnis kürzt sich). */
+export function inEuro(k, cur, fx) {
+  if (!k) return null;
+  const c = cur === "GBX" || cur === "GBp" ? "GBP" : cur;
+  if (c === "EUR") return k.r1;
+  const reihe = fx && fx[c]; if (!reihe || !reihe.length) return null;
+  const at = (d) => { let v = null; for (const [t, x] of reihe) { if (t > d) break; v = x; } return v; };
+  const f0 = at(k.von), f1 = at(k.bis); if (!(f0 > 0 && f1 > 0)) return null;
+  const r = Math.round(((1 + k.r1 / 100) * (f0 / f1) - 1) * 1e4) / 100;
+  return Number.isFinite(r) ? r : null;
+}
+/** Zweite Quelle für einen Sprung: Kursveränderung derselben Aktie an der LS Exchange (Euro, Mittelkurs) über dieselben Tage.
+ *  Bestätigt, wenn beide Werte weniger als 20 % auseinanderliegen (als Faktor gemessen). */
+export function bestaetigt(rEur, lsx, von, bis) {
+  if (rEur == null || !Array.isArray(lsx) || !lsx.length) return false;
+  const at = (d) => { let v = null; for (const [t, x] of lsx) { if (t > d) break; v = x; } return v; };
+  const a = at(von), b = at(bis); if (!(a > 0 && b > 0)) return false;
+  return Math.abs(Math.log((1 + rEur / 100) / (b / a))) < Math.log(1.2);
+}
 export const shardOf = (isin) => { let h = 0; for (const c of isin) h = (h * 31 + c.charCodeAt(0)) >>> 0; return String(h % SHARDS).padStart(3, "0"); };
 export const QUANT_MIN_COVER = 50;
 /** Ertragsverwendung aus dem Namen, wenn der Anbieter sie nicht liefert ("(Acc)", "Distributing", "1C", "1D"). */
@@ -316,6 +365,9 @@ async function main() {
   try {
     ecb = parseEcbHist(args.ecb ? readFileSync(args.ecb, "utf8") : await fetch("https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.xml").then((r) => { if (!r.ok) throw Error("HTTP " + r.status); return r.text(); }));
   } catch (e) { console.warn("EZB-Reihen nicht geladen: " + e.message + " (Reihen in Fremdwaehrung entfallen)"); }
+  /* Dieselben EZB-Reihen für die Jahres-Kursveränderung der Aktien in Euro (ETF-Reel „Die Firmen dahinter“). Ohne sie
+     bekommt keine Aktie in Fremdwährung einen Jahreswert (kein Mischen von Dollar und Euro). */
+  const FXJ = Object.fromEntries([...(ecb || new Map())].map(([c, r]) => [c, r.slice().sort((a, b) => (a[0] < b[0] ? -1 : 1))]));
 
   /* Wertentwicklung aus der NAV-Reihe (dieselbe Funktion wie im Sammler), damit sie immer zum gezeigten Stand gehoert. */
   for (const [isin, nav] of Object.entries(navs)) {
@@ -340,6 +392,32 @@ async function main() {
   const comp = (rec, f, id) => rec?.factors?.[f]?.components?.find((c) => c.id === id)?.raw ?? null;
   const stockFile = (t) => { const p = join(ROOT, `discover/data/stocks/US_REAL/${t}.json`); if (!existsSync(p)) return null; try { return J(p); } catch { return null; } };
   const tickerFor = tickerZuordnung({ stamm: usByTicker, cusip, matchKey, heim: new Set(euByIsin.keys()), best });
+  /* Kursveränderung über ein Jahr je Aktie (ETF-Reel „Die Firmen dahinter“, 25.12.2026): aus der veröffentlichten
+     split-bereinigten Tagesreihe (discover-series); letzter Punkt über published-close.js (ADR-002). */
+  const heute = new Date().toISOString().slice(0, 10), kursBis = new Map();
+  const seriesDir = args.series || join(ROOT, "quant/data/market/discover-series");
+  const einJahr = (t) => {
+    let sid; try { sid = ID.securityIdForTicker(t); } catch { return null; }
+    const p = join(seriesDir, sid + ".json"); if (!existsSync(p)) return null;
+    let s; try { s = J(p); } catch { return null; }
+    return kursJahr(s, heute, PC);
+  };
+  const frisch = (k) => k && k.bis >= new Date(Date.parse(heute) - 10 * 864e5).toISOString().slice(0, 10);
+  const firmenEU = new Map(), spruenge = []; // securityId -> {n, r1}; Sprünge zur Prüfung an der LS Exchange
+  const jahrSetzen = (f, k, cur, isin) => {
+    if (!frisch(k)) return;
+    const r = inEuro(k, cur, FXJ); if (r == null) return;
+    if (k.sprung) { if (isin) spruenge.push({ f, r, k, isin }); return; }
+    f.r1 = r; kursBis.set(k.bis, (kursBis.get(k.bis) || 0) + 1);
+  };
+  const euDir = args["eu-series"] || join(ROOT, "discover/data/europe/series");
+  const euAktie = (e, p) => {
+    if (firmenEU.has(e.securityId)) return firmenEU.get(e.securityId);
+    const f = { n: e.n || p.name }; firmenEU.set(e.securityId, f);
+    const q = join(euDir, e.securityId + ".json");
+    if (existsSync(q)) { try { const ser = J(q); jahrSetzen(f, kursJahrEuropa(ser, heute), ser.currency, p.isin); } catch { /* ohne Reihe kein Wert */ } }
+    return f;
+  };
   const firmen = new Map(); // ticker -> Aktie mit Kennzahlen
   function aktie(t, p) {
     if (firmen.has(t)) return firmen.get(t);
@@ -360,6 +438,7 @@ async function main() {
       f.s = normSektor(sf.sectorLabel || sf.sector) || f.s;
       const g = sf.geschaeftszahlen; if (g) { if (g.kgvStatus === "CALCULATED" && g.kgv) f.kgv = r2(g.kgv); f.dr = g.dividendenRendite != null ? r2(g.dividendenRendite * 100) : null; }
     }
+    jahrSetzen(f, einJahr(t), "USD", p.isin);
     firmen.set(t, f);
     return f;
   }
@@ -393,6 +472,7 @@ async function main() {
       if (k) klassen[k] = (klassen[k] || 0) + w;
       if (j < MAXPOS) {
         const eu = !t && p.isin ? euByIsin.get(p.isin) : null;
+        if (eu?.securityId) euAktie(eu, p);
         // [Name, Gewicht in Basispunkten, Ticker|null, Land, Branche, Link-Kennung]
         h.push([A?.n || p.name, Math.round(w * 100), t, l || null, s || null, eu?.href || null]);
       }
@@ -613,7 +693,19 @@ async function main() {
   writeFileSync(join(out, "liste.json"), JSON.stringify({ ...meta, fields: FIELDS, rows: rows.map((r) => FIELDS.map((k) => r[k] ?? null)) }));
   writeFileSync(join(out, "start.json"), JSON.stringify(start));
   writeFileSync(join(out, "gruppen.json"), JSON.stringify({ schema: "vu-vorsorge-ucits-gruppen-1.0.0", index: idx, labels: T.LABELS }));
-  writeFileSync(join(out, "firmen.json"), JSON.stringify({ schema: "vu-vorsorge-ucits-firmen-1.0.0", faktoren: FACT, firmen: Object.fromEntries([...firmen].map(([t, f]) => [t, f])) }));
+  /* Sprünge an der LS Exchange prüfen (behutsam, höchstens 250 Abfragen); bestätigt zählt der Wert, sonst nicht. */
+  if (spruenge.length && args["sprung-pruefen"] !== "false") {
+    const http = makeHttp({ spacingMs: 1200, timeoutMs: 30000 }); let ok = 0;
+    for (const x of spruenge.slice(0, 250)) {
+      try {
+        const h = await lsxLookup(http, x.isin); if (!h) continue;
+        if (bestaetigt(x.r, await lsxHistory(http, h.id), x.k.von, x.k.bis)) { x.f.r1 = x.r; kursBis.set(x.k.bis, (kursBis.get(x.k.bis) || 0) + 1); ok++; }
+      } catch { /* ohne zweite Quelle kein Wert */ }
+    }
+    console.log("Kurssprünge geprüft", Math.min(spruenge.length, 250), "von", spruenge.length, "bestätigt", ok);
+  }
+  writeFileSync(join(out, "firmen.json"), JSON.stringify({ schema: "vu-vorsorge-ucits-firmen-1.0.0", faktoren: FACT, kurs1j: [...kursBis].sort((a, b) => b[1] - a[1])[0]?.[0] || null, r1Waehrung: "EUR",
+    firmen: Object.fromEntries([...firmen].map(([t, f]) => [t, f])), eu: Object.fromEntries([...firmenEU].filter(([, f]) => f.r1 != null)) }));
   for (const [k, v] of Object.entries(detail)) writeFileSync(join(out, "d", k + ".json"), JSON.stringify(v));
   console.log(JSON.stringify(meta.anzahl), "Kursreihen", JSON.stringify(reihen0), "Indexgruppen", idx.length, "Aktien", firmen.size);
   console.log("Frische", JSON.stringify(meta.frische));
