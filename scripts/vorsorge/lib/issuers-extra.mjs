@@ -169,6 +169,17 @@ async function hsPost(http, url, component, body, as = "json") {
   const jwt = await hsToken(http, component);
   return http.req(url.startsWith("http") ? url : HS + url, { method: "POST", as, body: JSON.stringify(body), headers: { "content-type": "application/json", authorization: "Bearer " + jwt } });
 }
+const MONATE = ["jan", "feb", "mär", "apr", "mai", "jun", "jul", "aug", "sep", "okt", "nov", "dez"];
+/** "23.Dez 2026" -> 2026-12-23 */
+export function deTag(s) {
+  const m = String(s).match(/^(\d{1,2})\.\s*([A-Za-zä]{3})[a-zä]*\.?\s*(\d{4})/), i = m ? MONATE.indexOf(m[2].toLowerCase().replace("mrz", "mär")) : -1;
+  return i < 0 ? null : `${m[3]}-${String(i + 1).padStart(2, "0")}-${m[1].padStart(2, "0")}`;
+}
+/** Waehrung, in der die HSBC-Liste den Anteilswert gerade zeigt (ausgewaehlte Option der Waehrungsspalte). */
+export function hsWaehrung(data) {
+  const d = (data || []).find((x) => x.columnId === "DropDown_PriceCurrency");
+  return (d?.groups || []).flatMap((g) => g.options || []).find((o) => o.id === d.selected)?.value || null;
+}
 const hsbc = {
   id: "hsbc",
   async index(http) {
@@ -178,7 +189,11 @@ const hsbc = {
       pages = j?.paging?.totalPages || 1;
       for (const f of j?.funds || []) {
         if (!/\bETF\b/i.test(f.name || "")) continue;
-        for (const sc of f.shareClasses || []) if (ISIN_RE.test(sc.isin || "")) out.set(sc.isin, { id: sc.isin, name: f.name, klasse: sc.name, fundId: f.id });
+        for (const sc of f.shareClasses || []) if (ISIN_RE.test(sc.isin || "")) {
+          // Die Liste nennt Anteilswert und Stand jeder Klasse: ein Sammelabruf fuer den taeglichen Lauf.
+          const z = (k) => String((sc.data || []).find((x) => x.columnId === k)?.value ?? "").trim();
+          out.set(sc.isin, { id: sc.isin, name: f.name, klasse: sc.name, fundId: f.id, navWert: deNum(z("Nav")), navWaehrung: hsWaehrung(sc.data), stichtag: deTag(z("PriceDate")) });
+        }
       }
     }
     return out;

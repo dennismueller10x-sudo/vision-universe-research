@@ -87,8 +87,10 @@ nicht nur, ob ein Abruf technisch möglich ist, sondern ob **Anzeige (Redisplay)
    Xetra-Referenzfelder (Kürzel, Erstnotiz) bleiben ausgeschlossen (Test UC-6).
 7. **LS Exchange Kursreihen** (`ls-tc.de`, öffentliche Chartdaten): Eigentümerentscheidung 18.12.2026 –
    Nutzung ohne Anfrage, Risiko als gering eingestuft. Verwendet nur für ETFs ohne Emittenten-NAV,
-   gekennzeichnet als „Kurs, ohne Ausschüttungen“. Abruf schonend (400 ms Abstand, höchstens zwei
-   parallele Anfragen, einmal je Woche).
+   gekennzeichnet als „Kurs, ohne Ausschüttungen“. Abruf schonend. Ergänzung 25.12.2026 (Owner-Auftrag „die
+   ETF-Kurse müssen immer aktuell gehalten werden“): werktags nach Handelsschluss statt einmal je Woche,
+   nacheinander mit 1,2 s Abstand, höchstens 600 Anfragen je Tag (am 25.12. sperrte die LS nach 849), Abbruch
+   bei der ersten Sperre (HTTP 403/429) und danach 20 Stunden Pause, keine Umgehung.
 8. **Öffentliche Wertentwicklung** (ETF-Welt, Website und App): Eigentümerfreigabe 19.12.2026 („Ja,
    freigegeben – PR erstellen und mergen“) – die ETF-Welt mit Wertentwicklung geht öffentlich auf Website
    und App. Anzeige immer mit Quelle (Emittent: NAV mit Ausschüttungen; LS Exchange: Kurs ohne
