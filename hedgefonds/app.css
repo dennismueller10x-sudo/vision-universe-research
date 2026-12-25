@@ -100,6 +100,7 @@ body.hf-noscroll{overflow:hidden}
 .hf-logo{position:relative}
 .hf-logo>b{font-weight:900}
 .hf-logo:has(img){background:#fff;box-shadow:inset 0 0 0 1px var(--vu-hair)}
+.hf-logo:has(img)>b{visibility:hidden}
 .hf-logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
 .hf-logo--sm{width:36px;height:36px;border-radius:10px;font-size:9.5px}
 .hf-logo--xl{width:54px;height:54px;border-radius:15px}

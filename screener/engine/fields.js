@@ -37,7 +37,7 @@
 
   var NO_ESTIMATES = 'Für Analystenschätzungen ist noch keine lizenzierte Datenquelle angebunden.';
   var NO_SOURCE = 'Für diese Kennzahl liegt in Vision Universe noch keine belastbare Datenquelle vor.';
-  var WITHHELD = 'Der Quant-Gesamtscore ist noch nicht freigegeben (Quant V2 nicht aktiv). Einzelne Faktoren sind filterbar.';
+  var WITHHELD = 'Den Quant Score zeigen die Aktienseite in Quant und die Quant-Rangliste. Im Screener ist er noch kein Filter; einzelne Faktoren sind filterbar.';
   var NO_METHOD = 'Für diesen Score gibt es noch keine veröffentlichte Methodik. Er wird nicht simuliert.';
 
   function n(id, o) { o.id = id; o.kind = o.kind || 'number'; return o; }
@@ -66,7 +66,7 @@
       desc: 'Themenwelt aus Discover, Kern und erweiterter Kreis: zusätzlich Firmen, deren Geschäftsbeschreibung im SEC-Jahresbericht das Thema deutlich nennt, ohne dass es das Geschäft trägt. Eine Einordnung, keine Bewertung der Aktie.', keywords: ['thema', 'themenwelt', 'erweitert', 'theme'] }),
 
     // ---------------- GRÖSSE & MARKT ----------------
-    n('marketCap', { col: 'mcap', group: 'size', unit: 'usd', label: 'Marktkapitalisierung', short: 'Market Cap', en: 'Market Cap', source: 'fundamentals', scale: 'log',
+    n('marketCap', { col: 'mcap', group: 'size', unit: 'usd', label: 'Marktkapitalisierung', short: 'Börsenwert', en: 'Market Cap', source: 'fundamentals', scale: 'log',
       desc: 'Kurs × ausstehende Aktien laut letztem Unternehmensbericht.', keywords: ['market cap', 'größe', 'small cap', 'large cap', 'mcap'],
       presets: [['Mega > 200 Mrd.', 'gt', 2e11], ['Large > 10 Mrd.', 'gt', 1e10], ['Mid 2–10 Mrd.', 'between', 2e9, 1e10], ['Small < 2 Mrd.', 'lt', 2e9], ['Micro < 300 Mio.', 'lt', 3e8]] }),
     n('enterpriseValue', { col: 'ev', group: 'size', unit: 'usd', label: 'Unternehmenswert (EV)', short: 'EV', en: 'Enterprise Value', source: 'fundamentals', scale: 'log', pro: true, formula: 'ev',
@@ -553,7 +553,7 @@
     return v;
   }
 
-  /** Kurze, lesbare Beschreibung eines Filters: "Market Cap < 1 Mrd. $" */
+  /** Kurze, lesbare Beschreibung eines Filters: "Börsenwert < 1 Mrd. $" */
   function describeFilter(filter, dict) {
     var f = BY_ID[filter.field];
     if (!f) return filter.field;

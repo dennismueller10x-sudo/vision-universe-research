@@ -1,9 +1,10 @@
-name: Content (News, Analystenbewertungen, Hedgefonds 13F, Morning)
+name: Content (Marktbriefing, Analystenbewertungen, Hedgefonds 13F, Morning)
 
 # Buendel "content" (Plan Neustart §3, core/registry/workflow-bundles.json). Ersetzt update-news.yml,
 # update-analyst-ratings.yml, update-hedgefonds.yml und build-morning.yml. Jeder Teil ist ein eigener Job
 # mit seinem bisherigen Zeitplan und seinen bisherigen Schritten (unveraendert uebernommen); ein Fehler in
 # einem Teil haelt die anderen nicht auf. Manuell: Eingabe "teil". Morning ist eingestellt und laeuft nur von Hand.
+# Der Newsticker (Meldungen fremder Anbieter) ist seit 25.12.2026 abgeschaltet (Owner).
 # Zeitplan: core/registry/schedule.json, Takt ueber den Cloudflare-Wecker (RUNBOOK §10).
 run-name: ${{ inputs.zeitplan && format('{0} · Takt {1}', github.workflow, inputs.zeitplan) || '' }}
 on:
@@ -16,7 +17,7 @@ on:
       teil:
         description: 'Welcher Teil laufen soll'
         type: choice
-        options: [alle, news, marktbriefing, ratings, hedgefonds, morning, analysten, analysten-probe, search-console]
+        options: [alle, marktbriefing, ratings, hedgefonds, morning, analysten, analysten-probe, search-console]
         default: alle
       website:
         description: 'Marktbriefing: Ausgabe auf www.visionuniverse.de veroeffentlichen (Seite, PDF, Startseiten-Teaser). Der Zeitplan rechnet nur intern.'
@@ -28,31 +29,6 @@ permissions:
   contents: write
 
 jobs:
-  news:
-    if: ((inputs.zeitplan != '') && inputs.zeitplan == '17 5,11,17 * * *') || ((github.event_name == 'workflow_dispatch' && !inputs.zeitplan) && (inputs.teil == 'alle' || inputs.teil == 'news'))
-    runs-on: ubuntu-latest
-    concurrency:
-      group: content-news-${{ github.ref_name }}
-      cancel-in-progress: false
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          # Spitze des Zweigs, nicht der Ausloese-Commit (wartende Laeufe, Audit 03.10.2026)
-          ref: ${{ github.ref }}
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-      # Datenzweig (Plan Neustart §3, core/registry/data-branch.json, Phase BRANCH_ONLY seit 11.11.2026): news waechst nur
-      # noch in data/live; die Kopie in main ist eingefroren (Rueckfall). Ohne frische Kandidaten laesst der Erzeuger die Datei
-      # unveraendert - deshalb zuerst den Stand des Zweigs einspielen, sonst ginge die eingefrorene Kopie zurueck in den Zweig.
-      - name: Datenzweig in den Arbeitsbaum (news)
-        run: scripts/ci/seed-data-branch.sh news
-      - name: Fetch primary-source news
-        run: node products/news/producer/update_news.mjs
-      - name: News in den Datenzweig (nur main)
-        if: github.ref == 'refs/heads/main'
-        run: scripts/ci/push-data-branch.sh data/live dashboard/data/news_feed.json
-
   # Marktbriefing (docs/publishing/HANDBUCH.md §10): nach US-Schluss aus Market Pulse, Tagesschluessen und
   # SEC-Daten; Ergebnis nur im Datenzweig (BRANCH_ONLY). Nicht frisch -> Exit 3, nichts geschrieben (Alarm statt alter Zahlen).
   marktbriefing:

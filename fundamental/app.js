@@ -108,7 +108,7 @@
    * Skripte (FX-Layer, Europa-Rechnung) laden erst hier: US-Seiten laden nichts davon. */
   var EU_BASE = '/discover/data/europe/', EU_SCRIPTS = ['/quant/engines/fx/fx-provider-registry.js', '/quant/engines/fx/fx-rates.js', '/quant/engines/fx/fx-freshness.js',
     '/quant/engines/fx/currency-class.js', '/quant/engines/fx/currency-engine.js', '/quant/engines/fx/currency-preference.js', '/quant/engines/fx/currency-contract.js',
-    '/quant/engines/fx/bootstrap.js', '/core/europe-fundamentals.js'];
+    '/quant/engines/fx/bootstrap.js', '/discover/engines/unternehmen.js', '/core/europe-fundamentals.js'];
   function loadScript(src) {
     return new Promise(function (ok, fail) { var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = function () { fail(new Error('SCRIPT ' + src)); }; document.head.append(s); });
   }
@@ -619,7 +619,7 @@
     if (!isNum(v)) return '–';
     if (!F) return C.money(v, 'USD');
     var a = Math.abs(v), d = digits != null ? digits : a >= 1e12 ? 2 : a >= 1e11 ? 0 : a >= 1e10 ? 1 : 2;
-    return F.formatCompact(v, 'USD', { numberLocale: 'de-DE', decimals: d, trimZeros: true });
+    return F.formatCompact(v, 'USD', { numberLocale: 'de-DE', decimals: d, trimZeros: true }).replace(/^-/, '−');
   }
   function usdPlain(v, d) { var F = global.VUFx && global.VUFx.Format; return F && isNum(v) ? F.formatPrice(v, 'USD', { numberLocale: 'de-DE', decimals: d }) : C.fmt({ kind: 'perShare' }, v, 'USD'); }
   function moneyOr(def, v, cu) { return def && def.kind === 'money' && (cu || 'USD') === 'USD' ? usd(v) : C.fmt(def, v, cu); }
@@ -667,9 +667,30 @@
     var g = by.growth, p = by.profitability;
     if (!g || !p || !GROW_TXT[g.grade] || !PROF_TXT[p.grade]) return null;
     var rank = { strong: 2, mid: 1, weak: 0 }, kg = GRADE_KIND[g.grade], kp = GRADE_KIND[p.grade], worse = rank[kg] <= rank[kp] ? g : p;
-    return { text: GROW_TXT[g.grade] + ' und ' + PROF_TXT[p.grade], kind: GRADE_KIND[worse.grade], label: worse.grade };
+    /* Die Stufe der Marge gilt für das letzte Geschäftsjahr. Haben die jüngsten zwölf Monate das andere Vorzeichen, sagt der Satz beides
+       mit Zeitraum („machte im Geschäftsjahr 2025 Verlust, zuletzt mit Gewinn“); die Stufe bleibt. */
+    var z = raw.geschaeftszahlen, prof = PROF_TXT[p.grade], jahr = (p.evidence && p.evidence.periodEnd && p.evidence.periodEnd.fy) || raw.fundamentals.latestFiscalYear;
+    if (z && z.status === 'CALCULATED' && z.basis === 'TTM' && typeof z.marge === 'number' && typeof p.value === 'number' && z.marge * p.value < 0)
+      prof = prof.replace(/^(?:verdient|macht) /, function (w) { return w.trim() + 'e im ' + (jahr ? 'Geschäftsjahr ' + jahr : 'letzten Geschäftsjahr') + ' '; }) + ', zuletzt mit ' + (z.marge > 0 ? 'Gewinn' : 'Verlust');
+    return { text: GROW_TXT[g.grade] + ' und ' + prof, kind: GRADE_KIND[worse.grade], label: worse.grade };
   }
-  function ttmGrowth(raw) { var z = raw && raw.geschaeftszahlen; return z && z.status === 'CALCULATED' && isNum(z.umsatzWachstum) ? z.umsatzWachstum : null; }
+  /* Umsatzwachstum der jüngsten Periode; entfällt, wo es nichts über das Geschäft sagt (Regel und Begründung:
+     assets/vu-stock-sheet.js#recentGrowth, der Test hält beide gleich). */
+  function ttmGrowth(raw) {
+    var z = raw && raw.geschaeftszahlen; if (!z || z.status !== 'CALCULATED' || !isNum(z.umsatzWachstum)) return null;
+    var j = raw.fundamentals && raw.fundamentals.journey, rev = (j && j.available && j.tracks && j.tracks.revenue || []).filter(function (x) { return x && isNum(x.v); }).slice(-5), two = rev.slice(-2);
+    if (rev.some(function (x) { return x.v <= 0; })) return null;
+    if (z.basis !== 'FY' && two.length === 2 && isNum(z.umsatzTTM) && z.umsatzWachstum > -1 && z.umsatzTTM * 1e6 / (1 + z.umsatzWachstum) < Math.min(two[0].v, two[1].v) / 3) return null;
+    return z.umsatzWachstum;
+  }
+  /* Umsatz über mehrere Jahre und zuletzt, mit Zeitraum: „Umsatz +12 % pro Jahr über 10 Jahre, zuletzt −5 % in 12 Monaten“. */
+  function growthFact(raw) {
+    var h = raw && raw.fundamentals && raw.fundamentals.health, y = h && h.horizon && h.horizon.years, z = raw && raw.geschaeftszahlen, g = ttmGrowth(raw);
+    var c = h && (h.categories || []).filter(function (x) { return x && x.id === 'growth'; })[0], f = function (v) { return C.fmt({ kind: 'growth' }, Math.round(v * 100) / 100).replace(/,\d %$/, ' %'); }; /* erst runden: +21,9 % ist +22 % */
+    var neu = isNum(g) ? f(g) + (z.basis === 'FY' ? ' im Geschäftsjahr' + (z.zeitraum && z.zeitraum.fy ? ' ' + z.zeitraum.fy : '') : ' in 12 Monaten') : '';
+    var lang = c && isNum(c.value) && y > 1 ? 'Umsatz ' + f(c.value) + ' pro Jahr über ' + y + ' Jahre' : '';
+    return lang ? lang + (neu ? ', zuletzt ' + neu : '') : neu ? 'Umsatz ' + neu : null;
+  }
   /* Zuletzt angesehen (nur in diesem Browser, Bequemlichkeit). */
   var RECENT_KEY = 'vu-fundamental-recent-v1';
   function recent() { try { var a = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]'); return Array.isArray(a) ? a.filter(function (x) { return x && M.validTicker(x.t); }).slice(0, 5) : []; } catch (e) { return []; } }
@@ -1288,10 +1309,10 @@
   }
   /* Das Geschaeft in einem Satz (schwarz, mit Urteil). Das „?“ steht klein am Rand. */
   function storyCard(co, ctx) {
-    var bz = business(co.raw), g = ttmGrowth(co.raw), nm = C.current(co.book, C.BY_ID.net_margin, ctx);
+    var bz = business(co.raw), cu = cur(co) || 'USD', nm = C.current(co.book, C.BY_ID.net_margin, ctx);
     if (!bz) return emptyState({ id: 'business', title: 'Kein Urteil zum Geschäft', text: 'Für ' + co.name + ' fehlen Wachstum oder Marge über mehrere Jahre. Die Zahlen unten gelten trotzdem.' });
-    var facts = [isNum(g) ? 'Umsatz ' + C.fmt({ kind: 'growth' }, g).replace(/,\d %$/, ' %') + ' in 12 Monaten' : null,
-      isNum(nm.v) && nm.v > 0 && nm.v < 1 ? (co.region === 'EUROPE' ? 'von 100 € Umsatz bleiben ' + C.fmt({ kind: 'perShare' }, nm.v * 100, 'EUR') + ' Gewinn' : 'von ' + usdPlain(100, 0) + ' Umsatz bleiben ' + usdPlain(nm.v * 100, 2) + ' Gewinn') : null].filter(Boolean);
+    var facts = [growthFact(co.raw),
+      isNum(nm.v) && nm.v > 0 && nm.v < 1 ? 'von ' + (cu === 'USD' ? usdPlain(100, 0) : C.fmt({ kind: 'perShare' }, 100, cu).replace(/,00(?=\D|$)/, '')) + ' Umsatz ' + (nm.basis === 'TTM' ? 'der letzten zwölf Monate' : nm.fy ? 'im Geschäftsjahr ' + nm.fy : '') + ' bleiben ' + (cu === 'USD' ? usdPlain(nm.v * 100, 2) : C.fmt({ kind: 'perShare' }, nm.v * 100, cu)) + ' Gewinn' : null].filter(Boolean);
     return el('section', { class: 'fu-story', 'aria-label': 'Das Geschäft in einem Satz' }, [
       el('div', { class: 'fu-story-h' }, [el('span', { class: 'vu-ltag' }, ['Das Geschäft in einem Satz', qEl(BUSINESS_RULE, 'Wie entsteht das Urteil?')]), verdictEl(bz.kind, bz.label)]),
       el('p', { class: 'fu-story-t', text: bz.text + '.' }),
@@ -1347,7 +1368,7 @@
   /* Kapitel: zugeklappt als Zeilen; jede oeffnet ihren Bereich (die bisherigen Adressen bleiben die Ziele). */
   var CHAPTERS = [
     ['bilanz', 'Bilanz und Schulden', 'balance'], ['cashflow', 'Cashflow', 'cash'], ['bewertung', 'Bewertung', 'valuation'], ['branche', 'In der Branche', 'company'],
-    ['analysten', 'Analysten', 'analysts'], ['dividende', 'Dividende', 'dividend'], ['kennzahlen', 'Alle 60 Kennzahlen', 'income'], ['quellen', 'Quellen', 'source']];
+    ['analysten', 'Analysten', 'analysts'], ['dividende', 'Dividende', 'dividend'], ['kennzahlen', 'Alle Kennzahlen', 'income'], ['quellen', 'Quellen', 'source']];
   function chapterHref(t, id) {
     return id === 'bilanz' ? href(t, 'finanzen', '&t=bilanz') : id === 'cashflow' ? href(t, 'finanzen', '&t=cashflow') : id === 'branche' ? href(t, 'vergleich') : href(t, id);
   }
@@ -1406,8 +1427,8 @@
   }
   var CK_HELP = 'Eine Checkliste beschreibt, welche Bedingungen erfüllt sind. Sie sagt nichts über den künftigen Kurs. Schwellen: Methodik.';
   function ckUni(hits, U, of, list) {
-    return el('div', { class: 'fu-ck-uni' }, [el('div', {}, [el('b', { text: hits.length.toLocaleString('de-DE') + ' von ' + U.n.toLocaleString('de-DE') + ' Aktien' }), el('small', { text: 'erfüllen heute alle ' + of + ' Punkte' })]),
-      el('a', { class: 'vu-btn vu-btn--ink vu-btn--sm', href: CK.screenerHref(list) }, 'Im Screener')]);
+    return el('div', { class: 'fu-ck-uni' }, [el('div', {}, [el('b', { text: hits.length.toLocaleString('de-DE') + ' von ' + U.n.toLocaleString('de-DE') + ' US-Aktien' }), el('small', { text: 'erfüllen heute alle ' + of + ' Punkte' })]),
+      el('a', { class: 'vu-btn vu-btn--ink vu-btn--sm', href: CK.screenerHref(list, 'USA') }, 'Im Screener')]);
   }
   function ckSheet(co, U, list) {
     var row = U.get(co.t), r = CK.evaluate(list, function (col) { return row ? row[col] : null; }), hits = ckHits(U, list);
@@ -1422,7 +1443,7 @@
     pop('Checkliste ' + list.name, el('div', { class: 'fu-ck' }, [
       el('p', { class: 'vu-ltag', text: list.items.length + ' Punkte · jede Bedingung mit Haken' }),
       ckItems(list.items.map(function (i) { return { item: i }; })),
-      U && hits ? ckUni(hits, U, list.items.length, list) : el('a', { class: 'vu-btn vu-btn--ink vu-btn--block fu-gap', href: CK.screenerHref(list) }, 'Im Screener'),
+      U && hits ? ckUni(hits, U, list.items.length, list) : el('a', { class: 'vu-btn vu-btn--ink vu-btn--block fu-gap', href: CK.screenerHref(list, 'USA') }, 'Im Screener'),
       U && hits && hits.length ? el('div', { class: 'fu-ck-firms' }, hits.slice(0, 12).map(function (t) { var x = U.get(t); return el('a', fuStock(t, (x && x.n) || t, { class: 'fu-ck-firm' }), [frag(UI.logo(t)), el('b', { text: shortName((x && x.n) || t) })]); })) : null,
       U && hits && hits.length > 12 ? el('p', { class: 'fu-note', text: 'Die 12 größten nach Börsenwert. Alle ' + hits.length.toLocaleString('de-DE') + ' stehen im Screener.' }) : null,
       el('div', { class: 'fu-gap-s' }, helpEl(CK_HELP))]), 'fu-ck-sheet');
@@ -1615,7 +1636,7 @@
     }
     function paintFirms(multi) {
       var off = multi || period === 'quarterly';
-      put(firmRow, [el('span', { class: 'fu-fchip is-self' }, t)].concat(firms.map(function (x, i) {
+      put(firmRow, [el('span', { class: 'fu-fchip is-self' }, co.region === 'EUROPE' && co.ticker ? co.ticker : t)].concat(firms.map(function (x, i) {
         var bk = firmBooks[x], bad = bk === false || bk && def.kind === 'money' && bk.currency !== cu;
         return el('span', { class: 'fu-fchip is-on t' + i + (bad ? ' is-off' : ''), title: bad ? 'keine vergleichbaren Werte' : null }, [el('i', { class: 'sw sw-peer t' + i }), x,
           el('button', { type: 'button', class: 'fu-pchip-x', 'aria-label': x + ' entfernen', onclick: function () { removeFirm(x); } }, glyph('close', 'fu-glyph-sm'))]);

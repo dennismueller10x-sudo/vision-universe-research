@@ -22,7 +22,7 @@ test('EF-1 · Euro-Berichter: unverändert, Bewertung wie die Projektion', () =>
   assert.equal(e.converted, false);
   assert.equal(e.projection, p, 'keine Kopie, keine Änderung');
   const price = p.fundamentals.valuation.marketCap.value / p.fundamentals.valuation.marketCap.shares;
-  const v = EF.valuation(p, e.projection, { price, date: p.asOf });
+  const v = EF.valuation(p, e.projection, { price, date: '2026-06-15' }); // vor Ablauf der Dividendensaison (EF-5)
   near(v.pe, p.geschaeftszahlen.kgv, 5e-3);
   near(v.dividendYield, p.geschaeftszahlen.dividendenRendite, 5e-3);
   near(v.marketCap, p.fundamentals.valuation.marketCap.value, 1e-9);
@@ -65,10 +65,27 @@ test('EF-4 · Formeln: KGV nur bei Gewinn, Dividendenrendite aus gezahlter Divid
   const eps = (f.latest.ttm.eps_diluted || f.latest.annual.eps_diluted).v;
   near(v.pe, price / eps);
   const sh = (f.latest.annual.shares_outstanding || f.latest.annual.diluted_weighted_average_shares).v;
-  near(v.dividendYield, Math.abs(f.latest.annual.dividends_paid.v) / (price * sh));
+  near(v.dividendYield === null ? v.dividendYieldStale : v.dividendYield, Math.abs((f.latest.ttm.dividends_paid || f.latest.annual.dividends_paid).v) / (price * sh));
   for (const k of ['ttm', 'annual']) if (f.latest[k].eps_diluted) f.latest[k].eps_diluted.v = -1;
   const loss = EF.valuation(p, p, { price, date: '2026-12-18' });
   assert.equal(loss.pe, null);
   assert.equal(loss.reasons.pe, 'LOSS');
   assert.equal(EF.valuation(p, p, null).reason, 'NO_PRICE');
+});
+
+test('EF-5 · Dividendenrendite: veraltetes Geschäftsjahr zeigt keine Rendite (Regel aus unternehmen.js), zwölf Monate gehen vor', () => {
+  const p = JSON.parse(JSON.stringify(proj('ref_ALV_DE_XETR'))), f = p.fundamentals;
+  delete f.latest.ttm.dividends_paid;
+  const end = f.latest.annual.dividends_paid.end, tag = (n) => new Date(Date.parse(end) + n * 864e5).toISOString().slice(0, 10);
+  const frisch = EF.valuation(p, p, { price: 400, date: tag(170) });
+  assert.ok(frisch.dividendYield > 0);
+  assert.equal(frisch.dividendPeriod.art, 'GJ');
+  const alt = EF.valuation(p, p, { price: 400, date: tag(200) });
+  assert.equal(alt.dividendYield, null);
+  assert.equal(alt.reasons.dividendYield, 'DIVIDEND_PERIOD_STALE');
+  near(alt.dividendYieldStale, frisch.dividendYield);
+  f.latest.ttm.dividends_paid = { v: f.latest.annual.dividends_paid.v / 2, end: tag(180) };
+  const ttm = EF.valuation(p, p, { price: 400, date: tag(200) });
+  near(ttm.dividendYield, frisch.dividendYield / 2);
+  assert.equal(ttm.dividendPeriod.art, 'TTM');
 });

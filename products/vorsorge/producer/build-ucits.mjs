@@ -28,11 +28,14 @@ import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 import { land as normLand, sektor as normSektor } from "./lib/ucits-norm.mjs";
 import { splitBereinigt } from "../../../scripts/vorsorge/lsx-prices.mjs";
-import { performance as perfOf } from "../../../scripts/vorsorge/lib/performance.mjs";
+import { performance as perfOf, parseEcbHist } from "../../../scripts/vorsorge/lib/performance.mjs";
+import { packWeekly, navInEuro, gepruefteReihe, tickerZuordnung } from "./lib/ucits-serie.mjs";
+export { packWeekly };
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
 const require = createRequire(import.meta.url);
 const T = require(join(ROOT, "vorsorge/engines/ucits-taxonomy.js"));
+const { matchKey } = require(join(ROOT, "core/identity.js"));
 const args = Object.fromEntries(process.argv.slice(2).reduce((a, x, i, all) => (x.startsWith("--") ? [...a, [x.slice(2), all[i + 1]]] : a), []));
 const J = (p) => JSON.parse(readFileSync(p, "utf8"));
 const r2 = (v) => (v == null || !Number.isFinite(v) ? null : Math.round(v * 100) / 100);
@@ -143,22 +146,9 @@ export function pickName(collectorName, esmaName) {
 /** Kurzname fuer Karten: ohne "UCITS ETF", Anteilsklasse und Waehrungszusatz. */
 export function shortName(n) {
   return String(n || "").replace(/&amp;/g, "&").replace(/[®™]/g, "").replace(/\bUCITS\s*ETF\b/gi, "").replace(/\bETF\b/g, "").replace(/\((USD|EUR|GBP|CHF)\)/g, "")
-    .replace(/\b(Acc|Dist|Accumulating|Distributing|USD|EUR)\b/gi, "").replace(/\s*\[.*?\]/g, "").replace(/\(\s*\)/g, "").replace(/\s+\d[CD]\b/g, "").replace(/\s*-\s*$/, "").replace(/\s+/g, " ").trim();
+    .replace(/\b(Acc|Dist|Accumulating|Distributing|USD|EUR)\b/gi, "").replace(/\s*\[.*?\]/g, "").replace(/\(\s*\)/g, "").replace(/\s+\d[CD]\b/g, "").replace(/\s*[[(][^\])]*$/, "").replace(/\s*[-–]\s*$/, "").replace(/\s+/g, " ").trim();
 }
 const nameKey = (n) => cleanName(n).toUpperCase().replace(/\b(ACC|DIST|DIS|ACCUMULATING|DISTRIBUTING|USD|EUR|GBP|CHF|HEDGED|HDG|1C|1D|2C|C|D|A|B)\b/g, "").replace(/[^A-Z0-9]/g, "");
-
-/* Wochenkurve kompakt: [startDatum, [werte x 100 relativ zum ersten Wert = 10000]] */
-export function packWeekly(series) {
-  const s = series.filter(([d, v]) => d && v > 0);
-  if (s.length < 2) return null;
-  const out = []; let lastWk = null;
-  for (const [d, v] of s) {
-    const wk = Math.floor((Date.parse(d + "T00:00:00Z") / 864e5 + 3) / 7);
-    if (wk === lastWk) out[out.length - 1] = [d, v]; else { out.push([d, v]); lastWk = wk; }
-  }
-  const base = out[0][1];
-  return { von: out[0][0], bis: out.at(-1)[0], w: out.map(([, v]) => Math.round((v / base) * 10000)) };
-}
 
 function risiko(series) {
   if (!series?.length) return null;
@@ -311,6 +301,12 @@ async function main() {
   } catch { /* ohne Kurse kein Volumen in Fremdwaehrung */ }
   const eur = (v, w) => (v == null || !FX[w || "EUR"] ? null : v / FX[w || "EUR"]);
 
+  /* EZB-Reihen je Tag fuer Kursreihen in Euro (dieselbe Quelle wie die Wertentwicklung im Sammler); --ecb: lokale Datei. */
+  let ecb = null;
+  try {
+    ecb = parseEcbHist(args.ecb ? readFileSync(args.ecb, "utf8") : await fetch("https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.xml").then((r) => { if (!r.ok) throw Error("HTTP " + r.status); return r.text(); }));
+  } catch (e) { console.warn("EZB-Reihen nicht geladen: " + e.message + " (Reihen in Fremdwaehrung entfallen)"); }
+
   /* Aktienstamm: CUSIP -> Ticker, Quant-Faktoren, Geschaeftszahlen */
   const cusip = existsSync(join(ROOT, "hedgefonds/data/cusip-map.json")) ? J(join(ROOT, "hedgefonds/data/cusip-map.json")) : {};
   const glob = existsSync(join(ROOT, "discover/data/search/GLOBAL.json")) ? J(join(ROOT, "discover/data/search/GLOBAL.json")).entries : [];
@@ -326,11 +322,7 @@ async function main() {
   const FACT = ["quality", "growth", "momentum", "value", "profitability", "revisions", "risk"];
   const comp = (rec, f, id) => rec?.factors?.[f]?.components?.find((c) => c.id === id)?.raw ?? null;
   const stockFile = (t) => { const p = join(ROOT, `discover/data/stocks/US_REAL/${t}.json`); if (!existsSync(p)) return null; try { return J(p); } catch { return null; } };
-  const tickerFor = (p) => {
-    if (p.isin?.startsWith("US") && cusip[p.isin.slice(2, 11)]) return cusip[p.isin.slice(2, 11)].ticker;
-    if (p.ticker && (!p.isin || p.isin.startsWith("US"))) { const t = String(p.ticker).split(/\s/)[0].toUpperCase(); if (usByTicker.has(t)) return t; }
-    return null;
-  };
+  const tickerFor = tickerZuordnung({ stamm: usByTicker, cusip, matchKey, heim: new Set(euByIsin.keys()), best });
   const firmen = new Map(); // ticker -> Aktie mit Kennzahlen
   function aktie(t, p) {
     if (firmen.has(t)) return firmen.get(t);
@@ -373,7 +365,7 @@ async function main() {
       if (A?.q != null) { qw += w; qs += A.q * w; A.fx?.forEach((v, k) => { if (v != null) { fx[k][0] += v * w; fx[k][1] += w; } }); }
       if (A && (A.kgv != null || A.y)) fw += w;
       if (A?.y) for (const k of Object.keys(ys)) if (A.y[k] != null) { ys[k][0] += A.y[k] * w; ys[k][1] += w; }
-      let l = A?.l || normLand(p.land), s = A?.s || normSektor(p.sektor);
+      let l = (p.isin && !p.isin.startsWith("US") ? normLand(p.land) : null) || A?.l || normLand(p.land), s = A?.s || normSektor(p.sektor);
       if (!l && p.isin && euByIsin.has(p.isin)) l = normLand(euByIsin.get(p.isin).country);
       if ((!l || !s) && p.isin) { const st = isinStamm.get(p.isin); l = l || st?.l || isinLand(p.isin, p.klasse); s = s || st?.s || null; }
       // Kasse, Forderungen, Margin, Devisengeschaefte (z. B. HSBC "Capital Cash Ctrl"): kein Land, aber auch keine Luecke
@@ -406,7 +398,7 @@ async function main() {
   for (const r of uni.rows) if (fonds.has(r.isin) && best[r.isin]?.positionen?.length) { if (r.lei) byLei.set(r.lei, r.isin); byName.set(nameKey(fonds.get(r.isin).name), r.isin); }
 
   const K = ["1T", "1W", "1M", "6M", "1J", "3J", "5J", "10J"];
-  const rows = [], detail = {}, analysed = new Map();
+  const rows = [], detail = {}, analysed = new Map(), reihen0 = { nav: 0, kurs: 0, verworfen: 0 };
   const universe = uni.rows.filter((r) => !r.isin.startsWith("US") || r.lsx);
   // ETFs mit Anbieterdaten, die ESMA (noch) nicht als ETF fuehrt, kommen dazu.
   const known = new Set(universe.map((r) => r.isin));
@@ -476,8 +468,12 @@ async function main() {
     const navOk = z && Object.values(z).some((x) => x?.prozent != null);
     const zz = navOk ? z : lx?.perf?.zeitraeume || {};
     const ps = navOk ? "nav" : lx ? "kurs" : null;
-    const serie = navOk && navs[u.isin]?.reihe?.length ? packWeekly(navs[u.isin].reihe) : lx?.reihe?.length ? packWeekly(lx.reihe) : null;
-    const ri = navOk ? risiko(navs[u.isin]?.reihe) : null;
+    // Nur gepruefte Reihen in Euro (lib/ucits-serie.mjs); LS Exchange notiert in Euro und springt ein, wenn sie zum NAV passt.
+    const navE = navOk ? navInEuro(navs[u.isin], { waehrung: f?.waehrung || u.waehrung, name: f?.name || u.name, ecb }) : null;
+    const reihe = gepruefteReihe([navE, lx?.reihe], zz);
+    if ((navOk && navs[u.isin]?.reihe?.length) || lx?.reihe?.length) reihen0[reihe ? (reihe === navE ? "nav" : "kurs") : "verworfen"]++;
+    const serie = reihe ? packWeekly(reihe, "EUR") : null;
+    const ri = navOk && reihe ? risiko(reihe) : null;
     const vol = f ? eur(f.fondsvolumen, f.volWaehrung || f.waehrung) : null;
     // Risikoklasse: offiziell (KID/EPT) > Schwester-Anteilsklasse (offiziell) > berechnet nach PRIIPs aus dem Kursverlauf.
     let sx = null, sq = null, avx = null;
@@ -595,6 +591,6 @@ async function main() {
   writeFileSync(join(out, "gruppen.json"), JSON.stringify({ schema: "vu-vorsorge-ucits-gruppen-1.0.0", index: idx, labels: T.LABELS }));
   writeFileSync(join(out, "firmen.json"), JSON.stringify({ schema: "vu-vorsorge-ucits-firmen-1.0.0", faktoren: FACT, firmen: Object.fromEntries([...firmen].map(([t, f]) => [t, f])) }));
   for (const [k, v] of Object.entries(detail)) writeFileSync(join(out, "d", k + ".json"), JSON.stringify(v));
-  console.log(JSON.stringify(meta.anzahl), "Indexgruppen", idx.length, "Aktien", firmen.size);
+  console.log(JSON.stringify(meta.anzahl), "Kursreihen", JSON.stringify(reihen0), "Indexgruppen", idx.length, "Aktien", firmen.size);
 }
 if (import.meta.url === `file://${process.argv[1]}`) main().catch((e) => { console.error(e); process.exit(1); });

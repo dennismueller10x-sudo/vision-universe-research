@@ -245,7 +245,8 @@ export function build(options = {}) {
       suspectJump: rows.filter((r) => r.suspectJumpAt).length,
       suspectJumpConfirmed: rows.filter((r) => r.suspectJumpStatus === "CONFIRMED").length,
       weeklyMonthlyFromDailyHistory: mtfFromHistory },
-    skipped, formations: formationCounts,
+    /* formations zählt Formationen, patterns Aktien je Musterauswahl (gleich der Trefferliste des Screeners). */
+    skipped, formations: formationCounts, patterns: Model.patternStocks(rows),
     sources: {
       daily: "quant/data/product/technical-signals-v1 (Materialisierung, SPLIT_ADJUSTED, 270 Tagesbars + Vollhistorien-Features)",
       europe: "discover/data/europe (manifest.json, series-long; core/europe-analysis-input.js, Euro ueber quant/data/market/fx/ecb), technical/engine/europe.js#instrument",

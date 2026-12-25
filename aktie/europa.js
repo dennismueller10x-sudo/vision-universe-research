@@ -113,13 +113,14 @@
   }
 
   /** Elliott-Zeile des Europa-Index in der Form des Wellen-Index (applicable.rows), damit VUStockSheet.model.elliottOf gilt. */
+  /* direction und invalidation des Index stammen aus dem Szenario-Modell, nicht aus der Zählung (Owner 23.11.2026): sie stehen hier nicht. */
   var APPLICABLE = ["HIGH", "MODERATE"];
   function ewDocOf(ti, id) {
     var rows = ti && Array.isArray(ti.rows) ? ti.rows : null;
     if (!rows) return null;
     var pick = rows.filter(function (r) { return r && APPLICABLE.indexOf(r.elliottApplicable) >= 0; });
     var mine = rows.filter(function (r) { return r && r.t === id; })[0] || null;
-    var map = function (r) { return { t: r.t, n: r.n || r.t, cur: "€", tf: r.tf || null, asOf: r.asOf || null, close: isNum(r.close) ? r.close : null, el: r.elliott || null, st: r.structure || null, dir: r.direction || null, inv: isNum(r.invalidation) ? r.invalidation : null, app: r.elliottApplicable, cl: r.elliottClarity || null, rr: r.relabelRisk || null }; };
+    var map = function (r) { return { t: r.t, n: r.n || r.t, cur: "€", tf: r.tf || null, asOf: r.asOf || null, close: isNum(r.close) ? r.close : null, el: r.elliott || null, st: r.structure || null, dir: null, inv: null, app: r.elliottApplicable, cl: r.elliottClarity || null, rr: r.relabelRisk || null }; };
     return { known: !!mine, skipped: !mine && Array.isArray(ti.skipped) ? ti.skipped.filter(function (s) { return s && s.t === id; })[0] || null : null,
       applicable: { n: rows.length, count: pick.length, asOf: ti.reference || null, rows: mine && APPLICABLE.indexOf(mine.elliottApplicable) >= 0 ? [map(mine)] : [] } };
   }
@@ -165,10 +166,19 @@
     return { date: e.date, status: e.status, text: e.date.slice(8, 10) + "." + e.date.slice(5, 7) + "." + e.date.slice(0, 4) + " · " + art + " · " + REPORT_STATUS[e.status] };
   }
 
+  /* Versicherer: Fiscal.ai führt als Umsatz je Titel und Jahr verschiedene Größen (Versicherungsumsatz nach IFRS 17, gebuchte
+     Beiträge, dazu das Kapitalanlageergebnis: Allianz 150,5 → 123,1 Mrd. €, Aviva 2022 negativ). Ein Zwölf-Monats-Wachstum daraus
+     sagt nichts über das Geschäft und entfällt; der Umsatz selbst bleibt. Beteiligungsfirmen: VUStockSheet.model.recentGrowth. */
+  function zahlenOf(x) {
+    var g = x.fd && x.fd.geschaeftszahlen ? x.fd.geschaeftszahlen : null, sec = sectorOf(x.classification, x.id);
+    if (!g || !sec || sec[1] !== "Versicherungen" || !isNum(g.umsatzWachstum)) return g;
+    return Object.assign({}, g, { umsatzWachstum: null });
+  }
+  function model0() { return root.VUStockSheet && root.VUStockSheet.model; }
   function sourcesOf(x, keys) {
     var fd = x.fd || null, row = x.row || null, t = x.tech || null, p = x.price || null;
-    var detail = { symbol: x.ticker, companyName: x.name, was: "", exchange: x.venue || "", asOf: p ? p.date : null,
-      fundamentals: fd && fd.fundamentals ? fd.fundamentals : null, geschaeftszahlen: fd && fd.geschaeftszahlen ? fd.geschaeftszahlen : null,
+    var detail = { symbol: x.ticker, companyName: x.name, shortName: euShort(x.name, model0() && model0().shortName), was: "", exchange: x.venue || "", asOf: p ? p.date : null,
+      fundamentals: fd && fd.fundamentals ? fd.fundamentals : null, geschaeftszahlen: zahlenOf(x),
       metrics: { distanceTo52wHigh: t && isNum(t.distHigh) ? t.distHigh : null }, rawValues: { distanceToSMA200: t && isNum(t.dist200) ? t.dist200 : null },
       price: p ? { value: p.value } : null, nextReport: nextReportOf(x.termine, x.id, x.today) };
     var factors = (keys || []).map(function (k) {
@@ -200,7 +210,7 @@
     if (x.elliott) { x.elliott.href = href("elliott"); mods.elliott = x.elliott; } else delete mods.elliott;
     var g = x.fd && x.fd.geschaeftszahlen;
     if (g && g.status === "CALCULATED" && isNum(g.umsatzTTM) && /^[a-z]{3}_m$/.test(g.einheit || "") && g.einheit !== "usd_m" && x.compact)
-      v.facts.unshift({ label: "Umsatz 12 Monate", value: x.compact(g.umsatzTTM * 1e6, g.einheit.slice(0, 3).toUpperCase()), grade: "", tone: "mid" });
+      v.facts.unshift({ label: M && M.revenueLabel ? M.revenueLabel(g) : "Umsatz 12 Monate", value: x.compact(g.umsatzTTM * 1e6, g.einheit.slice(0, 3).toUpperCase()), grade: "", tone: "mid" });
     v.similar = (x.peers || []).map(function (p) { return { ticker: p.ticker, securityId: p.securityId, name: euShort(p.name, M && M.shortName), path: p.path || [], return12M: isNum(p.return12M) ? p.return12M : null, eu: true }; });
     if (x.row && x.row.asOf) v.asOf.quant = x.row.asOf;
     return v;

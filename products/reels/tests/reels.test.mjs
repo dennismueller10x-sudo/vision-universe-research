@@ -57,3 +57,18 @@ test("RS-5 Reels stehen sichtbar in der App: große Karte auf der Aktienseite, R
   assert.match(rh, /href="\/reels\/"/);
   assert.match(rh, /href="\/aktie\/#\/' \+ t \+ '\/reel"/);
 });
+
+test("RS-6 Suche findet europäische Kürzel, US-Kürzel mit Punkt und Firmennamen, auch mit Umlauten", () => {
+  const index = { ...JSON.parse(read("aktie/reel-content/index.json")).tickers, ...JSON.parse(read("aktie/reel-content/europa/index.json")).tickers };
+  assert.equal(S.finden("sap.de", index), "SAP.DE");
+  assert.equal(S.finden("brk.b", index), "BRK-B");
+  assert.equal(S.finden("msft", index), "MSFT");
+  assert.equal(S.finden("apple", index), null);
+  assert.equal(S.finden("", index), null);
+  const entries = [{ s: "AAPL", n: "Apple" }, { s: "APLE", n: "Apple Hospitality REIT" }, { s: "MAPL", n: "Mapple" }, { s: "X1", n: "Apple ohne Reel" }, { s: "MUV2.DE", n: "Münchener Rück" }];
+  const ix = { AAPL: 1, APLE: 1, MAPL: 1, "MUV2.DE": 1 };
+  assert.deepEqual(S.nachName("apple", entries, ix).map((x) => x.t), ["AAPL", "APLE"]);
+  for (const q of ["münchener", "Muenchener", "rück"]) assert.deepEqual(S.nachName(q, entries, ix).map((x) => x.t), ["MUV2.DE"], q);
+  assert.deepEqual(S.nachName("xqz", entries, ix), []);
+  assert.deepEqual(S.nachName("<", entries, ix), []);
+});

@@ -78,21 +78,6 @@ test("Corporate Actions sagen offen, dass kein Ereignisregister ausgeliefert wir
   assert.equal(r.reason, "NO_EVENT_REGISTER_PUBLISHED");
 });
 
-test("News-Vertrag liefert Stand und Maximalalter mit - der Verbraucher kann Veraltung zeigen", async () => {
-  const n = await c.getNews();
-  assert.equal(n.state, "AVAILABLE");
-  assert.ok(n.data.updatedAt);
-  assert.ok(Array.isArray(n.data.items));
-  assert.ok(Array.isArray(n.data.sources), "die News-Seite zeigt die Recherchequellen");
-});
-
-test("News-Vertrag: ein kaputter Feed wird UNAVAILABLE, nie eine leere Liste", async () => {
-  const kaputt = Client.create({ load: async () => { throw new Error("HTTP 404"); } });
-  const r = await kaputt.getNews();
-  assert.equal(r.state, "UNAVAILABLE");
-  assert.equal(r.reason, "SOURCE_MISSING");
-});
-
 test("Ein Ladefehler wird nicht gemerkt - der naechste Versuch laedt neu", async () => {
   let n = 0;
   const flaky = Client.create({ load: async () => { n++; if (n === 1) throw new Error("netz"); return { points: [["2026-10-02", 1]], to: "2026-10-02" }; } });

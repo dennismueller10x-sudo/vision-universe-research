@@ -127,7 +127,7 @@ export function pdfHtml(b, { font }) {
   if (C.megacaps) st.push([C.megacaps.bars.rows[0].label, C.megacaps.bars.rows[0].value, 'größte Bewegung der Schwergewichte']);
   const statHtml = st.map(([n, v, s]) => `<div class="stat${v > 0 ? ' l' : ''}"><div class="v">${pct(v)}</div><div class="n">${esc(n)}</div><div class="s">${esc(s)}</div></div>`);
   if (C.breadth) { const p = C.breadth.pairs[0], t = p.total || p.a + p.b; statHtml.push(`<div class="stat"><div class="v">${Math.round(p.b / t * 100)} %</div><div class="n">der US-Aktien im Minus</div><div class="s">${num(p.b, 0)} von ${num(t, 0)}</div></div>`);
-    statHtml.push(`<div class="stat"><div class="v">${C.breadth.pairs[1].b}</div><div class="n">neue 52-Wochen-Tiefs</div><div class="s">${C.breadth.pairs[1].a} neue Hochs</div></div>`); }
+    statHtml.push(`<div class="stat"><div class="v">${C.breadth.pairs[1].b}</div><div class="n">Schluss auf 52-Wochen-Tief</div><div class="s">${C.breadth.pairs[1].a} auf 52-Wochen-Hoch</div></div>`); }
   if (C.rates) { const r = C.rates.bars.rows.find((x) => x.label === 'US 10 Jahre'); if (r) statHtml.push(`<div class="stat"><div class="v">${sg(r.value)}${num(r.value, 0)} bp</div><div class="n">US-Rendite 10 Jahre</div><div class="s">auf ${esc(r.sub)}</div></div>`);
     (C.rates.bars2?.rows || []).slice(0, 2).forEach((r) => statHtml.push(`<div class="stat${r.value > 0 ? ' l' : ''}"><div class="v">${pct(r.value)}</div><div class="n">${esc(r.label)}</div><div class="s">${esc(r.sub)}</div></div>`)); }
   const glance = `<section class="page dark">${run(2, 'Auf einen Blick')}<div style="margin-top:6mm"><span class="ressort">Auf einen Blick</span><h2 class="h1">Der Börsentag in ${statHtml.slice(0, 9).length} Zahlen</h2></div>

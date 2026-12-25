@@ -1,5 +1,5 @@
 /* Produktbereich Reels (/reels/, Owner 07.12.2026): Beispiele aus den recherchierten Inhaltsdateien
-   (aktie/reel-content/<T>.json), Zähler und Kürzelsuche aus dem Verzeichnis (aktie/reel-content/index.json).
+   (aktie/reel-content/<T>.json), Zähler und Suche aus den Verzeichnissen (aktie/reel-content/index.json, europa/index.json), Firmennamen aus Discover.
    Die Seite rechnet nichts und bewertet nichts; abgespielt wird auf der Aktienseite /aktie/#/<T>/reel. */
 (function (root, factory) {
   var api = factory(root);
@@ -16,6 +16,19 @@
   function zahl(n) { return Number(n).toLocaleString("de-DE"); }
   function href(t) { return "/aktie/#/" + encodeURIComponent(t) + "/reel"; }
   function kuerzel(q) { var t = String(q || "").trim().toUpperCase().replace(/\./g, "-"); return /^[A-Z][A-Z0-9-]{0,9}$/.test(t) ? t : null; }
+  /* Kürzel im Verzeichnis: Europa mit Börsensuffix (SAP.DE), US-Aktien mit Bindestrich (BRK-B). */
+  function finden(q, index) { var t = String(q || "").trim().toUpperCase(); return index[t] ? t : index[kuerzel(q)] ? kuerzel(q) : null; }
+  function norm(s) { return String(s || "").toLowerCase().replace(/ß/g, "ss").replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim(); }
+  /* Firmenname: nur Aktien mit Reel; Namensanfang vor Wortanfang, kurze Namen zuerst. entries: discover/data/search/GLOBAL.json. */
+  function nachName(q, entries, index) {
+    var n = norm(q);
+    if (n.length < 2) return [];
+    return (entries || []).map(function (e) {
+      var name = norm(e.n), t = index[e.s] ? e.s : index[e.ticker] ? e.ticker : null;
+      return t && (" " + name).indexOf(" " + n) >= 0 ? { t: t, n: e.n, r: name.indexOf(n) === 0 ? 0 : 1, l: name.length } : null;
+    }).filter(Boolean).sort(function (a, b) { return a.r - b.r || a.l - b.l || (a.t < b.t ? -1 : 1); })
+      .filter(function (x, i, a) { return a.findIndex(function (y) { return y.t === x.t; }) === i; }).slice(0, 6);
+  }
 
   /* Karte eines Beispiels: Titelbild des Reels (Kürzel, Name, Hook) und die Geldquellen als Balken. */
   function card(c, name) {
@@ -33,13 +46,19 @@
   }
 
   function start(doc) {
-    var names = {};
+    var names = {}, lauf = 0;
     Array.prototype.forEach.call(doc.querySelectorAll("#rl-cards .rl-card"), function (a, i) { names[BEISPIELE[i]] = a.querySelector("b").textContent; });
-    var index = null;
-    fetch(BASE + "index.json").then(function (r) { return r.json(); }).then(function (ix) {
-      index = ix.tickers || {};
+    function laden(p) { return fetch(p).then(function (r) { if (!r.ok) throw new Error("HTTP_" + r.status); return r.json(); }); }
+    var index = null, namen = null;
+    /* US-Aktien und Europa liegen in zwei Verzeichnissen; fehlt Europa, bleibt die Suche für US-Aktien. */
+    var bereit = Promise.all([laden(BASE + "index.json"), laden(BASE + "europa/index.json").catch(function () { return {}; })]).then(function (ix) {
+      index = Object.assign({}, ix[1].tickers, ix[0].tickers);
       doc.getElementById("rl-count").textContent = zahl(Object.keys(index).length) + " Aktien mit recherchiertem Reel";
     }).catch(function () {});
+    function alleNamen() {
+      if (!namen) namen = laden("/discover/data/search/GLOBAL.json").then(function (d) { return d.entries || []; }, function () { namen = null; return []; });
+      return namen;
+    }
     Promise.all(BEISPIELE.map(function (t) { return fetch(BASE + t + ".json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }))
       .then(function (list) {
         var ok = list.filter(Boolean);
@@ -47,11 +66,26 @@
       });
     doc.getElementById("rl-search").addEventListener("submit", function (e) {
       e.preventDefault();
-      var t = kuerzel(doc.getElementById("rl-q").value), msg = doc.getElementById("rl-msg");
-      if (!t) { msg.textContent = "Bitte ein Börsenkürzel eingeben, zum Beispiel MSFT."; return; }
-      root.location.href = href(t);
+      var q = doc.getElementById("rl-q").value.trim(), msg = doc.getElementById("rl-msg"), seq = ++lauf;
+      if (!q) { msg.textContent = "Bitte ein Börsenkürzel oder einen Firmennamen eingeben, zum Beispiel MSFT."; return; }
+      bereit.then(function () {
+        if (seq !== lauf) return;
+        /* Verzeichnis nicht ladbar: Kürzel wie bisher direkt öffnen. */
+        var t = index ? finden(q, index) : kuerzel(q);
+        if (t) { root.location.href = href(t); return; }
+        if (!index) { msg.textContent = "Die Suche ist gerade nicht verfügbar. Bitte ein Börsenkürzel eingeben, zum Beispiel MSFT."; return; }
+        msg.textContent = "Suche …";
+        alleNamen().then(function (entries) {
+          if (seq !== lauf) return;
+          var hits = nachName(q, entries, index);
+          if (hits.length === 1 || (hits.length && norm(hits[0].n) === norm(q))) { root.location.href = href(hits[0].t); return; }
+          msg.innerHTML = hits.length
+            ? "Meinst du " + hits.map(function (x) { return '<a href="' + href(x.t) + '">' + esc(x.n) + " (" + esc(x.t) + ")</a>"; }).join(", ") + "?"
+            : "Zu „" + esc(q) + '“ gibt es noch kein Reel. <a href="/discover/#/suche">In allen Aktien suchen</a>';
+        });
+      });
     });
   }
 
-  return { BEISPIELE: BEISPIELE, card: card, kuerzel: kuerzel, href: href, start: start };
+  return { BEISPIELE: BEISPIELE, card: card, kuerzel: kuerzel, finden: finden, nachName: nachName, href: href, start: start };
 });

@@ -364,3 +364,28 @@ test("Heute neu im Chart: Auswahl steht im Index, die Startseite braucht den Scr
   const app = readFileSync(join(root, "technical/app.js"), "utf8");
   assert.match(app, /Array\.isArray\(ix\.fresh\)/, "Startseite nutzt die Auswahl aus dem Index");
 });
+
+test("Kacheln „Muster im Markt“: Zahl = Trefferliste (Aktien), jede Aktie einmal; alte meta.json zählt ehrlich Formationen", () => {
+  const rows = [{ formationActive: ["ASCENDING_TRIANGLE", "SYMMETRICAL_TRIANGLE"] }, { formationActive: ["RANGE_BREAKOUT"] }, { formationActive: ["RESISTANCE_BREAKOUT"] },
+    { formationActive: ["INVERSE_HEAD_AND_SHOULDERS"] }, { formationActive: ["GAP_DOWN"] }, { formationActive: ["BEAR_FLAG"] }, { formationActive: null }];
+  const n = M.patternStocks(rows);
+  assert.deepEqual([n.dreieck, n.rangeausbruch, n.breakout, n.kopfschulter, n.sks, n.lueckeauf, n.lueckeab, n.flaggeauf], [1, 1, 2, 0, 1, 0, 1, 0]);
+  assert.deepEqual(M.patternCount({ patterns: n, formations: {} }, "dreieck"), { n: 1, unit: "Aktien" });
+  assert.deepEqual(M.patternCount({ formations: { "ASCENDING_TRIANGLE:DETECTED": 1, "SYMMETRICAL_TRIANGLE:CONFIRMED": 1 } }, "dreieck"), { n: 2, unit: "Formationen" });
+  /* Jede Kachel führt auf genau ihre Formationen. */
+  const app = readFileSync(join(root, "technical/app.js"), "utf8");
+  const grid = new Function("return " + app.match(/var MUSTER_GRID = (\[\[[^]*?\]\]);/)[1])();
+  assert.equal(grid.length, 8);
+  for (const [name, types, , id] of grid) {
+    const s = M.stateFromParams ? M.stateFromParams({ muster: id }) : null, p = M.PATTERN_PILLS.find((x) => x.id === id);
+    assert.ok(p, name); assert.deepEqual([...p.types].sort(), [...types].sort(), name);
+    if (s) assert.deepEqual(s.patterns, [id]);
+  }
+  assert.match(app, /"high52", "höchstes Tageshoch seit 52 Wochen"/, "Regel newHigh52w misst das Tageshoch");
+});
+
+test("Chart Studio, Wochenansicht: Linie wirkt, wirkungslose Schichten sind gesperrt", () => {
+  const app = readFileSync(join(root, "technical/app.js"), "utf8");
+  assert.match(app, /Wochenkerzen", mode: studio\.mode, window: 0/);
+  assert.match(app, /weekly \? \[\] : studio\.range === "1J·W" \? WEEK_LAYERS : null/);
+});

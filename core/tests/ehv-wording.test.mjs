@@ -86,8 +86,8 @@ test("Hedgefonds: Quartalsband auf dem Start (gezeigt · gemeldet bis · nächst
   assert.match(home, /hpQuarter\(\)/);
   const tile = hedgeSrc.slice(hedgeSrc.indexOf("function hpQuarter() {"), hedgeSrc.indexOf("function hpStar("));
   for (const t of ['"gezeigt"', '"gemeldet"', '"Meldefrist"', '"nächste Meldung"', "periodDeadline(p)", "nextDeadline()"]) assert.ok(tile.includes(t), "Start: " + t);
-  for (const t of ['col("Gezeigt"', 'col("Gemeldet bis"', 'col("Nächste Meldungen"', '"Depots am "', '"45 Tage später"']) assert.ok(hedgeSrc.includes(t), t);
-  const pd = new Function(hedgeSrc.match(/function periodDeadline[\s\S]*?\n  \}\n/)[0] + "return periodDeadline;")();
+  for (const t of ['col("Gezeigt"', 'col("Gemeldet bis"', 'col("Nächste Meldungen"', '"Depots am "', '"Ende der Meldefrist"']) assert.ok(hedgeSrc.includes(t), t);
+  const pd = new Function(hedgeSrc.match(/function filingDay[\s\S]*?\n  \}\n/)[0] + hedgeSrc.match(/function periodDeadline[\s\S]*?\n  \}\n/)[0] + "return periodDeadline;")();
   const d = (x) => x.toISOString().slice(5, 10);
   assert.equal(pd("2026-06-30").getMonth(), 7); assert.equal(pd("2026-06-30").getDate(), 14);
   assert.equal(pd("2026-03-31").getMonth(), 4); assert.equal(pd("2026-12-31").getFullYear(), 2027);

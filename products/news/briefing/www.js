@@ -173,7 +173,7 @@
       for (var k = 0; k < 100; k++) dots += '<i class="' + (k < upP ? "up" : k < 100 - dnP ? "fl" : "") + '" style="transition-delay:' + k * 9 + 'ms"></i>';
       S.push({ id: "marktbreite", bg: "k", toc: dnP + " % der Aktien im Minus", html:
         '<div class="mb-in mb-duo"><div class="mb-col">' + tag("Eigene Auswertung", "dots") + '<div class="mb-huge" data-to="' + dnP + '" data-d="0" data-plain="1">' + dnP + ' %</div><h2 class="mb-claim mb-m">der ' + num(tot, 0) + " US-Aktien schlossen im Minus.</h2>" +
-        '<div class="mb-facts"><div><b>' + num(ad.a, 0) + "</b>gestiegen</div><div><b>" + num(ad.b, 0) + "</b>gefallen</div><div><b>" + hl.b + "</b>neue 52-Wochen-Tiefs, " + esc(hl.sub) + "</div></div></div>" +
+        '<div class="mb-facts"><div><b>' + num(ad.a, 0) + "</b>gestiegen</div><div><b>" + num(ad.b, 0) + "</b>gefallen</div><div><b>" + hl.b + "</b>Schluss auf 52-Wochen-Tief, " + esc(hl.sub) + "</div></div></div>" +
         '<div class="mb-col"><div class="mb-dots" role="img" aria-label="' + upP + " von 100 Punkten gestiegen, " + dnP + ' gefallen">' + dots + '</div><div class="mb-leg"><span class="l">gestiegen</span><span class="g">unverändert</span><span class="w">gefallen</span><span>1 Punkt = 1 %</span></div></div></div>' });
     }
 

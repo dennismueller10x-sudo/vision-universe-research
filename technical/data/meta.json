@@ -76,6 +76,26 @@
   "BULL_FLAG:CONFIRMED": 29,
   "CUP_WITH_HANDLE:DETECTED": 17
  },
+ "patterns": {
+  "dreieck": 782,
+  "breakout": 919,
+  "flagge": 455,
+  "wimpel": 184,
+  "doppelboden": 487,
+  "doppeltop": 389,
+  "sks": 431,
+  "keil": 437,
+  "kanal": 833,
+  "kontraktion": 90,
+  "range": 216,
+  "tasse": 17,
+  "luecke": 447,
+  "rangeausbruch": 189,
+  "kopfschulter": 271,
+  "lueckeauf": 229,
+  "lueckeab": 237,
+  "flaggeauf": 146
+ },
  "sources": {
   "daily": "quant/data/product/technical-signals-v1 (Materialisierung, SPLIT_ADJUSTED, 270 Tagesbars + Vollhistorien-Features)",
   "europe": "discover/data/europe (manifest.json, series-long; core/europe-analysis-input.js, Euro ueber quant/data/market/fx/ecb), technical/engine/europe.js#instrument",
@@ -92,7 +112,7 @@
   "chart": "/quant/data/product/technical-signals-v1/by-ticker/<T>.json.gz",
   "stock": "/technical/data/stock/<shardKey>.json"
  },
- "runtimeSec": 65,
+ "runtimeSec": 72,
  "stock": {
   "schema": "vu-technical-stock-1.0.0",
   "count": 5316,

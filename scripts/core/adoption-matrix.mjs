@@ -28,7 +28,6 @@ export const PRODUCTS = {
   Screener: { pages: ["screener/index.html", "quant/screener/index.html"], build: [] },
   Supertrader: { pages: ["supertrader/index.html", "supertrader/stock/AAPL/index.html"], build: ["scripts/supertrader/build.mjs"] },
   Technical: { pages: ["quant/technical/index.html"], build: ["scripts/technical/materialize-product-intelligence.mjs", "scripts/technical/run-technical-scale.mjs"] },
-  News: { pages: ["news/index.html"], build: [] },
   "Company Pages": { pages: [], extra: ["quant/app/page-stock.js", "quant/app/chart.js", "discover/ui/detail.js", "discover/ui/detail-fundamentals.js", "discover/ui/series-loader.js"], build: ["scripts/discover/build-discover-data.mjs"] },
   Status: { pages: ["status/index.html"], build: ["scripts/core/system-health.mjs", "scripts/core/diagnose.mjs"] }
 };

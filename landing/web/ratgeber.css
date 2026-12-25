@@ -468,11 +468,11 @@
 .rg-ell-t .rg-btn{padding:10px 16px}
 .rg-13f-k{font-size:13.5px!important;font-weight:700;color:#555!important;color:light-dark(#555555,#aaaaaa)!important}
 .rg-13f ul{list-style:none!important;margin:10px 0 0!important;padding:0}
-.rg-13f li{display:grid;grid-template-columns:minmax(0,1.4fr) 1fr 56px;gap:10px;align-items:center;margin-top:10px!important;list-style:none}
+.rg-13f li{display:grid;grid-template-columns:minmax(0,1.4fr) 1fr minmax(56px,max-content);gap:10px;align-items:center;margin-top:10px!important;list-style:none}
 .rg-13f li span{font-weight:700;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rg-13f li span em{font-style:normal;font-size:11.5px;background:#000;background:light-dark(#f4f4f4,#151515);color:#fff;color:light-dark(#000,#fff);border-radius:5px;padding:1px 5px;margin-left:4px}
 .rg-13f li i{height:18px;border-radius:0 6px 6px 0;background:#000;background:light-dark(#f4f4f4,#151515);width:calc(var(--w) * 1%)}
-.rg-13f li b{text-align:right;font-weight:900}
+.rg-13f li b{text-align:right;font-weight:900;white-space:nowrap}
 .rg-13f li small{grid-column:1/-1;margin-top:-6px;font-size:12px;color:#777;color:light-dark(#777777,#9c9c9c)}
 .rg-kacheln b.klein{font-size:16px;line-height:1.3}
 /* Runde 2b: Werte einzeilig, Kacheltitel auf dem Handy kleiner */
@@ -599,6 +599,8 @@
 .rg-il td:first-child,.rg-il th:first-child{color:#888;color:light-dark(#888888,#9c9c9c);width:34px}
 .rg-il td:nth-child(2){font-weight:800}
 .rg-il td:last-child,.rg-il th:last-child{text-align:right;font-weight:900;white-space:nowrap}
+/* Schmal: Zahl und Prozentzeichen bleiben sichtbar, lange Namen brechen um (Tabelle war 323 px in 304 px). */
+@media(max-width:480px){.rg-il table{font-size:13.5px}.rg-il th,.rg-il td{padding-left:4px;padding-right:4px}.rg-il th{letter-spacing:0;font-size:11px}.rg-il td:first-child,.rg-il th:first-child{width:24px}.rg-il td:nth-child(2){overflow-wrap:anywhere}}
 .rg-il.zu:not(.sucht) tr.mehr{display:none}
 .rg-il tr[hidden]{display:none}
 .rg-il .rg-btn{margin-top:14px}
