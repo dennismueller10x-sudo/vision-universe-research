@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {createHash} from 'node:crypto';
-import {build,root,SITE_PAGES} from '../scripts/build.mjs';
+import {build,root,SITE_PAGES,THEME_BOOT} from '../scripts/build.mjs';
 
 // Story-Website (Owner 17.11.2026). Bis dahin zeigte www eine zeitlose Vorschau ohne Finanzdaten; jetzt zeigt die
 // Seite Beispiele aus der App. Jede Zahl trägt dann ihren Datenstand, nichts lädt von fremden Adressen.
@@ -26,7 +26,8 @@ test('Story-Website: alle Produkte, Originalsymbole, Datenstand, keine fremden Q
   for(const path of ['index.html',...SITE_PAGES]){
     const html=await readFile(resolve(output,path),'utf8');
     // Strukturierte Daten (application/ld+json) sind ein Datenblock, kein ausführbares Skript; CSP betrifft sie nicht.
-    assert.doesNotMatch(html,/<style\b|<script(?![^>]*\b(?:src=|type="application\/ld\+json"))[^>]*>/,`${path}: kein Inline-Stil oder -Skript (CSP)`);
+    // Einzige Ausnahme: der Hell/Dunkel-Start THEME_BOOT, den die CSP genau über seinen Hash erlaubt (build.test.mjs).
+    assert.doesNotMatch(html.replace(`<script>${THEME_BOOT}</script>`,''),/<style\b|<script(?![^>]*\b(?:src=|type="application\/ld\+json"))[^>]*>/,`${path}: kein Inline-Stil oder -Skript (CSP)`);
     assert.doesNotMatch(html,/(?:src|poster)="https?:/,`${path}: keine fremden Bilder oder Filme`);
     assert.doesNotMatch(html,/href="#"/,`${path}: keine Platzhalter-Links`);
     assert.doesNotMatch(html.replace(/keine (?:Anlage)?[Ee]mpfehlung/g,''),/Empfehlung|Kaufsignal|Kursziel|\bSignal/,`${path}: Wortwahl`);

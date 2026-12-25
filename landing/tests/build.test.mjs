@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {resolve,dirname} from 'node:path';
-import {build,root,validateConfig} from '../scripts/build.mjs';
+import {build,root,validateConfig,THEME_BOOT,THEME_BOOT_HASH} from '../scripts/build.mjs';
+import {createHash} from 'node:crypto';
 
 test('Ohne Einrichtung bleibt das Formular auch ohne JavaScript gesperrt',async()=>{
   const output=resolve(root,'tests/output/blocked');await build({output});
@@ -10,6 +11,18 @@ test('Ohne Einrichtung bleibt das Formular auch ohne JavaScript gesperrt',async(
   assert.match(html,/<fieldset disabled>/);assert.match(html,/data-ready="false"/);assert.doesNotMatch(html,/<form[^>]*action=/);
   assert.match(html,/noch nicht entgegennehmen/);assert.match(html,/noindex, nofollow/);
   assert.match(await readFile(resolve(output,'_headers'),'utf8'),/form-action 'none'/);
+});
+test('Hell/Dunkel blockiert das erste Bild nicht: Inline-Start mit CSP-Hash, theme.js mit defer (Ladezeit 25.12.2026)',async()=>{
+  const output=resolve(root,'tests/output/theme');await build({output});
+  assert.equal(THEME_BOOT_HASH,"'sha256-"+createHash('sha256').update(THEME_BOOT).digest('base64')+"'");
+  for(const f of ['index.html','magazin/index.html','news/index.html','impressum/index.html']){
+    const html=await readFile(resolve(output,f),'utf8');
+    assert.ok(html.includes(`<script>${THEME_BOOT}</script>`),f+': Inline-Start fehlt');
+    assert.match(html,/<script src="\/web\/theme\.js\?v=[0-9a-f]{16}" defer><\/script>/,f+': theme.js ohne defer');
+    assert.doesNotMatch(html,/<script src="[^"]*theme\.js[^"]*"><\/script>/,f+': theme.js blockiert');
+    const csp=html.match(/http-equiv="Content-Security-Policy" content="([^"]*)"/);if(csp)assert.ok(csp[1].replaceAll('&#39;',"'").includes(THEME_BOOT_HASH),f+': Hash fehlt in der CSP');
+  }
+  assert.ok((await readFile(resolve(output,'_headers'),'utf8')).includes(THEME_BOOT_HASH));
 });
 test('Ungültige oder unvollständige Konfiguration wird abgelehnt',()=>{
   for(const config of [{apiKey:'TEST-SECRET'}, {actionUrl:'https://evil.example/serve/id'}, {actionUrl:'https://test.sibforms.com/serve/TEST'}, {actionUrl:'/api/waitlist/signup',doubleOptInVerified:true,privacyReviewed:true,privacyHtmlPath:'privacy.html',sourceAttribute:'EMAIL'}])assert.throws(()=>validateConfig(config));
