@@ -220,7 +220,7 @@
     if (EUR.length) h += shead('sec-europa', 'Europa', 'Kurse und Zahlen in Euro') + rail(EUR);
     h += shead('sec-beliebt', 'Beliebte Reports', 'Trefferzahl von heute') + rail(POP);
     h += shead('sec-discover', 'Aus Discover', LIDS.length + ' Listen') + rail(LIDS.map(function (id) { return lst(id); }));
-    h += shead('sec-themen', 'Themen als Report', THEMES.length + ' Themen · 1 Jahr · ab 300 Mio. $ Börsenwert') + '<div class="rail">' + FEAT.filter(function (t) { return DLIST['thema-' + t[0]]; }).map(themeTile).join('') +
+    h += shead('sec-themen', 'Themen als Report', THEMES.length + ' Themen · 1 Jahr · ab ' + V.usd(3e8, 0, 'USD') + ' Börsenwert') + '<div class="rail">' + FEAT.filter(function (t) { return DLIST['thema-' + t[0]]; }).map(themeTile).join('') +
       '<a class="tile tap tm all" href="#/alle-themen"><span class="ti">' + sv(I.grid, 26) + '</span><b>Alle ' + THEMES.length + ' Themen</b><span class="xs mut">von Bau bis Wasserstoff</span></a></div>';
     h += shead('sec-rueck', 'Rückblick', 'Woche, Monat, Jahr') + rail(BACK);
     h += shead('sec-div', 'Dividende', 'aus den Unternehmensberichten') + rail(DIV);

@@ -119,6 +119,8 @@
     var z = c && c.plain && c.plain.zahl;
     return z && z.label ? String(z.label).replace(/^in (\d+) Monaten$/, function (m, n) { return n + ' Mon.'; }).replace(/ · (\d+) Jahre$/, function (m, n) { return ' · ' + n + ' J.'; }) : '';
   }
+  /* Untergrenze der Reports (fest in US-Dollar), Darstellung nur über den gemeinsamen Formatierer */
+  function minCap() { var M = window.VUFx && window.VUFx.Format; return M ? M.formatCompact(3e8, 'USD', { numberLocale: 'de-DE', decimals: 0 }) : '300 Mio. USD'; }
   function price(c) { var p = val(c.price); return isNum(p) ? (D.Cards && D.Cards.money ? D.Cards.money(p, c.asOf) : '–') : '–'; }
 
   /* Kurslinie (C06 klein): Punkte der Karte oder die Reihe hinter priceSeries.path, erst wenn sichtbar. */
@@ -356,7 +358,7 @@
     var upToday = cards.filter(function (c) { return val(c.changePercent) > 0; }).length, hasToday = cards.filter(function (c) { return isNum(val(c.changePercent)); }).length;
     page.insertAdjacentHTML('beforeend', '<div class="vu-grid dv3-tiles" style="--vu-cols:3">' + U().tile('Aktien', String(total), total > n ? 'im Kern des Themas' : 'im Thema') +
       shareTile('12 Monate', up12, has12) + shareTile('Heute', upToday, hasToday) + '</div>' +
-      U().help('„' + up12 + ' / ' + has12 + ' im Plus“: ' + up12 + ' der ' + has12 + (total > n ? ' gezeigten' : '') + ' Firmen stehen heute höher als vor einem Jahr.' + (total > n ? ' Reports zählt nur Aktien ab 300 Mio. $ Börsenwert, deshalb kann die Zahl dort abweichen.' : '')) +
+      U().help('„' + up12 + ' / ' + has12 + ' im Plus“: ' + up12 + ' der ' + has12 + (total > n ? ' gezeigten' : '') + ' Firmen stehen heute höher als vor einem Jahr.' + (total > n ? ' Reports zählt nur Aktien ab ' + minCap() + ' Börsenwert, deshalb kann die Zahl dort abweichen.' : '')) +
       (theme.rowId && (total > n || (tm && tm.erweitert)) ? '<p class="vu-mu dv3-themescope">' + (total > n ? 'Gezeigt sind die ' + n + ' stärksten von ' + total + ' Aktien im Kern des Themas. ' : '') +
         (tm && tm.erweitert ? 'Weitere ' + tm.erweitert + ' nennen das Thema in ihrer Geschäftsbeschreibung (erweiterter Kreis). ' : '') +
         '<a href="/screener/?f=' + encodeURIComponent((tm && tm.erweitert ? 'themeWide' : 'theme') + ':in:' + theme.rowId.replace(/^thema-/, '')) + '">Alle im Screener</a></p>' : '') +

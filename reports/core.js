@@ -59,7 +59,7 @@
   /* Discover-Listen: Der Datenstand trägt nur die vorderen Plätze (die Karten der Reihe), nicht alle Aktien der Reihe. */
   function listNote(b) {
     var l = b.indexOf('list:') === 0 ? LISTS[b.slice(5)] : null;
-    return l && l.matched > l.symbols.length ? 'Grundlage: ' + nf(l.symbols.length, 0) + ' Aktien von den vorderen Plätzen der Discover-Reihe (ab 300 Mio. $ Börsenwert), nicht alle ' + nf(l.matched, 0) + ' Aktien der Reihe.' : '';
+    return l && l.matched > l.symbols.length ? 'Grundlage: ' + nf(l.symbols.length, 0) + ' Aktien von den vorderen Plätzen der Discover-Reihe (ab ' + usd(3e8, 0, 'USD') + ' Börsenwert), nicht alle ' + nf(l.matched, 0) + ' Aktien der Reihe.' : '';
   }
   /* Kennzahlen, für die mindestens eine Zeile einen Wert hat: eine Spalte nur aus Strichen sagt nichts. */
   function withValue(keys, ids) { return keys.filter(function (k) { return C[k] && ids.some(function (i) { return C[k][i] != null; }); }); }
@@ -404,7 +404,7 @@
   }
   window.addEventListener('resize', fit);
 
-  window.VUR = { F: F, C: C, D: D, run: run, isEU: isEU, region: function () { return REG; }, nUS: NUS, countries: EUB ? EUB.countries : {}, euIndexes: Object.keys(EU_IDX), secName: secName, grpName: grpName, val: val, enc: enc, dec: dec, fmt: fmt, limit: limit, nf: nf, ruleText: ruleText, baseLabel: baseLabel, dateDe: dateDe, stand: stand, listNote: listNote, withValue: withValue, watchlist: watchlist, store: store,
+  window.VUR = { F: F, C: C, D: D, run: run, isEU: isEU, region: function () { return REG; }, nUS: NUS, countries: EUB ? EUB.countries : {}, euIndexes: Object.keys(EU_IDX), secName: secName, grpName: grpName, val: val, enc: enc, dec: dec, fmt: fmt, limit: limit, usd: usd, nf: nf, ruleText: ruleText, baseLabel: baseLabel, dateDe: dateDe, stand: stand, listNote: listNote, withValue: withValue, watchlist: watchlist, store: store,
     names: NAMES, loadProfiles: function (r) { return loadProfiles(r, run(r)); }, facts: facts, dayDe: dayDe, html: function () { return lastHtml; }, number: function () { [].forEach.call(document.querySelectorAll('#pdf .pn'), function (e, i, a) { e.textContent = (i + 1) + ' / ' + a.length; }); },
     pdf: function (r) { cur = r; res = run(r); renderPdf(); return res; } };
 })();
