@@ -30,7 +30,7 @@ const sha = (b) => createHash('sha256').update(b).digest('hex');
 const days = (a, b) => (Date.parse(b) - Date.parse(a)) / 86400000;
 
 /** Einträge eines ZIP (zentrales Verzeichnis), ohne Dateisystem. */
-function zipEntries(b) {
+export function zipEntries(b) {
   let eocd = -1;
   for (let i = b.length - 22; i >= Math.max(0, b.length - 65557); i--) if (b.readUInt32LE(i) === 0x06054b50) { eocd = i; break; }
   if (eocd < 0) return null;
@@ -45,7 +45,7 @@ function zipEntries(b) {
   return out;
 }
 /** Ein ZIP mit genau einem Eintrag (gespeichert, unkomprimiert) für den unveränderten Leser. */
-function singleEntryZip(name, data) {
+export function singleEntryZip(name, data) {
   const nm = Buffer.from(name);
   const local = Buffer.alloc(30); local.writeUInt32LE(0x04034b50, 0); local.writeUInt32LE(data.length, 18); local.writeUInt32LE(data.length, 22); local.writeUInt16LE(nm.length, 26);
   const central = Buffer.alloc(46); central.writeUInt32LE(0x02014b50, 0); central.writeUInt32LE(data.length, 20); central.writeUInt32LE(data.length, 24); central.writeUInt16LE(nm.length, 28);

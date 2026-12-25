@@ -108,7 +108,15 @@
    "cron": "41 6 * * 6",
    "timer": "waker",
    "enabled": true,
-   "note": "Zeitplan-Schalter im Repo (Owner 20.12.2026, statt Repo-Variable): enabled true/false; Takt <=100 Credits je Lauf, Monatsdeckel 300."
+   "note": "Zeitplan-Schalter im Repo (Owner 20.12.2026, statt Repo-Variable): enabled true/false; Takt <=100 Credits je Lauf, Monatsdeckel 250 (seit 22.12.2026, vorher 300)."
+  },
+  {
+   "id": "benzinga-ratings",
+   "workflow": "benzinga-ratings.yml",
+   "cron": "29 7 * * 3",
+   "timer": "waker",
+   "enabled": true,
+   "note": "Analysten-Ratings (Benzinga) Delta: Takt <=60 Credits je Lauf, Monatsdeckel hart 180 (analyst_sync_log). Owner-Freigabe 22.12.2026."
   },
   {
    "id": "europe-discover-refresh",

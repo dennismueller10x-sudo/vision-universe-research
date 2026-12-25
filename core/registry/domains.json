@@ -564,6 +564,7 @@
         "Exact-MIC runtime freshness: lag 0 current, lag 1 delayed, lag 2–3 limited, >3 blocked; the rule-based calendar window is derived from data and run date (core/europe-exchange-calendar.js), expiry still fails closed.",
         "Daily Marketstack refresh (europe-discover-refresh.yml) runs only while its entry in core/registry/schedule.json is enabled (field enabled, in the repository since 20.12.2026); one /eod request per listing except the known-invalid symbols of the last refresh (HTTP 422, kept BLOCKED), cap 600 credits, quota reserve 5,000.",
         "Technical, Quant, SuperTrader and Backtesting remain separately gated.",
+        "Marketstack zuerst (Owner 21.12.2026): scripts/marketstack/europe-gap-venue-fill.mjs (europe-close-fill.yml, mode marketstack) ruft die Heimatlinie fuer Luecken im Analysefenster erneut ab und fuellt den Rest mit dem Schluss desselben Titels an einem ISIN-gebundenen Ersatzplatz (provenance.fill.marketstack.byVenue); Tage ohne Handel an jedem Platz bei Nebenwerten stehen in provenance.noTrade (Technical/Elliott zaehlen sie nicht als fehlend), am Ersatzplatz bestaetigte Kursbewegungen in provenance.priceJumps, Marketstack-Splits in corporateActions (method MARKETSTACK_EOD_SPLIT_FACTOR). Fiscal nur fuer den Rest.",
         "Kursluecken (Marketstack-Fehltage) fuellt scripts/firecrawl/europe-close-fill.mjs (europe-close-fill.yml, gleicher Erzeuger-Baum, gleiche Concurrency-Gruppe) mit umgerechneten Fiscal.ai-Schluessen; gefuellte Tage stehen in provenance.fill.dates (nur Schluss). Zeitplan woechentlich (samstags 06:41 UTC, <=100 Credits je Lauf, Monatsdeckel 300), an/aus ueber enabled im Eintrag europe-close-fill (core/registry/schedule.json)."
       ]
     },
@@ -592,7 +593,7 @@
       "knownGaps": [
         "Zuerst DAX; Quellenliste von Hand gepflegt (scripts/official-filings/de-esef-sources.json).",
         "Banken und Versicherer ohne Umsatz.",
-        "Keine Quant-Eingabe."
+        "Quant-Eingabe fuer Quant Europa (Fundamentalfaktoren) mit angenommenem Veroeffentlichungsdatum (Quartal/TTM +60 Tage, Geschaeftsjahr +120 Tage); die Projektion fuehrt kein operatives Ergebnis TTM und keine Quartalsreihen: fehlende TTM-Werte rechnet Quant aus dem letzten veroeffentlichten Geschaeftsjahr (Datum filed ab 14 Tagen nach Jahresende, sonst +120 Tage), Boersenwert = letzter Schluss x verwaesserte Durchschnittsaktienzahl des Geschaeftsjahres; revenueGrowthTtmYoy bleibt leer."
       ]
     },
     {
@@ -613,13 +614,63 @@
       "schedule": "woechentlich dienstags 05:23 UTC ueber den Wecker, an/aus ueber enabled im Eintrag europe-fundamentals (core/registry/schedule.json; inkrementell, <=150 Credits je Lauf, Monatsdeckel 500); sonst manuell",
       "freshness": { "kind": "hours", "warnAfter": 336, "staleAfter": 1080 },
       "consumers": [
-        "Discover Europe (Aktienseite: Fundamentals, Hook, Geschaeftszahlen)"
+        "Discover Europe (Aktienseite: Fundamentals, Hook, Geschaeftszahlen)",
+        "Quant Europa (Fundamentalfaktoren, scripts/quant/build-europe-quant.mjs)"
       ],
       "knownGaps": [
         "Bewertung (KGV, KUV, FCF-Rendite, Boersenwert) zum Kurs des Abruftags; zwischen zwei Abrufen nicht nachgefuehrt.",
         "Nur Titel des Europa-Katalogs; companyKey = MIC_Ticker, abweichende Schluessel in scripts/firecrawl/fiscal-company-keys.json (nicht gefundene Titel: index.json notFound, neuer Versuch nach 90 Tagen).",
         "Halbjahresberichter ohne TTM (Basis Geschaeftsjahr); Werte sind der juengste Stand (restated), nicht point-in-time.",
-        "Keine Quant-Eingabe."
+        "Quant-Eingabe fuer Quant Europa (Fundamentalfaktoren) mit angenommenem Veroeffentlichungsdatum (Quartal/TTM +60 Tage, Geschaeftsjahr +120 Tage); die Projektion fuehrt kein operatives Ergebnis TTM und keine Quartalsreihen: fehlende TTM-Werte rechnet Quant aus dem letzten veroeffentlichten Geschaeftsjahr (Datum filed ab 14 Tagen nach Jahresende, sonst +120 Tage), Boersenwert = letzter Schluss x verwaesserte Durchschnittsaktienzahl des Geschaeftsjahres; revenueGrowthTtmYoy bleibt leer."
+      ]
+    },
+    {
+      "id": "europeEarningsCalendar",
+      "activation": {"state": "ACTIVATING", "decision": "Steuerung 22.12.2026 (Owner-Freigabe Rest-Guthaben): Quartalstermine Europa aus dem Fiscal-Terminkalender (Firecrawl Alexandria events/calendar) und eigener Schaetzung aus den Geschaeftszahlen."},
+      "label": "Europe earnings dates (Fiscal.ai, Schaetzung)",
+      "layer": "CORE",
+      "group": "Securities",
+      "critical": false,
+      "artifact": "/discover/data/europe/termine.json",
+      "timestamp": ["generatedAt"],
+      "records": "counts.withNext",
+      "role": "Naechster Termin fuer Geschaeftszahlen je europaeischem Titel (Datum, Periode, Status CONFIRMED/PROVIDER_ESTIMATE/ESTIMATE, Quelle). Anbieter-Termine aus dem Fiscal-Terminkalender (15 Credits je Seite, nach Land), sonst eigene Schaetzung aus discover/data/europe/fundamentals (Meldedatum Vorjahr + 1 Jahr, Quartalsende + 45 Tage). Keine Rohdaten (core/rights/fiscal-display.json, EARNINGS_CALENDAR).",
+      "producer": "scripts/firecrawl/europe-earnings-calendar.mjs",
+      "workflow": "europe-earnings-calendar.yml",
+      "schedule": "manuell (mode schaetzung 0 Credits; mode abruf: einmal im Monat DE, GB, FR fuer 6 Wochen, ~90 Credits, Monatsdeckel)",
+      "freshness": { "kind": "none" },
+      "consumers": [
+        "Aktienseite Europa (aktie/europa.js, Zeile Naechste Zahlen im Abschnitt Analyse)"
+      ],
+      "knownGaps": [
+        "Schaetzungen sind als geschaetzt gekennzeichnet; Halbjahresmelder werden wie Quartalsmelder geschaetzt.",
+        "Anbieter-Termine nur fuer die zuletzt abgefragten Laender und das Zeitfenster des Laufs; danach gilt die Schaetzung.",
+        "Watchlist, Mein-Dashboard und Kalender lesen die Termine noch nicht (US-Termine sind seit 17.12.2026 mit Company Intelligence abgeschaltet)."
+      ]
+    },
+    {
+      "id": "europeClassification",
+      "label": "Europe Sektor und Branche (SIC wie US)",
+      "layer": "CORE",
+      "group": "Securities",
+      "critical": false,
+      "artifact": "/discover/data/europe/classification.json",
+      "timestamp": ["asOf"],
+      "records": "counts.entries",
+      "role": "Sektor und Branche je europaeischem Titel (securityId) in derselben Taxonomie wie die US-Aktien: SEC-SIC vierstellig (sic4, sic2, sicDivision wie quant/data/product/sic-peer-taxonomy-v1.json), Sektor nach products/screener/producer/sic.mjs#sectorFromSic (Zahlungsabwickler Finanzen wie PAYMENTS_FIN), Branche = SIC-Hauptgruppe. Gepflegte Quelle discover/config/europe-classification.json (SEC-Code der US-Notierung, sonst Geschaeftstaetigkeit mit Begruendung; Holdings und Mischkonzerne nach groesstem Umsatzbereich).",
+      "producer": "scripts/discover/build-europe-classification.mjs",
+      "workflow": null,
+      "schedule": "manuell bei Aenderung der Quelle (neue Titel im Europa-Katalog: Eintrag in discover/config/europe-classification.json ergaenzen, Erzeuger laufen lassen); Abdeckung pruefen mit node scripts/discover/build-europe-classification.mjs --check",
+      "freshness": {"kind": "none"},
+      "consumers": [
+        "Discover Europe (Aktienseite: Zeile Sektor · Branche, discover/engines/europe-detail.js#applyClassification)",
+        "Screener Europa (products/screener/producer/build-europe.mjs: sec, sic2, sic4)",
+        "Reports (Spalte sec der Europa-Zeilen ueber universe-EUROPE.json)",
+        "Quant Europa (Vergleichsgruppen sic4/sicDivision gegen US-Aktien derselben Branche; Join ueber securityId)"
+      ],
+      "knownGaps": [
+        "Neue Titel aus Europa-Aufnahmen bekommen erst mit einem Quelleintrag eine Zuordnung (--check meldet sie); kein Anbieterabruf.",
+        "Zuordnung nach aktuellem Geschaeftsmodell, keine Historie (wie die US-SIC: snapshotMode CURRENT_ONLY)."
       ]
     },
     {
@@ -631,14 +682,14 @@
       "artifact": "/quant/data/product/europe-quant-v1.json",
       "timestamp": ["asOf"],
       "records": "counts.eligible",
-      "role": "Eignung je europaeischem Titel (Historie, Luecken, ungeklaerte Kursspruenge, Aktualitaet) und Momentum/Risiko nach quant-v2.json in der eigenen Grundgesamtheit EUROPE, DAX als Vergleichsindex; kein Quant Score, solange die Fundamentalfaktoren fehlen. Liest die Europa-Reihen ueber core/europe-market-data.js.",
+      "role": "Eignung je europaeischem Titel (Historie, Luecken, ungeklaerte Kursspruenge, Aktualitaet) Momentum/Risiko und Fundamentalfaktoren (Geschaeftszahlen aus discover/data/europe/fundamentals, Annahme: Quartal/TTM 60, Geschaeftsjahr 120 Tage nach Periodenende veroeffentlicht) nach quant-v2.json in der eigenen Grundgesamtheit EUROPE, DAX als Vergleichsindex; Quant Score (vu-quant-score-1.0.0) ab 60 % belegtem Gewicht. Liest die Europa-Reihen ueber core/europe-market-data.js.",
       "producer": "scripts/quant/build-europe-quant.mjs",
       "workflow": "quant-europe.yml",
-      "schedule": "nach jedem erfolgreichen Europa-Tagesrefresh und jeder Lueckenfuellung (workflow_run); sonst manuell",
+      "schedule": "nach jedem erfolgreichen Europa-Tagesrefresh, jeder Lueckenfuellung und jedem Lauf der Europa-Geschaeftszahlen (workflow_run); sonst manuell",
       "freshness": {"kind": "none"},
-      "consumers": ["Quant Europa (/quant/europa/)", "Supertrader Europa Schattenlauf (intern, nur Lauf-Artefakt)"],
+      "consumers": ["Quant-Rangliste (Filter Region) und Quant-Aktienseite (/quant/#/aktie/<securityId>)", "Supertrader Europa Schattenlauf (intern, nur Lauf-Artefakt)"],
       "knownGaps": [
-        "Fundamentalfaktoren (Qualitaet, Wachstum, Bewertung, Ertragskraft) fuer Europa noch nicht angebunden: kein Quant Score.",
+        "Profitabilitaet und Bewertung teils auf Geschaeftsjahresbasis statt TTM (fiscalYearBasis je Titel); Boersenwert aus der verwaesserten Durchschnittsaktienzahl des Geschaeftsjahres, nicht der ausstehenden Zahl; Berichterstatter in US-Dollar mit Notierung in anderer Waehrung ohne Boersenwert (REPORTING_CURRENCY_MISMATCH, Aktienzahl evtl. in ADS); Umsatzwachstum TTM fehlt (keine Quartalsreihe); Revisions wie in den USA BLOCKED_EXTERNAL; seit europe-quant-2.0.0 jede Komponente im US-Massstab eingestuft (quant/engines/europe-us-scale.js; US-Rohwerte nur lesend aus factor-evidence-v1 bzw. compute() auf quant/data/sec/consumer); Branche und Branchenvorlage nach SIC wie in den USA aus discover/data/europe/classification.json (ohne Datei: SIC-Bereich aus der Fiscal-Vorlage); Beta gegen den DAX.",
         "Nur Schlusskurse: 52-Wochen-Hoch auf Schlussbasis, kein Volumen.",
         "Beta erst, wenn discover/data/europe/benchmark/dax.json veroeffentlicht ist (#3099)."
       ],

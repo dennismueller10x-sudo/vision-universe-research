@@ -20,7 +20,8 @@
  *   - Titel mit Identitaets-Quarantaene: nur marktweite Marketstack-Ausfaelle (>= 50 % des Handelsplatzes),
  *   - Titel, deren veroeffentlichtes Anzeigefenster der Regelkalender nicht reproduziert (kein sicherer Neubau).
  * Nie gefuellt: vor dem ersten und nach dem letzten echten Marketstack-Tag (der letzte Punkt bleibt immer echt; der
- * Tagesrefresh vergleicht ihn mit Marketstack). Keine Rueckverlaengerung der Historie in diesem Schritt.
+ * Tagesrefresh vergleicht ihn mit Marketstack). Die Rueckverlaengerung der Historie vor den Anbieterbeginn macht scripts/firecrawl/europe-close-extend.mjs
+ * (gleiche Kennzeichnung in provenance.fill.dates, eigener Block provenance.fill.extension).
  *
  * Kennzeichnung: gefuellte Tage stehen in provenance.fill.dates der Reihen (closeOnly: es gibt nur den Schluss, Hoch und
  * Tief werden nie erfunden). Beweiskette: Punkte, Segmente, Anzeigefenster und Nachweise (discoverChart, ranges,
@@ -91,6 +92,9 @@ const round = (x) => Number(x.toFixed(x < 1 ? 6 : 4));
  *  Der naechste Lauf traegt sie einmal nach (fill.recordedFailedRuns). Nur Zaehlungen. */
 export const UNRECORDED_FAILED_RUNS = Object.freeze([
   Object.freeze({ runId: "50644541690", at: "2026-12-20T15:33:56Z", mode: "incremental", credits: 277, failure: "BLOCKED_SHARE_LIMIT_EXCEEDED:125>37" }),
+  // Abruf erfolgreich (191 Fuell- und 5 Preisweg-Credits), die Pruefung gegen die Uhr scheiterte am Test, nichts committet.
+  Object.freeze({ runId: "50874077643", at: "2026-12-21T19:17:25Z", mode: "incremental", credits: 196, failure: "VERIFY_FAILED_AFTER_FETCH" }),
+  Object.freeze({ runId: "50890270566", at: "2026-12-21T20:30:00Z", mode: "incremental", credits: 196, failure: "VERIFY_FAILED_AFTER_FETCH:FUTURE_CLOSE_IN_CALENDAR" }),
 ]);
 const bump = (o, k, n = 1) => { o[k] = (o[k] || 0) + n; return o; };
 
@@ -137,7 +141,10 @@ export function marketDayStatus({ checked, has }) {
 /* ------------------------------------------------------------------ Luecken einer Reihe */
 /** Quellluecken der langen Reihe: zwei aufeinanderfolgende echte Tage A, B mit fehlenden Regelkalender-Sitzungen
  *  dazwischen, bei denen B in den veroeffentlichten Segmenten ein Segment beginnt (der Quellkalender sah dort eine Luecke). */
-export function sourceGaps(points, segments, mic) {
+/** Ende der Rueckverlaengerung einer Reihe (provenance.fill.extension.to, europe-close-extend.mjs) oder null: Luecken bis
+ *  dorthin liegen vor dem Anbieterbeginn (Fiscal hatte den Tag nicht) und sind keine Marketstack-Quellluecken. */
+export const extensionEnd = (series) => { const t = series?.provenance?.fill?.extension?.to; return typeof t === "string" ? t : null; };
+export function sourceGaps(points, segments, mic, notThrough = null) {
   if (points.length < 2) return [];
   const sessions = Calendar.sessions(mic, points[0][0], points.at(-1)[0]).map((x) => x.date);
   const idx = new Map(sessions.map((d, i) => [d, i]));
@@ -148,6 +155,7 @@ export function sourceGaps(points, segments, mic) {
     if (!idx.has(a[0]) || !idx.has(b[0])) continue;
     const n = idx.get(b[0]) - idx.get(a[0]) - 1;
     if (n <= 0) continue;
+    if (notThrough && b[0] <= notThrough) continue;
     gaps.push({ a, b, ia: idx.get(a[0]), ib: idx.get(b[0]), missing: sessions.slice(idx.get(a[0]) + 1, idx.get(b[0])), sourceBreak: starts.has(b[0]) });
   }
   return gaps;
@@ -160,7 +168,7 @@ export function bridgeGap(gap, ctx) {
   const refuseAll = (reason) => { res.refused[reason] = days; return res; };
   if (!gap.sourceBreak) return refuseAll("NOT_A_SOURCE_GAP");
   if (ctx.annotated && ctx.annotated.has(gap.b[0])) return refuseAll("NON_GAP_BREAK");
-  if (days > RULES.maxGapSessions) return refuseAll("GAP_TOO_LONG");
+  if (days > (ctx.maxGapSessions ?? RULES.maxGapSessions)) return refuseAll("GAP_TOO_LONG");
   const fa = ctx.fiscal.get(gap.a[0]), fb = ctx.fiscal.get(gap.b[0]);
   if (!(fa > 0) || !(fb > 0)) return refuseAll("ANCHOR_MISSING_IN_FISCAL");
   const rA = gap.a[1] / fa, rB = gap.b[1] / fb;
@@ -206,7 +214,7 @@ export function rebuildSegments(oldSegments, points, gapFills) {
 
 /** Fuellplan eines Titels (rein, ohne I/O). */
 export function planTitle({ long, mic, fiscal, dayStatus, identityProtected, marketWide, annotated }) {
-  const gaps = sourceGaps(long.points, long.segments, mic);
+  const gaps = sourceGaps(long.points, long.segments, mic, extensionEnd(long));
   const fills = [], refused = {}; let filledDays = 0;
   for (const gap of gaps) {
     const r = bridgeGap(gap, { fiscal, dayStatus, identityProtected, marketWide, annotated });
@@ -239,7 +247,7 @@ export function selectTitles({ catalog, long, state, overrides, mode, scope = "a
     const companyKey = companyKeyOf(sec, overrides);
     if (!companyKey) continue;
     const series = long.get(sec.securityId);
-    const gaps = sourceGaps(series.points, series.segments, l.mic).filter((g) => g.sourceBreak);
+    const gaps = sourceGaps(series.points, series.segments, l.mic, extensionEnd(series)).filter((g) => g.sourceBreak);
     const prev = state[sec.securityId];
     let reason = null;
     if (mode === "sample") reason = "SAMPLE";
@@ -266,7 +274,15 @@ export function assertOnlyAdded(before, after, filledDates, id = "") {
 /** calendarSha: Map MIC -> Kalender-Hash, den die neuen Fenster binden (calendarBinding; Standard der aktuelle Regel-Hash).
  *  Ein Titel, dessen Neubau scheitert, bleibt unveraendert (failed); ein Titel, den die Fuellung sperren wuerde, steht in
  *  harmed (der Aufrufer laesst ihn weg und mergt neu); die 5-%-Grenze meldet failure statt zu werfen. */
-export function mergeFill({ baseline, fills, now, calendarSha = null }) {
+/** Quelle der Fuellung: Standard Fiscal (dieser Erzeuger); scripts/marketstack/europe-gap-venue-fill.mjs uebergibt
+ *  die Marketstack-Quelle (Wiederabruf und Ersatzplatz). provFill(alt, Tage, plan, Punkte) baut provenance.fill. */
+export const FISCAL_FILL_SOURCE = Object.freeze({
+  meta: (now) => ({ kind: "FISCAL_CLOSE_GAP_FILL", version: VERSION, provider: "FISCAL_AI", via: "FIRECRAWL_ALEXANDRIA", method: "RATIO_BRIDGED_CLOSE", closeOnly: true, evaluatedAt: now }),
+  evidence: (plan) => ({ version: VERSION, provider: "FISCAL_AI", companyKey: plan.companyKey, fiscalResponseSha256: plan.fiscalResponseSha256, filledDatesSha256: hash(plan.filledDates), rules: RULES }),
+  // Ein frueherer Marketstack-Eintrag (Ersatzplatz) bleibt erhalten; die Tage stehen weiter in dates.
+  provFill: (old, dates, plan, points, meta) => ({ ...(old?.marketstack ? { marketstack: old.marketstack } : {}), ...meta, rightsRef: "core/rights/fiscal-display.json", dates }),
+});
+export function mergeFill({ baseline, fills, now, calendarSha = null, source = FISCAL_FILL_SOURCE }) {
   const catalog = structuredClone(baseline.catalog);
   const files = { series: new Map(), long: new Map() }, rows = [], failed = new Map();
   const pristine = new Map(baseline.catalog.securities.map((s, i) => [s.securityId, i]));
@@ -277,21 +293,26 @@ export function mergeFill({ baseline, fills, now, calendarSha = null }) {
     const l = s.listings[0], base = l.discoverChart, maxOld = base.ranges.MAX, long = baseline.long.get(s.securityId), one = baseline.series.get(s.securityId);
     const { points, segments } = plan;
     const lastDate = points.at(-1)[0];
-    if (lastDate !== long.points.at(-1)[0] || points[0][0] !== long.points[0][0]) throw Error("FILL_CHANGED_SERIES_ENDS:" + s.securityId);
+    // Rueckverlaengerung (europe-close-extend.mjs): nur Tage VOR dem ersten veroeffentlichten Schluss kommen hinzu.
+    const ext = plan.extendedDates?.length ? plan.extendedDates : null;
+    if (lastDate !== long.points.at(-1)[0]) throw Error("FILL_CHANGED_SERIES_ENDS:" + s.securityId);
+    if (ext ? !(points[0][0] === ext[0] && ext.at(-1) < long.points[0][0] && ext.every((d) => plan.filledDates.includes(d))) : points[0][0] !== long.points[0][0]) throw Error("FILL_CHANGED_SERIES_ENDS:" + s.securityId);
     assertOnlyAdded(long.points, points, plan.filledDates, s.securityId);
-    const evidence = { version: VERSION, provider: "FISCAL_AI", companyKey: plan.companyKey, fiscalResponseSha256: plan.fiscalResponseSha256, filledDatesSha256: hash(plan.filledDates), rules: RULES };
-    const fillMeta = { kind: "FISCAL_CLOSE_GAP_FILL", version: VERSION, provider: "FISCAL_AI", via: "FIRECRAWL_ALEXANDRIA", method: "RATIO_BRIDGED_CLOSE", closeOnly: true, evaluatedAt: now };
-    const sourceInputSha256 = hash({ previous: maxOld.sourceInputSha256, fill: evidence });
-    const maxPatch = { pointsSha256: hash(points), segmentsSha256: hash(segments), observationCount: points.length, sourceInputSha256 };
-    const maxProof = { ...maxOld, ...maxPatch, fill: { ...fillMeta, filled: plan.filledDates.length } };
-    maxProof.evidenceRef = { verified: true, sha256: hash({ previous: maxOld.evidenceRef.sha256, fill: evidence, pointsSha256: maxProof.pointsSha256, segmentsSha256: maxProof.segmentsSha256, calendarSha256: maxOld.calendarSourceSha256, immutableExclusionsSha256: maxOld.immutableExclusionsSha256 }) };
+    const evidence = source.evidence(plan);
+    const fillMeta = source.meta(now);
+    const proofKey = source.proofKey || "fill";
+    const sourceInputSha256 = hash({ previous: maxOld.sourceInputSha256, [proofKey]: evidence });
+    const maxPatch = { pointsSha256: hash(points), segmentsSha256: hash(segments), observationCount: points.length, sourceInputSha256,
+      ...(ext ? { firstDate: points[0][0], spanDays: (Date.parse(lastDate) - Date.parse(points[0][0])) / DAY } : {}) };
+    const maxProof = { ...maxOld, ...maxPatch, [proofKey]: { ...fillMeta, [proofKey === "fill" ? "filled" : "extended"]: plan.filledDates.length } };
+    maxProof.evidenceRef = { verified: true, sha256: hash({ previous: maxOld.evidenceRef.sha256, [proofKey]: evidence, pointsSha256: maxProof.pointsSha256, segmentsSha256: maxProof.segmentsSha256, calendarSha256: maxOld.calendarSourceSha256, immutableExclusionsSha256: maxOld.immutableExclusionsSha256 }) };
     const cut = yearBefore(lastDate), shortPoints = points.filter((p) => p[0] > cut), shortSegments = segments.map((g) => g.filter((p) => p[0] > cut)).filter((g) => g.length);
     const shortFilled = plan.filledDates.filter((d) => d > cut);
     const shortProof = { ...base, firstDate: shortPoints[0][0], observationCount: shortPoints.length, spanDays: (Date.parse(lastDate) - Date.parse(shortPoints[0][0])) / DAY,
-      pointsSha256: hash(shortPoints), segmentsSha256: hash(shortSegments), sourceInputSha256, fill: { ...fillMeta, filled: shortFilled.length } };
+      pointsSha256: hash(shortPoints), segmentsSha256: hash(shortSegments), sourceInputSha256, [proofKey]: { ...fillMeta, [proofKey === "fill" ? "filled" : "extended"]: shortFilled.length } };
     shortProof.evidenceRef = { verified: true, sha256: hash({ parent: maxProof.evidenceRef.sha256, pointsSha256: shortProof.pointsSha256, segmentsSha256: shortProof.segmentsSha256 }) };
     const ranges = {};
-    for (const [k, r] of Object.entries(base.ranges)) ranges[k] = k === "MAX" ? maxProof : { ...r, ...maxPatch, evidenceRef: maxProof.evidenceRef, fill: maxProof.fill };
+    for (const [k, r] of Object.entries(base.ranges)) ranges[k] = k === "MAX" ? maxProof : { ...r, ...maxPatch, evidenceRef: maxProof.evidenceRef, [proofKey]: maxProof[proofKey] };
     Object.keys(base).forEach((k) => delete base[k]);
     Object.assign(base, shortProof, { ranges });
     l.history = { ...l.history, observations: shortPoints.length };
@@ -302,8 +323,12 @@ export function mergeFill({ baseline, fills, now, calendarSha = null }) {
     const w1 = displayWindow(shortPoints, shortSegments, cal1, l.mic, shortProof, identitySha);
     if (identitySha !== EMPTY_IDENTITY && w1.chartStatus === "CHART_READY" && oldDisplay["1Y"].chartStatus !== "CHART_READY") w1.chartStatus = "CHART_LIMITED";
     const fresh = displayWindow(points, segments, calMax, l.mic, maxProof, identitySha);
-    if (!sameStructure(fresh, oldDisplay.MAX, ["segmentStartDates", "displaySegmentsSha256"])) throw Error("FILL_CHANGED_SAFE_HISTORY:" + s.securityId);
-    const wMax = contractWindow(oldDisplay.MAX, fresh, long.points, plan.filledDates, maxProof, identitySha, bound);
+    let wMax;
+    if (ext) wMax = extensionWindow(oldDisplay.MAX, fresh, long.points, points, calMax, maxProof, identitySha, bound);
+    else {
+      if (!sameStructure(fresh, oldDisplay.MAX, ["segmentStartDates", "displaySegmentsSha256"])) throw Error("FILL_CHANGED_SAFE_HISTORY:" + s.securityId);
+      wMax = contractWindow(oldDisplay.MAX, fresh, long.points, plan.filledDates, maxProof, identitySha, bound);
+    }
     const policies = { "1Y": publicWindow(w1) };
     for (const k of Object.keys(oldDisplay)) if (k !== "1Y") policies[k] = wMax;
     l.discoverDisplay = { ...l.discoverDisplay, ranges: policies };
@@ -311,9 +336,9 @@ export function mergeFill({ baseline, fills, now, calendarSha = null }) {
       price: { value: w1._window.points.at(-1)[1] }, priceSeries: { points: w1._window.points }, visualQualityStatus: w1._q.visualQualityStatus,
       logoQuality: s.logo?.status === "LOGO_SUSPECT" ? "LOGO_FALLBACK" : s.logo?.status, performanceComparable: w1._segments.length === 1, cardFundamentals: s.cardFundamentals };
     if (s.homeCardQuality) s.homeCardQuality = Home.homeCardQuality(card);
-    const prov = (p, ev, dates) => ({ ...p, evidenceRef: ev, sourceInputSha256, fill: { ...fillMeta, rightsRef: "core/rights/fiscal-display.json", dates } });
-    files.series.set(s.securityId, { ...one, points: shortPoints, segments: shortSegments, provenance: prov(one.provenance, shortProof.evidenceRef.sha256, mergeDates(one.provenance?.fill?.dates, shortFilled, shortPoints)) });
-    files.long.set(s.securityId, { ...long, points, segments, provenance: prov(long.provenance, maxProof.evidenceRef.sha256, mergeDates(long.provenance?.fill?.dates, plan.filledDates, points)) });
+    const prov = (p, ev, dates, pts) => ({ ...p, evidenceRef: ev, sourceInputSha256, fill: source.provFill(p?.fill, dates, plan, pts, fillMeta) });
+    files.series.set(s.securityId, { ...one, points: shortPoints, segments: shortSegments, provenance: prov(one.provenance, shortProof.evidenceRef.sha256, mergeDates(one.provenance?.fill?.dates, shortFilled, shortPoints), shortPoints) });
+    files.long.set(s.securityId, { ...long, points, segments, provenance: prov(long.provenance, maxProof.evidenceRef.sha256, mergeDates(long.provenance?.fill?.dates, plan.filledDates, points), points) });
     rows.push({ securityId: s.securityId, filled: plan.filledDates.length, filled1Y: shortFilled.length,
       before: { segments1Y: oldDisplay["1Y"].segmentStartDates.length, missingRatio1Y: oldDisplay["1Y"].missingRatio, status1Y: oldDisplay["1Y"].chartStatus },
       after: { segments1Y: w1.segmentStartDates.length, missingRatio1Y: w1.missingRatio, status1Y: w1.chartStatus, missingRatioMax: wMax.missingRatio, statusMax: wMax.chartStatus } });
@@ -402,8 +427,38 @@ export function contractWindow(old, fresh, oldPoints, filledDates, proof, identi
     longestMissingGapSessions: q.longestMissingGapSessions, missingRatio: ratio, segmentStartDates: fresh.segmentStartDates, displaySegmentsSha256: fresh.displaySegmentsSha256, chartStatus };
 }
 
+/** Langes Fenster nach einer Rueckverlaengerung (europe-close-extend.mjs): Struktur (sicherer Anfang, Segmentgrenzen,
+ *  Anzeige-Hash) aus dem Regelkalender ueber der verlaengerten Reihe; ab dem alten sicheren Anfang muss sie die
+ *  veroeffentlichte Struktur unveraendert reproduzieren. Die alte Fehlquote wird zerlegt und um die Sitzungen des neu
+ *  sichtbaren Stuecks fortgeschrieben (wie extendWindow im Tagesrefresh, nur nach vorne). Ein gesperrtes Fenster wird
+ *  nicht verlaengert, ein Status wird nie besser. */
+export function extensionWindow(old, fresh, oldPoints, points, calendar, proof, identitySha, calendarSha = CALENDAR_SOURCE_SHA256) {
+  if (old.chartStatus === "CHART_BLOCKED") throw Error("EXTENSION_WINDOW_BLOCKED");
+  const p = publicWindow(fresh), oldStart = old.safeHistoryStart;
+  if (p.safeHistoryStart > oldStart) throw Error("EXTENSION_CHANGED_SAFE_HISTORY");
+  const after = (list) => list.filter((d) => d > oldStart);
+  if (JSON.stringify(after(p.segmentStartDates)) !== JSON.stringify(after(old.segmentStartDates))) throw Error("EXTENSION_CHANGED_SEGMENTS");
+  const obs = oldPoints.filter((x) => x[0] >= oldStart).length;
+  const oldMissing = Math.round(old.missingRatio * obs / (1 - old.missingRatio));
+  if (oldMissing / (obs + oldMissing) !== old.missingRatio) throw Error("PREVIOUS_WINDOW_NOT_DECOMPOSABLE");
+  const extObs = points.filter((x) => x[0] >= p.safeHistoryStart && x[0] < oldStart).length;
+  const extSessions = calendar.sessions.filter((x) => (x.date || x) >= p.safeHistoryStart && (x.date || x) < oldStart).length;
+  if (extSessions < extObs) throw Error("EXTENSION_OFF_CALENDAR");
+  const missing = oldMissing + extSessions - extObs, ratio = missing / (obs + extObs + missing), q = fresh._q;
+  const unsafe = q.breaks.some((b) => ["UNKNOWN_BREAK", "UNSAFE_BREAK"].includes(b.classification));
+  const rank = ["CLEAN", "MINOR_GAPS", "MAJOR_GAPS", "BROKEN"], worst = (a, b) => rank[Math.max(rank.indexOf(a), rank.indexOf(b))];
+  const status = (s) => worst(s, q.largeGapCount || ratio > 0.1 ? "MAJOR_GAPS" : missing || q.breaks.length ? "MINOR_GAPS" : "CLEAN");
+  let chartStatus = unsafe ? "CHART_BLOCKED" : !q.largeGapCount && !q.breaks.length && ratio <= 0.02 ? "CHART_READY" : "CHART_LIMITED";
+  if (chartStatus === "CHART_READY" && old.chartStatus !== "CHART_READY") chartStatus = "CHART_LIMITED";
+  return { ...old, sourcePointsSha256: proof.pointsSha256, sourceSegmentsSha256: proof.segmentsSha256, calendarSha256: calendarSha, identityQuarantineDatesSha256: identitySha,
+    safeHistoryStart: p.safeHistoryStart, truncated: p.truncated, reasonCodes: p.reasonCodes,
+    visualQualityStatus: status(old.visualQualityStatus), originalVisualQualityStatus: worst(old.originalVisualQualityStatus, p.originalVisualQualityStatus),
+    longestMissingGapSessions: q.longestMissingGapSessions, missingRatio: ratio, segmentStartDates: p.segmentStartDates, displaySegmentsSha256: p.displaySegmentsSha256, chartStatus };
+}
+
 /** Schreibt die neue Projektion in das Erzeuger-Verzeichnis (gleiche Huellen wie der Tagesrefresh). */
-export async function writeFill({ root, out, baseline, merged, fillState, now }) {
+/** stateKey: Feld des Manifests fuer den Laufstand (Fiscal: fill; Marketstack-Ersatzplatz: marketstackFill). */
+export async function writeFill({ root, out, baseline, merged, fillState, now, stateKey = "fill" }) {
   const output = resolve(out);
   if (output.startsWith(resolve(root) + "/") && output !== resolve(root, OUT_REL)) throw Error("OWNED_OUTPUT_PATH_REQUIRED");
   const manifest = structuredClone(baseline.manifest);
@@ -418,7 +473,7 @@ export async function writeFill({ root, out, baseline, merged, fillState, now })
   manifest.catalog = await emit("catalog.json", merged.catalog);
   manifest.generatedAt = now;
   manifest.publication = merged.publication;
-  manifest.fill = fillState;
+  manifest[stateKey] = fillState;
   Isolation.verify(manifest, merged.catalog, sha);
   await emit("manifest.json", manifest);
   return manifest;
@@ -456,7 +511,7 @@ export function titleBlocker(s, one, long, binding) {
  *  Nachbarschluessen (keine Fiscal-Werte; nie geschrieben). Prueft die Beweiskette, nicht die Kurse. */
 export function probePlan(long, mic) {
   const fiscal = new Map(long.points);
-  for (const g of sourceGaps(long.points, long.segments, mic)) {
+  for (const g of sourceGaps(long.points, long.segments, mic, extensionEnd(long))) {
     const span = g.ib - g.ia;
     g.missing.forEach((d, k) => fiscal.set(d, g.a[1] * Math.pow(g.b[1] / g.a[1], (k + 1) / span)));
   }
@@ -627,7 +682,9 @@ async function runFill({ root = ROOT, out, call, ledger, mode = "incremental", s
   report.credits = ledger.used; report.fatal = ledger.fatal ? (ledger.fatal.code || ledger.fatal.status || "FATAL") : null;
   const runs = [...(prevFill.runs || []), { at: now, mode, scope, planned: todo.length, fetched: report.fetched, credits: ledger.used, titlesFilled: report.titlesFilled, daysFilled: report.daysFilled, refused: report.refused, refusedTitles: report.refusedTitles, notFound: report.notFound.length, errors: report.errors.length }].slice(-20);
   const fillState = { kind: "FISCAL_CLOSE_GAP_FILL", version: VERSION, provider: "FISCAL_AI", via: "FIRECRAWL_ALEXANDRIA", rightsRef: "core/rights/fiscal-display.json", method: "RATIO_BRIDGED_CLOSE", closeOnly: true, rules: RULES,
-    evaluatedAt: now, creditsByMonth, marketDays, titles: Object.fromEntries(Object.entries(state).sort(([a], [b]) => a.localeCompare(b))), runs: [...failedRuns, ...runs].sort((a, b) => a.at.localeCompare(b.at)).slice(-20), recordedFailedRuns };
+    evaluatedAt: now, creditsByMonth, marketDays, titles: Object.fromEntries(Object.entries(state).sort(([a], [b]) => a.localeCompare(b))), runs: [...failedRuns, ...runs].sort((a, b) => a.at.localeCompare(b.at)).slice(-20), recordedFailedRuns,
+    // Stand der Rueckverlaengerung (europe-close-extend.mjs) bleibt erhalten.
+    ...(prevFill.extension ? { extension: prevFill.extension } : {}) };
   report.remaining = remainingGaps(baseline, merged);
   // Ein gefuellter Titel darf durch die Fuellung nie gesperrt werden (oben schon herausgenommen; hier nur die Schranke).
   const harmed = merged.newlyBlocked.filter((id) => fills.has(id));
@@ -642,7 +699,7 @@ export function remainingGaps(baseline, merged) {
   for (const s of baseline.catalog.securities) {
     if (s.listings[0].discoverPublication?.status === "BLOCKED") continue;
     const long = merged.files.long.get(s.securityId) || baseline.long.get(s.securityId);
-    const gaps = sourceGaps(long.points, long.segments, s.listings[0].mic).filter((g) => g.sourceBreak);
+    const gaps = sourceGaps(long.points, long.segments, s.listings[0].mic, extensionEnd(long)).filter((g) => g.sourceBreak);
     const cut = yearBefore(long.points.at(-1)[0]);
     const n1 = gaps.reduce((n, g) => n + g.missing.filter((d) => d > cut).length, 0);
     daysMax += gaps.reduce((n, g) => n + g.missing.length, 0); days1Y += n1; if (n1) titles1Y++;

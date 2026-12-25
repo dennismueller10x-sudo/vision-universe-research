@@ -2,49 +2,49 @@
   "note": "Drei Ebenen, drei Nenner. Sie duerfen NICHT addiert werden - die erste zaehlt aufgeloeste Werte, die zweite rohe XBRL-Fakten, die dritte Titel.",
   "values": {
     "denominator": {
-      "RESOLVED_VALUES": 1903846,
+      "RESOLVED_VALUES": 1904501,
       "ISSUERS_WITH_VALUES": 5351
     },
     "byState": {
-      "VALID": 1732834,
-      "WARNING": 171012
+      "VALID": 1733241,
+      "WARNING": 171260
     },
     "note": "Zustand je aufgeloestem Wert. VALID entspricht der internen Stufe HIGH, WARNING der Stufe MEDIUM."
   },
   "findings": {
     "denominator": {
-      "RAW_XBRL_FACTS_WITH_FINDING": 50455738
+      "RAW_XBRL_FACTS_WITH_FINDING": 50463917
     },
     "byState": {
-      "AMBIGUOUS": 1262309,
-      "RESTATED": 304092,
-      "NON_COMPARABLE": 71183,
-      "MISSING": 48800196,
-      "WARNING": 17958
+      "AMBIGUOUS": 1262889,
+      "RESTATED": 304270,
+      "NON_COMPARABLE": 71213,
+      "MISSING": 48807600,
+      "WARNING": 17945
     },
     "byCode": {
-      "UNKNOWN_CONCEPT": 48800196,
-      "CONCEPT_DISAGREEMENT": 1251497,
-      "RESTATEMENT_CONFLICT": 304092,
-      "UNEXPECTED_DURATION": 54992,
-      "PERIOD_MISMATCH": 14930,
-      "FISCAL_PERIOD_CONFLICT": 12497,
+      "UNKNOWN_CONCEPT": 48807600,
+      "CONCEPT_DISAGREEMENT": 1252069,
+      "RESTATEMENT_CONFLICT": 304270,
+      "UNEXPECTED_DURATION": 55021,
+      "PERIOD_MISMATCH": 14931,
+      "FISCAL_PERIOD_CONFLICT": 12466,
       "FUTURE_DATA_LEAK": 7513,
-      "UNPLACEABLE_PERIOD": 3299,
+      "UNPLACEABLE_PERIOD": 3307,
       "NEGATIVE_WHERE_IMPOSSIBLE": 2577,
       "EXTREME_VALUE": 2215,
       "UNIT_MISMATCH": 1261,
-      "FUTURE_PERIOD_END": 654,
+      "FUTURE_PERIOD_END": 672,
       "IMPLAUSIBLE_FILING_FY": 15
     },
     "note": "Befunde je ROHEM Fakt. UNKNOWN_CONCEPT heisst 'von der Registry nicht gemappt' und nicht 'fehlerhaft' - ein Emittent meldet Tausende Konzepte, von denen die wenigsten gebraucht werden."
   },
   "titles": {
     "denominator": {
-      "PRODUCT_TITLES": 5759
+      "PRODUCT_TITLES": 5753
     },
     "byState": {
-      "AVAILABLE": 4839,
+      "AVAILABLE": 4833,
       "PARTIAL": 453,
       "MISSING": 82,
       "NOT_APPLICABLE": 53,
@@ -56,13 +56,13 @@
   "metricsByMissingRate": [
     {
       "metric": "total_debt",
-      "MISSING_COUNT": 2481,
-      "MISSING_RATE": 46.3652
+      "MISSING_COUNT": 2477,
+      "MISSING_RATE": 46.2904
     },
     {
       "metric": "revenue",
-      "MISSING_COUNT": 932,
-      "MISSING_RATE": 17.4173
+      "MISSING_COUNT": 931,
+      "MISSING_RATE": 17.3986
     },
     {
       "metric": "free_cash_flow",
@@ -102,8 +102,8 @@
   ],
   "highestMissingRate": {
     "metric": "total_debt",
-    "MISSING_COUNT": 2481,
-    "MISSING_RATE": 46.3652
+    "MISSING_COUNT": 2477,
+    "MISSING_RATE": 46.2904
   },
   "versions": {
     "normalization_schema": "1.0.0",
@@ -116,5 +116,5 @@
       "mapping_version": "1.12.0"
     }
   },
-  "generatedAtUtc": "2026-12-20T06:10:51+00:00"
+  "generatedAtUtc": "2026-12-25T07:38:15+00:00"
 }

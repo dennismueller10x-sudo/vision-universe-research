@@ -42,8 +42,8 @@ test("TX01 Start nach Prototyp #technical (App-Konzept 2, Owner 14./15.11.2026):
   assert.match(app, /if \(stockView\) tkTabsMode\(true\);\s*else if \(route\.view !== "home"\) tkTabsMode\(false\);/, "andere Ansichten zeigen die Reiter des Rahmens, die Aktienseite #/chart/<T> keine (Klickentwurf 17.11.2026)");
   assert.match(app, /var stockView = route\.view === "chart" && !!route\.ticker/);
   assert.match(html, /\/\^#\\\/\?chart\\\/\[\^\\\/\?\]\+\/\.test\(location\.hash\)\)h\.setAttribute\("data-vu-tabs","inhalt"\)/, "Aktienseite ohne Reiterzeile schon vor dem ersten Bild");
-  assert.match(app, /"data-vu-stock": row\.s, "data-vu-stock-name": name/, "Heute neu: Aktien-Vorschau");
-  assert.match(app, /href: "\/aktie\/#\/" \+ encodeURIComponent\(row\.s\)/);
+  assert.match(app, /"data-vu-stock": isEURow\(row\) \? null : row\.s, "data-vu-stock-name": isEURow\(row\) \? null : name/, "Heute neu: Aktien-Vorschau (US-Kuerzel; Europa oeffnet die Aktienseite)");
+  assert.match(app, /href: "\/aktie\/#\/" \+ encodeURIComponent\(labelOf\(row\)\)/);
   assert.doesNotMatch(home, /Bestenlisten|U\.tile\(|tc-tiles3|setupSheet|Quiz|Punkte/);
 });
 

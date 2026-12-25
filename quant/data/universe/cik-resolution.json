@@ -1,19 +1,19 @@
 {
   "version": "company-master-1.0.0",
-  "generatedAt": "2026-12-19T06:22:22.145Z",
+  "generatedAt": "2026-12-25T06:27:33.484Z",
   "source": {
     "cikMap": "OK",
     "config": "quant/config/sec-universe.json"
   },
   "note": "Drei Zustaende, nicht zwei. AMBIGUOUS heisst: es gaebe eine Wahl, und sie wird nicht getroffen (§3). Keine geratene CIK.",
   "totals": {
-    "CIK_RESOLVED": 6497,
-    "CIK_UNRESOLVED": 1344,
+    "CIK_RESOLVED": 6498,
+    "CIK_UNRESOLVED": 1343,
     "CIK_AMBIGUOUS": 0,
     "instruments": 7841
   },
   "unresolvedByEligibility": {
-    "EXCLUDED": 1015,
+    "EXCLUDED": 1014,
     "SEPARATE_CLASS": 295,
     "REVIEW": 25,
     "ELIGIBLE": 9
@@ -2169,6 +2169,14 @@
       "symbol": "ALHC",
       "cik": "0001832466",
       "issuerId": "iss_cik_0001832466",
+      "source": "sec:company_tickers_exchange"
+    },
+    {
+      "member": "ref_ALIM",
+      "instrumentId": "vu_02389e747a0856",
+      "symbol": "ALIM",
+      "cik": "0001880995",
+      "issuerId": "iss_cik_0001880995",
       "source": "sec:company_tickers_exchange"
     },
     {
@@ -16010,14 +16018,6 @@
       "cik": "0001756607",
       "issuerId": "iss_cik_0001756607",
       "source": "sec:company_tickers_exchange"
-    },
-    {
-      "member": "ref_ERAS",
-      "instrumentId": "vu_6026df5c05dfd3",
-      "symbol": "ERAS",
-      "cik": "0001761918",
-      "issuerId": "iss_cik_0001761918",
-      "source": "sec:company_tickers_exchange"
     }
   ],
   "resolvedTruncated": true,
@@ -16649,15 +16649,6 @@
       "instrumentId": "vu_80fad79ea51a79",
       "symbol": "ALE",
       "exchange": "NYSE",
-      "securityClass": "EQUITY_COMMON",
-      "productEligibility": "EXCLUDED",
-      "reason": "Kuerzel steht nicht in den SEC-Verzeichnissen."
-    },
-    {
-      "member": "ref_ALIM",
-      "instrumentId": "vu_02389e747a0856",
-      "symbol": "ALIM",
-      "exchange": "NASDAQ",
       "securityClass": "EQUITY_COMMON",
       "productEligibility": "EXCLUDED",
       "reason": "Kuerzel steht nicht in den SEC-Verzeichnissen."
@@ -17820,6 +17811,15 @@
       "symbol": "BLEUW",
       "exchange": "NASDAQ",
       "securityClass": "WARRANT",
+      "productEligibility": "EXCLUDED",
+      "reason": "Kuerzel steht nicht in den SEC-Verzeichnissen."
+    },
+    {
+      "member": "ref_BLFY",
+      "instrumentId": "vu_5e7fe0a473cc11",
+      "symbol": "BLFY",
+      "exchange": "NASDAQ",
+      "securityClass": "EQUITY_COMMON",
       "productEligibility": "EXCLUDED",
       "reason": "Kuerzel steht nicht in den SEC-Verzeichnissen."
     }

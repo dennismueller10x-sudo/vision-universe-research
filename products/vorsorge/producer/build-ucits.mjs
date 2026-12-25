@@ -22,7 +22,7 @@
      - Anteilsklassen ohne eigene Anbieterdaten erben Bestaende der Schwesterklasse
        (gleiche Fonds-LEI im ESMA-Register oder gleicher bereinigter Name). */
 import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from "node:fs";
-import { gunzipSync } from "node:zlib";
+import { gunzipSync, gzipSync } from "node:zlib";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
@@ -40,6 +40,14 @@ export const SHARDS = 128;
 export const shardOf = (isin) => { let h = 0; for (const c of isin) h = (h * 31 + c.charCodeAt(0)) >>> 0; return String(h % SHARDS).padStart(3, "0"); };
 export const QUANT_MIN_COVER = 50;
 /** Ertragsverwendung aus dem Namen, wenn der Anbieter sie nicht liefert ("(Acc)", "Distributing", "1C", "1D"). */
+/** Ertragsverwendung der Anbieterangabe vereinheitlichen (deutsch/englisch, Umlaut oder nicht, Kurzformen). */
+export function evNorm(x) {
+  const s = String(x || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  if (!s || /and\/or|und\/oder/.test(s)) return null;
+  if (/^(thesaur|capitali|accumul|acc\b|reinvest|keine ertr)/.test(s)) return "T";
+  if (/^(ausschu|distrib|dist\b|dis\b|income|semi-annual|annual|monthly|quarterly|jahrlich|halbjahr|quartal|monatlich)/.test(s)) return "A";
+  return null;
+}
 export function evAusName(n) {
   const s = String(n || "");
   if (/\b(Dist|Dis|Distributing|Ausschüttend|Ausschuettend|Inc)\b|\b\d[Dd]\b/.test(s)) return "A";
@@ -53,6 +61,8 @@ export const isSynth = (f, name) => !!(f?.swap === true || /synth|swap/i.test(f?
 /** Quant-Durchschnitt nur, wenn mindestens 50 % des Fondsgewichts einen Quant-Wert haben (Owner 18.12.2026); der ETF bleibt sonst gelistet. */
 export const quantSichtbar = (qw, qc) => qw > 0 && qc >= QUANT_MIN_COVER;
 const MAXPOS = 600;
+/** Recherche darf die Anlageklasse setzen, wenn der Name sie nicht verraet (z. B. "VANGUARD FUNDS PLC GBP Hedged"). */
+const KLASSEN = new Set(["Aktien", "Anleihen", "Immobilien", "Rohstoffe", "Geldmarkt", "Multi-Asset", "Krypto"]);
 
 export const ISSUERS = [
   ["ishares", "iShares", /^(ISHARES|ISH|IS\b|ISHS|ISHSV|ISHSII|ISHSIII|ISHSVII|ISIV|IS2|IS3)/],
@@ -162,16 +172,136 @@ function risiko(series) {
   return { vol: r2(sd * Math.sqrt(252) * 100), mdd: r2(mdd * 100), jahre: r2((end - Date.parse(w[0][0])) / (365.25 * 864e5)) };
 }
 
+/** Risikoklasse nach der PRIIPs-Methode (Delegierte VO (EU) 2017/653, Anhang II: Marktrisikoklasse aus der
+    Volatilitaet, VEV-Grenzen 0,5 / 5 / 12 / 20 / 30 / 80 %), wenn der Anbieter kein SRI liefert (Owner 21.12.2026:
+    840 ETFs ohne Risikoklasse duerfen nicht einfach wegfallen). Aus bis zu 5 Jahren Kursverlauf, mindestens 1 Jahr.
+    Nur Marktrisiko; Kreditrisiko (bei OGAW meist Klasse 1) bleibt unberuecksichtigt. Kennzeichnung „berechnet“. */
+export const VEV_GRENZEN = [0.5, 5, 12, 20, 30, 80];
+export function sriSchaetzung(series) {
+  if (!series?.length) return null;
+  const s = series.filter(([d, v]) => d && v > 0).sort((a, b) => (a[0] < b[0] ? -1 : 1));
+  if (s.length < 40) return null;
+  const end = Date.parse(s.at(-1)[0]);
+  const w = s.filter(([d]) => Date.parse(d) >= end - 5 * 365.25 * 864e5);
+  const jahre = (end - Date.parse(w[0][0])) / (365.25 * 864e5);
+  if (jahre < 1 || w.length < 40) return null;
+  const rets = [];
+  for (let i = 1; i < w.length; i++) { const r = Math.log(w[i][1] / w[i - 1][1]); if (Math.abs(r) < 0.3) rets.push(r); }
+  if (rets.length < 30) return null;
+  const m = rets.reduce((a, b) => a + b, 0) / rets.length;
+  const sd = Math.sqrt(rets.reduce((a, b) => a + (b - m) ** 2, 0) / (rets.length - 1));
+  const vol = sd * Math.sqrt(rets.length / jahre) * 100;
+  const k = 1 + VEV_GRENZEN.filter((g) => vol >= g).length;
+  return { k, vol: r2(vol), jahre: r2(jahre) };
+}
+/** Altersvorsorgedepot (hoechstens Klasse 5) aus der berechneten Klasse: nur mit Abstand zur Grenze 30 %, sonst offen. */
+const HEBEL_KRYPTO = /\b(2x|3x|4x|5x|leveraged|levered|inverse|short|daily|bitcoin|ethereum|crypto|krypto)\b/i;
+export const avAusSchaetzung = (e, name) => (!e ? null : e.vol >= 33 ? false : HEBEL_KRYPTO.test(String(name || "")) ? null : e.vol < 27 ? true : null);
+
+/* Einzelrecherche (Owner 21.12.2026): Werte, die kein Datenlauf liefert, aus dem Basisinformationsblatt bzw. Factsheet
+   des Anbieters, je Eintrag mit Quelle und Datum (products/vorsorge/producer/recherche/etf-recherche.json).
+   Ein Wert aus dem Datenlauf hat immer Vorrang; die Recherche fuellt nur Luecken. */
+export const RECHERCHE_DATEI = join(ROOT, "products/vorsorge/producer/recherche/etf-recherche.json");
+export function ladeRecherche(file = RECHERCHE_DATEI) {
+  if (!existsSync(file)) return {};
+  const j = J(file);
+  return j?.eintraege || {};
+}
+export function mitRecherche(f, rq, isin) {
+  if (!rq) return f;
+  const g = { ...(f || { isin }) };
+  if (g.sri == null && Number.isInteger(rq.sri) && rq.sri >= 1 && rq.sri <= 7) { g.sri = rq.sri; g.sriQuelle = "recherche"; }
+  if (g.ter == null && g.laufendeKosten == null && typeof rq.ter === "number" && rq.ter >= 0 && rq.ter < 5) g.ter = rq.ter;
+  if (!evNorm(g.ertragsverwendung) && (rq.ertrag === "A" || rq.ertrag === "T")) g.ertragsverwendung = rq.ertrag === "A" ? "ausschüttend" : "thesaurierend";
+  if (g.fondsvolumen == null && typeof rq.volumenMioEur === "number" && rq.volumenMioEur > 0) { g.fondsvolumen = rq.volumenMioEur * 1e6; g.volWaehrung = "EUR"; }
+  if (!g.kidUrl && /^https:\/\//.test(rq.quelle || "")) g.kidUrl = rq.quelle;
+  if (!g.auflage && /^\d{4}-\d{2}-\d{2}$/.test(rq.auflage || "")) g.auflage = rq.auflage;
+  g.recherche = { quelle: rq.quelle || null, stand: rq.stand || null };
+  return g;
+}
+/** Bestaende „laut Index“ nur fuer eindeutige, breite Indizes (Schluessel exakt; keine Laufzeit-, Sektor- oder Themenkoerbe)
+ *  und nur, wenn der ETF keinen Zusatzfilter (ESG, Dividende, Faktor, Hebel ...) hat, den der Quell-ETF nicht hat. */
+export const INDEXNAH = new Set(["msci-world", "msci-world:h", "msci-acwi", "msci-acwi:h", "msci-em", "msci-emu", "msci-emu:h", "msci-europe", "msci-usa", "msci-usa:h",
+  "msci-japan", "msci-japan:h", "msci-china", "msci-china-a", "msci-india", "msci-em-exchina", "msci-world-exusa", "msci-world-exusa:h", "msci-world-sc", "sp500", "sp500:h",
+  "sp500-ew", "nasdaq100", "nasdaq100:h", "eurostoxx50", "stoxx600", "ftse-allworld", "ftse-devworld", "ftse-em", "ftse100", "mdax", "nikkei225", "topix", "topix:h", "csi300", "russell2000"]);
+const FILTER_RE = /ESG|SRI\b|PAB|CLIMATE|SCREENED|PARIS|ISLAMIC|EQUAL|COVERED|BUFFER|\b[23]X\b|LEVERAGED|SHORT|FACTOR|MOMENTUM|QUALITY|VALUE|DIVIDEND|MIN(IMUM)?\s*VOL|ENHANCED|ACTIVE|SMALL|MID\s*CAP|UNIVERSAL|MEGA|TECH|METAL|ROBOT|LAT\.?\s*AM|\bCLI\b|\bHIG\b|\bSCR\b|\bA\s*50\b|ALL\s*SHARES|STOCK\s*CONNECT|SELECT|SECTOR|INCOME|GROWTH|FILTERED|TILT|SUSTAIN|CTB|\bIMI\b|ISLAM|OPTIM|OPT\s+[A-Z&]+\s+UC|LEVERAG|LEVLER|INVERSE|DAILY|BEAR|BULL|BANKS?\b/i;
+export function indexNahErlaubt(key, name, quelleName) {
+  if (!key || !INDEXNAH.has(key)) return false;
+  const a = String(name || "").match(new RegExp(FILTER_RE.source, "gi")) || [], b = String(quelleName || "").match(new RegExp(FILTER_RE.source, "gi")) || [];
+  const norm = (l) => [...new Set(l.map((x) => x.toUpperCase().replace(/\s+/g, " ")))].sort().join("|");
+  return norm(a) === norm(b);
+}
+/** Vollstaendig = Risikoklasse (offiziell, recherchiert oder berechnet), Kosten, Ertragsverwendung, Wertentwicklung und
+ *  (ausser bei Fonds juenger als 18 Monate) und bei Aktien-ETFs die Region. Nur vollstaendige ETFs zeigt die App (Owner 21.12.2026). */
+export function vollstaendig(r, auflageNach) {
+  // Wertentwicklung: junge Fonds (Auflage < 18 Monate) duerfen noch keine haben. auflageNach: laut
+  // recherchiertem KID war der Fonds an diesem Datum noch nicht aufgelegt (Auflagedatum selbst unbelegt).
+  const seit = r.au || auflageNach;
+  const jung = !!seit && Date.now() - Date.parse(seit) < 548 * 864e5;
+  return (r.s != null || r.sx != null) && r.t != null && !!r.ev && (jung || !!(r.p && Object.values(r.p).some((v) => v != null))) && (r.kl !== "Aktien" || !!r.re);
+}
+
+/** ISIN -> {l, s}: haeufigster normierter Land- und Branchenwert ueber alle Bestandslisten. */
+export function stammAusBestaenden(best) {
+  const z = new Map();
+  for (const b of Object.values(best)) for (const p of b?.positionen || []) {
+    if (!p.isin || !/^[A-Z]{2}[A-Z0-9]{10}$/.test(p.isin)) continue;
+    const l = normLand(p.land), s = normSektor(p.sektor); if (!l && !s) continue;
+    let e = z.get(p.isin); if (!e) z.set(p.isin, (e = { l: {}, s: {} }));
+    if (l) e.l[l] = (e.l[l] || 0) + 1; if (s) e.s[s] = (e.s[s] || 0) + 1;
+  }
+  const top = (o) => Object.entries(o).sort((a, b) => b[1] - a[1])[0]?.[0] || null;
+  return new Map([...z].map(([i, e]) => [i, { l: top(e.l), s: top(e.s) }]));
+}
+const KASSE_RE = /\bcash\b|receivable|payable|\bmargin\b|settlement|spot fx|\bforwards?\b|\bfutures?\b|collateral|\bliquidit|\bkasse\b|bankguthaben|\bdeposit/i;
+const SITZ_NICHT_GESCHAEFT = new Set(["KY", "BM", "VG", "JE", "GG", "IM", "PA", "BS", "CW", "MH", "LR", "XS", "EU", "QS"]);
+/** Land aus dem ISIN-Kennzeichen, nur fuer Aktien (bei Anleihen und Fonds sagt es wenig) und nicht fuer Sitzlaender. */
+export function isinLand(isin, klasse) {
+  if (klasse && !/EQUITY|AKTIE|STOCK|SHARE/i.test(klasse)) return null;
+  const c = String(isin || "").slice(0, 2);
+  return /^[A-Z]{2}$/.test(c) && !SITZ_NICHT_GESCHAEFT.has(c) ? normLand(c) : null;
+}
+
+/** fonds.json zweier Sammlerstaende feldweise: spaeterer Wert gewinnt, ausser er ist leer. */
+export function mergeFonds(a, b) {
+  if (!a) return b;
+  const o = { ...a };
+  for (const [k, v] of Object.entries(b)) {
+    if (v == null || v === "" || (Array.isArray(v) && !v.length)) continue;
+    if (k === "bestaende" && !(v.anzahl > 0) && a.bestaende?.anzahl > 0) continue;
+    if (k === "wertentwicklung" && !Object.values(v.zeitraeume || {}).some((x) => x?.prozent != null) && a.wertentwicklung) continue;
+    o[k] = v;
+  }
+  return o;
+}
+function ladeJsonOderGz(p) {
+  if (existsSync(p)) return J(p);
+  if (existsSync(p + ".gz")) return JSON.parse(gunzipSync(readFileSync(p + ".gz")).toString("utf8"));
+  return null;
+}
+
 async function main() {
   if (!args.out || !args.universe) throw Error("--universe und --out noetig");
   const uni = J(args.universe);
   const fonds = new Map(), best = {}, navs = {};
+  // Mehrere Sammlerstaende (z. B. Ergaenzung aus data/etf-ergaenzung, dann der Lauf selbst): feldweise zusammenfuehren,
+  // damit ein leerer Wert oder eine leere Bestandsliste des spaeteren Stands keinen vorhandenen Wert verdraengt.
   for (const dir of String(args.collector || "").split(",").filter(Boolean)) {
-    const F = J(join(dir, "fonds.json")); for (const f of Array.isArray(F) ? F : F.fonds) fonds.set(f.isin, f);
-    if (existsSync(join(dir, "bestaende.json"))) Object.assign(best, J(join(dir, "bestaende.json")));
-    if (existsSync(join(dir, "nav.json"))) Object.assign(navs, J(join(dir, "nav.json")));
+    const F = J(join(dir, "fonds.json")); for (const f of Array.isArray(F) ? F : F.fonds) fonds.set(f.isin, mergeFonds(fonds.get(f.isin), f));
+    const B = ladeJsonOderGz(join(dir, "bestaende.json"));
+    if (B) for (const [isin, h] of Object.entries(B)) if (h?.positionen?.length || !best[isin]?.positionen?.length) best[isin] = h;
+    const N = ladeJsonOderGz(join(dir, "nav.json"));
+    if (N) for (const [isin, n] of Object.entries(N)) if (n?.reihe?.length) navs[isin] = n;
+  }
+  // Letzter guter Stand (Owner 22.12.2026, keine Luecken durch den Ausfall eines Anbieters): der zusammengefuehrte
+  // Sammlerstand ohne Wertentwicklung und NAV-Reihen; der naechste Lauf liest ihn als ersten (schwaechsten) Stand ein.
+  if (args["stand-out"]) {
+    const d = resolve(args["stand-out"]); mkdirSync(d, { recursive: true });
+    writeFileSync(join(d, "fonds.json"), JSON.stringify({ fonds: [...fonds.values()].map(({ wertentwicklung, ...f }) => f) }));
+    writeFileSync(join(d, "bestaende.json.gz"), gzipSync(JSON.stringify(best)));
   }
   const lsx = args.lsx && existsSync(args.lsx) ? J(args.lsx) : {};
+  const RECH = ladeRecherche(args.recherche || RECHERCHE_DATEI);
 
   /* Waehrungen fuer Fondsvolumen */
   let FX = { EUR: 1 };
@@ -225,7 +355,11 @@ async function main() {
     return f;
   }
 
-  /* Bestaende je ETF auswerten */
+  /* Land und Branche je Wertpapier-ISIN aus allen Bestandslisten (Owner 23.12.2026, keine Luecken): manche Anbieter
+     (z. B. Invesco) liefern ausserhalb der USA weder Land noch Branche; dieselbe ISIN steht meist mit beidem in der
+     Liste eines anderen Anbieters. Mehrheitswert je ISIN; fuer das Land zuletzt das ISIN-Laenderkennzeichen, ausser
+     bei Sitzlaendern, die nicht das Geschaeftsland sind (Kaimaninseln, Bermuda u. a.). */
+  const isinStamm = stammAusBestaenden(best);
   function analyse(isin) {
     const pos = (best[isin]?.positionen || []).filter((p) => p.gewicht > 0).sort((a, b) => b.gewicht - a.gewicht);
     if (!pos.length) return null;
@@ -241,6 +375,9 @@ async function main() {
       if (A?.y) for (const k of Object.keys(ys)) if (A.y[k] != null) { ys[k][0] += A.y[k] * w; ys[k][1] += w; }
       let l = A?.l || normLand(p.land), s = A?.s || normSektor(p.sektor);
       if (!l && p.isin && euByIsin.has(p.isin)) l = normLand(euByIsin.get(p.isin).country);
+      if ((!l || !s) && p.isin) { const st = isinStamm.get(p.isin); l = l || st?.l || isinLand(p.isin, p.klasse); s = s || st?.s || null; }
+      // Kasse, Forderungen, Margin, Devisengeschaefte (z. B. HSBC "Capital Cash Ctrl"): kein Land, aber auch keine Luecke
+      if (!l && !p.isin && KASSE_RE.test(p.name || "")) { l = "Liquidität"; s = s || "Liquidität & Derivate"; }
       land[l || "Ohne Angabe"] = (land[l || "Ohne Angabe"] || 0) + w;
       sektor[s || "Ohne Angabe"] = (sektor[s || "Ohne Angabe"] || 0) + w;
       const k = /EQUITY|AKTIE|STOCK|SHARE/i.test(p.klasse || "") ? "Aktien" : /BOND|FIXED|ANLEIH|RENTEN|DEBT/i.test(p.klasse || "") ? "Anleihen" : /CASH|MONEY|GELD|LIQU/i.test(p.klasse || "") ? "Liquidität" : p.klasse ? "Sonstige" : null;
@@ -286,8 +423,25 @@ async function main() {
     if (ix && (!ixPhys.has(ix) || ixPhys.get(ix)[1] < vol)) ixPhys.set(ix, [u.isin, vol]);
   }
 
+  /* Index-Bestaende ueber die Schwesterklasse: Klassen, deren Stammdatenname den Index nicht nennt
+     (z. B. "VANGUARD FUNDS PLC (USD) Distributing"), uebernehmen den Index-Bezug einer Klasse mit derselben LEI.
+     Nur kleine LEI-Gruppen (Teilfonds, keine Schirm-LEI). */
+  const leiGroesse = new Map();
+  for (const u of universe) if (u.lei) leiGroesse.set(u.lei, (leiGroesse.get(u.lei) || 0) + 1);
+  const leiProxy = new Map();
   for (const u of universe) {
-    const f = fonds.get(u.isin) || null;
+    if (!u.lei || leiGroesse.get(u.lei) > 8 || leiProxy.has(u.lei)) continue;
+    const f = fonds.get(u.isin), nm = pickName(f?.name, u.nurAnbieter ? null : u.name);
+    if (isSynth(f, nm)) continue;
+    const key = T.classify(nm, { index: f?.index }).indexKey, quelle = ixPhys.get(key)?.[0];
+    if (quelle && indexNahErlaubt(key, nm, fonds.get(quelle)?.name)) leiProxy.set(u.lei, quelle);
+  }
+
+  // Offizielle Risikoklasse einer Schwester-Anteilsklasse desselben Fonds (gleicher Name ohne Klassen-/Waehrungszusatz).
+  const sriKlasse = new Map();
+  for (const [, f] of fonds) if (f.sri != null && f.name) { const k = nameKey(f.name); if (k && !sriKlasse.has(k)) sriKlasse.set(k, f.sri); }
+  for (const u of universe) {
+    const f = mitRecherche(fonds.get(u.isin) || null, RECH[u.isin], u.isin);
     let lx = lsx[u.isin] && lsx[u.isin].perf ? lsx[u.isin] : null;
     // Aeltere Kursdateien ohne Split-Bereinigung: auf den Wochenwerten nachholen; Zeitraeume vor dem Split neu rechnen.
     if (lx && !lx.splits && lx.reihe?.length > 1) {
@@ -299,10 +453,17 @@ async function main() {
       }
     }
     const nm0 = pickName(f?.name, u.nurAnbieter ? null : u.name);
-    const ixSwap = isSynth(f, nm0) ? ixPhys.get(T.classify(nm0, { index: f?.index }).indexKey)?.[0] : null;
-    let sib = null;
+    const ixPhysIsin = ixPhys.get(T.classify(nm0, { index: f?.index }).indexKey)?.[0] || null;
+    const ixSwap = isSynth(f, nm0) ? ixPhysIsin : null;
+    let sib = null, ixProxy = null;
     if (ixSwap && ixSwap !== u.isin) sib = ixSwap;
-    else if (!best[u.isin]?.positionen?.length) sib = (u.lei && byLei.get(u.lei)) || byName.get(nameKey(f?.name || u.name)) || null;
+    else if (!best[u.isin]?.positionen?.length) {
+      sib = (u.lei && byLei.get(u.lei)) || byName.get(nameKey(f?.name || u.name)) || null;
+      // Owner 22.12.2026 (keine Luecken bei Positionslisten): ohne eigene Liste und ohne Schwesterklasse die Bestaende
+      // des groessten physischen ETF auf denselben Index, gekennzeichnet als „laut Index“.
+      if ((!sib || sib === u.isin) && ixPhysIsin && ixPhysIsin !== u.isin && indexNahErlaubt(T.classify(nm0, { index: f?.index }).indexKey, nm0, fonds.get(ixPhysIsin)?.name)) sib = ixProxy = ixPhysIsin;
+      if ((!sib || sib === u.isin) && u.lei && leiProxy.get(u.lei) && leiProxy.get(u.lei) !== u.isin) sib = ixProxy = leiProxy.get(u.lei);
+    }
     if (sib === u.isin) sib = null;
     const src = sib && ixSwap === sib ? sib : best[u.isin]?.positionen?.length ? u.isin : sib;
     if (src && !analysed.has(src)) analysed.set(src, analyse(src));
@@ -317,15 +478,25 @@ async function main() {
     const ps = navOk ? "nav" : lx ? "kurs" : null;
     const serie = navOk && navs[u.isin]?.reihe?.length ? packWeekly(navs[u.isin].reihe) : lx?.reihe?.length ? packWeekly(lx.reihe) : null;
     const ri = navOk ? risiko(navs[u.isin]?.reihe) : null;
-    const vol = f ? eur(f.fondsvolumen, f.waehrung) : null;
+    const vol = f ? eur(f.fondsvolumen, f.volWaehrung || f.waehrung) : null;
+    // Risikoklasse: offiziell (KID/EPT) > Schwester-Anteilsklasse (offiziell) > berechnet nach PRIIPs aus dem Kursverlauf.
+    let sx = null, sq = null, avx = null;
+    if (f?.sri == null) {
+      const kl = sriKlasse.get(nameKey(f?.name || u.name));
+      if (kl != null) { sx = kl; sq = "klasse"; avx = kl <= 5; }
+      else {
+        const e = sriSchaetzung(navOk && navs[u.isin]?.reihe?.length ? navs[u.isin].reihe : lx?.reihe);
+        if (e) { sx = e.k; sq = "kurs:" + e.vol; avx = avAusSchaetzung(e, f?.name || u.name); }
+      }
+    }
     const row = {
       i: u.isin, wkn: lx?.wkn || null, n: name, e: eid, el: elabel, w: f?.waehrung || u.waehrung || null,
-      t: r2(f?.ter ?? null), lk: r2(f?.laufendeKosten ?? null), tk: r2(f?.transaktionskosten ?? null), s: f?.sri ?? null,
-      av: f ? (f.avdGeeignet ?? (f.sri != null ? f.sri <= 5 : null)) : null,
-      v: vol ? Math.round(vol / 1e6) : null, ev: f?.ertragsverwendung === "ausschuettend" ? "A" : f?.ertragsverwendung === "thesaurierend" ? "T" : evAusName(name),
+      t: r2(f?.ter ?? f?.laufendeKosten ?? null), lk: r2(f?.laufendeKosten ?? null), tk: r2(f?.transaktionskosten ?? null), s: f?.sri ?? null,
+      av: (f ? (f.avdGeeignet ?? (f.sri != null ? f.sri <= 5 : null)) : null) ?? avx, sx, sq,
+      v: vol ? Math.round(vol / 1e6) : null, ev: evNorm(f?.ertragsverwendung) || evAusName(name),
       sw: f?.swap ?? null, rp: f?.replikation || null, au: f?.auflage || null,
       tr: !!u.lsx, sc: !!(u.gettex || u.xetra), xe: !!u.xetra, tg: !!u.tradegate, us: !EU_SITZ.test(u.isin),
-      ix: tax.indexKey, kl: tax.klasse, re: tax.region, th: tax.themen, sti: tax.stil,
+      ix: tax.indexKey, kl: KLASSEN.has(RECH[u.isin]?.klasse) ? RECH[u.isin].klasse : tax.klasse, re: RECH[u.isin]?.region || tax.region, th: tax.themen, sti: tax.stil,
       p: Object.fromEntries(K.map((k) => [k, zz[k]?.prozent ?? null])), pa5: zz["5J"]?.proJahr ?? null, ps,
       q: A?.q ?? null, qc: A?.qc ?? null, fc: A?.fc ?? null, hn: A?.n ?? null, kgv: A?.mu?.kgv ?? null, sib: sib || null,
       d: f ? 2 : A || lx ? 1 : 0,
@@ -333,17 +504,30 @@ async function main() {
     rows.push(row);
     const sk = shardOf(u.isin);
     (detail[sk] ||= {})[u.isin] = {
-      kid: f?.kidUrl || null, kidStand: f?.kidStand || null, idx: f?.index || null, halte: f?.haltedauerJahre ?? null,
+      kid: f?.kidUrl || null, kidStand: f?.kidStand || f?.recherche?.stand || null, rq: f?.recherche || null, idx: f?.index || null, halte: f?.haltedauerJahre ?? null,
       perf: zz, pstand: navOk ? f.wertentwicklung.stichtag : lx?.perf?.stichtag || null, phinweis: f?.wertentwicklung?.hinweis || null,
-      serie, ri, h: src === u.isin ? A?.h || null : null, hsrc: src && src !== u.isin ? src : null, hart: src && src !== u.isin ? (src === ixSwap ? "index" : "klasse") : null,
+      serie, ri, h: src === u.isin ? A?.h || null : null, hsrc: src && src !== u.isin ? src : null, hart: src && src !== u.isin ? (src === ixSwap ? "index" : src === ixProxy ? "indexnah" : "klasse") : null,
       hstand: A?.stand || null, rest: A?.rest ?? null, fx: A?.fx || null, mu: A?.mu || null, top10: A?.top10 ?? null, la: A?.la || null, se: A?.se || null, kl: A?.kl || null,
       lsxName: lx?.name || null, esma: u.nurAnbieter ? null : { name: u.name, cfi: u.cfi, lei: u.lei },
     };
   }
+  // Dritte Stufe: weder offiziell noch Schwesterklasse noch Kursverlauf -> Median der offiziellen Klassen anderer ETFs
+  // auf denselben Index (mindestens drei). Fondssitz Schweiz: kein OGAW, fuers Altersvorsorgedepot nicht zugelassen.
+  const ixSri = {};
+  for (const r of rows) if (r.s != null && r.ix) (ixSri[r.ix] ||= []).push(r.s);
+  for (const r of rows) {
+    if (/^CH/.test(r.i)) { r.av = false; r.sq = r.sq || "sitz:CH"; }
+    if (r.s != null || r.sx != null || !r.ix) continue;
+    const l = (ixSri[r.ix] || []).slice().sort((a, b) => a - b);
+    if (l.length < 3) continue;
+    r.sx = l[Math.floor(l.length / 2)]; r.sq = "index";
+    if (r.av == null && !/\b(2x|3x|leveraged|inverse|short|daily)\b/i.test(r.n || "")) r.av = r.sx <= 5;
+  }
+  for (const r of rows) r.vz = vollstaendig(r, RECH[r.i]?.auflageNach) && !RECH[r.i]?.aufgeloest ? 1 : 0;
 
   /* Gruppen: gleicher Index, Themen */
   const gruppen = {};
-  for (const r of rows) if (r.ix && !r.us) (gruppen[r.ix] ||= []).push(r.i);
+  for (const r of rows) if (r.ix && !r.us && r.vz) (gruppen[r.ix] ||= []).push(r.i);
   const idx = Object.entries(gruppen).filter(([, v]) => v.length >= 2).map(([k, v]) => {
     const base = k.split(":")[0];
     let label = T.LABELS.index[base] || k;
@@ -356,7 +540,7 @@ async function main() {
   for (const sh of Object.values(detail)) for (const [isin, d] of Object.entries(sh)) if (d.serie) serieOf.set(isin, d.serie);
   const spark = (isin) => { const s = serieOf.get(isin); if (!s) return null; const w = s.w.slice(-53); const b = w[0]; return w.filter((_, i) => i % 2 === 0 || i === w.length - 1).map((v) => Math.round((v / b) * 1000)); };
   const mini = (r) => [r.i, shortName(r.n), r.el, r.t, r.p["1J"], r.q, spark(r.i), r.v, r.s, r.tr ? 1 : 0, r.sc ? 1 : 0, r.av ? 1 : 0];
-  const pool = rows.filter((r) => !r.us && r.d >= 1);
+  const pool = rows.filter((r) => !r.us && r.d >= 1 && r.vz);
   const big = (r) => (r.v || 0) >= 100;
   const hasP = (r) => (r.p["1J"] != null ? 1 : 0) + (serieOf.has(r.i) ? 1 : 0);
   const byVol = (a, b) => (b.v || 0) - (a.v || 0) || hasP(b) - hasP(a) || (a.t ?? 9) - (b.t ?? 9);
@@ -391,13 +575,13 @@ async function main() {
     return { k: g.k, label: g.label, n: g.n, anbieter: new Set(list.map((r) => r.e)).size, tMin: ts.length ? Math.min(...ts) : null, tMax: ts.length ? Math.max(...ts) : null, pMin: p.length ? Math.min(...p) : null, pMax: p.length ? Math.max(...p) : null, vol: list.reduce((s, r) => s + (r.v || 0), 0), spark: largest ? spark(largest.i) : null, groesster: largest ? mini(largest) : null };
   }).sort((a, b) => b.vol - a.vol);
   const start = { schema: "vu-vorsorge-ucits-start-1.0.0", generatedAt: new Date().toISOString().slice(0, 10), held: gIndex.slice(0, 6), gruppen: gIndex.slice(0, 30), reihen, themen,
-    anzahl: { alle: rows.length, tradeRepublic: rows.filter((r) => r.tr).length, scalable: rows.filter((r) => r.sc).length, avd: rows.filter((r) => r.av === true).length, anbieter: new Set(rows.map((r) => r.e)).size } };
+    anzahl: (() => { const v = rows.filter((r) => r.vz); return { alle: v.length, tradeRepublic: v.filter((r) => r.tr).length, scalable: v.filter((r) => r.sc).length, avd: v.filter((r) => r.av === true).length, anbieter: new Set(v.map((r) => r.e)).size, ausgeblendet: rows.length - v.length }; })() };
 
   /* Ausgabe */
   const out = resolve(args.out);
   if (existsSync(join(out, "d"))) rmSync(join(out, "d"), { recursive: true });
   mkdirSync(join(out, "d"), { recursive: true });
-  const FIELDS = ["i", "wkn", "n", "e", "el", "w", "t", "lk", "tk", "s", "av", "v", "ev", "sw", "rp", "au", "tr", "sc", "xe", "tg", "us", "ix", "kl", "re", "th", "sti", "p", "pa5", "ps", "q", "qc", "fc", "hn", "kgv", "sib", "d"];
+  const FIELDS = ["i", "wkn", "n", "e", "el", "w", "t", "lk", "tk", "s", "av", "sx", "sq", "v", "ev", "sw", "rp", "au", "tr", "sc", "xe", "tg", "us", "ix", "kl", "re", "th", "sti", "p", "pa5", "ps", "q", "qc", "fc", "hn", "kgv", "sib", "d", "vz"];
   const stand = uni.stand;
   const count = (fn) => rows.filter(fn).length;
   const meta = {

@@ -12,6 +12,14 @@
    wenn die Datei „PUBLISHED“ meldet.
    Aufbau wie die Aktienseite (Kacheln, Schiene, aufklappbare Zeilen; Stile in stock.css).
    Wortwahl nach docs/legal/WORTWAHL.md: Reihenfolge nach Regel, kein "beste Aktien".
+   Regionen (Owner 21.12.2026, eine Ansicht statt einer eigenen Europa-Seite): Filter
+   Alle | USA | Europa | Deutschland, Vorgabe „Alle“ (Owner 21.12.2026: Europa im Gesamtprodukt nicht
+   gesondert). Europäische Zeilen kommen fertig aus quant/data/product/europe-quant-v1.json
+   (scripts/quant/build-europe-quant.mjs) und sind gegen die US-Aktien eingestuft (europe-quant-2.0.0,
+   gemeinsamer Maßstab). In „Alle“ zählt der Platz über US- und europäische Aktien zusammen (Rang des
+   veröffentlichten Werts, gleiche Werte gleicher Platz); unter „USA“ der US-Platz, unter „Europa“ und
+   „Deutschland“ der Platz unter den europäischen Aktien. Branche: SIC-Bereich, für Europa aus discover/data/europe/classification.json
+   (fundamentals.division im Artefakt), sonst ohne Branche.
    ========================================================================= */
 (function (global) {
   "use strict";
@@ -32,6 +40,29 @@
   var SENTENCE = "Durchschnitt der Profilwerte. Rückwärts geprüft: Aktien mit hohem Gesamtwert lagen früher nicht besser als der Markt – er beschreibt das Profil, er sagt nichts über künftige Kurse.";
   var SCORE_SENTENCE = "Gewichteter Durchschnitt der Profilwerte. Rückwärts geprüft: Aktien mit hohem Quant Score lagen früher nicht über dem S&P 500 – er beschreibt das Profil, er sagt nichts über künftige Kurse.";
   var BAND_LABELS = ["Top 20 %", "20–40 %", "40–60 %", "60–80 %", "80–100 %"];
+  var EUROPE_FILE = "/quant/data/product/europe-quant-v1.json";
+  var REGIONS = [["alle", "Alle"], ["usa", "USA"], ["europa", "Europa"], ["deutschland", "Deutschland"]];
+  var REGION_NOTE = "Eingestuft im Vergleich zu US-Aktien derselben Branche: Faktorwerte und Quant Score stehen auf demselben Maßstab wie bei den US-Aktien.";
+  var ASSUMPTION = "Annahme: Geschäftszahlen gelten 60 Tage nach Quartalsende bzw. 120 Tage nach Geschäftsjahresende als veröffentlicht; nennt Fiscal.ai für ein Geschäftsjahr ein Veröffentlichungsdatum, gilt dieses. Fehlt ein Wert der letzten zwölf Monate, rechnet Quant mit dem letzten veröffentlichten Geschäftsjahr (Geschäftsjahr statt letzte zwölf Monate).";
+  var europeP = null;
+  /* Europa einmal laden (Vorgabe „Alle“ braucht die Datei). */
+  function loadEurope() {
+    if (!europeP) europeP = fetch(EUROPE_FILE).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      return d && d.schema === "vu-europe-quant-1" && Array.isArray(d.rows) ? d : null;
+    }).catch(function () { europeP = null; return null; });
+    return europeP;
+  }
+  /* Europa-Zeile in der Form der US-Zeile; ticker ist die securityId (Adresse der Aktienseite), sym das Börsenkürzel. */
+  function europeRow(r) {
+    var o = { ticker: r.securityId, sym: r.ticker || r.securityId, name: r.name || r.ticker, region: "EU", country: r.country || null, eu: true,
+      division: r.fundamentals && r.fundamentals.division || null,
+      place: r.quantScore ? r.quantScore.place : null, score: r.quantScore ? r.quantScore.value : null, why: r.quantScoreText || null };
+    FACTOR_COLS.forEach(function (c) { var f = r.factors && r.factors[c[0]]; o[c[0]] = f && !f.state && typeof f.score === "number" ? f.score : null; });
+    return o;
+  }
+  /* Europa: dieselbe Aktienseite wie jede Aktie (page-stock.js), Adresse über die gemeinsame Route. */
+  function euHref(id) { return X.routes.aktie(id); }
+  function regionOf(hash) { var q = String(hash || "").split("?")[1] || "", v = new URLSearchParams(q).get("region"); return REGIONS.some(function (r) { return r[0] === v; }) ? v : "alle"; }
 
   function esc(v) { return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function num(v) { return typeof v === "number" ? String(Math.round(v)) : "–"; }
@@ -97,19 +128,25 @@
 
     /* 1. Heute ganz oben */
     var top = ranked.slice().sort(function (a, b) { return a.place - b.place || (a.ticker < b.ticker ? -1 : 1); }).slice(0, TOP);
-    host.append(html("section", "qk-story kr-top", '<div class="qk-sh"><h2>Heute ganz oben</h2><span>Platz 1 bis ' + TOP + '</span></div><div class="qk-rail" role="list" tabindex="0" aria-label="Die ersten ' + TOP + ' Plätze">' +
+    var usLead = root.querySelector("[data-kr-lead]").textContent;
+    var usTop = html("section", "qk-story kr-top", '<div class="qk-sh"><h2>Heute ganz oben</h2><span>Platz 1 bis ' + TOP + '</span></div><div class="qk-rail" role="list" tabindex="0" aria-label="Die ersten ' + TOP + ' Plätze">' +
       top.map(function (r, i) {
         return '<a role="listitem" class="kr-card' + (i === 0 ? " is-lime" : "") + '" href="' + esc(X.routes.aktie(r.ticker)) + '" data-vu-stock="' + esc(r.ticker) + '" data-vu-stock-name="' + esc(nameOf(r.ticker)) + '">' +
           '<span class="kr-card-h"><span class="vu-ltag">Platz ' + de(r.place) + '</span><b class="vu-num kr-card-s">' + num(r[KEY]) + "</b></span>" +
           '<span class="kr-card-id">' + logo(r.ticker) + "<span><b>" + esc(r.ticker) + "</b><small>" + esc(nameOf(r.ticker)) + "</small></span></span>" +
           '<span class="kr-card-p">' + strongest(r, 2).map(function (c) { return "▲ " + esc(c[1]) + " " + num(r[c[0]]); }).join("<br>") + "</span></a>";
-      }).join("") + "</div>"));
+      }).join("") + "</div>");
+    host.append(usTop);
+    var euTop = el("section", { class: "qk-story kr-top", hidden: "" });
+    host.append(euTop);
 
-    /* 2. Schaubild */
-    if (validBands(bands) && bands.schemaVersion === mode.schema) host.append(chart(bands, LABEL));
+    /* 2. Schaubild (Rückrechnung der US-Aktien) */
+    var usChart = null;
+    if (validBands(bands) && bands.schemaVersion === mode.schema) host.append(chart(bands, LABEL)), usChart = host.lastElementChild;
 
     /* 3. Alle Aktien */
-    var state = { sort: KEY, dir: -1, division: "", query: "", shown: PAGE };
+    var state = { sort: KEY, dir: -1, division: "", query: "", shown: PAGE, region: regionOf(global.location && global.location.hash) };
+    var europe = null, europeRows = [];
     var divisions = {}; data.rows.forEach(function (r) { if (r.division) divisions[r.division] = (divisions[r.division] || 0) + 1; });
     var count = el("span", { text: de(data.rows.length) });
     var weights = data.factorWeights || {}, used = Object.keys(weights).filter(function (k) { return k !== "revisions" && weights[k] > 0; }), usedSum = used.reduce(function (a, k) { return a + weights[k]; }, 0);
@@ -123,6 +160,8 @@
         de(data.total) + " Aktien mit Gesamtwert, Stand " + data.asOf + ". Branche = Wirtschaftszweig nach SIC (nicht GICS). Methode " + data.methodologyVersion + ". Keine Anlageempfehlung, keine Prognose.";
     var search = el("input", { type: "search", class: "kr-find-i", placeholder: "Aktie suchen, z. B. NVDA", "aria-label": "Aktie in der Rangliste suchen", autocomplete: "off", enterkeyhint: "search" });
     var chips = el("div", { class: "kr-chips", role: "group", "aria-label": "Branche (Wirtschaftszweig nach SIC) filtern" });
+    var regionChips = el("div", { class: "kr-chips kr-regions", role: "group", "aria-label": "Region filtern" });
+    var regionNote = el("p", { class: "qx-small kr-region-note", hidden: "" });
     var sortSel = el("select", { class: "qx-select kr-sort-s", "aria-label": "Sortieren nach" }, COLS.map(function (c) { return el("option", { value: c[0], text: c[1] }); }));
     var list = el("div", { class: "qk-tile qk-chap-list kr-list" });
     var end = el("p", { class: "kr-end", "aria-live": "polite" });
@@ -132,7 +171,7 @@
     host.append(el("section", { class: "qk-chaps kr-all" }, [
       el("div", { class: "qk-sh" }, [el("h2", { text: "Alle Aktien" }), count]),
       html("label", "kr-find", '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>'),
-      chips, el("label", { class: "kr-sort" }, ["Sortiert nach ", sortSel]), list, end, more, legalBox,
+      regionChips, regionNote, chips, el("label", { class: "kr-sort" }, ["Sortiert nach ", sortSel]), list, end, more, legalBox,
       el("p", { class: "qx-small kr-method", text: method })
     ]));
     host.querySelector(".kr-find").append(search);
@@ -143,17 +182,90 @@
       return b;
     }
     function drawChips() {
+      chips.hidden = state.region === "europa" || state.region === "deutschland"; /* SIC-Branchen gibt es nur für US-Aktien */
       chips.replaceChildren.apply(chips, [chip("", "Alle")].concat(Object.keys(divisions).sort(function (a, b) { return divisions[b] - divisions[a]; }).map(function (d) { return chip(d, SHORT[d] || DIVISION[d] || d); })));
+      regionChips.replaceChildren.apply(regionChips, REGIONS.map(function (r) {
+        var b = el("button", { type: "button", class: "kr-chip", "aria-pressed": String(state.region === r[0]), text: r[1] });
+        b.addEventListener("click", function () { setRegion(r[0]); });
+        return b;
+      }));
     }
+    function setRegion(region) {
+      state.region = region; state.shown = PAGE; if (region !== "usa" && region !== "alle") state.division = "";
+      if (global.history && global.history.replaceState) {
+        var h = "#/aktien/rangliste" + (region === "alle" ? "" : "?region=" + region);
+        global.history.replaceState(global.history.state, "", h);
+      }
+      if (region !== "usa" && !europe) {
+        end.textContent = "Europa wird geladen …";
+        loadEurope().then(function (d) { europe = d; europeRows = d ? d.rows.filter(function (r) { return r.eligible || r.fundamentals; }).map(europeRow) : []; mixPlaces(); draw(); });
+        return;
+      }
+      draw();
+    }
+    /* Gemeinsamer Platz (Ansicht „Alle“): Rang des Quant Score über US- und europäische Aktien, gleiche Werte gleicher Platz. */
+    function mixPlaces() {
+      var all = data.rows.concat(europeRows).filter(function (r) { return typeof r.place === "number" && typeof r[KEY] === "number"; });
+      all.sort(function (a, b) { return b[KEY] - a[KEY]; });
+      all.forEach(function (r, i) { r.allPlace = i && all[i - 1][KEY] === r[KEY] ? all[i - 1].allPlace : i + 1; });
+    }
+    function placeOf(r) { return state.region === "alle" && europe ? r.allPlace : r.place; }
+    function inRegion(r) {
+      if (state.region === "usa") return !r.eu;
+      if (state.region === "europa") return !!r.eu;
+      if (state.region === "deutschland") return !!r.eu && r.country === "DE";
+      return true;
+    }
+    function drawRegionParts() {
+      var us = state.region === "usa" || state.region === "alle";
+      usTop.hidden = state.region !== "usa"; if (usChart) usChart.hidden = !us;
+      var lead = root.querySelector("[data-kr-lead]");
+      if (state.region === "usa") { lead.textContent = usLead; regionNote.hidden = true; euTop.hidden = true; return; }
+      var c = europe && europe.counts || {}, de0 = state.region === "deutschland";
+      lead.textContent = state.region === "alle" ? "US-Aktien und europäische Aktien auf einem Maßstab, sortiert nach " + LABEL + ". Stand " + dateDe(data.asOf) + "."
+        : (de0 ? "Deutsche Aktien" : "Europäische Aktien") + ", sortiert nach " + LABEL + (europe && europe.asOf ? ". Kursstand " + dateDe(europe.asOf) + "." : ".");
+      regionNote.hidden = false;
+      regionNote.textContent = REGION_NOTE + " " + ASSUMPTION + (europe && !c.quantScore ? " Noch keine europäische Aktie erreicht 60 % belegtes Gewicht. Ohne Quant Score steht „–“, die Eigenschaften stehen an der Aktie." : "");
+      euTop.hidden = false;
+      if (!euTop.hidden) {
+        var mixed = state.region === "alle";
+        var t = (mixed ? data.rows.concat(europeRows) : europeRows.filter(inRegion)).filter(function (r) { return typeof placeOf(r) === "number"; })
+          .sort(function (a, b) { return placeOf(a) - placeOf(b) || (a.ticker < b.ticker ? -1 : 1); }).slice(0, TOP);
+        euTop.innerHTML = '<div class="qk-sh"><h2>Heute ganz oben</h2><span>' + (mixed ? "Platz 1 bis " + TOP : de0 ? "Deutschland" : "Europa") + "</span></div>" + (t.length
+          ? '<div class="qk-rail" role="list" tabindex="0" aria-label="Die ersten Plätze">' + t.map(function (r, i) {
+            var sym = r.eu ? r.sym : r.ticker, nm = r.eu ? r.name : nameOf(r.ticker), href = r.eu ? euHref(r.ticker) : X.routes.aktie(r.ticker);
+            return '<a role="listitem" class="kr-card' + (i === 0 ? " is-lime" : "") + '" href="' + esc(href) + '"' + (r.eu ? "" : ' data-vu-stock="' + esc(r.ticker) + '" data-vu-stock-name="' + esc(nm) + '"') + '><span class="kr-card-h"><span class="vu-ltag">Platz ' + de(placeOf(r)) + '</span><b class="vu-num kr-card-s">' + num(r[KEY]) + "</b></span>" +
+              '<span class="kr-card-id">' + (r.eu ? euLogo(r) : logo(r.ticker)) + "<span><b>" + esc(sym) + "</b><small>" + esc(nm) + "</small></span></span></a>";
+          }).join("") + "</div>"
+          : '<div class="qx-notice" role="note"><b>Noch keine Plätze</b><p>Keine ' + (de0 ? "deutsche" : "europäische") + " Aktie hat bisher einen Quant Score (nötig sind 60 % belegtes Gewicht).</p></div>");
+      }
+    }
+    function euLogo(r) { return '<span class="vu-logo-tile" aria-hidden="true">' + esc(String(r.sym).split(".")[0].slice(0, 5)) + "</span>"; }
     function rowNode(r) {
+      if (r.eu) return euRowNode(r);
       var d = el("details", { class: "qk-chap kr-row" });
-      d.append(html("summary", "", '<span class="kr-n vu-num">' + (typeof r.place === "number" ? de(r.place) : "–") + "</span>" + logo(r.ticker) + '<span class="qk-chap-t"><b>' + esc(r.ticker) + "</b><span>" + esc(nameOf(r.ticker)) + "</span></span>" +
+      d.append(html("summary", "", '<span class="kr-n vu-num">' + (typeof placeOf(r) === "number" ? de(placeOf(r)) : "–") + "</span>" + logo(r.ticker) + '<span class="qk-chap-t"><b>' + esc(r.ticker) + "</b><span>" + (state.region === "alle" ? '<em class="kr-region-tag">USA</em> · ' : "") + esc(nameOf(r.ticker)) + "</span></span>" +
         '<span class="kr-s vu-num' + (typeof r[state.sort] === "number" && r[state.sort] >= HIGH ? " is-hi" : "") + '">' + num(r[state.sort]) + "</span>"));
       d.addEventListener("toggle", function () {
         if (!d.open || d.querySelector(".kr-open")) return;
         d.append(html("div", "kr-open", '<div class="qk-pbars" role="list">' + [COLS[0]].concat(strongest(r, 6), mode === MODES.score && typeof r[KEY] !== "number" ? [["mean", "Gesamtwert (Durchschnitt, wie auf der Aktienseite)"]] : []).filter(function (c, i) { return i === 0 || typeof r[c[0]] === "number"; }).map(function (c) {
           var v = r[c[0]]; if (typeof v !== "number") return '<p class="kr-none">Kein ' + esc(c[1]) + ": Für diese Aktie fehlen zu viele Bereiche.</p>"; return '<div class="qk-pbar" role="listitem"><span class="qk-pbar-l"><span>' + esc(c[1]) + '</span><b class="vu-num">' + num(v) + '</b></span><span class="qk-bar' + (v >= HIGH ? " is-hi" : "") + '" aria-hidden="true"><i style="width:' + Math.max(0, Math.min(100, Math.round(v))) + '%"></i></span></div>';
         }).join("") + '</div><a class="kr-go" href="' + esc(X.routes.aktie(r.ticker)) + '" data-vu-stock="' + esc(r.ticker) + '" data-vu-stock-name="' + esc(nameOf(r.ticker)) + '">Zur Aktie ' + esc(r.ticker) + " ›</a>"));
+      });
+      return d;
+    }
+    function euRowNode(r) {
+      var d = el("details", { class: "qk-chap kr-row kr-row--eu" });
+      var tag = '<em class="kr-region-tag">' + esc(r.country || "EU") + "</em> · ";
+      d.append(html("summary", "", '<span class="kr-n vu-num">' + (typeof placeOf(r) === "number" ? de(placeOf(r)) : "–") + "</span>" + euLogo(r) + '<span class="qk-chap-t"><b>' + esc(r.sym) + "</b><span>" + tag + esc(r.name) + "</span></span>" +
+        '<span class="kr-s vu-num' + (typeof r[state.sort] === "number" && r[state.sort] >= HIGH ? " is-hi" : "") + '">' + num(r[state.sort]) + "</span>"));
+      d.addEventListener("toggle", function () {
+        if (!d.open || d.querySelector(".kr-open")) return;
+        var bars = FACTOR_COLS.filter(function (c) { return typeof r[c[0]] === "number"; }).sort(function (a, b) { return r[b[0]] - r[a[0]]; });
+        d.append(html("div", "kr-open", '<div class="qk-pbars" role="list">' + (typeof r.score === "number" ? "" : '<p class="kr-none">Kein ' + esc(LABEL) + ": " + esc(r.why || "Für diese Aktie fehlen zu viele Bereiche.") + "</p>") +
+          [[KEY, LABEL]].concat(bars).filter(function (c) { return typeof r[c[0]] === "number"; }).map(function (c) {
+            var v = r[c[0]]; return '<div class="qk-pbar" role="listitem"><span class="qk-pbar-l"><span>' + esc(c[1]) + '</span><b class="vu-num">' + num(v) + '</b></span><span class="qk-bar' + (v >= HIGH ? " is-hi" : "") + '" aria-hidden="true"><i style="width:' + Math.max(0, Math.min(100, Math.round(v))) + '%"></i></span></div>';
+          }).join("") + '</div><p class="qx-small">' + esc(REGION_NOTE) + '</p><a class="kr-go" href="' + esc(euHref(r.ticker)) + '">Zur Aktie ' + esc(r.sym) + " ›</a>"));
       });
       return d;
     }
@@ -172,7 +284,9 @@
     function grow() { if (rows.length > state.shown) { state.shown += PAGE; fill(); } }
     function draw() {
       var q = state.query.trim().toLowerCase();
-      rows = data.rows.filter(function (r) {
+      var pool = state.region === "usa" ? data.rows : state.region === "alle" ? data.rows.concat(europeRows) : europeRows.filter(inRegion);
+      rows = pool.filter(function (r) {
+        if (r.eu) return (!state.division || r.division === state.division) && (!q || String(r.sym).toLowerCase().indexOf(q) === 0 || String(r.name).toLowerCase().indexOf(q) >= 0);
         return (!state.division || r.division === state.division) && (!q || r.ticker.toLowerCase().indexOf(q) === 0 || nameOf(r.ticker).toLowerCase().indexOf(q) >= 0);
       });
       rows.sort(function (a, b) {
@@ -182,13 +296,13 @@
         return (x - y) * state.dir || (a.ticker < b.ticker ? -1 : 1);
       });
       count.textContent = de(rows.length);
-      drawChips(); list.replaceChildren(); fill();
+      drawChips(); drawRegionParts(); list.replaceChildren(); fill();
     }
     if (typeof global.IntersectionObserver === "function") watcher = new global.IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) grow(); }, { rootMargin: "600px 0px" });
     var timer = null;
     search.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(function () { state.query = search.value; state.shown = PAGE; draw(); }, 120); });
     sortSel.addEventListener("change", function () { state.sort = sortSel.value; state.dir = -1; state.shown = PAGE; draw(); });
-    draw();
+    if (state.region !== "usa") setRegion(state.region); else draw();
   }
 
   global.QXRanking = { render: render, SENTENCE: SENTENCE, SCORE_SENTENCE: SCORE_SENTENCE, DIVISION: DIVISION, validBands: validBands, MODES: MODES };

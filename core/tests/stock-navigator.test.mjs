@@ -57,7 +57,7 @@ test("Kacheln · Europa: Discover, Quant, Technical, Technik, Elliott und Fundam
   /* Fundamental Europa (Geschaeftszahlen aus Fiscal.ai, Owner 20.12.2026). */
   assert.match(by("fundamental"), /href="\/fundamental\/#\/ref_SAP_DE_XETR"/);
   /* Quant Europa (core/stock-context.js 1.5.0): Link nur fuer Titel im Manifest (quant.EUROPE). */
-  assert.match(by("quant"), /href="\/quant\/europa\/#\/ref_SAP_DE_XETR"/);
+  assert.match(by("quant"), /href="\/quant\/#\/aktie\/ref_SAP_DE_XETR"/);
   for (const m of ["supertrader", "hedgefonds"]) { const a = by(m); assert.ok(a, m); assert.doesNotMatch(a, /href=/); assert.match(a, /aria-disabled="true"/); }
   assert.match(h, /europäisches Listing – Supertrader analysiert derzeit nur US-Aktien/);
   const notIn = NAV.html(ctx, SC.availability(ctx, { schema: SC.SCHEMA, modules: { discover: { EUROPE: ["ref_SAP_DE_XETR"] }, quant: { EUROPE: ["ref_MRK_DE_XETR"] } } }), "discover");
@@ -79,10 +79,11 @@ test("Kopf · Europa (Prüfung 29.11.2026): „Zurück“ und „Übersicht“ f
 
 test("Europa-Phase 1 (Owner 20.12.2026): aus einem anderen Modul führen „Zurück“ und „Übersicht“ auf die Europa-Aktienseite", () => {
   const ctx = SC.fromEurope({ securityId: "ref_SAP_DE_XETR", ticker: "SAP.DE", name: "SAP SE" });
-  assert.equal(SC.page(ctx), "/discover/#/s/EUROPE/ref_SAP_DE_XETR");
+  assert.equal(SC.page(ctx), "/aktie/#/SAP.DE", "Europa-Phase 2 (21.12.2026): die Aktienseite /aktie/ über das Kürzel");
+  assert.equal(SC.page(SC.fromEurope({ securityId: "ref_SAP_DE_XETR" })), "/aktie/#/ref_SAP_DE_XETR", "ohne Kürzel über die securityId");
   assert.equal(SC.page(SC.fromUs("NVDA")), "/aktie/#/NVDA");
   const h = NAV.othersHtml(ctx, [], "quant", "SAP SE");
-  assert.match(h, /class="vu-sothers-back" href="\/discover\/#\/s\/EUROPE\/ref_SAP_DE_XETR"/);
+  assert.match(h, /class="vu-sothers-back" href="\/aktie\/#\/SAP\.DE"/);
   assert.doesNotMatch(h, /c\/EUROPE\/all/);
   assert.throws(() => SC.page({ region: "EUROPE", securityId: "../x" }), /INVALID_CONTEXT/);
 });

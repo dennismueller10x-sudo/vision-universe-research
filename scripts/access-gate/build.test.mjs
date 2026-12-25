@@ -4,7 +4,7 @@ import {mkdtemp, mkdir, writeFile, readFile, rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {randomBytes, pbkdf2Sync} from 'node:crypto';
-import {protectRelease, socialMeta, verificationFor, accessKeyFor, verifierForKey, accessStateFor, KEY_CONTEXT, DURATION_MS} from './build.mjs';
+import {protectRelease, socialMeta, verificationFor, accessKeyFor, verifierForKey, accessStateFor, KEY_CONTEXT, DURATION_MS, VIEW_TRANSITION_OPT_IN, EARLY_OPEN, EARLY_OPEN_STYLE, STORAGE_KEY} from './build.mjs';
 import {createHash} from 'node:crypto';
 
 test('only a hash of the salted PBKDF2 key is emitted; updates keep 30-day grants and password rotation invalidates them', () => {
@@ -50,11 +50,22 @@ test('central build wraps every HTML page and fallback without app markup; prese
       assert.match(wrapper, /research-access-gate/);
       assert.match(wrapper, /type="password" autocomplete="current-password"/);
       assert.match(wrapper, /\/__research\/access.js/);
+      // Seitenwechsel-Uebergang: die Maske meldet sich wie die Seiten an (sonst bricht der Browser ihn mit Seitenfehler ab).
+      assert.ok(wrapper.indexOf(VIEW_TRANSITION_OPT_IN + '\n</style></head>') > 0);
+      assert.equal((wrapper.match(/<script/g) || []).length, 3, 'nur Kopf-Skript (Freigabe im Speicher: Maske unsichtbar, Farbschema), Einstellungen und access.js');
+      // Ladezeit und Hell/Dunkel (24.12.2026): Kopf-Skript vor dem ersten Zeichnen, Inhalt als Preload parallel zu access.js.
+      assert.ok(wrapper.includes(EARLY_OPEN) && wrapper.indexOf(EARLY_OPEN) < wrapper.indexOf('<style>'), 'Kopf-Skript steht vor dem Stil');
+      assert.ok(wrapper.includes(EARLY_OPEN_STYLE));
+      assert.match(wrapper, /<meta name="vu-content" content="\/__research\/content\/[^"]+\?v=[0-9a-f]{16}">/);
+      assert.equal(wrapper.match(/<meta name="vu-content" content="([^"]+)"/)[1], wrapper.match(/data-content="([^"]+)"/)[1], 'Preload und access.js nennen dieselbe Adresse');
+      assert.ok(wrapper.indexOf('name="vu-content"') < wrapper.indexOf(EARLY_OPEN), 'die Adresse steht vor dem Kopf-Skript');
+      assert.doesNotMatch(wrapper, /<link rel="preload"/, 'kein festes Preload: ohne Freigabe wird nichts von der App angefragt');
       assert.match(await readFile(join(output, '__research/content', path), 'utf8'), /PRIVATE_APP_MARKER/);
     }
     assert.equal(await readFile(join(output, 'asset.js'), 'utf8'), 'const original = true;');
     assert.equal(await readFile(join(output, 'data.json'), 'utf8'), '{"market":"unchanged"}');
     for (const route of ['login', 'logout']) assert.match(await readFile(join(output, '__research', route, 'index.html'), 'utf8'), /research-access-gate/);
+    for (const route of ['login', 'logout']) assert.doesNotMatch(await readFile(join(output, '__research', route, 'index.html'), 'utf8'), /<meta name="vu-content"/, 'Login/Logout laden keinen Inhalt');
     await assert.rejects(protectRelease({output, password}), /ALREADY_BUILT/);
   } finally { await rm(output, {recursive: true, force: true}); }
 });
@@ -170,4 +181,29 @@ test('Zugangsmaske: anhaltender 503 -> nach zwei Nachladeversuchen die Meldung; 
     const x = await runGate([status, 200]);
     assert.equal(x.calls, 1, String(status)); assert.deepEqual(x.waits, []); assert.equal(x.written, 0); assert.match(x.message, /konnte nicht geladen werden/);
   }
+});
+
+/* Kopf-Skript der Maske (24.12.2026): nur mit nicht abgelaufener Freigabe im Speicher bleibt die Maske unsichtbar (Klasse vu-open),
+   der Hintergrund folgt der App-Wahl; ohne Freigabe, mit abgelaufener oder kaputter Angabe bleibt die Maske wie bisher sichtbar. */
+test('Kopf-Skript: Freigabe im Speicher -> vu-open und Farbschema der App; sonst unveraendert', async () => {
+  const {runInNewContext} = await import('node:vm');
+  const code = EARLY_OPEN.replace(/^<script>|<\/script>$/g, '');
+  const links = [];
+  const run = (entries, pathname = '/discover/', deviceDark = false) => {
+    const store = new Map(Object.entries(entries)), attrs = {}, d = {className: '', setAttribute: (k, v) => { attrs[k] = v; }};
+    runInNewContext(code, {document: {documentElement: d, querySelector: () => ({content: '/__research/content/x.html?v=1'}), createElement: () => ({}), head: {appendChild: (l) => { links.push(l); }}}, localStorage: {getItem: (k) => store.get(k) ?? null}, location: {pathname},
+      matchMedia: () => ({matches: deviceDark}), JSON, Date});
+    return {cls: d.className, theme: attrs['data-theme']};
+  };
+  const ok = JSON.stringify({version: 2, key: 'x', expiresAt: Date.now() + 60000});
+  assert.deepEqual(run({[STORAGE_KEY]: ok}), {cls: 'vu-open', theme: 'dark'}, 'App-Standard ist dunkel');
+  assert.deepEqual(links.map((l) => [l.rel, l.as, l.crossOrigin, l.href]), [['preload', 'fetch', 'anonymous', '/__research/content/x.html?v=1']], 'mit Freigabe: Originaldokument wird vorab geholt');
+  links.length = 0;
+  assert.deepEqual(run({[STORAGE_KEY]: ok, 'vu-discover-theme-v1': 'light'}), {cls: 'vu-open', theme: 'light'});
+  assert.deepEqual(run({[STORAGE_KEY]: ok, 'vu-discover-theme-v1': 'dark'}, '/'), {cls: 'vu-open', theme: 'dark'});
+  assert.deepEqual(run({[STORAGE_KEY]: ok}, '/'), {cls: 'vu-open', theme: 'light'}, 'Startseite ohne Wahl: hell wie ihr eigenes Kopf-Skript');
+  assert.deepEqual(run({[STORAGE_KEY]: ok}, '/', true), {cls: 'vu-open', theme: 'dark'});
+  for (const bad of [{}, {[STORAGE_KEY]: 'kaputt'}, {[STORAGE_KEY]: JSON.stringify({expiresAt: Date.now() - 1})}, {[STORAGE_KEY]: 'null'}])
+    { links.length = 0; assert.deepEqual(run(bad), {cls: '', theme: undefined}); assert.equal(links.length, 0, 'ohne Freigabe kein Preload'); }
+  assert.match(EARLY_OPEN_STYLE, /html\.vu-open main\{visibility:hidden\}/);
 });

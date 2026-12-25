@@ -27,9 +27,9 @@ on:
         options: [dax, indices, xetr, all]
         default: dax
       mode:
-        description: 'incremental (nur faellige), full (alle im Umfang neu), reindex (ohne Abruf)'
+        description: 'incremental (nur faellige), full (alle im Umfang neu), reindex (ohne Abruf), schluesselsuche (company/list, 0 Credits: Fiscal-Schluessel fuer nicht gefundene Titel, nur Bericht), abdeckung (company/list, 0 Credits: alle Katalogtitel, nur Bericht), esef (nur amtliche ESEF-Jahresberichte, 0 Credits)'
         type: choice
-        options: [incremental, full, reindex]
+        options: [incremental, full, reindex, schluesselsuche, abdeckung, esef]
         default: incremental
       dry_run:
         description: 'Nur Plan, kein Abruf, kein Commit'
@@ -69,7 +69,7 @@ jobs:
   fundamentals:
     needs: zeitplan-schalter
     if: >-
-      !cancelled() && github.repository == 'dennismueller10x-sudo/vision-universe-research' &&
+      !cancelled() && github.repository == 'dennismueller10x-sudo/vision-universe-research' && inputs.mode != 'esef' &&
       ((github.event_name == 'workflow_dispatch' && !inputs.zeitplan) ||
        ((inputs.zeitplan != '') && needs.zeitplan-schalter.outputs.an == 'true' &&
         github.ref == 'refs/heads/main' && github.run_attempt == 1))
@@ -89,17 +89,53 @@ jobs:
         with:
           node-version: '22'
       - name: Tests
-        run: node --test "scripts/firecrawl/tests/*.test.mjs"
+        # Die Fiscal-Tests laden den ganzen Europa-Stand mehrfach; mit der Standard-Heapgrenze (~2 GB) brachen die Laeufe
+        # 50980454120 und 51000576385 mit „heap out of memory“ in europe-fiscal-close-source.test.mjs ab (wie #3123 beim
+        # Lueckenlauf). Nacheinander mit 6 GB Heap (Runner 16 GB), vor jedem Credit.
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144
+        run: node --test --test-concurrency=1 "scripts/firecrawl/tests/*.test.mjs"
       # EZB-Referenzkurse (Datenart fxReference, BRANCH_ONLY): Bewertung eines Titels, der in einer anderen Waehrung
       # berichtet als er notiert (AstraZeneca USD/GBP), rechnet mit dem Kurs des Bewertungstags. Ohne sie nur der Boersenwert.
       - name: EZB-Kurse aus dem Datenzweig
         if: env.DRY_RUN != 'true'
         run: scripts/ci/seed-data-branch.sh fxReference
       - name: Plan
-        run: node scripts/firecrawl/europe-fundamentals.mjs --dry-run --scope="$SCOPE" --mode="$MODE" --budget="$BUDGET"
+        run: |
+          set -euo pipefail
+          if [ "$MODE" = "schluesselsuche" ]; then node scripts/firecrawl/fiscal-key-search.mjs --dry-run; exit 0; fi
+          if [ "$MODE" = "abdeckung" ]; then node scripts/firecrawl/fiscal-key-search.mjs --alle --dry-run; exit 0; fi
+          node scripts/firecrawl/europe-fundamentals.mjs --dry-run --scope="$SCOPE" --mode="$MODE" --budget="$BUDGET"
+      # Guthaben vor jedem Abruf (0 Credits, scripts/firecrawl/credit-balance.mjs): deckt es das Budget nicht, startet kein
+      # Abruf (Owner 21.12.2026: nur aus dem vorhandenen Guthaben, nie nachbuchen oder ueberziehen). Stand nur im Log.
+      - name: Firecrawl-Guthaben vor dem Abruf
+        if: env.DRY_RUN != 'true' && env.MODE != 'reindex'
+        env:
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+        run: |
+          set -euo pipefail
+          if [ "$MODE" = "schluesselsuche" ] || [ "$MODE" = "abdeckung" ]; then need=0; else need="$BUDGET"; fi
+          node scripts/firecrawl/credit-balance.mjs --need="$need"
+      - name: Schluesselsuche (company/list, 0 Credits, nur Bericht)
+        if: env.DRY_RUN != 'true' && env.MODE == 'schluesselsuche'
+        env:
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+        run: |
+          set -euo pipefail
+          node scripts/firecrawl/fiscal-key-search.mjs --report="$RUNNER_TEMP/fiscal-key-search.md"
+          cat "$RUNNER_TEMP/fiscal-key-search.md" >> "$GITHUB_STEP_SUMMARY"
+      # Abdeckungspruefung aller Katalogtitel (23.12.2026, Vorbereitung Fiscal-Tageskurse): 0 Credits, nur Schluessel und Status.
+      - name: Abdeckung (company/list, 0 Credits, nur Bericht)
+        if: env.DRY_RUN != 'true' && env.MODE == 'abdeckung'
+        env:
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+        run: |
+          set -euo pipefail
+          node scripts/firecrawl/fiscal-key-search.mjs --alle --report="$RUNNER_TEMP/fiscal-abdeckung.md"
+          cat "$RUNNER_TEMP/fiscal-abdeckung.md" >> "$GITHUB_STEP_SUMMARY"
       - name: Abruf und Projektion
         id: lauf
-        if: env.DRY_RUN != 'true'
+        if: env.DRY_RUN != 'true' && env.MODE != 'schluesselsuche' && env.MODE != 'abdeckung'
         env:
           FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
         run: |
@@ -107,6 +143,12 @@ jobs:
           if [ "$MODE" != "reindex" ] && [ -z "${FIRECRAWL_API_KEY:-}" ]; then echo "::error::FIRECRAWL_API_KEY secret is not configured"; exit 1; fi
           node scripts/firecrawl/europe-fundamentals.mjs --scope="$SCOPE" --mode="$MODE" --budget="$BUDGET" --monthly-cap="$MONTHLY_CAP" --report="$RUNNER_TEMP/europe-fundamentals.md"
           cat "$RUNNER_TEMP/europe-fundamentals.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Firecrawl-Guthaben nach dem Abruf
+        if: always() && env.DRY_RUN != 'true' && env.MODE != 'reindex'
+        continue-on-error: true
+        env:
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+        run: node scripts/firecrawl/credit-balance.mjs
       - name: Commit der Anzeige-Projektion
         if: steps.lauf.outcome == 'success' && github.ref == 'refs/heads/main'
         # Je Titel gilt der Stand dieses Laufs (eigene Abrufe); index.json und der Bewertungsvergleich werden nach
@@ -122,4 +164,52 @@ jobs:
           git add discover/data/europe/fundamentals
           if git diff --cached --quiet; then echo "Keine Aenderung"; exit 0; fi
           git commit -m "Europa-Geschaeftszahlen: Fiscal.ai ${SCOPE} ${MODE} (Lauf ${GITHUB_RUN_ID})"
+          scripts/ci/push-with-retry.sh "${GITHUB_REF_NAME}"
+
+  # Amtliche ESEF-Jahresberichte (23.12.2026, Owner: fehlende Geschaeftszahlen kostenlos aus den Pflichtveroeffentlichungen):
+  # nach jedem Lauf (Takt des Weckers oder von Hand, auch mode esef allein) ohne Credits. Erzeuger
+  # scripts/official-filings/esef-quant-inputs.mjs: Pakete der Quellenliste (Website des Emittenten) und filings.xbrl.org fuer
+  # alle Titel, denen im letzten Quant-Europa-Stand der Quant Score oder Geschaeftszahlen fehlen. Neue Berichte werden so
+  # ohne Handarbeit nachgezogen; bekannte Pakete werden nicht erneut geladen. Pakete bleiben im Runner (kein Artefakt),
+  # committet wird nur discover/data/europe-esef/quant-inputs.json (Kennzahlen). Rechte: core/rights/esef-official-filings.json.
+  # Quant Europa (quant-europe.yml) startet nach Abschluss dieses Workflows und liest die Datei.
+  esef:
+    needs: [zeitplan-schalter, fundamentals]
+    if: >-
+      !cancelled() && github.repository == 'dennismueller10x-sudo/vision-universe-research' &&
+      inputs.dry_run != true && needs.fundamentals.result != 'failure' &&
+      ((github.event_name == 'workflow_dispatch' && !inputs.zeitplan) ||
+       ((inputs.zeitplan != '') && needs.zeitplan-schalter.outputs.an == 'true' &&
+        github.ref == 'refs/heads/main' && github.run_attempt == 1))
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Tests (synthetische Pakete, kein Netz)
+        run: node --test scripts/official-filings/tests/*.test.mjs quant/tests/europe-esef-supplement.test.mjs
+      - name: ESEF-Jahreswerte
+        run: |
+          set -euo pipefail
+          node scripts/official-filings/esef-quant-inputs.mjs | tee "$RUNNER_TEMP/esef-quant.json"
+          { echo "### Europa ESEF (Quant-Eingaben)"; cat "$RUNNER_TEMP/esef-quant.json"; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit der Kennzahlen
+        # main: Teil des automatischen Laufs; claude/**-Zweige: Probelauf eines PR (nur die eigene Kennzahlendatei).
+        if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/claude/')
+        env:
+          PUSH_OWNED_PATHS: "discover/data/europe-esef/quant-inputs.json"
+          # Neubau nach dem Rebase (Vertrag RB): ohne Abruf aus den gelesenen Paketen dieses Laufs und dem neuen Quant-Stand.
+          PUSH_REGENERATE_PATHS: "discover/data/europe-esef/quant-inputs.json"
+          PUSH_REGENERATE: "node scripts/official-filings/esef-quant-inputs.mjs --offline"
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add discover/data/europe-esef/quant-inputs.json
+          if git diff --cached --quiet; then echo "Keine Aenderung"; exit 0; fi
+          git commit -m "Europa ESEF: Jahreswerte fuer Quant Europa (Lauf ${GITHUB_RUN_ID})"
           scripts/ci/push-with-retry.sh "${GITHUB_REF_NAME}"

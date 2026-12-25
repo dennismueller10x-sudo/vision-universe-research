@@ -1,0 +1,36 @@
+{
+  "schema": "vu-esef-official-filings-rights-1",
+  "provider": "ESEF_OFFICIAL_FILINGS",
+  "status": "PUBLIC_MANDATORY_DISCLOSURE",
+  "recordedAt": "2026-12-23T16:00:00Z",
+  "sources": [
+    {
+      "id": "ISSUER_SITE",
+      "label": "ESEF-Jahresfinanzbericht von der eigenen Website des Emittenten",
+      "basis": "Gesetzliche Pflichtveroeffentlichung des Emittenten (Transparenzrichtlinie, ESEF-Verordnung (EU) 2019/815); vom Emittenten selbst zum Abruf bereitgestellt.",
+      "list": "scripts/official-filings/esef-quant-sources.json und scripts/official-filings/de-esef-sources.json (URL und SHA-256 je Paket)"
+    },
+    {
+      "id": "FILINGS_XBRL_ORG",
+      "label": "filings.xbrl.org (XBRL International)",
+      "basis": "Sammlung oeffentlicher ESEF-Berichte der amtlichen Speichersysteme (OAM). Nutzungsbedingungen laut Seite \"About\" (filings.xbrl.org/about.html, geprueft 23.12.2026 ueber die Websuche; die Seite selbst antwortete am 23.12.2026 mit HTTP 503): derzeit keine Einschraenkung, wie die Daten verwendet werden duerfen. Fragen an filings@xbrl.org.",
+      "evidenceLimit": "Die Aussage stammt aus dem veroeffentlichten Text der Seite, nicht aus einer Vereinbarung. Aendert XBRL International die Bedingungen, gilt die neue Fassung; der Erzeuger ruft nur je LEI die Liste der Berichte und die Pakete ab."
+    }
+  ],
+  "permittedUse": "Kennzahlen (Fakten) aus Pflichtveroeffentlichungen in der eigenen Anwendung: Quant Europa (Faktoren, Quant Score) und Anzeige der Herkunft je Wert.",
+  "notCovered": "Die IFRS-Taxonomie selbst (IFRS Foundation) wird weder kopiert noch verbreitet; gelesen werden nur die Konzeptnamen der Fakten.",
+  "published": [
+    "discover/data/europe-esef/quant-inputs.json (je Titel und Geschaeftsjahr nur Kennzahlen, Konzeptname, Paket-Hash, Quelle und bekannt ab)",
+    "discover/data/europe-esef/facts.json (drei Konzern-Kennzahlen, Strang M5)"
+  ],
+  "excluded": [
+    "ESEF-Pakete (ZIP/XBRI) und Berichtsdokumente: bleiben im Speicher des Laufs, nie im Repository oder als Actions-Artefakt",
+    "Texte, Anhangangaben, Lageberichte",
+    "Unternehmensregister und Bundesanzeiger (automatisierter Abruf dort nicht erlaubt)"
+  ],
+  "producers": [
+    "scripts/official-filings/esef-quant-inputs.mjs",
+    "scripts/official-filings/de-esef-facts.mjs"
+  ],
+  "costs": "Keine: kein Konto, kein Schluessel, keine Firecrawl-Credits."
+}

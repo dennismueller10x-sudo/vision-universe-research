@@ -1,8 +1,8 @@
 {
   "version": "company-master-1.0.0",
   "masterId": "VU_COMPANY_MASTER",
-  "generatedAt": "2026-12-20T06:10:45.795Z",
-  "asOf": "2026-12-20",
+  "generatedAt": "2026-12-25T07:38:10.146Z",
+  "asOf": "2026-12-25",
   "provider": "tiingo",
   "source": {
     "kind": "COMMITTED_GATE_UNIVERSES",
@@ -24,7 +24,7 @@
       {
         "file": "quant/data/market/scale/universe-ELIGIBLE_US_EQUITY.json",
         "gate": "ELIGIBLE_US_EQUITY",
-        "securities": 5759
+        "securities": 5753
       },
       {
         "file": "quant/data/market/scale/universe-FULL_UNIVERSE.json",
@@ -2697,28 +2697,28 @@
   },
   "run": {
     "source": "github-actions",
-    "runId": "50588737889",
-    "commit": "e71db7bd840b64d85cc06f6d356612e0df87a3aa",
-    "normalizeMs": 73,
-    "syncMs": 87,
+    "runId": "51739468541",
+    "commit": "64a5aba22b9405b97b4a8458606c539287733239",
+    "normalizeMs": 71,
+    "syncMs": 74,
     "shardsWritten": 0,
     "shardsUnchanged": 646,
-    "publishedBytes": 10150930
+    "publishedBytes": 10152675
   },
   "identifiers": {
     "cikMap": {
       "status": "OK",
-      "generatedAt": "2026-12-16T11:25:53.943Z",
-      "entries": 10348,
+      "generatedAt": "2026-12-23T11:27:08.599Z",
+      "entries": 10314,
       "fromConfig": 1,
       "declaredOverrides": 1,
       "successorResolved": 1,
       "ambiguous": 0,
       "reason": null
     },
-    "withIssuerId": 6497,
-    "distinctIssuers": 5491,
-    "withCik": 6497,
+    "withIssuerId": 6498,
+    "distinctIssuers": 5492,
+    "withCik": 6498,
     "withName": 7618,
     "withoutName": 223,
     "note": "isin/cusip/figi/lei bleiben null: keine der vorhandenen Quellen fuehrt sie, und eine neue kostenpflichtige Quelle ist ausgeschlossen (§32). Die Felder stehen im Schema, damit ein spaeterer Anbieter sie fuellen kann, ohne das Modell zu aendern."

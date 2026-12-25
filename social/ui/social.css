@@ -18,13 +18,17 @@
    ========================================================================= */
 
 :root {
-  --s-ink: #111;
-  --s-ink-soft: #55534e;
-  --s-ink-faint: #8a8781;
-  --s-bg: #fbfaf8;
-  --s-surface: #fff;
-  --s-border: #e5e3dd;
-  --s-border-strong: #cfccc4;
+  color-scheme: light;
+  --s-ink: #000;
+  --s-ink-soft: #555;
+  --s-ink-faint: #6e6e6e;
+  --s-bg: #fff;
+  --s-surface: #f4f4f4;
+  --s-inset: #fff;
+  --s-border: #e9e9e9;
+  --s-border-strong: #cfcfcf;
+  --s-on: #000;
+  --s-on-ink: #fff;
 
   /* Zustandsfarben. Sie folgen der Health-Matrix und nicht dem Gefuehl:
      UNAVAILABLE ist NICHT rot, weil "noch nicht eingerichtet" kein Fehler
@@ -32,16 +36,47 @@
      schaut. */
   --s-pass: #1c7a4a;
   --s-pass-bg: #e8f5ee;
-  --s-warn: #8a6100;
+  --s-pass-line: #bfe3d0;
+  --s-warn: #7a5600;
   --s-warn-bg: #fdf3e0;
+  --s-warn-line: #f0dcb4;
   --s-fail: #a32020;
   --s-fail-bg: #fbeaea;
-  --s-unavail: #55534e;
-  --s-unavail-bg: #f1efea;
+  --s-fail-line: #f0c4c4;
+  --s-unavail: #555;
+  --s-unavail-bg: #ececec;
 
   --s-radius: 10px;
   --s-gap: 12px;
 }
+
+/* Dunkel: die App-Wahl aus dem Menue (html[data-theme]), nicht das Geraet. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --s-ink: #fff;
+  --s-ink-soft: #b8b8b8;
+  --s-ink-faint: #9b9b9b;
+  --s-bg: #000;
+  --s-surface: #151515;
+  --s-inset: #1e1e1e;
+  --s-border: #262626;
+  --s-border-strong: #3a3a3a;
+  --s-on: #c8f531;
+  --s-on-ink: #000;
+  --s-pass: #4ade80;
+  --s-pass-bg: #0f2418;
+  --s-pass-line: #1d4a30;
+  --s-warn: #fbbf24;
+  --s-warn-bg: #2a2110;
+  --s-warn-line: #4a3a14;
+  --s-fail: #f87171;
+  --s-fail-bg: #2b1414;
+  --s-fail-line: #552424;
+  --s-unavail: #b8b8b8;
+  --s-unavail-bg: #1e1e1e;
+}
+
+html { background: var(--s-bg); }
 
 * { box-sizing: border-box; }
 
@@ -84,9 +119,9 @@ body.s-body {
   font-size: 12px; font-weight: 600; letter-spacing: 0.01em;
   border: 1px solid transparent;
 }
-.s-badge--pass    { background: var(--s-pass-bg);    color: var(--s-pass);    border-color: #bfe3d0; }
-.s-badge--warning { background: var(--s-warn-bg);    color: var(--s-warn);    border-color: #f0dcb4; }
-.s-badge--fail    { background: var(--s-fail-bg);    color: var(--s-fail);    border-color: #f0c4c4; }
+.s-badge--pass    { background: var(--s-pass-bg);    color: var(--s-pass);    border-color: var(--s-pass-line); }
+.s-badge--warning { background: var(--s-warn-bg);    color: var(--s-warn);    border-color: var(--s-warn-line); }
+.s-badge--fail    { background: var(--s-fail-bg);    color: var(--s-fail);    border-color: var(--s-fail-line); }
 .s-badge--unavailable { background: var(--s-unavail-bg); color: var(--s-unavail); border-color: var(--s-border-strong); }
 
 /* ------------------------------------------------------------- Tabs */
@@ -117,7 +152,7 @@ body.s-body {
   white-space: nowrap;
 }
 .s-tab[aria-selected="true"] {
-  background: var(--s-ink); color: #fff; border-color: var(--s-ink);
+  background: var(--s-on); color: var(--s-on-ink); border-color: var(--s-on);
 }
 
 /* ------------------------------------------------------------ Inhalt */
@@ -141,7 +176,7 @@ body.s-body {
 .s-card__meta { margin: 4px 0 0; font-size: 12px; color: var(--s-ink-faint); }
 .s-card__hook {
   margin: 12px 0 0; padding: 10px 12px;
-  background: var(--s-bg); border-left: 3px solid var(--s-border-strong);
+  background: var(--s-inset); border-left: 3px solid var(--s-border-strong);
   border-radius: 0 6px 6px 0;
   font-size: 15px; font-weight: 550;
 }
@@ -196,14 +231,14 @@ body.s-body {
 .s-empty p { margin: 0 0 8px; font-size: 13px; }
 .s-empty code {
   display: inline-block; padding: 2px 6px; border-radius: 4px;
-  background: var(--s-bg); border: 1px solid var(--s-border);
+  background: var(--s-inset); border: 1px solid var(--s-border);
   font-size: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   word-break: break-all;
 }
 
 .s-note {
   margin: 0 0 var(--s-gap); padding: 12px 14px;
-  background: var(--s-warn-bg); border: 1px solid #f0dcb4; border-radius: 8px;
+  background: var(--s-warn-bg); border: 1px solid var(--s-warn-line); border-radius: 8px;
   font-size: 13px; color: var(--s-warn);
 }
 

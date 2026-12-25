@@ -185,7 +185,8 @@ const hsbc = {
   },
   async fund(http, isin, meta = {}) {
     const PI = { ...HS_PAGE, shareId: isin, forceHttps: true };
-    const pres = await hsPost(http, HS_DETAIL.presentation.url, HS_DETAIL.presentation.id, { pageInformation: PI });
+    // Detailseite lehnt manche Anteilsklassen ab (HTTP 400): dann ohne Kennzahlen weiter, die Bestandsdatei ist eigenstaendig.
+    const pres = await hsPost(http, HS_DETAIL.presentation.url, HS_DETAIL.presentation.id, { pageInformation: PI }).catch(() => null);
     const ex = pres?.exchange?.items?.[0];
     const sel = { exchange: ex?.id || "nonetf", currency: ex?.selected || ex?.currency?.[0]?.options?.[0]?.id, performance: pres?.performance?.selected || pres?.performance?.items?.[0]?.id };
     const tabs = pres?.tabs || [];

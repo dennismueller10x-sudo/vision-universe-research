@@ -11,7 +11,8 @@
    Altersvorsorgedepot-faehig: Risikoklasse hoechstens 5 (Gesetz, products/vorsorge/data/funding-rules).
 
    Umfang:  --scope avd  Fokusliste (Erstattungslisten Trade Republic/Scalable + Vergleich + Themen)
-            --scope all  alle Xetra-ETFs der angebundenen Emittenten
+            --scope all  alle Xetra-ETFs und (mit --universe) alle europaeischen ETFs des ESMA-Universums
+                         (Owner 21.12.2026: fehlende Risikoklassen schliessen; auch ETFs nur an LS/gettex)
    Ausgabe: --private <Pfad>  vollstaendige Daten (Fonds, Bestaende, Wertentwicklung), privat;
                               mit VU_HISTORY_S3_* zusaetzlich unter v1/vorsorge/etf-collector/<Datum>/
             --report <Datei>  Bericht nur mit Anzahlen (Abdeckung je Emittent und Feld), keine Fondswerte.
@@ -22,12 +23,14 @@ import { fileURLToPath } from "node:url";
 import { gzipSync } from "node:zlib";
 import { loadXetra, focusSet, issuerOf } from "./marketstack-etf-probe.mjs";
 import { ADAPTERS as BASE_ADAPTERS, BRAND_TO_ADAPTER, adapterForName, makeHttp, kidFacts } from "./lib/issuers.mjs";
+import { kidCandidates, eptSources, readEptSri } from "./lib/kid-search.mjs";
+import { xlsxRows } from "./lib/xlsx.mjs";
 import { EXTRA_ADAPTERS } from "./lib/issuers-extra.mjs";
 const ADAPTERS = { ...BASE_ADAPTERS, ...EXTRA_ADAPTERS };
 import { performance, toEur, parseEcbHist, splitAdjust, cleanSeries } from "./lib/performance.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
-export const COLLECTOR_LIMITS = { spacingMs: 700, maxFunds: 4000, topHoldings: 10, avdMaxSri: 5 };
+export const COLLECTOR_LIMITS = { spacingMs: 700, maxFunds: 6000, topHoldings: 10, avdMaxSri: 5 };
 
 /** Ein Fondsdatensatz aus Adapter- und KID-Ergebnis (ohne Bestaende). */
 export function buildRecord({ isin, xetra, adapter, res, kid, gruppen, perf }) {
@@ -101,10 +104,14 @@ async function main() {
   const xetra = await loadXetra();
   const byIsin = new Map(xetra.rows.map((r) => [r.isin, r]));
   // ETFs ausserhalb von Xetra (z. B. nur LS Exchange/Trade Republic): Namen aus dem ESMA-Universum.
-  if (a.universe) for (const r of JSON.parse(readFileSync(a.universe, "utf8")).rows) if (!byIsin.has(r.isin)) byIsin.set(r.isin, { isin: r.isin, name: r.name, waehrung: r.waehrung, nurAusserhalbXetra: true });
+  const uniRows = a.universe ? JSON.parse(readFileSync(a.universe, "utf8")).rows : [];
+  const leiOf = new Map(uniRows.map((r) => [r.isin, r.lei || null]));
+  for (const r of uniRows) if (!byIsin.has(r.isin)) byIsin.set(r.isin, { isin: r.isin, name: r.name, waehrung: r.waehrung, nurAusserhalbXetra: true });
   const lists = JSON.parse(readFileSync(join(ROOT, "products/vorsorge/avd/erstattungslisten.json"), "utf8"));
   const focus = focusSet(lists, xetra.rows);
-  let targets = scope === "all" ? xetra.rows.map((r) => r.isin) : [...focus.keys()];
+  // Europaeischer Fondssitz (OGAW mit Basisinformationsblatt); US-, kanadische und australische Fonds bekommen kein KID.
+  const EU = /^(IE|LU|DE|FR|AT|NL|BE|ES|IT|PT|FI|SE|DK|NO|IS|LI|CH|GB|JE|GG|IM|MT|CY|PL|CZ|HU|GR|SK|SI|EE|LV|LT|RO|BG|HR)/;
+  let targets = scope === "all" ? [...new Set([...xetra.rows.map((r) => r.isin), ...uniRows.map((r) => r.isin)])].filter((i) => EU.test(i)) : [...focus.keys()];
   if (a.isins) targets = a.isins.split(",");
   targets = targets.slice(0, Number(a.limit || COLLECTOR_LIMITS.maxFunds));
   console.log(`Umfang ${scope}: ${targets.length} ETFs`);
@@ -142,14 +149,62 @@ async function main() {
       if (hit && !resolved.has(isin)) { resolved.set(isin, { id, meta: hit === true ? null : hit }); assigned.set(isin, id); }
     }
   }));
-  console.log(`Zugeordnet ${assigned.size} (davon per Suche ${resolved.size}), ohne Emittent ${targets.length - assigned.size}`);
+  // Gleiche Fondsgesellschaft (LEI des Emittenten aus ESMA FIRDS) -> gleicher Adapter, wenn die LEI eindeutig einem Adapter gehoert.
+  const leiVotes = new Map();
+  for (const [isin, id] of assigned) { const l = leiOf.get(isin); if (!l) continue; const v = leiVotes.get(l) || new Map(); v.set(id, (v.get(id) || 0) + 1); leiVotes.set(l, v); }
+  let perLei = 0;
+  for (const isin of targets) {
+    if (assigned.has(isin)) continue;
+    const v = leiVotes.get(leiOf.get(isin)); if (!v || v.size !== 1) continue;
+    assigned.set(isin, [...v.keys()][0]); perLei++;
+  }
+  console.log(`Zugeordnet ${assigned.size} (davon per Suche ${resolved.size}, per LEI ${perLei}), ohne Emittent ${targets.length - assigned.size}`);
+
+  // Pflichtdateien EPT (PRIIPs-Vorlage, SRI) der Emittenten, je einmal geladen: Risikoklasse fuer alle ETFs des Hauses.
+  const eptSri = new Map();
+  for (const src of eptSources()) {
+    try {
+      let url = src.url;
+      if (!url && src.page) { const html = await shared.req(src.page, { as: "text" }); url = (String(html).match(src.link) || [])[0] || null; if (!url) throw new Error("kein Datei-Link auf der Literaturseite"); }
+      const body = src.format === "xlsx" ? xlsxRows(await shared.req(url, { as: "buffer", headers: src.accept ? { accept: src.accept } : {} })) : await shared.req(url, { as: "text", headers: src.accept ? { accept: src.accept } : {} });
+      const n0 = eptSri.size; for (const [isin, v] of readEptSri(body, src)) if (!eptSri.has(isin)) eptSri.set(isin, v);
+      console.log(`EPT/EMT ${src.id}: ${eptSri.size - n0} ISINs mit SRI`);
+    }
+    catch (e) { console.log(`EPT ${src.id}: ${String(e.message).slice(0, 80)}`); }
+  }
+  const kidStat = {};
+  /** Fehlt die Risikoklasse: EPT, dann die Kandidaten-URLs fuer das Basisinformationsblatt (Emittent, oeffentliche Dokumentenportale). */
+  async function fillKid(http, isin, adapterId, res, kid) {
+    if ((res?.fakten?.sri ?? kid?.sri) != null) return { res, kid };
+    const e = eptSri.get(isin);
+    if (e) { kidStat["ept:" + e.quelle] = (kidStat["ept:" + e.quelle] || 0) + 1; return { res: { ...res, fakten: { ...(res?.fakten || {}), sri: e.sri, laufendeKosten: res?.fakten?.laufendeKosten ?? e.laufendeKosten ?? null } }, kid }; }
+    for (const c of kidCandidates(isin, adapterId)) {
+      if (c.url === res?.kidUrl) continue;
+      let k = null;
+      try { k = await kidFacts(http, c.url); } catch { continue; }
+      if (k && k.sri != null) { kidStat[c.id] = (kidStat[c.id] || 0) + 1; return { res: { ...(res || {}), kidUrl: c.url }, kid: k }; }
+    }
+    kidStat.ohne = (kidStat.ohne || 0) + 1;
+    return { res, kid };
+  }
 
   let ecb = null;
   try { ecb = parseEcbHist(await shared.req("https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.xml", { as: "text" })); }
   catch (e) { log("EZB-Kurse nicht geladen: " + e.message); }
 
   const records = [], failures = [], holdingsAll = {}, navAll = {};
-  for (const isin of targets) if (!assigned.has(isin)) failures.push({ isin, emittent: issuerOf(byIsin.get(isin)?.name), grund: "EMITTENT_NICHT_ANGEBUNDEN" });
+  // Ohne angebundenen Emittenten: nur Basisinformationsblatt/EPT (Risikoklasse, Kosten) ueber oeffentliche Quellen.
+  const ohne = targets.filter((isin) => !assigned.has(isin));
+  const genericHttp = makeHttp({ spacingMs: spacing, log });
+  const genericDone = (async () => {
+    for (const isin of ohne) {
+      const { res, kid } = await fillKid(genericHttp, isin, null, { fakten: {}, holdings: { stand: null, positionen: [] }, kidUrl: null, nav: null }, null);
+      if ((res?.fakten?.sri ?? kid?.sri) == null) { failures.push({ isin, emittent: issuerOf(byIsin.get(isin)?.name), grund: "EMITTENT_NICHT_ANGEBUNDEN" }); continue; }
+      records.push(buildRecord({ isin, xetra: byIsin.get(isin), adapter: "andere", res, kid, gruppen: focus.get(isin), perf: null }));
+      holdingsAll[isin] = res.holdings;
+    }
+    console.log(`Ohne Emittent: ${ohne.length} versucht ueber EPT/Basisinformationsblatt`);
+  })();
   let done = 0;
   const byAdapter = {};
   for (const [isin, id] of assigned) (byAdapter[id] ||= []).push(isin);
@@ -162,11 +217,12 @@ async function main() {
       try {
         let meta = indexes[id].get(isin) || resolved.get(isin)?.meta || null;
         if (!meta && ADAPTERS[id].resolve) meta = await ADAPTERS[id].resolve(http, isin).catch(() => null);
-        const res = await ADAPTERS[id].fund(http, isin, meta || { id: isin });
+        let res = await ADAPTERS[id].fund(http, isin, meta || { id: isin });
         let kid = null;
         if (res.kidUrl && (res.fakten?.sri == null || res.fakten?.laufendeKosten == null || a["kid-immer"] === "true")) {
           try { kid = await kidFacts(http, res.kidUrl); } catch (e) { kid = { fehler: e.message }; }
         }
+        ({ res, kid } = await fillKid(http, isin, id, res, kid));
         const perf = perfFromNav(res, ecb, id);
         if (res.nav?.reihe?.length) navAll[isin] = res.nav;
         const rec = buildRecord({ isin, xetra: xr, adapter: id, res, kid, gruppen: focus.get(isin), perf });
@@ -180,7 +236,9 @@ async function main() {
     }
     console.log(`Emittent ${id}: ${list.length} versucht`);
   }));
-  const http = { count: shared.count + Object.values(clients).reduce((s, c) => s + c.count, 0) };
+  await genericDone;
+  console.log("Risikoklasse nachgeholt je Quelle: " + JSON.stringify(kidStat));
+  const http = { count: shared.count + genericHttp.count + Object.values(clients).reduce((s, c) => s + c.count, 0) };
 
   const today = new Date().toISOString().slice(0, 10);
   if (a.private) {
@@ -196,7 +254,7 @@ async function main() {
     }
   }
   if (a.report) {
-    const report = coverageReport(records, failures, { schema: "vu-vorsorge-etf-collector-1", erstellt: new Date().toISOString(), forschung: "Forschung, nicht veroeffentlicht", umfang: scope, ziele: targets.length, anfragen: http.count, hinweis: "Nur Anzahlen; Fondswerte, Bestaende und Wertentwicklung liegen privat." });
+    const report = coverageReport(records, failures, { schema: "vu-vorsorge-etf-collector-1", erstellt: new Date().toISOString(), forschung: "Forschung, nicht veroeffentlicht", umfang: scope, ziele: targets.length, anfragen: http.count, risikoklasseNachgeholt: kidStat, hinweis: "Nur Anzahlen; Fondswerte, Bestaende und Wertentwicklung liegen privat." });
     mkdirSync(dirname(resolve(a.report)), { recursive: true });
     writeFileSync(resolve(a.report), JSON.stringify(report, null, 1) + "\n");
   }

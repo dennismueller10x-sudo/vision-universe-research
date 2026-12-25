@@ -122,7 +122,7 @@ test("AK-4 · Übernommene Regeln stimmen mit ihren Quellen: Wörter der Eigensc
   const page = read("aktie/app.js");
   assert.ok(!/profile\[[a-z]\] >= |x >= S\.model\.STRONG/.test(page) && page.includes("m.strongKeys"), "die Aktienseite hebt Balken nach der Stufe hervor, nicht nach dem Wert");
   assert.ok(!/profile\[k\] >= STRONG/.test(read("assets/vu-stock-sheet.js")));
-  assert.match(page, /Stark heißt: höher als ' \+ S\.model\.STRONG \+ " % der bewerteten US-Aktien bei dieser Eigenschaft \(Rang, nicht der Wert selbst\)/);
+  assert.match(page, /Stark heißt: höher als ' \+ S\.model\.STRONG \+ " % der bewerteten " \+ \(v\.quantUniverse \|\| "US-Aktien"\) \+ " bei dieser Eigenschaft \(Rang, nicht der Wert selbst\)/);
   const hf = read("hedgefonds/app.js");
   assert.match(hf, /if \(r >= 0\.6\) return \{ kind: "strong", text: "Mehr Käufer"/); assert.match(hf, /if \(r <= 0\.4\) return \{ kind: "weak", text: "Mehr Verkäufer"/);
   assert.deepEqual(M.balance(6, 4), ["Mehr Käufer", "strong"]); assert.deepEqual(M.balance(4, 6), ["Mehr Verkäufer", "weak"]); assert.deepEqual(M.balance(5, 5), ["Ausgeglichen", "mid"]); assert.equal(M.balance(0, 0), null);
@@ -271,7 +271,7 @@ test("AK-EU · Europa-Phase 1 (Owner 20.12.2026): Vorschau aus der Discover-Kurs
     elliott: { EUROPE: ["ref_SAP_DE_XETR"] }, fundamental: { EUROPE: [] }, supertrader: { US: ["AAPL"] } } };
   const pills = SK.model.europePills("ref_SAP_DE_XETR", manifest);
   assert.deepEqual(pills.map((p) => p.module), ["quant", "technical", "technik", "elliott"]);
-  assert.equal(pills[0].href, "/quant/europa/#/ref_SAP_DE_XETR");
+  assert.equal(pills[0].href, "/quant/#/aktie/ref_SAP_DE_XETR");
   assert.deepEqual(SK.model.europePills("ref_SAP_DE_XETR", null), [], "ohne Ausschnitt nichts behaupten");
   const hp = SK.html.europe(Object.assign({}, v, { pills }));
   assert.match(hp, /In diesen Modulen/); assert.match(hp, /href="\/elliott\/#\/EUROPE\/ref_SAP_DE_XETR\?ansicht=profi"/);

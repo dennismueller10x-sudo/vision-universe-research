@@ -1,88 +1,88 @@
 {
   "schemaVersion": "freshness-health-1.0.0",
   "contractVersion": "freshness-contract-1.0.0",
-  "checkedAt": "2026-12-18T23:31:51.553Z",
+  "checkedAt": "2026-12-24T23:32:59.988Z",
   "target": "repository",
   "market": {
     "state": "AFTER_HOURS",
-    "localDate": "2026-12-18",
-    "localTime": "18:31:51",
-    "lastCompletedSession": "2026-12-18",
-    "currentSession": "2026-12-18",
-    "expectedIntradaySession": "2026-12-18"
+    "localDate": "2026-12-24",
+    "localTime": "18:32:59",
+    "lastCompletedSession": "2026-12-24",
+    "currentSession": "2026-12-24",
+    "expectedIntradaySession": "2026-12-24"
   },
   "intraday": {
-    "indexGeneratedAt": "2026-12-18T21:16:06.444Z",
+    "indexGeneratedAt": "2026-12-24T18:10:49.124Z",
     "indexSchema": "intraday-index-1.1.0",
     "displaySession": {
-      "sessionDate": "2026-12-18",
+      "sessionDate": "2026-12-24",
       "kind": "current",
       "isRunning": false,
       "isComplete": true
     },
     "dataSession": {
-      "sessionDate": "2026-12-18",
-      "asOf": "2026-12-18T21:10:00.000Z",
-      "asOfLocal": "16:10",
+      "sessionDate": "2026-12-24",
+      "asOf": "2026-12-24T18:05:00.000Z",
+      "asOfLocal": "13:05",
       "regularComplete": false,
-      "snapshots": 1811,
-      "fetchedAfterClose": true,
-      "afterCloseSnapshots": 1203,
-      "finalSlotSnapshots": 1166,
+      "snapshots": 1789,
+      "fetchedAfterClose": false,
+      "afterCloseSnapshots": 605,
+      "finalSlotSnapshots": 581,
       "universe": false
     },
-    "dataState": "LAST_SESSION",
-    "dataReason": "sessionCompleteNoLateTrades",
-    "dataLabel": "Heute · Schluss · letzter Kurs 16:10",
-    "entries": 1848,
+    "dataState": "STALE",
+    "dataReason": "closeMissing",
+    "dataLabel": "Heute · Stand 13:05 · nicht aktuell",
+    "entries": 1820,
     "byState": {
       "LIVE": 0,
-      "LAST_SESSION": 1203,
-      "STALE": 645,
+      "LAST_SESSION": 605,
+      "STALE": 1215,
       "UNAVAILABLE": 0
     },
     "byReason": {
-      "closeMissing": 608,
-      "lastCompletedSession": 1166,
-      "sessionCompleteNoLateTrades": 37,
-      "lastSessionMissing": 37
+      "closeMissing": 1184,
+      "lastSessionMissing": 31,
+      "lastCompletedSession": 581,
+      "sessionCompleteNoLateTrades": 24
     },
     "staleSample": [
       "A",
+      "AAL",
+      "AAME",
+      "AAMI",
       "AAON",
       "AAUC",
+      "ABBV",
       "ABLV",
+      "ABNB",
       "ABT",
+      "ABTC",
       "ACB",
+      "ACCO",
       "ACGL",
+      "ACHC",
       "ACLS",
+      "ACM",
       "ACN",
-      "ACU",
-      "ADC",
+      "ACTG",
+      "AD",
+      "ADBE",
+      "ADI",
       "ADM",
-      "ADPT",
-      "AEE",
-      "AENT",
-      "AERT",
-      "AFRI",
-      "AGCO",
-      "AHCO",
-      "AII",
-      "AIR",
-      "AIRT",
-      "AJG",
-      "ALB",
-      "ALGM"
+      "ADP",
+      "ADPT"
     ],
     "universeSessions": [
-      "2026-12-17"
+      "2026-12-23"
     ],
     "universeCoversLastSession": false,
-    "state": "OK"
+    "state": "STALE"
   },
   "daily": {
-    "universeAsOf": "2026-12-18",
-    "generatedAt": "2026-12-18T23:31:47.497Z",
+    "universeAsOf": "2026-12-24",
+    "generatedAt": "2026-12-24T23:32:53.101Z",
     "state": "LAST_SESSION",
     "basis": "series",
     "summaryState": "LAST_SESSION",
@@ -90,7 +90,7 @@
     "label": "Schluss Heute",
     "seriesState": "LAST_SESSION",
     "summaryContradictsSeries": false,
-    "expectedSession": "2026-12-18",
+    "expectedSession": "2026-12-24",
     "sample": {
       "sample": 40,
       "byState": {
@@ -103,10 +103,13 @@
         "lastCompletedSession": 40
       },
       "staleSample": [],
-      "seriesIndexCount": 5752
+      "seriesIndexCount": 5745
     }
   },
-  "overall": "OK",
-  "findings": [],
+  "overall": "STALE",
+  "findings": [
+    "Intraday STALE: Datenstand 2026-12-24, erwartet 2026-12-24 (closeMissing)",
+    "Universumslauf fehlt: Sitzung 2026-12-24 liegt nur fuer den Discover-Umfang vor (5.5 h nach Schluss)"
+  ],
   "note": "Health-Check des Freshness-Vertrags (quant/engines/realtime/freshness.js). Keine Kurse - nur Zustaende, Zaehlungen, Gruende."
 }

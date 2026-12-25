@@ -8,7 +8,11 @@
   var C = D.cols, N = C.s.length;
   /* Europa (20.12.2026): data.js trägt einen eigenen Block `europe` (products/reports/producer/build-data.mjs#buildEuropeReportData).
      Seine Zeilen werden hier hinten angehängt; die US-Zeilen bleiben unverändert (Spalten, die nur Europa hat, sind dort null).
-     Ein Report rechnet immer in einer Region: „Alle US-Aktien“, US-Indizes, Sektoren und Listen = US; Europa, europäische Indizes, Börsenländer = Europa. */
+     Europa wird behandelt wie neu aufgenommene US-Aktien (Owner 21.12.2026): „Alle Aktien“, die Sektoren und die Watchlist rechnen
+     gemischt (MIXED); „Alle US-Aktien“, US-Indizes und Discover-Listen = US; „Alle Europa-Aktien“, europäische Indizes und Börsenländer
+     = Europa (optionaler Reiter). Gemischt gilt eine Basis: Beträge (Kurs, Börsenwert) werden für Grenzen, Sortierung und Mediane mit
+     genau einem EZB-Referenzkurs EUR/USD (europe.compare, wie im Screener: screener/engine/adapters.js) in US-Dollar umgerechnet;
+     angezeigt werden europäische Zeilen weiter in Euro. Quoten wie KGV, Margen und Renditen sind währungsfrei. */
   var EUB = D.europe && D.europe.cols && D.europe.cols.s ? D.europe : null, NUS = N, EU_IDX = {};
   if (EUB) {
     var NE = EUB.cols.s.length, nul = function (n) { var a = []; for (var z = 0; z < n; z++) a.push(null); return a; }, ks = {};
@@ -19,13 +23,28 @@
     for (var e0 = NUS; e0 < N; e0++) (C.idx[e0] || []).forEach(function (x) { EU_IDX[x] = 1; });
   }
   var isEU = function (i) { return !!(C.rg && C.rg[i] === 'EUROPE'); };
-  var regionOf = function (b) { return EUB && (b === 'eu' || b.indexOf('land:') === 0 || EU_IDX[b]) ? 'EUROPE' : 'US'; };
+  var regionOf = function (b) {
+    if (!EUB) return 'US';
+    if (b === 'eu' || b.indexOf('land:') === 0 || EU_IDX[b]) return 'EUROPE';
+    return b === 'all' || b === 'wl' || b.indexOf('sec:') === 0 ? 'MIXED' : 'US';
+  };
   var REG = 'US', CUR = 'USD';
   var setReg = function (b) { REG = regionOf(b); CUR = REG === 'EUROPE' ? 'EUR' : 'USD'; };
-  var regIds = function () { var a = []; for (var z = 0; z < N; z++) if ((REG === 'EUROPE') === isEU(z)) a.push(z); return a; };
+  var regIds = function () { var a = []; for (var z = 0; z < N; z++) if (REG === 'MIXED' || (REG === 'EUROPE') === isEU(z)) a.push(z); return a; };
+  /* Vergleichskurs EUR -> USD (EZB) für gemischte Reports; fehlt er, nehmen europäische Zeilen an Beträgen nicht teil */
+  var CMP = EUB && EUB.compare && EUB.compare.currency === 'USD' && EUB.compare.perUnit && EUB.compare.perUnit.EUR > 0 ? EUB.compare : null;
+  var MONEY = { usd: 1, big: 1 };
+  /* Wert einer Zelle für Grenzen, Sortierung und Mediane: gemischt europäische Beträge in US-Dollar, sonst unverändert */
+  var val = function (k, i) {
+    var v = C[k] ? C[k][i] : null;
+    if (v == null || REG !== 'MIXED' || !isEU(i) || !F[k] || !MONEY[F[k].u]) return v;
+    return CMP ? v * CMP.perUnit.EUR : null;
+  };
   var country = function (c) { return EUB && EUB.countries && EUB.countries[c] || c || ''; };
-  /* Gruppe einer Zeile: Sektor (US) oder Börsenland (Europa, dort liegt noch kein Sektor vor) */
-  var secName = function (i) { return isEU(i) ? country(C.co[i]) : D.sectors[C.sec[i]] || ''; };
+  /* Gruppe einer Zeile: der Sektor; nur im Europa-Reiter das Börsenland (der Sektor liegt für Europa erst für einen Teil vor).
+     Angezeigt wird bei Europa „Sektor · Börsenland“, wenn er vorliegt. */
+  var grpName = function (i) { return isEU(i) && REG === 'EUROPE' ? country(C.co[i]) : D.sectors[C.sec[i]] || ''; };
+  var secName = function (i) { return isEU(i) ? (C.sec[i] && D.sectors[C.sec[i]] ? D.sectors[C.sec[i]] + ' · ' : '') + country(C.co[i]) : D.sectors[C.sec[i]] || ''; };
   var asOfReg = function () { return REG === 'EUROPE' && EUB.asOf ? EUB.asOf : D.asOf; };
   var APP = 'https://research.visionuniverse.de';
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -115,7 +134,7 @@
   var dateDe = function (iso) { var p = iso.split('-'); return p[2] + '.' + p[1] + '.' + p[0]; };
 
   /* ---------- Rezept ---------- */
-  var BASES = [['all', 'Alle US-Aktien'], ['SP500', 'S&P 500'], ['NDX', 'Nasdaq-100'], ['DJIA', 'Dow Jones'], ['wl', 'Meine Watchlist'], ['eu', 'Alle Europa-Aktien']];
+  var BASES = [['all', 'Alle Aktien'], ['us', 'Alle US-Aktien'], ['SP500', 'S&P 500'], ['NDX', 'Nasdaq-100'], ['DJIA', 'Dow Jones'], ['wl', 'Meine Watchlist'], ['eu', 'Alle Europa-Aktien']];
   var BLOCKS = [['cover', 'Deckblatt mit Kennzahlen'], ['chart', 'Grafiken'], ['table', 'Tabelle'], ['cards', 'Steckbriefe der ersten sechs'], ['method', 'Regeln, Definitionen, Hinweise']];
   var NAMES = {}; /* Anzeigenamen der Discover-Reihen und Themen, gesetzt von app.js (VUR.names) */
   function baseLabel(b) { if (NAMES[b]) return (b.indexOf('list:thema-') === 0 ? 'Thema ' : 'Discover: ') + NAMES[b]; if (b.indexOf('sec:') === 0) return 'Sektor ' + (D.sectors[b.slice(4)] || b.slice(4)); if (b.indexOf('land:') === 0) return 'Börsenland ' + country(b.slice(5)); if (b.indexOf('list:') === 0) { var l = LISTS[b.slice(5)]; return 'Discover: ' + cap(l ? l.title : b.slice(5)); } return (BASES.filter(function (x) { return x[0] === b; })[0] || [0, b])[1]; }
@@ -126,6 +145,9 @@
   var store = { get: function (k, d) { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } }, set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
   /* Watchlist: dieselbe Liste im Gerät wie Discover und Screener (screener/engine/store.js) */
   var watchlist = function () { var a = store.get('vu-discover-watchlist-v1', []); return (Array.isArray(a) ? a : []).filter(function (s) { return IDX[s] != null; }); };
+  /* Europa-Liste von Discover und Screener (vu.core.europe.watchlist.v1, securityIds); Zeilen über die Spalte eu */
+  var EUX = {}; if (EUB) for (var e3 = NUS; e3 < N; e3++) if (C.eu[e3]) EUX[C.eu[e3]] = e3;
+  var watchlistEu = function () { var v = store.get('vu.core.europe.watchlist.v1', null), a = v && Array.isArray(v.securityIds) ? v.securityIds : []; return a.filter(function (s) { return EUX[s] != null; }); };
 
   /* ---------- Rechnen ---------- */
   function run(r) {
@@ -134,17 +156,17 @@
     if (r.b === 'eu') { for (var e1 = 0; e1 < N; e1++) if (isEU(e1)) ids.push(e1); }
     else if (r.b.indexOf('land:') === 0) { for (var e2 = 0; e2 < N; e2++) if (isEU(e2) && C.co[e2] === r.b.slice(5)) ids.push(e2); }
     else if (r.b.indexOf('list:') === 0) (LISTS[r.b.slice(5)] || { symbols: [] }).symbols.forEach(function (s) { ids.push(IDX[s]); });
-    else if (r.b === 'wl') watchlist().forEach(function (s) { ids.push(IDX[s]); });
+    else if (r.b === 'wl') { watchlist().forEach(function (s) { ids.push(IDX[s]); }); watchlistEu().forEach(function (s) { ids.push(EUX[s]); }); }
     else if (r.b.indexOf('sec:') === 0) { for (var j = 0; j < N; j++) if (C.sec[j] === r.b.slice(4)) ids.push(j); }
-    else for (var i = 0; i < N; i++) if (r.b === 'all' ? !isEU(i) : (C.idx[i] || []).indexOf(r.b) >= 0) ids.push(i);
+    else for (var i = 0; i < N; i++) if (r.b === 'all' || (r.b === 'us' ? !isEU(i) : (C.idx[i] || []).indexOf(r.b) >= 0)) ids.push(i);
     var base = ids.length;
     r.f.forEach(function (c) {
       if (!F[c[0]] || c[2] === '' || c[2] == null || isNaN(c[2])) return;
-      var col = C[c[0]], v = toRaw(c[0], +c[2]);
-      ids = ids.filter(function (i) { var x = col[i]; return x != null && (c[1] === 'gte' ? x >= v : x <= v); });
+      var k = c[0], v = toRaw(k, +c[2]);
+      ids = ids.filter(function (i) { var x = val(k, i); return x != null && (c[1] === 'gte' ? x >= v : x <= v); });
     });
-    var sc = C[r.s[0]], dir = r.s[1];
-    ids.sort(function (a, b) { var x = sc[a], y = sc[b]; if (x == null) return y == null ? 0 : 1; if (y == null) return -1; return dir * (x - y); });
+    var sk = r.s[0], dir = r.s[1];
+    ids.sort(function (a, b) { var x = val(sk, a), y = val(sk, b); if (x == null) return y == null ? 0 : 1; if (y == null) return -1; return dir * (x - y); });
     return { base: base, all: ids, rows: ids.slice(0, r.n || ids.length) };
   }
   function ruleText(r) {
@@ -189,7 +211,7 @@
 
 
   /* ---------- Was auffällt: Sätze aus den Zahlen (beschreibend, keine Bewertung), für App und PDF ---------- */
-  var secKey = function (i) { return isEU(i) ? 'co:' + (C.co[i] || '') : D.sectors[C.sec[i]] && C.sec[i] !== 'other' ? C.sec[i] : 'other'; };
+  var secKey = function (i) { return isEU(i) && REG === 'EUROPE' ? 'co:' + (C.co[i] || '') : D.sectors[C.sec[i]] && C.sec[i] !== 'other' ? C.sec[i] : 'other'; };
   var keyName = function (k) { return k.indexOf('co:') === 0 ? country(k.slice(3)) || 'Sonstige' : D.sectors[k] || 'Sonstige'; };
   var pctTxt = function (v) { return fmt('perf1y', v); };
   var names = function (ids, n) { var a = ids.slice(0, n || 3).map(function (i) { return C.n[i]; }); return a.length > 1 ? a.slice(0, -1).join(', ') + ' und ' + a[a.length - 1] : a[0] || ''; };
@@ -230,16 +252,29 @@
   }
 
   /* Europa: Herkunft der Zahlen und was fehlt (Methodik-Seite) */
-  var EU_DEF = { divYield: 'Gezahlte Dividenden des letzten Geschäftsjahres (Fiscal.ai, in Euro) / Börsenwert heute.', mcap: 'Kurs in Euro × ausstehende Aktien laut letztem Geschäftsbericht.',
+  var EU_DEF = { rsPct: 'Rang der Kursstärke, 0 bis 100, gemessen gegen den DAX (ETF EXS1) über 3, 6 und 12 Monate.', rsi14: 'RSI nach Wilder, 14 Tage, Tagesschluss in Euro.',
+    divYield: 'Gezahlte Dividenden des letzten Geschäftsjahres (Fiscal.ai, in Euro) / Börsenwert heute.', mcap: 'Kurs in Euro × ausstehende Aktien laut letztem Geschäftsbericht.',
     repAgo: 'Für europäische Aktien liegen noch keine Meldetermine vor.', divYrs: 'Für europäische Aktien liegt noch keine Dividendenhistorie vor.', divGr: 'Für europäische Aktien liegt noch keine Dividendenhistorie vor.' };
   function euData() {
     var fa = EUB.fundamentalsAsOf ? ', Stand ' + dateDe(EUB.fundamentalsAsOf) : '';
     return 'Kurse: Tagesschluss vom ' + dateDe(asOfReg()) + ' in Euro; Notierungen in anderer Währung mit EZB-Referenzkursen umgerechnet. Geschäftszahlen: Fiscal.ai (Geschäftsberichte der Unternehmen)' + fa +
       '. Beträge in der Berichtswährung des Unternehmens werden mit EZB-Referenzkursen in Euro umgerechnet (Umsatz, Gewinn, Cashflow zum Durchschnitt des Zeitraums, Bilanzwerte zum Stichtag); Wachstumsraten in Euro enthalten den Wechselkurseffekt. ' +
-      'Gruppiert wird nach Börsenland, weil für Europa noch kein Sektor vorliegt. Für europäische Aktien gibt es noch keine Quant-Faktoren, keinen RSI, keine relative Stärke, keine Wochen- und Jahresanfangswerte, keine Dividendenhistorie und keine Meldetermine: dort steht ein Strich. ' +
+      (REG === 'EUROPE' ? 'Gruppiert wird nach Börsenland: ein Sektor liegt für europäische Aktien bisher nur bei Banken, Versicherern, Kapitalmarkt, Immobilien und Versorgern vor (Berichtsvorlage von Fiscal.ai). '
+        : 'Europäische Aktien ohne Sektorangabe stehen unter Sonstige: ein Sektor liegt für sie bisher nur bei Banken, Versicherern, Kapitalmarkt, Immobilien und Versorgern vor (Berichtsvorlage von Fiscal.ai). ') +
+      'Quant-Faktoren: dieselben Faktoren wie bei US-Aktien, 0 bis 100. RSI, Woche und laufendes Jahr auf den Tagesschlüssen in Euro. Relative Stärke: Rang 0 bis 100, gemessen gegen den DAX (ETF EXS1) über 3, 6 und 12 Monate, dieselbe Rechnung wie bei US-Aktien gegen den S&P 500. ' +
+      'Für europäische Aktien gibt es noch keine Dividendenhistorie und keine Meldetermine: dort steht ein Strich. ' +
       (EUB.dax ? 'Vergleich mit dem DAX: Kursentwicklung des ETF iShares Core DAX UCITS ETF (EXS1, Xetra) bis ' + dateDe(EUB.dax.asOf) + ', derselbe Wert wie auf der Aktienseite; der ETF bildet den DAX ab, ein lizenzierter Indexstand wird nicht verwendet. '
         : 'Vergleich mit dem DAX: ersatzweise Median der DAX-Mitglieder im Datenstand, kein Indexstand (Indexstände sind lizenzierte Daten; der Vergleichswert über den ETF EXS1 liegt noch nicht vor). ') +
       'Ein Strich bedeutet: Für diese Kennzahl liegt kein belastbarer Wert vor; es wird nichts geschätzt.';
+  }
+
+  /* Gemischte Reports: Beträge je Zeile in ihrer Währung, verglichen in einer Basis (US-Dollar) */
+  var MIX_DEF = { price: 'Letzter Tagesschlusskurs: US-Aktien in US-Dollar, europäische Aktien in Euro.', mcap: 'Kurs × ausstehende Aktien laut letztem Unternehmensbericht: US-Aktien in US-Dollar, europäische Aktien in Euro.' };
+  function mixData() {
+    return 'Der Report enthält US- und europäische Aktien. Beträge stehen in der Währung der Aktie (US-Aktien in US-Dollar, europäische in Euro). ' +
+      (CMP ? 'Für Grenzen, Sortierung und Mediane werden Beträge europäischer Aktien mit dem EZB-Referenzkurs vom ' + dateDe(CMP.asOf || asOfReg()) + ' (1 Euro = ' + nf(CMP.perUnit.EUR, 4) + ' US-Dollar) in US-Dollar umgerechnet. '
+        : 'Ein EZB-Referenzkurs für den Vergleich liegt nicht vor: an Grenzen und Sortierungen nach Beträgen nehmen europäische Aktien deshalb nicht teil. ') +
+      'Quoten wie KGV, Margen und Renditen sind währungsfrei und werden direkt verglichen.';
   }
 
   /* ---------- PDF (A4 hoch, Heft-Design) ---------- */
@@ -266,7 +301,7 @@
     var TOPN = 10;
     var run_ = '<div class="run"><span class="wm"><i class="dot"></i>Vision Universe · Report</span><span>' + esc(r.t) + '</span></div>';
     var foot = function () { return '<div class="foot"><span><b>Datenstand ' + dateDe(asOfReg()) + '</b> · erstellt am ' + today + ' · Keine Anlageberatung, keine Empfehlung</span><span>Seite <b class="pn"></b></span></div>'; };
-    var stats = r.c.filter(function (k) { return rows.some(function (i) { return C[k][i] != null; }); }).slice(0, 3).map(function (k) { return '<div class="stat"><div class="v">' + plain(k, median(rows.map(function (i) { return C[k][i]; }))) + '</div><div class="l">Median ' + esc(F[k].l) + '</div></div>'; }).join('');
+    var stats = r.c.filter(function (k) { return rows.some(function (i) { return C[k][i] != null; }); }).slice(0, 3).map(function (k) { return '<div class="stat"><div class="v">' + plain(k, median(rows.map(function (i) { return val(k, i); }))) + '</div><div class="l">Median ' + esc(F[k].l) + '</div></div>'; }).join('');
     if (has('cover')) pages.push('<div class="page cover">' + run_ + '<div class="pad"><span class="kick l">Report auf Knopfdruck</span><div class="h1">' + esc(r.t) + '</div><p class="lead">' + esc(ruleText(r)) + '.</p>' +
       '<div class="stats"><div class="stat lime"><div class="v">' + rows.length + '</div><div class="l">Aktien im Report' + (res.all.length > rows.length ? ' (von ' + res.all.length + ' Treffern)' : '') + '</div></div>' + stats + '</div>' +
       '<div class="pod3">' + rows.slice(0, 3).map(function (i, n) { return '<div class="pc"><div class="pr"><span class="pn2">' + (n + 1) + '</span>' + plogo(i, 'b') + '</div>' + link(i, '<b>' + esc(C.n[i]) + '</b>') + '<span class="tk">' + C.s[i] + ' · ' + esc(secName(i)) + '</span><div class="psp">' + pspark(i, 200, 46) + '</div><div class="pv"><span class="mu">' + esc(F[sf].l) + '</span>' + pill(sf, C[sf][i], i) + '</div></div>'; }).join('') + '</div>' +
@@ -286,9 +321,9 @@
         (fx.length ? '<ol class="fx">' + fx.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ol>' : '') + secT + '</div>' + foot() + '</div>');
     }
     if (has('chart') && rows.length > 1) {
-      var top = rows.filter(function (i) { return C[sf][i] != null; }).slice(0, 12), mx = Math.max.apply(null, top.map(function (i) { return Math.abs(C[sf][i]); })) || 1;
-      var bars = top.map(function (i) { var v = C[sf][i]; return '<div class="br"><span class="bn">' + link(i, esc(C.s[i])) + '</span><span class="bt"><i class="' + (v < 0 ? 'neg' : '') + '" style="width:' + (Math.abs(v) / mx * 100).toFixed(1) + '%"></i></span><span class="bv">' + fmt(sf, v, i) + '</span></div>'; }).join('');
-      var sec = {}; rows.forEach(function (i) { var s = secName(i) || 'Sonstige'; sec[s] = (sec[s] || 0) + 1; });
+      var top = rows.filter(function (i) { return C[sf][i] != null; }).slice(0, 12), mx = Math.max.apply(null, top.map(function (i) { return Math.abs(val(sf, i) || 0); })) || 1;
+      var bars = top.map(function (i) { var v = C[sf][i]; return '<div class="br"><span class="bn">' + link(i, esc(C.s[i])) + '</span><span class="bt"><i class="' + (v < 0 ? 'neg' : '') + '" style="width:' + (Math.abs(val(sf, i) || 0) / mx * 100).toFixed(1) + '%"></i></span><span class="bv">' + fmt(sf, v, i) + '</span></div>'; }).join('');
+      var sec = {}; rows.forEach(function (i) { var s = grpName(i) || 'Sonstige'; sec[s] = (sec[s] || 0) + 1; });
       var sl = Object.keys(sec).sort(function (a, b) { return sec[b] - sec[a]; }).slice(0, 8), smx = sec[sl[0]];
       var secs = sl.map(function (s) { return '<div class="br"><span class="bn w">' + esc(s) + '</span><span class="bt"><i class="ink" style="width:' + (sec[s] / smx * 100).toFixed(1) + '%"></i></span><span class="bv">' + sec[s] + '</span></div>'; }).join('');
       var pair = r.c.indexOf('pe1y') >= 0 || r.c.indexOf('dpe') >= 0 ? ['pe', 'pe1y'] : r.c.indexOf('ps1y') >= 0 || r.c.indexOf('dps') >= 0 ? ['ps', 'ps1y'] : null, second;
@@ -298,8 +333,6 @@
           var a = Math.min(100, C[pair[1]][i] / dm * 100), b2 = Math.min(100, C[pair[0]][i] / dm * 100);
           return '<div class="br"><span class="bn">' + link(i, esc(C.s[i])) + '</span><span class="bt db"><u style="left:' + Math.min(a, b2).toFixed(1) + '%;width:' + Math.abs(a - b2).toFixed(1) + '%"></u><i class="d old" style="left:' + a.toFixed(1) + '%"></i><i class="d now" style="left:' + b2.toFixed(1) + '%"></i></span><span class="bv">' + fmt(pair[0], C[pair[0]][i], i) + '</span></div>';
         }).join('');
-      } else if (REG === 'EUROPE') {
-        second = '<div class="h3">Quant-Faktoren</div><p class="sm">Für europäische Aktien gibt es noch keine Quant-Faktoren. Hier steht deshalb nichts.</p>';
       } else {
         var qf = QF.map(function (k) { return [k, median(rows.map(function (i) { return C[k][i]; }))]; });
         second = '<div class="h3">Quant-Faktoren der Treffer (Median, 0 bis 100)</div>' + qf.map(function (x) { return '<div class="br"><span class="bn w">' + esc(F[x[0]].s) + '</span><span class="bt"><i style="width:' + (x[1] || 0) + '%"></i></span><span class="bv">' + (x[1] == null ? '–' : nf(x[1], 0)) + '</span></div>'; }).join('');
@@ -324,9 +357,10 @@
       var l = r.b.indexOf('list:') === 0 ? LISTS[r.b.slice(5)] : null;
       pages.push('<div class="page">' + run_ + '<div class="pad"><span class="kick">So ist dieser Report entstanden</span><div class="h2">Regeln, Definitionen, Hinweise</div>' +
         '<div class="card lime"><div class="h3">Die Regel in einem Satz</div><p class="sm">' + esc(ruleText(r)) + '. Im Report stehen die ersten ' + rows.length + ' von ' + res.all.length + ' Treffern.</p>' + (l && l.rule ? '<p class="sm"><b>Regel der Discover-Liste:</b> ' + esc(l.rule) + '</p>' : '') + '</div>' +
-        '<div class="h3">Kennzahlen in diesem Report</div><table class="t defs"><tbody>' + defs.map(function (k) { return '<tr><td><b>' + esc(F[k].l) + '</b>' + (F[k].calc ? ' <span class="tag">eigene Rechnung</span>' : '') + '</td><td>' + esc(REG === 'EUROPE' ? (EU_DEF[k] || F[k].d.replace('in US-Dollar', 'in Euro')) : F[k].d) + '</td></tr>'; }).join('') + '</tbody></table>' +
+        '<div class="h3">Kennzahlen in diesem Report</div><table class="t defs"><tbody>' + defs.map(function (k) { return '<tr><td><b>' + esc(F[k].l) + '</b>' + (F[k].calc ? ' <span class="tag">eigene Rechnung</span>' : '') + '</td><td>' + esc(REG === 'EUROPE' ? (EU_DEF[k] || F[k].d.replace('in US-Dollar', 'in Euro')) : REG === 'MIXED' && MIX_DEF[k] ? MIX_DEF[k] : F[k].d) + '</td></tr>'; }).join('') + '</tbody></table>' +
         (REG === 'EUROPE' ? '<div class="h3">Daten</div><p class="sm">' + esc(euData()) + '</p>' :
-        '<div class="h3">Daten</div><p class="sm">Kurse: Tagesschluss vom ' + dateDe(D.asOf) + '. Geschäftszahlen: Unternehmensberichte (SEC), Stand ' + dateDe(D.fundamentalsAsOf) + '. Sektor nach SIC-Code. Ein Strich bedeutet: Für diese Kennzahl liegt kein belastbarer Wert vor; es wird nichts geschätzt.</p>') +
+        '<div class="h3">Daten</div><p class="sm">' + (REG === 'MIXED' ? 'US-Aktien: ' : '') + 'Kurse: Tagesschluss vom ' + dateDe(D.asOf) + '. Geschäftszahlen: Unternehmensberichte (SEC), Stand ' + dateDe(D.fundamentalsAsOf) + '. Sektor nach SIC-Code. Ein Strich bedeutet: Für diese Kennzahl liegt kein belastbarer Wert vor; es wird nichts geschätzt.</p>' +
+        (REG === 'MIXED' ? '<p class="sm">' + esc(mixData()) + '</p><p class="sm">Europäische Aktien: ' + esc(euData()) + '</p>' : '')) +
         '<div class="h3">Hinweise</div><p class="sm">Dieser Report ist eine Trefferliste nach den oben genannten, von der Nutzerin oder dem Nutzer eingestellten Regeln. Er beschreibt Kennzahlen und Kursverhalten zum Datenstand. Er ist keine Anlageberatung, keine Empfehlung und enthält kein Kursziel. Quant-Faktoren sind relative Kennzahlen innerhalb des Universums und keine Wahrscheinlichkeiten. Wertentwicklungen der Vergangenheit sagen nichts über die Zukunft.</p>' +
         '</div>' + foot() + '</div>');
     }
@@ -347,7 +381,7 @@
   }
   window.addEventListener('resize', fit);
 
-  window.VUR = { F: F, C: C, D: D, run: run, isEU: isEU, region: function () { return REG; }, nUS: NUS, countries: EUB ? EUB.countries : {}, euIndexes: Object.keys(EU_IDX), secName: secName, enc: enc, dec: dec, fmt: fmt, limit: limit, nf: nf, ruleText: ruleText, baseLabel: baseLabel, dateDe: dateDe, watchlist: watchlist, store: store,
+  window.VUR = { F: F, C: C, D: D, run: run, isEU: isEU, region: function () { return REG; }, nUS: NUS, countries: EUB ? EUB.countries : {}, euIndexes: Object.keys(EU_IDX), secName: secName, grpName: grpName, val: val, enc: enc, dec: dec, fmt: fmt, limit: limit, nf: nf, ruleText: ruleText, baseLabel: baseLabel, dateDe: dateDe, watchlist: watchlist, store: store,
     names: NAMES, loadProfiles: function (r) { return loadProfiles(r, run(r)); }, facts: facts, dayDe: dayDe, html: function () { return lastHtml; }, number: function () { [].forEach.call(document.querySelectorAll('#pdf .pn'), function (e, i, a) { e.textContent = (i + 1) + ' / ' + a.length; }); },
     pdf: function (r) { cur = r; res = run(r); renderPdf(); return res; } };
 })();

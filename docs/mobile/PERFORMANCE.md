@@ -307,3 +307,44 @@ Supertrader-Aktie (Strang L3, 08.11.2026): Der Kurs wartete auf eine Kette aus N
 
 `/sw.js`: Dateien mit Inhaltshash (`?v=<16+ Hex>`) cache-first; Daten bei offenem US-Markt (Mo–Fr 04:00–20:00 New York, Feiertage als offen) nie aus dem Cache und nie gespeichert; bei geschlossenem Markt frisch bis 2 min, bis 30 min veraltet mit Hintergrund-Abgleich. Konto, Login, Zahlung, Gate, API, Anfragen mit Anmeldung und Drittanbieter werden nie abgefangen; Navigationen immer Netz. Cache-Version `e5-v2`: ältere `vu-shell-*`-Caches löscht `activate`.
 **Notausschalter:** in `/sw-kill.json` `"kill": true` setzen und deployen. Der Worker prüft die Datei beim Aktivieren und höchstens alle 10 min bei einer Navigation, löscht alle `vu-shell-*`-Caches und meldet sich ab.
+
+## Seitenwechsel und Wiederbesuch (24.12.2026)
+
+Auftrag Owner 24.12.2026: „schnellstmögliche Performance“, vor allem beim Seitenwechsel. Vier Bremsen lagen im Rahmen, nicht in den Produkten:
+
+1. **Zugangsschranke:** Die Maske lud erst ihr Skript und danach die eigentliche Seite. Jetzt holt ein kurzes Kopf-Skript bei gültiger Freigabe das Originaldokument sofort vorab (Preload, dieselbe Adresse wie `data-content`) und setzt Design und Hintergrund (`html.vu-open`), sodass beim Wechsel weder die Maske noch ein weißes Bild aufblitzt. Ohne Freigabe bleibt alles wie zuvor (`scripts/access-gate/build.mjs`, `runtime.js#showGate`).
+2. **Code-Stempel auf jeder Seite:** `scripts/vu2/release-id.mjs#stampShell` hängt jetzt an alle lokalen JS/CSS-Verweise jeder HTML-Seite den Inhaltshash (`?v=<Hash>`), nicht mehr nur bei Quant, Discover, Supertrader und Technical. Ohne Stempel fragte der Browser nach 10 Minuten jede Datei neu an.
+3. **Service Worker, eigener Programmcache:** gestempelter Code jedes Produkts und die Originaldokumente `/__research/content/**.html?v=<Hash>` sind cache-first (`vu-shell-…-code`, höchstens 600 Einträge). Konto-Dokumente bleiben ausgenommen. Marktdaten-Regeln sind unverändert.
+4. **Vorwärmen:** Nach dem Laden und in Ruhe holt die Navigation höchstens alle 30 Minuten den Code der 16 Hauptmodule in den Cache (nie bei Datensparen/2G/3G). Browser ohne Speculation Rules laden das Ziel schon beim Antippen vor. Die Insights-Karten der Startseite nutzen 800-px-Bilder statt der Originale (Startseite 2,0 MB → 1,1 MB).
+
+Labor (lokales Release hinter der Schranke, Chromium 390×844, 1,6 Mbit/s, 150 ms, CPU×4; vorher → nachher, LCP in ms):
+
+| Route | Erstbesuch | Wiederbesuch |
+|---|---:|---:|
+| `/willkommen/` | 1524 → 1240 | 768 → 240 |
+| `/discover/` | 1352 → 1004 | 776 → 612 |
+| `/quant/` | 1016 → 768 | 1516 → 852 |
+| `/quant/#/aktie/NVDA` | 1144 → 532 | 1060 → 564 |
+| `/technical/` | 2076 → 1476 | 928 → 556 |
+| `/fundamental/` | 1968 → 1480 | 732 → 908 |
+| `/supertrader/` | 1492 → 1224 | 992 → 520 |
+| `/hedgefonds/` | 1140 → 704 | 840 → 492 |
+| `/vorsorge/` | 2192 → 1796 | 1284 → 532 |
+| `/portfolios/` | 1536 → 852 | 1280 → 720 |
+| `/insights/` | 720 → 528 | 580 → 332 |
+
+Laborwerte, keine Gerätemessung; live misst die Monitor-Auswahl `ladezeit` (RUNBOOK §17).
+
+## Hell und Dunkel auf jeder Seite (24.12.2026)
+
+Auftrag Owner 24.12.2026: jede Seite in beiden Designs, umschaltbar über das Menü, auch in Stories und Reels. Nachgezogen wurden alle Seiten ohne Umschaltung (Reels, Reports, News, Status, Social, Academy-Erlebnis, Magazin-Hefte, 404, Offline, alte Weiterleitungs- und Archivseiten) und die Fehlfarben in den Produkten. Regel bleibt `assets/vu-ui.css`: Hell ist vollständig hell, Dunkel vollständig dunkel, Lime im Hellen nur als Fläche. Unverändert bleiben nur Bildinhalte (Fotos, Titelbilder, laufende Videos), die Umkehr-Akzente des Baukastens (`vu-box--ink`, `vu-btn--ink`), die öffentliche Startseite `/` mit ihrer Nacht-Bühne (frühere Owner-Entscheidung) und der Marketing-Entwurf `/website2/`.
+
+## www: Hell/Dunkel ohne Ladezeit-Verlust (25.12.2026)
+
+Der Ladezeit-Monitor wurde am 25.12. rot (Lauf 51723199746, CPU 4x): www/ LCP 1940 ms (Ziel 1900), www/news/ 1732 ms (Ziel 1550). Am Vortag waren es 1732 und 1516 ms. Die Ursache war #3236: der Build setzte `<script src="/web/theme.js">` ohne `defer` als erstes Skript in den `<head>` jeder www-Seite. Das erste Bild wartete dadurch auf einen zusätzlichen Abruf (+1 Request). Dazu kam das um 2–4 KB gz größere CSS, das sich auf dem Handy-Profil die Leitung mit Schrift und LCP-Bild teilt. Die Behebung ändert das Design nicht:
+
+- Vor dem ersten Bild läuft nur ein Einzeiler inline (`THEME_BOOT` in `landing/scripts/build.mjs`, gemerkte Wahl als `data-theme`). Die CSP erlaubt genau diesen Einzeiler über seinen `sha256`-Hash.
+- `web/theme.js` (Schalter im Menü) kommt mit `defer`.
+- Der Build liefert die Stildateien unter `web/` ohne Kommentare aus (`ohneCssKommentare`). Bei /news/ sind das 6,7 KB gz weniger im kritischen Pfad, weniger als vor #3236. Die Pixelvergleiche hell und dunkel sind gleich.
+
+Die Ziele bleiben unverändert. Die CLS von 0,095 auf www/magazin/ (MAIN#inhalt bei rund 2,4 s) besteht live unverändert seit mindestens 21.12. und kommt nicht aus #3232 oder #3236. Lokal tritt sie nicht auf.

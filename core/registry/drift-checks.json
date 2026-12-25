@@ -73,6 +73,18 @@
    ],
    "timeoutMinutes": 20,
    "befund": "Gate der Discover-CI (ci.yml, Der Build ist reproduzierbar): nur meta.json traegt einen Zeitstempel."
+  },
+  {
+   "id": "europe-classification",
+   "label": "Europa Sektor und Branche (SIC wie US)",
+   "domain": "europeClassification",
+   "producer": "scripts/discover/build-europe-classification.mjs",
+   "command": ["node", "scripts/discover/build-europe-classification.mjs"],
+   "paths": ["discover/data/europe/classification.json"],
+   "ignoreKeys": [],
+   "ignoreFiles": [],
+   "timeoutMinutes": 2,
+   "befund": "21.12.2026: neue gepflegte Zuordnung; das Artefakt muss der Quelle discover/config/europe-classification.json folgen."
   }
  ],
  "notReproducible": {
@@ -109,6 +121,7 @@
   "europeDiscoverDisplay": "NETZ: Marktdatenanbieter und R2.",
   "europeEsefFacts": "NETZ: amtliche Register.",
   "europeFundamentals": "NETZ: Fiscal.ai ueber Firecrawl (kostenpflichtig, Credits).",
+  "europeEarningsCalendar": "NETZ: Fiscal.ai-Terminkalender ueber Firecrawl (kostenpflichtig, Credits); die Schaetzung rechnet relativ zum Laufdatum.",
   "europeQuant": "ZEIT: Eignung (Aktualitaet, Handelskalender) rechnet relativ zum Laufzeitpunkt; ohne festes --now nicht reproduzierbar.",
   "globalDiscoverUniverse": "ABGELEITET: Teil des Discover-Baus (Pruefung discover).",
   "industryClassificationHistory": "NETZ: SEC-Abruf.",

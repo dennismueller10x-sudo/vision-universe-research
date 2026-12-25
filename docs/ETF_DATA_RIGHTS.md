@@ -64,6 +64,22 @@ nicht nur, ob ein Abruf technisch möglich ist, sondern ob **Anzeige (Redisplay)
    die geprüften Website-Bedingungen (u. a. Vanguards ausdrückliches Verbot automatisierten
    Zugriffs) bleiben als bekanntes Rechtsrisiko vermerkt. Abruf schonend (wenige Anfragen,
    Abstand, eigener User-Agent), KID-Dokumente weiter nur verlinkt, nicht als Kopie ausgeliefert.
+   Ergänzung 21.12.2026 (Owner-Auftrag, fehlende Risikoklassen schließen): Unter dieselbe Freigabe fallen
+   die öffentlich verlinkten EPT/EMT-Sammeldateien der Emittenten (iShares EPT und EMT, Invesco EMT,
+   Schroders EPT, UBS EPT; `scripts/vorsorge/lib/kid-search.mjs`) und der KID-Abruf je ISIN über die
+   Emittenten-Links (Amundi, JPMorgan) und publifund. Genutzt werden nur einzelne Werte (SRI, laufende
+   Kosten); die Dateien selbst werden nicht weitergegeben. Hosts mit 403 werden nicht umgangen.
+   Einzelrecherche (21.12.2026): fehlende Pflichtangaben (SRI, laufende Kosten, Ertragsverwendung, Auflage)
+   je ISIN aus dem Basisinformationsblatt/Factsheet des Anbieters, ersatzweise einzeln aus öffentlichen
+   Fondsportalen nachgeschlagen; Quelle je Wert in `products/vorsorge/producer/recherche/etf-recherche.json`.
+   Keine Serienabrufe gegen Fondsportale (Datenbankrecht), keine Umgehung von Sperren, nicht finanzfluss.
+   Ergänzung 22.12.2026 (Owner-Auftrag „keine Lücken“): Anbieter, die GitHub-Runner sperren, holt
+   `scripts/vorsorge/etf-ergaenzung.sh` schonend aus einer Claude-Sitzung nach; das Ergebnis (nur Kennzahlen und
+   Bestände, keine NAV-Reihen) liegt auf dem Datenzweig `data/etf-ergaenzung` und wird vom Bau feldweise
+   eingelesen. Hosts mit 403 (derzeit Vanguard, Fidelity, WisdomTree) und Zielgruppen-Sperren (UBS, L&G,
+   First Trust) werden nicht umgangen. Ohne eigene Positionsliste zeigt ein ETF die Bestände des größten
+   physischen ETF auf denselben breiten Index („indexnah“, mit Hinweis), auch über die Schwesterklasse
+   derselben Teilfonds-LEI.
 6. **ESMA FIRDS** (Finanzinstrumente-Referenzdaten, `registers.esma.europa.eu`, Datei FULINS_C): öffentlich
    und frei. Quelle des ETF-Universums der ETF-Welt (`scripts/vorsorge/ucits-universe.mjs`): ISIN, Name,
    CFI, Emittenten-LEI und die Handelsplätze (HAMN = LS Exchange/Trade Republic, MUND = gettex/Scalable,
@@ -80,3 +96,7 @@ nicht nur, ob ein Abruf technisch möglich ist, sondern ob **Anzeige (Redisplay)
 9. **Quant-Durchschnitt je ETF**: gewichteter Mittelwert des Quant-Gesamtwerts nur über die Positionen
    mit Wert; ausgewiesen erst ab 50 % Abdeckung des Fondsgewichts (Owner 18.12.2026), die Abdeckung
    steht daneben. ETFs darunter bleiben gelistet, nur ohne Quant-Wert.
+
+### Zielgruppen-Abfrage (Owner-Freigabe 23.12.2026)
+
+UBS, L&G und First Trust zeigen Positionslisten erst nach der Abfrage „Land / Anlegertyp“. Mit Freigabe des Owners bestätigt `scripts/vorsorge/bestaende-zielgruppe.mjs` dort „Deutschland / Privatanleger“ (nie „professionell“) und liest dieselben Listen, die Privatanleger auf der Fondsseite herunterladen: UBS über die Schnittstelle der ETF-Seite, L&G die verlinkte `Fundholdings.csv`, First Trust das Bestands-JSON. Kein Captcha, kein Login, keine 403-Umgehung, ehrlicher User-Agent, eine Anfrage nach der anderen mit 3 s Pause. Der Abruf läuft mit der wöchentlichen Ergänzung (`etf-ergaenzung.sh`) und landet in `data/etf-ergaenzung`. Buffer- und Optionsfonds (unter 50 % Aktien) bekommen keine Positionsliste. Land und Branche je Wertpapier ergänzt der Bau über die ISIN aus den Listen anderer Anbieter (`stammAusBestaenden`).

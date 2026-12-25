@@ -20,10 +20,13 @@ const PROVIDER = "fiscal-ai";
 
 // Credits je Aufruf laut Alexandria-OpenAPI (x-firecrawl-capabilities, abgerufen 19.12.2026).
 export const CREDITS = Object.freeze({
+  "events/calendar": 15, // Terminkalender, bis zu 250 Termine je Seite (europe-earnings-calendar.mjs)
+  "ownership/insider-transactions": 15, // Insider-Geschaefte, bis zu 250 je Seite (fiscal-insider-probe.mjs)
   "prices/daily": 1,
   "financials/income-statement": 1,
   "financials/balance-sheet": 1,
   "financials/cash-flow-statement": 1,
+  "company/list": 0, // Verzeichnis (fiscal-key-search.mjs), laut Alexandria-Katalog 0 Credits
 });
 
 // Fehler, nach denen weitere Aufrufe sinnlos sind (Konto, Bedingungen, Tarif).

@@ -6,9 +6,9 @@
       "cik": "0001170010",
       "name": "CARMAX INC",
       "sic": "5500",
-      "rawFacts": 28009,
-      "mappedFacts": 7903,
-      "unmappedFacts": 20411,
+      "rawFacts": 28516,
+      "mappedFacts": 8195,
+      "unmappedFacts": 20718,
       "calendarYears": 18,
       "industry": null,
       "industryMetrics": {},
@@ -18,28 +18,28 @@
       ],
       "status": "INGESTED",
       "annualPeriods": 19,
-      "quarterlyPeriods": 71,
+      "quarterlyPeriods": 72,
       "firstPeriodEnd": "2008-02-29",
-      "lastPeriodEnd": "2026-08-31",
+      "lastPeriodEnd": "2026-11-30",
       "historyYears": 18.0,
       "metrics": {
         "capital_expenditures": {
-          "annualPeriods": 18,
-          "quarterlyPeriods": 68,
-          "firstAvailablePeriod": "2009-02-28",
-          "lastAvailablePeriod": "2026-02-28",
-          "historyYears": 17.0
-        },
-        "eps_diluted": {
           "annualPeriods": 18,
           "quarterlyPeriods": 69,
           "firstAvailablePeriod": "2009-02-28",
           "lastAvailablePeriod": "2026-02-28",
           "historyYears": 17.0
         },
+        "eps_diluted": {
+          "annualPeriods": 18,
+          "quarterlyPeriods": 70,
+          "firstAvailablePeriod": "2009-02-28",
+          "lastAvailablePeriod": "2026-02-28",
+          "historyYears": 17.0
+        },
         "free_cash_flow": {
           "annualPeriods": 18,
-          "quarterlyPeriods": 68,
+          "quarterlyPeriods": 69,
           "firstAvailablePeriod": "2009-02-28",
           "lastAvailablePeriod": "2026-02-28",
           "historyYears": 17.0,
@@ -51,57 +51,57 @@
           ]
         },
         "long_term_debt": {
-          "annualPeriods": 10,
-          "quarterlyPeriods": 35,
+          "annualPeriods": 15,
+          "quarterlyPeriods": 57,
           "firstAvailablePeriod": "2010-02-28",
           "lastAvailablePeriod": "2026-02-28",
           "historyYears": 16.0
         },
         "net_income": {
           "annualPeriods": 18,
-          "quarterlyPeriods": 69,
+          "quarterlyPeriods": 70,
           "firstAvailablePeriod": "2009-02-28",
           "lastAvailablePeriod": "2026-02-28",
           "historyYears": 17.0
         },
         "operating_cash_flow": {
           "annualPeriods": 18,
-          "quarterlyPeriods": 68,
+          "quarterlyPeriods": 69,
           "firstAvailablePeriod": "2009-02-28",
           "lastAvailablePeriod": "2026-02-28",
           "historyYears": 17.0
         },
         "revenue": {
           "annualPeriods": 18,
-          "quarterlyPeriods": 69,
+          "quarterlyPeriods": 70,
           "firstAvailablePeriod": "2009-02-28",
           "lastAvailablePeriod": "2026-02-28",
           "historyYears": 17.0
         },
         "short_term_debt": {
-          "annualPeriods": 10,
-          "quarterlyPeriods": 38,
+          "annualPeriods": 17,
+          "quarterlyPeriods": 67,
           "firstAvailablePeriod": "2010-02-28",
           "lastAvailablePeriod": "2026-02-28",
           "historyYears": 16.0
         },
         "stockholders_equity": {
           "annualPeriods": 19,
-          "quarterlyPeriods": 68,
+          "quarterlyPeriods": 69,
           "firstAvailablePeriod": "2008-02-29",
           "lastAvailablePeriod": "2026-02-28",
           "historyYears": 18.0
         },
         "total_assets": {
           "annualPeriods": 17,
-          "quarterlyPeriods": 66,
+          "quarterlyPeriods": 67,
           "firstAvailablePeriod": "2010-02-28",
           "lastAvailablePeriod": "2026-02-28",
           "historyYears": 16.0
         },
         "total_debt": {
-          "annualPeriods": 10,
-          "quarterlyPeriods": 35,
+          "annualPeriods": 15,
+          "quarterlyPeriods": 57,
           "firstAvailablePeriod": "2010-02-28",
           "lastAvailablePeriod": "2026-02-28",
           "historyYears": 16.0,
@@ -117,48 +117,48 @@
         }
       },
       "quality": {
-        "HIGH": 708,
-        "MEDIUM": 24
+        "HIGH": 718,
+        "MEDIUM": 85
       },
       "pit": {
         "state": "PIT_READY",
-        "datableValues": 732,
-        "resolvedValues": 732
+        "datableValues": 803,
+        "resolvedValues": 803
       },
       "qualitySummary": {
-        "rules_version": "1.0.0",
-        "total": 20905,
+        "rules_version": "1.1.0",
+        "total": 21373,
         "by_severity": {
-          "INFO": 20411,
+          "INFO": 20718,
           "ERROR": 1,
-          "WARNING": 493
+          "WARNING": 654
         },
         "by_code": {
-          "CONCEPT_DISAGREEMENT": 439,
+          "CONCEPT_DISAGREEMENT": 596,
           "FUTURE_DATA_LEAK": 1,
-          "RESTATEMENT_CONFLICT": 54,
-          "UNKNOWN_CONCEPT": 20411
+          "RESTATEMENT_CONFLICT": 58,
+          "UNKNOWN_CONCEPT": 20718
         }
       },
       "latestFiling": {
-        "accession": "0001170010-26-000104",
-        "filing_date": "2026-09-30",
+        "accession": "0001170010-26-000116",
+        "filing_date": "2026-12-22",
         "form": "10-Q",
-        "periodic_filings": 99,
-        "acceptance_datetime": "2026-09-30T14:16:59.000Z"
+        "periodic_filings": 100,
+        "acceptance_datetime": "2026-12-22T14:51:09.000Z"
       },
       "versions": {
         "normalization_schema": "1.0.0",
-        "normalization_logic": "1.10.0",
-        "formula": "1.2.0",
+        "normalization_logic": "1.20.0",
+        "formula": "1.6.0",
         "provider_adapter": "sec-edgar-1.0.0",
-        "quality_rules": "1.0.0",
+        "quality_rules": "1.1.0",
         "metric_registry": {
           "schema_version": 1,
-          "mapping_version": "1.5.0"
+          "mapping_version": "1.12.0"
         }
       },
-      "sourceDigest": "e9cdb703c573507a7cd5bdfc3109e770adf45f8d27092b6e65c7749434e2cfd6",
+      "sourceDigest": "a3b9a1d36651596809c123421a08be555f2f65ba41997defd973b976b3ebb9b7",
       "issuerId": "iss_cik_0001170010"
     },
     {

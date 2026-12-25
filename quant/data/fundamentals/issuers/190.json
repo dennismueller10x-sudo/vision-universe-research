@@ -388,9 +388,9 @@
       "cik": "0001358190",
       "name": "IT TECH PACKAGING, INC.",
       "sic": "2670",
-      "rawFacts": 17439,
-      "mappedFacts": 5727,
-      "unmappedFacts": 11852,
+      "rawFacts": 18024,
+      "mappedFacts": 6043,
+      "unmappedFacts": 11990,
       "calendarYears": 17,
       "industry": null,
       "industryMetrics": {},
@@ -400,9 +400,9 @@
       ],
       "status": "INGESTED",
       "annualPeriods": 18,
-      "quarterlyPeriods": 65,
+      "quarterlyPeriods": 67,
       "firstPeriodEnd": "2008-12-31",
-      "lastPeriodEnd": "2025-12-31",
+      "lastPeriodEnd": "2026-06-30",
       "historyYears": 17.0,
       "metrics": {
         "capital_expenditures": {
@@ -414,7 +414,7 @@
         },
         "eps_diluted": {
           "annualPeriods": 17,
-          "quarterlyPeriods": 63,
+          "quarterlyPeriods": 65,
           "firstAvailablePeriod": "2009-12-31",
           "lastAvailablePeriod": "2025-12-31",
           "historyYears": 16.0
@@ -434,59 +434,59 @@
         },
         "long_term_debt": {
           "annualPeriods": 11,
-          "quarterlyPeriods": 41,
+          "quarterlyPeriods": 43,
           "firstAvailablePeriod": "2015-12-31",
           "lastAvailablePeriod": "2025-12-31",
           "historyYears": 10.0
         },
         "net_income": {
           "annualPeriods": 17,
-          "quarterlyPeriods": 63,
+          "quarterlyPeriods": 65,
           "firstAvailablePeriod": "2009-12-31",
           "lastAvailablePeriod": "2025-12-31",
           "historyYears": 16.0
         },
         "operating_cash_flow": {
           "annualPeriods": 17,
-          "quarterlyPeriods": 62,
+          "quarterlyPeriods": 64,
           "firstAvailablePeriod": "2009-12-31",
           "lastAvailablePeriod": "2025-12-31",
           "historyYears": 16.0
         },
         "revenue": {
           "annualPeriods": 17,
-          "quarterlyPeriods": 63,
+          "quarterlyPeriods": 65,
           "firstAvailablePeriod": "2009-12-31",
           "lastAvailablePeriod": "2025-12-31",
           "historyYears": 16.0
         },
         "short_term_debt": {
-          "annualPeriods": 10,
-          "quarterlyPeriods": 32,
+          "annualPeriods": 16,
+          "quarterlyPeriods": 62,
           "firstAvailablePeriod": "2010-12-31",
           "lastAvailablePeriod": "2025-12-31",
           "historyYears": 15.0
         },
         "stockholders_equity": {
           "annualPeriods": 18,
-          "quarterlyPeriods": 62,
+          "quarterlyPeriods": 64,
           "firstAvailablePeriod": "2008-12-31",
           "lastAvailablePeriod": "2025-12-31",
           "historyYears": 17.0
         },
         "total_assets": {
           "annualPeriods": 16,
-          "quarterlyPeriods": 60,
+          "quarterlyPeriods": 62,
           "firstAvailablePeriod": "2010-12-31",
           "lastAvailablePeriod": "2025-12-31",
           "historyYears": 15.0
         },
         "total_debt": {
-          "annualPeriods": 6,
-          "quarterlyPeriods": 19,
-          "firstAvailablePeriod": "2020-12-31",
+          "annualPeriods": 11,
+          "quarterlyPeriods": 43,
+          "firstAvailablePeriod": "2015-12-31",
           "lastAvailablePeriod": "2025-12-31",
-          "historyYears": 5.0,
+          "historyYears": 10.0,
           "derivedFrom": [
             [
               "total_debt"
@@ -499,51 +499,51 @@
         }
       },
       "quality": {
-        "HIGH": 603,
-        "MEDIUM": 45
+        "HIGH": 613,
+        "MEDIUM": 85
       },
       "pit": {
         "state": "PIT_READY",
-        "datableValues": 648,
-        "resolvedValues": 648
+        "datableValues": 698,
+        "resolvedValues": 698
       },
       "qualitySummary": {
         "rules_version": "1.1.0",
-        "total": 12251,
+        "total": 12528,
         "by_severity": {
           "ERROR": 3,
-          "INFO": 11852,
-          "WARNING": 396
+          "INFO": 11990,
+          "WARNING": 535
         },
         "by_code": {
-          "CONCEPT_DISAGREEMENT": 286,
+          "CONCEPT_DISAGREEMENT": 405,
           "FUTURE_DATA_LEAK": 3,
           "FUTURE_PERIOD_END": 2,
           "PERIOD_MISMATCH": 11,
-          "RESTATEMENT_CONFLICT": 68,
+          "RESTATEMENT_CONFLICT": 88,
           "UNEXPECTED_DURATION": 29,
-          "UNKNOWN_CONCEPT": 11852
+          "UNKNOWN_CONCEPT": 11990
         }
       },
       "latestFiling": {
-        "accession": "0001213900-26-122251",
-        "filing_date": "2026-11-19",
-        "form": "10-K",
-        "periodic_filings": 83,
-        "acceptance_datetime": "2026-11-19T21:15:53.000Z"
+        "accession": "0001213900-26-131941",
+        "filing_date": "2026-12-22",
+        "form": "10-Q",
+        "periodic_filings": 85,
+        "acceptance_datetime": "2026-12-22T21:15:41.000Z"
       },
       "versions": {
         "normalization_schema": "1.0.0",
-        "normalization_logic": "1.15.0",
-        "formula": "1.3.0",
+        "normalization_logic": "1.20.0",
+        "formula": "1.6.0",
         "provider_adapter": "sec-edgar-1.0.0",
         "quality_rules": "1.1.0",
         "metric_registry": {
           "schema_version": 1,
-          "mapping_version": "1.8.0"
+          "mapping_version": "1.12.0"
         }
       },
-      "sourceDigest": "f1d3293f0fd268546798af9d0840ab86346dd164419ee682d04fab4c8648f8ff",
+      "sourceDigest": "758b59d7fa91a4c17e2fffb89aa984a806825d25cebbd665a9845384a23a9fd6",
       "issuerId": "iss_cik_0001358190"
     },
     {

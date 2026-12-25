@@ -39,8 +39,10 @@
   var listeP = null;
   W.liste = function () {
     if (!listeP) listeP = get("liste.json").then(function (L) {
-      var rows = L.rows.map(function (r) { var o = {}; L.fields.forEach(function (k, i) { o[k] = r[i]; }); return o; });
+      var rows = L.rows.map(function (r) { var o = {}; L.fields.forEach(function (k, i) { o[k] = r[i]; }); if (o.s == null && o.sx != null) { o.s = o.sx; o.sEst = o.sq || "kurs"; } return o; });
       var by = {}; rows.forEach(function (r) { by[r.i] = r; });
+      // Nur vollstaendige ETFs zeigen (Owner 21.12.2026); "by" behaelt alle, damit gespeicherte Mixe und Links nicht brechen.
+      if (L.fields.indexOf("vz") >= 0) rows = rows.filter(function (r) { return r.vz === 1; });
       return { meta: L, rows: rows, by: by };
     });
     return listeP;
@@ -64,7 +66,7 @@
   }
   W.shortName = shortName;
   var THEME_ICON = { ki: "kuenstliche-intelligenz", halbleiter: "halbleiter-chips", cyber: "cybersecurity", cloud: "rechenzentren-cloud", tech: "software-it", ruestung: "defense-aerospace", raumfahrt: "raumfahrt", clean: "erneuerbare-energien", uran: "kernenergie-uran", wasser: "infrastruktur", gesundheit: "gesundheit", finanzen: "banken-fintech", fintech: "banken-fintech", emob: "elektromobilitaet", infra: "infrastruktur", immobilien: "immobilien-reits", rohstoffe: "rohstoffe-bergbau", gaming: "streaming-gaming", konsum: "konsum-marken", energie: "oel-gas", landwirt: "landwirtschaft-agtech" };
-  var REGION = { welt: "Welt", usa: "USA", europa: "Europa", deutschland: "Deutschland", em: "Schwellenländer", japan: "Japan", china: "China", indien: "Indien", asien: "Asien-Pazifik", uk: "Großbritannien", schweiz: "Schweiz" };
+  var REGION = { welt: "Welt", usa: "USA", europa: "Europa", deutschland: "Deutschland", em: "Schwellenländer", japan: "Japan", china: "China", indien: "Indien", asien: "Asien-Pazifik", uk: "Großbritannien", kanada: "Kanada", schweiz: "Schweiz" };
   var KLASSEN = ["Aktien", "Anleihen", "Geldmarkt", "Immobilien", "Rohstoffe", "Multi-Asset", "Krypto"];
   var STIL = (TX && TX.LABELS.stil) || {};
   var THEMEN = (TX && TX.LABELS.themen) || {};
@@ -334,7 +336,7 @@
     rows.push(["Kosten", isNum(r.t) ? ter(r.t) + " im Jahr. Bei 10.000 € sind das " + euro10k(r.t) + " im Jahr." + (tmin.length > 1 ? " Auf diesen Index gibt es ETFs ab " + ter(Math.min.apply(null, tmin)) + "." : "") : "Der Anbieter hat uns keine Kosten geliefert. Sie stehen im Basisinformationsblatt.", "ter"]);
     if (r.ev) rows.push(["Dividenden", r.ev === "T" ? "Werden automatisch wieder angelegt (thesaurierend)." : "Werden dir ausgezahlt (ausschüttend).", "ev"]);
     var dd = maxDrawdown(d.serie);
-    rows.push(["Schwankung", (isNum(r.s) ? "Risikoklasse " + r.s + " von 7. " : "") + (dd ? "Größter Rückgang seit " + dd.seit + ": " + nf(dd.mdd, 0) + " % (Tiefpunkt " + dd.jahr + ")." : ""), "sri"]);
+    rows.push(["Schwankung", (isNum(r.s) ? "Risikoklasse " + r.s + " von 7" + (r.sEst ? " (berechnet)" : "") + ". " : "") + (dd ? "Größter Rückgang seit " + dd.seit + ": " + nf(dd.mdd, 0) + " % (Tiefpunkt " + dd.jahr + ")." : ""), "sri"]);
     if (same.length > 1 && r.v) {
       var rank = same.filter(function (f) { return (f.v || 0) > r.v; }).length + 1;
       rows.push(["Größe", vol(r.v) + ". Platz " + rank + " von " + same.length + " ETFs auf diesen Index.", "vol"]);
@@ -653,7 +655,7 @@
     var period = "1J";
     var merk = W.merk().indexOf(r.i) >= 0;
     var srcTxt = r.ps === "nav" ? "Wertentwicklung laut Anbieter" : r.ps === "kurs" ? "Kurs an der LS Exchange, ohne Ausschüttungen" : "Keine Kursreihe";
-    var tags = (r.av ? '<span class="ew-pill ew-pill--sm">AV-Depot-fähig</span>' : r.av === false ? '<span class="ew-pill ew-pill--sm ew-pill--bk">Nicht AV-Depot-fähig</span>' : "") +
+    var tags = (r.av ? '<span class="ew-pill ew-pill--sm">AV-Depot-fähig' + (r.sEst ? " (berechnet)" : "") + '</span>' : r.av === false ? '<span class="ew-pill ew-pill--sm ew-pill--bk">Nicht AV-Depot-fähig' + (r.sEst ? " (berechnet)" : "") + '</span>' : "") +
       (r.tr ? '<span class="ew-pill ew-pill--sm ew-pill--bk">Trade Republic</span>' : "") + (r.sc ? '<span class="ew-pill ew-pill--sm ew-pill--bk">Scalable</span>' : "");
     var hero = '<section class="ew-dhero"><div class="ew-dhero__chart" id="ew-dchart"></div><div class="ew-hero__shade"></div><div class="ew-dhero__body">' +
       '<a class="ew-back ew-back--on" href="#/etfs">‹ ETF-Welt</a><div class="ew-hero__tags">' + tags + '</div>' +
@@ -661,8 +663,10 @@
       '<div class="ew-dhero__big"><span id="ew-pchg">' + chg(r.p && r.p[period], true) + '</span><div><b id="ew-plab">1 Jahr</b><span>' + esc(srcTxt) + '</span></div></div>' +
       '<div class="ew-periods" role="group" aria-label="Zeitraum">' + PERIODS.filter(function (p) { return isNum(r.p && r.p[p[0]]); }).map(function (p) { return '<button type="button" data-p="' + p[0] + '" aria-pressed="' + (p[0] === period) + '">' + p[1] + '</button>'; }).join("") + '</div>' +
       '<div class="ew-hero__act"><a class="ew-btn" href="#/etfs/vergleich?i=' + esc(r.i) + '">Vergleichen</a><button type="button" class="ew-rnd" id="ew-merk" aria-pressed="' + merk + '" aria-label="Merken">' + (U ? U.glyph("heart", 18) : "♥") + '</button><a class="ew-rnd" href="#/etfs/mix?add=' + esc(r.i) + '" aria-label="Zu Mein Mix hinzufügen">+</a></div></div></section>';
-    var kpis = '<div class="ew-stats ew-stats--4">' + stat(ter(r.t), "Kosten pro Jahr (TER)") + stat(isNum(r.s) ? r.s + " von 7" : "–", "Risikoklasse") + stat(vol(r.v), "Fondsvolumen") + stat(isNum(r.hn) ? nf(r.hn) : "–", "Positionen") + '</div>';
-    var html = hero + glance(r, d, A, H, L) + variants(r, L) + cheaperAlt(r, L) + avdBlock(r) +
+    var kpis = '<div class="ew-stats ew-stats--4">' + stat(ter(r.t), "Kosten pro Jahr (TER)") + stat(isNum(r.s) ? r.s + " von 7" : "–", r.sEst ? (r.sEst === "klasse" ? "Risikoklasse (Schwesterklasse)" : "Risikoklasse (berechnet)") : "Risikoklasse") + stat(vol(r.v), "Fondsvolumen") + stat(isNum(r.hn) ? nf(r.hn) : "–", "Positionen") + '</div>';
+    /* ETF-Reel (Owner 23.12.2026): gleicher Player wie bei Aktien, Szenen aus vorsorge/ui/etf-reel.js. */
+    var ER = globalThis.VUEtfReel, reel = ER && globalThis.VUReel ? ER.compose(r, d, sib, L.rows) : null;
+    var html = hero + (reel ? ER.teaser(reel) : "") + glance(r, d, A, H, L) + variants(r, L) + cheaperAlt(r, L) + avdBlock(r) +
       '<details class="ew-more ew-more--pro"><summary>Ausführlich: Quant, alle Positionen, Länder, Kosten und Risiko im Detail</summary>' + kpis + quantBlock(r, A, F) + valBlock(A) + holdBlock(r, H, A, F) + mixBlock(A) + costBlock(r, d) + riskBlock(r, d) + tradeBlock(r) + '</details>';
     root.querySelector(".ew").innerHTML = html;
     function drawChart() {
@@ -680,8 +684,18 @@
     });
     root.querySelector("#ew-merk").addEventListener("click", function () { var on = W.toggleMerk(r.i); this.setAttribute("aria-pressed", on); });
     root.addEventListener("click", function (ev) { var b = ev.target.closest("[data-allpos]"); if (b) allPositions(r, H, F); });
+    var openReel = function () {
+      if (!reel) return;
+      if (location.hash.slice(-5) !== "/reel") history.replaceState(history.state, "", location.pathname + location.search + "#/etf/" + r.i + "/reel");
+      globalThis.VUReel.open(reel, { onClose: function () {
+        history.replaceState(history.state, "", location.pathname + location.search + "#/etf/" + r.i);
+        var slot = root.querySelector(".er-slot"); if (slot) slot.outerHTML = globalThis.VUEtfReel.teaser(reel);
+      } });
+    };
+    root.addEventListener("click", function (ev) { if (ev.target.closest("[data-er-reel]")) openReel(); });
+    if (reel && /\/reel$/.test(location.hash)) openReel();
     var dm = DM_BASE.concat([["Stand", esc("Anbieterdaten " + (d.pstand || "–") + ", Bestände " + (A && A.hstand || "–") + ", Register ESMA " + (L.meta.esmaStand || "–"))]]);
-    if (d.hsrc) dm.push(["Bestände", esc(d.hart === "index" ? "Der ETF bildet den Index per Swap nach; sein Trägerkorb sagt über den Index wenig. Gezeigt werden die Indexbestände des größten physischen ETF desselben Index (" + d.hsrc + ")." : "Von der Schwester-Anteilsklasse " + d.hsrc + " desselben Fonds übernommen.")]);
+    if (d.hsrc) dm.push(["Bestände", esc(d.hart === "index" ? "Der ETF bildet den Index per Swap nach; sein Trägerkorb sagt über den Index wenig. Gezeigt werden die Indexbestände des größten physischen ETF desselben Index (" + d.hsrc + ")." : d.hart === "indexnah" ? "Der Anbieter stellt keine frei abrufbare Positionsliste bereit. Gezeigt werden die Bestände des größten physischen ETF auf denselben Index (" + d.hsrc + "); die Gewichte dieses ETF können leicht abweichen." : "Von der Schwester-Anteilsklasse " + d.hsrc + " desselben Fonds übernommen.")]);
     VS.dm(dm, L.meta.generatedAt);
     document.title = shortName(r.n) + " · ETF — Vision Universe®";
   }
@@ -734,7 +748,7 @@
   }
   function riskBlock(r, d) {
     var scale = ""; for (var i = 1; i <= 7; i++) scale += '<i' + (i === r.s ? ' class="on"' : i < (r.s || 0) ? ' class="in"' : "") + '>' + i + '</i>';
-    return '<section class="ew-sec">' + head("Risiko") + '<div class="ew-card"><p class="ew-eb">Risikoklasse laut Basisinformationsblatt</p><div class="ew-sri">' + scale + '</div>' +
+    return '<section class="ew-sec">' + head("Risiko") + '<div class="ew-card"><p class="ew-eb">' + esc(sriHerkunft(r)) + '</p><div class="ew-sri">' + scale + '</div>' + (r.sEst ? '<p class="ew-note">' + esc(sriErklaerung(r)) + '</p>' : "") +
       (d.ri ? kv("Schwankung pro Jahr (3 Jahre)", nf(d.ri.vol, 1) + " %") + kv("Größter Verlust (3 Jahre)", nf(d.ri.mdd, 1) + " %") : "") + '</div></section>';
   }
   function tradeBlock(r) {
@@ -742,7 +756,23 @@
     return '<section class="ew-sec">' + head("Wo handelbar") + '<div class="ew-grid2">' + v(r.tr, "Trade Republic", "über die LS Exchange") + v(r.sc, "Scalable", "über gettex oder Xetra") + v(r.xe, "Xetra", "Börse Frankfurt") + v(r.tg, "Tradegate", "Börse Berlin") + '</div>' +
       '<p class="ew-note">Handelbar heißt: an diesem Platz gelistet. Ob es einen Sparplan oder das Altersvorsorgedepot dafür gibt, legt jeder Broker selbst fest.</p></section>';
   }
+  /* Herkunft der Risikoklasse (Owner 21.12.2026): offiziell aus dem Basisinformationsblatt, sonst klar gekennzeichnet. */
+  function sriHerkunft(r) {
+    var q = String(r.sEst || "");
+    return !q ? "Risikoklasse laut Basisinformationsblatt" : q === "klasse" ? "Risikoklasse einer anderen Anteilsklasse desselben Fonds" : q === "index" ? "Risikoklasse geschätzt: üblich für ETFs auf diesen Index" : "Risikoklasse berechnet nach der EU-Methode (PRIIPs)";
+  }
+  function sriErklaerung(r) {
+    var q = String(r.sEst || ""), v = q.indexOf("kurs:") === 0 ? Number(q.slice(5)) : null;
+    return q === "klasse" ? "Für diese Anteilsklasse liegt uns kein Basisinformationsblatt vor. Die Klasse stammt aus dem Blatt einer anderen Anteilsklasse desselben Fonds (andere Währung oder Ertragsverwendung)."
+      : q === "index" ? "Für diesen ETF liegt uns kein Basisinformationsblatt vor und der Kursverlauf ist zu kurz. Angezeigt ist die Klasse, die andere ETFs auf denselben Index laut ihrem Basisinformationsblatt haben."
+      : "Für diesen ETF liegt uns kein Basisinformationsblatt vor. Wir haben die Klasse wie im EU-Verfahren aus der Schwankung des Kursverlaufs berechnet" + (isNum(v) ? " (" + nf(v, 1) + " % pro Jahr)" : "") + ". Maßgeblich ist das Basisinformationsblatt des Anbieters.";
+  }
   function avdBlock(r) {
+    if (r.sEst && r.av != null) {
+      var te = r.av ? "Nach unserer " + (r.sEst === "klasse" ? "übernommenen" : "berechneten") + " Risikoklasse " + r.s + " liegt dieser ETF innerhalb der Grenze fürs Altersvorsorgedepot (bis 5). Bitte im Basisinformationsblatt des Anbieters bestätigen." : /^CH/.test(r.i) ? "Fondssitz Schweiz: kein OGAW, deshalb im Altersvorsorgedepot nicht zugelassen." : "Nach unserer berechneten Risikoklasse " + r.s + " liegt dieser ETF über der Grenze fürs Altersvorsorgedepot (bis 5).";
+      return '<section class="ew-sec"><a class="ew-avd" href="#/foerderung"><span class="ew-eb">Altersvorsorgedepot 2027</span><b>' + esc(te) + '</b><span>Förderung ausrechnen ›</span></a></section>';
+    }
+    if (/^CH/.test(r.i)) return '<section class="ew-sec"><a class="ew-avd" href="#/foerderung"><span class="ew-eb">Altersvorsorgedepot 2027</span><b>Fondssitz Schweiz: kein OGAW, deshalb im Altersvorsorgedepot nicht zugelassen.</b><span>Förderung ausrechnen ›</span></a></section>';
     var t = r.av === true ? "Nach den Daten des Basisinformationsblatts erfüllt dieser ETF die Grenze fürs Altersvorsorgedepot ab 2027 (Risikoklasse bis 5)." : r.av === false ? "Risikoklasse über 5: im Altersvorsorgedepot nach heutigem Gesetzesstand nicht zugelassen." : "Ohne Basisinformationsblatt-Daten können wir die Zulassung fürs Altersvorsorgedepot nicht prüfen.";
     return '<section class="ew-sec"><a class="ew-avd" href="#/foerderung"><span class="ew-eb">Altersvorsorgedepot 2027</span><b>' + esc(t) + '</b><span>Förderung ausrechnen ›</span></a></section>';
   }
@@ -763,7 +793,7 @@
           line("Volumen", function (x) { return vol(x.v); }) + line("Ertrag", function (x) { return x.ev === "T" ? "Thesaurierend" : x.ev === "A" ? "Ausschüttend" : "–"; }) +
           line("1 Jahr", function (x) { return chg(x.p && x.p["1J"]); }) + line("3 Jahre", function (x) { return chg(x.p && x.p["3J"]); }) + line("5 J. p. a.", function (x) { return pctTxt(x.pa5); }) +
           line("Quant-Gesamtwert", function (x) { return isNum(x.q) ? '<span class="ew-qchip">' + nf(x.q, 0) + '</span>' : "–"; }) + line("KGV", function (x) { return isNum(x.kgv) ? nf(x.kgv, 1) : "–"; }) +
-          line("Positionen", function (x) { return isNum(x.hn) ? nf(x.hn) : "–"; }) + line("Trade Republic", function (x) { return x.tr ? "Ja" : "–"; }) + line("Scalable", function (x) { return x.sc ? "Ja" : "–"; }) + line("AV-Depot", function (x) { return x.av ? "Ja" : x.av === false ? "Nein" : "offen"; }) +
+          line("Positionen", function (x) { return isNum(x.hn) ? nf(x.hn) : "–"; }) + line("Trade Republic", function (x) { return x.tr ? "Ja" : "–"; }) + line("Scalable", function (x) { return x.sc ? "Ja" : "–"; }) + line("AV-Depot", function (x) { return (x.av ? "Ja" : x.av === false ? "Nein" : "offen") + (x.av != null && x.sEst ? " (berechnet)" : ""); }) +
           '</tbody></table></div><div id="ew-ov"></div>';
       } else html += U.blank("Füge oben zwei bis vier ETFs hinzu.");
       root.querySelector(".ew").innerHTML = html;

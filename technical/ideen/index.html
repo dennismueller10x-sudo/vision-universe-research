@@ -70,7 +70,7 @@ svg{display:block;width:100%}
 /* Helle Darstellung (Owner 20.12.2026: der Regler oben gilt überall). Die Bühne zeichnet ihre Linien mit festen Farben;
    hier werden sie für den hellen Grund umgefärbt (CSS schlägt SVG-Attribute). */
 :root:not([data-theme=dark]){--mut:#6e6e6e;--card:#f4f4f4;--pill:#e9e9e9;--hair:#e1e1e1}
-:root:not([data-theme=dark]) html,:root:not([data-theme=dark]) body{background:#fff;color:#000}
+:root:not([data-theme=dark]),:root:not([data-theme=dark]) body{background:#fff;color:#000;color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 :root:not([data-theme=dark]) .brand,:root:not([data-theme=dark]) .rnd,:root:not([data-theme=dark]) .crumb a{background:#f0f0f0;color:#000}
 :root:not([data-theme=dark]) .brand i{background:#eef7d2;color:#3f6600}
 :root:not([data-theme=dark]) .strip button,:root:not([data-theme=dark]) .src button,:root:not([data-theme=dark]) .sctl button,:root:not([data-theme=dark]) .tabs a{color:#000}

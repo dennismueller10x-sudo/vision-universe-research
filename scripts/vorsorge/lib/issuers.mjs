@@ -14,7 +14,7 @@
    von Xtrackers fuer KID-Dokumente wird nicht umgangen. */
 import { xlsxRows } from "./xlsx.mjs";
 
-const UA = "Mozilla/5.0 (compatible; vision-universe-research/1.0; +https://research.visionuniverse.de)";
+const UA = "VisionUniverseResearch/1.0 (+https://research.visionuniverse.de)";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const num = (v) => {
   if (v == null || v === "") return null;
@@ -270,7 +270,10 @@ const spdr = {
       const docs = JSON.stringify(f.documentPdf || []);
       const isin = (docs.match(/isin=([A-Z]{2}[A-Z0-9]{9}\d)/) || docs.match(/\b(IE[A-Z0-9]{9}\d|LU\d{10})\b/) || [])[1];
       const kid = (docs.match(/"path":"([^"]*kids\?[^"]*)"/) || [])[1] || null;
-      if (isin) out.set(isin, { id: String(f.fundTicker || "").toLowerCase().replace(/\s+/g, "-"), name: f.fundName, ter: f.ter?.[1] ?? null, auflage: f.inceptionDate?.[1] || null, kid });
+      const aum = aumWert(f.aum);
+      // Dateikennung aus dem Link der Bestandsdatei (z. B. stz-fp), nicht aus dem Boersenkuerzel (SPYZ GY gibt 404).
+      const fileId = (docs.match(/holdings-daily-emea-en-([a-z0-9-]+)\.xlsx/) || docs.match(/navhist-emea-en-([a-z0-9-]+)\.xlsx/) || [])[1];
+      if (isin) out.set(isin, { id: fileId || String(f.fundTicker || "").toLowerCase().replace(/[^a-z0-9 ]/g, "").trim().replace(/\s+/g, "-"), name: f.fundName, ter: f.ter?.[1] ?? null, auflage: f.inceptionDate?.[1] || null, kid, volumen: aum?.wert ?? null, volWaehrung: aum?.waehrung || null });
     }
     return out;
   },
@@ -292,9 +295,23 @@ const spdr = {
       const reihe = nr.map((r) => [isoDate(r[0]), num(r[1])]).filter(([d, v]) => d && v != null && /^\d{4}-/.test(d));
       if (reihe.length) nav = { art: "nav", reihe, waehrung: navCur };
     } catch { /* NAV optional */ }
-    return { fakten: { name: meta.name, ter: num(meta.ter), auflage: isoDate(meta.auflage), waehrung: navCur }, holdings: { stand: isoDate(asOf.replace(/.*As Of:\s*/i, "")), positionen: pctRows(positionen) }, kidUrl: kidDe, nav };
+    return { fakten: { name: meta.name, ter: num(meta.ter), auflage: isoDate(meta.auflage), waehrung: meta.volWaehrung || navCur, fondsvolumen: meta.volumen }, holdings: { stand: isoDate(asOf.replace(/.*As Of:\s*/i, "")), positionen: pctRows(positionen) }, kidUrl: kidDe, nav };
   },
 };
+
+/** Fondsvolumen in Kurzschreibweise ("$6,26 M", "€1.234,5 Mio", "£2.1bn") -> { wert absolut, waehrung }. */
+export function aumWert(x) {
+  const t = String(x || "").trim();
+  const m = t.replace(/^JPY\s*¥/, "JPY").match(/^([$€£]|USD|EUR|GBP|CHF|JPY)?\s*([\d.,]+)\s*(K|M|Mio|Mn|B|Bn|Mrd)?\b/i);
+  if (!m) return null;
+  let z = m[2];
+  if (/,\d{1,2}$/.test(z)) z = z.replace(/\./g, "").replace(",", "."); else z = z.replace(/,/g, "");
+  const n = Number(z);
+  if (!Number.isFinite(n) || n <= 0) return null;
+  const f = { k: 1e3, m: 1e6, mio: 1e6, mn: 1e6, b: 1e9, bn: 1e9, mrd: 1e9 }[String(m[3] || "").toLowerCase()] || 1;
+  const w = { "$": "USD", "€": "EUR", "£": "GBP" }[m[1]] || (m[1] ? m[1].toUpperCase() : null);
+  return { wert: n * f, waehrung: w };
+}
 
 /* ------------------------------------------------------------------- VanEck */
 const VE_COOKIE = "ve-country=current%3Dde%26previous%3D; ve-country-de=iso%3Dde%26investortype%3Dretail%26language%3Dde%26disclaimer%3Dtrue%26foreigntax%3Dfalse%26foreigntaxdisclaimer%3Dfalse";

@@ -94,8 +94,10 @@ export function buildReportData({ root, uni, consumerDir, europe = null }) {
 
 /* Europa-Block: dieselben Spalten wie US (gleiche Bedeutung, gleiche Einheiten: Anteile statt Prozent, Beträge roh), dazu
    rg (Region), co (Börsenland), cur (Anzeigewährung der Zeile, EUR), rc (Berichtswährung der Geschäftszahlen), eu (securityId),
-   fr (Grund je fehlender Kennzahl, aus dem Screener-Erzeuger). Was es für Europa nicht gibt, bleibt null und wird im Report
-   als Lücke gezeigt: Sektor, Quant-Faktoren, RSI, relative Stärke, Woche, laufendes Jahr, Dividendenhistorie, Meldetermine.
+   fr (Grund je fehlender Kennzahl, aus dem Screener-Erzeuger). Seit 21.12.2026 auch Quant-Faktoren (Quant Europa), RSI, Woche,
+   laufendes Jahr (Euro-Schlüsse), relative Stärke (Rang gegen den DAX) und Sektor wie US aus der SIC-Zuordnung
+   (discover/data/europe/classification.json über build-europe.mjs, row.sector; ohne Eintrag die Fiscal-Berichtsvorlage).
+   Was es für Europa nicht gibt, bleibt null und wird im Report als Lücke gezeigt: Dividendenhistorie, Meldetermine.
    Grenze: Börsenwert ab 300 Mio. € (wie US in Dollar); Zeilen ohne Geschäftszahlen bleiben drin (Lücke statt Auslassung). */
 function daxBlock(b) {
   const r = b && b.id === 'DAX' && b.returns;
@@ -106,15 +108,26 @@ function daxBlock(b) {
 }
 
 export function buildEuropeReportData({ root, eu, COLS, minMcap, logos = null }) {
-  const keep = (eu.rows || []).filter((r) => typeof r.price === 'number' && !(r.fund && typeof r.fund.mcap === 'number' && r.fund.mcap < minMcap));
+  /* Vergleichskurs EUR -> USD (EZB, build-europe.mjs currency.compare): gemischte Reports vergleichen Beträge in US-Dollar
+     (reports/core.js#val). Die Grenze von 300 Mio. $ gilt damit für beide Regionen in einer Basis; ohne Kurs 300 Mio. €. */
+  const cmp = eu.currency && eu.currency.compare;
+  const compare = cmp && cmp.currency === 'USD' && cmp.perUnit && cmp.perUnit.EUR > 0 ? { currency: 'USD', perUnit: { EUR: cmp.perUnit.EUR }, asOf: cmp.asOf || null, source: cmp.source || null } : null;
+  const minEur = compare ? Math.round(minMcap / compare.perUnit.EUR) : minMcap;
+  const keep = (eu.rows || []).filter((r) => typeof r.price === 'number' && !(r.fund && typeof r.fund.mcap === 'number' && r.fund.mcap < minEur));
   const r4 = (v) => (typeof v === 'number' ? Number(v.toPrecision(5)) : v);
   const pct = (v) => (typeof v === 'number' ? r4(v / 100) : null);
   const F = (r, k) => (r.fund && typeof r.fund[k] === 'number' ? r4(r.fund[k]) : null);
+  /* Quant Europa, Technik auf Schlusskursen, relative Staerke gegen den DAX und Sektor aus dem Screener-Erzeuger
+     (build-europe.mjs ueber products/screener/producer/europe-product-columns.mjs, Owner 21.12.2026). */
+  const Q = (r, k) => (r.quant && typeof r.quant[k] === 'number' ? r4(r.quant[k]) : null);
+  const T = (r, k) => (r.tech && typeof r.tech[k] === 'number' ? r4(r.tech[k]) : null);
   const MAP = {
-    s: (r) => r.ticker, n: (r) => r.name, ex: (r) => r.exchange || null, sec: () => null, idx: (r) => r.indexes || [], was: () => null,
+    s: (r) => r.ticker, n: (r) => r.name, ex: (r) => r.exchange || null, sec: (r) => r.sector || null, idx: (r) => r.indexes || [], was: () => null,
     price: (r) => r4(r.price), chg1d: (r) => pct(r.r1d), mcap: (r) => F(r, 'mcap'), perf1m: (r) => pct(r.r1m), perf3m: (r) => pct(r.r3m), perf6m: (r) => pct(r.r6m),
-    perfYtd: () => null, perf1y: (r) => pct(r.r1y), dist52wH: (r) => pct(r.fromHigh52w), newHigh: () => null, rsi14: () => null, rsPct: () => null, perf1w: () => null,
-    fQuality: () => null, fGrowth: () => null, fMomentum: () => null, fValue: () => null, fProfitability: () => null, fRisk: () => null
+    perfYtd: (r) => T(r, 'perfYtd'), perf1y: (r) => pct(r.r1y), dist52wH: (r) => pct(r.fromHigh52w), newHigh: () => null, rsi14: (r) => T(r, 'rsi14'),
+    rsPct: (r) => (typeof r.rsPct === 'number' ? r4(r.rsPct) : null), perf1w: (r) => T(r, 'perf1w'),
+    fQuality: (r) => Q(r, 'fQuality'), fGrowth: (r) => Q(r, 'fGrowth'), fMomentum: (r) => Q(r, 'fMomentum'), fValue: (r) => Q(r, 'fValue'),
+    fProfitability: (r) => Q(r, 'fProfitability'), fRisk: (r) => Q(r, 'fRisk')
   };
   const cols = {};
   for (const k of COLS) cols[k] = keep.map((r) => (MAP[k] ? MAP[k](r) : F(r, k)));
@@ -149,7 +162,8 @@ export function buildEuropeReportData({ root, eu, COLS, minMcap, logos = null })
   const seen = [...new Set(cols.co.filter(Boolean))].sort();
   return {
     asOf: eu.asOf, fundamentalsAsOf: keep.map((r) => r.fundamentalsAsOf).filter(Boolean).sort().pop() || null,
-    universe: { total: (eu.rows || []).length, shown: keep.length, minMcap, currency: 'EUR' },
+    universe: { total: (eu.rows || []).length, shown: keep.length, minMcap: minEur, currency: 'EUR' },
+    ...(compare ? { compare } : {}),
     source: eu.fundamentals && eu.fundamentals.source || null, fxSource: eu.currency && eu.currency.fxSource || null,
     /* DAX-Vergleich über den ETF-Proxy EXS1 (eine Wahrheit mit Aktienseite, KI und Insights: core/europe-stock-brief.js#daxReturns
        über build-europe.mjs, benchmark.returns). Anteile statt Prozent wie die übrigen Spalten. Fehlt dax.json, fehlt das Feld:

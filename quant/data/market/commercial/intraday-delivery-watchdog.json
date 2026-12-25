@@ -1,33 +1,33 @@
 {
   "schemaVersion": "intraday-delivery-watchdog-1.0.0",
   "auftrag": "Owner 21.09.2026 §15/§16: unabhaengiger Waechter der Intraday-Auslieferung",
-  "checkedAt": "2026-12-18T20:57:55.200Z",
+  "checkedAt": "2026-12-24T17:52:32.202Z",
   "site": "https://research.visionuniverse.de",
   "session": {
     "marketState": "OPEN",
-    "localTime": "15:57:55",
-    "localDate": "2026-12-18"
+    "localTime": "12:52:32",
+    "localDate": "2026-12-24"
   },
   "delivered": {
     "ok": true,
-    "sessionDate": "2026-12-18",
-    "asOfMs": 1797626100000,
-    "generatedAt": "2026-12-18T20:39:35.308Z"
+    "sessionDate": "2026-12-24",
+    "asOfMs": 1798134000000,
+    "generatedAt": "2026-12-24T17:40:17.387Z"
   },
-  "verdict": "FAIL",
+  "verdict": "WARNING",
   "findings": [
     {
-      "severity": "FAIL",
-      "code": "auslieferungZuWeitHinterher",
-      "text": "Die Auslieferung ist 20 min hinter dem Repository."
+      "severity": "WARNING",
+      "code": "auslieferungVerspaetet",
+      "text": "Die Auslieferung ist 10 min hinter dem Repository."
     }
   ],
   "facts": {
     "marketState": "OPEN",
-    "expectedSession": "2026-12-18",
-    "snapshotSession": "2026-12-18",
+    "expectedSession": "2026-12-24",
+    "snapshotSession": "2026-12-24",
     "snapshotAgeMinutes": 3,
-    "deliveredSession": "2026-12-18",
+    "deliveredSession": "2026-12-24",
     "lastCycleAgeMinutes": 0,
     "intervalMinutes": 5,
     "graceMinutes": 4

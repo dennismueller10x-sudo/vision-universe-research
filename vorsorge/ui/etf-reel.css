@@ -1,0 +1,8 @@
+/* ETF-Reel (vorsorge/ui/etf-reel.js): nutzt aktie/reel.css (Player, Farben Schwarz, Neongrün, Weiß) und ergänzt nur die ETF-Szenen. */
+.er-slot{margin:16px 0 4px}
+.er-slot .ak-rx{border:0;font:inherit}
+.er-hl{background:var(--acc);color:var(--accfg);border-radius:8px;padding:0 .12em}
+.er-sri{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:6px}
+.er-sri span{display:grid;place-items:center;height:62px;border-radius:16px;background:var(--mid);color:var(--midfg);font-weight:900;font-size:22px}
+.er-sri .is-low{background:var(--tile)}
+.er-sri .is-on{background:var(--acc);color:var(--accfg);transform:scale(1.12);box-shadow:0 0 0 3px var(--fg)}

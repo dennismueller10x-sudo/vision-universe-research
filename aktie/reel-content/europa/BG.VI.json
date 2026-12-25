@@ -1,0 +1,72 @@
+{
+ "schema": "vu-reel-content-1",
+ "ticker": "BG.VI",
+ "securityId": "ref_BG_VI_XWBO",
+ "stand": "2026-12-25",
+ "datenstand": "2026-09-30",
+ "hook": "Von jedem Euro Ertrag gingen 2025 nur *36 Cent* für die Kosten drauf.",
+ "satz": "Bankengruppe aus Wien: Kredite, Konten und Karten für Privatleute und kleine Firmen, dazu Finanzierungen für Unternehmen, Immobilien und die öffentliche Hand.",
+ "karte": "Bank mit schlanken Kosten",
+ "bausteine": [
+  {"icon": "home", "name": "Wohnkredite"},
+  {"icon": "wallet", "name": "Konsum, KMU"},
+  {"icon": "building", "name": "Firmen, Staat"}
+ ],
+ "segmente": {
+  "gj": 2025,
+  "einheit": "Mrd. €",
+  "items": [
+   {"name": "Privat & Kleinfirmen", "icon": "users", "umsatz": 1.876, "gewinn": 0.729, "text": "Wohnkredite, Konsumkredite, Karten und Firmenkonten: 1,88 Mrd. € Kernertrag 2025, 729 Mio. € Gewinn."},
+   {"name": "Firmen & Immobilien", "icon": "building", "umsatz": 0.289, "gewinn": 0.149, "text": "Unternehmen, Immobilien und öffentliche Hand: 289 Mio. € Kernertrag, 149 Mio. € Gewinn."},
+   {"name": "Treasury & Zentrale", "icon": "bank", "umsatz": 0.042, "gewinn": -0.018, "text": "Geldanlage der Bank und zentrale Aufgaben: 42 Mio. € Kernertrag, 18 Mio. € Verlust."}
+  ]
+ },
+ "geschaeft": {
+  "schritte": [
+   {"icon": "users", "titel": "Wer zahlt", "text": "Privatkunden, kleine und große Firmen, Immobilienfinanzierer und öffentliche Kunden."},
+   {"icon": "wallet", "titel": "Wofür", "text": "Kredite, Konten, Karten und Zahlungsverkehr, über Onlinekanäle und Filialen."},
+   {"icon": "pct", "titel": "Wie das Geld fließt", "text": "Vor allem Zinsen: 2025 waren 1,84 von 2,21 Mrd. € Kernertrag Zinsüberschuss."}
+  ],
+  "beleg": [0]
+ },
+ "burggraben": {
+  "fall": "nische",
+  "arten": ["kosten"],
+  "satz": "BAWAG wickelt vieles digital und zentral ab und arbeitet so günstig: Die Kostenquote lag 2023 bei 31,8 %, 2025 bei 36,1 % und in neun Monaten 2026 bei 31,1 %.",
+  "beleg": [0, 2]
+ },
+ "zuletzt": [
+  {"datum": "2026-12-11", "art": "uebernahme", "text": "BAWAG stützt die Berufung der irischen Bank PTSB gegen das Gerichtsurteil und hält an der Übernahme fest.", "beleg": [4]},
+  {"datum": "2026-11-26", "art": "uebernahme", "text": "Irlands High Court genehmigt den Plan zur Übernahme der Bank PTSB durch BAWAG vorerst nicht.", "beleg": [3]},
+  {"datum": "2026-10-19", "art": "ergebnis", "text": "3. Quartal 2026: 248 Mio. € Gewinn; Jahresziel von mehr als 960 Mio. € bestätigt.", "beleg": [2]}
+ ],
+ "schaetzfrage": {
+  "frage": "Wie viel Prozent vom Kernertrag brachten 2025 Privatkunden und kleine Firmen?",
+  "antwort": 85,
+  "einheit": "%",
+  "text": "1,88 von 2,21 Mrd. € Kernertrag kamen aus dem Geschäft mit Privatkunden und kleinen Firmen."
+ },
+ "staerken": [
+  {"icon": "scale", "titel": "Schlanke Kosten", "kurz": "Kostenquote 29,8 % im 3. Quartal.", "text": "Im 3. Quartal 2026 lag die Kostenquote bei 29,8 %; die Kosten sanken um 10 % zum Vorjahr, auch durch Synergien aus Zukäufen."},
+  {"icon": "up", "titel": "Hohe Kapitalrendite", "kurz": "26,9 % im Jahr 2025.", "text": "Auf das eigene Kapital ohne Firmenwerte verdiente BAWAG 2025 26,9 %, in den ersten neun Monaten 2026 waren es 28,0 %."},
+  {"icon": "shield", "titel": "Viel Kapitalpuffer", "kurz": "Harte Kernkapitalquote 17,1 %.", "text": "Ende September 2026 lag die harte Kernkapitalquote bei 17,1 %, über dem eigenen Ziel von 12,5 %."}
+ ],
+ "risiken": [
+  {"icon": "scale", "titel": "Übernahme vor Gericht", "kurz": "PTSB-Kauf hängt an der Berufung.", "text": "Die geplante Übernahme der irischen PTSB wurde am 26.11.2026 gerichtlich nicht genehmigt; nun läuft eine Berufung, ihr Ausgang ist offen."},
+  {"icon": "pct", "titel": "Höhere Risikokosten", "kurz": "Plus 50 % im 3. Quartal 2026.", "text": "Die Vorsorge für Kreditausfälle stieg im 3. Quartal 2026 um 50 % auf 79 Mio. €, weil sich die Kredite zum Geschäft mit Privatkunden und Kleinfirmen verschieben."},
+  {"icon": "users", "titel": "Harter Wettbewerb", "kurz": "Um sichere Kredite wird gerungen.", "text": "BAWAG nennt den Wettbewerb um sichere, hochwertige Kredite intensiv; im Firmen- und Immobiliensegment sank der Kernertrag 2025 um 7 %."}
+ ],
+ "quiz": {
+  "frage": "Wie viele Kunden bedient die BAWAG laut eigenen Angaben?",
+  "optionen": ["Rund 400.000", "Mehr als 4 Millionen", "Rund 40 Millionen"],
+  "richtig": 1,
+  "text": "Mehr als vier Millionen Kunden in Europa und den USA."
+ },
+ "belege": [
+  {"titel": "BAWAG Group: Geschäftsbericht 2025 (Segmente, Kennzahlen, Strategie)", "url": "https://www.bawaggroup.com/resource/blob/137220/d580d768d98aa70632d39de9e89266d6/annual-report-2025-data.pdf", "abgerufen": "2026-12-25"},
+  {"titel": "BAWAG Group: Pressemitteilung zum Geschäftsjahr 2025 (11.02.2026)", "url": "https://www.bawaggroup.com/resource/blob/135798/49418ced2f926d214939923871ee48c0/20260211-bawag-group-fy2025-release-data.pdf", "abgerufen": "2026-12-25"},
+  {"titel": "BAWAG Group: Q3 2026 Pressemitteilung (19.10.2026)", "url": "https://www.bawaggroup.com/resource/blob/148228/419cc20b9d084d4a0f1a15dd63a00d0f/20261019-bawag-group-q32026-press-release-data.pdf", "abgerufen": "2026-12-25"},
+  {"titel": "Ad-hoc BAWAG Group: High Court declines scheme of arrangement (26.11.2026)", "url": "https://live.deutsche-boerse.com/news/BAWAG-Group-AG-High-Court-declines-scheme-of-arrangement-7b2aea40-53da-4346-a5df-7816440340b0", "abgerufen": "2026-12-25"},
+  {"titel": "RNS: BAWAG supports PTSB's decision to appeal (11.12.2026)", "url": "https://www.investegate.co.uk/announcement/rns/permanent-tsb-group-holdings-cdi---ptsb/bawag-supports-ptsb-s-decision-to-appeal/9921578", "abgerufen": "2026-12-25"}
+ ]
+}

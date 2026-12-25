@@ -1,9 +1,10 @@
-:root{--st-bg:#ffffff;--st-fg:#111418;--st-muted:#5b6470;--st-line:#e3e6ea;--st-card:#f6f7f9;
-  --st-ok:#1f7a3f;--st-warn:#9a6700;--st-bad:#b42318;--st-off:#6b7280}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--st-bg:#0d0f12;--st-fg:#eef1f4;--st-muted:#9aa3ad;--st-line:#262b31;--st-card:#15191e;
-  --st-ok:#4ade80;--st-warn:#fbbf24;--st-bad:#f87171;--st-off:#9ca3af}}
-:root[data-theme="dark"]{--st-bg:#0d0f12;--st-fg:#eef1f4;--st-muted:#9aa3ad;--st-line:#262b31;--st-card:#15191e;
+/* Hell/Dunkel über html[data-theme] (App-Wahl aus dem Menü), nicht über das Gerät. */
+:root{color-scheme:light;--st-bg:#fff;--st-fg:#000;--st-muted:#6e6e6e;--st-line:#e9e9e9;--st-card:#f4f4f4;
+  --st-ok:#1f7a3f;--st-warn:#8a5d00;--st-bad:#b42318;--st-off:#6b7280}
+:root[data-theme="dark"]{color-scheme:dark;--st-bg:#000;--st-fg:#fff;--st-muted:#9b9b9b;--st-line:#262626;--st-card:#151515;
   --st-ok:#4ade80;--st-warn:#fbbf24;--st-bad:#f87171;--st-off:#9ca3af}
+html{background:var(--st-bg)}
+.st-shell a{color:inherit;text-underline-offset:3px}
 body{margin:0;background:var(--st-bg);color:var(--st-fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .st-shell{max-width:1100px;margin:0 auto;padding:24px 16px 64px}
 .st-kicker{margin:0;color:var(--st-muted);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
@@ -38,7 +39,7 @@ h2{font-size:20px;margin:32px 0 12px}
   .st-table td[data-empty]{display:none}
 }
 /* Redesign 2027: neutrale Flächen, Schwarz/Weiß und Neongrün. */
-.st-dq{--dq-bg:#fff;--dq-fg:#111;--dq-muted:#777;--dq-line:#e8e8e8;color:var(--dq-fg)}
+.st-dq{--dq-bg:#f4f4f4;--dq-fg:#000;--dq-muted:#6e6e6e;--dq-line:#e9e9e9;color:var(--dq-fg)}
 .st-dq-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .st-dq-card{background:var(--dq-bg);border:1px solid var(--dq-line);border-radius:20px;padding:20px;min-width:0}
 .st-dq-card h3{font-size:15px;line-height:1.4;margin:0;min-height:42px;font-weight:600}
@@ -48,7 +49,6 @@ h2{font-size:20px;margin:32px 0 12px}
 .st-dq-examples{padding:0;list-style:none;font-size:12px;overflow-wrap:anywhere;margin:12px 0 0}
 .st-dq-examples li{border-top:1px solid var(--dq-line);padding:8px 0}
 .st-dq-examples a{color:inherit;font-weight:700;text-underline-offset:3px}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .st-dq{--dq-bg:#151515;--dq-fg:#fff;--dq-muted:#aaa;--dq-line:#333}}
-:root[data-theme="dark"] .st-dq{--dq-bg:#151515;--dq-fg:#fff;--dq-muted:#aaa;--dq-line:#333}
+:root[data-theme="dark"] .st-dq{--dq-bg:#151515;--dq-fg:#fff;--dq-muted:#9b9b9b;--dq-line:#262626}
 @media(max-width:900px){.st-dq-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:540px){.st-dq-grid{grid-template-columns:1fr}.st-dq-card h3{min-height:0}}

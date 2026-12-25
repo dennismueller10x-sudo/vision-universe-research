@@ -1,0 +1,72 @@
+{
+ "schema": "vu-reel-content-1",
+ "ticker": "ELI.BR",
+ "securityId": "ref_ELI_BR_XBRU",
+ "stand": "2026-12-25",
+ "datenstand": "2026-06-30",
+ "hook": "Ein belgischer Konzern betreibt das Stromnetz im Osten und Norden *Deutschlands*.",
+ "satz": "Elia Group betreibt Hochspannungsnetze in Belgien und über 50Hertz im Norden und Osten Deutschlands; die Erlöse dafür sind staatlich reguliert.",
+ "karte": "Stromautobahnen",
+ "bausteine": [
+  {"icon": "bolt", "name": "Stromnetz"},
+  {"icon": "scale", "name": "Regulierung"},
+  {"icon": "factory", "name": "Ausbau"}
+ ],
+ "segmente": {
+  "gj": 2025,
+  "einheit": "Mio. €",
+  "ohneSummenabgleich": "Sparten vor Abzug der Lieferungen untereinander (rund 135 Mio. €), samt sonstiger Erträge und Ausgleichsmechanismus.",
+  "items": [
+   {"name": "50Hertz (Deutschland)", "icon": "bolt", "umsatz": 2720.9, "gewinn": 727.2, "text": "Übertragungsnetz im Norden und Osten Deutschlands, Elia hält 80 %: 2.721 Mio. € Erlöse, 727 Mio. € EBIT."},
+   {"name": "Elia (Belgien)", "icon": "antenna", "umsatz": 1603.9, "gewinn": 418.1, "text": "Belgisches Übertragungsnetz: 1.604 Mio. € Erlöse und 418 Mio. € EBIT."},
+   {"name": "International u. a.", "icon": "globe", "umsatz": 83.4, "gewinn": -92.7, "text": "Seekabel Nemo Link, Beratung und US-Projekte: 83 Mio. € Erlöse, EBIT minus 93 Mio. € durch US-Abschreibung."}
+  ]
+ },
+ "geschaeft": {
+  "schritte": [
+   {"icon": "factory", "titel": "Wer zahlt", "text": "Netznutzer wie Verteilnetze und große Industrie, über regulierte Netzentgelte."},
+   {"icon": "bolt", "titel": "Wofür", "text": "Für den Stromtransport von den Erzeugern zu Verteilnetzen und Großverbrauchern."},
+   {"icon": "scale", "titel": "Wie das Geld fließt", "text": "Regulatoren legen Tarife und die Verzinsung des eingesetzten Eigenkapitals fest."}
+  ],
+  "beleg": [2]
+ },
+ "burggraben": {
+  "fall": "nische",
+  "arten": ["lizenz"],
+  "satz": "Betreiber eines Höchstspannungsnetzes sind wenige: Elia führt das belgische und mit 50Hertz eines von nur vier deutschen, mit zusammen 19.559 km Leitungen.",
+  "beleg": [2]
+ },
+ "zuletzt": [
+  {"datum": "2026-12-01", "art": "sonstiges", "text": "Kapitalerhöhung: 13 Mio. neue Aktien zu je 125 € bringen 1,625 Mrd. € für das Ausbauprogramm 2027 bis 2031.", "beleg": [3]},
+  {"datum": "2026-11-27", "art": "ergebnis", "text": "3. Quartal 2026: Jahresprognose für den Gewinn auf 730 bis 760 Mio. € angehoben, vor allem wegen höherer Zinsen in der Netzvergütung.", "beleg": [1]},
+  {"datum": "2026-11-23", "art": "uebernahme", "text": "Mit CPP Investments Erwerb des Seekabel-Projekts Tarchon zwischen Deutschland und Großbritannien abgeschlossen.", "beleg": [1, 2]}
+ ],
+ "schaetzfrage": {
+  "frage": "Um wie viel Prozent wuchs Elias reguliertes Netzvermögen allein im Jahr 2025?",
+  "antwort": 22.5,
+  "einheit": "%",
+  "text": "Die Netzinvestitionen von 5,2 Mrd. € hoben die regulierte Vermögensbasis 2025 um 22,5 %."
+ },
+ "staerken": [
+  {"icon": "scale", "titel": "Regulierte Erlöse", "kurz": "Netze mit festgelegter Vergütung.", "text": "Die beiden Netze in Belgien und Deutschland sind regulierte Geschäfte; 2025 brachten sie 418 und 727 Mio. € EBIT."},
+  {"icon": "up", "titel": "Großes Ausbauprogramm", "kurz": "6,5 Mrd. € Investitionen 2026.", "text": "Elia investierte 2025 5,2 Mrd. € ins Netz und will 2026 rund 6,5 Mrd. € ausgeben; das Netzvermögen wächst mit."},
+  {"icon": "antenna", "titel": "Netz für Millionen", "kurz": "30 Mio. Endverbraucher.", "text": "Über rund 19.559 km Hochspannungsleitungen versorgt das Netz laut Elia 30 Mio. Endverbraucher."}
+ ],
+ "risiken": [
+  {"icon": "bank", "titel": "Hohe Schulden", "kurz": "14,6 Mrd. € netto.", "text": "Ende Juni 2026 lagen die Nettofinanzschulden ohne Umlagemechanismen bei 14,6 Mrd. €, 0,5 Mrd. € mehr als zum Jahresende 2025."},
+  {"icon": "coin", "titel": "Ausbau braucht Kapital", "kurz": "Neue Aktien 2025 und 2026.", "text": "Elia holte 2025 2,2 Mrd. € und im Dezember 2026 weitere 1,625 Mrd. € Eigenkapital. 2025 sank der Gewinn je Aktie trotz Gewinnplus von 5,73 auf 5,56 € (bezugsrechtsbereinigt +1 %)."},
+  {"icon": "globe", "titel": "US-Projekte", "kurz": "99 Mio. € abgeschrieben.", "text": "In den USA bremsen Regulierung und Markt die Projekte; 2025 schrieb Elia 99,1 Mio. € darauf ab; für 2026 erwartet es Sonderlasten von rund 65 Mio. €, vor allem aus den USA."}
+ ],
+ "quiz": {
+  "frage": "In welchen beiden Ländern betreibt Elia seine Stromnetze?",
+  "optionen": ["Belgien und Deutschland", "Belgien und Frankreich", "Belgien und Niederlande"],
+  "richtig": 0,
+  "text": "Elia Transmission Belgium in Belgien und 50Hertz im Norden und Osten Deutschlands."
+ },
+ "belege": [
+  {"titel": "Elia Group: Full-year results 2025 (05.03.2026)", "url": "https://investor.eliagroup.eu/-/media/project/elia/shared/documents/press-releases/2026/elia-group-q4-2025-press-release_en.pdf", "abgerufen": "2026-12-25"},
+  {"titel": "Elia Group: Quarterly statement Q3 2026 (27.11.2026)", "url": "https://investor.eliagroup.eu/-/media/project/elia/shared/documents/press-releases/2026/20261126_elia-group-q3-2026-press-release_en.pdf", "abgerufen": "2026-12-25"},
+  {"titel": "Elia Group: 2026 half-year financial report", "url": "https://investor.eliagroup.eu/-/media/project/elia/shared/documents/elia-group/investor-relations/reports-and-results/2026/20260729_h1-2026-elia-group-interim-financial-report_en.pdf", "abgerufen": "2026-12-25"},
+  {"titel": "Elia Group: successful €1.625 billion Capital Increase (01.12.2026)", "url": "https://investor.eliagroup.eu/en/newsroom/2026/12/20261130_capital-increase-pricing-press-release", "abgerufen": "2026-12-25"}
+ ]
+}

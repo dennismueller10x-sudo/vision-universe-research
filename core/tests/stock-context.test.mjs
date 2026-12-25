@@ -38,8 +38,8 @@ test("Identitaet · SAP.DE ist nicht SAP, MRK.DE (Merck KGaA) ist nicht MRK (Mer
   assert.equal(SC.href(sapDe, "elliott"), "/elliott/#/EUROPE/ref_SAP_DE_XETR?ansicht=profi");
   /* Fundamental Europa (Fiscal.ai, Owner 20.12.2026): ebenfalls über die securityId. */
   assert.equal(SC.href(sapDe, "fundamental"), "/fundamental/#/ref_SAP_DE_XETR");
-  /* Quant Europa (Momentum und Risiko, /quant/europa/): ebenfalls über die securityId. */
-  assert.equal(SC.href(sapDe, "quant"), "/quant/europa/#/ref_SAP_DE_XETR");
+  /* Quant (Owner 21.12.2026: integriert in die Quant-App, /quant/#/aktie/<securityId>): ebenfalls über die securityId. */
+  assert.equal(SC.href(sapDe, "quant"), "/quant/#/aktie/ref_SAP_DE_XETR");
   /* Supertrader führt Europa nur im Schattenlauf: kein Ziel. */
   for (const p of ["supertrader", "hedgefonds"]) assert.equal(SC.href(sapDe, p), null, p);
   for (const p of ["discover", "quant", "technical", "technik", "elliott", "fundamental"]) {
@@ -50,11 +50,14 @@ test("Identitaet · SAP.DE ist nicht SAP, MRK.DE (Merck KGaA) ist nicht MRK (Mer
   assert.equal(SC.parse("/technical/#/chart/EUROPE/ref_SAP_DE_XETR/signale").product, "technical");
   assert.equal(SC.parse("/elliott/#/EUROPE/SAP.DE"), null);
   assert.equal(SC.parse("/technical/#/chart/EUROPE/SAP.DE"), null);
-  assert.equal(SC.href(mrkDe, "quant"), "/quant/europa/#/ref_MRK_DE_XETR", "Merck KGaA, nicht Merck & Co");
+  assert.equal(SC.href(mrkDe, "quant"), "/quant/#/aktie/ref_MRK_DE_XETR", "Merck KGaA, nicht Merck & Co");
   assert.equal(SC.href(mrk, "quant"), "/quant/#/aktie/MRK");
   assert.equal(SC.parse("/quant/europa/#/"), null, "Europa-Liste ist keine Aktie");
   assert.equal(SC.parse("/quant/europa/#/SAP.DE"), null, "Kürzel nennt die Börse nicht");
-  assert.equal(SC.VERSION, "core-stock-context-1.5.0");
+  const qe = SC.parse("/quant/#/aktie/ref_SAP_DE_XETR");
+  assert.equal(qe.product, "quant"); assert.equal(qe.ctx.region, "EUROPE"); assert.equal(qe.ctx.securityId, "ref_SAP_DE_XETR");
+  assert.equal(SC.parse("/quant/europa/#/ref_SAP_DE_XETR").ctx.securityId, "ref_SAP_DE_XETR", "Altadresse bleibt lesbar");
+  assert.equal(SC.VERSION, "core-stock-context-1.6.0");
 });
 
 test("Identitaet · US-securityId nur ueber core/identity.js, Klassen-Aktien mit Bindestrich", () => {
@@ -149,11 +152,17 @@ test("Adressen · jedes US-Kuerzel aus Quant, Technik und Supertrader ist adress
   const technik = gz("quant/data/technical-intelligence/v3/index.json.gz").rows.map((r) => r.t);
   const sup = json("supertrader/data/build.json").slices.stock;
   assert.ok(quant.length > 1000 && technik.length > 1000 && sup.length > 100);
-  const technical = json("technical/data/screener-v1.json").cols.s;
+  /* Technical-Screener fuehrt seit 21.12.2026 auch Europa-Zeilen (cols.rg === "EU", Kennung = securityId): die muessen
+     ueber den Europa-Kontext adressierbar sein, die US-Zeilen weiter ueber das Kuerzel. */
+  const tcols = json("technical/data/screener-v1.json").cols;
+  const isEu = (i) => !!(tcols.rg && tcols.rg[i] === "EU");
+  const technical = tcols.s.filter((s, i) => !isEu(i));
+  const technicalEu = tcols.s.filter((s, i) => isEu(i));
   assert.ok(technical.length > 1000);
   for (const [p, list] of [["quant", quant], ["technical", technical], ["technik", technik], ["elliott", technik], ["supertrader", sup]]) {
     for (const s of list) assert.equal(SC.parse(SC.href(SC.fromUs(s), p)).ctx.ticker, s, p + " " + s);
   }
+  for (const id of technicalEu) assert.equal(SC.parse(SC.href(SC.fromEurope({ securityId: id }), "technical")).ctx.securityId, id, "technical " + id);
 });
 
 test("Verfuegbarkeit · nur mit Nachweis 'available'; ohne Manifest neutral 'unknown' (auch Fundamental)", () => {
@@ -176,7 +185,7 @@ test("Verfuegbarkeit · nur mit Nachweis 'available'; ohne Manifest neutral 'unk
   const e = Object.fromEntries(SC.availability(sapDe, manifest).map((m) => [m.product, m]));
   assert.equal(e.discover.state, "available");
   /* Quant Europa: adressierbar; ohne Europa-Liste im Manifest neutral "unknown", mit Liste nur bei Nachweis. */
-  assert.deepEqual([e.quant.state, e.quant.reason, e.quant.href], ["unknown", "NOT_IN_MANIFEST", "/quant/europa/#/ref_SAP_DE_XETR"]);
+  assert.deepEqual([e.quant.state, e.quant.reason, e.quant.href], ["unknown", "NOT_IN_MANIFEST", "/quant/#/aktie/ref_SAP_DE_XETR"]);
   const withQe = { schema: SC.SCHEMA, modules: Object.assign({}, manifest.modules, { quant: { US: ["NVDA"], EUROPE: ["ref_SAP_DE_XETR"] } }) };
   assert.equal(SC.moduleState(sapDe, "quant", withQe).state, "available");
   assert.equal(SC.moduleState(SC.fromSearchEntry(entry("EUROPE", "MRK.DE")), "quant", withQe).state, "unavailable");

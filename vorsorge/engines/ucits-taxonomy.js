@@ -111,7 +111,16 @@
     ["indien", "Indien", /INDIA|NIFTY/],
     ["asien", "Asien-Pazifik", /ASIA|PACIFIC|KOREA|TAIWAN|AUSTRALIA/],
     ["uk", "Großbritannien", /\bUK\b|FTSE\s*100|FTSE\s*250|GILT|UNITED\s*KINGDOM/],
-    ["schweiz", "Schweiz", /\bSMI\b|SWISS|SWITZERLAND/],
+    ["kanada", "Kanada", /CANADA|CANADIAN|\bTSX\b/],
+    ["schweiz", "Schweiz", /\bSMI\b|SMIM|\bSLI\b|\bSPI\d?\b|SWISS|SWITZERLAND|\bSXI\b/],
+    // Einzellaender (21.12.2026): Europa- und Schwellenlaender einordnen statt "ohne Region"
+    ["deutschland", "Deutschland", /DIVDAX|\bDE\)|\(DE\)/],
+    ["europa", "Europa", /\bCAC\b|FTSE\s*MIB|ITALY|ITALIA|FRANCE|SPAIN|IBEX|NETHERLANDS|\bAEX\b|BELGIUM|AUSTRIA|\bATX\b|NORDIC|SWEDEN|NORWAY|DENMARK|FINLAND|PORTUGAL|IRELAND|SLOVENIA|CROATIA|CZECH|SLOVAKIA|\bPX\b|\bBUX\b|EASTERN\s*EUROPE|\bCEE\b/],
+    ["em", "Schwellenländer", /BRAZIL|MEXICO|THAILAND|INDONESIA|MALAYSIA|PHILIPPINES|VIETNAM|\bGCC\b|SAUDI|QATAR|\bUAE\b|TURKEY|SOUTH\s*AFRICA|RUSSIA|POLAND|WIG20|GREECE|\bASE\b|HUNGARY|ROMANIA|BULGARIA|SERBIA|MACEDONIA|CHILE|PERU|COLOMBIA|LATIN|ARGENTINA|EGYPT|AFRICA|KUWAIT/],
+    ["welt", "Welt", /DEVELOPED|ALL\s*COUNTRY|PRIVATE\s*EQUITY|\bLPX\b/],
+    ["usa", "USA", /S&P\s*100\b|SMALLCAP\s*600|VALUE\s*LINE|RISING\s*DIVIDEND/],
+    ["asien", "Asien-Pazifik", /\bASX\b/],
+    ["em", "Schwellenländer", /PAKISTAN/],
   ];
 
   var STYLES = [
@@ -131,7 +140,19 @@
 
   function norm(s) { return String(s || "").toUpperCase().replace(/&AMP;/g, "&").replace(/[’']/g, "").replace(/\s+/g, " "); }
 
+  // Eindeutige Namenssignale gehen vor: synthetische ETFs (Swap) halten oft einen Aktienkorb,
+  // obwohl sie Geldmarkt, Anleihen oder Rohstoffe abbilden (21.12.2026).
+  function klasseAusName(n) {
+    if (/MANAGED\s*FUTURES|AUTOCALLABLE|DEFINED\s*RETURN|\bGARANT\b|STRATEGIC\s*(BALANCE|DYNAMIC|DEFENSIVE)|DIVERSIFIED\s*PORTFOLIO|GROWTH\s*PORTFOLIO|BALANCED\s*ALLOCATION|\d+%\s*EQUITY/.test(n)) return "Multi-Asset";
+    if (/(OVERNIGHT|MONEY\s*MARKET|GELDMARKT|€STR|\bESTR\b|EONIA|\bCASH\b(?!\s*COWS)|FED\s*FUNDS|T-?BILL|1-3\s*MONTH|0-3\s*MONTH|ULTRA[\s-]*SHORT)/.test(n)) return "Geldmarkt";
+    if (/\bCLO\b(?=\s+\S)|MORTGAGE(?!\s*(REAL|REIT))|\bMBS\b|SHORT\s*DURATION\s*INCOME|\bTIPS\b|\bGOV\b|GOVT|TREASURY|\bBONDS?\b|\bCORPORATES\b|CORPBO|FIXED\s*INCOME|\bSBI\b.*(AAA|BBB|FOREIGN|DOM)|\bAAA\b/.test(n)) return "Anleihen";
+    if (/\bCMCI\b|COMMODIT/.test(n) && !/MINER|MINING|PRODUCER/.test(n)) return "Rohstoffe";
+    return null;
+  }
+
   function klasseOf(n, klassen) {
+    var ausName = klasseAusName(n);
+    if (ausName) return ausName;
     if (klassen) {
       var best = null, w = 0;
       for (var k in klassen) if (klassen[k] > w) { w = klassen[k]; best = k; }
@@ -168,6 +189,8 @@
     if (out.indexKey && /^(sp500|msci-world|msci-acwi|ftse-allworld|msci-usa|msci-europe|stoxx600|eurostoxx50|dax|msci-em)/.test(out.indexKey)) out.themen = out.themen.filter(function (x) { return x !== "tech"; });
     if (out.indexKey === "nasdaq100") out.themen = ["tech"];
     if (out.klasse !== "Aktien") out.themen = out.themen.filter(function (x) { return x === "immobilien" || x === "rohstoffe"; });
+    // Themen- und Branchenfonds ohne Laenderangabe streuen weltweit
+    if (!out.region && out.klasse === "Aktien" && (out.themen.length || /QUANTUM|INTERNET|E-?COMMERCE|BIOREVOLUTION|NATURAL\s*RESOURCES|INNOVATION|FUTURE\s*ECON/.test(n))) out.region = "welt";
     // Varianten bekommen eigene Gruppe
     if (out.indexKey) {
       if (out.stil.indexOf("hedged") >= 0) out.indexKey += ":h";

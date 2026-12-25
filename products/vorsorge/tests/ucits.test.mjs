@@ -104,3 +104,28 @@ test("UC-7 · Kursreihen: Splits werden herausgerechnet, echte Schwankungen nich
   assert.deepEqual(b.splits, [], "-42 % ist ein Kurssturz, kein Split");
   assert.equal(pickName("Invesco S&amp;P 500 UCITS ETF", null), "Invesco S&P 500 UCITS ETF");
 });
+
+test("LS-Kurse: Vorlauf behaelt Reihen, Abruf beginnt bei Luecken, 'fehlt' erst nach 28 Tagen erneut", async () => {
+  const { mergeVorlauf, abrufReihenfolge } = await import("../../../scripts/vorsorge/lsx-prices.mjs");
+  const neu = { A: { fehler: "HTTP_403" }, B: { id: 2, reihe: [["2026-12-20", 1]], stand: "2026-12-21" } };
+  const alt = { A: { id: 1, reihe: [["2026-12-10", 1]], stand: "2026-12-14" }, B: { id: 2, reihe: [["2026-12-01", 1]], stand: "2026-12-07" }, C: { fehlt: true, stand: "2026-12-20" }, D: { fehlt: true, stand: "2026-10-01" } };
+  const m = mergeVorlauf([neu, alt]);
+  assert.equal(m.A.stand, "2026-12-14", "Fehler ueberschreibt keine vorhandene Reihe");
+  assert.equal(m.B.stand, "2026-12-21");
+  const t = abrufReihenfolge(["A", "B", "C", "D", "E"], m, "2026-12-28");
+  assert.deepEqual(t, ["E", "D", "A", "B"]);
+  assert.deepEqual(abrufReihenfolge(["B"], m, "2026-12-21"), [], "heute schon geholt");
+});
+
+test("Klasse aus eindeutigem Namen schlaegt Aktienkorb synthetischer ETFs; Kanada und Developed haben Region", () => {
+  const aktienKorb = { klassen: { Aktien: 100 } };
+  assert.equal(T.classify("Amundi Smart Overnight Return UCITS ETF Acc", aktienKorb).klasse, "Geldmarkt");
+  assert.equal(T.classify("Invesco EUR AAA CLO UCITS ETF (Acc)", aktienKorb).klasse, "Anleihen");
+  assert.equal(T.classify("UBS CMCI Composite SF UCITS ETF USD acc", aktienKorb).klasse, "Rohstoffe");
+  assert.equal(T.classify("DWS Strategic Balance UCITS ETF C", aktienKorb).klasse, "Multi-Asset");
+  assert.equal(T.classify("Expat Slovenia SBI TOP UCITS ETF", aktienKorb).klasse, "Aktien");
+  assert.equal(T.classify("Pacer Global Cash Cows Dividend UCITS ETF", aktienKorb).klasse, "Aktien");
+  assert.equal(T.classify("VanEck Mortgage REIT Income UCITS ETF").klasse, "Immobilien");
+  assert.equal(T.classify("iShares MSCI Canada UCITS ETF").region, "kanada");
+  assert.equal(T.classify("VanEck Morningstar Developed Markets Dividend Leaders UCITS ETF").region, "welt");
+});

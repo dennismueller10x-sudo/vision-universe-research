@@ -1,21 +1,21 @@
 {
  "schemaVersion": "pattern-match-1.0.0",
- "generatedAt": "2026-12-19T13:41:33.000Z",
- "asOf": "2026-12-18",
+ "generatedAt": "2026-12-25T07:13:32.000Z",
+ "asOf": "2026-12-23",
  "horizon": "H24",
  "horizonMonths": 24,
  "winnerThreshold": "W100",
  "winnerMinReturn": 1,
  "lossThreshold": -0.5,
- "baseRate": 0.108782,
+ "baseRate": 0.108806,
  "studies": {
   "price": {
    "methodologyVersion": "pattern-research-1.1.0",
-   "contentHash": "1a08bbd289525220"
+   "contentHash": "c272e046d4b84a1b"
   },
   "fundamental": {
    "methodologyVersion": "pattern-research-fundamentals-1.0.0",
-   "contentHash": "5be0fda3aa8122f1"
+   "contentHash": "1c889f14b4d32390"
   }
  },
  "caveats": {
@@ -36,13 +36,13 @@
   },
   "fundamental": {
    "PARAMETER_SENSITIVE": 3,
-   "IN_SAMPLE_ONLY": 110,
-   "NOT_SIGNIFICANT": 30,
+   "IN_SAMPLE_ONLY": 109,
+   "NOT_SIGNIFICANT": 32,
    "INSUFFICIENT_SUPPORT": 2
   }
  },
  "withheldNote": "Nur Muster mit dem Urteil ROBUST werden neben einem Titel gezeigt. Was zurueckgehalten wurde, steht hier gezaehlt statt zu verschwinden.",
- "instruments": 5039,
+ "instruments": 5034,
  "withoutFundamentals": 893,
  "shards": [
   "AA",
@@ -682,16 +682,16 @@
  "candidates": 33,
  "unavailableSchemaVersion": "pattern-unavailable-1.0.0",
  "unavailable": {
-  "total": 720,
+  "total": 719,
   "requiredWeeks": 104,
   "reasons": {
-   "INSUFFICIENT_WEEKLY_HISTORY": 568,
+   "INSUFFICIENT_WEEKLY_HISTORY": 567,
    "NO_WEEKLY_SERIES": 152
   },
   "note": "Je Titel im eigenen Shard nachlesbar. Die Luecke ist eine Datengrenze der Studie (104 Wochen vorregistriert) und kein Fehlschlag des Titels."
  },
  "findingCount": {
   "price": 97,
-  "fundamental": 192
+  "fundamental": 191
  }
 }

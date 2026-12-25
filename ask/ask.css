@@ -279,3 +279,10 @@ body.ak-answering.ak-asking .ak-hero{margin-bottom:16px}
 /* Hell ist vollständig hell (Owner 16.11.2026: „wenn ich auf hell den Schalter umlege, dann muss natürlich auch alles hell sein“).
    Symbolkacheln im Hellen neongrün mit dunklem Zeichen, dunkle Flächen hellgrau mit dunkler Schrift; dunkel unverändert. */
 :root:not([data-theme=dark]) .ak-kicker-ic,:root:not([data-theme=dark]) .ak-often-ic{background:var(--vu-lime);border-color:transparent;color:#101318}
+/* Dunkel ist vollständig dunkel (Owner 24.12.2026): Eingabefeld als dunkle Karte. */
+[data-theme=dark] .ak-bar{background:#151515;color:#fff;box-shadow:inset 0 0 0 1.5px #3a3a3a}
+[data-theme=dark] .ak-bar:focus-within{box-shadow:inset 0 0 0 1.5px #c8f531,0 0 0 3px rgba(200,245,49,.35)}
+[data-theme=dark] .ak-find-ic,[data-theme=dark] .ak-mic{color:#fff}
+[data-theme=dark] .ak-bar textarea,[data-theme=dark] .ak-bar input{color:#fff}
+[data-theme=dark] .ak-bar textarea::placeholder,[data-theme=dark] .ak-bar input::placeholder{color:#9b9b9b}
+[data-theme=dark] .ak-mic[aria-pressed=true]{background-color:#c8f531;color:#000}

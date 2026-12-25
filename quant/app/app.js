@@ -105,6 +105,9 @@
       case "forschung": r.view = "backtest"; if (parts[1] === "fall" || parts[1] === "art" || parts[1] === "methode") { r.id = null; r.fall = {}; r.fall[parts[1]] = parts[2] ? String(parts[2]) : ""; if (parts[1] === "fall") r.fall.fall = String(parts[2] || "").toLowerCase(); } else r.id = parts[1] ? String(parts[1]).toUpperCase() : null; break;
       case "backtest": r.view = "renamed"; break;
       case "aktie":
+        /* Europäische Titel (Owner 21./22.12.2026: wie eine neue US-Aktie): Schlüssel ist die securityId, z. B. ref_SAP_DE_XETR; dieselbe
+           Ansicht „aktie“ (page-stock.js). Unteradressen eines europäischen Titels führen auf die Aktienseite (euWeiter). */
+        if (/^ref_[A-Z0-9_]+_[A-Z0-9]{4}$/.test(parts[1] || "")) { r.ticker = parts[1]; r.view = parts[2] ? "euWeiter" : "aktie"; break; }
         r.ticker = String(parts[1] || "").toUpperCase();
         r.view = !/^[A-Z0-9.-]{1,12}$/.test(r.ticker) ? "notfound" : parts[2] === "technik" ? "technik" : parts[2] === "chartbild" ? "chartbild" : parts[2] === "chart" ? "chart" : parts[2] === "zahlen" ? "zahlen" : "aktie";
         break;
@@ -413,6 +416,7 @@
     if (r.view === "elliottHome") { global.location.replace("/elliott/"); return; }
     /* Konzept Quant 2026-11 (Entscheidung 3): alte Adressen leiten mit ihren Parametern weiter, ohne Verlaufseintrag. */
     if (r.view === "renamed") { global.location.replace(renamed(location.hash)); return; }
+    if (r.view === "euWeiter") { global.location.replace("#/aktie/" + r.ticker); return; }
     search.close();
     markNav(SECTION[r.view] || null);
     document.title = (TITLE[r.view] || "Quant") + " · Vision Universe®";
@@ -443,6 +447,8 @@
       await ctx.language();
       if (gen !== generation) return;
       if (/^(screener|strategien|aktien)$/.test(r.view)) await ctx.loadNames();
+      /* Europäische Titel: dieselbe Aktienseite; ihre Quelle (app/stock-europe-source.js) lädt nach wie die Rangliste. */
+      if (r.view === "aktie" && /^ref_/.test(r.ticker) && !global.QXEuropeStock) await loadScript("/quant/app/stock-europe-source.js");
       if (bootLoading) bootLoading.remove();
       switch (r.view) {
         case "home": await global.QXPages.home(main, ctx); break;

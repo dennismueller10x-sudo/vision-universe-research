@@ -1,5 +1,16 @@
 {
   "schema": "vu-fiscal-company-keys-1",
-  "note": "Abweichende Fiscal.ai-companyKeys je Katalog-Ticker (Standard MIC_TICKERBASIS, z. B. XETR_SAP). null = nicht abfragen. Von Hand gepflegt nach Laeufen mit NOT_FOUND (index.json notFound).",
-  "keys": {}
+  "note": "Abweichende Fiscal.ai-companyKeys je Katalog-Ticker (Standard MIC_TICKERBASIS, z. B. XETR_SAP). null = nicht abfragen. Von Hand gepflegt nach Laeufen mit NOT_FOUND (index.json notFound); Vorschlaege aus der Schluesselsuche (europe-fundamentals.yml Modus schluesselsuche, scripts/firecrawl/fiscal-key-search.mjs, 0 Credits). Belege je Eintrag unter belege.",
+  "keys": {
+    "123F.DE": "XDUS_123F",
+    "NDA-FI.HE": "XHEL_NDA.FI",
+    "TEF.MC": "BMEX_TEF",
+    "VIH1.DE": "XMUN_VIH1"
+  },
+  "belege": {
+    "123F.DE": "Schluesselsuche Lauf 51102077144 (22.12.2026): gleicher Name und Ticker, Hauptnotierung bei Fiscal Duesseldorf (XDUS)",
+    "NDA-FI.HE": "Schluesselsuche Lauf 51102077144: gleicher Name und Ticker, Fiscal schreibt die Gattung mit Punkt (NDA.FI)",
+    "TEF.MC": "Schluesselsuche Lauf 51102077144: gleicher Name und Ticker, Fiscal fuehrt Telefonica unter BMEX (Santander dagegen unter BME_SAN)",
+    "VIH1.DE": "Schluesselsuche Lauf 51102077144: gleicher Name und Ticker, Hauptnotierung bei Fiscal Muenchen (XMUN)"
+  }
 }

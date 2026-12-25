@@ -1,0 +1,20 @@
+{
+  "schema": "vu-research-freeze-1",
+  "id": "eligibility-auto-2026-12-22-50989233781",
+  "zweck": "Einfrierliste aus dem Eignungslauf selbst (scripts/market/freeze-research-leavers.mjs, Steuerung 04.12.2026): Abgaenge mit Forschungsreihe ohne Kopie im Fixture. Nur die Forschungsreihen werden kopiert; die Entscheidung trifft der Eignungslauf.",
+  "sourceRun": "50989233781",
+  "leave": [
+    {
+      "ticker": "HCAI",
+      "securityId": "ref_HCAI",
+      "reason": "DORMANT_LISTING:PENNY_PRICE",
+      "evidence": "Eignungslauf 50989233781, letzter Schluss 0.069 USD (2026-12-21)"
+    },
+    {
+      "ticker": "VBNK",
+      "securityId": "ref_VBNK",
+      "reason": "ENDED_LISTING:SUCCESSOR_ISSUER",
+      "evidence": "Eignungslauf 50989233781"
+    }
+  ]
+}

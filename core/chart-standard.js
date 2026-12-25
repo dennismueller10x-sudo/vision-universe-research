@@ -388,7 +388,7 @@
     if (!doc) return Promise.resolve(layerOf(null));
     var fx = g.VUFx || {}, packed = !!(fx.Bootstrap && fx.Contract && fx.Rates);
     var want = (extra || []).concat(packed ? [] : FX_SCRIPTS.map(function (n) { return FX_BASE + n + ".js"; }))
-      .filter(function (src) { return !doc.querySelector('script[src="' + src + '"]'); });
+      .filter(function (src) { return !doc.querySelector('script[src="' + src + '"],script[src^="' + src + '?"]'); });
     displayReady = Promise.all(want.map(function (src) {
       return new Promise(function (ok) {
         var s = doc.createElement("script"); s.src = src; s.async = false; /* Reihenfolge wie im HTML */

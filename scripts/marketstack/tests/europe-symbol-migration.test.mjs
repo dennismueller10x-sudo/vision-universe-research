@@ -1,13 +1,14 @@
 // Symbolumstellung der Pariser Titel (HTTP 422 auf MC.PA usw.) nur als Anhang an die veroeffentlichte Historie:
 // Regression zu Lauf 50631193370 (die XPAR-Historie ab 2010 hatte die geprueften Schluesse ersetzt und 256 Credits
 // gekostet). Nur synthetischer Marketstack-Transport (kein Netz); Ausgaben in Temp-Verzeichnisse.
-import test from 'node:test';
+import test,{after} from 'node:test';
 import assert from 'node:assert/strict';
 import {mkdtemp,rm,readFile,writeFile,access} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {createRequire} from 'node:module';
 import {createHash} from 'node:crypto';
+import {mountEuropeBeforeParisMigration} from './fixtures/europe-before-paris-migration/mount.mjs';
 const require=createRequire(import.meta.url);
 const Calendar=require('../../../core/europe-exchange-calendar.js'),Admission=require('../../../core/europe-discover-eligibility.js'),Isolation=require('../../../core/europe-publication-isolation.js');
 const root=new URL('../../../',import.meta.url).pathname;
@@ -15,7 +16,10 @@ const R=await import(join(root,'scripts/marketstack/europe-discover-refresh.mjs'
 const A=await import(join(root,'scripts/marketstack/europe-discover-admission.mjs'));
 const sha=b=>createHash('sha256').update(b).digest('hex'),hash=v=>sha(JSON.stringify(v));
 const PARIS=['AC','AI','AIR','CDI','CS','DG','EL','ERF','MC','SOI','SU','TEP','VIE'].map(b=>'ref_'+b+'_PA_XPAR');
-let baseline;const base=async()=>baseline??=await R.loadBaseline(root);
+// Eingefrorene Veroeffentlichung vor der Pariser Umstellung (fixtures/europe-before-paris-migration): live sind die 13 Titel
+// seit Lauf 50713021473 umgestellt und nicht mehr vorab ausgeschlossen.
+const FROZEN=mountEuropeBeforeParisMigration();after(FROZEN.cleanup);
+let baseline;const base=async()=>baseline??=await R.loadBaseline(root,FROZEN.dir);
 const runNow=b=>new Date(Date.parse(b.manifest.generatedAt)+60000).toISOString();
 
 /** Fake provider: /tickers bestaetigt ISIN und MIC; /eod liefert fuer das neue Symbol die veroeffentlichten
@@ -68,7 +72,7 @@ test('Probelauf ohne Anbieter: alle 13 Pariser Titel bestehen offline, keine Anf
  const mig=A.migrationCandidates(b.manifest,b.catalog);
  assert.deepEqual(mig.map(m=>m.securityId).sort(),[...PARIS].sort());
  const tmp=await mkdtemp(join(tmpdir(),'eu-mig-dry-'));let dry;
- try{dry=await A.admitPublication({root,out:join(tmp,'out'),now,isins:mig.map(m=>m.member.isin),dryRun:true,fetchImpl:provider(b,now,calls)});}finally{await rm(tmp,{recursive:true,force:true});}
+ try{dry=await A.admitPublication({root,baselineDir:FROZEN.dir,out:join(tmp,'out'),now,isins:mig.map(m=>m.member.isin),dryRun:true,fetchImpl:provider(b,now,calls)});}finally{await rm(tmp,{recursive:true,force:true});}
  assert.deepEqual(calls,[],'the dry run and its rehearsal never call the provider');
  assert.equal(dry.plan.rehearsal.passed,13);assert.deepEqual(dry.plan.rehearsal.failed,[]);
  // 13 Bindungspruefungen und 13 Anhangsfenster (hoechstens zwei Seiten), nicht 13 Historien ab 2010.
@@ -80,7 +84,7 @@ test('Umstellung haengt nur an: gepruefte Schluesse und Segmente byte-gleich, nu
  try{
   const b=await base(),now=runNow(b),calls=[],out=join(tmp,'discover/data/europe');
   const isins=A.migrationCandidates(b.manifest,b.catalog).map(m=>m.member.isin);
-  const r=await A.admitPublication({root,out,now,isins,apiKey:'test-key',fetchImpl:provider(b,now,calls),privateDir:join(priv,'run'),sleep:async()=>{}});
+  const r=await A.admitPublication({root,baselineDir:FROZEN.dir,out,now,isins,apiKey:'test-key',fetchImpl:provider(b,now,calls),privateDir:join(priv,'run'),sleep:async()=>{}});
   assert.equal(r.failure,null);assert.equal(r.migrated.length,13);assert.equal(r.admitted.length,0);
   assert.equal(calls.length,26,'one /tickers and one /eod request per title');
   for(const id of PARIS){const w=A.migrationWindow(b.long.get(id)),sym=b.catalog.securities.find(s=>s.securityId===id).listings[0].providerSymbol.replace(/\.PA$/,'.XPAR');
@@ -116,7 +120,7 @@ test('Abweichende Ueberlappung: Umstellung verworfen mit Grund, nichts geschrieb
  try{
   const b=await base(),now=runNow(b),calls=[],out=join(tmp,'discover/data/europe'),reportPath=join(tmp,'report.json');
   const isins=[b.catalog.securities.find(s=>s.securityId==='ref_AC_PA_XPAR').isin];
-  await assert.rejects(A.admitPublication({root,out,now,isins,apiKey:'test-key',fetchImpl:provider(b,now,calls,{drift:0.01}),privateDir:join(priv,'run'),sleep:async()=>{},reportPath}),/NO_SYMBOL_MIGRATION_PASSED:ref_AC_PA_XPAR=MIGRATION_OVERLAP_CLOSE_MISMATCH/);
+  await assert.rejects(A.admitPublication({root,baselineDir:FROZEN.dir,out,now,isins,apiKey:'test-key',fetchImpl:provider(b,now,calls,{drift:0.01}),privateDir:join(priv,'run'),sleep:async()=>{},reportPath}),/NO_SYMBOL_MIGRATION_PASSED:ref_AC_PA_XPAR=MIGRATION_OVERLAP_CLOSE_MISMATCH/);
   assert.deepEqual(calls,['tickers:AC.XPAR','eod:AC.XPAR:'+A.migrationWindow(b.long.get('ref_AC_PA_XPAR')).from]);
   await assert.rejects(access(join(out,'manifest.json')),'no publication written, so nothing to commit');
   const rep=JSON.parse(await readFile(reportPath,'utf8')),x=rep.rejected.find(y=>y.securityId==='ref_AC_PA_XPAR');
