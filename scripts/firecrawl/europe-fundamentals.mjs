@@ -95,8 +95,9 @@ function inScope(sec, scope) {
 }
 
 /* Abbildungen, deren Projektionen nur bei Verdacht sofort neu geholt werden (sonst mit dem naechsten faelligen Bericht):
-   1.1.0 -> 1.2.0 aendert nur den Nettogewinn bei aufgegebenen Geschaeftsbereichen (Fiscal.netIncomeSuspect). */
-const SOFT_MAPPINGS = new Set(["fiscal-fundamentals-1.1.0"]);
+   1.1.0 -> 1.2.0 aendert nur den Nettogewinn bei aufgegebenen Geschaeftsbereichen (Fiscal.netIncomeSuspect).
+   1.2.0 -> 1.3.0 zieht ihn nicht mehr doppelt ab (Fiscal.doubleDeductionSuspect). */
+const SOFT_MAPPINGS = new Map([["fiscal-fundamentals-1.1.0", Fiscal.netIncomeSuspect], ["fiscal-fundamentals-1.2.0", Fiscal.doubleDeductionSuspect]]);
 /** Was ist faellig? Liefert die Liste in Abrufreihenfolge (Rang, dann am laengsten faellig). */
 export function plan({ catalog, existing, notFound, overrides, scope = "dax", mode = "incremental", today, limit = Infinity }) {
   const due = [];
@@ -112,7 +113,7 @@ export function plan({ catalog, existing, notFound, overrides, scope = "dax", mo
     else if (!prev) reason = nf ? "NOT_FOUND_RETRY" : "NEW";
     else if (prev.fetch && prev.fetch.companyKey !== companyKey) reason = "KEY_CHANGED";
     else if (!prev.fetch || (prev.fetch.mapping !== Fiscal.VERSION && (!SOFT_MAPPINGS.has(prev.fetch.mapping) ||
-             Fiscal.netIncomeSuspect(prev.fundamentals && prev.fundamentals.latest)))) reason = "MAPPING_CHANGED";
+             SOFT_MAPPINGS.get(prev.fetch.mapping)(prev.fundamentals && prev.fundamentals.latest)))) reason = "MAPPING_CHANGED";
     else if (!prev.fetch || !prev.fetch.nextCheck || prev.fetch.nextCheck <= today) { reason = "REPORT_DUE"; since = (prev.fetch && prev.fetch.nextCheck) || since; }
     if (!reason) continue;
     due.push({ securityId: sec.securityId, ticker: sec.ticker, name: sec.name, companyKey, tier: tierOf(sec), reason, since, sec });

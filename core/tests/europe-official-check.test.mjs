@@ -34,6 +34,13 @@ test('andere belegte Abgrenzung ist kein Fehler', () => {
   const bank = latest(provider({ revenue: 400e6 }, { template: 'Financials' }), entry(), 'revenue');
   assert.deepEqual([bank.status, bank.reading], ['DEFINITION', 'SECTOR']);
 });
+test('aufgegebene Bereiche: Massstab ist der fortgefuehrte Gewinn, sobald die Abbildung ihn fuehrt', () => {
+  const e = entry({ ProfitLossFromDiscontinuedOperations: -166e6, ProfitLossFromContinuingOperationsAttributableToOwnersOfParent: 236e6, DilutedEarningsLossPerShareFromContinuingOperations: 4.7 });
+  const p = provider({ net_income: 400e6 }); p.fetch.mapping = 'fiscal-fundamentals-1.2.0';
+  const r = latest(p, e, 'net_income'); assert.deepEqual([r.status, r.official, r.basis], ['CORRECT', 236e6, 'CONTINUING']);
+  assert.equal(latest(p, e, 'eps_diluted').official, 4.7);
+  p.fetch.mapping = 'fiscal-fundamentals-1.1.0'; assert.equal(latest(p, e, 'net_income').official, 70e6);
+});
 test('Aktiensplit: gleicher Faktor in beiden Jahren bei stimmendem Gewinn', () => {
   assert.equal(latest(provider({ eps_diluted: 0.7 }, { prior: { eps_diluted: 0.7 } }), entry(), 'eps_diluted').reading, 'SHARE_BASIS');
   assert.equal(latest(provider({ eps_diluted: 0.7 }), entry(), 'eps_diluted').status, 'CORRECT');

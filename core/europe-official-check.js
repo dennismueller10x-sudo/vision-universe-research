@@ -38,7 +38,7 @@
   root.VUCore.EuropeOfficialCheck = api;
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   "use strict";
-  var VERSION = "europe-official-check-1.0.0";
+  var VERSION = "europe-official-check-1.1.0";
   var TOLERANCE = Object.freeze({ relative: 0.01, eps: 0.0151, periodDays: 7, operating: 0.1, operatingToRevenue: 0.02, capitalCoupons: 0.12 });
   var METRICS = ["revenue", "operating_income", "net_income", "eps_diluted", "total_assets", "stockholders_equity", "operating_cash_flow"];
   var FINANCE = { Financials: 1, Insurance: 1, "Capital Markets": 1, Bank: 1, Banks: 1 };
@@ -153,6 +153,17 @@
     if (!isNum(provider)) { if (!o.certain) return null; out.status = "FILL"; return out; }
     if (near(metric, provider, o.main.v)) { out.status = "MATCH"; return out; }
     for (var i = 0; i < o.readings.length; i++) if (near(metric, provider, o.readings[i].v)) return as(o.readings[i].reading);
+    /* Projektregel (fiscal-fundamentals ab 1.2.0): gefuehrt wird der Gewinn der fortgefuehrten Geschaefte. Hat der Bericht wesentliche
+       aufgegebene Bereiche (mehr als 10 % des Gewinns), ist deshalb dieser Wert der Massstab, nicht der Gesamtgewinn. */
+    var disc = facts.ProfitLossFromDiscontinuedOperations, owners = facts.ProfitLossFromContinuingOperationsAttributableToOwnersOfParent;
+    if (metric === "net_income" && ctx.continuingRule && isNum(disc) && Math.abs(disc) > 0.1 * Math.abs(o.main.v)) {
+      var minority = facts.ProfitLossAttributableToNoncontrollingInterests, epsC = first(facts, ["DilutedEarningsLossPerShareFromContinuingOperations", "BasicEarningsLossPerShareFromContinuingOperations"]);
+      if (epsC && ctx.shares > 0 && Math.abs(provider / ctx.shares - epsC.v) <= Math.max(0.0051, 0.01 * Math.abs(epsC.v))) return as("CONTINUING");
+      if (isNum(owners) || !minority) {
+        out.official = isNum(owners) ? owners : o.main.v - disc; out.tag = "ifrs-full:" + (isNum(owners) ? "ProfitLossFromContinuingOperationsAttributableToOwnersOfParent" : isNum(facts.ProfitLossFromContinuingOperations) ? "ProfitLossFromContinuingOperations" : o.main.tag + " minus ProfitLossFromDiscontinuedOperations");
+        out.basis = "CONTINUING"; out.status = "CORRECT"; return out;
+      }
+    }
     if (o.sector) return as("SECTOR");
     if (o.derived && provider <= 1.01 * o.max && provider >= 0.75 * o.main.v) return null;
     var line = echo(metric, provider, facts);
@@ -191,12 +202,13 @@
     var close = function (x, y) { return !!x && !!y && Math.abs(Date.parse(x) - Date.parse(y)) <= TOLERANCE.periodDays * 864e5; };
     var ends = Object.keys(pkg.years).sort().reverse(), latest = any && ends.filter(function (e) { return close(e, any.end); })[0];
     if (!latest) return with_("OTHER_PERIOD", { providerEnd: any ? any.end : null, reportEnd: ends[0] || null });
-    var template = p.fetch && p.fetch.reportingTemplate, results = [];
+    var template = p.fetch && p.fetch.reportingTemplate, results = [], rule = !/-1\.[01]\.0$/.test(String((p.fetch && p.fetch.mapping) || "-1.0.0"));
+    var isCont = function (m) { return m === "eps_diluted" && !!c0.net_income && (c0.net_income.reading === "CONTINUING" || c0.net_income.basis === "CONTINUING"); };
     var at = function (list, end) { return (list || []).filter(function (r) { return close(r.end, end); })[0] || null; };
     var y0 = pkg.years[latest], c0 = {}, prior = ends.filter(function (e) { return e < latest; })[0];
     METRICS.forEach(function (m) {
       var v = a[m] && isNum(a[m].v) ? a[m].v : null;
-      var r = compare(m, v, y0, { template: template, shares: a.diluted_weighted_average_shares && a.diluted_weighted_average_shares.v, continuing: m === "eps_diluted" && c0.net_income && c0.net_income.reading === "CONTINUING" });
+      var r = compare(m, v, y0, { template: template, shares: a.diluted_weighted_average_shares && a.diluted_weighted_average_shares.v, continuingRule: rule, continuing: isCont(m) });
       if (r) { r.fy = fy; r.end = any.end; c0[m] = r; results.push(r); }
     });
     if (prior) METRICS.forEach(function (m) {
@@ -204,7 +216,7 @@
       if (m === "operating_income") { var om = at(margins.operating, prior), rv = at(tracks.revenue, prior); if (om && rv) row = { fy: om.fy, end: om.end, v: om.v * rv.v }; }
       if (!row || !c0[m]) return;
       var sh = at(tracks.shares, prior);
-      var r = compare(m, row.v, pkg.years[prior], { template: template, shares: sh && sh.v, continuing: m === "eps_diluted" && c0.net_income && c0.net_income.reading === "CONTINUING" });
+      var r = compare(m, row.v, pkg.years[prior], { template: template, shares: sh && sh.v, continuingRule: rule, continuing: isCont(m) });
       if (!r) return;
       r.fy = row.fy; r.end = row.end; r.prior = true;
       /* Vorjahr: stimmt das juengste Jahr, ist eine Abweichung die im Folgebericht angepasste Vorjahresspalte (Verkauf eines

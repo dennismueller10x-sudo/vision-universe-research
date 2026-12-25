@@ -134,7 +134,7 @@ function projection({ fyEnds = ['2021-12-31', '2022-12-31', '2023-12-31', '2024-
   const last = fyEnds.length - 1;
   return {
     schema: 'vu-europe-fundamentals-1', securityId: 'ref_TEST_DE_XETR', ticker: 'TEST.DE', name: 'Test AG',
-    source: { mapping: 'fiscal-fundamentals-1.2.0', projection: 'fundamental-projection-1.0.0' },
+    source: { mapping: 'fiscal-fundamentals-1.3.0', projection: 'fundamental-projection-1.0.0' },
     fetch: { reportingTemplate: template, currency: 'EUR' },
     fundamentals: {
       available: true, units: { revenue: 'EUR' },
