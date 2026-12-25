@@ -170,12 +170,14 @@
       '<div class="qv3-bands-x vu-xs vu-mu"><b>Rang 0 %</b><b>25</b><b>45</b><b>75</b><b>90</b></div><p class="vu-sm" style="margin:10px 0 0"><b>„Sehr stark“</b> heißt: besser als 90 % aller bewerteten US-Aktien, am selben Tag gezählt.</p></div>' +
       '<div style="margin-top:10px">' + U.help("Die Stufe ist ein Vergleich, kein Gütesiegel. Sie sagt, wo eine Aktie im Feld steht, nicht ob sie für sich gut ist.") + "</div>" +
       U.sect("Alles im Detail") + '<div class="vu-box qv3-liste">' + TOPICS.filter(function (t) { return t.id !== "grenzen"; }).map(function (t) { return '<a class="qv3-li" href="' + U.esc(X.routes.method(t.id)) + '"><span><b class="vu-sm">' + U.esc(t.title) + '</b><span class="vu-xs vu-mu">' + U.esc(t.text) + "</span></span>" + U.glyph("next", 16) + "</a>"; }).join("") + "</div>" +
-      U.sect("Was Quant bewusst nicht sagt", { href: X.routes.method("grenzen"), link: "Alle Grenzen" }) + '<div class="vu-grid">' + [["Keine Empfehlung", "Kein Kauf, kein Verkauf, kein Kursziel."], ["Fehlende Daten", "Unter 80 % Abdeckung entsteht kein Wert."], ["Junge Aktien", "Zu wenig Historie wird offen genannt."], ["Backtests", "Noch gesperrt, darum keine Trefferquoten."]].map(function (x) { return '<div class="vu-box">' + U.verdict("none", x[0]) + '<p class="vu-xs vu-mu" style="margin:8px 0 0">' + x[1] + "</p></div>"; }).join("") + "</div>" +
+      U.sect("Was Quant bewusst nicht sagt", { href: X.routes.method("grenzen"), link: "Alle Grenzen" }) + '<div class="vu-grid">' + [["Keine Empfehlung", "Kein Kauf, kein Verkauf, kein Kursziel."], ["Fehlende Daten", "Unter 80 % Abdeckung entsteht kein Wert."], ["Junge Aktien", "Zu wenig Historie wird offen genannt."], ["Backtests", "Forschung, nicht zertifiziert."]].map(function (x) { return '<div class="vu-box">' + U.verdict("none", x[0]) + '<p class="vu-xs vu-mu" style="margin:8px 0 0">' + x[1] + "</p></div>"; }).join("") + "</div>" +
       '<div class="vu-stack" style="margin-top:14px"><a class="vu-btn vu-btn--line vu-btn--block" href="/quant/data-inspector/">Meldedateninspektor ' + U.pro() + "</a></div>";
     var box = el("div", { class: "vu-ui qv3" }); box.innerHTML = h; main.append(box);
     if (ctx && ctx.api && ctx.api.getFactorEvidenceScreening) ctx.api.getFactorEvidenceScreening().then(function (r) {
       var w = r && r.factorWeights; if (!w) return;
-      box.querySelectorAll("[data-w]").forEach(function (n) { var v = w[n.getAttribute("data-w")]; if (typeof v === "number") n.textContent = Math.round(v * 100) + " %"; });
+      /* Der Erwartungstrend hat noch keine Daten: Anteile der übrigen auf 100 % gerechnet, wie in der Rangliste (page-ranking.js). */
+      var sum = Object.keys(w).reduce(function (a, k) { return k !== "revisions" && w[k] > 0 ? a + w[k] : a; }, 0); if (!(sum > 0)) return;
+      box.querySelectorAll("[data-w]").forEach(function (n) { var k = n.getAttribute("data-w"), v = w[k]; if (typeof v === "number" && k !== "revisions") n.textContent = Math.round(v / sum * 100) + " %"; });
     }).catch(function () { /* ohne Artefakt bleibt der Anteil leer */ });
   }
   async function start(main, ctx) {
@@ -213,12 +215,12 @@
     main.append(X.more("Unsere Prinzipien", function () { return [el("div", { class: "q-principles qx-principles" }, [
       el("span", { class: "q-shield", "aria-hidden": "true" }, [X.icon("shield")]),
       el("div", {}, [el("b", { text: "Datenbasiert. Nachvollziehbar. Unabhängig." })].concat(
-        ["Belegte Daten mit Stichtag", "Gleiche Regeln für jede Aktie", "Lieber keine Aussage als eine falsche", "Keine gewichtete Gesamtnote, keine Prognose"].map(function (x) { return el("span", { text: x }); })))]),
+        ["Belegte Daten mit Stichtag", "Gleiche Regeln für jede Aktie", "Lieber keine Aussage als eine falsche", "Beschreibung, keine Prognose"].map(function (x) { return el("span", { text: x }); })))]),
       el("ol", { class: "q-rows q-principle-list" }, [
         ["Belegte Daten, mit Stichtag", "Geschäftszahlen aus Pflichtmeldungen, Kurse vom Marktdatenanbieter. Jede Zahl trägt ihren Stand. Eine Kennzahl zählt erst ab dem Tag, an dem sie öffentlich bekannt war."],
         ["Gleiche Regeln für jede Aktie", "Faktoren, Setups und Strategien folgen versionierten Regeln. Schwellen werden nicht an Ergebnissen optimiert und nicht für einzelne Titel angepasst."],
         ["Lieber keine Aussage als eine falsche", "Fehlt eine Kennzahl, wird sie nicht geschätzt. Reicht die Datenlage nicht, sagt Quant das – mit der Zahl, die fehlt."],
-        ["Keine gewichtete Gesamtnote, keine Prognose", "Eine einzelne verrechnete Zahl würde Zielkonflikte verbergen – etwa hohe Qualität bei hohem Preis. Quant zeigt die Eigenschaften einzeln und sagt nie, was passieren wird."]
+        ["Beschreibung, keine Prognose", "Der Quant Score fasst das Profil in einer Zahl zusammen. Daneben steht jede Eigenschaft einzeln, damit Zielkonflikte sichtbar bleiben – etwa hohe Qualität bei hohem Preis. Quant sagt nie, was passieren wird."]
       ].map(function (p, i) { return el("li", { class: "q-rowlink is-static" }, [el("span", { class: "q-num", text: "0" + (i + 1) }), el("span", {}, [el("strong", { text: p[0] }), el("small", { text: p[1] })])]); }))]; }));
     main.append(X.section("Wie ein Faktorwert zu lesen ist", "Jeder Faktor ist ein Wert von 0 bis 100, gebildet aus Rangplätzen im Vergleich zu anderen US-Aktien. Die Stufe sagt, wo dieser Wert unter allen bewerteten Aktien liegt.", [bandScale(),
       el("p", { class: "qx-small", text: "„Sehr stark“ heißt: höher als mindestens 90 % der bewerteten Aktien – gezählt am selben Stichtag, je Eigenschaft. Die Stufe ist damit eine relative Einordnung, kein absolutes Gütesiegel: Sie sagt, wie eine Aktie im Vergleich dasteht, nicht, ob sie für sich genommen gut ist." })],
@@ -227,7 +229,7 @@
       ["ban", "Keine Empfehlung", "Quant ordnet ein. Keine Kauf- oder Verkaufsempfehlungen, keine Wahrscheinlichkeiten für künftige Kurse. Setup-Marken sind gekennzeichnete Szenarien."],
       ["nodata", "Fehlende Daten", "Fehlt eine Kennzahl, fällt ihr Gewicht heraus. Unter 80 % Abdeckung entsteht kein Faktorwert."],
       ["clock", "Datenarme Aktien", "Junge oder selten gehandelte Titel haben oft zu wenig Historie – Quant nennt dann die fehlende Zahl."],
-      ["bars", "Backtesting", "Strategie-Backtests sind noch nicht freigegeben. Deshalb zeigt Quant keine Trefferquoten."]
+      ["bars", "Backtesting", "Historische Läufe sind Forschung und nicht zertifiziert. Sie sagen nichts über künftige Kurse."]
     ].map(function (x) { return el("div", {}, [el("span", { class: "q-icon", "aria-hidden": "true" }, [X.icon(x[0])]), el("b", { text: x[1] }), el("span", { text: x[2] })]); }))],
       { href: X.routes.method("grenzen"), label: "Alle Grenzen" }));
     main.append(X.more("Transparenz-Matrix: was offen liegt und was es nicht gibt", function () { return [el("div", { class: "q-matrix" }, [
@@ -235,7 +237,7 @@
         "Datenquellen und Stichtag jeder Zahl (Unternehmensmeldungen, Kursdatenanbieter; Quellen: /infos/#quellen)", "Kennzahlen, Gewichte und Rohwerte jedes Faktors", "Bedingungen jedes Setups und jeder Strategie",
         "Alle Vergleichsfälle im Rückblick – nie ein herausgegriffener", "Versionen jeder Regel"].map(function (x) { return el("li", { text: x }); }))]),
       el("div", { class: "is-no" }, [el("h3", { text: "Gibt es bewusst nicht – oder noch nicht" }), el("ul", {}, [
-        "Gewichtete Gesamtnote und „beste Aktien“-Listen", "Kursziele und Prognosen", "Trefferquoten (Backtesting noch nicht freigegeben)", "Sentiment- und News-Auswertung", "Erwartungstrend (keine zeitpunktgenaue Quelle)"].map(function (x) { return el("li", { text: x }); }))])])]; }));
+        "„Beste Aktien“-Listen", "Kursziele und Prognosen", "Zertifizierte Trefferquoten (Backtests sind Forschung)", "Sentiment- und News-Auswertung", "Erwartungstrend (keine zeitpunktgenaue Quelle)"].map(function (x) { return el("li", { text: x }); }))])])]; }));
     main.append(X.actions([X.btn("Methodik im Detail (technische Dokumentation)", "/quant/methodology/", "secondary"), X.btn("Dateninspektor", "/quant/data-inspector/", "secondary")]));
   }
 

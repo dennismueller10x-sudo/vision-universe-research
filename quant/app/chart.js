@@ -74,7 +74,7 @@
     try { var H = global.VUCore.ChartHistory, k = H.rangeKey; if (v) global.localStorage.setItem(k, v); else v = global.localStorage.getItem(k); } catch (e) { return null; }
     return RANGES.filter(function (r) { return r.label === v || r.label === String(v).toUpperCase(); })[0] || null;
   }
-  /* Anzeigewaehrung (Vorgabe EUR) ueber den Chartstandard und die FX-Schicht. Im Release
+  /* Anzeigewaehrung (Vorgabe USD) ueber den Chartstandard und die FX-Schicht. Im Release
      bringt EIN Paket beides (globalThis.VUFxPack, scripts/vu2/build-release.mjs), sonst
      laedt der Chartstandard die Schicht selbst. Ohne Schicht bleibt die Boersenwaehrung. */
   var displayReady = null;
@@ -567,7 +567,7 @@
         delete plot.dataset.range; delete plot.dataset.grain;
         note.textContent = ""; return;
       }
-      /* Anzeigewaehrung (Vorgabe EUR): jeder Punkt mit dem EZB-Kurs seines Tages; die
+      /* Anzeigewaehrung (Vorgabe USD): jeder Punkt mit dem EZB-Kurs seines Tages; die
          Veraenderung kommt aus DIESER Reihe, wie in Discover (detail.js, §41). */
       var zoomed = false;
       if (o.zoom) {
@@ -575,6 +575,8 @@
         if (st.zoom && st.zoom.range === r.id && st.zoom.i1 < pts.length) { pts = pts.slice(st.zoom.i0, st.zoom.i1 + 1); zoomed = true; } else st.zoom = null;
         syncZoom();
       }
+      /* Die Pille im Seitenkopf steht neben dem Kurs in Börsenwährung: ihre Veränderung kommt aus der nicht umgerechneten Reihe. */
+      var nat = pts, natDelta = nat[0][1] > 0 ? (nat[nat.length - 1][1] / nat[0][1] - 1) * 100 : null;
       if (st.std && !o.fixedCurrency) { var shown = st.std.displaySeries(pts, o.currency || "USD"); pts = shown.points; st.cur = shown.currency; }
       else st.cur = o.currency || "USD";
       var first = pts[0][1], last = pts[pts.length - 1][1];
@@ -584,7 +586,7 @@
          juengste Tagesschluss. */
       var weekly = src === st.long;
       head(last, delta, zoomed ? "im Ausschnitt" : r.word, dateDe(pts[0][0]) + " – " + dateDe(pts[pts.length - 1][0]));
-      reportRange(delta, pts[0][0]);
+      reportRange(natDelta, nat[0][0]);
       var svg = paint(pts, { range: r.id === "1Y" ? "1Y" : r.id, label: r.word, grain: weekly ? "weekly" : "daily" });
       if (!svg) { empty("Zeitraum nicht verfügbar", "Zu wenige Kurse im Zeitraum."); return; }
       svg.classList.add("qc-svg");
