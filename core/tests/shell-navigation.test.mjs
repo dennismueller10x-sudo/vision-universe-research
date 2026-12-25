@@ -740,21 +740,25 @@ test('Menue „Dein Universe“ nach Prototyp: vier Gruppen, zwei Kacheln nebene
   assert.match(st, /\.panel h2\{margin:16px 0 0;font-size:10\.5px;[^}]*font-weight:800;letter-spacing:\.12em;text-transform:uppercase;color:#a1a7af\}/);
 });
 
-test('Dunkel ist der Standard: eine Regel (themeWanted), einmalige Umstellung, Hell bleibt, „Wie Gerät“ folgt dem Geraet', () => {
+test('Hell ist der Standard (Owner 25.12.2026): eine Regel (themeWanted), einmalige Umstellung, Dunkel bleibt, „Wie Gerät“ folgt dem Geraet', () => {
   const store = init => { const m = new Map(Object.entries(init || {})); return { m, get: k => m.has(k) ? m.get(k) : null, set: (k, v) => { if (v === null) m.delete(k); else m.set(k, v); } }; };
-  const KEY = 'vu-discover-theme-v1', SYS = 'vu-theme-system-v1', DEF = 'vu-theme-default-v2';
-  // Erster Besuch: dunkel, auch auf einem hellen Geraet; gespeichert fuer die Inline-Skripte der naechsten Seiten
+  const KEY = 'vu-discover-theme-v1', SYS = 'vu-theme-system-v1', DEF = 'vu-theme-default-v3';
+  // Erster Besuch: hell, auch auf einem dunklen Geraet; gespeichert wird nichts (ein Eintrag belegt kuenftig eine Wahl)
   let s = store();
-  assert.equal(themeWanted(s, 'light', false), 'dark');
-  assert.equal(s.get(KEY), 'dark'); assert.equal(s.get(DEF), '1');
-  // Vor der Umstellung automatisch gespeichertes „light“ ist keine Wahl: einmal dunkel
-  s = store({ [KEY]: 'light' });
-  assert.equal(themeWanted(s, 'light', false), 'dark');
-  // Wer danach Hell waehlt, behaelt Hell
-  s.set(KEY, 'light');
   assert.equal(themeWanted(s, 'dark', false), 'light');
+  assert.equal(s.get(KEY), null); assert.equal(s.get(DEF), '1');
+  // Vor der Umstellung automatisch gespeichertes „dark“ (15.11. bis 25.12.2026) ist keine Wahl: einmal entfernt, hell
+  s = store({ [KEY]: 'dark', 'vu-theme-default-v2': '1' });
   assert.equal(themeWanted(s, 'dark', false), 'light');
-  // Dunkel gewaehlt bleibt dunkel
+  assert.equal(s.get(KEY), null);
+  // Wer danach Dunkel waehlt, behaelt Dunkel
+  s.set(KEY, 'dark');
+  assert.equal(themeWanted(s, 'light', false), 'dark');
+  assert.equal(themeWanted(s, 'light', false), 'dark');
+  // Hell gewaehlt bleibt hell
+  s = store({ [KEY]: 'light', [DEF]: '1' });
+  assert.equal(themeWanted(s, 'dark', false), 'light');
+  // Dunkel gewaehlt (nach der Umstellung) bleibt dunkel
   s = store({ [KEY]: 'dark', [DEF]: '1' });
   assert.equal(themeWanted(s, 'light', false), 'dark');
   // „Wie Gerät“: folgt dem Geraet und haelt den Schluessel fuer die Inline-Skripte aktuell; die Umstellung laesst es stehen
@@ -762,25 +766,28 @@ test('Dunkel ist der Standard: eine Regel (themeWanted), einmalige Umstellung, H
   assert.equal(themeWanted(s, 'light', false), 'light'); assert.equal(s.get(KEY), 'light');
   assert.equal(themeWanted(s, 'dark', false), 'dark'); assert.equal(s.get(KEY), 'dark');
   // Automatisierte Pruefungen setzen das Schema vor dem Laden selbst
-  s = store({ [KEY]: 'light' });
-  assert.equal(themeWanted(s, 'dark', true), 'light');
-  // Ohne Speicher: dunkel
-  assert.equal(themeWanted({ get: () => null, set() {} }, 'light', false), 'dark');
+  s = store({ [KEY]: 'dark' });
+  assert.equal(themeWanted(s, 'light', true), 'dark');
+  assert.equal(themeWanted(store({ [KEY]: 'light' }), 'dark', true), 'light');
+  // Ohne Speicher: hell
+  assert.equal(themeWanted({ get: () => null, set() {} }, 'dark', false), 'light');
   // Zentral, vor dem ersten Zeichnen: synchron am Anfang von <body>; die oeffentliche Startseite bleibt aussen vor
   assert.match(source, /if \(typeof window !== 'undefined' && themed\(\) && !publicPage\(\)\) \{\n    const want = themeWanted\(themeStore, deviceTheme\(\), !!navigator\.webdriver\);/);
   assert.match(source, /const publicPage = \(\) => \{ const p = location\.pathname; return p === '\/' \|\| p === '\/index\.html' \|\| p\.startsWith\('\/website2\/'\); \};/);
-  const inline = /<script>\(function\(\)\{var w="dark";try\{var v=localStorage\.getItem\("vu-discover-theme-v1"\);if\(v==="dark"\|\|v==="light"\)w=v;\}catch\(e\)\{\}/;
-  const other = /var w="dark";try\{if\(localStorage\.getItem\("vu-discover-theme-v1"\)==="light"\)w="light";\}/;
+  const inline = /<script>\(function\(\)\{var w="light";try\{var v=localStorage\.getItem\("vu-discover-theme-v1"\);if\(v==="dark"\|\|v==="light"\)w=v;\}catch\(e\)\{\}/;
+  const other = /var w="light";try\{if\(localStorage\.getItem\("vu-discover-theme-v1"\)==="dark"\)w="dark";\}/;
   for (const page of ['willkommen', 'discover', 'quant', 'fundamental', 'technical', 'elliott', 'hedgefonds', 'supertrader', 'screener', 'insights', 'mein-dashboard', 'konto', 'konto/einstellungen', 'konto/watchlist', 'ask', 'portfolios', 'vorsorge']) {
     const html = readFileSync(join(root, page, 'index.html'), 'utf8');
-    assert.ok(inline.test(html) || other.test(html), page + ': Inline-Skript startet dunkel (kein heller Blitz)');
+    assert.ok(inline.test(html) || other.test(html), page + ': Inline-Skript startet hell und liest eine gespeicherte Wahl (kein dunkler Blitz)');
+    assert.doesNotMatch(html, /var w="dark"/, page + ': kein dunkler Standard mehr');
     /* /ask/ (Atlas) traegt seit App-Konzept 2 (16.11.2026) den Rahmen wie jede Seite, ohne eigenen Kopf. */
     assert.match(html, /<body[^>]*>\s*(?:<a class="[^"]*skip[^"]*"[^>]*>[^<]*<\/a>\s*)?<vu-navigation[^>]*\btheme-switch\b[^>]*><\/vu-navigation>\s*(?:<script>[^<]*<\/script>)?\s*<script src="\/assets\/site-navigation\.js"><\/script>/, page + ': Rahmen synchron am Anfang von <body>');
   }
-  // Die oeffentliche Startseite ist nicht angefasst: sie startet hell
+  // Die oeffentliche Startseite startet ebenfalls hell und folgt dem Geraet nicht mehr
   assert.match(readFileSync(join(root, 'index.html'), 'utf8'), /var w="light"/);
-  for (const gen of ['scripts/supertrader/build.mjs', 'products/insights/build.mjs', 'scripts/quant/build-methodology-index.mjs']) assert.match(readFileSync(join(root, gen), 'utf8'), /var w="dark";try\{var v=localStorage\.getItem\("vu-discover-theme-v1"\)/, gen);
-  assert.match(readFileSync(join(root, 'discover/engines/theme.js'), 'utf8'), /return v === "light" \? "light" : "dark";/);
+  assert.doesNotMatch(readFileSync(join(root, 'index.html'), 'utf8'), /prefers-color-scheme/);
+  for (const gen of ['scripts/supertrader/build.mjs', 'products/insights/build.mjs', 'scripts/quant/build-methodology-index.mjs']) assert.match(readFileSync(join(root, gen), 'utf8'), /var w="light";try\{var v=localStorage\.getItem\("vu-discover-theme-v1"\);if\(v==="dark"\|\|v==="light"\)w=v;\}/, gen);
+  assert.match(readFileSync(join(root, 'discover/engines/theme.js'), 'utf8'), /return v === "dark" \? "dark" : "light";/);
   assert.match(readFileSync(join(root, 'konto/konto.js'), 'utf8'), /window\.VUTheme\.set\(t\)/, '„Wie Gerät“ merkt sich der Rahmen');
 });
 

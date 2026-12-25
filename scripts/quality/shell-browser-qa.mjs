@@ -267,7 +267,7 @@ for (const [vpName, width, height] of VIEWPORTS) {
       if (k.cut || k.toolsOver > 1 || (k.profile && k.profile.r > k.vw) || (k.world && k.world.x < 0)) fail(where, 'Kopf läuft über oder Name abgeschnitten: ' + JSON.stringify(k));
       checks.push({ where, kopf: k, pass: !findings.some((f) => f.where === where) });
     } catch (e) { fail(where, 'Abbruch: ' + e.message.split('\n')[0]); }
-    // Die Wahl des Schemas gilt im ganzen Kontext: danach wieder ohne gespeicherte Wahl (Standard dunkel) fuer die folgenden Pruefungen.
+    // Die Wahl des Schemas gilt im ganzen Kontext: danach wieder ohne gespeicherte Wahl (Standard hell) fuer die folgenden Pruefungen.
     await page.evaluate(() => { try { localStorage.removeItem('vu-discover-theme-v1'); } catch {} }).catch(() => {});
   }
   // KI-Knopf: /ask/?fokus=1 setzt den Fokus auf die Eingabe.
@@ -313,7 +313,7 @@ for (const [vpName, width, height] of VIEWPORTS) {
     } catch (e) { fail(where, 'Abbruch: ' + e.message.split('\n')[0]); }
   }
   // Vision Universe KI (/ask/, frueher Atlas) nach App-Konzept 2 (Owner 16.11.2026; Vorlage Fenster „suche“ des Prototyps): Rahmen wie jede Seite (Kopf des
-  // Rahmens, kein eigener Kopf), dunkel als Standard (theme-color #08080a), genau eine h1, Eingabe mit mindestens 16 px Schrift
+  // Rahmens, kein eigener Kopf), hell als Standard (Owner 25.12.2026; theme-color #ffffff), genau eine h1, Eingabe mit mindestens 16 px Schrift
   // (kein Zoom beim Antippen), jede Tippfläche im Inhalt mindestens 44 px, „Daten & Hinweise“ öffnet das Fenster des Rahmens.
   {
     const where = `atlas /ask/ @${vpName}`;
@@ -331,7 +331,7 @@ for (const [vpName, width, height] of VIEWPORTS) {
           overflow: document.documentElement.scrollWidth - innerWidth };
       });
       if (a.h1 !== 1) fail(where, 'genau eine h1 erwartet, gefunden ' + a.h1);
-      if (a.theme !== '#08080a') fail(where, 'theme-color nicht dunkel: ' + a.theme);
+      if (a.theme !== '#ffffff') fail(where, 'theme-color nicht hell: ' + a.theme);
       if (a.own || !a.head) fail(where, 'Die KI-Seite trägt nicht den Kopf des Rahmens');
       if (!a.bar || a.font < 16) fail(where, 'Eingabe fehlt oder Schrift unter 16 px: ' + a.font);
       if (a.can !== 3 || a.often !== 3) fail(where, 'Start unvollständig („Was die KI kann“ ' + a.can + ', „Oft gefragt“ ' + a.often + ')');

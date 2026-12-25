@@ -173,7 +173,7 @@
     sri: ["Risikoklasse 1 bis 7", "Die Anbieter müssen jeden ETF auf einer Skala von 1 (schwankt kaum) bis 7 (schwankt sehr stark) einordnen. Aktien-ETFs liegen meist bei 4 oder 5. Fürs Altersvorsorgedepot sind nach heutigem Gesetzesstand Klassen bis 5 zugelassen."],
     repl: ["Physisch oder Swap", "Physisch: Der ETF kauft die Aktien wirklich. Swap (synthetisch): Er hält andere Wertpapiere und tauscht deren Ertrag mit einer Bank gegen den Ertrag des Index. Beides ist reguliert, die Wertentwicklung liegt meist sehr nah beieinander."],
     vol: ["Fondsgröße", "Wie viel Geld insgesamt in diesem ETF steckt. Große ETFs werden selten geschlossen und sind meist günstig zu handeln."],
-    avd: ["Altersvorsorgedepot", "Ab 2027 legt der Staat für Sparer etwas dazu, wenn sie in ein Altersvorsorgedepot einzahlen. Zugelassen sind nach heutigem Gesetzentwurf Fonds mit Basisinformationsblatt und Risikoklasse bis 5."],
+    avd: ["Altersvorsorgedepot", "Ab 2027 legt der Staat für Sparer etwas dazu, wenn sie in ein Altersvorsorgedepot einzahlen. Zugelassen sind nach heutigem Gesetzesstand Fonds mit Basisinformationsblatt und Risikoklasse bis 5."],
     varianten: ["Varianten eines ETFs", "Viele ETFs gibt es in mehreren Varianten: thesaurierend oder ausschüttend, in Dollar oder Euro. Sie stecken im selben Fonds und kaufen dieselben Aktien. Wir zeigen sie deshalb zusammen."]
   };
   function gl(key, txt) { return '<button type="button" class="ew-q" data-gl="' + key + '" aria-label="' + esc((GLOSSAR[key] || [""])[0]) + ' erklärt">' + (txt ? esc(txt) + " " : "") + '<i>?</i></button>'; }

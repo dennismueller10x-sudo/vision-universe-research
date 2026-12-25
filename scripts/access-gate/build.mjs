@@ -65,15 +65,15 @@ export const VIEW_TRANSITION_OPT_IN = '@media (prefers-reduced-motion:no-prefere
 // Seitenwechsel ohne Umweg und ohne Blitz (Owner 24.12.2026, Ladezeit und Hell/Dunkel):
 // 1. EARLY_OPEN laeuft synchron im <head>, bevor etwas gezeichnet ist. Liegt eine nicht abgelaufene Freigabe im Speicher
 //    (geprueft wird sie weiter in access.js), bekommt <html> die Klasse vu-open: die Maske bleibt unsichtbar und der
-//    Hintergrund traegt das gewaehlte Farbschema der App (Schluessel vu-discover-theme-v1; Standard dunkel, oeffentliche
-//    Startseite wie ihr eigenes Kopf-Skript). Vorher blitzte bei jedem Seitenwechsel kurz die dunkle Passwortmaske auf,
+//    Hintergrund traegt das gewaehlte Farbschema der App (Schluessel vu-discover-theme-v1; Standard hell auf jeder Seite, Owner 25.12.2026,
+//    unabhaengig vom Geraeteschema). Vorher blitzte bei jedem Seitenwechsel kurz die dunkle Passwortmaske auf,
 //    auch fuer Nutzer mit hellem Schema. Ohne Freigabe aendert sich nichts: die Maske erscheint wie bisher.
 // 2. contentPreload nennt dem Kopf-Skript die Adresse des Originaldokuments (<meta name="vu-content">). Nur mit einer
 //    Freigabe im Speicher setzt EARLY_OPEN daraus ein Preload: der Browser holt das Dokument parallel zu access.js statt
 //    erst nach dessen Pruefung (ein Roundtrip weniger je Seitenwechsel). Ohne Freigabe wird weiterhin nichts von der App
 //    angefragt (scripts/access-gate/browser-qa.mjs); ausgefuehrt wird das Dokument weiter erst nach der Freigabe.
-export const EARLY_OPEN = `<script>(function(){try{var d=document.documentElement,s=JSON.parse(localStorage.getItem(${JSON.stringify(STORAGE_KEY)})||"null");if(!s||!(s.expiresAt>Date.now()))return;var t=localStorage.getItem("vu-discover-theme-v1"),p=location.pathname;if(t!=="light"&&t!=="dark")t=(p==="/"||p==="/index.html")&&!matchMedia("(prefers-color-scheme: dark)").matches?"light":"dark";d.className="vu-open";d.setAttribute("data-theme",t);var m=document.querySelector("meta[name=vu-content]");if(m){var l=document.createElement("link");l.rel="preload";l.as="fetch";l.crossOrigin="anonymous";l.href=m.content;document.head.appendChild(l);}}catch(e){}})();</script>`;
-export const EARLY_OPEN_STYLE = 'html.vu-open{color-scheme:dark}html.vu-open body{background:#000}html.vu-open[data-theme=light]{color-scheme:light}html.vu-open[data-theme=light] body{background:#fff}html.vu-open main{visibility:hidden}';
+export const EARLY_OPEN = `<script>(function(){try{var d=document.documentElement,s=JSON.parse(localStorage.getItem(${JSON.stringify(STORAGE_KEY)})||"null");if(!s||!(s.expiresAt>Date.now()))return;var t=localStorage.getItem("vu-discover-theme-v1");if(t!=="dark")t="light";d.className="vu-open";d.setAttribute("data-theme",t);var m=document.querySelector("meta[name=vu-content]");if(m){var l=document.createElement("link");l.rel="preload";l.as="fetch";l.crossOrigin="anonymous";l.href=m.content;document.head.appendChild(l);}}catch(e){}})();</script>`;
+export const EARLY_OPEN_STYLE = 'html.vu-open{color-scheme:light}html.vu-open body{background:#fff}html.vu-open[data-theme=dark]{color-scheme:dark}html.vu-open[data-theme=dark] body{background:#000}html.vu-open main{visibility:hidden}';
 export const contentPreload = content => content ? `<meta name="vu-content" content="${escape(content)}">` : '';
 
 // Reuses the minimal Vision Universe password-mask design from the retired Worker.
