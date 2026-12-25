@@ -1,0 +1,72 @@
+{
+ "schema": "vu-reel-content-1",
+ "ticker": "IDR.MC",
+ "securityId": "ref_IDR_MC_XMAD",
+ "stand": "2026-12-25",
+ "datenstand": "2026-09-30",
+ "hook": "Auf Indras Auftragsliste stehen *22 Milliarden* Euro.",
+ "satz": "Spanischer Technikkonzern: baut Systeme für Verteidigung, Radar und Flugsicherung, betreibt Satelliten und liefert IT für Firmen und Behörden.",
+ "karte": "Radar, Verteidigung und IT",
+ "bausteine": [
+  {"icon": "shield", "name": "Verteidigung"},
+  {"icon": "plane", "name": "Flugsicherung"},
+  {"icon": "code", "name": "IT-Dienste"}
+ ],
+ "segmente": {
+  "gj": 2025,
+  "einheit": "Mrd. €",
+  "items": [
+   {"name": "Minsait", "icon": "code", "umsatz": 3.129, "gewinn": 0.208, "text": "IT-Dienste für Behörden, Banken, Industrie und mehr: 3,13 Mrd. € Umsatz 2025, 0,21 Mrd. € EBIT."},
+   {"name": "Verteidigung", "icon": "shield", "umsatz": 1.407, "gewinn": 0.232, "text": "Verteidigungssysteme, Fahrzeuge, Radar und Raumfahrt: 1,41 Mrd. € Umsatz, 0,23 Mrd. € EBIT."},
+   {"name": "Flugsicherung", "icon": "plane", "umsatz": 0.523, "gewinn": 0.054, "text": "Systeme, Radare und Funk für die Luftraumkontrolle: 0,52 Mrd. € Umsatz, 0,05 Mrd. € EBIT."},
+   {"name": "Verkehrstechnik", "icon": "car", "umsatz": 0.398, "gewinn": 0.024, "text": "Ticketsysteme, Maut und Bahntechnik: 0,40 Mrd. € Umsatz, 0,02 Mrd. € EBIT."}
+  ]
+ },
+ "geschaeft": {
+  "schritte": [
+   {"icon": "building", "titel": "Wer zahlt", "text": "Verteidigungsministerium, Flugsicherungen, Verkehrsbetriebe, Behörden und Firmen."},
+   {"icon": "gear", "titel": "Wofür", "text": "Radare, Fahrzeuge, Satellitendienste, Verkehrstechnik und IT-Projekte."},
+   {"icon": "cal", "titel": "Wie das Geld fließt", "text": "Aufträge laufen über Jahre; bei Spaniens Rüstungsprogrammen fließen Anzahlungen vorab."}
+  ],
+  "beleg": [1]
+ },
+ "burggraben": {
+  "fall": "nische",
+  "arten": [],
+  "satz": "Verteidigung, Radar und Flugsicherung sind Spezialtechnik mit Programmen über Jahre; in den USA sind über 185 Indra-Radare beauftragt, der Auftragsbestand ist 22 Mrd. €.",
+  "beleg": [1, 2]
+ },
+ "zuletzt": [
+  {"datum": "2026-12-17", "art": "verkauf", "text": "Verkauf der Beratungssparte Minsait Business Consulting an Waterland ist abgeschlossen, mit rund 1.700 Beschäftigten.", "beleg": [3]},
+  {"datum": "2026-11-25", "art": "sonstiges", "text": "Neuer Plan Forward2030: Indra will bis 2030 mehr als 12 Mrd. € Umsatz erreichen.", "beleg": [2]},
+  {"datum": "2026-10-29", "art": "ergebnis", "text": "Neun Monate 2026: Umsatz plus 29 % auf 4,6 Mrd. €, Gewinn 355 Mio. €.", "beleg": [1]}
+ ],
+ "schaetzfrage": {
+  "frage": "Wie viel Prozent von Indras Umsatz kamen 2025 aus Spanien?",
+  "antwort": 53,
+  "einheit": "%",
+  "text": "2,9 von 5,5 Mrd. € Umsatz kamen 2025 aus Spanien."
+ },
+ "staerken": [
+  {"icon": "cal", "titel": "Volle Auftragsbücher", "kurz": "22,2 Mrd. € Auftragsbestand.", "text": "Ende September 2026 lag der Auftragsbestand bei 22,2 Mrd. €, ein Jahr zuvor waren es 9,5 Mrd. €."},
+  {"icon": "shield", "titel": "Verteidigung wächst stark", "kurz": "Umsatz bis September verdoppelt.", "text": "In den ersten neun Monaten 2026 stieg der Umsatz der Verteidigungssparte um 100 % auf 1,4 Mrd. €."},
+  {"icon": "plane", "titel": "Flugsicherung weltweit", "kurz": "Rund 88 % Umsatz aus dem Ausland.", "text": "Laut Indra kommen rund 88 % des Flugsicherungs-Umsatzes aus dem Ausland; in den USA sind mehr als 185 Radare beauftragt."}
+ ],
+ "risiken": [
+  {"icon": "pct", "titel": "Marge in Verteidigung sinkt", "kurz": "EBIT-Marge 16,1 statt 18,7 %.", "text": "In den ersten neun Monaten 2026 sank die EBIT-Marge der Verteidigungssparte von 18,7 auf 16,1 %."},
+  {"icon": "pin", "titel": "Spanien wiegt schwer", "kurz": "58 % des Umsatzes aus Spanien.", "text": "Von Januar bis September 2026 kamen 58 % des Umsatzes aus Spanien; in Europa außerhalb Spaniens sank er um 10 %."},
+  {"icon": "antenna", "titel": "Satelliten können ausfallen", "kurz": "SpainSat NG II ging verloren.", "text": "Anfang 2026 beschädigte ein Teilchen den Satelliten SpainSat NG II so, dass er seine Aufgabe nicht erfüllen kann; ein Ersatz wurde angefragt."}
+ ],
+ "quiz": {
+  "frage": "Welche Sparte brachte Indra 2025 den meisten Umsatz?",
+  "optionen": ["Verteidigung", "IT-Dienste (Minsait)", "Flugsicherung"],
+  "richtig": 1,
+  "text": "Minsait setzte 3,13 Mrd. € um, die Verteidigung 1,41 Mrd. € und die Flugsicherung 0,52 Mrd. €."
+ },
+ "belege": [
+  {"titel": "Indra Group: Results in fiscal year 2025 (Pressemitteilung)", "url": "https://www.indragroup.com/cms-content/2026/02/260225-PR-Indra-Group-Results-2025-1.pdf", "abgerufen": "2026-12-25"},
+  {"titel": "Indra Group: Results for the first nine months of 2026", "url": "https://www.indragroup.com/cms-content/2026/10/261029-PR-Indra-Group-3Q2026-Indra-Group-Results.pdf", "abgerufen": "2026-12-25"},
+  {"titel": "Indra Group: Strategieplan Forward2030 (Investor Day, 25.11.2026)", "url": "https://www.indragroup.com/en/news/indra-group-takes-a-leap-into-the-future-and-doubles-in-size-as-a-global-leader-of-dual-use-technologies-for-critical-industries-by-connecting-its-capabilities-and-enhancing-them-with-indramind", "abgerufen": "2026-12-25"},
+  {"titel": "Indra Group: Sale of MBC to Waterland completed (17.12.2026)", "url": "https://www.indragroup.com/en/news/indra-group-completes-the-sale-of-mbc-to-waterland-private-equity-and-moves-forward-with-the-execution-of-its-forward2030-strategic-plan", "abgerufen": "2026-12-25"}
+ ]
+}

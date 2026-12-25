@@ -1,0 +1,72 @@
+{
+ "schema": "vu-reel-content-1",
+ "ticker": "BKT.MC",
+ "securityId": "ref_BKT_MC_XMAD",
+ "stand": "2026-12-25",
+ "datenstand": "2026-09-30",
+ "hook": "In Irland wuchs Bankinters Hypothekenbestand 2025 um *27 %*.",
+ "satz": "Spanische Bank mit Geschäft in Spanien, Portugal und Irland: Konten, Hypotheken, Konsumkredite, Firmenkredite und Geldanlage.",
+ "karte": "Bank in drei Ländern",
+ "bausteine": [
+  {"icon": "home", "name": "Hypotheken"},
+  {"icon": "factory", "name": "Firmenkredite"},
+  {"icon": "wallet", "name": "Geldanlage"}
+ ],
+ "segmente": {
+  "gj": 2025,
+  "einheit": "Mrd. €",
+  "ohneSummenabgleich": "Bei der Bank zählt der Bruttoertrag (Zinsen und Provisionen) statt eines Umsatzes; unsere Datenquelle rechnet anders.",
+  "items": [
+   {"name": "Spanien", "icon": "pin", "umsatz": 2.563, "gewinn": 1.283, "text": "Heimatmarkt: 2,56 Mrd. € Bruttoertrag 2025 und 1.283 Mio. € Gewinn vor Steuern."},
+   {"name": "Portugal", "icon": "globe", "umsatz": 0.367, "gewinn": 0.21, "text": "Zweitgrößter Markt: 367 Mio. € Bruttoertrag und 210 Mio. € Gewinn vor Steuern."},
+   {"name": "Irland", "icon": "home", "umsatz": 0.118, "gewinn": 0.046, "text": "Hypotheken und Konsumkredite: 118 Mio. € Bruttoertrag, 46 Mio. € Gewinn vor Steuern."}
+  ]
+ },
+ "geschaeft": {
+  "schritte": [
+   {"icon": "users", "titel": "Wer zahlt", "text": "Privatkunden, vermögende Kunden und Unternehmen in Spanien, Portugal und Irland."},
+   {"icon": "wallet", "titel": "Wofür", "text": "Kredite und Hypotheken, Konten, Zahlungen, Fonds, Vermögensverwaltung und Versicherungen."},
+   {"icon": "pct", "titel": "Wie das Geld fließt", "text": "Vor allem Zinsen (2025: 2,24 von 3,05 Mrd. € Bruttoertrag), dazu Provisionen."}
+  ],
+  "beleg": [0, 1]
+ },
+ "burggraben": {
+  "fall": "nische",
+  "arten": ["kosten"],
+  "satz": "Bankinter arbeitet mit schlanken Kosten: Die Kostenquote lag 2024 bei 36,3 %, 2025 bei 36,1 % und in den ersten neun Monaten 2026 bei 34,8 %.",
+  "beleg": [2]
+ },
+ "zuletzt": [
+  {"datum": "2026-11-25", "art": "sonstiges", "text": "Bankinter beschließt die zweite Abschlagsdividende für 2026: rund 0,34 € brutto je Aktie.", "beleg": [4]},
+  {"datum": "2026-10-22", "art": "ergebnis", "text": "Neun Monate 2026: Gewinn plus 11 % auf 901 Mio. €, Bruttoertrag 2,4 Mrd. €.", "beleg": [3]}
+ ],
+ "schaetzfrage": {
+  "frage": "Wie viel Prozent von Bankinters Bruttoertrag kamen 2025 aus Portugal und Irland?",
+  "antwort": 16,
+  "einheit": "%",
+  "text": "Zusammen rund 16 %: 367 Mio. € aus Portugal und 118 Mio. € aus Irland von rund 3,05 Mrd. €."
+ },
+ "staerken": [
+  {"icon": "scale", "titel": "Schlanke Kosten", "kurz": "Kostenquote 34,8 % bis September 2026.", "text": "In den ersten neun Monaten 2026 gingen 34,8 % des Ertrags für Kosten drauf; die Kosten stiegen um 2,3 %, der Bruttoertrag um 6,5 %."},
+  {"icon": "shield", "titel": "Wenig faule Kredite", "kurz": "Ausfallquote 1,84 %.", "text": "Der Anteil notleidender Kredite sank zum 30.09.2026 auf 1,84 %, 21 Basispunkte weniger als ein Jahr zuvor."},
+  {"icon": "up", "titel": "Wachstum im Ausland", "kurz": "Irland und Portugal legen zu.", "text": "Bis September 2026 stieg der Bruttoertrag in Irland um 19 % und in Portugal um 12 %."}
+ ],
+ "risiken": [
+  {"icon": "pct", "titel": "Abhängig von den Zinsen", "kurz": "Zinsüberschuss 2025 leicht gesunken.", "text": "Der Großteil des Ertrags kommt aus Zinsen; wegen der Zinsentwicklung sank der Zinsüberschuss 2025 um 1,8 %."},
+  {"icon": "users", "titel": "Harter Wettbewerb", "kurz": "Der Kreditmarkt ist umkämpft.", "text": "Bankinter selbst beschreibt ein Umfeld mit sehr viel Wettbewerb, vor allem bei Krediten."},
+  {"icon": "pin", "titel": "Spanien wiegt schwer", "kurz": "Rund 84 % Ertrag aus Spanien.", "text": "2025 kamen 2,56 von 3,05 Mrd. € Bruttoertrag aus Spanien; entsprechend stark hängt die Bank an der spanischen Wirtschaft."}
+ ],
+ "quiz": {
+  "frage": "In welchem Land ist Bankinter neben Spanien und Portugal tätig?",
+  "optionen": ["Italien", "Irland", "Polen"],
+  "richtig": 1,
+  "text": "Irland: Dort liegt vor allem das Hypotheken- und Konsumkreditgeschäft."
+ },
+ "belege": [
+  {"titel": "Bankinter: Nota de prensa Ergebnisse 2025 (22.01.2026, CNMV)", "url": "https://www.cnmv.es/webservices/verdocumento/ver?t=%7b59d1cd53-3c0a-4db9-b171-7e7a1e480de2%7d", "abgerufen": "2026-12-25"},
+  {"titel": "Bankinter: Informe Anual 2025 (Kopie im Archiv der Universitat Autònoma de Barcelona)", "url": "https://ddd.uab.cat/pub/infanu/19289/iaBANKINTERa2025ispa.pdf", "abgerufen": "2026-12-25"},
+  {"titel": "Bankinter: Ergebnisbericht 3. Quartal 2026 (22.10.2026, CNMV)", "url": "https://www.cnmv.es/webservices/verdocumento/ver?t=%7b9e56bbf5-eede-403d-a943-3221713bc227%7d", "abgerufen": "2026-12-25"},
+  {"titel": "Bankinter: Nota de prensa 3. Quartal 2026 (22.10.2026, CNMV)", "url": "https://www.cnmv.es/webservices/verdocumento/ver?t=%7bf581071b-fff3-4e19-b7d2-a3c0274ef07e%7d", "abgerufen": "2026-12-25"},
+  {"titel": "Bankinter: Información privilegiada, 2. Abschlagsdividende 2026 (25.11.2026, CNMV)", "url": "https://www.cnmv.es/webservices/verdocumento/ver?t=%7b467f8e1e-9172-4866-ad5e-3061ada6b815%7d", "abgerufen": "2026-12-25"}
+ ]
+}
