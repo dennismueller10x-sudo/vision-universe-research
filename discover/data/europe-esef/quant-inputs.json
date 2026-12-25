@@ -81,17 +81,1458 @@
   }
  },
  "counts": {
-  "securities": 1,
-  "withYears": 1,
-  "targets": 90,
-  "need": 90,
+  "securities": 9,
+  "withYears": 9,
+  "targets": 102,
+  "need": 102,
   "downloads": 0,
   "reused": 4,
+  "fromOfficialFacts": 8,
   "discovered": 0,
   "errors": 0,
   "errorReasons": {}
  },
  "securities": [
+  {
+   "securityId": "ref_APM_DE_XETR",
+   "ticker": "APM.DE",
+   "name": "ad pepper media International N.V.",
+   "lei": "52990050T51W55KK4X45",
+   "currency": "EUR",
+   "conflict": null,
+   "years": [
+    {
+     "end": "2024-12-31",
+     "start": "2024-01-01",
+     "metrics": {
+      "revenue": 14450000,
+      "net_income": 2419000,
+      "operating_income": 637000,
+      "pretax_income": 2391000,
+      "income_tax_expense": 261000,
+      "gross_profit": 14069000,
+      "operating_cash_flow": 2341000,
+      "eps_diluted": 0.09,
+      "total_assets": 48370000,
+      "cash_and_equivalents": 24155000,
+      "stockholders_equity": 19709000,
+      "capital_expenditures": 289000,
+      "free_cash_flow": 2052000
+     },
+     "concepts": {
+      "revenue": "ifrs-full:RevenueFromContractsWithCustomers",
+      "net_income": "ifrs-full:ProfitLoss",
+      "operating_income": "ifrs-full:ProfitLossFromOperatingActivities",
+      "pretax_income": "ifrs-full:ProfitLossBeforeTax",
+      "income_tax_expense": "ifrs-full:IncomeTaxExpenseContinuingOperations",
+      "gross_profit": "ifrs-full:GrossProfit",
+      "operating_cash_flow": "ifrs-full:CashFlowsFromUsedInOperatingActivities",
+      "eps_diluted": "ifrs-full:DilutedEarningsLossPerShare",
+      "total_assets": "ifrs-full:Assets",
+      "cash_and_equivalents": "ifrs-full:CashAndCashEquivalents",
+      "stockholders_equity": "ifrs-full:EquityAttributableToOwnersOfParent",
+      "capital_expenditures": "ifrs-full:PurchaseOfPropertyPlantAndEquipmentIntangibleAssetsOtherThanGoodwillInvestmentPropertyAndOtherNoncurrentAssets",
+      "free_cash_flow": "derived:operating_cash_flow-capital_expenditures"
+     },
+     "sources": [
+      {
+       "sha256": "482772f92e9975d8d528922c6719f74234a89d634491683e9cd070f3e49a1937",
+       "fiscalYearEnd": "2025-12-31",
+       "knownFrom": "2026-04-30",
+       "metrics": [
+        "capital_expenditures",
+        "cash_and_equivalents",
+        "eps_diluted",
+        "free_cash_flow",
+        "gross_profit",
+        "income_tax_expense",
+        "net_income",
+        "operating_cash_flow",
+        "operating_income",
+        "pretax_income",
+        "revenue",
+        "stockholders_equity",
+        "total_assets"
+       ]
+      }
+     ]
+    },
+    {
+     "end": "2025-12-31",
+     "start": "2025-01-01",
+     "metrics": {
+      "revenue": 50187000,
+      "net_income": 4414000,
+      "operating_income": 1821000,
+      "pretax_income": 2219000,
+      "income_tax_expense": 612000,
+      "gross_profit": 29638000,
+      "operating_cash_flow": 3346000,
+      "eps_diluted": 0.13,
+      "total_assets": 75295000,
+      "cash_and_equivalents": 27330000,
+      "stockholders_equity": 27715000,
+      "capital_expenditures": 1019000,
+      "free_cash_flow": 2327000
+     },
+     "concepts": {
+      "revenue": "ifrs-full:RevenueFromContractsWithCustomers",
+      "net_income": "ifrs-full:ProfitLoss",
+      "operating_income": "ifrs-full:ProfitLossFromOperatingActivities",
+      "pretax_income": "ifrs-full:ProfitLossBeforeTax",
+      "income_tax_expense": "ifrs-full:IncomeTaxExpenseContinuingOperations",
+      "gross_profit": "ifrs-full:GrossProfit",
+      "operating_cash_flow": "ifrs-full:CashFlowsFromUsedInOperatingActivities",
+      "eps_diluted": "ifrs-full:DilutedEarningsLossPerShare",
+      "total_assets": "ifrs-full:Assets",
+      "cash_and_equivalents": "ifrs-full:CashAndCashEquivalents",
+      "stockholders_equity": "ifrs-full:EquityAttributableToOwnersOfParent",
+      "capital_expenditures": "ifrs-full:PurchaseOfPropertyPlantAndEquipmentIntangibleAssetsOtherThanGoodwillInvestmentPropertyAndOtherNoncurrentAssets",
+      "free_cash_flow": "derived:operating_cash_flow-capital_expenditures"
+     },
+     "sources": [
+      {
+       "sha256": "482772f92e9975d8d528922c6719f74234a89d634491683e9cd070f3e49a1937",
+       "fiscalYearEnd": "2025-12-31",
+       "knownFrom": "2026-04-30",
+       "metrics": [
+        "capital_expenditures",
+        "cash_and_equivalents",
+        "eps_diluted",
+        "free_cash_flow",
+        "gross_profit",
+        "income_tax_expense",
+        "net_income",
+        "operating_cash_flow",
+        "operating_income",
+        "pretax_income",
+        "revenue",
+        "stockholders_equity",
+        "total_assets"
+       ]
+      }
+     ]
+    }
+   ],
+   "packages": [
+    {
+     "kind": "NL_AFM",
+     "url": "https://www.afm.nl/downloadregisterfile.aspx?type=financiele-verslaggeving&enc=W3+45r/EgSt+MtL1GWvLPE2Leqbp4xQg3ljkJhP4gElolUDJqF3I7FQeIjKtO175g4Ya2KHQjZ8euvIcHZsTslLKR9RpKISKvkIi/O+L4SizbfMZt2UTZXwo0vQAqXA3pMl2c9wGefET1WTUh9b7ZIeK4+NvxRO6bnmjdo2EHvf2HNfAYczk5PmX2+v81LlUzAnFCfeGl714GU3C9jIgHRZY9BDt9iTU9/JFeeNDMT2LAvU4TOx2VXzD+R1//UXOAvwHkHThHEvx1/9WHEfE5rqmJpOHn4BRJ0j+Qh4IOJSly6ic1AuBdTsZyCyKVEYN4YV3KramxsYWiILasaRvJL6oOfD2Zqj0AATsQGXIPrPmX/KpjHzWmbO8ssuZoPrhmajd88E4ZWraCFcQyQbwXvqKi/NlJJtZ4KCHIz8cC78JOMRrnlglDSM57fessI4W",
+     "page": "https://www.afm.nl/en/sector/registers/meldingenregisters/financiele-verslaggeving/details?id=A2510-03548",
+     "sha256": "482772f92e9975d8d528922c6719f74234a89d634491683e9cd070f3e49a1937",
+     "fiscalYearEnd": "2025-12-31",
+     "filed": "2026-04-30",
+     "result": {
+      "status": "PLAUSIBLE",
+      "currency": "EUR",
+      "years": {
+       "2024-12-31": {
+        "start": "2024-01-01",
+        "metrics": {
+         "revenue": {
+          "v": 14450000,
+          "concept": "ifrs-full:RevenueFromContractsWithCustomers"
+         },
+         "net_income": {
+          "v": 2419000,
+          "concept": "ifrs-full:ProfitLoss"
+         },
+         "operating_income": {
+          "v": 637000,
+          "concept": "ifrs-full:ProfitLossFromOperatingActivities"
+         },
+         "pretax_income": {
+          "v": 2391000,
+          "concept": "ifrs-full:ProfitLossBeforeTax"
+         },
+         "income_tax_expense": {
+          "v": 261000,
+          "concept": "ifrs-full:IncomeTaxExpenseContinuingOperations"
+         },
+         "gross_profit": {
+          "v": 14069000,
+          "concept": "ifrs-full:GrossProfit"
+         },
+         "operating_cash_flow": {
+          "v": 2341000,
+          "concept": "ifrs-full:CashFlowsFromUsedInOperatingActivities"
+         },
+         "eps_diluted": {
+          "v": 0.09,
+          "concept": "ifrs-full:DilutedEarningsLossPerShare"
+         },
+         "total_assets": {
+          "v": 48370000,
+          "concept": "ifrs-full:Assets"
+         },
+         "cash_and_equivalents": {
+          "v": 24155000,
+          "concept": "ifrs-full:CashAndCashEquivalents"
+         },
+         "stockholders_equity": {
+          "v": 19709000,
+          "concept": "ifrs-full:EquityAttributableToOwnersOfParent"
+         },
+         "capital_expenditures": {
+          "v": 289000,
+          "concept": "ifrs-full:PurchaseOfPropertyPlantAndEquipmentIntangibleAssetsOtherThanGoodwillInvestmentPropertyAndOtherNoncurrentAssets"
+         },
+         "free_cash_flow": {
+          "v": 2052000,
+          "concept": "derived:operating_cash_flow-capital_expenditures"
+         }
+        }
+       },
+       "2025-12-31": {
+        "start": "2025-01-01",
+        "metrics": {
+         "revenue": {
+          "v": 50187000,
+          "concept": "ifrs-full:RevenueFromContractsWithCustomers"
+         },
+         "net_income": {
+          "v": 4414000,
+          "concept": "ifrs-full:ProfitLoss"
+         },
+         "operating_income": {
+          "v": 1821000,
+          "concept": "ifrs-full:ProfitLossFromOperatingActivities"
+         },
+         "pretax_income": {
+          "v": 2219000,
+          "concept": "ifrs-full:ProfitLossBeforeTax"
+         },
+         "income_tax_expense": {
+          "v": 612000,
+          "concept": "ifrs-full:IncomeTaxExpenseContinuingOperations"
+         },
+         "gross_profit": {
+          "v": 29638000,
+          "concept": "ifrs-full:GrossProfit"
+         },
+         "operating_cash_flow": {
+          "v": 3346000,
+          "concept": "ifrs-full:CashFlowsFromUsedInOperatingActivities"
+         },
+         "eps_diluted": {
+          "v": 0.13,
+          "concept": "ifrs-full:DilutedEarningsLossPerShare"
+         },
+         "total_assets": {
+          "v": 75295000,
+          "concept": "ifrs-full:Assets"
+         },
+         "cash_and_equivalents": {
+          "v": 27330000,
+          "concept": "ifrs-full:CashAndCashEquivalents"
+         },
+         "stockholders_equity": {
+          "v": 27715000,
+          "concept": "ifrs-full:EquityAttributableToOwnersOfParent"
+         },
+         "capital_expenditures": {
+          "v": 1019000,
+          "concept": "ifrs-full:PurchaseOfPropertyPlantAndEquipmentIntangibleAssetsOtherThanGoodwillInvestmentPropertyAndOtherNoncurrentAssets"
+         },
+         "free_cash_flow": {
+          "v": 2327000,
+          "concept": "derived:operating_cash_flow-capital_expenditures"
+         }
+        }
+       }
+      },
+      "held": []
+     }
+    }
+   ],
+   "errors": []
+  },
+  {
+   "securityId": "ref_AV_L_XLON",
+   "ticker": "AV.L",
+   "name": "AVIVA PLC",
+   "lei": "YF0Y5B0IB8SM0ZFG9G81",
+   "currency": "GBP",
+   "conflict": null,
+   "years": [
+    {
+     "end": "2024-12-31",
+     "start": "2024-01-01",
+     "metrics": {
+      "net_income": 705000000,
+      "pretax_income": 1267000000,
+      "income_tax_expense": 562000000,
+      "operating_cash_flow": 8445000000,
+      "dividends_paid": 921000000,
+      "total_assets": 353883000000,
+      "cash_and_equivalents": 23481000000,
+      "stockholders_equity": 8305000000,
+      "capital_expenditures": 173000000,
+      "free_cash_flow": 8272000000,
+      "total_debt": 5612000000
+     },
+     "concepts": {
+      "net_income": "ifrs-full:ProfitLoss",
+      "pretax_income": "ifrs-full:ProfitLossBeforeTax",
+      "income_tax_expense": "ifrs-full:IncomeTaxExpenseContinuingOperations",
+      "operating_cash_flow": "ifrs-full:CashFlowsFromUsedInOperatingActivities",
+      "dividends_paid": "ifrs-full:DividendsPaidClassifiedAsFinancingActivities",
+      "total_assets": "ifrs-full:Assets",
+      "cash_and_equivalents": "ifrs-full:CashAndCashEquivalents",
+      "stockholders_equity": "ifrs-full:EquityAttributableToOwnersOfParent",
+      "capital_expenditures": "derived:PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities+PurchaseOfIntangibleAssetsClassifiedAsInvestingActivities",
+      "free_cash_flow": "derived:operating_cash_flow-capital_expenditures",
+      "total_debt": "ifrs-full:Borrowings"
+     },
+     "sources": [
+      {
+       "sha256": "a485353596d1eb63c988a326658ee675827f0a18fd2402b5a3e3b1bfa609da73",
+       "fiscalYearEnd": "2025-12-31",
+       "knownFrom": "2026-04-29",
+       "metrics": [
+        "capital_expenditures",
+        "cash_and_equivalents",
+        "dividends_paid",
+        "free_cash_flow",
+        "income_tax_expense",
+        "net_income",
+        "operating_cash_flow",
+        "pretax_income",
+        "stockholders_equity",
+        "total_assets",
+        "total_debt"
+       ]
+      }
+     ]
+    },
+    {
+     "end": "2025-12-31",
+     "start": "2025-01-01",
+     "metrics": {
+      "net_income": 1054000000,
+      "pretax_income": 1843000000,
+      "income_tax_expense": 789000000,
+      "operating_cash_flow": -2563000000,
+      "dividends_paid": 1034000000,
+      "total_assets": 395304000000,
+      "cash_and_equivalents": 18289000000,
+      "stockholders_equity": 10686000000,
+      "capital_expenditures": 191000000,
+      "free_cash_flow": -2754000000,
+      "total_debt": 5588000000
+     },
+     "concepts": {
+      "net_income": "ifrs-full:ProfitLoss",
+      "pretax_income": "ifrs-full:ProfitLossBeforeTax",
+      "income_tax_expense": "ifrs-full:IncomeTaxExpenseContinuingOperations",
+      "operating_cash_flow": "ifrs-full:CashFlowsFromUsedInOperatingActivities",
+      "dividends_paid": "ifrs-full:DividendsPaidClassifiedAsFinancingActivities",
+      "total_assets": "ifrs-full:Assets",
+      "cash_and_equivalents": "ifrs-full:CashAndCashEquivalents",
+      "stockholders_equity": "ifrs-full:EquityAttributableToOwnersOfParent",
+      "capital_expenditures": "derived:PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities+PurchaseOfIntangibleAssetsClassifiedAsInvestingActivities",
+      "free_cash_flow": "derived:operating_cash_flow-capital_expenditures",
+      "total_debt": "ifrs-full:Borrowings"
+     },
+     "sources": [
+      {
+       "sha256": "a485353596d1eb63c988a326658ee675827f0a18fd2402b5a3e3b1bfa609da73",
+       "fiscalYearEnd": "2025-12-31",
+       "knownFrom": "2026-04-29",
+       "metrics": [
+        "capital_expenditures",
+        "cash_and_equivalents",
+        "dividends_paid",
+        "free_cash_flow",
+        "income_tax_expense",
+        "net_income",
+        "operating_cash_flow",
+        "pretax_income",
+        "stockholders_equity",
+        "total_assets",
+        "total_debt"
+       ]
+      }
+     ]
+    }
+   ],
+   "packages": [
+    {
+     "kind": "GB_FCA_NSM",
+     "url": "https://data.fca.org.uk/artefacts/NSM/DirectUpload/NI-000143967/NI-000143967_YF0Y5B0IB8SM0ZFG9G81-2025-12-31.xbri",
+     "page": "https://data.fca.org.uk/#/nsm/nationalstoragemechanism",
+     "sha256": "a485353596d1eb63c988a326658ee675827f0a18fd2402b5a3e3b1bfa609da73",
+     "fiscalYearEnd": "2025-12-31",
+     "filed": "2026-04-29",
+     "result": {
+      "status": "PLAUSIBLE",
+      "currency": "GBP",
+      "years": {
+       "2024-12-31": {
+        "start": "2024-01-01",
+        "metrics": {
+         "net_income": {
+          "v": 705000000,
+          "concept": "ifrs-full:ProfitLoss"
+         },
+         "pretax_income": {
+          "v": 1267000000,
+          "concept": "ifrs-full:ProfitLossBeforeTax"
+         },
+         "income_tax_expense": {
+          "v": 562000000,
+          "concept": "ifrs-full:IncomeTaxExpenseContinuingOperations"
+         },
+         "operating_cash_flow": {
+          "v": 8445000000,
+          "concept": "ifrs-full:CashFlowsFromUsedInOperatingActivities"
+         },
+         "dividends_paid": {
+          "v": 921000000,
+          "concept": "ifrs-full:DividendsPaidClassifiedAsFinancingActivities"
+         },
+         "total_assets": {
+          "v": 353883000000,
+          "concept": "ifrs-full:Assets"
+         },
+         "cash_and_equivalents": {
+          "v": 23481000000,
+          "concept": "ifrs-full:CashAndCashEquivalents"
+         },
+         "stockholders_equity": {
+          "v": 8305000000,
+          "concept": "ifrs-full:EquityAttributableToOwnersOfParent"
+         },
+         "capital_expenditures": {
+          "v": 173000000,
+          "concept": "derived:PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities+PurchaseOfIntangibleAssetsClassifiedAsInvestingActivities"
+         },
+         "free_cash_flow": {
+          "v": 8272000000,
+          "concept": "derived:operating_cash_flow-capital_expenditures"
+         },
+         "total_debt": {
+          "v": 5612000000,
+          "concept": "ifrs-full:Borrowings"
+         }
+        }
+       },
+       "2025-12-31": {
+        "start": "2025-01-01",
+        "metrics": {
+         "net_income": {
+          "v": 1054000000,
+          "concept": "ifrs-full:ProfitLoss"
+         },
+         "pretax_income": {
+          "v": 1843000000,
+          "concept": "ifrs-full:ProfitLossBeforeTax"
+         },
+         "income_tax_expense": {
+          "v": 789000000,
+          "concept": "ifrs-full:IncomeTaxExpenseContinuingOperations"
+         },
+         "operating_cash_flow": {
+          "v": -2563000000,
+          "concept": "ifrs-full:CashFlowsFromUsedInOperatingActivities"
+         },
+         "dividends_paid": {
+          "v": 1034000000,
+          "concept": "ifrs-full:DividendsPaidClassifiedAsFinancingActivities"
+         },
+         "total_assets": {
+          "v": 395304000000,
+          "concept": "ifrs-full:Assets"
+         },
+         "cash_and_equivalents": {
+          "v": 18289000000,
+          "concept": "ifrs-full:CashAndCashEquivalents"
+         },
+         "stockholders_equity": {
+          "v": 10686000000,
+          "concept": "ifrs-full:EquityAttributableToOwnersOfParent"
+         },
+         "capital_expenditures": {
+          "v": 191000000,
+          "concept": "derived:PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities+PurchaseOfIntangibleAssetsClassifiedAsInvestingActivities"
+         },
+         "free_cash_flow": {
+          "v": -2754000000,
+          "concept": "derived:operating_cash_flow-capital_expenditures"
+         },
+         "total_debt": {
+          "v": 5588000000,
+          "concept": "ifrs-full:Borrowings"
+         }
+        }
+       }
+      },
+      "held": []
+     }
+    }
+   ],
+   "errors": []
+  },
+  {
+   "securityId": "ref_BP_L_XLON",
+   "ticker": "BP.L",
+   "name": "BP P.L.C.",
+   "lei": "213800LH1BZH3DI6G760",
+   "currency": "USD",
+   "conflict": null,
+   "years": [
+    {
+     "end": "2024-12-31",
+     "start": "2024-01-01",
+     "metrics": {
+      "revenue": 194629000000,
+      "net_income": 1229000000,
+      "operating_income": 11297000000,
+      "pretax_income": 6782000000,
+      "income_tax_expense": 5553000000,
+      "operating_cash_flow": 27297000000,
+      "dividends_paid": 5003000000,
+      "eps_diluted": 0.0232,
+      "total_assets": 282228000000,
+      "cash_and_equivalents": 39204000000,
+      "stockholders_equity": 59246000000,
+      "capital_expenditures": 15297000000,
+      "free_cash_flow": 12000000000,
+      "total_debt": 59547000000
+     },
+     "concepts": {
+      "revenue": "ifrs-full:Revenue",
+      "net_income": "ifrs-full:ProfitLoss",
+      "operating_income": "ifrs-full:ProfitLossFromOperatingActivities",
+      "pretax_income": "ifrs-full:ProfitLossBeforeTax",
+      "income_tax_expense": "ifrs-full:IncomeTaxExpenseContinuingOperations",
+      "operating_cash_flow": "ifrs-full:CashFlowsFromUsedInOperatingActivities",
+      "dividends_paid": "ifrs-full:DividendsPaidToEquityHoldersOfParentClassifiedAsFinancingActivities",
+      "eps_diluted": "ifrs-full:DilutedEarningsLossPerShare",
+      "total_assets": "ifrs-full:Assets",
+      "cash_and_equivalents": "ifrs-full:CashAndCashEquivalents",
+      "stockholders_equity": "ifrs-full:EquityAttributableToOwnersOfParent",
+      "capital_expenditures": "ifrs-full:PurchaseOfPropertyPlantAndEquipmentIntangibleAssetsOtherThanGoodwillInvestmentPropertyAndOtherNoncurrentAssets",
+      "free_cash_flow": "derived:operating_cash_flow-capital_expenditures",
+      "total_debt": "derived:LongtermBorrowings+ShorttermBorrowings"
+     },
+     "sources": [
+      {
+       "sha256": "2651704c969a64d9bc7b13f75492441676d69f3fbe695a9d4ffc4b3abc4602e5",
+       "fiscalYearEnd": "2025-12-31",
+       "knownFrom": "2026-03-06",
+       "metrics": [
+        "capital_expenditures",
+        "cash_and_equivalents",
+        "dividends_paid",
+        "eps_diluted",
+        "free_cash_flow",
+        "income_tax_expense",
+        "net_income",
+        "operating_cash_flow",
+        "operating_income",
+        "pretax_income",
+        "revenue",
+        "stockholders_equity",
+        "total_assets",
+        "total_debt"
+       ]
+      }
+     ]
+    },
+    {
+     "end": "2025-12-31",
+     "start": "2025-01-01",
+     "metrics": {
+      "revenue": 192549000000,
+      "net_income": 1295000000,
+      "operating_income": 12642000000,
+      "pretax_income": 7746000000,
+      "income_tax_expense": 6451000000,
+      "operating_cash_flow": 24493000000,
+      "dividends_paid": 5059000000,
+      "eps_diluted": 0.0034,
+      "total_assets": 278526000000,
+      "cash_and_equivalents": 36556000000,
+      "stockholders_equity": 53052000000,
+      "capital_expenditures": 13221000000,
+      "free_cash_flow": 11272000000,
+      "total_debt": 57958000000
+     },
+     "concepts": {
+      "revenue": "ifrs-full:Revenue",
+      "net_income": "ifrs-full:ProfitLoss",
+      "operating_income": "ifrs-full:ProfitLossFromOperatingActivities",
+      "pretax_income": "ifrs-full:ProfitLossBeforeTax",
+      "income_tax_expense": "ifrs-full:IncomeTaxExpenseContinuingOperations",
+      "operating_cash_flow": "ifrs-full:CashFlowsFromUsedInOperatingActivities",
+      "dividends_paid": "ifrs-full:DividendsPaidToEquityHoldersOfParentClassifiedAsFinancingActivities",
+      "eps_diluted": "ifrs-full:DilutedEarningsLossPerShare",
+      "total_assets": "ifrs-full:Assets",
+      "cash_and_equivalents": "ifrs-full:CashAndCashEquivalents",
+      "stockholders_equity": "ifrs-full:EquityAttributableToOwnersOfParent",
+      "capital_expenditures": "ifrs-full:PurchaseOfPropertyPlantAndEquipmentIntangibleAssetsOtherThanGoodwillInvestmentPropertyAndOtherNoncurrentAssets",
+      "free_cash_flow": "derived:operating_cash_flow-capital_expenditures",
+      "total_debt": "derived:LongtermBorrowings+ShorttermBorrowings"
+     },
+     "sources": [
+      {
+       "sha256": "2651704c969a64d9bc7b13f75492441676d69f3fbe695a9d4ffc4b3abc4602e5",
+       "fiscalYearEnd": "2025-12-31",
+       "knownFrom": "2026-03-06",
+       "metrics": [
+        "capital_expenditures",
+        "cash_and_equivalents",
+        "dividends_paid",
+        "eps_diluted",
+        "free_cash_flow",
+        "income_tax_expense",
+        "net_income",
+        "operating_cash_flow",
+        "operating_income",
+        "pretax_income",
+        "revenue",
+        "stockholders_equity",
+        "total_assets",
+        "total_debt"
+       ]
+      }
+     ]
+    }
+   ],
+   "packages": [
+    {
+     "kind": "GB_FCA_NSM",
+     "url": "https://data.fca.org.uk/artefacts/NSM/DirectUpload/NI-000140225/NI-000140225_213800LH1BZH3DI6G760-2025-12-31.xbri",
+     "page": "https://data.fca.org.uk/#/nsm/nationalstoragemechanism",
+     "sha256": "2651704c969a64d9bc7b13f75492441676d69f3fbe695a9d4ffc4b3abc4602e5",
+     "fiscalYearEnd": "2025-12-31",
+     "filed": "2026-03-06",
+     "result": {
+      "status": "PLAUSIBLE",
+      "currency": "USD",
+      "years": {
+       "2024-12-31": {
+        "start": "2024-01-01",
+        "metrics": {
+         "revenue": {
+          "v": 194629000000,
+          "concept": "ifrs-full:Revenue"
+         },
+         "net_income": {
+          "v": 1229000000,
+          "concept": "ifrs-full:ProfitLoss"
+         },
+         "operating_income": {
+          "v": 11297000000,
+          "concept": "ifrs-full:ProfitLossFromOperatingActivities"
+         },
+         "pretax_income": {
+          "v": 6782000000,
+          "concept": "ifrs-full:ProfitLossBeforeTax"
+         },
+         "income_tax_expense": {
+          "v": 5553000000,
+          "concept": "ifrs-full:IncomeTaxExpenseContinuingOperations"
+         },
+         "operating_cash_flow": {
+          "v": 27297000000,
+          "concept": "ifrs-full:CashFlowsFromUsedInOperatingActivities"
+         },
+         "dividends_paid": {
+          "v": 5003000000,
+          "concept": "ifrs-full:DividendsPaidToEquityHoldersOfParentClassifiedAsFinancingActivities"
+         },
+         "eps_diluted": {
+          "v": 0.0232,
+          "concept": "ifrs-full:DilutedEarningsLossPerShare"
+         },
+         "total_assets": {
+          "v": 282228000000,
+          "concept": "ifrs-full:Assets"
+         },
+         "cash_and_equivalents": {
+          "v": 39204000000,
+          "concept": "ifrs-full:CashAndCashEquivalents"
+         },
+         "stockholders_equity": {
+          "v": 59246000000,
+          "concept": "ifrs-full:EquityAttributableToOwnersOfParent"
+         },
+         "capital_expenditures": {
+          "v": 15297000000,
+          "concept": "ifrs-full:PurchaseOfPropertyPlantAndEquipmentIntangibleAssetsOtherThanGoodwillInvestmentPropertyAndOtherNoncurrentAssets"
+         },
+         "free_cash_flow": {
+          "v": 12000000000,
+          "concept": "derived:operating_cash_flow-capital_expenditures"
+         },
+         "total_debt": {
+          "v": 59547000000,
+          "concept": "derived:LongtermBorrowings+ShorttermBorrowings"
+         }
+        }
+       },
+       "2025-12-31": {
+        "start": "2025-01-01",
+        "metrics": {
+         "revenue": {
+          "v": 192549000000,
+          "concept": "ifrs-full:Revenue"
+         },
+         "net_income": {
+          "v": 1295000000,
+          "concept": "ifrs-full:ProfitLoss"
+         },
+         "operating_income": {
+          "v": 12642000000,
+          "concept": "ifrs-full:ProfitLossFromOperatingActivities"
+         },
+         "pretax_income": {
+          "v": 7746000000,
+          "concept": "ifrs-full:ProfitLossBeforeTax"
+         },
+         "income_tax_expense": {
+          "v": 6451000000,
+          "concept": "ifrs-full:IncomeTaxExpenseContinuingOperations"
+         },
+         "operating_cash_flow": {
+          "v": 24493000000,
+          "concept": "ifrs-full:CashFlowsFromUsedInOperatingActivities"
+         },
+         "dividends_paid": {
+          "v": 5059000000,
+          "concept": "ifrs-full:DividendsPaidToEquityHoldersOfParentClassifiedAsFinancingActivities"
+         },
+         "eps_diluted": {
+          "v": 0.0034,
+          "concept": "ifrs-full:DilutedEarningsLossPerShare"
+         },
+         "total_assets": {
+          "v": 278526000000,
+          "concept": "ifrs-full:Assets"
+         },
+         "cash_and_equivalents": {
+          "v": 36556000000,
+          "concept": "ifrs-full:CashAndCashEquivalents"
+         },
+         "stockholders_equity": {
+          "v": 53052000000,
+          "concept": "ifrs-full:EquityAttributableToOwnersOfParent"
+         },
+         "capital_expenditures": {
+          "v": 13221000000,
+          "concept": "ifrs-full:PurchaseOfPropertyPlantAndEquipmentIntangibleAssetsOtherThanGoodwillInvestmentPropertyAndOtherNoncurrentAssets"
+         },
+         "free_cash_flow": {
+          "v": 11272000000,
+          "concept": "derived:operating_cash_flow-capital_expenditures"
+         },
+         "total_debt": {
+          "v": 57958000000,
+          "concept": "derived:LongtermBorrowings+ShorttermBorrowings"
+         }
+        }
+       }
+      },
+      "held": []
+     }
+    }
+   ],
+   "errors": []
+  },
+  {
+   "securityId": "ref_EXO_AS_XAMS",
+   "ticker": "EXO.AS",
+   "name": "EXOR N.V.",
+   "lei": "5493002ENHZ6NYET7405",
+   "currency": "EUR",
+   "conflict": null,
+   "years": [
+    {
+     "end": "2024-12-31",
+     "start": "2024-01-01",
+     "metrics": {
+      "net_income": 14671000000,
+      "pretax_income": 14762000000,
+      "income_tax_expense": 91000000,
+      "operating_cash_flow": 47000000,
+      "dividends_paid": 99000000,
+      "eps_diluted": 67,
+      "total_assets": 42460000000,
+      "cash_and_equivalents": 169000000,
+      "stockholders_equity": 38212000000,
+      "total_debt": 4088000000
+     },
+     "concepts": {
+      "net_income": "ifrs-full:ProfitLoss",
+      "pretax_income": "ifrs-full:ProfitLossBeforeTax",
+      "income_tax_expense": "ifrs-full:IncomeTaxExpenseContinuingOperations",
+      "operating_cash_flow": "ifrs-full:CashFlowsFromUsedInOperatingActivities",
+      "dividends_paid": "ifrs-full:DividendsPaidClassifiedAsFinancingActivities",
+      "eps_diluted": "ifrs-full:DilutedEarningsLossPerShare",
+      "total_assets": "ifrs-full:Assets",
+      "cash_and_equivalents": "ifrs-full:CashAndCashEquivalents",
+      "stockholders_equity": "ifrs-full:Equity",
+      "total_debt": "ifrs-full:Borrowings"
+     },
+     "sources": [
+      {
+       "sha256": "7e4ed68eeade4a444d4d3be1128d7177414c7a74c69bf1d21ee5a98853fb4b38",
+       "fiscalYearEnd": "2025-12-31",
+       "knownFrom": "2026-03-24",
+       "metrics": [
+        "cash_and_equivalents",
+        "dividends_paid",
+        "eps_diluted",
+        "income_tax_expense",
+        "net_income",
+        "operating_cash_flow",
+        "pretax_income",
+        "stockholders_equity",
+        "total_assets",
+        "total_debt"
+       ]
+      }
+     ]
+    },
+    {
+     "end": "2025-12-31",
+     "start": "2025-01-01",
+     "metrics": {
+      "net_income": -3793000000,
+      "pretax_income": -3695000000,
+      "income_tax_expense": 98000000,
+      "operating_cash_flow": 2863000000,
+      "dividends_paid": 93000000,
+      "eps_diluted": -18.48,
+      "total_assets": 37130000000,
+      "cash_and_equivalents": 1408000000,
+      "stockholders_equity": 33241000000,
+      "total_debt": 3663000000
+     },
+     "concepts": {
+      "net_income": "ifrs-full:ProfitLoss",
+      "pretax_income": "ifrs-full:ProfitLossBeforeTax",
+      "income_tax_expense": "ifrs-full:IncomeTaxExpenseContinuingOperations",
+      "operating_cash_flow": "ifrs-full:CashFlowsFromUsedInOperatingActivities",
+      "dividends_paid": "ifrs-full:DividendsPaidClassifiedAsFinancingActivities",
+      "eps_diluted": "ifrs-full:DilutedEarningsLossPerShare",
+      "total_assets": "ifrs-full:Assets",
+      "cash_and_equivalents": "ifrs-full:CashAndCashEquivalents",
+      "stockholders_equity": "ifrs-full:Equity",
+      "total_debt": "ifrs-full:Borrowings"
+     },
+     "sources": [
+      {
+       "sha256": "7e4ed68eeade4a444d4d3be1128d7177414c7a74c69bf1d21ee5a98853fb4b38",
+       "fiscalYearEnd": "2025-12-31",
+       "knownFrom": "2026-03-24",
+       "metrics": [
+        "cash_and_equivalents",
+        "dividends_paid",
+        "eps_diluted",
+        "income_tax_expense",
+        "net_income",
+        "operating_cash_flow",
+        "pretax_income",
+        "stockholders_equity",
+        "total_assets",
+        "total_debt"
+       ]
+      }
+     ]
+    }
+   ],
+   "packages": [
+    {
+     "kind": "NL_AFM",
+     "url": "https://www.afm.nl/downloadregisterfile.aspx?type=financiele-verslaggeving&enc=W3+45r/EgSt+MtL1GWvLPE2Leqbp4xQg3ljkJhP4gElolUDJqF3I7FQeIjKtO175g4Ya2KHQjZ8euvIcHZsTslLKR9RpKISKvkIi/O+L4SizbfMZt2UTZXwo0vQAqXA3pMl2c9wGefET1WTUh9b7ZJrXsVJG31WSGPIrGj+SBgSJ7aj3+Ubz2PACrHIgSlx0zu+vgEAKSHzI3CojP5r69p0PU4kwoxeFYOSNFAsYU4jm/5SqkwOOxESDRhfiF5L+hcQRYatUocM17xiHaYwxrbrHtObJgdk/gMLWAt6WQcCogavmwSreoc4oa+rYgpOdnnYuz4BWYil/b53AE0XfoBC1nu18bMzvEz1eiWgdNFsfeoyPfnWA1yAoJEY8Dhbt",
+     "page": "https://www.afm.nl/en/sector/registers/meldingenregisters/financiele-verslaggeving/details?id=A2510-03601",
+     "sha256": "7e4ed68eeade4a444d4d3be1128d7177414c7a74c69bf1d21ee5a98853fb4b38",
+     "fiscalYearEnd": "2025-12-31",
+     "filed": "2026-03-24",
+     "result": {
+      "status": "PLAUSIBLE",
+      "currency": "EUR",
+      "years": {
+       "2024-12-31": {
+        "start": "2024-01-01",
+        "metrics": {
+         "net_income": {
+          "v": 14671000000,
+          "concept": "ifrs-full:ProfitLoss"
+         },
+         "pretax_income": {
+          "v": 14762000000,
+          "concept": "ifrs-full:ProfitLossBeforeTax"
+         },
+         "income_tax_expense": {
+          "v": 91000000,
+          "concept": "ifrs-full:IncomeTaxExpenseContinuingOperations"
+         },
+         "operating_cash_flow": {
+          "v": 47000000,
+          "concept": "ifrs-full:CashFlowsFromUsedInOperatingActivities"
+         },
+         "dividends_paid": {
+          "v": 99000000,
+          "concept": "ifrs-full:DividendsPaidClassifiedAsFinancingActivities"
+         },
+         "eps_diluted": {
+          "v": 67,
+          "concept": "ifrs-full:DilutedEarningsLossPerShare"
+         },
+         "total_assets": {
+          "v": 42460000000,
+          "concept": "ifrs-full:Assets"
+         },
+         "cash_and_equivalents": {
+          "v": 169000000,
+          "concept": "ifrs-full:CashAndCashEquivalents"
+         },
+         "stockholders_equity": {
+          "v": 38212000000,
+          "concept": "ifrs-full:Equity"
+         },
+         "total_debt": {
+          "v": 4088000000,
+          "concept": "ifrs-full:Borrowings"
+         }
+        }
+       },
+       "2025-12-31": {
+        "start": "2025-01-01",
+        "metrics": {
+         "net_income": {
+          "v": -3793000000,
+          "concept": "ifrs-full:ProfitLoss"
+         },
+         "pretax_income": {
+          "v": -3695000000,
+          "concept": "ifrs-full:ProfitLossBeforeTax"
+         },
+         "income_tax_expense": {
+          "v": 98000000,
+          "concept": "ifrs-full:IncomeTaxExpenseContinuingOperations"
+         },
+         "operating_cash_flow": {
+          "v": 2863000000,
+          "concept": "ifrs-full:CashFlowsFromUsedInOperatingActivities"
+         },
+         "dividends_paid": {
+          "v": 93000000,
+          "concept": "ifrs-full:DividendsPaidClassifiedAsFinancingActivities"
+         },
+         "eps_diluted": {
+          "v": -18.48,
+          "concept": "ifrs-full:DilutedEarningsLossPerShare"
+         },
+         "total_assets": {
+          "v": 37130000000,
+          "concept": "ifrs-full:Assets"
+         },
+         "cash_and_equivalents": {
+          "v": 1408000000,
+          "concept": "ifrs-full:CashAndCashEquivalents"
+         },
+         "stockholders_equity": {
+          "v": 33241000000,
+          "concept": "ifrs-full:Equity"
+         },
+         "total_debt": {
+          "v": 3663000000,
+          "concept": "ifrs-full:Borrowings"
+         }
+        }
+       }
+      },
+      "held": []
+     }
+    }
+   ],
+   "errors": []
+  },
+  {
+   "securityId": "ref_FRVIA_PA_XPAR",
+   "ticker": "FRVIA.PA",
+   "name": "FORVIA",
+   "lei": "969500F0VMZLK2IULV85",
+   "currency": "EUR",
+   "conflict": null,
+   "years": [
+    {
+     "end": "2024-12-31",
+     "start": "2024-01-01",
+     "metrics": {
+      "revenue": 21878700000,
+      "net_income": -24200000,
+      "pretax_income": 183100000,
+      "income_tax_expense": 245400000,
+      "operating_cash_flow": 2631000000,
+      "dividends_paid": 98200000,
+      "eps_diluted": -0.94,
+      "total_assets": 30271300000,
+      "cash_and_equivalents": 4500400000,
+      "stockholders_equity": 4291800000,
+      "capital_expenditures": 791000000,
+      "free_cash_flow": 1840000000
+     },
+     "concepts": {
+      "revenue": "ifrs-full:Revenue",
+      "net_income": "ifrs-full:ProfitLoss",
+      "pretax_income": "ifrs-full:ProfitLossBeforeTax",
+      "income_tax_expense": "ifrs-full:IncomeTaxExpenseContinuingOperations",
+      "operating_cash_flow": "ifrs-full:CashFlowsFromUsedInOperatingActivities",
+      "dividends_paid": "ifrs-full:DividendsPaidToEquityHoldersOfParentClassifiedAsFinancingActivities",
+      "eps_diluted": "ifrs-full:DilutedEarningsLossPerShare",
+      "total_assets": "ifrs-full:Assets",
+      "cash_and_equivalents": "ifrs-full:CashAndCashEquivalents",
+      "stockholders_equity": "ifrs-full:EquityAttributableToOwnersOfParent",
+      "capital_expenditures": "derived:PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities+PurchaseOfIntangibleAssetsClassifiedAsInvestingActivities",
+      "free_cash_flow": "derived:operating_cash_flow-capital_expenditures"
+     },
+     "sources": [
+      {
+       "sha256": "0cfa04fd96fcfdc79caee27a6ff3e766e386efe50502aee8c1afec412b415644",
+       "fiscalYearEnd": "2025-12-31",
+       "knownFrom": "2026-03-13",
+       "metrics": [
+        "capital_expenditures",
+        "cash_and_equivalents",
+        "dividends_paid",
+        "eps_diluted",
+        "free_cash_flow",
+        "income_tax_expense",
+        "net_income",
+        "operating_cash_flow",
+        "pretax_income",
+        "revenue",
+        "stockholders_equity",
+        "total_assets"
+       ]
+      }
+     ]
+    },
+    {
+     "end": "2025-12-31",
+     "start": "2025-01-01",
+     "metrics": {
+      "revenue": 21346800000,
+      "net_income": -2004800000,
+      "pretax_income": -809900000,
+      "income_tax_expense": 386100000,
+      "operating_cash_flow": 2552200000,
+      "dividends_paid": 0,
+      "eps_diluted": -10.62,
+      "total_assets": 26336300000,
+      "cash_and_equivalents": 3907500000,
+      "stockholders_equity": 1883300000,
+      "capital_expenditures": 584200000,
+      "free_cash_flow": 1968000000
+     },
+     "concepts": {
+      "revenue": "ifrs-full:Revenue",
+      "net_income": "ifrs-full:ProfitLoss",
+      "pretax_income": "ifrs-full:ProfitLossBeforeTax",
+      "income_tax_expense": "ifrs-full:IncomeTaxExpenseContinuingOperations",
+      "operating_cash_flow": "ifrs-full:CashFlowsFromUsedInOperatingActivities",
+      "dividends_paid": "ifrs-full:DividendsPaidToEquityHoldersOfParentClassifiedAsFinancingActivities",
+      "eps_diluted": "ifrs-full:DilutedEarningsLossPerShare",
+      "total_assets": "ifrs-full:Assets",
+      "cash_and_equivalents": "ifrs-full:CashAndCashEquivalents",
+      "stockholders_equity": "ifrs-full:EquityAttributableToOwnersOfParent",
+      "capital_expenditures": "derived:PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities+PurchaseOfIntangibleAssetsClassifiedAsInvestingActivities",
+      "free_cash_flow": "derived:operating_cash_flow-capital_expenditures"
+     },
+     "sources": [
+      {
+       "sha256": "0cfa04fd96fcfdc79caee27a6ff3e766e386efe50502aee8c1afec412b415644",
+       "fiscalYearEnd": "2025-12-31",
+       "knownFrom": "2026-03-13",
+       "metrics": [
+        "capital_expenditures",
+        "cash_and_equivalents",
+        "dividends_paid",
+        "eps_diluted",
+        "free_cash_flow",
+        "income_tax_expense",
+        "net_income",
+        "operating_cash_flow",
+        "pretax_income",
+        "revenue",
+        "stockholders_equity",
+        "total_assets"
+       ]
+      }
+     ]
+    }
+   ],
+   "packages": [
+    {
+     "kind": "FR_INFO_FINANCIERE",
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/114/8888/01/FC114618695_20260313.xbri",
+     "page": "https://www.info-financiere.gouv.fr/",
+     "sha256": "0cfa04fd96fcfdc79caee27a6ff3e766e386efe50502aee8c1afec412b415644",
+     "fiscalYearEnd": "2025-12-31",
+     "filed": "2026-03-13",
+     "result": {
+      "status": "PLAUSIBLE",
+      "currency": "EUR",
+      "years": {
+       "2024-12-31": {
+        "start": "2024-01-01",
+        "metrics": {
+         "revenue": {
+          "v": 21878700000,
+          "concept": "ifrs-full:Revenue"
+         },
+         "net_income": {
+          "v": -24200000,
+          "concept": "ifrs-full:ProfitLoss"
+         },
+         "pretax_income": {
+          "v": 183100000,
+          "concept": "ifrs-full:ProfitLossBeforeTax"
+         },
+         "income_tax_expense": {
+          "v": 245400000,
+          "concept": "ifrs-full:IncomeTaxExpenseContinuingOperations"
+         },
+         "operating_cash_flow": {
+          "v": 2631000000,
+          "concept": "ifrs-full:CashFlowsFromUsedInOperatingActivities"
+         },
+         "dividends_paid": {
+          "v": 98200000,
+          "concept": "ifrs-full:DividendsPaidToEquityHoldersOfParentClassifiedAsFinancingActivities"
+         },
+         "eps_diluted": {
+          "v": -0.94,
+          "concept": "ifrs-full:DilutedEarningsLossPerShare"
+         },
+         "total_assets": {
+          "v": 30271300000,
+          "concept": "ifrs-full:Assets"
+         },
+         "cash_and_equivalents": {
+          "v": 4500400000,
+          "concept": "ifrs-full:CashAndCashEquivalents"
+         },
+         "stockholders_equity": {
+          "v": 4291800000,
+          "concept": "ifrs-full:EquityAttributableToOwnersOfParent"
+         },
+         "capital_expenditures": {
+          "v": 791000000,
+          "concept": "derived:PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities+PurchaseOfIntangibleAssetsClassifiedAsInvestingActivities"
+         },
+         "free_cash_flow": {
+          "v": 1840000000,
+          "concept": "derived:operating_cash_flow-capital_expenditures"
+         }
+        }
+       },
+       "2025-12-31": {
+        "start": "2025-01-01",
+        "metrics": {
+         "revenue": {
+          "v": 21346800000,
+          "concept": "ifrs-full:Revenue"
+         },
+         "net_income": {
+          "v": -2004800000,
+          "concept": "ifrs-full:ProfitLoss"
+         },
+         "pretax_income": {
+          "v": -809900000,
+          "concept": "ifrs-full:ProfitLossBeforeTax"
+         },
+         "income_tax_expense": {
+          "v": 386100000,
+          "concept": "ifrs-full:IncomeTaxExpenseContinuingOperations"
+         },
+         "operating_cash_flow": {
+          "v": 2552200000,
+          "concept": "ifrs-full:CashFlowsFromUsedInOperatingActivities"
+         },
+         "dividends_paid": {
+          "v": 0,
+          "concept": "ifrs-full:DividendsPaidToEquityHoldersOfParentClassifiedAsFinancingActivities"
+         },
+         "eps_diluted": {
+          "v": -10.62,
+          "concept": "ifrs-full:DilutedEarningsLossPerShare"
+         },
+         "total_assets": {
+          "v": 26336300000,
+          "concept": "ifrs-full:Assets"
+         },
+         "cash_and_equivalents": {
+          "v": 3907500000,
+          "concept": "ifrs-full:CashAndCashEquivalents"
+         },
+         "stockholders_equity": {
+          "v": 1883300000,
+          "concept": "ifrs-full:EquityAttributableToOwnersOfParent"
+         },
+         "capital_expenditures": {
+          "v": 584200000,
+          "concept": "derived:PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities+PurchaseOfIntangibleAssetsClassifiedAsInvestingActivities"
+         },
+         "free_cash_flow": {
+          "v": 1968000000,
+          "concept": "derived:operating_cash_flow-capital_expenditures"
+         }
+        }
+       }
+      },
+      "held": []
+     }
+    }
+   ],
+   "errors": []
+  },
+  {
+   "securityId": "ref_NG_L_XLON",
+   "ticker": "NG.L",
+   "name": "NATIONAL GRID PLC",
+   "lei": "8R95QZMKZLJX5Q2XR704",
+   "currency": "GBP",
+   "conflict": null,
+   "years": [
+    {
+     "end": "2025-03-31",
+     "start": "2024-04-01",
+     "metrics": {
+      "revenue": 18378000000,
+      "net_income": 2905000000,
+      "operating_income": 4934000000,
+      "pretax_income": 3650000000,
+      "income_tax_expense": 821000000,
+      "dividends_paid": 1529000000,
+      "eps_diluted": 0.614,
+      "total_assets": 106742000000,
+      "cash_and_equivalents": 1178000000,
+      "stockholders_equity": 37803000000,
+      "capital_expenditures": 9306000000,
+      "total_debt": 47539000000
+     },
+     "concepts": {
+      "revenue": "ifrs-full:Revenue",
+      "net_income": "ifrs-full:ProfitLoss",
+      "operating_income": "ifrs-full:ProfitLossFromOperatingActivities",
+      "pretax_income": "ifrs-full:ProfitLossBeforeTax",
+      "income_tax_expense": "ifrs-full:IncomeTaxExpenseContinuingOperations",
+      "dividends_paid": "ifrs-full:DividendsPaidClassifiedAsFinancingActivities",
+      "eps_diluted": "ifrs-full:DilutedEarningsLossPerShare",
+      "total_assets": "ifrs-full:Assets",
+      "cash_and_equivalents": "ifrs-full:CashAndCashEquivalents",
+      "stockholders_equity": "ifrs-full:EquityAttributableToOwnersOfParent",
+      "capital_expenditures": "derived:PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities+PurchaseOfIntangibleAssetsClassifiedAsInvestingActivities",
+      "total_debt": "derived:LongtermBorrowings+ShorttermBorrowings"
+     },
+     "sources": [
+      {
+       "sha256": "2df8fb7cf960f224d0a33429d3c777160becf3b4fa6378df9961846124a3059e",
+       "fiscalYearEnd": "2026-03-31",
+       "knownFrom": "2026-06-03",
+       "metrics": [
+        "capital_expenditures",
+        "cash_and_equivalents",
+        "dividends_paid",
+        "eps_diluted",
+        "income_tax_expense",
+        "net_income",
+        "operating_income",
+        "pretax_income",
+        "revenue",
+        "stockholders_equity",
+        "total_assets",
+        "total_debt"
+       ]
+      }
+     ]
+    },
+    {
+     "end": "2026-03-31",
+     "start": "2025-04-01",
+     "metrics": {
+      "revenue": 17687000000,
+      "net_income": 3243000000,
+      "operating_income": 5431000000,
+      "pretax_income": 4182000000,
+      "income_tax_expense": 939000000,
+      "dividends_paid": 1623000000,
+      "eps_diluted": 0.652,
+      "total_assets": 108281000000,
+      "cash_and_equivalents": 375000000,
+      "stockholders_equity": 39299000000,
+      "capital_expenditures": 10575000000,
+      "total_debt": 46755000000
+     },
+     "concepts": {
+      "revenue": "ifrs-full:Revenue",
+      "net_income": "ifrs-full:ProfitLoss",
+      "operating_income": "ifrs-full:ProfitLossFromOperatingActivities",
+      "pretax_income": "ifrs-full:ProfitLossBeforeTax",
+      "income_tax_expense": "ifrs-full:IncomeTaxExpenseContinuingOperations",
+      "dividends_paid": "ifrs-full:DividendsPaidClassifiedAsFinancingActivities",
+      "eps_diluted": "ifrs-full:DilutedEarningsLossPerShare",
+      "total_assets": "ifrs-full:Assets",
+      "cash_and_equivalents": "ifrs-full:CashAndCashEquivalents",
+      "stockholders_equity": "ifrs-full:EquityAttributableToOwnersOfParent",
+      "capital_expenditures": "derived:PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities+PurchaseOfIntangibleAssetsClassifiedAsInvestingActivities",
+      "total_debt": "derived:LongtermBorrowings+ShorttermBorrowings"
+     },
+     "sources": [
+      {
+       "sha256": "2df8fb7cf960f224d0a33429d3c777160becf3b4fa6378df9961846124a3059e",
+       "fiscalYearEnd": "2026-03-31",
+       "knownFrom": "2026-06-03",
+       "metrics": [
+        "capital_expenditures",
+        "cash_and_equivalents",
+        "dividends_paid",
+        "eps_diluted",
+        "income_tax_expense",
+        "net_income",
+        "operating_income",
+        "pretax_income",
+        "revenue",
+        "stockholders_equity",
+        "total_assets",
+        "total_debt"
+       ]
+      }
+     ]
+    }
+   ],
+   "packages": [
+    {
+     "kind": "GB_FCA_NSM",
+     "url": "https://data.fca.org.uk/artefacts/NSM/DirectUpload/NI-000146094/NI-000146094_8R95QZMKZLJX5Q2XR704-2026-03-31.zip",
+     "page": "https://data.fca.org.uk/#/nsm/nationalstoragemechanism",
+     "sha256": "2df8fb7cf960f224d0a33429d3c777160becf3b4fa6378df9961846124a3059e",
+     "fiscalYearEnd": "2026-03-31",
+     "filed": "2026-06-03",
+     "result": {
+      "status": "PLAUSIBLE",
+      "currency": "GBP",
+      "years": {
+       "2025-03-31": {
+        "start": "2024-04-01",
+        "metrics": {
+         "revenue": {
+          "v": 18378000000,
+          "concept": "ifrs-full:Revenue"
+         },
+         "net_income": {
+          "v": 2905000000,
+          "concept": "ifrs-full:ProfitLoss"
+         },
+         "operating_income": {
+          "v": 4934000000,
+          "concept": "ifrs-full:ProfitLossFromOperatingActivities"
+         },
+         "pretax_income": {
+          "v": 3650000000,
+          "concept": "ifrs-full:ProfitLossBeforeTax"
+         },
+         "income_tax_expense": {
+          "v": 821000000,
+          "concept": "ifrs-full:IncomeTaxExpenseContinuingOperations"
+         },
+         "dividends_paid": {
+          "v": 1529000000,
+          "concept": "ifrs-full:DividendsPaidClassifiedAsFinancingActivities"
+         },
+         "eps_diluted": {
+          "v": 0.614,
+          "concept": "ifrs-full:DilutedEarningsLossPerShare"
+         },
+         "total_assets": {
+          "v": 106742000000,
+          "concept": "ifrs-full:Assets"
+         },
+         "cash_and_equivalents": {
+          "v": 1178000000,
+          "concept": "ifrs-full:CashAndCashEquivalents"
+         },
+         "stockholders_equity": {
+          "v": 37803000000,
+          "concept": "ifrs-full:EquityAttributableToOwnersOfParent"
+         },
+         "capital_expenditures": {
+          "v": 9306000000,
+          "concept": "derived:PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities+PurchaseOfIntangibleAssetsClassifiedAsInvestingActivities"
+         },
+         "total_debt": {
+          "v": 47539000000,
+          "concept": "derived:LongtermBorrowings+ShorttermBorrowings"
+         }
+        }
+       },
+       "2026-03-31": {
+        "start": "2025-04-01",
+        "metrics": {
+         "revenue": {
+          "v": 17687000000,
+          "concept": "ifrs-full:Revenue"
+         },
+         "net_income": {
+          "v": 3243000000,
+          "concept": "ifrs-full:ProfitLoss"
+         },
+         "operating_income": {
+          "v": 5431000000,
+          "concept": "ifrs-full:ProfitLossFromOperatingActivities"
+         },
+         "pretax_income": {
+          "v": 4182000000,
+          "concept": "ifrs-full:ProfitLossBeforeTax"
+         },
+         "income_tax_expense": {
+          "v": 939000000,
+          "concept": "ifrs-full:IncomeTaxExpenseContinuingOperations"
+         },
+         "dividends_paid": {
+          "v": 1623000000,
+          "concept": "ifrs-full:DividendsPaidClassifiedAsFinancingActivities"
+         },
+         "eps_diluted": {
+          "v": 0.652,
+          "concept": "ifrs-full:DilutedEarningsLossPerShare"
+         },
+         "total_assets": {
+          "v": 108281000000,
+          "concept": "ifrs-full:Assets"
+         },
+         "cash_and_equivalents": {
+          "v": 375000000,
+          "concept": "ifrs-full:CashAndCashEquivalents"
+         },
+         "stockholders_equity": {
+          "v": 39299000000,
+          "concept": "ifrs-full:EquityAttributableToOwnersOfParent"
+         },
+         "capital_expenditures": {
+          "v": 10575000000,
+          "concept": "derived:PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities+PurchaseOfIntangibleAssetsClassifiedAsInvestingActivities"
+         },
+         "total_debt": {
+          "v": 46755000000,
+          "concept": "derived:LongtermBorrowings+ShorttermBorrowings"
+         }
+        }
+       }
+      },
+      "held": []
+     }
+    }
+   ],
+   "errors": []
+  },
   {
    "securityId": "ref_PAH3_DE_XETR",
    "ticker": "PAH3.DE",
@@ -792,6 +2233,542 @@
          "free_cash_flow": {
           "v": 791000000,
           "concept": "derived:operating_cash_flow-capital_expenditures"
+         }
+        }
+       }
+      },
+      "held": []
+     }
+    }
+   ],
+   "errors": []
+  },
+  {
+   "securityId": "ref_SN_L_XLON",
+   "ticker": "SN.L",
+   "name": "SMITH & NEPHEW PLC",
+   "lei": "213800ZTMDN8S67S1H61",
+   "currency": "USD",
+   "conflict": null,
+   "years": [
+    {
+     "end": "2024-12-31",
+     "start": "2024-01-01",
+     "metrics": {
+      "revenue": 5810000000,
+      "net_income": 412000000,
+      "operating_income": 657000000,
+      "pretax_income": 498000000,
+      "income_tax_expense": 86000000,
+      "gross_profit": 4046000000,
+      "operating_cash_flow": 987000000,
+      "dividends_paid": 327000000,
+      "eps_diluted": 0.47,
+      "total_assets": 10354000000,
+      "cash_and_equivalents": 619000000,
+      "stockholders_equity": 5265000000,
+      "capital_expenditures": 381000000,
+      "free_cash_flow": 606000000
+     },
+     "concepts": {
+      "revenue": "ifrs-full:RevenueFromContractsWithCustomers",
+      "net_income": "ifrs-full:ProfitLoss",
+      "operating_income": "ifrs-full:ProfitLossFromOperatingActivities",
+      "pretax_income": "ifrs-full:ProfitLossBeforeTax",
+      "income_tax_expense": "ifrs-full:IncomeTaxExpenseContinuingOperations",
+      "gross_profit": "ifrs-full:GrossProfit",
+      "operating_cash_flow": "ifrs-full:CashFlowsFromUsedInOperatingActivities",
+      "dividends_paid": "ifrs-full:DividendsPaidToEquityHoldersOfParentClassifiedAsFinancingActivities",
+      "eps_diluted": "ifrs-full:DilutedEarningsLossPerShare",
+      "total_assets": "ifrs-full:Assets",
+      "cash_and_equivalents": "ifrs-full:CashAndCashEquivalents",
+      "stockholders_equity": "ifrs-full:EquityAttributableToOwnersOfParent",
+      "capital_expenditures": "ifrs-full:PurchaseOfPropertyPlantAndEquipmentIntangibleAssetsOtherThanGoodwillInvestmentPropertyAndOtherNoncurrentAssets",
+      "free_cash_flow": "derived:operating_cash_flow-capital_expenditures"
+     },
+     "sources": [
+      {
+       "sha256": "0c4ae6dc4e6e53d9a10f1ad0514f6b9d05003dea1dcfce1455672221bf488313",
+       "fiscalYearEnd": "2025-12-31",
+       "knownFrom": "2026-03-16",
+       "metrics": [
+        "capital_expenditures",
+        "cash_and_equivalents",
+        "dividends_paid",
+        "eps_diluted",
+        "free_cash_flow",
+        "gross_profit",
+        "income_tax_expense",
+        "net_income",
+        "operating_cash_flow",
+        "operating_income",
+        "pretax_income",
+        "revenue",
+        "stockholders_equity",
+        "total_assets"
+       ]
+      }
+     ]
+    },
+    {
+     "end": "2025-12-31",
+     "start": "2025-01-01",
+     "metrics": {
+      "revenue": 6164000000,
+      "net_income": 625000000,
+      "operating_income": 794000000,
+      "pretax_income": 779000000,
+      "income_tax_expense": 154000000,
+      "gross_profit": 4192000000,
+      "operating_cash_flow": 1285000000,
+      "dividends_paid": 330000000,
+      "eps_diluted": 0.716,
+      "total_assets": 10457000000,
+      "cash_and_equivalents": 557000000,
+      "stockholders_equity": 5289000000,
+      "capital_expenditures": 433000000,
+      "free_cash_flow": 852000000
+     },
+     "concepts": {
+      "revenue": "ifrs-full:RevenueFromContractsWithCustomers",
+      "net_income": "ifrs-full:ProfitLoss",
+      "operating_income": "ifrs-full:ProfitLossFromOperatingActivities",
+      "pretax_income": "ifrs-full:ProfitLossBeforeTax",
+      "income_tax_expense": "ifrs-full:IncomeTaxExpenseContinuingOperations",
+      "gross_profit": "ifrs-full:GrossProfit",
+      "operating_cash_flow": "ifrs-full:CashFlowsFromUsedInOperatingActivities",
+      "dividends_paid": "ifrs-full:DividendsPaidToEquityHoldersOfParentClassifiedAsFinancingActivities",
+      "eps_diluted": "ifrs-full:DilutedEarningsLossPerShare",
+      "total_assets": "ifrs-full:Assets",
+      "cash_and_equivalents": "ifrs-full:CashAndCashEquivalents",
+      "stockholders_equity": "ifrs-full:EquityAttributableToOwnersOfParent",
+      "capital_expenditures": "ifrs-full:PurchaseOfPropertyPlantAndEquipmentIntangibleAssetsOtherThanGoodwillInvestmentPropertyAndOtherNoncurrentAssets",
+      "free_cash_flow": "derived:operating_cash_flow-capital_expenditures"
+     },
+     "sources": [
+      {
+       "sha256": "0c4ae6dc4e6e53d9a10f1ad0514f6b9d05003dea1dcfce1455672221bf488313",
+       "fiscalYearEnd": "2025-12-31",
+       "knownFrom": "2026-03-16",
+       "metrics": [
+        "capital_expenditures",
+        "cash_and_equivalents",
+        "dividends_paid",
+        "eps_diluted",
+        "free_cash_flow",
+        "gross_profit",
+        "income_tax_expense",
+        "net_income",
+        "operating_cash_flow",
+        "operating_income",
+        "pretax_income",
+        "revenue",
+        "stockholders_equity",
+        "total_assets"
+       ]
+      }
+     ]
+    }
+   ],
+   "packages": [
+    {
+     "kind": "GB_FCA_NSM",
+     "url": "https://data.fca.org.uk/artefacts/NSM/DirectUpload/NI-000140828/NI-000140828_213800ZTMDN8S67S1H61-2025-12-31.zip",
+     "page": "https://data.fca.org.uk/#/nsm/nationalstoragemechanism",
+     "sha256": "0c4ae6dc4e6e53d9a10f1ad0514f6b9d05003dea1dcfce1455672221bf488313",
+     "fiscalYearEnd": "2025-12-31",
+     "filed": "2026-03-16",
+     "result": {
+      "status": "PLAUSIBLE",
+      "currency": "USD",
+      "years": {
+       "2024-12-31": {
+        "start": "2024-01-01",
+        "metrics": {
+         "revenue": {
+          "v": 5810000000,
+          "concept": "ifrs-full:RevenueFromContractsWithCustomers"
+         },
+         "net_income": {
+          "v": 412000000,
+          "concept": "ifrs-full:ProfitLoss"
+         },
+         "operating_income": {
+          "v": 657000000,
+          "concept": "ifrs-full:ProfitLossFromOperatingActivities"
+         },
+         "pretax_income": {
+          "v": 498000000,
+          "concept": "ifrs-full:ProfitLossBeforeTax"
+         },
+         "income_tax_expense": {
+          "v": 86000000,
+          "concept": "ifrs-full:IncomeTaxExpenseContinuingOperations"
+         },
+         "gross_profit": {
+          "v": 4046000000,
+          "concept": "ifrs-full:GrossProfit"
+         },
+         "operating_cash_flow": {
+          "v": 987000000,
+          "concept": "ifrs-full:CashFlowsFromUsedInOperatingActivities"
+         },
+         "dividends_paid": {
+          "v": 327000000,
+          "concept": "ifrs-full:DividendsPaidToEquityHoldersOfParentClassifiedAsFinancingActivities"
+         },
+         "eps_diluted": {
+          "v": 0.47,
+          "concept": "ifrs-full:DilutedEarningsLossPerShare"
+         },
+         "total_assets": {
+          "v": 10354000000,
+          "concept": "ifrs-full:Assets"
+         },
+         "cash_and_equivalents": {
+          "v": 619000000,
+          "concept": "ifrs-full:CashAndCashEquivalents"
+         },
+         "stockholders_equity": {
+          "v": 5265000000,
+          "concept": "ifrs-full:EquityAttributableToOwnersOfParent"
+         },
+         "capital_expenditures": {
+          "v": 381000000,
+          "concept": "ifrs-full:PurchaseOfPropertyPlantAndEquipmentIntangibleAssetsOtherThanGoodwillInvestmentPropertyAndOtherNoncurrentAssets"
+         },
+         "free_cash_flow": {
+          "v": 606000000,
+          "concept": "derived:operating_cash_flow-capital_expenditures"
+         }
+        }
+       },
+       "2025-12-31": {
+        "start": "2025-01-01",
+        "metrics": {
+         "revenue": {
+          "v": 6164000000,
+          "concept": "ifrs-full:RevenueFromContractsWithCustomers"
+         },
+         "net_income": {
+          "v": 625000000,
+          "concept": "ifrs-full:ProfitLoss"
+         },
+         "operating_income": {
+          "v": 794000000,
+          "concept": "ifrs-full:ProfitLossFromOperatingActivities"
+         },
+         "pretax_income": {
+          "v": 779000000,
+          "concept": "ifrs-full:ProfitLossBeforeTax"
+         },
+         "income_tax_expense": {
+          "v": 154000000,
+          "concept": "ifrs-full:IncomeTaxExpenseContinuingOperations"
+         },
+         "gross_profit": {
+          "v": 4192000000,
+          "concept": "ifrs-full:GrossProfit"
+         },
+         "operating_cash_flow": {
+          "v": 1285000000,
+          "concept": "ifrs-full:CashFlowsFromUsedInOperatingActivities"
+         },
+         "dividends_paid": {
+          "v": 330000000,
+          "concept": "ifrs-full:DividendsPaidToEquityHoldersOfParentClassifiedAsFinancingActivities"
+         },
+         "eps_diluted": {
+          "v": 0.716,
+          "concept": "ifrs-full:DilutedEarningsLossPerShare"
+         },
+         "total_assets": {
+          "v": 10457000000,
+          "concept": "ifrs-full:Assets"
+         },
+         "cash_and_equivalents": {
+          "v": 557000000,
+          "concept": "ifrs-full:CashAndCashEquivalents"
+         },
+         "stockholders_equity": {
+          "v": 5289000000,
+          "concept": "ifrs-full:EquityAttributableToOwnersOfParent"
+         },
+         "capital_expenditures": {
+          "v": 433000000,
+          "concept": "ifrs-full:PurchaseOfPropertyPlantAndEquipmentIntangibleAssetsOtherThanGoodwillInvestmentPropertyAndOtherNoncurrentAssets"
+         },
+         "free_cash_flow": {
+          "v": 852000000,
+          "concept": "derived:operating_cash_flow-capital_expenditures"
+         }
+        }
+       }
+      },
+      "held": []
+     }
+    }
+   ],
+   "errors": []
+  },
+  {
+   "securityId": "ref_UU_L_XLON",
+   "ticker": "UU.L",
+   "name": "UNITED UTILITIES GROUP PLC",
+   "lei": "2138002IEYQAOC88ZJ59",
+   "currency": "GBP",
+   "conflict": null,
+   "years": [
+    {
+     "end": "2025-03-31",
+     "start": "2024-04-01",
+     "metrics": {
+      "revenue": 2145200000,
+      "net_income": 264700000,
+      "operating_income": 631500000,
+      "pretax_income": 355000000,
+      "income_tax_expense": 90300000,
+      "operating_cash_flow": 918100000,
+      "dividends_paid": 344100000,
+      "eps_diluted": 0.387,
+      "total_assets": 16769500000,
+      "cash_and_equivalents": 1672600000,
+      "stockholders_equity": 1999900000,
+      "capital_expenditures": 998000000,
+      "free_cash_flow": -79900000,
+      "total_debt": 10788600000
+     },
+     "concepts": {
+      "revenue": "ifrs-full:Revenue",
+      "net_income": "ifrs-full:ProfitLoss",
+      "operating_income": "ifrs-full:ProfitLossFromOperatingActivities",
+      "pretax_income": "ifrs-full:ProfitLossBeforeTax",
+      "income_tax_expense": "ifrs-full:IncomeTaxExpenseContinuingOperations",
+      "operating_cash_flow": "ifrs-full:CashFlowsFromUsedInOperatingActivities",
+      "dividends_paid": "ifrs-full:DividendsPaidToEquityHoldersOfParentClassifiedAsFinancingActivities",
+      "eps_diluted": "ifrs-full:DilutedEarningsLossPerShare",
+      "total_assets": "ifrs-full:Assets",
+      "cash_and_equivalents": "ifrs-full:CashAndCashEquivalents",
+      "stockholders_equity": "ifrs-full:Equity",
+      "capital_expenditures": "derived:PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities+PurchaseOfIntangibleAssetsClassifiedAsInvestingActivities",
+      "free_cash_flow": "derived:operating_cash_flow-capital_expenditures",
+      "total_debt": "derived:LongtermBorrowings+ShorttermBorrowings"
+     },
+     "sources": [
+      {
+       "sha256": "7e8294918257d4c451d0fc10c75f24704b376daf7e74e16bd2b0db7916f210c1",
+       "fiscalYearEnd": "2026-03-31",
+       "knownFrom": "2026-06-30",
+       "metrics": [
+        "capital_expenditures",
+        "cash_and_equivalents",
+        "dividends_paid",
+        "eps_diluted",
+        "free_cash_flow",
+        "income_tax_expense",
+        "net_income",
+        "operating_cash_flow",
+        "operating_income",
+        "pretax_income",
+        "revenue",
+        "stockholders_equity",
+        "total_assets",
+        "total_debt"
+       ]
+      }
+     ]
+    },
+    {
+     "end": "2026-03-31",
+     "start": "2025-04-01",
+     "metrics": {
+      "revenue": 2616300000,
+      "net_income": 586800000,
+      "operating_income": 1099400000,
+      "pretax_income": 779000000,
+      "income_tax_expense": 192200000,
+      "operating_cash_flow": 1381900000,
+      "dividends_paid": 357600000,
+      "eps_diluted": 0.858,
+      "total_assets": 18127000000,
+      "cash_and_equivalents": 1794300000,
+      "stockholders_equity": 2241400000,
+      "capital_expenditures": 1535000000,
+      "free_cash_flow": -153100000,
+      "total_debt": 11490600000
+     },
+     "concepts": {
+      "revenue": "ifrs-full:Revenue",
+      "net_income": "ifrs-full:ProfitLoss",
+      "operating_income": "ifrs-full:ProfitLossFromOperatingActivities",
+      "pretax_income": "ifrs-full:ProfitLossBeforeTax",
+      "income_tax_expense": "ifrs-full:IncomeTaxExpenseContinuingOperations",
+      "operating_cash_flow": "ifrs-full:CashFlowsFromUsedInOperatingActivities",
+      "dividends_paid": "ifrs-full:DividendsPaidToEquityHoldersOfParentClassifiedAsFinancingActivities",
+      "eps_diluted": "ifrs-full:DilutedEarningsLossPerShare",
+      "total_assets": "ifrs-full:Assets",
+      "cash_and_equivalents": "ifrs-full:CashAndCashEquivalents",
+      "stockholders_equity": "ifrs-full:Equity",
+      "capital_expenditures": "derived:PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities+PurchaseOfIntangibleAssetsClassifiedAsInvestingActivities",
+      "free_cash_flow": "derived:operating_cash_flow-capital_expenditures",
+      "total_debt": "derived:LongtermBorrowings+ShorttermBorrowings"
+     },
+     "sources": [
+      {
+       "sha256": "7e8294918257d4c451d0fc10c75f24704b376daf7e74e16bd2b0db7916f210c1",
+       "fiscalYearEnd": "2026-03-31",
+       "knownFrom": "2026-06-30",
+       "metrics": [
+        "capital_expenditures",
+        "cash_and_equivalents",
+        "dividends_paid",
+        "eps_diluted",
+        "free_cash_flow",
+        "income_tax_expense",
+        "net_income",
+        "operating_cash_flow",
+        "operating_income",
+        "pretax_income",
+        "revenue",
+        "stockholders_equity",
+        "total_assets",
+        "total_debt"
+       ]
+      }
+     ]
+    }
+   ],
+   "packages": [
+    {
+     "kind": "GB_FCA_NSM",
+     "url": "https://data.fca.org.uk/artefacts/NSM/DirectUpload/NI-000147716/NI-000147716_2138002IEYQAOC88ZJ59-2026-03-31.zip",
+     "page": "https://data.fca.org.uk/#/nsm/nationalstoragemechanism",
+     "sha256": "7e8294918257d4c451d0fc10c75f24704b376daf7e74e16bd2b0db7916f210c1",
+     "fiscalYearEnd": "2026-03-31",
+     "filed": "2026-06-30",
+     "result": {
+      "status": "PLAUSIBLE",
+      "currency": "GBP",
+      "years": {
+       "2025-03-31": {
+        "start": "2024-04-01",
+        "metrics": {
+         "revenue": {
+          "v": 2145200000,
+          "concept": "ifrs-full:Revenue"
+         },
+         "net_income": {
+          "v": 264700000,
+          "concept": "ifrs-full:ProfitLoss"
+         },
+         "operating_income": {
+          "v": 631500000,
+          "concept": "ifrs-full:ProfitLossFromOperatingActivities"
+         },
+         "pretax_income": {
+          "v": 355000000,
+          "concept": "ifrs-full:ProfitLossBeforeTax"
+         },
+         "income_tax_expense": {
+          "v": 90300000,
+          "concept": "ifrs-full:IncomeTaxExpenseContinuingOperations"
+         },
+         "operating_cash_flow": {
+          "v": 918100000,
+          "concept": "ifrs-full:CashFlowsFromUsedInOperatingActivities"
+         },
+         "dividends_paid": {
+          "v": 344100000,
+          "concept": "ifrs-full:DividendsPaidToEquityHoldersOfParentClassifiedAsFinancingActivities"
+         },
+         "eps_diluted": {
+          "v": 0.387,
+          "concept": "ifrs-full:DilutedEarningsLossPerShare"
+         },
+         "total_assets": {
+          "v": 16769500000,
+          "concept": "ifrs-full:Assets"
+         },
+         "cash_and_equivalents": {
+          "v": 1672600000,
+          "concept": "ifrs-full:CashAndCashEquivalents"
+         },
+         "stockholders_equity": {
+          "v": 1999900000,
+          "concept": "ifrs-full:Equity"
+         },
+         "capital_expenditures": {
+          "v": 998000000,
+          "concept": "derived:PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities+PurchaseOfIntangibleAssetsClassifiedAsInvestingActivities"
+         },
+         "free_cash_flow": {
+          "v": -79900000,
+          "concept": "derived:operating_cash_flow-capital_expenditures"
+         },
+         "total_debt": {
+          "v": 10788600000,
+          "concept": "derived:LongtermBorrowings+ShorttermBorrowings"
+         }
+        }
+       },
+       "2026-03-31": {
+        "start": "2025-04-01",
+        "metrics": {
+         "revenue": {
+          "v": 2616300000,
+          "concept": "ifrs-full:Revenue"
+         },
+         "net_income": {
+          "v": 586800000,
+          "concept": "ifrs-full:ProfitLoss"
+         },
+         "operating_income": {
+          "v": 1099400000,
+          "concept": "ifrs-full:ProfitLossFromOperatingActivities"
+         },
+         "pretax_income": {
+          "v": 779000000,
+          "concept": "ifrs-full:ProfitLossBeforeTax"
+         },
+         "income_tax_expense": {
+          "v": 192200000,
+          "concept": "ifrs-full:IncomeTaxExpenseContinuingOperations"
+         },
+         "operating_cash_flow": {
+          "v": 1381900000,
+          "concept": "ifrs-full:CashFlowsFromUsedInOperatingActivities"
+         },
+         "dividends_paid": {
+          "v": 357600000,
+          "concept": "ifrs-full:DividendsPaidToEquityHoldersOfParentClassifiedAsFinancingActivities"
+         },
+         "eps_diluted": {
+          "v": 0.858,
+          "concept": "ifrs-full:DilutedEarningsLossPerShare"
+         },
+         "total_assets": {
+          "v": 18127000000,
+          "concept": "ifrs-full:Assets"
+         },
+         "cash_and_equivalents": {
+          "v": 1794300000,
+          "concept": "ifrs-full:CashAndCashEquivalents"
+         },
+         "stockholders_equity": {
+          "v": 2241400000,
+          "concept": "ifrs-full:Equity"
+         },
+         "capital_expenditures": {
+          "v": 1535000000,
+          "concept": "derived:PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities+PurchaseOfIntangibleAssetsClassifiedAsInvestingActivities"
+         },
+         "free_cash_flow": {
+          "v": -153100000,
+          "concept": "derived:operating_cash_flow-capital_expenditures"
+         },
+         "total_debt": {
+          "v": 11490600000,
+          "concept": "derived:LongtermBorrowings+ShorttermBorrowings"
          }
         }
        }

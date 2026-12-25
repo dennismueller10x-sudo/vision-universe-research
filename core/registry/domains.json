@@ -581,6 +581,31 @@
       ]
     },
     {
+      "id": "europeOfficialFacts",
+      "activation": {"state": "ACTIVATING", "decision": "Owner 25.12.2026: alle Europa-Geschaeftszahlen gegen amtliche Jahresberichte pruefen und korrigieren."},
+      "label": "Europe official annual facts (ESEF/iXBRL)",
+      "layer": "CORE",
+      "group": "Securities",
+      "critical": false,
+      "artifact": "/discover/data/europe-esef/official-facts.json",
+      "timestamp": [],
+      "records": "counts.withFacts",
+      "role": "Je europaeischem Titel die Konzern-Kennzahlen des juengsten amtlichen Jahresberichts (iXBRL, zwei Geschaeftsjahre) mit Quelle, Meldedatum und Hash; Grundlage fuer Abgleich und Korrektur der Fiscal.ai-Geschaeftszahlen und fuer Quant-Eingaben. Pakete bleiben im Lauf.",
+      "producer": "scripts/official-filings/europe-official-facts.mjs",
+      "workflow": "europe-fundamentals.yml",
+      "schedule": "woechentlich mit europe-fundamentals (Job esef, ohne Credits; core/registry/schedule.json); sonst manuell mode esef",
+      "freshness": {"kind": "none"},
+      "consumers": [
+        "Europe fundamentals (Abgleich und Korrektur im Reindex, scripts/firecrawl/europe-official.mjs)",
+        "Quant Europa (Jahreswerte ueber scripts/official-filings/esef-quant-inputs.mjs)"
+      ],
+      "knownGaps": [
+        "Deutschland: Unternehmensregister und Bundesanzeiger erlauben keinen automatisierten Abruf; nur Pakete von der Website des Emittenten und filings.xbrl.org.",
+        "Schweiz und Freiverkehrswerte haben keine ESEF-Pflicht: kein amtlicher maschinenlesbarer Bericht. Belegte grobe Abweichungen stehen in scripts/official-filings/europe-official-overrides.json und werden zurueckgehalten.",
+        "Oesterreich, Italien, Portugal, Belgien: kein offener Abrufweg des Speichersystems; nur ueber filings.xbrl.org."
+      ]
+    },
+    {
       "id": "europeFundamentals",
       "activation": {"state": "ACTIVATING", "decision": "Owner 19.12.2026: Fiscal.ai ueber Firecrawl Alexandria als Quelle fuer europaeische Geschaeftszahlen; erster Lauf DAX, danach Xetra-Katalog (bis ~1.500 Credits)."},
       "label": "Europe fundamentals (Fiscal.ai)",
@@ -602,7 +627,8 @@
         "Quant Europa (Fundamentalfaktoren, scripts/quant/build-europe-quant.mjs)"
       ],
       "knownGaps": [
-        "Bewertung (KGV, KUV, FCF-Rendite, Boersenwert) zum Kurs des Abruftags; zwischen zwei Abrufen nicht nachgefuehrt.",
+        "Bewertung (KGV, KUV, FCF-Rendite, Boersenwert) zum Kurs des Abruftags; der Reindex zieht sie nach, wenn der juengste Schluss mehr als 21 Tage neuer ist.",
+        "Abgleich mit dem amtlichen Jahresbericht (europeOfficialFacts) nur fuer das juengste Geschaeftsjahr und sein Vorjahr; Titel ohne lesbaren Bericht bleiben beim Anbieterwert (index.json officialCheck nennt die Zahlen).",
         "Nur Titel des Europa-Katalogs; companyKey = MIC_Ticker, abweichende Schluessel in scripts/firecrawl/fiscal-company-keys.json (nicht gefundene Titel: index.json notFound, neuer Versuch nach 90 Tagen).",
         "Halbjahresberichter ohne TTM (Basis Geschaeftsjahr); Werte sind der juengste Stand (restated), nicht point-in-time.",
         "Quant-Eingabe fuer Quant Europa (Fundamentalfaktoren) mit angenommenem Veroeffentlichungsdatum (Quartal/TTM +60 Tage, Geschaeftsjahr +120 Tage); die Projektion fuehrt kein operatives Ergebnis TTM und keine Quartalsreihen: fehlende TTM-Werte rechnet Quant aus dem letzten veroeffentlichten Geschaeftsjahr (Datum filed ab 14 Tagen nach Jahresende, sonst +120 Tage), Boersenwert = letzter Schluss x verwaesserte Durchschnittsaktienzahl des Geschaeftsjahres; revenueGrowthTtmYoy bleibt leer."

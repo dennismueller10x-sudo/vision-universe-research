@@ -29,6 +29,7 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { packageContexts } from '../marketstack/europe-fundamentals-mapping.mjs';
 import { preparePackage, zipEntries, singleEntryZip } from './de-esef-facts.mjs';
+import { readPackage } from './ixbrl-reader.mjs';
 
 export const SCHEMA = 'vu-europe-esef-quant-1';
 export const VERSION = 'europe-esef-quant-inputs-1.0.0';
@@ -111,7 +112,22 @@ function parse(bytes, lei, reportFile = null) {
  * Jedes Geschaeftsjahr, das das Paket mit Zeitraum 350-380 Tage fuehrt (Berichtsjahr und Vorjahr).
  */
 export function extractYears(bytes, { lei, reportFile = null }) {
-  const parsed = parse(bytes, lei, reportFile);
+  return yearsOf(parse(bytes, lei, reportFile) || readPackage(bytes, { lei, reportFile }), lei);
+}
+
+/** Gespeicherter Faktenstand (official-facts.json, ein Paket) zurueck in die Form des Lesers. */
+export function parsedFromStored(pkg, lei) {
+  const contexts = new Map(), rawFacts = [], ns = '{https://xbrl.ifrs.org/taxonomy/2024-03-27/ifrs-full}';
+  const instants = new Set([...Object.values(INSTANT).flat(), PARTS.borrowings, ...PARTS.debtNoncurrent, ...PARTS.debtCurrent, PARTS.debtCurrentPortion, PARTS.equity, PARTS.minority, PARTS.equityAndLiabilities]);
+  for (const [end, y] of Object.entries(pkg.years || {})) {
+    contexts.set('d' + end, { lei, kind: 'duration', start: y.start, end }); contexts.set('i' + end, { lei, kind: 'instant', start: null, end });
+    for (const [n, v] of Object.entries(y.facts)) rawFacts.push({ contextId: (instants.has(n) ? 'i' : 'd') + end, concept: ns + n, value: v, unit: /PerShare/.test(n) ? pkg.currency + '/shares' : pkg.currency });
+  }
+  return { contexts, rawFacts };
+}
+
+/** Jahreswerte aus gelesenen Kontexten und Fakten (auch aus dem gespeicherten Faktenstand, europe-official-facts.mjs). */
+export function yearsOf(parsed, lei) {
   if (!parsed) return { status: 'PACKAGE_UNSUPPORTED', currency: null, years: {}, held: [{ metric: '*', reason: 'PACKAGE_UNSUPPORTED' }] };
   const { contexts, rawFacts } = parsed;
   const facts = rawFacts.filter((f) => IFRS.test(f.concept) && contexts.get(f.contextId)?.lei === lei);
@@ -236,7 +252,7 @@ export function needList(quant, catalog) {
 }
 
 async function fetchBytes(url, fetchImpl, max = RULE.maxPackageBytes) {
-  const r = await fetchImpl(url, { headers: { 'user-agent': 'VisionUniverseResearch (ESEF-Kennzahlen)' }, redirect: 'follow', signal: AbortSignal.timeout(RULE.timeoutMs) });
+  const r = await fetchImpl(url, { headers: { 'user-agent': 'research-client/1.0 (annual report facts)' }, redirect: 'follow', signal: AbortSignal.timeout(RULE.timeoutMs) });
   if (!r.ok) throw Error('HTTP_' + r.status);
   const b = Buffer.from(await r.arrayBuffer());
   if (b.length > max) throw Error('PACKAGE_TOO_LARGE');
@@ -245,7 +261,7 @@ async function fetchBytes(url, fetchImpl, max = RULE.maxPackageBytes) {
 
 /** Jahresberichte einer LEI bei filings.xbrl.org (JSON:API). Rueckgabe [{url, fiscalYearEnd, filed}], juengste zuerst. */
 export async function xbrlOrgFilings(lei, fetchImpl) {
-  const r = await fetchImpl(`${XBRL_ORG}/api/entities/${lei}/filings?page[size]=50`, { headers: { accept: 'application/vnd.api+json', 'user-agent': 'VisionUniverseResearch (ESEF-Kennzahlen)' }, signal: AbortSignal.timeout(RULE.timeoutMs) });
+  const r = await fetchImpl(`${XBRL_ORG}/api/entities/${lei}/filings?page[size]=50`, { headers: { accept: 'application/vnd.api+json', 'user-agent': 'research-client/1.0 (annual report facts)' }, signal: AbortSignal.timeout(RULE.timeoutMs) });
   if (r.status === 404) return [];
   if (!r.ok) throw Error('HTTP_' + r.status);
   const body = await r.json();
@@ -263,7 +279,7 @@ export async function xbrlOrgFilings(lei, fetchImpl) {
  * Einen Stand bauen. previous: letzter Stand (gleiche Datei) fuer bekannte Pakete. offline: keine Abrufe, nur
  * bekannte Pakete und Quellenliste neu zusammenfuehren (Tests, Probelauf).
  */
-export async function buildEsefQuantInputs({ root = process.cwd(), sources = null, quant = null, previous = null, fetchImpl = globalThis.fetch, offline = false, discovery = true, log = () => {} } = {}) {
+export async function buildEsefQuantInputs({ root = process.cwd(), sources = null, quant = null, previous = null, officialFacts = null, fetchImpl = globalThis.fetch, offline = false, discovery = true, log = () => {} } = {}) {
   const list = sources || JSON.parse(await readFile(join(root, 'scripts/official-filings/esef-quant-sources.json'), 'utf8'));
   const catalog = JSON.parse(await readFile(join(root, 'discover/data/europe/catalog.json'), 'utf8'));
   const q = quant || (existsSync(join(root, 'quant/data/product/europe-quant-v1.json')) ? JSON.parse(await readFile(join(root, 'quant/data/product/europe-quant-v1.json'), 'utf8')) : { rows: [] });
@@ -283,28 +299,36 @@ export async function buildEsefQuantInputs({ root = process.cwd(), sources = nul
   }
   /* Titel, die schon Jahreswerte aus filings.xbrl.org haben, bleiben in der Abfrage, auch wenn sie inzwischen einen
    * Quant Score haben (sonst fielen ihre Werte im naechsten Lauf weg und der Score mit ihnen). */
-  const keep = (prev?.securities || []).filter((t) => (t.packages || []).some((p) => p.kind === 'FILINGS_XBRL_ORG')).map((t) => t.securityId);
+  const keep = (prev?.securities || []).filter((t) => (t.packages || []).some((p) => p.kind !== 'ISSUER_SITE')).map((t) => t.securityId);
   for (const id of [...new Set([...need, ...keep])]) {
     const sec = bySec.get(id), lei = leiOf(sec);
     if (!sec || !lei) continue;
     const t = targets.get(id) || { sec, lei, issuer: [], discover: false };
     t.discover = true; targets.set(id, t);
   }
-  const out = [], stats = { targets: targets.size, need: need.length, downloads: 0, reused: 0, discovered: 0, errors: 0 };
+  /* Ohne Abfrage oder bei ausgefallener Quelle: bekannte Pakete aus dem letzten Stand behalten (ein Ausfall loescht keine Zahl). */
+  const keepKnown = (id, candidates) => { for (const p of prev?.securities?.find((x) => x.securityId === id)?.packages || []) if (p.kind !== 'ISSUER_SITE') candidates.push({ ...p, result: undefined }); };
+  /* Faktenstand aller Titel (europe-official-facts.mjs, amtliche Register): dort schon gelesene Berichte nicht erneut laden. */
+  const officialFile = join(root, 'discover/data/europe-esef/official-facts.json');
+  const official = new Map((officialFacts || (existsSync(officialFile) ? JSON.parse(await readFile(officialFile, 'utf8')) : { securities: [] })).securities.filter((s) => s.package).map((s) => [s.securityId, s]));
+  const out = [], stats = { targets: targets.size, need: need.length, downloads: 0, reused: 0, fromOfficialFacts: 0, discovered: 0, errors: 0 };
   for (const [id, t] of [...targets].sort((a, b) => a[0].localeCompare(b[0]))) {
     const packages = [], errors = [];
     const candidates = t.issuer.map((s) => ({ kind: 'ISSUER_SITE', url: s.zipUrl, page: s.pageUrl || null, sha256: s.sha256, fiscalYearEnd: s.fiscalYearEnd, filed: s.filed || null, reportFile: s.reportFile || null }));
+    const stored = t.discover ? official.get(id) : null;
+    if (stored && stored.lei === t.lei) {
+      const p = stored.package, end = Object.keys(p.years).sort().at(-1);
+      if (!candidates.some((c) => c.fiscalYearEnd === end)) candidates.push({ kind: p.source, url: p.url, page: p.page, sha256: p.sha256, fiscalYearEnd: end, filed: p.filed, stored: yearsOf(parsedFromStored(p, t.lei), t.lei) });
+    }
     if (t.discover && !offline && discovery) {
       try { for (const f of await xbrlOrgFilings(t.lei, fetchImpl)) candidates.push({ kind: 'FILINGS_XBRL_ORG', url: f.url, page: `${XBRL_ORG}/entity/${t.lei}`, sha256: null, fiscalYearEnd: f.fiscalYearEnd, filed: f.filed }); stats.discovered++; }
-      catch (e) { errors.push({ kind: 'FILINGS_XBRL_ORG', reason: String(e.message || e).slice(0, 60) }); stats.errors++; }
-    } else if (t.discover) {
-      /* Ohne Abfrage: bekannte Pakete aus dem letzten Stand behalten. */
-      for (const p of prev?.securities?.find((x) => x.securityId === id)?.packages || []) if (p.kind === 'FILINGS_XBRL_ORG') candidates.push({ ...p, result: undefined });
-    }
+      catch (e) { errors.push({ kind: 'FILINGS_XBRL_ORG', reason: String(e.message || e).slice(0, 60) }); stats.errors++; keepKnown(id, candidates); }
+    } else if (t.discover) keepKnown(id, candidates);
     /* Gleiches Geschaeftsjahr von beiden Quellen: die Website des Emittenten gilt. */
     const seen = new Set();
     for (const c of candidates) {
       if (seen.has(c.fiscalYearEnd)) continue;
+      if (c.stored) { const { stored: result, ...x } = c; packages.push({ ...x, result }); seen.add(c.fiscalYearEnd); stats.fromOfficialFacts++; continue; }
       const reuse = known.get(id + '|' + c.url);
       if (reuse && (!c.sha256 || reuse.sha256 === c.sha256)) { packages.push({ ...reuse, kind: c.kind, page: c.page, filed: c.filed ?? reuse.filed ?? null }); seen.add(c.fiscalYearEnd); stats.reused++; continue; }
       if (offline) continue;
