@@ -304,8 +304,8 @@
       });
       if (eff.goal) $('ka-goal').textContent = S.GOALS[eff.goal].title;
     } else $('ka-mode').hidden = true;
-    /* Ohne gespeicherte Angabe zeigt die Auswahl, was auf diesem Gerät gilt (Standard dunkel). */
-    var theme = (me.settings && me.settings.appearance) || (window.VUTheme && window.VUTheme.choice ? window.VUTheme.choice() : 'dark');
+    /* Ohne gespeicherte Angabe zeigt die Auswahl, was auf diesem Gerät gilt (Standard hell). */
+    var theme = (me.settings && me.settings.appearance) || (window.VUTheme && window.VUTheme.choice ? window.VUTheme.choice() : 'light');
     var paintTheme = function (t) { Array.prototype.forEach.call($('ka-theme').children, function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-theme') === t)); }); };
     paintTheme(theme);
     $('ka-theme').addEventListener('click', function (e) {

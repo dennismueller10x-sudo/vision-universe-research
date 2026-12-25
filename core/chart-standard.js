@@ -316,7 +316,7 @@
     return g && g.VUFx && g.VUFx.layer ? g.VUFx.layer : null;
   }
 
-  /** Gewaehlte Anzeigewaehrung (Vorgabe der FX-Schicht: EUR), ohne Schicht die Boersenwaehrung. */
+  /** Gewaehlte Anzeigewaehrung (Vorgabe: USD, DEFAULT_DISPLAY), ohne Schicht die Boersenwaehrung. */
   function displayCurrency(nativeCurrency, layer) {
     var L = layerOf(layer);
     return L && L.preference ? L.preference.get() : nativeCurrency;
