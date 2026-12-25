@@ -44,3 +44,30 @@
 .vu-a-integration-card span{font-size:13px;color:var(--vu-acad-text-muted);line-height:1.5;}
 
 /* .vu-a-section / .vu-a-foot-note now live in academy/shell/experience-shell.css (shared). */
+
+/* =========================================================================
+   Hell/Dunkel über html[data-theme] (App-Wahl aus dem Menü).
+   Die Shell (experience-shell.css) ist hell gebaut; diese Experience setzt
+   die Academy-Variablen für Dunkel und die Diagrammfarben für beide Schemata.
+   Das Wasserfall-Diagramm (SVG) bekommt seine Linien- und Schriftfarben hier
+   per CSS – dadurch stimmt es ohne Neuzeichnen sofort nach dem Umschalten.
+   ========================================================================= */
+html{background:#fff;color-scheme:light}
+html[data-theme=dark]{background:#000;color-scheme:dark}
+.vu-academy[data-view=academy-follow-the-money]{--ftm-chart-line:#c9cbd6;--ftm-chart-value:#12131a;--ftm-chart-name:#54576b;--vu-acad-text-faint:#6b6e85;--vu-acad-positive:#0a8754}
+#chart-mount svg line{stroke:var(--ftm-chart-line)}
+#chart-mount svg text[font-size="10.5"]{fill:var(--ftm-chart-value)}
+#chart-mount svg text[font-size="9.5"]{fill:var(--ftm-chart-name)}
+[data-theme=dark] .vu-academy[data-view=academy-follow-the-money]{
+  --vu-acad-bg:#000;--vu-acad-bg-elevated:#1c1c1c;--vu-acad-bg-card:#151515;--vu-acad-line:#2c2c2c;
+  --vu-acad-text:#fff;--vu-acad-text-muted:#b8b8b8;--vu-acad-text-faint:#9b9b9b;
+  --vu-acad-positive:#2fd67b;--vu-acad-negative:#ff6b7a;--vu-acad-neutral:#6f8bff;--vu-acad-accent:#ff7a45;
+  --vu-acad-shadow:none;--vu-acad-shadow-hover:none;
+  --ftm-chart-line:#4a4a4a;--ftm-chart-value:#e6e6e6;--ftm-chart-name:#9b9b9b;
+}
+[data-theme=dark] .vu-academy[data-view=academy-follow-the-money] :is(.vu-a-tab.is-active,.vu-a-profile-pill.is-active,.vu-a-chip.is-open,.vu-a-chip.is-open b){color:#000}
+[data-theme=dark] .vu-academy[data-view=academy-follow-the-money] :is(.vu-a-concept-formula,.vu-a-concept-why){background:#000}
+[data-theme=dark] .vu-academy[data-view=academy-follow-the-money] .vu-a-evidence[data-evidence="FACT"]{color:#8fb1ff}
+[data-theme=dark] .vu-academy[data-view=academy-follow-the-money] .vu-a-evidence[data-evidence="MODEL"]{color:#ffb454}
+[data-theme=dark] .vu-academy[data-view=academy-follow-the-money] .vu-a-evidence[data-evidence="ASSUMPTION"]{color:#b99bff}
+[data-theme=dark] .vu-academy[data-view=academy-follow-the-money] .vu-a-evidence[data-evidence="ESTIMATE"]{color:#ff8a96}

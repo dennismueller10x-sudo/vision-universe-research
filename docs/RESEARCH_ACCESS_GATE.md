@@ -54,6 +54,14 @@ nach 1,5 s und nach 4 s. Erst danach erscheint „Die Seite konnte nicht geladen
 werden“. 401, 403, 404, andere Status und Netzfehler werden nicht wiederholt
 (07.12.2026; Test in `scripts/access-gate/build.test.mjs`).
 
+Schneller Seitenwechsel (24.12.2026): Jede Maske nennt ihr Originaldokument im
+`<head>` (`<meta name="vu-content">`). Ein kurzes Kopf-Skript setzt bei einer
+gültigen Freigabe im Browserspeicher sofort `html.vu-open` und das gewählte
+Design, damit die Maske beim Wechsel nicht aufblitzt, und holt das Dokument per
+Preload vorab. Ohne Freigabe wird weiterhin nichts von der App angefragt; die Prüfung der Freigabe
+selbst bleibt unverändert in `runtime.js`, das ohne gültige Freigabe die Maske
+wieder zeigt (`showGate`). Login- und Logout-Seiten haben kein Preload.
+
 Bestehende Links und 404-Verhalten bleiben bestehen. Nicht vorhandene Routen
 werden durch diese Änderung nicht zu neuen Produktseiten. Die vorhandene
 Aktien-Detailseite ist beispielsweise `/quant/#/aktie/NVDA`.

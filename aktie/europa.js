@@ -46,7 +46,8 @@
     spark: function (id) { return "/discover/data/europe/series/" + encodeURIComponent(id) + ".json"; },
     series: function (id) { return "/discover/data/europe/series-long/" + encodeURIComponent(id) + ".json"; },
     fundamentals: function (id) { return "/discover/data/europe/fundamentals/" + encodeURIComponent(id) + ".json"; },
-    termine: "/discover/data/europe/termine.json"
+    termine: "/discover/data/europe/termine.json",
+    manifest: "/discover/data/europe/manifest.json"
   });
 
   function isNum(v) { return typeof v === "number" && isFinite(v); }
@@ -205,7 +206,25 @@
     return v;
   }
 
-  var model = Object.freeze({ resolve: resolve, euShort: euShort, isEuropeRoute: isEuropeRoute, sma: sma, techOf: techOf, quantOf: quantOf, ewDocOf: ewDocOf, peersOf: peersOf,
+  /* Freigabe je Aktie (core/europe-publication-isolation.js): eine nicht freigegebene Aktie (manifest.publication.blocked) wird mit
+     ihrem Grund gekennzeichnet, nie mit Kurs oder Chart, wie in der Europa-Liste von Discover (discover/engines/europe-product.js,
+     gleiche Sätze). Ohne lesbares Verzeichnis gilt keine Aktie als freigegeben (load() lehnt ab). */
+  var WITHHELD = "Für diese Aktie liegen derzeit keine geprüften aktuellen Kurse vor.";
+  var REASONS = Object.freeze({ PROVIDER_DATA_UNAVAILABLE: "Grund: Die Datenquelle liefert für diese Aktie derzeit keine Kurse.",
+    PRICE_DISCONTINUITY_UNRESOLVED: "Grund: Ungeklärter Kurssprung. Kurse erscheinen erst nach geprüfter Klärung.",
+    PRICES_NOT_CURRENT: "Grund: Der letzte geprüfte Schlusskurs ist nicht mehr aktuell.",
+    ADMISSION_CHECK_FAILED: "Grund: Die Kursdaten haben eine Qualitätsprüfung nicht bestanden.",
+    DELISTED: "Grund: Die Aktie wird nach einem Delisting nicht mehr an der Börse gehandelt." });
+  /** Sperrvermerk der Aktie id im Europa-Verzeichnis oder null (freigegeben). Unbekannte Grundklasse: Qualitätsprüfung nicht bestanden. */
+  function blockedOf(manifest, id) {
+    var list = manifest && manifest.publication && Array.isArray(manifest.publication.blocked) ? manifest.publication.blocked : [];
+    var b = list.filter(function (x) { return x && x.securityId === id; })[0];
+    if (!b) return null;
+    var cls = REASONS[b.reasonClass] ? b.reasonClass : "ADMISSION_CHECK_FAILED";
+    return { securityId: id, ticker: typeof b.ticker === "string" ? b.ticker : null, reasonClass: cls, message: WITHHELD, reason: REASONS[cls] };
+  }
+
+  var model = Object.freeze({ resolve: resolve, blockedOf: blockedOf, WITHHELD: WITHHELD, euShort: euShort, isEuropeRoute: isEuropeRoute, sma: sma, techOf: techOf, quantOf: quantOf, ewDocOf: ewDocOf, peersOf: peersOf,
     sourcesOf: sourcesOf, nextReportOf: nextReportOf, patchView: patchView, sectorOf: sectorOf, SUFFIX_MIC: SUFFIX_MIC, VENUE: VENUE, COUNTRY: COUNTRY, PATHS: PATHS });
 
   var doc = root.document, S = root.VUStockSheet;
@@ -272,12 +291,26 @@
 
   /**
    * Eine europäische Aktie laden. raw: Kürzel (SAP.DE) oder securityId aus der Adresse.
-   * @returns {Promise<null|{securityId, ticker, src, view, points}>}  null: keine Europa-Aktie unter dieser Adresse.
+   * @returns {Promise<null|{securityId, ticker, src, view, points}|{securityId, ticker, blocked}>}  null: keine Europa-Aktie unter dieser
+   *   Adresse; blocked (blockedOf): nicht freigegeben, die Seite zeigt nur Name und Grund, keinen Kurs und keinen Chart.
    */
   function load(raw) {
     var r = resolve(raw), M = S.model;
     if (!r) return Promise.resolve(null);
     var id = r.securityId;
+    return getJSON(PATHS.manifest).then(function (mf) {
+      if (!mf || !mf.publication) throw new Error("EUROPE_MANIFEST_REQUIRED");
+      var stop = blockedOf(mf, id);
+      if (!stop) return loadAdmitted(r, id, M);
+      return getJSON(PATHS.quant).then(function (q) {
+        var row = q && Array.isArray(q.rows) ? q.rows.filter(function (y) { return y && y.securityId === id; })[0] || null : null;
+        var ticker = r.ticker || stop.ticker || (row && row.ticker) || null;
+        stop.ticker = ticker; stop.name = euShort((row && row.name) || "", M && M.shortName) || ticker || id;
+        return { securityId: id, ticker: ticker || id, blocked: stop };
+      });
+    });
+  }
+  function loadAdmitted(r, id, M) {
     return Promise.all([getJSON(PATHS.quant), getJSON(PATHS.fundamentals(id)), getJSON(PATHS.series(id)), scripts(ANALYSIS),
       getJSON(PATHS.ti), root.VUElliottHome ? true : S.data.script("/elliott/engine/home-model.js"), getJSON(PATHS.spark(id)),
       root.VUDiscover && root.VUDiscover.EuropeDetail ? true : S.data.script("/discover/engines/europe-detail.js"), getJSON(PATHS.reelIndex), getJSON(PATHS.classification), getJSON(PATHS.termine)]).then(function (a) {

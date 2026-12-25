@@ -31,3 +31,32 @@ img{display:block;max-width:100%;height:auto}
 :focus-visible{outline:3px solid var(--lime);outline-offset:4px}
 @media(max-width:700px){.shell{width:calc(100% - 40px)}.header{padding:18px 0;gap:16px}.brand{width:190px}.header-link{font-size:11px}.legal{padding:36px 0 48px}.legal h1{font-size:38px;margin-bottom:26px}.legal h2{font-size:20px;margin-top:30px}.legal p,.legal address,.legal li{font-size:14px;line-height:1.85}.footer{padding-block:18px}}
 @media(max-width:380px){.brand{width:155px}.header-link{font-size:10px}}
+
+/* Hell und Dunkel (Owner 24.12.2026): nur Darstellung, Texte unverändert. Die Wahl steht in <html data-theme> (web/theme.js);
+   ohne Wahl gilt die Einstellung des Geräts. Ältere Browser ohne light-dark() behalten die dunkle Fassung von oben. */
+@supports(color:light-dark(#000,#fff)){
+:root{color-scheme:light;--ink:light-dark(#000,#f4f5f1);--muted:light-dark(#55606a,#b0bac2);--line:light-dark(#e2e6e8,#283034);background:light-dark(#fff,#080a0c)}
+:root[data-theme=dark]{color-scheme:dark}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark}}
+body{background:light-dark(#fff,#080a0c)}
+.brand img{filter:none}
+:root[data-theme=dark] .brand img{filter:invert(1) brightness(1.08)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .brand img{filter:invert(1) brightness(1.08)}}
+.header-link{color:light-dark(#3d464d,#c5cdd2)}
+.legal h2{color:light-dark(#000,#f4f5f1)}
+.legal p,.legal address,.legal li{color:light-dark(#2a3035,#c0c9cf)}
+.legal a{text-decoration-color:light-dark(#8fa32e,#65733e)}
+.legal a:hover,.header-link:hover,.footer a:hover{color:light-dark(#3d5200,#c8f531)}
+.legal .notice{background:light-dark(#f4f4f4,#11181a);border-color:light-dark(#e2e6e8,#303c30);color:light-dark(#2a3035,#c6d0d5)}
+.footer{color:light-dark(#5a646c,#aab4bc)}
+.footer a{color:light-dark(#3d464d,#bac3ca)}
+.thsw{display:inline-grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;color:light-dark(#000,#fff);background:light-dark(#fff,#151515);box-shadow:inset 0 0 0 1.5px light-dark(#e2e6e8,#2a2a2a);cursor:pointer;flex:none}
+.thsw--float{position:fixed;z-index:60;right:12px;bottom:12px}
+.header .header-link{margin-left:auto}
+@media(max-width:480px){.thsw{width:38px;height:38px}.header{gap:12px}.header-link{white-space:nowrap;gap:8px}.brand{width:min(238px,38vw)}}
+
+.thsw svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.thsw .thsw-sun{display:none}
+:root[data-theme=dark] .thsw .thsw-sun{display:block}:root[data-theme=dark] .thsw .thsw-moon{display:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .thsw .thsw-sun{display:block}:root:not([data-theme=light]) .thsw .thsw-moon{display:none}}
+}

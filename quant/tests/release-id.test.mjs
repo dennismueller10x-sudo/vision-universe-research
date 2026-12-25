@@ -7,7 +7,7 @@ import {tmpdir} from 'node:os';
 import {join,resolve} from 'node:path';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
-import {stampRelease,stampTrees,productId,linkedAssets,stripMeta,withMeta,PRODUCTS,STAMP_ONLY} from '../../scripts/vu2/release-id.mjs';
+import {stampRelease,stampTrees,stampShell,productId,linkedAssets,stripMeta,withMeta,PRODUCTS,STAMP_ONLY} from '../../scripts/vu2/release-id.mjs';
 
 const repo=resolve(fileURLToPath(import.meta.url),'../../..');
 async function put(site,path,text){await mkdir(join(site,path,'..'),{recursive:true});await writeFile(join(site,path),text);}
@@ -164,4 +164,28 @@ test('die echten Supertrader-Seiten verweisen nur absolut auf JS/CSS (relative P
  const bad=[];
  for(const p of pages){const html=await readFile(join(repo,p),'utf8');for(const m of html.matchAll(ANY))if(!m[1].startsWith('/')||!existsSync(join(repo,m[1])))bad.push(p+' '+m[1]);}
  assert.deepEqual(bad.slice(0,5),[],'relative oder fehlende JS/CSS-Verweise in Supertrader-Seiten');
+});
+
+/* Alle uebrigen Seiten (24.12.2026): der Programmcache des Service Workers (sw.js) haelt nur Code mit Inhaltshash. */
+test('alle uebrigen Seiten: jede HTML-Seite bekommt den Hash an lokalen JS/CSS-Verweisen; tolerant, wiederholbar, Daten und Maske unberuehrt',async()=>{
+ const dir=await stSite();
+ try{
+  const PAGE='<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="/assets/site-navigation.css"><link rel="stylesheet" href="/beispiel/app.css?v=3"></head><body><script src="/assets/site-navigation.js"></script><script src="/beispiel/app.js"></script><script src="/beispiel/fehlt.js?v=1"></script><script src="https://example.test/x.js"></script><script src="rel.js"></script></body></html>';
+  await put(dir,'beispiel/app.js','var a=1;');await put(dir,'beispiel/app.css','a{}');
+  for(const p of ['beispiel/index.html','index.html','vorsorge/etf/X/index.html','beispiel/data/roh.html','__research/content/beispiel/index.html','landing/index.html'])await put(dir,p,PAGE);
+  await stampRelease(dir);
+  for(const p of ['beispiel/index.html','index.html','vorsorge/etf/X/index.html']){
+   const h=await readFile(join(dir,p),'utf8');
+   for(const f of ['beispiel/app.js','beispiel/app.css','assets/site-navigation.js','assets/site-navigation.css'])assert.ok(h.includes('"/'+f+'?v='+await digestOf(dir,f)+'"'),p+': '+f);
+   assert.ok(h.includes('"/beispiel/fehlt.js?v=1"'),'fehlendes Asset bleibt, wie es war');
+   assert.ok(h.includes('"https://example.test/x.js"')&&h.includes('"rel.js"'),'fremde und relative Verweise unberuehrt');
+   assert.ok(!h.includes('vu-release')&&!h.includes('?v=?v='));
+  }
+  for(const p of ['beispiel/data/roh.html','__research/content/beispiel/index.html','landing/index.html'])assert.equal(await readFile(join(dir,p),'utf8'),PAGE,p+': nicht betreten');
+  assert.equal((await stampShell(dir)).changed,0,'zweiter Lauf aendert nichts');
+  await put(dir,'beispiel/app.js','var a=2;');
+  assert.equal((await stampShell(dir)).changed,3,'Codeaenderung erreicht jede Seite, die ihn laedt');
+  // Die Seiten der gestempelten Baeume und die Produktseiten mit Waechter bleiben bei ihrer strengen Regel.
+  assert.ok((await readFile(join(dir,'supertrader/index.html'),'utf8')).includes('/supertrader/assets/supertrader.js?v='+await digestOf(dir,'supertrader/assets/supertrader.js')));
+ }finally{await rm(dir,{recursive:true,force:true});}
 });

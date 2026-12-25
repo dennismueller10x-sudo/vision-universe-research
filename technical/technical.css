@@ -1245,6 +1245,8 @@ div.tc-signal{grid-template-columns:44px minmax(0,1fr) auto}
 :root:not([data-theme=dark]) .tc-story .vu-verdict--none{border-color:#5d636b;color:#5d636b}
 :root:not([data-theme=dark]) .tc-today .vu-ring circle{stroke:#dcdcdc}
 :root:not([data-theme=dark]) .tc-today .vu-ring circle.is-on{stroke:#000}
+/* 24.12.2026: die Zahl im Ring stand im Hellen weiß auf der hellen Karte */
+:root:not([data-theme=dark]) .tc-today .vu-ring b{color:#000}
 :root:not([data-theme=dark]) .tc-satz .tc-ts-input{color:#000}
 :root:not([data-theme=dark]) .tc-ms{color:#000}
 :root:not([data-theme=dark]) .tc-info{background:#000;color:#fff}

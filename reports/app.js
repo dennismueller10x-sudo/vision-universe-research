@@ -33,11 +33,11 @@
     o = o || {}; var s = D.spark[i]; if (!s) return '<svg width="' + w + '" height="' + h + '"></svg>';
     var n = s.length, pad = o.pad == null ? 4 : o.pad, d = '', lx = 0, ly = 0;
     for (var k = 0; k < n; k++) { lx = k / (n - 1) * w; ly = h - pad - A62.indexOf(s[k]) / 61 * (h - 2 * pad); d += (k ? 'L' : 'M') + lx.toFixed(1) + ' ' + ly.toFixed(1); }
-    var id = 'g' + (++gid), c = o.color || '#c8f531';
+    var id = 'g' + (++gid), c = o.color || 'var(--rp-spark,#c8f531)';
     return '<svg width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none" style="display:block">' +
-      (o.fill ? '<defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8f531" stop-opacity="' + o.fill + '"/><stop offset="1" stop-color="#c8f531" stop-opacity="0"/></linearGradient></defs><path d="' + d + 'L' + w + ' ' + h + 'L0 ' + h + 'Z" fill="url(#' + id + ')"/>' : '') +
-      '<path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="' + (o.sw || 2) + '" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>' +
-      (o.dot ? '<circle cx="' + (lx - 3) + '" cy="' + ly.toFixed(1) + '" r="4" fill="#c8f531" stroke="#000" stroke-width="1.5"/>' : '') + '</svg>';
+      (o.fill ? '<defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--rp-spark,#c8f531)" stop-opacity="' + o.fill + '"/><stop offset="1" style="stop-color:var(--rp-spark,#c8f531)" stop-opacity="0"/></linearGradient></defs><path d="' + d + 'L' + w + ' ' + h + 'L0 ' + h + 'Z" fill="url(#' + id + ')"/>' : '') +
+      '<path d="' + d + '" fill="none" style="stroke:' + c + '" stroke-width="' + (o.sw || 2) + '" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>' +
+      (o.dot ? '<circle cx="' + (lx - 3) + '" cy="' + ly.toFixed(1) + '" r="4" style="fill:var(--rp-spark,#c8f531);stroke:var(--rp-bg,#000)" stroke-width="1.5"/>' : '') + '</svg>';
   }
   function val(k, v, i) {
     var t = V.fmt(k, v, i); if (v == null) return '<span class="pill dk">–</span>';
@@ -288,10 +288,10 @@
       var vv = function (i) { return (V.val ? V.val(sf, i) : C[sf][i]) || 0; }, mx = Math.max.apply(null, rows.map(function (i) { return Math.abs(vv(i)); })) || 1, sub = cols.filter(function (k) { return k !== sf; }).slice(0, 2);
       h += '<div class="px"><div class="tile rk">' + rows.map(function (i, n) {
         var v = C[sf][i];
-        return '<a class="rr" href="' + href(i) + '"><span class="no">' + (n + 1) + '</span>' + logo(i, 's') + '<span class="f1"><span class="nm" style="display:block">' + esc(C.n[i]) + '</span>' + (C.was[i] ? '<span class="sub wa" style="display:block">' + esc(C.was[i]) + '</span>' : '') + '<span class="sub" style="display:block">' + sub.map(function (k) { return esc(F[k].l) + ' ' + V.fmt(k, C[k][i], i); }).join(' · ') + '</span><span class="mb"><i class="' + (v < 0 ? 'neg' : '') + '" style="width:' + (v == null ? 0 : Math.max(3, Math.abs(vv(i)) / mx * 100)).toFixed(1) + '%"></i></span></span><span class="c">' + spark(i, 46, 26, { sw: 1.6, color: '#fff' }) + '</span>' + val(sf, v, i) + '</a>';
+        return '<a class="rr" href="' + href(i) + '"><span class="no">' + (n + 1) + '</span>' + logo(i, 's') + '<span class="f1"><span class="nm" style="display:block">' + esc(C.n[i]) + '</span>' + (C.was[i] ? '<span class="sub wa" style="display:block">' + esc(C.was[i]) + '</span>' : '') + '<span class="sub" style="display:block">' + sub.map(function (k) { return esc(F[k].l) + ' ' + V.fmt(k, C[k][i], i); }).join(' · ') + '</span><span class="mb"><i class="' + (v < 0 ? 'neg' : '') + '" style="width:' + (v == null ? 0 : Math.max(3, Math.abs(vv(i)) / mx * 100)).toFixed(1) + '%"></i></span></span><span class="c">' + spark(i, 46, 26, { sw: 1.6, color: 'var(--rp-fg,#fff)' }) + '</span>' + val(sf, v, i) + '</a>';
       }).join('') + '</div></div>';
       var sec = {}; rows.forEach(function (i) { var s = (V.grpName || V.secName)(i) || 'Sonstige'; sec[s] = (sec[s] || 0) + 1; });
-      var sl = Object.keys(sec).sort(function (a, b) { return sec[b] - sec[a]; }), top = sl.slice(0, 4), rest = sl.slice(4).reduce(function (a, s) { return a + sec[s]; }, 0), col = ['#c8f531', '#ffffff', '#8f959d', '#5d636b', '#2f3134'];
+      var sl = Object.keys(sec).sort(function (a, b) { return sec[b] - sec[a]; }), top = sl.slice(0, 4), rest = sl.slice(4).reduce(function (a, s) { return a + sec[s]; }, 0), col = ['var(--rp-c0)', 'var(--rp-c1)', 'var(--rp-c2)', 'var(--rp-c3)', 'var(--rp-c4)'];
       var parts = top.map(function (s) { return [s, sec[s]]; }); if (rest) parts.push(['Weitere', rest]);
       h += '<div class="sh"><h2>' + (V.region() === 'EUROPE' && !rows.some(function (i) { return V.C.sec[i]; }) ? 'Börsenländer' : 'Sektoren') + '</h2><span>' + sl.length + ' im Report</span></div><div class="px"><div class="tile"><div class="secb">' + parts.map(function (p, k) { return '<i style="flex:' + p[1] + ';background:' + col[k] + '"></i>'; }).join('') + '</div><div class="secl">' + parts.map(function (p, k) { return '<span><i style="background:' + col[k] + '"></i>' + esc(p[0]) + ' ' + p[1] + '</span>'; }).join('') + '</div></div></div>';
       h += '<div class="px mt16"><div class="tile"><b style="display:block">Wie viele im Report?</b><span class="sm mut">Die Rangliste und das PDF zeigen die ersten ' + rows.length + '.</span><div class="fl g8 mt12" role="group" aria-label="Anzahl im Report">' + [10, 25, 50].map(function (n) { return '<button class="tab' + ((S.n || 25) === n ? ' on' : '') + '" data-n="' + n + '" aria-pressed="' + ((S.n || 25) === n) + '">' + n + '</button>'; }).join('') + '</div></div></div>';
@@ -322,7 +322,7 @@
     else {
       var sf = rc.s[0];
       h += '<div class="px mt12"><div class="tile rk">' + R.rows.slice(0, 4).map(function (i, n) {
-        return '<div class="rr"><span class="no">' + (n + 1) + '</span>' + logo(i, 's') + '<span class="f1"><span class="nm" style="display:block">' + esc(C.n[i]) + '</span><span class="sub" style="display:block">' + esc(V.secName(i)) + '</span></span><span class="c">' + spark(i, 46, 26, { sw: 1.6, color: '#fff' }) + '</span>' + val(sf, C[sf][i], i) + '</div>';
+        return '<div class="rr"><span class="no">' + (n + 1) + '</span>' + logo(i, 's') + '<span class="f1"><span class="nm" style="display:block">' + esc(C.n[i]) + '</span><span class="sub" style="display:block">' + esc(V.secName(i)) + '</span></span><span class="c">' + spark(i, 46, 26, { sw: 1.6, color: 'var(--rp-fg,#fff)' }) + '</span>' + val(sf, C[sf][i], i) + '</div>';
       }).join('') + '</div></div>';
     }
     h += '<p class="legal">Jede Bedingung hat drei Stärken: locker, mittel, streng. Ein Tipp auf das grüne Wort ändert sie.</p>';

@@ -1,5 +1,5 @@
 {
-  "generatedAtUtc": "2026-12-23T11:29:01+00:00",
+  "generatedAtUtc": "2026-12-24T06:29:09+00:00",
   "versions": {
     "normalization_schema": "1.0.0",
     "normalization_logic": "1.20.0",
@@ -13,8 +13,8 @@
   },
   "note": "Gezaehlt gegen das Produktuniversum, nicht gegen die ingestierten Emittenten. Ein Nenner aus dem eigenen Bestand wuerde jede Luecke wegdefinieren (\u00a719).",
   "universe": {
-    "PRODUCT_TITLES": 5754,
-    "PRODUCT_ISSUERS": 5274,
+    "PRODUCT_TITLES": 5753,
+    "PRODUCT_ISSUERS": 5273,
     "PRODUCT_TITLES_WITHOUT_ISSUER": 329,
     "MASTER_ISSUERS": 5492
   },
@@ -24,62 +24,62 @@
     "CIK_AMBIGUOUS": 0
   },
   "fundamentals": {
-    "COMPANY_FACTS_AVAILABLE": 5271,
+    "COMPANY_FACTS_AVAILABLE": 5270,
     "COMPANY_FACTS_UNAVAILABLE": 3,
-    "ISSUERS_INGESTED_TOTAL": 5489,
-    "ISSUERS_INGESTED_OUTSIDE_PRODUCT_UNIVERSE": 218,
+    "ISSUERS_INGESTED_TOTAL": 5491,
+    "ISSUERS_INGESTED_OUTSIDE_PRODUCT_UNIVERSE": 221,
     "BY_SOURCE": {
-      "INGESTED": 5488,
+      "INGESTED": 5490,
       "DELIVERED_CANONICAL": 1
     }
   },
   "metrics": {
     "revenue": {
       "COUNT": 4289,
-      "PERCENT_OF_PRODUCT_UNIVERSE": 74.5395
+      "PERCENT_OF_PRODUCT_UNIVERSE": 74.5524
     },
     "net_income": {
-      "COUNT": 4895,
-      "PERCENT_OF_PRODUCT_UNIVERSE": 85.0713
+      "COUNT": 4894,
+      "PERCENT_OF_PRODUCT_UNIVERSE": 85.0687
     },
     "eps_diluted": {
-      "COUNT": 4643,
-      "PERCENT_OF_PRODUCT_UNIVERSE": 80.6917
+      "COUNT": 4642,
+      "PERCENT_OF_PRODUCT_UNIVERSE": 80.6883
     },
     "operating_cash_flow": {
-      "COUNT": 4883,
-      "PERCENT_OF_PRODUCT_UNIVERSE": 84.8627
+      "COUNT": 4882,
+      "PERCENT_OF_PRODUCT_UNIVERSE": 84.8601
     },
     "capital_expenditures": {
-      "COUNT": 4410,
-      "PERCENT_OF_PRODUCT_UNIVERSE": 76.6423
+      "COUNT": 4409,
+      "PERCENT_OF_PRODUCT_UNIVERSE": 76.6383
     },
     "free_cash_flow": {
-      "COUNT": 4400,
-      "PERCENT_OF_PRODUCT_UNIVERSE": 76.4685
+      "COUNT": 4399,
+      "PERCENT_OF_PRODUCT_UNIVERSE": 76.4645
     },
     "total_assets": {
-      "COUNT": 5111,
-      "PERCENT_OF_PRODUCT_UNIVERSE": 88.8252
+      "COUNT": 5110,
+      "PERCENT_OF_PRODUCT_UNIVERSE": 88.8232
     },
     "total_debt": {
       "COUNT": 2793,
-      "PERCENT_OF_PRODUCT_UNIVERSE": 48.5401
+      "PERCENT_OF_PRODUCT_UNIVERSE": 48.5486
     },
     "stockholders_equity": {
-      "COUNT": 5083,
-      "PERCENT_OF_PRODUCT_UNIVERSE": 88.3385
+      "COUNT": 5082,
+      "PERCENT_OF_PRODUCT_UNIVERSE": 88.3365
     }
   },
   "pointInTime": {
     "note": "Ein Wert ist zeitpunktgenau abfragbar, wenn er ein Veroeffentlichungsdatum UND eine Einreichung traegt. PIT_READY verlangt das fuer ALLE aufgeloesten Werte eines Emittenten - bei einem Prozent undatierbarer Werte ist ein Backtest nicht mehr vertrauenswuerdig, und man weiss nicht, welcher Wert es war.",
     "denominator": "PRODUCT_TITLES",
-    "PIT_READY_SECURITIES": 5287,
+    "PIT_READY_SECURITIES": 5286,
     "PIT_PARTIAL_SECURITIES": 0,
     "PIT_UNAVAILABLE_SECURITIES": 467,
     "BY_ISSUER": {
       "PIT_READY": 5351,
-      "PIT_UNAVAILABLE": 138
+      "PIT_UNAVAILABLE": 140
     },
     "SURVIVORSHIP_FREE_UNIVERSE": false,
     "survivorshipNote": "SEC/EDGAR fuehrt kein Wertpapierstamm- und kein Delisting-Ereignisfeed. Ein ueberlebensfreies Universum laesst sich daraus nicht bauen; ein PASS waere eine Falschaussage ueber die Quelle."

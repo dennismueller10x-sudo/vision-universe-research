@@ -8,6 +8,13 @@
    Ausgenommen bleiben EXCLUDE, Anfragen mit Anmeldung, andere Parameter als v (Live ?t=, signierte URLs) und no-store. */
 'use strict';
 var PREFIX = 'vu-shell-', CACHE = PREFIX + 'e5-v2', DATA = CACHE + '-data';
+/* Programmcache (24.12.2026, Seitenwechsel): JS/CSS mit Inhaltshash aus JEDEM Produktverzeichnis und die Originaldokumente der
+   Zugangsmaske (/__research/content/...html?v=<Hash>) liegen in einem eigenen Cache, cache-first. Der Hash ist die Version; ein
+   Seitenwechsel braucht danach nur noch die kleine Maskenseite vom Netz. Eigener Cache, damit Bilder (ASSET_LIMIT) den Code
+   nicht verdraengen. scripts/vu2/release-id.mjs stempelt dafuer die Verweise aller Seiten. */
+var CODE = CACHE + '-code', CODE_LIMIT = 600;
+/* Stand der Offline-Seite: 2026-12-24 (Hell/Dunkel nach App-Wahl). Die Seite hat keinen Inhaltshash; ändert sie sich, diese
+   Zeile mitändern – nur ein geänderter Worker installiert neu und lädt PRECACHE frisch. */
 var PRECACHE = ['/offline.html', '/assets/icons/icon-192.png'];
 var FRESH_MS = 120000, STALE_MS = 1800000, ASSET_LIMIT = 160, DATA_LIMIT = 32, KILL_EVERY_MS = 600000;
 var EXCLUDE = /^\/(konto|mein-dashboard|willkommen|v1|api|auth|login|logout|checkout|stripe|zahlung|admin|company-intelligence|worker|workers|supabase|server)(\/|$)|(^|\/)(login|checkout|auth|protected|gate|passwort|password)([\/.\-_]|$)|sw-kill\.json$/i;
@@ -58,7 +65,7 @@ self.addEventListener('install', function (event) {
 });
 self.addEventListener('activate', function (event) {
   event.waitUntil(caches.keys().then(function (keys) {
-    return Promise.all(keys.filter(function (k) { return k.indexOf(PREFIX) === 0 && k !== CACHE && k !== DATA; }).map(function (k) { return caches.delete(k); }));
+    return Promise.all(keys.filter(function (k) { return k.indexOf(PREFIX) === 0 && k !== CACHE && k !== DATA && k !== CODE; }).map(function (k) { return caches.delete(k); }));
   }).then(function () { return checkKill(true); }).then(function () { return killed ? null : self.clients.claim(); }));
 });
 self.addEventListener('fetch', function (event) {
@@ -70,7 +77,11 @@ self.addEventListener('fetch', function (event) {
     return;
   }
   // Version query strings remain distinct. Never persist signed/token URLs.
-  if (EXCLUDE.test(url.pathname) || req.credentials === 'include' || (req.headers && req.headers.has && req.headers.has('authorization'))) return;
+  var stamp = url.searchParams.get('v') || '', onlyV = Array.from(url.searchParams.keys()).every(function (k) { return k === 'v'; });
+  var auth = req.credentials === 'include' || (req.headers && req.headers.has && req.headers.has('authorization'));
+  /* Programmdateien der Startseite nach dem Login (/willkommen/*.js|css mit Inhaltshash) sind oeffentlicher Code ohne Nutzerdaten. */
+  var homeCode = /^\/willkommen\/[^?]*\.(?:js|css)$/.test(url.pathname);
+  if ((EXCLUDE.test(url.pathname) && !homeCode) || auth) return;
   // Andere Parameter als v (Live-Endpunkte mit ?t=, signierte URLs) und no-store bleiben unberuehrt am Netz.
   if (Array.from(url.searchParams.keys()).some(function (k) { return k !== 'v'; })) return;
   if (req.cache === 'no-store') return;
@@ -78,6 +89,24 @@ self.addEventListener('fetch', function (event) {
   var pass = function () { event.respondWith(fetchRetry(req)); };
   var publicData = /^\/(quant|discover|supertrader|technical|fundamental|screener)\/data\//.test(url.pathname) && /\.json(?:\.gz)?$/.test(url.pathname);
   var asset = /^\/(assets|discover|quant|technical|fundamental|supertrader|analysten)\//.test(url.pathname) && /\.(?:css|js|woff2|png|webp|jpg|svg)$/.test(url.pathname);
+  var immutable = onlyV && /^[0-9a-f]{16,}$/.test(stamp) && req.cache !== 'reload' && req.cache !== 'no-cache' &&
+    (/\.(?:css|js)$/.test(url.pathname) || /^\/__research\/content\/.+\.html?$/.test(url.pathname));
+  /* Originaldokumente von Konto, Dashboard, Login und Zahlung bleiben wie ihre Seiten ausserhalb jedes Caches. */
+  var inner = url.pathname.replace(/^\/__research\/content(?=\/)/, '');
+  if (immutable && inner !== url.pathname && EXCLUDE.test(inner) && !/^\/willkommen\//.test(inner)) immutable = false;
+  if (immutable) {
+    var code = caches.open(CODE).then(function (cache) {
+      return cache.match(req).then(function (hit) {
+        if (hit) return {response: hit, done: Promise.resolve()};
+        var network = fetchRetry(req);
+        return {response: network, done: network.then(function (r) { return save(cache, req, r, CODE_LIMIT, false); }).catch(function () {})};
+      });
+    });
+    event.respondWith(code.then(function (x) { return x.response; }));
+    event.waitUntil(code.then(function (x) { return x.done; }).catch(function () {}));
+    return;
+  }
+  if (homeCode) return pass();
   if (!publicData && !asset) return pass();
   // Never mix independently updated unversioned code from two deployments.
   if (asset && /\.(?:js|css)$/.test(url.pathname) && !url.searchParams.get('v')) return pass();

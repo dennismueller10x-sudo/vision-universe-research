@@ -108,7 +108,9 @@ Aufbau, Ton und Länge: `aktie/reel-content/AMZN.json`. Regeln: `docs/publishing
 6. **Prüfen.** `node products/aktie/producer/reel-check.mjs <T …>` (Schema, Sparten, Faktenprüfung gegen die SEC-Zahlen: Datenstand,
    Geldquellen, Margen-Schätzfrage), `node products/aktie/producer/reel-klassen.mjs` (eine Firma, ein Inhalt), dann
    `node products/aktie/producer/build-reel-index.mjs` (prüft jede Datei, schreibt das Verzeichnis), dann
-   `node --test products/aktie/tests/reel.test.mjs`. Jede Zahl der Datei noch einmal gegen ihren Beleg lesen.
+   `node --test products/aktie/tests/reel.test.mjs core/tests/state/reel-fakten.test.mjs` (der zweite prüft den ganzen Bestand
+   gegen die SEC-Zahlen; im PR blockiert er, sobald Reel-Inhalte berührt sind, im Zeitplan meldet er per Issue `pipeline-alarm`).
+   Jede Zahl der Datei noch einmal gegen ihren Beleg lesen.
    Wer AMZN oder TSLA ändert (oder `aktie/reel.js`/`reel.css`): `node landing/scripts/reels.mjs`, denn die Website
    www.visionuniverse.de zeigt diese beiden Reels mit demselben Player (`landing/web/reel/`, Test `core/tests/www-reels.test.mjs`).
 7. **Veröffentlichen.** Ein Commit, ein PR „Reel-Inhalte: <Ticker …>“, Label `merge-bereit`.

@@ -154,3 +154,28 @@ test("SG7 · die Querverträge sind unverändert übernommen: gleiche Prüfungen
   /* keine Schwelle gelockert: Toleranz bleibt "höchstens 4 Tage" */
   assert.doesNotMatch(neu, /<=\s*(?:[5-9]|\d{2,})\)/);
 });
+
+test("SG8 · Reel-Bestand: dieselbe Faktenprüfung, nur am anderen Ort; blockiert Reel-PRs, alarmiert im Zeitplan (AIAI 23.12.2026)", () => {
+  const neu = lies("core/tests/state/reel-fakten.test.mjs");
+  const rl = lies("products/aktie/tests/reel.test.mjs");
+  /* unverändert: alle Dateien, jede Fehlermeldung, leere Liste erwartet */
+  assert.match(neu, /readdirSync\(DIR\)\.filter\(\(f\) => f\.endsWith\("\.json"\) && f !== "index\.json"\)/);
+  assert.ok(neu.includes('.map((f) => pruefeTicker(f.slice(0, -5))).filter((r) => r.fehler.length);'));
+  assert.ok(neu.includes('assert.deepEqual(alle.map((r) => r.ticker + ": " + r.fehler.join("; ")), []);'));
+  /* der Unit-Test RL-10 liest keinen Bestand mehr, seine festen Bündel bleiben */
+  const rl10 = rl.slice(rl.indexOf('test("RL-10 Faktenprüfung'), rl.indexOf('test("RL-11'));
+  assert.doesNotMatch(rl10, /pruefeTicker|readdirSync/);
+  assert.match(rl10, /älter als der jüngste Bericht/);
+  const eintrag = MANIFEST.tests.find((t) => t.file === "reel-fakten.test.mjs");
+  const blocks = (f) => beruehrt(f, eintrag.blockingWhenPrTouches).length > 0;
+  for (const f of ["aktie/reel-content/AIAI.json", "aktie/reel-content/index.json", "products/aktie/producer/reel-fakten.mjs", "quant/data/sec/consumer/CIK0000000001.json",
+                   "discover/data/stocks/US_REAL/AIAI.json", "core/tests/state/reel-fakten.test.mjs"]) assert.equal(blocks([f]), true, f);
+  /* fremde PRs wie #3226/#3228 blockiert der Datenbefund nicht */
+  assert.equal(blocks(["insights/artikel/2026-12-24.json", "products/insights/build.mjs", "docs/publishing/HANDBUCH.md"]), false);
+  /* Zeitplan: roter Zustandstest = Issue pipeline-alarm */
+  const ci = lies(".github/workflows/core-ci.yml");
+  const live = ci.slice(ci.indexOf("\n  live:\n"));
+  assert.match(live, /ALARM_SOURCE: zustandstests/);
+  assert.match(live, /RESULT_ZUSTAND: \$\{\{ steps\.state\.outcome \}\}/);
+  assert.match(live, /issues: write/);
+});
