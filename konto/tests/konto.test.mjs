@@ -171,7 +171,8 @@ test('Watchlist-Seite: Kennzahlen nur aus der gemeinsamen Uebersicht, kein Gesam
   for (const [p, on] of [['index.html', 'Konto'], ['abo/index.html', 'Konto'], ['einstellungen/index.html', 'Konto'], ['watchlist/index.html', 'Ich']]) {
     const html = readFileSync(join(ROOT, p), 'utf8');
     assert.match(html, /<html lang="de" data-vu-tabs="inhalt">/, p);
-    assert.match(html, /<meta name="theme-color" content="#08080a">/, p + ': dunkel als Standard');
+    assert.match(html, /<meta name="theme-color" content="#ffffff">/, p + ': hell als Standard (Owner 25.12.2026)');
+    assert.match(html, /var w="light";try\{var v=localStorage\.getItem\("vu-discover-theme-v1"\);if\(v==="dark"\|\|v==="light"\)w=v;\}/, p + ': gespeicherte Wahl (auch Dunkel) gilt');
     const tabs = html.match(/<nav class="md-tabs" aria-label="Mein Bereich">([^]*?)<\/nav>/);
     assert.ok(tabs, p + ': Reiter im Inhalt');
     assert.deepEqual([...tabs[1].matchAll(/<a class="md-tab" href="([^"]+)"( aria-current="page")?>([^<]+)<\/a>/g)].map((m) => [m[3], m[1], !!m[2]]),

@@ -23,6 +23,15 @@ Mitgenutzt seit 24.12.2026 von `core/tests/europe-discover-refresh.test.mjs`, Te
 gehaltenen Titel. Auf dem Live-Stand vom 23.12.2026 waren es an XETR, XCSE, XSTO und XSWX wegen der Feiertage nur
 3 Sitzungen (Lauf 51445783669, „Missing expected rejection“). Der Test prueft diese Vorbedingung selbst.
 
+Seit 25.12.2026 ist dieser Stand der Ausgangsstand aller Szenario-Tests der drei Refresh-Testdateien
+`core/tests/europe-discover-refresh.test.mjs`, `europe-discover-schedule.test.mjs` und `europe-discover-known-invalid.test.mjs`.
+Sie laufen im Abend-Refresh und im Close-Fill als Tor vor dem Commit und leiten ihr Laufdatum aus dem juengsten Schluss ab
+(+10 Tage). Auf dem Live-Stand hing ihr Ergebnis deshalb am Kalendertag und an dem, was der Lauf gerade geschrieben hatte
+(Laeufe 50737568037, 50906906246, 51010363857, 51445783669); ausserhalb von Feiertagswochen waeren zudem die vom Refresh
+nicht angefragten Fiscal-Titel zum Laufdatum aelter als 7 Sitzungen und gesperrt gewesen. Mit diesem Stand ist das Laufdatum
+fest (2026-12-28T18:00Z); `core/tests/europe-refresh-frozen-baseline.test.mjs` haelt Quell-Commit, Laufdatum und die
+Vorbedingungen fest. Wird das Buendel aus einem anderen Commit neu gebaut, ist dieser Test anzupassen.
+
 ## Inhalt
 
 `publication.json.br` (Brotli-JSON `{ meta, files }`; entpackt rund 87 MB): Manifest, Katalog, Kalender sowie

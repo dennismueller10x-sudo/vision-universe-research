@@ -75,7 +75,7 @@ test('RP-2 · Rechenkern: Rezept filtert und sortiert, Link trägt das Rezept, W
 
 test('RP-3 · Seite: Rahmen, Skript-Reihenfolge, PDF-Regeln nur in #pdf, Release-Bau schreibt den Datenstand', () => {
   const html = read('reports/index.html');
-  assert.match(html, /<vu-navigation theme="dark" theme-switch no-preview><\/vu-navigation><script>[^<]*data-theme[^<]*<\/script><script src="\/assets\/site-navigation\.js"><\/script>/);
+  assert.match(html, /<vu-navigation theme="light" theme-switch no-preview><\/vu-navigation><script>[^<]*data-theme[^<]*<\/script><script src="\/assets\/site-navigation\.js"><\/script>/);
   const order = ['/reports/data/data.js', '/reports/core.js', '/reports/app.js'].map((p) => html.indexOf('src="' + p));
   assert.ok(order[0] > 0 && order[0] < order[1] && order[1] < order[2]);
   assert.match(read('reports/app.js'), /if \(!V\) \{[^}]*Reports sind gerade nicht erreichbar/, 'ohne Datenstand eine Meldung, kein Fehler');

@@ -199,6 +199,110 @@ class Meta(unittest.TestCase):
             self.assertTrue(f["manager"] and f["style"], f["slug"])
         self.assertIn("pershing-square", slugs)
 
+    def test_every_required_investor_has_pinned_cik(self):
+        # Ohne hinterlegte CIK hängt ein Investor am SEC-Sammeldatensatz; fehlt der,
+        # bleibt sein Portfolio alt (Lauf vom 21.12.2026: 25 von 76).
+        for f in FUND_META:
+            if f.get("optional"):
+                continue
+            self.assertRegex(f.get("cik") or "", r"^\d{10}$", f["slug"])
+
+
+class _Patched(unittest.TestCase):
+    def patch(self, name, value):
+        old = getattr(m, name)
+        setattr(m, name, value)
+        self.addCleanup(setattr, m, name, old)
+
+
+class BulkLookup(_Patched):
+    def setUp(self):
+        self.patch("REQUEST_DELAY", 0)
+        self.patch("parse_bulk_quarter", lambda zf: zf)
+
+    def test_walks_back_past_two_missing_quarters(self):
+        # Stand Dezember 2026: sep-nov und jun-aug fehlen bei der SEC, mar-may ist da.
+        tried = []
+
+        def download(url):
+            tried.append(url)
+            if "01mar2026-31may2026" in url:
+                return {"0000000001": {"reportDate": "2026-03-31"}}
+            raise RuntimeError("HTTP Error 404")
+        self.patch("download_bulk_url", download)
+        self.patch("http_get", lambda url, **kw: b"<html></html>")
+        period, data = m.load_latest_bulk(date(2026, 12, 21))
+        self.assertEqual(period, "2026-03-31")
+        self.assertEqual(len(data), 1)
+        # zwei fehlende Quartale je zwei Ablageorte, dann der erste Ablageort des dritten
+        self.assertEqual(len(tried), 5)
+
+    def test_uses_renamed_dataset_from_index_page(self):
+        page = (b'<a href="/files/structureddata/data/form-13f-data-sets/2026q3_form13f.zip">Q3</a>'
+                b'<a href="/files/structureddata/data/form-13f-data-sets/01mar2026-31may2026_form13f.zip">x</a>')
+
+        def download(url):
+            if url.endswith("/2026q3_form13f.zip"):
+                return {"1": {"reportDate": "2026-09-30"}, "2": {"reportDate": "2026-09-30"},
+                        "3": {"reportDate": "2026-06-30"}}
+            raise RuntimeError("HTTP Error 404")
+        self.patch("download_bulk_url", download)
+        self.patch("http_get", lambda url, **kw: page)
+        period, data = m.load_latest_bulk(date(2026, 12, 21))
+        self.assertEqual(period, "2026-09-30")
+        self.assertEqual(len(data), 3)
+
+    def test_nothing_found_returns_empty(self):
+        def download(url):
+            raise RuntimeError("HTTP Error 404")
+        self.patch("download_bulk_url", download)
+        self.patch("http_get", lambda url, **kw: b"")
+        self.assertEqual(m.load_latest_bulk(date(2026, 12, 21)), (None, {}))
+
+    def test_index_links_absolute_and_unique(self):
+        page = '<a href="/a/x_form13f.zip">1</a><a href="/a/x_form13f.zip">2</a><a href="/a/other.zip">3</a>'
+        self.assertEqual(m.bulk_links_from_index(page), ["https://www.sec.gov/a/x_form13f.zip"])
+
+
+class Resolve(_Patched):
+    SUB = {"name": "ValueAct Holdings, L.P."}
+    FILINGS = {"form": ["13F-HR"], "accessionNumber": ["0001-26-1"], "filingDate": ["2026-11-16"],
+               "reportDate": ["2026-09-30"]}
+
+    def test_pinned_cik_needs_no_bulk(self):
+        self.patch("load_submissions", lambda cik, need=8: (self.SUB, self.FILINGS))
+        self.patch("fts_newer_ciks", lambda *a: self.fail("keine Namenssuche bei hinterlegter CIK"))
+        meta = {"slug": "valueact", "cik": "0001418814", "match": "VALUEACT"}
+        self.assertEqual(m.resolve_fund(meta, {}, None)[0], "0001418814")
+
+    def test_name_search_is_fallback_without_bulk(self):
+        self.patch("load_submissions", lambda cik, need=8: (self.SUB, self.FILINGS))
+        self.patch("fts_newer_ciks", lambda meta, since, exclude: [("0001418814", "ValueAct Holdings", "2026-09-30")])
+        meta = {"slug": "valueact", "cik": None, "match": "VALUEACT"}
+        self.assertEqual(m.resolve_fund(meta, {}, None)[0], "0001418814")
+
+    def test_unresolvable_raises(self):
+        self.patch("fts_newer_ciks", lambda meta, since, exclude: [])
+        with self.assertRaises(RuntimeError):
+            m.resolve_fund({"slug": "x", "cik": None, "match": "NIEMAND"}, {}, None)
+
+
+class Alarms(unittest.TestCase):
+    ERR = [{"slug": f"f{i}", "name": "F", "error": "x"} for i in range(25)]
+
+    def test_run_of_2026_12_21_is_red(self):
+        alarms = m.run_alarms({}, self.ERR, 920)
+        self.assertEqual(len(alarms), 2)
+        self.assertIn("25 Investoren", alarms[1])
+
+    def test_few_errors_with_bulk_stay_green(self):
+        self.assertEqual(m.run_alarms({"1": {}}, self.ERR[:m.MAX_CURATED_ERRORS], 920), [])
+        self.assertEqual(len(m.run_alarms({"1": {}}, self.ERR[:m.MAX_CURATED_ERRORS + 1], 920)), 1)
+
+    def test_missing_bulk_is_red_unless_allowed(self):
+        self.assertEqual(len(m.run_alarms({}, [], 920)), 1)
+        self.assertEqual(m.run_alarms({}, [], 920, allow_no_bulk=True), [])
+
 
 if __name__ == "__main__":
     unittest.main()

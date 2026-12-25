@@ -196,13 +196,15 @@ test('Kopf-Skript: Freigabe im Speicher -> vu-open und Farbschema der App; sonst
     return {cls: d.className, theme: attrs['data-theme']};
   };
   const ok = JSON.stringify({version: 2, key: 'x', expiresAt: Date.now() + 60000});
-  assert.deepEqual(run({[STORAGE_KEY]: ok}), {cls: 'vu-open', theme: 'dark'}, 'App-Standard ist dunkel');
+  assert.deepEqual(run({[STORAGE_KEY]: ok}), {cls: 'vu-open', theme: 'light'}, 'App-Standard ist hell (Owner 25.12.2026)');
   assert.deepEqual(links.map((l) => [l.rel, l.as, l.crossOrigin, l.href]), [['preload', 'fetch', 'anonymous', '/__research/content/x.html?v=1']], 'mit Freigabe: Originaldokument wird vorab geholt');
   links.length = 0;
+  assert.deepEqual(run({[STORAGE_KEY]: ok}, '/discover/', true), {cls: 'vu-open', theme: 'light'}, 'dunkles Geraet aendert den Standard nicht');
+  assert.deepEqual(run({[STORAGE_KEY]: ok, 'vu-discover-theme-v1': 'dark'}), {cls: 'vu-open', theme: 'dark'}, 'gespeicherte Wahl Dunkel gilt');
   assert.deepEqual(run({[STORAGE_KEY]: ok, 'vu-discover-theme-v1': 'light'}), {cls: 'vu-open', theme: 'light'});
   assert.deepEqual(run({[STORAGE_KEY]: ok, 'vu-discover-theme-v1': 'dark'}, '/'), {cls: 'vu-open', theme: 'dark'});
   assert.deepEqual(run({[STORAGE_KEY]: ok}, '/'), {cls: 'vu-open', theme: 'light'}, 'Startseite ohne Wahl: hell wie ihr eigenes Kopf-Skript');
-  assert.deepEqual(run({[STORAGE_KEY]: ok}, '/', true), {cls: 'vu-open', theme: 'dark'});
+  assert.deepEqual(run({[STORAGE_KEY]: ok}, '/', true), {cls: 'vu-open', theme: 'light'}, 'Startseite folgt dem Geraet nicht mehr');
   for (const bad of [{}, {[STORAGE_KEY]: 'kaputt'}, {[STORAGE_KEY]: JSON.stringify({expiresAt: Date.now() - 1})}, {[STORAGE_KEY]: 'null'}])
     { links.length = 0; assert.deepEqual(run(bad), {cls: '', theme: undefined}); assert.equal(links.length, 0, 'ohne Freigabe kein Preload'); }
   assert.match(EARLY_OPEN_STYLE, /html\.vu-open main\{visibility:hidden\}/);

@@ -1,51 +1,144 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "FWDI",
-  "stand": "2026-12-09",
-  "datenstand": "2026-06-30",
-  "hook": "Ein Produktdesigner, dessen Bilanz zu 42 % aus *Krypto* besteht.",
+  "stand": "2026-12-25",
+  "datenstand": "2026-09-30",
+  "hook": "Ein Produktdesigner, dessen Bilanz zu 93 % aus *Krypto* besteht.",
   "satz": "Forward Industries entwirft Geräte für Medizin- und Technikfirmen und hält seit September 2025 einen großen Bestand der Kryptowährung Solana.",
   "karte": "Designfirma mit Solana-Schatz",
   "bausteine": [
-    { "icon": "gear", "name": "Produktdesign" },
-    { "icon": "coin", "name": "Solana" },
-    { "icon": "lock", "name": "Staking" }
+    {
+      "icon": "gear",
+      "name": "Produktdesign"
+    },
+    {
+      "icon": "coin",
+      "name": "Solana"
+    },
+    {
+      "icon": "lock",
+      "name": "Staking"
+    }
   ],
   "segmente": {
-    "gj": 2025,
+    "gj": 2026,
     "einheit": "Mio. $",
     "items": [
-      { "name": "Design", "icon": "gear", "umsatz": 13.6, "gewinn": -5.2, "text": "Entwicklung von Hard- und Software für Kunden. 13,6 Mio. $ Umsatz, 5,2 Mio. $ Verlust vor Steuern." },
-      { "name": "Digitale Werte", "icon": "coin", "umsatz": 4.6, "gewinn": -156.2, "text": "Staking-Erträge aus Solana. 4,6 Mio. $ Umsatz, aber 156,2 Mio. $ Verlust durch den gefallenen Solana-Wert." }
+      {
+        "name": "Digitale Werte",
+        "icon": "coin",
+        "umsatz": 38.6,
+        "gewinn": -525.7,
+        "text": "Staking-Erträge aus Solana. 38,6 Mio. $ Umsatz, aber 525,7 Mio. $ Verlust vor Steuern durch den gefallenen Solana-Wert."
+      },
+      {
+        "name": "Design",
+        "icon": "gear",
+        "umsatz": 15,
+        "gewinn": 0,
+        "text": "Entwicklung von Hard- und Software für Kunden. 15,0 Mio. $ Umsatz, vor Steuern knapp im Plus (7.000 $)."
+      }
     ]
   },
   "schaetzfrage": {
-    "frage": "Wie viel Prozent der Bilanzsumme waren Ende Juni 2026 Solana-Token?",
-    "antwort": 42,
+    "frage": "Wie viel Prozent der Bilanzsumme waren Ende September 2026 Solana und gleichgestellte Token?",
+    "antwort": 93,
     "einheit": "%",
-    "text": "255,3 Mio. $ Solana bei 602,5 Mio. $ Bilanzsumme am 30.06.2026. Ende September 2025 waren es 1,43 Mrd. $ bei 1,47 Mrd. $."
+    "text": "Rund 1,00 Mrd. $ bei 1,08 Mrd. $ Bilanzsumme am 30.09.2026. Ein Jahr zuvor waren es 1,43 Mrd. $ bei 1,47 Mrd. $."
   },
   "staerken": [
-    { "icon": "coin", "titel": "Großer Solana-Bestand", "kurz": "Rund 3,47 Mio. SOL-Token.", "text": "Zum 30.06.2026 hielt Forward 3.472.000 Solana-Token im Wert von 255,3 Mio. $ (Einstandswert 462,7 Mio. $). Ende September 2025 waren es noch 6.854.000 Token." },
-    { "icon": "pct", "titel": "Laufender Ertrag", "kurz": "34,1 Mio. $ Staking in 9 Monaten.", "text": "Für das Mitwirken am Solana-Netz bekommt die Firma Token-Belohnungen: 34,1 Mio. $ in den neun Monaten bis 30.06.2026, davon 7,3 Mio. $ im Quartal." },
-    { "icon": "users", "titel": "Wechsel an der Spitze", "kurz": "Ryan Navi wird Chef ab 2027.", "text": "Ryan Navi, seit Dezember 2025 Anlagechef, wird zum 1. Januar 2027 Chef. Er folgt dem Interimschef Michael Pruitt, der Ende 2026 aus den Ämtern scheidet und im Verwaltungsrat bleibt." }
+    {
+      "icon": "coin",
+      "titel": "Großer Solana-Bestand",
+      "kurz": "Rund 8,5 Mio. SOL und Gleichwertiges.",
+      "text": "Zum 30.09.2026 meldete Forward 8.501.298 SOL und gleichgestellte Token im Wert von rund 1,00 Mrd. $ (Kurs 118,06 $). Am 11.12.2026 waren es rund 8,48 Mio."
+    },
+    {
+      "icon": "pct",
+      "titel": "Laufender Ertrag",
+      "kurz": "38,6 Mio. $ Staking im Jahr 2026.",
+      "text": "Für das Mitwirken am Solana-Netz bekommt die Firma Token-Belohnungen: 38,6 Mio. $ im Geschäftsjahr 2026 nach 4,6 Mio. $ im Vorjahr."
+    },
+    {
+      "icon": "users",
+      "titel": "Wechsel an der Spitze",
+      "kurz": "Ryan Navi wird Chef ab 2027.",
+      "text": "Ryan Navi, seit Dezember 2025 Anlagechef, wird zum 1. Januar 2027 Chef. Er folgt dem Interimschef Michael Pruitt, der Ende 2026 aus den Ämtern scheidet und im Verwaltungsrat bleibt."
+    }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Schwankender Kryptokurs", "kurz": "937,7 Mio. $ Verlust in 9 Monaten.", "text": "Fällt der Solana-Preis, wird der Bestand abgewertet: Nettoverlust 937,7 Mio. $ in den neun Monaten bis 30.06.2026. Im November 2026 kamen 50 Mio. $ Bankkredit dazu, besichert mit Solana." },
-    { "icon": "factory", "titel": "Schrumpfendes Design", "kurz": "13,6 statt 20,0 Mio. $ Umsatz.", "text": "Das alte Designgeschäft verlor 2025 Umsatz, die Bruttomarge fiel von 25,9 % auf 5,7 %, weil weniger Projekte die Leute auslasteten." },
-    { "icon": "scale", "titel": "Unklare Regeln", "kurz": "Krypto-Regulierung im Wandel.", "text": "Laut Jahresbericht sind Recht, Steuern und Aufsicht für digitale Werte unsicher. Neue Regeln können Staking oder den Bestand treffen." }
+    {
+      "icon": "down",
+      "titel": "Schwankender Kryptokurs",
+      "kurz": "548,0 Mio. $ Verlust im Jahr 2026.",
+      "text": "Fällt der Solana-Preis, wird der Bestand abgewertet: Nettoverlust 548,0 Mio. $ im Geschäftsjahr bis September 2026 nach 167,0 Mio. $ im Vorjahr."
+    },
+    {
+      "icon": "bank",
+      "titel": "Kredite auf den Bestand",
+      "kurz": "201,4 Mio. $ Schulden (11.12.2026).",
+      "text": "Ende September 2026 standen 167,5 Mio. $ Kredit von Galaxy offen, besichert mit Solana-Token. Am 11.12.2026 lagen die Schulden bei Geldgebern bei 201,4 Mio. $."
+    },
+    {
+      "icon": "scale",
+      "titel": "Unklare Regeln",
+      "kurz": "Krypto-Regulierung im Wandel.",
+      "text": "Laut Jahresbericht sind Recht, Steuern und Aufsicht für digitale Werte unsicher. Neue Regeln können Staking oder den Bestand treffen."
+    }
   ],
   "quiz": {
-    "frage": "Wie viele Mitarbeiter hatte Forward Ende November 2025?",
-    "optionen": ["Etwa 6", "Etwa 60", "Etwa 600"],
+    "frage": "Wie viele Mitarbeiter hatte Forward im Dezember 2026?",
+    "optionen": [
+      "Etwa 7",
+      "Etwa 70",
+      "Etwa 700"
+    ],
     "richtig": 1,
-    "text": "Rund 60 Beschäftigte, fast alle in Vollzeit – bei einem Solana-Bestand von 255,3 Mio. $ (30.06.2026)."
+    "text": "Rund 70 Beschäftigte, fast alle in Vollzeit – bei Solana-Beständen von rund 1,00 Mrd. $ (30.09.2026)."
   },
   "belege": [
-    { "titel": "Forward Industries: Ergebnisse Geschäftsjahr 2025 (Pressemitteilung, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/38264/000168316825009073/forward_ex-9901.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Forward Industries: Jahresbericht Geschäftsjahr 2025 (Form 10-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/38264/000168316825009068/forward_i10k-093025.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Forward Industries: Quartalsbericht zum 30.06.2026 (Form 10-Q, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/38264/000168316826006270/forward_i10q-063026.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Forward Industries: Wechsel des Chefs (Form 8-K, 04.12.2026, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/38264/000168316826009312/forward_8k.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Forward Industries: Kreditvertrag mit Erebor Bank (Form 8-K, 19.11.2026, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/38264/000168316826008965/forward_8k.htm", "abgerufen": "2026-12-09" }
+    {
+      "titel": "Forward Industries: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Form 8-K, Anlage 99.1, 17.12.2026, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/38264/000168316826009621/forward_ex9901.htm",
+      "abgerufen": "2026-12-25"
+    },
+    {
+      "titel": "Forward Industries: Jahresbericht Geschäftsjahr 2026 (Form 10-K, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/38264/000168316826009669/forward_i10k-093026.htm",
+      "abgerufen": "2026-12-25"
+    },
+    {
+      "titel": "Forward Industries: Sparten im Jahresbericht 2026 (Form 10-K, Anhang Segmente, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/38264/000168316826009669/R76.htm",
+      "abgerufen": "2026-12-25"
+    },
+    {
+      "titel": "Forward Industries: Wechsel des Chefs (Form 8-K, 04.12.2026, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/38264/000168316826009312/forward_8k.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Forward Industries: Kreditvertrag mit Erebor Bank (Form 8-K, 19.11.2026, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/38264/000168316826008965/forward_8k.htm",
+      "abgerufen": "2026-12-09"
+    }
+  ],
+  "zuletzt": [
+    {
+      "datum": "2026-12-17",
+      "art": "ergebnis",
+      "text": "Geschäftsjahr 2026: Umsatz 53,6 Mio. $ nach 18,2 Mio. $, Nettoverlust 548,0 Mio. $. Rückkauf eigener Aktien für 76,2 Mio. $.",
+      "beleg": [
+        0
+      ]
+    },
+    {
+      "datum": "2026-12-04",
+      "art": "chefwechsel",
+      "text": "Ryan Navi wird zum 1. Januar 2027 Chef und folgt auf Interimschef Michael Pruitt.",
+      "beleg": [
+        3
+      ]
+    }
   ]
 }

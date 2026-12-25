@@ -234,7 +234,7 @@ function head({ title, description, canonical, kanonisch, image, type = 'website
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#08080a">
+<meta name="theme-color" content="#ffffff">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
@@ -252,7 +252,7 @@ ${image ? `<meta property="og:image" content="${SITE}${image}">\n<meta name="twi
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site-navigation.css">
 <link rel="stylesheet" href="/assets/vu-ui.css?v=${VUUI.VERSION}">
-<script>(function(){var w="dark";try{var v=localStorage.getItem("vu-discover-theme-v1");if(v==="dark"||v==="light")w=v;}catch(e){}var h=document.documentElement;h.setAttribute("data-theme",w);h.setAttribute("data-theme-mode",w);var t=document.querySelector('meta[name="theme-color"]');if(t)t.setAttribute("content",w==="dark"?"#08080a":"#ffffff");})();</script>
+<script>(function(){var w="light";try{var v=localStorage.getItem("vu-discover-theme-v1");if(v==="dark"||v==="light")w=v;}catch(e){}var h=document.documentElement;h.setAttribute("data-theme",w);h.setAttribute("data-theme-mode",w);var t=document.querySelector('meta[name="theme-color"]');if(t)t.setAttribute("content",w==="dark"?"#08080a":"#ffffff");})();</script>
 <link rel="stylesheet" href="${css}">
 ${extra}</head>
 <body class="in-body vu-ui"><vu-navigation theme="light" theme-switch no-preview></vu-navigation><script>document.querySelector("vu-navigation").setAttribute("theme",document.documentElement.getAttribute("data-theme")||"light");</script><script src="/assets/site-navigation.js"></script><script>if(window.VUNavigation)window.VUNavigation.dock({});</script><script>if(window.VUNavigation)window.VUNavigation.hinweis("editorial");</script>
@@ -427,7 +427,7 @@ function reportsSeite(reports) {
   return head({ title: 'Reports · Aktienreports von Vision Universe', description: 'Aktienreports von Vision Universe: einzelne Unternehmen ausführlich, mit Geschäftsmodell, Zahlen und Daten.', canonical: '/insights/reports/', image: TEILBILD }) + `<main id="in-main" class="in-wrap">
 ${tabs('reports')}
 <header class="in-hub"><span class="in-kicker">Reports</span><h1>Aktienreports</h1><p class="in-lead">Ein Unternehmen ausführlich: Geschäftsmodell, Zahlen, Bewertung im Vergleich und was die Daten von Vision Universe zeigen. Neue Reports erscheinen hier.</p></header>
-${reports.length ? `${reports.filter((r) => r.seiten).map((r) => reportTeaser(r, true)).join('\n')}${ohneSeiten.length ? `<div class="in-raster in-raster--karten">${ohneSeiten.map(reportKarte).join('')}</div>` : ''}` : `<div class="in-leer vu-box"><b>Der erste Aktienreport ist in Arbeit.</b><p>Bis dahin: jeden Tag neue Artikel unter Insights und jede Woche das Aktienmagazin.</p><div class="in-links"><a class="vu-btn vu-btn--sm vu-btn--ink" href="/insights/magazin/">Zum Aktienmagazin${ICON.next}</a><a class="vu-btn vu-btn--sm vu-btn--line" href="/insights/">Zu den Artikeln</a></div></div>`}
+${reports.length ? `${reports.filter((r) => r.seiten).map((r) => reportTeaser(r, true)).join('\n')}${ohneSeiten.length ? `<div class="in-raster in-raster--karten">${ohneSeiten.map(reportKarte).join('')}</div>` : ''}` : `<div class="in-leer vu-box"><b>Der erste Aktienreport ist in Arbeit.</b><p>Bis dahin: jeden Tag neue Artikel unter Insights und das Aktienmagazin.</p><div class="in-links"><a class="vu-btn vu-btn--sm vu-btn--ink" href="/insights/magazin/">Zum Aktienmagazin${ICON.next}</a><a class="vu-btn vu-btn--sm vu-btn--line" href="/insights/">Zu den Artikeln</a></div></div>`}
 ${weiterHeft()}
 ${ende}
 </main>
