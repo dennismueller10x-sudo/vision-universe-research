@@ -30,13 +30,32 @@
   function isoDay(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
 
   /* ---------------------------------------------------------- Tagesbewegung */
+  /* Der Tag steht sichtbar in der Pille: Neben einer älteren Überschrift („… stürzen ab“) las sich die Bewegung des letzten Handelstags
+     wie die des Artikels. */
   function chgHtml(v, date) {
     var num = Math.abs(v * 100).toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     var dir = v > 0 ? '' : v < 0 ? ' vu-chg--down' : ' vu-chg--flat', arrow = v > 0 ? '▲' : v < 0 ? '▼' : '◆', sign = v > 0 ? '+' : v < 0 ? '−' : '';
     var when = date ? ' am ' + date.split('-').reverse().join('.') : '';
-    return '<span role="img" class="vu-chg' + dir + '" aria-label="' + (v > 0 ? 'Plus ' : v < 0 ? 'Minus ' : 'Unverändert ') + num + ' Prozent' + when + '"><span aria-hidden="true">' + arrow + '</span> ' + sign + num + '&nbsp;%</span>';
+    return '<span role="img" class="vu-chg' + dir + '" aria-label="' + (v > 0 ? 'Plus ' : v < 0 ? 'Minus ' : 'Unverändert ') + num + ' Prozent' + when + '"><span aria-hidden="true">' + arrow + '</span> ' + sign + num + '&nbsp;%' + (date ? '<small>' + date.slice(8, 10) + '.' + date.slice(5, 7) + '.</small>' : '') + '</span>';
   }
   var seriesCache = {};
+  function fill(t, change, date) {
+    $$('[data-in-chg="' + t + '"]').forEach(function (s) { s.innerHTML = chgHtml(change, date); }); /* nur Zahlen und feste Zeichen */
+  }
+  /* Europa: Die Kennung steht im Artikel (data-in-eu, aus dem Datenschnappschuss); Reihe und Tagesveränderung wie auf der
+     Europa-Aktienseite (discover/engines/europe-detail.js#lastSession). */
+  function euOf(t) { var s = doc.querySelector('[data-in-chg="' + t + '"][data-in-eu]'); return s ? s.getAttribute('data-in-eu') : null; }
+  var euScript = null;
+  function europeMove(t, sid) {
+    euScript = euScript || (root.VUDiscover && root.VUDiscover.EuropeDetail ? Promise.resolve(true) : script('/discover/engines/europe-detail.js'));
+    var reihe = fetch('/discover/data/europe/series/' + encodeURIComponent(sid) + '.json', { credentials: 'omit' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+    Promise.all([euScript, reihe]).then(function (a) {
+      var E = root.VUDiscover && root.VUDiscover.EuropeDetail, d = E && a[1] && a[1].securityId === sid ? E.lastSession(a[1].points) : null;
+      /* Mehr als sieben Tage zwischen zwei Schlüssen ist keine Tagesbewegung (wie published-close.js). */
+      if (!d || typeof d.changePct !== 'number' || (Date.parse(d.date) - Date.parse(d.previousDate)) / 864e5 > 7) return;
+      fill(t, d.changePct / 100, d.date);
+    });
+  }
   function moves() {
     var slots = $$('[data-in-chg]');
     if (!slots.length) return;
@@ -47,14 +66,15 @@
       var today = isoDay(new Date());
       var tickers = slots.map(function (s) { return s.getAttribute('data-in-chg'); }).filter(function (t, i, a) { return a.indexOf(t) === i; });
       tickers.forEach(function (t) {
-        var sid = null;
+        var sid = null, eu = euOf(t);
+        if (eu) { europeMove(t, eu); return; }
         try { sid = Id.securityIdForTicker(t); } catch (e) { sid = null; }
         if (!sid) return;
         var p = seriesCache[t] || (seriesCache[t] = fetch('/quant/data/market/discover-series/' + sid + '.json', { credentials: 'omit' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }));
         p.then(function (series) {
           var d = series ? PC.dayChange(series, today) : null;
           if (!d || typeof d.change !== 'number') return;
-          $$('[data-in-chg="' + t + '"]').forEach(function (s) { s.innerHTML = chgHtml(d.change, d.date); }); /* nur Zahlen und feste Zeichen */
+          fill(t, d.change, d.date);
         });
       });
     });

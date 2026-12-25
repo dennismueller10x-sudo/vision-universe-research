@@ -333,12 +333,13 @@
     if (!rulesP) rulesP = (VS.rules ? VS.rules() : Promise.reject()).then(function (r) { var Fd = global.VUVorsorge && global.VUVorsorge.Funding; return Fd ? { Fd: Fd, rule: Fd.selectRule(r, "DE-ALTERSVORSORGEDEPOT", "2027-01-01") } : null; }).catch(function () { return null; });
     return rulesP;
   }
+  /* zul: Zulagen je Jahr (Liste, enden mit dem Kindergeld) */
   function project(p, terW, zul) {
     var out = [3, 5, 7].map(function (g) {
       var r = (g - terW) / 100, v = p.start, ein = p.start, zs = 0, pts = [v];
       for (var y = 1; y <= p.jahre; y++) {
         for (var mo = 0; mo < 12; mo++) { v = v * Math.pow(1 + r, 1 / 12) + p.rate; ein += p.rate; }
-        if (zul) { v += zul; zs += zul; }
+        if (zul && zul[y - 1]) { v += zul[y - 1]; zs += zul[y - 1]; }
         pts.push(v);
       }
       return { g: g, end: v, ein: ein, zul: zs, pts: pts };
@@ -349,7 +350,7 @@
     var q = rt.query || {};
     if (q.add) { W.mixAdd(q.add); history.replaceState(null, "", "#/etfs/mix"); }
     var P = (function () { try { return JSON.parse(localStorage.getItem(MIXKEY + "-p")) || {}; } catch (e) { return {}; } })();
-    var p = { start: isNum(P.start) ? P.start : 0, rate: isNum(P.rate) ? P.rate : 150, jahre: isNum(P.jahre) ? P.jahre : 30, av: !!P.av, kids: isNum(P.kids) ? P.kids : 0 };
+    var p = { start: isNum(P.start) ? P.start : 0, rate: isNum(P.rate) ? P.rate : 150, jahre: isNum(P.jahre) ? P.jahre : 30, av: !!P.av, kids: isNum(P.kids) ? P.kids : 0, kj: isNum(P.kj) ? P.kj : 10 };
     var per = "5J";
     var root = render('<div class="ew-load" role="status">Wird geladen …</div>');
     Promise.all([W.liste(), avRules()]).then(function (res) {
@@ -396,6 +397,7 @@
           '<div class="ez-in"><label><span>Monatlich</span><input type="number" inputmode="decimal" min="0" step="25" id="ez-rate" value="' + p.rate + '"><i>€</i></label><label><span>Einmalig</span><input type="number" inputmode="decimal" min="0" step="500" id="ez-start" value="' + p.start + '"><i>€</i></label><label><span>Jahre</span><input type="number" inputmode="numeric" min="1" max="50" id="ez-jahre" value="' + p.jahre + '"></label></div>' +
           '<button type="button" class="ez-sw" id="ez-av" aria-pressed="' + p.av + '"><i></i><span><b>Im Altersvorsorgedepot</b>mit staatlicher Zulage ab 2027</span></button>' +
           '<div class="ez-kids" id="ez-kids"' + (p.av ? "" : " hidden") + '><span>Kinder mit Kindergeld</span>' + [0, 1, 2, 3].map(function (k) { return '<button type="button" data-k="' + k + '" aria-pressed="' + (p.kids === k) + '">' + (k === 3 ? "3+" : k) + '</button>'; }).join("") + '</div>' +
+          '<div class="ez-in" id="ez-kjx" style="margin-top:8px"' + (p.av && p.kids ? "" : " hidden") + '><label style="grid-column:1/-1"><span>Kindergeld läuft noch, Jahre (Annahme)</span><input type="number" inputmode="numeric" min="1" max="25" id="ez-kj" value="' + p.kj + '"></label></div>' +
           '<div id="ez-proj"></div></section>' +
           '<p class="ew-note">Wertentwicklung der Vergangenheit: gewichtet aus den Kursreihen der Anbieter, Anteile zu Beginn festgelegt, ohne Umschichten. Projektion: Modellrechnung mit angenommenen 3, 5 und 7 % im Jahr vor Kosten, abzüglich der gewichteten Kosten; keine Prognose, keine Garantie, ohne Steuern und Depotgebühren. Keine Anlageberatung.</p>';
         hist(); proj();
@@ -419,10 +421,11 @@
       }
       function proj() {
         var terW = m.reduce(function (a, x) { var r = L.by[x.i]; return a + x.w / 100 * (ok(r.t) ? r.t : 0.2); }, 0);
-        var zul = 0, zt = "";
+        var zul = null, zt = "";
         if (p.av && AV && AV.rule) {
-          var z = AV.Fd.altersvorsorgedepot(AV.rule, { ownContribution: p.rate * 12, children: Array.from({ length: p.kids }, function () { return {}; }) });
-          zul = z.total || 0; zt = z.eligible === false ? z.reason : "Zulage " + eur(zul) + " im Jahr (Grundzulage " + eur(z.basicAllowance) + (p.kids ? ", Kinder " + eur(z.childAllowance) : "") + ")";
+          var sch = AV.Fd.allowanceSchedule(AV.rule, { ownContribution: p.rate * 12, children: Array.from({ length: p.kids }, function () { return { years: p.kj }; }) }, p.jahre), z = sch.first, split = AV.Fd.contractSplit(AV.rule, p.rate);
+          zul = sch.perYear; zt = z.eligible === false ? z.reason : "Zulage " + eur(z.total) + " im Jahr (Grundzulage " + eur(z.basicAllowance) + (p.kids ? ", Kinder " + eur(z.childAllowance) + ", angenommen für " + p.kj + (p.kj === 1 ? " Jahr" : " Jahre") : "") + ")";
+          if (split.outside > 0) zt += ". Je Vertrag passen höchstens " + eur(split.maxMonthly) + " im Monat ins Altersvorsorgedepot; " + eur(split.outside) + " rechnen wir im freien Depot, ohne Zulage";
         } else if (p.av) zt = "Regelwerk wird geladen …";
         var S = project(p, terW, zul), mid = S[1];
         root.querySelector("#ez-proj").innerHTML = '<div class="ez-pr"><span class="ez-pr__l">Nach ' + p.jahre + ' Jahren, bei 5 % im Jahr</span><b class="ez-pr__v">' + eur(mid.end) + '</b>' +
@@ -442,7 +445,8 @@
           clearTimeout(s._t); s._t = setTimeout(body, 350); return;
         }
         var id = e.target.id;
-        if (id === "ez-rate" || id === "ez-start" || id === "ez-jahre") { var v = Math.max(0, +e.target.value || 0); p[id.slice(3)] = id === "ez-jahre" ? Math.min(50, Math.max(1, Math.round(v) || 1)) : v; save(); proj(); }
+        if (id === "ez-kj") { p.kj = Math.min(25, Math.max(1, Math.round(+e.target.value) || 1)); save(); proj(); return; }
+        if (id === "ez-rate" || id === "ez-start" || id === "ez-jahre") { var v = Math.min(id === "ez-rate" ? 1e5 : 1e7, Math.max(0, +e.target.value || 0)); p[id.slice(3)] = id === "ez-jahre" ? Math.min(50, Math.max(1, Math.round(v) || 1)) : v; save(); proj(); }
       });
       root.addEventListener("click", function (e) {
         var b = e.target.closest("button,a"); if (!b) return;
@@ -451,8 +455,8 @@
         if (b.hasAttribute("data-rm")) { m.splice(+b.getAttribute("data-rm"), 1); m = mixNorm(m); body(); return; }
         if (b.id === "ez-rg") { if (W.setDepot) W.setDepot(m.map(function (x) { return [x.i, Math.round(x.w * 100)]; })); return; }
         if (b.closest("#ez-per")) { per = b.getAttribute("data-p"); [].forEach.call(b.parentNode.children, function (x) { x.setAttribute("aria-pressed", x === b); }); hist(); return; }
-        if (b.id === "ez-av") { p.av = !p.av; b.setAttribute("aria-pressed", p.av); root.querySelector("#ez-kids").hidden = !p.av; save(); proj(); return; }
-        if (b.hasAttribute("data-k")) { p.kids = +b.getAttribute("data-k"); [].forEach.call(b.parentNode.querySelectorAll("button"), function (x) { x.setAttribute("aria-pressed", x === b); }); save(); proj(); }
+        if (b.id === "ez-av") { p.av = !p.av; b.setAttribute("aria-pressed", p.av); root.querySelector("#ez-kids").hidden = !p.av; root.querySelector("#ez-kjx").hidden = !(p.av && p.kids); save(); proj(); return; }
+        if (b.hasAttribute("data-k")) { p.kids = +b.getAttribute("data-k"); [].forEach.call(b.parentNode.querySelectorAll("button"), function (x) { x.setAttribute("aria-pressed", x === b); }); root.querySelector("#ez-kjx").hidden = !(p.av && p.kids); save(); proj(); }
       });
       VS.dm([], L.meta.generatedAt);
     });

@@ -91,6 +91,8 @@
     var V = D.Views || {};
     return V.Home && V.Home.title ? V.Home.title(row && row.title) : String((row && row.title) || '');
   }
+  /** Rangreihe ohne Trefferzahl (engines/reihen.js#ranksAll): Sie ordnet alle geprüften Aktien. */
+  function ranksAll(ctx, matched) { return D.Reihen.ranksAll(D.Reihen.available(ctx.meta, uid(ctx)), matched); }
   function shortLine(text) { return String(text || '').split(' — ')[0].replace(/\s*\.$/, ''); }
   function metaRows(ctx) {
     var u = ((ctx.meta && ctx.meta.rows) || []).filter(function (r) { return r.universeId === uid(ctx); })[0];
@@ -117,6 +119,8 @@
     var z = c && c.plain && c.plain.zahl;
     return z && z.label ? String(z.label).replace(/^in (\d+) Monaten$/, function (m, n) { return n + ' Mon.'; }).replace(/ · (\d+) Jahre$/, function (m, n) { return ' · ' + n + ' J.'; }) : '';
   }
+  /* Untergrenze der Reports (fest in US-Dollar), Darstellung nur über den gemeinsamen Formatierer */
+  function minCap() { var M = window.VUFx && window.VUFx.Format; return M ? M.formatCompact(3e8, 'USD', { numberLocale: 'de-DE', decimals: 0 }) : '300 Mio. USD'; }
   function price(c) { var p = val(c.price); return isNum(p) ? (D.Cards && D.Cards.money ? D.Cards.money(p, c.asOf) : '–') : '–'; }
 
   /* Kurslinie (C06 klein): Punkte der Karte oder die Reihe hinter priceSeries.path, erst wenn sichtbar. */
@@ -354,7 +358,7 @@
     var upToday = cards.filter(function (c) { return val(c.changePercent) > 0; }).length, hasToday = cards.filter(function (c) { return isNum(val(c.changePercent)); }).length;
     page.insertAdjacentHTML('beforeend', '<div class="vu-grid dv3-tiles" style="--vu-cols:3">' + U().tile('Aktien', String(total), total > n ? 'im Kern des Themas' : 'im Thema') +
       shareTile('12 Monate', up12, has12) + shareTile('Heute', upToday, hasToday) + '</div>' +
-      U().help('„' + up12 + ' / ' + has12 + ' im Plus“: ' + up12 + ' der ' + has12 + (total > n ? ' gezeigten' : '') + ' Firmen stehen heute höher als vor einem Jahr.') +
+      U().help('„' + up12 + ' / ' + has12 + ' im Plus“: ' + up12 + ' der ' + has12 + (total > n ? ' gezeigten' : '') + ' Firmen stehen heute höher als vor einem Jahr.' + (total > n ? ' Reports zählt nur Aktien ab ' + minCap() + ' Börsenwert, deshalb kann die Zahl dort abweichen.' : '')) +
       (theme.rowId && (total > n || (tm && tm.erweitert)) ? '<p class="vu-mu dv3-themescope">' + (total > n ? 'Gezeigt sind die ' + n + ' stärksten von ' + total + ' Aktien im Kern des Themas. ' : '') +
         (tm && tm.erweitert ? 'Weitere ' + tm.erweitert + ' nennen das Thema in ihrer Geschäftsbeschreibung (erweiterter Kreis). ' : '') +
         '<a href="/screener/?f=' + encodeURIComponent((tm && tm.erweitert ? 'themeWide' : 'theme') + ':in:' + theme.rowId.replace(/^thema-/, '')) + '">Alle im Screener</a></p>' : '') +
@@ -411,7 +415,7 @@
     var rows = strategyRows(ctx), by = {};
     rows.forEach(function (r) { by[r.rowId] = r; });
     var page = h('div', 'dv3 vu-ui dv3-strategien'), blick = by['im-blick'];
-    page.innerHTML = '<p class="vu-ltag">Discover · Strategien</p><h1 class="vu-lt">Strategien</h1><p class="vu-lead">' + rows.length + ' Auswahlen mit festen Regeln. Jede zeigt, wie viele Aktien die Regel heute erfüllen.</p>' +
+    page.innerHTML = '<p class="vu-ltag">Discover · Strategien</p><h1 class="vu-lt">Strategien</h1><p class="vu-lead">' + rows.length + ' Auswahlen mit festen Regeln. Jede zeigt, wie viele Aktien die Regel heute erfüllen; Ranglisten ordnen alle geprüften Aktien.</p>' +
       '<div class="vu-chips dv3-chips" role="group" aria-label="Gruppen"><button type="button" class="vu-chip" data-g="" aria-pressed="true">Alle ' + rows.length + '</button>' +
       GROUPS.map(function (g) { return '<button type="button" class="vu-chip" data-g="' + g.id + '" aria-pressed="false">' + esc(g.chip) + '</button>'; }).join('') + '</div>' +
       (blick ? '<a class="vu-box vu-box--ink dv3-feature" href="#/strategien/im-blick">' + U().hud('discover', 46) + '<span><span class="vu-ltag">Täglich neu</span><b>Heute im Blick</b><span>' +
@@ -419,7 +423,7 @@
       '<div class="dv3-groups"></div>' + U().help('Treffer: so viele der ' + (ctx.universeSize ? num(ctx.universeSize, 0) + ' ' : '') + 'US-Aktien erfüllen die Regel heute. Gezeigt werden je Auswahl die stärksten.') +
       U().next({ title: 'Aktien swipen', sub: 'Eine nach der anderen, nach rechts zum Merken.', href: '#/swipen' });
     root.appendChild(page);
-    var host = page.querySelector('.dv3-groups'), placed = {};
+    var host = page.querySelector('.dv3-groups');
     GROUPS.forEach(function (g) {
       var list = g.rows.map(function (id) { return by[id]; }).filter(Boolean);
       if (!list.length) return;
@@ -428,8 +432,8 @@
       var box = h('div', 'dv3-slist');
       list.forEach(function (r) {
         var a = h('a', 'dv3-srow'); a.href = '#/strategien/' + r.rowId; a.dataset.row = r.rowId;
-        a.innerHTML = '<span class="dv3-srow__t"><b>' + esc(rowTitle(r)) + '</b><span>' + esc(shortLine(r.subtitle)) + '</span>' + shareBar(r.matched, ctx.universeSize) + '</span><span class="dv3-srow__n"><b>' + (r.matched ? esc(num(r.matched, 0)) + ' Treffer' : '–') + '</b><span class="dv3-nr1"></span></span>' + U().glyph('next', 16);
-        placed[r.rowId] = a; box.appendChild(a);
+        a.innerHTML = '<span class="dv3-srow__t"><b>' + esc(rowTitle(r)) + '</b><span>' + esc(shortLine(r.subtitle)) + '</span>' + (ranksAll(ctx, r.matched) ? '' : shareBar(r.matched, ctx.universeSize)) + '</span><span class="dv3-srow__n"><b>' + (!r.matched ? '–' : ranksAll(ctx, r.matched) ? 'Rangliste' : esc(num(r.matched, 0)) + ' Treffer') + '</b><span class="dv3-nr1">' + (r.first ? 'Nr. 1: ' + esc(r.first) : '') + '</span></span>' + U().glyph('next', 16);
+        box.appendChild(a);
       });
       sec.appendChild(box); host.appendChild(sec);
     });
@@ -438,16 +442,8 @@
       Array.prototype.forEach.call(page.querySelectorAll('.dv3-chips button'), function (x) { x.setAttribute('aria-pressed', String(x === b)); });
       Array.prototype.forEach.call(host.children, function (s) { s.hidden = !!b.dataset.g && s.dataset.g !== b.dataset.g; });
     });
-    /* Nr. 1 heute: die erste Karte jeder Auswahl steht in den Startseiten-Bloecken (dieselben Daten, kein Extra-Abruf je Auswahl). */
-    var entry = ((ctx.meta && ctx.meta.home) || []).filter(function (x) { return x.universeId === uid(ctx); })[0];
-    var chunks = (entry && entry.chunks) || [];
-    function fill(surfaces) {
-      (surfaces || []).forEach(function (s) {
-        var id = s.type === 'hero' ? 'im-blick' : s.rowId, a = placed[id], c = s.cards && s.cards[0];
-        if (a && c && !a.dataset.nr1 && !/^sektor-/.test(s.id || '')) { a.dataset.nr1 = c.symbol; a.querySelector('.dv3-nr1').textContent = 'Nr. 1: ' + c.symbol; }
-      });
-    }
-    chunks.reduce(function (p, url) { return p.then(function () { return page.isConnected ? load(url).then(function (c) { if (page.isConnected) fill(c.surfaces); }) : null; }); }, Promise.resolve()).catch(function () {});
+    /* Nr. 1 heute steht als `first` in meta.rows (Erzeuger: erste Karte der Reihe selbst). Die Startseiten-Blöcke taugen dafür nicht:
+       Dort sind Aktien, die weiter oben schon stehen, herausgenommen. Ohne das Feld (älterer Datenstand) steht hier nichts. */
   }
   async function strategie(root, ctx, rowId, active) {
     bindHelp();
@@ -460,11 +456,11 @@
     var sec = SEC_ROWS.indexOf(row.rowId || rowId) >= 0 || /SEC/.test(row.rule || '');
     page.innerHTML = '<a class="v2-back dv3-back" href="#/strategien">' + U().glyph('back', 16) + ' Strategien</a>' + (g ? '<p class="vu-ltag">' + esc(g.title) + '</p>' : '') +
       '<h1 class="vu-lt">' + esc(title) + '</h1><p class="vu-lead">' + esc(row.subtitle || '') + '</p>' +
-      '<div class="vu-grid dv3-tiles" style="--vu-cols:3">' + U().tile('Treffer', isNum(cov.matched) ? num(cov.matched, 0) : '–', isNum(cov.universeSize) ? 'von ' + num(cov.universeSize, 0) : '') +
+      '<div class="vu-grid dv3-tiles" style="--vu-cols:3">' + U().tile(ranksAll(ctx, cov.matched) ? 'Rangliste aus' : 'Treffer', isNum(cov.matched) ? num(cov.matched, 0) : '–', isNum(cov.universeSize) ? 'von ' + num(cov.universeSize, 0) : '') +
       U().tile('Gezeigt', String(cards.length), 'die stärksten') + U().tile('Quelle', sec ? 'Pflichtmeldungen' : 'Kurse', sec ? 'Jahresberichte' : 'Tagesschluss') + '</div>' +
       (row.index && row.index.asOf ? '<p class="v2-collection-source vu-xs vu-mu">Mitglieder laut ' + esc(row.index.proxy && row.index.proxy.etf ? 'ETF-Bestand ' + row.index.proxy.etf : 'Indexeigentümer') + ' · ' + esc(dayYear(row.index.asOf)) + '</p>' : '') +
       (row.rule ? '<div class="vu-box vu-box--line dv3-rule"><p class="vu-ltag">Die Regel</p><p>' + esc(row.rule) + '</p></div>' : '') +
-      (cov.note ? U().help(cov.note) : '') +
+      (D.Reihen.coverageNote(row.rowId || rowId, cov.notEvaluable) ? U().help(D.Reihen.coverageNote(row.rowId || rowId, cov.notEvaluable)) : '') +
       '<div class="vu-sect"><h2>Die Treffer</h2></div><div class="dv3-list dv3-hits"></div>';
     root.appendChild(page);
     if (D.memory) D.memory.recordCollection(row.rowId || rowId);
@@ -700,6 +696,8 @@
   /* ============================================================ D07 Maerkte */
   var STAERKE_NOTE = 'Nachgerechnet mit festen Regeln seit 1929. Beschreibung der Vergangenheit, keine Prognose.';
   var TABS7 = [['aktien', 'Aktien'], ['energie', 'Rohstoffe'], ['edelmetalle', 'Gold'], ['krypto', 'Krypto'], ['zinsen', 'Zinsen']];
+  var BLOCKS7 = [['energie', 'Rohstoffe', ['energie']], ['edelmetalle', 'Gold und Edelmetalle', ['edelmetalle']], ['krypto', 'Krypto', ['krypto']],
+    ['zinsen', 'Zinsen und Renditen', ['us-renditen', 'eu-renditen', 'leitzinsen']], ['devisen', 'Devisen', ['devisen']]];
   var MORE7 = ['WTI', 'XAUUSD', 'BTCUSD', 'US2Y', 'US10Y', 'DE2Y', 'FED_TARGET', 'ECB_DFR', 'EURUSD'];
   async function maerkte(root, ctx) {
     bindHelp();
@@ -733,7 +731,7 @@
       if (t[0] !== 'zinsen' && !gid[t[0]]) return;
       var b = h('button', 'vu-chip' + (i ? '' : ' vu-chip--on'), esc(t[1])); b.type = 'button'; b.setAttribute('aria-pressed', String(!i));
       /* Prüfung 29.11.2026: die Markierung folgt dem gewählten Reiter (vorher blieb „Aktien“ markiert). */
-      b.onclick = function () { Array.prototype.forEach.call(nav.children, function (x) { x.classList.toggle('vu-chip--on', x === b); x.setAttribute('aria-pressed', String(x === b)); }); var z = document.getElementById(t[0] === 'aktien' ? 'maerkte-aktien' : 'maerkte-weitere'); if (z) z.scrollIntoView({ block: 'start', behavior: 'smooth' }); };
+      b.onclick = function () { Array.prototype.forEach.call(nav.children, function (x) { x.classList.toggle('vu-chip--on', x === b); x.setAttribute('aria-pressed', String(x === b)); }); var z = document.getElementById(t[0] === 'aktien' ? 'maerkte-aktien' : 'maerkte-' + t[0]) || document.getElementById('maerkte-weitere'); if (z) z.scrollIntoView({ block: 'start', behavior: 'smooth' }); };
       nav.appendChild(b);
     });
     page.appendChild(nav);
@@ -758,10 +756,15 @@
       page.appendChild(sec);
     }
     var weitere = h('section', 'dv3-sec'); weitere.id = 'maerkte-weitere'; weitere.innerHTML = sect('Weitere Märkte');
-    var wl = h('div', 'dv3-list');
-    MORE7.forEach(function (s) { if (bySym[s]) wl.appendChild(marketRow(bySym[s], layer, true)); });
-    groups.forEach(function (g) { if (g.id === 'aktien') return; g.karten.forEach(function (c) { if (MORE7.indexOf(c.instrument.symbol) < 0) wl.appendChild(marketRow(c, layer, true)); }); });
-    weitere.appendChild(wl);
+    /* Je Reiter ein Block mit eigener Überschrift: Vorher sprangen Rohstoffe, Gold, Krypto und Zinsen alle an dieselbe Stelle. */
+    BLOCKS7.forEach(function (b) {
+      var cs = groups.filter(function (g) { return b[2].indexOf(g.id) >= 0; }).reduce(function (a, g) { return a.concat(g.karten); }, []);
+      if (!cs.length) return;
+      cs = cs.filter(function (c) { return MORE7.indexOf(c.instrument.symbol) >= 0; }).concat(cs.filter(function (c) { return MORE7.indexOf(c.instrument.symbol) < 0; }));
+      var wl = h('div', 'dv3-list'), kopf = h('h3', 'vu-ltag dv3-mblock', esc(b[1])); kopf.id = 'maerkte-' + b[0];
+      cs.forEach(function (c) { wl.appendChild(marketRow(c, layer, true)); });
+      weitere.appendChild(kopf); weitere.appendChild(wl);
+    });
     weitere.insertAdjacentHTML('beforeend', U().help('bp = Basispunkt. 100 bp sind 1 Prozentpunkt. Renditen und Zinsen bekommen keine Plus- oder Minusfarbe.'));
     page.appendChild(weitere);
     page.insertAdjacentHTML('beforeend', '<a class="vu-navcard" href="#/maerkte/einordnung">' + U().hud('discover', 42) + '<span class="vu-navcard__text"><b>Die ganze Einordnung</b><span>Marktbarometer: Stufe, Gründe, Verlauf und Prüfung seit 1929</span></span>' + U().glyph('next', 18) + '</a>' +

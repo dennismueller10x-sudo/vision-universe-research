@@ -362,8 +362,10 @@ G['elliott'] = () => {
 // 13F: Top-Positionen bekannter Investoren.
 G['fonds13f'] = (g, D) => {
   const ids = g.fonds, F = D.fonds, st = {unchanged: 'unverändert', reduced: 'verringert', added: 'aufgestockt', new: 'neu'};
-  const panel = (id, i) => { const f = F[id]; return `<div class="rg-13f-p" data-p="${id}"${i ? ' hidden' : ''}><p class="rg-13f-k">${esc(f.manager)} · ${esc(f.name)} · Stichtag ${datum(f.stichtag)}, gemeldet ${datum(f.gemeldet)} · ${f.positionen} Positionen</p><ul>${f.top.map((x) => `<li style="--w:${Math.min(100, x.anteil * 1.5).toFixed(1)}"><span>${esc(x.name)}${x.art ? ` <em>${x.art === 'PUT' ? 'Put-Option' : 'Call-Option'}</em>` : ''}</span><i></i><b>${zahl(x.anteil, 1)} %</b><small>${st[x.status] || x.status}</small></li>`).join('')}</ul></div>`; };
-  return `<figure class="rg-g rg-13f" data-g="fonds"><figcaption class="rg-gk">Zum Ausprobieren · was große Investoren gemeldet haben</figcaption><div class="rg-chips" role="group" aria-label="Investor wählen">${ids.map((id, i) => `<button type="button" class="rg-chip${i ? '' : ' on'}" data-f="${id}">${esc(F[id].manager)}</button>`).join('')}</div>${ids.map(panel).join('')}
+  // Berkshire Hathaway steht unter dem Firmennamen: Warren Buffett ist am 01.12.2026 gestorben (berkshirehathaway.com/news/dec0126.pdf).
+  const wer = (id) => id === 'berkshire' ? F[id].name : F[id].manager;
+  const panel = (id, i) => { const f = F[id]; return `<div class="rg-13f-p" data-p="${id}"${i ? ' hidden' : ''}><p class="rg-13f-k">${wer(id) === f.name ? '' : `${esc(f.manager)} · `}${esc(f.name)} · Stichtag ${datum(f.stichtag)}, gemeldet ${datum(f.gemeldet)} · ${f.positionen} Positionen</p><ul>${f.top.map((x) => `<li style="--w:${Math.min(100, x.anteil * 1.5).toFixed(1)}"><span>${esc(x.name)}${x.art ? ` <em>${x.art === 'PUT' ? 'Put-Option' : 'Call-Option'}</em>` : ''}</span><i></i><b>${zahl(x.anteil, 1)} %</b><small>${st[x.status] || x.status}</small></li>`).join('')}</ul></div>`; };
+  return `<figure class="rg-g rg-13f" data-g="fonds"><figcaption class="rg-gk">Zum Ausprobieren · was große Investoren gemeldet haben</figcaption><div class="rg-chips" role="group" aria-label="Investor wählen">${ids.map((id, i) => `<button type="button" class="rg-chip${i ? '' : ' on'}" data-f="${id}">${esc(wer(id))}</button>`).join('')}</div>${ids.map(panel).join('')}
 <p class="rg-src">Formular 13F bei der SEC, Anteil am gemeldeten US-Depot. Zeigt nur meldepflichtige US-Wertpapiere, mit bis zu 45 Tagen Verzögerung. Keine Empfehlung.</p></figure>`;
 };
 
@@ -382,7 +384,7 @@ G['rentenluecke'] = () => {
 
 // Indizes im Vergleich.
 G['indizes'] = () => {
-  const I = [['S&P 500', 'rund 500', '1 (USA)', 'Große US-Firmen'], ['MSCI World', 'rund 1.400', '23 Industrieländer', 'Große und mittlere Firmen aus Industrieländern'], ['MSCI ACWI', 'rund 2.500', '47 Länder', 'Industrie- und Schwellenländer']];
+  const I = [['S&P 500', 'rund 500', '1 (USA)', 'Große US-Firmen'], ['MSCI World', 'rund 1.250', '23 Industrieländer', 'Große und mittlere Firmen aus Industrieländern'], ['MSCI ACWI', 'rund 2.400', '47 Länder', 'Industrie- und Schwellenländer']];
   return `<figure class="rg-g rg-idx" data-g="idx"><figcaption class="rg-gk">Zum Ausprobieren · drei bekannte Indizes</figcaption><div class="rg-chips" role="group" aria-label="Index wählen">${I.map(([n], i) => `<button type="button" class="rg-chip${i === 1 ? ' on' : ''}" data-x="${i}">${n}</button>`).join('')}</div>
 ${I.map(([n, f, l, s], i) => `<div class="rg-kacheln" data-x="${i}"${i === 1 ? '' : ' hidden'}><div class="lime"><span>Firmen</span><b>${f}</b></div><div><span>Länder</span><b>${l}</b></div><div><span>Was drin ist</span><b class="klein">${s}</b></div></div>`).join('')}
 <p class="rg-src">Gerundete Angaben nach den Indexbeschreibungen von S&amp;P Dow Jones Indices und MSCI; die genaue Zahl der Firmen ändert sich bei jeder Überprüfung.</p></figure>`;

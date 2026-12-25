@@ -9,11 +9,13 @@
     const color=state&&state.resolved==='light'?'#ffffff':'#08080a';
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content',color);
   }
-  function message(root, title, copy, retry) {
+  function message(root, title, copy, retry, back) {
     S.clear(root);
     root.append(el('section', {class:'v2-message'}, [el('h1',{text:title}),el('p',{text:copy})]));
     if (retry) { const b=el('button',{class:'v2-button',type:'button',text:'Erneut versuchen'});b.onclick=route;root.firstChild.append(b); }
+    if (back) root.firstChild.append(el('a',{class:'v2-button',href:back[0],text:back[1]}));
   }
+  function unknownRow(meta,universeId,id){const u=((meta&&meta.rows)||[]).find(r=>r.universeId===universeId);return id!=='sector-leaders'&&!!(u&&u.rows&&u.rows.length)&&!u.rows.some(r=>r.rowId===id);}
   const WATCH_KEY='vu-discover-watchlist-v1';
   function watchlist(){try{const data=JSON.parse(localStorage.getItem(WATCH_KEY)||'[]');return Array.isArray(data)?data.filter(s=>/^[A-Z0-9.\-]{1,24}$/.test(s)).slice(0,100):[];}catch(_){return [];}}
   function saveWatchlist(symbol){
@@ -41,7 +43,7 @@
     const currency=el('div',{class:'v2-settings-row'},[el('div',{},[el('h2',{text:'Währung'}),el('p',{text:'Anzeige in Euro oder US-Dollar, sofern Kurse verfügbar sind.'})])]);
     const layer=global.VUFx&&global.VUFx.layer;
     if(layer&&global.VUFx.Switch)currency.append(global.VUFx.Switch.create({layer}));
-    const appearance=el('div',{class:'v2-settings-row'},[el('div',{},[el('h2',{text:'Darstellung'}),el('p',{text:'Standard ist Hell. Dunkel kannst du hier auswählen.'})])]);
+    const appearance=el('div',{class:'v2-settings-row'},[el('div',{},[el('h2',{text:'Darstellung'}),el('p',{text:'Standard ist Dunkel. Hell kannst du hier auswählen.'})])]);
     const choices=el('div',{class:'v2-settings-choices',role:'group','aria-label':'Darstellung'});
     const paint=()=>{choices.replaceChildren();[['light','Hell'],['dark','Dunkel']].forEach(([mode,label])=>{const b=el('button',{type:'button',text:label,'aria-pressed':String(theme.mode()===mode)});b.onclick=()=>{theme.set(mode);paint();};choices.append(b);});};paint();appearance.append(choices);
     box.append(currency,appearance);root.append(box);
@@ -157,8 +159,9 @@
       } else if(parts[0]==='strategien'){D.V3.strategien(root,ctx);
       } else if(parts[0]==='thema'&&parts[1]){
         const theme=V.Themes.bySlug(parts[1]);
-        if(!theme){message(root,'Themenwelt nicht gefunden','Diese Themenwelt gibt es nicht. Alle Welten findest du in der Übersicht.');return;}
+        if(!theme){message(root,'Themenwelt nicht gefunden','Diese Themenwelt gibt es nicht. Alle Welten findest du in der Übersicht.',false,['#/welten','Alle Themenwelten']);return;}
         await D.V3.thema(root,ctx,theme,active);
+      } else if(parts[0]==='c'&&parts[2]&&unknownRow(meta,ctx.universeId,decodeURIComponent(parts[2]))){message(root,'Reihe nicht gefunden','Diese Reihe gibt es nicht. Alle Reihen findest du in der Übersicht.',false,['#/reihen','Alle Reihen']);
       } else if(parts[0]==='c'&&parts[2]){await D.ReihenUI.rowPage(root,ctx,decodeURIComponent(parts[2]),active);
       } else if(parts[0]==='reihen'){D.ReihenUI.allRows(root,ctx);
       } else if(parts[0]==='swipen'&&q.get('reihe')){await D.ReihenUI.rowSwipe(root,ctx,q.get('reihe'),active);

@@ -143,7 +143,7 @@ export function regions(state) {
   // darunter die News-Bühne: großer Aufmacher (wechselt im Browser, web/home.js) und eine Reihe „Neu bei Vision Universe“.
   const pubs = (R) => {
     const card = (cls, href, cover, alt, k, t, e) => `<a class="pub${cls}" href="${R}${href}"><span class="pub-c">${img(R, cover, alt, ' loading="lazy"')}</span><span class="pub-t"><small>${k}</small><b>${esc(t)}</b><em>${e}</em><i>Reinschauen →</i></span></a>`;
-    const mag = card("", "magazin/", heft.cover, `Titel des Aktienmagazins, KW ${heft.kw}`, `Aktienmagazin · Nr. ${esc(heft.nr)}`, heft.titel, `Ausgabe KW ${esc(heft.kw)} · ${esc(heft.seiten)} Seiten`);
+    const mag = card("", "magazin/", heft.cover, `Titel des Aktienmagazins, KW ${heft.kw}`, "Aktienmagazin", heft.titel, `Ausgabe KW ${esc(heft.kw)} · ${esc(heft.seiten)} Seiten`);
     const rep = report ? card(" dk", "report/", report.cover, `Titel des Aktienreports: ${report.titel}`, "Aktienreport · eine Aktie im Detail", report.titel, `Nr. ${esc(report.nr)}${report.seiten ? ` · ${esc(report.seiten)} Seiten` : ""}`) : "";
     return `<div class="pubs-g">${mag}${rep}</div>`;
   };

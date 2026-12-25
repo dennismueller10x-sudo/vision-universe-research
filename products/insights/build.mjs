@@ -43,7 +43,12 @@ export const loadMagazin = () => JSON.parse(fs.readFileSync(path.join(here, 'mag
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const de = (v, d = 0) => v.toLocaleString('de-DE', { minimumFractionDigits: d, maximumFractionDigits: d });
-const pct = (v, d = 0) => (v == null ? '–' : (v > 0 ? '+' : v < 0 ? '−' : '') + de(Math.abs(v * 100), d) + '&nbsp;%');
+export const pct = (v, d = 0) => {
+  if (v == null) return '–';
+  // „−0 %“ sagt nichts: unter einem halben Prozent eine Nachkommastelle, und eine gerundete Null trägt kein Vorzeichen
+  const a = Math.abs(v * 100), n = d === 0 && a < 0.5 && a >= 0.05 ? 1 : d;
+  return (Number(a.toFixed(n)) === 0 ? '' : v > 0 ? '+' : '−') + de(a, n) + '&nbsp;%';
+};
 const usd = (v) => (v == null ? '–' : v >= 1e12 ? de(v / 1e12, 2) + '&nbsp;Bio.&nbsp;$' : v >= 1e9 ? de(v / 1e9, 1) + '&nbsp;Mrd.&nbsp;$' : de(v / 1e6, 0) + '&nbsp;Mio.&nbsp;$');
 const datumDE = (iso) => iso.split('-').reverse().join('.');
 // Europa-Aktien (eingefroren mit region EUROPE, products/insights/snapshot.mjs): Beträge in Euro bzw. der genannten Währung; US unverändert in Dollar.
@@ -65,11 +70,30 @@ const ICON = {
 // Ton einer Note aus dem Gesundheitscheck: stark = Neongrün, schwach = Schwarz (Design-Regel: Plus grün, Minus schwarz)
 const TON = (v) => (/sehr stark|^stark|solide/i.test(v) ? 'plus' : /negativ|belastet|schwach/i.test(v) ? 'minus' : 'neutral');
 const pill = (v, txt) => `<span class="in-vpill ${v >= 0 ? 'plus' : 'minus'}">${txt}</span>`;
-const prozent = (v) => (v == null ? '–' : (v < 0 ? '−' : '') + de(Math.abs(v * 100), 0) + '&nbsp;%');
+// Unter einem Prozent mit einer Nachkommastelle: „−0 %“ und „0 %“ sagten nichts (Nettomarge −0,3 %).
+export const prozent = (v) => {
+  if (v == null) return '–';
+  const a = Math.abs(v * 100), d = a < 0.95 && a >= 0.05 ? 1 : 0;
+  return (v < 0 && a >= 0.05 ? '−' : '') + de(a, d) + '&nbsp;%';
+};
+/** Name im Satz („7 von 76 ausgewerteten Fonds halten General Motors“): ohne Rechtsform und Aktiengattung, nie nur das erste Wort. */
+export const anzeigeName = (name) => {
+  let n = String(name || '').replace(/`/g, '’').replace(/\s*\(.*\)$/, '')
+    .replace(/,?\s+(Class [A-Z]|Inc\.?|Corp\.?|Corporation|Holdings|Ltd\.?|plc|N\.V\.|SE|AG|Aktiengesellschaft|Societa'? per Azioni)(\s.*)?$/i, '').replace(/,$/, '').trim();
+  if (n.length > 5 && n === n.toUpperCase()) n = n.split(' ').map((w) => (w.length > 3 ? w[0] + w.slice(1).toLowerCase() : w)).join(' ');
+  return n || String(name || '');
+};
+/** Zahl der Fonds mit Grundgesamtheit: Ausgewertet wird eine Auswahl, nicht jeder Melder. Ältere Artikel kennen die Gesamtzahl nicht. */
+export const fondsSatz = (f, name) => {
+  const n = f.anzahl, von = f.ausgewertet > 0 ? f.ausgewertet : null;
+  if (!n) return `Keiner der ${von ? de(von) + ' ' : ''}ausgewerteten Fonds hält ${name}`;
+  return von ? `<strong>${de(n)}</strong> von ${de(von)} ausgewerteten Fonds ${n === 1 ? 'hält' : 'halten'} ${name}`
+    : `<strong>${de(n)}</strong> ${n === 1 ? 'ausgewerteter Fonds hält' : 'ausgewertete Fonds halten'} ${name}`;
+};
 
 // "So zeigt Vision Universe <Aktie>": Kennzahlen-Kacheln, echte App-Screens vom Erscheinungstag, Gesundheitscheck, 13F.
 export function datenBox(t, a) {
-  const d = a.daten.aktien[t], f = d.fonds, kurz = esc(d.name.split(' ')[0].replace(/,$/, ''));
+  const d = a.daten.aktien[t], f = d.fonds, kurz = esc(anzeigeName(d.name));
   // Junge Notierungen (z. B. Börsengang im laufenden Jahr): Abstand zum Hoch aus der eingefrorenen Kursreihe seit dem
   // ersten Handelstag; Kacheln ohne Wert entfallen, statt Striche zu zeigen.
   const jung = d.abstandHoch == null && d.serie?.length >= 20;
@@ -81,7 +105,7 @@ export function datenBox(t, a) {
     ...(eu && v?.art === 'DAX_ETF_PROXY' ? [['Gegenüber dem DAX, 12&nbsp;Monate', v.relativ12m == null ? 'keine Daten' : pct(v.relativ12m), v.r12m == null ? '' : `<em>DAX ${pct(v.r12m)} (ETF EXS1)</em>`]]
       : eu && v?.index ? [[`${esc(v.index)}-Werte im Schnitt, 12&nbsp;Monate`, v.r12m == null ? 'keine Daten' : pct(v.r12m), v.r12m == null ? '' : '<em>gleich gewichtet, nicht der Indexstand</em>']] : []),
     ['Marktwert', d.marktwert == null ? null : geld(d.marktwert, w), ''],
-    ['Umsatz, letzte 4 Quartale', d.umsatzTTM == null ? null : geld(d.umsatzTTM, w), d.wachstum == null ? '' : pill(d.wachstum, pct(d.wachstum))],
+    ['Umsatz, letzte 4 Quartale', d.umsatzTTM == null ? null : geld(d.umsatzTTM, w), d.wachstum == null ? '' : pill(d.wachstum, pct(d.wachstum) + ' zum Vorjahr')],
     ['Nettomarge', d.nettomarge == null ? null : prozent(d.nettomarge), ''],
     d.kgv == null && d.kuv == null ? ['KGV', null, '']
       : [d.kgv == null ? 'KUV (Kurs-Umsatz)' : 'KGV', d.kgv == null ? de(d.kuv, 1) : de(d.kgv, 1), d.kgv == null ? '<em>KGV entfällt: Verlust</em>' : ''],
@@ -91,7 +115,7 @@ export function datenBox(t, a) {
   const screens = (a.appScreens?.[t] || []).map((s) => `<div class="in-phone"><span class="in-phone-rahmen"><img src="${s.src}" alt="${esc(s.label)}-Ansicht von ${esc(d.name)} in der Vision-Universe-App" loading="eager" decoding="async" width="390" height="844"></span><b>${esc(s.label)}</b><span>${esc(s.text)}</span></div>`).join('');
   const anteil = f ? Math.round((f.kaeufer / Math.max(1, f.kaeufer + f.verkaeufer)) * 100) : 0;
   const fondsHtml = f ? `<div class="in-vu-fonds"><b class="in-vu-label">Große Fonds · 13F zum ${datumDE(f.stichtag)}</b>
-    <p><strong>${de(f.anzahl)}</strong> Fonds halten ${kurz}</p>
+    <p>${fondsSatz(f, kurz)}</p>
     <div class="in-balken" role="img" aria-label="${de(f.kaeufer)} haben aufgestockt oder sind neu eingestiegen, ${de(f.verkaeufer)} haben reduziert oder verkauft"><i style="width:${anteil}%"></i></div>
     <div class="in-balken-text"><span>${de(f.kaeufer)} mehr oder neu</span><span>${de(f.verkaeufer)} weniger oder raus</span></div>
     <ul>${f.genannt.slice(0, 4).map((g) => `<li><span>${esc(g.name)}</span><em class="${g.art === 'verkauft' || g.art === 'reduced' ? 'minus' : 'plus'}">${ART[g.art] || esc(g.art)}</em></li>`).join('')}</ul></div>` : '';
@@ -100,7 +124,7 @@ export function datenBox(t, a) {
   <div class="in-vu-kacheln${kacheln.length <= 4 ? ' in-vu-kacheln--wenig' : ''}"${kacheln.length <= 4 ? ` style="--in-n:${kacheln.length - 1}"` : ''}>${kacheln.map(([k, v, z, g]) => `<div class="in-kachel${g ? ' in-kachel--gross' : ''}"><span>${k}</span><b>${v}</b>${z}</div>`).join('')}</div>
   ${screens ? `<div class="in-phones">${screens}</div>` : ''}
   <div class="in-vu-zeile">
-    ${d.gesundheit.length ? `<div class="in-vu-health"><b class="in-vu-label">Gesundheitscheck</b><div>${d.gesundheit.map(([k, v]) => `<span class="${TON(v)}"><i>${k}</i>${esc(v)}</span>`).join('')}</div></div>` : ''}
+    ${d.gesundheit.length ? `<div class="in-vu-health"><b class="in-vu-label">Gesundheitscheck</b><div>${d.gesundheit.map(([k, v]) => `<span class="${TON(v)}"><i>${k === 'Wachstum' ? 'Wachstum, mehrere Jahre' : k}</i>${esc(v)}</span>`).join('')}</div></div>` : ''}
     ${fondsHtml}
   </div>
   <div class="in-vu-fuss"><span class="vu-btn vu-btn--sm">${kurz} live in Vision Universe</span><p class="in-klein">${eu ? europaFuss(d, ohneZahlen) : `Kurse bis ${datumDE(d.kursStand)}${d.ttmBis ? `, Geschäftszahlen aus SEC-Meldungen bis ${ttm(d.ttmBis)}` : ''}.${ohneZahlen ? ' Für Umsatz, Marge und Bewertung über vier Quartale liegen noch nicht genug SEC-Meldungen vor.' : ''} Fondsdaten: Pflichtmeldungen an die SEC (Angabe Dritter).`} Die App zeigt den aktuellen Stand.</p></div>
@@ -195,7 +219,7 @@ const appBox = (a) => `<section class="in-app vu-box vu-box--lime" aria-label="�
   <span class="in-kicker">Vision Universe</span>
   <h2>Jede Aktie. Jeden Tag. In Klartext.</h2>
   <p>Vision Universe ist eine Analyse-Software für Aktien. Jeden Abend rechnen wir über 5.600 US-Aktien nach festen Regeln durch: Kurse, Geschäftszahlen aus SEC-Meldungen, Charttechnik und was große Fonds gemeldet haben. Keine Meinungen, keine Empfehlungen, nur nachvollziehbare Daten.</p>
-  <div class="in-links"><span class="vu-btn vu-btn--sm vu-btn--ink">Alle Daten zu ${esc(a.daten.aktien[a.ticker[0]].name.split(' ')[0])}${ICON.next}</span><span class="vu-btn vu-btn--sm vu-btn--line">Was Vision Universe kann</span></div>
+  <div class="in-links"><span class="vu-btn vu-btn--sm vu-btn--ink">Alle Daten zu ${esc(anzeigeName(a.daten.aktien[a.ticker[0]].name))}${ICON.next}</span><span class="vu-btn vu-btn--sm vu-btn--line">Was Vision Universe kann</span></div>
   <p class="in-klein">App bald im App Store und bei Google Play · Instagram und TikTok: @app.visionuniverse</p>
 </section>`;
 
@@ -333,8 +357,10 @@ const weiterReport = () => { const r = LOADED.reports.find((x) => x.seiten); ret
 const STORIES = JSON.parse(fs.readFileSync(path.join(root, 'willkommen/config/stories.json'), 'utf8')).stories;
 const kurzDatum = (iso) => datumDE(iso).slice(0, 6);
 const name = (a, t) => (a.daten?.aktien?.[t]?.name || t).replace(/,$/, '');
+// Europa-Aktie: ihre Kennung für die Tagesbewegung (news.js); US-Aktien leitet news.js über core/identity.js ab
+const euKennung = (a, t) => { const d = a.daten?.aktien?.[t]; return d?.region === 'EUROPE' && d.securityId ? ` data-in-eu="${esc(d.securityId)}"` : ''; };
 // Logo-Kachel des Prototyps (.lg.s): eingefrorenes Logo des Artikels, sonst das Kürzel; dahinter die Tagesbewegung (news.js)
-const tkLink = (a, t, gross = false) => { const logo = a.daten?.aktien?.[t]?.logo; return `<span class="in-tkl" role="img" aria-label="${esc(name(a, t))} (${t})"><span class="in-lg${gross ? '' : ''}">${logo ? `<img src="${logo}" alt="" width="34" height="34" loading="lazy">` : `<b>${t}</b>`}</span><span class="in-chg" data-in-chg="${t}"></span></span>`; };
+const tkLink = (a, t, gross = false) => { const logo = a.daten?.aktien?.[t]?.logo; return `<span class="in-tkl" role="img" aria-label="${esc(name(a, t))} (${t})"><span class="in-lg${gross ? '' : ''}">${logo ? `<img src="${logo}" alt="" width="34" height="34" loading="lazy">` : `<b>${t}</b>`}</span><span class="in-chg" data-in-chg="${t}"${euKennung(a, t)}></span></span>`; };
 const artBild = (a) => (a.bild.typ === 'app' ? `<span class="in-art-bild in-art-bild--app"><img src="${bildSrc(a)}" alt="" loading="lazy" width="390" height="844"></span>` : `<span class="in-art-bild"><img src="${kleinSrc(bildSrc(a))}" alt="" loading="lazy" width="1600" height="900"></span>`);
 // Artikelzeile (Prototyp „art“): Bild 104 px, Rubrik, Titel, Logos mit Tagesbewegung; dazu das Datum wie die Lesezeit im Titelbild
 const zeile = (a) => `<div class="in-art" data-in-tk="${a.ticker.join(' ')}">${artBild(a)}<div class="in-art-text"><span class="in-p in-p--dk in-p--sm">${esc(a.rubrik)}</span><a class="in-art-a" href="/insights/${a.slug}/">${esc(a.titel)}</a><div class="in-art-tk">${a.ticker.map((t) => tkLink(a, t)).join('')}<time class="in-zeit" datetime="${a.datum}">${kurzDatum(a.datum)}</time></div></div></div>`;
@@ -358,7 +384,7 @@ function uebersicht(artikel, reports) {
 ${erst ? held(erst) : '<h1 class="in-px">Insights</h1><p class="in-px">Noch keine Artikel.</p>'}
 ${tabs('heute', true)}
 <section id="heute" class="in-px" aria-label="Heute">${heute.map(zeile).join('')}</section>
-${heft ? `<section id="magazin">${sh('Aktienmagazin', 'Alle Ausgaben', '/insights/magazin/')}<div class="in-px">${heftKachel({ href: heftUrl(heft), cover: `${heftUrl(heft)}cover.jpg`, alt: `Titelseite Aktienmagazin Nr. ${heft.nr}`, pill: `Nr. ${heft.nr} · KW ${heft.kw}`, titel: heft.titel, zeile: `${heft.seiten} Seiten · erscheint wöchentlich`, seiten: heft.seiten })}</div></section>` : ''}
+${heft ? `<section id="magazin">${sh('Aktienmagazin', 'Alle Ausgaben', '/insights/magazin/')}<div class="in-px">${heftKachel({ href: heftUrl(heft), cover: `${heftUrl(heft)}cover.jpg`, alt: `Titelseite Aktienmagazin Nr. ${heft.nr}`, pill: `Nr. ${heft.nr} · KW ${heft.kw}`, titel: heft.titel, zeile: `${heft.seiten} Seiten`, seiten: heft.seiten })}</div></section>` : ''}
 ${videos.length ? `<section id="kurz">${sh('Kurz erklärt in 30 Sekunden')}<div class="in-rail" role="list">${videos.map((v) => `<div role="listitem">${v}</div>`).join('')}</div></section>` : ''}
 <section id="deine" hidden>${sh('Zu deinen Aktien')}<div class="in-px" data-in-deine></div></section>
 <section id="reports">${sh('Aktienreports', reports.length ? 'Alle Reports' : '', '/insights/reports/')}<div class="in-px in-reports">${mitSeiten.map((r) => heftKachel({ href: r.href, cover: `${r.href}cover.jpg`, alt: `Titelseite ${r.titel}`, pill: `Nr. ${r.nr} · ${kurzDatum(r.datum)}`, titel: r.titel, zeile: `${r.seiten} Seiten · ${esc(r.art)}`, seiten: r.seiten })).join('')}${ohneSeiten.map((r) => `<a class="in-leerkachel" href="${esc(r.href)}"><span class="in-hud" aria-hidden="true">${ICON.heft}</span><span><b>${esc(r.titel)}</b><span>${esc(r.text)}</span></span></a>`).join('')}${reports.length ? '' : `<div class="in-leerkachel"><span class="in-hud" aria-hidden="true">${ICON.heft}</span><span><b>Der erste Report ist in Arbeit</b><span>Tiefe Analysen einzelner Firmen, als Heft zum Blättern.</span></span></div>`}</div></section>
@@ -401,7 +427,7 @@ function reportsSeite(reports) {
   return head({ title: 'Reports · Aktienreports von Vision Universe', description: 'Aktienreports von Vision Universe: einzelne Unternehmen ausführlich, mit Geschäftsmodell, Zahlen und Daten.', canonical: '/insights/reports/', image: TEILBILD }) + `<main id="in-main" class="in-wrap">
 ${tabs('reports')}
 <header class="in-hub"><span class="in-kicker">Reports</span><h1>Aktienreports</h1><p class="in-lead">Ein Unternehmen ausführlich: Geschäftsmodell, Zahlen, Bewertung im Vergleich und was die Daten von Vision Universe zeigen. Neue Reports erscheinen hier.</p></header>
-${reports.length ? `${reports.filter((r) => r.seiten).map((r) => reportTeaser(r, true)).join('\n')}${ohneSeiten.length ? `<div class="in-raster in-raster--karten">${ohneSeiten.map(reportKarte).join('')}</div>` : ''}` : `<div class="in-leer vu-box"><b>Der erste Aktienreport ist in Arbeit.</b><p>Bis dahin: jeden Tag neue Artikel unter Insights und jede Woche das Aktienmagazin.</p><div class="in-links"><a class="vu-btn vu-btn--sm vu-btn--ink" href="/insights/magazin/">Zum Aktienmagazin${ICON.next}</a><a class="vu-btn vu-btn--sm vu-btn--line" href="/insights/">Zu den Artikeln</a></div></div>`}
+${reports.length ? `${reports.filter((r) => r.seiten).map((r) => reportTeaser(r, true)).join('\n')}${ohneSeiten.length ? `<div class="in-raster in-raster--karten">${ohneSeiten.map(reportKarte).join('')}</div>` : ''}` : `<div class="in-leer vu-box"><b>Der erste Aktienreport ist in Arbeit.</b><p>Bis dahin: jeden Tag neue Artikel unter Insights und das Aktienmagazin.</p><div class="in-links"><a class="vu-btn vu-btn--sm vu-btn--ink" href="/insights/magazin/">Zum Aktienmagazin${ICON.next}</a><a class="vu-btn vu-btn--sm vu-btn--line" href="/insights/">Zu den Artikeln</a></div></div>`}
 ${weiterHeft()}
 ${ende}
 </main>
@@ -416,7 +442,7 @@ const heftFakten = (h) => [{ value: h.seiten, label: 'Seiten', tone: 'lime' }, {
 const magazinTeaser = (h, breit = false) => (h ? buehne({ ton: 'nacht', breit, href: heftUrl(h), lesen: 'Online lesen', cover: `${heftUrl(h)}cover.jpg`, alt: `Titelseite Aktienmagazin Nr. ${h.nr}`, kicker: `Aktienmagazin · Nr. ${h.nr}`, titel: h.titel, text: h.unterzeile, fakten: heftFakten(h), pdf: heftPdf(h), pdfMB: h.pdfMB }) : '');
 
 function magazinUebersicht(hefte) {
-  return head({ title: 'Aktienmagazin · Vision Universe', description: 'Das Vision Universe Aktienmagazin: die wichtigsten Börsenthemen, eingeordnet mit Kursen, Geschäftszahlen und Fondsdaten. Online lesen oder als PDF laden.', canonical: '/insights/magazin/', image: hefte[0] ? heftUrl(hefte[0]) + 'cover.jpg' : null }) + `<main id="in-main" class="in-wrap">
+  return head({ title: 'Aktienmagazin · Vision Universe', description: 'Das Vision Universe Aktienmagazin: Börsenthemen, eingeordnet mit Kursen, Geschäftszahlen und Fondsdaten. Online lesen oder als PDF laden.', canonical: '/insights/magazin/', image: hefte[0] ? heftUrl(hefte[0]) + 'cover.jpg' : null }) + `<main id="in-main" class="in-wrap">
 ${tabs('magazin')}
 <header class="in-hub"><span class="in-kicker">Aktienmagazin</span><h1>Das Heft zur Börse.</h1><p class="in-lead">Titelthema, Einzelanalysen, Berichtssaison, Hedgefonds, Charts und Termine: recherchiert und mit den Daten von Vision Universe unterlegt. Online lesen oder als PDF laden.</p></header>
 ${magazinTeaser(hefte[0], true)}

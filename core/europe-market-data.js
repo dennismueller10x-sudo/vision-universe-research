@@ -488,7 +488,6 @@
       getFundamentals: getFundamentals, getCorporateActions: getCorporateActions, getQuantData: getQuantData,
       getTechnicalData: getTechnicalData, getBaseScreenerRow: getBaseScreenerRow, getScreenerRow: getScreenerRow, getReadiness: getReadiness,
       search: search, getLogo: getLogo,
-      getNews: function () { return us("getNews", arguments); },
       stockPage: function (ref) { return ref && ref.region === "EUROPE" ? Promise.resolve(unavailable("PRODUCT_PAGE_NOT_CONNECTED", source)) : us("stockPage", arguments); },
       discoverIndex: function () { return us("discoverIndex", arguments); } };
   }

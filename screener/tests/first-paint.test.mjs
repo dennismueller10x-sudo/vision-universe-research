@@ -64,7 +64,7 @@ function makeDom() {
   function detach(n) { if (n.parentNode) { const k = n.parentNode.children; k.splice(k.indexOf(n), 1); n.parentNode = null; } }
   function element(tag) {
     const el = {
-      nodeType: 1, tagName: String(tag).toUpperCase(), value: '', children: [], parentNode: null, attributes: {}, className: '', style: {}, listeners: {}, _html: null,
+      nodeType: 1, tagName: String(tag).toUpperCase(), value: '', children: [], parentNode: null, attributes: {}, dataset: {}, className: '', style: {}, listeners: {}, _html: null,
       setAttribute(k, v) { this.attributes[k] = String(v); if (k === 'class') this.className = String(v); },
       getAttribute(k) { return k in this.attributes ? this.attributes[k] : null; },
       addEventListener(t, fn) { (this.listeners[t] = this.listeners[t] || []).push(fn); },
@@ -215,4 +215,27 @@ test('Universum scheitert nach der Vorschau: Fehleransicht wie bisher, wartende 
   await tick();
   assert.match(text(app.root), /Screener-Daten nicht verfügbar/);
   assert.equal(app.body.querySelectorAll('.sc-sheet').length, 0);
+});
+
+/* Fehlercheck 25.12.2026. */
+const loaded = async (search) => {
+  const app = startApp({ search, respond: (u) => Promise.resolve(u === FULL_URL ? { status: 200, body: artifact } : { status: 404 }) });
+  await tick(); return app;
+};
+test('Treffer-Fenster zeigt nie das Wort null (fehlende Bausteine werden weggelassen)', async () => {
+  const app = await loaded('');
+  findButton(app.root, 'Treffer swipen').dispatch('click');
+  await tick();
+  const sheet = app.body.querySelectorAll('.sc-sheet')[0];
+  assert.ok(sheet, 'Fenster offen');
+  assert.doesNotMatch(sheet.textContent, /null|undefined/);
+});
+test('Als Tabelle ohne Regel zeigt die Tabelle; Link ohne ansicht verlangt weiter eine Regel', async () => {
+  assert.match(text((await loaded('?view=results&ansicht=tabelle')).root), /AAA/);
+  assert.match(text((await loaded('?view=results')).root), /Noch keine Regel/);
+});
+test('Nur für Europa belegte Kennzahl: Hinweis steht bei den Treffern', async () => {
+  const app = await loaded('?f=dividendYield:gt:0.03&view=results');
+  assert.match(text(app.root), /nur für europäische Aktien/);
+  assert.doesNotMatch(text((await loaded('?f=marketCap:gt:1&view=results')).root), /nur für europäische Aktien/);
 });

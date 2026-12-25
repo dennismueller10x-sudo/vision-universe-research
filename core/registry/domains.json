@@ -450,23 +450,6 @@
       "consumers": ["Discover (Maerkte)", "Startseite"]
     },
     {
-      "id": "news",
-      "label": "News",
-      "layer": "CONTENT",
-      "group": "Content",
-      "critical": false,
-      "artifact": "/dashboard/data/news_feed.json",
-      "timestamp": ["updated_at"],
-      "records": "items",
-      "minRecords": 3,
-      "role": "Primaerquellen-Meldungen, redaktionell neu formuliert.",
-      "producer": "products/news/producer/update_news.mjs",
-      "workflow": "content.yml",
-      "schedule": "taeglich 05:17, 11:17, 17:17 UTC",
-      "freshness": { "kind": "hours", "warnAfter": 72, "staleAfter": 168 },
-      "consumers": ["/news/"]
-    },
-    {
       "id": "marktbriefing",
       "label": "Marktbriefing",
       "layer": "CONTENT",

@@ -83,7 +83,9 @@
   /* ── DIVERGING BAR LIST ── */
   .bar-list { display: flex; flex-direction: column; gap: 10px; }
   .bar-row { display: grid; grid-template-columns: 110px 1fr 64px; align-items: center; gap: 8px; cursor: pointer; }
-  .bar-symbol { font-family: var(--mono); font-size: 12px; font-weight: 700; }
+  .bar-symbol { min-width: 0; overflow-wrap: break-word; font-family: var(--mono); font-size: 12px; font-weight: 700; }
+  .u-pick { display: flex; width: 100%; min-height: 44px; align-items: center; justify-content: space-between; gap: 12px; padding: 0 4px; border: 0; border-top: 1px solid var(--border); background: none; color: var(--text); font: 500 14px/1.2 var(--sans); text-align: left; cursor: pointer; }
+  .u-pick span { font-family: var(--mono); font-size: 12px; color: var(--gray); }
   .bar-symbol .name { display: block; font-family: var(--sans); font-weight: 500; font-size: 10px; color: var(--gray); }
   .bar-track { position: relative; height: 18px; background: var(--surface); border-radius: 4px; overflow: hidden; }
   .bar-track::after { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--border); }
@@ -120,7 +122,7 @@
   .detail.open { transform: translateY(0); }
   .detail-inner { max-width: 680px; margin: 0 auto; padding-bottom: 60px; }
   .dtop { position: sticky; top: 0; background: #fff; display: flex; align-items: center; gap: 12px; padding: 14px 20px; border-bottom: 1px solid var(--border); z-index: 5; }
-  .dback { border: none; background: var(--surface); width: 32px; height: 32px; border-radius: 50%; font-size: 16px; cursor: pointer; }
+  .dback { border: none; background: var(--surface); width: 32px; height: 32px; border-radius: 50%; font-size: 16px; cursor: pointer; color: var(--text); }
   .dtitle-name { font-size: 16px; font-weight: 800; }
   .dtitle-sym { font-family: var(--mono); font-size: 11px; color: var(--gray); }
 
@@ -235,14 +237,14 @@
 <div class="wrapper" role="main" id="analyst-main">
 
   <h1 class="page-title">Analysten</h1>
-  <div class="page-sub">Einstufungen der Wall-Street-Analysten für alle Aktien (Angabe Dritter) · Kursziele, wo eine freie Quelle sie liefert · Angabe Dritter</div>
+  <div class="page-sub">Einstufungen der Wall-Street-Analysten für alle Aktien (Angabe Dritter) · Kursziele, wo eine freie Quelle sie liefert</div>
 
   <!-- Alle Aktien des Produktuniversums: Einstufungs-Konsens je Titel (Angabe Dritter), Kursziel nur aus freier Quelle.
        Daten: dashboard/data/analysts (products/analysten/producer/fetch-consensus.mjs, rotierend). -->
   <section class="universe-block" aria-labelledby="uTitle">
     <div class="section-label" id="uTitle">Alle Aktien: Analysten-Einstufungen (Angabe Dritter)<span class="section-label-note" id="uCoverage"></span></div>
     <form class="u-form" id="uForm" role="search" onsubmit="ANU.show(event)">
-      <input class="u-input" id="uInput" type="search" inputmode="search" autocomplete="off" spellcheck="false" placeholder="Ticker, z. B. NVDA" aria-label="Ticker eingeben">
+      <input class="u-input" id="uInput" type="search" inputmode="search" autocomplete="off" spellcheck="false" placeholder="Name oder Kürzel, z. B. Apple" aria-label="Name oder Kürzel eingeben">
       <button class="btn-refresh" type="submit">Anzeigen</button>
     </form>
     <div class="rank-card u-result" id="uResult" aria-live="polite"></div>
@@ -320,11 +322,11 @@ var RATINGS_URL = "../dashboard/data/analyst_ratings.json";
 var MARKET_URL = "../dashboard/data/market_data.json";
 
 var CONSENSUS_META = {
-  strong_buy:   { label: "Analysten: starkes Kaufen", badge: "buy" },
+  strong_buy:   { label: "Stark kaufen", badge: "buy" },
   buy:          { label: "Kaufen", badge: "buy" },
   hold:         { label: "Halten", badge: "hold" },
   sell:         { label: "Verkaufen", badge: "sell" },
-  strong_sell:  { label: "Klarer Verkauf", badge: "sell" },
+  strong_sell:  { label: "Stark verkaufen", badge: "sell" },
   no_coverage:  { label: "Keine Abdeckung", badge: "hold" }
 };
 var CONSENSUS_RANK = ["strong_sell","sell","hold","buy","strong_buy"];
@@ -345,14 +347,14 @@ var S = {
 function $(sel){ return document.querySelector(sel); }
 function set(sel, html){ var el = $(sel); if(el) el.innerHTML = html; }
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function de(n, d){ return Number(n).toLocaleString("de-DE", { minimumFractionDigits: d, maximumFractionDigits: d }); }
 function fmtUSD(n, digits){
   if(n == null || isNaN(n)) return "–";
-  return "$" + n.toFixed(digits==null?2:digits);
+  return de(n, digits==null?2:digits) + " $";
 }
 function fmtPct(n, digits){
   if(n == null || isNaN(n)) return "–";
-  var sign = n >= 0 ? "+" : "";
-  return sign + n.toFixed(digits==null?1:digits) + "%";
+  return (n >= 0 ? "+" : "−") + de(Math.abs(n), digits==null?1:digits) + " %";
 }
 function fmtDateDE(iso){
   if(!iso) return "–";
@@ -394,7 +396,29 @@ function loadData(bust){
   }).then(function(){
     renderAll();
     setLastUpdateLabel();
+    return nachladen();
   });
+}
+/* Kurse und Kursziele der Auswahl aus denselben Dateien wie die Suche oben: veroeffentlichter Schluss der kanonischen Tagesreihe,
+   wenn die Dashboard-Datei keinen Kurs traegt, und das Kursziel je Aktie (dashboard/data/analysts). Sonst stehen auf einer Seite
+   zwei verschiedene Angaben. Was fehlt, bleibt leer. */
+function nachladen(){
+  var I = window.VUCore && window.VUCore.Identity;
+  if(!I) return null;
+  var get = function(url){ return fetch(url).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }); }, shards = {};
+  return Promise.all(coveredSymbols().map(function(sym){
+    var id = I.securityIdForTicker(sym), k = I.shardKey(sym);
+    if(!shards[k]) shards[k] = get("../dashboard/data/analysts/shards/" + k + ".json");
+    return Promise.all([shards[k], S.prices[sym] == null ? get("/quant/data/market/discover-series/" + id + ".json") : null]).then(function(r){
+      var e = r[0] && r[0].entries && r[0].entries[id], t = e && e.targetState === "AVAILABLE" && e.target;
+      if(t && t.consensus != null){
+        S.ratings[sym].price_target = { targetMean: t.consensus, targetMedian: t.median, targetHigh: t.high, targetLow: t.low };
+        S.ratings[sym].price_target_provider = t.source || null;
+      }
+      var p = r[1] && r[1].status === "CALCULATED" && Array.isArray(r[1].points) ? r[1].points : [], last = p[p.length - 1];
+      if(last && typeof last[1] === "number" && isFinite(last[1])) S.prices[sym] = last[1];
+    });
+  })).then(renderAll);
 }
 
 function reload(){
@@ -607,7 +631,7 @@ function openStock(sym){
     );
     set("#d-pt-note", r.price_target_provider ? esc(r.price_target_provider) : "");
   } else {
-    set("#d-ptrange", '<div class="state-msg">Kein Kursziel-Konsens verfügbar.</div>');
+    set("#d-ptrange", '<div class="state-msg">' + (r.price_target ? "Kein aktueller Kurs hinterlegt." : "Kein Kursziel-Konsens verfügbar.") + '</div>');
     set("#d-pt-note", "");
   }
 
@@ -642,8 +666,11 @@ function revealDetail(){
   document.documentElement.classList.add("an-detail-open");
   [$(".wrapper"), $("vu-navigation"), $(".topbar")].forEach(function(n){if(n)n.inert=true;});
   panel.querySelector(".dback").focus({preventScroll:true});
+  /* Zurueck (Browser, Handy) schliesst die Detailansicht statt der Seite: ein Verlaufseintrag mit derselben Adresse. */
+  if(window.history && history.pushState && !(history.state && history.state.anDetail)) history.pushState({ anDetail: 1 }, "");
 }
-function closeStock(){
+function closeStock(vonZurueck){
+  if(vonZurueck !== true && window.history && history.state && history.state.anDetail){ history.back(); return; }
   $("#stock-detail").classList.remove("open");
   var panel = $("#stock-detail"); panel.inert = true; panel.setAttribute("aria-hidden", "true");
   document.documentElement.classList.remove("an-detail-open");
@@ -678,6 +705,9 @@ document.addEventListener('keydown',function(e){
   }else if((e.key==='Enter'||e.key===' ')&&e.target.matches('.bar-row[role=button],.rank-item[role=button]')){e.preventDefault();e.target.click();}
 });
 
+window.addEventListener("popstate", function(){ if(S.openSymbol && !(history.state && history.state.anDetail)) closeStock(true); });
+if(window.history && history.state && history.state.anDetail) history.replaceState(null, "");
+
 window.AN = { reload: reload, openStock: openStock, closeStock: closeStock };
 
 loadData(false);
@@ -698,7 +728,7 @@ loadData(false);
   function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
   function month(iso){ if(!iso) return "–"; var m=["Jan","Feb","Mär","Apr","Mai","Jun","Jul","Aug","Sep","Okt","Nov","Dez"]; var p=String(iso).split("-"); return m[parseInt(p[1],10)-1]+" "+p[0]; }
   function day(iso){ if(!iso) return "–"; var p=String(iso).split("-"); return p[2]+"."+p[1]+"."+p[0]; }
-  function usd(n){ return n==null||isNaN(n) ? "–" : "$" + Number(n).toFixed(2); }
+  function usd(n){ return n==null||isNaN(n) ? "–" : Number(n).toLocaleString("de-DE",{minimumFractionDigits:2,maximumFractionDigits:2})+" $"; }
   function el(id){ return document.getElementById(id); }
   function json(url){ return fetch(url,{cache:"default"}).then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); }); }
   function shard(t){ var I=(window.VUCore&&window.VUCore.Identity); return I ? I.shardKey(t) : (t.replace(/[^A-Z0-9]/g,"")+"_").slice(0,2); }
@@ -725,18 +755,41 @@ loadData(false);
   }
   function show(ev){
     if(ev) ev.preventDefault();
-    var t=String(el("uInput").value||"").trim().toUpperCase();
-    if(!t){ el("uResult").innerHTML=""; return; }
+    var roh=String(el("uInput").value||"").trim(), t=roh.toUpperCase();
+    if(!t){ el("uResult").innerHTML=""; el("uBz").hidden=true; return; }
+    if(!/^[A-Z0-9][A-Z0-9.\-]{0,11}$/.test(t)) return byName(roh);
     var k=shard(t), id;
-    try { id=idOf(t); } catch(e){ el("uResult").innerHTML='<div class="u-note">Ungültiger Ticker.</div>'; return; }
+    try { id=idOf(t); } catch(e){ return byName(roh); }
     el("uResult").innerHTML='<div class="u-note">Lädt …</div>';
     (cache[k] || (cache[k]=json(BASE+"shards/"+k+".json").catch(function(){ return {entries:{}}; }))).then(function(d){
       var e=(d.entries||{})[id];
+      if(!e) return byName(roh);
       el("uResult").innerHTML=render(e, t);
       bz(t, e);
       try { history.replaceState(null,"","#"+encodeURIComponent(t)); } catch(e){}
     });
   }
+  /* Name statt Kuerzel ("Apple"): Suchverzeichnis der US-Aktien (Discover), erst bei Bedarf geladen. Ein Treffer oeffnet direkt,
+     mehrere stehen zur Wahl; ohne Treffer sagt die Seite das. */
+  var names=null;
+  function norm(s){ return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim(); }
+  function treffer(list, q){
+    var n=norm(q); if(!n) return [];
+    var rank=function(x){ var a=norm(x.n); return a===n?0:(a+" ").indexOf(n+" ")===0?1:a.indexOf(n)===0?2:(" "+a).indexOf(" "+n)>=0?3:9; };
+    return list.map(function(x){ return {s:x.s,n:x.n,r:rank(x)}; }).filter(function(x){ return x.s&&x.r<9; }).sort(function(a,b){ return a.r-b.r||a.n.length-b.n.length||(a.s<b.s?-1:1); });
+  }
+  function byName(q){
+    var box=el("uResult"), leer=function(){ box.innerHTML='<div class="u-note">Zu „'+esc(q)+'“ gibt es keine US-Aktie mit Analystendaten. Versuche das Kürzel oder einen anderen Teil des Namens.</div>'; el("uBz").hidden=true; };
+    box.innerHTML='<div class="u-note">Lädt …</div>';
+    (names||(names=json("/discover/data/search/US_REAL.json").then(function(j){ return j.entries||[]; }).catch(function(){ names=null; return []; }))).then(function(l){
+      var m=treffer(l,q).filter(function(x){ return x.s!==q.toUpperCase(); });
+      if(!m.length) return leer();
+      if(m.length===1||m[0].r<2&&m[1].r>=2){ el("uInput").value=m[0].s; return show(); }
+      el("uBz").hidden=true;
+      box.innerHTML='<div class="u-note">Welche Aktie meinst du?</div>'+m.slice(0,8).map(function(x){ return '<button type="button" class="u-pick" data-u-pick="'+esc(x.s)+'"><b>'+esc(x.n)+'</b><span>'+esc(x.s)+'</span></button>'; }).join("");
+    });
+  }
+  el("uResult").addEventListener("click",function(e){ var b=e.target.closest&&e.target.closest("[data-u-pick]"); if(b){ el("uInput").value=b.getAttribute("data-u-pick"); show(); } });
   /* Einzelmeldungen der Banken (Benzinga, Angabe Dritter): nur angemeldet ueber die Konto-API (assets/vu-analysten.js),
      nur Titel des US-Universums (dashboard/data/analysts). Europa zeigt weiter nur den Konsens. Spanne und Verteilung rechnet der Konto-Worker aus den Meldungen. */
   function bz(t, e){

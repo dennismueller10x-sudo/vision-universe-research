@@ -57,8 +57,8 @@ export const MODULES = [
     lead: "Der Einstieg in den Markt: die größten Bewegungen des Tages, Themenwelten von KI bis Raumfahrt und jede Aktie auf einer Seite erklärt.",
     points: ["Größte Anstiege und Rückgänge des Tages, mit dem Grund in einem Satz", "Themenwelten: KI, Halbleiter, Raumfahrt, Energie und viele mehr", "Jede Aktie mit Steckbrief: Was macht die Firma, wie lief der Kurs?"] },
   { id: "screener", name: "Screener", q: "Welche Aktien erfüllen meine Bedingungen?", step: "finden", shot: null, video: "screener",
-    lead: "Aus über 6.000 US-Aktien die eigene Auswahl filtern. Kennzahlen stellst du als Satz ein, das Ergebnis steht sofort da.",
-    points: ["Filter als Satz: „Umsatzwachstum über 20 % und KGV unter 30“", "Über 6.000 US-Aktien, jeden Handelstag neu berechnet", "Filter speichern und später wieder aufrufen"] },
+    lead: "Aus fast 5.000 US-Aktien die eigene Auswahl filtern. Kennzahlen stellst du als Satz ein, das Ergebnis steht sofort da.",
+    points: ["Filter als Satz: „Umsatzwachstum über 20 % und KGV unter 30“", "Fast 5.000 US-Aktien, jeden Handelstag neu berechnet", "Filter speichern und später wieder aufrufen"] },
   { id: "quant", name: "Quant", q: "Wie gut ist die Aktie im Vergleich?", step: "pruefen", shot: "nvda-quant", video: "quant",
     lead: "Sieben Eigenschaften je Aktie, jeden Tag gegen alle US-Aktien gemessen, von 0 bis 100. 86 heißt: besser als 86 von 100 US-Aktien.",
     points: ["Verdient gut, wächst, Zahlen solide, Kurs läuft, günstig, ruhiger Kurs, Analysten", "Jede Zahl mit einem Satz Erklärung", "Bewusst keine Gesamtnote: Quant beschreibt, es bewertet nicht für dich"] },
@@ -75,7 +75,7 @@ export const MODULES = [
     lead: "13 Methoden bekannter Trader als feste Regeln, jeden Handelstag auf alle US-Aktien angewendet. Du siehst, welche Aktie welche Regel erfüllt.",
     points: ["13 Methoden, von Minervini bis Weinstein", "Täglich geprüft: welche Aktien die Regeln erfüllen", "Backtests als Forschung, nicht zertifiziert"] },
   { id: "hedgefonds", name: "Hedgefonds", q: "Was haben große Fonds gemeldet?", step: "lernen", shot: "hedgefonds", video: "hedgefonds",
-    lead: "Was Warren Buffett und andere große Investoren in ihren Pflichtmeldungen an die SEC (13F) angeben, übersichtlich je Fonds und je Aktie.",
+    lead: "Was Berkshire Hathaway und andere große Investoren in ihren Pflichtmeldungen an die SEC (13F) angeben, übersichtlich je Fonds und je Aktie.",
     points: ["Gemeldete Depots bekannter Investoren", "Welche Fonds eine Aktie halten und wie sich das verändert hat", "Mit Meldedatum: 13F-Meldungen kommen mit Verzögerung"] },
   { id: "portfolios", name: "Portfolios", q: "Halten Musterdepots ihre Regeln?", step: "lernen", shot: "portfolios", video: null,
     lead: "Musterdepots ohne echtes Geld, die den Regeln von Supertrader und Quant folgen. Jede Aufnahme und Abgabe ist offen nachvollziehbar.",
@@ -153,7 +153,7 @@ const HONEST = {
   vorsorge: ["Eine Rechnung ist keine Zusage.", "Vorsorge rechnet mit Annahmen und zeigt drei Beispiele. Vision Universe verkauft keine Produkte."],
   atlas: ["Die KI rät nicht.", "Sie antwortet nur aus den Daten der App und nennt die Quelle. Fehlen Daten, sagt sie das."]
 };
-const NUMS = [["6.000+", "US-Aktien, täglich neu gerechnet"], ["7.000+", "ETFs für die Vorsorge"], ["12 Jahre", "Geschäftszahlen je Aktie"], ["13", "Methoden bekannter Trader"], ["54", "Themenwelten"]];
+const NUMS = [["6.000+", "Aktien aus USA und Europa, täglich neu gerechnet"], ["7.000+", "ETFs für die Vorsorge"], ["12 Jahre", "Geschäftszahlen je Aktie"], ["13", "Methoden bekannter Trader"], ["54", "Themenwelten"]];
 
 /* ---------- Bausteine ---------- */
 const CTA = "Zum Start benachrichtigen";
@@ -244,7 +244,7 @@ const seven = () => `<section class="sec"><div class="w"><div class="head two"><
 const want = () => `<section class="sec g"><div class="w"><div class="head"><span class="kick">Elf Bereiche, ein Konto</span><h2 class="h2">Was willst du wissen?</h2></div>
 <div class="int">${GROUPS.map(([, n, t, ids]) => `<div><h3>${n}</h3><p>${t}</p>${ids.map((id) => `<a href="${modHref(id)}">${ic(id)}<div><b>${MOD[id].name}</b><span>${MOD[id].q}</span></div></a>`).join("")}</div>`).join("")}</div></div></section>`;
 /* Insights live: site.js füllt die drei Plätze aus /insights/artikel.json (neuester Artikel, neuestes Heft, neuester Report). */
-const live = () => `<section class="sec k"><div class="w"><div class="head two"><div class="stack"><span class="livetag"><i class="dot"></i>Aktualisiert sich selbst<span data-live-stand></span></span><h2 class="h2">Insights: immer das Neueste vorn.</h2></div><p class="lead">Jeden Werktag neue Artikel, das Aktienmagazin, dazu ausführliche Aktienreports. Was neu erscheint, rückt von selbst an die erste Stelle.</p></div>
+const live = () => `<section class="sec k"><div class="w"><div class="head two"><div class="stack"><span class="livetag"><i class="dot"></i>Aktualisiert sich selbst<span data-live-stand></span></span><h2 class="h2">Insights: immer das Neueste vorn.</h2></div><p class="lead">Jeden Werktag neue Artikel, dazu das Aktienmagazin und ausführliche Aktienreports. Was neu erscheint, rückt von selbst an die erste Stelle.</p></div>
 <div class="live3" data-live>
 <a class="lv big" href="/insights/" data-live-artikel><div class="b"><span class="slot">Neuester Artikel</span><p class="wait">Lädt …</p></div></a>
 <a class="lv" href="/insights/magazin/" data-live-magazin><div class="b"><span class="slot">Neuestes Aktienmagazin</span><h3>Das Heft zur Börsenwoche</h3><u>Zum Aktienmagazin →</u></div></a>

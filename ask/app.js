@@ -642,7 +642,8 @@
     var spoken = found.map(function (x) { return (x.name || x.symbol) + ': ' + st.columns.slice(0, 3).map(function (c) { return header(c) + ' ' + Fields.format(c, x.values[c]); }).join(', '); }).join('. ') + '.' + gapText;
     if (found.length > 1) { mount.appendChild(stockBlock(st)); tail(); return Promise.resolve(spoken); }
     /* Eine Aktie: die Zahl, und wenn die Kennzahl eine Jahresreihe in den SEC-Berichten hat, Balken und Rechenweg. */
-    var x = found[0], c0 = st.columns[0], track = Ask.secTrack(st.columns);
+    var x = found[0], c0 = st.columns[0], track = Ask.secTrack(st.columns), miss = Ask.notFoundText(st);
+    if (miss) { mount.appendChild(h('p', { class: 'ak-fine', text: miss })); gapText = ' ' + miss + gapText; spoken += ' ' + miss; }
     var ans = h('div', { class: 'ak-ans' }, [h('span', { class: 'vu-ltag', text: 'Antwort' })]);
     mount.appendChild(ans);
     function plain() {

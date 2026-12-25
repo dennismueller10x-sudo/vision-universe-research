@@ -105,16 +105,21 @@
   /* ----------------------------------------------------------------- Helfer */
   function isNum(v) { return typeof v === "number" && isFinite(v); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-  function num(v, digits) { return Number(v).toLocaleString("de-DE", { minimumFractionDigits: digits || 0, maximumFractionDigits: digits || 0 }); }
+  function num(v, digits) { return Number(v).toLocaleString("de-DE", { minimumFractionDigits: digits || 0, maximumFractionDigits: digits || 0 }).replace(/^-/, "−"); }
   /** 716924000000 → „717 Mrd. $“; kurze Form für große Zahlen im Bild. */
-  function usd(v) {
-    var a = Math.abs(v), s = v < 0 ? "−" : "";
-    if (a >= 1e12) return s + num(a / 1e12, 2) + " Bio. $";
-    if (a >= 1e9) return s + num(a / 1e9, a >= 1e11 ? 0 : 1) + " Mrd. $";
-    if (a >= 1e6) return s + num(a / 1e6, a >= 1e8 ? 0 : 1) + " Mio. $";
-    if (a >= 1e3) return s + num(a / 1e3, 0) + " Tsd. $";
-    return s + num(a, 0) + " $";
+  function usd(v, cur) {
+    var a = Math.abs(v), s = v < 0 ? "−" : "", c = " " + (cur || "$");
+    if (a >= 1e12) return s + num(a / 1e12, 2) + " Bio." + c;
+    if (a >= 1e9) return s + num(a / 1e9, a >= 1e11 ? 0 : 1) + " Mrd." + c;
+    if (a >= 1e6) return s + num(a / 1e6, a >= 1e8 ? 0 : 1) + " Mio." + c;
+    if (a >= 1e3) return s + num(a / 1e3, 0) + " Tsd." + c;
+    return s + num(a, 0) + c;
   }
+  /** Zeichen einer Währung: Beträge aus dem Bericht in der Berichtswährung (fundamentals.units), Börsenwert in der Kurswährung. */
+  var ZEICHEN = { USD: "$", EUR: "€", GBP: "£" };
+  function zeichen(code) { return ZEICHEN[code] || (/^[A-Z]{3}$/.test(code || "") ? code : "$"); }
+  /** Kürzel im Kopf ohne Börsenendung: SAP.DE → SAP, NOVO-B.CO → NOVO-B. */
+  function kopfKuerzel(t) { return String(t || "").replace(/\.[A-Z]{1,2}$/, "").slice(0, 6); }
   var SUFFIX = /[\s,]+(inc|corp|corporation|co|company|plc|ltd|limited|holdings?|group|n\.?v|s\.?a|ag|se|lp|llc|trust|class [a-c]|cl [a-c])\.?$/i;
   function shortName(name) {
     var s = String(name || "").replace(/\.com\b/i, "").trim(), prev;
@@ -316,9 +321,11 @@
    */
   function compose(detail, content, heute, kurse) {
     var d = detail || {}, c = content && !validateContent(content).length ? content : null;
-    var ticker = String(d.symbol || (c && c.ticker) || "").toUpperCase(), name = d.companyName || ticker, short = shortName(name);
+    var ticker = String(d.symbol || (c && c.ticker) || "").toUpperCase(), name = d.companyName || ticker, short = d.shortName || shortName(name);
     var f = d.fundamentals && d.fundamentals.available !== false ? d.fundamentals : {}, la = (f.latest && f.latest.annual) || {}, fy = f.latest && f.latest.fiscalYear;
+    var un = f.units || {}, wRev = un.revenue || "USD", cur = zeichen(wRev), gleich = function (m) { return !un[m] || un[m] === wRev; };
     var rev = val(la.revenue), ni = val(la.net_income), oi = val(la.operating_income), gp = val(la.gross_profit);
+    var mCur = zeichen(f.valuation && f.valuation.marketCap && f.valuation.marketCap.currency), niCur = zeichen(un.net_income || wRev);
     var mcap = f.valuation && f.valuation.marketCap && isNum(f.valuation.marketCap.value) ? f.valuation.marketCap.value : null;
     var sector = d.sectorLabel || d.sector || "", industry = d.industry || "", sIcon = sectorIcon(sector + " " + industry);
     var mid = [], S = function (kind, name, o) { o.kind = kind; o.name = name; o.dur = DUR[kind]; mid.push(o); };
@@ -334,17 +341,17 @@
 
     /* Die Größenordnung */
     var stats = [];
-    if (isNum(rev) && rev > 0) stats.push({ icon: "dollar", big: usd(rev), label: "Umsatz im Geschäftsjahr " + fy });
-    if (isNum(ni)) stats.push({ icon: ni >= 0 ? "coin" : "down", big: usd(Math.abs(ni)), label: (ni >= 0 ? "Gewinn" : "Verlust") + " im Geschäftsjahr " + fy });
-    if (isNum(mcap)) stats.push({ icon: "chart", big: usd(mcap), label: "Börsenwert (Kurs mal Aktienzahl)" });
+    if (isNum(rev) && rev > 0) stats.push({ icon: "dollar", big: usd(rev, cur), label: "Umsatz im Geschäftsjahr " + fy });
+    if (isNum(ni)) stats.push({ icon: ni >= 0 ? "coin" : "down", big: usd(Math.abs(ni), niCur), label: (ni >= 0 ? "Gewinn" : "Verlust") + " im Geschäftsjahr " + fy });
+    if (isNum(mcap)) stats.push({ icon: "chart", big: usd(mcap, mCur), label: "Börsenwert (Kurs mal Aktienzahl)" });
     if (stats.length >= 2) S("stats", "Die Größenordnung", { items: stats });
 
     /* Schätz mal */
-    var margin = isNum(rev) && rev > 0 && isNum(ni) ? ni / rev * 100 : null;
+    var margin = isNum(rev) && rev > 0 && isNum(ni) && gleich("net_income") ? ni / rev * 100 : null;
     if (c && c.schaetzfrage) S("guess", "Schätz mal", { frage: c.schaetzfrage.frage, antwort: Math.round(c.schaetzfrage.antwort), anzeige: num(c.schaetzfrage.antwort, Math.round(c.schaetzfrage.antwort * 10) === c.schaetzfrage.antwort * 10 ? (Number.isInteger(c.schaetzfrage.antwort) ? 0 : 1) : 2), einheit: c.schaetzfrage.einheit, text: c.schaetzfrage.text });
     else if (isNum(margin) && margin >= 0.5 && margin <= 70)
-      S("guess", "Schätz mal", { frage: "Von 100 $ Umsatz: Wie viele Dollar bleiben bei " + short + " als Gewinn?", antwort: Math.round(margin), einheit: "$",
-        text: usd(ni) + " Gewinn bei " + usd(rev) + " Umsatz im Geschäftsjahr " + fy + "." });
+      S("guess", "Schätz mal", { frage: "Von 100 " + cur + " Umsatz: Wie viel" + (cur === "$" ? "e Dollar bleiben" : cur === "€" ? "e Euro bleiben" : " bleibt") + " bei " + short + " als Gewinn?", antwort: Math.round(margin), einheit: cur,
+        text: usd(ni, cur) + " Gewinn bei " + usd(rev, cur) + " Umsatz im Geschäftsjahr " + fy + "." });
 
     /* Die Geldkarte (recherchiert): Sparten nach Umsatz und Gewinn */
     var segs = null;
@@ -365,8 +372,8 @@
     /* Passt der Horizont nicht zur Reihe (Satz ohne Anfangs- oder Endjahr im Diagramm), lieber ohne Satz als widersprüchlich. */
     if (hz && (!tr.length || tr[0].fy !== hz.from || tr[tr.length - 1].fy !== hz.to)) { st0 = null; tr = track(f, "revenue"); tn = track(f, "net_income"); }
     if (tr.length >= 3) {
-      var tracks = [{ id: "rev", label: "Umsatz", points: tr.map(function (p) { return { fy: p.fy, v: p.v }; }) }];
-      if (tn.length >= 3) tracks.push({ id: "ni", label: "Gewinn", points: tn.map(function (p) { return { fy: p.fy, v: p.v }; }) });
+      var tracks = [{ id: "rev", label: "Umsatz", cur: cur, points: tr.map(function (p) { return { fy: p.fy, v: p.v }; }) }];
+      if (tn.length >= 3) tracks.push({ id: "ni", label: "Gewinn", cur: niCur, points: tn.map(function (p) { return { fy: p.fy, v: p.v }; }) });
       S("verlauf", "Umsatz und Gewinn", { tracks: tracks, title: (st0 && st0.text) || "Umsatz seit " + tr[0].fy });
     }
 
@@ -376,11 +383,11 @@
 
     /* Von 100 $ bleiben */
     if (segs && segs.every(function (s) { return isNum(s.keep); }))
-      S("hundert", "Was hängen bleibt", { title: "Von 100 $ Umsatz bleiben als Gewinn:", rows: segs.map(function (s) { return { icon: s.icon, name: s.name, keep: s.keep }; }).sort(function (a, b) { return b.keep - a.keep; }).slice(0, 4) });
+      S("hundert", "Was hängen bleibt", { cur: cur, title: "Von 100 " + cur + " Umsatz bleiben als Gewinn:", rows: segs.map(function (s) { return { icon: s.icon, name: s.name, keep: s.keep }; }).sort(function (a, b) { return b.keep - a.keep; }).slice(0, 4) });
     else if (isNum(rev) && rev > 0) {
-      var rows = [[gp, "box", "nach Herstellkosten"], [oi, "factory", "nach allen Betriebskosten"], [ni, "coin", "unterm Strich"]]
-        .filter(function (r) { return isNum(r[0]) && Math.abs(r[0] / rev) <= 1; }).map(function (r) { return { icon: r[1], name: r[2], keep: Math.round(r[0] / rev * 100) }; });
-      if (rows.length >= 2) S("hundert", "Was hängen bleibt", { title: "Von 100 $ Umsatz bleiben bei " + short + ":", rows: rows });
+      var rows = [[gp, "box", "nach Herstellkosten", "gross_profit"], [oi, "factory", "nach allen Betriebskosten", "operating_income"], [ni, "coin", "unterm Strich", "net_income"]]
+        .filter(function (r) { return isNum(r[0]) && gleich(r[3]) && Math.abs(r[0] / rev) <= 1; }).map(function (r) { return { icon: r[1], name: r[2], keep: Math.round(r[0] / rev * 100) }; });
+      if (rows.length >= 2) S("hundert", "Was hängen bleibt", { cur: cur, title: "Von 100 " + cur + " Umsatz bleiben bei " + short + ":", rows: rows });
     }
 
     /* Geldquellen (recherchiert) */
@@ -419,10 +426,10 @@
     var quiz = null;
     if (c && c.quiz) quiz = { frage: c.quiz.frage, optionen: c.quiz.optionen.slice(), richtig: c.quiz.richtig, text: c.quiz.text };
     else if (isNum(rev) && rev > 0) {
-      var order = [[0, 1, 2], [1, 0, 2], [1, 2, 0]][hash(ticker) % 3], opts = [usd(rev), usd(rev / 5), usd(rev * 4)];
-      quiz = { frage: "Wie viel Umsatz machte " + short + " im Geschäftsjahr " + fy + "?", optionen: order.map(function (i) { return opts[i]; }), richtig: order.indexOf(0), text: "Im Geschäftsjahr " + fy + " waren es " + usd(rev) + "." };
+      var order = [[0, 1, 2], [1, 0, 2], [1, 2, 0]][hash(ticker) % 3], opts = [usd(rev, cur), usd(rev / 5, cur), usd(rev * 4, cur)];
+      quiz = { frage: "Wie viel Umsatz machte " + short + " im Geschäftsjahr " + fy + "?", optionen: order.map(function (i) { return opts[i]; }), richtig: order.indexOf(0), text: "Im Geschäftsjahr " + fy + " waren es " + usd(rev, cur) + "." };
     }
-    var fact = segs && segs[0].prof != null ? null : isNum(margin) ? { wert: num(margin, margin < 10 && margin > -10 ? 1 : 0) + " %", label: "Nettomarge" } : isNum(rev) ? { wert: usd(rev), label: "Umsatz" } : null;
+    var fact = segs && segs[0].prof != null ? null : isNum(margin) ? { wert: num(margin, margin < 10 && margin > -10 ? 1 : 0) + " %", label: "Nettomarge" } : isNum(rev) ? { wert: usd(rev, cur), label: "Umsatz" } : null;
     if (segs && segs[0].prof != null) { var top = segs.slice().sort(function (a, b) { return b.prof - a.prof; })[0]; fact = { wert: top.prof + " %", label: "Gewinn aus " + top.name }; }
 
     var hook = c ? c.hook : (d.hook && d.hook.text) || (d.was ? d.was + "." : industry ? "Branche: " + industry + "." : "");
@@ -436,7 +443,7 @@
       s.theme = i === 0 || i === scenes.length - 1 || s.kind === "karte" || s.kind === "quellen" || s.kind === "verlauf" || s.kind === "weg" || s.kind === "graben" ? "dark" : n++ % 2 ? "white" : "lime";
     });
 
-    return { ticker: ticker, name: name, short: short, deep: !!c, fy: fy || null, asOf: f.asOf || d.asOf || null, stand: c ? c.stand : null, belege: c ? c.belege : [], scenes: scenes, kurs: ks.length > 0 };
+    return { ticker: ticker, name: name, short: short, deep: !!c, fy: fy || null, asOf: f.asOf || d.asOf || null, stand: c ? c.stand : null, belege: c ? c.belege : [], scenes: scenes, kurs: ks.length > 0, quelle: d.geschaeftszahlen && d.geschaeftszahlen.quelle === "FISCAL_AI" ? "Zahlen aus den Geschäftsberichten des Unternehmens (Fiscal.ai)" : undefined };
   }
 
   /* ------------------------------------------------------- Punkte, Sammlung */
@@ -526,14 +533,14 @@
         '<div class="vr-bars" role="img" aria-label="' + esc(t.label + " je Geschäftsjahr von " + first.fy + " bis " + last.fy) + '">' + p.map(function (x, i) {
           return '<i class="' + (x.v < 0 ? "is-neg" : "") + (i === p.length - 1 ? " is-last" : "") + '" style="height:' + Math.max(2, Math.round(Math.abs(x.v) / max * 100)) + "%;animation-delay:" + (0.2 + i * 0.09) + 's"></i>';
         }).join("") + '</div><div class="vr-axis"><span>' + first.fy + "</span><span>" + last.fy + "</span></div>" +
-        '<div class="vr-a vr-row2" style="--d:1.1s"><div><div class="vr-num" style="font-size:38px">' + esc(usd(last.v)) + '</div><div class="vr-sub">' + t.label + " " + last.fy + (last.v < 0 ? " (Verlust)" : "") + "</div></div>" +
+        '<div class="vr-a vr-row2" style="--d:1.1s"><div><div class="vr-num" style="font-size:38px">' + esc(usd(last.v, t.cur)) + '</div><div class="vr-sub">' + t.label + " " + last.fy + (last.v < 0 ? " (Verlust)" : "") + "</div></div>" +
         (mult && mult >= 1.15 ? '<div class="vr-chip vr-chip-acc">×' + num(mult, mult < 10 ? 1 : 0) + " seit " + first.fy + "</div>" : "") + "</div>" +
         (p.some(function (x) { return x.v < 0; }) ? '<p class="vr-xs">Umrandete Balken sind Verlustjahre.</p>' : "");
     },
     hundert: function (s) {
       return "<div" + a(0, "vr-kick") + ">Was hängen bleibt</div>" +
         '<p class="vr-a vr-big" style="--d:.1s;font-size:' + sizeBy(s.title.length, [[40, 33], [60, 28], [999, 24]]) + 'px">' + esc(s.title) + "</p>" + s.rows.map(function (m, i) {
-          return '<div class="vr-a" style="--d:' + (0.3 + i * 0.3) + 's"><div class="vr-keep">' + circle(m.icon) + "<span>" + esc(m.name) + '</span><b class="vr-num">' + (m.keep < 0 ? "−" : "") + Math.abs(m.keep) + ' $</b></div><div class="vr-meter"><i style="width:' + Math.max(0, Math.min(100, m.keep)) + "%;animation-delay:" + (0.5 + i * 0.3) + 's"></i></div></div>';
+          return '<div class="vr-a" style="--d:' + (0.3 + i * 0.3) + 's"><div class="vr-keep">' + circle(m.icon) + "<span>" + esc(m.name) + '</span><b class="vr-num">' + (m.keep < 0 ? "−" : "") + Math.abs(m.keep) + ' ' + esc(s.cur || "$") + '</b></div><div class="vr-meter"><i style="width:' + Math.max(0, Math.min(100, m.keep)) + "%;animation-delay:" + (0.5 + i * 0.3) + 's"></i></div></div>';
         }).join("") + (s.rows.some(function (m) { return m.keep < 0; }) ? '<p class="vr-xs">Ein Minus heißt: Die Kosten waren höher als der Umsatz.</p>' : "");
     },
     quellen: function (s, st) {
@@ -637,7 +644,7 @@
         '<div class="vr-card-f"><div><b>' + pts + "</b><span>Punkte</span></div><div><b>" + Object.keys(st.seen).length + "/" + reel.scenes.length + "</b><span>Szenen</span></div>" + (c.fact ? "<div><b>" + esc(c.fact.wert) + "</b><span>" + esc(c.fact.label) + "</span></div>" : "") + "</div></div>" +
         '<button type="button" class="vr-a vr-btn vr-btn-fg" data-vr="restart" style="--d:1s">Reel noch einmal ansehen</button>' +
         /* Owner 09.12.2026: kein Quellen-Knopf mehr am Ende; der Pflichthinweis bleibt als eine Zeile. */
-        '<p class="vr-a vr-sm vr-fine" style="--d:1.1s">' + (reel.fine ? esc(reel.fine) : "Zahlen aus Pflichtmeldungen an die US-Börsenaufsicht (SEC)" + (reel.fy ? ", Geschäftsjahr " + reel.fy : "") + (reel.kurs ? "; Kurse split-bereinigt. Vergangene Kursentwicklung ist kein verlässlicher Hinweis auf die Zukunft" : "") + ". Beschreibung des Unternehmens, keine Anlageberatung und keine Empfehlung.") + "</p>";
+        '<p class="vr-a vr-sm vr-fine" style="--d:1.1s">' + (reel.fine ? esc(reel.fine) : (reel.quelle || "Zahlen aus Pflichtmeldungen an die US-Börsenaufsicht (SEC)") + (reel.fy ? ", Geschäftsjahr " + reel.fy : "") + (reel.kurs ? "; Kurse split-bereinigt. Vergangene Kursentwicklung ist kein verlässlicher Hinweis auf die Zukunft" : "") + ". Beschreibung des Unternehmens, keine Anlageberatung und keine Empfehlung.") + "</p>";
     }
   };
   function guessVerdict(g, a) {
@@ -659,7 +666,7 @@
     var el = doc.createElement("div"), prevFocus = doc.activeElement, flip = null;
     el.className = "vr"; el.tabIndex = -1; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "Reel: " + reel.name);
     el.innerHTML = '<div class="vr-stage" data-theme="dark"><button type="button" class="vr-zone vr-zone-l" data-vr="prev" aria-label="Vorherige Szene"></button><button type="button" class="vr-zone vr-zone-r" data-vr="next" aria-label="Nächste Szene"></button>' +
-      '<div class="vr-top"><div class="vr-prog">' + reel.scenes.map(function () { return "<i><b></b></i>"; }).join("") + '</div><div class="vr-head"><span class="vr-logo">' + esc(reel.logo || reel.ticker.slice(0, 5)) + '</span><div class="vr-id"><b>' + esc(reel.short) + '</b><span id="vr-scene"></span></div>' +
+      '<div class="vr-top"><div class="vr-prog">' + reel.scenes.map(function () { return "<i><b></b></i>"; }).join("") + '</div><div class="vr-head"><span class="vr-logo">' + esc(reel.logo || kopfKuerzel(reel.ticker)) + '</span><div class="vr-id"><b>' + esc(reel.short) + '</b><span id="vr-scene"></span></div>' +
       '<button type="button" class="vr-rnd" data-vr="pause" id="vr-pause" aria-label="Pausieren"></button><button type="button" class="vr-rnd" data-vr="close" aria-label="Reel schließen">' + X + "</button></div></div>" +
       '<div class="vr-body" id="vr-body"></div><div class="vr-foot"><b id="vr-hint"></b></div></div>';
     var stage = el.firstChild, body = el.querySelector("#vr-body"), bars = el.querySelectorAll(".vr-prog i");

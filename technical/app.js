@@ -398,7 +398,7 @@
   /** Fenster (App-Konzept 2): Inhalt einen Tipp entfernt. VUUI.popup räumt beim Schließen und beim Seitenwechsel ab. */
   function pop(id, title, kids) {
     var box = el("div", { class: "tc-pop" }, kids);
-    if (U.popup) return U.popup({ id: id, title: title, body: box, cls: "tc-popup" });
+    if (U.popup) return U.popup({ id: id, title: title, body: box, cls: "tc-popup", back: true });
     return sheet(id, null, title, [box]);
   }
   /** Runder „i“-Knopf neben einer Überschrift: öffnet den Erklärtext im Fenster. */
@@ -507,10 +507,9 @@
 
   /* ------------------------------------------------------- Start (TX01) */
   /* Fertige Suchen der Startseite (Vorlage c-home): Alltagstitel, Satz darunter, Trefferzahl; Tipp öffnet den Screener. */
-  var HOME_SEARCHES = [["establishedUptrend", "Aufwärtstrend · 8 Regeln", "trend"], ["breakout", "über Widerstand oder Range", "breakout"], ["high52", "höchster Schluss seit 52 Wochen", "trophy"],
+  var HOME_SEARCHES = [["establishedUptrend", "Aufwärtstrend · 8 Regeln", "trend"], ["breakout", "über Widerstand oder Range", "breakout"], ["high52", "höchstes Tageshoch seit 52 Wochen", "trophy"],
     ["contraction", "Schwankung zieht sich zusammen", "contraction"], ["triangleBreakoutUp", "Dreieck mit Ausbruch nach oben", "triangle"]];
-  /* „Muster heute im Markt“ (Schiene): dieselben acht Muster und Zahlen wie die Musterseite (MUSTER_GRID; meta.json formations, erkannt + bestätigt). */
-  function patternCount(meta, types) { var c = meta && meta.formations || {}; return types.reduce(function (a, t) { return a + (c[t + ":DETECTED"] || 0) + (c[t + ":CONFIRMED"] || 0); }, 0); }
+  /* „Muster heute im Markt“ (Schiene): dieselben acht Muster und Zahlen wie die Musterseite (MUSTER_GRID; model.js#patternCount). */
   function patternDir(E, types) {
     var by = E ? E.byType : {}, d = types.map(function (t) { return by[t] && by[t].direction; });
     return d.every(function (x) { return x === "BULLISH"; }) ? 1 : d.every(function (x) { return x === "BEARISH"; }) ? -1 : 0;
@@ -560,9 +559,10 @@
     return nav;
   }
   /** Kachel „Muster im Markt“ (Prototyp form()): Bild, Name, Zahl, Richtung als Pille (▲ auf, ▼ ab, ◆ offen). */
-  function tkForm(p, n, d) {
+  function tkForm(p, c, d) {
+    var n = c.n;
     return el("a", { class: "tk-tile tk-tap tk-form" + (d > 0 ? " is-up" : d < 0 ? " is-down" : ""), href: "#/screener?muster=" + p[3], role: "listitem",
-      "aria-label": p[0] + ": " + de(n) + " Aktien, " + M.directionWords(d) }, [tkFormSvg(p[2]), el("b", { class: "tk-b8 tk-form-n", text: p[0] }),
+      "aria-label": p[0] + ": " + de(n) + " " + c.unit + ", " + M.directionWords(d) }, [tkFormSvg(p[2]), el("b", { class: "tk-b8 tk-form-n", text: p[0] }),
       el("span", { class: "tk-form-f", "aria-hidden": "true" }, [el("span", { class: "tk-num", text: de(n) }),
         el("span", { class: "tk-pill tk-pill--sm" + (d > 0 ? "" : d < 0 ? " tk-pill--wh" : " tk-pill--dk"), text: d > 0 ? "▲ auf" : d < 0 ? "▼ ab" : "◆ offen" })])]);
   }
@@ -664,7 +664,7 @@
           el("span", { class: "tk-num tk-lc tk-scr-n", text: de(count) }), el("b", { class: "tk-b8 tk-scr-t", text: plainTitle(t) }), el("span", { class: "tk-xs tk-mut", text: x[1] })]);
       }));
       loadEvidence().then(function (E) {
-        put(forms, MUSTER_GRID.map(function (p) { return tkForm(p, patternCount(X.meta, p[1]), patternDir(E, p[1])); }));
+        put(forms, MUSTER_GRID.map(function (p) { return tkForm(p, M.patternCount(X.meta, p[3]), patternDir(E, p[1])); }));
         if (E && E.doc) { var a = musterHead.querySelector("a"); if (a) a.firstChild.textContent = E.doc.types.length + " Formationen"; }
       });
       /* „Heute neu im Chart“: fertige Auswahl aus dem Index (Feld fresh, Erzeuger build-screener.mjs). Fehlt sie (Stand vor dem
@@ -701,7 +701,7 @@
         el("span", { class: "tk-nc-f" }, [h(U.chg(isNum(row.chg1d) ? row.chg1d * 100 : null)), el("span", { class: "tk-xs tk-mut", text: M.directionWords(d) })])]);
     }) : [el("p", { class: "tc-note tk-note", text: "In den letzten Tagen haben die Regeln kein neues Chartmuster gefunden." })]);
   }
-  function shortName(n) { return String(n || "").replace(/,? (Inc\.?|Corp(oration)?\.?|Co\.|Ltd\.?|plc|Holdings?|Class [A-C]|N\.V\.|S\.A\.)\b.*$/i, "").slice(0, 18); }
+  function shortName(n) { return String(n || "").replace(/,? (Inc\.?|Corp(oration)?\.?|Co\.|Ltd\.?|plc|Holdings?|Class [A-C]|N\.V\.|S\.A\.)\b.*$/i, "").replace(/^(.{17})..+$/, function (_, a) { return a.trim() + "…"; }); }
 
   /* ---------------------------------------------------------- Screener (T02) */
   /* Suchfeld "Suche in Worten": Vorschau beim Tippen (erkannt, nicht erkannt, Fehler), Ausfuehren ueber die Adresse #/screener?q=… */
@@ -941,7 +941,7 @@
         var main5 = M.TREND_PILLS.filter(function (tp) { return !tp.daily || tp.id === "rs"; }), pro = M.TREND_PILLS.filter(function (tp) { return tp.daily && tp.id !== "rs"; });
         var rsiIn = el("input", { type: "number", min: "1", max: "99", step: "1", class: "tc-num", value: isNum(s.rsiMax) ? s.rsiMax : 60, "aria-label": "RSI-Grenzwert", onchange: function (ev) { var v = Number(ev.target.value); if (v > 0 && v < 100 && isNum(s.rsiMax)) { s.rsiMax = v; paint(); } } });
         put(box, [
-          el("div", { class: "vu-box" }, [el("b", { class: "tc-fs-h", text: "Chartmuster" }), el("div", { class: "tc-wrapchips" }, M.PATTERN_PILLS.map(function (pp) { return chip(M.plain(pp.label), s.patterns.indexOf(pp.id) >= 0, function () { toggleIn(s.patterns, pp.id); }); }))]),
+          el("div", { class: "vu-box" }, [el("b", { class: "tc-fs-h", text: "Chartmuster" }), el("div", { class: "tc-wrapchips" }, M.PATTERN_PILLS.filter(function (pp) { return !pp.tile || s.patterns.indexOf(pp.id) >= 0; }).map(function (pp) { return chip(M.plain(pp.label), s.patterns.indexOf(pp.id) >= 0, function () { toggleIn(s.patterns, pp.id); }); }))]),
           el("label", { class: "tc-switchrow" }, [el("span", { text: "Nur bestätigte Muster" }), el("input", { type: "checkbox", role: "switch", class: "vu-switch", checked: s.confirmed, onchange: function (ev) { s.confirmed = ev.target.checked; paint(); } })]),
           el("div", { class: "vu-box" }, [el("b", { class: "tc-fs-h", text: "Trend" }), el("div", { class: "tc-wrapchips" }, main5.map(function (tp) { return chip(M.plain(M.trendLabel(tp, s.tf)), s.trends.indexOf(tp.id) >= 0, function () { toggleIn(s.trends, tp.id); }); })
             .concat(showPro ? pro.map(function (tp) { return chip(M.plain(M.trendLabel(tp, s.tf)), s.trends.indexOf(tp.id) >= 0, function () { toggleIn(s.trends, tp.id); }); })
@@ -1486,6 +1486,8 @@
   PANE_LIST.forEach(function (p) { PANES[p[0]] = 1; });
   /* "1J·W": Wochenkerzen aus den Tagesbars (abgeschlossene Wochen, dieselben wie die Screener-Spalten formation…@1W). */
   var RANGES = [["1M", 21], ["3M", 63], ["6M", 126], ["1J", 252], ["1J·W", 0], ["5J", 260], ["Max", 0]];
+  /* Schichten, die „1J·W“ zeichnet (weeklyCandleConfig). */
+  var WEEK_LAYERS = ["trend", "muster", "sma", "volumen"];
   var studio = { layers: { trend: true, muster: true, niveaus: true, sma: true, volumen: true }, range: "1J", full: false, mode: "candles" };
 
   function viewChartPicker(main) {
@@ -1525,9 +1527,7 @@
       var rng = function (x) { return x && isNum(x.lo) ? money$(x.lo) + " – " + money$(x.hi) : "–"; };
       var status = g.idee ? "Idee des Monats" : g.imUniversum && isNum(g.rangHeute) ? "Rang " + g.rangHeute + " von 1.000" : g.bewertbar === false ? "nicht voll bewertbar" : "außerhalb der 1.000 geprüften Aktien";
       var note = g.idee ? "Diese Aktie gehört zu den 20 Ideen dieses Monats." : g.imUniversum ? "Diesen Monat keine Idee (nur die Plätze 1–20)." : "Die Regel ist nur für die 1.000 liquidesten Aktien getestet.";
-      if (z.entry) rows.push(["Zone der Methode", rng(z.entry)]);
-      if (z.tg && z.tg[0]) rows.push(["Nächster Widerstand", rng(z.tg[0])]);
-      if (z.inv && isNum(z.inv.p)) rows.push(["Methode ungültig", "unter " + money$(z.inv.p)]);
+      /* Owner 21.12.2026: eine Chartansicht – keine zweite Zone der Ideen-Engine neben den Zonen dieses Charts. */
       var w = ["w10", "w30", "w40"].filter(function (k) { return lin[k]; }).length;
       var rsiW = tc.rsi && isNum(tc.rsi.woche) ? " · RSI Woche " + M.num(tc.rsi.woche, 0) : "";
       if (lin.w10 !== undefined) rows.push(["Technik", (w === 3 ? "über allen Wochenlinien" : "über " + w + " von 3 Wochenlinien") + rsiW]);
@@ -1590,7 +1590,7 @@
       /* Verlauf der letzten 12 Monate: im Kapitel sofort, im Befund-Sheet erst beim Öffnen (dieselbe Rechnung). */
       var histOf = function () { if (!hist.length && !st.frozenSince) hist = VT.Formations.history(prep, fromIdx, t); return hist; };
       if (route.tab === "signals") return renderSignals(body, { T: T, S: S, analysis: analysis, F: F, levels: levels, hist: histOf(), inst: inst, D: D, st: st, name: name, teil: route.params && route.params.teil });
-      if (route.tab !== "studio") return renderSimple(body, { ideen: ideen, ctx: ctx, head: head, T: T, S: S, cs: cs, analysis: analysis, levels: levels, F: F, inst: inst, D: D, st: st, name: name, histOf: histOf, fromDate: b.timestamps[fromIdx], pub: pub });
+      if (route.tab !== "studio") return renderSimple(body, { story: route.params && route.params.story, ideen: ideen, ctx: ctx, head: head, T: T, S: S, cs: cs, analysis: analysis, levels: levels, F: F, inst: inst, D: D, st: st, name: name, histOf: histOf, fromDate: b.timestamps[fromIdx], pub: pub });
       var ind = { ema20: VT.Indicators.compute(S, "ema", { period: 20 }).values, ema50: VT.Indicators.compute(S, "ema", { period: 50 }).values, sma150: VT.Indicators.compute(S, "sma", { period: 150 }).values,
         bb: VT.Indicators.compute(S, "bollinger").values, rsi: VT.Indicators.compute(S, "rsi").values, macd: VT.Indicators.compute(S, "macd").values, stoch: VT.Indicators.compute(S, "stochastic").values };
       /* Weitere Katalog-Indikatoren; ohne Volumen liefert compute() einen Fehler und die Schicht bleibt leer. */
@@ -1997,7 +1997,7 @@
       }
       return (indCache[ck] = out);
     }
-    var panes = el("div", { class: "tc-panes", "aria-live": "off" });
+    var panes = el("div", { class: "tc-panes", "aria-live": "off" }), volInfo = null;
     /* Zeitleiste unter dem Chart (Entwurf 19.12.2026): der ganze Verlauf klein, der sichtbare Ausschnitt lime umrandet. */
     var navStrip = el("div", { class: "tc-nav", "aria-hidden": "true" });
     var RANGE_WORD = { "5D": "1 Woche", "10Y": "10 Jahre", "1W": "1 Woche", "1M": "1 Monat", "3M": "3 Monate", "6M": "6 Monate", "YTD": "seit Jahresbeginn", "1J": "1 Jahr", "1Y": "1 Jahr", "3J": "3 Jahre", "3Y": "3 Jahre", "5J": "5 Jahre", "5Y": "5 Jahre", "MAX": "ganzer Verlauf", "Max": "ganzer Verlauf" };
@@ -2048,7 +2048,7 @@
       /* Fenster direkt unter dem Chart (vor Zoom- und Zeitleiste). */
       /* Entwurf 19.12.2026: unter dem Chart erst die Zeitleiste, dann die Kacheln, dann Volumen, RSI und weitere Fenster. */
       var box = host.querySelector(".qc-box"), after = box;
-      if (box) [navStrip, muTiles, panes].forEach(function (nd) { if (!nd) return; if (after.nextSibling !== nd) after.parentNode.insertBefore(nd, after.nextSibling); after = nd; });
+      if (box) [storyCap, navStrip, muTiles, panes].forEach(function (nd) { if (!nd) return; if (after.nextSibling !== nd) after.parentNode.insertBefore(nd, after.nextSibling); after = nd; });
       return missing.length ? "Ohne Hoch, Tief und Volumen nicht rechenbar" + (daily ? "" : " im Wochenchart") + ": " + missing.join(", ") : "";
     }
     /* Volumen als Balken (Plus-Tag lime, Minus-Tag grau; Technical bleibt ohne Rot/Grün, Browser-QA), dazu der Schnitt der letzten 50 Tage bzw. 10 Wochen;
@@ -2075,6 +2075,7 @@
       if (d) svg.appendChild(svgEl("path", { class: "tc-vol-avg", d: d.trim(), fill: "none", "vector-effect": "non-scaling-stroke" }));
       var ratio = isNum(last) && lastAvg > 0 ? last / lastAvg : null;
       var word = !isNum(ratio) ? "" : ratio >= 1.5 ? "deutlich mehr Handel als üblich" : ratio >= 1.1 ? "etwas mehr Handel als üblich" : ratio > 0.9 ? "üblicher Handel" : "weniger Handel als üblich";
+      if (daily) volInfo = { ratio: ratio, word: word };
       var fmt = function (v) { return v >= 1e9 ? M.num(v / 1e9, 1) + " Mrd." : v >= 1e6 ? M.num(v / 1e6, 1) + " Mio." : M.num(v / 1e3, 0) + " Tsd."; };
       return el("div", { class: "tc-pane-box", "data-ind": "volumen" }, [el("div", { class: "tc-pane-h" }, [el("b", { text: "Volumen" }), el("span", { class: "num", text: isNum(last) ? fmt(last) + (isNum(ratio) ? " · " + M.num(ratio, 1) + "× Schnitt " + (daily ? "50 Tage" : "10 Wochen") : "") : "–" }),
         word ? el("span", { class: "tc-pane-word", text: word }) : null,
@@ -2423,31 +2424,38 @@
         var y1 = g.y(zone.zoneHigh), y2 = g.y(zone.zoneLow); if (!inView(y1) && !inView(y2)) return;
         var top = Math.max(0, Math.min(y1, y2)), bot = Math.min(plotBottom, Math.max(y1, y2));
         layer.appendChild(svgEl("rect", { class: "tc-zone tc-zone--" + z[1], x: 2, y: top.toFixed(1), width: Math.max(0, right - 2), height: Math.max(2, bot - top).toFixed(1) }));
-        var ly = top + 12; if (zoneLabelY !== null && Math.abs(ly - zoneLabelY) < 14) ly = zoneLabelY + 14; zoneLabelY = ly;
+        var ly = top + 12 * K; if (zoneLabelY !== null && Math.abs(ly - zoneLabelY) < 14 * K) ly = zoneLabelY + 14 * K; zoneLabelY = ly;
         var tx = svgEl("text", { class: "tc-zone-label", x: 6, y: ly.toFixed(1) }); tx.textContent = z[2] + " " + px(zone.zoneLow) + "–" + px(zone.zoneHigh); layer.appendChild(tx);
       });
       if (simple.trend && dailyGrain) {
-        var lines = []; formationLayers(X.analysis, S, { trend: true, muster: false }, null, g.pts[0].t.slice(0, 10), lines, [], []);
+        var lines = [], trendTagged = false; formationLayers(X.analysis, S, { trend: true, muster: false }, null, g.pts[0].t.slice(0, 10), lines, [], []);
         lines.forEach(function (l) {
           var x1 = xOf(g, l.from.time), x2 = xOf(g, l.to.time); if (x2 === null) x2 = g.pts[0].x;
           if (x1 === null) return;
           var y1 = g.y(l.from.price), y2 = g.y(l.to.price), x3 = x2, y3 = y2;
           if (l.extend && g.pts.length > 1 && x2 < right) { var k = (y2 - y1) / Math.max(1, x2 - x1); x3 = g.pts[g.pts.length - 1].x; y3 = y2 + k * (x3 - x2); }
           layer.appendChild(svgEl("line", { class: "tc-trend tc-trend--" + l.tone, x1: x1.toFixed(1), y1: y1.toFixed(1), x2: x3.toFixed(1), y2: y3.toFixed(1), "stroke-dasharray": l.dash || "" }));
+          if (!trendTagged && inView(y1)) { trendTagged = true; var tt = svgEl("text", { class: "tc-line-tag", x: (x1 + 6 * K).toFixed(1), y: (y1 - 6 * K).toFixed(1) }); tt.textContent = "Trendlinie"; top.appendChild(tt); }
         });
         note.push("Trendlinien gelten für den Tageschart");
       } else if (simple.trend) note.push("Trendlinie nur im Tageschart (bis 1J)");
       /* Gleitende Durchschnitte (Owner 18.11.2026): 20/50/150/200 Tage; im Wochenchart (5J, Max) dieselbe Zeitspanne als
          4/10/30/40 Wochen. Tag: chartSeries der Materialisierung (volle Historie), sonst indicators.js auf den Tagesbalken. */
-      var lineNote = [];
+      var lineNote = [], lineTags = [];
       LINE_DEF.forEach(function (L) {
         if (!simple[L[0]]) return;
         var m = lineSeries(L[0], dailyGrain); if (!m) return;
         var d = "";
         g.pts.forEach(function (p) { var v = m[gkey(p.t)]; if (isNum(v)) d += (d ? "L" : "M") + p.x.toFixed(1) + " " + Math.max(0, Math.min(plotBottom, g.y(v))).toFixed(1) + " "; });
         if (d) layer.appendChild(svgEl("path", { class: "tc-avg tc-line", d: d.trim(), fill: "none", stroke: L[4], "stroke-dasharray": L[5] || "" }));
+        /* Name und Wert am Ende der Linie (Owner 21.12.2026: „keine Linien“ – man muss sehen, welche Linie was ist). */
+        var lp = null; g.pts.forEach(function (p) { var v = m[gkey(p.t)]; if (isNum(v)) lp = { x: p.x, v: v }; });
+        if (lp) { var ly2 = g.y(lp.v); if (inView(ly2)) lineTags.push({ y: ly2, t: (dailyGrain ? L[2] + " Tage " : L[3] + " Wochen ") + px(lp.v) }); }
         lineNote.push(dailyGrain ? L[1] : L[3] + "-Wochen-Linie");
       });
+      lineTags.sort(function (a, b) { return a.y - b.y; });
+      for (var li = 1; li < lineTags.length; li++) if (lineTags[li].y - lineTags[li - 1].y < 13 * K) lineTags[li].y = lineTags[li - 1].y + 13 * K;
+      lineTags.forEach(function (q) { var tx = svgEl("text", { class: "tc-line-tag", x: (right - 4).toFixed(1), y: (q.y - 4 * K).toFixed(1), "text-anchor": "end" }); tx.textContent = q.t; top.appendChild(tx); });
       if (lineNote.length) note.push("Linien: " + lineNote.join(", ") + (dailyGrain ? "" : " (Wochenchart)"));
       /* Indikatoren aus dem Katalog (indicators.js): im Kurs als Linien, die uebrigen in Fenstern unter dem Chart. */
       paintNav(g, rangeId, K);
@@ -2516,6 +2524,8 @@
         /* Owner 18.11.2026: die Pille neben dem Kurs folgt dem Zeitraum des Charts. */
         onRange: function (r) { if (X.head && X.head.setRange) X.head.setRange(r); } });
       put(host, widget.node);
+      /* Ideen-Seite und geteilte Links: #/chart/<T>?story=1 startet die Story, sobald der Chart steht. */
+      if (X.story && !X.st.frozenSince) global.setTimeout(function () { startStory(); }, 700);
     });
     function tog(key, label) { return el("button", { type: "button", class: "vu-chip", "data-layer": key, "aria-pressed": String(simple[key]), text: label, onclick: function (ev) { simple[key] = !simple[key]; ev.currentTarget.setAttribute("aria-pressed", String(simple[key])); draw(); } }); }
     var togs = el("div", { class: "vu-chips tc-togs" }, [tog("muster", "Formationen"), tog("vol", "Volumen"), tog("zones", "Zonen"), tog("trend", "Trendlinie"), tog("sma20", "20-Tage-Linie"), tog("sma50", "50-Tage-Linie"),
@@ -2575,6 +2585,122 @@
       if (guide.saved) { LAYER_KEYS.forEach(function (k) { simple[k] = guide.saved[k]; }); guide.saved = null; }
       put(guideHost, ""); syncTogs(); draw();
     }
+
+    /* ---- Story (Owner 20./21.12.2026): eine Chartansicht für Technical und die Ideen-Seite. Sieben Schritte auf DEM Chart dieser Seite
+       (Desktop-Form auf dem Telefon), je Schritt Zeitraum und Ebenen; Texte aus denselben Tageswerten wie der Chart (technical-world, täglich).
+       Aufruf: Knopf „Story“ oder #/chart/<T>?story=1 (Ideen-Seite). Keine Kursmarken der Ideen-Engine, nur ihr Rang. */
+    var storyCap = el("div", { class: "tc-story-cap", "aria-live": "polite", hidden: true });
+    var storyBar = el("div", { class: "tc-story-bar", hidden: true });
+    var story = { steps: null, i: 0, timer: null, paused: false, saved: null, range: null };
+    var STORY_MS = 7000;
+    var pct = function (v) { return (v >= 0 ? "+" : "−") + M.num(Math.abs(v) * 100, Math.abs(v) < 0.1 ? 1 : 0) + " %"; };
+    var monY = function (iso) { var m = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"]; return m[+iso.slice(5, 7) - 1] + " " + iso.slice(0, 4); };
+    /* Direkt aus der Reihe gerechnet, nicht über lineSeries: dessen Zwischenspeicher hängt am Schlüssel des gerade gezeichneten Rasters (Tag/Woche). */
+    function smaLast(src, period, back) {
+      if (!src || !src.close || src.close.length < period + (back || 0)) return null;
+      var v = VT.Indicators.compute(src, "sma", { period: period }).values; return v[v.length - 1 - (back || 0)];
+    }
+    function dayLine(key, back) { var L = LINE_DEF.filter(function (x) { return x[0] === key; })[0]; return L ? smaLast(H, L[2], back) : null; }
+    function ideenRank() {
+      var ID = global.VUCore && global.VUCore.Identity;
+      if (!ID || typeof global.fetch !== "function") return Promise.resolve(null);
+      return global.fetch("/technical/data/ideen/" + ID.shardKey(X.T) + ".json").then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) { var a = j && j.aktien && j.aktien[X.T]; return a && a.regel ? a.regel : null; }).catch(function () { return null; });
+    }
+    function buildStory(wk, rank) {
+      var c = S.close[t], out = [], hiLo = mu52;
+      /* 1 · Langfristig: fünf Jahre auf der Wochenreihe, 40-Wochen-Linie. */
+      if (wk && wk.close.length > 60) {
+        var from5 = (+String(wk.dates[wk.dates.length - 1]).slice(0, 4) - 5) + String(wk.dates[wk.dates.length - 1]).slice(4, 10), i0 = 0;
+        while (i0 < wk.dates.length - 2 && wk.dates[i0 + 1] <= from5) i0++;
+        var lo = Infinity, hi = -Infinity, loT = "", hiT = "";
+        for (var i = i0; i < wk.close.length; i++) { var v = wk.close[i]; if (v < lo) { lo = v; loT = wk.dates[i]; } if (v > hi) { hi = v; hiT = wk.dates[i]; } }
+        var w40 = smaLast(wk, 40), yrs = Math.round((wk.close.length - 1 - i0) / 52);
+        out.push({ t: "Langfristig · " + (yrs >= 5 ? "5 Jahre" : yrs + " Jahre"), range: "5Y", on: ["avg", "zones"],
+          text: "In " + (yrs >= 5 ? "fünf" : yrs) + " Jahren " + pct(c / wk.close[i0] - 1) + " (" + de(wk.close[i0], 2) + " → " + de(c, 2) + " $). Tief im " + monY(loT) + " bei " + de(lo, 2) + " $, Hoch im " + monY(hiT) + " bei " + de(hi, 2) + " $." +
+            (isNum(w40) ? " Der Kurs liegt " + (c >= w40 ? "über" : "unter") + " der 40-Wochen-Linie (" + px(w40) + " $)." : "") });
+      }
+      /* 2 · Trend: 50- und 200-Tage-Linie, Trendlinie. */
+      var s50 = dayLine("sma50"), s200 = dayLine("avg"), s200p = dayLine("avg", 21);
+      if (isNum(s50) || isNum(s200)) out.push({ t: "Trend · 1 Jahr", range: "1Y", on: ["sma50", "avg", "trend"],
+        text: "Der Kurs liegt " + [isNum(s50) ? (c >= s50 ? "über" : "unter") + " der 50-Tage-Linie (" + px(s50) + " $)" : "", isNum(s200) ? (c >= s200 ? "über" : "unter") + " der 200-Tage-Linie (" + px(s200) + " $)" : ""].filter(Boolean).join(" und ") + "." +
+          (isNum(s200) && isNum(s200p) ? " Die 200-Tage-Linie " + (s200 > s200p * 1.002 ? "steigt" : s200 < s200p * 0.998 ? "fällt" : "läuft seitwärts") + "." : "") });
+      /* 3 · Formation und 52 Wochen. */
+      var f0 = MU[0] || MU_PAST[0] || null;
+      out.push({ t: "Formation", range: "1Y", on: ["muster", "avg"],
+        text: (f0 ? (MU[0] ? "Im Chart erkannt: " : "Zuletzt erkannt: ") + M.plain(f0.name) + ", " + muState(f0).replace(/\.$/, "") + "." + (MU[0] ? " " + muTurns(MU[0]).map(function (r, k) { var w = r[0] === "on" ? "bestätigt" : "ungültig"; return (k ? w : w.charAt(0).toUpperCase() + w.slice(1)) + " bei einem Schluss " + r[1]; }).join(", ") + " (laut Methode)." : "")
+          : "Gerade keine Formation im Chart.") + (hiLo ? " 52-Wochen-Hoch " + px(hiLo.hi) + " $, Tief " + px(hiLo.lo) + " $; der Kurs liegt " + M.num(Math.abs(c / hiLo.hi - 1) * 100, 0) + " % " + (c <= hiLo.hi ? "unter" : "über") + " dem Hoch." : "") });
+      /* 4 · Zonen. */
+      if (R || Su) {
+        var inR = R && c >= R.zoneLow && c <= R.zoneHigh, inS = Su && c >= Su.zoneLow && c <= Su.zoneHigh;
+        out.push({ t: "Zonen", range: "1Y", on: ["zones", "muster", "sma50", "avg"],
+          text: (inR ? "Der Kurs steht im Widerstand " + px(R.zoneLow) + "–" + px(R.zoneHigh) + " $." : inS ? "Der Kurs steht in der Unterstützung " + px(Su.zoneLow) + "–" + px(Su.zoneHigh) + " $." : "Der Kurs (" + de(c, 2) + " $) steht zwischen den Zonen.") +
+            (R && !inR ? " Widerstand " + px(R.zoneLow) + "–" + px(R.zoneHigh) + " $ (" + pct(R.zoneLow / c - 1) + ")." : "") + (Su && !inS ? " Unterstützung " + px(Su.zoneLow) + "–" + px(Su.zoneHigh) + " $ (" + pct(Su.zoneHigh / c - 1) + ")." : "") });
+      }
+      /* 5 · Volumen und Schwung. */
+      var rsi = F.rsi14;
+      out.push({ t: "Volumen und Schwung", range: "1Y", on: ["zones", "vol", "sma50", "avg"], rsi: true,
+        text: (volInfo && isNum(volInfo.ratio) ? "Zuletzt " + M.num(volInfo.ratio, 1) + "× so viel Handel wie im Schnitt der letzten 50 Tage: " + volInfo.word + ". " : "") +
+          (isNum(rsi) ? "RSI " + M.num(rsi, 0) + ": " + (rsi >= 70 ? "überkauft (über 70)" : rsi <= 30 ? "überverkauft (unter 30)" : rsi >= 50 ? "Schwung eher nach oben" : "Schwung eher nach unten") + "." : "") });
+      /* 6 · Was es dreht. */
+      var turns = MU[0] ? muTurns(MU[0]) : []; if (!turns.length) turns = zoneTurns();
+      out.push({ t: "Was es dreht", range: "1Y", on: ["muster", "zones", "sma50", "avg", "trend"], turns: turns, text: turns.length ? "Ab diesen Schlusskursen ändert sich das Bild." : "Gerade keine offene Marke." });
+      /* 7 · Kurz gesagt (mit Gegenprobe und Rang der Ideen-Engine). */
+      var st0 = MU[0] ? muStamp(MU[0]) : f0 ? (function () { var e = muEv(f0); return e && e.published ? (e.significant ? ["held", "hielt"] : ["none", "kein Vorteil belegt"]) : null; })() : null;
+      out.push({ t: "Kurz gesagt", range: "1Y", on: ["muster", "zones", "sma50", "avg"], end: true,
+        text: sum[0] + "." + (R && c >= R.zoneLow && c <= R.zoneHigh ? " Der Kurs prüft den Widerstand " + px(R.zoneLow) + "–" + px(R.zoneHigh) + " $." : ""),
+        rows: [f0 && st0 ? ["Gegenprobe " + M.plain(f0.name), st0[1]] : null,
+          rank ? ["Ideen-Auswahl", rank.idee ? "Idee des Monats" : rank.imUniversum && isNum(rank.rangHeute) ? "Rang " + rank.rangHeute + " von 1.000" : "außerhalb der 1.000 geprüften"] : null].filter(Boolean) });
+      return out;
+    }
+    function storyLayers(st) {
+      LAYER_KEYS.forEach(function (k) { simple[k] = st.on.indexOf(k) >= 0; });
+      simple.ind = simple.ind || {}; simple.ind.rsi = !!st.rsi;
+      syncTogs(); syncActive();
+      if (widget && widget.draw) widget.draw(st.range); else draw();
+    }
+    function storyGo(i) {
+      global.clearTimeout(story.timer);
+      if (!story.steps) return;
+      if (i >= story.steps.length) { story.paused = true; i = story.steps.length - 1; }
+      story.i = Math.max(0, i); var st = story.steps[story.i];
+      storyLayers(st);
+      put(storyBar, [el("div", { class: "tc-story-bars", "aria-hidden": "true" }, story.steps.map(function (x, k) { return el("i", { class: k < story.i ? "is-done" : k === story.i ? "is-on" + (story.paused ? " is-paused" : "") : "" }, [el("b", { style: k === story.i ? "animation-duration:" + STORY_MS + "ms" : "" })]); })),
+        el("div", { class: "tc-story-h" }, [el("b", { text: (story.i + 1) + " · " + st.t }),
+          el("button", { type: "button", class: "tc-story-btn", "aria-label": "Zurück", text: "‹", disabled: story.i === 0 ? "" : null, onclick: function () { story.paused = true; storyGo(story.i - 1); } }),
+          el("button", { type: "button", class: "tc-story-btn", "aria-label": story.paused ? "Weiter abspielen" : "Anhalten", text: story.paused ? "▶" : "❚❚", onclick: function () { story.paused = !story.paused; storyGo(story.i); } }),
+          el("button", { type: "button", class: "tc-story-btn", "aria-label": "Weiter", text: "›", onclick: function () { storyGo(story.i + 1); } }),
+          el("button", { type: "button", class: "tc-story-btn tc-story-x", "aria-label": "Story beenden", text: "×", onclick: endStory })])]);
+      storyBar.hidden = false;
+      put(storyCap, [el("p", { class: "tc-story-t", text: st.text }),
+        st.turns && st.turns.length ? muTurnRows(st.turns) : null,
+        st.rows && st.rows.length ? el("dl", { class: "tc-story-rows" }, [].concat.apply([], st.rows.map(function (r) { return [el("dt", { text: r[0] }), el("dd", { text: r[1] })]; }))) : null,
+        st.end ? el("button", { type: "button", class: "vu-btn vu-btn--ink vu-btn--sm", text: "Fertig", onclick: endStory }) : null,
+        el("p", { class: "tc-note", text: "Laut Methode, Stand " + M.dateDe(String(S.dates[t]).slice(0, 10)) + ". Forschung, nicht zertifiziert; keine Vorhersage, keine Empfehlung." })]);
+      storyCap.hidden = false;
+      if (!story.paused && story.i < story.steps.length - 1) story.timer = global.setTimeout(function () { storyGo(story.i + 1); }, STORY_MS);
+    }
+    function startStory(ev) {
+      var btn = ev && ev.currentTarget; if (btn) btn.setAttribute("aria-busy", "true");
+      if (guide.saved) endGuide();
+      if (!story.saved) { story.saved = { ind: Object.assign({}, simple.ind), range: widget && widget.range ? widget.range() : null }; LAYER_KEYS.forEach(function (k) { story.saved[k] = simple[k]; }); }
+      var w = weekly(), wkP = w ? Promise.resolve(w) : loadWeekly(X.T).then(function (j) {
+        var pts = (j && j.status === "CALCULATED" && Array.isArray(j.points) ? j.points : []).filter(function (p) { return p && typeof p[0] === "string" && isNum(p[1]) && p[1] > 0; });
+        return pts.length > 1 ? { dates: pts.map(function (p) { return p[0].slice(0, 10); }), close: pts.map(function (p) { return p[1]; }) } : null;
+      }).catch(function () { return null; });
+      Promise.all([wkP, ideenRank()]).then(function (r) {
+        if (btn) btn.removeAttribute("aria-busy");
+        host.classList.add("tc-story-on"); story.paused = false;
+        story.steps = buildStory(r[0], r[1]); storyGo(0);
+        if (host.scrollIntoView) storyBar.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+    function endStory() {
+      global.clearTimeout(story.timer); story.steps = null;
+      if (story.saved) { LAYER_KEYS.forEach(function (k) { simple[k] = story.saved[k]; }); simple.ind = story.saved.ind; var rg = story.saved.range; story.saved = null; syncTogs(); syncActive(); if (widget && widget.draw && rg) widget.draw(rg); else draw(); }
+      host.classList.remove("tc-story-on"); storyBar.hidden = true; storyCap.hidden = true; put(storyBar, ""); put(storyCap, "");
+    }
+    var storyBtn = X.st.frozenSince ? null : el("button", { type: "button", class: "tc-story-go", onclick: startStory }, [el("span", { "aria-hidden": "true", text: "▶" }), "Story"]);
     var explainBtn = X.st.frozenSince || !VT.ChartExplain || muTiles ? null : el("button", { type: "button", class: "tc-explain-btn", onclick: startGuide }, [el("span", { "aria-hidden": "true", text: "▶" }),
       el("span", {}, [el("b", { text: "Chart erklären" }), el("small", { text: "In 8 einfachen Schritten, ohne Vorwissen" })])]);
     var RSI_HELP = "Schwung: wie stark der Kurs zuletzt gestiegen oder gefallen ist. Fachleute messen das mit dem RSI (0 bis 100); über 70 gilt als „überkauft“, unter 30 als „überverkauft“.";
@@ -2616,7 +2742,7 @@
     var foot = footNote(X.D && (X.D.meta && X.D.meta.asOf));
     put(body, [seriesNote(X.st),
       el("div", { class: "tk-tile tk-gl tk-say" }, [el("p", { class: "tk-eb tk-eb--l", text: "Was der Chart sagt" }), el("h2", { class: "tk-say-t", text: sum[0] }), el("div", { class: "tk-say-p" }, [h(U.verdict(sum[1]))])]),
-      explainBtn, sh("Kursverlauf"), muChips, host, guideHost, legend, togs, muTiles,
+      explainBtn, sh("Kursverlauf", storyBtn ? [storyBtn] : null), muChips, storyBar, host, guideHost, legend, togs, muTiles,
       sh("Der Chart in drei Sätzen", [storyInfo]), story, X.ideen || null,
       X.st.frozenSince ? null : zoneCard(lv, S.close[t], sh), bh[0], bh[1], verlauf, sh("Kapitel"), chapters, foot]);
     /* Indikator-Fenster direkt unter dem Chart, aktive Indikatoren unter den Chips (Owner 18.11.2026). */
@@ -2663,12 +2789,14 @@
       loadBenchmark(X).then(function (bm) { X.bench = bm; if (bm) { X.ind.rs63 = M.relativeStrength(X.S.dates, X.S.close, bm, 63); X.ind.rs126 = M.relativeStrength(X.S.dates, X.S.close, bm, 126); } renderStudio(body, X); });
     }
     var S = X.S, n = S.close.length, last = n - 1;
+    var weekly = !X.focus && (studio.range === "5J" || studio.range === "Max");
     var host = el("div", { class: "tc-chart-host" });
     var legend = el("div", { class: "tc-legend" });
     var expand = el("button", { type: "button", class: "tc-icon-btn", "aria-label": "Chart vergrößern", "aria-pressed": String(studio.full), onclick: function () { studio.full = !studio.full; card.classList.toggle("is-full", studio.full); expand.setAttribute("aria-pressed", String(studio.full)); chart && chart.redraw(); } }, glyph("expand"));
     /* Kopf des Chart Studios (T06 b, PRO): Linie oder Kerzen; Kerzen nur hier, hohl (steigend) und schwarz (fallend). */
     var modeSeg = el("div", { class: "vu-seg tc-modeseg", role: "group", "aria-label": "Darstellung" }, [["line", "Linie"], ["candles", "Kerzen"]].map(function (m) {
-      return el("button", { type: "button", "aria-pressed": String(studio.mode === m[0]), text: m[1], onclick: function () { studio.mode = m[0]; renderStudio(body, X); } });
+      var noCandles = weekly && m[0] === "candles";
+      return el("button", { type: "button", "aria-pressed": String((weekly ? "line" : studio.mode) === m[0]), disabled: noCandles ? "" : null, title: noCandles ? "5J und Max zeigen nur Wochenschlüsse" : null, text: m[1], onclick: function () { studio.mode = m[0]; renderStudio(body, X); } });
     }));
     var studioHead = el("div", { class: "tc-studio-head" }, [el("b", {}, [h(U.pro()), " Chart Studio"]), modeSeg, expand]);
     var card = el("section", { class: "tc-card tc-chart-card" + (studio.full ? " is-full" : ""), "aria-label": "Kurschart" }, [
@@ -2677,8 +2805,11 @@
         return el("button", { type: "button", role: "radio", class: "tc-range" + (studio.range === rg[0] ? " is-on" : ""), "aria-checked": String(studio.range === rg[0]), text: rg[0], onclick: function () { studio.range = rg[0]; renderStudio(body, X); } });
       }))
     ]);
+    /* Wochenansichten zeigen nicht jede Schicht: was dort nichts bewirkt, ist gesperrt, und der Satz darunter sagt es. */
+    var usable = X.focus ? null : weekly ? [] : studio.range === "1J·W" ? WEEK_LAYERS : null;
     function layerPill(L) {
-      return el("button", { type: "button", class: "tc-pill" + (studio.layers[L[0]] ? " is-on" : ""), "aria-pressed": String(!!studio.layers[L[0]]), text: L[1], onclick: function () {
+      var off = usable && usable.indexOf(L[0]) < 0, on = studio.layers[L[0]] && !off;
+      return el("button", { type: "button", class: "tc-pill" + (on ? " is-on" : ""), "aria-pressed": String(!!on), disabled: off ? "" : null, text: L[1], onclick: function () {
         var on = !studio.layers[L[0]];
         if (PANES[L[0]] && on) Object.keys(PANES).forEach(function (k) { studio.layers[k] = false; });
         studio.layers[L[0]] = on; renderStudio(body, X);
@@ -2686,13 +2817,13 @@
     }
     var layerBar = el("div", { class: "tc-layer-groups" }, [
       el("div", { class: "tc-layers", role: "group", "aria-label": "Schichten im Kurschart" }, [el("span", { class: "tc-layers-h", text: "Im Kurs" })].concat(LAYERS.map(layerPill))),
-      el("div", { class: "tc-layers", role: "group", "aria-label": "Indikator-Unterfenster (eines zur Zeit)" }, [el("span", { class: "tc-layers-h", text: "Unterfenster" })].concat(PANE_LIST.map(layerPill)))
+      el("div", { class: "tc-layers", role: "group", "aria-label": "Indikator-Unterfenster (eines zur Zeit)" }, [el("span", { class: "tc-layers-h", text: "Unterfenster" })].concat(PANE_LIST.map(layerPill))),
+      usable ? el("p", { class: "tc-note", role: "note", text: usable.length ? "In der Wochenansicht: Trendlinien, Muster, 10- und 40-Wochen-Linie und Volumen. Die übrigen Schichten und die Unterfenster rechnen auf Tagesbasis und stehen unter 1M bis 1J." : "5J und Max zeigen Wochenschlüsse mit 10- und 40-Wochen-Linie. Schichten und Unterfenster rechnen auf Tagesbasis und stehen unter 1M bis 1J." }) : null
     ]);
     var focusF = X.focus && (X.analysis.formations || []).filter(function (f) { return f.id === X.focus; })[0];
     var focusBar = X.focus ? el("p", { class: "tc-focus", role: "status" }, focusF
       ? ["Fokus: ", el("b", { text: M.plain(focusF.name) }), " · " + M.STATE_BADGE[focusF.state] + " · erkannt " + M.dateDe(focusF.detectedAt) + " ", el("a", { class: "tc-link", href: M.chartHref(X.T), text: "Alle Formationen zeigen" })]
       : ["Diese Formation ist im aktuellen Stand nicht mehr enthalten. ", el("a", { class: "tc-link", href: M.chartHref(X.T), text: "Alle Formationen zeigen" })]) : null;
-    var weekly = !X.focus && (studio.range === "5J" || studio.range === "Max");
     var signals = el("section", { class: "tc-signals" });
     var back = el("p", { class: "tc-note" }, [el("a", { class: "tc-link", href: M.chartHref(X.T), text: "Zurück zur Chart-Seite" }), " · Kerzen nur hier, als Profi-Option."]);
     /* Unter dem Studio (Entscheidung 7): Befunde und Zonen wie auf der Chart-Seite statt „Aktive Signale“. */
@@ -2774,7 +2905,7 @@
     (analysis.formations || []).forEach(function (f) { if (f.state !== "INVALIDATED" && active.indexOf(f.name) < 0) active.push(f.name); });
     var note = wk.bars + " abgeschlossene Wochen bis " + M.dateDe(wk.asOf) + (wk.droppedOpenBar ? " (laufende Woche nicht enthalten)" : "") + " · " +
       (frozen ? "Kurs unverändert: keine Formationen" : !enough ? "unter 26 Wochen: keine Wochenformationen" : active.length ? "Wochenformationen: " + active.join(", ") : "keine Wochenformation erkannt");
-    return { cfg: { title: (X.label || X.T) + " Wochenkerzen", mode: "candles", window: 0, data: WS, overlays: overlays, lines: lines, zones: zones, levels: [], markers: markers, volume: !!L.volumen, pane: null, legend: legend },
+    return { cfg: { title: (X.label || X.T) + " Wochenkerzen", mode: studio.mode, window: 0, data: WS, overlays: overlays, lines: lines, zones: zones, levels: [], markers: markers, volume: !!L.volumen, pane: null, legend: legend },
       note: note, analysis: analysis, weeks: wk };
   }
 
@@ -3009,15 +3140,15 @@
     }).catch(function () { put(slot, stateBox("Muster nicht geladen", "Die Engine-Dateien konnten nicht geladen werden.")); });
   }
   /* Musterseite (Vorlage c-muster): Raster mit Bild, Zahl und Richtung; „Hilft das Muster?“ als Liste mit Urteil (Entscheidung 11). */
-  var MUSTER_GRID = [["Dreieck", ["SYMMETRICAL_TRIANGLE", "ASCENDING_TRIANGLE", "DESCENDING_TRIANGLE"], "dreieck", "dreieck"], ["Ausbruch aus Range", ["RANGE_BREAKOUT"], "range", "breakout"],
-    ["Doppelboden", ["DOUBLE_BOTTOM"], "doppelboden", "doppelboden"], ["Doppeltop", ["DOUBLE_TOP"], "doppeltop", "doppeltop"], ["Kopf-Schulter", ["HEAD_AND_SHOULDERS"], "kopf", "sks"],
-    ["Kurslücke nach oben", ["GAP_UP"], "luecke_up", "luecke"], ["Kurslücke nach unten", ["GAP_DOWN"], "luecke_dn", "luecke"], ["Flagge steigend", ["BULL_FLAG", "BULL_PENNANT"], "flagge", "flagge"]];
+  var MUSTER_GRID = [["Dreieck", ["SYMMETRICAL_TRIANGLE", "ASCENDING_TRIANGLE", "DESCENDING_TRIANGLE"], "dreieck", "dreieck"], ["Ausbruch aus Range", ["RANGE_BREAKOUT"], "range", "rangeausbruch"],
+    ["Doppelboden", ["DOUBLE_BOTTOM"], "doppelboden", "doppelboden"], ["Doppeltop", ["DOUBLE_TOP"], "doppeltop", "doppeltop"], ["Kopf-Schulter", ["HEAD_AND_SHOULDERS"], "kopf", "kopfschulter"],
+    ["Kurslücke nach oben", ["GAP_UP"], "luecke_up", "lueckeauf"], ["Kurslücke nach unten", ["GAP_DOWN"], "luecke_dn", "lueckeab"], ["Flagge steigend", ["BULL_FLAG", "BULL_PENNANT"], "flagge", "flaggeauf"]];
   function musterTab(slot) {
     Promise.all([fetchJSON(M.META_PATH), loadEvidence()]).then(function (r) {
       var meta = r[0], E = r[1], nTypes = E && E.doc ? E.doc.types.length : null;
       var kids = [el("div", { class: "tc-st" }, ["Heute im Markt", nTypes ? el("a", { href: "#/muster?reiter=regeln", text: nTypes + " Muster" }) : null]),
-        el("div", { class: "tc-mgrid" }, MUSTER_GRID.map(function (m) { return mgCell("#/screener?muster=" + m[3], m[0], patternCount(meta, m[1]), patternDir(E, m[1]), m[2]); })),
-        h(U.help("▲ deutet nach oben, ▼ nach unten, ◆ Richtung offen. Zahl: Aktien mit dem Muster am " + (meta && meta.asOf ? dShort(meta.asOf) : "Stichtag") + "."))];
+        el("div", { class: "tc-mgrid" }, MUSTER_GRID.map(function (m) { return mgCell("#/screener?muster=" + m[3], m[0], M.patternCount(meta, m[3]).n, patternDir(E, m[1]), m[2]); })),
+        h(U.help("▲ deutet nach oben, ▼ nach unten, ◆ Richtung offen. Zahl: " + (M.patternCount(meta, MUSTER_GRID[0][3]).unit === "Aktien" ? "Aktien mit dem Muster" : "erkannte Formationen (eine Aktie kann mehrere zeigen)") + ", Stand " + (meta && meta.asOf ? M.dateDe(meta.asOf) : "Stichtag") + "."))];
       if (E && E.doc) {
         var d = E.doc, pub = d.types.filter(function (t) { return t.published; });
         var name = function (t) { return M.plain(Q.FORMATION_TYPES[t.type]) || t.type; };

@@ -154,8 +154,8 @@
       ? SCORE_SENTENCE + " Quant Score = gewichteter Durchschnitt der vorhandenen Profilwerte (0–100). So zählen die Bereiche: " +
         used.sort(function (a, b) { return weights[b] - weights[a]; }).map(function (k) { return (WEIGHT_LABEL[k] || k) + " " + Math.round(weights[k] / usedSum * 100) + " %"; }).join(", ") +
         ". Der Bereich Erwartungstrend hat noch keine Daten und zählt nicht mit. Fehlt ein Bereich, zählen die übrigen im selben Verhältnis; ohne mindestens " + Math.round((data.minimumWeight || 0.6) * 100) +
-        " % belegtes Gewicht gibt es keinen Quant Score (in der Liste „–“). Die Platzierung zählt alle " + de(data.total) + " Aktien mit Quant Score, Stand " + data.asOf +
-        ". Die Aktienseite zeigt denselben Quant Score und Platz. Branche = Wirtschaftszweig nach SIC (nicht GICS). Methode " + data.methodologyVersion + ". Keine Anlageempfehlung, keine Prognose."
+        " % belegtes Gewicht gibt es keinen Quant Score (in der Liste „–“). Die Platzierung zählt alle " + de(data.total) + " US-Aktien mit Quant Score, Stand " + data.asOf +
+        ". Unter „Alle“ zählt ein gemeinsamer Platz über US- und europäische Aktien; die Aktienseite zeigt denselben Quant Score und den Platz in der eigenen Region (USA oder Europa). Branche = Wirtschaftszweig nach SIC (nicht GICS). Methode " + data.methodologyVersion + ". Keine Anlageempfehlung, keine Prognose."
       : SENTENCE + " Gesamtwert = einfacher Durchschnitt der vorhandenen Profilwerte (0–100, mindestens " + data.minimumFactors + " von sechs, keine Gewichtung). Die Platzierung zählt alle " +
         de(data.total) + " Aktien mit Gesamtwert, Stand " + data.asOf + ". Branche = Wirtschaftszweig nach SIC (nicht GICS). Methode " + data.methodologyVersion + ". Keine Anlageempfehlung, keine Prognose.";
     var search = el("input", { type: "search", class: "kr-find-i", placeholder: "Aktie suchen, z. B. NVDA", "aria-label": "Aktie in der Rangliste suchen", autocomplete: "off", enterkeyhint: "search" });
@@ -222,7 +222,7 @@
       var lead = root.querySelector("[data-kr-lead]");
       if (state.region === "usa") { lead.textContent = usLead; regionNote.hidden = true; euTop.hidden = true; return; }
       var c = europe && europe.counts || {}, de0 = state.region === "deutschland";
-      lead.textContent = state.region === "alle" ? "US-Aktien und europäische Aktien auf einem Maßstab, sortiert nach " + LABEL + ". Stand " + dateDe(data.asOf) + "."
+      lead.textContent = state.region === "alle" ? "US-Aktien und europäische Aktien auf einem Maßstab, sortiert nach " + LABEL + ". Stand " + dateDe(data.asOf) + ". Der Platz zählt hier beide Regionen zusammen; die Aktienseite nennt den Platz in der eigenen Region."
         : (de0 ? "Deutsche Aktien" : "Europäische Aktien") + ", sortiert nach " + LABEL + (europe && europe.asOf ? ". Kursstand " + dateDe(europe.asOf) + "." : ".");
       regionNote.hidden = false;
       regionNote.textContent = REGION_NOTE + " " + ASSUMPTION + (europe && !c.quantScore ? " Noch keine europäische Aktie erreicht 60 % belegtes Gewicht. Ohne Quant Score steht „–“, die Eigenschaften stehen an der Aktie." : "");
@@ -241,10 +241,12 @@
       }
     }
     function euLogo(r) { return '<span class="vu-logo-tile" aria-hidden="true">' + esc(String(r.sym).split(".")[0].slice(0, 5)) + "</span>"; }
+    /* Ansicht „Alle“: links steht der gemeinsame Platz, hier der Platz in der eigenen Region – derselbe wie auf der Aktienseite. */
+    function regionPlace(tag, region, r) { return esc(tag) + (europe && typeof r.place === "number" ? " · Platz " + de(r.place) + (tag === region ? "" : " in " + esc(region)) : ""); }
     function rowNode(r) {
       if (r.eu) return euRowNode(r);
       var d = el("details", { class: "qk-chap kr-row" });
-      d.append(html("summary", "", '<span class="kr-n vu-num">' + (typeof placeOf(r) === "number" ? de(placeOf(r)) : "–") + "</span>" + logo(r.ticker) + '<span class="qk-chap-t"><b>' + esc(r.ticker) + "</b><span>" + (state.region === "alle" ? '<em class="kr-region-tag">USA</em> · ' : "") + esc(nameOf(r.ticker)) + "</span></span>" +
+      d.append(html("summary", "", '<span class="kr-n vu-num">' + (typeof placeOf(r) === "number" ? de(placeOf(r)) : "–") + "</span>" + logo(r.ticker) + '<span class="qk-chap-t"><b>' + esc(r.ticker) + "</b><span>" + (state.region === "alle" ? '<em class="kr-region-tag">' + regionPlace("USA", "USA", r) + "</em> · " : "") + esc(nameOf(r.ticker)) + "</span></span>" +
         '<span class="kr-s vu-num' + (typeof r[state.sort] === "number" && r[state.sort] >= HIGH ? " is-hi" : "") + '">' + num(r[state.sort]) + "</span>"));
       d.addEventListener("toggle", function () {
         if (!d.open || d.querySelector(".kr-open")) return;
@@ -256,7 +258,7 @@
     }
     function euRowNode(r) {
       var d = el("details", { class: "qk-chap kr-row kr-row--eu" });
-      var tag = '<em class="kr-region-tag">' + esc(r.country || "EU") + "</em> · ";
+      var tag = '<em class="kr-region-tag">' + (state.region === "alle" ? regionPlace(r.country || "EU", "Europa", r) : esc(r.country || "EU")) + "</em> · ";
       d.append(html("summary", "", '<span class="kr-n vu-num">' + (typeof placeOf(r) === "number" ? de(placeOf(r)) : "–") + "</span>" + euLogo(r) + '<span class="qk-chap-t"><b>' + esc(r.sym) + "</b><span>" + tag + esc(r.name) + "</span></span>" +
         '<span class="kr-s vu-num' + (typeof r[state.sort] === "number" && r[state.sort] >= HIGH ? " is-hi" : "") + '">' + num(r[state.sort]) + "</span>"));
       d.addEventListener("toggle", function () {

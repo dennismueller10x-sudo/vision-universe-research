@@ -254,7 +254,8 @@ Aktienreports, danach alle weiteren Artikel. Artikel, Heft und Report tragen die
 Titelbild. Alles schreibt `products/insights/build.mjs` als fertiges HTML (ohne JavaScript lesbar); `insights/news.js` ergänzt nur
 Tagesbewegung (`quant/engines/published-close.js#dayChange`), „heute“, Watchlist-Artikel, Lesefortschritt und das Video-Fenster.
 Adressen, Kopfangaben, Feed, Sitemap und `artikel.json` bleiben unverändert, der Tageslauf baut mit demselben Befehl
-(neue Erklärvideos in `stories.json` brauchen einen Neubau). `/news/` (Nachrichten-Feed unter „Weitere Produkte“) ist eine andere Seite.
+(neue Erklärvideos in `stories.json` brauchen einen Neubau). `/news/` (unter „Weitere Produkte“) zeigt seit 25.12.2026
+(Owner) nur eigene Texte, die neuesten Insights-Artikel und das Marktbriefing; der Newsticker mit Meldungen fremder Anbieter ist abgeschaltet.
 
 ## 9. Suche: Plan für die Freischaltung der ganzen Website
 

@@ -62,8 +62,9 @@ html[data-vu-dock] .pf{padding-bottom:24px}
 .pfp-rnd::after{content:"";position:absolute;inset:-4px}
 .pfp-kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .pfp-kvn{font-size:30px}
+.pfp-kv--4{grid-template-columns:repeat(4,minmax(0,1fr))}.pfp-kv--4 .pfp-kvn{font-size:clamp(20px,6vw,30px)}
 .pfp .pf-hero__perf{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:12px 0 0;font-size:12.5px;font-weight:700}
-.pf-hero__perf span:last-child{color:var(--pfp-mut);font-weight:600}
+.pf-hero__perf>span:last-child{color:var(--pfp-mut);font-weight:600}
 .pf-hl{color:var(--pfp-lc)}
 .pfp-art{display:block;max-width:420px}
 .pfp-art svg{display:block;width:100%;height:auto}
