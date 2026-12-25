@@ -8,6 +8,7 @@ import { abrufPlan, nurSchluss, verbraucht, LS_TAGESBUDGET } from "../../../scri
 import { anfuegen, fortsetzen, frischeAnbieter } from "../../../scripts/vorsorge/etf-nav-tag.mjs";
 import { makeHttp } from "../../../scripts/vorsorge/lib/issuers.mjs";
 import { deTag, hsWaehrung } from "../../../scripts/vorsorge/lib/issuers-extra.mjs";
+import { inspect } from "../../../scripts/ci/overlay-data-branch.mjs";
 import { urteil } from "../../../scripts/vorsorge/etf-frische-pruefen.mjs";
 const Health = createRequire(import.meta.url)("../../../core/health.js");
 const lies = (p) => readFileSync(new URL("../../../" + p, import.meta.url), "utf8");
@@ -102,9 +103,12 @@ test("FR-8 · Kennzahl, Alarm und Systemzustand: unter 95 % aktueller Kurse eing
   assert.equal(urteil(liste(gut)).alarm, false); assert.equal(urteil(liste(schlecht)).alarm, true); assert.equal(urteil({ anzahl: {} }).alarm, true);
   assert.equal(urteil(liste(gut, 89), liste(gut, 100)).geschrumpft, true); assert.equal(urteil(liste(gut, 95), liste(gut, 100)).geschrumpft, false);
   const d = JSON.parse(lies("core/registry/domains.json")).domains.find((x) => x.id === "vorsorgeEtfWelt");
-  assert.equal(d.minCoverage, MIN_ANTEIL);
-  const bewerte = (frisch) => Health.evaluate({ domains: [{ ...d, activation: undefined }] }, { [d.artifact]: { ok: true, data: { generatedAt: "2026-12-25", frische: { frisch, mitKurs: 3834 } } } }, { now: new Date("2026-12-25T12:00:00Z") }).domains[0];
+  assert.equal(d.share.min, MIN_ANTEIL);
+  const bewerte = (frisch) => Health.evaluate({ domains: [{ ...d, activation: undefined }] }, { [d.artifact]: { ok: true, data: { generatedAt: "2026-12-25", frische: { frisch, mitKurs: 3834 }, rows: Array(3500).fill(0) } } }, { now: new Date("2026-12-25T12:00:00Z") }).domains[0];
   assert.equal(bewerte(3813).status, "OK"); assert.equal(bewerte(3500).status, "DEGRADED"); assert.match(bewerte(3500).warnings.join(), /91,?\.?3 %/);
+  // Alte Kurse sind ein Alarm, nie ein Grund, die ETF-Liste aus der Auslieferung zu nehmen.
+  const ausliefern = (x) => inspect(Buffer.from(JSON.stringify({ generatedAt: "2026-12-25", rows: Array(3500).fill(0), ...x })), d).ok;
+  assert.equal(ausliefern({}), true, "Artefakt vor der Kennzahl"); assert.equal(ausliefern({ frische: { frisch: 0, mitKurs: 3834 } }), true);
 });
 
 test("FR-9 · Ablauf: werktags nach Schluss, ein Runner fuer die LS, Alarm haengt an allen Jobs; ETF-Seite nennt das Datum", () => {

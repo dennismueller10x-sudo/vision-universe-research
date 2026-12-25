@@ -202,10 +202,14 @@
       out.status = worse(out.status, "DEGRADED");
       out.warnings.push("Nur " + out.records + " Datensaetze (Soll mindestens " + domain.minRecords + ").");
     }
-    /* minCoverage: Mindestanteil records/expectedRecords (z. B. ETFs mit aktuellem Kurs). Darunter eingeschraenkt, kein Ausfall. */
-    if (domain.minCoverage && out.coverage !== null && out.coverage < domain.minCoverage) {
-      out.status = worse(out.status, "DEGRADED");
-      out.warnings.push("Nur " + Math.round(out.coverage * 1000) / 10 + " % (" + out.records + " von " + out.expectedRecords + "), Soll mindestens " + domain.minCoverage * 100 + " %.");
+    /* share: Mindestanteil zweier Zahlen im Artefakt (z. B. ETFs mit aktuellem Kurs). Darunter eingeschraenkt, kein Ausfall; getrennt
+       von records/minRecords, denn daran entscheidet scripts/ci/overlay-data-branch.mjs, ob das Artefakt ausgeliefert wird. */
+    if (domain.share) {
+      var part = at(data, domain.share.part), whole = at(data, domain.share.of);
+      if (typeof part === "number" && whole > 0 && part / whole < domain.share.min) {
+        out.status = worse(out.status, "DEGRADED");
+        out.warnings.push("Nur " + Math.round(part / whole * 1000) / 10 + " % " + domain.share.label + " (" + part + " von " + whole + "), Soll mindestens " + domain.share.min * 100 + " %.");
+      }
     }
     if (domain.records && out.records === 0) {
       out.status = worse(out.status, "DEGRADED");
