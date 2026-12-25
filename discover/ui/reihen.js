@@ -290,7 +290,7 @@
     var id = slot.row, title = slot.title || R().homeTitle(id), sec = h('section', 'dr-sec' + (slot.kind === 'more' ? ' dr-sec--more' : '')); sec.dataset.row = id;
     if (slot.anchor) sec.dataset.dpAnchor = slot.anchor;
     var n = avail[id];
-    sec.innerHTML = protoHead({ title: title, more: slot.kind === 'more' || ranksAll(avail, n) ? 'Alle' : n ? R().countNoun(n) : 'Alle', href: rowHref(id), label: (ranksAll(avail, n) ? 'Ganze Rangliste: ' : n === 1 ? '1 Aktie: ' : 'Alle ' + fmtInt(n) + ' Aktien: ') + title });
+    sec.innerHTML = protoHead({ title: title, more: slot.kind === 'more' || ranksAll(avail, n) ? 'Alle' : n ? R().countNoun(n) : 'Alle', href: rowHref(id), label: (ranksAll(avail, n) ? 'Alle ansehen: ' : n === 1 ? '1 Aktie: ' : 'Alle ' + fmtInt(n) + ' Aktien: ') + title });
     if (slot.tag) sec.querySelector('.dr-head__t h2').insertAdjacentHTML('afterend', '<span class="dr-tag">' + esc(slot.tag) + '</span>');
     var track = rail(title); track.innerHTML = skeleton(3); sec.appendChild(track);
     whenNear(sec, function () {
