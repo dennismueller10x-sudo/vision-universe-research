@@ -129,7 +129,7 @@ export async function buildOfficialFacts({ root = process.cwd(), previous = null
   const read = async (f) => JSON.parse(await readFile(join(root, f), 'utf8'));
   const catalog = await read('discover/data/europe/catalog.json');
   const lists = [];
-  for (const f of ['scripts/official-filings/esef-quant-sources.json', 'scripts/official-filings/de-esef-sources.json']) if (existsSync(join(root, f))) lists.push(...((await read(f)).sources || []));
+  for (const f of ['scripts/official-filings/europe-official-sources.json', 'scripts/official-filings/esef-quant-sources.json', 'scripts/official-filings/de-esef-sources.json']) if (existsSync(join(root, f))) lists.push(...((await read(f)).sources || []));
   /* Neue Fassung des Lesers: abgelehnte Pakete neu versuchen, bekannte neu lesen (bis dahin gilt der gespeicherte Stand). */
   const reread = !!previous && previous.version !== VERSION;
   const prevBy = new Map((previous?.securities || []).map((s) => { if (!reread) return [s.securityId, s]; const { rejected, ...x } = s; return [s.securityId, x]; })); // eslint-disable-line no-unused-vars

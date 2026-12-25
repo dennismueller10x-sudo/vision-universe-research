@@ -1,7 +1,7 @@
 {
  "schema": "vu-europe-official-overrides-1",
  "checkedAt": "2026-12-25",
- "rule": "Gepflegte Ausnahmen zum Abgleich mit den amtlichen Jahresberichten (core/europe-official-check.js, scripts/firecrawl/europe-official.mjs). Diese Datei setzt nie eine Zahl ein. otherStatement: der Emittent veroeffentlicht zwei amtliche Abschluesse, die Quelle fuehrt den anderen; keine Korrektur. withhold: Titel ohne lesbaren ESEF-Bericht (oder Kennzahlen, die der Bericht nicht fuehrt), bei denen der Wert der Quelle mehr als 10 % (Umsatz) oder grob (Ergebnis: Vorzeichen, Vielfaches) vom veroeffentlichten Geschaeftsbericht abweicht; der Wert wird zurueckgehalten, solange die Quelle genau diesen Wert (provider) noch fuehrt. reportedMillions (Mio. in Berichtswaehrung; null: die Quelle fuehrt den Einzelabschluss statt des Konzerns) und line belegen die Abweichung, url ist die Veroeffentlichung des Unternehmens (Geschaeftsbericht oder Abschluss; BPE.MI: Ergebnisbericht, D77.DE: gebilligter Wertpapierprospekt). Fuehrt der amtliche Faktenstand die Kennzahl, gilt er und nicht dieser Eintrag. Pflege: neuer Eintrag nur mit einer solchen Veroeffentlichung des Emittenten, in der reportedMillions steht; nicht aus Pressetexten oder Datenportalen.",
+ "rule": "Gepflegte Ausnahmen zum Abgleich mit den amtlichen Jahresberichten (core/europe-official-check.js, scripts/firecrawl/europe-official.mjs). Diese Datei setzt nie eine Zahl ein. otherStatement: der Emittent veroeffentlicht zwei amtliche Abschluesse, die Quelle fuehrt den anderen; keine Korrektur. withhold: Titel ohne lesbaren ESEF-Bericht (oder Kennzahlen, die der Bericht nicht fuehrt), bei denen der Wert der Quelle mehr als 10 % (Umsatz) oder beim Ergebnis grob (Vorzeichen, Vielfaches) oder wegen eines falschen Abzugs aufgegebener Bereiche vom veroeffentlichten Geschaeftsbericht abweicht; der Wert wird zurueckgehalten, solange die Quelle genau diesen Wert (provider) noch fuehrt. reportedMillions (Mio. in Berichtswaehrung; null: die Quelle fuehrt den Einzelabschluss statt des Konzerns) und line belegen die Abweichung, url ist der Geschaeftsbericht des Unternehmens. Fuehrt der amtliche Faktenstand die Kennzahl, gilt er und nicht dieser Eintrag. Pflege: neuer Eintrag nur mit Geschaeftsbericht des Emittenten, in dem reportedMillions steht; nicht aus Pressetexten oder Datenportalen.",
  "otherStatements": [
   {
    "ticker": "ASML.AS",
@@ -544,6 +544,23 @@
    ]
   },
   {
+   "ticker": "OMV.VI",
+   "lei": "549300V62YJ9HTLRI486",
+   "title": "OMV Combined Annual Report 2025, Directors’ Report",
+   "url": "https://reports.omv.com/en/annual-report/2025/_assets/downloads/dir-directors-report-mr-omv-ar25.pdf",
+   "checked": "2026-12-25",
+   "items": [
+    {
+     "metric": "net_income",
+     "fy": 2025,
+     "end": "2025-12-31",
+     "provider": 710000000,
+     "reportedMillions": 789,
+     "line": "Den Aktionären zuzurechnender Jahresüberschuss aus fortgeführten Geschäften; der Wert der Quelle zieht den aufgegebenen Bereich (Borealis) samt Minderheitsanteil ab"
+    }
+   ]
+  },
+  {
    "ticker": "PBB.DE",
    "lei": "DZZ47B9A52ZJ6LT6VV95",
    "title": "Deutsche Pfandbriefbank: Geschäftsbericht 2025",
@@ -642,6 +659,23 @@
      "provider": 167652100,
      "reportedMillions": 136.4,
      "line": "Umsatzerlöse"
+    }
+   ]
+  },
+  {
+   "ticker": "WUW.DE",
+   "lei": "5299003H07ZT0Z5ZNN35",
+   "title": "Wüstenrot & Württembergische AG: Geschäftsbericht 2025",
+   "url": "https://www.ww-ag.com/media/dokumente/investor_relations_1/berichte_1/geschaeftsberichte/2025_9/WuW_GB_2025.pdf",
+   "checked": "2026-12-25",
+   "items": [
+    {
+     "metric": "revenue",
+     "fy": 2025,
+     "end": "2025-12-31",
+     "provider": 2216000000,
+     "reportedMillions": 4269,
+     "line": "Versicherungstechnische Erträge (Konzern-Gewinn- und Verlustrechnung); der Umsatz der Quelle liegt darunter"
     }
    ]
   },

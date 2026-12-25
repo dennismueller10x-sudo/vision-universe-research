@@ -34,12 +34,23 @@ export function zipEntries(b) {
   let eocd = -1;
   for (let i = b.length - 22; i >= Math.max(0, b.length - 65557); i--) if (b.readUInt32LE(i) === 0x06054b50) { eocd = i; break; }
   if (eocd < 0) return null;
-  const n = b.readUInt16LE(eocd + 10); let off = b.readUInt32LE(eocd + 16); const out = [];
+  let n = b.readUInt16LE(eocd + 10), off = b.readUInt32LE(eocd + 16); const out = [];
+  /* Zip64 (Hugo Boss 2025): Verzeichnis steht im Zip64-Endsatz, Groessen und Lage im Zusatzfeld 0x0001 des Eintrags. */
+  if (off === 0xffffffff || n === 0xffff) {
+    const loc = eocd - 20; if (loc < 0 || b.readUInt32LE(loc) !== 0x07064b50) return null;
+    const e64 = Number(b.readBigUInt64LE(loc + 8)); if (e64 + 56 > b.length || b.readUInt32LE(e64) !== 0x06064b50) return null;
+    n = Number(b.readBigUInt64LE(e64 + 32)); off = Number(b.readBigUInt64LE(e64 + 48));
+  }
   for (let i = 0; i < n; i++) {
     if (b.readUInt32LE(off) !== 0x02014b50) return null;
-    const method = b.readUInt16LE(off + 10), csize = b.readUInt32LE(off + 20), size = b.readUInt32LE(off + 24), nl = b.readUInt16LE(off + 28), el = b.readUInt16LE(off + 30), cl = b.readUInt16LE(off + 32), local = b.readUInt32LE(off + 42);
+    const method = b.readUInt16LE(off + 10); let csize = b.readUInt32LE(off + 20), size = b.readUInt32LE(off + 24), nl = b.readUInt16LE(off + 28), el = b.readUInt16LE(off + 30), cl = b.readUInt16LE(off + 32), local = b.readUInt32LE(off + 42);
+    for (let x = off + 46 + nl; x + 4 <= off + 46 + nl + el;) {
+      const id = b.readUInt16LE(x), len = b.readUInt16LE(x + 2); let q = x + 4; const next = () => { const v = Number(b.readBigUInt64LE(q)); q += 8; return v; };
+      if (id === 1) { if (size === 0xffffffff) size = next(); if (csize === 0xffffffff) csize = next(); if (local === 0xffffffff) local = next(); }
+      x += 4 + len;
+    }
     const name = b.subarray(off + 46, off + 46 + nl).toString('utf8'); off += 46 + nl + el + cl;
-    out.push({ name, method, csize, size, read() { const start = local + 30 + b.readUInt16LE(local + 26) + b.readUInt16LE(local + 28), d = b.subarray(start, start + csize);
+    const at = local; out.push({ name, method, csize, size, read() { const start = at + 30 + b.readUInt16LE(at + 26) + b.readUInt16LE(at + 28), d = b.subarray(start, start + csize);
       const x = method === 0 ? d : method === 8 ? inflateRawSync(d, { maxOutputLength: 420 * 1024 * 1024 }) : null; if (!x || x.length !== size) throw Error('ZIP_ENTRY'); return x; } });
   }
   return out;

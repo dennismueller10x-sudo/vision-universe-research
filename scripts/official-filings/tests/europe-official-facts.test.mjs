@@ -118,3 +118,29 @@ test('Gespeicherter Stand traegt die Quant-Eingaben ohne Netz; Ausfall behaelt b
   const off = await buildEsefQuantInputs({ root, sources, quant, previous: prev, officialFacts: d, offline: true });
   assert.equal(off.counts.fromOfficialFacts, 1); assert.equal(off.securities[0].packages[0].sha256, d.securities[0].package.sha256);
 });
+
+test('Zip64-Paket (Hugo Boss 2025) wird gelesen', async () => {
+  const { zipEntries } = await import('../de-esef-facts.mjs');
+  const nm = Buffer.from('a.xhtml'), data = Buffer.from('<html/>'), F = 0xffffffff;
+  const u64 = (...v) => { const b = Buffer.alloc(8 * v.length); v.forEach((x, i) => b.writeBigUInt64LE(BigInt(x), 8 * i)); return b; };
+  const local = Buffer.alloc(30); local.writeUInt32LE(0x04034b50, 0); local.writeUInt16LE(nm.length, 26);
+  const extra = Buffer.concat([Buffer.from([1, 0, 24, 0]), u64(data.length, data.length, 0)]);
+  const c = Buffer.alloc(46); c.writeUInt32LE(0x02014b50, 0); c.writeUInt32LE(F, 20); c.writeUInt32LE(F, 24); c.writeUInt16LE(nm.length, 28); c.writeUInt16LE(extra.length, 30); c.writeUInt32LE(F, 42);
+  const at = 30 + nm.length + data.length, dir = Buffer.concat([c, nm, extra]);
+  const e64 = Buffer.alloc(56); e64.writeUInt32LE(0x06064b50, 0); e64.writeBigUInt64LE(1n, 32); e64.writeBigUInt64LE(BigInt(at), 48);
+  const loc = Buffer.alloc(20); loc.writeUInt32LE(0x07064b50, 0); loc.writeBigUInt64LE(BigInt(at + dir.length), 8);
+  const end = Buffer.alloc(22); end.writeUInt32LE(0x06054b50, 0); end.writeUInt16LE(0xffff, 10); end.writeUInt32LE(F, 16);
+  const [e] = zipEntries(Buffer.concat([local, nm, data, dir, e64, loc, end]));
+  assert.equal(e.name, 'a.xhtml'); assert.equal(e.read().toString(), '<html/>');
+});
+
+test('Quellenliste der Firmenpakete: je Eintrag LEI, Stichtag, SHA-256 und eigene Fundseite, keine ausgeschlossenen Register', async () => {
+  const { readFileSync } = await import('node:fs');
+  const d = JSON.parse(readFileSync(new URL('../europe-official-sources.json', import.meta.url)));
+  assert.ok(d.sources.length >= 29);
+  for (const s of d.sources) {
+    assert.match(s.lei, /^[A-Z0-9]{20}$/); assert.match(s.sha256, /^[0-9a-f]{64}$/); assert.match(s.fiscalYearEnd, /^\d{4}-\d\d-\d\d$/);
+    for (const u of [s.zipUrl, s.pageUrl]) { assert.match(u, /^https:/); assert.doesNotMatch(u, /unternehmensregister|bundesanzeiger/i); }
+  }
+  assert.equal(new Set(d.sources.map((s) => s.lei + s.fiscalYearEnd)).size, d.sources.length);
+});
