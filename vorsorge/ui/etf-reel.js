@@ -41,7 +41,7 @@
     return String(n || "").replace(/&amp;/g, "&").replace(/\s+(Class [A-C]|CL [A-C]|-?\s?CLASS [A-C])\b.*$/i, "")
       .replace(/\s+(INC|CORP|CORPORATION|CO|LTD|PLC|AG|SA|NV|SE|HOLDINGS?|GROUP)\b\.?.*$/i, "")
       .replace(/\s+(USD|EUR|GBP|CHF|JPY|TWD|KRW|HKD|NPV)[\d.,]*.*$/i, "").trim()
-      .replace(/^([A-Z0-9&.\- ]+)$/, function (m) { return m.toLowerCase().replace(/(^|[\s\-&.])([a-z])/g, function (x, a, b) { return a + b.toUpperCase(); }); });
+      .replace(/^([A-Z0-9&.\- ]{5,})$/, function (m) { return m.toLowerCase().replace(/(^|[\s\-&.])([a-z])/g, function (x, a, b) { return a + b.toUpperCase(); }); });
   }
 
   /** Weg der Wertreihe: Tiefpunkt (groesster Rueckgang vom Hoch) und wie lange es bis zum alten Hoch dauerte. */
@@ -86,14 +86,15 @@
 
   /**
    * Die Firmen dahinter (25.12.2026): welche Aktien das letzte Jahr getragen haben, Anteil im ETF × Kursveränderung
-   * der Aktie über ein Jahr (firmen.json, Feld r1, in US-Dollar). Nur, wenn mindestens 30 % des Fonds und acht
+   * der Aktie über ein Jahr in Euro (firmen.json: r1 je US-Ticker in firmen, je europäischer securityId in eu). Nur, wenn mindestens 30 % des Fonds und acht
    * Positionen eine Jahresreihe haben. Dazu der Quant-Gesamtwert des ETF mit seiner stärksten Seite.
    */
   function firmenSzene(r, H, A, F) {
-    var FM = F && F.firmen; if (!H || !FM) return null;
+    var FM = F && F.firmen, EU = (F && F.eu) || {}; if (!H || !FM) return null;
     var cov = 0, sum = 0, list = [];
     H.forEach(function (h) {
-      var f = h[2] && FM[h[2]]; if (!f || !isNum(f.r1) || !isNum(h[1])) return;
+      var id = !h[2] && h[5] ? (String(h[5]).match(/ref_[A-Z0-9_]+$/) || [])[0] : null;
+      var f = h[2] ? FM[h[2]] : id ? EU[id] : null; if (!f || !isNum(f.r1) || !isNum(h[1])) return;
       var w = h[1] / 100, b = w * f.r1 / 100; cov += w; sum += b;
       list.push({ name: firma(f.n || h[0]), w: w, r1: f.r1, b: b });
     });
@@ -111,7 +112,7 @@
       var st = -1; if (fx) fx.forEach(function (v, i) { if (i !== 6 && isNum(v) && (st < 0 || v > fx[st])) st = i; });
       quant = { q: r.q, staerke: st >= 0 && fx[st] >= 55 ? FAKTOR[st] : null };
     }
-    return { title: title, rows: top, sum: sum, cov: cov, plus: plus, bremse: bremse && bremse.b < 0 ? bremse : null, quant: quant, bis: F.kurs1j || null };
+    return { title: title, rows: top, sum: sum, cov: cov, plus: plus, bremse: bremse && bremse.b < 0 ? bremse : null, quant: quant, bis: F.kurs1j || null, eur: F.r1Waehrung === "EUR" };
   }
 
   function compose(r, d, sib, rows, F) {
@@ -270,7 +271,7 @@
         }).join("") +
         (s.bremse ? '<p class="vr-a vr-sm" style="--d:1.4s">Am stärksten gebremst hat ' + esc(s.bremse.name) + " (Aktie " + esc(sg(s.bremse.r1, 0)) + " %).</p>" : "") +
         (s.quant ? '<div class="vr-a vr-tile" style="--d:1.6s"><div class="vr-row2"><b style="font-size:16px">Quant-Gesamtwert der Aktien</b><b class="vr-num er-pkt" style="font-size:26px">' + esc(num(s.quant.q, 0)) + ' <small>von 100</small></b></div>' + (s.quant.staerke ? '<p class="vr-sm" style="margin-top:4px">Stärkste Seite: ' + esc(s.quant.staerke) + ".</p>" : "") + "</div>" : "") +
-        '<p class="vr-xs">Beitrag in Prozentpunkten: Anteil im ETF mal Kursveränderung der Aktie' + (bis ? " seit " + esc(monat(bis.getTime())) : " über ein Jahr") + ", in US-Dollar, ohne Dividenden. Gemessen an " + esc(pct(s.cov, 0)) + " des Fonds (US-Aktien mit Kursreihe).</p>";
+        '<p class="vr-xs">Anteil im ETF × Kursveränderung der Aktie' + (bis ? " seit " + esc(monat(bis.getTime())) : "") + (s.eur ? ", in Euro" : ", in US-Dollar") + ", ohne Dividenden. Erfasst: " + esc(pct(s.cov, 0)) + " des Fonds.</p>";
     },
     kgv: function (s) {
       var max = Math.max(s.kgv, s.median), row = function (label, v, me, d) {

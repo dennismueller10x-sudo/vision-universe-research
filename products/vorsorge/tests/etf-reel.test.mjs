@@ -109,6 +109,27 @@ test("ER-F Die Firmen dahinter: Beitrag = Anteil × Kursveränderung, Quant-Wert
   assert.equal(k.von, "2025-12-24"); assert.equal(k.bis, "2026-12-24");
   assert.ok(k.r1 > 35 && k.r1 < 36, String(k.r1)); // 102,3 -> 138,8
   const sprung = { ...ser, points: pts.map((x, i) => (i > 300 ? [x[0], x[1] * 3] : x)) };
-  assert.equal(kursJahr(sprung, "2026-12-25", PC), null);
+  assert.equal(kursJahr(sprung, "2026-12-25", PC).sprung, true);
+  assert.equal(k.sprung, false);
   assert.equal(kursJahr({ ...ser, points: pts.slice(200) }, "2026-12-25", PC), null); // deckt das Jahr nicht ab
+  // Euro: Dollar +20 %, Dollar je Euro von 1,20 auf 1,00 -> in Euro +44 %; GBX wie GBP; ohne Kurs kein Wert
+  const { inEuro, bestaetigt, kursJahrEuropa } = await import("../producer/build-ucits.mjs");
+  const fx = { USD: [["2025-12-20", 1.2], ["2026-12-23", 1.0]], GBP: [["2025-12-20", 0.8], ["2026-12-23", 0.8]] };
+  assert.equal(inEuro({ r1: 20, von: "2025-12-24", bis: "2026-12-24" }, "USD", fx), 44);
+  assert.equal(inEuro({ r1: 10, von: "2025-12-24", bis: "2026-12-24" }, "GBX", fx), 10);
+  assert.equal(inEuro({ r1: 10, von: "2025-12-24", bis: "2026-12-24" }, "EUR", {}), 10);
+  assert.equal(inEuro({ r1: 10, von: "2025-12-24", bis: "2026-12-24" }, "SEK", fx), null);
+  // zweite Quelle: LS Exchange bestätigt (MRNA 27,34 -> 235,13 €), widerspricht (Faktor 3 daneben)
+  const lsx = [["2025-12-23", 27.34], ["2026-12-23", 235.125]];
+  assert.equal(bestaetigt(760, lsx, "2025-12-24", "2026-12-24"), true);
+  assert.equal(bestaetigt(2500, lsx, "2025-12-24", "2026-12-24"), false);
+  assert.equal(bestaetigt(760, [], "2025-12-24", "2026-12-24"), false);
+  const eu = kursJahrEuropa({ currency: "EUR", points: pts }, "2026-12-25");
+  assert.ok(eu.r1 > 35 && eu.r1 < 36);
+  // Europa im Reel: Position ohne US-Ticker über die securityId im Link
+  const H2 = H.map((h, i) => (i === 0 ? ["SAP", 580, null, "Deutschland", "Technologie", "#/s/EUROPE/ref_SAP_DE_XETR"] : h));
+  const F2 = { ...F, r1Waehrung: "EUR", eu: { ref_SAP_DE_XETR: { n: "SAP", r1: 30 } } };
+  const s2 = ER.compose(rq, { ...dq, h: H2 }, null, rows, F2).scenes.find((x) => x.kind === "firmen");
+  assert.equal(s2.rows[0].name, "SAP");
+  assert.match(R.RENDER.firmen(s2, {}), /in Euro, ohne Dividenden/);
 });
