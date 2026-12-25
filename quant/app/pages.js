@@ -33,7 +33,7 @@
      Ein Satz, vier Versprechen - jedes durch eine Funktion eingeloest, die
      live ist. Quant verkauft keine Note, sondern eine nachvollziehbare Situation. */
   var CLAIM = "Quant zeigt dir jeden Tag, bei welchen Aktien sich etwas verändert – und wie oft das früher besser lief als der Markt.";
-  var CLAIM_LEAD = "Quant beobachtet über 6.000 US-Aktien nach festen Regeln, erklärt jede Veränderung mit Auslöser und nächster Bedingung – und sagt offen, wie belastbar der historische Vergleich ist.";
+  var CLAIM_LEAD = "Quant beobachtet über 5.000 US-Aktien nach festen Regeln, erklärt jede Veränderung mit Auslöser und nächster Bedingung – und sagt offen, wie belastbar der historische Vergleich ist.";
   var HERO_TITLE = "Jeden Tag sehen, was sich verändert.";
   var PROMISES = [
     { id: "neu", title: "Sehen, was heute neu ist", text: "Neue Setups, neue Jahreshochs, Strategie-Wechsel und steigende Risiken – täglich, mit Datum.", route: function () { return X.routes.radar(); } },
@@ -865,6 +865,8 @@
   var ASK_SENT = { qualitaet: "Verdient gut, Bilanz und Gewinn sind solide", momentum: "Der Kurs lief besser als der Markt", "wachstum-qualitaet": "Ist gewachsen und verdient dabei gut",
     guenstig: "Niedriger Preis im Verhältnis zu Gewinn und Substanz, verglichen mit der Branche", ruhig: "Hat einen für die Branche ruhigen Kurs", setups: "Der Chart zeigt ein Setup", hoch: "Steht höchstens 3 % unter dem Jahreshoch" };
   var FACTOR_SHORT = { profitability: "Verdient gut", quality: "Solide Bilanz & Gewinne", growth: "Ist gewachsen", momentum: "Kurs lief gut", value: "Preis im Branchenvergleich", risk: "Ruhig für die Branche", revisions: "Analysten" };
+  /* Ein Wort für die schmale Wert-Kachel (scoreP); der volle Name steht daneben in der Regel. */
+  var SCORE_TAG = { profitability: "Ertrag", quality: "Bilanz", growth: "Wachstum", momentum: "Kurslauf", value: "Bewertung", risk: "Ruhe", revisions: "Analysten" };
   function ruleLine(factors, min, max) { return factors.map(function (id) { return (FACTOR_SHORT[id] || shortName(id)) + " ≥ " + min + (max < 100 ? " und ≤ " + max : ""); }).join(" · "); }
   function shortWhy(row, factorIds) { return factorIds.map(function (id) { var v = row && row[FIELD(id)]; return (FACTOR_SHORT[id] || shortName(id)) + " " + (typeof v === "number" ? Math.round(v) : "–"); }).join(" · "); }
 
@@ -1087,7 +1089,7 @@
     var second = factors[1] || (factors[0] === "quality" ? "profitability" : "quality");
     var items = (res.stocks || []).map(function (s) {
       var val = s.evidence && s.evidence[FIELD(factors[0])], v2 = s.evidence && s.evidence[FIELD(second)];
-      return { ticker: s.ticker, name: X.companyName(s), evidence: s.evidence, sub: s.ticker + " · " + FACTOR_SHORT[second] + " " + (typeof v2 === "number" ? Math.round(v2) : "–"), right: global.VUUI ? scoreP(val, FACTOR_SHORT[factors[0]].split(" ")[0]) : "" };
+      return { ticker: s.ticker, name: X.companyName(s), evidence: s.evidence, sub: s.ticker + " · " + FACTOR_SHORT[second] + " " + (typeof v2 === "number" ? Math.round(v2) : "–"), right: global.VUUI ? scoreP(val, SCORE_TAG[factors[0]] || shortName(factors[0])) : "" };
     });
     var rows = (res.stocks || []).map(function (s, i) {
       var v = VM.fromScreeningRow(s.evidence, dist), val = s.evidence && s.evidence[FIELD(factors[0])];
@@ -1592,7 +1594,7 @@
     var sorted = members.slice().sort(function (a, b) { var ea = entered.indexOf(a) >= 0, eb = entered.indexOf(b) >= 0; if (ea !== eb) return ea ? -1 : 1; return (val(b, first) || -1) - (val(a, first) || -1); });
     var short = function (id) { return VM.FACTORS[id] ? VM.FACTORS[id].name : id; };
     var row = function (t) { var v2 = val(t, second);
-      return qRow(ctx, rowBy, t, t + (second ? " · " + short(second.id) + " " + (v2 == null ? "–" : Math.round(v2)) : ""), entered.indexOf(t) >= 0 ? '<span class="qk-tag">Neu</span>' : scoreP(val(t, first), short(first.id).split(" ")[0])); };
+      return qRow(ctx, rowBy, t, t + (second ? " · " + short(second.id) + " " + (v2 == null ? "–" : Math.round(v2)) : ""), entered.indexOf(t) >= 0 ? '<span class="qk-tag">Neu</span>' : scoreP(val(t, first), SCORE_TAG[first.id] || short(first.id))); };
     var thr = p.conditions.map(function (c) {
       var x = Math.max(0, Math.min(100, Number(c.value) || 0)), up = c.operator !== "lte";
       return '<div class="qk-thr"><span>' + U.glyph(U.PROFILE.glyph[c.id] || "check", 15) + U.esc(short(c.id)) + '</span><span class="qk-thr-b" aria-hidden="true"><em style="left:' + (up ? x : 0) + "%;width:" + (up ? 100 - x : x) + '%"></em><i style="left:' + x + '%"></i></span><b>' + (up ? "ab " : "bis ") + U.esc(c.value) + "</b></div>";

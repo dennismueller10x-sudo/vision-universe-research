@@ -202,8 +202,7 @@
       direction: row.dir === "BULLISH" ? "UP" : row.dir === "BEARISH" ? "DOWN" : null, invalid: model && model.invalidLine ? model.invalidLine(row) : null,
       word: done ? pattern + " abgeschlossen" : "Welle " + (parts[1] || "–"), share: share };
   }
-  /* Kurzname der Überschrift (nur Darstellung) – dieselbe Regel wie der Modul-Aktienkopf (assets/stock-navigator.js#shortName;
-     dort bleibt ein Rest wie „JPMorgan Chase &“ stehen, hier nicht): Rechtsform, Aktiengattung und allgemeine Zusätze am Ende fallen weg, solange ein Wort bleibt. */
+  /* Kurzname der Überschrift (nur Darstellung) – dieselbe Regel wie der Modul-Aktienkopf (assets/stock-navigator.js#shortName): Rechtsform, Aktiengattung und allgemeine Zusätze am Ende fallen weg, solange ein Wort bleibt. */
   var LEGAL = /,?\s+(Inc\.?|Incorporated|Corp\.?|Corporation|Co\.?|Company|Ltd\.?|Limited|plc|PLC|N\.V\.|S\.A\.|SE|AG|LP|L\.P\.|Holdings?|Group|Class [A-Z]|Cl [A-Z]|Ordinary Shares?|Common Stock|ADR|\(The\)|The)$/i;
   var GENERIC = /\s+(Interactive|Software|Technologies|Technology|Platforms|Systems|International|Enterprises|Industries)$/i;
   function stripLegal(name) { var s = String(name || "").replace(/\s+/g, " ").trim(), prev; do { prev = s; s = s.replace(LEGAL, "").replace(/[\s,&-]+$/, ""); } while (s !== prev && s); return s; }
