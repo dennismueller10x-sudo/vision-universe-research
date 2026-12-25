@@ -56,6 +56,12 @@
       return d;
     });
   };
+  /** Datum des letzten Kurses in Worten; aeltere als die Frische-Grenze des Baus (drei Handelstage) werden so benannt. */
+  W.standText = function (stand, frische) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(stand || "")) return "";
+    var alt = frische && frische.grenze && stand < frische.grenze;
+    return (alt ? ". Kein aktueller Kurs, letzter Stand " : ". Stand ") + stand.split("-").reverse().join(".");
+  };
   W.gruppen = function () { return get("gruppen.json"); };
   W.firmen = function () { return get("firmen.json"); };
 
@@ -663,6 +669,7 @@
     var period = "1J";
     var merk = W.merk().indexOf(r.i) >= 0;
     var srcTxt = r.ps === "nav" ? "Wertentwicklung laut Anbieter" : r.ps === "kurs" ? "Kurs an der LS Exchange, ohne Ausschüttungen" : "Keine Kursreihe";
+    srcTxt += W.standText(d.pstand, L.meta.frische);
     if (!d.serie && d.serieFw) srcTxt += ". Prozent in Euro, Linie in Fondswährung" + (r.w ? " (" + r.w + ")" : "");
     var tags = (r.av ? '<span class="ew-pill ew-pill--sm">AV-Depot-fähig' + (r.sEst ? " (berechnet)" : "") + '</span>' : r.av === false ? '<span class="ew-pill ew-pill--sm ew-pill--bk">Nicht AV-Depot-fähig' + (r.sEst ? " (berechnet)" : "") + '</span>' : "") +
       (r.tr ? '<span class="ew-pill ew-pill--sm ew-pill--bk">Trade Republic</span>' : "") + (r.sc ? '<span class="ew-pill ew-pill--sm ew-pill--bk">Scalable</span>' : "");
@@ -703,7 +710,7 @@
     };
     root.addEventListener("click", function (ev) { if (ev.target.closest("[data-er-reel]")) openReel(); });
     if (reel && /\/reel$/.test(location.hash)) openReel();
-    var dm = DM_BASE.concat([["Stand", esc("Anbieterdaten " + (d.pstand || "–") + ", Bestände " + (A && A.hstand || "–") + ", Register ESMA " + (L.meta.esmaStand || "–"))]]);
+    var dm = DM_BASE.concat([["Stand", esc((r.ps === "kurs" ? "Kurs " : "Anteilswert ") + (d.pstand || "–") + ", Bestände " + (A && A.hstand || "–") + ", Register ESMA " + (L.meta.esmaStand || "–"))]]);
     if (d.hsrc) dm.push(["Bestände", esc(d.hart === "index" ? "Der ETF bildet den Index per Swap nach; sein Trägerkorb sagt über den Index wenig. Gezeigt werden die Indexbestände des größten physischen ETF desselben Index (" + d.hsrc + ")." : d.hart === "indexnah" ? "Der Anbieter stellt keine frei abrufbare Positionsliste bereit. Gezeigt werden die Bestände des größten physischen ETF auf denselben Index (" + d.hsrc + "); die Gewichte dieses ETF können leicht abweichen." : "Von der Schwester-Anteilsklasse " + d.hsrc + " desselben Fonds übernommen.")]);
     VS.dm(dm, L.meta.generatedAt);
     document.title = shortName(r.n) + " · ETF — Vision Universe®";

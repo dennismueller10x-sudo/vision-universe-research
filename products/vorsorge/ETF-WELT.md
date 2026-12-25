@@ -77,6 +77,38 @@ in die Merkliste übernehmen, Monitor auf ISIN erweitern, Steuer (Teilfreistellu
 
 ## 5. Datenlauf
 
-`.github/workflows/vorsorge-etf-welt.yml`, wöchentlich Sa 01:17 UTC (Wecker): ESMA → Emittenten und LS-X parallel → Bau
-(`products/vorsorge/producer/build-ucits.mjs`) → Datenzweig `data/live` (`vorsorge/data/ucits`, Datenart `vorsorgeEtfWelt`).
-Tests: `products/vorsorge/tests/ucits.test.mjs` (UC-1 bis UC-6).
+`.github/workflows/vorsorge-etf-welt.yml`, zwei Umfänge (Wecker, `core/registry/schedule.json`):
+
+- **Kurse**, Mo–Fr 22:17 UTC (nach Schluss der LS Exchange um 23 Uhr Berlin): ESMA → NAV schlank und LS-Reihen parallel → Bau →
+  Datenzweig `data/live` (`vorsorge/data/ucits`, Datenart `vorsorgeEtfWelt`). Stammdaten und Bestände kommen aus dem letzten guten Stand
+  (Artefakt `etf-welt-letzter-stand`, 35 Tage).
+- **Vollauf**, Sa 01:17 UTC: zusätzlich Kosten, Risikoklasse, Bestände und ganze NAV-Reihen (rund 16.500 Anfragen, 70 Minuten).
+
+Wie alt darf ein Kurs sein (Entscheidung 25.12.2026, Owner „die ETF-Kurse müssen immer aktuell gehalten werden“):
+
+| Gruppe | Quelle | Takt | Alter nach dem Abendlauf |
+|---|---|---|---|
+| rund 2.660 sichtbare ETFs mit NAV | Anbieter; Sammelabruf bei Amundi, BNP, HSBC, iShares (thesaurierend), sonst eine Anfrage je Fonds | jeden Werktag | 1 bis 2 Handelstage (der NAV erscheint erst am Folgetag) |
+| Klasse A: ohne NAV, ab 100 Mio. € oder auf der Startseite (rund 210) | LS Exchange | jeden Werktag | 0 Handelstage |
+| Klasse B: ohne NAV, übrige sichtbare (rund 960) | LS Exchange | Umlauf in 3 Werktagen | höchstens 2, bei einem ausgefallenen Lauf 3 |
+| Klasse C: ohne NAV, in der App ausgeblendet oder ohne Handel | LS Exchange | 50 je Tag | rund 7 |
+
+„Alle jeden Tag“ geht mit der LS Exchange nicht: je Anfrage ein Papier, kein Sammelabruf, und am 25.12.2026 kam nach 849 Abrufen
+HTTP 403. Deshalb höchstens 600 Anfragen je Tag (`LS_TAGESBUDGET`), nie mehrere Runner.
+
+Ausweg für tägliche Schlusskurse aller sichtbaren ETFs ohne NAV (nicht in Betrieb, Owner-Entscheidung): Marketstack-Xetra-Schlusskurse.
+Das Kontingent ist vorhanden (100.000 Credits je Monat, am 18.12.2026 noch 91.897 frei; Probe `docs/reports/vorsorge-etf-probe/`), Bedarf
+rund 1.170 ETFs × 21 Tage ≈ 25.000 Credits. Lücken: 69 % der Xetra-ETFs im Verzeichnis, 61 von 85 geprüften mit Historie. Die
+eingetragene Anzeige-Berechtigung (`core/rights/marketstack-display.json`) nennt Aktien, nicht ETFs, und müsste erweitert werden.
+
+Regeln (`scripts/vorsorge/lib/frische.mjs`):
+- Alter in **Handelstagen** (Kalender XETR). Keine Werte nach heute, keine Fortschreibung am Feiertag; LS-Kurse des laufenden Tags erst nach Schluss.
+- **NAV älter als 10 Handelstage** (Monatswerte von Goldman Sachs, eingestellte Reihen) weicht der jüngeren LS-Reihe.
+- **Letzter Kurs älter als 60 Handelstage**: keine Wertentwicklung, keine Kurve.
+- **Kennzahl** `frische` in `liste.json`: Anteil der sichtbaren ETFs mit Kurs höchstens 3 Handelstage alt. **Alarm unter 95 %** (Issue
+  `pipeline-alarm`, Quelle `vorsorge-etf-kurse`; `/status/` zeigt „eingeschränkt“). Normal sind über 99 % (25.12.2026: 99,5 %); 95 % reißt,
+  wenn Klasse B stehen bleibt (25 % der sichtbaren ETFs) oder einer der großen Anbieter ausfällt, nicht bei einem kleinen.
+- Die ETF-Seite nennt das Datum des letzten Kurses; älter als die Grenze heißt es „Kein aktueller Kurs“.
+- Verliert ein Bau mehr als 10 % der ETFs mit Wertentwicklung (EZB- oder Anbieterausfall), wird er nicht geschrieben.
+
+Tests: `products/vorsorge/tests/ucits.test.mjs` (UC-1 bis UC-7), `products/vorsorge/tests/etf-frische.test.mjs` (FR-1 bis FR-9).
