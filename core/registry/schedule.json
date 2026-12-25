@@ -395,7 +395,20 @@
    "workflow": "vorsorge-etf-welt.yml",
    "cron": "17 1 * * 6",
    "timer": "waker",
-   "note": "ETF-Welt woechentlich (ESMA, Emittenten, LS-X-Kurse)"
+   "note": "ETF-Welt woechentlich (ESMA, Emittenten, LS-X-Kurse)",
+   "inputs": {
+    "umfang": "voll"
+   }
+  },
+  {
+   "id": "vorsorge-etf-kurse",
+   "workflow": "vorsorge-etf-welt.yml",
+   "cron": "17 22 * * 1-5",
+   "timer": "waker",
+   "note": "ETF-Kurse werktags nach Schluss der LS Exchange (23 Uhr Berlin): NAV der Anbieter schlank, LS-Reihen nach Bedarf",
+   "inputs": {
+    "umfang": "kurse"
+   }
   },
   {
    "id": "pipeline-intraday-realtime-eur",
