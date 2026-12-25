@@ -35,6 +35,7 @@ import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from 
 import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
+import { applyOfficial, loadOfficial, undo as undoOfficial } from "./europe-official.mjs";
 
 const require = createRequire(import.meta.url);
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -50,7 +51,7 @@ export const OUT_REL = "discover/data/europe/fundamentals";
 export const RIGHTS_REL = "core/rights/fiscal-display.json";
 export const KEYS_REL = "scripts/firecrawl/fiscal-company-keys.json";
 export const CAPABILITIES = { income: "financials/income-statement", balance: "financials/balance-sheet", cashflow: "financials/cash-flow-statement" };
-export const RULES = Object.freeze({ maxAgeDays: 100, retryDays: 21, notFoundRetryDays: 90, monthlyCap: 500, budgetHardCap: 1500 });
+export const RULES = Object.freeze({ maxAgeDays: 100, retryDays: 21, notFoundRetryDays: 90, monthlyCap: 500, budgetHardCap: 1500, priceMaxAgeDays: 21 });
 /* Reihenfolge des Abrufs: zuerst DAX, dann MDAX, TecDAX, SDAX, uebrige Xetra-Titel, uebrige Boersen. */
 const TIER = { DAX: 0, MDAX: 1, TecDAX: 2, SDAX: 3 };
 const isNum = (x) => typeof x === "number" && Number.isFinite(x);
@@ -94,8 +95,9 @@ function inScope(sec, scope) {
 }
 
 /* Abbildungen, deren Projektionen nur bei Verdacht sofort neu geholt werden (sonst mit dem naechsten faelligen Bericht):
-   1.1.0 -> 1.2.0 aendert nur den Nettogewinn bei aufgegebenen Geschaeftsbereichen (Fiscal.netIncomeSuspect). */
-const SOFT_MAPPINGS = new Set(["fiscal-fundamentals-1.1.0"]);
+   1.1.0 -> 1.2.0 aendert nur den Nettogewinn bei aufgegebenen Geschaeftsbereichen (Fiscal.netIncomeSuspect).
+   1.2.0 -> 1.3.0 zieht ihn nicht mehr doppelt ab (Fiscal.doubleDeductionSuspect). */
+const SOFT_MAPPINGS = new Map([["fiscal-fundamentals-1.1.0", Fiscal.netIncomeSuspect], ["fiscal-fundamentals-1.2.0", Fiscal.doubleDeductionSuspect]]);
 /** Was ist faellig? Liefert die Liste in Abrufreihenfolge (Rang, dann am laengsten faellig). */
 export function plan({ catalog, existing, notFound, overrides, scope = "dax", mode = "incremental", today, limit = Infinity }) {
   const due = [];
@@ -111,7 +113,7 @@ export function plan({ catalog, existing, notFound, overrides, scope = "dax", mo
     else if (!prev) reason = nf ? "NOT_FOUND_RETRY" : "NEW";
     else if (prev.fetch && prev.fetch.companyKey !== companyKey) reason = "KEY_CHANGED";
     else if (!prev.fetch || (prev.fetch.mapping !== Fiscal.VERSION && (!SOFT_MAPPINGS.has(prev.fetch.mapping) ||
-             Fiscal.netIncomeSuspect(prev.fundamentals && prev.fundamentals.latest)))) reason = "MAPPING_CHANGED";
+             SOFT_MAPPINGS.get(prev.fetch.mapping)(prev.fundamentals && prev.fundamentals.latest)))) reason = "MAPPING_CHANGED";
     else if (!prev.fetch || !prev.fetch.nextCheck || prev.fetch.nextCheck <= today) { reason = "REPORT_DUE"; since = (prev.fetch && prev.fetch.nextCheck) || since; }
     if (!reason) continue;
     due.push({ securityId: sec.securityId, ticker: sec.ticker, name: sec.name, companyKey, tier: tierOf(sec), reason, since, sec });
@@ -374,6 +376,54 @@ export function dividendePruefen(r) {
   return true;
 }
 
+/* Kursbasis nachziehen (25.12.2026): acht Paris-Titel (LVMH, Air Liquide, AXA ...) trugen den Kurs vom 09.10.2026 weiter, weil
+   ihre Kursreihe am Abruftag dort endete und der Reindex keinen neuen Kurs las. Die Aktienseite rechnet mit dem frischen
+   Schluss, Boersenwert im Reel und Median des Bewertungsvergleichs aber mit dieser Datei. Liegt der juengste Schluss der
+   Kursreihe mehr als priceMaxAgeDays nach dem gespeicherten, wird die Bewertung im selben Verhaeltnis fortgeschrieben;
+   Gewinn, Umsatz und Aktienzahl bleiben. Haeufiger nicht: sonst aenderten sich taeglich alle Dateien. */
+export function kursNachziehen(r, price, fxStore) {
+  const old = r && r.price, f = r && r.fundamentals, v = f && f.valuation;
+  if (!old || !isNum(old.value) || old.value <= 0 || !price || !isNum(price.value) || (price.currency || "EUR") !== (old.currency || "EUR")) return false;
+  if (!(Date.parse(price.date) - Date.parse(old.date) > RULES.priceMaxAgeDays * 864e5)) return false;
+  let k = price.value / old.value, kf = k, fx = null;
+  if (v && v.fx) { fx = fxFor(fxStore, v.fx.from, v.fx.to, price.date); if (!fx) return false; kf = k * v.fx.rate / fx.rate; }
+  const g = r.geschaeftszahlen || {}, m = r.metrics || {}, note = (x) => { if (x && fx && typeof x.calculation === "string") x.calculation = x.calculation.split(v.fx.date).join(fx.date); };
+  r.price = { value: price.value, date: price.date, currency: old.currency || price.currency };
+  if (v) {
+    if (isNum(v.price)) v.price = Contract.shippedNumber(v.price * k);
+    if (v.marketCap && isNum(v.marketCap.value)) v.marketCap.value = Contract.shippedNumber(v.marketCap.value * k);
+    for (const [x, key, q] of [[v.pe, "f_pe", kf], [v.ps, "f_ps", kf], [v.fcfYield, "f_fcfYield", 1 / kf]]) if (x && isNum(x.value)) { x.value = Contract.shippedNumber(x.value * q); note(x); if (isNum(m[key])) m[key] = x.value; }
+    if (fx) v.fx = { ...v.fx, rate: fx.rate, date: fx.date };
+  }
+  if (isNum(g.kgv)) { g.kgv = v && v.pe && isNum(v.pe.value) ? Math.round(v.pe.value * 100) / 100 : Math.round(g.kgv * kf * 100) / 100; if (fx && g.kgvFx) g.kgvFx = v.fx; }
+  if (isNum(g.dividendenRendite)) g.dividendenRendite = Math.round(g.dividendenRendite / kf * 1e4) / 1e4;
+  if (g.dividendenZeitraum && g.dividendenRenditeStatus === "CALCULATED") { const dz = g.dividendenZeitraum; delete g.dividendenZeitraum; Unternehmen.dividendeVerorten(g, dz, price.date); }
+  const pv = f && f.priceVsFundamentals;
+  if (pv && pv.price && isNum(pv.price.change)) { pv.price.change = Contract.shippedNumber((1 + pv.price.change) * k - 1); pv.price.to = price.date; }
+  return true;
+}
+
+/** Kursangaben eines gespeicherten Titels fuer die Projektion, wie beim Abruf (project). */
+function bewertungsAngaben(r, fxStore) {
+  const pc = priceInCurrency(r.price), v = (r.fundamentals && r.fundamentals.valuation) || {}, b = reportingCurrencyOf(r.fundamentals && r.fundamentals.units);
+  const fx = b && b !== pc.currency ? v.fx || fxFor(fxStore, b, pc.currency, r.price && r.price.date) : null;
+  return { finanz: FINANZ_TEMPLATES.has(r.fetch && r.fetch.reportingTemplate), price: pc.value, priceStatus: pc.value === null ? "SOURCE_MISSING" : "CALCULATED", priceCurrency: pc.currency, priceDate: (r.price && r.price.date) || null, fx };
+}
+
+/** Stand des Abgleichs mit den amtlichen Jahresberichten fuer Index und Laufbericht. */
+export function abgleichZaehlen(list) {
+  const out = { titles: list.length, checked: 0, consistent: 0, correctedTitles: 0, correctedValues: 0, filledValues: 0, withheldTitles: 0, definitionTitles: 0, otherStatement: 0, notComparable: 0, noReport: 0 };
+  for (const x of list) {
+    if (x.status === "CHECKED") out.checked++; else if (x.status === "OTHER_STATEMENT") out.otherStatement++; else if (x.status === "NO_REPORT") out.noReport++; else out.notComparable++;
+    if (x.corrected || x.filled) out.correctedTitles++;
+    out.correctedValues += x.corrected || 0; out.filledValues += x.filled || 0;
+    if (x.withheld) out.withheldTitles++;
+    if (x.definition) out.definitionTitles++;
+    if (x.status === "CHECKED" && !x.corrected && !x.filled && !x.withheld) out.consistent++;
+  }
+  return out;
+}
+
 /** Bewertung im Vergleich zum Median der europaeischen Titel; Index neu. Schreibt nur geaenderte Dateien. */
 export function reindex(out, { today, run = null, notFound = null, root = ROOT } = {}) {
   mkdirSync(out, { recursive: true });
@@ -382,7 +432,15 @@ export function reindex(out, { today, run = null, notFound = null, root = ROOT }
   const list = [...records.values()].sort((a, b) => a.securityId.localeCompare(b.securityId));
   const before0 = new Map(list.map((r) => [r.securityId, serialize(r)]));
   const fxStore = loadFxStore(root);
-  for (const r of list) { revalue(r, fxStore); berichtswaehrungNachtragen(r); dividendePruefen(r); Plausibility.apply(r); }
+  /* Zuerst der Anbieterstand wie vor der letzten amtlichen Korrektur, dann Bewertung und Plausibilitaet, dann der Abgleich mit
+     den gespeicherten amtlichen Jahresberichten (europe-official.mjs; ohne Netz, idempotent). */
+  const official = loadOfficial(root), abgleich = new Map();
+  for (const r of list) {
+    undoOfficial(r);
+    kursNachziehen(r, priceOf(root, r.securityId).price, fxStore);
+    revalue(r, fxStore); berichtswaehrungNachtragen(r); dividendePruefen(r); Plausibility.apply(r);
+    abgleich.set(r.securityId, applyOfficial(r, official, (x) => bewertungsAngaben(x, fxStore)));
+  }
   const context = Object.assign(Projection.valuationContext(list.map((r) => r.metrics && r.metrics.f_pe), list.map((r) => r.metrics && r.metrics.f_ps)),
     { universe: "EUROPE_FISCAL", note: "Median der europaeischen Titel mit Geschaeftszahlen aus Fiscal.ai (KGV, KUV zwischen 0 und 500)" });
   for (const r of list) {
@@ -405,6 +463,7 @@ export function reindex(out, { today, run = null, notFound = null, root = ROOT }
     source: { provider: "FISCAL_AI", via: "FIRECRAWL_ALEXANDRIA", rightsRef: RIGHTS_REL, producer: "scripts/firecrawl/europe-fundamentals.mjs" },
     note: "Anzeige-Projektion je Titel (<securityId>.json: fundamentals, hook, geschaeftszahlen, metrics f_*). Keine Rohdaten des Anbieters.",
     count: list.length,
+    officialCheck: { version: official.version, ...abgleichZaehlen([...abgleich.values()]) },
     valuationContext: context,
     entries: list.map((r) => ({ securityId: r.securityId, ticker: r.ticker, name: r.name, companyKey: r.companyKey,
       available: !!(r.fundamentals && r.fundamentals.available), latestFiscalYear: r.fundamentals ? r.fundamentals.latestFiscalYear || null : null,
@@ -488,6 +547,8 @@ export function markdown(res, ledger) {
   for (const f of res.fetched) L.push(`| ${f.ticker} | ${f.reason} | ${f.years} | ${f.ttmThrough || "–"} | ${f.template || "–"} | ${f.currency || "–"} | ${f.hook ? "ja" : "–"} | ${f.pe !== null ? "KGV berechnet" : (f.valuationReason || "–")} | ${f.unitsSeen ? f.unitsSeen.join(", ") : "–"} |`);
   if (res.errors.length) { L.push("", "Fehler:", ""); for (const e of res.errors) L.push(`- ${e.ticker} ${e.capability}: ${e.code}`); }
   if (res.index && res.index.valuationContext) L.push("", `Europa-Median: ${res.index.count} Titel, KGV-Basis ${res.index.valuationContext.peCount}.`);
+  const o = res.index && res.index.officialCheck;
+  if (o) L.push("", `Abgleich mit amtlichen Jahresberichten: ${o.checked} von ${o.titles} Titeln verglichen, ${o.consistent} stimmig, ${o.correctedTitles} korrigiert (${o.correctedValues} Werte ersetzt, ${o.filledValues} ergaenzt), ${o.withheldTitles} mit zurueckgehaltenem Wert, ${o.definitionTitles} mit anderer Abgrenzung, ${o.otherStatement} mit anderem amtlichen Abschluss, ${o.notComparable} nicht vergleichbar (Periode, Waehrung), ${o.noReport} ohne lesbaren Bericht. Fehlerquote: ${o.checked ? (100 * (o.checked - o.consistent) / o.checked).toFixed(1) : "0"} % der verglichenen Titel.`);
   return L.join("\n") + "\n";
 }
 

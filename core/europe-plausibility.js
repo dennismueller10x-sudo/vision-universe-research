@@ -62,9 +62,11 @@
     COSTS_ADDED: "Die Quelle hat Kosten addiert statt abgezogen.",
     RESULT_CONTRADICTION: "Gewinn und Gewinn je Aktie der Quelle haben verschiedene Vorzeichen.",
     EPS_ANNUAL: "Der Gewinn je Aktie des Geschäftsjahres passt nicht zu Gewinn und Aktienzahl.",
+    OFFICIAL_UNCLEAR: "Der amtliche Jahresbericht weist einen anderen Wert aus, der sich keiner Zeile eindeutig zuordnen lässt.",
+    REPORT_DEVIATION: "Der Wert der Quelle weicht grob vom Geschäftsbericht des Unternehmens ab.",
     SHARE_BASIS: "Aktienzahl und Gewinn je Aktie der Quelle passen nicht zusammen, zum Beispiel wegen mehrerer Aktiengattungen."
   });
-  var LABEL = Object.freeze({ all: "alle Geschäftszahlen", revenue: "Umsatz", gross_profit: "Rohertrag", operating_income: "operatives Ergebnis", ebitda: "EBITDA", eps_diluted: "Gewinn je Aktie", eps_annual: "Gewinn je Aktie des Geschäftsjahres", result: "Ergebnis", shares: "Aktienzahl und Börsenwert" });
+  var LABEL = Object.freeze({ all: "alle Geschäftszahlen", revenue: "Umsatz", gross_profit: "Rohertrag", operating_income: "operatives Ergebnis", ebitda: "EBITDA", eps_diluted: "Gewinn je Aktie", eps_annual: "Gewinn je Aktie des Geschäftsjahres", net_income: "Nettogewinn", result: "Ergebnis", shares: "Aktienzahl und Börsenwert" });
   var MARGIN_OF = { gross_profit: ["gross", "grossMargin"], operating_income: ["operating", "operatingMargin"] };
   var ALL_MARGINS = [["gross", "grossMargin"], ["operating", "operatingMargin"], ["net", "netMargin"], [null, "fcfMargin"]];
 
@@ -147,9 +149,11 @@
   }
 
   /** Projektion pruefen und beanstandete Werte zurueckhalten (veraendert p). Rueckgabe: Zahl der neuen Befunde. Idempotent. */
-  function apply(p) {
-    var found = check(p);
-    if (!found.length) return 0;
+  function apply(p) { return withhold(p, check(p)); }
+
+  /** Befunde anwenden: eigene (check) oder die des Berichtsabgleichs (scripts/firecrawl/europe-official.mjs). */
+  function withhold(p, found) {
+    if (!found.length || !p.fundamentals || p.fundamentals.available === false) return 0;
     var f = p.fundamentals, g = p.geschaeftszahlen || {}, l = f.latest || {}, a = l.annual || {}, t = l.ttm || {}, d = l.derived || {}, tracks = (f.journey && f.journey.tracks) || {}, margins = tracks.margins || {};
     var fy = l.fiscalYear || f.latestFiscalYear || null, v = f.valuation;
     var inYears = function (list) { return function (r) { return !r || list.indexOf(r.fy) < 0; }; };
@@ -195,6 +199,18 @@
         if (m === "operating_income") clearMetric(p, "f_marginExpansion3y", "WITHHELD_IMPLAUSIBLE");
       });
       if (x.metrics.indexOf("ebitda") >= 0) { drop(a, "ebitda"); drop(t, "ebitda"); }
+      /* Nur der Nettogewinn und der Gewinn je Aktie, der auf ihm steht (operatives Ergebnis und Steuern bleiben). */
+      if (x.metrics.indexOf("net_income") >= 0) {
+        ["net_income", "eps_diluted"].forEach(function (m) { drop(a, m); drop(t, m); if (Array.isArray(tracks[m])) tracks[m] = tracks[m].filter(inYears(years)); });
+        ["netMargin", "roe"].forEach(function (m) { drop(d, m); });
+        if (Array.isArray(margins.net)) margins.net = margins.net.filter(inYears(years));
+        dropEvidence(f, ["net_income", "eps_diluted", "net", "roe"]);
+        if (f.priceVsFundamentals) drop(f.priceVsFundamentals, "netIncomeChange");
+        if (p.hook && /net|eps|roe/.test(p.hook.metric || "")) p.hook = null;
+        ["f_netMargin", "f_roe", "f_pe"].forEach(function (k) { clearMetric(p, k, "WITHHELD_IMPLAUSIBLE"); });
+        if (v) { drop(v, "pe"); drop(v, "relative"); v.peReason = "WITHHELD_IMPLAUSIBLE"; v.available = !!(v.marketCap || v.ps || v.fcfYield); }
+        g0(["gewinnTTM", "gewinnWachstum", "marge", "gewinnJeAktie", "kgv"], "gewinnStatus"); if (g.kgvStatus !== undefined) g.kgvStatus = "WITHHELD_IMPLAUSIBLE";
+      }
       if (x.metrics.indexOf("result") >= 0) {
         ["operating_income", "ebitda", "pretax_income", "income_tax_expense", "net_income"].forEach(function (m) { drop(a, m); drop(t, m); });
         ["operatingMargin", "netMargin", "roe"].forEach(function (m) { drop(d, m); });
@@ -234,15 +250,25 @@
     return found.length;
   }
 
+  /* Amtliche Korrekturen des juengsten Geschaeftsjahres (p.official, scripts/firecrawl/europe-official.mjs). */
+  var OFFICIAL_LABEL = { total_assets: "Bilanzsumme", stockholders_equity: "Eigenkapital", operating_cash_flow: "Operativer Cashflow" };
+  function officialNote(p) {
+    var o = p && p.official, fy = p && p.fundamentals && p.fundamentals.latestFiscalYear, c = o && Array.isArray(o.corrections) ? o.corrections.filter(function (x) { return x.fy === fy; }) : [];
+    if (!c.length) return [];
+    var names = c.map(function (x, i) { var n = LABEL[x.metric] || OFFICIAL_LABEL[x.metric] || x.metric; return i ? n : n.charAt(0).toUpperCase() + n.slice(1); });
+    var d = /^\d{4}-\d{2}-\d{2}/.test(String(o.filed)) ? " vom " + o.filed.slice(8, 10) + "." + o.filed.slice(5, 7) + "." + o.filed.slice(0, 4) : "";
+    return [names.join(", ") + " " + fy + " aus dem amtlichen Jahresbericht" + d + "; die Quelle wich davon ab oder führte keinen Wert."];
+  }
+
   /** Ein Satz je Befund fuer die Anzeige: „Umsatz 2025 zurückgehalten: …“. */
   function notes(p) {
     var w = p && p.plausibility && Array.isArray(p.plausibility.withheld) ? p.plausibility.withheld : [];
-    return w.map(function (x) {
+    return officialNote(p).concat(w.map(function (x) {
       var what = x.metrics.filter(function (m) { return LABEL[m]; }).map(function (m) { return LABEL[m]; }).join(", ");
       var y = x.fy || [], years = y.length > 3 ? y[0] + " bis " + y[y.length - 1] + " (" + y.length + " Jahre)" : y.join(", ");
       return what.charAt(0).toUpperCase() + what.slice(1) + (years ? " " + years : "") + " zurückgehalten: " + (x.text || TEXT[x.rule] || "Wert nicht plausibel.");
-    });
+    }));
   }
 
-  return Object.freeze({ VERSION: VERSION, LIMITS: LIMITS, TEXT: TEXT, check: check, apply: apply, notes: notes, brokenYears: brokenYears });
+  return Object.freeze({ VERSION: VERSION, LIMITS: LIMITS, TEXT: TEXT, check: check, apply: apply, withhold: withhold, notes: notes, brokenYears: brokenYears });
 });
