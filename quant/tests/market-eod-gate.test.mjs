@@ -42,3 +42,16 @@ test('missing action evidence and holes cannot advance stored history',()=>{
  assert.equal(Gate.reconcile([{date:'2026-09-07',splitFactor:1,dividend:0}],plan).reason,'NON_TRADING_SESSION_BAR');
  assert.equal(Gate.plan('2024-12-31',{state:'AVAILABLE',date:'2026-09-09'},null).reason,'CALENDAR_UNAVAILABLE');
 });
+test('handelsfreie Tage: Bars am 25.12.2026, 01.01.2027 und am Wochenende fallen weg, Handelstage bleiben (Tiingo 25.12.2026)',()=>{
+ for(const d of ['2026-12-25','2027-01-01','2026-12-26','2026-11-26'])assert.equal(Gate.isClosedDay(d,calendar,'XNYS'),true,d);
+ for(const d of ['2026-12-24','2026-12-28','2026-12-31'])assert.equal(Gate.isClosedDay(d,calendar,'XNYS'),false,d);
+ const r=Gate.dropClosedDays([['2026-12-23',1],['2026-12-24',2],['2026-12-25',2],['2026-12-28',3]],calendar,'XNYS');
+ assert.deepEqual(r.points,[['2026-12-23',1],['2026-12-24',2],['2026-12-28',3]]);
+ assert.deepEqual(r.dropped,['2026-12-25']);
+ assert.deepEqual(Gate.dropClosedDays([{date:'2027-01-01'},{date:'2027-01-04'}],calendar,'XNYS').points,[{date:'2027-01-04'}]);
+ // Boerse ohne Kalender oder kein Kalender: nichts verwerfen
+ assert.equal(Gate.dropClosedDays([['2026-12-25',1]],calendar,'XXXX').points.length,1);
+ assert.equal(Gate.dropClosedDays([['2026-12-25',1]],null,'XNYS').points.length,1);
+ // Japan: eigener Kalender, 25.12. ist dort ein Handelstag
+ assert.equal(Gate.isClosedDay('2026-12-25',calendar,'XTKS'),calendar.exchanges.XTKS.holidays.includes('2026-12-25'));
+});

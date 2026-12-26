@@ -42,7 +42,7 @@
 .ki .ki-rang-z{display:grid;grid-template-columns:210px 1fr 110px;align-items:center;gap:14px}
 .ki .ki-rang-n{font-weight:800;font-size:15px}
 .ki .ki-rang-b{height:30px;background:#f4f4f2;background:light-dark(#f4f4f2,#1a1a1a);border-radius:8px;overflow:hidden;color:light-dark(#000,#fff);color-scheme:var(--pg)}
-.ki .ki-rang-b span{display:block;height:100%;width:var(--w);background:#000;background:light-dark(#f4f4f4,#151515);border-radius:8px}
+.ki .ki-rang-b span{display:block;height:100%;width:var(--w);background:#000;background:light-dark(#000,#f4f4f4);border-radius:8px}
 .ki .ki-weit .ki-rang-b span{background:linear-gradient(90deg,#000 85%,var(--lime));color:light-dark(#000,#fff);color-scheme:light}
 .ki .ki-rang-z b{font-size:15px;font-weight:900;font-variant-numeric:tabular-nums}
 .ki .ki-hat-tab .mr-tab{display:none}
@@ -310,3 +310,8 @@
 .ki-teaser .ki-fan .pvnow small{color:#a6a6a6;color:light-dark(#595959,#a6a6a6)}
 .ki-teaser .ki-fan .pvnow b{color:#fff;color:light-dark(#000,#fff);font-size:20px;letter-spacing:-.015em;line-height:1.2}
 @media (max-width:520px){.ki-teaser .ki-btns{display:grid;width:100%}.ki-teaser .ki-btns .mr7-btn{justify-content:space-between}.ki-teaser .ki-fan .m3.pvm{height:370px}}
+
+/* ---- Lesbarkeit hell/dunkel (26.12.2026) ----
+   Die Grafiken haben feste Farben im SVG: Karten mit SVG bleiben immer weiß, der Anthropic-Steckbrief immer schwarz (wie im PDF). */
+.ki .ki-chart:has(.ki-svg){background:#fff;color:#000;border-color:#e6e6e6;color-scheme:light}
+.ki .ki-ant{color-scheme:dark}
