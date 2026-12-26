@@ -1,18 +1,18 @@
 {
   "schemaVersion": "freshness-health-1.0.0",
   "contractVersion": "freshness-contract-1.0.0",
-  "checkedAt": "2026-12-25T23:32:05.557Z",
+  "checkedAt": "2026-12-26T12:02:24.768Z",
   "target": "repository",
   "market": {
-    "state": "HOLIDAY",
-    "localDate": "2026-12-25",
-    "localTime": "18:32:05",
+    "state": "CLOSED",
+    "localDate": "2026-12-26",
+    "localTime": "07:02:24",
     "lastCompletedSession": "2026-12-24",
     "currentSession": null,
     "expectedIntradaySession": "2026-12-24"
   },
   "intraday": {
-    "indexGeneratedAt": "2026-12-25T06:22:07.260Z",
+    "indexGeneratedAt": "2026-12-26T06:21:54.751Z",
     "indexSchema": "intraday-index-1.1.0",
     "displaySession": {
       "sessionDate": "2026-12-24",
@@ -34,17 +34,17 @@
     "dataState": "LAST_SESSION",
     "dataReason": "sessionCompleteNoLateTrades",
     "dataLabel": "Letzter Handelstag · Donnerstag",
-    "entries": 1826,
+    "entries": 1828,
     "byState": {
       "LIVE": 0,
-      "LAST_SESSION": 1799,
-      "STALE": 27,
+      "LAST_SESSION": 1802,
+      "STALE": 26,
       "UNAVAILABLE": 0
     },
     "byReason": {
-      "lastCompletedSession": 1741,
-      "sessionCompleteNoLateTrades": 58,
-      "lastSessionMissing": 27
+      "lastCompletedSession": 1742,
+      "sessionCompleteNoLateTrades": 60,
+      "lastSessionMissing": 26
     },
     "staleSample": [
       "AIRI",
@@ -69,9 +69,9 @@
       "NWGL",
       "NXTT",
       "PBFS",
-      "RGCO",
       "RVSB",
-      "VCIG"
+      "VCIG",
+      "WLYB"
     ],
     "universeSessions": [
       "2026-12-23",
@@ -81,13 +81,13 @@
     "state": "OK"
   },
   "daily": {
-    "universeAsOf": "2026-12-25",
-    "generatedAt": "2026-12-25T23:32:00.065Z",
+    "universeAsOf": "2026-12-24",
+    "generatedAt": "2026-12-26T12:02:20.734Z",
     "state": "LAST_SESSION",
     "basis": "series",
     "summaryState": "LAST_SESSION",
-    "reason": "aheadOfClock",
-    "label": "Schluss Heute",
+    "reason": "lastCompletedSession",
+    "label": "Schluss Donnerstag",
     "seriesState": "LAST_SESSION",
     "summaryContradictsSeries": false,
     "expectedSession": "2026-12-24",
@@ -100,7 +100,7 @@
         "UNAVAILABLE": 0
       },
       "byReason": {
-        "aheadOfClock": 40
+        "lastCompletedSession": 40
       },
       "staleSample": [],
       "seriesIndexCount": 5745

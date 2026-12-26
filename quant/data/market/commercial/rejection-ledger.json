@@ -1,7 +1,7 @@
 {
   "schemaVersion": "rejection-ledger-1.0.0",
   "auftrag": "Owner 18.09.2026 P0: Rejection-Checkpoint klassifizieren statt loeschen",
-  "checkedAt": "2026-12-25T22:32:01.532Z",
+  "checkedAt": "2026-12-26T11:02:32.270Z",
   "applied": true,
   "staleAfterDays": 7,
   "checkpointsFound": 1,
@@ -19,18 +19,29 @@
         "unexplained_adjustment_step": 1,
         "too_few_bars": 1
       },
-      "retryDue": 2,
-      "keptBlocked": 0,
-      "oldest": "2026-12-24T22:51:25.153Z",
-      "newest": "2026-12-24T23:12:25.025Z",
-      "keptExamples": [],
-      "removed": 2
+      "retryDue": 1,
+      "keptBlocked": 1,
+      "oldest": "2026-12-25T22:51:07.461Z",
+      "newest": "2026-12-26T08:51:36.689Z",
+      "keptExamples": [
+        {
+          "securityId": "ref_FFTT",
+          "codes": [
+            "unexplained_adjustment_step"
+          ],
+          "class": "TEMPORARY_REJECT",
+          "reason": "Anbieter-, Daten- oder Qualitaetszustand, 1-mal gesehen (Frist 20 h)",
+          "at": "2026-12-25T22:51:07.461Z",
+          "confirmations": 1
+        }
+      ],
+      "removed": 1
     }
   ],
   "totals": {
     "before": 2,
-    "retryDue": 2,
-    "keptBlocked": 0,
-    "removed": 2
+    "retryDue": 1,
+    "keptBlocked": 1,
+    "removed": 1
   }
 }

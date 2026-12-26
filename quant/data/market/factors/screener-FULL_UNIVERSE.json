@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T23:30:39.693Z",
+  "generatedAt": "2026-12-26T12:01:29.517Z",
   "gate": "FULL_UNIVERSE",
   "universeSource": "SECURITY_MASTER",
   "universeFile": "quant/data/market/security-master/eligibility.json",
@@ -7,24 +7,24 @@
   "engine": "market-factors-1.0.0",
   "benchmark": {
     "id": "SPY",
-    "bars": 8536,
-    "last": "2026-12-25",
+    "bars": 8535,
+    "last": "2026-12-24",
     "returnBasis": "SPLIT_ADJUSTED_PRICE",
     "priceSource": "RECONSTRUCTED_FROM_SPLIT_FACTOR",
     "adjustmentStatus": "adjusted",
     "adjustmentClaim": null,
     "maxLagSessions": 1,
-    "newestSecurityDate": "2026-12-25",
+    "newestSecurityDate": "2026-12-24",
     "lagBehindNewestSessions": 0,
     "securitiesWithoutRelativeStrength": 0,
     "state": "CURRENT"
   },
   "run": {
     "source": "github-actions",
-    "runId": "51857698590",
-    "commit": "49b1c50fef562e8dbe6fdc1d42d22ef3a150363c",
-    "runtimeMs": 19889,
-    "msPerSymbol": 3
+    "runId": "51938171949",
+    "commit": "28a43ff49730602770788c326b97cdb5e77de836",
+    "runtimeMs": 13919,
+    "msPerSymbol": 2
   },
   "redistribution": {
     "priceLevels": "WITHHELD",
@@ -39,8 +39,8 @@
       "id": "aboveSMA20",
       "label": "Alle Aktien ueber SMA20",
       "kind": "boolean",
-      "matched": 2797,
-      "notMatched": 2889,
+      "matched": 2764,
+      "notMatched": 2922,
       "notEvaluable": 0,
       "evaluatedOf": 5686,
       "tickers": [
@@ -61,7 +61,6 @@
         "ABG",
         "ABLV",
         "ABNB",
-        "ABR",
         "ABT",
         "ABTC",
         "ABVC",
@@ -92,8 +91,9 @@
         "ADT",
         "AEAQ",
         "AEBI",
-        "AEE",
-        "AEG"
+        "AEG",
+        "AEHR",
+        "AEP"
       ],
       "tickersTruncated": true,
       "notEvaluableSample": [],
@@ -103,8 +103,8 @@
       "id": "aboveSMA50",
       "label": "Alle Aktien ueber SMA50",
       "kind": "boolean",
-      "matched": 2160,
-      "notMatched": 3526,
+      "matched": 2146,
+      "notMatched": 3540,
       "notEvaluable": 0,
       "evaluatedOf": 5686,
       "tickers": [
@@ -125,7 +125,6 @@
         "ACAA",
         "ACB",
         "ACCS",
-        "ACDC",
         "ACEL",
         "ACGC",
         "ACHC",
@@ -157,7 +156,8 @@
         "AGNCO",
         "AGNCP",
         "AGNCZ",
-        "AGX"
+        "AGX",
+        "AHCO"
       ],
       "tickersTruncated": true,
       "notEvaluableSample": [],
@@ -167,9 +167,9 @@
       "id": "aboveSMA100",
       "label": "Alle Aktien ueber SMA100",
       "kind": "boolean",
-      "matched": 1759,
-      "notMatched": 3882,
-      "notEvaluable": 45,
+      "matched": 1750,
+      "notMatched": 3890,
+      "notEvaluable": 46,
       "evaluatedOf": 5686,
       "tickers": [
         "A",
@@ -219,9 +219,9 @@
         "AGNCL",
         "AGNCN",
         "AGNCO",
-        "AGX",
         "AHCO",
-        "AHG"
+        "AHG",
+        "AHR"
       ],
       "tickersTruncated": true,
       "notEvaluableSample": [
@@ -231,10 +231,10 @@
         "AXNX",
         "BLSM",
         "BRTM",
+        "BRVE",
         "CATL",
         "CGCF",
-        "CHTRP",
-        "CNL"
+        "CHTRP"
       ],
       "notEvaluableNote": "Fuer diese Titel ist die Frage nicht entscheidbar - meist zu kurze Historie. Sie zaehlen ausdruecklich weder als Treffer noch als Nichttreffer."
     },
@@ -242,9 +242,9 @@
       "id": "aboveSMA200",
       "label": "Alle Aktien ueber SMA200",
       "kind": "boolean",
-      "matched": 1673,
+      "matched": 1669,
       "notMatched": 3752,
-      "notEvaluable": 261,
+      "notEvaluable": 265,
       "evaluatedOf": 5686,
       "tickers": [
         "A",
@@ -317,9 +317,9 @@
       "id": "aboveSMA20And50And200",
       "label": "Ueber SMA20 und SMA50 und SMA200",
       "kind": "boolean",
-      "matched": 1028,
-      "notMatched": 4397,
-      "notEvaluable": 261,
+      "matched": 1035,
+      "notMatched": 4386,
+      "notEvaluable": 265,
       "evaluatedOf": 5686,
       "tickers": [
         "A",
@@ -392,9 +392,9 @@
       "id": "aboveAllSMA",
       "label": "Ueber allen vier Durchschnitten",
       "kind": "boolean",
-      "matched": 970,
-      "notMatched": 4455,
-      "notEvaluable": 261,
+      "matched": 977,
+      "notMatched": 4444,
+      "notEvaluable": 265,
       "evaluatedOf": 5686,
       "tickers": [
         "A",
@@ -467,34 +467,63 @@
       "id": "newHigh52w",
       "label": "Neue 52-Wochen-Hochs",
       "kind": "boolean",
-      "matched": 21,
-      "notMatched": 5307,
+      "matched": 81,
+      "notMatched": 5247,
       "notEvaluable": 358,
       "evaluatedOf": 5686,
       "tickers": [
         "ADT",
+        "AHR",
+        "AMC",
         "AMT",
+        "ANET",
+        "ANF",
+        "ATEN",
+        "ATHM",
+        "AXGN",
+        "BATRA",
+        "BATRK",
+        "BIP",
         "BLUW",
+        "BNED",
+        "CON",
+        "CPA",
+        "CR",
         "CRAQ",
+        "CRCT",
+        "CSCO",
+        "CVLT",
+        "DIS",
+        "ELOG",
+        "ETS",
+        "EXPO",
         "FERA",
         "FIGX",
+        "FTNT",
+        "GCL",
+        "GKOS",
+        "GSAT",
+        "HNGE",
+        "JOYY",
         "KOYN",
+        "LATA",
         "LCCC",
         "LKSP",
         "LWAC",
+        "LYV",
         "MA",
+        "MAAS",
         "MBVI",
+        "MCGA",
+        "NET",
+        "NMP",
         "OBA",
-        "QUMS",
-        "RNGT",
-        "SOCA",
-        "TACH",
-        "TDWD",
-        "TMO",
-        "TVAI",
-        "VNME"
+        "PANW",
+        "PBA",
+        "PEB-P-F",
+        "PEB-P-H"
       ],
-      "tickersTruncated": false,
+      "tickersTruncated": true,
       "notEvaluableSample": [
         "AACI",
         "AACO",
@@ -513,8 +542,8 @@
       "id": "within5PctOf52wHigh",
       "label": "Innerhalb 5 % vom 52-Wochen-Hoch",
       "kind": "boolean",
-      "matched": 430,
-      "notMatched": 4898,
+      "matched": 429,
+      "notMatched": 4899,
       "notEvaluable": 358,
       "evaluatedOf": 5686,
       "tickers": [
@@ -588,16 +617,63 @@
       "id": "volumeBreakout",
       "label": "Volumen-Ausbruch (Tagesvolumen >= 2x 20-Tage-Mittel)",
       "kind": "boolean",
-      "matched": 3,
-      "notMatched": 5676,
+      "matched": 133,
+      "notMatched": 5546,
       "notEvaluable": 7,
       "evaluatedOf": 5686,
       "tickers": [
+        "ACB",
+        "ACON",
+        "ADVB",
+        "AEON",
+        "APLM",
+        "ARBE",
+        "AXG",
+        "AZTR",
+        "BEP",
+        "BLIN",
+        "BMHL",
+        "BQ",
+        "BRFH",
+        "BTLN",
+        "CCEL",
         "CHMI",
-        "NYNY",
-        "QETA"
+        "CKX",
+        "CLRB",
+        "CMRC",
+        "CMRE-P-C",
+        "CMRE-P-D",
+        "CUPR",
+        "CVU",
+        "CYN",
+        "DSWL",
+        "DTI",
+        "DUKR",
+        "DXST",
+        "EDTK",
+        "EFOI",
+        "EHGO",
+        "EJH",
+        "ESLA",
+        "ETS",
+        "EVAX",
+        "EVEX",
+        "FKWL",
+        "FOFO",
+        "FSHP",
+        "FTPA",
+        "GDV-P-H",
+        "GHXI",
+        "GMEX",
+        "GPRO",
+        "GPUS",
+        "GSL-P-B",
+        "HCWB",
+        "HKD",
+        "HUHU",
+        "HUMA"
       ],
-      "tickersTruncated": false,
+      "tickersTruncated": true,
       "notEvaluableSample": [
         "AXNX",
         "BIP-P-A",
@@ -615,17 +691,17 @@
       "kind": "ranked",
       "direction": "desc",
       "metric": "returns.12M",
-      "evaluated": 4726,
+      "evaluated": 4725,
       "notEvaluable": 252,
       "quarantined": [
         {
           "ticker": "AZTR",
-          "value": -0.79933,
+          "value": -0.788257,
           "reasons": [
             {
               "metric": "volatility60d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 7.057186,
+              "value": 7.058072,
               "bound": 5
             }
           ]
@@ -644,85 +720,97 @@
         },
         {
           "ticker": "CNEY",
-          "value": 3.754575,
+          "value": 3.863541,
           "reasons": [
             {
               "metric": "returns.1M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.703641,
+              "value": 6.306176,
               "bound": 5
             },
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.849446,
+              "value": 6.844073,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "CTNT",
-          "value": -0.999958,
+          "value": -0.999959,
           "reasons": [
             {
               "metric": "relativeStrength.12M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": -10.149097,
+              "value": -10.168609,
               "bound": 10
             }
           ]
         },
         {
+          "ticker": "DCX",
+          "value": -0.999856,
+          "reasons": [
+            {
+              "metric": "volatility20d",
+              "reason": "IMPLAUSIBLE_VALUE",
+              "value": 5.622151,
+              "bound": 5
+            }
+          ]
+        },
+        {
           "ticker": "DUKR",
-          "value": -0.791526,
+          "value": -0.794226,
           "reasons": [
             {
               "metric": "volatility252d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.942614,
+              "value": 6.942615,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "ESYN",
-          "value": -0.229885,
+          "value": -0.17284,
           "reasons": [
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.012512,
+              "value": 5.074215,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "EZGO",
-          "value": -0.9951,
+          "value": -0.994974,
           "reasons": [
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.371332,
+              "value": 5.367998,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "FOFO",
-          "value": -0.988838,
+          "value": -0.989052,
           "reasons": [
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.713474,
+              "value": 5.927247,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "GIBO",
-          "value": 26.433628,
+          "value": 26.555556,
           "reasons": [
             {
               "metric": "returns.6M",
@@ -733,25 +821,25 @@
             {
               "metric": "returns.12M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 26.433628,
+              "value": 26.555556,
               "bound": 10
             },
             {
               "metric": "return12M1M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 41.252212,
+              "value": 43.048889,
               "bound": 10
             }
           ]
         },
         {
           "ticker": "GOTU",
-          "value": -0.941317,
+          "value": -0.940305,
           "reasons": [
             {
               "metric": "volatility252d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.011204,
+              "value": 6.01126,
               "bound": 5
             }
           ]
@@ -763,74 +851,68 @@
             {
               "metric": "relativeStrength.12M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": -17.23155,
+              "value": -17.260379,
               "bound": 10
             }
           ]
         },
         {
           "ticker": "IMUX",
-          "value": -0.849392,
+          "value": -0.846717,
           "reasons": [
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.842852,
+              "value": 6.843591,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "INLF",
-          "value": -0.999952,
+          "value": -0.99995,
           "reasons": [
-            {
-              "metric": "relativeStrength.12M",
-              "reason": "IMPLAUSIBLE_VALUE",
-              "value": -10.007142,
-              "bound": 10
-            },
             {
               "metric": "volatility60d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.138389,
+              "value": 5.138137,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "INVZ",
-          "value": -0.99443,
+          "value": -0.994524,
           "reasons": [
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 11.685032,
+              "value": 11.722582,
               "bound": 5
             },
             {
               "metric": "volatility60d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.894156,
+              "value": 6.893576,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "IVA",
-          "value": -0.859977,
+          "value": -0.858059,
           "reasons": [
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.13024,
+              "value": 6.140411,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "JUNS",
-          "value": -0.952606,
+          "value": -0.951277,
           "reasons": [
             {
               "metric": "volatility20d",
@@ -847,25 +929,25 @@
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.236647,
+              "value": 5.231081,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "MGRT",
-          "value": 16.679787,
+          "value": 17.547991,
           "reasons": [
             {
               "metric": "returns.12M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 16.679787,
+              "value": 17.547991,
               "bound": 10
             },
             {
               "metric": "return12M1M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 13.243617,
+              "value": 14.184152,
               "bound": 10
             }
           ]
@@ -877,61 +959,61 @@
             {
               "metric": "volatility60d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.901292,
+              "value": 6.161318,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "NINE",
-          "value": 17.345437,
+          "value": 17.043478,
           "reasons": [
             {
               "metric": "returns.12M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 17.345437,
+              "value": 17.043478,
               "bound": 10
             },
             {
               "metric": "return12M1M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 17.75592,
+              "value": 16.888199,
               "bound": 10
             }
           ]
         },
         {
           "ticker": "NXXT",
-          "value": -0.994921,
+          "value": -0.994182,
           "reasons": [
             {
               "metric": "volatility60d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 7.229919,
+              "value": 7.232018,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "PARA",
-          "value": -0.999898,
+          "value": -0.999899,
           "reasons": [
             {
               "metric": "volatility60d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.254339,
+              "value": 5.251032,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "PMI",
-          "value": 1.471429,
+          "value": 1.425234,
           "reasons": [
             {
               "metric": "returns.6M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 32.290571,
+              "value": 35.395512,
               "bound": 10
             }
           ]
@@ -950,42 +1032,42 @@
         },
         {
           "ticker": "RITR",
-          "value": 0.566265,
+          "value": 0.418182,
           "reasons": [
             {
               "metric": "returns.1M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 43.776119,
+              "value": 44.191194,
               "bound": 5
             },
             {
               "metric": "returns.3M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 12.978495,
+              "value": 12.034759,
               "bound": 8
             },
             {
               "metric": "momentumAcceleration",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 39.449954,
+              "value": 40.179608,
               "bound": 10
             },
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 15.491312,
+              "value": 15.49149,
               "bound": 5
             },
             {
               "metric": "volatility60d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 10.191019,
+              "value": 10.191927,
               "bound": 5
             },
             {
               "metric": "volatility252d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.115099,
+              "value": 5.116094,
               "bound": 5
             }
           ]
@@ -1004,60 +1086,60 @@
         },
         {
           "ticker": "SMX",
-          "value": -0.999972,
+          "value": -0.999974,
           "reasons": [
             {
               "metric": "relativeStrength.12M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": -10.545607,
+              "value": -10.625569,
               "bound": 10
             }
           ]
         },
         {
           "ticker": "TROO",
-          "value": -0.822745,
+          "value": -0.813608,
           "reasons": [
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 7.018735,
+              "value": 7.037172,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "WIMI",
-          "value": -0.303249,
+          "value": -0.285185,
           "reasons": [
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.200743,
+              "value": 6.195355,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "XHG",
-          "value": -0.907407,
+          "value": -0.910714,
           "reasons": [
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.834637,
+              "value": 6.840742,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "XXII",
-          "value": -0.99999,
+          "value": -0.999991,
           "reasons": [
             {
               "metric": "relativeStrength.12M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": -11.629285,
+              "value": -11.639005,
               "bound": 10
             }
           ]
@@ -1076,24 +1158,24 @@
         },
         {
           "ticker": "ZONE",
-          "value": -0.783517,
+          "value": -0.792576,
           "reasons": [
             {
               "metric": "volatility60d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 11.98246,
+              "value": 11.982451,
               "bound": 5
             },
             {
               "metric": "volatility252d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.024926,
+              "value": 6.025034,
               "bound": 5
             }
           ]
         }
       ],
-      "quarantinedCount": 33,
+      "quarantinedCount": 34,
       "rankingHygiene": {
         "version": "ranking-hygiene-2.0.0",
         "policy": "Quarantine is applied to every full-universe row before sorting and top-K; raw factor rows remain unchanged."
@@ -1109,204 +1191,204 @@
       },
       "top": [
         {
-          "ticker": "ANL",
-          "value": 6.666667
+          "ticker": "MRNA",
+          "value": 6.768969
         },
         {
-          "ticker": "MRNA",
-          "value": 6.659847
+          "ticker": "ANL",
+          "value": 6.717105
+        },
+        {
+          "ticker": "ETS",
+          "value": 6.025948
         },
         {
           "ticker": "BNAI",
           "value": 5.985612
         },
         {
-          "ticker": "ETS",
-          "value": 5.186292
-        },
-        {
           "ticker": "SLGL",
-          "value": 4.857569
+          "value": 4.906416
         },
         {
           "ticker": "ERAS",
-          "value": 4.717201
+          "value": 4.784661
         },
         {
           "ticker": "RCEL",
-          "value": 4.559659
+          "value": 4.688953
         },
         {
           "ticker": "AGL",
-          "value": 4.280456
+          "value": 4.388064
         },
         {
           "ticker": "SIF",
-          "value": 4.221311
-        },
-        {
-          "ticker": "ANTX",
-          "value": 3.833333
-        },
-        {
-          "ticker": "ATEX",
-          "value": 3.731527
-        },
-        {
-          "ticker": "MAAS",
-          "value": 3.700193
+          "value": 4.178862
         },
         {
           "ticker": "BUUU",
-          "value": 3.469607
+          "value": 3.966887
         },
         {
-          "ticker": "ABLV",
-          "value": 3.252717
+          "ticker": "ANTX",
+          "value": 3.919643
+        },
+        {
+          "ticker": "MAAS",
+          "value": 3.746094
+        },
+        {
+          "ticker": "ATEX",
+          "value": 3.697866
         },
         {
           "ticker": "TXG",
-          "value": 3.243259
-        },
-        {
-          "ticker": "KRSA",
-          "value": 3.226708
-        },
-        {
-          "ticker": "CDNA",
-          "value": 3.188039
+          "value": 3.292121
         },
         {
           "ticker": "ETON",
-          "value": 3.077693
-        },
-        {
-          "ticker": "ORKA",
-          "value": 2.741905
+          "value": 3.186103
         },
         {
           "ticker": "KOD",
-          "value": 2.670849
+          "value": 3.156284
         },
         {
-          "ticker": "TWST",
-          "value": 2.636986
+          "ticker": "CDNA",
+          "value": 3.127373
+        },
+        {
+          "ticker": "KRSA",
+          "value": 3.078921
+        },
+        {
+          "ticker": "ABLV",
+          "value": 2.917397
+        },
+        {
+          "ticker": "ORKA",
+          "value": 2.790287
         },
         {
           "ticker": "SLS",
-          "value": 2.619718
+          "value": 2.711191
         },
         {
           "ticker": "SILC",
-          "value": 2.568824
+          "value": 2.683884
         },
         {
-          "ticker": "QXL",
-          "value": 2.567568
-        },
-        {
-          "ticker": "NNBR",
-          "value": 2.420168
-        },
-        {
-          "ticker": "QTTB",
-          "value": 2.384375
-        },
-        {
-          "ticker": "JLHL",
-          "value": 2.333333
-        },
-        {
-          "ticker": "ATER",
-          "value": 2.293542
-        },
-        {
-          "ticker": "EVC",
-          "value": 2.286645
-        },
-        {
-          "ticker": "BB",
-          "value": 2.273183
+          "ticker": "TWST",
+          "value": 2.609043
         },
         {
           "ticker": "NCEW",
-          "value": 2.253425
+          "value": 2.591682
         },
         {
-          "ticker": "SLN",
-          "value": 2.245928
+          "ticker": "NNBR",
+          "value": 2.53913
+        },
+        {
+          "ticker": "QXL",
+          "value": 2.535714
+        },
+        {
+          "ticker": "QTTB",
+          "value": 2.471154
+        },
+        {
+          "ticker": "JLHL",
+          "value": 2.407202
+        },
+        {
+          "ticker": "ATER",
+          "value": 2.318841
+        },
+        {
+          "ticker": "EVC",
+          "value": 2.308197
+        },
+        {
+          "ticker": "BB",
+          "value": 2.265
         },
         {
           "ticker": "SYRE",
-          "value": 2.19879
+          "value": 2.181463
+        },
+        {
+          "ticker": "SLN",
+          "value": 2.178628
         },
         {
           "ticker": "EDRY",
           "value": 2.124615
         },
         {
+          "ticker": "RLAY",
+          "value": 2.097473
+        },
+        {
           "ticker": "TNGX",
-          "value": 2.026437
+          "value": 2.086753
         },
         {
           "ticker": "ELVN",
-          "value": 2.0263
+          "value": 2.062916
         },
         {
           "ticker": "PLSE",
-          "value": 2.002019
-        },
-        {
-          "ticker": "RLAY",
-          "value": 1.975723
+          "value": 2.059671
         },
         {
           "ticker": "ABCL",
-          "value": 1.973118
-        },
-        {
-          "ticker": "IRD",
-          "value": 1.931373
-        },
-        {
-          "ticker": "OPTX",
-          "value": 1.915323
+          "value": 1.99729
         },
         {
           "ticker": "PAYS",
-          "value": 1.914179
+          "value": 1.986616
         },
         {
-          "ticker": "XERS",
-          "value": 1.883495
+          "ticker": "IRD",
+          "value": 1.975124
+        },
+        {
+          "ticker": "EGG",
+          "value": 1.954545
+        },
+        {
+          "ticker": "OPTX",
+          "value": 1.903614
         },
         {
           "ticker": "DELL",
-          "value": 1.87981
-        },
-        {
-          "ticker": "AMWL",
-          "value": 1.83878
+          "value": 1.89696
         },
         {
           "ticker": "QMCO",
-          "value": 1.830393
+          "value": 1.881215
         },
         {
-          "ticker": "BAND",
-          "value": 1.826029
+          "ticker": "AMWL",
+          "value": 1.857456
+        },
+        {
+          "ticker": "XERS",
+          "value": 1.855769
         },
         {
           "ticker": "CODI",
-          "value": 1.79596
+          "value": 1.841889
         },
         {
-          "ticker": "IRDM",
-          "value": 1.785057
+          "ticker": "BAND",
+          "value": 1.818543
         },
         {
-          "ticker": "LIND",
-          "value": 1.768861
+          "ticker": "PUBM",
+          "value": 1.782755
         }
       ],
       "notEvaluableSample": [
@@ -1328,17 +1410,17 @@
       "kind": "ranked",
       "direction": "desc",
       "metric": "returns.6M",
-      "evaluated": 4909,
-      "notEvaluable": 69,
+      "evaluated": 4907,
+      "notEvaluable": 70,
       "quarantined": [
         {
           "ticker": "AZTR",
-          "value": -0.644463,
+          "value": -0.623174,
           "reasons": [
             {
               "metric": "volatility60d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 7.057186,
+              "value": 7.058072,
               "bound": 5
             }
           ]
@@ -1357,42 +1439,54 @@
         },
         {
           "ticker": "CNEY",
-          "value": 4.709591,
+          "value": 5.642772,
           "reasons": [
             {
               "metric": "returns.1M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.703641,
+              "value": 6.306176,
               "bound": 5
             },
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.849446,
+              "value": 6.844073,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "CTNT",
-          "value": -0.993247,
+          "value": -0.993333,
           "reasons": [
             {
               "metric": "relativeStrength.12M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": -10.149097,
+              "value": -10.168609,
               "bound": 10
             }
           ]
         },
         {
+          "ticker": "DCX",
+          "value": -0.999222,
+          "reasons": [
+            {
+              "metric": "volatility20d",
+              "reason": "IMPLAUSIBLE_VALUE",
+              "value": 5.622151,
+              "bound": 5
+            }
+          ]
+        },
+        {
           "ticker": "DUKR",
-          "value": -0.724206,
+          "value": -0.744015,
           "reasons": [
             {
               "metric": "volatility252d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.942614,
+              "value": 6.942615,
               "bound": 5
             }
           ]
@@ -1404,31 +1498,31 @@
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.012512,
+              "value": 5.074215,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "EZGO",
-          "value": 0.105263,
+          "value": 0.113636,
           "reasons": [
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.371332,
+              "value": 5.367998,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "FOFO",
-          "value": -0.967194,
+          "value": -0.966288,
           "reasons": [
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.713474,
+              "value": 5.927247,
               "bound": 5
             }
           ]
@@ -1446,104 +1540,98 @@
             {
               "metric": "returns.12M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 26.433628,
+              "value": 26.555556,
               "bound": 10
             },
             {
               "metric": "return12M1M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 41.252212,
+              "value": 43.048889,
               "bound": 10
             }
           ]
         },
         {
           "ticker": "GOTU",
-          "value": 0.098266,
+          "value": 0.091954,
           "reasons": [
             {
               "metric": "volatility252d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.011204,
+              "value": 6.01126,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "HUBC",
-          "value": -0.99986,
+          "value": -0.999855,
           "reasons": [
             {
               "metric": "relativeStrength.12M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": -17.23155,
+              "value": -17.260379,
               "bound": 10
             }
           ]
         },
         {
           "ticker": "IMUX",
-          "value": -0.942894,
+          "value": -0.942484,
           "reasons": [
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.842852,
+              "value": 6.843591,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "INLF",
-          "value": -0.993892,
+          "value": -0.991368,
           "reasons": [
-            {
-              "metric": "relativeStrength.12M",
-              "reason": "IMPLAUSIBLE_VALUE",
-              "value": -10.007142,
-              "bound": 10
-            },
             {
               "metric": "volatility60d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.138389,
+              "value": 5.138137,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "INVZ",
-          "value": -0.991738,
+          "value": -0.990553,
           "reasons": [
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 11.685032,
+              "value": 11.722582,
               "bound": 5
             },
             {
               "metric": "volatility60d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.894156,
+              "value": 6.893576,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "IVA",
-          "value": -0.824873,
+          "value": -0.817683,
           "reasons": [
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.13024,
+              "value": 6.140411,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "JUNS",
-          "value": -0.751746,
+          "value": -0.81381,
           "reasons": [
             {
               "metric": "volatility20d",
@@ -1555,103 +1643,103 @@
         },
         {
           "ticker": "JYD",
-          "value": -0.759091,
+          "value": -0.767289,
           "reasons": [
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.236647,
+              "value": 5.231081,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "MGRT",
-          "value": 1.208799,
+          "value": 1.155233,
           "reasons": [
             {
               "metric": "returns.12M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 16.679787,
+              "value": 17.547991,
               "bound": 10
             },
             {
               "metric": "return12M1M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 13.243617,
+              "value": 14.184152,
               "bound": 10
             }
           ]
         },
         {
           "ticker": "MI",
-          "value": -0.975973,
+          "value": -0.975132,
           "reasons": [
             {
               "metric": "volatility60d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.901292,
+              "value": 6.161318,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "NINE",
-          "value": -0.55031,
+          "value": -0.548212,
           "reasons": [
             {
               "metric": "returns.12M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 17.345437,
+              "value": 17.043478,
               "bound": 10
             },
             {
               "metric": "return12M1M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 17.75592,
+              "value": 16.888199,
               "bound": 10
             }
           ]
         },
         {
           "ticker": "NXXT",
-          "value": -0.971119,
+          "value": -0.971798,
           "reasons": [
             {
               "metric": "volatility60d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 7.229919,
+              "value": 7.232018,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "PARA",
-          "value": -0.999289,
+          "value": -0.999279,
           "reasons": [
             {
               "metric": "volatility60d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.254339,
+              "value": 5.251032,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "PMI",
-          "value": 32.290571,
+          "value": 35.395512,
           "reasons": [
             {
               "metric": "returns.6M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 32.290571,
+              "value": 35.395512,
               "bound": 10
             }
           ]
         },
         {
           "ticker": "PSIG",
-          "value": -0.730511,
+          "value": -0.745379,
           "reasons": [
             {
               "metric": "volatility20d",
@@ -1663,49 +1751,49 @@
         },
         {
           "ticker": "RITR",
-          "value": 6.08962,
+          "value": 6.18894,
           "reasons": [
             {
               "metric": "returns.1M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 43.776119,
+              "value": 44.191194,
               "bound": 5
             },
             {
               "metric": "returns.3M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 12.978495,
+              "value": 12.034759,
               "bound": 8
             },
             {
               "metric": "momentumAcceleration",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 39.449954,
+              "value": 40.179608,
               "bound": 10
             },
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 15.491312,
+              "value": 15.49149,
               "bound": 5
             },
             {
               "metric": "volatility60d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 10.191019,
+              "value": 10.191927,
               "bound": 5
             },
             {
               "metric": "volatility252d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.115099,
+              "value": 5.116094,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "SHAZ",
-          "value": -0.608272,
+          "value": -0.613285,
           "reasons": [
             {
               "metric": "returns.12M",
@@ -1717,60 +1805,60 @@
         },
         {
           "ticker": "SMX",
-          "value": -0.935971,
+          "value": -0.939901,
           "reasons": [
             {
               "metric": "relativeStrength.12M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": -10.545607,
+              "value": -10.625569,
               "bound": 10
             }
           ]
         },
         {
           "ticker": "TROO",
-          "value": -0.860386,
+          "value": -0.854194,
           "reasons": [
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 7.018735,
+              "value": 7.037172,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "WIMI",
-          "value": 0.253247,
+          "value": 0.304054,
           "reasons": [
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.200743,
+              "value": 6.195355,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "XHG",
-          "value": -0.891304,
+          "value": -0.888901,
           "reasons": [
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.834637,
+              "value": 6.840742,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "XXII",
-          "value": -0.999363,
+          "value": -0.999368,
           "reasons": [
             {
               "metric": "relativeStrength.12M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": -11.629285,
+              "value": -11.639005,
               "bound": 10
             }
           ]
@@ -1789,24 +1877,24 @@
         },
         {
           "ticker": "ZONE",
-          "value": -0.92956,
+          "value": -0.924,
           "reasons": [
             {
               "metric": "volatility60d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 11.98246,
+              "value": 11.982451,
               "bound": 5
             },
             {
               "metric": "volatility252d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.024926,
+              "value": 6.025034,
               "bound": 5
             }
           ]
         }
       ],
-      "quarantinedCount": 33,
+      "quarantinedCount": 34,
       "rankingHygiene": {
         "version": "ranking-hygiene-2.0.0",
         "policy": "Quarantine is applied to every full-universe row before sorting and top-K; raw factor rows remain unchanged."
@@ -1823,203 +1911,203 @@
       "top": [
         {
           "ticker": "GCL",
-          "value": 4.034803
-        },
-        {
-          "ticker": "RCEL",
-          "value": 3.604706
-        },
-        {
-          "ticker": "REED",
-          "value": 3.257576
+          "value": 4.154394
         },
         {
           "ticker": "ETS",
-          "value": 3.102564
+          "value": 4.010676
         },
         {
-          "ticker": "IRLA",
-          "value": 2.939279
+          "ticker": "RCEL",
+          "value": 3.929471
+        },
+        {
+          "ticker": "REED",
+          "value": 3.496
+        },
+        {
+          "ticker": "SRXH",
+          "value": 3.395604
         },
         {
           "ticker": "NTSK",
-          "value": 2.812292
+          "value": 2.888241
         },
         {
-          "ticker": "BGIN",
-          "value": 2.688889
+          "ticker": "IRLA",
+          "value": 2.843667
         },
         {
           "ticker": "MRNA",
-          "value": 2.599139
+          "value": 2.729151
         },
         {
-          "ticker": "ELOG",
-          "value": 2.501805
+          "ticker": "BGIN",
+          "value": 2.560322
         },
         {
           "ticker": "SLGL",
-          "value": 2.42669
+          "value": 2.469116
         },
         {
-          "ticker": "HOWL",
-          "value": 2.145779
+          "ticker": "ELOG",
+          "value": 2.300817
         },
         {
           "ticker": "KOD",
-          "value": 2.023052
+          "value": 2.174457
         },
         {
           "ticker": "TRAX",
-          "value": 1.967666
+          "value": 2.149095
         },
         {
           "ticker": "YDES",
-          "value": 1.938017
+          "value": 2.025532
         },
         {
-          "ticker": "SWVL",
-          "value": 1.888087
-        },
-        {
-          "ticker": "GDYN",
-          "value": 1.825368
-        },
-        {
-          "ticker": "CDNA",
-          "value": 1.822063
-        },
-        {
-          "ticker": "ABLV",
-          "value": 1.81982
+          "ticker": "HOWL",
+          "value": 1.99969
         },
         {
           "ticker": "FEAM",
-          "value": 1.795775
-        },
-        {
-          "ticker": "RPD",
-          "value": 1.79156
+          "value": 1.919118
         },
         {
           "ticker": "PEPG",
-          "value": 1.741573
+          "value": 1.870588
+        },
+        {
+          "ticker": "RPD",
+          "value": 1.868594
+        },
+        {
+          "ticker": "CDNA",
+          "value": 1.867106
+        },
+        {
+          "ticker": "SWVL",
+          "value": 1.857143
+        },
+        {
+          "ticker": "ABLV",
+          "value": 1.845455
+        },
+        {
+          "ticker": "GDYN",
+          "value": 1.809872
         },
         {
           "ticker": "XERS",
-          "value": 1.686047
-        },
-        {
-          "ticker": "ULBI",
-          "value": 1.640133
-        },
-        {
-          "ticker": "TLS",
-          "value": 1.546563
+          "value": 1.703511
         },
         {
           "ticker": "AMPL",
-          "value": 1.535714
+          "value": 1.587045
         },
         {
           "ticker": "APPN",
-          "value": 1.524021
+          "value": 1.582613
+        },
+        {
+          "ticker": "ULBI",
+          "value": 1.57189
         },
         {
           "ticker": "SGHT",
-          "value": 1.503425
-        },
-        {
-          "ticker": "LIFE",
-          "value": 1.456614
+          "value": 1.56942
         },
         {
           "ticker": "LUNG",
-          "value": 1.413534
+          "value": 1.568
         },
         {
-          "ticker": "AEYE",
-          "value": 1.411348
-        },
-        {
-          "ticker": "CARL",
-          "value": 1.388489
-        },
-        {
-          "ticker": "CRCT",
-          "value": 1.387387
+          "ticker": "TLS",
+          "value": 1.552222
         },
         {
           "ticker": "XNCR",
-          "value": 1.353846
+          "value": 1.439867
         },
         {
-          "ticker": "EMBC",
-          "value": 1.287009
+          "ticker": "AEYE",
+          "value": 1.432916
         },
         {
-          "ticker": "EDHL",
-          "value": 1.25495
+          "ticker": "LIFE",
+          "value": 1.371297
         },
         {
-          "ticker": "DCBO",
-          "value": 1.230282
-        },
-        {
-          "ticker": "BRZE",
-          "value": 1.226514
-        },
-        {
-          "ticker": "ZYBT",
-          "value": 1.167004
-        },
-        {
-          "ticker": "VRDN",
-          "value": 1.166046
-        },
-        {
-          "ticker": "CYPH",
-          "value": 1.140157
-        },
-        {
-          "ticker": "RSKD",
-          "value": 1.139442
-        },
-        {
-          "ticker": "CLMB",
-          "value": 1.107723
-        },
-        {
-          "ticker": "ZS",
-          "value": 1.103343
-        },
-        {
-          "ticker": "REPL",
-          "value": 1.1
-        },
-        {
-          "ticker": "ATRC",
-          "value": 1.097213
-        },
-        {
-          "ticker": "VSTM",
-          "value": 1.096859
+          "ticker": "CRCT",
+          "value": 1.289417
         },
         {
           "ticker": "CHPT",
-          "value": 1.090164
+          "value": 1.289048
         },
         {
-          "ticker": "ANF",
-          "value": 1.085133
+          "ticker": "VRDN",
+          "value": 1.273743
         },
         {
-          "ticker": "FIGS",
-          "value": 1.080325
+          "ticker": "CARL",
+          "value": 1.258503
         },
         {
-          "ticker": "TASK",
-          "value": 1.066806
+          "ticker": "BRZE",
+          "value": 1.221218
+        },
+        {
+          "ticker": "DCBO",
+          "value": 1.211187
+        },
+        {
+          "ticker": "CYPH",
+          "value": 1.197251
+        },
+        {
+          "ticker": "ZS",
+          "value": 1.188266
+        },
+        {
+          "ticker": "SPWH",
+          "value": 1.18254
+        },
+        {
+          "ticker": "S",
+          "value": 1.172847
+        },
+        {
+          "ticker": "EMBC",
+          "value": 1.169054
+        },
+        {
+          "ticker": "EDHL",
+          "value": 1.169048
+        },
+        {
+          "ticker": "HHS",
+          "value": 1.125604
+        },
+        {
+          "ticker": "RSKD",
+          "value": 1.12253
+        },
+        {
+          "ticker": "CLMB",
+          "value": 1.119517
+        },
+        {
+          "ticker": "VSTM",
+          "value": 1.119048
+        },
+        {
+          "ticker": "ZYBT",
+          "value": 1.102607
+        },
+        {
+          "ticker": "SMXT",
+          "value": 1.093288
         }
       ],
       "notEvaluableSample": [
@@ -2041,17 +2129,17 @@
       "kind": "ranked",
       "direction": "desc",
       "metric": "return12M1M",
-      "evaluated": 4726,
+      "evaluated": 4725,
       "notEvaluable": 252,
       "quarantined": [
         {
           "ticker": "AZTR",
-          "value": -0.807302,
+          "value": -0.804845,
           "reasons": [
             {
               "metric": "volatility60d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 7.057186,
+              "value": 7.058072,
               "bound": 5
             }
           ]
@@ -2070,85 +2158,97 @@
         },
         {
           "ticker": "CNEY",
-          "value": -0.290747,
+          "value": -0.334325,
           "reasons": [
             {
               "metric": "returns.1M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.703641,
+              "value": 6.306176,
               "bound": 5
             },
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.849446,
+              "value": 6.844073,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "CTNT",
-          "value": -0.999964,
+          "value": -0.999965,
           "reasons": [
             {
               "metric": "relativeStrength.12M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": -10.149097,
+              "value": -10.168609,
               "bound": 10
             }
           ]
         },
         {
+          "ticker": "DCX",
+          "value": -0.99944,
+          "reasons": [
+            {
+              "metric": "volatility20d",
+              "reason": "IMPLAUSIBLE_VALUE",
+              "value": 5.622151,
+              "bound": 5
+            }
+          ]
+        },
+        {
           "ticker": "DUKR",
-          "value": -0.725534,
+          "value": -0.751295,
           "reasons": [
             {
               "metric": "volatility252d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.942614,
+              "value": 6.942615,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "ESYN",
-          "value": -0.422816,
+          "value": -0.351852,
           "reasons": [
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.012512,
+              "value": 5.074215,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "EZGO",
-          "value": -0.998478,
+          "value": -0.99813,
           "reasons": [
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.371332,
+              "value": 5.367998,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "FOFO",
-          "value": -0.811087,
+          "value": -0.850568,
           "reasons": [
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.713474,
+              "value": 5.927247,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "GIBO",
-          "value": 41.252212,
+          "value": 43.048889,
           "reasons": [
             {
               "metric": "returns.6M",
@@ -2159,25 +2259,25 @@
             {
               "metric": "returns.12M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 26.433628,
+              "value": 26.555556,
               "bound": 10
             },
             {
               "metric": "return12M1M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 41.252212,
+              "value": 43.048889,
               "bound": 10
             }
           ]
         },
         {
           "ticker": "GOTU",
-          "value": -0.941626,
+          "value": -0.935592,
           "reasons": [
             {
               "metric": "volatility252d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.011204,
+              "value": 6.01126,
               "bound": 5
             }
           ]
@@ -2189,74 +2289,68 @@
             {
               "metric": "relativeStrength.12M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": -17.23155,
+              "value": -17.260379,
               "bound": 10
             }
           ]
         },
         {
           "ticker": "IMUX",
-          "value": 0.485538,
+          "value": 0.430064,
           "reasons": [
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.842852,
+              "value": 6.843591,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "INLF",
-          "value": -0.999903,
+          "value": -0.999882,
           "reasons": [
-            {
-              "metric": "relativeStrength.12M",
-              "reason": "IMPLAUSIBLE_VALUE",
-              "value": -10.007142,
-              "bound": 10
-            },
             {
               "metric": "volatility60d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.138389,
+              "value": 5.138137,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "INVZ",
-          "value": -0.880351,
+          "value": -0.884202,
           "reasons": [
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 11.685032,
+              "value": 11.722582,
               "bound": 5
             },
             {
               "metric": "volatility60d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.894156,
+              "value": 6.893576,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "IVA",
-          "value": -0.220721,
+          "value": -0.194064,
           "reasons": [
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.13024,
+              "value": 6.140411,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "JUNS",
-          "value": -0.984121,
+          "value": -0.981433,
           "reasons": [
             {
               "metric": "volatility20d",
@@ -2268,103 +2362,103 @@
         },
         {
           "ticker": "JYD",
-          "value": -0.660759,
+          "value": -0.632911,
           "reasons": [
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.236647,
+              "value": 5.231081,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "MGRT",
-          "value": 13.243617,
+          "value": 14.184152,
           "reasons": [
             {
               "metric": "returns.12M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 16.679787,
+              "value": 17.547991,
               "bound": 10
             },
             {
               "metric": "return12M1M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 13.243617,
+              "value": 14.184152,
               "bound": 10
             }
           ]
         },
         {
           "ticker": "MI",
-          "value": -0.999089,
+          "value": -0.999073,
           "reasons": [
             {
               "metric": "volatility60d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.901292,
+              "value": 6.161318,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "NINE",
-          "value": 17.75592,
+          "value": 16.888199,
           "reasons": [
             {
               "metric": "returns.12M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 17.345437,
+              "value": 17.043478,
               "bound": 10
             },
             {
               "metric": "return12M1M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 17.75592,
+              "value": 16.888199,
               "bound": 10
             }
           ]
         },
         {
           "ticker": "NXXT",
-          "value": -0.993794,
+          "value": -0.994032,
           "reasons": [
             {
               "metric": "volatility60d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 7.229919,
+              "value": 7.232018,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "PARA",
-          "value": -0.99987,
+          "value": -0.999857,
           "reasons": [
             {
               "metric": "volatility60d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.254339,
+              "value": 5.251032,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "PMI",
-          "value": 1.833333,
+          "value": 2.014019,
           "reasons": [
             {
               "metric": "returns.6M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 32.290571,
+              "value": 35.395512,
               "bound": 10
             }
           ]
         },
         {
           "ticker": "PSIG",
-          "value": -0.08216,
+          "value": -0.105634,
           "reasons": [
             {
               "metric": "volatility20d",
@@ -2376,49 +2470,49 @@
         },
         {
           "ticker": "RITR",
-          "value": -0.96502,
+          "value": -0.968618,
           "reasons": [
             {
               "metric": "returns.1M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 43.776119,
+              "value": 44.191194,
               "bound": 5
             },
             {
               "metric": "returns.3M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 12.978495,
+              "value": 12.034759,
               "bound": 8
             },
             {
               "metric": "momentumAcceleration",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 39.449954,
+              "value": 40.179608,
               "bound": 10
             },
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 15.491312,
+              "value": 15.49149,
               "bound": 5
             },
             {
               "metric": "volatility60d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 10.191019,
+              "value": 10.191927,
               "bound": 5
             },
             {
               "metric": "volatility252d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.115099,
+              "value": 5.116094,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "SHAZ",
-          "value": 8.032432,
+          "value": 8.059459,
           "reasons": [
             {
               "metric": "returns.12M",
@@ -2430,67 +2524,67 @@
         },
         {
           "ticker": "SMX",
-          "value": -0.999976,
+          "value": -0.999979,
           "reasons": [
             {
               "metric": "relativeStrength.12M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": -10.545607,
+              "value": -10.625569,
               "bound": 10
             }
           ]
         },
         {
           "ticker": "TROO",
-          "value": -0.323529,
+          "value": -0.154639,
           "reasons": [
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 7.018735,
+              "value": 7.037172,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "WIMI",
-          "value": -0.84852,
+          "value": -0.843,
           "reasons": [
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.200743,
+              "value": 6.195355,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "XHG",
-          "value": 2.064815,
+          "value": 1.982143,
           "reasons": [
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.834637,
+              "value": 6.840742,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "XXII",
-          "value": -0.999982,
+          "value": -0.999983,
           "reasons": [
             {
               "metric": "relativeStrength.12M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": -11.629285,
+              "value": -11.639005,
               "bound": 10
             }
           ]
         },
         {
           "ticker": "YSXT",
-          "value": 0.073689,
+          "value": 0.04918,
           "reasons": [
             {
               "metric": "volatility20d",
@@ -2502,24 +2596,24 @@
         },
         {
           "ticker": "ZONE",
-          "value": -0.762628,
+          "value": -0.782266,
           "reasons": [
             {
               "metric": "volatility60d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 11.98246,
+              "value": 11.982451,
               "bound": 5
             },
             {
               "metric": "volatility252d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.024926,
+              "value": 6.025034,
               "bound": 5
             }
           ]
         }
       ],
-      "quarantinedCount": 33,
+      "quarantinedCount": 34,
       "rankingHygiene": {
         "version": "ranking-hygiene-2.0.0",
         "policy": "Quarantine is applied to every full-universe row before sorting and top-K; raw factor rows remain unchanged."
@@ -2535,204 +2629,204 @@
       },
       "top": [
         {
-          "ticker": "BVC",
-          "value": 6.925
+          "ticker": "MRNA",
+          "value": 6.041809
         },
         {
-          "ticker": "MRNA",
-          "value": 5.743206
+          "ticker": "BVC",
+          "value": 6
         },
         {
           "ticker": "ANL",
-          "value": 5.189542
-        },
-        {
-          "ticker": "BNAI",
-          "value": 4.863309
-        },
-        {
-          "ticker": "AGL",
-          "value": 3.99572
-        },
-        {
-          "ticker": "ANTX",
-          "value": 3.666667
-        },
-        {
-          "ticker": "ERAS",
-          "value": 3.612245
-        },
-        {
-          "ticker": "RCEL",
-          "value": 3.5
-        },
-        {
-          "ticker": "SLS",
-          "value": 3.496479
+          "value": 5.065789
         },
         {
           "ticker": "BUUU",
-          "value": 3.278903
+          "value": 4.245033
         },
         {
-          "ticker": "KRSA",
-          "value": 3.263975
+          "ticker": "AGL",
+          "value": 3.983988
         },
         {
-          "ticker": "CDNA",
-          "value": 2.844906
+          "ticker": "RCEL",
+          "value": 3.869186
         },
         {
-          "ticker": "ETON",
-          "value": 2.839317
+          "ticker": "BNAI",
+          "value": 3.784173
+        },
+        {
+          "ticker": "SLS",
+          "value": 3.783394
+        },
+        {
+          "ticker": "ERAS",
+          "value": 3.669617
+        },
+        {
+          "ticker": "ANTX",
+          "value": 3.633929
         },
         {
           "ticker": "KOD",
-          "value": 2.55148
+          "value": 3.177778
         },
         {
-          "ticker": "ABLV",
-          "value": 2.478261
+          "ticker": "ETON",
+          "value": 3.076737
         },
         {
-          "ticker": "ATEX",
-          "value": 2.388715
+          "ticker": "KRSA",
+          "value": 2.984016
         },
         {
-          "ticker": "TXG",
-          "value": 2.336129
-        },
-        {
-          "ticker": "ORKA",
-          "value": 2.300436
-        },
-        {
-          "ticker": "SLN",
-          "value": 2.257329
-        },
-        {
-          "ticker": "PLSE",
-          "value": 2.220727
-        },
-        {
-          "ticker": "TWST",
-          "value": 2.218285
-        },
-        {
-          "ticker": "NCEW",
-          "value": 2.202055
-        },
-        {
-          "ticker": "SYRE",
-          "value": 2.097126
-        },
-        {
-          "ticker": "ETS",
-          "value": 2.075571
-        },
-        {
-          "ticker": "ELVN",
-          "value": 2.03168
-        },
-        {
-          "ticker": "QTTB",
-          "value": 1.94375
-        },
-        {
-          "ticker": "TNGX",
-          "value": 1.873563
-        },
-        {
-          "ticker": "OPTX",
-          "value": 1.870968
-        },
-        {
-          "ticker": "EVC",
-          "value": 1.856678
-        },
-        {
-          "ticker": "CBRL",
-          "value": 1.853086
-        },
-        {
-          "ticker": "ABCL",
-          "value": 1.846774
-        },
-        {
-          "ticker": "EDRY",
-          "value": 1.8
-        },
-        {
-          "ticker": "NVCT",
-          "value": 1.785992
+          "ticker": "CDNA",
+          "value": 2.887612
         },
         {
           "ticker": "SRXH",
-          "value": 1.764479
+          "value": 2.504775
         },
         {
-          "ticker": "VNCE",
-          "value": 1.750588
+          "ticker": "TXG",
+          "value": 2.470909
         },
         {
-          "ticker": "TTRX",
-          "value": 1.734007
+          "ticker": "ABLV",
+          "value": 2.454318
         },
         {
-          "ticker": "CODI",
-          "value": 1.727273
+          "ticker": "ETS",
+          "value": 2.393214
         },
         {
-          "ticker": "OABI",
-          "value": 1.642857
+          "ticker": "ATEX",
+          "value": 2.339707
         },
         {
-          "ticker": "ULBI",
-          "value": 1.639594
+          "ticker": "ORKA",
+          "value": 2.29959
+        },
+        {
+          "ticker": "PLSE",
+          "value": 2.288752
+        },
+        {
+          "ticker": "TWST",
+          "value": 2.217494
+        },
+        {
+          "ticker": "NCEW",
+          "value": 2.195652
+        },
+        {
+          "ticker": "SLN",
+          "value": 2.189793
+        },
+        {
+          "ticker": "SYRE",
+          "value": 2.103521
+        },
+        {
+          "ticker": "ELVN",
+          "value": 2.101028
+        },
+        {
+          "ticker": "QTTB",
+          "value": 2.016026
+        },
+        {
+          "ticker": "ABCL",
+          "value": 1.96748
+        },
+        {
+          "ticker": "EVC",
+          "value": 1.947541
+        },
+        {
+          "ticker": "CBRL",
+          "value": 1.92
+        },
+        {
+          "ticker": "TNGX",
+          "value": 1.895662
         },
         {
           "ticker": "IBRX",
-          "value": 1.63785
+          "value": 1.857143
+        },
+        {
+          "ticker": "RYDE",
+          "value": 1.844639
+        },
+        {
+          "ticker": "NVCT",
+          "value": 1.779948
+        },
+        {
+          "ticker": "VNCE",
+          "value": 1.760181
+        },
+        {
+          "ticker": "CODI",
+          "value": 1.706366
+        },
+        {
+          "ticker": "ULBI",
+          "value": 1.663248
+        },
+        {
+          "ticker": "OABI",
+          "value": 1.659794
+        },
+        {
+          "ticker": "NCPL",
+          "value": 1.633495
+        },
+        {
+          "ticker": "TTRX",
+          "value": 1.623333
+        },
+        {
+          "ticker": "EDRY",
+          "value": 1.617692
+        },
+        {
+          "ticker": "ABSI",
+          "value": 1.605114
         },
         {
           "ticker": "KELYB",
           "value": 1.602071
         },
         {
-          "ticker": "ABSI",
-          "value": 1.52809
-        },
-        {
-          "ticker": "ECO",
-          "value": 1.496634
-        },
-        {
           "ticker": "IOVA",
-          "value": 1.484321
-        },
-        {
-          "ticker": "XNCR",
-          "value": 1.483495
-        },
-        {
-          "ticker": "ACHC",
-          "value": 1.473427
-        },
-        {
-          "ticker": "AMLX",
-          "value": 1.469976
-        },
-        {
-          "ticker": "IRDM",
-          "value": 1.468966
+          "value": 1.599291
         },
         {
           "ticker": "TBI",
-          "value": 1.458874
+          "value": 1.58952
         },
         {
-          "ticker": "RNG",
-          "value": 1.430964
+          "ticker": "ACHC",
+          "value": 1.539007
+        },
+        {
+          "ticker": "BAND",
+          "value": 1.472848
+        },
+        {
+          "ticker": "OPTX",
+          "value": 1.471888
+        },
+        {
+          "ticker": "XNCR",
+          "value": 1.468003
+        },
+        {
+          "ticker": "JRSH",
+          "value": 1.466216
         }
       ],
       "notEvaluableSample": [
@@ -2754,17 +2848,17 @@
       "kind": "ranked",
       "direction": "desc",
       "metric": "relativeStrength.12M",
-      "evaluated": 4726,
+      "evaluated": 4725,
       "notEvaluable": 252,
       "quarantined": [
         {
           "ticker": "AZTR",
-          "value": -1.675811,
+          "value": -1.625613,
           "reasons": [
             {
               "metric": "volatility60d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 7.057186,
+              "value": 7.058072,
               "bound": 5
             }
           ]
@@ -2783,85 +2877,97 @@
         },
         {
           "ticker": "CNEY",
-          "value": 1.489389,
+          "value": 1.508537,
           "reasons": [
             {
               "metric": "returns.1M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.703641,
+              "value": 6.306176,
               "bound": 5
             },
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.849446,
+              "value": 6.844073,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "CTNT",
-          "value": -10.149097,
+          "value": -10.168609,
           "reasons": [
             {
               "metric": "relativeStrength.12M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": -10.149097,
+              "value": -10.168609,
               "bound": 10
             }
           ]
         },
         {
+          "ticker": "DCX",
+          "value": -8.921445,
+          "reasons": [
+            {
+              "metric": "volatility20d",
+              "reason": "IMPLAUSIBLE_VALUE",
+              "value": 5.622151,
+              "bound": 5
+            }
+          ]
+        },
+        {
           "ticker": "DUKR",
-          "value": -1.63766,
+          "value": -1.654209,
           "reasons": [
             {
               "metric": "volatility252d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.942614,
+              "value": 6.942615,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "ESYN",
-          "value": -0.330934,
+          "value": -0.262987,
           "reasons": [
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.012512,
+              "value": 5.074215,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "EZGO",
-          "value": -5.388239,
+          "value": -5.366433,
           "reasons": [
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.371332,
+              "value": 5.367998,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "FOFO",
-          "value": -4.564948,
+          "value": -4.587793,
           "reasons": [
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.713474,
+              "value": 5.927247,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "GIBO",
-          "value": 3.242051,
+          "value": 3.242974,
           "reasons": [
             {
               "metric": "returns.6M",
@@ -2872,104 +2978,98 @@
             {
               "metric": "returns.12M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 26.433628,
+              "value": 26.555556,
               "bound": 10
             },
             {
               "metric": "return12M1M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 41.252212,
+              "value": 43.048889,
               "bound": 10
             }
           ]
         },
         {
           "ticker": "GOTU",
-          "value": -2.905319,
+          "value": -2.891735,
           "reasons": [
             {
               "metric": "volatility252d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.011204,
+              "value": 6.01126,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "HUBC",
-          "value": -17.23155,
+          "value": -17.260379,
           "reasons": [
             {
               "metric": "relativeStrength.12M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": -17.23155,
+              "value": -17.260379,
               "bound": 10
             }
           ]
         },
         {
           "ticker": "IMUX",
-          "value": -1.962797,
+          "value": -1.948697,
           "reasons": [
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.842852,
+              "value": 6.843591,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "INLF",
-          "value": -10.007142,
+          "value": -9.982049,
           "reasons": [
-            {
-              "metric": "relativeStrength.12M",
-              "reason": "IMPLAUSIBLE_VALUE",
-              "value": -10.007142,
-              "bound": 10
-            },
             {
               "metric": "volatility60d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.138389,
+              "value": 5.138137,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "INVZ",
-          "value": -5.2601,
+          "value": -5.28069,
           "reasons": [
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 11.685032,
+              "value": 11.722582,
               "bound": 5
             },
             {
               "metric": "volatility60d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.894156,
+              "value": 6.893576,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "IVA",
-          "value": -2.035671,
+          "value": -2.025577,
           "reasons": [
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.13024,
+              "value": 6.140411,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "JUNS",
-          "value": -3.11898,
+          "value": -3.09484,
           "reasons": [
             {
               "metric": "volatility20d",
@@ -2981,103 +3081,103 @@
         },
         {
           "ticker": "JYD",
-          "value": -2.994603,
+          "value": -2.998115,
           "reasons": [
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.236647,
+              "value": 5.231081,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "MGRT",
-          "value": 2.802703,
+          "value": 2.847131,
           "reasons": [
             {
               "metric": "returns.12M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 16.679787,
+              "value": 17.547991,
               "bound": 10
             },
             {
               "metric": "return12M1M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 13.243617,
+              "value": 14.184152,
               "bound": 10
             }
           ]
         },
         {
           "ticker": "MI",
-          "value": -7.173286,
+          "value": -7.176772,
           "reasons": [
             {
               "metric": "volatility60d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.901292,
+              "value": 6.161318,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "NINE",
-          "value": 2.839662,
+          "value": 2.819554,
           "reasons": [
             {
               "metric": "returns.12M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 17.345437,
+              "value": 17.043478,
               "bound": 10
             },
             {
               "metric": "return12M1M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 17.75592,
+              "value": 16.888199,
               "bound": 10
             }
           ]
         },
         {
           "ticker": "NXXT",
-          "value": -5.352288,
+          "value": -5.219998,
           "reasons": [
             {
               "metric": "volatility60d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 7.229919,
+              "value": 7.232018,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "PARA",
-          "value": -9.261191,
+          "value": -9.274181,
           "reasons": [
             {
               "metric": "volatility60d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.254339,
+              "value": 5.251032,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "PMI",
-          "value": 0.835078,
+          "value": 0.812698,
           "reasons": [
             {
               "metric": "returns.6M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 32.290571,
+              "value": 35.395512,
               "bound": 10
             }
           ]
         },
         {
           "ticker": "PSIG",
-          "value": -2.515405,
+          "value": -2.518916,
           "reasons": [
             {
               "metric": "volatility20d",
@@ -3089,49 +3189,49 @@
         },
         {
           "ticker": "RITR",
-          "value": 0.378975,
+          "value": 0.276145,
           "reasons": [
             {
               "metric": "returns.1M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 43.776119,
+              "value": 44.191194,
               "bound": 5
             },
             {
               "metric": "returns.3M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 12.978495,
+              "value": 12.034759,
               "bound": 8
             },
             {
               "metric": "momentumAcceleration",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 39.449954,
+              "value": 40.179608,
               "bound": 10
             },
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 15.491312,
+              "value": 15.49149,
               "bound": 5
             },
             {
               "metric": "volatility60d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 10.191019,
+              "value": 10.191927,
               "bound": 5
             },
             {
               "metric": "volatility252d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.115099,
+              "value": 5.116094,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "SHAZ",
-          "value": 2.772358,
+          "value": 2.768847,
           "reasons": [
             {
               "metric": "returns.12M",
@@ -3143,67 +3243,67 @@
         },
         {
           "ticker": "SMX",
-          "value": -10.545607,
+          "value": -10.625569,
           "reasons": [
             {
               "metric": "relativeStrength.12M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": -10.545607,
+              "value": -10.625569,
               "bound": 10
             }
           ]
         },
         {
           "ticker": "TROO",
-          "value": -1.799885,
+          "value": -1.753135,
           "reasons": [
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 7.018735,
+              "value": 7.037172,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "WIMI",
-          "value": -0.431046,
+          "value": -0.408962,
           "reasons": [
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.200743,
+              "value": 6.195355,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "XHG",
-          "value": -2.449265,
+          "value": -2.489144,
           "reasons": [
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.834637,
+              "value": 6.840742,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "XXII",
-          "value": -11.629285,
+          "value": -11.639005,
           "reasons": [
             {
               "metric": "relativeStrength.12M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": -11.629285,
+              "value": -11.639005,
               "bound": 10
             }
           ]
         },
         {
           "ticker": "YSXT",
-          "value": -0.669943,
+          "value": -0.673455,
           "reasons": [
             {
               "metric": "volatility20d",
@@ -3215,24 +3315,24 @@
         },
         {
           "ticker": "ZONE",
-          "value": -1.599962,
+          "value": -1.646223,
           "reasons": [
             {
               "metric": "volatility60d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 11.98246,
+              "value": 11.982451,
               "bound": 5
             },
             {
               "metric": "volatility252d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.024926,
+              "value": 6.025034,
               "bound": 5
             }
           ]
         }
       ],
-      "quarantinedCount": 33,
+      "quarantinedCount": 34,
       "rankingHygiene": {
         "version": "ranking-hygiene-2.0.0",
         "policy": "Quarantine is applied to every full-universe row before sorting and top-K; raw factor rows remain unchanged."
@@ -3248,204 +3348,204 @@
       },
       "top": [
         {
-          "ticker": "ANL",
-          "value": 1.967163
-        },
-        {
           "ticker": "MRNA",
-          "value": 1.966273
+          "value": 1.976907
         },
         {
-          "ticker": "BNAI",
-          "value": 1.874134
+          "ticker": "ANL",
+          "value": 1.970209
         },
         {
           "ticker": "ETS",
-          "value": 1.752617
+          "value": 1.87638
+        },
+        {
+          "ticker": "BNAI",
+          "value": 1.870622
         },
         {
           "ticker": "SLGL",
-          "value": 1.698016
+          "value": 1.702809
         },
         {
           "ticker": "ERAS",
-          "value": 1.673761
+          "value": 1.681979
         },
         {
           "ticker": "RCEL",
-          "value": 1.645818
+          "value": 1.665296
         },
         {
           "ticker": "AGL",
-          "value": 1.594294
+          "value": 1.610956
         },
         {
           "ticker": "SIF",
-          "value": 1.58303
-        },
-        {
-          "ticker": "ANTX",
-          "value": 1.505818
-        },
-        {
-          "ticker": "ATEX",
-          "value": 1.484529
-        },
-        {
-          "ticker": "MAAS",
-          "value": 1.477885
+          "value": 1.571355
         },
         {
           "ticker": "BUUU",
-          "value": 1.427582
+          "value": 1.529563
         },
         {
-          "ticker": "ABLV",
-          "value": 1.377839
+          "ticker": "ANTX",
+          "value": 1.520006
+        },
+        {
+          "ticker": "MAAS",
+          "value": 1.484092
+        },
+        {
+          "ticker": "ATEX",
+          "value": 1.473878
         },
         {
           "ticker": "TXG",
-          "value": 1.375613
-        },
-        {
-          "ticker": "KRSA",
-          "value": 1.371705
-        },
-        {
-          "ticker": "CDNA",
-          "value": 1.362514
+          "value": 1.383551
         },
         {
           "ticker": "ETON",
-          "value": 1.335813
-        },
-        {
-          "ticker": "ORKA",
-          "value": 1.249876
+          "value": 1.35854
         },
         {
           "ticker": "KOD",
-          "value": 1.230704
+          "value": 1.351391
         },
         {
-          "ticker": "TWST",
-          "value": 1.221437
+          "ticker": "CDNA",
+          "value": 1.344411
+        },
+        {
+          "ticker": "KRSA",
+          "value": 1.332602
+        },
+        {
+          "ticker": "ABLV",
+          "value": 1.292197
+        },
+        {
+          "ticker": "ORKA",
+          "value": 1.259211
         },
         {
           "ticker": "SLS",
-          "value": 1.216677
+          "value": 1.238123
         },
         {
           "ticker": "SILC",
-          "value": 1.202517
+          "value": 1.230737
         },
         {
-          "ticker": "QXL",
-          "value": 1.202165
-        },
-        {
-          "ticker": "NNBR",
-          "value": 1.159971
-        },
-        {
-          "ticker": "QTTB",
-          "value": 1.14945
-        },
-        {
-          "ticker": "JLHL",
-          "value": 1.134254
-        },
-        {
-          "ticker": "ATER",
-          "value": 1.122245
-        },
-        {
-          "ticker": "EVC",
-          "value": 1.120148
-        },
-        {
-          "ticker": "BB",
-          "value": 1.116044
+          "ticker": "TWST",
+          "value": 1.210212
         },
         {
           "ticker": "NCEW",
-          "value": 1.109989
+          "value": 1.20539
         },
         {
-          "ticker": "SLN",
-          "value": 1.107683
+          "ticker": "NNBR",
+          "value": 1.190651
+        },
+        {
+          "ticker": "QXL",
+          "value": 1.189685
+        },
+        {
+          "ticker": "QTTB",
+          "value": 1.171257
+        },
+        {
+          "ticker": "JLHL",
+          "value": 1.152661
+        },
+        {
+          "ticker": "ATER",
+          "value": 1.126385
+        },
+        {
+          "ticker": "EVC",
+          "value": 1.123173
+        },
+        {
+          "ticker": "BB",
+          "value": 1.11003
         },
         {
           "ticker": "SYRE",
-          "value": 1.093054
+          "value": 1.084111
+        },
+        {
+          "ticker": "SLN",
+          "value": 1.08322
         },
         {
           "ticker": "EDRY",
-          "value": 1.069592
-        },
-        {
-          "ticker": "TNGX",
-          "value": 1.037667
-        },
-        {
-          "ticker": "ELVN",
-          "value": 1.037622
-        },
-        {
-          "ticker": "PLSE",
-          "value": 1.029566
+          "value": 1.066081
         },
         {
           "ticker": "RLAY",
-          "value": 1.020768
+          "value": 1.057356
+        },
+        {
+          "ticker": "TNGX",
+          "value": 1.053889
+        },
+        {
+          "ticker": "ELVN",
+          "value": 1.046137
+        },
+        {
+          "ticker": "PLSE",
+          "value": 1.045077
         },
         {
           "ticker": "ABCL",
-          "value": 1.019893
-        },
-        {
-          "ticker": "IRD",
-          "value": 1.005752
-        },
-        {
-          "ticker": "OPTX",
-          "value": 1.000262
+          "value": 1.024478
         },
         {
           "ticker": "PAYS",
-          "value": 0.999869
+          "value": 1.020911
         },
         {
-          "ticker": "XERS",
-          "value": 0.989284
+          "ticker": "IRD",
+          "value": 1.017056
+        },
+        {
+          "ticker": "EGG",
+          "value": 1.010115
+        },
+        {
+          "ticker": "OPTX",
+          "value": 0.992726
         },
         {
           "ticker": "DELL",
-          "value": 0.988006
-        },
-        {
-          "ticker": "AMWL",
-          "value": 0.973656
+          "value": 0.990432
         },
         {
           "ticker": "QMCO",
-          "value": 0.970697
+          "value": 0.984982
         },
         {
-          "ticker": "BAND",
-          "value": 0.969154
+          "ticker": "AMWL",
+          "value": 0.976702
+        },
+        {
+          "ticker": "XERS",
+          "value": 0.976111
         },
         {
           "ticker": "CODI",
-          "value": 0.958457
+          "value": 0.971239
         },
         {
-          "ticker": "IRDM",
-          "value": 0.95455
+          "ticker": "BAND",
+          "value": 0.96299
         },
         {
-          "ticker": "LIND",
-          "value": 0.948717
+          "ticker": "PUBM",
+          "value": 0.950211
         }
       ],
       "notEvaluableSample": [
@@ -3467,17 +3567,17 @@
       "kind": "ranked",
       "direction": "desc",
       "metric": "momentumAcceleration",
-      "evaluated": 4977,
+      "evaluated": 4976,
       "notEvaluable": 1,
       "quarantined": [
         {
           "ticker": "AZTR",
-          "value": 0.250947,
+          "value": 0.293323,
           "reasons": [
             {
               "metric": "volatility60d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 7.057186,
+              "value": 7.058072,
               "bound": 5
             }
           ]
@@ -3496,85 +3596,97 @@
         },
         {
           "ticker": "CNEY",
-          "value": 4.423978,
+          "value": 4.985929,
           "reasons": [
             {
               "metric": "returns.1M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.703641,
+              "value": 6.306176,
               "bound": 5
             },
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.849446,
+              "value": 6.844073,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "CTNT",
-          "value": 0.344445,
+          "value": 0.396212,
           "reasons": [
             {
               "metric": "relativeStrength.12M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": -10.149097,
+              "value": -10.168609,
               "bound": 10
             }
           ]
         },
         {
+          "ticker": "DCX",
+          "value": -0.415595,
+          "reasons": [
+            {
+              "metric": "volatility20d",
+              "reason": "IMPLAUSIBLE_VALUE",
+              "value": 5.622151,
+              "bound": 5
+            }
+          ]
+        },
+        {
           "ticker": "DUKR",
-          "value": 0.006935,
+          "value": 0.073128,
           "reasons": [
             {
               "metric": "volatility252d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.942614,
+              "value": 6.942615,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "ESYN",
-          "value": 0.493796,
+          "value": 0.435044,
           "reasons": [
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.012512,
+              "value": 5.074215,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "EZGO",
-          "value": 2.019529,
+          "value": 1.483077,
           "reasons": [
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.371332,
+              "value": 5.367998,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "FOFO",
-          "value": -0.625364,
+          "value": -0.610127,
           "reasons": [
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.713474,
+              "value": 5.927247,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "GIBO",
-          "value": -0.653673,
+          "value": -0.667361,
           "reasons": [
             {
               "metric": "returns.6M",
@@ -3585,104 +3697,98 @@
             {
               "metric": "returns.12M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 26.433628,
+              "value": 26.555556,
               "bound": 10
             },
             {
               "metric": "return12M1M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 41.252212,
+              "value": 43.048889,
               "bound": 10
             }
           ]
         },
         {
           "ticker": "GOTU",
-          "value": 0.080121,
+          "value": 0.00271,
           "reasons": [
             {
               "metric": "volatility252d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.011204,
+              "value": 6.01126,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "HUBC",
-          "value": -0.569724,
+          "value": -0.566092,
           "reasons": [
             {
               "metric": "relativeStrength.12M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": -17.23155,
+              "value": -17.260379,
               "bound": 10
             }
           ]
         },
         {
           "ticker": "IMUX",
-          "value": -0.596129,
+          "value": -0.59087,
           "reasons": [
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.842852,
+              "value": 6.843591,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "INLF",
-          "value": -0.175956,
+          "value": -0.251795,
           "reasons": [
-            {
-              "metric": "relativeStrength.12M",
-              "reason": "IMPLAUSIBLE_VALUE",
-              "value": -10.007142,
-              "bound": 10
-            },
             {
               "metric": "volatility60d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.138389,
+              "value": 5.138137,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "INVZ",
-          "value": -0.624877,
+          "value": -0.624057,
           "reasons": [
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 11.685032,
+              "value": 11.722582,
               "bound": 5
             },
             {
               "metric": "volatility60d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.894156,
+              "value": 6.893576,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "IVA",
-          "value": -0.545691,
+          "value": -0.552041,
           "reasons": [
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.13024,
+              "value": 6.140411,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "JUNS",
-          "value": 1.79881,
+          "value": 1.469355,
           "reasons": [
             {
               "metric": "volatility20d",
@@ -3694,103 +3800,103 @@
         },
         {
           "ticker": "JYD",
-          "value": -0.584435,
+          "value": -0.593312,
           "reasons": [
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.236647,
+              "value": 5.231081,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "MGRT",
-          "value": 0.105113,
+          "value": 0.099716,
           "reasons": [
             {
               "metric": "returns.12M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 16.679787,
+              "value": 17.547991,
               "bound": 10
             },
             {
               "metric": "return12M1M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 13.243617,
+              "value": 14.184152,
               "bound": 10
             }
           ]
         },
         {
           "ticker": "MI",
-          "value": 0.198902,
+          "value": 0.182051,
           "reasons": [
             {
               "metric": "volatility60d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.901292,
+              "value": 6.161318,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "NINE",
-          "value": 0.078954,
+          "value": 0.116821,
           "reasons": [
             {
               "metric": "returns.12M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 17.345437,
+              "value": 17.043478,
               "bound": 10
             },
             {
               "metric": "return12M1M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 17.75592,
+              "value": 16.888199,
               "bound": 10
             }
           ]
         },
         {
           "ticker": "NXXT",
-          "value": 0.115446,
+          "value": 0.270543,
           "reasons": [
             {
               "metric": "volatility60d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 7.229919,
+              "value": 7.232018,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "PARA",
-          "value": 0.116203,
+          "value": 0.036261,
           "reasons": [
             {
               "metric": "volatility60d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.254339,
+              "value": 5.251032,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "PMI",
-          "value": -0.169669,
+          "value": -0.236475,
           "reasons": [
             {
               "metric": "returns.6M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 32.290571,
+              "value": 35.395512,
               "bound": 10
             }
           ]
         },
         {
           "ticker": "PSIG",
-          "value": -0.599112,
+          "value": -0.596693,
           "reasons": [
             {
               "metric": "volatility20d",
@@ -3802,49 +3908,49 @@
         },
         {
           "ticker": "RITR",
-          "value": 39.449954,
+          "value": 40.179608,
           "reasons": [
             {
               "metric": "returns.1M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 43.776119,
+              "value": 44.191194,
               "bound": 5
             },
             {
               "metric": "returns.3M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 12.978495,
+              "value": 12.034759,
               "bound": 8
             },
             {
               "metric": "momentumAcceleration",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 39.449954,
+              "value": 40.179608,
               "bound": 10
             },
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 15.491312,
+              "value": 15.49149,
               "bound": 5
             },
             {
               "metric": "volatility60d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 10.191019,
+              "value": 10.191927,
               "bound": 5
             },
             {
               "metric": "volatility252d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.115099,
+              "value": 5.116094,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "SHAZ",
-          "value": 1.032297,
+          "value": 1.033103,
           "reasons": [
             {
               "metric": "returns.12M",
@@ -3856,67 +3962,67 @@
         },
         {
           "ticker": "SMX",
-          "value": 0.475208,
+          "value": 0.5232,
           "reasons": [
             {
               "metric": "relativeStrength.12M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": -10.545607,
+              "value": -10.625569,
               "bound": 10
             }
           ]
         },
         {
           "ticker": "TROO",
-          "value": -0.47554,
+          "value": -0.514277,
           "reasons": [
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 7.018735,
+              "value": 7.037172,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "WIMI",
-          "value": 3.055161,
+          "value": 3.071948,
           "reasons": [
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.200743,
+              "value": 6.195355,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "XHG",
-          "value": -0.65114,
+          "value": -0.650911,
           "reasons": [
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.834637,
+              "value": 6.840742,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "XXII",
-          "value": -0.126181,
+          "value": -0.122247,
           "reasons": [
             {
               "metric": "relativeStrength.12M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": -11.629285,
+              "value": -11.639005,
               "bound": 10
             }
           ]
         },
         {
           "ticker": "YSXT",
-          "value": -0.327277,
+          "value": -0.315339,
           "reasons": [
             {
               "metric": "volatility20d",
@@ -3928,24 +4034,24 @@
         },
         {
           "ticker": "ZONE",
-          "value": 0.095609,
+          "value": 0.139713,
           "reasons": [
             {
               "metric": "volatility60d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 11.98246,
+              "value": 11.982451,
               "bound": 5
             },
             {
               "metric": "volatility252d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.024926,
+              "value": 6.025034,
               "bound": 5
             }
           ]
         }
       ],
-      "quarantinedCount": 33,
+      "quarantinedCount": 34,
       "rankingHygiene": {
         "version": "ranking-hygiene-2.0.0",
         "policy": "Quarantine is applied to every full-universe row before sorting and top-K; raw factor rows remain unchanged."
@@ -3962,203 +4068,203 @@
       "top": [
         {
           "ticker": "CSAI",
-          "value": 4.451497
-        },
-        {
-          "ticker": "ARAY",
-          "value": 2.82991
-        },
-        {
-          "ticker": "SLGL",
-          "value": 2.55944
+          "value": 4.229298
         },
         {
           "ticker": "XHLD",
-          "value": 2.339756
+          "value": 3.0618
         },
         {
-          "ticker": "DOGZ",
-          "value": 2.278657
+          "ticker": "ARAY",
+          "value": 2.952295
         },
         {
-          "ticker": "HCWB",
-          "value": 2.224811
-        },
-        {
-          "ticker": "LBGJ",
-          "value": 2.140315
-        },
-        {
-          "ticker": "SKIL",
-          "value": 1.874656
+          "ticker": "SLGL",
+          "value": 2.615144
         },
         {
           "ticker": "DFSC",
-          "value": 1.774427
+          "value": 2.392895
+        },
+        {
+          "ticker": "DOGZ",
+          "value": 2.25589
+        },
+        {
+          "ticker": "HCWB",
+          "value": 2.040405
+        },
+        {
+          "ticker": "LBGJ",
+          "value": 1.990856
         },
         {
           "ticker": "EHGO",
-          "value": 1.640261
+          "value": 1.739956
         },
         {
-          "ticker": "AREC",
-          "value": 1.41806
+          "ticker": "RAYA",
+          "value": 1.622212
         },
         {
-          "ticker": "PPCB",
-          "value": 1.322963
-        },
-        {
-          "ticker": "MAAS",
-          "value": 1.292794
-        },
-        {
-          "ticker": "AUID",
-          "value": 1.270927
-        },
-        {
-          "ticker": "FEBO",
-          "value": 1.25997
-        },
-        {
-          "ticker": "MGRX",
-          "value": 1.249063
-        },
-        {
-          "ticker": "RPGL",
-          "value": 1.236914
-        },
-        {
-          "ticker": "LAES",
-          "value": 1.193911
-        },
-        {
-          "ticker": "ALPS",
-          "value": 1.146486
-        },
-        {
-          "ticker": "XTND",
-          "value": 1.145619
+          "ticker": "SKIL",
+          "value": 1.616908
         },
         {
           "ticker": "JLHL",
-          "value": 1.125614
-        },
-        {
-          "ticker": "SIF",
-          "value": 1.07468
-        },
-        {
-          "ticker": "QXL",
-          "value": 1.067407
+          "value": 1.471826
         },
         {
           "ticker": "ASPI",
-          "value": 1.025641
+          "value": 1.454497
         },
         {
-          "ticker": "REED",
-          "value": 1.024121
+          "ticker": "LAES",
+          "value": 1.42158
+        },
+        {
+          "ticker": "FEBO",
+          "value": 1.42136
+        },
+        {
+          "ticker": "MGRX",
+          "value": 1.396639
+        },
+        {
+          "ticker": "AUID",
+          "value": 1.355569
+        },
+        {
+          "ticker": "PPCB",
+          "value": 1.281942
+        },
+        {
+          "ticker": "RPGL",
+          "value": 1.219504
+        },
+        {
+          "ticker": "MAAS",
+          "value": 1.200422
+        },
+        {
+          "ticker": "GNLN",
+          "value": 1.191803
+        },
+        {
+          "ticker": "FEAM",
+          "value": 1.182351
+        },
+        {
+          "ticker": "BGLC",
+          "value": 1.123115
+        },
+        {
+          "ticker": "XTND",
+          "value": 1.112269
+        },
+        {
+          "ticker": "IQMX",
+          "value": 1.102644
+        },
+        {
+          "ticker": "SIF",
+          "value": 1.099776
+        },
+        {
+          "ticker": "ESLA",
+          "value": 1.091388
+        },
+        {
+          "ticker": "MEGL",
+          "value": 1.075201
+        },
+        {
+          "ticker": "ANVS",
+          "value": 1.065585
+        },
+        {
+          "ticker": "WCT",
+          "value": 1.061778
+        },
+        {
+          "ticker": "SILC",
+          "value": 1.054438
+        },
+        {
+          "ticker": "THH",
+          "value": 1.043215
         },
         {
           "ticker": "BGICF",
           "value": 1.019648
         },
         {
-          "ticker": "XRX",
-          "value": 1.013289
-        },
-        {
-          "ticker": "LX",
-          "value": 1.004319
-        },
-        {
-          "ticker": "MWG",
-          "value": 1.002354
-        },
-        {
-          "ticker": "PUSA",
-          "value": 0.993607
-        },
-        {
-          "ticker": "FEAM",
-          "value": 0.993429
-        },
-        {
-          "ticker": "SILC",
-          "value": 0.989828
-        },
-        {
-          "ticker": "WCT",
-          "value": 0.984053
-        },
-        {
-          "ticker": "SMMT",
-          "value": 0.981502
-        },
-        {
-          "ticker": "ESLA",
-          "value": 0.972148
-        },
-        {
-          "ticker": "DTSS",
-          "value": 0.970014
-        },
-        {
-          "ticker": "GNLN",
-          "value": 0.967384
-        },
-        {
-          "ticker": "ANVS",
-          "value": 0.948607
-        },
-        {
-          "ticker": "PLYX",
-          "value": 0.942054
-        },
-        {
-          "ticker": "IQMX",
-          "value": 0.935004
-        },
-        {
-          "ticker": "UZX",
-          "value": 0.932804
-        },
-        {
-          "ticker": "HTCR",
-          "value": 0.922169
-        },
-        {
-          "ticker": "CNTY",
-          "value": 0.918465
-        },
-        {
-          "ticker": "GOVX",
-          "value": 0.90151
-        },
-        {
-          "ticker": "MEGL",
-          "value": 0.883179
-        },
-        {
           "ticker": "QNT",
-          "value": 0.869251
-        },
-        {
-          "ticker": "QMCO",
-          "value": 0.837283
-        },
-        {
-          "ticker": "LIQT",
-          "value": 0.833945
+          "value": 1.013264
         },
         {
           "ticker": "ARQQ",
-          "value": 0.810247
+          "value": 1.008905
+        },
+        {
+          "ticker": "SMMT",
+          "value": 1.003856
+        },
+        {
+          "ticker": "GOVX",
+          "value": 0.962871
+        },
+        {
+          "ticker": "UZX",
+          "value": 0.949734
+        },
+        {
+          "ticker": "JMIA",
+          "value": 0.910369
+        },
+        {
+          "ticker": "PLYX",
+          "value": 0.907741
+        },
+        {
+          "ticker": "QXL",
+          "value": 0.894218
+        },
+        {
+          "ticker": "QNC",
+          "value": 0.883414
         },
         {
           "ticker": "XNDU",
-          "value": 0.808604
+          "value": 0.879883
+        },
+        {
+          "ticker": "LIQT",
+          "value": 0.862418
+        },
+        {
+          "ticker": "LIMN",
+          "value": 0.857706
+        },
+        {
+          "ticker": "CSBR",
+          "value": 0.84907
+        },
+        {
+          "ticker": "DTSS",
+          "value": 0.846772
+        },
+        {
+          "ticker": "HTCR",
+          "value": 0.846553
+        },
+        {
+          "ticker": "PUSA",
+          "value": 0.835663
+        },
+        {
+          "ticker": "MOD",
+          "value": 0.833851
         }
       ],
       "notEvaluableSample": [
@@ -4171,17 +4277,17 @@
       "kind": "ranked",
       "direction": "desc",
       "metric": "volatility60d",
-      "evaluated": 4977,
+      "evaluated": 4976,
       "notEvaluable": 1,
       "quarantined": [
         {
           "ticker": "AZTR",
-          "value": 7.057186,
+          "value": 7.058072,
           "reasons": [
             {
               "metric": "volatility60d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 7.057186,
+              "value": 7.058072,
               "bound": 5
             }
           ]
@@ -4200,85 +4306,97 @@
         },
         {
           "ticker": "CNEY",
-          "value": 4.116249,
+          "value": 4.117285,
           "reasons": [
             {
               "metric": "returns.1M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.703641,
+              "value": 6.306176,
               "bound": 5
             },
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.849446,
+              "value": 6.844073,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "CTNT",
-          "value": 1.090011,
+          "value": 1.106239,
           "reasons": [
             {
               "metric": "relativeStrength.12M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": -10.149097,
+              "value": -10.168609,
               "bound": 10
             }
           ]
         },
         {
+          "ticker": "DCX",
+          "value": 3.372827,
+          "reasons": [
+            {
+              "metric": "volatility20d",
+              "reason": "IMPLAUSIBLE_VALUE",
+              "value": 5.622151,
+              "bound": 5
+            }
+          ]
+        },
+        {
           "ticker": "DUKR",
-          "value": 1.070407,
+          "value": 1.072926,
           "reasons": [
             {
               "metric": "volatility252d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.942614,
+              "value": 6.942615,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "ESYN",
-          "value": 3.042105,
+          "value": 3.045844,
           "reasons": [
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.012512,
+              "value": 5.074215,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "EZGO",
-          "value": 3.305083,
+          "value": 3.306202,
           "reasons": [
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.371332,
+              "value": 5.367998,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "FOFO",
-          "value": 3.637037,
+          "value": 3.63732,
           "reasons": [
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.713474,
+              "value": 5.927247,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "GIBO",
-          "value": 2.112129,
+          "value": 2.112234,
           "reasons": [
             {
               "metric": "returns.6M",
@@ -4289,104 +4407,98 @@
             {
               "metric": "returns.12M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 26.433628,
+              "value": 26.555556,
               "bound": 10
             },
             {
               "metric": "return12M1M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 41.252212,
+              "value": 43.048889,
               "bound": 10
             }
           ]
         },
         {
           "ticker": "GOTU",
-          "value": 0.656303,
+          "value": 0.66956,
           "reasons": [
             {
               "metric": "volatility252d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.011204,
+              "value": 6.01126,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "HUBC",
-          "value": 2.615545,
+          "value": 2.621384,
           "reasons": [
             {
               "metric": "relativeStrength.12M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": -17.23155,
+              "value": -17.260379,
               "bound": 10
             }
           ]
         },
         {
           "ticker": "IMUX",
-          "value": 4.09173,
+          "value": 4.091589,
           "reasons": [
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.842852,
+              "value": 6.843591,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "INLF",
-          "value": 5.138389,
+          "value": 5.138137,
           "reasons": [
-            {
-              "metric": "relativeStrength.12M",
-              "reason": "IMPLAUSIBLE_VALUE",
-              "value": -10.007142,
-              "bound": 10
-            },
             {
               "metric": "volatility60d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.138389,
+              "value": 5.138137,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "INVZ",
-          "value": 6.894156,
+          "value": 6.893576,
           "reasons": [
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 11.685032,
+              "value": 11.722582,
               "bound": 5
             },
             {
               "metric": "volatility60d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.894156,
+              "value": 6.893576,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "IVA",
-          "value": 3.654669,
+          "value": 3.654894,
           "reasons": [
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.13024,
+              "value": 6.140411,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "JUNS",
-          "value": 3.635105,
+          "value": 3.635231,
           "reasons": [
             {
               "metric": "volatility20d",
@@ -4398,103 +4510,103 @@
         },
         {
           "ticker": "JYD",
-          "value": 3.528338,
+          "value": 3.537382,
           "reasons": [
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.236647,
+              "value": 5.231081,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "MGRT",
-          "value": 0.722795,
+          "value": 0.728136,
           "reasons": [
             {
               "metric": "returns.12M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 16.679787,
+              "value": 17.547991,
               "bound": 10
             },
             {
               "metric": "return12M1M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 13.243617,
+              "value": 14.184152,
               "bound": 10
             }
           ]
         },
         {
           "ticker": "MI",
-          "value": 5.901292,
+          "value": 6.161318,
           "reasons": [
             {
               "metric": "volatility60d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.901292,
+              "value": 6.161318,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "NINE",
-          "value": 0.768865,
+          "value": 0.76886,
           "reasons": [
             {
               "metric": "returns.12M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 17.345437,
+              "value": 17.043478,
               "bound": 10
             },
             {
               "metric": "return12M1M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 17.75592,
+              "value": 16.888199,
               "bound": 10
             }
           ]
         },
         {
           "ticker": "NXXT",
-          "value": 7.229919,
+          "value": 7.232018,
           "reasons": [
             {
               "metric": "volatility60d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 7.229919,
+              "value": 7.232018,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "PARA",
-          "value": 5.254339,
+          "value": 5.251032,
           "reasons": [
             {
               "metric": "volatility60d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.254339,
+              "value": 5.251032,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "PMI",
-          "value": 1.913888,
+          "value": 1.914555,
           "reasons": [
             {
               "metric": "returns.6M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 32.290571,
+              "value": 35.395512,
               "bound": 10
             }
           ]
         },
         {
           "ticker": "PSIG",
-          "value": 4.879559,
+          "value": 4.879277,
           "reasons": [
             {
               "metric": "volatility20d",
@@ -4506,49 +4618,49 @@
         },
         {
           "ticker": "RITR",
-          "value": 10.191019,
+          "value": 10.191927,
           "reasons": [
             {
               "metric": "returns.1M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 43.776119,
+              "value": 44.191194,
               "bound": 5
             },
             {
               "metric": "returns.3M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 12.978495,
+              "value": 12.034759,
               "bound": 8
             },
             {
               "metric": "momentumAcceleration",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 39.449954,
+              "value": 40.179608,
               "bound": 10
             },
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 15.491312,
+              "value": 15.49149,
               "bound": 5
             },
             {
               "metric": "volatility60d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 10.191019,
+              "value": 10.191927,
               "bound": 5
             },
             {
               "metric": "volatility252d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.115099,
+              "value": 5.116094,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "SHAZ",
-          "value": 1.553922,
+          "value": 1.563051,
           "reasons": [
             {
               "metric": "returns.12M",
@@ -4560,67 +4672,67 @@
         },
         {
           "ticker": "SMX",
-          "value": 3.883946,
+          "value": 3.884104,
           "reasons": [
             {
               "metric": "relativeStrength.12M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": -10.545607,
+              "value": -10.625569,
               "bound": 10
             }
           ]
         },
         {
           "ticker": "TROO",
-          "value": 4.258289,
+          "value": 4.258875,
           "reasons": [
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 7.018735,
+              "value": 7.037172,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "WIMI",
-          "value": 3.70051,
+          "value": 3.700934,
           "reasons": [
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.200743,
+              "value": 6.195355,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "XHG",
-          "value": 4.400232,
+          "value": 4.399228,
           "reasons": [
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.834637,
+              "value": 6.840742,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "XXII",
-          "value": 2.74788,
+          "value": 2.749336,
           "reasons": [
             {
               "metric": "relativeStrength.12M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": -11.629285,
+              "value": -11.639005,
               "bound": 10
             }
           ]
         },
         {
           "ticker": "YSXT",
-          "value": 4.270906,
+          "value": 4.271777,
           "reasons": [
             {
               "metric": "volatility20d",
@@ -4632,24 +4744,24 @@
         },
         {
           "ticker": "ZONE",
-          "value": 11.98246,
+          "value": 11.982451,
           "reasons": [
             {
               "metric": "volatility60d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 11.98246,
+              "value": 11.982451,
               "bound": 5
             },
             {
               "metric": "volatility252d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.024926,
+              "value": 6.025034,
               "bound": 5
             }
           ]
         }
       ],
-      "quarantinedCount": 33,
+      "quarantinedCount": 34,
       "rankingHygiene": {
         "version": "ranking-hygiene-2.0.0",
         "policy": "Quarantine is applied to every full-universe row before sorting and top-K; raw factor rows remain unchanged."
@@ -4666,15 +4778,15 @@
       "top": [
         {
           "ticker": "ABOS",
-          "value": 4.94397
+          "value": 4.943638
         },
         {
           "ticker": "LICN",
-          "value": 4.704457
+          "value": 4.70514
         },
         {
           "ticker": "NWGL",
-          "value": 4.281726
+          "value": 4.281263
         },
         {
           "ticker": "FEED",
@@ -4682,187 +4794,187 @@
         },
         {
           "ticker": "ENGS",
-          "value": 4.170283
+          "value": 4.170442
         },
         {
           "ticker": "EYPT",
-          "value": 4.005942
+          "value": 4.005429
         },
         {
           "ticker": "WETO",
-          "value": 3.946519
+          "value": 3.953162
         },
         {
           "ticker": "MNDR",
-          "value": 3.89936
+          "value": 3.900025
         },
         {
           "ticker": "HCTI",
-          "value": 3.884718
+          "value": 3.883362
         },
         {
           "ticker": "CUE",
-          "value": 3.783
+          "value": 3.78268
         },
         {
-          "ticker": "TANH",
-          "value": 3.595493
+          "ticker": "WCT",
+          "value": 3.770564
         },
         {
-          "ticker": "AXG",
-          "value": 3.570764
+          "ticker": "CTVA",
+          "value": 3.753096
         },
         {
           "ticker": "RPGL",
-          "value": 3.563631
+          "value": 3.690208
         },
         {
-          "ticker": "RBNE",
-          "value": 3.469818
+          "ticker": "TANH",
+          "value": 3.60024
+        },
+        {
+          "ticker": "AXG",
+          "value": 3.574435
         },
         {
           "ticker": "SITC",
           "value": 3.468924
         },
         {
-          "ticker": "DKI",
-          "value": 3.391101
+          "ticker": "RBNE",
+          "value": 3.466752
         },
         {
-          "ticker": "DCX",
-          "value": 3.372223
+          "ticker": "DKI",
+          "value": 3.396613
         },
         {
           "ticker": "POAS",
-          "value": 3.370863
+          "value": 3.373185
         },
         {
           "ticker": "AKAN",
-          "value": 3.280001
+          "value": 3.29192
         },
         {
           "ticker": "CRIS",
-          "value": 3.255219
+          "value": 3.254731
         },
         {
           "ticker": "BMGL",
-          "value": 3.229553
+          "value": 3.228589
         },
         {
           "ticker": "VCIG",
-          "value": 3.226946
+          "value": 3.225589
         },
         {
           "ticker": "JAGX",
-          "value": 3.205278
-        },
-        {
-          "ticker": "TWG",
-          "value": 3.184256
+          "value": 3.210136
         },
         {
           "ticker": "NCPL",
-          "value": 3.163291
+          "value": 3.20112
+        },
+        {
+          "ticker": "TWG",
+          "value": 3.185493
         },
         {
           "ticker": "NXAT",
-          "value": 3.127957
+          "value": 3.133975
         },
         {
           "ticker": "GP",
-          "value": 3.121461
-        },
-        {
-          "ticker": "CAPR",
-          "value": 3.046798
+          "value": 3.121063
         },
         {
           "ticker": "XLAB",
-          "value": 3.014908
+          "value": 3.053487
+        },
+        {
+          "ticker": "CAPR",
+          "value": 3.046592
         },
         {
           "ticker": "STEM",
-          "value": 2.984318
-        },
-        {
-          "ticker": "AUID",
-          "value": 2.966674
+          "value": 2.983869
         },
         {
           "ticker": "GCTK",
-          "value": 2.961652
+          "value": 2.967211
+        },
+        {
+          "ticker": "AUID",
+          "value": 2.966693
         },
         {
           "ticker": "ESLA",
-          "value": 2.930708
+          "value": 2.930852
         },
         {
           "ticker": "TOPP",
-          "value": 2.923305
+          "value": 2.923765
         },
         {
           "ticker": "PDC",
-          "value": 2.886428
+          "value": 2.888843
+        },
+        {
+          "ticker": "VEEA",
+          "value": 2.867707
         },
         {
           "ticker": "VGAS",
-          "value": 2.848524
+          "value": 2.848985
         },
         {
           "ticker": "CLRO",
-          "value": 2.839853
+          "value": 2.841174
         },
         {
           "ticker": "AEHL",
-          "value": 2.835739
+          "value": 2.835783
         },
         {
           "ticker": "LABT",
-          "value": 2.817124
+          "value": 2.816553
         },
         {
           "ticker": "BDRX",
-          "value": 2.8064
+          "value": 2.806423
         },
         {
           "ticker": "TRIB",
-          "value": 2.804056
-        },
-        {
-          "ticker": "TGHL",
-          "value": 2.796202
+          "value": 2.8032
         },
         {
           "ticker": "SVRE",
-          "value": 2.790579
+          "value": 2.796073
+        },
+        {
+          "ticker": "TGHL",
+          "value": 2.796015
         },
         {
           "ticker": "IMCC",
-          "value": 2.783174
+          "value": 2.781285
         },
         {
           "ticker": "OLOX",
-          "value": 2.772222
-        },
-        {
-          "ticker": "OLB",
-          "value": 2.768796
+          "value": 2.775355
         },
         {
           "ticker": "MYND",
-          "value": 2.740876
+          "value": 2.772954
+        },
+        {
+          "ticker": "OLB",
+          "value": 2.768746
         },
         {
           "ticker": "LNKS",
-          "value": 2.740001
-        },
-        {
-          "ticker": "SLGL",
-          "value": 2.723669
-        },
-        {
-          "ticker": "PMN",
-          "value": 2.720146
+          "value": 2.742571
         }
       ],
       "notEvaluableSample": [
@@ -4875,17 +4987,17 @@
       "kind": "ranked",
       "direction": "asc",
       "metric": "volatility60d",
-      "evaluated": 4977,
+      "evaluated": 4976,
       "notEvaluable": 1,
       "quarantined": [
         {
           "ticker": "AZTR",
-          "value": 7.057186,
+          "value": 7.058072,
           "reasons": [
             {
               "metric": "volatility60d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 7.057186,
+              "value": 7.058072,
               "bound": 5
             }
           ]
@@ -4904,85 +5016,97 @@
         },
         {
           "ticker": "CNEY",
-          "value": 4.116249,
+          "value": 4.117285,
           "reasons": [
             {
               "metric": "returns.1M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.703641,
+              "value": 6.306176,
               "bound": 5
             },
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.849446,
+              "value": 6.844073,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "CTNT",
-          "value": 1.090011,
+          "value": 1.106239,
           "reasons": [
             {
               "metric": "relativeStrength.12M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": -10.149097,
+              "value": -10.168609,
               "bound": 10
             }
           ]
         },
         {
+          "ticker": "DCX",
+          "value": 3.372827,
+          "reasons": [
+            {
+              "metric": "volatility20d",
+              "reason": "IMPLAUSIBLE_VALUE",
+              "value": 5.622151,
+              "bound": 5
+            }
+          ]
+        },
+        {
           "ticker": "DUKR",
-          "value": 1.070407,
+          "value": 1.072926,
           "reasons": [
             {
               "metric": "volatility252d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.942614,
+              "value": 6.942615,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "ESYN",
-          "value": 3.042105,
+          "value": 3.045844,
           "reasons": [
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.012512,
+              "value": 5.074215,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "EZGO",
-          "value": 3.305083,
+          "value": 3.306202,
           "reasons": [
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.371332,
+              "value": 5.367998,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "FOFO",
-          "value": 3.637037,
+          "value": 3.63732,
           "reasons": [
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.713474,
+              "value": 5.927247,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "GIBO",
-          "value": 2.112129,
+          "value": 2.112234,
           "reasons": [
             {
               "metric": "returns.6M",
@@ -4993,104 +5117,98 @@
             {
               "metric": "returns.12M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 26.433628,
+              "value": 26.555556,
               "bound": 10
             },
             {
               "metric": "return12M1M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 41.252212,
+              "value": 43.048889,
               "bound": 10
             }
           ]
         },
         {
           "ticker": "GOTU",
-          "value": 0.656303,
+          "value": 0.66956,
           "reasons": [
             {
               "metric": "volatility252d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.011204,
+              "value": 6.01126,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "HUBC",
-          "value": 2.615545,
+          "value": 2.621384,
           "reasons": [
             {
               "metric": "relativeStrength.12M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": -17.23155,
+              "value": -17.260379,
               "bound": 10
             }
           ]
         },
         {
           "ticker": "IMUX",
-          "value": 4.09173,
+          "value": 4.091589,
           "reasons": [
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.842852,
+              "value": 6.843591,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "INLF",
-          "value": 5.138389,
+          "value": 5.138137,
           "reasons": [
-            {
-              "metric": "relativeStrength.12M",
-              "reason": "IMPLAUSIBLE_VALUE",
-              "value": -10.007142,
-              "bound": 10
-            },
             {
               "metric": "volatility60d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.138389,
+              "value": 5.138137,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "INVZ",
-          "value": 6.894156,
+          "value": 6.893576,
           "reasons": [
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 11.685032,
+              "value": 11.722582,
               "bound": 5
             },
             {
               "metric": "volatility60d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.894156,
+              "value": 6.893576,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "IVA",
-          "value": 3.654669,
+          "value": 3.654894,
           "reasons": [
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.13024,
+              "value": 6.140411,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "JUNS",
-          "value": 3.635105,
+          "value": 3.635231,
           "reasons": [
             {
               "metric": "volatility20d",
@@ -5102,103 +5220,103 @@
         },
         {
           "ticker": "JYD",
-          "value": 3.528338,
+          "value": 3.537382,
           "reasons": [
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.236647,
+              "value": 5.231081,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "MGRT",
-          "value": 0.722795,
+          "value": 0.728136,
           "reasons": [
             {
               "metric": "returns.12M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 16.679787,
+              "value": 17.547991,
               "bound": 10
             },
             {
               "metric": "return12M1M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 13.243617,
+              "value": 14.184152,
               "bound": 10
             }
           ]
         },
         {
           "ticker": "MI",
-          "value": 5.901292,
+          "value": 6.161318,
           "reasons": [
             {
               "metric": "volatility60d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.901292,
+              "value": 6.161318,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "NINE",
-          "value": 0.768865,
+          "value": 0.76886,
           "reasons": [
             {
               "metric": "returns.12M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 17.345437,
+              "value": 17.043478,
               "bound": 10
             },
             {
               "metric": "return12M1M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 17.75592,
+              "value": 16.888199,
               "bound": 10
             }
           ]
         },
         {
           "ticker": "NXXT",
-          "value": 7.229919,
+          "value": 7.232018,
           "reasons": [
             {
               "metric": "volatility60d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 7.229919,
+              "value": 7.232018,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "PARA",
-          "value": 5.254339,
+          "value": 5.251032,
           "reasons": [
             {
               "metric": "volatility60d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.254339,
+              "value": 5.251032,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "PMI",
-          "value": 1.913888,
+          "value": 1.914555,
           "reasons": [
             {
               "metric": "returns.6M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 32.290571,
+              "value": 35.395512,
               "bound": 10
             }
           ]
         },
         {
           "ticker": "PSIG",
-          "value": 4.879559,
+          "value": 4.879277,
           "reasons": [
             {
               "metric": "volatility20d",
@@ -5210,49 +5328,49 @@
         },
         {
           "ticker": "RITR",
-          "value": 10.191019,
+          "value": 10.191927,
           "reasons": [
             {
               "metric": "returns.1M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 43.776119,
+              "value": 44.191194,
               "bound": 5
             },
             {
               "metric": "returns.3M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 12.978495,
+              "value": 12.034759,
               "bound": 8
             },
             {
               "metric": "momentumAcceleration",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 39.449954,
+              "value": 40.179608,
               "bound": 10
             },
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 15.491312,
+              "value": 15.49149,
               "bound": 5
             },
             {
               "metric": "volatility60d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 10.191019,
+              "value": 10.191927,
               "bound": 5
             },
             {
               "metric": "volatility252d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.115099,
+              "value": 5.116094,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "SHAZ",
-          "value": 1.553922,
+          "value": 1.563051,
           "reasons": [
             {
               "metric": "returns.12M",
@@ -5264,67 +5382,67 @@
         },
         {
           "ticker": "SMX",
-          "value": 3.883946,
+          "value": 3.884104,
           "reasons": [
             {
               "metric": "relativeStrength.12M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": -10.545607,
+              "value": -10.625569,
               "bound": 10
             }
           ]
         },
         {
           "ticker": "TROO",
-          "value": 4.258289,
+          "value": 4.258875,
           "reasons": [
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 7.018735,
+              "value": 7.037172,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "WIMI",
-          "value": 3.70051,
+          "value": 3.700934,
           "reasons": [
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.200743,
+              "value": 6.195355,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "XHG",
-          "value": 4.400232,
+          "value": 4.399228,
           "reasons": [
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.834637,
+              "value": 6.840742,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "XXII",
-          "value": 2.74788,
+          "value": 2.749336,
           "reasons": [
             {
               "metric": "relativeStrength.12M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": -11.629285,
+              "value": -11.639005,
               "bound": 10
             }
           ]
         },
         {
           "ticker": "YSXT",
-          "value": 4.270906,
+          "value": 4.271777,
           "reasons": [
             {
               "metric": "volatility20d",
@@ -5336,24 +5454,24 @@
         },
         {
           "ticker": "ZONE",
-          "value": 11.98246,
+          "value": 11.982451,
           "reasons": [
             {
               "metric": "volatility60d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 11.98246,
+              "value": 11.982451,
               "bound": 5
             },
             {
               "metric": "volatility252d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.024926,
+              "value": 6.025034,
               "bound": 5
             }
           ]
         }
       ],
-      "quarantinedCount": 33,
+      "quarantinedCount": 34,
       "rankingHygiene": {
         "version": "ranking-hygiene-2.0.0",
         "policy": "Quarantine is applied to every full-universe row before sorting and top-K; raw factor rows remain unchanged."
@@ -5381,10 +5499,6 @@
           "value": 0.011483
         },
         {
-          "ticker": "DINE",
-          "value": 0.011689
-        },
-        {
           "ticker": "IDAC",
           "value": 0.011727
         },
@@ -5393,44 +5507,44 @@
           "value": 0.012133
         },
         {
-          "ticker": "MKLY",
-          "value": 0.012468
-        },
-        {
           "ticker": "APUR",
           "value": 0.012504
         },
         {
+          "ticker": "MKLY",
+          "value": 0.012541
+        },
+        {
           "ticker": "DMII",
-          "value": 0.012634
+          "value": 0.012738
+        },
+        {
+          "ticker": "DINE",
+          "value": 0.01283
         },
         {
           "ticker": "CEPO",
-          "value": 0.012665
-        },
-        {
-          "ticker": "APXT",
-          "value": 0.012894
+          "value": 0.012857
         },
         {
           "ticker": "RDAG",
           "value": 0.012903
         },
         {
-          "ticker": "JENA",
-          "value": 0.013358
+          "ticker": "APXT",
+          "value": 0.013402
         },
         {
-          "ticker": "FTRA",
-          "value": 0.0145
+          "ticker": "JENA",
+          "value": 0.014008
         },
         {
           "ticker": "TVAI",
           "value": 0.014585
         },
         {
-          "ticker": "CAES",
-          "value": 0.014659
+          "ticker": "FTRA",
+          "value": 0.014636
         },
         {
           "ticker": "DNMX",
@@ -5441,8 +5555,12 @@
           "value": 0.014709
         },
         {
+          "ticker": "CAES",
+          "value": 0.014802
+        },
+        {
           "ticker": "CGCF",
-          "value": 0.015077
+          "value": 0.015104
         },
         {
           "ticker": "SBXE",
@@ -5454,7 +5572,7 @@
         },
         {
           "ticker": "BRTM",
-          "value": 0.016
+          "value": 0.016042
         },
         {
           "ticker": "DBCA",
@@ -5466,7 +5584,7 @@
         },
         {
           "ticker": "MCAH",
-          "value": 0.017163
+          "value": 0.017318
         },
         {
           "ticker": "HCIC",
@@ -5494,15 +5612,11 @@
         },
         {
           "ticker": "NBRG",
-          "value": 0.018774
-        },
-        {
-          "ticker": "PACH",
-          "value": 0.018809
+          "value": 0.018772
         },
         {
           "ticker": "IRHO",
-          "value": 0.018835
+          "value": 0.018914
         },
         {
           "ticker": "VNME",
@@ -5514,7 +5628,11 @@
         },
         {
           "ticker": "MKTX",
-          "value": 0.019852
+          "value": 0.020085
+        },
+        {
+          "ticker": "PACH",
+          "value": 0.020554
         },
         {
           "ticker": "KRAQ",
@@ -5525,24 +5643,12 @@
           "value": 0.021573
         },
         {
-          "ticker": "LQ",
-          "value": 0.02159
-        },
-        {
           "ticker": "TVIV",
           "value": 0.021608
         },
         {
           "ticker": "SAFT",
-          "value": 0.021701
-        },
-        {
-          "ticker": "KBON",
-          "value": 0.022382
-        },
-        {
-          "ticker": "CEPF",
-          "value": 0.022448
+          "value": 0.02213
         },
         {
           "ticker": "QRED",
@@ -5550,7 +5656,7 @@
         },
         {
           "ticker": "KPET",
-          "value": 0.022869
+          "value": 0.022961
         },
         {
           "ticker": "TRGS",
@@ -5558,15 +5664,27 @@
         },
         {
           "ticker": "TVA",
-          "value": 0.023303
+          "value": 0.023302
         },
         {
           "ticker": "WENC",
           "value": 0.023318
         },
         {
+          "ticker": "CEPF",
+          "value": 0.023323
+        },
+        {
+          "ticker": "KBON",
+          "value": 0.023626
+        },
+        {
           "ticker": "CEPV",
-          "value": 0.023973
+          "value": 0.024048
+        },
+        {
+          "ticker": "GIW",
+          "value": 0.024104
         }
       ],
       "notEvaluableSample": [
@@ -5579,7 +5697,7 @@
       "kind": "ranked",
       "direction": "desc",
       "metric": "distanceTo52wHigh",
-      "evaluated": 4726,
+      "evaluated": 4725,
       "notEvaluable": 252,
       "quarantined": [
         {
@@ -5589,7 +5707,7 @@
             {
               "metric": "volatility60d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 7.057186,
+              "value": 7.058072,
               "bound": 5
             }
           ]
@@ -5613,13 +5731,13 @@
             {
               "metric": "returns.1M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.703641,
+              "value": 6.306176,
               "bound": 5
             },
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.849446,
+              "value": 6.844073,
               "bound": 5
             }
           ]
@@ -5631,8 +5749,20 @@
             {
               "metric": "relativeStrength.12M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": -10.149097,
+              "value": -10.168609,
               "bound": 10
+            }
+          ]
+        },
+        {
+          "ticker": "DCX",
+          "value": -0.999861,
+          "reasons": [
+            {
+              "metric": "volatility20d",
+              "reason": "IMPLAUSIBLE_VALUE",
+              "value": 5.622151,
+              "bound": 5
             }
           ]
         },
@@ -5643,7 +5773,7 @@
             {
               "metric": "volatility252d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.942614,
+              "value": 6.942615,
               "bound": 5
             }
           ]
@@ -5655,7 +5785,7 @@
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.012512,
+              "value": 5.074215,
               "bound": 5
             }
           ]
@@ -5667,7 +5797,7 @@
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.371332,
+              "value": 5.367998,
               "bound": 5
             }
           ]
@@ -5679,7 +5809,7 @@
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.713474,
+              "value": 5.927247,
               "bound": 5
             }
           ]
@@ -5697,13 +5827,13 @@
             {
               "metric": "returns.12M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 26.433628,
+              "value": 26.555556,
               "bound": 10
             },
             {
               "metric": "return12M1M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 41.252212,
+              "value": 43.048889,
               "bound": 10
             }
           ]
@@ -5715,7 +5845,7 @@
             {
               "metric": "volatility252d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.011204,
+              "value": 6.01126,
               "bound": 5
             }
           ]
@@ -5727,7 +5857,7 @@
             {
               "metric": "relativeStrength.12M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": -17.23155,
+              "value": -17.260379,
               "bound": 10
             }
           ]
@@ -5739,7 +5869,7 @@
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.842852,
+              "value": 6.843591,
               "bound": 5
             }
           ]
@@ -5749,15 +5879,9 @@
           "value": -0.999982,
           "reasons": [
             {
-              "metric": "relativeStrength.12M",
-              "reason": "IMPLAUSIBLE_VALUE",
-              "value": -10.007142,
-              "bound": 10
-            },
-            {
               "metric": "volatility60d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.138389,
+              "value": 5.138137,
               "bound": 5
             }
           ]
@@ -5769,13 +5893,13 @@
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 11.685032,
+              "value": 11.722582,
               "bound": 5
             },
             {
               "metric": "volatility60d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.894156,
+              "value": 6.893576,
               "bound": 5
             }
           ]
@@ -5787,7 +5911,7 @@
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.13024,
+              "value": 6.140411,
               "bound": 5
             }
           ]
@@ -5811,7 +5935,7 @@
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.236647,
+              "value": 5.231081,
               "bound": 5
             }
           ]
@@ -5823,13 +5947,13 @@
             {
               "metric": "returns.12M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 16.679787,
+              "value": 17.547991,
               "bound": 10
             },
             {
               "metric": "return12M1M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 13.243617,
+              "value": 14.184152,
               "bound": 10
             }
           ]
@@ -5841,7 +5965,7 @@
             {
               "metric": "volatility60d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.901292,
+              "value": 6.161318,
               "bound": 5
             }
           ]
@@ -5853,25 +5977,25 @@
             {
               "metric": "returns.12M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 17.345437,
+              "value": 17.043478,
               "bound": 10
             },
             {
               "metric": "return12M1M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 17.75592,
+              "value": 16.888199,
               "bound": 10
             }
           ]
         },
         {
           "ticker": "NXXT",
-          "value": -0.994897,
+          "value": -0.995,
           "reasons": [
             {
               "metric": "volatility60d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 7.229919,
+              "value": 7.232018,
               "bound": 5
             }
           ]
@@ -5883,7 +6007,7 @@
             {
               "metric": "volatility60d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.254339,
+              "value": 5.251032,
               "bound": 5
             }
           ]
@@ -5895,7 +6019,7 @@
             {
               "metric": "returns.6M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 32.290571,
+              "value": 35.395512,
               "bound": 10
             }
           ]
@@ -5919,37 +6043,37 @@
             {
               "metric": "returns.1M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 43.776119,
+              "value": 44.191194,
               "bound": 5
             },
             {
               "metric": "returns.3M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 12.978495,
+              "value": 12.034759,
               "bound": 8
             },
             {
               "metric": "momentumAcceleration",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 39.449954,
+              "value": 40.179608,
               "bound": 10
             },
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 15.491312,
+              "value": 15.49149,
               "bound": 5
             },
             {
               "metric": "volatility60d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 10.191019,
+              "value": 10.191927,
               "bound": 5
             },
             {
               "metric": "volatility252d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.115099,
+              "value": 5.116094,
               "bound": 5
             }
           ]
@@ -5968,12 +6092,12 @@
         },
         {
           "ticker": "SMX",
-          "value": -0.999972,
+          "value": -0.999975,
           "reasons": [
             {
               "metric": "relativeStrength.12M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": -10.545607,
+              "value": -10.625569,
               "bound": 10
             }
           ]
@@ -5985,7 +6109,7 @@
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 7.018735,
+              "value": 7.037172,
               "bound": 5
             }
           ]
@@ -5997,7 +6121,7 @@
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.200743,
+              "value": 6.195355,
               "bound": 5
             }
           ]
@@ -6009,7 +6133,7 @@
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.834637,
+              "value": 6.840742,
               "bound": 5
             }
           ]
@@ -6021,7 +6145,7 @@
             {
               "metric": "relativeStrength.12M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": -11.629285,
+              "value": -11.639005,
               "bound": 10
             }
           ]
@@ -6045,19 +6169,19 @@
             {
               "metric": "volatility60d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 11.98246,
+              "value": 11.982451,
               "bound": 5
             },
             {
               "metric": "volatility252d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.024926,
+              "value": 6.025034,
               "bound": 5
             }
           ]
         }
       ],
-      "quarantinedCount": 33,
+      "quarantinedCount": 34,
       "rankingHygiene": {
         "version": "ranking-hygiene-2.0.0",
         "policy": "Quarantine is applied to every full-universe row before sorting and top-K; raw factor rows remain unchanged."
@@ -6292,7 +6416,7 @@
       "kind": "ranked",
       "direction": "asc",
       "metric": "maxDrawdown252d",
-      "evaluated": 4726,
+      "evaluated": 4725,
       "notEvaluable": 252,
       "quarantined": [
         {
@@ -6302,7 +6426,7 @@
             {
               "metric": "volatility60d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 7.057186,
+              "value": 7.058072,
               "bound": 5
             }
           ]
@@ -6326,13 +6450,13 @@
             {
               "metric": "returns.1M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.703641,
+              "value": 6.306176,
               "bound": 5
             },
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.849446,
+              "value": 6.844073,
               "bound": 5
             }
           ]
@@ -6344,8 +6468,20 @@
             {
               "metric": "relativeStrength.12M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": -10.149097,
+              "value": -10.168609,
               "bound": 10
+            }
+          ]
+        },
+        {
+          "ticker": "DCX",
+          "value": -0.999874,
+          "reasons": [
+            {
+              "metric": "volatility20d",
+              "reason": "IMPLAUSIBLE_VALUE",
+              "value": 5.622151,
+              "bound": 5
             }
           ]
         },
@@ -6356,7 +6492,7 @@
             {
               "metric": "volatility252d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.942614,
+              "value": 6.942615,
               "bound": 5
             }
           ]
@@ -6368,7 +6504,7 @@
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.012512,
+              "value": 5.074215,
               "bound": 5
             }
           ]
@@ -6380,7 +6516,7 @@
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.371332,
+              "value": 5.367998,
               "bound": 5
             }
           ]
@@ -6392,7 +6528,7 @@
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.713474,
+              "value": 5.927247,
               "bound": 5
             }
           ]
@@ -6410,13 +6546,13 @@
             {
               "metric": "returns.12M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 26.433628,
+              "value": 26.555556,
               "bound": 10
             },
             {
               "metric": "return12M1M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 41.252212,
+              "value": 43.048889,
               "bound": 10
             }
           ]
@@ -6428,7 +6564,7 @@
             {
               "metric": "volatility252d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.011204,
+              "value": 6.01126,
               "bound": 5
             }
           ]
@@ -6440,7 +6576,7 @@
             {
               "metric": "relativeStrength.12M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": -17.23155,
+              "value": -17.260379,
               "bound": 10
             }
           ]
@@ -6452,7 +6588,7 @@
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.842852,
+              "value": 6.843591,
               "bound": 5
             }
           ]
@@ -6462,15 +6598,9 @@
           "value": -0.999982,
           "reasons": [
             {
-              "metric": "relativeStrength.12M",
-              "reason": "IMPLAUSIBLE_VALUE",
-              "value": -10.007142,
-              "bound": 10
-            },
-            {
               "metric": "volatility60d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.138389,
+              "value": 5.138137,
               "bound": 5
             }
           ]
@@ -6482,13 +6612,13 @@
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 11.685032,
+              "value": 11.722582,
               "bound": 5
             },
             {
               "metric": "volatility60d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.894156,
+              "value": 6.893576,
               "bound": 5
             }
           ]
@@ -6500,7 +6630,7 @@
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.13024,
+              "value": 6.140411,
               "bound": 5
             }
           ]
@@ -6524,7 +6654,7 @@
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.236647,
+              "value": 5.231081,
               "bound": 5
             }
           ]
@@ -6536,13 +6666,13 @@
             {
               "metric": "returns.12M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 16.679787,
+              "value": 17.547991,
               "bound": 10
             },
             {
               "metric": "return12M1M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 13.243617,
+              "value": 14.184152,
               "bound": 10
             }
           ]
@@ -6554,7 +6684,7 @@
             {
               "metric": "volatility60d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.901292,
+              "value": 6.161318,
               "bound": 5
             }
           ]
@@ -6566,25 +6696,25 @@
             {
               "metric": "returns.12M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 17.345437,
+              "value": 17.043478,
               "bound": 10
             },
             {
               "metric": "return12M1M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 17.75592,
+              "value": 16.888199,
               "bound": 10
             }
           ]
         },
         {
           "ticker": "NXXT",
-          "value": -0.99882,
+          "value": -0.999013,
           "reasons": [
             {
               "metric": "volatility60d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 7.229919,
+              "value": 7.232018,
               "bound": 5
             }
           ]
@@ -6596,19 +6726,19 @@
             {
               "metric": "volatility60d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.254339,
+              "value": 5.251032,
               "bound": 5
             }
           ]
         },
         {
           "ticker": "PMI",
-          "value": -0.957542,
+          "value": -0.958148,
           "reasons": [
             {
               "metric": "returns.6M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 32.290571,
+              "value": 35.395512,
               "bound": 10
             }
           ]
@@ -6627,42 +6757,42 @@
         },
         {
           "ticker": "RITR",
-          "value": -0.971026,
+          "value": -0.977309,
           "reasons": [
             {
               "metric": "returns.1M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 43.776119,
+              "value": 44.191194,
               "bound": 5
             },
             {
               "metric": "returns.3M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 12.978495,
+              "value": 12.034759,
               "bound": 8
             },
             {
               "metric": "momentumAcceleration",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 39.449954,
+              "value": 40.179608,
               "bound": 10
             },
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 15.491312,
+              "value": 15.49149,
               "bound": 5
             },
             {
               "metric": "volatility60d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 10.191019,
+              "value": 10.191927,
               "bound": 5
             },
             {
               "metric": "volatility252d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 5.115099,
+              "value": 5.116094,
               "bound": 5
             }
           ]
@@ -6681,12 +6811,12 @@
         },
         {
           "ticker": "SMX",
-          "value": -0.999973,
+          "value": -0.999977,
           "reasons": [
             {
               "metric": "relativeStrength.12M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": -10.545607,
+              "value": -10.625569,
               "bound": 10
             }
           ]
@@ -6698,7 +6828,7 @@
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 7.018735,
+              "value": 7.037172,
               "bound": 5
             }
           ]
@@ -6710,7 +6840,7 @@
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.200743,
+              "value": 6.195355,
               "bound": 5
             }
           ]
@@ -6722,7 +6852,7 @@
             {
               "metric": "volatility20d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.834637,
+              "value": 6.840742,
               "bound": 5
             }
           ]
@@ -6734,7 +6864,7 @@
             {
               "metric": "relativeStrength.12M",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": -11.629285,
+              "value": -11.639005,
               "bound": 10
             }
           ]
@@ -6758,19 +6888,19 @@
             {
               "metric": "volatility60d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 11.98246,
+              "value": 11.982451,
               "bound": 5
             },
             {
               "metric": "volatility252d",
               "reason": "IMPLAUSIBLE_VALUE",
-              "value": 6.024926,
+              "value": 6.025034,
               "bound": 5
             }
           ]
         }
       ],
-      "quarantinedCount": 33,
+      "quarantinedCount": 34,
       "rankingHygiene": {
         "version": "ranking-hygiene-2.0.0",
         "policy": "Quarantine is applied to every full-universe row before sorting and top-K; raw factor rows remain unchanged."
@@ -6803,11 +6933,7 @@
         },
         {
           "ticker": "IPW",
-          "value": -0.999876
-        },
-        {
-          "ticker": "DCX",
-          "value": -0.999874
+          "value": -0.99989
         },
         {
           "ticker": "BDAI",
@@ -6834,12 +6960,12 @@
           "value": -0.999822
         },
         {
-          "ticker": "RBNE",
-          "value": -0.999818
+          "ticker": "HCTI",
+          "value": -0.99982
         },
         {
-          "ticker": "HCTI",
-          "value": -0.999814
+          "ticker": "RBNE",
+          "value": -0.999818
         },
         {
           "ticker": "PFSA",
@@ -6847,7 +6973,7 @@
         },
         {
           "ticker": "KIDZ",
-          "value": -0.999755
+          "value": -0.999759
         },
         {
           "ticker": "GDC",
@@ -6883,7 +7009,7 @@
         },
         {
           "ticker": "GCTK",
-          "value": -0.999193
+          "value": -0.999245
         },
         {
           "ticker": "MTEN",
@@ -6943,7 +7069,7 @@
         },
         {
           "ticker": "JTAI",
-          "value": -0.998256
+          "value": -0.998283
         },
         {
           "ticker": "CODX",
@@ -6984,6 +7110,10 @@
         {
           "ticker": "ELAB",
           "value": -0.99736
+        },
+        {
+          "ticker": "WNW",
+          "value": -0.997323
         }
       ],
       "notEvaluableSample": [
