@@ -51,7 +51,7 @@ ElevenLabs direkt: kein Schlüssel in der Sitzung. Die ElevenLabs-Musik-API gibt
 
 ## Assets hosten (stabile öffentliche Adresse)
 
-HeyGen-MCP: `create_asset_upload` (filename, contentType `video/mp4`, sizeBytes) liefert `upload_url`. Dann `PUT` der Datei mit Headern `content-type: video/mp4` und `x-amz-server-side-encryption: AES256`. Danach `complete_asset_upload`. Ergebnis: `https://resource2.heygen.ai/video/<asset_id>/original.mp4`, öffentlich, ohne Ablauf, mit Range-Unterstützung (ETag gleich MD5 der Datei). Das braucht der Worker für `social-reel.yml`. Maximal 200 MB.
+HeyGen-MCP: `create_asset_upload` (filename, contentType `video/mp4`, sizeBytes) liefert `upload_url`. Dann `PUT` der Datei mit Headern `content-type: video/mp4` und `x-amz-server-side-encryption: AES256`. Danach `complete_asset_upload`. Dazu die `upload_headers` aus der Antwort mitschicken (seit Dezember 2026 auch `if-none-match: *`). Ergebnis: eine **signierte** Adresse `https://resource2.heygen.ai/video/<asset_id>/original.mp4?Expires=…`, die rund sieben Tage gilt (geprüft 26.12.2026; ohne Signatur kommt 403). Mit der ganzen Adresse die Karte anlegen und vor dem Ablauf posten, sonst neu hochladen. Range wird unterstützt. Das braucht der Worker für `social-reel.yml`. Maximal 200 MB.
 
 ## Nicht benutzt
 

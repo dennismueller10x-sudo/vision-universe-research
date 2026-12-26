@@ -16,6 +16,11 @@ Nichts hier veröffentlicht etwas. Veröffentlicht wird nur im Approval Center d
 | `tools/compose.sh` | FFmpeg: Hintergrund (Variante `b` mit Clips), Bildfolge, Ton zu MP4 |
 | `tools/build_script.py` | Skript-DSL (`[[s2]]`, `[[e:name]]`, `{gesprochen|Anzeige}`, `**fett**`) zu Sprechtext und Zeitplan |
 | `tools/sfx_events.py` | Effekte aus den Ereignismarken des Skripts (statt fester Wortnummern) |
+| `tools/film.sh` | Alles in einem Schritt: Bilder, Effekte, Musik, Mischung, MP4 (auch ohne Stimme) |
+| `tools/blick.sh` | Kontaktbogen einzelner Zeitpunkte, kostenlose Vorschau vor der Stimme |
+| `tools/app-bilder.mjs` | Handybilder der eigenen Aktienseite und Story aus einer lokal gebauten Ausgabe |
+| `tools/lautpruefung.py` | Aussprache mit einem Lautmodell prüfen (KI, Namen) |
+| `templates/ki-beben-report/`, `ki-beben-aktien/`, `report-story/` | Muster für Report-Videos, siehe [REPORT_VIDEO.md](../../docs/studio/REPORT_VIDEO.md) |
 | `templates/tesla-ark/` | Referenzreel: Komposition, Zeitberechnung, Stimmentext, Caption |
 | `templates/meta-muse/` | Hook ab Bild 1, Zeichnungen, Handy-Mock-up, Hintergrundbilder |
 | `templates/quartalszahlen/` | datengesteuerte Zahlenvorlage (`data.json`), Beispiel Tesla Q3 |
@@ -55,7 +60,7 @@ tools/finalize_audio.sh mixraw.wav mix.wav
 bash tools/compose.sh b frames mix.wav out.mp4 timing.json [clip1.mp4 ...]
 ```
 
-Hosting und Karte: HeyGen-Asset-Upload (`create_asset_upload`, PUT, `complete_asset_upload`) liefert eine stabile öffentliche Adresse mit Range-Unterstützung. Danach Workflow **Social Reel vorbereiten** (`social.yml, Teil reel (vormals social-reel.yml)`, `action=prepare`) mit Content-ID, Video-Adresse und Caption.
+Hosting und Karte: HeyGen-Asset-Upload (`create_asset_upload`, PUT, `complete_asset_upload`) liefert eine signierte Adresse, die rund sieben Tage gilt. Danach Workflow **Social Reel vorbereiten** (`social.yml, Teil reel (vormals social-reel.yml)`, `action=prepare`) mit Content-ID, Video-Adresse und Caption.
 
 ## Hinweise
 
