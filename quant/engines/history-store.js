@@ -202,13 +202,19 @@ function createHistoryStore(options) {
    * alte adjustedClose-Werte rueckwirkend, und wer die alten behielte,
    * fuehrte eine Reihe, die nach einem Split still falsch ist.
    */
+  /* Was ein Anhaengen aendern wuerde, ohne Lesen und Schreiben: Grundlage fuer appendSeries und fuer den Probelauf
+     (sync-history-store --push --dry-run), damit beide dieselbe Rechnung zeigen. Eine gestrichene Kerze ist eine
+     Aenderung: sonst bliebe die alte Reihe mit dem Feiertag liegen. */
+  function planAppend(existing, incomingBars) {
+    const joined = Codec.mergeBars(existing ? existing.bars : [], incomingBars || []);
+    const open = withoutClosedDays(joined.bars);
+    return Object.assign({}, joined, { bars: open.bars, droppedClosed: open.dropped,
+      changed: joined.changed + open.dropped.length });
+  }
+
   async function appendSeries(ticker, incomingBars, seriesMeta) {
     const existing = await getSeries(ticker);
-    const joined = Codec.mergeBars(existing ? existing.bars : [], incomingBars || []);
-    /* Eine gestrichene Kerze ist eine Aenderung: sonst bliebe die alte Reihe mit dem Feiertag liegen. */
-    const open = withoutClosedDays(joined.bars);
-    const merged = Object.assign({}, joined, { bars: open.bars, droppedClosed: open.dropped,
-      changed: joined.changed + open.dropped.length });
+    const merged = planAppend(existing, incomingBars);
     const series = Object.assign({}, seriesMeta || {}, {
       ticker,
       securityId: (seriesMeta && seriesMeta.securityId) || (existing && existing.securityId) || null,
@@ -444,7 +450,7 @@ function createHistoryStore(options) {
   return {
     VERSION, codec, provider, market, dryRun,
     seriesPrefix, indexKey, usageKey, seriesKey, keyForTicker, tickerFromKey,
-    putSeries, getSeries, appendSeries,
+    putSeries, getSeries, appendSeries, planAppend,
     readIndex, writeIndex, rebuildIndexFromStorage, planBackfill,
     readUsage, writeUsage, measureStorage,
     budget: meter,

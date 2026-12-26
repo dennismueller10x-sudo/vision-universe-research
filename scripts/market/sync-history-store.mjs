@@ -284,7 +284,14 @@ async function main() {
       if (!payload.bars.length) return { skipped: true, ticker: m.ticker };
       const stored = await store.getSeries(m.ticker);
       if (stored) assertSeries(m, stored);
-      if (DRY_RUN) return { ok: true, ticker: m.ticker, bars: payload.bars.length, bytes: statSync(file).size };
+      /* Der Probelauf rechnet denselben Abgleich wie der echte (planAppend), schreibt aber nichts: so zeigt er vorher,
+         welche Kerzen gestrichen, hinzugefuegt oder ersetzt wuerden. Die Listing-Kuerzung bleibt dem echten Lauf. */
+      if (DRY_RUN) {
+        const plan = store.planAppend(stored, payload.bars);
+        return { ok: true, ticker: m.ticker, bars: plan.bars.length, bytes: statSync(file).size,
+          meta: { dryRun: true, skipped: plan.changed === 0, droppedClosed: plan.droppedClosed,
+                  barsAdded: plan.added, barsReplaced: plan.replaced } };
+      }
       /* Gekuerzt auf das juengste Listing (guard-listing-continuity.mjs):
          Zusammenfuehren allein brachte die Kerzen der frueheren Firma unter
          demselben Kuerzel zurueck. Deshalb hier: dauerhafte und Arbeitsreihe
@@ -311,12 +318,16 @@ async function main() {
 
     const symbols = {};
     let closedTitles = 0; const closedDates = {};
+    let otherTitles = 0, otherAdded = 0, otherReplaced = 0;
     for (const r of results) {
       if (!r) continue;
       if (r.error) { tally.failed++; failures.push(r.error); }
       else if (r.skipped) tally.skipped++;
       else {
         tally.ok++; tally.bars += r.bars; tally.bytes += r.bytes || 0;
+        if (r.meta && (r.meta.barsAdded || r.meta.barsReplaced)) {
+          otherTitles++; otherAdded += r.meta.barsAdded || 0; otherReplaced += r.meta.barsReplaced || 0;
+        }
         if (r.meta && r.meta.droppedClosed && r.meta.droppedClosed.length) {
           closedTitles++;
           for (const d of r.meta.droppedClosed) closedDates[d] = (closedDates[d] || 0) + 1;
@@ -341,6 +352,7 @@ async function main() {
       ? `  Handelsfreie Tage aus der Ablage gestrichen: ${closedTitles} Titel - ` +
         Object.entries(closedDates).sort().map(([d, n]) => `${d} (${n})`).join(", ")
       : "  Handelsfreie Tage: keine Kerze in der Ablage");
+    console.log(`  Neue oder ersetzte Kerzen${DRY_RUN ? " (Probelauf)" : ""}: ${otherTitles} Titel - ${otherAdded} neu, ${otherReplaced} ersetzt`);
     if (!DRY_RUN) {
       const idx = await store.readIndex();
       const merged = Object.assign({}, idx.symbols || {}, symbols);

@@ -16,7 +16,7 @@ const bar=(date,close=10)=>({securityId:member.securityId,date,close,adjustedClo
 function fixture(t){
  const dir=mkdtempSync(join(tmpdir(),'vu2-sync-'));t.after(()=>rmSync(dir,{recursive:true,force:true}));
  const files=['scripts/market/sync-history-store.mjs','scripts/market/preflight-zero-cost.mjs','scripts/market/storage/fs-driver.mjs',
- 'quant/engines/history-store.js','quant/engines/market-eod-gate.js','quant/engines/realtime/market-hours.js','quant/engines/bar-codec.js','quant/engines/zero-cost-guard.js','quant/engines/survivorship-control.js','quant/config/tiingo-scale.json',
+ 'quant/engines/history-store.js','quant/engines/market-eod-gate.js','quant/engines/realtime/market-hours.js','quant/engines/bar-codec.js','quant/engines/zero-cost-guard.js','quant/engines/survivorship-control.js','quant/config/tiingo-scale.json','quant/config/market-calendar.json',
  'scripts/market/benchmark-reference.mjs'];
  for(const f of files){mkdirSync(dirname(join(dir,f)),{recursive:true});copyFileSync(new URL(f,root),join(dir,f));}
  const universe=join(dir,'quant/data/market/scale/universe-TEST.json');mkdirSync(dirname(universe),{recursive:true});writeFileSync(universe,JSON.stringify({securities:[member]}));
@@ -87,6 +87,21 @@ test('push and restore roundtrip uses the same durable series and remains idempo
  const report=JSON.parse(readFileSync(join(f.dir,'report.json')));assert.equal(report.tally.unchanged,1);
  rmSync(f.workingDir,{recursive:true,force:true});result=f.run();assert.equal(result.status,0,result.stderr);
  assert.deepEqual(JSON.parse(readFileSync(f.cache)).bars,stored.bars);
+});
+test('dry-run push shows the closed-day bars it would strike and writes nothing; the real push strikes only them (26.12.2026)',async t=>{
+ const f=fixture(t);
+ const raw=createHistoryStore({driver:createFsDriver(join(f.dir,'durable')),provider:'tiingo',calendar:false});
+ const tage=['2026-12-22','2026-12-23','2026-12-24'];
+ await raw.putSeries(f.series([...tage,'2026-12-25'].map(d=>bar(d))));
+ f.local(f.series(tage.map(d=>bar(d))));
+ let r=f.run('push',['--dry-run']);assert.equal(r.status,0,r.stdout+r.stderr);
+ assert.match(r.stdout,/Handelsfreie Tage aus der Ablage gestrichen: 1 Titel - 2026-12-25 \(1\)/);
+ assert.match(r.stdout,/Neue oder ersetzte Kerzen \(Probelauf\): 0 Titel - 0 neu, 0 ersetzt/);
+ assert.equal((await raw.getSeries('TST')).bars.at(-1).date,'2026-12-25','der Probelauf schreibt nichts');
+ r=f.run('push');assert.equal(r.status,0,r.stdout+r.stderr);
+ assert.match(r.stdout,/Handelsfreie Tage aus der Ablage gestrichen: 1 Titel - 2026-12-25 \(1\)/);
+ assert.deepEqual((await raw.getSeries('TST')).bars,tage.map(d=>bar(d)),'nur die Feiertagskerze faellt weg, alles andere bleibt zeichengleich');
+ r=f.run('push');assert.match(r.stdout,/Handelsfreie Tage: keine Kerze in der Ablage/);
 });
 test('malformed cache and absent universe members cannot become a successful empty sync',t=>{
  const f=fixture(t);f.local({});let r=f.run('push');assert.equal(r.status,1);assert.match(r.stdout,/HISTORY_IDENTITY_MISMATCH/);
