@@ -2,7 +2,7 @@
  "schemaVersion": "vu-ti-api-3.0.0",
  "resultSchema": "vu-technical-analysis-2.0.0",
  "bundle": "ti-bundle-2.0.0",
- "generatedAt": "2026-12-25T05:56:53.014Z",
+ "generatedAt": "2026-12-26T06:14:17.486Z",
  "methodology": "quant/methodology/technical-intelligence-v2.json",
  "elliott": {
   "engine": "v3",
@@ -46,7 +46,7 @@
   "europe": "/quant/data/technical-intelligence/v3/europe/index.json"
  },
  "migration": "docs/technical-intelligence/API_V3_MIGRATION.md",
- "runtimeSec": 1213,
+ "runtimeSec": 2241,
  "projection": {
   "version": "elliott-projection-1.3.0",
   "store": "vu-elliott-projection-theses-1.0.0",
@@ -143,11 +143,11 @@
      "WAVE_5": 480
     },
     "failedSet": {
+     "G2+G3": 1319,
+     "G2+G3+G5": 762,
      "G3+G4": 3182,
      "G2+G3+G4+G5": 1895,
-     "G2+G3": 1319,
      "G3+G4+G5": 1146,
-     "G2+G3+G5": 762,
      "G2+G3+G4": 4422,
      "G2+G4+G5": 469,
      "G4": 473,
@@ -225,8 +225,8 @@
     "EBMT",
     "EFOR",
     "FULC",
-    "GPMT-P-A",
     "GWH",
+    "GPMT-P-A",
     "HL-P-B",
     "HR",
     "HZO",
@@ -234,9 +234,9 @@
     "MERC",
     "MRT",
     "MSGS",
+    "NXTC",
     "OGN",
     "OMH",
-    "NXTC",
     "OMEX",
     "PASG",
     "PCRX",
