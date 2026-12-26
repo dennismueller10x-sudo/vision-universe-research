@@ -2,85 +2,687 @@
  "schema": "vu-market-briefing-1.0.0",
  "method": "market-briefing-1.0.0",
  "kind": "CLOSE",
- "session": "2026-12-25",
- "generatedAt": "2026-12-26T02:21:32.015Z",
+ "session": "2026-12-24",
+ "generatedAt": "2026-12-25T05:21:42.131Z",
  "fresh": {
   "ok": true,
-  "session": "2026-12-25",
+  "session": "2026-12-24",
   "problems": []
  },
  "cards": [
   {
    "id": "overview",
    "type": "MARKET",
-   "kicker": "Wall Street am Freitag",
-   "title": "Wall Street kaum verändert",
-   "sub": null,
+   "kicker": "Wall Street am Donnerstag",
+   "title": "Die Weihnachtsrally ist da",
+   "sub": "Der S&P 500 stieg am verkürzten Handelstag um 0,8 % und schloss so hoch wie seit Mitte November nicht mehr. In sieben Handelstagen hat er 7,8 % gewonnen. Die Angst, die den Markt im Dezember drückte, ist schnell gewichen.",
    "stats": [
     {
      "label": "Nasdaq 100",
-     "value": 0,
+     "value": 0.53,
      "unit": "%",
-     "sub": "Woche +0,4 %"
+     "sub": "Woche +2,0 %"
     },
     {
      "label": "S&P 500",
-     "value": 0,
+     "value": 0.79,
      "unit": "%",
-     "sub": "Woche +1,8 %"
+     "sub": "Woche +2,9 %"
     },
     {
-     "label": "Nikkei 225",
-     "value": -0.6109834482628917,
+     "label": "Euro Stoxx 50",
+     "value": 1.0271807838179603,
      "unit": "%",
      "sub": "Tag"
     }
    ],
-   "chart": null,
+   "chart": {
+    "kind": "intraday",
+    "label": "Nasdaq 100 im Tagesverlauf, gegen Vortagesschluss",
+    "points": [
+     [
+      "2026-12-24T14:30:00.000Z",
+      0.468
+     ],
+     [
+      "2026-12-24T14:35:00.000Z",
+      0.572
+     ],
+     [
+      "2026-12-24T14:40:00.000Z",
+      0.653
+     ],
+     [
+      "2026-12-24T14:45:00.000Z",
+      0.695
+     ],
+     [
+      "2026-12-24T14:50:00.000Z",
+      0.771
+     ],
+     [
+      "2026-12-24T14:55:00.000Z",
+      0.733
+     ],
+     [
+      "2026-12-24T15:00:00.000Z",
+      0.771
+     ],
+     [
+      "2026-12-24T15:05:00.000Z",
+      0.799
+     ],
+     [
+      "2026-12-24T15:10:00.000Z",
+      0.871
+     ],
+     [
+      "2026-12-24T15:15:00.000Z",
+      0.732
+     ],
+     [
+      "2026-12-24T15:20:00.000Z",
+      0.764
+     ],
+     [
+      "2026-12-24T15:25:00.000Z",
+      0.756
+     ],
+     [
+      "2026-12-24T15:30:00.000Z",
+      0.836
+     ],
+     [
+      "2026-12-24T15:35:00.000Z",
+      0.769
+     ],
+     [
+      "2026-12-24T15:40:00.000Z",
+      0.813
+     ],
+     [
+      "2026-12-24T15:45:00.000Z",
+      0.78
+     ],
+     [
+      "2026-12-24T15:50:00.000Z",
+      0.8
+     ],
+     [
+      "2026-12-24T15:55:00.000Z",
+      0.791
+     ],
+     [
+      "2026-12-24T16:00:00.000Z",
+      0.812
+     ],
+     [
+      "2026-12-24T16:05:00.000Z",
+      0.794
+     ],
+     [
+      "2026-12-24T16:10:00.000Z",
+      0.896
+     ],
+     [
+      "2026-12-24T16:15:00.000Z",
+      0.845
+     ],
+     [
+      "2026-12-24T16:20:00.000Z",
+      0.844
+     ],
+     [
+      "2026-12-24T16:25:00.000Z",
+      0.825
+     ],
+     [
+      "2026-12-24T16:30:00.000Z",
+      0.837
+     ],
+     [
+      "2026-12-24T16:35:00.000Z",
+      0.705
+     ],
+     [
+      "2026-12-24T16:40:00.000Z",
+      0.695
+     ],
+     [
+      "2026-12-24T16:45:00.000Z",
+      0.687
+     ],
+     [
+      "2026-12-24T16:50:00.000Z",
+      0.748
+     ],
+     [
+      "2026-12-24T16:55:00.000Z",
+      0.729
+     ],
+     [
+      "2026-12-24T17:00:00.000Z",
+      0.805
+     ],
+     [
+      "2026-12-24T17:05:00.000Z",
+      0.781
+     ],
+     [
+      "2026-12-24T17:10:00.000Z",
+      0.67
+     ],
+     [
+      "2026-12-24T17:15:00.000Z",
+      0.681
+     ],
+     [
+      "2026-12-24T17:20:00.000Z",
+      0.679
+     ],
+     [
+      "2026-12-24T17:25:00.000Z",
+      0.705
+     ],
+     [
+      "2026-12-24T17:30:00.000Z",
+      0.605
+     ],
+     [
+      "2026-12-24T17:35:00.000Z",
+      0.529
+     ],
+     [
+      "2026-12-24T17:40:00.000Z",
+      0.457
+     ],
+     [
+      "2026-12-24T17:45:00.000Z",
+      0.509
+     ],
+     [
+      "2026-12-24T17:50:00.000Z",
+      0.516
+     ],
+     [
+      "2026-12-24T17:55:00.000Z",
+      0.533
+     ],
+     [
+      "2026-12-24T18:00:00.000Z",
+      0.489
+     ],
+     [
+      "2026-12-24T18:05:00.000Z",
+      0.347
+     ],
+     [
+      "2026-12-24T18:10:00.000Z",
+      0.39
+     ],
+     [
+      "2026-12-24T18:15:00.000Z",
+      0.39
+     ],
+     [
+      "2026-12-24T18:20:00.000Z",
+      0.39
+     ],
+     [
+      "2026-12-24T18:25:00.000Z",
+      0.39
+     ],
+     [
+      "2026-12-24T18:30:00.000Z",
+      0.39
+     ],
+     [
+      "2026-12-24T18:35:00.000Z",
+      0.315
+     ]
+    ],
+    "spy": [
+     [
+      "2026-12-24T14:30:00.000Z",
+      0.438
+     ],
+     [
+      "2026-12-24T14:35:00.000Z",
+      0.524
+     ],
+     [
+      "2026-12-24T14:40:00.000Z",
+      0.591
+     ],
+     [
+      "2026-12-24T14:45:00.000Z",
+      0.543
+     ],
+     [
+      "2026-12-24T14:50:00.000Z",
+      0.614
+     ],
+     [
+      "2026-12-24T14:55:00.000Z",
+      0.595
+     ],
+     [
+      "2026-12-24T15:00:00.000Z",
+      0.675
+     ],
+     [
+      "2026-12-24T15:05:00.000Z",
+      0.676
+     ],
+     [
+      "2026-12-24T15:10:00.000Z",
+      0.741
+     ],
+     [
+      "2026-12-24T15:15:00.000Z",
+      0.711
+     ],
+     [
+      "2026-12-24T15:20:00.000Z",
+      0.687
+     ],
+     [
+      "2026-12-24T15:25:00.000Z",
+      0.725
+     ],
+     [
+      "2026-12-24T15:30:00.000Z",
+      0.761
+     ],
+     [
+      "2026-12-24T15:35:00.000Z",
+      0.735
+     ],
+     [
+      "2026-12-24T15:40:00.000Z",
+      0.763
+     ],
+     [
+      "2026-12-24T15:45:00.000Z",
+      0.75
+     ],
+     [
+      "2026-12-24T15:50:00.000Z",
+      0.754
+     ],
+     [
+      "2026-12-24T15:55:00.000Z",
+      0.743
+     ],
+     [
+      "2026-12-24T16:00:00.000Z",
+      0.712
+     ],
+     [
+      "2026-12-24T16:05:00.000Z",
+      0.709
+     ],
+     [
+      "2026-12-24T16:10:00.000Z",
+      0.767
+     ],
+     [
+      "2026-12-24T16:15:00.000Z",
+      0.76
+     ],
+     [
+      "2026-12-24T16:20:00.000Z",
+      0.798
+     ],
+     [
+      "2026-12-24T16:25:00.000Z",
+      0.791
+     ],
+     [
+      "2026-12-24T16:30:00.000Z",
+      0.788
+     ],
+     [
+      "2026-12-24T16:35:00.000Z",
+      0.689
+     ],
+     [
+      "2026-12-24T16:40:00.000Z",
+      0.667
+     ],
+     [
+      "2026-12-24T16:45:00.000Z",
+      0.674
+     ],
+     [
+      "2026-12-24T16:50:00.000Z",
+      0.724
+     ],
+     [
+      "2026-12-24T16:55:00.000Z",
+      0.739
+     ],
+     [
+      "2026-12-24T17:00:00.000Z",
+      0.797
+     ],
+     [
+      "2026-12-24T17:05:00.000Z",
+      0.793
+     ],
+     [
+      "2026-12-24T17:10:00.000Z",
+      0.718
+     ],
+     [
+      "2026-12-24T17:15:00.000Z",
+      0.758
+     ],
+     [
+      "2026-12-24T17:20:00.000Z",
+      0.769
+     ],
+     [
+      "2026-12-24T17:25:00.000Z",
+      0.788
+     ],
+     [
+      "2026-12-24T17:30:00.000Z",
+      0.724
+     ],
+     [
+      "2026-12-24T17:35:00.000Z",
+      0.692
+     ],
+     [
+      "2026-12-24T17:40:00.000Z",
+      0.637
+     ],
+     [
+      "2026-12-24T17:45:00.000Z",
+      0.645
+     ],
+     [
+      "2026-12-24T17:50:00.000Z",
+      0.686
+     ],
+     [
+      "2026-12-24T17:55:00.000Z",
+      0.797
+     ]
+    ],
+    "month": {
+     "QQQ": [
+      [
+       "2026-11-23",
+       0
+      ],
+      [
+       "2026-11-24",
+       -1.986
+      ],
+      [
+       "2026-11-25",
+       -2.627
+      ],
+      [
+       "2026-11-27",
+       -0.006
+      ],
+      [
+       "2026-11-30",
+       1.094
+      ],
+      [
+       "2026-12-01",
+       2.915
+      ],
+      [
+       "2026-12-02",
+       2.339
+      ],
+      [
+       "2026-12-03",
+       3.246
+      ],
+      [
+       "2026-12-04",
+       0.519
+      ],
+      [
+       "2026-12-07",
+       -1.055
+      ],
+      [
+       "2026-12-08",
+       -0.2
+      ],
+      [
+       "2026-12-09",
+       0.409
+      ],
+      [
+       "2026-12-10",
+       -2.831
+      ],
+      [
+       "2026-12-11",
+       -1.607
+      ],
+      [
+       "2026-12-14",
+       -2.954
+      ],
+      [
+       "2026-12-15",
+       -3.763
+      ],
+      [
+       "2026-12-16",
+       -1.857
+      ],
+      [
+       "2026-12-17",
+       2.513
+      ],
+      [
+       "2026-12-18",
+       4.127
+      ],
+      [
+       "2026-12-21",
+       4.141
+      ],
+      [
+       "2026-12-22",
+       2.789
+      ],
+      [
+       "2026-12-23",
+       4.029
+      ],
+      [
+       "2026-12-24",
+       4.579
+      ]
+     ],
+     "SPY": [
+      [
+       "2026-11-23",
+       0
+      ],
+      [
+       "2026-11-24",
+       -0.486
+      ],
+      [
+       "2026-11-25",
+       -0.774
+      ],
+      [
+       "2026-11-27",
+       0.835
+      ],
+      [
+       "2026-11-30",
+       1.472
+      ],
+      [
+       "2026-12-01",
+       2.32
+      ],
+      [
+       "2026-12-02",
+       2.294
+      ],
+      [
+       "2026-12-03",
+       2.338
+      ],
+      [
+       "2026-12-04",
+       0.802
+      ],
+      [
+       "2026-12-07",
+       -0.159
+      ],
+      [
+       "2026-12-08",
+       0.287
+      ],
+      [
+       "2026-12-09",
+       0.341
+      ],
+      [
+       "2026-12-10",
+       -2.601
+      ],
+      [
+       "2026-12-11",
+       -2.354
+      ],
+      [
+       "2026-12-14",
+       -3.442
+      ],
+      [
+       "2026-12-15",
+       -4.668
+      ],
+      [
+       "2026-12-16",
+       -3.619
+      ],
+      [
+       "2026-12-17",
+       -0.436
+      ],
+      [
+       "2026-12-18",
+       0.706
+      ],
+      [
+       "2026-12-21",
+       1.272
+      ],
+      [
+       "2026-12-22",
+       0.887
+      ],
+      [
+       "2026-12-23",
+       1.682
+      ],
+      [
+       "2026-12-24",
+       2.484
+      ]
+     ]
+    }
+   },
    "source": "Indizes über ETF-Proxies (QQQ, SPY) · Tagesverlauf in 5-Minuten-Schritten, verzögert"
+  },
+  {
+   "id": "third-1",
+   "type": "THIRD",
+   "kicker": "Erholung",
+   "title": "+7,8 % in sieben Tagen",
+   "sub": "Nach einer Korrektur von 12 % bildete der S&P 500 am 20. November und am 15. Dezember zweimal einen Boden. Seitdem ist er um 7,8 % gestiegen und hat mehr als die Hälfte des Verlusts zurückgeholt. Er liegt jetzt über dem Zwischenhoch vom 2. Dezember. Für Anleger heißt das: Charttechnisch ist der Abwärtstrend gebrochen, die Bestätigung kommt erst, wenn die Gewinne nach den Feiertagen halten.",
+   "columns": null,
+   "bars": null,
+   "quote": null,
+   "stats": [
+    {
+     "label": "S&P 500 in 7 Handelstagen",
+     "value": 7.8,
+     "unit": "%",
+     "sub": "seit dem Tief am 15.12."
+    },
+    {
+     "label": "Korrektur davor",
+     "value": -12,
+     "unit": "%",
+     "sub": "Doppelboden 20.11. und 15.12."
+    },
+    {
+     "label": "S&P 500 am 24.12.",
+     "value": 0.79,
+     "unit": "%",
+     "sub": "verkürzter Handelstag"
+    }
+   ],
+   "line": null,
+   "compare": null,
+   "speaker": null,
+   "lead": true,
+   "source": "X · @biancoresearch, bestätigt über @MikeZaccardi und eigene Kursdaten · 24.12.2026",
+   "url": "https://x.com/biancoresearch/status/2136189028860940567",
+   "publisher": "X"
   },
   {
    "id": "indices",
    "type": "MARKET",
    "kicker": "Indizes",
-   "title": "Weltweit rot: Nikkei 225 am schwächsten",
+   "title": "Weltweit grün: Euro Stoxx 50 am stärksten",
    "bars": {
     "unit": "%",
     "rows": [
      {
       "label": "S&P 500",
-      "value": 0,
-      "sub": "Woche +1,8 %"
-     },
-     {
-      "label": "Nasdaq 100",
-      "value": 0,
-      "sub": "Woche +0,4 %"
-     },
-     {
-      "label": "Dow Jones",
-      "value": 0,
-      "sub": "Woche +1,9 %"
-     },
-     {
-      "label": "Russell 2000",
-      "value": 0,
-      "sub": "Woche +0,5 %"
-     },
-     {
-      "label": "Euro Stoxx 50",
-      "value": 0,
+      "value": 0.79,
       "sub": "Woche +2,9 %"
      },
      {
+      "label": "Nasdaq 100",
+      "value": 0.53,
+      "sub": "Woche +2,0 %"
+     },
+     {
+      "label": "Dow Jones",
+      "value": 0.87,
+      "sub": "Woche +2,9 %"
+     },
+     {
+      "label": "Russell 2000",
+      "value": 0.49,
+      "sub": "Woche +1,2 %"
+     },
+     {
+      "label": "Euro Stoxx 50",
+      "value": 1.03,
+      "sub": "Woche +3,1 %"
+     },
+     {
       "label": "Schwellenländer",
-      "value": 0,
-      "sub": "Woche +0,1 %"
+      "value": 0.3,
+      "sub": "Woche −0,7 %"
      },
      {
       "label": "Nikkei 225",
-      "value": -0.61,
-      "sub": "Woche −0,4 %"
+      "value": 0.7,
+      "sub": "Woche +1,4 %"
      }
     ]
    },
@@ -90,120 +692,73 @@
    "id": "megacaps",
    "type": "MARKET",
    "kicker": "Die Schwergewichte",
-   "title": "NVDA 0,0 %: größter Anstieg der Schwergewichte",
+   "title": "MSFT +1,4 %: größter Anstieg der Schwergewichte",
    "bars": {
     "unit": "%",
     "rows": [
      {
-      "label": "NVDA",
-      "value": 0,
-      "sub": "seit Hoch −41 %",
-      "highDate": "2026-10-06"
-     },
-     {
       "label": "MSFT",
-      "value": 0,
+      "value": 1.4,
       "sub": "seit Hoch −16 %",
       "highDate": "2026-11-04"
      },
      {
+      "label": "GOOGL",
+      "value": 1.21,
+      "sub": "seit Hoch −27 %",
+      "highDate": "2026-05-13"
+     },
+     {
       "label": "AAPL",
-      "value": 0,
+      "value": 0.95,
       "sub": "seit Hoch −4 %",
       "highDate": "2026-11-27"
      },
      {
-      "label": "AMZN",
-      "value": 0,
-      "sub": "seit Hoch −3 %",
-      "highDate": "2026-08-03"
-     },
-     {
       "label": "META",
-      "value": 0,
+      "value": 0.91,
       "sub": "seit Hoch −5 %",
       "highDate": "2026-09-24"
      },
      {
-      "label": "AVGO",
-      "value": 0,
-      "sub": "seit Hoch −17 %",
-      "highDate": "2026-06-02"
+      "label": "NVDA",
+      "value": 0.72,
+      "sub": "seit Hoch −41 %",
+      "highDate": "2026-10-06"
      },
      {
-      "label": "GOOGL",
-      "value": 0,
-      "sub": "seit Hoch −27 %",
-      "highDate": "2026-05-13"
+      "label": "AMZN",
+      "value": 0.36,
+      "sub": "seit Hoch −3 %",
+      "highDate": "2026-08-03"
+     },
+     {
+      "label": "AVGO",
+      "value": -0.32,
+      "sub": "seit Hoch −17 %",
+      "highDate": "2026-06-02"
      }
     ]
    },
    "source": "Tagesschlüsse · Hoch = höchster Schluss in 12 Monaten"
   },
   {
-   "id": "valuation",
-   "type": "OWN",
-   "kicker": "Bewertung",
-   "title": "NVDA: KGV seit dem Kurshoch um 41 % gesunken",
-   "sub": "Kurs geteilt durch den Gewinn je Aktie der letzten vier gemeldeten Quartale. Am jeweiligen 12-Monats-Hoch und am 25.12. (NVDA: Hoch vor 11 Wochen).",
-   "columns": {
-    "legend": [
-     "am Kurshoch",
-     "25.12.2026"
-    ],
-    "rows": [
-     {
-      "label": "NVDA",
-      "values": [
-       25.7,
-       15.2
-      ]
-     },
-     {
-      "label": "GOOGL",
-      "values": [
-       21,
-       15.3
-      ]
-     },
-     {
-      "label": "AVGO",
-      "values": [
-       51.7,
-       42.8
-      ]
-     },
-     {
-      "label": "MSFT",
-      "values": [
-       29,
-       24.4
-      ]
-     },
-     {
-      "label": "META",
-      "values": [
-       26.5,
-       25.1
-      ]
-     },
-     {
-      "label": "AAPL",
-      "values": [
-       40,
-       38.5
-      ]
-     },
-     {
-      "label": "AMZN",
-      "values": [
-       23,
-       22.2
-      ]
-     }
-    ]
-   },
-   "source": "SEC EDGAR (Gewinn je Aktie, verwässert) · eigene Rechnung"
+   "id": "third-2",
+   "type": "THIRD",
+   "kicker": "Stimme",
+   "title": "„Der größte Volatilitätseinbruch der Geschichte“",
+   "sub": "Charlie Bilello, Stratege bei Creative Planning, sieht im Absturz des Angstbarometers VIX ein gutes Zeichen für das kommende Jahr. Der VIX misst, wie stark Anleger Kursschwankungen erwarten. Fällt er so schnell, kehren Käufer zurück, die zuvor abgesichert oder ausgestiegen waren. Eine Garantie ist die Statistik nicht, sie beruht auf 23 Fällen.",
+   "columns": null,
+   "bars": null,
+   "quote": "Der Rückgang des VIX um 59 % in den letzten fünf Wochen ist der größte Volatilitätseinbruch der Geschichte. In allen 23 vergleichbaren Fällen stieg der S&P 500 im folgenden Jahr, im Schnitt um 23 %.",
+   "stats": null,
+   "line": null,
+   "compare": null,
+   "speaker": "Charlie Bilello (übersetzt)",
+   "lead": false,
+   "source": "X · @charliebilello · 24.12.2026",
+   "url": "https://x.com/charliebilello/status/2136194240736637220",
+   "publisher": "X"
   },
   {
    "id": "breadth",
@@ -213,22 +768,26 @@
    "pairs": [
     {
      "label": "Gestiegen / gefallen",
-     "a": 0,
-     "b": 0,
-     "total": 4988,
-     "sub": "0 % von 4.988 US-Aktien im Minus"
+     "a": 3316,
+     "b": 1466,
+     "total": 5021,
+     "sub": "29 % von 5.021 US-Aktien im Minus"
     },
     {
-     "label": "Schluss auf 52-Wochen-Hoch / -Tief",
+     "label": "52-Wochen-Hochs / -Tiefs",
      "a": 9,
      "b": 4,
-     "sub": "Vortag 9 / 4"
+     "sub": "Vortag 4 / 15"
     }
    ],
    "line": {
     "label": "Anteil der Aktien über ihrer 50-Tage-Linie",
     "unit": "%",
     "points": [
+     [
+      "2026-10-29",
+      39.82
+     ],
      [
       "2026-10-30",
       35.65
@@ -384,14 +943,85 @@
      [
       "2026-12-24",
       36.57
-     ],
-     [
-      "2026-12-25",
-      36.87
      ]
     ]
    },
    "source": "Vision Universe Marktbreite · US-Aktienuniversum · Tagesschluss"
+  },
+  {
+   "id": "third-3",
+   "type": "THIRD",
+   "kicker": "Tradition",
+   "title": "Sieben Jahre in Folge: Plus vor Weihnachten",
+   "sub": "Der S&P 500 schloss auch in diesem Jahr am letzten Handelstag vor Weihnachten im Plus. Laut Bespoke ist das das siebte Jahr in Folge, so eine Serie gab es zuletzt bis 1982. Der Zeitraum von den letzten fünf Handelstagen des Jahres bis zu den ersten zwei des neuen Jahres heißt an der Börse Weihnachtsrally. Laut LPL Financial brachte er dem S&P 500 im Schnitt 1,3 %, eine normale Woche nur 0,2 %.",
+   "columns": null,
+   "bars": null,
+   "quote": null,
+   "stats": null,
+   "line": null,
+   "compare": null,
+   "speaker": null,
+   "lead": false,
+   "source": "X · @bespokeinvest, bestätigt über eigene Kursdaten · 24.12.2026",
+   "url": "https://x.com/bespokeinvest/status/2136107933326778860",
+   "publisher": "X"
+  },
+  {
+   "id": "rates",
+   "type": "MARKET",
+   "kicker": "Zinsen und Sachwerte",
+   "title": "Anleihen, Gold und Bitcoin",
+   "bars": {
+    "unit": "bp",
+    "neutral": true,
+    "rows": [
+     {
+      "label": "US 2 Jahre",
+      "value": -1,
+      "sub": "4,85 %",
+      "kind": "bp"
+     },
+     {
+      "label": "US 5 Jahre",
+      "value": -1,
+      "sub": "4,86 %",
+      "kind": "bp"
+     },
+     {
+      "label": "US 10 Jahre",
+      "value": 1,
+      "sub": "5,04 %",
+      "kind": "bp"
+     },
+     {
+      "label": "US 30 Jahre",
+      "value": 1,
+      "sub": "5,43 %",
+      "kind": "bp"
+     }
+    ]
+   },
+   "bars2": {
+    "unit": "%",
+    "rows": [
+     {
+      "label": "Gold",
+      "value": 0.55,
+      "sub": "Woche −0,6 %"
+     },
+     {
+      "label": "Silber",
+      "value": 1.58,
+      "sub": "Woche −0,6 %"
+     },
+     {
+      "label": "Bitcoin",
+      "value": 4.64,
+      "sub": "Woche +4,5 %"
+     }
+    ]
+   },
+   "source": "Renditen: US Treasury, Bundesbank · bp = Basispunkte"
   },
   {
    "id": "movers",
@@ -403,19 +1033,19 @@
      "label": "Größte Anstiege",
      "rows": [
       {
-       "label": "A",
-       "sub": "Agilent Technologies",
-       "value": 0
+       "label": "XIFR",
+       "sub": "XPLR Infrastructure",
+       "value": 95.64
       },
       {
-       "label": "AA",
-       "sub": "Alcoa",
-       "value": 0
+       "label": "RPD",
+       "sub": "Rapid7",
+       "value": 13.76
       },
       {
-       "label": "AAL",
-       "sub": "American Airlines Group",
-       "value": 0
+       "label": "CYPH",
+       "sub": "Cypherpunk Technologies",
+       "value": 12.5
       }
      ]
     },
@@ -423,29 +1053,47 @@
      "label": "Größte Rückgänge",
      "rows": [
       {
-       "label": "ZWS",
-       "sub": "Zurn Elkay Water Solutions",
-       "value": 0
+       "label": "DPU",
+       "sub": "Nexpu",
+       "value": -14.85
       },
       {
-       "label": "ZTS",
-       "sub": "Zoetis Class A",
-       "value": 0
+       "label": "ATEX",
+       "sub": "Anterix",
+       "value": -5.45
       },
       {
-       "label": "ZTO",
-       "sub": "ZTO Express (Cayman)",
-       "value": 0
+       "label": "REAL",
+       "sub": "Therealreal",
+       "value": -4.94
       },
       {
-       "label": "ZS",
-       "sub": "Zscaler",
-       "value": 0
+       "label": "VSAT",
+       "sub": "Viasat",
+       "value": -4.63
       }
      ]
     }
    ],
    "source": "Liquide US-Aktien (≥ 20 Mio. USD Umsatz, ≥ 5 USD) · Tagesschluss"
+  },
+  {
+   "id": "third-4",
+   "type": "THIRD",
+   "kicker": "Inflation",
+   "title": "Goldman: KI treibt die Inflation – teils nur scheinbar",
+   "sub": "Die Kerninflation PCE, die die US-Notenbank am stärksten beachtet, liegt höher, als ihr lieb ist. Goldman Sachs schätzt, dass KI-bedingte Preise sie um knapp 0,5 Prozentpunkte erhöhen. Davon seien 0,3 Punkte echt und 0,2 Punkte ein Messfehler. Für Anleger zählt: Wenn die Notenbank das ähnlich sieht, muss sie weniger hart reagieren.",
+   "columns": null,
+   "bars": null,
+   "quote": "Wir schätzen, dass KI-bedingter Preisdruck die Kerninflation PCE im Jahresvergleich um knapp 0,5 Prozentpunkte erhöht. Davon sind 0,3 Punkte echt, 0,2 Punkte sind ein Messfehler.",
+   "stats": null,
+   "line": null,
+   "compare": null,
+   "speaker": "Goldman Sachs (übersetzt)",
+   "lead": false,
+   "source": "X · @MikeZaccardi, Notiz von Goldman Sachs · 24.12.2026",
+   "url": "https://x.com/MikeZaccardi/status/2136078437743726761",
+   "publisher": "X"
   },
   {
    "id": "picture",
@@ -461,44 +1109,107 @@
      "max": 4,
      "unit": "COUNT",
      "invert": false,
-     "previous": 1
+     "previous": 0
     },
     {
      "label": "Marktbreite",
      "text": "37 % über der 50-Tage-Linie",
-     "value": 36.87,
+     "value": 36.57,
      "min": 0,
      "max": 100,
      "unit": "PERCENT",
      "invert": false,
-     "previous": 36.57
+     "previous": 34.02
     },
     {
      "label": "Momentum",
-     "text": "−3,8 % über 3 Monate (Median)",
-     "value": -3.79,
+     "text": "−4,5 % über 3 Monate (Median)",
+     "value": -4.48,
      "min": -10,
      "max": 10,
      "unit": "PERCENT",
      "invert": false,
-     "previous": -4.48
+     "previous": -4.78
     },
     {
      "label": "Schwankung",
-     "text": "20,3 % Schwankung (SPY, 20 Tage)",
-     "value": 20.25,
+     "text": "21,0 % Schwankung (SPY, 20 Tage)",
+     "value": 20.96,
      "min": 0,
      "max": 40,
      "unit": "PERCENT",
      "invert": true,
-     "previous": 20.96
+     "previous": 20.88
     }
    ],
    "note": "Das Marktbild beschreibt den beobachteten Zustand aus festen Regeln. Es ist keine Prognose und keine Anlageberatung.",
    "source": "Vision Universe Market Pulse · Tagesschluss"
+  },
+  {
+   "id": "agenda",
+   "type": "AGENDA",
+   "kicker": "Ausblick",
+   "title": "Die nächsten Tage",
+   "sub": null,
+   "agenda": {
+    "days": [
+     {
+      "date": "2026-12-25",
+      "weekday": "Freitag",
+      "items": [
+       {
+        "kind": "markt",
+        "kindLabel": "Börsenkalender",
+        "label": "US-Börsen geschlossen (Weihnachten)",
+        "time": null,
+        "sub": null,
+        "source": "NYSE",
+        "url": "https://www.nyse.com/markets/hours-calendars"
+       }
+      ]
+     },
+     {
+      "date": "2026-12-28",
+      "weekday": "Montag",
+      "items": [
+       {
+        "kind": "markt",
+        "kindLabel": "Börsenkalender",
+        "label": "US-Börsen öffnen wieder regulär",
+        "time": null,
+        "sub": null,
+        "source": "NYSE",
+        "url": "https://www.nyse.com/markets/hours-calendars"
+       }
+      ]
+     }
+    ],
+    "counts": {
+     "markt": 2
+    }
+   },
+   "source": "Termine laut NYSE",
+   "sources": [
+    {
+     "label": "US-Börsen geschlossen (Weihnachten)",
+     "source": "NYSE",
+     "url": "https://www.nyse.com/markets/hours-calendars"
+    },
+    {
+     "label": "US-Börsen öffnen wieder regulär",
+     "source": "NYSE",
+     "url": "https://www.nyse.com/markets/hours-calendars"
+    }
+   ]
   }
  ],
- "dropped": [],
+ "dropped": [
+  {
+   "id": "valuation",
+   "title": "NVDA: KGV seit dem Kurshoch um 41 % gesunken",
+   "reason": "Redaktion: heute nicht im Heft"
+  }
+ ],
  "notes": {
   "forecast": "Beschreibung des beobachteten Zustands, keine Prognose, keine Anlageberatung.",
   "indices": "Indizes über ETF-Proxies; echte Indexstände sind eine Datenlücke (CAPABILITY_GAP)."
@@ -508,19 +1219,21 @@
   "considered": [
    {
     "id": "*",
-    "reason": "Technical-Daten nicht vom Handelstag (2026-12-24)"
+    "reason": "Technical-Daten nicht vom Handelstag (2026-12-23)"
    }
   ]
  },
  "counts": {
-  "MARKET": 4,
-  "OWN": 3,
-  "THIRD": 0,
-  "AGENDA": 0
+  "MARKET": 5,
+  "OWN": 2,
+  "THIRD": 4,
+  "AGENDA": 1
  },
  "summary": [
-  "Am Freitag, 25. Dezember 2026 bewegten sich der Nasdaq 100 0,0 %, der S&P 500 0,0 % und der Dow Jones 0,0 % (Tagesschluss).",
-  "Größte Bewegung unter den Schwergewichten: NVDA 0,0 %.",
-  "0 % von 4.988 US-Aktien schlossen im Minus; 4 Aktien schlossen auf einem 52-Wochen-Tief, 9 auf einem 52-Wochen-Hoch."
+  "Am Donnerstag, 24. Dezember 2026 gewannen der Nasdaq 100 0,5 %, der S&P 500 0,8 % und der Dow Jones 0,9 %.",
+  "+7,8 % in sieben Tagen (X).",
+  "Größte Bewegung unter den Schwergewichten: MSFT +1,4 %.",
+  "29 % von 5.021 US-Aktien schlossen im Minus; 4 neuen 52-Wochen-Tiefs standen 9 Hochs gegenüber.",
+  "Die Rendite zehnjähriger US-Staatsanleihen stieg um 1 Basispunkte auf 5,04 %."
  ]
 }
