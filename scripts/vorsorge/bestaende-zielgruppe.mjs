@@ -106,10 +106,17 @@ async function lg(isins, log) {
     try {
       const m = /href="([^"]*)"/.exec(p); if (m) p = m[1];
       const html = await (await hol(p.startsWith("http") ? p : LG + p, { headers: { Cookie: cookie } })).text();
-      const uuid = /documents-id\/([0-9a-f-]{36})\/Fundholdings\.csv/i.exec(html)?.[1];
-      if (!uuid) continue;
-      const b = lgCsv(await (await hol(`https://fundcentres.lgim.com/srp/documents-id/${uuid}/Fundholdings.csv`)).text());
-      if (b.positionen.length) out[isin] = b;
+      // Die Seite verlinkt Fundholdings.csv oder (neuere Fonds, 26.12.2026) Fundholdings.pdf; unter beiden Namen liefert
+      // fundcentres.landg.com dieselbe Korbdatei als CSV. Mehrere Klassen auf einer Seite: die Datei mit dieser ISIN.
+      const ids = [...new Set([...html.matchAll(/documents-id\/([0-9a-f-]{36})\/Fundholdings\.(csv|pdf)/gi)].map((m) => m[1] + "/Fundholdings." + m[2].toLowerCase()))];
+      let fallback = null;
+      for (const id of ids) {
+        const text = await (await hol(`${LG}/srp/documents-id/${id}`)).text();
+        const b = lgCsv(text); if (!b.positionen.length) continue;
+        if (new RegExp("ETF Trading ID,?\\s*" + isin).test(text)) { out[isin] = b; fallback = null; break; }
+        fallback = fallback || b;
+      }
+      if (!out[isin] && fallback) out[isin] = fallback;
     } catch (e) { log(`L&G ${isin}: ${e.message}`); }
   }
   return out;

@@ -1,6 +1,7 @@
 // Positionslisten hinter der Zielgruppen-Abfrage (UBS, L&G, First Trust): Parser ohne Netz.
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { ubsTabelle, lgCsv, ftJson } from "../../../scripts/vorsorge/bestaende-zielgruppe.mjs";
 
 test("UBS: Tabelle mit Kopfzeile, deutsche Zahlen", () => {
@@ -29,4 +30,16 @@ test("First Trust: Aktien ja, Optionsfonds nein", () => {
   assert.equal(eq.positionen[0].sektor, "Information Technology");
   const opt = ftJson({ fund_holdings_info: [{ value: "106.47", security_info: { security_name: "S&P 500 C", asset_class: "option" } }] });
   assert.equal(opt.positionen.length, 0);
+});
+
+test("UBS „SF“ ist synthetisch (Bestände dann laut Index)", async () => {
+  const { isSynth } = await import("../producer/build-ucits.mjs");
+  assert.equal(isSynth(null, "UBS S&P 500 Equal Weight SF UCITS ETF USD acc"), true);
+  assert.equal(isSynth(null, "UBS MSCI World Socially Responsible UCITS ETF"), false);
+  assert.equal(isSynth(null, "Invesco S&P 500 Swap UCITS ETF"), true);
+});
+
+test("L&G: Korbdatei auch unter dem Namen Fundholdings.pdf (neuere Fonds)", () => {
+  const src = readFileSync(new URL("../../../scripts/vorsorge/bestaende-zielgruppe.mjs", import.meta.url), "utf8");
+  assert.match(src, /Fundholdings\\\.\(csv\|pdf\)/);
 });
