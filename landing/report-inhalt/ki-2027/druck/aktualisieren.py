@@ -3,7 +3,7 @@
 Aufruf: python3 aktualisieren.py <basis.pdf> <alte-kacheln/> <neue-kacheln/> <ziel.pdf>
 Basis ist die Ausgabe vom 19.12.2026 (git show 50dd04b58:landing/report/ki-trends-2027/vision-universe-ki-2027.pdf).
 Braucht pymupdf und Playwright (pdf.mjs). Vorgehen: alte Textzeilen aus dem PDF entfernen, neue an derselben
-Grundlinie setzen (korrektur.html), Seite 13 ersetzen, Werbeseite KI als Seite 17 einfuegen (werbung.html).
+Grundlinie setzen (korrektur.html), App-Uebersicht ersetzen (Seite 14), Werbeseiten 11 und 18 einfuegen (werbung.html).
 """
 import sys, json, math, subprocess, tempfile, pathlib
 import pymupdf as mu
@@ -60,16 +60,18 @@ for n, s in S.items():
     s.neu("visionuniverse.de · Stand", f"visionuniverse.de · Stand {STAND} · Keine Anlageberatung", 600)
 
 s = S[1]
-s.neu("DEZEMBER 2026", "DEZEMBER 2026 · 19 SEITEN", 800, "r")
+s.neu("DEZEMBER 2026", "DEZEMBER 2026 · 20 SEITEN", 800, "r")
+s.neu("SEITE 14", "SEITE 15", 800)
 s.neu("+87 %", "+89 %", 900, "m")
 s.neu("Stand 19.12.", f"Stand {STAND}", 600, "r")
 
 s = S[2]
 s.neu("Anthropic hebt ab", [(800, "Anthropic hebt ab:"), (400, " 157,05 $, +89,2 % seit Börsengang,")])
 s.neu("über 2 Bio.", "rund 2,1 Bio. $ wert.", 400)
-q = [l for l in s.zeilen if "".join(x["text"] for x in l["spans"]) == "17"][0]
-s.weg.append(q["bbox"]); o = q["spans"][0]
-s.z.append(dict(x=q["bbox"][0], y=o["origin"][1], size=o["size"], farbe="#c8f531", w=800, neu=[(800, "18")], breite=q["bbox"][2] - q["bbox"][0], anker="r", grad=0))
+for alt_, neu_ in (("11", "12"), ("12", "13"), ("14", "15"), ("15", "16"), ("16", "17"), ("17", "19")):   # Inhalt
+    q = [l for l in s.zeilen if "".join(x["text"] for x in l["spans"]) == alt_][0]
+    s.weg.append(q["bbox"]); o = q["spans"][0]
+    s.z.append(dict(x=q["bbox"][0], y=o["origin"][1], size=o["size"], farbe="#c8f531", w=800, neu=[(800, neu_)], breite=q["bbox"][2] - q["bbox"][0], anker="r", grad=0))
 
 s = S[5]
 s.weg_("Nutz KI selbst")
@@ -129,7 +131,7 @@ def nummer(nr, alt_, neu_):
     l = [l for l in S[nr].zeilen if "".join(x["text"] for x in l["spans"]) == alt_ and l["bbox"][1] > 800][0]; o = l["spans"][0]
     S[nr].weg.append(l["bbox"])
     S[nr].z.append(dict(x=l["bbox"][0], y=o["origin"][1], size=o["size"], farbe="#%06x" % o["color"], w=900, neu=[(900, neu_)], breite=l["bbox"][2] - l["bbox"][0], anker="m", grad=0))
-nummer(17, "17", "18"); nummer(18, "18", "19")
+for a, b in ((11, 12), (12, 13), (14, 15), (15, 16), (16, 17), (17, 19), (18, 20)): nummer(a, str(a), str(b))
 
 reihe = sorted(S)
 (tmp / "k.json").write_text(json.dumps([dict(zeilen=S[n].z, roh=S[n].roh) for n in reihe]))
@@ -137,7 +139,7 @@ lauf = [subprocess.Popen(["node", hier / "pdf.mjs", hier / a, tmp / b, *c]) for 
         (("korrektur.html", "k.pdf", [tmp / "k.json"]), ("werbung.html", "w.pdf", []))]
 assert all(p.wait() == 0 for p in lauf)
 kp, wp = mu.open(tmp / "k.pdf"), mu.open(tmp / "w.pdf")
-assert len(kp) == len(reihe) and len(wp) == 2, (len(kp), len(wp))
+assert len(kp) == len(reihe) and len(wp) == 3, (len(kp), len(wp))
 for i, n in enumerate(reihe):
     p = doc[n - 1]
     for b in S[n].weg:
@@ -150,12 +152,13 @@ def voll(seite, quelle):
 gr = doc[0].rect
 doc.delete_page(12); voll(doc.new_page(12, gr.width, gr.height), 0)
 voll(doc.new_page(16, gr.width, gr.height), 1)
-assert len(doc) == 19
+voll(doc.new_page(10, gr.width, gr.height), 2)
+assert len(doc) == 20
 link = "https://www.visionuniverse.de/app/"
-for n, r in ((13, (34, 750, 561, 810)), (17, (34, 740, 260, 805)), (17, (450, 680, 561, 800))):
+for n, r in ((11, (34, 740, 561, 810)), (11, (34, 424, 280, 520)), (14, (34, 750, 561, 810)), (18, (34, 740, 260, 805)), (18, (450, 680, 561, 800))):
     doc[n - 1].insert_link({"kind": mu.LINK_URI, "from": mu.Rect(r), "uri": link})
 doc.set_metadata({**doc.metadata, "title": "KI-Beben 2027 – Vision Universe Report", "author": "Vision Universe", "modDate": mu.get_pdf_now()})
 doc.save(ziel, garbage=4, deflate=True, use_objstms=1)
 text = "".join(p.get_text() for p in mu.open(ziel))
-rest = [t for t in ("19.12.2026", "155,07", "+87 %", "86,8", "59-Fache", "≈ 59", "18 SEITEN", "18.12.2026") if t in text]
+rest = [t for t in ("19.12.2026", "155,07", "+87 %", "86,8", "59-Fache", "≈ 59", "18 SEITEN", "19 SEITEN", "18.12.2026") if t in text]
 print("Seiten:", len(mu.open(ziel)), "· veraltete Reste:", rest or "keine"); sys.exit(1 if rest else 0)
