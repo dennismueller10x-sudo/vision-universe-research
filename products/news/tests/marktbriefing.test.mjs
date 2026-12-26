@@ -523,3 +523,34 @@ test('MB-24 Kartenzahl: die Aufzählung ergibt die Summe, der Ausblick zählt mi
   assert.ok(kopf(mit).startsWith('<p>' + n + ' Karten: ') && kopf(mit).includes(' und der Ausblick. Indizes'), kopf(mit));
   assert.doesNotMatch(kopf(b), /Ausblick/);
 });
+
+test('MB-25 handelsfreier Tag der US-Börse (25.12.2026, 01.01.2027, Wochenende): keine Sitzung, latest.json bleibt auf der letzten echten', async () => {
+  const B = await import('../briefing/build.mjs');
+  for (const d of ['2026-12-25', '2027-01-01', '2026-12-26', '2026-12-27']) assert.equal(B.isTradingSession(d), false, d);
+  for (const d of ['2026-12-24', '2026-12-28', '2026-12-31', '2027-01-04']) assert.equal(B.isTradingSession(d), true, d);
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'mb-fei-'));
+  const data = path.join(tmp, 'data'), out = path.join(tmp, 'out');
+  const w = (base, rel, obj) => { const f = path.join(base, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, typeof obj === 'string' ? obj : JSON.stringify(obj)); };
+  const real = Engine.buildBriefing(inputs());
+  const mb = 'news/marktbriefing/';
+  w(out, mb + 'data/archive/2026-12-24.json', Object.assign({}, real, { session: '2026-12-24' }));
+  w(out, mb + 'data/archive/2026-12-25.json', Object.assign({}, real, { session: '2026-12-25' }));
+  w(out, mb + 'data/latest.json', Object.assign({}, real, { session: '2026-12-25' }));
+  w(out, mb + '2026-12-25/index.html', '<html></html>');
+  const run = (session) => {
+    w(data, '/quant/data/market/intelligence/market-pulse.json', { movers: { session, complete: true, gainers: [], losers: [] } });
+    return spawnSync(process.execPath, [path.join(root, 'products/news/briefing/build.mjs'), '--data', data, '--out', out, '--skip-if-current',
+      '--radar', path.join(tmp, 'kein-radar.json')], { encoding: 'utf8' });
+  };
+  for (const session of ['2026-12-25', '2027-01-01']) {
+    const r = run(session);
+    assert.equal(r.status, 0, r.stderr);
+    assert.match(r.stdout, /handelsfrei/);
+    assert.equal(JSON.parse(fs.readFileSync(path.join(out, mb + 'data/latest.json'))).session, '2026-12-24');
+    assert.ok(!fs.existsSync(path.join(out, mb + 'data/archive/' + session + '.json')));
+    assert.ok(!fs.existsSync(path.join(out, mb + session)));
+    assert.ok(!fs.existsSync(path.join(out, mb + 'data/archive/2026-12-25.json')));
+    assert.ok(fs.existsSync(path.join(out, mb + '2026-12-24/index.html')));
+  }
+  fs.rmSync(tmp, { recursive: true });
+});
