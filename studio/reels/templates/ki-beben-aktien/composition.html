@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>VU Studio – KI-Beben, Teil 2: Die Firmen hinter dem KI-Boom</title>
+<style>
+@font-face{font-family:Inter;src:url(assets/inter-latin.woff2) format("woff2");font-weight:100 900}
+:root{--bg:#08080a;--lime:#c8f531;--red:#e0242f}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg)}html.ovl,html.ovl body{background:transparent!important}
+body{font-family:Inter,sans-serif;color:#fff;-webkit-font-smoothing:antialiased;position:relative;font-variant-numeric:tabular-nums}
+.a{position:absolute}.l{color:var(--lime)}
+.big{font-weight:900;letter-spacing:-.055em;line-height:1.02;white-space:nowrap}
+.tag{display:inline-flex;font-size:33px;font-weight:900;letter-spacing:.06em;line-height:1}.tag b{background:var(--lime);color:#0b0b0b;padding:17px 21px}.tag i{font-style:normal;background:#fff;color:#0b0b0b;padding:17px 21px}
+#sub{left:64px;right:64px;top:1420px;height:150px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:56px;line-height:1.15;letter-spacing:-.015em;text-shadow:0 4px 28px #000}#sub b{color:var(--lime);font-weight:900}
+.kopf{position:absolute;left:64px;top:300px;width:980px;opacity:0;transform-origin:0 50%}
+.sl{position:absolute;top:0;left:0;width:0;height:0}.sl canvas{position:absolute}.sl .lo{position:absolute;top:1262px;width:88px;height:88px;border-radius:22px;background:#fff;overflow:hidden;display:flex;align-items:center;justify-content:center}.sl .lo img{width:100%;height:100%;object-fit:contain}
+.sl .na{position:absolute;top:1360px;left:-150px;width:300px;text-align:center;font-weight:800;font-size:36px;letter-spacing:-.02em}
+.sl .we{position:absolute;font-weight:900;letter-spacing:-.06em;line-height:1;white-space:nowrap;text-align:center;width:460px;text-shadow:0 4px 30px #000}
+.sl .wa{position:absolute;width:400px;text-align:center}.sl .wa span{display:inline-block;background:#fff;color:#0b0b0b;border-radius:80px;font-weight:900;font-size:84px;letter-spacing:-.05em;padding:18px 40px;box-shadow:0 20px 60px #000}
+.sl .wa em{font-style:normal;font-weight:800;font-size:34px;letter-spacing:-.02em;display:block;margin-top:-4px;line-height:1.1}.sl .wa span{line-height:1}
+.fr{position:absolute;left:64px;width:952px;height:196px;border-radius:40px;display:flex;align-items:center;gap:36px;padding:0 44px;font-weight:900;font-size:62px;letter-spacing:-.045em;line-height:1.05;opacity:0;box-shadow:0 30px 80px rgba(0,0,0,.7)}.fr u{text-decoration:none;font-size:150px;letter-spacing:-.07em;width:96px;text-align:center}
+.bl{position:absolute;left:0;top:0;width:620px;height:877px;transform-origin:0 50%}.bl img{position:absolute;inset:0;width:100%;height:100%;border-radius:0 8px 8px 0}.bl .r{transform:scaleX(-1);border-radius:8px 0 0 8px}.bl u{position:absolute;inset:0;background:#000}
+.tel{position:absolute;top:640px;width:520px;height:1106px;border-radius:80px;background:#0b0b0b;padding:16px;box-shadow:0 50px 130px rgba(0,0,0,.85),0 0 0 3px #5b6066,inset 0 0 0 4px #2a2d31}.tel>div{position:relative;width:488px;height:1074px;border-radius:66px;overflow:hidden;background:#000}.tel .s{position:absolute;left:0;top:26px;width:488px}.tel .k{position:absolute;left:0;top:34px;width:488px}
+</style></head><body>
+<div class="a" style="inset:0;background:var(--bg)"></div>
+<div id="foto" class="a" style="inset:0;overflow:hidden"><img id="fimg" class="a" src="assets/explosion.jpg" style="height:1500px;left:-480px;top:0"><div class="a" style="inset:0;background:linear-gradient(180deg,rgba(8,8,10,.72) 0,rgba(8,8,10,.62) 45%,#08080a 80%)"></div></div>
+<div class="a" id="glow" style="left:-60px;top:300px;width:1200px;height:1200px;background:radial-gradient(closest-side,rgba(200,245,49,.17),rgba(200,245,49,0))"></div>
+<div id="saeulen" class="a" style="inset:0"><div class="a" id="boden" style="left:64px;width:952px;top:1250px;height:4px;background:#3a3d42"></div></div>
+<div id="buch" class="a" style="left:0;top:0;width:0;height:0;transform-origin:0 0;display:none"><div id="bp" class="a" style="left:0;top:0;width:620px;height:877px;perspective:2600px;perspective-origin:0 50%"></div></div>
+<div id="abd" class="a" style="inset:0;background:#08080a;opacity:0"></div>
+<img id="logo" class="a" src="assets/logo-weiss.png" style="left:64px;top:92px;width:400px">
+<div id="kick" class="a tag" style="left:64px;top:212px"></div>
+<div class="kopf" id="k1"><div class="big" style="font-size:150px">1 $ Umsatz.</div><div class="big l" style="font-size:150px">69 $ wert?</div></div>
+<div class="kopf" id="k2"><div class="big" style="font-size:128px">Beide wachsen</div><div class="big l" style="font-size:128px">fast gleich.</div></div>
+<div class="kopf" id="k3"><div class="big l" style="font-size:235px;letter-spacing:-.07em">Warum?</div></div>
+<div class="kopf" id="k4"><div class="big" style="font-size:128px">Die Firmen</div><div class="big l" style="font-size:96px">hinter dem KI-Boom</div></div>
+<div class="kopf" id="n1"><div class="big l" style="font-size:150px">Nvidia</div><div class="big" style="font-size:76px;margin-top:6px">baut die Chips.</div></div>
+<div class="kopf" id="n2"><div class="big l" style="font-size:150px">Micron</div><div class="big" style="font-size:76px;margin-top:6px">baut den Speicher.</div></div>
+<div class="kopf" id="n3"><div class="big l" style="font-size:150px">Anthropic</div><div class="big" style="font-size:76px;margin-top:6px">baut die KI selbst.</div></div>
+<div class="kopf" id="n4"><div class="big l" style="font-size:150px">Palantir</div><div class="big" style="font-size:66px;margin-top:6px">bringt KI zu Staat<br>und Firmen.</div></div>
+<div class="kopf" id="w1" style="top:560px"><div class="big" style="font-size:112px">Die Börse bezahlt<br>nicht, was <span id="strich" style="position:relative">war.<i class="a" id="st" style="left:-8px;top:52%;height:16px;width:0;background:var(--red)"></i></span></div></div>
+<div class="kopf" id="w2" style="top:850px"><div class="big" style="font-size:112px">Sie bezahlt, was</div><div class="big l" style="font-size:152px;letter-spacing:-.06em">kommen soll.</div></div>
+<div class="kopf" id="q0"><div class="big" style="font-size:112px">3 Fragen</div><div class="big l" style="font-size:112px">zu jedem Preis.</div></div>
+<div class="fr" id="q1" style="top:600px;background:var(--lime);color:#0b0b0b"><u>1</u>Wie schnell wächst der Umsatz?</div>
+<div class="fr" id="q2" style="top:826px;background:#fff;color:#0b0b0b"><u>2</u>Wächst der Gewinn mit?</div>
+<div class="fr" id="q3" style="top:1052px;background:var(--red)"><u>3</u>Wie viel Wachstum ist schon bezahlt?</div>
+<div id="gratis" class="a" style="left:790px;top:330px;width:250px;height:250px;border-radius:50%;background:var(--red);opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;line-height:1.05;box-shadow:0 0 0 10px #0b0b0b"><span style="font-size:94px;letter-spacing:-.05em">0 €</span><span style="font-size:33px;margin-top:6px">20 Seiten</span></div>
+<div id="fuss" class="a" style="left:0;right:0;top:1262px;text-align:center;opacity:0"><span style="display:inline-block;background:var(--lime);color:#0b0b0b;border-radius:80px;font-weight:900;font-size:58px;letter-spacing:-.035em;padding:24px 44px">visionuniverse.de/aktienreport</span></div>
+<div id="app" class="a" style="inset:0;opacity:0;overflow:hidden;background:#050605">
+<div class="a" style="left:-260px;top:500px;width:1600px;height:1600px;background:radial-gradient(closest-side,rgba(200,245,49,.42),rgba(200,245,49,0))"></div>
+<div class="tel" id="t2"><div><img class="s" id="l2" src="assets/PLTR-lang.png"><div class="a" style="left:0;top:0;width:488px;height:120px;background:linear-gradient(180deg,#000 74%,rgba(0,0,0,0))"></div><img class="k" src="assets/PLTR-kopf.png"></div></div>
+<div class="tel" id="t1"><div><img class="s" id="l1" src="assets/NVDA-lang.png"><div class="a" style="left:0;top:0;width:488px;height:120px;background:linear-gradient(180deg,#000 74%,rgba(0,0,0,0))"></div><img class="k" src="assets/NVDA-kopf.png"></div></div>
+<div class="a" style="inset:0;background:linear-gradient(180deg,rgba(5,6,5,0) 63%,#050605 70.5%)"></div>
+<img class="a" src="assets/logo-weiss.png" style="left:64px;top:92px;width:400px">
+<div class="kopf" id="a1" style="top:250px"><div class="big" style="font-size:128px">Alle Zahlen.<br><span class="l">Jede Aktie.</span></div></div>
+<div class="kopf" id="a3" style="top:250px"><div class="big l" style="font-size:164px">Unsere App.</div></div>
+<div id="pille" class="a" style="left:0;right:0;top:1290px;text-align:center;opacity:0"><span style="display:inline-block;background:var(--lime);color:#0b0b0b;border-radius:90px;font-weight:900;font-size:80px;letter-spacing:-.04em;padding:32px 64px;box-shadow:0 20px 70px #000">Bald verfügbar</span></div></div>
+<div id="sub" class="a"></div>
+<div id="fin" class="a" style="left:0;right:0;top:800px;text-align:center;opacity:0"><img src="assets/logo-weiss.png" style="width:760px"><div style="font-weight:900;font-size:44px;letter-spacing:.14em;color:var(--lime);margin-top:64px">APP</div><div style="font-weight:700;font-size:42px;color:#a7abb1;margin-top:16px">Bald verfügbar</div></div>
+<script>
+const $=i=>document.getElementById(i),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),sg=(t,a,b)=>cl((t-a)/(b-a)),eo=x=>1-Math.pow(1-x,3),io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,mix=(a,b,k)=>a+(b-a)*k,back=x=>x<=0?0:1+2.2*Math.pow(x-1,3)+1.2*Math.pow(x-1,2);
+const SUBS=window.SUBS||[],SC=TM.sc,E=TM.ev,END=SC[6],A=SC[5],W=620,H=877;
+if(new URLSearchParams(location.search).get('ovl')==='1')document.documentElement.classList.add('ovl');
+/* Saeulen: ein Block = 1 $ Boersenwert je 1 $ Jahresumsatz. v = genauer Wert, txt = Anzeige, Quelle in README. */
+const F=[{id:'nv',name:'Nvidia',logo:'NVDA',v:9.4,txt:'9 $',w:'+103 %'},{id:'mu',name:'Micron',logo:'MU',v:4.7,txt:'5 $',w:'+366 %'},{id:'an',name:'Anthropic',logo:'ANT',v:59.5,txt:'60 $',w:'12×'},{id:'pl',name:'Palantir',logo:'PLTR',v:68.8,txt:'69 $',w:'+96 %'}];
+const BH=7,FU=1250; // Pixel je Dollar, Grundlinie
+for(const f of F)$('saeulen').insertAdjacentHTML('beforeend',`<div class="sl" id="${f.id}"><canvas width="300" height="700" id="${f.id}c"></canvas><div class="we" id="${f.id}w"></div><div class="lo" style="left:-44px"><img src="assets/logo-${f.logo}.png"></div><div class="na">${f.name}</div><div class="wa" id="${f.id}g" style="left:-200px"><span>${f.w}<em>Umsatz</em></span></div></div>`);
+const P=n=>`assets/h-${String(n).padStart(2,'0')}.jpg`;
+$('bp').innerHTML=Array.from({length:10},(_,i)=>`<div class="bl" id="b${i}"><img class="v" id="v${i}" src="${P(2*i+1)}"><img class="r" id="r${i}" src="${P(2*i+2)}"><u id="u${i}"></u></div>`).join('');
+const PK=[[E.rep,0],[E.rep+.35,0],[E.rep+1.9,8],[E.url-.75,8],[E.url+.05,0]];
+const kurve=(K,t)=>{if(t<=K[0][0])return K[0].slice(1);for(let i=1;i<K.length;i++)if(t<K[i][0]){const a=K[i-1],b=K[i],k=io(sg(t,a[0],b[0]));return a.slice(1).map((v,j)=>mix(v,b[j+1],k))}return K.at(-1).slice(1)};
+/* Lage der Saeulen: x-Mitte und Breite; erst zwei, ab f0 vier */
+const X={nv:[[E.f0-.1,300,220],[E.f0+.6,190,176]],pl:[[E.f0-.1,780,220],[E.f0+.6,890,176]],mu:[[E.f0,423,176]],an:[[E.f0,656,176]]};
+const AN={nv:E.nv+.25,pl:E.pl+.2,mu:E.f0+.35,an:E.f0+.5},FOK=[[0,null],[E.f1,'nv'],[E.f2,'mu'],[E.f3,'an'],[E.f4,'pl']];
+const TAGS=[[0,'KI-BEBEN 2027','TEIL 2'],[E.f0,'DIE FIRMEN','HINTER DEM KI-BOOM'],[E.war,'AKTIEN-CHECK','AUS DEM REPORT'],[E.rep,'REPORT','KOSTENLOS LESEN']];
+const zeig=(id,t,a,b)=>{const k=a<=0?1:back(sg(t,a,a+.36)),o=(a<=0?1:sg(t,a,a+.1))*(1-sg(t,b-.12,b)),e=$(id);e.style.opacity=o;e.style.transform=`translateY(${(1-k)*70}px) scale(${.92+.08*k})`};
+function render(t){
+ const s4=SC[3];
+ $('foto').style.opacity=1-.75*sg(t,SC[1]-.2,SC[1]+.5);$('fimg').style.transform=`scale(${1+.1*sg(t,0,SC[1])})`;
+ let g=TAGS[0];for(const x of TAGS)if(t>=x[0]-.05)g=x;$('kick').innerHTML=`<b>${g[1]}</b><i>${g[2]}</i>`;$('kick').style.transform=`translateX(${-60*(1-eo(sg(t,g[0]-.05,g[0]+.25)))*(g[0]>0)}px)`;
+ zeig('k1',t,0,E.gleich);zeig('k2',t,E.gleich,E.warum);zeig('k3',t,E.warum,E.f0);zeig('k4',t,E.f0,E.f1);zeig('n1',t,E.f1,E.f2);zeig('n2',t,E.f2,E.f3);zeig('n3',t,E.f3,E.f4);zeig('n4',t,E.f4,s4);
+ $('k1').style.transform=`scale(${1+.07*Math.exp(-t*7)})`;
+ const so=1-sg(t,s4-.15,s4+.2);$('saeulen').style.opacity=so;$('saeulen').style.display=so?'block':'none';
+ let fk=null;for(const x of FOK)if(t>=x[0])fk=x[1];
+ if(so)for(const f of F){const e=$(f.id),[x,b]=kurve(X[f.id],t),a=AN[f.id];e.style.transform=`translateX(${x}px)`;
+  const da=f.id==='nv'||f.id==='pl'?1:sg(t,E.f0+.2,E.f0+.5),hell=fk&&fk!==f.id?.3:1;e.style.opacity=da*hell;
+  const dau=.35+f.v*.013,v=f.v*eo(sg(t,a,a+dau)),n=Math.round(v),c=$(f.id+'c'),q=c.getContext('2d');c.style.left=-b/2+'px';c.style.top=FU-700+'px';c.width=b;q.clearRect(0,0,b,700);if(f.id==='pl'&&t<a){q.fillStyle='rgba(200,245,49,.13)';q.fillRect(0,700-69*BH,b,69*BH)}
+  for(let i=0;i<n;i++){q.fillStyle=f.id==='pl'||f.id==='an'?(i%2?'#c8f531':'#b9e52a'):(i%2?'#fff':'#dfe1dc');q.fillRect(0,700-(i+1)*BH,b,BH-2)}
+  const w=$(f.id+'w'),gr=b>200?120:88;w.textContent=t>=a?(t<a+dau?Math.max(1,n)+' $':f.txt):'? $';w.style.fontSize=gr+'px';w.style.left='-230px';w.style.top=FU-n*BH-gr-14+'px';w.style.color=f.id==='pl'||f.id==='an'?'#c8f531':'#fff';
+  /* Wachstum: erst Nvidia/Palantir im Vergleich, spaeter je Firma */
+  const gz=f.id==='nv'?[[E.wn,E.warum]]:f.id==='pl'?[[E.wp,E.warum]]:f.id==='mu'?[[E.f2z,E.f3]]:[[E.f3z,E.f4]];const z=gz.find(y=>t>=y[0]&&t<y[1]),G=$(f.id+'g');G.style.opacity=z?sg(t,z[0],z[0]+.1)*(1-sg(t,z[1]-.12,z[1])):0;
+  if(z){G.style.top=(f.id==='an'||f.id==='pl'?FU-330:FU-n*BH-gr-190)+'px';G.style.transform=`scale(${(.6+.4*back(sg(t,z[0],z[0]+.35)))*(b>200?1.05:1)})`}}
+ zeig('w1',t,E.war,E.frag);zeig('w2',t,E.wird,E.frag);$('st').style.width=eo(sg(t,E.wird-.75,E.wird-.4))*118+'%';$('w1').style.opacity*=1-.45*sg(t,E.wird,E.wird+.3);
+ zeig('q0',t,E.frag,E.rep);zeig('q1',t,E.q1,E.rep);zeig('q2',t,E.q2,E.rep);zeig('q3',t,E.q3,E.rep);
+ /* Seite 6 des Reports liegt im Check abgedunkelt dahinter, danach blaettert das Heft */
+ const buch=t>=s4-.2&&t<A+.2;$('buch').style.display=buch?'block':'none';$('abd').style.opacity=t<E.rep-.05&&buch?mix(1,.88,sg(t,s4-.1,s4+.5)):0;
+ if(buch){const check=t<E.rep-.05,p=check?3:kurve(PK,t)[0],r=check?-7+3*sg(t,s4,E.rep):mix(-4,1.5,sg(t,E.rep,A)),s=check?1.72:mix(.96,1.03,sg(t,E.rep,A)),mt=check?0:cl(p)*(1-cl(p-9)),fx=check?-W/2:mix(W/2,0,io(cl(mt))),ma=check?s:s*mix(1,.84,io(cl(mt)));
+  $('buch').style.transform=`translate(540px,${check?860:790}px) rotate(${r}deg) scale(${ma}) translate(${-fx}px,${-H/2}px)`;$('buch').style.opacity=check?sg(t,s4-.1,s4+.4):sg(t,E.rep-.05,E.rep+.1);
+  for(let i=0;i<10;i++){const f=cl(p-i),e=$('b'+i),hin=f>.5,vis=i>=Math.floor(p)-1&&i<=Math.ceil(p)+1;e.style.display=vis?'block':'none';if(!vis)continue;e.style.zIndex=f>0&&f<1?80:hin?20+i:60-i;e.style.transform=`rotateY(${-180*f}deg)`;$('v'+i).style.visibility=hin?'hidden':'visible';$('r'+i).style.visibility=hin?'visible':'hidden';$('u'+i).style.opacity=f>0&&f<1?.42*Math.sin(Math.PI*f):0}}
+ const gk=back(sg(t,E.url-.1,E.url+.25));$('gratis').style.opacity=sg(t,E.url-.1,E.url)*(1-sg(t,A-.1,A));$('gratis').style.transform=`rotate(9deg) scale(${.5+.5*gk})`;
+ const u=back(sg(t,E.url+.3,E.url+.65));$('fuss').style.opacity=sg(t,E.url+.3,E.url+.42)*(1-sg(t,A-.05,A+.15));$('fuss').style.transform=`scale(${.7+.3*u})`;
+ const f=sg(t,END,END+.3);$('fin').style.opacity=eo(sg(t,END+.05,END+.45));$('kick').style.opacity=$('logo').style.opacity=$('glow').style.opacity=t<A+.2?1:0;$('foto').style.display=t<A+.2?'block':'none';
+ const ao=sg(t,A-.12,A+.2)*(1-f);$('app').style.opacity=ao;$('app').style.display=ao?'block':'none';if(ao){zeig('a1',t,E.app1,E.app3);zeig('a3',t,E.app3,END+9);
+  const kp=eo(sg(t,A-.05,A+.7)),y=io(sg(t,A+.7,END+.4));$('t1').style.left='40px';$('t2').style.left='520px';$('t1').style.transform=`translateY(${(1-kp)*900}px) rotate(${-5+2*y}deg) scale(${1+.03*y})`;$('t2').style.transform=`translateY(${(1-eo(sg(t,A+.12,A+.9)))*1000+60}px) rotate(${5-2*y}deg) scale(${1+.03*y})`;
+  /* bewusst kein Scrollen: weiter unten stehen Urteile ("Sehr stark") und Jahreswerte, die neben den Quartalszahlen verwirren */
+  const pk=back(sg(t,E.bald,E.bald+.36));$('pille').style.opacity=sg(t,E.bald,E.bald+.1);$('pille').style.transform=`scale(${.6+.4*pk})`}
+ const c=t<A?SUBS.find(x=>t>=x[0]&&t<x[1]):null;$('sub').innerHTML=c?'<div>'+c[2]+'</div>':''}
+window.render=render;Promise.all([document.fonts.ready,...[...document.images].map(i=>i.decode().catch(()=>0))]).then(()=>{render(0);window.__ready=true});
+</script></body></html>

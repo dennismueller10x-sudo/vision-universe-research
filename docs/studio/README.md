@@ -12,6 +12,7 @@ Einstieg für jede neue Sitzung, in der ein Reel entstehen soll. Stand 2026-10-2
 | Datei | Inhalt |
 |---|---|
 | [NEUES_REEL_ABLAUF.md](NEUES_REEL_ABLAUF.md) | Schritt für Schritt vom Thema bis zur Karte im Approval Center, mit Freigaben und Kosten |
+| [REPORT_VIDEO.md](REPORT_VIDEO.md) | **Aus einem Report wird ein Video:** freigegebenes Muster (Hauptvideo, Teil 2, Story) mit Aufbau, Entscheidungen und Ablauf; Skill `report-video` |
 | [REEL_PLAYBOOK.md](REEL_PLAYBOOK.md) | Formel (Hook 70 → Spike 90 → Peak/Release → Re-Hook → Beweis → Teilen), Formate, Hook-Score, Checklisten, Messplan |
 | [REEL_RESEARCH.md](REEL_RESEARCH.md) | Belege: eigene Zahlen, 332 Finanz-Reels, Nischen, Kallaway, HeyGen-Video |
 | [HEYGEN_API.md](HEYGEN_API.md) | HeyGen-Schnittstellen, Stimmen, Preise, Fallstricke |
