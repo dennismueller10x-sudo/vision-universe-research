@@ -46,6 +46,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const Catalog = require(join(root, "quant/engines/multi-asset/instrument-catalog.js"));
 const Contract = require(join(root, "quant/api/multi-asset-contract.js"));
 const Tiingo = require(join(root, "providers/tiingo/adapter.js"));
+const EodGate = require(join(root, "quant/engines/market-eod-gate.js"));
 const Ecb = require(join(root, "providers/ecb/adapter.js"));
 const Treasury = require(join(root, "providers/us-treasury/adapter.js"));
 const NyFed = require(join(root, "providers/nyfed/adapter.js"));
@@ -363,6 +364,11 @@ async function main() {
     if (inst.status === "ACTIVE" || inst.status === "LICENSE_PENDING") {
       try {
         series = await fetchSeries(inst);
+        /* Tagesreihen einer Boerse im Kalender: keine Bar an handelsfreien Tagen (quant/engines/market-eod-gate.js). */
+        if (series && series.frequency === "DAILY" && inst.sessionExchange && !series.noCopy) {
+          const c = EodGate.dropClosedDays(series.points, CALENDAR, inst.sessionExchange);
+          if (c.dropped.length) { series.points = c.points; note(inst.symbol, `${c.dropped.length} Bar(s) an handelsfreien Tagen verworfen: ${c.dropped.slice(-5).join(", ")}`); }
+        }
         findings = validate(inst.symbol, series, rawBySymbol[inst.symbol].expectedRange);
         note(inst.symbol, `${series.points.length} Punkte ${series.points[0] ? series.points[0][0] : "-"}..${series.points.length ? series.points[series.points.length - 1][0] : "-"}` +
                           (findings.length ? `  BEFUNDE: ${findings.join(",")}` : ""));
