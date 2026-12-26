@@ -112,7 +112,8 @@ export function evAusName(n) {
 /** Fondssitz in Europa (OGAW/AIF mit Basisinformationsblatt); sonst (USA, Kanada, Australien ...) fuer EU-Privatanleger meist nicht kaufbar. */
 export const EU_SITZ = /^(IE|LU|DE|FR|AT|NL|BE|ES|IT|PT|FI|SE|DK|NO|IS|LI|CH|GB|JE|GG|IM|MT|CY|PL|CZ|HU|GR|SK|SI|EE|LV|LT|RO|BG|HR)/;
 /** Synthetische Nachbildung (Swap): Anbieterangabe oder Name. */
-export const isSynth = (f, name) => !!(f?.swap === true || /synth|swap/i.test(f?.replikation || "") || /\bswap\b/i.test(name || ""));
+// UBS kennzeichnet synthetische ETFs mit „SF“ (swap-finanziert) im Namen, z. B. „UBS S&P 500 Equal Weight SF UCITS ETF“.
+export const isSynth = (f, name) => !!(f?.swap === true || /synth|swap/i.test(f?.replikation || "") || /\bswap\b|\bSF\s+UCITS\b/i.test(name || ""));
 /** Quant-Durchschnitt nur, wenn mindestens 50 % des Fondsgewichts einen Quant-Wert haben (Owner 18.12.2026); der ETF bleibt sonst gelistet. */
 export const quantSichtbar = (qw, qc) => qw > 0 && qc >= QUANT_MIN_COVER;
 const MAXPOS = 600;
