@@ -32,9 +32,9 @@ def blatt():                                   # Umblaettern: kurzes, helles Rau
     m=int(.12*sr); tt=np.arange(m)/m; x=rng.standard_normal(m); x=x-np.convolve(x,np.ones(9)/9,"same"); return x*np.sin(np.pi*tt)**1.5*.5
 # gleiche Stuetzpunkte wie PK in composition.html: je umgeblaettertem Blatt ein Geraeusch
 s2=SC[1]; s6=EV["fuenf"]
-for a,x,b,y in ((s2-.1,0,s2+.45,1),(EV["titel"]-.1,1,EV["titel"]+.45,0),(EV["gratis"]+.3,0,EV["los"]+.35,9),(EV["los"]+.5,9,EV["n1"]+.15,3),(EV["n3"]-.15,3,EV["n3"]+.75,7),(s6-.1,7,s6+.45,8),(s7-.05,8,s7+.85,0)):
+for a,x,b,y in ((s2-.1,0,s2+.45,1),(EV["titel"]-.1,1,EV["titel"]+.45,0),(EV["mit"]-.15,0,EV["mit"]+.5,2),(EV["ack"]-.1,2,EV["ack"]+.4,3),(EV["dep"]-.1,3,EV["dep"]+.6,8),(EV["gratis"],8,EV["gratis"]+1.1,0),(EV["los"]+.1,0,EV["n1"]+.15,3),(EV["n3"]-.15,3,EV["n3"]+.75,7),(s6-.1,7,s6+.45,8),(s7-.05,8,s7+.85,0)):
     m=abs(y-x)
     for i in range(m): add(blatt(),a+(b-a)*(i+.3)/m,.6)
-for k,d in (("gratis",.1),("url",0),("app1",0),("app2",0),("seite",0),("story",.35),("story",.55),("story",1.45)): add(tick(),EV[k]+d,.6)
+for k,d in (("gratis",.1),("mit",0),("ack",0),("dep",0),("url",0),("app1",0),("app2",0),("seite",0),("story",.35),("story",.55),("story",1.45)): add(tick(),EV[k]+d,.6)
 fx*=.9/max(1e-6,np.max(np.abs(fx)))
 w=wave.open(sys.argv[2],"w"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes((np.clip(fx,-1,1)*32767).astype(np.int16).tobytes()); w.close(); print("sfx",sys.argv[2])
