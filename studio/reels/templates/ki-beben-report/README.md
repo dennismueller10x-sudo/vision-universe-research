@@ -7,3 +7,4 @@ Ein Heft läuft durchs ganze Video: Cover im ersten Bild, Daumenkino, dann blät
 - **Zeitplan:** `build_script.py` kennt sechs Szenen, weitere Abschnitte als Ereignis setzen (`hol`).
 - **Aussprache:** „KI" im Sprechertext immer `Ka-Ih` schreiben. Aus „KI" oder „KI-Beben" macht die Stimme mal „Ka-Ei". Prüfen mit dem Lautmodell `facebook/wav2vec2-xlsr-53-espeak-cv-ft` (soll: `k a iː`), Whisper hört den Unterschied nicht.
 - **Tempo:** `tighten.py … 1.18`.
+- **„rund das 60-Fache":** Die Stimme sprach „rund um das"; das „um" ist aus der Aufnahme geschnitten. Wortzeiten aus `w.json` liegen bis 0,1 s zu früh, Schnitte darum mit dem Lautmodell prüfen.

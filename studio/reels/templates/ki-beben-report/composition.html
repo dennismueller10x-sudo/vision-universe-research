@@ -24,7 +24,7 @@ body{font-family:Inter,sans-serif;color:#fff;-webkit-font-smoothing:antialiased;
 <div id="unten" class="a" style="left:0;right:0;top:1130px;bottom:0;background:linear-gradient(180deg,rgba(8,8,10,0),#08080a 24%)"></div>
 <img id="logo" class="a" src="assets/logo-weiss.png" style="left:64px;top:92px;width:400px">
 <div id="kick" class="a tag" style="left:64px;top:212px"></div>
-<div id="h1" class="a" style="left:64px;top:300px;width:980px"><div id="hz" class="big l" style="font-size:300px;letter-spacing:-.075em;white-space:nowrap;transform-origin:0 60%">10×</div><div class="big" style="font-size:72px;margin-top:10px;white-space:nowrap">So schnell soll KI 2027 werden.</div></div>
+<div id="h1" class="a" style="left:64px;top:300px;width:980px"><div id="hz" class="big l" style="font-size:300px;letter-spacing:-.075em;white-space:nowrap;transform-origin:0 60%">10×</div><div class="big" style="font-size:65px;margin-top:14px;white-space:nowrap">So schnell soll KI 2027 werden.</div></div>
 <div id="h2" class="a" style="left:64px;top:300px;width:980px;opacity:0"><div class="big l" style="font-size:250px;letter-spacing:-.07em;white-space:nowrap">99 <span style="font-size:120px;letter-spacing:-.05em;color:#fff">von 100</span></div><div class="big" style="font-size:92px;margin-top:4px">fallen gerade zurück.</div></div>
 <div id="c1" class="co li" style="top:905px"><div class="z" style="font-size:230px">+89 %</div><p>in nur fünf Wochen</p></div>
 <div id="c2" class="co du" style="top:905px"><div class="z l" style="font-size:230px">60×</div><p>den Jahresumsatz zahlt die Börse für die Aktie</p></div>
@@ -57,7 +57,7 @@ function render(t){const p=pAt(t),[fx,fy,cy,s,r]=cam(t);
   e.style.zIndex=f>0&&f<1?80:hin?20+i:60-i;e.style.transform=`rotateY(${-180*f}deg)`;$('v'+i).style.visibility=hin?'hidden':'visible';$('r'+i).style.visibility=hin?'visible':'hidden';$('u'+i).style.opacity=f>0&&f<1?.42*Math.sin(Math.PI*f):0;
   e.style.boxShadow=f===0||f===1?'0 14px 46px rgba(0,0,0,.55)':'none'}
  $('foto').style.opacity=1-sg(t,s2-.2,s2+.4);$('fimg').style.transform=`scale(${1+.12*sg(t,0,s2)})`;
- const zo=sg(t,E.n1-.1,E.n1+.3)*(1-sg(t,s7,s7+.6));$('oben').style.opacity=zo;$('unten').style.opacity=zo;
+ const zo=sg(t,E.los+.6,E.los+1)*(1-sg(t,s7,s7+.6));$('oben').style.opacity=zo;$('unten').style.opacity=zo;
  $('h1').style.opacity=1-sg(t,E.neun-.15,E.neun+.02);$('hz').style.transform=`scale(${1+.12*Math.exp(-t*7)})`;
  const n9=back(sg(t,E.neun-.02,E.neun+.35));$('h2').style.opacity=sg(t,E.neun-.02,E.neun+.1)*(1-sg(t,s2-.2,s2+.05));$('h2').style.transform=`scale(${.9+.1*n9})`;$('h2').style.transformOrigin='0 50%';
  let g=TAGS[0];for(const x of TAGS)if(t>=x[0]-.05)g=x;$('kick').innerHTML=`<b>${g[1]}</b><i>${g[2]}</i>`;$('kick').style.transform=`translateX(${-60*(1-eo(sg(t,g[0]-.05,g[0]+.25)))*(g[0]>0)}px)`;
