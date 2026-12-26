@@ -213,6 +213,13 @@
 
   /* ---------------------------------------------------------- Persoenliche Reihen (PR 3) */
   /** NEU-Etikett: die Karte steht seit dem letzten Handelstag in der Reihe (firstSeen = asOf der Reihe). */
+  /** firstSeen aus der frueheren Fassung uebernehmen. Ein Datum nach dem Stand der neuen Daten gehoert zu einer Sitzung, die es
+      nicht mehr gibt (26.12.2026: Feiertags-Bar vom 25.12. aus der Preiswahrheit entfernt, Stand wieder 24.12.): unbekannt, nicht
+      neu (null). */
+  function carryFirstSeen(previous, asOf) {
+    if (previous === null || previous === undefined) return null;
+    return asOf && String(previous) > String(asOf) ? null : previous;
+  }
   function isNew(card, asOf) { return !!(card && card.firstSeen && asOf && card.firstSeen === asOf); }
   /** Reihen mit neuen Treffern seit dem Vortag (meta.rows[].neu), fuer Regel 3. */
   function freshRows(meta, universeId) {
@@ -272,7 +279,7 @@
 
   return {
     what: what, shortName: shortName, billboardCards: billboardCards, heroPreview: heroPreview, top10Head: top10Head, TOP10: TOP10,
-    isNew: isNew, freshRows: freshRows, moreFrom: moreFrom, moreLine: moreLine,
+    isNew: isNew, carryFirstSeen: carryFirstSeen, freshRows: freshRows, moreFrom: moreFrom, moreLine: moreLine,
     MAX_HOME_ROWS: MAX_HOME_ROWS, SHOWCASE_MIN_RETURN_12M: SHOWCASE_MIN_RETURN_12M,
     TITLES: TITLES, GENRES: GENRES, ALL_GROUPS: ALL_GROUPS, HOME_PLAN: HOME_PLAN, STRATEGY_COPY: STRATEGY_COPY,
     title: title, homeTitle: homeTitle, homeSub: homeSub, shortSub: shortSub, genre: genre, genreOfRow: genreOfRow,
