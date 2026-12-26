@@ -39,6 +39,16 @@ const Store = require(join(root, "quant", "engines", "history-store.js"));
 const Guard = require(join(root, "quant", "engines", "zero-cost-guard.js"));
 const Codec = require(join(root, "quant", "engines", "bar-codec.js"));
 const SC = require(join(root, "quant", "engines", "survivorship-control.js"));
+const EodGate = require(join(root, "quant", "engines", "market-eod-gate.js"));
+/* Eine Preiswahrheit (ADR-002), dieselbe Regel wie im MarketStore (#3271): Kerzen an handelsfreien Tagen der Boerse
+   (Wochenende, Feiertag laut quant/config/market-calendar.json) gehen nicht in die dauerhafte Ablage. Tiingo lieferte
+   am 25.12.2026 fuer 5.632 Titel eine Kerze mit dem Vortagsschluss. Der MarketStore strich sie aus der Arbeitsablage;
+   appendSeries zaehlt aber nur hinzugekommene und ersetzte Kerzen und schrieb die gekuerzte Reihe nie, die
+   Materialisierung las die Ablage und sah 5.230 Titel mit einer Sitzung am Feiertag. Dieser Abgleich ist die einzige
+   Bruecke von der Arbeitsablage in die dauerhafte; deshalb steht die Regel hier und nicht im Speicher-Engine
+   (history-store.js gehoert zur Supertrader-Konvention, CONVENTION_FILES). Ohne Kalenderdatei keine Streichung. */
+const CALENDAR_FILE = join(root, "quant", "config", "market-calendar.json");
+const CALENDAR = existsSync(CALENDAR_FILE) ? JSON.parse(readFileSync(CALENDAR_FILE, "utf8")) : null;
 const SCALE = JSON.parse(readFileSync(join(root, "quant", "config", "tiingo-scale.json"), "utf8"));
 
 const argv = process.argv.slice(2);
@@ -202,6 +212,16 @@ async function pool(items, width, fn) {
   return results;
 }
 
+/* Was ein Abgleich an einer Reihe aendert: dauerhafte und Arbeitsreihe zusammenfuehren (bei gleichem Datum gewinnt
+   die neue Kerze), dann die Kerzen an handelsfreien Tagen streichen. Eine gestrichene Kerze ist eine Aenderung. */
+function planAppend(stored, incoming) {
+  const joined = Codec.mergeBars(stored ? stored.bars : [], incoming || []);
+  const exchange = MARKET === "US" ? "XNYS" : null;
+  const open = CALENDAR && exchange ? EodGate.dropClosedDays(joined.bars, CALENDAR, exchange) : { points: joined.bars, dropped: [] };
+  return { bars: open.points, droppedClosed: open.dropped, added: joined.added, replaced: joined.replaced,
+           changed: joined.changed + open.dropped.length };
+}
+
 async function main() {
   const members = universeMembers();
   const { budget, preflight } = loadBudget();
@@ -286,8 +306,8 @@ async function main() {
       if (stored) assertSeries(m, stored);
       /* Der Probelauf rechnet denselben Abgleich wie der echte (planAppend), schreibt aber nichts: so zeigt er vorher,
          welche Kerzen gestrichen, hinzugefuegt oder ersetzt wuerden. Die Listing-Kuerzung bleibt dem echten Lauf. */
+      const plan = planAppend(stored, payload.bars);
       if (DRY_RUN) {
-        const plan = store.planAppend(stored, payload.bars);
         return { ok: true, ticker: m.ticker, bars: plan.bars.length, bytes: statSync(file).size,
           meta: { dryRun: true, skipped: plan.changed === 0, droppedClosed: plan.droppedClosed,
                   barsAdded: plan.added, barsReplaced: plan.replaced } };
@@ -299,16 +319,26 @@ async function main() {
          ERSETZEN. Keine Kerze des aktuellen Listings geht verloren - auch
          wenn die Arbeitsablage kuerzer ist als die dauerhafte. */
       if (payload.listingContinuity) {
-        const merged = Codec.mergeBars(stored ? stored.bars : [], payload.bars).bars;
+        const merged = plan.bars;
         const seg = SC.currentListingSegment(merged);
         const meta = await store.putSeries({ ticker: m.ticker, securityId: m.securityId, provider: PROVIDER,
           adjustmentStatus: payload.adjustmentStatus || (stored && stored.adjustmentStatus) || null, bars: seg.bars },
           { checkRemote: true });
-        return { ok: true, ticker: m.ticker, bars: meta.barCount, bytes: meta.bytes, meta, listingCut: !!seg.cut || null };
+        return { ok: true, ticker: m.ticker, bars: meta.barCount, bytes: meta.bytes,
+          meta: Object.assign(meta, { droppedClosed: plan.droppedClosed }), listingCut: !!seg.cut || null };
       }
       /* appendSeries statt putSeries: ein zweiter Lauf soll eine
          vorhandene Reihe ergaenzen und nicht ersetzen. Liegt nichts da,
          ist das Ergebnis dasselbe wie ein put. */
+      /* Faellt eine Kerze an einem handelsfreien Tag weg, wird die Reihe ersetzt (appendSeries saehe keine
+         Aenderung); sonst bleibt es beim Anhaengen. */
+      if (plan.droppedClosed.length) {
+        const meta = await store.putSeries({ ticker: m.ticker, securityId: m.securityId, provider: PROVIDER,
+          adjustmentStatus: payload.adjustmentStatus || (stored && stored.adjustmentStatus) || null, bars: plan.bars },
+          { checkRemote: false });
+        return { ok: true, ticker: m.ticker, bars: meta.barCount, bytes: meta.bytes,
+          meta: Object.assign(meta, { droppedClosed: plan.droppedClosed, barsAdded: plan.added, barsReplaced: plan.replaced }) };
+      }
       const meta = await store.appendSeries(m.ticker, payload.bars, {
         securityId: m.securityId, provider: PROVIDER,
         adjustmentStatus: payload.adjustmentStatus
@@ -347,7 +377,7 @@ async function main() {
         }
       }
     }
-    /* Gegenprobe zur Regel im Speicher (history-store.js): welche Kerzen an handelsfreien Tagen die Ablage verlor. */
+    /* Gegenprobe zur Regel oben (planAppend): welche Kerzen an handelsfreien Tagen die Ablage verlor. */
     console.log(closedTitles
       ? `  Handelsfreie Tage aus der Ablage gestrichen: ${closedTitles} Titel - ` +
         Object.entries(closedDates).sort().map(([d, n]) => `${d} (${n})`).join(", ")

@@ -33,9 +33,6 @@
 
 const Codec = require("./bar-codec.js");
 const Guard = require("./zero-cost-guard.js");
-const EodGate = require("./market-eod-gate.js");
-const fs = require("fs");
-const path = require("path");
 
 const VERSION = "history-store-1.1.1";
 const LAYOUT = "v1";
@@ -92,23 +89,6 @@ function createHistoryStore(options) {
   const meter = budget || Guard.createBudget({ unmetered: true });
   const dryRun = opts.dryRun === true;
 
-  /* Eine Preiswahrheit (ADR-002), dieselbe Regel wie im MarketStore: Kerzen an handelsfreien Tagen der Boerse
-     (Wochenende, Feiertag laut quant/config/market-calendar.json) gehen nicht in die dauerhafte Ablage. Tiingo
-     lieferte am 25.12.2026 fuer 5.632 Titel eine Kerze mit dem Vortagsschluss; der MarketStore strich sie aus der
-     Arbeitsablage, appendSeries aber zaehlte nur hinzugekommene und ersetzte Kerzen und schrieb die gekuerzte Reihe
-     nie. Die Materialisierung las die Ablage und sah 5.230 Titel mit einer Sitzung am Feiertag. Jeder Schreibweg
-     laeuft ueber putSeries, appendSeries entscheidet ueber das Schreiben; deshalb steht die Regel an beiden.
-     calendar: false schaltet sie ab (nur Tests mit synthetischen Kalendertagen). */
-  const calendarFile = path.join(__dirname, "..", "config", "market-calendar.json");
-  const calendar = opts.calendar === false ? null
-    : opts.calendar || (fs.existsSync(calendarFile) ? JSON.parse(fs.readFileSync(calendarFile, "utf8")) : null);
-  const exchange = opts.exchange || (market === "US" ? "XNYS" : null);
-  function withoutClosedDays(bars) {
-    if (!calendar || !exchange || !Array.isArray(bars)) return { bars: bars || [], dropped: [] };
-    const r = EodGate.dropClosedDays(bars, calendar, exchange);
-    return { bars: r.points, dropped: r.dropped };
-  }
-
   const seriesPrefix = `${prefix}/${provider}/daily/${market}/`;
   const indexKey = `${prefix}/${provider}/daily/${market}/_index.json.${codec === "gzip" ? "gz" : "zst"}`;
   /* Der Nutzungsstand liegt im Eimer und nicht im Runner: er muss den
@@ -133,8 +113,6 @@ function createHistoryStore(options) {
    */
   async function putSeries(series, putOpts) {
     const po = putOpts || {};
-    const open = withoutClosedDays(series && series.bars);
-    if (open.dropped.length) series = Object.assign({}, series, { bars: open.bars });
     const enc = Codec.encode(series, { codec });
     const key = seriesKey(series.ticker);
 
@@ -202,19 +180,9 @@ function createHistoryStore(options) {
    * alte adjustedClose-Werte rueckwirkend, und wer die alten behielte,
    * fuehrte eine Reihe, die nach einem Split still falsch ist.
    */
-  /* Was ein Anhaengen aendern wuerde, ohne Lesen und Schreiben: Grundlage fuer appendSeries und fuer den Probelauf
-     (sync-history-store --push --dry-run), damit beide dieselbe Rechnung zeigen. Eine gestrichene Kerze ist eine
-     Aenderung: sonst bliebe die alte Reihe mit dem Feiertag liegen. */
-  function planAppend(existing, incomingBars) {
-    const joined = Codec.mergeBars(existing ? existing.bars : [], incomingBars || []);
-    const open = withoutClosedDays(joined.bars);
-    return Object.assign({}, joined, { bars: open.bars, droppedClosed: open.dropped,
-      changed: joined.changed + open.dropped.length });
-  }
-
   async function appendSeries(ticker, incomingBars, seriesMeta) {
     const existing = await getSeries(ticker);
-    const merged = planAppend(existing, incomingBars);
+    const merged = Codec.mergeBars(existing ? existing.bars : [], incomingBars || []);
     const series = Object.assign({}, seriesMeta || {}, {
       ticker,
       securityId: (seriesMeta && seriesMeta.securityId) || (existing && existing.securityId) || null,
@@ -246,8 +214,7 @@ function createHistoryStore(options) {
     const meta = await putSeries(series, { checkRemote: false });
     return Object.assign(meta, {
       barsBefore: existing ? existing.bars.length : 0,
-      barsAdded: merged.added, barsReplaced: merged.replaced,
-      droppedClosed: merged.droppedClosed
+      barsAdded: merged.added, barsReplaced: merged.replaced
     });
   }
 
@@ -450,7 +417,7 @@ function createHistoryStore(options) {
   return {
     VERSION, codec, provider, market, dryRun,
     seriesPrefix, indexKey, usageKey, seriesKey, keyForTicker, tickerFromKey,
-    putSeries, getSeries, appendSeries, planAppend,
+    putSeries, getSeries, appendSeries,
     readIndex, writeIndex, rebuildIndexFromStorage, planBackfill,
     readUsage, writeUsage, measureStorage,
     budget: meter,
