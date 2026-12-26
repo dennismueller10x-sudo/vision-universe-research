@@ -2051,10 +2051,17 @@ function readPrevious() {
   }
   return out;
 }
+/* Zaehler: uebernommene firstSeen nach dem Datenstand, auf null gesetzt (Reihen.carryFirstSeen). Steht im Log, damit ein
+   kuenftiger Fehler nicht still verschwindet (26.12.2026: erwartet nur 2026-12-25). */
+const DROPPED_FIRST_SEEN = {};
 function firstSeen(universe, rowId, symbol) {
   const prev = PREVIOUS.get(universe.universeId), row = prev && prev.get(rowId);
   if (!row) return null;                                   // ohne fruehere Fassung: unbekannt, nicht neu
-  if (row.first.has(symbol)) return Reihen.carryFirstSeen(row.first.get(symbol), universe.asOf);
+  if (row.first.has(symbol)) {
+    const prev = row.first.get(symbol), kept = Reihen.carryFirstSeen(prev, universe.asOf);
+    if (prev !== null && kept === null) DROPPED_FIRST_SEEN[prev] = (DROPPED_FIRST_SEEN[prev] || 0) + 1;
+    return kept;
+  }
   return row.members.has(symbol) ? null : universe.asOf;
 }
 const FOREIGN_DIRS = new Set(["europe", "europe-esef"]);
@@ -2560,6 +2567,9 @@ const meta = {
 };
 write("meta.json", meta);
 
+{ const dropped = Object.entries(DROPPED_FIRST_SEEN).sort();
+  console.log(dropped.length ? `\nNEU-Etikett: ${dropped.reduce((n, [, k]) => n + k, 0)} uebernommene firstSeen nach dem Datenstand auf null gesetzt - ${dropped.map(([d, k]) => d + " (" + k + ")").join(", ")}`
+    : "\nNEU-Etikett: kein uebernommenes firstSeen nach dem Datenstand"); }
 console.log(`\nFertig in ${((Date.now() - started) / 1000).toFixed(1)} s — ` +
             `${filesWritten} Dateien, ${(bytesWritten / 1024 / 1024).toFixed(2)} MB`);
 
