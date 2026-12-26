@@ -24,6 +24,8 @@ import {kiReport} from './report-ki2027.mjs';
 import {ueberUnsSeite, vergleichHtml, uspHtml} from './ueber-uns.mjs';
 import {WEITERE, RECHT, teilenTags} from './teilen.mjs';
 
+// Kurzadresse aus Videos und Beiträgen: führt zum jeweils aktuellen Report (302, weil das Ziel mit der nächsten Ausgabe wechselt).
+const KURZADRESSEN = ['/aktienreport', '/aktienreport/', '/Aktienreport', '/Aktienreport/'].map((von) => [von, '/report/ki-trends-2027/']);
 // Umleitungen der alten Shopify-Adressen (Cloudflare Pages _redirects, Reihenfolge zählt: erste Regel gewinnt).
 export const ALTE_SHOP_ADRESSEN = [
   // Alte Report-Seiten mit Suchnachfrage (Search Console Okt./Nov. 2026) auf die passenden Ratgeber-Artikel.
@@ -251,7 +253,7 @@ export async function build({output = resolve(root,'dist'), config = {}, product
   await writeFile(resolve(output,'_headers'),`/*\n  Content-Security-Policy: ${csp}\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: no-referrer\n  X-Frame-Options: DENY\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n${production?'':'  X-Robots-Tag: noindex, nofollow\n'}`);
   // Alte Shopify-Adressen (früherer Shop unter visionuniverse.de) dauerhaft umleiten, damit Suchmaschinen und KI-Suchen
   // die alten Aktienreport-Seiten ersetzen (docs/publishing/HANDBUCH.md §9). /policies/* bleibt: dort liegen echte Seiten.
-  await writeFile(resolve(output,'_redirects'),ALTE_SHOP_ADRESSEN.map(([von,nach])=>`${von} ${nach} 301`).join('\n')+'\n');
+  await writeFile(resolve(output,'_redirects'),[...KURZADRESSEN.map(([von,nach])=>`${von} ${nach} 302`),...ALTE_SHOP_ADRESSEN.map(([von,nach])=>`${von} ${nach} 301`)].join('\n')+'\n');
   // Pages handles apex -> www in custom-domain settings, not _redirects.
   // Static aliases keep the existing Research legal links working later.
   for(const [alias,target] of [['legal-notice','impressum'],['privacy-policy','datenschutz']]){
