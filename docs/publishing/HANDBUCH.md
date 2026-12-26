@@ -420,6 +420,9 @@ Ziel: mindestens die Hälfte der Karten sind Markt oder eigene Auswertung. Jede 
 **Frischeregeln (Owner 21.11.2026: tagesaktuell; 2–3 Tage nur für das erste Muster)**
 - Markt und eigene Auswertung: nur aus der jüngsten Handelssitzung. Hängt eine Datenart hinter ihrer Frische in
   `core/registry/domains.json`, entsteht kein Briefing, sondern ein Alarm.
+- Handelsfreie Tage (26.12.2026): Meldet der Market Pulse eine Sitzung an einem Wochenende oder US-Feiertag
+  (`quant/config/market-calendar.json`, XNYS, über `core/day-view.js`), entsteht keine Ausgabe; der Erzeuger entfernt
+  Ausgaben handelsfreier Tage und stellt `latest.json` auf die letzte echte Sitzung (Test MB-25).
 - Angabe Dritter: veröffentlicht am Handelstag selbst (bis zum Erzeugen des Briefings); der Zeitraum der Daten steht in
   der Quellenzeile. Monatliche Berichte (Umfragen, Cyberlage) und Konjunkturdaten laufen genau an ihrem Erscheinungstag.
 - SEC-Fundamentaldaten: jüngste Meldung; ist ein Quartal gemeldet, aber noch nicht bei der SEC, sagt die Karte das.
