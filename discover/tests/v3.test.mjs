@@ -345,6 +345,11 @@ test("Reihen: NEU-Etikett und Regel 3 aus firstSeen", () => {
   assert.equal(Reihen.isNew({ firstSeen: "2026-11-06" }, "2026-11-06"), true);
   assert.equal(Reihen.isNew({ firstSeen: "2026-11-05" }, "2026-11-06"), false);
   assert.equal(Reihen.isNew({ firstSeen: null }, "2026-11-06"), false);
+  // Zurueckgenommene Sitzung (26.12.2026): ein frueheres firstSeen nach dem neuen Stand gilt nicht weiter.
+  assert.equal(Reihen.carryFirstSeen("2026-12-25", "2026-12-24"), null);
+  assert.equal(Reihen.carryFirstSeen("2026-12-24", "2026-12-24"), "2026-12-24");
+  assert.equal(Reihen.carryFirstSeen("2026-12-10", "2026-12-24"), "2026-12-10");
+  assert.equal(Reihen.carryFirstSeen(null, "2026-12-24"), null);
   const meta = { rows: [{ universeId: "US_REAL", rows: [{ rowId: "a", matched: 5, neu: 2 }, { rowId: "b", matched: 5, neu: 0 }, { rowId: "c", matched: 0, neu: 1 }] }] };
   assert.deepEqual(Reihen.freshRows(meta, "US_REAL"), ["a"]);
 });

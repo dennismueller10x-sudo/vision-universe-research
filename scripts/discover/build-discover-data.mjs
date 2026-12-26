@@ -2054,7 +2054,7 @@ function readPrevious() {
 function firstSeen(universe, rowId, symbol) {
   const prev = PREVIOUS.get(universe.universeId), row = prev && prev.get(rowId);
   if (!row) return null;                                   // ohne fruehere Fassung: unbekannt, nicht neu
-  if (row.first.has(symbol)) return row.first.get(symbol);
+  if (row.first.has(symbol)) return Reihen.carryFirstSeen(row.first.get(symbol), universe.asOf);
   return row.members.has(symbol) ? null : universe.asOf;
 }
 const FOREIGN_DIRS = new Set(["europe", "europe-esef"]);
