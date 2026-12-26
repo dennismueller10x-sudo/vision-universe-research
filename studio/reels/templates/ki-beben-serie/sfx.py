@@ -24,7 +24,7 @@ def hit(at,g=1.0):
     x=impact(); i=int(max(0,at)*sr); I[i:i+len(x)]+=g*x[:max(0,min(len(x),n-i))]
 hit(0.0,1.0)                                   # Hook
 for e in SC[1:6]: hit(e,.7)                    # Szenenwechsel
-for k in ("gross","rakete","einer","jeder","alt"):
+for k in ("gross","rakete","einer","jeder","alt","c3"):
     if k in EV: hit(EV[k],.7)                  # Kernzahl oder Wende
 hit(SC[6]-.05,1.0)                             # Endkarte
 R=reverb(I[:n]); fx[:len(R)]+=R[:n]*.8; fx+=I*.5
@@ -32,7 +32,9 @@ for e in (SC[1],SC[3],SC[5]): add(riser(.8),e-.8,.3)
 add(riser(.7),SC[6]-.7,.4)
 def blatt():                                   # Umblaettern: kurzes, helles Rauschen
     m=int(.11*sr); tt=np.arange(m)/m; x=rng.standard_normal(m); x=x-np.convolve(x,np.ones(9)/9,"same"); return x*np.sin(np.pi*tt)**1.5*.5
-for i in range(8): add(blatt(),SC[5]+.36+i*.075,.55); add(blatt(),SC[5]+1.02+i*.035,.3)
+st=max(.1,(EV["fan"]-SC[5]-1.17)/8)                # Seiten blaettern bis zum Faecher (wie heft() in der Komposition)
+for i in range(8): add(blatt(),SC[5]+.5+i*st,.6); add(blatt(),EV["fan"]-.55+i*.035,.3)
+hit(EV["fan"]+.1,.6)
 add(blatt(),EV["heft"]+.1,.6); add(blatt(),EV["heft"]+.25,.5)
 for k,a in EV.items():
     if k not in ("heft","fan"): add(tick(),a,.5)
