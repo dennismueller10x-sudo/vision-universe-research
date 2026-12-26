@@ -25,8 +25,8 @@ Die Liste stammt aus zwei Quellen: Text-Scan (`scripts/quality/test-inputs.mjs`,
 |---|---|
 | datenzustand-offen (Ziel: Datenqualitaet) | 7 |
 | fixture-offen (Ziel: eingefrorene Kopie) | 29 |
-| schema-vertrag (darf lesen) | 198 |
-| scan-fehlalarm (Scan meldet, Test liest nicht) | 33 |
+| schema-vertrag (darf lesen) | 196 |
+| scan-fehlalarm (Scan meldet, Test liest nicht) | 34 |
 
 Bereits umgestellt: `discover/tests/market-detail.test.mjs` und `core/tests/chart-standard.test.mjs` (Fixtures mit Quell-Commit), neu: `quant/tests/evidence-states.test.mjs`. Seit S2 (10.11.2026) sind Tests auf Fixtures umgestellt (Quell-Commits in den READMEs unter tests/fixtures) und Zustandspruefungen als DQ-PQ-1..9 in der Datenqualitaet (`core/product-quality.js`).
 
@@ -45,44 +45,6 @@ Bereits umgestellt: `discover/tests/market-detail.test.mjs` und `core/tests/char
 | `core/tests/eligibility-gate.test.mjs` | 72 | schema-vertrag | NIEDRIG | quant/data |
 | `core/tests/equity-quality.test.mjs` | 91 | scan-fehlalarm | HOCH | – |
 | `core/tests/europe-discover-refresh.test.mjs` | 51 | datenzustand-offen | HOCH | discover/data |
-| `quant/tests/acceptance.test.mjs` | 396 | datenzustand-offen | HOCH | quant/data |
-| `quant/tests/benchmark-reference.test.mjs` | 65 | datenzustand-offen | HOCH | quant/data |
-| `products/social/tests/evidence-package.test.mjs` | 35 | schema-vertrag | NIEDRIG | quant/data |
-| `products/social/tests/hashtags.test.mjs` | 63 | schema-vertrag | NIEDRIG | social/data |
-| `products/social/tests/loop-closure.test.mjs` | 69 | scan-fehlalarm | MITTEL | – |
-| `products/social/tests/opportunity-slate.test.mjs` | – | schema-vertrag (dyn.) | unbekannt | discover/data, social/data |
-| `products/social/tests/orchestrator.test.mjs` | 349 | scan-fehlalarm | MITTEL | – |
-| `quant/tests/backtest-p2-deficits.test.mjs` | 110 | datenzustand-offen | HOCH | quant/data |
-| `products/social/tests/owner-decision.test.mjs` | 204 | schema-vertrag | NIEDRIG | social/data |
-| `products/social/tests/performance-ingest.test.mjs` | 205 | schema-vertrag | NIEDRIG | – |
-| `products/social/tests/product-readiness.test.mjs` | 129 | schema-vertrag | NIEDRIG | social/data |
-| `products/social/tests/production-readiness.test.mjs` | 241 | schema-vertrag | NIEDRIG | – |
-| `products/social/tests/publish-candidate.test.mjs` | 269 | schema-vertrag | NIEDRIG | social/data |
-| `products/social/tests/request-creative-web-force-attempt.test.mjs` | 136 | schema-vertrag | NIEDRIG | social/data |
-| `products/social/tests/revision-lookup.test.mjs` | – | schema-vertrag (dyn.) | unbekannt | social/data |
-| `products/social/tests/secrets.test.mjs` | – | schema-vertrag (dyn.) | unbekannt | social/data |
-| `products/social/tests/source-registry.test.mjs` | 161 | schema-vertrag | NIEDRIG | social/data |
-| `products/social/tests/visual-motif.test.mjs` | – | schema-vertrag (dyn.) | unbekannt | quant/data |
-| `quant/tests/adjustment-consistency.test.mjs` | – | schema-vertrag (dyn.) | unbekannt | quant/data |
-| `quant/tests/assignment-change.test.mjs` | 53 | schema-vertrag | NIEDRIG | quant/data |
-| `quant/tests/backtest-artifact-consistency.test.mjs` | 19 | schema-vertrag | NIEDRIG | quant/data |
-| `quant/tests/backtest-catalog.test.mjs` | 54 | schema-vertrag | NIEDRIG | – |
-| `quant/tests/backtest-certification-fv1.test.mjs` | 50 | schema-vertrag | NIEDRIG | quant/data |
-| `quant/tests/backtest-certification.test.mjs` | 33 | schema-vertrag | HOCH | quant/data |
-| `quant/tests/backtest-consolidation-boundary.test.mjs` | – | schema-vertrag (dyn.) | unbekannt | quant/data |
-| `quant/tests/backtest-coverage-matrix.test.mjs` | – | schema-vertrag (dyn.) | unbekannt | quant/data |
-| `quant/tests/backtest-demo-freshness.test.mjs` | – | schema-vertrag (dyn.) | unbekannt | quant/data |
-| `quant/tests/backtest-kinds.test.mjs` | 17 | schema-vertrag | NIEDRIG | quant/data |
-| `quant/tests/backtest-metrics.test.mjs` | – | schema-vertrag (dyn.) | unbekannt | quant/data |
-| `quant/tests/backtest-preview.test.mjs` | 17 | schema-vertrag | NIEDRIG | quant/data |
-| `quant/tests/backtest-review-bundle.test.mjs` | 22 | schema-vertrag | NIEDRIG | quant/data |
-| `quant/tests/backtest-run-cli-metrics-hash.test.mjs` | – | schema-vertrag (dyn.) | unbekannt | quant/data |
-| `quant/tests/benchmark-freshness.test.mjs` | 11 | schema-vertrag | NIEDRIG | quant/data |
-| `quant/tests/canonical-product-search.test.mjs` | 26 | scan-fehlalarm | HOCH | discover/data, quant/data |
-| `quant/tests/debt-instrument-classification.test.mjs` | 83 | datenzustand-offen | HOCH | quant/data |
-| `quant/tests/elliott-home.test.mjs` | 6 | fixture-offen | HOCH | quant/data |
-| `quant/tests/elliott-registry-product-view.test.mjs` | 21 | fixture-offen | HOCH | quant/data |
-| `quant/tests/frontend-transformation.test.mjs` | 73 | fixture-offen | MITTEL | discover/data, quant/data |
 | `core/tests/global-published-contract.test.mjs` | – | schema-vertrag (dyn.) | unbekannt | discover/data |
 | `core/tests/golden-paths.test.mjs` | 29 | scan-fehlalarm | NIEDRIG | – |
 | `core/tests/stock-availability.test.mjs` | 44 | fixture-offen | MITTEL | discover/data, quant/data, supertrader/data, technical/data |
@@ -115,7 +77,6 @@ Bereits umgestellt: `discover/tests/market-detail.test.mjs` und `core/tests/char
 | `discover/tests/v3.test.mjs` | 15 | fixture-offen | HOCH | discover/data, quant/data |
 | `products/fundamental/tests/catalog.test.mjs` | 17 | fixture-offen | HOCH | discover/data, quant/data |
 | `products/fundamental/tests/spinoff-share-basis.test.mjs` | 93 | fixture-offen | MITTEL | discover/data, quant/data |
-| `discover/tests/indicators.test.mjs` | 18 | schema-vertrag | NIEDRIG | quant/data |
 | `discover/tests/klartext.test.mjs` | 161 | schema-vertrag | NIEDRIG | discover/data |
 | `discover/tests/known-defects.test.mjs` | – | schema-vertrag (dyn.) | unbekannt | discover/data |
 | `discover/tests/market-cap-basis.test.mjs` | – | schema-vertrag (dyn.) | unbekannt | discover/data |
@@ -144,15 +105,53 @@ Bereits umgestellt: `discover/tests/market-detail.test.mjs` und `core/tests/char
 | `products/social/tests/creator-discovery.test.mjs` | – | schema-vertrag (dyn.) | unbekannt | discover/data, social/data |
 | `products/social/tests/discover-evidence.test.mjs` | 25 | schema-vertrag | NIEDRIG | discover/data |
 | `products/social/tests/dryrun-evidence-classes.test.mjs` | 83 | schema-vertrag | NIEDRIG | discover/data, social/data |
+| `products/social/tests/evidence-package.test.mjs` | 35 | schema-vertrag | NIEDRIG | quant/data |
+| `products/social/tests/hashtags.test.mjs` | 63 | schema-vertrag | NIEDRIG | social/data |
+| `products/social/tests/loop-closure.test.mjs` | 69 | scan-fehlalarm | MITTEL | – |
+| `products/social/tests/opportunity-slate.test.mjs` | – | schema-vertrag (dyn.) | unbekannt | discover/data, social/data |
+| `products/social/tests/orchestrator.test.mjs` | 349 | scan-fehlalarm | MITTEL | – |
+| `quant/tests/acceptance.test.mjs` | 396 | datenzustand-offen | HOCH | quant/data |
+| `quant/tests/backtest-p2-deficits.test.mjs` | 110 | datenzustand-offen | HOCH | quant/data |
+| `quant/tests/benchmark-reference.test.mjs` | 65 | datenzustand-offen | HOCH | quant/data |
+| `products/social/tests/owner-decision.test.mjs` | 204 | schema-vertrag | NIEDRIG | social/data |
+| `products/social/tests/performance-ingest.test.mjs` | 205 | schema-vertrag | NIEDRIG | – |
+| `products/social/tests/product-readiness.test.mjs` | 129 | schema-vertrag | NIEDRIG | social/data |
+| `products/social/tests/production-readiness.test.mjs` | 241 | schema-vertrag | NIEDRIG | – |
+| `products/social/tests/publish-candidate.test.mjs` | 269 | schema-vertrag | NIEDRIG | social/data |
+| `products/social/tests/request-creative-web-force-attempt.test.mjs` | 136 | schema-vertrag | NIEDRIG | social/data |
+| `products/social/tests/revision-lookup.test.mjs` | – | schema-vertrag (dyn.) | unbekannt | social/data |
+| `products/social/tests/secrets.test.mjs` | – | schema-vertrag (dyn.) | unbekannt | social/data |
+| `products/social/tests/source-registry.test.mjs` | 161 | schema-vertrag | NIEDRIG | social/data |
+| `products/social/tests/visual-motif.test.mjs` | – | schema-vertrag (dyn.) | unbekannt | quant/data |
+| `quant/tests/adjustment-consistency.test.mjs` | – | schema-vertrag (dyn.) | unbekannt | quant/data |
+| `quant/tests/assignment-change.test.mjs` | 53 | schema-vertrag | NIEDRIG | quant/data |
+| `quant/tests/backtest-artifact-consistency.test.mjs` | 19 | schema-vertrag | NIEDRIG | quant/data |
+| `quant/tests/backtest-catalog.test.mjs` | 54 | schema-vertrag | NIEDRIG | – |
+| `quant/tests/backtest-certification-fv1.test.mjs` | 50 | schema-vertrag | NIEDRIG | quant/data |
+| `quant/tests/backtest-certification.test.mjs` | 33 | schema-vertrag | HOCH | quant/data |
+| `quant/tests/backtest-consolidation-boundary.test.mjs` | – | schema-vertrag (dyn.) | unbekannt | quant/data |
+| `quant/tests/backtest-coverage-matrix.test.mjs` | – | schema-vertrag (dyn.) | unbekannt | quant/data |
+| `quant/tests/backtest-demo-freshness.test.mjs` | – | schema-vertrag (dyn.) | unbekannt | quant/data |
+| `quant/tests/backtest-kinds.test.mjs` | 17 | schema-vertrag | NIEDRIG | quant/data |
+| `quant/tests/backtest-metrics.test.mjs` | – | schema-vertrag (dyn.) | unbekannt | quant/data |
+| `quant/tests/backtest-preview.test.mjs` | 17 | schema-vertrag | NIEDRIG | quant/data |
+| `quant/tests/backtest-review-bundle.test.mjs` | 22 | schema-vertrag | NIEDRIG | quant/data |
+| `quant/tests/backtest-run-cli-metrics-hash.test.mjs` | – | schema-vertrag (dyn.) | unbekannt | quant/data |
+| `quant/tests/benchmark-freshness.test.mjs` | 11 | schema-vertrag | NIEDRIG | quant/data |
+| `quant/tests/canonical-product-search.test.mjs` | 26 | scan-fehlalarm | HOCH | discover/data, quant/data |
 | `quant/tests/canonical-total-return.test.mjs` | – | schema-vertrag (dyn.) | unbekannt | quant/data |
 | `quant/tests/capability-matrix.test.mjs` | 12 | schema-vertrag | NIEDRIG | discover/data, quant/data |
 | `quant/tests/classify-rejections-cli.test.mjs` | 9 | scan-fehlalarm | MITTEL | – |
+| `quant/tests/debt-instrument-classification.test.mjs` | 83 | datenzustand-offen | HOCH | quant/data |
 | `quant/tests/company-master.test.mjs` | 324 | fixture-offen | HOCH | discover/data, quant/data |
+| `quant/tests/elliott-home.test.mjs` | 6 | fixture-offen | HOCH | quant/data |
+| `quant/tests/elliott-registry-product-view.test.mjs` | 21 | fixture-offen | HOCH | quant/data |
+| `quant/tests/frontend-transformation.test.mjs` | 73 | fixture-offen | MITTEL | discover/data, quant/data |
+| `quant/tests/listing-continuity.test.mjs` | 68 | fixture-offen | HOCH | quant/data |
 | `quant/tests/company-name-coverage.test.mjs` | 43 | schema-vertrag | MITTEL | discover/data, quant/data |
 | `quant/tests/coverage-audits.test.mjs` | 21 | schema-vertrag | NIEDRIG | quant/data |
 | `quant/tests/development-preview.test.mjs` | – | schema-vertrag (dyn.) | unbekannt | discover/data, quant/data, social/data, supertrader/data, technical/data |
 | `quant/tests/direct-link-lib.test.mjs` | 127 | scan-fehlalarm | HOCH | – |
-| `quant/tests/listing-continuity.test.mjs` | 68 | fixture-offen | HOCH | quant/data |
 | `quant/tests/elliott-explore.test.mjs` | – | schema-vertrag (dyn.) | unbekannt | quant/data |
 | `quant/tests/elliott-markets-live.test.mjs` | 12 | schema-vertrag | NIEDRIG | quant/data |
 | `quant/tests/elliott-projection.test.mjs` | – | schema-vertrag (dyn.) | unbekannt | quant/data |
@@ -161,6 +160,7 @@ Bereits umgestellt: `discover/tests/market-detail.test.mjs` und `core/tests/char
 | `quant/tests/factor-product-projection.test.mjs` | 18 | schema-vertrag | NIEDRIG | discover/data, quant/data |
 | `quant/tests/golden-five-backtest-readiness.test.mjs` | 17 | schema-vertrag | NIEDRIG | quant/data |
 | `quant/tests/history-sync-boundary.test.mjs` | 22 | scan-fehlalarm | HOCH | – |
+| `quant/tests/history-sync-closed-days.test.mjs` | 36 | scan-fehlalarm | MITTEL | – |
 | `quant/tests/home-elliott-v3.test.mjs` | 14 | schema-vertrag | NIEDRIG | quant/data |
 | `quant/tests/intelligence-brief.test.mjs` | 64 | schema-vertrag | NIEDRIG | discover/data, quant/data |
 | `quant/tests/intelligence-contract.test.mjs` | – | schema-vertrag (dyn.) | unbekannt | quant/data |
@@ -171,7 +171,7 @@ Bereits umgestellt: `discover/tests/market-detail.test.mjs` und `core/tests/char
 | `quant/tests/last-price-from-series.test.mjs` | – | schema-vertrag (dyn.) | unbekannt | discover/data, quant/data |
 | `quant/tests/launch-gates.test.mjs` | 35 | schema-vertrag | NIEDRIG | discover/data, quant/data |
 | `quant/tests/market-data-freshness-p0.test.mjs` | 104 | scan-fehlalarm | HOCH | – |
-| `quant/tests/market-eod-cli.test.mjs` | 34 | scan-fehlalarm | HOCH | – |
+| `quant/tests/market-eod-cli.test.mjs` | 35 | scan-fehlalarm | HOCH | – |
 | `quant/tests/market-scale.test.mjs` | – | schema-vertrag (dyn.) | unbekannt | quant/data |
 | `quant/tests/market-signal-contract.test.mjs` | – | schema-vertrag (dyn.) | unbekannt | quant/data |
 | `quant/tests/market-store.test.mjs` | 175 | scan-fehlalarm | HOCH | – |
@@ -183,6 +183,7 @@ Bereits umgestellt: `discover/tests/market-detail.test.mjs` und `core/tests/char
 | `quant/tests/published-close.test.mjs` | 82 | fixture-offen | HOCH | quant/data |
 | `quant/tests/real-backtest-read.test.mjs` | 17 | fixture-offen | HOCH | quant/data |
 | `quant/tests/real-weekly-backtest.test.mjs` | 21 | fixture-offen | HOCH | quant/data |
+| `quant/tests/v13b-largecap-strict.test.mjs` | 20 | fixture-offen | HOCH | quant/data |
 | `quant/tests/weekly-benchmark-batch.test.mjs` | 42 | fixture-offen | HOCH | quant/data |
 | `scripts/supertrader/tests/sf-sf8-candidates.test.mjs` | 251 | fixture-offen | HOCH | supertrader/data |
 | `technical/tests/technical-world-context.test.mjs` | 25 | fixture-offen | HOCH | quant/data, supertrader/data |
@@ -251,7 +252,6 @@ Bereits umgestellt: `discover/tests/market-detail.test.mjs` und `core/tests/char
 | `quant/tests/technical-ap8-l3.test.mjs` | 52 | schema-vertrag | NIEDRIG | quant/data, technical/data |
 | `quant/tests/technical-ap8-l4.test.mjs` | 40 | schema-vertrag | NIEDRIG | technical/data |
 | `quant/tests/technical-ap8-l5.test.mjs` | 31 | schema-vertrag | NIEDRIG | technical/data |
-| `quant/tests/technical-ema200-materialization.test.mjs` | 31 | schema-vertrag | NIEDRIG | quant/data |
 | `quant/tests/technical-evidence-phases.test.mjs` | – | schema-vertrag (dyn.) | unbekannt | quant/data |
 | `quant/tests/technical-momentum-labels.test.mjs` | – | schema-vertrag (dyn.) | unbekannt | quant/data |
 | `quant/tests/technical-ui.test.mjs` | – | schema-vertrag (dyn.) | unbekannt | quant/data |
@@ -269,7 +269,6 @@ Bereits umgestellt: `discover/tests/market-detail.test.mjs` und `core/tests/char
 | `quant/tests/total-return-contract.test.mjs` | 132 | fixture-offen | HOCH | quant/data |
 | `quant/tests/total-return-verification.test.mjs` | 121 | scan-fehlalarm | HOCH | quant/data |
 | `quant/tests/universe-list.test.mjs` | 37 | datenzustand-offen | HOCH | discover/data, quant/data |
-| `quant/tests/v13b-largecap-strict.test.mjs` | 20 | fixture-offen | HOCH | quant/data |
 | `quant/tests/universe-source.test.mjs` | 17 | schema-vertrag | NIEDRIG | quant/data |
 | `quant/tests/us-security-master-artefacts.test.mjs` | 44 | schema-vertrag | NIEDRIG | quant/data |
 | `quant/tests/v10-corporate-actions.test.mjs` | – | schema-vertrag (dyn.) | unbekannt | quant/data |
