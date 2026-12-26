@@ -36,6 +36,7 @@ Geltende Vertragstests (alle in Core-CI, laufen auf jedem PR):
 | `core/tests/global-search-follow.test.mjs` (GS) | jeder Commit-Schritt, der `discover/data/search/GLOBAL.json` schreibt, baut die globale Suche nach dem Rebase mit dem Erzeuger neu (`PUSH_REGENERATE` mit `global-search-index.mjs` oder `build-discover-data.mjs`), statt einen eigenen alten Stand zu schieben; offene Schritte stehen in einer Liste, die nur kleiner werden darf |
 | `core/tests/master-survivorship-follow.test.mjs` (MS) | jeder Workflow-Job, der `us-security-master.json` committet, baut den Stammabschnitt des Survivorship-Inventars neu (`build-survivorship-control.mjs --master-only`) und committet ihn mit |
 | `core/tests/rebase-regenerate.test.mjs` (RB) | jeder Commit-Schritt, der einen abgeleiteten Pfad der UF-Kette schreibt, baut nach dem Rebase mit den Erzeugern neu (`PUSH_REGENERATE`, `commit-and-push.sh` und `push-with-retry.sh`), statt den eigenen alten Stand zu schieben; offene Schritte stehen in einer Liste, die nur kleiner werden darf |
+| `core/tests/workflow-run-names.test.mjs` (WR) | jeder Name unter `on.workflow_run.workflows` gehört zu einem bestehenden Workflow (`name:` einer Datei unter `.github/workflows`); ein umbenannter Workflow zieht seine Auslöser im selben PR nach |
 
 Was von den Pfad-Gates bleibt:
 
