@@ -24,17 +24,17 @@ def hit(at,g=1.0):
     x=impact(); i=int(max(0,at)*sr); I[i:i+len(x)]+=g*x[:max(0,min(len(x),n-i))]
 s7=EV["hol"]
 hit(0.0,1.0)
-for k,g in (("neun",.8),("titel",1.0),("n1",.7),("kuv",.7),("n2",.7),("check",.6),("n3",.7),("hack",1.0),("fuenf",.7)): hit(EV[k],g)
-hit(s7+.8,.8); hit(SC[6]-.05,1.0)
+for k,g in (("neun",.8),("mio",.9),("musk",.8),("titel",.8),("n1",.7),("kuv",.7),("n2",.7),("n3",.7),("hack",1.0),("fuenf",.7),("app3",.9),("story",.9),("bald",1.0)): hit(EV[k],g)
+hit(s7+.8,.8); hit(SC[6]-.05,.8)
 R=reverb(I[:n]); fx[:len(R)]+=R[:n]*.8; fx+=I*.5
-for e in (EV["titel"],EV["n1"],EV["n3"]): add(riser(.8),e-.8,.3)
-add(riser(.7),SC[6]-.7,.4)
+for e in (EV["mio"],EV["n1"],EV["n3"],EV["app1"],EV["story"]): add(riser(.8),e-.8,.3)
 def blatt():                                   # Umblaettern: kurzes, helles Rauschen
     m=int(.12*sr); tt=np.arange(m)/m; x=rng.standard_normal(m); x=x-np.convolve(x,np.ones(9)/9,"same"); return x*np.sin(np.pi*tt)**1.5*.5
 # gleiche Stuetzpunkte wie PK in composition.html: je umgeblaettertem Blatt ein Geraeusch
-for a,x,b,y in ((EV["gratis"]+.85,0,EV["los"]+.45,9),(EV["los"]+.6,9,EV["n1"]+.15,3),(EV["n3"]-.15,3,EV["n3"]+.75,7),(SC[5]-.1,7,SC[5]+.45,8),(s7-.05,8,s7+.85,0)):
+s2=SC[1]; s6=EV["fuenf"]
+for a,x,b,y in ((s2-.1,0,s2+.45,1),(EV["titel"]-.1,1,EV["titel"]+.45,0),(EV["gratis"]+.3,0,EV["los"]+.35,9),(EV["los"]+.5,9,EV["n1"]+.15,3),(EV["n3"]-.15,3,EV["n3"]+.75,7),(s6-.1,7,s6+.45,8),(s7-.05,8,s7+.85,0)):
     m=abs(y-x)
     for i in range(m): add(blatt(),a+(b-a)*(i+.3)/m,.6)
-for k in ("gratis","url"): add(tick(),EV[k],.6)
+for k,d in (("gratis",.1),("url",0),("app1",0),("app2",0),("seite",0),("story",.35),("story",.55)): add(tick(),EV[k]+d,.6)
 fx*=.9/max(1e-6,np.max(np.abs(fx)))
 w=wave.open(sys.argv[2],"w"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes((np.clip(fx,-1,1)*32767).astype(np.int16).tobytes()); w.close(); print("sfx",sys.argv[2])

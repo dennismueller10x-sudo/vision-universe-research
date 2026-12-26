@@ -15,6 +15,8 @@ body{font-family:Inter,sans-serif;color:#fff;-webkit-font-smoothing:antialiased;
 .co.li{background:var(--lime);color:#0b0b0b}.co.ro{background:var(--red)}.co.du{background:#0b0b0b;border:4px solid var(--lime)}
 .co .z{font-weight:900;letter-spacing:-.065em;line-height:.95;white-space:nowrap}.co p{font-weight:800;font-size:54px;letter-spacing:-.03em;line-height:1.12;margin-top:12px}
 .f{display:flex;gap:24px;align-items:center;font-size:47px;font-weight:800;letter-spacing:-.025em;line-height:1.14;margin-top:24px}.f i{flex:none;width:72px;height:72px;border-radius:50%;background:var(--lime);color:#0b0b0b;font-style:normal;font-weight:900;font-size:42px;display:flex;align-items:center;justify-content:center}
+.hl{position:absolute;left:64px;width:980px;font-weight:900;letter-spacing:-.055em;line-height:1.05;font-size:92px;white-space:nowrap;opacity:0}
+.st{position:absolute;left:290px;top:600px;width:500px;height:1082px;border-radius:52px;overflow:hidden;box-shadow:0 40px 110px rgba(0,0,0,.8),0 0 0 9px #0b0b0b,0 0 0 13px #c8f531;opacity:0}.st img{width:100%;display:block}
 </style></head><body>
 <div class="a" style="inset:0;background:var(--bg)"></div>
 <div id="foto" class="a" style="inset:0;overflow:hidden"><img id="fimg" class="a" src="assets/explosion.jpg" style="height:1500px;left:-480px;top:0"><div class="a" style="inset:0;background:linear-gradient(180deg,rgba(8,8,10,.55) 0,rgba(8,8,10,.4) 40%,#08080a 78%)"></div></div>
@@ -27,29 +29,41 @@ body{font-family:Inter,sans-serif;color:#fff;-webkit-font-smoothing:antialiased;
 <div id="h1" class="a" style="left:64px;top:300px;width:980px"><div id="hz" class="big l" style="font-size:300px;letter-spacing:-.075em;white-space:nowrap;transform-origin:0 60%">10×</div><div class="big" style="font-size:65px;margin-top:14px;white-space:nowrap">So schnell soll KI 2027 werden.</div></div>
 <div id="h2" class="a" style="left:64px;top:300px;width:980px;opacity:0"><div class="big l" style="font-size:250px;letter-spacing:-.07em;white-space:nowrap">99 <span style="font-size:120px;letter-spacing:-.05em;color:#fff">von 100</span></div><div class="big" style="font-size:92px;margin-top:4px">fallen gerade zurück.</div></div>
 <div id="c1" class="co li" style="top:905px"><div class="z" style="font-size:230px">+89 %</div><p>in nur fünf Wochen</p></div>
-<div id="c2" class="co du" style="top:905px"><div class="z l" style="font-size:230px">60×</div><p>den Jahresumsatz zahlt die Börse für die Aktie</p></div>
+<div id="c2" class="co du" style="top:905px"><div class="z l" style="font-size:230px"><span style="font-size:110px;letter-spacing:-.04em">fast </span>60×</div><p>den Jahresumsatz zahlt die Börse für die Aktie</p></div>
+<div id="g1" class="co du" style="top:880px"><div class="z l" style="font-size:176px">Elad Gil</div><p style="font-size:51px;white-space:nowrap">Star-Investor im Silicon Valley</p></div>
+<div id="g2" class="co li" style="top:880px"><div class="z" id="mi" style="font-size:210px">13 Mio.</div><p>Aufrufe in nur zwei Tagen</p></div>
+<div id="g3" class="co du" style="top:880px"><div class="z" style="font-size:150px">Elon Musk</div><p class="l" style="font-size:74px">stimmt ihm zu.</p></div>
 <div id="c3" class="co ro" style="top:900px"><div class="z" style="font-size:118px;line-height:1.04;letter-spacing:-.055em">Normale Firma,<br>Raketen-Preis?</div></div>
-<div id="c4" class="co du" style="top:835px"><div class="z l" style="font-size:86px;letter-spacing:-.05em">30-Sekunden-Check</div><div class="f"><i>1</i><span>Wächst der Umsatz viel schneller als der Markt?</span></div><div class="f"><i>2</i><span>Wächst der Gewinn mit?</span></div></div>
 <div id="c5" class="co ro" style="top:905px"><div class="z" id="hk" style="font-size:230px">9.800</div><p>Cyber-Vorfälle im Jahr. <span id="dop">Mehr als doppelt so viele.</span></p></div>
-<div id="c6" class="co li" style="top:318px;padding:28px 40px 32px"><div class="z" style="font-size:150px">5 Punkte</div><p style="margin-top:4px">für dein eigenes Depot</p></div>
+<div id="c6" class="co li" style="top:318px;padding:30px 40px 34px"><div class="z" style="font-size:104px;letter-spacing:-.055em">So checkst du<br>dein Depot</div></div>
 <div id="gratis" class="a" style="left:790px;top:330px;width:250px;height:250px;border-radius:50%;background:var(--red);opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;line-height:1.05;box-shadow:0 0 0 10px #0b0b0b"><span style="font-size:94px;letter-spacing:-.05em">0 €</span><span style="font-size:33px;margin-top:6px">20 Seiten</span></div>
 <div id="fuss" class="a" style="left:0;right:0;top:1196px;text-align:center;opacity:0"><span style="display:inline-block;background:var(--lime);color:#0b0b0b;border-radius:80px;font-weight:900;font-size:62px;letter-spacing:-.035em;padding:24px 50px">visionuniverse.de</span></div>
+<div id="app" class="a" style="inset:0;opacity:0;overflow:hidden;background:#050605">
+<svg class="a" style="inset:0" width="1080" height="1920" viewBox="0 0 1080 1920"><defs><radialGradient id="pl" cx=".5" cy=".5" r=".5"><stop offset=".90" stop-color="#050605"/><stop offset=".972" stop-color="#1c2606"/><stop offset=".993" stop-color="#7f9d1c"/><stop offset="1" stop-color="#eaff9a"/></radialGradient><radialGradient id="gl" cx=".5" cy=".5" r=".5"><stop offset=".80" stop-color="#c8f531" stop-opacity=".62"/><stop offset=".87" stop-color="#c8f531" stop-opacity=".2"/><stop offset="1" stop-color="#c8f531" stop-opacity="0"/></radialGradient><radialGradient id="so" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff"/><stop offset=".08" stop-color="#f4ffc4" stop-opacity=".95"/><stop offset=".3" stop-color="#c8f531" stop-opacity=".35"/><stop offset="1" stop-color="#c8f531" stop-opacity="0"/></radialGradient></defs><g id="sterne"></g><g id="plan"><circle cx="700" cy="2700" r="1780" fill="url(#gl)"/><circle cx="700" cy="2700" r="1450" fill="url(#pl)"/><circle cx="215" cy="1335" r="190" fill="url(#so)"/></g></svg>
+<div id="tel" class="a" style="left:225px;top:660px;width:630px;height:1342px;border-radius:96px;background:#0b0b0b;padding:20px;box-shadow:0 50px 130px rgba(0,0,0,.85),0 0 0 3px #5b6066,inset 0 0 0 4px #2a2d31"><div style="position:relative;width:590px;height:1302px;border-radius:78px;overflow:hidden;background:#000"><img id="lang" src="assets/app-lang.png" style="position:absolute;left:0;top:36px;width:590px"><div class="a" style="left:0;top:0;width:590px;height:150px;background:linear-gradient(180deg,#000 74%,rgba(0,0,0,0))"></div><img src="assets/app-kopf.png" style="position:absolute;left:0;top:44px;width:590px;clip-path:inset(0 0 6px 0)"><div class="a" style="left:215px;top:16px;width:160px;height:34px;border-radius:20px;background:#17181b"></div></div></div>
+<div class="st" id="s2"><img src="assets/story-2.png"></div><div class="st" id="s3"><img src="assets/story-3.png"></div><div class="st" id="s1"><img src="assets/story-1.png"></div>
+<div class="a" style="left:0;right:0;top:0;height:1920px;background:linear-gradient(180deg,rgba(5,6,5,0) 78%,#050605 97%)"></div>
+<img class="a" src="assets/logo-weiss.png" style="left:64px;top:92px;width:400px">
+<div class="hl" id="a1" style="top:222px">Deine Aktien.</div><div class="hl" id="a2" style="top:326px">Deine Entscheidungen.</div><div class="hl l" id="a3" style="top:430px">Unsere App.</div>
+<div class="hl" id="a4" style="top:262px;font-size:112px">Jede Aktie<br><span class="l">auf einer Seite.</span></div><div class="hl" id="a5" style="top:262px;font-size:112px">Als Story zum<br><span class="l">Durchtippen.</span></div>
+<div class="hl l" id="a6" style="top:262px;font-size:150px">Unsere App.</div>
+<div id="pille" class="a" style="left:0;right:0;top:1270px;text-align:center;opacity:0"><span style="display:inline-block;background:var(--lime);color:#0b0b0b;border-radius:90px;font-weight:900;font-size:80px;letter-spacing:-.04em;padding:32px 64px;box-shadow:0 20px 70px #000">Bald verfügbar</span></div></div>
 <div id="blitz" class="a" style="inset:0;background:#f3ffc8;opacity:0"></div>
 <div id="sub" class="a"></div>
 <div id="fin" class="a" style="left:0;right:0;top:800px;text-align:center;opacity:0"><img src="assets/logo-weiss.png" style="width:760px"><div style="font-weight:900;font-size:44px;letter-spacing:.14em;color:var(--lime);margin-top:64px">APP</div><div style="font-weight:700;font-size:42px;color:#a7abb1;margin-top:16px">Bald verfügbar</div></div>
 <script>
 const $=i=>document.getElementById(i),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),sg=(t,a,b)=>cl((t-a)/(b-a)),eo=x=>1-Math.pow(1-x,3),io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,mix=(a,b,k)=>a+(b-a)*k,back=x=>x<=0?0:1+2.2*Math.pow(x-1,3)+1.2*Math.pow(x-1,2);
-const SUBS=window.SUBS||[],SC=TM.sc,E=TM.ev,W=620,H=877,END=SC[6],s2=SC[1],s6=SC[5],s7=E.hol;
+const SUBS=window.SUBS||[],SC=TM.sc,E=TM.ev,W=620,H=877,END=SC[6],s2=SC[1],s6=E.fuenf,s7=E.hol,A=SC[5];
 if(new URLSearchParams(location.search).get('ovl')==='1')document.documentElement.classList.add('ovl');
 const P=n=>`assets/h-${String(n).padStart(2,'0')}.jpg`;
 /* Zehn Blaetter in echter Reihenfolge: vorn Seite 2i+1, hinten 2i+2. p = Zahl der umgeblaetterten Blaetter (sfx.py nutzt dieselben Stuetzpunkte). */
 $('bp').innerHTML=Array.from({length:10},(_,i)=>`<div class="bl" id="b${i}"><img class="v" id="v${i}" src="${P(2*i+1)}"><img class="r" id="r${i}" src="${P(2*i+2)}"><u id="u${i}"></u></div>`).join('');
-const PK=[[E.gratis+.85,0],[E.los+.45,9],[E.los+.6,9],[E.n1+.15,3],[E.n3-.15,3],[E.n3+.75,7],[s6-.1,7],[s6+.45,8],[s7-.05,8],[s7+.85,0]];
+const PK=[[s2-.1,0],[s2+.45,1],[E.titel-.1,1],[E.titel+.45,0],[E.gratis+.3,0],[E.los+.35,9],[E.los+.5,9],[E.n1+.15,3],[E.n3-.15,3],[E.n3+.75,7],[s6-.1,7],[s6+.45,8],[s7-.05,8],[s7+.85,0]];
 const pAt=t=>{if(t<=PK[0][0])return PK[0][1];for(let i=1;i<PK.length;i++)if(t<PK[i][0]){const[a,x]=PK[i-1],[b,y]=PK[i],k=sg(t,a,b);return mix(x,y,Math.abs(y-x)>2?mix(k,io(k),.45):io(k))}return PK.at(-1)[1]};
 /* Kamera: Punkt im Heft (fx,fy), Lage auf dem Schirm cy, Massstab, Drehung */
-const M=W/2,CK=[[0,M,H/2,1012,.66,-6],[s2-.25,M,H/2,1006,.7,-3],[s2+.35,M,H/2,790,1.12,-2],[E.gratis+.7,M,H/2,790,1.17,2],[E.gratis+1.25,0,H/2,790,.82,-2],[E.los+.7,0,H/2,790,.86,2],[E.n1+.35,M,300,770,1.5,0],[E.n2-.2,M,345,770,1.56,0],[E.n2+.4,-M,300,770,1.5,0],[E.n3-.25,-M,345,770,1.56,0],[E.n3+.25,0,H/2,790,.86,-1.5],[E.n3+.95,M,300,770,1.5,0],[s6-.15,M,340,770,1.56,0],[s6+.55,M,560,860,1.5,0],[s7-.1,M,590,860,1.55,0],[s7+.8,M,H/2,760,.96,-3],[END,M,H/2,760,1.02,2]];
+const M=W/2,CK=[[0,M,H/2,1012,.66,-6],[s2-.2,M,H/2,1006,.7,-3],[s2+.5,M,300,770,1.5,0],[E.welt-.1,M,340,770,1.56,0],[E.welt+.55,-M,640,770,1.5,0],[E.titel-.1,-M,665,770,1.58,0],[E.titel+.5,M,H/2,790,1.08,-3],[E.gratis+.2,M,H/2,790,1.17,2],[E.gratis+.7,0,H/2,790,.82,-2],[E.los+.6,0,H/2,790,.86,2],[E.n1+.35,M,300,770,1.5,0],[E.n2-.2,M,345,770,1.56,0],[E.n2+.4,-M,300,770,1.5,0],[E.n3-.25,-M,345,770,1.56,0],[E.n3+.25,0,H/2,790,.86,-1.5],[E.n3+.95,M,300,770,1.5,0],[s6-.15,M,340,770,1.56,0],[s6+.55,M,560,860,1.5,0],[s7-.1,M,590,860,1.55,0],[s7+.8,M,H/2,760,.96,-3],[END,M,H/2,760,1.02,2]];
 const cam=t=>{for(let i=1;i<CK.length;i++)if(t<CK[i][0]){const A=CK[i-1],B=CK[i],d=B[0]-A[0],k=sg(t,A[0],B[0]),e=d>1.2?k:io(k);return A.slice(1).map((v,j)=>mix(v,B[j+1],e))}return CK.at(-1).slice(1)};
-const TAGS=[[0,'REPORT','KI-BEBEN 2027'],[E.n1,'NR. 1 · ANTHROPIC','SEITE 7'],[E.n2,'NR. 2 · BLASEN-FALLE','SEITE 6'],[E.n3,'NR. 3 · HACKER-ALARM','SEITE 15'],[s6,'BONUS · DEPOT-CHECK','SEITE 17'],[s7,'REPORT','KOSTENLOS LESEN']];
+const TAGS=[[0,'REPORT','KI-BEBEN 2027'],[s2,'DIE VORLAGE','ELAD GIL AUF X'],[E.titel,'REPORT','KI-BEBEN 2027'],[E.n1,'NR. 1 · ANTHROPIC','SEITE 7'],[E.n2,'NR. 2 · BLASEN-FALLE','SEITE 6'],[E.n3,'NR. 3 · HACKER-ALARM','SEITE 15'],[s6,'DEPOT-CHECK','SEITE 17'],[s7,'REPORT','KOSTENLOS LESEN']];
 const card=(id,t,a,b)=>{const k=back(sg(t,a,a+.38)),o=sg(t,a,a+.12)*(1-sg(t,b-.16,b)),e=$(id);e.style.opacity=o;e.style.transform=`translateY(${(1-k)*130}px) scale(${.86+.14*k}) rotate(${(1-k)*-3}deg)`};
 function render(t){const p=pAt(t),[fx,fy,cy,s,r]=cam(t);
  $('buch').style.transform=`translate(540px,${cy}px) rotate(${r}deg) scale(${s}) translate(${-fx}px,${-fy}px)`;
@@ -57,16 +71,28 @@ function render(t){const p=pAt(t),[fx,fy,cy,s,r]=cam(t);
   e.style.zIndex=f>0&&f<1?80:hin?20+i:60-i;e.style.transform=`rotateY(${-180*f}deg)`;$('v'+i).style.visibility=hin?'hidden':'visible';$('r'+i).style.visibility=hin?'visible':'hidden';$('u'+i).style.opacity=f>0&&f<1?.42*Math.sin(Math.PI*f):0;
   e.style.boxShadow=f===0||f===1?'0 14px 46px rgba(0,0,0,.55)':'none'}
  $('foto').style.opacity=1-sg(t,s2-.2,s2+.4);$('fimg').style.transform=`scale(${1+.12*sg(t,0,s2)})`;
- const zo=sg(t,E.los+.6,E.los+1)*(1-sg(t,s7,s7+.6));$('oben').style.opacity=zo;$('unten').style.opacity=zo;
+ const zo=Math.max(sg(t,s2,s2+.4)*(1-sg(t,E.titel-.1,E.titel+.3)),sg(t,E.los+.5,E.los+.9)*(1-sg(t,s7,s7+.6)));$('oben').style.opacity=zo;$('unten').style.opacity=zo;
  $('h1').style.opacity=1-sg(t,E.neun-.15,E.neun+.02);$('hz').style.transform=`scale(${1+.12*Math.exp(-t*7)})`;
  const n9=back(sg(t,E.neun-.02,E.neun+.35));$('h2').style.opacity=sg(t,E.neun-.02,E.neun+.1)*(1-sg(t,s2-.2,s2+.05));$('h2').style.transform=`scale(${.9+.1*n9})`;$('h2').style.transformOrigin='0 50%';
  let g=TAGS[0];for(const x of TAGS)if(t>=x[0]-.05)g=x;$('kick').innerHTML=`<b>${g[1]}</b><i>${g[2]}</i>`;$('kick').style.transform=`translateX(${-60*(1-eo(sg(t,g[0]-.05,g[0]+.25)))*(g[0]>0)}px)`;
- card('c1',t,E.n1+1.55,E.kuv+.1);card('c2',t,E.kuv+.12,E.n2-.1);card('c3',t,E.n2+1.9,E.check+.05);card('c4',t,E.check+.1,E.n3-.15);card('c5',t,E.hack-.05,s6-.1);card('c6',t,E.fuenf-.05,s7-.05);
- $('hk').textContent=Math.round(9800*eo(sg(t,E.hack,E.hack+.9))).toLocaleString('de-DE');$('dop').style.opacity=sg(t,E.hack+2.6,E.hack+2.8);
- const ba=(a,b)=>[back(sg(t,a,a+.35)),sg(t,a,a+.1)*(1-sg(t,b-.2,b))],[k1,o1]=ba(E.gratis,E.los-.1),[k2,o2]=ba(E.url-.5,END+.2),k=o2?k2:k1;$('gratis').style.opacity=Math.max(o1,o2);$('gratis').style.transform=`rotate(9deg) scale(${.5+.5*k})`;
- const u=back(sg(t,E.url+.3,E.url+.65));$('fuss').style.opacity=sg(t,E.url+.3,E.url+.42)*(1-sg(t,END,END+.2));$('fuss').style.transform=`scale(${.7+.3*u})`;
+ card('c1',t,E.n1+1.55,E.kuv+.1);card('c2',t,E.kuv+.12,E.n2-.1);card('c3',t,E.n2+1.7,E.n3-.15);card('g1',t,E.gil+.55,E.welt+.05);card('g2',t,E.mio-.05,E.musk-.1);card('g3',t,E.musk+.1,E.titel-.05);card('c5',t,E.hack-.05,s6-.1);card('c6',t,E.fuenf-.05,s7-.05);
+ $('mi').textContent=Math.round(13*eo(sg(t,E.mio,E.mio+.7)))+' Mio.';$('hk').textContent=Math.round(9800*eo(sg(t,E.hack,E.hack+.9))).toLocaleString('de-DE');$('dop').style.opacity=sg(t,E.hack+2.6,E.hack+2.8);
+ const ba=(a,b)=>[back(sg(t,a,a+.35)),sg(t,a,a+.1)*(1-sg(t,b-.2,b))],[k1,o1]=ba(E.gratis+.1,E.los-.1),[k2,o2]=ba(E.url-.4,A),k=o2?k2:k1;$('gratis').style.opacity=Math.max(o1,o2);$('gratis').style.transform=`rotate(9deg) scale(${.5+.5*k})`;
+ const u=back(sg(t,E.url+.3,E.url+.65));$('fuss').style.opacity=sg(t,E.url+.3,E.url+.42)*(1-sg(t,A-.05,A+.15));$('fuss').style.transform=`scale(${.7+.3*u})`;
  $('blitz').style.opacity=.35*Math.max(0,1-Math.abs(t-E.titel)/.12)*(t>=E.titel-.03);
  const f=sg(t,END,END+.3);$('fin').style.opacity=eo(sg(t,END+.05,END+.45));$('buch').style.opacity=$('kick').style.opacity=$('logo').style.opacity=1-f;
- const c=t<END?SUBS.find(x=>t>=x[0]&&t<x[1]):null;$('sub').innerHTML=c?'<div>'+c[2]+'</div>':''}
+ /* App-Schluss: Werbeseite 11 in Bewegung */
+ const ao=sg(t,A-.12,A+.2)*(1-f);$('app').style.opacity=ao;$('app').style.display=ao?'block':'none';if(ao){
+  const zl=(id,a,b)=>{const k=eo(sg(t,a,a+.32));$(id).style.opacity=sg(t,a,a+.12)*(1-sg(t,b-.14,b));$(id).style.transform=`translateY(${(1-k)*60}px)`};
+  zl('a1',E.app1,E.seite);zl('a2',E.app2,E.seite);zl('a3',E.app3,E.seite);zl('a4',E.seite,E.story);zl('a5',E.story,E.bald);zl('a6',E.bald,END+9);
+  const kp=eo(sg(t,A,A+.8)),gr=io(sg(t,E.seite-.1,E.seite+.7)),zu=io(sg(t,E.story-.1,E.story+.5)),wb=io(sg(t,E.bald-.1,E.bald+.4));
+  $('tel').style.transform=`translateY(${(1-kp)*900-30*gr+60*zu*(1-wb)}px) rotate(${mix(6,0,Math.max(gr,0))}deg) scale(${1+.06*gr-.1*zu*(1-wb)})`;$('tel').style.filter=`brightness(${1-.6*zu})`;
+  /* langsam scrollen: Kurs, Module, Geschaeft */
+  const y=mix(0,560,io(sg(t,E.app2+.2,E.seite+.5)))+mix(0,690,io(sg(t,E.seite+.7,E.story-.05)));$('lang').style.transform=`translateY(${-y*590/390}px)`;
+  const so=(id,a,x,yy,rr,ss)=>{const k=back(sg(t,a,a+.45));$(id).style.opacity=sg(t,a,a+.1);$(id).style.transform=`translate(${x*k}px,${mix(420,yy,k)-20*wb}px) rotate(${rr*k}deg) scale(${mix(.3,ss,k)})`};
+  so('s1',E.story,0,0,0,1.02);so('s2',E.story+.35,-285,50,-9,.84);so('s3',E.story+.55,285,50,9,.84);
+  const pk=back(sg(t,E.bald+.05,E.bald+.42));$('pille').style.opacity=sg(t,E.bald+.05,E.bald+.15);$('pille').style.transform=`scale(${.6+.4*pk})`;$('plan').setAttribute('transform',`translate(0 ${-40*sg(t,A,END)})`)}
+ const c=t<A?SUBS.find(x=>t>=x[0]&&t<x[1]):null;$('sub').innerHTML=c?'<div>'+c[2]+'</div>':''}
+let q=7;$('sterne').innerHTML=Array.from({length:70},()=>{q=q*16807%2147483647;const x=q%1080;q=q*16807%2147483647;return `<circle cx="${x}" cy="${q%1150}" r="${1+q%3*.6}" fill="#fff" opacity="${.2+q%5*.12}"/>`}).join('');
 window.render=render;Promise.all([document.fonts.ready,...[...document.images].map(i=>i.decode().catch(()=>0))]).then(()=>{render(0);window.__ready=true});
 </script></body></html>
