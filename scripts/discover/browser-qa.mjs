@@ -101,8 +101,10 @@ async function premiumMobileAudit(page,key){
     rechnet dieselbe Regel wie die Seite (Reihen.homePlan, Regel 3 „Reihen mit neuen Treffern ruecken nach oben“) aus der ausgelieferten meta.json. */
  const basis=['Comeback?','Kennt kaum jemand','Bekannte Namen in Bewegung','Strategien','Gerade in Bewegung'];
  const homeMeta=await page.evaluate(async()=>(await fetch('/discover/data/meta.json',{cache:'no-store'})).json());
- const planTitel=fresh=>Reihen.homePlan(Reihen.available(homeMeta),{fresh}).map(s=>NHOME_TITEL[s.row||s.kind]).filter(t=>basis.includes(t));
- assert.deepEqual(planTitel([]),basis,'n-home Grundreihenfolge (Reihen.homePlan ohne neue Treffer)');
+ const planTitel=(fresh,avail=Reihen.available(homeMeta))=>Reihen.homePlan(avail,{fresh}).map(s=>NHOME_TITEL[s.row||s.kind]).filter(t=>basis.includes(t));
+ /* Grundreihenfolge ist ein Vertrag der Regel, nicht des Tagesstands: geprueft mit allen Reihen verfuegbar. Am 25.12.2026 fehlte
+    „Gerade in Bewegung“ im Live-Stand (Feiertags-Bar, keine Volumen-Ausbrueche), die Reihenfolge der Regel war unveraendert. */
+ assert.deepEqual(planTitel([],new Proxy({},{get:()=>1})),basis,'n-home Grundreihenfolge (Reihen.homePlan ohne neue Treffer)');
  const expected=planTitel(Reihen.freshRows(homeMeta)),rest=order.slice(order.indexOf('Langfristige Compounder')+1);
  assert.deepEqual(rest.filter(t=>expected.includes(t)),expected.filter(t=>rest.includes(t)),'n-home section order: '+order.join(' | ')+' (erwartet: '+expected.join(' | ')+')');
  for(const must of ['Top 10 heute','Strategien','Wie steht die Börse?'])assert(order.includes(must),'n-home without '+must+': '+order.join(' | '));
