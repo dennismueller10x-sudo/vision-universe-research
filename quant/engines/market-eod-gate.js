@@ -57,5 +57,18 @@ function reconcile(bars, plan) {
   if(plan.expectedDates.some(date=>date<=last&&!dates.has(date)))return blocked('MISSING_SESSION_BAR');
   return {state:'AVAILABLE',complete:plan.expectedDates.every(date=>dates.has(date)),providerFinality:'NOT_CERTIFIED'};
 }
-const api={latestClosedSession,plan,reconcile};if(typeof module!=='undefined'&&module.exports)module.exports=api;else g.VUMarketEodGate=api;
+// Bars an handelsfreien Tagen (Wochenende, Feiertag laut Kalender) sind keine Sitzung: Anbieter liefern an Feiertagen
+// gelegentlich eine Bar mit dem Vortagsschluss (Tiingo, 25.12.2026). Eine Regel fuer jeden Ingest; ohne Kalender oder
+// fuer eine Boerse ausserhalb des Kalenders bleibt alles stehen. Punkte als [datum, ...] oder {date}.
+function isClosedDay(day, calendar, exchange) {
+  const ex = exchange || 'XNYS';
+  if (!validDate(String(day).slice(0,10)) || !calendar?.exchanges?.[ex]) return false;
+  return !Hours.sessionAt(String(day).slice(0,10)+'T12:00:00Z',{calendar,exchange:ex}).isTradingDay;
+}
+function dropClosedDays(points, calendar, exchange) {
+  const kept=[], dropped=[];
+  for (const p of points||[]) { const d = Array.isArray(p) ? p[0] : p && p.date; (isClosedDay(d,calendar,exchange)?dropped:kept).push(p); }
+  return {points:kept, dropped:dropped.map(p=>String(Array.isArray(p)?p[0]:p.date).slice(0,10))};
+}
+const api={latestClosedSession,plan,reconcile,isClosedDay,dropClosedDays};if(typeof module!=='undefined'&&module.exports)module.exports=api;else g.VUMarketEodGate=api;
 })(typeof window!=='undefined'?window:globalThis);
