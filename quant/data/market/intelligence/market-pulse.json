@@ -2,7 +2,7 @@
  "schemaVersion": "vu-market-pulse-1.1.0",
  "methodVersion": "market-pulse-1.0.0",
  "configVersion": "vu-market-pulse-config-1.0.0",
- "generatedAt": "2026-12-26T09:24:48.273Z",
+ "generatedAt": "2026-12-26T12:23:57.598Z",
  "kind": "DESCRIPTIVE_MARKET_PULSE",
  "notes": {
   "quantMarketRegime": "FAIL_CLOSED - nicht verwendet, nicht imitiert",
@@ -105,7 +105,7 @@
   "disclaimer": "Einordnung des Marktumfelds aus festen Regeln – keine Anlageberatung, keine Kauf- oder Verkaufsempfehlung, keine Prognose."
  },
  "evaluation": {
-  "generatedAt": "2026-12-26T09:24:48.273Z",
+  "generatedAt": "2026-12-26T12:23:57.598Z",
   "dataAsOf": "2026-12-24",
   "previousDataAsOf": "2026-12-23",
   "schedule": {
@@ -146,7 +146,7 @@
     "change": "UNCHANGED",
     "fromValue": "34 % über 50 Tage",
     "toValue": "37 % über 50 Tage",
-    "delta": 2.85
+    "delta": 2.55
    },
    {
     "key": "MOMENTUM",
@@ -350,7 +350,7 @@
    "previousDate": "2026-12-23"
   },
   "BREADTH": {
-   "value": 36.87,
+   "value": 36.57,
    "min": 0,
    "max": 100,
    "unit": "PERCENT",
@@ -534,21 +534,21 @@
     {
      "key": "above50",
      "label": "Über 50-Tage-Linie",
-     "text": "36,9 % (1853 von 5026)",
-     "value": 36.87,
-     "matched": 1853,
+     "text": "36,6 % (1838 von 5026)",
+     "value": 36.57,
+     "matched": 1838,
      "evaluated": 5026,
-     "asOf": "2026-12-25",
+     "asOf": "2026-12-24",
      "current": true
     },
     {
      "key": "above200",
      "label": "Über 200-Tage-Linie",
-     "text": "31,2 % (1512 von 4839)",
-     "value": 31.25,
-     "matched": 1512,
-     "evaluated": 4839,
-     "asOf": "2026-12-25",
+     "text": "31,2 % (1510 von 4838)",
+     "value": 31.21,
+     "matched": 1510,
+     "evaluated": 4838,
+     "asOf": "2026-12-24",
      "current": true
     },
     {
@@ -557,7 +557,7 @@
      "text": "9 von 4774",
      "value": 9,
      "evaluated": 4774,
-     "asOf": "2026-12-25",
+     "asOf": "2026-12-24",
      "current": true
     },
     {
@@ -566,7 +566,7 @@
      "text": "4 von 4774",
      "value": 4,
      "evaluated": 4774,
-     "asOf": "2026-12-25",
+     "asOf": "2026-12-24",
      "current": true
     },
     {
@@ -587,11 +587,11 @@
    "explanation": "Eine Bewegung ist breiter getragen, wenn viele Aktien gleichzeitig mitziehen. Steigen die großen Indizes, während nur wenige Aktien zulegen, hängt der Anstieg an wenigen Titeln.",
    "methodology": "Grundlage: US-Aktienuniversum von Vision Universe (Stammaktien, ADR und REIT mit Faktorzeile). Anteil der Titel mit Schlusskurs über dem 50- bzw. 200-Tage-Durchschnitt (Nenner: Titel mit ausreichender Historie). Breit, wenn jeweils mehr als die Hälfte darüber liegt; schmal, wenn jeweils weniger als die Hälfte; sonst gemischt. Die 50-%-Schwelle ist die Mehrheit, keine optimierte Zahl. Neue 52-Wochen-Hochs/-Tiefs und steigende/fallende Titel werden gezeigt, fließen aber nicht in den Zustand ein; neue Hochs und Tiefs zählen beide den Schlusskurs am höchsten Tageshoch bzw. tiefsten Tagestief der letzten 252 Handelstage. Veraltete Daten ergeben keinen Zustand.",
    "raw": {
-    "above50Pct": 36.87,
-    "above200Pct": 31.25,
+    "above50Pct": 36.57,
+    "above200Pct": 31.21,
     "state": "NARROW"
    },
-   "asOf": "2026-12-25",
+   "asOf": "2026-12-24",
    "expectedAsOf": "2026-12-24"
   },
   "MOMENTUM": {
@@ -771,7 +771,7 @@
    "minAvgDollarVolume20d": 20000000,
    "minPrice": 5
   },
-  "eligible": 1881,
+  "eligible": 1897,
   "gainers": [
    {
     "symbol": "XIFR",
@@ -1835,7 +1835,7 @@
    }
   },
   "breadth": {
-   "asOf": "2026-12-25",
+   "asOf": "2026-12-24",
    "expectedAsOf": "2026-12-24",
    "universeSize": 5026,
    "source": "quant/data/market/factors/factors-FULL_UNIVERSE.json"
