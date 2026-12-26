@@ -61,6 +61,9 @@ test('Probelauf zeigt die Kerze am handelsfreien Tag und schreibt nichts; der ec
   let r=b.run(['--dry-run']);assert.equal(r.status,0,r.stdout+r.stderr);
   assert.match(r.stdout,gestrichen);
   assert.match(r.stdout,/Neue oder ersetzte Kerzen \(Probelauf\): 0 Titel - 0 neu, 0 ersetzt/);
+  /* Je Datum die Kuerzel und je seltene Kerze der Vortag: hier wiederholt die Feiertagskerze den Vortag. */
+  const detail=new RegExp(TITEL+' '+FEIERTAG+': close 10 vol - \\| Vortag '+TAGE[1]+': close 10 vol - \\| Wiederholung des Vortags');
+  assert.match(r.stdout,detail);
   assert.deepEqual((await b.roh.getSeries(TITEL)).bars.map((x)=>x.date),mitFeiertag,'der Probelauf schreibt nichts');
 
   r=b.run();assert.equal(r.status,0,r.stdout+r.stderr);

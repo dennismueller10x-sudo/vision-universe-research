@@ -218,7 +218,17 @@ function planAppend(stored, incoming) {
   const joined = Codec.mergeBars(stored ? stored.bars : [], incoming || []);
   const exchange = MARKET === "US" ? "XNYS" : null;
   const open = CALENDAR && exchange ? EodGate.dropClosedDays(joined.bars, CALENDAR, exchange) : { points: joined.bars, dropped: [] };
-  return { bars: open.points, droppedClosed: open.dropped, added: joined.added, replaced: joined.replaced,
+  /* Je gestrichene Kerze der Handelstag davor: zeigt, ob die Kerze den Vortag wiederholt oder eigenes Volumen traegt. */
+  const struck = [];
+  if (open.dropped.length) {
+    const gone = new Set(open.dropped);
+    let prev = null;
+    for (const b of joined.bars) {
+      if (gone.has(b.date)) struck.push({ bar: b, prev });
+      else prev = b;
+    }
+  }
+  return { bars: open.points, droppedClosed: open.dropped, struck, added: joined.added, replaced: joined.replaced,
            changed: joined.changed + open.dropped.length };
 }
 
@@ -309,7 +319,7 @@ async function main() {
       const plan = planAppend(stored, payload.bars);
       if (DRY_RUN) {
         return { ok: true, ticker: m.ticker, bars: plan.bars.length, bytes: statSync(file).size,
-          meta: { dryRun: true, skipped: plan.changed === 0, droppedClosed: plan.droppedClosed,
+          meta: { dryRun: true, skipped: plan.changed === 0, droppedClosed: plan.droppedClosed, struck: plan.struck,
                   barsAdded: plan.added, barsReplaced: plan.replaced } };
       }
       /* Gekuerzt auf das juengste Listing (guard-listing-continuity.mjs):
@@ -325,7 +335,7 @@ async function main() {
           adjustmentStatus: payload.adjustmentStatus || (stored && stored.adjustmentStatus) || null, bars: seg.bars },
           { checkRemote: true });
         return { ok: true, ticker: m.ticker, bars: meta.barCount, bytes: meta.bytes,
-          meta: Object.assign(meta, { droppedClosed: plan.droppedClosed }), listingCut: !!seg.cut || null };
+          meta: Object.assign(meta, { droppedClosed: plan.droppedClosed, struck: plan.struck }), listingCut: !!seg.cut || null };
       }
       /* appendSeries statt putSeries: ein zweiter Lauf soll eine
          vorhandene Reihe ergaenzen und nicht ersetzen. Liegt nichts da,
@@ -337,7 +347,7 @@ async function main() {
           adjustmentStatus: payload.adjustmentStatus || (stored && stored.adjustmentStatus) || null, bars: plan.bars },
           { checkRemote: false });
         return { ok: true, ticker: m.ticker, bars: meta.barCount, bytes: meta.bytes,
-          meta: Object.assign(meta, { droppedClosed: plan.droppedClosed, barsAdded: plan.added, barsReplaced: plan.replaced }) };
+          meta: Object.assign(meta, { droppedClosed: plan.droppedClosed, struck: plan.struck, barsAdded: plan.added, barsReplaced: plan.replaced }) };
       }
       const meta = await store.appendSeries(m.ticker, payload.bars, {
         securityId: m.securityId, provider: PROVIDER,
@@ -347,7 +357,7 @@ async function main() {
     });
 
     const symbols = {};
-    let closedTitles = 0; const closedDates = {};
+    let closedTitles = 0; const closedDates = {}; const closedBy = {};
     let otherTitles = 0, otherAdded = 0, otherReplaced = 0;
     for (const r of results) {
       if (!r) continue;
@@ -361,6 +371,7 @@ async function main() {
         if (r.meta && r.meta.droppedClosed && r.meta.droppedClosed.length) {
           closedTitles++;
           for (const d of r.meta.droppedClosed) closedDates[d] = (closedDates[d] || 0) + 1;
+          for (const x of r.meta.struck || []) (closedBy[x.bar.date] = closedBy[x.bar.date] || []).push({ ticker: r.ticker, ...x });
         }
         /* Unveraendert heisst geschrieben-haette-nichts-gebracht. Es
            zaehlt getrennt, damit ein Lauf, der nichts zu tun hatte,
@@ -382,6 +393,20 @@ async function main() {
       ? `  Handelsfreie Tage aus der Ablage gestrichen: ${closedTitles} Titel - ` +
         Object.entries(closedDates).sort().map(([d, n]) => `${d} (${n})`).join(", ")
       : "  Handelsfreie Tage: keine Kerze in der Ablage");
+    /* Je Datum die Kuerzel; bei seltenen Daten (hoechstens 20 Titel) jede Kerze mit dem Handelstag davor. */
+    const zahl = (v) => (v === undefined || v === null ? "-" : v);
+    for (const [d, list] of Object.entries(closedBy).sort()) {
+      const tickers = list.map((x) => x.ticker).sort();
+      console.log(`    ${d}: ${tickers.length} Titel - ` + tickers.slice(0, 20).join(", ") + (tickers.length > 20 ? ", ..." : ""));
+      if (tickers.length > 20) continue;
+      for (const x of list.sort((a, b) => (a.ticker < b.ticker ? -1 : 1))) {
+        const b = x.bar, p = x.prev;
+        const gleich = !!p && ["open", "high", "low", "close"].every((k) => b[k] === p[k]);
+        console.log(`      ${x.ticker} ${d}: close ${zahl(b.close)} vol ${zahl(b.volume)}` +
+          (p ? ` | Vortag ${p.date}: close ${zahl(p.close)} vol ${zahl(p.volume)}` : " | kein Vortag") +
+          (gleich ? " | Wiederholung des Vortags" : ""));
+      }
+    }
     console.log(`  Neue oder ersetzte Kerzen${DRY_RUN ? " (Probelauf)" : ""}: ${otherTitles} Titel - ${otherAdded} neu, ${otherReplaced} ersetzt`);
     if (!DRY_RUN) {
       const idx = await store.readIndex();
