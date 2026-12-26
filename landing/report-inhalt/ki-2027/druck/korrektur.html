@@ -1,0 +1,17 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><title>Korrekturebene KI-Beben 2027</title><style>
+@font-face{font-family:Inter;src:url(../../../../assets/fonts/inter-latin.woff2) format("woff2");font-weight:100 900}
+@page{size:595.5pt 842.25pt;margin:0}*{margin:0;padding:0}svg{display:block;width:595.5pt;height:842.25pt;break-after:page;overflow:hidden}svg:last-child{break-after:auto}
+text{font-family:Inter,sans-serif;white-space:pre}</style></head><body><script>
+/* Korrekturen aus korrektur.json: jede Zeile ersetzt eine Zeile des Drucks an derselben Grundlinie; die Laufweite wird aus der alten Zeile gemessen. */
+const NS='http://www.w3.org/2000/svg',el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e};
+window.fertig=(async()=>{const D=window.KORREKTUR;await Promise.all([400,500,600,700,800,900].map(w=>document.fonts.load(w+' 12px Inter')));
+for(const s of D){const v=el('svg',{viewBox:'0 0 594.96 841.92'},document.body);
+ for(const r of s.roh||[]){const g=el('g',{},v);g.innerHTML=r}
+ for(const z of s.zeilen){const t=el('text',{'font-size':z.size,fill:z.farbe,'font-weight':z.w},v);let ls=z.ls||0;
+  if(z.alt){t.textContent=z.alt;const n=t.getComputedTextLength();ls=(z.breite-n)/z.alt.length}
+  t.textContent='';for(const [w,x,f] of z.neu){const q=el('tspan',{'font-weight':w,...(f?{fill:f}:{})},t);q.textContent=x}
+  t.setAttribute('letter-spacing',ls);const b=t.getComputedTextLength();
+  const dx=z.anker==='r'?z.breite-b:z.anker==='m'?(z.breite-b)/2:0;
+  t.setAttribute('transform',`translate(${z.x} ${z.y}) rotate(${z.grad||0}) translate(${dx} 0)`)}}
+})();
+</script></body></html>

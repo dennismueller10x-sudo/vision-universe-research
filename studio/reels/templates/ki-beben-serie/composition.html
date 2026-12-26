@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>VU Studio – KI-Beben-Serie</title>
+<style>
+@font-face{font-family:Inter;src:url(assets/inter-latin.woff2) format("woff2");font-weight:100 900}
+:root{--bg:#08080a;--k:#17181b;--lime:#c8f531;--ink:#fff;--mut:#a7abb1;--red:#e0242f}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg)}html.ovl,html.ovl body{background:transparent!important}
+body{font-family:Inter,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;position:relative;font-variant-numeric:tabular-nums}
+.a{position:absolute}.big{font-weight:900;letter-spacing:-.05em;line-height:1.06}.l{color:var(--lime)}
+mark{background:var(--lime);color:#0b0b0b;border-radius:16px;padding:0 18px;margin-left:-4px;box-decoration-break:clone}
+.scn{left:64px;top:330px;width:952px;height:960px;opacity:0}
+.tag{display:inline-flex;font-size:31px;font-weight:900;letter-spacing:.07em;line-height:1}.tag b{background:var(--lime);color:#0b0b0b;padding:16px 20px}.tag i{font-style:normal;background:#fff;color:#0b0b0b;padding:16px 20px}.tag i.r{background:var(--red);color:#fff}
+.card{background:var(--k);border-radius:30px}.lab{font-weight:700;font-size:38px;line-height:1.25;color:var(--mut)}
+#sub{left:64px;right:64px;top:1336px;height:150px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:56px;line-height:1.15;letter-spacing:-.015em;text-shadow:0 4px 28px rgba(0,0,0,.9)}#sub b{color:var(--lime);font-weight:900}
+.pg{position:absolute;border-radius:10px;box-shadow:0 18px 50px rgba(0,0,0,.6);backface-visibility:hidden}
+.q{display:flex;gap:28px;align-items:center;padding:38px 40px;margin-top:28px}.q i{flex:none;width:84px;height:84px;border-radius:50%;background:var(--lime);color:#0b0b0b;font-style:normal;font-weight:900;font-size:46px;display:flex;align-items:center;justify-content:center}.q p{font-size:48px;font-weight:800;letter-spacing:-.025em;line-height:1.16}
+.b{display:flex;align-items:center;gap:22px;height:78px;margin-bottom:16px}.b span{width:270px;font-size:34px;font-weight:700;text-align:right}.b u{display:block;height:62px;border-radius:12px;background:#fff;text-decoration:none}.b em{font-style:normal;font-weight:900;font-size:44px}
+.pill{display:inline-flex;align-items:center;background:var(--lime);color:#0b0b0b;border-radius:80px;font-weight:900;font-size:50px;letter-spacing:-.03em;padding:24px 46px}
+</style></head><body>
+<div class="a" style="inset:0;background:var(--bg)"></div>
+<div id="foto" class="a" style="left:0;top:0;width:1080px;height:1920px;overflow:hidden"><img id="fimg" class="a" style="height:1500px;top:0;transform-origin:50% 40%"><div class="a" style="inset:0;background:linear-gradient(180deg,rgba(8,8,10,.72) 0,rgba(8,8,10,.34) 30%,rgba(8,8,10,.72) 56%,#08080a 77%)"></div></div>
+<div class="a" id="glow" style="left:90px;top:360px;width:1200px;height:1200px;background:radial-gradient(closest-side,rgba(200,245,49,.17),rgba(200,245,49,0))"></div>
+<img id="logo" class="a" src="assets/logo-weiss.png" style="left:64px;top:92px;width:400px">
+<div id="kick" class="a tag" style="left:64px;top:212px"></div>
+<div id="cam" class="a" style="inset:0;transform-origin:540px 850px"><div id="s1" class="a scn"></div><div id="s2" class="a scn"></div><div id="s3" class="a scn"></div><div id="s4" class="a scn"></div><div id="s5" class="a scn"></div><div id="s6" class="a scn"></div></div>
+<div id="buch" class="a" style="left:0;top:0;width:1080px;height:1920px;perspective:2200px;perspective-origin:540px 700px"></div>
+<div id="fuss" class="a" style="left:0;right:0;top:1128px;text-align:center"><div id="url"><span class="pill">visionuniverse.de</span></div></div>
+<div id="fin" class="a" style="inset:0;background:var(--bg);opacity:0"><img class="a" src="assets/logo-weiss.png" style="left:160px;top:770px;width:760px"><div class="a l" style="left:0;right:0;top:920px;text-align:center;font-weight:900;letter-spacing:.16em;font-size:40px">APP</div><div class="a" style="left:0;right:0;top:985px;text-align:center;font-size:42px;font-weight:700;color:var(--mut)">Bald verfügbar</div></div>
+<div id="sub" class="a"></div>
+<script>
+const $=i=>document.getElementById(i),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),sg=(t,a,b)=>cl((t-a)/(b-a)),eo=x=>1-Math.pow(1-x,3),io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,mix=(a,b,k)=>a+(b-a)*k;
+const back=x=>1+2.2*Math.pow(x-1,3)+1.2*Math.pow(x-1,2);
+const TM=window.TM,SUBS=window.SUBS||[],SC=TM.sc,EV=TM.ev||{},N=(window.DATA&&DATA.teil)||1;
+if(new URLSearchParams(location.search).get('ovl')==='1')document.documentElement.classList.add('ovl');
+const pop=(id,t,at,dy=40)=>{const k=eo(sg(t,at-.05,at+.35)),e=$(id);e.style.opacity=k;e.style.transform=`translateY(${(1-k)*dy}px)`;return k};
+const zahl=(v,d=0)=>v.toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d});
+const gil=`<div class="tag"><b>ELAD GIL</b><i>TOP-INVESTOR</i></div>`;
+const pfeil='<svg viewBox="0 0 24 24" width="50" height="50" fill="none" stroke="#0b0b0b" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13l5 5L20 7"/></svg>';
+const R={
+1:{foto:['assets/boerse.jpg',-900],s:[
+ `<div class="tag"><b>ANTHROPIC</b><i>SEIT BÖRSENGANG</i></div><div id="hz" class="big l" style="font-size:296px;letter-spacing:-.07em;margin-top:26px;white-space:nowrap;transform-origin:0 60%">+89 %</div><div class="big" style="font-size:84px;margin-top:14px">In nur 5 Wochen.</div>`,
+ `<div class="lab">Börsenwert Anthropic</div><div class="big" style="font-size:168px;margin-top:6px">2,1 <span class="l">Bio. $</span></div><div id="k2" class="card" style="margin-top:40px;padding:36px 40px;height:610px;position:relative"><div style="font-size:40px;font-weight:900">Umsatz je Quartal</div><div id="bars" class="a" style="left:40px;right:40px;bottom:36px;height:500px;display:flex;align-items:flex-end;gap:18px"></div></div>`,
+ `<div class="lab" style="font-size:46px">Die Börse zahlt</div><div id="kz" class="big l" style="font-size:440px;letter-spacing:-.075em;margin-top:0;transform-origin:0 60%"></div><div class="big" style="font-size:86px;margin-top:20px">den Umsatz von<br>einem ganzen Jahr.</div><div class="lab" style="margin-top:30px">Da steckt schon viel Zukunft im Preis.</div>`,
+ `${gil}<div class="big" style="font-size:120px;margin-top:34px">Raketen-Preis<br>für <mark id="mk">Schnecken?</mark></div><svg width="952" height="500" viewBox="0 0 952 500" style="margin-top:36px"><path d="M10 470H942" stroke="#3a3d42" stroke-width="5"/><path id="p1" pathLength="1" d="M10 440 C420 430 680 330 900 30" fill="none" stroke="#e0242f" stroke-width="14" stroke-linecap="round"/><path id="p2" pathLength="1" d="M10 450 C320 440 620 420 900 385" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/><g id="t1"><text x="560" y="120" text-anchor="end" fill="#ff5a63" font-size="52" font-weight="900">Preis</text></g><g id="t2"><text x="890" y="350" text-anchor="end" fill="#fff" font-size="46" font-weight="900">Umsatz</text></g></svg>`,
+ `<div class="tag"><b>30-SEKUNDEN-CHECK</b></div><div class="big" style="font-size:112px;margin-top:32px">Passt der Preis<br>zum <mark>Wachstum?</mark></div><div id="q1" class="card q" style="margin-top:52px"><i>1</i><p>Wächst der Umsatz viel schneller als der Markt?</p></div><div id="q2" class="card q"><i>2</i><p>Wächst der Gewinn mit?</p></div>`]},
+2:{foto:['assets/anleger.jpg',-560],s:[
+ `<div class="tag"><b>KI-RÜCKSTAND</b><i class="r">BIST DU DABEI?</i></div><div id="hz" class="big l" style="font-size:360px;letter-spacing:-.075em;margin-top:6px;transform-origin:0 60%">99</div><div class="big" style="font-size:86px;margin-top:0">von 100 fallen<br>gerade zurück.</div>`,
+ `${gil}<div id="gx" style="display:grid;grid-template-columns:repeat(10,1fr);gap:14px;margin-top:40px;width:760px"></div><div class="a" style="left:0;top:895px;font-size:54px;font-weight:900;letter-spacing:-.03em;white-space:nowrap" id="gt"></div>`,
+ `<div class="lab" style="font-size:44px">So viel mehr nutzen Vorreiter KI</div><div id="kz" class="big l" style="font-size:400px;letter-spacing:-.075em;transform-origin:0 60%"></div><div id="bx" style="margin-top:34px"></div>`,
+ `<div class="big" style="font-size:112px">Die Wirtschaft<br>hängt <mark>hinterher.</mark></div><div id="lg" style="margin-top:64px"></div><div class="lab" style="margin-top:30px">Vorsprung der KI-Labore, geschätzt von Elad Gil</div>`,
+ `<div class="tag"><b>FAKTENCHECK</b><i class="r">VORSICHT</i></div><div class="big" style="font-size:124px;margin-top:34px">Was stimmt –<br><mark>und was nicht?</mark></div><div id="q1" class="card q" style="margin-top:56px"><i style="background:var(--red);color:#fff">!</i><p>Gil ist an vielen KI-Firmen beteiligt.</p></div><div id="q2" class="card q"><i>${pfeil}</i><p>Darum prüfen wir seine Aussagen einzeln.</p></div>`]},
+3:{foto:['assets/hacker.jpg',-560],s:[
+ `<div class="tag"><b style="background:var(--red);color:#fff">HACKER-ALARM</b><i>GESCHÄTZT PRO JAHR</i></div><div id="hz" class="big l" style="font-size:344px;letter-spacing:-.075em;margin-top:14px;white-space:nowrap;transform-origin:0 60%">9.800</div><div class="big" style="font-size:86px;margin-top:0">Cyber-Vorfälle.<br>Mehr als verdoppelt.</div>`,
+ `<div class="big" style="font-size:104px">Die Kurve<br><mark style="background:var(--red);color:#fff">knickt nach oben.</mark></div><div class="card" style="margin-top:44px;padding:34px 36px 26px;position:relative"><div id="ke" class="a big l" style="right:70px;top:34px;font-size:92px">9.800</div><svg width="880" height="470" viewBox="56 20 585 215" preserveAspectRatio="none" style="overflow:visible"><path d="M56 232H641" stroke="#4a4d52" stroke-width="1.6"/><clipPath id="kc"><rect id="kr" x="50" y="0" width="0" height="260"/></clipPath><polyline id="kv" clip-path="url(#kc)" vector-effect="non-scaling-stroke" fill="none" stroke="#ff4350" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" points="KURVE"/></svg><div style="display:flex;justify-content:space-between;font-size:32px;font-weight:700;color:var(--mut);margin-top:12px"><span>2017</span><span>Nov. 2026</span></div></div><div id="q1" class="lab" style="margin-top:28px;font-size:36px">Schätzung: Bridgewater Associates, zitiert von E. Gil</div>`,
+ `<div class="big" style="font-size:112px">Angriffs-<br>Werkzeuge für:</div><div id="q1" class="card q" style="margin-top:56px;padding:46px 44px"><i style="background:#3a3d42;color:#fff">${'<svg viewBox="0 0 24 24" width="50" height="50" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 21h18M5 21V10M10 21V10M14 21V10M19 21V10M2 10l10-7 10 7z"/></svg>'}</i><p><span style="color:var(--mut);font-size:38px">Früher</span><br>nur Staaten</p></div><div id="q2" class="card q" style="background:var(--lime);color:#0b0b0b;padding:46px 44px"><i style="background:#0b0b0b"><svg viewBox="0 0 24 24" width="50" height="50" fill="none" stroke="#c8f531" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 4-7 8-7s8 2 8 7"/></svg></i><p style="font-size:62px"><span style="font-size:38px">Heute, mit KI</span><br>praktisch jeder</p></div>`,
+ `<div class="lab" style="font-size:46px">Das Ziel</div><div id="kz" class="big l" style="font-size:470px;letter-spacing:-.075em;transform-origin:0 60%"></div><div class="big" style="font-size:104px;margin-top:10px">Jahre unsichere<br>Software.</div>`,
+ `<div class="tag"><b>FÜR DIE BÖRSE</b></div><div class="big" style="font-size:124px;margin-top:34px">Mehr Geld<br>für <mark>Abwehr.</mark></div><div id="q1" class="card q" style="margin-top:56px"><i>↗</i><p>Mehr Angriffe, mehr Ausgaben für Sicherheit</p></div><div id="q2" class="card q"><i>?</i><p>Passt der Preis zum Wachstum?</p></div>`]}}[N];
+$('kick').innerHTML=`<b>KI-BEBEN 2027</b><i>TEIL ${N} VON 3</i>`;$('fimg').src=R.foto[0];$('fimg').style.left=R.foto[1]+'px';
+R.s.forEach((h,i)=>$('s'+(i+1)).innerHTML=h.replace('KURVE',(window.DATA&&DATA.kurve)||''));
+if(N===1)$('bars').innerHTML=[.4,.8,1.4,2,4.7,11.6,17].map((v,i)=>`<div style="flex:1;text-align:center"><div id="bv${i}" style="font-size:36px;font-weight:900;margin-bottom:10px${i===6?';color:var(--lime)':''}">${zahl(v,1)}</div><div id="bb${i}" data-h="${v/17*375}" style="background:${i===6?'var(--lime)':'#fff'};border-radius:10px 10px 0 0"></div></div>`).join('');
+if(N===2){$('gx').innerHTML=Array.from({length:100},(_,i)=>`<div id="g${i}" style="height:64px;border-radius:14px;background:#3a3d42"></div>`).join('');
+ $('bx').innerHTML=[['Programmieren',17],['Schreiben',11],['Rechnen',10]].map(([n,v],i)=>`<div class="b"><span>${n}</span><u id="bu${i}" data-w="${v/17*500}" style="${i?'':'background:var(--lime)'}"></u><em id="be${i}">${v}×</em></div>`).join('');
+ $('lg').innerHTML=[['KI-Szene',6,'6 Monate'],['Tech-Branche',12,'12 Monate'],['Übrige Wirtschaft',24,'2 Jahre +']].map(([n,v,x],i)=>`<div style="margin-bottom:26px"><div style="display:flex;justify-content:space-between;font-size:42px;font-weight:800"><span>${n}</span><span class="${i===2?'l':''}">${x}</span></div><div style="height:46px;border-radius:12px;background:#222428;margin-top:10px;overflow:hidden"><div id="la${i}" data-w="${v/24*100}" style="height:46px;border-radius:12px;background:${i===2?'var(--lime)':'#fff'}"></div></div></div>`).join('')}
+/* Heft: echte Seiten des Reports. Blaettern (Daumenkino um den Ruecken), dann Faecher um die Unterkante. */
+const PG={1:[1,2,7,6,16,5,10,15,3],2:[1,2,5,4,16,3,10,15,11],3:[1,2,14,15,16,10,6,11,3]}[N].map(n=>`assets/pg-${String(n).padStart(2,'0')}.jpg`),W=470,H=665;
+$('buch').innerHTML=PG.map((s,i)=>`<img id="pg${i}" class="pg" src="${s}" style="width:${W}px;height:${H}px;left:${540-W/2}px;top:0;z-index:${50-i}">`).join('');
+function heft(t,at,x,y,sk,weit,op,blatt){const n=PG.length,ein=eo(sg(t,at,at+.5));
+ const f0=at+(blatt?1.45:.35),f=back(sg(t,f0,f0+.75)),atm=Math.sin((t-at)*1.3);
+ for(let i=0;i<n;i++){const e=$('pg'+i),m=(n-1)/2,w=(i-m)/m;let ry=0;
+  if(blatt&&i<n-1){const a=at+.3+i*.075,b=at+.98+(n-2-i)*.035;ry=-172*(io(sg(t,a,a+.3))-io(sg(t,b,b+.3)))}
+  const flip=ry<-90;e.style.zIndex=flip?60+i:50-i;
+  const rot=mix(-5,w*weit+atm*.7,sg(t,f0,f0+.02)?f:0)+0,tx=w*f*60;
+  e.style.transformOrigin=Math.abs(ry)>.01?'0 50%':`${W/2}px ${H*1.22}px`;
+  e.style.opacity=op*ein;e.style.backfaceVisibility='visible';e.style.filter=flip?'brightness(0) invert(.86)':'none';e.style.boxShadow=flip?'none':'';
+  e.style.transform=`translate(${x+tx+(Math.abs(ry)>.01?i*1.5:0)}px,${y+(1-ein)*420}px) scale(${sk}) rotate(${Math.abs(ry)>.01?-5:rot}deg) rotateY(${ry}deg)`}}
+const ev=(n,d)=>EV[n]!=null?EV[n]:d;
+function render(t){const [a1,a2,a3,a4,a5,a6,end]=SC;const B=[0,a2,a3,a4,a5,a6,end];let k=0;for(let i=1;i<6;i++)if(t>=B[i])k=i;
+ $('cam').style.transform=`scale(${1+.035*io(sg(t,B[k],B[k+1]))})`;
+ for(let i=0;i<6;i++){const e=$('s'+(i+1)),a=B[i],b=B[i+1],fi=i?eo(sg(t,a,a+.38)):1;e.style.opacity=Math.min(i?sg(t,a,a+.25):1,1-sg(t,b-.22,b));e.style.transform=`translateX(${(1-fi)*90}px)`}
+ $('foto').style.opacity=1-sg(t,a2-.25,a2+.1);$('fimg').style.transform=`scale(${1+.1*sg(t,0,a2)})`;
+ $('hz').style.transform=`scale(${1+.1*Math.exp(-t*7)})`;
+ const q=(id,at)=>{if($(id))pop(id,t,at)};
+ const kz=(at,v,suf='')=>{const p=eo(sg(t,at-.1,at+.6));$('kz').textContent=zahl(Math.round(v*p))+suf;$('kz').style.opacity=sg(t,at-.15,at+.1);$('kz').style.transform=`scale(${1+.12*Math.exp(-Math.max(0,t-at-.5)*8)*(t>at+.5?1:0)})`};
+ if(N===1){for(let i=0;i<7;i++){const at=i===6?ev('gross',a2+4):i===0?ev('klein',a2+2.5):ev('klein',a2+2.5)+.45+i*.16,p=eo(sg(t,at,at+(i===6?.6:.4)));$('bb'+i).style.height=Math.max(6,$('bb'+i).dataset.h*p)+'px';$('bv'+i).style.opacity=p}pop('k2',t,ev('bars',a2+1.6));
+  kz(a3+.35,60,'×');const w=ev('warn',a4+1.5),r=ev('rakete',w+2);const da=(id,at,d)=>{$(id).style.strokeDasharray=1;$(id).style.strokeDashoffset=1-eo(sg(t,at,at+d));$(id).style.visibility=t>at?'visible':'hidden'};da('p2',w,1.3);da('p1',r-.2,1.1);$('t2').style.opacity=sg(t,w+.6,w+1);$('t1').style.opacity=sg(t,r+.3,r+.6);q('q1',ev('c1',a5+1));q('q2',ev('c2',a5+3))}
+ if(N===2){const v=ev('viele',a2+1.5),o=ev('einer',a2+4);for(let i=0;i<100;i++){const on=sg(t,v+i*.012,v+i*.012+.15),e=$('g'+i),eins=i===67;e.style.background=eins&&t>=o?'#c8f531':on>0?'#e9e9e6':'#3a3d42';e.style.opacity=t>=o&&!eins?mix(1,.28,sg(t,o,o+.4)):1;e.style.transform=eins?`scale(${1+.75*back(sg(t,o,o+.4))*sg(t,o,o+.01)})`:'none';e.style.position='relative';e.style.zIndex=eins?2:1}
+  $('gt').innerHTML=t<o?'99 fragen ab und zu einen Chatbot.':'<span class="l">1</span> baut seine Arbeit um KI.';$('gt').style.opacity=sg(t,v,v+.3);
+  kz(ev('bars',a3+.3)+.4,17,'×');for(let i=0;i<3;i++){const p=eo(sg(t,ev('bars',a3)+.5+i*.25,ev('bars',a3)+1.3+i*.25));$('bu'+i).style.width=$('bu'+i).dataset.w*p+'px';$('be'+i).style.opacity=p}
+  for(let i=0;i<3;i++){const at=ev('lag',a4+1)+i*.35;$('la'+i).style.width=$('la'+i).dataset.w*eo(sg(t,at,at+.9))+'%'}q('q1',ev('warn',a5+1));q('q2',ev('check',a5+3))}
+ if(N===3){$('kr').setAttribute('width',600*io(sg(t,a2+.1,a2+2.2)));$('ke').style.opacity=sg(t,a2+2,a2+2.3);kz(a4+.3,30);
+  const pq=(s,i,at)=>{const e=$('s'+s).querySelector('#q'+i);if(!e)return;const p=eo(sg(t,at-.05,at+.35));e.style.opacity=p;e.style.transform=`translateY(${(1-p)*40}px)`};pq(2,1,a2+.8);pq(3,1,ev('staat',a3));pq(3,2,ev('jeder',a3+2));pq(5,1,ev('geld',a5+1));pq(5,2,ev('check',a5+3))}
+ /* Heft klein im Hook, gross am Schluss */
+ const h=ev('heft',1.6),fan=a6+.02;
+ if(t<a2)heft(t,h-.15,0,562,.49,32,1-sg(t,a2-.2,a2),false);else if(t>=a6)heft(t,fan,0,415,.87,25,1-sg(t,end,end+.25),true);else for(let i=0;i<PG.length;i++)$('pg'+i).style.opacity=0;
+ const u=ev('url',a6+3),uk=back(sg(t,u-.05,u+.35));$('fuss').style.opacity=sg(t,u-.05,u+.15)*(1-sg(t,end,end+.2));$('fuss').style.transform=`scale(${.7+.3*uk})`;
+ const fin=eo(sg(t,end+.05,end+.45));$('fin').style.opacity=fin;$('logo').style.opacity=$('kick').style.opacity=1-sg(t,end,end+.3);
+ const c=t<end?SUBS.find(x=>t>=x[0]&&t<x[1]):null;$('sub').innerHTML=c?'<div>'+c[2]+'</div>':'';}
+window.render=render;Promise.all([document.fonts.ready,...[...document.images].map(i=>i.decode().catch(()=>0))]).then(()=>{render(0);window.__ready=true});
+</script></body></html>
