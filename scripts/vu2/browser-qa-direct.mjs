@@ -28,7 +28,7 @@ import {mkdtemp, mkdir, readdir, readFile, writeFile, copyFile, rm} from 'node:f
 import {tmpdir} from 'node:os';
 import {resolve, join, extname, dirname, relative, sep} from 'node:path';
 import {protectRelease, accessStateFor, verifierForKey} from '../access-gate/build.mjs';
-import {SPECS, waitRendered, sleep, collectFacts, fullSpec, assessRequests, assessRelease, pageStamps, technicalExpectation, pickWithheldProbes, qualifyingCoreTitles, CORE_CANDIDATES} from './direct-link-lib.mjs';
+import {SPECS, waitRendered, sleep, collectFacts, fullSpec, assessRequests, assessRelease, settleEmptyBody, pageStamps, technicalExpectation, pickWithheldProbes, qualifyingCoreTitles, CORE_CANDIDATES} from './direct-link-lib.mjs';
 
 const require = createRequire(import.meta.url);
 let playwright;
@@ -225,7 +225,12 @@ async function loadThroughGate({device, spec, hash, throttle = null, delays = fa
         const meta = await page.evaluate(() => { const m = document.querySelector('meta[name="vu-release"]'); return m ? {product: m.getAttribute('data-product'), content: m.getAttribute('content')} : null; }).catch(() => null);
         const own = stampsOfPage(spec.path.split('#')[0] || '/quant/');
         const stampsSeen = records.filter(r => (r.type === 'script' || r.type === 'stylesheet') && /[?&]v=([0-9a-f]+)/.test(r.search || '')).map(r => ({path: r.path, v: r.search.match(/[?&]v=([0-9a-f]+)/)[1], actual: stampOf(r.path), fixed: own.has(r.path), received: r.received}));
-        for (const st of stampsSeen) { st.received = await st.received; if (st.received) st.actual = st.received; }
+        for (const st of stampsSeen) {
+          st.received = await st.received;
+          // Leerer Body: einmal frisch laden (ohne Cache); bleibt er leer, meldet assessRelease „leerer Body“.
+          await settleEmptyBody(st, async () => { const r = await page.request.get(new URL(st.path + '?v=' + st.v, page.url()).href, {headers: {'cache-control': 'no-cache'}}); return r.ok() ? createHash('sha256').update(await r.body()).digest('hex').slice(0, 16) : null; });
+          if (st.received && !st.empty) st.actual = st.received;
+        }
         outcome.problems.push(...assessRelease({meta, json: releaseIdJson, product: PRODUCT, stamps: stampsSeen, known: [...own.values()]}));
       }
       if (keepFacts) outcome.facts = await page.evaluate(collectFacts, fullSpec(spec.specName)).catch(() => null);

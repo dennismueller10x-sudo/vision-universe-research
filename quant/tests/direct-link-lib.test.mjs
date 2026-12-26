@@ -10,7 +10,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {gzipSync} from 'node:zlib';
 import {SPECS, STRICT_ERRORS, TECHNICAL_LABELS, NO_LABEL, fullSpec, verdict, technicalProblems, technicalExpectation, pickWithheldProbes,
-  assessRequests, assessRelease, pageStamps, isDataRequest, collectFacts, qualifyingCoreTitles} from '../../scripts/vu2/direct-link-lib.mjs';
+  assessRequests, assessRelease, pageStamps, isDataRequest, collectFacts, qualifyingCoreTitles, settleEmptyBody, EMPTY_BODY_HASH} from '../../scripts/vu2/direct-link-lib.mjs';
 
 const root = new URL('../../', import.meta.url);
 const TODAY = '2026-10-14';
@@ -238,4 +238,27 @@ test('Kerntitel werden datengetrieben gewaehlt: ein zurueckgehaltener Kandidat i
     assert(qualifyingCoreTitles(fewer, {today: TODAY}).length < 2, 'weniger als 2 Kandidaten: lauter Fehler im Runner');
     assert.deepEqual(qualifyingCoreTitles(join(dir, 'gibt-es-nicht')), []);
   } finally { await rm(dir, {recursive: true, force: true}); await rm(fewer, {recursive: true, force: true}); }
+});
+
+test('Kennung: leerer Body wird einmal neu geladen; bleibt er leer, eigene Meldung; ein echter veralteter Stempel bleibt sofort rot (26.12.2026)', async () => {
+  const json = {schema: 'vu-release-id-1', products: {quant: 'aaaaaaaaaaaaaaaa'}};
+  const meta = {product: 'quant', content: 'aaaaaaaaaaaaaaaa'};
+  const base = {path: '/assets/site-navigation.css', v: 'ee40d8bd6a5953a3', fixed: true};
+  // 1. Leer, beim zweiten Laden die richtigen Bytes: gruen, genau ein Neuladen.
+  let calls = 0;
+  const a = await settleEmptyBody({...base, actual: EMPTY_BODY_HASH, received: EMPTY_BODY_HASH}, async () => { calls++; return 'ee40d8bd6a5953a3'; });
+  assert.equal(calls, 1); assert.equal(a.reloaded, true); assert.equal(a.actual, 'ee40d8bd6a5953a3');
+  assert.deepEqual(assessRelease({meta, json, product: 'quant', stamps: [a]}), []);
+  // 2. Auch nach dem Neuladen leer: rot mit „leerer Body“, nicht „veralteter Stempel“.
+  const b = await settleEmptyBody({...base, actual: EMPTY_BODY_HASH, received: EMPTY_BODY_HASH}, async () => EMPTY_BODY_HASH);
+  const pb = assessRelease({meta, json, product: 'quant', stamps: [b]});
+  assert.equal(pb.length, 1); assert.match(pb[0], /^leerer Body an \/assets\/site-navigation\.css \(auch nach erneutem Laden\)/); assert.doesNotMatch(pb[0], /veralteter Stempel/);
+  // Neuladen scheitert (Netzfehler): ebenfalls leer und rot.
+  const b2 = await settleEmptyBody({...base, received: EMPTY_BODY_HASH}, async () => { throw new Error('netz'); });
+  assert.match(assessRelease({meta, json, product: 'quant', stamps: [b2]})[0], /^leerer Body/);
+  // 3. Echter veralteter Stempel (nicht leer): kein Neuladen, sofort rot.
+  calls = 0;
+  const c = await settleEmptyBody({...base, actual: '0123456789abcdef', received: '0123456789abcdef'}, async () => { calls++; return 'ee40d8bd6a5953a3'; });
+  assert.equal(calls, 0); assert.equal(c.reloaded, undefined);
+  assert.match(assessRelease({meta, json, product: 'quant', stamps: [c]})[0], /^veralteter Stempel \?v=ee40d8bd6a5953a3/);
 });
