@@ -255,6 +255,16 @@ if (!permitted.allowed) {
   process.exit(1);
 }
 
+/* Bestand bereinigen (ADR-002, Regel in quant/engines/market-store.js#mergeBars): Bars an handelsfreien Tagen, die vor
+   der Regel in die Arbeitsablage kamen (25.12.2026), fallen hier weg. Danach zeigt lastStoredDate die letzte echte
+   Sitzung, und die Discover-Reihen weiter unten entstehen ohne sie. */
+if (!DRY_RUN) {
+  const bereinigt = {};
+  for (const security of SECURITIES) for (const d of store.pruneClosedDays(security.securityId).droppedClosed) bereinigt[d] = (bereinigt[d] || 0) + 1;
+  const tage = Object.keys(bereinigt).sort();
+  if (tage.length) console.log(`  Bestand: Bars an handelsfreien Tagen entfernt - ${tage.map((d) => d + " (" + bereinigt[d] + ")").join(", ")}`);
+}
+
 const eodCalendar = STRICT_INCREMENTAL ? JSON.parse(readFileSync(join(root, "quant", "config", "market-calendar.json"), "utf8")) : null;
 const closedSession = STRICT_INCREMENTAL ? EodGate.latestClosedSession(new Date(), eodCalendar) : null;
 const strictPlans = {};
