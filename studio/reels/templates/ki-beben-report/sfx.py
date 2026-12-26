@@ -35,6 +35,6 @@ s2=SC[1]; s6=EV["fuenf"]
 for a,x,b,y in ((s2-.1,0,s2+.45,1),(EV["titel"]-.1,1,EV["titel"]+.45,0),(EV["gratis"]+.3,0,EV["los"]+.35,9),(EV["los"]+.5,9,EV["n1"]+.15,3),(EV["n3"]-.15,3,EV["n3"]+.75,7),(s6-.1,7,s6+.45,8),(s7-.05,8,s7+.85,0)):
     m=abs(y-x)
     for i in range(m): add(blatt(),a+(b-a)*(i+.3)/m,.6)
-for k,d in (("gratis",.1),("url",0),("app1",0),("app2",0),("seite",0),("story",.35),("story",.55)): add(tick(),EV[k]+d,.6)
+for k,d in (("gratis",.1),("url",0),("app1",0),("app2",0),("seite",0),("story",.35),("story",.55),("story",1.45)): add(tick(),EV[k]+d,.6)
 fx*=.9/max(1e-6,np.max(np.abs(fx)))
 w=wave.open(sys.argv[2],"w"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes((np.clip(fx,-1,1)*32767).astype(np.int16).tobytes()); w.close(); print("sfx",sys.argv[2])
