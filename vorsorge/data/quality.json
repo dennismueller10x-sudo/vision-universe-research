@@ -7,40 +7,40 @@
   "report": {
    "schemaVersion": "vu-vorsorge-ingest-report-1.0.0",
    "ingest": "vorsorge-ingest-2.0.0",
-   "activeTickers": 401,
+   "activeTickers": 402,
    "extraEtfs": 272,
    "onlyExtra": true,
    "universeRows": 7573,
    "keptFromPreviousRuns": 7302,
    "processedOk": 271,
    "notFound": 0,
-   "noPrices": 130,
-   "failed": 134,
+   "noPrices": 131,
+   "failed": 135,
    "pending": 0,
    "complete": true,
    "stoppedBecause": null,
    "thisRun": {
-    "requests": 1,
+    "requests": 3,
     "rateLimited": 0,
     "minutes": 0,
-    "newlyAttempted": 0
+    "newlyAttempted": 1
    }
   },
   "catalog": {
    "schemaVersion": "vu-vorsorge-catalog-stats-1.0.0",
    "source": "https://apimedia.tiingo.com/docs/tiingo/daily/supported_tickers.zip",
-   "catalogRows": 109871,
-   "etfRows": 10329,
+   "catalogRows": 109873,
+   "etfRows": 10330,
    "malformedRows": 221,
-   "activeRows": 7434,
+   "activeRows": 7435,
    "inactiveRows": 2674,
    "rowsWithoutPriceDates": 0,
-   "uniqueTickers": 9877,
+   "uniqueTickers": 9878,
    "tickersWithMultipleRows": 226,
-   "activeUniqueTickers": 7431,
+   "activeUniqueTickers": 7432,
    "byExchange": {
     "SHE": 442,
-    "SHG": 453,
+    "SHG": 454,
     "NYSE": 2957,
     "BATS": 1924,
     "NYSE ARCA": 1693,
@@ -58,13 +58,13 @@
     "OTCCE": 1
    },
    "byCurrency": {
-    "USD": 9351,
+    "USD": 9352,
     "CNY": 755,
     "AUD": 2
    },
    "activeByExchange": {
     "SHE": 414,
-    "SHG": 451,
+    "SHG": 452,
     "NYSE": 2643,
     "BATS": 1574,
     "NYSE ARCA": 352,
@@ -79,16 +79,16 @@
     "NMFQS": 1
    },
    "otherAssetTypes": {
-    "Stock": 49619,
+    "Stock": 49620,
     "Mutual Fund": 49923
    },
-   "staleBefore": "2026-11-24",
-   "maxEndDate": "2026-12-24"
+   "staleBefore": "2026-11-25",
+   "maxEndDate": "2026-12-25"
   },
-  "failedCount": 134
+  "failedCount": 135
  },
  "layers": {
-  "raw": 10329,
+  "raw": 10330,
   "canonical": 7571,
   "listings": 7584,
   "publicAnalysis": 3970,
