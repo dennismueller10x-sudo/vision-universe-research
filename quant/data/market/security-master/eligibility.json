@@ -1,9 +1,9 @@
 {
- "generatedAt": "2026-12-25T06:21:45.391Z",
+ "generatedAt": "2026-12-26T06:21:33.420Z",
  "version": "us-security-master-1.3.0",
  "classificationRuleVersion": "us-security-master-rules-1.3.3",
  "coverageEngine": "coverage-metrics-1.0.0",
- "today": "2026-12-25",
+ "today": "2026-12-26",
  "phase": "POST_BACKFILL_CLEANUP_NO_PRICE_REQUESTS",
  "tiingoPriceRequests": 0,
  "scope": "US_LISTED_EQUITIES_PRODUCT_ELIGIBILITY",
@@ -27,8 +27,8 @@
   "file": "quant/data/market/security-master/company-names.json",
   "present": true,
   "version": "company-names-1.0.0",
-  "generatedAt": "2026-12-24T06:21:31.459Z",
-  "sha256": "81fc8b5124d22772007aefbe12d2b107a00d552312135ab5ed2c11414c141209",
+  "generatedAt": "2026-12-25T06:21:55.545Z",
+  "sha256": "f83d945c980eaa8dbe63ef7fe7ff17bfa529d1c0444e49b473ba926eb0b10e58",
   "names": 7580,
   "reclassified": {
    "EQUITY_COMMON->TRUST": 116,
@@ -133200,7 +133200,7 @@
   }
  ],
  "exchangeDirectoryApplied": {
-  "at": "2026-12-25T06:21:47.210Z",
+  "at": "2026-12-26T06:21:34.892Z",
   "ruleVersion": "exchange-directory-class-1.0.0",
   "source": "NASDAQ_TRADER_SYMBOL_DIRECTORY",
   "directoryAsOf": "2026-12-24",
@@ -133245,9 +133245,9 @@
   "script": "scripts/market/apply-exchange-directory.mjs"
  },
  "endedListingsApplied": {
-  "at": "2026-12-25T06:21:48.189Z",
+  "at": "2026-12-26T06:21:35.803Z",
   "ruleVersion": "ended-listings-1.0.0",
-  "referenceSession": "2026-12-24",
+  "referenceSession": "2026-12-25",
   "maxLag": 2,
   "graceDays": 7,
   "changed": 346,
@@ -133270,10 +133270,10 @@
   "script": "scripts/market/apply-ended-listings.mjs"
  },
  "dormantListingsApplied": {
-  "at": "2026-12-25T06:21:48.977Z",
+  "at": "2026-12-26T06:21:36.741Z",
   "ruleVersion": "dormant-listings-1.0.0",
   "stalenessVersion": "core-listing-staleness-1.1.0",
-  "today": "2026-12-25",
+  "today": "2026-12-26",
   "minRun": 30,
   "belowClose": 0.1,
   "changed": 233,
