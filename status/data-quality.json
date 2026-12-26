@@ -1,9 +1,9 @@
 {
   "version": "core-data-quality-1.1.0",
-  "overall": "WARN",
+  "overall": "FAIL",
   "failedBySeverity": {
-    "ERROR": 0,
-    "WARN": 15,
+    "ERROR": 1,
+    "WARN": 16,
     "INFO": 1
   },
   "rules": [
@@ -81,10 +81,10 @@
         "ref_GWH: Stand 2026-10-02 (58 Sitzungen zurueck)",
         "ref_HL_P_B: Stand 2026-12-10 (10 Sitzungen zurueck)"
       ],
-      "note": "Rueckstand in Sitzungen: {\"0\":5676,\"1\":8,\"2\":1,\"3\":3,\"4\":4,\"5+\":53}. Delistete oder ausgesetzte Titel bleiben hier stehen, bis das Universum sie entfernt.",
+      "note": "Rueckstand in Sitzungen: {\"0\":5683,\"1\":1,\"2\":1,\"3\":3,\"4\":4,\"5+\":53}. Delistete oder ausgesetzte Titel bleiben hier stehen, bis das Universum sie entfernt.",
       "histogram": {
-        "0": 5676,
-        "1": 8,
+        "0": 5683,
+        "1": 1,
         "2": 1,
         "3": 3,
         "4": 4,
@@ -166,53 +166,54 @@
       "severity": "WARN",
       "status": "FAIL",
       "checked": 5721,
-      "failed": 68,
+      "failed": 130,
       "samples": [
-        "ref_LMNX: 84 gleiche Tagesschluesse seit 2026-08-27 (9.16), Stamm ACTIVE+INACTIVE bis 2026-12-15",
-        "ref_DINE: 39 gleiche Tagesschluesse seit 2026-10-30 (24.54), Stamm ACTIVE+INACTIVE bis 2026-12-15",
-        "ref_LQ: 39 gleiche Tagesschluesse seit 2026-10-30 (23.95), Stamm ACTIVE+INACTIVE bis 2026-12-15",
-        "ref_KOYN: 28 gleiche Tagesschluesse seit 2026-11-16 (10.31), Stamm ACTIVE bis 2026-12-15",
-        "ref_BIP_P_A: 24 gleiche Tagesschluesse seit 2026-11-20 (15.65), Stamm ACTIVE bis 2026-12-15",
-        "ref_BIP_P_B: 24 gleiche Tagesschluesse seit 2026-11-20 (15.45), Stamm ACTIVE bis 2026-12-15",
-        "ref_AMAC: 19 gleiche Tagesschluesse seit 2026-11-30 (9.84), Stamm ACTIVE bis 2026-12-15",
-        "ref_DTSQ: 16 gleiche Tagesschluesse seit 2026-12-03 (11.66), Stamm ACTIVE bis 2026-12-15",
-        "ref_AHT: 15 gleiche Tagesschluesse seit 2026-12-04 (1.9), Stamm ACTIVE bis 2026-12-15",
-        "ref_LAB: 13 gleiche Tagesschluesse seit 2026-12-08 (21.68), Stamm ACTIVE bis 2026-12-15",
-        "ref_TGHL: 12 gleiche Tagesschluesse seit 2026-12-09 (0.5207), Stamm ACTIVE bis 2026-12-15",
-        "ref_TAVI: 11 gleiche Tagesschluesse seit 2026-12-10 (10.89), Stamm ACTIVE bis 2026-12-15",
-        "ref_AMAN: 9 gleiche Tagesschluesse seit 2026-12-14 (10.08), Stamm ACTIVE bis 2026-12-15",
+        "ref_LMNX: 85 gleiche Tagesschluesse seit 2026-08-27 (9.16), Stamm ACTIVE+INACTIVE bis 2026-12-15",
+        "ref_DINE: 40 gleiche Tagesschluesse seit 2026-10-30 (24.54), Stamm ACTIVE+INACTIVE bis 2026-12-15",
+        "ref_LQ: 40 gleiche Tagesschluesse seit 2026-10-30 (23.95), Stamm ACTIVE+INACTIVE bis 2026-12-15",
+        "ref_KOYN: 29 gleiche Tagesschluesse seit 2026-11-16 (10.31), Stamm ACTIVE bis 2026-12-15",
+        "ref_BIP_P_A: 25 gleiche Tagesschluesse seit 2026-11-20 (15.65), Stamm ACTIVE bis 2026-12-15",
+        "ref_BIP_P_B: 25 gleiche Tagesschluesse seit 2026-11-20 (15.45), Stamm ACTIVE bis 2026-12-15",
+        "ref_AMAC: 20 gleiche Tagesschluesse seit 2026-11-30 (9.84), Stamm ACTIVE bis 2026-12-15",
+        "ref_DTSQ: 17 gleiche Tagesschluesse seit 2026-12-03 (11.66), Stamm ACTIVE bis 2026-12-15",
+        "ref_AHT: 16 gleiche Tagesschluesse seit 2026-12-04 (1.9), Stamm ACTIVE bis 2026-12-15",
+        "ref_LAB: 14 gleiche Tagesschluesse seit 2026-12-08 (21.68), Stamm ACTIVE bis 2026-12-15",
+        "ref_TGHL: 13 gleiche Tagesschluesse seit 2026-12-09 (0.5207), Stamm ACTIVE bis 2026-12-15",
+        "ref_TAVI: 12 gleiche Tagesschluesse seit 2026-12-10 (10.89), Stamm ACTIVE bis 2026-12-15",
+        "ref_AMAN: 10 gleiche Tagesschluesse seit 2026-12-14 (10.08), Stamm ACTIVE bis 2026-12-15",
+        "ref_FACT: 10 gleiche Tagesschluesse seit 2026-12-14 (10.78), Stamm ACTIVE bis 2026-12-15",
+        "ref_MOG_B: 10 gleiche Tagesschluesse seit 2026-12-14 (338.61), Stamm ACTIVE bis 2026-12-15",
+        "ref_PALX: 10 gleiche Tagesschluesse seit 2026-12-14 (14), Stamm ACTIVE bis 2026-12-15",
+        "ref_PLCI: 10 gleiche Tagesschluesse seit 2026-12-14 (9.96), Stamm ACTIVE bis 2026-12-15",
+        "ref_APXT: 9 gleiche Tagesschluesse seit 2026-12-15 (10.25), Stamm ACTIVE bis 2026-12-15",
+        "ref_AYTU: 9 gleiche Tagesschluesse seit 2026-12-15 (2.7), Stamm ACTIVE bis 2026-12-15",
         "ref_DSGR: 9 gleiche Tagesschluesse seit 2026-11-30 (35.15), Stamm ACTIVE bis 2026-11-30",
-        "ref_FACT: 9 gleiche Tagesschluesse seit 2026-12-14 (10.78), Stamm ACTIVE bis 2026-12-15",
         "ref_IPFX: 9 gleiche Tagesschluesse seit 2026-11-20 (10.15), Stamm ACTIVE bis 2026-12-03",
-        "ref_MOG_B: 9 gleiche Tagesschluesse seit 2026-12-14 (338.61), Stamm ACTIVE bis 2026-12-15",
-        "ref_PALX: 9 gleiche Tagesschluesse seit 2026-12-14 (14), Stamm ACTIVE bis 2026-12-15",
         "ref_PCRX: 9 gleiche Tagesschluesse seit 2026-11-16 (36.48), Stamm ACTIVE bis 2026-11-27",
-        "ref_PLCI: 9 gleiche Tagesschluesse seit 2026-12-14 (9.96), Stamm ACTIVE bis 2026-12-15",
         "ref_PSNL: 9 gleiche Tagesschluesse seit 2026-11-30 (15.27), Stamm ACTIVE bis 2026-11-30",
         "ref_RPID: 9 gleiche Tagesschluesse seit 2026-12-08 (0.75), Stamm ACTIVE bis 2026-12-15",
-        "ref_TECH: 9 gleiche Tagesschluesse seit 2026-12-01 (72.99), Stamm ACTIVE bis 2026-12-01",
-        "ref_APXT: 8 gleiche Tagesschluesse seit 2026-12-15 (10.25), Stamm ACTIVE bis 2026-12-15",
-        "ref_AYTU: 8 gleiche Tagesschluesse seit 2026-12-15 (2.7), Stamm ACTIVE bis 2026-12-15"
+        "ref_TECH: 9 gleiche Tagesschluesse seit 2026-12-01 (72.99), Stamm ACTIVE bis 2026-12-01"
       ],
-      "note": "Endlaeufe gleicher Schluesse ueber alle Reihen: {\"1\":5316,\"2\":224,\"3\":72,\"4\":65,\"5\":18,\"6\":12,\"7\":11,\"8\":4,\"9\":11,\"11\":1,\"12\":1,\"13\":1,\"15\":1,\"16\":1,\"19\":1,\"24\":2,\"28\":1,\"30+\":3}. Nicht geprueft: 1 ohne Stammzeile, 23 im Stamm nur INACTIVE (siehe DQ-ID-4). Typische Ursache: Delisting/Uebernahme, der Anbieter schreibt den letzten Kurs fort. Nur Bericht - kein Ausschluss.",
+      "note": "Endlaeufe gleicher Schluesse ueber alle Reihen: {\"1\":96,\"2\":5228,\"3\":220,\"4\":71,\"5\":64,\"6\":17,\"7\":12,\"8\":12,\"9\":8,\"10\":5,\"12\":1,\"13\":1,\"14\":1,\"16\":1,\"17\":1,\"20\":1,\"25\":2,\"29\":1,\"30+\":3}. Nicht geprueft: 1 ohne Stammzeile, 23 im Stamm nur INACTIVE (siehe DQ-ID-4). Typische Ursache: Delisting/Uebernahme, der Anbieter schreibt den letzten Kurs fort. Nur Bericht - kein Ausschluss.",
       "histogram": {
-        "1": 5316,
-        "2": 224,
-        "3": 72,
-        "4": 65,
-        "5": 18,
-        "6": 12,
-        "7": 11,
-        "8": 4,
-        "9": 11,
-        "11": 1,
+        "1": 96,
+        "2": 5228,
+        "3": 220,
+        "4": 71,
+        "5": 64,
+        "6": 17,
+        "7": 12,
+        "8": 12,
+        "9": 8,
+        "10": 5,
         "12": 1,
         "13": 1,
-        "15": 1,
+        "14": 1,
         "16": 1,
-        "19": 1,
-        "24": 2,
-        "28": 1,
+        "17": 1,
+        "20": 1,
+        "25": 2,
+        "29": 1,
         "30+": 3
       },
       "minRun": 5,
@@ -221,10 +222,10 @@
           "securityId": "ref_LMNX",
           "ticker": "LMNX",
           "grain": "daily",
-          "run": 84,
+          "run": 85,
           "points": 270,
           "since": "2026-08-27",
-          "to": "2026-12-24",
+          "to": "2026-12-25",
           "close": 9.16,
           "master": "ACTIVE+INACTIVE",
           "masterEnd": "2026-12-15"
@@ -233,10 +234,10 @@
           "securityId": "ref_DINE",
           "ticker": "DINE",
           "grain": "daily",
-          "run": 39,
-          "points": 163,
+          "run": 40,
+          "points": 164,
           "since": "2026-10-30",
-          "to": "2026-12-24",
+          "to": "2026-12-25",
           "close": 24.54,
           "master": "ACTIVE+INACTIVE",
           "masterEnd": "2026-12-15"
@@ -245,10 +246,10 @@
           "securityId": "ref_LQ",
           "ticker": "LQ",
           "grain": "daily",
-          "run": 39,
-          "points": 163,
+          "run": 40,
+          "points": 164,
           "since": "2026-10-30",
-          "to": "2026-12-24",
+          "to": "2026-12-25",
           "close": 23.95,
           "master": "ACTIVE+INACTIVE",
           "masterEnd": "2026-12-15"
@@ -257,10 +258,10 @@
           "securityId": "ref_KOYN",
           "ticker": "KOYN",
           "grain": "daily",
-          "run": 28,
+          "run": 29,
           "points": 270,
           "since": "2026-11-16",
-          "to": "2026-12-24",
+          "to": "2026-12-25",
           "close": 10.31,
           "master": "ACTIVE",
           "masterEnd": "2026-12-15"
@@ -269,10 +270,10 @@
           "securityId": "ref_BIP_P_A",
           "ticker": "BIP-P-A",
           "grain": "daily",
-          "run": 24,
+          "run": 25,
           "points": 270,
           "since": "2026-11-20",
-          "to": "2026-12-24",
+          "to": "2026-12-25",
           "close": 15.65,
           "master": "ACTIVE",
           "masterEnd": "2026-12-15"
@@ -281,10 +282,10 @@
           "securityId": "ref_BIP_P_B",
           "ticker": "BIP-P-B",
           "grain": "daily",
-          "run": 24,
+          "run": 25,
           "points": 270,
           "since": "2026-11-20",
-          "to": "2026-12-24",
+          "to": "2026-12-25",
           "close": 15.45,
           "master": "ACTIVE",
           "masterEnd": "2026-12-15"
@@ -293,10 +294,10 @@
           "securityId": "ref_AMAC",
           "ticker": "AMAC",
           "grain": "daily",
-          "run": 19,
-          "points": 77,
+          "run": 20,
+          "points": 78,
           "since": "2026-11-30",
-          "to": "2026-12-24",
+          "to": "2026-12-25",
           "close": 9.84,
           "master": "ACTIVE",
           "masterEnd": "2026-12-15"
@@ -305,10 +306,10 @@
           "securityId": "ref_DTSQ",
           "ticker": "DTSQ",
           "grain": "daily",
-          "run": 16,
+          "run": 17,
           "points": 270,
           "since": "2026-12-03",
-          "to": "2026-12-24",
+          "to": "2026-12-25",
           "close": 11.66,
           "master": "ACTIVE",
           "masterEnd": "2026-12-15"
@@ -317,10 +318,10 @@
           "securityId": "ref_AHT",
           "ticker": "AHT",
           "grain": "daily",
-          "run": 15,
+          "run": 16,
           "points": 270,
           "since": "2026-12-04",
-          "to": "2026-12-24",
+          "to": "2026-12-25",
           "close": 1.9,
           "master": "ACTIVE",
           "masterEnd": "2026-12-15"
@@ -329,10 +330,10 @@
           "securityId": "ref_LAB",
           "ticker": "LAB",
           "grain": "daily",
-          "run": 13,
+          "run": 14,
           "points": 270,
           "since": "2026-12-08",
-          "to": "2026-12-24",
+          "to": "2026-12-25",
           "close": 21.68,
           "master": "ACTIVE",
           "masterEnd": "2026-12-15"
@@ -341,10 +342,10 @@
           "securityId": "ref_TGHL",
           "ticker": "TGHL",
           "grain": "daily",
-          "run": 12,
+          "run": 13,
           "points": 270,
           "since": "2026-12-09",
-          "to": "2026-12-24",
+          "to": "2026-12-25",
           "close": 0.5207,
           "master": "ACTIVE",
           "masterEnd": "2026-12-15"
@@ -353,10 +354,10 @@
           "securityId": "ref_TAVI",
           "ticker": "TAVI",
           "grain": "daily",
-          "run": 11,
+          "run": 12,
           "points": 270,
           "since": "2026-12-10",
-          "to": "2026-12-24",
+          "to": "2026-12-25",
           "close": 10.89,
           "master": "ACTIVE",
           "masterEnd": "2026-12-15"
@@ -365,11 +366,83 @@
           "securityId": "ref_AMAN",
           "ticker": "AMAN",
           "grain": "daily",
-          "run": 9,
-          "points": 153,
+          "run": 10,
+          "points": 154,
           "since": "2026-12-14",
-          "to": "2026-12-24",
+          "to": "2026-12-25",
           "close": 10.08,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_FACT",
+          "ticker": "FACT",
+          "grain": "daily",
+          "run": 10,
+          "points": 270,
+          "since": "2026-12-14",
+          "to": "2026-12-25",
+          "close": 10.78,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_MOG_B",
+          "ticker": "MOG-B",
+          "grain": "daily",
+          "run": 10,
+          "points": 270,
+          "since": "2026-12-14",
+          "to": "2026-12-25",
+          "close": 338.61,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_PALX",
+          "ticker": "PALX",
+          "grain": "daily",
+          "run": 10,
+          "points": 119,
+          "since": "2026-12-14",
+          "to": "2026-12-25",
+          "close": 14,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_PLCI",
+          "ticker": "PLCI",
+          "grain": "daily",
+          "run": 10,
+          "points": 96,
+          "since": "2026-12-14",
+          "to": "2026-12-25",
+          "close": 9.96,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_APXT",
+          "ticker": "APXT",
+          "grain": "daily",
+          "run": 9,
+          "points": 270,
+          "since": "2026-12-15",
+          "to": "2026-12-25",
+          "close": 10.25,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_AYTU",
+          "ticker": "AYTU",
+          "grain": "daily",
+          "run": 9,
+          "points": 270,
+          "since": "2026-12-15",
+          "to": "2026-12-25",
+          "close": 2.7,
           "master": "ACTIVE",
           "masterEnd": "2026-12-15"
         },
@@ -386,18 +459,6 @@
           "masterEnd": "2026-11-30"
         },
         {
-          "securityId": "ref_FACT",
-          "ticker": "FACT",
-          "grain": "daily",
-          "run": 9,
-          "points": 270,
-          "since": "2026-12-14",
-          "to": "2026-12-24",
-          "close": 10.78,
-          "master": "ACTIVE",
-          "masterEnd": "2026-12-15"
-        },
-        {
           "securityId": "ref_IPFX",
           "ticker": "IPFX",
           "grain": "daily",
@@ -410,30 +471,6 @@
           "masterEnd": "2026-12-03"
         },
         {
-          "securityId": "ref_MOG_B",
-          "ticker": "MOG-B",
-          "grain": "daily",
-          "run": 9,
-          "points": 270,
-          "since": "2026-12-14",
-          "to": "2026-12-24",
-          "close": 338.61,
-          "master": "ACTIVE",
-          "masterEnd": "2026-12-15"
-        },
-        {
-          "securityId": "ref_PALX",
-          "ticker": "PALX",
-          "grain": "daily",
-          "run": 9,
-          "points": 118,
-          "since": "2026-12-14",
-          "to": "2026-12-24",
-          "close": 14,
-          "master": "ACTIVE",
-          "masterEnd": "2026-12-15"
-        },
-        {
           "securityId": "ref_PCRX",
           "ticker": "PCRX",
           "grain": "daily",
@@ -444,18 +481,6 @@
           "close": 36.48,
           "master": "ACTIVE",
           "masterEnd": "2026-11-27"
-        },
-        {
-          "securityId": "ref_PLCI",
-          "ticker": "PLCI",
-          "grain": "daily",
-          "run": 9,
-          "points": 95,
-          "since": "2026-12-14",
-          "to": "2026-12-24",
-          "close": 9.96,
-          "master": "ACTIVE",
-          "masterEnd": "2026-12-15"
         },
         {
           "securityId": "ref_PSNL",
@@ -494,26 +519,74 @@
           "masterEnd": "2026-12-01"
         },
         {
-          "securityId": "ref_APXT",
-          "ticker": "APXT",
+          "securityId": "ref_CRAC",
+          "ticker": "CRAC",
           "grain": "daily",
           "run": 8,
-          "points": 270,
-          "since": "2026-12-15",
-          "to": "2026-12-24",
-          "close": 10.25,
+          "points": 264,
+          "since": "2026-12-16",
+          "to": "2026-12-25",
+          "close": 10.35,
           "master": "ACTIVE",
           "masterEnd": "2026-12-15"
         },
         {
-          "securityId": "ref_AYTU",
-          "ticker": "AYTU",
+          "securityId": "ref_EVOX",
+          "ticker": "EVOX",
+          "grain": "daily",
+          "run": 8,
+          "points": 268,
+          "since": "2026-12-16",
+          "to": "2026-12-25",
+          "close": 10.22,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_FISK",
+          "ticker": "FISK",
           "grain": "daily",
           "run": 8,
           "points": 270,
-          "since": "2026-12-15",
-          "to": "2026-12-24",
-          "close": 2.7,
+          "since": "2026-12-16",
+          "to": "2026-12-25",
+          "close": 5.13,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_FRMEP",
+          "ticker": "FRMEP",
+          "grain": "daily",
+          "run": 8,
+          "points": 270,
+          "since": "2026-12-16",
+          "to": "2026-12-25",
+          "close": 24,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_IPVV",
+          "ticker": "IPVV",
+          "grain": "daily",
+          "run": 8,
+          "points": 108,
+          "since": "2026-12-16",
+          "to": "2026-12-25",
+          "close": 9.92,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_IRDM",
+          "ticker": "IRDM",
+          "grain": "daily",
+          "run": 8,
+          "points": 270,
+          "since": "2026-12-16",
+          "to": "2026-12-25",
+          "close": 48.46,
           "master": "ACTIVE",
           "masterEnd": "2026-12-15"
         },
@@ -530,6 +603,54 @@
           "masterEnd": "2026-12-15"
         },
         {
+          "securityId": "ref_JENA",
+          "ticker": "JENA",
+          "grain": "daily",
+          "run": 8,
+          "points": 270,
+          "since": "2026-12-16",
+          "to": "2026-12-25",
+          "close": 10.51,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_NOEM",
+          "ticker": "NOEM",
+          "grain": "daily",
+          "run": 8,
+          "points": 270,
+          "since": "2026-12-16",
+          "to": "2026-12-25",
+          "close": 10.59,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_OACC",
+          "ticker": "OACC",
+          "grain": "daily",
+          "run": 8,
+          "points": 270,
+          "since": "2026-12-16",
+          "to": "2026-12-25",
+          "close": 10.73,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_PYT",
+          "ticker": "PYT",
+          "grain": "daily",
+          "run": 8,
+          "points": 270,
+          "since": "2026-12-16",
+          "to": "2026-12-25",
+          "close": 22.72,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
           "securityId": "ref_SSTI",
           "ticker": "SSTI",
           "grain": "daily",
@@ -542,14 +663,38 @@
           "masterEnd": "2026-11-17"
         },
         {
-          "securityId": "ref_CRAC",
-          "ticker": "CRAC",
+          "securityId": "ref_ARTC",
+          "ticker": "ARTC",
           "grain": "daily",
           "run": 7,
-          "points": 263,
-          "since": "2026-12-16",
-          "to": "2026-12-24",
-          "close": 10.35,
+          "points": 210,
+          "since": "2026-12-17",
+          "to": "2026-12-25",
+          "close": 10.09,
+          "master": "ACTIVE+INACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_BGM",
+          "ticker": "BGM",
+          "grain": "daily",
+          "run": 7,
+          "points": 270,
+          "since": "2026-12-17",
+          "to": "2026-12-25",
+          "close": 8.65,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_CNEY",
+          "ticker": "CNEY",
+          "grain": "daily",
+          "run": 7,
+          "points": 270,
+          "since": "2026-12-17",
+          "to": "2026-12-25",
+          "close": 2.78,
           "master": "ACTIVE",
           "masterEnd": "2026-12-15"
         },
@@ -566,157 +711,13 @@
           "masterEnd": "2026-12-02"
         },
         {
-          "securityId": "ref_EVOX",
-          "ticker": "EVOX",
-          "grain": "daily",
-          "run": 7,
-          "points": 267,
-          "since": "2026-12-16",
-          "to": "2026-12-24",
-          "close": 10.22,
-          "master": "ACTIVE",
-          "masterEnd": "2026-12-15"
-        },
-        {
-          "securityId": "ref_FISK",
-          "ticker": "FISK",
-          "grain": "daily",
-          "run": 7,
-          "points": 270,
-          "since": "2026-12-16",
-          "to": "2026-12-24",
-          "close": 5.13,
-          "master": "ACTIVE",
-          "masterEnd": "2026-12-15"
-        },
-        {
-          "securityId": "ref_FRMEP",
-          "ticker": "FRMEP",
-          "grain": "daily",
-          "run": 7,
-          "points": 270,
-          "since": "2026-12-16",
-          "to": "2026-12-24",
-          "close": 24,
-          "master": "ACTIVE",
-          "masterEnd": "2026-12-15"
-        },
-        {
-          "securityId": "ref_IPVV",
-          "ticker": "IPVV",
-          "grain": "daily",
-          "run": 7,
-          "points": 107,
-          "since": "2026-12-16",
-          "to": "2026-12-24",
-          "close": 9.92,
-          "master": "ACTIVE",
-          "masterEnd": "2026-12-15"
-        },
-        {
-          "securityId": "ref_IRDM",
-          "ticker": "IRDM",
-          "grain": "daily",
-          "run": 7,
-          "points": 270,
-          "since": "2026-12-16",
-          "to": "2026-12-24",
-          "close": 48.46,
-          "master": "ACTIVE",
-          "masterEnd": "2026-12-15"
-        },
-        {
-          "securityId": "ref_JENA",
-          "ticker": "JENA",
-          "grain": "daily",
-          "run": 7,
-          "points": 270,
-          "since": "2026-12-16",
-          "to": "2026-12-24",
-          "close": 10.51,
-          "master": "ACTIVE",
-          "masterEnd": "2026-12-15"
-        },
-        {
-          "securityId": "ref_NOEM",
-          "ticker": "NOEM",
-          "grain": "daily",
-          "run": 7,
-          "points": 270,
-          "since": "2026-12-16",
-          "to": "2026-12-24",
-          "close": 10.59,
-          "master": "ACTIVE",
-          "masterEnd": "2026-12-15"
-        },
-        {
-          "securityId": "ref_OACC",
-          "ticker": "OACC",
-          "grain": "daily",
-          "run": 7,
-          "points": 270,
-          "since": "2026-12-16",
-          "to": "2026-12-24",
-          "close": 10.73,
-          "master": "ACTIVE",
-          "masterEnd": "2026-12-15"
-        },
-        {
-          "securityId": "ref_PYT",
-          "ticker": "PYT",
-          "grain": "daily",
-          "run": 7,
-          "points": 270,
-          "since": "2026-12-16",
-          "to": "2026-12-24",
-          "close": 22.72,
-          "master": "ACTIVE",
-          "masterEnd": "2026-12-15"
-        },
-        {
-          "securityId": "ref_ARTC",
-          "ticker": "ARTC",
-          "grain": "daily",
-          "run": 6,
-          "points": 209,
-          "since": "2026-12-17",
-          "to": "2026-12-24",
-          "close": 10.09,
-          "master": "ACTIVE+INACTIVE",
-          "masterEnd": "2026-12-15"
-        },
-        {
-          "securityId": "ref_BGM",
-          "ticker": "BGM",
-          "grain": "daily",
-          "run": 6,
-          "points": 270,
-          "since": "2026-12-17",
-          "to": "2026-12-24",
-          "close": 8.65,
-          "master": "ACTIVE",
-          "masterEnd": "2026-12-15"
-        },
-        {
-          "securityId": "ref_CNEY",
-          "ticker": "CNEY",
-          "grain": "daily",
-          "run": 6,
-          "points": 270,
-          "since": "2026-12-17",
-          "to": "2026-12-24",
-          "close": 2.78,
-          "master": "ACTIVE",
-          "masterEnd": "2026-12-15"
-        },
-        {
           "securityId": "ref_FGII",
           "ticker": "FGII",
           "grain": "daily",
-          "run": 6,
-          "points": 199,
+          "run": 7,
+          "points": 200,
           "since": "2026-12-17",
-          "to": "2026-12-24",
+          "to": "2026-12-25",
           "close": 10.15,
           "master": "ACTIVE",
           "masterEnd": "2026-12-15"
@@ -725,23 +726,11 @@
           "securityId": "ref_GJH",
           "ticker": "GJH",
           "grain": "daily",
-          "run": 6,
+          "run": 7,
           "points": 270,
           "since": "2026-12-17",
-          "to": "2026-12-24",
+          "to": "2026-12-25",
           "close": 9.4,
-          "master": "ACTIVE",
-          "masterEnd": "2026-12-15"
-        },
-        {
-          "securityId": "ref_GLU_P_B",
-          "ticker": "GLU-P-B",
-          "grain": "daily",
-          "run": 6,
-          "points": 270,
-          "since": "2026-12-17",
-          "to": "2026-12-24",
-          "close": 50.8,
           "master": "ACTIVE",
           "masterEnd": "2026-12-15"
         },
@@ -749,10 +738,10 @@
           "securityId": "ref_JONE",
           "ticker": "JONE",
           "grain": "daily",
-          "run": 6,
-          "points": 79,
+          "run": 7,
+          "points": 80,
           "since": "2026-12-17",
-          "to": "2026-12-24",
+          "to": "2026-12-25",
           "close": 9.92,
           "master": "ACTIVE",
           "masterEnd": "2026-12-15"
@@ -761,10 +750,10 @@
           "securityId": "ref_MKTX",
           "ticker": "MKTX",
           "grain": "daily",
-          "run": 6,
+          "run": 7,
           "points": 270,
           "since": "2026-12-17",
-          "to": "2026-12-24",
+          "to": "2026-12-25",
           "close": 167.12,
           "master": "ACTIVE",
           "masterEnd": "2026-12-15"
@@ -773,10 +762,10 @@
           "securityId": "ref_MYX",
           "ticker": "MYX",
           "grain": "daily",
-          "run": 6,
-          "points": 149,
+          "run": 7,
+          "points": 150,
           "since": "2026-12-17",
-          "to": "2026-12-24",
+          "to": "2026-12-25",
           "close": 10.12,
           "master": "ACTIVE",
           "masterEnd": "2026-12-15"
@@ -785,10 +774,10 @@
           "securityId": "ref_QRED",
           "ticker": "QRED",
           "grain": "daily",
-          "run": 6,
-          "points": 161,
+          "run": 7,
+          "points": 162,
           "since": "2026-12-17",
-          "to": "2026-12-24",
+          "to": "2026-12-25",
           "close": 10.18,
           "master": "ACTIVE",
           "masterEnd": "2026-12-15"
@@ -797,10 +786,10 @@
           "securityId": "ref_SIM",
           "ticker": "SIM",
           "grain": "daily",
-          "run": 6,
+          "run": 7,
           "points": 270,
           "since": "2026-12-17",
-          "to": "2026-12-24",
+          "to": "2026-12-25",
           "close": 22.85,
           "master": "ACTIVE",
           "masterEnd": "2026-12-15"
@@ -809,10 +798,10 @@
           "securityId": "ref_ZKPU",
           "ticker": "ZKPU",
           "grain": "daily",
-          "run": 6,
-          "points": 242,
+          "run": 7,
+          "points": 243,
           "since": "2026-12-17",
-          "to": "2026-12-24",
+          "to": "2026-12-25",
           "close": 10.15,
           "master": "ACTIVE",
           "masterEnd": "2026-12-15"
@@ -821,10 +810,10 @@
           "securityId": "ref_AACI",
           "ticker": "AACI",
           "grain": "daily",
-          "run": 5,
-          "points": 189,
+          "run": 6,
+          "points": 190,
           "since": "2026-12-18",
-          "to": "2026-12-24",
+          "to": "2026-12-25",
           "close": 10.17,
           "master": "ACTIVE",
           "masterEnd": "2026-12-15"
@@ -833,10 +822,10 @@
           "securityId": "ref_BLRK",
           "ticker": "BLRK",
           "grain": "daily",
-          "run": 5,
-          "points": 227,
+          "run": 6,
+          "points": 228,
           "since": "2026-12-18",
-          "to": "2026-12-24",
+          "to": "2026-12-25",
           "close": 10.22,
           "master": "ACTIVE",
           "masterEnd": "2026-12-15"
@@ -845,10 +834,10 @@
           "securityId": "ref_BSIN",
           "ticker": "BSIN",
           "grain": "daily",
-          "run": 5,
+          "run": 6,
           "points": 270,
           "since": "2026-12-18",
-          "to": "2026-12-24",
+          "to": "2026-12-25",
           "close": 1.11,
           "master": "ACTIVE",
           "masterEnd": "2026-12-15"
@@ -857,10 +846,10 @@
           "securityId": "ref_CTAA",
           "ticker": "CTAA",
           "grain": "daily",
-          "run": 5,
-          "points": 176,
+          "run": 6,
+          "points": 177,
           "since": "2026-12-18",
-          "to": "2026-12-24",
+          "to": "2026-12-25",
           "close": 10.1,
           "master": "ACTIVE",
           "masterEnd": "2026-12-15"
@@ -869,10 +858,10 @@
           "securityId": "ref_DYOR",
           "ticker": "DYOR",
           "grain": "daily",
-          "run": 5,
+          "run": 6,
           "points": 270,
           "since": "2026-12-18",
-          "to": "2026-12-24",
+          "to": "2026-12-25",
           "close": 10.24,
           "master": "ACTIVE",
           "masterEnd": "2026-12-15"
@@ -881,10 +870,10 @@
           "securityId": "ref_GGT_P_E",
           "ticker": "GGT-P-E",
           "grain": "daily",
-          "run": 5,
+          "run": 6,
           "points": 270,
           "since": "2026-12-18",
-          "to": "2026-12-24",
+          "to": "2026-12-25",
           "close": 19.73,
           "master": "ACTIVE",
           "masterEnd": "2026-12-15"
@@ -893,10 +882,10 @@
           "securityId": "ref_GLED",
           "ticker": "GLED",
           "grain": "daily",
-          "run": 5,
-          "points": 178,
+          "run": 6,
+          "points": 179,
           "since": "2026-12-18",
-          "to": "2026-12-24",
+          "to": "2026-12-25",
           "close": 10.16,
           "master": "ACTIVE",
           "masterEnd": "2026-12-15"
@@ -905,11 +894,443 @@
           "securityId": "ref_ITHA",
           "ticker": "ITHA",
           "grain": "daily",
-          "run": 5,
-          "points": 236,
+          "run": 6,
+          "points": 237,
           "since": "2026-12-18",
-          "to": "2026-12-24",
+          "to": "2026-12-25",
           "close": 10.17,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_NCTY",
+          "ticker": "NCTY",
+          "grain": "daily",
+          "run": 6,
+          "points": 270,
+          "since": "2026-12-18",
+          "to": "2026-12-25",
+          "close": 2.65,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_ORIQ",
+          "ticker": "ORIQ",
+          "grain": "daily",
+          "run": 6,
+          "points": 270,
+          "since": "2026-12-18",
+          "to": "2026-12-25",
+          "close": 10.53,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_RDAC",
+          "ticker": "RDAC",
+          "grain": "daily",
+          "run": 6,
+          "points": 270,
+          "since": "2026-12-18",
+          "to": "2026-12-25",
+          "close": 11.09,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_SSEA",
+          "ticker": "SSEA",
+          "grain": "daily",
+          "run": 6,
+          "points": 270,
+          "since": "2026-12-18",
+          "to": "2026-12-25",
+          "close": 10.5,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_SVIV",
+          "ticker": "SVIV",
+          "grain": "daily",
+          "run": 6,
+          "points": 209,
+          "since": "2026-12-18",
+          "to": "2026-12-25",
+          "close": 10.08,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_TANH",
+          "ticker": "TANH",
+          "grain": "daily",
+          "run": 6,
+          "points": 270,
+          "since": "2026-12-18",
+          "to": "2026-12-25",
+          "close": 32.64,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_TRAD",
+          "ticker": "TRAD",
+          "grain": "daily",
+          "run": 6,
+          "points": 175,
+          "since": "2026-12-18",
+          "to": "2026-12-25",
+          "close": 10.16,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_WLII",
+          "ticker": "WLII",
+          "grain": "daily",
+          "run": 6,
+          "points": 185,
+          "since": "2026-12-18",
+          "to": "2026-12-25",
+          "close": 10.19,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_WPAC",
+          "ticker": "WPAC",
+          "grain": "daily",
+          "run": 6,
+          "points": 213,
+          "since": "2026-12-18",
+          "to": "2026-12-25",
+          "close": 10.2,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_AACO",
+          "ticker": "AACO",
+          "grain": "daily",
+          "run": 5,
+          "points": 180,
+          "since": "2026-12-21",
+          "to": "2026-12-25",
+          "close": 10.08,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_ABVC",
+          "ticker": "ABVC",
+          "grain": "daily",
+          "run": 5,
+          "points": 270,
+          "since": "2026-12-21",
+          "to": "2026-12-25",
+          "close": 1.06,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_ALF",
+          "ticker": "ALF",
+          "grain": "daily",
+          "run": 5,
+          "points": 270,
+          "since": "2026-12-21",
+          "to": "2026-12-25",
+          "close": 10.9,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_ALOV",
+          "ticker": "ALOV",
+          "grain": "daily",
+          "run": 5,
+          "points": 199,
+          "since": "2026-12-21",
+          "to": "2026-12-25",
+          "close": 10.12,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_ALUB",
+          "ticker": "ALUB",
+          "grain": "daily",
+          "run": 5,
+          "points": 246,
+          "since": "2026-12-21",
+          "to": "2026-12-25",
+          "close": 10.28,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_BIO_B",
+          "ticker": "BIO-B",
+          "grain": "daily",
+          "run": 5,
+          "points": 270,
+          "since": "2026-12-21",
+          "to": "2026-12-25",
+          "close": 361.53,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_BREZ",
+          "ticker": "BREZ",
+          "grain": "daily",
+          "run": 5,
+          "points": 138,
+          "since": "2026-12-21",
+          "to": "2026-12-25",
+          "close": 10.16,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_CCZ",
+          "ticker": "CCZ",
+          "grain": "daily",
+          "run": 5,
+          "points": 270,
+          "since": "2026-12-21",
+          "to": "2026-12-25",
+          "close": 62.99,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_CEPF",
+          "ticker": "CEPF",
+          "grain": "daily",
+          "run": 5,
+          "points": 270,
+          "since": "2026-12-21",
+          "to": "2026-12-25",
+          "close": 10.4,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_CEPV",
+          "ticker": "CEPV",
+          "grain": "daily",
+          "run": 5,
+          "points": 270,
+          "since": "2026-12-21",
+          "to": "2026-12-25",
+          "close": 10.27,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_CRAQ",
+          "ticker": "CRAQ",
+          "grain": "daily",
+          "run": 5,
+          "points": 270,
+          "since": "2026-12-21",
+          "to": "2026-12-25",
+          "close": 10.53,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_EURK",
+          "ticker": "EURK",
+          "grain": "daily",
+          "run": 5,
+          "points": 270,
+          "since": "2026-12-21",
+          "to": "2026-12-25",
+          "close": 11.58,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_EVAC",
+          "ticker": "EVAC",
+          "grain": "daily",
+          "run": 5,
+          "points": 270,
+          "since": "2026-12-21",
+          "to": "2026-12-25",
+          "close": 10.45,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_FVAV",
+          "ticker": "FVAV",
+          "grain": "daily",
+          "run": 5,
+          "points": 211,
+          "since": "2026-12-21",
+          "to": "2026-12-25",
+          "close": 10.16,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_GCGR",
+          "ticker": "GCGR",
+          "grain": "daily",
+          "run": 5,
+          "points": 132,
+          "since": "2026-12-21",
+          "to": "2026-12-25",
+          "close": 10.11,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_GIX",
+          "ticker": "GIX",
+          "grain": "daily",
+          "run": 5,
+          "points": 196,
+          "since": "2026-12-21",
+          "to": "2026-12-25",
+          "close": 10.11,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_GUAC",
+          "ticker": "GUAC",
+          "grain": "daily",
+          "run": 5,
+          "points": 123,
+          "since": "2026-12-21",
+          "to": "2026-12-25",
+          "close": 9.93,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_HDL",
+          "ticker": "HDL",
+          "grain": "daily",
+          "run": 5,
+          "points": 270,
+          "since": "2026-12-21",
+          "to": "2026-12-25",
+          "close": 10.15,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_HLXC",
+          "ticker": "HLXC",
+          "grain": "daily",
+          "run": 5,
+          "points": 234,
+          "since": "2026-12-21",
+          "to": "2026-12-25",
+          "close": 10.3,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_IACO",
+          "ticker": "IACO",
+          "grain": "daily",
+          "run": 5,
+          "points": 185,
+          "since": "2026-12-21",
+          "to": "2026-12-25",
+          "close": 10.1,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_IDAC",
+          "ticker": "IDAC",
+          "grain": "daily",
+          "run": 5,
+          "points": 123,
+          "since": "2026-12-21",
+          "to": "2026-12-25",
+          "close": 10.1,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_IRAB",
+          "ticker": "IRAB",
+          "grain": "daily",
+          "run": 5,
+          "points": 213,
+          "since": "2026-12-21",
+          "to": "2026-12-25",
+          "close": 10.11,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_IRHO",
+          "ticker": "IRHO",
+          "grain": "daily",
+          "run": 5,
+          "points": 224,
+          "since": "2026-12-21",
+          "to": "2026-12-25",
+          "close": 10.16,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_ISNR",
+          "ticker": "ISNR",
+          "grain": "daily",
+          "run": 5,
+          "points": 105,
+          "since": "2026-12-21",
+          "to": "2026-12-25",
+          "close": 9.89,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_KCHV",
+          "ticker": "KCHV",
+          "grain": "daily",
+          "run": 5,
+          "points": 270,
+          "since": "2026-12-21",
+          "to": "2026-12-25",
+          "close": 10.6,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_KEYY",
+          "ticker": "KEYY",
+          "grain": "daily",
+          "run": 5,
+          "points": 132,
+          "since": "2026-12-21",
+          "to": "2026-12-25",
+          "close": 10,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_KFII",
+          "ticker": "KFII",
+          "grain": "daily",
+          "run": 5,
+          "points": 270,
+          "since": "2026-12-21",
+          "to": "2026-12-25",
+          "close": 10.66,
           "master": "ACTIVE",
           "masterEnd": "2026-12-15"
         },
@@ -926,110 +1347,434 @@
           "masterEnd": "2026-12-15"
         },
         {
-          "securityId": "ref_NCTY",
-          "ticker": "NCTY",
+          "securityId": "ref_LTGR",
+          "ticker": "LTGR",
           "grain": "daily",
           "run": 5,
-          "points": 270,
-          "since": "2026-12-18",
-          "to": "2026-12-24",
-          "close": 2.65,
+          "points": 108,
+          "since": "2026-12-21",
+          "to": "2026-12-25",
+          "close": 10.05,
           "master": "ACTIVE",
           "masterEnd": "2026-12-15"
         },
         {
-          "securityId": "ref_ORIQ",
-          "ticker": "ORIQ",
+          "securityId": "ref_MBVI",
+          "ticker": "MBVI",
           "grain": "daily",
           "run": 5,
           "points": 270,
-          "since": "2026-12-18",
-          "to": "2026-12-24",
+          "since": "2026-12-21",
+          "to": "2026-12-25",
+          "close": 10.36,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_MCAH",
+          "ticker": "MCAH",
+          "grain": "daily",
+          "run": 5,
+          "points": 132,
+          "since": "2026-12-21",
+          "to": "2026-12-25",
+          "close": 10.18,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_MRCO",
+          "ticker": "MRCO",
+          "grain": "daily",
+          "run": 5,
+          "points": 93,
+          "since": "2026-12-21",
+          "to": "2026-12-25",
+          "close": 9.95,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_MTAK",
+          "ticker": "MTAK",
+          "grain": "daily",
+          "run": 5,
+          "points": 71,
+          "since": "2026-12-21",
+          "to": "2026-12-25",
+          "close": 9.93,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_MTAL",
+          "ticker": "MTAL",
+          "grain": "daily",
+          "run": 5,
+          "points": 270,
+          "since": "2026-12-21",
+          "to": "2026-12-25",
+          "close": 10.11,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_MTNE",
+          "ticker": "MTNE",
+          "grain": "daily",
+          "run": 5,
+          "points": 132,
+          "since": "2026-12-21",
+          "to": "2026-12-25",
+          "close": 9.98,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_MUZE",
+          "ticker": "MUZE",
+          "grain": "daily",
+          "run": 5,
+          "points": 191,
+          "since": "2026-12-21",
+          "to": "2026-12-25",
+          "close": 10.14,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_NHIV",
+          "ticker": "NHIV",
+          "grain": "daily",
+          "run": 5,
+          "points": 141,
+          "since": "2026-12-21",
+          "to": "2026-12-25",
+          "close": 10.01,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_OIM",
+          "ticker": "OIM",
+          "grain": "daily",
+          "run": 5,
+          "points": 204,
+          "since": "2026-12-21",
+          "to": "2026-12-25",
+          "close": 10.13,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_ONCH",
+          "ticker": "ONCH",
+          "grain": "daily",
+          "run": 5,
+          "points": 270,
+          "since": "2026-12-21",
+          "to": "2026-12-25",
+          "close": 10.45,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_OTGA",
+          "ticker": "OTGA",
+          "grain": "daily",
+          "run": 5,
+          "points": 270,
+          "since": "2026-12-21",
+          "to": "2026-12-25",
+          "close": 10.38,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_PAII",
+          "ticker": "PAII",
+          "grain": "daily",
+          "run": 5,
+          "points": 270,
+          "since": "2026-12-21",
+          "to": "2026-12-25",
+          "close": 10.43,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_PCG_P_I",
+          "ticker": "PCG-P-I",
+          "grain": "daily",
+          "run": 5,
+          "points": 270,
+          "since": "2026-12-21",
+          "to": "2026-12-25",
+          "close": 14.8,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_PGAC",
+          "ticker": "PGAC",
+          "grain": "daily",
+          "run": 5,
+          "points": 270,
+          "since": "2026-12-21",
+          "to": "2026-12-25",
+          "close": 10.95,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_PONO",
+          "ticker": "PONO",
+          "grain": "daily",
+          "run": 5,
+          "points": 164,
+          "since": "2026-12-21",
+          "to": "2026-12-25",
+          "close": 10.15,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_PTOR",
+          "ticker": "PTOR",
+          "grain": "daily",
+          "run": 5,
+          "points": 199,
+          "since": "2026-12-21",
+          "to": "2026-12-25",
+          "close": 10.06,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_QADR",
+          "ticker": "QADR",
+          "grain": "daily",
+          "run": 5,
+          "points": 153,
+          "since": "2026-12-21",
+          "to": "2026-12-25",
+          "close": 10.13,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_QUMS",
+          "ticker": "QUMS",
+          "grain": "daily",
+          "run": 5,
+          "points": 270,
+          "since": "2026-12-21",
+          "to": "2026-12-25",
+          "close": 10.48,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_RAC",
+          "ticker": "RAC",
+          "grain": "daily",
+          "run": 5,
+          "points": 270,
+          "since": "2026-12-21",
+          "to": "2026-12-25",
+          "close": 10.67,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_RNGT",
+          "ticker": "RNGT",
+          "grain": "daily",
+          "run": 5,
+          "points": 270,
+          "since": "2026-12-21",
+          "to": "2026-12-25",
+          "close": 10.29,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_RNR_P_G",
+          "ticker": "RNR-P-G",
+          "grain": "daily",
+          "run": 5,
+          "points": 270,
+          "since": "2026-12-21",
+          "to": "2026-12-25",
+          "close": 13.25,
+          "master": "ACTIVE+INACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_RREV",
+          "ticker": "RREV",
+          "grain": "daily",
+          "run": 5,
+          "points": 153,
+          "since": "2026-12-21",
+          "to": "2026-12-25",
+          "close": 9.99,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_SAC",
+          "ticker": "SAC",
+          "grain": "daily",
+          "run": 5,
+          "points": 233,
+          "since": "2026-12-21",
+          "to": "2026-12-25",
+          "close": 10.21,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_SCPQ",
+          "ticker": "SCPQ",
+          "grain": "daily",
+          "run": 5,
+          "points": 220,
+          "since": "2026-12-21",
+          "to": "2026-12-25",
+          "close": 10.15,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_SENEB",
+          "ticker": "SENEB",
+          "grain": "daily",
+          "run": 5,
+          "points": 270,
+          "since": "2026-12-21",
+          "to": "2026-12-25",
+          "close": 35.96,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_SORN",
+          "ticker": "SORN",
+          "grain": "daily",
+          "run": 5,
+          "points": 210,
+          "since": "2026-12-21",
+          "to": "2026-12-25",
+          "close": 10.14,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_TRGS",
+          "ticker": "TRGS",
+          "grain": "daily",
+          "run": 5,
+          "points": 175,
+          "since": "2026-12-21",
+          "to": "2026-12-25",
+          "close": 10.15,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_TVIV",
+          "ticker": "TVIV",
+          "grain": "daily",
+          "run": 5,
+          "points": 118,
+          "since": "2026-12-21",
+          "to": "2026-12-25",
+          "close": 10.03,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_UAC",
+          "ticker": "UAC",
+          "grain": "daily",
+          "run": 5,
+          "points": 217,
+          "since": "2026-12-21",
+          "to": "2026-12-25",
+          "close": 10.05,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_VECA",
+          "ticker": "VECA",
+          "grain": "daily",
+          "run": 5,
+          "points": 154,
+          "since": "2026-12-21",
+          "to": "2026-12-25",
+          "close": 10.14,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_VNME",
+          "ticker": "VNME",
+          "grain": "daily",
+          "run": 5,
+          "points": 270,
+          "since": "2026-12-21",
+          "to": "2026-12-25",
+          "close": 10.39,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_WENC",
+          "ticker": "WENC",
+          "grain": "daily",
+          "run": 5,
+          "points": 158,
+          "since": "2026-12-21",
+          "to": "2026-12-25",
+          "close": 10.13,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_WENN",
+          "ticker": "WENN",
+          "grain": "daily",
+          "run": 5,
+          "points": 270,
+          "since": "2026-12-21",
+          "to": "2026-12-25",
           "close": 10.53,
           "master": "ACTIVE",
           "masterEnd": "2026-12-15"
         },
         {
-          "securityId": "ref_RDAC",
-          "ticker": "RDAC",
+          "securityId": "ref_WLCO",
+          "ticker": "WLCO",
+          "grain": "daily",
+          "run": 5,
+          "points": 98,
+          "since": "2026-12-21",
+          "to": "2026-12-25",
+          "close": 9.91,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-15"
+        },
+        {
+          "securityId": "ref_WSO_B",
+          "ticker": "WSO-B",
           "grain": "daily",
           "run": 5,
           "points": 270,
-          "since": "2026-12-18",
-          "to": "2026-12-24",
-          "close": 11.09,
-          "master": "ACTIVE",
-          "masterEnd": "2026-12-15"
-        },
-        {
-          "securityId": "ref_SSEA",
-          "ticker": "SSEA",
-          "grain": "daily",
-          "run": 5,
-          "points": 270,
-          "since": "2026-12-18",
-          "to": "2026-12-24",
-          "close": 10.5,
-          "master": "ACTIVE",
-          "masterEnd": "2026-12-15"
-        },
-        {
-          "securityId": "ref_SVIV",
-          "ticker": "SVIV",
-          "grain": "daily",
-          "run": 5,
-          "points": 208,
-          "since": "2026-12-18",
-          "to": "2026-12-24",
-          "close": 10.08,
-          "master": "ACTIVE",
-          "masterEnd": "2026-12-15"
-        },
-        {
-          "securityId": "ref_TANH",
-          "ticker": "TANH",
-          "grain": "daily",
-          "run": 5,
-          "points": 270,
-          "since": "2026-12-18",
-          "to": "2026-12-24",
-          "close": 32.64,
-          "master": "ACTIVE",
-          "masterEnd": "2026-12-15"
-        },
-        {
-          "securityId": "ref_TRAD",
-          "ticker": "TRAD",
-          "grain": "daily",
-          "run": 5,
-          "points": 174,
-          "since": "2026-12-18",
-          "to": "2026-12-24",
-          "close": 10.16,
-          "master": "ACTIVE",
-          "masterEnd": "2026-12-15"
-        },
-        {
-          "securityId": "ref_WLII",
-          "ticker": "WLII",
-          "grain": "daily",
-          "run": 5,
-          "points": 184,
-          "since": "2026-12-18",
-          "to": "2026-12-24",
-          "close": 10.19,
-          "master": "ACTIVE",
-          "masterEnd": "2026-12-15"
-        },
-        {
-          "securityId": "ref_WPAC",
-          "ticker": "WPAC",
-          "grain": "daily",
-          "run": 5,
-          "points": 212,
-          "since": "2026-12-18",
-          "to": "2026-12-24",
-          "close": 10.2,
+          "since": "2026-12-21",
+          "to": "2026-12-25",
+          "close": 277,
           "master": "ACTIVE",
           "masterEnd": "2026-12-15"
         }
@@ -1157,29 +1902,29 @@
       "checked": 5744,
       "failed": 83,
       "samples": [
-        "ref_ACTS: MASTER_INACTIVE_SERIES_CURRENT - Reihe bis 2026-12-24 (0 Sitzungen zurueck), Stamm INACTIVE Ende 2016-12-20",
-        "ref_BGC: MASTER_INACTIVE_SERIES_CURRENT - Reihe bis 2026-12-24 (0 Sitzungen zurueck), Stamm INACTIVE Ende 2018-06-06",
+        "ref_ACTS: MASTER_INACTIVE_SERIES_CURRENT - Reihe bis 2026-12-25 (0 Sitzungen zurueck), Stamm INACTIVE Ende 2016-12-20",
+        "ref_BGC: MASTER_INACTIVE_SERIES_CURRENT - Reihe bis 2026-12-25 (0 Sitzungen zurueck), Stamm INACTIVE Ende 2018-06-06",
         "ref_BREW: MASTER_INACTIVE_SERIES_CURRENT - Reihe bis 2026-12-24 (0 Sitzungen zurueck), Stamm INACTIVE Ende 2020-09-30",
-        "ref_CNL: MASTER_INACTIVE_SERIES_CURRENT - Reihe bis 2026-12-24 (0 Sitzungen zurueck), Stamm INACTIVE Ende 2026-08-10",
-        "ref_COHR: MASTER_INACTIVE_SERIES_CURRENT - Reihe bis 2026-12-24 (0 Sitzungen zurueck), Stamm INACTIVE Ende 2022-07-01",
-        "ref_DCOM: MASTER_INACTIVE_SERIES_CURRENT - Reihe bis 2026-12-24 (0 Sitzungen zurueck), Stamm INACTIVE Ende 2021-01-29",
-        "ref_EFOR: MASTER_INACTIVE_SERIES_CURRENT - Reihe bis 2026-12-24 (0 Sitzungen zurueck), Stamm INACTIVE Ende 2022-05-12",
-        "ref_ENTL: MASTER_INACTIVE_SERIES_CURRENT - Reihe bis 2026-12-24 (0 Sitzungen zurueck), Stamm INACTIVE Ende 2018-02-28",
-        "ref_FTPA: MASTER_INACTIVE_SERIES_CURRENT - Reihe bis 2026-12-24 (0 Sitzungen zurueck), Stamm INACTIVE Ende 2023-03-15",
+        "ref_CNL: MASTER_INACTIVE_SERIES_CURRENT - Reihe bis 2026-12-25 (0 Sitzungen zurueck), Stamm INACTIVE Ende 2026-08-10",
+        "ref_COHR: MASTER_INACTIVE_SERIES_CURRENT - Reihe bis 2026-12-25 (0 Sitzungen zurueck), Stamm INACTIVE Ende 2022-07-01",
+        "ref_DCOM: MASTER_INACTIVE_SERIES_CURRENT - Reihe bis 2026-12-25 (0 Sitzungen zurueck), Stamm INACTIVE Ende 2021-01-29",
+        "ref_EFOR: MASTER_INACTIVE_SERIES_CURRENT - Reihe bis 2026-12-25 (0 Sitzungen zurueck), Stamm INACTIVE Ende 2022-05-12",
+        "ref_ENTL: MASTER_INACTIVE_SERIES_CURRENT - Reihe bis 2026-12-25 (0 Sitzungen zurueck), Stamm INACTIVE Ende 2018-02-28",
+        "ref_FTPA: MASTER_INACTIVE_SERIES_CURRENT - Reihe bis 2026-12-25 (0 Sitzungen zurueck), Stamm INACTIVE Ende 2023-03-15",
         "ref_GNMX: MASTER_INACTIVE_SERIES_CURRENT - Reihe bis 2026-12-24 (0 Sitzungen zurueck), Stamm INACTIVE Ende 2020-02-03",
-        "ref_INVN: MASTER_INACTIVE_SERIES_CURRENT - Reihe bis 2026-12-24 (0 Sitzungen zurueck), Stamm INACTIVE Ende 2017-07-17",
-        "ref_NG: MASTER_INACTIVE_SERIES_CURRENT - Reihe bis 2026-12-24 (0 Sitzungen zurueck), Stamm INACTIVE Ende 2026-11-10",
-        "ref_NMBL: MASTER_INACTIVE_SERIES_CURRENT - Reihe bis 2026-12-24 (0 Sitzungen zurueck), Stamm INACTIVE Ende 2017-08-17",
+        "ref_INVN: MASTER_INACTIVE_SERIES_CURRENT - Reihe bis 2026-12-25 (0 Sitzungen zurueck), Stamm INACTIVE Ende 2017-07-17",
+        "ref_NG: MASTER_INACTIVE_SERIES_CURRENT - Reihe bis 2026-12-25 (0 Sitzungen zurueck), Stamm INACTIVE Ende 2026-11-10",
+        "ref_NMBL: MASTER_INACTIVE_SERIES_CURRENT - Reihe bis 2026-12-25 (0 Sitzungen zurueck), Stamm INACTIVE Ende 2017-08-17",
         "ref_NYNY: MASTER_INACTIVE_SERIES_CURRENT - Reihe bis 2026-12-24 (0 Sitzungen zurueck), Stamm INACTIVE Ende 2019-11-22",
-        "ref_PCLN: MASTER_INACTIVE_SERIES_CURRENT - Reihe bis 2026-12-24 (0 Sitzungen zurueck), Stamm INACTIVE Ende 2018-02-26",
-        "ref_SGI: MASTER_INACTIVE_SERIES_CURRENT - Reihe bis 2026-12-24 (0 Sitzungen zurueck), Stamm INACTIVE Ende 2016-11-02",
-        "ref_SUNE: MASTER_INACTIVE_SERIES_CURRENT - Reihe bis 2026-12-24 (0 Sitzungen zurueck), Stamm INACTIVE Ende 2016-04-21",
-        "ref_TMDE: MASTER_INACTIVE_SERIES_CURRENT - Reihe bis 2026-12-24 (0 Sitzungen zurueck), Stamm INACTIVE Ende 2026-10-20",
-        "ref_TRAK: MASTER_INACTIVE_SERIES_CURRENT - Reihe bis 2026-12-24 (0 Sitzungen zurueck), Stamm INACTIVE Ende 2024-10-07",
-        "ref_TRIL: MASTER_INACTIVE_SERIES_CURRENT - Reihe bis 2026-12-24 (0 Sitzungen zurueck), Stamm INACTIVE Ende 2021-11-18",
-        "ref_USX: MASTER_INACTIVE_SERIES_CURRENT - Reihe bis 2026-12-24 (0 Sitzungen zurueck), Stamm INACTIVE Ende 2023-06-30",
+        "ref_PCLN: MASTER_INACTIVE_SERIES_CURRENT - Reihe bis 2026-12-25 (0 Sitzungen zurueck), Stamm INACTIVE Ende 2018-02-26",
+        "ref_SGI: MASTER_INACTIVE_SERIES_CURRENT - Reihe bis 2026-12-25 (0 Sitzungen zurueck), Stamm INACTIVE Ende 2016-11-02",
+        "ref_SUNE: MASTER_INACTIVE_SERIES_CURRENT - Reihe bis 2026-12-25 (0 Sitzungen zurueck), Stamm INACTIVE Ende 2016-04-21",
+        "ref_TMDE: MASTER_INACTIVE_SERIES_CURRENT - Reihe bis 2026-12-25 (0 Sitzungen zurueck), Stamm INACTIVE Ende 2026-10-20",
+        "ref_TRAK: MASTER_INACTIVE_SERIES_CURRENT - Reihe bis 2026-12-25 (0 Sitzungen zurueck), Stamm INACTIVE Ende 2024-10-07",
+        "ref_TRIL: MASTER_INACTIVE_SERIES_CURRENT - Reihe bis 2026-12-25 (0 Sitzungen zurueck), Stamm INACTIVE Ende 2021-11-18",
+        "ref_USX: MASTER_INACTIVE_SERIES_CURRENT - Reihe bis 2026-12-25 (0 Sitzungen zurueck), Stamm INACTIVE Ende 2023-06-30",
         "ref_WR: MASTER_INACTIVE_SERIES_CURRENT - Reihe bis 2026-12-24 (0 Sitzungen zurueck), Stamm INACTIVE Ende 2018-06-05",
-        "ref_WX: MASTER_INACTIVE_SERIES_CURRENT - Reihe bis 2026-12-24 (0 Sitzungen zurueck), Stamm INACTIVE Ende 2015-12-10",
+        "ref_WX: MASTER_INACTIVE_SERIES_CURRENT - Reihe bis 2026-12-25 (0 Sitzungen zurueck), Stamm INACTIVE Ende 2015-12-10",
         "ref_AES: MASTER_ACTIVE_SERIES_ENDED - Reihe bis 2026-12-02 (16 Sitzungen zurueck), Stamm ACTIVE Ende 2026-12-02",
         "ref_AHT_P_D: MASTER_ACTIVE_SERIES_ENDED - Reihe bis 2026-12-04 (14 Sitzungen zurueck), Stamm ACTIVE Ende null"
       ],
@@ -1193,9 +1938,9 @@
           "class": "MASTER_INACTIVE_SERIES_CURRENT",
           "securityId": "ref_ACTS",
           "ticker": "ACTS",
-          "to": "2026-12-24",
+          "to": "2026-12-25",
           "lag": 0,
-          "run": 1,
+          "run": 2,
           "since": "2026-12-24",
           "close": 25.01,
           "master": "INACTIVE",
@@ -1209,9 +1954,9 @@
           "class": "MASTER_INACTIVE_SERIES_CURRENT",
           "securityId": "ref_BGC",
           "ticker": "BGC",
-          "to": "2026-12-24",
+          "to": "2026-12-25",
           "lag": 0,
-          "run": 1,
+          "run": 2,
           "since": "2026-12-24",
           "close": 10.88,
           "master": "INACTIVE",
@@ -1241,9 +1986,9 @@
           "class": "MASTER_INACTIVE_SERIES_CURRENT",
           "securityId": "ref_CNL",
           "ticker": "CNL",
-          "to": "2026-12-24",
+          "to": "2026-12-25",
           "lag": 0,
-          "run": 1,
+          "run": 2,
           "since": "2026-12-24",
           "close": 9.58,
           "master": "INACTIVE",
@@ -1257,9 +2002,9 @@
           "class": "MASTER_INACTIVE_SERIES_CURRENT",
           "securityId": "ref_COHR",
           "ticker": "COHR",
-          "to": "2026-12-24",
+          "to": "2026-12-25",
           "lag": 0,
-          "run": 1,
+          "run": 2,
           "since": "2026-12-24",
           "close": 257.4,
           "master": "INACTIVE",
@@ -1273,9 +2018,9 @@
           "class": "MASTER_INACTIVE_SERIES_CURRENT",
           "securityId": "ref_DCOM",
           "ticker": "DCOM",
-          "to": "2026-12-24",
+          "to": "2026-12-25",
           "lag": 0,
-          "run": 1,
+          "run": 2,
           "since": "2026-12-24",
           "close": 33.91,
           "master": "INACTIVE",
@@ -1289,9 +2034,9 @@
           "class": "MASTER_INACTIVE_SERIES_CURRENT",
           "securityId": "ref_EFOR",
           "ticker": "EFOR",
-          "to": "2026-12-24",
+          "to": "2026-12-25",
           "lag": 0,
-          "run": 1,
+          "run": 2,
           "since": "2026-12-24",
           "close": 36.64,
           "master": "INACTIVE",
@@ -1305,9 +2050,9 @@
           "class": "MASTER_INACTIVE_SERIES_CURRENT",
           "securityId": "ref_ENTL",
           "ticker": "ENTL",
-          "to": "2026-12-24",
+          "to": "2026-12-25",
           "lag": 0,
-          "run": 1,
+          "run": 2,
           "since": "2026-12-24",
           "close": 5.62,
           "master": "INACTIVE",
@@ -1321,9 +2066,9 @@
           "class": "MASTER_INACTIVE_SERIES_CURRENT",
           "securityId": "ref_FTPA",
           "ticker": "FTPA",
-          "to": "2026-12-24",
+          "to": "2026-12-25",
           "lag": 0,
-          "run": 1,
+          "run": 2,
           "since": "2026-12-24",
           "close": 8.11,
           "master": "INACTIVE",
@@ -1353,9 +2098,9 @@
           "class": "MASTER_INACTIVE_SERIES_CURRENT",
           "securityId": "ref_INVN",
           "ticker": "INVN",
-          "to": "2026-12-24",
+          "to": "2026-12-25",
           "lag": 0,
-          "run": 1,
+          "run": 2,
           "since": "2026-12-24",
           "close": 26.47,
           "master": "INACTIVE",
@@ -1369,9 +2114,9 @@
           "class": "MASTER_INACTIVE_SERIES_CURRENT",
           "securityId": "ref_NG",
           "ticker": "NG",
-          "to": "2026-12-24",
+          "to": "2026-12-25",
           "lag": 0,
-          "run": 1,
+          "run": 2,
           "since": "2026-12-24",
           "close": 4.98,
           "master": "INACTIVE",
@@ -1385,9 +2130,9 @@
           "class": "MASTER_INACTIVE_SERIES_CURRENT",
           "securityId": "ref_NMBL",
           "ticker": "NMBL",
-          "to": "2026-12-24",
+          "to": "2026-12-25",
           "lag": 0,
-          "run": 1,
+          "run": 2,
           "since": "2026-12-24",
           "close": 19.23,
           "master": "INACTIVE",
@@ -1417,9 +2162,9 @@
           "class": "MASTER_INACTIVE_SERIES_CURRENT",
           "securityId": "ref_PCLN",
           "ticker": "PCLN",
-          "to": "2026-12-24",
+          "to": "2026-12-25",
           "lag": 0,
-          "run": 1,
+          "run": 2,
           "since": "2026-12-24",
           "close": 27.73,
           "master": "INACTIVE",
@@ -1433,9 +2178,9 @@
           "class": "MASTER_INACTIVE_SERIES_CURRENT",
           "securityId": "ref_SGI",
           "ticker": "SGI",
-          "to": "2026-12-24",
+          "to": "2026-12-25",
           "lag": 0,
-          "run": 2,
+          "run": 3,
           "since": "2026-12-23",
           "close": 58.85,
           "master": "INACTIVE",
@@ -1449,9 +2194,9 @@
           "class": "MASTER_INACTIVE_SERIES_CURRENT",
           "securityId": "ref_SUNE",
           "ticker": "SUNE",
-          "to": "2026-12-24",
+          "to": "2026-12-25",
           "lag": 0,
-          "run": 1,
+          "run": 2,
           "since": "2026-12-24",
           "close": 0.662,
           "master": "INACTIVE",
@@ -1465,9 +2210,9 @@
           "class": "MASTER_INACTIVE_SERIES_CURRENT",
           "securityId": "ref_TMDE",
           "ticker": "TMDE",
-          "to": "2026-12-24",
+          "to": "2026-12-25",
           "lag": 0,
-          "run": 1,
+          "run": 2,
           "since": "2026-12-24",
           "close": 0.4801,
           "master": "INACTIVE",
@@ -1481,9 +2226,9 @@
           "class": "MASTER_INACTIVE_SERIES_CURRENT",
           "securityId": "ref_TRAK",
           "ticker": "TRAK",
-          "to": "2026-12-24",
+          "to": "2026-12-25",
           "lag": 0,
-          "run": 1,
+          "run": 2,
           "since": "2026-12-24",
           "close": 5.57,
           "master": "INACTIVE",
@@ -1497,9 +2242,9 @@
           "class": "MASTER_INACTIVE_SERIES_CURRENT",
           "securityId": "ref_TRIL",
           "ticker": "TRIL",
-          "to": "2026-12-24",
+          "to": "2026-12-25",
           "lag": 0,
-          "run": 1,
+          "run": 2,
           "since": "2026-12-24",
           "close": 23.85,
           "master": "INACTIVE",
@@ -1513,9 +2258,9 @@
           "class": "MASTER_INACTIVE_SERIES_CURRENT",
           "securityId": "ref_USX",
           "ticker": "USX",
-          "to": "2026-12-24",
+          "to": "2026-12-25",
           "lag": 0,
-          "run": 1,
+          "run": 2,
           "since": "2026-12-24",
           "close": 22.36,
           "master": "INACTIVE",
@@ -1545,9 +2290,9 @@
           "class": "MASTER_INACTIVE_SERIES_CURRENT",
           "securityId": "ref_WX",
           "ticker": "WX",
-          "to": "2026-12-24",
+          "to": "2026-12-25",
           "lag": 0,
-          "run": 1,
+          "run": 2,
           "since": "2026-12-24",
           "close": 21.4,
           "master": "INACTIVE",
@@ -2573,12 +3318,10 @@
       "id": "DQ-TW-1",
       "title": "Technical-Screener folgt Materialisierung und letzter Sitzung",
       "severity": "WARN",
-      "status": "FAIL",
+      "status": "PASS",
       "checked": 1,
-      "failed": 1,
-      "samples": [
-        "Datensatz aus der Materialisierung 2026-12-24T00:14:33.460Z, vorliegend ist 2026-12-25T00:15:01.736Z (Erzeuger pipeline-daily.yml, Teil technical-world, nicht gelaufen)"
-      ],
+      "failed": 0,
+      "samples": [],
       "note": null
     },
     {
@@ -2596,7 +3339,7 @@
       "title": "Technical-Schluss = Discover-Tagesreihe (eine Preiswahrheit)",
       "severity": "ERROR",
       "status": "PASS",
-      "checked": 5310,
+      "checked": 5312,
       "failed": 0,
       "samples": [],
       "note": null
@@ -2609,7 +3352,7 @@
       "checked": 5322,
       "failed": 0,
       "samples": [],
-      "note": "Fehlend 8, mit Grund gezaehlt 90 ({\"IDENTITY_QUARANTINED\":6,\"EUROPE_SESSIONS_MISSING\":70,\"EUROPE_PUBLICATION_BLOCKED\":3,\"EUROPE_INSUFFICIENT_HISTORY\":11})."
+      "note": "Fehlend 6, mit Grund gezaehlt 90 ({\"IDENTITY_QUARANTINED\":6,\"EUROPE_SESSIONS_MISSING\":70,\"EUROPE_PUBLICATION_BLOCKED\":3,\"EUROPE_INSUFFICIENT_HISTORY\":11})."
     },
     {
       "id": "DQ-TW-5",
@@ -2619,31 +3362,16 @@
       "checked": 62,
       "failed": 0,
       "samples": [],
-      "note": "Belegung: aboveSma200@1M 98.9 %, aboveSma200@1W 98.9 %, aboveSma50@1M 98.9 %, aboveSma50@1W 98.9 %, adx@1M 82.2 %, adx@1W 88.1 %, atrPct@1M 88.1 %, atrPct@1W 88.1 %, candleBearish@1M 86.9 %, candleBearish@1W 87.1 %, candleBullish@1M 86.9 %, candleBullish@1W 87.1 %, candleNeutral@1M 86.9 %, candleNeutral@1W 87.1 %, crossAboveSma200Days@1M 83.3 %, crossAboveSma200Days@1W 84.4 %, crossBelowSma200Days@1M 83.6 %, crossBelowSma200Days@1W 84.6 %, distHigh52w@1M 98.9 %, distHigh52w@1W 98.9 %, distSma200@1M 98.9 %, distSma200@1W 98.9 %, formationActive@1W 99.3 %, formationConfirmed@1W 99.3 %, insideBar@1M 87.2 %, insideBar@1W 87.2 %, macdPositive@1M 80.6 %, macdPositive@1W 88.1 %, newHigh52w@1M 87.2 %, newHigh52w@1W 87.2 %, newLow52w@1M 87.2 %, newLow52w@1W 87.2 %, nr7@1M 87.2 %, nr7@1W 87.2 %, relVol@1M 84 %, relVol@1W 87.2 %, roc126@1M 98.9 %, roc126@1W 98.9 %, roc21@1M 98.9 %, roc21@1W 98.9 %, roc252@1M 98.9 %, roc252@1W 98.9 %, roc63@1M 98.9 %, roc63@1W 98.9 %, rsi14@1M 98.6 %, rsi14@1W 98.9 %, rsiEventWindow@1M 86.5 %, rsiEventWindow@1W 87.2 %, rsiExitOverboughtDays@1M 58.1 %, rsiExitOverboughtDays@1W 80.1 %, rsiExitOversoldDays@1M 48.8 %, rsiExitOversoldDays@1W 81.2 %, sma200CrossWindow@1M 87.2 %, sma200CrossWindow@1W 87.2 %, sma50AboveSma200@1M 98.9 %, sma50AboveSma200@1W 98.9 %, stochK@1M 87.4 %, stochK@1W 88.1 %, volAboveAvg@1M 84 %, volAboveAvg@1W 87.2 %, volSpike@1M 84 %, volSpike@1W 87.2 %."
+      "note": "Belegung: aboveSma200@1M 98.8 %, aboveSma200@1W 98.8 %, aboveSma50@1M 98.8 %, aboveSma50@1W 98.8 %, adx@1M 82.1 %, adx@1W 88.1 %, atrPct@1M 88.1 %, atrPct@1W 88.1 %, candleBearish@1M 86.9 %, candleBearish@1W 87.1 %, candleBullish@1M 86.9 %, candleBullish@1W 87.1 %, candleNeutral@1M 86.9 %, candleNeutral@1W 87.1 %, crossAboveSma200Days@1M 83.2 %, crossAboveSma200Days@1W 84.3 %, crossBelowSma200Days@1M 83.5 %, crossBelowSma200Days@1W 84.5 %, distHigh52w@1M 98.8 %, distHigh52w@1W 98.8 %, distSma200@1M 98.8 %, distSma200@1W 98.8 %, formationActive@1W 99.2 %, formationConfirmed@1W 99.2 %, insideBar@1M 87.1 %, insideBar@1W 87.1 %, macdPositive@1M 80.5 %, macdPositive@1W 88.1 %, newHigh52w@1M 90.5 %, newHigh52w@1W 90.5 %, newLow52w@1M 90.5 %, newLow52w@1W 90.5 %, nr7@1M 87.1 %, nr7@1W 87.1 %, relVol@1M 83.9 %, relVol@1W 87.1 %, roc126@1M 98.8 %, roc126@1W 98.8 %, roc21@1M 98.8 %, roc21@1W 98.8 %, roc252@1M 98.8 %, roc252@1W 98.8 %, roc63@1M 98.8 %, roc63@1W 98.8 %, rsi14@1M 98.6 %, rsi14@1W 98.8 %, rsiEventWindow@1M 86.4 %, rsiEventWindow@1W 87.1 %, rsiExitOverboughtDays@1M 58.1 %, rsiExitOverboughtDays@1W 80.1 %, rsiExitOversoldDays@1M 48.7 %, rsiExitOversoldDays@1W 81.2 %, sma200CrossWindow@1M 87.1 %, sma200CrossWindow@1W 87.1 %, sma50AboveSma200@1M 98.8 %, sma50AboveSma200@1W 98.8 %, stochK@1M 87.3 %, stochK@1W 88.1 %, volAboveAvg@1M 83.9 %, volAboveAvg@1W 87.1 %, volSpike@1M 83.9 %, volSpike@1W 87.1 %."
     },
     {
       "id": "DQ-TW-6",
       "title": "Technical: veraltete Titel tragen keine Ereignisse und keine Stichtagszustaende",
       "severity": "WARN",
       "status": "FAIL",
-      "checked": 768,
-      "failed": 21,
+      "checked": 563,
+      "failed": 6,
       "samples": [
-        "BSIN: eingefroren laut Tagesbars 2026-12-18, laut Screener nein",
-        "BSIN: Kurs unveraendert seit 2026-12-18, aber als aktuell gefuehrt",
-        "FSHP: eingefroren laut Tagesbars nein, laut Screener 2026-12-14",
-        "LWAC: eingefroren laut Tagesbars nein, laut Screener 2026-12-15",
-        "NCTY: eingefroren laut Tagesbars 2026-12-18, laut Screener nein",
-        "NCTY: Kurs unveraendert seit 2026-12-18, aber als aktuell gefuehrt",
-        "NMP: eingefroren laut Tagesbars nein, laut Screener 2026-12-15",
-        "ORIQ: eingefroren laut Tagesbars 2026-12-18, laut Screener nein",
-        "ORIQ: Kurs unveraendert seit 2026-12-18, aber als aktuell gefuehrt",
-        "RDAC: eingefroren laut Tagesbars 2026-12-18, laut Screener nein",
-        "RDAC: Kurs unveraendert seit 2026-12-18, aber als aktuell gefuehrt",
-        "SSEA: eingefroren laut Tagesbars 2026-12-18, laut Screener nein",
-        "SSEA: Kurs unveraendert seit 2026-12-18, aber als aktuell gefuehrt",
-        "TANH: eingefroren laut Tagesbars 2026-12-18, laut Screener nein",
-        "TANH: Kurs unveraendert seit 2026-12-18, aber als aktuell gefuehrt",
         "ref_DIE_DE_XETR: eingefroren laut Tagesbars nein, laut Screener 2026-12-14",
         "ref_HHFA_DE_XETR: eingefroren laut Tagesbars nein, laut Screener 2026-11-25",
         "ref_ITN_DE_XETR: eingefroren laut Tagesbars nein, laut Screener 2026-12-01",
@@ -2651,14 +3379,14 @@
         "ref_NF4_DE_XETR: eingefroren laut Tagesbars nein, laut Screener 2026-12-02",
         "ref_RHK_DE_XETR: eingefroren laut Tagesbars nein, laut Screener 2026-12-15"
       ],
-      "note": "768 veraltete Titel (davon 42 mit eingefrorenem Kurs), 61 bzw. 199 gepruefte Spalten."
+      "note": "563 veraltete Titel (davon 45 mit eingefrorenem Kurs), 61 bzw. 199 gepruefte Spalten."
     },
     {
       "id": "DQ-TW-7",
       "title": "Technical-Artefakte erfuellen den Datenvertrag",
       "severity": "WARN",
       "status": "PASS",
-      "checked": 5990,
+      "checked": 5991,
       "failed": 0,
       "samples": [],
       "note": "technical-screener-contract-1.3.0"
@@ -2668,7 +3396,7 @@
       "title": "Technical: kein vollstaendiger Vorlagen-Treffer beruht auf einem Lunten-Tief",
       "severity": "WARN",
       "status": "PASS",
-      "checked": 456,
+      "checked": 485,
       "failed": 0,
       "samples": [],
       "note": "7 aktuelle Titel mit Lunten-Tief (GCTK, IGC, IZM, JL, MBRX, MWYN, STFS)."
@@ -2747,10 +3475,36 @@
       "id": "DQ-SF8-8",
       "title": "SF8-Schluss = veroeffentlichter Schluss (eine Preiswahrheit)",
       "severity": "ERROR",
-      "status": "PASS",
+      "status": "FAIL",
       "checked": 1544,
-      "failed": 0,
-      "samples": [],
+      "failed": 1537,
+      "samples": [
+        "C01 XIFR 2026-12-24: kein zeitgleicher veroeffentlichter Schluss (Reihe 2026-12-25)",
+        "C01 MAAS 2026-12-24: kein zeitgleicher veroeffentlichter Schluss (Reihe 2026-12-25)",
+        "C01 KODK 2026-12-24: kein zeitgleicher veroeffentlichter Schluss (Reihe 2026-12-25)",
+        "C01 HSAI 2026-12-24: kein zeitgleicher veroeffentlichter Schluss (Reihe 2026-12-25)",
+        "C01 BNED 2026-12-24: kein zeitgleicher veroeffentlichter Schluss (Reihe 2026-12-25)",
+        "C01 GNRC 2026-12-24: kein zeitgleicher veroeffentlichter Schluss (Reihe 2026-12-25)",
+        "C01 RPD 2026-12-24: kein zeitgleicher veroeffentlichter Schluss (Reihe 2026-12-25)",
+        "C01 CRCT 2026-12-24: kein zeitgleicher veroeffentlichter Schluss (Reihe 2026-12-25)",
+        "C01 MIAX 2026-12-24: kein zeitgleicher veroeffentlichter Schluss (Reihe 2026-12-25)",
+        "C01 SND 2026-12-24: kein zeitgleicher veroeffentlichter Schluss (Reihe 2026-12-25)",
+        "C01 CGNT 2026-12-24: kein zeitgleicher veroeffentlichter Schluss (Reihe 2026-12-25)",
+        "C01 QFIN 2026-12-24: kein zeitgleicher veroeffentlichter Schluss (Reihe 2026-12-25)",
+        "C01 CVLT 2026-12-24: kein zeitgleicher veroeffentlichter Schluss (Reihe 2026-12-25)",
+        "C01 PLAY 2026-12-24: kein zeitgleicher veroeffentlichter Schluss (Reihe 2026-12-25)",
+        "C01 IVR 2026-12-24: kein zeitgleicher veroeffentlichter Schluss (Reihe 2026-12-25)",
+        "C01 PAG 2026-12-24: kein zeitgleicher veroeffentlichter Schluss (Reihe 2026-12-25)",
+        "C01 RELY 2026-12-24: kein zeitgleicher veroeffentlichter Schluss (Reihe 2026-12-25)",
+        "C01 ANF 2026-12-24: kein zeitgleicher veroeffentlichter Schluss (Reihe 2026-12-25)",
+        "C01 IRT 2026-12-24: kein zeitgleicher veroeffentlichter Schluss (Reihe 2026-12-25)",
+        "C01 ATHM 2026-12-24: kein zeitgleicher veroeffentlichter Schluss (Reihe 2026-12-25)",
+        "C01 SMC 2026-12-24: kein zeitgleicher veroeffentlichter Schluss (Reihe 2026-12-25)",
+        "C01 ATEN 2026-12-24: kein zeitgleicher veroeffentlichter Schluss (Reihe 2026-12-25)",
+        "C01 ZIM 2026-12-24: kein zeitgleicher veroeffentlichter Schluss (Reihe 2026-12-25)",
+        "C01 LFCR 2026-12-24: kein zeitgleicher veroeffentlichter Schluss (Reihe 2026-12-25)",
+        "C01 DOCS 2026-12-24: kein zeitgleicher veroeffentlichter Schluss (Reihe 2026-12-25)"
+      ],
       "note": null
     },
     {
@@ -2758,7 +3512,7 @@
       "title": "SEC-Geschaeftsjahreslabel liegen hoechstens ein Jahr neben dem Periodenende",
       "severity": "WARN",
       "status": "FAIL",
-      "checked": 1736484,
+      "checked": 1737194,
       "failed": 4,
       "samples": [
         "SFD CIK0000091388: FY-Label 2023 fuer Periodenende 2016-04-03 (total_debt)",
@@ -2773,7 +3527,7 @@
       "title": "SEC-Werte enden nicht nach ihrer Einreichung (keine Zukunftsperiode)",
       "severity": "WARN",
       "status": "PASS",
-      "checked": 1788181,
+      "checked": 1788891,
       "failed": 0,
       "samples": [],
       "note": "Die Normalisierung quarantaeniert solche Fakten (FUTURE_PERIOD_END, DQ-SEC-3)."
@@ -2892,7 +3646,7 @@
       "severity": "WARN",
       "status": "FAIL",
       "checked": 5266,
-      "failed": 1406,
+      "failed": 1404,
       "findings": [
         {
           "ticker": "AACG",
@@ -6508,10 +7262,6 @@
         },
         {
           "ticker": "PAVS",
-          "text": "2025-12-01: -92.6 %; Verdacht Datenfehler"
-        },
-        {
-          "ticker": "PAVS",
           "text": "2026-03-11: 65.2 %; Verdacht Datenfehler"
         },
         {
@@ -6809,10 +7559,6 @@
         {
           "ticker": "QTEX",
           "text": "2026-06-15: 70.5 %; Verdacht Datenfehler"
-        },
-        {
-          "ticker": "QTTB",
-          "text": "2025-12-01: 74.4 %; Verdacht Datenfehler"
         },
         {
           "ticker": "QTTB",
@@ -8547,7 +9293,7 @@
         "AEI: 2026-11-30: 78.1 %; Verdacht Datenfehler"
       ],
       "note": null,
-      "delta": 8
+      "delta": -2
     },
     {
       "id": "DQ-E8-2",
@@ -8710,7 +9456,7 @@
         "STM: Kein Logo hinterlegt"
       ],
       "note": "Börsenwert fehlt bei 1412 Aktien; diese sind nicht prüfbar.",
-      "delta": 1
+      "delta": 0
     },
     {
       "id": "DQ-E8-3",
@@ -10167,13 +10913,540 @@
       "id": "DQ-E8-5",
       "title": "Musterdepot-Position ohne aktuellen Kurs",
       "severity": "WARN",
-      "status": "PASS",
+      "status": "FAIL",
       "checked": 125,
-      "failed": 0,
-      "findings": [],
-      "samples": [],
+      "failed": 125,
+      "findings": [
+        {
+          "ticker": "PEN",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (quality-compounder)"
+        },
+        {
+          "ticker": "MNST",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (quality-compounder)"
+        },
+        {
+          "ticker": "WTM",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (quality-compounder)"
+        },
+        {
+          "ticker": "O",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (quality-compounder)"
+        },
+        {
+          "ticker": "LTC",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (quality-compounder)"
+        },
+        {
+          "ticker": "DTM",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (quality-compounder)"
+        },
+        {
+          "ticker": "MSFT",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (quality-compounder)"
+        },
+        {
+          "ticker": "INVA",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (quality-compounder)"
+        },
+        {
+          "ticker": "IRMD",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (quality-compounder)"
+        },
+        {
+          "ticker": "CNX",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (quality-compounder)"
+        },
+        {
+          "ticker": "ATAT",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (quality-compounder)"
+        },
+        {
+          "ticker": "EGP",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (quality-compounder)"
+        },
+        {
+          "ticker": "TCOM",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (quality-compounder)"
+        },
+        {
+          "ticker": "INCY",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (quality-compounder)"
+        },
+        {
+          "ticker": "UTHR",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (quality-compounder)"
+        },
+        {
+          "ticker": "EQT",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (quality-compounder)"
+        },
+        {
+          "ticker": "LGND",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (quality-compounder)"
+        },
+        {
+          "ticker": "GPOR",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (quality-compounder)"
+        },
+        {
+          "ticker": "KRYS",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (quality-compounder)"
+        },
+        {
+          "ticker": "VTMX",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (quality-compounder)"
+        },
+        {
+          "ticker": "USLM",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (quality-compounder)"
+        },
+        {
+          "ticker": "FNV",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (quality-compounder)"
+        },
+        {
+          "ticker": "TRNO",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (quality-compounder)"
+        },
+        {
+          "ticker": "ADI",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (quality-compounder)"
+        },
+        {
+          "ticker": "NVDA",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (quality-compounder)"
+        },
+        {
+          "ticker": "AWR",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (momentum-leader)"
+        },
+        {
+          "ticker": "NJR",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (momentum-leader)"
+        },
+        {
+          "ticker": "RSVR",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (momentum-leader)"
+        },
+        {
+          "ticker": "MCK",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (momentum-leader)"
+        },
+        {
+          "ticker": "RNR",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (momentum-leader)"
+        },
+        {
+          "ticker": "CURB",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (momentum-leader)"
+        },
+        {
+          "ticker": "CAH",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (momentum-leader)"
+        },
+        {
+          "ticker": "LYV",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (momentum-leader)"
+        },
+        {
+          "ticker": "HLT",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (momentum-leader)"
+        },
+        {
+          "ticker": "NPK",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (momentum-leader)"
+        },
+        {
+          "ticker": "GABC",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (momentum-leader)"
+        },
+        {
+          "ticker": "CON",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (momentum-leader)"
+        },
+        {
+          "ticker": "ACNB",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (momentum-leader)"
+        },
+        {
+          "ticker": "BWFG",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (momentum-leader)"
+        },
+        {
+          "ticker": "HG",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (momentum-leader)"
+        },
+        {
+          "ticker": "LGND",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (momentum-leader)"
+        },
+        {
+          "ticker": "LLY",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (momentum-leader)"
+        },
+        {
+          "ticker": "KSPI",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (momentum-leader)"
+        },
+        {
+          "ticker": "LTH",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (momentum-leader)"
+        },
+        {
+          "ticker": "PRSU",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (momentum-leader)"
+        },
+        {
+          "ticker": "TGTX",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (momentum-leader)"
+        },
+        {
+          "ticker": "FIVE",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (momentum-leader)"
+        },
+        {
+          "ticker": "BTSG",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (momentum-leader)"
+        },
+        {
+          "ticker": "SN",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (momentum-leader)"
+        },
+        {
+          "ticker": "PACS",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (momentum-leader)"
+        },
+        {
+          "ticker": "CNX",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (garp)"
+        },
+        {
+          "ticker": "INVA",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (garp)"
+        },
+        {
+          "ticker": "WTM",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (garp)"
+        },
+        {
+          "ticker": "TCOM",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (garp)"
+        },
+        {
+          "ticker": "EQT",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (garp)"
+        },
+        {
+          "ticker": "GPOR",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (garp)"
+        },
+        {
+          "ticker": "DJCO",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (garp)"
+        },
+        {
+          "ticker": "NMIH",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (garp)"
+        },
+        {
+          "ticker": "TRNO",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (garp)"
+        },
+        {
+          "ticker": "GMED",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (garp)"
+        },
+        {
+          "ticker": "FSLR",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (garp)"
+        },
+        {
+          "ticker": "HRMY",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (garp)"
+        },
+        {
+          "ticker": "HCI",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (garp)"
+        },
+        {
+          "ticker": "NRIM",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (garp)"
+        },
+        {
+          "ticker": "OPRA",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (garp)"
+        },
+        {
+          "ticker": "INSP",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (garp)"
+        },
+        {
+          "ticker": "CRMD",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (garp)"
+        },
+        {
+          "ticker": "NRDS",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (garp)"
+        },
+        {
+          "ticker": "KGC",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (garp)"
+        },
+        {
+          "ticker": "DRD",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (garp)"
+        },
+        {
+          "ticker": "MU",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (garp)"
+        },
+        {
+          "ticker": "XYF",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (garp)"
+        },
+        {
+          "ticker": "PAAS",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (garp)"
+        },
+        {
+          "ticker": "HMY",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (garp)"
+        },
+        {
+          "ticker": "IAG",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (garp)"
+        },
+        {
+          "ticker": "MNST",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (defensive-quality)"
+        },
+        {
+          "ticker": "CP",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (defensive-quality)"
+        },
+        {
+          "ticker": "JNJ",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (defensive-quality)"
+        },
+        {
+          "ticker": "LTC",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (defensive-quality)"
+        },
+        {
+          "ticker": "GILD",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (defensive-quality)"
+        },
+        {
+          "ticker": "IVT",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (defensive-quality)"
+        },
+        {
+          "ticker": "EOG",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (defensive-quality)"
+        },
+        {
+          "ticker": "VTMX",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (defensive-quality)"
+        },
+        {
+          "ticker": "IEX",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (defensive-quality)"
+        },
+        {
+          "ticker": "COP",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (defensive-quality)"
+        },
+        {
+          "ticker": "VRTX",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (defensive-quality)"
+        },
+        {
+          "ticker": "LEGH",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (defensive-quality)"
+        },
+        {
+          "ticker": "LGND",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (defensive-quality)"
+        },
+        {
+          "ticker": "KIM",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (defensive-quality)"
+        },
+        {
+          "ticker": "NDSN",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (defensive-quality)"
+        },
+        {
+          "ticker": "CUBE",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (defensive-quality)"
+        },
+        {
+          "ticker": "LNTH",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (defensive-quality)"
+        },
+        {
+          "ticker": "GRMN",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (defensive-quality)"
+        },
+        {
+          "ticker": "VCTR",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (defensive-quality)"
+        },
+        {
+          "ticker": "PR",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (defensive-quality)"
+        },
+        {
+          "ticker": "INSW",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (defensive-quality)"
+        },
+        {
+          "ticker": "NMM",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (defensive-quality)"
+        },
+        {
+          "ticker": "EXEL",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (defensive-quality)"
+        },
+        {
+          "ticker": "OSPN",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (defensive-quality)"
+        },
+        {
+          "ticker": "LPG",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (defensive-quality)"
+        },
+        {
+          "ticker": "LTC",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (value-momentum)"
+        },
+        {
+          "ticker": "IX",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (value-momentum)"
+        },
+        {
+          "ticker": "WEYS",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (value-momentum)"
+        },
+        {
+          "ticker": "LEGH",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (value-momentum)"
+        },
+        {
+          "ticker": "EOG",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (value-momentum)"
+        },
+        {
+          "ticker": "NTCT",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (value-momentum)"
+        },
+        {
+          "ticker": "SIRI",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (value-momentum)"
+        },
+        {
+          "ticker": "COP",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (value-momentum)"
+        },
+        {
+          "ticker": "OXY",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (value-momentum)"
+        },
+        {
+          "ticker": "NEXN",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (value-momentum)"
+        },
+        {
+          "ticker": "DJCO",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (value-momentum)"
+        },
+        {
+          "ticker": "TK",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (value-momentum)"
+        },
+        {
+          "ticker": "NMM",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (value-momentum)"
+        },
+        {
+          "ticker": "PR",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (value-momentum)"
+        },
+        {
+          "ticker": "OSPN",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (value-momentum)"
+        },
+        {
+          "ticker": "OVV",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (value-momentum)"
+        },
+        {
+          "ticker": "INSW",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (value-momentum)"
+        },
+        {
+          "ticker": "REPX",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (value-momentum)"
+        },
+        {
+          "ticker": "ATLC",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (value-momentum)"
+        },
+        {
+          "ticker": "ZD",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (value-momentum)"
+        },
+        {
+          "ticker": "TRMD",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (value-momentum)"
+        },
+        {
+          "ticker": "SSRM",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (value-momentum)"
+        },
+        {
+          "ticker": "PBYI",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (value-momentum)"
+        },
+        {
+          "ticker": "LPG",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (value-momentum)"
+        },
+        {
+          "ticker": "MU",
+          "text": "Kein aktueller veröffentlichter Schluss für 2026-12-24 (value-momentum)"
+        }
+      ],
+      "samples": [
+        "PEN: Kein aktueller veröffentlichter Schluss für 2026-12-24 (quality-compounder)",
+        "MNST: Kein aktueller veröffentlichter Schluss für 2026-12-24 (quality-compounder)",
+        "WTM: Kein aktueller veröffentlichter Schluss für 2026-12-24 (quality-compounder)",
+        "O: Kein aktueller veröffentlichter Schluss für 2026-12-24 (quality-compounder)",
+        "LTC: Kein aktueller veröffentlichter Schluss für 2026-12-24 (quality-compounder)",
+        "DTM: Kein aktueller veröffentlichter Schluss für 2026-12-24 (quality-compounder)",
+        "MSFT: Kein aktueller veröffentlichter Schluss für 2026-12-24 (quality-compounder)",
+        "INVA: Kein aktueller veröffentlichter Schluss für 2026-12-24 (quality-compounder)",
+        "IRMD: Kein aktueller veröffentlichter Schluss für 2026-12-24 (quality-compounder)",
+        "CNX: Kein aktueller veröffentlichter Schluss für 2026-12-24 (quality-compounder)",
+        "ATAT: Kein aktueller veröffentlichter Schluss für 2026-12-24 (quality-compounder)",
+        "EGP: Kein aktueller veröffentlichter Schluss für 2026-12-24 (quality-compounder)",
+        "TCOM: Kein aktueller veröffentlichter Schluss für 2026-12-24 (quality-compounder)",
+        "INCY: Kein aktueller veröffentlichter Schluss für 2026-12-24 (quality-compounder)",
+        "UTHR: Kein aktueller veröffentlichter Schluss für 2026-12-24 (quality-compounder)",
+        "EQT: Kein aktueller veröffentlichter Schluss für 2026-12-24 (quality-compounder)",
+        "LGND: Kein aktueller veröffentlichter Schluss für 2026-12-24 (quality-compounder)",
+        "GPOR: Kein aktueller veröffentlichter Schluss für 2026-12-24 (quality-compounder)",
+        "KRYS: Kein aktueller veröffentlichter Schluss für 2026-12-24 (quality-compounder)",
+        "VTMX: Kein aktueller veröffentlichter Schluss für 2026-12-24 (quality-compounder)",
+        "USLM: Kein aktueller veröffentlichter Schluss für 2026-12-24 (quality-compounder)",
+        "FNV: Kein aktueller veröffentlichter Schluss für 2026-12-24 (quality-compounder)",
+        "TRNO: Kein aktueller veröffentlichter Schluss für 2026-12-24 (quality-compounder)",
+        "ADI: Kein aktueller veröffentlichter Schluss für 2026-12-24 (quality-compounder)",
+        "NVDA: Kein aktueller veröffentlichter Schluss für 2026-12-24 (quality-compounder)"
+      ],
       "note": null,
-      "delta": 0
+      "delta": 125
     },
     {
       "id": "DQ-E8-6",
@@ -10225,11 +11498,11 @@
       "title": "Setup-Beobachtungen: Drift-Feld der Zusammenfassung",
       "severity": "WARN",
       "status": "PASS",
-      "checked": 0,
+      "checked": 1,
       "failed": 0,
       "findings": [],
       "samples": [],
-      "note": "Keine prüfbaren Quelldaten vorhanden."
+      "note": null
     },
     {
       "id": "DQ-PQ-5",
@@ -10323,12 +11596,16 @@
       "id": "DQ-PQ-12",
       "title": "Handelskalender: Referenzreihen ohne Bar an Feiertagen, mit Bar an jedem Handelstag",
       "severity": "WARN",
-      "status": "PASS",
-      "checked": 1299,
-      "failed": 0,
-      "findings": [],
-      "samples": [],
-      "note": "Zeitraum 2015-01-02 bis 2026-12-24, 49 Feiertage, 1250 Handelstage."
+      "status": "FAIL",
+      "checked": 1300,
+      "failed": 1,
+      "findings": [
+        "2026-12-25 ist als Feiertag eingetragen, aber AAPL,JPM,MSFT,NVDA,XOM haben eine Bar"
+      ],
+      "samples": [
+        "2026-12-25 ist als Feiertag eingetragen, aber AAPL,JPM,MSFT,NVDA,XOM haben eine Bar"
+      ],
+      "note": "Zeitraum 2015-01-02 bis 2026-12-25, 50 Feiertage, 1250 Handelstage."
     },
     {
       "id": "DQ-PQ-13",
@@ -10350,10 +11627,10 @@
       "failed": 0,
       "findings": [],
       "samples": [],
-      "note": "Titel 5667, Faktoren 21805, Boersenwerte 3864, Mehrfachnotierungen 108, Snapshots 62."
+      "note": "Titel 5667, Faktoren 21808, Boersenwerte 3864, Mehrfachnotierungen 108, Snapshots 62."
     }
   ],
-  "checkedAt": "2026-12-25T07:14:36.200Z",
+  "checkedAt": "2026-12-26T07:17:22.769Z",
   "expectedSession": "2026-12-24",
   "missingEquityArtifacts": [
     "/quant/data/market/discover-series-long/ref_AADX.json",
@@ -10494,17 +11771,17 @@
     "/quant/data/market/discover-series/ref_ANT.json"
   ],
   "trendBasis": {
-    "checkedAt": "2026-12-24T07:15:47.594Z",
+    "checkedAt": "2026-12-25T07:14:36.200Z",
     "rules": [
       {
         "id": "DQ-E8-1",
         "checked": 5266,
-        "failed": 1398
+        "failed": 1406
       },
       {
         "id": "DQ-E8-2",
-        "checked": 650,
-        "failed": 30
+        "checked": 651,
+        "failed": 31
       },
       {
         "id": "DQ-E8-3",
@@ -10523,7 +11800,7 @@
       },
       {
         "id": "DQ-E8-6",
-        "checked": 19,
+        "checked": 21,
         "failed": 0
       }
     ]
