@@ -178,6 +178,35 @@ test("HS21 anhaengen holt nicht alles neu und ersetzt den ueberlappenden Tag", a
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
+test("HS23 handelsfreie Tage verlassen die Ablage: eine liegende Feiertagskerze wird gestrichen und geschrieben (26.12.2026)", async () => {
+  /* Tiingo lieferte am 25.12.2026 eine Kerze mit dem Vortagsschluss. Der MarketStore strich sie aus der
+     Arbeitsablage; appendSeries sah danach nichts Neues und liess die Reihe mit dem Feiertag in der Ablage. */
+  const { dir, store } = tmpStore();
+  const raw = Store.createHistoryStore({ driver: store.driver, calendar: false });
+  try {
+    const bars = synthBars(5, "2026-12-21").map((b) => b.date); /* Mo 21. bis Fr 25.12.2026 */
+    assert.deepEqual(bars, ["2026-12-21", "2026-12-22", "2026-12-23", "2026-12-24", "2026-12-25"]);
+    const withHoliday = synthBars(5, "2026-12-21");
+    await raw.putSeries({ ticker: "HOL", bars: withHoliday });
+    assert.equal((await store.getSeries("HOL")).bars.at(-1).date, "2026-12-25", "Ausgangslage: Feiertag liegt in der Ablage");
+
+    /* Der Nachlauf bringt nur die bereinigten Tage (Arbeitsablage ohne 25.12.): trotzdem wird geschrieben. */
+    const meta = await store.appendSeries("HOL", withHoliday.slice(0, 4), { adjustmentStatus: "adjusted" });
+    assert.notEqual(meta.skipped, true, "eine gestrichene Kerze ist eine Aenderung");
+    assert.deepEqual(meta.droppedClosed, ["2026-12-25"]);
+    assert.deepEqual((await store.getSeries("HOL")).bars.map((b) => b.date), bars.slice(0, 4));
+
+    /* Ein zweiter Lauf hat nichts mehr zu tun. */
+    assert.equal((await store.appendSeries("HOL", withHoliday.slice(0, 4), {})).skipped, true);
+
+    /* putSeries legt keine Feiertagskerze ab, auch nicht neu angeliefert. */
+    await store.putSeries({ ticker: "NEU", bars: withHoliday });
+    assert.equal((await store.getSeries("NEU")).bars.length, 4);
+    /* Ein echter Handelstag bleibt: dieselben Daten ohne Feiertag kommen unveraendert an. */
+    assert.deepEqual((await store.getSeries("NEU")).bars.map((b) => b.date), bars.slice(0, 4));
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
 test("HS22 der Index sagt, was da ist - und LIST stellt ihn wieder her", async () => {
   const { dir, store } = tmpStore();
   try {

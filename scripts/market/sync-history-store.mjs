@@ -310,12 +310,17 @@ async function main() {
     });
 
     const symbols = {};
+    let closedTitles = 0; const closedDates = {};
     for (const r of results) {
       if (!r) continue;
       if (r.error) { tally.failed++; failures.push(r.error); }
       else if (r.skipped) tally.skipped++;
       else {
         tally.ok++; tally.bars += r.bars; tally.bytes += r.bytes || 0;
+        if (r.meta && r.meta.droppedClosed && r.meta.droppedClosed.length) {
+          closedTitles++;
+          for (const d of r.meta.droppedClosed) closedDates[d] = (closedDates[d] || 0) + 1;
+        }
         /* Unveraendert heisst geschrieben-haette-nichts-gebracht. Es
            zaehlt getrennt, damit ein Lauf, der nichts zu tun hatte,
            nicht wie ein Lauf aussieht, der nichts getan hat. */
@@ -331,6 +336,11 @@ async function main() {
         }
       }
     }
+    /* Gegenprobe zur Regel im Speicher (history-store.js): welche Kerzen an handelsfreien Tagen die Ablage verlor. */
+    console.log(closedTitles
+      ? `  Handelsfreie Tage aus der Ablage gestrichen: ${closedTitles} Titel - ` +
+        Object.entries(closedDates).sort().map(([d, n]) => `${d} (${n})`).join(", ")
+      : "  Handelsfreie Tage: keine Kerze in der Ablage");
     if (!DRY_RUN) {
       const idx = await store.readIndex();
       const merged = Object.assign({}, idx.symbols || {}, symbols);
