@@ -55,3 +55,21 @@ test('handelsfreie Tage: Bars am 25.12.2026, 01.01.2027 und am Wochenende fallen
  // Japan: eigener Kalender, 25.12. ist dort ein Handelstag
  assert.equal(Gate.isClosedDay('2026-12-25',calendar,'XTKS'),calendar.exchanges.XTKS.holidays.includes('2026-12-25'));
 });
+test('Preiswahrheit: der Store nimmt keine Bar an handelsfreien Tagen und entfernt vorhandene (ADR-002, 25.12.2026)',async()=>{
+ const {mkdtempSync,rmSync,writeFileSync,mkdirSync}=await import('node:fs'),{tmpdir}=await import('node:os'),{join}=await import('node:path');
+ const Store=require('../engines/market-store.js'),dir=mkdtempSync(join(tmpdir(),'store-fei-'));
+ const bar=(date,close)=>({date,open:close,high:close,low:close,close,volume:1});
+ try{
+  // Altbestand mit Feiertags-Bar, ohne die Regel geschrieben
+  mkdirSync(join(dir,'w/tiingo/daily'),{recursive:true});
+  writeFileSync(join(dir,'w/tiingo/daily/ref_X.json'),JSON.stringify({securityId:'ref_X',provider:'tiingo',bars:[bar('2026-12-23',1),bar('2026-12-24',2),bar('2026-12-25',2)]}));
+  const store=Store.createMarketStore({root:new URL('../../',import.meta.url).pathname,providerId:'tiingo',workingDir:join(dir,'w'),publishedDir:join(dir,'p')});
+  assert.equal(store.lastStoredDate('ref_X'),'2026-12-25');
+  assert.deepEqual(store.pruneClosedDays('ref_X').droppedClosed,['2026-12-25']);
+  assert.equal(store.lastStoredDate('ref_X'),'2026-12-24');
+  assert.deepEqual(store.pruneClosedDays('ref_X').droppedClosed,[]);
+  const m=store.mergeBars('ref_X',[bar('2026-12-25',2),bar('2026-12-28',3),bar('2027-01-01',3),bar('2027-01-04',4)]);
+  assert.deepEqual(m.droppedClosed,['2026-12-25','2027-01-01']);
+  assert.deepEqual(store.readBars('ref_X').bars.map(b=>b.date),['2026-12-23','2026-12-24','2026-12-28','2027-01-04']);
+ }finally{rmSync(dir,{recursive:true,force:true});}
+});

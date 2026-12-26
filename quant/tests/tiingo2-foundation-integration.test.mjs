@@ -34,7 +34,8 @@ test('same listing manifest invalidates prior derived weekly cache while retaini
 });
 test('native Tiingo repair preserves large ex-close dividend raw bars through every contract boundary',async t=>{
  const {createServer}=await import('node:http'),{execFile}=await import('node:child_process'),root=fileURLToPath(new URL('../../',import.meta.url)),days=[];
- for(let d=new Date('2024-01-02T00:00:00Z');days.length<600;d.setUTCDate(d.getUTCDate()+1))if(d.getUTCDay()%6)days.push(d.toISOString().slice(0,10));
+ const HOL=new Set(JSON.parse(readFileSync(new URL('../config/market-calendar.json',import.meta.url),'utf8')).exchanges.XNYS.holidays);
+ for(let d=new Date('2024-01-02T00:00:00Z');days.length<600;d.setUTCDate(d.getUTCDate()+1))if(d.getUTCDay()%6&&!HOL.has(d.toISOString().slice(0,10)))days.push(d.toISOString().slice(0,10));
  const raw=days.map((date,i)=>({securityId:'ref_AAPL',date,open:i<300?100:50,high:i<300?100:50,low:i<300?100:50,close:i<300?100:50,volume:1000+i,adjustedClose:i<300?100:50,dividend:i===300?50:0,splitFactor:1}));
  const rows=raw.map(b=>({date:b.date+'T00:00:00.000Z',open:b.open,high:b.high,low:b.low,close:b.close,volume:b.volume,adjOpen:50,adjHigh:50,adjLow:50,adjClose:50,adjVolume:b.volume,divCash:b.dividend,splitFactor:1}));let hits=0;
  const server=createServer((req,res)=>{if(!/^\/tiingo\/daily\/AAPL\/prices\?/.test(req.url)){res.writeHead(404).end('{}');return;}hits++;res.writeHead(200,{'Content-Type':'application/json',Connection:'close'}).end(JSON.stringify(rows));});await new Promise(r=>server.listen(0,'127.0.0.1',r));t.after(()=>{server.closeAllConnections();server.close();});
