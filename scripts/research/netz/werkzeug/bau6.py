@@ -173,6 +173,9 @@ for x in D:
   for i in(0,2):x[i]=zu.get(x[i],x[i])
 # Aktiengattungen und zweite Schreibweisen derselben Firma; danach gleiche Verbindung nur einmal
 GL={'MKC-V':'MKC','BF-A':'BF-B','CCZ':'CMCSA','x:ASML':'ASML','x:Sysco':'SYY',"x:McDonald's":'MCD','x:Booking Holdings':'BKNG','x:Arm Holdings':'ARM','x:Paramount Skydance':'SKYD',"x:Victoria's Secret":'VSXY','x:U-Haul':'UHAL-B',"x:Domino's Pizza Group":'DPZ','x:EchoStar':'ECHO',"x:Southern Glazer's Wine & Spirits":"x:Southern Glazer's"}
+# Bristol Myers: Tabellenkopf nachgelesen („as a percentage of U.S. gross revenues“)
+for x in D:
+  if x[0]=='BMY' and x[2] in('MCK','CAH','COR') and x[3]:x[4]='US-Umsatz';x[6]='An den Großhändler '+{'MCK':'McKesson','CAH':'Cardinal Health','COR':'Cencora'}[x[2]]+' gingen %d Prozent des US-Bruttoumsatzes von Bristol Myers Squibb.'%x[3]
 GN=set(GL)|set(GL.values());gs=set();D2=[]
 for x in D:
   for i in(0,2):x[i]=GL.get(x[i],x[i])

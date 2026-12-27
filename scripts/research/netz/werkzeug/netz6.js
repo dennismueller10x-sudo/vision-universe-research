@@ -5,7 +5,7 @@ let k='NVDA',weg=[];
 /* geld=1: die andere Firma verdient an k; geld=0: k verdient an der anderen Firma */
 function von(x){const m=new Map();N.e.forEach((e,i)=>{let a,g;if(e[0]===x){a=e[2];g=e[1]>1?(e[1]===3?4:2):e[1]===1}else if(e[2]===x){a=e[0];g=e[1]>1?(e[1]===3?4:3):e[1]===0}else return;const q=a+g,z={i,a,g,p:e[3],e};if(!m.has(q)||(z.p||0)>(m.get(q).p||0))m.set(q,z)});return [...m.values()].sort((a,b)=>(b.p||0)-(a.p||0)||(!!b.e[10]-!!a.e[10])||(a.e[10]?a.i-b.i:0)||N.n[a.a].localeCompare(N.n[b.a]))}
 const mi=k=>N.n[k].length<10?N.n[k]:N.k[k]||kz(k);
-function basis(e){return e[4]==='Miete'?'der Miete':e[4]==='Forderungen'?'der Forderungen':e[4]==='Umsatz'?'vom Umsatz':''}
+function basis(e){return e[4]==='Miete'?'der Miete':e[4]==='Forderungen'?'der Forderungen':e[4]==='Umsatz'?'vom Umsatz':e[4]==='US-Umsatz'?'vom US-Umsatz':''}
 function satz(L){if(L.length>16)return `<mark>${new Set(L.map(z=>z.a)).size}</mark> Firmen im Netz von ${N.n[k]}`;const o=L.find(z=>z.p&&z.e[0]!==k&&z.e[4]==='Umsatz'),s=L.find(z=>z.p&&z.e[0]===k&&z.e[4]==='Umsatz');
  if(o&&(!s||o.p>=s.p))return `${N.n[o.a]} macht <mark>${za(o.p)} %</mark> des Umsatzes mit ${N.n[k]}.`;
  if(s)return `${N.n[k]} macht <mark>${za(s.p)} %</mark> des Umsatzes mit ${N.n[s.a]}.`;return `${N.n[k]} hat <mark>${L.length}</mark> belegte Geschäftsbeziehung${L.length===1?'':'en'}.`}
