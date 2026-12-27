@@ -37,9 +37,9 @@ Bezahlt wird die **Veränderung**, nicht das bekannte Wachstum. `these.mjs --fol
 
 **Ergebnis Folgetest D (Lauf 52171346019, 27.12.2026): nicht bestanden.** Wer neu ins oberste Fünftel des Umsatzwachstums kommt, ist erkennbar (38 % Treffer statt 7 % Zufall). Die 25 besten Titel lagen nach Kosten 7,0 Punkte in 12 Monaten vorn (t 1,1; bis 2017 +1,0, ab 2018 +10,9), p einzeln 0,06, mit 18 Versuchen nicht belastbar. Alle anderen Varianten liegen darunter oder waren bis 2017 hinten.
 
-## Ergebnis Kombinationssuche (Lauf 52167474932, 27.12.2026; alle drei echten Runden, 26 von 27 Zufallsläufen)
+## Ergebnis Kombinationssuche (Lauf 52167474932, 27.12.2026; vollständig)
 
-3,3 Milliarden Kombinationen auf echten Daten, 31 Milliarden mit den Zufallsläufen.
+3,3 Milliarden Kombinationen auf echten Daten, 33,4 Milliarden mit den neun Zufallsläufen.
 
 | Ziel | Vorsprung nach Kosten | t | Prüfjahre vorn | Holm-p | bestanden |
 |---|---|---|---|---|---|
