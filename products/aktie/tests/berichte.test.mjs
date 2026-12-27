@@ -39,6 +39,7 @@ test("Datei je Firma: Reihenfolge nach Gewicht, Balken nur in den ersten drei Pu
 test("Balken direkt an der Aussage (übrige Firmen) gelten nach derselben Regel", () => {
   const f = (b) => firma({ id: "TST", kurz: "k", aussagen: [A({ balken: b })] }, Q, {}, {}).punkte[0].balken;
   assert.deepEqual(f({ was: "Umsatz", alt: ["2025", "12,5 Mrd. $"], neu: ["2026", "24,1 Mrd. $"] }), paar("12,5 Mrd. $", "24,1 Mrd. $"));
+  assert.deepEqual(f({ was: "Umsatz in Mrd. Dollar", alt: ["2025", 12.5], neu: ["2026", 24.1] }), paar("12,5 Mrd. $", "24,1 Mrd. $"), "reine Zahlen werden ausgeschrieben");
   assert.equal(f({ was: "Umsatz", alt: ["2025", "9 Mrd. $"], neu: ["2026", "24,1 Mrd. $"] }), undefined);
 });
 test("Zweite Aktiengattung: gleiche Firma, gleiche Karten; eigene Karte und fremde Firmen bleiben unberührt", () => {

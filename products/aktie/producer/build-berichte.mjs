@@ -13,6 +13,12 @@ const MONAT = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "Au
 const einheit = (s) => s.replace(/\d[\d.]*(?:,\d+)?/, "").trim();
 const zahl = (s) => /\d[\d.]*(?:,\d+)?/.exec(s)?.[0];
 
+/** „Kasse in Mio. Dollar“ mit reinen Zahlen → „Kasse“ mit „20,1 Mio. $“. */
+export function ausgeschrieben(b) {
+  const m = /^(.+) in (Mio\.|Mrd\.) Dollar$/.exec(b.was || "");
+  if (!m || !b.werte.every((w) => Array.isArray(w) && typeof w[1] === "number")) return b;
+  return { was: m[1], werte: b.werte.map((w) => [w[0], w[1].toLocaleString("de-DE", { maximumFractionDigits: 1 }) + " " + m[2] + " $"]) };
+}
 /** Grund, warum ein Balkenpaar nicht erscheinen darf; null = in Ordnung. */
 export function balkenFehler(b, a) {
   if (!b || typeof b.was !== "string" || !b.was || b.was.length > 40) return "Bezeichnung";
@@ -52,7 +58,7 @@ export function firma(f, quelle, fassung, balken, melden = () => {}) {
       if (!q) throw new Error(`${f.id}#${i}: Bericht ${b.accn} unbekannt`);
       berichte[b.accn] = { form: /^(10-Q|20-F|40-F)/.exec(q.form)?.[1] || "10-K", eingereicht: q.eingereicht, periode: q.periode, url: q.url };
     }
-    const p = { bereich: a.bereich, titel: fest?.titel?.[i] || a.titel, text: fest?.text?.[i] || a.text, zitate: a.belege.map((b) => [b.accn, b.zitat.trim()]) }, b = platz < 3 ? balken[f.id + "#" + i] || (a.balken && { was: a.balken.was, werte: a.balken.werte || [a.balken.alt, a.balken.neu] }) : null;
+    const p = { bereich: a.bereich, titel: fest?.titel?.[i] || a.titel, text: fest?.text?.[i] || a.text, zitate: a.belege.map((b) => [b.accn, b.zitat.trim()]) }, b = platz < 3 ? balken[f.id + "#" + i] || (a.balken && ausgeschrieben({ was: a.balken.was, werte: a.balken.werte || [a.balken.alt, a.balken.neu] })) : null;
     if (b) { const grund = balkenFehler(b, a); if (grund) melden(f.id + "#" + i, grund); else p.balken = { was: b.was, werte: b.werte }; }
     return p;
   });
