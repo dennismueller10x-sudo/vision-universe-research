@@ -84,11 +84,12 @@ export function lauf(t, { runde, schatten = 0, rang = 1000, von = 1, branche = f
     const reihe = [...je].sort((a, d) => a[0] - d[0]).map(([e, s]) => ({ monat: t.meta.monate[e].date, vorsprung: s.v / s.w, rendite: s.r / s.w, kosten: s.k / s.w, spy: t.meta.monate[e].spy[y.j], titel: s.n }));
     return { ziel: y.id, h: y.h, kandidaten: gut.length, besterLernT: gut[0]?.t ?? null, einzelnVorn: einzeln.filter((x) => x.test.mittel > 0).length, einzeln, reihe };
   });
-  return { schema: "vu-grosssuche-lauf-1", label: "Forschung, nicht zertifiziert", runde, schatten, rang, von, branche, tiefe, bedingungen: B.length, lernZeilen: L.length, testZeilen: T.length, geprueft, ziele };
+  return { schema: "vu-grosssuche-lauf-1", label: "Forschung, nicht zertifiziert", runde, schatten, rang, von, branche, tiefe, datenstand: t.meta.datenstand || null, bedingungen: B.length, lernZeilen: L.length, testZeilen: T.length, geprueft, ziele };
 }
 /** Block-Bootstrap einseitig: Anteil der Ziehungen, deren zentriertes Mittel den gemessenen Vorsprung erreicht. */
 export function blockP(v, block, zuege = 4999) { const n = v.length; if (n < 2 * block) return null; const a = v.reduce((x, y) => x + y, 0) / n, z = zufall(20261227); let g = 1; for (let k = 0; k < zuege; k++) { let s = 0, m = 0; while (m < n) { const o = Math.floor(z() * n); for (let i = 0; i < block && m < n; i++, m++) s += v[(o + i) % n] - a; } if (s / n >= a) g++; } return g / (zuege + 1); }
 export function fazit(laeufe) {
+  if (new Set(laeufe.map((l) => JSON.stringify([l.rang, l.von, l.branche, l.datenstand]))).size > 1) throw new Error("Laeufe mit verschiedenem Datenstand oder Zuschnitt");
   const ketten = (sch) => ZIELE.map((y, h) => laeufe.filter((l) => l.schatten === sch).sort((a, b) => a.runde - b.runde).flatMap((l) => l.ziele[h].reihe)), echt = ketten(0), schatten = [...new Set(laeufe.map((l) => l.schatten))].filter((s) => s > 0).map(ketten), av = (a) => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : null);
   const ziele = ZIELE.map((y, h) => {
     const r = echt[h], g = !!y.gewinner, netto = r.map((x) => x.vorsprung - (g ? 0 : x.kosten)), jahre = [...new Set(r.map((x) => x.monat.slice(0, 4)))], x = tWert(netto, y.h), vj = jahre.filter((j) => av(netto.filter((_, i) => r[i].monat.startsWith(j))) > 0).length;
