@@ -285,11 +285,11 @@ body.dx .num{font-variant-numeric:tabular-nums}
 
 .dx-hero-inner{
   position:relative;z-index:2;width:100%;
-  display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr);gap:48px;align-items:end;
-  padding:54px var(--discover-gutter) 64px;
+  display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr);gap:36px 48px;align-items:end;
+  padding:41px var(--discover-gutter) 64px;
 }
 .dx-kicker{
-  display:inline-flex;align-items:center;gap:9px;margin-bottom:18px;
+  display:inline-flex;align-items:center;gap:9px;margin-bottom:14px;
   font-size:11px;font-weight:800;letter-spacing:.20em;text-transform:uppercase;
   color:var(--w-2,var(--w));
 }
@@ -299,27 +299,27 @@ body.dx .num{font-variant-numeric:tabular-nums}
    Die grosse Zahl steht bewusst VOR dem Satz: sie ist das, was man aus
    drei Metern Entfernung sieht, und sie braucht keine Erklaerung. */
 .dx-hero-title{
-  margin:0 0 8px;font-size:clamp(38px,5.4vw,76px);line-height:.96;letter-spacing:-.035em;
+  margin:0 0 8px;font-size:clamp(27px,3.41vw,48px);line-height:.96;letter-spacing:-.035em;
   font-weight:800;text-wrap:balance;
 }
 .dx-hero-sym{
   display:block;font-size:12px;font-weight:700;letter-spacing:.22em;
-  color:var(--discover-dim);margin-bottom:22px;text-transform:uppercase;
+  color:var(--discover-dim);margin-bottom:17px;text-transform:uppercase;
 }
-.dx-hero-zahl{display:flex;align-items:baseline;gap:14px;margin-bottom:10px}
+.dx-hero-zahl{display:flex;align-items:baseline;gap:11px 14px;margin-bottom:10px}
 .dx-hero-zahl b{
-  font-size:clamp(40px,5vw,64px);font-weight:800;letter-spacing:-.04em;line-height:1;
+  font-size:clamp(28.5px,3.24vw,41.5px);font-weight:800;letter-spacing:-.04em;line-height:1;
   font-variant-numeric:tabular-nums;
 }
 .dx-hero-zahl b.up{color:var(--discover-up)}
 .dx-hero-zahl b.down{color:var(--discover-down)}
-.dx-hero-zahl span{font-size:clamp(13px,1.3vw,16px);color:var(--discover-muted)}
-.dx-hero-line{margin:0 0 24px;font-size:clamp(17px,1.7vw,23px);line-height:1.35;
+.dx-hero-zahl span{font-size:clamp(13px,1.22vw,15px);color:var(--discover-muted)}
+.dx-hero-line{margin:0 0 18px;font-size:clamp(15.5px,1.44vw,19.5px);line-height:1.35;
   color:var(--discover-text);font-weight:600;letter-spacing:-.015em;max-width:24ch}
 /* Die Belege. Klein, in einer Zeile, ohne Rahmen - sie begruenden, sie
    konkurrieren nicht mit der grossen Zahl. */
 .dx-hero-belege{
-  list-style:none;margin:0 0 30px;padding:0;
+  list-style:none;margin:0 0 23px;padding:0;
   display:flex;flex-wrap:wrap;gap:8px 26px;
 }
 .dx-hero-belege li{display:flex;align-items:baseline;gap:7px;font-size:13px}
@@ -341,11 +341,11 @@ body.dx .num{font-variant-numeric:tabular-nums}
 .dx-btn--ghost:hover{background:color-mix(in srgb, var(--w) 12%, transparent)}
 
 /* Das Datenbild der Eingangsflaeche. */
-.dx-hero-media{position:relative;min-height:300px;display:flex;flex-direction:column;justify-content:flex-end;gap:14px}
+.dx-hero-media{position:relative;min-height:246px;display:flex;flex-direction:column;justify-content:flex-end;gap:11px 14px}
 .dx-hero-chart{width:100%;height:clamp(220px,30vh,320px);display:block;overflow:visible}
 .dx-hero-chart{color:var(--w)}
 .dx-hero-chart .dx-art-line{stroke-width:2.4}
-.dx-hero-chart .dx-art-ticker{font-size:150px;fill:color-mix(in srgb, var(--w) 9%, transparent)}
+.dx-hero-chart .dx-art-ticker{font-size:89px;fill:color-mix(in srgb, var(--w) 9%, transparent)}
 .dx-hero-chart .dx-art-tick{fill:color-mix(in srgb,var(--discover-ink) 14%,transparent)}
 .dx-hero-chart .dx-art-tick.on{fill:var(--w)}
 .dx-hero-caption{font-size:11px;color:var(--discover-dim);line-height:1.5;max-width:52ch}
@@ -369,7 +369,7 @@ body.dx .num{font-variant-numeric:tabular-nums}
 /* scroll-margin-top haelt die Ueberschrift frei, wenn eine Reihe
    angesprungen wird: darueber steht die klebende App-Leiste, und ohne
    diesen Abstand landet der Kopf der Reihe dahinter. */
-.dx-rail-section{margin:44px 0 0;position:relative;isolation:isolate;scroll-margin-top:96px}
+.dx-rail-section{margin:33px 0 0;position:relative;isolation:isolate;scroll-margin-top:96px}
 .dx-rail-section::before{
   /* Links und rechts buendig, nicht darueber hinaus: eine Flaeche, die
      6 % breiter ist als die Seite, erzeugt am Telefon echten
@@ -386,13 +386,13 @@ body.dx .num{font-variant-numeric:tabular-nums}
   -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 22%,#000 74%,transparent 100%);
   opacity:.9;pointer-events:none;
 }
-.dx-rail-section--tight{margin-top:30px}
+.dx-rail-section--tight{margin-top:23px}
 .dx-rail-head{
-  display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;
-  padding:0 var(--discover-gutter) 14px;
+  display:flex;align-items:baseline;gap:12px 16px;flex-wrap:wrap;
+  padding:0 var(--discover-gutter) 11px;
 }
 .dx-rail-head h2{
-  margin:0;font-size:clamp(17px,1.7vw,21px);font-weight:700;letter-spacing:-.015em;
+  margin:0;font-size:clamp(15.5px,1.46vw,18px);font-weight:700;letter-spacing:-.015em;
   display:flex;align-items:center;gap:11px;
 }
 /* Der Punkt vor der Überschrift ist die Farbmarke der Welt - klein, aber
@@ -413,7 +413,7 @@ body.dx .num{font-variant-numeric:tabular-nums}
 .dx-rail-wrap{position:relative}
 .dx-rail{
   display:flex;gap:var(--discover-gap);overflow-x:auto;overflow-y:visible;
-  padding:12px var(--discover-gutter) 26px;
+  padding:9px var(--discover-gutter) 20px;
   scroll-snap-type:x proximity;scroll-padding:0 var(--discover-gutter);
   scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch;
 }
@@ -488,7 +488,7 @@ body.dx .num{font-variant-numeric:tabular-nums}
 }
 .dx-poster:active{transform:translateY(-2px) scale(1.01)}
 
-.dx-poster-top{padding:16px 16px 0;display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.dx-poster-top{padding:12px 16px 0;display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
 .dx-poster-id{min-width:0;width:100%}
 /* Die Karte liest sich von oben nach unten wie ein Satz:
    WER — WARUM — WIE VIEL — und dann das Bild.
@@ -498,7 +498,7 @@ body.dx .num{font-variant-numeric:tabular-nums}
    eine Aktie entdeckt, sucht aber zuerst die Firma - "Valero Energy"
    sagt jemandem etwas, "VLO" niemandem, der es nicht ohnehin weiß. */
 .dx-poster-name{
-  display:block;font-size:17px;font-weight:700;letter-spacing:-.02em;line-height:1.2;
+  display:block;font-size:15.5px;font-weight:700;letter-spacing:-.02em;line-height:1.2;
   color:var(--discover-text);
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
 }
@@ -513,7 +513,7 @@ body.dx .num{font-variant-numeric:tabular-nums}
 /* Die eine Aussage. Sie ist der Grund, warum diese Karte hier liegt -
    also bekommt sie das Gewicht, das vorher die Kennzahl hatte. */
 .dx-story{
-  margin:13px 16px 0;font-size:14.5px;line-height:1.35;font-weight:600;
+  margin:10px 16px 0;font-size:14px;line-height:1.35;font-weight:600;
   letter-spacing:-.01em;color:var(--discover-text);
   display:flex;align-items:baseline;gap:9px;
 }
@@ -524,7 +524,7 @@ body.dx .num{font-variant-numeric:tabular-nums}
 /* Die eine Zahl. Groß, mit Zeitraum daneben - "+150 %" allein wäre eine
    Behauptung ohne Bezug. */
 .dx-zahl{margin:10px 16px 0;display:flex;align-items:baseline;gap:9px}
-.dx-zahl b{font-size:26px;font-weight:800;letter-spacing:-.03em;line-height:1;
+.dx-zahl b{font-size:21px;font-weight:800;letter-spacing:-.03em;line-height:1;
   font-variant-numeric:tabular-nums}
 .dx-zahl b.up{color:var(--discover-up)}
 .dx-zahl b.down{color:var(--discover-down)}
@@ -534,7 +534,7 @@ body.dx .num{font-variant-numeric:tabular-nums}
 
 /* Signalstreifen: das eine Wort, warum der Titel hier liegt. */
 .dx-sig{
-  display:inline-flex;align-items:center;gap:7px;margin:13px 16px 0;align-self:flex-start;
+  display:inline-flex;align-items:center;gap:7px;margin:10px 16px 0;align-self:flex-start;
   font-size:10.5px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;
   padding:5px 10px;border-radius:7px;white-space:nowrap;max-width:calc(100% - 32px);
 }
@@ -608,7 +608,7 @@ body.dx .num{font-variant-numeric:tabular-nums}
 .dx-spark .tick{fill:var(--discover-dim);font-size:9px;letter-spacing:.06em}
 
 .dx-poster-foot{
-  display:flex;align-items:center;gap:10px;padding:0 16px 14px;
+  display:flex;align-items:center;gap:10px;padding:0 16px 11px;
   font-size:11px;color:var(--discover-dim);letter-spacing:.03em;
 }
 .dx-poster-foot .dx-meter{flex:1}
@@ -618,16 +618,16 @@ body.dx .num{font-variant-numeric:tabular-nums}
 
 /* Der Hover-Vorhang: zusaetzliche Intelligence, nur auf Geraeten mit Zeiger. */
 .dx-reveal{
-  position:absolute;left:0;right:0;bottom:0;padding:14px 16px 13px;
+  position:absolute;left:0;right:0;bottom:0;padding:11px 16px 10px;
   background:linear-gradient(180deg,rgba(8,8,10,0),rgba(8,8,10,.93) 42%);
-  display:flex;align-items:flex-end;gap:14px;
+  display:flex;align-items:flex-end;gap:11px 14px;
   opacity:0;transform:translateY(10px);pointer-events:none;
   transition:opacity var(--discover-motion-normal) var(--discover-ease),
              transform var(--discover-motion-normal) var(--discover-ease);
 }
 .dx-reveal div{min-width:0}
 .dx-reveal span{display:block;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--discover-dim)}
-.dx-reveal b{display:block;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:2px}
+.dx-reveal b{display:block;font-size:13.5px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:2px}
 .dx-reveal .dx-open{margin-left:auto;font-size:11px;font-weight:700;color:var(--discover-text);white-space:nowrap}
 @media (hover:hover){
   .dx-poster:hover .dx-reveal,.dx-poster:focus-visible .dx-reveal{opacity:1;transform:none}
@@ -647,7 +647,7 @@ body.dx .num{font-variant-numeric:tabular-nums}
 .dx-rank .dx-poster{position:relative;z-index:2}
 .dx-rank-num{
   flex:0 0 102px;display:flex;align-items:center;justify-content:flex-start;
-  font-size:clamp(76px,7vw,112px);line-height:1;font-weight:800;letter-spacing:-.07em;
+  font-size:clamp(48px,4.25vw,68px);line-height:1;font-weight:800;letter-spacing:-.07em;
   color:transparent;-webkit-text-stroke:2px color-mix(in srgb, var(--w) 55%, color-mix(in srgb,var(--discover-ink) 22%,transparent));
   user-select:none;pointer-events:none;overflow:visible;
   transition:-webkit-text-stroke-color var(--discover-motion-normal) var(--discover-ease);
@@ -662,8 +662,8 @@ body.dx .num{font-variant-numeric:tabular-nums}
 .dx-poster--wide{flex-basis:392px;width:392px}
 
 .dx-poster--wide .dx-poster-media{height:132px}
-.dx-poster--wide .dx-poster-top{padding-top:18px}
-.dx-poster--wide .dx-poster-name{font-size:20px}
+.dx-poster--wide .dx-poster-top{padding-top:14px}
+.dx-poster--wide .dx-poster-name{font-size:17.5px}
 
 /* ------------------------------------------------------ Poster: kompakt */
 .dx-poster--compact{flex-basis:var(--discover-card-width-compact);width:var(--discover-card-width-compact)}
@@ -675,13 +675,13 @@ body.dx .num{font-variant-numeric:tabular-nums}
 .dx-sector{
   flex:0 0 320px;width:320px;border-radius:var(--discover-radius);
   border:1px solid var(--discover-line);background:var(--discover-bg-2);
-  padding:18px 18px 10px;text-decoration:none;color:inherit;display:flex;flex-direction:column;
+  padding:14px 18px 10px;text-decoration:none;color:inherit;display:flex;flex-direction:column;
   transition:border-color var(--discover-motion-normal) var(--discover-ease),
              background var(--discover-motion-normal) var(--discover-ease);
 }
 .dx-sector:hover{border-color:var(--discover-line-strong);background:var(--discover-surface)}
-.dx-sector-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px}
-.dx-sector-head h3{margin:0;font-size:15px;font-weight:700;letter-spacing:-.01em}
+.dx-sector-head{display:flex;align-items:baseline;justify-content:space-between;gap:9px 12px;margin-bottom:11px}
+.dx-sector-head h3{margin:0;font-size:14.5px;font-weight:700;letter-spacing:-.01em}
 .dx-sector-head span{font-size:11px;color:var(--discover-dim)}
 .dx-sector-row{
   display:grid;grid-template-columns:18px minmax(0,1fr) auto;align-items:center;gap:11px;
@@ -707,7 +707,7 @@ body.dx .num{font-variant-numeric:tabular-nums}
 /* Ein Hinweis, der keinen Kasten braucht: eine Zeile unter der
    Eingangsfläche, in der Farbe des Grundes. */
 .dx-inline-note{
-  margin:26px var(--discover-gutter) 0;max-width:96ch;
+  margin:20px var(--discover-gutter) 0;max-width:96ch;
   font-size:12.5px;line-height:1.65;color:var(--discover-dim);
   border-left:2px solid var(--discover-line-strong);padding-left:14px;
 }
@@ -720,7 +720,7 @@ body.dx .num{font-variant-numeric:tabular-nums}
 .dx-empty,.dx-note{
   margin:0 var(--discover-gutter);max-width:820px;
   border:1px solid var(--discover-line);border-radius:var(--discover-radius);
-  padding:20px 22px;font-size:13.5px;line-height:1.6;color:var(--discover-muted);
+  padding:15px 22px;font-size:13.5px;line-height:1.6;color:var(--discover-muted);
   background:var(--discover-bg-2);
 }
 .dx-empty b,.dx-note b{
@@ -740,11 +740,11 @@ body.dx .num{font-variant-numeric:tabular-nums}
 }
 .dx-search.on{opacity:1;pointer-events:auto}
 .dx-search-inner{width:min(860px,100%);margin:0 auto;padding:12vh 24px 40px;display:flex;flex-direction:column;min-height:0}
-.dx-search h2{margin:0 0 22px;font-size:clamp(24px,3.4vw,38px);font-weight:800;letter-spacing:-.03em}
+.dx-search h2{margin:0 0 22px;font-size:clamp(20px,2.42vw,27px);font-weight:800;letter-spacing:-.03em}
 .dx-search-field{position:relative;display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--discover-line-strong);padding-bottom:14px}
 .dx-search-field input{
   flex:1;border:0;background:transparent;color:var(--discover-text);
-  font:inherit;font-size:clamp(20px,2.6vw,30px);font-weight:600;letter-spacing:-.02em;padding:0;
+  font:inherit;font-size:clamp(17.5px,1.99vw,23px);font-weight:600;letter-spacing:-.02em;padding:0;
 }
 .dx-search-field input:focus{outline:0}
 /* Das native Loesch-Kreuz der Suchfelder passt nicht zur Flaeche und steht
@@ -767,8 +767,8 @@ body.dx .num{font-variant-numeric:tabular-nums}
   align-content:start;grid-auto-rows:min-content}
 .dx-result{
   position:relative;overflow:hidden;
-  display:grid;grid-template-columns:auto minmax(0,1fr) 96px 92px;align-items:center;gap:16px;
-  padding:13px 14px;border-radius:12px;border:1px solid transparent;
+  display:grid;grid-template-columns:auto minmax(0,1fr) 96px 92px;align-items:center;gap:12px 16px;
+  padding:10px 14px;border-radius:12px;border:1px solid transparent;
   background:transparent;color:inherit;text-align:left;font:inherit;cursor:pointer;
   transition:background var(--discover-motion-fast) var(--discover-ease),
              border-color var(--discover-motion-fast) var(--discover-ease);
@@ -779,7 +779,7 @@ body.dx .num{font-variant-numeric:tabular-nums}
    Wasserzeichen gleichzeitig leuchten, waere Tapete. */
 .dx-result-mark{
   position:absolute;right:14px;top:50%;transform:translateY(-50%);
-  font-size:44px;font-weight:800;letter-spacing:-.05em;line-height:1;
+  font-size:30.5px;font-weight:800;letter-spacing:-.05em;line-height:1;
   color:var(--w);opacity:0;pointer-events:none;
   transition:opacity var(--discover-motion-normal) var(--discover-ease);
 }
@@ -796,24 +796,24 @@ body.dx .num{font-variant-numeric:tabular-nums}
 .dx-result:hover .dx-result-mark,.dx-result[aria-selected="true"] .dx-result-mark{opacity:.09}
 .dx-result .nm,.dx-result svg,.dx-result .val{position:relative}
 .dx-result[aria-selected="true"] .nm{color:var(--w)}
-.dx-result .nm{font-size:15px;font-weight:600;color:var(--discover-text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dx-result .nm{font-size:14.5px;font-weight:600;color:var(--discover-text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dx-result .nm em{font-style:normal;color:var(--discover-dim);font-size:11.5px;display:block;margin-top:2px}
 .dx-result svg{width:96px;height:30px}
-.dx-result .val{text-align:right;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--discover-muted)}
+.dx-result .val{text-align:right;font-size:13.5px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--discover-muted)}
 .dx-result .val.up{color:var(--discover-up)}
 .dx-result .val.down{color:var(--discover-down)}
 .dx-result .dx-spark .track{stroke:var(--discover-line-strong)}
 
 /* Die Chart-Werkzeuge. Zugeklappt eine Zeile, aufgeklappt die volle
    Leiste des Quant-Moduls - dieselbe Technik, nur nicht im Weg. */
-.dx-werkzeuge{margin-top:16px;border-top:1px solid var(--discover-line);padding-top:14px}
+.dx-werkzeuge{margin-top:12px;border-top:1px solid var(--discover-line);padding-top:11px}
 .dx-werkzeuge summary{
   cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;
   font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--discover-muted);
   font-weight:700;
 }
 .dx-werkzeuge summary::-webkit-details-marker{display:none}
-.dx-werkzeuge summary::after{content:"+";font-size:14px;opacity:.8}
+.dx-werkzeuge summary::after{content:"+";font-size:13.5px;opacity:.8}
 .dx-werkzeuge[open] summary::after{content:"–"}
 .dx-werkzeuge summary:hover{color:var(--discover-text)}
 
@@ -869,29 +869,29 @@ body.dx-feed-aktiv{overflow:hidden}
 }
 .dx-feed-inner{
   position:relative;width:100%;max-width:760px;margin:0 auto;
-  padding:12px var(--discover-gutter) 40px;display:flex;flex-direction:column;gap:0;
+  padding:9px var(--discover-gutter) 30px;display:flex;flex-direction:column;gap:0;
 }
 .dx-feed-name{
-  margin:10px 0 6px;font-size:clamp(32px,6.4vw,60px);line-height:1;letter-spacing:-.035em;
+  margin:10px 0 6px;font-size:clamp(24px,4.21vw,39.5px);line-height:1;letter-spacing:-.035em;
   font-weight:800;text-wrap:balance;
 }
-.dx-feed-meta{margin:0 0 18px;display:flex;gap:10px;font-size:12px;letter-spacing:.12em;
+.dx-feed-meta{margin:0 0 14px;display:flex;gap:10px;font-size:12px;letter-spacing:.12em;
   text-transform:uppercase;color:var(--discover-dim)}
 .dx-feed-meta span::after{content:"·";margin-left:10px}
 .dx-feed-meta span:last-child::after{content:""}
-.dx-feed-zahl{display:flex;align-items:baseline;gap:12px;margin-bottom:10px}
-.dx-feed-zahl b{font-size:clamp(38px,7vw,58px);font-weight:800;letter-spacing:-.04em;line-height:1;
+.dx-feed-zahl{display:flex;align-items:baseline;gap:9px 12px;margin-bottom:10px}
+.dx-feed-zahl b{font-size:clamp(27px,4.59vw,38px);font-weight:800;letter-spacing:-.04em;line-height:1;
   font-variant-numeric:tabular-nums}
 .dx-feed-zahl b.up{color:var(--discover-up)}
 .dx-feed-zahl b.down{color:var(--discover-down)}
 .dx-feed-zahl span{font-size:13px;color:var(--discover-muted)}
-.dx-feed-satz{margin:0 0 20px;font-size:clamp(17px,2.2vw,22px);line-height:1.35;font-weight:600;
+.dx-feed-satz{margin:0 0 15px;font-size:clamp(15.5px,1.9vw,19px);line-height:1.35;font-weight:600;
   letter-spacing:-.015em;max-width:26ch}
-.dx-feed-bild{height:clamp(150px,26dvh,260px);margin:0 0 16px;color:var(--w)}
+.dx-feed-bild{height:clamp(150px,26dvh,260px);margin:0 0 12px;color:var(--w)}
 .dx-feed-bild .dx-art{width:100%;height:100%;display:block}
-.dx-feed-zusatz{margin:0 0 22px;font-size:13px;color:var(--discover-muted)}
+.dx-feed-zusatz{margin:0 0 17px;font-size:13px;color:var(--discover-muted)}
 .dx-feed-screen .dx-cta{margin-top:2px}
-.dx-feed-screen--ende .dx-feed-inner h2{font-size:clamp(26px,4vw,40px);margin:8px 0 12px;
+.dx-feed-screen--ende .dx-feed-inner h2{font-size:clamp(21px,2.85vw,28.5px);margin:8px 0 9px;
   letter-spacing:-.03em}
 
 /* Am Schreibtisch ist der Bildschirm breit und hoch: dort steht der Text
@@ -902,7 +902,7 @@ body.dx-feed-aktiv{overflow:hidden}
 @media (min-width:1000px){
   .dx-feed-inner{
     max-width:1240px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);
-    column-gap:56px;row-gap:0;align-content:center;padding-bottom:52px;
+    column-gap:56px;row-gap:0;align-content:center;padding-bottom:39px;
   }
   /* Alle Textzeilen in die linke Spalte, das Bild rechts daneben ueber
      die volle Hoehe. row-gap bleibt null: die Abstaende kommen aus den
@@ -943,13 +943,13 @@ body.dx-feed-aktiv{overflow:hidden}
   gap:1px;background:var(--discover-line);border:1px solid var(--discover-line);
   border-radius:var(--discover-radius);overflow:hidden;
 }
-.dx-30-zelle{background:var(--discover-bg);padding:20px 22px 18px;display:flex;flex-direction:column;gap:7px}
+.dx-30-zelle{background:var(--discover-bg);padding:15px 22px 14px;display:flex;flex-direction:column;gap:7px}
 .dx-30-label{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--discover-dim)}
-.dx-30-wert{font-size:clamp(21px,2.3vw,27px);font-weight:700;letter-spacing:-.025em;line-height:1.1}
+.dx-30-wert{font-size:clamp(18px,1.83vw,21.5px);font-weight:700;letter-spacing:-.025em;line-height:1.1}
 .dx-30-wert.up{color:var(--discover-up)}
 .dx-30-wert.down{color:var(--discover-down)}
 .dx-30-wert.warm{color:var(--discover-warm)}
-.dx-30-wert--leer{font-size:15px;font-weight:600;color:var(--discover-dim)}
+.dx-30-wert--leer{font-size:14.5px;font-weight:600;color:var(--discover-dim)}
 .dx-30-beleg{font-size:12.5px;line-height:1.5;color:var(--discover-muted)}
 .dx-30-zelle--leer .dx-30-beleg{color:var(--discover-dim)}
 /* "Was bedeutet das?" - eine Erklaerung je Begriff, nicht an jedem Wort. */
@@ -964,13 +964,13 @@ body.dx-feed-aktiv{overflow:hidden}
 .dx-was p{margin:9px 0 0;font-size:12.5px;line-height:1.6;color:var(--discover-muted)}
 
 /* Die Waage. Zwei Spalten, gleich gewichtet - das ist die Aussage. */
-.dx-waage{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.dx-waage{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:17px 22px}
 .dx-waage-spalte h3{
-  margin:0 0 14px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  margin:0 0 11px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;
   color:var(--discover-muted);font-weight:700;
 }
-.dx-waage-spalte ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.dx-waage-spalte li{display:flex;gap:12px;align-items:baseline}
+.dx-waage-spalte ul{list-style:none;margin:0;padding:0;display:grid;gap:9px 12px}
+.dx-waage-spalte li{display:flex;gap:9px 12px;align-items:baseline}
 .dx-waage-marke{
   flex:0 0 auto;width:18px;height:18px;border-radius:50%;display:inline-flex;
   align-items:center;justify-content:center;font-style:normal;font-size:12px;font-weight:700;
@@ -978,14 +978,14 @@ body.dx-feed-aktiv{overflow:hidden}
 }
 .dx-waage-spalte--pro .dx-waage-marke{background:color-mix(in srgb, var(--discover-up) 16%, transparent);color:var(--discover-up)}
 .dx-waage-spalte--contra .dx-waage-marke{background:color-mix(in srgb, var(--discover-warm) 16%, transparent);color:var(--discover-warm)}
-.dx-waage-spalte b{display:block;font-size:14.5px;font-weight:600;line-height:1.4;letter-spacing:-.01em}
+.dx-waage-spalte b{display:block;font-size:14px;font-weight:600;line-height:1.4;letter-spacing:-.01em}
 .dx-waage-spalte span{display:block;margin-top:3px;font-size:12.5px;color:var(--discover-muted)}
 
 /* Das Unternehmen: Zahlen in einer Zeile, gross genug zum Lesen. */
-.dx-firma{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:26px 34px}
+.dx-firma{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:20px 34px}
 .dx-firma > div{display:flex;flex-direction:column;gap:6px}
 .dx-firma span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--discover-dim)}
-.dx-firma b{font-size:clamp(20px,2.2vw,26px);font-weight:700;letter-spacing:-.025em;
+.dx-firma b{font-size:clamp(17.5px,1.78vw,21px);font-weight:700;letter-spacing:-.025em;
   font-variant-numeric:tabular-nums}
 .dx-firma em{font-style:normal;font-size:12.5px;color:var(--discover-muted)}
 .dx-firma em.up{color:var(--discover-up)}
@@ -993,7 +993,7 @@ body.dx-feed-aktiv{overflow:hidden}
 
 /* Die Grenze zur Analyse. */
 .dx-trenner{
-  margin:70px var(--discover-gutter) 0;padding-top:30px;
+  margin:70px var(--discover-gutter) 0;padding-top:23px;
   border-top:1px solid var(--discover-line);
 }
 .dx-trenner span{
@@ -1005,7 +1005,7 @@ body.dx-feed-aktiv{overflow:hidden}
 /* ========================================================== Detailseite */
 .dx-detail{padding-bottom:120px}
 .dx-back{
-  display:inline-flex;align-items:center;gap:8px;margin:22px var(--discover-gutter) 0;
+  display:inline-flex;align-items:center;gap:8px;margin:17px var(--discover-gutter) 0;
   font-size:12px;font-weight:600;color:var(--discover-muted);text-decoration:none;
   transition:color var(--discover-motion-fast) var(--discover-ease),gap var(--discover-motion-fast) var(--discover-ease);
 }
@@ -1020,7 +1020,7 @@ body.dx-feed-aktiv{overflow:hidden}
    Behauptung ueber ein Ergebnis, das man gerade erst liest. Der Uebergang
    ist kein Schnitt, sondern ein Abklingen: Kopf voll, Befund halb, Chart
    und alles darunter neutral. */
-.dx-dhero{position:relative;padding:34px var(--discover-gutter) 26px;overflow:hidden}
+.dx-dhero{position:relative;padding:26px var(--discover-gutter) 20px;overflow:hidden}
 .dx-dhero-bg{
   position:absolute;inset:0;
   background:
@@ -1056,26 +1056,26 @@ body.dx-feed-aktiv{overflow:hidden}
 /* Ausgenommen sind die Poster in "Weiter entdecken": sie tragen ihre
    eigene Welt, weil sie wieder Entdeckung sind und nicht Analyse - und
    sie setzen --w ohnehin selbst. */
-.dx-dhero-inner{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:36px;align-items:end}
+.dx-dhero-inner{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:27px 36px;align-items:end}
 /* Der eine Satz auch hier, direkt unter dem Namen: die Aktienseite faengt
    dort an, wo die Karte aufgehoert hat. */
 .dx-dhero-story{
-  position:relative;margin:16px 0 0;font-size:clamp(17px,1.9vw,22px);font-weight:600;
+  position:relative;margin:12px 0 0;font-size:clamp(15.5px,1.64vw,19px);font-weight:600;
   letter-spacing:-.015em;display:flex;align-items:baseline;gap:10px;
 }
 /* Die Zeitachse: vier Renditen nebeneinander, ohne Kaesten. Sie ist die
    erste Antwort auf "laeuft die Aktie gut oder schlecht?". */
 .dx-zeitachse{
-  position:relative;display:flex;flex-wrap:wrap;gap:10px 42px;margin-top:26px;
+  position:relative;display:flex;flex-wrap:wrap;gap:10px 42px;margin-top:20px;
 }
 .dx-zeitachse > div{display:flex;flex-direction:column;gap:5px}
 .dx-zeitachse span{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--discover-dim)}
-.dx-zeitachse b{font-size:clamp(18px,2vw,24px);font-weight:700;letter-spacing:-.02em;
+.dx-zeitachse b{font-size:clamp(16.5px,1.67vw,20px);font-weight:700;letter-spacing:-.02em;
   font-variant-numeric:tabular-nums}
 .dx-zeitachse b.up{color:var(--discover-up)}
 .dx-zeitachse b.down{color:var(--discover-down)}
 /* Die Jahresspanne. Ein Band, ein Punkt, ein Satz. */
-.dx-spanne{position:relative;margin-top:26px;max-width:520px}
+.dx-spanne{position:relative;margin-top:20px;max-width:520px}
 .dx-spanne-bar{position:relative;height:4px;border-radius:3px;
   background:linear-gradient(90deg, color-mix(in srgb, var(--w) 18%, var(--discover-line)),
                                     color-mix(in srgb, var(--w) 62%, transparent))}
@@ -1085,22 +1085,22 @@ body.dx-feed-aktiv{overflow:hidden}
 .dx-spanne-enden{display:flex;justify-content:space-between;margin-top:8px;
   font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--discover-dim)}
 .dx-spanne p{margin:10px 0 0;font-size:13px;line-height:1.5;color:var(--discover-muted)}
-.dx-dhero h1{margin:0;font-size:clamp(34px,6vw,72px);line-height:.94;letter-spacing:-.04em;font-weight:800}
-.dx-dhero-meta{margin:12px 0 0;font-size:13px;color:var(--discover-muted);display:flex;gap:10px;flex-wrap:wrap}
+.dx-dhero h1{margin:0;font-size:clamp(25px,3.83vw,46px);line-height:.94;letter-spacing:-.04em;font-weight:800}
+.dx-dhero-meta{margin:9px 0 0;font-size:13px;color:var(--discover-muted);display:flex;gap:10px;flex-wrap:wrap}
 .dx-dhero-meta span::after{content:"·";margin-left:10px;color:var(--discover-dim)}
 .dx-dhero-meta span:last-child::after{content:""}
-.dx-dhero-sigs{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.dx-dhero-sigs{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 /* Die Signalplakette stammt vom Poster und bringt dessen Ränder mit -
    im Kopf der Detailseite steht sie frei. */
 .dx-dhero-sigs .dx-sig{margin:0}
-.dx-dhero-right{display:grid;gap:22px;justify-items:end}
+.dx-dhero-right{display:grid;gap:17px 22px;justify-items:end}
 .dx-dhero-score{text-align:right}
-.dx-dhero-score b{display:block;font-size:clamp(44px,6vw,78px);line-height:1;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.dx-dhero-score b{display:block;font-size:clamp(30.5px,3.77vw,49px);line-height:1;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 .dx-dhero-score span{display:block;font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--discover-dim);margin-top:8px}
 .dx-dhero-score em{display:block;font-style:normal;font-size:12px;color:var(--discover-muted);margin-top:6px}
 .dx-price{text-align:right}
-.dx-price b{font-size:clamp(24px,3vw,34px);font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.dx-price span{display:block;font-size:14px;font-weight:700;margin-top:4px}
+.dx-price b{font-size:clamp(20px,2.21vw,25px);font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.dx-price span{display:block;font-size:13.5px;font-weight:700;margin-top:4px}
 .dx-price small{display:block;font-size:12px;color:var(--discover-dim);max-width:280px;margin-top:6px;line-height:1.5;font-weight:500}
 
 /* Warum ist dieser Titel hier? */
@@ -1108,19 +1108,19 @@ body.dx-feed-aktiv{overflow:hidden}
 .dx-why h2,.dx-chapter h2{
   margin:0 0 4px;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--discover-dim);
 }
-.dx-why-lead{margin:10px 0 0;font-size:clamp(17px,1.9vw,23px);line-height:1.42;letter-spacing:-.015em;max-width:58ch;font-weight:500;color:var(--discover-text)}
-.dx-kapitel-lead{margin:0 0 20px;font-size:15px;line-height:1.5;color:var(--discover-muted);max-width:62ch}
-.dx-kapitel-fuss{margin:14px 0 0;font-size:11.5px;color:var(--discover-dim);line-height:1.6;max-width:90ch}
+.dx-why-lead{margin:10px 0 0;font-size:clamp(15.5px,1.61vw,19.5px);line-height:1.42;letter-spacing:-.015em;max-width:58ch;font-weight:500;color:var(--discover-text)}
+.dx-kapitel-lead{margin:0 0 15px;font-size:14.5px;line-height:1.5;color:var(--discover-muted);max-width:62ch}
+.dx-kapitel-fuss{margin:11px 0 0;font-size:11.5px;color:var(--discover-dim);line-height:1.6;max-width:90ch}
 .dx-why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1px;background:var(--discover-line);border:1px solid var(--discover-line);border-radius:var(--discover-radius)}
-.dx-why-item{background:var(--discover-bg);padding:18px 20px}
+.dx-why-item{background:var(--discover-bg);padding:14px 20px}
 .dx-why-item h3{margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--discover-text)}
 .dx-why-item p{margin:0;font-size:13px;line-height:1.55;color:var(--discover-muted)}
 .dx-why-item--counter h3{color:var(--discover-warm)}
-.dx-why-empty{font-size:14px;color:var(--discover-muted);line-height:1.6;max-width:70ch}
+.dx-why-empty{font-size:13.5px;color:var(--discover-muted);line-height:1.6;max-width:70ch}
 
 /* Chart */
-.dx-chapter{padding:46px var(--discover-gutter) 0}
-.dx-chart-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.dx-chapter{padding:35px var(--discover-gutter) 0}
+.dx-chart-head{display:flex;align-items:center;gap:12px 16px;flex-wrap:wrap;margin-bottom:12px}
 .dx-tf{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:2px}
 .dx-tf::-webkit-scrollbar{display:none}
 .dx-tf button{
@@ -1148,10 +1148,10 @@ body.dx-feed-aktiv{overflow:hidden}
 .dx-chart .q-tchart .ann-zone{opacity:.20}
 .dx-chart .q-tchart text{font-family:var(--sans)}
 
-.dx-legend{display:flex;flex-wrap:wrap;gap:16px;padding:12px 8px 6px;font-size:11.5px;color:var(--discover-muted)}
+.dx-legend{display:flex;flex-wrap:wrap;gap:12px 16px;padding:9px 8px 6px;font-size:11.5px;color:var(--discover-muted)}
 .dx-legend i{display:inline-block;width:16px;height:2px;border-radius:2px;margin-right:7px;vertical-align:middle}
 
-.dx-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}
+.dx-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
 .dx-ctrl{
   border:1px solid var(--discover-line);background:transparent;color:var(--discover-muted);
   border-radius:999px;padding:7px 14px;font:inherit;font-size:12px;font-weight:600;cursor:pointer;
@@ -1163,23 +1163,23 @@ body.dx-feed-aktiv{overflow:hidden}
 .dx-ctrl[aria-pressed="true"]{background:var(--discover-text);border-color:var(--discover-text);color:var(--discover-on-text)}
 .dx-ctrl[disabled]{opacity:.3;cursor:not-allowed}
 .dx-ctrl-label{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--discover-dim);margin-right:4px}
-.dx-more-controls{margin-top:12px;padding-top:14px;border-top:1px solid var(--discover-line)}
+.dx-more-controls{margin-top:9px;padding-top:11px;border-top:1px solid var(--discover-line)}
 
 /* Panels */
 .dx-panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:1px;background:var(--discover-line);
-  border:1px solid var(--discover-line);border-radius:var(--discover-radius);overflow:hidden;margin-top:26px}
-.dx-panel{background:var(--discover-bg);padding:20px 22px}
-.dx-panel h3{margin:0 0 12px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--discover-dim);font-weight:700}
-.dx-panel .big{font-size:38px;font-weight:800;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+  border:1px solid var(--discover-line);border-radius:var(--discover-radius);overflow:hidden;margin-top:20px}
+.dx-panel{background:var(--discover-bg);padding:15px 22px}
+.dx-panel h3{margin:0 0 9px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--discover-dim);font-weight:700}
+.dx-panel .big{font-size:27px;font-weight:800;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
 .dx-panel .big small{font-size:13px;font-weight:600;color:var(--discover-dim);margin-left:8px;letter-spacing:0}
 .dx-panel p{margin:10px 0 0;font-size:12px;line-height:1.55;color:var(--discover-dim)}
 .dx-kv{display:grid;margin-top:6px}
-.dx-kv div{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-top:1px solid var(--discover-line);font-size:13px}
+.dx-kv div{display:flex;justify-content:space-between;gap:11px 14px;padding:9px 0;border-top:1px solid var(--discover-line);font-size:13px}
 .dx-kv div:first-child{border-top:0}
 .dx-kv span{color:var(--discover-muted)}
 .dx-kv b{font-weight:700;font-variant-numeric:tabular-nums}
-.dx-bars{display:grid;gap:9px;margin-top:14px}
-.dx-contrib{display:grid;grid-template-columns:124px 1fr 44px;align-items:center;gap:12px;font-size:11.5px}
+.dx-bars{display:grid;gap:9px;margin-top:11px}
+.dx-contrib{display:grid;grid-template-columns:124px 1fr 44px;align-items:center;gap:9px 12px;font-size:11.5px}
 .dx-contrib span{color:var(--discover-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dx-contrib .track{height:5px;border-radius:3px;background:color-mix(in srgb,var(--discover-ink) 9%,transparent);overflow:hidden}
 .dx-contrib .track i{display:block;height:100%;background:var(--discover-text);opacity:.85;border-radius:3px}
@@ -1187,8 +1187,8 @@ body.dx-feed-aktiv{overflow:hidden}
 .dx-contrib.missing .track i{background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--discover-ink) 18%,transparent) 0 4px,transparent 4px 8px);opacity:1}
 .dx-contrib.missing b{color:var(--discover-dim)}
 
-.dx-ti{margin-top:26px;border:1px solid var(--discover-line);border-radius:var(--discover-radius);padding:22px;background:var(--discover-bg-2)}
-.dx-ti-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.dx-ti{margin-top:20px;border:1px solid var(--discover-line);border-radius:var(--discover-radius);padding:17px 22px;background:var(--discover-bg-2)}
+.dx-ti-head{display:flex;align-items:center;justify-content:space-between;gap:11px 14px;flex-wrap:wrap}
 .dx-ti-state{font-size:10px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;padding:5px 11px;border-radius:999px}
 .dx-ti-state--available{background:var(--discover-up-soft);color:var(--discover-up)}
 .dx-ti-state--lowConfidence{background:var(--discover-warm-soft);color:var(--discover-warm)}
@@ -1208,13 +1208,13 @@ body.dx-feed-aktiv{overflow:hidden}
 .dx-chip i{font-style:normal;font-size:11px;color:var(--discover-dim)}
 
 .dx-foot{
-  margin:70px var(--discover-gutter) 0;padding-top:26px;border-top:1px solid var(--discover-line);
+  margin:70px var(--discover-gutter) 0;padding-top:20px;border-top:1px solid var(--discover-line);
   font-size:11.5px;line-height:1.7;color:var(--discover-dim);max-width:110ch;
 }
 .dx-foot b{color:var(--discover-muted);font-weight:600}
 
 /* Filterleiste der Kategorieseiten */
-.dx-filters{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px var(--discover-gutter) 18px}
+.dx-filters{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px var(--discover-gutter) 14px}
 .dx-filters::-webkit-scrollbar{display:none}
 .dx-filters button{
   flex:0 0 auto;border:1px solid var(--discover-line);background:transparent;color:var(--discover-muted);
@@ -1273,12 +1273,12 @@ body.dx-feed-aktiv{overflow:hidden}
      drei Werte und ein Nachzuegler. */
   .dx-zeitachse{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 8px}
   .dx-zeitachse span{font-size:9.5px;letter-spacing:.08em}
-  .dx-zeitachse b{font-size:17px}
+  .dx-zeitachse b{font-size:15.5px}
   /* Vier Antworten sollen auf einen Blick zu sehen sein - untereinander
      waeren es vier Bildschirmdrittel und damit kein Ueberblick mehr. */
   .dx-30{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .dx-30-zelle{padding:16px 15px 14px;gap:6px}
-  .dx-30-wert{font-size:20px}
+  .dx-30-zelle{padding:12px 15px 11px;gap:6px}
+  .dx-30-wert{font-size:17.5px}
   .dx-30-beleg{font-size:11.5px}
   .dx-was summary{font-size:11px}
   .dx-searchbtn kbd{display:none}
@@ -1287,33 +1287,33 @@ body.dx-feed-aktiv{overflow:hidden}
      "Letzter Handelstag") - es bleibt auch auf dem Telefon stehen; der
      Zusatz dahinter darf notfalls abgeschnitten werden. */
   .dx-status b{display:inline}
-  .dx-rail-section{margin-top:30px;scroll-margin-top:150px}
-  .dx-rail{padding-bottom:18px}
+  .dx-rail-section{margin-top:23px;scroll-margin-top:150px}
+  .dx-rail{padding-bottom:14px}
   /* Zugeklappt ist der Hinweis ein Satz. Das Pluszeichen sagt, dass es
      weitergeht - sonst waere der Rest verschwunden statt verstaut. */
-  .dx-inline-note{margin-top:12px;font-size:11px;line-height:1.5;padding-left:11px}
+  .dx-inline-note{margin-top:9px;font-size:11px;line-height:1.5;padding-left:11px}
   .dx-inline-note summary{cursor:pointer;position:relative;padding-right:20px}
   .dx-inline-note summary b{white-space:nowrap}
-  .dx-inline-note summary::after{content:"+";position:absolute;right:0;top:0;font-size:14px;color:var(--discover-muted)}
+  .dx-inline-note summary::after{content:"+";position:absolute;right:0;top:0;font-size:13.5px;color:var(--discover-muted)}
   .dx-inline-note[open] summary::after{content:"–"}
   /* Die Eingangsfläche auf dem Telefon: Wirkung ja, aber nach einem Daumen-
      wisch muss die erste Reihe da sein. Deshalb kürzere Typo, Kennzahlen
      nebeneinander statt untereinander, flacherer Chart. */
   .dx-hero{display:block}
-  .dx-hero-inner{grid-template-columns:1fr;gap:12px;padding:20px var(--discover-gutter) 28px}
+  .dx-hero-inner{grid-template-columns:1fr;gap:9px 12px;padding:15px var(--discover-gutter) 21px}
   .dx-hero-media{min-height:0;order:2;gap:8px}
   /* Die Renditeleiter braucht mehr Hoehe als die Linie: bei 92 px wird
      ihre Beschriftung flachgedrueckt (viewBox 640x320 ohne Seitenverhaeltnis). */
   .dx-hero-chart{height:92px}
   .dx-hero-chart[data-art="ladder"]{height:124px}
   .dx-hero-copy{order:1}
-  .dx-hero-title{font-size:clamp(30px,8.4vw,40px);margin-bottom:6px}
-  .dx-hero-sym{margin-bottom:14px;font-size:11px}
-  .dx-hero-line{font-size:17px;margin-bottom:14px;max-width:22ch}
-  .dx-kicker{margin-bottom:12px;font-size:10px;letter-spacing:.16em}
+  .dx-hero-title{font-size:clamp(23px,5.99vw,28.5px);margin-bottom:6px}
+  .dx-hero-sym{margin-bottom:11px;font-size:11px}
+  .dx-hero-line{font-size:15.5px;margin-bottom:11px;max-width:22ch}
+  .dx-kicker{margin-bottom:9px;font-size:10px;letter-spacing:.16em}
   .dx-hero-zahl{margin-bottom:8px}
-  .dx-hero-zahl b{font-size:38px}
-  .dx-hero-belege{gap:6px 18px;margin-bottom:20px;font-size:12px}
+  .dx-hero-zahl b{font-size:27px}
+  .dx-hero-belege{gap:6px 18px;margin-bottom:15px;font-size:12px}
   .dx-hero-belege li{font-size:12px}
   /* Die Bildunterschrift bleibt - aber auf zwei Zeilen. Der vollstaendige
      Wortlaut steht im title-Attribut und auf der Detailseite. */
@@ -1337,42 +1337,42 @@ body.dx-feed-aktiv{overflow:hidden}
      die erste Zeile muss sagen, WARUM diese Karte hier ist. Geaendert
      wird nur die Reihenfolge, nicht das Markup - die Vorlesereihenfolge
      bleibt damit dieselbe wie am Schreibtisch. */
-  .dx-poster .dx-sig{order:-1;margin-top:14px}
+  .dx-poster .dx-sig{order:-1;margin-top:11px}
   .dx-rank{--discover-card-width:206px}
   .dx-poster--wide{flex-basis:300px;width:300px}
   .dx-poster--wide .dx-poster-media{height:118px}
 
-  .dx-rank-num{flex-basis:54px;font-size:66px;-webkit-text-stroke-width:1.5px}
+  .dx-rank-num{flex-basis:54px;font-size:42.5px;-webkit-text-stroke-width:1.5px}
   .dx-rank .dx-poster{margin-left:-14px}
   .dx-poster-media{height:88px}
   .dx-reveal{display:none}
-  .dx-dhero-inner{grid-template-columns:1fr;gap:18px;align-items:start}
-  .dx-dhero-right{justify-items:start;gap:16px}
+  .dx-dhero-inner{grid-template-columns:1fr;gap:14px 18px;align-items:start}
+  .dx-dhero-right{justify-items:start;gap:12px 16px}
   .dx-dhero-score,.dx-price{text-align:left}
-  .dx-dhero-score b{font-size:44px}
-  .dx-dhero h1{font-size:clamp(30px,9vw,44px)}
+  .dx-dhero-score b{font-size:30.5px}
+  .dx-dhero h1{font-size:clamp(23px,6.24vw,30.5px)}
   .dx-price small{max-width:none}
-  .dx-why-lead{font-size:19px}
+  .dx-why-lead{font-size:17px}
   .dx-contrib{grid-template-columns:104px 1fr 42px}
   .dx-result{grid-template-columns:auto minmax(0,1fr) 64px 72px;gap:10px}
   .dx-result svg{width:74px;height:26px}
   .dx-search-inner{padding:8vh 18px 30px}
-  .dx-chapter{padding-top:34px}
+  .dx-chapter{padding-top:26px}
   .dx-sector{flex-basis:270px;width:270px}
 }
 @media (max-width:480px){
-  .dx-hero-title{font-size:clamp(30px,9vw,44px)}
+  .dx-hero-title{font-size:clamp(23px,6.24vw,30.5px)}
   /* Auf dem Telefon ist der Kopf einer Reihe EINE Zeile: Ueberschrift
      links, "Alle anzeigen" rechts. Vorher rutschte der Verweis in eine
      zweite Zeile und kostete je Reihe vierzig Pixel - gerade die, die der
      ersten Reihe fehlten, um noch im Bild zu beginnen. */
-  .dx-rail-head{flex-wrap:nowrap;align-items:baseline;gap:8px;padding-bottom:12px}
+  .dx-rail-head{flex-wrap:nowrap;align-items:baseline;gap:8px;padding-bottom:9px}
   .dx-rail-head p{display:none}
   .dx-rail-head h2{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   /* Der Name der Sammlung ist auf dem Telefon das Wichtigste in der
      Zeile - die Trefferzahl weicht, bevor der Name abgeschnitten wird. */
   .dx-rail-head .dx-rail-count{display:none}
-  .dx-rail-head h2{font-size:15.5px;letter-spacing:-.015em;gap:9px}
+  .dx-rail-head h2{font-size:14.5px;letter-spacing:-.015em;gap:9px}
   .dx-rail-head h2::before{width:6px;height:6px}
   .dx-rail-head .dx-more{margin-left:auto;flex:0 0 auto}
 }
@@ -1413,22 +1413,22 @@ body.dx-feed-aktiv{overflow:hidden}
    nicht gibt.
    ========================================================================= */
 .dx-hero--schmal{
-  min-height:0;display:block;padding:56px var(--discover-gutter) 8px;
+  min-height:0;display:block;padding:42px var(--discover-gutter) 8px;
   border-bottom:1px solid var(--discover-line)
 }
 .dx-hero--schmal h1{
-  margin:6px 0 8px;font-size:clamp(28px,4vw,48px);line-height:1.05;
+  margin:6px 0 8px;font-size:clamp(22px,2.71vw,32.5px);line-height:1.05;
   letter-spacing:-.02em;color:var(--discover-text)
 }
 .dx-hero-kicker{
   margin:0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;
   color:var(--discover-dim)
 }
-.dx-hero-sub{margin:0;font-size:15px;line-height:1.5;color:var(--discover-muted);max-width:62ch}
+.dx-hero-sub{margin:0;font-size:14.5px;line-height:1.5;color:var(--discover-muted);max-width:62ch}
 
 .dx-stammdaten{
   display:grid;grid-template-columns:minmax(150px,auto) 1fr;gap:10px 24px;
-  margin:0;font-size:14px;max-width:72ch
+  margin:0;font-size:13.5px;max-width:72ch
 }
 .dx-stammdaten dt{color:var(--discover-dim)}
 .dx-stammdaten dd{
@@ -1439,9 +1439,9 @@ body.dx-feed-aktiv{overflow:hidden}
 /* Was vorliegt und was nicht - mit Begruendung in derselben Zeile. Die
    Unterscheidung haengt nicht an der Farbe allein: "liegt vor" und "liegt
    nicht vor" stehen im Text. */
-.dx-kann{list-style:none;margin:0;padding:0;display:grid;gap:12px;max-width:72ch}
+.dx-kann{list-style:none;margin:0;padding:0;display:grid;gap:9px 12px;max-width:72ch}
 .dx-kann li{
-  font-size:14px;line-height:1.55;color:var(--discover-muted);
+  font-size:13.5px;line-height:1.55;color:var(--discover-muted);
   padding-left:20px;position:relative
 }
 .dx-kann li::before{
@@ -1555,41 +1555,41 @@ body.dx-feed-aktiv{overflow:hidden}
 .dx-micro--down .dx-art-node{fill:var(--discover-down)}
 
 /* ----------------------------------------------------------- Themenwelt */
-.dx-theme{position:relative;margin:56px 0 0;padding:34px 0 6px;isolation:isolate}
+.dx-theme{position:relative;margin:42px 0 0;padding:26px 0 6px;isolation:isolate}
 .dx-theme-bg{position:absolute;inset:0;z-index:-1;
   background:radial-gradient(70% 60% at 12% 0%, var(--w-glow), transparent 60%),
              linear-gradient(180deg, var(--w-soft), transparent 70%);
   border-top:1px solid var(--discover-line)}
-.dx-theme-head{position:relative;padding:0 var(--discover-gutter) 18px;max-width:780px}
+.dx-theme-head{position:relative;padding:0 var(--discover-gutter) 14px;max-width:780px}
 .dx-theme-head .dx-kicker{margin-bottom:10px}
-.dx-theme-head h2{font-size:clamp(26px,3.4vw,40px);letter-spacing:-.025em;line-height:1.05;margin:0 0 10px;
+.dx-theme-head h2{font-size:clamp(21px,2.42vw,28.5px);letter-spacing:-.025em;line-height:1.05;margin:0 0 10px;
   font-weight:800}
-.dx-theme-lead{font-size:16px;color:var(--discover-text);opacity:.85;margin:0 0 8px;line-height:1.5}
-.dx-theme-note{font-size:11.5px;color:var(--discover-dim);margin:0 0 14px;line-height:1.5}
+.dx-theme-lead{font-size:15px;color:var(--discover-text);opacity:.85;margin:0 0 8px;line-height:1.5}
+.dx-theme-note{font-size:11.5px;color:var(--discover-dim);margin:0 0 11px;line-height:1.5}
 .dx-theme-head .dx-more{display:inline-flex}
 
 /* --------------------------------------------------------- Grosse Karte */
-.dx-featured{position:relative;margin:56px var(--discover-gutter) 0;isolation:isolate}
+.dx-featured{position:relative;margin:42px var(--discover-gutter) 0;isolation:isolate}
 .dx-featured-bg{position:absolute;inset:0;z-index:-1;border-radius:var(--discover-radius-lg);
   background:radial-gradient(80% 90% at 80% 10%, var(--w-glow), transparent 62%),
              linear-gradient(180deg,var(--discover-surface),var(--discover-bg-2));
   border:1px solid var(--discover-line)}
-.dx-featured-card{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:28px;padding:34px;
+.dx-featured-card{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:21px 28px;padding:26px 34px;
   text-decoration:none;color:var(--discover-text);border-radius:var(--discover-radius-lg);
   transition:transform var(--discover-motion-normal) var(--discover-ease)}
 .dx-featured-card:hover{transform:translateY(-3px)}
 .dx-featured-card:focus-visible{outline:2px solid var(--w);outline-offset:4px}
-.dx-featured-name{font-size:clamp(30px,4vw,48px);letter-spacing:-.03em;line-height:1;margin:0 0 8px;font-weight:800}
-.dx-featured-copy .dx-was-line{margin:0;font-size:14px;-webkit-line-clamp:2}
-.dx-featured-story{font-size:19px;font-weight:600;margin:14px 0 10px;display:flex;gap:10px;align-items:baseline;line-height:1.3}
+.dx-featured-name{font-size:clamp(23px,2.71vw,32.5px);letter-spacing:-.03em;line-height:1;margin:0 0 8px;font-weight:800}
+.dx-featured-copy .dx-was-line{margin:0;font-size:13.5px;-webkit-line-clamp:2}
+.dx-featured-story{font-size:17px;font-weight:600;margin:11px 0 10px;display:flex;gap:10px;align-items:baseline;line-height:1.3}
 .dx-featured-zahl{display:flex;align-items:baseline;gap:10px;margin:6px 0 8px}
-.dx-featured-zahl b{font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.dx-featured-zahl b{font-size:30.5px;font-weight:800;letter-spacing:-.03em;line-height:1}
 .dx-featured-zahl b.up{color:var(--discover-up)}
 .dx-featured-zahl b.down{color:var(--discover-down)}
 .dx-featured-zahl span{color:var(--discover-dim);font-size:13px}
 .dx-featured-copy .dx-zusatz{margin:0}
 .dx-featured-cta{margin-top:18px;display:inline-flex}
-.dx-featured-media{display:flex;flex-direction:column;justify-content:flex-end;gap:10px;min-height:220px;color:var(--w)}
+.dx-featured-media{display:flex;flex-direction:column;justify-content:flex-end;gap:10px;min-height:180px;color:var(--w)}
 .dx-featured-media svg{width:100%;height:220px;display:block}
 .dx-featured-caption{font-size:11px;color:var(--discover-dim);margin:0;line-height:1.5}
 
@@ -1600,14 +1600,14 @@ body.dx-feed-aktiv{overflow:hidden}
   background:radial-gradient(90% 80% at 50% 110%, rgba(111,157,255,.22), transparent 60%),
              linear-gradient(180deg,var(--discover-surface-2),var(--discover-bg-2));
   border:1px solid var(--discover-line-strong);border-radius:var(--discover-radius-lg)}
-.dx-immersive-inner{position:relative;padding:56px 34px;text-align:center;max-width:640px;margin:0 auto}
-.dx-immersive h2{font-size:clamp(28px,4vw,46px);letter-spacing:-.03em;line-height:1.02;margin:0 0 12px;font-weight:800}
-.dx-immersive-lead{color:var(--discover-dim);font-size:16px;margin:0 0 22px;line-height:1.5}
+.dx-immersive-inner{position:relative;padding:42px 34px;text-align:center;max-width:640px;margin:0 auto}
+.dx-immersive h2{font-size:clamp(22px,2.74vw,31.5px);letter-spacing:-.03em;line-height:1.02;margin:0 0 9px;font-weight:800}
+.dx-immersive-lead{color:var(--discover-dim);font-size:15px;margin:0 0 17px;line-height:1.5}
 .dx-immersive .dx-cta{justify-content:center}
 
 /* --------------------------------------------------- Zuletzt angesehen */
-.dx-recent{margin:36px 0 0;padding:0 var(--discover-gutter)}
-.dx-recent .dx-rail-head{padding:0 0 12px}
+.dx-recent{margin:27px 0 0;padding:0 var(--discover-gutter)}
+.dx-recent .dx-rail-head{padding:0 0 9px}
 .dx-recent-clear{margin-left:auto;background:none;border:1px solid var(--discover-line);
   color:var(--discover-dim);border-radius:999px;padding:6px 12px;font-size:11.5px;cursor:pointer;
   font-family:inherit}
@@ -1629,23 +1629,23 @@ body.dx-feed-aktiv{overflow:hidden}
 
 /* --------------------------------------------------------------- Mobil */
 @media (max-width:860px){
-  .dx-featured{margin:40px var(--discover-gutter) 0}
-  .dx-featured-card{grid-template-columns:1fr;padding:22px 20px 24px;gap:14px}
+  .dx-featured{margin:30px var(--discover-gutter) 0}
+  .dx-featured-card{grid-template-columns:1fr;padding:17px 20px 18px;gap:11px 14px}
   .dx-featured-media{min-height:0}
   .dx-featured-media svg{height:150px}
-  .dx-featured-name{font-size:clamp(28px,8vw,36px)}
-  .dx-featured-story{font-size:17px}
-  .dx-featured-zahl b{font-size:36px}
-  .dx-theme{margin-top:40px;padding-top:26px}
-  .dx-theme-head h2{font-size:26px}
-  .dx-theme-lead{font-size:14.5px}
+  .dx-featured-name{font-size:clamp(22px,5.78vw,26px)}
+  .dx-featured-story{font-size:15.5px}
+  .dx-featured-zahl b{font-size:26px}
+  .dx-theme{margin-top:30px;padding-top:20px}
+  .dx-theme-head h2{font-size:21px}
+  .dx-theme-lead{font-size:14px}
   .dx-theme-note{font-size:11px}
-  .dx-immersive{margin:44px var(--discover-gutter) 0}
-  .dx-immersive-inner{padding:40px 22px}
-  .dx-immersive h2{font-size:30px}
-  .dx-immersive-lead{font-size:14.5px}
+  .dx-immersive{margin:33px var(--discover-gutter) 0}
+  .dx-immersive-inner{padding:30px 22px}
+  .dx-immersive h2{font-size:23px}
+  .dx-immersive-lead{font-size:14px}
   .dx-poster .dx-was-line{font-size:11.5px}
-  .dx-recent{margin-top:26px}
+  .dx-recent{margin-top:20px}
 }
 
 /* ------------------------------------------------ Kursreihe wird geladen
@@ -1719,25 +1719,25 @@ body.dx-feed-aktiv{overflow:hidden}
 .dx-hook-mark { flex:0 0 auto; width:8px; height:8px; margin-top:6px; border-radius:2px; background:#e8b44c; transform:rotate(45deg); }
 .dx-hook-src, .dx-hero-hook-src { color:var(--discover-dim); font-size:12px; }
 .dx-poster .dx-hook { margin:4px 0 6px; }
-.dx-poster--wide .dx-hook { font-size:14px; }
-.dx-hero-hook { display:flex; gap:10px; align-items:flex-start; margin:10px 0 0; max-width:560px; font-size:15px; line-height:1.4; color:var(--discover-text); }
+.dx-poster--wide .dx-hook { font-size:13.5px; }
+.dx-hero-hook { display:flex; gap:10px; align-items:flex-start; margin:10px 0 0; max-width:560px; font-size:14.5px; line-height:1.4; color:var(--discover-text); }
 .dx-hero-hook .dx-hook-mark { margin-top:8px; }
-.dx-feed-hook { margin-top:10px; font-size:15px; }
+.dx-feed-hook { margin-top:10px; font-size:14.5px; }
 
 /* Eingangsflaeche: groesser, cineastischer */
 /* V4: die Positionierungszeile (§4) steht ueber der Eingangsflaeche; damit
    die erste Reihe am Schreibtisch im ersten Bild bleibt, gibt die Flaeche
    die Hoehe der Zeile ab. */
 .dx-hero { --discover-hero-height:min(62vh,600px); }
-.dx-hero-title { font-size:clamp(40px,5.6vw,80px); letter-spacing:-.02em; line-height:.98; }
+.dx-hero-title { font-size:clamp(28.5px,3.53vw,50.5px); letter-spacing:-.02em; line-height:.98; }
 /* Auf dem Desktop bleibt die erste Reihe unter der Eingangsflaeche sichtbar
    (angeschnitten, wie bei einer Streaming-Startseite): kompaktere Innenabstaende. */
 @media (min-width:861px) {
-  .dx-hero-inner { padding:36px var(--discover-gutter) 52px; gap:40px; }
-  .dx-hero-sym { margin-bottom:16px; }
-  .dx-hero-line { margin-bottom:18px; }
-  .dx-hero-zahl b { font-size:clamp(40px,4.6vw,60px); }
-  .dx-hero-media { min-height:260px; }
+  .dx-hero-inner { padding:27px var(--discover-gutter) 39px; gap:30px 40px; }
+  .dx-hero-sym { margin-bottom:12px; }
+  .dx-hero-line { margin-bottom:14px; }
+  .dx-hero-zahl b { font-size:clamp(28.5px,3.03vw,39.5px); }
+  .dx-hero-media { min-height:213px; }
   .dx-hero-chart { height:clamp(200px,28vh,300px); }
   .dx-page > .dx-inline-note:first-child { margin-top:0; }
   /* Die erste Reihe schiebt sich in den Verlauf der Eingangsflaeche. */
@@ -1747,27 +1747,27 @@ body.dx-feed-aktiv{overflow:hidden}
      angeschnittene erste Reihe frei bleibt. */
   .dx-hero-nav { left:auto; right:var(--discover-gutter); bottom:auto; top:26px; }
 }
-@media (max-width:860px) { .dx-hero-title { font-size:clamp(34px,10vw,52px); } }
+@media (max-width:860px) { .dx-hero-title { font-size:clamp(25px,6.73vw,35px); } }
 
 /* Story-Flaeche: DIE ENTWICKLUNG */
-.dx-story-surface { position:relative; margin:56px 0; padding:0 var(--discover-gutter); }
+.dx-story-surface { position:relative; margin:42px 0; padding:0 var(--discover-gutter); }
 .dx-story-bg { position:absolute; inset:0; background:
   radial-gradient(60% 120% at 12% 0%, var(--world-soft), transparent 60%),
   linear-gradient(180deg, transparent, rgba(232,180,76,.06) 40%, transparent); pointer-events:none; }
-.dx-story-card { position:relative; display:grid; grid-template-columns:1.1fr 1fr; gap:36px; align-items:center;
-  padding:40px; border-radius:var(--discover-radius-lg); background:linear-gradient(135deg,var(--discover-surface),var(--discover-bg-2));
+.dx-story-card { position:relative; display:grid; grid-template-columns:1.1fr 1fr; gap:27px 36px; align-items:center;
+  padding:30px 40px; border-radius:var(--discover-radius-lg); background:linear-gradient(135deg,var(--discover-surface),var(--discover-bg-2));
   border:1px solid var(--discover-line); color:inherit; text-decoration:none; overflow:hidden; }
 .dx-story-card:hover { border-color:var(--discover-line-strong); }
-.dx-story-name { font-size:clamp(30px,3.6vw,52px); line-height:1; letter-spacing:-.02em; margin:6px 0 4px; }
-.dx-story-sub { color:var(--discover-muted); margin:0 0 18px; font-size:14px; }
-.dx-story-list { list-style:none; margin:0 0 22px; padding:0; display:grid; gap:10px; }
-.dx-story-list li { display:flex; gap:12px; align-items:flex-start; font-size:17px; line-height:1.4; }
+.dx-story-name { font-size:clamp(23px,2.42vw,35px); line-height:1; letter-spacing:-.02em; margin:6px 0 4px; }
+.dx-story-sub { color:var(--discover-muted); margin:0 0 14px; font-size:13.5px; }
+.dx-story-list { list-style:none; margin:0 0 17px; padding:0; display:grid; gap:10px; }
+.dx-story-list li { display:flex; gap:9px 12px; align-items:flex-start; font-size:15.5px; line-height:1.4; }
 .dx-story-list .dx-story-dot { margin-top:8px; background:var(--world,#e8b44c); }
-.dx-story-list--detail li { font-size:16px; }
+.dx-story-list--detail li { font-size:15px; }
 .dx-story-list--detail small { color:var(--discover-dim); white-space:nowrap; margin-left:auto; padding-left:12px; }
-.dx-story-caption { color:var(--discover-dim); font-size:12px; margin:12px 0 0; }
+.dx-story-caption { color:var(--discover-dim); font-size:12px; margin:9px 0 0; }
 .dx-story-cta { align-self:flex-start; }
-@media (max-width:860px) { .dx-story-card { grid-template-columns:1fr; padding:24px; gap:22px; } .dx-story-list li { font-size:15px; } }
+@media (max-width:860px) { .dx-story-card { grid-template-columns:1fr; padding:18px 24px; gap:17px 22px; } .dx-story-list li { font-size:14.5px; } }
 
 /* Damals vs. heute */
 .dx-damals { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
@@ -1780,72 +1780,72 @@ body.dx-feed-aktiv{overflow:hidden}
 .dx-damals tbody th span { display:block; color:var(--discover-dim); font-size:12px; font-weight:400; }
 .dx-damals td b { display:block; }
 .dx-damals td span { display:block; color:var(--discover-dim); font-size:12px; }
-.dx-damals--gross td, .dx-damals--gross th { padding:14px 10px; font-size:17px; }
-.dx-damals--gross tbody th { font-size:15px; }
+.dx-damals--gross td, .dx-damals--gross th { padding:11px 10px; font-size:15.5px; }
+.dx-damals--gross tbody th { font-size:14.5px; }
 .dx-damals .up { color:var(--discover-up); } .dx-damals .down { color:var(--discover-down); }
-@media (max-width:640px) { .dx-damals--gross td, .dx-damals--gross th { padding:10px 6px; font-size:14px; } .dx-damals thead th b { font-size:12px; } }
+@media (max-width:640px) { .dx-damals--gross td, .dx-damals--gross th { padding:10px 6px; font-size:13.5px; } .dx-damals thead th b { font-size:12px; } }
 
 /* Kapitel-Kicker/Lead */
 .dx-chapter > .dx-kicker { margin-bottom:6px; color:var(--world,#e8b44c); }
-.dx-chapter-lead { color:var(--discover-muted); font-size:15px; line-height:1.5; margin:0 0 18px; max-width:720px; }
+.dx-chapter-lead { color:var(--discover-muted); font-size:14.5px; line-height:1.5; margin:0 0 14px; max-width:720px; }
 
 /* Journey */
-.dx-journey { margin:8px 0 20px; }
+.dx-journey { margin:8px 0 15px; }
 .dx-journey-tabs { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:14px; }
 .dx-journey-tab { border:1px solid var(--discover-line); background:transparent; color:var(--discover-muted); border-radius:999px;
   padding:7px 12px; font:inherit; font-size:13px; cursor:pointer; }
 .dx-journey-tab[aria-selected="true"] { background:var(--discover-text); color:var(--discover-on-text); border-color:transparent; }
-.dx-journey-bild { background:var(--discover-surface); border:1px solid var(--discover-line); border-radius:var(--discover-radius); padding:16px; }
+.dx-journey-bild { background:var(--discover-surface); border:1px solid var(--discover-line); border-radius:var(--discover-radius); padding:12px 16px; }
 .dx-journey-svg { width:100%; height:auto; display:block; }
 .dx-journey-bar { fill:var(--world,#e8b44c); opacity:.72; }
 .dx-journey-bar.last { opacity:1; }
 .dx-journey-bar.down { fill:var(--discover-down); }
 .dx-journey-axis { stroke:var(--discover-line-strong); stroke-width:1; }
 .dx-journey-year { fill:var(--discover-dim); font-size:11px; }
-.dx-journey-doppel { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.dx-journey-doppel { display:grid; grid-template-columns:1fr 1fr; gap:12px 16px; }
 .dx-journey-doppel h4 { margin:0 0 6px; font-size:13px; color:var(--discover-muted); font-weight:500; }
 @media (max-width:640px) { .dx-journey-doppel { grid-template-columns:1fr; } }
-.dx-journey-legende { display:flex; gap:22px; flex-wrap:wrap; margin:12px 0 0; font-size:14px; color:var(--discover-muted); }
+.dx-journey-legende { display:flex; gap:17px 22px; flex-wrap:wrap; margin:9px 0 0; font-size:13.5px; color:var(--discover-muted); }
 .dx-journey-legende b { color:var(--discover-text); margin-right:6px; }
 .dx-journey-legende .up b, .dx-journey-legende .up { color:var(--discover-up); }
 .dx-journey-legende .down b, .dx-journey-legende .down { color:var(--discover-down); }
 .dx-journey-frage { margin:10px 0 0; color:var(--discover-dim); font-size:13px; }
 
 /* Kurs + Fundamentals */
-.dx-pvf { margin:26px 0 8px; padding:18px 20px; border-radius:var(--discover-radius); background:linear-gradient(135deg,rgba(232,180,76,.10),rgba(111,157,255,.08)); border:1px solid var(--discover-line); }
-.dx-pvf h3 { margin:0 0 14px; font-size:16px; line-height:1.4; }
-.dx-pvf-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px; }
+.dx-pvf { margin:20px 0 8px; padding:14px 20px; border-radius:var(--discover-radius); background:linear-gradient(135deg,rgba(232,180,76,.10),rgba(111,157,255,.08)); border:1px solid var(--discover-line); }
+.dx-pvf h3 { margin:0 0 11px; font-size:15px; line-height:1.4; }
+.dx-pvf-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:11px 14px; }
 .dx-pvf-grid span { display:block; color:var(--discover-muted); font-size:12px; margin-bottom:4px; }
-.dx-pvf-grid b { font-size:24px; }
+.dx-pvf-grid b { font-size:20px; }
 
 /* Health (Heute) */
-.dx-health { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:6px 0 18px; }
-.dx-health-zelle { padding:14px; border-radius:var(--discover-radius); background:var(--discover-surface); border:1px solid var(--discover-line); }
-.dx-health-zelle .dx-30-wert { display:block; font-size:20px; margin:4px 0 6px; }
+.dx-health { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:6px 0 14px; }
+.dx-health-zelle { padding:11px 14px; border-radius:var(--discover-radius); background:var(--discover-surface); border:1px solid var(--discover-line); }
+.dx-health-zelle .dx-30-wert { display:block; font-size:17.5px; margin:4px 0 6px; }
 .dx-health-zelle[data-grade="Sehr stark"] .dx-30-wert, .dx-health-zelle[data-grade="Stark"] .dx-30-wert, .dx-health-zelle[data-grade="Sehr solide"] .dx-30-wert, .dx-health-zelle[data-grade="Rueckkaeufe"] .dx-30-wert { color:var(--discover-up); }
 .dx-health-zelle[data-grade="Angespannt"] .dx-30-wert, .dx-health-zelle[data-grade="Negativ"] .dx-30-wert, .dx-health-zelle[data-grade="Ruecklaeufig"] .dx-30-wert { color:var(--discover-down); }
 .dx-health-zelle[data-grade="Belastet"] .dx-30-wert, .dx-health-zelle[data-grade="Hoch"] .dx-30-wert, .dx-health-zelle[data-grade="Moderat"] .dx-30-wert { color:var(--discover-warm); }
 .dx-firma--heute { grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); }
 
 /* Bewertung */
-.dx-bewertung-satz { font-size:18px; line-height:1.45; margin:0 0 18px; padding:16px 18px; border-left:3px solid var(--world,#e8b44c); background:var(--discover-surface); border-radius:0 var(--discover-radius) var(--discover-radius) 0; }
+.dx-bewertung-satz { font-size:16.5px; line-height:1.45; margin:0 0 14px; padding:12px 18px; border-left:3px solid var(--world,#e8b44c); background:var(--discover-surface); border-radius:0 var(--discover-radius) var(--discover-radius) 0; }
 .dx-bewertung-satz[data-stufe="hoch"] { border-left-color:var(--discover-warm); }
 .dx-bewertung-satz[data-stufe="niedrig"] { border-left-color:var(--discover-up); }
 
 /* Next Discovery */
-.dx-chapter--next .dx-rail-head { margin-top:18px; }
+.dx-chapter--next .dx-rail-head { margin-top:14px; }
 .dx-because .dx-rail-head h2 { color:var(--discover-text); }
 
 /* Hinweis unter "Damals vs. heute": Split oder Kapitalmassnahme im Zeitraum */
-.dx-damals-note { margin:12px 0 0; padding:10px 12px; border-left:2px solid #e8b44c; background:rgba(232,180,76,.08); color:var(--discover-muted); font-size:13px; line-height:1.5; }
+.dx-damals-note { margin:9px 0 0; padding:10px 12px; border-left:2px solid #e8b44c; background:rgba(232,180,76,.08); color:var(--discover-muted); font-size:13px; line-height:1.5; }
 .dx-journey-caveat { margin:8px 0 0; color:var(--discover-muted); font-size:12.5px; line-height:1.5; border-left:2px solid #e8b44c; padding-left:10px; }
 /* Weiter entdecken: lange Gruppentitel (Themenname) duerfen umbrechen */
 .dx-chapter--next .dx-rail-head { flex-wrap:wrap; }
 .dx-chapter--next .dx-rail-head h2 { white-space:normal; overflow:visible; text-overflow:clip; }
 /* Aktienseite: der fundamentale Satz im Kopf */
-.dx-dhero-hook { display:flex; gap:10px; align-items:flex-start; margin:8px 0 14px; max-width:620px; font-size:16px; line-height:1.4; color:var(--discover-text); }
+.dx-dhero-hook { display:flex; gap:10px; align-items:flex-start; margin:8px 0 11px; max-width:620px; font-size:15px; line-height:1.4; color:var(--discover-text); }
 .dx-dhero-hook .dx-hook-mark { margin-top:8px; }
-@media (max-width:860px) { .dx-dhero-hook { font-size:15px; margin:6px 0 12px; } }
+@media (max-width:860px) { .dx-dhero-hook { font-size:14.5px; margin:6px 0 9px; } }
 /* Hook: die Quelle (Geschaeftsjahre) steht als eigene Zeile unter dem Satz */
 .dx-hero-hook, .dx-dhero-hook, .dx-hook { flex-wrap:wrap; }
 .dx-hero-hook .dx-hero-hook-src, .dx-dhero-hook .dx-hero-hook-src, .dx-hook .dx-hook-src { flex-basis:100%; padding-left:18px; margin-top:2px; }
@@ -1854,11 +1854,11 @@ body.dx-feed-aktiv{overflow:hidden}
 .dx-story-media { min-width:0; overflow-x:auto; }
 .dx-story-caption { overflow-wrap:anywhere; }
 @media (max-width:640px) {
-  .dx-story-card { padding:20px 16px; }
+  .dx-story-card { padding:15px 16px; }
   .dx-story-card .dx-damals th, .dx-story-card .dx-damals td { padding:9px 4px; font-size:13.5px; }
   .dx-story-card .dx-damals thead th { font-size:10.5px; letter-spacing:.04em; }
   .dx-story-caption { font-size:11.5px; }
-  .dx-story-name { font-size:clamp(26px,7.6vw,34px); }
+  .dx-story-name { font-size:clamp(21px,5.59vw,25px); }
 }
 /* Hook auf der Karte: buendig mit Satz und Zahl */
 .dx-poster .dx-hook { margin:6px 16px 6px; }
@@ -1866,14 +1866,14 @@ body.dx-feed-aktiv{overflow:hidden}
 /* Telefon: die Eingangsflaeche bleibt kompakt genug, dass die erste Reihe
    im ersten Bild beginnt (Browser-QA: Reihenkopf < 844 px). */
 @media (max-width:860px) {
-  .dx-hero-inner { padding:16px var(--discover-gutter) 18px; gap:8px; }
+  .dx-hero-inner { padding:12px var(--discover-gutter) 14px; gap:8px; }
   .dx-hero-line { margin-bottom:10px; }
-  .dx-hero-hook { margin:4px 0 6px; font-size:14.5px; }
+  .dx-hero-hook { margin:4px 0 6px; font-size:14px; }
   .dx-hero-hook .dx-hero-hook-src { font-size:11.5px; margin-top:0; }
-  .dx-hero-belege { margin-bottom:12px; }
+  .dx-hero-belege { margin-bottom:9px; }
   .dx-hero-caption { display:none; }
   .dx-hero-live-label { margin-top:2px; }
-  .dx-page > .dx-rail-section:first-child { margin-top:18px; }
+  .dx-page > .dx-rail-section:first-child { margin-top:14px; }
 }
 /* Hook-Layout: Marke links, Satz rechts, Quelle darunter in der Satzspalte */
 .dx-hero-hook, .dx-dhero-hook, .dx-poster .dx-hook, .dx-feed-hook {
@@ -1922,16 +1922,16 @@ body.dx-feed-aktiv{overflow:hidden}
 .dx-hero-nav button:focus-visible{outline:2px solid var(--w-2,#93a9ff);outline-offset:-6px}
 @media (max-width:860px){
   .dx-hero-nav{bottom:4px}
-  .dx-hero-slide{padding-bottom:36px}
+  .dx-hero-slide{padding-bottom:27px}
 }
 
 /* V4 §4: die Positionierung - ein Satz ueber der Eingangsflaeche. */
-.dx-positioning{padding:14px var(--discover-gutter) 0;max-width:1400px;margin:0 auto}
-.dx-positioning-line{margin:0;font-size:15px;line-height:1.35;color:var(--discover-text);font-weight:600;letter-spacing:-.01em}
+.dx-positioning{padding:11px var(--discover-gutter) 0;max-width:1400px;margin:0 auto}
+.dx-positioning-line{margin:0;font-size:14.5px;line-height:1.35;color:var(--discover-text);font-weight:600;letter-spacing:-.01em}
 .dx-positioning-second{margin:2px 0 0;font-size:12px;color:var(--discover-dim)}
 @media (max-width:860px){
   .dx-positioning{padding-top:10px}
-  .dx-positioning-line{font-size:14px}
+  .dx-positioning-line{font-size:13.5px}
   .dx-positioning-second{display:none}
 }
 
@@ -1952,9 +1952,9 @@ body.dx-feed-aktiv{overflow:hidden}
 .dx-chart:has(.dx-range-chart-wrap),.dx-chart:has(.dx-intraday){background:transparent;border:0;padding:0}
 .dx-chart .dx-intraday{margin:0 -4px}
 .dx-chart-hero{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 18px;margin:0 0 10px}
-.dx-chart-hero-preis{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
-.dx-chart-hero-preis > b{font-size:clamp(30px,4.2vw,44px);letter-spacing:-.02em;line-height:1;color:var(--discover-text)}
-.dx-chart-hero-preis > span.num{font-size:clamp(17px,2.2vw,22px);font-weight:700}
+.dx-chart-hero-preis{display:flex;align-items:baseline;gap:9px 12px;flex-wrap:wrap}
+.dx-chart-hero-preis > b{font-size:clamp(23px,2.91vw,30.5px);letter-spacing:-.02em;line-height:1;color:var(--discover-text)}
+.dx-chart-hero-preis > span.num{font-size:clamp(15.5px,1.9vw,19px);font-weight:700}
 .dx-chart-hero-wort{font-size:13px;color:var(--discover-dim)}
 .dx-chart-hero-meta{font-size:11.5px;color:var(--discover-dim);display:flex;align-items:center;flex-wrap:wrap;gap:4px}
 .dx-chart-hero-meta .dx-live-label{position:static;display:inline;text-transform:none;letter-spacing:0;font-size:inherit;color:var(--discover-muted)}
@@ -1974,19 +1974,19 @@ body.dx-feed-aktiv{overflow:hidden}
 .dx-pro-toggle{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--discover-muted);margin:10px 0 4px;cursor:pointer}
 .dx-pro-toggle input{accent-color:var(--w,#6f9dff);width:16px;height:16px}
 @media (max-width:860px){
-  .dx-chart-hero-preis > b{font-size:32px}
+  .dx-chart-hero-preis > b{font-size:24px}
   .dx-range-chart{aspect-ratio:640/240}
-  .dx-range-axis{font-size:15px}
-  .dx-range-date{font-size:14px}
+  .dx-range-axis{font-size:14.5px}
+  .dx-range-date{font-size:13.5px}
 }
 
 /* V4 §11: Daten & Quellen */
-.dx-daten h1{font-size:clamp(28px,4vw,40px);margin:18px 0 8px;letter-spacing:-.02em}
-.dx-daten-lead{max-width:70ch;color:var(--discover-muted);font-size:15px;line-height:1.6;margin-bottom:28px}
-.dx-daten-abschnitt{max-width:80ch;padding:22px 0;border-top:1px solid var(--discover-line)}
-.dx-daten-abschnitt h2{font-size:18px;margin:0 0 10px}
-.dx-daten-abschnitt p{color:var(--discover-muted);line-height:1.65;font-size:14px;margin:0 0 10px}
-.dx-daten-zeile{display:grid;grid-template-columns:minmax(120px,180px) 1fr;gap:12px;font-size:13.5px;line-height:1.55;padding:6px 0;border-top:1px dashed color-mix(in srgb,var(--discover-ink) 6%,transparent)}
+.dx-daten h1{font-size:clamp(22px,2.85vw,28.5px);margin:14px 0 8px;letter-spacing:-.02em}
+.dx-daten-lead{max-width:70ch;color:var(--discover-muted);font-size:14.5px;line-height:1.6;margin-bottom:21px}
+.dx-daten-abschnitt{max-width:80ch;padding:17px 0;border-top:1px solid var(--discover-line)}
+.dx-daten-abschnitt h2{font-size:16.5px;margin:0 0 10px}
+.dx-daten-abschnitt p{color:var(--discover-muted);line-height:1.65;font-size:13.5px;margin:0 0 10px}
+.dx-daten-zeile{display:grid;grid-template-columns:minmax(120px,180px) 1fr;gap:9px 12px;font-size:13.5px;line-height:1.55;padding:6px 0;border-top:1px dashed color-mix(in srgb,var(--discover-ink) 6%,transparent)}
 .dx-daten-zeile b{color:var(--discover-text)}
 .dx-daten-zeile span{color:var(--discover-muted)}
 @media (max-width:860px){.dx-daten-zeile{grid-template-columns:1fr}}
@@ -2023,9 +2023,9 @@ body.dx-feed-aktiv{overflow:hidden}
   .dx-intraday-chart{max-height:none}
   .dx-range-axis{font-size:12px}
   .dx-range-date{font-size:11.5px}
-  .dx-chart-hero-preis > b{font-size:36px}
-  .dx-chart-hero-preis > span.num{font-size:19px}
-  .dx-chapter--chart{padding-top:22px}
+  .dx-chart-hero-preis > b{font-size:26px}
+  .dx-chart-hero-preis > span.num{font-size:17px}
+  .dx-chapter--chart{padding-top:17px}
 }
 .dx-range-axis--mid{opacity:.7}
 .dx-chart-hero-meta .dx-live-label{position:static}
@@ -2039,18 +2039,18 @@ body.dx-feed-aktiv{overflow:hidden}
 /* ================================================ V4.1 (§7-10) FUNDAMENTALS
    Die Journey als Buehne, die Zahlen als vier Karten, die Bewertung als
    Bild. Keine Listen, keine Quellenbloecke im Kapitel. */
-.dx-journey--stage{margin-top:22px}
+.dx-journey--stage{margin-top:17px}
 .dx-journey--stage .dx-journey-tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0 10px;margin:0 -2px}
 .dx-journey--stage .dx-journey-tabs::-webkit-scrollbar{display:none}
 .dx-journey--stage .dx-journey-tab{flex:0 0 auto;border:1px solid var(--discover-line);background:transparent;color:var(--discover-muted);border-radius:999px;padding:9px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;min-height:38px;white-space:nowrap}
 .dx-journey--stage .dx-journey-tab[aria-selected="true"]{background:var(--discover-text);color:var(--discover-bg);border-color:var(--discover-text)}
-.dx-journey-kopf{display:flex;align-items:flex-end;flex-wrap:wrap;gap:8px 18px;margin:14px 0 6px}
-.dx-journey-von b,.dx-journey-nach b{display:block;font-size:clamp(24px,3.4vw,40px);font-weight:800;letter-spacing:-.03em;line-height:1}
+.dx-journey-kopf{display:flex;align-items:flex-end;flex-wrap:wrap;gap:8px 18px;margin:11px 0 6px}
+.dx-journey-von b,.dx-journey-nach b{display:block;font-size:clamp(20px,2.42vw,28.5px);font-weight:800;letter-spacing:-.03em;line-height:1}
 .dx-journey-von{opacity:.62}
 .dx-journey-von span,.dx-journey-nach span{display:block;margin-top:5px;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--discover-dim)}
-.dx-journey-pfeil{font-size:26px;color:var(--discover-dim);padding-bottom:14px}
+.dx-journey-pfeil{font-size:21px;color:var(--discover-dim);padding-bottom:11px}
 .dx-journey-delta{margin-left:auto;text-align:right}
-.dx-journey-delta b{display:block;font-size:clamp(22px,3vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1}
+.dx-journey-delta b{display:block;font-size:clamp(19px,2.21vw,25px);font-weight:800;letter-spacing:-.02em;line-height:1}
 .dx-journey-delta span{display:block;margin-top:5px;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--discover-dim)}
 .dx-journey-delta.up b{color:var(--discover-up)}.dx-journey-delta.down b{color:var(--discover-down)}
 .dx-journey--stage .dx-journey-bild{margin:4px -4px 0}
@@ -2060,7 +2060,7 @@ body.dx-feed-aktiv{overflow:hidden}
 .dx-journey--stage .dx-journey-bar{fill:var(--w);opacity:.55}
 .dx-journey--stage .dx-journey-bar.last{opacity:1}
 .dx-journey--stage .dx-journey-bar.down{fill:var(--discover-down)}
-.dx-journey-satz{margin:12px 0 0;font-size:clamp(17px,2vw,21px);line-height:1.4;font-weight:600;letter-spacing:-.01em;max-width:44ch}
+.dx-journey-satz{margin:9px 0 0;font-size:clamp(15.5px,1.71vw,18px);line-height:1.4;font-weight:600;letter-spacing:-.01em;max-width:44ch}
 .dx-journey-satz--caveat{font-weight:400;font-size:13.5px;color:var(--discover-muted)}
 @media (max-width:860px){
   .dx-journey-delta{margin-left:0;flex-basis:100%;text-align:left;display:flex;align-items:baseline;gap:10px}
@@ -2068,8 +2068,8 @@ body.dx-feed-aktiv{overflow:hidden}
   .dx-journey-pfeil{padding-bottom:10px}
 }
 /* Das Unternehmen in Zahlen: vier Karten. */
-.dx-zahlen{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:20px}
-.dx-zahlen-karte{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;border:1px solid var(--discover-line);background:var(--discover-surface);border-radius:var(--discover-radius-lg);padding:20px 20px 16px;font:inherit;color:var(--discover-text);cursor:pointer;
+.dx-zahlen{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:9px 12px;margin-top:15px}
+.dx-zahlen-karte{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;border:1px solid var(--discover-line);background:var(--discover-surface);border-radius:var(--discover-radius-lg);padding:15px 20px 12px;font:inherit;color:var(--discover-text);cursor:pointer;
   transition:border-color var(--discover-motion-fast) var(--discover-ease),background var(--discover-motion-fast) var(--discover-ease)}
 .dx-zahlen-karte:hover{border-color:var(--discover-line-strong);background:var(--discover-surface-2)}
 .dx-zahlen-karte:focus-visible{outline:2px solid var(--discover-text);outline-offset:3px}
@@ -2079,36 +2079,36 @@ body.dx-feed-aktiv{overflow:hidden}
 .dx-zahlen-grade.up{color:var(--discover-up);background:var(--discover-up-soft)}
 .dx-zahlen-grade.down{color:var(--discover-down);background:var(--discover-down-soft)}
 .dx-zahlen-grade.warm{color:var(--discover-warm);background:var(--discover-warm-soft)}
-.dx-zahlen-zahl{font-size:clamp(28px,3.2vw,38px);font-weight:800;letter-spacing:-.03em;line-height:1;margin-top:6px}
+.dx-zahlen-zahl{font-size:clamp(22px,2.27vw,27px);font-weight:800;letter-spacing:-.03em;line-height:1;margin-top:6px}
 .dx-zahlen-einheit{font-size:12.5px;color:var(--discover-muted)}
 .dx-zahlen-sub{font-size:13px;color:var(--discover-text);font-weight:600}
-.dx-zahlen-satz{margin:6px 0 0;font-size:14px;line-height:1.5;color:var(--discover-muted)}
+.dx-zahlen-satz{margin:6px 0 0;font-size:13.5px;line-height:1.5;color:var(--discover-muted)}
 .dx-zahlen-cta{margin-top:auto;padding-top:10px;font-size:12.5px;font-weight:700;color:var(--w)}
-.dx-weitere{margin-top:18px;border-top:1px solid var(--discover-line);padding-top:12px}
+.dx-weitere{margin-top:14px;border-top:1px solid var(--discover-line);padding-top:9px}
 .dx-weitere summary{cursor:pointer;list-style:none;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--discover-muted);display:flex;align-items:center;gap:8px;min-height:36px}
 .dx-weitere summary::-webkit-details-marker{display:none}
-.dx-weitere summary::after{content:"+";font-size:14px;opacity:.8}
+.dx-weitere summary::after{content:"+";font-size:13.5px;opacity:.8}
 .dx-weitere[open] summary::after{content:"–"}
-.dx-weitere .dx-firma{margin-top:12px}
+.dx-weitere .dx-firma{margin-top:9px}
 .dx-kapitel-fuss--link a{color:var(--discover-muted);text-decoration:underline;text-underline-offset:3px}
 /* Bewertung: zwei Balken, drei Sichten. */
 .dx-bewertung-tabs{margin-top:16px}
 .dx-bewertung-bild{margin-top:6px}
-.dx-bewertung-bild h3{margin:0 0 12px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--discover-dim);font-weight:700}
-.dx-bewertung-zeile{display:grid;grid-template-columns:minmax(120px,180px) 1fr auto;align-items:center;gap:12px;margin:0 0 10px}
+.dx-bewertung-bild h3{margin:0 0 9px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--discover-dim);font-weight:700}
+.dx-bewertung-zeile{display:grid;grid-template-columns:minmax(120px,180px) 1fr auto;align-items:center;gap:9px 12px;margin:0 0 10px}
 .dx-bewertung-name{font-size:13px;color:var(--discover-muted)}
 .dx-bewertung-zeile--eigen .dx-bewertung-name{color:var(--discover-text);font-weight:700}
 .dx-bewertung-balken{display:block;height:12px;border-radius:999px;background:color-mix(in srgb,var(--discover-ink) 6%,transparent);overflow:hidden}
 .dx-bewertung-balken i{display:block;height:100%;border-radius:999px;background:var(--discover-muted);opacity:.7}
 .dx-bewertung-zeile--eigen .dx-bewertung-balken i{background:var(--w);opacity:1}
-.dx-bewertung-zeile b{font-size:16px;font-variant-numeric:tabular-nums}
-.dx-bewertung-lesart{margin:10px 0 0;font-size:16px;font-weight:600}
+.dx-bewertung-zeile b{font-size:15px;font-variant-numeric:tabular-nums}
+.dx-bewertung-lesart{margin:10px 0 0;font-size:15px;font-weight:600}
 .dx-bewertung-erklaerung{margin:6px 0 0;font-size:13px;line-height:1.55;color:var(--discover-muted);max-width:60ch}
 .dx-bewertung-satz[data-stufe="eingeschraenkt"] b{color:var(--discover-warm)}
 @media (max-width:860px){
   .dx-zahlen{grid-template-columns:1fr 1fr;gap:10px}
-  .dx-zahlen-karte{padding:16px 14px 14px}
-  .dx-zahlen-zahl{font-size:24px}
+  .dx-zahlen-karte{padding:12px 14px 11px}
+  .dx-zahlen-zahl{font-size:20px}
   .dx-zahlen-satz{font-size:13px}
   .dx-bewertung-zeile{grid-template-columns:96px 1fr auto;gap:8px}
 }
@@ -2148,7 +2148,7 @@ body.dx-feed-aktiv{overflow:hidden}
 .dx-fnav-btn{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
   min-height:44px;min-width:44px;padding:0 18px;border-radius:999px;border:0;
-  background:transparent;color:var(--discover-text);font:inherit;font-size:14px;font-weight:650;
+  background:transparent;color:var(--discover-text);font:inherit;font-size:13.5px;font-weight:650;
   text-decoration:none;cursor:pointer;white-space:nowrap;
   transition:background var(--discover-motion-fast) var(--discover-ease),color var(--discover-motion-fast) var(--discover-ease);
 }
@@ -2182,7 +2182,7 @@ body.dx-feed-aktiv .dx-fnav,body.dx-suche-offen .dx-fnav{display:none}
 }
 .dx-schema:hover{color:var(--discover-text);border-color:var(--discover-line-strong)}
 .dx-schema:focus-visible{outline:2px solid var(--discover-text);outline-offset:2px}
-.dx-schema-wahl{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:12px}
+.dx-schema-wahl{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:9px}
 .dx-schema-wahl b{margin-right:4px}
 .dx-schema-wahl button{
   font:inherit;font-size:11.5px;font-weight:600;padding:5px 11px;border-radius:999px;cursor:pointer;
@@ -2209,8 +2209,8 @@ body.dx-feed-aktiv .dx-fnav,body.dx-suche-offen .dx-fnav{display:none}
   transition:transform var(--discover-motion-fast) var(--discover-ease)}
 .dx-analyse[open] .dx-trenner-schalter::after{transform:rotate(-135deg) translate(-2px,-2px)}
 .dx-analyse:not([open]) > summary.dx-trenner{padding-bottom:30px;border-bottom:1px solid var(--discover-line)}
-.dx-waage-weitere{margin-top:12px;padding-top:8px}
-.dx-waage-weitere ul{margin-top:12px}
+.dx-waage-weitere{margin-top:9px;padding-top:8px}
+.dx-waage-weitere ul{margin-top:9px}
 
 /* ------------------------------------------------------------ Firmenlogos
    Das Logo steht auf einer eigenen hellen Flaeche - in beiden Farbschemata
@@ -2233,13 +2233,13 @@ body.dx-feed-aktiv .dx-fnav,body.dx-suche-offen .dx-fnav{display:none}
 .dx-logo--wide{width:calc(var(--logo-size) * var(--logo-w, 1));padding:calc(var(--logo-size) * .12) calc(var(--logo-size) * .14)}
 .dx-logo--img.dx-logo--dark{background:#16181d;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
 .dx-logo--only:not(.dx-logo--img){display:none}
-.dx-logo--lg.dx-logo--img{margin:0 0 14px}
+.dx-logo--lg.dx-logo--img{margin:0 0 11px}
 .dx-poster-top > .dx-logo{margin-right:-2px}
 .dx-poster-top > .dx-poster-id{flex:1;min-width:0}
 .dx-sector-row > div > .dx-logo{align-self:center}
 .dx-result > .dx-logo{position:relative}
 @media (max-width:560px){
-  .dx-dhero-title{display:flex;align-items:center;gap:12px;margin:0 0 12px}
+  .dx-dhero-title{display:flex;align-items:center;gap:9px 12px;margin:0 0 9px}
   .dx-dhero-title .dx-logo--lg{--logo-size:40px}
   .dx-dhero-title .dx-logo--lg.dx-logo--img{margin:0}
   .dx-dhero-title .dx-logo--wide{width:calc(var(--logo-size) * min(var(--logo-w, 1), 2.2))}

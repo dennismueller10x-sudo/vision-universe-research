@@ -87,7 +87,7 @@ html,body{margin:0}
 body{
   font-family:var(--sans); background:var(--bg); color:var(--ink);
   -webkit-font-smoothing:antialiased; font-variant-numeric:tabular-nums;
-  font-size:15px; line-height:1.5;
+  font-size:14.5px; line-height:1.5;
 }
 a{color:inherit}
 [hidden]{display:none!important}
@@ -98,7 +98,7 @@ button{font-family:inherit}
    Kopf und Bereichsleiste kommen aus der gemeinsamen Vision-Universe-Shell
    (Kopf: Marke, AI Atlas, Farbschema; unten die Produkt-Leiste). Die
    uebrigen Quant-Bereiche dieser Seiten stehen als ruhige Liste am Ende. */
-.q-more{max-width:var(--shell);margin:0 auto;padding:0 20px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
+.q-more{max-width:var(--shell);margin:0 auto;padding:0 20px 18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
 .q-more #q-datastamp{font-size:11px;color:var(--muted-2)}
 .q-tabs{display:flex;flex-wrap:wrap;gap:4px}
 .q-tab{
@@ -111,14 +111,14 @@ button{font-family:inherit}
 .q-tab[aria-current="page"],.q-tab.on{background:var(--ink);color:var(--on-ink)}
 
 /* ----------------------------------------------------------------- Shell */
-.q-shell{max-width:var(--shell);margin:auto;padding:26px 20px 32px}
+.q-shell{max-width:var(--shell);margin:auto;padding:20px 20px 24px}
 .q-shell--narrow{max-width:900px}
 
 /* -------------------------------------------------------- Mock-Banner §94 */
 .q-mock-banner{
   display:flex;align-items:flex-start;gap:10px;
   background:var(--yellow-bg);border:1px solid var(--yellow-line);border-radius:var(--radius);
-  padding:12px 14px;margin:0 0 22px;font-size:12.5px;line-height:1.45;color:var(--yellow-ink);
+  padding:9px 14px;margin:0 0 17px;font-size:12.5px;line-height:1.45;color:var(--yellow-ink);
 }
 .q-mock-banner b{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px}
 .q-mock-dot{flex:0 0 auto;width:8px;height:8px;border-radius:50%;background:var(--yellow);margin-top:5px}
@@ -181,23 +181,23 @@ button{font-family:inherit}
 
 /* ------------------------------------------------------------ Typographie */
 .q-kicker{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:var(--muted)}
-.q-h1{font-size:clamp(30px,4.4vw,46px);letter-spacing:-.045em;line-height:1.04;margin:8px 0 10px;font-weight:800}
-.q-h2{font-size:clamp(20px,2.4vw,26px);letter-spacing:-.03em;margin:0;font-weight:800}
-.q-h3{font-size:16px;letter-spacing:-.015em;margin:0;font-weight:800}
-.q-lead{color:var(--lead);font-size:16px;max-width:62ch;margin:0 0 6px}
+.q-h1{font-size:clamp(23px,3.01vw,31.5px);letter-spacing:-.045em;line-height:1.04;margin:8px 0 10px;font-weight:800}
+.q-h2{font-size:clamp(17.5px,1.94vw,21px);letter-spacing:-.03em;margin:0;font-weight:800}
+.q-h3{font-size:15px;letter-spacing:-.015em;margin:0;font-weight:800}
+.q-lead{color:var(--lead);font-size:15px;max-width:62ch;margin:0 0 6px}
 .q-note{color:var(--muted-2);font-size:12px;line-height:1.5}
 .q-mono{font-variant-numeric:tabular-nums}
 
-.q-section{margin:38px 0 0}
-.q-section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:0 0 14px;flex-wrap:wrap}
+.q-section{margin:29px 0 0}
+.q-section-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px 16px;margin:0 0 11px;flex-wrap:wrap}
 .q-section-head p{margin:4px 0 0;color:var(--muted);font-size:13px;max-width:58ch}
 .q-section-link{font-size:12px;font-weight:700;color:var(--muted);text-decoration:none;white-space:nowrap}
 .q-section-link:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
 
 /* ------------------------------------------------------------------ Cards */
-.q-card{border:1px solid var(--line);border-radius:var(--radius);padding:18px;background:var(--bg)}
+.q-card{border:1px solid var(--line);border-radius:var(--radius);padding:14px 18px;background:var(--bg)}
 .q-card--flat{background:var(--surface);border-color:transparent}
-.q-grid{display:grid;gap:12px}
+.q-grid{display:grid;gap:9px 12px}
 .q-grid--2{grid-template-columns:repeat(2,1fr)}
 .q-grid--3{grid-template-columns:repeat(3,1fr)}
 .q-grid--4{grid-template-columns:repeat(4,1fr)}
@@ -231,7 +231,7 @@ button{font-family:inherit}
 
 /* -------------------------------------------------------------- Factor DNA */
 .q-dna{display:grid;gap:9px}
-.q-dna-row{display:grid;grid-template-columns:104px 1fr 48px;align-items:center;gap:12px;width:100%;
+.q-dna-row{display:grid;grid-template-columns:104px 1fr 48px;align-items:center;gap:9px 12px;width:100%;
   background:none;border:0;padding:5px 0;text-align:left;cursor:pointer;border-radius:8px}
 .q-dna-row:hover{background:var(--surface)}
 .q-dna-row[aria-expanded="true"]{background:var(--surface)}
@@ -243,10 +243,10 @@ button{font-family:inherit}
 .q-dna-bar i.tone-neutral{background:var(--tone-neutral)}
 .q-dna-bar i.tone-weak{background:var(--tone-weak)}
 .q-dna-bar i.tone-poor{background:var(--tone-poor)}
-.q-dna-value{font-size:15px;font-weight:800;text-align:right}
+.q-dna-value{font-size:14.5px;font-weight:800;text-align:right}
 .q-dna-value.muted{color:var(--muted-2);font-weight:600;font-size:12px}
-.q-dna-detail{padding:4px 0 14px 116px;display:grid;gap:7px}
-.q-dna-component{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:baseline;font-size:12.5px;
+.q-dna-detail{padding:4px 0 11px 116px;display:grid;gap:7px}
+.q-dna-component{display:grid;grid-template-columns:1fr auto auto;gap:9px 12px;align-items:baseline;font-size:12.5px;
   padding:6px 10px;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-sm)}
 .q-dna-component b{font-weight:700}
 .q-dna-component .raw{color:var(--muted);font-variant-numeric:tabular-nums;text-align:right;min-width:88px}
@@ -256,19 +256,19 @@ button{font-family:inherit}
 /* -------------------------------------------------------------- Stock rows */
 .q-rows{display:flex;flex-direction:column}
 .q-row{
-  display:grid;grid-template-columns:34px 1fr auto auto;gap:14px;align-items:center;
-  padding:13px 6px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit;background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left;cursor:pointer;
+  display:grid;grid-template-columns:34px 1fr auto auto;gap:11px 14px;align-items:center;
+  padding:10px 6px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit;background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left;cursor:pointer;
 }
 .q-row:hover{background:var(--surface)}
 .q-row-rank{font-size:12px;color:var(--muted-2);font-weight:800}
-.q-row-main b{display:block;font-size:14.5px;font-weight:800;letter-spacing:-.01em}
+.q-row-main b{display:block;font-size:14px;font-weight:800;letter-spacing:-.01em}
 .q-row-main span{display:block;font-size:12px;color:var(--muted);margin-top:2px}
 .q-row-factors{display:flex;gap:5px}
 .q-chip{font-size:10.5px;font-weight:800;padding:3px 7px;border-radius:6px;background:var(--surface-2);color:var(--muted);white-space:nowrap}
 .q-chip.tone-strong{background:var(--green-bg);color:var(--green-ink)}
 .q-chip.tone-poor{background:var(--red-bg);color:var(--red-ink)}
 .q-chip.tone-neutral{background:var(--yellow-bg);color:var(--yellow-ink)}
-.q-row-score{font-size:19px;font-weight:800;text-align:right;min-width:52px}
+.q-row-score{font-size:17px;font-weight:800;text-align:right;min-width:52px}
 .q-delta{font-size:12px;font-weight:800}
 .q-delta.up{color:var(--green-ink)} .q-delta.down{color:var(--red-ink)} .q-delta.flat{color:var(--muted-2)}
 
@@ -297,10 +297,10 @@ table.q-table{border-collapse:collapse;width:100%;min-width:760px;font-size:13px
    wider than its track and cause horizontal page overflow on narrow
    viewports (Live-Feedback: 390px). overflow-wrap lets genuinely long
    tokens still wrap rather than overflow. */
-.q-metric{background:var(--surface);border-radius:var(--radius);padding:14px;min-width:0}
+.q-metric{background:var(--surface);border-radius:var(--radius);padding:11px 14px;min-width:0}
 .q-metric span{display:block;font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.02em}
-.q-metric b{display:block;font-size:21px;margin-top:4px;letter-spacing:-.03em;font-weight:800;overflow-wrap:break-word}
-.q-metric b.na{color:var(--muted-2);font-size:15px;font-weight:600}
+.q-metric b{display:block;font-size:18px;margin-top:4px;letter-spacing:-.03em;font-weight:800;overflow-wrap:break-word}
+.q-metric b.na{color:var(--muted-2);font-size:14.5px;font-weight:600}
 .q-metric em{display:block;font-style:normal;font-size:11px;color:var(--muted-2);margin-top:3px;overflow-wrap:break-word}
 /* .q-chip defaults to white-space:nowrap for short badges (REAL, PASSED,
    score pills) - correct there, but a provenance chip's VALUE can be a
@@ -313,10 +313,10 @@ table.q-table{border-collapse:collapse;width:100%;min-width:760px;font-size:13px
 .q-field{display:flex;flex-direction:column;gap:5px}
 .q-field label{font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
 .q-input,.q-select,.q-textarea{
-  font-family:inherit;font-size:14px;color:var(--ink);background:var(--bg);
+  font-family:inherit;font-size:13.5px;color:var(--ink);background:var(--bg);
   border:1px solid var(--line);border-radius:var(--radius-sm);padding:10px 12px;width:100%;
 }
-.q-textarea{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.65;min-height:150px;resize:vertical}
+.q-textarea{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.65;min-height:123px;resize:vertical}
 .q-input:focus,.q-select:focus,.q-textarea:focus{outline:2px solid var(--ink);outline-offset:-1px;border-color:var(--ink)}
 .q-btn{
   font-family:inherit;font-size:13px;font-weight:800;border:0;border-radius:999px;
@@ -340,12 +340,12 @@ table.q-table{border-collapse:collapse;width:100%;min-width:760px;font-size:13px
 .q-pill.on{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
 
 /* ------------------------------------------------------------- States §93 */
-.q-state{padding:28px 22px;background:var(--surface);border-radius:var(--radius);color:var(--muted);font-size:13.5px;line-height:1.55}
-.q-state b{display:block;color:var(--ink);font-size:15px;margin-bottom:6px}
+.q-state{padding:21px 22px;background:var(--surface);border-radius:var(--radius);color:var(--muted);font-size:13.5px;line-height:1.55}
+.q-state b{display:block;color:var(--ink);font-size:14.5px;margin-bottom:6px}
 .q-state--error{background:var(--red-bg);color:var(--red-ink)}
 .q-state--empty{text-align:left}
 .q-unavailable{display:flex;gap:9px;align-items:flex-start;background:var(--surface);border:1px dashed var(--line-strong);
-  border-radius:var(--radius);padding:14px;font-size:12.5px;color:var(--muted);line-height:1.5}
+  border-radius:var(--radius);padding:11px 14px;font-size:12.5px;color:var(--muted);line-height:1.5}
 .q-unavailable b{display:block;color:var(--ink);font-size:13px;margin-bottom:3px}
 .q-skeleton{background:linear-gradient(90deg,var(--surface) 25%,var(--surface-2) 50%,var(--surface) 75%);
   background-size:200% 100%;animation:q-shimmer 1.3s infinite;border-radius:var(--radius);height:74px}
@@ -353,14 +353,14 @@ table.q-table{border-collapse:collapse;width:100%;min-width:760px;font-size:13px
 @media (prefers-reduced-motion:reduce){.q-skeleton{animation:none}}
 
 /* ------------------------------------------------------------- Disclosure */
-.q-disclosure{border-top:1px solid var(--line);margin-top:14px}
+.q-disclosure{border-top:1px solid var(--line);margin-top:11px}
 .q-disclosure summary{cursor:pointer;padding:13px 0 12px;font-size:12.5px;font-weight:800;color:var(--muted);list-style:none;display:flex;align-items:center;gap:7px}
 .q-disclosure summary::-webkit-details-marker{display:none}
 .q-disclosure summary::before{content:"+";display:inline-block;width:16px;height:16px;line-height:15px;text-align:center;
   border:1px solid var(--line-strong);border-radius:5px;font-size:12px;font-weight:700}
 .q-disclosure[open] summary::before{content:"−"}
 .q-disclosure summary:hover{color:var(--ink)}
-.q-disclosure-body{padding:0 0 16px;font-size:13px;color:var(--text-soft);line-height:1.6}
+.q-disclosure-body{padding:0 0 12px;font-size:13px;color:var(--text-soft);line-height:1.6}
 .q-disclosure-body dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:0}
 .q-disclosure-body dt{font-weight:700;color:var(--muted)}
 .q-disclosure-body dd{margin:0}
@@ -402,7 +402,7 @@ table.q-table{border-collapse:collapse;width:100%;min-width:760px;font-size:13px
 /* Zeitraumleiste (Phase 4A §17). Ein nicht verfuegbarer Zeitraum wird
    abgeblendet und behaelt seinen Platz - er ist dann als Frage sichtbar,
    nicht als Luecke. Die Titelzeile des Knopfes traegt den Grund. */
-.q-rangebar{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 10px}
+.q-rangebar{display:flex;flex-wrap:wrap;gap:6px;margin:11px 0 10px}
 .q-range{
   appearance:none;border:1px solid var(--line);background:var(--bg);
   color:var(--muted);font:inherit;font-size:12.5px;font-weight:650;
@@ -416,7 +416,7 @@ table.q-table{border-collapse:collapse;width:100%;min-width:760px;font-size:13px
 .q-range.is-off{opacity:.5;text-decoration:line-through;text-decoration-thickness:1px}
 .q-range.is-off:hover{border-color:var(--line);color:var(--muted)}
 .q-range:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.q-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin-top:8px}
+.q-legend{display:flex;gap:12px 16px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin-top:8px}
 .q-legend span::before{content:"";display:inline-block;width:15px;height:2px;margin-right:6px;vertical-align:middle;background:var(--ink);border-radius:2px}
 .q-legend .lg-benchmark::before{background:var(--muted-2)}
 .q-legend .lg-drawdown::before{background:var(--red)}
@@ -426,9 +426,9 @@ table.q-table{border-collapse:collapse;width:100%;min-width:760px;font-size:13px
 .q-sparkline path.down{stroke:var(--red-ink)}
 
 /* ------------------------------------------------------------- Radar cards */
-.q-radar-module{border:1px solid var(--line);border-radius:var(--radius);padding:16px 16px 6px;display:flex;flex-direction:column}
+.q-radar-module{border:1px solid var(--line);border-radius:var(--radius);padding:12px 16px 6px;display:flex;flex-direction:column}
 .q-radar-module header{margin-bottom:8px}
-.q-radar-module h3{font-size:14px;margin:0;font-weight:800;letter-spacing:-.01em}
+.q-radar-module h3{font-size:13.5px;margin:0;font-weight:800;letter-spacing:-.01em}
 .q-radar-module p{margin:4px 0 0;font-size:11.5px;color:var(--muted);line-height:1.45}
 .q-radar-item{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line);
   text-decoration:none;color:inherit;font-size:13px}
@@ -437,15 +437,15 @@ table.q-table{border-collapse:collapse;width:100%;min-width:760px;font-size:13px
 .q-radar-item span{display:block;font-size:11px;color:var(--muted);margin-top:1px}
 
 /* --------------------------------------------------------- Strategy cards */
-.q-strategy{border:1px solid var(--line);border-radius:var(--radius-lg);padding:22px;display:flex;flex-direction:column;gap:12px;
+.q-strategy{border:1px solid var(--line);border-radius:var(--radius-lg);padding:17px 22px;display:flex;flex-direction:column;gap:9px 12px;
   text-decoration:none;color:inherit;background:var(--bg)}
 .q-strategy:hover{border-color:var(--ink)}
-.q-strategy h3{font-size:19px;margin:0;letter-spacing:-.025em;font-weight:800}
+.q-strategy h3{font-size:17px;margin:0;letter-spacing:-.025em;font-weight:800}
 .q-strategy p{margin:0;font-size:13px;color:var(--lead);line-height:1.55}
 .q-strategy-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
 
 /* --------------------------------------------------------- Trust Score §46 */
-.q-trust{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:start}
+.q-trust{display:grid;grid-template-columns:auto 1fr;gap:17px 22px;align-items:start}
 .q-trust-checks{display:grid;gap:7px}
 .q-trust-check{display:grid;grid-template-columns:20px 1fr auto;gap:10px;align-items:baseline;font-size:13px;padding:6px 0;border-bottom:1px solid var(--line)}
 .q-trust-check i{font-style:normal;font-weight:800;text-align:center}
@@ -453,17 +453,17 @@ table.q-table{border-collapse:collapse;width:100%;min-width:760px;font-size:13px
 .q-trust-check.partial i{color:var(--yellow-ink)}
 .q-trust-check.fail i{color:var(--red-ink)}
 .q-trust-check small{color:var(--muted-2);font-size:11.5px;white-space:nowrap}
-.q-trust-caps{margin-top:12px;padding:12px 14px;background:var(--red-bg);border-radius:var(--radius-sm);font-size:12.5px;color:var(--red-ink);line-height:1.5}
+.q-trust-caps{margin-top:9px;padding:9px 14px;background:var(--red-bg);border-radius:var(--radius-sm);font-size:12.5px;color:var(--red-ink);line-height:1.5}
 
 /* ---------------------------------------------------------------- AI (§95) */
 .q-ask{display:flex;gap:9px;align-items:stretch;border:1px solid var(--line-strong);border-radius:999px;padding:5px 5px 5px 18px;background:var(--bg)}
-.q-ask input{flex:1;border:0;outline:0;font-family:inherit;font-size:15px;background:transparent;color:var(--ink);min-width:0}
+.q-ask input{flex:1;border:0;outline:0;font-family:inherit;font-size:14.5px;background:transparent;color:var(--ink);min-width:0}
 .q-ask .q-btn{flex:0 0 auto}
-.q-ai-turn{display:flex;flex-direction:column;gap:12px;padding:18px 0;border-bottom:1px solid var(--line)}
-.q-ai-question{font-size:16px;font-weight:800;letter-spacing:-.015em}
-.q-ai-interpretation{background:var(--surface);border-radius:var(--radius);padding:16px}
+.q-ai-turn{display:flex;flex-direction:column;gap:9px 12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.q-ai-question{font-size:15px;font-weight:800;letter-spacing:-.015em}
+.q-ai-interpretation{background:var(--surface);border-radius:var(--radius);padding:12px 16px}
 .q-ai-interpretation h4{margin:0 0 10px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:800}
-.q-ai-answer{font-size:14.5px;line-height:1.65;color:var(--text-soft)}
+.q-ai-answer{font-size:14px;line-height:1.65;color:var(--text-soft)}
 .q-ai-tools{display:flex;flex-wrap:wrap;gap:6px}
 .q-ai-tool{font-size:10.5px;font-weight:700;background:var(--purple-bg);color:var(--purple-ink);border-radius:6px;padding:4px 8px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 .q-kv{display:grid;grid-template-columns:auto 1fr;gap:7px 18px;font-size:13px}
@@ -471,23 +471,23 @@ table.q-table{border-collapse:collapse;width:100%;min-width:760px;font-size:13px
 .q-kv dd{margin:0;font-weight:600}
 
 .q-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.65;
-  background:var(--surface);border-radius:var(--radius-sm);padding:13px 15px;overflow-x:auto;white-space:pre;margin:0}
+  background:var(--surface);border-radius:var(--radius-sm);padding:10px 15px;overflow-x:auto;white-space:pre;margin:0}
 
 /* ------------------------------------------------------------- Disclaimer */
-.q-disclaimer{margin-top:52px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted-2);font-size:11.5px;line-height:1.6}
+.q-disclaimer{margin-top:39px;padding-top:15px;border-top:1px solid var(--line);color:var(--muted-2);font-size:11.5px;line-height:1.6}
 .q-disclaimer b{color:var(--muted);display:block;margin-bottom:4px;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
 
 /* ----------------------------------------------------------------- Mobile */
 @media (max-width:900px){
   .q-grid--4{grid-template-columns:repeat(2,1fr)}
   .q-grid--3{grid-template-columns:repeat(2,1fr)}
-  .q-trust{grid-template-columns:1fr;gap:16px}
+  .q-trust{grid-template-columns:1fr;gap:12px 16px}
   .q-filter-row{grid-template-columns:1fr 1fr;gap:8px}
   .q-filter-row .q-btn{grid-column:1/-1}
 }
 @media (max-width:640px){
-  body{font-size:14.5px}
-  .q-shell{padding:18px 15px 80px}
+  body{font-size:14px}
+  .q-shell{padding:14px 15px 80px}
   .q-grid--2,.q-grid--3,.q-grid--4{grid-template-columns:1fr}
   /* Touch-Ziele: die Factor-DNA-Zeile ist die zentrale Interaktion der
      Detailseite und lag mit 27 px deutlich unter der Empfehlung von 44 px. */
@@ -501,10 +501,10 @@ table.q-table{border-collapse:collapse;width:100%;min-width:760px;font-size:13px
   .q-row-factors{display:none}
   .q-score-orb{--orb-size:104px;border-width:9px}
   .q-metrics{grid-template-columns:repeat(2,1fr)}
-  .q-metric b{font-size:18px}
+  .q-metric b{font-size:16.5px}
   .q-ask{padding-left:14px}
-  .q-ask input{font-size:16px}   /* verhindert Auto-Zoom in iOS Safari */
-  .q-input,.q-select,.q-textarea{font-size:16px}
+  .q-ask input{font-size:15px}   /* verhindert Auto-Zoom in iOS Safari */
+  .q-input,.q-select,.q-textarea{font-size:15px}
 }
 
 /* =====================================================================
@@ -513,10 +513,10 @@ table.q-table{border-collapse:collapse;width:100%;min-width:760px;font-size:13px
    gestrichelt/transparent, Entry = Green, Target = Blue, Invalidation = Red.
    Bestehende Tokens, kein neues Designsystem.
    ===================================================================== */
-.q-tech-hero-grid{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:start}
+.q-tech-hero-grid{display:grid;grid-template-columns:auto 1fr;gap:18px 24px;align-items:start}
 .q-tech-hero-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
 .q-tech-fine{font-size:11px;color:var(--muted-2)}
-.q-tech-plain{margin:16px 0 0;padding:14px 16px;background:var(--surface);border-radius:var(--radius-sm);font-size:15px;line-height:1.5}
+.q-tech-plain{margin:12px 0 0;padding:11px 16px;background:var(--surface);border-radius:var(--radius-sm);font-size:14.5px;line-height:1.5}
 .q-tech-controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:10px}
 .q-tech-controls .q-pillbar{display:flex;flex-wrap:wrap;gap:6px}
 .q-pill--sm{padding:5px 10px;font-size:12px}
@@ -571,13 +571,13 @@ table.q-table{border-collapse:collapse;width:100%;min-width:760px;font-size:13px
 @media (prefers-reduced-motion:reduce){
   .vu-datastatus--live .vu-datastatus__dot{animation:none}
 }
-.vu-livechart__head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.vu-livechart__head{display:flex;align-items:center;justify-content:space-between;gap:9px 12px;margin-bottom:10px}
 /* Dieselbe Eindaemmung wie .q-chart-wrap. Ohne sie schiebt ein
    Kerzenstrich am Rand die Seite auf einem schmalen Bildschirm
    waagerecht auf - .q-chart traegt overflow:visible, und was ausserhalb
    gemalt wird, zaehlt zur Scrollbreite. Auf dem Mobiltest war das ein
    sichtbarer Fehler. */
-.vu-livechart__canvas{min-height:120px;width:100%;overflow:hidden}
+.vu-livechart__canvas{min-height:98px;width:100%;overflow:hidden}
 .vu-livechart__canvas .q-chart{max-width:100%}
 @media (max-width:720px){
   .vu-datastatus{font-size:11px;padding:3px 8px}

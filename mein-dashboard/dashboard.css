@@ -4,12 +4,12 @@
    Pille 26 px, Reiter 36 px (tabs2), „Daten & Hinweise“ am Ende. Dunkel ist die Vorgabe; hell bleibt lesbar (Neongrün dort nur
    als Fläche hinter schwarzer Schrift). Logo, Ring, Kursbewegung und Urteil kommen aus /assets/vu-ui.css. */
 @font-face{font-family:Inter;src:url(/assets/fonts/inter-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
-body.md-body{background:#fff;color:#0d0f12;font:500 15px/1.35 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;
+body.md-body{background:#fff;color:#0d0f12;font:500 14.5px/1.35 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;
   --md-bg:#fff;--md-tile:#f1f1f1;--md-box:#e4e4e4;--md-mut:#5d636b;--md-sec:#3a3d42;--md-hair:rgba(0,0,0,.1);--md-track:#d9d9d9;--md-acc:#0d0f12;--md-line:#0d0f12;--md-on:#0d0f12;--md-onink:#fff}
 :root[data-theme=dark] body.md-body{background:#000;color:#f4f5f1;
   --md-bg:#000;--md-tile:#151516;--md-box:#232325;--md-mut:#a1a7af;--md-sec:#c3c7cc;--md-hair:rgba(255,255,255,.09);--md-track:#2a2a2d;--md-acc:#c8f531;--md-line:#fff;--md-on:#fff;--md-onink:#000}
 .md,.md *,.md *::before,.md *::after{box-sizing:border-box}
-.md{max-width:560px;margin:0 auto;padding:0 0 20px;overflow-x:clip}
+.md{max-width:560px;margin:0 auto;padding:0 0 15px;overflow-x:clip}
 .md h1,.md h2,.md h3,.md p{margin:0}
 .md [hidden]{display:none!important}
 .md a{color:inherit;text-decoration:none}
@@ -21,34 +21,34 @@ html[data-md-view=gespeichert] .md-only-watch,html[data-md-view=watchlist] .md-o
 .md-lc{color:var(--md-acc)}
 .md-eb{font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;line-height:1.35;color:var(--md-mut)}
 .md-eb--l{color:var(--md-acc)}
-.md-card{display:block;width:100%;background:var(--md-tile);border-radius:22px;padding:14px}
+.md-card{display:block;width:100%;background:var(--md-tile);border-radius:22px;padding:11px 14px}
 .md-sub{font-size:12.5px;color:var(--md-mut);line-height:1.4}
-.md .md-lead{font-size:14px;color:var(--md-sec);line-height:1.4;margin:0 0 12px}
-.md .md-fine{margin-top:14px;font-size:11px;font-weight:600;color:var(--md-mut);line-height:1.4}
-.md-skel{min-height:300px;border-radius:22px;margin-top:8px}
+.md .md-lead{font-size:13.5px;color:var(--md-sec);line-height:1.4;margin:0 0 9px}
+.md .md-fine{margin-top:11px;font-size:11px;font-weight:600;color:var(--md-mut);line-height:1.4}
+.md-skel{min-height:246px;border-radius:22px;margin-top:8px}
 .md .ka-notice:not(:empty){margin:8px 0 0;border-radius:18px}
 
 /* Reiter im Inhalt (Prototyp .tabs2/.tab): Ich · Gespeichert · Konto – gemeinsam mit den Kontoseiten in /konto/konto.css */
 
 /* Abschnittstitel (.sh) */
-.md-sh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:0 14px;margin:26px 0 10px}
-.md-sh h2{font-size:22px;line-height:1.1;font-weight:800;letter-spacing:-.025em;min-width:0}
+.md-sh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:0 14px;margin:20px 0 10px}
+.md-sh h2{font-size:19px;line-height:1.1;font-weight:800;letter-spacing:-.025em;min-width:0}
 .md .md-more,.md-sh-n{position:relative;flex:none;font-size:13px;font-weight:700;color:var(--md-mut);white-space:nowrap}
 .md-more::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:44px;transform:translate(-50%,-50%)}
 
 /* Kachel oben: Ring 150 px (Strich 14) mit Kennzeile und Zahl in der Mitte, Satz darunter, drei Zahlenfelder */
-.md-today{padding:18px;text-align:center}
+.md-today{padding:14px 18px;text-align:center}
 .md-today-ring{position:relative;display:inline-block;width:150px;height:150px;vertical-align:top}
 .md-today-ring .vu-ring{width:150px!important;height:150px!important}
 .md-today-ring .vu-ring circle{stroke:var(--md-track)}
 .md-today-ring .vu-ring circle.is-on{stroke:#c8f531}
 .md-today-ring .vu-ring b{display:none}
 .md-today-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.md-today-in .md-num{font-size:27px}
+.md-today-in .md-num{font-size:21.5px}
 .md .md-today-sum{margin-top:8px;font-size:12.5px;font-weight:700;color:var(--md-mut)}
-.md-today-n{list-style:none;margin:12px 0 0;padding:0;display:flex;gap:8px}
+.md-today-n{list-style:none;margin:9px 0 0;padding:0;display:flex;gap:8px}
 .md-today-n li{flex:1;min-width:0;background:var(--md-box);border-radius:14px;padding:10px}
-.md-today-n b{display:block;font-size:28px}
+.md-today-n b{display:block;font-size:22px}
 .md-today-n span{display:block;font-size:11px;font-weight:700;color:var(--md-mut);line-height:1.35;overflow-wrap:anywhere}
 
 /* Liste in der Kachel (.tile mit .row): Watchlist, Was sich getan hat, Gemerktes, Einstellungen */
@@ -71,9 +71,9 @@ html[data-md-view=gespeichert] .md-only-watch,html[data-md-view=watchlist] .md-o
 .md-strip.is-editing .md-wl{grid-template-columns:40px minmax(0,1fr) auto}
 .md-strip.is-editing .md-wl-c{display:none}
 .md-strip.is-editing .md-wl-m,.md-strip.is-editing .md-wl-x{grid-column:3}
-.md-remove{flex:none;width:30px;height:30px;margin-left:10px;border-radius:99px;background:var(--md-box)!important;font-size:18px;font-weight:800;line-height:1;display:grid;place-items:center;position:relative}
+.md-remove{flex:none;width:30px;height:30px;margin-left:10px;border-radius:99px;background:var(--md-box)!important;font-size:16.5px;font-weight:800;line-height:1;display:grid;place-items:center;position:relative}
 .md-remove::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%)}
-.md .md-fold,.md .md-wl--add{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:44px;padding:12px 0}
+.md .md-fold,.md .md-wl--add{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:44px;padding:9px 0}
 .md-fold b,.md-wl--add b{font-size:12.5px;font-weight:800}
 .md-wl--add small{font-size:11px;font-weight:700;color:var(--md-mut);margin-left:6px}
 .md-wl--add i{flex:none;font-style:normal;width:26px;height:26px;border-radius:99px;background:#c8f531;color:#101318;display:grid;place-items:center;font-weight:900;margin-right:10px}
@@ -89,7 +89,7 @@ html[data-md-view=gespeichert] .md-only-watch,html[data-md-view=watchlist] .md-o
 /* Suche (Leerzustand und „Aktie hinzufügen“) */
 .md-find{position:relative;display:flex;align-items:center;gap:10px;height:52px;margin:8px 0 6px;padding:0 6px 0 16px;border-radius:99px;background:var(--md-box);color:var(--md-mut)}
 .md-find>svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
-.md-find input{flex:1;min-width:0;height:48px;border:0;background:transparent;color:inherit;font:500 16px/1 Inter,system-ui,sans-serif;outline:none}
+.md-find input{flex:1;min-width:0;height:48px;border:0;background:transparent;color:inherit;font:500 15px/1 Inter,system-ui,sans-serif;outline:none}
 .md-find input::placeholder{color:var(--md-mut)}
 .md-find:focus-within{box-shadow:0 0 0 2px var(--md-line) inset}
 .md .md-find-atlas{width:44px;height:44px;border-radius:50%;background:#c8f531;color:#101318;display:grid;place-items:center;flex:none}
@@ -97,19 +97,19 @@ html[data-md-view=gespeichert] .md-only-watch,html[data-md-view=watchlist] .md-o
 .md-results{top:calc(100% + 4px)}
 
 /* Leerzustand */
-.md-empty{padding:12px 0 10px}
-.md .md-empty-title{font-size:22px;font-weight:800;letter-spacing:-.025em;line-height:1.1}
+.md-empty{padding:9px 0 10px}
+.md .md-empty-title{font-size:19px;font-weight:800;letter-spacing:-.025em;line-height:1.1}
 .md-empty .md-sub{margin-top:8px}
-.md .md-empty-eb{margin-top:16px}
+.md .md-empty-eb{margin-top:12px}
 .md-popular{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.md-popular .md-chip{height:44px;padding:0 14px;border-radius:99px;background:var(--md-box);font-weight:700;font-size:14px;display:inline-flex;align-items:center}
+.md-popular .md-chip{height:44px;padding:0 14px;border-radius:99px;background:var(--md-box);font-weight:700;font-size:13.5px;display:inline-flex;align-items:center}
 .md .md-popular-note{margin-top:8px;font-size:11px}
 
 /* Was sich getan hat: je Aktie eine Kopfzeile, darunter die Ereigniszeilen der Welten */
 .md-feed{padding:2px 14px}
 .md-fd{padding:6px 0 10px;border-bottom:1px solid var(--md-hair)}
 .md-fd:last-child{border-bottom:0}
-.md .md-fd-h{display:flex;align-items:center;gap:12px;padding:6px 0}
+.md .md-fd-h{display:flex;align-items:center;gap:9px 12px;padding:6px 0}
 .md-fd-t{flex:1;min-width:0}
 .md-fd-h b{display:block;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .md-fd-h small{display:block;font-size:11px;color:var(--md-mut);font-variant-numeric:tabular-nums}
@@ -120,7 +120,7 @@ html[data-md-view=gespeichert] .md-only-watch,html[data-md-view=watchlist] .md-o
 .md-none{font-size:12.5px;font-weight:700;color:var(--md-sec)}
 
 /* Weiter lernen: eine Zeile in der Kachel */
-.md .md-learn{display:flex;align-items:center;gap:12px}
+.md .md-learn{display:flex;align-items:center;gap:9px 12px}
 .md-learn .vu-hud{--vu-hud:40px;border-radius:99px;background:#c8f531;color:#101318}
 .md-learn>span:nth-child(2){flex:1;min-width:0}
 .md-learn b{display:block;font-weight:800}
@@ -130,24 +130,24 @@ html[data-md-view=gespeichert] .md-only-watch,html[data-md-view=watchlist] .md-o
 .md-rail{list-style:none;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:14px;padding:0 14px;margin:0;scrollbar-width:none}
 .md-rail::-webkit-scrollbar{display:none}
 .md-rail>li{flex:none;scroll-snap-align:start}
-.md .md-tile{display:block;width:128px;background:var(--md-tile);border-radius:22px;padding:12px}
+.md .md-tile{display:block;width:128px;background:var(--md-tile);border-radius:22px;padding:9px 12px}
 .md-tile .vu-hud{--vu-hud:40px;border-radius:12px;border:1px solid rgba(200,245,49,.25)}
 .md-tile b{display:block;margin-top:8px;font-weight:800;white-space:nowrap}
 .md-tile small{display:block;margin-top:2px;font-size:11px;color:var(--md-mut);line-height:1.3;hyphens:auto;-webkit-hyphens:auto}
 
 /* Konto und Einstellungen (Prototyp: Kachel mit vier Zeilen und Pfeil) */
-.md-set-wrap{display:block;margin-top:22px}
+.md-set-wrap{display:block;margin-top:17px}
 .md-set{padding:4px 14px}
-.md .md-row{display:flex;align-items:center;gap:12px;padding:11px 0;min-height:44px;border-bottom:1px solid var(--md-hair);font-weight:700}
+.md .md-row{display:flex;align-items:center;gap:9px 12px;padding:11px 0;min-height:44px;border-bottom:1px solid var(--md-hair);font-weight:700}
 .md-row:last-child{border-bottom:0}
 .md-row-t{flex:1;min-width:0}
 .md-go{flex:none;width:14px;height:14px;fill:none;stroke:var(--md-mut);stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
 .md-plan{flex:none;display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:99px;background:var(--md-box);font-size:12.5px;font-weight:800;font-variant-numeric:tabular-nums}
 
 /* Gespeichert (#/gespeichert): je lokale Liste eine Zeile mit „Übernehmen“ */
-.md-local .md-sh{margin-top:14px}
+.md-local .md-sh{margin-top:11px}
 .md-sources{padding:4px 14px}
-.md-source{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--md-hair)}
+.md-source{display:flex;align-items:center;gap:9px 12px;padding:11px 0;border-bottom:1px solid var(--md-hair)}
 .md-source:last-child{border-bottom:0}
 .md-source .vu-hud{--vu-hud:40px;border-radius:12px}
 .md-source-text{flex:1;min-width:0;min-height:44px;display:flex;flex-direction:column;justify-content:center}
@@ -158,7 +158,7 @@ html[data-md-view=gespeichert] .md-only-watch,html[data-md-view=watchlist] .md-o
 .md-sources:empty{display:none}
 
 /* Schlusszeile */
-.md-end{margin:28px 14px 0;text-align:center}
+.md-end{margin:21px 14px 0;text-align:center}
 .md .md-lk{color:var(--md-mut);font-size:12.5px;font-weight:700;text-decoration:underline;text-underline-offset:3px;min-height:44px}
 
 .md-undo{margin-left:6px;min-height:36px;padding:4px 12px;border:0;border-radius:999px;background:var(--vu-ink);color:var(--vu-inv);font:800 13px/1.2 Inter,system-ui,sans-serif;cursor:pointer}
@@ -171,17 +171,17 @@ html[data-md-view=gespeichert] .md-only-watch,html[data-md-view=watchlist] .md-o
 .md-filter .md-chip{min-height:44px;padding:0 14px;border-radius:99px;border:1px solid var(--md-box);background:transparent;color:var(--md-mut);font:inherit;font-weight:700;font-size:13px;display:inline-flex;align-items:center;cursor:pointer}
 .md-filter .md-chip.is-on{background:var(--md-box);color:inherit}
 .md-filter .md-chip:not(.is-on){text-decoration:line-through}
-.md-alarm{padding:6px 14px 14px}
+.md-alarm{padding:6px 14px 11px}
 .md-alarm-list{list-style:none;margin:0;padding:0}
 .md-alarm-list:empty{display:none}
-.md-alarm-list>li.ka-muted{padding:14px 0 4px;font-size:14px;color:var(--md-mut)}
-.md-alarm-list .ka-st-row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:6px 12px;min-height:0;padding:12px 0;border-top:1px solid var(--md-hair)}
+.md-alarm-list>li.ka-muted{padding:11px 0 4px;font-size:13.5px;color:var(--md-mut)}
+.md-alarm-list .ka-st-row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:6px 12px;min-height:0;padding:9px 0;border-top:1px solid var(--md-hair)}
 .md-alarm-list .ka-st-row:first-child{border-top:0}
 .md-alarm-list .ka-st-logo{width:44px;height:44px;display:block}
 .md-alarm-list .ka-st-logo .md-wl-logo{display:block;width:44px;height:44px}
 .md-alarm-list .ka-st-t{flex:none;min-width:0;display:block}
 .md-alarm-list .ka-st-t .ka-link{display:block;min-height:0;font-weight:800;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.md-alarm-list .ka-st-cond{display:block;font-size:14px;font-weight:700;margin-top:1px}
+.md-alarm-list .ka-st-cond{display:block;font-size:13.5px;font-weight:700;margin-top:1px}
 .md-alarm-list .ka-st-t small{display:block;font-size:12px;line-height:1.35;color:var(--md-mut);margin-top:2px}
 .md-alarm-list .is-fired .ka-st-cond{color:var(--md-acc)}
 .md-alarm-list .ka-st-logo{align-self:start}
@@ -190,13 +190,13 @@ html[data-md-view=gespeichert] .md-only-watch,html[data-md-view=watchlist] .md-o
 .md-alarm-list .is-fired .ka-st-t{grid-column:2/-1}
 .md-alarm-list .is-fired .ka-st-acts{grid-column:2/-1;grid-row:2;justify-self:start}
 .md .md-alarm-list .is-fired .ka-btn{padding:0 14px;background:var(--md-box);color:inherit}
-.md-alarm-form{margin-top:4px;padding-top:14px;border-top:1px solid var(--md-hair);display:grid;gap:12px}
+.md-alarm-form{margin-top:4px;padding-top:11px;border-top:1px solid var(--md-hair);display:grid;gap:9px 12px}
 .md-alarm-list:empty+.md-alarm-form,.md-alarm-list>li.ka-muted:only-child{border-top:0}
 .md-alarm-eb{margin:0}
 .md-alarm-field{display:grid;gap:6px;min-width:0}
 .md-alarm-field>label,.md-alarm-label{font-size:13px;font-weight:700;color:var(--md-sec)}
 .md-alarm-select{position:relative;display:block}
-.md-alarm-select select,.md-alarm-field input[type=text]{width:100%;height:52px;border:0;border-radius:14px;background:var(--md-box);color:inherit;font:inherit;font-size:16px;font-weight:700;padding:0 14px;appearance:none;-webkit-appearance:none}
+.md-alarm-select select,.md-alarm-field input[type=text]{width:100%;height:52px;border:0;border-radius:14px;background:var(--md-box);color:inherit;font:inherit;font-size:15px;font-weight:700;padding:0 14px;appearance:none;-webkit-appearance:none}
 .md-alarm-select select{padding-right:40px;text-overflow:ellipsis}
 .md-alarm-select svg{position:absolute;right:14px;top:50%;width:18px;height:18px;margin-top:-9px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 .md-alarm-field input[type=text]::placeholder{color:var(--md-mut);font-weight:600}
@@ -204,11 +204,11 @@ html[data-md-view=gespeichert] .md-only-watch,html[data-md-view=watchlist] .md-o
 .md-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:14px;background:var(--md-box)}
 .md-seg label{position:relative;display:block;cursor:pointer}
 .md-seg input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
-.md-seg span{display:flex;align-items:center;justify-content:center;height:44px;border-radius:10px;font-weight:700;font-size:15px;color:var(--md-mut)}
+.md-seg span{display:flex;align-items:center;justify-content:center;height:44px;border-radius:10px;font-weight:700;font-size:14.5px;color:var(--md-mut)}
 .md-seg input:checked+span{background:var(--md-bg);color:inherit;box-shadow:0 1px 2px rgba(0,0,0,.18)}
 .md-seg input:focus-visible+span{outline:2px solid var(--vu-focus-ring,#101318);outline-offset:2px}
-.md .md-alarm-go{height:52px;border-radius:99px;background:var(--md-on);color:var(--md-onink);font-weight:800;font-size:15px;text-align:center}
-.md-alarm-status{margin:14px 0 0;font-size:12px;color:var(--md-mut)}
+.md .md-alarm-go{height:52px;border-radius:99px;background:var(--md-on);color:var(--md-onink);font-weight:800;font-size:14.5px;text-align:center}
+.md-alarm-status{margin:11px 0 0;font-size:12px;color:var(--md-mut)}
 .md-alarm-status:empty{display:none}
 .md-filter-h{align-self:center;font-size:12px;font-weight:700;color:var(--md-mut);margin-right:2px}
 @media (min-width:760px){.md-alarm-form{grid-template-columns:1.2fr 1fr 1fr auto;align-items:end}.md-alarm-form .ka-actions{margin:0}}

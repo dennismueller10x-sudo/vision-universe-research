@@ -695,7 +695,7 @@
       var f = p.f, row = { s: p.s, n: p.n, d: p.d || null, chg1d: p.chg1d, formations: [f] }, d = f[1] === "CONFIRMED" && f[4] ? (f[4] === "UP" ? 1 : -1) : patternDir(E, [f[0]]), name = shortName(row.n) || row.s;
       var spark = p.sp || sparkMap && sparkMap[row.s];
       var sp = el("span", { class: "tk-nc-sp", "aria-hidden": "true" }); /* C06 Kleinform: Linie mit neongrüner Fläche und Endpunkt (assets/vu-chart.js). */
-      sp.innerHTML = spark && VC ? VC.sparkline(spark, { width: 220, height: 80 }) : "";
+      sp.innerHTML = spark && VC ? VC.sparkline(spark, { width: 220, height: typeof innerWidth === "number" && innerWidth < 720 ? 60 : 80 }) : "";
       return el("a", { class: "tk-tile tk-tap tk-nc", role: "listitem", href: "/aktie/#/" + encodeURIComponent(labelOf(row)), "data-vu-stock": isEURow(row) ? null : row.s, "data-vu-stock-name": isEURow(row) ? null : name, title: M.hitSentence(row, [f[0]]) }, [
         el("span", { class: "tk-nc-h" }, [h(U.logo(labelOf(row))), el("span", { class: "tk-f1" }, [el("b", { class: "tk-b8", text: name }), el("span", { class: "tk-xs tk-mut", text: freshSentence(f) })])]), sp,
         el("span", { class: "tk-nc-f" }, [h(U.chg(isNum(row.chg1d) ? row.chg1d * 100 : null)), el("span", { class: "tk-xs tk-mut", text: M.directionWords(d) })])]);
@@ -3245,7 +3245,7 @@
     signalEvidence(sigSec);
     data.open = false;
     var steck = global.VUInfo && global.VUInfo.steckbriefNode ? global.VUInfo.steckbriefNode(TK_STECK.regeln) : null;
-    put(slot, [steck, steck ? el("h3", { class: "tc-deep-h", text: "Im Detail", style: "margin:8px 0 10px;font-size:20px;font-weight:900" }) : null, data, forms, evSec, sigSec, ind, search, disclaimer(null)]);
+    put(slot, [steck, steck ? el("h3", { class: "tc-deep-h", text: "Im Detail", style: "margin:8px 0 10px;font-size:17.5px;font-weight:900" }) : null, data, forms, evSec, sigSec, ind, search, disclaimer(null)]);
   }
   /* AP6 (H4): historische Beobachtung zu Indikator-Ereignissen und Kerzenmustern; fehlt die Datei, bleibt der Abschnitt weg. */
   function signalEvidence(sigSec) {
