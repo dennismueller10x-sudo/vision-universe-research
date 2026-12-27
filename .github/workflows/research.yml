@@ -2776,8 +2776,9 @@ jobs:
           node scripts/research/berichte/neu.mjs --out="$Z/neu.txt" | tee "$Z/neu-stand.txt"
           cat "$Z/neu-stand.txt" >> "$GITHUB_STEP_SUMMARY"
           if [ ! -s "$Z/neu.txt" ]; then echo "leer=1" >> "$GITHUB_OUTPUT"; exit 0; fi
-          node scripts/research/berichte/auswahl-breit.mjs --out="$Z/auswahl.json" --n=9999 --nur="$(cat "$Z/neu.txt")"
+          node scripts/research/berichte/auswahl-breit.mjs --out="$Z/auswahl.json" --n=9999 --alle=1 --nur="$(cat "$Z/neu.txt")"
           node scripts/research/berichte/holen.mjs --ziel="$Z" --klartext
+          node scripts/research/berichte/anlagen.mjs --ziel="$Z" --form=40-F
           pids=(); for i in 0 1 2 3; do node --max-old-space-size=3072 scripts/research/berichte/breit.mjs --ziel="$Z" --teil="$i/4" & pids+=($!); done
           for p in "${pids[@]}"; do wait "$p"; done
       # phase=anlagen: Firmen, die Lagebericht und Bilanz in die Anlage 13 auslagern, mit Anlage nachholen.

@@ -4,7 +4,7 @@
 import json,re,os,sys,glob,collections as C
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import zusammen as Z
-R=os.path.expanduser('~/.cache/vu-rest/');REPO=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../../..')
+R=os.environ.get('VU_NETZ') or os.path.expanduser('~/.cache/vu-rest/');REPO=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../../..')
 AW={f['ticker']:f for f in json.load(open(R+'auswahl.json'))['firmen']}
 GL={x['ticker']:x['n'] for x in json.load(open(REPO+'/discover/data/search/GLOBAL.json'))['entries'] if x.get('ticker')}
 def schoen(s):return re.sub(r"\s+(Class|Cl\.?|Series) [A-Z]\b.*|\s+(ADR|ADS)\b.*",'',s).replace('`',"'")

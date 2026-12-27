@@ -56,8 +56,8 @@ for (const w of reihe) {
     if (!x) continue;
     lies(x.filings.recent, c);
     /* Banken melden so viel, dass der Vorjahresbericht auf einer aelteren Seite steht; nur bei Firmen mit mindestens einem 10-K. */
-    for (const f of !ALLE && rows.length === 1 ? (x.filings.files || []).slice(0, 40) : []) {
-      if (rows.length >= 2 || f.filingTo < "2024-06-01") break;
+    for (const f of rows.filter((r) => /^10-K/.test(r.form)).length === 1 ? (x.filings.files || []).slice(0, 40) : []) {
+      if (rows.filter((r) => /^10-K/.test(r.form)).length >= 2 || f.filingTo < "2024-06-01") break;
       await wait(abstand);
       const seite = await hole(f.name);
       if (seite) lies(seite, c);

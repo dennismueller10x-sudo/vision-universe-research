@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* Welche Firmen haben einen neuen Jahresbericht, den die Karte auf der Aktienseite noch nicht kennt?
    Quelle ist das Quartalsverzeichnis der SEC (form.idx, ein Abruf je Quartal) statt einer Abfrage je Firma.
-   Eine Firma zaehlt, wenn ihr juengstes 10-K seit --seit eingereicht wurde und nicht in aktie/berichte/<T>.json steht.
+   Eine Firma zaehlt, wenn ihr juengster Jahresbericht (10-K, 20-F, 40-F) seit --seit eingereicht wurde und nicht in aktie/berichte/<T>.json steht.
    Schreibt die Ticker mit Komma nach --out (Eingabe fuer auswahl-breit.mjs --nur); leer = nichts zu tun.
    Absender nur aus SEC_USER_AGENT. Aufruf: neu.mjs --out=<datei> [--seit=YYYY-MM-DD] [--heute=YYYY-MM-DD] [--bekannt] (nur Firmen, die schon eine Karte haben) */
 import fs from "node:fs";
@@ -10,7 +10,7 @@ import path from "node:path";
 export function zeilen(idx) {
   const z = [];
   for (const l of idx.split("\n")) {
-    const m = /^10-K\s{2,}.*?\s(\d{1,10})\s+(\d{4}-?\d{2}-?\d{2})\s+edgar\/data\/\d+\/([\d-]{20})\.txt/.exec(l);
+    const m = /^(?:10-K|20-F|40-F)\s{2,}.*?\s(\d{1,10})\s+(\d{4}-?\d{2}-?\d{2})\s+edgar\/data\/\d+\/([\d-]{20})\.txt/.exec(l);
     if (m) z.push({ cik: m[1].padStart(10, "0"), e: m[2].replace(/^(\d{4})-?(\d{2})-?(\d{2})$/, "$1-$2-$3"), accn: m[3] });
   }
   return z;
