@@ -34,3 +34,55 @@ Vorsprung zum Durchschnitt der 1.000 meistgehandelten US-Aktien, 2010 bis 2026. 
 ## Folgetest D (festgelegt nach dem These-Lauf und vor dem ersten eigenen Lauf)
 
 Bezahlt wird die **Veränderung**, nicht das bekannte Wachstum. `these.mjs --folge=1` schätzt deshalb (a) den Rangwechsel des Wachstums und (b) ob eine Firma neu ins oberste Fünftel kommt. Drei Fragen, zwei Ziele, zwei Größen ab Prüfjahr 2013: zwölf neue Versuche. Mit den sechs aus C zählt p × 18 < 0,05 und vorn vor und nach 2018.
+
+**Ergebnis Folgetest D (Lauf 52171346019, 27.12.2026): nicht bestanden.** Wer neu ins oberste Fünftel des Umsatzwachstums kommt, ist erkennbar (38 % Treffer statt 7 % Zufall). Die 25 besten Titel lagen nach Kosten 7,0 Punkte in 12 Monaten vorn (t 1,1; bis 2017 +1,0, ab 2018 +10,9), p einzeln 0,06, mit 18 Versuchen nicht belastbar. Alle anderen Varianten liegen darunter oder waren bis 2017 hinten.
+
+## Ergebnis Kombinationssuche (Lauf 52167474932, 27.12.2026; vollständig)
+
+3,3 Milliarden Kombinationen auf echten Daten, 33,4 Milliarden mit den neun Zufallsläufen.
+
+| Ziel | Vorsprung nach Kosten | t | Prüfjahre vorn | Holm-p | bestanden |
+|---|---|---|---|---|---|
+| 1 Monat | −0,0 Punkte | −0,3 | 5 von 11 | 0,69 | nein |
+| 3 Monate | +0,1 | 0,3 | 5 von 11 | 0,69 | nein |
+| 6 Monate | +0,7 | 1,0 | 7 von 11 | 0,24 | nein |
+| 12 Monate | +1,4 | 1,0 | 7 von 10 | 0,20 | nein |
+| Anteil Verdreifacher in 24 Monaten | +4,9 Prozentpunkte | 3,3 | 9 von 9 | 0,001 | **ja** |
+
+Das bestandene Ziel ist eine Trefferquote, keine Rendite. 212 der 300 Regeln verlangen starke Schwankung (unterstes Fünftel `lowVol`).
+
+## Folgetest E (festgelegt nach der Kombinationssuche und vor dem ersten eigenen Lauf)
+
+`gewinnerpool.mjs`: Jede der je Runde 100 Regeln gibt eine Stimme; gehalten werden die 25, 50 oder 100 Aktien mit den meisten Stimmen über 12 oder 24 Monate, nach Kosten (sechs Versuche). **Bestanden** nur, wenn das Depot vor allen Aktien **und** vor den gleich stark schwankenden Aktien liegt, jeweils p × 6 < 0,05 und in mindestens 60 % der Prüfjahre. Dazu der Anteil halbierter Titel. Gewinner-Studie mit Gegenrechnung für Verlierer im selben Lauf (beschreibend).
+
+**Ergebnis E (Lauf 52181362643, 27.12.2026): nicht bestanden.** Die 25 Aktien mit den meisten Stimmen brachten in 24 Monaten 39,4 % (alle Aktien 26,7 %, gleich stark schwankende 41,1 %, S&P 500 32,8 %); auf 12 Monate 23,6 % gegen 22,3 % der schwankenden, t 0,1. 9,0 % verdreifacht (alle 2,3 %, schwankende 8,1 %), dafür 25,8 % halbiert (7,3 % und 20,6 %). Median 1,7 % gegen 15,7 %. Die Regeln finden Schwankung, keine Gewinner.
+
+**Gewinner-Studie mit Gegenrechnung (beschreibend, Rang 1 bis 1.000):** „Erster Gewinn“ bringt rund dreimal so viele Verdreifacher, aber auch 2,4- bis 4-mal so viele halbierte Titel. Mehr Gewinner **und** weniger Verlierer, vor und nach 2018, zeigen unter 364 Merkmalen nur wenige, darunter: hoher Rohertrag je Bilanzsumme (`gpa`), Vorauszahlungen der Kunden wachsen schneller als der Umsatz (`vorauszahlungVorUmsatz`), Wachstum plus Marge (`regel40`) sowie Kauf in schwacher Marktlage (`nicht spyTrend`).
+
+## Folgetest F (festgelegt nach dieser Durchsicht und vor dem ersten Lauf)
+
+Aktien auf Rang 1.001 bis 2.000 nach Handelsumsatz hat bisher keine Suche und keine Studie dieses Ordners gesehen. Dort werden drei Profile (`PROFILE` in `gewinnerpool.mjs`) über 12 und 24 Monate geprüft, sechs Versuche, nach Kosten, gegen alle Titel dieses Bereichs (F3 gegen die gleich stark schwankenden). **Bestanden** nur bei p × 6 < 0,05, vorn bis 2017 und ab 2018 und in mindestens 60 % der Jahre.
+
+**Ergebnis F (Lauf 52182760248, 27.12.2026), Rang 1.001 bis 2.000, nach Kosten:**
+
+| Profil | 12 Monate | p × 6 | 24 Monate | p × 6 | Jahre vorn |
+|---|---|---|---|---|---|
+| F1 Rohertrag + Vorauszahlungen | +4,2 Punkte | 0,24 | +12,5 | 0,10 | 8/15, 11/14 |
+| F2 Wachstum plus Marge + Rohertrag | +2,2 | 1 | +7,6 | 0,70 | 8/14, 7/13 |
+| F3 schwankend + Vorauszahlungen | +5,3 | **0,048** | +11,5 | **0,042** | 11/14, 11/13 |
+
+F3 erfüllt die festgelegten Bedingungen, aber knapp: Der überlappungsbereinigte t-Wert liegt nur bei 1,4, und bei 24 Monaten Haltedauer enthält der Zeitraum nur rund sechs unabhängige Abschnitte, der p-Wert ist also eher zu günstig. Weniger halbierte Titel (17,0 gegen 19,6 %), mehr verdreifachte (7,3 gegen 5,9 %).
+
+## Folgetest G, Härteprobe (festgelegt nach F und vor dem ersten Lauf)
+
+`vorauszahlung.mjs`. Offene Frage: Misst F3 das Wachstum der Vorauszahlungen oder nur, dass Software-Firmen gut liefen? Gehalten wird je Aktie zwölf Monate ab Erfüllung, gemessen je Kalendermonat (keine Überlappung), nach Kosten. **Haupttest:** obere Hälfte von `vorauszahlungVorUmsatz` unter stark schwankenden Titeln Rang 1.001 bis 2.000 gegen alle Titel derselben Gruppe, die überhaupt Vorauszahlungen ausweisen. **Bestanden** nur bei t ≥ 2, vorn bis 2017 und ab 2018 und in mindestens 60 % der Jahre. Übrige Bereiche und die Fünftel sind beschreibend.
+
+**Ergebnis G (Lauf 52183190242, 27.12.2026): nicht bestanden.** Unter schwankenden Titeln Rang 1.001 bis 2.000 liegt die obere Hälfte +1,8 Punkte im Jahr vor gleichartigen Firmen (t 1,6; bis 2017 −0,8, ab 2018 +3,6; 8 von 15 Jahren), in den großen Titeln −1,0. Das Tempo der Vorauszahlungen ist also kein belastbares Signal; F3 war vor allem das Geschäftsmodell.
+
+**Beobachtung aus G:** Firmen, die überhaupt Vorauszahlungen von Kunden ausweisen, liegen im Kalendermonatsvergleich +2,5 bis 2,6 Punkte im Jahr vor allen Titeln, bei großen und kleineren Titeln, bis 2017 und ab 2018 (t 2,6 bis 2,8).
+
+## Folgetest H (festgelegt nach G und vor dem ersten Lauf)
+
+Ist das ein eigener Vorteil oder nur Branche und Marge? `modell()` in `vorauszahlung.mjs`: Firmen mit gegen Firmen ohne Vorauszahlungen, nur Firmen mit Forderungen und Rohertrag, im selben Feld aus Bruttomarge (Fünftel), Größe und Schwankung, monatlich, nach Kosten. **Bestanden** nur bei t ≥ 2, vorn bis 2017 und ab 2018, vorn in mindestens 60 % der Jahre. Die Zahl ohne Felder ist beschreibend.
+
+**Ergebnis H (Lauf 52183543382, 27.12.2026): nicht bestanden, aber gleichmäßig.** Im selben Feld aus Marge, Größe und Schwankung liegen Firmen mit Vorauszahlungen nach Kosten +2,3 Punkte im Jahr vorn (bis 2017 +3,1, ab 2018 +1,6; 14 von 17 Jahren, 2022 −10,4), t 1,6 statt der verlangten 2. Marge erklärt den Vorsprung nicht, die Belastbarkeit reicht nicht. Kandidat zum Weiterbeobachten, keine Methode.

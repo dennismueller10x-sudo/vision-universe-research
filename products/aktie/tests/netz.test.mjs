@@ -32,6 +32,13 @@ test("Anzeige: Überschrift, Netzbild, Beleg mit Zitat; alles maskiert", () => {
   assert.match(p, /Bericht von Alpha/); assert.match(p, /1\.2\.2026/); assert.match(p, /Alpha → Beta/);
   assert.match(View.proof(a, a.netz[1]), /angekündigt/); assert.match(View.tile(a), /2 Firmen/);
 });
+test("Netzbild: Hinweis zählt alle Knöpfe im Bild und erscheint nur, wenn welche fehlen", () => {
+  const Z = (g, n) => Array.from({ length: n }, (_, i) => ({ n: g + i, g, s: "s", z: "z", u: "https://a.b" })), bild = (netz) => View.body({ schema: View.SCHEMA, ticker: "T", name: "T AG", netz });
+  assert.doesNotMatch(bild([...Z("ab", 4), ...Z("zu", 5), ...Z("bet", 5)]), /im Bild, alle/);
+  const viel = bild([...Z("ab", 30), ...Z("zu", 30)]);
+  const knoepfe = viel.slice(viel.indexOf("<svg viewBox"), viel.indexOf('class="nw-hi"')).split("nw-kn ").length - 1;
+  assert.match(viel, new RegExp(">" + knoepfe + " Verbindungen im Bild, alle 60"));
+});
 test("Laden: nur bei Eintrag im Verzeichnis, Fehler bleiben still", async () => {
   const rufe = [], get = (p) => { rufe.push(p); return Promise.resolve(p.endsWith("index.json") ? { schema: View.SCHEMA, ticker: ["AAA"] } : null); };
   assert.equal(await View.load("BBB", get), null); assert.equal(rufe.length, 1);

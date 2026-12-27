@@ -42,8 +42,9 @@
     var rg = Math.ceil(g.length / 5), rd = Math.ceil(d.length / 5), t = g.length ? 30 + (rg - 1) * 42 : -28, hs = Math.max(40, Math.ceil(b.length / 4) * 40), mc = Math.max(56, t + 58 + hs / 2);
     rows(g, t, -1);
     b.forEach(function (x, i) { P.push([x, [33, 98, 262, 327][b.length < 3 ? 1 + i % 2 : i % 4], mc - hs / 2 + 20 + (i >> 2) * 40]); });
-    var y1 = mc + hs / 2 + 58, h = d.length ? y1 + (rd - 1) * 42 + 24 : mc + Math.max(56, hs / 2 + 16), l = "", n = "", tot = P.length;
+    var y1 = mc + hs / 2 + 58, h = d.length ? y1 + (rd - 1) * 42 + 24 : mc + Math.max(56, hs / 2 + 16), l = "", n = "";
     rows(d, y1, 1);
+    var tot = P.length;
     P.forEach(function (q) {
       var z = q[0].z, x = q[1], y = q[2], c = FARBE[z.g];
       l += '<path d="M' + cx + " " + mc + " Q" + x + " " + (c === "b" ? y : mc + (y - mc) * 0.45) + " " + x + " " + y + '" class="' + c + '"' + (z.v ? ' stroke-dasharray="2 5"' : "") + "/>";
