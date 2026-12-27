@@ -12,3 +12,15 @@ Vorbild: Cohen/Frazzini 2008, „Economic Links and Predictable Returns“ (US-A
 - **Zusatz ohne Urteil:** bestes minus schlechtestes Fünftel getrennt für große (Rang bis 1.000) und kleinere Titel, ohne Kosten.
 
 Ablauf: `research.yml`, Teil `berichte`, `phase=kunden` (privat in R2 `berichte/v1/kunden/`), dann Teil `portfolio`, Modus `merkmale-domino` (`domino.mjs`, nur Artefakt).
+
+## Ergebnis (Lauf 52181420660, 27.12.2026): nicht bestanden
+
+60.920 Berichte, 7.454 Verbindungen, im Mittel 173 Zulieferer je Monat, Januar 2010 bis Oktober 2026 (202 Monate), nach Kosten.
+
+| Regel | Rendite p. a. | gegen alle Zulieferer | 2010–2017 | 2018–Ende | Jahre vorn | Holm-p |
+|---|---|---|---|---|---|---|
+| D1 Großkunden stiegen im letzten Monat | 13,2 % | +1,7 Punkte | +2,0 | +1,5 | 9/17 | 0,51 |
+| D2 Großkunden stiegen in drei Monaten | 12,8 % | +1,3 | +0,4 | +2,0 | 10/17 | 0,51 |
+| D3 Großkunden besser als der Zulieferer | 9,5 % | −2,0 | −5,1 | +0,8 | 9/17 | 0,71 |
+
+Der S&P 500 brachte im selben Zeitraum 14,0 % im Jahr. Die Richtung von D1 und D2 stimmt mit der Studie von 2008 überein, der Abstand ist nach Kosten zu klein und zu unstet. Bestes gegen schlechtestes Fünftel ohne Kosten bei großen Titeln 0,7 Punkte im Monat (beschreibend).
