@@ -9,7 +9,7 @@
      KID: /api/v1/download/document/<isin>/de/de/priips (deutsches Basisinformationsblatt).
    Janus Henderson (janushenderson.com/de-de/investor):
      ETF-Liste ueber den oeffentlichen WP-REST-Endpunkt get_tab_data (filterEMEAetfs),
-     Fakten, vollstaendige Bestaende und KID-Link aus der HTML-Fondsseite. Keine NAV-Reihe
+     Fakten, vollstaendige Bestaende und KID-Link aus der HTML-Fondsseite. Letzter Anteilswert je Klasse aus der Liste, keine NAV-Reihe
      (die Seite zeigt nur Balken der Wertentwicklung). Die Produktsuche (403) wird nicht genutzt. */
 import { inflateRawSync } from "node:zlib";
 import { helpers } from "./issuers.mjs";
@@ -267,7 +267,8 @@ const janus = {
     const out = new Map();
     for (const p of j?.products || []) for (const sc of p.shareClasses || []) {
       if (!ISIN_RE.test(sc.isin || "") || /Non-ETF/i.test(sc.name || "")) continue;
-      out.set(sc.isin, { id: sc.isin, name: `Janus Henderson ${p.productName} ${sc.name}`.trim(), url: sc.permalink || null, ticker: sc.ticker, klasse: sc.name, fondsvolumen: p.fundAumValue ?? null, aumWaehrung: p.fundAumCurrency || p.baseCurrency || null, waehrung: p.baseCurrency || p.currency || null, assetClass: (p.assetClasses || [])[0] || null });
+      out.set(sc.isin, { id: sc.isin, name: `Janus Henderson ${p.productName} ${sc.name}`.trim(), url: sc.permalink || null, ticker: sc.ticker, klasse: sc.name, fondsvolumen: p.fundAumValue ?? null, aumWaehrung: p.fundAumCurrency || p.baseCurrency || null, waehrung: p.baseCurrency || p.currency || null, assetClass: (p.assetClasses || [])[0] || null,
+        navWert: num(sc.nav), stichtag: ddmmyyyy(sc.navDate), navWaehrung: sc.currencyCode || sc.currency || null });
     }
     return out;
   },

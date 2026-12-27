@@ -88,27 +88,47 @@ Wie alt darf ein Kurs sein (Entscheidung 25.12.2026, Owner „die ETF-Kurse müs
 
 | Gruppe | Quelle | Takt | Alter nach dem Abendlauf |
 |---|---|---|---|
-| rund 2.660 sichtbare ETFs mit NAV | Anbieter; Sammelabruf bei Amundi, BNP, HSBC, iShares (thesaurierend), sonst eine Anfrage je Fonds | jeden Werktag | 1 bis 2 Handelstage (der NAV erscheint erst am Folgetag) |
-| Klasse A: ohne NAV, ab 100 Mio. € oder auf der Startseite (rund 210) | LS Exchange | jeden Werktag | 0 Handelstage |
-| Klasse B: ohne NAV, übrige sichtbare (rund 960) | LS Exchange | Umlauf in 3 Werktagen | höchstens 2, bei einem ausgefallenen Lauf 3 |
+| rund 2.820 sichtbare ETFs mit NAV-Reihe | Anbieter; Sammelabruf bei Amundi, BNP, HSBC, iShares (thesaurierend), sonst eine Anfrage je Fonds | jeden Werktag | 1 bis 2 Handelstage (der NAV erscheint erst am Folgetag) |
+| rund 150 ohne Reihe, aber mit täglichem Anteilswert (iShares unter einem Jahr, Global X, Janus Henderson, Goldman Sachs) | LS-Reihe, fortgesetzt mit den Anteilswerten (unten) | jeden Werktag | 1 bis 2 Handelstage |
+| Klasse A: sonst ohne NAV, ab 100 Mio. € oder auf der Startseite (rund 70) | LS Exchange | jeden Werktag | 0 Handelstage |
+| Klasse B: sonst ohne NAV, übrige sichtbare (rund 790) | LS Exchange | Umlauf in 2 Werktagen | höchstens 1, bei einem ausgefallenen Lauf 2 |
 | Klasse C: ohne NAV, in der App ausgeblendet oder ohne Handel | LS Exchange | 50 je Tag | rund 7 |
 
 „Alle jeden Tag“ geht mit der LS Exchange nicht: je Anfrage ein Papier, kein Sammelabruf, und am 25.12.2026 kam nach 849 Abrufen
 HTTP 403. Deshalb höchstens 600 Anfragen je Tag (`LS_TAGESBUDGET`), nie mehrere Runner.
 
+**Anteilswerte statt LS-Abruf (27.12.2026).** Mengen aus einer Simulation des Tagesplans auf dem Stand vom 23.12.2026:
+- Ganze Reihe neu lesbar: BNP Paribas (45, gefragt wird jetzt in der Währung der Klasse) und Invesco (113, zweiter Dateiaufbau und `&amp;` im Namen).
+- Nur der letzte Wert je Tag: der NAV-Lauf sammelt ihn in `punkte.json` (Teil des letzten guten Stands), der Bau setzt die LS-Reihe
+  damit fort (`scripts/vorsorge/lib/punkte.mjs`): ab dem ersten gesammelten Tag nur Anteilswerte, davor nur LS-Kurse, verbunden über das mittlere
+  Verhältnis von mindestens 5 gemeinsamen Tagen. Weicht das Niveau um mehr als 3 % oder im Mittel ein Tag um mehr als 1,5 % ab
+  (falsche Währung, Split), bleibt es bei der LS Exchange. Die LS-Reihe wird alle 20 Handelstage nachgezogen; stockt der Anbieter, sofort wieder.
+  Die ETF-Seite nennt den Tag des Wechsels.
+- Anteilswert und LS-Kurs desselben Tags sind verschiedene Uhrzeiten: Schwellenländer-Fonds bewerten zum Schluss in Asien, die LS schließt
+  um 23 Uhr. Am 23.11.2026 lagen dadurch bis zu 5 % dazwischen, bei allen Anbietern gleich. Fehlt am Basistag ein Anteilswert (BNP und
+  andere am 23.06., Feiertag in Luxemburg), zählt der letzte davor. Beides verschiebt 1M und 6M um einige Punkte und ist kein Fehler.
+- Währung einer NAV-Reihe ist die der **Anteilsklasse**, nicht die des Fonds: iShares aus der Fondsliste, Ossiam aus dem Namen; nennt der Anbieter
+  keine (HANetf), entscheidet der Vergleich mit dem LS-Kurs, sonst gilt die LS-Reihe. Bis 27.12.2026 waren 128 iShares-ETFs falsch umgerechnet.
+- Es bleiben rund 860 ETFs an der LS Exchange, 600 Abrufe je Tag reichen für zwei Drittel. Ohne NAV: UBS 190, Vanguard 101, WisdomTree 81,
+  L&G 59, First Trust 53, Fidelity 45 (Sperre oder HTTP 403, `docs/ETF_DATA_RIGHTS.md` Punkt 5), Deka 55 (Reihe nur nach Anlegertyp-Auswahl),
+  iShares 32 und Amundi 31 (nicht auf der deutschen Seite), der Rest kleine Häuser ohne Adapter.
+- Offen (Owner): Die Freigabe vom 23.12.2026 für die Abfrage „Deutschland/Privatanleger“ gilt nur für Positionslisten. Mit Anteilswerten von
+  UBS, L&G und First Trust (302) sowie Deka (55) blieben rund 500 ETFs an der LS Exchange, alle täglich. Ob diese Seiten tägliche Werte liefern, ist nicht geprüft.
+
 Ausweg für tägliche Schlusskurse aller sichtbaren ETFs ohne NAV (nicht in Betrieb, Owner-Entscheidung): Marketstack-Xetra-Schlusskurse.
 Das Kontingent ist vorhanden (100.000 Credits je Monat, am 18.12.2026 noch 91.897 frei; Probe `docs/reports/vorsorge-etf-probe/`), Bedarf
-rund 1.170 ETFs × 21 Tage ≈ 25.000 Credits. Lücken: 69 % der Xetra-ETFs im Verzeichnis, 61 von 85 geprüften mit Historie. Die
+rund 860 ETFs × 21 Tage ≈ 18.000 Credits. Lücken: 69 % der Xetra-ETFs im Verzeichnis, 61 von 85 geprüften mit Historie. Die
 eingetragene Anzeige-Berechtigung (`core/rights/marketstack-display.json`) nennt Aktien, nicht ETFs, und müsste erweitert werden.
 
 Regeln (`scripts/vorsorge/lib/frische.mjs`):
 - Alter in **Handelstagen** (Kalender XETR). Keine Werte nach heute, keine Fortschreibung am Feiertag; LS-Kurse des laufenden Tags erst nach Schluss.
-- **NAV älter als 10 Handelstage** (Monatswerte von Goldman Sachs, eingestellte Reihen) weicht der jüngeren LS-Reihe.
+- **NAV älter als 10 Handelstage** (Monatswerte von Goldman Sachs, eingestellte Reihen) weicht der jüngeren LS-Reihe, eine Reihe aus Monatswerten immer.
 - **Letzter Kurs älter als 60 Handelstage**: keine Wertentwicklung, keine Kurve.
 - **Kennzahl** `frische` in `liste.json`: Anteil der sichtbaren ETFs mit Kurs höchstens 3 Handelstage alt. **Alarm unter 95 %** (Issue
   `pipeline-alarm`, Quelle `vorsorge-etf-kurse`; `/status/` zeigt „eingeschränkt“). Normal sind über 99 % (25.12.2026: 99,5 %); 95 % reißt,
-  wenn Klasse B stehen bleibt (25 % der sichtbaren ETFs) oder einer der großen Anbieter ausfällt, nicht bei einem kleinen.
+  wenn Klasse B stehen bleibt (rund 20 % der sichtbaren ETFs) oder einer der großen Anbieter ausfällt, nicht bei einem kleinen.
 - Die ETF-Seite nennt das Datum des letzten Kurses; älter als die Grenze heißt es „Kein aktueller Kurs“.
 - Verliert ein Bau mehr als 10 % der ETFs mit Wertentwicklung (EZB- oder Anbieterausfall), wird er nicht geschrieben.
 
-Tests: `products/vorsorge/tests/ucits.test.mjs` (UC-1 bis UC-7), `products/vorsorge/tests/etf-frische.test.mjs` (FR-1 bis FR-9).
+Tests: `products/vorsorge/tests/ucits.test.mjs` (UC-1 bis UC-7), `products/vorsorge/tests/etf-frische.test.mjs` (FR-1 bis FR-9),
+`products/vorsorge/tests/etf-nav-punkte.test.mjs` (NP-1 bis NP-8).

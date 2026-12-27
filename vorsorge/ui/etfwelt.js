@@ -145,7 +145,7 @@
   var DM_BASE = [
     ["Universum", "ESMA-Register FIRDS: alle börsengehandelten Fonds mit einem deutschen Handelsplatz. Trade Republic handelt über die LS Exchange, Scalable über gettex und Xetra."],
     ["Fondsdaten", "Kosten, Risikoklasse und Bestände direkt von den Anbietern (Webseite und Basisinformationsblatt)."],
-    ["Wertentwicklung", "Anbieter-Reihe (NAV) wo vorhanden, sonst Kurs an der LS Exchange in Euro (ohne Ausschüttungen). Vergangene Entwicklung ist kein verlässlicher Indikator für die Zukunft."],
+    ["Wertentwicklung", "Anbieter-Reihe (NAV) wo vorhanden, sonst Kurs an der LS Exchange in Euro (ohne Ausschüttungen), bei einigen Anbietern fortgesetzt mit dem täglichen Anteilswert. Vergangene Entwicklung ist kein verlässlicher Indikator für die Zukunft."],
     ["Quant-Gesamtwert", "Gewichteter Mittelwert des Quant-Gesamtwerts der Aktien im ETF. Ausgewiesen nur, wenn mindestens 50 % des Fonds einen Quant-Wert haben; Aktien ohne Wert zählen nicht mit."],
     ["Einordnung", "Vergleich und Kennzahlen, keine Empfehlung und keine Anlageberatung."]
   ].map(function (x) { return [x[0], esc(x[1])]; });
@@ -708,7 +708,7 @@
     var serie = d.serie || d.serieFw;
     var period = "1J";
     var merk = W.merk().indexOf(r.i) >= 0;
-    var srcTxt = r.ps === "nav" ? "Wertentwicklung laut Anbieter" : r.ps === "kurs" ? "Kurs an der LS Exchange, ohne Ausschüttungen" : "Keine Kursreihe";
+    var srcTxt = r.ps === "nav" ? "Wertentwicklung laut Anbieter" + (d.phinweis ? ", ohne Ausschüttungen" : "") : r.ps === "kurs" ? "Kurs an der LS Exchange" + (d.pab ? ", seit " + d.pab.split("-").reverse().join(".") + " Anteilswert des Anbieters" : "") + ", ohne Ausschüttungen" : "Keine Kursreihe";
     srcTxt += W.standText(d.pstand, L.meta.frische);
     if (!d.serie && d.serieFw) srcTxt += ". Prozent in Euro, Linie in Fondswährung" + (r.w ? " (" + r.w + ")" : "");
     var tags = (r.av ? '<span class="ew-pill ew-pill--sm">AV-Depot-fähig' + (r.sEst ? " (berechnet)" : "") + '</span>' : r.av === false ? '<span class="ew-pill ew-pill--sm ew-pill--bk">Nicht AV-Depot-fähig' + (r.sEst ? " (berechnet)" : "") + '</span>' : "") +
@@ -749,7 +749,7 @@
     };
     root.addEventListener("click", function (ev) { if (ev.target.closest("[data-er-reel]")) openReel(); });
     if (reel && /\/reel$/.test(location.hash)) openReel();
-    var dm = DM_BASE.concat([["Stand", esc((r.ps === "kurs" ? "Kurs " : "Anteilswert ") + (d.pstand || "–") + ", Bestände " + (A && A.hstand || "–") + ", Register ESMA " + (L.meta.esmaStand || "–"))]]);
+    var dm = DM_BASE.concat([["Stand", esc((r.ps === "kurs" && !d.pab ? "Kurs " : "Anteilswert ") + (d.pstand || "–") + ", Bestände " + (A && A.hstand || "–") + ", Register ESMA " + (L.meta.esmaStand || "–"))]]);
     if (d.hsrc) dm.push(["Bestände", esc(d.hart === "index" ? "Der ETF bildet den Index per Swap nach; sein Trägerkorb sagt über den Index wenig. Gezeigt werden die Indexbestände des größten physischen ETF desselben Index (" + d.hsrc + ")." : d.hart === "indexnah" ? "Der Anbieter stellt keine frei abrufbare Positionsliste bereit. Gezeigt werden die Bestände des größten physischen ETF auf denselben Index (" + d.hsrc + "); die Gewichte dieses ETF können leicht abweichen." : "Von der Schwester-Anteilsklasse " + d.hsrc + " desselben Fonds übernommen.")]);
     VS.dm(dm, L.meta.generatedAt);
     document.title = shortName(r.n) + " · ETF — Vision Universe®";

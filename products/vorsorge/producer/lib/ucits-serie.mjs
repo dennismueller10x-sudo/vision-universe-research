@@ -32,6 +32,20 @@ export function hedgeWaehrung(name) {
   return m ? m[1].toUpperCase() : null;
 }
 
+/** Waehrung einer reinen NAV-Reihe, die der Anbieter nicht nennt (HANetf), am LS-Kurs in Euro erkannt: Anteilswert und Kurs
+    gehoeren zum selben Anteil, das mittlere Verhaeltnis liegt nur in der richtigen Waehrung bei 1. Nicht eindeutig: null. */
+export function waehrungAusKurs(nav, lx, ecb) {
+  const s = cleanSeries(nav?.reihe), ls = cleanSeries(lx?.reihe).slice(-26);
+  if (nav?.art !== "nav" || !s.length) return null;
+  const k = ["EUR", "USD", "GBP"].map((c) => {
+    const e = c === "EUR" ? s : toEur(s, ecb?.get?.(c) || []), v = [];
+    for (const [d, w] of ls) { const p = e.findLast((x) => x[0] <= d); if (p && Date.parse(d) - Date.parse(p[0]) <= 4 * TAG) v.push(w / p[1]); }
+    v.sort((a, b) => a - b);
+    return [c, v.length < 3 ? Infinity : Math.abs(v[v.length >> 1] - 1)];
+  }).sort((a, b) => a[1] - b[1]);
+  return k[0][1] <= 0.02 && k[1][1] >= k[0][1] + 0.025 ? k[0][0] : null;
+}
+
 /** NAV-Reihe eines Anbieters als Tagesreihe in Euro, oder null. ecb: Map Waehrung -> [[Datum, Kurs]]. */
 export function navInEuro(nav, { waehrung = null, name = "", ecb = null } = {}) {
   let s = cleanSeries(nav?.reihe);
