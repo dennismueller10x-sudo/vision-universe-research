@@ -76,3 +76,11 @@ F3 erfüllt die festgelegten Bedingungen, aber knapp: Der überlappungsbereinigt
 ## Folgetest G, Härteprobe (festgelegt nach F und vor dem ersten Lauf)
 
 `vorauszahlung.mjs`. Offene Frage: Misst F3 das Wachstum der Vorauszahlungen oder nur, dass Software-Firmen gut liefen? Gehalten wird je Aktie zwölf Monate ab Erfüllung, gemessen je Kalendermonat (keine Überlappung), nach Kosten. **Haupttest:** obere Hälfte von `vorauszahlungVorUmsatz` unter stark schwankenden Titeln Rang 1.001 bis 2.000 gegen alle Titel derselben Gruppe, die überhaupt Vorauszahlungen ausweisen. **Bestanden** nur bei t ≥ 2, vorn bis 2017 und ab 2018 und in mindestens 60 % der Jahre. Übrige Bereiche und die Fünftel sind beschreibend.
+
+**Ergebnis G (Lauf 52183190242, 27.12.2026): nicht bestanden.** Unter schwankenden Titeln Rang 1.001 bis 2.000 liegt die obere Hälfte +1,8 Punkte im Jahr vor gleichartigen Firmen (t 1,6; bis 2017 −0,8, ab 2018 +3,6; 8 von 15 Jahren), in den großen Titeln −1,0. Das Tempo der Vorauszahlungen ist also kein belastbares Signal; F3 war vor allem das Geschäftsmodell.
+
+**Beobachtung aus G:** Firmen, die überhaupt Vorauszahlungen von Kunden ausweisen, liegen im Kalendermonatsvergleich +2,5 bis 2,6 Punkte im Jahr vor allen Titeln, bei großen und kleineren Titeln, bis 2017 und ab 2018 (t 2,6 bis 2,8).
+
+## Folgetest H (festgelegt nach G und vor dem ersten Lauf)
+
+Ist das ein eigener Vorteil oder nur Branche und Marge? `modell()` in `vorauszahlung.mjs`: Firmen mit gegen Firmen ohne Vorauszahlungen, nur Firmen mit Forderungen und Rohertrag, im selben Feld aus Bruttomarge (Fünftel), Größe und Schwankung, monatlich, nach Kosten. **Bestanden** nur bei t ≥ 2, vorn bis 2017 und ab 2018, vorn in mindestens 60 % der Jahre. Die Zahl ohne Felder ist beschreibend.
