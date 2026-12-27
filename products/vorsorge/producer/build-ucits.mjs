@@ -28,11 +28,12 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 import { land as normLand, sektor as normSektor } from "./lib/ucits-norm.mjs";
-import { splitBereinigt, lsxLookup, lsxHistory } from "../../../scripts/vorsorge/lsx-prices.mjs";
+import { splitBereinigt, lsxLookup, lsxHistory, weekly } from "../../../scripts/vorsorge/lsx-prices.mjs";
 import { makeHttp } from "../../../scripts/vorsorge/lib/issuers.mjs";
 import { perfFromNav } from "../../../scripts/vorsorge/etf-collector.mjs";
-import { letzterSchluss, alter, ehrlichesEnde, kennzahl, NAV_ALT_TAGE, ERLOSCHEN_TAGE } from "../../../scripts/vorsorge/lib/frische.mjs";
+import { letzterSchluss, alter, ehrlichesEnde, kennzahl, istDuenn, NAV_ALT_TAGE, ERLOSCHEN_TAGE } from "../../../scripts/vorsorge/lib/frische.mjs";
 import { performance as perfOf, parseEcbHist } from "../../../scripts/vorsorge/lib/performance.mjs";
+import { mischePunkte, anschluss, fortschreiben } from "../../../scripts/vorsorge/lib/punkte.mjs";
 import { packWeekly, navInEuro, gepruefteReihe, tickerZuordnung } from "./lib/ucits-serie.mjs";
 export { packWeekly };
 
@@ -326,7 +327,7 @@ function ladeJsonOderGz(p) {
 async function main() {
   if (!args.out || !args.universe) throw Error("--universe und --out noetig");
   const uni = J(args.universe);
-  const fonds = new Map(), best = {}, navs = {};
+  const fonds = new Map(), best = {}, navs = {}, punkte = {};
   const HEUTE = new Date().toISOString().slice(0, 10), STICHTAG = args.stichtag || letzterSchluss();
   // Mehrere Sammlerstaende (z. B. Ergaenzung aus data/etf-ergaenzung, dann der Lauf selbst): feldweise zusammenfuehren,
   // damit ein leerer Wert oder eine leere Bestandsliste des spaeteren Stands keinen vorhandenen Wert verdraengt.
@@ -341,6 +342,8 @@ async function main() {
       if (reihe.length && !(navs[isin]?.reihe.at(-1)[0] > reihe.at(-1)[0])) navs[isin] = { ...n, reihe };
     }
   }
+  // Gesammelte Anteilswerte der Fonds ohne taegliche Reihe (etf-nav-tag.mjs, lib/punkte.mjs).
+  for (const dir of String(args.collector || "").split(",").filter(Boolean)) for (const [isin, p] of Object.entries(ladeJsonOderGz(join(dir, "punkte.json")) || {})) punkte[isin] = mischePunkte(punkte[isin], p);
   // Letzter guter Stand (Owner 22.12.2026, keine Luecken durch den Ausfall eines Anbieters): der zusammengefuehrte
   // Sammlerstand mit NAV-Reihen (Grundlage des taeglichen Kurslaufs); der naechste Lauf liest ihn als ersten
   // (schwaechsten) Stand ein. Die Wertentwicklung fehlt darin: sie wird unten immer aus der Reihe gerechnet.
@@ -349,6 +352,7 @@ async function main() {
     writeFileSync(join(d, "fonds.json"), JSON.stringify({ fonds: [...fonds.values()].map(({ wertentwicklung, ...f }) => f) }));
     writeFileSync(join(d, "bestaende.json.gz"), gzipSync(JSON.stringify(best)));
     writeFileSync(join(d, "nav.json.gz"), gzipSync(JSON.stringify(navs)));
+    writeFileSync(join(d, "punkte.json"), JSON.stringify(punkte));
   }
   const lsx = args.lsx && existsSync(args.lsx) ? J(args.lsx) : {};
   const RECH = ladeRecherche(args.recherche || RECHERCHE_DATEI);
@@ -496,7 +500,8 @@ async function main() {
   for (const r of uni.rows) if (fonds.has(r.isin) && best[r.isin]?.positionen?.length) { if (r.lei) byLei.set(r.lei, r.isin); byName.set(nameKey(fonds.get(r.isin).name), r.isin); }
 
   const K = ["1T", "1W", "1M", "6M", "1J", "3J", "5J", "10J"];
-  const rows = [], detail = {}, analysed = new Map(), reihen0 = { nav: 0, kurs: 0, verworfen: 0 };
+  const anteilswerte = {}; // ISIN -> letzter Anteilswert, der die LS-Reihe fortsetzen kann (Tagesplan in lsx-prices.mjs)
+  const rows = [], detail = {}, analysed = new Map(), reihen0 = { nav: 0, kurs: 0, verworfen: 0, fortgesetzt: 0 };
   const universe = uni.rows.filter((r) => !r.isin.startsWith("US") || r.lsx);
   // ETFs mit Anbieterdaten, die ESMA (noch) nicht als ETF fuehrt, kommen dazu.
   const known = new Set(universe.map((r) => r.isin));
@@ -542,6 +547,10 @@ async function main() {
         lx = { ...lx, reihe: s, splits, perf: { ...lx.perf, zeitraeume: z } };
       }
     }
+    // Anbieter mit taeglichem Anteilswert, aber ohne Reihe: die LS-Reihe damit fortsetzen (ohne Sprung, sonst gar nicht).
+    const an = lx && punkte[u.isin] ? anschluss(lx, punkte[u.isin], { ecb, heute: HEUTE }) : null, fs = fortschreiben(an);
+    if (an) anteilswerte[u.isin] = an.bis;
+    if (fs) lx = { ...lx, reihe: weekly(fs.reihe), perf: perfOf(fs.reihe) };
     const nm0 = pickName(f?.name, u.nurAnbieter ? null : u.name);
     const ixPhysIsin = ixPhys.get(T.classify(nm0, { index: f?.index }).indexKey)?.[0] || null;
     const ixSwap = isSynth(f, nm0) ? ixPhysIsin : null;
@@ -565,7 +574,7 @@ async function main() {
     const z = f?.wertentwicklung?.zeitraeume;
     const navTag = f?.wertentwicklung?.stichtag || null, lxTag = lx?.perf?.stichtag || null;
     // Ein NAV, der mehr als zehn Handelstage alt ist (Monatswerte, eingestellte Veroeffentlichung), weicht einer juengeren Boersenreihe.
-    const navAlt = navTag && alter(navTag, STICHTAG) > NAV_ALT_TAGE && lxTag > navTag;
+    const navAlt = navTag && lxTag > navTag && (alter(navTag, STICHTAG) > NAV_ALT_TAGE || istDuenn(navs[u.isin]?.reihe));
     const navOk = !navAlt && z && Object.values(z).some((x) => x?.prozent != null);
     const pstand = navOk ? navTag : lxTag || navTag;
     // Aelter als rund drei Monate: keine Wertentwicklung und keine Kurve, nur das Datum des letzten Kurses.
@@ -589,11 +598,13 @@ async function main() {
         if (e) { sx = e.k; sq = "kurs:" + e.vol; avx = avAusSchaetzung(e, f?.name || u.name); }
       }
     }
+    if (fs && ps === "kurs") reihen0.fortgesetzt++;
+    const evR = evNorm(f?.ertragsverwendung) || evAusName(name);
     const row = {
       i: u.isin, wkn: lx?.wkn || null, n: name, e: eid, el: elabel, w: f?.waehrung || u.waehrung || null,
       t: r2(f?.ter ?? f?.laufendeKosten ?? null), lk: r2(f?.laufendeKosten ?? null), tk: r2(f?.transaktionskosten ?? null), s: f?.sri ?? null,
       av: (f ? (f.avdGeeignet ?? (f.sri != null ? f.sri <= 5 : null)) : null) ?? avx, sx, sq,
-      v: vol ? Math.round(vol / 1e6) : null, ev: evNorm(f?.ertragsverwendung) || evAusName(name),
+      v: vol ? Math.round(vol / 1e6) : null, ev: evR,
       sw: f?.swap ?? null, rp: f?.replikation || null, au: f?.auflage || null,
       tr: !!u.lsx, sc: !!(u.gettex || u.xetra), xe: !!u.xetra, tg: !!u.tradegate, us: !EU_SITZ.test(u.isin),
       ix: tax.indexKey, kl: KLASSEN.has(RECH[u.isin]?.klasse) ? RECH[u.isin].klasse : tax.klasse, re: RECH[u.isin]?.region || tax.region, th: tax.themen, sti: tax.stil,
@@ -605,7 +616,9 @@ async function main() {
     const sk = shardOf(u.isin);
     (detail[sk] ||= {})[u.isin] = {
       kid: f?.kidUrl || null, kidStand: f?.kidStand || f?.recherche?.stand || null, rq: f?.recherche || null, idx: f?.index || null, halte: f?.haltedauerJahre ?? null,
-      perf: zz, pstand, phinweis: (navOk && f?.wertentwicklung?.hinweis) || null,
+      perf: zz, pstand, // Reiner Anteilswert einer ausschuettenden Klasse: wie ein Boersenkurs ohne Ausschuettungen.
+      phinweis: ps === "nav" && (f?.wertentwicklung?.hinweis || (navs[u.isin]?.art === "nav" && evR === "A")) ? "ohne Ausschuettungen" : null,
+      pab: ps === "kurs" && fs ? fs.ab : null, // ab hier Anteilswerte des Anbieters statt LS-Kurs
       serie, ri, h: src === u.isin ? A?.h || null : null, hsrc: src && src !== u.isin ? src : null, hart: src && src !== u.isin ? (src === ixSwap ? "index" : src === ixProxy ? "indexnah" : "klasse") : null,
       hstand: A?.stand || null, rest: A?.rest ?? null, fx: A?.fx || null, mu: A?.mu || null, top10: A?.top10 ?? null, la: A?.la || null, se: A?.se || null, kl: A?.kl || null,
       lsxName: lx?.name || null, esma: u.nurAnbieter ? null : { name: u.name, cfi: u.cfi, lei: u.lei },
@@ -688,7 +701,7 @@ async function main() {
     schema: "vu-vorsorge-ucits-liste-1.0.0", generatedAt: new Date().toISOString().slice(0, 10), esmaStand: stand,
     quellen: { universum: "ESMA FIRDS", anbieter: "Anbieter-Webseiten und Basisinformationsblaetter", kurse: "LS Exchange (Kurs, ohne Ausschuettungen)", quant: "Vision Universe Quant" },
     regeln: { quantMinAbdeckung: QUANT_MIN_COVER },
-    frische: kennzahl(rows, STICHTAG),
+    frische: kennzahl(rows, STICHTAG), anteilswerte,
     anzahl: { alle: rows.length, tradeRepublic: count((r) => r.tr), scalable: count((r) => r.sc), mitAnbieterdaten: count((r) => r.d === 2), mitBestaenden: count((r) => r.hn), mitWertentwicklung: count((r) => r.ps), mitQuant: count((r) => r.q != null), avd: count((r) => r.av === true), us: count((r) => r.us) },
   };
   writeFileSync(join(out, "liste.json"), JSON.stringify({ ...meta, fields: FIELDS, rows: rows.map((r) => FIELDS.map((k) => r[k] ?? null)) }));

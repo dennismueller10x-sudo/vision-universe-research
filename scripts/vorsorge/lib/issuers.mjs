@@ -10,7 +10,9 @@
        nav      : { art: "gesamtrendite" | "bereinigt" | "nav", reihe: [[datum, wert]], waehrung? } oder null
                   ("nav" = reiner Anteilswert: bei ausschuettenden Fonds ohne Ausschuettungen)
      nav(http, isin, meta) -> nur die NAV-Reihe (eine Anfrage je Fonds; taeglicher Lauf scripts/vorsorge/etf-nav-tag.mjs)
-     index() traegt bei iShares, SPDR und HSBC zusaetzlich stichtag (und navWert): Stand aller Fonds in einem Sammelabruf
+     index() traegt bei iShares, SPDR, HSBC, Global X und Janus Henderson zusaetzlich stichtag (und navWert, navWaehrung):
+       Stand aller Fonds in einem Sammelabruf
+     navPunkt(http, isin, meta) -> { stichtag, navWert, navWaehrung }: nur der letzte Anteilswert (Goldman Sachs)
    Abruf schonend: ein Client je Lauf mit Abstand zwischen Anfragen. Invesco blockt
    automatische Abrufe (HTTP 406) und ist bewusst nicht angebunden; die Zugangsabfrage
    von Xtrackers fuer KID-Dokumente wird nicht umgangen. */
@@ -92,7 +94,7 @@ const ishares = {
   async index(http) {
     const j = await http.req("https://www.ishares.com/varnish-api/blk-product-screener-server/api/v1/product-screener/product-data?country=de&language=de&siteName=de-ishares-v2&userType=individual");
     const out = new Map();
-    for (const [pid, f] of Object.entries(j || {})) if (f?.isin) out.set(f.isin, { id: f.portfolioId || pid, name: f.fundName, ticker: f.localExchangeTicker, stichtag: isoDate(f.navAmountAsOf?.r), navWert: num(f.navAmount?.r) });
+    for (const [pid, f] of Object.entries(j || {})) if (f?.isin) out.set(f.isin, { id: f.portfolioId || pid, name: f.fundName, ticker: f.localExchangeTicker, stichtag: isoDate(f.navAmountAsOf?.r), navWert: num(f.navAmount?.r), navWaehrung: f.seriesBaseCurrencyCode || null });
     return out;
   },
   async nav(http, isin, meta) {
@@ -492,10 +494,20 @@ const bnp = {
       positionen = hi < 0 ? [] : scaleToPercent(rows.slice(hi + 1).filter((r) => r[iN]).map((r) => ({ name: r[iN], isin: r[iI] || null, ticker: null, gewicht: num(r[iW]), land: null, sektor: null, klasse: r[iK] || null })));
     }
     let nav = null;
-    try { nav = (await this.navSammel(http, [isin], null, fakten.waehrung || "EUR")).get(isin) || null; } catch { /* NAV optional */ }
+    // Die Schnittstelle kennt nur die Waehrung der Klasse; die des Teilfonds liefert bei "UCITS ETF EUR" eines Dollarfonds nichts.
+    for (const cur of new Set([bnpWaehrung(fakten.name), fakten.waehrung, "EUR"].filter(Boolean))) {
+      try { nav = (await this.navSammel(http, [isin], null, cur)).get(isin) || null; } catch { /* NAV optional */ }
+      if (nav) break;
+    }
     return { fakten, holdings: { stand, positionen: pctRows(positionen) }, kidUrl: doc("DOC_KID_PRIIPS"), nav };
   },
 };
+
+/** Waehrung der Anteilsklasse laut Name: "... [UCITS ETF H EUR, C]", "... (H) Accumulation EUR". */
+export function bnpWaehrung(name) {
+  const s = String(name || ""), k = (s.match(/\[([^\]]+)\]\s*$/) || [])[1] ?? (s.match(/\bETF\b(.*)$/) || [])[1] ?? "";
+  return (k.match(/\b(EUR|USD|GBP|CHF|JPY|SEK|NOK)\b/g) || []).at(-1) || null;
+}
 
 /* ------------------------------------------------------------------- Deka */
 const DEKA = "https://www.deka-etf.de";
@@ -630,7 +642,8 @@ const globalx = {
   async index(http) {
     const html = await http.req(GX + "/explore", { as: "text" });
     const out = new Map();
-    for (const o of rscObjects(html, "PRIMARY_ISIN")) if (o.PRIMARY_ISIN && !o.isCrypto) out.set(o.PRIMARY_ISIN, { id: String(o.PRIMARY_TICKER || "").toLowerCase(), name: o.ETF_NAME, ter: o.ONGOING_CHARGES, auflage: o.INCEPTION_DATE, volumen: o.NET_ASSETS });
+    for (const o of rscObjects(html, "PRIMARY_ISIN")) if (o.PRIMARY_ISIN && !o.isCrypto) out.set(o.PRIMARY_ISIN, { id: String(o.PRIMARY_TICKER || "").toLowerCase(), name: o.ETF_NAME, ter: o.ONGOING_CHARGES, auflage: o.INCEPTION_DATE, volumen: o.NET_ASSETS,
+      navWert: num(o.NAV), stichtag: isoDate(o.AS_OF_DATE), navWaehrung: (String(o.CLASSNAME || "").match(/^(EUR|USD|GBP|CHF|JPY)\b/) || [])[1] || null });
     return out;
   },
   async fund(http, isin, meta) {
@@ -664,10 +677,10 @@ const invesco = {
   /** meta: voller Name der Anteilsklasse (Spaltenkopf der Datei) und Waehrung. */
   async nav(http, isin, meta) {
     const rows = xlsxRows(await http.req(`${INV}${isin}/performance?idType=isin`, { as: "buffer" }));
-    const col = (rows[2] || []).findIndex((c) => c && c.trim() === (meta?.name || "").trim());
-    if (col < 0) return null;
-    const adj = rows[3]?.[col + 1] === "Adjusted NAV" ? col + 1 : -1; // nur bei der Hauptklasse: wiederangelegte Ausschuettungen
-    const reihe = rows.slice(4).map((r) => [excelDate(r[0]), num(r[adj >= 0 ? adj : col])]).filter(([dt, v]) => dt && v != null);
+    const s = invSpalte(rows, meta?.name);
+    if (!s) return null;
+    const { kopf, col } = s, adj = rows[kopf][col + 1] === "Adjusted NAV" ? col + 1 : -1; // ausschuettende Klassen: wiederangelegte Ausschuettungen
+    const reihe = rows.slice(kopf + 1).map((r) => [excelDate(r[0]), num(r[adj >= 0 ? adj : col])]).filter(([dt, v]) => dt && v != null);
     return reihe.length ? { art: adj >= 0 ? "gesamtrendite" : "nav", reihe, waehrung: meta?.waehrung || null } : null;
   },
   async fund(http, isin) {
@@ -689,6 +702,18 @@ const invesco = {
   },
 };
 
+/** NAV-Spalte einer Klasse. Zwei Aufbauten: mehrere Klassen (Klassennamen ueber der Kopfzeile) oder eine Klasse (Name nur als
+    Titel, die Kopfzeile beginnt mit "Date"). Die Schnittstelle schreibt "S&amp;P", die Datei "S&P". */
+export function invSpalte(rows, name) {
+  const norm = (x) => String(x || "").replace(/&amp;/g, "&").replace(/&#0?39;/g, "'").replace(/[®™]/g, "").replace(/\s+/g, " ").trim().toLowerCase();
+  const kopf = rows.slice(0, 8).findIndex((r) => r[0] === "Date"), n = norm(name);
+  if (kopf < 1 || !n) return null;
+  const oben = rows[kopf - 1].findIndex((c, i) => i > 0 && norm(c) === n && rows[kopf][i] === "NAV");
+  if (oben > 0) return { kopf, col: oben };
+  const navs = rows[kopf].flatMap((c, i) => (c === "NAV" ? [i] : []));
+  return navs.length === 1 && rows.slice(0, kopf).some((r) => norm(r[0]) === n) ? { kopf, col: navs[0] } : null;
+}
+
 /* ------------------------------------------------------------ Goldman Sachs */
 const GSAM = "https://am.gs.com/services/funds";
 const GS_REQ = { country: "de", language: "de", audience: "advisors" };
@@ -701,6 +726,13 @@ const goldman = {
     const out = new Map();
     for (const f of j?.data?.fundShareClasses?.funds || []) if (f.shareClassId) out.set(f.shareClassId, { id: f.pvNumber, name: f.fundName, auflage: f.shareClassInceptionDate, waehrung: f.baseCurrency, ertrag: f.distributionFrequency });
     return out;
+  },
+  /** Letzter Anteilswert (taeglich); eine taegliche Reihe veroeffentlicht Goldman Sachs nicht. */
+  async navPunkt(http, isin, meta) {
+    const q = "query getFundsDetail($fundDetailRequest:FundDetailRequest){fundsDetail(fundDetailRequest:$fundDetailRequest){quickStats{label value currency asAtDate}}}";
+    const j = await http.req(GSAM, { method: "POST", headers: { "content-type": "application/json", accept: "application/json" }, body: JSON.stringify({ operationName: "getFundsDetail", variables: { fundDetailRequest: { ...GS_REQ, audience: "individual", pvNumber: meta.id, shareClassId: isin } }, query: q }) });
+    const x = (j?.data?.fundsDetail?.quickStats || []).find((k) => k.label === "netAssetValue");
+    return x ? { stichtag: isoDate(x.asAtDate), navWert: num(x.value), navWaehrung: x.currency || null } : null;
   },
   async fund(http, isin, meta) {
     const q = "query getFundsDetail($fundDetailRequest:FundDetailRequest){fundsDetail(fundDetailRequest:$fundDetailRequest){fundName replicationMethod riskIndicator scBaseCurrency shareClassInceptionDate feesAndExpenses{label value} quickStats{label value currency suffix} allHoldings{asAtDate holdings{holding isin ticker portfolio}} performanceSeries{data{series{dataset{x y}}}}}}";
@@ -766,7 +798,7 @@ export function adapterForName(name) {
   if (/^OSS/.test(n)) return "ossiam";
   if (/^(HSBC|HSBCE)/.test(n)) return "hsbc";
   if (/^JH[-. ]/.test(n)) return "janus";
-  if (/^(IM2|IMII|IM3|IM)[-. ]/.test(n)) return "invesco";
+  if (/^(IM2|IMII|IM3|IM)[-. ]|^(IM2|IM3|INVESCO)/.test(n)) return "invesco";
   if (/^(GS|GSAENH)[-. ]/.test(n)) return "goldman";
   if (/^(WT|WTI|WISDOMTR)[-. ]/.test(n)) return "wisdomtree";
   if (/^(FT|FTGF)[-. ]/.test(n) && !/FIRST/.test(n)) return "franklin";

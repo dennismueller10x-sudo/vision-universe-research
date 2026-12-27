@@ -8,23 +8,41 @@
      iShares, HSBC Sammelabruf der Fondsliste mit Anteilswert und Stand; thesaurierende Klassen werden daraus fortgesetzt
      iShares (ausschuettend), SPDR   eine Anfrage je Fonds, nur wenn die Fondsliste einen neueren Stand nennt
      uebrige       eine Anfrage je Fonds (nur die NAV-Reihe)
-   Ohne taeglichen Abruf: Goldman Sachs (Monatswerte).
+   Fonds ohne taegliche Reihe (iShares unter einem Jahr, Global X, Janus Henderson, Goldman Sachs): nur der letzte Anteilswert,
+     gesammelt in punkte.json; damit setzt der Bau die LS-Reihe fort (lib/punkte.mjs). Ausser bei Goldman Sachs ein Sammelabruf.
    Regeln: ein Client je Anbieter mit Abstand; bei der ersten Sperre (HTTP 403, 406, 429, Captcha) ist fuer diesen Anbieter
    Schluss, der bisherige Stand bleibt mit seinem Datum stehen. Nichts wird umgangen.
 
    Aufruf: node scripts/vorsorge/etf-nav-tag.mjs --stand <dir mit fonds.json, nav.json.gz> --out <dir>
            [--anbieter a,b] [--limit N je Anbieter] [--spacing-ms 700] [--max-minutes 60]
-   Ausgabe: <out>/nav.json { isin: { art, waehrung, reihe, roh? } } nur mit den aufgefrischten Reihen, <out>/nav-bericht.json */
+   Ausgabe: <out>/nav.json { isin: { art, waehrung, reihe, roh? } } nur mit den aufgefrischten Reihen, <out>/nav-bericht.json,
+            <out>/punkte.json { isin: { waehrung, punkte: [[datum, anteilswert]] } } */
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { join } from "node:path";
 import { ADAPTERS as BASIS, makeHttp } from "./lib/issuers.mjs";
 import { EXTRA_ADAPTERS } from "./lib/issuers-extra.mjs";
 import { letzterSchluss, ehrlichesEnde, alter } from "./lib/frische.mjs";
+import { PUNKT_ANBIETER, mischePunkte } from "./lib/punkte.mjs";
 const ADAPTERS = { ...BASIS, ...EXTRA_ADAPTERS };
 
 export const SPERRE = /HTTP_(403|406|429)|CAPTCHA/;
 export const NUR_WOECHENTLICH = new Set(["goldman"]);
+/** Letzte Anteilswerte der Fonds ohne taegliche Reihe sammeln. liste: [{ isin }]; vorher: punkte.json des letzten Stands. */
+export async function sammlePunkte(id, liste, { http, heute, index = null, vorher = {}, bis = Infinity, adapter = ADAPTERS[id] }) {
+  const out = {}, b = { fonds: liste.length, neu: 0, ohneNeuen: 0, fehler: 0, gestoppt: null };
+  const fehler = (e) => { b.fehler++; if (SPERRE.test(e.message)) b.gestoppt = e.message; };
+  if (!index) { try { index = await adapter.index(http); } catch (e) { fehler(e); index = new Map(); } }
+  for (const { isin } of liste) {
+    if (b.gestoppt) break;
+    if (Date.now() > bis) { b.gestoppt = "ZEIT"; break; }
+    let m = index.get(isin);
+    if (m && adapter.navPunkt) { try { m = await adapter.navPunkt(http, isin, m); } catch (e) { fehler(e); continue; } }
+    if (!m?.stichtag || !(m.navWert > 0) || !m.navWaehrung || m.stichtag > heute || vorher[isin]?.punkte?.at(-1)?.[0] >= m.stichtag) { b.ohneNeuen++; continue; }
+    out[isin] = mischePunkte(vorher[isin], { waehrung: m.navWaehrung, punkte: [[m.stichtag, m.navWert]] }); b.neu++;
+  }
+  return { punkte: out, bericht: b };
+}
 export const AMUNDI_STAPEL = 50, BNP_STAPEL = 20;
 
 /** Neue Punkte anfuegen. Weicht ein gemeinsamer Tag um mehr als 0,1 % ab (neu skalierte Reihe), wird nichts angefuegt (null). */
@@ -63,6 +81,7 @@ export async function frischeAnbieter(id, liste, { http, heute, limit = Infinity
     if (b.gestoppt || Date.now() > bis) { b.gestoppt ||= "ZEIT"; return undefined; }
     try { return await fn(); } catch (e) { b.fehler++; if (SPERRE.test(e.message)) b.gestoppt = e.message; return undefined; }
   };
+  let index = null;
   let offen = liste.filter((x) => { if (letzter(x) >= heute) { b.aktuell++; return false; } return true; }).slice(0, limit);
   if (adapter.navSammel) {
     // Stapel: nur die letzten Tage mit Ueberlappung; passt die Ueberlappung nicht, ganze Reihe neu.
@@ -81,7 +100,7 @@ export async function frischeAnbieter(id, liste, { http, heute, limit = Infinity
     }
     for (const x of ganz) { const m = await versuch(() => adapter.navSammel(http, [x.isin], "1000-01-01", x.nav.waehrung || "EUR")); if (m?.get(x.isin)) setze(x, m.get(x.isin)); }
   } else {
-    const index = (await versuch(() => adapter.index(http))) || new Map();
+    index = (await versuch(() => adapter.index(http))) || new Map();
     for (const x of offen) {
       const meta = index.get(x.isin) || {};
       if (meta.stichtag && meta.stichtag <= letzter(x)) { b.ohneNeuen++; continue; }
@@ -100,7 +119,7 @@ export async function frischeAnbieter(id, liste, { http, heute, limit = Infinity
     }
   }
   b.anfragen = http.count - anfang;
-  return { neu, bericht: b };
+  return { neu, bericht: b, index };
 }
 
 async function main() {
@@ -111,9 +130,11 @@ async function main() {
   if (!roh) throw Error("NAV-Stand fehlt: zuerst einen Vollauf (umfang=voll) fahren");
   const navs = JSON.parse(roh.endsWith(".gz") ? gunzipSync(readFileSync(roh)) : readFileSync(roh, "utf8"));
   const F = JSON.parse(readFileSync(join(a.stand, "fonds.json"), "utf8")), fonds = Array.isArray(F) ? F : F.fonds;
-  const heute = new Date().toISOString().slice(0, 10), je = {};
+  const lies = (n) => { const p = [join(a.stand, n + ".gz"), join(a.stand, n)].find(existsSync); return p ? JSON.parse(p.endsWith(".gz") ? gunzipSync(readFileSync(p)) : readFileSync(p, "utf8")) : {}; };
+  const heute = new Date().toISOString().slice(0, 10), je = {}, ohne = {}, vorher = lies("punkte.json");
   for (const f of fonds) {
     const nav = navs[f.isin];
+    if (PUNKT_ANBIETER.has(f.emittent) && (!nav?.reihe?.length || NUR_WOECHENTLICH.has(f.emittent))) (ohne[f.emittent] ||= []).push({ isin: f.isin });
     if (nav?.reihe?.length && ADAPTERS[f.emittent] && !NUR_WOECHENTLICH.has(f.emittent)) {
       nav.reihe = ehrlichesEnde(nav.reihe, heute);
       if (nav.reihe.length) (je[f.emittent] ||= []).push({ isin: f.isin, nav, fonds: f });
@@ -121,16 +142,23 @@ async function main() {
   }
   // Aeltester Stand zuerst: haelt ein Anbieter an, bleibt der Rueckstand klein.
   for (const l of Object.values(je)) l.sort((x, y) => (x.nav.reihe.at(-1)[0] < y.nav.reihe.at(-1)[0] ? -1 : 1));
-  const nur = a.anbieter ? a.anbieter.split(",") : Object.keys(je), bis = Date.now() + 60000 * +(a["max-minutes"] || 60);
-  const out = {}, bericht = {};
-  await Promise.all(nur.filter((id) => je[id]).map(async (id) => {
+  const nur = a.anbieter ? a.anbieter.split(",") : [...new Set([...Object.keys(je), ...Object.keys(ohne)])], bis = Date.now() + 60000 * +(a["max-minutes"] || 60);
+  const out = {}, punkte = {}, bericht = {};
+  await Promise.all(nur.filter((id) => je[id] || ohne[id]).map(async (id) => {
     const http = makeHttp({ spacingMs: id === "hanetf" ? 4000 : +(a["spacing-ms"] || 700), timeoutMs: 60000, sperreSofort: true });
-    const r = await frischeAnbieter(id, je[id], { http, heute, limit: +(a.limit || Infinity), bis });
+    const r = je[id] ? await frischeAnbieter(id, je[id], { http, heute, limit: +(a.limit || Infinity), bis }) : { neu: [], bericht: {}, index: null };
     for (const [i, n] of r.neu) out[i] = n;
-    bericht[id] = r.bericht; console.log(id, JSON.stringify(r.bericht));
+    bericht[id] = r.bericht;
+    if (ohne[id] && !r.bericht.gestoppt) {
+      const p = await sammlePunkte(id, ohne[id], { http, heute, index: r.index, vorher, bis });
+      Object.assign(punkte, p.punkte); bericht[id].punkte = p.bericht; bericht[id].anfragen = http.count;
+    }
+    console.log(id, JSON.stringify(r.bericht));
   }));
   writeFileSync(join(a.out, "nav.json"), JSON.stringify(out));
+  writeFileSync(join(a.out, "punkte.json"), JSON.stringify(punkte));
   writeFileSync(join(a.out, "nav-bericht.json"), JSON.stringify({ heute, letzterSchluss: letzterSchluss(), anbieter: bericht }, null, 1) + "\n");
-  console.log("NAV aufgefrischt", Object.keys(out).length, "von", Object.values(je).reduce((s, l) => s + l.length, 0), "· Anfragen", Object.values(bericht).reduce((s, b) => s + b.anfragen, 0));
+  console.log("Anteilswerte gesammelt", Object.keys(punkte).length);
+  console.log("NAV aufgefrischt", Object.keys(out).length, "von", Object.values(je).reduce((s, l) => s + l.length, 0), "· Anfragen", Object.values(bericht).reduce((s, b) => s + (b.anfragen || 0), 0));
 }
 if (import.meta.url === `file://${process.argv[1]}`) main().catch((e) => { console.error(e.message || e); process.exit(1); });
