@@ -580,7 +580,8 @@ jobs:
           if [ "$MODE" = merkmale-tafel ]; then
             node --max-old-space-size=14336 scripts/research/gross/tafel.mjs --work-dir "$RUNNER_TEMP/canonical-history" \
               --delisted-dir "$DELISTED_DIR" --delisted-raw-dir "$DELISTED_RAW_DIR" --fundamentals "$RUNNER_TEMP/pit-fundamentals" --texte "$RUNNER_TEMP/historie" \
-              --quartale "$RUNNER_TEMP/quartale.json" $([ -d "$RUNNER_TEMP/kunden" ] && echo "--kunden $RUNNER_TEMP/kunden") --out "$RUNNER_TEMP/tafel" | grep '^TAFEL '
+              --quartale "$RUNNER_TEMP/quartale.json" $([ -d "$RUNNER_TEMP/kunden" ] && echo "--kunden $RUNNER_TEMP/kunden") --out "$RUNNER_TEMP/tafel" | grep '^TAFEL ' | tee "$RUNNER_TEMP/tafel.txt"
+            mkdir -p "$RUNNER_TEMP/backtest2/upload"; cp "$RUNNER_TEMP/tafel.txt" "$RUNNER_TEMP/backtest2/upload/"
             rm -rf "$RUNNER_TEMP/priv" "$RUNNER_TEMP/canonical-history"
             exit 0
           fi
