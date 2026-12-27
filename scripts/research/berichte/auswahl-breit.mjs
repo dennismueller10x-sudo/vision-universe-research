@@ -3,7 +3,8 @@
    Groesse = Kurs x verwaesserte Aktien, je CIK das groesste Papier; fehlt die Aktienzahl (Banken, Holdings), ersatzweise
    der groessere Wert aus Umsatz x 1,5 und mittlerem Tagesumsatz an der Boerse x 200.
    Auslaendische Emittenten (20-F/40-F) fallen heraus, weil sie keine zwei 10-K haben. Netz nur data.sec.gov.
-   Aufruf: node scripts/research/berichte/auswahl-breit.mjs --out=<datei> [--n=1000] [--nur=AAPL,JPM] */
+   Aufruf: node scripts/research/berichte/auswahl-breit.mjs --out=<datei> [--n=1000] [--nur=AAPL,JPM] [--ohne=aktie/berichte/index.json] [--abstand=200]
+   --ohne laesst Firmen weg, die schon gelesen sind (Vergleich ueber die CIK). */
 import fs from "node:fs";
 import path from "node:path";
 
@@ -25,7 +26,9 @@ for (const f of fs.readdirSync(dir)) {
 /* Neue Holding, Jahresberichte noch unter der alten CIK. */
 const VORGAENGER = { XOM: "0000034088" };
 const nur = arg("nur", "").split(",").filter(Boolean);
-const reihe = [...je.values()].filter((x) => !nur.length || nur.includes(x.ticker)).sort((a, b) => b.wert - a.wert), firmen = [], raus = [];
+const ohne = new Set(arg("ohne") ? JSON.parse(fs.readFileSync(arg("ohne"), "utf8")).ticker.map((t) => cik[t]?.cik || cik[t.replace("-", ".")]?.cik) : []), abstand = Number(arg("abstand", "200"));
+if (ohne.has(undefined)) { console.error("--ohne: Ticker ohne CIK"); process.exit(2); }
+const reihe = [...je.values()].filter((x) => (!nur.length || nur.includes(x.ticker)) && !ohne.has(x.cik)).sort((a, b) => b.wert - a.wert), firmen = [], raus = [];
 async function hole(datei) {
   for (let i = 0; ; i++) {
     const r = await fetch("https://data.sec.gov/submissions/" + datei, { headers: { "User-Agent": "research-client" }, signal: AbortSignal.timeout(30000) }).catch(() => null);
@@ -53,7 +56,7 @@ for (const w of reihe) {
     /* Banken melden so viel, dass der Vorjahresbericht auf einer aelteren Seite steht; nur bei Firmen mit mindestens einem 10-K. */
     for (const f of rows.length === 1 ? (x.filings.files || []).slice(0, 40) : []) {
       if (rows.length >= 2 || f.filingTo < "2024-06-01") break;
-      await wait(200);
+      await wait(abstand);
       const seite = await hole(f.name);
       if (seite) lies(seite, c);
     }
@@ -61,7 +64,7 @@ for (const w of reihe) {
   rows.sort((a, b) => (a.eingereicht < b.eingereicht ? 1 : -1));
   if (rows.length >= 2 && rows[0].eingereicht >= "2025-09-01") firmen.push({ ...w, name: m.name, branche: m.sicDescription, gruppe: "breit", berichte: rows.slice(0, 2) });
   else raus.push(w.ticker);
-  await wait(Math.max(0, 200 - (Date.now() - start)));
+  await wait(Math.max(0, abstand - (Date.now() - start)));
 }
 fs.writeFileSync(out, JSON.stringify({ schema: "vu-berichte-breit-1", erzeugt: new Date().toISOString(), firmen, ohneZwei10K: raus }, null, 1));
 console.log(firmen.length + " Firmen, " + firmen.length * 2 + " Berichte, uebersprungen " + raus.length + "; kleinste " + firmen.at(-1)?.ticker + " " + firmen.at(-1)?.wert);

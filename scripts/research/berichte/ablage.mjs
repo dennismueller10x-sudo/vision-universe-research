@@ -20,12 +20,12 @@ export async function schluessel(s3) {
   await s3.put(k, Buffer.from(privateKey), { contentType: "application/x-pem-file" });
   return privateKey;
 }
-export async function texte(s3, ziel) {
+export async function texte(s3, ziel, zusatz = "") {
   const da = new Set((await s3.list(PRAEFIX + "text/")).map((x) => x.key)), stand = new Date().toISOString().slice(0, 10), q = [];
   for (const f of fs.readdirSync(path.join(ziel, "text"))) { const k = PRAEFIX + "text/" + f + ".gz"; if (!da.has(k)) q.push([k, path.join(ziel, "text", f)]); }
   for (const f of fs.readdirSync(path.join(ziel, "lesen"))) q.push([PRAEFIX + "lesen/" + stand + "/" + f + ".gz", path.join(ziel, "lesen", f)]);
   const nr = JSON.parse(fs.readFileSync(path.join(ziel, "auswahl.json"), "utf8")).firmen.length;
-  q.push([PRAEFIX + "auswahl/" + stand + (nr < 100 ? "-nachtrag" : "") + ".json.gz", path.join(ziel, "auswahl.json")]);
+  q.push([PRAEFIX + "auswahl/" + stand + (zusatz ? "-" + zusatz : nr < 100 ? "-nachtrag" : "") + ".json.gz", path.join(ziel, "auswahl.json")]);
   let n = 0;
   await Promise.all(Array.from({ length: 12 }, async () => { for (let x; (x = q.pop()); n++) await s3.put(x[0], zlib.gzipSync(fs.readFileSync(x[1])), gz); }));
   const pem = await schluessel(s3);
@@ -54,7 +54,7 @@ export async function historieLaden(s3, ziel) {
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
   const arg = (n) => (process.argv.find((a) => a.startsWith("--" + n + "=")) || "").slice(n.length + 3), s3 = createS3DriverFromEnv(process.env);
-  if (process.argv[2] === "texte") console.log(JSON.stringify(await texte(s3, arg("ziel"))));
+  if (process.argv[2] === "texte") console.log(JSON.stringify(await texte(s3, arg("ziel"), arg("zusatz"))));
   else if (process.argv[2] === "auswertung") console.log(JSON.stringify(await auswertung(s3, fs.readFileSync(arg("datei"), "utf8"), arg("name"))));
   else if (process.argv[2] === "historie") console.log(JSON.stringify(await historie(s3, arg("ziel"))));
   else if (process.argv[2] === "historie-laden") console.log(JSON.stringify(await historieLaden(s3, arg("ziel"))));
