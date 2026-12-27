@@ -20,8 +20,15 @@ export function klartext(roh) {
 }
 /* Items: je Nummer das laengste Stueck zwischen zwei Ueberschriften (das Inhaltsverzeichnis ist immer kuerzer). */
 export function abschnitte(text) {
-  const re = /(?:^|\n)[ *]*item\s*(1a|1b|1c|1|2|3|4|5|6|7a|7|8|9a|9b|9c|9|10|11|12|13|14|15)\s*[.:\-]?\s/gi, k = [];
+  /* Auch "Item 1.Business", "ITEM 1A-RISK", "Items 1. and 2." (zaehlt als Item 1) und eine Seitenzahl direkt davor ("0ITEM 7"). */
+  const re = /(?:^|\n)[ *\d]{0,4}items?\s*(1a|1b|1c|1|2|3|4|5|6|7a|7|8|9a|9b|9c|9|10|11|12|13|14|15)(?:\s*[.:\-]|(?=\s))/gi, k = [];
   for (let m; (m = re.exec(text)); ) k.push({ item: m[1].toUpperCase(), pos: m.index });
+  /* Alte Textdateien (1990er) ohne Zeilenumbruch vor der Ueberschrift: "... PART I ITEM 1. BUSINESS ...". */
+  if (k.length < 8) {
+    const alt = /\b(?:ITEM|Item)\s+(1|2|3|4|5|6|7A|7a|7|8|9|10|11|12|13|14)\.\s*(?=[A-Z]{4}|Business |Properties |Legal Pro|Submission |Market for|Selected |Management's |Quantitative |Financial |Changes in|Directors |Executive |Security |Certain |Exhibits)/g;
+    k.length = 0;
+    for (let m; (m = alt.exec(text)); ) k.push({ item: m[1].toUpperCase(), pos: m.index });
+  }
   const o = {};
   k.forEach((x, i) => {
     const s = text.slice(x.pos, k[i + 1]?.pos ?? text.length).trim();
@@ -30,7 +37,7 @@ export function abschnitte(text) {
   return o;
 }
 const worte = (s) => s.toLowerCase().replace(/[^a-z0-9 ]+/g, " ").split(/\s+/).filter(Boolean);
-export const saetze = (s) => s.split(/\n|(?<=[.;?!])\s+(?=[A-Z"(])/).map((x) => x.trim()).filter((x) => worte(x).length >= 6);
+export const saetze = (s) => s.split(/\n|(?<=[.;?!])(?<!\b(?:U\.S|Inc|Corp|Co|Ltd|No|vs|Mr|Ms|Dr|St)\.)\s+(?=[A-Z"(])/).map((x) => x.trim()).filter((x) => worte(x).length >= 6);
 const schindeln = (w) => { const r = new Set(); for (let i = 0; i + 3 <= w.length; i++) r.add(w.slice(i, i + 3).join(" ")); return r; };
 /* Saetze aus a ohne nahes Gegenstueck in b: Anteil gemeinsamer Dreiwortfolgen mit dem aehnlichsten Satz < schwelle. */
 export function neueSaetze(a, b, schwelle = 0.6) {
