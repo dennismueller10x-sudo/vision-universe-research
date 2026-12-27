@@ -124,65 +124,45 @@
     if (heroRule) return Promise.resolve(heroRule);
     return VS.rules().then(function (rs) { heroRule = V.Funding.selectRule(rs, "DE-ALTERSVORSORGEDEPOT", "2027-01-01") || null; return heroRule; }).catch(function () { return null; });
   };
+  /* Start als Wegweiser (Owner 27.12.2026: „jemand kommt drauf und blickt es nicht“): oben in einem Satz, worum es geht,
+     darunter je Unterbereich eine große Karte mit Icon und einer echten Zahl. Rechnungen und Listen stehen auf den Unterseiten. */
+  var HUB = [
+    ["foerderung", "#/foerderung", "spark", "Förderung rechnen", "Was legt der Staat auf deine Sparrate?"],
+    ["plan", "#/plan", "target", "Sparrate planen", "Wie viel brauchst du im Alter?"],
+    ["etfs", "#/etfs", "pie", "ETFs finden", "Alle ETFs fürs Altersvorsorgedepot"],
+    ["portfolio", "#/portfolio", "grid", "Portfolio bauen", "Aktien und Anleihen mischen"],
+    ["vergleichen", "#/vergleichen", "bars", "Anbieter vergleichen", "Depot, Riester, Versicherung"],
+    ["wissen", "#/wissen", "book", "Wissen", "Begriffe einfach erklärt"]];
   VS.views.home = function (r) {
-    var U = VS.U, pl = VS.state.plan, done = VS.state.planDone;
-    var p = VS.currentPlan(), base = p.scenarios[1], cur = done ? 2 : 1;
-    var path = []; for (var y = 0; y <= p.years; y++) path.push(M.inflationAdjustedValue(M.futureValue({ start: pl.start, lumpSum: pl.lumpSum, monthly: pl.monthly, years: y, annualReturn: base.annualReturn, annualCost: pl.cost }).nominal, y, pl.inflation));
-    var att = base.goalAttainment;
-    /* Start eigene Kopfkachel (Owner 20.12.2026: „Start und Planer sehen gleich aus“): der Start zeigt das Altersvorsorgedepot
-       (Starttermin, Zulage zur eigenen Sparrate) und führt in Planer und ETFs; die nötige Sparrate steht nur im Planer. */
-    var head = '<header class="vs-intro vsp-head"><div class="vsp-tile vsp-markt vs-st">' +
-      '<span class="vsp-eb">Altersvorsorgedepot</span>' +
-      '<span class="vs-st-in" id="vs-home-nh">' + VS.startHero(null) + '</span>' +
-      '<span class="vsp-mline">' + VS.area(path, 402, 56) + '</span></div>' +
-      '<p class="vsp-cap">' + VS.bsp("Beispielrechnung") + ' <span>Rechnen, verstehen, anfangen. Ohne Produktverkauf, mit amtlichen Regeln.</span></p></header>';
-    /* Beispielrechnung: drei Kacheln wie „Heute im Markt“ (Zahl 34 px, Säulen; die Basis neongrün). */
-    var reals = p.scenarios.map(function (s) { return s.real; });
-    var calc = VS.sh(done ? "Dein Plan" : "Beispielrechnung", "#/plan", "Selbst rechnen") +
-      '<div class="vsp-px vsp-today">' + p.scenarios.map(function (s, i) {
-        return '<a class="vsp-tile vsp-tap vsp-stat" href="#/plan"><span class="vsp-num' + (s.id === "basis" ? " vsp-lc" : "") + '" style="font-size:30px">' + F.eurK(s.real).replace(" Tsd. €", "").replace(" Mio. €", " Mio.").replace(" €", "") + '</span>' +
-          '<span class="vsp-xs vsp-mut vsp-b7">' + (/Mio/.test(F.eurK(s.real)) ? "Mio. €" : /Tsd/.test(F.eurK(s.real)) ? "Tsd. €" : "€") + ' bei ' + F.pct(s.annualReturn, 0) + ' pro Jahr</span><span class="vsp-stat-b">' + VS.colBars(reals, 86, 34, i) + '</span></a>';
-      }).join("") + '</div>' +
-      '<p class="vsp-px vsp-xs vsp-mut vsp-b7 vsp-mt8">' + F.eur(pl.monthly) + ' im Monat · ' + p.input.age + ' → ' + p.input.targetAge + ' Jahre · Vermögen in heutiger Kaufkraft' + (done ? "" : " · Standardannahmen") + '</p>' +
-      (done ? '<div class="vsp-px vsp-mt8">' + VS.trackVerdict(V.Monitor.onTrack(base.goalAttainment)) + '</div>' : "");
-    /* Der Weg: Schiene aus drei Kacheln (Prototyp stil(): Zahl 46 px neongrün, Titel, Satz, Bereiche als Pillen). */
-    var way = '<nav aria-label="Dein Weg in drei Schritten">' + VS.sh("Dein Weg in drei Schritten") + '<div class="vsp-rail">' + VS.WAY.map(function (w, i) {
-      return '<a class="vsp-tile vsp-tap vsp-step' + (i + 1 === cur ? " is-on" : "") + '" href="' + w[1] + '"' + (i + 1 === cur ? ' aria-current="step"' : "") + '><span class="vsp-num vsp-lc" style="font-size:46px">' + (i + 1) + '</span><b class="vsp-b8">' + VS.esc(w[0]) + '</b><span class="vsp-xs vsp-mut">' + VS.esc(w[2]) + '</span>' +
-        '<span class="vsp-pills">' + w[3].map(function (n) { return '<span class="vsp-pill vsp-pill--dk">' + VS.esc(n[2]) + '</span>'; }).join("") + '</span></a>';
-    }).join("") + '</div></nav>';
-    /* 10-Euro-Sparplan: neongrüne Kachel mit schwarzem Knopf (Prototyp #ich „Deine Woche“). */
-    var hero = '<div class="vsp-px vsp-sect"><a class="vsp-tile vsp-tap vsp-lime" href="#/start"><span class="vsp-eb">Neu hier?</span><span class="vsp-num vsp-limet">Mit 10&nbsp;€ im Monat anfangen</span><span class="vsp-sm vsp-b7">6 Fragen, 3 Minuten. Mit Beispielrechnung, ETF und Förderung.</span><span class="vsp-btn vsp-btn--bk">Los geht’s</span></a></div>';
-    var funding = '<section id="vs-home-fd">' + VS.sh("Was der Staat ab 2027 dazulegt", "#/foerderung", "Förderung") + '<div class="vsp-px vsp-today"><div class="vsp-tile vsp-stat"><span class="vsp-num">…</span></div><div class="vsp-tile vsp-stat"><span class="vsp-num">…</span></div><div class="vsp-tile vsp-stat"><span class="vsp-num">…</span></div></div></section>';
-    var etfs = '<section id="vs-home-world">' + VS.sh("Die großen Indizes", "#/etfs", "Alle ETFs") + '<div class="vsp-px"><div class="vsp-tile vsp-list"><div class="vs-loading">ETF-Verzeichnis wird geladen …</div></div></div></section>';
-    VS.heroRules().then(function (rl) { var el = document.getElementById("vs-home-nh"); if (rl && el) el.innerHTML = VS.startHero(rl); });
-    var root = VS.render(head + calc + way + hero + funding + etfs,
-      { dm: [["Beispielrechnung", "Planer-Formel mit " + (done ? "deinen gespeicherten Angaben" : "Standardannahmen") + ": " + F.eur(pl.monthly) + " im Monat, " + F.eur(pl.start) + " Startvermögen, Kosten " + F.pct(pl.cost, 2) + ", Inflation " + F.pct(pl.inflation, 1) + ", Szenarien 3 / 5 / 7 % pro Jahr vor Kosten. Heutige Kaufkraft: was das Geld nach Inflation heute wert wäre. Der Bogen zeigt, welchen Teil der Lücke zwischen Rente und Wunsch das Vermögen im mittleren Szenario deckt; die Fläche den Verlauf bis zum Rentenbeginn. Keine Prognose."]] });
-
-    VS.rules().then(function (rules) {
-      var avd = rules.filter(function (x) { return x.ruleId === "DE-ALTERSVORSORGEDEPOT"; })[0] || rules[0], mf = avd.maximumFunding || {};
-      var kt = function (v, l, lime) { return '<a class="vsp-tile vsp-tap vsp-stat" href="#/foerderung"><span class="vsp-num' + (lime ? " vsp-lc" : "") + '" style="font-size:30px">' + VS.esc(F.eur(v).replace(" €", "")) + '</span><span class="vsp-xs vsp-mut vsp-b7">€ ' + VS.esc(l) + '</span></a>'; };
-      root.querySelector("#vs-home-fd").innerHTML = VS.sh("Was der Staat ab 2027 dazulegt", "#/foerderung", "Förderung") + '<div class="vsp-px vsp-today vs-kt3--fd">' + kt(mf.basicAllowancePerYear, "Grundzulage im Jahr", true) +
-        kt(mf.childAllowancePerChildPerYear, "je Kind im Jahr") + kt(mf.careerStarterOneTime, "einmalig unter 25") + '</div>';
-    }).catch(function () { root.querySelector("#vs-home-fd").innerHTML = VS.sh("Was der Staat ab 2027 dazulegt") + '<div class="vsp-px">' + U.blank("Die Förderregeln konnten nicht geladen werden.") + '</div>'; });
-
-    VS.masterFor(BIG.map(function (b) { return b[0]; })).then(function (m) {
-      var world = root.querySelector("#vs-home-world");
-      var rows = BIG.map(function (b) { var e = m._bySymbol[b[0]]; return e ? [b, e] : null; }).filter(Boolean);
-      var last = rows.reduce(function (d, x) { var pd = (x[1].m && x[1].m.priceDate) || ""; return pd > d ? pd : d; }, "");
-      /* Zeilenliste wie die Watchlist im Prototyp (#ich): Logo, Name, Index, Mini-Verlauf (53 Wochen), Pille 12 Monate. */
-      world.innerHTML = VS.sh("Die großen Indizes", "#/etfs", "Alle ETFs") + '<div class="vsp-px"><div class="vsp-tile vsp-list vs-bigidx">' + rows.map(function (x) {
-        var e = x[1], v = e.m && e.m.p ? e.m.p["1Y"] : null;
-        return '<a class="vsp-row vsp-tap" href="' + (VS.indexHref ? VS.indexHref(e) : VS.etfHref(e)) + '" data-sym="' + VS.esc(e.symbol) + '">' + VS.logo(e.symbol) + '<span class="vsp-f1"><b class="vsp-b8">' + VS.esc(x[0][1]) + '</b><span class="vsp-xs vsp-mut">' + VS.esc(e.index || "") + '</span></span>' +
-          '<span class="vsp-spark" aria-hidden="true"></span><span class="vsp-chgc"><small class="vsp-xs vsp-mut vsp-b7">12 Monate</small>' + VS.chg(v) + '</span></a>';
-      }).join("") + '</div>' +
-        '<p class="vsp-xs vsp-mut vsp-b7 vsp-mt8">' + VS.esc("Gemessen an US-Fonds als Marktabbild" + (last ? ", Kurse bis " + F.date(last) : "") + ". Kaufbar in der EU sind UCITS-ETFs auf denselben Index." + " Veränderung in US-Dollar, ohne Ausschüttungen.") + '</p></div>';
-      if (global.VUChart) [].forEach.call(world.querySelectorAll(".vsp-row[data-sym] .vsp-spark"), function (el) {
-        VS.weekly(el.parentNode.getAttribute("data-sym")).then(function (w) { if (w && w.length > 2) el.innerHTML = global.VUChart.sparkline(w.slice(-53).map(function (q) { return q[1]; }), { width: 64, height: 30 }); });
-      });
-      VS.dm([["Die großen Indizes", "12-Monats-Veränderung der US-Fonds " + rows.map(function (x) { return VS.esc(x[1].symbol); }).join(", ") + " als Marktabbild" + (last ? ", letzter Kurs " + F.date(last) : "") + ". Mini-Verlauf: die letzten 53 Wochenkurse."]], m.asOf);
-    }).catch(function () { root.querySelector("#vs-home-world").innerHTML = VS.sh("Die großen Indizes") + '<div class="vsp-px">' + U.blank("Das ETF-Verzeichnis ist nicht erreichbar. Planer und Rechner funktionieren weiter.") + '</div>'; });
+    var U = VS.U, pl = VS.state.plan, m = pl.monthly || 0;
+    var start = "2027-01-01", today = new Date().toISOString().slice(0, 10), days = Math.ceil((Date.parse(start) - Date.parse(today)) / 864e5);
+    var pill = days > 1 ? "Startet in " + days + " Tagen" : days === 1 ? "Startet morgen" : "Seit 1. Januar 2027";
+    var head = '<header class="vs-hub-hero"><span class="vs-st-pill">' + pill + '</span><span class="vsp-eb">Altersvorsorgedepot</span>' +
+      '<h1 class="vs-hub-h">Der Staat legt Geld auf deinen ETF-Sparplan.</h1>' +
+      '<p class="vs-hub-p">Hier rechnest du aus, wie viel, findest passende ETFs und baust deinen Sparplan. Ohne Produktverkauf.</p>' +
+      '<a class="vs-hub-new" href="#/start"><span><b>Neu hier? In 3 Minuten zum Sparplan</b><small>6 Fragen, mit Beispielrechnung und Förderung</small></span><i aria-hidden="true">' + U.glyph("next", 18) + '</i></a></header>';
+    var cards = '<nav class="vs-hub" aria-label="Bereiche">' + HUB.map(function (h) {
+      return '<a class="vs-hub-c" href="' + h[1] + '" data-hub="' + h[0] + '"><span class="vs-hub-i" aria-hidden="true">' + U.glyph(h[2], 20) + '</span>' +
+        '<b class="vs-hub-n" data-n>…</b><span class="vs-hub-t">' + VS.esc(h[3]) + '</span><span class="vs-hub-s">' + VS.esc(h[4]) + '</span></a>';
+    }).join("") + '</nav>';
+    var root = VS.render(head + VS.sh("Was möchtest du tun?") + cards, { dm: [["Zahlen auf den Karten", "Zulage nach den amtlichen Regeln zum Altersvorsorgedepot bei " + F.eur(m) + " eigener Sparrate im Monat; nötige Sparrate aus dem Planer mit " + (VS.state.planDone ? "deinen Angaben" : "Standardannahmen") + "; ETF-Zahl aus dem ETF-Verzeichnis."]] });
+    var put = function (k, v, sub) { var c = root.querySelector('[data-hub="' + k + '"]'); if (!c) return; var n = c.querySelector("[data-n]"); n.innerHTML = v; n.hidden = !v; if (sub) c.querySelector(".vs-hub-s").textContent = sub; };
+    VS.heroRules().then(function (rl) {
+      var z = rl && V.Funding ? V.Funding.altersvorsorgedepot(rl, { ownContribution: m * 12 }) : null;
+      put("foerderung", z ? eurN(z.total) : "Zulage", z ? "Zulage im Jahr bei " + eurN(m) + " im Monat" : null);
+    });
+    var req = VS.currentPlan().scenarios[1].requiredMonthly;
+    put("plan", isFinite(req) && req > 0 ? eurN(Math.ceil(req / 5) * 5) : "0 €", isFinite(req) && req > 0 ? "im Monat für deinen Wunsch im Alter" : "Deine Rente deckt den Wunsch schon");
+    var pf = (VS.state.portfolio || []).length;
+    put("portfolio", pf ? String(pf) : "", pf ? (pf === 1 ? "ETF in deinem Mix, Mischung prüfen" : "ETFs in deinem Mix, Mischung prüfen") : null);
+    put("vergleichen", "", null);
+    put("wissen", VS.GLOSSARY ? String(VS.GLOSSARY.length) : "", VS.GLOSSARY ? "Begriffe, je ein Satz" : null);
+    if (VS.ETFW && VS.ETFW.liste) VS.ETFW.liste().then(function (L) {
+      var vis = L.rows.filter(function (x) { return !x.us; }), av = vis.filter(function (x) { return x.av === true; }).length;
+      put("etfs", vis.length.toLocaleString("de-DE"), av.toLocaleString("de-DE") + " davon fürs Altersvorsorgedepot");
+    }).catch(function () { put("etfs", "ETFs"); });
+    else put("etfs", "ETFs");
   };
-
 
   /* ============================================================== PLANER */
   var started = false;
