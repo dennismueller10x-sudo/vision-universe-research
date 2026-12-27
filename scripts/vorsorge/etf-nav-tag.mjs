@@ -8,8 +8,8 @@
      iShares, HSBC Sammelabruf der Fondsliste mit Anteilswert und Stand; thesaurierende Klassen werden daraus fortgesetzt
      iShares (ausschuettend), SPDR   eine Anfrage je Fonds, nur wenn die Fondsliste einen neueren Stand nennt
      uebrige       eine Anfrage je Fonds (nur die NAV-Reihe)
-   Fonds ohne taegliche Reihe (iShares unter einem Jahr, Global X, Janus Henderson, Goldman Sachs): nur der letzte Anteilswert,
-     gesammelt in punkte.json; damit setzt der Bau die LS-Reihe fort (lib/punkte.mjs). Ausser bei Goldman Sachs ein Sammelabruf.
+   Fonds ohne taegliche Reihe (iShares unter einem Jahr, Global X, Janus Henderson, Goldman Sachs, Deka): nur der letzte Anteilswert,
+     gesammelt in punkte.json; damit setzt der Bau die LS-Reihe fort (lib/punkte.mjs). Ausser bei Goldman Sachs und Deka ein Sammelabruf.
    Regeln: ein Client je Anbieter mit Abstand; bei der ersten Sperre (HTTP 403, 406, 429, Captcha) ist fuer diesen Anbieter
    Schluss, der bisherige Stand bleibt mit seinem Datum stehen. Nichts wird umgangen.
 
@@ -22,6 +22,7 @@ import { gunzipSync } from "node:zlib";
 import { join } from "node:path";
 import { ADAPTERS as BASIS, makeHttp } from "./lib/issuers.mjs";
 import { EXTRA_ADAPTERS } from "./lib/issuers-extra.mjs";
+import { ZIELGRUPPE } from "./lib/issuers-zielgruppe.mjs";
 import { letzterSchluss, ehrlichesEnde, alter } from "./lib/frische.mjs";
 import { PUNKT_ANBIETER, mischePunkte } from "./lib/punkte.mjs";
 const ADAPTERS = { ...BASIS, ...EXTRA_ADAPTERS };
@@ -64,6 +65,7 @@ export function fortsetzen(alt, stichtag, navWert) {
   if (r < 0.8 || r > 1.25) return null;
   return { ...alt, reihe: [...alt.reihe, [stichtag, v * r]], roh: [stichtag, navWert] };
 }
+const ANTEILSWERT = new Set(["hsbc", "lg"]); // Sammelliste und Reihe sind dieselbe Groesse
 const thesaurierend = (f) => /^acc|thes|kapitalis/i.test(String(f?.ertragsverwendung || ""));
 
 /** Einen Anbieter auffrischen. -> { neu: Map isin -> nav, bericht } */
@@ -105,15 +107,15 @@ export async function frischeAnbieter(id, liste, { http, heute, limit = Infinity
       const meta = index.get(x.isin) || {};
       if (id === "ishares" && meta.navWaehrung) x.nav = { ...x.nav, waehrung: meta.navWaehrung }; // Klassenwaehrung, auch bei fortgesetzten Reihen
       if (meta.stichtag && meta.stichtag <= letzter(x)) { b.ohneNeuen++; continue; }
-      if (meta.navWert > 0 && (id === "hsbc" || (x.nav.art === "gesamtrendite" && thesaurierend(x.fonds)))) {
-        // HSBC liefert reine Anteilswerte (auf zwei Stellen): Reihe und Anteilswert sind dieselbe Groesse.
+      if (meta.navWert > 0 && (ANTEILSWERT.has(id) || (x.nav.art === "gesamtrendite" && thesaurierend(x.fonds)))) {
+        // HSBC (auf zwei Stellen) und L&G liefern reine Anteilswerte: Reihe und Anteilswert sind dieselbe Groesse.
         // Nur in der Waehrung der Reihe: die Liste zeigt manche Dollarklasse in Pfund.
-        const alt = id === "hsbc" ? { ...x.nav, roh: meta.navWaehrung === x.nav.waehrung ? x.nav.reihe.at(-1) : null } : x.nav;
-        // iShares: fehlt mehr als ein Handelstag, holt der Einzelabruf die ganze Reihe (keine Luecke im Verlauf).
-        const z = id === "ishares" && alter(letzter(x), meta.stichtag) > 1 ? null : fortsetzen(alt, meta.stichtag, meta.navWert);
-        if (z) { if (id === "hsbc") delete z.roh; setze(x, z); continue; }
+        const alt = ANTEILSWERT.has(id) ? { ...x.nav, roh: meta.navWaehrung === x.nav.waehrung ? x.nav.reihe.at(-1) : null } : x.nav;
+        // iShares und L&G: fehlt mehr als ein Handelstag, holt der Einzelabruf die ganze Reihe (keine Luecke im Verlauf).
+        const z = (id === "ishares" || id === "lg") && alter(letzter(x), meta.stichtag) > 1 ? null : fortsetzen(alt, meta.stichtag, meta.navWert);
+        if (z) { if (ANTEILSWERT.has(id)) delete z.roh; setze(x, z); continue; }
       }
-      if (!adapter.nav || (["ishares", "spdr", "vaneck", "franklin", "ossiam", "hanetf"].includes(id) && !meta.id)) { b.ohneNeuen++; continue; }
+      if (!adapter.nav || (["ishares", "spdr", "vaneck", "franklin", "ossiam", "hanetf", "lg", "firsttrust"].includes(id) && !meta.id)) { b.ohneNeuen++; continue; }
       const n = await versuch(() => adapter.nav(http, x.isin, { ...meta, name: id === "invesco" || id === "ossiam" ? x.fonds?.name : meta.name, waehrung: x.nav.waehrung }));
       if (n === undefined && (b.gestoppt || Date.now() > bis)) break;
       if (n) setze(x, n);
@@ -146,7 +148,7 @@ async function main() {
   const nur = a.anbieter ? a.anbieter.split(",") : [...new Set([...Object.keys(je), ...Object.keys(ohne)])], bis = Date.now() + 60000 * +(a["max-minutes"] || 60);
   const out = {}, punkte = {}, bericht = {};
   await Promise.all(nur.filter((id) => je[id] || ohne[id]).map(async (id) => {
-    const http = makeHttp({ spacingMs: id === "hanetf" ? 4000 : +(a["spacing-ms"] || 700), timeoutMs: 60000, sperreSofort: true });
+    const http = makeHttp({ spacingMs: id === "hanetf" ? 4000 : Math.max(ZIELGRUPPE.has(id) ? 1500 : 0, +(a["spacing-ms"] || 700)), timeoutMs: 60000, sperreSofort: true });
     const r = je[id] ? await frischeAnbieter(id, je[id], { http, heute, limit: +(a.limit || Infinity), bis }) : { neu: [], bericht: {}, index: null };
     for (const [i, n] of r.neu) out[i] = n;
     bericht[id] = r.bericht;
