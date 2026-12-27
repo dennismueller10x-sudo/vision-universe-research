@@ -1099,6 +1099,12 @@
       "harteWerte": 0
     },
     {
+      "file": "quant/tests/history-sync-closed-days.test.mjs",
+      "kategorie": "scan-fehlalarm",
+      "grund": "26.12.2026: baut ein Temp-Root mit eigenem Kalender und eigener Universumsdatei; der Pfad quant/data steht nur als Ziel im Temp-Baum. Kein Zugriff auf Produktionsdaten.",
+      "harteWerte": 0
+    },
+    {
       "file": "quant/tests/history-sync-boundary.test.mjs",
       "kategorie": "scan-fehlalarm",
       "grund": "10.11.2026 (S2): Laufzeitmessung zeigt 0 Zugriffe auf */data; der Test baut ein Temp-Root oder nennt den Pfad nur als Zeichenkette. Der Scan meldet ihn trotzdem.",
