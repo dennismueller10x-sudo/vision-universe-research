@@ -2795,7 +2795,7 @@ jobs:
         run: |
           set -euo pipefail
           Z="$RUNNER_TEMP/berichte"
-          node scripts/research/berichte/auswahl-breit.mjs --out="$Z/auswahl.json" --n=9999 --alle=1 --nur=CM,TRP,ERIC
+          node scripts/research/berichte/auswahl-breit.mjs --out="$Z/auswahl.json" --n=9999 --alle=1 --nur=CM
           node scripts/research/berichte/holen.mjs --ziel="$Z" --klartext
           node scripts/research/berichte/anlagen.mjs --ziel="$Z" --form=40-F
           node scripts/research/berichte/breit.mjs --ziel="$Z"

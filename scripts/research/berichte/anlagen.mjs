@@ -9,7 +9,7 @@ import { klartext } from "./text.mjs";
 
 /* Verzeichnisseite einer Einreichung -> Adressen der Anlagen 13 (Hauptdokument der Anlage, keine Bilder). */
 export function ex13(html, basis, art = /^EX-13(\.\d+)?$/i) {
-  return [...html.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/gi)].map((m) => m[1]).filter((r) => [...r.matchAll(/>\s*(EX-[\d.]+)\s*</gi)].some((m) => art.test(m[1])))
+  return [...html.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/gi)].map((m) => m[1]).filter((r) => [...r.matchAll(/>\s*(EX-[\w.()-]+)\s*</gi)].some((m) => art.test(m[1])))
     .map((r) => (r.match(/href="([^"]+\.(?:htm|html|txt))"/i) || [])[1]).filter(Boolean).map((h) => new URL(h.replace(/^\/ix\?doc=/, ""), basis).href);
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
@@ -24,7 +24,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
     let n = 0, leer = 0;
     for (const f of liste.firmen) for (const b of f.berichte.filter((x) => x.form === form || (x.form === "20-F" && groesse(x) < 120000))) {
       const basis = b.url.slice(0, b.url.lastIndexOf("/") + 1), index = basis + b.accn + "-index.htm"; let t = "";
-      try { for (const u of ex13(await hole(index), basis, /^EX-(99|1|13|15)(\.[\d.]+)?$/i).slice(0, 14)) { const s = klartext(await hole(u)); if (s.length > 15000) t += "\n\n" + s; } } catch (e) { if (/^(403|429) /.test(e.message)) throw e; }
+      try { for (const u of ex13(await hole(index), basis, /^EX-(99|1|13|15)(\.[\w.()-]+)?$/i).slice(0, 14)) { const s = klartext(await hole(u)); if (s.length > 15000) t += "\n\n" + s; } } catch (e) { if (/^(403|429) /.test(e.message)) throw e; }
       if (!t) { leer++; continue; }
       fs.appendFileSync(path.join(ziel, "text", b.accn + ".txt"), t); b.url = index; n++;
     }
