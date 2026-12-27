@@ -42,7 +42,7 @@
       }
     };
     /* Programmcode der Produkte vorwaermen (Owner 24.12.2026, Seitenwechsel): Der erste Besuch eines Produkts wartete auf dessen
-       Skripte und Stile. Nach Ruhe holt die Seite je Produkt die Maskenseite, das Originaldokument und dessen JS/CSS mit
+       Skripte und Stile. Nach der ersten Nutzeraktion und Ruhe holt die Seite je Produkt die Maskenseite, das Originaldokument und dessen JS/CSS mit
        niedriger Prioritaet, nacheinander. Mit Service Worker bleiben gestempelte Dateien (?v=<Inhaltshash>) dauerhaft im
        Programmcache (sw.js), sonst im HTTP-Cache. Keine Daten, kein Konto; hoechstens einmal je 30 Minuten; nie bei
        Datensparen, 2G oder 3G. shell(): Seite samt Originaldokument (auch fuer das Vorladen beim Antippen). */
@@ -59,7 +59,8 @@
       return shells.get(path);
     };
     const WARM_KEY = 'vu-warm-code-v1', WARM_EVERY = 1800000;
-    const WARM_PAGES = ['/willkommen/', '/discover/', '/aktie/', '/quant/', '/technical/', '/fundamental/', '/supertrader/', '/hedgefonds/', '/elliott/', '/screener/', '/vorsorge/', '/portfolios/', '/insights/', '/reports/', '/news/', '/mein-dashboard/'];
+    /* Nur die Produkte des Direktzugriffs im Menue (nav.quick weiter unten; Owner 27.12.2026), nicht alle 16 Bereiche. */
+    const WARM_PAGES = ['/discover/', '/quant/', '/technical/', '/elliott/', '/screener/', '/vorsorge/', '/portfolios/'];
     const warmCode = async () => {
       const c = navigator.connection;
       if (!stamped || (c && (c.saveData || /(^|-)[23]g$/.test(c.effectiveType || '')))) return;
@@ -87,7 +88,15 @@
     }
     const idle = globalThis.requestIdleCallback || (fn => setTimeout(fn, 1));
     const later = () => setTimeout(() => idle(warm, {timeout: 4000}), 3000);
-    const laterCode = () => setTimeout(() => idle(warmCode, {timeout: 8000}), 6000);
+    /* Vorwaermen erst nach der ersten Nutzeraktion (Owner 27.12.2026, Ladezeit-Monitor 25.12.: nach load + 6 s holte jede Seite
+       den Code aller Produkte, +26 bis +40 Requests und rund 400 KB, waehrend sie ihre eigenen Daten nachlud). Ein erstes Laden
+       ohne Aktion laedt nichts nach; wer tippt, scrollt oder eine Taste drueckt, bekommt den Code in Ruhe vor dem naechsten Wechsel. */
+    const ACTIONS = ['pointerdown', 'touchstart', 'keydown', 'scroll', 'wheel'];
+    const firstAction = () => {
+      ACTIONS.forEach(t => removeEventListener(t, firstAction, {capture: true}));
+      setTimeout(() => idle(warmCode, {timeout: 8000}), 1500);
+    };
+    const laterCode = () => ACTIONS.forEach(t => addEventListener(t, firstAction, {passive: true, capture: true}));
     if (document.readyState === 'complete') { later(); laterCode(); } else addEventListener('load', () => { later(); laterCode(); }, {once: true});
   }
   // Idempotent: im Gastbetrieb (/elliott/#/<T>) laedt das Quant-Buendel des Release die Shell ein zweites Mal mit.
