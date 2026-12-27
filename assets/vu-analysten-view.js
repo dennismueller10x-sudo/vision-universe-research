@@ -1,54 +1,68 @@
 /* =========================================================================
    VISION UNIVERSE — assets/vu-analysten-view.js     Darstellung der Analysten-Ratings (Variante D, Owner 23.12.2026)
 
-   Im Look der Aktienseite (assets/vu-stock-sheet.css, Bereich .vsk: Schrift, k-eb, k-num, k-row, Seitenfarben),
-   moderner: Karten mit Tiefe, weiche Verläufe und Leuchten, kleine Animationen beim Öffnen (prefers-reduced-motion aus).
-     Hero      mittleres Kursziel und Potenzial zum Kurs groß; darunter Spanne Tief–Hoch mit Kurs und Ziel, Kurs, Banken, Konsens
-     Stimmung  Ring Kaufen/Halten/Verkaufen und „Anteil Kaufen“ über 12 Monate als Fläche (ersetzt die Monatsbalken)
-     Chart     12 Monate: Aktienkurs, mittleres Kursziel, Band tiefstes–höchstes Ziel, einzelne Ziele als Punkte
-     Liste     letzte Meldungen
-   Farben (dataviz-Prüfer, Pole Kaufen/Verkaufen): hell #6a9a00/#b3261e auf #fff, dunkel #82b012/#c4382f auf #151516,
-   jeweils bestanden; Halten ist der graue Mittelpunkt. Lime (#c8f531) bleibt im Dunkeln Akzent für Leuchten und Text.
+   Aufbau wie „Aus dem Geschäftsbericht“ (aktie/bericht.js/.css, Owner 27.12.2026: „so in der Art auch für die Analysten-Ratings“):
+   Karten zum Wischen im Fenster, Fortschritt oben, Pfeile unten; je Karte Kennzeile mit Nummer, große Zahl, fette Überschrift.
+     1 Kursziel (Neon)        mittleres Kursziel sehr groß, Potenzial, Spanne Tief–Hoch mit Kurs und Ziel, Kurs, Banken, Konsens
+     2 Kurs und Kursziele     12 Monate: Aktienkurs, mittleres Kursziel, Band tiefstes–höchstes Ziel, einzelne Ziele als Punkte
+     3 Stimmung (grau)        Anteil Kaufen groß, Balkenzeilen Kaufen/Halten/Verkaufen
+     4 Anteil Kaufen (Neon)   jüngster Anteil groß, Vergleich zum Vorjahr, Monatsbalken
+     5 Letzte Meldungen
+   Neon nur deckend, keine Verläufe, kein Leuchten. Breit (/analysten/) dieselben Karten im Raster.
    Werte Dritter: „Angabe Dritter“, Quelle, Datum (WORTWAHL.md Z. 21/44). Farbe trägt nie allein: Beschriftung und Legende.
    ========================================================================= */
 (function (root) {
   "use strict";
   var W = { buy: "Kaufen", hold: "Halten", sell: "Verkaufen" };
   var MON = ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"];
-  var COL = { buy: "var(--a-buy)", hold: "var(--a-hold)", sell: "var(--a-sell)" };
   var uid = 0;
   var CSS =
-    /* Farben: dunkel (Standard der Aktienseite) und hell eigens abgestimmt. */
-    ".vsk .vua{--a-buy:#82b012;--a-hold:#6b7077;--a-sell:#c4382f;--a-up:#c8f531;--a-dn:#ff6a5f;--a-glow:rgba(200,245,49,.38);--a-glow-dn:rgba(255,106,95,.35);" +
-    "--a-card:linear-gradient(180deg,#1b1c1e,#141416);--a-bd:rgba(255,255,255,.07);--a-sh:0 1px 0 rgba(255,255,255,.04) inset,0 18px 40px -24px rgba(0,0,0,.9);--a-band:#82b012;--a-band-o:.22;--a-dot:rgba(255,255,255,.34);--a-track:#2a2a2d}" +
-    ":root:not([data-theme=dark]) .vsk .vua{--a-buy:#6a9a00;--a-hold:#7d838b;--a-sell:#b3261e;--a-up:#3f6a00;--a-dn:#b3261e;--a-glow:rgba(106,154,0,.28);--a-glow-dn:rgba(179,38,30,.22);" +
-    "--a-card:linear-gradient(180deg,#ffffff,#fbfbf8);--a-bd:rgba(15,20,10,.09);--a-sh:0 1px 2px rgba(15,20,10,.05),0 14px 34px -18px rgba(30,50,0,.22);--a-band:#6a9a00;--a-band-o:.16;--a-dot:rgba(13,15,18,.32);--a-track:#e4e6df}" +
-    ".vsk .vua{display:grid;gap:12px}.vsk .vua.wide{grid-template-columns:1.25fr 1fr}.vsk .vua.wide .vua-full{grid-column:1/-1}" +
-    ".vsk .vua-card{position:relative;background:var(--a-card);border:1px solid var(--a-bd);box-shadow:var(--a-sh);border-radius:22px;padding:18px;overflow:hidden}" +
-    ".vsk .vua-hero{padding:20px 18px 18px}.vsk .vua-hero:before{content:'';position:absolute;inset:-40% -20% auto auto;width:75%;height:120%;background:radial-gradient(closest-side,var(--a-glow),transparent);pointer-events:none;opacity:.9}" +
-    ".vsk .vua-hero.dn:before{background:radial-gradient(closest-side,var(--a-glow-dn),transparent)}" +
-    ".vsk .vua-big{display:flex;align-items:flex-end;gap:10px 22px;flex-wrap:wrap;position:relative}.vsk .vua-big .k-num{line-height:.9}" +
-    ".vsk .vua-pot{color:var(--a-up);text-shadow:0 0 28px var(--a-glow)}.vsk .vua-pot.dn{color:var(--a-dn);text-shadow:0 0 28px var(--a-glow-dn)}" +
-    ".vsk .vua-cap{font:700 11px/1.2 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--k-mut);margin-top:6px}" +
-    ".vsk .vua-rng{position:relative;height:64px;margin:20px 4px 0}.vsk .vua-rng .t{position:absolute;left:0;right:0;top:28px;height:8px;border-radius:8px;background:var(--a-track)}" +
-    ".vsk .vua-rng .f{position:absolute;top:28px;height:8px;border-radius:8px;background:linear-gradient(90deg,transparent,var(--a-buy));box-shadow:0 0 14px var(--a-glow)}.vsk .vua-rng .f.dn{background:linear-gradient(90deg,var(--a-sell),transparent);box-shadow:0 0 14px var(--a-glow-dn)}" +
-    ".vsk .vua-rng .p{position:absolute;top:23px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--k-hi);border:4px solid var(--k-card)}" +
-    ".vsk .vua-rng .m{position:absolute;top:20px;width:4px;height:24px;margin-left:-2px;border-radius:3px;background:var(--a-up);box-shadow:0 0 10px var(--a-glow)}" +
-    ".vsk .vua-rng .lb{position:absolute;transform:translateX(-50%);white-space:nowrap;font:800 12px Inter,system-ui,sans-serif;color:var(--k-ink)}.vsk .vua-rng .lb.top{top:0}.vsk .vua-rng .lb.bot{top:48px}" +
-    ".vsk .vua-rng .e{position:absolute;top:48px;font:600 11px Inter,system-ui,sans-serif;color:var(--k-mut)}" +
-    ".vsk .vua-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;position:relative}.vsk .vua-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:var(--k-card2);font:700 12px Inter,system-ui,sans-serif;color:var(--k-sec)}" +
-    ".vsk .vua-chip b{color:var(--k-ink);font-weight:800}.vsk .vua-chip.c{color:#0d0f12;background:var(--a-up)}:root:not([data-theme=dark]) .vsk .vua-chip.c{color:#fff}.vsk .vua-chip.c.hold{background:var(--a-hold);color:#fff}.vsk .vua-chip.c.sell{background:var(--a-sell);color:#fff}" +
-    ".vsk .vua-svg{display:block;overflow:visible}.vsk .vua-svg text{fill:var(--k-mut);font:600 11px Inter,system-ui,sans-serif}.vsk .vua-svg .i{fill:var(--k-ink);font-weight:800}.vsk .vua-svg .h{fill:var(--k-hi);font-weight:900;letter-spacing:-.045em}" +
-    ".vsk .vua-glow{filter:drop-shadow(0 0 6px var(--a-glow))}" +
-    ".vsk .vua-mood{display:flex;align-items:center;gap:16px}.vsk .vua-lg{display:grid;gap:9px;flex:1;min-width:0}.vsk .vua-lg>div{display:grid;grid-template-columns:10px 1fr auto 3.2em;gap:8px;align-items:center}" +
-    ".vsk .vua-lg i{width:10px;height:10px;border-radius:50%}.vsk .vua-sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}" +
-    ".vsk .vua-key{display:flex;gap:4px 14px;flex-wrap:wrap}.vsk .vua-up{color:var(--a-up)}.vsk .vua-dn{color:var(--a-dn)}" +
-    ".vsk .vua-ic{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:11px;background:var(--k-card2);color:var(--k-mut)}.vsk .vua-ic.up{background:var(--a-glow);color:var(--a-up)}.vsk .vua-ic.dn{background:var(--a-glow-dn);color:var(--a-dn)}" +
+    /* Bausteine wie „Aus dem Geschäftsbericht“ (aktie/bericht.css, Owner 27.12.2026): Karten zum Wischen mit Fortschritt oben,
+       Pfeilen unten, Kennzeile mit Nummer, sehr große Zahl, fette Überschrift, Balkenzeilen. Kartenflächen wie dort: li Neon mit
+       #101318, du dunkel #101112 (im Dunklen weiß), gr Seitenkarte --k-card. Jede Fläche setzt ihre Farben (--c-*); Neon nur deckend. */
+    ".vsk .vua{--c-bg:var(--k-card);--c-fg:var(--k-ink);--c-mut:var(--k-mut);--c-acc:var(--k-lc);--c-on:var(--k-on-hi);--c-px:var(--k-hi);--c-band:var(--k-track);--c-dot:#8b9097;--c-dn:#ff5a4f;--c-hair:var(--k-hair);--c-mid:var(--k-track);position:relative}" +
+    ".vsk .vua .li{--c-bg:#c8f531;--c-fg:#101318;--c-mut:#101318;--c-acc:#101318;--c-px:#101318;--c-hair:#101318;--c-mid:#fff}" +
+    ".vsk .vua .du{--c-bg:#101112;--c-fg:#fff;--c-mut:#a1a7af;--c-acc:#c8f531;--c-px:#fff;--c-band:#2a2a2d;--c-dot:#8b9097;--c-hair:#2a2a2d;--c-mid:#2a2a2d}" +
+    ":root[data-theme=dark] .vsk .vua .du{--c-bg:#fff;--c-fg:#101318;--c-mut:#5f646b;--c-acc:#101318;--c-px:#8b9097;--c-band:#e4e4e4;--c-dot:#8b9097;--c-dn:#c4281c;--c-hair:#dcdcdc;--c-mid:#e4e4e4}" +
+    ":root:not([data-theme=dark]) .vsk .vua .gr{--c-dn:#c4281c}" +
+    /* Karten und Deck. */
+    ".vsk .vua-ka{position:relative;display:flex;flex-direction:column;border-radius:30px;padding:22px 20px 18px;background:var(--c-bg);color:var(--c-fg);overflow:hidden}" +
+    ".vsk .vua-ka .k-mut,.vsk .vua-ka .k-sec{color:var(--c-mut)}.vsk .vua-ka .k-row{border-bottom-color:var(--c-hair)}" +
+    ".vsk .vua-ke{display:flex;justify-content:space-between;gap:10px;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}" +
+    ".vsk .vua-ka h3{margin:6px 0 0;font-size:25px;line-height:1.08;font-weight:900;letter-spacing:-.035em;text-wrap:balance}" +
+    ".vsk .vua-za{display:block;margin:10px 0 4px;font-size:76px;line-height:.95;font-weight:900;letter-spacing:-.05em;white-space:nowrap;font-variant-numeric:tabular-nums}.vsk .vua-za small{margin-left:.22em;font-size:.42em;letter-spacing:-.02em}" +
+    ".vsk .vua-za.s2{font-size:62px}.vsk .vua-za.s3{font-size:52px}" +
+    ".vsk .vua-fu{display:flex;justify-content:space-between;margin-top:auto;padding-top:16px;font-size:15px;font-weight:800}" +
+    ".vsk .vua-pg{display:flex;gap:4px;margin:0 0 12px}.vsk .vua-pg i{flex:1;height:4px;border-radius:9px;background:var(--k-track)}.vsk .vua-pg i.an{background:var(--k-ink)}" +
+    ".vsk .vua-de{display:flex;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px;scrollbar-width:none}.vsk .vua-de::-webkit-scrollbar{display:none}" +
+    ".vsk .vua-de>.vua-ka{flex:0 0 calc(100% - 22px);scroll-snap-align:center;scroll-snap-stop:always;min-height:min(560px,calc(100dvh - 260px))}" +
+    ".vsk .vua-nv{display:flex;justify-content:center;gap:10px;padding:12px 0 0}.vsk .vua-nv button{width:52px;height:44px;border-radius:99px;background:var(--k-card);color:var(--k-ink);font-size:22px;text-align:center}.vsk .vua-nv button:disabled{opacity:.35;cursor:default}" +
+    ".vsk .vua.wide{display:grid;grid-template-columns:1fr 1fr;gap:12px}.vsk .vua.wide .vua-full{grid-column:1/-1}" +
+    ".vsk .vua :is(button,.vua-de):focus-visible{outline:3px solid var(--k-hi);outline-offset:2px}" +
+    /* Spanne auf der Neon-Karte: schwarzer Balken auf weißer Spur. */
+    ".vsk .vua-rng{position:relative;height:64px;margin:18px 4px 0}.vsk .vua-rng .t{position:absolute;left:0;right:0;top:28px;height:10px;border-radius:10px;background:var(--c-mid)}" +
+    ".vsk .vua-rng .f{position:absolute;top:28px;height:10px;border-radius:10px;background:var(--c-fg)}" +
+    ".vsk .vua-rng .p{position:absolute;top:23px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:var(--c-mid);border:4px solid var(--c-fg)}" +
+    ".vsk .vua-rng .m{position:absolute;top:19px;width:5px;height:28px;margin-left:-2.5px;border-radius:3px;background:var(--c-fg)}" +
+    ".vsk .vua-rng .lb{position:absolute;transform:translateX(-50%);white-space:nowrap;font:900 12.5px Inter,system-ui,sans-serif}.vsk .vua-rng .lb.top{top:0}.vsk .vua-rng .lb.bot{top:48px}" +
+    ".vsk .vua-rng .e{position:absolute;top:48px;font:700 11px Inter,system-ui,sans-serif}" +
+    ".vsk .vua-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.vsk .vua-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:99px;background:var(--c-mid);font-size:12.5px;font-weight:700}" +
+    ".vsk .vua-chip b{font-weight:900}.vsk .vua-chip.c{background:#101318;color:#fff;font-weight:800}" +
+    /* Balkenzeilen wie gb-bal: Name, Zahl, Balken, Anteil; Kaufen Neon (auf Neon schwarz). */
+    ".vsk .vua-bal{display:grid;gap:9px;margin-top:14px}.vsk .vua-bal>div{display:grid;grid-template-columns:76px 30px minmax(0,1fr) 3em;align-items:center;gap:8px;font-size:13.5px;font-weight:700}" +
+    ".vsk .vua-bal b{font-size:20px;text-align:right}.vsk .vua-bal u{display:block;height:16px;border-radius:5px;background:var(--k-line)}.vsk .vua-bal .buy u{background:#c8f531}.vsk .vua-bal .sell u{background:var(--k-hi)}.vsk .vua-bal em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}" +
+    /* Monatsbalken „Anteil Kaufen“ wie gb-mb: weiß, der jüngste schwarz. */
+    ".vsk .vua-mb{display:flex;align-items:flex-end;gap:4px;height:130px;margin-top:16px}.vsk .vua-mb i{flex:1;min-width:0;border-radius:5px;background:var(--c-mid)}.vsk .vua-mb i:last-child{background:var(--c-fg)}" +
+    ".vsk .vua-mbx{display:flex;justify-content:space-between;margin-top:6px;font-size:11.5px;font-weight:800}" +
+    ".vsk .vua-svg{display:block;overflow:visible}.vsk .vua-svg text{fill:var(--c-mut);font:600 11px Inter,system-ui,sans-serif}.vsk .vua-svg .i{fill:var(--c-fg);font-weight:800}" +
+    ".vsk .vua-sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}" +
+    ".vsk .vua-key{display:flex;gap:4px 14px;flex-wrap:wrap}.vsk .vua-up{color:var(--c-acc)}.vsk .vua-dn{color:var(--c-dn)}" +
+    ".vsk .vua-ic{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:11px;background:var(--c-mid);color:var(--c-fg)}.vsk .vua-ic.up{background:#c8f531;color:#101318}.vsk .vua-ic.dn{background:#ff5a4f;color:#101318}" +
     /* Animationen beim Öffnen. */
     "@keyframes vua-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}@keyframes vua-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes vua-fade{from{opacity:0}}@keyframes vua-grow{from{transform:scaleX(0)}}" +
-    ".vsk .vua-card{animation:vua-in .5s cubic-bezier(.2,.7,.2,1) both}.vsk .vua-card:nth-child(2){animation-delay:.06s}.vsk .vua-card:nth-child(3){animation-delay:.12s}.vsk .vua-card:nth-child(4){animation-delay:.18s}" +
+    ".vsk .vua-ka{animation:vua-in .5s cubic-bezier(.2,.7,.2,1) both}.vsk .vua-ka:nth-child(2){animation-delay:.06s}.vsk .vua-ka:nth-child(3){animation-delay:.12s}" +
     ".vsk .vua-draw{stroke-dasharray:1;animation:vua-draw 1.2s .15s cubic-bezier(.3,.6,.2,1) both}.vsk .vua-fade{animation:vua-fade .9s .35s both}.vsk .vua-rng .f{transform-origin:left;animation:vua-grow .9s .2s cubic-bezier(.2,.7,.2,1) both}.vsk .vua-rng .f.dn{transform-origin:right}" +
-    "@media (prefers-reduced-motion:reduce){.vsk .vua *,.vsk .vua-card{animation:none!important}}";
+    "@media (prefers-reduced-motion:reduce){.vsk .vua *,.vsk .vua-ka{animation:none!important}}";
   function style(doc) {
     if (!doc || !doc.getElementById) return;
     var s = doc.getElementById("vua-css");
@@ -68,64 +82,49 @@
   function countH(v, fmt, text) { return '<span data-vua-n="' + v + '" data-vua-f="' + fmt + '">' + esc(text) + "</span>"; }
   function consensusWord(c) { var n = c.buy + c.hold + c.sell; if (!n) return null; return c.buy / n >= 0.6 ? "buy" : c.sell / n >= 0.4 ? "sell" : "hold"; }
 
-  /* Hero: mittleres Kursziel und Potenzial groß, darunter Spanne mit Kurs und Ziel. */
-  function hero(d, price, cur, wide) {
-    var t = d.target, c = d.counts || { buy: 0, hold: 0, sell: 0 }, up = price ? (t.mean / price - 1) * 100 : null, dn = up != null && up < 0, word = consensusWord(c);
+  /* Karte 1 (Neon): mittleres Kursziel sehr groß, Potenzial als Überschrift, Spanne Tief–Hoch mit Kurs und Ziel, Kennzahlen. */
+  function hero(d, price, cur, nr) {
+    var t = d.target, c = d.counts || { buy: 0, hold: 0, sell: 0 }, up = price ? (t.mean / price - 1) * 100 : null, word = consensusWord(c);
     var lo = Math.min(t.low, price || t.low), hi = Math.max(t.high, price || t.high), span = hi - lo || 1, at = function (v) { return Math.max(0, Math.min(100, (v - lo) / span * 100)); };
-    var fs = wide ? 64 : 48, rng = "";
+    var rng = "", big = Math.round(t.mean).toLocaleString("de-DE");
     if (price) {
       var a = at(price), b = at(t.mean), near = Math.abs(a - b) < 24;
       rng = '<div class="vua-rng" role="img" aria-label="' + esc("Kurs " + money2(price, cur) + ", mittleres Kursziel " + money(t.mean, cur) + ", Spanne " + money(t.low, cur) + " bis " + money(t.high, cur)) + '">' +
-        '<div class="t"></div><div class="f' + (dn ? " dn" : "") + '" style="left:' + Math.min(a, b).toFixed(1) + "%;width:" + Math.abs(b - a).toFixed(1) + '%"></div>' +
+        '<div class="t"></div><div class="f" style="left:' + Math.min(a, b).toFixed(1) + "%;width:" + Math.abs(b - a).toFixed(1) + '%"></div>' +
         '<div class="m" style="left:' + b.toFixed(1) + '%"></div><div class="p" style="left:' + a.toFixed(1) + '%"></div>' +
         '<span class="lb top" style="left:' + Math.max(10, Math.min(90, b)).toFixed(1) + '%">Ziel ' + esc(money(t.mean, cur)) + "</span>" +
         '<span class="lb ' + (near ? "bot" : "top") + '" style="left:' + Math.max(10, Math.min(90, a)).toFixed(1) + '%">Kurs ' + esc(money(price, cur)) + "</span>" +
         (near && a < 30 ? "" : '<span class="e" style="left:0">Tief ' + esc(money(t.low, cur)) + "</span>") + (near && a > 70 ? "" : '<span class="e" style="right:0">Hoch ' + esc(money(t.high, cur)) + "</span>") + "</div>";
     }
-    return '<div class="vua-card vua-hero' + (dn ? " dn" : "") + (wide ? " vua-full" : "") + '"><div class="k-eb" style="position:relative">Kursziel der Banken · Angabe Dritter</div>' +
-      '<div class="vua-big k-mt8"><div><div class="k-num" style="font-size:' + fs + 'px">' + countH(t.mean, "m:" + cur, money(t.mean, cur)) + '</div><div class="vua-cap">mittleres Kursziel</div></div>' +
-      (up != null ? '<div><div class="k-num vua-pot' + (dn ? " dn" : "") + '" style="font-size:' + fs + 'px">' + countH(up, "p", pct1(up)) + '</div><div class="vua-cap">Potenzial zum Kurs</div></div>' : "") + "</div>" +
-      rng +
+    return '<section class="vua-ka li vua-full" aria-label="Kursziel"><div class="vua-ke"><span>Kursziel der Banken · Angabe Dritter</span>' + nr + "</div>" +
+      '<span class="vua-za' + (big.length > 6 ? " s3" : big.length > 5 ? " s2" : "") + '">' + countH(t.mean, "i", big) + "<small>" + sym(cur) + '</small></span><div class="k-xs k-b8">mittleres Kursziel</div>' +
+      (up != null ? '<h3 class="k-mt12">' + countH(up, "p", pct1(up)) + " Potenzial zum Kurs</h3>" : "") + rng +
       '<div class="vua-chips">' + (price ? '<span class="vua-chip">Kurs <b>' + esc(money2(price, cur)) + "</b></span>" : "") +
       '<span class="vua-chip">Spanne <b>' + esc(money(t.low, cur)) + " – " + esc(money(t.high, cur)) + "</b></span>" +
-      '<span class="vua-chip"><b>' + t.count + "</b> Banken</span>" + (word ? '<span class="vua-chip c ' + word + '">Konsens ' + W[word] + "</span>" : "") + "</div></div>";
+      '<span class="vua-chip"><b>' + t.count + "</b> Banken</span>" + (word ? '<span class="vua-chip c">Konsens ' + W[word] + "</span>" : "") + "</div>" + "%FU%</section>";
   }
-  /* Ring: drei Abschnitte mit Lücke, Kaufen leuchtet, zeichnet sich beim Öffnen. */
-  function donut(c, size, stroke) {
+  /* Karte Stimmung: Anteil Kaufen groß, Balkenzeilen Kaufen/Halten/Verkaufen (wie die Vorher/Nachher-Balken des Berichts). */
+  function mood(c, nr) {
     var n = c.buy + c.hold + c.sell; if (!n) return "";
-    var r = (size - stroke) / 2, cx = size / 2, L = 2 * Math.PI * r, off = 0, segs = "", gap = n > 1 ? 4 : 0;
-    ["buy", "hold", "sell"].forEach(function (k) {
-      if (!c[k]) return; var len = c[k] / n * L;
-      segs += '<circle cx="' + cx + '" cy="' + cx + '" r="' + r + '" fill="none" stroke="' + COL[k] + '" stroke-width="' + stroke + '" stroke-linecap="round" stroke-dasharray="' + Math.max(0.5, len - gap - stroke * 0.6).toFixed(1) + " " + L.toFixed(1) + '" stroke-dashoffset="' + (-(off + stroke * 0.3)).toFixed(1) + '" transform="rotate(-90 ' + cx + " " + cx + ')"' + (k === "buy" ? ' class="vua-glow"' : "") + "><title>" + W[k] + ": " + c[k] + " von " + n + " Banken</title></circle>";
-      off += len;
-    });
-    var id = "vua-m" + (++uid), p = Math.round(c.buy / n * 100);
-    return '<svg class="vua-svg" width="' + size + '" height="' + size + '" viewBox="0 0 ' + size + " " + size + '" role="img" aria-label="Einstufungen: ' + c.buy + " Kaufen, " + c.hold + " Halten, " + c.sell + ' Verkaufen" style="flex:none">' +
-      '<mask id="' + id + '"><circle class="vua-draw" pathLength="1" cx="' + cx + '" cy="' + cx + '" r="' + r + '" fill="none" stroke="#fff" stroke-width="' + (stroke + 12) + '" transform="rotate(-90 ' + cx + " " + cx + ')"/></mask>' +
-      '<circle cx="' + cx + '" cy="' + cx + '" r="' + r + '" fill="none" stroke="var(--a-track)" stroke-width="' + stroke + '"/><g mask="url(#' + id + ')">' + segs + "</g>" +
-      '<text x="50%" y="50%" text-anchor="middle" class="h" style="font-size:' + Math.round(size / 4.2) + 'px">' + count(p, "i", p) + '<tspan style="font-size:.5em"> %</tspan></text><text x="50%" y="65%" text-anchor="middle">Kaufen</text></svg>';
+    var p = Math.round(c.buy / n * 100), max = Math.max(c.buy, c.hold, c.sell) || 1;
+    return '<section class="vua-ka gr" aria-label="Stimmung"><div class="vua-ke"><span>Stimmung · ' + n + " Banken</span>" + nr + "</div>" +
+      '<span class="vua-za">' + countH(p, "i", String(p)) + '<small>%</small></span><h3>' + c.buy + " von " + n + (c.buy === 1 ? " Bank sagt" : " Banken sagen") + " Kaufen</h3>" +
+      '<div class="vua-bal" role="img" aria-label="Einstufungen: ' + c.buy + " Kaufen, " + c.hold + " Halten, " + c.sell + ' Verkaufen">' + ["buy", "hold", "sell"].map(function (k) {
+        return '<div class="' + k + '"><span>' + W[k] + '</span><b class="k-num">' + c[k] + '</b><i aria-hidden="true"><u style="width:' + Math.max(2, c[k] / max * 100).toFixed(1) + '%"></u></i><em>' + Math.round(c[k] / n * 100) + " %</em></div>";
+      }).join("") + "</div>%FU%</section>";
   }
-  function legend(c) {
-    var n = c.buy + c.hold + c.sell || 1;
-    return '<div class="vua-lg">' + ["buy", "hold", "sell"].map(function (k) { return '<div class="k-sm"><i style="background:' + COL[k] + '"></i><span class="k-b7">' + W[k] + '</span><b class="k-num" style="font-size:20px">' + c[k] + '</b><span class="k-mut k-b7" style="text-align:right">' + Math.round(c[k] / n * 100) + " %</span></div>"; }).join("") + "</div>";
-  }
-  /* Anteil Kaufen je Monatsende als Fläche mit Verlauf (0–100 %). */
-  function trend(d, w, h) {
+  /* Karte „Anteil Kaufen“ (Neon): jüngster Anteil groß, Satz zum Vergleich, Monatsbalken. */
+  function trend(d, nr) {
     var M = (d.consensus || []).filter(function (m) { return m.buy + m.hold + m.sell > 0; });
-    if (M.length < 2) return null;
-    var v = M.map(function (m) { return m.buy / (m.buy + m.hold + m.sell) * 100; }), T = 18, B = 18, L = 4, R = 4;
-    var X = function (i) { return L + i / (M.length - 1) * (w - L - R); }, Y = function (p) { return T + (1 - p / 100) * (h - T - B); };
-    var line = v.map(function (p, i) { return (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(p).toFixed(1); }).join(" "), id = "vua-g" + (++uid);
-    var body = '<defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--a-buy)" stop-opacity=".45"/><stop offset="1" stop-color="var(--a-buy)" stop-opacity="0"/></linearGradient></defs>' +
-      [0, 50, 100].map(function (g) { return '<line x1="' + L + '" x2="' + (w - R) + '" y1="' + Y(g).toFixed(1) + '" y2="' + Y(g).toFixed(1) + '" stroke="var(--k-hair)"' + (g === 50 ? ' stroke-dasharray="3 4"' : "") + "/>"; }).join("") +
-      '<path class="vua-fade" d="' + line + " L" + X(M.length - 1).toFixed(1) + " " + Y(0).toFixed(1) + " L" + X(0).toFixed(1) + " " + Y(0).toFixed(1) + 'Z" fill="url(#' + id + ')"/>' +
-      '<path class="vua-draw vua-glow" pathLength="1" d="' + line + '" fill="none" stroke="var(--a-buy)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>' +
-      '<circle cx="' + X(0).toFixed(1) + '" cy="' + Y(v[0]).toFixed(1) + '" r="3.5" fill="var(--k-card)" stroke="var(--a-buy)" stroke-width="2"/><circle cx="' + X(M.length - 1).toFixed(1) + '" cy="' + Y(v[v.length - 1]).toFixed(1) + '" r="5" fill="var(--a-buy)" stroke="var(--k-card)" stroke-width="2"/>' +
-      '<text x="' + X(0).toFixed(1) + '" y="' + (Y(v[0]) - 9).toFixed(1) + '" class="i">' + Math.round(v[0]) + ' %</text><text x="' + X(M.length - 1).toFixed(1) + '" y="' + (Y(v[v.length - 1]) - 10).toFixed(1) + '" text-anchor="end" class="i">' + Math.round(v[v.length - 1]) + " %</text>" +
-      '<text x="' + X(0).toFixed(1) + '" y="' + (h - 3) + '">' + MON[+M[0].month.slice(5, 7) - 1] + " " + M[0].month.slice(2, 4) + '</text><text x="' + X(M.length - 1).toFixed(1) + '" y="' + (h - 3) + '" text-anchor="end">' + MON[+M[M.length - 1].month.slice(5, 7) - 1] + " " + M[M.length - 1].month.slice(2, 4) + "</text>" +
-      M.map(function (m, i) { var n = m.buy + m.hold + m.sell; return '<rect x="' + (X(i) - 8).toFixed(1) + '" y="' + T + '" width="16" height="' + (h - T - B) + '" fill="transparent"><title>' + esc(MON[+m.month.slice(5, 7) - 1] + " " + m.month.slice(0, 4) + ": Kaufen " + m.buy + ", Halten " + m.hold + ", Verkaufen " + m.sell + " von " + n + " Banken") + "</title></rect>"; }).join("");
-    var a = Math.round(v[0]), z = Math.round(v[v.length - 1]), dl = z - a;
-    return { from: a, to: z, delta: dl, word: dl >= 5 ? "optimistischer" : dl <= -5 ? "skeptischer" : "etwa gleich gestimmt", html: svg(w, h, "Anteil Kaufen je Monat von " + a + " auf " + z + " Prozent", body) };
+    if (M.length < 2) return "";
+    var v = M.map(function (m) { return m.buy / (m.buy + m.hold + m.sell) * 100; }), a = Math.round(v[0]), z = Math.round(v[v.length - 1]), dl = z - a;
+    var word = dl >= 5 ? "optimistischer" : dl <= -5 ? "skeptischer" : "etwa gleich gestimmt", lab = function (m) { return MON[+m.month.slice(5, 7) - 1] + " " + m.month.slice(2, 4); };
+    return '<section class="vua-ka li" aria-label="Anteil Kaufen"><div class="vua-ke"><span>Anteil Kaufen · 12 Monate</span>' + nr + "</div>" +
+      '<span class="vua-za">' + z + "<small>%</small></span><h3>" + a + " % → " + z + " %: die Banken sind " + word + " als vor zwölf Monaten.</h3>" +
+      '<div class="vua-mb" role="img" aria-label="' + esc("Anteil Kaufen je Monat von " + a + " auf " + z + " Prozent") + '">' + M.map(function (m, i) {
+        var n = m.buy + m.hold + m.sell;
+        return '<i style="height:' + Math.max(4, v[i]).toFixed(1) + '%" title="' + esc(MON[+m.month.slice(5, 7) - 1] + " " + m.month.slice(0, 4) + ": Kaufen " + m.buy + ", Halten " + m.hold + ", Verkaufen " + m.sell + " von " + n + " Banken") + '"></i>';
+      }).join("") + '</div><div class="vua-mbx"><span>' + lab(M[0]) + "</span><span>" + lab(M[M.length - 1]) + "</span></div>%FU%</section>";
   }
   /* Kurs und Kursziele: Band mit Verlauf, mittleres Ziel leuchtet, Kurs in k-hi, zeichnet sich beim Öffnen. */
   function chart(d, daily, w, h, cur, wide) {
@@ -140,14 +139,14 @@
     var tEnd = Math.max(t1, px.length ? ms(px[px.length - 1][0]) : 0);
     var L = 34, R = wide ? 100 : 8, T = 12, B = 22, id = "vua-b" + (++uid);
     var X = function (s) { return L + (ms(s) - t0) / (tEnd - t0) * (w - L - R); }, Y = function (v) { return T + (1 - (v - y0) / (y1 - y0)) * (h - T - B); };
-    var g = '<defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--a-band)" stop-opacity=".34"/><stop offset="1" stop-color="var(--a-band)" stop-opacity=".08"/></linearGradient></defs>';
+    var g = "";
     for (var i = 0; i <= 3; i++) { var v = y0 + (y1 - y0) * i / 3; g += '<line x1="' + L + '" x2="' + (w - R) + '" y1="' + Y(v).toFixed(1) + '" y2="' + Y(v).toFixed(1) + '" stroke="var(--k-hair)"/><text x="' + (L - 6) + '" y="' + (Y(v) + 4).toFixed(1) + '" text-anchor="end">' + Math.round(v) + "</text>"; }
     (d.consensus || []).forEach(function (m, k) { if (k % (wide ? 2 : 3) !== 1) return; var s = m.month + "-01"; if (ms(s) > t0) g += '<text x="' + X(s).toFixed(1) + '" y="' + (h - 5) + '" text-anchor="middle">' + MON[+m.month.slice(5, 7) - 1] + "</text>"; });
     var edge = function (key) { return weeks.map(function (x, k) { return (k ? "L" : "M") + X(x.date).toFixed(1) + " " + Y(x[key]).toFixed(1); }).join(" "); };
-    var band = weeks.length > 1 ? '<path class="vua-fade" d="' + edge("high") + " L" + weeks.slice().reverse().map(function (x) { return X(x.date).toFixed(1) + " " + Y(x.low).toFixed(1); }).join(" L") + 'Z" fill="url(#' + id + ')"/>' +
-      '<path class="vua-fade" d="' + edge("high") + '" fill="none" stroke="var(--a-band)" stroke-opacity=".5" stroke-width="1"/><path class="vua-fade" d="' + edge("low") + '" fill="none" stroke="var(--a-band)" stroke-opacity=".5" stroke-width="1"/>' : "";
+    var band = weeks.length > 1 ? '<path class="vua-fade" d="' + edge("high") + " L" + weeks.slice().reverse().map(function (x) { return X(x.date).toFixed(1) + " " + Y(x.low).toFixed(1); }).join(" L") + 'Z" fill="var(--c-band)"/>' +
+      '<path class="vua-fade" d="' + edge("high") + '" fill="none" stroke="var(--c-band)" stroke-width="1"/><path class="vua-fade" d="' + edge("low") + '" fill="none" stroke="var(--c-band)" stroke-width="1"/>' : "";
     var path = function (arr, gx, gy) { return arr.map(function (x, k) { return (k ? "L" : "M") + X(gx(x)).toFixed(1) + " " + Y(gy(x)).toFixed(1); }).join(" "); };
-    var dots = pts.filter(function (p) { return p.pt >= y0 && p.pt <= y1; }).map(function (p) { return '<circle class="vua-fade" cx="' + X(p.date).toFixed(1) + '" cy="' + Y(p.pt).toFixed(1) + '" r="2.4" fill="var(--a-dot)"><title>' + esc(de(p.date) + " · Kursziel " + money(p.pt, cur)) + "</title></circle>"; }).join("");
+    var dots = pts.filter(function (p) { return p.pt >= y0 && p.pt <= y1; }).map(function (p) { return '<circle class="vua-fade" cx="' + X(p.date).toFixed(1) + '" cy="' + Y(p.pt).toFixed(1) + '" r="2.4" fill="var(--c-dot)"><title>' + esc(de(p.date) + " · Kursziel " + money(p.pt, cur)) + "</title></circle>"; }).join("");
     var lw = weeks[weeks.length - 1], lp = px[px.length - 1];
     var hov = weeks.map(function (x) { return '<rect x="' + (X(x.date) - 4).toFixed(1) + '" y="' + T + '" width="8" height="' + (h - T - B) + '" fill="transparent"><title>' + esc("Woche ab " + de(x.date) + ": Mittel " + money(x.mean, cur) + ", Spanne " + money(x.low, cur) + " bis " + money(x.high, cur)) + "</title></rect>"; }).join("");
     function labels() {
@@ -160,13 +159,13 @@
       return Ls.map(function (l) { return '<text x="' + (w - R + 10) + '" y="' + (l[0] + 4).toFixed(1) + '" class="' + l[2] + '">' + esc(l[1]) + "</text>"; }).join("");
     }
     var body = g + band + dots +
-      (weeks.length > 1 ? '<path class="vua-draw vua-glow" pathLength="1" d="' + path(weeks, function (x) { return x.date; }, function (x) { return x.mean; }) + '" fill="none" stroke="var(--a-buy)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>' : "") +
-      (px.length > 1 ? '<path class="vua-draw" pathLength="1" d="' + path(px, function (p) { return p[0]; }, function (p) { return p[1]; }) + '" fill="none" stroke="var(--k-hi)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><circle class="vua-fade" cx="' + X(lp[0]).toFixed(1) + '" cy="' + Y(lp[1]).toFixed(1) + '" r="5" fill="var(--k-hi)" stroke="var(--k-card)" stroke-width="2.5"/>' : "") +
+      (weeks.length > 1 ? '<path class="vua-draw" pathLength="1" d="' + path(weeks, function (x) { return x.date; }, function (x) { return x.mean; }) + '" fill="none" stroke="var(--c-acc)" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>' : "") +
+      (px.length > 1 ? '<path class="vua-draw" pathLength="1" d="' + path(px, function (p) { return p[0]; }, function (p) { return p[1]; }) + '" fill="none" stroke="var(--c-px)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle class="vua-fade" cx="' + X(lp[0]).toFixed(1) + '" cy="' + Y(lp[1]).toFixed(1) + '" r="5" fill="var(--c-px)" stroke="var(--c-bg)" stroke-width="2.5"/>' : "") +
       labels() + hov;
     return svg(w, h, "Kurs, mittleres Kursziel und Kurszielspanne über 12 Monate", body) +
-      '<div class="vua-key k-xs k-mut k-b7 k-mt8">' + (px.length > 1 ? '<span><svg width="16" height="6" aria-hidden="true"><line x1="0" x2="16" y1="3" y2="3" stroke="var(--k-hi)" stroke-width="2"/></svg> Aktienkurs</span>' : "") +
-      '<span><svg width="16" height="6" aria-hidden="true"><line x1="0" x2="16" y1="3" y2="3" stroke="var(--a-buy)" stroke-width="3"/></svg> mittleres Kursziel</span>' +
-      '<span><span class="vua-sw" style="background:var(--a-band);opacity:.45"></span>Spanne tiefstes bis höchstes Ziel</span><span><svg width="6" height="6" aria-hidden="true"><circle cx="3" cy="3" r="2.4" fill="var(--a-dot)"/></svg> einzelnes Kursziel</span></div>';
+      '<div class="vua-key k-xs k-mut k-b7 k-mt8">' + (px.length > 1 ? '<span><svg width="16" height="6" aria-hidden="true"><line x1="0" x2="16" y1="3" y2="3" stroke="var(--c-px)" stroke-width="2"/></svg> Aktienkurs</span>' : "") +
+      '<span><svg width="16" height="6" aria-hidden="true"><line x1="0" x2="16" y1="3" y2="3" stroke="var(--c-acc)" stroke-width="3.5"/></svg> mittleres Kursziel</span>' +
+      '<span><span class="vua-sw" style="background:var(--c-band)"></span>Spanne tiefstes bis höchstes Ziel</span><span><svg width="6" height="6" aria-hidden="true"><circle cx="3" cy="3" r="2.4" fill="var(--c-dot)"/></svg> einzelnes Kursziel</span></div>';
   }
   function list(d, k, cur) {
     return (d.changes || []).slice(0, k).map(function (ch) {
@@ -189,24 +188,40 @@
     };
     w.requestAnimationFrame(step);
   }
-  /** HTML der Darstellung (innerhalb von .vsk). opts: {price, daily:[[Datum,Kurs]…], wide, doc}. */
+  /** Wischen wie im Geschäftsbericht: Fortschritt, Pfeile, Pfeiltasten; ohne Bewegung bei prefers-reduced-motion. */
+  function wire(el) {
+    var de = el && el.querySelector ? el.querySelector(".vua-de") : null;
+    if (!de || de.getAttribute("data-on")) return;
+    de.setAttribute("data-on", "1");
+    var w = root, marks = el.querySelectorAll(".vua-pg i"), arrows = el.querySelectorAll(".vua-nv button"), calm = w.matchMedia && w.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function at() { var m = de.scrollLeft + de.clientWidth / 2, a = 0; Array.prototype.forEach.call(de.children, function (c, i) { if (c.offsetLeft - de.offsetLeft <= m) a = i; }); return a; }
+    function paint() { var a = at(); Array.prototype.forEach.call(marks, function (x, i) { x.className = i <= a ? "an" : ""; }); if (arrows.length) { arrows[0].disabled = a === 0; arrows[1].disabled = a === de.children.length - 1; } }
+    function go(i) { var c = de.children[Math.max(0, Math.min(de.children.length - 1, i))]; if (c) de.scrollTo({ left: c.offsetLeft - de.offsetLeft - (de.clientWidth - c.clientWidth) / 2, behavior: calm ? "auto" : "smooth" }); }
+    de.addEventListener("scroll", paint, { passive: true });
+    el.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("[data-vua-go]"); if (b) go(at() + Number(b.getAttribute("data-vua-go"))); });
+    de.addEventListener("keydown", function (e) { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); go(at() + (e.key === "ArrowRight" ? 1 : -1)); } });
+    paint();
+  }
+  /** HTML der Darstellung (innerhalb von .vsk). opts: {price, daily:[[Datum,Kurs]…], wide, doc}.
+      Schmal: Karten zum Wischen wie „Aus dem Geschäftsbericht“; breit (Seite /analysten/): dieselben Karten im Raster. */
   function render(d, opts) {
     opts = opts || {}; var doc = opts.doc || root.document; style(doc);
-    var cur = d.currency || "USD", wide = !!opts.wide, c = d.counts || { buy: 0, hold: 0, sell: 0 }, n = c.buy + c.hold + c.sell, t = d.target, price = opts.price, parts = [], my = "vua-" + (++uid);
-    var card = function (title, inner, cls) { return '<div class="vua-card ' + (cls || "") + '"><div class="k-eb">' + title + "</div>" + inner + "</div>"; };
-    if (t) parts.push(hero(d, price, cur, wide));
-    var ch = chart(d, opts.daily, wide ? 1060 : 340, wide ? 300 : 220, cur, wide);
-    if (ch) parts.push(card("Kurs und Kursziele · 12 Monate", '<div class="k-mt12">' + ch + "</div>", "vua-full"));
-    if (n) {
-      var tr = trend(d, wide ? 900 : 320, wide ? 160 : 120);
-      parts.push(card("Stimmung · " + n + " Banken", '<div class="vua-mood k-mt12">' + donut(c, wide ? 150 : 124, wide ? 16 : 14) + legend(c) + "</div>" +
-        (tr ? '<div class="k-eb k-mt16">Anteil Kaufen · 12 Monate</div><p class="k-sm k-sec k-b7 k-mt4">' + tr.from + " % → " + tr.to + " %: die Banken sind " + (tr.delta >= 5 ? '<b class="vua-up">' : tr.delta <= -5 ? '<b class="vua-dn">' : "<b>") + tr.word + "</b> als vor zwölf Monaten.</p>" + '<div class="k-mt8">' + tr.html + "</div>" : "")));
-    }
-    if ((d.changes || []).length) parts.push(card("Letzte Meldungen", '<div class="k-mt4">' + list(d, wide ? 7 : 5, cur) + "</div>"));
+    var cur = d.currency || "USD", wide = !!opts.wide, c = d.counts || { buy: 0, hold: 0, sell: 0 }, t = d.target, price = opts.price, cards = [], my = "vua-" + (++uid);
+    if (t) cards.push(hero(d, price, cur, "%NR%"));
+    var ch = chart(d, opts.daily, wide ? 1060 : 340, wide ? 300 : 230, cur, wide);
+    if (ch) cards.push('<section class="vua-ka du vua-full" aria-label="Kurs und Kursziele"><div class="vua-ke"><span>Kurs und Kursziele · 12 Monate</span>%NR%</div><h3>Ziele der Banken und Kurs im Vergleich</h3><div class="k-mt12">' + ch + "</div>%FU%</section>");
+    cards.push(mood(c, "%NR%"));
+    cards.push(trend(d, "%NR%"));
+    if ((d.changes || []).length) cards.push('<section class="vua-ka du vua-full" aria-label="Letzte Meldungen"><div class="vua-ke"><span>Letzte Meldungen</span>%NR%</div><div class="k-mt4">' + list(d, wide ? 7 : 5, cur) + "</div>%FU%</section>");
+    cards = cards.filter(Boolean);
+    var n = cards.length;
+    cards = cards.map(function (h, i) { return h.replace("%NR%", "<span>" + (i + 1) + "/" + n + "</span>").replace("%FU%", !wide && i === 0 && n > 1 ? '<div class="vua-fu" aria-hidden="true">Wischen<b>›</b></div>' : ""); });
     var note = '<p class="k-xs k-mut k-mt12">Angabe Dritter: Einstufungen und Kursziele von Analystenhäusern, Quelle Benzinga, letzte Meldung ' + de(d.asOf) +
       ". Spanne, Mittel und Verteilung aus der jüngsten Meldung je Bank der letzten 12 Monate" + (t ? " (" + t.count + " Banken)" : "") + ". Keine Empfehlung, keine Anlageberatung.</p>";
-    if (doc && doc.getElementById && root.setTimeout) root.setTimeout(function () { animate(doc.getElementById(my)); }, 0);
-    return '<div class="vua' + (wide ? " wide" : "") + '" id="' + my + '">' + parts.join("") + "</div>" + note;
+    if (doc && doc.getElementById && root.setTimeout) root.setTimeout(function () { var el = doc.getElementById(my); wire(el); animate(el); }, 0);
+    if (wide) return '<div class="vua wide" id="' + my + '">' + cards.join("") + "</div>" + note;
+    return '<div class="vua" id="' + my + '"><div class="vua-pg" aria-hidden="true">' + "<i></i>".repeat(n) + '</div><div class="vua-de" tabindex="0" role="group" aria-label="Karten zum Wischen">' + cards.join("") + "</div>" +
+      (n > 1 ? '<div class="vua-nv"><button type="button" data-vua-go="-1" aria-label="Vorherige Karte">‹</button><button type="button" data-vua-go="1" aria-label="Nächste Karte">›</button></div>' : "") + "</div>" + note;
   }
   root.VUAnalystenView = { render: render, animate: animate, consensusWord: consensusWord, CSS: CSS };
 })(typeof window !== "undefined" ? window : globalThis);
