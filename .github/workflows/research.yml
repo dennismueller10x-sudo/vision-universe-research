@@ -68,7 +68,7 @@ on:
         options: [portfolios, holdout-quant, ema-cluster-dev, ema-cluster-archive, ema-cluster-complete, backtest2-smoke, backtest2, backtest2-survivors, merkmale-smoke, merkmale, merkmale-berichte, merkmale-domino, merkmale-tafel, merkmale-wf-smoke, merkmale-wf, quant-varianten, quant-monitor, merkmale-trader-smoke, merkmale-trader, merkmale-familie-smoke, merkmale-familie, merkmale-ereignis-smoke, merkmale-ereignis, merkmale-traderwf-smoke, merkmale-traderwf, merkmale-rueckkauf-smoke, merkmale-rueckkauf, merkmale-laufen-smoke, merkmale-laufen, merkmale-laufenwf-smoke, merkmale-laufenwf, merkmale-nachlauf-smoke, merkmale-nachlauf, merkmale-ziel20-smoke, merkmale-ziel20, merkmale-grosssuche-smoke, merkmale-grosssuche, merkmale-konzentriert-smoke, merkmale-konzentriert, merkmale-monatslauf-smoke, merkmale-monatslauf, merkmale-quantstufen-smoke, merkmale-quantstufen, merkmale-mom2-smoke, merkmale-mom2-final, merkmale-ki-smoke, merkmale-ki, merkmale-bausteine, merkmale-universen, merkmale-treffer, merkmale-elliott, elliott-depot, elliott-lernrunde, elliott-ki, elliott-ki2, elliott-ki3]
       ema_archive_metadata: {description: 'EMA-Archiv/Vervollstaendigung: Pruefsummen und verschluesselte Dateischluessel, keine Klartextschluessel', required: false, default: '', type: string}
       reviewer_public_key_b64: {description: 'portfolio: Nur holdout-quant: oeffentlicher RSA-Schluessel (PEM, base64 in einer Zeile) der Steuerung', required: false, default: '', type: string}
-      phase: {description: 'labor: dev, test, holdout, qi-smoke oder qi (Studie Qualitaet + Insider); berichte: leer = Pilot, breit, rest, welt, welt-nach, neu, anlagen, ablage, historie, kunden, suche, these, these-folge, these-pool, these-profil oder these-voraus', required: false, default: dev}
+      phase: {description: 'labor: dev, test, holdout, qi-smoke oder qi (Studie Qualitaet + Insider); berichte: leer = Pilot, breit, rest, welt, welt-nach:KUERZEL,KUERZEL, neu, anlagen, ablage, historie, kunden, suche, these, these-folge, these-pool, these-profil oder these-voraus', required: false, default: dev}
       max_weeks: {description: 'elliott-register: Hoechstens so viele fehlende Wochen nachholen (1-4)', default: '2'}
       job: {description: 'vorsorge-etf: probe | euprobe | nport | fundamentals', default: probe}
       limit: {description: 'etf-universum: Hoechstzahl neu abgefragter Ticker (0 = alle)', default: '0'}
@@ -2787,15 +2787,16 @@ jobs:
           node scripts/research/berichte/anlagen.mjs --ziel="$Z" --form=40-F --abstand=670
           pids=(); for i in 0 1 2 3; do node --max-old-space-size=3072 scripts/research/berichte/breit.mjs --ziel="$Z" --teil="$i/4" & pids+=($!); done
           for p in "${pids[@]}"; do wait "$p"; done
-      # phase=welt-nach: Firmen, deren Hauptdokument nur auf Anlagen verweist (Text im Artefakt).
+      # phase=welt-nach:SYY,CM (Kuerzel mit Komma): einzelne Firmen nachholen, auch solche, deren Hauptdokument nur auf Anlagen verweist (Text im Artefakt).
       - name: Anlagen auslaendischer Firmen nachholen
-        if: inputs.phase == 'welt-nach'
+        if: startsWith(inputs.phase, 'welt-nach:')
         env:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          PHASE: ${{ inputs.phase }}
         run: |
           set -euo pipefail
           Z="$RUNNER_TEMP/berichte"
-          node scripts/research/berichte/auswahl-breit.mjs --out="$Z/auswahl.json" --n=9999 --alle=1 --nur=CM
+          node scripts/research/berichte/auswahl-breit.mjs --out="$Z/auswahl.json" --n=9999 --alle=1 --nur="${PHASE#welt-nach:}"
           node scripts/research/berichte/holen.mjs --ziel="$Z" --klartext
           node scripts/research/berichte/anlagen.mjs --ziel="$Z" --form=40-F
           node scripts/research/berichte/breit.mjs --ziel="$Z"
