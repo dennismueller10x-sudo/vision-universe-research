@@ -88,10 +88,10 @@ Wie alt darf ein Kurs sein (Entscheidung 25.12.2026, Owner „die ETF-Kurse müs
 
 | Gruppe | Quelle | Takt | Alter nach dem Abendlauf |
 |---|---|---|---|
-| rund 2.820 sichtbare ETFs mit NAV-Reihe | Anbieter; Sammelabruf bei Amundi, BNP, HSBC, iShares (thesaurierend), sonst eine Anfrage je Fonds | jeden Werktag | 1 bis 2 Handelstage (der NAV erscheint erst am Folgetag) |
-| rund 150 ohne Reihe, aber mit täglichem Anteilswert (iShares unter einem Jahr, Global X, Janus Henderson, Goldman Sachs) | LS-Reihe, fortgesetzt mit den Anteilswerten (unten) | jeden Werktag | 1 bis 2 Handelstage |
-| Klasse A: sonst ohne NAV, ab 100 Mio. € oder auf der Startseite (rund 70) | LS Exchange | jeden Werktag | 0 Handelstage |
-| Klasse B: sonst ohne NAV, übrige sichtbare (rund 790) | LS Exchange | Umlauf in 2 Werktagen | höchstens 1, bei einem ausgefallenen Lauf 2 |
+| rund 2.960 sichtbare ETFs mit NAV-Reihe | Anbieter; Sammelabruf bei Amundi, BNP, HSBC, L&G, iShares (thesaurierend), sonst eine Anfrage je Fonds | jeden Werktag | 1 bis 2 Handelstage (der NAV erscheint erst am Folgetag) |
+| rund 210 ohne Reihe, aber mit täglichem Anteilswert (iShares unter einem Jahr, Global X, Janus Henderson, Goldman Sachs, Deka) | LS-Reihe, fortgesetzt mit den Anteilswerten (unten) | jeden Werktag | 1 bis 2 Handelstage |
+| Klasse A: sonst ohne NAV, ab 100 Mio. € oder auf der Startseite (rund 30) | LS Exchange | jeden Werktag | 0 Handelstage |
+| Klasse B: sonst ohne NAV, übrige sichtbare (rund 660) | LS Exchange | Umlauf in 2 Werktagen | höchstens 1, bei einem ausgefallenen Lauf 2 |
 | Klasse C: ohne NAV, in der App ausgeblendet oder ohne Handel | LS Exchange | 50 je Tag | rund 7 |
 
 „Alle jeden Tag“ geht mit der LS Exchange nicht: je Anfrage ein Papier, kein Sammelabruf, und am 25.12.2026 kam nach 849 Abrufen
@@ -109,15 +109,20 @@ HTTP 403. Deshalb höchstens 600 Anfragen je Tag (`LS_TAGESBUDGET`), nie mehrere
   andere am 23.06., Feiertag in Luxemburg), zählt der letzte davor. Beides verschiebt 1M und 6M um einige Punkte und ist kein Fehler.
 - Währung einer NAV-Reihe ist die der **Anteilsklasse**, nicht die des Fonds: iShares aus der Fondsliste, Ossiam aus dem Namen; nennt der Anbieter
   keine (HANetf), entscheidet der Vergleich mit dem LS-Kurs, sonst gilt die LS-Reihe. Bis 27.12.2026 waren 128 iShares-ETFs falsch umgerechnet.
-- Es bleiben rund 860 ETFs an der LS Exchange, 600 Abrufe je Tag reichen für zwei Drittel. Ohne NAV: UBS 190, Vanguard 101, WisdomTree 81,
-  L&G 59, First Trust 53, Fidelity 45 (Sperre oder HTTP 403, `docs/ETF_DATA_RIGHTS.md` Punkt 5), Deka 55 (Reihe nur nach Anlegertyp-Auswahl),
-  iShares 32 und Amundi 31 (nicht auf der deutschen Seite), der Rest kleine Häuser ohne Adapter.
-- Offen (Owner): Die Freigabe vom 23.12.2026 für die Abfrage „Deutschland/Privatanleger“ gilt nur für Positionslisten. Mit Anteilswerten von
-  UBS, L&G und First Trust (302) sowie Deka (55) blieben rund 500 ETFs an der LS Exchange, alle täglich. Ob diese Seiten tägliche Werte liefern, ist nicht geprüft.
+- **Anbieter mit Zielgruppen-Abfrage** (Owner-Freigabe 27.12.2026, „Deutschland, Privatanleger“, `docs/ETF_DATA_RIGHTS.md` Punkt 5):
+  L&G (59 ETFs, eine Liste mit allen Tageswerten) und First Trust (54, davon 24 bisher als „Franklin“ geführt, eine Anfrage je ETF) bieten
+  die ganze Preishistorie als CSV an: Anteilswert ohne Ausschüttungen, Währung in der Datei (`scripts/vorsorge/lib/issuers-zielgruppe.mjs`).
+  Bei Deka (55) sammelt der NAV-Lauf nur den Anteilspreis der Fondsseite (eine Anfrage je ETF); die Reihe liegt hinter einem Dialog mit
+  Zustimmung zu den Nutzungsbedingungen und wird nicht abgerufen. UBS (190) bleibt an der LS Exchange: Die Seite zeigt Anteilswerte nur
+  im Browser an, ein Probeabruf endete mit HTTP 403, seitdem keine weitere Anfrage.
+- Es bleiben rund 690 ETFs an der LS Exchange (Simulation auf dem Stand vom 27.12.2026): täglich dran sind rund 535, der Rest am Folgetag,
+  zusammen 96 % aller sichtbaren ETFs. Der Umlauf bleibt deshalb bei 2 Werktagen; „alle täglich“ passt erst, wenn auch UBS wegfällt (rund 500).
+  Die übrigen: UBS 190, Vanguard 101, WisdomTree 81, Fidelity 45 (HTTP 403), iShares 32 und Amundi 31 (nicht auf der deutschen Seite),
+  der Rest kleine Häuser ohne Adapter.
 
 Ausweg für tägliche Schlusskurse aller sichtbaren ETFs ohne NAV (nicht in Betrieb, Owner-Entscheidung): Marketstack-Xetra-Schlusskurse.
 Das Kontingent ist vorhanden (100.000 Credits je Monat, am 18.12.2026 noch 91.897 frei; Probe `docs/reports/vorsorge-etf-probe/`), Bedarf
-rund 860 ETFs × 21 Tage ≈ 18.000 Credits. Lücken: 69 % der Xetra-ETFs im Verzeichnis, 61 von 85 geprüften mit Historie. Die
+rund 690 ETFs × 21 Tage ≈ 14.500 Credits. Lücken: 69 % der Xetra-ETFs im Verzeichnis, 61 von 85 geprüften mit Historie. Die
 eingetragene Anzeige-Berechtigung (`core/rights/marketstack-display.json`) nennt Aktien, nicht ETFs, und müsste erweitert werden.
 
 Regeln (`scripts/vorsorge/lib/frische.mjs`):
@@ -131,4 +136,4 @@ Regeln (`scripts/vorsorge/lib/frische.mjs`):
 - Verliert ein Bau mehr als 10 % der ETFs mit Wertentwicklung (EZB- oder Anbieterausfall), wird er nicht geschrieben.
 
 Tests: `products/vorsorge/tests/ucits.test.mjs` (UC-1 bis UC-7), `products/vorsorge/tests/etf-frische.test.mjs` (FR-1 bis FR-9),
-`products/vorsorge/tests/etf-nav-punkte.test.mjs` (NP-1 bis NP-8).
+`products/vorsorge/tests/etf-nav-punkte.test.mjs` (NP-1 bis NP-8), `products/vorsorge/tests/etf-nav-zielgruppe.test.mjs` (ZN-1 bis ZN-7).

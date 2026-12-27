@@ -68,17 +68,17 @@
   color:var(--vu-acad-accent);
 }
 .vu-a-eyebrow::before{content:"";width:18px;height:2px;background:var(--vu-acad-accent);border-radius:2px}
-.vu-a-h1{font-size:clamp(34px,6.4vw,64px);line-height:1.02;font-weight:800;letter-spacing:-.025em;margin:14px 0 0;}
-.vu-a-h2{font-size:clamp(24px,3.6vw,36px);line-height:1.12;font-weight:800;letter-spacing:-.015em;margin:0 0 12px;}
-.vu-a-lede{font-size:clamp(16px,2vw,19px);color:var(--vu-acad-text-muted);line-height:1.55;max-width:62ch;}
-.vu-a-body{font-size:15.5px;line-height:1.65;color:var(--vu-acad-text-muted);max-width:58ch;}
+.vu-a-h1{font-size:clamp(25px,4.15vw,41.5px);line-height:1.02;font-weight:800;letter-spacing:-.025em;margin:11px 0 0;}
+.vu-a-h2{font-size:clamp(20px,2.6vw,26px);line-height:1.12;font-weight:800;letter-spacing:-.015em;margin:0 0 9px;}
+.vu-a-lede{font-size:clamp(15px,1.79vw,17px);color:var(--vu-acad-text-muted);line-height:1.55;max-width:62ch;}
+.vu-a-body{font-size:14.5px;line-height:1.65;color:var(--vu-acad-text-muted);max-width:58ch;}
 .vu-a-body strong{color:var(--vu-acad-text);font-weight:700;}
 
 /* =========================
    HERO
 ========================= */
-.vu-a-hero{padding:56px 0 40px;position:relative;}
-.vu-a-hero-tagline{margin-top:20px;font-size:13px;font-weight:700;color:var(--vu-acad-text-faint);letter-spacing:.03em}
+.vu-a-hero{padding:42px 0 30px;position:relative;}
+.vu-a-hero-tagline{margin-top:15px;font-size:13px;font-weight:700;color:var(--vu-acad-text-faint);letter-spacing:.03em}
 .vu-a-hero-tagline b{color:var(--vu-acad-text);font-weight:800}
 
 /* =========================
@@ -87,15 +87,15 @@
 .vu-a-story{
   display:grid;
   grid-template-columns:minmax(0,1fr) minmax(0,1fr);
-  gap:48px;
+  gap:36px 48px;
   align-items:start;
-  padding:24px 0 8px;
+  padding:18px 0 8px;
 }
 .vu-a-story-col{min-width:0;}
 .vu-a-viz-col{position:sticky;top:calc(var(--vu-navigation-height,88px) + 24px);}
 
 .vu-a-act{
-  padding:36px 0;
+  padding:27px 0;
   border-top:1px solid var(--vu-acad-line);
   opacity:.4;
   transform:translateY(6px);
@@ -107,7 +107,7 @@
   display:inline-flex;align-items:center;gap:8px;
   font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--vu-acad-accent);margin-bottom:10px;
 }
-.vu-a-act-title{font-size:clamp(19px,2.6vw,25px);font-weight:800;margin:0 0 10px;letter-spacing:-.01em}
+.vu-a-act-title{font-size:clamp(17px,2.13vw,20.5px);font-weight:800;margin:0 0 10px;letter-spacing:-.01em}
 
 @media (max-width:900px){
   .vu-a-story{grid-template-columns:1fr;gap:0;}
@@ -116,7 +116,7 @@
     order:-1;
     margin-bottom:8px;
   }
-  .vu-a-act{opacity:1;transform:none;padding:26px 0;}
+  .vu-a-act{opacity:1;transform:none;padding:20px 0;}
 }
 
 /* =========================
@@ -127,24 +127,24 @@
   border:1px solid var(--vu-acad-line);
   border-radius:var(--vu-acad-radius);
   box-shadow:var(--vu-acad-shadow);
-  padding:20px 20px 22px;
+  padding:15px 20px 17px;
 }
-.vu-a-viz-panel-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.vu-a-viz-panel-head{display:flex;align-items:baseline;justify-content:space-between;gap:9px 12px;margin-bottom:11px;flex-wrap:wrap}
 .vu-a-viz-panel-title{font-size:13px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:var(--vu-acad-text-muted)}
 
 /* =========================
    LIVE METRICS
 ========================= */
-.vu-a-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px;margin-top:14px;}
+.vu-a-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px;margin-top:11px;}
 .vu-a-metric{
   background:var(--vu-acad-bg-elevated);
   border:1px solid var(--vu-acad-line);
   border-radius:14px;
-  padding:12px 12px 10px;
+  padding:9px 12px 10px;
   transition:transform .15s ease;
 }
 .vu-a-metric-label{font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--vu-acad-text-faint);margin-bottom:4px;}
-.vu-a-metric-value{font-size:21px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.01em;}
+.vu-a-metric-value{font-size:18px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.01em;}
 .vu-a-metric-value.is-positive{color:var(--vu-acad-positive)}
 .vu-a-metric-value.is-negative{color:var(--vu-acad-negative)}
 .vu-a-metric-delta{font-size:11px;color:var(--vu-acad-text-faint);margin-top:2px}
@@ -152,7 +152,7 @@
 /* =========================
    CONTROLS (mobile-first: +/- stepper always available, no hover needed)
 ========================= */
-.vu-a-controls{display:grid;gap:16px;margin-top:6px;}
+.vu-a-controls{display:grid;gap:12px 16px;margin-top:6px;}
 .vu-a-control{display:grid;gap:6px;}
 .vu-a-control-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
 .vu-a-control-label{font-size:13px;font-weight:700;color:var(--vu-acad-text)}
@@ -163,7 +163,7 @@
   width:36px;height:36px;flex:0 0 auto;
   border-radius:10px;border:1px solid var(--vu-acad-line);
   background:var(--vu-acad-bg-elevated);color:var(--vu-acad-text);
-  font-size:18px;line-height:1;cursor:pointer;user-select:none;
+  font-size:16.5px;line-height:1;cursor:pointer;user-select:none;
 }
 .vu-a-stepper:hover{border-color:var(--vu-acad-accent);color:var(--vu-acad-accent)}
 .vu-a-stepper:focus-visible,.vu-a-slider:focus-visible{outline:2px solid var(--vu-acad-accent);outline-offset:2px}
@@ -210,9 +210,9 @@
   border:1px solid var(--vu-acad-line);
   border-left:4px solid var(--vu-acad-accent);
   border-radius:12px;
-  padding:14px 16px;
-  font-size:14px;line-height:1.55;color:var(--vu-acad-text-muted);
-  margin:16px 0;
+  padding:11px 16px;
+  font-size:13.5px;line-height:1.55;color:var(--vu-acad-text-muted);
+  margin:12px 0;
 }
 .vu-a-callout b{color:var(--vu-acad-text)}
 
@@ -230,11 +230,11 @@
 .vu-a-chip.is-open{background:var(--vu-acad-accent);border-color:var(--vu-acad-accent);}
 .vu-a-chip.is-open,.vu-a-chip.is-open b{color:#fff}
 .vu-a-concept-detail{
-  margin-top:14px;padding:18px 20px;border-radius:14px;
+  margin-top:11px;padding:14px 20px;border-radius:14px;
   background:var(--vu-acad-bg-elevated);border:1px solid var(--vu-acad-line);
   animation:vuFadeIn .2s ease;
 }
-.vu-a-concept-detail h4{font-size:16px;font-weight:800;margin:0 0 6px;}
+.vu-a-concept-detail h4{font-size:15px;font-weight:800;margin:0 0 6px;}
 .vu-a-concept-detail p{font-size:13.5px;line-height:1.6;color:var(--vu-acad-text-muted);margin:0 0 8px;}
 .vu-a-concept-detail .vu-a-concept-formula{
   font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;
@@ -252,11 +252,11 @@
   border-radius:var(--vu-acad-radius);
   background:var(--vu-acad-bg-card);
   box-shadow:var(--vu-acad-shadow);
-  padding:22px 24px;
-  margin-top:18px;
+  padding:17px 24px;
+  margin-top:14px;
 }
-.vu-a-panel + .vu-a-panel{margin-top:14px}
-.vu-a-panel h3{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--vu-acad-text-faint);margin:0 0 12px;}
+.vu-a-panel + .vu-a-panel{margin-top:11px}
+.vu-a-panel h3{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--vu-acad-text-faint);margin:0 0 9px;}
 .vu-a-def-list{display:grid;gap:10px;margin:0;}
 .vu-a-def-list dt{font-size:13px;font-weight:700;color:var(--vu-acad-text)}
 .vu-a-def-list dd{font-size:13.5px;color:var(--vu-acad-text-muted);margin:2px 0 0;line-height:1.55}
@@ -272,7 +272,7 @@
   list-style:none;margin:10px 0 0;padding:0;
   display:grid;gap:4px;font-size:12.5px;font-variant-numeric:tabular-nums;
 }
-.vu-a-chart-summary li{display:flex;justify-content:space-between;gap:12px;color:var(--vu-acad-text-muted);padding:2px 0;}
+.vu-a-chart-summary li{display:flex;justify-content:space-between;gap:9px 12px;color:var(--vu-acad-text-muted);padding:2px 0;}
 .vu-a-chart-summary li b{color:var(--vu-acad-text);font-weight:700}
 .vu-a-chart-summary li.is-total{border-top:1px solid var(--vu-acad-line);padding-top:6px;margin-top:2px;}
 .vu-a-chart-summary li.is-total b{color:var(--vu-acad-accent)}
@@ -291,8 +291,8 @@
 /* =========================
    GENERIC PAGE SECTIONS (shared by landing page + experiences)
 ========================= */
-.vu-a-section{padding:40px 0;}
-.vu-a-foot-note{margin-top:56px;padding:24px 0 60px;border-top:1px solid var(--vu-acad-line);font-size:12px;color:var(--vu-acad-text-faint);}
+.vu-a-section{padding:30px 0;}
+.vu-a-foot-note{margin-top:42px;padding:18px 0 60px;border-top:1px solid var(--vu-acad-line);font-size:12px;color:var(--vu-acad-text-faint);}
 
 @media (prefers-reduced-motion: reduce){
   .vu-academy *{transition:none!important;animation:none!important;}

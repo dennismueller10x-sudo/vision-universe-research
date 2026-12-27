@@ -1,6 +1,6 @@
 {
  "schemaVersion": "evidence-status-1.0.0",
- "generatedAt": "2026-12-25T18:13:24.149Z",
+ "generatedAt": "2026-12-27T11:15:12.314Z",
  "kinds": [
   {
    "id": "HISTORICAL_REPLAY",
@@ -35,22 +35,22 @@
     "outOfSample": "nicht anwendbar - beschreibt, prüft keine Regel"
    },
    "coverage": {
-    "universe": 5322,
-    "covered": 5033,
-    "available": 4057,
+    "universe": 5323,
+    "covered": 5037,
+    "available": 4039,
     "sufficient": {
-     "m1": 1914,
-     "m3": 1848,
-     "m6": 1799,
-     "m12": 1716
+     "m1": 1930,
+     "m3": 1849,
+     "m6": 1794,
+     "m12": 1718
     },
     "broad": {
-     "m6": 604
+     "m6": 654
     },
     "reasons": {
-     "NOT_COVERED": 289,
-     "NO_PRICE_CONDITION_TODAY": 899,
-     "NO_COMPARABLE_CASE": 77
+     "NOT_COVERED": 286,
+     "NO_PRICE_CONDITION_TODAY": 961,
+     "NO_COMPARABLE_CASE": 37
     }
    }
   },
@@ -78,10 +78,10 @@
     }
    },
    "trust": {
-    "sample": 927450,
+    "sample": 927462,
     "period": [
      "1992-01-31",
-     "2026-12-23"
+     "2026-12-25"
     ],
     "costs": {
      "roundTripBps": 20,
@@ -109,7 +109,7 @@
      "id": "HISTORICAL_UNIVERSE",
      "label": "Historische Index-Zugehörigkeit (Point-in-Time)",
      "required": "mindestens 24 Stichtage",
-     "measured": "13 Stichtage",
+     "measured": "14 Stichtage",
      "state": "FAIL"
     },
     {
@@ -130,7 +130,7 @@
      "id": "PIT_FUNDAMENTALS",
      "label": "Fundamentaldaten zeitpunktgenau",
      "required": "datierbar je Wert",
-     "measured": "4931 von 5753 Titeln",
+     "measured": "4932 von 5753 Titeln",
      "state": "PASS"
     },
     {
@@ -337,22 +337,22 @@
    "setupRules": 9
   },
   "HISTORICAL_REPLAY_COVERAGE": {
-   "universe": 5322,
-   "covered": 5033,
-   "available": 4057,
+   "universe": 5323,
+   "covered": 5037,
+   "available": 4039,
    "sufficient": {
-    "m1": 1914,
-    "m3": 1848,
-    "m6": 1799,
-    "m12": 1716
+    "m1": 1930,
+    "m3": 1849,
+    "m6": 1794,
+    "m12": 1718
    },
    "broad": {
-    "m6": 604
+    "m6": 654
    },
    "reasons": {
-    "NOT_COVERED": 289,
-    "NO_PRICE_CONDITION_TODAY": 899,
-    "NO_COMPARABLE_CASE": 77
+    "NOT_COVERED": 286,
+    "NO_PRICE_CONDITION_TODAY": 961,
+    "NO_COMPARABLE_CASE": 37
    }
   }
  }

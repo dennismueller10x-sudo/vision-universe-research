@@ -13,7 +13,7 @@ body.dv2 .dv2-stock linearGradient stop[offset="0%"]{stop-opacity:.55}
 body.dv2 .dv2-stock .dx-micro .dx-art-line,body.dv2 .dv2-stock .dx-range-chart .dx-art-line,body.dv2 .dv2-stock .dx-micro--down .dx-art-line{stroke:var(--vu-ink,#000);stroke-width:2.2}
 body.dv2 .dv2-stock .dx-art-node{fill:#c8f531;stroke:var(--vu-ink,#000);stroke-width:2.4}
 body.dv2 .dv2-stock .dx-chart-hero-preis>b{font-weight:900;letter-spacing:-.045em}
-body.dv2 .dv2-stock .dx-chart-hero-preis>.up,body.dv2 .dv2-stock .dx-chart-hero-preis>.down{display:inline-flex;align-items:center;padding:5px 11px;border-radius:999px;font-size:15px;font-weight:800;align-self:center}
+body.dv2 .dv2-stock .dx-chart-hero-preis>.up,body.dv2 .dv2-stock .dx-chart-hero-preis>.down{display:inline-flex;align-items:center;padding:5px 11px;border-radius:999px;font-size:14.5px;font-weight:800;align-self:center}
 body.dv2 .dv2-stock .dx-chart-hero-preis>.up{background:#c8f531;color:#000}
 /* Konzept „Reihe für Reihe“, Entscheidung 7 (Owner 08.11.2026, ersetzt 06.11.): keine rote Pille, Plus neongrün, Minus schwarz. */
 /* Owner 11.11.2026 (Befund iPhone): Minus wieder rot, Plus neongruen; ersetzt Entscheidung 7 vom 08.11. */
@@ -27,42 +27,42 @@ body.dv2 .dv2-head .dx-index-badges>*{min-height:0;padding:3px 8px;border:0;bord
    Redesign 2027 · D09 Überblick (discover/ui/overview.js, Mockup d09-a).
    Bausteine aus assets/vu-ui.css; hier nur die Anordnung der Abschnitte.
    ===================================================================== */
-body.dv2 .dv3-overview{margin:16px 0 0}
+body.dv2 .dv3-overview{margin:12px 0 0}
 body.dv2 .dv3-sec{margin:0}
-body.dv2 .dv3-satz{padding:16px}
-body.dv2 .dv3-satz-t{margin:6px 0 0;font-size:23px;font-weight:800;letter-spacing:-.03em;line-height:1.1;text-wrap:balance}
-body.dv2 .dv3-satz-z{display:flex;align-items:center;gap:10px;margin-top:12px}
+body.dv2 .dv3-satz{padding:12px 16px}
+body.dv2 .dv3-satz-t{margin:6px 0 0;font-size:19.5px;font-weight:800;letter-spacing:-.03em;line-height:1.1;text-wrap:balance}
+body.dv2 .dv3-satz-z{display:flex;align-items:center;gap:10px;margin-top:9px}
 body.dv2 .dv3-satz-z .vu-sm{font-weight:700}
-body.dv2 .dv3-big{display:inline-flex;align-items:center;gap:6px;flex:none;border-radius:999px;padding:6px 16px;font-size:30px;font-weight:900;letter-spacing:-.04em;font-variant-numeric:tabular-nums;background:var(--vu-lime);color:#000}
+body.dv2 .dv3-big{display:inline-flex;align-items:center;gap:6px;flex:none;border-radius:999px;padding:6px 16px;font-size:23px;font-weight:900;letter-spacing:-.04em;font-variant-numeric:tabular-nums;background:var(--vu-lime);color:#000}
 body.dv2 .dv3-big.is-down{background:var(--vu-ink);color:var(--vu-inv)}body.dv2 .dv3-big.is-flat{background:var(--vu-hair);color:var(--vu-ink)}
 body.dv2 .dv3-big span{font-size:.7em}
-body.dv2 .dv3-zeit{padding:12px;display:flex;justify-content:space-between;align-items:center;gap:6px}
-body.dv2 .dv3-spanne{padding:16px}
+body.dv2 .dv3-zeit{padding:9px 12px;display:flex;justify-content:space-between;align-items:center;gap:6px}
+body.dv2 .dv3-spanne{padding:12px 16px}
 body.dv2 .dv3-spanne-bar{position:relative;height:16px;margin-top:4px}
 body.dv2 .dv3-spanne-bar:before{content:"";position:absolute;inset:4px 0;border-radius:999px;background:var(--vu-hair)}
 body.dv2 .dv3-spanne-bar i{position:absolute;left:0;top:4px;height:8px;border-radius:999px;background:var(--vu-lime)}
 body.dv2 .dv3-spanne-bar b{position:absolute;top:-1px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--vu-ink);box-shadow:0 0 0 3px var(--vu-card)}
 body.dv2 .dv3-spanne-l{display:flex;justify-content:space-between;margin-top:10px;font-size:11.5px;font-weight:700}
-body.dv2 .dv3-spanne-l b{font-size:14px;font-variant-numeric:tabular-nums}
-body.dv2 .dv3-blick{display:flex;align-items:center;gap:12px;padding:11px 12px;text-decoration:none}
+body.dv2 .dv3-spanne-l b{font-size:13.5px;font-variant-numeric:tabular-nums}
+body.dv2 .dv3-blick{display:flex;align-items:center;gap:9px 12px;padding:11px 12px;text-decoration:none}
 body.dv2 .dv3-blick-t{flex:1;min-width:0}body.dv2 .dv3-blick-t b{display:block;font-size:13px}body.dv2 .dv3-blick-t span{display:block;font-weight:700}
-body.dv2 .dv3-firma{padding:16px}
-body.dv2 .dv3-firma-t{margin:0;font-size:16px;font-weight:700;line-height:1.35}
+body.dv2 .dv3-firma{padding:12px 16px}
+body.dv2 .dv3-firma-t{margin:0;font-size:15px;font-weight:700;line-height:1.35}
 body.dv2 .dv3-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
 body.dv2 .dv3-chips .vu-chip{min-height:30px;font-size:12.5px;background:transparent}
 body.dv2 .dv3-chips .vu-chip--lime{background:var(--vu-lime)}
-body.dv2 .dv3-vonbis{display:flex;align-items:flex-end;gap:12px;margin-top:14px}
-body.dv2 .dv3-vonbis>span{margin-bottom:4px;font-size:22px;font-weight:900}
-body.dv2 .dv3-von{font-size:20px;font-weight:800;color:var(--vu-mute);font-variant-numeric:tabular-nums}
-body.dv2 .dv3-bis{font-size:26px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-body.dv2 .dv3-kern{margin-top:10px;padding:12px 14px}
+body.dv2 .dv3-vonbis{display:flex;align-items:flex-end;gap:9px 12px;margin-top:11px}
+body.dv2 .dv3-vonbis>span{margin-bottom:4px;font-size:19px;font-weight:900}
+body.dv2 .dv3-von{font-size:17.5px;font-weight:800;color:var(--vu-mute);font-variant-numeric:tabular-nums}
+body.dv2 .dv3-bis{font-size:21px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+body.dv2 .dv3-kern{margin-top:10px;padding:9px 14px}
 body.dv2 .dv3-checks{list-style:none;margin:10px 0 0;padding:0}
 body.dv2 .dv3-checks li{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--vu-hair);font-size:13px;font-weight:700}
 body.dv2 .dv3-checks li:before{content:"✓";flex:none;font-weight:900}
-body.dv2 .dv3-gesund{padding:12px}body.dv2 .dv3-gesund>b{display:block;margin-top:2px}
-body.dv2 .dv3-teuer{padding:16px}
+body.dv2 .dv3-gesund{padding:9px 12px}body.dv2 .dv3-gesund>b{display:block;margin-top:2px}
+body.dv2 .dv3-teuer{padding:12px 16px}
 body.dv2 .dv3-teuer-h{display:flex;justify-content:space-between;align-items:center;gap:8px}
-body.dv2 .dv3-kgv{display:grid;grid-template-columns:76px 1fr 40px;gap:8px;align-items:center;margin-top:14px;font-size:13px;font-weight:700}
+body.dv2 .dv3-kgv{display:grid;grid-template-columns:76px 1fr 40px;gap:8px;align-items:center;margin-top:11px;font-size:13px;font-weight:700}
 body.dv2 .dv3-kgv>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 body.dv2 .dv3-kgv .vu-num{text-align:right}
 body.dv2 .dv3-markt>i{background:var(--vu-mute)}
@@ -74,11 +74,11 @@ body.dv2 .dv3-mark{flex:none;width:24px;height:24px;border-radius:50%;display:gr
 body.dv2 .dv3-mark.is-minus{background:var(--vu-ink);color:var(--vu-inv)}
 body.dv2 .dv3-index-h{display:flex;justify-content:space-between;gap:8px}
 body.dv2 .dv3-rang{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 12px;border-radius:14px;background:var(--vu-card);color:var(--vu-ink);text-decoration:none}
-body.dv2 .dv3-rang>.vu-num{width:40px;font-size:17px;font-weight:800}body.dv2 .dv3-rang>b{flex:1}
+body.dv2 .dv3-rang>.vu-num{width:40px;font-size:15.5px;font-weight:800}body.dv2 .dv3-rang>b{flex:1}
 body.dv2 .dv3-welt{display:grid;gap:6px;padding:11px;text-decoration:none}
 body.dv2 .dv3-welt b{font-size:13px}
-body.dv2 .dv3-profi{margin:24px 0 0;border-top:1px solid var(--vu-hair)}
-body.dv2 .dv3-profi>summary{display:flex;align-items:center;gap:8px;min-height:52px;font-size:17px;font-weight:800;cursor:pointer;list-style:none}
+body.dv2 .dv3-profi{margin:18px 0 0;border-top:1px solid var(--vu-hair)}
+body.dv2 .dv3-profi>summary{display:flex;align-items:center;gap:8px;min-height:52px;font-size:15.5px;font-weight:800;cursor:pointer;list-style:none}
 body.dv2 .dv3-profi>summary::-webkit-details-marker{display:none}
 body.dv2 .dv3-profi>summary:after{content:"";width:8px;height:8px;margin-left:auto;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg)}
 body.dv2 .dv3-profi[open]>summary:after{transform:rotate(225deg)}
@@ -90,7 +90,7 @@ body.dv2 .dv2-stock:has(.dv3-overview) .dx-werkzeuge{display:none}
    Masse aus docs/design/discover-netflix-2026-11/index.html (.story, .ep, .rk2, .nextbar, .rowctx, .endcard).
    ===================================================================== */
 .dv3-titel .dv3-sub{margin:2px 0 10px;font-size:12.5px;line-height:1.35;color:var(--vu-mute)}
-.dv3-titel .vu-sect{margin-top:24px}
+.dv3-titel .vu-sect{margin-top:18px}
 .dx-chart-hero-eur{display:block;font-size:11.5px;font-weight:700;color:var(--vu-mute)}
 /* Aktienkopf C04 (a-top): Kurs, Tagesbewegung, rechts Schluss und Euro; Chart ohne Kursachse (Masse aus .stk2, .stkp, .chg.big) */
 .dv3-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
@@ -105,14 +105,14 @@ body.dv2 .dv2-stock .dx-chart:has(.dx-chart-hero--c04) .dx-range-chart{height:va
 body.dv2 .dv2-stock .dx-chart:has(.dx-chart-hero--c04) .dx-range-date{font-size:11px}
 body.dv2 .dv2-stock:has(.dx-chart-hero--c04) .dv2-head .vu-shead-watch{display:none}
 /* Etiketten */
-.dv3-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.dv3-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
 .dv3-tags .vu-chip{min-height:30px;font-size:12.5px;text-decoration:none}
 /* Die Story: schwarz in beiden Modi */
-.dv3-story{margin-top:14px;padding:14px 14px 6px;border-radius:22px;background:#000;color:#fff;box-shadow:0 0 0 1px rgb(255 255 255/.12)}
+.dv3-story{margin-top:11px;padding:11px 14px 6px;border-radius:22px;background:#000;color:#fff;box-shadow:0 0 0 1px rgb(255 255 255/.12)}
 .dv3-story .vu-ltag{color:rgb(255 255 255/.62)}
 .dv3-story-r{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid rgb(255 255 255/.15)}
 .dv3-story>.vu-ltag+.dv3-story-r{border-top:0}
-.dv3-story-r p{margin:1px 0 0;font-size:14px;font-weight:700;line-height:1.3}
+.dv3-story-r p{margin:1px 0 0;font-size:13.5px;font-weight:700;line-height:1.3}
 .dv3-story .vu-verdict{font-size:11px;padding:4px 8px;white-space:nowrap}
 .dv3-story .vu-verdict--strong{background:#c8f531;color:#000}
 .dv3-story .vu-verdict--mid{background:rgb(255 255 255/.18);color:#fff}
@@ -122,9 +122,9 @@ body.dv2 .dv2-stock:has(.dx-chart-hero--c04) .dv2-head .vu-shead-watch{display:n
 .dv3-ep{display:grid;grid-template-columns:18px 76px 1fr 22px;gap:10px;align-items:center;width:100%;min-height:68px;padding:8px 10px 8px 12px;border:0;border-radius:18px;background:var(--vu-card);color:var(--vu-ink);font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .dv3-ep:focus-visible{outline:2px solid var(--vu-focus-ring);outline-offset:2px}
 .dv3-ep:active{transform:scale(.99)}
-.dv3-ep-n{font-size:15px;color:var(--vu-mute);font-variant-numeric:tabular-nums}
+.dv3-ep-n{font-size:14.5px;color:var(--vu-mute);font-variant-numeric:tabular-nums}
 .dv3-ep-t{min-width:0}
-.dv3-ep-t b{display:block;font-size:14px;letter-spacing:-.01em;line-height:1.2}
+.dv3-ep-t b{display:block;font-size:13.5px;letter-spacing:-.01em;line-height:1.2}
 .dv3-ep-t span{display:block;margin-top:2px;font-size:12px;line-height:1.3;color:var(--vu-mute)}
 .dv3-ep-c{color:var(--vu-mute)}
 /* Kapitel als Fenster (Owner 15.11.2026): der Abschnitt steht unverändert im Fenster, seine eigene Überschrift ist der Fenstertitel. */
@@ -134,8 +134,8 @@ body.dv2 .dv2-stock:has(.dx-chart-hero--c04) .dv2-head .vu-shead-watch{display:n
 /* Reihen der Aktie und Schienen */
 .dv3-titel .dv3-rail{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:-8px -16px 0;padding:8px 16px 2px;scroll-snap-type:x proximity;scroll-padding:0 16px}
 .dv3-titel .dv3-rail::-webkit-scrollbar{display:none}
-.dv3-rk2{flex:none;width:150px;display:grid;gap:4px;align-content:start;padding:12px;border-radius:18px;background:var(--vu-card);color:var(--vu-ink);text-decoration:none;scroll-snap-align:start}
-.dv3-rk2 .vu-num{font-size:30px;font-weight:900;letter-spacing:-.05em;line-height:1}
+.dv3-rk2{flex:none;width:150px;display:grid;gap:4px;align-content:start;padding:9px 12px;border-radius:18px;background:var(--vu-card);color:var(--vu-ink);text-decoration:none;scroll-snap-align:start}
+.dv3-rk2 .vu-num{font-size:23px;font-weight:900;letter-spacing:-.05em;line-height:1}
 .dv3-rk2 b{font-size:13.5px;line-height:1.2;letter-spacing:-.01em}
 .dv3-rk2:focus-visible{outline:2px solid var(--vu-focus-ring);outline-offset:2px}
 /* Aus einer Reihe: Leiste oben, Endkarte, Weiter-Leiste */
@@ -144,22 +144,22 @@ body.dv2 .dv2-stock:has(.dx-chart-hero--c04) .dv2-head .vu-shead-watch{display:n
 .dv3-rowctx>a:first-child svg,.dv3-rowctx>a:last-child svg{width:28px;height:28px;padding:7px;border-radius:50%;background:rgb(255 255 255/.12)}
 .dv3-rowctx-t{color:#fff;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dv3-rowctx-p{color:rgb(255 255 255/.62);font-weight:700;white-space:nowrap}
-.dv3-endcard{margin-top:22px;padding:16px;border-radius:24px;background:#000;color:#fff;--vu-ink:#fff;--vu-inv:#000;--vu-card:rgb(255 255 255/.08);--vu-mute:rgb(255 255 255/.62);--vu-bg:#000}
+.dv3-endcard{margin-top:17px;padding:12px 16px;border-radius:24px;background:#000;color:#fff;--vu-ink:#fff;--vu-inv:#000;--vu-card:rgb(255 255 255/.08);--vu-mute:rgb(255 255 255/.62);--vu-bg:#000}
 .dv3-endcard .vu-ltag{color:rgb(255 255 255/.62)}
-.dv3-endcard-b{display:flex;gap:14px;align-items:center;margin-top:12px}
+.dv3-endcard-b{display:flex;gap:11px 14px;align-items:center;margin-top:9px}
 .dv3-endcard-t{flex:1;min-width:0}
 .dv3-endcard-t>b{display:block}
-.dv3-endcard-t>b{font-size:19px;letter-spacing:-.02em}
+.dv3-endcard-t>b{font-size:17px;letter-spacing:-.02em}
 .dv3-endcard-t>p{margin:6px 0 0;font-size:13px;color:rgb(255 255 255/.75)}
 .dv3-endcard-t>span{display:block;margin-top:8px;font-size:11.5px;font-weight:700;color:rgb(255 255 255/.62)}
-.dv3-endcard-a{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
-.dv3-endcard-a .vu-btn{min-height:46px;font-size:14.5px}
+.dv3-endcard-a{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:11px}
+.dv3-endcard-a .vu-btn{min-height:46px;font-size:14px}
 .dv3-endcard-a .vu-btn:not(.vu-btn--line){background:#c8f531;color:#000}
 .dv3-endcard-a .vu-btn--line{border-color:rgb(255 255 255/.25);color:#fff}
 .dv3-endcard-h{margin:10px 0 0;text-align:center;font-size:11.5px;color:rgb(255 255 255/.62)}
 
 /* a-top: Chart in den Seitenrand, Zeitleiste als graue Pille (.seg), Etiketten 30 px hoch wie im Mockup */
-body.dv2 .dv2-stock .dx-chart:has(.dx-chart-hero--c04) .dx-range-chart-wrap{margin:12px 0 0}
+body.dv2 .dv2-stock .dx-chart:has(.dx-chart-hero--c04) .dx-range-chart-wrap{margin:9px 0 0}
 body.dv2 .dv2-stock .dx-chapter--chart:has(.dx-chart-hero--c04) .dx-chart-head{width:100%}
 body.dv2 .dv2-stock .dx-chapter--chart:has(.dx-chart-hero--c04) .dx-tf{display:flex;width:100%;gap:2px;margin-top:10px;padding:4px;border:0;border-radius:999px;background:var(--vu-card,#f4f4f4)}
 body.dv2 .dv2-stock .dx-chapter--chart:has(.dx-chart-hero--c04) .dx-tf button{flex:1;min-width:0;min-height:36px;padding:0;font-size:13px;font-weight:700;color:var(--vu-mute);box-shadow:none}
@@ -169,18 +169,18 @@ body.dv2 .dv2-stock .dv3-titel>.dv3-tags:first-child{margin-top:-2px}
 /* a-full: „Alle ›“ an den Abschnittsköpfen, „Alle Kennzahlen PRO“ und „Daten & Methodik“ als Karten */
 .dv3-titel .vu-sect>a{white-space:nowrap}
 .dv3-titel .vu-sect>a::after{content:" ›" / ""}
-body.dv2 .dv2-stock:has(.dv3-titel) .dv3-profi{margin:26px 0 0;padding:0 16px;border:0;border-radius:16px;background:var(--vu-card,#f4f4f4)}
-body.dv2 .dv2-stock:has(.dv3-titel) .dv3-profi>summary{min-height:52px;font-size:15px}
+body.dv2 .dv2-stock:has(.dv3-titel) .dv3-profi{margin:20px 0 0;padding:0 16px;border:0;border-radius:16px;background:var(--vu-card,#f4f4f4)}
+body.dv2 .dv2-stock:has(.dv3-titel) .dv3-profi>summary{min-height:52px;font-size:14.5px}
 body.dv2 .dv2-stock:has(.dv3-titel) .dv3-profi:not([open])>summary:after{transform:rotate(-45deg)}
 body.dv2 .dv2-stock:has(.dv3-titel) .dv2-dm{margin:10px 0 0;padding:0 16px;border:0;border-radius:16px;background:var(--vu-card,#f4f4f4)}
-body.dv2 .dv2-stock:has(.dv3-titel) .dv2-dm>summary{min-height:48px;padding:0;font-size:14px;font-weight:800;color:var(--vu-ink,#000)}
+body.dv2 .dv2-stock:has(.dv3-titel) .dv2-dm>summary{min-height:48px;padding:0;font-size:13.5px;font-weight:800;color:var(--vu-ink,#000)}
 body.dv2 .dv2-stock:has(.dv3-titel) .dv2-dm>summary:before{content:none}
 /* a-chapter: Kernsatz neongrün, Haken als neongrüne Kreise ohne Trennlinien (Mockup Kapitel 3) */
 .dv3-ep-body .vu-box.vu-box--lime{background:var(--vu-lime,#c8f531);color:#000}
 body.dv2 .dv3-titel .dv3-checks li{align-items:flex-start;padding:5px 0;border-top:0;font-weight:500;line-height:1.4}
 body.dv2 .dv3-titel .dv3-checks li:before{content:"✓";display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--vu-lime,#c8f531);color:#000;font-size:11px}
 /* 1T im Überblick: derselbe Kopf C04, Tagesverlauf in derselben Höhe wie 1J */
-body.dv2 .dv2-stock .dx-chart:has(.dx-chart-hero--c04) .dx-intraday{margin:12px 0 0}
+body.dv2 .dv2-stock .dx-chart:has(.dx-chart-hero--c04) .dx-intraday{margin:9px 0 0}
 body.dv2 .dv2-stock .dx-chart:has(.dx-chart-hero--c04) .dx-intraday-chart{height:var(--dv3-chart-h,184px)}
 @media(min-width:861px){body.dv2 .dv2-stock .dx-chart:has(.dx-chart-hero--c04) .dx-intraday-chart{height:var(--dv3-chart-h,260px)}}
 
@@ -192,13 +192,13 @@ body.dv2 .dv2-stock .dx-chart:has(.dx-chart-hero--c04) .dx-intraday-chart{height
 body.dv2 .dv2-stock .dx-chart:has(.dx-chart-hero--c04) .dx-range-chart-wrap,body.dv2 .dv2-stock .dx-chart:has(.dx-chart-hero--c04) .dx-intraday{margin-inline:-16px}
 }
 /* Story: drei Kacheln in einer Schiene (VUUI.rail, VUUI.tap), je Urteil, Grafik und Satz. */
-.dv3-story{margin-top:18px;padding:0;border-radius:0;background:none;color:inherit;box-shadow:none}
+.dv3-story{margin-top:14px;padding:0;border-radius:0;background:none;color:inherit;box-shadow:none}
 .dv3-story>.vu-sect{margin-top:0}
 .dv3-story .vu-rail>*{max-width:78%}
-.dv3-story .dv3-story-r{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:8px;min-height:196px;padding:14px;text-align:left}
+.dv3-story .dv3-story-r{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:8px;min-height:161px;padding:11px 14px;text-align:left}
 .dv3-story-r>.dv3-st-h{display:flex;align-items:center;gap:8px}
 .dv3-story-r .vu-ltag{margin:0;color:inherit}
-.dv3-story-r>.dv3-st-w{font-size:26px;font-weight:900;letter-spacing:-.04em;line-height:1.02;text-wrap:balance}
+.dv3-story-r>.dv3-st-w{font-size:21px;font-weight:900;letter-spacing:-.04em;line-height:1.02;text-wrap:balance}
 .dv3-story-r>.dv3-st-p{margin-top:auto;font-size:13px;font-weight:700;line-height:1.3;color:var(--vu-mute)}
 .dv3-story-r>.dv3-sg{display:flex}
 .dv3-sg--bars{align-items:flex-end;gap:4px;height:58px}
@@ -233,37 +233,37 @@ body.dv2 .dv2-stock .dx-chart:has(.dx-chart-hero--c04) .dx-range-chart-wrap,body
 /* Kurs: Preis groß mit Tagespille, darunter Stand und „Veränderung zum Vortag“, darunter die Veränderung im Zeitraum. */
 body.dv2 .dv2-stock .dx-chart-hero.dx-chart-hero--c04{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin:6px 0 0}
 body.dv2 .dv2-stock .dx-chart-hero--c04 .dx-chart-hero-preis{display:flex;flex-wrap:wrap;align-items:flex-end;column-gap:10px;row-gap:6px;min-width:0}
-body.dv2 .dv2-stock .dx-chart-hero--c04 .dx-chart-hero-preis>b{font-size:clamp(40px,13.4vw,52px);font-weight:900;line-height:1;letter-spacing:-.05em;white-space:nowrap}
-body.dv2 .dv2-stock .dx-chart-hero--c04 .dx-chart-hero-preis>span.num{white-space:nowrap;height:34px;display:inline-flex;align-items:center;margin-bottom:5px;padding:0 13px;font-size:16px}
+body.dv2 .dv2-stock .dx-chart-hero--c04 .dx-chart-hero-preis>b{font-size:clamp(28.5px,9.02vw,35px);font-weight:900;line-height:1;letter-spacing:-.05em;white-space:nowrap}
+body.dv2 .dv2-stock .dx-chart-hero--c04 .dx-chart-hero-preis>span.num{white-space:nowrap;height:34px;display:inline-flex;align-items:center;margin-bottom:5px;padding:0 13px;font-size:15px}
 body.dv2 .dv2-stock .dx-chart-hero--c04 .dx-chart-hero-meta{display:flex;flex-direction:row;font-weight:700;color:var(--vu-mute);flex-wrap:wrap;align-items:baseline;column-gap:6px;margin:0;text-align:left;font-size:11.5px;line-height:1.3}
 body.dv2 .dv2-stock .dx-chart-hero--c04 .dx-chart-hero-vt::before{content:"· "}
 /* Variante G (Owner-Foto 13.12.2026): im Chart-Kopf C04 ist „Schluss … · 1 Woche · seit …“ EINE kleine graue Zeile, nicht zwei Schriften. */
 body.dv2 .dv2-stock .dx-chart-hero--c04 .dx-chart-hero-meta .dx-chart-hero-zr{display:inline;margin:0;font:inherit;color:inherit}
-.dx-chart-hero-zr{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0;font-size:14px;font-weight:800;line-height:1.2}
+.dx-chart-hero-zr{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0;font-size:13.5px;font-weight:800;line-height:1.2}
 .dx-chart-hero-zr>span{color:var(--vu-mute)}
 :root[data-theme=dark] .dx-chart-hero-zr.up>b{color:var(--vu-lime)}
 body.dv2 .dv2-stock .dx-chapter--chart>div>.dx-chart-pills{order:2;display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 0}
 .dx-chart-pill{display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:999px;background:var(--vu-card);color:var(--vu-ink);font-size:12.5px;font-weight:800;white-space:nowrap}
 :root[data-theme=dark] .dx-chart-pill{background:color-mix(in srgb,#fff 12%,#000)}
 /* Platzierung: Karte mit Ring. */
-.dv3-platz{display:flex;align-items:center;gap:12px;margin-top:16px;padding:16px;border-radius:22px;background:var(--vu-card);color:var(--vu-ink);text-decoration:none;box-shadow:inset 0 0 0 1.5px var(--vu-lime)}
+.dv3-platz{display:flex;align-items:center;gap:9px 12px;margin-top:12px;padding:12px 16px;border-radius:22px;background:var(--vu-card);color:var(--vu-ink);text-decoration:none;box-shadow:inset 0 0 0 1.5px var(--vu-lime)}
 .dv3-platz:focus-visible{outline:2px solid var(--vu-focus-ring);outline-offset:2px}
-.dv3-platz .vu-ring b{font-size:22px!important}
+.dv3-platz .vu-ring b{font-size:19px!important}
 .dv3-platz-t{display:grid;gap:4px;min-width:0}
-.dv3-platz-t>b{font-size:19px;font-weight:900;line-height:1.15;letter-spacing:-.02em}
+.dv3-platz-t>b{font-size:17px;font-weight:900;line-height:1.15;letter-spacing:-.02em}
 :root[data-theme=dark] .dv3-platz .vu-ltag{color:var(--vu-lime)}
 .dv3-platz-sub{font-size:12px;font-weight:700;line-height:1.35;color:var(--vu-mute)}
-.dv3-platz-solo{margin:14px 0 0}
+.dv3-platz-solo{margin:11px 0 0}
 /* Kapitel: eine Karte, Zeilen mit Nummer im Kreis. */
 .dv3-titel .dv3-eps{gap:0;padding:4px 14px;border-radius:22px;background:var(--vu-card)}
-.dv3-titel .dv3-ep{grid-template-columns:26px 1fr 22px;gap:12px;min-height:60px;padding:12px 0;border-radius:0;background:none;box-shadow:inset 0 -1px 0 var(--vu-hair)}
+.dv3-titel .dv3-ep{grid-template-columns:26px 1fr 22px;gap:9px 12px;min-height:60px;padding:9px 0;border-radius:0;background:none;box-shadow:inset 0 -1px 0 var(--vu-hair)}
 .dv3-titel .dv3-ep:last-child{box-shadow:none}
 .dv3-titel .dv3-ep-n{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:color-mix(in srgb,var(--vu-ink) 12%,transparent);color:var(--vu-ink);font-size:12.5px;font-weight:900}
-.dv3-titel .dv3-ep-t b{font-size:15px}
+.dv3-titel .dv3-ep-t b{font-size:14.5px}
 /* Reihen der Aktie: zwei Karten nebeneinander, Platz groß. */
-#dv3-reihen .dv3-rk2{width:calc(50% - 5px);min-width:150px;padding:14px;border-radius:20px}
-#dv3-reihen .dv3-rk2 .vu-num{order:-1;font-size:44px}
-#dv3-reihen .dv3-rk2 b{min-height:36px;font-size:15px;line-height:1.15;font-weight:800}
+#dv3-reihen .dv3-rk2{width:calc(50% - 5px);min-width:150px;padding:11px 14px;border-radius:20px}
+#dv3-reihen .dv3-rk2 .vu-num{order:-1;font-size:30.5px}
+#dv3-reihen .dv3-rk2 b{min-height:36px;font-size:14.5px;line-height:1.15;font-weight:800}
 #dv3-reihen .dv3-rk2-bar{height:8px;margin:4px 0 0}
 #dv3-reihen .dv3-rk2 .vu-xs{order:2}
 :root[data-theme=dark] #dv3-reihen .dv3-rk2 .vu-num{color:var(--vu-lime)}
@@ -272,9 +272,9 @@ body.dv2 .dv2-stock:has(.dv3-titel) .dv3-profi{border-radius:22px 22px 0 0}
 body.dv2 .dv2-stock:has(.dv3-titel) .dv3-profi+.dv2-foot{margin-top:0;max-width:none;width:auto}
 body.dv2 .dv2-stock:has(.dv3-titel) .dv3-profi+.dv2-foot .dv2-dm{max-width:none;width:auto}
 body.dv2 .dv2-stock:has(.dv3-titel) .dv3-profi+.dv2-foot .dv2-dm{margin:0;border-radius:0 0 22px 22px;box-shadow:inset 0 1px 0 var(--vu-hair)}
-body.dv2 .dv2-stock>.vu-sothers{margin-top:30px}
-.dv2-endnote{margin:24px 0 0;padding:14px 0 0;border-top:1px solid var(--vu-hair);font-size:12px;font-weight:600;line-height:1.45;color:var(--vu-mute)}
+body.dv2 .dv2-stock>.vu-sothers{margin-top:23px}
+.dv2-endnote{margin:18px 0 0;padding:11px 0 0;border-top:1px solid var(--vu-hair);font-size:12px;font-weight:600;line-height:1.45;color:var(--vu-mute)}
 /* Abschnittsköpfe wie im Entwurf (22 px); „Alle ›“ in einer Zeile, Tippfläche über Polster statt über ::after. */
-.dv3-titel .vu-sect{margin-top:26px;font-size:22px;font-weight:900;letter-spacing:-.03em}
+.dv3-titel .vu-sect{margin-top:20px;font-size:19px;font-weight:900;letter-spacing:-.03em}
 .dv3-titel .vu-sect>a{padding:12px 0;margin:-12px 0;font-size:13px;font-weight:700}
 .dv3-titel .vu-sect>a::after{position:static;width:auto;height:auto;transform:none}

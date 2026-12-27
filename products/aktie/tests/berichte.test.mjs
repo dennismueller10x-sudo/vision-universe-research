@@ -1,0 +1,70 @@
+/* „Aus dem Geschäftsbericht“ (aktie/bericht.js, products/aktie/producer/build-berichte.mjs): Anzeige, Balkenregel und
+   der ausgelieferte Bestand (Verzeichnis = Dateien, jeder Punkt mit Zitat und Bericht bei der SEC, keine Empfehlungssprache). */
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync, readdirSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+import { createRequire } from "node:module";
+import { balkenFehler, firma } from "../producer/build-berichte.mjs";
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "../../.."), DIR = join(ROOT, "aktie/berichte");
+const View = createRequire(import.meta.url)("../../../aktie/bericht.js");
+const read = (p) => readFileSync(join(ROOT, p), "utf8");
+const A = (x = {}) => ({ bereich: "kunde", gewicht: 1, titel: "Umsatz steigt", text: "Der Umsatz stieg auf 24,1 Mrd. Dollar nach 12,5 Mrd. Dollar.", belege: [{ accn: "neu", zitat: "Revenue was $24,103 and $12,498 million <b>" }], ...x });
+const Q = new Map([["neu", { form: "10-K", eingereicht: "2026-07-29", periode: "2026-06-30", url: "https://www.sec.gov/a.htm" }], ["alt", { form: "10-K", eingereicht: "2025-07-29", periode: "2025-06-30", url: "https://www.sec.gov/b.htm" }]]);
+const paar = (a, b, was = "Umsatz") => ({ was, werte: [["2025", a], ["2026", b]] });
+
+test("Balken: nur belegte, positive Werte gleicher Einheit", () => {
+  assert.equal(balkenFehler(paar("12,5 Mrd. $", "24,1 Mrd. $"), A()), null);
+  assert.equal(balkenFehler(paar("12,5 Mrd. $", "24,1 Mrd. $"), A({ text: "ohne Zahl" })), null, "aus dem Zitat gerundet");
+  assert.match(balkenFehler(paar("12,5 Mrd. $", "25,1 Mrd. $"), A()), /nicht belegt/);
+  assert.equal(balkenFehler(paar("125 Mio. $", "24,1 Mrd. $"), A()), "Einheit");
+  assert.equal(balkenFehler(paar("−12,5 Mrd. $", "24,1 Mrd. $"), A()), "negativ");
+  assert.equal(balkenFehler(paar("24,1 Mrd. $", "24,1 Mrd. $"), A()), "kaum Unterschied");
+});
+test("Datei je Firma: Reihenfolge nach Gewicht, Balken nur in den ersten drei Punkten, Stand aus dem neuesten Bericht", () => {
+  const f = { id: "TST", kurz: "Satz eins. Satz zwei.", aussagen: [A({ gewicht: 3, titel: "c" }), A({ gewicht: 1, titel: "a" }), A({ gewicht: 2, titel: "b" }), A({ gewicht: 3, titel: "d", belege: [{ accn: "alt", zitat: "x" }] })] };
+  const b = paar("12,5 Mrd. $", "24,1 Mrd. $"), r = firma(f, Q, {}, { "TST#1": b, "TST#3": b });
+  assert.deepEqual(r.punkte.map((p) => p.titel), ["a", "b", "c", "d"]);
+  assert.deepEqual(r.punkte.map((p) => !!p.balken), [true, false, false, false]);
+  assert.equal(r.stand, "Jahresbericht bis Juni 2026 · verglichen mit früheren Berichten");
+  assert.ok(View.valid(r, "TST")); assert.ok(!View.valid(r, "XXX"));
+  const h = View.dialog(r, "Test <AG>");
+  assert.match(h, /Keine Empfehlung/); assert.match(h, /&lt;b&gt;/); assert.doesNotMatch(h, /million <b>|<AG>/);
+  assert.match(h, /width:51\.9%/); assert.match(h, /Jahresbericht vom 29\.7\.2026, SEC/);
+  assert.equal((h.match(/class="gb-ka /g) || []).length, 5, "Zusammenfassung und ein Punkt je Karte");
+  assert.match(View.tile(r), /4 Punkte/); assert.match(View.tile(r), /24,1<small>Mrd\. \$/);
+});
+test("Große Zahl: Balkenwert, sonst nur eine eindeutige Zahl mit Einheit", () => {
+  const z = (titel, balken) => View.hero({ titel, balken });
+  assert.equal(z("Datendiebstahl kostet 311 Mio. Dollar"), "311 Mio. $");
+  assert.equal(z("Gewinn fällt um 46 Prozent"), "46 %");
+  assert.equal(z("Abgaben von 15 bis 20 Prozent"), "");
+  assert.equal(z("Neue Kredite bis 2032"), "");
+  assert.equal(z("Umsatz steigt", { was: "Umsatz", werte: [["2024", "1 Mrd. $"], ["2025", "2 Mrd. $"]] }), "2 Mrd. $");
+});
+test("Laden: nur bei Eintrag im Verzeichnis, Fehler bleiben still", async () => {
+  const rufe = [], get = (p) => { rufe.push(p); return Promise.resolve(p.endsWith("index.json") ? { schema: View.SCHEMA, ticker: ["AAA"] } : null); };
+  assert.equal(await View.load("BBB", get), null); assert.equal(rufe.length, 1);
+  assert.equal(await View.load("AAA", () => Promise.reject(new Error("weg"))), null);
+});
+test("Bestand: Verzeichnis = Dateien, jeder Punkt belegt, Balken regelgerecht, keine Empfehlungssprache", () => {
+  const ix = JSON.parse(read("aktie/berichte/index.json")), da = readdirSync(DIR).filter((f) => f !== "index.json").map((f) => f.slice(0, -5)).sort();
+  assert.deepEqual([...ix.ticker].sort(), da); assert.equal(ix.count, da.length);
+  for (const t of da) {
+    const r = JSON.parse(readFileSync(join(DIR, t + ".json"), "utf8"));
+    assert.ok(View.valid(r, t), t); assert.ok(r.punkte.length >= 3, t);
+    for (const p of r.punkte) {
+      assert.ok(p.zitate.length && View.BEREICH[p.bereich], t + " " + p.titel);
+      if (p.balken) assert.equal(balkenFehler(p.balken, { ...p, belege: p.zitate.map(([accn, zitat]) => ({ accn, zitat })) }), null, t + " " + p.titel);
+      assert.doesNotMatch(p.titel + " " + p.text, /kaufsignal|unterbewertet|überbewertet|wir empfehlen|kaufempfehlung|schnäppchen|geheimtipp/i, t);
+    }
+  }
+});
+test("Aktienseite: eingebunden, nach „In drei Sätzen“ und vor den Modulen", () => {
+  const app = read("aktie/app.js"), html = read("aktie/index.html"), seite = app.slice(app.indexOf("function pageHtml("));
+  assert.ok(seite.indexOf("storyHtml(v)") < seite.indexOf("ak-gb-slot") && seite.indexOf("ak-gb-slot") < seite.indexOf("ak-mods"));
+  assert.match(html, /aktie\/bericht\.css/); assert.match(app, /akSheet: "bericht"/);
+  assert.ok(html.indexOf("/aktie/bericht.js") > 0 && html.indexOf("/aktie/bericht.js") < html.indexOf("/aktie/app.js"));
+});

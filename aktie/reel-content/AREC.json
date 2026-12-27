@@ -1,8 +1,8 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "AREC",
-  "stand": "2026-12-09",
-  "datenstand": "2026-06-30",
+  "stand": "2026-12-27",
+  "datenstand": "2026-09-30",
   "hook": "Eine frühere Kohlefirma, die jetzt alte *Magnete* recyceln will.",
   "satz": "American Resources hat sein Kohlegeschäft und die Raffinerie-Tochter ReElement abgespalten und baut ein Geschäft mit Rohstoffen aus Recycling auf.",
   "karte": "Vom Kohleförderer zum Rohstoff-Recycler",
@@ -23,21 +23,21 @@
   "staerken": [
     {
       "icon": "wallet",
-      "titel": "Kasse gefüllt",
-      "kurz": "25,0 Mio. $ Bargeld, 45,5 Mio. $ Anlagen.",
-      "text": "Ende Juni 2026 hatte das Unternehmen laut Quartalsbericht 25,0 Mio. $ Zahlungsmittel und 45,5 Mio. $ kurzfristige Anlagen."
+      "titel": "Kasse und Anlagen",
+      "kurz": "8,3 Mio. $ Bargeld, 11,2 Mio. $ Anlagen.",
+      "text": "Ende September 2026 hatte das Unternehmen 8,3 Mio. $ Zahlungsmittel und 11,2 Mio. $ kurzfristige Anlagen, nach 25,0 und 45,5 Mio. $ Ende Juni."
     },
     {
       "icon": "shield",
       "titel": "Grundstücke zurück",
-      "kurz": "Vergleich über 40,0 Mio. $.",
+      "kurz": "Rechtsstreit beigelegt.",
       "text": "Am 29. September 2026 übernahm das Unternehmen von Wyoming County Coal Grundstücke und Rechte an Abraumhalden und beendete so einen Rechtsstreit."
     },
     {
       "icon": "bank",
       "titel": "Beteiligungen behalten",
       "kurz": "Anteile an Kohle und ReElement.",
-      "text": "An den abgespaltenen Firmen, der früheren Kohlesparte und ReElement Technologies, hält American Resources weiter Anteile; mehr dazu im Quartalsbericht."
+      "text": "Nach den Abspaltungen hält American Resources weiter Anteile, an ReElement Technologies laut Firma rund 14,4 %. An Electrified Materials sind es rund 91 %."
     }
   ],
   "risiken": [
@@ -45,7 +45,7 @@
       "icon": "flask",
       "titel": "Neues Geschäft",
       "kurz": "Neues Geschäft im Aufbau.",
-      "text": "Die Recycling-Tochter Electrified Materials steht am Anfang. Der Umsatz lag im zweiten Quartal 2026 bei nur 31.000 $."
+      "text": "Die Recycling-Tochter Electrified Materials steht am Anfang. Im dritten Quartal 2026 hatte der Konzern nur 65.000 $ Umsatz und 5,3 Mio. $ Verlust."
     },
     {
       "icon": "chart",
@@ -57,7 +57,7 @@
       "icon": "globe",
       "titel": "Börsennotierung wackelt",
       "kurz": "Berichte kamen zu spät.",
-      "text": "Nasdaq drohte wegen verspäteter Quartalsberichte mit dem Handelsstopp. Die Firma legte am 24. November 2026 Einspruch ein; Zahlen für das dritte Quartal 2026 fehlen noch."
+      "text": "Nasdaq drohte wegen verspäteter Quartalsberichte mit dem Handelsstopp. Die Firma kündigte Einspruch an; den Bericht zum dritten Quartal reichte sie am 23.12.2026 ein."
     }
   ],
   "quiz": {
@@ -70,6 +70,11 @@
     "richtig": 0,
     "text": "Das Unternehmen förderte Kohle. Beim Umbau wurde die Kohlesparte als eigene Firma abgespalten."
   },
+  "zuletzt": [
+    { "datum": "2026-12-23", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 65.000 $ nach 0 $, Verlust aus fortgeführtem Geschäft 5,3 Mio. $ nach 2,4 Mio. $.", "beleg": [7] },
+    { "datum": "2026-11-24", "art": "boerse", "text": "Nasdaq-Bescheid zum Delisting wegen verspäteter Quartalsberichte bekannt gegeben; die Firma kündigte Einspruch an.", "beleg": [8] },
+    { "datum": "2026-10-05", "art": "uebernahme", "text": "Von Wyoming County Coal Grundstücke und Rechte an Abraumhalden übernommen; damit endete ein Rechtsstreit.", "beleg": [0] }
+  ],
   "belege": [
     {
       "titel": "American Resources: Form 8-K zum Kauf von Vermögenswerten (Item 2.01), 05.10.2026",
@@ -105,6 +110,9 @@
       "titel": "Boardroom Alpha: AREC Form 10-K vom 20.05.2026",
       "url": "https://www.boardroomalpha.com/sec/arec-10-k-2026-05-20-0001477932-26-003317",
       "abgerufen": "2026-12-06"
-    }
+    },
+    { "titel": "American Resources: SEC-Daten (XBRL), Quartalsbericht zum 30.09.2026, eingereicht 23.12.2026", "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001590715.json", "abgerufen": "2026-12-27" },
+    { "titel": "American Resources: Nasdaq Staff Delisting Determination Letter (ACCESS Newswire, 24.11.2026)", "url": "https://finviz.com/news/427128/american-resources-corporation-receives-nasdaq-staff-delisting-determination-letter", "abgerufen": "2026-12-27" },
+    { "titel": "American Resources: Strategie- und Berichts-Update (ACCESS Newswire, 18.11.2026)", "url": "https://finviz.com/news/424505/american-resources-corporation-provides-strategic-business-and-financial-reporting-update", "abgerufen": "2026-12-27" }
   ]
 }

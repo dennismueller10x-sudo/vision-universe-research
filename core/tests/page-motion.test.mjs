@@ -39,3 +39,16 @@ test('K2 · Vorladen begrenzt: hoechstens 4 Ziele, nie Konto, nie bei Datenspare
   assert.match(js, /not: \{href_matches: '\/konto\/\*'\}/);
   assert.match(js, /setTimeout\(\(\) => idle\(warm, \{timeout: 4000\}\), 3000\)/);
 });
+
+// Ladezeit-Monitor 25.12.2026 (Owner 27.12.2026): Das Vorwaermen der Produkt-Programme lief nach load + 6 s auf jeder Seite
+// und brachte +26 bis +40 Requests ins erste Laden. Jetzt erst nach der ersten Nutzeraktion und nur fuer den Direktzugriff im Menue.
+test('Vorwaermen des Programmcodes erst nach der ersten Nutzeraktion, nur Menue-Produkte', () => {
+  assert.doesNotMatch(js, /setTimeout\(\(\) => idle\(warmCode[^)]*\), 6000\)/, 'kein Vorwaermen mehr per Zeitgeber nach load');
+  assert.match(js, /const ACTIONS = \['pointerdown', 'touchstart', 'keydown', 'scroll', 'wheel'\];/);
+  assert.match(js, /const laterCode = \(\) => ACTIONS\.forEach\(t => addEventListener\(t, firstAction, \{passive: true, capture: true\}\)\);/);
+  const warm = js.match(/const WARM_PAGES = (\[[^\]]*\]);/);
+  assert.ok(warm, 'WARM_PAGES fehlt');
+  const pages = JSON.parse(warm[1].replaceAll("'", '"'));
+  const quick = [...js.match(/<nav class="quick"[^>]*>(.*?)<\/nav>/)[1].matchAll(/href="([^"]+)"/g)].map(m => m[1]);
+  assert.deepEqual(pages, quick, 'vorgewaermt wird genau der Direktzugriff im Menue');
+});

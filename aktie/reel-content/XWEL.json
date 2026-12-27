@@ -1,22 +1,22 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "XWEL",
-  "stand": "2026-12-09",
+  "stand": "2026-12-27",
   "datenstand": "2026-09-30",
-  "hook": "Flughafen-Spas und CDC-Proben: beides soll *verkauft* werden.",
-  "satz": "XWELL betreibt Flughafen-Spas, Waxing-Studios und CDC-Probenahme. Im Oktober 2026 billigten die Aktionäre den Verkauf von Spas und Probenahme.",
-  "karte": "Wellness-Anbieter an Flughäfen",
+  "hook": "Die Flughafen-Spas sind weg: Jetzt zählen die *Waxing-Studios*.",
+  "satz": "XWELL führt Waxing- und Wellness-Studios außerhalb der Flughäfen. Flughafen-Spas und CDC-Probenahme wurden im Dezember 2026 abgegeben.",
+  "karte": "Waxing- und Wellness-Studios",
   "bausteine": [
-    { "icon": "plane", "name": "Flughafen-Spas" },
-    { "icon": "flask", "name": "Probenahme" },
-    { "icon": "store", "name": "Waxing-Studios" }
+    { "icon": "store", "name": "Waxing-Studios" },
+    { "icon": "drop", "name": "Hautpflege" },
+    { "icon": "heart", "name": "Wellness" }
   ],
   "segmente": {
     "gj": 2025,
     "einheit": "Mio. $",
     "items": [
-      { "name": "XpresSpa", "icon": "plane", "umsatz": 18.65, "gewinn": -0.04, "text": "Massagen, Nagel- und Hautpflege an Flughäfen, Ende 2025 an 16 Orten in den USA und 9 im Ausland. Fast ausgeglichen." },
-      { "name": "XpresTest", "icon": "flask", "umsatz": 8.25, "gewinn": 4.31, "text": "Abwasser- und Nasenproben für das Überwachungsprogramm der CDC. Die einzige Sparte mit operativem Gewinn." },
+      { "name": "XpresSpa", "icon": "plane", "umsatz": 18.65, "gewinn": -0.04, "text": "Massagen, Nagel- und Hautpflege an Flughäfen, Ende 2025 an 16 Orten in den USA und 9 im Ausland. Abgegeben im Dezember 2026." },
+      { "name": "XpresTest", "icon": "flask", "umsatz": 8.25, "gewinn": 4.31, "text": "Proben für das Überwachungsprogramm der CDC. 2025 einzige Sparte mit operativem Gewinn, abgegeben im Dezember 2026." },
       { "name": "Naples Wax Center", "icon": "store", "umsatz": 2.31, "gewinn": -5.85, "text": "Waxing- und Hautpflege-Studios außerhalb der Flughäfen. Der Verlust enthält Wertberichtigungen auf Standorte." }
     ]
   },
@@ -24,17 +24,17 @@
     "frage": "Wie viel Prozent vom Umsatz kamen 2025 aus den Flughafen-Spas?",
     "antwort": 64,
     "einheit": "%",
-    "text": "18,6 von 29,2 Mio. $ Umsatz kamen 2025 aus XpresSpa. Den Gewinn brachte aber die Probenahme."
+    "text": "18,6 von 29,2 Mio. $ Umsatz kamen 2025 aus XpresSpa. Die Sparte wurde im Dezember 2026 abgegeben."
   },
   "staerken": [
-    { "icon": "plane", "titel": "Plätze hinter der Kontrolle", "kurz": "Reisende haben dort Wartezeit.", "text": "Die Spas liegen nach der Sicherheitskontrolle, auch in Dubai, Abu Dhabi, Amsterdam und Istanbul. Dort warten Reisende oft lange auf ihren Flug." },
-    { "icon": "shield", "titel": "Vertrag für die CDC", "kurz": "Dreijahresvertrag seit Februar 2025.", "text": "Das Probenprogramm wurde 2025 um drei Jahre verlängert, mit einem Grundwert von 22,2 Mio. $ über die gesamte Laufzeit." },
-    { "icon": "store", "titel": "Zweites Standbein", "kurz": "Studios unabhängig vom Flugverkehr.", "text": "Mit Naples Wax Center kaufte XWELL 2023 Studios außerhalb der Flughäfen, um weniger vom Reiseverkehr abzuhängen." }
+    { "icon": "store", "titel": "Unabhängig vom Flugplan", "kurz": "Studios außerhalb der Flughäfen.", "text": "Mit Naples Wax Center kaufte XWELL 2023 Studios außerhalb der Flughäfen. Sie bleiben nach der Abgabe des Flughafengeschäfts im Konzern." },
+    { "icon": "dollar", "titel": "Erlös aus der Abgabe", "kurz": "13 Mio. $ Grundpreis.", "text": "Für XpresSpa und XpresTest wurden 13 Mio. $ Grundpreis vereinbart, mit späteren Anpassungen. 2,65 Mio. $ liegen vorerst treuhänderisch." },
+    { "icon": "down", "titel": "Weniger Sparten", "kurz": "Ein Kerngeschäft statt drei.", "text": "Mit dem Abschluss am 21. Dezember 2026 hat XWELL das Flughafengeschäft fast vollständig abgegeben und kann sich auf die Studios ausrichten." }
   ],
   "risiken": [
-    { "icon": "dollar", "titel": "Dauerhafte Verluste", "kurz": "Operativ 15,7 Mio. $ Minus 2025.", "text": "Ende 2025 hatte XWELL 2,6 Mio. $ Bargeld, Ende September 2026 rund 9,5 Mio. $. Der Prüfer wies auf Zweifel am Fortbestand hin, neues Geld kam über Vorzugsaktien." },
-    { "icon": "plane", "titel": "Verkauf der Kernsparten", "kurz": "Aktionäre stimmten am 28.10.2026 zu.", "text": "Am 28. Oktober 2026 billigten die Aktionäre den Kaufvertrag über XpresSpa und XpresTest mit der Käuferin Express Wellness Group. Nach einem Abschluss blieben im Kern die Waxing-Studios." },
-    { "icon": "bank", "titel": "Staatliche Aufträge", "kurz": "Der Testauftrag kann wegfallen.", "text": "Die Probenahme hängt an Geld vom Staat. 2025 sank ihr Umsatz, der Hauptgrund für 14 % weniger Konzernumsatz." }
+    { "icon": "dollar", "titel": "Dauerhafte Verluste", "kurz": "Operativ 15,7 Mio. $ Minus 2025.", "text": "Ende September 2026 hatte XWELL rund 9,5 Mio. $ Bargeld. Der Quartalsbericht nennt erhebliche Zweifel am Fortbestand. Nasdaq bemängelt den Kurs unter 1 $, Frist bis 5.4.2027." },
+    { "icon": "store", "titel": "Studios im Minus", "kurz": "Minus 5,85 Mio. $ im Jahr 2025.", "text": "Naples Wax Center brachte 2025 nur 2,31 Mio. $ Umsatz und schrieb operativ 5,85 Mio. $ Verlust, einschließlich Wertberichtigungen auf Standorte." },
+    { "icon": "plane", "titel": "Viel Umsatz fällt weg", "kurz": "26,9 von 29,2 Mio. $ abgegeben.", "text": "Flughafen-Spas und Probenahme brachten 2025 zusammen 26,9 von 29,2 Mio. $ Umsatz. Das verbleibende Geschäft ist viel kleiner." }
   ],
   "quiz": {
     "frage": "Welche Sparte machte 2025 operativen Gewinn?",
@@ -42,10 +42,16 @@
     "richtig": 1,
     "text": "XpresTest verdiente 4,3 Mio. $. Die Spas waren knapp im Minus, die Waxing-Studios deutlich."
   },
+  "zuletzt": [
+    { "datum": "2026-12-21", "art": "verkauf", "text": "XpresSpa und XpresTest an Express Wellness Group abgegeben, Grundpreis 13 Mio. $. Im Kern bleiben die Studios außerhalb der Flughäfen.", "beleg": [4] },
+    { "datum": "2026-12-21", "art": "chefwechsel", "text": "CEO Ezra Ernst und Finanzchef Ian Brown gehen. Bruce Bernstein führt als Executive Chairman, Kaitlyn Arsenault ist Interims-Finanzchefin.", "beleg": [4] },
+    { "datum": "2026-10-07", "art": "boerse", "text": "Nasdaq-Bescheid: Aktie 30 Handelstage unter 1 $. Frist bis 5.4.2027 (Regel 5550(a)(2)); der Handel läuft weiter.", "beleg": [3] }
+  ],
   "belege": [
     { "titel": "XWELL: Jahresbericht 2025 (Form 10-K, Sparten in Anhang 13)", "url": "https://www.sec.gov/Archives/edgar/data/1410428/000110465926038330/xwel-20251231x10k.htm", "abgerufen": "2026-12-07" },
     { "titel": "SEC EDGAR: Berichte von XWELL, Inc.", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1410428&type=10-K", "abgerufen": "2026-12-07" },
     { "titel": "XWELL: Form 8-K vom 29.10.2026 (Aktionäre billigen Verkauf, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1410428/000110465926120195/tm2628549d1_8k.htm", "abgerufen": "2026-12-09" },
-    { "titel": "XWELL: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1410428/000110465926131163/xwel-20260930x10q.htm", "abgerufen": "2026-12-09" }
+    { "titel": "XWELL: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1410428/000110465926131163/xwel-20260930x10q.htm", "abgerufen": "2026-12-09" },
+    { "titel": "XWELL: Form 8-K vom 21.12.2026 (Vollzug der Abgabe und Führungswechsel, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1410428/000110465926139730/tm2632453d1_8k.htm", "abgerufen": "2026-12-27" }
   ]
 }
