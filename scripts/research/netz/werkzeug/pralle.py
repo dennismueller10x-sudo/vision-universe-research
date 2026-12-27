@@ -25,6 +25,13 @@ def rep(k):
       f=Z.pf(b['accn'])
       if f:R[k].append((b['eingereicht'],E(n(open(f).read()))))
   return R[k]
+AC={}
+for _k,_f in Z.F.items():
+  for _b in _f.get('berichte',[]):AC[_b['accn'].replace('-','')]=(_k,_b['eingereicht'])
+def url_bericht(u,q):  # Zitat aus dem Jahresbericht einer dritten Firma
+  m=re.search(r'/(\d{18})/',u or '')
+  if not m or m[1] not in AC:return None
+  k,d=AC[m[1]];return k+' '+d if any(q in x for _,x in rep(k)) else None
 S={};off=[]
 for p,A in D.items():
   gp=p.replace('alle/','alle/gep/')
@@ -34,6 +41,7 @@ for p,A in D.items():
     e['weg']=c;e['nach']=alt.get((e['mitte'],e['firma'],e['art'],e['zitat']))
     if not e['nach'] and len(q)>14:
       if q in E(t):e['nach']='quelle'
+      elif url_bericht(e['url'],q):e['nach']='bericht '+url_bericht(e['url'],q)
       else:
         for k in(e['mitte'],e['ticker']):
           for d,x in rep(k):

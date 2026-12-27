@@ -132,7 +132,8 @@ for p in sorted(glob.glob(S+'netz/alle/gep/aus-*.json')):
     if si.get('art_neu'):e['art']=si['art_neu'];st['art neu']+=1;e['anteil']=None if si['art_neu']!='kunde' else e['anteil']
     if si.get('satz_neu'):e['was']=si['satz_neu'];st['satz neu']+=1
     if z.get('satz_neu'):e['was']=z['satz_neu']
-    if si.get('urteil')=='anteil' and not('Miet' in e['was'] and e['art']=='kunde'):e['anteil']=None
+    ver={e['mitte'],e['ticker']}&{'STAG','ARE','SKT','MAC','EPRT','TRNO'}  # Tabellenkopf im Jahresbericht geprüft: Anteil an der Jahresmiete
+    if si.get('urteil')=='anteil' and not('Miet' in e['was'] and e['art']=='kunde') and not ver:e['anteil']=None
     g=e['mitte'];art=e['art'];fi=e['firma']
     if art=='beteiligung':
       j=jvteil(e)
@@ -146,7 +147,7 @@ for p in sorted(glob.glob(S+'netz/alle/gep/aus-*.json')):
     v=e['anteil'] if art in('kunde','lieferant') else None
     if v and not re.search(r'(?<![\d.])'+re.escape('%g'%float(v))+r'(?!\d|\.\d)',e['zitat']):st['ohne Zahl']+=1;v=None
     q=q.replace('NVIDIA','Nvidia');w=e['was'].replace('NVIDIA','Nvidia');d=e['datum'] or ''
-    x=[g,{'kunde':0,'lieferant':1,'beteiligung':2,'gehalten':2,'gemeinsam':3}[art],p2,float(v) if v else None,('Miete' if re.search(r'\b(rent|ABR|ABMR|lease)',e['zitat']+e['was'].replace('Miet','rent'),re.I) else 'Umsatz') if v else None,e.get('jahr'),w,e['zitat'],e['url'],d,q,1 if e['angekuendigt'] else 0]
+    x=[g,{'kunde':0,'lieferant':1,'beteiligung':2,'gehalten':2,'gemeinsam':3}[art],p2,float(v) if v else None,('Miete' if ver or re.search(r'\b(rent|ABR|ABMR|lease)',e['zitat']+e['was'].replace('Miet','rent'),re.I) else 'Umsatz') if v else None,e.get('jahr'),w,e['zitat'],e['url'],d,q,1 if e['angekuendigt'] else 0]
     if art=='gehalten' or (v and art=='lieferant'):x[0],x[2]=p2,g
     if v and art=='lieferant':x[1]=0
     D.append(x);st['drin']+=1
@@ -170,7 +171,16 @@ ZU={'Anthropic':'ANT','McKesson Drug':'MCK','Merck Sharp & Dohme':'MRK','Northro
 zu={'x:'+a:t for a,t in ZU.items()};zu|={v[0]:t for t,v in ID.items() if t in G and v[0].startswith('x:')}
 for x in D:
   for i in(0,2):x[i]=zu.get(x[i],x[i])
-D=[x for x in D if x[0]!=x[2]]
+# Aktiengattungen und zweite Schreibweisen derselben Firma; danach gleiche Verbindung nur einmal
+GL={'MKC-V':'MKC','BF-A':'BF-B','CCZ':'CMCSA','x:ASML':'ASML','x:Sysco':'SYY',"x:McDonald's":'MCD','x:Booking Holdings':'BKNG','x:Arm Holdings':'ARM','x:Paramount Skydance':'SKYD',"x:Victoria's Secret":'VSXY','x:U-Haul':'UHAL-B',"x:Domino's Pizza Group":'DPZ','x:EchoStar':'ECHO',"x:Southern Glazer's Wine & Spirits":"x:Southern Glazer's"}
+GN=set(GL)|set(GL.values());gs=set();D2=[]
+for x in D:
+  for i in(0,2):x[i]=GL.get(x[i],x[i])
+  k=(x[0],x[1],x[2])
+  if (x[0] in GN or x[2] in GN) and k in gs:continue
+  gs.add(k);D2.append(x)
+D=[x for x in D2 if x[0]!=x[2]]
+nm['x:EQT']='EQT (Investmentfirma)';nm["x:Southern Glazer's"]="Southern Glazer's"
 KURZ.update(FN='Fabrinet',HPQ='HP')
 for x in D:
   for t in(x[0],x[2]):
@@ -194,6 +204,7 @@ for t,c in ST.items():
   elif t in KURZ and t in G:
     w=nm[t].split();KURZ[t]=nm[t] if len(nm[t])<11 else w[0] if 3<len(w[0])<11 else t
 KURZ.update({'COKE':'Coke Cons.','QSR':'RBI','CW':'Curtiss-W.','ANT':'Anthropic','HONA':'Honeyw. A.','BRK-B':'Berkshire','KO':'Coca-Cola','CMCSA':'Comcast','JNJ':'J&J','PG':'P&G'})
+nm['EQT']='EQT Corporation';nm['OBDC']='Blue Owl Capital Corp (OBDC)'
 ben={t for x in D for t in(x[0],x[2])};nm={t:v for t,v in nm.items() if t in ben};KURZ={t:v for t,v in KURZ.items() if t in ben}
 print('ohne Namen',[t for t,v in nm.items() if v==t]);json.dump({'n':nm,'e':D,'k':KURZ},open(S+'entwurf6/daten.json','w'),ensure_ascii=False,separators=(',',':'))
 js=open(S+'netz6.js').read().replace('/*DATEN*/',json.dumps({'n':nm,'e':D,'k':KURZ},ensure_ascii=False,separators=(',',':')).replace('</','<\\/'))
