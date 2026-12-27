@@ -126,11 +126,9 @@
     if (m.elliott) t.push(mtile("elliott", "Elliott", tonePill(m.elliott.word, m.elliott.countable ? "mid" : "none"),
       m.elliott.countable ? '<div style="text-align:center"><div class="k-num k-lc" style="font-size:28.5px">' + esc(m.elliott.wave || "✓") + '</div><div class="k-xs k-mut k-b7 k-mt4">' + esc(m.elliott.pattern) + "</div></div>"
         : '<svg width="120" height="54" aria-hidden="true"><path class="ak-ew-none" d="M4 44 28 20 44 32 70 8 86 24 116 14" fill="none" stroke-width="2.2" stroke-dasharray="4 5" stroke-linejoin="round"/></svg>'));
-    var an = analystTile(v);
-    if (an) t.push(an);
     return t.join("");
   }
-  function moduleCount(v) { return Object.keys(v.modules).length + (analyseReady() ? 1 : 0) + (v.shortData ? 1 : 0) + (analystOn(v) ? 1 : 0); }
+  function moduleCount(v) { return Object.keys(v.modules).length + (analyseReady() ? 1 : 0) + (v.shortData ? 1 : 0); }
   function moduleNote(v) {
     var tones = ["fundamental", "technical", "hedgefonds"].map(function (k) { return v.modules[k] && v.modules[k].word ? v.modules[k].tone : null; });
     var s = tones.filter(function (x) { return x === "strong"; }).length, w = tones.filter(function (x) { return x === "weak"; }).length;
@@ -554,7 +552,8 @@
     return longest < 8 ? "34px" : "clamp(20px,calc((100vw - 174px) / " + (0.6 * longest).toFixed(2) + "),34px)";
   }
   /* Analysten-Rating (Benzinga, nur angemeldet): Zustand aus assets/vu-analysten.js, Darstellung aus aktie/analysten.js.
-     Kachel im Modul-Raster für jede Aktie (USA und Europa); kommen die Daten nach dem Zeichnen, wird nur sie ersetzt.
+     Breite Karte wie „Geschäftsbericht“ direkt darunter (Owner 27.12.2026), für jede Aktie (USA und Europa); kommen die Daten
+     nach dem Zeichnen, wird nur sie ersetzt.
      Europa: keine Anfrage beim Worker (Benzinga nur US-Börsen), angemeldet „Keine Meldungen“, abgemeldet „Anmelden“.
      Schalter: VUAnalysten.active() (LIVE oder Vorschau ?analysten=an). */
   function analystOn(v) { return !!(v && root.VUAnalysten && root.VUAktieAnalysten && root.VUAnalysten.active()); }
@@ -587,7 +586,7 @@
         '<div class="k-px k-xs k-b7 k-mut k-mt4" id="ak-since" hidden></div>' : "") +
       '<div id="ak-chart" class="k-px" style="margin-top:6px;position:relative;min-height:188px"></div><span id="ak-chart-note" class="ak-sr" aria-live="polite"></span>' +
       storyHtml(v) +
-      '<div id="ak-gb-slot" hidden></div>' +
+      '<div id="ak-gb-slot" hidden></div>' + analystTile(v) +
       (n ? sh("Analyse aus " + n + " Modulen", "") .replace("</h2>", "</h2>" + (note ? '<span style="flex:none;margin-left:10px;white-space:nowrap">' + esc(note) + "</span>" : "")) + '<div class="k-px" id="ak-mods" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">' + modulesHtml(v) + "</div>" : "") +
       (d ? '<div class="k-px k-mt8"><button type="button" class="k-tile k-tap k-fl k-g10" data-ak-sheet="discover" aria-haspopup="dialog" style="padding:12px 14px;text-align:left"><div class="k-hud" style="width:30px;height:30px;border-radius:9px">' + D.icon("discover", 17) + '</div><div class="k-f1"><b class="k-sm">Discover</b><div class="k-xs k-mut" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + (d.best ? "Platz " + d.best.rank + " · " + esc(titleCase(d.best.title)) : "Anlass, Kurs und Unternehmen im Überblick") + "</div></div>" + (d.rows ? '<span class="k-pill">' + d.rows + (d.rows === 1 ? " Reihe" : " Reihen") + "</span>" : "") + "</button></div>" : "") +
       businessHtml(v) +

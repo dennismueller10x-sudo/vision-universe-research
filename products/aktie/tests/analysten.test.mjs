@@ -57,7 +57,8 @@ test("AN-F1 · Angemeldet: eine Anfrage an /v1/analysts/<T>, Fenster mit Spanne,
   assert.doesNotMatch(ohneKurs, /Potenzial/); assert.doesNotMatch(ohneKurs, /Aktienkurs</);
   const tile = win.VUAktieAnalysten.tile(V, st, K);
   assert.match(tile, /id="ak-rat"/); assert.match(tile, /data-ak-sheet="analysten"/); assert.match(tile, /Analysten-Rating/);
-  assert.match(tile, />\+?10 %</); assert.match(tile, /data-tone="strong">Kaufen/); assert.match(tile, /Angabe Dritter/);
+  assert.match(tile, /class="gb-te[^"]*" data-ak-sheet="analysten"/); assert.match(tile, /class="gb-za">\+?10<small>%<\/small>/);
+  assert.match(tile, /class="gb-ch">Konsens Kaufen</); assert.match(tile, /Angabe Dritter/); assert.match(tile, /Kaufen 2 · Halten 1 · Verkaufen 0/);
 });
 
 test("AN-F2 · Ohne Anmeldung: keine Anfrage, nur „Anmelden, um Ratings zu sehen“", async () => {
@@ -99,9 +100,12 @@ test("AN-F5 · Europa (ALV.DE, ref_…): keine Anfrage beim Worker; angemeldet �
   assert.deepEqual(off.calls, []);
 });
 
-test("AN-F6 · Aktienseite: Kachel „Analysten-Rating“ im Modul-Raster mit eigenem Symbol, USA und Europa, kein breiter Knopf mehr", () => {
+test("AN-F6 · Aktienseite: breite Karte „Analysten-Rating“ wie „Geschäftsbericht“ direkt darunter, nicht im Modul-Raster, USA und Europa", () => {
   const app = src("aktie/app.js");
-  assert.match(app, /var an = analystTile\(v\);\n    if \(an\) t\.push\(an\);/);
+  assert.match(app, /'<div id="ak-gb-slot" hidden><\/div>' \+ analystTile\(v\) \+/);
+  assert.doesNotMatch(app, /var an = analystTile\(v\)/);
+  assert.doesNotMatch(app, /\(analystOn\(v\) \? 1 : 0\)/);
+  assert.match(src("aktie/index.html"), /aktie\/bericht\.css/);
   assert.doesNotMatch(app, /analystButton|!v\.eu && root\.VUAnalysten/);
   assert.match(app, /function analystOpt\(v\) \{ return v\.eu \? \{ eu: true \} : undefined; \}/);
   assert.match(app, /if \(id === "analysten"\) return '<svg[^\n]*stroke-width="1\.7"[^\n]*AN_ICON/);
