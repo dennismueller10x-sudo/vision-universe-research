@@ -1,0 +1,71 @@
+/* Geschäftsbericht (aktie/bericht.js): Karte auf der Aktienseite und Fenster mit Karten. Farben aus vu-stock-sheet.css (.vsk). */
+.vsk .gb-slot{margin-top:26px}
+.vsk .gb-te{display:block;width:100%;border-radius:22px;padding:16px;background:#c8f531;color:#101318;text-align:left}
+.vsk .gb-te .k-eb{color:#101318}
+.vsk .gb-t1,.vsk .gb-t3{display:flex;justify-content:space-between;align-items:center}
+.vsk .gb-ch{background:#101318;color:#fff;border-radius:99px;padding:5px 11px;font-size:12.5px;font-weight:800}
+.vsk .gb-t2{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin-top:10px}
+.vsk .gb-tl{display:block;min-width:0}
+.vsk .gb-tt{display:block;margin-top:6px;font-size:13.5px;line-height:1.35;font-weight:700}
+.vsk .gb-tg{display:block;font-size:24px;line-height:1.1;font-weight:900;letter-spacing:-.035em;text-wrap:balance}
+.vsk .gb-mb{display:flex;align-items:flex-end;gap:6px;height:88px;flex:none}
+.vsk .gb-mb i{width:22px;border-radius:6px;background:rgba(0,0,0,.28)}
+.vsk .gb-mb i:last-child{background:#101318}
+.vsk .gb-t3{margin-top:14px;padding-top:12px;border-top:1px solid rgba(0,0,0,.18);font-size:14.5px;font-weight:800}
+.vsk .gb-za{display:block;font-size:46px;line-height:.95;font-weight:900;letter-spacing:-.05em;white-space:nowrap}
+.vsk .gb-za small{margin-left:.22em;font-size:.42em;letter-spacing:-.02em}
+.vsk .gb-za.lang small{display:block;margin:.35em 0 0}
+.vsk .gb-te .gb-za.s3,.vsk .gb-te .gb-za.s4{font-size:38px}
+.vsk .gb-in .gb-za{font-size:76px;margin:10px 0 14px}
+.vsk .gb-in .gb-za.s2{font-size:62px}.vsk .gb-in .gb-za.s3{font-size:52px}.vsk .gb-in .gb-za.s4{font-size:42px}
+.gb-ov.vsk{position:fixed;inset:0;z-index:2147483000;overflow-y:auto;overscroll-behavior:contain;background:var(--k-bg)}
+.gb-ov .gb-stage{max-width:460px;margin:0 auto;padding-top:env(safe-area-inset-top)}
+.gb-ov .gb-oh{display:flex;justify-content:space-between;align-items:center;padding:12px 16px 8px}
+.gb-ov .gb-oh h2{font-size:20px;line-height:1.15;font-weight:900;letter-spacing:-.03em}
+.gb-ov .gb-oh span{font-size:12.5px;font-weight:600;color:var(--k-mut)}
+.gb-ov .gb-zu{flex:none;width:44px;height:44px;border-radius:99px;background:var(--k-card);font-size:16px;text-align:center}
+.gb-ov .gb-pg{display:flex;gap:4px;padding:4px 16px 12px}
+.gb-ov .gb-pg i{flex:1;height:4px;border-radius:9px;background:var(--k-track)}
+.gb-ov .gb-pg i.an{background:var(--k-ink)}
+.gb-ov .gb-de{position:relative;display:flex;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding:0 16px;scrollbar-width:none}
+.gb-ov .gb-de::-webkit-scrollbar{display:none}
+.gb-ov .gb-ka{flex:0 0 calc(100% - 22px);display:flex;scroll-snap-align:center;scroll-snap-stop:always;border-radius:30px;min-height:min(600px,calc(100dvh - 210px))}
+.gb-ov .gb-in{flex:1;min-width:0;display:flex;flex-direction:column;padding:22px 20px 18px}
+.gb-ov .gb-in[hidden]{display:none}
+.gb-ov .li{background:#c8f531;color:#101318}
+.gb-ov .du{background:#101112;color:#fff}
+:root[data-theme=dark] .gb-ov .du{background:#fff;color:#101318}
+.gb-ov .gr{background:var(--k-card);color:var(--k-ink)}
+.gb-ov .gb-ke{display:flex;justify-content:space-between;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;opacity:.75}
+.gb-ov h3{margin:4px 0 0;font-size:25px;line-height:1.08;font-weight:900;letter-spacing:-.035em;text-wrap:balance;overflow-wrap:break-word;hyphens:auto}
+.gb-ov h3.xl{margin:22px 0 6px;font-size:36px;line-height:1.03}
+.gb-ov .gb-in p{margin:14px 0 16px;font-size:16px;line-height:1.48;font-weight:500}
+.gb-ov .gb-in p.gb-gk{margin:auto 0;padding:14px 0;font-size:25px;line-height:1.2;font-weight:800;letter-spacing:-.025em;text-wrap:pretty}
+.gb-ov .gb-in p.gb-gk.s2{font-size:22px}.gb-ov .gb-in p.gb-gk.s3{font-size:19.5px}
+.gb-ov .gb-fu{display:flex;justify-content:space-between;font-size:15px;font-weight:800}
+.gb-ov .gb-was{margin-top:16px;font-size:13px;font-weight:800}
+.gb-ov .gb-bal{display:grid;gap:7px;margin-top:8px}
+.gb-ov .gb-bal div{display:grid;grid-template-columns:76px minmax(0,1fr) auto;align-items:center;gap:8px;font-size:13px;font-weight:700}
+.gb-ov .gb-bal i{display:block}
+.gb-ov .gb-bal u{display:block;height:16px;border-radius:5px;background:currentColor;opacity:.3}
+.gb-ov .gb-bal .j u{opacity:1;background:#c8f531}
+.gb-ov .li .gb-bal .j u,:root[data-theme=dark] .gb-ov .du .gb-bal .j u{background:#101318}
+.gb-ov .gb-bal b{font-weight:800;font-variant-numeric:tabular-nums;text-align:right}
+.gb-ov.vsk .gb-or{margin-top:auto;min-height:50px;flex:none;border-radius:99px;background:#101318;color:#fff;font-size:15px;font-weight:800;text-align:center}
+.gb-ov.vsk .du .gb-or{background:#c8f531;color:#101318}
+.gb-ov.vsk .gr .gb-or{background:var(--k-hi);color:var(--k-on-hi)}
+.gb-ov .gb-ps{overflow-y:auto;max-height:min(470px,calc(100dvh - 340px));margin:12px 0;border-radius:14px}
+.gb-ov .gb-pa{margin-top:10px;padding:14px 16px 8px;border-radius:14px;background:#fffdf8;color:#1a1a1a}
+.gb-ov .gb-pa:first-child{margin-top:0}
+.gb-ov .gb-ph{display:flex;justify-content:space-between;gap:10px;margin-bottom:11px;padding-bottom:7px;border-bottom:1px solid #ddd8cb;font:600 11px Georgia,serif;color:#5d5a52}
+.gb-ov .gb-pa s{display:block;height:5px;margin:6px 0;border-radius:9px;background:#e6e1d5}
+.gb-ov blockquote{margin:10px 0;font:500 15.5px/1.65 Georgia,"Times New Roman",serif;overflow-wrap:anywhere}
+.gb-ov mark{background:#d5fa52;color:inherit;padding:.12em .1em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.gb-ov .gb-pa a{display:inline-flex;align-items:center;min-height:44px;font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.gb-ov .gb-nv{display:flex;justify-content:center;gap:10px;padding:12px}
+.gb-ov .gb-nv button{width:52px;height:44px;border-radius:99px;background:var(--k-card);font-size:22px;text-align:center}
+.gb-ov .gb-nv button:disabled{opacity:.35;cursor:default}
+.gb-ov .gb-hin{padding:6px 16px calc(24px + env(safe-area-inset-bottom));font-size:12.5px;line-height:1.45;color:var(--k-mut)}
+.gb-ov :is(button,a,.gb-de,.gb-ps):focus-visible,.vsk .gb-te:focus-visible{outline:3px solid var(--k-hi);outline-offset:2px}
+.gb-ov .li :is(button,.gb-ps):focus-visible{outline-color:#101318}.gb-ov .du :is(button,.gb-ps):focus-visible{outline-color:currentColor}
+@media(min-width:760px){.vsk .gb-te{max-width:560px}.gb-ov.vsk{background:rgba(0,0,0,.62);padding:24px 0}.gb-ov .gb-stage{background:var(--k-bg);border-radius:34px;padding-top:6px}}
