@@ -1,25 +1,25 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "ALP",
-  "stand": "2026-12-09",
-  "datenstand": "2025-03-31",
+  "stand": "2026-12-27",
+  "datenstand": "2026-03-31",
   "hook": "Erst Krebsforschung, dann Krypto, jetzt KI-*Chips* zur Miete.",
   "satz": "Alpha Compute (früher Portage Biotech, dann AlphaTON Capital) kauft NVIDIA-Grafikchips und vermietet deren Rechenleistung für KI-Anwendungen.",
   "karte": "KI-Rechenleistung zur Miete",
   "bausteine": [
     { "icon": "chip", "name": "NVIDIA-Chips" },
     { "icon": "building", "name": "Rechenzentren" },
-    { "icon": "coin", "name": "TON-Bestand" }
+    { "icon": "bolt", "name": "Gasstandort" }
   ],
   "staerken": [
-    { "icon": "cal", "titel": "Fester Mietvertrag", "kurz": "32,2 Mio. $ über zwei Jahre.", "text": "Der erste Cluster ALPHA-01 mit 504 NVIDIA-B200-Chips in Kanada ist an ein KI-Forschungslabor vermietet, 16,1 Mio. $ pro Jahr." },
-    { "icon": "bolt", "titel": "Strom aus Wasserkraft", "kurz": "Kanada und Schweden.", "text": "Die Rechenzentren für ALPHA-01 und den geplanten Cluster ALPHA-02 mit 576 B300-Chips laufen mit Strom aus Wasserkraft." },
+    { "icon": "cal", "titel": "Feste Mietverträge", "kurz": "81,7 Mio. $ Vertrag über vier Jahre.", "text": "ALPHA-01 in Kanada bringt laut Firma 16,1 Mio. $ pro Jahr. Für ALPHA-03 in Missouri wurde im Oktober 2026 ein Vierjahresvertrag über 81,7 Mio. $ geschlossen." },
+    { "icon": "bolt", "titel": "Strom aus Wasserkraft", "kurz": "Kanada und Schweden.", "text": "ALPHA-01 in Kanada und ALPHA-02 in Schweden: Rechenzentren mit Wasserkraft. Für ALPHA-02, im Oktober 2026 noch im Aufbau, meldete die Firma einen Vertrag über 71,9 Mio. $." },
     { "icon": "lock", "titel": "Vertrauliches Rechnen", "kurz": "Daten bleiben verschlüsselt.", "text": "Eine eigene Software lässt KI-Aufgaben so laufen, dass selbst der Betreiber Daten und Modell nicht einsehen kann, etwa für Telegrams Netz Cocoon." }
   ],
   "risiken": [
     { "icon": "wallet", "titel": "Zweifel am Fortbestand", "kurz": "Hinweis des Abschlussprüfers.", "text": "Der Prüfer des Jahresabschlusses zum 31.03.2026 sieht erhebliche Zweifel am Fortbestand. Im Geschäftsjahr bis 31.03.2026: Nettoverlust 38,6 Mio. $, Umsatz erst 0,1 Mio. $." },
-    { "icon": "users", "titel": "Ein Großkunde", "kurz": "Viel hängt an einem Vertrag.", "text": "Ein großer Teil der Einnahmen kommt aus einem einzigen Mietvertrag. Endet er oder wird er nicht verlängert, fällt viel Umsatz weg." },
-    { "icon": "coin", "titel": "Schwankende Kryptowerte", "kurz": "TON-Bestand teils gesperrt.", "text": "Alpha Compute hält viele TON-Token. Ihr Wert schwankt stark, und ein großer Teil darf wegen Sperrfristen noch nicht verkauft werden." }
+    { "icon": "users", "titel": "Wenige Großkunden", "kurz": "Viel hängt an wenigen Verträgen.", "text": "Die Mieteinnahmen hängen an wenigen großen Verträgen, ALPHA-03 soll laut Firma erst Anfang 2027 starten. Fällt ein Kunde aus, fehlt viel Umsatz." },
+    { "icon": "clock", "titel": "Energie noch im Aufbau", "kurz": "Gasstandort braucht Genehmigung.", "text": "Die Ölförderung am neuen Standort in Pennsylvania soll laut Firma erst starten, wenn die Umweltbehörde sie als Betreiber genehmigt hat." }
   ],
   "quiz": {
     "frage": "Womit beschäftigte sich die Firma vor 2025 unter dem Namen Portage Biotech?",
@@ -27,9 +27,18 @@
     "richtig": 0,
     "text": "Portage Biotech entwickelte Krebsmittel. 2025 kam der Schwenk zu Krypto, 2026 zur KI-Rechenleistung. Nov. 2026: Kauf eines Gasstandorts, 5,5 Mio. $."
   },
+  "zuletzt": [
+    { "datum": "2026-11-19", "art": "uebernahme", "text": "Kauf des Gasstandorts Alpha Energy 02 in Pennsylvania abgeschlossen (Kaufpreis 5,5 Mio. $).", "beleg": [6] },
+    { "datum": "2026-10-14", "art": "sonstiges", "text": "Vierjahresvertrag über 81,7 Mio. $ für den Cluster ALPHA-03 in Missouri; Lieferung laut Firma Anfang 2027.", "beleg": [4] },
+    { "datum": "2026-07-15", "art": "ergebnis", "text": "Geschäftsjahr bis 31.03.2026: Nettoverlust 38,6 Mio. $ nach 6,8 Mio. $ im Jahr davor.", "beleg": [3] }
+  ],
   "belege": [
     { "titel": "Alpha Compute: Jahresbericht Form 20-F zum Geschäftsjahr bis 31.03.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1095435/000117184326004704/f20f_070826.htm", "abgerufen": "2026-12-07" },
     { "titel": "Alpha Compute: Änderung zum Jahresbericht Form 20-F/A (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1095435/000117184326005284/f20fa_072626.htm", "abgerufen": "2026-12-07" },
-    { "titel": "Alpha Compute: Kauf des Standorts Alpha Energy 02 Campus, Pennsylvania (Form 6-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1095435/000117184326007590/f6k_111826.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Alpha Compute: Kauf des Standorts Alpha Energy 02 Campus, Pennsylvania (Form 6-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1095435/000117184326007590/f6k_111826.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Alpha Compute: Telefonkonferenz zum Geschäftsjahr 2026, Mitschrift (Webull)", "url": "https://www.webull.com/news/15241542430843904", "abgerufen": "2026-12-27" },
+    { "titel": "Alpha Compute: Vierjahresvertrag für ALPHA-03 (GlobeNewswire, 14.10.2026)", "url": "https://finviz.com/news/402250/alpha-compute-signs-binding-gpu-contract-leasing-alpha-03-cluster-under-four-year-817-million-agreement-in-its-missouri-superintelligence-factory", "abgerufen": "2026-12-27" },
+    { "titel": "Alpha Compute: Vertrag für ALPHA-02 in Schweden (GlobeNewswire, 06.10.2026)", "url": "https://finviz.com/news/399194/alpha-compute-corp-signs-agreement-with-ai-platform-to-deliver-compute-via-its-alpha-02-cluster-in-sweden-with-a-total-value-of-719-million", "abgerufen": "2026-12-27" },
+    { "titel": "Alpha Compute: Abschluss des Kaufs Alpha Energy 02 Campus (GlobeNewswire, 19.11.2026)", "url": "https://finviz.com/news/425158/alpha-compute-completes-asset-acquisitions-for-alpha-energy-02-campus-in-western-pennsylvania-securing-430mw-of-natural-gas-power", "abgerufen": "2026-12-27" }
   ]
 }

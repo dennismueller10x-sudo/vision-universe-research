@@ -171,6 +171,7 @@ export const ISSUERS = [
   ["uniactive", "Union Investment", /^UNI/],
 ];
 export function issuerOf(name, collectorId) {
+  if (collectorId === "franklin" && /^FIRST TRUST/i.test(String(name || ""))) collectorId = "firsttrust"; // Xetra-Kuerzel "FT" (bis 27.12.2026 falsch zugeordnet)
   if (collectorId) { const x = ISSUERS.find((i) => i[0] === collectorId); return [collectorId, x ? x[1] : collectorId]; }
   const n = String(name || "").toUpperCase().replace(/&AMP;/g, "&").replace(/®/g, "").trim();
   for (const [id, label, re] of ISSUERS) if (re.test(n)) return [id, label];

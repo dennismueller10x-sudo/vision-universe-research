@@ -80,6 +80,13 @@ nicht nur, ob ein Abruf technisch möglich ist, sondern ob **Anzeige (Redisplay)
    First Trust) werden nicht umgangen. Ohne eigene Positionsliste zeigt ein ETF die Bestände des größten
    physischen ETF auf denselben breiten Index („indexnah“, mit Hinweis), auch über die Schwesterklasse
    derselben Teilfonds-LEI.
+   Ergänzung 27.12.2026 (Owner-Freigabe): Bei UBS, L&G, First Trust und Deka dürfen mit der Angabe „Deutschland,
+   Privatanleger“ (Positionslisten seit 23.12.2026) auch die ETF-Kurse, also Anteilswerte, abgerufen werden. Der Satz oben zu den
+   Zielgruppen-Sperren gilt für diese vier insoweit nicht mehr. Umfang genau diese Anbieter und diese Angabe: nie „professionell“, kein
+   Login, kein Captcha, kein vorgetäuschter Browser, nach der ersten Sperre (403/429) Schluss für den Anbieter. Vanguard,
+   WisdomTree und Fidelity bleiben ausgenommen. Genutzt: L&G und First Trust (öffentliche Preisdateien), Deka nur der
+   Anteilspreis der Fondsseite (der Dialog verlangt die Zustimmung zu Nutzungsbedingungen und wird nicht bestätigt).
+   UBS derzeit nicht (HTTP 403 beim Probeabruf).
 6. **ESMA FIRDS** (Finanzinstrumente-Referenzdaten, `registers.esma.europa.eu`, Datei FULINS_C): öffentlich
    und frei. Quelle des ETF-Universums der ETF-Welt (`scripts/vorsorge/ucits-universe.mjs`): ISIN, Name,
    CFI, Emittenten-LEI und die Handelsplätze (HAMN = LS Exchange/Trade Republic, MUND = gettex/Scalable,

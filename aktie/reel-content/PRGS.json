@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "PRGS",
-  "stand": "2026-12-17",
+  "stand": "2026-12-27",
   "datenstand": "2026-08-31",
   "hook": "Hinter MOVEit, OpenEdge und ShareFile steckt dieselbe *Firma*.",
   "satz": "Ein Softwarehaus für Unternehmens-IT, das vor allem durch Zukäufe wächst, zuletzt Domo (2026). Seit Dezember 2026 ist Loren Jarrett Chefin.",
@@ -27,14 +27,14 @@
     "text": "Durch den Kauf von ShareFile stieg der SaaS-Umsatz 2025 auf 287,9 Mio. $, das sind 29 % des Umsatzes."
   },
   "staerken": [
-    { "icon": "loop", "titel": "Wiederkehrende Erlöse", "kurz": "873 Mio. $ jährlich wiederkehrend.", "text": "Ende August 2026 lagen die jährlich wiederkehrenden Erlöse (ARR) bei 873 Mio. $. Der Umsatz der neun Monate bis August 2026 betrug 747,3 Mio. $." },
-    { "icon": "lock", "titel": "Treue Kunden", "kurz": "Netto-Bindungsrate rund 99 %.", "text": "Bestandskunden zahlen im Folgejahr in Summe etwa gleich viel. Im Quartal bis August 2026 lag die Rate bei 99 %." },
+    { "icon": "loop", "titel": "Wiederkehrende Erlöse", "kurz": "Rund 1.152 Mio. $ jährlich wiederkehrend.", "text": "Ende November 2026 lagen die jährlich wiederkehrenden Erlöse (ARR) laut vorläufigen Zahlen bei rund 1.152 Mio. $ samt Domo. Ende August waren es 873 Mio. $." },
+    { "icon": "lock", "titel": "Treue Kunden", "kurz": "Netto-Bindungsrate 98 bis 99 %.", "text": "Bestandskunden zahlen im Folgejahr in Summe etwa gleich viel. Ende November 2026 lag die Rate laut Firma geschätzt bei 99 % ohne Domo und 98 % mit Domo." },
     { "icon": "cart", "titel": "Erprobte Zukäufe", "kurz": "Sieben Übernahmen seit 2019.", "text": "Ipswitch, Chef, Kemp, MarkLogic, ShareFile, Nuclia und im September 2026 das KI- und Datengeschäft von Domo für 400 Mio. $." }
   ],
   "risiken": [
     { "icon": "shield", "titel": "Die MOVEit-Lücke", "kurz": "Hackerangriff 2023 wirkt nach.", "text": "Eine 2023 ausgenutzte Sicherheitslücke in MOVEit führte zu Behördenanfragen, drei förmlichen Ermittlungen und Klagen." },
     { "icon": "bank", "titel": "Hohe Schulden", "kurz": "1,23 Mrd. $ langfristige Schulden.", "text": "Ende August 2026 lagen die langfristigen Schulden bei 1,23 Mrd. $. Den Domo-Kauf im September bezahlte Progress mit Bargeld und dem Kreditrahmen." },
-    { "icon": "clock", "titel": "Langsames Wachstum", "kurz": "ARR nur +1 %.", "text": "Im Quartal bis August 2026 wuchsen die wiederkehrenden Erlöse währungsbereinigt nur um 1 %, der Umsatz sank um 2 % auf 246,0 Mio. $." }
+    { "icon": "clock", "titel": "Langsames Wachstum", "kurz": "ARR ohne Domo nur rund +1 %.", "text": "Im Quartal bis November 2026 lag der Umsatz laut vorläufigen Zahlen bei rund 288 Mio. $, unter der Firmenprognose von 297 bis 305 Mio. $. ARR ohne Domo wuchs um rund 1 %." }
   ],
   "quiz": {
     "frage": "Wofür ist das Programm MOVEit gedacht?",
@@ -53,12 +53,36 @@
   "burggraben": {
     "fall": "nische",
     "arten": ["wechselkosten"],
-    "satz": "Partner bauen Anwendungen auf OpenEdge oder betten Progress-Software ein; die Netto-Bindungsrate lag laut Bericht stets bei 99 bis 100 %, ARR 873 Mio. $.",
-    "beleg": [4, 6]
+    "satz": "Partner bauen auf OpenEdge oder betten Progress-Software ein; die Bindungsrate ohne Domo lag Ende November 2026 laut Firma bei 99 %, ARR mit Domo rund 1.152 Mio. $.",
+    "beleg": [4, 6, 9]
   },
   "zuletzt": [
-    { "datum": "2026-09-22", "art": "uebernahme", "text": "KI- und Datenplattform von Domo für rund 400 Mio. $ übernommen, bezahlt aus dem Kreditrahmen.", "beleg": [7, 6] },
-    { "datum": "2026-11-25", "art": "chefwechsel", "text": "Loren Jarrett wird zum 1. Dezember 2026 Chefin; Yogesh Gupta tritt in den Ruhestand.", "beleg": [8] }
+    {
+      "datum": "2026-12-17",
+      "art": "ergebnis",
+      "text": "Vorläufig: Quartal bis November 2026 rund 288 Mio. $ Umsatz, 0,74 $ Verlust je Aktie; Gesamtjahr rund 1.035 Mio. $ nach 977,8 Mio. $.",
+      "beleg": [
+        9,
+        10
+      ]
+    },
+    {
+      "datum": "2026-11-25",
+      "art": "chefwechsel",
+      "text": "Loren Jarrett ist seit 1. Dezember 2026 Chefin; Yogesh Gupta ging in den Ruhestand.",
+      "beleg": [
+        8
+      ]
+    },
+    {
+      "datum": "2026-09-22",
+      "art": "uebernahme",
+      "text": "KI- und Datenplattform von Domo für rund 400 Mio. $ übernommen, bezahlt aus dem Kreditrahmen.",
+      "beleg": [
+        7,
+        6
+      ]
+    }
   ],
   "belege": [
     { "titel": "Pulse 2.0: Progress Software Reports Q3 Revenue Of $246 Million And ARR Reaches $873 Million", "url": "https://pulse2.com/progress-software-reports-q3-revenue-of-246-million-and-arr-reaches-873-million/", "abgerufen": "2026-12-09" },
@@ -69,6 +93,8 @@
     { "titel": "SEC: Meldungsliste Progress Software (10-Q)", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000876167&type=10-Q", "abgerufen": "2026-12-09" },
     { "titel": "Progress Software: Form 10-Q für das Quartal bis 31.08.2026 (ARR, Bindungsrate, Domo)", "url": "https://www.sec.gov/Archives/edgar/data/876167/000087616726000111/prgs-20260831.htm", "abgerufen": "2026-12-17" },
     { "titel": "Progress Software: Form 8-K vom 22.09.2026 (Item 2.01, Abschluss des Domo-Kaufs)", "url": "https://www.sec.gov/Archives/edgar/data/876167/000155278126000497/e26389_prgs-8k.htm", "abgerufen": "2026-12-17" },
-    { "titel": "Progress Software: Form 8-K vom 25.11.2026 (Item 5.02, neue Chefin)", "url": "https://www.sec.gov/Archives/edgar/data/876167/000155278126000571/e26461_prgs-8k.htm", "abgerufen": "2026-12-17" }
+    { "titel": "Progress Software: Form 8-K vom 25.11.2026 (Item 5.02, neue Chefin)", "url": "https://www.sec.gov/Archives/edgar/data/876167/000155278126000571/e26461_prgs-8k.htm", "abgerufen": "2026-12-17" },
+    { "titel": "Progress Software: vorläufige Ergebnisse viertes Quartal und Geschäftsjahr 2026 (17.12.2026)", "url": "https://finviz.com/news/434976/progress-software-announces-preliminary-fourth-quarter-and-fiscal-year-2026-results", "abgerufen": "2026-12-27" },
+    { "titel": "Progress Software: SEC-XBRL-Daten Umsatz (Geschäftsjahr 2025)", "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000876167/us-gaap/RevenueFromContractWithCustomerExcludingAssessedTax.json", "abgerufen": "2026-12-27" }
   ]
 }

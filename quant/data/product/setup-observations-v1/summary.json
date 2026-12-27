@@ -3,7 +3,7 @@
  "engineVersion": "vu-setup-1.0.0",
  "mappingVersion": "setup-mapping-1.0.0",
  "methodologyVersion": "setup-state-v1.0.0",
- "generatedAt": "2026-12-25T17:48:39.000Z",
+ "generatedAt": "2026-12-27T10:52:33.000Z",
  "asOf": "2026-12-24",
  "approval": {
   "state": "APPROVED",
@@ -323,11 +323,11 @@
    "predicateHash": null
   }
  ],
- "universe": 5322,
- "observed": 5322,
+ "universe": 5323,
+ "observed": 5323,
  "unavailable": 0,
  "stateCounts": {
-  "NO_SETUP": 4373,
+  "NO_SETUP": 4374,
   "WATCH": 440,
   "SETUP_FORMING": 498,
   "CONFIRMED": 11,
@@ -338,7 +338,7 @@
  },
  "ruleCounts": {
   "setup.forming.complete-setup-awaiting-trigger": 498,
-  "setup.none.fallback": 4373,
+  "setup.none.fallback": 4374,
   "setup.watch.bullish-trend": 346,
   "setup.watch.confirmed-structure-near-high": 94,
   "setup.confirmed.structure-trend-volume": 11
@@ -428,7 +428,7 @@
  "inputs": {
   "technical": {
    "artifact": "technical-product-artifact-1.0.0",
-   "instruments": 5322
+   "instruments": 5323
   }
  },
  "shards": [
@@ -1063,24 +1063,24 @@
  "observationDrift": {
   "asOf": "2026-12-24",
   "publishedHash": "fdc68e6ba785e4c6fd2515b159b6b50d",
-  "recomputedHash": "6276735817a15c2d953c78cb9c1b3a8c",
+  "recomputedHash": "84f4cc2368386ae56dd266538a90187a",
   "rowsPublished": 5256,
-  "rowsToday": 5256,
-  "rowsAdded": 0,
+  "rowsToday": 5264,
+  "rowsAdded": 8,
   "rowsChanged": 1,
   "addedOnly": false,
   "columnsDiffer": false,
   "note": "Die veroeffentlichte Beobachtung bleibt unveraendert. Sie wurde an diesem Stichtag veroeffentlicht und wird nicht durch eine heutige Neuberechnung ersetzt - auch nicht durch eine, die nur Zeilen hinzufuegen wuerde."
  },
  "staleBundles": {
-  "count": 66,
+  "count": 59,
   "cutoff": "2026-12-24",
   "rule": "Bundles mit dataCutoff vor dem Stichtag gehen nicht in die Beobachtung dieses Stichtags ein.",
   "byDataCutoff": {
    "2026-12-02": 5,
    "2026-12-04": 4,
    "2026-12-08": 2,
-   "2026-12-23": 8,
+   "2026-12-23": 1,
    "2026-11-13": 2,
    "2026-11-20": 3,
    "2026-11-27": 4,
@@ -1168,10 +1168,6 @@
     "dataCutoff": "2026-11-17"
    },
    {
-    "ticker": "CNO-P-A",
-    "dataCutoff": "2026-12-23"
-   },
-   {
     "ticker": "CRMT",
     "dataCutoff": "2026-12-01"
    },
@@ -1196,20 +1192,8 @@
     "dataCutoff": "2026-12-22"
    },
    {
-    "ticker": "F-P-B",
-    "dataCutoff": "2026-12-23"
-   },
-   {
-    "ticker": "F-P-D",
-    "dataCutoff": "2026-12-23"
-   },
-   {
     "ticker": "FULC",
     "dataCutoff": "2026-12-14"
-   },
-   {
-    "ticker": "GL-P-D",
-    "dataCutoff": "2026-12-23"
    },
    {
     "ticker": "GPMT-P-A",
@@ -1306,6 +1290,22 @@
    {
     "ticker": "SLE",
     "dataCutoff": "2026-12-02"
+   },
+   {
+    "ticker": "SPKLU",
+    "dataCutoff": "2026-10-13"
+   },
+   {
+    "ticker": "SPKLW",
+    "dataCutoff": "2026-10-13"
+   },
+   {
+    "ticker": "SST",
+    "dataCutoff": "2026-12-02"
+   },
+   {
+    "ticker": "SSTI",
+    "dataCutoff": "2026-11-27"
    }
   ]
  }
