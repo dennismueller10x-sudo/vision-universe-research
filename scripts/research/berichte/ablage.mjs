@@ -41,9 +41,22 @@ export async function auswertung(s3, sealed, name) {
   if (!(await s3.get(k))?.equals(buf)) throw new Error("Rueckpruefung fehlgeschlagen");
   return { firmen: firmen.length, aussagen: firmen.reduce((s, f) => s + f.aussagen.length, 0) };
 }
+/* Messwerte der Berichtshistorie (historie.mjs): genau 12 Teile, sonst wird nicht geladen. */
+export async function historie(s3, ziel) {
+  const f = fs.readdirSync(ziel).filter((x) => /^teil-\d+\.json$/.test(x));
+  for (const x of f) await s3.put(PRAEFIX + "historie/" + x + ".gz", zlib.gzipSync(fs.readFileSync(path.join(ziel, x))), gz);
+  return { teile: f.length };
+}
+export async function historieLaden(s3, ziel) {
+  fs.mkdirSync(ziel, { recursive: true });
+  for (let i = 0; i < 12; i++) { const b = await s3.get(PRAEFIX + "historie/teil-" + i + ".json.gz"); if (!b) throw new Error("Teil " + i + " fehlt"); fs.writeFileSync(path.join(ziel, "teil-" + i + ".json"), zlib.gunzipSync(b)); }
+  return { teile: 12 };
+}
 if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
   const arg = (n) => (process.argv.find((a) => a.startsWith("--" + n + "=")) || "").slice(n.length + 3), s3 = createS3DriverFromEnv(process.env);
   if (process.argv[2] === "texte") console.log(JSON.stringify(await texte(s3, arg("ziel"))));
   else if (process.argv[2] === "auswertung") console.log(JSON.stringify(await auswertung(s3, fs.readFileSync(arg("datei"), "utf8"), arg("name"))));
-  else { console.error("texte oder auswertung"); process.exit(2); }
+  else if (process.argv[2] === "historie") console.log(JSON.stringify(await historie(s3, arg("ziel"))));
+  else if (process.argv[2] === "historie-laden") console.log(JSON.stringify(await historieLaden(s3, arg("ziel"))));
+  else { console.error("texte, auswertung, historie oder historie-laden"); process.exit(2); }
 }
