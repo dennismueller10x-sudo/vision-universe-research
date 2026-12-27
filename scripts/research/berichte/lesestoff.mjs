@@ -37,6 +37,12 @@ export function lesestoff(f, neu, alt, a, b, textNeu, textAlt) {
     if (d.text) o += "\n## Item " + k + " neu (" + d.gewaehlt + " von " + d.gesamt + ")\n" + d.text + "\n";
     if (w.text) o += "\n## Item " + k + " weggefallen (" + w.gewaehlt + " von " + w.gesamt + ")\n" + w.text + "\n";
   }
+  /* Freier Aufbau (GE, Intel, Banken): fehlt Risiko- oder Lageteil, zaehlt der Vergleich ueber den ganzen Bericht. */
+  if (["1A", "7"].some((k) => !(a[k]?.length > 3000) || !(b[k]?.length > 3000))) {
+    const d = auswahl(neueSaetze(textNeu, textAlt), 24000), w = auswahl(neueSaetze(textAlt, textNeu), 6000);
+    zahl.ganz = [d.gewaehlt, d.gesamt, w.gewaehlt, w.gesamt];
+    o += "\n## Ganzer Bericht neu (" + d.gewaehlt + " von " + d.gesamt + ")\n" + d.text + "\n\n## Ganzer Bericht weggefallen (" + w.gewaehlt + " von " + w.gesamt + ")\n" + w.text + "\n";
+  }
   for (const [n, t] of [["NEU", textNeu], ["ALT", textAlt]]) o += "\n## Schluesselsaetze im Bericht " + n + "\n" + auswahl(saetze(t).filter((s) => SCHLUESSEL.test(s)), 3000).text + "\n";
   return { text: o, zahl };
 }
