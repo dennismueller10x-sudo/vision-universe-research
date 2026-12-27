@@ -1,6 +1,6 @@
 {
  "schemaVersion": "backtest-research-1.3.0",
- "asOf": "2026-12-20",
+ "asOf": "2026-12-27",
  "runner": "backtest-runner-1.0.0",
  "label": "Forschung, nicht zertifiziert",
  "audience": "INTERNAL",
@@ -374,7 +374,7 @@
   "definition": "Ein Backtest gilt als zertifiziert, wenn er nachvollziehbar rückwärts gerechnet ist (Research-Runner, Ergebnisvertrag v2, Ergebnis-Hash) und die für seine Art zulässigen Robustheitsprüfungen besteht (kinds.*.robustness: Monte Carlo, Walk-Forward, spätere Testfenster, Marktlage, Sensitivität). Kein hartes Gate des Prüfstands (Point-in-Time, Look-ahead) darf verletzt sein. Zertifiziert heißt nicht profitabel: ein zertifizierter Backtest darf schwache oder negative Ergebnisse zeigen. Jahre vorwärts gesammelter Daten sind keine Voraussetzung; Historie, Überlebende, Renditebasis und das Ergebnis der Regel werden offengelegt.",
   "forward": {
    "file": "quant/data/product/backtest-certification-v1.json",
-   "asOf": "2026-12-19",
+   "asOf": "2026-12-25",
    "methodology": "backtest-certification-1.1.0"
   },
   "kinds": {
@@ -690,7 +690,7 @@
      {
       "id": "hard:pit",
       "state": "PASS",
-      "value": "58 von 58 geprüft",
+      "value": "62 von 62 geprüft",
       "reason": null
      },
      {
@@ -705,13 +705,13 @@
       "id": "historyDates",
       "label": "veröffentlichte Stichtage",
       "reason": "SETUP_HISTORY_TOO_SHORT",
-      "value": 58
+      "value": 62
      },
      {
       "id": "historySpan",
       "label": "Spanne der Historie",
       "reason": "SETUP_HISTORY_SPAN_TOO_SHORT",
-      "value": "99 Tage"
+      "value": "105 Tage"
      },
      {
       "id": "completedOutcomes",
@@ -820,7 +820,7 @@
       "id": "factorHistory",
       "label": "Monate mit Faktor-Snapshots",
       "reason": "FACTOR_HISTORY_TOO_SHORT",
-      "value": "4 (58 Stände seit 2026-09-23)"
+      "value": "4 (62 Stände seit 2026-09-23)"
      }
     ],
     "forwardStatus": "COLLECTING_HISTORY"
@@ -1132,7 +1132,7 @@
        "interval95": null
       }
      ],
-     "regimeResultHash": "1ca8c3e9aaee8608a6b84cb46ccbe7f2c5d7935117d87666b666ab8f805c0a38",
+     "regimeResultHash": "e50fe4071044372f7dd065f0ffe232b10ba336b9f4c973f7bf812f00391a45c3",
      "verdict": "LIMITED",
      "basis": "Marktlagen mit mindestens 5 Fällen im Plus; Vergleich: mittlerer Vorsprung je Fall gegen den S&P 500; nur heutige Überlebende, ohne delistete Titel",
      "robustness": "PROVEN",
@@ -1217,7 +1217,7 @@
     "variants": 3,
     "maxDrawdown": -0.16433566433566427
    },
-   "resultHash": "a4950f7a50f39d0f2f35703ac9ad9e8a925976376ba3e41ef4a84d8c0d75f7f1",
+   "resultHash": "e488878a6868a62c08773afb83e173731a096c7b7c139cad2340652248de955a",
    "group": "DEMO"
   },
   {
@@ -1302,7 +1302,7 @@
        "interval95": null
       }
      ],
-     "regimeResultHash": "1ca8c3e9aaee8608a6b84cb46ccbe7f2c5d7935117d87666b666ab8f805c0a38",
+     "regimeResultHash": "e50fe4071044372f7dd065f0ffe232b10ba336b9f4c973f7bf812f00391a45c3",
      "verdict": "FAILED",
      "basis": "Marktlagen mit mindestens 5 Fällen im Plus; Vergleich: mittlerer Vorsprung je Fall gegen den S&P 500; nur heutige Überlebende, ohne delistete Titel",
      "robustness": "FAILED",
@@ -1345,7 +1345,7 @@
     "variants": 1,
     "maxDrawdown": -0.2828832007585582
    },
-   "resultHash": "5daf696dc0d05b72ee1fa9cce36a84abb9431f86ab6604258c1a08fb57052e57",
+   "resultHash": "f7d6db43f468897afb76abe97f375d49b7df0fb8c669072d4b26cbf840d7c225",
    "group": "DEMO"
   },
   {
@@ -1397,7 +1397,7 @@
       "p95": 0
      },
      "scope": "CONDITIONAL_RESAMPLING_NOT_A_FORECAST",
-     "inputHash": "959d5a9dff34253599a008720f958e329c4884e12e4a9756f5908fb3b53b4b9e",
+     "inputHash": "92d4af5c172a27f31508dbcde011664d39f35e4aefb7859fa97d07fc76e0b11d",
      "verdict": "FAILED",
      "basis": "Spanne 5 %/Mitte; Vergleich: Regel gegen Kaufen und Halten derselben Aktie; nur heutige Überlebende, ohne delistete Titel",
      "robustness": "PROVEN",
@@ -1448,7 +1448,7 @@
     "variants": 1,
     "maxDrawdown": -0.4152249134948097
    },
-   "resultHash": "8f01b9f93c608d1120d05fb909fac0d721635a80f4d43a035886ed4cb17ea179",
+   "resultHash": "9f0d6dc86de75525e48ba3dc76b9f992421dbc9c4cd787f2b3ff5fff0856ef2a",
    "group": "DEMO"
   },
   {
@@ -1564,7 +1564,7 @@
        ]
       }
      ],
-     "regimeResultHash": "1ca8c3e9aaee8608a6b84cb46ccbe7f2c5d7935117d87666b666ab8f805c0a38",
+     "regimeResultHash": "e50fe4071044372f7dd065f0ffe232b10ba336b9f4c973f7bf812f00391a45c3",
      "verdict": "LIMITED",
      "basis": "Marktlagen mit mindestens 5 Fällen im Plus; Vergleich: mittlerer Vorsprung je Fall gegen den S&P 500; nur heutige Überlebende, ohne delistete Titel",
      "robustness": "REGIME_DEPENDENT",
@@ -1607,7 +1607,7 @@
     "variants": 1,
     "maxDrawdown": -0.0849599380758847
    },
-   "resultHash": "1ce90288ceee01abdedfb14f7ad77cc05a3b72bdc4c9b475aa5e7dea2866d650",
+   "resultHash": "e6c87403e04ab009722892a40c917186bc03d76118c8a551ceef80a74ce05991",
    "group": "DEMO"
   },
   {
@@ -1658,7 +1658,7 @@
       "p95": -0.061743077040011765
      },
      "scope": "CONDITIONAL_RESAMPLING_NOT_A_FORECAST",
-     "inputHash": "d864e04c07900c547859ae4e49c0ec6e3e05b9109186d586a58b7c84eb88f5c3",
+     "inputHash": "9ff9b3e4c9e663b54ff93b4ee816f084e837b2af68555bbd5298ad6782df9afc",
      "verdict": "FAILED",
      "basis": "Spanne 5 %/Mitte; Vergleich: mittlerer Vorsprung je Fall gegen den S&P 500; nur heutige Überlebende, ohne delistete Titel",
      "robustness": "FAILED",
@@ -1745,7 +1745,7 @@
        ]
       }
      ],
-     "regimeResultHash": "1ca8c3e9aaee8608a6b84cb46ccbe7f2c5d7935117d87666b666ab8f805c0a38",
+     "regimeResultHash": "e50fe4071044372f7dd065f0ffe232b10ba336b9f4c973f7bf812f00391a45c3",
      "verdict": "FAILED",
      "basis": "Marktlagen mit mindestens 5 Fällen im Plus; Vergleich: mittlerer Vorsprung je Fall gegen den S&P 500; nur heutige Überlebende, ohne delistete Titel",
      "robustness": "FAILED",
@@ -1804,7 +1804,7 @@
     "variants": 1,
     "maxDrawdown": -0.21942697414395518
    },
-   "resultHash": "b5e29edd44b884f2b015827862a7a6782bf568dcd9b681b733c20a9bb6d5a84b",
+   "resultHash": "1d487d385b358eb89852970edb562e659c8ff7cb9d3c00bc1f86509643120d93",
    "group": "DEMO"
   },
   {
@@ -1897,7 +1897,7 @@
        ]
       }
      ],
-     "regimeResultHash": "1ca8c3e9aaee8608a6b84cb46ccbe7f2c5d7935117d87666b666ab8f805c0a38",
+     "regimeResultHash": "e50fe4071044372f7dd065f0ffe232b10ba336b9f4c973f7bf812f00391a45c3",
      "verdict": "FAILED",
      "basis": "Marktlagen mit mindestens 5 Fällen im Plus; Vergleich: mittlerer Vorsprung je Fall gegen den S&P 500; nur heutige Überlebende, ohne delistete Titel",
      "robustness": "PROVEN",
@@ -2024,7 +2024,7 @@
     "variants": 6,
     "maxDrawdown": -0.0990322580645161
    },
-   "resultHash": "0ff1426a2029e3d1b1471b50acdac2bacfde101f09052824df8853fda1af5463",
+   "resultHash": "46f81ade1a5c309bcd2918af81dd6e096fcadfb395eeca4bec67e53550924281",
    "group": "DEMO"
   },
   {
@@ -2115,7 +2115,7 @@
        ]
       }
      ],
-     "regimeResultHash": "1ca8c3e9aaee8608a6b84cb46ccbe7f2c5d7935117d87666b666ab8f805c0a38",
+     "regimeResultHash": "e50fe4071044372f7dd065f0ffe232b10ba336b9f4c973f7bf812f00391a45c3",
      "verdict": "FAILED",
      "basis": "Marktlagen mit mindestens 5 Fällen im Plus; Vergleich: mittlerer Vorsprung je Fall gegen den S&P 500; nur heutige Überlebende, ohne delistete Titel",
      "robustness": "PROVEN",
@@ -2174,7 +2174,7 @@
     "variants": 1,
     "maxDrawdown": -0.10075808557834737
    },
-   "resultHash": "21cc626867179f5e510df5ff06101604ffe8be7b6f56ace900c86488cec90a55",
+   "resultHash": "cfd3b25511cc7359bc1e1486f74a73b83ddc694c500faa013ce67a6c2d7f024d",
    "group": "DEMO"
   },
   {
@@ -2267,7 +2267,7 @@
        ]
       }
      ],
-     "regimeResultHash": "1ca8c3e9aaee8608a6b84cb46ccbe7f2c5d7935117d87666b666ab8f805c0a38",
+     "regimeResultHash": "e50fe4071044372f7dd065f0ffe232b10ba336b9f4c973f7bf812f00391a45c3",
      "verdict": "FAILED",
      "basis": "Marktlagen mit mindestens 5 Fällen im Plus; Vergleich: mittlerer Vorsprung je Fall gegen den S&P 500; nur heutige Überlebende, ohne delistete Titel",
      "robustness": "REGIME_DEPENDENT",
@@ -2310,7 +2310,7 @@
     "variants": 1,
     "maxDrawdown": -0.17650429799426937
    },
-   "resultHash": "42efaa44314fe360af8b64e3f888c70f7a2ffa83967d18b5cec15813490b3cee",
+   "resultHash": "869f4d42e23197f7a18416aa3452bb2be6875a715c1671d67b4a7c62fcda3d01",
    "group": "DEMO"
   },
   {
@@ -2331,14 +2331,14 @@
     "grain": "WEEKLY"
    },
    "events": {
-    "occurrences": 2693,
-    "completed": 2693
+    "occurrences": 2667,
+    "completed": 2667
    },
    "metrics": {
     "basis": "PER_EVENT",
-    "hitRate": 0.53249164500557,
-    "maxDrawdown": -0.18041114374156675,
-    "trades": 2693,
+    "hitRate": 0.5343082114735658,
+    "maxDrawdown": -0.17962937914243216,
+    "trades": 2667,
     "totalReturn": null,
     "cagr": null
    },
@@ -2358,10 +2358,10 @@
       "step": 104
      },
      "excludedByReason": {
-      "PURGED_INFORMATION_OUTCOME_OVERLAP": 1501,
-      "OUTCOME_NOT_MATURE_AT_CUTOFF": 875
+      "PURGED_INFORMATION_OUTCOME_OVERLAP": 1490,
+      "OUTCOME_NOT_MATURE_AT_CUTOFF": 868
      },
-     "partitionHash": "12b73e800dfc6911a96b618310d11d4783a3149c7ad6a516740719f9e97eb673"
+     "partitionHash": "05de4b721700633e8b847347e4a503a5cd2526cebf9dc6a4c163b3beff6fcff5"
     },
     "OUT_OF_SAMPLE": {
      "state": "NOT_RUN",
@@ -2382,8 +2382,8 @@
    },
    "comparison": {
     "state": "LOSES",
-    "value": -0.010837028103572033,
-    "n": 2693,
+    "value": -0.009679470172559827,
+    "n": 2667,
     "basis": "mittlerer Vorsprung je Fall gegen den S&P 500"
    },
    "factor": null,
@@ -2405,9 +2405,9 @@
     "delistedIncluded": false,
     "survivorship": "CONDITIONAL_CURRENT_SURVIVOR_COHORT",
     "variants": 1,
-    "maxDrawdown": -0.18041114374156675
+    "maxDrawdown": -0.17962937914243216
    },
-   "resultHash": "6b94bfe65a99d8a8ce521958f3d879e00319c6bb23cbe47c028e8d6f359762a0",
+   "resultHash": "bb0643a8c439c12a01cca19e2dee36fbcb0743ff4a5e155b0e971152a33dcba9",
    "group": "DEMO"
   },
   {
@@ -2458,7 +2458,7 @@
       "p95": -0.03750638977623477
      },
      "scope": "CONDITIONAL_RESAMPLING_NOT_A_FORECAST",
-     "inputHash": "96a3b8a74e5376e63dc003e7d2feed34678f61609276c340bcb4f98bca573281",
+     "inputHash": "59126cc65981a627e31efcac1ea6874f63b9e559d0473fe0e3b9318b9a25a71c",
      "verdict": "FAILED",
      "basis": "Spanne 5 %/Mitte; Vergleich: Depot gegen S&P 500 im selben Zeitraum; nur heutige Überlebende, ohne delistete Titel",
      "robustness": "PROVEN",
@@ -2500,7 +2500,7 @@
        "interval95": null
       }
      ],
-     "regimeResultHash": "1ca8c3e9aaee8608a6b84cb46ccbe7f2c5d7935117d87666b666ab8f805c0a38",
+     "regimeResultHash": "e50fe4071044372f7dd065f0ffe232b10ba336b9f4c973f7bf812f00391a45c3",
      "verdict": "FAILED",
      "basis": "Marktlagen mit mindestens 5 Fällen im Plus; Vergleich: Depot gegen S&P 500 im selben Zeitraum; nur heutige Überlebende, ohne delistete Titel",
      "robustness": "PROVEN",
@@ -2677,7 +2677,7 @@
     "variants": 9,
     "maxDrawdown": -0.08863713315752031
    },
-   "resultHash": "1e5c15f91cb317a3a84a3288fd7c008c80263a8b101dc04ebd59b9bde79981ad",
+   "resultHash": "ec4b15c365935244fe27e1e8e209d2779a8e0b034bb31b021d19c5a32c7dbed3",
    "group": "DEMO"
   },
   {
@@ -2734,7 +2734,7 @@
        "interval95": null
       }
      ],
-     "regimeResultHash": "1ca8c3e9aaee8608a6b84cb46ccbe7f2c5d7935117d87666b666ab8f805c0a38",
+     "regimeResultHash": "e50fe4071044372f7dd065f0ffe232b10ba336b9f4c973f7bf812f00391a45c3",
      "verdict": "FAILED",
      "basis": "Marktlagen mit mindestens 5 Fällen im Plus; Vergleich: Depot gegen S&P 500 im selben Zeitraum; nur heutige Überlebende, ohne delistete Titel",
      "robustness": "PROVEN",
@@ -2788,7 +2788,7 @@
     "variants": 1,
     "maxDrawdown": -0.06092001927846258
    },
-   "resultHash": "459f269ff13120081783a07574c4234fb96d1e923b7e8c3598d1953e0fd31ae0",
+   "resultHash": "9581ad6741bbe577504e8e78d5ac1a8f7023a2de578928fea3fea2811f5ccaf9",
    "group": "DEMO"
   },
   {
@@ -2899,7 +2899,7 @@
     "variants": 1,
     "maxDrawdown": -0.19714479540341157
    },
-   "resultHash": "c8e7290d271a20179d5c23746b166e678a285bd5ed908752b5e827234e73afe3",
+   "resultHash": "34803b592c2f1b93f5aa929343b3ddb2954587f63766ce8d0df3bfaa69be1ee5",
    "group": "DEMO"
   },
   {
@@ -2980,7 +2980,7 @@
     "variants": 1,
     "maxDrawdown": null
    },
-   "resultHash": "863dfb65bced4fc113d594a35fe1a6b25175e9acdfb087afe88bda0ac9457478",
+   "resultHash": "e0869570276f843bc4e66ba3e1d5e2935b7ad9b99b3e92d9de27b49e51ce7960",
    "group": "DEMO"
   },
   {
@@ -3003,14 +3003,14 @@
     "grain": "WEEKLY"
    },
    "events": {
-    "occurrences": 63818,
-    "completed": 63818
+    "occurrences": 63414,
+    "completed": 63414
    },
    "metrics": {
     "basis": "PER_EVENT",
-    "hitRate": 0.5673007615406311,
-    "maxDrawdown": -0.14011840992387936,
-    "trades": 63818,
+    "hitRate": 0.5672564417951872,
+    "maxDrawdown": -0.14022719268754297,
+    "trades": 63414,
     "totalReturn": null,
     "cagr": null
    },
@@ -3033,49 +3033,49 @@
       {
        "state": "NEGATIVE_TREND/HIGH_VOLATILITY",
        "episodes": 24,
-       "n": 15853,
-       "mean": 0.1239483885602692,
-       "median": 0.05274089546816829,
+       "n": 15753,
+       "mean": 0.12413067997992498,
+       "median": 0.052870269773989786,
        "interval95": [
-        -0.015845366573421962,
-        0.2637421436939604
+        -0.015595408929214474,
+        0.26385676888906445
        ]
       },
       {
        "state": "NEGATIVE_TREND/LOW_VOLATILITY",
        "episodes": 41,
-       "n": 5130,
-       "mean": -0.0006654403748634491,
-       "median": 0.000010082830268598464,
+       "n": 5097,
+       "mean": -0.000597004796942616,
+       "median": 0.0004126308474137197,
        "interval95": [
-        -0.008155757301146913,
-        0.006824876551420015
+        -0.008003970984464133,
+        0.006809961390578901
        ]
       },
       {
        "state": "POSITIVE_TREND/HIGH_VOLATILITY",
        "episodes": 30,
-       "n": 10962,
-       "mean": 0.10850243515334752,
-       "median": 0.06184642528352413,
+       "n": 10894,
+       "mean": 0.10875788633991819,
+       "median": 0.0618636907998904,
        "interval95": [
-        0.03377210325995156,
-        0.1832327670467435
+        0.03418777876304707,
+        0.1833279939167893
        ]
       },
       {
        "state": "POSITIVE_TREND/LOW_VOLATILITY",
        "episodes": 45,
-       "n": 31873,
-       "mean": 0.03905015794786409,
-       "median": 0.011745241392872252,
+       "n": 31670,
+       "mean": 0.039356208860770285,
+       "median": 0.011753979347133514,
        "interval95": [
-        -0.08147140026763322,
-        0.15957171616336138
+        -0.08110422204667794,
+        0.15981663976821853
        ]
       }
      ],
-     "regimeResultHash": "1ca8c3e9aaee8608a6b84cb46ccbe7f2c5d7935117d87666b666ab8f805c0a38",
+     "regimeResultHash": "e50fe4071044372f7dd065f0ffe232b10ba336b9f4c973f7bf812f00391a45c3",
      "verdict": "LIMITED",
      "basis": "Marktlagen mit mindestens 5 Fällen im Plus; Vergleich: oberstes gegen unterstes Fünftel (Median je Rangtag); nur heutige Überlebende, ohne delistete Titel",
      "robustness": "REGIME_DEPENDENT",
@@ -3093,28 +3093,28 @@
    },
    "comparison": {
     "state": "MIXED",
-    "value": 0.005100783848285116,
+    "value": 0.005410467332410129,
     "share": 0.625,
     "basis": "oberstes gegen unterstes Fünftel (Median je Rangtag)",
-    "meanValue": -0.01689310245606195,
+    "meanValue": -0.017221186254095817,
     "meanShare": 0.5
    },
    "factor": {
     "factorId": "momentum",
     "buckets": 5,
     "rankDates": 24,
-    "meanTopMinusBottom": -0.01689310245606195,
+    "meanTopMinusBottom": -0.017221186254095817,
     "topBeatsBottomShare": 0.5,
-    "medianTopMinusBottom": 0.005100783848285116,
+    "medianTopMinusBottom": 0.005410467332410129,
     "medianTopBeatsBottomShare": 0.625,
     "bucketMeans": [
-     0.09816151435577913,
-     0.05307716039549607,
-     0.04841273411468728,
-     0.05176257225305891,
-     0.08126841189971719
+     0.09823516349747431,
+     0.05354607170182051,
+     0.04836108958334336,
+     0.05268826076641286,
+     0.08101397724337851
     ],
-    "meanSpearman": 0.03497220790799441
+    "meanSpearman": 0.03511202693556693
    },
    "disclosure": {
     "period": {
@@ -3134,9 +3134,9 @@
     "delistedIncluded": false,
     "survivorship": "CONDITIONAL_CURRENT_SURVIVOR_COHORT",
     "variants": 1,
-    "maxDrawdown": -0.14011840992387936
+    "maxDrawdown": -0.14022719268754297
    },
-   "resultHash": "ca8a63c8c65feb3af0fcef99637f960b9ec04272aff0c9cf468c0a12d792b6e9",
+   "resultHash": "c35e3489474d2954f4d5f454209770cd095ff26592c9e4eba7d785e3a192a545",
    "group": "DEMO"
   },
   {
@@ -3209,7 +3209,7 @@
        "interval95": null
       }
      ],
-     "regimeResultHash": "1ca8c3e9aaee8608a6b84cb46ccbe7f2c5d7935117d87666b666ab8f805c0a38",
+     "regimeResultHash": "e50fe4071044372f7dd065f0ffe232b10ba336b9f4c973f7bf812f00391a45c3",
      "verdict": "FAILED",
      "basis": "Marktlagen mit mindestens 5 Fällen im Plus; Vergleich: mittlerer Vorsprung je Fall gegen den S&P 500",
      "robustness": "FAILED",
@@ -3252,7 +3252,7 @@
     "variants": 1,
     "maxDrawdown": -0.46533799880881477
    },
-   "resultHash": "9a9dcdb9ffcb6afe692abe5b5521aa8f08a4d667b7155dda2903c5dc0d67aa41",
+   "resultHash": "96704276ee81654cbb3b7c7676273d2ef68f8fb71ec9710f29e334d4ccb77e66",
    "group": "DEMO"
   },
   {
@@ -3317,7 +3317,7 @@
        "interval95": null
       }
      ],
-     "regimeResultHash": "1ca8c3e9aaee8608a6b84cb46ccbe7f2c5d7935117d87666b666ab8f805c0a38",
+     "regimeResultHash": "e50fe4071044372f7dd065f0ffe232b10ba336b9f4c973f7bf812f00391a45c3",
      "verdict": "FAILED",
      "basis": "Marktlagen mit mindestens 5 Fällen im Plus; Vergleich: mittlerer Vorsprung je Fall gegen den S&P 500",
      "robustness": "FAILED",
@@ -3360,7 +3360,7 @@
     "variants": 1,
     "maxDrawdown": -0.23399673889673311
    },
-   "resultHash": "1fb2b998b813be20c112de3b5524ac032bc6a55e8753ef92fd0b89f65dfcb745",
+   "resultHash": "ecf9735dcb982cfb7f559f9835698490ade0564b666342728f002b0c835e5af1",
    "group": "DEMO"
   },
   {
@@ -3535,7 +3535,7 @@
        "interval95": null
       }
      ],
-     "regimeResultHash": "1ca8c3e9aaee8608a6b84cb46ccbe7f2c5d7935117d87666b666ab8f805c0a38",
+     "regimeResultHash": "e50fe4071044372f7dd065f0ffe232b10ba336b9f4c973f7bf812f00391a45c3",
      "verdict": "LIMITED",
      "basis": "Marktlagen mit mindestens 5 Fällen im Plus; Vergleich: mittlerer Vorsprung je Fall gegen den S&P 500; nur heutige Überlebende, ohne delistete Titel",
      "robustness": "PROVEN",
@@ -3636,7 +3636,7 @@
     "variants": 3,
     "maxDrawdown": -0.16433566433566427
    },
-   "resultHash": "c67362ae6675169ca0f035551a497a76b342658469a45b9e26f0c9a0086f23a2",
+   "resultHash": "06912eaa9a1f798cc3193fafcaae715f62fa2c2dba445514e0ca0af6218bbfc5",
    "group": "MATRIX"
   },
   {
@@ -3802,7 +3802,7 @@
        ]
       }
      ],
-     "regimeResultHash": "1ca8c3e9aaee8608a6b84cb46ccbe7f2c5d7935117d87666b666ab8f805c0a38",
+     "regimeResultHash": "e50fe4071044372f7dd065f0ffe232b10ba336b9f4c973f7bf812f00391a45c3",
      "verdict": "FAILED",
      "basis": "Marktlagen mit mindestens 5 Fällen im Plus; Vergleich: mittlerer Vorsprung je Fall gegen den S&P 500; nur heutige Überlebende, ohne delistete Titel",
      "robustness": "PROVEN",
@@ -3894,7 +3894,7 @@
     "variants": 2,
     "maxDrawdown": -0.08383751080380297
    },
-   "resultHash": "2aeb25681416d9ff622663fb562a7e13d33abadc0394b7dd3dc30a1d9e56cfdd",
+   "resultHash": "968157fe5e8ea8886607950c5cbd1baaaa98de085f277630c08cc1e883e17a28",
    "group": "MATRIX"
   },
   {
@@ -3947,7 +3947,7 @@
       "p95": -0.019242539832195038
      },
      "scope": "CONDITIONAL_RESAMPLING_NOT_A_FORECAST",
-     "inputHash": "956f89a221bcb5ff5872d67c81deb1b5c5a4b65dc3fc4d150869b73b2ddd6177",
+     "inputHash": "1188533e57d9e54d1aa973d530bf49c51b02753418fa1281fa5eaa1a36767d62",
      "verdict": "FAILED",
      "basis": "Spanne 5 %/Mitte; Vergleich: mittlerer Vorsprung je Fall gegen den S&P 500; nur heutige Überlebende, ohne delistete Titel",
      "robustness": "REGIME_DEPENDENT",
@@ -4064,7 +4064,7 @@
        ]
       }
      ],
-     "regimeResultHash": "1ca8c3e9aaee8608a6b84cb46ccbe7f2c5d7935117d87666b666ab8f805c0a38",
+     "regimeResultHash": "e50fe4071044372f7dd065f0ffe232b10ba336b9f4c973f7bf812f00391a45c3",
      "verdict": "FAILED",
      "basis": "Marktlagen mit mindestens 5 Fällen im Plus; Vergleich: mittlerer Vorsprung je Fall gegen den S&P 500; nur heutige Überlebende, ohne delistete Titel",
      "robustness": "PROVEN",
@@ -4226,7 +4226,7 @@
     "variants": 6,
     "maxDrawdown": -0.11129363449691998
    },
-   "resultHash": "f0ebf6a40d90d834a66b2853ce70937014d66dd49a28f8919399523f898e513b",
+   "resultHash": "1f2c0ae5cb299cca3ae1cb126125ed6f954924204256145f787969451a5cbd32",
    "group": "MATRIX"
   },
   {
@@ -4247,14 +4247,14 @@
     "grain": "WEEKLY"
    },
    "events": {
-    "occurrences": 2693,
-    "completed": 2693
+    "occurrences": 2667,
+    "completed": 2667
    },
    "metrics": {
     "basis": "PER_EVENT",
-    "hitRate": 0.53249164500557,
-    "maxDrawdown": -0.18041114374156675,
-    "trades": 2693,
+    "hitRate": 0.5343082114735658,
+    "maxDrawdown": -0.17962937914243216,
+    "trades": 2667,
     "totalReturn": null,
     "cagr": null
    },
@@ -4274,10 +4274,10 @@
       "step": 104
      },
      "excludedByReason": {
-      "PURGED_INFORMATION_OUTCOME_OVERLAP": 1501,
-      "OUTCOME_NOT_MATURE_AT_CUTOFF": 875
+      "PURGED_INFORMATION_OUTCOME_OVERLAP": 1490,
+      "OUTCOME_NOT_MATURE_AT_CUTOFF": 868
      },
-     "partitionHash": "12b73e800dfc6911a96b618310d11d4783a3149c7ad6a516740719f9e97eb673"
+     "partitionHash": "05de4b721700633e8b847347e4a503a5cd2526cebf9dc6a4c163b3beff6fcff5"
     },
     "OUT_OF_SAMPLE": {
      "state": "NOT_RUN",
@@ -4313,27 +4313,27 @@
       {
        "state": "POSITIVE_TREND/HIGH_VOLATILITY",
        "episodes": 30,
-       "n": 208,
-       "mean": 0.0989161661795842,
-       "median": 0.051099606848994616,
+       "n": 207,
+       "mean": 0.09932054896788153,
+       "median": 0.0511768932821568,
        "interval95": [
-        0.020497822002583002,
-        0.17733451035658537
+        0.020574801318456154,
+        0.1780662966173069
        ]
       },
       {
        "state": "POSITIVE_TREND/LOW_VOLATILITY",
        "episodes": 45,
-       "n": 2128,
-       "mean": 0.036959370810643766,
-       "median": 0.012345795720613562,
+       "n": 2103,
+       "mean": 0.03833549575809036,
+       "median": 0.013104614899441813,
        "interval95": [
-        0.010900650882574976,
-        0.06301809073871256
+        0.012187301656159635,
+        0.06448368986002108
        ]
       }
      ],
-     "regimeResultHash": "1ca8c3e9aaee8608a6b84cb46ccbe7f2c5d7935117d87666b666ab8f805c0a38",
+     "regimeResultHash": "e50fe4071044372f7dd065f0ffe232b10ba336b9f4c973f7bf812f00391a45c3",
      "verdict": "FAILED",
      "basis": "Marktlagen mit mindestens 5 Fällen im Plus; Vergleich: mittlerer Vorsprung je Fall gegen den S&P 500; nur heutige Überlebende, ohne delistete Titel",
      "robustness": "PROVEN",
@@ -4370,8 +4370,8 @@
    },
    "comparison": {
     "state": "LOSES",
-    "value": -0.010837028103572033,
-    "n": 2693,
+    "value": -0.009679470172559827,
+    "n": 2667,
     "basis": "mittlerer Vorsprung je Fall gegen den S&P 500"
    },
    "factor": null,
@@ -4393,9 +4393,9 @@
     "delistedIncluded": false,
     "survivorship": "CONDITIONAL_CURRENT_SURVIVOR_COHORT",
     "variants": 1,
-    "maxDrawdown": -0.18041114374156675
+    "maxDrawdown": -0.17962937914243216
    },
-   "resultHash": "e86aa00fa4cc5016d2113e66f8da24cf0ee4b6254cb80f64f23d1498d8175c06",
+   "resultHash": "b10a6a25f88e7aa8e45ececd9040eaefde5d41ec12dd8ecddddba42cad7c9c45",
    "group": "MATRIX"
   },
   {
@@ -4448,7 +4448,7 @@
       "p95": -0.03645678185512934
      },
      "scope": "CONDITIONAL_RESAMPLING_NOT_A_FORECAST",
-     "inputHash": "5ef8264f486d7a7b640e30e85022d023def560b9e4abf5a17d003d6cadc94065",
+     "inputHash": "10719302ca6b5d5671488b86e99159de524825dfca609ac0f2c10722a6b7364c",
      "verdict": "LIMITED",
      "basis": "Spanne 5 %/Mitte; Vergleich: Depot gegen S&P 500 im selben Zeitraum; nur heutige Überlebende, ohne delistete Titel",
      "robustness": "REGIME_DEPENDENT",
@@ -4498,7 +4498,7 @@
        "interval95": null
       }
      ],
-     "regimeResultHash": "1ca8c3e9aaee8608a6b84cb46ccbe7f2c5d7935117d87666b666ab8f805c0a38",
+     "regimeResultHash": "e50fe4071044372f7dd065f0ffe232b10ba336b9f4c973f7bf812f00391a45c3",
      "verdict": "LIMITED",
      "basis": "Marktlagen mit mindestens 5 Fällen im Plus; Vergleich: Depot gegen S&P 500 im selben Zeitraum; nur heutige Überlebende, ohne delistete Titel",
      "robustness": "PROVEN",
@@ -4675,7 +4675,7 @@
     "variants": 9,
     "maxDrawdown": -0.2738039816404989
    },
-   "resultHash": "c4721bbea7dbb88dc7217a4ad9c76f2468d442af06f2ee69826f5c0d07ed5c9e",
+   "resultHash": "dbeda2f19f8194df8851b88a6ee440ddba7e0afa5d053595f9311afadef52330",
    "group": "MATRIX"
   },
   {
@@ -4696,14 +4696,14 @@
     "grain": "WEEKLY"
    },
    "events": {
-    "occurrences": 63818,
-    "completed": 63818
+    "occurrences": 63414,
+    "completed": 63414
    },
    "metrics": {
     "basis": "PER_EVENT",
-    "hitRate": 0.5673007615406311,
-    "maxDrawdown": -0.14011840992387936,
-    "trades": 63818,
+    "hitRate": 0.5672564417951872,
+    "maxDrawdown": -0.14022719268754297,
+    "trades": 63414,
     "totalReturn": null,
     "cagr": null
    },
@@ -4723,10 +4723,10 @@
       "step": 26
      },
      "excludedByReason": {
-      "PURGED_INFORMATION_OUTCOME_OVERLAP": 10294,
-      "OUTCOME_NOT_MATURE_AT_CUTOFF": 36714
+      "PURGED_INFORMATION_OUTCOME_OVERLAP": 10228,
+      "OUTCOME_NOT_MATURE_AT_CUTOFF": 36478
      },
-     "partitionHash": "eacd2753898034cacd8fbb34221ca7f8aea32ae7ce398a4ea2f5360f2dade017",
+     "partitionHash": "db912843fa44d719acd7914fada8832a505142cc6613cd6f994e88cebcf4c17c",
      "verdict": "LIMITED",
      "robustness": "REGIME_DEPENDENT",
      "comparison": "MIXED",
@@ -4735,8 +4735,8 @@
     "OUT_OF_SAMPLE": {
      "state": "EXECUTED",
      "endpoint": "netReturn",
-     "n": 32285,
-     "mean": 0.06362262388267367,
+     "n": 32081,
+     "mean": 0.06407182203285954,
      "perFold": [
       {
        "fold": 0,
@@ -4744,8 +4744,8 @@
         "2019-10-04",
         "2020-03-27"
        ],
-       "n": 15960,
-       "mean": -0.016967907861428634
+       "n": 15858,
+       "mean": -0.016427714262305066
       },
       {
        "fold": 1,
@@ -4753,12 +4753,12 @@
         "2020-04-03",
         "2020-09-25"
        ],
-       "n": 16325,
-       "mean": 0.14241128462606537
+       "n": 16223,
+       "mean": 0.14276020559747254
       }
      ],
      "note": "TEST_WINDOW_MEANS_OF_A_PRE_FIXED_RULE_NOT_AN_UNTOUCHED_HOLDOUT",
-     "resultHash": "14568d0d629f493e408c554f2bfda5dffd2c15f64955fda33a64c58706b79f9c",
+     "resultHash": "cff02e6c9c8bed3b62d97a0e759eda69d52b04722858116edeaadb2e12b3a105",
      "verdict": "LIMITED",
      "basis": "Anteil Testfenster im Plus; Vergleich: oberstes gegen unterstes Fünftel (Median je Rangtag); nur heutige Überlebende, ohne delistete Titel",
      "robustness": "REGIME_DEPENDENT",
@@ -4772,49 +4772,49 @@
       {
        "state": "NEGATIVE_TREND/HIGH_VOLATILITY",
        "episodes": 24,
-       "n": 15853,
-       "mean": 0.1239483885602692,
-       "median": 0.05274089546816829,
+       "n": 15753,
+       "mean": 0.12413067997992498,
+       "median": 0.052870269773989786,
        "interval95": [
-        -0.015845366573421962,
-        0.2637421436939604
+        -0.015595408929214474,
+        0.26385676888906445
        ]
       },
       {
        "state": "NEGATIVE_TREND/LOW_VOLATILITY",
        "episodes": 41,
-       "n": 5130,
-       "mean": -0.0006654403748634491,
-       "median": 0.000010082830268598464,
+       "n": 5097,
+       "mean": -0.000597004796942616,
+       "median": 0.0004126308474137197,
        "interval95": [
-        -0.008155757301146913,
-        0.006824876551420015
+        -0.008003970984464133,
+        0.006809961390578901
        ]
       },
       {
        "state": "POSITIVE_TREND/HIGH_VOLATILITY",
        "episodes": 30,
-       "n": 10962,
-       "mean": 0.10850243515334752,
-       "median": 0.06184642528352413,
+       "n": 10894,
+       "mean": 0.10875788633991819,
+       "median": 0.0618636907998904,
        "interval95": [
-        0.03377210325995156,
-        0.1832327670467435
+        0.03418777876304707,
+        0.1833279939167893
        ]
       },
       {
        "state": "POSITIVE_TREND/LOW_VOLATILITY",
        "episodes": 45,
-       "n": 31873,
-       "mean": 0.03905015794786409,
-       "median": 0.011745241392872252,
+       "n": 31670,
+       "mean": 0.039356208860770285,
+       "median": 0.011753979347133514,
        "interval95": [
-        -0.08147140026763322,
-        0.15957171616336138
+        -0.08110422204667794,
+        0.15981663976821853
        ]
       }
      ],
-     "regimeResultHash": "1ca8c3e9aaee8608a6b84cb46ccbe7f2c5d7935117d87666b666ab8f805c0a38",
+     "regimeResultHash": "e50fe4071044372f7dd065f0ffe232b10ba336b9f4c973f7bf812f00391a45c3",
      "verdict": "LIMITED",
      "basis": "Marktlagen mit mindestens 5 Fällen im Plus; Vergleich: oberstes gegen unterstes Fünftel (Median je Rangtag); nur heutige Überlebende, ohne delistete Titel",
      "robustness": "REGIME_DEPENDENT",
@@ -4851,28 +4851,28 @@
    },
    "comparison": {
     "state": "MIXED",
-    "value": 0.005100783848285116,
+    "value": 0.005410467332410129,
     "share": 0.625,
     "basis": "oberstes gegen unterstes Fünftel (Median je Rangtag)",
-    "meanValue": -0.01689310245606195,
+    "meanValue": -0.017221186254095817,
     "meanShare": 0.5
    },
    "factor": {
     "factorId": "momentum",
     "buckets": 5,
     "rankDates": 24,
-    "meanTopMinusBottom": -0.01689310245606195,
+    "meanTopMinusBottom": -0.017221186254095817,
     "topBeatsBottomShare": 0.5,
-    "medianTopMinusBottom": 0.005100783848285116,
+    "medianTopMinusBottom": 0.005410467332410129,
     "medianTopBeatsBottomShare": 0.625,
     "bucketMeans": [
-     0.09816151435577913,
-     0.05307716039549607,
-     0.04841273411468728,
-     0.05176257225305891,
-     0.08126841189971719
+     0.09823516349747431,
+     0.05354607170182051,
+     0.04836108958334336,
+     0.05268826076641286,
+     0.08101397724337851
     ],
-    "meanSpearman": 0.03497220790799441
+    "meanSpearman": 0.03511202693556693
    },
    "disclosure": {
     "period": {
@@ -4892,9 +4892,9 @@
     "delistedIncluded": false,
     "survivorship": "CONDITIONAL_CURRENT_SURVIVOR_COHORT",
     "variants": 1,
-    "maxDrawdown": -0.14011840992387936
+    "maxDrawdown": -0.14022719268754297
    },
-   "resultHash": "ddac1a8d797068dd133bf863cf004f99723869333aed986329f7a247906751c0",
+   "resultHash": "256688c930b51837703d61ba7a85af2841c604d1b4c4b80e5eebee97daabe526",
    "group": "MATRIX"
   },
   {
@@ -5041,7 +5041,7 @@
     "variants": 1,
     "maxDrawdown": -0.14476961394769605
    },
-   "resultHash": "dbfdad81c3a3f21a2dbb43b68cb2240bcb046fb62c497fc60feadd2090a4fe01",
+   "resultHash": "dbf5192efe8070b714e543e9732160577c8bdc52392b1bb33f5b7a892eaec0be",
    "group": "MATRIX"
   },
   {
@@ -5062,14 +5062,14 @@
     "grain": "WEEKLY"
    },
    "events": {
-    "occurrences": 37541,
-    "completed": 37541
+    "occurrences": 37333,
+    "completed": 37333
    },
    "metrics": {
     "basis": "PER_EVENT",
-    "hitRate": 0.5827495271836126,
-    "maxDrawdown": -0.14160351017151973,
-    "trades": 37541,
+    "hitRate": 0.5826480593576728,
+    "maxDrawdown": -0.1416911524649036,
+    "trades": 37333,
     "totalReturn": null,
     "cagr": null
    },
@@ -5092,49 +5092,49 @@
       {
        "state": "NEGATIVE_TREND/HIGH_VOLATILITY",
        "episodes": 24,
-       "n": 9287,
-       "mean": 0.14639315936110756,
-       "median": 0.07343909465004761,
+       "n": 9233,
+       "mean": 0.14663427165635562,
+       "median": 0.07378838483231176,
        "interval95": [
-        -0.0065417359220817095,
-        0.2993280546442968
+        -0.006301805693494589,
+        0.2995703490062058
        ]
       },
       {
        "state": "NEGATIVE_TREND/LOW_VOLATILITY",
        "episodes": 41,
-       "n": 3008,
-       "mean": -0.001989805511805353,
-       "median": 0.0014170745583986788,
+       "n": 2991,
+       "mean": -0.0019961018386803536,
+       "median": 0.0017775415001142214,
        "interval95": [
-        -0.012668005122708714,
-        0.00868839409909801
+        -0.01248144022011224,
+        0.008489236542751535
        ]
       },
       {
        "state": "POSITIVE_TREND/HIGH_VOLATILITY",
        "episodes": 30,
-       "n": 6495,
-       "mean": 0.12642368789785552,
-       "median": 0.07081759442274449,
+       "n": 6458,
+       "mean": 0.12674293033730324,
+       "median": 0.0708621670964158,
        "interval95": [
-        0.0642687966876763,
-        0.18857857910803474
+        0.06451859408396629,
+        0.1889672665906402
        ]
       },
       {
        "state": "POSITIVE_TREND/LOW_VOLATILITY",
        "episodes": 45,
-       "n": 18751,
-       "mean": 0.0438538165720993,
-       "median": 0.016610871900697655,
+       "n": 18651,
+       "mean": 0.044054894018895646,
+       "median": 0.01650799531594238,
        "interval95": [
-        -0.07696122858464327,
-        0.16466886172884188
+        -0.07677254199564541,
+        0.16488233003343672
        ]
       }
      ],
-     "regimeResultHash": "1ca8c3e9aaee8608a6b84cb46ccbe7f2c5d7935117d87666b666ab8f805c0a38",
+     "regimeResultHash": "e50fe4071044372f7dd065f0ffe232b10ba336b9f4c973f7bf812f00391a45c3",
      "verdict": "LIMITED",
      "basis": "Marktlagen mit mindestens 5 Fällen im Plus; Vergleich: oberstes gegen unterstes Fünftel (Median je Rangtag); nur heutige Überlebende, ohne delistete Titel",
      "robustness": "REGIME_DEPENDENT",
@@ -5152,28 +5152,28 @@
    },
    "comparison": {
     "state": "MIXED",
-    "value": -0.019937944157618875,
-    "share": 0.625,
+    "value": -0.02046481275794076,
+    "share": 0.5833333333333334,
     "basis": "oberstes gegen unterstes Fünftel (Median je Rangtag)",
-    "meanValue": -0.10176940743144804,
+    "meanValue": -0.10299402578148692,
     "meanShare": 0.5
    },
    "factor": {
     "factorId": "PROFILE_MEAN",
     "buckets": 5,
     "rankDates": 24,
-    "meanTopMinusBottom": -0.10176940743144804,
+    "meanTopMinusBottom": -0.10299402578148692,
     "topBeatsBottomShare": 0.5,
-    "medianTopMinusBottom": -0.019937944157618875,
-    "medianTopBeatsBottomShare": 0.625,
+    "medianTopMinusBottom": -0.02046481275794076,
+    "medianTopBeatsBottomShare": 0.5833333333333334,
     "bucketMeans": [
-     0.14808505768604235,
-     0.08177633057349977,
-     0.05712414458882655,
-     0.0477410558263844,
-     0.046315650254594304
+     0.1490119529687007,
+     0.08203155643899435,
+     0.05703890336084841,
+     0.04796849826864488,
+     0.04601792718721375
     ],
-    "meanSpearman": -0.0032927302658633134
+    "meanSpearman": -0.004543328175234561
    },
    "disclosure": {
     "period": {
@@ -5193,9 +5193,9 @@
     "delistedIncluded": false,
     "survivorship": "CONDITIONAL_CURRENT_SURVIVOR_COHORT",
     "variants": 1,
-    "maxDrawdown": -0.14160351017151973
+    "maxDrawdown": -0.1416911524649036
    },
-   "resultHash": "9ac34fe6eed93be1719de7facf93279befb399fd5097f99cf67126a6fd997f02",
+   "resultHash": "91a3df84ccc0f456d5ae114fadd468adc920585e3fc12d537bbb995b9a9fc31f",
    "group": "MATRIX"
   },
   {
@@ -5342,7 +5342,7 @@
     "variants": 1,
     "maxDrawdown": -0.14055332568807338
    },
-   "resultHash": "52475856bade9304a18cc589a4f5089b70bb4ed02df9fc5288118c33b2629a67",
+   "resultHash": "838c2383b3b5c83bd03d9d08bfcff4911d86c10b02a6155bf63e4cbf88d276b2",
    "group": "MATRIX"
   }
  ]
