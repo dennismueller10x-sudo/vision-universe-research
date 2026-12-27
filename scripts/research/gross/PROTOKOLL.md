@@ -15,3 +15,22 @@ Anlass (Owner): „Aktien folgen früher oder später den Geschäftszahlen“; N
 - **Vorbehalt:** Die Prüfjahre enthalten bekannte Gewinner (Nvidia, Palantir). Ein bestandenes Ziel ist ein starker Hinweis und geht danach in den Vorwärtstest.
 
 Ablauf: `research.yml`, Teil `portfolio`, Modus `merkmale-tafel` (Tafel privat in R2 `berichte/v1/tafel/`), dann Teil `berichte`, `phase=suche` (Runden × Schatten, danach Fazit; nur Artefakt mit Durchschnittswerten).
+
+## Ergebnis These (Lauf 52169323615, 27.12.2026)
+
+Vorsprung zum Durchschnitt der 1.000 meistgehandelten US-Aktien, 2010 bis 2026. Forschung, nicht zertifiziert.
+
+| Frage | stärkstes Fünftel mit Wissen von morgen | schwächstes Fünftel | stärkstes Fünftel mit Wissen von heute |
+|---|---|---|---|
+| Umsatz, 12 Monate | +10,4 Punkte (t 3,7) | −4,5 | +0,9 (t 0,4) |
+| Betriebsgewinn, 12 Monate | +13,1 (t 6,1) | −9,0 | +1,5 (t 0,8) |
+| Umsatz, 24 Monate | +25,3 (t 4,1) | −13,5 | +1,7 (t 0,3) |
+
+- **A: Die These stimmt.** Kurse folgen dem künftigen Geschäft, bis 2017 und ab 2018 gleichermaßen.
+- **B: Das gemeldete Wachstum ist eingepreist.** Bleibt starkes Umsatzwachstum stark, folgen 12,4 Punkte Vorsprung; lässt es nach (52 % der Fälle), 6,7 Punkte Rückstand. Wird eine Firma neu stark, folgen 13,9 Punkte; das gelingt 9 % der übrigen Firmen.
+- **C: nicht bestanden.** Künftiges Umsatzwachstum ist gut schätzbar (69 % Treffer statt 20 % Zufall), bringt aber +3,2 Punkte bei t 0,6. Am nächsten kommt der Betriebsgewinn (52 % Treffer, +4,0 Punkte, p × 6 = 0,03), der bis 2017 aber hinten lag (−0,9) und damit die Vorgabe verfehlt.
+- **Einschränkung zu A und B:** Firmen, die im Haltezeitraum verschwanden, haben kein späteres Wachstum und fehlen in den Fünfteln mit Wissen von morgen.
+
+## Folgetest D (festgelegt nach dem These-Lauf und vor dem ersten eigenen Lauf)
+
+Bezahlt wird die **Veränderung**, nicht das bekannte Wachstum. `these.mjs --folge=1` schätzt deshalb (a) den Rangwechsel des Wachstums und (b) ob eine Firma neu ins oberste Fünftel kommt. Drei Fragen, zwei Ziele, zwei Größen ab Prüfjahr 2013: zwölf neue Versuche. Mit den sechs aus C zählt p × 18 < 0,05 und vorn vor und nach 2018.

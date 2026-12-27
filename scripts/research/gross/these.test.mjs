@@ -15,3 +15,6 @@ test("Kurse folgen dem Geschaeft, aber nur ein Hinweis macht es nutzbar", () => 
   assert.ok(b.vorhersage.Zehntel.mittel > 0.12 && b.vorhersage.trefferquote > 0.7);
 });
 test("Ohne Zusammenhang kein Vorsprung, auch nicht mit Wissen von morgen", () => { const a = these(welt({ wirkung: 0, hinweis: true }), f, o); assert.ok(a.mitWissenVonMorgen.every((x) => Math.abs(x.mittel) < 0.02)); assert.ok(Math.abs(a.vorhersage.Zehntel.mittel) < 0.02); });
+test("Folgetest: die Veraenderung ist schaetzbar, wenn ein Hinweis da ist, und nur dann", () => {
+  for (const ziel of ["wechsel", "neu"]) { const a = these(welt({ wirkung: 0.4, hinweis: true }), f, { ...o, ziel }).vorhersage, b = these(welt({ wirkung: 0.4, hinweis: false }), f, { ...o, ziel }).vorhersage; assert.ok(a.Zehntel.mittel > 0.08, ziel + a.Zehntel.mittel); assert.ok(a.trefferquote > 2 * a.zufall); assert.ok(Math.abs(b.Zehntel.mittel) < 0.05); }
+});
