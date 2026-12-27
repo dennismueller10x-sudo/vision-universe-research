@@ -106,6 +106,7 @@ async function main() {
   // ETFs ausserhalb von Xetra (z. B. nur LS Exchange/Trade Republic): Namen aus dem ESMA-Universum.
   const uniRows = a.universe ? JSON.parse(readFileSync(a.universe, "utf8")).rows : [];
   const leiOf = new Map(uniRows.map((r) => [r.isin, r.lei || null]));
+  const esmaName = new Map(uniRows.map((r) => [r.isin, r.name])); // der Xetra-Kurzname verraet den Anbieter nicht immer
   for (const r of uniRows) if (!byIsin.has(r.isin)) byIsin.set(r.isin, { isin: r.isin, name: r.name, waehrung: r.waehrung, nurAusserhalbXetra: true });
   const lists = JSON.parse(readFileSync(join(ROOT, "products/vorsorge/avd/erstattungslisten.json"), "utf8"));
   const focus = focusSet(lists, xetra.rows);
@@ -130,7 +131,7 @@ async function main() {
   for (const isin of targets) {
     let id = only.find((x) => indexes[x].has(isin));
     if (!id) {
-      const brand = BRAND_TO_ADAPTER[issuerOf(byIsin.get(isin)?.name)] || adapterForName(byIsin.get(isin)?.name);
+      const brand = BRAND_TO_ADAPTER[issuerOf(byIsin.get(isin)?.name)] || adapterForName(byIsin.get(isin)?.name) || adapterForName(esmaName.get(isin));
       if (brand && only.includes(brand)) id = brand;
     }
     if (id) assigned.set(isin, id); else unknown.push(isin);

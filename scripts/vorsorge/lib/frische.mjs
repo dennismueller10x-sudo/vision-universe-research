@@ -11,6 +11,9 @@ const Kalender = createRequire(import.meta.url)("../../../core/europe-exchange-c
 export const AKTUELL_TAGE = 3;
 /** Ab hier gewinnt eine juengere Boersenreihe gegen den NAV des Anbieters (Monatswerte, eingestellte Veroeffentlichung). */
 export const NAV_ALT_TAGE = 10;
+/** Monatswerte (Goldman Sachs): im Mittel mehr als zehn Kalendertage zwischen den letzten Punkten. Solche Reihen weichen
+    immer einer juengeren Boersenreihe, auch in den ersten Tagen des Monats. */
+export const istDuenn = (reihe) => { const s = (reihe || []).slice(-13); return s.length > 1 && (Date.parse(s.at(-1)[0]) - Date.parse(s[0][0])) / 864e5 / (s.length - 1) > 10; };
 /** Ab hier (rund drei Monate) gibt es keine Wertentwicklung mehr: "1 Jahr" bis 2016 waere keine Aussage ueber heute. */
 export const ERLOSCHEN_TAGE = 60;
 /** Alarm, wenn weniger als dieser Anteil der sichtbaren ETFs mit Kurs aktuell ist (Begruendung: ETF-WELT.md, Abschnitt 5). */

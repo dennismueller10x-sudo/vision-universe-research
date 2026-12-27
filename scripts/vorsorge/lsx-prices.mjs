@@ -19,13 +19,15 @@
    Aufruf: node scripts/vorsorge/lsx-prices.mjs --universe <universe.json> --out <dir>
            [--liste liste.json --start start.json] [--budget 600] [--isins A,B] [--spacing-ms 1200] [--limit N]
            [--resume true] [--cache vorlauf1.json,vorlauf2.json] [--max-minutes 60]
-   Ausgabe: <dir>/kurse.json { isin: { id, name, stand, abruf, perf, reihe:[[datum, kurs]] (Wochenwerte) } }
+   Ausgabe: <dir>/kurse.json { isin: { id, name, stand, abruf, perf, reihe:[[datum, kurs]] (Wochenwerte), tage? } }
+              tage: Tageswerte, nur bei Anbietern mit taeglichem Anteilswert ohne Reihe (lib/punkte.mjs)
             <dir>/lauf.json  { gesperrtAm, anfragen, plan }
 */
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { performance as perf } from "./lib/performance.mjs";
 import { makeHttp } from "./lib/issuers.mjs";
-import { letzterSchluss, ehrlichesEnde, alter } from "./lib/frische.mjs";
+import { letzterSchluss, ehrlichesEnde, alter, AKTUELL_TAGE } from "./lib/frische.mjs";
+import { PUNKT_ANBIETER } from "./lib/punkte.mjs";
 
 export const LS_TAGESBUDGET = 600, FENSTER_STUNDEN = 20;
 
@@ -94,10 +96,13 @@ export const verbraucht = (out, jetzt = Date.now()) => Object.values(out).filter
     A    ohne NAV, sichtbar und viel gesehen: ab 100 Mio. Euro oder in einer Reihe der Startseite -> jeden Tag
     B    ohne NAV, sichtbar -> der aelteste Abruf zuerst, das ganze uebrige Budget
     C    ohne NAV, in der App ausgeblendet, oder ohne Handel seit 20 Tagen -> 50 je Tag
+    E    vom Anbieter mit taeglichen Anteilswerten fortgesetzt (anteilswerte der Liste, lib/punkte.mjs): zaehlt wie D,
+         nach 20 Handelstagen wie B, damit die LS-Reihe nachkommt; stockt der Anbieter, sofort wieder A oder B
     D    mit NAV (Reserve, falls der Anbieter ausfaellt) -> nur, was uebrig bleibt
-    rows: Zeilen der letzten Liste als Objekte (i, ps, vz, v); schluss: letzter Handelsschluss. */
-export function abrufPlan({ isins, out, rows = [], start = new Set(), schluss, budget = LS_TAGESBUDGET, heute }) {
+    rows: Zeilen der letzten Liste als Objekte (i, ps, vz, v); anteilswerte: ISIN -> letzter Anteilswert; schluss: letzter Handelsschluss. */
+export function abrufPlan({ isins, out, rows = [], anteilswerte = {}, start = new Set(), schluss, budget = LS_TAGESBUDGET, heute }) {
   const zeile = new Map(rows.map((r) => [r.i, r])), k = { neu: [], A: [], B: [], C: [], D: [] };
+  let fortgesetzt = 0;
   const frist = new Date(Date.parse(heute) - 28 * 864e5).toISOString().slice(0, 10);
   const geholt = (v) => (v?.abruf ? letzterSchluss(new Date(v.abruf)) : v?.stand || "");
   for (const i of isins) {
@@ -107,6 +112,9 @@ export function abrufPlan({ isins, out, rows = [], start = new Set(), schluss, b
     if (v.abruf && geholt(v) >= schluss) continue; // Schlusskurs des letzten Handelstags liegt schon vor
     if (r?.ps === "nav") { k.D.push(i); continue; }
     const ruht = alter(v.perf?.stichtag, v.stand || schluss);
+    if (anteilswerte[i] && alter(anteilswerte[i], schluss) <= AKTUELL_TAGE) {
+      fortgesetzt++; (r?.vz && alter(v.perf?.stichtag, schluss) > 20 ? k.B : k.D).push(i); continue;
+    }
     if ((rows.length && !r?.vz) || ruht == null || ruht > 20) k.C.push(i);
     else if ((r.v || 0) >= 100 || start.has(i)) k.A.push(i);
     else k.B.push(i);
@@ -118,7 +126,7 @@ export function abrufPlan({ isins, out, rows = [], start = new Set(), schluss, b
   const c = k.C.slice(0, Math.min(50, frei)); frei -= c.length;
   const b = k.B.slice(0, frei); frei -= b.length;
   const d = k.D.slice(0, frei);
-  return { todo: [...todo, ...b, ...c, ...d], plan: { neu: neu.length, A: k.A.length, B: b.length, Boffen: k.B.length, C: c.length, Coffen: k.C.length, D: d.length, budget, umlaufTageB: b.length ? Math.ceil(k.B.length / b.length) : null } };
+  return { todo: [...todo, ...b, ...c, ...d], plan: { neu: neu.length, A: k.A.length, B: b.length, Boffen: k.B.length, C: c.length, Coffen: k.C.length, D: d.length, E: fortgesetzt, budget, umlaufTageB: b.length ? Math.ceil(k.B.length / b.length) : null } };
 }
 
 const lies = (f) => { try { return JSON.parse(readFileSync(f, "utf8")); } catch { return null; } };
@@ -140,7 +148,8 @@ async function main() {
   const budget = ruhe ? 0 : Math.max(0, Math.min(LS_TAGESBUDGET, +(args.budget || LS_TAGESBUDGET)) - verbraucht(out));
   const L = args.liste ? lies(args.liste) : null, rows = (L?.rows || []).map((r) => Object.fromEntries(L.fields.map((k, i) => [k, r[i]])));
   const start = new Set((args.start && existsSync(args.start) ? readFileSync(args.start, "utf8") : "").match(/\b[A-Z]{2}[A-Z0-9]{9}\d\b/g) || []);
-  const { todo, plan } = args.isins ? { todo: isins.slice(0, budget), plan: { budget } } : abrufPlan({ isins, out, rows, start, schluss: letzterSchluss(jetzt), budget, heute });
+  const { todo, plan } = args.isins ? { todo: isins.slice(0, budget), plan: { budget } } : abrufPlan({ isins, out, rows, anteilswerte: L?.anteilswerte || {}, start, schluss: letzterSchluss(jetzt), budget, heute });
+  const mitTagen = new Set(rows.filter((r) => PUNKT_ANBIETER.has(r.e) && r.ps !== "nav").map((r) => r.i));
   const bis = Date.now() + 60000 * +(args["max-minutes"] || 60);
   console.log("Vorlauf", Object.values(out).filter((v) => v.reihe).length, "Reihen aus", caches.length, "Datei(en); Plan", JSON.stringify(plan), ruhe ? "· Sperre vom " + ruhe + ", heute kein Abruf" : "");
   let n = 0, fehler = 0, gesperrt = null;
@@ -154,7 +163,7 @@ async function main() {
       const { s, splits } = splitBereinigt(nurSchluss(await lsxHistory(http, l.id)));
       // Leere Antwort verdraengt keine vorhandene Reihe.
       if (!s.length && alt?.reihe?.length) out[isin] = { ...alt, abruf };
-      else out[isin] = { id: l.id, name: l.name, wkn: l.wkn, kat: l.kategorie, stand: heute, abruf, perf: s.length > 1 ? perf(s) : null, reihe: weekly(s), splits: splits.length ? splits : undefined };
+      else out[isin] = { id: l.id, name: l.name, wkn: l.wkn, kat: l.kategorie, stand: heute, abruf, perf: s.length > 1 ? perf(s) : null, reihe: weekly(s), tage: mitTagen.has(isin) && s.length > 1 ? s : undefined, splits: splits.length ? splits : undefined };
     } catch (e) {
       fehler++;
       // 403/429 = die LS sperrt weitere Abrufe: sofort aufhoeren (nicht weiter anfragen, nichts umgehen); der Rest kommt aus dem Vorlauf.
