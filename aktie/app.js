@@ -584,6 +584,7 @@
         '<div class="k-px k-xs k-b7 k-mut k-mt4" id="ak-since" hidden></div>' : "") +
       '<div id="ak-chart" class="k-px" style="margin-top:6px;position:relative;min-height:188px"></div><span id="ak-chart-note" class="ak-sr" aria-live="polite"></span>' +
       storyHtml(v) +
+      '<div id="ak-gb-slot" hidden></div>' +
       (n ? sh("Analyse aus " + n + " Modulen", "") .replace("</h2>", "</h2>" + (note ? '<span style="flex:none;margin-left:10px;white-space:nowrap">' + esc(note) + "</span>" : "")) + '<div class="k-px" id="ak-mods" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">' + modulesHtml(v) + "</div>" : "") +
       (d ? '<div class="k-px k-mt8"><button type="button" class="k-tile k-tap k-fl k-g10" data-ak-sheet="discover" aria-haspopup="dialog" style="padding:12px 14px;text-align:left"><div class="k-hud" style="width:30px;height:30px;border-radius:9px">' + D.icon("discover", 17) + '</div><div class="k-f1"><b class="k-sm">Discover</b><div class="k-xs k-mut" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + (d.best ? "Platz " + d.best.rank + " · " + esc(titleCase(d.best.title)) : "Anlass, Kurs und Unternehmen im Überblick") + "</div></div>" + (d.rows ? '<span class="k-pill">' + d.rows + (d.rows === 1 ? " Reihe" : " Reihen") + "</span>" : "") + "</button></div>" : "") +
       businessHtml(v) +
@@ -615,7 +616,7 @@
     doc.title = v.name + " (" + v.ticker + ") · Aktie — Vision Universe®";
     S.ui.bindHearts(main);
     if (st.eu && root.VUAktieEuropa) root.VUAktieEuropa.bindHeart(main.querySelector("[data-ak-euheart]"), st.eu);
-    paintHead(); drawChart(); storyLine(); sparks(); reelTeaser(); flowSection(); erweitert();
+    paintHead(); drawChart(); storyLine(); sparks(); reelTeaser(); flowSection(); reportSection(); erweitert();
   }
   /* ------------------------------------------------------- Vorbörse / Nachbörse
      Variante G (Owner 12.12.2026): genau eine Box direkt unter dem Kurs, „Vorbörse“ bzw. „Nachbörse“ mit Kurs und
@@ -653,6 +654,17 @@
     slot.hidden = false;
     slot.innerHTML = '<div class="k-px"><div class="k-tile" style="padding:16px" id="ak-gf"></div></div>';
     gfHandle = G.mount(doc.getElementById("ak-gf"), st.flow);
+  }
+  /* „Aus dem Geschäftsbericht“ (aktie/bericht.js, Owner 27.12.2026): nach „In drei Sätzen“, nur für Aktien mit gelesenem
+     SEC-Jahresbericht (aktie/berichte/index.json); ohne Datei bleibt der Platz leer. */
+  var GB = root.VUGeschaeftsbericht;
+  function reportSection() {
+    var slot = doc.getElementById("ak-gb-slot");
+    if (slot) { slot.innerHTML = GB && state && state.report ? GB.html(state.report) : ""; slot.hidden = !slot.innerHTML; }
+  }
+  function loadReport(st) {
+    if (!GB) return;
+    GB.load(st.ticker, S.data.getJSON).then(function (r) { if (state !== st || !r) return; st.report = r; reportSection(); });
   }
   function loadFlow(st) {
     var I = root.VUCore && root.VUCore.Identity;
@@ -735,6 +747,7 @@
       if (S.data.sessionQuote) S.data.sessionQuote(ticker, st.view.price).then(function (q) { if (state !== st || !q) return; st.quote = q; paintHead(); });
       loadReelContent(st);
       loadFlow(st);
+      loadReport(st);
       var hedge = hedgeOf(ticker).then(function (h) { if (state !== st || !h) return; st.src.hedge = h; st.view = S.model.summarize(st.src); refreshModules(); });
       /* Das Technical-Fenster zeichnet die Kurslinie: im Modul-Kontext erst öffnen, wenn sie da ist. */
       var series = S.data.loadSeries(ticker).then(function (p) { if (state !== st) return; st.daily = p; drawChart(); storyLine(); refreshModules(); refreshAnalystSheet(); });
