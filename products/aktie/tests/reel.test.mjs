@@ -243,6 +243,7 @@ test("RL-14 Aktualität: neuere SEC-Meldung erkennen, Zahlen des Datenstands im 
   assert.equal(neuereMeldung(sub("8-K", "2026-11-17", "2026-11-17", "2.02,9.01"), "2026-07-26").form, "8-K 2.02", "Ergebnis-Mitteilung vor dem 10-Q");
   assert.equal(neuereMeldung(sub("8-K", "2026-08-26", "2026-08-26", "2.02"), "2026-07-26"), null, "Mitteilung zum Datenstand selbst");
   assert.equal(neuereMeldung(sub("10-Q", "2026-08-26", "2026-07-26"), "2026-07-26"), null);
+  assert.equal(neuereMeldung(sub("10-Q", "2026-10-29", "2026-10-29"), "2026-09-30"), null, "SAH: Einreichungstag als Periode eingetragen");
   const b = { quarterly: { revenue: [[2027, "Q1", "2026-04-26", 81.6e9, "2026-05-20"], [2027, "Q2", "2026-07-26", 96.2e9, "2026-08-26"]] }, annual: { shares: [[2026, "FY", "2026-08-20", 24e9, "2026-08-26"]] } };
   assert.deepEqual(periodenEnden(b), ["2026-04-26", "2026-07-26"]);
   assert.equal(nenntDatenstand({ datenstand: "2026-07-26", satz: "Umsatz im Quartal 96,2 Mrd. $." }, b), true);
