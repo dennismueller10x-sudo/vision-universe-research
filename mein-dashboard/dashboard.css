@@ -89,7 +89,7 @@ html[data-md-view=gespeichert] .md-only-watch,html[data-md-view=watchlist] .md-o
 /* Suche (Leerzustand und „Aktie hinzufügen“) */
 .md-find{position:relative;display:flex;align-items:center;gap:10px;height:52px;margin:8px 0 6px;padding:0 6px 0 16px;border-radius:99px;background:var(--md-box);color:var(--md-mut)}
 .md-find>svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
-.md-find input{flex:1;min-width:0;height:48px;border:0;background:transparent;color:inherit;font:500 15px/1 Inter,system-ui,sans-serif;outline:none}
+.md-find input{flex:1;min-width:0;height:48px;border:0;background:transparent;color:inherit;font:500 16px/1 Inter,system-ui,sans-serif;outline:none}
 .md-find input::placeholder{color:var(--md-mut)}
 .md-find:focus-within{box-shadow:0 0 0 2px var(--md-line) inset}
 .md .md-find-atlas{width:44px;height:44px;border-radius:50%;background:#c8f531;color:#101318;display:grid;place-items:center;flex:none}
@@ -196,7 +196,7 @@ html[data-md-view=gespeichert] .md-only-watch,html[data-md-view=watchlist] .md-o
 .md-alarm-field{display:grid;gap:6px;min-width:0}
 .md-alarm-field>label,.md-alarm-label{font-size:13px;font-weight:700;color:var(--md-sec)}
 .md-alarm-select{position:relative;display:block}
-.md-alarm-select select,.md-alarm-field input[type=text]{width:100%;height:52px;border:0;border-radius:14px;background:var(--md-box);color:inherit;font:inherit;font-size:15px;font-weight:700;padding:0 14px;appearance:none;-webkit-appearance:none}
+.md-alarm-select select,.md-alarm-field input[type=text]{width:100%;height:52px;border:0;border-radius:14px;background:var(--md-box);color:inherit;font:inherit;font-size:16px;font-weight:700;padding:0 14px;appearance:none;-webkit-appearance:none}
 .md-alarm-select select{padding-right:40px;text-overflow:ellipsis}
 .md-alarm-select svg{position:absolute;right:14px;top:50%;width:18px;height:18px;margin-top:-9px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 .md-alarm-field input[type=text]::placeholder{color:var(--md-mut);font-weight:600}

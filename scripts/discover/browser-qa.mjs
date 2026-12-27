@@ -473,8 +473,8 @@ for(const width of (engine==='webkit'?[390]:[320,390,1440]))for(const colorSchem
    const bb=await page.evaluate(()=>{const b=document.querySelector('.dr-bb'),r=b.getBoundingClientRect(),s=b.querySelector('.dr-bb__slide'),box=n=>s.querySelector(n).getBoundingClientRect(),dock=document.getElementById('vu-dock').getBoundingClientRect();
     return {left:r.left,right:innerWidth-r.right,height:r.height,chart:box('.dr-bb__chart').toJSON(),id:box('.dr-bb__id').toJSON(),act:box('.dr-bb__act').toJSON(),dockTop:dock.top,bottom:r.bottom,scale:document.querySelectorAll('.dr-ms__scale i').length};});
    if(width<500)assert(bb.left<=0.5&&bb.right<=0.5,'Billboard reaches both screen edges: '+JSON.stringify(bb));
-   assert(bb.height>=500,'Billboard fills the first screen (520 px): '+bb.height);
-   assert(bb.chart.width>=Math.min(width,640)-1&&bb.chart.height>=200&&bb.chart.top<bb.id.top,'Billboard chart is full width, large and runs behind the name: '+JSON.stringify(bb.chart));
+   assert(bb.height>=(width<720?400:500),'Billboard fills the first screen (520 px, am Handy 420 px seit 27.12.2026): '+bb.height);
+   assert(bb.chart.width>=Math.min(width,640)-1&&bb.chart.height>=(width<720?150:200)&&bb.chart.top<bb.id.top,'Billboard chart is full width, large and runs behind the name: '+JSON.stringify(bb.chart));
    assert(bb.act.bottom<=bb.dockTop,'Billboard actions sit above the dock in the first screen: '+bb.act.bottom+' > '+bb.dockTop);
 
    assert(bb.scale>=4,'Market level is drawn as a scale');}

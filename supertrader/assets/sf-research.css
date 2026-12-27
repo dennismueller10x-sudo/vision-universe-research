@@ -40,7 +40,7 @@
 .sf-cap, .sf-mini { font-size: 11.5px; color: var(--st-muted); }
 .sf-strat-why { font-size: 13.5px; color: var(--st-text-2); margin: 0; }
 .sf-tools { display: flex; gap: 8px; flex-wrap: wrap; }
-.sf-search, .sf-select { font: inherit; font-size: 14.5px; min-height: 44px; padding: 8px 12px; border-radius: var(--st-radius-s); border: 1px solid var(--st-line-2); background: var(--st-surface); color: var(--st-text); }
+.sf-search, .sf-select { font: inherit; font-size: 15px; min-height: 44px; padding: 8px 12px; border-radius: var(--st-radius-s); border: 1px solid var(--st-line-2); background: var(--st-surface); color: var(--st-text); }
 .sf-search { flex: 1 1 200px; min-width: 0; }
 .sf-select { flex: 0 1 auto; max-width: 100%; }
 .sf-cards { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 6px; }
@@ -116,7 +116,7 @@
 .sf-k-steps .st-k-step span { font-size: 11px; overflow-wrap: anywhere; }
 .sf-k .sf-k-steps + .st-k-sh { margin-top: 17px; }
 .sf-k .sf-tools { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin: 0 0 10px; }
-.sf-k .sf-search, .sf-k .sf-select { box-sizing: border-box; width: 100%; max-width: none; min-height: 46px; padding: 0 16px; border: 0; border-radius: 999px; background-color: var(--vu-card); color: var(--vu-ink); font: 600 14px/1.2 var(--vu-font); }
+.sf-k .sf-search, .sf-k .sf-select { box-sizing: border-box; width: 100%; max-width: none; min-height: 46px; padding: 0 16px; border: 0; border-radius: 999px; background-color: var(--vu-card); color: var(--vu-ink); font: 600 14.5px/1.2 var(--vu-font); }
 .sf-k .sf-search::placeholder { color: var(--vu-mute); }
 .sf-k .sf-select { -webkit-appearance: none; appearance: none; padding-right: 40px; text-overflow: ellipsis; cursor: pointer;
   background-image: linear-gradient(45deg, transparent 50%, var(--vu-mute) 50%), linear-gradient(135deg, var(--vu-mute) 50%, transparent 50%);

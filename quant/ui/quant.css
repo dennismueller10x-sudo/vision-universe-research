@@ -313,7 +313,7 @@ table.q-table{border-collapse:collapse;width:100%;min-width:760px;font-size:13px
 .q-field{display:flex;flex-direction:column;gap:5px}
 .q-field label{font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
 .q-input,.q-select,.q-textarea{
-  font-family:inherit;font-size:13.5px;color:var(--ink);background:var(--bg);
+  font-family:inherit;font-size:14px;color:var(--ink);background:var(--bg);
   border:1px solid var(--line);border-radius:var(--radius-sm);padding:10px 12px;width:100%;
 }
 .q-textarea{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.65;min-height:123px;resize:vertical}
@@ -457,7 +457,7 @@ table.q-table{border-collapse:collapse;width:100%;min-width:760px;font-size:13px
 
 /* ---------------------------------------------------------------- AI (§95) */
 .q-ask{display:flex;gap:9px;align-items:stretch;border:1px solid var(--line-strong);border-radius:999px;padding:5px 5px 5px 18px;background:var(--bg)}
-.q-ask input{flex:1;border:0;outline:0;font-family:inherit;font-size:14.5px;background:transparent;color:var(--ink);min-width:0}
+.q-ask input{flex:1;border:0;outline:0;font-family:inherit;font-size:15px;background:transparent;color:var(--ink);min-width:0}
 .q-ask .q-btn{flex:0 0 auto}
 .q-ai-turn{display:flex;flex-direction:column;gap:9px 12px;padding:14px 0;border-bottom:1px solid var(--line)}
 .q-ai-question{font-size:15px;font-weight:800;letter-spacing:-.015em}
@@ -503,8 +503,8 @@ table.q-table{border-collapse:collapse;width:100%;min-width:760px;font-size:13px
   .q-metrics{grid-template-columns:repeat(2,1fr)}
   .q-metric b{font-size:16.5px}
   .q-ask{padding-left:14px}
-  .q-ask input{font-size:15px}   /* verhindert Auto-Zoom in iOS Safari */
-  .q-input,.q-select,.q-textarea{font-size:15px}
+  .q-ask input{font-size:16px}   /* verhindert Auto-Zoom in iOS Safari */
+  .q-input,.q-select,.q-textarea{font-size:16px}
 }
 
 /* =====================================================================
@@ -571,13 +571,13 @@ table.q-table{border-collapse:collapse;width:100%;min-width:760px;font-size:13px
 @media (prefers-reduced-motion:reduce){
   .vu-datastatus--live .vu-datastatus__dot{animation:none}
 }
-.vu-livechart__head{display:flex;align-items:center;justify-content:space-between;gap:9px 12px;margin-bottom:10px}
+.vu-livechart__head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
 /* Dieselbe Eindaemmung wie .q-chart-wrap. Ohne sie schiebt ein
    Kerzenstrich am Rand die Seite auf einem schmalen Bildschirm
    waagerecht auf - .q-chart traegt overflow:visible, und was ausserhalb
    gemalt wird, zaehlt zur Scrollbreite. Auf dem Mobiltest war das ein
    sichtbarer Fehler. */
-.vu-livechart__canvas{min-height:98px;width:100%;overflow:hidden}
+.vu-livechart__canvas{min-height:120px;width:100%;overflow:hidden}
 .vu-livechart__canvas .q-chart{max-width:100%}
 @media (max-width:720px){
   .vu-datastatus{font-size:11px;padding:3px 8px}

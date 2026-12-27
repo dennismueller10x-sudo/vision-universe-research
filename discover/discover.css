@@ -345,7 +345,7 @@ body.dx .num{font-variant-numeric:tabular-nums}
 .dx-hero-chart{width:100%;height:clamp(220px,30vh,320px);display:block;overflow:visible}
 .dx-hero-chart{color:var(--w)}
 .dx-hero-chart .dx-art-line{stroke-width:2.4}
-.dx-hero-chart .dx-art-ticker{font-size:89px;fill:color-mix(in srgb, var(--w) 9%, transparent)}
+.dx-hero-chart .dx-art-ticker{font-size:150px;fill:color-mix(in srgb, var(--w) 9%, transparent)}
 .dx-hero-chart .dx-art-tick{fill:color-mix(in srgb,var(--discover-ink) 14%,transparent)}
 .dx-hero-chart .dx-art-tick.on{fill:var(--w)}
 .dx-hero-caption{font-size:11px;color:var(--discover-dim);line-height:1.5;max-width:52ch}
@@ -740,11 +740,11 @@ body.dx .num{font-variant-numeric:tabular-nums}
 }
 .dx-search.on{opacity:1;pointer-events:auto}
 .dx-search-inner{width:min(860px,100%);margin:0 auto;padding:12vh 24px 40px;display:flex;flex-direction:column;min-height:0}
-.dx-search h2{margin:0 0 22px;font-size:clamp(20px,2.42vw,27px);font-weight:800;letter-spacing:-.03em}
+.dx-search h2{margin:0 0 22px;font-size:clamp(24px,3.4vw,38px);font-weight:800;letter-spacing:-.03em}
 .dx-search-field{position:relative;display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--discover-line-strong);padding-bottom:14px}
 .dx-search-field input{
   flex:1;border:0;background:transparent;color:var(--discover-text);
-  font:inherit;font-size:clamp(17.5px,1.99vw,23px);font-weight:600;letter-spacing:-.02em;padding:0;
+  font:inherit;font-size:clamp(20px,2.6vw,30px);font-weight:600;letter-spacing:-.02em;padding:0;
 }
 .dx-search-field input:focus{outline:0}
 /* Das native Loesch-Kreuz der Suchfelder passt nicht zur Flaeche und steht
@@ -1120,7 +1120,7 @@ body.dx-feed-aktiv{overflow:hidden}
 
 /* Chart */
 .dx-chapter{padding:35px var(--discover-gutter) 0}
-.dx-chart-head{display:flex;align-items:center;gap:12px 16px;flex-wrap:wrap;margin-bottom:12px}
+.dx-chart-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:16px}
 .dx-tf{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:2px}
 .dx-tf::-webkit-scrollbar{display:none}
 .dx-tf button{
@@ -1952,9 +1952,9 @@ body.dx-feed-aktiv{overflow:hidden}
 .dx-chart:has(.dx-range-chart-wrap),.dx-chart:has(.dx-intraday){background:transparent;border:0;padding:0}
 .dx-chart .dx-intraday{margin:0 -4px}
 .dx-chart-hero{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 18px;margin:0 0 10px}
-.dx-chart-hero-preis{display:flex;align-items:baseline;gap:9px 12px;flex-wrap:wrap}
-.dx-chart-hero-preis > b{font-size:clamp(23px,2.91vw,30.5px);letter-spacing:-.02em;line-height:1;color:var(--discover-text)}
-.dx-chart-hero-preis > span.num{font-size:clamp(15.5px,1.9vw,19px);font-weight:700}
+.dx-chart-hero-preis{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.dx-chart-hero-preis > b{font-size:clamp(30px,4.2vw,44px);letter-spacing:-.02em;line-height:1;color:var(--discover-text)}
+.dx-chart-hero-preis > span.num{font-size:clamp(17px,2.2vw,22px);font-weight:700}
 .dx-chart-hero-wort{font-size:13px;color:var(--discover-dim)}
 .dx-chart-hero-meta{font-size:11.5px;color:var(--discover-dim);display:flex;align-items:center;flex-wrap:wrap;gap:4px}
 .dx-chart-hero-meta .dx-live-label{position:static;display:inline;text-transform:none;letter-spacing:0;font-size:inherit;color:var(--discover-muted)}
@@ -1974,7 +1974,7 @@ body.dx-feed-aktiv{overflow:hidden}
 .dx-pro-toggle{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--discover-muted);margin:10px 0 4px;cursor:pointer}
 .dx-pro-toggle input{accent-color:var(--w,#6f9dff);width:16px;height:16px}
 @media (max-width:860px){
-  .dx-chart-hero-preis > b{font-size:24px}
+  .dx-chart-hero-preis > b{font-size:32px}
   .dx-range-chart{aspect-ratio:640/240}
   .dx-range-axis{font-size:14.5px}
   .dx-range-date{font-size:13.5px}
@@ -2023,9 +2023,9 @@ body.dx-feed-aktiv{overflow:hidden}
   .dx-intraday-chart{max-height:none}
   .dx-range-axis{font-size:12px}
   .dx-range-date{font-size:11.5px}
-  .dx-chart-hero-preis > b{font-size:26px}
-  .dx-chart-hero-preis > span.num{font-size:17px}
-  .dx-chapter--chart{padding-top:17px}
+  .dx-chart-hero-preis > b{font-size:36px}
+  .dx-chart-hero-preis > span.num{font-size:19px}
+  .dx-chapter--chart{padding-top:22px}
 }
 .dx-range-axis--mid{opacity:.7}
 .dx-chart-hero-meta .dx-live-label{position:static}

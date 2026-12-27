@@ -115,9 +115,9 @@
 
 /* Liste */
 .ew-listhead{margin-top:6px}
-.ew-search{display:flex;align-items:center;gap:10px;height:52px;margin-top:11px;padding:0 16px;border-radius:99px;background:var(--ew-card)}
-.ew-search span{color:var(--ew-mute);display:grid;place-items:center;font-weight:800;font-size:17.5px}
-.ew-search input{flex:1;min-width:0;height:100%;border:0;background:none;color:var(--ew-ink);font:500 15px/1 var(--vu-font,Inter,sans-serif);outline:none}
+.ew-search{display:flex;align-items:center;gap:10px;height:52px;margin-top:14px;padding:0 16px;border-radius:99px;background:var(--ew-card)}
+.ew-search span{color:var(--ew-mute);display:grid;place-items:center;font-weight:800;font-size:20px}
+.ew-search input{flex:1;min-width:0;height:100%;border:0;background:none;color:var(--ew-ink);font:500 16px/1 var(--vu-font,Inter,sans-serif);outline:none}
 .ew-fbar{display:flex;align-items:center;gap:6px;margin-top:10px}
 .ew-fbar .ew-chips{margin:0;padding:0;flex:1}
 .ew-fbtn{flex:none;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border:0;border-radius:999px;background:var(--ew-ink);color:var(--ew-inv);font:800 13px/1 var(--vu-font,Inter,sans-serif);cursor:pointer}
@@ -143,7 +143,7 @@
 .ew-morebtn{display:block;width:100%;min-height:52px;margin-top:11px;border:0;border-radius:99px;background:var(--ew-card);color:var(--ew-ink);font:800 14px/1 var(--vu-font,Inter,sans-serif);cursor:pointer}
 .ew-filter{display:grid;gap:10px}
 .ew-sel{display:grid;gap:5px;font-size:12px;font-weight:700;color:var(--ew-mute)}
-.ew-sel select{height:48px;padding:0 12px;border:1.5px solid var(--ew-hair);border-radius:14px;background:var(--ew-card);color:var(--ew-ink);font:600 14.5px/1 var(--vu-font,Inter,sans-serif)}
+.ew-sel select{height:48px;padding:0 12px;border:1.5px solid var(--ew-hair);border-radius:14px;background:var(--ew-card);color:var(--ew-ink);font:600 15px/1 var(--vu-font,Inter,sans-serif)}
 .ew-sel--chk{grid-template-columns:auto 1fr;align-items:start;gap:10px;font-weight:600;line-height:1.4}
 .ew-sel--chk input{width:22px;height:22px;margin-top:1px;accent-color:#c8f531}
 .ew-filter__act{display:flex;gap:8px;margin-top:6px}
@@ -162,7 +162,7 @@
 .ew-card--lime{background:#c8f531;color:#101318}
 .ew-card--lime .ew-eb{color:#101318;opacity:.7}
 .ew-huge{display:block;margin-top:6px;font-size:41.5px;font-weight:900;letter-spacing:-.05em;line-height:1}
-.ew-chart{margin-top:9px}
+.ew-chart{margin-top:12px}
 .ew-mlsvg{display:block;width:100%;height:150px;margin-top:10px}
 .ew-ml{fill:none;stroke:var(--ew-mute);stroke-width:1.6;vector-effect:non-scaling-stroke;opacity:.7}
 .ew-ml.is-1{stroke:#c8f531;stroke-width:3;opacity:1}
@@ -281,7 +281,7 @@
 .ew-dl>span:not(.ew-mono){flex:1;min-width:0;display:flex;flex-direction:column}
 .ew-dl b{font-size:13.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ew-dl small{font-size:11.5px;color:var(--ew-mute)}
-.ew-dl input{flex:none;width:84px;min-width:0;height:44px;padding:0 10px;border:1.5px solid var(--ew-hair);border-radius:12px;background:none;color:var(--ew-ink);font:800 14.5px/1 var(--vu-font,Inter,sans-serif);text-align:right}
+.ew-dl input{flex:none;width:84px;min-width:0;height:44px;padding:0 10px;border:1.5px solid var(--ew-hair);border-radius:12px;background:none;color:var(--ew-ink);font:800 15px/1 var(--vu-font,Inter,sans-serif);text-align:right}
 
 /* Hell: Bühne bleibt hell, wie Discover */
 :root:not([data-theme=dark]) .ew-hero,:root:not([data-theme=dark]) .ew-dhero{background:radial-gradient(120% 70% at 70% 8%,#eef7d2,#fff 62%) #fff;color:#000;--vu-ink:#000;--vu-mute:#5d636b;--ew-mute:#5d636b;box-shadow:inset 0 0 0 1px #e9e9e9}

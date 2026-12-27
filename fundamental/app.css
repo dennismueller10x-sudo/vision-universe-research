@@ -48,7 +48,7 @@ html body .vu-hero-fidelity[data-product=fundamental]{--vu-hero-art:url('/assets
 .fu-subhero{padding:15px 0 6px}
 .fu-search{position:relative;max-width:560px}
 .fu-search-ico{position:absolute;left:17px;top:50%;width:20px;height:20px;transform:translateY(-50%);color:var(--vu-muted);pointer-events:none;z-index:1}
-.fu-input{width:100%;min-height:52px;padding:0 18px 0 46px;border-radius:999px;border:1px solid var(--vu-line-strong,var(--vu-line));background:var(--fu-card);color:var(--vu-text);font:inherit;font-size:15px;-webkit-appearance:none;appearance:none}
+.fu-input{width:100%;min-height:52px;padding:0 18px 0 46px;border-radius:999px;border:1px solid var(--vu-line-strong,var(--vu-line));background:var(--fu-card);color:var(--vu-text);font:inherit;font-size:16px;-webkit-appearance:none;appearance:none}
 .fu-input::placeholder{color:var(--vu-muted);opacity:1}
 .fu-input:focus{outline:2px solid var(--vu-focus,var(--fu-acc));outline-offset:2px}
 .fu-input-sm{min-height:46px}
@@ -326,7 +326,7 @@ html[data-theme=dark] .fu-crow-ico[data-cat=bewertung],html[data-theme=dark] .fu
 html body .vu-product-hero.vu-hero-fidelity[data-product]{
   --vu-hero-icon-size:104px;
   position:relative;isolation:isolate;display:block;box-sizing:border-box;
-  padding:18px 0 21px;margin:0 0 18px;min-height:0;gap:0;
+  padding:24px 0 28px;margin:0 0 24px;min-height:0;gap:0;
   background:none;border:0;border-radius:0;color:var(--vu-text,#f4f5f2);
 }
 html body .vu-product-hero.vu-hero-fidelity[data-product]::before,
@@ -334,24 +334,24 @@ html body .vu-product-hero.vu-hero-fidelity[data-product]::after{display:none}
 html body .vu-product-hero.vu-hero-fidelity[data-product] .vu-product-icon--hero{
   position:relative;z-index:1;display:grid;place-items:center;flex:none;
   width:var(--vu-hero-icon-size);height:var(--vu-hero-icon-size);
-  margin:0 0 12px;border-radius:23px;
+  margin:0 0 16px;border-radius:23px;
   box-shadow:0 0 0 1px #c8f53155,0 10px 30px -10px #c8f53159,inset 0 0 18px #c8f5311a;
 }
 html body .vu-product-hero.vu-hero-fidelity[data-product] .vu-product-icon--hero svg{width:64%;height:64%;filter:drop-shadow(0 0 6px #c8f53166)}
 html body .vu-product-hero.vu-hero-fidelity[data-product] .vu-hero-name{
   position:relative;z-index:1;display:block;margin:0 0 5px;padding:0;
-  color:var(--vu-text,#f4f5f2);font-size:24px;line-height:1.08;
+  color:var(--vu-text,#f4f5f2);font-size:32px;line-height:1.08;
   font-weight:800;letter-spacing:-.045em;text-transform:none;
 }
 html body .vu-product-hero.vu-hero-fidelity[data-product] .vu-hero-name::before{display:none}
 html body .vu-product-hero.vu-hero-fidelity[data-product] .vu-hero-headline{
-  position:relative;z-index:1;margin:0 0 11px;padding:0;max-width:24ch;
-  color:var(--vu-text,#f4f5f2);font-size:20px;line-height:1.16;
+  position:relative;z-index:1;margin:0 0 14px;padding:0;max-width:24ch;
+  color:var(--vu-text,#f4f5f2);font-size:24px;line-height:1.16;
   font-weight:680;letter-spacing:-.025em;text-wrap:balance;
 }
 html body .vu-product-hero.vu-hero-fidelity[data-product] .vu-hero-description{
-  position:relative;z-index:1;margin:0 0 15px;max-width:46ch;
-  color:var(--vu-text-secondary,#bbc0c2);font-size:13.5px;line-height:1.5;font-weight:400;
+  position:relative;z-index:1;margin:0 0 20px;max-width:46ch;
+  color:var(--vu-text-secondary,#bbc0c2);font-size:14px;line-height:1.5;font-weight:400;
 }
 html body .vu-product-hero.vu-hero-fidelity[data-product] .vu-hero-scene{
   position:absolute;z-index:0;inset:0 0 auto auto;width:min(300px,77%);height:285px;
@@ -390,31 +390,31 @@ html body .vu-product-hero.vu-hero-fidelity[data-product] .vs-search{padding:5px
 html body .vu-product-hero.vu-hero-fidelity[data-product] .vs-search input{color:#111619;font-size:13px}
 html body .vu-product-hero.vu-hero-fidelity[data-product] input::placeholder{color:#606870;opacity:1;font-size:13px}
 html body .vu-product-hero.vu-hero-fidelity[data-product] .vs-search button{min-height:44px;font-size:13px;padding:8px 16px;border-radius:999px}
-html body .vu-product-hero.vu-hero-fidelity[data-product] .hf-search{padding:9px 16px}
+html body .vu-product-hero.vu-hero-fidelity[data-product] .hf-search{padding:12px 16px}
 html body .vu-product-hero.vu-hero-fidelity[data-product] .hf-search input{color:#111619;font-size:13px}
-html body .vu-product-hero.vu-hero-fidelity[data-product] .hf-hsearch{position:relative;z-index:2;max-width:560px;margin:0 0 9px}
-html body .vu-product-hero.vu-hero-fidelity[data-product] .hf-live{position:relative;z-index:1;font-size:11px;line-height:1.5;margin:0 0 11px}
+html body .vu-product-hero.vu-hero-fidelity[data-product] .hf-hsearch{position:relative;z-index:2;max-width:560px;margin:0 0 12px}
+html body .vu-product-hero.vu-hero-fidelity[data-product] .hf-live{position:relative;z-index:1;font-size:11px;line-height:1.5;margin:0 0 14px}
 html body .vu-product-hero.vu-hero-fidelity[data-product] :is(.v2-intro-actions,.vs-hero-actions,.st-hero-actions,.hf-pop){
   position:relative;z-index:1;max-width:640px;margin:0;gap:8px;
 }
 html body .vu-product-hero.vu-hero-fidelity[data-product] :is(.v2-pill,.vs-hero-actions .vs-pill,.hf-chip){font-size:12px;min-height:44px}
-html body .vu-product-hero.vu-hero-fidelity[data-product] .q-intro-note{position:relative;z-index:1;max-width:68ch;font-size:12px;line-height:1.5;margin:14px 0}
-html body .vu-product-hero.vu-hero-fidelity[data-product] .vs-hero-more{position:relative;z-index:1;font-size:12px;margin:9px 0 0;gap:4px 16px}
+html body .vu-product-hero.vu-hero-fidelity[data-product] .q-intro-note{position:relative;z-index:1;max-width:68ch;font-size:12px;line-height:1.5;margin:18px 0}
+html body .vu-product-hero.vu-hero-fidelity[data-product] .vs-hero-more{position:relative;z-index:1;font-size:12px;margin:12px 0 0;gap:4px 16px}
 html body .vu-product-hero.vu-hero-fidelity[data-product] .sc-hero-actions .sc-btn-primary{min-height:52px;background:#fff;color:#111619;border-color:var(--vu-line)}
 html body .vu-product-hero.vu-hero-fidelity[data-product] .vu-product-hero__actions{position:relative;z-index:1;max-width:560px;margin:0;gap:8px}
 html body .vu-product-hero.vu-hero-fidelity[data-product] .vu-product-action{min-height:48px;font-size:13px}
 @media(max-width:767px){
   /* 16px inputs prevent Safari focus zoom; the placeholder stays compact. */
-  html body .vu-product-hero.vu-hero-fidelity[data-product] :is(.vs-search,.hf-search) input{font-size:15px}
+  html body .vu-product-hero.vu-hero-fidelity[data-product] :is(.vs-search,.hf-search) input{font-size:16px}
   html body .vu-product-hero.vu-hero-fidelity[data-product=discover]{margin-top:-6px;margin-inline:-4px}
   html body .vu-product-hero.vu-hero-fidelity[data-product=quant]{margin-top:-4px}
   html body .vu-product-hero.vu-hero-fidelity[data-product=hedgefonds]{margin-top:-8px}
 }
 @media(min-width:768px){
-  html body .vu-product-hero.vu-hero-fidelity[data-product]{--vu-hero-icon-size:120px;padding:30px 0 27px;margin-bottom:24px}
-  html body .vu-product-hero.vu-hero-fidelity[data-product] .vu-hero-name{font-size:28.5px;margin-bottom:8px}
-  html body .vu-product-hero.vu-hero-fidelity[data-product] .vu-hero-headline{font-size:clamp(22px,2.14vw,28.5px);max-width:23ch;margin-bottom:14px}
-  html body .vu-product-hero.vu-hero-fidelity[data-product] .vu-hero-description{font-size:15px;max-width:58ch;margin-bottom:18px}
+  html body .vu-product-hero.vu-hero-fidelity[data-product]{--vu-hero-icon-size:120px;padding:40px 0 36px;margin-bottom:32px}
+  html body .vu-product-hero.vu-hero-fidelity[data-product] .vu-hero-name{font-size:40px;margin-bottom:8px}
+  html body .vu-product-hero.vu-hero-fidelity[data-product] .vu-hero-headline{font-size:clamp(28px,3vw,40px);max-width:23ch;margin-bottom:18px}
+  html body .vu-product-hero.vu-hero-fidelity[data-product] .vu-hero-description{font-size:16px;max-width:58ch;margin-bottom:24px}
   html body .vu-product-hero.vu-hero-fidelity[data-product] .vu-hero-scene{width:52%;height:460px;top:0;right:0}
   html body .vu-product-hero.vu-hero-fidelity[data-product=quant] .q-globe{width:440px;height:440px;max-width:52%}
   html body .vu-product-hero.vu-hero-fidelity[data-product] .q-intro-note{font-size:13px}
