@@ -2696,7 +2696,7 @@ jobs:
 
   berichte:
     needs: [auswahl]
-    if: needs.auswahl.outputs.berichte == 'true' && inputs.phase != 'historie' && inputs.phase != 'kunden' && inputs.phase != 'suche'
+    if: ${{ needs.auswahl.outputs.berichte == 'true' && inputs.phase != 'historie' && inputs.phase != 'kunden' && inputs.phase != 'suche' && !startsWith(inputs.phase, 'these') }}
     permissions: {contents: read}
     concurrency:
       group: berichte-${{ github.ref_name }}
