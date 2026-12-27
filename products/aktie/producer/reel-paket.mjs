@@ -55,7 +55,8 @@ export function neuereMeldung(sub, datenstand) {
   const grenze = new Date(Date.parse(datenstand) + 100 * 864e5).toISOString().slice(0, 10), nach = new Date(Date.parse(datenstand) + 4 * 864e5).toISOString().slice(0, 10);
   for (let i = 0; i < (r.form || []).length; i++) {
     const form = r.form[i], datum = r.filingDate[i], periode = r.reportDate[i] || "";
-    if (PERIODISCH.test(form) && periode > nach) return { datum, form, periode };
+    /* Periode = Einreichungstag ist ein Eintragsfehler der Firma (SAH, 29.10.2026), kein neuer Bericht. */
+    if (PERIODISCH.test(form) && periode > nach && periode < datum) return { datum, form, periode };
     if (/^8-K/.test(form) && String(r.items[i] || "").split(",").includes("2.02") && datum > grenze) return { datum, form: "8-K 2.02", periode: null };
   }
   return null;

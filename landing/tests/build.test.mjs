@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFile,writeFile,mkdir} from 'node:fs/promises';
+import {readFile,writeFile,mkdir,readdir} from 'node:fs/promises';
 import {resolve,dirname} from 'node:path';
 import {build,root,validateConfig,THEME_BOOT,THEME_BOOT_HASH} from '../scripts/build.mjs';
 import {createHash} from 'node:crypto';
@@ -64,13 +64,16 @@ test('Partnerpräsentation bleibt eigenständig, ohne fremde Quellen und außerh
   for(const src of html.matchAll(/(?:src|poster)="\.\/(media\/[^"]+)"/g))await readFile(resolve(output,'partner',src[1]));
   assert.match(await readFile(resolve(output,'_headers'),'utf8'),/media-src 'self'/);
 });
-test('Instagram-Teilnahmebedingungen: eigene Rechtsseite ohne Fremdlinks',async()=>{
+test('Teilnahmebedingungen des beendeten Gewinnspiels: Seite entfernt, alte Adresse leitet weiter, kein Link zeigt darauf (Owner 27.12.2026)',async()=>{
   const output=resolve(root,'tests/output/instagram-tnb');await build({output});
-  const html=await readFile(resolve(output,'instagram/teilnahmebedingungen/index.html'),'utf8');
-  assert.match(html,/<meta name="robots" content="noindex, nofollow">/);assert.match(html,/legal\.css\?v=[0-9a-f]{16}/);
-  assert.doesNotMatch(html,/vu-navigation|site-navigation/);assert.doesNotMatch(html,/(src|href)="https?:\/\//);assert.doesNotMatch(html,/<iframe|<form|<script/);
-  assert.match(html,/RAM Consulting UG/);assert.match(html,/in keiner Verbindung zu Instagram/);assert.match(html,/ab 18 Jahren/);
-  for(const m of html.matchAll(/(?:src|href)="(\.{1,2}\/[^"?#]+\.(?:css|png))(?:\?v=[0-9a-f]{16})?"/g))await readFile(resolve(output,'instagram/teilnahmebedingungen',m[1]));
+  await assert.rejects(readFile(resolve(output,'instagram/teilnahmebedingungen/index.html'),'utf8'),/ENOENT/);
+  const redirects=(await readFile(resolve(output,'_redirects'),'utf8')).split('\n');
+  for(const von of ['/instagram/teilnahmebedingungen','/instagram/teilnahmebedingungen/'])assert.ok(redirects.includes(`${von} /instagram/ 301`),von);
+  await readFile(resolve(output,'instagram/index.html'),'utf8');
+  const seiten=async dir=>(await Promise.all((await readdir(dir,{withFileTypes:true})).map(e=>e.isDirectory()?seiten(resolve(dir,e.name)):e.name.endsWith('.html')||e.name.endsWith('.xml')?[resolve(dir,e.name)]:[]))).flat();
+  for(const datei of await seiten(output))assert.doesNotMatch(await readFile(datei,'utf8'),/teilnahmebedingungen/i,datei);
+  // Die Newsletter-Bestätigung bleibt die eine Seite ohne jedes Skript.
+  assert.doesNotMatch(await readFile(resolve(output,'newsletter/bestaetigt/index.html'),'utf8'),/<script/);
 });
 test('Instagram-Seiten: keine App-Links, nur eigene Quellen, Listen verlinkt',async()=>{
   const output=resolve(root,'tests/output/instagram');await build({output});
