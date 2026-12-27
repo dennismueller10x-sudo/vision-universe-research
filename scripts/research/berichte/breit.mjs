@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-/* Grosser Lauf: Rohberichte -> text/<accn>.txt und lesen/<ticker>.md. Aufruf: breit.mjs --ziel=<ordner> [--teil=0/4] */
+/* Grosser Lauf: Rohberichte -> text/<accn>.txt und lesen/<ticker>.md. Aufruf: breit.mjs --ziel=<ordner> [--teil=0/4] [--knapp]
+   --knapp: halber Lesestoff plus Partnersaetze (kleine Firmen, alles in einem Lesegang). */
 import fs from "node:fs";
 import path from "node:path";
 import { klartext, abschnitte } from "./text.mjs";
@@ -24,7 +25,7 @@ firmen.forEach((f, i) => {
   });
   const id = f.ticker || "CIK" + Number(f.cik);
   if (!t[0] || !t[1]) { status.push({ id, fehlt: true }); return; }
-  const a = abschnitte(t[0]), b = abschnitte(t[1]), l = lesestoff(f, f.berichte[0], f.berichte[1], a, b, t[0], t[1]);
+  const a = abschnitte(t[0]), b = abschnitte(t[1]), l = lesestoff(f, f.berichte[0], f.berichte[1], a, b, t[0], t[1], process.argv.includes("--knapp") ? { faktor: 0.5, partner: 3500 } : {});
   fs.writeFileSync(path.join(ziel, "lesen", id + ".md"), l.text);
   status.push({ id, zeichen: l.text.length, text: t.map((x) => x.length), items: Object.fromEntries(["1", "1A", "7", "8"].map((k) => [k, a[k]?.length || 0])), zahl: l.zahl });
 });
