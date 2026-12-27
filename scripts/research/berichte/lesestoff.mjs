@@ -1,0 +1,42 @@
+/* Lesestoff je Firma: neue und weggefallene Saetze zweier 10-K, nach Wichtigkeit gekuerzt, dazu Schluesselsaetze beider Jahre.
+   Auch Anhang (Item 8), 7A und 9A, weil dort Klagen, Kunden, Zusagen und Kontrollmaengel stehen. Reine Funktionen. */
+import { neueSaetze, saetze } from "./text.mjs";
+
+export const ITEMS = ["1", "1A", "1C", "3", "7", "7A", "8", "9A"];
+const WICHTIG = [
+  [/going concern|substantial doubt|material weakness|not effective|restate|delist|default|covenant|waiver/i, 6],
+  [/investigation|subpoena|lawsuit|class action|complaint|settle|jury|verdict|indict|antitrust|recall/i, 4],
+  [/(one|two|three|single|largest) (direct )?(customer|supplier|vendor)|accounted for (approximately )?\d|% of (our |total |net |consolidated )*(revenue|sales)|sole[- ]source|single[- ]source/i, 5],
+  [/impairment|write-?down|write-?off|restructuring|goodwill|valuation allowance|unrealized loss|uninsured deposits/i, 3],
+  [/purchase (obligations|commitments)|guarantee|backlog|remaining performance obligations|variable interest|related part/i, 3],
+  [/tariff|export control|sanction|china|artificial intelligence|cyber(security)? incident|ransomware|shortage|bankrupt/i, 2],
+  [/acqui(re|sition)|divest|spin-?off|merger|terminat|discontinu|suspend|clos(e|ure)|resign|appointed/i, 2],
+  [/increase|decrease|decline|expect|anticipate|\$ ?\d/i, 1]];
+const SCHLUESSEL = /going concern|material weakness|not effective|(one|two|three|no|single|largest) (single |direct )?(customer|supplier|vendor)s? .{0,80}(accounted|represent|exceed|more than)|\d+ ?% (or more )?of (our |the Company's |total |net |consolidated )*(revenue|sales|accounts receivable)|purchase (obligations|commitments) .{0,60}\$|backlog .{0,60}\$|remaining performance obligations .{0,60}\$|uninsured deposits|unrealized loss.{0,60}\$|maximum (potential|exposure)/i;
+const punkte = (s) => WICHTIG.reduce((n, [re, p]) => n + (re.test(s) ? p : 0), 0);
+/* Tabellenreste, Inhaltsverzeichnis und Verweise sind kein Lesestoff. */
+const brauchbar = (s) => { const b = s.replace(/[^A-Za-z]/g, "").length; return s.length >= 45 && b / s.length > 0.6 && !/^(see|refer to) /i.test(s); };
+const eindeutig = (l) => { const da = new Set(); return l.filter((s) => { const k = s.toLowerCase().replace(/[^a-z]+/g, "").slice(0, 120); return !da.has(k) && da.add(k); }); };
+export const kurz = (s, n = 520) => (s.length > n ? s.slice(0, n) + " [gekuerzt]" : s);
+/* Nach Punkten waehlen, in Berichtsreihenfolge ausgeben. */
+export function auswahl(liste, zeichen) {
+  const l = eindeutig(liste.filter(brauchbar)).map((s, i) => ({ s: kurz(s), i, p: punkte(s) })), o = [];
+  let rest = zeichen;
+  for (const x of [...l].sort((a, b) => b.p - a.p || a.i - b.i)) { if (x.s.length + 3 > rest) continue; rest -= x.s.length + 3; o.push(x); }
+  return { text: o.sort((a, b) => a.i - b.i).map((x) => "- " + x.s).join("\n"), gewaehlt: o.length, gesamt: l.length };
+}
+const PLATZ = { 1: [5000, 1800], "1A": [9000, 2500], "1C": [800, 0], 3: [1500, 500], 7: [9000, 2000], "7A": [1200, 300], 8: [8000, 1500], "9A": [1200, 500] };
+export function lesestoff(f, neu, alt, a, b, textNeu, textAlt) {
+  let o = "# " + f.name + " (" + (f.ticker || "CIK" + Number(f.cik)) + ")\nBranche: " + (f.branche || "") + "\nNEU: " + neu.accn + ", Geschaeftsjahr bis " + neu.periode + ", eingereicht " + neu.eingereicht +
+    "\nALT: " + alt.accn + ", Geschaeftsjahr bis " + alt.periode + ", eingereicht " + alt.eingereicht + "\n";
+  const zahl = {};
+  for (const k of ITEMS) {
+    if (!a[k] || !b[k]) { o += "\n## Item " + k + ": nicht in beiden Berichten erkannt\n"; continue; }
+    const d = auswahl(neueSaetze(a[k], b[k]), PLATZ[k][0]), w = PLATZ[k][1] ? auswahl(neueSaetze(b[k], a[k]), PLATZ[k][1]) : { text: "", gewaehlt: 0, gesamt: 0 };
+    zahl[k] = [d.gewaehlt, d.gesamt, w.gewaehlt, w.gesamt];
+    if (d.text) o += "\n## Item " + k + " neu (" + d.gewaehlt + " von " + d.gesamt + ")\n" + d.text + "\n";
+    if (w.text) o += "\n## Item " + k + " weggefallen (" + w.gewaehlt + " von " + w.gesamt + ")\n" + w.text + "\n";
+  }
+  for (const [n, t] of [["NEU", textNeu], ["ALT", textAlt]]) o += "\n## Schluesselsaetze im Bericht " + n + "\n" + auswahl(saetze(t).filter((s) => SCHLUESSEL.test(s)), 3000).text + "\n";
+  return { text: o, zahl };
+}

@@ -1,0 +1,48 @@
+#!/usr/bin/env node
+/* Private Ablage der gelesenen Berichte im History-Bucket unter berichte/v1/ (eigener Praefix, ueberschreibt keine Kursdaten).
+   texte:      text/<accn>.txt.gz (nur Fehlendes), lesen/, auswahl.json; legt einmalig ein Schluesselpaar an und schreibt
+               den oeffentlichen Teil nach <ziel>/oeffentlich.pem. Damit kommen Auswertungen verschluesselt herein.
+   auswertung: entschluesselt <datei> (encryptForOwner) und legt sie unter auswertung/<name>.json.gz ab.
+   Aufruf: ablage.mjs texte --ziel=<ordner> | ablage.mjs auswertung --datei=<sealed.json> --name=<name> */
+import fs from "node:fs";
+import path from "node:path";
+import zlib from "node:zlib";
+import crypto from "node:crypto";
+import { createS3DriverFromEnv } from "../../market/storage/s3-driver.mjs";
+import { decryptSealed } from "../../supertrader/validation/lib.mjs";
+
+export const PRAEFIX = "berichte/v1/";
+const gz = { contentType: "application/gzip" };
+export async function schluessel(s3) {
+  const k = PRAEFIX + "schluessel/privat.pem", da = await s3.get(k);
+  if (da) return da.toString("utf8");
+  const { privateKey } = crypto.generateKeyPairSync("rsa", { modulusLength: 3072, privateKeyEncoding: { type: "pkcs8", format: "pem" }, publicKeyEncoding: { type: "spki", format: "pem" } });
+  await s3.put(k, Buffer.from(privateKey), { contentType: "application/x-pem-file" });
+  return privateKey;
+}
+export async function texte(s3, ziel) {
+  const da = new Set((await s3.list(PRAEFIX + "text/")).map((x) => x.key)), stand = new Date().toISOString().slice(0, 10), q = [];
+  for (const f of fs.readdirSync(path.join(ziel, "text"))) { const k = PRAEFIX + "text/" + f + ".gz"; if (!da.has(k)) q.push([k, path.join(ziel, "text", f)]); }
+  for (const f of fs.readdirSync(path.join(ziel, "lesen"))) q.push([PRAEFIX + "lesen/" + stand + "/" + f + ".gz", path.join(ziel, "lesen", f)]);
+  q.push([PRAEFIX + "auswahl/" + stand + ".json.gz", path.join(ziel, "auswahl.json")]);
+  let n = 0;
+  await Promise.all(Array.from({ length: 12 }, async () => { for (let x; (x = q.pop()); n++) await s3.put(x[0], zlib.gzipSync(fs.readFileSync(x[1])), gz); }));
+  const pem = await schluessel(s3);
+  fs.writeFileSync(path.join(ziel, "oeffentlich.pem"), crypto.createPublicKey(pem).export({ type: "spki", format: "pem" }));
+  return { neu: n, vorhanden: da.size };
+}
+export async function auswertung(s3, sealed, name) {
+  if (!/^[a-z0-9-]{3,60}$/.test(name)) throw new Error("Name ungueltig");
+  const klar = decryptSealed(await schluessel(s3), sealed), firmen = JSON.parse(klar.toString("utf8"));
+  if (!Array.isArray(firmen) || !firmen.length || firmen.some((f) => !f.id || !Array.isArray(f.aussagen))) throw new Error("Auswertung hat nicht die erwartete Form");
+  const k = PRAEFIX + "auswertung/" + name + ".json.gz", buf = zlib.gzipSync(klar);
+  await s3.put(k, buf, gz);
+  if (!(await s3.get(k))?.equals(buf)) throw new Error("Rueckpruefung fehlgeschlagen");
+  return { firmen: firmen.length, aussagen: firmen.reduce((s, f) => s + f.aussagen.length, 0) };
+}
+if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
+  const arg = (n) => (process.argv.find((a) => a.startsWith("--" + n + "=")) || "").slice(n.length + 3), s3 = createS3DriverFromEnv(process.env);
+  if (process.argv[2] === "texte") console.log(JSON.stringify(await texte(s3, arg("ziel"))));
+  else if (process.argv[2] === "auswertung") console.log(JSON.stringify(await auswertung(s3, fs.readFileSync(arg("datei"), "utf8"), arg("name"))));
+  else { console.error("texte oder auswertung"); process.exit(2); }
+}
