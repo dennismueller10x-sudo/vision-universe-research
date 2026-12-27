@@ -19,10 +19,12 @@ if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
   const form = (process.argv.find((a) => a.startsWith("--form=")) || "").slice(7), abstand = Number((process.argv.find((a) => a.startsWith("--abstand=")) || "").slice(10)) || 400;
   let fehlt = 0; const liste = JSON.parse(fs.readFileSync(path.join(ziel, "auswahl.json"), "utf8"));
   if (form) {
+    /* 20-F mit duennem Hauptdokument (Ericsson): der Geschaeftsbericht steht dann in Anlage 13, 15 oder 99. */
+    const groesse = (b) => { try { return fs.statSync(path.join(ziel, "text", b.accn + ".txt")).size; } catch { return Infinity; } };
     let n = 0, leer = 0;
-    for (const f of liste.firmen) for (const b of f.berichte.filter((x) => x.form === form)) {
+    for (const f of liste.firmen) for (const b of f.berichte.filter((x) => x.form === form || (x.form === "20-F" && groesse(x) < 120000))) {
       const basis = b.url.slice(0, b.url.lastIndexOf("/") + 1), index = basis + b.accn + "-index.htm"; let t = "";
-      try { for (const u of ex13(await hole(index), basis, /^EX-(99|1)(\.\d+)?$/i).slice(0, 8)) { const s = klartext(await hole(u)); if (s.length > 15000) t += "\n\n" + s; } } catch (e) { if (/^(403|429) /.test(e.message)) throw e; }
+      try { for (const u of ex13(await hole(index), basis, /^EX-(99|1|13|15)(\.[\d.]+)?$/i).slice(0, 14)) { const s = klartext(await hole(u)); if (s.length > 15000) t += "\n\n" + s; } } catch (e) { if (/^(403|429) /.test(e.message)) throw e; }
       if (!t) { leer++; continue; }
       fs.appendFileSync(path.join(ziel, "text", b.accn + ".txt"), t); b.url = index; n++;
     }
