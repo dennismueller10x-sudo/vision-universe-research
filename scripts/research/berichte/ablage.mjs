@@ -24,7 +24,8 @@ export async function texte(s3, ziel) {
   const da = new Set((await s3.list(PRAEFIX + "text/")).map((x) => x.key)), stand = new Date().toISOString().slice(0, 10), q = [];
   for (const f of fs.readdirSync(path.join(ziel, "text"))) { const k = PRAEFIX + "text/" + f + ".gz"; if (!da.has(k)) q.push([k, path.join(ziel, "text", f)]); }
   for (const f of fs.readdirSync(path.join(ziel, "lesen"))) q.push([PRAEFIX + "lesen/" + stand + "/" + f + ".gz", path.join(ziel, "lesen", f)]);
-  q.push([PRAEFIX + "auswahl/" + stand + ".json.gz", path.join(ziel, "auswahl.json")]);
+  const nr = JSON.parse(fs.readFileSync(path.join(ziel, "auswahl.json"), "utf8")).firmen.length;
+  q.push([PRAEFIX + "auswahl/" + stand + (nr < 100 ? "-nachtrag" : "") + ".json.gz", path.join(ziel, "auswahl.json")]);
   let n = 0;
   await Promise.all(Array.from({ length: 12 }, async () => { for (let x; (x = q.pop()); n++) await s3.put(x[0], zlib.gzipSync(fs.readFileSync(x[1])), gz); }));
   const pem = await schluessel(s3);
