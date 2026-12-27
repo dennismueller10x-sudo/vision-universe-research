@@ -121,7 +121,7 @@
     ]);
     /* Quellen, Lizenz und Regeln bleiben vollständig, aber zugeklappt (Owner 19.12.2026). */
     if (typeof document !== "undefined") {
-      var deep = el("details", { class: "dx-daten-deep", style: "margin-top:24px" }, [el("summary", { text: "Alle Angaben im Detail +", style: "cursor:pointer;font-size:18px;font-weight:800;padding:14px 0;list-style:none" })]);
+      var deep = el("details", { class: "dx-daten-deep", style: "margin-top:24px" }, [el("summary", { text: "Alle Angaben im Detail +", style: "cursor:pointer;font-size:16.5px;font-weight:800;padding:14px 0;list-style:none" })]);
       Array.prototype.slice.call(seite.querySelectorAll(".dx-daten-abschnitt")).forEach(function (n) { deep.appendChild(n); });
       seite.appendChild(deep);
     }
