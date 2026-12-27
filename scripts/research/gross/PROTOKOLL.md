@@ -62,3 +62,17 @@ Das bestandene Ziel ist eine Trefferquote, keine Rendite. 212 der 300 Regeln ver
 ## Folgetest F (festgelegt nach dieser Durchsicht und vor dem ersten Lauf)
 
 Aktien auf Rang 1.001 bis 2.000 nach Handelsumsatz hat bisher keine Suche und keine Studie dieses Ordners gesehen. Dort werden drei Profile (`PROFILE` in `gewinnerpool.mjs`) über 12 und 24 Monate geprüft, sechs Versuche, nach Kosten, gegen alle Titel dieses Bereichs (F3 gegen die gleich stark schwankenden). **Bestanden** nur bei p × 6 < 0,05, vorn bis 2017 und ab 2018 und in mindestens 60 % der Jahre.
+
+**Ergebnis F (Lauf 52182760248, 27.12.2026), Rang 1.001 bis 2.000, nach Kosten:**
+
+| Profil | 12 Monate | p × 6 | 24 Monate | p × 6 | Jahre vorn |
+|---|---|---|---|---|---|
+| F1 Rohertrag + Vorauszahlungen | +4,2 Punkte | 0,24 | +12,5 | 0,10 | 8/15, 11/14 |
+| F2 Wachstum plus Marge + Rohertrag | +2,2 | 1 | +7,6 | 0,70 | 8/14, 7/13 |
+| F3 schwankend + Vorauszahlungen | +5,3 | **0,048** | +11,5 | **0,042** | 11/14, 11/13 |
+
+F3 erfüllt die festgelegten Bedingungen, aber knapp: Der überlappungsbereinigte t-Wert liegt nur bei 1,4, und bei 24 Monaten Haltedauer enthält der Zeitraum nur rund sechs unabhängige Abschnitte, der p-Wert ist also eher zu günstig. Weniger halbierte Titel (17,0 gegen 19,6 %), mehr verdreifachte (7,3 gegen 5,9 %).
+
+## Folgetest G, Härteprobe (festgelegt nach F und vor dem ersten Lauf)
+
+`vorauszahlung.mjs`. Offene Frage: Misst F3 das Wachstum der Vorauszahlungen oder nur, dass Software-Firmen gut liefen? Gehalten wird je Aktie zwölf Monate ab Erfüllung, gemessen je Kalendermonat (keine Überlappung), nach Kosten. **Haupttest:** obere Hälfte von `vorauszahlungVorUmsatz` unter stark schwankenden Titeln Rang 1.001 bis 2.000 gegen alle Titel derselben Gruppe, die überhaupt Vorauszahlungen ausweisen. **Bestanden** nur bei t ≥ 2, vorn bis 2017 und ab 2018 und in mindestens 60 % der Jahre. Übrige Bereiche und die Fünftel sind beschreibend.

@@ -1,0 +1,44 @@
+#!/usr/bin/env node
+/* Grosssuche Berichte, Teil 9 (Folgetest G): Haerteprobe fuer "Vorauszahlungen der Kunden wachsen schneller als der Umsatz".
+   Forschung, nicht zertifiziert. Protokoll: PROTOKOLL.md. Gemessen je Kalendermonat statt ueber ueberlappende Zeitraeume: gehalten wird jede Aktie,
+   deren Merkmal in einem der letzten 12 Monate erfuellt war (gewichtet nach der Zahl dieser Monate). Vergleich nur mit Firmen, die ueberhaupt
+   Vorauszahlungen ausweisen (gleiches Geschaeftsmodell), dieselbe Haltedauer. Kosten anteilig je Monat.
+   Aufruf: vorauszahlung.mjs --tafel=<ordner> --out=<datei> */
+import fs from "node:fs";
+import path from "node:path";
+import { lesen } from "./tafel.mjs";
+import { tWert, blockP } from "./suche.mjs";
+const ok = (x) => x === x && x !== undefined, av = (a) => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : null);
+export const HALTEN = 12, MERKMAL = "vorauszahlungVorUmsatz";
+/** wahl(p, rang, vol) entscheidet je Titel-Monat; rueckgabe je Monat gewichtetes Mittel der Monatsrenditen. */
+export function kalender(t, wahl, { halten = HALTEN, merkmal = MERKMAL } = {}) {
+  const { K, monate, spalten } = t.meta, H = t.meta.horizonte.length, j = spalten.indexOf(merkmal), v = spalten.indexOf("lowVol"), h1 = t.meta.horizonte.indexOf(1), letzte = new Map(), aus = []; let o = 0;
+  if (j < 0 || v < 0) throw new Error("Merkmal fehlt");
+  monate.forEach((m, e) => {
+    for (let i = o; i < o + m.n; i++) if (wahl(t.P[i * K + j], t.rang[i], t.P[i * K + v])) (letzte.get(t.S[i]) || letzte.set(t.S[i], []).get(t.S[i])).push(e);
+    let s = 0, w = 0, n = 0, k = 0;
+    for (let i = o; i < o + m.n; i++) { const L = letzte.get(t.S[i]); if (!L) continue; while (L.length && L[0] <= e - halten) L.shift(); const x = t.R[i * H + h1]; if (!L.length || !ok(x)) continue; const g = L.length; s += g * x; k += g * 2 * t.bps[i] / 1e4 / halten; w += g; n++; }
+    aus.push(n >= 10 ? { monat: m.date, brutto: s / w, netto: (s - k) / w, titel: n } : null); o += m.n;
+  });
+  return aus;
+}
+export function vergleich(a, b) {
+  const r = a.map((x, i) => (x && b[i] ? [x.monat.slice(0, 4), x.netto - b[i].brutto, x.titel] : null)).filter(Boolean), d = r.map((x) => x[1]), T = (f) => { const q = tWert(r.filter((x) => f(x[0])).map((x) => x[1]), 1); return { jahr: q.mittel === null ? null : q.mittel * 12, t: q.t, monate: q.monate }; };
+  const J = [...new Set(r.map((x) => x[0]))], jj = Object.fromEntries(J.map((y) => [y, av(r.filter((x) => x[0] === y).map((x) => x[1])) * 12]));
+  return { ...T(() => true), p: blockP(d, 6), bis2017: T((y) => y <= "2017"), ab2018: T((y) => y >= "2018"), jahre: J.length, jahreVorn: Object.values(jj).filter((x) => x > 0).length, jeJahr: jj, titelImMittel: av(r.map((x) => x[2])) };
+}
+export const BEREICHE = Object.freeze({ "Rang 1.001 bis 2.000": [1001, 2000], "Rang 1 bis 1.000": [1, 1000], "alle bis 2.000": [1, 2000] });
+export function pruefen(t) {
+  const aus = [];
+  for (const [bereich, [von, bis]] of Object.entries(BEREICHE)) for (const wild of [true, false]) {
+    const in_ = (r, v) => r >= von && r <= bis && (!wild || v <= 0.2), gegen = kalender(t, (p, r, v) => ok(p) && in_(r, v)), jede = kalender(t, (p, r, v) => in_(r, v));
+    const stufe = (lo, hi) => kalender(t, (p, r, v) => p > lo && p <= hi && in_(r, v)), oben = kalender(t, (p, r, v) => p >= 0.5 && in_(r, v));
+    aus.push({ bereich, gruppe: wild ? "stark schwankend" : "alle Schwankungen", gegenGleichesModell: vergleich(oben, gegen), gegenJede: vergleich(oben, jede), modellGegenJede: vergleich(gegen, jede), fuenftel: [0, 1, 2, 3, 4].map((q) => { const x = vergleich(stufe(q === 0 ? -1 : q / 5, (q + 1) / 5), gegen); return { q: q + 1, jahr: x.jahr, t: x.t }; }) });
+  }
+  return aus;
+}
+if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
+  const arg = (n) => (process.argv.find((x) => x.startsWith("--" + n + "=")) || "").slice(n.length + 3), r = pruefen(lesen(arg("tafel")));
+  fs.writeFileSync(arg("out"), JSON.stringify({ schema: "vu-vorauszahlung-1", label: "Forschung, nicht zertifiziert", ergebnis: r }, null, 1));
+  for (const x of r) console.log("VORAUS " + JSON.stringify(x));
+}
