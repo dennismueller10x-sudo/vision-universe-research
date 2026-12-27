@@ -6,7 +6,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
-import { balkenFehler, firma } from "../producer/build-berichte.mjs";
+import { balkenFehler, firma, gattungen } from "../producer/build-berichte.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "../../.."), DIR = join(ROOT, "aktie/berichte");
 const View = createRequire(import.meta.url)("../../../aktie/bericht.js");
@@ -40,6 +40,9 @@ test("Balken direkt an der Aussage (übrige Firmen) gelten nach derselben Regel"
   const f = (b) => firma({ id: "TST", kurz: "k", aussagen: [A({ balken: b })] }, Q, {}, {}).punkte[0].balken;
   assert.deepEqual(f({ was: "Umsatz", alt: ["2025", "12,5 Mrd. $"], neu: ["2026", "24,1 Mrd. $"] }), paar("12,5 Mrd. $", "24,1 Mrd. $"));
   assert.equal(f({ was: "Umsatz", alt: ["2025", "9 Mrd. $"], neu: ["2026", "24,1 Mrd. $"] }), undefined);
+});
+test("Zweite Aktiengattung: gleiche Firma, gleiche Karten; eigene Karte und fremde Firmen bleiben unberührt", () => {
+  assert.deepEqual(gattungen(["GOOGL", "X"], ["GOOG", "GOOGL", "X", "Y", "BF-A"], { GOOG: { cik: "1" }, GOOGL: { cik: "1" }, X: { cik: "2" }, Y: { cik: "3" } }), { GOOG: "GOOGL" });
 });
 test("Große Zahl: Balkenwert, sonst nur eine eindeutige Zahl mit Einheit", () => {
   const z = (titel, balken) => View.hero({ titel, balken });

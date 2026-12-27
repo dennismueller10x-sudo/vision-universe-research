@@ -37,9 +37,9 @@ export function partnerSaetze(t, zeichen) {
 const PLATZ = { 1: [5000, 1800], "1A": [9000, 2500], "1C": [800, 0], 3: [1500, 500], 7: [9000, 2000], "7A": [1200, 300], 8: [8000, 1500], "9A": [1200, 500] };
 export function lesestoff(f, neu, alt, a, b, textNeu, textAlt, { faktor = 1, partner = 0 } = {}) {
   let o = "# " + f.name + " (" + (f.ticker || "CIK" + Number(f.cik)) + ")\nBranche: " + (f.branche || "") + "\nNEU: " + neu.accn + ", Geschaeftsjahr bis " + neu.periode + ", eingereicht " + neu.eingereicht +
-    "\nALT: " + alt.accn + ", Geschaeftsjahr bis " + alt.periode + ", eingereicht " + alt.eingereicht + "\n";
+    (alt ? "\nALT: " + alt.accn + ", Geschaeftsjahr bis " + alt.periode + ", eingereicht " + alt.eingereicht : "\nALT: keiner, nur ein Bericht (Form " + neu.form + "); kein Vorjahresvergleich ueber den Text moeglich") + "\n";
   const zahl = {};
-  for (const k of ITEMS) {
+  for (const k of alt ? ITEMS : []) {
     if (!a[k] || !b[k]) { o += "\n## Item " + k + ": nicht in beiden Berichten erkannt\n"; continue; }
     const d = auswahl(neueSaetze(a[k], b[k]), PLATZ[k][0] * faktor), w = PLATZ[k][1] ? auswahl(neueSaetze(b[k], a[k]), PLATZ[k][1] * faktor) : { text: "", gewaehlt: 0, gesamt: 0 };
     zahl[k] = [d.gewaehlt, d.gesamt, w.gewaehlt, w.gesamt];
@@ -52,7 +52,7 @@ export function lesestoff(f, neu, alt, a, b, textNeu, textAlt, { faktor = 1, par
     zahl.ganz = [d.gewaehlt, d.gesamt, w.gewaehlt, w.gesamt];
     o += "\n## Ganzer Bericht neu (" + d.gewaehlt + " von " + d.gesamt + ")\n" + d.text + "\n\n## Ganzer Bericht weggefallen (" + w.gewaehlt + " von " + w.gesamt + ")\n" + w.text + "\n";
   }
-  for (const [n, t] of [["NEU", textNeu], ["ALT", textAlt]]) o += "\n## Schluesselsaetze im Bericht " + n + "\n" + auswahl(saetze(t).filter((s) => SCHLUESSEL.test(s)), 3000 * faktor).text + "\n";
+  for (const [n, t] of [["NEU", textNeu], ["ALT", textAlt]].slice(0, alt ? 2 : 1)) o += "\n## Schluesselsaetze im Bericht " + n + "\n" + auswahl(saetze(t).filter((s) => SCHLUESSEL.test(s)), 3000 * faktor).text + "\n";
   if (partner) o += "\n## Saetze mit genannten Partnern im Bericht NEU\n" + partnerSaetze(textNeu, partner) + "\n";
   return { text: o, zahl };
 }

@@ -3,6 +3,7 @@
    der Aktienseite: aktie/berichte/<T>.json und index.json. Die Auswertung liegt privat (berichte/v1/auswertung/, Klartext nie
    ins Repo); öffentlich wird nur, was die Seite zeigt. Reihenfolge nach Gewicht, für die Pilotfirmen aus berichte-fassung.json.
    Balken: Vorher/Nachher-Paare (--balken), nur wenn beide Werte wörtlich in Text oder Zitat stehen; sonst bleibt es beim Text.
+   Zweite Aktiengattung derselben Firma (gleiche CIK, z. B. GOOG): gleiche Karten unter ihrem Kürzel, im Verzeichnis unter "gattungen".
    Aufruf: build-berichte.mjs --auswertung=<breit.json> --auswahl=<auswahl.json>[,<weitere>] --balken=<ordner> [--ergaenzen] [--out=aktie/berichte] [--heute=YYYY-MM-DD] */
 import fs from "node:fs";
 import path from "node:path";
@@ -16,7 +17,7 @@ const zahl = (s) => /\d[\d.]*(?:,\d+)?/.exec(s)?.[0];
 export function balkenFehler(b, a) {
   if (!b || typeof b.was !== "string" || !b.was || b.was.length > 40) return "Bezeichnung";
   const w = b.werte;
-  if (!Array.isArray(w) || w.length < 2 || w.some((x) => !Array.isArray(x) || !x[0] || x[0].length > 11 || !zahl(x[1]))) return "Form";
+  if (!Array.isArray(w) || w.length < 2 || w.some((x) => !Array.isArray(x) || !x[0] || String(x[0]).length > 11 || typeof x[1] !== "string" || !zahl(x[1]))) return "Form";
   if (/[-−–]\s*\d/.test(w.map((x) => x[1]).join(" "))) return "negativ";
   if (new Set(w.map((x) => einheit(x[1]))).size !== 1 || !einheit(w[0][1])) return "Einheit";
   const n = w.map((x) => View.num(x[1])), max = Math.max(...n), min = Math.min(...n);
@@ -34,6 +35,13 @@ export function balkenFehler(b, a) {
   }
   return null;
 }
+/** {Zweitgattung: Kürzel mit Karte} für alle Aktien, deren Firma (CIK) schon eine Karte hat. */
+export function gattungen(ticker, aktien, cik) {
+  const c = (t) => (cik[t] || cik[t.replace("-", ".")])?.cik, mit = new Map(), hat = new Set(ticker), r = {};
+  for (const t of ticker) if (c(t) && !mit.has(c(t))) mit.set(c(t), t);
+  for (const t of [...aktien].sort()) if (!hat.has(t) && c(t) && mit.has(c(t))) r[t] = mit.get(c(t));
+  return r;
+}
 export function firma(f, quelle, fassung, balken, melden = () => {}) {
   const fest = fassung[f.id], reihe = fest?.reihe || f.aussagen.map((a, i) => [a.gewicht ?? 2, i]).sort((x, y) => x[0] - y[0] || x[1] - y[1]).map((x) => x[1]);
   const berichte = {}, punkte = reihe.map((i, platz) => {
@@ -42,7 +50,7 @@ export function firma(f, quelle, fassung, balken, melden = () => {}) {
     for (const b of a.belege) {
       const q = quelle.get(b.accn);
       if (!q) throw new Error(`${f.id}#${i}: Bericht ${b.accn} unbekannt`);
-      berichte[b.accn] = { form: q.form.startsWith("10-Q") ? "10-Q" : "10-K", eingereicht: q.eingereicht, periode: q.periode, url: q.url };
+      berichte[b.accn] = { form: /^(10-Q|20-F|40-F)/.exec(q.form)?.[1] || "10-K", eingereicht: q.eingereicht, periode: q.periode, url: q.url };
     }
     const p = { bereich: a.bereich, titel: fest?.titel?.[i] || a.titel, text: fest?.text?.[i] || a.text, zitate: a.belege.map((b) => [b.accn, b.zitat.trim()]) }, b = platz < 3 ? balken[f.id + "#" + i] || (a.balken && { was: a.balken.was, werte: a.balken.werte || [a.balken.alt, a.balken.neu] }) : null;
     if (b) { const grund = balkenFehler(b, a); if (grund) melden(f.id + "#" + i, grund); else p.balken = { was: b.was, werte: b.werte }; }
@@ -70,7 +78,10 @@ if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
     ticker.push(f.id); punkte += r.punkte.length; mitBalken += r.punkte.filter((p) => p.balken).length;
   }
   /* --ergaenzen: Firmen, die schon eine Karte haben und hier nicht vorkommen, bleiben stehen. */
-  if (dazu) for (const t of lies(path.join(out, "index.json")).ticker) if (!ticker.includes(t)) ticker.push(t);
-  fs.writeFileSync(path.join(out, "index.json"), JSON.stringify({ schema: View.SCHEMA, generatedAt: arg("heute", new Date().toISOString().slice(0, 10)) + "T00:00:00Z", count: ticker.length, ticker: ticker.sort() }) + "\n");
+  const da = dazu ? lies(path.join(out, "index.json")) : null;
+  if (dazu) for (const t of da.ticker) if (!ticker.includes(t) && !da.gattungen?.[t]) ticker.push(t);
+  const stocks = "discover/data/stocks/US_REAL", zweit = gattungen(ticker, fs.readdirSync(stocks).filter((f) => f.endsWith(".json")).map((f) => lies(path.join(stocks, f)).symbol), lies("quant/data/universe/cik-map.json").byTicker);
+  for (const [neu, alt] of Object.entries(zweit)) { fs.writeFileSync(path.join(out, neu + ".json"), JSON.stringify({ ...lies(path.join(out, alt + ".json")), ticker: neu }) + "\n"); ticker.push(neu); }
+  fs.writeFileSync(path.join(out, "index.json"), JSON.stringify({ schema: View.SCHEMA, generatedAt: arg("heute", new Date().toISOString().slice(0, 10)) + "T00:00:00Z", count: ticker.length, ticker: ticker.sort(), gattungen: zweit }) + "\n");
   console.log(JSON.stringify({ firmen: ticker.length, punkte, mitBalken, verworfen: gruende }, null, 1));
 }

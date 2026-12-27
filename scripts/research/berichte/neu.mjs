@@ -42,7 +42,9 @@ if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
   const map = lies("quant/data/universe/cik-map.json").byTicker, tc = {}, bekannt = new Map();
   const dir = path.join(ROOT, "discover/data/stocks/US_REAL"), universum = new Set();
   for (const f of fs.readdirSync(dir)) if (f.endsWith(".json")) universum.add(JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")).symbol);
-  for (const t of lies("aktie/berichte/index.json").ticker) {
+  const ix = lies("aktie/berichte/index.json");
+  for (const t of ix.ticker) {
+    if (ix.gattungen?.[t]) continue;
     const c = map[t] || map[t.replace("-", ".")];
     if (c?.cik) { tc[t] = c.cik; bekannt.set(t, new Set(Object.keys(lies("aktie/berichte/" + t + ".json").berichte))); }
   }
