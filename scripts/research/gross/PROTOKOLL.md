@@ -84,3 +84,5 @@ F3 erfüllt die festgelegten Bedingungen, aber knapp: Der überlappungsbereinigt
 ## Folgetest H (festgelegt nach G und vor dem ersten Lauf)
 
 Ist das ein eigener Vorteil oder nur Branche und Marge? `modell()` in `vorauszahlung.mjs`: Firmen mit gegen Firmen ohne Vorauszahlungen, nur Firmen mit Forderungen und Rohertrag, im selben Feld aus Bruttomarge (Fünftel), Größe und Schwankung, monatlich, nach Kosten. **Bestanden** nur bei t ≥ 2, vorn bis 2017 und ab 2018, vorn in mindestens 60 % der Jahre. Die Zahl ohne Felder ist beschreibend.
+
+**Ergebnis H (Lauf 52183543382, 27.12.2026): nicht bestanden, aber gleichmäßig.** Im selben Feld aus Marge, Größe und Schwankung liegen Firmen mit Vorauszahlungen nach Kosten +2,3 Punkte im Jahr vorn (bis 2017 +3,1, ab 2018 +1,6; 14 von 17 Jahren, 2022 −10,4), t 1,6 statt der verlangten 2. Marge erklärt den Vorsprung nicht, die Belastbarkeit reicht nicht. Kandidat zum Weiterbeobachten, keine Methode.
