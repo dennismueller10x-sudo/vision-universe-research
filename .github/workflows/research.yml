@@ -65,10 +65,10 @@ on:
         required: false
         default: portfolios
         type: choice
-        options: [portfolios, holdout-quant, ema-cluster-dev, ema-cluster-archive, ema-cluster-complete, backtest2-smoke, backtest2, backtest2-survivors, merkmale-smoke, merkmale, merkmale-berichte, merkmale-domino, merkmale-wf-smoke, merkmale-wf, quant-varianten, quant-monitor, merkmale-trader-smoke, merkmale-trader, merkmale-familie-smoke, merkmale-familie, merkmale-ereignis-smoke, merkmale-ereignis, merkmale-traderwf-smoke, merkmale-traderwf, merkmale-rueckkauf-smoke, merkmale-rueckkauf, merkmale-laufen-smoke, merkmale-laufen, merkmale-laufenwf-smoke, merkmale-laufenwf, merkmale-nachlauf-smoke, merkmale-nachlauf, merkmale-ziel20-smoke, merkmale-ziel20, merkmale-grosssuche-smoke, merkmale-grosssuche, merkmale-konzentriert-smoke, merkmale-konzentriert, merkmale-monatslauf-smoke, merkmale-monatslauf, merkmale-quantstufen-smoke, merkmale-quantstufen, merkmale-mom2-smoke, merkmale-mom2-final, merkmale-ki-smoke, merkmale-ki, merkmale-bausteine, merkmale-universen, merkmale-treffer, merkmale-elliott, elliott-depot, elliott-lernrunde, elliott-ki, elliott-ki2, elliott-ki3]
+        options: [portfolios, holdout-quant, ema-cluster-dev, ema-cluster-archive, ema-cluster-complete, backtest2-smoke, backtest2, backtest2-survivors, merkmale-smoke, merkmale, merkmale-berichte, merkmale-domino, merkmale-tafel, merkmale-wf-smoke, merkmale-wf, quant-varianten, quant-monitor, merkmale-trader-smoke, merkmale-trader, merkmale-familie-smoke, merkmale-familie, merkmale-ereignis-smoke, merkmale-ereignis, merkmale-traderwf-smoke, merkmale-traderwf, merkmale-rueckkauf-smoke, merkmale-rueckkauf, merkmale-laufen-smoke, merkmale-laufen, merkmale-laufenwf-smoke, merkmale-laufenwf, merkmale-nachlauf-smoke, merkmale-nachlauf, merkmale-ziel20-smoke, merkmale-ziel20, merkmale-grosssuche-smoke, merkmale-grosssuche, merkmale-konzentriert-smoke, merkmale-konzentriert, merkmale-monatslauf-smoke, merkmale-monatslauf, merkmale-quantstufen-smoke, merkmale-quantstufen, merkmale-mom2-smoke, merkmale-mom2-final, merkmale-ki-smoke, merkmale-ki, merkmale-bausteine, merkmale-universen, merkmale-treffer, merkmale-elliott, elliott-depot, elliott-lernrunde, elliott-ki, elliott-ki2, elliott-ki3]
       ema_archive_metadata: {description: 'EMA-Archiv/Vervollstaendigung: Pruefsummen und verschluesselte Dateischluessel, keine Klartextschluessel', required: false, default: '', type: string}
       reviewer_public_key_b64: {description: 'portfolio: Nur holdout-quant: oeffentlicher RSA-Schluessel (PEM, base64 in einer Zeile) der Steuerung', required: false, default: '', type: string}
-      phase: {description: 'labor: dev, test, holdout, qi-smoke oder qi (Studie Qualitaet + Insider); berichte: leer = Pilot, breit, rest, neu, anlagen, ablage, historie oder kunden', required: false, default: dev}
+      phase: {description: 'labor: dev, test, holdout, qi-smoke oder qi (Studie Qualitaet + Insider); berichte: leer = Pilot, breit, rest, neu, anlagen, ablage, historie, kunden oder suche', required: false, default: dev}
       max_weeks: {description: 'elliott-register: Hoechstens so viele fehlende Wochen nachholen (1-4)', default: '2'}
       job: {description: 'vorsorge-etf: probe | euprobe | nport | fundamentals', default: probe}
       limit: {description: 'etf-universum: Hoechstzahl neu abgefragter Ticker (0 = alle)', default: '0'}
@@ -274,7 +274,7 @@ jobs:
             printf '%s' "$REVIEWER_B64" | base64 -d > "$RUNNER_TEMP/holdout/reviewer.pem"
             openssl pkey -pubin -in "$RUNNER_TEMP/holdout/reviewer.pem" -noout || { echo "REVIEWER_KEY_NOT_A_PUBLIC_KEY"; exit 2; }
           fi
-          case "${IN_MODE:-}" in ema-cluster-dev|ema-cluster-archive|ema-cluster-complete|backtest2-smoke|backtest2|backtest2-survivors|merkmale-smoke|merkmale|merkmale-berichte|merkmale-domino|merkmale-wf-smoke|merkmale-wf|merkmale-trader-smoke|merkmale-trader|merkmale-familie-smoke|merkmale-familie|merkmale-ereignis-smoke|merkmale-ereignis|merkmale-traderwf-smoke|merkmale-traderwf|merkmale-rueckkauf-smoke|merkmale-rueckkauf|merkmale-laufen-smoke|merkmale-laufen|merkmale-laufenwf-smoke|merkmale-laufenwf|merkmale-nachlauf-smoke|merkmale-nachlauf|merkmale-ziel20-smoke|merkmale-ziel20|merkmale-grosssuche-smoke|merkmale-grosssuche|merkmale-konzentriert-smoke|merkmale-konzentriert|merkmale-monatslauf-smoke|merkmale-monatslauf|merkmale-quantstufen-smoke|merkmale-quantstufen|merkmale-mom2-smoke|merkmale-mom2-final|merkmale-ki-smoke|merkmale-ki|merkmale-bausteine|merkmale-universen|merkmale-treffer|merkmale-elliott|elliott-depot|elliott-lernrunde|elliott-ki|elliott-ki2|elliott-ki3) m="$IN_MODE";; esac
+          case "${IN_MODE:-}" in ema-cluster-dev|ema-cluster-archive|ema-cluster-complete|backtest2-smoke|backtest2|backtest2-survivors|merkmale-smoke|merkmale|merkmale-berichte|merkmale-domino|merkmale-tafel|merkmale-wf-smoke|merkmale-wf|merkmale-trader-smoke|merkmale-trader|merkmale-familie-smoke|merkmale-familie|merkmale-ereignis-smoke|merkmale-ereignis|merkmale-traderwf-smoke|merkmale-traderwf|merkmale-rueckkauf-smoke|merkmale-rueckkauf|merkmale-laufen-smoke|merkmale-laufen|merkmale-laufenwf-smoke|merkmale-laufenwf|merkmale-nachlauf-smoke|merkmale-nachlauf|merkmale-ziel20-smoke|merkmale-ziel20|merkmale-grosssuche-smoke|merkmale-grosssuche|merkmale-konzentriert-smoke|merkmale-konzentriert|merkmale-monatslauf-smoke|merkmale-monatslauf|merkmale-quantstufen-smoke|merkmale-quantstufen|merkmale-mom2-smoke|merkmale-mom2-final|merkmale-ki-smoke|merkmale-ki|merkmale-bausteine|merkmale-universen|merkmale-treffer|merkmale-elliott|elliott-depot|elliott-lernrunde|elliott-ki|elliott-ki2|elliott-ki3) m="$IN_MODE";; esac
           echo "mode=${m:-portfolios}" >> "$GITHUB_OUTPUT"
           echo "Modus: ${m:-portfolios}"
 
@@ -343,8 +343,18 @@ jobs:
 
       - name: SEC-Fundamentaldaten wie erstmals eingereicht (oeffentlich, companyfacts.zip)
         if: ${{ !startsWith(steps.m.outputs.mode, 'ema-cluster-') && !startsWith(steps.m.outputs.mode, 'backtest2') && !startsWith(steps.m.outputs.mode, 'elliott-') }}
+        env:
+          MODE: ${{ steps.m.outputs.mode }}
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
         run: |
           set -euo pipefail
+          if [ "$MODE" = merkmale-tafel ]; then
+            [ -n "$SEC_USER_AGENT" ] || { echo "::error::Secret SEC_USER_AGENT fehlt"; exit 1; }
+            curl -sSfL --retry 4 --retry-delay 10 -A "$SEC_USER_AGENT" -o "$RUNNER_TEMP/companyfacts.zip" https://www.sec.gov/Archives/edgar/daily-index/xbrl/companyfacts.zip
+            python3 scripts/quant/portfolio/build_pit_fundamentals.py --out "$RUNNER_TEMP/pit-fundamentals" --archive "$RUNNER_TEMP/companyfacts.zip" --workers 4
+            python3 scripts/research/gross/quartale.py --companyfacts "$RUNNER_TEMP/companyfacts.zip" --fund-index "$RUNNER_TEMP/pit-fundamentals/index.json" --out "$RUNNER_TEMP/quartale.json"
+            rm -f "$RUNNER_TEMP/companyfacts.zip"; exit 0
+          fi
           python3 scripts/quant/portfolio/build_pit_fundamentals.py --out "$RUNNER_TEMP/pit-fundamentals" --bulk --workers 4
 
       - name: Musterportfolios rechnen
@@ -526,7 +536,7 @@ jobs:
           rm -rf "$RUNNER_TEMP/priv" "$RUNNER_TEMP/canonical-history"
 
       - name: Textmesswerte aus der privaten Ablage
-        if: steps.m.outputs.mode == 'merkmale-berichte' || steps.m.outputs.mode == 'merkmale-domino'
+        if: steps.m.outputs.mode == 'merkmale-berichte' || steps.m.outputs.mode == 'merkmale-domino' || steps.m.outputs.mode == 'merkmale-tafel'
         env:
           MODE: ${{ steps.m.outputs.mode }}
           VU_HISTORY_S3_ENDPOINT: ${{ secrets.VU_HISTORY_S3_ENDPOINT }}
@@ -537,6 +547,8 @@ jobs:
         run: |
           set -euo pipefail
           node scripts/research/berichte/ablage.mjs historie-laden --art="$(case "$MODE" in merkmale-domino) echo kunden;; *) echo historie;; esac)" --ziel="$RUNNER_TEMP/historie"
+          # Grosskunden kommen in die Tafel, sobald ihr Abruf (phase=kunden) vollstaendig abgelegt ist.
+          if [ "$MODE" = merkmale-tafel ]; then node scripts/research/berichte/ablage.mjs historie-laden --art=kunden --ziel="$RUNNER_TEMP/kunden" || rm -rf "$RUNNER_TEMP/kunden"; fi
 
       # Backtest 2.0, Stufe 2 (Merkmals-Studie) und Stufe 3 (Faktor-Walk-forward) auf eigenen Daten (PIT-Fundamentaldaten aus dem Schritt oben). Nur Artefakt.
       - name: Merkmals-Studie rechnen (Ergebnis nur als Artefakt)
@@ -561,6 +573,14 @@ jobs:
             node --max-old-space-size=12288 scripts/research/berichte/textstudie.mjs --work-dir "$RUNNER_TEMP/canonical-history" \
               --delisted-dir "$DELISTED_DIR" --delisted-raw-dir "$DELISTED_RAW_DIR" --fundamentals "$RUNNER_TEMP/pit-fundamentals" \
               --texte "$RUNNER_TEMP/historie" --out "$RUNNER_TEMP/backtest2/upload/berichte" | grep '^TEXTSTUDIE '
+            rm -rf "$RUNNER_TEMP/priv" "$RUNNER_TEMP/canonical-history"
+            exit 0
+          fi
+          # Grosse Suche (Owner 27.12.2026, Forschung): Tafel aller Merkmale; Protokoll scripts/research/gross/PROTOKOLL.md. Enthaelt Kursableitungen, nur private Ablage.
+          if [ "$MODE" = merkmale-tafel ]; then
+            node --max-old-space-size=14336 scripts/research/gross/tafel.mjs --work-dir "$RUNNER_TEMP/canonical-history" \
+              --delisted-dir "$DELISTED_DIR" --delisted-raw-dir "$DELISTED_RAW_DIR" --fundamentals "$RUNNER_TEMP/pit-fundamentals" --texte "$RUNNER_TEMP/historie" \
+              --quartale "$RUNNER_TEMP/quartale.json" $([ -d "$RUNNER_TEMP/kunden" ] && echo "--kunden $RUNNER_TEMP/kunden") --out "$RUNNER_TEMP/tafel" | grep '^TAFEL '
             rm -rf "$RUNNER_TEMP/priv" "$RUNNER_TEMP/canonical-history"
             exit 0
           fi
@@ -632,6 +652,18 @@ jobs:
             --work-dir "$RUNNER_TEMP/canonical-history" --delisted-dir "$DELISTED_DIR" --delisted-raw-dir "$DELISTED_RAW_DIR" \
             --fundamentals "$RUNNER_TEMP/pit-fundamentals" --out "$RUNNER_TEMP/backtest2/upload" $smoke
           rm -rf "$RUNNER_TEMP/priv" "$RUNNER_TEMP/canonical-history"
+
+      - name: Tafel privat ablegen
+        if: steps.m.outputs.mode == 'merkmale-tafel'
+        env:
+          VU_HISTORY_S3_ENDPOINT: ${{ secrets.VU_HISTORY_S3_ENDPOINT }}
+          VU_HISTORY_S3_BUCKET: ${{ secrets.VU_HISTORY_S3_BUCKET }}
+          VU_HISTORY_S3_REGION: ${{ secrets.VU_HISTORY_S3_REGION }}
+          VU_HISTORY_S3_ACCESS_KEY_ID: ${{ secrets.VU_HISTORY_S3_ACCESS_KEY_ID }}
+          VU_HISTORY_S3_SECRET_ACCESS_KEY: ${{ secrets.VU_HISTORY_S3_SECRET_ACCESS_KEY }}
+        run: |
+          set -euo pipefail
+          node scripts/research/berichte/ablage.mjs tafel --ziel="$RUNNER_TEMP/tafel"
 
       - uses: actions/upload-artifact@v4
         if: startsWith(steps.m.outputs.mode, 'backtest2') || startsWith(steps.m.outputs.mode, 'merkmale')
@@ -2422,6 +2454,59 @@ jobs:
   # --- berichte: neu (27.12.2026, Owner-Auftrag): Volltexte der Geschaeftsberichte (10-K, 10-Q) fuer die Leseforschung
   # (scripts/research/berichte). Der Absender fuer die SEC kommt nur aus dem Secret SEC_USER_AGENT; fehlt es, endet der
   # Lauf mit Hinweis. Schreibt nichts ins Repository, Ergebnis als CI-Artefakt.
+  # --- berichte, phase=suche: jede Kombination aus bis zu vier Bedingungen auf den Lernjahren, geprueft auf den Jahren danach; Schatten = vertauschte
+  # Renditen als Gegenprobe. Protokoll scripts/research/gross/PROTOKOLL.md. Tafel nur aus der privaten Ablage, Artefakt nur Durchschnittswerte.
+  berichte-suche:
+    needs: [auswahl]
+    if: needs.auswahl.outputs.berichte == 'true' && inputs.phase == 'suche'
+    permissions: {contents: read}
+    strategy:
+      fail-fast: false
+      max-parallel: 9
+      matrix:
+        runde: [0, 1, 2]
+        schatten: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    concurrency:
+      group: berichte-suche-${{ matrix.runde }}-${{ matrix.schatten }}-${{ github.ref_name }}
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Tests und Rechenkern
+        run: |
+          set -euo pipefail
+          node --test scripts/research/gross/suche.test.mjs
+          gcc -O3 -march=native -o "$RUNNER_TEMP/gitter" scripts/research/gross/gitter.c -lm -lpthread
+      - name: Tafel laden
+        env:
+          VU_HISTORY_S3_ENDPOINT: ${{ secrets.VU_HISTORY_S3_ENDPOINT }}
+          VU_HISTORY_S3_BUCKET: ${{ secrets.VU_HISTORY_S3_BUCKET }}
+          VU_HISTORY_S3_REGION: ${{ secrets.VU_HISTORY_S3_REGION }}
+          VU_HISTORY_S3_ACCESS_KEY_ID: ${{ secrets.VU_HISTORY_S3_ACCESS_KEY_ID }}
+          VU_HISTORY_S3_SECRET_ACCESS_KEY: ${{ secrets.VU_HISTORY_S3_SECRET_ACCESS_KEY }}
+        run: |
+          set -euo pipefail
+          node scripts/research/berichte/ablage.mjs tafel-laden --ziel="$RUNNER_TEMP/tafel"
+      - name: Suchen und pruefen
+        env:
+          RUNDE: ${{ matrix.runde }}
+          SCHATTEN: ${{ matrix.schatten }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/aus"
+          node --max-old-space-size=12288 scripts/research/gross/suche.mjs lauf --tafel="$RUNNER_TEMP/tafel" --runde="$RUNDE" --schatten="$SCHATTEN" --gitter="$RUNNER_TEMP/gitter" --out="$RUNNER_TEMP/aus/lauf-$RUNDE-$SCHATTEN.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: grosssuche-${{ matrix.runde }}-${{ matrix.schatten }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/aus
+          retention-days: 30
+
   # --- berichte, phase=historie: alle 10-K seit 2008 (heutige und verschwundene Firmen), nur Messwerte zum Vorjahr, Text wird verworfen.
   # phase=kunden: dieselben Berichte, nur Saetze mit Grosskunden (Protokoll DOMINO.md). Protokoll scripts/research/berichte/BACKTEST.md. 4 x 3 Prozesse zu je einem Abruf alle 1,5 s = hoechstens 8 je Sekunde (Grenze der SEC: 10).
   berichte-historie:
@@ -2480,7 +2565,7 @@ jobs:
 
   berichte:
     needs: [auswahl]
-    if: needs.auswahl.outputs.berichte == 'true' && inputs.phase != 'historie' && inputs.phase != 'kunden'
+    if: needs.auswahl.outputs.berichte == 'true' && inputs.phase != 'historie' && inputs.phase != 'kunden' && inputs.phase != 'suche'
     permissions: {contents: read}
     concurrency:
       group: berichte-${{ github.ref_name }}
