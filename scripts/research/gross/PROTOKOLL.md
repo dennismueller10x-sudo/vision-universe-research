@@ -36,3 +36,21 @@ Vorsprung zum Durchschnitt der 1.000 meistgehandelten US-Aktien, 2010 bis 2026. 
 Bezahlt wird die **Veränderung**, nicht das bekannte Wachstum. `these.mjs --folge=1` schätzt deshalb (a) den Rangwechsel des Wachstums und (b) ob eine Firma neu ins oberste Fünftel kommt. Drei Fragen, zwei Ziele, zwei Größen ab Prüfjahr 2013: zwölf neue Versuche. Mit den sechs aus C zählt p × 18 < 0,05 und vorn vor und nach 2018.
 
 **Ergebnis Folgetest D (Lauf 52171346019, 27.12.2026): nicht bestanden.** Wer neu ins oberste Fünftel des Umsatzwachstums kommt, ist erkennbar (38 % Treffer statt 7 % Zufall). Die 25 besten Titel lagen nach Kosten 7,0 Punkte in 12 Monaten vorn (t 1,1; bis 2017 +1,0, ab 2018 +10,9), p einzeln 0,06, mit 18 Versuchen nicht belastbar. Alle anderen Varianten liegen darunter oder waren bis 2017 hinten.
+
+## Ergebnis Kombinationssuche (Lauf 52167474932, 27.12.2026; alle drei echten Runden, 26 von 27 Zufallsläufen)
+
+3,3 Milliarden Kombinationen auf echten Daten, 31 Milliarden mit den Zufallsläufen.
+
+| Ziel | Vorsprung nach Kosten | t | Prüfjahre vorn | Holm-p | bestanden |
+|---|---|---|---|---|---|
+| 1 Monat | −0,0 Punkte | −0,3 | 5 von 11 | 0,69 | nein |
+| 3 Monate | +0,1 | 0,3 | 5 von 11 | 0,69 | nein |
+| 6 Monate | +0,7 | 1,0 | 7 von 11 | 0,24 | nein |
+| 12 Monate | +1,4 | 1,0 | 7 von 10 | 0,20 | nein |
+| Anteil Verdreifacher in 24 Monaten | +4,9 Prozentpunkte | 3,3 | 9 von 9 | 0,001 | **ja** |
+
+Das bestandene Ziel ist eine Trefferquote, keine Rendite. 212 der 300 Regeln verlangen starke Schwankung (unterstes Fünftel `lowVol`).
+
+## Folgetest E (festgelegt nach der Kombinationssuche und vor dem ersten eigenen Lauf)
+
+`gewinnerpool.mjs`: Jede der je Runde 100 Regeln gibt eine Stimme; gehalten werden die 25, 50 oder 100 Aktien mit den meisten Stimmen über 12 oder 24 Monate, nach Kosten (sechs Versuche). **Bestanden** nur, wenn das Depot vor allen Aktien **und** vor den gleich stark schwankenden Aktien liegt, jeweils p × 6 < 0,05 und in mindestens 60 % der Prüfjahre. Dazu der Anteil halbierter Titel. Gewinner-Studie mit Gegenrechnung für Verlierer im selben Lauf (beschreibend).
