@@ -521,6 +521,8 @@ const deka = {
     for (const m of html.matchAll(/href="\/etfs\/([^"/?#]+)"[\s\S]{0,1500}?\b(DE000[A-Z0-9]{6}\d|LU\d{10}|IE[A-Z0-9]{9}\d)\b/g)) if (!out.has(m[2])) out.set(m[2], { id: m[1] });
     return out;
   },
+  /** Anteilspreis und Stand der Fondsseite (derselbe Abruf wie im Vollauf). Die Reihe liegt hinter dem Dialog "Anlegertyp". */
+  async navPunkt(http, isin, meta) { return dekaPreis(await http.req(DEKA + "/etfs/" + (meta?.id || isin), { as: "text" })); },
   async fund(http, isin, meta) {
     const slug = meta?.id && meta.id !== isin ? meta.id : null;
     const page = await http.req(DEKA + "/etfs/" + (slug || isin), { as: "text" });
@@ -548,6 +550,13 @@ const deka = {
     return { fakten, holdings: { stand, positionen: pctRows(positionen) }, kidUrl: kid ? new URL(kid, DEKA).href : null, nav: null };
   },
 };
+
+/** Kennzahlen der Deka-Fondsseite: "Anteilspreis (EUR) 229,65", Stand aus der Datumsauswahl. */
+export function dekaPreis(html) {
+  const m = /Anteilspreis \(([A-Z]{3})\)<\/th>\s*<td[^>]*>\s*([\d.]+,\d+)/.exec(html), d = /<input[^>]*id="composite_date"[^>]*>/.exec(html)?.[0];
+  const st = /\bvalue="(\d{4}-\d{2}-\d{2})"/.exec(d || "")?.[1];
+  return m && st ? { stichtag: st, navWert: Number(m[2].replace(/\./g, "").replace(",", ".")), navWaehrung: m[1] } : null;
+}
 
 /* -------------------------------------------------------- Franklin Templeton */
 const FRK = "https://www.franklintempleton.de/api/pds/price-and-performance?op=";
@@ -794,6 +803,8 @@ export const BRAND_TO_ADAPTER = { ISHARES: "ishares", VANGUARD: "vanguard", XTRA
     Scalable-Fonds von Xtrackers). Reihenfolge: erste passende Regel. */
 export function adapterForName(name) {
   const n = String(name || "").toUpperCase();
+  if (/^FIRST TRUST/.test(n)) return "firsttrust";
+  if (/^(L&(AMP;)?G|LEGAL & GENERAL)\b/.test(n)) return "lg";
   if (/^X[-(]/.test(n) || /^SC[ .].*\bXT\b/.test(n)) return "xtrackers";
   if (/^V(FP|A)[-.]/.test(n)) return "vanguard";
   if (/^(MUL|MUF)[-. ]/.test(n)) return "amundi";
