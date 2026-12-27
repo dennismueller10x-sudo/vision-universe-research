@@ -41,7 +41,7 @@
     var m = /^#\/([A-Za-z0-9][A-Za-z0-9. _-]{0,11})(?:\/([a-z]{1,16}))?\/?$/.exec(hash), A = root.VUCore && root.VUCore.StockAddress;
     var t = m ? (A && A.normalizeTicker ? A.normalizeTicker(m[1]) : m[1].toUpperCase()) : null;
     if (t && m[1] !== t && US_TICKER.test(t) && root.history && root.history.replaceState) root.history.replaceState(root.history.state, "", root.location.pathname + root.location.search + "#/" + t + (m[2] ? "/" + m[2] : ""));
-    return t && US_TICKER.test(t) ? { ticker: t, mod: m[2] && (SHEET_IDS.indexOf(m[2]) >= 0 || m[2] === "reel" || m[2] === "analyse") ? m[2] : null } : null;
+    return t && US_TICKER.test(t) ? { ticker: t, mod: m[2] && (SHEET_IDS.indexOf(m[2]) >= 0 || m[2] === "reel" || m[2] === "analyse" || m[2] === "bericht") ? m[2] : null } : null;
   }
   /* Europa (Owner 21.12.2026: „eine weitere Aktie im bestehenden Modul“): /aktie/#/SAP.DE, /aktie/#/ref_SAP_DE_XETR und
      /aktie/#/SAP.DE/<modul> zeigt dieselbe Seite; nur die Daten kommen über aktie/europa.js (VUAktieEuropa.load). */
@@ -50,7 +50,7 @@
     if (!E) return null;
     try { hash = decodeURIComponent(hash); } catch (e) { /* bleibt roh */ }
     var m = /^#\/([A-Za-z0-9][A-Za-z0-9._-]{0,31})(?:\/([a-z]{1,16}))?\/?$/.exec(hash), r = m ? E.resolve(m[1]) : null;
-    return r ? { raw: m[1], securityId: r.securityId, mod: m[2] && (SHEET_IDS.indexOf(m[2]) >= 0 || m[2] === "reel" || m[2] === "analyse") ? m[2] : null } : null;
+    return r ? { raw: m[1], securityId: r.securityId, mod: m[2] && (SHEET_IDS.indexOf(m[2]) >= 0 || m[2] === "reel" || m[2] === "analyse" || m[2] === "bericht") ? m[2] : null } : null;
   }
   function sh(title, more, attr) { return '<div class="k-sh"><h2>' + esc(title) + "</h2>" + (more ? "<button type=\"button\" class=\"k-tap\" " + (attr || "") + "><span>" + esc(more) + " ›</span></button>" : "") + "</div>"; }
   var MARK = { strong: "▲", weak: "▼", mid: "●" };
@@ -194,6 +194,7 @@
       }).join("") : "") +
       '<p class="k-xs k-mut k-mt8">Verlauf ab ' + esc(dateDe(mv.firstDay)) + '. Ein Wechsel zählt, wenn eine Aktie drei Tagesstände in Folge in einer anderen Stufe liegt; kurzes Pendeln an einer Grenze zählt nicht. Beschreibung, keine Empfehlung.</p>';
   }
+  var GB = root.VUGeschaeftsbericht;
   var SHEETS = {
     fundamental: function (v) {
       var m = v.modules.fundamental, tr = v.tracks[0];
@@ -299,8 +300,9 @@
   }
   root.addEventListener("popstate", function (e) {
     var el = doc.querySelector("#vsk-m[data-ak-open]"), want = e.state && e.state.akSheet;
+    if (want !== "bericht" && GB && GB.isOpen() && (euRoute() || routeOfHash() || {}).mod !== "bericht") GB.close(true);
     if (!want && el && root.VUUI && !(euRoute() || routeOfHash() || {}).mod) root.VUUI.closeSheet(el);
-    else if (want && !el && state && state.view) { state.pending = want; openPending(); }
+    else if (want && !el && !(want === "bericht" && GB && GB.isOpen()) && state && state.view) { state.pending = want; openPending(); }
   });
   function clearContext(ticker) {
     var eu = euRoute();
@@ -314,6 +316,7 @@
     if (!mod || !st.view) return;
     /* Das Reel (/aktie/#/<T>/reel) wartet nur auf seine Inhaltsdatei, nicht auf die Module. */
     if (mod === "reel") { if (st.reelReady) { st.pending = null; if (!openReel()) clearContext(st.ticker); } return; }
+    if (mod === "bericht") { if (st.report) { st.pending = null; openReport(); } else if (st.reportReady || st.eu) { st.pending = null; clearContext(st.ticker); } return; }
     /* Hedgefonds und Technical brauchen Dateien, die nach der Aktiendatei kommen (Käufe/Verkäufe, Kurslinie): erst mit allen Quellen. */
     if (!st.settled && (mod === "hedgefonds" || mod === "technical")) return;
     if (st.view.modules[mod] || (mod === "short" && st.view.shortData) || (mod === "analysten" && analystOpenable(st.view))) { st.pending = null; openSheet(mod); }
@@ -655,16 +658,21 @@
     slot.innerHTML = '<div class="k-px"><div class="k-tile" style="padding:16px" id="ak-gf"></div></div>';
     gfHandle = G.mount(doc.getElementById("ak-gf"), st.flow);
   }
-  /* „Aus dem Geschäftsbericht“ (aktie/bericht.js, Owner 27.12.2026): nach „In drei Sätzen“, nur für Aktien mit gelesenem
-     SEC-Jahresbericht (aktie/berichte/index.json); ohne Datei bleibt der Platz leer. */
-  var GB = root.VUGeschaeftsbericht;
+  /* Geschäftsbericht (aktie/bericht.js, Owner 27.12.2026): eine Karte nach „In drei Sätzen“, nur für Aktien mit gelesenem
+     SEC-Jahresbericht (aktie/berichte/index.json). Sie öffnet das Fenster mit den Karten, Adresse #/<T>/bericht; Zurück schließt es. */
   function reportSection() {
     var slot = doc.getElementById("ak-gb-slot");
-    if (slot) { slot.innerHTML = GB && state && state.report ? GB.html(state.report) : ""; slot.hidden = !slot.innerHTML; }
+    if (slot) { slot.innerHTML = GB && state && state.report ? GB.tile(state.report) : ""; slot.hidden = !slot.innerHTML; }
+  }
+  function openReport() {
+    var st = state, H = root.history, r0 = routeOfHash();
+    if (!GB || !st || !st.report) return null;
+    if (H && H.pushState && !(r0 && r0.mod) && !(H.state && H.state.akSheet)) H.pushState({ akSheet: "bericht" }, "");
+    return GB.open(st.report, st.view.short, { onClose: function () { if (H && H.state && H.state.akSheet) H.back(); else clearContext(st.ticker); } });
   }
   function loadReport(st) {
-    if (!GB) return;
-    GB.load(st.ticker, S.data.getJSON).then(function (r) { if (state !== st || !r) return; st.report = r; reportSection(); });
+    if (!GB) { st.reportReady = true; return; }
+    GB.load(st.ticker, S.data.getJSON).then(function (r) { if (state !== st) return; st.report = r; st.reportReady = true; if (r && st.mode !== "analyse") reportSection(); openPending(); });
   }
   function loadFlow(st) {
     var I = root.VUCore && root.VUCore.Identity;
@@ -726,6 +734,7 @@
     }, function () { if (state === st) blank("Aktie gerade nicht verfügbar", "Die Daten dieser Aktie konnten nicht geladen werden."); });
   }
   function start(ticker, mod) {
+    if (GB) GB.close(true);
     if (state && state.dayHead) state.dayHead.dispose();
     if (state && state.liveStop) { state.liveStop(); state.liveStop = null; }
     if (state && state.chart) { state.chart.dispose(); state.chart = null; }
@@ -781,9 +790,10 @@
   main.addEventListener("click", function (e) {
     var go = e.target.closest("[data-ak-an-go]");
     if (go) { e.preventDefault(); var to = doc.getElementById(go.getAttribute("data-ak-an-go")); if (to) to.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
-    var n = e.target.closest("[data-ak-sheet],[data-ak-track],[data-ak-compare],[data-ak-reel]");
+    var n = e.target.closest("[data-ak-sheet],[data-ak-track],[data-ak-compare],[data-ak-reel],[data-ak-bericht]");
     if (!n || !state || !state.view) return;
     if (n.hasAttribute("data-ak-reel")) return openReel();
+    if (n.hasAttribute("data-ak-bericht")) return openReport();
     if (n.hasAttribute("data-ak-sheet")) return openSheet(n.getAttribute("data-ak-sheet"));
     if (n.hasAttribute("data-ak-track")) {
       var id = n.getAttribute("data-ak-track"), box = doc.getElementById("ak-biz");

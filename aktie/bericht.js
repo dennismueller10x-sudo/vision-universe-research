@@ -1,15 +1,16 @@
 /* =========================================================================
    „Aus dem Geschäftsbericht“ der Aktienseite (/aktie/#/<T>, Owner 27.12.2026).
    Daten: aktie/berichte/<T>.json (Erzeuger products/aktie/producer/build-berichte.mjs), Verzeichnis berichte/index.json.
-   Zwei Sätze, drei Hauptpunkte (Balken nur bei geprüften Vergleichszahlen), der Rest zum Aufklappen; jeder Punkt trägt
-   das wörtliche Zitat und den Link zum Bericht bei der SEC. Beschreibt nur, wertet nicht, empfiehlt nichts.
+   Auf der Seite steht nur eine Karte (tile) mit der wichtigsten Zahl. Sie öffnet ein Fenster (open, Adresse #/<T>/bericht) mit
+   Karten zum Wischen: Zusammenfassung, dann ein Punkt je Karte (Balken nur bei geprüften Vergleichszahlen); „Im Original lesen“
+   dreht die Karte auf das wörtliche Zitat mit Link zum Bericht bei der SEC. Beschreibt nur, wertet nicht, empfiehlt nichts.
    UMD: globalThis.VUGeschaeftsbericht und module.exports (Tests: products/aktie/tests/berichte.test.mjs).
    ========================================================================= */
 (function (root, factory) {
-  var api = factory();
+  var api = factory(root);
   if (typeof module === "object" && module.exports) module.exports = api;
   root.VUGeschaeftsbericht = api;
-})(typeof globalThis !== "undefined" ? globalThis : this, function () {
+})(typeof globalThis !== "undefined" ? globalThis : this, function (root) {
   "use strict";
   var DIR = "/aktie/berichte/", SCHEMA = "vu-geschaeftsbericht-1";
   var BEREICH = { finanzlage: "Finanzlage", kunde: "Kunden", lieferant: "Lieferanten", wettbewerber: "Wettbewerb", risiko_neu: "Risiken", risiko_weg: "Risiko entfallen", gewinnqualitaet: "Gewinn und Marge", klage: "Rechtsstreit", ankuendigung: "Vorhaben", abhaengigkeit: "Abhängigkeit", zeitstrahl: "Führung und Kontrolle" };
@@ -18,40 +19,108 @@
   /** Zahl eines Anzeigewerts („1.234,5 Mio. $“). */
   function num(s) { var m = /\d[\d.]*(?:,\d+)?/.exec(String(s || "")); return m ? Number(m[0].replace(/\./g, "").replace(",", ".")) : NaN; }
 
+  /** Große Zahl der Karte: neuester Balkenwert, sonst die einzige Zahl der Überschrift, wenn sie eine Einheit trägt. */
+  function hero(p) {
+    if (p.balken) return p.balken.werte[p.balken.werte.length - 1][1];
+    var t = String(p.titel), m = /(\d+(?:\.\d{3})*(?:,\d+)?)\s*(Mrd\.|Mio\.)?\s*(Dollar|Prozent|%|\$)/.exec(t);
+    if (!m || (t.match(/\d+(?:[.,]\d+)*/g) || []).length !== 1) return "";
+    return [m[1], m[2], m[3] === "Dollar" ? "$" : m[3] === "Prozent" ? "%" : m[3]].filter(Boolean).join(" ");
+  }
+  function number(z) {
+    if (!z) return "";
+    var m = /^((?:rund )?[\d.,]+)\s*(.*)$/.exec(z), n = m ? m[1].replace("rund ", "") : z, u = m ? m[2] : "", l = n.length;
+    return '<span class="gb-za' + (l > 7 ? " s4" : l > 6 ? " s3" : l > 5 ? " s2" : "") + (u.length > 6 ? " lang" : "") + '">' + esc(n) + "<small>" + esc(u) + "</small></span>";
+  }
   function bars(b) {
     if (!b) return "";
     var max = Math.max.apply(null, b.werte.map(function (w) { return num(w[1]); }));
     if (!(max > 0)) return "";
     return '<div class="gb-was">' + esc(b.was) + '</div><div class="gb-bal">' + b.werte.map(function (w, i) {
-      return "<div><span>" + esc(w[0]) + '</span><i aria-hidden="true"' + (i === b.werte.length - 1 ? ' class="jetzt"' : "") + ' style="width:' + (num(w[1]) / max * 100).toFixed(1) + '%"></i><b>' + esc(w[1]) + "</b></div>";
+      return "<div" + (i === b.werte.length - 1 ? ' class="j"' : "") + "><span>" + esc(w[0]) + '</span><i aria-hidden="true"><u style="width:' + (num(w[1]) / max * 100).toFixed(1) + '%"></u></i><b>' + esc(w[1]) + "</b></div>";
     }).join("") + "</div>";
   }
-  function quotes(p, docs) {
-    var z = p.zitate || [];
-    return z.length ? '<details class="gb-q"><summary>' + (z.length === 1 ? "Originalzitat" : z.length + " Originalzitate") + "</summary><div>" + z.map(function (q) {
-      var d = docs[q[0]];
-      return '<blockquote lang="en">„' + esc(q[1]) + '“</blockquote><a href="' + esc(d.url) + '" target="_blank" rel="noopener">' + (d.form === "10-Q" ? "Quartalsbericht" : "Jahresbericht") + " vom " + esc(date(d.eingereicht)) + ", SEC</a>";
-    }).join("") + "</div></details>" : "";
+  function paper(p, r, name) {
+    return (p.zitate || []).map(function (q) {
+      var d = r.berichte[q[0]];
+      return '<div class="gb-pa"><div class="gb-ph"><span>' + esc(name) + "</span><span>Form " + esc(d.form) + '</span></div><s style="width:96%"></s><s style="width:78%"></s><blockquote lang="en"><mark>' + esc(q[1]) + '</mark></blockquote><s style="width:92%"></s><s style="width:54%"></s><a href="' + esc(d.url) + '" target="_blank" rel="noopener">' + (d.form === "10-Q" ? "Quartalsbericht" : "Jahresbericht") + " vom " + esc(date(d.eingereicht)) + ", SEC</a></div>";
+    }).join("");
   }
-  function point(p, docs, big) {
-    return '<article class="' + (big ? "k-card gb-gr" : "gb-kl") + '"><div class="k-eb">' + esc(BEREICH[p.bereich] || "Bericht") + "</div><h3>" + esc(p.titel) + "</h3>" + bars(p.balken) + "<p>" + esc(p.text) + "</p>" + quotes(p, docs) + "</article>";
-  }
+  function reportName(r) { return String(r.stand).split(" · ")[0]; }
   function valid(r, ticker) {
     return !!(r && r.schema === SCHEMA && r.ticker === ticker && r.kurz && Array.isArray(r.punkte) && r.punkte.length && r.berichte && r.punkte.every(function (p) {
       return p.titel && p.text && (p.zitate || []).every(function (q) { var d = r.berichte[q[0]]; return d && /^https:\/\/www\.sec\.gov\//.test(d.url); });
     }));
   }
-  function html(r) {
-    var top = r.punkte.slice(0, 3), rest = r.punkte.slice(3), n = r.punkte.length;
-    return '<section class="gb" aria-label="Aus dem Geschäftsbericht"><div class="k-sh"><h2>Aus dem Geschäftsbericht</h2></div><div class="k-px"><p class="gb-lead">' + esc(r.kurz) + '</p><p class="gb-st k-mut">' + esc(r.stand) + "</p>" +
-      top.map(function (p) { return point(p, r.berichte, true); }).join("") +
-      (rest.length ? '<details class="gb-mehr"><summary><span class="auf">Alle ' + n + ' Punkte zeigen</span><span class="zu">Weniger zeigen</span></summary><div class="k-card">' + rest.map(function (p) { return point(p, r.berichte, false); }).join("") + "</div></details>" : "") +
-      '<p class="gb-hin k-mut">Zusammengefasst und übersetzt mit KI aus den Berichten der Firma an die US-Börsenaufsicht SEC. Die Zitate sind wörtlich. Keine Empfehlung.</p></div></section>';
+  /** Karte auf der Aktienseite: der erste Hauptpunkt mit Vergleich, sonst mit Zahl, sonst der wichtigste als Satz. */
+  function tile(r) {
+    var top = r.punkte.slice(0, 3), p = top.filter(function (x) { return x.balken; })[0] || top.filter(hero)[0] || top[0], w = p.balken ? p.balken.werte : [], z = hero(p);
+    var max = Math.max.apply(null, w.map(function (x) { return num(x[1]); }));
+    return '<div class="k-px gb-slot"><button type="button" class="gb-te k-tap" data-ak-bericht aria-haspopup="dialog"><span class="gb-t1"><span class="k-eb">Geschäftsbericht</span><span class="gb-ch">' + r.punkte.length + ' Punkte</span></span><span class="gb-t2"><span class="gb-tl">' + number(z) +
+      '<span class="' + (z ? "gb-tt" : "gb-tg") + '">' + (p.balken ? esc(p.balken.was) + "<br>" + esc(w[0][0]) + ": " + esc(w[0][1]) : esc(p.titel)) + "</span></span>" +
+      (w.length ? '<span class="gb-mb" aria-hidden="true">' + w.map(function (x) { return '<i style="height:' + Math.max(6, num(x[1]) / max * 100).toFixed(0) + '%"></i>'; }).join("") + "</span>" : "") +
+      '</span><span class="gb-t3"><span>Lesen, was drinsteht</span><b aria-hidden="true">›</b></span></button></div>';
+  }
+  function deck(r, name) {
+    var n = r.punkte.length, l = r.kurz.length;
+    return '<section class="gb-ka du" aria-label="Zusammenfassung"><div class="gb-in"><div class="gb-ke">Zusammenfassung</div><p class="gb-gk' + (l > 340 ? " s3" : l > 250 ? " s2" : "") + '">' + esc(r.kurz) + '</p><div class="gb-fu" aria-hidden="true">Wischen<b>›</b></div></div></section>' +
+      r.punkte.map(function (p, i) {
+        var z = hero(p), nr = "<span>" + (i + 1) + "/" + n + "</span>";
+        return '<section class="gb-ka ' + ["li", "du", "gr"][i % 3] + '" aria-label="Punkt ' + (i + 1) + " von " + n + '"><div class="gb-in"><div class="gb-ke">' + esc(BEREICH[p.bereich] || "Bericht") + nr + "</div>" + number(z) + "<h3" + (z ? "" : ' class="xl"') + ">" + esc(p.titel) + "</h3>" + bars(p.balken) + "<p>" + esc(p.text) + '</p><button type="button" class="gb-or" data-gb="dreh">Im Original lesen</button></div>' +
+          '<div class="gb-in" hidden><div class="gb-ke">Original' + nr + '</div><div class="gb-ps" tabindex="0" role="group" aria-label="Originalzitate">' + paper(p, r, name) + '</div><button type="button" class="gb-or" data-gb="dreh">Zurück</button></div></section>';
+      }).join("");
+  }
+  function dialog(r, name) {
+    return '<div class="gb-stage"><div class="gb-oh"><div><h2>' + esc(name) + "</h2><span>" + esc(reportName(r)) + '</span></div><button type="button" class="gb-zu" data-gb="zu" aria-label="Schließen">✕</button></div>' +
+      '<div class="gb-pg" aria-hidden="true">' + "<i></i>".repeat(r.punkte.length + 1) + '</div><div class="gb-de" tabindex="0" role="group" aria-label="Karten">' + deck(r, name) + "</div>" +
+      '<div class="gb-nv"><button type="button" data-gb="-1" aria-label="Vorherige Karte">‹</button><button type="button" data-gb="1" aria-label="Nächste Karte">›</button></div>' +
+      '<p class="gb-hin">Mit KI zusammengefasst und übersetzt aus den Berichten der Firma an die US-Börsenaufsicht SEC. Die Zitate sind wörtlich. Keine Empfehlung.</p></div>';
+  }
+  var current = null;
+  function isOpen() { return !!current; }
+  /** Fenster schließen; still = ohne onClose (die Seite hat den Verlauf schon selbst zurückgesetzt). */
+  function close(still) { if (current) current(still); }
+  function open(r, name, opts) {
+    var doc = root.document;
+    if (!doc) return null;
+    close(true);
+    var prev = doc.activeElement, over = doc.documentElement.style.overflow, el = doc.createElement("div"), calm = root.matchMedia && root.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.className = "gb-ov vsk"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "Geschäftsbericht " + name);
+    el.innerHTML = dialog(r, name);
+    var de = el.querySelector(".gb-de"), marks = el.querySelectorAll(".gb-pg i"), arrows = el.querySelectorAll(".gb-nv button");
+    function at() { var m = de.scrollLeft + de.clientWidth / 2, a = 0; Array.prototype.forEach.call(de.children, function (c, i) { if (c.offsetLeft - de.offsetLeft <= m) a = i; }); return a; }
+    function paint() { var a = at(); Array.prototype.forEach.call(marks, function (x, i) { x.className = i <= a ? "an" : ""; }); arrows[0].disabled = a === 0; arrows[1].disabled = a === marks.length - 1; }
+    function go(i) { var c = de.children[Math.max(0, Math.min(de.children.length - 1, i))]; de.scrollTo({ left: c.offsetLeft - de.offsetLeft - (de.clientWidth - c.clientWidth) / 2, behavior: calm ? "auto" : "smooth" }); }
+    de.addEventListener("scroll", paint, { passive: true });
+    current = function (still) {
+      current = null; el.remove(); doc.documentElement.style.overflow = over;
+      if (prev && prev.isConnected && prev.focus) prev.focus({ preventScroll: true });
+      if (!still && opts && opts.onClose) opts.onClose();
+    };
+    el.addEventListener("click", function (e) {
+      if (e.target === el) return close();
+      var b = e.target.closest("[data-gb]"), w = b && b.getAttribute("data-gb");
+      if (!b) return;
+      if (w === "zu") return close();
+      if (w !== "dreh") return go(at() + Number(w));
+      var sides = b.closest(".gb-ka").children;
+      Array.prototype.forEach.call(sides, function (x) { x.hidden = !x.hidden; });
+      (sides[0].hidden ? sides[1] : sides[0]).querySelector(".gb-or").focus({ preventScroll: true });
+    });
+    el.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") { e.preventDefault(); return close(); }
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); return go(at() + (e.key === "ArrowRight" ? 1 : -1)); }
+      if (e.key !== "Tab") return;
+      var f = Array.prototype.filter.call(el.querySelectorAll("button,a[href],[tabindex]"), function (x) { return !x.disabled && x.offsetParent !== null; }), a = f[0], z = f[f.length - 1];
+      if (e.shiftKey && doc.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && doc.activeElement === z) { e.preventDefault(); a.focus(); }
+    });
+    doc.body.appendChild(el); doc.documentElement.style.overflow = "hidden"; paint();
+    el.querySelector(".gb-zu").focus({ preventScroll: true });
+    return el;
   }
   function load(ticker, getJSON) {
     return getJSON(DIR + "index.json").then(function (ix) {
       return ix && ix.schema === SCHEMA && Array.isArray(ix.ticker) && ix.ticker.indexOf(ticker) >= 0 ? getJSON(DIR + encodeURIComponent(ticker) + ".json") : null;
     }).then(function (r) { return valid(r, ticker) ? r : null; }, function () { return null; });
   }
-  return { SCHEMA: SCHEMA, BEREICH: BEREICH, num: num, valid: valid, html: html, load: load };
+  return { SCHEMA: SCHEMA, BEREICH: BEREICH, num: num, hero: hero, valid: valid, tile: tile, dialog: dialog, open: open, close: close, isOpen: isOpen, load: load };
 });

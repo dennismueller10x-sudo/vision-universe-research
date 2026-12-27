@@ -30,9 +30,19 @@ test("Datei je Firma: Reihenfolge nach Gewicht, Balken nur in den ersten drei Pu
   assert.deepEqual(r.punkte.map((p) => !!p.balken), [true, false, false, false]);
   assert.equal(r.stand, "Jahresbericht bis Juni 2026 · verglichen mit früheren Berichten");
   assert.ok(View.valid(r, "TST")); assert.ok(!View.valid(r, "XXX"));
-  const h = View.html(r);
-  assert.match(h, /Alle 4 Punkte zeigen/); assert.match(h, /Keine Empfehlung/); assert.match(h, /&lt;b&gt;/); assert.doesNotMatch(h, /million <b>/);
+  const h = View.dialog(r, "Test <AG>");
+  assert.match(h, /Keine Empfehlung/); assert.match(h, /&lt;b&gt;/); assert.doesNotMatch(h, /million <b>|<AG>/);
   assert.match(h, /width:51\.9%/); assert.match(h, /Jahresbericht vom 29\.7\.2026, SEC/);
+  assert.equal((h.match(/class="gb-ka /g) || []).length, 5, "Zusammenfassung und ein Punkt je Karte");
+  assert.match(View.tile(r), /4 Punkte/); assert.match(View.tile(r), /24,1<small>Mrd\. \$/);
+});
+test("Große Zahl: Balkenwert, sonst nur eine eindeutige Zahl mit Einheit", () => {
+  const z = (titel, balken) => View.hero({ titel, balken });
+  assert.equal(z("Datendiebstahl kostet 311 Mio. Dollar"), "311 Mio. $");
+  assert.equal(z("Gewinn fällt um 46 Prozent"), "46 %");
+  assert.equal(z("Abgaben von 15 bis 20 Prozent"), "");
+  assert.equal(z("Neue Kredite bis 2032"), "");
+  assert.equal(z("Umsatz steigt", { was: "Umsatz", werte: [["2024", "1 Mrd. $"], ["2025", "2 Mrd. $"]] }), "2 Mrd. $");
 });
 test("Laden: nur bei Eintrag im Verzeichnis, Fehler bleiben still", async () => {
   const rufe = [], get = (p) => { rufe.push(p); return Promise.resolve(p.endsWith("index.json") ? { schema: View.SCHEMA, ticker: ["AAA"] } : null); };
@@ -55,6 +65,6 @@ test("Bestand: Verzeichnis = Dateien, jeder Punkt belegt, Balken regelgerecht, k
 test("Aktienseite: eingebunden, nach „In drei Sätzen“ und vor den Modulen", () => {
   const app = read("aktie/app.js"), html = read("aktie/index.html"), seite = app.slice(app.indexOf("function pageHtml("));
   assert.ok(seite.indexOf("storyHtml(v)") < seite.indexOf("ak-gb-slot") && seite.indexOf("ak-gb-slot") < seite.indexOf("ak-mods"));
-  assert.match(html, /aktie\/bericht\.css/);
+  assert.match(html, /aktie\/bericht\.css/); assert.match(app, /akSheet: "bericht"/);
   assert.ok(html.indexOf("/aktie/bericht.js") > 0 && html.indexOf("/aktie/bericht.js") < html.indexOf("/aktie/app.js"));
 });
