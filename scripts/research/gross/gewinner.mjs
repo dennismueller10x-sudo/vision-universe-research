@@ -6,10 +6,12 @@
    haeufiger machen als Verlierer. Zweite Auswertung nur unter den schwankungsstaerksten Aktien (unterstes Fuenftel lowVol), weil fast jeder
    Vervielfacher dort steht und sonst nur die Schwankung gemessen wuerde.
    Aufruf: gewinner.mjs --tafel=<ordner> --out=<datei> [--titel=NVDA,PLTR,TSLA] [--rang=1000] */
+import { createRequire } from "node:module";
 import fs from "node:fs";
 import path from "node:path";
 import { lesen } from "./tafel.mjs";
 import { bedingungen, trifft } from "./suche.mjs";
+const ID = createRequire(import.meta.url)("../../../core/identity.js");
 export const GEWINNER = Object.freeze([{ id: "verdoppelt in 12 Monaten", j: 3, x: 1 }, { id: "verdreifacht in 24 Monaten", j: 4, x: 2 }]);
 export function gewinner(t, rang = 1000, nurSchwankend = false) {
   const { K, monate, horizonte, spalten } = t.meta, H = horizonte.length, z = [], jv = spalten.indexOf("lowVol"); let o = 0;
@@ -28,7 +30,7 @@ export function gewinner(t, rang = 1000, nurSchwankend = false) {
 }
 /** Akte einer Aktie: je Monat die auffaelligen Merkmale (oberstes Zehntel) und die Zeit danach. */
 export function akte(t, id) {
-  const { K, spalten, stetig, flaggen, monate, horizonte, ids } = t.meta, H = horizonte.length, s = ids.findIndex((x) => x === id || x === "ref_" + id || x.endsWith(":" + id)), aus = []; if (s < 0) return null; let o = 0;
+  const { K, spalten, stetig, flaggen, monate, horizonte, ids } = t.meta, H = horizonte.length, s = ids.findIndex((x) => x === id || x === ID.securityIdForTicker(id) || x.endsWith(":" + id)), aus = []; if (s < 0) return null; let o = 0;
   for (const m of monate) { for (let r = o; r < o + m.n; r++) if (t.S[r] === s) aus.push({ monat: m.date.slice(0, 7), oben: spalten.filter((k, j) => (flaggen.includes(k) ? t.P[r * K + j] === 1 : t.P[r * K + j] >= 0.9)), werte: Object.fromEntries(["umsatz", "umsatzSchub", "opDelta", "ersterGewinn", "gewinnWende"].map((k) => [k, stetig.includes(k) ? +t.roh[r * stetig.length + stetig.indexOf(k)].toFixed(3) : t.P[r * K + spalten.indexOf(k)]])), verdoppelt12: t.R[r * H + 3] >= 1, verdreifacht24: t.R[r * H + 4] >= 2 }); o += m.n; }
   return aus;
 }
