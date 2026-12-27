@@ -1,15 +1,15 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "SRXH",
-  "stand": "2026-12-09",
-  "datenstand": "2026-06-30",
-  "hook": "Vom Tierfutter zur *Krypto*-Kasse: eine Firma im Dauerumbau.",
-  "satz": "US-Firma, die Premium-Tierfutter der Marke Halo verkauft und seit 2026 zusätzlich eine KI-gestützte Plattform für Krypto-Anlagen betreibt.",
-  "karte": "Tierfutter plus Krypto-Plattform",
+  "stand": "2026-12-27",
+  "datenstand": "2026-09-30",
+  "hook": "Vom Tierfutter über Krypto zur Zelltherapie: eine Firma im *Dauerumbau*.",
+  "satz": "US-Firma, die Premium-Tierfutter der Marke Halo verkauft, Beteiligungen hält und seit Dezember 2026 die Zelltherapie-Firma CERo kontrolliert.",
+  "karte": "Tierfutter plus Beteiligungen",
   "bausteine": [
     { "icon": "food", "name": "Tierfutter" },
-    { "icon": "coin", "name": "Krypto-Anlage" },
-    { "icon": "cart", "name": "Online-Handel" }
+    { "icon": "coin", "name": "Beteiligungen" },
+    { "icon": "flask", "name": "Zelltherapie" }
   ],
   "schaetzfrage": {
     "frage": "Wie viel Prozent des Umsatzes kamen von Oktober 2025 bis Juni 2026 von nur zwei Online-Großhändlern?",
@@ -19,13 +19,13 @@
   },
   "staerken": [
     { "icon": "food", "titel": "Eingeführte Futtermarke", "kurz": "Halo: Premium-Futter für Tiere.", "text": "Unter der Marke Halo verkauft die Firma Trocken- und Nassfutter, Leckerlis und weitere Premium-Produkte für Haustiere, vor allem in den USA." },
-    { "icon": "up", "titel": "Bessere Marge", "kurz": "Bruttomarge rund 34 %.", "text": "In den neun Monaten bis Juni 2026 blieben von 9,6 Mio. $ Umsatz 3,2 Mio. $ Bruttogewinn, nach fast null im Vorjahresquartal." },
-    { "icon": "scale", "titel": "Schlankere Struktur", "kurz": "Teure Apotheken-Sparte abgegeben.", "text": "Laut Jahresbericht hat die Firma das kapitalintensive Apotheken- und Kliniknetz in Kanada aufgegeben und arbeitet mit deutlich weniger Fixkosten." }
+    { "icon": "up", "titel": "Bessere Marge", "kurz": "Bruttomarge rund 33 %.", "text": "Im Geschäftsjahr bis September 2026 blieben von 12,6 Mio. $ Umsatz 4,1 Mio. $ Bruttogewinn, eine Marge von 33 % nach 23 % im Vorjahr." },
+    { "icon": "wallet", "titel": "Keine Kredite", "kurz": "39,6 Mio. $ an liquiden Mitteln.", "text": "Ende September 2026 hatte die Firma keine Kredite und 39,6 Mio. $ an Barmitteln (teils gebunden) und kurzfristigen US-Staatsanleihen." }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Hohe Verluste", "kurz": "45,0 Mio. $ Verlust im GJ 2025.", "text": "Im Geschäftsjahr bis September 2025 stand einem Umsatz von 6,5 Mio. $ ein Nettoverlust von 45,0 Mio. $ gegenüber, davon 36,4 Mio. $ aus der aufgegebenen kanadischen Apotheken-Sparte." },
-    { "icon": "coin", "titel": "Krypto-Schwankungen", "kurz": "Neuer Schwerpunkt ist riskant.", "text": "Seit dem Kauf von EMJ Crypto Technologies im Juni 2026 setzt die Firma auf die Verwaltung digitaler Vermögenswerte, deren Preise stark schwanken." },
-    { "icon": "users", "titel": "Wenige Großkunden", "kurz": "Zwei Händler bringen den Großteil.", "text": "Zwei Online-Großhändler stehen für rund drei Viertel des Umsatzes. Fällt einer weg, sinkt der Umsatz stark." }
+    { "icon": "down", "titel": "Hohe Verluste", "kurz": "21,7 Mio. $ Verlust im GJ 2026.", "text": "Im Geschäftsjahr bis September 2026 stand einem Umsatz von 12,6 Mio. $ ein Nettoverlust von 21,7 Mio. $ gegenüber, nach 45,0 Mio. $ im Vorjahr." },
+    { "icon": "flask", "titel": "Biotech im Frühstadium", "kurz": "Zelltherapie noch in Phase 1/1b.", "text": "Die Zelltherapie CER-1236 der neuen Tochter CERo ist erst in einer Studie der Phase 1/1b; Sicherheit und Wirkung sind noch nicht belegt." },
+    { "icon": "users", "titel": "Wenige Großkunden", "kurz": "Zwei Händler brachten den Großteil.", "text": "Von Oktober 2025 bis Juni 2026 standen zwei Online-Großhändler für rund drei Viertel des Umsatzes. Fällt einer weg, sinkt der Umsatz stark." }
   ],
   "quiz": {
     "frage": "Was betrieb die Firma vor ihrer Neuausrichtung in Kanada?",
@@ -33,9 +33,17 @@
     "richtig": 0,
     "text": "SRx betrieb Fachapotheken, Kliniken und Pharma-Logistik. Nach der Insolvenz der Tochter blieb das Halo-Tierfutter."
   },
+  "zuletzt": [
+    { "datum": "2026-12-22", "art": "ergebnis", "text": "Geschäftsjahr bis 30.09.2026: 12,6 Mio. $ Umsatz (Vorjahr 6,5 Mio. $, nur gut fünf Monate Halo), 21,7 Mio. $ Nettoverlust (Vorjahr 45,0 Mio. $).", "beleg": [3] },
+    { "datum": "2026-12-11", "art": "uebernahme", "text": "SRX schloss über eine kontrollierte Gesellschaft die Übernahme der Zelltherapie-Firma CERo Therapeutics ab.", "beleg": [4] },
+    { "datum": "2026-07-16", "art": "boerse", "text": "Die Börse NYSE American bestätigte laut Firma, dass SRX wieder alle Auflagen für die Notierung erfüllt.", "beleg": [5] }
+  ],
   "belege": [
     { "titel": "SRx Health Solutions: Jahresbericht Form 10-K, Geschäftsjahr bis 30.09.2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1471727/000149315225026452/form10-k.htm", "abgerufen": "2026-12-07" },
     { "titel": "SRX Global: Quartalsbericht Form 10-Q bis 30.06.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1471727/000149315226037793/form10-q.htm", "abgerufen": "2026-12-07" },
-    { "titel": "SRX Global: Ergebnis Quartal bis 30.06.2026 (Form 8-K, Anlage 99.1, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1471727/000149315226039162/ex99-1.htm", "abgerufen": "2026-12-09" }
+    { "titel": "SRX Global: Ergebnis Quartal bis 30.06.2026 (Form 8-K, Anlage 99.1, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1471727/000149315226039162/ex99-1.htm", "abgerufen": "2026-12-09" },
+    { "titel": "SRX Global: Ergebnisse Geschäftsjahr 2026 (Pressemitteilung, 22.12.2026)", "url": "https://menafn.com/1112154355/SRX-Global-Reports-Fiscal-2026-Financial-Results", "abgerufen": "2026-12-27" },
+    { "titel": "SRX Global: Übernahme von CERo Therapeutics abgeschlossen (Pressemitteilung, 14.12.2026)", "url": "https://finviz.com/news/433149/srx-global-and-cer-1236-llc-complete-acquisition-of-cero-therapeutics", "abgerufen": "2026-12-27" },
+    { "titel": "SRX Global: Börsenauflagen wieder erfüllt (Pressemitteilung, 16.07.2026)", "url": "https://finviz.com/news/369126/srx-global-regains-full-compliance-with-nyse-american-listing-standards", "abgerufen": "2026-12-27" }
   ]
 }
