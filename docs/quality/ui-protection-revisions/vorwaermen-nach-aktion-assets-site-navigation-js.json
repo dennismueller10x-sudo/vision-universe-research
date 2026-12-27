@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-27",
+  "pr": 3297,
+  "ownerApproval": "Owner 27.12.2026 im Chat: „Freigabe: CU darf assets/site-navigation.js ändern, damit die App erst nach der ersten Nutzeraktion und nur die Menü-Produkte vorlädt (UI-Revision mit ownerApproval).“",
+  "file": "assets/site-navigation.js",
+  "from": "6ca19992c924fd01b65df599ae878dae9f65081e7725e8a0ee325821cb41f7d8",
+  "to": "abe2269567c7c4ea66823c0eedf0d8204bdeec0cfc9806904849995433627ed4",
+  "scope": "Nur Ladeverhalten: Das Vorwärmen des Programmcodes startet erst nach der ersten Nutzeraktion (pointerdown, touchstart, keydown, scroll, wheel) statt nach load + 6 s und umfasst nur den Direktzugriff im Menü (Discover, Quant, Technical, Elliott, Screener, Vorsorge, Portfolios) statt 16 Bereiche. Menü, Darstellung, Design-Schalter und das Vorladen der HTML-Ziele unverändert."
+}
