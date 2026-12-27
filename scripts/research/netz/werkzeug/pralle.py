@@ -13,7 +13,7 @@ def g(u):
     else:t='web\n'+n(r.decode('utf8','ignore'))
     open(f,'w').write(t)
   return tuple(open(f).read().split('\n',1))
-P=[p for p in sorted(glob.glob('alle/aus-*.json'))]
+P=['alle/aus-%s.json'%a for a in sys.argv[1:]] or sorted(glob.glob('alle/aus-*.json'))
 D={p:json.load(open(p)) for p in P}
 U=sorted({e['url'] for A in D.values() for e in A if e['url']})
 with C.ThreadPoolExecutor(16) as p:T=dict(zip(U,p.map(g,U)))
@@ -43,3 +43,6 @@ for p,A in D.items():
   json.dump(A,open(gp,'w'),ensure_ascii=False,indent=0)
 import collections
 N=sum(map(len,D.values()));print('Pakete',len(D),'Einträge',N,'bestätigt',N-len(off),'offen',len(off),dict(collections.Counter(e['weg'] for e in off)))
+
+if len(sys.argv)>1:
+  for e in off:print('NICHT GEFUNDEN',e['mitte'],e['firma'],e['weg'],'|',e['zitat'][:120])

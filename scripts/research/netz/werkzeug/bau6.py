@@ -119,7 +119,7 @@ AUS=json.load(open(S+'netz/alle/raus.json')) if os.path.exists(S+'netz/alle/raus
 import collections
 st=collections.Counter();of2=[]
 for p in sorted(glob.glob(S+'netz/alle/gep/aus-*.json')):
-  nr=p[-7:-5]
+  nr=re.search(r'aus-(\d+)',p)[1]
   for i,e in enumerate(json.load(open(p))):
     if not e['sicher']:st['unsicher']+=1;continue
     if any(e['mitte']==a and b in e['firma'] and (not c or c==e['art']) for a,b,c in AUS):st['raus']+=1;continue

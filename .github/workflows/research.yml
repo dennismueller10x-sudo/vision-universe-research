@@ -68,7 +68,7 @@ on:
         options: [portfolios, holdout-quant, ema-cluster-dev, ema-cluster-archive, ema-cluster-complete, backtest2-smoke, backtest2, backtest2-survivors, merkmale-smoke, merkmale, merkmale-berichte, merkmale-wf-smoke, merkmale-wf, quant-varianten, quant-monitor, merkmale-trader-smoke, merkmale-trader, merkmale-familie-smoke, merkmale-familie, merkmale-ereignis-smoke, merkmale-ereignis, merkmale-traderwf-smoke, merkmale-traderwf, merkmale-rueckkauf-smoke, merkmale-rueckkauf, merkmale-laufen-smoke, merkmale-laufen, merkmale-laufenwf-smoke, merkmale-laufenwf, merkmale-nachlauf-smoke, merkmale-nachlauf, merkmale-ziel20-smoke, merkmale-ziel20, merkmale-grosssuche-smoke, merkmale-grosssuche, merkmale-konzentriert-smoke, merkmale-konzentriert, merkmale-monatslauf-smoke, merkmale-monatslauf, merkmale-quantstufen-smoke, merkmale-quantstufen, merkmale-mom2-smoke, merkmale-mom2-final, merkmale-ki-smoke, merkmale-ki, merkmale-bausteine, merkmale-universen, merkmale-treffer, merkmale-elliott, elliott-depot, elliott-lernrunde, elliott-ki, elliott-ki2, elliott-ki3]
       ema_archive_metadata: {description: 'EMA-Archiv/Vervollstaendigung: Pruefsummen und verschluesselte Dateischluessel, keine Klartextschluessel', required: false, default: '', type: string}
       reviewer_public_key_b64: {description: 'portfolio: Nur holdout-quant: oeffentlicher RSA-Schluessel (PEM, base64 in einer Zeile) der Steuerung', required: false, default: '', type: string}
-      phase: {description: 'labor: dev, test, holdout, qi-smoke oder qi (Studie Qualitaet + Insider); berichte: leer = Pilot, breit, rest, anlagen, ablage oder historie', required: false, default: dev}
+      phase: {description: 'labor: dev, test, holdout, qi-smoke oder qi (Studie Qualitaet + Insider); berichte: leer = Pilot, breit, rest, neu, anlagen, ablage oder historie', required: false, default: dev}
       max_weeks: {description: 'elliott-register: Hoechstens so viele fehlende Wochen nachholen (1-4)', default: '2'}
       job: {description: 'vorsorge-etf: probe | euprobe | nport | fundamentals', default: probe}
       limit: {description: 'etf-universum: Hoechstzahl neu abgefragter Ticker (0 = alle)', default: '0'}
@@ -156,7 +156,7 @@ jobs:
           export PUSH_FILES PUSH_FILES_UNKNOWN
           python3 - <<'PY'
           import fnmatch, json, os, re
-          SPEC = json.loads(r"""{"anpassung-diagnose": {"crons": [], "dispatch": true, "required": []}, "berichte": {"crons": [], "dispatch": true, "required": []}, "delisting-probe": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"]}, "required": []}, "edge2-paper": {"crons": ["47 8 * * 6"], "dispatch": true, "required": []}, "elliott-register": {"crons": ["23 9 * * 6", "47 7 * * 0", "17 6 * * 1", "41 5 * * 3"], "dispatch": true, "required": []}, "emerging-leaders": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"]}, "required": []}, "etf-universum": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"], "paths": ["products/vorsorge/producer/**", "vorsorge/engines/**", ".github/workflows/research.yml"]}, "required": []}, "europa-esef": {"crons": [], "dispatch": true, "required": []}, "hausstrategie-forschung": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"]}, "required": []}, "labor": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"]}, "required": ["phase"]}, "muster-gesamtrendite": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"]}, "required": []}, "mustervolumen": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"]}, "required": []}, "portfolio": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"]}, "required": []}, "faktor-gewichte": {"crons": [], "dispatch": true, "required": []}, "faktor-prognose": {"crons": [], "dispatch": true, "required": []}, "quality-marge-pit": {"crons": [], "dispatch": true, "required": []}, "v13-archiv": {"crons": [], "dispatch": false, "push": {"branches": ["claude/**"]}, "required": []}, "vorsorge-etf": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"], "paths": ["products/vorsorge/producer/**", "vorsorge/engines/**", ".github/workflows/research.yml"]}, "required": []}, "vorsorge-recht": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"], "paths": [".github/workflows/research.yml", "products/vorsorge/producer/fetch-legal-sources.sh"]}, "required": []}}""")
+          SPEC = json.loads(r"""{"anpassung-diagnose": {"crons": [], "dispatch": true, "required": []}, "berichte": {"crons": ["13 4 * * 6"], "dispatch": true, "required": []}, "delisting-probe": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"]}, "required": []}, "edge2-paper": {"crons": ["47 8 * * 6"], "dispatch": true, "required": []}, "elliott-register": {"crons": ["23 9 * * 6", "47 7 * * 0", "17 6 * * 1", "41 5 * * 3"], "dispatch": true, "required": []}, "emerging-leaders": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"]}, "required": []}, "etf-universum": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"], "paths": ["products/vorsorge/producer/**", "vorsorge/engines/**", ".github/workflows/research.yml"]}, "required": []}, "europa-esef": {"crons": [], "dispatch": true, "required": []}, "hausstrategie-forschung": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"]}, "required": []}, "labor": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"]}, "required": ["phase"]}, "muster-gesamtrendite": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"]}, "required": []}, "mustervolumen": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"]}, "required": []}, "portfolio": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"]}, "required": []}, "faktor-gewichte": {"crons": [], "dispatch": true, "required": []}, "faktor-prognose": {"crons": [], "dispatch": true, "required": []}, "quality-marge-pit": {"crons": [], "dispatch": true, "required": []}, "v13-archiv": {"crons": [], "dispatch": false, "push": {"branches": ["claude/**"]}, "required": []}, "vorsorge-etf": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"], "paths": ["products/vorsorge/producer/**", "vorsorge/engines/**", ".github/workflows/research.yml"]}, "required": []}, "vorsorge-recht": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"], "paths": [".github/workflows/research.yml", "products/vorsorge/producer/fetch-legal-sources.sh"]}, "required": []}}""")
           ev, ref = os.environ.get("EVENT", ""), os.environ.get("REF", "")
           def glob_re(p):
               # GitHub-Filtermuster: ** beliebig, * ohne '/', ? ein Zeichen, [..] Klasse; Praefix '!' = Ausschluss
@@ -2495,12 +2495,12 @@ jobs:
           node --test "scripts/research/berichte/*.test.mjs"
           mkdir -p "$RUNNER_TEMP/berichte"
       - name: Auswahl des Pilots
-        if: inputs.phase != 'breit' && inputs.phase != 'rest' && inputs.phase != 'ablage' && inputs.phase != 'anlagen'
+        if: inputs.phase != 'breit' && inputs.phase != 'rest' && inputs.phase != 'neu' && inputs.phase != 'ablage' && inputs.phase != 'anlagen'
         run: |
           set -euo pipefail
           node scripts/research/berichte/auswahl.mjs --out="$RUNNER_TEMP/berichte/auswahl.json"
       - name: Berichte holen und vergleichen
-        if: inputs.phase != 'breit' && inputs.phase != 'rest' && inputs.phase != 'ablage' && inputs.phase != 'anlagen'
+        if: inputs.phase != 'breit' && inputs.phase != 'rest' && inputs.phase != 'neu' && inputs.phase != 'ablage' && inputs.phase != 'anlagen'
         env:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
         run: |
@@ -2532,6 +2532,22 @@ jobs:
           node scripts/research/berichte/holen.mjs --ziel="$Z" --klartext --abstand=670
           pids=(); for i in 0 1 2 3; do node --max-old-space-size=3072 scripts/research/berichte/breit.mjs --ziel="$Z" --teil="$i/4" & pids+=($!); done
           for p in "${pids[@]}"; do wait "$p"; done
+      # phase=neu (Wochentakt): nur Firmen, deren juengster Jahresbericht noch keine Karte hat; Verzeichnis der SEC statt Abfrage je Firma.
+      - name: Neue Jahresberichte finden, holen und Lesestoff bauen
+        id: neu
+        if: inputs.phase == 'neu'
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: |
+          set -euo pipefail
+          Z="$RUNNER_TEMP/berichte"
+          node scripts/research/berichte/neu.mjs --out="$Z/neu.txt" | tee "$Z/neu-stand.txt"
+          cat "$Z/neu-stand.txt" >> "$GITHUB_STEP_SUMMARY"
+          if [ ! -s "$Z/neu.txt" ]; then echo "leer=1" >> "$GITHUB_OUTPUT"; exit 0; fi
+          node scripts/research/berichte/auswahl-breit.mjs --out="$Z/auswahl.json" --n=9999 --nur="$(cat "$Z/neu.txt")"
+          node scripts/research/berichte/holen.mjs --ziel="$Z" --klartext
+          pids=(); for i in 0 1 2 3; do node --max-old-space-size=3072 scripts/research/berichte/breit.mjs --ziel="$Z" --teil="$i/4" & pids+=($!); done
+          for p in "${pids[@]}"; do wait "$p"; done
       # phase=anlagen: Firmen, die Lagebericht und Bilanz in die Anlage 13 auslagern, mit Anlage nachholen.
       - name: Ausgelagerte Teile holen
         if: inputs.phase == 'anlagen'
@@ -2545,7 +2561,7 @@ jobs:
           node scripts/research/berichte/anlagen.mjs --ziel="$Z"
           node scripts/research/berichte/breit.mjs --ziel="$Z"
       - name: Privat ablegen
-        if: inputs.phase == 'breit' || inputs.phase == 'rest' || inputs.phase == 'anlagen'
+        if: inputs.phase == 'breit' || inputs.phase == 'rest' || inputs.phase == 'anlagen' || (inputs.phase == 'neu' && steps.neu.outputs.leer != '1')
         env:
           PHASE: ${{ inputs.phase }}
           VU_HISTORY_S3_ENDPOINT: ${{ secrets.VU_HISTORY_S3_ENDPOINT }}
@@ -2555,7 +2571,7 @@ jobs:
           VU_HISTORY_S3_SECRET_ACCESS_KEY: ${{ secrets.VU_HISTORY_S3_SECRET_ACCESS_KEY }}
         run: |
           set -euo pipefail
-          node scripts/research/berichte/ablage.mjs texte --ziel="$RUNNER_TEMP/berichte" --zusatz="$([ "$PHASE" = rest ] && echo rest || true)"
+          node scripts/research/berichte/ablage.mjs texte --ziel="$RUNNER_TEMP/berichte" --zusatz="$(case "$PHASE" in rest|neu) echo "$PHASE";; esac)"
       # phase=ablage: verschluesselte Auswertungen des Zweigs (scripts/research/berichte/eingang/*.sealed.json) privat ablegen.
       - name: Auswertungen ablegen
         if: inputs.phase == 'ablage'
