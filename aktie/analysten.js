@@ -4,40 +4,39 @@
    Daten: assets/vu-analysten.js (Konto-API, nur angemeldet). Werte Dritter (Benzinga): Einstufungen und Kursziele mit
    „Angabe Dritter“, Quelle und Datum (docs/legal/WORTWAHL.md Z. 21/44); deshalb nicht in aktie/app.js (Test AK-11).
    Die Spanne rechnet der Konto-Worker aus den Einzelmeldungen (je Bank die jüngste Meldung der letzten 12 Monate).
-   Bausteine K aus aktie/app.js: esc, money, pct, dateDe, mhead, icon, mtile, tonePill. Karte: Klassen aus aktie/bericht.css.
+   Bausteine K aus aktie/app.js: esc, money, pct, dateDe, mhead, icon, mtile, tonePill.
    ========================================================================= */
 (function (root) {
   "use strict";
   var A = function () { return root.VUAnalysten; };
 
-  /* Karte „Analysten-Rating“ (Owner 27.12.2026: „wie der Geschäftsbericht“): breite Neon-Karte direkt unter der Karte
-     „Geschäftsbericht“, Bausteine aus aktie/bericht.css (gb-te, gb-t1…t3, gb-ch, gb-za, gb-mb). Für jede Aktie des Universums:
-     angemeldet mit Meldungen das Potenzial zum mittleren Kursziel groß, Konsens als Chip, Kaufen/Halten/Verkaufen als drei Balken;
-     ohne Meldungen (auch Europa, Benzinga nur US-Börsen) „Keine Meldungen“; abgemeldet „Anmelden“, keine Werte. Öffnet das Fenster. */
-  function card(chip, main, bars, foot) {
-    return '<div class="k-px an-slot" id="ak-rat"><button type="button" class="gb-te k-tap" data-ak-sheet="analysten" aria-haspopup="dialog"><span class="gb-t1"><span class="k-eb">Analysten-Rating</span>' +
-      (chip ? '<span class="gb-ch">' + chip + "</span>" : "") + '</span><span class="gb-t2"><span class="gb-tl">' + main + "</span>" + bars + '</span><span class="gb-t3"><span>' + foot + '</span><b aria-hidden="true">›</b></span></button></div>';
+  /* Kachel „Analysten-Rating“ im Modul-Raster (Owner 24.12.2026), gebaut mit K.mtile wie Fundamental, Technical usw.
+     Für jede Aktie des Universums: angemeldet mit Meldungen Potenzial zum mittleren Kursziel und Kaufen/Halten/Verkaufen
+     als Balken; ohne Meldungen (auch Europa, Benzinga nur US-Börsen) „Keine Meldungen“; abgemeldet „Anmelden“, keine Werte. */
+  var TONE = { buy: "strong", hold: "mid", sell: "weak" };
+  function seg3(c) {
+    var n = c.buy + c.hold + c.sell || 1;
+    return '<div class="k-fl" style="height:8px;border-radius:9px;overflow:hidden;gap:2px;width:100%" role="img" aria-label="Kaufen ' + c.buy + ", Halten " + c.hold + ", Verkaufen " + c.sell + '">' +
+      [["buy", "var(--k-lime)"], ["hold", "var(--k-line)"], ["sell", "var(--k-hi)"]].map(function (x) { return c[x[0]] ? '<i style="display:block;height:100%;width:' + (c[x[0]] / n * 100).toFixed(1) + "%;background:" + x[1] + '"></i>' : ""; }).join("") + "</div>";
   }
-  /* Drei Balken Kaufen/Halten/Verkaufen: deckend, Kaufen schwarz, die anderen weiß (keine Transparenz auf Neon). */
-  function bars3(c) {
-    var max = Math.max(c.buy, c.hold, c.sell) || 1;
-    return '<span class="gb-mb an-mb" role="img" aria-label="Kaufen ' + c.buy + ", Halten " + c.hold + ", Verkaufen " + c.sell + '">' +
-      ["buy", "hold", "sell"].map(function (k) { return '<i class="' + k + '" style="height:' + Math.max(6, c[k] / max * 100).toFixed(0) + '%"></i>'; }).join("") + "</span>";
-  }
+  function muted(text) { return '<div style="text-align:center;width:100%"><svg width="64" height="40" viewBox="0 0 64 40" aria-hidden="true" fill="none" stroke="var(--k-line)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="3 5"><path d="M6 34V24M20 34V16M34 34V20"/><circle cx="50" cy="14" r="9"/></svg><div class="k-xs k-mut k-b7 k-mt4">' + text + "</div></div>"; }
   function tile(v, st, K) {
-    var d = st && st.data;
+    var pill, g, d = st && st.data;
     if (!st || st.status === "off") return "";
-    if (st.status === "loading") return card("", '<span class="gb-tg">Einstufungen und Kursziele der Banken</span>', "", "Lädt …");
-    if (st.status === "signed-out") return card("", '<span class="gb-tg">Einstufungen und Kursziele nach der Anmeldung</span>', "", "Anmelden");
-    if (st.status === "empty") return card("Keine Meldungen", '<span class="gb-tg">' + (st.eu ? "Einzelmeldungen der Banken gibt es bisher nur für Aktien an US-Börsen." : "In den letzten 12 Monaten keine Einzelmeldungen von Banken.") + "</span>", "", st.eu ? "Nur US-Börsen" : "Letzte 12 Monate");
-    if (st.status !== "ok") return card("Nicht verfügbar", '<span class="gb-tg">Die Einstufungen sind gerade nicht erreichbar.</span>', "", "Später noch einmal versuchen");
-    var c = d.counts || { buy: 0, hold: 0, sell: 0 }, w = root.VUAnalystenView.consensusWord(c), p = v.price && v.price.value, t = d.target;
-    var pot = t && p > 0 && (!d.currency || !v.price.currency || d.currency === v.price.currency) ? (t.mean / p - 1) * 100 : null;
-    var chip = w ? "Konsens " + A().word(w) : d.firms + (d.firms === 1 ? " Bank" : " Banken");
-    var main = pot != null
-      ? '<span class="gb-za">' + K.esc(K.pct(pot, 0).replace(/\s*%$/, "")) + '<small>%</small></span><span class="gb-tt">Potenzial zum mittleren Kursziel ' + K.esc(Math.round(t.mean).toLocaleString("de-DE") + (d.currency === "EUR" ? " €" : " $")) + "<br>" + d.firms + (d.firms === 1 ? " Bank" : " Banken") + " · Angabe Dritter</span>"
-      : '<span class="gb-za">' + d.firms + '</span><span class="gb-tt">' + (d.firms === 1 ? "Bank" : "Banken") + " mit Einstufung · Angabe Dritter</span>";
-    return card(K.esc(chip), main, c.buy + c.hold + c.sell ? bars3(c) : "", "Kaufen " + c.buy + " · Halten " + c.hold + " · Verkaufen " + c.sell);
+    if (st.status === "loading") { pill = K.tonePill("Lädt", "none"); g = muted("Einstufungen der Banken"); }
+    else if (st.status === "signed-out") { pill = K.tonePill("Anmelden", "none"); g = muted("Nur nach Anmeldung"); }
+    else if (st.status === "ok") {
+      var c = d.counts || { buy: 0, hold: 0, sell: 0 }, w = root.VUAnalystenView.consensusWord(c), p = v.price && v.price.value, t = d.target;
+      var pot = t && p > 0 && (!d.currency || !v.price.currency || d.currency === v.price.currency) ? (t.mean / p - 1) * 100 : null;
+      pill = w ? K.tonePill(A().word(w), TONE[w]) : K.tonePill(d.firms + (d.firms === 1 ? " Bank" : " Banken"), "none");
+      g = '<div style="width:100%">' + (pot != null
+        ? '<div class="k-num' + (pot >= 0 ? " k-lc" : "") + '" style="font-size:34px">' + K.esc(K.pct(pot, 0)) + '</div><div class="k-xs k-mut k-b7">Potenzial · Angabe Dritter</div>'
+        : '<div class="k-num" style="font-size:34px">' + d.firms + '</div><div class="k-xs k-mut k-b7">' + (d.firms === 1 ? "Bank" : "Banken") + " (Angabe Dritter)</div>") +
+        '<div class="k-mt8">' + seg3(c) + "</div></div>";
+    }
+    else if (st.status === "empty") { pill = K.tonePill("Keine Meldungen", "none"); g = muted(st.eu ? "Nur US-Börsen" : "Letzte 12 Monate"); }
+    else { pill = K.tonePill("Nicht verfügbar", "none"); g = muted("Gerade nicht erreichbar"); }
+    return K.mtile("analysten", "Analysten-Rating", pill, g).replace("<button ", '<button id="ak-rat" ');
   }
 
   function signedOut(v, K) {
