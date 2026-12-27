@@ -6,5 +6,5 @@ Du liest eine oder mehrere Gruppen kleinerer US-Firmen. NNN ist die Gruppennumme
 5. Mantelgesellschaften ohne Geschäft (SPAC), Fonds und Verbriefungen: {"id","name","kurz":"","aussagen":[],"netz":[],"aus":"Grund"}.
 6. Ergebnis als JSON-Array nach ~/.cache/vu-rest/auswertung/NNN.json; Hilfsdateien nur unter /tmp/claude-0/s/826460634426/scratchpad/r-NNN/. Nichts im Repo ändern.
 7. `node scripts/research/berichte/pruefen.mjs ~/.cache/vu-rest/auswertung/NNN.json --ziel=$HOME/.cache/vu-rest`, bis „unbelegt 0“.
-8. Zum Schluss die eigenen Aussagen einmal kritisch gegenlesen: Zahl, Einheit, Zeitraum, Richtung, ausgelassene Hauptursache, „neu“ ohne Prüfung im Vorjahr.
+8. Zum Schluss die eigenen Aussagen einmal kritisch gegenlesen: Zahl, Einheit, Zeitraum, Richtung, ausgelassene Hauptursache oder Sondereffekt (Steuern, Bewertung, Verkaufserlöse, zusätzliche Woche; häufigster Befund der Gegenprüfung), Titel nicht schärfer als der Text, „neu“ ohne Prüfung im Vorjahr.
 Zügig, aber alle Firmen. Schlussantwort höchstens 30 Wörter.
