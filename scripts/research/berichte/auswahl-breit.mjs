@@ -3,7 +3,9 @@
    Groesse = Kurs x verwaesserte Aktien, je CIK das groesste Papier; fehlt die Aktienzahl (Banken, Holdings), ersatzweise
    der groessere Wert aus Umsatz x 1,5 und mittlerem Tagesumsatz an der Boerse x 200.
    Auslaendische Emittenten (20-F/40-F) fallen heraus, weil sie keine zwei 10-K haben. Netz nur data.sec.gov.
-   Aufruf: node scripts/research/berichte/auswahl-breit.mjs --out=<datei> [--n=1000] [--nur=AAPL,JPM] */
+   Aufruf: node scripts/research/berichte/auswahl-breit.mjs --out=<datei> [--n=1000] [--nur=AAPL,JPM] [--ohne=aktie/berichte/index.json] [--abstand=200]
+   --alle=1: auch auslaendische Emittenten (20-F, 40-F) und Firmen mit nur einem Jahresbericht; ganz ohne Jahresbericht zaehlt der neueste 10-Q.
+   --ohne laesst Firmen weg, die schon gelesen sind (Vergleich ueber die CIK). */
 import fs from "node:fs";
 import path from "node:path";
 
@@ -20,12 +22,15 @@ for (const f of fs.readdirSync(dir)) {
   if (!c || c.status !== "RESOLVED") continue;
   const v = (k) => (typeof a?.[k] === "object" ? a[k]?.v : a?.[k]);
   const s = v("diluted_weighted_average_shares") || v("shares_outstanding"), wert = s && j.price?.value ? s * j.price.value : Math.max((v("revenue") || 0) * 1.5, (j.rawValues?.avgVolume60d || 0) * (j.price?.value || 0) * 200);
-  if (wert > 0 && !(je.get(c.cik)?.wert >= wert)) je.set(c.cik, { ticker: j.symbol, cik: c.cik, sektor: j.industry, wert: Math.round(wert) });
+  if ((wert > 0 || arg("alle")) && !(je.get(c.cik)?.wert >= wert)) je.set(c.cik, { ticker: j.symbol, cik: c.cik, sektor: j.industry, wert: Math.round(wert) });
 }
+const ALLE = !!arg("alle"), JAHR = ["10-K", "10-KT", "20-F", "40-F"], FORMEN = ALLE ? [...JAHR, "10-Q"] : ["10-K"];
 /* Neue Holding, Jahresberichte noch unter der alten CIK. */
 const VORGAENGER = { XOM: "0000034088" };
 const nur = arg("nur", "").split(",").filter(Boolean);
-const reihe = [...je.values()].filter((x) => !nur.length || nur.includes(x.ticker)).sort((a, b) => b.wert - a.wert), firmen = [], raus = [];
+const ohne = new Set(arg("ohne") ? JSON.parse(fs.readFileSync(arg("ohne"), "utf8")).ticker.map((t) => cik[t]?.cik || cik[t.replace("-", ".")]?.cik) : []), abstand = Number(arg("abstand", "200"));
+if (ohne.has(undefined)) { console.error("--ohne: Ticker ohne CIK"); process.exit(2); }
+const reihe = [...je.values()].filter((x) => (!nur.length || nur.includes(x.ticker)) && !ohne.has(x.cik)).sort((a, b) => b.wert - a.wert), firmen = [], raus = [];
 async function hole(datei) {
   for (let i = 0; ; i++) {
     const r = await fetch("https://data.sec.gov/submissions/" + datei, { headers: { "User-Agent": "research-client" }, signal: AbortSignal.timeout(30000) }).catch(() => null);
@@ -39,9 +44,9 @@ for (const w of reihe) {
   if (firmen.length >= N) break;
   const start = Date.now(), rows = [];
   const lies = (r, c) => r.form.forEach((form, i) => {
-    if (form !== "10-K") return;
+    if (!FORMEN.includes(form)) return;
     const accn = r.accessionNumber[i], doc = r.primaryDocument[i];
-    rows.push({ typ: "10-K", form, eingereicht: r.filingDate[i], periode: r.reportDate[i] || null, accn,
+    rows.push({ typ: form, form, eingereicht: r.filingDate[i], periode: r.reportDate[i] || null, accn,
       url: "https://www.sec.gov/Archives/edgar/data/" + Number(c) + "/" + (doc ? accn.replace(/-/g, "") + "/" + doc : accn + ".txt") });
   });
   let m = null;
@@ -51,17 +56,18 @@ for (const w of reihe) {
     if (!x) continue;
     lies(x.filings.recent, c);
     /* Banken melden so viel, dass der Vorjahresbericht auf einer aelteren Seite steht; nur bei Firmen mit mindestens einem 10-K. */
-    for (const f of rows.length === 1 ? (x.filings.files || []).slice(0, 40) : []) {
-      if (rows.length >= 2 || f.filingTo < "2024-06-01") break;
-      await wait(200);
+    for (const f of rows.filter((r) => /^10-K/.test(r.form)).length === 1 ? (x.filings.files || []).slice(0, 40) : []) {
+      if (rows.filter((r) => /^10-K/.test(r.form)).length >= 2 || f.filingTo < "2024-06-01") break;
+      await wait(abstand);
       const seite = await hole(f.name);
       if (seite) lies(seite, c);
     }
   }
   rows.sort((a, b) => (a.eingereicht < b.eingereicht ? 1 : -1));
-  if (rows.length >= 2 && rows[0].eingereicht >= "2025-09-01") firmen.push({ ...w, name: m.name, branche: m.sicDescription, gruppe: "breit", berichte: rows.slice(0, 2) });
+  const nimm = ALLE ? [rows.filter((r) => JAHR.includes(r.form)).slice(0, 2), rows.slice(0, 1)].find((l) => l[0]?.eingereicht >= "2025-09-01") : rows.length >= 2 && rows[0].eingereicht >= "2025-09-01" && rows.slice(0, 2);
+  if (nimm && !(ALLE && /blank check/i.test(m.sicDescription || ""))) firmen.push({ ...w, name: m.name, branche: m.sicDescription, gruppe: "breit", berichte: nimm });
   else raus.push(w.ticker);
-  await wait(Math.max(0, 200 - (Date.now() - start)));
+  await wait(Math.max(0, abstand - (Date.now() - start)));
 }
 fs.writeFileSync(out, JSON.stringify({ schema: "vu-berichte-breit-1", erzeugt: new Date().toISOString(), firmen, ohneZwei10K: raus }, null, 1));
 console.log(firmen.length + " Firmen, " + firmen.length * 2 + " Berichte, uebersprungen " + raus.length + "; kleinste " + firmen.at(-1)?.ticker + " " + firmen.at(-1)?.wert);

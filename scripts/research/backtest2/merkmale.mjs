@@ -247,7 +247,7 @@ export function loadInputs(a) {
     if (!cache.has(cik)) { const f = path.join(a.fundamentals, 'CIK' + cik + '.json'); cache.set(cik, fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : null); }
     return cache.get(cik);
   };
-  return { m, bench, counts, diagnostics, bundleOf, cache };
+  return { m, bench, counts, diagnostics, bundleOf, cache, cikOf: (s) => secCik.get(m.ids[s]) || delistedCik.get(m.ids[s]) || null };
 }
 export function parseArgs(argv) {
   const a = {}; for (let i = 2; i < argv.length; i++) { const k = argv[i]; if (k === '--smoke') { a.smoke = true; continue; } if (k === '--latest') { a.latest = true; continue; } a[k.slice(2).replace(/-([a-z])/g, (_, c) => c.toUpperCase())] = argv[++i]; }

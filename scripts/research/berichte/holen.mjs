@@ -2,7 +2,7 @@
 /* Laedt die Berichte der Abrufliste (auswahl.mjs) von www.sec.gov. Wiederaufnehmbar: Vorhandenes wird uebersprungen.
    Absender nur aus SEC_USER_AGENT (Fair Access der SEC: Name und Kontakt); ohne ihn bricht der Lauf ab.
    Hoechstens zwei Abrufe je Sekunde. Rohtexte bleiben ausserhalb des Repos (Vorgabe ~/.cache/vu-berichte).
-   Aufruf: SEC_USER_AGENT="Name Kontakt" node scripts/research/berichte/holen.mjs [--liste=<datei>] [--ziel=<ordner>] [--klartext]
+   Aufruf: SEC_USER_AGENT="Name Kontakt" node scripts/research/berichte/holen.mjs [--liste=<datei>] [--ziel=<ordner>] [--klartext] [--abstand=<ms>]
    --klartext speichert nur den Text (text/<accn>.txt) statt der grossen Rohdatei und ruft bis zu viermal je Sekunde ab. */
 import fs from "node:fs";
 import os from "node:os";
@@ -13,7 +13,7 @@ const arg = (n, d) => (process.argv.find((a) => a.startsWith("--" + n + "=")) ||
 const ziel = arg("ziel", path.join(os.homedir(), ".cache/vu-berichte")), liste = arg("liste", path.join(ziel, "auswahl.json"));
 const ua = process.env.SEC_USER_AGENT;
 if (!ua) { console.error("SEC_USER_AGENT fehlt"); process.exit(2); }
-const nurText = process.argv.includes("--klartext"), abstand = nurText ? 250 : 500;
+const nurText = process.argv.includes("--klartext"), abstand = Number(arg("abstand", nurText ? "250" : "500"));
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const { firmen } = JSON.parse(fs.readFileSync(liste, "utf8"));
 const roh = path.join(ziel, nurText ? "text" : "roh");

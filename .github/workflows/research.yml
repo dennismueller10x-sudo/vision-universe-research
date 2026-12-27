@@ -65,10 +65,10 @@ on:
         required: false
         default: portfolios
         type: choice
-        options: [portfolios, holdout-quant, ema-cluster-dev, ema-cluster-archive, ema-cluster-complete, backtest2-smoke, backtest2, backtest2-survivors, merkmale-smoke, merkmale, merkmale-wf-smoke, merkmale-wf, quant-varianten, quant-monitor, merkmale-trader-smoke, merkmale-trader, merkmale-familie-smoke, merkmale-familie, merkmale-ereignis-smoke, merkmale-ereignis, merkmale-traderwf-smoke, merkmale-traderwf, merkmale-rueckkauf-smoke, merkmale-rueckkauf, merkmale-laufen-smoke, merkmale-laufen, merkmale-laufenwf-smoke, merkmale-laufenwf, merkmale-nachlauf-smoke, merkmale-nachlauf, merkmale-ziel20-smoke, merkmale-ziel20, merkmale-grosssuche-smoke, merkmale-grosssuche, merkmale-konzentriert-smoke, merkmale-konzentriert, merkmale-monatslauf-smoke, merkmale-monatslauf, merkmale-quantstufen-smoke, merkmale-quantstufen, merkmale-mom2-smoke, merkmale-mom2-final, merkmale-ki-smoke, merkmale-ki, merkmale-bausteine, merkmale-universen, merkmale-treffer, merkmale-elliott, elliott-depot, elliott-lernrunde, elliott-ki, elliott-ki2, elliott-ki3]
+        options: [portfolios, holdout-quant, ema-cluster-dev, ema-cluster-archive, ema-cluster-complete, backtest2-smoke, backtest2, backtest2-survivors, merkmale-smoke, merkmale, merkmale-berichte, merkmale-domino, merkmale-tafel, merkmale-wf-smoke, merkmale-wf, quant-varianten, quant-monitor, merkmale-trader-smoke, merkmale-trader, merkmale-familie-smoke, merkmale-familie, merkmale-ereignis-smoke, merkmale-ereignis, merkmale-traderwf-smoke, merkmale-traderwf, merkmale-rueckkauf-smoke, merkmale-rueckkauf, merkmale-laufen-smoke, merkmale-laufen, merkmale-laufenwf-smoke, merkmale-laufenwf, merkmale-nachlauf-smoke, merkmale-nachlauf, merkmale-ziel20-smoke, merkmale-ziel20, merkmale-grosssuche-smoke, merkmale-grosssuche, merkmale-konzentriert-smoke, merkmale-konzentriert, merkmale-monatslauf-smoke, merkmale-monatslauf, merkmale-quantstufen-smoke, merkmale-quantstufen, merkmale-mom2-smoke, merkmale-mom2-final, merkmale-ki-smoke, merkmale-ki, merkmale-bausteine, merkmale-universen, merkmale-treffer, merkmale-elliott, elliott-depot, elliott-lernrunde, elliott-ki, elliott-ki2, elliott-ki3]
       ema_archive_metadata: {description: 'EMA-Archiv/Vervollstaendigung: Pruefsummen und verschluesselte Dateischluessel, keine Klartextschluessel', required: false, default: '', type: string}
       reviewer_public_key_b64: {description: 'portfolio: Nur holdout-quant: oeffentlicher RSA-Schluessel (PEM, base64 in einer Zeile) der Steuerung', required: false, default: '', type: string}
-      phase: {description: 'labor: dev, test, holdout, qi-smoke oder qi (Studie Qualitaet + Insider); berichte: leer = Pilot, breit, anlagen oder ablage', required: false, default: dev}
+      phase: {description: 'labor: dev, test, holdout, qi-smoke oder qi (Studie Qualitaet + Insider); berichte: leer = Pilot, breit, rest, welt, neu, anlagen, ablage, historie, kunden, suche, these oder these-folge', required: false, default: dev}
       max_weeks: {description: 'elliott-register: Hoechstens so viele fehlende Wochen nachholen (1-4)', default: '2'}
       job: {description: 'vorsorge-etf: probe | euprobe | nport | fundamentals', default: probe}
       limit: {description: 'etf-universum: Hoechstzahl neu abgefragter Ticker (0 = alle)', default: '0'}
@@ -156,7 +156,7 @@ jobs:
           export PUSH_FILES PUSH_FILES_UNKNOWN
           python3 - <<'PY'
           import fnmatch, json, os, re
-          SPEC = json.loads(r"""{"anpassung-diagnose": {"crons": [], "dispatch": true, "required": []}, "berichte": {"crons": [], "dispatch": true, "required": []}, "delisting-probe": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"]}, "required": []}, "edge2-paper": {"crons": ["47 8 * * 6"], "dispatch": true, "required": []}, "elliott-register": {"crons": ["23 9 * * 6", "47 7 * * 0", "17 6 * * 1", "41 5 * * 3"], "dispatch": true, "required": []}, "emerging-leaders": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"]}, "required": []}, "etf-universum": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"], "paths": ["products/vorsorge/producer/**", "vorsorge/engines/**", ".github/workflows/research.yml"]}, "required": []}, "europa-esef": {"crons": [], "dispatch": true, "required": []}, "hausstrategie-forschung": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"]}, "required": []}, "labor": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"]}, "required": ["phase"]}, "muster-gesamtrendite": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"]}, "required": []}, "mustervolumen": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"]}, "required": []}, "portfolio": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"]}, "required": []}, "faktor-gewichte": {"crons": [], "dispatch": true, "required": []}, "faktor-prognose": {"crons": [], "dispatch": true, "required": []}, "quality-marge-pit": {"crons": [], "dispatch": true, "required": []}, "v13-archiv": {"crons": [], "dispatch": false, "push": {"branches": ["claude/**"]}, "required": []}, "vorsorge-etf": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"], "paths": ["products/vorsorge/producer/**", "vorsorge/engines/**", ".github/workflows/research.yml"]}, "required": []}, "vorsorge-recht": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"], "paths": [".github/workflows/research.yml", "products/vorsorge/producer/fetch-legal-sources.sh"]}, "required": []}}""")
+          SPEC = json.loads(r"""{"anpassung-diagnose": {"crons": [], "dispatch": true, "required": []}, "berichte": {"crons": ["13 4 * * 6"], "dispatch": true, "required": []}, "delisting-probe": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"]}, "required": []}, "edge2-paper": {"crons": ["47 8 * * 6"], "dispatch": true, "required": []}, "elliott-register": {"crons": ["23 9 * * 6", "47 7 * * 0", "17 6 * * 1", "41 5 * * 3"], "dispatch": true, "required": []}, "emerging-leaders": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"]}, "required": []}, "etf-universum": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"], "paths": ["products/vorsorge/producer/**", "vorsorge/engines/**", ".github/workflows/research.yml"]}, "required": []}, "europa-esef": {"crons": [], "dispatch": true, "required": []}, "hausstrategie-forschung": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"]}, "required": []}, "labor": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"]}, "required": ["phase"]}, "muster-gesamtrendite": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"]}, "required": []}, "mustervolumen": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"]}, "required": []}, "portfolio": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"]}, "required": []}, "faktor-gewichte": {"crons": [], "dispatch": true, "required": []}, "faktor-prognose": {"crons": [], "dispatch": true, "required": []}, "quality-marge-pit": {"crons": [], "dispatch": true, "required": []}, "v13-archiv": {"crons": [], "dispatch": false, "push": {"branches": ["claude/**"]}, "required": []}, "vorsorge-etf": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"], "paths": ["products/vorsorge/producer/**", "vorsorge/engines/**", ".github/workflows/research.yml"]}, "required": []}, "vorsorge-recht": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"], "paths": [".github/workflows/research.yml", "products/vorsorge/producer/fetch-legal-sources.sh"]}, "required": []}}""")
           ev, ref = os.environ.get("EVENT", ""), os.environ.get("REF", "")
           def glob_re(p):
               # GitHub-Filtermuster: ** beliebig, * ohne '/', ? ein Zeichen, [..] Klasse; Praefix '!' = Ausschluss
@@ -274,7 +274,7 @@ jobs:
             printf '%s' "$REVIEWER_B64" | base64 -d > "$RUNNER_TEMP/holdout/reviewer.pem"
             openssl pkey -pubin -in "$RUNNER_TEMP/holdout/reviewer.pem" -noout || { echo "REVIEWER_KEY_NOT_A_PUBLIC_KEY"; exit 2; }
           fi
-          case "${IN_MODE:-}" in ema-cluster-dev|ema-cluster-archive|ema-cluster-complete|backtest2-smoke|backtest2|backtest2-survivors|merkmale-smoke|merkmale|merkmale-wf-smoke|merkmale-wf|merkmale-trader-smoke|merkmale-trader|merkmale-familie-smoke|merkmale-familie|merkmale-ereignis-smoke|merkmale-ereignis|merkmale-traderwf-smoke|merkmale-traderwf|merkmale-rueckkauf-smoke|merkmale-rueckkauf|merkmale-laufen-smoke|merkmale-laufen|merkmale-laufenwf-smoke|merkmale-laufenwf|merkmale-nachlauf-smoke|merkmale-nachlauf|merkmale-ziel20-smoke|merkmale-ziel20|merkmale-grosssuche-smoke|merkmale-grosssuche|merkmale-konzentriert-smoke|merkmale-konzentriert|merkmale-monatslauf-smoke|merkmale-monatslauf|merkmale-quantstufen-smoke|merkmale-quantstufen|merkmale-mom2-smoke|merkmale-mom2-final|merkmale-ki-smoke|merkmale-ki|merkmale-bausteine|merkmale-universen|merkmale-treffer|merkmale-elliott|elliott-depot|elliott-lernrunde|elliott-ki|elliott-ki2|elliott-ki3) m="$IN_MODE";; esac
+          case "${IN_MODE:-}" in ema-cluster-dev|ema-cluster-archive|ema-cluster-complete|backtest2-smoke|backtest2|backtest2-survivors|merkmale-smoke|merkmale|merkmale-berichte|merkmale-domino|merkmale-tafel|merkmale-wf-smoke|merkmale-wf|merkmale-trader-smoke|merkmale-trader|merkmale-familie-smoke|merkmale-familie|merkmale-ereignis-smoke|merkmale-ereignis|merkmale-traderwf-smoke|merkmale-traderwf|merkmale-rueckkauf-smoke|merkmale-rueckkauf|merkmale-laufen-smoke|merkmale-laufen|merkmale-laufenwf-smoke|merkmale-laufenwf|merkmale-nachlauf-smoke|merkmale-nachlauf|merkmale-ziel20-smoke|merkmale-ziel20|merkmale-grosssuche-smoke|merkmale-grosssuche|merkmale-konzentriert-smoke|merkmale-konzentriert|merkmale-monatslauf-smoke|merkmale-monatslauf|merkmale-quantstufen-smoke|merkmale-quantstufen|merkmale-mom2-smoke|merkmale-mom2-final|merkmale-ki-smoke|merkmale-ki|merkmale-bausteine|merkmale-universen|merkmale-treffer|merkmale-elliott|elliott-depot|elliott-lernrunde|elliott-ki|elliott-ki2|elliott-ki3) m="$IN_MODE";; esac
           echo "mode=${m:-portfolios}" >> "$GITHUB_OUTPUT"
           echo "Modus: ${m:-portfolios}"
 
@@ -343,8 +343,18 @@ jobs:
 
       - name: SEC-Fundamentaldaten wie erstmals eingereicht (oeffentlich, companyfacts.zip)
         if: ${{ !startsWith(steps.m.outputs.mode, 'ema-cluster-') && !startsWith(steps.m.outputs.mode, 'backtest2') && !startsWith(steps.m.outputs.mode, 'elliott-') }}
+        env:
+          MODE: ${{ steps.m.outputs.mode }}
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
         run: |
           set -euo pipefail
+          if [ "$MODE" = merkmale-tafel ]; then
+            [ -n "$SEC_USER_AGENT" ] || { echo "::error::Secret SEC_USER_AGENT fehlt"; exit 1; }
+            curl -sSfL --retry 4 --retry-delay 10 -A "$SEC_USER_AGENT" -o "$RUNNER_TEMP/companyfacts.zip" https://www.sec.gov/Archives/edgar/daily-index/xbrl/companyfacts.zip
+            python3 scripts/quant/portfolio/build_pit_fundamentals.py --out "$RUNNER_TEMP/pit-fundamentals" --archive "$RUNNER_TEMP/companyfacts.zip" --workers 4
+            python3 scripts/research/gross/quartale.py --companyfacts "$RUNNER_TEMP/companyfacts.zip" --fund-index "$RUNNER_TEMP/pit-fundamentals/index.json" --out "$RUNNER_TEMP/quartale.json"
+            rm -f "$RUNNER_TEMP/companyfacts.zip"; exit 0
+          fi
           python3 scripts/quant/portfolio/build_pit_fundamentals.py --out "$RUNNER_TEMP/pit-fundamentals" --bulk --workers 4
 
       - name: Musterportfolios rechnen
@@ -525,6 +535,21 @@ jobs:
             --out "$RUNNER_TEMP/backtest2/upload" --workers "$(nproc)" $smoke
           rm -rf "$RUNNER_TEMP/priv" "$RUNNER_TEMP/canonical-history"
 
+      - name: Textmesswerte aus der privaten Ablage
+        if: steps.m.outputs.mode == 'merkmale-berichte' || steps.m.outputs.mode == 'merkmale-domino' || steps.m.outputs.mode == 'merkmale-tafel'
+        env:
+          MODE: ${{ steps.m.outputs.mode }}
+          VU_HISTORY_S3_ENDPOINT: ${{ secrets.VU_HISTORY_S3_ENDPOINT }}
+          VU_HISTORY_S3_BUCKET: ${{ secrets.VU_HISTORY_S3_BUCKET }}
+          VU_HISTORY_S3_REGION: ${{ secrets.VU_HISTORY_S3_REGION }}
+          VU_HISTORY_S3_ACCESS_KEY_ID: ${{ secrets.VU_HISTORY_S3_ACCESS_KEY_ID }}
+          VU_HISTORY_S3_SECRET_ACCESS_KEY: ${{ secrets.VU_HISTORY_S3_SECRET_ACCESS_KEY }}
+        run: |
+          set -euo pipefail
+          node scripts/research/berichte/ablage.mjs historie-laden --art="$(case "$MODE" in merkmale-domino) echo kunden;; *) echo historie;; esac)" --ziel="$RUNNER_TEMP/historie"
+          # Grosskunden kommen in die Tafel, sobald ihr Abruf (phase=kunden) vollstaendig abgelegt ist.
+          if [ "$MODE" = merkmale-tafel ]; then node scripts/research/berichte/ablage.mjs historie-laden --art=kunden --ziel="$RUNNER_TEMP/kunden" || rm -rf "$RUNNER_TEMP/kunden"; fi
+
       # Backtest 2.0, Stufe 2 (Merkmals-Studie) und Stufe 3 (Faktor-Walk-forward) auf eigenen Daten (PIT-Fundamentaldaten aus dem Schritt oben). Nur Artefakt.
       - name: Merkmals-Studie rechnen (Ergebnis nur als Artefakt)
         if: startsWith(steps.m.outputs.mode, 'merkmale')
@@ -542,6 +567,33 @@ jobs:
           # nur Kurs und Volumen, ohne Volumen). Rauchtest: 400 Titel, wenige Bäume, kein Ergebnis.
           # Ideen-Engine Stufe 3 (Owner 03.12.2026, Forschung): feste Auswahlregel (Momentum + Bruttogewinn/Bilanz + Rückkäufe) und fünf
           # vorab festgelegte charttechnische Bausteine A–E einzeln, ab 2014, letzte 12 Monate gesperrt.
+          # Geschaeftsberichte (Owner 27.12.2026, Forschung): sagen Textaenderungen etwas ueber die spaetere Rendite? scripts/research/berichte/BACKTEST.md
+          if [ "$MODE" = merkmale-berichte ]; then
+            node --test scripts/research/berichte/textstudie.test.mjs
+            node --max-old-space-size=12288 scripts/research/berichte/textstudie.mjs --work-dir "$RUNNER_TEMP/canonical-history" \
+              --delisted-dir "$DELISTED_DIR" --delisted-raw-dir "$DELISTED_RAW_DIR" --fundamentals "$RUNNER_TEMP/pit-fundamentals" \
+              --texte "$RUNNER_TEMP/historie" --out "$RUNNER_TEMP/backtest2/upload/berichte" | grep '^TEXTSTUDIE '
+            rm -rf "$RUNNER_TEMP/priv" "$RUNNER_TEMP/canonical-history"
+            exit 0
+          fi
+          # Grosse Suche (Owner 27.12.2026, Forschung): Tafel aller Merkmale; Protokoll scripts/research/gross/PROTOKOLL.md. Enthaelt Kursableitungen, nur private Ablage.
+          if [ "$MODE" = merkmale-tafel ]; then
+            node --max-old-space-size=14336 scripts/research/gross/tafel.mjs --work-dir "$RUNNER_TEMP/canonical-history" \
+              --delisted-dir "$DELISTED_DIR" --delisted-raw-dir "$DELISTED_RAW_DIR" --fundamentals "$RUNNER_TEMP/pit-fundamentals" --texte "$RUNNER_TEMP/historie" \
+              --quartale "$RUNNER_TEMP/quartale.json" $([ -d "$RUNNER_TEMP/kunden" ] && echo "--kunden $RUNNER_TEMP/kunden") --out "$RUNNER_TEMP/tafel" | grep '^TAFEL ' | tee "$RUNNER_TEMP/tafel.txt"
+            mkdir -p "$RUNNER_TEMP/backtest2/upload"; cp "$RUNNER_TEMP/tafel.txt" "$RUNNER_TEMP/backtest2/upload/"
+            rm -rf "$RUNNER_TEMP/priv" "$RUNNER_TEMP/canonical-history"
+            exit 0
+          fi
+          # Dominoeffekt (Owner 27.12.2026, Forschung): laufen Zulieferer ihren Grosskunden nach? scripts/research/berichte/DOMINO.md
+          if [ "$MODE" = merkmale-domino ]; then
+            node --test scripts/research/berichte/domino.test.mjs
+            node --max-old-space-size=12288 scripts/research/berichte/domino.mjs --work-dir "$RUNNER_TEMP/canonical-history" \
+              --delisted-dir "$DELISTED_DIR" --delisted-raw-dir "$DELISTED_RAW_DIR" --fundamentals "$RUNNER_TEMP/pit-fundamentals" \
+              --texte "$RUNNER_TEMP/historie" --out "$RUNNER_TEMP/backtest2/upload/domino" | grep '^DOMINO '
+            rm -rf "$RUNNER_TEMP/priv" "$RUNNER_TEMP/canonical-history"
+            exit 0
+          fi
           if [ "$MODE" = merkmale-universen ]; then
             node --max-old-space-size=12288 scripts/research/ki-engine/stufe3.mjs --universen --work-dir "$RUNNER_TEMP/canonical-history" \
               --delisted-dir "$DELISTED_DIR" --delisted-raw-dir "$DELISTED_RAW_DIR" --fundamentals "$RUNNER_TEMP/pit-fundamentals" \
@@ -601,6 +653,18 @@ jobs:
             --work-dir "$RUNNER_TEMP/canonical-history" --delisted-dir "$DELISTED_DIR" --delisted-raw-dir "$DELISTED_RAW_DIR" \
             --fundamentals "$RUNNER_TEMP/pit-fundamentals" --out "$RUNNER_TEMP/backtest2/upload" $smoke
           rm -rf "$RUNNER_TEMP/priv" "$RUNNER_TEMP/canonical-history"
+
+      - name: Tafel privat ablegen
+        if: steps.m.outputs.mode == 'merkmale-tafel'
+        env:
+          VU_HISTORY_S3_ENDPOINT: ${{ secrets.VU_HISTORY_S3_ENDPOINT }}
+          VU_HISTORY_S3_BUCKET: ${{ secrets.VU_HISTORY_S3_BUCKET }}
+          VU_HISTORY_S3_REGION: ${{ secrets.VU_HISTORY_S3_REGION }}
+          VU_HISTORY_S3_ACCESS_KEY_ID: ${{ secrets.VU_HISTORY_S3_ACCESS_KEY_ID }}
+          VU_HISTORY_S3_SECRET_ACCESS_KEY: ${{ secrets.VU_HISTORY_S3_SECRET_ACCESS_KEY }}
+        run: |
+          set -euo pipefail
+          node scripts/research/berichte/ablage.mjs tafel --ziel="$RUNNER_TEMP/tafel"
 
       - uses: actions/upload-artifact@v4
         if: startsWith(steps.m.outputs.mode, 'backtest2') || startsWith(steps.m.outputs.mode, 'merkmale')
@@ -2391,15 +2455,245 @@ jobs:
   # --- berichte: neu (27.12.2026, Owner-Auftrag): Volltexte der Geschaeftsberichte (10-K, 10-Q) fuer die Leseforschung
   # (scripts/research/berichte). Der Absender fuer die SEC kommt nur aus dem Secret SEC_USER_AGENT; fehlt es, endet der
   # Lauf mit Hinweis. Schreibt nichts ins Repository, Ergebnis als CI-Artefakt.
+  # --- berichte, phase=suche: jede Kombination aus bis zu vier Bedingungen auf den Lernjahren, geprueft auf den Jahren danach; Schatten = vertauschte
+  # Renditen als Gegenprobe. Protokoll scripts/research/gross/PROTOKOLL.md. Tafel nur aus der privaten Ablage, Artefakt nur Durchschnittswerte.
+  berichte-suche:
+    needs: [auswahl]
+    if: needs.auswahl.outputs.berichte == 'true' && inputs.phase == 'suche'
+    permissions: {contents: read}
+    strategy:
+      fail-fast: false
+      max-parallel: 9
+      matrix:
+        runde: [0, 1, 2]
+        schatten: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    concurrency:
+      group: berichte-suche-${{ matrix.runde }}-${{ matrix.schatten }}-${{ github.ref_name }}
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Tests und Rechenkern
+        run: |
+          set -euo pipefail
+          node --test scripts/research/gross/suche.test.mjs
+          gcc -O3 -march=native -o "$RUNNER_TEMP/gitter" scripts/research/gross/gitter.c -lm -lpthread
+      - name: Tafel laden
+        env:
+          VU_HISTORY_S3_ENDPOINT: ${{ secrets.VU_HISTORY_S3_ENDPOINT }}
+          VU_HISTORY_S3_BUCKET: ${{ secrets.VU_HISTORY_S3_BUCKET }}
+          VU_HISTORY_S3_REGION: ${{ secrets.VU_HISTORY_S3_REGION }}
+          VU_HISTORY_S3_ACCESS_KEY_ID: ${{ secrets.VU_HISTORY_S3_ACCESS_KEY_ID }}
+          VU_HISTORY_S3_SECRET_ACCESS_KEY: ${{ secrets.VU_HISTORY_S3_SECRET_ACCESS_KEY }}
+        run: |
+          set -euo pipefail
+          node scripts/research/berichte/ablage.mjs tafel-laden --ziel="$RUNNER_TEMP/tafel"
+      - name: Suchen und pruefen
+        env:
+          RUNDE: ${{ matrix.runde }}
+          SCHATTEN: ${{ matrix.schatten }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/aus"
+          node --max-old-space-size=12288 scripts/research/gross/suche.mjs lauf --tafel="$RUNNER_TEMP/tafel" --runde="$RUNDE" --schatten="$SCHATTEN" --gitter="$RUNNER_TEMP/gitter" --out="$RUNNER_TEMP/aus/lauf-$RUNDE-$SCHATTEN.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: grosssuche-${{ matrix.runde }}-${{ matrix.schatten }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/aus
+          retention-days: 30
+
+  # Lernende Modelle ueber dieselbe Tafel, dazu die Gewinner-Studie (was stand vor dem Anstieg in den Berichten?).
+  berichte-lernen:
+    needs: [auswahl]
+    if: needs.auswahl.outputs.berichte == 'true' && inputs.phase == 'suche'
+    permissions: {contents: read}
+    strategy:
+      fail-fast: false
+      matrix:
+        satz: [alles, berichte, kurs]
+        schatten: [0, 1]
+    concurrency:
+      group: berichte-lernen-${{ matrix.satz }}-${{ matrix.schatten }}-${{ github.ref_name }}
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Tafel laden
+        env:
+          VU_HISTORY_S3_ENDPOINT: ${{ secrets.VU_HISTORY_S3_ENDPOINT }}
+          VU_HISTORY_S3_BUCKET: ${{ secrets.VU_HISTORY_S3_BUCKET }}
+          VU_HISTORY_S3_REGION: ${{ secrets.VU_HISTORY_S3_REGION }}
+          VU_HISTORY_S3_ACCESS_KEY_ID: ${{ secrets.VU_HISTORY_S3_ACCESS_KEY_ID }}
+          VU_HISTORY_S3_SECRET_ACCESS_KEY: ${{ secrets.VU_HISTORY_S3_SECRET_ACCESS_KEY }}
+        run: |
+          set -euo pipefail
+          node --test scripts/research/gross/ki.test.mjs
+          node scripts/research/berichte/ablage.mjs tafel-laden --ziel="$RUNNER_TEMP/tafel"
+      - name: Lernen und pruefen
+        env:
+          SATZ: ${{ matrix.satz }}
+          SCHATTEN: ${{ matrix.schatten }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/aus"
+          if [ "$SATZ-$SCHATTEN" = alles-0 ]; then node --max-old-space-size=12288 scripts/research/gross/gewinner.mjs --tafel="$RUNNER_TEMP/tafel" --out="$RUNNER_TEMP/aus/gewinner.json"; fi
+          pids=(); for z in 0 1 2 3; do node --max-old-space-size=3500 scripts/research/gross/ki.mjs lauf --tafel="$RUNNER_TEMP/tafel" --satz="$SATZ" --ziel="$z" --schatten="$SCHATTEN" --out="$RUNNER_TEMP/aus/ki-$SATZ-$z-$SCHATTEN.json" & pids+=($!); done
+          rc=0; for p in "${pids[@]}"; do wait "$p" || rc=1; done; exit "$rc"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: grosssuche-ki-${{ matrix.satz }}-${{ matrix.schatten }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/aus
+          retention-days: 30
+
+  # phase=these: "Aktien folgen den Geschaeftszahlen" (Protokoll scripts/research/gross/PROTOKOLL.md, Teil These).
+  berichte-these:
+    needs: [auswahl]
+    if: needs.auswahl.outputs.berichte == 'true' && startsWith(inputs.phase, 'these')
+    permissions: {contents: read}
+    concurrency:
+      group: berichte-these-${{ github.ref_name }}
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Tafel laden
+        env:
+          VU_HISTORY_S3_ENDPOINT: ${{ secrets.VU_HISTORY_S3_ENDPOINT }}
+          VU_HISTORY_S3_BUCKET: ${{ secrets.VU_HISTORY_S3_BUCKET }}
+          VU_HISTORY_S3_REGION: ${{ secrets.VU_HISTORY_S3_REGION }}
+          VU_HISTORY_S3_ACCESS_KEY_ID: ${{ secrets.VU_HISTORY_S3_ACCESS_KEY_ID }}
+          VU_HISTORY_S3_SECRET_ACCESS_KEY: ${{ secrets.VU_HISTORY_S3_SECRET_ACCESS_KEY }}
+        run: |
+          set -euo pipefail
+          node --test scripts/research/gross/these.test.mjs
+          node scripts/research/berichte/ablage.mjs tafel-laden --ziel="$RUNNER_TEMP/tafel"
+      - name: These pruefen
+        env:
+          FOLGE: ${{ inputs.phase == 'these-folge' && '1' || '' }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/aus"
+          node --max-old-space-size=13000 scripts/research/gross/these.mjs --tafel="$RUNNER_TEMP/tafel" --out="$RUNNER_TEMP/aus/these.json" ${FOLGE:+--folge=1}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: grosssuche-these-${{ github.run_id }}
+          path: ${{ runner.temp }}/aus
+          retention-days: 90
+
+  berichte-fazit:
+    needs: [auswahl, berichte-suche, berichte-lernen]
+    if: ${{ !cancelled() && needs.auswahl.outputs.berichte == 'true' && inputs.phase == 'suche' }}
+    permissions: {contents: read}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: grosssuche-*-${{ github.run_id }}
+          path: ${{ runner.temp }}/ein
+          merge-multiple: true
+      - name: Fazit
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/aus"
+          node scripts/research/gross/suche.mjs fazit --ein="$RUNNER_TEMP/ein" --out="$RUNNER_TEMP/aus/suche.json"
+          node scripts/research/gross/ki.mjs fazit --ein="$RUNNER_TEMP/ein" --out="$RUNNER_TEMP/aus/ki.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: grosssuche-fazit-${{ github.run_id }}
+          path: ${{ runner.temp }}/aus
+          retention-days: 90
+
+  # --- berichte, phase=historie: alle 10-K seit 2008 (heutige und verschwundene Firmen), nur Messwerte zum Vorjahr, Text wird verworfen.
+  # phase=kunden: dieselben Berichte, nur Saetze mit Grosskunden (Protokoll DOMINO.md). Protokoll scripts/research/berichte/BACKTEST.md. 4 x 3 Prozesse zu je einem Abruf alle 1,5 s = hoechstens 8 je Sekunde (Grenze der SEC: 10).
+  berichte-historie:
+    needs: [auswahl]
+    if: needs.auswahl.outputs.berichte == 'true' && (inputs.phase == 'historie' || inputs.phase == 'kunden')
+    permissions: {contents: read}
+    strategy:
+      fail-fast: false
+      matrix:
+        block: [0, 1, 2, 3]
+    concurrency:
+      group: berichte-historie-${{ matrix.block }}-${{ github.ref_name }}
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Tests
+        run: |
+          set -euo pipefail
+          node --test "scripts/research/berichte/*.test.mjs"
+          mkdir -p "$RUNNER_TEMP/historie"
+      - name: Berichte holen und messen
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          BLOCK: ${{ matrix.block }}
+          ART: ${{ inputs.phase }}
+        run: |
+          set -euo pipefail
+          [ -n "$SEC_USER_AGENT" ] || { echo "::error::Secret SEC_USER_AGENT fehlt"; exit 1; }
+          pids=(); for i in 0 1 2; do t=$((BLOCK * 3 + i)); node --max-old-space-size=4096 scripts/research/berichte/historie.mjs --art="$ART" --out="$RUNNER_TEMP/historie/teil-$t.json" --teil="$t/12" & pids+=($!); done
+          rc=0; for p in "${pids[@]}"; do wait "$p" || rc=1; done; exit "$rc"
+      - name: Privat ablegen
+        env:
+          ART: ${{ inputs.phase }}
+          VU_HISTORY_S3_ENDPOINT: ${{ secrets.VU_HISTORY_S3_ENDPOINT }}
+          VU_HISTORY_S3_BUCKET: ${{ secrets.VU_HISTORY_S3_BUCKET }}
+          VU_HISTORY_S3_REGION: ${{ secrets.VU_HISTORY_S3_REGION }}
+          VU_HISTORY_S3_ACCESS_KEY_ID: ${{ secrets.VU_HISTORY_S3_ACCESS_KEY_ID }}
+          VU_HISTORY_S3_SECRET_ACCESS_KEY: ${{ secrets.VU_HISTORY_S3_SECRET_ACCESS_KEY }}
+        run: |
+          set -euo pipefail
+          node scripts/research/berichte/ablage.mjs historie --art="$ART" --ziel="$RUNNER_TEMP/historie"
+      - name: Messwerte als CI-Artefakt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: berichte-${{ inputs.phase }}-${{ matrix.block }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/historie
+          retention-days: 30
+
   berichte:
     needs: [auswahl]
-    if: needs.auswahl.outputs.berichte == 'true'
+    if: needs.auswahl.outputs.berichte == 'true' && inputs.phase != 'historie' && inputs.phase != 'kunden' && inputs.phase != 'suche'
     permissions: {contents: read}
     concurrency:
       group: berichte-${{ github.ref_name }}
       cancel-in-progress: false
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
         with:
@@ -2420,12 +2714,12 @@ jobs:
           node --test "scripts/research/berichte/*.test.mjs"
           mkdir -p "$RUNNER_TEMP/berichte"
       - name: Auswahl des Pilots
-        if: inputs.phase != 'breit' && inputs.phase != 'ablage' && inputs.phase != 'anlagen'
+        if: inputs.phase != 'breit' && inputs.phase != 'rest' && inputs.phase != 'welt' && inputs.phase != 'neu' && inputs.phase != 'ablage' && inputs.phase != 'anlagen'
         run: |
           set -euo pipefail
           node scripts/research/berichte/auswahl.mjs --out="$RUNNER_TEMP/berichte/auswahl.json"
       - name: Berichte holen und vergleichen
-        if: inputs.phase != 'breit' && inputs.phase != 'ablage' && inputs.phase != 'anlagen'
+        if: inputs.phase != 'breit' && inputs.phase != 'rest' && inputs.phase != 'welt' && inputs.phase != 'neu' && inputs.phase != 'ablage' && inputs.phase != 'anlagen'
         env:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
         run: |
@@ -2445,6 +2739,48 @@ jobs:
           node scripts/research/berichte/holen.mjs --ziel="$Z" --klartext
           pids=(); for i in 0 1 2 3; do node --max-old-space-size=3072 scripts/research/berichte/breit.mjs --ziel="$Z" --teil="$i/4" & pids+=($!); done
           for p in "${pids[@]}"; do wait "$p"; done
+      # phase=rest: alle uebrigen US-Firmen mit zwei 10-K. Gedrosselt auf 1,5 Abrufe je Sekunde, damit der Lauf neben phase=historie (8/s) unter der Grenze bleibt.
+      - name: Uebrige Firmen holen und Lesestoff bauen
+        if: inputs.phase == 'rest'
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: |
+          set -euo pipefail
+          Z="$RUNNER_TEMP/berichte"
+          node scripts/research/berichte/auswahl-breit.mjs --out="$Z/auswahl.json" --n=9999 --ohne=aktie/berichte/index.json --abstand=670
+          node scripts/research/berichte/holen.mjs --ziel="$Z" --klartext --abstand=670
+          pids=(); for i in 0 1 2 3; do node --max-old-space-size=3072 scripts/research/berichte/breit.mjs --ziel="$Z" --teil="$i/4" & pids+=($!); done
+          for p in "${pids[@]}"; do wait "$p"; done
+      # phase=welt: alles, was noch keine Karte hat: auslaendische Emittenten (20-F, 40-F) und Firmen mit nur einem Bericht. Gedrosselt wie phase=rest.
+      - name: Auslaendische und junge Firmen holen und Lesestoff bauen
+        if: inputs.phase == 'welt'
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: |
+          set -euo pipefail
+          Z="$RUNNER_TEMP/berichte"
+          node scripts/research/berichte/auswahl-breit.mjs --out="$Z/auswahl.json" --n=9999 --alle=1 --ohne=aktie/berichte/index.json --abstand=670
+          node scripts/research/berichte/holen.mjs --ziel="$Z" --klartext --abstand=670
+          node scripts/research/berichte/anlagen.mjs --ziel="$Z" --form=40-F --abstand=670
+          pids=(); for i in 0 1 2 3; do node --max-old-space-size=3072 scripts/research/berichte/breit.mjs --ziel="$Z" --teil="$i/4" & pids+=($!); done
+          for p in "${pids[@]}"; do wait "$p"; done
+      # phase=neu (Wochentakt): nur Firmen, deren juengster Jahresbericht noch keine Karte hat; Verzeichnis der SEC statt Abfrage je Firma.
+      - name: Neue Jahresberichte finden, holen und Lesestoff bauen
+        id: neu
+        if: inputs.phase == 'neu'
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: |
+          set -euo pipefail
+          Z="$RUNNER_TEMP/berichte"
+          node scripts/research/berichte/neu.mjs --out="$Z/neu.txt" | tee "$Z/neu-stand.txt"
+          cat "$Z/neu-stand.txt" >> "$GITHUB_STEP_SUMMARY"
+          if [ ! -s "$Z/neu.txt" ]; then echo "leer=1" >> "$GITHUB_OUTPUT"; exit 0; fi
+          node scripts/research/berichte/auswahl-breit.mjs --out="$Z/auswahl.json" --n=9999 --alle=1 --nur="$(cat "$Z/neu.txt")"
+          node scripts/research/berichte/holen.mjs --ziel="$Z" --klartext
+          node scripts/research/berichte/anlagen.mjs --ziel="$Z" --form=40-F
+          pids=(); for i in 0 1 2 3; do node --max-old-space-size=3072 scripts/research/berichte/breit.mjs --ziel="$Z" --teil="$i/4" & pids+=($!); done
+          for p in "${pids[@]}"; do wait "$p"; done
       # phase=anlagen: Firmen, die Lagebericht und Bilanz in die Anlage 13 auslagern, mit Anlage nachholen.
       - name: Ausgelagerte Teile holen
         if: inputs.phase == 'anlagen'
@@ -2458,8 +2794,9 @@ jobs:
           node scripts/research/berichte/anlagen.mjs --ziel="$Z"
           node scripts/research/berichte/breit.mjs --ziel="$Z"
       - name: Privat ablegen
-        if: inputs.phase == 'breit' || inputs.phase == 'anlagen'
+        if: inputs.phase == 'breit' || inputs.phase == 'rest' || inputs.phase == 'welt' || inputs.phase == 'anlagen' || (inputs.phase == 'neu' && steps.neu.outputs.leer != '1')
         env:
+          PHASE: ${{ inputs.phase }}
           VU_HISTORY_S3_ENDPOINT: ${{ secrets.VU_HISTORY_S3_ENDPOINT }}
           VU_HISTORY_S3_BUCKET: ${{ secrets.VU_HISTORY_S3_BUCKET }}
           VU_HISTORY_S3_REGION: ${{ secrets.VU_HISTORY_S3_REGION }}
@@ -2467,7 +2804,7 @@ jobs:
           VU_HISTORY_S3_SECRET_ACCESS_KEY: ${{ secrets.VU_HISTORY_S3_SECRET_ACCESS_KEY }}
         run: |
           set -euo pipefail
-          node scripts/research/berichte/ablage.mjs texte --ziel="$RUNNER_TEMP/berichte"
+          node scripts/research/berichte/ablage.mjs texte --ziel="$RUNNER_TEMP/berichte" --zusatz="$(case "$PHASE" in rest|welt|neu) echo "$PHASE";; esac)"
       # phase=ablage: verschluesselte Auswertungen des Zweigs (scripts/research/berichte/eingang/*.sealed.json) privat ablegen.
       - name: Auswertungen ablegen
         if: inputs.phase == 'ablage'
