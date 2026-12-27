@@ -24,7 +24,7 @@ export function abschnitte(text) {
   const re = /(?:^|\n)[ *\d]{0,4}items?\s*(1a|1b|1c|1|2|3|4|5|6|7a|7|8|9a|9b|9c|9|10|11|12|13|14|15)(?:\s*[.:\-]|(?=\s))/gi, k = [];
   for (let m; (m = re.exec(text)); ) k.push({ item: m[1].toUpperCase(), pos: m.index });
   /* Alte Textdateien (1990er) ohne Zeilenumbruch vor der Ueberschrift: "... PART I ITEM 1. BUSINESS ...". */
-  if (k.length < 8) {
+  if (k.length < 8 && text.length > 1000 * text.split("\n").length) {
     const alt = /\b(?:ITEM|Item)\s+(1|2|3|4|5|6|7A|7a|7|8|9|10|11|12|13|14)\.\s*(?=[A-Z]{4}|Business |Properties |Legal Pro|Submission |Market for|Selected |Management's |Quantitative |Financial |Changes in|Directors |Executive |Security |Certain |Exhibits)/g;
     k.length = 0;
     for (let m; (m = alt.exec(text)); ) k.push({ item: m[1].toUpperCase(), pos: m.index });
