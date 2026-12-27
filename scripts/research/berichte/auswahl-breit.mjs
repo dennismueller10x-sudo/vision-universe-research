@@ -19,7 +19,8 @@ const je = new Map();
 for (const f of fs.readdirSync(dir)) {
   if (!f.endsWith(".json")) continue;
   const j = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")), c = cik[j.symbol], a = j.fundamentals?.latest?.annual;
-  if (!c || c.status !== "RESOLVED") continue;
+  /* Neue Dachgesellschaft noch nicht bestaetigt: die Jahresberichte liegen unter der bisherigen CIK, und genau die steht im Verzeichnis. */
+  if (!c || !(c.status === "RESOLVED" || (arg("alle") && c.status === "PENDING_SUCCESSION_EVIDENCE"))) continue;
   const v = (k) => (typeof a?.[k] === "object" ? a[k]?.v : a?.[k]);
   const s = v("diluted_weighted_average_shares") || v("shares_outstanding"), wert = s && j.price?.value ? s * j.price.value : Math.max((v("revenue") || 0) * 1.5, (j.rawValues?.avgVolume60d || 0) * (j.price?.value || 0) * 200);
   if ((wert > 0 || arg("alle")) && !(je.get(c.cik)?.wert >= wert)) je.set(c.cik, { ticker: j.symbol, cik: c.cik, sektor: j.industry, wert: Math.round(wert) });

@@ -2737,12 +2737,12 @@ jobs:
           node --test "scripts/research/berichte/*.test.mjs"
           mkdir -p "$RUNNER_TEMP/berichte"
       - name: Auswahl des Pilots
-        if: inputs.phase != 'breit' && inputs.phase != 'rest' && inputs.phase != 'welt' && inputs.phase != 'neu' && inputs.phase != 'ablage' && inputs.phase != 'anlagen'
+        if: inputs.phase != 'breit' && inputs.phase != 'rest' && inputs.phase != 'welt' && inputs.phase != 'neu' && inputs.phase != 'ablage' && inputs.phase != 'anlagen' && !startsWith(inputs.phase, 'welt-nach:')
         run: |
           set -euo pipefail
           node scripts/research/berichte/auswahl.mjs --out="$RUNNER_TEMP/berichte/auswahl.json"
       - name: Berichte holen und vergleichen
-        if: inputs.phase != 'breit' && inputs.phase != 'rest' && inputs.phase != 'welt' && inputs.phase != 'neu' && inputs.phase != 'ablage' && inputs.phase != 'anlagen'
+        if: inputs.phase != 'breit' && inputs.phase != 'rest' && inputs.phase != 'welt' && inputs.phase != 'neu' && inputs.phase != 'ablage' && inputs.phase != 'anlagen' && !startsWith(inputs.phase, 'welt-nach:')
         env:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
         run: |
