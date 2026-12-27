@@ -715,8 +715,8 @@ html[data-theme=dark] body.sc .sc-sentcard,html[data-theme=dark] body.sc .sc-res
 .sc-sentcard{margin-top:9px;padding:14px 18px}
 .sc-sentcard .vu-ltag,.sc-reshead .vu-ltag,.sc-fromscreen .vu-ltag{color:#8a8a8a;margin:0}
 .sc-sentcard.is-sticky{position:sticky;top:calc(var(--vu-navigation-height,56px) + 6px);z-index:20;padding:14px 16px}
-.sc-sentence{margin-top:8px;font-size:20.5px;font-weight:900;letter-spacing:-.035em;line-height:1.42}
-.sc-sentence.is-small{margin-top:0;font-size:18px}
+.sc-sentence{margin-top:8px;font-size:25px;font-weight:900;letter-spacing:-.035em;line-height:1.42}
+.sc-sentence.is-small{margin-top:0;font-size:21px}
 .sc-gap{display:inline;border:0;margin:0;font:inherit;letter-spacing:inherit;line-height:inherit;background:var(--vu-lime);color:#000;border-radius:10px;padding:1px 8px;-webkit-box-decoration-break:clone;box-decoration-break:clone;cursor:pointer}
 .sc-gap.is-add{background:transparent;color:var(--vu-lime);box-shadow:inset 0 0 0 1.5px var(--vu-lime);padding:1px 9px}
 .sc-gap.is-empty{background:transparent;color:#8a8a8a;box-shadow:inset 0 0 0 1.5px #8a8a8a}
@@ -1022,7 +1022,7 @@ body.sc{--sc-lime:#c8f531}
 .sc-peek-why .sc-kvrow b{font-size:14.5px}
 .sc-peek-want{font-size:12.5px;font-weight:700}
 .sc-visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.sc-peek-chart{margin-top:14px;color:var(--sc-text)}
+.sc-peek-chart{margin-top:11px;color:var(--sc-text)}
 .sc-peek-chart svg{width:100%;height:120px;display:block}
 .sc-peek-dates{display:flex;justify-content:space-between;font-size:11px;color:var(--sc-muted);margin-top:4px}
 .sc-peek-nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:9px}
@@ -1073,8 +1073,8 @@ body.sc .sc-q:after{display:none}
 .sc-hero2 .vu-ltag{color:#9b9b9b}
 body.sc .sc-hero2 .sc-icon-btn{width:36px;height:36px;margin:-4px -8px -4px 0;border-radius:50%;color:#9b9b9b}
 body.sc .sc-hero2 .sc-icon-btn:hover{background:#262626;color:#fff}
-.sc-hero2 .sc-sentence{margin-top:4px;font-size:20.5px;line-height:1.5}
-.sc-hero2 .sc-sentence.is-small{font-size:19px}
+.sc-hero2 .sc-sentence{margin-top:4px;font-size:25px;line-height:1.5}
+.sc-hero2 .sc-sentence.is-small{font-size:22px}
 .sc-hero2 .sc-satz-o{background:#26292e}
 .sc-hero2 .sc-sent-desc{text-align:left;margin:10px 0 0}
 .sc-hero2 .sc-universe{margin:11px 0 0;font-size:12px;font-weight:700;letter-spacing:0;text-transform:none;color:#9b9b9b;text-align:left}
@@ -1253,7 +1253,7 @@ body.sc .sc-table th,body.sc .sc-table td{border-bottom-color:var(--vu-hair)}
 body.sc .sc-table tbody tr:last-child td{border-bottom:0}
 body.sc .sc-table tbody tr:hover td{background:var(--vu-hair)}
 /* Lange Sätze (ab vier Regeln, z. B. Checklisten) kleiner, damit die Kachel nicht den Bildschirm füllt */
-.sc-hero2 .sc-sentence.is-long{font-size:16.5px;line-height:1.6}
+.sc-hero2 .sc-sentence.is-long{font-size:18px;line-height:1.6}
 /* Fenster-Fuß: Knöpfe teilen sich die Breite und brechen um statt abzuschneiden */
 body.sc .sc-sheet-foot .sc-btn{min-width:0;flex:0 1 auto}
 body.sc .sc-sheet-foot .sc-btn-primary{flex:1 1 0;white-space:normal;line-height:1.15;padding-inline:12px}
@@ -1285,9 +1285,9 @@ body.sc .sc-ak .sc-ak-tab.is-on,body.sc .sc-ak .sc-ak-mod.is-on{background:var(-
 body.sc .sc-ak .sc-ak-tab::after,body.sc .sc-ak .sc-ak-mod::after{content:"";position:absolute;inset:-4px 0}
 /* Satz-Kachel */
 body.sc .sc-ak .sc-ak-tile{background:var(--ak-tile);border-radius:22px;padding:11px 14px;display:block;width:100%;color:var(--ak-ink)}
-body.sc .sc-ak .sc-ak-senttile{padding:14px 18px;margin-top:0}
+body.sc .sc-ak .sc-ak-senttile{padding:18px;margin-top:0}
 body.sc .sc-ak .sc-ak-eb{margin:0;font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ak-mut)}
-body.sc .sc-ak .sc-ak-sent{margin:8px 0 0;font-size:20.5px;line-height:1.5;font-weight:800;letter-spacing:-.025em;color:var(--ak-ink)}
+body.sc .sc-ak .sc-ak-sent{margin:8px 0 0;font-size:25px;line-height:1.5;font-weight:800;letter-spacing:-.025em;color:var(--ak-ink)}
 body.sc .sc-ak .sc-ak-sent .sc-gap{position:relative;display:inline-block;border:0;margin:0;background:#c8f531;color:#101318;border-radius:9px;padding:1px 9px;white-space:nowrap;font:inherit;line-height:1.25;letter-spacing:inherit;cursor:pointer;vertical-align:baseline;box-shadow:none;min-height:0;min-width:0}
 body.sc .sc-ak .sc-ak-sent .sc-gap.is-empty{background:var(--ak-dk);color:var(--ak-mut)}
 body.sc .sc-ak .sc-ak-sent .sc-gap.is-add{background:none;color:var(--ak-mut);padding:1px 0}

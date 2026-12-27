@@ -692,7 +692,9 @@
     /* Forschung: dieselben Zahlen wie #/forschung („Marktweit geprüft“, signal-backtest-v1), immer mit Etikett. */
     /* Erst laden, wenn der Bereich in Sichtweite kommt (Rechenwerk der Studie und Studie, ~180 KB): der Start bleibt im Ladebudget. */
     function loadFor() { return ctx.loadBacktest().then(function () { return ctx.api.getBacktest("signal"); }).then(drawFor, function () {}); }
-    if (global.IntersectionObserver) { var io = new global.IntersectionObserver(function (en) { if (en.some(function (x) { return x.isIntersecting; })) { io.disconnect(); loadFor(); } }, { rootMargin: "120px 0px" }); io.observe(forHost); } else loadFor();
+    /* Wie der Verlauf oben: erst nach der ersten Bewegung der Person. Seit der Schriftabstufung (27.12.2026) ist die Seite kürzer;
+       ohne das läge der Bereich in einem hohen Fenster (390 × 1000) schon beim Start in Sichtweite und lüde ~210 KB mit. */
+    qpWhenSeen(forHost, loadFor);
     function drawFor(signal) {
       if (!signal || signal.state !== "AVAILABLE" || !global.QXEvidence) return;
       var rules = (signal.rules || []).filter(function (x) { return x.horizons && x.horizons.m6 && x.horizons.m6.baseRate && typeof x.horizons.m6.baseRate.deltaPositiveShare === "number"; })

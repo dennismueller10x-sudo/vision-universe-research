@@ -159,7 +159,7 @@ details[open]>summary .tc-rot{transform:rotate(90deg)}
 /* ---- Chart Studio */
 .tc-snav{margin:4px 0 2px}
 .tc-card{border:1px solid var(--vu-line);border-radius:22px;background:var(--tc-card);padding:11px 14px}
-.tc-chart-card.is-full{position:fixed;inset:0;z-index:1000;border-radius:0;overflow:auto;padding:16px max(16px,env(safe-area-inset-left))}
+.tc-chart-card.is-full{position:fixed;inset:0;z-index:1000;border-radius:0;overflow:auto;padding:12px max(16px,env(safe-area-inset-left))}
 .tc-quote{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;padding-right:52px;position:relative}
 .tc-quote b{font-size:19px}
 .tc-quote strong{font-size:19px;font-weight:800}
@@ -168,7 +168,7 @@ details[open]>summary .tc-rot{transform:rotate(90deg)}
 .tc-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:6px 0 4px;font-size:13px;color:var(--vu-text-secondary)}
 .tc-leg{display:inline-flex;align-items:center;gap:6px}
 .tc-leg i{display:inline-block;width:16px;height:3px;border-radius:2px}
-.tc-chart-host{position:relative;min-height:260px}
+.tc-chart-host{position:relative;min-height:213px}
 .tc-ranges{display:flex;gap:6px;justify-content:space-between;margin-top:10px}
 .tc-range{flex:1;min-height:40px;border:1px solid var(--vu-line);border-radius:999px;background:var(--vu-bg);color:var(--vu-text);font:600 14.5px Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;cursor:pointer}
 .tc-range.is-on{background:var(--vu-text);color:var(--vu-bg);border-color:var(--vu-text)}
