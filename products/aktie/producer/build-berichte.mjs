@@ -3,7 +3,7 @@
    der Aktienseite: aktie/berichte/<T>.json und index.json. Die Auswertung liegt privat (berichte/v1/auswertung/, Klartext nie
    ins Repo); öffentlich wird nur, was die Seite zeigt. Reihenfolge nach Gewicht, für die Pilotfirmen aus berichte-fassung.json.
    Balken: Vorher/Nachher-Paare (--balken), nur wenn beide Werte wörtlich in Text oder Zitat stehen; sonst bleibt es beim Text.
-   Aufruf: build-berichte.mjs --auswertung=<breit.json> --auswahl=<auswahl.json>[,<weitere>] --balken=<ordner> [--out=aktie/berichte] [--heute=YYYY-MM-DD] */
+   Aufruf: build-berichte.mjs --auswertung=<breit.json> --auswahl=<auswahl.json>[,<weitere>] --balken=<ordner> [--ergaenzen] [--out=aktie/berichte] [--heute=YYYY-MM-DD] */
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
@@ -44,7 +44,7 @@ export function firma(f, quelle, fassung, balken, melden = () => {}) {
       if (!q) throw new Error(`${f.id}#${i}: Bericht ${b.accn} unbekannt`);
       berichte[b.accn] = { form: q.form.startsWith("10-Q") ? "10-Q" : "10-K", eingereicht: q.eingereicht, periode: q.periode, url: q.url };
     }
-    const p = { bereich: a.bereich, titel: fest?.titel?.[i] || a.titel, text: fest?.text?.[i] || a.text, zitate: a.belege.map((b) => [b.accn, b.zitat.trim()]) }, b = platz < 3 ? balken[f.id + "#" + i] : null;
+    const p = { bereich: a.bereich, titel: fest?.titel?.[i] || a.titel, text: fest?.text?.[i] || a.text, zitate: a.belege.map((b) => [b.accn, b.zitat.trim()]) }, b = platz < 3 ? balken[f.id + "#" + i] || (a.balken && { was: a.balken.was, werte: a.balken.werte || [a.balken.alt, a.balken.neu] }) : null;
     if (b) { const grund = balkenFehler(b, a); if (grund) melden(f.id + "#" + i, grund); else p.balken = { was: b.was, werte: b.werte }; }
     return p;
   });
@@ -58,16 +58,19 @@ if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
   const out = arg("out", "aktie/berichte"), quelle = new Map(), balken = {};
   for (const p of arg("auswahl").split(",")) for (const f of lies(p).firmen) for (const b of f.berichte) quelle.set(b.accn, b);
   if (arg("balken")) for (const p of fs.readdirSync(arg("balken")).filter((x) => /^aus-.*\.json$/.test(x)).sort()) for (const [k, b] of Object.entries(lies(path.join(arg("balken"), p)))) balken[k] = { was: b.was, werte: b.werte || [b.alt, b.neu] };
-  const fassung = lies(path.join(import.meta.dirname, "berichte-fassung.json")), gruende = {}, ticker = [];
+  const fassung = lies(path.join(import.meta.dirname, "berichte-fassung.json")), gruende = {}, ticker = [], dazu = process.argv.includes("--ergaenzen");
   fs.mkdirSync(out, { recursive: true });
   let punkte = 0, mitBalken = 0;
   const melden = (k, g) => { (gruende[g.replace(/ .*belegt/, " nicht belegt")] ||= []).push(k); };
-  for (const f of lies(arg("auswertung"))) {
+  for (const f of arg("auswertung").split(",").flatMap(lies)) {
+    if (!f.aussagen.length) continue;
     const r = firma(f, quelle, fassung, balken, melden);
     if (!View.valid(r, f.id)) throw new Error(f.id + ": Datei nicht gueltig");
     fs.writeFileSync(path.join(out, f.id + ".json"), JSON.stringify(r) + "\n");
     ticker.push(f.id); punkte += r.punkte.length; mitBalken += r.punkte.filter((p) => p.balken).length;
   }
+  /* --ergaenzen: Firmen, die schon eine Karte haben und hier nicht vorkommen, bleiben stehen. */
+  if (dazu) for (const t of lies(path.join(out, "index.json")).ticker) if (!ticker.includes(t)) ticker.push(t);
   fs.writeFileSync(path.join(out, "index.json"), JSON.stringify({ schema: View.SCHEMA, generatedAt: arg("heute", new Date().toISOString().slice(0, 10)) + "T00:00:00Z", count: ticker.length, ticker: ticker.sort() }) + "\n");
   console.log(JSON.stringify({ firmen: ticker.length, punkte, mitBalken, verworfen: gruende }, null, 1));
 }

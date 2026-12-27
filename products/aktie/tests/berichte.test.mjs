@@ -36,6 +36,11 @@ test("Datei je Firma: Reihenfolge nach Gewicht, Balken nur in den ersten drei Pu
   assert.equal((h.match(/class="gb-ka /g) || []).length, 5, "Zusammenfassung und ein Punkt je Karte");
   assert.match(View.tile(r), /4 Punkte/); assert.match(View.tile(r), /24,1<small>Mrd\. \$/);
 });
+test("Balken direkt an der Aussage (übrige Firmen) gelten nach derselben Regel", () => {
+  const f = (b) => firma({ id: "TST", kurz: "k", aussagen: [A({ balken: b })] }, Q, {}, {}).punkte[0].balken;
+  assert.deepEqual(f({ was: "Umsatz", alt: ["2025", "12,5 Mrd. $"], neu: ["2026", "24,1 Mrd. $"] }), paar("12,5 Mrd. $", "24,1 Mrd. $"));
+  assert.equal(f({ was: "Umsatz", alt: ["2025", "9 Mrd. $"], neu: ["2026", "24,1 Mrd. $"] }), undefined);
+});
 test("Große Zahl: Balkenwert, sonst nur eine eindeutige Zahl mit Einheit", () => {
   const z = (titel, balken) => View.hero({ titel, balken });
   assert.equal(z("Datendiebstahl kostet 311 Mio. Dollar"), "311 Mio. $");
