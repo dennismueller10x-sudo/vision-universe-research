@@ -175,7 +175,7 @@
       if (!latest) { target.replaceChildren(X.notice("Keine Werte", "Für diese Kennzahl liegen keine gemeldeten Werte vor.")); return; }
       target.replaceChildren(
         X.card([el("span", { class: "v2-eyebrow", text: r.name || ticker }), el("h2", { class: "qx-h2", text: r.metric.label }),
-          el("div", { class: "dx-price qx-quote" }, [el("b", { class: "num", style: "font-size:36px", text: fmt(latest) + " " + unit }), el("small", { text: latest.label + " · " + (latest.start ? X.dateDe(latest.start) + " bis " : "Stichtag ") + X.dateDe(latest.end) })]),
+          el("div", { class: "dx-price qx-quote" }, [el("b", { class: "num", style: "font-size:26px", text: fmt(latest) + " " + unit }), el("small", { text: latest.label + " · " + (latest.start ? X.dateDe(latest.start) + " bis " : "Stichtag ") + X.dateDe(latest.end) })]),
           global.QuantCharts.barChart({ title: r.metric.label + " nach Berichtsperiode", description: "Gemeldete Werte je Periode.", width: Math.min(1100, main.clientWidth - (innerWidth < 760 ? 76 : 100)), maxLabels: innerWidth < 650 ? 4 : 10, height: 280,
             items: known.map(function (x) { return { label: period.value === "annual" ? String(x.fiscalYear) : x.fiscalPeriod + " " + String(x.fiscalYear).slice(-2), value: x.value / scale }; }),
             yFormat: function (v) { return v.toLocaleString("de-DE", { maximumFractionDigits: 1 }); } }),

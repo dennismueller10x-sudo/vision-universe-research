@@ -864,9 +864,9 @@
   var CK_SUB = { qualitaet: 'Wächst, verdient, wandelt in Cash um', wachstum: 'Umsatz und Gewinn steigen zweistellig', bewertung: 'Gewinn und Cashflow niedrig bewertet' };
   /* Checkliste als Kachel (Prototyp: Ring 74 px, Name, Satz): der Ring zeigt den Anteil der US-Firmen, die heute alle Punkte erfüllen. */
   function fpCkTile(list, U) {
-    var hits = U ? ckHits(U, list) : null, of = list.items.length;
+    var hits = U ? ckHits(U, list) : null, of = list.items.length, ringPx = typeof innerWidth === 'number' && innerWidth < 720 ? 58 : 74; /* Dichte mobil: Ring 58 statt 74 px */
     return el('button', { type: 'button', class: 'fp-tile fp-tap fp-ck', 'aria-haspopup': 'dialog', onclick: function () { ckListSheet(list, U, hits); } }, [
-      hits ? fpRing(hits.length / U.n * 100, 74, 9, hits.length.toLocaleString('de-DE'), hits.length + ' von ' + U.n + ' Firmen erfüllen alle ' + of + ' Punkte') : el('span', { class: 'fp-ring fp-ring-wait', style: 'width:74px;height:74px' }),
+      hits ? fpRing(hits.length / U.n * 100, ringPx, ringPx < 74 ? 7 : 9, hits.length.toLocaleString('de-DE'), hits.length + ' von ' + U.n + ' Firmen erfüllen alle ' + of + ' Punkte') : el('span', { class: 'fp-ring fp-ring-wait', style: 'width:' + ringPx + 'px;height:' + ringPx + 'px' }),
       el('b', { class: 'fp-b8 fp-ck-t', text: list.name }),
       el('span', { class: 'fp-xs fp-mut fp-ck-s', text: CK_SUB[list.id] || list.items[0].label }),
       el('span', { class: 'fp-xs fp-sec fp-b7 fp-ck-n', text: hits ? hits.length.toLocaleString('de-DE') + ' Firmen erfüllen alle ' + of + ' Punkte' : of + ' Punkte' })]);

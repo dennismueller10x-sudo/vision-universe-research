@@ -1,6 +1,6 @@
 /* Strictly scoped presentation overrides for the Discover stock page (body.dv2). */
 body.dv2 .v2-main.dx-detail{padding:0;max-width:1296px}
-body.dv2 .dv2-stock{max-width:1140px;margin:0 auto;padding:24px 32px 96px;--w:var(--discover-text);--w-soft:var(--discover-line);--discover-dim:var(--v2-muted);--discover-muted:var(--v2-muted)}
+body.dv2 .dv2-stock{max-width:1140px;margin:0 auto;padding:18px 32px 96px;--w:var(--discover-text);--w-soft:var(--discover-line);--discover-dim:var(--v2-muted);--discover-muted:var(--v2-muted)}
 html[data-theme="light"] body.dv2 .dv2-stock{--discover-up:#101318;--discover-down:#b52d30}
 body.dv2 .dv2-stock .dx-journey-von{opacity:1}
 body.dv2 .dv2-stock .dx-kicker{color:var(--discover-muted)}
@@ -9,35 +9,35 @@ body.dv2 .dv2-stock .dx-sig small{opacity:1;color:var(--discover-muted)}
 body.dv2 .dv2-stock a.dx-btn{color:var(--discover-bg)}
 body.dv2 .dv2-stock a.dx-btn--ghost{color:var(--discover-text)}
 body.dv2 .dv2-stock .dx-fade{opacity:1;transform:none}
-body.dv2 .dv2-stock .dx-back{display:inline-block;margin:0 0 20px;padding:10px 0;font-size:13px}
-body.dv2 .dv2-stock .dx-dhero{padding:26px 0 0;margin:0;background:none;border:0;overflow:visible;min-height:0}
+body.dv2 .dv2-stock .dx-back{display:inline-block;margin:0 0 15px;padding:10px 0;font-size:13px}
+body.dv2 .dv2-stock .dx-dhero{padding:20px 0 0;margin:0;background:none;border:0;overflow:visible;min-height:0}
 body.dv2 .dv2-stock .dx-dhero-bg{display:none}
 body.dv2 .dv2-stock .dx-dhero-inner{display:block;padding:0;min-height:0}
-body.dv2 .dv2-stock .dx-dhero h1{max-width:100%;font-size:clamp(30px,4vw,58px);line-height:1.08;letter-spacing:-.055em;margin:0 0 12px}
+body.dv2 .dv2-stock .dx-dhero h1{max-width:100%;font-size:clamp(23px,2.62vw,38px);line-height:1.08;letter-spacing:-.055em;margin:0 0 9px}
 body.dv2 .dv2-stock .dx-dhero-meta{margin:0;font-size:12px;line-height:1.6;color:var(--discover-muted)}
 body.dv2 .dv2-stock .dx-index-badges{margin:10px 0 0}
-body.dv2 .dv2-stock .dx-dhero-right{margin:18px 0 0;text-align:left}
+body.dv2 .dv2-stock .dx-dhero-right{margin:14px 0 0;text-align:left}
 body.dv2 .dv2-stock:has(.dx-chart-hero) .dx-dhero-right{display:none}
 /* Bedienprüfung 09.11.2026 (CLS 0,17): solange die Kursreihe lädt (.dx-chart leer), hält der Preis-Platzhalter mobil die Höhe des
    fertigen Kursblocks (.dx-chart-hero, 183 px bei 390 px), damit Bereichsleiste und Chart nicht springen; der leere Chart-Abschnitt (zeigt bis dahin nichts) bleibt so lange unsichtbar,
    sein Wechsel nach oben zählt dann nicht als Sprung. Fertig oder Leerzustand: frei. */
-@media(max-width:760px){body.dv2 .dv2-stock:has(.dx-chapter--chart > .dx-chart:empty) .dx-dhero-right{min-height:177px}body.dv2 .dv2-stock .dx-chapter--chart:has(> .dx-chart:empty){visibility:hidden}}
-body.dv2 .dv2-stock .dx-chapter{padding:44px 0;margin:0;border-bottom:1px solid var(--discover-line);border-top:0}
-body.dv2 .dv2-stock .dx-chapter h2{font-size:clamp(24px,3vw,36px);line-height:1.12;letter-spacing:-.045em;max-width:27ch;margin:0 0 24px}
-body.dv2 .dv2-stock .dx-chapter--chart{padding:10px 0 24px;border:0}
+@media(max-width:760px){body.dv2 .dv2-stock:has(.dx-chapter--chart > .dx-chart:empty) .dx-dhero-right{min-height:145px}body.dv2 .dv2-stock .dx-chapter--chart:has(> .dx-chart:empty){visibility:hidden}}
+body.dv2 .dv2-stock .dx-chapter{padding:33px 0;margin:0;border-bottom:1px solid var(--discover-line);border-top:0}
+body.dv2 .dv2-stock .dx-chapter h2{font-size:clamp(20px,2.17vw,26px);line-height:1.12;letter-spacing:-.045em;max-width:27ch;margin:0 0 18px}
+body.dv2 .dv2-stock .dx-chapter--chart{padding:10px 0 18px;border:0}
 body.dv2 .dv2-stock .dx-chapter--chart>h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 body.dv2 .dv2-stock .dx-chart{background:transparent;border:0;border-radius:0;padding:0}
 /* Shared intraday wrapper uses height:100% for card slots. Here it belongs
    in document flow with its price header and note, not in a fixed slot. */
 body.dv2 .dv2-stock .dx-chart .dx-intraday{height:auto;min-height:0}
 body.dv2 .dv2-stock .dx-chapter--chart>div>.dx-chart{height:auto;min-height:0;flex:none;display:flow-root}
-body.dv2 .dv2-stock .dx-chart-head{margin:18px 0}
+body.dv2 .dv2-stock .dx-chart-head{margin:14px 0}
 body.dv2 .dv2-stock .dx-tf{display:flex;gap:5px;justify-content:flex-start;flex-wrap:nowrap}
 body.dv2 .dv2-stock .dx-tf button{min-width:44px;min-height:44px;font-size:13px;padding:8px 14px;border:0;border-radius:999px;background:transparent;color:var(--discover-muted)}
 body.dv2 .dv2-stock .dx-tf button[aria-pressed="true"]{background:var(--discover-text);color:var(--discover-bg)}
 body.dv2 .dv2-stock .dx-tf button:disabled{opacity:.4}
-body.dv2 .dv2-stock .dx-chart-hero{padding:8px 0 12px}
-body.dv2 .dv2-stock .dx-chart-hero-preis>b{font-size:clamp(40px,5vw,66px);letter-spacing:-.065em;font-weight:650}
+body.dv2 .dv2-stock .dx-chart-hero{padding:8px 0 9px}
+body.dv2 .dv2-stock .dx-chart-hero-preis>b{font-size:clamp(28.5px,3.22vw,42.5px);letter-spacing:-.065em;font-weight:650}
 body.dv2 .dv2-stock .dx-chart-hero-preis>.up{color:var(--discover-up)}
 body.dv2 .dv2-stock .dx-chart-hero-preis>.down{color:var(--discover-down)}
 body.dv2 .dv2-stock .dx-chart-hero-meta{font-size:12px;line-height:1.6}
@@ -47,17 +47,17 @@ body.dv2 .dv2-stock [data-direction="up"]{color:var(--discover-up)}
 body.dv2 .dv2-stock [data-direction="down"]{color:var(--discover-down)}
 body.dv2 .dv2-stock [data-direction="neutral"]{color:var(--discover-muted)}
 body.dv2 .dv2-stock .dx-range-chart[data-direction] .dx-art-line{stroke:currentColor}
-body.dv2 .dv2-stock .dx-werkzeuge{margin:16px 0 0;border:0;color:var(--discover-muted)}
+body.dv2 .dv2-stock .dx-werkzeuge{margin:12px 0 0;border:0;color:var(--discover-muted)}
 body.dv2 .dv2-stock .dx-werkzeuge summary{padding:12px 0;min-height:44px;font-size:13px}
 body.dv2 .dv2-stock .dx-journey-tab{min-height:44px;padding:10px 18px}
 body.dv2 .dv2-stock .dx-journey-tabs{flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:thin;overscroll-behavior-x:contain}
 body.dv2 .dv2-stock .dx-journey-tabs>.dx-journey-tab{flex:0 0 auto;white-space:nowrap}
-body.dv2 .dv2-stock .dx-journey-kopf{margin:22px 0 18px;gap:14px 22px}
-body.dv2 .dv2-stock .dx-journey-satz--caveat{font-size:15px;line-height:1.6}
-body.dv2 .dv2-stock .dx-zahlen{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-body.dv2 .dv2-stock .dx-zahlen-zahl{font-size:clamp(26px,3vw,42px);letter-spacing:-.04em}
+body.dv2 .dv2-stock .dx-journey-kopf{margin:17px 0 14px;gap:11px 22px}
+body.dv2 .dv2-stock .dx-journey-satz--caveat{font-size:14.5px;line-height:1.6}
+body.dv2 .dv2-stock .dx-zahlen{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}
+body.dv2 .dv2-stock .dx-zahlen-zahl{font-size:clamp(21px,2.11vw,29.5px);letter-spacing:-.04em}
 body.dv2 .dv2-stock .dx-zahlen-satz{line-height:1.5}
-body.dv2 .dv2-stock .dx-bewertung-bild{margin:28px 0}
+body.dv2 .dv2-stock .dx-bewertung-bild{margin:21px 0}
 body.dv2 .dv2-stock .dx-bewertung-zeile{min-height:64px}
 body.dv2 .dv2-stock :is(button,a,summary):focus-visible{outline:3px solid var(--discover-text);outline-offset:4px}
 body.dv2 .dv2-stock :is(section,details)[id]{scroll-margin-top:110px}
@@ -73,20 +73,20 @@ body.dv2 .dv2-stock :is(button,a,summary){scroll-margin-top:110px;scroll-margin-
   body.dv2 .dv2-stock .dx-tf{gap:2px;justify-content:space-between}
   body.dv2 .dv2-stock .dx-tf button{min-width:39px;padding:7px 9px}
   body.dv2 .dv2-stock .dx-chart-hero-preis{gap:6px 12px}
-  body.dv2 .dv2-stock .dx-chapter{padding:36px 0}
-  body.dv2 .dv2-stock .dx-chapter--chart{padding:8px 0 14px}
-  body.dv2 .dv2-stock .dx-chapter h2{font-size:28px}
-  body.dv2 .dv2-stock .dx-chapter--journey{padding-top:20px;scroll-margin-top:80px}
+  body.dv2 .dv2-stock .dx-chapter{padding:27px 0}
+  body.dv2 .dv2-stock .dx-chapter--chart{padding:8px 0 11px}
+  body.dv2 .dv2-stock .dx-chapter h2{font-size:22px}
+  body.dv2 .dv2-stock .dx-chapter--journey{padding-top:15px;scroll-margin-top:80px}
   body.dv2 .dv2-stock .dx-chapter--journey>.dx-kicker{margin-bottom:10px}
-  body.dv2 .dv2-stock .dx-journey--stage{margin-top:12px}
-  body.dv2 .dv2-stock .dx-journey-kopf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:12px 0 8px}
+  body.dv2 .dv2-stock .dx-journey--stage{margin-top:9px}
+  body.dv2 .dv2-stock .dx-journey-kopf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px 12px;margin:9px 0 8px}
   body.dv2 .dv2-stock .dx-journey-pfeil{display:none}
-  body.dv2 .dv2-stock .dx-journey-von b,body.dv2 .dv2-stock .dx-journey-nach b{font-size:clamp(20px,5.5vw,27px);white-space:nowrap}
+  body.dv2 .dv2-stock .dx-journey-von b,body.dv2 .dv2-stock .dx-journey-nach b{font-size:clamp(17.5px,4.38vw,21.5px);white-space:nowrap}
   body.dv2 .dv2-stock .dx-journey-delta{grid-column:1/-1;display:flex;align-items:baseline;gap:10px;margin:0;text-align:left}
-  body.dv2 .dv2-stock .dx-journey-delta b{font-size:24px}
+  body.dv2 .dv2-stock .dx-journey-delta b{font-size:20px}
   body.dv2 .dv2-stock .dx-journey-bild{overflow:hidden}
   body.dv2 .dv2-stock .dx-zahlen{gap:10px}
-  body.dv2 .dv2-stock .dx-zahlen-karte{padding:18px 14px;border-radius:16px}
+  body.dv2 .dv2-stock .dx-zahlen-karte{padding:14px 14px;border-radius:16px}
   body.dv2 .dv2-stock .dx-zahlen-satz{font-size:12px}
   body.dv2 .dv2-stock .dx-damals{font-size:12px}
   body.dv2 .dv2-stock .dx-damals th,body.dv2 .dv2-stock .dx-damals td{padding:10px 5px}
@@ -96,33 +96,33 @@ body.dv2 .dv2-stock :is(button,a,summary){scroll-margin-top:110px;scroll-margin-
 /* Generation two: a quiet market stage, followed by tactile research worlds.
    Color belongs to the world; canonical price direction remains untouched. */
 body.dv2 .dv2-stock{--discover-bg:var(--v2-bg);--discover-bg-2:var(--v2-panel);--discover-text:var(--v2-ink);--discover-line:var(--v2-line)}
-body.dv2 .dv2-detail-eyebrow{font-size:11px;line-height:1.5;letter-spacing:.13em;text-transform:uppercase;font-weight:750;color:var(--discover-muted);margin:0 0 18px}
-body.dv2 .dv2-stock .dx-why{padding:22px 0 34px;border:0}
-body.dv2 .dv2-stock .dx-why h2{font-size:15px;letter-spacing:0;text-transform:none}
-body.dv2 .dv2-stock .dx-why-lead{font-size:18px;max-width:65ch}
-body.dv2 .dv2-stock .dv2-stock-business{padding:45px 0 55px}
+body.dv2 .dv2-detail-eyebrow{font-size:11px;line-height:1.5;letter-spacing:.13em;text-transform:uppercase;font-weight:750;color:var(--discover-muted);margin:0 0 14px}
+body.dv2 .dv2-stock .dx-why{padding:17px 0 26px;border:0}
+body.dv2 .dv2-stock .dx-why h2{font-size:14.5px;letter-spacing:0;text-transform:none}
+body.dv2 .dv2-stock .dx-why-lead{font-size:16.5px;max-width:65ch}
+body.dv2 .dv2-stock .dv2-stock-business{padding:34px 0 41px}
 body.dv2 .dv2-stock .dx-journey--stage .dx-journey-tab{border-radius:3px;font-size:13px;font-weight:750}
-body.dv2 .dv2-stock .dx-journey-nach b{font-size:clamp(30px,4vw,50px)}
-body.dv2 .dv2-stock .dx-journey-bild{margin-top:20px}
+body.dv2 .dv2-stock .dx-journey-nach b{font-size:clamp(23px,2.72vw,34px)}
+body.dv2 .dv2-stock .dx-journey-bild{margin-top:15px}
 body.dv2 .dv2-stock .dx-journey-wert{display:none}
 body.dv2 .dv2-stock .dx-journey-bar{cursor:pointer;pointer-events:all;transform-box:fill-box;transform-origin:center;transition:opacity .16s ease,filter .16s ease,stroke .16s ease}
 body.dv2 .dv2-stock .dx-journey-bild.has-bar-selection .dx-journey-bar{opacity:.4}
 body.dv2 .dv2-stock .dx-journey-bild.has-bar-selection .dx-journey-bar.is-selected,
 body.dv2 .dv2-stock .dx-journey-bar:focus-visible{opacity:1;filter:brightness(1.2);stroke:#f7f7f4;stroke-width:3px;vector-effect:non-scaling-stroke;outline:none}
-body.dv2 .dv2-stock .dx-chapter--zahlen{padding-top:42px}
-body.dv2 .dv2-stock .dx-zahlen-karte{border-radius:4px;border-width:0 0 1px;padding:26px 0}
-body.dv2 .dv2-stock .dv2-stock-neighbors .dx-rail{gap:18px;scroll-snap-type:x mandatory}
+body.dv2 .dv2-stock .dx-chapter--zahlen{padding-top:32px}
+body.dv2 .dv2-stock .dx-zahlen-karte{border-radius:4px;border-width:0 0 1px;padding:20px 0}
+body.dv2 .dv2-stock .dv2-stock-neighbors .dx-rail{gap:14px 18px;scroll-snap-type:x mandatory}
 body.dv2 .dv2-stock .dv2-stock-neighbors .dx-poster{border-radius:6px}
 /* The global navigation already supplies scroll-padding. A second offset
    hid the fundamental chart below the previous chapter after a jump. */
 body.dv2 .dv2-stock section[id]{scroll-margin-top:0}
 body.dv2 .dv2-stock .dv2-stock-neighbors .dx-rail-head{padding-left:0;padding-right:0}
-body.dv2 .dv2-stock .dv2-stock-neighbors .dx-rail-head h2{white-space:normal;overflow:visible;text-overflow:clip;text-transform:none;font-size:26px;line-height:1.2;max-width:100%;margin-bottom:12px}
-body.dv2 .dv2-stock .dv2-stock-neighbors .dx-rail-head p{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.5;margin-bottom:18px}
+body.dv2 .dv2-stock .dv2-stock-neighbors .dx-rail-head h2{white-space:normal;overflow:visible;text-overflow:clip;text-transform:none;font-size:21px;line-height:1.2;max-width:100%;margin-bottom:9px}
+body.dv2 .dv2-stock .dv2-stock-neighbors .dx-rail-head p{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.5;margin-bottom:14px}
 @media(max-width:860px){
-  body.dv2 .dv2-stock-context{padding:28px 0}
-  body.dv2 .dv2-stock .dx-journey-von b,body.dv2 .dv2-stock .dx-journey-nach b{font-size:clamp(20px,6.5vw,27px)}
-  body.dv2 .dv2-stock .dx-journey-delta b{font-size:30px}
+  body.dv2 .dv2-stock-context{padding:21px 0}
+  body.dv2 .dv2-stock .dx-journey-von b,body.dv2 .dv2-stock .dx-journey-nach b{font-size:clamp(17.5px,5.18vw,21.5px)}
+  body.dv2 .dv2-stock .dx-journey-delta b{font-size:23px}
 }
 
 /* Discover Premium: clear paper, restrained gold and a single cinema
@@ -144,25 +144,25 @@ html[data-theme="light"] body.dv2 .dv2-stock{
   --v2-ink:#111315;
   --v2-muted:#646a72;
 }
-body.dv2 .dv2-stock{max-width:1180px;padding-top:18px}
+body.dv2 .dv2-stock{max-width:1180px;padding-top:14px}
 body.dv2 .dv2-stock .dx-back{color:var(--discover-muted);text-decoration:none;font-weight:650;letter-spacing:-.01em}
 body.dv2 .dv2-stock .dx-back:hover{color:var(--discover-text)}
-body.dv2 .dv2-stock .dx-dhero{padding:28px 0 12px}
+body.dv2 .dv2-stock .dx-dhero{padding:21px 0 9px}
 body.dv2 .dv2-stock .dx-dhero-meta{font-size:12px;letter-spacing:.02em}
 body.dv2 .dv2-stock .dx-index-badge{background:transparent;border-color:var(--discover-line);padding:6px 10px}
 
 /* The price and chart read as one calm market surface. */
-body.dv2 .dv2-stock .dx-chapter--chart{padding:18px 0 34px}
-body.dv2 .dv2-stock .dx-chart-hero{align-items:flex-start;margin:0 0 14px;gap:14px 28px}
+body.dv2 .dv2-stock .dx-chapter--chart{padding:14px 0 26px}
+body.dv2 .dv2-stock .dx-chart-hero{align-items:flex-start;margin:0 0 11px;gap:11px 28px}
 body.dv2 .dv2-stock .dx-chart-hero-preis{gap:10px 18px}
-body.dv2 .dv2-stock .dx-chart-hero-preis>b{font-size:clamp(58px,7.8vw,96px);font-weight:690;line-height:.92;letter-spacing:-.075em}
-body.dv2 .dv2-stock .dx-chart-hero-preis>span.num{font-size:clamp(19px,2vw,25px);font-weight:720}
+body.dv2 .dv2-stock .dx-chart-hero-preis>b{font-size:clamp(38px,4.79vw,59px);font-weight:690;line-height:.92;letter-spacing:-.075em}
+body.dv2 .dv2-stock .dx-chart-hero-preis>span.num{font-size:clamp(17px,1.64vw,20.5px);font-weight:720}
 body.dv2 .dv2-stock .dx-chart-hero-wort{font-size:12px}
 body.dv2 .dv2-stock .dx-range-chart-wrap,
 body.dv2 .dv2-stock .dx-intraday{margin:0 -8px;overflow:visible}
 body.dv2 .dv2-stock .dx-range-line{stroke-width:2.65}
 body.dv2 .dv2-stock .dx-range-grid{opacity:.55}
-body.dv2 .dv2-stock .dx-tf{gap:2px;padding-top:12px;border-top:1px solid var(--discover-line)}
+body.dv2 .dv2-stock .dx-tf{gap:2px;padding-top:9px;border-top:1px solid var(--discover-line)}
 body.dv2 .dv2-stock .dx-tf button{font-weight:680;transition:transform .18s ease}
 body.dv2 .dv2-stock .dx-tf button:hover{background:var(--discover-bg-2);color:var(--discover-text)}
 body.dv2 .dv2-stock .dx-tf button:active{transform:scale(.96)}
@@ -173,12 +173,12 @@ html[data-theme="light"] body.dv2 .dv2-stock .dx-live-label--stale{color:#8a5a00
 
 /* Fundamentals: tabs and the gold bar accent. */
 body.dv2 .dv2-stock .dx-journey--stage .dx-journey-tab{border:0;background:transparent;color:#b9bbc0;border-radius:999px}
-body.dv2 .dv2-stock .dx-journey-kopf{padding-top:12px}
-body.dv2 .dv2-stock .dx-story-list--detail{border-top:1px solid #34363b;padding-top:24px}
+body.dv2 .dv2-stock .dx-journey-kopf{padding-top:9px}
+body.dv2 .dv2-stock .dx-story-list--detail{border-top:1px solid #34363b;padding-top:18px}
 body.dv2 .dv2-stock .dx-story-dot{background:#caa34d}
 
 /* Valuation comparison bars and risk list. */
-body.dv2 .dv2-stock .dx-bewertung-bild{padding:28px 0 4px;border-top:1px solid var(--discover-line)}
+body.dv2 .dv2-stock .dx-bewertung-bild{padding:21px 0 4px;border-top:1px solid var(--discover-line)}
 body.dv2 .dv2-stock .dx-bewertung-balken{height:8px;border-radius:99px;overflow:hidden;background:color-mix(in srgb,var(--discover-text) 8%,transparent)}
 body.dv2 .dv2-stock .dx-bewertung-zeile--eigen .dx-bewertung-balken i{background:#111315}
 html:not([data-theme="light"]) body.dv2 .dv2-stock .dx-bewertung-zeile--eigen .dx-bewertung-balken i{background:#f7f7f4}
@@ -187,12 +187,12 @@ body.dv2 .dv2-stock .dx-waage-spalte li{padding:10px 0;border-top:1px solid var(
 @media(max-width:860px){
   html[data-theme="light"] body.dv2 .dv2-stock{background:#fff}
   body.dv2 .dv2-stock{padding:0 20px 108px}
-  body.dv2 .dv2-stock .dx-dhero{padding-top:14px}
-  body.dv2 .dv2-stock .dx-chapter--chart{min-height:64svh;padding:12px 0 20px;display:flex;flex-direction:column;justify-content:flex-start}
+  body.dv2 .dv2-stock .dx-dhero{padding-top:11px}
+  body.dv2 .dv2-stock .dx-chapter--chart{min-height:64svh;padding:9px 0 15px;display:flex;flex-direction:column;justify-content:flex-start}
   body.dv2 .dv2-stock .dx-chart-hero{margin-bottom:8px}
   body.dv2 .dv2-stock .dx-tf{padding-top:8px}
   body.dv2 .dv2-stock .dx-tf button{min-width:42px;min-height:44px;padding:7px 8px}
-  body.dv2 .dv2-stock .dx-chapter--journey h2{font-size:42px;line-height:1.02}
+  body.dv2 .dv2-stock .dx-chapter--journey h2{font-size:29.5px;line-height:1.02}
   body.dv2 .dv2-stock .dx-journey-svg{width:100%;max-height:38svh}
   body.dv2 .dv2-stock .dx-waage{display:block;background:transparent;border:0}
 }
@@ -207,16 +207,16 @@ body.dv2 .v2-main{overflow-x:clip}
 @media(min-width:761px){body.dv2 .v2-journey{min-height:calc(100vh - 280px)}}
 @media(max-width:760px){
   body.dv2 .dv2-stock .dx-range-chart-wrap,body.dv2 .dv2-stock .dx-intraday{margin-inline:-12px}
-  body.dv2 .dv2-stock .dx-journey-kopf{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:20px}
-  body.dv2 .dv2-stock .dx-journey-von b,body.dv2 .dv2-stock .dx-journey-nach b{font-size:28px;letter-spacing:-.045em;white-space:nowrap}
+  body.dv2 .dv2-stock .dx-journey-kopf{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:15px 20px}
+  body.dv2 .dv2-stock .dx-journey-von b,body.dv2 .dv2-stock .dx-journey-nach b{font-size:22px;letter-spacing:-.045em;white-space:nowrap}
 }
 
 /* The valuation overview exposes every supplied building block at once.
    Derived P/FCF is only shown when the canonical FCF yield is positive. */
 body.dv2 .dv2-valuation-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--discover-line);border:1px solid var(--discover-line)}
-body.dv2 .dv2-valuation-card{display:flex;min-height:150px;flex-direction:column;padding:20px;background:rgba(255,255,255,.56);color:#111315}
+body.dv2 .dv2-valuation-card{display:flex;min-height:123px;flex-direction:column;padding:15px 20px;background:rgba(255,255,255,.56);color:#111315}
 body.dv2 .dv2-valuation-card span{font-size:12px;color:var(--discover-muted)}
-body.dv2 .dv2-valuation-card b{font-size:clamp(27px,3.4vw,43px);letter-spacing:-.045em;line-height:1;margin-top:auto}
+body.dv2 .dv2-valuation-card b{font-size:clamp(21.5px,2.37vw,30px);letter-spacing:-.045em;line-height:1;margin-top:auto}
 body.dv2 .dv2-stock .dx-intraday[data-v2-scale="previous-close"] .dx-art-base{stroke-width:1.35;opacity:.68}
 
 html:not([data-theme="light"]) body.dv2 .v2-intro,html:not([data-theme="light"]) body.dv2 .v2-world-performance,html:not([data-theme="light"]) body.dv2 .v2-world-compact,html:not([data-theme="light"]) body.dv2 .v2-world-split,html:not([data-theme="light"]) body.dv2 .v2-world-sector,html:not([data-theme="light"]) body.dv2 .v2-world-ranking{color:#f7f8fa}
@@ -257,7 +257,7 @@ body.dv2 .dv2-stock:has(.dx-chart-hero) .dx-dhero{display:none}
 body.dv2 .dv2-stock .dx-dhero{padding:0}
 body.dv2 .dv2-stock .dx-chapter--chart{padding:10px 0 4px;min-height:0;border:0}
 body.dv2 .dv2-stock .dx-chart-hero{margin:0 0 6px}
-body.dv2 .dv2-stock .dx-chart-hero-preis>b{font-size:clamp(40px,5vw,64px);letter-spacing:-.06em}
+body.dv2 .dv2-stock .dx-chart-hero-preis>b{font-size:clamp(28.5px,3.24vw,41.5px);letter-spacing:-.06em}
 body.dv2 .dv2-stock .dx-intraday-note{font-size:11.5px;line-height:1.45;color:var(--discover-muted)}
 body.dv2 .dv2-head-nav{margin:6px 0 10px;padding:10px 0 6px;border-top:1px solid var(--discover-line);border-bottom:1px solid var(--discover-line)}
 body.dv2 .dv2-head-nav .vu-snav{margin:0}
@@ -268,24 +268,24 @@ body.dv2 .dv2-stock .dx-chapter--chart>div>.dx-werkzeuge{order:2}
 body.dv2 .dv2-stock .dx-chapter--chart>div>.dx-inline-note{order:3}
 /* Kernaussagen: ein Satz, darunter die Zeitachse als Kennzahlen */
 body.dv2 .dv2-stock-context{display:block;padding:var(--vu3-gap) 0 0;border:0}
-body.dv2 .dv2-stock-context .dx-dhero-story{font-size:clamp(22px,2.6vw,32px);line-height:1.15;font-weight:780;letter-spacing:-.035em;margin:0 0 10px;max-width:30ch}
-body.dv2 .dv2-stock-context .dx-dhero-hook{font-size:15px;margin:0 0 4px;max-width:60ch}
-body.dv2 .dv2-stock-context .dx-zeitachse{margin-top:18px}
+body.dv2 .dv2-stock-context .dx-dhero-story{font-size:clamp(19px,1.95vw,24px);line-height:1.15;font-weight:780;letter-spacing:-.035em;margin:0 0 10px;max-width:30ch}
+body.dv2 .dv2-stock-context .dx-dhero-hook{font-size:14.5px;margin:0 0 4px;max-width:60ch}
+body.dv2 .dv2-stock-context .dx-zeitachse{margin-top:14px}
 body.dv2 .dv2-research-entry{padding:22px 0 0;border:0}
 body.dv2 .dv2-stock-nav{display:flex;gap:8px;overflow-x:auto;border:0;padding:2px 0;scrollbar-width:none}
 body.dv2 .dv2-stock-nav::-webkit-scrollbar{display:none}
 body.dv2 .dv2-stock-nav button,body.dv2 .dv2-stock-nav button:last-child{flex:none;display:inline-flex;flex-direction:row;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:1px solid var(--discover-line);border-radius:999px;background:transparent;color:var(--discover-text)}
 body.dv2 .dv2-stock-nav button:hover{background:var(--discover-bg-2);color:var(--discover-text)}
-body.dv2 .dv2-stock-nav b{font-size:14px;font-weight:720;letter-spacing:0}
+body.dv2 .dv2-stock-nav b{font-size:13.5px;font-weight:720;letter-spacing:0}
 /* Abschnitte: Weissraum und Haarlinie statt Kaesten */
 body.dv2 .dv2-stock .dx-chapter:not(.dx-chapter--chart),body.dv2 .dv2-stock .dx-chapter--zahlen,body.dv2 .dv2-stock .dv2-stock-business,body.dv2 .dv2-stock .dv2-stock-risks,body.dv2 .dv2-stock .dv2-stock-neighbors{padding:var(--vu3-gap) 0 0;margin:var(--vu3-gap) 0 0;border:0;border-top:1px solid var(--discover-line)}
-body.dv2 .dv2-stock .dx-chapter h2,body.dv2 .dv2-stock .dv2-stock-risks>h2,body.dv2 .dv2-stock .dx-chapter--journey h2,body.dv2 .dv2-stock .dv2-stock-next h2{font-size:clamp(22px,2.6vw,32px);line-height:1.15;font-weight:800;letter-spacing:-.03em;text-transform:none;max-width:30ch;margin:0 0 14px;color:var(--discover-text)}
+body.dv2 .dv2-stock .dx-chapter h2,body.dv2 .dv2-stock .dv2-stock-risks>h2,body.dv2 .dv2-stock .dx-chapter--journey h2,body.dv2 .dv2-stock .dv2-stock-next h2{font-size:clamp(19px,1.95vw,24px);line-height:1.15;font-weight:800;letter-spacing:-.03em;text-transform:none;max-width:30ch;margin:0 0 11px;color:var(--discover-text)}
 body.dv2 .dv2-stock .dx-kicker{margin:0 0 8px;font-size:11px}
-body.dv2 .dv2-stock .dx-chapter-lead,body.dv2 .dv2-stock .dv2-stock-business .dx-chapter-lead{font-size:15px;line-height:1.55;max-width:62ch}
+body.dv2 .dv2-stock .dx-chapter-lead,body.dv2 .dv2-stock .dv2-stock-business .dx-chapter-lead{font-size:14.5px;line-height:1.55;max-width:62ch}
 body.dv2 .dv2-stock .dx-why{margin-top:var(--vu3-gap)}
-body.dv2 .dv2-stock .dv2-why-quiet{padding:0;margin-top:20px}
-body.dv2 .dv2-stock .vu-more{margin:16px 0 0;padding:0;border:0;border-top:1px solid var(--discover-line)}
-body.dv2 .dv2-stock .vu-more>summary,body.dv2 .dv2-stock .dx-analyse>summary.dx-trenner{font-size:14px;font-weight:720;color:var(--discover-text)}
+body.dv2 .dv2-stock .dv2-why-quiet{padding:0;margin-top:15px}
+body.dv2 .dv2-stock .vu-more{margin:12px 0 0;padding:0;border:0;border-top:1px solid var(--discover-line)}
+body.dv2 .dv2-stock .vu-more>summary,body.dv2 .dv2-stock .dx-analyse>summary.dx-trenner{font-size:13.5px;font-weight:720;color:var(--discover-text)}
 body.dv2 .dv2-stock .vu-more>.dx-chapter,body.dv2 .dv2-stock .vu-more .dx-chapter{margin:0;padding-top:0;border:0}
 body.dv2 .dv2-stock .vu-more-body{color:var(--discover-text)}
 body.dv2 .dv2-stock .dx-analyse{margin:var(--vu3-gap) 0 0}
@@ -300,56 +300,56 @@ body.dv2 .dv2-stock .dx-journey-tabs{border-bottom:1px solid var(--discover-line
 body.dv2 .dv2-stock .dx-journey--stage .dx-journey-tab{color:var(--discover-muted)}
 body.dv2 .dv2-stock .dx-journey--stage .dx-journey-tab[aria-selected="true"]{background:var(--discover-text);color:var(--discover-bg)}
 body.dv2 .dv2-stock .dx-journey-von b{color:var(--discover-muted)}
-body.dv2 .dv2-stock .dx-journey-nach b{color:var(--discover-text);font-size:clamp(28px,3.4vw,44px)}
+body.dv2 .dv2-stock .dx-journey-nach b{color:var(--discover-text);font-size:clamp(22px,2.36vw,30.5px)}
 body.dv2 .dv2-stock .dx-journey--stage{min-height:0}
-body.dv2 .dv2-stock .dx-journey-bild{min-height:0;margin-top:12px}
+body.dv2 .dv2-stock .dx-journey-bild{min-height:0;margin-top:9px}
 body.dv2 .dv2-stock .dx-journey-svg{max-height:300px}
 body.dv2 .dv2-stock .dx-journey-bild.has-bar-selection .dx-journey-bar.is-selected,body.dv2 .dv2-stock .dx-journey-bar:focus-visible{stroke:var(--discover-text)}
-body.dv2 .dv2-stock .dx-journey-satz{font-size:17px;line-height:1.4;letter-spacing:-.01em}
+body.dv2 .dv2-stock .dx-journey-satz{font-size:15.5px;line-height:1.4;letter-spacing:-.01em}
 body.dv2 .dv2-stock .dx-story-list--detail{border-color:var(--discover-line);margin-top:8px}
 /* Kennzahlen als Raster ohne Kaesten */
 body.dv2 .dv2-stock .dx-zahlen{gap:0 20px}
-body.dv2 .dv2-stock .dx-zahlen-karte{padding:14px 0;border:0;border-bottom:1px solid var(--discover-line);border-radius:0;background:none}
-body.dv2 .dv2-stock .dx-zahlen-zahl{font-size:clamp(24px,3vw,36px)}
+body.dv2 .dv2-stock .dx-zahlen-karte{padding:11px 0;border:0;border-bottom:1px solid var(--discover-line);border-radius:0;background:none}
+body.dv2 .dv2-stock .dx-zahlen-zahl{font-size:clamp(20px,2.17vw,26px)}
 body.dv2 .dv2-stock .dx-zahlen-satz{font-size:12.5px;color:var(--discover-muted)}
 body.dv2 .dv2-stock .dx-zahlen-cta{margin-top:6px}
 html body.dv2 .dv2-stock .dx-chapter.ci-company-intelligence{margin:var(--vu3-gap) 0 0;padding:var(--vu3-gap) 0 0;border:0;border-top:1px solid var(--discover-line);border-radius:0;background:none;box-shadow:none}
-html body.dv2 .dv2-stock .dx-chapter.ci-company-intelligence h2{font-size:18px;margin:0 0 6px}
+html body.dv2 .dv2-stock .dx-chapter.ci-company-intelligence h2{font-size:16.5px;margin:0 0 6px}
 /* Bewertung und Weiter: Teil der Seite statt eigener Buehne */
 body.dv2 .dv2-stock .dv2-stock-valuation h2{margin-bottom:4px}
-body.dv2 .dv2-stock .dv2-valuation-question{font-size:17px;margin:0 0 6px}
-body.dv2 .dv2-stock .dx-bewertung-satz{font-size:16px;line-height:1.55}
+body.dv2 .dv2-stock .dv2-valuation-question{font-size:15.5px;margin:0 0 6px}
+body.dv2 .dv2-stock .dx-bewertung-satz{font-size:15px;line-height:1.55}
 body.dv2 .dv2-stock .dx-bewertung-balken i{background:var(--discover-muted)}
-body.dv2 .dv2-valuation-components{margin:22px 0 18px;padding:0;border:0}
-body.dv2 .dv2-valuation-components>h3{font-size:15px;letter-spacing:0;margin:0 0 4px}
+body.dv2 .dv2-valuation-components{margin:17px 0 14px;padding:0;border:0}
+body.dv2 .dv2-valuation-components>h3{font-size:14.5px;letter-spacing:0;margin:0 0 4px}
 body.dv2 .dv2-valuation-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:0 20px;background:none;border:0}
-body.dv2 .dv2-valuation-card{min-height:0;padding:12px 0;background:none;color:var(--discover-text);border-bottom:1px solid var(--discover-line)}
-body.dv2 .dv2-valuation-card b{font-size:clamp(22px,2.6vw,30px);margin-top:4px}
+body.dv2 .dv2-valuation-card{min-height:0;padding:9px 0;background:none;color:var(--discover-text);border-bottom:1px solid var(--discover-line)}
+body.dv2 .dv2-valuation-card b{font-size:clamp(19px,1.99vw,23px);margin-top:4px}
 body.dv2 .dv2-stock .dx-waage,body.dv2 .dv2-stock .dx-waage-spalte{background:none;border:0;box-shadow:none;padding:0}
-body.dv2 .dv2-stock .dx-waage{gap:28px}
+body.dv2 .dv2-stock .dx-waage{gap:21px 28px}
 body.dv2 .dv2-stock .dx-waage-spalte h3{margin:0 0 4px}
 body.dv2 .dv2-stock .dx-waage-spalte--pro h3{color:var(--discover-up)}
 body.dv2 .dv2-stock .dx-waage-spalte--contra h3{color:var(--discover-down)}
 body.dv2 .dv2-stock .dx-waage-spalte li{padding:10px 0}
 body.dv2 .dv2-stock .dx-chips{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:8px;margin-bottom:18px!important;scrollbar-width:none}
 body.dv2 .dv2-stock .dx-chips>*{flex:none}
-body.dv2 .dv2-stock .dv2-stock-neighbors .dx-rail-head h2{font-size:18px;margin-bottom:4px}
+body.dv2 .dv2-stock .dv2-stock-neighbors .dx-rail-head h2{font-size:16.5px;margin-bottom:4px}
 body.dv2 .dv2-stock .dv2-stock-neighbors .dx-rail-head p{font-size:13px;margin-bottom:10px}
 body.dv2 .dv2-stock .dv2-foot{margin:var(--vu3-gap) 0 0;padding:0;border:0}
 body.dv2 .dv2-dm{margin-top:0}
 body.dv2 .dv2-dm dd>p,body.dv2 .dv2-dm dd>div{margin:0;padding:0;font-size:12.5px;line-height:1.5;color:var(--discover-muted)}
 @media(max-width:860px){
-  body.dv2 .dv2-stock{--vu3-gap:28px;padding:0 var(--vu-gutter,16px) 24px}
-  body.dv2 .dv2-stock .dx-chart-hero-preis>b{font-size:42px}
-  body.dv2 .dv2-stock .dx-chapter--chart{min-height:0;padding-top:12px}
+  body.dv2 .dv2-stock{--vu3-gap:28px;padding:0 var(--vu-gutter,16px) 18px}
+  body.dv2 .dv2-stock .dx-chart-hero-preis>b{font-size:29.5px}
+  body.dv2 .dv2-stock .dx-chapter--chart{min-height:0;padding-top:9px}
   body.dv2 .dv2-stock .dx-range-chart,body.dv2 .dv2-stock .dx-intraday-chart{height:clamp(210px,30svh,340px)}
   body.dv2 .dv2-stock .dx-journey-svg{max-height:240px}
   body.dv2 .dv2-valuation-grid{grid-template-columns:1fr 1fr}
-  body.dv2 .dv2-stock .dx-waage-spalte+.dx-waage-spalte{margin-top:24px}
+  body.dv2 .dv2-stock .dx-waage-spalte+.dx-waage-spalte{margin-top:18px}
 }
 @media(max-width:600px){
   body.dv2 .dv2-head-actions .v2-watch-button{display:grid;place-items:center;width:44px;height:44px;min-height:44px;padding:0;font-size:0;border-radius:50%}
-  body.dv2 .dv2-head-actions .v2-watch-button:before{content:"\2661";font-size:20px;line-height:1}
+  body.dv2 .dv2-head-actions .v2-watch-button:before{content:"\2661";font-size:17.5px;line-height:1}
   body.dv2 .dv2-head-actions .v2-watch-button[aria-pressed=true]:before{content:"\2665"}
   body.dv2 .dv2-head .vu-shead-id{align-items:flex-start}
   /* Herz mittig zum Block aus Logo und Name (Steuerung 13.12.2026). */
@@ -358,7 +358,7 @@ body.dv2 .dv2-dm dd>p,body.dv2 .dv2-dm dd>div{margin:0;padding:0;font-size:12.5p
   body.dv2 .dv2-dm dt{margin-top:8px}
 }
 /* Dieselbe Aktie in ... (ui/stock-head.js#worlds): nur belegte Welten. */
-body.dv2 .dv2-worlds{margin:0 0 24px}body.dv2 .dv2-worlds ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}body.dv2 .dv2-worlds a{display:flex;flex-direction:column;gap:2px;min-height:44px;padding:12px 14px;border:1px solid var(--discover-line);border-radius:12px;color:var(--discover-text);text-decoration:none}body.dv2 .dv2-worlds a span{font-size:13px;color:var(--discover-muted)}
+body.dv2 .dv2-worlds{margin:0 0 18px}body.dv2 .dv2-worlds ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}body.dv2 .dv2-worlds a{display:flex;flex-direction:column;gap:2px;min-height:44px;padding:12px 14px;border:1px solid var(--discover-line);border-radius:12px;color:var(--discover-text);text-decoration:none}body.dv2 .dv2-worlds a span{font-size:13px;color:var(--discover-muted)}
 
 /* Ruhiger Start (Owner 14.11.): Aktien-Seite ohne Nachrutschen. Der Kopf ersetzt den alten Hero von Anfang an; bis die Kursreihe da ist
    (dann zieht der Navigator in das Chart-Kapitel), hält das Kapitel die Höhe des fertigen Charts abzüglich des Navigators (76 px). */
@@ -369,8 +369,8 @@ body.dv2 .dv2-stock > .dv2-head-nav + .dx-chapter--chart{min-height:381px}
 /* Europa 1T „Letzter Handelstag“ (Owner 20.12.2026): eine Tageskerze statt Tagesverlauf, darunter die Tageswerte. */
 .dx-lasttag-svg{display:block;width:100%;height:auto}
 .dx-lasttag-marke{font-weight:700;opacity:.8}
-.dx-lasttag-fakten{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;max-width:780px;margin:12px 0 0;padding:0}
+.dx-lasttag-fakten{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;max-width:780px;margin:9px 0 0;padding:0}
 .dx-lasttag-fakt{display:flex;flex-direction:column;gap:3px;min-width:0;margin:0;padding:8px 12px;border-radius:14px;background:var(--vu-card,#f4f4f4);color:var(--vu-ink,#000)}
 :root[data-theme=dark] .dx-lasttag-fakt{background:color-mix(in srgb,#fff 12%,#000)}
 .dx-lasttag-fakt dt{font-size:11px;font-weight:700;opacity:.7}
-.dx-lasttag-fakt dd{margin:0;font-size:14px;font-weight:800}
+.dx-lasttag-fakt dd{margin:0;font-size:13.5px;font-weight:800}

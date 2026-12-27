@@ -468,7 +468,7 @@
     var body = '<span class="qp-wc-h">' + U().logo(c.ticker) + '<span><b class="qp-b8">' + qpEsc(name) + '</b><span class="qp-xs qp-mut">' + qpEsc(meldungText(e)) + "</span></span></span>";
     if (d) {
       var a = d.from, b = d.to, up = b > a;
-      body += '<span class="qp-wc-v"><span class="qp-num qp-mut" style="font-size:26px">' + a + '</span><span class="qp-wc-bar" aria-hidden="true"><span class="qp-bar"><i style="width:' + Math.max(a, b) + '%;background:#55595f"></i></span><span class="qp-bar qp-bar--o' + (up ? " is-up" : "") + '"><i style="width:' + Math.min(a, b) + '%"></i></span></span><span class="qp-num' + (up ? " qp-lc" : "") + '" style="font-size:34px">' + b + "</span></span>";
+      body += '<span class="qp-wc-v"><span class="qp-num qp-mut" style="font-size:21px">' + a + '</span><span class="qp-wc-bar" aria-hidden="true"><span class="qp-bar"><i style="width:' + Math.max(a, b) + '%;background:#55595f"></i></span><span class="qp-bar qp-bar--o' + (up ? " is-up" : "") + '"><i style="width:' + Math.min(a, b) + '%"></i></span></span><span class="qp-num' + (up ? " qp-lc" : "") + '" style="font-size:25px">' + b + "</span></span>";
     } else body += '<span class="qp-wc-v qp-wc-v--t">' + meldungVerdict(e) + "</span>";
     return '<a class="qp-tile qp-tap qp-wc" href="' + qpEsc(X.routes.aktie(c.ticker)) + '"' + qpStock(ctx, c.ticker) + ' aria-label="' + qpEsc(name + ": " + meldungText(e) + (d ? ", von " + d.from + " auf " + d.to : "")) + '">' + body + "</a>";
   }
@@ -477,7 +477,7 @@
   function qpStil(ctx, p, ix, tr) {
     var count = ix && typeof ix.count === "number" ? ix.count : null, inN = tr ? (tr.entered || []).length : null, outN = tr ? (tr.exited || []).length : null;
     var logos = ctx.commonFirst((ix && ix.tickers) || []).slice(0, 3);
-    return '<a class="qp-tile qp-tap qp-stil" href="' + qpEsc(X.routes.strategy(p.profileId)) + '" data-profile="' + qpEsc(p.profileId) + '"><span class="qp-num qp-lc" style="font-size:46px">' + (count == null ? "–" : count.toLocaleString("de-DE")) + '</span>' +
+    return '<a class="qp-tile qp-tap qp-stil" href="' + qpEsc(X.routes.strategy(p.profileId)) + '" data-profile="' + qpEsc(p.profileId) + '"><span class="qp-num qp-lc" style="font-size:31.5px">' + (count == null ? "–" : count.toLocaleString("de-DE")) + '</span>' +
       '<b class="qp-b8 qp-stil-t">' + qpEsc(VM.styleName(p.profileId, p.label)) + '</b><span class="qp-xs qp-mut qp-stil-s" title="' + qpEsc(p.plain || "") + '">' + qpEsc(p.plain || String(p.label || "").split(" · ")[0]) + "</span>" +
       '<span class="qp-stil-f">' + logos.map(function (t) { return '<span class="qp-lg-s"' + qpStock(ctx, t) + ">" + U().logo(t) + "</span>"; }).join("") + '<span class="qp-f1"></span>' +
       (inN != null ? '<span class="qp-pill qp-pill--dk" title="seit gestern neu · nicht mehr erfüllt">+' + inN + " · −" + outN + "</span>" : "") + "</span></a>";
@@ -586,7 +586,7 @@
       var first = pts.length >= 2 ? pts[0] : null, ago = first ? qpDays(first.asOf, regime.asOf) : null;
       var since = first && ago > 0 ? " · vor " + ago + " Tagen " + (Math.round(first.share * 100) === Math.round(above * 100) ? "ebenfalls " : "noch ") + qpPct(first.share) : "";
       var sheetBody = '<b class="qp-sh-lage">' + qpEsc(lage) + '</b><p class="qp-sm qp-mut" style="margin:2px 0 0">' + (regime.asOf ? "Stand " + qpEsc(X.dateDe(regime.asOf)) : "") + (seen != null ? " · " + seen.toLocaleString("de-DE") + " Aktien" : "") + "</p>" +
-        (above != null ? '<div class="qp-gwrap qp-gwrap--sheet">' + qpGauge(above * 100, 280) + '<span class="qp-num qp-gnum" style="font-size:50px">' + qpPct(above) + '</span></div><p class="qp-sm qp-sec" style="text-align:center;margin:4px 0 0">der US-Aktien liegen über ihrer 200-Tage-Linie</p>' : "") +
+        (above != null ? '<div class="qp-gwrap qp-gwrap--sheet">' + qpGauge(above * 100, 280) + '<span class="qp-num qp-gnum" style="font-size:34px">' + qpPct(above) + '</span></div><p class="qp-sm qp-sec" style="text-align:center;margin:4px 0 0">der US-Aktien liegen über ihrer 200-Tage-Linie</p>' : "") +
         (regime.measures || []).filter(function (x) { return typeof x.share === "number" && x.id !== "above200"; }).map(function (x) {
           return '<div class="qp-ms qk2-measure"><div class="qp-ms-h"><b>' + qpEsc(x.label) + "</b><b>" + qpPct(x.share) + '</b></div><div class="qp-bar" style="height:10px"><i style="width:' + Math.round(x.share * 100) + '%"></i></div></div>'; }).join("") +
         (regime.matchedRule && regime.matchedRule.plain ? '<div class="qp-tile qp-ms-rule"><span class="qp-eb">Warum „' + qpEsc(lage) + "“</span><p class=\"qp-sm\" style=\"margin:8px 0 0\">" + qpEsc(regime.matchedRule.plain) + "</p></div>" : "") +
@@ -609,7 +609,7 @@
       var sm = radar.summary || {}, total = radar.cardCount;
       todayHost.replaceChildren(frag(qpSh("Heute im Markt", typeof total === "number" ? total.toLocaleString("de-DE") + " Meldungen" : "Alle Meldungen", X.routes.radar()) +
         '<div class="qp-px qp-today">' + [[sm.newStrategyMatches, "neu in einem Anlagestil", "filter=stile", "newStrategyMatches"], [sm.newHighs, "neue Jahreshochs", "filter=hoch", "newHighs"], [sm.riskRisingTickers, "Risiko steigt", "filter=faktoren", "riskRisingTickers"]].map(function (x) {
-          return '<a class="qp-tile qp-tap qp-stat vu-stat" href="' + qpEsc(X.routes.radar(x[2])) + '"><span class="qp-num qp-lc" style="font-size:34px">' + (typeof x[0] === "number" ? x[0].toLocaleString("de-DE") : "–") + '</span><span class="qp-xs qp-mut qp-b7">' + qpEsc(x[1]) + '</span><span class="qp-stat-b" data-k="' + x[3] + '"></span></a>'; }).join("") + "</div>"));
+          return '<a class="qp-tile qp-tap qp-stat vu-stat" href="' + qpEsc(X.routes.radar(x[2])) + '"><span class="qp-num qp-lc" style="font-size:25px">' + (typeof x[0] === "number" ? x[0].toLocaleString("de-DE") : "–") + '</span><span class="qp-xs qp-mut qp-b7">' + qpEsc(x[1]) + '</span><span class="qp-stat-b" data-k="' + x[3] + '"></span></a>'; }).join("") + "</div>"));
       /* Balken unter der Zahl (Prototyp bars(…, 86, 34)): dieselbe Zahl an den vorigen veröffentlichten Stichtagen, aus den
          Tagessnapshots des Radars; erst geladen, wenn die Kacheln in Sicht kommen. Unter drei Stichtagen kein Verlauf. */
       var prevDays = radar.sources && radar.sources.setup && Array.isArray(radar.sources.setup.snapshots) ? radar.sources.setup.snapshots.filter(function (d) { return typeof d === "string" && d < radar.asOf; }).slice(-4) : [];
@@ -692,7 +692,9 @@
     /* Forschung: dieselben Zahlen wie #/forschung („Marktweit geprüft“, signal-backtest-v1), immer mit Etikett. */
     /* Erst laden, wenn der Bereich in Sichtweite kommt (Rechenwerk der Studie und Studie, ~180 KB): der Start bleibt im Ladebudget. */
     function loadFor() { return ctx.loadBacktest().then(function () { return ctx.api.getBacktest("signal"); }).then(drawFor, function () {}); }
-    if (global.IntersectionObserver) { var io = new global.IntersectionObserver(function (en) { if (en.some(function (x) { return x.isIntersecting; })) { io.disconnect(); loadFor(); } }, { rootMargin: "120px 0px" }); io.observe(forHost); } else loadFor();
+    /* Wie der Verlauf oben: erst nach der ersten Bewegung der Person. Seit der Schriftabstufung (27.12.2026) ist die Seite kürzer;
+       ohne das läge der Bereich in einem hohen Fenster (390 × 1000) schon beim Start in Sichtweite und lüde ~210 KB mit. */
+    qpWhenSeen(forHost, loadFor);
     function drawFor(signal) {
       if (!signal || signal.state !== "AVAILABLE" || !global.QXEvidence) return;
       var rules = (signal.rules || []).filter(function (x) { return x.horizons && x.horizons.m6 && x.horizons.m6.baseRate && typeof x.horizons.m6.baseRate.deltaPositiveShare === "number"; })
