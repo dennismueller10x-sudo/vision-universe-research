@@ -145,7 +145,7 @@
   var DM_BASE = [
     ["Universum", "ESMA-Register FIRDS: alle börsengehandelten Fonds mit einem deutschen Handelsplatz. Trade Republic handelt über die LS Exchange, Scalable über gettex und Xetra."],
     ["Fondsdaten", "Kosten, Risikoklasse und Bestände direkt von den Anbietern (Webseite und Basisinformationsblatt)."],
-    ["Wertentwicklung", "Anbieter-Reihe (NAV) wo vorhanden, sonst Kurs an der LS Exchange in Euro (ohne Ausschüttungen). Vergangene Entwicklung ist kein verlässlicher Indikator für die Zukunft."],
+    ["Wertentwicklung", "Anbieter-Reihe (NAV) wo vorhanden, sonst Kurs an der LS Exchange in Euro (ohne Ausschüttungen), bei einigen Anbietern fortgesetzt mit dem täglichen Anteilswert. Vergangene Entwicklung ist kein verlässlicher Indikator für die Zukunft."],
     ["Quant-Gesamtwert", "Gewichteter Mittelwert des Quant-Gesamtwerts der Aktien im ETF. Ausgewiesen nur, wenn mindestens 50 % des Fonds einen Quant-Wert haben; Aktien ohne Wert zählen nicht mit."],
     ["Einordnung", "Vergleich und Kennzahlen, keine Empfehlung und keine Anlageberatung."]
   ].map(function (x) { return [x[0], esc(x[1])]; });
@@ -338,26 +338,66 @@
     }).catch(fail);
   };
 
-  /* ETF-Seite, einfacher Teil: sechs Sätze in Alltagssprache. */
+  /* ETF-Seite, einfacher Teil (Owner 27.12.2026: „weniger Text, mehr Icons und Grafiken“): Kacheln statt Sätze. */
+  function ico(g) { return '<span class="ew-ti__ico" aria-hidden="true">' + (U ? U.glyph(g, 17) : "") + '</span>'; }
+  function tile(cls, g, label, key, body) {
+    return '<div class="ew-ti ' + cls + '"><div class="ew-ti__h">' + ico(g) + '<span>' + esc(label) + '</span>' + (key ? gl(key) : "") + '</div>' + body + '</div>';
+  }
+  var LAND_FARBE = ["#c8f531", "var(--ew-ink)", "var(--ew-mute)"];
+  function landBar(la) {
+    var top = la.slice(0, 3).filter(function (x) { return x[1] >= 1; }), rest = Math.max(0, 100 - top.reduce(function (s, x) { return s + x[1]; }, 0));
+    var seg = top.map(function (x, i) { return '<i style="width:' + x[1] + '%;background:' + LAND_FARBE[i] + '"></i>'; }).join("") + (rest > 0.5 ? '<i style="width:' + rest + '%" class="rest"></i>' : "");
+    var leg = top.map(function (x, i) { return '<span><em style="background:' + LAND_FARBE[i] + '"></em>' + esc(x[0]) + ' ' + nf(x[1], 0) + ' %</span>'; }).join("") + (rest > 0.5 ? '<span><em class="rest"></em>Rest ' + nf(rest, 0) + ' %</span>' : "");
+    return '<div class="ew-land"><div class="ew-land__bar">' + seg + '</div><div class="ew-land__leg">' + leg + '</div></div>';
+  }
   function glance(r, d, A, H, L) {
-    var rows = [];
     var tx = r.ix && IDX_TXT[r.ix];
-    var top = (H || []).slice(0, 3).map(function (p) { return esc(p[0]) + " (" + nf(p[1] / 100, 1) + " %)"; });
-    var land = A && A.la && A.la[0];
-    rows.push(["Was du besitzt", (isNum(r.hn) ? nf(r.hn) + " Wertpapiere" : tx ? esc(tx[0]) : "Keine Bestandsliste") + (tx ? ", " + esc(tx[1]) : "") + "." + (top.length ? " Die größten: " + top.join(", ") + "." : "") + (land && land[1] > 50 ? " Vor allem aus " + esc(ausLand(land[0])) + " (" + nf(land[1], 0) + " %)." : ""), r.ix ? "index" : null]);
     var same = r.ix ? W.familien(L.rows.filter(function (x) { return x.ix === r.ix && !x.us; })) : [];
-    var tmin = same.map(function (f) { return f.t; }).filter(isNum);
-    rows.push(["Kosten", isNum(r.t) ? ter(r.t) + " im Jahr. Bei 10.000 € sind das " + euro10k(r.t) + " im Jahr." + (tmin.length > 1 ? " Auf diesen Index gibt es ETFs ab " + ter(Math.min.apply(null, tmin)) + "." : "") : "Der Anbieter hat uns keine Kosten geliefert. Sie stehen im Basisinformationsblatt.", "ter"]);
-    if (r.ev) rows.push(["Dividenden", r.ev === "T" ? "Werden automatisch wieder angelegt (thesaurierend)." : "Werden dir ausgezahlt (ausschüttend).", "ev"]);
-    var dd = maxDrawdown(d.serie);
-    rows.push(["Schwankung", (isNum(r.s) ? "Risikoklasse " + r.s + " von 7" + (r.sEst ? " (berechnet)" : "") + ". " : "") + (dd ? "Größter Rückgang seit " + dd.seit + ": " + nf(dd.mdd, 0) + " % (Tiefpunkt " + dd.jahr + ")." : ""), "sri"]);
-    if (same.length > 1 && r.v) {
-      var rank = same.filter(function (f) { return (f.v || 0) > r.v; }).length + 1;
-      rows.push(["Größe", vol(r.v) + ". Platz " + rank + " von " + same.length + " ETFs auf diesen Index.", "vol"]);
-    } else if (r.v) rows.push(["Größe", vol(r.v) + ".", "vol"]);
-    rows.push(["Wo kaufen", (r.tr ? "Trade Republic ✓" : "Trade Republic –") + " · " + (r.sc ? "Scalable ✓" : "Scalable –") + " · Altersvorsorgedepot " + (r.av === true ? "✓" : r.av === false ? "nicht zugelassen" : "offen"), "avd"]);
-    return '<section class="ew-sec">' + head("Auf einen Blick") + '<div class="ew-glance">' + rows.map(function (x) {
-      return '<div class="ew-gl"><span>' + esc(x[0]) + (x[2] ? " " + gl(x[2]) : "") + '</span><p>' + x[1] + '</p></div>'; }).join("") + '</div></section>';
+    var tmin = same.map(function (f) { return f.t; }).filter(isNum), tlow = tmin.length > 1 ? Math.min.apply(null, tmin) : null;
+    var dd = maxDrawdown(d.serie), out = [];
+    var top = (H || []).slice(0, 3), mx = top.length ? top[0][1] : 1;
+    out.push(tile("is-wide", "pie", "Was du besitzt", r.ix ? "index" : null,
+      (isNum(r.hn) ? '<b class="ew-ti__big">' + nf(r.hn) + '</b><small>Wertpapiere' + (tx ? " · " + esc(tx[1]) : "") + '</small>'
+        : '<b class="ew-ti__mid">' + esc(tx ? tx[0] : "Keine Bestandsliste") + '</b>' + (tx ? '<small>' + esc(tx[1]) + '</small>' : "")) +
+      (top.length ? '<div class="ew-top3">' + top.map(function (p) { return '<div><span>' + esc(p[0]) + '</span><i><em style="width:' + Math.max(4, p[1] / mx * 100) + '%"></em></i><b>' + nf(p[1] / 100, 1) + ' %</b></div>'; }).join("") + '</div>' : "") +
+      (A && A.la && A.la.length ? landBar(A.la) : "")));
+    var guenstig = isNum(r.t) && isNum(tlow) && r.t <= tlow + 1e-9;
+    var kosten = tile(r.ev ? "" : "is-wide", "target", "Kosten", "ter", isNum(r.t)
+      ? '<b class="ew-ti__big">' + ter(r.t) + '</b><small>pro Jahr · ' + euro10k(r.t) + ' bei 10.000 €</small>' +
+        (isNum(tlow) ? (guenstig ? '<span class="ew-badge">Günstigster seines Index</span>' : '<span class="ew-badge is-mute">Gleicher Index ab ' + ter(tlow) + '</span>') : "")
+      : '<b class="ew-ti__mid">Nicht geliefert</b><small>steht im Basisinformationsblatt</small>');
+    out.push(kosten);
+    if (r.ev) out.push(tile("", r.ev === "T" ? "pulse" : "bars", "Dividenden", "ev", r.ev === "T"
+      ? '<b class="ew-ti__mid">Wieder angelegt</b><small>thesaurierend, Erträge bleiben im ETF</small>'
+      : '<b class="ew-ti__mid">Ausgezahlt</b><small>ausschüttend, Erträge aufs Konto</small>'));
+    var scale = ""; for (var i = 1; i <= 7; i++) scale += '<i' + (i === r.s ? ' class="on"' : i < (r.s || 0) ? ' class="in"' : "") + '>' + i + '</i>';
+    out.push(tile("is-wide", "wave", "Schwankung", "sri",
+      '<div class="ew-risk">' + (isNum(r.s) ? '<div class="ew-risk__sri"><div class="ew-sri ew-sri--sm">' + scale + '</div><small>Risikoklasse ' + r.s + ' von 7' + (r.sEst ? " (berechnet)" : "") + '</small></div>' : "") +
+      (dd ? '<div class="ew-risk__dd"><b class="ew-ti__big is-neg">' + nf(dd.mdd, 0) + ' %</b><small>größter Rückgang seit ' + dd.seit + ' · Tiefpunkt ' + dd.jahr + '</small></div>' : "") + '</div>'));
+    if (r.v) {
+      var rank = same.length > 1 ? same.filter(function (f) { return (f.v || 0) > r.v; }).length + 1 : 0;
+      out.push(tile("", "bars", "Größe", "vol", '<b class="ew-ti__big is-sm">' + vol(r.v) + '</b>' + (rank ? '<small>Platz ' + rank + ' von ' + same.length + ' auf diesen Index</small>' : '<small>Fondsvolumen</small>')));
+    }
+    var ok = function (on, n, alt) { return '<span class="ew-buy' + (on ? " is-on" : "") + '">' + (U ? U.glyph(on ? "check" : "x", 14) : "") + esc(n) + (alt ? '<small>' + esc(alt) + '</small>' : "") + '</span>'; };
+    out.push(tile(r.v ? "" : "is-wide", "check", "Wo kaufen", "avd", '<div class="ew-buys">' + ok(r.tr, "Trade Republic") + ok(r.sc, "Scalable") +
+      ok(r.av === true, "AV-Depot", r.av === false ? "nicht zugelassen" : r.av === true ? "" : "offen") + '</div>'));
+    return '<section class="ew-sec">' + head("Auf einen Blick") + '<div class="ew-tiles">' + out.join("") + '</div></section>';
+  }
+  /* Detailteil: je Thema ein eigenes Aufklapp-Element mit Icon und Kurzfassung statt eines langen Blocks. */
+  function acc(g, title, sub, body, nohead) {
+    if (!body) return "";
+    return '<details class="ew-acc' + (nohead ? " ew-acc--nohead" : "") + '"><summary>' + ico(g) + '<span class="ew-acc__t"><b>' + esc(title) + '</b>' + (sub ? '<small>' + esc(sub) + '</small>' : "") + '</span></summary><div class="ew-acc__b">' + body + '</div></details>';
+  }
+  function details(r, d, A, H, F) {
+    var nVen = [r.tr, r.sc, r.xe, r.tg].filter(Boolean).length;
+    var q = quantBlock(r, A, F) + valBlock(A);
+    return '<section class="ew-sec">' + head("Im Detail") + '<div class="ew-accs">' +
+      acc("spark", "Quant und Bewertung", isNum(r.q) ? "Quant-Gesamtwert " + nf(r.q, 0) + " von 100" : "Qualität der Aktien im ETF", q, false) +
+      acc("list", "Alle Positionen", H && H.length ? (isNum(r.hn) ? nf(r.hn) + " Wertpapiere" : "") + (A && isNum(A.top10) ? " · Top 10 = " + nf(A.top10, 0) + " %" : "") : "noch keine Bestandsliste", holdBlock(r, H, A, F), false) +
+      acc("grid", "Länder und Branchen", A && A.la && A.la[0] ? A.la[0][0] + " " + nf(A.la[0][1], 0) + " %" + (A.se && A.se[0] ? " · " + A.se[0][0] + " " + nf(A.se[0][1], 0) + " %" : "") : "", mixBlock(A), false) +
+      acc("target", "Kosten und Aufbau", [isNum(r.t) ? ter(r.t) + " im Jahr" : "", repl(r)].filter(Boolean).join(" · "), costBlock(r, d), true) +
+      acc("wave", "Risiko", isNum(r.s) ? "Risikoklasse " + r.s + " von 7" + (d.ri ? " · Schwankung " + nf(d.ri.vol, 0) + " % im Jahr" : "") : "", riskBlock(r, d), true) +
+      acc("check", "Wo handelbar", nVen + " von 4 Handelsplätzen", tradeBlock(r), true) + '</div></section>';
   }
   function variants(r, L) {
     if (!r.ix && !r.e) return "";
@@ -668,7 +708,7 @@
     var serie = d.serie || d.serieFw;
     var period = "1J";
     var merk = W.merk().indexOf(r.i) >= 0;
-    var srcTxt = r.ps === "nav" ? "Wertentwicklung laut Anbieter" : r.ps === "kurs" ? "Kurs an der LS Exchange, ohne Ausschüttungen" : "Keine Kursreihe";
+    var srcTxt = r.ps === "nav" ? "Wertentwicklung laut Anbieter" + (d.phinweis ? ", ohne Ausschüttungen" : "") : r.ps === "kurs" ? "Kurs an der LS Exchange" + (d.pab ? ", seit " + d.pab.split("-").reverse().join(".") + " Anteilswert des Anbieters" : "") + ", ohne Ausschüttungen" : "Keine Kursreihe";
     srcTxt += W.standText(d.pstand, L.meta.frische);
     if (!d.serie && d.serieFw) srcTxt += ". Prozent in Euro, Linie in Fondswährung" + (r.w ? " (" + r.w + ")" : "");
     var tags = (r.av ? '<span class="ew-pill ew-pill--sm">AV-Depot-fähig' + (r.sEst ? " (berechnet)" : "") + '</span>' : r.av === false ? '<span class="ew-pill ew-pill--sm ew-pill--bk">Nicht AV-Depot-fähig' + (r.sEst ? " (berechnet)" : "") + '</span>' : "") +
@@ -679,11 +719,10 @@
       '<div class="ew-dhero__big"><span id="ew-pchg">' + chg(r.p && r.p[period], true) + '</span><div><b id="ew-plab">1 Jahr</b><span>' + esc(srcTxt) + '</span></div></div>' +
       '<div class="ew-periods" role="group" aria-label="Zeitraum">' + PERIODS.filter(function (p) { return isNum(r.p && r.p[p[0]]); }).map(function (p) { return '<button type="button" data-p="' + p[0] + '" aria-pressed="' + (p[0] === period) + '">' + p[1] + '</button>'; }).join("") + '</div>' +
       '<div class="ew-hero__act"><a class="ew-btn" href="#/etfs/vergleich?i=' + esc(r.i) + '">Vergleichen</a><button type="button" class="ew-rnd" id="ew-merk" aria-pressed="' + merk + '" aria-label="Merken">' + (U ? U.glyph("heart", 18) : "♥") + '</button><a class="ew-rnd" href="#/etfs/mix?add=' + esc(r.i) + '" aria-label="Zu Mein Mix hinzufügen">+</a></div></div></section>';
-    var kpis = '<div class="ew-stats ew-stats--4">' + stat(ter(r.t), "Kosten pro Jahr (TER)") + stat(isNum(r.s) ? r.s + " von 7" : "–", r.sEst ? (r.sEst === "klasse" ? "Risikoklasse (Schwesterklasse)" : "Risikoklasse (berechnet)") : "Risikoklasse") + stat(vol(r.v), "Fondsvolumen") + stat(isNum(r.hn) ? nf(r.hn) : "–", "Positionen") + '</div>';
     /* ETF-Reel (Owner 23.12.2026): gleicher Player wie bei Aktien, Szenen aus vorsorge/ui/etf-reel.js. */
     var ER = globalThis.VUEtfReel, reel = ER && globalThis.VUReel ? ER.compose(r, d, sib, L.rows, F) : null;
     var html = hero + (reel ? ER.teaser(reel) : "") + glance(r, d, A, H, L) + variants(r, L) + cheaperAlt(r, L) + avdBlock(r) +
-      '<details class="ew-more ew-more--pro"><summary>Ausführlich: Quant, alle Positionen, Länder, Kosten und Risiko im Detail</summary>' + kpis + quantBlock(r, A, F) + valBlock(A) + holdBlock(r, H, A, F) + mixBlock(A) + costBlock(r, d) + riskBlock(r, d) + tradeBlock(r) + '</details>';
+      details(r, d, A, H, F);
     root.querySelector(".ew").innerHTML = html;
     function drawChart() {
       var el = root.querySelector("#ew-dchart"); if (!serie) { el.innerHTML = ""; return; }
@@ -710,7 +749,7 @@
     };
     root.addEventListener("click", function (ev) { if (ev.target.closest("[data-er-reel]")) openReel(); });
     if (reel && /\/reel$/.test(location.hash)) openReel();
-    var dm = DM_BASE.concat([["Stand", esc((r.ps === "kurs" ? "Kurs " : "Anteilswert ") + (d.pstand || "–") + ", Bestände " + (A && A.hstand || "–") + ", Register ESMA " + (L.meta.esmaStand || "–"))]]);
+    var dm = DM_BASE.concat([["Stand", esc((r.ps === "kurs" && !d.pab ? "Kurs " : "Anteilswert ") + (d.pstand || "–") + ", Bestände " + (A && A.hstand || "–") + ", Register ESMA " + (L.meta.esmaStand || "–"))]]);
     if (d.hsrc) dm.push(["Bestände", esc(d.hart === "index" ? "Der ETF bildet den Index per Swap nach; sein Trägerkorb sagt über den Index wenig. Gezeigt werden die Indexbestände des größten physischen ETF desselben Index (" + d.hsrc + ")." : d.hart === "indexnah" ? "Der Anbieter stellt keine frei abrufbare Positionsliste bereit. Gezeigt werden die Bestände des größten physischen ETF auf denselben Index (" + d.hsrc + "); die Gewichte dieses ETF können leicht abweichen." : "Von der Schwester-Anteilsklasse " + d.hsrc + " desselben Fonds übernommen.")]);
     VS.dm(dm, L.meta.generatedAt);
     document.title = shortName(r.n) + " · ETF — Vision Universe®";
