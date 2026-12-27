@@ -25,18 +25,22 @@ export const LG = "https://fundcentres.landg.com";
 export const LG_LISTE = `${LG}/srp/api/fund-centre/48?audience=150&language=3`;
 /** -> Map ISIN -> { id (Anteilsklasse), pfad, navWert, stichtag, navWaehrung, auflage } */
 export function lgVerzeichnis(j) {
-  const felder = (j?.metadata?.share_class_fields || []).map((x) => x?.code_name || x), out = new Map();
+  const codes = (l) => (l || []).map((x) => x?.code_name || x), felder = codes(j?.metadata?.share_class_fields), out = new Map();
   for (const f of j?.funds || []) for (const s of f.share_classes || []) {
     const x = Object.fromEntries(felder.map((k, i) => [k, s.data?.[i]]));
-    if (x.shareclassISIN) out.set(x.shareclassISIN, { id: s.id, pfad: x.shareclassPageURL, navWert: zahl(x.midPrice), stichtag: tag(x.midPrice__date), navWaehrung: /^[A-Z]{3}$/.test(x.shareclassCurrency || "") ? x.shareclassCurrency : null, auflage: tag(x.launchDate) });
+    if (x.shareclassISIN) out.set(x.shareclassISIN, { id: s.id, pfad: x.shareclassPageURL, navWert: zahl(x.midPrice), stichtag: tag(x.midPrice__date), navWaehrung: /^[A-Z]{3}$/.test(x.shareclassCurrency || "") ? x.shareclassCurrency : null, auflage: tag(x.launchDate),
+      name: klassenName(f.data?.[0], x.shortName), ertragsverwendung: ertrag(x.shortName), ter: zahl(x.ter), waehrung: x.shareclassCurrency || null });
   }
   return out;
 }
+/** "L&G Cyber Security UCITS ETF" + "USD Thes." -> voller Name der Anteilsklasse (ohne ihn stuende das Boersenkuerzel in der App). */
+const klassenName = (fonds, klasse) => (fonds ? [fonds, klasse].filter(Boolean).join(" - ").replace(/\s+/g, " ").trim() : null);
+const ertrag = (klasse) => (/\b(Thes|Acc)/i.test(klasse || "") ? "Thesaurierend" : /\b(Auss|Dis)/i.test(klasse || "") ? "Ausschüttend" : null);
 const ohneBestand = { stand: null, positionen: [] }; // Bestaende kommen aus bestaende-zielgruppe.mjs
 async function nurNav(adapter, http, isin, meta) {
   let nav = null;
   if (meta?.id && meta.id !== isin) { try { nav = await adapter.nav(http, isin, meta); } catch (e) { if (/HTTP_(403|429)/.test(e.message)) throw e; } }
-  return { fakten: { waehrung: nav?.waehrung || meta?.navWaehrung || null }, holdings: ohneBestand, kidUrl: null, nav };
+  return { fakten: { name: meta?.name || null, ter: meta?.ter ?? null, ertragsverwendung: meta?.ertragsverwendung || null, waehrung: meta?.waehrung || nav?.waehrung || meta?.navWaehrung || null }, holdings: ohneBestand, kidUrl: null, nav };
 }
 export const lg = {
   id: "lg",
@@ -59,7 +63,8 @@ export function ftVerzeichnis(html) {
   for (const f of JSON.parse(raw.replace(/,\s*([}\]])/g, "$1")).funds || []) for (const s of f.shareclasses || []) {
     // Der Anteilswert wird je Notiz und Waehrung ausgegeben; genommen wird die in der Waehrung der Klasse.
     const l = (s.listings || []).find((x) => x.currency === s.currency) || (s.listings || [])[0];
-    if (s.isin) out.set(s.isin, { id: l?.id ?? null, fundId: f.id, navWaehrung: l?.currency || null });
+    if (s.isin) out.set(s.isin, { id: l?.id ?? null, fundId: f.id, navWaehrung: l?.currency || null,
+      name: klassenName(s.fundName || f.displayName, s.shortName), ertragsverwendung: ertrag(s.type || s.shortName), waehrung: s.currency || null });
   }
   return out;
 }

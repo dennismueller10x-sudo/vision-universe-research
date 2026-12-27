@@ -21,7 +21,7 @@ test("ZN-1 · Preisdatei: aufsteigend, Waehrung aus der Datei, Fehlertext und ge
 
 test("ZN-2 · L&G: Verzeichnis mit letztem Wert, Reihe erst ab Auflage der Klasse", async () => {
   const m = lgVerzeichnis(LISTE).get("IE00B3CNHJ55");
-  assert.deepEqual(m, { id: 890, pfad: "/de/x/", navWert: 132.9842, stichtag: "2026-12-24", navWaehrung: "USD", auflage: "2008-09-25" });
+  assert.deepEqual(m, { id: 890, pfad: "/de/x/", navWert: 132.9842, stichtag: "2026-12-24", navWaehrung: "USD", auflage: "2008-09-25", name: null, ertragsverwendung: null, ter: 0.3, waehrung: "USD" });
   const n = await lg.nav({ req: async () => CSV }, "IE00B3CNHJ55", m);
   assert.equal(n.reihe[0][0], "2008-09-25", "einzelner Wert vor der Auflage faellt weg");
 });
@@ -29,8 +29,8 @@ test("ZN-2 · L&G: Verzeichnis mit letztem Wert, Reihe erst ab Auflage der Klass
 test("ZN-3 · First Trust: Notiz in der Waehrung der Klasse, sonst die Waehrung der Notiz", async () => {
   const html = `<script id="srpdata-products" type="x">{"funds":[{"id":7,"shareclasses":[{"isin":"IE1","currency":"USD","listings":[{"id":1,"currency":"GBP"},{"id":2,"currency":"USD"},]},{"isin":"IE2","currency":"EUR","listings":[{"id":3,"currency":"GBP"}]}]}]}</script>`;
   const v = ftVerzeichnis(html), urls = [];
-  assert.deepEqual(v.get("IE1"), { id: 2, fundId: 7, navWaehrung: "USD" });
-  assert.deepEqual(v.get("IE2"), { id: 3, fundId: 7, navWaehrung: "GBP" });
+  assert.deepEqual(v.get("IE1"), { id: 2, fundId: 7, navWaehrung: "USD", name: null, ertragsverwendung: null, waehrung: "USD" });
+  assert.deepEqual(v.get("IE2"), { id: 3, fundId: 7, navWaehrung: "GBP", name: null, ertragsverwendung: null, waehrung: "EUR" });
   await firsttrust.nav({ req: async (u) => { urls.push(u); return CSV; } }, "IE1", v.get("IE1"));
   assert.match(urls[0], /listing-price-history\/2\?currency=USD&pricetype_id=114$/);
 });
@@ -70,4 +70,16 @@ test("ZN-7 · Zuordnung: First Trust ist nicht Franklin Templeton", () => {
   assert.deepEqual(issuerOf("First Trust US Momentum UCITS ETF", "franklin"), ["firsttrust", "First Trust"]);
   assert.deepEqual(issuerOf("Franklin FTSE India UCITS ETF", "franklin"), ["franklin", "Franklin Templeton"]);
   assert.ok(EXTRA_ADAPTERS.lg && EXTRA_ADAPTERS.firsttrust);
+});
+
+test("ZN-8 · voller Name, Kosten, Ertragsverwendung und Klassenwaehrung kommen aus dem Verzeichnis (kein Boersenkuerzel)", async () => {
+  const felder = ["shareclassISIN", "shareclassCurrency", "shortName", "ter"];
+  const l = lgVerzeichnis({ metadata: { share_class_fields: felder }, funds: [{ data: ["L&G LSF African Government Bond (USD) UCITS ETF", "USD"], share_classes: [{ id: 1, data: ["IE000MJ79846", "USD", "USD Auss.", "0.39"] }, { id: 2, data: ["IE000MQ5XEW1", "USD", "USD Thes.", "0.30"] }] }] });
+  const h = { req: async () => { throw Error("HTTP_500"); } }, f = (await lg.fund(h, "IE000MJ79846", l.get("IE000MJ79846"))).fakten;
+  assert.deepEqual(f, { name: "L&G LSF African Government Bond (USD) UCITS ETF - USD Auss.", ter: 0.39, ertragsverwendung: "Ausschüttend", waehrung: "USD" });
+  assert.equal(l.get("IE000MQ5XEW1").ertragsverwendung, "Thesaurierend");
+  const v = ftVerzeichnis('<script id="srpdata-products" type="x">{"funds":[{"id":7,"shareclasses":[{"isin":"IE1","currency":"USD","shortName":"B Dist USD","type":"Dist","fundName":"First Trust SMID UCITS ETF","listings":[{"id":3,"currency":"GBP"}]}]}]}</script>');
+  const g = (await firsttrust.fund({ req: async () => "Date,Mid/NAV,Currency\n2026-12-24,20.1,GBP\n" }, "IE1", v.get("IE1")));
+  assert.equal(g.fakten.name, "First Trust SMID UCITS ETF - B Dist USD"); assert.equal(g.fakten.ertragsverwendung, "Ausschüttend");
+  assert.equal(g.fakten.waehrung, "USD"); assert.equal(g.nav.waehrung, "GBP", "Reihe in der Waehrung der Notiz");
 });
