@@ -1,4 +1,4 @@
-// Reihenfolge des ganzen Hefts, 120 Seiten nach heftplan.js. Seitenzahlen ergeben sich aus der Reihenfolge.
+// Reihenfolge des ganzen Hefts, 132 Seiten. Seitenzahlen ergeben sich aus der Reihenfolge.
 import fs from 'node:fs';
 import path from 'node:path';
 import { hier } from './bausteine.mjs';
@@ -10,8 +10,13 @@ import { bioTeil } from './teil-bio.mjs';
 import { themenTeil } from './teil-themen.mjs';
 import { listenTeil } from './teil-listen.mjs';
 import { serviceTeil, APPSEITEN as A } from './teil-service.mjs';
+import { LESEN, ergaenze, einfuegen } from './teil-lesen.mjs';
+import { MEHR, DAZU } from './text-mehr.mjs';
 import { KI } from './text-ki.mjs';
 import { ROB } from './text-robotik.mjs';
 export const QUELLEN = { ...JSON.parse(fs.readFileSync(path.join(hier, 'quellen.json'), 'utf8')), vu: { medium: 'Vision Universe', titel: 'Eigene Daten aus Kursen und SEC-Pflichtmeldungen', datum: '24.12.2026', url: 'https://research.visionuniverse.de/', status: 'geprueft' } };
-export const SEITEN = [...auftaktTeil(A.investieren), ...marktTeil(A.mein), ...kiTeil(KI), ...robotikTeil({ ...ROB, app: A.discover }), ...autoTeil(), ...bioTeil(A.fundamental), ...themenTeil(A.technical), ...listenTeil(A.screener), ...serviceTeil(A.rueck)];
-if (SEITEN.length !== 120) console.error(`ACHTUNG: ${SEITEN.length} statt 120 Seiten`);
+const ROH = [...auftaktTeil(A.investieren), ...marktTeil(A.mein), ...kiTeil(KI), ...robotikTeil({ ...ROB, app: A.discover }), ...autoTeil(), ...bioTeil(A.fundamental), ...themenTeil(A.technical), ...listenTeil(A.screener), ...serviceTeil(A.rueck)];
+for (const id of [...Object.keys(MEHR), ...Object.keys(DAZU)]) if (!ROH.some((s) => s.id === id)) throw new Error('Ergänzung ohne Seite: ' + id);
+export const UMFANG = 132;
+export const SEITEN = [['jahr-4', 'jahr'], ['ki-software-2', 'ki'], ['robotik-stand-2', 'bmw'], ['robotik-orte-2', 'haus'], ['auto-technik-2', 'auto'], ['bio-felder-2', 'bio']].reduce((a, [nach, k]) => einfuegen(a, nach, LESEN[k]), ROH.map(ergaenze));
+if (SEITEN.length !== UMFANG) throw new Error(`${SEITEN.length} statt ${UMFANG} Seiten: Umfang hier, auf dem Titel (teil-markt.mjs) und im HANDBUCH anpassen`);
