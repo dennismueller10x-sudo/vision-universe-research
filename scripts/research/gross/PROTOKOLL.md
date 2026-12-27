@@ -86,3 +86,12 @@ F3 erfüllt die festgelegten Bedingungen, aber knapp: Der überlappungsbereinigt
 Ist das ein eigener Vorteil oder nur Branche und Marge? `modell()` in `vorauszahlung.mjs`: Firmen mit gegen Firmen ohne Vorauszahlungen, nur Firmen mit Forderungen und Rohertrag, im selben Feld aus Bruttomarge (Fünftel), Größe und Schwankung, monatlich, nach Kosten. **Bestanden** nur bei t ≥ 2, vorn bis 2017 und ab 2018, vorn in mindestens 60 % der Jahre. Die Zahl ohne Felder ist beschreibend.
 
 **Ergebnis H (Lauf 52183543382, 27.12.2026): nicht bestanden, aber gleichmäßig.** Im selben Feld aus Marge, Größe und Schwankung liegen Firmen mit Vorauszahlungen nach Kosten +2,3 Punkte im Jahr vorn (bis 2017 +3,1, ab 2018 +1,6; 14 von 17 Jahren, 2022 −10,4), t 1,6 statt der verlangten 2. Marge erklärt den Vorsprung nicht, die Belastbarkeit reicht nicht. Kandidat zum Weiterbeobachten, keine Methode.
+
+## Zweite Suchrunde I und K (festgelegt vor dem ersten Lauf)
+
+Zwei Lücken der ersten Suche: kleinere Firmen und der Vergleich mit der eigenen Branche. Gleiche Bedingungen, Lern- und Prüfjahre, Kosten und Zufallsläufe wie oben, dazu die Großkunden-Signale D1 bis D3 (`DOMINO.md`).
+
+- **Suche I** (`phase=suche-klein`): Rang 1.001 bis 2.000 nach Handelsumsatz, Vorsprung zum Durchschnitt dieses Bereichs.
+- **Suche K** (`phase=suche-branche`): Rang 1 bis 2.000, Vorsprung zum Durchschnitt der **eigenen Branche** (SIC-Hauptgruppe, mindestens fünf Titel im Monat). So zählt nicht, eine gute Branche erwischt zu haben. Vorbehalt: SIC-Code nach heutigem bzw. letztem Stand.
+- **Bestanden** nur nach den Regeln der ersten Suche, wegen der drei Suchen jedoch mit Holm-p unter 0,05 / 3. Kosten gelten für Rang 1.001 bis 2.000 wie in der Tafel (höherer Satz bei geringem Umsatz).
+- **Folgetest J** (`vorauszahlung.mjs`): Test H, zusätzlich im selben Feld aus Branche (SIC-Hauptgruppe) und Größe. **Bestanden** nur bei t ≥ 2, vorn bis 2017 und ab 2018 und in mindestens 60 % der Jahre.

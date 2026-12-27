@@ -7,7 +7,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { lesen } from "./tafel.mjs";
-import { tWert, blockP } from "./suche.mjs";
+import { tWert, blockP, branchen } from "./suche.mjs";
 const ok = (x) => x === x && x !== undefined, av = (a) => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : null);
 export const HALTEN = 12, MERKMAL = "vorauszahlungVorUmsatz";
 /** wahl(p, rang, vol) entscheidet je Titel-Monat; rueckgabe je Monat gewichtetes Mittel der Monatsrenditen. */
@@ -37,15 +37,16 @@ export function pruefen(t) {
   }
   return aus;
 }
-/** Folgetest H: Firmen mit Vorauszahlungen gegen Firmen ohne, nur unter Firmen mit Forderungen und Rohertrag (keine Banken, REITs, Firmen ohne Umsatz),
+/** Folgetest J: mit branche statt der Felder dieselbe SIC-Hauptgruppe und Groesse. Folgetest H: Firmen mit Vorauszahlungen gegen Firmen ohne, nur unter Firmen mit Forderungen und Rohertrag (keine Banken, REITs, Firmen ohne Umsatz),
     im selben Feld aus Bruttomarge (Fuenftel), Groesse (Rang bis 1.000 oder darueber) und Schwankung (Haelfte). Monatlich neu, Kosten nur fuer Wechsel. */
-export function modell(t, { felder = true } = {}) {
+export function modell(t, { felder = true, branche = null } = {}) {
   const { K, monate, spalten } = t.meta, H = t.meta.horizonte.length, h1 = t.meta.horizonte.indexOf(1), J = Object.fromEntries(["vorauszahlung", "forderungVorUmsatz", "grossMargin", "lowVol"].map((k) => [k, spalten.indexOf(k)])), a = [], b = []; let o = 0, alt = new Set();
   if (Object.values(J).some((x) => x < 0)) throw new Error("Merkmal fehlt");
   for (const m of monate) {
     const Z = new Map(), neu = new Set(); let kosten = 0;
     for (let i = o; i < o + m.n; i++) { const w = (k) => t.P[i * K + J[k]], x = t.R[i * H + h1]; if (!ok(x) || !ok(w("forderungVorUmsatz")) || !ok(w("grossMargin")) || !ok(w("lowVol"))) continue;
-      const f = felder ? Math.min(4, Math.floor(w("grossMargin") * 5)) + "|" + (t.rang[i] <= 1000) + "|" + (w("lowVol") <= 0.5) : "", mit = ok(w("vorauszahlung")), z = Z.get(f) || Z.set(f, [[], []]).get(f); z[mit ? 0 : 1].push(x); if (mit) { neu.add(t.S[i]); if (!alt.has(t.S[i])) kosten += 2 * t.bps[i] / 1e4; } }
+      if (branche && branche[t.S[i]] < 0) continue;
+      const f = branche ? branche[t.S[i]] + "|" + (t.rang[i] <= 1000) : felder ? Math.min(4, Math.floor(w("grossMargin") * 5)) + "|" + (t.rang[i] <= 1000) + "|" + (w("lowVol") <= 0.5) : "", mit = ok(w("vorauszahlung")), z = Z.get(f) || Z.set(f, [[], []]).get(f); z[mit ? 0 : 1].push(x); if (mit) { neu.add(t.S[i]); if (!alt.has(t.S[i])) kosten += 2 * t.bps[i] / 1e4; } }
     o += m.n; alt = neu; let s = 0, g = 0, n = 0;
     for (const [mit, ohne] of Z.values()) if (mit.length && ohne.length >= 3) { s += mit.reduce((x, y) => x + y, 0); g += mit.length * av(ohne); n += mit.length; }
     a.push(n >= 30 ? { monat: m.date, brutto: s / n, netto: s / n - kosten / Math.max(1, neu.size), titel: n } : null); b.push(n >= 30 ? { brutto: g / n } : null);
@@ -53,7 +54,7 @@ export function modell(t, { felder = true } = {}) {
   return vergleich(a, b);
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
-  const arg = (n) => (process.argv.find((x) => x.startsWith("--" + n + "=")) || "").slice(n.length + 3), t = lesen(arg("tafel")), H = { imSelbenFeld: modell(t), ohneFelder: modell(t, { felder: false }) }, r = pruefen(t);
+  const arg = (n) => (process.argv.find((x) => x.startsWith("--" + n + "=")) || "").slice(n.length + 3), t = lesen(arg("tafel")), H = { ...(t.meta.sic ? { inDerselbenBranche: modell(t, { branche: branchen(t) }) } : {}), imSelbenFeld: modell(t), ohneFelder: modell(t, { felder: false }) }, r = pruefen(t);
   console.log("MODELL " + JSON.stringify(H));
   fs.writeFileSync(arg("out"), JSON.stringify({ schema: "vu-vorauszahlung-1", label: "Forschung, nicht zertifiziert", ergebnis: r, modell: H }, null, 1));
   for (const x of r) console.log("VORAUS " + JSON.stringify(x));

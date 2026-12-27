@@ -92,6 +92,9 @@ async function main() {
   const { m, bench, diagnostics, bundleOf, cikOf } = loadInputs(a), titel = new Map();
   for (let s = 0; s < m.S; s++) { const c = cikOf(s); if (c) (titel.get(c) || titel.set(c, []).get(c)).push(s); }
   const t = tafel(m, bundleOf, cikOf, { texte, quartale, zulieferer, titelOf: (c) => titel.get(c), bench }); t.meta.datenstand = diagnostics.dataFingerprint;
+  /* Branche (SIC der SEC, heutiger bzw. letzter Stand) je Titel in der Reihenfolge von meta.ids. */
+  const F = JSON.parse(fs.readFileSync(path.join(a.fundamentals, "index.json"), "utf8")).issuers; t.meta.sic = m.ids.map((_, i) => F[cikOf(i)]?.sic || null);
+  if (t.meta.sic.filter(Boolean).length < 0.7 * m.S) throw new Error("Zu wenige Titel mit Branche: " + t.meta.sic.filter(Boolean).length + " von " + m.S);
   schreiben(a.out, t);
   const deckung = Object.fromEntries(t.meta.spalten.map((k, j) => { let n = 0; for (let r = 0; r < t.meta.N; r++) if (t.P[r * t.meta.K + j] === t.P[r * t.meta.K + j]) n++; return [k, +(n / t.meta.N).toFixed(2)]; }));
   console.log("TAFEL " + JSON.stringify({ zeilen: t.meta.N, spalten: t.meta.K, monate: t.meta.monate.length, von: t.meta.monate[0].date, bis: t.meta.monate.at(-1).date, deckung }));

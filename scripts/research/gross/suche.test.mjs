@@ -4,7 +4,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
-import { lauf, fazit, partner, zufall, zeilen, werte, ZIELE, RUNDEN, REGELN } from "./suche.mjs";
+import { lauf, fazit, partner, zufall, zeilen, werte, branchen, ZIELE, RUNDEN, REGELN } from "./suche.mjs";
 import { meldung } from "./tafel.mjs";
 
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), "gt-")), gitter = path.join(dir, "gitter");
@@ -37,4 +37,13 @@ test("Lernjahre enden vor den Pruefjahren, auch mit Haltedauer; Schatten vertaus
 });
 test("Meldung erst am Tag nach der Einreichung und hoechstens 200 Tage", () => {
   const ev = [["2020-05-01", "2020-03-31", 1], ["2020-08-01", "2020-06-30", 2]]; assert.equal(meldung(ev, "2020-05-01"), null); assert.equal(meldung(ev, "2020-08-31")[2], 2); assert.equal(meldung(ev, "2021-03-31"), null);
+});
+test("Branchenvergleich: Vorsprung zur eigenen Branche; kleine Branchen und Titel ohne SIC fallen heraus; Rangband", () => {
+  const t = tafel(false); t.meta.sic = t.meta.ids.map((_, i) => (i < 80 ? "7372" : i < 156 ? "2834" : i < 159 ? "100" : null)); const f = branchen(t);
+  assert.deepEqual([f[0], f[80], f[156], f[159]], [73, 28, 1, -1]);
+  const z = zeilen(t, RUNDEN[0], 1000), v = werte(t, z.lernen, ZIELE[0], partner(t, 0, 1000), z.ersterTest, f), s = (a, b) => z.lernen.reduce((x, [r, e], i) => (e === 3 && t.S[r] >= a && t.S[r] < b ? x + v[i] : x), 0);
+  assert.ok(Math.abs(s(0, 80)) < 1e-4 && Math.abs(s(80, 156)) < 1e-4); assert.ok(z.lernen.every(([r], i) => t.S[r] < 156 || v[i] !== v[i]));
+  t.rang.forEach((_, i) => { t.rang[i] = t.S[i] < 100 ? 500 : 1500; }); const k = zeilen(t, RUNDEN[0], 2000, 1001), p = partner(t, 2, 2000, 1001);
+  assert.ok(k.lernen.length > 0 && k.lernen.every(([r]) => t.S[r] >= 100)); assert.ok(p.every((x, i) => (t.rang[i] === 500 ? x === i : t.rang[x] === 1500)));
+  assert.ok(lauf(t, { runde: 0, gitter, rang: 2000, branche: true, tiefe: 2, faeden: 2, regeln: { ...REGELN, behalten: 200, regeln: 5 } }).ziele[0].reihe.length > 0);
 });

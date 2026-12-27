@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* Grosssuche Berichte, Teil 4: waehlt aus allen Kombinationen (gitter.c) auf den Lernjahren und prueft auf den Jahren danach.
    Forschung, nicht zertifiziert. Protokoll: PROTOKOLL.md.
-   Aufruf: suche.mjs lauf --tafel=<ordner> --runde=0|1|2 --schatten=0..n --gitter=<programm> --out=<datei> [--rang=1000] [--tiefe=4] [--faeden=4]
+   Aufruf: suche.mjs lauf --tafel=<ordner> --runde=0|1|2 --schatten=0..n --gitter=<programm> --out=<datei> [--rang=1000] [--von=1] [--branche=1] [--tiefe=4] [--faeden=4]
            suche.mjs fazit --ein=<ordner mit lauf-*.json> --out=<datei> */
 import fs from "node:fs";
 import os from "node:os";
@@ -18,9 +18,9 @@ const EBENEN = 5, STUFEN = 2 ** EBENEN - 1;
 /** Fester Zufall, damit jeder Lauf wiederholbar ist. */
 export function zufall(seed) { let x = (seed * 2654435761 + 1013904223) >>> 0; return () => { x ^= x << 13; x >>>= 0; x ^= x >>> 17; x ^= x << 5; x >>>= 0; return x / 4294967296; }; }
 /** Zeilen einer Runde. teil: "lernen" oder "test". Grenze je Ziel: im Lernteil muss die Rendite vor dem ersten Testmonat abgeschlossen sein. */
-export function zeilen(t, runde, rang) {
+export function zeilen(t, runde, rang, von = 1) {
   const M = t.meta.monate, jahr = (e) => +M[e].date.slice(0, 4), out = { lernen: [], test: [], ersterTest: M.findIndex((_, e) => jahr(e) >= runde.test[0]) };
-  let z = 0; M.forEach((x, e) => { const l = jahr(e) <= runde.bis ? "lernen" : jahr(e) >= runde.test[0] && jahr(e) <= runde.test[1] ? "test" : null; if (l) for (let r = z; r < z + x.n; r++) if (t.rang[r] <= rang) out[l].push([r, e]); z += x.n; });
+  let z = 0; M.forEach((x, e) => { const l = jahr(e) <= runde.bis ? "lernen" : jahr(e) >= runde.test[0] && jahr(e) <= runde.test[1] ? "test" : null; if (l) for (let r = z; r < z + x.n; r++) if (t.rang[r] >= von && t.rang[r] <= rang) out[l].push([r, e]); z += x.n; });
   return out;
 }
 /** Bedingungen aus der Tafel; nur solche, die in den Lernjahren oft genug belegt sind. */
@@ -32,31 +32,35 @@ export function bedingungen(t, lern) {
 }
 export const trifft = (v, b) => (b.op === ">=" ? v >= b.x : v <= b.x);
 /** Rendite-Zeile je Tafelzeile. Schatten > 0: je Monat fest vertauschte Titel (gleicher Partner ueber die Zeit), damit kein echter Zusammenhang bleibt. */
-export function partner(t, schatten, rang) {
+export function partner(t, schatten, rang, von = 1) {
   const N = t.meta.N, p = new Int32Array(N); for (let i = 0; i < N; i++) p[i] = i; if (!schatten) return p;
   const z = zufall(schatten), A = Float64Array.from({ length: t.meta.ids.length }, z), B = Float64Array.from({ length: t.meta.ids.length }, z); let z0 = 0;
-  for (const x of t.meta.monate) { const ix = []; for (let r = z0; r < z0 + x.n; r++) if (t.rang[r] <= rang) ix.push(r); const a = [...ix].sort((u, v) => A[t.S[u]] - A[t.S[v]]), b = [...ix].sort((u, v) => B[t.S[u]] - B[t.S[v]]); a.forEach((r, i) => { p[r] = b[i]; }); z0 += x.n; }
+  for (const x of t.meta.monate) { const ix = []; for (let r = z0; r < z0 + x.n; r++) if (t.rang[r] >= von && t.rang[r] <= rang) ix.push(r); const a = [...ix].sort((u, v) => A[t.S[u]] - A[t.S[v]]), b = [...ix].sort((u, v) => B[t.S[u]] - B[t.S[v]]); a.forEach((r, i) => { p[r] = b[i]; }); z0 += x.n; }
   return p;
 }
-/** Werte je Ziel: Rendite minus Durchschnitt aller Titel des Monats (bei "Gewinner": 1 oder 0 minus Quote des Monats). NaN = nicht verwendbar. */
-export function werte(t, liste, ziel, p, grenze = Infinity) {
-  const H = t.meta.horizonte.length, v = new Float32Array(liste.length).fill(NaN), sum = new Map();
-  liste.forEach(([r, e], i) => { if (e + ziel.h > grenze) return; const x = t.R[p[r] * H + ziel.j]; if (!ok(x)) return; v[i] = ziel.gewinner ? (x >= ziel.gewinner ? 1 : 0) : x; const s = sum.get(e) || [0, 0]; s[0] += v[i]; s[1]++; sum.set(e, s); });
-  liste.forEach(([, e], i) => { if (ok(v[i])) { const s = sum.get(e); v[i] -= s[0] / s[1]; } });
+/** Branche je Titel: SIC-Hauptgruppe (zwei Stellen); ohne SIC keine Branche. Der SIC-Code ist der heutige (Verschwundene: der letzte). */
+export const branchen = (t) => t.meta.sic.map((x) => (/^\d{3,4}$/.test(x || "") ? Math.floor(+x / 100) : -1));
+const MIN_BRANCHE = 5;
+/** Mit feld (branchen(t)) zaehlt der Vorsprung zum Durchschnitt der eigenen Branche im selben Monat, nur bei mindestens fuenf Titeln.
+    Werte je Ziel: Rendite minus Durchschnitt aller Titel des Monats (bei "Gewinner": 1 oder 0 minus Quote des Monats). NaN = nicht verwendbar. */
+export function werte(t, liste, ziel, p, grenze = Infinity, feld = null) {
+  const H = t.meta.horizonte.length, v = new Float32Array(liste.length).fill(NaN), sum = new Map(), key = (r, e) => (feld ? e * 1000 + feld[t.S[r]] : e);
+  liste.forEach(([r, e], i) => { if (e + ziel.h > grenze || (feld && feld[t.S[r]] < 0)) return; const x = t.R[p[r] * H + ziel.j]; if (!ok(x)) return; v[i] = ziel.gewinner ? (x >= ziel.gewinner ? 1 : 0) : x; const s = sum.get(key(r, e)) || [0, 0]; s[0] += v[i]; s[1]++; sum.set(key(r, e), s); });
+  liste.forEach(([r, e], i) => { if (ok(v[i])) { const s = sum.get(key(r, e)); v[i] = feld && s[1] < MIN_BRANCHE ? NaN : v[i] - s[0] / s[1]; } });
   return v;
 }
 const quantil = (a, q) => { const b = Float32Array.from(a).sort(); return b[Math.min(b.length - 1, Math.floor(q * b.length))]; };
 /** t-Wert der Monatsmittel; ueberlappende Zeitraeume zaehlen nur einmal (Monate durch Haltedauer). */
 export function tWert(m, h) { const n = m.length; if (n < 2) return { mittel: null, t: null, monate: n }; const a = m.reduce((x, y) => x + y, 0) / n, s = Math.sqrt(m.reduce((x, y) => x + (y - a) ** 2, 0) / (n - 1)); return { mittel: a, t: s > 0 ? a / (s / Math.sqrt(Math.max(1, n / h))) : null, monate: n }; }
 function monatsmittel(liste, treffer, v, minNamen, deckel = Infinity) { const je = new Map(); for (const i of treffer) if (ok(v[i])) { const e = liste[i][1], s = je.get(e) || [0, 0]; s[0] += Math.min(deckel, v[i]); s[1]++; je.set(e, s); } return new Map([...je].filter(([, s]) => s[1] >= minNamen).map(([e, s]) => [e, s[0] / s[1]])); }
-export function lauf(t, { runde, schatten = 0, rang = 1000, gitter, tiefe = 4, faeden = 4, regeln = REGELN, minZeilen = 0 }) {
-  const { K } = t.meta, z = zeilen(t, RUNDEN[runde], rang), L = z.lernen, T = z.test, B = bedingungen(t, L), p = partner(t, schatten, rang), W = Math.ceil(L.length / 64), lernMonate = new Set(L.map((x) => x[1])).size;
-  const V = ZIELE.map((y) => werte(t, L, y, p, z.ersterTest)), VT = ZIELE.map((y) => werte(t, T, y, p));
+export function lauf(t, { runde, schatten = 0, rang = 1000, von = 1, branche = false, gitter, tiefe = 4, faeden = 4, regeln = REGELN, minZeilen = 0 }) {
+  const { K } = t.meta, z = zeilen(t, RUNDEN[runde], rang, von), feld = branche ? branchen(t) : null, L = z.lernen, T = z.test, B = bedingungen(t, L), p = partner(t, schatten, rang, von), W = Math.ceil(L.length / 64), lernMonate = new Set(L.map((x) => x[1])).size;
+  const V = ZIELE.map((y) => werte(t, L, y, p, z.ersterTest, feld)), VT = ZIELE.map((y) => werte(t, T, y, p, Infinity, feld));
   const bit = (n) => new Uint32Array(n * W * 2), setze = (a, o, i) => { a[o * W * 2 + (i >>> 5)] |= 1 << (i & 31); }, bed = bit(B.length), gue = bit(ZIELE.length), ebe = bit(ZIELE.length * EBENEN), mu = new Float64Array(ZIELE.length), sd = new Float64Array(ZIELE.length), deckel = [];
   B.forEach((b, k) => { for (let i = 0; i < L.length; i++) if (trifft(t.P[L[i][0] * K + b.j], b)) setze(bed, k, i); });
   V.forEach((v, h) => {
     const da = v.filter(ok), lo = quantil(da, 0.02), hi = ZIELE[h].gewinner ? 1 : quantil(da, 0.98); deckel.push(hi); let s = 0, s2 = 0, n = 0;
-    for (let i = 0; i < v.length; i++) if (ok(v[i])) { const q = ZIELE[h].gewinner ? (v[i] > 0.5 ? STUFEN : 0) : Math.round(STUFEN * Math.max(0, Math.min(1, (v[i] - lo) / (hi - lo)))); setze(gue, h, i); for (let e = 0; e < EBENEN; e++) if (q >> e & 1) setze(ebe, h * EBENEN + e, i); s += q; s2 += q * q; n++; }
+    for (let i = 0; i < v.length; i++) if (ok(v[i])) { const q = ZIELE[h].gewinner ? (t.R[p[L[i][0]] * t.meta.horizonte.length + ZIELE[h].j] >= ZIELE[h].gewinner ? STUFEN : 0) : Math.round(STUFEN * Math.max(0, Math.min(1, (v[i] - lo) / (hi - lo)))); setze(gue, h, i); for (let e = 0; e < EBENEN; e++) if (q >> e & 1) setze(ebe, h * EBENEN + e, i); s += q; s2 += q * q; n++; }
     mu[h] = s / n; sd[h] = Math.sqrt(Math.max(1e-9, s2 / n - mu[h] ** 2));
   });
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "gitter-")), ein = path.join(dir, "ein"), aus = path.join(dir, "aus"), roh = (a) => Buffer.from(a.buffer, a.byteOffset, a.byteLength), fd = fs.openSync(ein, "w");
@@ -80,7 +84,7 @@ export function lauf(t, { runde, schatten = 0, rang = 1000, gitter, tiefe = 4, f
     const reihe = [...je].sort((a, d) => a[0] - d[0]).map(([e, s]) => ({ monat: t.meta.monate[e].date, vorsprung: s.v / s.w, rendite: s.r / s.w, kosten: s.k / s.w, spy: t.meta.monate[e].spy[y.j], titel: s.n }));
     return { ziel: y.id, h: y.h, kandidaten: gut.length, besterLernT: gut[0]?.t ?? null, einzelnVorn: einzeln.filter((x) => x.test.mittel > 0).length, einzeln, reihe };
   });
-  return { schema: "vu-grosssuche-lauf-1", label: "Forschung, nicht zertifiziert", runde, schatten, rang, tiefe, bedingungen: B.length, lernZeilen: L.length, testZeilen: T.length, geprueft, ziele };
+  return { schema: "vu-grosssuche-lauf-1", label: "Forschung, nicht zertifiziert", runde, schatten, rang, von, branche, tiefe, bedingungen: B.length, lernZeilen: L.length, testZeilen: T.length, geprueft, ziele };
 }
 /** Block-Bootstrap einseitig: Anteil der Ziehungen, deren zentriertes Mittel den gemessenen Vorsprung erreicht. */
 export function blockP(v, block, zuege = 4999) { const n = v.length; if (n < 2 * block) return null; const a = v.reduce((x, y) => x + y, 0) / n, z = zufall(20261227); let g = 1; for (let k = 0; k < zuege; k++) { let s = 0, m = 0; while (m < n) { const o = Math.floor(z() * n); for (let i = 0; i < block && m < n; i++, m++) s += v[(o + i) % n] - a; } if (s / n >= a) g++; } return g / (zuege + 1); }
@@ -94,11 +98,11 @@ export function fazit(laeufe) {
   });
   const o = ziele.map((z, i) => [z.p ?? 1, i]).sort((a, b) => a[0] - b[0]); let v = 0; o.forEach(([p, i], k) => { v = Math.max(v, Math.min(1, p * (ziele.length - k))); ziele[i].pHolm = v; });
   for (const z of ziele) z.bestanden = z.vorsprungJeZeitraum > 0 && z.jahreVorn >= 0.6 * z.jahre && z.pHolm < 0.05 && z.pSchatten !== null && z.pSchatten <= 0.1 && z.runden.every((r) => r.einzelnVorn > r.regeln / 2);
-  return { schema: "vu-grosssuche-1", label: "Forschung, nicht zertifiziert", geprueft: laeufe.reduce((a, l) => a + l.geprueft, 0), geprueftEcht: laeufe.filter((l) => !l.schatten).reduce((a, l) => a + l.geprueft, 0), bedingungen: laeufe.map((l) => l.bedingungen).reduce((a, b) => Math.max(a, b), 0), rang: laeufe[0].rang, schatten: schatten.length, ziele };
+  return { schema: "vu-grosssuche-1", label: "Forschung, nicht zertifiziert", geprueft: laeufe.reduce((a, l) => a + l.geprueft, 0), geprueftEcht: laeufe.filter((l) => !l.schatten).reduce((a, l) => a + l.geprueft, 0), bedingungen: laeufe.map((l) => l.bedingungen).reduce((a, b) => Math.max(a, b), 0), rang: laeufe[0].rang, von: laeufe[0].von, branche: laeufe[0].branche, schatten: schatten.length, ziele };
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
   const arg = (n, d) => { const a = process.argv.find((x) => x.startsWith("--" + n + "=")); return a ? a.slice(n.length + 3) : d; };
-  if (process.argv[2] === "lauf") { const r = lauf(lesen(arg("tafel")), { runde: +arg("runde"), schatten: +arg("schatten", 0), rang: +arg("rang", 1000), tiefe: +arg("tiefe", 4), faeden: +arg("faeden", 4), gitter: arg("gitter") }); fs.writeFileSync(arg("out"), JSON.stringify(r)); console.log("SUCHE " + JSON.stringify({ ...r, ziele: r.ziele.map((z) => ({ ziel: z.ziel, besterLernT: z.besterLernT, regeln: z.einzeln.length, einzelnVorn: z.einzelnVorn })) })); }
+  if (process.argv[2] === "lauf") { const r = lauf(lesen(arg("tafel")), { runde: +arg("runde"), schatten: +arg("schatten", 0), rang: +arg("rang", 1000), von: +arg("von", 1), branche: arg("branche") === "1", tiefe: +arg("tiefe", 4), faeden: +arg("faeden", 4), gitter: arg("gitter") }); fs.writeFileSync(arg("out"), JSON.stringify(r)); console.log("SUCHE " + JSON.stringify({ ...r, ziele: r.ziele.map((z) => ({ ziel: z.ziel, besterLernT: z.besterLernT, regeln: z.einzeln.length, einzelnVorn: z.einzelnVorn })) })); }
   else if (process.argv[2] === "fazit") { const d = arg("ein"), r = fazit(fs.readdirSync(d, { recursive: true }).filter((f) => /lauf-[\w-]+\.json$/.test(f)).map((f) => JSON.parse(fs.readFileSync(path.join(d, f), "utf8")))); fs.writeFileSync(arg("out"), JSON.stringify(r, null, 1)); console.log("GROSSSUCHE " + JSON.stringify(r)); }
   else { console.error("lauf oder fazit"); process.exit(2); }
 }
