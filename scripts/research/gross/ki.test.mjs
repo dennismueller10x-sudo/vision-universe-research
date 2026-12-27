@@ -19,5 +19,5 @@ test("Merkmalssaetze trennen Kurs und Berichte, Mischsignale fehlen", () => {
 });
 test("Ridge trifft bekannte Gewichte", () => { const z = zufall(3), X = Array.from({ length: 4000 }, () => [z(), z()]), r = ridge(X, X.map((x) => 2 * x[0] - x[1]), 1e-6); assert.ok(Math.abs(r.b[0] - 2) < 0.01 && Math.abs(r.b[1] + 1) < 0.01); });
 test("Gewinner: Merkmal vor dem Anstieg wird erkannt", () => {
-  const t = tafel(0.01), g = gewinner(t)[0]; assert.equal(g.zeilen[0].merkmal, "gewinnWende"); assert.ok(g.zeilen[0].faktorBis2017 > 2 && g.zeilen[0].faktorAb2018 === null || g.zeilen[0].faktorBis2017 > 2); assert.equal(akte(t, "T3").length, 108); assert.equal(akte(t, "XX"), null);
+  const t = tafel(0.01), g = gewinner(t)[0]; assert.equal(g.zeilen[0].merkmal, "gewinnWende"); assert.ok(g.zeilen[0].faktorBis2017 > 2 && g.zeilen[0].faktorAb2018 === null || g.zeilen[0].faktorBis2017 > 2); assert.ok(g.zeilen[0].renditeMehr[0] > 0.5); assert.equal(akte(t, "T3").length, 108); assert.equal(akte(t, "XX"), null);
 });
