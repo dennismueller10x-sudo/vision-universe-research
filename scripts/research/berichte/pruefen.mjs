@@ -26,6 +26,12 @@ for (const f of liste) f.aussagen = f.aussagen.filter((a) => {
   console.log("UNBELEGT " + (f.ticker || f.id) + " | " + a.titel + (falsch[0] ? " | " + falsch[0].accn + ": " + String(falsch[0].zitat).slice(0, 140) : " | ohne Beleg"));
   return false;
 });
+/* Verbindungen (Feld "netz", LESEREGELN Punkt 8): gleiches Zitatgebot. */
+for (const f of liste) if (f.netz) f.netz = f.netz.filter((v) => {
+  if (pruefer(String(v.accn))(v.zitat || "")) { ok++; return true; }
+  schlecht++; console.log("UNBELEGT NETZ " + (f.ticker || f.id) + " | " + v.firma + " | " + String(v.zitat).slice(0, 140));
+  return false;
+});
 if (arg("sauber")) fs.writeFileSync(arg("sauber"), JSON.stringify(liste, null, 1));
 console.log("belegt " + ok + ", unbelegt " + schlecht);
 process.exit(schlecht ? 1 : 0);

@@ -142,9 +142,10 @@ for p in sorted(glob.glob(S+'netz/alle/gep/aus-*.json')):
     if p2.startswith('x:'):nm.setdefault(p2,p2[2:])
     ST.setdefault(p2,collections.Counter())[(e['kurz'] or '')[:10]]+=1
     q='SEC-Meldung' if 'sec.gov' in (e['url'] or '') and not (e['nach'] or '').startswith('bericht') else re.split(r' \(| /',e['quelle'] or '')[0][:40] or 'Firmenmitteilung'
+    if re.search(r'10-?K|jahresbericht|annual report',e['quelle'] or '',re.I) or (e['nach'] or '').startswith('bericht'):q='Jahresbericht'
     v=e['anteil'] if art in('kunde','lieferant') else None
     if v and not re.search(r'(?<![\d.])'+re.escape('%g'%float(v))+r'(?!\d|\.\d)',e['zitat']):st['ohne Zahl']+=1;v=None
-    w=e['was'].replace('NVIDIA','Nvidia');d=e['datum'] or ''
+    q=q.replace('NVIDIA','Nvidia');w=e['was'].replace('NVIDIA','Nvidia');d=e['datum'] or ''
     x=[g,{'kunde':0,'lieferant':1,'beteiligung':2,'gehalten':2,'gemeinsam':3}[art],p2,float(v) if v else None,('Miete' if re.search(r'\b(rent|ABR|ABMR|lease)',e['zitat']+e['was'].replace('Miet','rent'),re.I) else 'Umsatz') if v else None,e.get('jahr'),w,e['zitat'],e['url'],d,q,1 if e['angekuendigt'] else 0]
     if art=='gehalten' or (v and art=='lieferant'):x[0],x[2]=p2,g
     if v and art=='lieferant':x[1]=0
@@ -192,7 +193,7 @@ for t,c in ST.items():
   if y:KURZ[t]=y[0]
   elif t in KURZ and t in G:
     w=nm[t].split();KURZ[t]=nm[t] if len(nm[t])<11 else w[0] if 3<len(w[0])<11 else t
-KURZ.update({'BRK-B':'Berkshire','KO':'Coca-Cola','CMCSA':'Comcast','JNJ':'J&J','PG':'P&G'})
+KURZ.update({'COKE':'Coke Cons.','QSR':'RBI','CW':'Curtiss-W.','ANT':'Anthropic','HONA':'Honeyw. A.','BRK-B':'Berkshire','KO':'Coca-Cola','CMCSA':'Comcast','JNJ':'J&J','PG':'P&G'})
 ben={t for x in D for t in(x[0],x[2])};nm={t:v for t,v in nm.items() if t in ben};KURZ={t:v for t,v in KURZ.items() if t in ben}
 print('ohne Namen',[t for t,v in nm.items() if v==t]);json.dump({'n':nm,'e':D,'k':KURZ},open(S+'entwurf6/daten.json','w'),ensure_ascii=False,separators=(',',':'))
 js=open(S+'netz6.js').read().replace('/*DATEN*/',json.dumps({'n':nm,'e':D,'k':KURZ},ensure_ascii=False,separators=(',',':')).replace('</','<\\/'))
