@@ -1,8 +1,8 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "AAME",
-  "stand": "2026-12-09",
-  "datenstand": "2025-12-31",
+  "stand": "2026-12-27",
+  "datenstand": "2026-03-31",
   "hook": "Medicare-Zusatzschutz und *Autoversicherung* unter einem Dach.",
   "satz": "Atlantic American aus Atlanta bündelt zwei Versicherer: Bankers Fidelity für Leben und Gesundheit und American Southern für Sach- und Autoversicherungen.",
   "karte": "Kleine Versicherungsholding",
@@ -65,7 +65,7 @@
       "icon": "clock",
       "titel": "Verspätete Berichte",
       "kurz": "Nasdaq-Verfahren läuft.",
-      "text": "Den Jahresbericht 2025 reichte das Unternehmen erst am 16.10.2026 ein. Nasdaq beschloss ein Delisting; Anhörung vor dem Panel am 01.12.2026. Auch der Q3-Bericht 2026 fehlte."
+      "text": "Der Q1-Bericht 2026 kam erst am 14.12.2026. Nasdaq leitete ein Delisting ein; die Anhörung war für den 1. Dezember 2026 angesetzt. Q2 und Q3 fehlten noch."
     },
     {
       "icon": "car",
@@ -90,6 +90,10 @@
     "richtig": 1,
     "text": "Bankers Fidelity brachte 2025 121,7 von 210,4 Mio. $ Umsatz und den größten Gewinn vor Steuern."
   },
+  "zuletzt": [
+    { "datum": "2026-12-14", "art": "ergebnis", "text": "Erstes Quartal 2026: Umsatz 54,9 Mio. $ nach 50,1 Mio. $ im Vorjahresquartal, Nettogewinn 4,1 Mio. $ nach 0,4 Mio. $.", "beleg": [4, 5] },
+    { "datum": "2026-11-30", "art": "boerse", "text": "Die Firma meldete erneut den Delisting-Bescheid der Nasdaq vom 16.10.2026 wegen fehlender Berichte; sie wollte eine Anhörung beantragen.", "beleg": [6] }
+  ],
   "belege": [
     {
       "titel": "Atlantic American: Jahresbericht Form 10-K für 2025 (Note 18, Segmente)",
@@ -110,6 +114,9 @@
       "titel": "Atlantic American: Nasdaq-Panel, Anhörung 1. Dezember 2026 (Form 8-K vom 19.11.2026)",
       "url": "https://www.sec.gov/Archives/edgar/data/8177/000114036126044918/ef20085977_8k.htm",
       "abgerufen": "2026-12-09"
-    }
+    },
+    { "titel": "Atlantic American: Umsatz aus den SEC-Daten (XBRL), Quartalsbericht zum 31.03.2026", "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000008177/us-gaap/Revenues.json", "abgerufen": "2026-12-27" },
+    { "titel": "Atlantic American: Nettogewinn aus den SEC-Daten (XBRL), Quartalsbericht zum 31.03.2026", "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000008177/us-gaap/NetIncomeLoss.json", "abgerufen": "2026-12-27" },
+    { "titel": "Atlantic American: Expected Nasdaq Staff Delisting Determination (GlobeNewswire, 30.11.2026)", "url": "https://finviz.com/news/428141/atlantic-american-corporation-receives-expected-nasdaq-staff-delisting-determination-related-to-delayed-filing-of-periodic-reports", "abgerufen": "2026-12-27" }
   ]
 }

@@ -3,7 +3,7 @@
  "methodologyVersion": "vu-factor-evidence-2.0.0",
  "derivedFrom": "quant-v2.5.0",
  "changeMethodologyVersion": "vu-change-1.0.0",
- "generatedAt": "2026-12-25T17:48:17.000Z",
+ "generatedAt": "2026-12-27T10:52:16.000Z",
  "asOf": "2026-12-24",
  "publication": {
   "compositeAllowed": false,
@@ -827,8 +827,8 @@
   "recomputationDrift": {
    "asOf": "2026-12-24",
    "publishedHash": "cbe41bccb1c2cabc",
-   "recomputedHash": "4e200fa30db59015",
-   "rowsDiffering": 428,
+   "recomputedHash": "8bf43e7897e0ec72",
+   "rowsDiffering": 435,
    "rowsTotal": 5667,
    "note": "Die veroeffentlichte Beobachtung bleibt unveraendert. Sie wurde an diesem Stichtag veroeffentlicht und wird nicht durch eine heutige Neuberechnung ersetzt."
   }
@@ -837,7 +837,7 @@
  "source": {
   "priceFactors": {
    "engine": "market-factors-1.0.0",
-   "generatedAt": "2026-12-24T23:31:23.311Z",
+   "generatedAt": "2026-12-26T12:01:29.517Z",
    "securities": 5670,
    "benchmark": {
     "id": "SPY",
@@ -869,7 +869,7 @@
   },
   "productUniverse": {
    "file": "quant/data/market/security-master/eligibility.json",
-   "sha256": "57840f2563276979c2888f2a8ab471090b2666dd8b4c2b4eaec5c28d005994a2"
+   "sha256": "93fbd830b1ab1c4156258dfaa3b39e5ae079f7a2c8b2f9c5d3f1b2ce70a09675"
   }
  },
  "notAnEquityListing": {
@@ -897,8 +897,8 @@
   "published": 5667,
   "withFundamentals": 5222,
   "withMarketCap": 3864,
-  "quotesFromPublishedSeries": 411,
-  "withMarketCapFromPublishedSeries": 177
+  "quotesFromPublishedSeries": 410,
+  "withMarketCapFromPublishedSeries": 176
  },
  "factorStates": {
   "quality": {
@@ -1063,6 +1063,6 @@
   "SHARE_COUNT_SCALE_SUSPECT": 4,
   "NOT_AN_EQUITY_LISTING:PREFERRED": 3
  },
- "runtimeMs": 27771,
- "contentHash": "862f6b8603fe31b0"
+ "runtimeMs": 22355,
+ "contentHash": "42d0b8e229eece38"
 }

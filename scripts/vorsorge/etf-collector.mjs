@@ -26,6 +26,7 @@ import { ADAPTERS as BASE_ADAPTERS, BRAND_TO_ADAPTER, adapterForName, makeHttp, 
 import { kidCandidates, eptSources, readEptSri } from "./lib/kid-search.mjs";
 import { xlsxRows } from "./lib/xlsx.mjs";
 import { EXTRA_ADAPTERS } from "./lib/issuers-extra.mjs";
+import { ZIELGRUPPE } from "./lib/issuers-zielgruppe.mjs";
 const ADAPTERS = { ...BASE_ADAPTERS, ...EXTRA_ADAPTERS };
 import { performance, toEur, parseEcbHist, splitAdjust, cleanSeries } from "./lib/performance.mjs";
 
@@ -119,7 +120,7 @@ async function main() {
 
   // Ein HTTP-Client je Emittent: Emittenten laufen parallel, innerhalb eines Emittenten mit Abstand.
   const spacing = Number(a["spacing-ms"] || COLLECTOR_LIMITS.spacingMs);
-  const clients = Object.fromEntries(only.map((id) => [id, makeHttp({ spacingMs: id === "hanetf" ? Math.max(spacing, 4000) : spacing, log })]));
+  const clients = Object.fromEntries(only.map((id) => [id, makeHttp({ spacingMs: id === "hanetf" ? Math.max(spacing, 4000) : ZIELGRUPPE.has(id) ? Math.max(spacing, 1500) : spacing, sperreSofort: ZIELGRUPPE.has(id), log })]));
   const shared = makeHttp({ spacingMs: spacing, log });
   const indexes = {};
   await Promise.all(only.map(async (id) => {
@@ -131,7 +132,8 @@ async function main() {
   for (const isin of targets) {
     let id = only.find((x) => indexes[x].has(isin));
     if (!id) {
-      const brand = BRAND_TO_ADAPTER[issuerOf(byIsin.get(isin)?.name)] || adapterForName(byIsin.get(isin)?.name) || adapterForName(esmaName.get(isin));
+      const esma = adapterForName(esmaName.get(isin)); // First Trust steht auf Xetra als "FT" wie Franklin Templeton
+      const brand = (esma === "firsttrust" && esma) || BRAND_TO_ADAPTER[issuerOf(byIsin.get(isin)?.name)] || adapterForName(byIsin.get(isin)?.name) || esma;
       if (brand && only.includes(brand)) id = brand;
     }
     if (id) assigned.set(isin, id); else unknown.push(isin);
@@ -214,7 +216,7 @@ async function main() {
     let captcha = 0;
     for (const isin of list) {
       const xr = byIsin.get(isin);
-      if (captcha >= 3) { failures.push({ isin, emittent: id, grund: "BOT_SCHUTZ_ABBRUCH" }); continue; }
+      if (captcha >= (ZIELGRUPPE.has(id) ? 1 : 3)) { failures.push({ isin, emittent: id, grund: "BOT_SCHUTZ_ABBRUCH" }); continue; }
       try {
         let meta = indexes[id].get(isin) || resolved.get(isin)?.meta || null;
         if (!meta && ADAPTERS[id].resolve) meta = await ADAPTERS[id].resolve(http, isin).catch(() => null);
@@ -231,7 +233,7 @@ async function main() {
         holdingsAll[isin] = res.holdings;
         if (++done % 25 === 0) console.log(`  ${done}/${assigned.size} erfasst`);
       } catch (e) {
-        if (/CAPTCHA|HTTP_403|HTTP_406/.test(e.message)) captcha++;
+        if (/CAPTCHA|HTTP_403|HTTP_406|HTTP_429/.test(e.message)) captcha++;
         failures.push({ isin, emittent: id, grund: String(e.message).split(":")[0].slice(0, 60) });
       }
     }

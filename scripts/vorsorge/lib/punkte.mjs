@@ -1,7 +1,7 @@
 /* Vorsorge · taegliche Kurse aus einzelnen Anteilswerten (27.12.2026).
 
    Manche Anbieter nennen den Anteilswert jeder Klasse taeglich, aber keine Reihe: iShares zeigt fuer Fonds unter einem Jahr
-   keinen Verlauf, Global X und Janus Henderson nur den letzten Wert, Goldman Sachs nur Monatswerte. Der Tageslauf
+   keinen Verlauf, Global X, Janus Henderson und Deka nur den letzten Wert, Goldman Sachs nur Monatswerte. Der Tageslauf
    (etf-nav-tag.mjs) sammelt diese Werte; hier setzen sie die Kursreihe der LS Exchange fort. Beides ist ohne Ausschuettungen.
 
    Kein Sprung durch den Wechsel: ab dem ersten gesammelten Anteilswert besteht die Reihe nur noch aus Anteilswerten, davor
@@ -12,7 +12,7 @@ import { cleanSeries, toEur } from "./performance.mjs";
 import { alter, ehrlichesEnde } from "./frische.mjs";
 
 /** Anbieter mit taeglichem Anteilswert ohne Reihe. */
-export const PUNKT_ANBIETER = new Set(["ishares", "globalx", "janus", "goldman"]);
+export const PUNKT_ANBIETER = new Set(["ishares", "globalx", "janus", "goldman", "deka"]);
 export const MIN_GEMEINSAM = 5, MAX_NIVEAU = 0.03, MAX_STREUUNG = 0.015, MAX_LUECKE = 3, MAX_PUNKTE = 260;
 
 /** Zwei Staende eines Fonds zusammenfuehren (der spaetere gewinnt je Tag). Wechselt die Waehrung, zaehlt nur der spaetere. */
