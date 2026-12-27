@@ -34,3 +34,5 @@ Vorsprung zum Durchschnitt der 1.000 meistgehandelten US-Aktien, 2010 bis 2026. 
 ## Folgetest D (festgelegt nach dem These-Lauf und vor dem ersten eigenen Lauf)
 
 Bezahlt wird die **Veränderung**, nicht das bekannte Wachstum. `these.mjs --folge=1` schätzt deshalb (a) den Rangwechsel des Wachstums und (b) ob eine Firma neu ins oberste Fünftel kommt. Drei Fragen, zwei Ziele, zwei Größen ab Prüfjahr 2013: zwölf neue Versuche. Mit den sechs aus C zählt p × 18 < 0,05 und vorn vor und nach 2018.
+
+**Ergebnis Folgetest D (Lauf 52171346019, 27.12.2026): nicht bestanden.** Wer neu ins oberste Fünftel des Umsatzwachstums kommt, ist erkennbar (38 % Treffer statt 7 % Zufall). Die 25 besten Titel lagen nach Kosten 7,0 Punkte in 12 Monaten vorn (t 1,1; bis 2017 +1,0, ab 2018 +10,9), p einzeln 0,06, mit 18 Versuchen nicht belastbar. Alle anderen Varianten liegen darunter oder waren bis 2017 hinten.
