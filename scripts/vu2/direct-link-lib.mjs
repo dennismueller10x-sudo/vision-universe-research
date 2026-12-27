@@ -319,6 +319,21 @@ export function pageStamps(html) {
   return out;
 }
 
+/** SHA-256 (16 Zeichen) eines leeren Inhalts. Ein Browser kann fuer eine geladene Datei gelegentlich einen leeren Body melden
+ *  (WebKit, 26.12.2026: 1 von 60 Direktlinks, /assets/site-navigation.css) - das ist kein veralteter Stempel, sondern keine Messung. */
+export const EMPTY_BODY_HASH = 'e3b0c44298fc1c14';
+
+/** Leerer Body: genau einmal neu laden (refetch(stamp) -> Hash oder null). Bleibt er leer, markiert stamp.empty (assessRelease
+ *  meldet „leerer Body“); sonst gilt der neue Hash als gemessener Inhalt. Ein nicht leerer Body wird nie neu geladen. */
+export async function settleEmptyBody(stamp, refetch) {
+  if (stamp.received !== EMPTY_BODY_HASH) return stamp;
+  const again = await Promise.resolve().then(() => refetch(stamp)).catch(() => null);
+  stamp.reloaded = true;
+  if (!again || again === EMPTY_BODY_HASH) { stamp.empty = true; stamp.received = EMPTY_BODY_HASH; }
+  else { stamp.received = again; stamp.actual = again; }
+  return stamp;
+}
+
 /** Kennung: meta vu-release der Seite gegen /release-id.json, und jeder ?v=-Stempel einer geladenen Datei.
  *  meta: {product, content} | null; json: Inhalt von release-id.json | null;
  *  stamps: [{path, v, actual, fixed}] - fixed = die Seite selbst stempelt diesen Pfad (dann MUSS v der Hash der ausgelieferten
@@ -335,6 +350,7 @@ export function assessRelease({meta, json, product, stamps = [], known = []}) {
   }
   const productId = json && json.products && json.products[product];
   for (const s of stamps) {
+    if (s.empty || s.actual === EMPTY_BODY_HASH) { problems.push('leerer Body an ' + s.path + (s.reloaded ? ' (auch nach erneutem Laden)' : '') + ' - Stempel ?v=' + s.v + ' nicht messbar'); continue; }
     if (!s.actual) continue;
     const ok = s.fixed ? s.v === s.actual : (s.v === s.actual || s.v === productId || known.includes(s.v));
     if (!ok) problems.push('veralteter Stempel ?v=' + s.v + ' an ' + s.path + ' (Datei: ' + s.actual + ', Release-Kennung: ' + productId + ')');
