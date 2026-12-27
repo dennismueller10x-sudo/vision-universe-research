@@ -34,7 +34,7 @@ import { perfFromNav } from "../../../scripts/vorsorge/etf-collector.mjs";
 import { letzterSchluss, alter, ehrlichesEnde, kennzahl, istDuenn, NAV_ALT_TAGE, ERLOSCHEN_TAGE } from "../../../scripts/vorsorge/lib/frische.mjs";
 import { performance as perfOf, parseEcbHist } from "../../../scripts/vorsorge/lib/performance.mjs";
 import { mischePunkte, anschluss, fortschreiben } from "../../../scripts/vorsorge/lib/punkte.mjs";
-import { packWeekly, navInEuro, gepruefteReihe, tickerZuordnung } from "./lib/ucits-serie.mjs";
+import { packWeekly, navInEuro, waehrungAusKurs, gepruefteReihe, tickerZuordnung } from "./lib/ucits-serie.mjs";
 export { packWeekly };
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
@@ -375,8 +375,16 @@ async function main() {
   const FXJ = Object.fromEntries([...(ecb || new Map())].map(([c, r]) => [c, r.slice().sort((a, b) => (a[0] < b[0] ? -1 : 1))]));
 
   /* Wertentwicklung aus der NAV-Reihe (dieselbe Funktion wie im Sammler), damit sie immer zum gezeigten Stand gehoert. */
-  for (const [isin, nav] of Object.entries(navs)) {
-    const f = fonds.get(isin), cur = nav.waehrung || f?.waehrung || null;
+  for (const [isin, nav0] of Object.entries(navs)) {
+    const f = fonds.get(isin);
+    let nav = nav0;
+    if (f && !nav.waehrung && !f.waehrung) {
+      // Waehrung unbekannt: am LS-Kurs erkennen; sonst zaehlt die LS-Reihe (keine Dollarwerte als Euro ausgeben).
+      const w = waehrungAusKurs(nav, lsx[isin], ecb);
+      if (!w) { delete navs[isin]; fonds.set(isin, { ...f, wertentwicklung: null }); continue; }
+      nav = navs[isin] = { ...nav, waehrung: w };
+    }
+    const cur = nav.waehrung || f?.waehrung || null;
     if (!f || (cur && cur !== "EUR" && !ecb?.get(cur))) continue; // ohne EZB-Reihe: Wert des Sammlers, falls vorhanden
     fonds.set(isin, { ...f, wertentwicklung: perfFromNav({ nav, fakten: f }, ecb, f.emittent) });
   }

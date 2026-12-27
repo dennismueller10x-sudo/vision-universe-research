@@ -101,9 +101,14 @@ HTTP 403. Deshalb höchstens 600 Anfragen je Tag (`LS_TAGESBUDGET`), nie mehrere
 - Ganze Reihe neu lesbar: BNP Paribas (45, gefragt wird jetzt in der Währung der Klasse) und Invesco (113, zweiter Dateiaufbau und `&amp;` im Namen).
 - Nur der letzte Wert je Tag: der NAV-Lauf sammelt ihn in `punkte.json` (Teil des letzten guten Stands), der Bau setzt die LS-Reihe
   damit fort (`scripts/vorsorge/lib/punkte.mjs`): ab dem ersten gesammelten Tag nur Anteilswerte, davor nur LS-Kurse, verbunden über das mittlere
-  Verhältnis von mindestens 3 gemeinsamen Tagen. Weicht das Niveau um mehr als 3 % oder im Mittel ein Tag um mehr als 1,5 % ab
+  Verhältnis von mindestens 5 gemeinsamen Tagen. Weicht das Niveau um mehr als 3 % oder im Mittel ein Tag um mehr als 1,5 % ab
   (falsche Währung, Split), bleibt es bei der LS Exchange. Die LS-Reihe wird alle 20 Handelstage nachgezogen; stockt der Anbieter, sofort wieder.
   Die ETF-Seite nennt den Tag des Wechsels.
+- Anteilswert und LS-Kurs desselben Tags sind verschiedene Uhrzeiten: Schwellenländer-Fonds bewerten zum Schluss in Asien, die LS schließt
+  um 23 Uhr. Am 23.11.2026 lagen dadurch bis zu 5 % dazwischen, bei allen Anbietern gleich. Fehlt am Basistag ein Anteilswert (BNP und
+  andere am 23.06., Feiertag in Luxemburg), zählt der letzte davor. Beides verschiebt 1M und 6M um einige Punkte und ist kein Fehler.
+- Währung einer NAV-Reihe ist die der **Anteilsklasse**, nicht die des Fonds: iShares aus der Fondsliste, Ossiam aus dem Namen; nennt der Anbieter
+  keine (HANetf), entscheidet der Vergleich mit dem LS-Kurs, sonst gilt die LS-Reihe. Bis 27.12.2026 waren 128 iShares-ETFs falsch umgerechnet.
 - Es bleiben rund 860 ETFs an der LS Exchange, 600 Abrufe je Tag reichen für zwei Drittel. Ohne NAV: UBS 190, Vanguard 101, WisdomTree 81,
   L&G 59, First Trust 53, Fidelity 45 (Sperre oder HTTP 403, `docs/ETF_DATA_RIGHTS.md` Punkt 5), Deka 55 (Reihe nur nach Anlegertyp-Auswahl),
   iShares 32 und Amundi 31 (nicht auf der deutschen Seite), der Rest kleine Häuser ohne Adapter.
@@ -126,4 +131,4 @@ Regeln (`scripts/vorsorge/lib/frische.mjs`):
 - Verliert ein Bau mehr als 10 % der ETFs mit Wertentwicklung (EZB- oder Anbieterausfall), wird er nicht geschrieben.
 
 Tests: `products/vorsorge/tests/ucits.test.mjs` (UC-1 bis UC-7), `products/vorsorge/tests/etf-frische.test.mjs` (FR-1 bis FR-9),
-`products/vorsorge/tests/etf-nav-punkte.test.mjs` (NP-1 bis NP-6).
+`products/vorsorge/tests/etf-nav-punkte.test.mjs` (NP-1 bis NP-8).

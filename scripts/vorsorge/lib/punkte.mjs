@@ -13,7 +13,7 @@ import { alter, ehrlichesEnde } from "./frische.mjs";
 
 /** Anbieter mit taeglichem Anteilswert ohne Reihe. */
 export const PUNKT_ANBIETER = new Set(["ishares", "globalx", "janus", "goldman"]);
-export const MIN_GEMEINSAM = 3, MAX_NIVEAU = 0.03, MAX_STREUUNG = 0.015, MAX_LUECKE = 3, MAX_PUNKTE = 260;
+export const MIN_GEMEINSAM = 5, MAX_NIVEAU = 0.03, MAX_STREUUNG = 0.015, MAX_LUECKE = 3, MAX_PUNKTE = 260;
 
 /** Zwei Staende eines Fonds zusammenfuehren (der spaetere gewinnt je Tag). Wechselt die Waehrung, zaehlt nur der spaetere. */
 export function mischePunkte(a, b) {

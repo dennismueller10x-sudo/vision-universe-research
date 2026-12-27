@@ -1,11 +1,12 @@
 /* Mehr ETFs mit taeglichem Kurs vom Anbieter (27.12.2026): BNP-Klassenwaehrung, Invesco-Dateiaufbau, gesammelte Anteilswerte. */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { ADAPTERS, bnpWaehrung, invSpalte, adapterForName } from "../../../scripts/vorsorge/lib/issuers.mjs";
+import { ADAPTERS, bnpWaehrung, invSpalte, ossWaehrung, adapterForName } from "../../../scripts/vorsorge/lib/issuers.mjs";
 import { anschluss, fortschreiben as fortsetzen, mischePunkte, abschnitt } from "../../../scripts/vorsorge/lib/punkte.mjs";
-import { sammlePunkte } from "../../../scripts/vorsorge/etf-nav-tag.mjs";
+import { sammlePunkte, frischeAnbieter } from "../../../scripts/vorsorge/etf-nav-tag.mjs";
 import { abrufPlan } from "../../../scripts/vorsorge/lsx-prices.mjs";
 import { istDuenn } from "../../../scripts/vorsorge/lib/frische.mjs";
+import { waehrungAusKurs } from "../producer/lib/ucits-serie.mjs";
 import { performance } from "../../../scripts/vorsorge/lib/performance.mjs";
 
 test("NP-1 · BNP: gefragt wird in der Waehrung der Klasse, nicht des Teilfonds", async () => {
@@ -49,7 +50,7 @@ test("NP-4 · fortsetzen nur, wenn es stimmt: Waehrung, Split, Luecke, Ueberlapp
   assert.equal(fortschreiben(lx, { waehrung: "USD", punkte: nav(1).punkte }, { heute, ecb: null }), null, "ohne EZB-Kurs");
   const split = nav(1); split.punkte.at(-1)[1] /= 10;
   assert.equal(fortschreiben(lx, split, { heute }), null, "Split nach dem letzten LS-Kurs");
-  assert.equal(fortschreiben(lx, nav(1, tage.slice(4)), { heute }), null, "nur zwei gemeinsame Tage");
+  assert.equal(fortschreiben(lx, nav(1, tage.slice(2)), { heute }), null, "nur vier gemeinsame Tage");
   assert.equal(fortschreiben(lx, nav(1, tage.slice(0, 6)), { heute }), null, "nichts Neueres als die LS-Reihe");
   assert.equal(anschluss(lx, nav(1, tage.slice(0, 6)), { heute }).bis, "2026-12-21", "der Anschluss steht trotzdem (kein weiterer LS-Abruf noetig)");
   assert.equal(fortschreiben({ reihe: lx.tage }, nav(1), { heute }), null, "ohne Tageswerte der LS");
@@ -77,4 +78,24 @@ test("NP-6 · LS-Plan: fortgesetzte ETFs kosten keinen Abruf, nach 20 Handelstag
   assert.deepEqual([e("2027-02-03", "2027-02-01").B, e("2027-02-03", "2027-02-01").E], [1, 0], "Anbieter stockt");
   assert.equal(istDuenn([["2026-09-30", 1], ["2026-10-31", 1], ["2026-11-30", 1]]), true);
   assert.equal(istDuenn(tage.map((d) => [d, 1])), false);
+});
+
+test("NP-7 · Klassenwaehrung statt Fondswaehrung: iShares EUR Hedged und Ossiam (EUR) werden nicht aus Dollar umgerechnet", async () => {
+  const reihe = [["2026-12-22", 100], ["2026-12-23", 101]];
+  const idx = await ADAPTERS.ishares.index({ req: async () => ({ 1: { isin: "IE00BYVQ9F29", portfolioId: 1, fundName: "iShares NASDAQ 100 UCITS ETF", seriesBaseCurrencyCode: "EUR" } }) });
+  assert.equal(idx.get("IE00BYVQ9F29").navWaehrung, "EUR");
+  const alt = { isin: "X", fonds: { ertragsverwendung: "thesaurierend" }, nav: { art: "gesamtrendite", reihe, roh: ["2026-12-23", 10] } };
+  const r = await frischeAnbieter("ishares", [alt], { http: { count: 0 }, heute, adapter: { index: async () => new Map([["X", { id: 1, stichtag: "2026-12-24", navWert: 10.1, navWaehrung: "EUR" }]]) } });
+  assert.equal(r.neu.get("X").waehrung, "EUR"); assert.equal(r.neu.get("X").reihe.length, 3);
+  assert.deepEqual(["Ossiam Bloomberg USA PAB UCITS ETF - 1A (EUR)", "OSSIAM MSCI World UCITS ETF 1C USD", "Ossiam EUR Govies UCITS ETF"].map(ossWaehrung), ["EUR", "USD", null]);
+});
+
+test("NP-8 · Anbieter nennt keine Waehrung (HANetf): der LS-Kurs entscheidet, unklar heisst null", () => {
+  const ecb = new Map([["USD", tage.map((d) => [d, 1.07])], ["GBP", tage.map((d) => [d, 0.87])]]), lsr = { reihe: tage.map((d, i) => [d, 10 + i * 0.1]) };
+  const n = (f, art = "nav") => ({ art, reihe: lsr.reihe.map(([d, v]) => [d, v * f]) });
+  assert.equal(waehrungAusKurs(n(1.07 * 1.003), lsr, ecb), "USD");
+  assert.equal(waehrungAusKurs(n(0.998), lsr, ecb), "EUR");
+  assert.equal(waehrungAusKurs(n(1.035), lsr, ecb), null, "zwischen Euro und Dollar");
+  assert.equal(waehrungAusKurs(n(1.07, "gesamtrendite"), lsr, ecb), null, "Index statt Anteilswert");
+  assert.equal(waehrungAusKurs(n(1.07), null, ecb), null, "ohne LS-Reihe");
 });

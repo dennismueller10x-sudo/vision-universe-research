@@ -103,6 +103,7 @@ export async function frischeAnbieter(id, liste, { http, heute, limit = Infinity
     index = (await versuch(() => adapter.index(http))) || new Map();
     for (const x of offen) {
       const meta = index.get(x.isin) || {};
+      if (id === "ishares" && meta.navWaehrung) x.nav = { ...x.nav, waehrung: meta.navWaehrung }; // Klassenwaehrung, auch bei fortgesetzten Reihen
       if (meta.stichtag && meta.stichtag <= letzter(x)) { b.ohneNeuen++; continue; }
       if (meta.navWert > 0 && (id === "hsbc" || (x.nav.art === "gesamtrendite" && thesaurierend(x.fonds)))) {
         // HSBC liefert reine Anteilswerte (auf zwei Stellen): Reihe und Anteilswert sind dieselbe Groesse.
@@ -113,7 +114,7 @@ export async function frischeAnbieter(id, liste, { http, heute, limit = Infinity
         if (z) { if (id === "hsbc") delete z.roh; setze(x, z); continue; }
       }
       if (!adapter.nav || (["ishares", "spdr", "vaneck", "franklin", "ossiam", "hanetf"].includes(id) && !meta.id)) { b.ohneNeuen++; continue; }
-      const n = await versuch(() => adapter.nav(http, x.isin, { ...meta, name: id === "invesco" ? x.fonds?.name : meta.name, waehrung: x.nav.waehrung }));
+      const n = await versuch(() => adapter.nav(http, x.isin, { ...meta, name: id === "invesco" || id === "ossiam" ? x.fonds?.name : meta.name, waehrung: x.nav.waehrung }));
       if (n === undefined && (b.gestoppt || Date.now() > bis)) break;
       if (n) setze(x, n);
     }

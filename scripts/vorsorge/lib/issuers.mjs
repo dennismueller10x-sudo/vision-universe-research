@@ -100,6 +100,8 @@ const ishares = {
   async nav(http, isin, meta) {
     const nav = ishNavSeries(dp(await ishComponent(http, meta.id, "performance"), "performance", "chart"));
     // Anteilswert zum Ende der Reihe: damit setzt der Tageslauf thesaurierende Klassen aus dem Sammelabruf fort.
+    // Die Reihe steht in der Waehrung der Anteilsklasse ("EUR Hedged" eines Dollarfonds: Euro), nicht in der des Fonds.
+    if (nav && meta.navWaehrung) nav.waehrung = meta.navWaehrung;
     if (nav && meta.stichtag && meta.navWert > 0 && nav.reihe.at(-1)[0] === meta.stichtag) nav.roh = [meta.stichtag, meta.navWert];
     return nav;
   },
@@ -594,7 +596,7 @@ const ossiam = {
   },
   async nav(http, isin, meta) {
     const h = await http.req(`${OSS}/front.shareClass/performanceHistory/${meta.id}`);
-    return Array.isArray(h) && h.length ? { art: "nav", reihe: h.map((x) => [parisDate(x.date), num(x.value)]) } : null;
+    return Array.isArray(h) && h.length ? { art: "nav", waehrung: ossWaehrung(meta.name), reihe: h.map((x) => [parisDate(x.date), num(x.value)]) } : null;
   },
   async fund(http, isin, meta) {
     const sc = meta.id;
@@ -616,7 +618,7 @@ const ossiam = {
       }
     } catch { /* Bestand optional */ }
     let nav = null;
-    try { nav = await this.nav(http, isin, meta); } catch { /* NAV optional */ }
+    try { nav = await this.nav(http, isin, { ...meta, name: fakten.name }); } catch { /* NAV optional */ }
     let kidUrl = null;
     try {
       const files = await http.req(`${OSS}/front.file/${sc}/germany/Retail%20client/EN`);
@@ -626,6 +628,8 @@ const ossiam = {
     return { fakten, holdings: { stand, positionen: pctRows(positionen) }, kidUrl, nav };
   },
 };
+/** Waehrung der Anteilsklasse am Namensende: "... UCITS ETF - 1A (EUR)", "... 1C USD". Der Fonds selbst kann in Dollar rechnen. */
+export const ossWaehrung = (name) => (/\b(EUR|USD|JPY|GBP|CHF)\)?\s*$/.exec(String(name || "")) || [])[1] || null;
 /** Ossiam liefert Mitternacht Paris als Epoch-ms. */
 function parisDate(ms) { return new Date(Number(ms) + 3 * 3600e3).toISOString().slice(0, 10); }
 
