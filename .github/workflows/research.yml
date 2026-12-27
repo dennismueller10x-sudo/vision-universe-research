@@ -24,6 +24,7 @@ name: Forschung (Buendel research)
 #   faktor-gewichte              neu (22.11.2026): Gewichtsvarianten mit Holdout und Q5-Q1-Robustheit, nur manuell, nur lesend
 #   faktor-prognose              neu (22.11.2026): IC/Q5-Q1/Holm je Faktor und Profil auf bereinigter Basis, nur manuell, nur lesend
 #   anpassung-diagnose           neu (22.11.2026): Faktorspruenge gesperrter Reihen offenlegen (R2, nur lesend), nur manuell
+#   berichte                     neu (27.12.2026): SEC-Geschaeftsberichte (Volltext) fuer die Leseforschung holen, nur manuell, nur lesend
 # Der Job `auswahl` bildet die Ausloeser der Quellen nach (Dispatch `teil`, Zeitplan am Cron, Push nach
 # Zweig/Pfad, workflow_run nach Name/Typ/Zweig, repository_dispatch nach Typ). Generiert, siehe A-Doc.
 
@@ -57,6 +58,7 @@ on:
           - faktor-prognose
           - faktor-gewichte
           - anpassung-diagnose
+          - berichte
           - edge2-paper
       mode:
         description: 'portfolio: Musterportfolios, versiegelter Holdout, EMA DEV/Archiv/Walk-Forward oder Backtest 2.0 (backtest2-smoke zuerst)'
@@ -118,6 +120,7 @@ jobs:
       faktor_prognose: ${{ steps.wahl.outputs.faktor_prognose }}
       faktor_gewichte: ${{ steps.wahl.outputs.faktor_gewichte }}
       anpassung_diagnose: ${{ steps.wahl.outputs.anpassung_diagnose }}
+      berichte: ${{ steps.wahl.outputs.berichte }}
       edge2_paper: ${{ steps.wahl.outputs.edge2_paper }}
     steps:
       - name: Teil waehlen
@@ -153,7 +156,7 @@ jobs:
           export PUSH_FILES PUSH_FILES_UNKNOWN
           python3 - <<'PY'
           import fnmatch, json, os, re
-          SPEC = json.loads(r"""{"anpassung-diagnose": {"crons": [], "dispatch": true, "required": []}, "delisting-probe": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"]}, "required": []}, "edge2-paper": {"crons": ["47 8 * * 6"], "dispatch": true, "required": []}, "elliott-register": {"crons": ["23 9 * * 6", "47 7 * * 0", "17 6 * * 1", "41 5 * * 3"], "dispatch": true, "required": []}, "emerging-leaders": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"]}, "required": []}, "etf-universum": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"], "paths": ["products/vorsorge/producer/**", "vorsorge/engines/**", ".github/workflows/research.yml"]}, "required": []}, "europa-esef": {"crons": [], "dispatch": true, "required": []}, "hausstrategie-forschung": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"]}, "required": []}, "labor": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"]}, "required": ["phase"]}, "muster-gesamtrendite": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"]}, "required": []}, "mustervolumen": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"]}, "required": []}, "portfolio": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"]}, "required": []}, "faktor-gewichte": {"crons": [], "dispatch": true, "required": []}, "faktor-prognose": {"crons": [], "dispatch": true, "required": []}, "quality-marge-pit": {"crons": [], "dispatch": true, "required": []}, "v13-archiv": {"crons": [], "dispatch": false, "push": {"branches": ["claude/**"]}, "required": []}, "vorsorge-etf": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"], "paths": ["products/vorsorge/producer/**", "vorsorge/engines/**", ".github/workflows/research.yml"]}, "required": []}, "vorsorge-recht": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"], "paths": [".github/workflows/research.yml", "products/vorsorge/producer/fetch-legal-sources.sh"]}, "required": []}}""")
+          SPEC = json.loads(r"""{"anpassung-diagnose": {"crons": [], "dispatch": true, "required": []}, "berichte": {"crons": [], "dispatch": true, "required": []}, "delisting-probe": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"]}, "required": []}, "edge2-paper": {"crons": ["47 8 * * 6"], "dispatch": true, "required": []}, "elliott-register": {"crons": ["23 9 * * 6", "47 7 * * 0", "17 6 * * 1", "41 5 * * 3"], "dispatch": true, "required": []}, "emerging-leaders": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"]}, "required": []}, "etf-universum": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"], "paths": ["products/vorsorge/producer/**", "vorsorge/engines/**", ".github/workflows/research.yml"]}, "required": []}, "europa-esef": {"crons": [], "dispatch": true, "required": []}, "hausstrategie-forschung": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"]}, "required": []}, "labor": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"]}, "required": ["phase"]}, "muster-gesamtrendite": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"]}, "required": []}, "mustervolumen": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"]}, "required": []}, "portfolio": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"]}, "required": []}, "faktor-gewichte": {"crons": [], "dispatch": true, "required": []}, "faktor-prognose": {"crons": [], "dispatch": true, "required": []}, "quality-marge-pit": {"crons": [], "dispatch": true, "required": []}, "v13-archiv": {"crons": [], "dispatch": false, "push": {"branches": ["claude/**"]}, "required": []}, "vorsorge-etf": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"], "paths": ["products/vorsorge/producer/**", "vorsorge/engines/**", ".github/workflows/research.yml"]}, "required": []}, "vorsorge-recht": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"], "paths": [".github/workflows/research.yml", "products/vorsorge/producer/fetch-legal-sources.sh"]}, "required": []}}""")
           ev, ref = os.environ.get("EVENT", ""), os.environ.get("REF", "")
           def glob_re(p):
               # GitHub-Filtermuster: ** beliebig, * ohne '/', ? ein Zeichen, [..] Klasse; Praefix '!' = Ausschluss
@@ -2383,4 +2386,50 @@ jobs:
         with:
           name: anpassung-diagnose-${{ github.run_id }}
           path: ${{ runner.temp }}/anpassung
+          retention-days: 30
+
+  # --- berichte: neu (27.12.2026, Owner-Auftrag): Volltexte der Geschaeftsberichte (10-K, 10-Q) fuer die Leseforschung
+  # (scripts/research/berichte). Der Absender fuer die SEC kommt nur aus dem Secret SEC_USER_AGENT; fehlt es, endet der
+  # Lauf mit Hinweis. Schreibt nichts ins Repository, Ergebnis als CI-Artefakt.
+  berichte:
+    needs: [auswahl]
+    if: needs.auswahl.outputs.berichte == 'true'
+    permissions: {contents: read}
+    concurrency:
+      group: berichte-${{ github.ref_name }}
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Absender vorhanden
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: |
+          set -euo pipefail
+          [ -n "$SEC_USER_AGENT" ] || { echo "::error::Secret SEC_USER_AGENT fehlt (Einstellungen > Secrets and variables > Actions)"; exit 1; }
+      - name: Tests und Auswahl
+        run: |
+          set -euo pipefail
+          node --test scripts/research/berichte/text.test.mjs
+          mkdir -p "$RUNNER_TEMP/berichte"
+          node scripts/research/berichte/auswahl.mjs --out="$RUNNER_TEMP/berichte/auswahl.json"
+      - name: Berichte holen und vergleichen
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: |
+          set -euo pipefail
+          node scripts/research/berichte/holen.mjs --ziel="$RUNNER_TEMP/berichte"
+          node scripts/research/berichte/vorbereiten.mjs --ziel="$RUNNER_TEMP/berichte"
+          rm -rf "$RUNNER_TEMP/berichte/roh"
+      - name: Texte als CI-Artefakt
+        uses: actions/upload-artifact@v4
+        with:
+          name: berichte-${{ github.run_id }}
+          path: ${{ runner.temp }}/berichte
           retention-days: 30
