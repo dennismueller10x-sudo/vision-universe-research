@@ -68,7 +68,7 @@ on:
         options: [portfolios, holdout-quant, ema-cluster-dev, ema-cluster-archive, ema-cluster-complete, backtest2-smoke, backtest2, backtest2-survivors, merkmale-smoke, merkmale, merkmale-berichte, merkmale-domino, merkmale-tafel, merkmale-wf-smoke, merkmale-wf, quant-varianten, quant-monitor, merkmale-trader-smoke, merkmale-trader, merkmale-familie-smoke, merkmale-familie, merkmale-ereignis-smoke, merkmale-ereignis, merkmale-traderwf-smoke, merkmale-traderwf, merkmale-rueckkauf-smoke, merkmale-rueckkauf, merkmale-laufen-smoke, merkmale-laufen, merkmale-laufenwf-smoke, merkmale-laufenwf, merkmale-nachlauf-smoke, merkmale-nachlauf, merkmale-ziel20-smoke, merkmale-ziel20, merkmale-grosssuche-smoke, merkmale-grosssuche, merkmale-konzentriert-smoke, merkmale-konzentriert, merkmale-monatslauf-smoke, merkmale-monatslauf, merkmale-quantstufen-smoke, merkmale-quantstufen, merkmale-mom2-smoke, merkmale-mom2-final, merkmale-ki-smoke, merkmale-ki, merkmale-bausteine, merkmale-universen, merkmale-treffer, merkmale-elliott, elliott-depot, elliott-lernrunde, elliott-ki, elliott-ki2, elliott-ki3]
       ema_archive_metadata: {description: 'EMA-Archiv/Vervollstaendigung: Pruefsummen und verschluesselte Dateischluessel, keine Klartextschluessel', required: false, default: '', type: string}
       reviewer_public_key_b64: {description: 'portfolio: Nur holdout-quant: oeffentlicher RSA-Schluessel (PEM, base64 in einer Zeile) der Steuerung', required: false, default: '', type: string}
-      phase: {description: 'labor: dev, test, holdout, qi-smoke oder qi (Studie Qualitaet + Insider); berichte: leer = Pilot, breit, rest, welt, neu, anlagen, ablage, historie, kunden, suche, these, these-folge oder these-pool', required: false, default: dev}
+      phase: {description: 'labor: dev, test, holdout, qi-smoke oder qi (Studie Qualitaet + Insider); berichte: leer = Pilot, breit, rest, welt, neu, anlagen, ablage, historie, kunden, suche, these, these-folge, these-pool oder these-profil', required: false, default: dev}
       max_weeks: {description: 'elliott-register: Hoechstens so viele fehlende Wochen nachholen (1-4)', default: '2'}
       job: {description: 'vorsorge-etf: probe | euprobe | nport | fundamentals', default: probe}
       limit: {description: 'etf-universum: Hoechstzahl neu abgefragter Ticker (0 = alle)', default: '0'}
@@ -2594,8 +2594,15 @@ jobs:
           mkdir -p "$RUNNER_TEMP/aus"
           node --max-old-space-size=13000 scripts/research/gross/gewinnerpool.mjs --tafel="$RUNNER_TEMP/tafel" --out="$RUNNER_TEMP/aus/pool.json"
           node --max-old-space-size=13000 scripts/research/gross/gewinner.mjs --tafel="$RUNNER_TEMP/tafel" --out="$RUNNER_TEMP/aus/gewinner.json" --akten=NVDA,PLTR,TSLA | cut -c1-300
+      # phase=these-profil: Folgetest F (drei Profile an Titeln Rang 1.001 bis 2.000, die keine Suche gesehen hat).
+      - name: Gewinner-Profile an kleineren Titeln pruefen
+        if: inputs.phase == 'these-profil'
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/aus"
+          node --max-old-space-size=13000 scripts/research/gross/gewinnerpool.mjs --profil=1 --tafel="$RUNNER_TEMP/tafel" --out="$RUNNER_TEMP/aus/profil.json"
       - name: These pruefen
-        if: inputs.phase != 'these-pool'
+        if: inputs.phase == 'these' || inputs.phase == 'these-folge'
         env:
           FOLGE: ${{ inputs.phase == 'these-folge' && '1' || '' }}
         run: |

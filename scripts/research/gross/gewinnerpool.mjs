@@ -3,7 +3,7 @@
    Forschung, nicht zertifiziert. Protokoll: PROTOKOLL.md. Regeln: gewinner-regeln.json (je Runde 100, nur aus den Jahren davor gelernt).
    Je Pruefmonat zaehlt jede Regel eine Stimme; gehalten werden die 25, 50 oder 100 Aktien mit den meisten Stimmen, 12 oder 24 Monate, nach Kosten.
    Vergleich mit allen Aktien und mit gleich stark schwankenden Aktien (unterstes Fuenftel lowVol), dazu Anteil verdreifacht, halbiert, Median.
-   Aufruf: gewinnerpool.mjs --tafel=<ordner> --out=<datei> */
+   Aufruf: gewinnerpool.mjs --tafel=<ordner> --out=<datei> [--profil=1: Folgetest F] */
 import fs from "node:fs";
 import path from "node:path";
 import { lesen } from "./tafel.mjs";
@@ -34,8 +34,26 @@ export function pool(t, runden, { rang = 1000, groessen = [25, 50, 100], horizon
   }
   return aus;
 }
+/** Folgetest F: drei Profile aus der Gewinner-Studie (Rang 1 bis 1.000), geprueft an den kleineren Titeln Rang 1.001 bis 2.000, die keine Suche gesehen hat. */
+export const PROFILE = Object.freeze([
+  { id: "F1 Rohertrag stark, Vorauszahlungen wachsen schneller als der Umsatz", regel: ["gpa: obere Hälfte", "vorauszahlungVorUmsatz: obere Hälfte"], gegen: [] },
+  { id: "F2 Wachstum plus Marge stark, Rohertrag stark", regel: ["regel40: oberstes Fünftel", "gpa: obere Hälfte"], gegen: [] },
+  { id: "F3 stark schwankend, Vorauszahlungen wachsen schneller als der Umsatz", regel: ["lowVol: unterstes Fünftel", "vorauszahlungVorUmsatz: obere Hälfte"], gegen: ["lowVol: unterstes Fünftel"] }]);
+export function profil(t, { von = 1001, bis = 2000, profile = PROFILE, horizonte = [12, 24], minTitel = 10 } = {}) {
+  const { K, monate, spalten } = t.meta, H = t.meta.horizonte.length, aus = [];
+  for (const p of profile) for (const h of horizonte) {
+    const jh = t.meta.horizonte.indexOf(h), R = p.regel.map((x) => bedingung(x, spalten)), G = p.gegen.map((x) => bedingung(x, spalten)), reihe = [], je = [], X = [], Y = []; let o = 0;
+    for (const m of monate) { const A = [], B = []; for (let i = o; i < o + m.n; i++) { if (t.rang[i] < von || t.rang[i] > bis) continue; const x = t.R[i * H + jh], v = (b) => trifft(t.P[i * K + b.j], b); if (!ok(x) || !G.every(v)) continue; B.push(x); if (R.every(v)) A.push([x, x - 2 * t.bps[i] / 1e4]); } o += m.n;
+      if (A.length < minTitel) continue; reihe.push(av(A.map((q) => q[1])) - av(B)); je.push([m.date.slice(0, 4), A.length]); X.push(...A.map((q) => q[0])); Y.push(...B); }
+    const jahre = [...new Set(je.map((q) => q[0]))], jj = Object.fromEntries(jahre.map((y) => [y, av(reihe.filter((_, k) => je[k][0] === y))])), z = (v, f) => (v.length ? v.filter(f).length / v.length : null), kz = (v) => ({ mittel: av(v), median: [...v].sort((a, b) => a - b)[v.length >> 1] ?? null, verdreifacht: z(v, (q) => q >= 2), halbiert: z(v, (q) => q <= -0.5) });
+    aus.push({ profil: p.id, h, ...tWert(reihe, h), p: blockP(reihe, h), titelImMittel: av(je.map((q) => q[1])), bis2017: av(reihe.filter((_, k) => je[k][0] <= "2017")), ab2018: av(reihe.filter((_, k) => je[k][0] >= "2018")), jahre: jahre.length, jahreVorn: Object.values(jj).filter((q) => q > 0).length, jeJahr: jj, depot: kz(X), vergleich: kz(Y) });
+  }
+  return aus;
+}
 if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
-  const arg = (n) => (process.argv.find((x) => x.startsWith("--" + n + "=")) || "").slice(n.length + 3), r = pool(lesen(arg("tafel")), JSON.parse(fs.readFileSync(path.join(import.meta.dirname, "gewinner-regeln.json"), "utf8")).runden);
+  const arg = (n) => (process.argv.find((x) => x.startsWith("--" + n + "=")) || "").slice(n.length + 3);
+  if (arg("profil")) { const r = profil(lesen(arg("tafel"))); fs.writeFileSync(arg("out"), JSON.stringify({ schema: "vu-gewinnerprofil-1", label: "Forschung, nicht zertifiziert", ergebnis: r }, null, 1)); for (const x of r) console.log("PROFIL " + JSON.stringify(x)); process.exit(0); }
+  const r = pool(lesen(arg("tafel")), JSON.parse(fs.readFileSync(path.join(import.meta.dirname, "gewinner-regeln.json"), "utf8")).runden);
   fs.writeFileSync(arg("out"), JSON.stringify({ schema: "vu-gewinnerpool-1", label: "Forschung, nicht zertifiziert", ergebnis: r }, null, 1));
   for (const x of r) console.log("POOL " + JSON.stringify(x));
 }

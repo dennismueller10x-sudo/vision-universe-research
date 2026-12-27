@@ -54,3 +54,11 @@ Das bestandene Ziel ist eine Trefferquote, keine Rendite. 212 der 300 Regeln ver
 ## Folgetest E (festgelegt nach der Kombinationssuche und vor dem ersten eigenen Lauf)
 
 `gewinnerpool.mjs`: Jede der je Runde 100 Regeln gibt eine Stimme; gehalten werden die 25, 50 oder 100 Aktien mit den meisten Stimmen über 12 oder 24 Monate, nach Kosten (sechs Versuche). **Bestanden** nur, wenn das Depot vor allen Aktien **und** vor den gleich stark schwankenden Aktien liegt, jeweils p × 6 < 0,05 und in mindestens 60 % der Prüfjahre. Dazu der Anteil halbierter Titel. Gewinner-Studie mit Gegenrechnung für Verlierer im selben Lauf (beschreibend).
+
+**Ergebnis E (Lauf 52181362643, 27.12.2026): nicht bestanden.** Die 25 Aktien mit den meisten Stimmen brachten in 24 Monaten 39,4 % (alle Aktien 26,7 %, gleich stark schwankende 41,1 %, S&P 500 32,8 %); auf 12 Monate 23,6 % gegen 22,3 % der schwankenden, t 0,1. 9,0 % verdreifacht (alle 2,3 %, schwankende 8,1 %), dafür 25,8 % halbiert (7,3 % und 20,6 %). Median 1,7 % gegen 15,7 %. Die Regeln finden Schwankung, keine Gewinner.
+
+**Gewinner-Studie mit Gegenrechnung (beschreibend, Rang 1 bis 1.000):** „Erster Gewinn“ bringt rund dreimal so viele Verdreifacher, aber auch 2,4- bis 4-mal so viele halbierte Titel. Mehr Gewinner **und** weniger Verlierer, vor und nach 2018, zeigen unter 364 Merkmalen nur wenige, darunter: hoher Rohertrag je Bilanzsumme (`gpa`), Vorauszahlungen der Kunden wachsen schneller als der Umsatz (`vorauszahlungVorUmsatz`), Wachstum plus Marge (`regel40`) sowie Kauf in schwacher Marktlage (`nicht spyTrend`).
+
+## Folgetest F (festgelegt nach dieser Durchsicht und vor dem ersten Lauf)
+
+Aktien auf Rang 1.001 bis 2.000 nach Handelsumsatz hat bisher keine Suche und keine Studie dieses Ordners gesehen. Dort werden drei Profile (`PROFILE` in `gewinnerpool.mjs`) über 12 und 24 Monate geprüft, sechs Versuche, nach Kosten, gegen alle Titel dieses Bereichs (F3 gegen die gleich stark schwankenden). **Bestanden** nur bei p × 6 < 0,05, vorn bis 2017 und ab 2018 und in mindestens 60 % der Jahre.
