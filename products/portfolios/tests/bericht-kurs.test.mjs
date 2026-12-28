@@ -24,10 +24,10 @@ test("Die zehn besten: eigene Kurve und eigener Bestand auf denselben Stichtagen
   const z = (bis) => ({ kurve: T.slice(0, bis).map((t, i) => [t, T[i + 1], 0.2, 0.05, 0.02, 1]), wechsel: [[T[0], ["ref_NVDA"], []], [T[bis], [], []]] }), d = { ...roh(2), zehn: z(2) }, e = bauen(d, usd, N);
   assert.deepEqual(e.zehn.depot, [10000, 15000, 18000]); assert.deepEqual(e.zehn.bestand, [["NVDA", 92, "2026-10-30"]]); assert.equal(e.zehn.live, null); assert.equal(e.zehn.jahreVorn, 1); assert.equal(bauen(roh(2), usd, N).zehn, null);
   assert.equal(bauen({ ...roh(3), zehn: z(3) }, usd, N).zehn.live, 20); assert.throws(() => bauen({ ...roh(2), zehn: z(3) }, usd, N), /Stichtage/);
-  const h = P.render(P.collect({ bericht: e }), "#/bericht"); for (const x of ["Nur die 10 besten", "Der Preis dafür", "nicht bestanden", "Die 10 heute", "Alle Tests offen", "Keine dieser Varianten hat die strenge Prüfung bestanden", "Top 10"]) assert.ok(h.includes(x), x); assert.doesNotMatch(h, /undefined|NaN/);
+  const h = P.render(P.collect({ bericht: e }), "#/bericht"); for (const x of ["Nur die 10 besten", "Der Preis dafür", "nicht bestanden", "Die 10 heute", "Alle Tests offen", "Keine dieser Varianten hat die strenge Prüfung bestanden", "Top 10", "erst einen Monat später"]) assert.ok(h.includes(x), x); assert.doesNotMatch(h, /undefined|NaN/);
 });
 test("Alle Tests: jede Zeile mit Endwert, Rendite und Rückgang; Grundregel passt zum Musterdepot", () => {
-  const t = JSON.parse(readFileSync(new URL("products/portfolios/producer/bericht-tests.json", root), "utf8")); assert.ok(t.gruppen.reduce((n, g) => n + g.zeilen.length, 0) >= 30); assert.ok(t.gruppen.every((g) => g.zeilen.every(([n, w, j, r]) => n && w > 0 && Number.isFinite(j) && r < 0))); assert.ok(t.gruppen.some((g) => g.zeilen.some((z) => z[1] < t.grundregel.endwert)));
+  const t = JSON.parse(readFileSync(new URL("products/portfolios/producer/bericht-tests.json", root), "utf8")); assert.ok(t.gruppen.reduce((n, g) => n + g.zeilen.length, 0) >= 36); assert.ok(t.gruppen.every((g) => g.zeilen.every(([n, w, j, r]) => n && w > 0 && Number.isFinite(j) && r < 0))); assert.ok(t.gruppen.some((g) => g.zeilen.some((z) => z[1] < t.grundregel.endwert)));
 });
 test("Seite: Pflichtangaben, Gegenüberstellung, neutrale Worte; ohne Datei bleibt die Übersicht heil", () => {
   const f = new URL("portfolios/data/bericht-kurs-v1.json", root), alle = [bauen(roh(3), usd, N), ...(existsSync(f) ? [JSON.parse(readFileSync(f, "utf8"))] : [])];
