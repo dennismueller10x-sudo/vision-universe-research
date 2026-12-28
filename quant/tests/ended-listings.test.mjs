@@ -4,7 +4,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { judgeEnded, judgeCarried, judgeSucceeded, indexEvidence, lagFn, referenceSession, MAX_LAG, GRACE_DAYS } from "../../scripts/market/apply-ended-listings.mjs";
+import { judgeEnded, judgeCarried, judgeSucceeded, indexEvidence, lagFn, referenceSession, MAX_LAG, GRACE_DAYS, FORWARD_FILL_MIN_RUN } from "../../scripts/market/apply-ended-listings.mjs";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const calendar = JSON.parse(readFileSync(join(ROOT, "quant/config/market-calendar.json"), "utf8"));
@@ -64,7 +64,7 @@ test("Bezugssitzung ist die haeufigste letzte Bar des Datenbestands, nicht die U
 
 test("Das committete Register ist gueltig und belegt jeden Eintrag", () => {
   const ev = indexEvidence(JSON.parse(readFileSync(join(ROOT, "quant/config/listing-ended-evidence.json"), "utf8")));
-  assert.deepEqual([...ev.keys()].sort(), ["ref_ARI", "ref_BWMN", "ref_CBZ", "ref_ITGR", "ref_JAB", "ref_KVUE", "ref_LNAI", "ref_LXFR", "ref_LXP", "ref_RAMP", "ref_ROKU", "ref_VBNK"]);
+  assert.deepEqual([...ev.keys()].sort(), ["ref_ARI", "ref_BWMN", "ref_CBZ", "ref_IRDM", "ref_ITGR", "ref_JAB", "ref_KVUE", "ref_LNAI", "ref_LXFR", "ref_LXP", "ref_MKTX", "ref_RAMP", "ref_ROKU", "ref_VBNK"]);
 });
 
 test("Regel C · Fortschreibung: nach der Bereinigung (Reihe entfernt) bleibt eine beendete Notierung ausgeschlossen", () => {
@@ -182,4 +182,23 @@ test("Regel B · SUCCESSOR_ISSUER (Steuerung 19.12.2026, VBNK -> VRSA): nur 8-K1
     [{ successor: { ...rec.successor, cik: "123" } }, /cik/], [{ successor: { ...rec.successor, quote: "kurz" } }, /quote/]]) {
     assert.throws(() => indexEvidence(doc([{ ...rec, ...m }])), re);
   }
+});
+
+test("Regel B · Anbieter-Fortschreibung (28.12.2026, MKTX/IRDM): konstanter Endlauf ab dem Stichtag gilt als Ende, nur mit Registereintrag", () => {
+  const ev = indexEvidence({ schemaVersion: "listing-ended-evidence-1.0.0", records: [{ securityId: "ref_X", ticker: "X", event: "ACQUISITION", effectiveDate: "2026-11-09", counterparty: "K", sources: ["https://example.org/x"] }] }).get("ref_X");
+  const live = { ...review, active_status: "ACTIVE", product_eligibility: "ELIGIBLE", product_eligibility_reason: "US_COMMON_EQUITY_ON_PRIMARY_VENUE" };
+  const fill = (days, last = 10) => ({ securityId: "ref_X", points: [["2026-11-05", 9.5], ["2026-11-06", 9.8], ...days.map((d) => [d, last])] });
+  // Abgang 09.11., Anbieter schreibt 167,12-artig bis zur Bezugssitzung 16.11. fort
+  const j = judgeEnded(live, fill(["2026-11-09", "2026-11-10", "2026-11-11", "2026-11-12", "2026-11-13", "2026-11-16"]), active, ev, REF, lag);
+  assert.equal(j.next.product_eligibility_reason, "CONFIRMED_LISTING_ENDED:ACQUISITION");
+  assert.equal(j.evidence.providerForwardFill, true);
+  assert.equal(j.evidence.tailSince, "2026-11-09");
+  // ohne Registereintrag: laufende Reihe bleibt
+  assert.equal(judgeEnded(live, fill(["2026-11-09", "2026-11-10", "2026-11-11", "2026-11-12", "2026-11-13", "2026-11-16"]), active, null, REF, lag), null, "ohne Register keine Lesart");
+  // Endlauf zu kurz
+  assert.ok(FORWARD_FILL_MIN_RUN >= 3);
+  assert.equal(judgeEnded(live, { securityId: "ref_X", points: [["2026-11-12", 9], ["2026-11-13", 9.4], ["2026-11-16", 10], ["2026-11-16", 10]].slice(0, 3) }, active, ev, REF, lag), null, "kein konstanter Endlauf");
+  // Kurs bewegt sich nach dem Stichtag + Gnadenfrist weiter: konstanter Lauf beginnt zu spaet
+  const late = { ...ev, effectiveDate: "2026-11-01" };
+  assert.equal(judgeEnded(live, fill(["2026-11-10", "2026-11-11", "2026-11-12", "2026-11-13", "2026-11-16"]), active, late, REF, lag), null, `Endlauf beginnt mehr als ${GRACE_DAYS} Tage nach dem Stichtag`);
 });
