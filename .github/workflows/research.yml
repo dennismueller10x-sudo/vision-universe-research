@@ -2697,11 +2697,13 @@ jobs:
         run: |
           set -euo pipefail
           node products/aktie/producer/build-berichte-score.mjs --ein="$RUNNER_TEMP/ein/score.json"
-          node --test products/aktie/tests/berichte.test.mjs
+          curl -fsS --retry 4 --retry-all-errors -m 120 https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.xml -o "$RUNNER_TEMP/ecb.xml"
+          node products/portfolios/producer/build-bericht-kurs.mjs --ein="$RUNNER_TEMP/ein/score.json" --ecb="$RUNNER_TEMP/ecb.xml"
+          node --test products/aktie/tests/berichte.test.mjs products/portfolios/tests/bericht-kurs.test.mjs
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add aktie/berichte-score
-          git commit -q -m "Aktienseite: Berichts-Score (Lauf $LAUF)" || { echo "Keine Aenderung."; exit 0; }
+          git add aktie/berichte-score aktie/berichte-verlauf portfolios/data/bericht-kurs-v1.json
+          git commit -q -m "Berichts-Score und Musterdepot Bericht plus Kurs (Lauf $LAUF)" || { echo "Keine Aenderung."; exit 0; }
           scripts/ci/push-with-retry.sh "${GITHUB_REF_NAME}"
 
   berichte-fazit:

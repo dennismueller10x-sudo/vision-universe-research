@@ -41,7 +41,7 @@
     var m = /^#\/([A-Za-z0-9][A-Za-z0-9. _-]{0,11})(?:\/([a-z]{1,16}))?\/?$/.exec(hash), A = root.VUCore && root.VUCore.StockAddress;
     var t = m ? (A && A.normalizeTicker ? A.normalizeTicker(m[1]) : m[1].toUpperCase()) : null;
     if (t && m[1] !== t && US_TICKER.test(t) && root.history && root.history.replaceState) root.history.replaceState(root.history.state, "", root.location.pathname + root.location.search + "#/" + t + (m[2] ? "/" + m[2] : ""));
-    return t && US_TICKER.test(t) ? { ticker: t, mod: m[2] && (SHEET_IDS.indexOf(m[2]) >= 0 || m[2] === "reel" || m[2] === "analyse" || m[2] === "bericht" || m[2] === "netz") ? m[2] : null } : null;
+    return t && US_TICKER.test(t) ? { ticker: t, mod: m[2] && (SHEET_IDS.indexOf(m[2]) >= 0 || m[2] === "reel" || m[2] === "analyse" || m[2] === "bericht" || m[2] === "score" || m[2] === "netz") ? m[2] : null } : null;
   }
   /* Europa (Owner 21.12.2026: „eine weitere Aktie im bestehenden Modul“): /aktie/#/SAP.DE, /aktie/#/ref_SAP_DE_XETR und
      /aktie/#/SAP.DE/<modul> zeigt dieselbe Seite; nur die Daten kommen über aktie/europa.js (VUAktieEuropa.load). */
@@ -50,7 +50,7 @@
     if (!E) return null;
     try { hash = decodeURIComponent(hash); } catch (e) { /* bleibt roh */ }
     var m = /^#\/([A-Za-z0-9][A-Za-z0-9._-]{0,31})(?:\/([a-z]{1,16}))?\/?$/.exec(hash), r = m ? E.resolve(m[1]) : null;
-    return r ? { raw: m[1], securityId: r.securityId, mod: m[2] && (SHEET_IDS.indexOf(m[2]) >= 0 || m[2] === "reel" || m[2] === "analyse" || m[2] === "bericht" || m[2] === "netz") ? m[2] : null } : null;
+    return r ? { raw: m[1], securityId: r.securityId, mod: m[2] && (SHEET_IDS.indexOf(m[2]) >= 0 || m[2] === "reel" || m[2] === "analyse" || m[2] === "bericht" || m[2] === "score" || m[2] === "netz") ? m[2] : null } : null;
   }
   function sh(title, more, attr) { return '<div class="k-sh"><h2>' + esc(title) + "</h2>" + (more ? "<button type=\"button\" class=\"k-tap\" " + (attr || "") + "><span>" + esc(more) + " ›</span></button>" : "") + "</div>"; }
   var MARK = { strong: "▲", weak: "▼", mid: "●" };
@@ -194,7 +194,7 @@
       }).join("") : "") +
       '<p class="k-xs k-mut k-mt8">Verlauf ab ' + esc(dateDe(mv.firstDay)) + '. Ein Wechsel zählt, wenn eine Aktie drei Tagesstände in Folge in einer anderen Stufe liegt; kurzes Pendeln an einer Grenze zählt nicht. Beschreibung, keine Empfehlung.</p>';
   }
-  var GB = root.VUGeschaeftsbericht, NW = root.VUFirmennetz;
+  var GB = root.VUGeschaeftsbericht, NW = root.VUFirmennetz, BS = root.VUBerichtsScore;
   var SHEETS = {
     fundamental: function (v) {
       var m = v.modules.fundamental, tr = v.tracks[0];
@@ -301,9 +301,10 @@
   root.addEventListener("popstate", function (e) {
     var el = doc.querySelector("#vsk-m[data-ak-open]"), want = e.state && e.state.akSheet;
     if (want !== "bericht" && GB && GB.isOpen() && (euRoute() || routeOfHash() || {}).mod !== "bericht") GB.close(true);
+    if (want !== "score" && BS && BS.isOpen() && (euRoute() || routeOfHash() || {}).mod !== "score") BS.close(true);
     if (want !== "netz" && NW && NW.isOpen() && (euRoute() || routeOfHash() || {}).mod !== "netz") NW.close(true);
     if (!want && el && root.VUUI && !(euRoute() || routeOfHash() || {}).mod) root.VUUI.closeSheet(el);
-    else if (want && !el && !(want === "bericht" && GB && GB.isOpen()) && !(want === "netz" && NW && NW.isOpen()) && state && state.view) { state.pending = want; openPending(); }
+    else if (want && !el && !(want === "bericht" && GB && GB.isOpen()) && !(want === "score" && BS && BS.isOpen()) && !(want === "netz" && NW && NW.isOpen()) && state && state.view) { state.pending = want; openPending(); }
   });
   function clearContext(ticker) {
     var eu = euRoute();
@@ -318,6 +319,7 @@
     /* Das Reel (/aktie/#/<T>/reel) wartet nur auf seine Inhaltsdatei, nicht auf die Module. */
     if (mod === "reel") { if (st.reelReady) { st.pending = null; if (!openReel()) clearContext(st.ticker); } return; }
     if (mod === "bericht") { if (st.report) { st.pending = null; openReport(); } else if (st.reportReady || st.eu) { st.pending = null; clearContext(st.ticker); } return; }
+    if (mod === "score") { if (st.report && st.report.score) { st.pending = null; openScore(); } else if (st.reportReady || st.eu) { st.pending = null; clearContext(st.ticker); } return; }
     if (mod === "netz") { if (st.netz) { st.pending = null; openNetz(); } else if (st.netzReady || st.eu) { st.pending = null; clearContext(st.ticker); } return; }
     /* Hedgefonds und Technical brauchen Dateien, die nach der Aktiendatei kommen (Käufe/Verkäufe, Kurslinie): erst mit allen Quellen. */
     if (!st.settled && (mod === "hedgefonds" || mod === "technical")) return;
@@ -589,7 +591,7 @@
         '<div class="k-px k-xs k-b7 k-mut k-mt4" id="ak-since" hidden></div>' : "") +
       '<div id="ak-chart" class="k-px" style="margin-top:6px;position:relative;min-height:188px"></div><span id="ak-chart-note" class="ak-sr" aria-live="polite"></span>' +
       storyHtml(v) +
-      '<section class="ak-hs" id="ak-hs" hidden><h2>Was hinter ' + esc(v.short) + ' steckt</h2><div id="ak-gb-slot" hidden></div><div id="ak-nw-slot" hidden></div></section>' +
+      '<section class="ak-hs" id="ak-hs" hidden><h2>Was hinter ' + esc(v.short) + ' steckt</h2><div id="ak-bs-slot" hidden></div><div id="ak-gb-slot" hidden></div><div id="ak-nw-slot" hidden></div></section>' +
       (n ? sh("Analyse aus " + n + " Modulen", "") .replace("</h2>", "</h2>" + (note ? '<span style="flex:none;margin-left:10px;white-space:nowrap">' + esc(note) + "</span>" : "")) + '<div class="k-px" id="ak-mods" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">' + modulesHtml(v) + "</div>" : "") +
       (d ? '<div class="k-px k-mt8"><button type="button" class="k-tile k-tap k-fl k-g10" data-ak-sheet="discover" aria-haspopup="dialog" style="padding:12px 14px;text-align:left"><div class="k-hud" style="width:30px;height:30px;border-radius:9px">' + D.icon("discover", 17) + '</div><div class="k-f1"><b class="k-sm">Discover</b><div class="k-xs k-mut" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + (d.best ? "Platz " + d.best.rank + " · " + esc(titleCase(d.best.title)) : "Anlass, Kurs und Unternehmen im Überblick") + "</div></div>" + (d.rows ? '<span class="k-pill">' + d.rows + (d.rows === 1 ? " Reihe" : " Reihen") + "</span>" : "") + "</button></div>" : "") +
       businessHtml(v) +
@@ -669,7 +671,14 @@
     slot.innerHTML = html; slot.hidden = !html;
     box.hidden = !box.querySelector("button");
   }
-  function reportSection() { backstage("ak-gb-slot", GB && state && state.report ? GB.tile(state.report) : ""); }
+  function reportSection() { backstage("ak-gb-slot", GB && state && state.report ? GB.tile(state.report) : ""); backstage("ak-bs-slot", BS && state && state.report && state.report.score ? BS.tile(state.report.score) : ""); }
+  /* Berichts-Score (aktie/score.js): eigene Kachel über Bericht und Netz, eigene Seite unter #/<T>/score. */
+  function openScore() {
+    var st = state, H = root.history, r0 = routeOfHash();
+    if (!BS || !st || !st.report || !st.report.score) return null;
+    if (H && H.pushState && !(r0 && r0.mod) && !(H.state && H.state.akSheet)) H.pushState({ akSheet: "score" }, "");
+    return BS.open(st.ticker, st.report.score, st.view.short, { getJSON: S.data.getJSON, kurse: loadReelKurse(st), onClose: function () { if (H && H.state && H.state.akSheet) H.back(); else clearContext(st.ticker); } });
+  }
   function openReport() {
     var st = state, H = root.history, r0 = routeOfHash();
     if (!GB || !st || !st.report) return null;
@@ -755,6 +764,7 @@
   function start(ticker, mod) {
     if (GB) GB.close(true);
     if (NW) NW.close(true);
+    if (BS) BS.close(true);
     if (state && state.dayHead) state.dayHead.dispose();
     if (state && state.liveStop) { state.liveStop(); state.liveStop = null; }
     if (state && state.chart) { state.chart.dispose(); state.chart = null; }
@@ -811,10 +821,11 @@
   main.addEventListener("click", function (e) {
     var go = e.target.closest("[data-ak-an-go]");
     if (go) { e.preventDefault(); var to = doc.getElementById(go.getAttribute("data-ak-an-go")); if (to) to.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
-    var n = e.target.closest("[data-ak-sheet],[data-ak-track],[data-ak-compare],[data-ak-reel],[data-ak-bericht],[data-ak-netz]");
+    var n = e.target.closest("[data-ak-sheet],[data-ak-track],[data-ak-compare],[data-ak-reel],[data-ak-bericht],[data-ak-score],[data-ak-netz]");
     if (!n || !state || !state.view) return;
     if (n.hasAttribute("data-ak-reel")) return openReel();
     if (n.hasAttribute("data-ak-bericht")) return openReport();
+    if (n.hasAttribute("data-ak-score")) return openScore();
     if (n.hasAttribute("data-ak-netz")) return openNetz();
     if (n.hasAttribute("data-ak-sheet")) return openSheet(n.getAttribute("data-ak-sheet"));
     if (n.hasAttribute("data-ak-track")) {

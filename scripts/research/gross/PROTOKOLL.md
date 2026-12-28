@@ -215,3 +215,11 @@ Anlass (Owner, 28.12.2026): 2021 lag L1 deutlich hinter dem S&P 500 (in Euro +24
 - **Bestanden** nur, wenn die Variante L1 selbst nach Kosten schlägt: t ≥ 2, p × 16 < 0,05 (acht Versuche der Reihe davor, acht neue), beide Hälften positiv, vorn in mindestens 60 % der Jahre mit Unterschied, und besser als dieselben Phasen zufällig im Kreis verschoben (p < 0,05).
 - Beschreibend: Vorsprung von L1 vor dem S&P 500 innerhalb und außerhalb der beiden Lagen.
 - Vorbehalt: Die Idee stammt aus einem bekannten schwachen Jahr derselben Daten, und solche Phasen sind selten. Auch ein Bestehen führt nur in den Mitlauf neben L1. Weitere Schwellen werden danach nicht gesucht.
+
+## Owner-Entscheidung zum Musterdepot (28.12.2026)
+
+Dieses Protokoll sah vor, L1 erst nach bestandenem Mitlauf auf einer Seite zu zeigen. Der Owner hat am 28.12.2026 anders entschieden: Das Musterdepot „Bericht plus Kurs“ geht sofort unter `/portfolios/#/bericht` online, in Euro, mit der Rückrechnung ab 2013. Bedingungen auf der Seite: „Rechenmodell“ und „Forschung, nicht zertifiziert“, alle Pflichtangaben des Hinweises `backtest`, der Satz, dass der Abstand zum S&P 500 statistisch nicht gesichert ist, und ein getrennter Live-Teil ab dem Stichtag 31.12.2026. Regel, Mitlauf und Urteilstermine (12 und 24 Monate) bleiben unverändert.
+
+## Gründe je Bericht (Anzeige, kein Test)
+
+Die Score-Seite einer Aktie (`/aktie/#/<T>/score`) zeigt je Bericht, welche Themen den Score bewegt haben (`begruender` in `kombi.mjs`): Jedes Thema wird im selben Modell einzeln zwischen dem Stand vor und nach dem Bericht getauscht, Mittel aus Hin- und Rücktausch, gemessen in Plätzen desselben Monats. Unter 3 Plätzen wird nichts genannt. Der Rest entsteht durch andere Firmen, das jährlich neu gelernte Modell und das Zusammenspiel der Themen.
