@@ -193,3 +193,15 @@ Anlass (Owner, 28.12.2026): Niemand liest 5.000 Berichte. Der Kunde soll sehen, 
 - **Folgetest Q, was der Score verspricht (`kombi.mjs --produkt=1`):** (1) Das Geschäft wächst in den zwölf Monaten danach in der Reihenfolge der fünf Score-Stufen (Rang des Umsatz- und Betriebsgewinnwachstums), in beiden Hälften und jedem Jahr oberste vor unterster Stufe. (2) Nach „dreht nach oben“ liegt das spätere Wachstum über dem Durchschnitt, nach „dreht nach unten“ darunter. **Bestanden** nur mit beidem; dann darf der Score als Einschätzung des Geschäfts gezeigt werden.
 - **Nur beschreibend:** Rendite in zwölf Monaten nach beiden Wenden gegen alle Titel. Daraus wird keine neue Kaufregel; L1 bleibt eingefroren.
 - **Musterdepot in Euro:** Monatswerte von L1 und S&P 500 (Gesamtrendite), umgerechnet mit dem EZB-Referenzkurs zum selben Stichtag. Einmal gerechnet, Zeitraum wie L (ab dem ersten Monat mit Vorhersage).
+
+**Ergebnis Q (Lauf 52251453919, 28.12.2026): bestanden.** Rang des Umsatz- und Betriebsgewinnwachstums zwölf Monate später, je Score-Stufe (0 bis 19, …, 80 bis 100):
+
+| Zeitraum | 0–19 | 20–39 | 40–59 | 60–79 | 80–100 |
+|---|---|---|---|---|---|
+| alle Jahre | 32 | 41 | 47 | 55 | 67 |
+| bis 2017 | 31 | 39 | 47 | 55 | 67 |
+| ab 2018 | 33 | 41 | 48 | 56 | 67 |
+
+Die Reihenfolge stimmt in jedem der 13 Jahre (oberste vor unterster Stufe). Nach „dreht nach oben“ (1.379 Ereignisse) lag das spätere Wachstum 17 Rangpunkte über dem Durchschnitt, nach „dreht nach unten“ (1.208) 7 darunter. **Die Wende allein bringt aber kaum Rendite:** +1,7 Punkte in zwölf Monaten nach oben (Median −4,1, 46 % vorn), −1,1 nach unten (Median −7,0). Der Score sagt etwas über das Geschäft, nicht über den Kurs; genau so wird er beschriftet.
+
+**L1 in Euro (EZB-Referenzkurs, 31.01.2013 bis 30.11.2026, nach Handelskosten, vor Steuern, Dividenden enthalten):** aus 10.000 € wurden 104.453 € (18,5 % im Jahr, tiefster Rückgang −23,2 %), mit dem S&P 500 76.174 € (15,8 %, −20,1 %), mit allen Titeln 52.355 € (12,7 %, −29,7 %). In Dollar 83.979, 61.243 und 42.093. Ein Teil des Euro-Ergebnisses kommt vom stärkeren Dollar (1,355 auf 1,089). L1 lag in 9 von 14 Kalenderjahren vor dem S&P 500; der Abstand bleibt nicht belastbar (t 1,0).
