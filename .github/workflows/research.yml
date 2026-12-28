@@ -582,7 +582,7 @@ jobs:
               --delisted-dir "$DELISTED_DIR" --delisted-raw-dir "$DELISTED_RAW_DIR" --fundamentals "$RUNNER_TEMP/pit-fundamentals" --texte "$RUNNER_TEMP/historie" \
               --quartale "$RUNNER_TEMP/quartale.json" $([ -d "$RUNNER_TEMP/kunden" ] && echo "--kunden $RUNNER_TEMP/kunden") --out "$RUNNER_TEMP/tafel" | grep '^TAFEL ' | tee "$RUNNER_TEMP/tafel.txt"
             # Zweite Tafel mit allen Titeln, nur fuer die Anzeige des Berichts-Scores (Folgetest T). Scheitert sie, bleibt die erste gueltig.
-            node --max-old-space-size=14336 scripts/research/gross/tafel.mjs --breit --work-dir "$RUNNER_TEMP/canonical-history" \
+            node --max-old-space-size=14336 scripts/research/gross/tafel.mjs --breit 1 --work-dir "$RUNNER_TEMP/canonical-history" \
               --delisted-dir "$DELISTED_DIR" --delisted-raw-dir "$DELISTED_RAW_DIR" --fundamentals "$RUNNER_TEMP/pit-fundamentals" --texte "$RUNNER_TEMP/historie" \
               --quartale "$RUNNER_TEMP/quartale.json" $([ -d "$RUNNER_TEMP/kunden" ] && echo "--kunden $RUNNER_TEMP/kunden") --out "$RUNNER_TEMP/tafel-breit" | grep '^TAFEL ' | tee -a "$RUNNER_TEMP/tafel.txt" \
               || { echo "::warning::Breite Tafel fehlt"; rm -rf "$RUNNER_TEMP/tafel-breit"; }
