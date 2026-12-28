@@ -1,7 +1,7 @@
 /* =========================================================================
    „Aus dem Geschäftsbericht“ der Aktienseite (/aktie/#/<T>, Owner 27.12.2026).
    Daten: aktie/berichte/<T>.json (Erzeuger products/aktie/producer/build-berichte.mjs), Verzeichnis berichte/index.json.
-   Auf der Seite steht nur eine Karte (tile) mit der wichtigsten Zahl. Sie öffnet ein Fenster (open, Adresse #/<T>/bericht) mit
+   Auf der Seite steht nur eine Bildkachel (tile). Sie öffnet ein Fenster (open, Adresse #/<T>/bericht) mit
    Karten zum Wischen: Zusammenfassung, dann ein Punkt je Karte (Balken nur bei geprüften Vergleichszahlen); „Im Original lesen“
    dreht die Karte auf das wörtliche Zitat mit Link zum Bericht bei der SEC. Beschreibt nur, wertet nicht, empfiehlt nichts.
    UMD: globalThis.VUGeschaeftsbericht und module.exports (Tests: products/aktie/tests/berichte.test.mjs).
@@ -51,14 +51,10 @@
       return p.titel && p.text && (p.zitate || []).every(function (q) { var d = r.berichte[q[0]]; return d && /^https:\/\/www\.sec\.gov\//.test(d.url); });
     }));
   }
-  /** Karte auf der Aktienseite: der erste Hauptpunkt mit Vergleich, sonst mit Zahl, sonst der wichtigste als Satz. */
+  /** Bildkachel auf der Aktienseite: aufgeschlagenes Buch, Name und Zahl der Punkte. Das Bild ist für jede Firma gleich und wertet nicht. */
+  var BUCH = '<svg aria-hidden="true" viewBox="0 0 146 112" fill="none"><path d="M73 28C60 16 40 14 20 17v68c20-3 40-1 53 10z" fill="#fff"/><path d="M73 28c13-12 33-14 53-11v68c-20-3-40-1-53 10z" fill="#c8f531"/><path d="M32 34c10-1 20 1 29 6M32 48c10-1 20 1 29 6M32 62c10-1 20 1 29 6" stroke="#b9bdc3" stroke-width="4.5" stroke-linecap="round"/><path d="M88 66V52M101 63V37M114 62V46" stroke="#101318" stroke-width="7" stroke-linecap="round"/></svg>';
   function tile(r) {
-    var top = r.punkte.slice(0, 3), p = top.filter(function (x) { return x.balken; })[0] || top.filter(hero)[0] || top[0], w = p.balken ? p.balken.werte : [], z = hero(p);
-    var max = Math.max.apply(null, w.map(function (x) { return num(x[1]); }));
-    return '<div class="k-px gb-slot"><button type="button" class="gb-te k-tap" data-ak-bericht aria-haspopup="dialog"><span class="gb-t1"><span class="k-eb">Geschäftsbericht</span><span class="gb-ch">' + r.punkte.length + ' Punkte</span></span><span class="gb-t2"><span class="gb-tl">' + number(z) +
-      '<span class="' + (z ? "gb-tt" : "gb-tg") + '">' + (p.balken ? esc(p.balken.was) + "<br>" + esc(w[0][0]) + ": " + esc(w[0][1]) : esc(p.titel)) + "</span></span>" +
-      (w.length ? '<span class="gb-mb" aria-hidden="true">' + w.map(function (x) { return '<i style="height:' + Math.max(6, num(x[1]) / max * 100).toFixed(0) + '%"></i>'; }).join("") + "</span>" : "") +
-      '</span><span class="gb-t3"><span>Lesen, was drinsteht</span><b aria-hidden="true">›</b></span></button></div>';
+    return '<button type="button" class="gb-te k-tap" data-ak-bericht aria-haspopup="dialog">' + BUCH + '<span class="hs-f"><span><b>Bericht</b><i>' + r.punkte.length + (r.punkte.length === 1 ? " Punkt" : " Punkte") + '</i></span><em aria-hidden="true">›</em></span></button>';
   }
   function deck(r, name) {
     var n = r.punkte.length, l = r.kurz.length;

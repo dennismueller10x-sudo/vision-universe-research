@@ -79,10 +79,12 @@
       (z.t ? '<button type="button" class="k-btn nw-go" data-nw-t="' + esc(z.t) + '">Netz von ' + esc(z.n) + " öffnen</button>" : "");
   }
   /** Karte auf der Aktienseite: Zahl der Firmen, bis zu fünf Namen, kein Bild. */
+  /** Bildkachel auf der Aktienseite: gezeichnetes Netz mit dem Kürzel in der Mitte (Schmuck, keine Daten), Name und Zahl der Firmen. */
   function tile(r) {
-    var seen = {}, once = r.netz.filter(function (z) { return !seen[z.n] && (seen[z.n] = 1); }), per = { g: 0, d: 0, b: 0 }, first = once.filter(function (z) { return ++per[FARBE[z.g]] <= 2; });
-    var names = first.concat(once.filter(function (z) { return first.indexOf(z) < 0; })).slice(0, 5).map(function (z) { return '<i class="' + FARBE[z.g] + '">' + esc(z.k || z.n) + "</i>"; }).join("");
-    return '<div class="k-px nw-slot"><button type="button" class="nw-te k-tap" data-ak-netz aria-haspopup="dialog"><span class="nw-t1"><span class="k-eb">Wer hängt an wem?</span><span class="nw-ch">' + count(r) + '</span></span><span class="nw-tn">' + names + '</span><span class="nw-t3"><span>Kunden, Lieferanten, Beteiligungen</span><b aria-hidden="true">›</b></span></button></div>';
+    var P = [[22, 24, 9, "g"], [56, 12, 6, "g"], [98, 14, 8, "g"], [128, 34, 6, "g"], [14, 64, 6, "b"], [134, 72, 8, "b"], [30, 96, 8, "d"], [66, 102, 6, "d"], [106, 98, 9, "d"]], t = String(r.ticker);
+    return '<button type="button" class="nw-te k-tap" data-ak-netz aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 146 112" fill="none">' +
+      P.map(function (p) { return '<path class="' + p[3] + '" d="M74 57L' + p[0] + " " + p[1] + '"/>'; }).join("") + P.map(function (p) { return '<circle class="' + p[3] + '" cx="' + p[0] + '" cy="' + p[1] + '" r="' + p[2] + '"/>'; }).join("") +
+      '<circle class="m" cx="74" cy="57" r="19"/><text x="74" y="61" text-anchor="middle" font-size="' + (t.length > 5 ? 7 : t.length > 4 ? 8.5 : 10.5) + '" font-weight="900">' + esc(t) + '</text></svg><span class="hs-f"><span><b>Firmennetz</b><i>' + count(r) + '</i></span><em aria-hidden="true">›</em></span></button>';
   }
   var current = null;
   function isOpen() { return !!current; }
