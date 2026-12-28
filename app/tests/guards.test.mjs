@@ -64,6 +64,9 @@ test('Gate-Hygiene: nur App-Pfade und ausdruecklich freigegebene Integrationen',
     'workers/vu-account/tests/push.test.mjs', 'workers/vu-account/tests/flows.test.mjs',
     // Strang AA: Konto-Client im App-Rahmen (Bearer statt Cookie, native Anmeldung).
     'konto/account-api.js', 'konto/konto.js', 'konto/tests/app-frame.test.mjs',
+    // Zurück/Vor (Owner-Auftrag 28.12.2026): Verlaufsfallen und Fenster der Seiten, die die App zeigt.
+    'aktie/app.js', 'vorsorge/ui/etfwelt.js', 'mein-dashboard/dashboard.js', 'insights/marktbriefing/index.html', 'assets/stock-navigator.js',
+    'docs/quality/ui-protection-revisions/zurueck-vor-assets-stock-navigator-js.json',
     'supabase/migrations/20261106000400_mobile_push.sql', 'supabase/tests/15_mobile_push.sql']);
   const bad = files.filter(f => !approved.has(f) && !/^(app\/|docs\/architecture\/ADR-00[4-9]|docs\/mobile\/|docs\/handover\/)/.test(f));
   assert.deepEqual(bad, []);
@@ -191,7 +194,7 @@ test('Shell: das native Bundle wird vom richtigen Pfad geladen und das Startbild
   assert.equal(target, path.join(app, 'www/vendor/native.js'), 'Pfad ist relativ zu www/js/main.js');
   assert.match(main, /setTimeout\(hideSplash, 5000\)/, 'Startbild verschwindet spaetestens nach 5 s');
   const flow = read(path.join(app, 'www/js/start-flow.js'));   // Startablauf liegt in start-flow.js (Test: start-flow.test.mjs)
-  assert.match(main, /startFlow\(\{native, auth, biometricEnabled: Boolean\(biometric\?\.enabled\(\)\)\}\)/);
+  assert.match(main, /startFlow\(\{native, auth, biometricEnabled: Boolean\(biometric\?\.enabled\(\)\), bekannt: await einstiegBekannt\(\)\}\)/);
   assert.match(flow, /Promise\.race\(\[auth\.restore\(\)/, 'ein haengender Speicher blockiert den Start nicht');
   assert.match(flow, /if \(biometricEnabled\) await auth\.restore\(\{forceRefresh: true\}\)/, 'nur mit Biometrie: Pruefung und Refresh vor Sitzungsfreigabe abwarten');
 });

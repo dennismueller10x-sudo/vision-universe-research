@@ -777,15 +777,20 @@ test('Hell ist der Standard (Owner 25.12.2026): eine Regel (themeWanted), einmal
   assert.match(source, /const publicPage = \(\) => \{ const p = location\.pathname; return p === '\/' \|\| p === '\/index\.html' \|\| p\.startsWith\('\/website2\/'\); \};/);
   const inline = /<script>\(function\(\)\{var w="light";try\{var v=localStorage\.getItem\("vu-discover-theme-v1"\);if\(v==="dark"\|\|v==="light"\)w=v;\}catch\(e\)\{\}/;
   const other = /var w="light";try\{if\(localStorage\.getItem\("vu-discover-theme-v1"\)==="dark"\)w="dark";\}/;
-  for (const page of ['willkommen', 'discover', 'quant', 'fundamental', 'technical', 'elliott', 'hedgefonds', 'supertrader', 'screener', 'insights', 'mein-dashboard', 'konto', 'konto/einstellungen', 'konto/watchlist', 'ask', 'portfolios', 'vorsorge']) {
+  for (const page of ['discover', 'quant', 'fundamental', 'technical', 'elliott', 'hedgefonds', 'supertrader', 'screener', 'insights', 'mein-dashboard', 'konto', 'konto/einstellungen', 'konto/watchlist', 'ask', 'portfolios', 'vorsorge']) {
     const html = readFileSync(join(root, page, 'index.html'), 'utf8');
     assert.ok(inline.test(html) || other.test(html), page + ': Inline-Skript startet hell und liest eine gespeicherte Wahl (kein dunkler Blitz)');
     assert.doesNotMatch(html, /var w="dark"/, page + ': kein dunkler Standard mehr');
     /* /ask/ (Atlas) traegt seit App-Konzept 2 (16.11.2026) den Rahmen wie jede Seite, ohne eigenen Kopf. */
     assert.match(html, /<body[^>]*>\s*(?:<a class="[^"]*skip[^"]*"[^>]*>[^<]*<\/a>\s*)?<vu-navigation[^>]*\btheme-switch\b[^>]*><\/vu-navigation>\s*(?:<script>[^<]*<\/script>)?\s*<script src="\/assets\/site-navigation\.js"><\/script>/, page + ': Rahmen synchron am Anfang von <body>');
   }
-  // Die oeffentliche Startseite startet ebenfalls hell und folgt dem Geraet nicht mehr
-  assert.match(readFileSync(join(root, 'index.html'), 'utf8'), /var w="light"/);
+  // Startseite und Home sind immer dunkel (Owner 28.12.2026): festes Schema, kein Schalter, die gespeicherte Wahl bleibt unberuehrt
+  for (const page of ['index.html', 'willkommen/index.html']) {
+    const html = readFileSync(join(root, page), 'utf8');
+    assert.match(html, /<html[^>]* data-theme="dark" data-theme-mode="dark"/, page);
+    assert.match(html, /<vu-navigation[^>]* theme="dark"/, page);
+    assert.doesNotMatch(html, /theme-switch[ >]|vu-discover-theme-v1/, page);
+  }
   assert.doesNotMatch(readFileSync(join(root, 'index.html'), 'utf8'), /prefers-color-scheme/);
   for (const gen of ['scripts/supertrader/build.mjs', 'products/insights/build.mjs', 'scripts/quant/build-methodology-index.mjs']) assert.match(readFileSync(join(root, gen), 'utf8'), /var w="light";try\{var v=localStorage\.getItem\("vu-discover-theme-v1"\);if\(v==="dark"\|\|v==="light"\)w=v;\}/, gen);
   assert.match(readFileSync(join(root, 'discover/engines/theme.js'), 'utf8'), /return v === "dark" \? "dark" : "light";/);

@@ -27,5 +27,5 @@ test("Startseite: keine Elliott-Aussage ausser dem Chartbild, nur der Weg auf /e
   /* Elliott ist ein Produkt: die Startseite fuehrt auf /elliott/, nicht auf eine feste Aktie. */
   assert.match(html, /href="\/elliott\/"/);
   assert.doesNotMatch(html, /aktie\/NVDA\/chartbild/);
-  assert.match(html, /experimentell/);
+  /* Dass Elliott experimentell ist, steht auf Home (/willkommen/, Test dort). */
 });

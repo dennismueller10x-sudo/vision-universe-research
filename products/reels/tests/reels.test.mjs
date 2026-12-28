@@ -41,11 +41,10 @@ test("RS-3 Kürzelsuche: Großschreibung, Punkt wird Bindestrich, Unsinn abgeleh
   assert.equal(S.href("BRK-B"), "/aktie/#/BRK-B/reel");
 });
 
-test("RS-4 Startseite zeigt die Reels mit Amazon und Tesla und führt zu /reels/", () => {
+test("RS-4 Startseite und Home führen zu /reels/", () => {
   const home = read("index.html");
   assert.match(home, /href="\/reels\/"/);
-  assert.match(home, /href="\/aktie\/#\/AMZN\/reel"/);
-  assert.match(home, /href="\/aktie\/#\/TSLA\/reel"/);
+  assert.match(read("willkommen/app.js"), /reels: \{ name: 'Reels', href: '\/reels\/'/);
 });
 
 test("RS-5 Reels stehen sichtbar in der App: große Karte auf der Aktienseite, Reel des Tages in Discover", () => {
