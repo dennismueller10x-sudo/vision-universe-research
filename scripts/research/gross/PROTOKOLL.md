@@ -95,3 +95,14 @@ Zwei Lücken der ersten Suche: kleinere Firmen und der Vergleich mit der eigenen
 - **Suche K** (`phase=suche-branche`): Rang 1 bis 2.000, Vorsprung zum Durchschnitt der **eigenen Branche** (SIC-Hauptgruppe, mindestens fünf Titel im Monat). So zählt nicht, eine gute Branche erwischt zu haben. Vorbehalt: SIC-Code nach heutigem bzw. letztem Stand.
 - **Bestanden** nur nach den Regeln der ersten Suche, wegen der drei Suchen jedoch mit Holm-p unter 0,05 / 3. Kosten gelten für Rang 1.001 bis 2.000 wie in der Tafel (höherer Satz bei geringem Umsatz).
 - **Folgetest J** (`vorauszahlung.mjs`): Test H, zusätzlich im selben Feld aus Branche (SIC-Hauptgruppe) und Größe. **Bestanden** nur bei t ≥ 2, vorn bis 2017 und ab 2018 und in mindestens 60 % der Jahre.
+
+## Folgetest L: Bericht sagt wer, Kurs sagt wann (festgelegt vor dem ersten Lauf)
+
+Anlass (Owner, 28.12.2026): Die These stimmt mit dem Wissen von morgen; das Gemeldete steckt aber schon im Kurs. Lässt sich das mit einer Verbindung aus Bericht und Kurs nutzen? `kombi.mjs`:
+
+- **Bericht:** Vorhersage des Umsatz- und Betriebsgewinnwachstums in 12 Monaten, nur aus Berichten und Zahlen, ohne jeden Kurs; je Prüfjahr ab 2013 nur aus damals bekannten Ergebnissen gelernt.
+- **Kurs als Auslöser** (drei Regeln): L1 Aktie lief 3 und 6 Monate besser als die Hälfte der Titel; L2 stärkstes Fünftel der Kursreaktion auf die letzte Meldung; L3 Umsatz wuchs schneller als der Kurs, und der Kurs dreht seit 3 Monaten mit.
+- **Kauf:** Vorhersage im obersten Fünftel und Auslöser erfüllt. **Verkauf:** Vorhersage in der unteren Hälfte oder Kurs kippt. Monatlich, gleich gewichtet, Kosten je Wechsel. Anders als bisher keine feste Haltedauer.
+- **Sechs Versuche:** drei Regeln, zwei Bereiche (Rang 1 bis 1.000 und 1.001 bis 2.000).
+- **Bestanden** nur, wenn das Depot sowohl alle Titel des Bereichs als auch die gleich stark schwankenden schlägt (jeweils t ≥ 2, p × 6 < 0,05, vorn bis 2017 und ab 2018 und in mindestens 60 % der Jahre) **und** in beiden Hälften vor derselben Kursregel ohne Bericht liegt. Sonst trägt der Bericht nichts bei. Vergleich mit dem S&P 500, Rendite und Rückgang sind beschreibend.
+- **Vorbehalt:** Dieselben Jahre wurden schon oft durchsucht. Ein bestandener Test geht erst in den Vorwärtstest, nicht auf die Seite.

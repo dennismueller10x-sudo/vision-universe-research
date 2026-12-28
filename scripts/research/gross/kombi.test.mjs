@@ -1,0 +1,26 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { vorhersage, depot, pruefen, REGELN, VERSUCHE } from "./kombi.mjs";
+import { zufall } from "./suche.mjs";
+/* Kunstwelt: hinweis (Bericht) verraet das Wachstum in 12 Monaten; verdient wird nur, wenn der Kurs schon mitdreht (rs3, rs6 oben). */
+function welt(wirkung) {
+  const z = zufall(9), S = 240, spalten = ["ttmUmsatz1", "ttmOp1", "umsatzSchub", "rs3", "rs6", "reaktion", "geschaeftVorKurs1", "lowVol"], K = spalten.length, M = 120, P = [], R = [], Sx = [], monate = [];
+  const g = Array.from({ length: S }, () => { let x = z(); return Array.from({ length: M + 12 }, (_, e) => (e % 12 ? x : (x = z()))); }), k = Array.from({ length: S }, () => { let x = z(); return Array.from({ length: M }, (_, e) => (e % 6 ? x : (x = z()))); });
+  for (let e = 0; e < M; e++) { monate.push({ date: `${2012 + Math.floor(e / 12)}-${String((e % 12) + 1).padStart(2, "0")}-28`, n: S, spy: [0, 0, 0, 0, 0] }); for (let s = 0; s < S; s++) { P.push(g[s][e], g[s][e], g[s][e + 12], k[s][e], k[s][e], z(), z(), z()); R.push(wirkung * (g[s][e + 12] >= 0.7 && k[s][e] >= 0.5 ? 1 : 0) + (z() - 0.5) * 0.1, NaN, NaN, NaN, NaN); Sx.push(s); } }
+  const N = M * S; return { meta: { N, K, spalten, stetig: spalten, flaggen: [], horizonte: [1, 3, 6, 12, 24], monate, ids: [] }, P: Float32Array.from(P), R: Float32Array.from(R), S: Int32Array.from(Sx), rang: Int32Array.from({ length: N }, (_, i) => (i % 2 ? 500 : 1500)), bps: new Float32Array(N).fill(5) };
+}
+const o = { baeume: 10, ab: 2015, minLern: 1000 };
+test("Bericht plus Kurs wird gefunden und schlaegt den Kurs allein; ohne Zusammenhang besteht nichts", () => {
+  const t = welt(0.03), r = pruefen(t, vorhersage(t, o)), a = r.find((x) => x.regel.startsWith("L1")); assert.equal(r.length, VERSUCHE);
+  assert.ok(a.bestanden, JSON.stringify(a).slice(0, 600)); assert.ok(a.gegenKursAllein.jahr > 0.05 && a.gegenBerichtAllein.jahr > 0.05);
+  const n = welt(0); assert.ok(pruefen(n, vorhersage(n, o)).every((x) => !x.bestanden));
+});
+test("Vorhersage nur mit frueher Bekanntem: spaetere Zeilen aendern sie nicht", () => {
+  const t = welt(0.03), a = vorhersage(t, o), u = welt(0.03), ab = 240 * 48; for (let i = ab * u.meta.K; i < u.P.length; i++) u.P[i] = 0.5; const b = vorhersage(u, o);
+  assert.ok(a.slice(0, 240 * 36).every((x) => x !== x)); assert.deepEqual(a.slice(0, ab), b.slice(0, ab)); assert.ok(a[ab] === a[ab]);
+});
+test("Verkauf bei kippendem Kurs oder schwacher Vorhersage; Kosten je Wechsel", () => {
+  const t = welt(0), rang = new Float32Array(t.meta.N).fill(0.9), d = depot(t, rang, REGELN["L1 Kurs dreht mit"], "beides", [1, 1000]); assert.ok(d.every((x) => x.titel >= 10 && x.titel < 120));
+  const still = depot(t, rang, null, "bericht", [1, 1000]); assert.equal(still[5].titel, 120); assert.equal(still[5].wechsel, 0); assert.ok(still[0].wechsel > 0); assert.ok(d.slice(1).some((x) => x.wechsel > 0));
+  rang.fill(0.4, 240 * 10); assert.equal(depot(t, rang, null, "bericht", [1, 1000])[10], null);
+});
