@@ -1,12 +1,7 @@
 /* Firmennetz (aktie/netz.js): Karte auf der Aktienseite und Fenster mit Netzbild, Listen und Beleg. Farben aus vu-stock-sheet.css (.vsk). */
-.vsk .nw-slot{margin-top:14px}
-.vsk .nw-te{display:block;width:100%;border-radius:22px;padding:16px;background:var(--k-card);text-align:left}
-.vsk .nw-t1,.vsk .nw-t3{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.vsk .nw-ch{background:#c8f531;color:#101318;border-radius:99px;padding:5px 11px;font-size:12.5px;font-weight:800;white-space:nowrap}
-.vsk .nw-tn{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
-.vsk .nw-tn i{font-style:normal;height:34px;padding:0 13px;border-radius:99px;display:inline-flex;align-items:center;font-size:13.5px;font-weight:800;background:var(--k-hi);color:var(--k-on-hi)}
-.vsk .nw-tn i.g{background:#c8f531;color:#101318}.vsk .nw-tn i.b{background:none;color:var(--k-ink);box-shadow:inset 0 0 0 1.6px var(--k-ink)}
-.vsk .nw-t3{margin-top:14px;padding-top:12px;border-top:1px solid var(--k-hair);font-size:14.5px;font-weight:800}
+.vsk .nw-te{background:var(--k-card)}
+.vsk .nw-te path{stroke:var(--k-grey);stroke-width:2}.vsk .nw-te path.g{stroke:#a9d41c}
+.vsk .nw-te circle{fill:var(--k-hi)}.vsk .nw-te circle.g{fill:#c8f531}.vsk .nw-te circle.b{fill:var(--k-card);stroke:var(--k-hi);stroke-width:2}.vsk .nw-te text{fill:var(--k-on-hi)}
 .nw-ov.vsk{position:fixed;inset:0;z-index:2147483000;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;background:var(--k-bg)}
 .nw-ov [hidden]{display:none!important}
 .nw-ov .nw-stage{max-width:460px;margin:0 auto;padding-top:env(safe-area-inset-top)}
@@ -56,4 +51,4 @@
 .nw-ov .nw-pa mark{background:#d5fa52;color:inherit;padding:.1em}
 .nw-ov .nw-pa a{display:inline-flex;align-items:center;min-height:44px;font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .nw-ov :is(button,a,summary):focus-visible,.vsk .nw-te:focus-visible{outline:3px solid var(--k-hi);outline-offset:2px}
-@media(min-width:760px){.vsk .nw-te{max-width:560px}.nw-ov.vsk{background:rgba(0,0,0,.62);padding:24px 0}.nw-ov .nw-stage{background:var(--k-bg);border-radius:34px;padding-top:6px;overflow:clip}.nw-ov .nw-bl{align-items:center}.nw-ov .nw-bx{border-radius:28px}}
+@media(min-width:760px){.nw-ov.vsk{background:rgba(0,0,0,.62);padding:24px 0}.nw-ov .nw-stage{background:var(--k-bg);border-radius:34px;padding-top:6px;overflow:clip}.nw-ov .nw-bl{align-items:center}.nw-ov .nw-bx{border-radius:28px}}
