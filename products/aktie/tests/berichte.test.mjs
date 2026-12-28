@@ -100,3 +100,10 @@ test("Breite Tafel ergaenzt nur Firmen ohne Score und nur nach bestandener Pruef
   assert.deepEqual(ergaenzt(d, b).firmen, { x: 1, y: 2 }); assert.equal(ergaenzt(d, null), d); assert.equal(ergaenzt(d, { ...b, test: { bestanden: false } }), d);
   assert.throws(() => ergaenzt(d, { ...b, stand: "2026-10-30" }), /Stand/);
 });
+
+test("Score-Seite: Firmen mit Jahresberichten zeigen den Umsatz im Jahr, andere im Quartal", () => {
+  const x = { ab: "2024-01", score: Array(30).fill(60), wenden: [], neu: [] }, b = (d) => [d, d.slice(0, 7), { umsatz: 5 }, [0.1]];
+  assert.ok(Score.zeilen, "zeilen exportiert");
+  assert.deepEqual(Score.zeilen(x, { fakten: ["umsatz"], berichte: ["2024-03-20", "2025-03-19"].map(b) }, null).map((z) => z.jahr), [true, true]);
+  assert.deepEqual(Score.zeilen(x, { fakten: ["umsatz"], berichte: ["2024-03-20", "2024-05-19", "2025-05-19"].map(b) }, null).map((z) => z.jahr), [false, false, false]);
+});

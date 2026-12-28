@@ -289,3 +289,14 @@ Anlass (Owner, 28.12.2026): 2.087 von 4.887 Aktien mit Berichtskarte haben keine
 - **Bestanden je Gruppe einzeln**, gemessen am späteren Geschäft wie in Q: oberste vor unterster Stufe gesamt, bis 2017 und ab 2018 und in mindestens 80 % der Jahre (mindestens sechs Jahre; IFRS-Zahlen liegen bei der SEC erst ab 2017 maschinenlesbar vor), mindestens drei der vier Schritte aufwärts, Wachstum nach „dreht nach oben“ über dem Durchschnitt. Die Regel ist weicher als in Q, weil die Gruppen klein sind. Besteht eine Gruppe nicht, bekommt sie keinen Score.
 - Die breite Prüfung aus T muss auf der neuen Tafel wieder bestehen. Die Scores der 1.220 Firmen aus T können sich dabei leicht verschieben, die der 1.580 aus der Haupttafel nicht.
 - Firmen ohne jeden Umsatz (viele Biotech-Firmen vor der Zulassung, Rohstoffsucher, Mantelfirmen) bekommen weiter keinen Score: Ohne Umsatz gibt es nichts, was wachsen könnte.
+
+**Ergebnis V (Läufe 52363852273 und 52369904238, 28.12.2026): beide Gruppen bestanden.** Anteil der Firmen mit später überdurchschnittlichem Wachstum, unterste bis oberste Stufe:
+
+| Gruppe | gesamt | bis 2017 | ab 2018 | Jahre oben vor unten |
+|---|---|---|---|---|
+| B, Quartale (266 Firmen) | 40 / 43 / 49 / 56 / 66 % | 43 → 69 % | 38 → 64 % | 13 von 13 |
+| J, Jahresberichte (1.238 Firmen) | 42 / 44 / 47 / 54 / 63 % | 45 → 64 % | 41 → 63 % | 13 von 13 |
+
+Die breite Prüfung aus T besteht wieder (36 → 62 %). Auf der Seite haben jetzt 3.621 statt 2.800 von 4.887 Aktien einen Score. Kein Score ging verloren; bei 36 kleineren Firmen aus T änderte er sich um mehr als 10 Punkte, weil jetzt der frischere Jahresbericht statt eines lückenhaften Quartals zählt oder das Feld größer ist. Für den Kurs sagt der Score auch hier nichts: Nach „dreht nach oben“ lagen Firmen der Gruppe J im Mittel 4 Punkte hinter allen, die der Gruppe B 1 Punkt davor.
+
+Offen bleiben 1.266 Aktien: 592 kosten unter 1 Dollar oder sind zu kurz an der Börse, 326 ohne verwertbare Meldung (darunter TSMC), 173 ohne Umsatz, 64 ohne Jahresvergleich, 56 ohne Kursreihe, 55 ohne SEC-Zuordnung.
