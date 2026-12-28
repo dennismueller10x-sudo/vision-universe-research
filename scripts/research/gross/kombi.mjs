@@ -6,10 +6,12 @@
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
+import { createRequire } from "node:module";
 import { lesen } from "./tafel.mjs";
 import { ridge, satz } from "./ki.mjs";
 import { tWert, blockP, partner, branchen } from "./suche.mjs";
 import { fitGBM, predict } from "../../technical/ki-engine/gbm.mjs";
+const { securityIdForTicker } = createRequire(import.meta.url)("../../../core/identity.js");
 const ok = (x) => x === x && x !== undefined, av = (a) => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : null);
 export const BEREICHE = Object.freeze({ "Rang 1 bis 1.000": [1, 1000], "Rang 1.001 bis 2.000": [1001, 2000] });
 /* g = Rang der Vorhersage im Bereich (0 bis 1); w(k) = Rang eines Kursmerkmals. rein = kaufen, raus = verkaufen. Fehlt ein Kursmerkmal, wird weder gekauft noch deswegen verkauft. */
@@ -157,10 +159,10 @@ if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
     console.log("MITLAUF " + JSON.stringify({ stichtag: neu.stichtag, neuErfasst: !da, gueltig: k.gueltig, titel: k.halten.length, kaeufe: k.neu.length, sha256: crypto.createHash("sha256").update(fs.readFileSync(f)).digest("hex"), listen: L.length, monate: e })); process.exit(0);
   }
   if (arg("laufen")) {
-    const v = vorhersage(t), e = laufen(t, v), f = Object.fromEntries(Object.entries(LAUFEN).map(([k, regel]) => { const x = faelle(t, v, ["ref_NVDA", "ref_PLTR", "ref_TSLA"], [1, 1000], regel); return [k, { einzeln: x.einzeln.map(({ verlauf, ...y }) => y), sprung: x.sprung, absturz: x.absturz }]; }));
+    const v = vorhersage(t), e = laufen(t, v), f = Object.fromEntries(Object.entries(LAUFEN).map(([k, regel]) => { const x = faelle(t, v, ["NVDA", "PLTR", "TSLA"].map((x) => securityIdForTicker(x)), [1, 1000], regel); return [k, { einzeln: x.einzeln.map(({ verlauf, ...y }) => y), sprung: x.sprung, absturz: x.absturz }]; }));
     fs.writeFileSync(arg("out"), JSON.stringify({ schema: "vu-kombi-laufen-1", label: "Forschung, nicht zertifiziert", ergebnis: e, faelle: f }, null, 1)); for (const x of e) console.log("LAUFEN " + JSON.stringify(x)); process.exit(0);
   }
-  if (arg("faelle")) { const f = faelle(t, vorhersage(t), arg("faelle").split(",").map((x) => "ref_" + x)); fs.writeFileSync(arg("out"), JSON.stringify({ schema: "vu-kombi-faelle-1", label: "Forschung, nicht zertifiziert", ...f }, null, 1)); console.log("FAELLE geschrieben, Einzelwerte nur im Artefakt"); process.exit(0); }
+  if (arg("faelle")) { const f = faelle(t, vorhersage(t), arg("faelle").split(",").map((x) => securityIdForTicker(x))); fs.writeFileSync(arg("out"), JSON.stringify({ schema: "vu-kombi-faelle-1", label: "Forschung, nicht zertifiziert", ...f }, null, 1)); console.log("FAELLE geschrieben, Einzelwerte nur im Artefakt"); process.exit(0); }
   if (arg("haerte")) { const h = haerte(t, [0, 1000, 2000, 3000].map((saat) => vorhersage(t, { saat }))); fs.writeFileSync(arg("out"), JSON.stringify({ schema: "vu-kombi-haerte-1", label: "Forschung, nicht zertifiziert", ...h }, null, 1)); console.log("HAERTE " + JSON.stringify(h)); process.exit(0); }
   const r = pruefen(t, vorhersage(t));
   fs.writeFileSync(arg("out"), JSON.stringify({ schema: "vu-kombi-1", label: "Forschung, nicht zertifiziert", versuche: VERSUCHE, ergebnis: r }, null, 1));
