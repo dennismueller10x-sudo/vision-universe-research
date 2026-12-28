@@ -75,9 +75,10 @@ export function lauf(t, { runde, schatten = 0, rang = 1000, von = 1, branche = f
   const H = t.meta.horizonte.length;
   const ziele = ZIELE.map((y, h) => {
     const lm = [...new Set(L.filter((_, i) => ok(V[h][i])).map((x) => x[1]))].length;
-    const gut = funde[h].map((c) => { const tr = schnitt(bed, L.length, W * 2, c), mm = monatsmittel(L, tr, V[h], regeln.minNamen, deckel[h]), w = [...mm.values()]; return w.length < regeln.minMonate * lm ? null : { c, ...tWert(w, y.h), tr }; }).filter((x) => x && x.t > 0).sort((a, d) => d.t - a.t);
+    const gut = funde[h].map((c) => { const tr = schnitt(bed, L.length, W * 2, c), mm = monatsmittel(L, tr, V[h], regeln.minNamen, deckel[h]), w = [...mm.values()]; return w.length < regeln.minMonate * lm ? null : { c, ...tWert(w, y.h) }; }).filter((x) => x && x.t > 0).sort((a, d) => d.t - a.t);
     const wahl = [], marke = new Uint8Array(L.length);
-    for (const g of gut) { if (wahl.length >= regeln.regeln) break; let nah = false; for (const w of wahl) { for (const i of w.tr) marke[i] = 1; let s = 0; for (const i of g.tr) s += marke[i]; for (const i of w.tr) marke[i] = 0; if (s / (g.tr.length + w.tr.length - s) > regeln.ueberlappung) { nah = true; break; } } if (!nah) wahl.push(g); }
+    /* Trefferlisten erst hier und nur fuer gewaehlte Regeln behalten: alle zugleich sprengen bei 2.000 Titeln den Speicher. */
+    for (const k of gut) { if (wahl.length >= regeln.regeln) break; const g = { ...k, tr: schnitt(bed, L.length, W * 2, k.c) }; let nah = false; for (const w of wahl) { for (const i of w.tr) marke[i] = 1; let s = 0; for (const i of g.tr) s += marke[i]; for (const i of w.tr) marke[i] = 0; if (s / (g.tr.length + w.tr.length - s) > regeln.ueberlappung) { nah = true; break; } } if (!nah) wahl.push(g); }
     /* Pruefjahre: jede Regel einzeln und die Mischung aller gewaehlten Regeln (Titel zaehlt so oft, wie Regeln ihn nennen). */
     const gew = new Float64Array(T.length), einzeln = wahl.map((g) => { const tr = schnitt(bedT, T.length, WT, g.c); for (const i of tr) gew[i]++; const x = tWert([...monatsmittel(T, tr, VT[h], 1).values()], y.h); return { regel: g.c.map((k) => B[k].text), lern: { mittel: g.mittel, t: g.t, monate: g.monate }, test: x }; });
     const je = new Map(); T.forEach(([r, e], i) => { if (!gew[i] || !ok(VT[h][i])) return; const s = je.get(e) || { w: 0, v: 0, r: 0, k: 0, n: 0, top: 0 }; const x = t.R[p[r] * H + y.j]; s.w += gew[i]; s.v += gew[i] * VT[h][i]; s.r += gew[i] * x; s.k += gew[i] * 2 * t.bps[r] / 1e4; s.n++; je.set(e, s); });
