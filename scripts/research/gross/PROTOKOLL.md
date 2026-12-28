@@ -134,3 +134,5 @@ L1 hielt im Mittel 138 Titel: 16,6 % im Jahr (alle Titel 10,9 %, S&P 500 14,0 %)
 6. **Eigene Branche** als Vergleich (SIC-Hauptgruppe, heutiger Stand): beide Hälften positiv.
 
 Beschreibend: Vergleich mit dem schon gemeldeten Wachstum statt der Vorhersage, die 25 besten Titel, Zahl der Käufe.
+
+**Ergebnis Suche I (Lauf 52188908558, 28.12.2026), Rang 1.001 bis 2.000, 2,9 Milliarden Kombinationen echt, 29,3 Milliarden mit Zufallsläufen: keine Rendite-Regel bestanden.** Vorsprung der Mischung nach Kosten: 1 Monat −0,1 Punkte, 3 Monate +0,4 (t 0,8), 6 Monate +0,4 (t 0,3), 12 Monate +1,0 (t 0,5). Der Anteil der Verdreifacher in 24 Monaten besteht erneut (+3,4 Prozentpunkte, t 2,6, 9 von 9 Jahren), und erneut führt die hohe Schwankung (`lowVol: untere Hälfte`) die Regeln an; das ist wie in Folgetest E keine Rendite.
