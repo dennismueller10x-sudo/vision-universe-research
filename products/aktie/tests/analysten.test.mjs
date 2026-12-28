@@ -72,9 +72,9 @@ test("AN-F2 · Ohne Anmeldung: keine Anfrage, nur „Anmelden, um Ratings zu seh
   assert.equal((await expired.win.VUAnalysten.load("TST")).status, "signed-out");
 });
 
-test("AN-F3 · Schalter: ohne LIVE und ohne ?analysten=an keine Kachel; leere Antwort zeigt Kachel und Fenster „Keine Meldungen“", async () => {
-  assert.equal(sandbox({ search: "" }).win.VUAnalysten.active(), false);
-  assert.match(src("assets/vu-analysten.js"), /var LIVE = false;/);
+test("AN-F3 · Schalter: LIVE an (Owner 28.12.2026), Kachel ohne Vorschau-Flag; leere Antwort zeigt Kachel und Fenster „Keine Meldungen“", async () => {
+  assert.equal(sandbox({ search: "" }).win.VUAnalysten.active(), true);
+  assert.match(src("assets/vu-analysten.js"), /var LIVE = true;/);
   const { win } = sandbox({ response: { ok: true, status: 200, data: { ticker: "TST", ratings: 0 } } });
   const st = await win.VUAnalysten.load("TST");
   assert.equal(st.status, "empty");
