@@ -376,3 +376,5 @@ html.wk-story-open,html.wk-story-open body{overflow:hidden}
 [data-theme=dark] .wk-s--img .wk-s-ct{background:#151515;box-shadow:0 -10px 24px -14px rgba(0,0,0,.7)}
 [data-theme=dark] .wk-pop .wk-s--img .wk-s-act a.wk-btn{background:#c8f531;color:#000}
 [data-theme=dark] .wk-pop .wk-s--img .wk-s-act button.wk-btn{background:#151515;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+/* Kleine Handys (320 px): „Ganzes Briefing“ passt in seinen Knopf */
+@media(max-width:359px){.wk-pop .wk-s-act{gap:6px}.wk-pop .wk-s-act button.wk-btn{width:76px;font-size:13px}.wk-pop .wk-s-act a.wk-btn{padding:0 6px;font-size:13px;letter-spacing:-.02em}}

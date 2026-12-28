@@ -389,7 +389,7 @@
   function kopf() {
     var home = state.home, a = M.applicableOf(home), asOf = asOfOf(home);
     var tile = el("section", { class: "ek-tile ek-kopf", "aria-label": "Heute anwendbar" }, [el("div", { class: "ek-kopf-h" }, [el("h1", { class: "el-title ek-eb" }, ["Elliott-Wellen", a ? " · " + a.n.toLocaleString("de-DE") + " Aktien" : ""]), el("span", { class: "ek-pill ek-pill--ol", text: "Experimentell" })])]);
-    if (!a) tile.append(el("p", { class: "ek-sm ek-sec ek-lead", text: "Elliott ist ein experimentelles Strukturmodell. Jede Aktie bekommt die beste regelkonforme Wellen-Lesart mit Klarheit A bis D; klar zählbar ist nur ein kleiner Teil." }), state.status === "ready" ? noCountBox(a) : null);
+    if (!a) tile.append(el("p", { class: "ek-sm ek-sec ek-lead", text: "Elliott ist ein experimentelles Strukturmodell. Jede Aktie bekommt die beste regelkonforme Wellen-Lesart mit Klarheit A bis D; klar zählbar ist nur ein kleiner Teil." }), state.status === "ready" ? noCountBox(a) : "");
     var up = 0, dn = 0;
     if (a) {
       up = a.rows.filter(function (r) { return M.dirOf(r) === "up"; }).length; dn = a.rows.filter(function (r) { return M.dirOf(r) === "down"; }).length;

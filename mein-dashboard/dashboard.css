@@ -212,3 +212,15 @@ html[data-md-view=gespeichert] .md-only-watch,html[data-md-view=watchlist] .md-o
 .md-alarm-status:empty{display:none}
 .md-filter-h{align-self:center;font-size:12px;font-weight:700;color:var(--md-mut);margin-right:2px}
 @media (min-width:760px){.md-alarm-form{grid-template-columns:1.2fr 1fr 1fr auto;align-items:end}.md-alarm-form .ka-actions{margin:0}}
+
+/* Tablet und Desktop (28.12.2026): bis 760 px unverändert. Darüber Breite wie der Kopf; „Ich“ zweispaltig in derselben Reihenfolge. */
+@media (min-width:761px){
+  .md{max-width:948px;padding-left:10px;padding-right:10px}
+  html:not([data-md-view=gespeichert]) .md-grid{column-count:2;column-gap:0}
+  .md-grid>*{break-inside:avoid}
+  html:not([data-md-view=gespeichert]) .md-grid .md-sh{margin-top:0;padding-top:20px}
+  .md-grid>#md-watch-fine{column-span:all}
+  .md-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));overflow:visible}
+  .md .md-tile{width:auto;height:100%}
+}
+@media (min-width:1024px){.md{max-width:1288px}}
