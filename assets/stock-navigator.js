@@ -307,7 +307,11 @@
     back.addEventListener("click", function (e) {
       var ref = doc.referrer || "", same = false;
       try { same = !!ref && new URL(ref).origin === root.location.origin; } catch (err) { same = false; }
-      if (same && root.history && root.history.length > 1) { e.preventDefault(); root.history.back(); }
+      /* Mit Navigation API zählt der echte Verlauf (auch nach einem Start direkt auf der Seite). Ohne Verlauf führt der Pfeil in die
+         Aktienzentrale; ist man schon dort, zur Startseite: ein Link auf sich selbst tat nichts (28.12.2026). */
+      var nav = root.navigation, can = nav && typeof nav.canGoBack === "boolean" ? nav.canGoBack : same && root.history && root.history.length > 1;
+      if (can) { e.preventDefault(); root.history.back(); return; }
+      if (back.href === root.location.href) { e.preventDefault(); root.location.assign("/willkommen/"); }
     });
     var img = wrap.querySelector(".vu-shead-logo img");
     if (img) img.addEventListener("error", function () { img.remove(); });

@@ -302,6 +302,7 @@
     var el = doc.querySelector("#vsk-m[data-ak-open]"), want = e.state && e.state.akSheet;
     if (want !== "bericht" && GB && GB.isOpen() && (euRoute() || routeOfHash() || {}).mod !== "bericht") GB.close(true);
     if (want !== "score" && BS && BS.isOpen() && (euRoute() || routeOfHash() || {}).mod !== "score") BS.close(true);
+    if (want !== "reel" && reelRef && reelRef.el.isConnected && (euRoute() || routeOfHash() || {}).mod !== "reel") reelRef.close();
     if (want !== "netz" && NW && NW.isOpen() && (euRoute() || routeOfHash() || {}).mod !== "netz") NW.close(true);
     if (!want && el && root.VUUI && !(euRoute() || routeOfHash() || {}).mod) root.VUUI.closeSheet(el);
     else if (want && !el && !(want === "bericht" && GB && GB.isOpen()) && !(want === "score" && BS && BS.isOpen()) && !(want === "netz" && NW && NW.isOpen()) && state && state.view) { state.pending = want; openPending(); }
@@ -366,16 +367,22 @@
     if (!r || r.mod !== "reel" || !root.history || root.history.length < 2) return false;
     try { var ref = new URL(doc.referrer); return ref.origin === root.location.origin && ref.pathname !== root.location.pathname; } catch (err) { return false; }
   })();
+  var reelRef = null;
   function openReel() {
-    var st = state, reel = reelOf(st);
+    var st = state, reel = reelOf(st), H = root.history, r0 = euRoute() || routeOfHash();
     if (!reel) return null;
+    if (reelRef && reelRef.el.isConnected) return reelRef;
+    /* Zurück schließt das Reel statt die Aktie zu verlassen (28.12.2026): ein Verlaufseintrag wie bei Bericht, Score und Netz. */
+    if (H && H.pushState && !(r0 && r0.mod === "reel") && !(H.state && H.state.akSheet)) H.pushState({ akSheet: "reel" }, "");
     if (root.history && root.history.replaceState) root.history.replaceState(root.history.state, "", root.location.pathname + root.location.search + "#/" + st.ticker + "/reel");
     /* Owner 19.12.2026: Kam man direkt aus einer anderen Seite ins Reel (z. B. „Reel des Tages“ in Discover), führt das X
        dorthin zurück, nicht auf die Aktienseite. Danach (Reel von der Aktienseite aus geöffnet) bleibt man auf der Seite. */
     var back = cameForReel; cameForReel = false;
-    return R.open(reel, { onClose: function () {
+    return reelRef = R.open(reel, { onClose: function () {
       if (back) { root.history.back(); return; }
-      clearContext(st.ticker); if (state === st) reelTeaser();
+      /* Nur die Reel-Adresse kürzen; aus der Aktienanalyse geöffnet, bleibt …/analyse stehen. */
+      if (H && H.state && H.state.akSheet) H.back(); else if ((euRoute() || routeOfHash() || {}).mod === "reel") clearContext(st.ticker);
+      if (state === st) reelTeaser();
     } });
   }
   function loadReelContent(st) {

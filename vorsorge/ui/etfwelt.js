@@ -741,9 +741,15 @@
     root.addEventListener("click", function (ev) { var b = ev.target.closest("[data-allpos]"); if (b) allPositions(r, H, F); });
     var openReel = function () {
       if (!reel) return;
-      if (location.hash.slice(-5) !== "/reel") history.replaceState(history.state, "", location.pathname + location.search + "#/etf/" + r.i + "/reel");
-      globalThis.VUReel.open(reel, { onClose: function () {
-        history.replaceState(history.state, "", location.pathname + location.search + "#/etf/" + r.i);
+      /* Zurück schließt das Reel statt die ETF-Seite zu verlassen (28.12.2026): ein Eintrag mit derselben Adresse; der Direktlink …/reel bleibt. */
+      var direct = location.hash.slice(-5) === "/reel";
+      if (!direct && !(history.state && history.state.vuReel)) history.pushState({ vuReel: 1 }, "");
+      var popped = function () { if (!(history.state && history.state.vuReel)) open.close(); };
+      globalThis.addEventListener("popstate", popped);
+      var open = globalThis.VUReel.open(reel, { onClose: function () {
+        globalThis.removeEventListener("popstate", popped);
+        if (history.state && history.state.vuReel) history.back();
+        else if (direct && location.hash.slice(-5) === "/reel") history.replaceState(history.state, "", location.pathname + location.search + "#/etf/" + r.i);
         var slot = root.querySelector(".er-slot"); if (slot) slot.outerHTML = globalThis.VUEtfReel.teaser(reel);
       } });
     };
