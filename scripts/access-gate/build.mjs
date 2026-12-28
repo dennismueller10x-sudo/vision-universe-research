@@ -72,7 +72,12 @@ export const VIEW_TRANSITION_OPT_IN = '@media (prefers-reduced-motion:no-prefere
 //    Freigabe im Speicher setzt EARLY_OPEN daraus ein Preload: der Browser holt das Dokument parallel zu access.js statt
 //    erst nach dessen Pruefung (ein Roundtrip weniger je Seitenwechsel). Ohne Freigabe wird weiterhin nichts von der App
 //    angefragt (scripts/access-gate/browser-qa.mjs); ausgefuehrt wird das Dokument weiter erst nach der Freigabe.
-export const EARLY_OPEN = `<script>(function(){try{var d=document.documentElement,s=JSON.parse(localStorage.getItem(${JSON.stringify(STORAGE_KEY)})||"null");if(!s||!(s.expiresAt>Date.now()))return;var t=localStorage.getItem("vu-discover-theme-v1");if(t!=="dark")t="light";d.className="vu-open";d.setAttribute("data-theme",t);var m=document.querySelector("meta[name=vu-content]");if(m){var l=document.createElement("link");l.rel="preload";l.as="fetch";l.crossOrigin="anonymous";l.href=m.content;document.head.appendChild(l);}}catch(e){}})();</script>`;
+// 3. Mit Freigabe holt EARLY_OPEN zugleich die Schrift der App (Inter, dieselbe Datei wie @font-face in assets/site-navigation.css).
+//    Ladezeit-Monitor 28.12.2026 (Diagnose-Lauf 52252313458): das Inhaltsdokument fragte sie erst nach ~0,8 s an, sie kam bei ~2,0 s;
+//    der Inhalt stand bei ~1,9 s schon in der Ersatzschrift und sprang beim Schriftwechsel (Quant-Start CLS 0,016, 19 px). Vorab geladen
+//    kommt sie bei ~0,85 s, einmal angefragt (das Dokument nutzt denselben Preload: as=font, crossorigin). Ohne Freigabe wie bisher nichts.
+export const EARLY_FONT = '/assets/fonts/inter-latin.woff2';
+export const EARLY_OPEN = `<script>(function(){try{var d=document.documentElement,s=JSON.parse(localStorage.getItem(${JSON.stringify(STORAGE_KEY)})||"null");if(!s||!(s.expiresAt>Date.now()))return;var t=localStorage.getItem("vu-discover-theme-v1");if(t!=="dark")t="light";d.className="vu-open";d.setAttribute("data-theme",t);var m=document.querySelector("meta[name=vu-content]");if(m){var l=document.createElement("link");l.rel="preload";l.as="fetch";l.crossOrigin="anonymous";l.href=m.content;document.head.appendChild(l);var f=document.createElement("link");f.rel="preload";f.as="font";f.type="font/woff2";f.crossOrigin="anonymous";f.href=${JSON.stringify(EARLY_FONT)};document.head.appendChild(f);}}catch(e){}})();</script>`;
 export const EARLY_OPEN_STYLE = 'html.vu-open{color-scheme:light}html.vu-open body{background:#fff}html.vu-open[data-theme=dark]{color-scheme:dark}html.vu-open[data-theme=dark] body{background:#000}html.vu-open main{visibility:hidden}';
 export const contentPreload = content => content ? `<meta name="vu-content" content="${escape(content)}">` : '';
 

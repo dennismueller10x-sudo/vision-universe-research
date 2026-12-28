@@ -4,7 +4,7 @@ import {mkdtemp, mkdir, writeFile, readFile, rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {randomBytes, pbkdf2Sync} from 'node:crypto';
-import {protectRelease, socialMeta, verificationFor, accessKeyFor, verifierForKey, accessStateFor, KEY_CONTEXT, DURATION_MS, VIEW_TRANSITION_OPT_IN, EARLY_OPEN, EARLY_OPEN_STYLE, STORAGE_KEY} from './build.mjs';
+import {protectRelease, socialMeta, verificationFor, accessKeyFor, verifierForKey, accessStateFor, KEY_CONTEXT, DURATION_MS, VIEW_TRANSITION_OPT_IN, EARLY_OPEN, EARLY_OPEN_STYLE, EARLY_FONT, STORAGE_KEY} from './build.mjs';
 import {createHash} from 'node:crypto';
 
 test('only a hash of the salted PBKDF2 key is emitted; updates keep 30-day grants and password rotation invalidates them', () => {
@@ -197,7 +197,8 @@ test('Kopf-Skript: Freigabe im Speicher -> vu-open und Farbschema der App; sonst
   };
   const ok = JSON.stringify({version: 2, key: 'x', expiresAt: Date.now() + 60000});
   assert.deepEqual(run({[STORAGE_KEY]: ok}), {cls: 'vu-open', theme: 'light'}, 'App-Standard ist hell (Owner 25.12.2026)');
-  assert.deepEqual(links.map((l) => [l.rel, l.as, l.crossOrigin, l.href]), [['preload', 'fetch', 'anonymous', '/__research/content/x.html?v=1']], 'mit Freigabe: Originaldokument wird vorab geholt');
+  assert.deepEqual(links.map((l) => [l.rel, l.as, l.crossOrigin, l.href]), [['preload', 'fetch', 'anonymous', '/__research/content/x.html?v=1'], ['preload', 'font', 'anonymous', EARLY_FONT]], 'mit Freigabe: Originaldokument und Schrift der App werden vorab geholt');
+  assert.equal(links[1].type, 'font/woff2');
   links.length = 0;
   assert.deepEqual(run({[STORAGE_KEY]: ok}, '/discover/', true), {cls: 'vu-open', theme: 'light'}, 'dunkles Geraet aendert den Standard nicht');
   assert.deepEqual(run({[STORAGE_KEY]: ok, 'vu-discover-theme-v1': 'dark'}), {cls: 'vu-open', theme: 'dark'}, 'gespeicherte Wahl Dunkel gilt');
@@ -208,4 +209,13 @@ test('Kopf-Skript: Freigabe im Speicher -> vu-open und Farbschema der App; sonst
   for (const bad of [{}, {[STORAGE_KEY]: 'kaputt'}, {[STORAGE_KEY]: JSON.stringify({expiresAt: Date.now() - 1})}, {[STORAGE_KEY]: 'null'}])
     { links.length = 0; assert.deepEqual(run(bad), {cls: '', theme: undefined}); assert.equal(links.length, 0, 'ohne Freigabe kein Preload'); }
   assert.match(EARLY_OPEN_STYLE, /html\.vu-open main\{visibility:hidden\}/);
+});
+
+/* Ladezeit-Monitor 28.12.2026: die vorab geholte Schrift ist genau die Datei, die die App per @font-face nutzt und selbst vorlaedt
+   (sonst zwei Abrufe statt einem). */
+test('Kopf-Skript: vorab geholte Schrift ist die Inter-Datei der App', async () => {
+  const {readFileSync, existsSync} = await import('node:fs');
+  assert.ok(existsSync('.' + EARLY_FONT), 'Schriftdatei liegt im Repository');
+  assert.ok(readFileSync('assets/site-navigation.css', 'utf8').includes('@font-face{font-family:Inter;src:url(' + EARLY_FONT + ') format("woff2")'));
+  assert.ok(readFileSync('quant/index.html', 'utf8').includes('href="' + EARLY_FONT + '"'), 'die Seite laedt dieselbe Datei vor');
 });
