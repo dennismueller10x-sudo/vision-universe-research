@@ -1,96 +1,94 @@
 {
   "schemaVersion": "freshness-health-1.0.0",
   "contractVersion": "freshness-contract-1.0.0",
-  "checkedAt": "2026-12-26T12:02:24.768Z",
+  "checkedAt": "2026-12-28T22:36:13.126Z",
   "target": "repository",
   "market": {
-    "state": "CLOSED",
-    "localDate": "2026-12-26",
-    "localTime": "07:02:24",
-    "lastCompletedSession": "2026-12-24",
-    "currentSession": null,
-    "expectedIntradaySession": "2026-12-24"
+    "state": "AFTER_HOURS",
+    "localDate": "2026-12-28",
+    "localTime": "17:36:13",
+    "lastCompletedSession": "2026-12-28",
+    "currentSession": "2026-12-28",
+    "expectedIntradaySession": "2026-12-28"
   },
   "intraday": {
-    "indexGeneratedAt": "2026-12-26T06:21:54.751Z",
+    "indexGeneratedAt": "2026-12-28T22:35:58.438Z",
     "indexSchema": "intraday-index-1.1.0",
     "displaySession": {
-      "sessionDate": "2026-12-24",
-      "kind": "last",
+      "sessionDate": "2026-12-28",
+      "kind": "current",
       "isRunning": false,
       "isComplete": true
     },
     "dataSession": {
-      "sessionDate": "2026-12-24",
-      "asOf": "2026-12-24T18:55:00.000Z",
-      "asOfLocal": "13:55",
+      "sessionDate": "2026-12-28",
+      "asOf": "2026-12-28T21:55:00.000Z",
+      "asOfLocal": "16:55",
       "regularComplete": false,
-      "snapshots": 4561,
+      "snapshots": 4782,
       "fetchedAfterClose": true,
-      "afterCloseSnapshots": 4561,
-      "finalSlotSnapshots": 4167,
+      "afterCloseSnapshots": 4782,
+      "finalSlotSnapshots": 4355,
       "universe": true
     },
     "dataState": "LAST_SESSION",
     "dataReason": "sessionCompleteNoLateTrades",
-    "dataLabel": "Letzter Handelstag · Donnerstag",
-    "entries": 1828,
+    "dataLabel": "Heute · Schluss · letzter Kurs 16:55",
+    "entries": 1832,
     "byState": {
       "LIVE": 0,
-      "LAST_SESSION": 1802,
-      "STALE": 26,
+      "LAST_SESSION": 1809,
+      "STALE": 23,
       "UNAVAILABLE": 0
     },
     "byReason": {
-      "lastCompletedSession": 1742,
-      "sessionCompleteNoLateTrades": 60,
-      "lastSessionMissing": 26
+      "lastCompletedSession": 1761,
+      "lastSessionMissing": 23,
+      "sessionCompleteNoLateTrades": 48
     },
     "staleSample": [
-      "AIRI",
-      "ARTW",
-      "ASRV",
-      "CLIK",
-      "COHN",
-      "CRE",
-      "CRT",
-      "FDSB",
-      "GROV",
-      "HCM",
-      "HOUR",
-      "HTLM",
-      "HUDI",
-      "JFIN",
-      "JZ",
-      "LITB",
-      "MBBC",
-      "MSC",
-      "NRP",
-      "NWGL",
-      "NXTT",
-      "PBFS",
-      "RVSB",
-      "VCIG",
-      "WLYB"
+      "ABLV",
+      "AIFA",
+      "ATGL",
+      "CPBI",
+      "CPHC",
+      "DGICB",
+      "EDTK",
+      "ESYN",
+      "GRNQ",
+      "IPM",
+      "KFFB",
+      "LVLU",
+      "NIPG",
+      "PAAI",
+      "PBHC",
+      "PDC",
+      "PHOE",
+      "RDIB",
+      "SFHG",
+      "SMTI",
+      "SPHL",
+      "UG",
+      "VRNS"
     ],
     "universeSessions": [
-      "2026-12-23",
-      "2026-12-24"
+      "2026-12-24",
+      "2026-12-28"
     ],
     "universeCoversLastSession": true,
     "state": "OK"
   },
   "daily": {
     "universeAsOf": "2026-12-24",
-    "generatedAt": "2026-12-26T12:02:20.734Z",
+    "generatedAt": "2026-12-28T11:57:39.133Z",
     "state": "LAST_SESSION",
     "basis": "series",
     "summaryState": "LAST_SESSION",
-    "reason": "lastCompletedSession",
-    "label": "Schluss Donnerstag",
+    "reason": "closePendingWithinGrace",
+    "label": "Schluss Do., 24.12. · Montag folgt",
     "seriesState": "LAST_SESSION",
     "summaryContradictsSeries": false,
-    "expectedSession": "2026-12-24",
+    "expectedSession": "2026-12-28",
     "sample": {
       "sample": 40,
       "byState": {
@@ -100,10 +98,10 @@
         "UNAVAILABLE": 0
       },
       "byReason": {
-        "lastCompletedSession": 40
+        "closePendingWithinGrace": 40
       },
       "staleSample": [],
-      "seriesIndexCount": 5745
+      "seriesIndexCount": 5736
     }
   },
   "overall": "OK",
