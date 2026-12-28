@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { vorhersage, depot, pruefen, REGELN, VERSUCHE, haerte, mitlaufStand, mitlaufAuswertung, faelle } from "./kombi.mjs";
+import { vorhersage, depot, pruefen, REGELN, VERSUCHE, haerte, mitlaufStand, mitlaufAuswertung, faelle, laufen, LAUFEN } from "./kombi.mjs";
 import { zufall } from "./suche.mjs";
 /* Kunstwelt: hinweis (Bericht) verraet das Wachstum in 12 Monaten; verdient wird nur, wenn der Kurs schon mitdreht (rs3, rs6 oben). */
 function welt(wirkung) {
@@ -40,4 +40,8 @@ test("Fallstudie: Abschnitte, Spruenge und Gegenrechnung", () => {
   const t = welt(0.03), H = 5; for (let i = 0; i < t.meta.N; i++) { const e = Math.floor(i / 240), s = i % 240; if (e + 24 >= 120) continue; let g = 1; for (let q = e; q < e + 24; q++) g *= 1 + t.R[(q * 240 + s) * H]; t.R[i * H + 4] = g - 1; }
   const f = faelle(t, vorhersage(t, o), ["t1", "gibtesnicht"]); assert.ok(f.einzeln[1].fehlt); const a = f.einzeln[0]; assert.ok(a.kaeufe.every((x) => x.verkauf === null || x.kauf < x.verkauf));
   assert.ok(Math.abs(a.kaeufe.reduce((g, x) => g * (1 + x.rendite), 1) - 1 - a.mitRegel) < 1e-6); assert.ok(f.alleTitel.anzahl > 100 && f.sprung.anzahl >= 0 && f.sprung.gekauft <= 1);
+});
+test("Gewinner laufen lassen: haelt laenger als L1 und verkauft bei schwachem Bericht", () => {
+  const t = welt(0.03), e = laufen(t, vorhersage(t, o)); assert.equal(e.length, 2); assert.ok(e[1].titelImMittel >= e[0].titelImMittel && e.every((x) => Number.isFinite(x.gegenL1.jahr)));
+  const P1 = LAUFEN["P1 starker Bericht haelt"], schwach = () => 0; assert.equal(P1.raus(0.9, schwach), false); assert.equal(P1.raus(0.7, schwach), true); assert.equal(P1.raus(0.4, () => 1), true); assert.equal(LAUFEN["P2 nur der Bericht verkauft"].raus(0.7, schwach), false);
 });

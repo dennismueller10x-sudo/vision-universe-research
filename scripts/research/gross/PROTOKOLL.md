@@ -157,3 +157,17 @@ Regel, Schwellen und Modellart bleiben eingefroren. Am 5. und 6. jedes Monats (`
 ## Fallstudie O: Hätte L1 die großen Gewinner gekauft? (festgelegt am 28.12.2026, vor dem Lauf)
 
 Owner-Frage: Wie wären Nvidia, Tesla und Palantir **vor** dem Kurssprung ins Depot gekommen? `kombi.mjs --faelle` zeigt für diese drei Käufe, Verkäufe und Monatsverlauf, dazu alle Titel (Rang 1 bis 1.000), die sich in 24 Monaten mindestens verdreifacht haben: Anteil gekauft, Monate bis zum Kauf, Anstieg bis dahin, Rendite im Depot, Grund bei verpassten. Gegenrechnung: dieselben Zahlen für Titel, die sich mindestens halbiert haben, für alle Titel und für die Kursregel allein. **Nur beschreibend:** Die Namen sind im Nachhinein gewählt; L1 wird danach nicht geändert. Eine neue Regel bräuchte eine eigene Festlegung und zählte als neuer Versuch.
+
+**Ergebnis O (Lauf 52209567044, 28.12.2026), nur beschreibend.** L1 kaufte alle drei, aber nie am Tief und verkaufte oft zu früh:
+
+| Titel | Käufe (Rendite je Abschnitt) | Regel gesamt | dauerhaft gehalten |
+|---|---|---|---|
+| Nvidia (ab 2013) | 12/2014 +10 %, 4/2016 bis 11/2018 +387 %, 2/2020 +101 %, 8/2023 +127 %, 11/2025 −12 % | 21-fach | 535-fach |
+| Tesla (ab 2013) | 4/2013 +264 %, 5/2020 +266 %, sechs weitere zwischen −34 % und +21 % | 6-fach | 163-fach |
+| Palantir (ab 10/2020) | 5/2023 +12 %, 2/2024 bis 1/2026 +497 %, 8/2026 −8 % | 6-fach | 16-fach |
+
+517 Verdreifacher in 24 Monaten: 55 % gekauft, im Median nach 7 Monaten und 44 % Anstieg, im Depot +73 % (Median). 1.636 Halbierer: 25 % gekauft, im Depot −18 %. Die Kursregel allein kauft 99 % der Gewinner, aber auch 80 % der Verlierer: Der Bericht ist der Filter. **Einschränkung:** In den ersten sechs Monaten kauft L1 21 % der späteren Gewinner und 18 % der späteren Verlierer; ganz früh unterscheidet sie kaum. Verpasst: 114 ohne Vorhersage (jung an der Börse, Auslandsberichte), 103 mit zu schwachem Bericht (Wendefälle wie GameStop).
+
+## Folgetest P: Gewinner laufen lassen (festgelegt nach O und vor dem ersten Lauf)
+
+Anlass: O zeigt frühe Verkäufe bei weiter starkem Bericht. `kombi.mjs --laufen=1`, Rang 1 bis 1.000, Kauf wie L1. **P1:** Kippt der Kurs, wird nur verkauft, wenn die Vorhersage unter das oberste Fünftel gefallen ist. **P2:** Der Kurs verkauft nie, nur die Vorhersage in der unteren Hälfte. **Bestanden** wie L (p × 8, alle Versuche der Reihe) **und** vor L1 selbst in beiden Hälften. Vorbehalt: Die Idee stammt aus denselben Jahren und aus im Nachhinein gewählten Namen; auch ein Bestehen führt nur in den Mitlauf, neben L1.

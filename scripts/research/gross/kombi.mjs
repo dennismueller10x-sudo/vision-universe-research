@@ -43,7 +43,7 @@ export function depot(t, rang, regel, art, [von, bis], { rein: REIN_ = REIN, rau
       const w = (k) => t.P[r * K + J[k]], g = rang[r], s = t.S[r], x = t.R[r * H + h1], im = t.rang[r] >= von && t.rang[r] <= bis; if (ok(g)) bereit = true;
       const v = t.P[r * K + jv], f = ok(v) ? Math.min(4, Math.floor(v * 5)) : -1; if (im && ok(x)) { alle.push(x); if (f >= 0) felder[f].push(x); if (feld && feld[s] >= 0) (zweig.get(feld[s]) || zweig.set(feld[s], []).get(feld[s])).push(x); }
       if (art !== "kurs" && !ok(g)) continue;
-      const rein = im && (art === "kurs" || g >= REIN_) && (art === "bericht" || regel.kurs.rein(w)), raus = (art !== "kurs" && g < RAUS_) || (art !== "bericht" && regel.kurs.raus(w)) || t.rang[r] > 2000;
+      const rein = im && (art === "kurs" || g >= REIN_) && (art === "bericht" || regel.kurs.rein(w)), raus = regel?.raus ? regel.raus(g, w) || t.rang[r] > 2000 : (art !== "kurs" && g < RAUS_) || (art !== "bericht" && regel.kurs.raus(w)) || t.rang[r] > 2000;
       if (alt.has(s) ? !raus : rein && !raus) neu.set(s, t.bps[r] / 1e4);
     }
     /* hoechstens: nur die besten Vorhersagen des Monats. verzug: Kauf und Verkauf erst so viele Monate nach dem Signal. */
@@ -84,6 +84,20 @@ export function pruefen(t, sage) {
   }
   return aus;
 }
+/** Folgetest P: Gewinner laufen lassen. Kauf wie L1, spaeterer Verkauf; verglichen auch mit L1 selbst. Gezaehlt werden alle acht Versuche der Reihe. */
+export const LAUFEN = Object.freeze({
+  "P1 starker Bericht haelt": { ...REGELN["L1 Kurs dreht mit"], raus: (g, w) => g < RAUS || (g < REIN && REGELN["L1 Kurs dreht mit"].kurs.raus(w)) },
+  "P2 nur der Bericht verkauft": { ...REGELN["L1 Kurs dreht mit"], raus: (g) => g < RAUS },
+});
+export function laufen(t, sage, band = [1, 1000]) {
+  const rang = rangIm(t, sage, band), L1 = REGELN["L1 Kurs dreht mit"], alt = depot(t, rang, L1, "beides", band), kursAllein = depot(t, rang, L1, "kurs", band), V = VERSUCHE + Object.keys(LAUFEN).length;
+  return Object.entries(LAUFEN).map(([name, regel]) => {
+    const d = depot(t, rang, regel, "beides", band), gut = d.filter((x) => x && x.gleichSchwankend !== null && x.spy !== null), gegen = (f) => mess(gut.map((x) => [x.monat, x.netto - f(x)])), paar = (q) => mess(d.map((x, i) => (x && q[i] ? [x.monat, x.netto - q[i].netto] : null)).filter(Boolean));
+    const z = { regel: name, titelImMittel: av(gut.map((x) => x.titel)), kaeufeJeJahr: av(gut.map((x) => x.neu)) * 12, gegenAlle: gegen((x) => x.alle), gegenGleichSchwankende: gegen((x) => x.gleichSchwankend), gegenSpy: gegen((x) => x.spy), gegenL1: paar(alt), gegenKursAllein: paar(kursAllein), depot: kurve(gut.map((x) => x.netto)) };
+    const fest = (m) => m.t >= 2 && m.p * V < 0.05 && m.bis2017.jahr > 0 && m.ab2018.jahr > 0 && m.jahreVorn >= 0.6 * m.jahre, haelften = (m) => m.jahr > 0 && m.bis2017.jahr > 0 && m.ab2018.jahr > 0;
+    return { ...z, bestanden: !!(gut.length >= 60 && fest(z.gegenAlle) && fest(z.gegenGleichSchwankende) && haelften(z.gegenKursAllein) && haelften(z.gegenL1)) };
+  });
+}
 /** Folgetest N: Haerteprobe fuer L1 im Bereich, in dem sie bestanden hat. */
 export function haerte(t, sagen, { zufaelle = 199, band = [1, 1000] } = {}) {
   const L1 = REGELN["L1 Kurs dreht mit"], rang = rangIm(t, sagen[0], band), kurs = depot(t, rang, L1, "kurs", band), feld = t.meta.sic ? branchen(t) : null, { K, spalten, N } = t.meta;
@@ -100,9 +114,9 @@ export function haerte(t, sagen, { zufaelle = 199, band = [1, 1000] } = {}) {
 }
 /** Beschreibend: Haette L1 die grossen Gewinner gekauft, wann, und wie viel vom Anstieg waere geblieben? akten = Kuerzel mit Monatsverlauf.
     Sprung = Titel (Rang 1 bis 1.000), der sich in den 24 Monaten ab hier mindestens verdreifacht; Gegenrechnung: mindestens halbiert. Je Titel hoechstens ein Sprung in 24 Monaten. */
-export function faelle(t, sage, akten = [], band = [1, 1000]) {
-  const { K, monate, spalten, ids } = t.meta, H = t.meta.horizonte.length, h1 = t.meta.horizonte.indexOf(1), h24 = t.meta.horizonte.indexOf(24), rang = rangIm(t, sage, band), L1 = REGELN["L1 Kurs dreht mit"], wer = [], kurs = [], j3 = spalten.indexOf("rs3"), j6 = spalten.indexOf("rs6"), start = []; let o = 0;
-  depot(t, rang, L1, "beides", band, { wer }); depot(t, rang, L1, "kurs", band, { wer: kurs }); for (const m of monate) { start.push(o); o += m.n; }
+export function faelle(t, sage, akten = [], band = [1, 1000], L1 = REGELN["L1 Kurs dreht mit"]) {
+  const { K, monate, spalten, ids } = t.meta, H = t.meta.horizonte.length, h1 = t.meta.horizonte.indexOf(1), h24 = t.meta.horizonte.indexOf(24), rang = rangIm(t, sage, band), wer = [], kurs = [], j3 = spalten.indexOf("rs3"), j6 = spalten.indexOf("rs6"), start = []; let o = 0;
+  depot(t, rang, L1, "beides", band, { wer }); depot(t, rang, REGELN["L1 Kurs dreht mit"], "kurs", band, { wer: kurs }); for (const m of monate) { start.push(o); o += m.n; }
   const zeile = monate.map((m, e) => { const q = new Map(); for (let r = start[e]; r < start[e] + m.n; r++) q.set(t.S[r], r); return q; }), ab = monate.findIndex((m, e) => { for (let r = start[e]; r < start[e] + m.n; r++) if (ok(rang[r])) return true; return false; }), rm = (e, s) => { const r = zeile[e]?.get(s), x = r === undefined ? NaN : t.R[r * H + h1]; return ok(x) ? x : 0; };
   /* Kaeufe eines Titels als Abschnitte [von, bis, Rendite]. */
   const abschnitte = (s, W = wer) => { const a = []; let v = null, g = 1; for (let e = ab; e <= monate.length; e++) { const h = e < monate.length && W[e].has(s); if (h) { if (v === null) { v = e; g = 1; } g *= 1 + rm(e, s); } else if (v !== null) { a.push({ kauf: monate[v].date, verkauf: e < monate.length ? monate[e].date : null, rendite: g - 1 }); v = null; } } return a; };
@@ -141,6 +155,10 @@ if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
     const L = fs.readdirSync(dir).filter((x) => /^\d{4}-\d\d-\d\d\.json$/.test(x)).sort().map((x) => JSON.parse(fs.readFileSync(path.join(dir, x), "utf8"))), e = mitlaufAuswertung(t, L), k = L.at(-1);
     fs.writeFileSync(arg("out"), JSON.stringify({ schema: "vu-mitlauf-auswertung-1", label: "Forschung, nicht zertifiziert", monate: e }, null, 1));
     console.log("MITLAUF " + JSON.stringify({ stichtag: neu.stichtag, neuErfasst: !da, gueltig: k.gueltig, titel: k.halten.length, kaeufe: k.neu.length, sha256: crypto.createHash("sha256").update(fs.readFileSync(f)).digest("hex"), listen: L.length, monate: e })); process.exit(0);
+  }
+  if (arg("laufen")) {
+    const v = vorhersage(t), e = laufen(t, v), f = Object.fromEntries(Object.entries(LAUFEN).map(([k, regel]) => { const x = faelle(t, v, ["ref_NVDA", "ref_PLTR", "ref_TSLA"], [1, 1000], regel); return [k, { einzeln: x.einzeln.map(({ verlauf, ...y }) => y), sprung: x.sprung, absturz: x.absturz }]; }));
+    fs.writeFileSync(arg("out"), JSON.stringify({ schema: "vu-kombi-laufen-1", label: "Forschung, nicht zertifiziert", ergebnis: e, faelle: f }, null, 1)); for (const x of e) console.log("LAUFEN " + JSON.stringify(x)); process.exit(0);
   }
   if (arg("faelle")) { const f = faelle(t, vorhersage(t), arg("faelle").split(",").map((x) => "ref_" + x)); fs.writeFileSync(arg("out"), JSON.stringify({ schema: "vu-kombi-faelle-1", label: "Forschung, nicht zertifiziert", ...f }, null, 1)); console.log("FAELLE geschrieben, Einzelwerte nur im Artefakt"); process.exit(0); }
   if (arg("haerte")) { const h = haerte(t, [0, 1000, 2000, 3000].map((saat) => vorhersage(t, { saat }))); fs.writeFileSync(arg("out"), JSON.stringify({ schema: "vu-kombi-haerte-1", label: "Forschung, nicht zertifiziert", ...h }, null, 1)); console.log("HAERTE " + JSON.stringify(h)); process.exit(0); }
