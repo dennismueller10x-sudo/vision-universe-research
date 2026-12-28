@@ -19,11 +19,11 @@ export const TEXT = Object.freeze(["aehnlich", "aehnlichMda", "aehnlichRisiko", 
 export const FLAGGEN = Object.freeze(["umsatzWende", "rekordUmsatz", "gewinnWende", "ersterGewinn", "fcfWende", "zweifel", "schwaeche", "spyTrend", "breite"]);
 export const EIGENE = Object.freeze(["reaktion", "rs1", "rs3", "preis2j", "geschaeftVorKurs1", "geschaeftVorKurs2", "umsatzStoss", "tief3j", "hoch3j", "ruhe", "alterMeldung"]);
 const isNum = (x) => typeof x === "number" && Number.isFinite(x), TAG = 864e5;
-/** Juengste Quartalsmeldung vor dem Stichtag, hoechstens 200 Tage alt. */
+/** Juengste Quartalsmeldung vor dem Stichtag, hoechstens 200 Tage alt; Zeilen aus Jahresberichten (Marke "J", nur breite Tafel) hoechstens 430. */
 export function meldung(ev, date) {
   let r = null;
   for (const e of ev || []) if (e[0] < date && (!r || e[0] > r[0])) r = e;
-  return r && (Date.parse(date) - Date.parse(r[0])) / TAG <= 200 ? r : null;
+  return r && (Date.parse(date) - Date.parse(r[0])) / TAG <= (r.at(-1) === "J" ? 430 : 200) ? r : null;
 }
 const suche = (dates, d) => { let a = 0, b = dates.length; while (a < b) { const c = (a + b) >> 1; if (dates[c] < d) a = c + 1; else b = c; } return a; };
 /** Kursmerkmale der Grosssuche, nur mit Kursen bis t. */
@@ -94,7 +94,7 @@ async function main() {
   a.latest = true; const { m, bench, diagnostics, bundleOf, cikOf } = loadInputs(a), titel = new Map();
   for (let s = 0; s < m.S; s++) { const c = cikOf(s); if (c) (titel.get(c) || titel.set(c, []).get(c)).push(s); }
   /* --breit: alle Titel ab 1 Dollar, nur fuer die Anzeige des Berichts-Scores (PROTOKOLL.md, Folgetest T). Die Tafel der Studien bleibt bei Rang 1 bis 2.000. */
-  const breit = process.argv.includes("--breit"), t = tafel(m, bundleOf, cikOf, { texte, quartale, zulieferer, titelOf: (c) => titel.get(c), bench, ...(breit ? { universe: BREIT } : {}) }); t.meta.breit = breit; t.meta.datenstand = diagnostics.dataFingerprint;
+  const breit = process.argv.includes("--breit"), t = tafel(m, bundleOf, cikOf, { texte, quartale, zulieferer, titelOf: (c) => titel.get(c), bench, ...(breit ? { universe: BREIT } : {}) }); t.meta.breit = breit; if (breit && quartale.gruppe) t.meta.gruppe = m.ids.map((_, i) => quartale.gruppe[cikOf(i)] || null); t.meta.datenstand = diagnostics.dataFingerprint;
   /* Branche (SIC der SEC, heutiger bzw. letzter Stand) je Titel in der Reihenfolge von meta.ids. */
   const F = JSON.parse(fs.readFileSync(path.join(a.fundamentals, "index.json"), "utf8")).issuers; t.meta.sic = m.ids.map((_, i) => F[cikOf(i)]?.sic || null);
   if (t.meta.sic.filter(Boolean).length < 0.7 * m.S) throw new Error("Zu wenige Titel mit Branche: " + t.meta.sic.filter(Boolean).length + " von " + m.S);

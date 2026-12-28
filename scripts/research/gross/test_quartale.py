@@ -57,6 +57,37 @@ class T(unittest.TestCase):
         self.assertEqual(a, b)  # eine spaetere Korrektur aendert fruehere Meldungen nicht
         self.assertEqual(firma(rev + [200], [5] * 9)[: len(a)], a)
 
+    def test_erweitert_laesst_bestehendes_gleich(self):
+        u = lambda f: {"units": {"USD": f}}  # noqa: E731
+        y = date.today().year - 3
+        f = {"us-gaap": {"Revenues": u(bau([100, 110, 120, 130] * 3, start=y)), "NetIncomeLoss": u(bau([5] * 12, start=y))}}
+        self.assertTrue(Q.vergleich(Q.firma(f)))
+        self.assertEqual(Q.erweitert(f), Q.firma(f))
+
+    def test_bank_und_lange_quartale(self):
+        u = lambda f: {"units": {"USD": f}}  # noqa: E731
+        y = date.today().year - 3
+        bank = {"us-gaap": {"InterestIncomeExpenseNet": u(bau([80, 80, 80, 80] + [100] * 8, start=y)), "NoninterestIncome": u(bau([20] * 12, start=y)), "NetIncomeLoss": u(bau([5] * 12, start=y))}}
+        self.assertFalse(Q.vergleich(Q.firma(bank)[:1]))
+        z = next(x for x in Q.erweitert(bank) if x[1] == f"{y + 1}-12-31")
+        self.assertAlmostEqual(lies(z, "ttmUmsatz1"), 0.18232, 4)
+        wochen, beg, out = [16, 12, 12, 12], date(y, 1, 3), []
+        for i in range(12):
+            ende = beg + timedelta(7 * wochen[i % 4] - 1)
+            out.append({"form": "10-K" if i % 4 == 3 else "10-Q", "start": str(beg), "end": str(ende), "filed": str(ende + timedelta(30)), "val": (100 if i < 4 else 120) * wochen[i % 4]})
+            beg = ende + timedelta(1)
+        e = Q.erweitert({"us-gaap": {"Revenues": u(out), "NetIncomeLoss": u(out)}})
+        self.assertTrue(any(abs((lies(x, "ttmUmsatz1") or 0) - 0.18232) < 1e-4 for x in e))
+
+    def test_jahresbericht_ifrs(self):
+        y = date.today().year - 1
+        w = lambda l: {"units": {"EUR": [{"form": "20-F", "start": f"{y - 3 + i}-01-01", "end": f"{y - 3 + i}-12-31", "filed": f"{y - 2 + i}-03-20", "val": v} for i, v in enumerate(l)]}}  # noqa: E731
+        ev = Q.erweitert({"ifrs-full": {"Revenue": w([100, 110, 132]), "ProfitLossFromOperatingActivities": w([10, 11, 22]), "ProfitLoss": w([5, -1, 9])}})
+        self.assertEqual([len(ev), ev[-1][-1]], [2, "J"])
+        self.assertAlmostEqual(lies(ev[-1], "umsatz"), 0.2)
+        self.assertAlmostEqual(lies(ev[-1], "ttmOp1"), 0.1)
+        self.assertEqual(lies(ev[-1], "gewinnWende"), 1)
+
     def test_leer(self):
         self.assertEqual(Q.firma({}), [])
 

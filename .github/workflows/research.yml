@@ -353,6 +353,8 @@ jobs:
             curl -sSfL --retry 4 --retry-delay 10 -A "$SEC_USER_AGENT" -o "$RUNNER_TEMP/companyfacts.zip" https://www.sec.gov/Archives/edgar/daily-index/xbrl/companyfacts.zip
             python3 scripts/quant/portfolio/build_pit_fundamentals.py --out "$RUNNER_TEMP/pit-fundamentals" --archive "$RUNNER_TEMP/companyfacts.zip" --workers 4
             python3 scripts/research/gross/quartale.py --companyfacts "$RUNNER_TEMP/companyfacts.zip" --fund-index "$RUNNER_TEMP/pit-fundamentals/index.json" --out "$RUNNER_TEMP/quartale.json"
+            # Breite Tafel (Folgetest V): zweiter Versuch fuer Banken, lange Quartale und auslaendische Jahresberichte.
+            python3 scripts/research/gross/quartale.py --erweitert --companyfacts "$RUNNER_TEMP/companyfacts.zip" --fund-index "$RUNNER_TEMP/pit-fundamentals/index.json" --out "$RUNNER_TEMP/quartale-breit.json"
             rm -f "$RUNNER_TEMP/companyfacts.zip"; exit 0
           fi
           python3 scripts/quant/portfolio/build_pit_fundamentals.py --out "$RUNNER_TEMP/pit-fundamentals" --bulk --workers 4
@@ -584,7 +586,7 @@ jobs:
             # Zweite Tafel mit allen Titeln, nur fuer die Anzeige des Berichts-Scores (Folgetest T). Scheitert sie, bleibt die erste gueltig.
             node --max-old-space-size=14336 scripts/research/gross/tafel.mjs --breit 1 --work-dir "$RUNNER_TEMP/canonical-history" \
               --delisted-dir "$DELISTED_DIR" --delisted-raw-dir "$DELISTED_RAW_DIR" --fundamentals "$RUNNER_TEMP/pit-fundamentals" --texte "$RUNNER_TEMP/historie" \
-              --quartale "$RUNNER_TEMP/quartale.json" $([ -d "$RUNNER_TEMP/kunden" ] && echo "--kunden $RUNNER_TEMP/kunden") --out "$RUNNER_TEMP/tafel-breit" | grep '^TAFEL ' | tee -a "$RUNNER_TEMP/tafel.txt" \
+              --quartale "$RUNNER_TEMP/quartale-breit.json" $([ -d "$RUNNER_TEMP/kunden" ] && echo "--kunden $RUNNER_TEMP/kunden") --out "$RUNNER_TEMP/tafel-breit" | grep '^TAFEL ' | tee -a "$RUNNER_TEMP/tafel.txt" \
               || { echo "::warning::Breite Tafel fehlt"; rm -rf "$RUNNER_TEMP/tafel-breit"; }
             mkdir -p "$RUNNER_TEMP/backtest2/upload"; cp "$RUNNER_TEMP/tafel.txt" "$RUNNER_TEMP/backtest2/upload/"
             rm -rf "$RUNNER_TEMP/priv" "$RUNNER_TEMP/canonical-history"

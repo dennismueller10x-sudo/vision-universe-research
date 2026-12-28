@@ -6,6 +6,11 @@ Forschung, nicht zertifiziert. Protokoll: PROTOKOLL.md.
 Je Firma und Einreichungstag (10-Q, 10-K) ein Satz Merkmale. Benutzt wird nur, was bis zu diesem Tag eingereicht war, und je
 Zeitraum der ZUERST eingereichte Wert. Fehlt ein einzelnes Quartal (viertes Quartal, Kapitalfluss), entsteht es als Differenz zweier
 aufgelaufener Werte mit gleichem Beginn. Schreibt nur --out.
+
+--erweitert (nur fuer die breite Tafel des Berichts-Scores, Folgetest V): Firmen, die nach dem Verfahren oben heute keinen Jahresvergleich haben,
+bekommen einen zweiten Versuch: Quartale von 10 bis 18 Wochen, Zinsertrag und Provisionen statt Umsatz bei Banken, Ergebnis vor Steuern statt
+Betriebsgewinn, und Jahresberichte auslaendischer Firmen (20-F, 40-F, auch IFRS, je Firma eine Waehrung). Alle anderen Firmen bleiben Zeichen fuer
+Zeichen gleich. Zeilen aus Jahresberichten tragen am Ende die Marke "J" (gelten laenger, tafel.mjs#meldung).
 """
 import argparse
 import json
@@ -34,6 +39,15 @@ BESTAND = {
     "rpo": ["RevenueRemainingPerformanceObligation"], "debt": ["LongTermDebtNoncurrent", "LongTermDebt"],
     "cash": ["CashAndCashEquivalentsAtCarryingValue"], "assets": ["Assets"],
 }
+JAHRESFORM = {"20-F", "20-F/A", "40-F", "40-F/A", "10-K", "10-K/A", "10-KT", "10-K405"}
+ERSATZ_UMSATZ = ["RevenuesNetOfInterestExpense", "RealEstateRevenueNet", "HealthCareOrganizationRevenue", "OilAndGasRevenue", "RegulatedAndUnregulatedOperatingRevenue", "ElectricUtilityRevenue",
+                 "PremiumsEarnedNet", "GrossInvestmentIncomeOperating", "InvestmentIncomeInterestAndDividend", "OperatingLeasesIncomeStatementLeaseRevenue"]
+VOR_STEUERN = ["IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest", "IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments"]
+IFRS = {
+    "rev": ["Revenue", "RevenueFromContractsWithCustomers"], "gp": ["GrossProfit"], "op": ["ProfitLossFromOperatingActivities", "ProfitLossBeforeTax"], "ni": ["ProfitLossAttributableToOwnersOfParent", "ProfitLoss"],
+    "ocf": ["CashFlowsFromUsedInOperatingActivities"], "capex": ["PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities"], "rnd": ["ResearchAndDevelopmentExpense"], "sbc": ["AdjustmentsForSharebasedPayments"],
+    "inv": ["Inventories"], "rec": ["CurrentTradeReceivables", "TradeAndOtherCurrentReceivables"], "def": ["CurrentContractLiabilities", "ContractLiabilities"], "rpo": [], "debt": ["LongtermBorrowings"], "cash": ["CashAndCashEquivalents"], "assets": ["Assets"],
+}
 # Reihenfolge der Merkmale in der Ausgabe
 MERKMALE = ["umsatz", "umsatzSchub", "umsatzSchub4", "schubSerie", "umsatzWende", "rekordUmsatz", "umsatzUeberraschung", "epsUeberraschung", "bruttoDelta", "opDelta", "opDeltaSchub",
             "nettoDelta", "opHebel", "gewinnWende", "ersterGewinn", "fcfWende", "fcfDelta", "opSerie", "auftragsbestand", "auftragVorUmsatz", "vorauszahlung", "vorauszahlungVorUmsatz",
@@ -45,10 +59,10 @@ def tag(s):
     return date.fromisoformat(s).toordinal()
 
 
-def fakten(gaap, concept, unit):
+def fakten(gaap, concept, unit, formen=FORMS):
     out = {}
     for f in (gaap.get(concept) or {}).get("units", {}).get(unit) or []:
-        if f.get("form") not in FORMS or not f.get("end") or not f.get("filed") or not isinstance(f.get("val"), (int, float)):
+        if f.get("form") not in formen or not f.get("end") or not f.get("filed") or not isinstance(f.get("val"), (int, float)):
             continue
         k = (f.get("start"), f["end"])
         if k not in out or f["filed"] < out[k][0]:
@@ -56,7 +70,7 @@ def fakten(gaap, concept, unit):
     return out
 
 
-def quartale(fk, summierbar=True):
+def quartale(fk, summierbar=True, kurz=80, lang=100):
     """{Ende (Ordinal): [(eingereicht, Wert), ...]}: direkte Quartale, sonst Differenz zweier Werte mit gleichem Beginn."""
     q, je = {}, {}
     for (s, e), (f, v) in fk.items():
@@ -64,15 +78,15 @@ def quartale(fk, summierbar=True):
             continue
         a, b = tag(s), tag(e)
         d = b - a
-        if 80 <= d <= 100:
+        if kurz <= d <= lang:
             q.setdefault(b, []).append((f, v))
-        if summierbar and 80 <= d <= 380:
+        if summierbar and kurz <= d <= 380:
             je.setdefault(a, []).append((b, f, v))
     if summierbar:
         for rows in je.values():
             rows.sort()
             for (b0, f0, v0), (b1, f1, v1) in zip(rows, rows[1:]):
-                if 80 <= b1 - b0 <= 100 and b1 not in q:
+                if kurz <= b1 - b0 <= lang and b1 not in q:
                     q[b1] = [(max(f0, f1), v1 - v0)]
     return q
 
@@ -97,8 +111,8 @@ def misch(teile):
 class Reihe:
     """Reihe, wie sie an einem Tag sichtbar war."""
 
-    def __init__(self, roh, groesster=False):
-        self.roh, self.groesster = roh, groesster
+    def __init__(self, roh, groesster=False, tol=14):
+        self.roh, self.groesster, self.tol = roh, groesster, tol
 
     def am(self, stand):
         out = {}
@@ -120,7 +134,7 @@ class Reihe:
 
     def q(self, ende, zurueck=0):
         """Wert des Quartals, das `zurueck` Quartale vor `ende` liegt."""
-        return self.nahe(ende - round(91.3 * zurueck), 6 if zurueck == 0 else 14)
+        return self.nahe(ende - round(91.3 * zurueck), 6 if zurueck == 0 else self.tol)
 
     def ttm(self, ende, zurueck=0):
         v = [self.q(ende, zurueck + k) for k in range(4)]
@@ -206,9 +220,22 @@ def merkmale(R, ende):
     return [None if out[k] is None or not math.isfinite(out[k]) else round(out[k], 5) for k in MERKMALE]
 
 
-def firma(facts):
+def summe(a, b):
+    """Zwei Reihen je Ende addiert; sichtbar, sobald beide gemeldet sind."""
+    return {e: [(max(a[e][0][0], b[e][0][0]), a[e][0][1] + b[e][0][1])] for e in a.keys() & b.keys()}
+
+
+def firma(facts, zweiter_versuch=False):
     gaap = facts.get("us-gaap") or {}
-    R = {k: Reihe(misch([quartale(fakten(gaap, c, "USD")) for c in cs]), groesster=k == "rev") for k, cs in DAUER.items()}
+    q = (lambda c: quartale(fakten(gaap, c, "USD"), kurz=70, lang=125)) if zweiter_versuch else (lambda c: quartale(fakten(gaap, c, "USD")))
+    R = {k: Reihe(misch([q(c) for c in cs]), groesster=k == "rev", tol=24 if zweiter_versuch else 14) for k, cs in DAUER.items()}
+    if zweiter_versuch:
+        n = len(R["ni"].roh)
+        if len(R["rev"].roh) < 0.6 * n:
+            wahl = [summe(q("InterestIncomeExpenseNet"), q("NoninterestIncome"))] + [q(c) for c in ERSATZ_UMSATZ]
+            R["rev"] = Reihe(misch([max(wahl + [{e: [x[:2] for x in l] for e, l in R["rev"].roh.items()}], key=len)]), tol=24)
+        if len(R["op"].roh) < 0.6 * n:
+            R["op"] = Reihe(misch([max([q(c) for c in VOR_STEUERN], key=len)]), tol=24)
     R["eps"] = Reihe(misch([quartale(fakten(gaap, c, "USD/shares")) for c in EPS]))
     R["akt"] = Reihe(misch([quartale(fakten(gaap, c, "shares"), summierbar=False) for c in AKTIEN]))
     for k, cs in BESTAND.items():
@@ -232,19 +259,106 @@ def firma(facts):
     return out
 
 
+def jahre(facts):
+    """Ein Satz je Jahresbericht (20-F, 40-F, 10-K): Jahr gegen Vorjahr. Gleiche Merkmale, soweit ein Jahresbericht sie hergibt."""
+    beste = None
+    for name, plan in (("ifrs-full", IFRS), ("us-gaap", {**DAUER, **BESTAND})):
+        tax = facts.get(name) or {}
+        je = {}
+        for c in plan["rev"] + plan["ni"]:
+            for w, l in ((tax.get(c) or {}).get("units") or {}).items():
+                if len(w) == 3:
+                    je[w] = je.get(w, 0) + sum(f.get("form") in JAHRESFORM for f in l)
+        if je and (beste is None or max(je.values()) > beste[0]):
+            w = max(sorted(je), key=je.get)
+            beste = (je[w], tax, plan, w)
+    if not beste or not beste[0]:
+        return []
+    _, tax, plan, w = beste
+    dauer = lambda c: {e: l for e, l in _jahreswerte(fakten(tax, c, w, JAHRESFORM)).items()}  # noqa: E731
+    R = {k: Reihe(misch([dauer(c) if k in DAUER else bestaende(fakten(tax, c, w, JAHRESFORM)) for c in cs]), groesster=k == "rev") for k, cs in plan.items()}
+    tage = sorted({x[0] for k in ("rev", "ni") for l in R[k].roh.values() for x in l})
+    out, letzte = [], 0
+    for t in tage:
+        for z in R.values():
+            z.am(t)
+        enden = R["rev"].enden or R["ni"].enden
+        if not enden or enden[-1] <= letzte or not 0 <= tag(t) - enden[-1] <= 270:
+            continue
+        ende = letzte = enden[-1]
+        v = lambda z, k=0: R[z].nahe(ende - round(365.25 * k), 6 if k == 0 else 25) if z in R else None  # noqa: E731
+        r, op, ni = ([v(z, k) for k in range(4)] for z in ("rev", "op", "ni"))
+        mg = lambda z, k: quote(v(z, k), r[k])  # noqa: E731
+        fcf = [diff(v("ocf", k), v("capex", k)) for k in range(2)]
+        g0, g1 = wachstum(r[0], r[1]), wachstum(r[1], r[2])
+        wb = lambda z: wachstum(v(z), v(z, 1)) if (v(z, 1) or 0) > 0 else None  # noqa: E731
+        lz = lambda x: None if x is None or x <= 0 else math.log(x)  # noqa: E731
+        alt = [x for x in r[1:] if x is not None]
+        o = {
+            "umsatz": g0, "umsatzSchub": diff(g0, g1), "umsatzWende": None if g0 is None or g1 is None else int(g0 > 0 >= g1), "rekordUmsatz": None if r[0] is None or len(alt) < 2 else int(r[0] > max(alt)),
+            "bruttoDelta": diff(mg("gp", 0), mg("gp", 1)), "opDelta": diff(mg("op", 0), mg("op", 1)), "nettoDelta": diff(mg("ni", 0), mg("ni", 1)), "opHebel": quote(diff(op[0], op[1]), r[1]),
+            "gewinnWende": None if ni[0] is None or ni[1] is None else int(ni[0] > 0 >= ni[1]), "fcfWende": None if None in fcf else int(fcf[0] > 0 >= fcf[1]), "fcfDelta": quote(diff(*fcf), r[1]),
+            "vorauszahlung": wb("def"), "vorauszahlungVorUmsatz": diff(wb("def"), g0), "lagerVorUmsatz": diff(wb("inv"), g0), "forderungVorUmsatz": diff(wb("rec"), g0),
+            "investition": wachstum(v("capex"), v("capex", 1)), "investitionQuote": quote(v("capex"), r[0]), "forschung": wachstum(v("rnd"), v("rnd", 1)), "forschungQuoteDelta": diff(mg("rnd", 0), mg("rnd", 1)),
+            "schuldenDelta": quote(diff(v("debt"), v("debt", 1)), v("assets", 1)), "kasseDelta": quote(diff(v("cash"), v("cash", 1)), v("assets", 1)), "sbcQuote": mg("sbc", 0),
+            "saubererGewinn": quote(diff(v("ocf"), ni[0]), v("assets")), "gewinnwachstum": wachstum(ni[0], ni[1]), "ttmUmsatz1": diff(lz(r[0]), lz(r[1])), "ttmUmsatz2": diff(lz(r[0]), lz(r[2])), "ttmOp1": quote(diff(op[0], op[1]), r[1]),
+            "regel40": None if g0 is None or quote(fcf[0], r[0]) is None or g0 > 3 else g0 + max(-1.5, min(1.5, quote(fcf[0], r[0]))),
+        }
+        m = [None if o.get(k) is None or not math.isfinite(o[k]) else round(o[k], 5) for k in MERKMALE]
+        if sum(x is not None for x in m) >= 3:
+            out.append([t, date.fromordinal(ende).isoformat(), *m, "J"])
+    return out
+
+
+def _jahreswerte(fk):
+    q = {}
+    for (s, e), (f, v) in fk.items():
+        if s and 350 <= tag(e) - tag(s) <= 380:
+            q.setdefault(tag(e), []).append((f, v))
+    return q
+
+
+def vergleich(ev):
+    """Hat die juengste Meldung einen Jahresvergleich (Umsatz oder Betriebsgewinn)?"""
+    return bool(ev) and any(ev[-1][2 + MERKMALE.index(k)] is not None for k in ("ttmUmsatz1", "ttmOp1"))
+
+
+def erweitert(facts):
+    a = firma(facts)
+    frisch = lambda ev: bool(ev) and tag(ev[-1][0]) > date.today().toordinal() - 400  # noqa: E731
+    if vergleich(a) and frisch(a):
+        return a
+    b = firma(facts, zweiter_versuch=True)
+    if not (vergleich(b) and frisch(b)):
+        b = a
+    j = jahre(facts)
+    if vergleich(b) and frisch(b):
+        return [z for z in j if z[0] < b[0][0]] + b
+    if vergleich(a):  # frueher Quartale, heute nur noch Jahresberichte (oder gar nichts mehr)
+        return a + [z for z in j if z[0] > a[-1][0]] if frisch(j) else a
+    return j if vergleich(j) else a
+
+
 _Z = None
+_ERWEITERT = False
 
 
-def _start(pfad):
-    global _Z
+def _start(pfad, erw=False):
+    global _Z, _ERWEITERT
+    _ERWEITERT = erw
     _Z = zipfile.ZipFile(pfad)
 
 
 def _eine(name):
     try:
-        return name[3:13], firma(json.loads(_Z.read(name)).get("facts") or {})
+        f = json.loads(_Z.read(name)).get("facts") or {}
+        a = firma(f)
+        if not _ERWEITERT:
+            return name[3:13], a, None
+        e = erweitert(f)
+        return name[3:13], e, None if e == a else "J" if e[-1][-1] == "J" else "B"
     except Exception as x:  # noqa: BLE001 - eine unlesbare Firma darf den Lauf nicht stoppen
-        return name[3:13], type(x).__name__
+        return name[3:13], type(x).__name__, None
 
 
 def main(argv=None):
@@ -252,27 +366,30 @@ def main(argv=None):
     for x in ("--companyfacts", "--fund-index", "--out"):
         ap.add_argument(x, required=True)
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--erweitert", action="store_true")
     a = ap.parse_args(argv)
     if Path(a.out).resolve().is_relative_to(Path(__file__).resolve().parents[3]):
         sys.exit("OUT_INSIDE_REPOSITORY")
     ciks = {str(c).zfill(10) for c in json.loads(Path(a.fund_index).read_text(encoding="utf-8"))["issuers"]}
     with zipfile.ZipFile(a.companyfacts) as z:
         namen = [n for n in z.namelist() if n.startswith("CIK") and n[3:13] in ciks]
-    firmen, fehler = {}, {}
-    with ProcessPoolExecutor(a.workers, initializer=_start, initargs=(a.companyfacts,)) as p:
-        for cik, ev in p.map(_eine, namen, chunksize=16):
+    firmen, fehler, gruppe = {}, {}, {}
+    with ProcessPoolExecutor(a.workers, initializer=_start, initargs=(a.companyfacts, a.erweitert)) as p:
+        for cik, ev, g in p.map(_eine, namen, chunksize=16):
             if isinstance(ev, str):
                 fehler[ev] = fehler.get(ev, 0) + 1
             elif ev:
                 firmen[cik] = ev
-    Path(a.out).write_text(json.dumps({"schema": "vu-quartale-1", "merkmale": MERKMALE, "firmen": firmen}, separators=(",", ":")), encoding="utf-8")
+                if g:
+                    gruppe[cik] = g
+    Path(a.out).write_text(json.dumps({"schema": "vu-quartale-1", "merkmale": MERKMALE, "firmen": firmen, **({"gruppe": gruppe} if a.erweitert else {})}, separators=(",", ":")), encoding="utf-8")
     belegt = {m: 0 for m in MERKMALE}
     for ev in firmen.values():
         for r in ev:
             for i, m in enumerate(MERKMALE):
                 belegt[m] += r[i + 2] is not None
     n = sum(len(v) for v in firmen.values())
-    print(json.dumps({"firmen": len(firmen), "gelesen": len(namen), "meldungen": n, "fehler": fehler, "deckung": {k: round(v / max(1, n), 2) for k, v in belegt.items()}}))
+    print(json.dumps({"firmen": len(firmen), "gelesen": len(namen), "meldungen": n, "neu": {g: list(gruppe.values()).count(g) for g in "BJ"}, "fehler": fehler, "deckung": {k: round(v / max(1, n), 2) for k, v in belegt.items()}}))
 
 
 if __name__ == "__main__":

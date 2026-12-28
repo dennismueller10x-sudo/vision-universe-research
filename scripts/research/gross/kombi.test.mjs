@@ -54,6 +54,11 @@ test("Berichts-Score: Stufen folgen dem spaeteren Wachstum, Wenden erkannt, ohne
   assert.equal(p.wechsel.at(-1)[0], p.stand); assert.deepEqual([...h].sort(), Object.entries(p.firmen).filter(([, x]) => x.depot.length && x.depot.at(-1)[1] === null).map(([k]) => k).sort()); assert.ok(f.every((x) => x.depot.every(([a, b]) => b === null || a < b)));
   const z = zufall(3), n = produkt(t, v.map((x) => (x === x ? z() : x)), [1, 1500]); assert.ok(!n.test.bestanden);
 });
+test("Folgetest V: eine Gruppe ohne Zusammenhang bekommt keinen Score, die andere behaelt ihn", () => {
+  const t = welt(0.03), v = vorhersage(t, o), z = zufall(5), g = Array.from({ length: 240 }, (_, i) => (i < 60 ? "B" : i < 120 ? "J" : null)); t.meta.gruppe = g;
+  const p = produkt(t, v.map((x, i) => (x === x && g[t.S[i]] === "J" ? z() * 2 - 0.5 : x)), [1, 1500]); assert.ok(p.gruppen.B.bestanden, JSON.stringify(p.gruppen.B).slice(0, 500)); assert.ok(!p.gruppen.J.bestanden);
+  assert.ok(p.firmen.t3 && !p.firmen.t63 && p.firmen.t200);
+});
 test("Gruende je Bericht: nur bei neuer Meldung, Thema mit Wirkung vorn, Vorhersage bleibt gleich", () => {
   const t = welt(0.03), M = t.meta.monate.length; t.meta.stetig = ["alterMeldung", "umsatz"]; t.roh = new Float32Array(t.meta.N * 2);
   t.meta.monate.forEach((m, e) => { for (let s = 0; s < 240; s++) { t.roh[(e * 240 + s) * 2] = (e % 3) * 30 + 5; t.roh[(e * 240 + s) * 2 + 1] = 0.25; } });
