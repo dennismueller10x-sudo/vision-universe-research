@@ -8,9 +8,10 @@ import vm from 'node:vm';
 const root = new URL('../../', import.meta.url);
 const read = p => readFileSync(new URL(p, root), 'utf8');
 
-test('manifest: Pflichtfelder, Start in Discover, Icons existieren als PNG passender Groesse', () => {
+test('manifest: Pflichtfelder, Start auf der Startseite, Icons existieren als PNG passender Groesse', () => {
   const m = JSON.parse(read('manifest.webmanifest'));
-  assert.equal(m.start_url, '/discover/');
+  assert.equal(m.start_url, '/', 'Einstieg; wer die App kennt, wird dort nach /willkommen/ geleitet');
+  assert.equal(m.id, '/discover/', 'Kennung bleibt, sonst gilt die installierte App als neue App');
   assert.equal(m.scope, '/');
   assert.equal(m.display, 'standalone');
   assert.ok(m.icons.some(i => i.purpose === 'maskable'));
