@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { vorhersage, depot, pruefen, REGELN, VERSUCHE, haerte, mitlaufStand, mitlaufAuswertung, faelle, laufen, LAUFEN, produkt } from "./kombi.mjs";
+import { vorhersage, depot, pruefen, REGELN, VERSUCHE, haerte, mitlaufStand, mitlaufAuswertung, faelle, laufen, LAUFEN, produkt, begruender } from "./kombi.mjs";
 import { zufall } from "./suche.mjs";
 /* Kunstwelt: hinweis (Bericht) verraet das Wachstum in 12 Monaten; verdient wird nur, wenn der Kurs schon mitdreht (rs3, rs6 oben). */
 function welt(wirkung) {
@@ -52,4 +52,12 @@ test("Berichts-Score: Stufen folgen dem spaeteren Wachstum, Wenden erkannt, ohne
   const h = new Set(); for (const [, rein, raus] of p.wechsel) { for (const x of raus) assert.ok(h.delete(x)); for (const x of rein) { assert.ok(!h.has(x)); h.add(x); } }
   assert.equal(p.wechsel.at(-1)[0], p.stand); assert.deepEqual([...h].sort(), Object.entries(p.firmen).filter(([, x]) => x.depot.length && x.depot.at(-1)[1] === null).map(([k]) => k).sort()); assert.ok(f.every((x) => x.depot.every(([a, b]) => b === null || a < b)));
   const z = zufall(3), n = produkt(t, v.map((x) => (x === x ? z() : x)), [1, 1500]); assert.ok(!n.test.bestanden);
+});
+test("Gruende je Bericht: nur bei neuer Meldung, Thema mit Wirkung vorn, Vorhersage bleibt gleich", () => {
+  const t = welt(0.03), M = t.meta.monate.length; t.meta.stetig = ["alterMeldung", "umsatz"]; t.roh = new Float32Array(t.meta.N * 2);
+  t.meta.monate.forEach((m, e) => { for (let s = 0; s < 240; s++) { t.roh[(e * 240 + s) * 2] = (e % 3) * 30 + 5; t.roh[(e * 240 + s) * 2 + 1] = 0.25; } });
+  const g = begruender(t), a = vorhersage(t, { ...o, mitModell: g.schritt }), b = vorhersage(t, o); assert.deepEqual(a, b);
+  const l = [...g.berichte.values()]; assert.ok(l.length > 100); const x = l.flat(); assert.ok(x.every(([d, m, , w]) => d < m + "-29" && +m.slice(5) % 3 === 1 && w[0] === 0.25)); assert.ok(x.length < 240 * M / 2);
+  const mittel = (k) => x.reduce((q, y) => q + Math.abs(y[2][k] || 0), 0) / x.length; assert.ok(mittel("umsatz") > 5 && mittel("umsatz") > mittel("gewinn") * 1.5, mittel("umsatz") + " " + mittel("gewinn"));
+  const p = produkt(t, a, [1, 1000], g.berichte); assert.ok(Object.values(p.firmen).some((f) => f.berichte?.length > 5));
 });
