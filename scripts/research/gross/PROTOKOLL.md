@@ -137,6 +137,8 @@ Beschreibend: Vergleich mit dem schon gemeldeten Wachstum statt der Vorhersage, 
 
 **Ergebnis Suche I (Lauf 52188908558, 28.12.2026), Rang 1.001 bis 2.000, 2,9 Milliarden Kombinationen echt, 29,3 Milliarden mit Zufallsläufen: keine Rendite-Regel bestanden.** Vorsprung der Mischung nach Kosten: 1 Monat −0,1 Punkte, 3 Monate +0,4 (t 0,8), 6 Monate +0,4 (t 0,3), 12 Monate +1,0 (t 0,5). Der Anteil der Verdreifacher in 24 Monaten besteht erneut (+3,4 Prozentpunkte, t 2,6, 9 von 9 Jahren), und erneut führt die hohe Schwankung (`lowVol: untere Hälfte`) die Regeln an; das ist wie in Folgetest E keine Rendite.
 
+**Ergebnis Suche K (Lauf 52193314824, 28.12.2026), Rang 1 bis 2.000 gegen die eigene Branche, 4,9 Milliarden Kombinationen echt, 48,9 Milliarden mit Zufallsläufen: keine Rendite-Regel bestanden.** Vorsprung der Mischung nach Kosten: 1 Monat −0,1 Punkte (t −0,9), 3 Monate +0,2 (t 0,6), 6 Monate +0,1 (t 0,2), 12 Monate +1,6 (t 1,4; p 0,025 einzeln, 0,099 nach Holm, vorn in 6 von 10 Jahren). Der 12-Monats-Wert ist der stärkste und reicht nach der Korrektur für mehrfaches Prüfen nicht; er wird nicht nachträglich als Treffer gewertet. Der Anteil der Verdreifacher in 24 Monaten besteht wieder (+3,0 Prozentpunkte, t 3,0, 9 von 9 Jahren), wieder vor allem über hohe Schwankung, und ist wieder keine Rendite. Technik: Drei von 30 Teilen wurden wiederholt (einer an Speichermangel gescheitert, zwei hingen und wurden abgebrochen). Vorher wurde nur der Speicherbedarf der Trefferlisten gesenkt; alte und neue Fassung lieferten in acht Vergleichen dasselbe Ergebnis.
+
 **Ergebnis N (Lauf 52197846313, 28.12.2026): alle sechs Punkte bestanden.** Punkte im Jahr vor den gleich stark schwankenden Titeln, nach Kosten:
 
 | Punkt | Ergebnis |
