@@ -53,28 +53,12 @@
   }
   /** Bildkachel auf der Aktienseite: aufgeschlagenes Buch, Name und Zahl der Punkte. Das Bild ist für jede Firma gleich und wertet nicht. */
   var BUCH = '<svg aria-hidden="true" viewBox="0 0 146 112" fill="none"><path d="M73 28C60 16 40 14 20 17v68c20-3 40-1 53 10z" fill="#fff"/><path d="M73 28c13-12 33-14 53-11v68c-20-3-40-1-53 10z" fill="#c8f531"/><path d="M32 34c10-1 20 1 29 6M32 48c10-1 20 1 29 6M32 62c10-1 20 1 29 6" stroke="#b9bdc3" stroke-width="4.5" stroke-linecap="round"/><path d="M88 66V52M101 63V37M114 62V46" stroke="#101318" stroke-width="7" stroke-linecap="round"/></svg>';
-  /** Berichts-Score (aktie/berichte-score/, Erzeuger build-berichte-score.mjs): schätzt das Geschäft, nicht den Kurs. */
-  var MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
-  function monat(s) { var p = String(s).split("-"); return MONATE[+p[1] - 1] + " " + p[0]; }
-  function stand(s) { return s >= 80 ? "Oberstes Fünftel" : s >= 60 ? "Oberes Mittelfeld" : s >= 40 ? "Mittelfeld" : s >= 20 ? "Unteres Mittelfeld" : "Unterstes Fünftel"; }
-  function validScore(x) { return !!(x && /^\d{4}-\d\d$/.test(x.ab) && Array.isArray(x.score) && x.score.length && x.score.every(function (v) { return v === null || (v >= 0 && v <= 100); }) && x.score[x.score.length - 1] !== null && Array.isArray(x.wenden) && Array.isArray(x.neu)); }
-  function nowOf(x) { return x.score[x.score.length - 1]; }
-  function scoreCard(x) {
-    var n = x.score.length, W = 300, H = 104, X = function (i) { return n > 1 ? 6 + i * (W - 12) / (n - 1) : W / 2; }, Y = function (v) { return 6 + (100 - v) * (H - 12) / 100; }, a = x.ab.split("-"), d = "", offen = false, letzte = x.wenden[x.wenden.length - 1];
-    x.score.forEach(function (v, i) { if (v === null) { offen = false; return; } d += (offen ? "L" : "M") + X(i).toFixed(1) + " " + Y(v).toFixed(1); offen = true; });
-    var punkte = x.wenden.map(function (w) { var p = w[0].split("-"), i = (p[0] - a[0]) * 12 + (p[1] - a[1]); return x.score[i] == null ? "" : '<circle class="' + (w[1] > 0 ? "auf" : "ab") + '" cx="' + X(i).toFixed(1) + '" cy="' + Y(x.score[i]).toFixed(1) + '" r="5"/>'; }).join("");
-    return '<section class="gb-ka gr" aria-label="Berichts-Score"><div class="gb-in"><div class="gb-ke">Berichts-Score</div><span class="gb-za">' + nowOf(x) + "<small>von 100</small></span><h3>" + stand(nowOf(x)) + "</h3>" +
-      (n > 5 ? '<svg class="gb-sc" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Verlauf des Scores seit ' + monat(x.ab) + '"><path class="gr80" d="M0 ' + Y(80) + "H" + W + '"/><path d="' + d + '"/>' + punkte + '</svg><div class="gb-sx"><span>' + a[0] + "</span><span>" + esc(date(x.stand)) + "</span></div>" : "") +
-      '<p class="gb-sw">' + (letzte ? "Zuletzt gedreht: <b>nach " + (letzte[1] > 0 ? "oben" : "unten") + "</b> im " + monat(letzte[0]) + "." : "Seit " + monat(x.ab) + " nicht deutlich gedreht.") + "</p>" +
-      (x.neu.length ? '<div class="gb-was">Was sich in einem Jahr verändert hat (Platz 0 bis 100)</div><div class="gb-sv">' + x.neu.map(function (z) { return "<div><span>" + esc(z[0]) + "</span><b>" + (z[2] > z[1] ? "▲" : "▼") + " " + Number(z[1]) + " → " + Number(z[2]) + "</b></div>"; }).join("") + "</div>" : "") +
-      '<p class="gb-si">Platz unter den 1.000 meistgehandelten US-Aktien, 100 ist der höchste. Schätzt aus Berichten und Zahlen das Wachstum im nächsten Jahr. Der Kurs zählt nicht mit, eine Kursprognose oder Empfehlung ist das nicht.</p></div></section>';
-  }
   function tile(r) {
-    return '<button type="button" class="gb-te k-tap" data-ak-bericht aria-haspopup="dialog">' + BUCH + '<span class="hs-f"><span><b>Bericht</b><i>' + (r.score ? "Score " + nowOf(r.score) + " · " : "") + r.punkte.length + (r.punkte.length === 1 ? " Punkt" : " Punkte") + '</i></span><em aria-hidden="true">›</em></span></button>';
+    return '<button type="button" class="gb-te k-tap" data-ak-bericht aria-haspopup="dialog">' + BUCH + '<span class="hs-f"><span><b>Bericht</b><i>' + r.punkte.length + (r.punkte.length === 1 ? " Punkt" : " Punkte") + '</i></span><em aria-hidden="true">›</em></span></button>';
   }
   function deck(r, name) {
     var n = r.punkte.length, l = r.kurz.length;
-    return '<section class="gb-ka du" aria-label="Zusammenfassung"><div class="gb-in"><div class="gb-ke">Zusammenfassung</div><p class="gb-gk' + (l > 340 ? " s3" : l > 250 ? " s2" : "") + '">' + esc(r.kurz) + '</p><div class="gb-fu" aria-hidden="true">Wischen<b>›</b></div></div></section>' + (r.score ? scoreCard(r.score) : "") +
+    return '<section class="gb-ka du" aria-label="Zusammenfassung"><div class="gb-in"><div class="gb-ke">Zusammenfassung</div><p class="gb-gk' + (l > 340 ? " s3" : l > 250 ? " s2" : "") + '">' + esc(r.kurz) + '</p><div class="gb-fu" aria-hidden="true">Wischen<b>›</b></div></div></section>' +
       r.punkte.map(function (p, i) {
         var z = hero(p), nr = "<span>" + (i + 1) + "/" + n + "</span>";
         return '<section class="gb-ka ' + ["li", "du", "gr"][i % 3] + '" aria-label="Punkt ' + (i + 1) + " von " + n + '"><div class="gb-in"><div class="gb-ke">' + esc(BEREICH[p.bereich] || "Bericht") + nr + "</div>" + number(z) + "<h3" + (z ? "" : ' class="xl"') + ">" + esc(p.titel) + "</h3>" + bars(p.balken) + "<p>" + esc(p.text) + '</p><button type="button" class="gb-or" data-gb="dreh">Im Original lesen</button></div>' +
@@ -83,7 +67,7 @@
   }
   function dialog(r, name) {
     return '<div class="gb-stage"><div class="gb-oh"><div><h2>' + esc(name) + "</h2><span>" + esc(reportName(r)) + '</span></div><button type="button" class="gb-zu" data-gb="zu" aria-label="Schließen">✕</button></div>' +
-      '<div class="gb-pg" aria-hidden="true">' + "<i></i>".repeat(r.punkte.length + (r.score ? 2 : 1)) + '</div><div class="gb-de" tabindex="0" role="group" aria-label="Karten">' + deck(r, name) + "</div>" +
+      '<div class="gb-pg" aria-hidden="true">' + "<i></i>".repeat(r.punkte.length + 1) + '</div><div class="gb-de" tabindex="0" role="group" aria-label="Karten">' + deck(r, name) + "</div>" +
       '<div class="gb-nv"><button type="button" data-gb="-1" aria-label="Vorherige Karte">‹</button><button type="button" data-gb="1" aria-label="Nächste Karte">›</button></div>' +
       '<p class="gb-hin">Mit KI zusammengefasst und übersetzt aus den Berichten der Firma an die US-Börsenaufsicht SEC. Die Zitate sind wörtlich. Keine Empfehlung.</p></div>';
   }
@@ -137,10 +121,10 @@
       var I = root.VUCore && root.VUCore.Identity;
       return !I ? r : getJSON("/aktie/berichte-score/" + I.shardKey(ticker) + ".json").then(function (d) {
         var x = d && d.schema === "vu-berichte-score-1" && d.firmen && d.firmen[ticker];
-        if (validScore(x)) { x.stand = d.stand; r.score = x; }
+        if (root.VUBerichtsScore && root.VUBerichtsScore.valid(x)) { x.stand = d.stand; r.score = x; }
         return r;
       }, function () { return r; });
     }, function () { return null; });
   }
-  return { SCHEMA: SCHEMA, BEREICH: BEREICH, num: num, hero: hero, valid: valid, tile: tile, dialog: dialog, scoreCard: scoreCard, validScore: validScore, open: open, close: close, isOpen: isOpen, load: load };
+  return { SCHEMA: SCHEMA, BEREICH: BEREICH, num: num, hero: hero, valid: valid, tile: tile, dialog: dialog, open: open, close: close, isOpen: isOpen, load: load };
 });

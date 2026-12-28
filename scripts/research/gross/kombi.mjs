@@ -21,23 +21,24 @@ export const REGELN = Object.freeze({
   "L3 noch nicht eingepreist": { kurs: { rein: (w) => w("geschaeftVorKurs1") >= 0.5 && w("rs3") >= 0.5, raus: (w) => w("rs3") < 0.2 } },
 });
 export const REIN = 0.8, RAUS = 0.5, VERSUCHE = Object.keys(REGELN).length * Object.keys(BEREICHE).length;
-export function vorhersage(t, { baeume = 150, ab = 2013, h = 12, ziele = ["ttmUmsatz1", "ttmOp1"], minLern = 5000, saat = 0 } = {}) {
+export function vorhersage(t, { baeume = 150, ab = 2013, h = 12, ziele = ["ttmUmsatz1", "ttmOp1"], minLern = 5000, saat = 0, mitModell = null } = {}) {
   const { K, N, monate, spalten } = t.meta, F = satz(t.meta, "berichte"), start = []; let o = 0; for (const m of monate) { start.push(o); o += m.n; }
   const zeile = monate.map((m, e) => { const q = new Map(); for (let r = start[e]; r < start[e] + m.n; r++) q.set(t.S[r], r); return q; }), jahr = (e) => +monate[e].date.slice(0, 4), X = (r) => Float32Array.from(F, ([, j]) => t.P[r * K + j]), aus = new Float32Array(N).fill(NaN);
   for (const y of [...new Set(monate.map((_, e) => jahr(e)))].filter((q) => q >= ab)) {
-    const erster = monate.findIndex((_, e) => jahr(e) === y), test = []; monate.forEach((m, e) => { if (jahr(e) === y) for (let r = start[e]; r < start[e] + m.n; r++) test.push(r); }); const summe = new Float64Array(test.length); let da = 0;
+    const erster = monate.findIndex((_, e) => jahr(e) === y), test = []; monate.forEach((m, e) => { if (jahr(e) === y) for (let r = start[e]; r < start[e] + m.n; r++) test.push(r); }); const summe = new Float64Array(test.length), modelle = []; let da = 0;
     for (const z of ziele) {
       const jz = spalten.indexOf(z), L = [], Y = []; if (jz < 0) throw new Error("Merkmal fehlt: " + z);
       for (let e = 0; e + h <= erster; e++) for (let r = start[e]; r < start[e] + monate[e].n; r++) { const q = zeile[e + h].get(t.S[r]), d = q === undefined ? NaN : t.P[q * K + jz]; if (ok(d)) { L.push(X(r)); Y.push(d); } }
-      if (L.length < minLern) continue; da++; const a = ridge(L, Y), b = fitGBM(L, Y, { trees: baeume, depth: 4, lr: 0.05, seed: y + saat }); test.forEach((r, i) => { const x = X(r); summe[i] += a.sage(x) + predict(b, x); });
+      if (L.length < minLern) continue; da++; const a = ridge(L, Y), b = fitGBM(L, Y, { trees: baeume, depth: 4, lr: 0.05, seed: y + saat }); test.forEach((r, i) => { const x = X(r); summe[i] += a.sage(x) + predict(b, x); }); if (mitModell) modelle.push((x) => a.sage(x) + predict(b, x));
     }
     /* Ohne eigene Zahlen (kein gemeldetes Wachstum) keine Vorhersage. */
     if (da === ziele.length) test.forEach((r, i) => { if (ziele.some((z) => ok(t.P[r * K + spalten.indexOf(z)]))) aus[r] = summe[i]; });
+    if (mitModell && da === ziele.length) mitModell({ jahr: y, F: F.map(([k]) => k), X, aus, sage: (x) => modelle.reduce((q, f) => q + f(x), 0) });
   }
   return aus;
 }
 /** Depot je Monat: haelt bis zur Verkaufsregel. art: "beides", "kurs" (ohne Vorhersage) oder "bericht" (ohne Kurs). Kosten: halber Wechsel bei Kauf und bei Verkauf. */
-export function depot(t, rang, regel, art, [von, bis], { rein: REIN_ = REIN, raus: RAUS_ = RAUS, kosten: kf = 1, verzug = 0, feld = null, hoechstens = 0, wer = null } = {}) {
+export function depot(t, rang, regel, art, [von, bis], { rein: REIN_ = REIN, raus: RAUS_ = RAUS, kosten: kf = 1, verzug = 0, feld = null, hoechstens = 0, plaetze = 0, wer = null, sperre = null } = {}) {
   const { K, monate, spalten } = t.meta, H = t.meta.horizonte.length, h1 = t.meta.horizonte.indexOf(1), J = Object.fromEntries(spalten.map((k, j) => [k, j])), jv = J.lowVol, aus = [], warte = []; let o = 0, alt = new Map(), depotStand = null;
   for (const m of monate) {
     const zweig = new Map(); let neu = new Map(); const alle = [], felder = Array.from({ length: 5 }, () => []), gewaehlt = []; let kosten = 0, bereit = false;
@@ -45,19 +46,21 @@ export function depot(t, rang, regel, art, [von, bis], { rein: REIN_ = REIN, rau
       const w = (k) => t.P[r * K + J[k]], g = rang[r], s = t.S[r], x = t.R[r * H + h1], im = t.rang[r] >= von && t.rang[r] <= bis; if (ok(g)) bereit = true;
       const v = t.P[r * K + jv], f = ok(v) ? Math.min(4, Math.floor(v * 5)) : -1; if (im && ok(x)) { alle.push(x); if (f >= 0) felder[f].push(x); if (feld && feld[s] >= 0) (zweig.get(feld[s]) || zweig.set(feld[s], []).get(feld[s])).push(x); }
       if (art !== "kurs" && !ok(g)) continue;
-      const rein = im && (art === "kurs" || g >= REIN_) && (art === "bericht" || regel.kurs.rein(w)), raus = regel?.raus ? regel.raus(g, w) || t.rang[r] > 2000 : (art !== "kurs" && g < RAUS_) || (art !== "bericht" && regel.kurs.raus(w)) || t.rang[r] > 2000;
+      const rein = im && (art === "kurs" || g >= REIN_) && (art === "bericht" || regel.kurs.rein(w)), raus = regel?.raus ? regel.raus(g, w) || t.rang[r] > 2000 : (art !== "kurs" && g < RAUS_) || (art !== "bericht" && regel.kurs.raus(w)) || t.rang[r] > 2000 || (sperre !== null && sperre(r, m.date));
       if (alt.has(s) ? !raus : rein && !raus) neu.set(s, t.bps[r] / 1e4);
     }
     /* hoechstens: nur die besten Vorhersagen des Monats. verzug: Kauf und Verkauf erst so viele Monate nach dem Signal. */
     const zeile = new Map(); for (let r = o; r < o + m.n; r++) zeile.set(t.S[r], r);
     if (hoechstens && neu.size > hoechstens) neu = new Map([...neu].sort((a, b) => rang[zeile.get(b[0])] - rang[zeile.get(a[0])]).slice(0, hoechstens));
+    /* plaetze: so viele Titel hoechstens; Gehaltenes bleibt bis zur Verkaufsregel, freie Plaetze gehen an die besten Vorhersagen. */
+    if (plaetze && neu.size > plaetze) { const halt = [...neu].filter(([s]) => alt.has(s)), frei = [...neu].filter(([s]) => !alt.has(s)).sort((a, b) => rang[zeile.get(b[0])] - rang[zeile.get(a[0])]); neu = new Map([...halt, ...frei].slice(0, plaetze)); }
     const regelStand = neu; if (verzug) { warte.push(neu); neu = warte.length > verzug ? new Map([...warte.shift()].filter(([s]) => zeile.has(s))) : new Map(); }
     const vorher = verzug ? (depotStand || new Map()) : alt; for (const [s, b] of neu) { if (!vorher.has(s)) kosten += b * kf; const r = zeile.get(s), x = t.R[r * H + h1], v = t.P[r * K + jv]; if (ok(x)) gewaehlt.push([x, ok(v) ? Math.min(4, Math.floor(v * 5)) : -1, feld ? feld[s] : -1]); }
     for (const [s, b] of vorher) if (!neu.has(s)) kosten += b * kf;
     depotStand = neu; if (wer) wer.push(new Set(neu.keys())); if (bereit) aus.stand = { monat: m.date, halten: [...neu.keys()], neu: [...neu.keys()].filter((s) => !vorher.has(s)) };
     o += m.n; if (!bereit) { alt = new Map(); depotStand = null; warte.length = 0; aus.push(null); continue; }
     const n = gewaehlt.length, netto = n ? av(gewaehlt.map((x) => x[0])) - kosten / Math.max(1, neu.size) : null, mit = gewaehlt.filter((x) => x[1] >= 0);
-    aus.push(n >= 10 && alle.length >= 100 ? { monat: m.date, netto, alle: av(alle), gleichSchwankend: mit.length ? av(mit.map(([, f]) => av(felder[f]))) : null, spy: m.spy[h1], branche: (() => { const b = gewaehlt.filter((x) => zweig.get(x[2])?.length >= 5); return b.length >= 10 ? av(b.map((x) => x[0] - av(zweig.get(x[2])))) - kosten / Math.max(1, neu.size) : null; })(), titel: n, wechsel: kosten, neu: [...neu.keys()].filter((s) => !vorher.has(s)).length } : null); alt = regelStand;
+    aus.push(n >= (hoechstens || plaetze ? 3 : 10) && alle.length >= 100 ? { monat: m.date, netto, alle: av(alle), gleichSchwankend: mit.length ? av(mit.map(([, f]) => av(felder[f]))) : null, spy: m.spy[h1], branche: (() => { const b = gewaehlt.filter((x) => zweig.get(x[2])?.length >= 5); return b.length >= 10 ? av(b.map((x) => x[0] - av(zweig.get(x[2])))) - kosten / Math.max(1, neu.size) : null; })(), titel: n, wechsel: kosten, neu: [...neu.keys()].filter((s) => !vorher.has(s)).length } : null); alt = regelStand;
   }
   return aus;
 }
@@ -65,7 +68,7 @@ export function mess(paare) {
   const T = (f) => { const x = tWert(paare.filter((q) => f(q[0])).map((q) => q[1]), 1); return { jahr: x.mittel === null ? null : x.mittel * 12, t: x.t, monate: x.monate }; }, J = [...new Set(paare.map((x) => x[0].slice(0, 4)))], jj = Object.fromEntries(J.map((y) => [y, +(av(paare.filter((x) => x[0].startsWith(y)).map((x) => x[1])) * 12).toFixed(4)]));
   return { ...T(() => true), p: blockP(paare.map((x) => x[1]), 6), bis2017: T((d) => d < "2018"), ab2018: T((d) => d >= "2018"), jahre: J.length, jahreVorn: Object.values(jj).filter((x) => x > 0).length, jeJahr: jj };
 }
-const kurve = (r) => { let w = 1, hoch = 1, tief = 0; for (const x of r) { w *= 1 + x; hoch = Math.max(hoch, w); tief = Math.min(tief, w / hoch - 1); } return { jahr: r.length ? w ** (12 / r.length) - 1 : null, tiefsterRueckgang: tief }; };
+export const kurve = (r) => { let w = 1, hoch = 1, tief = 0; for (const x of r) { w *= 1 + x; hoch = Math.max(hoch, w); tief = Math.min(tief, w / hoch - 1); } return { jahr: r.length ? w ** (12 / r.length) - 1 : null, tiefsterRueckgang: tief }; };
 /** Rang der Vorhersage gegen alle Titel des Bereichs im selben Monat. */
 export function rangIm(t, sage, band) {
   const { monate } = t.meta, rang = new Float32Array(t.meta.N).fill(NaN); let o = 0;
@@ -152,13 +155,46 @@ export function mitlaufAuswertung(t, staende, band = [1, 1000]) {
 /** Berichts-Score (0 bis 100, Platz unter Rang 1 bis 1.000), Wenden und Folgetest Q; dazu die Monatswerte von L1. Vorgabe in PROTOKOLL.md. */
 export const WENDE = Object.freeze({ hoch: 80, vorherUnter: 60, tief: 50, vorherAb: 80, monate: 6, sperre: 12 });
 export const TREIBER = Object.freeze(["ttmUmsatz1", "ttmOp1", "umsatzSchub", "grossMargin", "netMargin", "roe", "fcfMargin", "fcfDelta", "vorauszahlung", "forschung", "investitionQuote", "aktienDelta", "neueRisiken", "last"]);
-export function produkt(t, sage, band = [1, 1000]) {
+/* Warum sich der Score mit einem Bericht bewegt: Themen der Merkmale. Jedes Thema wird einzeln zwischen „vor dem Bericht“ und
+   „nach dem Bericht“ getauscht, im selben Modell und gemessen in Plaetzen desselben Monats (Mittel aus Hin- und Ruecktausch).
+   Was uebrig bleibt, sind andere Firmen, das jaehrlich neu gelernte Modell und das Zusammenspiel der Themen. */
+export const THEMEN = Object.freeze({
+  umsatz: ["umsatz", "umsatzSchub", "umsatzSchub4", "schubSerie", "umsatzWende", "rekordUmsatz", "umsatzUeberraschung", "ttmUmsatz1", "ttmUmsatz2", "revenueGrowthYoy", "revenueCagr3y"],
+  gewinn: ["ttmOp1", "opDelta", "opDeltaSchub", "nettoDelta", "opHebel", "gewinnWende", "ersterGewinn", "opSerie", "gewinnwachstum", "epsUeberraschung", "saubererGewinn", "accrualsLow"],
+  marge: ["grossMargin", "gpa", "netMargin", "roe", "bruttoDelta"], cashflow: ["fcfMargin", "fcfWende", "fcfDelta", "ruleOf40", "regel40"],
+  auftraege: ["auftragsbestand", "auftragVorUmsatz", "vorauszahlung", "vorauszahlungVorUmsatz"], lager: ["lagerVorUmsatz", "forderungVorUmsatz"],
+  investition: ["investition", "investitionQuote", "forschung", "forschungQuoteDelta", "assetGrowthLow"], bilanz: ["equityToAssets", "buyback", "aktienDelta", "schuldenDelta", "kasseDelta", "sbcQuote"],
+  text: ["aehnlich", "aehnlichMda", "aehnlichRisiko", "neueRisiken", "last", "laenge", "zweifel", "schwaeche"] });
+export const FAKTEN = Object.freeze(["umsatz", "bruttoDelta", "opDelta", "fcfDelta", "aktienDelta", "vorauszahlung"]);
+/** Je Firma und Bericht: Einreichungstag, Stichtag, Plaetze je Thema, gemeldete Werte. Aufruf ueber mitModell von vorhersage. */
+export function begruender(t, band = [1, 1000], nur = 3) {
+  const { K, monate, spalten, stetig } = t.meta, start = []; let o = 0; for (const m of monate) { start.push(o); o += m.n; }
+  const zeile = monate.map((m, e) => { const q = new Map(); for (let r = start[e]; r < start[e] + m.n; r++) q.set(t.S[r], r); return q; }), lebt = new Set(zeile.slice(-nur).flatMap((q) => [...q.keys()])), Z = stetig.length, jA = stetig.indexOf("alterMeldung"), jF = FAKTEN.map((k) => stetig.indexOf(k)), aus = new Map();
+  const tag = (e, r) => { const a = jA < 0 ? NaN : t.roh[r * Z + jA]; return ok(a) ? new Date(Date.parse(monate[e].date) - Math.round(a) * 864e5).toISOString().slice(0, 10) : null; };
+  const schritt = ({ jahr, F, X, aus: V, sage }) => {
+    const themen = Object.entries(THEMEN).map(([k, l]) => [k, l.map((x) => F.indexOf(x)).filter((j) => j >= 0)]);
+    monate.forEach((m, e) => {
+      if (+m.date.slice(0, 4) !== jahr || !e) return; const L = []; for (let r = start[e]; r < start[e] + m.n; r++) if (ok(V[r]) && t.rang[r] >= band[0] && t.rang[r] <= band[1]) L.push(V[r]); L.sort((a, b) => a - b); if (L.length < 50) return;
+      const platz = (v) => { let a = 0, b = L.length; while (a < b) { const c = (a + b) >> 1; if (L[c] < v) a = c + 1; else b = c; } return a / L.length * 100; };
+      for (const [s, r] of zeile[e]) {
+        if (!lebt.has(s) || !ok(V[r])) continue; const neu = tag(e, r); if (!neu) continue; let v = -1; for (let i = 1; i <= 3 && v < 0; i++) { const q = zeile[e - i]?.get(s); if (q !== undefined) v = q; }
+        if (v < 0) continue; const alt = tag(monate.findIndex((_, i) => v >= start[i] && v < start[i] + monate[i].n), v); if (alt && Math.abs(Date.parse(neu) - Date.parse(alt)) < 20 * 864e5) continue;
+        const x0 = X(v), x1 = X(r), p0 = platz(sage(x0)), p1 = platz(sage(x1)), g = {};
+        for (const [k, js] of themen) { const a = Float32Array.from(x0), b = Float32Array.from(x1); for (const j of js) { a[j] = x1[j]; b[j] = x0[j]; } const d = Math.round((platz(sage(a)) - p0 + p1 - platz(sage(b))) / 2); if (Math.abs(d) >= 3) g[k] = d; }
+        const w = jF.map((j) => { const x = j < 0 ? NaN : t.roh[r * Z + j]; return ok(x) ? Math.round(x * 1000) / 1000 : null; });
+        (aus.get(s) || aus.set(s, []).get(s)).push([neu, m.date.slice(0, 7), g, w]);
+      }
+    });
+  };
+  return { schritt, berichte: aus };
+}
+export function produkt(t, sage, band = [1, 1000], gruende = null, pruefband = band) {
   const { K, monate, spalten, ids } = t.meta, H = t.meta.horizonte.length, h12 = t.meta.horizonte.indexOf(12), rang = rangIm(t, sage, band), reihe = new Map(), start = []; let o = 0; for (const m of monate) { start.push(o); o += m.n; }
   const zeile = monate.map((m, e) => { const q = new Map(); for (let r = start[e]; r < start[e] + m.n; r++) q.set(t.S[r], r); return q; }), jz = ["ttmUmsatz1", "ttmOp1"].map((k) => spalten.indexOf(k));
   const spaeter = (e, s) => { const r = zeile[e + 12]?.get(s); if (r === undefined) return NaN; const w = jz.map((j) => t.P[r * K + j]).filter(ok); return w.length ? av(w) : NaN; };
   monate.forEach((m, e) => { for (const [s, r] of zeile[e]) if (ok(rang[r])) (reihe.get(s) || reihe.set(s, new Map()).get(s)).set(e, Math.round(rang[r] * 100)); });
   const wenden = [], W = WENDE; for (const [s, q] of reihe) { let sh = -99, st = -99; for (const [e, x] of [...q].sort((a, b) => a[0] - b[0])) { const v = []; for (let i = 1; i <= W.monate; i++) if (q.has(e - i)) v.push(q.get(e - i)); if (!v.length) continue; if (x >= W.hoch && v.some((y) => y < W.vorherUnter) && e - sh >= W.sperre) { wenden.push([s, e, 1]); sh = e; } if (x < W.tief && v.some((y) => y >= W.vorherAb) && e - st >= W.sperre) { wenden.push([s, e, -1]); st = e; } } }
-  const imBand = (e, s) => { const r = zeile[e].get(s); return t.rang[r] >= band[0] && t.rang[r] <= band[1]; }, jahr = (e) => +monate[e].date.slice(0, 4), stufen = {}, je = new Map();
+  const imBand = (e, s) => { const r = zeile[e].get(s); return t.rang[r] >= pruefband[0] && t.rang[r] <= pruefband[1]; }, jahr = (e) => +monate[e].date.slice(0, 4), stufen = {}, je = new Map();
   monate.forEach((m, e) => { for (const [s, r] of zeile[e]) { const x = reihe.get(s)?.get(e); if (x === undefined || !imBand(e, s)) continue; const g = spaeter(e, s), y = t.R[r * H + h12]; const a = je.get(e) || je.set(e, { g: [], y: [] }).get(e); if (ok(g)) { a.g.push(g); ((stufen[jahr(e)] ||= [[], [], [], [], []])[Math.min(4, Math.floor(x / 20))]).push(g); } if (ok(y)) a.y.push(y); } });
   const stufe = (f) => [0, 1, 2, 3, 4].map((i) => av(Object.entries(stufen).filter(([j]) => f(+j)).map(([, z]) => av(z[i])).filter(ok))), jahre = Object.fromEntries(Object.entries(stufen).map(([j, z]) => [j, z.map(av)]));
   const nach = (d) => { const g = [], y = [], je2 = {}; for (const [s, e, q] of wenden) { if (q !== d || !imBand(e, s) || !je.has(e)) continue; const a = spaeter(e, s), b = t.R[zeile[e].get(s) * H + h12]; if (ok(a)) g.push(a - av(je.get(e).g)); if (ok(b)) { const v = b - av(je.get(e).y); y.push(v); (je2[jahr(e)] ||= []).push(v); } } const med = [...y].sort((a, b) => a - b)[y.length >> 1] ?? null; return { ereignisse: g.length, wachstumGegenAlle: av(g), renditeGegenAlle: av(y), renditeMedian: med, vorn: y.filter((v) => v > 0).length / Math.max(1, y.length), jeJahr: Object.fromEntries(Object.entries(je2).map(([j, v]) => [j, [v.length, av(v)]])) }; };
@@ -166,8 +202,10 @@ export function produkt(t, sage, band = [1, 1000]) {
   q.bestanden = steigt(q.stufen) && steigt(q.bis2017) && steigt(q.ab2018) && Object.values(jahre).every((z) => z[4] > z[0]) && q.hoch.wachstumGegenAlle > 0 && q.runter.wachstumGegenAlle < 0;
   const tr = TREIBER.filter((k) => spalten.includes(k)), wert = (r) => (r === undefined ? null : tr.map((k) => { const x = t.P[r * K + spalten.indexOf(k)]; return ok(x) ? Math.round(x * 100) : null; })), L = monate.length - 1, wer = [];
   const d = depot(t, rang, REGELN["L1 Kurs dreht mit"], "beides", band, { wer }), firmen = {};
-  for (const [s, m] of reihe) { const e = Math.max(...m.keys()); if (L - e > 2) continue; const ab = Math.min(...m.keys()), w = wenden.filter((x) => x[0] === s); firmen[ids[s]] = { ab: monate[ab].date.slice(0, 7), score: Array.from({ length: e - ab + 1 }, (_, i) => m.get(ab + i) ?? null), wenden: w.map(([, x, r]) => [monate[x].date.slice(0, 7), r]), jetzt: wert(zeile[e].get(s)), vorJahr: wert(zeile[e - 12]?.get(s)), depot: wer.map((x, i) => (x.has(s) ? i : -1)).filter((i) => i >= 0 && (!wer[i - 1]?.has(s) || !wer[i + 1]?.has(s))).map((i) => monate[i].date) }; }
-  return { schema: "vu-berichts-score-1", label: "Forschung, nicht zertifiziert", stand: monate[L].date, treiber: tr, spalten, test: q, kurve: d.map((x, i) => x && [x.monat, monate[i + 1]?.date ?? null, x.netto, x.alle, x.spy, x.titel]).filter(Boolean), firmen };
+  for (const [s, m] of reihe) { const e = Math.max(...m.keys()); if (L - e > 2) continue; const ab = Math.min(...m.keys()), w = wenden.filter((x) => x[0] === s); firmen[ids[s]] = { ab: monate[ab].date.slice(0, 7), score: Array.from({ length: e - ab + 1 }, (_, i) => m.get(ab + i) ?? null), wenden: w.map(([, x, r]) => [monate[x].date.slice(0, 7), r]), jetzt: wert(zeile[e].get(s)), vorJahr: wert(zeile[e - 12]?.get(s)), ...(gruende?.get(s) ? { berichte: gruende.get(s) } : {}), depot: wer.map((x, i) => (x.has(s) ? i : -1)).filter((i) => i >= 0 && !wer[i - 1]?.has(s)).map((i) => { let k = i; while (k < wer.length && wer[k].has(s)) k++; return [monate[i].date, k < wer.length ? monate[k].date : null]; }) }; }
+  /* Musterdepot: Aufnahmen und Abgaben je Stichtag; der letzte Stichtag ist der heutige Bestand (Kurve endet einen Monat davor). */
+  const wechsel = monate.map((m, i) => (d[i] || (i === L && wer[i].size) ? [m.date, [...wer[i]].filter((s) => !(i && wer[i - 1].has(s))).map((s) => ids[s]).sort(), i ? [...wer[i - 1]].filter((s) => !wer[i].has(s)).map((s) => ids[s]).sort() : []] : null)).filter(Boolean);
+  return { schema: "vu-berichts-score-1", label: "Forschung, nicht zertifiziert", stand: monate[L].date, treiber: tr, fakten: FAKTEN, spalten, test: q, kurve: d.map((x, i) => x && [x.monat, monate[i + 1]?.date ?? null, x.netto, x.alle, x.spy, x.titel]).filter(Boolean), wechsel, firmen };
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
   const arg = (n) => (process.argv.find((x) => x.startsWith("--" + n + "=")) || "").slice(n.length + 3), t = lesen(arg("tafel"));
@@ -178,7 +216,12 @@ if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
     fs.writeFileSync(arg("out"), JSON.stringify({ schema: "vu-mitlauf-auswertung-1", label: "Forschung, nicht zertifiziert", monate: e }, null, 1));
     console.log("MITLAUF " + JSON.stringify({ stichtag: neu.stichtag, neuErfasst: !da, gueltig: k.gueltig, titel: k.halten.length, kaeufe: k.neu.length, sha256: crypto.createHash("sha256").update(fs.readFileSync(f)).digest("hex"), listen: L.length, monate: e })); process.exit(0);
   }
-  if (arg("produkt")) { const p = produkt(t, vorhersage(t)); fs.writeFileSync(arg("out"), JSON.stringify(p)); console.log("PRODUKT " + JSON.stringify({ stand: p.stand, firmen: Object.keys(p.firmen).length, monate: p.kurve.length, test: p.test })); process.exit(0); }
+  /* --breit=1 mit der breiten Tafel: Score fuer die uebrigen Firmen, eigenes Modell, Massstab weiter die 1.000 meistgehandelten; geprueft ab Rang 2.001 (Folgetest T). */
+  if (arg("breit")) {
+    if (!t.meta.breit) throw new Error("Breite Tafel erwartet"); const g = begruender(t), { schema, label, stand, treiber, fakten, test, firmen } = produkt(t, vorhersage(t, { mitModell: g.schritt }), undefined, g.berichte, [2001, 1e9]);
+    for (const f of Object.values(firmen)) f.depot = []; fs.writeFileSync(arg("out"), JSON.stringify({ schema, label, breit: true, stand, treiber, fakten, test, firmen })); console.log("BREIT " + JSON.stringify({ stand, firmen: Object.keys(firmen).length, test })); process.exit(0);
+  }
+  if (arg("produkt")) { const g = begruender(t), p = produkt(t, vorhersage(t, { mitModell: g.schritt }), undefined, g.berichte); fs.writeFileSync(arg("out"), JSON.stringify(p)); console.log("PRODUKT " + JSON.stringify({ stand: p.stand, firmen: Object.keys(p.firmen).length, berichte: Object.values(p.firmen).reduce((n, f) => n + (f.berichte?.length || 0), 0), monate: p.kurve.length, test: p.test })); process.exit(0); }
   if (arg("laufen")) {
     const v = vorhersage(t), e = laufen(t, v), f = Object.fromEntries(Object.entries(LAUFEN).map(([k, regel]) => { const x = faelle(t, v, ["NVDA", "PLTR", "TSLA"].map((x) => securityIdForTicker(x)), [1, 1000], regel); return [k, { einzeln: x.einzeln.map(({ verlauf, ...y }) => y), sprung: x.sprung, absturz: x.absturz }]; }));
     fs.writeFileSync(arg("out"), JSON.stringify({ schema: "vu-kombi-laufen-1", label: "Forschung, nicht zertifiziert", ergebnis: e, faelle: f }, null, 1)); for (const x of e) console.log("LAUFEN " + JSON.stringify(x)); process.exit(0);

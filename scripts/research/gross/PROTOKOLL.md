@@ -205,3 +205,58 @@ Anlass (Owner, 28.12.2026): Niemand liest 5.000 Berichte. Der Kunde soll sehen, 
 Die Reihenfolge stimmt in jedem der 13 Jahre (oberste vor unterster Stufe). Nach „dreht nach oben“ (1.379 Ereignisse) lag das spätere Wachstum 17 Rangpunkte über dem Durchschnitt, nach „dreht nach unten“ (1.208) 7 darunter. **Die Wende allein bringt aber kaum Rendite:** +1,7 Punkte in zwölf Monaten nach oben (Median −4,1, 46 % vorn), −1,1 nach unten (Median −7,0). Der Score sagt etwas über das Geschäft, nicht über den Kurs; genau so wird er beschriftet.
 
 **L1 in Euro (EZB-Referenzkurs, 31.01.2013 bis 30.11.2026, nach Handelskosten, vor Steuern, Dividenden enthalten):** aus 10.000 € wurden 104.453 € (18,5 % im Jahr, tiefster Rückgang −23,2 %), mit dem S&P 500 76.174 € (15,8 %, −20,1 %), mit allen Titeln 52.355 € (12,7 %, −29,7 %). In Dollar 83.979, 61.243 und 42.093. Ein Teil des Euro-Ergebnisses kommt vom stärkeren Dollar (1,355 auf 1,089). L1 lag in 9 von 14 Kalenderjahren vor dem S&P 500; der Abstand bleibt nicht belastbar (t 1,0).
+
+## Folgetest R: Zinswende und Ölpreis als Zusatz zu L1 (festgelegt am 28.12.2026, vor dem ersten Lauf)
+
+Anlass (Owner, 28.12.2026): 2021 lag L1 deutlich hinter dem S&P 500 (in Euro +24 % gegen +39 %); steigende Zinsen oder hohe Ölpreise könnten der Grund sein. `makro.mjs`, Rang 1 bis 1.000, L1 selbst unverändert. Reihen von FRED (DGS2, DFF, DCOILWTICO), je Stichtag nur Werte vom Vortag oder früher.
+
+- **Zinsen steigen:** Rendite zweijähriger US-Staatsanleihen mindestens 0,5 Punkte höher als vor sechs Monaten. **Öl steigt:** Ölpreis (WTI) mindestens 25 % höher als vor sechs Monaten.
+- **Acht Varianten.** In der Lage: R1/R3 halb Tagesgeld (Zins/Öl), R2/R4 ganz S&P 500 (Zins/Öl), R5 S&P 500 bei Zins oder Öl, R6/R7 ohne das Drittel (30 %) der Aktien, das in den 36 Monaten davor am meisten unter steigenden Zinsen bzw. steigendem Öl litt, R8 nur Aktien mit Cashflow-Marge in der oberen Hälfte. Umschichten kostet 0,2 % je ganzem Wechsel, Aktienwechsel wie bei L1.
+- **Bestanden** nur, wenn die Variante L1 selbst nach Kosten schlägt: t ≥ 2, p × 16 < 0,05 (acht Versuche der Reihe davor, acht neue), beide Hälften positiv, vorn in mindestens 60 % der Jahre mit Unterschied, und besser als dieselben Phasen zufällig im Kreis verschoben (p < 0,05).
+- Beschreibend: Vorsprung von L1 vor dem S&P 500 innerhalb und außerhalb der beiden Lagen.
+- Vorbehalt: Die Idee stammt aus einem bekannten schwachen Jahr derselben Daten, und solche Phasen sind selten. Auch ein Bestehen führt nur in den Mitlauf neben L1. Weitere Schwellen werden danach nicht gesucht.
+
+## Owner-Entscheidung zum Musterdepot (28.12.2026)
+
+Dieses Protokoll sah vor, L1 erst nach bestandenem Mitlauf auf einer Seite zu zeigen. Der Owner hat am 28.12.2026 anders entschieden: Das Musterdepot „Bericht plus Kurs“ geht sofort unter `/portfolios/#/bericht` online, in Euro, mit der Rückrechnung ab 2013. Bedingungen auf der Seite: „Rechenmodell“ und „Forschung, nicht zertifiziert“, alle Pflichtangaben des Hinweises `backtest`, der Satz, dass der Abstand zum S&P 500 statistisch nicht gesichert ist, und ein getrennter Live-Teil ab dem Stichtag 31.12.2026. Regel, Mitlauf und Urteilstermine (12 und 24 Monate) bleiben unverändert.
+
+## Gründe je Bericht (Anzeige, kein Test)
+
+Die Score-Seite einer Aktie (`/aktie/#/<T>/score`) zeigt je Bericht, welche Themen den Score bewegt haben (`begruender` in `kombi.mjs`): Jedes Thema wird im selben Modell einzeln zwischen dem Stand vor und nach dem Bericht getauscht, Mittel aus Hin- und Rücktausch, gemessen in Plätzen desselben Monats. Unter 3 Plätzen wird nichts genannt. Der Rest entsteht durch andere Firmen, das jährlich neu gelernte Modell und das Zusammenspiel der Themen.
+
+### Ergebnis Folgetest R (Lauf 52270145835, 28.12.2026): nicht bestanden
+
+Keine der acht Varianten schlägt L1 verlässlich. Vorsprung gegen L1 je Jahr (t): R1 −0,1 % (−0,1), R2 −0,3 % (−0,2), R3 −2,6 % (−1,8), R4 −0,6 % (−0,3), R5 −0,5 % (−0,3), R6 −0,5 % (−1,3), R7 −0,1 % (−0,1), R8 +0,3 % (0,5). R4 hätte 2021 rund 8 Punkte gebracht und 2022 gut 3 gekostet, ab 2018 lag sie zurück. „Halb Tagesgeld bei steigenden Zinsen“ (R1) senkt den größten Rückgang nur von 25,3 auf 23,8 %.
+
+Beschreibend stimmt die Vermutung in der Richtung: Bei steigenden Zinsen lag L1 im Schnitt gleichauf mit dem S&P 500 (+0,2 % im Jahr, 36 Monate), sonst vorn (+4,0 %, 130 Monate); beim Ölpreis +1,3 gegen +3,6 %. Der Unterschied ist statistisch nicht gesichert und lässt sich nicht nutzen. 2021 zählt nach der vorher festgelegten Schwelle nicht als Zinsphase (sie beginnt im Januar 2022), wohl aber als Ölphase. L1 bleibt unverändert, weitere Schwellen werden nicht gesucht.
+
+## Folgetest S: Investitionsquote nach Makrolage (festgelegt am 28.12.2026, vor dem ersten Lauf)
+
+Anlass (Owner, 28.12.2026): Wenn L1 bei steigenden Zinsen seinen Vorsprung verliert, könnte eine niedrigere Investitionsquote mit FRED-Daten das Ergebnis über 18 % im Jahr heben. Folgetest R sucht keine weiteren Schwellen für Zins und Öl an L1. S beantwortet die Frage deshalb anders: **Auswahl nur an Daten vor 2013**, L1 (2013 bis 2026) ist die Bestätigung. `quote.mjs`.
+
+- **Stufe 1:** US-Gesamtmarkt (Kenneth French, mit Dividenden) Januar 1965 bis Dezember 2012, Rest in Tagesgeld (einmonatige US-Schatzwechsel). Makrowerte (FRED, Monatsreihen) gelten erst einen Monat nach ihrem Bezugsmonat. Revisionen von Arbeitslosenquote und Inflation sind nicht herausgerechnet (Vorbehalt). Kosten 0,2 % je ganzem Wechsel.
+- **Neun Regeln,** im Alarm halbe Quote: S1 Leitzins in 6 Monaten +0,5 Punkte. S2 Zinskurve verkehrt (10 Jahre unter 3 Monaten). S3 Kreditaufschlag (Baa minus Aaa) in 6 Monaten +0,2. S4 Arbeitslosigkeit (3-Monats-Mittel) 0,5 über dem Tief der 12 Monate davor. S5 Inflation 1 Punkt höher als vor einem Jahr. S6 Zehnjahreszins in 6 Monaten +0,5. S7 Markt unter seinem 10-Monats-Mittel. S8 Ampel aus S1 bis S6: bis ein Zeichen 100 %, zwei 75 %, ab drei 50 %. S9 Markt unter dem 10-Monats-Mittel und mindestens ein Zeichen aus S1 bis S6: 0 %.
+- **Stufe 1 bestanden** nur, wenn Jahresrendite und Rendite je Risiko (Sharpe) höher sind als dauerhaft 100 %, der Sharpe in beiden Hälften (bis 1988, ab 1989) höher ist und die Regel dieselben Phasen, zufällig im Kreis verschoben, schlägt (p nach Holm unter 0,05).
+- **Stufe 2 bestanden** nur, wenn eine Regel aus Stufe 1 auch bei L1 Jahresrendite und Sharpe hebt. Alle neun werden für L1 gezeigt, zählen dort aber nur, wenn Stufe 1 bestanden ist.
+
+### Ergebnis Folgetest S (28.12.2026, lokal mit `quote.mjs`; L1-Kurve aus Lauf 52271722794): nicht bestanden
+
+Stufe 1, US-Markt 1965 bis 2012 (dauerhaft 100 %: 9,6 % im Jahr, Sharpe 0,34, tiefster Rückgang −50,3 %): Sieben der neun Regeln lagen in Rendite und Sharpe vorn, am weitesten S9 (10,3 %, 0,45, −24,2 %). Keine übersteht die Korrektur für neun Versuche (kleinstes p 0,028, nach Holm 0,25).
+
+Stufe 2, L1 2013 bis 2026 in Dollar (16,6 %, Sharpe 0,79, −25,3 %): **Acht von neun Regeln machten L1 schlechter,** auch S9 (11,5 %, 0,65, −26,8 %). Nur S5 (Inflation steigt um 1 Punkt gegen das Vorjahr: halbe Quote) lag vorn (17,1 %, 0,89, −22,8 %). S5 zählt nach der Festlegung nicht als bestanden, weil Stufe 1 fehlt; es darf unverändert neben L1 beobachtet werden, ohne das Musterdepot zu ändern. Zum Vergleich: S&P 500 14,0 %, Sharpe 0,85, −23,9 %; L1 hatte also mehr Rendite, aber je Risiko nicht mehr als der Index.
+
+## Folgetest T: Berichts-Score für die übrigen US-Firmen (festgelegt am 28.12.2026, vor dem ersten Lauf)
+
+Anlass (Owner, 28.12.2026): Berichtskarten gibt es für 4.888 Aktien, den Score nur für 1.583. Grund: Die Tafel endet bei Rang 2.000 nach Handelsumsatz und 5 Dollar Kurs. Eine zweite Tafel (`tafel.mjs --breit`) nimmt alle Titel ab 1 Dollar auf, dasselbe Verfahren lernt darauf neu, und der Maßstab bleibt gleich: Platz unter den 1.000 meistgehandelten Aktien.
+
+- **Bestanden** nur nach den Regeln von Folgetest Q, diesmal an den Titeln ab Rang 2.001: spätere Geschäftszahlen steigen von Stufe zu Stufe (gesamt, bis 2017, ab 2018), oberste Stufe in jedem Jahr vor der untersten, „dreht nach oben“ über und „dreht nach unten“ unter dem Durchschnitt.
+- Ohne Bestehen erscheint für diese Firmen kein Score. Mit Bestehen ergänzt der Lauf nur Firmen, die bisher keinen haben; die bisherigen Scores, L1, Musterdepot und Mitlauf bleiben unverändert.
+- Ausländische Firmen ohne Quartalszahlen bei der SEC (rund 880 Karten) bekommen weiter keinen Score.
+
+## Folgetest U: weniger Aktien im Depot (festgelegt am 28.12.2026, vor dem ersten Lauf)
+
+Anlass (Owner, 28.12.2026): L1 hält im Schnitt 138 Aktien. Hätten weniger, dafür bessere Titel mehr gebracht? `wenige.mjs`, Auswahl nur nach dem Berichts-Score des Stichtags, nicht nach heute bekannten Gewinnern.
+
+- **Acht Varianten:** höchstens 10, 20, 30 oder 50 Aktien; je einmal „jeden Monat die besten“ und einmal „Plätze“ (Gehaltenes bleibt bis zur Verkaufsregel, freie Plätze gehen an die höchsten Scores). Kosten wie bei L1.
+- **Bestanden** nur, wenn die Variante L1 nach Kosten schlägt: t ≥ 2, p × 8 < 0,05, beide Hälften positiv, vorn in mindestens 60 % der Jahre. Gezeigt werden zusätzlich Rückgang, Sharpe und wie viele Monate Nvidia, Palantir und Tesla im Depot waren.
+- Vorbehalt: Die 25 besten Titel sind aus der Härteprobe schon beschreibend bekannt (+6,1 Punkte vor dem S&P 500, t 1,2; 2021 43 Punkte dahinter). Dieser Test sieht dieselben Jahre.

@@ -151,6 +151,7 @@
     "purpose": "Jede Datenart aus core/registry/domains.json steht entweder unter domains (im Datenzweig) oder hier mit Status und Grund (DB-14). NEXT = als Naechstes, LATER = nach dem Buendel/der Kette, LAST = Quant/Supertrader/Discover zuletzt (Plan §3), EXEMPT = begruendet ausgenommen.",
     "entries": {
       "berichteScore": {"status": "EXEMPT", "grund": "Rund 1 MB in Scherben, höchstens ein Commit im Monat (research.yml, Job berichte-score); liegt neben den Berichtskarten aktie/berichte, deren Test beide zusammen prüft"},
+      "berichtKurs": {"status": "EXEMPT", "grund": "Rund 20 KB, höchstens ein Commit im Monat (research.yml, Job berichte-score)."},
       "companyNames": {"status": "EXEMPT", "grund": "Markt-Kette bleibt als Konsistenzeinheit auf main (Steuerung 09.11.2026, Plan §3): die Reproduzierbarkeits-Gates (ci.yml/discover baut discover/data aus den Quant-Eingaengen neu), der UF-Vertrag und Company Intelligence lesen von main"},
       "europeDiscoverDisplay": {"status": "EXEMPT", "grund": "Markt-Kette bleibt als Konsistenzeinheit auf main (Steuerung 09.11.2026, Plan §3): die Reproduzierbarkeits-Gates (ci.yml/discover baut discover/data aus den Quant-Eingaengen neu), der UF-Vertrag und Company Intelligence lesen von main"},
       "europeEsefFacts": {"status": "EXEMPT", "grund": "Markt-Kette bleibt als Konsistenzeinheit auf main (Steuerung 09.11.2026, Plan §3): die Reproduzierbarkeits-Gates (ci.yml/discover baut discover/data aus den Quant-Eingaengen neu), der UF-Vertrag und Company Intelligence lesen von main"},

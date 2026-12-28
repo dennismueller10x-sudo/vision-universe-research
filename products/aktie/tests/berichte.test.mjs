@@ -9,7 +9,7 @@ import { createRequire } from "node:module";
 import { balkenFehler, firma, gattungen } from "../producer/build-berichte.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "../../.."), DIR = join(ROOT, "aktie/berichte");
-const View = createRequire(import.meta.url)("../../../aktie/bericht.js");
+const View = createRequire(import.meta.url)("../../../aktie/bericht.js"), Score = createRequire(import.meta.url)("../../../aktie/score.js");
 const read = (p) => readFileSync(join(ROOT, p), "utf8");
 const A = (x = {}) => ({ bereich: "kunde", gewicht: 1, titel: "Umsatz steigt", text: "Der Umsatz stieg auf 24,1 Mrd. Dollar nach 12,5 Mrd. Dollar.", belege: [{ accn: "neu", zitat: "Revenue was $24,103 and $12,498 million <b>" }], ...x });
 const Q = new Map([["neu", { form: "10-K", eingereicht: "2026-07-29", periode: "2026-06-30", url: "https://www.sec.gov/a.htm" }], ["alt", { form: "10-K", eingereicht: "2025-07-29", periode: "2025-06-30", url: "https://www.sec.gov/b.htm" }]]);
@@ -81,8 +81,18 @@ test("Berichts-Score: Zeilen nur nach bestandener Prüfung, Karte im Fenster, Da
   const B = await import("../producer/build-berichte-score.mjs"), f = { ab: "2025-01", score: [55, 50, 58, 70, 82, 96], wenden: [["2025-05", 1]], vorJahr: [40, 50], jetzt: [90, 52], depot: [] };
   const d = { schema: "vu-berichts-score-1", stand: "2025-06-30", test: { bestanden: true }, treiber: ["ttmUmsatz1", "roe"], firmen: { ref_TST: f } };
   assert.throws(() => B.zeilen({ ...d, test: { bestanden: false } }, ["TST"]));
-  const x = B.zeilen(d, ["TST", "FEHLT"]).TS.TST; assert.deepEqual(x.neu, [["Umsatzwachstum", 40, 90]]); assert.ok(View.validScore(x)); assert.ok(!View.validScore({ ...x, score: [120] }));
-  const h = View.scoreCard({ ...x, stand: d.stand }); assert.match(h, /96<small>von 100/); assert.match(h, /Oberstes Fünftel/); assert.match(h, /nach oben<\/b> im Mai 2025/); assert.match(h, /Kursprognose oder Empfehlung ist das nicht/); assert.doesNotMatch(h, /kaufen|verkaufen|signal/i);
+  const x = B.zeilen(d, ["TST", "FEHLT"]).TS.TST; assert.deepEqual(x.neu, [["Umsatzwachstum", 40, 90]]); assert.ok(Score.valid(x)); assert.ok(!Score.valid({ ...x, score: [120] }));
+  const v = { fakten: ["umsatz", "opDelta"], berichte: [["2025-04-20", "2025-04", {}, [0.1, null]], ["2025-05-20", "2025-05", { gewinn: -4, umsatz: 14 }, [0.24, 0.031]]] }, k = { points: [["2025-04-01", 9], ["2025-05-16", 10], ["2025-06-20", 12]] }, y = { ...x, stand: d.stand };
+  const Z = Score.zeilen(y, v, k); assert.deepEqual(Z.map((z) => [z.monat, z.vorher, z.score, z.laufend, z.wende]), [["2025-05", 70, 82, true, 1], ["2025-04", 58, 70, false, 0]]); assert.ok(Math.abs(Z[0].kurs - 0.2) < 1e-9 && Math.abs(Z[1].kurs - 1 / 9) < 1e-9); assert.deepEqual(Z[0].themen[0], ["umsatz", 14]);
+  const h = Score.seite(y, "Test <AG>", v, k); assert.match(h, /96<small>von 100/); assert.match(h, /Oberstes Fünftel/); assert.match(h, /nach oben gedreht im Mai 2025/); assert.match(h, /Test &lt;AG&gt;/); assert.match(h, /Nach oben zog: Umsatz\. Nach unten zog: Gewinn\./); assert.match(h, /\+24,0 %/); assert.match(h, /\+3,1 Punkte/); assert.match(h, /\+20,0 %/); assert.match(h, /Kursprognose oder Empfehlung ist das nicht/); assert.doesNotMatch(h, /kaufen|verkaufen|signal/i);
+  assert.match(Score.seite(y, "T", null, null), /So entsteht der Score/); assert.match(Score.tile(y), /data-ak-score/);
   const dir = new URL("../../../aktie/berichte-score/", import.meta.url), da = readdirSync(dir).filter((k) => k !== "index.json"); assert.ok(da.length > 50); let n = 0;
-  for (const k of da) { const z = JSON.parse(readFileSync(new URL(k, dir), "utf8")); assert.equal(z.schema, B.SCHEMA); for (const [t, y] of Object.entries(z.firmen)) { assert.ok(View.validScore(y), t); n++; } } assert.ok(n > 1000);
+  for (const k of da) { const z = JSON.parse(readFileSync(new URL(k, dir), "utf8")); assert.equal(z.schema, B.SCHEMA); for (const [t, y] of Object.entries(z.firmen)) { assert.ok(Score.valid(y), t); n++; } } assert.ok(n > 1000);
+});
+
+test("Breite Tafel ergaenzt nur Firmen ohne Score und nur nach bestandener Pruefung", async () => {
+  const { ergaenzt } = await import("../producer/build-berichte-score.mjs"), k = { schema: "vu-berichts-score-1", stand: "2026-11-30", treiber: ["a"], fakten: ["b"], test: { bestanden: true } };
+  const d = { ...k, firmen: { x: 1 } }, b = { ...k, breit: true, firmen: { x: 9, y: 2 } };
+  assert.deepEqual(ergaenzt(d, b).firmen, { x: 1, y: 2 }); assert.equal(ergaenzt(d, null), d); assert.equal(ergaenzt(d, { ...b, test: { bestanden: false } }), d);
+  assert.throws(() => ergaenzt(d, { ...b, stand: "2026-10-30" }), /Stand/);
 });

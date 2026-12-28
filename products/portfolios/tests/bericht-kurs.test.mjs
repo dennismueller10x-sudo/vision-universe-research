@@ -1,0 +1,35 @@
+/* Musterdepot „Bericht plus Kurs“: Erzeuger (Euro-Rechnung, Rückrechnung und Live-Teil getrennt), ausgelieferte Datei und Seite. */
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync, existsSync } from "node:fs";
+import { createRequire } from "node:module";
+import { bauen, kursAm, SCHEMA } from "../producer/build-bericht-kurs.mjs";
+const require = createRequire(import.meta.url), root = new URL("../../../", import.meta.url);
+globalThis.VUUI = require("../../../assets/vu-ui.js");
+const P = require("../../../portfolios/portfolios.js"), B = require("../../../portfolios/bericht-kurs.js");
+const T = ["2026-10-30", "2026-11-30", "2026-12-31", "2027-01-29"], usd = [["2026-10-30", 1.25], ["2026-11-30", 1], ["2026-12-30", 1], ["2027-01-29", 1]], N = new Map([["ref_NVDA", "NVDA"], ["ref_PLTR", "PLTR"], ["ref_TSLA", "TSLA"], ["ref_AAA", "AAA"]]);
+const roh = (bis) => ({ schema: "vu-berichts-score-1", stand: T[bis], kurve: T.slice(0, bis).map((t, i) => [t, T[i + 1], 0.1, 0.05, 0.02, 2]),
+  wechsel: [[T[0], ["ref_AAA", "ref_NVDA"], []], [T[1], ["ref_TSLA"], ["ref_AAA"]], [T[2], [], ["ref_TSLA"]], [T[3], [], []]].slice(0, bis + 1),
+  firmen: { ref_NVDA: { ab: "2026-10", score: [90, 91, 92, 93].slice(0, bis + 1), wenden: [["2026-11", 1]], depot: [[T[0], null]] }, ref_AAA: { ab: "2026-10", score: [85, 40, 41, 42].slice(0, bis + 1), wenden: [], depot: [[T[0], T[1]]] }, ref_TSLA: { ab: "2026-10", score: [70, 88, 60, 61].slice(0, bis + 1), wenden: [], depot: [[T[1], T[2]]] } } });
+test("Euro: jeder Monat mit dem EZB-Kurs umgerechnet; Kurs vom letzten Handelstag davor", () => {
+  assert.equal(kursAm(usd, "2026-12-31"), 1); assert.throws(() => kursAm(usd, "2020-01-01"));
+  const e = bauen(roh(2), usd, N); assert.equal(e.schemaVersion, SCHEMA); assert.deepEqual(e.rueckrechnung.depot, [10000, 13750, 15125]); assert.deepEqual(e.rueckrechnung.sp500, [10000, 12750, 13005]); assert.equal(e.live, null);
+  assert.deepEqual(e.bestand, [["NVDA", 92, "2026-10-30"]]); assert.deepEqual(e.wechsel[1], { datum: "2026-11-30", rein: [["TSLA", 88]], raus: [["AAA", 40, "bericht"]] }); assert.equal(e.wechsel[0].raus[0][2], "kurs");
+});
+test("Rückrechnung endet am 31.12.2026, danach zählt der Live-Teil getrennt; Lücken und falscher Bestand brechen ab", () => {
+  const e = bauen(roh(3), usd, N); assert.equal(e.rueckrechnung.bis, "2026-12-31"); assert.deepEqual(e.live, { von: "2026-12-31", bis: "2027-01-29", depot: 10, sp500: 2 });
+  const l = roh(3); l.kurve.splice(1, 1); assert.throws(() => bauen(l, usd, N), /Luecke/); const f = roh(2); f.firmen.ref_NVDA.depot[0][1] = T[2]; assert.throws(() => bauen(f, usd, N), /Bestand/);
+});
+test("Seite: Pflichtangaben, Gegenüberstellung, neutrale Worte; ohne Datei bleibt die Übersicht heil", () => {
+  const f = new URL("portfolios/data/bericht-kurs-v1.json", root), alle = [bauen(roh(3), usd, N), ...(existsSync(f) ? [JSON.parse(readFileSync(f, "utf8"))] : [])];
+  for (const d of alle) {
+    assert.ok(B.valid(d)); const all = P.collect({ bericht: d }), h = P.render(all, "#/bericht");
+    for (const x of ["Rechenmodell", "Rückrechnung", "Forschung, nicht zertifiziert", "statistisch nicht gesichert", "S&amp;P 500", "Kosten je Trade", "delistete", "nicht Teil des Musterdepots", "Die beste von 9 getesteten Regeln", d.live ? "Live seit Januar 2027" : "Live ab Januar 2027"]) assert.ok(h.includes(x), x);
+    assert.doesNotMatch(h, /undefined|NaN|\bkauf(en|t|e)?\b|verkauf(en|t|e)\b|schlägt den|signal/i); assert.match(P.render(all, "#/"), /Bericht plus Kurs/);
+  }
+  assert.doesNotMatch(P.render(P.collect({}), "#/"), /Bericht plus Kurs/);
+});
+if (existsSync(new URL("portfolios/data/bericht-kurs-v1.json", root))) test("Ausgelieferte Datei: Verlauf, Bestand und Wechsel passen zusammen", () => {
+  const d = JSON.parse(readFileSync(new URL("portfolios/data/bericht-kurs-v1.json", root), "utf8")), R = d.rueckrechnung; assert.equal(d.schemaVersion, SCHEMA); assert.equal(R.tage[0], "2013-01-31"); assert.ok(R.bis <= d.liveAb && R.monate === R.tage.length - 1 && R.monate >= 160);
+  assert.ok(d.bestand.length > 30 && d.bestand.every(([t, s]) => t && s >= 50)); assert.ok(d.wechsel[0].datum === d.asOf && d.wechsel[0].rein.every(([t]) => d.bestand.some((x) => x[0] === t)) && d.wechsel[0].raus.every(([t]) => !d.bestand.some((x) => x[0] === t)));
+});

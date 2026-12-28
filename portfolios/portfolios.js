@@ -8,7 +8,8 @@
    und keine Depot-Wertentwicklung nach. Eine Depot-Wertentwicklung erscheint nur, wenn der
    Export sie selbst führt (Quant: nav mit performance.state = PUBLISHED; KI: nav). Je Position
    steht die Veränderung seit Aufnahme (Schluss laut Export gegen Aufnahmekurs), wie auf
-   /quant/musterdepots/ und im Supertrader-Reiter. Keine Backtest-Renditen.
+   /quant/musterdepots/ und im Supertrader-Reiter. Rückgerechnete Werte zeigt nur „Bericht plus Kurs“ (portfolios/bericht-kurs.js,
+   Owner-Freigabe 28.12.2026), mit allen Pflichtangaben.
 
      /portfolios/                     alle Depots als Kacheln
      /portfolios/#/<gruppe>           nur Supertrader, Quant oder KI
@@ -40,9 +41,12 @@
     stRegistry: "/supertrader/data/registry-core.json",
     quant: "/quant/data/product/model-depots-v1.json",
     ki: "/quant/data/product/ki-depots-v1.json",
+    bericht: "/portfolios/data/bericht-kurs-v1.json",
     names: "/quant/data/product/universe-list-v1.json.gz"
   };
+  var BK = root.VUBerichtKurs || (typeof require === "function" ? require("./bericht-kurs.js") : null);
   var GROUPS = [
+    { id: "bericht", label: "Bericht", title: "Bericht plus Kurs", lead: "Starke Geschäftsberichte, die der Kurs bestätigt. Einmal im Monat nach fester Regel." },
     { id: "supertrader", label: "Supertrader", title: "Supertrader-Musterdepots", lead: "Methoden bekannter Trader, streng nach Regel gerechnet, mit Aufnahme und Ungültig-Marke je Position." },
     { id: "quant", label: "Quant", title: "Quant-Musterdepots", lead: "Fünf Faktor-Profile, einmal im Monat nach Regel umgeschichtet." },
     { id: "ki", label: "KI", title: "KI-Depots", lead: "Zwei Depots, die eine KI nach fester Regel zusammenstellt, mit Begründung je Titel." }
@@ -197,7 +201,7 @@
   function collect(src) {
     var s = src || {};
     var st = fromSupertrader(s.stPortfolio, s.stRegistry).sort(function (a, b) { return b.positions.length - a.positions.length || a.name.localeCompare(b.name, "de"); });
-    return [].concat(st, [fromTrend52(s.stTrend, s.stRegistry), fromHouse(s.stHouse)].filter(Boolean), fromQuant(s.quant), fromKi(s.ki));
+    return [].concat(BK && BK.valid(s.bericht) ? [BK.depot(s.bericht)] : [], st, [fromTrend52(s.stTrend, s.stRegistry), fromHouse(s.stHouse)].filter(Boolean), fromQuant(s.quant), fromKi(s.ki));
   }
   function groupedLog(depot) {
     var by = {}, order = [];
@@ -365,7 +369,7 @@
   }
 
   /* ---------------------------------------------------------------- Musterdepot-Seite */
-  var KICKER = { supertrader: "Supertrader-Musterdepot", quant: "Quant-Musterdepot", ki: "KI-Depot" };
+  var KICKER = { bericht: "Musterdepot", supertrader: "Supertrader-Musterdepot", quant: "Quant-Musterdepot", ki: "KI-Depot" };
   var ROWS_SHOWN = 6, LOG_SHOWN = 4;
   function dmy(d) { var s = dDe(d); return s.length > 6 ? s.slice(0, 6) : s; }
   function methodHtml(text) { return esc(text).replace(/Phase 2/, '<b class="pf-hl">Phase 2</b>'); }
@@ -500,6 +504,7 @@
   /* Wohin es nach der Übersicht weitergeht: zum Ort, an dem die Regeln der Gruppe stehen. */
   var NEXT_OF = {
     "": { title: "Methoden", sub: "Was sucht welche Methode?", href: "/supertrader/strategies/" },
+    bericht: { title: "Alle Musterdepots", sub: "Supertrader, Quant und KI", href: "#/" },
     supertrader: { title: "Methoden", sub: "Was sucht welche Methode?", href: "/supertrader/strategies/" },
     quant: { title: "Quant-Musterdepots", sub: "Regel, Bestand und Protokoll je Profil", href: "/quant/musterdepots/" },
     ki: { title: "Alle Musterdepots", sub: "Supertrader, Quant und KI", href: "#/" }
@@ -510,7 +515,7 @@
       '<a class="pfp-btn pfp-mt16" href="#/' + g.id + '">Alle ' + list.length + " zeigen</a></div></template>";
   }
   function heroCounts(all) {
-    var n = GROUPS.map(function (g) { return all.filter(function (d) { return d.group === g.id; }).length; }), tot = n.reduce(function (a, b) { return a + b; }, 0) || 1, cls = ["pfp-l", "pfp-w", "pfp-g"];
+    var n = GROUPS.map(function (g) { return all.filter(function (d) { return d.group === g.id; }).length; }), tot = n.reduce(function (a, b) { return a + b; }, 0) || 1, cls = ["pfp-l", "pfp-w", "pfp-g", "pfp-x"];
     return '<span class="pfp-seg pfp-mt12" role="img" aria-label="' + esc(GROUPS.map(function (g, i) { return n[i] + " " + g.label; }).join(", ")) + '">' + n.map(function (x, i) { return x ? '<i class="' + cls[i] + '" style="width:' + (x / tot * 100).toFixed(1) + '%"></i>' : ""; }).join("") + "</span>" +
       '<span class="pfp-fl pfp-sb pfp-xs pfp-b7 pfp-mt8">' + GROUPS.map(function (g, i) { return '<span class="pfp-fl pfp-g6"><i class="pfp-key ' + cls[i] + '" aria-hidden="true"></i>' + n[i] + " " + esc(g.label) + "</span>"; }).join("") + "</span>";
   }
@@ -542,10 +547,13 @@
       '<h1 class="pfp-h1">' + (g ? esc(g.title) : "Was die Regeln gerade halten") + '</h1><p class="pfp-sm pfp-sec">' + (g ? esc(g.lead) : "Jedes Musterdepot nimmt Aktien streng nach seiner Methode auf und gibt sie ab, ohne echtes Geld.") + "</p>" +
       (g ? "" : heroCounts(all)) +
       heroPerf(mine, g) + "</div></section>";
+    if (g && g.id === "bericht" && mine.length) return tabsHtml(groupId) + BK.seite(mine[0].doc, { U: U, esc: esc, sh: sh, dDe: dDe, nameOf: nameOf, stockAttrs: stockAttrs }) + foot(mine[0]) + end(NEXT_OF.bericht);
     var groups = g ? [g] : GROUPS;
     var body = groups.map(function (x) {
       var list = all.filter(function (d) { return d.group === x.id; });
+      if (!list.length && !g && x.id === "bericht") return "";
       if (!list.length) return sh(x.label, { hid: "pf-g-" + x.id }) + '<div class="pfp-px">' + U.blank("Diese Depots sind gerade nicht verfügbar.", { verdict: false }) + "</div>";
+      if (x.id === "bericht") return sh("Neu: Bericht plus Kurs", { hid: "pf-g-bericht", href: "#/bericht", link: "Öffnen" }) + BK.teaser(list[0].doc, { esc: esc });
       /* Block „Musterdepots“ aus #supertrader: eine Kachel mit den Plätzen je Depot; Tipp öffnet das Fenster der Gruppe. */
       var seats = '<div class="pfp-px"><button type="button" class="pfp-tile pfp-tap pfp-dep" aria-haspopup="dialog" data-pf-pop="pf-t-g-' + x.id + '" data-pf-pop-title="' + esc(x.title) + '" aria-label="' + esc(x.title + ": belegte Plätze je Depot öffnen") + '">' + list.map(function (d) { return depRow(d, false); }).join("") + "</button></div>" + groupSheet(x, list);
       if (g) return sh("Plätze je Depot", { hid: "pf-g-" + x.id, right: "Rechenmodell" }) + seats + sh(list.length === 1 ? "Das Depot" : "Alle " + list.length + " Depots") + '<div class="pfp-px pfp-stack">' + list.map(card).join("") + "</div>";
@@ -563,6 +571,7 @@
   function render(all, hash) {
     var r = parseRoute(hash);
     if (r.unknown) return overview(all, null);
+    if (r.group === "bericht") return overview(all, "bericht");
     if (r.id) {
       var d = all.filter(function (x) { return x.group === r.group && x.id === r.id; })[0];
       if (!d) return tabsHtml(r.group) + '<section class="pfp-px"><div class="pfp-tile pfp-hero"><div class="pfp-fl pfp-g10"><a class="pfp-rnd" href="#/" aria-label="Alle Musterdepots">' + U.glyph("back", 16) + '</a><span class="pfp-eb">Musterdepot</span></div><h1 class="pfp-h1 pfp-mt12">Nicht gefunden</h1></div></section><div class="pfp-px pfp-mt16">' + U.blank("Dieses Musterdepot gibt es nicht.") + "</div>" + end({ eyebrow: "Weiter", title: "Alle Musterdepots", sub: "Supertrader, Quant und KI", href: "#/" });
@@ -641,7 +650,7 @@
       var h = main.querySelector("h1"); doc.title = (h && parseRoute(root.location.hash).id ? h.textContent + " – " : "") + "Portfolios · Vision Universe®";
       if (focus) { main.focus({ preventScroll: true }); root.scrollTo(0, 0); }
     }
-    var keys = ["stPortfolio", "stTrend", "stHouse", "stRegistry", "quant", "ki"];
+    var keys = ["stPortfolio", "stTrend", "stHouse", "stRegistry", "quant", "ki", "bericht"];
     Promise.all(keys.map(function (k) { return getJSON(SRC[k]).catch(function () { return null; }); })).then(function (r) {
       var src = {}; keys.forEach(function (k, i) { src[k] = r[i]; });
       all = collect(src); CURRENT = all;

@@ -33,7 +33,7 @@ test('the former dock places of every product start with the product name, never
     ['screener', ['Screener','Filter','Treffer','Gespeichert']],
     ['supertrader', ['Supertrader','Methoden','Treffer','Forschung']],
     ['hedgefonds', ['Hedgefonds','Investoren','Aktien','Gruppen-Käufe']],
-    ['portfolios', ['Portfolios','Supertrader','Quant','KI']],
+    ['portfolios', ['Portfolios','Bericht','Supertrader','Quant','KI']], /* Owner 28.12.2026: Musterdepot „Bericht plus Kurs“ als eigener Reiter vorn */
     ['mein', ['Mein Bereich','Ich','Gespeichert','Konto']] /* Reiter „Ich“ = Platz „Ich“ im Dock (vorher „Watchlist“) */
   ]);
   for (const p of PRODUCTS) {
@@ -116,7 +116,7 @@ test('product tabs: former dock places first, then the remaining entries of the 
   assert.deepEqual(labels('elliott'), ['Elliott','Zählbar','Neu','Suche','Aufwärts','Abwärts']);
   assert.deepEqual(labels('screener'), ['Screener','Filter','Treffer','Gespeichert','Watchlist']);
   assert.deepEqual(labels('vorsorge'), ['Vorsorge','Planer','ETFs','Portfolio','ETF-Screener','Mein Mix','Vergleichen','Förderung','Veränderungen','Wissen']);
-  assert.deepEqual(labels('portfolios'), ['Portfolios','Supertrader','Quant','KI']);
+  assert.deepEqual(labels('portfolios'), ['Portfolios','Bericht','Supertrader','Quant','KI']);
   assert.deepEqual(labels('mein'), ['Mein Bereich','Ich','Gespeichert','Konto']);
   const key = href => { const u = new URL(href, 'https://x'); return u.pathname + u.search + (/^#\/?$/.test(u.hash) ? '' : u.hash); };
   for (const p of PRODUCTS) {
@@ -631,13 +631,14 @@ test('a product without its own menu group still gets its icon in the header', (
 test('Portfolios: eigener Menueeintrag, Direktzugriff, Leiste mit Gruppen und Depot-Detail', () => {
   const g = groups.find(x => x.id === 'portfolios');
   assert.equal(g.href, '/portfolios/');
-  assert.deepEqual(JSON.parse(JSON.stringify(g.entries.map(e => e[1]))), ['/portfolios/', '/portfolios/#/supertrader', '/portfolios/#/quant', '/portfolios/#/ki']);
+  assert.deepEqual(JSON.parse(JSON.stringify(g.entries.map(e => e[1]))), ['/portfolios/', '/portfolios/#/bericht', '/portfolios/#/supertrader', '/portfolios/#/quant', '/portfolios/#/ki']);
   assert.match(source, /<a class="q-extra" href="\/portfolios\/">Portfolios<\/a>/);
   assert.ok(menuGroups().find(g => g.title === 'Nach Regeln').tiles.some(t => t.id === 'portfolios'), 'Kachel in der Gruppe „Nach Regeln“ (Prototyp)');
   const sprite = readFileSync(join(root, 'assets/product-icons.svg'), 'utf8');
   assert.equal(DOCK_PRODUCT_ICONS.portfolios, sprite.match(/<symbol id="portfolios"[^>]*>([\s\S]*?)<\/symbol>/)[1]);
   const p = PRODUCTS.find(x => x.id === 'portfolios');
   assert.equal(p.active(loc('/portfolios/')), 'portfolios');
+  assert.equal(p.active(loc('/portfolios/#/bericht')), 'bericht');
   assert.equal(p.active(loc('/portfolios/#/quant')), 'quant');
   assert.equal(p.active(loc('/portfolios/#/supertrader/minervini-vcp')), 'supertrader');
   assert.equal(p.active(loc('/portfolios/#/ki/a')), 'ki');
