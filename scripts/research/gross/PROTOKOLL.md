@@ -86,3 +86,100 @@ F3 erfüllt die festgelegten Bedingungen, aber knapp: Der überlappungsbereinigt
 Ist das ein eigener Vorteil oder nur Branche und Marge? `modell()` in `vorauszahlung.mjs`: Firmen mit gegen Firmen ohne Vorauszahlungen, nur Firmen mit Forderungen und Rohertrag, im selben Feld aus Bruttomarge (Fünftel), Größe und Schwankung, monatlich, nach Kosten. **Bestanden** nur bei t ≥ 2, vorn bis 2017 und ab 2018, vorn in mindestens 60 % der Jahre. Die Zahl ohne Felder ist beschreibend.
 
 **Ergebnis H (Lauf 52183543382, 27.12.2026): nicht bestanden, aber gleichmäßig.** Im selben Feld aus Marge, Größe und Schwankung liegen Firmen mit Vorauszahlungen nach Kosten +2,3 Punkte im Jahr vorn (bis 2017 +3,1, ab 2018 +1,6; 14 von 17 Jahren, 2022 −10,4), t 1,6 statt der verlangten 2. Marge erklärt den Vorsprung nicht, die Belastbarkeit reicht nicht. Kandidat zum Weiterbeobachten, keine Methode.
+
+## Zweite Suchrunde I und K (festgelegt vor dem ersten Lauf)
+
+Zwei Lücken der ersten Suche: kleinere Firmen und der Vergleich mit der eigenen Branche. Gleiche Bedingungen, Lern- und Prüfjahre, Kosten und Zufallsläufe wie oben, dazu die Großkunden-Signale D1 bis D3 (`DOMINO.md`).
+
+- **Suche I** (`phase=suche-klein`): Rang 1.001 bis 2.000 nach Handelsumsatz, Vorsprung zum Durchschnitt dieses Bereichs.
+- **Suche K** (`phase=suche-branche`): Rang 1 bis 2.000, Vorsprung zum Durchschnitt der **eigenen Branche** (SIC-Hauptgruppe, mindestens fünf Titel im Monat). So zählt nicht, eine gute Branche erwischt zu haben. Vorbehalt: SIC-Code nach heutigem bzw. letztem Stand.
+- **Bestanden** nur nach den Regeln der ersten Suche, wegen der drei Suchen jedoch mit Holm-p unter 0,05 / 3. Kosten gelten für Rang 1.001 bis 2.000 wie in der Tafel (höherer Satz bei geringem Umsatz).
+- **Folgetest J** (`vorauszahlung.mjs`): Test H, zusätzlich im selben Feld aus Branche (SIC-Hauptgruppe) und Größe. **Bestanden** nur bei t ≥ 2, vorn bis 2017 und ab 2018 und in mindestens 60 % der Jahre.
+
+## Folgetest L: Bericht sagt wer, Kurs sagt wann (festgelegt vor dem ersten Lauf)
+
+Anlass (Owner, 28.12.2026): Die These stimmt mit dem Wissen von morgen; das Gemeldete steckt aber schon im Kurs. Lässt sich das mit einer Verbindung aus Bericht und Kurs nutzen? `kombi.mjs`:
+
+- **Bericht:** Vorhersage des Umsatz- und Betriebsgewinnwachstums in 12 Monaten, nur aus Berichten und Zahlen, ohne jeden Kurs; je Prüfjahr ab 2013 nur aus damals bekannten Ergebnissen gelernt.
+- **Kurs als Auslöser** (drei Regeln): L1 Aktie lief 3 und 6 Monate besser als die Hälfte der Titel; L2 stärkstes Fünftel der Kursreaktion auf die letzte Meldung; L3 Umsatz wuchs schneller als der Kurs, und der Kurs dreht seit 3 Monaten mit.
+- **Kauf:** Vorhersage im obersten Fünftel und Auslöser erfüllt. **Verkauf:** Vorhersage in der unteren Hälfte oder Kurs kippt. Monatlich, gleich gewichtet, Kosten je Wechsel. Anders als bisher keine feste Haltedauer.
+- **Sechs Versuche:** drei Regeln, zwei Bereiche (Rang 1 bis 1.000 und 1.001 bis 2.000).
+- **Bestanden** nur, wenn das Depot sowohl alle Titel des Bereichs als auch die gleich stark schwankenden schlägt (jeweils t ≥ 2, p × 6 < 0,05, vorn bis 2017 und ab 2018 und in mindestens 60 % der Jahre) **und** in beiden Hälften vor derselben Kursregel ohne Bericht liegt. Sonst trägt der Bericht nichts bei. Vergleich mit dem S&P 500, Rendite und Rückgang sind beschreibend.
+- **Vorbehalt:** Dieselben Jahre wurden schon oft durchsucht. Ein bestandener Test geht erst in den Vorwärtstest, nicht auf die Seite.
+
+**Ergebnis J (Lauf 52193317037, 28.12.2026): nicht bestanden.** In derselben Branche liegen Firmen mit Vorauszahlungen nur +1,3 Punkte im Jahr vorn (t 0,8; bis 2017 +0,2, ab 2018 +2,1). Ein guter Teil des Vorsprungs aus H war also die Branche.
+
+**Ergebnis L (Lauf 52193363997, 28.12.2026), Punkte im Jahr nach Kosten, 2013 bis 2026:**
+
+| Bereich, Regel | gegen alle | gegen gleich schwankende (t; p × 6) | gegen Kursregel allein | gegen S&P 500 (t) | bestanden |
+|---|---|---|---|---|---|
+| 1 bis 1.000, L1 Kurs dreht mit | +5,5 | +6,0 (2,9; 0,006) | +4,0 | +3,2 (1,0) | **ja** |
+| 1 bis 1.000, L2 Reaktion | +3,5 | +3,9 (1,6; 0,35) | +2,5 | +1,2 (0,3) | nein |
+| 1 bis 1.000, L3 nicht eingepreist | +3,8 | +4,3 (2,1; 0,15) | +1,8 | +1,5 (0,5) | nein |
+| 1.001 bis 2.000, L1 | +4,7 | +4,5 (2,0; 0,12) | +3,6 | +2,4 (0,7) | nein |
+| 1.001 bis 2.000, L2 | +4,8 | +4,4 (1,9; 0,10) | +4,2 | +2,5 (0,6) | nein |
+| 1.001 bis 2.000, L3 | +4,0 | +3,6 (1,8; 0,13) | +1,6 | +1,6 (0,5) | nein |
+
+L1 hielt im Mittel 138 Titel: 16,6 % im Jahr (alle Titel 10,9 %, S&P 500 14,0 %), tiefster Rückgang −25,3 % (−31,3 %, −23,9 %). Alle sechs Zeilen liegen vor der Kursregel ohne Bericht. **Der Abstand zum S&P 500 ist nicht belastbar** (t 1,0), und nach den vielen früheren Tests auf denselben Jahren ist ein einzelner Treffer auch durch Zufall möglich.
+
+## Folgetest N: Härteprobe für L1 (festgelegt nach L und vor dem ersten Lauf)
+
+`kombi.mjs --haerte=1`, nur L1, Rang 1 bis 1.000. **Bestanden** nur, wenn alle sechs Punkte halten:
+
+1. **Zufall:** 199-mal wird die Vorhersage unter den Titeln vertauscht. Der Vorsprung vor der Kursregel allein muss höher sein als in 95 % dieser Läufe.
+2. **Nachbarn:** 27 Nachbarregeln (Kauf ab 0,7/0,8/0,9, Verkauf unter 0,4/0,5/0,6, Kurs ab 0,4/0,5/0,6) liegen alle vor den gleich stark schwankenden Titeln, im Median mindestens halb so weit wie L1.
+3. **Dreifache Kosten:** Vorsprung bis 2017 und ab 2018 positiv.
+4. **Andere Startwerte des Modells** (drei): je t ≥ 2 und in beiden Hälften positiv.
+5. **Einen Monat später gekauft und verkauft:** t ≥ 1,5, beide Hälften positiv.
+6. **Eigene Branche** als Vergleich (SIC-Hauptgruppe, heutiger Stand): beide Hälften positiv.
+
+Beschreibend: Vergleich mit dem schon gemeldeten Wachstum statt der Vorhersage, die 25 besten Titel, Zahl der Käufe.
+
+**Ergebnis Suche I (Lauf 52188908558, 28.12.2026), Rang 1.001 bis 2.000, 2,9 Milliarden Kombinationen echt, 29,3 Milliarden mit Zufallsläufen: keine Rendite-Regel bestanden.** Vorsprung der Mischung nach Kosten: 1 Monat −0,1 Punkte, 3 Monate +0,4 (t 0,8), 6 Monate +0,4 (t 0,3), 12 Monate +1,0 (t 0,5). Der Anteil der Verdreifacher in 24 Monaten besteht erneut (+3,4 Prozentpunkte, t 2,6, 9 von 9 Jahren), und erneut führt die hohe Schwankung (`lowVol: untere Hälfte`) die Regeln an; das ist wie in Folgetest E keine Rendite.
+
+**Ergebnis Suche K (Lauf 52193314824, 28.12.2026), Rang 1 bis 2.000 gegen die eigene Branche, 4,9 Milliarden Kombinationen echt, 48,9 Milliarden mit Zufallsläufen: keine Rendite-Regel bestanden.** Vorsprung der Mischung nach Kosten: 1 Monat −0,1 Punkte (t −0,9), 3 Monate +0,2 (t 0,6), 6 Monate +0,1 (t 0,2), 12 Monate +1,6 (t 1,4; p 0,025 einzeln, 0,099 nach Holm, vorn in 6 von 10 Jahren). Der 12-Monats-Wert ist der stärkste und reicht nach der Korrektur für mehrfaches Prüfen nicht; er wird nicht nachträglich als Treffer gewertet. Der Anteil der Verdreifacher in 24 Monaten besteht wieder (+3,0 Prozentpunkte, t 3,0, 9 von 9 Jahren), wieder vor allem über hohe Schwankung, und ist wieder keine Rendite. Technik: Drei von 30 Teilen wurden wiederholt (einer an Speichermangel gescheitert, zwei hingen und wurden abgebrochen). Vorher wurde nur der Speicherbedarf der Trefferlisten gesenkt; alte und neue Fassung lieferten in acht Vergleichen dasselbe Ergebnis.
+
+**Ergebnis N (Lauf 52197846313, 28.12.2026): alle sechs Punkte bestanden.** Punkte im Jahr vor den gleich stark schwankenden Titeln, nach Kosten:
+
+| Punkt | Ergebnis |
+|---|---|
+| Zufall (199 Läufe) | Vorsprung vor der Kursregel allein +4,0; Zufall im Mittel −0,6, höchstens +2,4; p 0,005 |
+| 27 Nachbarregeln | alle vorn, +3,9 bis +7,6, Median +6,1 |
+| Dreifache Kosten | +5,4 (bis 2017 +3,2, ab 2018 +6,7) |
+| Andere Startwerte | +6,0, +6,0, +6,1 (t 2,9). Schwacher Prüfpunkt: Der Startwert ändert das Modell kaum. |
+| Einen Monat später | +5,5 (t 2,7) |
+| Eigene Branche | +3,3 (t 2,2; bis 2017 +2,0, ab 2018 +4,1) |
+
+Beschreibend: Gegen dieselbe Regel mit dem **schon gemeldeten** Wachstum statt der Vorhersage bleiben nur +1,7 Punkte (t 1,5; bis 2017 −0,5): Ein großer Teil kommt aus „starkes Geschäft und starker Kurs“, die Vorhersage legt wenig drauf. Die 25 besten Titel lagen +6,1 Punkte vor dem S&P 500 (t 1,2), 2021 aber 43 Punkte dahinter. Rund 207 Käufe im Jahr. Vor dem S&P 500 bleibt der Abstand insgesamt unsicher (L: t 1,0).
+
+## Mitlauf (Vorwärtstest) für L1, festgelegt am 28.12.2026
+
+Regel, Schwellen und Modellart bleiben eingefroren. Am 5. und 6. jedes Monats (`research-mitlauf-*` in `schedule.json`) werden Berichte und Tafel erneuert und die Liste zum letzten Monatsschluss privat abgelegt (R2 `berichte/v1/mitlauf/L1/`, einmal geschrieben, nie geändert; Prüfsumme im Lauf, keine Kürzel im Log). Gültig ist eine Liste nur, wenn sie höchstens zehn Tage nach dem Stichtag erfasst wurde. **Zwischenurteil** nach 12, **Urteil** nach 24 gültigen Monaten: vor den gleich stark schwankenden Titeln und vor dem S&P 500, nach Kosten. Vorher keine Aussage auf der Seite. Vorbehalt: Käufe rechnen mit der ersten Eröffnung nach dem Stichtag, die Liste entsteht einige Tage später; laut Härteprobe ändert selbst ein ganzer Monat Verzug wenig.
+
+## Fallstudie O: Hätte L1 die großen Gewinner gekauft? (festgelegt am 28.12.2026, vor dem Lauf)
+
+Owner-Frage: Wie wären Nvidia, Tesla und Palantir **vor** dem Kurssprung ins Depot gekommen? `kombi.mjs --faelle` zeigt für diese drei Käufe, Verkäufe und Monatsverlauf, dazu alle Titel (Rang 1 bis 1.000), die sich in 24 Monaten mindestens verdreifacht haben: Anteil gekauft, Monate bis zum Kauf, Anstieg bis dahin, Rendite im Depot, Grund bei verpassten. Gegenrechnung: dieselben Zahlen für Titel, die sich mindestens halbiert haben, für alle Titel und für die Kursregel allein. **Nur beschreibend:** Die Namen sind im Nachhinein gewählt; L1 wird danach nicht geändert. Eine neue Regel bräuchte eine eigene Festlegung und zählte als neuer Versuch.
+
+**Ergebnis O (Lauf 52209567044, 28.12.2026), nur beschreibend.** L1 kaufte alle drei, aber nie am Tief und verkaufte oft zu früh:
+
+| Titel | Käufe (Rendite je Abschnitt) | Regel gesamt | dauerhaft gehalten |
+|---|---|---|---|
+| Nvidia (ab 2013) | 12/2014 +10 %, 4/2016 bis 11/2018 +387 %, 2/2020 +101 %, 8/2023 +127 %, 11/2025 −12 % | 21-fach | 535-fach |
+| Tesla (ab 2013) | 4/2013 +264 %, 5/2020 +266 %, sechs weitere zwischen −34 % und +21 % | 6-fach | 163-fach |
+| Palantir (ab 10/2020) | 5/2023 +12 %, 2/2024 bis 1/2026 +497 %, 8/2026 −8 % | 6-fach | 16-fach |
+
+517 Verdreifacher in 24 Monaten: 55 % gekauft, im Median nach 7 Monaten und 44 % Anstieg, im Depot +73 % (Median). 1.636 Halbierer: 25 % gekauft, im Depot −18 %. Die Kursregel allein kauft 99 % der Gewinner, aber auch 80 % der Verlierer: Der Bericht ist der Filter. **Einschränkung:** In den ersten sechs Monaten kauft L1 21 % der späteren Gewinner und 18 % der späteren Verlierer; ganz früh unterscheidet sie kaum. Verpasst: 114 ohne Vorhersage (jung an der Börse, Auslandsberichte), 103 mit zu schwachem Bericht (Wendefälle wie GameStop).
+
+## Folgetest P: Gewinner laufen lassen (festgelegt nach O und vor dem ersten Lauf)
+
+Anlass: O zeigt frühe Verkäufe bei weiter starkem Bericht. `kombi.mjs --laufen=1`, Rang 1 bis 1.000, Kauf wie L1. **P1:** Kippt der Kurs, wird nur verkauft, wenn die Vorhersage unter das oberste Fünftel gefallen ist. **P2:** Der Kurs verkauft nie, nur die Vorhersage in der unteren Hälfte. **Bestanden** wie L (p × 8, alle Versuche der Reihe) **und** vor L1 selbst in beiden Hälften. Vorbehalt: Die Idee stammt aus denselben Jahren und aus im Nachhinein gewählten Namen; auch ein Bestehen führt nur in den Mitlauf, neben L1.
+
+**Ergebnis P (Lauf 52211097129, 28.12.2026): beide nicht bestanden, L1 bleibt unverändert.** Punkte im Jahr nach Kosten:
+
+| Variante | gegen gleich schwankende (t; p × 8) | gegen L1 (bis 2017, ab 2018) | im Jahr | tiefster Rückgang |
+|---|---|---|---|---|
+| L1 zum Vergleich | +6,0 (2,9) | – | 16,6 % | −25,3 % |
+| P1 starker Bericht hält | +4,8 (2,5; 0,08) | −1,3 (+0,5, −2,2) | 15,2 % | −32,5 % |
+| P2 nur der Bericht verkauft | +3,8 (2,2; 0,20) | −2,1 (+0,5, −3,6) | 14,3 % | −36,0 % |
+
+Bei den drei bekannten Namen hätte P2 mehr gebracht (Nvidia 27- statt 21-fach, Tesla 19- statt 6-fach, Palantir 12- statt 6-fach), bei den späteren Halbierern verdoppelte sich der Verlust im Depot aber (Median −40 % statt −18 %). Der frühe Verkauf ist der Preis für den Schutz vor den Verlierern. Weitere Verkaufsvarianten auf denselben Jahren werden nicht gesucht.
