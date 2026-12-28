@@ -5,6 +5,7 @@
    Aufruf: kombi.mjs --tafel=<ordner> --out=<datei> */
 import fs from "node:fs";
 import path from "node:path";
+import crypto from "node:crypto";
 import { lesen } from "./tafel.mjs";
 import { ridge, satz } from "./ki.mjs";
 import { tWert, blockP, partner, branchen } from "./suche.mjs";
@@ -51,7 +52,7 @@ export function depot(t, rang, regel, art, [von, bis], { rein: REIN_ = REIN, rau
     const regelStand = neu; if (verzug) { warte.push(neu); neu = warte.length > verzug ? new Map([...warte.shift()].filter(([s]) => zeile.has(s))) : new Map(); }
     const vorher = verzug ? (depotStand || new Map()) : alt; for (const [s, b] of neu) { if (!vorher.has(s)) kosten += b * kf; const r = zeile.get(s), x = t.R[r * H + h1], v = t.P[r * K + jv]; if (ok(x)) gewaehlt.push([x, ok(v) ? Math.min(4, Math.floor(v * 5)) : -1, feld ? feld[s] : -1]); }
     for (const [s, b] of vorher) if (!neu.has(s)) kosten += b * kf;
-    depotStand = neu;
+    depotStand = neu; if (bereit) aus.stand = { monat: m.date, halten: [...neu.keys()], neu: [...neu.keys()].filter((s) => !vorher.has(s)) };
     o += m.n; if (!bereit) { alt = new Map(); depotStand = null; warte.length = 0; aus.push(null); continue; }
     const n = gewaehlt.length, netto = n ? av(gewaehlt.map((x) => x[0])) - kosten / Math.max(1, neu.size) : null, mit = gewaehlt.filter((x) => x[1] >= 0);
     aus.push(n >= 10 && alle.length >= 100 ? { monat: m.date, netto, alle: av(alle), gleichSchwankend: mit.length ? av(mit.map(([, f]) => av(felder[f]))) : null, spy: m.spy[h1], branche: (() => { const b = gewaehlt.filter((x) => zweig.get(x[2])?.length >= 5); return b.length >= 10 ? av(b.map((x) => x[0] - av(zweig.get(x[2])))) - kosten / Math.max(1, neu.size) : null; })(), titel: n, wechsel: kosten, neu: [...neu.keys()].filter((s) => !vorher.has(s)).length } : null); alt = regelStand;
@@ -97,8 +98,35 @@ export function haerte(t, sagen, { zufaelle = 199, band = [1, 1000] } = {}) {
   r.punkte = { zufall: r.zufall.p < 0.05, nachbarn: nachbarn.every((x) => x.jahr > 0) && nachbarn.map((x) => x.jahr).sort((a, b) => a - b)[13] >= r.haupt.jahr / 2, dreifacheKosten: beide(r.dreifacheKosten), andereSaat: r.andereSaat.length >= 3 && r.andereSaat.every((m) => beide(m) && m.t >= 2), einMonatSpaeter: beide(r.einMonatSpaeter) && r.einMonatSpaeter.t >= 1.5, eigeneBranche: beide(r.eigeneBranche) };
   r.bestanden = Object.values(r.punkte).every(Boolean); return r;
 }
+/** Mitlauf (Vorwaertstest) von L1: Liste zum letzten Monatsschluss, festgehalten, bevor die Renditen bekannt sind. */
+export const FRIST = 10;
+export function mitlaufStand(t, sage, erfasst, band = [1, 1000]) {
+  const s = depot(t, rangIm(t, sage, band), REGELN["L1 Kurs dreht mit"], "beides", band).stand, id = (i) => t.meta.ids[i], letzter = t.meta.monate.at(-1).date; if (!s || s.monat !== letzter) throw new Error("Kein Depotstand zum letzten Monatsschluss " + letzter);
+  const tage = Math.round((Date.parse(erfasst) - Date.parse(s.monat)) / 864e5); return { schema: "vu-mitlauf-1", regel: "L1 Kurs dreht mit", stichtag: s.monat, erfasst, gueltig: tage >= 0 && tage <= FRIST, halten: s.halten.map(id).sort(), neu: s.neu.map(id).sort() };
+}
+/** Auswertung der festgehaltenen Listen, sobald der Folgemonat vorbei ist; nur gueltige (rechtzeitig erfasste) Listen. */
+export function mitlaufAuswertung(t, staende, band = [1, 1000]) {
+  const H = t.meta.horizonte.length, h1 = t.meta.horizonte.indexOf(1), jv = t.meta.spalten.indexOf("lowVol"), K = t.meta.K, aus = []; let o = 0, alt = new Set();
+  const je = new Map(staende.filter((s) => s.gueltig).map((s) => [s.stichtag, s]));
+  for (const m of t.meta.monate) {
+    const s = je.get(m.date); if (s && m.spy[h1] !== null) {
+      const h = new Set(s.halten), alle = [], felder = Array.from({ length: 5 }, () => []), D = []; let k = 0;
+      for (let r = o; r < o + m.n; r++) { const x = t.R[r * H + h1], v = t.P[r * K + jv], f = ok(v) ? Math.min(4, Math.floor(v * 5)) : -1, id = t.meta.ids[t.S[r]], da = h.has(id); if (da !== alt.has(id)) k += t.bps[r] / 1e4; if (!ok(x)) continue; if (t.rang[r] >= band[0] && t.rang[r] <= band[1]) { alle.push(x); if (f >= 0) felder[f].push(x); } if (da) D.push([x, f]); }
+      aus.push({ monat: m.date, titel: D.length, netto: av(D.map((x) => x[0])) - k / Math.max(1, h.size), alle: av(alle), gleichSchwankend: av(D.filter((x) => x[1] >= 0).map((x) => av(felder[x[1]]))), spy: m.spy[h1] }); alt = h;
+    }
+    o += m.n;
+  }
+  return aus;
+}
 if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
   const arg = (n) => (process.argv.find((x) => x.startsWith("--" + n + "=")) || "").slice(n.length + 3), t = lesen(arg("tafel"));
+  if (arg("mitlauf")) {
+    /* --mitlauf=<ordner>: fruehere Listen als *.json; die neue Liste kommt dazu, eine vorhandene wird nie ueberschrieben. Ausgabe ohne Kuerzel. */
+    const dir = arg("mitlauf"); fs.mkdirSync(dir, { recursive: true }); const neu = mitlaufStand(t, vorhersage(t, { ab: +t.meta.monate.at(-1).date.slice(0, 4) - 3 }), new Date().toISOString().slice(0, 10)), f = path.join(dir, neu.stichtag + ".json"), da = fs.existsSync(f); if (!da) fs.writeFileSync(f, JSON.stringify(neu));
+    const L = fs.readdirSync(dir).filter((x) => /^\d{4}-\d\d-\d\d\.json$/.test(x)).sort().map((x) => JSON.parse(fs.readFileSync(path.join(dir, x), "utf8"))), e = mitlaufAuswertung(t, L), k = L.at(-1);
+    fs.writeFileSync(arg("out"), JSON.stringify({ schema: "vu-mitlauf-auswertung-1", label: "Forschung, nicht zertifiziert", monate: e }, null, 1));
+    console.log("MITLAUF " + JSON.stringify({ stichtag: neu.stichtag, neuErfasst: !da, gueltig: k.gueltig, titel: k.halten.length, kaeufe: k.neu.length, sha256: crypto.createHash("sha256").update(fs.readFileSync(f)).digest("hex"), listen: L.length, monate: e })); process.exit(0);
+  }
   if (arg("haerte")) { const h = haerte(t, [0, 1000, 2000, 3000].map((saat) => vorhersage(t, { saat }))); fs.writeFileSync(arg("out"), JSON.stringify({ schema: "vu-kombi-haerte-1", label: "Forschung, nicht zertifiziert", ...h }, null, 1)); console.log("HAERTE " + JSON.stringify(h)); process.exit(0); }
   const r = pruefen(t, vorhersage(t));
   fs.writeFileSync(arg("out"), JSON.stringify({ schema: "vu-kombi-1", label: "Forschung, nicht zertifiziert", versuche: VERSUCHE, ergebnis: r }, null, 1));

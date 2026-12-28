@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { vorhersage, depot, pruefen, REGELN, VERSUCHE, haerte } from "./kombi.mjs";
+import { vorhersage, depot, pruefen, REGELN, VERSUCHE, haerte, mitlaufStand, mitlaufAuswertung } from "./kombi.mjs";
 import { zufall } from "./suche.mjs";
 /* Kunstwelt: hinweis (Bericht) verraet das Wachstum in 12 Monaten; verdient wird nur, wenn der Kurs schon mitdreht (rs3, rs6 oben). */
 function welt(wirkung) {
@@ -30,4 +30,9 @@ test("Haerteprobe: echter Zusammenhang haelt, Zufall nicht; Verzug, Obergrenze u
   const u = welt(0); u.meta.sic = t.meta.sic; const w = vorhersage(u, o); assert.ok(!haerte(u, [w, w, w, w], { zufaelle: 39 }).bestanden);
   const rang = new Float32Array(t.meta.N).fill(0.9), L = REGELN["L1 Kurs dreht mit"], a = depot(t, rang, L, "beides", [1, 1000]), b = depot(t, rang, L, "beides", [1, 1000], { verzug: 1 }), c = depot(t, rang, null, "bericht", [1, 1000], { hoechstens: 25 });
   assert.equal(b[0], null); assert.equal(b[5].titel, a[4].titel); assert.equal(c[3].titel, 25);
+});
+test("Mitlauf: Liste zum offenen Monat, Frist, Auswertung erst mit Renditen und nur gueltige Listen", () => {
+  const t = welt(0.03), n = 240, letzt = t.meta.monate.length - 1; for (let i = letzt * n; i < (letzt + 1) * n; i++) t.R[i * 5] = NaN; t.meta.monate[letzt].spy = [null, null, null, null, null];
+  const v = vorhersage(t, o), s = mitlaufStand(t, v, "2022-01-05"); assert.equal(s.stichtag, "2021-12-28"); assert.ok(s.gueltig && s.halten.length > 10 && s.neu.every((x) => s.halten.includes(x))); assert.equal(mitlaufStand(t, v, "2022-01-20").gueltig, false);
+  assert.deepEqual(mitlaufAuswertung(t, [s]), []); const frueh = { ...s, stichtag: "2021-10-28" }, e = mitlaufAuswertung(t, [frueh, { ...s, stichtag: "2021-11-28", gueltig: false }]); assert.equal(e.length, 1); assert.ok(e[0].titel === s.halten.length && Number.isFinite(e[0].netto) && Number.isFinite(e[0].gleichSchwankend));
 });

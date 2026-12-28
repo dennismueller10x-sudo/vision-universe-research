@@ -136,3 +136,20 @@ L1 hielt im Mittel 138 Titel: 16,6 % im Jahr (alle Titel 10,9 %, S&P 500 14,0 %)
 Beschreibend: Vergleich mit dem schon gemeldeten Wachstum statt der Vorhersage, die 25 besten Titel, Zahl der Käufe.
 
 **Ergebnis Suche I (Lauf 52188908558, 28.12.2026), Rang 1.001 bis 2.000, 2,9 Milliarden Kombinationen echt, 29,3 Milliarden mit Zufallsläufen: keine Rendite-Regel bestanden.** Vorsprung der Mischung nach Kosten: 1 Monat −0,1 Punkte, 3 Monate +0,4 (t 0,8), 6 Monate +0,4 (t 0,3), 12 Monate +1,0 (t 0,5). Der Anteil der Verdreifacher in 24 Monaten besteht erneut (+3,4 Prozentpunkte, t 2,6, 9 von 9 Jahren), und erneut führt die hohe Schwankung (`lowVol: untere Hälfte`) die Regeln an; das ist wie in Folgetest E keine Rendite.
+
+**Ergebnis N (Lauf 52197846313, 28.12.2026): alle sechs Punkte bestanden.** Punkte im Jahr vor den gleich stark schwankenden Titeln, nach Kosten:
+
+| Punkt | Ergebnis |
+|---|---|
+| Zufall (199 Läufe) | Vorsprung vor der Kursregel allein +4,0; Zufall im Mittel −0,6, höchstens +2,4; p 0,005 |
+| 27 Nachbarregeln | alle vorn, +3,9 bis +7,6, Median +6,1 |
+| Dreifache Kosten | +5,4 (bis 2017 +3,2, ab 2018 +6,7) |
+| Andere Startwerte | +6,0, +6,0, +6,1 (t 2,9). Schwacher Prüfpunkt: Der Startwert ändert das Modell kaum. |
+| Einen Monat später | +5,5 (t 2,7) |
+| Eigene Branche | +3,3 (t 2,2; bis 2017 +2,0, ab 2018 +4,1) |
+
+Beschreibend: Gegen dieselbe Regel mit dem **schon gemeldeten** Wachstum statt der Vorhersage bleiben nur +1,7 Punkte (t 1,5; bis 2017 −0,5): Ein großer Teil kommt aus „starkes Geschäft und starker Kurs“, die Vorhersage legt wenig drauf. Die 25 besten Titel lagen +6,1 Punkte vor dem S&P 500 (t 1,2), 2021 aber 43 Punkte dahinter. Rund 207 Käufe im Jahr. Vor dem S&P 500 bleibt der Abstand insgesamt unsicher (L: t 1,0).
+
+## Mitlauf (Vorwärtstest) für L1, festgelegt am 28.12.2026
+
+Regel, Schwellen und Modellart bleiben eingefroren. Am 5. und 6. jedes Monats (`research-mitlauf-*` in `schedule.json`) werden Berichte und Tafel erneuert und die Liste zum letzten Monatsschluss privat abgelegt (R2 `berichte/v1/mitlauf/L1/`, einmal geschrieben, nie geändert; Prüfsumme im Lauf, keine Kürzel im Log). Gültig ist eine Liste nur, wenn sie höchstens zehn Tage nach dem Stichtag erfasst wurde. **Zwischenurteil** nach 12, **Urteil** nach 24 gültigen Monaten: vor den gleich stark schwankenden Titeln und vor dem S&P 500, nach Kosten. Vorher keine Aussage auf der Seite. Vorbehalt: Käufe rechnen mit der ersten Eröffnung nach dem Stichtag, die Liste entsteht einige Tage später; laut Härteprobe ändert selbst ein ganzer Monat Verzug wenig.

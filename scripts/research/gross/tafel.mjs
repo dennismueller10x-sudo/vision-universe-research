@@ -46,7 +46,7 @@ export function eigene(m, s, t, ends, e, q, ix) {
   return out;
 }
 export function tafel(m, bundleOf, cikOf, { texte, quartale, zulieferer = null, titelOf = null, from = 2010, universe = { maxRank: 2000, minPrice: 5 }, bench }) {
-  const xs = crossSections(m, bundleOf, { from, universe }), flags = patternFlags(m, xs), alle = monthEnds(m.dates, 2007), pos = new Map(alle.map((t, i) => [t, i]));
+  const xs = crossSections(m, bundleOf, { from, universe, openLast: true }), flags = patternFlags(m, xs), alle = monthEnds(m.dates, 2007), pos = new Map(alle.map((t, i) => [t, i]));
   const Q = quartale.merkmale, ix = Object.fromEntries(Q.map((k, i) => [k, i + 2])), muster = Object.keys(PATTERN_AT), dom = zulieferer ? ["D1", "D2", "D3"] : [];
   const stetig = [...Q.filter((k) => !FLAGGEN.includes(k)), ...TEXT, ...EIGENE, ...dom], spalten = [...SIGNALS.map((x) => x[0]), ...stetig, ...FLAGGEN, ...muster.map((x) => "M_" + x)], K = spalten.length;
   const N = xs.reduce((a, x) => a + x.s.length, 0), P = new Float32Array(N * K).fill(NaN), roh = new Float32Array(N * stetig.length).fill(NaN), R = new Float32Array(N * HORIZONTE.length).fill(NaN), S = new Int32Array(N), rang = new Int32Array(N), bps = new Float32Array(N), monate = [];
@@ -89,7 +89,8 @@ async function main() {
     const firmen = teile(arg("kunden")), V = verzeichnis([...firmen].map(([cik, v]) => ({ cik, namen: v.namen })), new Set(JSON.parse(fs.readFileSync(path.join(import.meta.dirname, "../berichte/alltagswoerter.json"), "utf8"))));
     zulieferer = new Map([...firmen].map(([cik, v]) => [cik, v.zeilen.map((z) => ({ e: z.e, k: kunden(z.k, V, cik) }))]));
   }
-  const { m, bench, diagnostics, bundleOf, cikOf } = loadInputs(a), titel = new Map();
+  /* Der letzte Monatsschluss kommt mit, auch wenn seine Renditen noch offen sind (Mitlauf, kombi.mjs --mitlauf). */
+  a.latest = true; const { m, bench, diagnostics, bundleOf, cikOf } = loadInputs(a), titel = new Map();
   for (let s = 0; s < m.S; s++) { const c = cikOf(s); if (c) (titel.get(c) || titel.set(c, []).get(c)).push(s); }
   const t = tafel(m, bundleOf, cikOf, { texte, quartale, zulieferer, titelOf: (c) => titel.get(c), bench }); t.meta.datenstand = diagnostics.dataFingerprint;
   /* Branche (SIC der SEC, heutiger bzw. letzter Stand) je Titel in der Reihenfolge von meta.ids. */
