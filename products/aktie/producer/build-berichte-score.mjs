@@ -26,7 +26,7 @@ export function zeilen(d, tickers) {
   const S = {};
   for (const t of [...tickers].sort()) {
     const f = d.firmen[securityIdForTicker(t)]; if (!f || !Number.isFinite(f.score.at(-1))) continue;
-    (S[shardKey(t)] ||= {})[t] = { ab: f.ab, score: f.score, wenden: f.wenden, neu: veraendert(d.treiber, f.vorJahr, f.jetzt), ...(f.depot.length ? { depot: f.depot.at(-1) } : {}) };
+    (S[shardKey(t)] ||= {})[t] = { ab: f.ab, score: f.score, wenden: f.wenden, neu: veraendert(d.treiber, f.vorJahr, f.jetzt), ...(f.depot.length ? { depot: f.depot.at(-1), zeiten: f.depot } : {}), ...(Number.isInteger(f.kurs) ? { kurs: f.kurs } : {}) };
   }
   return S;
 }
@@ -38,6 +38,8 @@ export function ergaenzt(d, b) {
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
   const arg = (n, v) => (process.argv.find((x) => x.startsWith("--" + n + "=")) || "").slice(n.length + 3) || v, out = arg("out", "aktie/berichte-score"), d = ergaenzt(JSON.parse(fs.readFileSync(arg("ein"), "utf8")), arg("breit") ? JSON.parse(fs.readFileSync(arg("breit"), "utf8")) : null);
+  /* --kurs=a.json,b.json: Kurs-Teil der Regel aus einem anderen Lauf zum selben Stand (wenige.mjs, luecke.mjs), wenn die Eingabe ihn noch nicht hat. */
+  for (const f of arg("kurs", "").split(",").filter(Boolean)) for (const [k, v] of Object.entries(JSON.parse(fs.readFileSync(f, "utf8")).kurs)) if (d.firmen[k] && !Number.isInteger(d.firmen[k].kurs)) d.firmen[k].kurs = v;
   const T = JSON.parse(fs.readFileSync("aktie/berichte/index.json", "utf8")).ticker, S = zeilen(d, T), V = verlauf(d, T), raus = arg("verlauf", "aktie/berichte-verlauf");
   if (Object.keys(V).length < Object.keys(S).length * 0.9) throw new Error("Berichts-Score: Gruende je Bericht fehlen");
   const lege = (dir, X, kopf) => { fs.mkdirSync(dir, { recursive: true }); for (const f of fs.readdirSync(dir)) if (f.endsWith(".json") && f !== "index.json" && !X[f.slice(0, -5)]) fs.unlinkSync(path.join(dir, f)); for (const [k, z] of Object.entries(X)) fs.writeFileSync(path.join(dir, k + ".json"), JSON.stringify({ ...kopf, firmen: z }) + "\n"); };
