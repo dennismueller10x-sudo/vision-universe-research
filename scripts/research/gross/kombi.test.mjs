@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { vorhersage, depot, pruefen, REGELN, VERSUCHE, haerte, mitlaufStand, mitlaufAuswertung } from "./kombi.mjs";
+import { vorhersage, depot, pruefen, REGELN, VERSUCHE, haerte, mitlaufStand, mitlaufAuswertung, faelle } from "./kombi.mjs";
 import { zufall } from "./suche.mjs";
 /* Kunstwelt: hinweis (Bericht) verraet das Wachstum in 12 Monaten; verdient wird nur, wenn der Kurs schon mitdreht (rs3, rs6 oben). */
 function welt(wirkung) {
@@ -35,4 +35,9 @@ test("Mitlauf: Liste zum offenen Monat, Frist, Auswertung erst mit Renditen und 
   const t = welt(0.03), n = 240, letzt = t.meta.monate.length - 1; for (let i = letzt * n; i < (letzt + 1) * n; i++) t.R[i * 5] = NaN; t.meta.monate[letzt].spy = [null, null, null, null, null];
   const v = vorhersage(t, o), s = mitlaufStand(t, v, "2022-01-05"); assert.equal(s.stichtag, "2021-12-28"); assert.ok(s.gueltig && s.halten.length > 10 && s.neu.every((x) => s.halten.includes(x))); assert.equal(mitlaufStand(t, v, "2022-01-20").gueltig, false);
   assert.deepEqual(mitlaufAuswertung(t, [s]), []); const frueh = { ...s, stichtag: "2021-10-28" }, e = mitlaufAuswertung(t, [frueh, { ...s, stichtag: "2021-11-28", gueltig: false }]); assert.equal(e.length, 1); assert.ok(e[0].titel === s.halten.length && Number.isFinite(e[0].netto) && Number.isFinite(e[0].gleichSchwankend));
+});
+test("Fallstudie: Abschnitte, Spruenge und Gegenrechnung", () => {
+  const t = welt(0.03), H = 5; for (let i = 0; i < t.meta.N; i++) { const e = Math.floor(i / 240), s = i % 240; if (e + 24 >= 120) continue; let g = 1; for (let q = e; q < e + 24; q++) g *= 1 + t.R[(q * 240 + s) * H]; t.R[i * H + 4] = g - 1; }
+  const f = faelle(t, vorhersage(t, o), ["t1", "gibtesnicht"]); assert.ok(f.einzeln[1].fehlt); const a = f.einzeln[0]; assert.ok(a.kaeufe.every((x) => x.verkauf === null || x.kauf < x.verkauf));
+  assert.ok(Math.abs(a.kaeufe.reduce((g, x) => g * (1 + x.rendite), 1) - 1 - a.mitRegel) < 1e-6); assert.ok(f.alleTitel.anzahl > 100 && f.sprung.anzahl >= 0 && f.sprung.gekauft <= 1);
 });
