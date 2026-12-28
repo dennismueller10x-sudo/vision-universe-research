@@ -23,6 +23,7 @@ export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "
 const LANDING = path.join(ROOT, "landing");
 // Bühnenbild: ab 900 px Breite 66 % der Seite (web/sub.css .ts-art), sonst die volle Breite.
 const HERO_SIZES = "(min-width: 900px) 66vw, 100vw";
+const AVIF_MEDIA = "(max-width: 899px)", WIDE_MEDIA = "(min-width: 900px)";
 // Karten in den Regalen: Handy ~75 % der Breite (Karte = Innenbreite - 44 px), ab 640 px zwei, ab 1000 px vier nebeneinander (web/sub.css .ts-c).
 const CARD_SIZES = "(min-width: 1000px) 25vw, (min-width: 640px) 50vw, 75vw";
 const IMG = path.join(LANDING, "web/img/news");
@@ -38,6 +39,21 @@ export const VARIANT_BUDGET = { 800: 40000, 640: 26000 };
 export const VARIANT_QUALITIES = [72, 64, 56, 50];
 export const VARIANT_SCALES = [0.9, 0.8, 0.7];
 const VARIANT_VERSION = "budget-2";
+// Ladezeit-Monitor 28.12.2026 (www/news 1560 ms, Ziel 1550 ms): Das erste Bühnenbild gibt es fürs Handy zusätzlich als AVIF
+// (bei detailreichen Fotos rund ein Drittel weniger Bytes als das JPEG gleicher Breite, z. B. Hafen-Foto 640 px: 39,6 → 26,1 KB).
+// Nur das erste Bild (LCP), nur bis 899 px Breite (<picture><source media>); Desktop und alle anderen Bilder bleiben JPEG.
+// Kodiert wird mit ImageMagick, wenn es AVIF schreiben kann, sonst mit Pillow (python3); fehlt beides, bleibt es beim JPEG.
+// Eine einmal erzeugte Fassung liegt im Repository (Name mit dem Hash des Originals) und wird dann immer genutzt.
+export const AVIF_BUDGET = { 800: 28000 };
+export const AVIF_QUALITIES = [60, 52, 45, 40];
+let avifTool;
+export function avifEncoder() {
+  if (avifTool !== undefined) return avifTool;
+  avifTool = null;
+  try { if (/^\s*AVIF\*?\s+\S+\s+rw/m.test(execFileSync("convert", ["-list", "format"], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }))) avifTool = "convert"; } catch { /* ohne ImageMagick */ }
+  if (!avifTool) try { execFileSync("python3", ["-c", "from PIL import features,Image;import sys;sys.exit(0 if features.check('avif') else 1)"], { stdio: "ignore" }); avifTool = "pillow"; } catch { /* ohne Pillow */ }
+  return avifTool;
+}
 const variantHash = (buf) => crypto.createHash("sha1").update(buf).update(VARIANT_VERSION).digest("hex").slice(0, 8);
 
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -66,6 +82,9 @@ export function readState() {
     const from = files.get(a.img), hash = variantHash(fs.readFileSync(path.join(ROOT, from)));
     a.img800 = a.img.replace(/\.[a-z]+$/i, "") + `-${hash}-800.jpg`;
     variants.set(a.img800, { from, width: 800 });
+    if (a !== artikel[0]) continue;
+    const avif = a.img800.replace(/\.jpg$/, ".avif");
+    if (fs.existsSync(path.join(IMG, avif)) || avifEncoder()) { a.img800avif = avif; variants.set(avif, { from, width: 800, format: "avif" }); }
   }
   // Ladezeit (24.11.2026): Regal- und Listenbilder zeigen eine ~300 px breite Karte; die 1600-px-Originale (bis 344 KB) luden bei
   // langsamer Leitung gleichzeitig mit dem Aufmacher und hielten ihn bis 2,9 s auf. 640 px reichen bis doppelte Pixeldichte.
@@ -156,9 +175,12 @@ export function regions(state) {
   // weiteren nach Datum, dann „Nach Aktien“ und „Nach Themen“ (Felder firma/themen der Artikel) und Magazin/Report.
   // Bilder füllen ihren Rahmen im Format 16:9; Artikelbilder sind 16:9 mit mindestens 1600 px (products/insights/tests).
   // Erstes Bühnenbild im Kopf vorladen (vor dem Schriften-Preload in news/index.html), damit es nicht erst nach HTML und CSS beginnt.
-  const lcpPreload = (R) => a0.img && a0.img800 ? `<link rel="preload" as="image" href="${R}web/img/news/${a0.img}" imagesrcset="${R}web/img/news/${a0.img800} 800w, ${R}web/img/news/${a0.img} 1600w" imagesizes="${HERO_SIZES}" fetchpriority="high">` : "";
+  // Mit AVIF-Fassung: je Breitenbereich genau ein Preload (Handy AVIF, sonst wie bisher JPEG).
+  const avifPreload = (R) => a0.img && a0.img800avif ? `<link rel="preload" as="image" type="image/avif" media="${AVIF_MEDIA}" href="${R}web/img/news/${a0.img800avif}" fetchpriority="high">` : "";
+  const lcpPreload = (R) => avifPreload(R) + (a0.img && a0.img800 ? `<link rel="preload" as="image"${a0.img800avif ? ` media="${WIDE_MEDIA}"` : ""} href="${R}web/img/news/${a0.img}" imagesrcset="${R}web/img/news/${a0.img800} 800w, ${R}web/img/news/${a0.img} 1600w" imagesizes="${HERO_SIZES}" fetchpriority="high">` : "");
   const topShelf = (R) => {
     const pic = (x, lazy = true, hero = false) => !x.img ? '<span class="ts-noimg"></span>'
+      : hero && x.img800 && x.img800avif && !lazy ? `<picture><source type="image/avif" media="${AVIF_MEDIA}" srcset="${R}web/img/news/${x.img800avif} 800w" sizes="100vw"><img src="${R}web/img/news/${x.img}" srcset="${R}web/img/news/${x.img800} 800w, ${R}web/img/news/${x.img} 1600w" sizes="${HERO_SIZES}" width="1600" height="900" alt="" fetchpriority="high"></picture>`
       : hero && x.img800 ? `<img src="${R}web/img/news/${x.img}" srcset="${R}web/img/news/${x.img800} 800w, ${R}web/img/news/${x.img} 1600w" sizes="${HERO_SIZES}" width="1600" height="900" alt=""${lazy ? LAZY_NIEDRIG : ' fetchpriority="high"'}>`
       : x.img640 ? `<img src="${R}web/img/news/${x.img}" srcset="${R}web/img/news/${x.img640} 640w, ${R}web/img/news/${x.img} 1600w" sizes="${CARD_SIZES}" alt=""${lazy ? LAZY_NIEDRIG : ""}>`
       : `<img src="${R}web/img/news/${x.img}" alt=""${lazy ? LAZY_NIEDRIG : ""}>`;
@@ -245,11 +267,11 @@ export function syncWww({ check = false } = {}) {
     if (fs.existsSync(dest) && fs.readFileSync(dest).equals(src)) continue;
     stale.push(`landing/web/img/news/${to}`); if (!check) fs.writeFileSync(dest, src);
   }
-  for (const [to, { from, width }] of state.variants) {
+  for (const [to, { from, width, format }] of state.variants) {
     const dest = path.join(IMG, to);
     if (fs.existsSync(dest)) continue;
     stale.push(`landing/web/img/news/${to}`);
-    if (!check) try { verkleinere(path.join(ROOT, from), dest, width); } catch (e) { throw new Error(`Verkleinerung ${to} nicht möglich (ImageMagick convert nötig): ${e.message}`); }
+    if (!check) try { if (format === "avif") kodiereAvif(path.join(ROOT, from), dest, width); else verkleinere(path.join(ROOT, from), dest, width); } catch (e) { throw new Error(`Verkleinerung ${to} nicht möglich (ImageMagick convert nötig): ${e.message}`); }
   }
   return stale;
 }
@@ -261,6 +283,21 @@ export function verkleinere(src, dest, width) {
   const enc = (w, q) => { execFileSync("convert", [src, "-resize", `${w}x`, "-strip", "-sampling-factor", "4:2:0", "-quality", String(q), dest]); return fs.statSync(dest).size <= budget; };
   for (const q of VARIANT_QUALITIES) if (enc(width, q)) return { q, width };
   const q = VARIANT_QUALITIES.at(-1);
+  for (const f of VARIANT_SCALES) { const w = Math.round(width * f); if (enc(w, q)) return { q, width: w }; }
+  return { q, width: Math.round(width * VARIANT_SCALES.at(-1)) };
+}
+
+/** AVIF-Fassung mit Byte-Budget: höchste Qualitätsstufe, die passt; sonst bei der untersten Qualität die größte Breitenstufe. */
+export function kodiereAvif(src, dest, width, tool = avifEncoder()) {
+  if (!tool) throw new Error("kein AVIF-Kodierer (ImageMagick mit AVIF oder Pillow)");
+  const budget = AVIF_BUDGET[width] ?? Infinity;
+  const enc = (w, q) => {
+    if (tool === "convert") execFileSync("convert", [src, "-resize", `${w}x`, "-strip", "-quality", String(q), `AVIF:${dest}`]);
+    else execFileSync("python3", ["-c", "import sys;from PIL import Image;i=Image.open(sys.argv[1]).convert('RGB');w=int(sys.argv[3]);i.resize((w,round(w*i.height/i.width)),Image.LANCZOS).save(sys.argv[2],'AVIF',quality=int(sys.argv[4]))", src, dest, String(w), String(q)]);
+    return fs.statSync(dest).size <= budget;
+  };
+  for (const q of AVIF_QUALITIES) if (enc(width, q)) return { q, width };
+  const q = AVIF_QUALITIES.at(-1);
   for (const f of VARIANT_SCALES) { const w = Math.round(width * f); if (enc(w, q)) return { q, width: w }; }
   return { q, width: Math.round(width * VARIANT_SCALES.at(-1)) };
 }

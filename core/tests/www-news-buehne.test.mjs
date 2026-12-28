@@ -19,7 +19,7 @@ test("Buehne: Quelle trägt die Freigabe vor dem Wechsel und das Warten auf das 
   assert.match(js, /setTimeout\(function \(\) \{ if \(sl\.length > 1\) frei\(cur \+ 1\); \}, 3000\)/, "die nächste Folie wird 3 s vor dem Wechsel freigegeben");
   // Die Bilder bleiben im HTML mit src (Suchmaschinen, KI-Suche, ohne JavaScript).
   const html = src("landing/news/index.html");
-  const hero = html.match(/<div class="ts-sl[^"]*"[^>]*><div class="ts-art"><img [^>]*>/g) || [];
+  const hero = html.match(/<div class="ts-sl[^"]*"[^>]*><div class="ts-art">(?:<picture><source [^>]*>)?<img [^>]*>/g) || []; // Aufmacher ggf. mit AVIF-Fassung (Ladezeit 28.12.2026)
   assert.equal(hero.length, 5);
   for (const h of hero) assert.match(h, / src="/);
 });
