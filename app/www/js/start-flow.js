@@ -7,7 +7,7 @@ export function isNativeApp(g = globalThis) {
   return Boolean(g.Capacitor?.isNativePlatform?.()) || /VUApp\/1/.test(g.navigator?.userAgent || '');
 }
 
-export async function startFlow({native, auth, biometricEnabled = false, timeoutMs = 4000}) {
+export async function startFlow({native, auth, biometricEnabled = false, bekannt = true, timeoutMs = 4000}) {
   let timer;
   try {
     // Ohne Biometrie darf ein haengender Speicher den Start nicht blockieren; mit Biometrie werden Pruefung und Refresh abgewartet.
@@ -16,5 +16,6 @@ export async function startFlow({native, auth, biometricEnabled = false, timeout
   } catch { /* ohne gespeicherte Sitzung weiter */ } finally { clearTimeout(timer); }
   const signedIn = auth.state().signedIn;
   const gate = Boolean(native) && !signedIn;
-  return {signedIn, gate, view: gate ? 'account' : 'start'};
+  // Beim allerersten Start stehen Startbildschirm und Führung vor der Maske (Owner 28.12.2026); wer sie kennt, sieht sie nicht wieder.
+  return {signedIn, gate, view: gate ? (bekannt ? 'account' : 'einstieg') : 'start'};
 }

@@ -125,6 +125,22 @@ function show(name) {
 document.querySelectorAll('#tabs button, .back').forEach(b => b.addEventListener('click', () => show(b.dataset.view)));
 $('skip-login').addEventListener('click', () => { gate = false; $('skip-login').hidden = true; show('start'); });
 
+// ---- Einstieg (Startbildschirm und Führung, vor der Anmeldung) -----------
+// Liegt im Bundle (ohne Netz). „Gesehen“ steht im nativen Speicher wie die übrigen App-Einstellungen; Webadressen folgt die App hier nie.
+const einstiegStore = n ? nativePreferences(n, 'vu.einstieg.v1') : {get: async () => null, set: async () => {}};
+async function einstiegBekannt() {   // antwortet der Speicher nicht rechtzeitig, gilt der Einstieg als bekannt (Maske wie bisher)
+  return Promise.race([einstiegStore.get().then(v => Boolean(v?.seen)), new Promise(r => setTimeout(() => r(true), 1500))]).catch(() => true);
+}
+$('einstieg')?.addEventListener('es:gesehen', () => { einstiegStore.set({seen: true}).catch(() => {}); });
+$('einstieg')?.addEventListener('es:ziel', event => {
+  event.preventDefault();
+  if (event.detail === 'anmelden' || event.detail === 'dabei') { show('account'); return; }
+  gate = false; $('skip-login').hidden = true;
+  const frame = $('v-start').querySelector('iframe');
+  if (event.detail === 'neu' && !frame.src) frame.src = config.contentOrigin + '/konto/registrieren/?plan=free';   // kostenloses Konto, Seite der Website im Rahmen
+  show('start');
+});
+
 // ---- Verbindung ----------------------------------------------------------
 function setOffline(off) { $('offline').hidden = !off; }
 setOffline(globalThis.navigator ? !navigator.onLine : false);
@@ -205,7 +221,7 @@ async function loadWatchlist() {
 $('config-missing').hidden = config.configured;
 (async () => {
   // Erst die Sitzung klaeren (Face ID/Keychain), dann die erste Ansicht: ohne Sitzung die native Maske, sonst /willkommen/.
-  const start = await startFlow({native, auth, biometricEnabled: Boolean(biometric?.enabled())});
+  const start = await startFlow({native, auth, biometricEnabled: Boolean(biometric?.enabled()), bekannt: await einstiegBekannt()});
   gate = start.gate;
   if (gate) $('skip-login').hidden = false;   // "Spaeter anmelden" fuehrt auf die Willkommensseite ohne Konto
   show(start.view);

@@ -194,7 +194,7 @@ test('Shell: das native Bundle wird vom richtigen Pfad geladen und das Startbild
   assert.equal(target, path.join(app, 'www/vendor/native.js'), 'Pfad ist relativ zu www/js/main.js');
   assert.match(main, /setTimeout\(hideSplash, 5000\)/, 'Startbild verschwindet spaetestens nach 5 s');
   const flow = read(path.join(app, 'www/js/start-flow.js'));   // Startablauf liegt in start-flow.js (Test: start-flow.test.mjs)
-  assert.match(main, /startFlow\(\{native, auth, biometricEnabled: Boolean\(biometric\?\.enabled\(\)\)\}\)/);
+  assert.match(main, /startFlow\(\{native, auth, biometricEnabled: Boolean\(biometric\?\.enabled\(\)\), bekannt: await einstiegBekannt\(\)\}\)/);
   assert.match(flow, /Promise\.race\(\[auth\.restore\(\)/, 'ein haengender Speicher blockiert den Start nicht');
   assert.match(flow, /if \(biometricEnabled\) await auth\.restore\(\{forceRefresh: true\}\)/, 'nur mit Biometrie: Pruefung und Refresh vor Sitzungsfreigabe abwarten');
 });
