@@ -242,6 +242,7 @@ async function main() {
     ausfaelle.push(site + ' CPU ' + cpu + 'x (Exit ' + r.status + ')');
     continue;
    }
+   for (const line of (r.stdout || '').split('\n')) { try { const x = JSON.parse(line); if (x && x.route === '/quant/') console.log('DIAG', cpu, x.run, JSON.stringify({lcp: x.lcpList, diag: x.diag, shifts: (x.shifts || []).map((q) => [Math.round(q.at), q.value])})); } catch { /* keine Zeile */ } }
    rows.push(...rowsFromRaw(JSON.parse(readFileSync(rawPath, 'utf8')), site, cpu).map((r) => { const l = (targets.routes[r.key] || {}).label; return l ? {...r, label: l} : r; }));
   }
  }

@@ -71,6 +71,8 @@ try {
      observer.disconnect();
     }
    }
+   /* DIAG (nicht mergen): Zeitleiste der leeren Landkarte und der Schrift */
+   m.diag=[];let lastD='';const dd=()=>{const e=document.querySelector('.qp-empty .qp-sm'),r=e&&e.getBoundingClientRect();let op=1,n=e;while(n&&n.nodeType===1){const c=getComputedStyle(n);op*=+c.opacity;if(c.visibility==='hidden')op=-1;n=n.parentElement;}const st=e?[Math.round(r.top),Math.round(r.width),Math.round(r.height),op,document.fonts.status,document.fonts.check('700 14px Inter')?1:0,e.ownerDocument===document?1:0].join(','):'none';if(st!==lastD){lastD=st;m.diag.push([Math.round(performance.now()),st]);}};const di=setInterval(()=>{dd();if(performance.now()>7000)clearInterval(di);},20);
    if(!trackNumber)return;
    const observer=new MutationObserver(number);observer.observe(document,{childList:true,subtree:true,characterData:true});
   },/^\/quant\/#\/aktie\/|^\/technical\/#\/chart\/|^\/fundamental\/#\/|^\/supertrader\/stock\//.test(route));
