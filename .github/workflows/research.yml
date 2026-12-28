@@ -2673,6 +2673,7 @@ jobs:
         if: inputs.phase == 'these-breit' || inputs.phase == 'these-wenige'
         run: |
           set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/aus"
           node --test scripts/research/gross/kombi.test.mjs
           node --max-old-space-size=13000 scripts/research/gross/wenige.mjs --tafel="$RUNNER_TEMP/tafel" --out="$RUNNER_TEMP/aus/wenige.json"
           node --max-old-space-size=13000 scripts/research/gross/luecke.mjs --tafel="$RUNNER_TEMP/tafel-breit" --out="$RUNNER_TEMP/aus/luecke.json"
