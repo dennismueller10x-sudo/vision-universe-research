@@ -99,6 +99,7 @@ test('Home: Aufbau des Prototyps, alle Bereiche erreichbar',()=>{
   const ids=W.GROUPS.flatMap(g=>g.areas);
   assert.equal(ids.length,13);assert.deepEqual([...ids].sort(),Object.keys(W.AREAS).sort());
   assert.equal(W.STAGE.length,6);for(const id of W.STAGE)assert(W.AREAS[id],id);
+  assert.match(W.AREAS.elliott.kurz,/Experimentell/);assert.match(W.AREAS.elliott.text,/Experimentell/);
   for(const href of ['/insights/','/news/','/academy/'])assert(code.includes("'"+href+"'"),href);
   // dieselben Konto-Aufrufe wie bisher
   const calls=[...code.matchAll(/A\.get\('([^']+)'/g)].map(m=>m[1]).sort();
