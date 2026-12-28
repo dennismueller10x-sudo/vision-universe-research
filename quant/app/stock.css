@@ -350,6 +350,8 @@ html[data-theme=light] .qd .qv-stock,html[data-theme=light] body.qd .qv-stock{--
 .qd .qv-stock .qk-sim{margin-top:6px}
 .qd .qv-stock .qx-verdict-card:has(.qv3-profile){background:none;box-shadow:none;border:0;padding:0}
 .qd .qv-stock .qx-verdict-card:has(.qv3-profile)>.qv-limit{display:none}
+/* Fruehstart (stock-boot.js, Ladezeit-Monitor 28.12.2026): Platz der Profil-Kachel und des Gesamtwerts unter „Das Profil“ (gemessen 371 + 9 + 110 px). */
+.qd .qv-stock .qk-profile>.qx-boot-profile{height:490px;box-sizing:border-box;margin-top:10px}
 /* Im Kapitel trägt die Zusammenfassung den Titel; der Abschnittskopf darunter entfällt (Mockup q-stock-ch). */
 .qd .qv-stock .qv3-strat-card .qv3-setup-h>span:first-child>.vu-ltag{display:block;margin-bottom:2px}
 .qd .qv-stock .qv3-strat-card .qv3-setup-h>span:first-child>b{display:block}
