@@ -171,3 +171,13 @@ Owner-Frage: Wie wären Nvidia, Tesla und Palantir **vor** dem Kurssprung ins De
 ## Folgetest P: Gewinner laufen lassen (festgelegt nach O und vor dem ersten Lauf)
 
 Anlass: O zeigt frühe Verkäufe bei weiter starkem Bericht. `kombi.mjs --laufen=1`, Rang 1 bis 1.000, Kauf wie L1. **P1:** Kippt der Kurs, wird nur verkauft, wenn die Vorhersage unter das oberste Fünftel gefallen ist. **P2:** Der Kurs verkauft nie, nur die Vorhersage in der unteren Hälfte. **Bestanden** wie L (p × 8, alle Versuche der Reihe) **und** vor L1 selbst in beiden Hälften. Vorbehalt: Die Idee stammt aus denselben Jahren und aus im Nachhinein gewählten Namen; auch ein Bestehen führt nur in den Mitlauf, neben L1.
+
+**Ergebnis P (Lauf 52211097129, 28.12.2026): beide nicht bestanden, L1 bleibt unverändert.** Punkte im Jahr nach Kosten:
+
+| Variante | gegen gleich schwankende (t; p × 8) | gegen L1 (bis 2017, ab 2018) | im Jahr | tiefster Rückgang |
+|---|---|---|---|---|
+| L1 zum Vergleich | +6,0 (2,9) | – | 16,6 % | −25,3 % |
+| P1 starker Bericht hält | +4,8 (2,5; 0,08) | −1,3 (+0,5, −2,2) | 15,2 % | −32,5 % |
+| P2 nur der Bericht verkauft | +3,8 (2,2; 0,20) | −2,1 (+0,5, −3,6) | 14,3 % | −36,0 % |
+
+Bei den drei bekannten Namen hätte P2 mehr gebracht (Nvidia 27- statt 21-fach, Tesla 19- statt 6-fach, Palantir 12- statt 6-fach), bei den späteren Halbierern verdoppelte sich der Verlust im Depot aber (Median −40 % statt −18 %). Der frühe Verkauf ist der Preis für den Schutz vor den Verlierern. Weitere Verkaufsvarianten auf denselben Jahren werden nicht gesucht.
