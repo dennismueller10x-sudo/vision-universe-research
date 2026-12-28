@@ -253,6 +253,8 @@ Anlass (Owner, 28.12.2026): Berichtskarten gibt es für 4.888 Aktien, den Score 
 - Ohne Bestehen erscheint für diese Firmen kein Score. Mit Bestehen ergänzt der Lauf nur Firmen, die bisher keinen haben; die bisherigen Scores, L1, Musterdepot und Mitlauf bleiben unverändert.
 - Ausländische Firmen ohne Quartalszahlen bei der SEC (rund 880 Karten) bekommen weiter keinen Score.
 
+**Ergebnis Folgetest T (Lauf 52296506588, 28.12.2026): bestanden.** Titel ab Rang 2.001: späteres Wachstum je Stufe 0,36 / 0,43 / 0,48 / 0,53 / 0,62 (Platz 0 bis 1), dieselbe Reihenfolge bis 2017 und ab 2018, oberste Stufe in jedem Jahr vor der untersten; „dreht nach oben“ +0,12 (2.409 Fälle), „dreht nach unten“ −0,06 (2.136). Der Score steigt damit von 1.580 auf 2.800 Aktien, die bisherigen Werte sind unverändert. Über den Kurs sagt er auch hier nichts: Nach beiden Wenden lag die mittlere Aktie zwölf Monate später hinter dem Durchschnitt (−11,6 und −13,0 Punkte).
+
 ## Folgetest U: weniger Aktien im Depot (festgelegt am 28.12.2026, vor dem ersten Lauf)
 
 Anlass (Owner, 28.12.2026): L1 hält im Schnitt 138 Aktien. Hätten weniger, dafür bessere Titel mehr gebracht? `wenige.mjs`, Auswahl nur nach dem Berichts-Score des Stichtags, nicht nach heute bekannten Gewinnern.
@@ -260,3 +262,14 @@ Anlass (Owner, 28.12.2026): L1 hält im Schnitt 138 Aktien. Hätten weniger, daf
 - **Acht Varianten:** höchstens 10, 20, 30 oder 50 Aktien; je einmal „jeden Monat die besten“ und einmal „Plätze“ (Gehaltenes bleibt bis zur Verkaufsregel, freie Plätze gehen an die höchsten Scores). Kosten wie bei L1.
 - **Bestanden** nur, wenn die Variante L1 nach Kosten schlägt: t ≥ 2, p × 8 < 0,05, beide Hälften positiv, vorn in mindestens 60 % der Jahre. Gezeigt werden zusätzlich Rückgang, Sharpe und wie viele Monate Nvidia, Palantir und Tesla im Depot waren.
 - Vorbehalt: Die 25 besten Titel sind aus der Härteprobe schon beschreibend bekannt (+6,1 Punkte vor dem S&P 500, t 1,2; 2021 43 Punkte dahinter). Dieser Test sieht dieselben Jahre.
+
+**Ergebnis Folgetest U (Lauf 52296506588, 28.12.2026): keine der acht Varianten bestanden.** In Dollar, nach Kosten, 01/2013 bis 11/2026; L1 in diesem Lauf 16,7 % im Jahr, Sharpe 0,88, größter Rückgang −24,3 %.
+
+| Aktien | jeden Monat die besten | Plätze, halten bis zur Verkaufsregel |
+|---|---|---|
+| 10 | 27,0 % / 0,97 / −47,9 % | 17,9 % / 0,72 / −37,7 % |
+| 20 | 18,5 % / 0,78 / −37,4 % | 19,9 % / 0,84 / −27,5 % |
+| 30 | 18,4 % / 0,82 / −39,5 % | 20,2 % / 0,87 / −29,4 % |
+| 50 | 19,2 % / 0,89 / −27,9 % | 17,7 % / 0,83 / −29,1 % |
+
+Am nächsten kam „jeden Monat die besten 10“ (t 2,2, p 0,027, mit acht Versuchen 0,22): fast doppelter Rückgang, 2021 31 und 2024 17 Punkte hinter L1, ein großer Teil des Vorsprungs aus 2026. 20 oder 30 Aktien bringen kaum mehr als L1 bei gleicher oder schlechterer Schwankung. Nvidia, Palantir und Tesla waren im Zehner-Depot 2, 17 und 5 Monate, in L1 95, 34 und 60. L1 bleibt unverändert.
