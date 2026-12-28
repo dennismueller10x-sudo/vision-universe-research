@@ -273,3 +273,5 @@ Anlass (Owner, 28.12.2026): L1 hält im Schnitt 138 Aktien. Hätten weniger, daf
 | 50 | 19,2 % / 0,89 / −27,9 % | 17,7 % / 0,83 / −29,1 % |
 
 Am nächsten kam „jeden Monat die besten 10“ (t 2,2, p 0,027, mit acht Versuchen 0,22): fast doppelter Rückgang, 2021 31 und 2024 17 Punkte hinter L1, ein großer Teil des Vorsprungs aus 2026. 20 oder 30 Aktien bringen kaum mehr als L1 bei gleicher oder schlechterer Schwankung. Nvidia, Palantir und Tesla waren im Zehner-Depot 2, 17 und 5 Monate, in L1 95, 34 und 60. L1 bleibt unverändert.
+
+**Nachtrag zu U (festgelegt am 28.12.2026, vor dem Lauf `phase=these-wenige`):** Der Owner will die zehn Aktien neben dem Musterdepot sehen. Der Lauf liefert Bestand und Wechsel dazu und beschreibt die Umgebung: 5, 8, 12 und 15 Aktien, dreifache Kosten, Umsetzung einen Monat später. Das ist keine neue Prüfung; das Urteil „nicht bestanden“ bleibt, auch wenn die Nachbarn gut aussehen. Alle Varianten werden mit Ergebnis und Rückgang gezeigt, nicht nur die beste. Derselbe Lauf zählt, warum Aktien mit Berichtskarte keinen Score haben (`luecke.mjs`), und liefert je Aktie den Kurs-Teil der Regel (zieht mit, dazwischen, zu schwach).

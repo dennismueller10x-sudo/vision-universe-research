@@ -188,6 +188,18 @@ export function begruender(t, band = [1, 1000], nur = 3) {
   };
   return { schritt, berichte: aus };
 }
+/** Aufnahmen und Abgaben je Stichtag; der letzte Stichtag ist der heutige Bestand (die Kurve endet einen Monat davor). */
+const wechselVon = (t, d, wer) => { const { monate, ids } = t.meta, L = monate.length - 1, k = (s) => ids[s]; return monate.map((m, i) => (d[i] || (i === L && wer[i].size) ? [m.date, [...wer[i]].filter((s) => !(i && wer[i - 1].has(s))).map(k).sort(), i ? [...wer[i - 1]].filter((s) => !wer[i].has(s)).map(k).sort() : []] : null)).filter(Boolean); };
+const kurveVon = (t, d) => d.map((x, i) => x && [x.monat, t.meta.monate[i + 1]?.date ?? null, x.netto, x.alle, x.spy, x.titel]).filter(Boolean);
+/** Die zehn hoechsten Scores aus L1, jeden Monat neu (Folgetest U, nur Anzeige neben dem Musterdepot). */
+export function zehn(t, rang, band = [1, 1000]) { const wer = [], d = depot(t, rang, REGELN["L1 Kurs dreht mit"], "beides", band, { hoechstens: 10, wer }); return { kurve: kurveVon(t, d), wechsel: wechselVon(t, d, wer) }; }
+/** Kurs-Teil von L1 am letzten Stichtag je Titel: 1 zieht mit, -1 zu schwach, 0 dazwischen. Massstab sind immer die 2.000 meistgehandelten (wie in der Tafel). */
+export function kursStand(t) {
+  const { K, monate, spalten, ids } = t.meta, m = monate.at(-1), o = monate.slice(0, -1).reduce((n, x) => n + x.n, 0), aus = new Map(), R = REGELN["L1 Kurs dreht mit"].kurs, J = Object.fromEntries(["rs3", "rs6"].map((k) => [k, spalten.indexOf(k)]));
+  const ref = Object.fromEntries(Object.entries(J).map(([k, j]) => { const v = []; for (let r = o; r < o + m.n; r++) if (t.rang[r] <= 2000 && ok(t.P[r * K + j])) v.push(t.P[r * K + j]); return [k, v.sort((a, b) => a - b)]; }));
+  for (let r = o; r < o + m.n; r++) { const w = (k) => { const v = t.P[r * K + J[k]], a = ref[k]; if (!ok(v)) return NaN; let lo = 0, hi = a.length; while (lo < hi) { const c = (lo + hi) >> 1; if (a[c] < v) lo = c + 1; else hi = c; } return a.length > 1 ? lo / (a.length - 1) : NaN; }; if (ok(w("rs6"))) aus.set(ids[t.S[r]], R.rein(w) ? 1 : R.raus(w) ? -1 : 0); }
+  return aus;
+}
 export function produkt(t, sage, band = [1, 1000], gruende = null, pruefband = band) {
   const { K, monate, spalten, ids } = t.meta, H = t.meta.horizonte.length, h12 = t.meta.horizonte.indexOf(12), rang = rangIm(t, sage, band), reihe = new Map(), start = []; let o = 0; for (const m of monate) { start.push(o); o += m.n; }
   const zeile = monate.map((m, e) => { const q = new Map(); for (let r = start[e]; r < start[e] + m.n; r++) q.set(t.S[r], r); return q; }), jz = ["ttmUmsatz1", "ttmOp1"].map((k) => spalten.indexOf(k));
@@ -203,9 +215,8 @@ export function produkt(t, sage, band = [1, 1000], gruende = null, pruefband = b
   const tr = TREIBER.filter((k) => spalten.includes(k)), wert = (r) => (r === undefined ? null : tr.map((k) => { const x = t.P[r * K + spalten.indexOf(k)]; return ok(x) ? Math.round(x * 100) : null; })), L = monate.length - 1, wer = [];
   const d = depot(t, rang, REGELN["L1 Kurs dreht mit"], "beides", band, { wer }), firmen = {};
   for (const [s, m] of reihe) { const e = Math.max(...m.keys()); if (L - e > 2) continue; const ab = Math.min(...m.keys()), w = wenden.filter((x) => x[0] === s); firmen[ids[s]] = { ab: monate[ab].date.slice(0, 7), score: Array.from({ length: e - ab + 1 }, (_, i) => m.get(ab + i) ?? null), wenden: w.map(([, x, r]) => [monate[x].date.slice(0, 7), r]), jetzt: wert(zeile[e].get(s)), vorJahr: wert(zeile[e - 12]?.get(s)), ...(gruende?.get(s) ? { berichte: gruende.get(s) } : {}), depot: wer.map((x, i) => (x.has(s) ? i : -1)).filter((i) => i >= 0 && !wer[i - 1]?.has(s)).map((i) => { let k = i; while (k < wer.length && wer[k].has(s)) k++; return [monate[i].date, k < wer.length ? monate[k].date : null]; }) }; }
-  /* Musterdepot: Aufnahmen und Abgaben je Stichtag; der letzte Stichtag ist der heutige Bestand (Kurve endet einen Monat davor). */
-  const wechsel = monate.map((m, i) => (d[i] || (i === L && wer[i].size) ? [m.date, [...wer[i]].filter((s) => !(i && wer[i - 1].has(s))).map((s) => ids[s]).sort(), i ? [...wer[i - 1]].filter((s) => !wer[i].has(s)).map((s) => ids[s]).sort() : []] : null)).filter(Boolean);
-  return { schema: "vu-berichts-score-1", label: "Forschung, nicht zertifiziert", stand: monate[L].date, treiber: tr, fakten: FAKTEN, spalten, test: q, kurve: d.map((x, i) => x && [x.monat, monate[i + 1]?.date ?? null, x.netto, x.alle, x.spy, x.titel]).filter(Boolean), wechsel, firmen };
+  const stand = kursStand(t); for (const [k, f] of Object.entries(firmen)) if (stand.has(k)) f.kurs = stand.get(k);
+  return { schema: "vu-berichts-score-1", label: "Forschung, nicht zertifiziert", stand: monate[L].date, treiber: tr, fakten: FAKTEN, spalten, test: q, kurve: kurveVon(t, d), wechsel: wechselVon(t, d, wer), zehn: zehn(t, rang, band), firmen };
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
   const arg = (n) => (process.argv.find((x) => x.startsWith("--" + n + "=")) || "").slice(n.length + 3), t = lesen(arg("tafel"));

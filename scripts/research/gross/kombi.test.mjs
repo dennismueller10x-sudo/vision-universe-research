@@ -66,5 +66,7 @@ test("Gruende je Bericht: nur bei neuer Meldung, Thema mit Wirkung vorn, Vorhers
 test("Weniger Aktien: Obergrenze haelt, Plaetze lassen Gehaltenes stehen, Grundregel unveraendert", () => {
   const t = welt(0.03), v = vorhersage(t, o), e = wenige(t, v); assert.equal(e.ergebnis.length, 8); assert.ok(e.basis.titel > 10);
   for (const x of e.ergebnis) assert.ok(x.titel <= +x.name.match(/\d+/)[0] && Number.isFinite(x.jahr) && x.reihe.length === x.monate, x.name);
+  const h = new Set(); for (const [, rein, raus] of e.zehn.wechsel) { for (const x of raus) assert.ok(h.delete(x)); for (const x of rein) h.add(x); assert.ok(h.size <= 10); } assert.equal(h.size, 10); assert.equal(e.zehn.kurve.length, t.meta.monate.length - 36);
+  assert.equal(Object.keys(e.kurs).length, 240); assert.deepEqual([...new Set(Object.values(e.kurs))].sort(), [-1, 0, 1]); assert.equal(e.nachbarn.length, 6);
   assert.ok(e.ergebnis[1].neuJeJahr < e.ergebnis[0].neuJeJahr, "Plaetze wechseln seltener");
 });
