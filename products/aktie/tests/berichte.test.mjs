@@ -77,3 +77,12 @@ test("Aktienseite: eingebunden, nach „In drei Sätzen“ und vor den Modulen",
   assert.match(html, /aktie\/bericht\.css/); assert.match(app, /akSheet: "bericht"/);
   assert.ok(html.indexOf("/aktie/bericht.js") > 0 && html.indexOf("/aktie/bericht.js") < html.indexOf("/aktie/app.js"));
 });
+test("Berichts-Score: Zeilen nur nach bestandener Prüfung, Karte im Fenster, Dateien gültig, kein Kursversprechen", async () => {
+  const B = await import("../producer/build-berichte-score.mjs"), f = { ab: "2025-01", score: [55, 50, 58, 70, 82, 96], wenden: [["2025-05", 1]], vorJahr: [40, 50], jetzt: [90, 52], depot: [] };
+  const d = { schema: "vu-berichts-score-1", stand: "2025-06-30", test: { bestanden: true }, treiber: ["ttmUmsatz1", "roe"], firmen: { ref_TST: f } };
+  assert.throws(() => B.zeilen({ ...d, test: { bestanden: false } }, ["TST"]));
+  const x = B.zeilen(d, ["TST", "FEHLT"]).TS.TST; assert.deepEqual(x.neu, [["Umsatzwachstum", 40, 90]]); assert.ok(View.validScore(x)); assert.ok(!View.validScore({ ...x, score: [120] }));
+  const h = View.scoreCard({ ...x, stand: d.stand }); assert.match(h, /96<small>von 100/); assert.match(h, /Oberstes Fünftel/); assert.match(h, /nach oben<\/b> im Mai 2025/); assert.match(h, /Kursprognose oder Empfehlung ist das nicht/); assert.doesNotMatch(h, /kaufen|verkaufen|signal/i);
+  const dir = new URL("../../../aktie/berichte-score/", import.meta.url), da = readdirSync(dir).filter((k) => k !== "index.json"); assert.ok(da.length > 50); let n = 0;
+  for (const k of da) { const z = JSON.parse(readFileSync(new URL(k, dir), "utf8")); assert.equal(z.schema, B.SCHEMA); for (const [t, y] of Object.entries(z.firmen)) { assert.ok(View.validScore(y), t); n++; } } assert.ok(n > 1000);
+});

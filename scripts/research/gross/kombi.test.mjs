@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { vorhersage, depot, pruefen, REGELN, VERSUCHE, haerte, mitlaufStand, mitlaufAuswertung, faelle, laufen, LAUFEN } from "./kombi.mjs";
+import { vorhersage, depot, pruefen, REGELN, VERSUCHE, haerte, mitlaufStand, mitlaufAuswertung, faelle, laufen, LAUFEN, produkt } from "./kombi.mjs";
 import { zufall } from "./suche.mjs";
 /* Kunstwelt: hinweis (Bericht) verraet das Wachstum in 12 Monaten; verdient wird nur, wenn der Kurs schon mitdreht (rs3, rs6 oben). */
 function welt(wirkung) {
@@ -44,4 +44,9 @@ test("Fallstudie: Abschnitte, Spruenge und Gegenrechnung", () => {
 test("Gewinner laufen lassen: haelt laenger als L1 und verkauft bei schwachem Bericht", () => {
   const t = welt(0.03), e = laufen(t, vorhersage(t, o)); assert.equal(e.length, 2); assert.ok(e[1].titelImMittel >= e[0].titelImMittel && e.every((x) => Number.isFinite(x.gegenL1.jahr)));
   const P1 = LAUFEN["P1 starker Bericht haelt"], schwach = () => 0; assert.equal(P1.raus(0.9, schwach), false); assert.equal(P1.raus(0.7, schwach), true); assert.equal(P1.raus(0.4, () => 1), true); assert.equal(LAUFEN["P2 nur der Bericht verkauft"].raus(0.7, schwach), false);
+});
+test("Berichts-Score: Stufen folgen dem spaeteren Wachstum, Wenden erkannt, ohne Zusammenhang nicht bestanden", () => {
+  const t = welt(0.03), v = vorhersage(t, o), p = produkt(t, v, [1, 1500]); assert.ok(p.test.bestanden, JSON.stringify(p.test).slice(0, 700));
+  const f = Object.values(p.firmen); assert.equal(f.length, 240); assert.ok(f.every((x) => x.score.every((y) => y === null || (y >= 0 && y <= 100)))); assert.ok(f.some((x) => x.wenden.length) && f.some((x) => x.depot.length)); assert.ok(p.kurve.length > 12 && p.kurve[0].length === 6);
+  const z = zufall(3), n = produkt(t, v.map((x) => (x === x ? z() : x)), [1, 1500]); assert.ok(!n.test.bestanden);
 });

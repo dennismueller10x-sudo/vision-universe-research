@@ -241,6 +241,12 @@ wäre stärker empfehlungsnah.
 
 **Stand 14.11.2026 (Owner-Entscheidung, interne Phase):** Der Owner hat bewusst entschieden, einen Gesamtwert (einfacher Durchschnitt der Profilwerte, `vu-profile-mean-1.0.0`) und eine Rangliste nach diesem Wert unter Quant → Aktien zu zeigen, ohne „beste Aktien“ und ohne Empfehlungswortwahl; die Seite liegt hinter dem Research-Passwort, und der Anwalt prüft das im Termin am 16.11.2026.
 
+### Berichts-Score auf der Aktienseite (28.12.2026) – kritisch (niedrig)
+
+Was es ist: Platz 0 bis 100 einer statistischen Schätzung des Wachstums im nächsten Jahr aus SEC-Berichten und gemeldeten Zahlen, für alle gleich, ohne Kurs; Verlauf, Wenden, Datenstand.
+
+Pflichten wie bei den Faktorwerten: Einordnung nur als Lage („Oberstes Fünftel“), kein Urteilswort, keine Kursaussage, kein „Signal“, keine Rangliste „beste Berichte“. Dem Anwalt mit vorlegen.
+
 ### Quant-Setup-Karte („Interessant ab“, „Stop / Ungültig unter“, „Ziel 1/2“, „Chance/Risiko“) – kritisch (hoch)
 
 Was es ist:
