@@ -186,13 +186,13 @@ export function begruender(t, band = [1, 1000], nur = 3) {
   };
   return { schritt, berichte: aus };
 }
-export function produkt(t, sage, band = [1, 1000], gruende = null) {
+export function produkt(t, sage, band = [1, 1000], gruende = null, pruefband = band) {
   const { K, monate, spalten, ids } = t.meta, H = t.meta.horizonte.length, h12 = t.meta.horizonte.indexOf(12), rang = rangIm(t, sage, band), reihe = new Map(), start = []; let o = 0; for (const m of monate) { start.push(o); o += m.n; }
   const zeile = monate.map((m, e) => { const q = new Map(); for (let r = start[e]; r < start[e] + m.n; r++) q.set(t.S[r], r); return q; }), jz = ["ttmUmsatz1", "ttmOp1"].map((k) => spalten.indexOf(k));
   const spaeter = (e, s) => { const r = zeile[e + 12]?.get(s); if (r === undefined) return NaN; const w = jz.map((j) => t.P[r * K + j]).filter(ok); return w.length ? av(w) : NaN; };
   monate.forEach((m, e) => { for (const [s, r] of zeile[e]) if (ok(rang[r])) (reihe.get(s) || reihe.set(s, new Map()).get(s)).set(e, Math.round(rang[r] * 100)); });
   const wenden = [], W = WENDE; for (const [s, q] of reihe) { let sh = -99, st = -99; for (const [e, x] of [...q].sort((a, b) => a[0] - b[0])) { const v = []; for (let i = 1; i <= W.monate; i++) if (q.has(e - i)) v.push(q.get(e - i)); if (!v.length) continue; if (x >= W.hoch && v.some((y) => y < W.vorherUnter) && e - sh >= W.sperre) { wenden.push([s, e, 1]); sh = e; } if (x < W.tief && v.some((y) => y >= W.vorherAb) && e - st >= W.sperre) { wenden.push([s, e, -1]); st = e; } } }
-  const imBand = (e, s) => { const r = zeile[e].get(s); return t.rang[r] >= band[0] && t.rang[r] <= band[1]; }, jahr = (e) => +monate[e].date.slice(0, 4), stufen = {}, je = new Map();
+  const imBand = (e, s) => { const r = zeile[e].get(s); return t.rang[r] >= pruefband[0] && t.rang[r] <= pruefband[1]; }, jahr = (e) => +monate[e].date.slice(0, 4), stufen = {}, je = new Map();
   monate.forEach((m, e) => { for (const [s, r] of zeile[e]) { const x = reihe.get(s)?.get(e); if (x === undefined || !imBand(e, s)) continue; const g = spaeter(e, s), y = t.R[r * H + h12]; const a = je.get(e) || je.set(e, { g: [], y: [] }).get(e); if (ok(g)) { a.g.push(g); ((stufen[jahr(e)] ||= [[], [], [], [], []])[Math.min(4, Math.floor(x / 20))]).push(g); } if (ok(y)) a.y.push(y); } });
   const stufe = (f) => [0, 1, 2, 3, 4].map((i) => av(Object.entries(stufen).filter(([j]) => f(+j)).map(([, z]) => av(z[i])).filter(ok))), jahre = Object.fromEntries(Object.entries(stufen).map(([j, z]) => [j, z.map(av)]));
   const nach = (d) => { const g = [], y = [], je2 = {}; for (const [s, e, q] of wenden) { if (q !== d || !imBand(e, s) || !je.has(e)) continue; const a = spaeter(e, s), b = t.R[zeile[e].get(s) * H + h12]; if (ok(a)) g.push(a - av(je.get(e).g)); if (ok(b)) { const v = b - av(je.get(e).y); y.push(v); (je2[jahr(e)] ||= []).push(v); } } const med = [...y].sort((a, b) => a - b)[y.length >> 1] ?? null; return { ereignisse: g.length, wachstumGegenAlle: av(g), renditeGegenAlle: av(y), renditeMedian: med, vorn: y.filter((v) => v > 0).length / Math.max(1, y.length), jeJahr: Object.fromEntries(Object.entries(je2).map(([j, v]) => [j, [v.length, av(v)]])) }; };
@@ -213,6 +213,11 @@ if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
     const L = fs.readdirSync(dir).filter((x) => /^\d{4}-\d\d-\d\d\.json$/.test(x)).sort().map((x) => JSON.parse(fs.readFileSync(path.join(dir, x), "utf8"))), e = mitlaufAuswertung(t, L), k = L.at(-1);
     fs.writeFileSync(arg("out"), JSON.stringify({ schema: "vu-mitlauf-auswertung-1", label: "Forschung, nicht zertifiziert", monate: e }, null, 1));
     console.log("MITLAUF " + JSON.stringify({ stichtag: neu.stichtag, neuErfasst: !da, gueltig: k.gueltig, titel: k.halten.length, kaeufe: k.neu.length, sha256: crypto.createHash("sha256").update(fs.readFileSync(f)).digest("hex"), listen: L.length, monate: e })); process.exit(0);
+  }
+  /* --breit=1 mit der breiten Tafel: Score fuer die uebrigen Firmen, eigenes Modell, Massstab weiter die 1.000 meistgehandelten; geprueft ab Rang 2.001 (Folgetest T). */
+  if (arg("breit")) {
+    if (!t.meta.breit) throw new Error("Breite Tafel erwartet"); const g = begruender(t), { schema, label, stand, treiber, fakten, test, firmen } = produkt(t, vorhersage(t, { mitModell: g.schritt }), undefined, g.berichte, [2001, 1e9]);
+    for (const f of Object.values(firmen)) f.depot = []; fs.writeFileSync(arg("out"), JSON.stringify({ schema, label, breit: true, stand, treiber, fakten, test, firmen })); console.log("BREIT " + JSON.stringify({ stand, firmen: Object.keys(firmen).length, test })); process.exit(0);
   }
   if (arg("produkt")) { const g = begruender(t), p = produkt(t, vorhersage(t, { mitModell: g.schritt }), undefined, g.berichte); fs.writeFileSync(arg("out"), JSON.stringify(p)); console.log("PRODUKT " + JSON.stringify({ stand: p.stand, firmen: Object.keys(p.firmen).length, berichte: Object.values(p.firmen).reduce((n, f) => n + (f.berichte?.length || 0), 0), monate: p.kurve.length, test: p.test })); process.exit(0); }
   if (arg("laufen")) {

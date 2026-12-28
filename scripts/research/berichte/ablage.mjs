@@ -55,8 +55,9 @@ export async function historieLaden(s3, ziel, art = "historie") {
 }
 /* Grosstafel (gross/tafel.mjs): lizenzierte Kursableitungen, nur privat; meta.json zuletzt, damit ein halber Stand nie gilt. */
 const TAFEL = ["P.bin", "roh.bin", "R.bin", "S.bin", "rang.bin", "bps.bin", "meta.json"];
-export async function tafel(s3, ziel) { for (const x of TAFEL) await s3.put(PRAEFIX + "tafel/" + x + ".gz", zlib.gzipSync(fs.readFileSync(path.join(ziel, x)), { level: 4 }), gz); return { teile: TAFEL.length }; }
-export async function tafelLaden(s3, ziel) { fs.mkdirSync(ziel, { recursive: true }); for (const x of TAFEL) { const b = await s3.get(PRAEFIX + "tafel/" + x + ".gz"); if (!b) throw new Error(x + " fehlt"); fs.writeFileSync(path.join(ziel, x), zlib.gunzipSync(b)); } return { teile: TAFEL.length }; }
+const tafelOrdner = (art) => { if (art && art !== "breit") throw new Error("Unbekannte Tafel: " + art); return PRAEFIX + (art ? "tafel-breit/" : "tafel/"); };
+export async function tafel(s3, ziel, art = "") { for (const x of TAFEL) await s3.put(tafelOrdner(art) + x + ".gz", zlib.gzipSync(fs.readFileSync(path.join(ziel, x)), { level: 4 }), gz); return { teile: TAFEL.length }; }
+export async function tafelLaden(s3, ziel, art = "") { fs.mkdirSync(ziel, { recursive: true }); for (const x of TAFEL) { const b = await s3.get(tafelOrdner(art) + x + ".gz"); if (!b) throw new Error(x + " fehlt"); fs.writeFileSync(path.join(ziel, x), zlib.gunzipSync(b)); } return { teile: TAFEL.length }; }
 /* Mitlauf (gross/kombi.mjs --mitlauf): je Monatsschluss eine Liste, einmal geschrieben und nie geaendert. */
 export async function mitlauf(s3, ziel) { let neu = 0; for (const x of fs.readdirSync(ziel).filter((f) => /^\d{4}-\d\d-\d\d\.json$/.test(f))) { const k = PRAEFIX + "mitlauf/L1/" + x, b = fs.readFileSync(path.join(ziel, x)), alt = await s3.get(k); if (alt) { if (!alt.equals(b)) throw new Error(x + " weicht von der Ablage ab"); continue; } await s3.put(k, b, { contentType: "application/json" }); neu++; } return { neu }; }
 export async function mitlaufLaden(s3, ziel, bis = new Date()) { fs.mkdirSync(ziel, { recursive: true }); let n = 0; for (let d = new Date(Date.UTC(2026, 10, 25)); d <= bis; d.setUTCDate(d.getUTCDate() + 1)) { if (d.getUTCDate() < 25) continue; const x = d.toISOString().slice(0, 10) + ".json", b = await s3.get(PRAEFIX + "mitlauf/L1/" + x); if (b) { fs.writeFileSync(path.join(ziel, x), b); n++; } } return { listen: n }; }
@@ -66,8 +67,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
   else if (process.argv[2] === "auswertung") console.log(JSON.stringify(await auswertung(s3, fs.readFileSync(arg("datei"), "utf8"), arg("name"))));
   else if (process.argv[2] === "historie") console.log(JSON.stringify(await historie(s3, arg("ziel"), arg("art") || "historie")));
   else if (process.argv[2] === "historie-laden") console.log(JSON.stringify(await historieLaden(s3, arg("ziel"), arg("art") || "historie")));
-  else if (process.argv[2] === "tafel") console.log(JSON.stringify(await tafel(s3, arg("ziel"))));
-  else if (process.argv[2] === "tafel-laden") console.log(JSON.stringify(await tafelLaden(s3, arg("ziel"))));
+  else if (process.argv[2] === "tafel") console.log(JSON.stringify(await tafel(s3, arg("ziel"), arg("art"))));
+  else if (process.argv[2] === "tafel-laden") console.log(JSON.stringify(await tafelLaden(s3, arg("ziel"), arg("art"))));
   else if (process.argv[2] === "mitlauf") console.log(JSON.stringify(await mitlauf(s3, arg("ziel"))));
   else if (process.argv[2] === "mitlauf-laden") console.log(JSON.stringify(await mitlaufLaden(s3, arg("ziel"))));
   else { console.error("texte, auswertung, historie oder historie-laden"); process.exit(2); }

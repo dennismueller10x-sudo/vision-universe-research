@@ -68,7 +68,7 @@ on:
         options: [portfolios, holdout-quant, ema-cluster-dev, ema-cluster-archive, ema-cluster-complete, backtest2-smoke, backtest2, backtest2-survivors, merkmale-smoke, merkmale, merkmale-berichte, merkmale-domino, merkmale-tafel, merkmale-wf-smoke, merkmale-wf, quant-varianten, quant-monitor, merkmale-trader-smoke, merkmale-trader, merkmale-familie-smoke, merkmale-familie, merkmale-ereignis-smoke, merkmale-ereignis, merkmale-traderwf-smoke, merkmale-traderwf, merkmale-rueckkauf-smoke, merkmale-rueckkauf, merkmale-laufen-smoke, merkmale-laufen, merkmale-laufenwf-smoke, merkmale-laufenwf, merkmale-nachlauf-smoke, merkmale-nachlauf, merkmale-ziel20-smoke, merkmale-ziel20, merkmale-grosssuche-smoke, merkmale-grosssuche, merkmale-konzentriert-smoke, merkmale-konzentriert, merkmale-monatslauf-smoke, merkmale-monatslauf, merkmale-quantstufen-smoke, merkmale-quantstufen, merkmale-mom2-smoke, merkmale-mom2-final, merkmale-ki-smoke, merkmale-ki, merkmale-bausteine, merkmale-universen, merkmale-treffer, merkmale-elliott, elliott-depot, elliott-lernrunde, elliott-ki, elliott-ki2, elliott-ki3]
       ema_archive_metadata: {description: 'EMA-Archiv/Vervollstaendigung: Pruefsummen und verschluesselte Dateischluessel, keine Klartextschluessel', required: false, default: '', type: string}
       reviewer_public_key_b64: {description: 'portfolio: Nur holdout-quant: oeffentlicher RSA-Schluessel (PEM, base64 in einer Zeile) der Steuerung', required: false, default: '', type: string}
-      phase: {description: 'labor: dev, test, holdout, qi-smoke oder qi (Studie Qualitaet + Insider); berichte: leer = Pilot, breit, rest, welt, welt-nach:KUERZEL,KUERZEL, neu, anlagen, ablage, historie, kunden, suche, suche-klein, suche-branche, these, these-folge, these-pool, these-profil, these-voraus, these-kombi, these-kombi-haerte, these-kombi-faelle, these-kombi-laufen, these-kombi-produkt, these-makro oder these-mitlauf', required: false, default: dev}
+      phase: {description: 'labor: dev, test, holdout, qi-smoke oder qi (Studie Qualitaet + Insider); berichte: leer = Pilot, breit, rest, welt, welt-nach:KUERZEL,KUERZEL, neu, anlagen, ablage, historie, kunden, suche, suche-klein, suche-branche, these, these-folge, these-pool, these-profil, these-voraus, these-kombi, these-kombi-haerte, these-kombi-faelle, these-kombi-laufen, these-kombi-produkt, these-makro, these-breit oder these-mitlauf', required: false, default: dev}
       max_weeks: {description: 'elliott-register: Hoechstens so viele fehlende Wochen nachholen (1-4)', default: '2'}
       job: {description: 'vorsorge-etf: probe | euprobe | nport | fundamentals', default: probe}
       limit: {description: 'etf-universum: Hoechstzahl neu abgefragter Ticker (0 = alle)', default: '0'}
@@ -581,6 +581,11 @@ jobs:
             node --max-old-space-size=14336 scripts/research/gross/tafel.mjs --work-dir "$RUNNER_TEMP/canonical-history" \
               --delisted-dir "$DELISTED_DIR" --delisted-raw-dir "$DELISTED_RAW_DIR" --fundamentals "$RUNNER_TEMP/pit-fundamentals" --texte "$RUNNER_TEMP/historie" \
               --quartale "$RUNNER_TEMP/quartale.json" $([ -d "$RUNNER_TEMP/kunden" ] && echo "--kunden $RUNNER_TEMP/kunden") --out "$RUNNER_TEMP/tafel" | grep '^TAFEL ' | tee "$RUNNER_TEMP/tafel.txt"
+            # Zweite Tafel mit allen Titeln, nur fuer die Anzeige des Berichts-Scores (Folgetest T). Scheitert sie, bleibt die erste gueltig.
+            node --max-old-space-size=14336 scripts/research/gross/tafel.mjs --breit --work-dir "$RUNNER_TEMP/canonical-history" \
+              --delisted-dir "$DELISTED_DIR" --delisted-raw-dir "$DELISTED_RAW_DIR" --fundamentals "$RUNNER_TEMP/pit-fundamentals" --texte "$RUNNER_TEMP/historie" \
+              --quartale "$RUNNER_TEMP/quartale.json" $([ -d "$RUNNER_TEMP/kunden" ] && echo "--kunden $RUNNER_TEMP/kunden") --out "$RUNNER_TEMP/tafel-breit" | grep '^TAFEL ' | tee -a "$RUNNER_TEMP/tafel.txt" \
+              || { echo "::warning::Breite Tafel fehlt"; rm -rf "$RUNNER_TEMP/tafel-breit"; }
             mkdir -p "$RUNNER_TEMP/backtest2/upload"; cp "$RUNNER_TEMP/tafel.txt" "$RUNNER_TEMP/backtest2/upload/"
             rm -rf "$RUNNER_TEMP/priv" "$RUNNER_TEMP/canonical-history"
             exit 0
@@ -665,6 +670,7 @@ jobs:
         run: |
           set -euo pipefail
           node scripts/research/berichte/ablage.mjs tafel --ziel="$RUNNER_TEMP/tafel"
+          if [ -d "$RUNNER_TEMP/tafel-breit" ]; then node scripts/research/berichte/ablage.mjs tafel --art=breit --ziel="$RUNNER_TEMP/tafel-breit"; fi
 
       - uses: actions/upload-artifact@v4
         if: startsWith(steps.m.outputs.mode, 'backtest2') || startsWith(steps.m.outputs.mode, 'merkmale')
@@ -2580,6 +2586,7 @@ jobs:
           node-version: '22'
       - name: Tafel laden
         env:
+          PHASE: ${{ inputs.phase }}
           VU_HISTORY_S3_ENDPOINT: ${{ secrets.VU_HISTORY_S3_ENDPOINT }}
           VU_HISTORY_S3_BUCKET: ${{ secrets.VU_HISTORY_S3_BUCKET }}
           VU_HISTORY_S3_REGION: ${{ secrets.VU_HISTORY_S3_REGION }}
@@ -2589,6 +2596,7 @@ jobs:
           set -euo pipefail
           node --test scripts/research/gross/these.test.mjs scripts/research/gross/gewinnerpool.test.mjs scripts/research/gross/vorauszahlung.test.mjs scripts/research/gross/ki.test.mjs
           node scripts/research/berichte/ablage.mjs tafel-laden --ziel="$RUNNER_TEMP/tafel"
+          case "$PHASE" in these-mitlauf|these-breit) node scripts/research/berichte/ablage.mjs tafel-laden --art=breit --ziel="$RUNNER_TEMP/tafel-breit" || { [ "$PHASE" = these-mitlauf ] && rm -rf "$RUNNER_TEMP/tafel-breit"; } ;; esac
       # phase=these-pool: Folgetest E (Depot aus den Verdreifacher-Regeln) und Gewinner-Studie mit Gegenrechnung.
       - name: Verdreifacher-Regeln als Depot pruefen
         if: inputs.phase == 'these-pool'
@@ -2652,10 +2660,12 @@ jobs:
           node scripts/research/berichte/ablage.mjs mitlauf --ziel="$RUNNER_TEMP/mitlauf"
       # Erst nach der festgehaltenen Liste: Berichts-Score fuer die Aktienseite (Job berichte-score committet ihn).
       - name: Berichts-Score rechnen
-        if: inputs.phase == 'these-mitlauf'
+        if: inputs.phase == 'these-mitlauf' || inputs.phase == 'these-breit'
         run: |
           set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/aus"
           node --max-old-space-size=13000 scripts/research/gross/kombi.mjs --tafel="$RUNNER_TEMP/tafel" --produkt=1 --out="$RUNNER_TEMP/aus/score.json"
+          if [ -d "$RUNNER_TEMP/tafel-breit" ]; then node --max-old-space-size=13000 scripts/research/gross/kombi.mjs --tafel="$RUNNER_TEMP/tafel-breit" --breit=1 --out="$RUNNER_TEMP/aus/breit.json"; fi
       - name: These pruefen
         if: inputs.phase == 'these' || inputs.phase == 'these-folge'
         env:
@@ -2696,7 +2706,7 @@ jobs:
           LAUF: ${{ github.run_id }}
         run: |
           set -euo pipefail
-          node products/aktie/producer/build-berichte-score.mjs --ein="$RUNNER_TEMP/ein/score.json"
+          node products/aktie/producer/build-berichte-score.mjs --ein="$RUNNER_TEMP/ein/score.json" $([ -f "$RUNNER_TEMP/ein/breit.json" ] && echo "--breit=$RUNNER_TEMP/ein/breit.json")
           curl -fsS --retry 4 --retry-all-errors -m 120 https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.xml -o "$RUNNER_TEMP/ecb.xml"
           node products/portfolios/producer/build-bericht-kurs.mjs --ein="$RUNNER_TEMP/ein/score.json" --ecb="$RUNNER_TEMP/ecb.xml"
           node --test products/aktie/tests/berichte.test.mjs products/portfolios/tests/bericht-kurs.test.mjs

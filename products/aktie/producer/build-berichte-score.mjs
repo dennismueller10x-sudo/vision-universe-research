@@ -3,7 +3,8 @@
    Zahlen (ohne Kurs) unter den 1.000 meistgehandelten US-Aktien, Verlauf je Monat, Wenden und die groessten Veraenderungen der Zahlen.
    Eingabe: Ergebnis von scripts/research/gross/kombi.mjs --produkt=1 (research.yml, phase these-kombi-produkt); Pruefung: PROTOKOLL.md, Folgetest Q.
    Nur Aktien mit Berichtskarte. Ohne bestandene Pruefung wird nichts geschrieben.
-   Aufruf: node products/aktie/producer/build-berichte-score.mjs --ein=kombi.json [--out=aktie/berichte-score] */
+   --breit: Ergebnis von kombi.mjs --breit=1 fuer Firmen ausserhalb der Tafel; ergaenzt nur, ersetzt nie (Folgetest T).
+   Aufruf: node products/aktie/producer/build-berichte-score.mjs --ein=kombi.json [--breit=breit.json] [--out=aktie/berichte-score] */
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
@@ -29,8 +30,14 @@ export function zeilen(d, tickers) {
   }
   return S;
 }
+/** Breite Tafel dazu: nur Firmen ohne eigenen Score, nur mit bestandener Pruefung und gleichem Stand. */
+export function ergaenzt(d, b) {
+  if (!b) return d; if (b.schema !== d.schema || !b.breit || !b.test?.bestanden) { console.log("::warning::Berichts-Score: breite Pruefung nicht bestanden, nur die Tafel gilt"); return d; }
+  if (b.stand !== d.stand || JSON.stringify([b.treiber, b.fakten]) !== JSON.stringify([d.treiber, d.fakten])) throw new Error("Berichts-Score: breite Tafel passt nicht zum Stand");
+  return { ...d, firmen: { ...b.firmen, ...d.firmen } };
+}
 if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
-  const arg = (n, v) => (process.argv.find((x) => x.startsWith("--" + n + "=")) || "").slice(n.length + 3) || v, out = arg("out", "aktie/berichte-score"), d = JSON.parse(fs.readFileSync(arg("ein"), "utf8"));
+  const arg = (n, v) => (process.argv.find((x) => x.startsWith("--" + n + "=")) || "").slice(n.length + 3) || v, out = arg("out", "aktie/berichte-score"), d = ergaenzt(JSON.parse(fs.readFileSync(arg("ein"), "utf8")), arg("breit") ? JSON.parse(fs.readFileSync(arg("breit"), "utf8")) : null);
   const T = JSON.parse(fs.readFileSync("aktie/berichte/index.json", "utf8")).ticker, S = zeilen(d, T), V = verlauf(d, T), raus = arg("verlauf", "aktie/berichte-verlauf");
   if (Object.keys(V).length < Object.keys(S).length * 0.9) throw new Error("Berichts-Score: Gruende je Bericht fehlen");
   const lege = (dir, X, kopf) => { fs.mkdirSync(dir, { recursive: true }); for (const f of fs.readdirSync(dir)) if (f.endsWith(".json") && f !== "index.json" && !X[f.slice(0, -5)]) fs.unlinkSync(path.join(dir, f)); for (const [k, z] of Object.entries(X)) fs.writeFileSync(path.join(dir, k + ".json"), JSON.stringify({ ...kopf, firmen: z }) + "\n"); };

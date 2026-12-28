@@ -76,6 +76,7 @@ export function tafel(m, bundleOf, cikOf, { texte, quartale, zulieferer = null, 
   });
   return { meta: { schema: "vu-grosstafel-1", label: "Forschung, nicht zertifiziert", N, K, spalten, stetig, flaggen: [...FLAGGEN, ...muster.map((x) => "M_" + x)], horizonte: HORIZONTE, monate, ids: m.ids }, P, roh, R, S, rang, bps };
 }
+export const BREIT = Object.freeze({ maxRank: 1e9, minPrice: 1 });
 export const TEILE = Object.freeze({ P: Float32Array, roh: Float32Array, R: Float32Array, S: Int32Array, rang: Int32Array, bps: Float32Array });
 export function schreiben(dir, t) { fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(path.join(dir, "meta.json"), JSON.stringify(t.meta)); for (const k of Object.keys(TEILE)) fs.writeFileSync(path.join(dir, k + ".bin"), new Uint8Array(t[k].buffer, t[k].byteOffset, t[k].byteLength)); }
 export function lesen(dir) { const t = { meta: JSON.parse(fs.readFileSync(path.join(dir, "meta.json"), "utf8")) }; for (const [k, A] of Object.entries(TEILE)) { const b = fs.readFileSync(path.join(dir, k + ".bin")); t[k] = new A(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength)); } return t; }
@@ -92,7 +93,8 @@ async function main() {
   /* Der letzte Monatsschluss kommt mit, auch wenn seine Renditen noch offen sind (Mitlauf, kombi.mjs --mitlauf). */
   a.latest = true; const { m, bench, diagnostics, bundleOf, cikOf } = loadInputs(a), titel = new Map();
   for (let s = 0; s < m.S; s++) { const c = cikOf(s); if (c) (titel.get(c) || titel.set(c, []).get(c)).push(s); }
-  const t = tafel(m, bundleOf, cikOf, { texte, quartale, zulieferer, titelOf: (c) => titel.get(c), bench }); t.meta.datenstand = diagnostics.dataFingerprint;
+  /* --breit: alle Titel ab 1 Dollar, nur fuer die Anzeige des Berichts-Scores (PROTOKOLL.md, Folgetest T). Die Tafel der Studien bleibt bei Rang 1 bis 2.000. */
+  const breit = process.argv.includes("--breit"), t = tafel(m, bundleOf, cikOf, { texte, quartale, zulieferer, titelOf: (c) => titel.get(c), bench, ...(breit ? { universe: BREIT } : {}) }); t.meta.breit = breit; t.meta.datenstand = diagnostics.dataFingerprint;
   /* Branche (SIC der SEC, heutiger bzw. letzter Stand) je Titel in der Reihenfolge von meta.ids. */
   const F = JSON.parse(fs.readFileSync(path.join(a.fundamentals, "index.json"), "utf8")).issuers; t.meta.sic = m.ids.map((_, i) => F[cikOf(i)]?.sic || null);
   if (t.meta.sic.filter(Boolean).length < 0.7 * m.S) throw new Error("Zu wenige Titel mit Branche: " + t.meta.sic.filter(Boolean).length + " von " + m.S);

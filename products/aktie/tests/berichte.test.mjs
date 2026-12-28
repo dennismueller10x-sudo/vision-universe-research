@@ -89,3 +89,10 @@ test("Berichts-Score: Zeilen nur nach bestandener Prüfung, Karte im Fenster, Da
   const dir = new URL("../../../aktie/berichte-score/", import.meta.url), da = readdirSync(dir).filter((k) => k !== "index.json"); assert.ok(da.length > 50); let n = 0;
   for (const k of da) { const z = JSON.parse(readFileSync(new URL(k, dir), "utf8")); assert.equal(z.schema, B.SCHEMA); for (const [t, y] of Object.entries(z.firmen)) { assert.ok(Score.valid(y), t); n++; } } assert.ok(n > 1000);
 });
+
+test("Breite Tafel ergaenzt nur Firmen ohne Score und nur nach bestandener Pruefung", async () => {
+  const { ergaenzt } = await import("../producer/build-berichte-score.mjs"), k = { schema: "vu-berichts-score-1", stand: "2026-11-30", treiber: ["a"], fakten: ["b"], test: { bestanden: true } };
+  const d = { ...k, firmen: { x: 1 } }, b = { ...k, breit: true, firmen: { x: 9, y: 2 } };
+  assert.deepEqual(ergaenzt(d, b).firmen, { x: 1, y: 2 }); assert.equal(ergaenzt(d, null), d); assert.equal(ergaenzt(d, { ...b, test: { bestanden: false } }), d);
+  assert.throws(() => ergaenzt(d, { ...b, stand: "2026-10-30" }), /Stand/);
+});

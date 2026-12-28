@@ -244,3 +244,11 @@ Anlass (Owner, 28.12.2026): Wenn L1 bei steigenden Zinsen seinen Vorsprung verli
 Stufe 1, US-Markt 1965 bis 2012 (dauerhaft 100 %: 9,6 % im Jahr, Sharpe 0,34, tiefster Rückgang −50,3 %): Sieben der neun Regeln lagen in Rendite und Sharpe vorn, am weitesten S9 (10,3 %, 0,45, −24,2 %). Keine übersteht die Korrektur für neun Versuche (kleinstes p 0,028, nach Holm 0,25).
 
 Stufe 2, L1 2013 bis 2026 in Dollar (16,6 %, Sharpe 0,79, −25,3 %): **Acht von neun Regeln machten L1 schlechter,** auch S9 (11,5 %, 0,65, −26,8 %). Nur S5 (Inflation steigt um 1 Punkt gegen das Vorjahr: halbe Quote) lag vorn (17,1 %, 0,89, −22,8 %). S5 zählt nach der Festlegung nicht als bestanden, weil Stufe 1 fehlt; es darf unverändert neben L1 beobachtet werden, ohne das Musterdepot zu ändern. Zum Vergleich: S&P 500 14,0 %, Sharpe 0,85, −23,9 %; L1 hatte also mehr Rendite, aber je Risiko nicht mehr als der Index.
+
+## Folgetest T: Berichts-Score für die übrigen US-Firmen (festgelegt am 28.12.2026, vor dem ersten Lauf)
+
+Anlass (Owner, 28.12.2026): Berichtskarten gibt es für 4.888 Aktien, den Score nur für 1.583. Grund: Die Tafel endet bei Rang 2.000 nach Handelsumsatz und 5 Dollar Kurs. Eine zweite Tafel (`tafel.mjs --breit`) nimmt alle Titel ab 1 Dollar auf, dasselbe Verfahren lernt darauf neu, und der Maßstab bleibt gleich: Platz unter den 1.000 meistgehandelten Aktien.
+
+- **Bestanden** nur nach den Regeln von Folgetest Q, diesmal an den Titeln ab Rang 2.001: spätere Geschäftszahlen steigen von Stufe zu Stufe (gesamt, bis 2017, ab 2018), oberste Stufe in jedem Jahr vor der untersten, „dreht nach oben“ über und „dreht nach unten“ unter dem Durchschnitt.
+- Ohne Bestehen erscheint für diese Firmen kein Score. Mit Bestehen ergänzt der Lauf nur Firmen, die bisher keinen haben; die bisherigen Scores, L1, Musterdepot und Mitlauf bleiben unverändert.
+- Ausländische Firmen ohne Quartalszahlen bei der SEC (rund 880 Karten) bekommen weiter keinen Score.
