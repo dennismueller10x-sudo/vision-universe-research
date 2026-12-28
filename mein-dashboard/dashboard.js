@@ -523,7 +523,7 @@
     }
     if (!W || !Id || !U || !T) { $('md-loading').hidden = true; return notice('Das Dashboard konnte nicht geladen werden.', 'error'); }
     A.get('/v1/session').then(function (s) {
-      if (!(s.ok && s.data && s.data.authenticated)) return go('/konto/anmelden/?next=' + encodeURIComponent('/mein-dashboard/'));
+      if (!(s.ok && s.data && s.data.authenticated)) return root.location.replace('/konto/anmelden/?next=' + encodeURIComponent('/mein-dashboard/'));
       return Promise.all([A.get('/v1/me'), loadItems()]).then(function (rs) {
         if (rs[0].ok) ctx.me = rs[0].data;
         return loadSummary();

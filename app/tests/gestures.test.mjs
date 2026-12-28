@@ -57,3 +57,37 @@ test('K5: nur deutliche, schnelle, waagrechte Wische wechseln den Tab', () => {
   assert.equal(G.swipeTab(-200, 0, 900), 0, 'zu langsam (Ziehen/Lesen)');
   assert.equal(G.neighbour(['a', 'b', 'c'], 'b', 1), 'c'); assert.equal(G.neighbour(['a', 'b'], 'a', -1), null); assert.equal(G.neighbour(['a'], 'x', 1), null);
 });
+
+// Nachbau eines Browser-Verlaufs: history + location, mit location.replace und Traversieren.
+function fakeWindow() {
+  const list = [{url: '/willkommen/', state: null}]; let i = 0;
+  const history = {get length() { return list.length; }, get state() { return list[i].state; },
+    pushState(state, _t, url) { list.splice(i + 1); list.push({url: url || list[i].url, state}); i++; },
+    replaceState(state, _t, url) { list[i] = {url: url || list[i].url, state}; }};
+  return {win: {history, get location() { return {href: list[i].url}; }}, link(url) { list.splice(i + 1); list.push({url, state: null}); i++; }, replace(url) { list[i] = {url, state: null}; }, go(n) { i += n; }};
+}
+test('Zurueck ohne Navigation API (iOS vor 26.2): Verlauf ueber Produktgrenzen, Ersetzen, Zurueck, Vor', () => {
+  const b = fakeWindow(), mem = {}, store = {getItem: k => mem[k] ?? null, setItem: (k, v) => { mem[k] = v; }};
+  // Jede Seite ist ein neues Dokument: neuer Tracker, gleicher sessionStorage und Verlauf.
+  const {pushState, replaceState} = b.win.history;
+  const load = () => { Object.assign(b.win.history, {pushState, replaceState}); return G.historyTracker(b.win, store); };
+  let t = load(); assert.equal(t.canGoBack, false); assert.equal(t.canGoForward, false);
+  b.link('/quant/#/'); t = load(); assert.equal(t.canGoBack, true, 'erste Seite eines neuen Produkts hat ein Zurueck');
+  b.link('/aktie/#/NVDA'); t = load(); assert.equal(t.entries().length, 3);
+  b.replace('/aktie/#/AMD'); t = load(); assert.equal(t.entries().length, 3, 'location.replace haengt nichts an');
+  assert.deepEqual(t.entries().map(e => e.url), ['/willkommen/', '/quant/#/', '/aktie/#/AMD']);
+  b.win.history.replaceState(null, '', '/aktie/#/AMD/score'); assert.equal(t.currentEntry.index, 2, 'replaceState(null) der Seite verliert die Kennung nicht');
+  b.go(-1); t = load(); assert.equal(t.currentEntry.index, 1); assert.equal(t.canGoForward, true);
+  b.go(-1); t = load(); assert.equal(t.canGoBack, false); b.go(2); t = load(); assert.equal(t.canGoForward, false); assert.equal(t.canGoBack, true);
+  b.go(-2); t = load(); b.link('/news/'); t = load(); assert.deepEqual(t.entries().map(e => e.url), ['/willkommen/', '/news/']);
+  b.win.history.pushState({akSheet: 'x'}, ''); assert.equal(t.currentEntry.index, 2); assert.equal(b.win.history.state.akSheet, 'x');
+});
+test('Ohne Verlauf fuehrt Zurueck eine Ebene hoeher und nie auf dieselbe Seite', () => {
+  assert.equal(G.parentPath('/quant/'), '/quant/'); assert.equal(G.parentPath('/aktie/'), '/willkommen/'); assert.equal(G.parentPath('/konto/anmelden/'), '/willkommen/');
+});
+test('Automatische Weiterleitungen ersetzen den Verlaufseintrag (sonst Zurueck-Falle)', async () => {
+  const read = p => (fsRead(new URL('../../' + p, import.meta.url), 'utf8')), {readFileSync: fsRead} = await import('node:fs');
+  assert.doesNotMatch(read('konto/konto.js'), /[^\w]go\('\/konto\/anmelden/);
+  assert.match(read('mein-dashboard/dashboard.js'), /location\.replace\('\/konto\/anmelden\/\?next=/);
+  assert.match(read('insights/marktbriefing/index.html'), /location\.replace\("\/willkommen\/#marktbriefing"\)/);
+});

@@ -24,7 +24,7 @@ test('Seite: gemeinsame Shell, Theme, noindex, nur eigene Skripte, keine Inline-
 });
 
 test('nur nach Anmeldung, nur bestehende Schnittstellen, keine eigene Datenhaltung', () => {
-  assert.match(code, /A\.get\('\/v1\/session'\)[^]*authenticated[^]*go\('\/konto\/anmelden\/\?next='/, 'ohne Sitzung zur Anmeldung');
+  assert.match(code, /A\.get\('\/v1\/session'\)[^]*authenticated[^]*location\.replace\('\/konto\/anmelden\/\?next='/, 'ohne Sitzung zur Anmeldung');
   const calls = [...code.matchAll(/A\.(get|post|patch)\('([^']+)'/g)].map(m => m[2]).sort();
   // Abmelden liegt seit dem Redesign im Konto (E07, Platz 3 der Leiste), nicht mehr in einer Link-Zeile hier.
   assert.deepEqual([...new Set(calls)], ['/v1/me', '/v1/session', '/v1/watchlist', '/v1/watchlist/import',
