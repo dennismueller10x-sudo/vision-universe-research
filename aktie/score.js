@@ -41,7 +41,7 @@
       for (j = i - 1; j >= Math.max(0, i - 3) && v === null; j--) v = x.score[j];
       var von = K.length && K[0][0] < b[0] ? kursVor(K, b[0]) : null, bis = B[n + 1] ? kursVor(K, B[n + 1][0]) : ende && ende[0] > b[0] ? ende[1] : null;
       return { eingereicht: b[0], monat: b[1], score: x.score[i], vorher: v, themen: Object.keys(b[2]).filter(function (k) { return THEMA[k]; }).map(function (k) { return [k, b[2][k]]; }).sort(function (a, c) { return Math.abs(c[1]) - Math.abs(a[1]); }),
-        fakten: F.map(function (k, q) { return [k, b[3][q]]; }).filter(function (f) { return FAKT[f[0]] && typeof f[1] === "number"; }), kurs: von > 0 && bis > 0 ? bis / von - 1 : null, laufend: !B[n + 1],
+        fakten: F.map(function (k, q) { return [k, b[3][q]]; }).filter(function (f) { return FAKT[f[0]] && typeof f[1] === "number"; }), jahr: B.length > 1 && B.every(function (c, m) { return !m || Date.parse(c[0]) - Date.parse(B[m - 1][0]) > 250 * 864e5; }), kurs: von > 0 && bis > 0 ? bis / von - 1 : null, laufend: !B[n + 1],
         wende: x.wenden.reduce(function (r, w) { return w[0] === b[1] ? w[1] : r; }, 0) };
     }).reverse();
   }
@@ -54,7 +54,7 @@
     var s = z.vorher === null ? null : z.score - z.vorher, mx = Math.max.apply(null, [12].concat(z.themen.map(function (t) { return Math.abs(t[1]); })));
     return '<details class="bs-b' + (z.wende ? " w" : "") + '"' + (offen ? " open" : "") + ' data-bs-b="' + esc(z.monat) + '"><summary><span class="bs-l"><b>' + esc(tag(z.eingereicht)) + "</b><i>" + (z.wende ? '<em class="bs-w">Score dreht nach ' + (z.wende > 0 ? "oben" : "unten") + "</em>" : z.themen.length ? z.themen.slice(0, 2).map(function (t) { return esc(THEMA[t[0]]) + " " + (t[1] > 0 ? "▲" : "▼"); }).join(" · ") : "kaum verändert") + '</i></span><span class="bs-r"><b>' + z.score + "</b><i>" + (s === null ? "" : s > 0 ? "▲ " + s : s < 0 ? "▼ " + -s : "gleich") + '</i></span></summary><div class="bs-d"><p>' + esc(satz(z)) + "</p>" +
       (z.themen.length ? '<div class="bs-t"><h4>Was den Score bewegt hat, in Punkten</h4>' + z.themen.map(function (t) { return '<div><span>' + esc(THEMA[t[0]]) + '</span><u class="' + (t[1] > 0 ? "p" : "m") + '"><i style="width:' + Math.round(Math.abs(t[1]) / mx * 50) + '%"></i></u><b>' + vorzeichen(t[1], 0, "") + "</b></div>"; }).join("") + "</div>" : "") +
-      (z.fakten.length ? '<div class="bs-f"><h4>Im Bericht, gegen das Vorjahr</h4>' + z.fakten.map(function (f) { var a = FAKT[f[0]]; return "<div><span>" + a[0] + "</span><b>" + vorzeichen(Math.round(f[1] * 1000) / 10, 1, a[1] === "%" ? " %" : " Punkte") + "</b></div>"; }).join("") + "</div>" : "") +
+      (z.fakten.length ? '<div class="bs-f"><h4>Im Bericht, gegen das Vorjahr</h4>' + z.fakten.map(function (f) { var a = FAKT[f[0]]; return "<div><span>" + (z.jahr && f[0] === "umsatz" ? "Umsatz im Jahr" : a[0]) + "</span><b>" + vorzeichen(Math.round(f[1] * 1000) / 10, 1, a[1] === "%" ? " %" : " Punkte") + "</b></div>"; }).join("") + "</div>" : "") +
       (z.kurs === null ? "" : '<div class="bs-k"><span>Kurs ' + (z.laufend ? "seit dem Bericht" : "bis zum nächsten Bericht") + "</span><b>" + vorzeichen(Math.round(z.kurs * 1000) / 10, 1, " %") + "</b></div>") + "</div></details>";
   }
   /** Letzter Schluss bis zum Tag. */
