@@ -207,8 +207,8 @@
       active: loc => ({'': 'hedgefonds', investoren: 'investoren', datenbank: 'investoren', aktien: 'aktien', aktie: 'aktien', 'gruppen-kaeufe': 'gruppen', 'smart-money': 'gruppen'}[hashPart(loc, 0)] || null)},
     /* Portfolios: #/<gruppe> filtert die Uebersicht, #/<gruppe>/<id> ist ein Depot (gehoert zur Gruppe). */
     {id: 'portfolios', label: 'Portfolios', match: p => p.startsWith('/portfolios/'),
-      items: [['portfolios','Portfolios','/portfolios/#/','portfolios'],['supertrader','Supertrader','/portfolios/#/supertrader','signals'],['quant','Quant','/portfolios/#/quant','grid'],['ki','KI','/portfolios/#/ki','spark']],
-      active: loc => loc.pathname === '/portfolios/' ? ({'': 'portfolios', supertrader: 'supertrader', quant: 'quant', ki: 'ki'}[hashPart(loc, 0)] || null) : null},
+      items: [['portfolios','Portfolios','/portfolios/#/','portfolios'],['bericht','Bericht','/portfolios/#/bericht','book'],['supertrader','Supertrader','/portfolios/#/supertrader','signals'],['quant','Quant','/portfolios/#/quant','grid'],['ki','KI','/portfolios/#/ki','spark']],
+      active: loc => loc.pathname === '/portfolios/' ? ({'': 'portfolios', bericht: 'bericht', supertrader: 'supertrader', quant: 'quant', ki: 'ki'}[hashPart(loc, 0)] || null) : null},
     /* Mein Bereich (Mockups E02, E07, E08): Start /willkommen/, Ich /mein-dashboard/ (im Dock „Ich“), lokal Gemerktes
        /mein-dashboard/#/gespeichert, Konto /konto/ mit Einstellungen und Abonnement. Bestellweg (Tarife, Kuendigen), Anmeldung,
        Registrierung und Passwort tragen keine Leiste (kein Treffer in match): dort lenkt nichts ab.

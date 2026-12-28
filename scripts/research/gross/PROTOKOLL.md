@@ -223,3 +223,9 @@ Dieses Protokoll sah vor, L1 erst nach bestandenem Mitlauf auf einer Seite zu ze
 ## Gründe je Bericht (Anzeige, kein Test)
 
 Die Score-Seite einer Aktie (`/aktie/#/<T>/score`) zeigt je Bericht, welche Themen den Score bewegt haben (`begruender` in `kombi.mjs`): Jedes Thema wird im selben Modell einzeln zwischen dem Stand vor und nach dem Bericht getauscht, Mittel aus Hin- und Rücktausch, gemessen in Plätzen desselben Monats. Unter 3 Plätzen wird nichts genannt. Der Rest entsteht durch andere Firmen, das jährlich neu gelernte Modell und das Zusammenspiel der Themen.
+
+### Ergebnis Folgetest R (Lauf 52270145835, 28.12.2026): nicht bestanden
+
+Keine der acht Varianten schlägt L1 verlässlich. Vorsprung gegen L1 je Jahr (t): R1 −0,1 % (−0,1), R2 −0,3 % (−0,2), R3 −2,6 % (−1,8), R4 −0,6 % (−0,3), R5 −0,5 % (−0,3), R6 −0,5 % (−1,3), R7 −0,1 % (−0,1), R8 +0,3 % (0,5). R4 hätte 2021 rund 8 Punkte gebracht und 2022 gut 3 gekostet, ab 2018 lag sie zurück. „Halb Tagesgeld bei steigenden Zinsen“ (R1) senkt den größten Rückgang nur von 25,3 auf 23,8 %.
+
+Beschreibend stimmt die Vermutung in der Richtung: Bei steigenden Zinsen lag L1 im Schnitt gleichauf mit dem S&P 500 (+0,2 % im Jahr, 36 Monate), sonst vorn (+4,0 %, 130 Monate); beim Ölpreis +1,3 gegen +3,6 %. Der Unterschied ist statistisch nicht gesichert und lässt sich nicht nutzen. 2021 zählt nach der vorher festgelegten Schwelle nicht als Zinsphase (sie beginnt im Januar 2022), wohl aber als Ölphase. L1 bleibt unverändert, weitere Schwellen werden nicht gesucht.
