@@ -48,7 +48,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
     const c = map[t] || map[t.replace("-", ".")];
     if (c?.cik) { tc[t] = c.cik; bekannt.set(t, new Set(Object.keys(lies("aktie/berichte/" + t + ".json").berichte))); }
   }
-  for (const [t, c] of Object.entries(map)) if (c.status === "RESOLVED" && universum.has(t) && !tc[t]) tc[t] = c.cik;
+  for (const [t, c] of Object.entries(map)) if (["RESOLVED", "PENDING_SUCCESSION_EVIDENCE"].includes(c.status) && universum.has(t) && !tc[t]) tc[t] = c.cik;
   const alle = [];
   for (const q of quartale(heute, seit)) {
     const r = await fetch("https://www.sec.gov/Archives/edgar/full-index/" + q + "/form.idx", { headers: { "User-Agent": ua }, signal: AbortSignal.timeout(120000) });
