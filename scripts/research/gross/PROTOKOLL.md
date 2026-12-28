@@ -106,3 +106,31 @@ Anlass (Owner, 28.12.2026): Die These stimmt mit dem Wissen von morgen; das Geme
 - **Sechs Versuche:** drei Regeln, zwei Bereiche (Rang 1 bis 1.000 und 1.001 bis 2.000).
 - **Bestanden** nur, wenn das Depot sowohl alle Titel des Bereichs als auch die gleich stark schwankenden schlägt (jeweils t ≥ 2, p × 6 < 0,05, vorn bis 2017 und ab 2018 und in mindestens 60 % der Jahre) **und** in beiden Hälften vor derselben Kursregel ohne Bericht liegt. Sonst trägt der Bericht nichts bei. Vergleich mit dem S&P 500, Rendite und Rückgang sind beschreibend.
 - **Vorbehalt:** Dieselben Jahre wurden schon oft durchsucht. Ein bestandener Test geht erst in den Vorwärtstest, nicht auf die Seite.
+
+**Ergebnis J (Lauf 52193317037, 28.12.2026): nicht bestanden.** In derselben Branche liegen Firmen mit Vorauszahlungen nur +1,3 Punkte im Jahr vorn (t 0,8; bis 2017 +0,2, ab 2018 +2,1). Ein guter Teil des Vorsprungs aus H war also die Branche.
+
+**Ergebnis L (Lauf 52193363997, 28.12.2026), Punkte im Jahr nach Kosten, 2013 bis 2026:**
+
+| Bereich, Regel | gegen alle | gegen gleich schwankende (t; p × 6) | gegen Kursregel allein | gegen S&P 500 (t) | bestanden |
+|---|---|---|---|---|---|
+| 1 bis 1.000, L1 Kurs dreht mit | +5,5 | +6,0 (2,9; 0,006) | +4,0 | +3,2 (1,0) | **ja** |
+| 1 bis 1.000, L2 Reaktion | +3,5 | +3,9 (1,6; 0,35) | +2,5 | +1,2 (0,3) | nein |
+| 1 bis 1.000, L3 nicht eingepreist | +3,8 | +4,3 (2,1; 0,15) | +1,8 | +1,5 (0,5) | nein |
+| 1.001 bis 2.000, L1 | +4,7 | +4,5 (2,0; 0,12) | +3,6 | +2,4 (0,7) | nein |
+| 1.001 bis 2.000, L2 | +4,8 | +4,4 (1,9; 0,10) | +4,2 | +2,5 (0,6) | nein |
+| 1.001 bis 2.000, L3 | +4,0 | +3,6 (1,8; 0,13) | +1,6 | +1,6 (0,5) | nein |
+
+L1 hielt im Mittel 138 Titel: 16,6 % im Jahr (alle Titel 10,9 %, S&P 500 14,0 %), tiefster Rückgang −25,3 % (−31,3 %, −23,9 %). Alle sechs Zeilen liegen vor der Kursregel ohne Bericht. **Der Abstand zum S&P 500 ist nicht belastbar** (t 1,0), und nach den vielen früheren Tests auf denselben Jahren ist ein einzelner Treffer auch durch Zufall möglich.
+
+## Folgetest N: Härteprobe für L1 (festgelegt nach L und vor dem ersten Lauf)
+
+`kombi.mjs --haerte=1`, nur L1, Rang 1 bis 1.000. **Bestanden** nur, wenn alle sechs Punkte halten:
+
+1. **Zufall:** 199-mal wird die Vorhersage unter den Titeln vertauscht. Der Vorsprung vor der Kursregel allein muss höher sein als in 95 % dieser Läufe.
+2. **Nachbarn:** 27 Nachbarregeln (Kauf ab 0,7/0,8/0,9, Verkauf unter 0,4/0,5/0,6, Kurs ab 0,4/0,5/0,6) liegen alle vor den gleich stark schwankenden Titeln, im Median mindestens halb so weit wie L1.
+3. **Dreifache Kosten:** Vorsprung bis 2017 und ab 2018 positiv.
+4. **Andere Startwerte des Modells** (drei): je t ≥ 2 und in beiden Hälften positiv.
+5. **Einen Monat später gekauft und verkauft:** t ≥ 1,5, beide Hälften positiv.
+6. **Eigene Branche** als Vergleich (SIC-Hauptgruppe, heutiger Stand): beide Hälften positiv.
+
+Beschreibend: Vergleich mit dem schon gemeldeten Wachstum statt der Vorhersage, die 25 besten Titel, Zahl der Käufe.
