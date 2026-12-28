@@ -68,7 +68,7 @@ on:
         options: [portfolios, holdout-quant, ema-cluster-dev, ema-cluster-archive, ema-cluster-complete, backtest2-smoke, backtest2, backtest2-survivors, merkmale-smoke, merkmale, merkmale-berichte, merkmale-domino, merkmale-tafel, merkmale-wf-smoke, merkmale-wf, quant-varianten, quant-monitor, merkmale-trader-smoke, merkmale-trader, merkmale-familie-smoke, merkmale-familie, merkmale-ereignis-smoke, merkmale-ereignis, merkmale-traderwf-smoke, merkmale-traderwf, merkmale-rueckkauf-smoke, merkmale-rueckkauf, merkmale-laufen-smoke, merkmale-laufen, merkmale-laufenwf-smoke, merkmale-laufenwf, merkmale-nachlauf-smoke, merkmale-nachlauf, merkmale-ziel20-smoke, merkmale-ziel20, merkmale-grosssuche-smoke, merkmale-grosssuche, merkmale-konzentriert-smoke, merkmale-konzentriert, merkmale-monatslauf-smoke, merkmale-monatslauf, merkmale-quantstufen-smoke, merkmale-quantstufen, merkmale-mom2-smoke, merkmale-mom2-final, merkmale-ki-smoke, merkmale-ki, merkmale-bausteine, merkmale-universen, merkmale-treffer, merkmale-elliott, elliott-depot, elliott-lernrunde, elliott-ki, elliott-ki2, elliott-ki3]
       ema_archive_metadata: {description: 'EMA-Archiv/Vervollstaendigung: Pruefsummen und verschluesselte Dateischluessel, keine Klartextschluessel', required: false, default: '', type: string}
       reviewer_public_key_b64: {description: 'portfolio: Nur holdout-quant: oeffentlicher RSA-Schluessel (PEM, base64 in einer Zeile) der Steuerung', required: false, default: '', type: string}
-      phase: {description: 'labor: dev, test, holdout, qi-smoke oder qi (Studie Qualitaet + Insider); berichte: leer = Pilot, breit, rest, welt, welt-nach:KUERZEL,KUERZEL, neu, anlagen, ablage, historie, kunden, suche, suche-klein, suche-branche, these, these-folge, these-pool, these-profil, these-voraus, these-kombi, these-kombi-haerte, these-kombi-faelle, these-kombi-laufen oder these-mitlauf', required: false, default: dev}
+      phase: {description: 'labor: dev, test, holdout, qi-smoke oder qi (Studie Qualitaet + Insider); berichte: leer = Pilot, breit, rest, welt, welt-nach:KUERZEL,KUERZEL, neu, anlagen, ablage, historie, kunden, suche, suche-klein, suche-branche, these, these-folge, these-pool, these-profil, these-voraus, these-kombi, these-kombi-haerte, these-kombi-faelle, these-kombi-laufen, these-kombi-produkt oder these-mitlauf', required: false, default: dev}
       max_weeks: {description: 'elliott-register: Hoechstens so viele fehlende Wochen nachholen (1-4)', default: '2'}
       job: {description: 'vorsorge-etf: probe | euprobe | nport | fundamentals', default: probe}
       limit: {description: 'etf-universum: Hoechstzahl neu abgefragter Ticker (0 = alle)', default: '0'}
@@ -2618,11 +2618,12 @@ jobs:
           HAERTE: ${{ inputs.phase == 'these-kombi-haerte' && '1' || '' }}
           LAUFEN: ${{ inputs.phase == 'these-kombi-laufen' && '1' || '' }}
           FAELLE: ${{ inputs.phase == 'these-kombi-faelle' && 'NVDA,PLTR,TSLA' || '' }}
+          PRODUKT: ${{ inputs.phase == 'these-kombi-produkt' && '1' || '' }}
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/aus"
           node --test scripts/research/gross/kombi.test.mjs
-          node --max-old-space-size=13000 scripts/research/gross/kombi.mjs --tafel="$RUNNER_TEMP/tafel" --out="$RUNNER_TEMP/aus/kombi.json" ${HAERTE:+--haerte=1} ${LAUFEN:+--laufen=1} ${FAELLE:+--faelle="$FAELLE"}
+          node --max-old-space-size=13000 scripts/research/gross/kombi.mjs --tafel="$RUNNER_TEMP/tafel" --out="$RUNNER_TEMP/aus/kombi.json" ${HAERTE:+--haerte=1} ${LAUFEN:+--laufen=1} ${FAELLE:+--faelle="$FAELLE"} ${PRODUKT:+--produkt=1}
       # phase=these-mitlauf: Vorwaertstest von L1, monatlich (historie am 5., Tafel und Mitlauf am 6.); Listen nur privat, Log ohne Kuerzel.
       - name: Mitlauf Bericht und Kurs
         if: inputs.phase == 'these-mitlauf'

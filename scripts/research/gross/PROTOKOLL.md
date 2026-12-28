@@ -183,3 +183,13 @@ Anlass: O zeigt frühe Verkäufe bei weiter starkem Bericht. `kombi.mjs --laufen
 | P2 nur der Bericht verkauft | +3,8 (2,2; 0,20) | −2,1 (+0,5, −3,6) | 14,3 % | −36,0 % |
 
 Bei den drei bekannten Namen hätte P2 mehr gebracht (Nvidia 27- statt 21-fach, Tesla 19- statt 6-fach, Palantir 12- statt 6-fach), bei den späteren Halbierern verdoppelte sich der Verlust im Depot aber (Median −40 % statt −18 %). Der frühe Verkauf ist der Preis für den Schutz vor den Verlierern. Weitere Verkaufsvarianten auf denselben Jahren werden nicht gesucht.
+
+## Berichts-Score und Folgetest Q (festgelegt am 28.12.2026, vor dem ersten Lauf)
+
+Anlass (Owner, 28.12.2026): Niemand liest 5.000 Berichte. Der Kunde soll sehen, wie stark ein Bericht ist und **wann er dreht**. Die Regel L1 rechnet das längst aus (Vorhersage aus Berichten und Zahlen, ohne Kurs); der Score macht es sichtbar. Der Quant-Score bleibt unverändert, er misst etwas anderes (Kennzahlen samt Bewertung und Kurs).
+
+- **Berichts-Score 0 bis 100:** Platz der Vorhersage unter den 1.000 meistgehandelten US-Aktien. 80 und mehr ist genau die Stufe „Bericht stark“ von L1, unter 50 die Ausstiegsgrenze. Je Jahr nur aus damals Bekanntem gelernt.
+- **Dreht nach oben:** Score ab 80, in den sechs Monaten davor mindestens einmal unter 60. **Dreht nach unten:** Score unter 50, in den sechs Monaten davor mindestens einmal ab 80. Je Aktie höchstens ein Ereignis je Richtung in zwölf Monaten.
+- **Folgetest Q, was der Score verspricht (`kombi.mjs --produkt=1`):** (1) Das Geschäft wächst in den zwölf Monaten danach in der Reihenfolge der fünf Score-Stufen (Rang des Umsatz- und Betriebsgewinnwachstums), in beiden Hälften und jedem Jahr oberste vor unterster Stufe. (2) Nach „dreht nach oben“ liegt das spätere Wachstum über dem Durchschnitt, nach „dreht nach unten“ darunter. **Bestanden** nur mit beidem; dann darf der Score als Einschätzung des Geschäfts gezeigt werden.
+- **Nur beschreibend:** Rendite in zwölf Monaten nach beiden Wenden gegen alle Titel. Daraus wird keine neue Kaufregel; L1 bleibt eingefroren.
+- **Musterdepot in Euro:** Monatswerte von L1 und S&P 500 (Gesamtrendite), umgerechnet mit dem EZB-Referenzkurs zum selben Stichtag. Einmal gerechnet, Zeitraum wie L (ab dem ersten Monat mit Vorhersage).
