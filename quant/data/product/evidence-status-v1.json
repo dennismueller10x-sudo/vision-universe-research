@@ -1,6 +1,6 @@
 {
  "schemaVersion": "evidence-status-1.0.0",
- "generatedAt": "2026-12-27T11:15:12.314Z",
+ "generatedAt": "2026-12-28T12:55:37.739Z",
  "kinds": [
   {
    "id": "HISTORICAL_REPLAY",
@@ -35,21 +35,21 @@
     "outOfSample": "nicht anwendbar - beschreibt, prüft keine Regel"
    },
    "coverage": {
-    "universe": 5323,
-    "covered": 5037,
-    "available": 4039,
+    "universe": 5315,
+    "covered": 5028,
+    "available": 4028,
     "sufficient": {
-     "m1": 1930,
-     "m3": 1849,
-     "m6": 1794,
-     "m12": 1718
+     "m1": 1929,
+     "m3": 1848,
+     "m6": 1793,
+     "m12": 1716
     },
     "broad": {
      "m6": 654
     },
     "reasons": {
-     "NOT_COVERED": 286,
-     "NO_PRICE_CONDITION_TODAY": 961,
+     "NOT_COVERED": 287,
+     "NO_PRICE_CONDITION_TODAY": 963,
      "NO_COMPARABLE_CASE": 37
     }
    }
@@ -78,10 +78,10 @@
     }
    },
    "trust": {
-    "sample": 927462,
+    "sample": 926562,
     "period": [
      "1992-01-31",
-     "2026-12-25"
+     "2026-12-24"
     ],
     "costs": {
      "roundTripBps": 20,
@@ -130,7 +130,7 @@
      "id": "PIT_FUNDAMENTALS",
      "label": "Fundamentaldaten zeitpunktgenau",
      "required": "datierbar je Wert",
-     "measured": "4932 von 5753 Titeln",
+     "measured": "4924 von 5746 Titeln",
      "state": "PASS"
     },
     {
@@ -263,8 +263,8 @@
     {
      "id": "MOMENTUM_IMPROVED",
      "trust": "LIMITED",
-     "n": 87120,
-     "titles": 4852,
+     "n": 87030,
+     "titles": 4844,
      "displayAllowed": true,
      "failed": [
       "survivorship",
@@ -274,8 +274,8 @@
     {
      "id": "MOMENTUM_DETERIORATED",
      "trust": "LIMITED",
-     "n": 86906,
-     "titles": 4849,
+     "n": 86814,
+     "titles": 4841,
      "displayAllowed": true,
      "failed": [
       "oos",
@@ -287,8 +287,8 @@
     {
      "id": "TREND_UP",
      "trust": "LIMITED",
-     "n": 84416,
-     "titles": 4827,
+     "n": 84325,
+     "titles": 4819,
      "displayAllowed": true,
      "failed": [
       "survivorship",
@@ -298,8 +298,8 @@
     {
      "id": "TREND_DOWN",
      "trust": "LIMITED",
-     "n": 83961,
-     "titles": 4818,
+     "n": 83875,
+     "titles": 4810,
      "displayAllowed": true,
      "failed": [
       "oos",
@@ -312,8 +312,8 @@
     {
      "id": "NEW_52W_HIGH",
      "trust": "LIMITED",
-     "n": 55291,
-     "titles": 4625,
+     "n": 55231,
+     "titles": 4618,
      "displayAllowed": true,
      "failed": [
       "oos",
@@ -337,21 +337,21 @@
    "setupRules": 9
   },
   "HISTORICAL_REPLAY_COVERAGE": {
-   "universe": 5323,
-   "covered": 5037,
-   "available": 4039,
+   "universe": 5315,
+   "covered": 5028,
+   "available": 4028,
    "sufficient": {
-    "m1": 1930,
-    "m3": 1849,
-    "m6": 1794,
-    "m12": 1718
+    "m1": 1929,
+    "m3": 1848,
+    "m6": 1793,
+    "m12": 1716
    },
    "broad": {
     "m6": 654
    },
    "reasons": {
-    "NOT_COVERED": 286,
-    "NO_PRICE_CONDITION_TODAY": 961,
+    "NOT_COVERED": 287,
+    "NO_PRICE_CONDITION_TODAY": 963,
     "NO_COMPARABLE_CASE": 37
    }
   }
