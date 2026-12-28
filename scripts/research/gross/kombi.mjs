@@ -149,6 +149,26 @@ export function mitlaufAuswertung(t, staende, band = [1, 1000]) {
   }
   return aus;
 }
+/** Berichts-Score (0 bis 100, Platz unter Rang 1 bis 1.000), Wenden und Folgetest Q; dazu die Monatswerte von L1. Vorgabe in PROTOKOLL.md. */
+export const WENDE = Object.freeze({ hoch: 80, vorherUnter: 60, tief: 50, vorherAb: 80, monate: 6, sperre: 12 });
+export const TREIBER = Object.freeze(["ttmUmsatz1", "ttmOp1", "umsatzSchub", "grossMargin", "netMargin", "roe", "fcfMargin", "fcfDelta", "vorauszahlung", "forschung", "investitionQuote", "aktienDelta", "neueRisiken", "last"]);
+export function produkt(t, sage, band = [1, 1000]) {
+  const { K, monate, spalten, ids } = t.meta, H = t.meta.horizonte.length, h12 = t.meta.horizonte.indexOf(12), rang = rangIm(t, sage, band), reihe = new Map(), start = []; let o = 0; for (const m of monate) { start.push(o); o += m.n; }
+  const zeile = monate.map((m, e) => { const q = new Map(); for (let r = start[e]; r < start[e] + m.n; r++) q.set(t.S[r], r); return q; }), jz = ["ttmUmsatz1", "ttmOp1"].map((k) => spalten.indexOf(k));
+  const spaeter = (e, s) => { const r = zeile[e + 12]?.get(s); if (r === undefined) return NaN; const w = jz.map((j) => t.P[r * K + j]).filter(ok); return w.length ? av(w) : NaN; };
+  monate.forEach((m, e) => { for (const [s, r] of zeile[e]) if (ok(rang[r])) (reihe.get(s) || reihe.set(s, new Map()).get(s)).set(e, Math.round(rang[r] * 100)); });
+  const wenden = [], W = WENDE; for (const [s, q] of reihe) { let sh = -99, st = -99; for (const [e, x] of [...q].sort((a, b) => a[0] - b[0])) { const v = []; for (let i = 1; i <= W.monate; i++) if (q.has(e - i)) v.push(q.get(e - i)); if (!v.length) continue; if (x >= W.hoch && v.some((y) => y < W.vorherUnter) && e - sh >= W.sperre) { wenden.push([s, e, 1]); sh = e; } if (x < W.tief && v.some((y) => y >= W.vorherAb) && e - st >= W.sperre) { wenden.push([s, e, -1]); st = e; } } }
+  const imBand = (e, s) => { const r = zeile[e].get(s); return t.rang[r] >= band[0] && t.rang[r] <= band[1]; }, jahr = (e) => +monate[e].date.slice(0, 4), stufen = {}, je = new Map();
+  monate.forEach((m, e) => { for (const [s, r] of zeile[e]) { const x = reihe.get(s)?.get(e); if (x === undefined || !imBand(e, s)) continue; const g = spaeter(e, s), y = t.R[r * H + h12]; const a = je.get(e) || je.set(e, { g: [], y: [] }).get(e); if (ok(g)) { a.g.push(g); ((stufen[jahr(e)] ||= [[], [], [], [], []])[Math.min(4, Math.floor(x / 20))]).push(g); } if (ok(y)) a.y.push(y); } });
+  const stufe = (f) => [0, 1, 2, 3, 4].map((i) => av(Object.entries(stufen).filter(([j]) => f(+j)).map(([, z]) => av(z[i])).filter(ok))), jahre = Object.fromEntries(Object.entries(stufen).map(([j, z]) => [j, z.map(av)]));
+  const nach = (d) => { const g = [], y = [], je2 = {}; for (const [s, e, q] of wenden) { if (q !== d || !imBand(e, s) || !je.has(e)) continue; const a = spaeter(e, s), b = t.R[zeile[e].get(s) * H + h12]; if (ok(a)) g.push(a - av(je.get(e).g)); if (ok(b)) { const v = b - av(je.get(e).y); y.push(v); (je2[jahr(e)] ||= []).push(v); } } const med = [...y].sort((a, b) => a - b)[y.length >> 1] ?? null; return { ereignisse: g.length, wachstumGegenAlle: av(g), renditeGegenAlle: av(y), renditeMedian: med, vorn: y.filter((v) => v > 0).length / Math.max(1, y.length), jeJahr: Object.fromEntries(Object.entries(je2).map(([j, v]) => [j, [v.length, av(v)]])) }; };
+  const steigt = (a) => a.every((x, i) => i === 0 || x > a[i - 1]), q = { stufen: stufe(() => true), bis2017: stufe((j) => j <= 2017), ab2018: stufe((j) => j >= 2018), jahre, hoch: nach(1), runter: nach(-1) };
+  q.bestanden = steigt(q.stufen) && steigt(q.bis2017) && steigt(q.ab2018) && Object.values(jahre).every((z) => z[4] > z[0]) && q.hoch.wachstumGegenAlle > 0 && q.runter.wachstumGegenAlle < 0;
+  const tr = TREIBER.filter((k) => spalten.includes(k)), wert = (r) => (r === undefined ? null : tr.map((k) => { const x = t.P[r * K + spalten.indexOf(k)]; return ok(x) ? Math.round(x * 100) : null; })), L = monate.length - 1, wer = [];
+  const d = depot(t, rang, REGELN["L1 Kurs dreht mit"], "beides", band, { wer }), firmen = {};
+  for (const [s, m] of reihe) { const e = Math.max(...m.keys()); if (L - e > 2) continue; const ab = Math.min(...m.keys()), w = wenden.filter((x) => x[0] === s); firmen[ids[s]] = { ab: monate[ab].date.slice(0, 7), score: Array.from({ length: e - ab + 1 }, (_, i) => m.get(ab + i) ?? null), wenden: w.map(([, x, r]) => [monate[x].date.slice(0, 7), r]), jetzt: wert(zeile[e].get(s)), vorJahr: wert(zeile[e - 12]?.get(s)), depot: wer.map((x, i) => (x.has(s) ? i : -1)).filter((i) => i >= 0 && (!wer[i - 1]?.has(s) || !wer[i + 1]?.has(s))).map((i) => monate[i].date) }; }
+  return { schema: "vu-berichts-score-1", label: "Forschung, nicht zertifiziert", stand: monate[L].date, treiber: tr, spalten, test: q, kurve: d.map((x, i) => x && [x.monat, monate[i + 1]?.date ?? null, x.netto, x.alle, x.spy, x.titel]).filter(Boolean), firmen };
+}
 if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
   const arg = (n) => (process.argv.find((x) => x.startsWith("--" + n + "=")) || "").slice(n.length + 3), t = lesen(arg("tafel"));
   if (arg("mitlauf")) {
@@ -158,6 +178,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
     fs.writeFileSync(arg("out"), JSON.stringify({ schema: "vu-mitlauf-auswertung-1", label: "Forschung, nicht zertifiziert", monate: e }, null, 1));
     console.log("MITLAUF " + JSON.stringify({ stichtag: neu.stichtag, neuErfasst: !da, gueltig: k.gueltig, titel: k.halten.length, kaeufe: k.neu.length, sha256: crypto.createHash("sha256").update(fs.readFileSync(f)).digest("hex"), listen: L.length, monate: e })); process.exit(0);
   }
+  if (arg("produkt")) { const p = produkt(t, vorhersage(t)); fs.writeFileSync(arg("out"), JSON.stringify(p)); console.log("PRODUKT " + JSON.stringify({ stand: p.stand, firmen: Object.keys(p.firmen).length, monate: p.kurve.length, test: p.test })); process.exit(0); }
   if (arg("laufen")) {
     const v = vorhersage(t), e = laufen(t, v), f = Object.fromEntries(Object.entries(LAUFEN).map(([k, regel]) => { const x = faelle(t, v, ["NVDA", "PLTR", "TSLA"].map((x) => securityIdForTicker(x)), [1, 1000], regel); return [k, { einzeln: x.einzeln.map(({ verlauf, ...y }) => y), sprung: x.sprung, absturz: x.absturz }]; }));
     fs.writeFileSync(arg("out"), JSON.stringify({ schema: "vu-kombi-laufen-1", label: "Forschung, nicht zertifiziert", ergebnis: e, faelle: f }, null, 1)); for (const x of e) console.log("LAUFEN " + JSON.stringify(x)); process.exit(0);
