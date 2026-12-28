@@ -290,7 +290,9 @@
   function bars(data, o) {
     var x = o || {}, d = (data || []).filter(function (r) { return r && isNum(r[1]); });
     if (!d.length) return "";
-    var w = x.width || 354, h = x.height || 150, mx = Math.max.apply(null, d.map(function (r) { return Math.max(0, r[1]); })) || 1, bw = w / d.length;
+    /* Ab Tablet zeichnet die Grafik in echter Breite, sonst wachsen Schrift und Höhe mit der Seite mit. */
+    var vw = (typeof window !== "undefined" && window.innerWidth) || 0;
+    var w = x.width || (vw >= 761 ? Math.min(1180, vw - 76) : 354), h = x.height || 150, mx = Math.max.apply(null, d.map(function (r) { return Math.max(0, r[1]); })) || 1, bw = w / d.length;
     return '<svg class="vu-bars" viewBox="0 0 ' + w + " " + (h + 18) + '" role="img" aria-label="' + esc(x.label || "Balken") + '">' + d.map(function (r, i) {
       var bh = Math.max(2, Math.max(0, r[1]) / mx * h), last = i === d.length - 1;
       return '<rect' + (last ? ' class="is-last"' : "") + ' x="' + (i * bw + 3).toFixed(1) + '" y="' + (h - bh).toFixed(1) + '" width="' + Math.max(1, bw - 6).toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="4"/>' +

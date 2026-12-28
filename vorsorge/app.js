@@ -465,6 +465,16 @@
   /* ------------------------------------------------------------ Charts
      Linien-/Flaechendiagramm in SVG mit Fadenkreuz und Tooltip. Eine
      Achse, duenne Linien, Legende ab zwei Reihen. */
+  /* Nach Drehen oder Ziehen am Fenster neu zeichnen, sonst wächst die Achsenschrift mit der Breite mit. */
+  function redrawOnResize(el, series, opts) {
+    if (typeof ResizeObserver !== "function") return;
+    if (el._vsResize) el._vsResize.disconnect();
+    var drawn = el.clientWidth, own = el.firstChild, ro = el._vsResize = new ResizeObserver(function () {
+      if (el.firstChild !== own || !el.isConnected) { ro.disconnect(); return; }
+      if (el.clientWidth && Math.abs(el.clientWidth - drawn) > 8) VS.lineChart(el, series, opts);
+    });
+    ro.observe(el);
+  }
   VS.lineChart = function (el, series, opts) {
     opts = opts || {};
     var W = Math.max(300, Math.min(1100, Math.round(el.clientWidth || 720)));
@@ -516,6 +526,7 @@
     var legend = series.length > 1 ? '<div class="vs-legend">' + series.map(function (s, k) { var dashed = s.dash !== undefined ? s.dash : k > 0; return '<span><i class="' + (dashed ? "is-dash" : "") + '" style="background:' + (s.color || colors[k % colors.length]) + '"></i>' + VS.esc(s.label) + '</span>'; }).join("") + '</div>' : "";
     el.innerHTML = '<div class="vs-chart"><svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + VS.esc(opts.label || "Diagramm") + '"><g class="axis">' + grid + axis + '</g>' + paths +
       '<line class="xh" y1="' + P.t + '" y2="' + (H - P.b) + '" stroke="var(--dim)" stroke-width="1" visibility="hidden"/></svg><div class="tip" hidden></div></div>' + legend;
+    redrawOnResize(el, series, opts);
     var svg = el.querySelector("svg"), tip = el.querySelector(".tip"), xh = el.querySelector(".xh");
     var main = series[0].points;
     function move(ev) {

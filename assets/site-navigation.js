@@ -668,6 +668,7 @@
         *{box-sizing:border-box}
         header{transition:background .25s}
         :host([solid]) header{background:${t.bg};-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+        header{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
         .shell{width:min(1240px,calc(100% - 48px));margin:auto}.row{height:64px;display:flex;align-items:center;gap:8px}
         .brand{flex-shrink:0;display:flex;align-items:center;min-width:0;color:${t.ink};text-decoration:none}
         .brand img{display:block;width:clamp(150px,14vw,190px);max-width:40vw;height:auto}
@@ -741,6 +742,7 @@
         .tab:focus-visible{outline:0}.tab:focus-visible .pill{outline:2px solid ${t.outline};outline-offset:2px}
         .backdrop{position:fixed;inset:0;background:rgba(0,0,0,.6);visibility:hidden;opacity:0;transition:opacity .25s}
         .panel{position:fixed;right:0;top:0;bottom:0;width:min(440px,100vw);padding:calc(14px + env(safe-area-inset-top)) 16px calc(26px + env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;background:${t.panel};color:${t.panelInk};visibility:hidden;transform:translateX(24px);opacity:0;transition:transform .2s,opacity .2s,visibility .2s}
+        .panel{width:min(calc(440px + env(safe-area-inset-right)),100vw);padding-right:calc(16px + env(safe-area-inset-right))}
         .panel::-webkit-scrollbar{display:none}
         :host([open]) .backdrop,:host([open]) .panel{visibility:visible;opacity:1;transform:none}
         .grab{display:none;position:sticky;top:0;z-index:1;height:21px;margin:0 -16px;background:${t.panel};touch-action:none;cursor:grab}
@@ -914,6 +916,8 @@
       /* Einmaliger Hinweis am Knopf oben links (erster Besuch mit Dock). */
       let hint=null;
       const hideHint=()=>{if(hint){hint.remove();hint=null;}try{localStorage.setItem('vu-nav-kopf-hinweis','1');}catch(_){}};
+      /* Der Hinweis steht unter dem Knopf, auch wenn der Kopf auf breiten Bildschirmen mittig sitzt. */
+      const placeHint=()=>{if(hint)hint.style.left=Math.max(12,Math.round(world.getBoundingClientRect().left)-12)+'px';};
       const showHint=()=>{
         let seen=true;try{seen=localStorage.getItem('vu-nav-kopf-hinweis')==='1';}catch(_){}
         /* Prüfung 29.11.2026: Auf Aktienseiten liegen Zurück-Pfeil und „Übersicht“ des Aktienkopfs (.vu-shead) direkt unter der
@@ -922,12 +926,12 @@
         if(seen||hint||world.hidden||!this.hasAttribute('dock')||onStock())return;
         hint=document.createElement('p');hint.className='hint';hint.setAttribute('role','status');
         hint.innerHTML='<span>Hier findest du alle Bereiche.</span><button type="button" aria-label="Hinweis schließen">×</button>';
-        hint.querySelector('button').onclick=hideHint;root.querySelector('header').append(hint);
+        hint.querySelector('button').onclick=hideHint;root.querySelector('header').append(hint);placeHint();
         setTimeout(()=>{if(hint)hideHint();},9000);
         const late=setInterval(()=>{if(!hint)clearInterval(late);else if(onStock()){hint.remove();hint=null;clearInterval(late);}},300);
       };
       this.showHint=showHint;
-      window.addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit).catch(()=>{});
+      window.addEventListener('resize',()=>{fit();placeHint();});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit).catch(()=>{});
       /* Kopf deckend oder durchsichtig (Prototyp hdr()): deckend, sobald 24 px gescrollt sind oder die Seite kein
          <html data-vu-bleed> traegt. Die Reiterzeile folgt <html data-vu-tabs="inhalt"> (VUNavigation.rahmen). */
       const solid=()=>this.toggleAttribute('solid',!document.documentElement.hasAttribute('data-vu-bleed')||(window.scrollY||0)>24);

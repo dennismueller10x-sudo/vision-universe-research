@@ -2,6 +2,8 @@
 @font-face{font-family:Inter;src:url(/assets/fonts/inter-latin-ext.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 :root{--vu-navigation-height:64px}
 html{scroll-padding-top:calc(var(--vu-navigation-height) + 16px)}
+/* Geräteprüfung 28.12.2026: iPhone im Querformat – Inhalt nicht unter Kamera-Aussparung und runden Ecken (sonst überall 0). */
+html{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
 body{padding-top:var(--vu-navigation-height)!important}
 vu-navigation{display:block!important}
 body .vu-section-nav{position:static;min-height:0;height:auto;padding:16px 0;display:flex;justify-content:flex-end;flex-wrap:wrap;gap:16px}

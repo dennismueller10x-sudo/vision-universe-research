@@ -24,6 +24,7 @@ body.rp{overflow:hidden;padding:0!important}
 :where(.ph) h3{font-size:15px;line-height:1.15;font-weight:800;letter-spacing:-.015em;margin:0}
 
 .ph{position:fixed;left:0;right:0;top:var(--vu-navigation-height,56px);bottom:0;margin:0 auto;max-width:560px;background:var(--rp-bg);overflow:hidden}
+@media (orientation:landscape){.ph{left:env(safe-area-inset-left);right:env(safe-area-inset-right)}}
 .ph *,.ph *::before,.ph *::after{box-sizing:border-box}
 .view{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:8px 0 calc(var(--vu-dock-space,116px) + 16px);scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .view::-webkit-scrollbar{display:none}
@@ -289,3 +290,28 @@ body.pv #pdf .rd-zm a{pointer-events:none}
 .rmiss{padding:40px 22px;color:var(--rp-mut);font-size:14.5px;line-height:1.45}.rmiss b{display:block;color:var(--rp-fg);font-size:19px;font-weight:800;margin-bottom:8px}
 .rr .sub.wa{color:var(--rp-acc);opacity:.85}
 body.pv #pdf .rd-wait{position:absolute;inset:0;display:grid;place-items:center;color:var(--rp-mut);font:600 13.5px/1.4 Inter,system-ui,sans-serif}
+
+/* Tablet und Desktop (28.12.2026): bis 760 px unverändert. Darüber füllt die Fläche das Fenster (Rollen überall möglich),
+   der Inhalt steht mittig: Start bis 1240 px wie der Kopf, Report und Baukasten schmaler, damit Zeilen lesbar bleiben. */
+@media (min-width:761px){
+  .ph{max-width:none}
+  .view{--w:928px;padding-left:max(10px,calc((100% - var(--w))/2));padding-right:max(10px,calc((100% - var(--w))/2))}
+  .view:has(>.hero){--w:1268px}
+  .rtop{background:none}
+  .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;column-gap:32px;padding:20px 32px}
+  .hero .desk{grid-column:1;grid-row:1/-1;margin:0}
+  .hero .eb{grid-column:2;grid-row:1;align-self:end;text-align:left;margin-bottom:12px}
+  .hero h1{grid-column:2;grid-row:2;font-size:34px;text-align:left}
+  .hero .cta2{grid-column:2;grid-row:3;max-width:420px;margin-top:20px}
+  .build{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:32px;align-items:center;padding:20px 24px}
+  .build .eb{grid-column:1/-1}.build .s{margin-bottom:0;font-size:24px}.build .bb{min-width:320px}
+  .rail{scroll-padding-inline:14px}
+  .qg{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .act{left:50%;right:auto;width:min(600px,calc(100% - 20px));transform:translateX(-50%)}
+  .act::before{left:-100vw;right:-100vw}
+  .sheet{left:max(0px,calc(50% - 320px));right:max(0px,calc(50% - 320px))}
+}
+@media (min-width:1024px){
+  .view:has(>.hero) .rail{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));overflow:visible}
+  .view:has(>.hero) .rail>*{width:auto}
+}

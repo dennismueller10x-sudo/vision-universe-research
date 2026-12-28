@@ -117,7 +117,7 @@
 /* Suche */
 .st-r-search{display:flex;align-items:center;gap:10px;min-height:48px;margin-top:12px;padding:0 16px;border-radius:999px;background:var(--vu-card);color:var(--vu-mute)}
 .st-r-search svg{flex:none}
-.st-r-search input{flex:1;min-width:0;border:0;background:transparent;color:var(--vu-ink);font:600 15px/1.2 var(--vu-font);outline:none}
+.st-r-search input{flex:1;min-width:0;border:0;background:transparent;color:var(--vu-ink);font:600 16px/1.2 var(--vu-font);outline:none}
 
 /* Aufklappzeilen */
 .st-r-accs{margin-top:6px}
@@ -251,6 +251,7 @@
 .st-flow>div{display:grid;gap:5px;min-width:0}
 .st-flow i{display:block;height:8px;border-radius:9px;background:var(--vu-hair)}
 .st-flow span{font-size:10px;font-weight:700;color:var(--vu-mute);line-height:1.15}
+@media(max-width:359px){.st-flow span{font-size:9px;letter-spacing:-.03em}}
 .st-flow .is-done i{background:var(--vu-ink)}.st-flow .is-done span{color:var(--vu-ink)}
 .st-flow .is-on i{background:var(--vu-lime);box-shadow:0 0 0 1.5px var(--vu-ink)}.st-flow .is-on span{color:var(--vu-ink);font-weight:900}
 .st-flow--dk i{background:#2a2a2a}.st-flow--dk .is-done i{background:#fff}.st-flow--dk span{color:#8c8c8c}.st-flow--dk .is-done span,.st-flow--dk .is-on span{color:#fff}.st-flow--dk .is-on i{box-shadow:none}

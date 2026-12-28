@@ -57,3 +57,5 @@ body{background:light-dark(#fff,#080a0c)}
 .thsw .thsw-sun{display:none}
 :root[data-theme=dark] .thsw .thsw-sun{display:block}:root[data-theme=dark] .thsw .thsw-moon{display:none}
 }
+/* Seiten mit dem gemeinsamen Kopf zeigen das Logo dort; hier bleibt nur der Rückweg. */
+vu-navigation~.header .brand{display:none}
