@@ -34,7 +34,7 @@ test("Datei je Firma: Reihenfolge nach Gewicht, Balken nur in den ersten drei Pu
   assert.match(h, /Keine Empfehlung/); assert.match(h, /&lt;b&gt;/); assert.doesNotMatch(h, /million <b>|<AG>/);
   assert.match(h, /width:51\.9%/); assert.match(h, /Jahresbericht vom 29\.7\.2026, SEC/);
   assert.equal((h.match(/class="gb-ka /g) || []).length, 5, "Zusammenfassung und ein Punkt je Karte");
-  assert.match(View.tile(r), /4 Punkte/); assert.match(View.tile(r), /24,1<small>Mrd\. \$/);
+  assert.match(View.tile(r), /4 Punkte/); assert.match(View.tile(r), /data-ak-bericht/); assert.doesNotMatch(View.tile(r), /24,1/, "Bild ohne Zahl (Owner 28.12.2026)");
 });
 test("Balken direkt an der Aussage (übrige Firmen) gelten nach derselben Regel", () => {
   const f = (b) => firma({ id: "TST", kurz: "k", aussagen: [A({ balken: b })] }, Q, {}, {}).punkte[0].balken;
