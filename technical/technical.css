@@ -1587,6 +1587,8 @@ svg .tc-layers{pointer-events:none}
 .tc-story-on .tc-mu-tiles{display:none}
 @media(prefers-reduced-motion:reduce){.tc-story-bars i.is-on b{animation:none;width:100%}}
 /* Dichte mobil: Formations-Symbole flacher */
-@media (max-width:719px){.tk .tk-form-ic{height:44px}.tk .tk-rail.tk-forms{min-height:0}}
+/* Ladezeit-Monitor 28.12.2026 (CLS 0,150 nach #3292): die Muster-Schiene fuellt sich erst nach den Belegen; ihr Platz und die
+   Hoehe des Marktkoerpers bleiben am Handy reserviert (gemessen 141 px und 83 px), statt beim Laden 141 px und 21 px zu springen. */
+@media (max-width:719px){.tk .tk-form-ic{height:44px}.tk .tk-rail.tk-forms{min-height:141px}.tk .tk-markt-skel{height:83px}}
 /* Strategie-Akademie: Lektionstext bleibt bei 16 px (Lesetext, Prüfung academy-browser-qa) */
 .tc-body .ta{font-size:16px}

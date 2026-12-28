@@ -2076,6 +2076,8 @@ main.qx-main:has(>.qp){padding-bottom:15px}
 .qp .qp-stat-b{display:block;line-height:0}
 .qp .qp-stat-b:not(:empty),.qp .qp-stat-b.is-wait{margin-top:8px}
 .qp .qp-stat-b.is-wait{min-height:34px}
+/* Fruehstart (stock-boot.js, Ladezeit 28.12.2026): Platz der drei Kacheln „Heute im Markt“, bis pages.js sie mit Zahlen zeichnet (gemessen 121 px). */
+.qp .qp-boot-stat{height:121px}
 .qp .qp-bars{display:block;max-width:100%}
 .qp .qp-bars rect{fill:var(--qp-ink)}.qp .qp-bars rect.is-now{fill:var(--qp-lime)}
 :root:not([data-theme=dark]) .qp .qp-bars rect{fill:#c9c9c9}:root:not([data-theme=dark]) .qp .qp-bars rect.is-now{fill:#000}
