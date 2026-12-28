@@ -38,7 +38,7 @@ export function vorhersage(t, { baeume = 150, ab = 2013, h = 12, ziele = ["ttmUm
   return aus;
 }
 /** Depot je Monat: haelt bis zur Verkaufsregel. art: "beides", "kurs" (ohne Vorhersage) oder "bericht" (ohne Kurs). Kosten: halber Wechsel bei Kauf und bei Verkauf. */
-export function depot(t, rang, regel, art, [von, bis], { rein: REIN_ = REIN, raus: RAUS_ = RAUS, kosten: kf = 1, verzug = 0, feld = null, hoechstens = 0, wer = null, sperre = null } = {}) {
+export function depot(t, rang, regel, art, [von, bis], { rein: REIN_ = REIN, raus: RAUS_ = RAUS, kosten: kf = 1, verzug = 0, feld = null, hoechstens = 0, plaetze = 0, wer = null, sperre = null } = {}) {
   const { K, monate, spalten } = t.meta, H = t.meta.horizonte.length, h1 = t.meta.horizonte.indexOf(1), J = Object.fromEntries(spalten.map((k, j) => [k, j])), jv = J.lowVol, aus = [], warte = []; let o = 0, alt = new Map(), depotStand = null;
   for (const m of monate) {
     const zweig = new Map(); let neu = new Map(); const alle = [], felder = Array.from({ length: 5 }, () => []), gewaehlt = []; let kosten = 0, bereit = false;
@@ -52,13 +52,15 @@ export function depot(t, rang, regel, art, [von, bis], { rein: REIN_ = REIN, rau
     /* hoechstens: nur die besten Vorhersagen des Monats. verzug: Kauf und Verkauf erst so viele Monate nach dem Signal. */
     const zeile = new Map(); for (let r = o; r < o + m.n; r++) zeile.set(t.S[r], r);
     if (hoechstens && neu.size > hoechstens) neu = new Map([...neu].sort((a, b) => rang[zeile.get(b[0])] - rang[zeile.get(a[0])]).slice(0, hoechstens));
+    /* plaetze: so viele Titel hoechstens; Gehaltenes bleibt bis zur Verkaufsregel, freie Plaetze gehen an die besten Vorhersagen. */
+    if (plaetze && neu.size > plaetze) { const halt = [...neu].filter(([s]) => alt.has(s)), frei = [...neu].filter(([s]) => !alt.has(s)).sort((a, b) => rang[zeile.get(b[0])] - rang[zeile.get(a[0])]); neu = new Map([...halt, ...frei].slice(0, plaetze)); }
     const regelStand = neu; if (verzug) { warte.push(neu); neu = warte.length > verzug ? new Map([...warte.shift()].filter(([s]) => zeile.has(s))) : new Map(); }
     const vorher = verzug ? (depotStand || new Map()) : alt; for (const [s, b] of neu) { if (!vorher.has(s)) kosten += b * kf; const r = zeile.get(s), x = t.R[r * H + h1], v = t.P[r * K + jv]; if (ok(x)) gewaehlt.push([x, ok(v) ? Math.min(4, Math.floor(v * 5)) : -1, feld ? feld[s] : -1]); }
     for (const [s, b] of vorher) if (!neu.has(s)) kosten += b * kf;
     depotStand = neu; if (wer) wer.push(new Set(neu.keys())); if (bereit) aus.stand = { monat: m.date, halten: [...neu.keys()], neu: [...neu.keys()].filter((s) => !vorher.has(s)) };
     o += m.n; if (!bereit) { alt = new Map(); depotStand = null; warte.length = 0; aus.push(null); continue; }
     const n = gewaehlt.length, netto = n ? av(gewaehlt.map((x) => x[0])) - kosten / Math.max(1, neu.size) : null, mit = gewaehlt.filter((x) => x[1] >= 0);
-    aus.push(n >= 10 && alle.length >= 100 ? { monat: m.date, netto, alle: av(alle), gleichSchwankend: mit.length ? av(mit.map(([, f]) => av(felder[f]))) : null, spy: m.spy[h1], branche: (() => { const b = gewaehlt.filter((x) => zweig.get(x[2])?.length >= 5); return b.length >= 10 ? av(b.map((x) => x[0] - av(zweig.get(x[2])))) - kosten / Math.max(1, neu.size) : null; })(), titel: n, wechsel: kosten, neu: [...neu.keys()].filter((s) => !vorher.has(s)).length } : null); alt = regelStand;
+    aus.push(n >= (hoechstens || plaetze ? 3 : 10) && alle.length >= 100 ? { monat: m.date, netto, alle: av(alle), gleichSchwankend: mit.length ? av(mit.map(([, f]) => av(felder[f]))) : null, spy: m.spy[h1], branche: (() => { const b = gewaehlt.filter((x) => zweig.get(x[2])?.length >= 5); return b.length >= 10 ? av(b.map((x) => x[0] - av(zweig.get(x[2])))) - kosten / Math.max(1, neu.size) : null; })(), titel: n, wechsel: kosten, neu: [...neu.keys()].filter((s) => !vorher.has(s)).length } : null); alt = regelStand;
   }
   return aus;
 }
@@ -66,7 +68,7 @@ export function mess(paare) {
   const T = (f) => { const x = tWert(paare.filter((q) => f(q[0])).map((q) => q[1]), 1); return { jahr: x.mittel === null ? null : x.mittel * 12, t: x.t, monate: x.monate }; }, J = [...new Set(paare.map((x) => x[0].slice(0, 4)))], jj = Object.fromEntries(J.map((y) => [y, +(av(paare.filter((x) => x[0].startsWith(y)).map((x) => x[1])) * 12).toFixed(4)]));
   return { ...T(() => true), p: blockP(paare.map((x) => x[1]), 6), bis2017: T((d) => d < "2018"), ab2018: T((d) => d >= "2018"), jahre: J.length, jahreVorn: Object.values(jj).filter((x) => x > 0).length, jeJahr: jj };
 }
-const kurve = (r) => { let w = 1, hoch = 1, tief = 0; for (const x of r) { w *= 1 + x; hoch = Math.max(hoch, w); tief = Math.min(tief, w / hoch - 1); } return { jahr: r.length ? w ** (12 / r.length) - 1 : null, tiefsterRueckgang: tief }; };
+export const kurve = (r) => { let w = 1, hoch = 1, tief = 0; for (const x of r) { w *= 1 + x; hoch = Math.max(hoch, w); tief = Math.min(tief, w / hoch - 1); } return { jahr: r.length ? w ** (12 / r.length) - 1 : null, tiefsterRueckgang: tief }; };
 /** Rang der Vorhersage gegen alle Titel des Bereichs im selben Monat. */
 export function rangIm(t, sage, band) {
   const { monate } = t.meta, rang = new Float32Array(t.meta.N).fill(NaN); let o = 0;

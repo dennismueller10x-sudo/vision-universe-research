@@ -2666,6 +2666,13 @@ jobs:
           mkdir -p "$RUNNER_TEMP/aus"
           node --max-old-space-size=13000 scripts/research/gross/kombi.mjs --tafel="$RUNNER_TEMP/tafel" --produkt=1 --out="$RUNNER_TEMP/aus/score.json"
           if [ -d "$RUNNER_TEMP/tafel-breit" ]; then node --max-old-space-size=13000 scripts/research/gross/kombi.mjs --tafel="$RUNNER_TEMP/tafel-breit" --breit=1 --out="$RUNNER_TEMP/aus/breit.json"; fi
+      # Folgetest U: dieselbe Regel mit weniger Aktien (nur Forschung, im selben Lauf).
+      - name: Depot mit weniger Aktien pruefen
+        if: inputs.phase == 'these-breit'
+        run: |
+          set -euo pipefail
+          node --test scripts/research/gross/kombi.test.mjs
+          node --max-old-space-size=13000 scripts/research/gross/wenige.mjs --tafel="$RUNNER_TEMP/tafel" --out="$RUNNER_TEMP/aus/wenige.json"
       - name: These pruefen
         if: inputs.phase == 'these' || inputs.phase == 'these-folge'
         env:

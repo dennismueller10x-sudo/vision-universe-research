@@ -252,3 +252,11 @@ Anlass (Owner, 28.12.2026): Berichtskarten gibt es für 4.888 Aktien, den Score 
 - **Bestanden** nur nach den Regeln von Folgetest Q, diesmal an den Titeln ab Rang 2.001: spätere Geschäftszahlen steigen von Stufe zu Stufe (gesamt, bis 2017, ab 2018), oberste Stufe in jedem Jahr vor der untersten, „dreht nach oben“ über und „dreht nach unten“ unter dem Durchschnitt.
 - Ohne Bestehen erscheint für diese Firmen kein Score. Mit Bestehen ergänzt der Lauf nur Firmen, die bisher keinen haben; die bisherigen Scores, L1, Musterdepot und Mitlauf bleiben unverändert.
 - Ausländische Firmen ohne Quartalszahlen bei der SEC (rund 880 Karten) bekommen weiter keinen Score.
+
+## Folgetest U: weniger Aktien im Depot (festgelegt am 28.12.2026, vor dem ersten Lauf)
+
+Anlass (Owner, 28.12.2026): L1 hält im Schnitt 138 Aktien. Hätten weniger, dafür bessere Titel mehr gebracht? `wenige.mjs`, Auswahl nur nach dem Berichts-Score des Stichtags, nicht nach heute bekannten Gewinnern.
+
+- **Acht Varianten:** höchstens 10, 20, 30 oder 50 Aktien; je einmal „jeden Monat die besten“ und einmal „Plätze“ (Gehaltenes bleibt bis zur Verkaufsregel, freie Plätze gehen an die höchsten Scores). Kosten wie bei L1.
+- **Bestanden** nur, wenn die Variante L1 nach Kosten schlägt: t ≥ 2, p × 8 < 0,05, beide Hälften positiv, vorn in mindestens 60 % der Jahre. Gezeigt werden zusätzlich Rückgang, Sharpe und wie viele Monate Nvidia, Palantir und Tesla im Depot waren.
+- Vorbehalt: Die 25 besten Titel sind aus der Härteprobe schon beschreibend bekannt (+6,1 Punkte vor dem S&P 500, t 1,2; 2021 43 Punkte dahinter). Dieser Test sieht dieselben Jahre.

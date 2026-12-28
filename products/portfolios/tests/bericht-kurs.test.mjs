@@ -24,7 +24,7 @@ test("Seite: Pflichtangaben, Gegenüberstellung, neutrale Worte; ohne Datei blei
   const f = new URL("portfolios/data/bericht-kurs-v1.json", root), alle = [bauen(roh(3), usd, N), ...(existsSync(f) ? [JSON.parse(readFileSync(f, "utf8"))] : [])];
   for (const d of alle) {
     assert.ok(B.valid(d)); const all = P.collect({ bericht: d }), h = P.render(all, "#/bericht");
-    for (const x of ["Rechenmodell", "Rückrechnung", "Forschung, nicht zertifiziert", "statistisch nicht gesichert", "S&amp;P 500", "Kosten je Trade", "delistete", d.live ? "Live seit Januar 2027" : "Live ab Januar 2027"]) assert.ok(h.includes(x), x);
+    for (const x of ["Rechenmodell", "Rückrechnung", "Forschung, nicht zertifiziert", "statistisch nicht gesichert", "S&amp;P 500", "Kosten je Trade", "delistete", "nicht Teil des Musterdepots", "Die beste von 9 getesteten Regeln", d.live ? "Live seit Januar 2027" : "Live ab Januar 2027"]) assert.ok(h.includes(x), x);
     assert.doesNotMatch(h, /undefined|NaN|\bkauf(en|t|e)?\b|verkauf(en|t|e)\b|schlägt den|signal/i); assert.match(P.render(all, "#/"), /Bericht plus Kurs/);
   }
   assert.doesNotMatch(P.render(P.collect({}), "#/"), /Bericht plus Kurs/);

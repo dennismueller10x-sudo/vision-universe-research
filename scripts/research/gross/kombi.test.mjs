@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { vorhersage, depot, pruefen, REGELN, VERSUCHE, haerte, mitlaufStand, mitlaufAuswertung, faelle, laufen, LAUFEN, produkt, begruender } from "./kombi.mjs";
+import { pruefen as wenige } from "./wenige.mjs";
 import { zufall } from "./suche.mjs";
 /* Kunstwelt: hinweis (Bericht) verraet das Wachstum in 12 Monaten; verdient wird nur, wenn der Kurs schon mitdreht (rs3, rs6 oben). */
 function welt(wirkung) {
@@ -60,4 +61,10 @@ test("Gruende je Bericht: nur bei neuer Meldung, Thema mit Wirkung vorn, Vorhers
   const l = [...g.berichte.values()]; assert.ok(l.length > 100); const x = l.flat(); assert.ok(x.every(([d, m, , w]) => d < m + "-29" && +m.slice(5) % 3 === 1 && w[0] === 0.25)); assert.ok(x.length < 240 * M / 2);
   const mittel = (k) => x.reduce((q, y) => q + Math.abs(y[2][k] || 0), 0) / x.length; assert.ok(mittel("umsatz") > 5 && mittel("umsatz") > mittel("gewinn") * 1.5, mittel("umsatz") + " " + mittel("gewinn"));
   const p = produkt(t, a, [1, 1000], g.berichte); assert.ok(Object.values(p.firmen).some((f) => f.berichte?.length > 5));
+});
+
+test("Weniger Aktien: Obergrenze haelt, Plaetze lassen Gehaltenes stehen, Grundregel unveraendert", () => {
+  const t = welt(0.03), v = vorhersage(t, o), e = wenige(t, v); assert.equal(e.ergebnis.length, 8); assert.ok(e.basis.titel > 10);
+  for (const x of e.ergebnis) assert.ok(x.titel <= +x.name.match(/\d+/)[0] && Number.isFinite(x.jahr) && x.reihe.length === x.monate, x.name);
+  assert.ok(e.ergebnis[1].neuJeJahr < e.ergebnis[0].neuJeJahr, "Plaetze wechseln seltener");
 });

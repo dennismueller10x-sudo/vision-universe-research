@@ -9,6 +9,8 @@ import { createRequire } from "node:module";
 import { parseEcbHist } from "../../../scripts/vorsorge/lib/performance.mjs";
 const { securityIdForTicker } = createRequire(import.meta.url)("../../../core/identity.js");
 export const SCHEMA = "bericht-kurs-1.0.0", LIVE_AB = "2026-12-31", START = 10000, NAMEN = Object.freeze(["PLTR", "NVDA", "TSLA"]), MONATE_LISTE = 6;
+/* Abgeschlossene Studie mit festem Zeitraum (Folgetest S), nur als Hinweis neben dem Depot. */
+const { schema: _s, quelle: _q, ...VARIANTE } = JSON.parse(fs.readFileSync(new URL("./inflation-variante.json", import.meta.url), "utf8"));
 const r1 = (x) => Math.round(x * 1000) / 10;
 /** Dollar je Euro am Tag oder am letzten Handelstag davor. */
 export function kursAm(reihe, tag) { let a = 0, b = reihe.length; while (a < b) { const c = (a + b) >> 1; if (reihe[c][0] <= tag) a = c + 1; else b = c; } if (!a) throw new Error("Kein EZB-Kurs vor " + tag); return reihe[a - 1][1]; }
@@ -29,7 +31,7 @@ export function bauen(d, usd, tickerVon) {
   const live = T.length > n ? { von: T[n - 1], bis: T.at(-1), depot: r1(A.at(-1) / A[n - 1] - 1), sp500: r1(S.at(-1) / S[n - 1] - 1) } : null, da = d.wechsel.filter((w) => w[0] < tage.at(-1)), jj = (n - 1) / 12;
   return { schemaVersion: SCHEMA, label: "Rechenmodell, kein echtes Geld", research: "Forschung, nicht zertifiziert", recommendation: false, asOf: L, waehrung: "EUR", liveAb: LIVE_AB, startwert: START,
     rueckrechnung: { von: tage[0], bis: tage.at(-1), monate: n - 1, tage, depot: a.map(Math.round), sp500: s.map(Math.round), kennzahlen: { depot: bahn(a), sp500: bahn(s), jahreVorn: jahre.filter((x) => x[3]).length, jahre: jahre.length, titel: Math.round(K.slice(0, n - 1).reduce((q, k) => q + k[5], 0) / (n - 1)), aufnahmenJeJahr: Math.round(da.slice(1).reduce((q, w) => q + w[1].length, 0) / jj) }, jahre: jahre.map((x) => x.slice(0, 3)) },
-    live, bestand, wechsel, gedreht, namen };
+    live, bestand, wechsel, gedreht, namen, variante: VARIANTE };
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
   const arg = (n, v) => (process.argv.find((x) => x.startsWith("--" + n + "=")) || "").slice(n.length + 3) || v, d = JSON.parse(fs.readFileSync(arg("ein"), "utf8")), usd = [...parseEcbHist(fs.readFileSync(arg("ecb"), "utf8")).get("USD")].sort((a, b) => (a[0] < b[0] ? -1 : 1));
