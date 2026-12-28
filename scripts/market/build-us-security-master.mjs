@@ -108,6 +108,12 @@ const EXCHANGE_TRANSFER_ARG = arg("--exchange-transfer", DEFAULT_EXCHANGE_TRANSF
 const { loadDelistingEvidence, DEFAULT_DELISTING_EVIDENCE_FILE } =
   await import(join(root, "scripts", "market", "lib", "security-master-delisting-evidence.mjs"));
 const DELISTING_EVIDENCE_ARG = arg("--delisting-evidence", DEFAULT_DELISTING_EVIDENCE_FILE);
+/* Register belegter Anbieterfehler im Startdatum (Quant 28.12.2026, Fall 2025-11-05). Liest den committeten Stamm
+   (--prev-master); "--provider-anomaly none" schaltet ab (Vorher-Lauf), die Ausgabe ist dann byte-gleich mit dem Stand ohne. */
+const { loadProviderAnomaly, applyProviderAnomaly, DEFAULT_PROVIDER_ANOMALY_FILE, DEFAULT_PREV_MASTER_FILE } =
+  await import(join(root, "scripts", "market", "lib", "security-master-provider-anomaly.mjs"));
+const PROVIDER_ANOMALY_ARG = arg("--provider-anomaly", DEFAULT_PROVIDER_ANOMALY_FILE);
+const PREV_MASTER_FILE = arg("--prev-master", DEFAULT_PREV_MASTER_FILE);
 
 /* ------------------------------------------------------------ ZIP/CSV
 
@@ -443,6 +449,19 @@ async function main() {
   let xferRegister;
   try { xferRegister = loadExchangeTransfer(EXCHANGE_TRANSFER_ARG); }
   catch (err) { console.error("ABBRUCH: " + err.message + " Nichts geschrieben."); process.exit(2); }
+  let anomalyRegister, anomaly = { report: null };
+  try {
+    anomalyRegister = loadProviderAnomaly(PROVIDER_ANOMALY_ARG);
+    if (anomalyRegister.doc && providerRows.length) {
+      const prevRows = existsSync(PREV_MASTER_FILE) ? JSON.parse(readFileSync(PREV_MASTER_FILE, "utf8")).rows || [] : [];
+      anomaly = applyProviderAnomaly(providerRows, prevRows, anomalyRegister.doc, TODAY);
+      providerRows = anomaly.rows;
+    }
+  } catch (err) { console.error("ABBRUCH: " + err.message + " Nichts geschrieben."); process.exit(2); }
+  console.log(`  Anbieterfehler-Register: ${!anomalyRegister.doc ? "abgeschaltet" : anomaly.report
+    ? anomaly.report.tickers + " Ticker gehalten (Startdatum " + anomaly.report.startDates.join(",") + "), " +
+      anomaly.report.droppedRows + " Zeilen verworfen, " + anomaly.report.synthesizedRows + " Vorzeilen gehalten"
+    : "nicht angewandt"}`);
   const stamp = STAMP || new Date().toISOString();
   const result = Master.buildSecurityMaster({
     providerRows, baseline, today: TODAY,
@@ -458,6 +477,9 @@ async function main() {
       : {}),
     ...(result.exchangeTransfer
       ? { exchangeTransfer: { ...result.exchangeTransfer, file: xferRegister.file, sha256: xferRegister.sha256 } }
+      : {}),
+    ...(anomaly.report
+      ? { providerAnomaly: { ...anomaly.report, file: anomalyRegister.file, sha256: anomalyRegister.sha256 } }
       : {})
   };
   console.log(`  Boersenwechsel-Register: ${result.exchangeTransfer
