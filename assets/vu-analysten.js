@@ -8,14 +8,14 @@
    Wortwahl (docs/legal/WORTWAHL.md Z. 21/44): Einstufungen und Kursziele sind Werte Dritter und tragen
    „Angabe Dritter“, Quelle und Datum; keine Empfehlung.
 
-   Schalter LIVE: aus, bis der Owner Bilder mit echten Daten gesehen hat. Vorschau: ?analysten=an in der Adresse.
+   Schalter LIVE: an seit 28.12.2026 (Owner-Freigabe; Einmalbefuellung 12 Monate, 3.583 von 5.317 US-Titeln mit Rating).
    Benzinga-Meldungen gibt es nur für US-Börsen (scripts/firecrawl/benzinga-ratings-sync.mjs#toRow: andere Plätze werden
    verworfen, Punkte im Kürzel werden zu Bindestrichen, BRK.B -> BRK-B wie auf der Aktienseite). Europäische Titel (ALV.DE,
    ref_…) fragen deshalb nicht beim Worker an: angemeldet „empty“ mit eu: true, abgemeldet „signed-out“.
    ========================================================================= */
 (function (root) {
   "use strict";
-  var LIVE = false;
+  var LIVE = true;
   var SESSION = "vu-account-session-v1"; /* wie konto/account-api.js#SESSION_HINT, kein Geheimnis */
   var TICKER = /^[A-Z0-9][A-Z0-9.-]{0,11}$/;
   var cache = {}, ready = null;
